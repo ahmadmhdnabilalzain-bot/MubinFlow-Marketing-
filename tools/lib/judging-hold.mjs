@@ -93,7 +93,7 @@ function allowed(order, root) {
 }
 
 /** The scopes the code may name: anything else opens nothing. */
-export const SCOPES = ['pool-exam', 'door-ab'];
+export const SCOPES = ['pool-exam', 'door-ab', 'arabic-gate'];
 const scoped = new AsyncLocalStorage();
 
 /** Runs `fn` as a run of `scope`; the scope is seen by every call

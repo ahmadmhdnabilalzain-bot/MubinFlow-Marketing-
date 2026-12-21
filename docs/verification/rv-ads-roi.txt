@@ -1,0 +1,37 @@
+RV-ADS-ROI live run: a month of recorded figures through the real ads machine and the jobs table (runJobs, 11:00 Gulf daily), then the month's report with the client's recorded sales and enquiries. Platform doors and the client's records are recorded stand-ins (4uo); no account, no network, nobody contacted.
+
+== 40 sales and enquiries recorded, 120 customer paths ==
+records: 43 conversion records, 120 customer paths
+2027-01-01 ads-report:o1 slot=2026-12-02 state=done
+reports told: 1
+-- English --
+Your first month of ads is complete (2026-12-02 to 2026-12-31). Spent AED 2,870 of the AED 3,000 you approved. This month beside the 30 days before we started: Facebook and Instagram: 4,200 people reached (before 1,000; up 320%), 210 clicks (before 40; up 425%), 12 results (before 4; up 200%). TikTok: 3,000 people reached (before 500; up 500%), 90 clicks (before 10; up 800%), 5 results (before 0; new). These are the figures each platform reports. Your records show 34 purchases and 6 enquiries between 2026-12-02 and 2026-12-31. The purchases are recorded at AED 1,850 in all. The platforms showed 17 results; your records show 40. They count differently, so we do not add them. Our estimate of where your customers met you on the way to a sale or enquiry, shared by six common methods and shown as a range: Facebook and Instagram: about 59% to 71%; TikTok: about 28% to 39%; other places: about 0% to 3%. This shows the places along the way, not what caused the sale or enquiry. We cannot say how much of this came from the ads. 3 records were left out: not valid, outside this month or repeated.
+-- Arabic --
+اكتمل شهركم الأول من الإعلانات (2026-12-02 إلى 2026-12-31). صُرف 2,870 درهماً من 3,000 درهماً التي وافقتم عليها. هذا الشهر مقابل الثلاثين يوماً قبل أن نبدأ: فيسبوك وإنستغرام: 4,200 وصلنا إلى (قبل 1,000; ارتفاع 320%)، 210 نقرات (قبل 40; ارتفاع 425%)، 12 نتائج (قبل 4; ارتفاع 200%). تيك توك: 3,000 وصلنا إلى (قبل 500; ارتفاع 500%)، 90 نقرات (قبل 10; ارتفاع 800%)، 5 نتائج (قبل 0; جديد). هذه الأرقام كما تعلنها كل منصة. تُظهر سجلاتكم 34 عمليات شراء و6 استفسارات بين 2026-12-02 و2026-12-31. قيمة عمليات الشراء المسجلة 1,850 درهماً في المجموع. أظهرت المنصات 17 نتيجة، وتُظهر سجلاتكم 40. تحتسب كل جهة بطريقتها، لذلك لا نجمع بينهما. تقديرنا لأماكن لقاء عملائكم بكم في الطريق إلى الشراء أو الاستفسار، موزعاً بست طرق شائعة ومعروضاً كنطاق: فيسبوك وإنستغرام: نحو 59% إلى 71%؛ تيك توك: نحو 28% إلى 39%؛ أماكن أخرى: نحو 0% إلى 3%. يبيّن هذا الأماكن في الطريق، لا ما تسبب في الشراء أو الاستفسار. لا نستطيع القول كم جاء من هذا من الإعلانات. تُركت 3 سجلات: غير صالحة أو خارج هذا الشهر أو مكررة.
+-- roi record (words omitted) --
+{"state":"enough","from":"2026-12-02","to":"2026-12-31","purchases":34,"enquiries":6,"valueAed":1850,"otherCurrency":0,"left":3,"platformResults":17,"paths":102,"share":[{"place":"meta","low":59,"high":71},{"place":"tiktok","low":28,"high":39},{"place":"other","low":0,"high":3}],"recordFrom":"2027-01-02"}
+banned words in the client's message: none
+
+== 4 recorded, 6 customer paths (too few) ==
+records: 7 conversion records, 6 customer paths
+2027-01-01 ads-report:o1 slot=2026-12-02 state=done
+reports told: 1
+-- English --
+Your first month of ads is complete (2026-12-02 to 2026-12-31). Spent AED 2,870 of the AED 3,000 you approved. This month beside the 30 days before we started: Facebook and Instagram: 4,200 people reached (before 1,000; up 320%), 210 clicks (before 40; up 425%), 12 results (before 4; up 200%). TikTok: 3,000 people reached (before 500; up 500%), 90 clicks (before 10; up 800%), 5 results (before 0; new). These are the figures each platform reports. Your records show 3 purchases and 1 enquiry between 2026-12-02 and 2026-12-31. The purchases are recorded at AED 135 in all. The platforms showed 17 results; your records show 4. They count differently, so we do not add them. There are too few recorded customer paths to share the credit between places. There are too few results to tell from chance. We will look again after next month's figures. We cannot say how much of this came from the ads. 3 records were left out: not valid, outside this month or repeated.
+-- Arabic --
+اكتمل شهركم الأول من الإعلانات (2026-12-02 إلى 2026-12-31). صُرف 2,870 درهماً من 3,000 درهماً التي وافقتم عليها. هذا الشهر مقابل الثلاثين يوماً قبل أن نبدأ: فيسبوك وإنستغرام: 4,200 وصلنا إلى (قبل 1,000; ارتفاع 320%)، 210 نقرات (قبل 40; ارتفاع 425%)، 12 نتائج (قبل 4; ارتفاع 200%). تيك توك: 3,000 وصلنا إلى (قبل 500; ارتفاع 500%)، 90 نقرات (قبل 10; ارتفاع 800%)، 5 نتائج (قبل 0; جديد). هذه الأرقام كما تعلنها كل منصة. تُظهر سجلاتكم 3 عمليات شراء واستفسار واحد بين 2026-12-02 و2026-12-31. قيمة عمليات الشراء المسجلة 135 درهماً في المجموع. أظهرت المنصات 17 نتيجة، وتُظهر سجلاتكم 4. تحتسب كل جهة بطريقتها، لذلك لا نجمع بينهما. عدد مسارات العملاء المسجلة قليل جداً لتوزيع الفضل بين الأماكن. النتائج قليلة جداً فلا نستطيع تمييزها عن الصدفة. سننظر فيها مجدداً بعد أرقام الشهر القادم. لا نستطيع القول كم جاء من هذا من الإعلانات. تُركت 3 سجلات: غير صالحة أو خارج هذا الشهر أو مكررة.
+-- roi record (words omitted) --
+{"state":"few","from":"2026-12-02","to":"2026-12-31","purchases":3,"enquiries":1,"valueAed":135,"otherCurrency":0,"left":3,"platformResults":17,"paths":5,"share":[],"recordFrom":"2027-01-02"}
+banned words in the client's message: none
+
+== nothing recorded ==
+records: none kept for this order
+2027-01-01 ads-report:o1 slot=2026-12-02 state=done
+reports told: 1
+-- English --
+Your first month of ads is complete (2026-12-02 to 2026-12-31). Spent AED 2,870 of the AED 3,000 you approved. This month beside the 30 days before we started: Facebook and Instagram: 4,200 people reached (before 1,000; up 320%), 210 clicks (before 40; up 425%), 12 results (before 4; up 200%). TikTok: 3,000 people reached (before 500; up 500%), 90 clicks (before 10; up 800%), 5 results (before 0; new). These are the figures each platform reports. Sales and enquiries are not measurable yet: no valid record of them was found for this month. To make it measurable, you will record each sale and enquiry, and how each customer heard of you, from 2027-01-02; we will read it after four weeks.
+-- Arabic --
+اكتمل شهركم الأول من الإعلانات (2026-12-02 إلى 2026-12-31). صُرف 2,870 درهماً من 3,000 درهماً التي وافقتم عليها. هذا الشهر مقابل الثلاثين يوماً قبل أن نبدأ: فيسبوك وإنستغرام: 4,200 وصلنا إلى (قبل 1,000; ارتفاع 320%)، 210 نقرات (قبل 40; ارتفاع 425%)، 12 نتائج (قبل 4; ارتفاع 200%). تيك توك: 3,000 وصلنا إلى (قبل 500; ارتفاع 500%)، 90 نقرات (قبل 10; ارتفاع 800%)، 5 نتائج (قبل 0; جديد). هذه الأرقام كما تعلنها كل منصة. المبيعات والاستفسارات غير قابلة للقياس بعد: لم نجد سجلاً صالحاً لها لهذا الشهر. لجعلها قابلة للقياس، ستسجلون كل عملية بيع واستفسار وكيف عرفكم كل عميل، ابتداءً من 2027-01-02؛ وسنقرأ ذلك بعد أربعة أسابيع.
+-- roi record (words omitted) --
+{"state":"none","from":"2026-12-02","to":"2026-12-31","purchases":0,"enquiries":0,"valueAed":null,"otherCurrency":0,"left":0,"platformResults":17,"paths":0,"share":[],"recordFrom":"2027-01-02"}
+banned words in the client's message: none

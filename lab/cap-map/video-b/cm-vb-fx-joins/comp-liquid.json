@@ -1,0 +1,79 @@
+{
+  "title": "Filter join proof liquid",
+  "canvas": {
+    "width": 1080,
+    "height": 1920,
+    "fps": 30,
+    "frames": 46
+  },
+  "safe": {
+    "top": 269,
+    "bottom": 672,
+    "left": 65,
+    "right": 65
+  },
+  "fonts": [
+    {
+      "id": "plex",
+      "lang": "en",
+      "weight": 400,
+      "scale": 1,
+      "file": "../../../../packages/studio/assets/fonts/IBMPlexSans-Regular.woff2"
+    }
+  ],
+  "sources": [
+    {
+      "id": "villa",
+      "kind": "photograph",
+      "path": "../../../../packages/studio/assets/media/villa.jpg"
+    },
+    {
+      "id": "sky",
+      "kind": "photograph",
+      "path": "../../../../packages/studio/assets/media/skyline.jpg"
+    }
+  ],
+  "tracks": [
+    {
+      "id": "t",
+      "clips": [
+        {
+          "id": "a",
+          "component": "picture",
+          "from": 0,
+          "to": 31,
+          "props": {
+            "source": "sky",
+            "push": 1
+          }
+        },
+        {
+          "id": "b",
+          "component": "picture",
+          "from": 12,
+          "to": 45,
+          "props": {
+            "source": "villa",
+            "push": 1
+          }
+        }
+      ]
+    }
+  ],
+  "joins": [
+    {
+      "id": "j",
+      "kind": "liquid",
+      "out": "a",
+      "in": "b",
+      "at": 12,
+      "frames": 20,
+      "props": {
+        "seed": 11,
+        "softness": 0.1,
+        "blobs": 1,
+        "warp": 36
+      }
+    }
+  ]
+}

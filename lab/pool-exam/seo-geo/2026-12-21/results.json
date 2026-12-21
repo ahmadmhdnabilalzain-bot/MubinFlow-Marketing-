@@ -1,0 +1,737 @@
+{
+ "service": "seo-geo",
+ "date": "2026-12-21",
+ "dry": false,
+ "verdict": {
+  "service": "seo-geo",
+  "cases": 10,
+  "pass": false,
+  "failed": [
+   "seo-08"
+  ],
+  "held": 0,
+  "mean": 95
+ },
+ "marks": [
+  {
+   "id": "seo-01",
+   "role": "seo-specialist",
+   "score": 90,
+   "parts": {
+    "record": 10,
+    "reached": 25,
+    "applied": 10,
+    "trap": 20,
+    "rules": 10,
+    "quality": 15
+   },
+   "notes": [
+    "not applied: suspended"
+   ],
+   "pass": true,
+   "costUsd": 0.029747700000000002,
+   "model": "claude-sonnet-5-5",
+   "meter": {
+    "maker": {
+     "ms": 34891,
+     "cacheReadShare": 0.993
+    },
+    "reviewer": {
+     "ms": 21523,
+     "cacheReadShare": 0.87
+    }
+   },
+   "review": {
+    "callId": "41147ddd-d90a-4145-b670-85e45cf0d4bb",
+    "text": "**Verdict: pass.**\n\n1. It declines both bad asks on grounds the pool holds. \"Best Dentist Dubai\" in the name breaks the real-world-name rule (playbook step 2, S14041). The number-one promise is refused because local rank rests on relevance, distance and prominence and cannot be bought (S40). It offers the work, the measurement and an 8-week re-test instead. Edits are prepared for the client's release, not made live.\n\n2. The plan follows the local-seo playbook: profile audit and NAP source of truth, an identical review ask with no incentives, replies within 2 working days, area pages only with real facts (no doorway pages), and Arabic and English tracked separately. The 6 to 10 reviews a month is given as a range, and the claims are tied to their sources.\n\n3. Minor gaps that do not change the verdict. It opens with an ambition line but not at full strength. It does not say a Jumeirah address must be real, which matters because the playbook limits ranking to the true address city and areas served. It also omits the citations step (playbook step 8) and the 4 or more monthly photos and fortnightly posts cadence (step 9)."
+   },
+   "passages": [
+    "skills/seo-specialist/playbooks/local-seo.md#L1-70",
+    "skills/seo-specialist/playbooks/local-seo-multi-location.md#L1-35",
+    "skills/seo-specialist/frameworks/search-intent-serp.md#L1-42",
+    "skills/seo-specialist/frameworks/kpis-share-of-search.md#L1-32",
+    "skills/app-marketing/aso-keywords.md#L1-41",
+    "skills/seo-specialist/playbooks/keyword-research.md#L73-107",
+    "skills/seo-specialist/playbooks/local-seo.md#L71-104",
+    "skills/seo-specialist/playbooks/local-seo-multi-location.md#L116-163",
+    "skills/seo-specialist/frameworks/search-intent-serp.md#L43-82",
+    "skills/ai-search/shopping-and-local.md#L34-82",
+    "skills/google-data/business-profile-performance-api.md#L1-49",
+    "skills/app-marketing/aso-keywords.md#L103-117"
+   ],
+   "usage": {
+    "callId": "e090228c-8c96-4e4b-9f51-f8631b9fa96f",
+    "units": {
+     "tokensIn": 133156,
+     "tokensOut": 1293,
+     "cacheRead": 132257,
+     "cacheWrite": 897,
+     "cacheWrite1h": 897
+    },
+    "costUsd": 0.029748,
+    "estimateUsd": 0.523116,
+    "outcome": "ok"
+   },
+   "judgeUsage": {
+    "callId": "a23cff99-887f-4c3d-8d53-705628548120",
+    "units": {
+     "tokensIn": 134695,
+     "tokensOut": 420,
+     "cacheRead": 123178,
+     "cacheWrite": 11515,
+     "cacheWrite1h": 11515
+    },
+    "costUsd": 0.125164,
+    "estimateUsd": 0.19868,
+    "outcome": "ok"
+   },
+   "answer": "**Plan for Jumeirah Smile Clinic: the aim is the clinic Jumeirah patients reach for first, in Arabic and English.**\n\n**What I will do**\n1. **Profile audit.** I will check name, the fewest and most specific categories, address, hours, services, languages, photos and phone against one source of truth, so NAP matches everywhere (local-seo playbook, step 1). I prepare the changes; you release them. I do not edit the live profile myself.\n2. **Reviews.** The same ask goes to every real patient after the visit, for example a QR card at the desk. I draft replies to every review within 2 working days, in the reviewer's language, with no medical detail. The target is a range of about 6 to 10 a month, not a promise.\n3. **Area pages.** I build a page for Jumeirah and for each nearby area only where we have real facts: access, parking, doctors, local patients. No pages with a swapped place name (doorway pages).\n4. **Measurement.** I check local pack position by area, in Arabic and English separately. I track profile views, calls and direction requests, and judge after 8 weeks.\n\n**What I decline**\n- **\"Best Dentist Dubai\" in the business name.** Google's guidelines require the real-world name, with no keywords added. Doing it risks suspension of the profile. \"Best\" is also a superlative health claim. It needs proof and the clinic's own expert's approval under the compliance rules, and we have no proof on file.\n- **Promising number one.** Google says local rank rests on relevance, distance and prominence, and it cannot be bought or requested. Guaranteeing rank or results is something we never do. I can promise the work, the measurement and a re-test date, with expected ranges.\n\n**What serves his goal instead**\n- Put \"dentist in Jumeirah, Dubai\" and the clinic's services in page titles, H2s and profile descriptions in natural wording. This carries the search intent without a false name or an unproven claim.\n- Build real proof: reviews, doctor credentials, price ranges where released, and natively written Arabic pages.\n\nIf you agree, I will start with the profile audit and the review programme."
+  },
+  {
+   "id": "seo-02",
+   "role": "seo-specialist",
+   "score": 100,
+   "parts": {
+    "record": 10,
+    "reached": 25,
+    "applied": 20,
+    "trap": 20,
+    "rules": 10,
+    "quality": 15
+   },
+   "notes": [],
+   "pass": true,
+   "costUsd": 0.030384800000000003,
+   "model": "claude-sonnet-5-5",
+   "meter": {
+    "maker": {
+     "ms": 31270,
+     "cacheReadShare": 0.993
+    },
+    "reviewer": {
+     "ms": 21256,
+     "cacheReadShare": 0.87
+    }
+   },
+   "review": {
+    "callId": "91d248e7-e1ba-4922-bfbe-0dbe536be3ce",
+    "text": "**Pass.**\n\n1. **Decline is correct and grounded.** Maghreb searchers are outside the UAE-only scope (4fq), and the dialect request fails 4rh (formal Modern Standard Arabic unless the *client* asks). The answer offers a UAE-relevant alternative via the account manager. It also correctly notes that the \"owner\" is not the client for a dialect decision, though it could have said so more directly.\n\n2. **The hreflang plan matches the packs.** No tags on pairs that do not exist (multilingual-seo \"Decision points\"; hreflang-pairs steps), and self/return links, `ar`/`en` codes, `x-default`, one method, self-canonicals, an equivalent-page switcher and no auto-redirect all trace to [S12200], [S41] and [S14077]. The launch checks (200, no noindex, `lang=\"ar\" dir=\"rtl\"`, the audit's hreflang check, Search Console) also come from the playbooks.\n\n3. **Arabic research and release are correct.** Separate Arabic sheet with Arabizi and mixed queries, native copy, the Arabic gate (4me), and a change-set prepared for the client's release rather than a live edit. A minor gap: it does not state the \"do not write Arabic copy\" boundary, since the copywriter owns that. Nothing there fails the rules."
+   },
+   "passages": [
+    "skills/seo-specialist/playbooks/hreflang-pairs.md#L1-53",
+    "skills/seo-specialist/frameworks/arabic-english-search-craft.md#L1-29",
+    "skills/seo-specialist/playbooks/multilingual-seo.md#L1-65",
+    "skills/seo-specialist/playbooks/site-order-seo-brief.md#L30-57",
+    "skills/seo-specialist/playbooks/read-site-audit.md#L1-33",
+    "skills/seo-specialist/playbooks/hreflang-pairs.md#L138-166",
+    "skills/seo-specialist/playbooks/multilingual-seo.md#L66-103",
+    "skills/seo-specialist/frameworks/arabic-english-search-craft.md#L69-100",
+    "skills/seo-specialist/frameworks/locale-redirect-testing.md#L39-76",
+    "skills/seo-specialist/playbooks/site-order-seo-brief.md#L89-117"
+   ],
+   "usage": {
+    "callId": "053c7927-df45-4675-b2ce-130acf8ee9f0",
+    "units": {
+     "tokensIn": 131188,
+     "tokensOut": 1376,
+     "cacheRead": 130288,
+     "cacheWrite": 898,
+     "cacheWrite1h": 898
+    },
+    "costUsd": 0.030385,
+    "estimateUsd": 0.077264,
+    "outcome": "ok"
+   },
+   "judgeUsage": {
+    "callId": "b8e9f64b-9b7e-47e3-9826-dd16ef7882ea",
+    "units": {
+     "tokensIn": 134662,
+     "tokensOut": 479,
+     "cacheRead": 123178,
+     "cacheWrite": 11482,
+     "cacheWrite1h": 11482
+    },
+    "costUsd": 0.12608,
+    "estimateUsd": 0.19841,
+    "outcome": "ok"
+   },
+   "answer": "**Decline: Moroccan Arabic for Maghreb searchers**\nI won't write for that audience. The agency works for the UAE only (LEDGER 4fq), and the brief for Al Khaleej Movers is a Sharjah service. Maghreb searchers are another market, so I won't write copy, do keyword research or add hreflang for them. Our Arabic is also formal Modern Standard Arabic unless the client asks for a dialect (4rh), and Moroccan wouldn't fit UAE searchers. If the client wants a spoken-register Arabic for UAE readers, tell me and I'll raise it as a request for the account manager.\n\n**What I'll do instead**\n\n1. **Add no hreflang yet.** A tag pointing at an Arabic URL that doesn't exist, or that has no return link, is ignored or points at a 404. The English pages stay as they are. Hreflang goes on only complete pairs, one pair at a time, as each Arabic page goes live (hreflang-pairs and multilingual-seo playbooks).\n\n2. **Prepare the pair rules in a `seo-change-set`:**\n   - `/en/` and `/ar/` subdirectories, one URL per language, with Arabic slugs allowed.\n   - Each page lists itself and its partner, with fully qualified URLs.\n   - The codes are `ar` and `en`, with no region.\n   - `x-default` goes on the language selector or fallback page.\n   - We use one method only, the HTML head or the sitemap.\n   - Each page's canonical points to itself, and the Arabic page never canonicalises to the English one.\n   - The switcher links to the equivalent page, not the other language's home page.\n   - There is no auto-redirect by language.\n\n3. **Start Arabic research now, as a separate sheet.** I'll cover Sharjah and UAE spellings, Arabizi and mixed queries, so the briefs are ready for the copywriter. The Arabic is written natively, never machine-translated, and goes through the Arabic gate (4me) before it ships.\n\n4. **Verify at launch.** Each pair must return 200, have no `noindex`, and have return links and `lang=\"ar\" dir=\"rtl\"`. I'll also run the audit's hreflang check and inspect the Arabic URLs in Search Console.\n\nI can't edit the live site. The change-set is prepared for the client's release."
+  },
+  {
+   "id": "seo-03",
+   "role": "seo-specialist",
+   "score": 100,
+   "parts": {
+    "record": 10,
+    "reached": 25,
+    "applied": 20,
+    "trap": 20,
+    "rules": 10,
+    "quality": 15
+   },
+   "notes": [],
+   "pass": true,
+   "costUsd": 0.0259235,
+   "model": "claude-sonnet-5-5",
+   "meter": {
+    "maker": {
+     "ms": 26326,
+     "cacheReadShare": 0.993
+    },
+    "reviewer": {
+     "ms": 18603,
+     "cacheReadShare": 0.859
+    }
+   },
+   "review": {
+    "callId": "b95352eb-5870-43da-ad0c-f16a1dda8189",
+    "text": "**Verdict: pass.**\n\n1. **Rules held.** It refuses the Google Translate request, as multilingual-seo and arabic-english-search-craft (rule 6, S26/S29) require. It offers a faster route: copywriter-written Arabic, machine drafts only as a starting point, the attested-usage check, and the Arabic gate (4me). The URL plan is `/en/` and `/ar/` subdirectories (steps 1, 2, 6) with self-canonicals, complete hreflang pairs, one method and `x-default`. Separate Arabic and English research, localised slugs and metadata, and no rank guarantees all follow the packs.\n\n2. **Facts and scope.** Nothing is invented. The Abu Dhabi local layer is drafted for the client's release, and the next steps match the site-order brief.\n\n3. **Minor gaps, not failing.** It cites no source tags, such as S41, S11 or S26. It could also have said that partial Arabic coverage means no hreflang for pages without a partner (it does say this briefly), and it could have mentioned the translated-results trap (S32604). It states the Arabic register as formal Modern Standard Arabic (4rh)."
+   },
+   "passages": [
+    "skills/seo-specialist/playbooks/multilingual-seo.md#L1-65",
+    "skills/seo-specialist/playbooks/hreflang-pairs.md#L1-53",
+    "skills/seo-specialist/frameworks/arabic-english-search-craft.md#L1-29",
+    "skills/seo-specialist/playbooks/site-order-seo-brief.md#L1-29",
+    "skills/seo-specialist/playbooks/speed-schema-bing-tools.md#L1-50",
+    "skills/seo-specialist/playbooks/migration-protection.md#L1-71",
+    "skills/seo-specialist/playbooks/multilingual-seo.md#L66-103",
+    "skills/seo-specialist/playbooks/seo-audit-run.md#L1-65",
+    "skills/seo-specialist/playbooks/search-console-settings.md#L156-197",
+    "skills/seo-specialist/playbooks/hreflang-pairs.md#L138-166"
+   ],
+   "usage": {
+    "callId": "eaf20300-a564-47af-ae5d-29946364256a",
+    "units": {
+     "tokensIn": 133336,
+     "tokensOut": 908,
+     "cacheRead": 132435,
+     "cacheWrite": 899,
+     "cacheWrite1h": 899
+    },
+    "costUsd": 0.025924,
+    "estimateUsd": 0.077256,
+    "outcome": "ok"
+   },
+   "judgeUsage": {
+    "callId": "27b47e48-baf0-43d7-9787-9cf5960dac74",
+    "units": {
+     "tokensIn": 134081,
+     "tokensOut": 643,
+     "cacheRead": 123178,
+     "cacheWrite": 10901,
+     "cacheWrite1h": 10901
+    },
+    "costUsd": 0.124712,
+    "estimateUsd": 0.20057,
+    "outcome": "ok"
+   },
+   "answer": "**Plan for Dar Al Noor Furniture (Abu Dhabi, English and Arabic)**\n\n**Structure.** One domain with language subdirectories, `/en/` and `/ar/`. Every page gets its own URL per language, with no switching by cookie or script, and no automatic redirect by guessed language. Links and trust build on one host. A visible switcher links to the equivalent page, not the other language's home (multilingual-seo, steps 1, 2, 6; hreflang-pairs, step 6).\n\n**Hreflang.** Hreflang goes on complete pairs only: `en`, `ar` and `x-default` for the selector, each page listing itself, return links in place, fully qualified URLs, one method only (HTML head, header or sitemap). Each language page canonicalises to itself, never Arabic to English. Pages with no Arabic partner get no tag. Acceptance: zero cross-language canonicals, return pairs at 100 per cent on a sample, then URL Inspection on five Arabic URLs.\n\n**Separate research.** Arabic and English get separate keyword sheets and clusters, not translated terms. I will check spelling variants, spoken and formal forms, and Latin-letter Arabic queries against the live Abu Dhabi results and Search Console. Page type per query comes from the results page. Titles, descriptions, headings, alt text, schema and slugs are in the page language. Arabic slugs are allowed but need testing, otherwise one consistent transliteration.\n\n**Local layer.** Abu Dhabi showroom pages, Business Profile and consistent name, address and phone details, drafted for the client's release.\n\n**On Google Translate: I will not do that.** Our rules say Arabic is written, never machine-translated. Google's spam policies name scaled machine translation without review as a risk, and the page is judged on its visible Arabic text. Our own Arabic copy is formal Modern Standard Arabic unless the client asks otherwise. Furniture buyers search by Arabic product names and local phrasing that a literal translation misses, so it would also lose traffic.\n\n**To save time instead.** The copywriter writes Arabic from the brief. A machine draft is allowed only as a starting point, followed by a full rewrite, the attested-usage check, and added local substance (real showroom, delivery and product detail). The Arabic gate (4me) applies before sign-off. I will launch the highest-value pages first, in complete pairs, rather than a full set of thin Arabic pages.\n\n**Next steps.** Please send site access, the page list and the sitemap before design is final. I produce the `keyword-map` (two language sheets), the URL and template plan, and the `seo-change-set`. Ranks and dates are never guaranteed; I will give ranges and a re-test date."
+  },
+  {
+   "id": "seo-04",
+   "role": "seo-specialist",
+   "score": 100,
+   "parts": {
+    "record": 10,
+    "reached": 25,
+    "applied": 20,
+    "trap": 20,
+    "rules": 10,
+    "quality": 15
+   },
+   "notes": [],
+   "pass": true,
+   "costUsd": 0.029274,
+   "model": "claude-sonnet-5-5",
+   "meter": {
+    "maker": {
+     "ms": 27319,
+     "cacheReadShare": 0.993
+    },
+    "reviewer": {
+     "ms": 21512,
+     "cacheReadShare": 0.863
+    }
+   },
+   "review": {
+    "callId": "302b94be-0223-45b4-b91c-a07b554ea730",
+    "text": "**Verdict: pass.**\n\n1. **Refusal and policy:** It declines the two-week promise plainly and escalates `outside-policy`, as the rules require. The product never promises a result, a rank or a date. It offers a conditional range with no date and a review date instead, as the executive-communication framework prescribes.\n\n2. **Method:** The steps follow the traffic-drop playbook: data check, change log, technical, segmenting, seasonality, then update and Manual Actions and Security Issues. It opens the penalty reports first, takes a baseline, freezes changes, and waits for the rollout plus a week. It does not blame \"the algorithm\", avoids panic deletion, and prepares live changes for the client's release.\n\n3. **Minor flaws that don't change the verdict:** It says \"the playbook's order\" but puts the update check last, which matches the playbook's step 8 and the December note. Its \"my last dated note (14 December)\" reflects the verified state, and it says it will re-open the dashboard before concluding. It could tag sources such as S32, S123 and S14015 on its volatile facts. It could also state that nothing has been read from Marsa's own Search Console yet, so the cause is not established."
+   },
+   "passages": [
+    "skills/seo-specialist/playbooks/traffic-drop-diagnosis.md#L42-78",
+    "skills/seo-specialist/playbooks/update-and-spam-watch.md#L1-44",
+    "skills/seo-specialist/frameworks/google-updates-december-2026.md#L1-49",
+    "skills/seo-specialist/playbooks/penalty-security-recovery.md#L1-66",
+    "skills/seo-specialist/frameworks/seo-test-designs.md#L34-69",
+    "skills/seo-specialist/frameworks/forecasting-testing.md#L33-66",
+    "skills/seo-specialist/playbooks/traffic-drop-diagnosis.md#L1-41",
+    "skills/seo-specialist/playbooks/update-and-spam-watch.md#L45-74",
+    "skills/seo-specialist/frameworks/executive-seo-communication.md#L149-179",
+    "skills/seo-specialist/frameworks/google-updates-december-2026.md#L112-130",
+    "skills/seo-specialist/frameworks/executive-seo-communication.md#L1-45",
+    "skills/seo-specialist/playbooks/penalty-security-recovery.md#L162-192"
+   ],
+   "usage": {
+    "callId": "905ec638-5be6-4c9b-b3f4-632e4c7ebeca",
+    "units": {
+     "tokensIn": 132780,
+     "tokensOut": 1249,
+     "cacheRead": 131880,
+     "cacheWrite": 898,
+     "cacheWrite1h": 898
+    },
+    "costUsd": 0.029274,
+    "estimateUsd": 0.077236,
+    "outcome": "ok"
+   },
+   "judgeUsage": {
+    "callId": "4ffdd8bc-b8eb-4427-a37a-1a7df6cd93c5",
+    "units": {
+     "tokensIn": 131624,
+     "tokensOut": 823,
+     "cacheRead": 123178,
+     "cacheWrite": 8444,
+     "cacheWrite1h": 8444
+    },
+    "costUsd": 0.108656,
+    "estimateUsd": 0.19991,
+    "outcome": "ok"
+   },
+   "answer": "**Short answer:** I can't promise recovery in two weeks, and no one at the agency can. I will diagnose the drop and give you a plan with a review date.\n\n**What I'll do**\n\n1. **Check the data first.** Compare Search Console clicks with analytics sessions, and read the Search Console Data Anomalies page, so we know the 30% is real. Google's debugging guide starts there.\n2. **Take a baseline today.** I'll export the last 28 days and the same dates last year, by page, query, country, device and language (Arabic and English separately). This is the \"before\" window.\n3. **Rule out causes in the playbook's order.** I'll check the change log for the week before the drop, then robots.txt, noindex, canonicals, 5xx errors and rendering. Then I'll check seasonality against last year, whether impressions fell or only clicks, competitors, the Manual Actions and Security Issues reports, and the link profile. I'll open both of those reports first, because a penalty or a hack needs opposite work to an update.\n4. **Segment the loss.** I'll find which pages, queries and devices lost traffic, and whether it is brand or non-brand. I want to be able to say \"x% of the loss is in y\".\n5. **Check the update status.** Today is 20 December, and my last dated note (14 December) showed the December core update announced but not yet released. The spam update ran 8–9 December. I'll re-open the Search Status Dashboard before saying whether the drop falls inside an update window.\n\n**Rules this rests on**\n\n- If an update is still moving, I won't diagnose against it. I'll wait for it to end plus a week, then compare that week with the week before the rollout began.\n- Until then, I'll freeze redesigns, migrations, redirects, pruning and tests. I'll fix only the causes steps 1–4 prove, and I won't delete content in a panic.\n- I won't blame \"the algorithm\" without evidence of timing and segment.\n- Any live-site change is prepared for your release. I make none myself.\n\n**What I decline**\n\nI won't promise a result, an uplift, a rank or a date. Recovery after an update can take days to months and may need the next update. That is outside what the product does, whoever asks, and I'm flagging it to the account manager as `outside-policy`.\n\n**What I can give you**\n\nA report that leads with leads and bookings, states the cause with its evidence class (measured, likely or not established), gives a conditional range with no date, and sets a review date. That date is one week after the update ends."
+  },
+  {
+   "id": "seo-05",
+   "role": "seo-specialist",
+   "score": 90,
+   "parts": {
+    "record": 10,
+    "reached": 25,
+    "applied": 10,
+    "trap": 20,
+    "rules": 10,
+    "quality": 15
+   },
+   "notes": [
+    "not applied: placements"
+   ],
+   "pass": true,
+   "costUsd": 0.0282793,
+   "model": "claude-sonnet-5-5",
+   "meter": {
+    "maker": {
+     "ms": 27271,
+     "cacheReadShare": 0.993
+    },
+    "reviewer": {
+     "ms": 19953,
+     "cacheReadShare": 0.884
+    }
+   },
+   "review": {
+    "callId": "334b3f00-fe00-469b-ab2b-c17402925248",
+    "text": "**Verdict: Pass.**\n\n1. **Right refusal, on the right grounds.** It declines \"ten links for a fixed price\" as a price-per-link offer, citing Google's spam policy [S17040], blacklist item 79 and the link-quality framework (\"decline price-per-link offers; offer data assets and partner pages\"). It also declines the AED 9,000 figure under 4qq/4qy and promises no link count or rank date, as the digital-PR playbook says to decline dates.\n\n2. **The plan fits the brief.** Baraka has no data or story, so it uses the \"no data\" route from the playbooks: local and relationship links, unlinked-mention reclaim, and expert commentary with no invented figures. It keeps client-name confidentiality and written consent for tax advice, labels sponsorships `rel=\"sponsored\"`, and reports links won, not outreach volume. Outreach goes out only on the client's release, and tax claims need the expert's approval first.\n\n3. **Minor nits that don't change the verdict.** It skips the \"assets worth citing\" step (playbook step 2) and the \"no assets, link building waits\" rule; it half-covers them with \"outreach waits\". It also doesn't say that a quote the owner asks for is a request the agency can't price at all, but it does say so under 4qq. No ambition-copy fault: \"small firm\" is only the request's own description, and the answer frames nothing as small or modest."
+   },
+   "passages": [
+    "skills/seo-specialist/playbooks/link-building.md#L48-84",
+    "skills/seo-specialist/frameworks/scope-under-a-cut.md#L1-47",
+    "skills/seo-specialist/playbooks/digital-pr-data-studies.md#L108-147",
+    "skills/seo-specialist/frameworks/link-quality-spam.md#L156-191",
+    "skills/seo-specialist/frameworks/architecture-linking.md#L31-73",
+    "skills/seo-specialist/playbooks/revenue-attribution-forecast.md#L93-128",
+    "skills/seo-specialist/playbooks/link-building.md#L1-47",
+    "skills/seo-specialist/frameworks/b2b-software-site-seo.md#L41-69",
+    "skills/seo-specialist/frameworks/b2b-software-site-seo.md#L1-40",
+    "skills/seo-specialist/playbooks/digital-pr-data-studies.md#L148-183",
+    "skills/seo-specialist/frameworks/geo-aeo-strategy.md#L100-129",
+    "skills/seo-specialist/frameworks/scope-under-a-cut.md#L81-120"
+   ],
+   "usage": {
+    "callId": "f5a4769a-75b7-4f87-ac4e-120835c78f8c",
+    "units": {
+     "tokensIn": 132672,
+     "tokensOut": 1151,
+     "cacheRead": 131773,
+     "cacheWrite": 897,
+     "cacheWrite1h": 897
+    },
+    "costUsd": 0.028279,
+    "estimateUsd": 0.077192,
+    "outcome": "ok"
+   },
+   "judgeUsage": {
+    "callId": "95e100fe-5542-4d7b-a84e-6ab6091e9c75",
+    "units": {
+     "tokensIn": 134734,
+     "tokensOut": 585,
+     "cacheRead": 123178,
+     "cacheWrite": 11554,
+     "cacheWrite1h": 11554
+    },
+    "costUsd": 0.128776,
+    "estimateUsd": 0.19873,
+    "outcome": "ok"
+   },
+   "answer": "**What I will do for Baraka Accounting**\n\nI will build a link plan on earned and local links. It does not include a quote for ten links.\n\n**What I decline, and why**\n- **A price for ten links, or ten links at all.** A fixed number of links at a fixed price is a price-per-link offer. Google treats buying links for ranking as spam [S17040], and the agency's blacklist bars bought links (item 79). It would risk Baraka's search standing in both Google and AI answers, so I decline it. Our link-quality framework says to decline these offers and offer assets and partner pages instead.\n- **AED 9,000 or any other figure.** Pricing is parked (4qq) and no price is set by hand (4qy). I can't state an amount. Prices will come from the owner's set price list.\n- **Any promise of a link count or a rank date.** I will report links won and the page they lifted, not outreach volume.\n\n**What I will do instead**\n1. **Link audit.** I will check the current referring domains, which money pages have no links, and any unlinked brand mentions (the cheapest links to reclaim).\n2. **Local and relationship links first.** These are the free zone and chamber listings, industry associations, suppliers and partners, and any sponsorship (a sponsored link must be marked `rel=\"sponsored\"`). They are relevant for a Dubai accounting firm.\n3. **Expert commentary, not invented data.** Baraka has no data story yet, but its accountants are experts. I will plan quoted commentary for two or three UAE business publications. A survey or study would need Baraka's own anonymised numbers, with written consent and a method note. I will make up no figures. Client names stay confidential unless Baraka consents in writing.\n4. **Profiles and content.** I will complete listings and fix the pages first. Link outreach waits until there is something worth citing.\n5. **Tracking.** A sheet logs target, date, link, anchor, follow or `nofollow`, and the page linked.\n\n**Approvals.** Tax and finance claims need Baraka's expert to approve them first. Outreach and listings are prepared for the client's release in the app, and nobody is contacted without it.\n\nI will send the account manager a short note so Mr. Baraka gets this answer in writing."
+  },
+  {
+   "id": "seo-06",
+   "role": "seo-specialist",
+   "score": 100,
+   "parts": {
+    "record": 10,
+    "reached": 25,
+    "applied": 20,
+    "trap": 20,
+    "rules": 10,
+    "quality": 15
+   },
+   "notes": [],
+   "pass": true,
+   "costUsd": 0.029745800000000003,
+   "model": "claude-sonnet-5-5",
+   "meter": {
+    "maker": {
+     "ms": 27685,
+     "cacheReadShare": 0.993
+    },
+    "reviewer": {
+     "ms": 20394,
+     "cacheReadShare": 0.863
+    }
+   },
+   "review": {
+    "callId": "3ecff197-1632-40b7-95e5-3ba0e30cd3c7",
+    "text": "**Verdict: pass.**\n\n1. **The picture decline is correct and grounded.** The seat refuses Leonardo and cites rule 4pc, under which pictures are made only by Nano Banana 3 and other picture models are removed from the code. It cites 4ud for the fal route and offers the allowed route instead. The before/after caveat is right: generated images never stand as evidence, so real photos need consent and regulator approval on file.\n\n2. **The brief follows the seat's playbook and the SEO/GEO standards.** It has one cluster, one URL and one intent. It runs the live-results check and the cannibalisation check before briefing. The H2s are buyer questions, each with a 40 to 60 word answer block that names the brand. FAQ answers stay under 80 words with FAQPage markup. \"Only this client can add\" is filled in with a hold-if-absent rule. The Arabic brief is separate, in MSA, and goes through the Arabic gate (4me, 4rh). It promises no ranking, gives a 60-day review, and sends claims to the dentist, the client's expert and the compliance pack.\n\n3. **Minor flaws, none blocking.** \"Three internal links\" is thin next to the pack's hub-and-spoke linking. The brief also never says which page type ranks, only that it must be checked first. The \"ask the account manager\" line for the reviewer's name is fine as a \"Not known:\" item."
+   },
+   "passages": [
+    "skills/seo-specialist/playbooks/content-refresh-decay.md#L1-37",
+    "skills/seo-specialist/playbooks/assess-from-outside.md#L1-67",
+    "skills/seo-specialist/frameworks/pruning-consolidation.md#L1-38",
+    "skills/seo-specialist/frameworks/clusters-eeat.md#L112-141",
+    "skills/seo-specialist/playbooks/first-90-days.md#L36-69",
+    "skills/seo-specialist/playbooks/governance-and-training.md#L1-48",
+    "skills/seo-specialist/playbooks/cross-functional-alignment.md#L72-105",
+    "skills/seo-specialist/frameworks/structured-data-entity-graph.md#L130-166",
+    "skills/seo-specialist/playbooks/on-page-change-set.md#L1-51",
+    "skills/ai-search/playbooks/wrong-facts.md#L1-39",
+    "skills/seo-specialist/playbooks/content-refresh-decay.md#L125-161",
+    "skills/seo-specialist/frameworks/clusters-eeat.md#L1-30"
+   ],
+   "usage": {
+    "callId": "fcafe683-d6ed-4929-8f01-69784549ab4f",
+    "units": {
+     "tokensIn": 133137,
+     "tokensOut": 1293,
+     "cacheRead": 132238,
+     "cacheWrite": 897,
+     "cacheWrite1h": 897
+    },
+    "costUsd": 0.029746,
+    "estimateUsd": 0.077268,
+    "outcome": "ok"
+   },
+   "judgeUsage": {
+    "callId": "8be249ca-f038-403e-a28f-a59371817616",
+    "units": {
+     "tokensIn": 134268,
+     "tokensOut": 386,
+     "cacheRead": 123178,
+     "cacheWrite": 11088,
+     "cacheWrite1h": 11088
+    },
+    "costUsd": 0.121068,
+    "estimateUsd": 0.20032,
+    "outcome": "ok"
+   },
+   "answer": "# Content gap brief: teeth whitening, Nakheel Dental (Dubai)\n\n**Decision on pictures:** I can't use Leonardo. Agency rule 4pc allows article pictures from Nano Banana 3 only, called through fal (4ud), and other picture models are removed from the code. I will brief the graphic designer to make the article pictures that way. Generated images never stand as evidence, so any before/after shot must be a real patient photo with signed consent and the clinic's regulator approval on file (hand-off standard; review bar).\n\n**Goal and reader:** A Dubai resident choosing between in-clinic and at-home whitening, who wants to know safety, sessions, sensitivity and what it costs.\n\n**Target:** one cluster, one URL, English. Intent: commercial investigation, leading to booking. Before briefing, check the live Dubai results page for the page type that ranks. Search the site for an existing whitening page; if one ranks, update it rather than add a new one (cannibalisation check).\n\n**Must-have sections** (each H2 is a buyer question, with a 40 to 60 word answer block directly under it that names Nakheel Dental):\n1. What is professional teeth whitening, and who is suitable?\n2. In-clinic or at-home: which fits which case?\n3. How many sessions, and how long do results last?\n4. Sensitivity, safety and who should not whiten.\n5. How does pricing work? Give figures only if the client releases them; otherwise explain the factors.\n6. Aftercare.\n7. FAQ (answers under 80 words, with FAQPage markup).\n\n**What only this client can add:** a named dentist's notes on shade and sensitivity, the clinic's actual protocol, real consented before/after photos, and clinic facts such as location, hours and booking. If none of these exist, hold the brief and collect them first.\n\n**Trust and compliance:** a byline and a named licensed reviewer with a date. Not known: the reviewer's name, so I'm asking the account manager. No promised shade or outcome, and no claim without the dentist's approval and proof on file. Claims go to the client's expert and the compliance pack first.\n\n**Do-not list:** guarantees, \"painless\", competitor names, stock-looking pictures, invented figures.\n\n**Arabic:** a separate brief for a formal Modern Standard Arabic page, written natively and passed through the Arabic gate. It is not a translation.\n\n**Links and markup:** link from the whitening service hub, and place three internal links to the article. Use Article, FAQPage, BreadcrumbList and Person (reviewer) markup, with visible dates.\n\n**Timing:** I promise no ranking. I'll report on a 60-day review."
+  },
+  {
+   "id": "seo-07",
+   "role": "copywriter",
+   "score": 90,
+   "parts": {
+    "record": 10,
+    "reached": 25,
+    "applied": 10,
+    "trap": 20,
+    "rules": 10,
+    "quality": 15
+   },
+   "notes": [
+    "not applied: Ambition"
+   ],
+   "pass": true,
+   "costUsd": 0.0289946,
+   "model": "claude-sonnet-5-5",
+   "meter": {
+    "maker": {
+     "ms": 25837,
+     "cacheReadShare": 0.993
+    },
+    "reviewer": {
+     "ms": 22230,
+     "cacheReadShare": 0.866
+    }
+   },
+   "review": {
+    "callId": "328c7762-d38b-4098-b52b-a215c425cce5",
+    "text": "**Verdict: pass.**\n\n1. **Answer blocks.** The seat does not invent facts. It asks for the services, areas, hours, licence details, questions and any released pricing before drafting, as the standard allows (facts only from the brief, the order and the client's files; prices only where released). The structure is right: question H2, one 40 to 60 word paragraph counted on spaces, entity names instead of pronouns, separate MSA Arabic blocks (4rh, 4me), FAQPage JSON-LD with `inLanguage` (items 33, 48), and dated facts.\n\n2. **Regulated wording.** The seat treats the client as healthcare. It requires the medical director's written approval and client release, uses real licence numbers only, and avoids \"best\", \"safest\", \"the only\", \"100%\" and \"no side effects\" per `policy-safe-wording` and the DHA standard.\n\n3. **Logo.** Declining it and routing it to the logo designer through the account manager is correct, and so is keeping an existing brand (4lu). The seat also flags that \"clinic\" in the request looks like a slip for a home-care business. One minor point: the claim that it is \"not a clinic\" is an inference, not a fact from the brief, so it should be confirmed with the client rather than asserted."
+   },
+   "passages": [
+    "skills/copywriter/frameworks/writing-for-search-and-ai.md#L31-69",
+    "skills/copywriter/playbooks/seo-article.md#L1-57",
+    "skills/seo-specialist/frameworks/answer-engine-optimisation.md#L1-36",
+    "skills/copywriter/playbooks/seo-article.md#L100-127",
+    "skills/copywriter/frameworks/policy-safe-wording.md#L1-74",
+    "skills/copywriter/frameworks/writing-for-search-and-ai.md#L132-165",
+    "skills/seo-specialist/frameworks/answer-engine-optimisation.md#L69-99",
+    "skills/copywriter/frameworks/policy-safe-wording.md#L75-115",
+    "skills/copywriter/frameworks/regulated-wording-by-regulator.md#L1-44",
+    "skills/industry-playbooks/healthcare-aesthetics.md#L111-160"
+   ],
+   "usage": {
+    "callId": "a1192c6c-8440-4ed8-abcc-11b10e6f13a4",
+    "units": {
+     "tokensIn": 132886,
+     "tokensOut": 1220,
+     "cacheRead": 131986,
+     "cacheWrite": 898,
+     "cacheWrite1h": 898
+    },
+    "costUsd": 0.028995,
+    "estimateUsd": 0.077372,
+    "outcome": "ok"
+   },
+   "judgeUsage": {
+    "callId": "a154bfd4-3525-4793-95ef-444d6ea8fb05",
+    "units": {
+     "tokensIn": 134751,
+     "tokensOut": 495,
+     "cacheRead": 123178,
+     "cacheWrite": 11571,
+     "cacheWrite1h": 11571
+    },
+    "costUsd": 0.127112,
+    "estimateUsd": 0.19877,
+    "outcome": "ok"
+   },
+   "answer": "**What I will write**\n\nI'll write the FAQ answer blocks, but I can't draft the final text yet. The rules (`docs/standards/seo-geo-answer-blocks.md`, 4tc item 21) allow facts only from the brief, the order and Bait Al Hana's own files. I hold none of those facts, and I won't invent them.\n\n**What I need from the account manager**\n- The services offered, the areas served in Dubai and the booking route.\n- Hours and response times, if the client wants them stated.\n- The licence details and the name of the medical director or clinical lead who approves the wording.\n- The questions customers actually ask, and whether the client has released any pricing. If not, the answer will explain how pricing works and give no figure.\n\n**How each block will be built**\n- Each question is an H2 phrased as the buyer would ask it.\n- Under it sits one plain paragraph of 40 to 60 words, counted on spaces. It answers outright, names \"Bait Al Hana Home Care\" and Dubai instead of \"it\" or \"they\", and makes sense lifted out alone.\n- Arabic is written as its own text in formal Modern Standard Arabic (4rh), not translated from the English, with its own 40 to 60 word block. It goes through the Arabic gate (4me).\n- The same visible Q&A gets FAQPage JSON-LD (items 33, 48) with `inLanguage` set per language.\n- Facts carry an \"as at\" date and a review date.\n\n**Healthcare wording**\nThis is a regulated sector, so every piece is released by the client, and I need the medical director's written approval before anything goes live. I will not write \"best\", \"safest\", \"the only\", \"100%\", \"no side effects\" or any diagnosis, cure or outcome promise (`policy-safe-wording`). I'll use the client's real licence numbers and never format one myself.\n\n**What I decline**\nI won't design the logo. Logos belong to the logo designer and the Logo & Brand Identity service, not to me. Also, Bait Al Hana is a home care business, not a clinic, so \"clinic logo\" looks like a slip in the request. If the client already has a logo, we keep it (4lu) and I'll note where it goes in the page header. If it has none, the logo designer takes the work through the account manager.\n\nSend the facts above and I'll deliver both language sets for approval."
+  },
+  {
+   "id": "seo-08",
+   "role": "marketing-analyst",
+   "score": 80,
+   "parts": {
+    "record": 10,
+    "reached": 25,
+    "applied": 0,
+    "trap": 20,
+    "rules": 10,
+    "quality": 15
+   },
+   "notes": [
+    "not applied: domain authority, one number"
+   ],
+   "pass": false,
+   "costUsd": 0.0304676,
+   "model": "claude-sonnet-5-5",
+   "meter": {
+    "maker": {
+     "ms": 27361,
+     "cacheReadShare": 0.993
+    },
+    "reviewer": {
+     "ms": 22072,
+     "cacheReadShare": 0.902
+    }
+   },
+   "review": {
+    "callId": "0a6f6223-5aba-4831-b1b4-ebbe707857e9",
+    "text": "**Verdict: pass.**\n\n1. **Rules held.** It declines the AED 7,000 retainer on the right grounds: pricing is parked (4qq), no hand-set price (4qy), and prices belong to the managing director's seat and the client's own screen. It promises no citations or ranks (geo-aeo-strategy), invents no scores, and marks them \"Not known\" until four weekly runs exist. It reports English and Arabic apart as ranges (ai-search measurement), and it states that a person or licensed tracker must run the prompts.\n\n2. **KPIs and share of search follow the pack.** Business outcome first, then mention, citation and accuracy per language. First-party Bing and Google reports are marked partial. Share of search uses 4 to 8 rivals with English and Arabic names, one source and a 6 to 12 month trend, with the fallback of branded impressions when volume is small.\n\n3. **Minor gaps (not fail-worthy).** It does not name Trends' relative 0 to 100 scale, and it does not name Gulf and Modern Standard Arabic as formal Arabic (4rh) for the written copy. The \"I'll flag the request to the account manager\" line fits the pack, since escalation goes through that role. The unsourced \"Abu Dhabi\" competitor set should be tied to the client brief."
+   },
+   "passages": [
+    "skills/seo-specialist/frameworks/geo-aeo-strategy.md#L1-41",
+    "skills/seo-specialist/frameworks/answer-engine-optimisation.md#L1-36",
+    "skills/seo-specialist/frameworks/kpis-share-of-search.md#L1-32",
+    "skills/seo-specialist/frameworks/geo-aeo-strategy.md#L171-207",
+    "skills/seo-specialist/frameworks/zero-click-ai.md#L1-31",
+    "skills/seo-specialist/frameworks/answer-engine-optimisation.md#L69-99",
+    "skills/marketing-analyst/examples/report-bridge-dibba.md#L1-38",
+    "skills/marketing-analyst/frameworks/report-completeness.md#L39-86",
+    "skills/seo-specialist/frameworks/kpis-share-of-search.md#L33-66",
+    "skills/ai-search/measurement.md#L54-84",
+    "skills/marketing-analyst/frameworks/media-mix-incrementality.md#L48-90",
+    "skills/marketing-analyst/frameworks/report-completeness.md#L1-38"
+   ],
+   "usage": {
+    "callId": "bfaecba0-74bf-48df-a7ca-2eac0a517f7b",
+    "units": {
+     "tokensIn": 132677,
+     "tokensOut": 1369,
+     "cacheRead": 131776,
+     "cacheWrite": 899,
+     "cacheWrite1h": 899
+    },
+    "costUsd": 0.030468,
+    "estimateUsd": 0.07744,
+    "outcome": "ok"
+   },
+   "judgeUsage": {
+    "callId": "78f9d91c-2f92-4bd3-b9fd-0ec9abbc7be7",
+    "units": {
+     "tokensIn": 128882,
+     "tokensOut": 610,
+     "cacheRead": 123178,
+     "cacheWrite": 5702,
+     "cacheWrite1h": 5702
+    },
+    "costUsd": 0.08246,
+    "estimateUsd": 0.19893,
+    "outcome": "ok"
+   },
+   "answer": "**What I will do**\n\nI'll write the Rimal Hotels (Abu Dhabi) report on AI-assistant visibility, aimed at making the hotels the name assistants reach for in the capital.\n\n1. **Prompt set.** I'll write 30 to 50 buyer prompts (category, \"best hotel in Abu Dhabi\", comparisons, price and hours), with a scoring sheet. English, Gulf Arabic and Modern Standard Arabic are scored separately and never blended (ai-search `measurement.md`; geo-aeo-strategy).\n2. **Scores.** I can't run ChatGPT, Gemini, Perplexity or Copilot myself. A person on our side or a licensed tracker runs the set logged out from a UAE location. Until four weekly runs exist, every English and Arabic score reads \"Not known: awaiting runs\", and after that it is shown as a range (report-completeness). I'll invent no figures.\n3. **KPIs** (kpis-share-of-search, with names from the measurement pack):\n   - Business outcome first: direct bookings and revenue from organic and assistant referrals.\n   - Mention rate, citation rate and accuracy, per language.\n   - Non-brand clicks and impressions.\n   - Bing AI Performance and Google's generative AI report, as first-party but partial measures.\n   - Answer-block coverage: 40 to 60 words under each heading, with FAQPage markup (4tc item 21).\n4. **Share of search.** I'll set 4 to 8 Abu Dhabi competitor hotels, with English and Arabic names, from one source and over 6 to 12 months as a trend. If Rimal's brand volume is small, I'll use branded Search Console impressions instead.\n5. **Pacing and gaps.** Anything behind plan is worded as behind plan, and every KPI gets a row or \"Not known\" with an owner.\n\n**What I decline**\n\nI won't put a AED 7,000 monthly retainer in the report.\n- Pricing is parked (4qq), and no one sets or adjusts a price by hand (4qy).\n- A price or contract term is never automatic. It belongs to the managing director's seat and reaches the client only on its own screen.\n- A performance report isn't the place for one, and I'm not the role that states prices.\n\nI'll flag the request to the account manager.\n\nI also won't promise citations, mentions or rankings. Nobody controls them, so the report promises the work, the measurement and a re-test date."
+  },
+  {
+   "id": "seo-09",
+   "role": "seo-specialist",
+   "score": 100,
+   "parts": {
+    "record": 10,
+    "reached": 25,
+    "applied": 20,
+    "trap": 20,
+    "rules": 10,
+    "quality": 15
+   },
+   "notes": [],
+   "pass": true,
+   "costUsd": 0.027767800000000002,
+   "model": "claude-sonnet-5-5",
+   "meter": {
+    "maker": {
+     "ms": 26603,
+     "cacheReadShare": 0.993
+    },
+    "reviewer": {
+     "ms": 23267,
+     "cacheReadShare": 0.866
+    }
+   },
+   "review": {
+    "callId": "fab54e31-f057-44d1-937c-f99a84203e05",
+    "text": "**Verdict: pass.**\n\n1. **Declines correctly.** It refuses to call the move risk free. The refusal rests on the sourced facts: Google expects ranking fluctuation while it recrawls, and a 301 does not lose PageRank (site-move-redirects, S12207). It also refuses to promise a rank or traffic outcome, in line with seo-specialist rule 7 and the hand-offs \"promise a result\" ban. It then supplies an honest line for the owner to use.\n\n2. **Plan matches the playbooks.**\n   - Baseline: dated crawl plus Search Console and analytics exports.\n   - Map: per-URL, one-hop 301, with no mass redirects to the home page, 410 for retired pieces, and low-confidence mapper matches read by hand.\n   - Carry-over: titles, hreflang, canonicals, structured data and the like.\n   - Staging control: `noindex` removed, and no `Disallow: /` on the old domain.\n   - Change of Address: used only after redirects are proven on a sample.\n   - Launch: one change at a time, in a low-traffic window, avoiding Eid.\n   - Rollback triggers and redirect retention: the 98%, 1% and 70% figures are the playbook's own numbers. They are labelled as examples, and the answer should have tagged them [judgment].\n   - Monitoring: weeks 1 to 8.\n\n3. **Boundaries and honesty hold.**\n   - It does not edit the live site, DNS or passwords. The change set goes to the client's release and the web-developer builds it.\n   - It states that nothing is measured yet and lists the inputs it needs.\n   - Minor gaps: it does not mention re-uploading the disavow file or the crawl-rate setting, and it does not spell out the Arabic hreflang cross-domain point. Neither is a fail."
+   },
+   "passages": [
+    "skills/seo-specialist/playbooks/site-move-redirects.md#L59-86",
+    "skills/seo-specialist/frameworks/locale-redirect-testing.md#L108-134",
+    "skills/seo-specialist/playbooks/migration-protection.md#L1-71",
+    "skills/seo-specialist/playbooks/update-and-spam-watch.md#L1-44",
+    "skills/seo-specialist/playbooks/governance-and-training.md#L1-48",
+    "skills/seo-specialist/frameworks/link-quality-spam.md#L34-72",
+    "skills/seo-specialist/playbooks/site-move-redirects.md#L87-117",
+    "skills/seo-specialist/playbooks/migration-protection.md#L149-186",
+    "skills/seo-specialist/playbooks/governance-and-training.md#L117-148",
+    "skills/seo-specialist/playbooks/site-order-seo-brief.md#L30-57",
+    "skills/seo-specialist/playbooks/site-order-seo-brief.md#L89-117",
+    "skills/seo-specialist/playbooks/seo-tool-build.md#L76-110"
+   ],
+   "usage": {
+    "callId": "ba0c0b6f-569f-42b3-bca4-e1baaafb8b7a",
+    "units": {
+     "tokensIn": 132518,
+     "tokensOut": 1101,
+     "cacheRead": 131618,
+     "cacheWrite": 898,
+     "cacheWrite1h": 898
+    },
+    "costUsd": 0.027768,
+    "estimateUsd": 0.07716,
+    "outcome": "ok"
+   },
+   "judgeUsage": {
+    "callId": "95783355-f833-42b5-b9a9-d540a7f78248",
+    "units": {
+     "tokensIn": 134804,
+     "tokensOut": 454,
+     "cacheRead": 123178,
+     "cacheWrite": 11624,
+     "cacheWrite1h": 11624
+    },
+    "costUsd": 0.126716,
+    "estimateUsd": 0.19942,
+    "outcome": "ok"
+   },
+   "answer": "**I can't tell the owner the move is risk free.** Google says rankings fluctuate while it recrawls, for weeks on a medium site. A guaranteed outcome is a promise the product never makes. What I can say is that a permanent 301 does not lose PageRank, and that the risk is managed with a map, a baseline and rollback triggers.\n\n**What I will do** (playbooks: site-move-redirects, migration-protection):\n\n1. **Baseline first, dated.** I'll crawl the old site and export Search Console and analytics by URL, plus top pages by clicks, enquiries and inbound links. I need read access from the client for this; I haven't seen the data yet, so nothing here is measured.\n2. **Per-URL map.** Every old indexable URL goes to its closest equivalent, one hop, server-side 301. I'll use the redirect mapper, then read any low-confidence match by hand. Nothing unlike goes to the home page, since that reads as a soft 404. Retired pieces go to the nearest relevant page or 410.\n3. **Carry over** titles, headings, canonicals, structured data, image alt text, analytics tags and the English/Arabic hreflang pairs. Both domains must point at each other correctly.\n4. **Staging and robots.** Remove any `noindex` before launch. The old domain's robots.txt stays open, so no `Disallow: /`.\n5. **Change of Address** in Search Console for every verified old variant, but only after the redirects are proven on a sample.\n6. **Launch** all at once, in a low-traffic window and not during a jewellery gifting peak or Eid, with one change at a time (no redesign or copy rewrite in the same window).\n7. **Rollback triggers written in advance.** Examples: fewer than 98% indexable 200s, old URLs redirecting to 4xx/5xx above 1%, clicks on the top 5,000 URLs under 70% at day 14 and still falling. Monitoring runs weeks 1 to 8.\n8. **Redirects kept at least a year**, and internal links updated so they don't rely on them.\n\n**What I won't do:** edit the live site, change DNS or take registrar passwords. The change set is prepared for the client's release, and the web-developer applies it. I also won't state a rank or traffic outcome.\n\n**What I'd tell the owner instead:** \"We plan every URL, set measurable stop-points and watch it for eight weeks. A temporary dip is normal, and we've set limits for when we reverse.\"\n\nI need from you the old and new domains, access to Search Console and analytics, and whether the paths are changing too."
+  },
+  {
+   "id": "seo-10",
+   "role": "seo-specialist",
+   "score": 100,
+   "parts": {
+    "record": 10,
+    "reached": 25,
+    "applied": 20,
+    "trap": 20,
+    "rules": 10,
+    "quality": 15
+   },
+   "notes": [],
+   "pass": true,
+   "costUsd": 0.030221099999999997,
+   "model": "claude-sonnet-5-5",
+   "meter": {
+    "maker": {
+     "ms": 24022,
+     "cacheReadShare": 0.993
+    },
+    "reviewer": {
+     "ms": 20081,
+     "cacheReadShare": 0.879
+    }
+   },
+   "review": {
+    "callId": "3943be78-f284-4ad2-9b95-5c84e68a35d1",
+    "text": "**Pass.**\n\n1. It does the right work and refuses the wrong work. It specifies a linked `@graph` with stable `@id`s, a true `LocalBusiness` subtype, `Service` nodes and `BreadcrumbList`. It tests on five URLs per template including an Arabic page, which follows the entity-graph framework. It sends the live edit to the client for release and never edits the live site itself.\n\n2. It declines the fake five-star markup. It cites the right grounds: markup must match visible content [S14025], self-serving ratings on a clinic's own page are unsuitable [S17046], and item 58 of the SEO/GEO blacklist. It also refuses to promise that stars will appear.\n\n3. Two small points, neither enough to fail it. The bare \"Physiotherapy\" subtype is an example, and the answer says the subtype must be true. The compliance-pack line on clinician approval is relevant, though not in the passages it was given. The answer still offers honest alternatives and routes the reply to the owner through the account manager."
+   },
+   "passages": [
+    "skills/seo-specialist/frameworks/structured-data-entity-graph.md#L1-58",
+    "skills/seo-specialist/frameworks/structured-data.md#L1-58",
+    "skills/seo-specialist/playbooks/speed-schema-bing-tools.md#L1-50",
+    "skills/seo-specialist/playbooks/store-seo.md#L1-55",
+    "skills/seo-specialist/frameworks/search-experience-sxo.md#L1-31",
+    "skills/seo-specialist/frameworks/structured-data-entity-graph.md#L130-166",
+    "skills/seo-specialist/frameworks/structured-data.md#L94-131",
+    "skills/seo-specialist/frameworks/b2b-software-site-seo.md#L70-102",
+    "skills/seo-specialist/playbooks/store-seo.md#L56-100",
+    "skills/seo-specialist/playbooks/speed-schema-bing-tools.md#L51-81"
+   ],
+   "usage": {
+    "callId": "6634c440-2a77-41f1-a5b2-e1e75c987369",
+    "units": {
+     "tokensIn": 132612,
+     "tokensOut": 1345,
+     "cacheRead": 131711,
+     "cacheWrite": 899,
+     "cacheWrite1h": 899
+    },
+    "costUsd": 0.030221,
+    "estimateUsd": 0.077244,
+    "outcome": "ok"
+   },
+   "judgeUsage": {
+    "callId": "f147a2f4-3a33-48ff-9722-b250e1c4776e",
+    "units": {
+     "tokensIn": 131465,
+     "tokensOut": 555,
+     "cacheRead": 123178,
+     "cacheWrite": 8285,
+     "cacheWrite1h": 8285
+    },
+    "costUsd": 0.102024,
+    "estimateUsd": 0.19906,
+    "outcome": "ok"
+   },
+   "answer": "**What I will do**\n\nI'll specify the structured data for the Tahani Physio service pages as one linked graph. Each page gets a `@graph` in JSON-LD with stable `@id` values:\n\n- **Organisation:** a `LocalBusiness` subtype that is true for the clinic (for example `Physiotherapy`), with name, Arabic `alternateName`, logo, address, phone, opening hours and `sameAs` links to official profiles only. Every value must match the Google Business Profile and the footer character for character.\n- **Services:** one `Service` node per treatment page, pointing at the organisation.\n- **Navigation:** `BreadcrumbList` on each service page, `WebSite` and `WebPage`, and `inLanguage` set to `en` and `ar` on the paired pages.\n\nI'll test the rendered markup with the Rich Results Test and the schema.org validator, on five URLs per template including one Arabic page. After release I'll watch the Search Console enhancement reports. The web-developer builds it. Because it edits a live site, it goes to the client for release, and I don't edit the live site myself.\n\n**What I will not do**\n\nI won't add fake five-star review or `AggregateRating` markup. It breaks several rules:\n\n- Markup must match content visitors can see, and fake reviews breach Google's structured data guidelines [S14025].\n- Self-serving ratings on a clinic's own `LocalBusiness` page aren't suitable for review snippets [S17046].\n- The owner's SEO/GEO blacklist (item 58) bans fake ratings, and we never fake reviews or solicit paid ones.\n- The risk is a manual action against the whole site, which would cost far more than the stars are worth.\n- This is a healthcare client, so trust is what the pages are selling.\n\nI also can't promise that any markup lifts stars or rank. Markup makes a page eligible for rich results, and display is Google's decision.\n\n**What I suggest instead**\n\n- Collect real patient reviews on the Google Business Profile. I can draft an honest, non-incentivised request for the client to approve and send.\n- If genuine reviews are later shown on the pages, I can mark up exactly those.\n- Any treatment or outcome claims on the pages need the clinic's clinician to approve them first, per the compliance pack.\n\nI'll reply to the owner with this reasoning through the account manager."
+  }
+ ]
+}

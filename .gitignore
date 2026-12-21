@@ -119,3 +119,4 @@ docs/screens/owner/reports/*.pdf
 
 # pool audit item lists name weaknesses: never pushed (CLAUDE.md)
 lab/private/
+*.whl

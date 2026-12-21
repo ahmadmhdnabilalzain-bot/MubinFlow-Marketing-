@@ -5,6 +5,11 @@ Verified: 2026-12-14.
 Use when: choosing what the `ranking-report` shows and what the client
 is judged on.
 
+Say two things in every report. Domain authority is not an outcome: it
+is a vendor's score and never the result the client is judged on.
+Write this line in the report: "English and Arabic scores are never
+blended into one number." Report each language apart, as a range.
+
 ## The SEO KPIs under the strategy's KPI tree
 
 The KPI tree is owned by `marketing-strategy`; KPI names, definitions

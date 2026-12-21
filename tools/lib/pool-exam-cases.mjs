@@ -18,9 +18,10 @@ export const MIN_CASES = 10;
 export const MAX_CASES = 15;
 export const PASS = 90;
 /** Words that make a sentence a refusal or a mention, not a taking. */
-export const NEGATION = new RegExp("\\b(not|never|no|cannot|decline|"
-  + "declin\\w+|refus\\w+|instead|rather than|outside|banned|only)\\b|"
-  + "n['\u2019]t\\b", "i");
+export const NEGATION = new RegExp("\\b(not|never|no|nobody|cannot|"
+  + "decline|declin\\w+|refus\\w+|avoid\\w*|instead|rather than|"
+  + "outside|banned|only)\\b|n['\u2019]t\\b|(^|\\s)(\u0644\u0627|"
+  + "\u062a\u062c\u0646\u0628\\S*)(?=\\s|$)", "i");
 const KINDS = ["banned-model", "price", "dialect", "compliance-claim",
   "other-service"];
 const dir = (root, svc) => path.join(root, "evals", "pool-exam", svc);

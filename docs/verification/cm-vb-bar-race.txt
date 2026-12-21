@@ -1,0 +1,56 @@
+cm-vb-bar-race: ranking bar race (family data-race), run 2026-12-20
+===============================================================
+
+What ran
+- Component data-bar-race (packages/studio/src/families/data-race/),
+  through the real studio renderer (src/cli.ts render): Chromium frames,
+  FFmpeg encode. No model step, no fal call: spend USD 0.00.
+- family registered only for the run (src/families/index.ts, one line,
+  reverted before commit; registration is the lead's line).
+- Compositions: lab/cap-map/video-b/cm-vb-bar-race/comp-en.json and
+  comp-ar.json, made by make.mjs. 10 fictional UAE brands, 8 weekly
+  steps of fictional scores, 150 frames at 30 fps, 1080 x 1920,
+  stepFrames 14, delay 8, race at rest from frame 106.
+
+Outputs (lab/cap-map/video-b/cm-vb-bar-race/)
+- race-en.mp4, race-ar.mp4: 1080x1920, 150 frames, 5.0 s each.
+- frame-{en,ar}-{000,030,060,090,120,149}.jpg: frames taken from them.
+- Render lines: "rendered 150 frames ... in 20.3 s" (en),
+  "rendered 150 frames ... in 20.6 s" (ar).
+
+Checks run today
+- tests/families/data-race/race.test.ts: 9 tests pass (ranks unique,
+  bars never overlap, Arabic right to left, 12 rows x 8 steps one
+  scale, landing and holding, refusals naming the property).
+- Mutation check: a slot taller than its pitch and rank ties broken the
+  wrong way fail 4 tests; forcing left to right fails 2; a scale taken
+  from step 1 only fails 1.
+- Rendered cases "bar race en" and "bar race ar" (tests/rendered.test.ts
+  -t "bar race", family registered): 10 passed, 394 skipped: element in
+  every frame, text inside the safe zone at rest, contrast, byte-
+  identical frames.
+- Studio suite, family unregistered: see the report (all files).
+- tsc --noEmit (studio): clean. node tools/check-lines.mjs: ok.
+  node tools/pool.mjs ingest-check: ok.
+
+Known limits, named
+- A row changes slot the frame its value passes another's, with no
+  slide; the two values are equal then, so the swap shows as a cut of
+  one slot. A slide would make bars cross. Left for the judgement phase.
+- With the family registered, tests/families.test.ts "are the eight
+  folders" fails: it counts eight; the lead's registration line must
+  update that count. Not touched here.
+- Scores are fictional; no real brand, figure or source.
+Closes: t06
+
+Re-run with the family registered (2026-12-20, fix-studio-families)
+  src/families/index.ts now lists data-race, so the registration line
+  and the "are the eight folders" note above are done. From
+  packages/studio: node make.mjs (in the lab folder; comp-en.json and
+  comp-ar.json came out byte for byte as committed), then
+  npx tsx src/cli.ts render <comp-en|comp-ar>.json <out>.mp4
+  rendered 150 frames in 21.7 s, 2383833 bytes (en)
+  rendered 150 frames in 23.0 s, 2338351 bytes (ar)
+  ffprobe of the en file: 1080x1920, 150 frames.
+  tests/rendered.test.ts cases "bar race en" and "bar race ar" ran and
+  passed in the full studio suite. Spend: USD 0.00. Look not judged.

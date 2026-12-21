@@ -12,6 +12,14 @@ vi.mock("next/navigation", () => ({ redirect: (u: string) => {
   throw new Error(`REDIRECT ${u}`); } }));
 vi.mock("../src/server/seat", () => ({
   requireSeat: async () => state.seat }));
+// the client's own orders, read from the sign-up records of the host
+vi.mock("../src/server/data/mine-money", () => ({
+  moneyOf: async (_s: unknown, client: string) => {
+    const l = await (state.prod as Awaited<ReturnType<typeof host>>)
+      .ports.store.list(client, "signup-order");
+    return { ok: true, value: { orders: l.ok ? l.records.map((r) =>
+      ({ id: (r.record as { id: string }).id })) : [] } };
+  } }));
 vi.mock("../src/server/host", () => ({
   kit: async () => ({ prod: state.prod }) }));
 
@@ -19,7 +27,11 @@ function form(order: string) {
   const f = new FormData();
   for (const [k, v] of Object.entries({ order, platform: "meta",
     goal: "bookings", emirate: "dubai", language: "english",
-    budget: "6000", tier: "" })) f.append(k, v);
+    budget: "6000", tier: "",
+    // the destination the goal needs (the page, its form, the pixel)
+    "lead-page": "100200300", "lead-form": "400500600",
+    "lead-link": "https://bakery.example/enquire",
+    "pixel-id": "700800900", "pixel-event": "PURCHASE" })) f.append(k, v);
   return f;
 }
 async function run(f: FormData) {

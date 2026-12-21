@@ -1,4 +1,6 @@
 // Dressing one beat's shot: its colour finish, its text, its captions.
+import { marketingVisibleOf as seen } from
+  "@payroll/marketing-social-templates";
 import path from "node:path";
 import { gradeClip } from "@payroll/marketing-finish";
 import { buildCues, captionLimits, getProfile, type CaptionWord }
@@ -33,12 +35,13 @@ export async function dressShot(spec: PieceSpec, d: Dress, file: string,
   const beat = spec.beats[d.beat]!;
   let cur = await graded(file, refs, dir, log);
   if (beat.text) {
-    const t = await renderText(beat.text, d.seconds, refs.brand, c,
+    const shown = seen(beat.text);
+    const t = await renderText(shown, d.seconds, refs.brand, c,
       path.join(dir, `text-${d.beat}.mp4`));
     const out = path.join(dir, `dressed-text-${d.beat}.mp4`);
     await screen(cur, t, out, d.seconds, c, TEXT_BAND);
-    log.add("text", `beat ${d.beat + 1}: "${beat.text}" drawn`
-      + `${hasArabic(beat.text) ? " (Arabic, right to left)" : ""}`);
+    log.add("text", `beat ${d.beat + 1}: "${shown}" drawn`
+      + `${hasArabic(shown) ? " (Arabic, right to left)" : ""}`);
     cur = out;
   }
   if (d.words.length && spec.voice) {

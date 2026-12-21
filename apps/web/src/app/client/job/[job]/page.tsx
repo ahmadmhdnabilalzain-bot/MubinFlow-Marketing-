@@ -4,13 +4,14 @@ import { ArrowLeft } from "lucide-react";
 import { Refusal } from "../../../../components/refusal";
 import { Button } from "../../../../components/app";
 import { jobOf } from "../../../../server/data/mine-job";
+import { motionCard } from "../../../../server/data/mine-motion";
 import { requireClientPerson } from "../../../../server/seat";
 import { paymentsOn } from "../../../../server/flags";
 import { JobProgress } from "../../../../components/client/job-progress";
 import { JobQuality } from "../../../../components/client/job-quality";
 import { JobStaging } from "../../../../components/client/job-staging";
 import { JobHosting } from "../../../../components/client/job-hosting";
-import { JobApproval, JobChanges, JobPay } from
+import { JobApproval, JobChanges, JobMotion, JobPay } from
   "../../../../components/client/job-cards";
 import { pageTitle } from "../../../../lib/page-title";
 
@@ -40,6 +41,7 @@ export default async function JobPage({ params, searchParams }: {
   const title = v.job.kind === "website" && a.has("kind.website")
     ? a("kind.website") : v.job.title;
   const p = { v, job, client: seat.client };
+  const motion = await motionCard(seat, seat.client, job);
   return <div className="app-rise grid gap-5">
     <Button asChild variant="quiet" size="sm" className="-ms-3 w-fit">
       <Link href="/client/orders"><ArrowLeft size={16} aria-hidden
@@ -53,6 +55,7 @@ export default async function JobPage({ params, searchParams }: {
       paid={v.paid} />
     {v.staging ? <JobStaging staging={v.staging} labels={labels} />
       : null}
+    {motion.ok ? <JobMotion job={job} card={motion.value} /> : null}
     <JobQuality checks={v.quality} />
     {pay ? <JobPay {...p} /> : null}
     <JobChanges {...p} />

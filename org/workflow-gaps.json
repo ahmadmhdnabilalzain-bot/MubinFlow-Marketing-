@@ -357,18 +357,11 @@
     "packages/contract/src/marketing-client-arabic.ts:",
     "marketingClientLine"
    ],
-   "test": "tools/arabic-gate.test.mjs:the strings of a messages key",
-   "live": null,
+   "test": "tests/journeys/website-launch.test.ts:website launch journey",
+   "live": "docs/verification/w-arabic-gate.txt",
    "unit": "W-M2",
-   "status": "open",
-   "blocker": "owner",
-   "ruling": "4me",
-   "gap": [
-    "held (4me): org/client-arabic/gated.json lists no group,",
-    "so every client line is served in English to an Arabic",
-    "reader; the journey AR run names each line it met. Needs",
-    "the Arabic gate run (live model) for each group"
-   ]
+   "status": "proven",
+   "gap": []
   },
   {
    "id": "LOGO-01",
@@ -620,10 +613,10 @@
    "blocker": "owner",
    "ruling": "4me",
    "gap": [
-    "held (4me): org/client-arabic/gated.json lists no group,",
-    "so every client line is served in English to an Arabic",
-    "reader; the journey AR run names each line it met. Needs",
-    "the Arabic gate run (live model) for each group"
+    "held (4me): org/client-arabic/gated.json lists 26 groups",
+    "but not `logo`, so the logo lines are served in English to an",
+    "Arabic reader; the logo-launch (ar) walk fails with its first",
+    "missing step client-lines-in-arabic. Needs the gate run for `logo`"
    ]
   },
   {
@@ -895,18 +888,11 @@
     "packages/contract/src/marketing-client-arabic.ts:",
     "marketingClientLine"
    ],
-   "test": "tools/arabic-gate.test.mjs:the strings of a messages key",
-   "live": null,
+   "test": "tests/journeys/social-launch.test.ts:social launch journey",
+   "live": "docs/verification/w-arabic-gate.txt",
    "unit": "W-M2",
-   "status": "open",
-   "blocker": "owner",
-   "ruling": "4me",
-   "gap": [
-    "held (4me): org/client-arabic/gated.json lists no group,",
-    "so every client line is served in English to an Arabic",
-    "reader; the journey AR run names each line it met. Needs",
-    "the Arabic gate run (live model) for each group"
-   ]
+   "status": "proven",
+   "gap": []
   },
   {
    "id": "SOC-17",
@@ -1291,10 +1277,10 @@
    "blocker": "owner",
    "ruling": "4me",
    "gap": [
-    "held (4me): org/client-arabic/gated.json lists no group,",
-    "so every client line is served in English to an Arabic",
-    "reader; the journey AR run names each line it met. Needs",
-    "the Arabic gate run (live model) for each group"
+    "held (4me): org/client-arabic/gated.json lists 26 groups",
+    "but not `search`, so the search report and mail lines are",
+    "served in English to an Arabic reader. Needs the gate run for",
+    "`search` (FIX-SEO-LAUNCH)"
    ]
   },
   {
@@ -1533,18 +1519,11 @@
     "packages/contract/src/marketing-client-arabic.ts:",
     "marketingClientLine"
    ],
-   "test": "tools/arabic-gate.test.mjs:the strings of a messages key",
-   "live": null,
+   "test": "tests/journeys/ads-launch.test.ts:ads launch walk",
+   "live": "docs/verification/w-arabic-gate.txt",
    "unit": "W-M2",
-   "status": "open",
-   "blocker": "owner",
-   "ruling": "4me",
-   "gap": [
-    "held (4me): org/client-arabic/gated.json lists no group,",
-    "so every client line is served in English to an Arabic",
-    "reader; the journey AR run names each line it met. Needs",
-    "the Arabic gate run (live model) for each group"
-   ]
+   "status": "proven",
+   "gap": []
   },
   {
    "id": "CAM-17",
@@ -1832,10 +1811,9 @@
    "blocker": "owner",
    "ruling": "4me",
    "gap": [
-    "held (4me): org/client-arabic/gated.json lists no group,",
-    "so every client line is served in English to an Arabic",
-    "reader; the journey AR run names each line it met. Needs",
-    "the Arabic gate run (live model) for each group"
+    "held (4me): gated.json lists 26 groups, but the support",
+    "walk meets no line of them, so no run shows Arabic served for",
+    "a support answer; the answer is a model call (held, 4sm)"
    ]
   },
   {

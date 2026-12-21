@@ -1,0 +1,198 @@
+{
+ "stamp": "2026-12-20T22:00:35.565Z",
+ "spendUsd": 0,
+ "viewport": {
+  "W": 800,
+  "H": 320
+ },
+ "results": [
+  {
+   "id": "arabic",
+   "text": "الإمارات",
+   "note": "hamza below the alef",
+   "buildMs": 74,
+   "particles": 3600,
+   "shaped": {
+    "script": "arabic",
+    "glyphs": 10,
+    "contextual": 4,
+    "fontId": "noto-kufi-arabic-bold"
+   },
+   "box": {
+    "x0": 19.19999999999999,
+    "y0": 46.23224351747464,
+    "x1": 780.8,
+    "y1": 273.7677564825254
+   },
+   "gap": {
+    "left": 7.629394644936838e-7,
+    "right": 0.000012207031204525265,
+    "top": -9.332461274880188e-7,
+    "bottom": -0.000004747943364691309
+   },
+   "litExtent": {
+    "x0": 17,
+    "y0": 44,
+    "x1": 782,
+    "y1": 275
+   },
+   "frames": [
+    {
+     "name": "arabic-1-start-scattered",
+     "sha": "c94af33e85d72d6045b04b205186c236364655e50d3a695497d434078b6e241e",
+     "displacement": 292.10935662024366,
+     "still": false,
+     "running": true
+    },
+    {
+     "name": "arabic-2-assembling",
+     "sha": "1df9992d6cfc5350243eecff6f2ea5837493480be6802b9224deea555afa454b",
+     "displacement": 199.16064263386465,
+     "still": false,
+     "running": true
+    },
+    {
+     "name": "arabic-3-formed",
+     "sha": "24a2d4d9f2bc5ff547d683095ddb57806d097766d4b267b30b320255f044d126",
+     "displacement": 0,
+     "still": false,
+     "running": false
+    },
+    {
+     "name": "arabic-4-pointer-scatter",
+     "sha": "78c3d50019d8a530e1bce76cbd6fd36fb2cf37e5f42ca760877fd0f27123507a",
+     "displacement": 4.621453909340583,
+     "still": false,
+     "running": true
+    },
+    {
+     "name": "arabic-5-returning",
+     "sha": "cfd6b3a6d9c3ccbc6d30a9181d165c5ad2bc03af5de7c5b95298411341a030c0",
+     "displacement": 2.1887219587752322,
+     "still": false,
+     "running": true
+    },
+    {
+     "name": "arabic-6-returned",
+     "sha": "24a2d4d9f2bc5ff547d683095ddb57806d097766d4b267b30b320255f044d126",
+     "displacement": 0,
+     "still": false,
+     "running": false
+    }
+   ],
+   "returnedIdenticalToFormed": true,
+   "reduced": {
+    "first": {
+     "name": "arabic-reduced-motion",
+     "sha": "24a2d4d9f2bc5ff547d683095ddb57806d097766d4b267b30b320255f044d126",
+     "displacement": 0,
+     "still": true,
+     "running": false
+    },
+    "after": {
+     "name": "arabic-reduced-motion-pointer",
+     "sha": "24a2d4d9f2bc5ff547d683095ddb57806d097766d4b267b30b320255f044d126",
+     "displacement": 0,
+     "still": true,
+     "running": false
+    },
+    "unchanged": true,
+    "sameAsFormedFrame": true
+   }
+  },
+  {
+   "id": "english",
+   "text": "Jewellery",
+   "note": "J and y descend",
+   "buildMs": 106,
+   "particles": 3600,
+   "shaped": {
+    "script": "latin",
+    "glyphs": 9,
+    "contextual": 0,
+    "fontId": "noto-sans-bold"
+   },
+   "box": {
+    "x0": 19.19999999999999,
+    "y0": 78.03702109341368,
+    "x1": 780.8000000000001,
+    "y1": 241.96297890658633
+   },
+   "gap": {
+    "left": 7.629394644936838e-7,
+    "right": 0.000012207031318212103,
+    "top": -0.000003271148059980078,
+    "bottom": -0.0000032711480457692232
+   },
+   "litExtent": {
+    "x0": 17,
+    "y0": 76,
+    "x1": 782,
+    "y1": 243
+   },
+   "frames": [
+    {
+     "name": "english-1-start-scattered",
+     "sha": "c94af33e85d72d6045b04b205186c236364655e50d3a695497d434078b6e241e",
+     "displacement": 280.89835509736736,
+     "still": false,
+     "running": true
+    },
+    {
+     "name": "english-2-assembling",
+     "sha": "85976a0a0b2b2a6db727e3f69c499eb8e69227fbcbb43f9182792701de99a74c",
+     "displacement": 191.51696282109143,
+     "still": false,
+     "running": true
+    },
+    {
+     "name": "english-3-formed",
+     "sha": "ab31e58a41485706e8a591371d15e5b40351f39fa26c1a1ecd5810bc1902d8bd",
+     "displacement": 0,
+     "still": false,
+     "running": false
+    },
+    {
+     "name": "english-4-pointer-scatter",
+     "sha": "31bbc5ee5dae38b7ff274b4ddef582b0044c79083b64abb5924f73d83d86594f",
+     "displacement": 6.314968571187844,
+     "still": false,
+     "running": true
+    },
+    {
+     "name": "english-5-returning",
+     "sha": "44147ceba602a0494dd5def29b634e32d33e3be964b055e78e309bd42965508f",
+     "displacement": 2.9457776786855656,
+     "still": false,
+     "running": true
+    },
+    {
+     "name": "english-6-returned",
+     "sha": "ab31e58a41485706e8a591371d15e5b40351f39fa26c1a1ecd5810bc1902d8bd",
+     "displacement": 0,
+     "still": false,
+     "running": false
+    }
+   ],
+   "returnedIdenticalToFormed": true,
+   "reduced": {
+    "first": {
+     "name": "english-reduced-motion",
+     "sha": "ab31e58a41485706e8a591371d15e5b40351f39fa26c1a1ecd5810bc1902d8bd",
+     "displacement": 0,
+     "still": true,
+     "running": false
+    },
+    "after": {
+     "name": "english-reduced-motion-pointer",
+     "sha": "ab31e58a41485706e8a591371d15e5b40351f39fa26c1a1ecd5810bc1902d8bd",
+     "displacement": 0,
+     "still": true,
+     "running": false
+    },
+    "unchanged": true,
+    "sameAsFormedFrame": true
+   }
+  }
+ ]
+}

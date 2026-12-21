@@ -1,0 +1,9 @@
+character char-a4db6688: One adult AI character, in their early forties, slim, short grey-flecked hair, wearing a smart long-sleeved top and trousers, modest cut.
+char-a4db6688-f1 standIn=true cost=0.0000 bytes=152 why=a render carries the id of the pool-carrying plan call that produced its prompt; none was given (LEDGER 4tz)
+char-a4db6688-f2 standIn=true cost=0.0000 bytes=152
+char-a4db6688-f3 standIn=true cost=0.0000 bytes=152
+spend USD 0.0000
+look halftone-generator on 3 frames at 540 px: 0 ms
+slide look halftone-generator at 540 px: 256 ms, 13709 bytes
+slide look riso-offset at 540 px: 652 ms, 323524 bytes
+slide look linocut at 540 px: 236 ms, 25118 bytes

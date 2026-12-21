@@ -58,7 +58,7 @@ vec2 cp=lean*.5+vec2(.05*sin(T*.4),.04*cos(T*.33));
 float wf=fract(T*.37);
 vec3 gc=glass(q,T,.012+.03*bev,glint,exp(-length(p-cp)*1.6));
 float sw=dot(p,normalize(vec2(1.,.55)))-(fract(T*.24)*3.4-1.7);
-gc+=mix(u_c[3],u_c[4],.5)*smoothstep(.09,.0,abs(sw))*.4*edge;
+gc+=mix(u_c[3],u_c[4],.5)*(1.-smoothstep(.0,.09,abs(sw)))*.4*edge;
 gc+=mix(u_c[2],u_c[4],.3)*exp(-pow((length(p-cp)-wf*1.5)*13.,2.))*(1.-wf)*.28;
 gc*=.7+.45*edge;
 gc+=u_c[3]*rim*.5+u_c[4]*pow(bev,9.)*.45;
@@ -77,23 +77,23 @@ vec2 dp=p-cp*.25;
 float fl=fract(T*.32);
 for(int i=0;i<6;i++){float k=pow(.62,float(i)-fl+1.);
 float sd=abs(sdStar(dp/k))*k;
-float fade=smoothstep(.0,.5,k)*smoothstep(1.6,.7,k)*(.35+.65*k);
+float fade=smoothstep(.0,.5,k)*(1.-smoothstep(.7,1.6,k))*(.35+.65*k);
 vec3 lc=mix(u_c[2],u_c[3],clamp(float(i)*.2+.15,0.,1.));
-hv+=lc*smoothstep(.012*k+.004,.0,sd)*fade*.9
+hv+=lc*(1.-smoothstep(.0,.012*k+.004,sd))*fade*.9
 +lc*exp(-sd*28./k)*fade*.07;}
 hv*=.3+.7*smoothstep(.0,.14,-hole);
 vec3 col=u_c[0]*(.75-.4*length(p));
 col+=mix(u_c[2],u_c[3],.3)*exp(-max(d,0.)*5.5)*.2*step(0.,fr);
-col=mix(col,hv,smoothstep(.003,-.003,hole)*step(fr,0.));
-col=mix(col,gc,smoothstep(.003,-.003,d));
-col+=u_c[2]*exp(-abs(d)*44.)*.16+u_c[4]*smoothstep(.005,.0,abs(d))*.5;
+col=mix(col,hv,(1.-smoothstep(-.003,.003,hole))*step(fr,0.));
+col=mix(col,gc,(1.-smoothstep(-.003,.003,d)));
+col+=u_c[2]*exp(-abs(d)*44.)*.16+u_c[4]*(1.-smoothstep(.0,.005,abs(d)))*.5;
 return col;}
 vec3 dialFx(vec2 b,float T){
 float rr=length(b);
 float tk=abs(fract(atan(b.y,b.x)*7.639)-.5);
-float dial=smoothstep(.006,.0,abs(rr-1.05));
-vec3 c=u_c[3]*(dial*.16+smoothstep(.1,.0,tk)
-*smoothstep(.02,.0,abs(rr-1.09))*.3);
+float dial=(1.-smoothstep(.0,.006,abs(rr-1.05)));
+vec3 c=u_c[3]*(dial*.16+(1.-smoothstep(.0,.1,tk))
+*(1.-smoothstep(.0,.02,abs(rr-1.09)))*.3);
 float ang=T*.6;
 return c+u_c[4]*exp(-length(b-1.05*vec2(cos(ang),sin(ang)))*60.)*.9;}
 vec3 motes(float T){
@@ -111,7 +111,7 @@ float act=step(abs(f-cyc),.5);
 vec2 dq=sp-vec2((f-1.)*.11,-(u_res.y>u_res.x?ex:1.)+.13);
 float w=.012+.03*act;
 float dd=length(max(abs(dq)-vec2(w,.0),0.))-.0045;
-dots+=smoothstep(.006,.0,dd)*(.35+.65*act);}
+dots+=(1.-smoothstep(.0,.006,dd))*(.35+.65*act);}
 return u_c[4]*dots*.8;}
 void main(){
 vec2 p0=(gl_FragCoord.xy*2.-u_res)/min(u_res.x,u_res.y);
@@ -132,8 +132,8 @@ else{vec2 m=vec2(p.x+.006*sin(p.y*34.+T*.8),2.*hz-p.y);
 col=scene(rot*(m+vec2(0.,bob)),lean,T)*.62*exp(-(hz-p.y)*2.6);
 col+=u_c[2]*.05*exp(-abs(p.x)*1.8)*exp(-(hz-p.y)*3.);
 col+=u_c[2]*.1*exp(-abs(p.x)*1.6)*exp(-(hz-p.y)*4.);}
-col+=mix(u_c[2],u_c[3],.4)*smoothstep(.004,.0,abs(p.y-hz))*.35
-*smoothstep(1.1,.0,abs(p.x));
+col+=mix(u_c[2],u_c[3],.4)*(1.-smoothstep(.0,.004,abs(p.y-hz)))*.35
+*(1.-smoothstep(.0,1.1,abs(p.x)));
 col+=dialFx(b,T)+motes(T)+pager(p0,T);
 col=1.-exp(-col*1.05);
 col=pow(col,vec3(1.04,1.08,1.14));

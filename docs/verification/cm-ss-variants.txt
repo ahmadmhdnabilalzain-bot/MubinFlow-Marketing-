@@ -1,0 +1,37 @@
+cm-ss-variants live proof, 2026-12-20
+Real code: variantsOf (packages/social-chain) then marketingRenderSet (packages/social-templates), headless Chromium. No model step, no fal call: spend USD 0.
+Brief: one UAE tea house post, 4:5, 3 hooks x 2 calls to action x 2 families, cap 12. Studio proof flag set because every family is held (proof only, not for a client).
+
+variants: 12, dropped: 0
+families: hearth, crumb
+same ids on a second call: true
+ok v-6bbdc45b29 1080x1350 overflow=0
+ok v-662f782cad 1080x1350 overflow=0
+ok v-ded4356795 1080x1350 overflow=0
+ok v-7bd8fd5a32 1080x1350 overflow=0
+ok v-780a1c5f45 1080x1350 overflow=0
+ok v-ef43bc6808 1080x1350 overflow=0
+ok v-a13ee8b3a2 1080x1350 overflow=0
+ok v-19d7aac6ac 1080x1350 overflow=0
+ok v-6a2995a142 1080x1350 overflow=0
+ok v-0e8c3b6e64 1080x1350 overflow=0
+ok v-9ddbeaaf69 1080x1350 overflow=0
+ok v-5f8c88a99e 1080x1350 overflow=0
+
+Label table (lab/cap-map/social-static/cm-ss-variants/out/labels.txt):
+id | hook | cta | picture | family
+v-6bbdc45b29 | Afternoon tea, the slow way | Book a table | brand art | hearth
+v-662f782cad | One glass is enough | Visit us | brand art | crumb
+v-ded4356795 | Mint, dates and time | Book a table | brand art | hearth
+v-7bd8fd5a32 | Afternoon tea, the slow way | Book a table | brand art | crumb
+v-780a1c5f45 | Afternoon tea, the slow way | Visit us | brand art | hearth
+v-ef43bc6808 | Afternoon tea, the slow way | Visit us | brand art | crumb
+v-a13ee8b3a2 | One glass is enough | Book a table | brand art | hearth
+v-19d7aac6ac | One glass is enough | Book a table | brand art | crumb
+v-6a2995a142 | One glass is enough | Visit us | brand art | hearth
+v-0e8c3b6e64 | Mint, dates and time | Book a table | brand art | crumb
+v-9ddbeaaf69 | Mint, dates and time | Visit us | brand art | hearth
+v-5f8c88a99e | Mint, dates and time | Visit us | brand art | crumb
+
+Contact sheet: lab/cap-map/social-static/cm-ss-variants/out/contact-sheet.jpg
+No picture was judged good by the worker (4tr); the files and checks are the proof.

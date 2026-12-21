@@ -26,6 +26,7 @@ import path from "node:path";
 import { fileURLToPath, pathToFileURL } from "node:url";
 import { applyToFiles } from "./lib/arabic-apply.mjs";
 import { runToolsTier, writeGated } from "./lib/arabic-tools-gate.mjs";
+import { withScope } from "./lib/judging-hold.mjs";
 
 const ROOT = path.join(path.dirname(fileURLToPath(import.meta.url)), "..");
 const SRC = (p) => pathToFileURL(path.join(ROOT, p)).href;
@@ -245,7 +246,8 @@ export async function main(argv) {
   if (cmd === "run") {
     if (flags.tier === "tools") return runToolsTier(subject);
     if (!flags.job) throw new Error("--job is required (INT-<name>)");
-    return run(subject, flags);
+    // 4vr: the owner lifted the judging hold for this scope only.
+    return withScope("arabic-gate", () => run(subject, flags));
   }
   throw new Error("usage: list | lines <subject> | run <subject> --job ...");
 }

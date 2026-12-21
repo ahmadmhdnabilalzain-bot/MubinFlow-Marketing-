@@ -5,6 +5,9 @@ import os from 'node:os';
 import path from 'node:path';
 import { spawn } from 'node:child_process';
 import { mixAudio } from './audio';
+import {
+  alphaExtension, checkAlphaOut, encodeAlpha, muxAlphaSound, type AlphaKind,
+} from './alpha-encode';
 import { type Loudness, measureLoudness, run } from './media';
 import { prepare } from './prepare';
 import { expandSoundEvents } from './sound/compose';
@@ -58,7 +61,7 @@ function encoder(fps: number, out: string, draft: number | null,
  * frames, a few MB each: several GB at most); they are deleted after. */
 async function encodeFromDisk(
   c: Composition, r: MarketingStudioRenderer, out: string,
-  draft: number | null,
+  draft: number | null, alpha: AlphaKind | null = null,
 ): Promise<void> {
   const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'studio-frames-'));
   try {
@@ -68,8 +71,9 @@ async function encodeFromDisk(
       fs.writeFileSync(path.join(dir, `${String(n++).padStart(6, '0')}.png`),
         png);
     });
-    const enc = encoder(c.canvas.fps, out, draft,
-      path.join(dir, '%06d.png'));
+    const pattern = path.join(dir, '%06d.png');
+    if (alpha) return await encodeAlpha(alpha, c.canvas.fps, pattern, out);
+    const enc = encoder(c.canvas.fps, out, draft, pattern);
     await new Promise<void>((res, rej) => enc.on('close', (code) => (
       code === 0 ? res() : rej(new Error('ffmpeg encode failed')))));
   } finally {
@@ -88,15 +92,37 @@ export interface RenderOptions {
   /** Refuse a piece with no motion blur or no depth of field (4ae). */
   finished?: boolean;
   measure?: MeasureOptions;
+  /** Deliver with an alpha channel: the page is clear, the file is a
+   * WebM (VP9) or a ProRes 4444 by kind, and `out` must end to match.
+   * One sample a frame, no finish chain, scale 1, no draft. */
+  transparent?: AlphaKind;
   /** Writes the time of each step, in ms, when given. */
   timings?: Record<string, number>;
 }
 
 async function encodeVideo(
   c: Composition, r: MarketingStudioRenderer, out: string,
-  draft: number | null,
+  draft: number | null, alpha: AlphaKind | null = null,
 ): Promise<void> {
-  return encodeFromDisk(c, r, out, draft);
+  return encodeFromDisk(c, r, out, draft, alpha);
+}
+
+/** What transparent delivery cannot do, refused before any work. */
+function checkTransparent(
+  c: Composition, o: RenderOptions, out: string,
+): void {
+  if (!o.transparent) return;
+  checkAlphaOut(o.transparent, out);
+  if (o.draft !== undefined) {
+    throw new Error('transparent delivery cannot be a draft');
+  }
+  if (c.render.scale !== 1) {
+    throw new Error('transparent delivery needs render scale 1');
+  }
+  if (c.finish.length > 0) {
+    throw new Error('transparent delivery cannot take a finish chain: '
+      + 'the steps flatten alpha');
+  }
 }
 
 async function checked(
@@ -122,39 +148,52 @@ export async function renderFile(
     if (o.timings) o.timings[name] = Date.now() - from;
   };
   const c = readComposition(compositionFile, o.finished === true);
+  checkTransparent(c, o, out);
   const base = path.dirname(path.resolve(compositionFile));
   const stage = fs.mkdtempSync(path.join(os.tmpdir(), 'studio-'));
-  let t = Date.now();
-  const pre = await prepare(c, base, stage);
-  lap('prepare', t);
-  t = Date.now();
-  const r = await openRenderer(pre, stage, workers,
-    o.draft === undefined ? {} : { draft: o.draft });
-  lap('pageStart', t);
-  const draft = o.draft ?? null;
-  const silent = `${out}.video.mp4`;
+  const silent = `${out}.video${o.transparent
+    ? alphaExtension(o.transparent) : '.mp4'}`;
+  // a failed render leaves neither the stage folder nor a half-made
+  // file beside the output
   try {
+    let t = Date.now();
+    const pre = await prepare(c, base, stage);
+    lap('prepare', t);
     t = Date.now();
-    await checked(r, c, o);
-    lap('measure', t);
+    const r = await openRenderer(pre, stage, workers,
+      { ...(o.draft === undefined ? {} : { draft: o.draft }),
+        ...(o.transparent ? { transparent: true } : {}) });
+    lap('pageStart', t);
+    const draft = o.draft ?? null;
+    try {
+      t = Date.now();
+      await checked(r, c, o);
+      lap('measure', t);
+      t = Date.now();
+      await encodeVideo(c, r, silent, draft, o.transparent ?? null);
+      lap('captureAndEncode', t);
+    } finally {
+      await r.close();
+    }
     t = Date.now();
-    await encodeVideo(c, r, silent, draft);
-    lap('captureAndEncode', t);
+    const wav = path.join(stage, 'mix.wav');
+    const hasAudio = await mixAudio(pre, wav);
+    if (hasAudio && o.transparent) {
+      await muxAlphaSound(o.transparent, silent, wav, out,
+        c.canvas.frames / c.canvas.fps);
+      fs.rmSync(silent);
+    } else if (hasAudio) {
+      await run('ffmpeg', ['-v', 'error', '-y', '-i', silent, '-i', wav,
+        '-c:v', 'copy', '-af', 'apad', '-c:a', 'aac', '-b:a', '192k', '-t',
+        String(c.canvas.frames / c.canvas.fps), out]);
+      fs.rmSync(silent);
+    } else fs.renameSync(silent, out);
+    lap('mux', t);
+    return { out, frames: c.canvas.frames,
+      seconds: (Date.now() - t0) / 1000, bytes: fs.statSync(out).size,
+      loudness: hasAudio ? await measureLoudness(out) : null };
   } finally {
-    await r.close();
+    fs.rmSync(silent, { force: true });
+    fs.rmSync(stage, { recursive: true, force: true });
   }
-  t = Date.now();
-  const wav = path.join(stage, 'mix.wav');
-  const hasAudio = await mixAudio(pre, wav);
-  if (hasAudio) {
-    await run('ffmpeg', ['-v', 'error', '-y', '-i', silent, '-i', wav,
-      '-c:v', 'copy', '-af', 'apad', '-c:a', 'aac', '-b:a', '192k', '-t',
-      String(c.canvas.frames / c.canvas.fps), out]);
-    fs.rmSync(silent);
-  } else fs.renameSync(silent, out);
-  fs.rmSync(stage, { recursive: true, force: true });
-  lap('mux', t);
-  return { out, frames: c.canvas.frames,
-    seconds: (Date.now() - t0) / 1000, bytes: fs.statSync(out).size,
-    loudness: hasAudio ? await measureLoudness(out) : null };
 }

@@ -1,8 +1,11 @@
-// The full pool audit (LEDGER 4uo, W-PAUDIT): seven checks, each a
+// The full pool audit (LEDGER 4uo, W-PAUDIT): ten checks, each a
 // PASS or FAIL with a count, and the items the fix units work from.
 // Check 8 (door size) holds each service to a ceiling in
-// org/door-size.json. Nothing here fixes the pool
-// and no check makes a model call.
+// org/door-size.json; check 9 (door scope) fails on a door that holds
+// an owner rule scoped to another service or to the lead (4vn);
+// check 10 (revision rounds) fails when two sources in one service
+// give different round counts.
+// Nothing here fixes the pool and no check makes a model call.
 import fs from "node:fs";
 import path from "node:path";
 import { REPO, loadPool, flatten, mapFaults, staleScoped }
@@ -16,6 +19,9 @@ import { contradictions } from "./pool-audit-contra.mjs";
 import { pathItems } from "./pool-audit-paths.mjs";
 import { ruleItems } from "./pool-audit-rules.mjs";
 import { doorSizes } from "./pool-audit-size.mjs";
+import { doorScopeItems } from "./pool-audit-door.mjs";
+import { isActive, loadScope } from "./ledger-scope.mjs";
+import { roundItems } from "./pool-audit-rounds.mjs";
 
 export const OUT_DIR = "lab/private/pool-audit";
 const LEDGERS = ["LEDGER.md", "docs/ledger/rules-in-force.md"];
@@ -124,7 +130,8 @@ const CHECKS = [
   [2, "duplication", duplication], [3, "scoping", scopeItems],
   [4, "contradictions", contradictions], [5, "model call paths",
     null, pathItems], [6, "staleness", null, staleness],
-  [7, "owner rules", ruleItems]];
+  [7, "owner rules", ruleItems], [9, "door scope", doorScopeItems],
+  [10, "revision rounds", roundItems]];
 
 /** The ctx of one service: only what that service's pool carries. */
 const narrow = (ctx, s) => ({ ...ctx, services: [s], entries: ctx.entries
@@ -147,8 +154,11 @@ export function runFull(opts = {}) {
     const global = glob ? glob(base) : [];
     const items = [...global, ...Object.values(perService).flat()];
     if (global.notes) items.notes = global.notes;
-    return { n, name, perService, global, items, pass: !items.length,
-      count: items.length };
+    // until the doors are switched to the cards (4vn) check 9 only
+    // informs: the doors still carry the whole digest
+    const info = n === 9 && !isActive(loadScope(root));
+    return { n, name, perService, global, items, count: items.length,
+      pass: info || !items.length, ...(info ? { info } : {}) };
   });
   if (!opts.only || opts.only.includes(8)) {
     const sizes = doorSizes(base);
@@ -157,11 +167,13 @@ export function runFull(opts = {}) {
       perService: {}, global: [], items, count: items.length,
       sizes: sizes.line });
   }
-  return results;
+  return results.sort((a, b) => a.n - b.n);
 }
 
 export const lineOf = (r, s) => {
-  if (r.info) return `check ${r.n} ${r.name}: INFO ${r.count}`;
+  if (r.info) return `check ${r.n} ${r.name}${s ? ` ${s}` : ""}: INFO `
+    + `${s ? r.perService[s].length : `${r.count} (doors not switched to `
+    + "the rule cards: org/ledger-scope.json active)"}`;
   if (r.n === 8) { // sizes always; a failure names service, size, ceiling
     return `check 8 door size: ${r.items.length ? "FAIL" : "PASS"} `
       + `${r.items.length}${r.items.length ? ` - ${r.items.join("; ")}`

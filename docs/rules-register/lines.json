@@ -38846,51 +38846,6 @@
    ]
   },
   {
-   "id": "org/knowledge-map.json:3264",
-   "file": "org/knowledge-map.json",
-   "line": 3264,
-   "words": [
-    "\"why\": \"selling prices: read by the engine, never by a ",
-    "maker\""
-   ],
-   "kinds": "all",
-   "check": "code",
-   "evidence": [
-    "tools/gen-loop-services.test.mjs",
-    "tools/judging-service.test.mjs"
-   ]
-  },
-  {
-   "id": "org/knowledge-map.json:3268",
-   "file": "org/knowledge-map.json",
-   "line": 3268,
-   "words": [
-    "\"why\": \"selling prices: read by the engine, never by a ",
-    "maker\""
-   ],
-   "kinds": "all",
-   "check": "code",
-   "evidence": [
-    "tools/gen-loop-services.test.mjs",
-    "tools/judging-service.test.mjs"
-   ]
-  },
-  {
-   "id": "org/knowledge-map.json:3272",
-   "file": "org/knowledge-map.json",
-   "line": 3272,
-   "words": [
-    "\"why\": \"selling prices: read by the engine, never by a ",
-    "maker\""
-   ],
-   "kinds": "all",
-   "check": "code",
-   "evidence": [
-    "tools/gen-loop-services.test.mjs",
-    "tools/judging-service.test.mjs"
-   ]
-  },
-  {
    "id": "org/knowledge-map.json:3276",
    "file": "org/knowledge-map.json",
    "line": 3276,
@@ -38909,6 +38864,51 @@
    "id": "org/knowledge-map.json:3280",
    "file": "org/knowledge-map.json",
    "line": 3280,
+   "words": [
+    "\"why\": \"selling prices: read by the engine, never by a ",
+    "maker\""
+   ],
+   "kinds": "all",
+   "check": "code",
+   "evidence": [
+    "tools/gen-loop-services.test.mjs",
+    "tools/judging-service.test.mjs"
+   ]
+  },
+  {
+   "id": "org/knowledge-map.json:3284",
+   "file": "org/knowledge-map.json",
+   "line": 3284,
+   "words": [
+    "\"why\": \"selling prices: read by the engine, never by a ",
+    "maker\""
+   ],
+   "kinds": "all",
+   "check": "code",
+   "evidence": [
+    "tools/gen-loop-services.test.mjs",
+    "tools/judging-service.test.mjs"
+   ]
+  },
+  {
+   "id": "org/knowledge-map.json:3288",
+   "file": "org/knowledge-map.json",
+   "line": 3288,
+   "words": [
+    "\"why\": \"selling prices: read by the engine, never by a ",
+    "maker\""
+   ],
+   "kinds": "all",
+   "check": "code",
+   "evidence": [
+    "tools/gen-loop-services.test.mjs",
+    "tools/judging-service.test.mjs"
+   ]
+  },
+  {
+   "id": "org/knowledge-map.json:3292",
+   "file": "org/knowledge-map.json",
+   "line": 3292,
    "words": [
     "\"why\": \"selling prices: read by the engine, never by a ",
     "maker\""
@@ -40143,6 +40143,550 @@
    ]
   },
   {
+   "id": "org/ledger-scope.json:5",
+   "file": "org/ledger-scope.json",
+   "line": 5,
+   "words": [
+    "\"history: never in a door), \\\"all\\\" (binds client work in ",
+    "every service)\","
+   ],
+   "kinds": "all",
+   "check": "code",
+   "evidence": [
+    "tools/ledger-scope.test.mjs",
+    "tools/pool-audit-door.test.mjs"
+   ]
+  },
+  {
+   "id": "org/ledger-scope.json:7",
+   "file": "org/ledger-scope.json",
+   "line": 7,
+   "words": [
+    "\"card of an id (lines joined by a space, at most 160 ",
+    "characters); an id\","
+   ],
+   "kinds": "all",
+   "check": "code",
+   "evidence": [
+    "tools/ledger-scope.test.mjs",
+    "tools/pool-audit-door.test.mjs"
+   ]
+  },
+  {
+   "id": "org/ledger-scope.json:810",
+   "file": "org/ledger-scope.json",
+   "line": 810,
+   "words": [
+    "\"never state one without it.\""
+   ],
+   "kinds": "all",
+   "check": "code",
+   "evidence": [
+    "tools/ledger-scope.test.mjs",
+    "tools/pool-audit-door.test.mjs"
+   ]
+  },
+  {
+   "id": "org/ledger-scope.json:817",
+   "file": "org/ledger-scope.json",
+   "line": 817,
+   "words": [
+    "\"Make each piece at the size its destinations really show, ",
+    "never\","
+   ],
+   "kinds": "all",
+   "check": "code",
+   "evidence": [
+    "tools/ledger-scope.test.mjs",
+    "tools/pool-audit-door.test.mjs"
+   ]
+  },
+  {
+   "id": "org/ledger-scope.json:837",
+   "file": "org/ledger-scope.json",
+   "line": 837,
+   "words": [
+    "\"Do not put a floating plate behind text over a picture.\""
+   ],
+   "kinds": "all",
+   "check": "code",
+   "evidence": [
+    "tools/ledger-scope.test.mjs",
+    "tools/pool-audit-door.test.mjs"
+   ]
+  },
+  {
+   "id": "org/ledger-scope.json:852",
+   "file": "org/ledger-scope.json",
+   "line": 852,
+   "words": [
+    "\"Edit film; never ship raw generated footage alone.\""
+   ],
+   "kinds": "all",
+   "check": "code",
+   "evidence": [
+    "tools/ledger-scope.test.mjs",
+    "tools/pool-audit-door.test.mjs"
+   ]
+  },
+  {
+   "id": "org/ledger-scope.json:863",
+   "file": "org/ledger-scope.json",
+   "line": 863,
+   "words": [
+    "\"Never show the client how the work was made: no agent ",
+    "counts, no\","
+   ],
+   "kinds": "all",
+   "check": "code",
+   "evidence": [
+    "tools/ledger-scope.test.mjs",
+    "tools/pool-audit-door.test.mjs"
+   ]
+  },
+  {
+   "id": "org/ledger-scope.json:870",
+   "file": "org/ledger-scope.json",
+   "line": 870,
+   "words": [
+    "\"Never ask the client what can be found: read their ",
+    "website and\","
+   ],
+   "kinds": "all",
+   "check": "code",
+   "evidence": [
+    "tools/ledger-scope.test.mjs",
+    "tools/pool-audit-door.test.mjs"
+   ]
+  },
+  {
+   "id": "org/ledger-scope.json:874",
+   "file": "org/ledger-scope.json",
+   "line": 874,
+   "words": [
+    "\"Ask the client only the five set questions; never ask for ",
+    "figures\","
+   ],
+   "kinds": "all",
+   "check": "code",
+   "evidence": [
+    "tools/ledger-scope.test.mjs",
+    "tools/pool-audit-door.test.mjs"
+   ]
+  },
+  {
+   "id": "org/ledger-scope.json:897",
+   "file": "org/ledger-scope.json",
+   "line": 897,
+   "words": [
+    "\"Never rely on a native Arabic speaker; the agents own ",
+    "Arabic\","
+   ],
+   "kinds": "all",
+   "check": "code",
+   "evidence": [
+    "tools/ledger-scope.test.mjs",
+    "tools/pool-audit-door.test.mjs"
+   ]
+  },
+  {
+   "id": "org/ledger-scope.json:901",
+   "file": "org/ledger-scope.json",
+   "line": 901,
+   "words": [
+    "\"Never generate 4K media unless the client clearly asks.\""
+   ],
+   "kinds": "all",
+   "check": "code",
+   "evidence": [
+    "tools/ledger-scope.test.mjs",
+    "tools/pool-audit-door.test.mjs"
+   ]
+  },
+  {
+   "id": "org/ledger-scope.json:918",
+   "file": "org/ledger-scope.json",
+   "line": 918,
+   "words": [
+    "\"Never say \\\"we cannot deliver\\\"; there is no excuse, find ",
+    "the way.\""
+   ],
+   "kinds": "all",
+   "check": "code",
+   "evidence": [
+    "tools/ledger-scope.test.mjs",
+    "tools/pool-audit-door.test.mjs"
+   ]
+  },
+  {
+   "id": "org/ledger-scope.json:921",
+   "file": "org/ledger-scope.json",
+   "line": 921,
+   "words": [
+    "\"Get it right the first time: weak quality is strictly ",
+    "forbidden,\","
+   ],
+   "kinds": "all",
+   "check": "code",
+   "evidence": [
+    "tools/ledger-scope.test.mjs",
+    "tools/pool-audit-door.test.mjs"
+   ]
+  },
+  {
+   "id": "org/ledger-scope.json:932",
+   "file": "org/ledger-scope.json",
+   "line": 932,
+   "words": [
+    "\"Assume no human is in the loop: find an automated ",
+    "solution, never\","
+   ],
+   "kinds": "all",
+   "check": "code",
+   "evidence": [
+    "tools/ledger-scope.test.mjs",
+    "tools/pool-audit-door.test.mjs"
+   ]
+  },
+  {
+   "id": "org/ledger-scope.json:945",
+   "file": "org/ledger-scope.json",
+   "line": 945,
+   "words": [
+    "\"needed, collect it all, never come back for it.\""
+   ],
+   "kinds": "all",
+   "check": "code",
+   "evidence": [
+    "tools/ledger-scope.test.mjs",
+    "tools/pool-audit-door.test.mjs"
+   ]
+  },
+  {
+   "id": "org/ledger-scope.json:968",
+   "file": "org/ledger-scope.json",
+   "line": 968,
+   "words": [
+    "\"Use the client's trade licence only to issue the invoice, ",
+    "never to\","
+   ],
+   "kinds": "all",
+   "check": "code",
+   "evidence": [
+    "tools/ledger-scope.test.mjs",
+    "tools/pool-audit-door.test.mjs"
+   ]
+  },
+  {
+   "id": "org/ledger-scope.json:972",
+   "file": "org/ledger-scope.json",
+   "line": 972,
+   "words": [
+    "\"Escalate nothing to the owner; senior agents answer. ",
+    "Never plainly\","
+   ],
+   "kinds": "all",
+   "check": "code",
+   "evidence": [
+    "tools/ledger-scope.test.mjs",
+    "tools/pool-audit-door.test.mjs"
+   ]
+  },
+  {
+   "id": "org/ledger-scope.json:985",
+   "file": "org/ledger-scope.json",
+   "line": 985,
+   "words": [
+    "\"never templates or plain static pages.\""
+   ],
+   "kinds": "all",
+   "check": "code",
+   "evidence": [
+    "tools/ledger-scope.test.mjs",
+    "tools/pool-audit-door.test.mjs"
+   ]
+  },
+  {
+   "id": "org/ledger-scope.json:1001",
+   "file": "org/ledger-scope.json",
+   "line": 1001,
+   "words": [
+    "\"Keep ad spend a separate budget, never part of our ",
+    "prices; ask the\","
+   ],
+   "kinds": "all",
+   "check": "code",
+   "evidence": [
+    "tools/ledger-scope.test.mjs",
+    "tools/pool-audit-door.test.mjs"
+   ]
+  },
+  {
+   "id": "org/ledger-scope.json:1033",
+   "file": "org/ledger-scope.json",
+   "line": 1033,
+   "words": [
+    "\"Decide copy and design by best practice; never ask the ",
+    "owner to\","
+   ],
+   "kinds": "all",
+   "check": "code",
+   "evidence": [
+    "tools/ledger-scope.test.mjs",
+    "tools/pool-audit-door.test.mjs"
+   ]
+  },
+  {
+   "id": "org/ledger-scope.json:1038",
+   "file": "org/ledger-scope.json",
+   "line": 1038,
+   "words": [
+    "\"expensive look. Never claim a human review team.\""
+   ],
+   "kinds": "all",
+   "check": "code",
+   "evidence": [
+    "tools/ledger-scope.test.mjs",
+    "tools/pool-audit-door.test.mjs"
+   ]
+  },
+  {
+   "id": "org/ledger-scope.json:1044",
+   "file": "org/ledger-scope.json",
+   "line": 1044,
+   "words": [
+    "\"Name the search service SEO and GEO, never \\\"AI ",
+    "search\\\".\""
+   ],
+   "kinds": "all",
+   "check": "code",
+   "evidence": [
+    "tools/ledger-scope.test.mjs",
+    "tools/pool-audit-door.test.mjs"
+   ]
+  },
+  {
+   "id": "org/ledger-scope.json:1057",
+   "file": "org/ledger-scope.json",
+   "line": 1057,
+   "words": [
+    "\"Never build 2D dashboard boxes, mock browser windows, ",
+    "pill buttons\","
+   ],
+   "kinds": "all",
+   "check": "code",
+   "evidence": [
+    "tools/ledger-scope.test.mjs",
+    "tools/pool-audit-door.test.mjs"
+   ]
+  },
+  {
+   "id": "org/ledger-scope.json:1065",
+   "file": "org/ledger-scope.json",
+   "line": 1065,
+   "words": [
+    "\"Write copy like an editorial director (2-4 word ",
+    "headlines, never\","
+   ],
+   "kinds": "all",
+   "check": "code",
+   "evidence": [
+    "tools/ledger-scope.test.mjs",
+    "tools/pool-audit-door.test.mjs"
+   ]
+  },
+  {
+   "id": "org/ledger-scope.json:1159",
+   "file": "org/ledger-scope.json",
+   "line": 1159,
+   "words": [
+    "\"Never copy a reference site and swap colours and logo; ",
+    "raise the\","
+   ],
+   "kinds": "all",
+   "check": "code",
+   "evidence": [
+    "tools/ledger-scope.test.mjs",
+    "tools/pool-audit-door.test.mjs"
+   ]
+  },
+  {
+   "id": "org/ledger-scope.json:1194",
+   "file": "org/ledger-scope.json",
+   "line": 1194,
+   "words": [
+    "\"Never make anything whose visuals fall below the ",
+    "reference list;\","
+   ],
+   "kinds": "all",
+   "check": "code",
+   "evidence": [
+    "tools/ledger-scope.test.mjs",
+    "tools/pool-audit-door.test.mjs"
+   ]
+  },
+  {
+   "id": "org/ledger-scope.json:1206",
+   "file": "org/ledger-scope.json",
+   "line": 1206,
+   "words": [
+    "\"Ask the sector as an open question; never show the sector ",
+    "list;\","
+   ],
+   "kinds": "all",
+   "check": "code",
+   "evidence": [
+    "tools/ledger-scope.test.mjs",
+    "tools/pool-audit-door.test.mjs"
+   ]
+  },
+  {
+   "id": "org/ledger-scope.json:1207",
+   "file": "org/ledger-scope.json",
+   "line": 1207,
+   "words": [
+    "\"never refuse an order for being outside it.\""
+   ],
+   "kinds": "all",
+   "check": "code",
+   "evidence": [
+    "tools/ledger-scope.test.mjs",
+    "tools/pool-audit-door.test.mjs"
+   ]
+  },
+  {
+   "id": "org/ledger-scope.json:1211",
+   "file": "org/ledger-scope.json",
+   "line": 1211,
+   "words": [
+    "\"permit numbers as given, never as a compliance claim.\""
+   ],
+   "kinds": "all",
+   "check": "code",
+   "evidence": [
+    "tools/ledger-scope.test.mjs",
+    "tools/pool-audit-door.test.mjs"
+   ]
+  },
+  {
+   "id": "org/ledger-scope.json:1214",
+   "file": "org/ledger-scope.json",
+   "line": 1214,
+   "words": [
+    "\"Never translate a logo or wordmark into Arabic.\""
+   ],
+   "kinds": "all",
+   "check": "code",
+   "evidence": [
+    "tools/ledger-scope.test.mjs",
+    "tools/pool-audit-door.test.mjs"
+   ]
+  },
+  {
+   "id": "org/ledger-scope.json:1241",
+   "file": "org/ledger-scope.json",
+   "line": 1241,
+   "words": [
+    "\"Work to a far higher mentality: every output must beat ",
+    "the best\","
+   ],
+   "kinds": "all",
+   "check": "code",
+   "evidence": [
+    "tools/ledger-scope.test.mjs",
+    "tools/pool-audit-door.test.mjs"
+   ]
+  },
+  {
+   "id": "org/ledger-scope.json:1253",
+   "file": "org/ledger-scope.json",
+   "line": 1253,
+   "words": [
+    "\"Never host client sites; deliver a zip and help with the ",
+    "link-up\","
+   ],
+   "kinds": "all",
+   "check": "code",
+   "evidence": [
+    "tools/ledger-scope.test.mjs",
+    "tools/pool-audit-door.test.mjs"
+   ]
+  },
+  {
+   "id": "org/ledger-scope.json:1322",
+   "file": "org/ledger-scope.json",
+   "line": 1322,
+   "words": [
+    "\"Never sell, register or resell domains, or host; guide ",
+    "the client\","
+   ],
+   "kinds": "all",
+   "check": "code",
+   "evidence": [
+    "tools/ledger-scope.test.mjs",
+    "tools/pool-audit-door.test.mjs"
+   ]
+  },
+  {
+   "id": "org/ledger-scope.json:1326",
+   "file": "org/ledger-scope.json",
+   "line": 1326,
+   "words": [
+    "\"Follow the banned UI/UX and visual patterns (layout, ",
+    "colour, type,\","
+   ],
+   "kinds": "all",
+   "check": "code",
+   "evidence": [
+    "tools/ledger-scope.test.mjs",
+    "tools/pool-audit-door.test.mjs"
+   ]
+  },
+  {
+   "id": "org/ledger-scope.json:1334",
+   "file": "org/ledger-scope.json",
+   "line": 1334,
+   "words": [
+    "\"Add the 200 banned patterns (layout, type, colour, ",
+    "artwork, icons,\","
+   ],
+   "kinds": "all",
+   "check": "code",
+   "evidence": [
+    "tools/ledger-scope.test.mjs",
+    "tools/pool-audit-door.test.mjs"
+   ]
+  },
+  {
+   "id": "org/ledger-scope.json:1346",
+   "file": "org/ledger-scope.json",
+   "line": 1346,
+   "words": [
+    "\"Serve UAE businesses of every size; never narrow our own ",
+    "audience\","
+   ],
+   "kinds": "all",
+   "check": "code",
+   "evidence": [
+    "tools/ledger-scope.test.mjs",
+    "tools/pool-audit-door.test.mjs"
+   ]
+  },
+  {
+   "id": "org/ledger-scope.json:1371",
+   "file": "org/ledger-scope.json",
+   "line": 1371,
+   "words": [
+    "\"Never describe MubinFlow products as only CRM or ERP.\""
+   ],
+   "kinds": "all",
+   "check": "code",
+   "evidence": [
+    "tools/ledger-scope.test.mjs",
+    "tools/pool-audit-door.test.mjs"
+   ]
+  },
+  {
    "id": "org/master-plan-map.json:28",
    "file": "org/master-plan-map.json",
    "line": 28,
@@ -41327,9 +41871,9 @@
    ]
   },
   {
-   "id": "org/workflow-gaps.json:427",
+   "id": "org/workflow-gaps.json:420",
    "file": "org/workflow-gaps.json",
-   "line": 427,
+   "line": 420,
    "words": [
     "\"packages/signup/tests/pay-first.test.ts:refuses while ",
     "th\","
@@ -41341,9 +41885,9 @@
    ]
   },
   {
-   "id": "org/workflow-gaps.json:993",
+   "id": "org/workflow-gaps.json:979",
    "file": "org/workflow-gaps.json",
-   "line": 993,
+   "line": 979,
    "words": [
     "\"step\": \"the content service never replies to comments or ",
     "messages (4uo)\","
@@ -41355,9 +41899,9 @@
    ]
   },
   {
-   "id": "org/workflow-gaps.json:1272",
+   "id": "org/workflow-gaps.json:1258",
    "file": "org/workflow-gaps.json",
-   "line": 1272,
+   "line": 1258,
    "words": [
     "\"runs the monthly report only when it was sold\""
    ],
@@ -41368,11 +41912,38 @@
    ]
   },
   {
-   "id": "org/workflow-gaps.json:1351",
+   "id": "org/workflow-gaps.json:1337",
    "file": "org/workflow-gaps.json",
-   "line": 1351,
+   "line": 1337,
    "words": [
     "\"packages/signup/tests/pay-first.test.ts:refuses \","
+   ],
+   "kinds": "all",
+   "check": "code",
+   "evidence": [
+    "tools/contra-pool.test.mjs"
+   ]
+  },
+  {
+   "id": "org/workflow-gaps.json:1413",
+   "file": "org/workflow-gaps.json",
+   "line": 1413,
+   "words": [
+    "\" signed-in client, never another's\""
+   ],
+   "kinds": "all",
+   "check": "code",
+   "evidence": [
+    "tools/contra-pool.test.mjs"
+   ]
+  },
+  {
+   "id": "org/workflow-gaps.json:1423",
+   "file": "org/workflow-gaps.json",
+   "line": 1423,
+   "words": [
+    "\"step\": \"silence never approves spend; 48 h reminder for ",
+    "creatives only\","
    ],
    "kinds": "all",
    "check": "code",
@@ -41385,21 +41956,7 @@
    "file": "org/workflow-gaps.json",
    "line": 1427,
    "words": [
-    "\" signed-in client, never another's\""
-   ],
-   "kinds": "all",
-   "check": "code",
-   "evidence": [
-    "tools/contra-pool.test.mjs"
-   ]
-  },
-  {
-   "id": "org/workflow-gaps.json:1437",
-   "file": "org/workflow-gaps.json",
-   "line": 1437,
-   "words": [
-    "\"step\": \"silence never approves spend; 48 h reminder for ",
-    "creatives only\","
+    "\" never approves the money\""
    ],
    "kinds": "all",
    "check": "code",
@@ -41412,19 +41969,6 @@
    "file": "org/workflow-gaps.json",
    "line": 1441,
    "words": [
-    "\" never approves the money\""
-   ],
-   "kinds": "all",
-   "check": "code",
-   "evidence": [
-    "tools/contra-pool.test.mjs"
-   ]
-  },
-  {
-   "id": "org/workflow-gaps.json:1455",
-   "file": "org/workflow-gaps.json",
-   "line": 1455,
-   "words": [
     "\"s and refuses the third, politely\""
    ],
    "kinds": "all",
@@ -41434,9 +41978,9 @@
    ]
   },
   {
-   "id": "org/workflow-gaps.json:1661",
+   "id": "org/workflow-gaps.json:1640",
    "file": "org/workflow-gaps.json",
-   "line": 1661,
+   "line": 1640,
    "words": [
     "\"manager and must be tagged to the ads service, and ",
     "scheduling\","
@@ -41448,9 +41992,9 @@
    ]
   },
   {
-   "id": "org/workflow-gaps.json:1844",
+   "id": "org/workflow-gaps.json:1822",
    "file": "org/workflow-gaps.json",
-   "line": 1844,
+   "line": 1822,
    "words": [
     "\"step\": \"owner sign-in only, never shown to clients\","
    ],

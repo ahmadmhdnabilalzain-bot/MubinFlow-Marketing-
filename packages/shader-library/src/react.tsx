@@ -20,7 +20,7 @@ export function MarketingShader(p: MarketingShaderProps) {
     if (!el) return;
     const m = marketingMountShader(el, p.id,
       { settings: JSON.parse(key) as unknown });
-    return () => m.stop();
+    return () => m.dispose();
   }, [p.id, key]);
   return <canvas ref={ref} className={p.className} role="img"
     aria-label={p.label ?? marketingShaderById(p.id).about}

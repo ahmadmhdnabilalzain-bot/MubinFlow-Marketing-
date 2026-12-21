@@ -278,9 +278,15 @@ importers:
       draco3dgltf:
         specifier: 1.5.9
         version: 1.5.9
+      harfbuzzjs:
+        specifier: 1.6.4
+        version: 1.6.4
       meshoptimizer:
         specifier: 1.1.1
         version: 1.1.1
+      opentype.js:
+        specifier: 2.0.1
+        version: 2.0.1
       sharp:
         specifier: 0.35.6
         version: 0.35.6(@types/node@22.20.7)
@@ -453,6 +459,25 @@ importers:
       zod:
         specifier: 4.6.7
         version: 4.6.7
+
+  packages/cloth-layer:
+    dependencies:
+      '@payroll/marketing-image-effects':
+        specifier: workspace:*
+        version: link:../image-effects
+    devDependencies:
+      '@types/node':
+        specifier: 22.20.7
+        version: 22.20.7
+      esbuild:
+        specifier: 0.28.2
+        version: 0.28.2
+      playwright-core:
+        specifier: 1.63.0
+        version: 1.63.0
+      tsx:
+        specifier: 4.23.15
+        version: 4.23.15
 
   packages/clv:
     dependencies:
@@ -799,6 +824,28 @@ importers:
         specifier: 22.20.7
         version: 22.20.7
 
+  packages/depth-relight:
+    dependencies:
+      '@payroll/marketing-image-effects':
+        specifier: workspace:*
+        version: link:../image-effects
+      '@payroll/marketing-media-gen':
+        specifier: workspace:*
+        version: link:../media-gen
+    devDependencies:
+      '@types/node':
+        specifier: 22.20.7
+        version: 22.20.7
+      esbuild:
+        specifier: 0.28.2
+        version: 0.28.2
+      playwright-core:
+        specifier: 1.63.0
+        version: 1.63.0
+      tsx:
+        specifier: 4.23.15
+        version: 4.23.15
+
   packages/domain-connect:
     dependencies:
       '@payroll/contract':
@@ -887,6 +934,19 @@ importers:
         specifier: 4.23.15
         version: 4.23.15
 
+  packages/effects-stylise:
+    dependencies:
+      '@payroll/marketing-image-effects':
+        specifier: workspace:*
+        version: link:../image-effects
+    devDependencies:
+      '@types/node':
+        specifier: 22.20.7
+        version: 22.20.7
+      tsx:
+        specifier: 4.23.15
+        version: 4.23.15
+
   packages/email-build:
     dependencies:
       '@payroll/marketing-brand-kit':
@@ -915,6 +975,39 @@ importers:
         specifier: 18.3.1
         version: 18.3.1
 
+  packages/embed-targets:
+    devDependencies:
+      '@types/node':
+        specifier: 22.20.7
+        version: 22.20.7
+      '@types/react':
+        specifier: 19.3.3
+        version: 19.3.3
+      '@types/react-dom':
+        specifier: 19.3.0
+        version: 19.3.0(@types/react@19.3.3)
+      esbuild:
+        specifier: 0.28.2
+        version: 0.28.2
+      playwright-core:
+        specifier: 1.63.0
+        version: 1.63.0
+      react:
+        specifier: 19.3.1
+        version: 19.3.1
+      react-dom:
+        specifier: 19.3.1
+        version: 19.3.1(react@19.3.1)
+      svelte:
+        specifier: 5.61.1
+        version: 5.61.1
+      tsx:
+        specifier: 4.23.15
+        version: 4.23.15
+      vue:
+        specifier: 3.5.47
+        version: 3.5.47(typescript@7.0.2)
+
   packages/engine:
     dependencies:
       '@payroll/contract':
@@ -930,6 +1023,28 @@ importers:
       fast-check:
         specifier: 4.11.0
         version: 4.11.0
+
+  packages/env-scenes:
+    dependencies:
+      three:
+        specifier: 0.187.0
+        version: 0.187.0
+    devDependencies:
+      '@types/node':
+        specifier: 22.20.7
+        version: 22.20.7
+      '@types/three':
+        specifier: 0.187.0
+        version: 0.187.0
+      esbuild:
+        specifier: 0.28.2
+        version: 0.28.2
+      playwright-core:
+        specifier: 1.63.0
+        version: 1.63.0
+      tsx:
+        specifier: 4.23.15
+        version: 4.23.15
 
   packages/eval-run:
     dependencies:
@@ -1028,6 +1143,44 @@ importers:
       '@types/node':
         specifier: 22.20.7
         version: 22.20.7
+
+  packages/fx-blur-lens:
+    dependencies:
+      '@payroll/marketing-layer-stack':
+        specifier: workspace:*
+        version: link:../layer-stack
+    devDependencies:
+      '@types/node':
+        specifier: 22.20.7
+        version: 22.20.7
+      esbuild:
+        specifier: 0.28.2
+        version: 0.28.2
+      playwright-core:
+        specifier: 1.63.0
+        version: 1.63.0
+      tsx:
+        specifier: 4.23.15
+        version: 4.23.15
+
+  packages/fx-distort:
+    dependencies:
+      '@payroll/marketing-layer-stack':
+        specifier: workspace:*
+        version: link:../layer-stack
+    devDependencies:
+      '@types/node':
+        specifier: 22.20.7
+        version: 22.20.7
+      esbuild:
+        specifier: 0.28.2
+        version: 0.28.2
+      playwright-core:
+        specifier: 1.63.0
+        version: 1.63.0
+      tsx:
+        specifier: 4.23.15
+        version: 4.23.15
 
   packages/host-file:
     dependencies:
@@ -1255,6 +1408,21 @@ importers:
         specifier: 4.23.15
         version: 4.23.15
 
+  packages/layer-stack:
+    devDependencies:
+      '@types/node':
+        specifier: 22.20.7
+        version: 22.20.7
+      esbuild:
+        specifier: 0.28.2
+        version: 0.28.2
+      playwright-core:
+        specifier: 1.63.0
+        version: 1.63.0
+      tsx:
+        specifier: 4.23.15
+        version: 4.23.15
+
   packages/library-mcp:
     dependencies:
       '@modelcontextprotocol/sdk':
@@ -1324,6 +1492,12 @@ importers:
         specifier: 4.23.15
         version: 4.23.15
 
+  packages/lottie-kit:
+    dependencies:
+      ajv:
+        specifier: 8.20.0
+        version: 8.20.0
+
   packages/marketing:
     dependencies:
       '@payroll/contract':
@@ -1378,6 +1552,9 @@ importers:
       '@payroll/marketing':
         specifier: workspace:*
         version: link:../marketing
+      '@payroll/marketing-audio-check':
+        specifier: workspace:*
+        version: link:../audio-check
       '@payroll/marketing-reader-panel':
         specifier: workspace:*
         version: link:../reader-panel
@@ -1423,6 +1600,31 @@ importers:
       '@types/node':
         specifier: 22.20.7
         version: 22.20.7
+
+  packages/mockup-screen:
+    dependencies:
+      '@payroll/marketing-mockup-studio':
+        specifier: workspace:*
+        version: link:../mockup-studio
+    devDependencies:
+      '@types/node':
+        specifier: 22.20.7
+        version: 22.20.7
+      '@types/three':
+        specifier: 0.187.0
+        version: 0.187.0
+      esbuild:
+        specifier: 0.28.2
+        version: 0.28.2
+      playwright-core:
+        specifier: 1.63.0
+        version: 1.63.0
+      three:
+        specifier: 0.187.0
+        version: 0.187.0
+      tsx:
+        specifier: 4.23.15
+        version: 4.23.15
 
   packages/mockup-studio:
     dependencies:
@@ -1503,7 +1705,23 @@ importers:
         version: 22.20.7
 
   packages/page-templates:
+    dependencies:
+      '@payroll/marketing-site-blog':
+        specifier: workspace:*
+        version: link:../site-blog
+      '@payroll/marketing-site-booking':
+        specifier: workspace:*
+        version: link:../site-booking
+      '@payroll/marketing-site-forms':
+        specifier: workspace:*
+        version: link:../site-forms
+      '@payroll/marketing-site-shop':
+        specifier: workspace:*
+        version: link:../site-shop
     devDependencies:
+      '@payroll/marketing-site-check':
+        specifier: workspace:*
+        version: link:../site-check
       '@types/node':
         specifier: 22.20.7
         version: 22.20.7
@@ -1525,6 +1743,25 @@ importers:
       react-dom:
         specifier: 19.3.1
         version: 19.3.1(react@19.3.1)
+      tsx:
+        specifier: 4.23.15
+        version: 4.23.15
+
+  packages/particle-form:
+    dependencies:
+      '@payroll/marketing-vector-kit':
+        specifier: workspace:*
+        version: link:../vector-kit
+    devDependencies:
+      '@types/node':
+        specifier: 22.20.7
+        version: 22.20.7
+      esbuild:
+        specifier: 0.28.2
+        version: 0.28.2
+      playwright-core:
+        specifier: 1.63.0
+        version: 1.63.0
       tsx:
         specifier: 4.23.15
         version: 4.23.15
@@ -1590,6 +1827,9 @@ importers:
       '@payroll/marketing-package-plan':
         specifier: workspace:*
         version: link:../package-plan
+      '@payroll/marketing-social-templates':
+        specifier: workspace:*
+        version: link:../social-templates
     devDependencies:
       '@types/node':
         specifier: 22.20.7
@@ -1937,11 +2177,45 @@ importers:
         specifier: 4.23.15
         version: 4.23.15
 
+  packages/scene-events:
+    devDependencies:
+      '@types/node':
+        specifier: 22.20.7
+        version: 22.20.7
+      esbuild:
+        specifier: 0.28.2
+        version: 0.28.2
+      playwright-core:
+        specifier: 1.63.0
+        version: 1.63.0
+      tsx:
+        specifier: 4.23.15
+        version: 4.23.15
+
   packages/scene-kit:
     devDependencies:
       '@types/node':
         specifier: 22.20.7
         version: 22.20.7
+
+  packages/scene-sequence:
+    dependencies:
+      '@payroll/marketing-shader-library':
+        specifier: workspace:*
+        version: link:../shader-library
+    devDependencies:
+      '@types/node':
+        specifier: 22.20.7
+        version: 22.20.7
+      esbuild:
+        specifier: 0.28.2
+        version: 0.28.2
+      playwright-core:
+        specifier: 1.63.0
+        version: 1.63.0
+      tsx:
+        specifier: 4.23.15
+        version: 4.23.15
 
   packages/schema-ld:
     dependencies:
@@ -1962,6 +2236,58 @@ importers:
       '@types/node':
         specifier: 22.20.7
         version: 22.20.7
+
+  packages/sdf-solids:
+    devDependencies:
+      '@types/node':
+        specifier: 22.20.7
+        version: 22.20.7
+      esbuild:
+        specifier: 0.28.2
+        version: 0.28.2
+      playwright-core:
+        specifier: 1.63.0
+        version: 1.63.0
+      tsx:
+        specifier: 4.23.15
+        version: 4.23.15
+
+  packages/shader-author:
+    devDependencies:
+      '@types/node':
+        specifier: 22.20.7
+        version: 22.20.7
+      esbuild:
+        specifier: 0.28.2
+        version: 0.28.2
+      playwright-core:
+        specifier: 1.63.0
+        version: 1.63.0
+      tsx:
+        specifier: 4.23.15
+        version: 4.23.15
+
+  packages/shader-extra:
+    dependencies:
+      '@payroll/marketing-shader-library':
+        specifier: workspace:*
+        version: link:../shader-library
+      '@payroll/marketing-site-shaders':
+        specifier: workspace:*
+        version: link:../site-shaders
+    devDependencies:
+      '@types/node':
+        specifier: 22.20.7
+        version: 22.20.7
+      esbuild:
+        specifier: 0.28.2
+        version: 0.28.2
+      playwright-core:
+        specifier: 1.63.0
+        version: 1.63.0
+      tsx:
+        specifier: 4.23.15
+        version: 4.23.15
 
   packages/shader-library:
     dependencies:
@@ -2168,9 +2494,12 @@ importers:
 
   packages/site-runtime:
     dependencies:
+      hls.js:
+        specifier: 1.7.4
+        version: 1.7.4
       lenis:
         specifier: 1.3.30
-        version: 1.3.30(react@19.3.1)
+        version: 1.3.30(react@19.3.1)(vue@3.5.47(typescript@7.0.2))
       motion:
         specifier: 15.0.2
         version: 15.0.2(react-dom@19.3.1(react@19.3.1))(react@19.3.1)
@@ -2263,6 +2592,9 @@ importers:
       '@payroll/marketing-shop-read':
         specifier: workspace:*
         version: link:../shop-read
+      '@payroll/marketing-social-templates':
+        specifier: workspace:*
+        version: link:../social-templates
       '@payroll/marketing-spec-cost':
         specifier: workspace:*
         version: link:../spec-cost
@@ -2321,9 +2653,18 @@ importers:
 
   packages/studio:
     dependencies:
+      '@dimforge/rapier2d-compat':
+        specifier: 0.21.0
+        version: 0.21.0
+      '@rive-app/canvas':
+        specifier: 2.61.0
+        version: 2.61.0
       esbuild:
         specifier: 0.25.12
         version: 0.25.12
+      lottie-web:
+        specifier: 5.13.0
+        version: 5.13.0
       playwright-core:
         specifier: 1.63.0
         version: 1.63.0
@@ -2346,6 +2687,9 @@ importers:
       cannon-es:
         specifier: 0.20.0
         version: 0.20.0
+      harfbuzzjs:
+        specifier: 1.6.4
+        version: 1.6.4
       pngjs:
         specifier: 7.0.0
         version: 7.0.0
@@ -2391,6 +2735,22 @@ importers:
         specifier: 4.23.15
         version: 4.23.15
 
+  packages/text-presets:
+    dependencies:
+      '@payroll/marketing-motion-html':
+        specifier: workspace:*
+        version: link:../motion-html
+      '@payroll/marketing-site-runtime':
+        specifier: workspace:*
+        version: link:../site-runtime
+    devDependencies:
+      '@types/node':
+        specifier: 22.20.7
+        version: 22.20.7
+      tsx:
+        specifier: 4.23.15
+        version: 4.23.15
+
   packages/topics:
     dependencies:
       zod:
@@ -2425,6 +2785,46 @@ importers:
       esbuild:
         specifier: 0.28.2
         version: 0.28.2
+      playwright-core:
+        specifier: 1.63.0
+        version: 1.63.0
+      tsx:
+        specifier: 4.23.15
+        version: 4.23.15
+
+  packages/ui-micro:
+    dependencies:
+      react:
+        specifier: 19.3.1
+        version: 19.3.1
+      react-dom:
+        specifier: 19.3.1
+        version: 19.3.1(react@19.3.1)
+    devDependencies:
+      '@types/node':
+        specifier: 22.20.7
+        version: 22.20.7
+      '@types/react':
+        specifier: 19.3.3
+        version: 19.3.3
+      '@types/react-dom':
+        specifier: 19.3.0
+        version: 19.3.0(@types/react@19.3.3)
+      esbuild:
+        specifier: 0.28.2
+        version: 0.28.2
+      playwright-core:
+        specifier: 1.63.0
+        version: 1.63.0
+      tsx:
+        specifier: 4.23.15
+        version: 4.23.15
+
+  packages/ui-motion:
+    devDependencies:
+      '@types/node':
+        specifier: 22.20.7
+        version: 22.20.7
       playwright-core:
         specifier: 1.63.0
         version: 1.63.0
@@ -2481,6 +2881,16 @@ importers:
       tsx:
         specifier: 4.23.15
         version: 4.23.15
+
+  packages/video-fx:
+    dependencies:
+      '@payroll/marketing-image-effects':
+        specifier: workspace:*
+        version: link:../image-effects
+    devDependencies:
+      '@types/node':
+        specifier: 22.20.7
+        version: 22.20.7
 
   packages/video-tools:
     dependencies:
@@ -2616,9 +3026,15 @@ importers:
       '@payroll/marketing':
         specifier: workspace:*
         version: link:../marketing
+      '@payroll/marketing-attribution':
+        specifier: workspace:*
+        version: link:../attribution
       '@payroll/marketing-connect-zernio':
         specifier: workspace:*
         version: link:../connect-zernio
+      '@payroll/marketing-conversions':
+        specifier: workspace:*
+        version: link:../conversions
       '@payroll/marketing-listening':
         specifier: workspace:*
         version: link:../listening
@@ -2699,9 +3115,29 @@ packages:
       zod:
         optional: true
 
+  '@babel/helper-string-parser@7.29.20':
+    resolution: {integrity: sha512-sPRQqeKNPZPktD7DhGmytVyH0Ay2SSAMww5db18ElaHSYjeQAJU6sDteBQSNRK9lJyOMPReVD5AzsFDAE2vhew==}
+    engines: {node: '>=6.9.0'}
+
+  '@babel/helper-validator-identifier@7.29.20':
+    resolution: {integrity: sha512-k1kpe/n+l8pQW3pgxjRZQbnesfk1DSQpVV7pQ98VEe0EtK4LD79cFg576z6epzA/5WsKv5Gm866TD2tkH2+kvA==}
+    engines: {node: '>=6.9.0'}
+
+  '@babel/parser@7.29.21':
+    resolution: {integrity: sha512-PBD4t1z/yythmTKxpfqMBzoILri96GfWiGk/oB9N6D9dRdX+8MRgv7SWuS2JKGMgqzPv8OmCRjQndxa0y9km7Q==}
+    engines: {node: '>=6.0.0'}
+    hasBin: true
+
   '@babel/runtime@7.29.17':
     resolution: {integrity: sha512-CvlZdpED5dsu21yK0DfpXksJWt1zeW09lY49hp7P9cA5Qedx/QkwEs1PfluSJjijH9i94oT9LmtgGWlPY8ISzw==}
     engines: {node: '>=6.9.0'}
+
+  '@babel/types@7.29.20':
+    resolution: {integrity: sha512-Ba/6lOf3owPUZdMZL2e28M8VRCJ9MTC8Kni0sIdTAneihvp+frPRIuVDBMktmpx2Wpk74ZH7OYQ+SZq+KN58Kg==}
+    engines: {node: '>=6.9.0'}
+
+  '@dimforge/rapier2d-compat@0.21.0':
+    resolution: {integrity: sha512-cMStLQZbY5D/ajAPjOwTwoYuAJAungTYB45MNFEa5B+LGaMiZfxLwjHsfpxH5B0sDa+gkmcQFJJKiHNKnlpMnA==}
 
   '@dimforge/rapier3d-compat@0.12.0':
     resolution: {integrity: sha512-uekIGetywIgopfD97oDL5PfeezkFpNhwlzlaEYNOA0N6ghdsOvh/HYjSMek5Q2O1PYvRSDFcqFVJl4r4ZBwOow==}
@@ -4000,6 +4436,9 @@ packages:
       react-redux:
         optional: true
 
+  '@rive-app/canvas@2.61.0':
+    resolution: {integrity: sha512-a1d3cMYO811NdU4JBT+G/IHlhbzkM5v43tyYc3gfz16sbXqhrO8+fV3dR6UHNceUR1m81klZLqjnnEI+vit6IQ==}
+
   '@rolldown/binding-android-arm-eabi@1.3.4':
     resolution: {integrity: sha512-xCW8CkL/ualx/SbYqeG9iK87lJCZGDQ0soE+kaORJ0Bd+pHALyE4qK7BStmEAyYWLEzZ3/biSIpA6/7GDFvzIg==}
     engines: {node: ^20.19.0 || >=22.12.0}
@@ -4717,6 +5156,33 @@ packages:
   '@vitest/spy@5.1.2':
     resolution: {integrity: sha512-PQl0/3+p9GaY71+MHywN6oyHfLhVDD5kcbm7oNRldA2F0ExMU3S8RQdnpteJ9gFAdK5P6KCgE6LqCpUgy57KzA==}
 
+  '@vue/compiler-core@3.5.47':
+    resolution: {integrity: sha512-xbUKXtPx9xM48gdpGatozxMydqwwCxwa3N3HRH2bsDwlwgwVPPAY5Of7Zjn9tRuf1bQi9IrNEUvfriA7xYALhA==}
+
+  '@vue/compiler-dom@3.5.47':
+    resolution: {integrity: sha512-FSRyMXkIo+qfYNAUFpPipSvXzsbH7uQ2cIcNIk4/kpcSwoy2osIIrVyuPNG1vW6Anvf6kU8Oib+iYs2hBRoikA==}
+
+  '@vue/compiler-sfc@3.5.47':
+    resolution: {integrity: sha512-T2DRi7JtfgcHcrs8Anx3nR04DXmNvyQ63H6zAWCgKSybqZJFlH+U1A6tMwapFrxJLZC7fklLDP8C9BxIuLnHLQ==}
+
+  '@vue/compiler-ssr@3.5.47':
+    resolution: {integrity: sha512-7Ck+2eIkftCCw/07GaGJhPoH5UB2GLmP4XQz5BjyVyuL0CEKw0WQvLVb0iTdhMsSdcvcWfKTC+/Tf/NJGOa27w==}
+
+  '@vue/reactivity@3.5.47':
+    resolution: {integrity: sha512-6iuspHOyn9yenqhwELQiOeBa+JX3bpLVadwg8cwNkslqcOJZHuSUsbF7EUw92nV4ifKjZzF78EQnLThHwOnfAA==}
+
+  '@vue/runtime-core@3.5.47':
+    resolution: {integrity: sha512-hd5oji/0YlB14d4kLvma8nj9q0ltYuWLS9Oi7IBNdqhNTPNxzmMRi4iRfI6X7I6uf6a7GtD7PZYdGZb/9fvixw==}
+
+  '@vue/runtime-dom@3.5.47':
+    resolution: {integrity: sha512-uESQlsglAWF40lkSuO9Ymto+NCagWP1DbLpZpMvXNCV+AADqxuH5aaxJruy//Yuy0Vt2th/25PYcEawPl3YnBw==}
+
+  '@vue/server-renderer@3.5.47':
+    resolution: {integrity: sha512-WoHtOIi0msvWk85150TcCEWdKfeEcPO2wo8yQ0lWi1UWiNjiVWi+5ZKYhO4gHe4D5Nb0uBVBzZJOtJfS+JAstA==}
+
+  '@vue/shared@3.5.47':
+    resolution: {integrity: sha512-MrIBiAoWPEs9NBg2ZElTghaUMDfpVL+Zbogw31saY9vmHXShBncOAUzuYkAVASRWB3AsDhgCcn8L9LDG7Lez2Q==}
+
   '@webgpu/types@0.1.74':
     resolution: {integrity: sha512-lgiI4hbuLcI9unnm2cL/tvCaQU45dp0xcLWJh5uB/9MBGvIA4F8XIk7nSiBeg+K4xWGYwgZKn80LmERI5CxoTA==}
 
@@ -5203,6 +5669,9 @@ packages:
       '@typescript-eslint/types':
         optional: true
 
+  estree-walker@2.0.2:
+    resolution: {integrity: sha512-Rfkk/Mp/DL7JVje3u18FxFujQlTNR2q6QfMSMB7AvCBx91NGj/ba3kCfza0f6dVDbw7YlRf/nDrn7pQrCCyQ/w==}
+
   estree-walker@3.0.3:
     resolution: {integrity: sha512-7RUKfXgSMMkzt6ZuXmqapOurLGPPfgj6l9uRZ7lRGolvk0y2yocc35LdcxKC5PQZdn2DMqioAQ2NoWcrTKmm6g==}
 
@@ -5362,6 +5831,9 @@ packages:
   he@0.5.0:
     resolution: {integrity: sha512-DoufbNNOFzwRPy8uecq+j+VCPQ+JyDelHTmSgygrA5TsR8Cbw4Qcir5sGtWiusB4BdT89nmlaVDhSJOqC/33vw==}
     hasBin: true
+
+  hls.js@1.7.4:
+    resolution: {integrity: sha512-3GlxGdPvT2YHvQYOt+yOzT/DEior/qJVNIylHA77kgeoBTdQQqi70GwefNEUmHQeNGyjC8U62+bruqW/Tpm+tg==}
 
   hono@4.13.23:
     resolution: {integrity: sha512-OS90dj7dcsftEEWCOef8jRbnHE5lbrOq0hNRqjSyPsOnaGZvvfof1KS05hQNb4kUOCfDq1mG3PmHoX37DMnHQg==}
@@ -5637,6 +6109,9 @@ packages:
   loose-envify@1.4.0:
     resolution: {integrity: sha512-lyuxPGr/Wfhrlem2CL/UcnUc1zcqKAImBDzukY7Y5F/yQiNdko6+fRLevlw1HgMySw7f611UIY408EtxRSoK3Q==}
     hasBin: true
+
+  lottie-web@5.13.0:
+    resolution: {integrity: sha512-+gfBXl6sxXMPe8tKQm7qzLnUy5DUPJPKIyRHwtpCpyUEYjHYRJC/5gjUvdkuO2c3JllrPtHXH5UJJK8LRYl5yQ==}
 
   lucide-react@1.88.0:
     resolution: {integrity: sha512-kXYtoW6WrOopqyMdqOogyUb1LgTQp2RkXtvq3OyQz2owX895fkxaVwQO/eS63ToBCqrUa/BXyd4XM47dzLVs5Q==}
@@ -6511,6 +6986,14 @@ packages:
       jsdom:
         optional: true
 
+  vue@3.5.47:
+    resolution: {integrity: sha512-eb2WX28Y895u9wSVVDXr5pvipHb3U8wSvYqoT5UUqG5idmNjT169BDnhigOfkEP+zI6nDVnhHqZgrERpJ90M0w==}
+    peerDependencies:
+      typescript: '*'
+    peerDependenciesMeta:
+      typescript:
+        optional: true
+
   wasm-feature-detect@1.10.1:
     resolution: {integrity: sha512-+wz9+WpMKgQ7H1tm41nJbFwAvwX4DqY0jNY8Blw5Qe6hHg1yhCJ+AqU0R4lgX7p3pyo8irYIl1+mMNoBwSj2Zg==}
 
@@ -6670,7 +7153,22 @@ snapshots:
     optionalDependencies:
       zod: 4.6.7
 
+  '@babel/helper-string-parser@7.29.20': {}
+
+  '@babel/helper-validator-identifier@7.29.20': {}
+
+  '@babel/parser@7.29.21':
+    dependencies:
+      '@babel/types': 7.29.20
+
   '@babel/runtime@7.29.17': {}
+
+  '@babel/types@7.29.20':
+    dependencies:
+      '@babel/helper-string-parser': 7.29.20
+      '@babel/helper-validator-identifier': 7.29.20
+
+  '@dimforge/rapier2d-compat@0.21.0': {}
 
   '@dimforge/rapier3d-compat@0.12.0': {}
 
@@ -7637,6 +8135,8 @@ snapshots:
       react: 19.3.1
       react-redux: 9.3.1(@types/react@19.3.3)(react@19.3.1)(redux@5.0.1)
 
+  '@rive-app/canvas@2.61.0': {}
+
   '@rolldown/binding-android-arm-eabi@1.3.4':
     optional: true
 
@@ -8196,6 +8696,60 @@ snapshots:
 
   '@vitest/spy@5.1.2': {}
 
+  '@vue/compiler-core@3.5.47':
+    dependencies:
+      '@babel/parser': 7.29.21
+      '@vue/shared': 3.5.47
+      entities: 7.0.1
+      estree-walker: 2.0.2
+      source-map-js: 1.3.0
+
+  '@vue/compiler-dom@3.5.47':
+    dependencies:
+      '@vue/compiler-core': 3.5.47
+      '@vue/shared': 3.5.47
+
+  '@vue/compiler-sfc@3.5.47':
+    dependencies:
+      '@babel/parser': 7.29.21
+      '@vue/compiler-core': 3.5.47
+      '@vue/compiler-dom': 3.5.47
+      '@vue/compiler-ssr': 3.5.47
+      '@vue/shared': 3.5.47
+      estree-walker: 2.0.2
+      magic-string: 0.30.21
+      postcss: 8.5.34
+      source-map-js: 1.3.0
+
+  '@vue/compiler-ssr@3.5.47':
+    dependencies:
+      '@vue/compiler-dom': 3.5.47
+      '@vue/shared': 3.5.47
+
+  '@vue/reactivity@3.5.47':
+    dependencies:
+      '@vue/shared': 3.5.47
+
+  '@vue/runtime-core@3.5.47':
+    dependencies:
+      '@vue/reactivity': 3.5.47
+      '@vue/shared': 3.5.47
+
+  '@vue/runtime-dom@3.5.47':
+    dependencies:
+      '@vue/reactivity': 3.5.47
+      '@vue/runtime-core': 3.5.47
+      '@vue/shared': 3.5.47
+      csstype: 3.2.4
+
+  '@vue/server-renderer@3.5.47':
+    dependencies:
+      '@vue/compiler-ssr': 3.5.47
+      '@vue/runtime-dom': 3.5.47
+      '@vue/shared': 3.5.47
+
+  '@vue/shared@3.5.47': {}
+
   '@webgpu/types@0.1.74': {}
 
   accepts@2.0.0:
@@ -8658,6 +9212,8 @@ snapshots:
     dependencies:
       '@jridgewell/sourcemap-codec': 1.6.0
 
+  estree-walker@2.0.2: {}
+
   estree-walker@3.0.3:
     dependencies:
       '@types/estree': 1.0.11
@@ -8835,6 +9391,8 @@ snapshots:
 
   he@0.5.0: {}
 
+  hls.js@1.7.4: {}
+
   hono@4.13.23: {}
 
   html-entities@2.6.0: {}
@@ -9009,9 +9567,10 @@ snapshots:
 
   ktx-parse@1.1.0: {}
 
-  lenis@1.3.30(react@19.3.1):
+  lenis@1.3.30(react@19.3.1)(vue@3.5.47(typescript@7.0.2)):
     optionalDependencies:
       react: 19.3.1
+      vue: 3.5.47(typescript@7.0.2)
 
   libphonenumber-js@1.13.18: {}
 
@@ -9083,6 +9642,8 @@ snapshots:
   loose-envify@1.4.0:
     dependencies:
       js-tokens: 4.0.0
+
+  lottie-web@5.13.0: {}
 
   lucide-react@1.88.0(@types/react@19.3.3)(react@19.3.1):
     dependencies:
@@ -10020,6 +10581,16 @@ snapshots:
       '@types/node': 22.20.7
     transitivePeerDependencies:
       - msw
+
+  vue@3.5.47(typescript@7.0.2):
+    dependencies:
+      '@vue/compiler-dom': 3.5.47
+      '@vue/compiler-sfc': 3.5.47
+      '@vue/runtime-dom': 3.5.47
+      '@vue/server-renderer': 3.5.47
+      '@vue/shared': 3.5.47
+    optionalDependencies:
+      typescript: 7.0.2
 
   wasm-feature-detect@1.10.1: {}
 

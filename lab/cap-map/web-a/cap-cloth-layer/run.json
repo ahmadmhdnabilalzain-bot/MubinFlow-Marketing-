@@ -1,0 +1,40 @@
+{
+  "modeLive": "live",
+  "modeReduced": "still",
+  "probe": "h264,800,450,4.000000,96",
+  "frameDiff": {
+    "start_mid": 0.11113056368166577,
+    "mid_end": 0.10986606952809135
+  },
+  "looks": [
+    511254,
+    242437,
+    343931
+  ],
+  "files": [
+    {
+      "f": "banner-cloth.mp4",
+      "sha256": "3243ab61aff0227f3b8ab56edf1b0df5a6ba87c6dc973d31882fcb0ae2a8e585"
+    },
+    {
+      "f": "look-solid.png",
+      "sha256": "5014267c8aa235f438e8c48934e930a67060fefe49784038cb5a3d3382d59f4e"
+    },
+    {
+      "f": "look-wireframe.png",
+      "sha256": "c31d9aede2c6fdc65df67225f7a9a7d223470abf459ca427443e55e4b8f66b8f"
+    },
+    {
+      "f": "look-glass.png",
+      "sha256": "e44f122beb819873db8c9c80f72df7c952ceb1a5b59e77983b3259ed9288c9c8"
+    },
+    {
+      "f": "mount-live.png",
+      "sha256": "67b88b6dca026874525f918765bed5c064e357e2c48964384e2d4f28ed82ddc5"
+    },
+    {
+      "f": "reduced-motion-still.png",
+      "sha256": "de754f5fe4d2a7d64f671e66f6cf1c9eebd433dbaf81fbd49d2c539029997237"
+    }
+  ]
+}

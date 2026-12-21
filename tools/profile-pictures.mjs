@@ -70,7 +70,7 @@ async function imageOf(prompt, step, d, planId) {
 function pictureLoop(k, direction, ask, d) {
   const step = (c) => `profile-picture-${k}-${c}`;
   return generateWith({ id: `${JOB}:profile-${k}`, kind: 'picture',
-    service: 'social', madeBy: 'gateway', premakeConfig: d.premake,
+    service: 'social-content', madeBy: 'gateway', premakeConfig: d.premake,
     task: `Write the full prompt of the ${k} picture. Answer with the `
       + `prompt only.\n\n${direction}` },
   (c) => withUsage({ job: JOB, step: step(c.step), role:

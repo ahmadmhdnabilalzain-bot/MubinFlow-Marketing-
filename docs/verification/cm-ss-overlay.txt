@@ -1,0 +1,74 @@
+cm-ss-overlay (group social-static, closes T16): live proof, 2026-12-20
+
+What was built
+  packages/social-templates/src/overlay.ts      layers drawn as SVG by us
+    (scribble, circle, arrow loop, burst, sparkle, tape), named anchors,
+    placement that never covers the headline box
+  packages/social-templates/src/overlay-set.ts  measures a finished slide,
+    lays the layers over it, writes a file of the same size; overlaySet
+    does it for a whole plan
+  packages/social-templates/tests/overlay.test.ts  15 tests
+  packages/social-templates/src/index.ts        one export block at the end
+
+Run (real code, real Chromium, no model step, no spend)
+  node --import tsx lab/cap-map/social-static/cm-ss-overlay/prove.mjs
+  Four posts, two English, two Arabic, through marketingRenderSlide and
+  marketingOverlaySlide. Output: lab/cap-map/social-static/cm-ss-overlay/
+  out/ (N-base.png the finished slide, N.png with layers, run.txt).
+  Result, from out/run.txt:
+    1-en-hearth: en 4:5 hearth 1080x1350 (base 1080x1350) headline box 64,1048 952x246; pixels changed inside it: 0; elsewhere: 35891
+      scribble asked headline-below used headline-below at 64,1308 380x40
+      sparkle asked top-end used middle-end (moved) at 886,590 170x170
+    2-ar-hearth: ar 4:5 hearth 1080x1350 (base 1080x1350) headline box 64,969 952x325; pixels changed inside it: 0; elsewhere: 93443
+      arrow asked headline-start used middle-end (moved) at 24,603 240x144
+      burst asked bottom-end used middle-start (moved) at 846,570 210x210
+    3-en-poster: en 1:1 poster 1080x1080 (base 1080x1080) headline box 56,131 968x173; pixels changed inside it: 0; elsewhere: 55239
+      tape asked top-start used bottom-end (moved) at 826,994 230x62
+      circle asked middle-end used middle-end at 864,472 192x136
+    4-ar-poster: ar 1:1 poster 1080x1080 (base 1080x1080) headline box 56,157 968x420; pixels changed inside it: 0; elsewhere: 75531
+      arrow asked headline-end used bottom-end (moved) at 24,912 240x144
+      sparkle asked bottom-start used headline-below (moved) at 854,591 170x170
+      tape asked top-end used bottom-start (moved) at 826,994 230x62
+  Each file is the shape's exact size; "pixels changed inside it: 0" is a
+  pixel count of the headline box before and after the layers.
+
+Picture used
+  A stand-in for a photograph, drawn in code (out/stand-in.png). The fal
+  route (lab/cap-map/social-static/pictures.mjs) was not used: its plan
+  is refused at the gateway today ("the plan lists no answer for the
+  guideline files: docs/standards/ui-bans.md ..."), the same refusal
+  filed in lab/cap-map/social-static/out/pictures/run.txt. Named, not
+  fixed; it is not this unit's file set. The layers do not depend on the
+  picture: they are placed from the slide's measured boxes.
+
+Spend
+  USD 0.00. No fal call, no model call.
+
+Checks
+  Tests, before: tests/overlay.test.ts cannot load (module ../src/overlay
+    missing), 0 of its 15 tests run.
+  Tests, after: tests/overlay.test.ts 15 passed; whole package 5 files,
+    55 passed (8 placement tests need no browser; 7 render real slides:
+    3 shapes x 2 languages, plus a three-slide carousel).
+  tsc --noEmit (both tsconfigs) in the package: clean.
+  node tools/check-lines.mjs: line length ok (max 80).
+  node tools/pool.mjs ingest-check: pool ingests.
+
+Tests named in the map, and where they sit
+  a layer never covers the headline box   "never covers the headline box,
+    whatever the anchor" (every layer x anchor x language) and, on real
+    pixels, "keeps the headline and the size" (0 changed pixels)
+  placement from a named anchor           "places from a named anchor"
+  Arabic mirrors the arrow                "mirrors the arrow for Arabic"
+  output size unchanged                   "keeps the headline and the size"
+
+Open
+  Rows closed (the lead closes them): social-static.ogilvy.cap-t16.
+  Not checked: that the result looks right. No one has judged it (4tr).
+
+FAL-PROOF UPDATE 2026-12-20 (fix-proof-paths): tools/fal-proof.mjs built;
+  live run NOT run. The tool makes the plan call through
+  tools/claude-seat.mjs, passes its id to the render and files both spend
+  lines (tools/fal-proof.test.mjs, recorded seat, 3 tests pass). The real
+  plan call is refused while the owner's judging hold stands (4oj): no
+  org/seat-work.json row covers it. No spend made.

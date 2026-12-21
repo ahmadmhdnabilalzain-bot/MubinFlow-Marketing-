@@ -162,7 +162,10 @@ function frame(n, minPasses) {
   for (let s = 0; s < passes; s++) {
     const u = next(s);
     const f = n + shot.render.shutter * (u[0] - 0.5);
-    for (const it of world.items) place(it, S.tracks, f);
+    for (const it of world.items) {
+      place(it, S.tracks, f);
+      it.at?.(f);
+    }
     lensCamera(f, u, shot);
     lightsAt(f, u);
     if (S.ao) S.ao.hook.k.value = 0;

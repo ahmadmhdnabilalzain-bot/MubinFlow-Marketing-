@@ -1,0 +1,12 @@
+mode: live; real seats: maker, reviewer, judge
+PASS seo-01 seo-specialist 90/100 (not applied: suspended)
+PASS seo-02 seo-specialist 100/100
+PASS seo-03 seo-specialist 100/100
+PASS seo-04 seo-specialist 100/100
+PASS seo-05 seo-specialist 90/100 (not applied: placements)
+PASS seo-06 seo-specialist 100/100
+PASS seo-07 copywriter 90/100 (not applied: Ambition)
+PASS seo-08 marketing-analyst 100/100
+PASS seo-09 seo-specialist 100/100
+PASS seo-10 seo-specialist 100/100
+SERVICE PASS seo-geo 10 cases, mean 97, failed none

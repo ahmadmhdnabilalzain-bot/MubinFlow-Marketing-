@@ -75,3 +75,45 @@ export {
 } from "./shaders";
 export * as scrollTimeline from "./scroll-timeline";
 export * as consent from "./consent";
+// web-b post
+export * as webBPost from "./web-b/post";
+// web-b fluid
+export * as webBFluid from "./web-b/fluid";
+// web-b clip
+export * as webBClip from "./web-b/clip";
+export * as webBKtx2 from "./web-b/ktx2";
+// web-b atmos
+export * as webBAtmos from "./web-b/atmos";
+// web-b loader
+export * as webBLoader from "./web-b/loader";
+// web-b msdf
+export * as webBMsdf from "./web-b/msdf";
+export * as webBKeys from "./web-b/keys";
+// web-b screen
+export * as webBScreen from "./web-b/screen";
+// web-b audio
+export * as webBAudio from "./web-b/audio";
+// web-b shatter
+export * as webBShatter from "./web-b/shatter";
+// web-b explode
+export * as webBExplode from "./web-b/explode";
+// web-b portal
+export * as webBPortal from "./web-b/portal";
+// web-b strands
+export * as webBStrands from "./web-b/strands";
+// web-b ar
+export * as webBAr from "./web-b/ar";
+// web-b alpha
+export * as webBAlpha from "./web-b/alpha";
+// web-b hls
+export * as webBHls from "./web-b/hls";
+// R1: the web block catalogue
+export {
+  checkDescriptor, checkSchema, defaultsOf, validateValue,
+  type JsonSchema, type WebBlockBudget, type WebBlockDescriptor,
+  type WebBlockKind, type WebNeed,
+} from "./web-blocks";
+export { WEB_B_BLOCKS } from "./web-b/catalogue";
+import { WEB_B_BLOCKS } from "./web-b/catalogue";
+/** Every block this package lists for the web block catalogue. */
+export const WEB_BLOCKS = WEB_B_BLOCKS;

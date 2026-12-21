@@ -1,0 +1,57 @@
+cm-vb-3d-type: extruded type in a 3D shot (closes t21)
+Run on 2026-12-20, Three.js engine in headless Chromium (SwiftShader),
+Blender 5.3.0 (bpy) for the bounds test.
+
+What was run (real code, not a stand-in)
+- packages/vector-kit/src/fonts.ts ensureFont fetched the two open fonts
+  (Noto Sans Bold, Noto Naskh Arabic Bold; OFL-1.1) and recorded their
+  licences (lab/cap-map/video-b/cm-vb-3d-type/licences.json).
+- 'Dubai' in English and the Arabic word for Dubai (dal, beh, yeh) went
+  into a shot as model kind text (12 cm em, 3.2 cm deep, 0.3 cm bevel in
+  4 steps, gold metal), a strip light sweeping left to right over 2 s,
+  and were rendered by threeRenderer.render (the code render-shot calls),
+  then encoded by encode. Script:
+  lab/cap-map/video-b/cm-vb-3d-type/proof.ts
+
+Output (lab/cap-map/video-b/cm-vb-3d-type/)
+- dubai-en.mp4: 2 s, 48 frames at 24 fps, 720x406. Frames dubai-en-0001,
+  -0024, -0048 (PNG). Compile facts: 5 glyphs, left to right, 8,026
+  triangles, bounds min [-16.56, 0, -1.6] max [16.56, 9.25, 1.6] cm.
+  Render time 40.3 s.
+- dubai-ar.mp4: same shot with the Arabic word. 5 shaped glyphs, right to
+  left, 10,898 triangles, bounds min [-7.73, 0, -1.6] max [7.73, 10.5,
+  1.6] cm. Render time 35.9 s.
+- Mean luma change inside the type's box, first to last frame: 0.118
+  (English), 0.046 (Arabic); the same frame against itself: 0.000.
+  The sweep moves the light over the bevel.
+- Whole run: 1 min 18 s.
+
+Spend
+- fal: USD 0.00 (no picture, video or voice model was called).
+- No model step; no text stand-in used.
+
+Checks (see the worker report for counts)
+- tests/model-type.test.ts: 16 pass. Before the change the file does not
+  load (the schema refuses kind text, no model-type module): 0 of 16 run.
+  Arabic joins (contextual forms, no break in the ink of a joined word,
+  digits left to right in a right to left line); depth 2% to 200% of the
+  size and bevel at most half the depth and 3% of the size (words in the
+  refusal); exact depth with and without bevel; bevel leans normals and
+  draws the front in; 32-glyph cap with the count in the refusal;
+  licence, missing file, non-font, missing letter, mixed script, Arabic
+  left to right, copies; same compile twice; compile's bounds are the
+  mesh's, Blender's object has them, the Three.js render fills the box
+  compile says it fills.
+- packages/studio/three-d: 12 files, 108 tests pass; tsc --noEmit clean.
+  packages/media-studio (depends on it): tsc clean, 32 pass, 16 skipped.
+
+Known limits (named, not fixed)
+- Camera framing (frame: subjects) cannot read the font, so for a text
+  object it uses a generous box (0.75 em a character); the exact bounds
+  are in compile's types.<id>.bounds.
+- One placement per object (count above 1 is refused in words); one
+  script per object (Arabic and Latin go in separate objects).
+- Curves are flattened (6 steps a quadratic, 8 a cubic); a bevel above 3%
+  of the em is refused because thin Arabic strokes would fold.
+- The Three.js engine mirrors the floor (void set): the reflection shows
+  in the frames; that is the set, not the type.

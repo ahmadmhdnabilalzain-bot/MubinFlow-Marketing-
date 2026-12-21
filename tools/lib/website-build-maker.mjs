@@ -23,6 +23,7 @@ import { clientTextFaults } from './owner-terms-gate.mjs';
 import { dirOf, uae } from './make-util.mjs';
 import { applyTechnicalLayer } from './site-layer-apply.mjs';
 import { specFromPage } from './site-layer-spec.mjs';
+import { labOf } from './build-lab.mjs';
 
 const ROLE = 'web-developer';
 const root = path.resolve(path.dirname(new URL(import.meta.url).pathname),
@@ -68,7 +69,11 @@ export function pageFaults(html) {
   if (!/<title>[^<]{2,}<\/title>/i.test(html)) out.push('no title');
   if ((html.match(/<h1[\s>]/gi) ?? []).length !== 1) out.push('not one h1');
   if (!/<\/html>\s*$/i.test(html)) out.push('not complete');
-  if (/lorem ipsum|placeholder|todo/i.test(html)) out.push('placeholder');
+  // a form field's placeholder attribute is markup, not placeholder text
+  const text = html.replace(/\splaceholder\s*=\s*("[^"]*"|'[^']*')/gi, '');
+  if (/lorem ipsum|placeholder|\btodo\b/i.test(text)) {
+    out.push('placeholder');
+  }
   if (CLAIM_WORD.test(html)) out.push('a claim of compliance');
   if (/\b(?:CRM|ERP)\b/.test(html)) out.push('4tm: the products are '
     + 'all-in-one systems, never described as CRM or ERP');
@@ -78,8 +83,10 @@ export function pageFaults(html) {
   return out;
 }
 
-/** While the review is held (4ts) the draft is not a page. */
-const held = (r) => ({ ok: false, code: 'not-connected', message:
+/** While the review is held (4ts) the draft is not a page: no file of
+ * an earlier round or run stays in the build folder to pass for one. */
+const held = (r, file) => (fs.rmSync(file, { force: true }), {
+  ok: false, code: 'not-connected', message:
   'website-build: review held (4ts): the draft is not final',
   plan: { draft: r.draft } });
 
@@ -120,7 +127,7 @@ export function buildMaker(deps = {}) {
     fs.mkdirSync(out, { recursive: true });
     const file = path.join(out, 'index.html');
     let said = await gen(task);
-    if (said.held) return held(said);
+    if (said.held) return held(said, file);
     let cost = said.costUsd;
     let bad = [];
     // one repair round: the faults are told, the whole page again
@@ -136,7 +143,7 @@ export function buildMaker(deps = {}) {
       const fix = `${task}\n\nYour page was refused: ${bad.slice(0, 6)
         .join('; ')}. Answer with the whole corrected page.`;
       said = await gen(fix);
-      if (said.held) return held(said);
+      if (said.held) return held(said, file);
       cost += said.costUsd;
     }
     if (bad.length > 0) {
@@ -149,8 +156,10 @@ export function buildMaker(deps = {}) {
     const made = specFromPage(ctx.order, fs.readFileSync(file, 'utf8'),
       deps);
     const layer = made.spec ? applyTechnicalLayer(out, made.spec) : null;
-    return { records: [{ artifact: 'website-build', role: ROLE,
-      kind: 'make', model: said.record.draftModel, round: 1,
+    const doc = await buildDoc(ctx, out, deps);
+    return { ...(doc ? { doc } : {}),
+      records: [{ artifact: 'website-build', role: ROLE,
+      kind: 'make', design: c.id, model: said.record.draftModel, round: 1,
       loop: said.record,
       buildDir: path.relative(path.dirname(ctx.file), out),
       ...(made.spec ? { origin: made.spec.origin } : {}),
@@ -163,4 +172,33 @@ export function buildMaker(deps = {}) {
       orderFileVersion: ctx.order.orderVersion ?? 1 }],
     cost };
   };
+}
+
+/** The build as the document the change chat and the client's review
+ * read (WL-11): its pages and the lab figures measured on this machine.
+ * Without a lab figure there is no document (nothing is guessed). */
+export async function buildDoc(ctx, dir, deps = {}) {
+  const lab = await (deps.lab ?? labOf)(dir);
+  if (!lab) return null;
+  const day = uae(Date.now()).slice(0, 10);
+  const na = (why) => ({ notApplicable: why });
+  return { envelope: { artifact: 'website-build', client: ctx.order.client,
+    version: 1, date: day, author: ROLE, status: 'in-review',
+    builtFrom: [], reviews: [], openItems: [], handOff: [] },
+  body: { round: { round: 1, stagingUrl: 'build/index.html',
+    buildReference: { ref: `build of ${ctx.jobNumber}`, date: day },
+    pages: [{ path: '/', lang: 'en', dir: 'ltr', state: 'new' }],
+    changedSinceLastRound: na('the first round') },
+  buildAndTests: { checks: [{ check: 'Page kept after the build gates',
+    result: 'pass', evidence: 'doctype, language, title, one h1, answer '
+    + 'blocks, bans and owner terms checked in code' }],
+  lab: { lcp: { value: lab.lcpMs, unit: 'milliseconds' }, cls: lab.cls,
+    weight: { value: lab.weightKb, unit: 'kilobytes' },
+    method: 'Chromium lab load of index.html on the build machine',
+    date: day } },
+  tracking: { events: [{ event: 'page_view', trigger: 'every page load',
+    system: 'not wired yet', testMethod: 'not tested yet',
+    result: 'open' }], publishedVersionName: `${ctx.jobNumber}-v1` },
+  findingsOfTheLastRound: na('round 1 has no earlier round'),
+  whatIsLeft: na('nothing is left open by the build itself') } };
 }

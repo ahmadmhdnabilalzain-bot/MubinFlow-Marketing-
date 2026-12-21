@@ -1,3 +1,4 @@
+import type { SiteData } from "./site-data";
 import type { MarketingCopy, MarketingLang,
   MarketingTemplateSettings } from "./types";
 import { MARKETING_SAMPLES } from "./copy";
@@ -32,6 +33,10 @@ export interface MarketingRenderOptions {
   settings?: unknown;
   /** Words to replace; unknown keys throw. */
   copy?: Partial<MarketingCopy>;
+  /** The client's data for the site blocks (form, booking, blog, shop). */
+  site?: SiteData;
+  /** Block ids to use instead of the template's own (marketingLayoutFor). */
+  blocks?: string[];
 }
 
 export interface MarketingRendered {
@@ -50,7 +55,7 @@ function copyFor(sample: string, lang: MarketingLang,
   if (!base) throw new Error(`unknown sample: ${sample}`);
   const out: MarketingCopy = { ...base };
   for (const [k, v] of Object.entries(over ?? {})) {
-    if (!(k in base)) throw new Error(`unknown copy field: ${k}`);
+    if (!Object.hasOwn(base, k)) throw new Error(`unknown copy field: ${k}`);
     (out as unknown as Record<string, unknown>)[k] = v;
   }
   return out;
@@ -83,11 +88,14 @@ export function marketingTemplateParts(id: string,
   const t = copyFor(def.sample, lang, opts.copy);
   const artId = marketingArtId(id, def.family, def.sample);
   const heads = MARKETING_HEADS[def.sample]![lang];
-  const inner = def.blocks.map((b) => marketingBlockById(b).render({
-    s: settings, t, lang, h: heads, art: artId !== null })).join("\n");
+  const drawn = opts.blocks ?? def.blocks;
+  const inner = drawn.map((b) =>
+    marketingBlockById(b).render({ s: settings, t, lang, h: heads,
+      art: artId !== null,
+      ...(opts.site ? { site: opts.site } : {}) })).join("\n");
   const cls = `mt${settings["dark"] === true ? " mt-dark" : ""}${
     settings["display"] === "serif" ? " mt-serif" : ""}${
-    def.blocks.length === 1 ? " mt-solo" : ""}`;
+    drawn.length === 1 ? " mt-solo" : ""}`;
   return { id, lang, settings, cls, dir: lang === "ar" ? "rtl" : "ltr",
     style: vars(settings), inner, artId, title: t.brand };
 }

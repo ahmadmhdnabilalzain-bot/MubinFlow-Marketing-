@@ -1,0 +1,27 @@
+cm-vb-loop-check: live proof, 2026-12-20
+Unit: loop check (packages/video-tools/src/loop-check.ts), closes t30.
+Run: node --import tsx lab/cap-map/video-b/cm-vb-loop-check/run.mts
+Real code, real ffmpeg, the two clips already filed in lab/cap-map/video-b.
+No model step, no fal call: spend USD 0.00 (no spend lines).
+Reports: lab/cap-map/video-b/cm-vb-loop-check/reports.json
+Output (run.txt):
+
+lab/cap-map/video-b/shader-look.mp4: 60 frames at 12 fps
+  seam step 0.1, usual step 0.003
+  seam: fail
+    jump at the seam: frame 59 to frame 0 steps 10.05%; usual step 0.32%, limit 1.00%
+  direction: pass; in (0.00, -0.06) out (0.01, -0.04)
+lab/cap-map/video-b/type-proof.mp4: 150 frames at 30 fps
+  seam step 0.073, usual step 0.004
+  seam: fail
+    jump at the seam: frame 149 to frame 0 steps 7.30%; usual step 0.38%, limit 1.00%
+  direction: pass; in (0.00, 0.00) out (-0.00, 0.00)
+
+Reading: both files were rendered as one-way clips, not as loops, and the
+check reports exactly that: last frame to first frame steps 10.05% and
+7.30% against a usual step of 0.32% and 0.38%. Motion direction at the
+seam is compared (global flow in and out); the type clip is still at both
+ends, so it does not reverse. This proof states measures only; it makes
+no judgement of the pictures.
+Test proof: tests/loop-check.test.ts, before (no module) 5 failed, after
+5 passed; the whole package 43 passed, 12 skipped; tsc clean.

@@ -10,6 +10,7 @@ import { REPO, SERVICES } from "./lib/knowledge-pool.mjs";
 import { ledgerCuts, cutOf, expectedCuts } from "./lib/pool-ledger-cuts.mjs";
 import { scopeFaults } from "./lib/pool-rule-scope.mjs";
 import { ruleItems } from "./lib/pool-audit-rules.mjs";
+import { isActive, loadScope } from "./lib/ledger-scope.mjs";
 
 const put = (root, rel, text) => {
   fs.mkdirSync(path.dirname(path.join(root, rel)), { recursive: true });
@@ -18,13 +19,18 @@ const put = (root, rel, text) => {
 const copy = (s) => fs.readFileSync(path.join(REPO, "pool", s,
   "order-steps/docs/ledger/rules-in-force.md"), "utf8");
 
+const BOUNDARY = ["4qq", "4un", "4uo", "4fq", "4po", "4ri", "4pe", "4om",
+  "4qs", "4oj"];
+
 test("4qq, 4un, 4uo and 4fq reach all six service copies", () => {
+  // switched (4vn): a copy holds the rule cards of its own service, so
+  // only the boundary rules that bind every deliverable reach all six
+  const on = isActive(loadScope(REPO));
   const cut = new Set(ledgerCuts(REPO).map((c) => c.item));
   for (const s of SERVICES) {
     const text = copy(s);
-    for (const id of ["4qq", "4un", "4uo", "4fq", "4po", "4ri", "4pe",
-      "4om", "4qs", "4oj"]) {
-      assert.ok(!cut.has(`- ${id}:`), `${id} is cut`);
+    for (const id of on ? ["4fq"] : BOUNDARY) {
+      assert.ok(on || !cut.has(`- ${id}:`), `${id} is cut`);
       assert.ok(text.includes(`\n- ${id}: `), `${s} lacks ${id}`);
     }
   }

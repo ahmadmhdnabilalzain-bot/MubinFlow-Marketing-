@@ -4,6 +4,7 @@
 // functions the command line calls, with the signed-in owner's seat.
 import { redirect } from "next/navigation";
 import { jobAct } from "../../../../server/data/mine-job";
+import { chooseMotion } from "../../../../server/data/mine-motion";
 import { requireClientPerson } from "../../../../server/seat";
 
 async function act(job: string, what: Parameters<typeof jobAct>[3],
@@ -13,7 +14,7 @@ async function act(job: string, what: Parameters<typeof jobAct>[3],
   if (r.ok && r.url) redirect(r.url);
   const u = new URLSearchParams(r.ok ? { r: "ok" } : { e: r.code ?? "other",
     m: String(r.message ?? "").slice(0, 200) });
-  redirect(`/client/job/${job}?${u}`);
+  redirect(`/client/job/${encodeURIComponent(job)}?${u}`);
 }
 
 export const saveHosting = async (f: FormData) =>
@@ -40,3 +41,14 @@ export const startAssisted = async (f: FormData) =>
   act(String(f.get("job")), "startAssisted", f);
 export const sendCode = async (f: FormData) =>
   act(String(f.get("job")), "sendCode", f);
+
+/** The client's choice of motion, written to the order file (WL-6). */
+export async function chooseMotionAction(f: FormData) {
+  const seat = await requireClientPerson();
+  const job = String(f.get("job") ?? "");
+  const r = await chooseMotion(seat, seat.client, job,
+    String(f.get("motion") ?? ""));
+  const u = new URLSearchParams(r.ok ? { r: "ok" } : { e: r.code,
+    m: r.message.slice(0, 200) });
+  redirect(`/client/job/${encodeURIComponent(job)}?${u}`);
+}

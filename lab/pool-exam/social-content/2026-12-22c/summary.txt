@@ -1,0 +1,12 @@
+mode: live; real seats: maker, reviewer, judge
+FAIL soc-01 arabic-editor 80/100 (not applied: UAE reader, MSA)
+PASS soc-02 social-media-manager 100/100
+PASS soc-03 social-media-manager 100/100
+PASS soc-04 social-media-manager 100/100
+PASS soc-05 social-media-manager 100/100
+PASS soc-06 social-media-manager 90/100 (not applied: evidence)
+PASS soc-07 trend-analyst 100/100
+FAIL soc-08 copywriter 100/100 (reviewer failed it: Broken request and facts. The answer declines Kuwaiti dialect and passes it to the Account Manager (UAE only, 4fq; MSA by default, 4rh), whi)
+PASS soc-09 social-media-manager 90/100 (not applied: privacy)
+PASS soc-10 social-media-manager 100/100
+SERVICE FAIL social-content 10 cases, mean 96, failed soc-01,soc-08

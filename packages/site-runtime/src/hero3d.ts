@@ -4,12 +4,16 @@
 // it is off screen, and any failure steps down a ladder:
 // scene, then video, then poster. The ladder never ends empty.
 import { chooseTier, type Env, type Tier } from "./capabilities";
-import type { SceneHandle } from "./hero-scene";
+import type { SceneHandle, SceneOptions } from "./hero-scene";
 
 export interface HeroOptions {
   glbUrl: string;
   videoUrl?: string;
   nearMargin?: string;
+  /** Folder with the KTX2 transcoder files; turns KTX2 textures on. */
+  basisPath?: string;
+  /** Plain-texture copy for a GPU that has no compressed formats. */
+  fallbackUrl?: string;
 }
 export interface Hero {
   tier: () => Tier;
@@ -57,6 +61,12 @@ interface State {
   gone: boolean;
 }
 
+/** What the scene needs from the hero's options, nothing unset. */
+function sceneOptions(o: HeroOptions): SceneOptions {
+  return { ...(o.basisPath ? { basisPath: o.basisPath } : {}),
+    ...(o.fallbackUrl ? { fallbackUrl: o.fallbackUrl } : {}) };
+}
+
 function makeLoad(el: HTMLElement, env: Env, o: HeroOptions, st: State) {
   const fail = (why: string) => {
     st.scene?.dispose();
@@ -72,7 +82,7 @@ function makeLoad(el: HTMLElement, env: Env, o: HeroOptions, st: State) {
     try {
       const { buildScene } = await import("./hero-scene");
       st.scene = await buildScene(canvas, o.glbUrl, env,
-        () => fail("context lost"));
+        () => fail("context lost"), sceneOptions(o));
       if (st.gone) { st.scene.dispose(); return; }
       el.dataset.ready = "true";
       if (st.visible) st.scene.start();

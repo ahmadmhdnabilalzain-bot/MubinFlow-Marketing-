@@ -6,7 +6,7 @@ import { consentLine } from "./consent";
 import type { FormSpec, Lang } from "./spec";
 
 const WORDS = {
-  en: { name: "Your name", email: "Email address", phone: "Phone number",
+  en: { name: "Full name", email: "Email address", phone: "Phone number",
     message: "Your message", send: "Send", trap: "Leave this empty" },
   ar: { name: "الاسم", email: "البريد الإلكتروني", phone: "رقم الهاتف",
     message: "رسالتك", send: "إرسال", trap: "اتركه فارغًا" },
@@ -59,7 +59,8 @@ export function renderBlock(spec: FormSpec, lang: Lang): string {
     + '<p class="mf-notice" role="status" aria-live="polite" hidden></p>'
     + rows.map((r) => row(spec, lang, r)).join("")
     + '<div class="mf-trap" aria-hidden="true" style="position:absolute;'
-    + 'left:-10000px;width:1px;height:1px;overflow:hidden"><label>'
+    + 'inset-inline-start:0;width:1px;height:1px;overflow:hidden;'
+    + 'clip-path:inset(50%);white-space:nowrap"><label>'
     + `${esc(w.trap)}<input name="website" tabindex="-1" `
     + 'autocomplete="off"></label></div>'
     + hidden("formId", spec.id) + hidden("lang", lang)

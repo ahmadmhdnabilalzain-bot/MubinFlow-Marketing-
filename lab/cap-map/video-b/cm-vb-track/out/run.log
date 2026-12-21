@@ -1,0 +1,9 @@
+point: 60 frames, verdict pass, found 60, worst error 0.151 px, mean 0.046 px
+plane: verdict pass, found 60, centre worst error 0.410 px
+covered clip: verdict held for machine check, lostAt 40, found 40 of 60; the track is lost from frame 40: too few features survive
+covered clip pinned: refused
+  clip "pin" (track-pin): property "track": clip frame 40 has no point: the track was lost there; shorten the clip or track again
+en: rendered 60 frames, 125814 bytes, 5.456s
+en: dot found in 60 of 60 frames, worst distance to the true centre 1.26 px of 1080 (the clip is 540 wide: 0.63 px of the clip)
+ar: rendered 60 frames, 123647 bytes, 5.344s
+ar: dot found in 60 of 60 frames, worst distance to the true centre 1.35 px of 1080 (the clip is 540 wide: 0.68 px of the clip)

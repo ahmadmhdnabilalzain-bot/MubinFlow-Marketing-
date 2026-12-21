@@ -1,0 +1,93 @@
+import { execFileSync } from "node:child_process";
+import { mkdirSync, rmSync, statSync } from "node:fs";
+import { dirname } from "node:path";
+
+/** Our own cap for a loop file, in bytes. Instagram publishes no cap for
+ * a looping GIF; this matches the 15 MB the X GIF profile holds
+ * (delivery-profiles, x.gif), which is the tighter of the figures we
+ * have, so one file travels to every feed. */
+export const LOOP_CAP_BYTES = 15_000_000;
+
+export type GifOptions = {
+  maxBytes?: number;
+  /** First width tried; later tries narrow it. */
+  width?: number;
+  fps?: number;
+};
+
+export type GifResult = {
+  out: string;
+  bytes: number;
+  width: number;
+  fps: number;
+  colours: number;
+  attempts: number;
+};
+
+/** Widths, frame rates and palettes tried in turn, richest first. */
+const LADDER: { scale: number; fps: number; colours: number }[] = [
+  { scale: 1, fps: 20, colours: 256 }, { scale: 1, fps: 15, colours: 192 },
+  { scale: 0.8, fps: 15, colours: 128 }, { scale: 0.6, fps: 12, colours: 96 },
+  { scale: 0.5, fps: 10, colours: 64 }, { scale: 0.4, fps: 8, colours: 48 },
+];
+
+const even = (n: number): number => Math.max(2, Math.round(n / 2) * 2);
+
+/** Turn a rendered loop into a palette GIF that loops for ever and
+ * stays under the cap: the richest setting that fits is kept. Throws
+ * when even the plainest setting is over the cap. */
+export function makeGif(src: string, out: string, o: GifOptions = {}):
+  GifResult {
+  const cap = o.maxBytes ?? LOOP_CAP_BYTES;
+  const width = o.width ?? 1080;
+  mkdirSync(dirname(out), { recursive: true });
+  let attempts = 0;
+  for (const step of LADDER) {
+    attempts++;
+    const w = even(width * step.scale);
+    const fps = Math.min(o.fps ?? step.fps, step.fps);
+    const vf = `fps=${fps},scale=${w}:-2:flags=lanczos,split[a][b];` +
+      `[a]palettegen=max_colors=${step.colours}:stats_mode=full[p];` +
+      `[b][p]paletteuse=dither=bayer:bayer_scale=5:diff_mode=rectangle`;
+    execFileSync("ffmpeg", ["-v", "error", "-y", "-i", src, "-filter_complex",
+      vf, "-loop", "0", out]);
+    const bytes = statSync(out).size;
+    if (bytes <= cap) {
+      return { out, bytes, width: w, fps, colours: step.colours, attempts };
+    }
+  }
+  rmSync(out, { force: true });   // the last try is over the cap: no file
+  throw new RangeError(`no GIF setting fits ${cap} bytes for ${src}`);
+}
+
+export type LoopMp4Options = {
+  /** How many times the loop plays in the file; players that do not
+   * loop by themselves then still show it for a while. */
+  plays?: number;
+  maxBytes?: number;
+};
+
+export type LoopMp4Result = { out: string; bytes: number; plays: number };
+
+/** A looping MP4: the loop repeated `plays` times (three by default) as
+ * H.264 with 4:2:0 colour, even sides and the index at the front, so
+ * it uploads as a normal video and a feed loops it. */
+export function makeLoopMp4(src: string, out: string, o: LoopMp4Options = {}):
+  LoopMp4Result {
+  const plays = o.plays ?? 3;
+  if (!Number.isInteger(plays) || plays < 1 || plays > 20) {
+    throw new RangeError("plays must be a whole number from 1 to 20");
+  }
+  mkdirSync(dirname(out), { recursive: true });
+  const crf = [20, 24, 28, 32];
+  for (const c of crf) {
+    execFileSync("ffmpeg", ["-v", "error", "-y", "-stream_loop",
+      String(plays - 1), "-i", src, "-vf", "scale=trunc(iw/2)*2:" +
+      "trunc(ih/2)*2,format=yuv420p", "-c:v", "libx264", "-crf", String(c),
+      "-preset", "medium", "-movflags", "+faststart", "-an", out]);
+    const bytes = statSync(out).size;
+    if (bytes <= (o.maxBytes ?? LOOP_CAP_BYTES)) return { out, bytes, plays };
+  }
+  rmSync(out, { force: true });
+  throw new RangeError(`no MP4 setting fits the cap for ${src}`);
+}

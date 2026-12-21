@@ -1,6 +1,6 @@
 # video-tools
 
-Six small tools for editing video so cuts land where they should.
+Seven small tools for editing video so cuts land where they should.
 Python does the audio and picture analysis (`py/`); TypeScript wraps it
 and checks every answer with zod.
 
@@ -32,6 +32,15 @@ and checks every answer with zod.
   the time under each, and `join-f<frame>.png` for each cut: the two
   frames before it and the two after. Needs FFmpeg with `drawtext`.
 
+- `faceHold(reference, videos)`: how far the face in each shot sits
+  from a reference photo. Frames are sampled across each shot, the
+  largest face is embedded (SFace) and compared with the reference's;
+  distance is one minus the cosine. A shot passes when its median is at
+  or under `FACE_DISTANCE_MAX` (0.637); it is held for machine check
+  when fewer than `FACE_FRAMES_MIN` sampled frames show a face or the
+  reference shows no face or several. `split: true` cuts a video into
+  shots first. Models come from `fetchFaceModels()`.
+
 ## Limits, said plainly
 
 - Downbeats are a guess. The job picks the bar phase with the most onset
@@ -49,6 +58,12 @@ and checks every answer with zod.
   with a -1 dBTP ceiling). Platforms change them and do not publish one
   agreed table: check the platform before a delivery. Nothing here claims
   a platform accepts a file.
+- Face hold says whether the face is the same person, not whether it
+  is a good or a flattering one. 0.637 is the model's own same-person
+  line, set for photographs; stylised or heavily lit shots can drift
+  over it and still be the character, so a fail asks for a look. A
+  turned-away, masked or very small face is held, not passed. With
+  several faces in a frame the largest is read.
 - Audio is not touched. The report says what gain would be needed; it
   does not write a normalised file.
 - Transitions use `xfade` custom expressions, which FFmpeg runs per
@@ -59,7 +74,11 @@ and checks every answer with zod.
 
 ## Weights
 
-No model weights are used.
+The beat, shot and loudness tools use no model weights. `faceHold`
+uses two small ONNX models (YuNet detector, MIT; SFace embedder,
+Apache-2.0) that `fetchFaceModels()` downloads into
+`~/.cache/video-tools/faces` (or `VIDEO_TOOLS_FACE_MODELS`) after
+checking a pinned SHA-256. They are not stored in git.
 
 ## Run
 

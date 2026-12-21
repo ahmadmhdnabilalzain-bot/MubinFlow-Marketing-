@@ -1,0 +1,55 @@
+{
+  "full": {
+    "form": "full",
+    "count": 3000,
+    "points": 10,
+    "canvases": 1,
+    "bytes": 326781,
+    "lengthError": 0.0000019966133699592705
+  },
+  "pointer": {
+    "before": 0.060490715362531776,
+    "after": 0.045416644560784335,
+    "aBytes": 346563,
+    "bBytes": 337314,
+    "differ": true,
+    "frames": 117
+  },
+  "plane": {
+    "bytes": 240832
+  },
+  "phone": {
+    "full": {
+      "form": "full",
+      "count": 3000,
+      "points": 10,
+      "canvases": 1
+    },
+    "phone": {
+      "form": "phone",
+      "count": 800,
+      "points": 6,
+      "canvases": 1
+    },
+    "bytes": 235993
+  },
+  "still": {
+    "frames": [
+      1,
+      1
+    ],
+    "bytes": 328528
+  },
+  "floor": {
+    "noGl": {
+      "handle": true,
+      "canvases": 0,
+      "form": null
+    },
+    "saver": {
+      "handle": true,
+      "canvases": 0,
+      "form": null
+    }
+  }
+}

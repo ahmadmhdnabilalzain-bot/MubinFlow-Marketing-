@@ -1,0 +1,57 @@
+cm-vb-path-morph: path and shape morph (video-b map, closes t07)
+Date: 2026-12-20. Branch claude/w-cm-vb-path-morph.
+
+Built: packages/studio/src/families/path-morph/ (index, morph,
+resample, cases) and packages/studio/tests/families/path-morph/.
+One export line added to packages/studio/src/index.ts.
+
+Tests (tests/families/path-morph/morph.test.ts, 11 tests)
+- before the change: the file cannot import the module, 1 file failed,
+  0 tests ran.
+- after: 11 passed. They cover: unequal point counts resample to equal;
+  equal spacing along the length; first point kept; start matched
+  (turned contour and reversed winding); mid frame lies between both
+  point by point; start and end frames; there-and-back; the same input
+  gives byte-identical frames; the component's refusals.
+
+Checks (all run today on this branch)
+- tsc --noEmit (studio, and tsconfig.node.json): pass.
+- node tools/check-lines.mjs: pass. node tools/pool.mjs ingest-check:
+  pass.
+- Studio package, all test files: 829 passed, 1 failed, 517 skipped.
+  The one failure is tests/families.test.ts "are the eight folders":
+  the new folder is not yet listed in src/families/index.ts (a file the
+  family rules bar a worker from) and that test hard-codes the eight
+  names. The lead adds the family there and the ninth name. It passes
+  on the base without this folder.
+
+Live proof (real code, real component)
+- Script: lab/cap-map/video-b/cm-vb-path-morph/prove.ts, run with tsx.
+- A supplied outline mark (crown over a diamond foot) morphs to a
+  circle and back, 24 frames (frames 0 to 24, 12 each way), through
+  the component's own render, rasterised by packages/vector-kit
+  renderPng (read only).
+- Output: lab/cap-map/video-b/cm-vb-path-morph/frames/ (25 SVG and 25
+  PNG) and frames.log.
+- Result line: frames 25, frame 24 identical to frame 0, 24 of 24
+  steps changed the shape, frame 12 differs from frame 0.
+- Not run through the full renderer: the family is not registered yet
+  (see above), so a composition cannot name it until the lead lists it.
+
+Spend: USD 0. No fal call; no model step.
+Rows closed (for the lead): t07.
+
+Re-run through the renderer, family registered (2026-12-20, fix-studio-families)
+  The line above, "not run through the full renderer", no longer holds:
+  src/families/index.ts now lists path-morph. prove.ts now also builds a
+  composition naming the component and renders it with renderFile and
+  renderStill. Command, from packages/studio:
+  npx tsx ../../lab/cap-map/video-b/cm-vb-path-morph/prove.ts
+  Output:
+  {"frames":25,"firstEqualsLast":true,"framesThatChanged":24,
+   "middleDiffers":true}
+  renderer: 25 frames, 42761 bytes, 2.476 s; ffprobe 1080,1920,25 (width,
+  height, frames read); frame 0 equals frame 24: true; frame 12 differs
+  from frame 0: true.
+  Files: lab/cap-map/video-b/cm-vb-path-morph/run/ (comp.json,
+  morph.mp4, still-0..2.png, run.log). Spend: USD 0.00. Look not judged.

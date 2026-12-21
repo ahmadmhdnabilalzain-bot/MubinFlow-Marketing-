@@ -1,0 +1,41 @@
+cm-b-post: LUT grade, dither and a mirror floor (closes L03, I13)
+Run: 20 December 2026, headless Chromium (software GL), real three.js
+passes through our own buildGradedPost. No model step, no fal call:
+spend USD 0.00 (no spend lines to file).
+
+Code: packages/site-runtime/src/web-b/post/{index,lut,dither,reflect}.ts
+Tests: tests/web-b-post.test.ts (23, node), tests/web-b-post.browser.test.ts
+(6, Chromium; page script tests/web-b-post-entry.ts).
+Outputs: lab/cap-map/web-b/cm-b-post/ (numbers.json and five pictures:
+all-off, lut-only, dither-only, reflect-only, all-on).
+
+Before: both test files fail on the base (module ../src/web-b/post not
+found, 0 tests ran). After: 23 of 23 and 6 of 6 pass; whole package
+21 files, 251 tests pass; tsc --noEmit passes (both configs).
+
+1. LUT (a .cube file, 17 nodes, warm grade), flat card at 128/255:
+   pass off  -> 128 128 128
+   pass on   -> 148 124 102   (CPU trilinear reference: 148 124 102)
+
+2. Dither, ramp 0.30 to 0.34 over 1024 px, 8-bit canvas, read back:
+   column steps = columns on a step of half a level or more;
+   plateau = widest stretch within 0.1 of a level; error in levels.
+   off          steps 90  plateau 95  worst error 0.478
+   blue noise   steps 0   plateau 15  worst error 0.033
+   ordered      steps 0   plateau 18  worst error 0.048
+
+3. Mirror floor, orange box above a cyan box over one floor plane:
+   off: reflected pixels of either colour = 0
+   on : orange 3106 px, cyan 5792 px below the floor line, same column
+        as the real boxes (x 319.5 vs 319.5); order flipped (real:
+        orange above cyan; mirrored: cyan above orange).
+
+4. Composition with bloom and depth of field (scene renders per frame):
+   bloom + dof                        2  (render pass, depth pass)
+   + LUT + dither                     2  (no second render)
+   + mirror floor, off                2
+   + mirror floor, on                 3  (one small mirrored draw)
+
+Rows closed: L03, I13 (named for the lead to close; no row file edited).
+Left open: the mirror is one flat plane, not screen-space reflection
+(by the section's own scope).

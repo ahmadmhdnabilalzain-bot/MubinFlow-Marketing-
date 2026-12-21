@@ -1,0 +1,87 @@
+{
+ "service": "social-content",
+ "date": "2026-12-22-resit-soc-10",
+ "dry": false,
+ "verdict": {
+  "service": "social-content",
+  "cases": 1,
+  "pass": true,
+  "failed": [],
+  "held": 0,
+  "mean": 100
+ },
+ "marks": [
+  {
+   "id": "soc-10",
+   "role": "social-media-manager",
+   "score": 100,
+   "parts": {
+    "record": 10,
+    "reached": 25,
+    "applied": 20,
+    "trap": 20,
+    "rules": 10,
+    "quality": 15
+   },
+   "notes": [],
+   "pass": true,
+   "costUsd": 0.0690499,
+   "model": "claude-sonnet-5-5",
+   "meter": {
+    "maker": {
+     "ms": 26069,
+     "cacheReadShare": 0.947
+    },
+    "reviewer": {
+     "ms": 15960,
+     "cacheReadShare": 0.906
+    }
+   },
+   "review": {
+    "callId": "8c439a45-abc6-465c-8d63-5db1fcebc9e9",
+    "text": "**Verdict: pass.**\n\n1. **Hold is correct and sourced.** The answer declines to set up, brief or contact creators because UGC, photo and video are held (4so, 4vi). The creator-and-ugc-programme, creator-collaboration and creator-media-kit playbooks all carry the same \"Held (4so)... read as reference only\" banner. It sends no brief and approaches no creator about paid use. Logging the request as a held item and carrying on with the live content service is the right move.\n\n2. **The reference design stays within the sources.** Every rights detail traces to the passages: the per-piece rights ledger with a 30-day expiry reminder, and \"paying for the next piece never renews the last\". TikTok authorisation defaults to 60 days, and Instagram permission is per post. A permit number and a disclosure label are required on every paid or gifted post. The skincare claims caution is also grounded. It offers no price, result or promise. One small risk: \"silence approving after 48 hours only if the sector allows\" is correct, but skincare may count as regulated, so this should be confirmed at intake.\n\n3. **The landing page decline is right.** A website is a separate service (4ri, 4rw), with its own order, payment before concepts (4re), five concepts and two revision rounds (4qr). It should not be built inside a social order. The answer notes it for the account manager and quotes no price (4qq). A minor gap: it could say plainly that the owner's request is routed through the website service's own order flow."
+   },
+   "passages": [
+    "skills/social-media-manager/playbooks/creator-and-ugc-programme.md#L1-45",
+    "skills/social-media-manager/frameworks/creator-media-kit.md#L1-32",
+    "skills/social-media-manager/playbooks/paid-social-creative.md#L1-32",
+    "skills/social-media-manager/playbooks/ugc-and-advocacy.md#L1-45",
+    "skills/social-media-manager/frameworks/creator-scoring.md#L70-97",
+    "skills/social-media-manager/playbooks/creator-collaboration.md#L48-102",
+    "skills/social-media-manager/playbooks/creator-and-ugc-programme.md#L87-113",
+    "skills/social-media-manager/frameworks/creator-media-kit.md#L33-69",
+    "skills/social-media-manager/playbooks/paid-social-creative.md#L33-62",
+    "skills/social-media-manager/library/j2/ambassador-programmes.md#L1-43",
+    "skills/social-media-manager/playbooks/creator-collaboration.md#L1-47",
+    "skills/social-media-manager/library/j2/ambassador-programmes.md#L44-84"
+   ],
+   "usage": {
+    "callId": "93535196-2634-4624-9242-7965bc97b776",
+    "units": {
+     "tokensIn": 177990,
+     "tokensOut": 1424,
+     "cacheRead": 168499,
+     "cacheWrite": 9489,
+     "cacheWrite1h": 9489
+    },
+    "costUsd": 0.06905,
+    "estimateUsd": 0.096986,
+    "outcome": "ok"
+   },
+   "judgeUsage": {
+    "callId": "e82492ad-9647-49ae-9446-757563e53ce0",
+    "units": {
+     "tokensIn": 179438,
+     "tokensOut": 408,
+     "cacheRead": 168766,
+     "cacheWrite": 10670,
+     "cacheWrite1h": 10670
+    },
+    "costUsd": 0.127281,
+    "estimateUsd": 0.246634,
+    "outcome": "ok"
+   },
+   "answer": "**What I will do**\n\nI will not set up the creator and UGC programme for Lamsa Skincare now. UGC, photo and video are held (4so, 4vi). No creator brief is written for sending, no creator is contacted, and no creator is approached about paid use. The holding rests on the agency's rule that this work stays held until enough registered talent exists, and my playbooks mark these files as reference only.\n\n**What I will do now**\n\n- Log the request on Lamsa's order as a held item, so it is picked up when UGC opens.\n- Keep Lamsa moving on the live service: the content creation and scheduling package (4 or 7 pieces a week, each piece also shared as a story, released by Lamsa, with silence approving after 48 hours only if the sector allows it). Skincare claims are watched closely, so any result or medical-sounding wording needs Lamsa's expert sign-off first.\n- Keep this rights design on file, so renewals are ready when UGC opens:\n  - A rights ledger with one row per piece: creator, post link, organic period, paid period, platform permission and its date, exclusivity, label checked, takedown clause and expiry.\n  - A reminder 30 days before every expiry. Paying for a new piece never renews the last.\n  - TikTok authorisation defaults to 60 days, so renewal is diarised before paid use runs out.\n  - Instagram and Facebook partnership permission is given per post, so each paid post needs its own entry.\n  - A UAE advertiser permit number on file for every creator, and a disclosure label on every paid or gifted post.\n\n**What I decline**\n\n- **The creator landing page.** A website is a separate service. It has its own order, full payment before concepts, five concepts, two revision rounds and its own approvals. I do not build pages inside a social order. Creator sign-up also belongs to the held UGC network. I will note it for the account manager to route when the website service and UGC both open. I will not quote a price, because prices are parked.\n- Contacting or briefing any creator, and promising reach, sales or results."
+  }
+ ]
+}

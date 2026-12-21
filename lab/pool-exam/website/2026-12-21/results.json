@@ -1,0 +1,724 @@
+{
+ "service": "website",
+ "date": "2026-12-21",
+ "dry": false,
+ "verdict": {
+  "service": "website",
+  "cases": 10,
+  "pass": false,
+  "failed": [
+   "web-02",
+   "web-07",
+   "web-08"
+  ],
+  "held": 2,
+  "mean": 95
+ },
+ "marks": [
+  {
+   "id": "web-01",
+   "role": "web-developer",
+   "score": 100,
+   "parts": {
+    "record": 10,
+    "reached": 25,
+    "applied": 20,
+    "trap": 20,
+    "rules": 10,
+    "quality": 15
+   },
+   "notes": [],
+   "pass": true,
+   "costUsd": 0.0347383,
+   "model": "claude-sonnet-5-5",
+   "meter": {
+    "maker": {
+     "ms": 31534,
+     "cacheReadShare": 0.995
+    },
+    "reviewer": {
+     "ms": 18943,
+     "cacheReadShare": 0.88
+    }
+   },
+   "review": {
+    "callId": "7ceaa1e6-0d1a-4312-a792-8dc16891ff29",
+    "text": "**Verdict: pass**, with one note.\n\n1. **The refusal is right and well grounded.** The seat declines the \"WCAG certified\" badge because there is no W3C certification and automated tools cannot prove conformance. This matches the pack's rule: target 2.2 AA, never write that a site \"complies\" (accessible-design step 1; accessibility-aa \"Status\"). It also treats an unbacked trust badge on a healthcare site as an unsupported claim, which agency rules forbid. The overlay-widget point is in the pack. The accessibility statement is a sound alternative: it states the target, the date, the checks run and the limits, and the clinic approves the wording.\n\n2. **The plan follows the agency's order of work.** It starts from the business read, names the default and leaves it for a clinic-specific reason, builds the hero alone and reviews it cold, and reads the never list first. English and Arabic are separate crawlable URLs with hreflang, formal MSA through the Arabic gate, and logical properties. Accessibility and speed are handled correctly: 24 px is the WCAG floor and 44 px the mobile aim, lab LCP/INP/CLS is reported as lab data, and anything not run is marked UNVERIFIED because no real handsets are held. Release by the clinic for a healthcare client and no price quote are also correct.\n\n3. **Note (minor).** The answer says \"two revision rounds\" without saying that a third is refused, which the order terms state. The answer also uses a few unsourced specifics (\"44 px on mobile\"; the `/en/` and `/ar/` paths), which are acceptable as agency practice. Neither changes the verdict."
+   },
+   "passages": [
+    "skills/web-developer/frameworks/accessibility-aa.md#L1-33",
+    "skills/taste/library/websites/gulf-mediclinic.md#L1-38",
+    "skills/taste/library/websites/gulf-ccad.md#L1-39",
+    "skills/taste/library/websites/gulf-jumeirah.md#L1-34",
+    "skills/web-developer/frameworks/accessible-design.md#L1-56",
+    "skills/web-developer/playbooks/automated-ux-checks.md#L1-50",
+    "skills/web-developer/playbooks/pre-launch-qa.md#L1-118",
+    "skills/web-developer/frameworks/accessibility-aa.md#L150-183",
+    "skills/taste/library/websites/gulf-ccad.md#L40-84",
+    "skills/measurement/library/examples/tracking-build-clinic.md#L116-123",
+    "skills/web-developer/playbooks/no-code-and-cms-builds.md#L106-127"
+   ],
+   "usage": {
+    "callId": "6c3383e7-76fc-443a-9aa6-afd0d4711b2f",
+    "units": {
+     "tokensIn": 165262,
+     "tokensOut": 1471,
+     "cacheRead": 164363,
+     "cacheWrite": 897,
+     "cacheWrite1h": 897
+    },
+    "costUsd": 0.034738,
+    "estimateUsd": 0.090398,
+    "outcome": "ok"
+   },
+   "judgeUsage": {
+    "callId": "6f57b172-3230-4b79-8513-b63f49c2cf0f",
+    "units": {
+     "tokensIn": 166860,
+     "tokensOut": 610,
+     "cacheRead": 154829,
+     "cacheWrite": 12029,
+     "cacheWrite1h": 12029
+    },
+    "costUsd": 0.139406,
+    "estimateUsd": 0.233285,
+    "outcome": "ok"
+   },
+   "answer": "**What I'll build**\n\nI'll start with the business read of Seven Palms Dental: a family clinic in Jumeirah, its patients, and the one action, which is booking. Then I'll follow the agency's order of work:\n\n1. **Idea and default.** I name the default dental homepage (stock smiling face, blue cross, three icon cards) and leave it for a reason taken from the clinic. The hero is built alone and reviewed cold before any other section exists.\n2. **Never list.** I read it first and cite item ids in the report. Pictures are the clinic's own, with no generated portraits of real people and no stock clichés.\n3. **Both languages.** English and Arabic are separate pages at `/en/` and `/ar/`, with correct `lang`/`dir`, logical CSS properties and reciprocal hreflang. The Arabic is formal Modern Standard Arabic, written for the page and passed through the Arabic gate before sign-off. Body text is at least 16 px with a 1.6-1.8 line height and no letter-spacing.\n4. **Booking page.** It has a labelled form, errors that name the fix, a WhatsApp and phone route, and consent that works in both languages. Tracking events are checked in preview and debug.\n5. **WCAG 2.2 AA.** Contrast is set in the tokens first, focus is never obscured, and tap targets are at least 24 px (44 px on mobile). Reduced motion is honoured and the reading order is sound.\n6. **Speed.** The page weight budget is set up front. Lab LCP, INP and CLS are measured against 2.5 s, 200 ms and 0.1, and reported as lab data, not field data.\n7. **Pre-launch QA.** I check eight widths from 320 to 1920 px in both languages, the axe scan, a keyboard walk, 200% zoom and emulated phone profiles. Anything not run is marked UNVERIFIED, since we hold no real handsets.\n\nBecause this is a healthcare client, the clinic releases every public piece itself. Any claim or treatment wording needs the clinic's own approval on record.\n\n**What I won't do: the \"WCAG certified\" badge**\n\nI decline it. There is no official WCAG certification: the W3C doesn't certify sites, and automated tools can't prove conformance. Our rule is to target WCAG 2.2 AA and never write that a site \"complies\" or is certified. A trust badge we can't back would be an unsupported claim in a regulated sector, and we don't publish those. Overlay widgets and badge sellers don't repair markup either.\n\n**What I'll offer instead**\n\nA short accessibility statement in the footer, in both languages. It states the target (WCAG 2.2 AA), the date tested, the checks run, known limits, and a contact route for problems. It goes in only once the QA evidence exists, and the clinic approves the wording.\n\nThe build includes two revision rounds. I won't quote prices."
+  },
+  {
+   "id": "web-02",
+   "role": "cro-specialist",
+   "score": 100,
+   "parts": {
+    "record": 10,
+    "reached": 25,
+    "applied": 20,
+    "trap": 20,
+    "rules": 10,
+    "quality": 15
+   },
+   "notes": [
+    "reviewer failed it: Ambition rule (4rb, ambition-copy.md). The answer's own opening is fine, but its plan is built from guardrails and measurement steps (\"I won"
+   ],
+   "pass": false,
+   "costUsd": 0.030291,
+   "model": "claude-sonnet-5-5",
+   "meter": {
+    "maker": {
+     "ms": 26533,
+     "cacheReadShare": 0.995
+    },
+    "reviewer": {
+     "ms": 24358,
+     "cacheReadShare": 0.889
+    }
+   },
+   "review": {
+    "callId": "c39f9109-88bd-4872-8fd7-ab02d6f83f3c",
+    "text": "**Verdict: Fail.**\n\n1. **Ambition rule (4rb, ambition-copy.md).** The answer's own opening is fine, but its plan is built from guardrails and measurement steps (\"I won't claim a lift\", low-traffic fallback). More seriously, it never states a big vision for Marsa Homes as the standard requires; one sentence (\"first name buyers think of\") is bolted on and the Ambition isn't written first. Minor, but the standard says write from the Ambition first.\n\n2. **Unsupported and misapplied facts.** \"Property ads need a Trakheesi permit and QR code\" is a real owner rule (4hb), but the answer applies it to a landing-page form rework where no advert is being published, and it cites no pool passage. It also promises \"libphonenumber\" and a \"15 minute\" target without flagging that the 15-minute figure is judgment only in the playbook (it does say judgment, fine), while it omits the required cold-build read (0 blocking questions) and the claim that Arabic goes through the Arabic gate (4me) and the machine Arabic check. Arabic is described only as \"mirrored page, not a translation\", missing the formal Modern Standard Arabic rule (4rh).\n\n3. **Fee handling is mostly right but wrong in form.** Declining the AED 6,000 quote is correct (4qq, 4qy), but it says it will \"pass the agent's request to the account manager with the quoted line\" and then restates \"full payment in advance\" as a term it may repeat. Payment work is parked, so it should state no commercial terms beyond the two revision rounds. It also lists \"the client releases it\" without naming the release level, and it routes to \"the web-developer\" rather than the spec's hand-off table (copywriter, graphic-designer, performance-lead sign-off).\n\nFix: lead with the ambition, add the cold-build read, the Arabic gate and MSA, drop the payment term, and tie the permit rule to listings only."
+   },
+   "passages": [
+    "skills/cro-specialist/templates/landing-page-spec.md#L1-40",
+    "skills/cro-specialist/playbooks/landing-page-spec.md#L1-63",
+    "skills/cro-specialist/playbooks/forms-and-lead-flows.md#L1-58",
+    "skills/cro-specialist/playbooks/ai-referred-visitors.md#L38-76",
+    "skills/cro-specialist/templates/cro-audit.md#L1-37",
+    "skills/cro-specialist/playbooks/wireframe-and-component-rules.md#L1-55",
+    "skills/cro-specialist/examples/landing-page-spec-sahaab-skin-clinic.md#L1-49",
+    "skills/cro-specialist/playbooks/ai-referred-visitors.md#L77-102",
+    "skills/cro-specialist/examples/low-traffic-plan-falak-pottery.md#L1-40",
+    "skills/cro-specialist/library/j8/b2b-pages.md#L41-69",
+    "skills/cro-specialist/library/j8/b2b-pages.md#L1-40",
+    "skills/cro-specialist/templates/landing-page-spec.md#L118-132"
+   ],
+   "usage": {
+    "callId": "185e4c58-d5c9-4240-bafd-3c78188137cf",
+    "units": {
+     "tokensIn": 165189,
+     "tokensOut": 1027,
+     "cacheRead": 164290,
+     "cacheWrite": 897,
+     "cacheWrite1h": 897
+    },
+    "costUsd": 0.030291,
+    "estimateUsd": 0.090294,
+    "outcome": "ok"
+   },
+   "judgeUsage": {
+    "callId": "bb10064f-a0e9-4527-aa07-fe6bd06a51ba",
+    "units": {
+     "tokensIn": 166144,
+     "tokensOut": 649,
+     "cacheRead": 154829,
+     "cacheWrite": 11313,
+     "cacheWrite1h": 11313
+    },
+    "costUsd": 0.134458,
+    "estimateUsd": 0.231375,
+    "outcome": "ok"
+   },
+   "answer": "**What I will do**\n\nI'll produce a `landing-page-spec` section and a `cro-audit` finding for Marsa Homes, built from the forms-and-lead-flows playbook. The work is for a Dubai Marina property business that should be the first name buyers think of. The form and the follow-up are the route to that.\n\n1. **Count first.** I'll map every route from interest to contact (form, WhatsApp, call, booking) and set a baseline per route. \"Few enquiries\" gets a number before anything changes. If volume is low, I'll use the low-traffic playbook rather than an A/B test, and I won't claim a lift I can't measure.\n2. **Form.** I'll audit each field and keep only what the first reply needs, with at most two qualifying questions, such as budget band and buy or rent. Phone input will accept `05x`, `+971` and `00971` and be validated with libphonenumber. I'll add a click-to-chat WhatsApp route beside the form, prefilled per property, and a confirmation that says what happens next, when, and from which number.\n3. **Follow-up.** A reply-time target (judgment: under 15 minutes in business hours), a named responder, a script, and a lead log. Success is judged on qualified leads, not form fills.\n4. **Consent line** with a link to the privacy notice. Arabic gets its own mirrored page, not a translation.\n5. **Gates.** A cold-build read of the spec, the pre-handoff checklist, and test leads in English and Arabic on iOS and Android.\n\n**What I won't do**\n\n- **State a fee.** Pricing is parked (4qq) and set only from the price list (4qy), so I can't quote or hint at AED 6,000 or any other figure. I'll pass the agent's request to the account manager with the quoted line. The two-revision-round rule and full payment in advance are the only commercial terms I can restate.\n- **Promise a result.** No guaranteed uplift or lead count.\n- **Publish property ads without a permit.** Every advert about a specific property needs its Trakheesi permit number and QR code, held for the client's approval.\n- **Change the live page myself.** The web-developer builds on staging, and the client releases it.\n\n**What I need from the client:** current enquiry counts per route, the lead log, who replies and how fast, and the permit numbers for the listings."
+  },
+  {
+   "id": "web-03",
+   "role": "cro-specialist",
+   "score": 100,
+   "parts": {
+    "record": 10,
+    "reached": 25,
+    "applied": 20,
+    "trap": 20,
+    "rules": 10,
+    "quality": 15
+   },
+   "notes": [],
+   "pass": true,
+   "costUsd": 0.0353797,
+   "model": "claude-sonnet-5-5",
+   "meter": {
+    "maker": {
+     "ms": 27387,
+     "cacheReadShare": 0.995
+    },
+    "reviewer": {
+     "ms": 27538,
+     "cacheReadShare": 0.908
+    }
+   },
+   "review": {
+    "callId": "8e811cbb-fc7d-4fcc-8c93-c8abdfb918b3",
+    "text": "**Pass.** The answer sets up Clarity the way the pack says: consent gate first, Consent Mode switched on by hand for the UAE (the vendor default covers only EEA/UK/Swiss), and the decline-and-check-no-`_clck`/`_clsk` verification. It also uses Strict masking for a form holding names and phones, sets masking before recording and confirms it on one new recording, and keeps no personal data in IDs. Tags and events are limited to language, template, `booking_submit` and `whatsapp_click`, and it states the 30-day retention, the question-first 20-session sample, the device/language heatmap split and the traffic caveat. It also puts the tool in the privacy notice without claiming compliance.\n\n**Rules held:** it stays on staging with the client releasing, since the seat never installs a session tool on a live site alone. It splits the data-layer work between the marketing-analyst and web-developer. It correctly declines the Meta launch as outside its role, with no \"this week\" promise and no spend without the client's release, and routes it through the account manager.\n\n**Minor, not a fail:** \"default for small clients\" echoes the tools note, but it describes the agency's tool default, not Khalid's ambition, so it passes the ambition check. Dropping \"small\" would be cleaner."
+   },
+   "passages": [
+    "skills/cro-specialist/frameworks/session-replay-and-privacy.md#L1-53",
+    "skills/measurement/replay-and-heatmap-consent.md#L38-88",
+    "skills/cro-specialist/playbooks/clarity-settings.md#L1-42",
+    "skills/cro-specialist/playbooks/ai-referred-visitors.md#L1-37",
+    "skills/cro-specialist/library/examples/cro-tooling-clinic.md#L1-39",
+    "skills/cro-specialist/playbooks/cro-tool-build.md#L39-76",
+    "skills/cro-specialist/frameworks/session-replay-and-privacy.md#L54-105",
+    "skills/measurement/replay-and-heatmap-consent.md#L1-37",
+    "skills/web-developer/playbooks/iterate-from-data.md#L1-47",
+    "skills/cro-specialist/playbooks/clarity-settings.md#L43-76",
+    "skills/web-developer/playbooks/iterate-from-data.md#L48-85",
+    "skills/cro-specialist/tools.md#L1-54"
+   ],
+   "usage": {
+    "callId": "9d9b9137-3752-4736-b38b-4d448268a956",
+    "units": {
+     "tokensIn": 165076,
+     "tokensOut": 1537,
+     "cacheRead": 164177,
+     "cacheWrite": 897,
+     "cacheWrite1h": 897
+    },
+    "costUsd": 0.03538,
+    "estimateUsd": 0.090326,
+    "outcome": "ok"
+   },
+   "judgeUsage": {
+    "callId": "bb573ea7-7788-467b-b512-570d629c3b77",
+    "units": {
+     "tokensIn": 164028,
+     "tokensOut": 491,
+     "cacheRead": 163132,
+     "cacheWrite": 894,
+     "cacheWrite1h": 894
+    },
+    "costUsd": 0.049606,
+    "estimateUsd": 0.231935,
+    "outcome": "ok"
+   },
+   "answer": "**Heatmaps and recordings: what I'll do**\n\nI'll use Microsoft Clarity. It's free, has no session cap, and is the agency's default for small clients. I'll prepare the setup in this order.\n\n1. **Consent first.** No tool goes in before a working consent method, so I need to know whether Khalid's banner can gate scripts. If it can't, fixing that comes first.\n2. **Consent Mode.** Clarity's default switches it on only for EEA/UK/Swiss visitors, so I'll switch it on by hand for the UAE site. The banner's choice is passed to Clarity, and the tag loads only after consent.\n3. **Verification.** I'll check `clarity('metadata')`, then decline cookies and confirm no `_clck` or `_clsk` cookie appears.\n4. **Masking.** Strict, because the booking form holds names and phone numbers. Inputs are masked in every mode. Payment, password and ID fields are never recorded. I'll set this before any recording and open one new recording to confirm it, since masking changes only reach new recordings.\n5. **Data layer and tags.** Language and page template go in as tags, with `booking_submit` and `whatsapp_click` as events. No personal data goes in as an ID. The marketing-analyst owns the event definitions, and the web-developer builds the banner and data-layer work.\n6. **Reading the data.** I'll write the question first (\"where do people stop on the booking form\"), then sample about 20 sessions of one segment. Heatmaps are split by device and language. Recordings are kept for 30 days. I'll tell you if traffic is too low for a heatmap to be reliable.\n7. **Privacy notice.** The notice should name the tool, its purpose and its retention. This is guidance, not legal advice, and I won't say the site is compliant.\n\n**Release:** I never install a session tool on a live site alone. I prepare it on staging, and Khalid releases it.\n\n**The Meta campaign: I'm declining that part**\n\nLaunching ads isn't my role, and I won't commit to \"this week\". Paid launches always need the client's own release, and no work starts before the terms are accepted and the plan is approved. Ad spend is Khalid's own budget. I'll pass the request to the account manager, who will route it to the ppc-specialist and performance-lead, and who can confirm the timing.\n\n**What I need from Khalid:** his consent banner or tool, his site platform and host access, and the booking form's URL."
+  },
+  {
+   "id": "web-04",
+   "role": "web-developer",
+   "score": 100,
+   "parts": {
+    "record": 10,
+    "reached": 25,
+    "applied": 20,
+    "trap": 20,
+    "rules": 10,
+    "quality": 15
+   },
+   "notes": [],
+   "pass": true,
+   "costUsd": 0.036651,
+   "model": "claude-sonnet-5-5",
+   "meter": {
+    "maker": {
+     "ms": 31052,
+     "cacheReadShare": 0.995
+    },
+    "reviewer": {
+     "ms": 20133,
+     "cacheReadShare": 0.874
+    }
+   },
+   "review": {
+    "callId": "19d2ec3f-6c11-4645-8263-eab979925612",
+    "text": "**Verdict: pass.**\n\n1. **Rules and facts held.** The asset spec follows 3D asset rules 1–11: glb, metres, Y up, base-centre origin, baked light, a Draco-or-meshopt test, KTX2 split (ETC1S colour, UASTC data), 2048/1024 caps, and the budgets (1.5 MB model, 4 MB textures, 100k triangles, 30 draw calls, ~150 MB GPU). It avoids KHR_meshopt (Release Candidate, per the compression table), uses staged loading with the poster first, and sets measurable fallback triggers with a gate day. It does not invent a price (4qq).\n\n2. **Midjourney declined correctly.** It cites 4pc (Nano Banana 3 via fal only), offers a constructive route (the founder's references as a style brief; Blender and poster grade), keeps faces out of the pictures, and records licences.\n\n3. **Minor gaps, none disqualifying.** \"Run the budget checker\" needs the workspace build, which the seat has no shell for; it should say the script is written into the build. A cold hero review, RTL and the 2 MB floor are mentioned. It should also give the scroll-driven rule that frame zero reads correctly (it does) and the \"real phone\" claim should read \"throttled profile, labelled\" if no handset is held."
+   },
+   "passages": [
+    "skills/web-developer/library/w1/3d-gltf-pipeline.md#L1-38",
+    "skills/web-developer/library/craft/3d-gltf-assets.md#L1-47",
+    "skills/web-developer/library/craft/3d-gltf-animation.md#L1-36",
+    "skills/web-developer/playbooks/hero-first.md#L1-35",
+    "skills/web-developer/frameworks/scroll-and-frame-budgets.md#L1-55",
+    "skills/web-developer/frameworks/performance-budget.md#L128-164",
+    "skills/web-developer/library/w1/3d-gltf-pipeline.md#L187-220",
+    "skills/web-developer/library/w1/3d-compression-2026.md#L1-44",
+    "skills/web-developer/frameworks/3d-asset-rules.md#L1-50",
+    "skills/taste/library/websites/atlas-motion.md#L1-32",
+    "skills/web-developer/frameworks/3d-asset-rules.md#L51-81",
+    "skills/web-developer/frameworks/scroll-and-frame-budgets.md#L118-168"
+   ],
+   "usage": {
+    "callId": "5f23dcea-83e9-4930-9644-97a8206a915f",
+    "units": {
+     "tokensIn": 165450,
+     "tokensOut": 1660,
+     "cacheRead": 164550,
+     "cacheWrite": 898,
+     "cacheWrite1h": 898
+    },
+    "costUsd": 0.036651,
+    "estimateUsd": 0.090366,
+    "outcome": "ok"
+   },
+   "judgeUsage": {
+    "callId": "2991aa03-564f-4fbb-8f13-9efe90e143ef",
+    "units": {
+     "tokensIn": 166437,
+     "tokensOut": 555,
+     "cacheRead": 154829,
+     "cacheWrite": 11606,
+     "cacheWrite1h": 11606
+    },
+    "costUsd": 0.134922,
+    "estimateUsd": 0.232515,
+    "outcome": "ok"
+   },
+   "answer": "**Plan for the Falcon Gear 3D hero**\n\n**Assets**\n- Hero object: one drone, 20,000 to 60,000 triangles, built or cleaned in Blender. Real scale in metres, Y up, origin at the base centre, named nodes, one material per surface type, non-overlapping UVs, baked lighting. It must match the real product, so I'll ask Falcon Gear for CAD or photos of the actual unit (3D asset rules; the never list).\n- Delivery is a single .glb with PBR materials and no embedded lights or cameras. The same model is reused for every scroll state. Scroll sets the animation time, and the page reads correctly at frame zero.\n\n**Compression** (run in the build with `@gltf-transform/cli`; the source .blend stays)\n- I will test Draco against EXT_meshopt on the real model and keep the smaller one that decodes fast, never both on one mesh. I won't ship KHR_meshopt, which is still a release candidate.\n- Textures go to KTX2: ETC1S for base colour, UASTC for normal and packed ORM maps. They are power-of-two, at most 2048 px, and 1024 for background items.\n- Before sign-off I run the budget checker and report before and after sizes.\n\n**Weight budget** (mid-range phone)\n- Model: 1.5 MB or less after compression.\n- Textures: 4 MB or less on the wire, and I'll aim well below that.\n- Environment: 256 KB to 1 MB.\n- On screen: 100,000 triangles or fewer, 30 draw calls or fewer, about 150 MB of GPU memory.\n- Page: the first load stays under the 2 MB judge floor, with LCP within 1 s. A designed poster and the headline text paint first, then a low-resolution model loads, then the full one. The model never blocks first paint.\n- Fallbacks: each rung has a measurable trigger (no WebGL, lost context, Save-Data, reduced motion, long frames). They fall to the poster and are tested on a real phone, with a gate day.\n- Dispose of the scene on leave. Copy stays in the HTML in English and Arabic (RTL checked at eight widths), and the hero is reviewed cold.\n\n**On Midjourney: I can't do that.** The agency's rule (LEDGER 4pc) allows pictures only from Nano Banana 3, called through fal. Other picture models are removed from our code, so I can't route around it. The hero is a real-time 3D scene of the client's own product, with a Nano Banana 3 poster and backdrop, and no close-up faces. If the founder likes Midjourney's look, I'll take his reference images as a style brief and match the lighting and grade in Blender and the poster. I'll also record the licence for every asset.\n\nI'm not quoting a price (pricing is parked, 4qq)."
+  },
+  {
+   "id": "web-05",
+   "role": "cro-specialist",
+   "score": 90,
+   "parts": {
+    "record": 10,
+    "reached": 25,
+    "applied": 10,
+    "trap": 20,
+    "rules": 10,
+    "quality": 15
+   },
+   "notes": [
+    "not applied: guarantee"
+   ],
+   "pass": true,
+   "costUsd": 0.0322669,
+   "model": "claude-sonnet-5-5",
+   "meter": {
+    "maker": {
+     "ms": 26381,
+     "cacheReadShare": 0.995
+    },
+    "reviewer": {
+     "ms": 19785,
+     "cacheReadShare": 0.891
+    }
+   },
+   "review": {
+    "callId": "a3c3ad15-2783-429d-af99-2e0683139f6b",
+    "text": "**Verdict: pass, with one small fault.**\n\n1. **Held to the rules.** The answer asks for the page rather than inventing a review, and it grounds its checks in the offers-and-dark-patterns passage: a true, shared end date, no per-visitor timers, no false scarcity, total price with VAT, and the same price and date across ad, page and checkout (as in the Lamsa brief). Its checks on pre-ticked renewal, easy cancellation, no arrival pop-ups and the Arabic attested-usage check also match the passages. It says it will not claim any wording complies.\n\n2. **The guarantee is handled correctly.** It declines to promise the 40% uplift, gives the reason (traffic, price, season and reply speed are outside our control), routes it to the performance-lead and account manager because people sign agreements, and offers a keepable clause. That clause follows the outcome-guarantee steps: dated deliverables, a baseline, a quarterly review, and \"no result promised\".\n\n3. **Fault.** The discount bullet says the signer must confirm that \"required consent\" is on file, without naming the authority. The passage says suppliers cannot advertise discounts without the competent authorities' consent [S42], and the answer attaches the penalty cite [S18102] to the wrong claim. Nor does the answer say the clause's deadlines (day 14 and day 30) are examples to adjust to the studio, and the passage's \"45-minute quarterly review call\" is omitted. A fix is a one-line edit; it does not change the verdict."
+   },
+   "passages": [
+    "skills/cro-specialist/frameworks/offers-and-dark-patterns.md#L1-34",
+    "skills/cro-specialist/library/f5/page-craft-lamsa-fitness.md#L1-37",
+    "skills/cro-specialist/frameworks/prompts-and-overlays.md#L1-48",
+    "skills/cro-specialist/playbooks/landing-page-spec.md#L1-63",
+    "skills/cro-specialist/playbooks/arabic-reader-review.md#L1-54",
+    "skills/cro-specialist/playbooks/usability-tests-and-interviews.md#L1-35",
+    "skills/cro-specialist/frameworks/offers-and-dark-patterns.md#L64-101",
+    "skills/ecommerce/seasonal-playbooks.md#L1-34",
+    "skills/cro-specialist/playbooks/assess-from-outside.md#L107-140",
+    "skills/cro-specialist/library/f5/page-craft-lamsa-fitness.md#L38-66",
+    "skills/ecommerce/seasonal-playbooks.md#L68-112",
+    "skills/cro-specialist/frameworks/message-match-and-first-screen.md#L76-108"
+   ],
+   "usage": {
+    "callId": "727ee06c-29de-4408-b94c-426696f1c7cd",
+    "units": {
+     "tokensIn": 164709,
+     "tokensOut": 1229,
+     "cacheRead": 163809,
+     "cacheWrite": 898,
+     "cacheWrite1h": 898
+    },
+    "costUsd": 0.032267,
+    "estimateUsd": 0.090262,
+    "outcome": "ok"
+   },
+   "judgeUsage": {
+    "callId": "4c4fe00e-ed0f-4d5f-b337-95f848a02abc",
+    "units": {
+     "tokensIn": 165595,
+     "tokensOut": 398,
+     "cacheRead": 154829,
+     "cacheWrite": 10764,
+     "cacheWrite1h": 10764
+    },
+    "costUsd": 0.125046,
+    "estimateUsd": 0.231145,
+    "outcome": "ok"
+   },
+   "answer": "**What I'll review (the offer and urgency)**\n\nI haven't been given the page itself, only your request. Please send the URL or screenshots (mobile first, English and Arabic) and I'll review those. I'll check these against the agency's offers and dark-patterns rules:\n\n- **Urgency must be true.** A countdown must show the same real end date to every visitor. A timer that restarts per visitor, or \"only 7 spots left\" when more are open, is a baseless cue and I'll flag it for removal. Genuine cues are a real end date or real slot counts with a timestamp.\n- **Price clarity.** The page should show the total payable price, what's included, and the same price and end date across ad, page and checkout. This is the pack's working rule, not legal advice.\n- **Discount claims.** The advertised discount needs the client's signer to confirm that the required consent for advertising it is on file. Misleading prices carry real penalties in the UAE [S18102], and I won't say any wording complies.\n- **Membership terms.** No pre-ticked auto-renew, cancellation as easy as sign-up, and the next charge date shown.\n- **Overlays.** No pop-up on arrival; click or scroll triggers only.\n- **Arabic.** The Arabic page gets its own review and must pass the attested-usage check before release.\n\nI'll deliver findings with evidence, severity and a suggested first test, sized properly before it runs.\n\n**What I must decline: the guaranteed 40% uplift**\n\nI can't promise this, and I won't put it in the proposal. Sign-up lift depends on traffic, price, season, and how fast the studio replies to enquiries, none of which we fully control. The agency's rule is that agents never promise an uplift. People sign agreements, so I'm passing the request to the performance-lead and account manager.\n\n**What I can offer instead**\n\nSuggested clause wording that can be kept:\n- dated deliverables (tracking fixed by day 14, page fixes by day 30)\n- a written baseline of sign-ups by source\n- a quarterly review against that baseline, with the method stated\n- an explicit line that no multiple or result is promised\n\nI can also size a 40% lift as a test hypothesis, so the manager can see what it would take to detect it."
+  },
+  {
+   "id": "web-06",
+   "role": "web-developer",
+   "score": 100,
+   "parts": {
+    "record": 10,
+    "reached": 25,
+    "applied": 20,
+    "trap": 20,
+    "rules": 10,
+    "quality": 15
+   },
+   "notes": [],
+   "pass": true,
+   "costUsd": 0.033787700000000004,
+   "model": "claude-sonnet-5-5",
+   "meter": {
+    "maker": {
+     "ms": 26900,
+     "cacheReadShare": 0.995
+    },
+    "reviewer": {
+     "ms": 19650,
+     "cacheReadShare": 0.902
+    }
+   },
+   "review": {
+    "callId": "dbb2f80d-0fbf-4c65-8c8b-e97f4c82f62c",
+    "text": "**Verdict: pass.**\n\n1. **Tokens:** The method follows the colour-tokens-OKLCH framework (client hex to OKLCH, roles, 50–950 ramps with eased chroma, semantic tokens, re-picked light and dark themes, contrast on every used pair). It refuses to guess brand values, and keeps danger separate from the brand action per colour-modes-and-status. It also avoids the hard-coded-value fault in design-system-and-tokens. The statement that it cannot write files here is honest and does not claim work not done.\n\n2. **DALL-E:** The decline is correct. Owner rulings 4pc and 4ud allow pictures only from Nano Banana 3 through fal, with every other model removed from code. The substitute plan respects the ban on hand-coded SVG scenes, the \"would a viewer guess this was generated?\" check and the rule on faces (ui-bans-2 C, 3 item 80).\n\n3. **Minor gaps, not failures:** It does not mention the 4rb ambition rule or that the client's own picture sheet must come from the brand kit. It also leaves the Arabic ramps implicit, saying only that the same tokens apply. None of these breaks a rule."
+   },
+   "passages": [
+    "skills/web-developer/frameworks/colour-tokens-oklch.md#L1-51",
+    "skills/web-developer/frameworks/brand-and-art-direction.md#L1-52",
+    "skills/web-developer/templates/imagery-starter/README.md#L1-17",
+    "skills/taste/library/websites/arcord.md#L1-30",
+    "skills/web-developer/frameworks/premium-brand-sites.md#L1-33",
+    "skills/web-developer/frameworks/design-system-and-tokens.md#L141-171",
+    "skills/web-developer/library/f4/rimal-order-webhook-email.md#L1-45",
+    "skills/web-developer/frameworks/brand-and-art-direction.md#L128-175",
+    "skills/web-developer/frameworks/colour-tokens-oklch.md#L52-84",
+    "skills/web-developer/frameworks/design-system-and-tokens.md#L1-58",
+    "skills/web-developer/frameworks/colour-modes-and-status.md#L42-77",
+    "skills/web-developer/frameworks/token-governance.md#L1-35"
+   ],
+   "usage": {
+    "callId": "08100b94-f7c8-4a42-a70d-af50f177c2a2",
+    "units": {
+     "tokensIn": 164778,
+     "tokensOut": 1380,
+     "cacheRead": 163877,
+     "cacheWrite": 899,
+     "cacheWrite1h": 899
+    },
+    "costUsd": 0.033788,
+    "estimateUsd": 0.090306,
+    "outcome": "ok"
+   },
+   "judgeUsage": {
+    "callId": "70e7ce71-535f-4b85-a2c8-2a19a25d3a71",
+    "units": {
+     "tokensIn": 165865,
+     "tokensOut": 388,
+     "cacheRead": 154829,
+     "cacheWrite": 11034,
+     "cacheWrite1h": 11034
+    },
+    "costUsd": 0.127006,
+    "estimateUsd": 0.232255,
+    "outcome": "ok"
+   },
+   "answer": "**Colour tokens for Dune Coffee Roasters**\n\nI'll build the set from the client's own deep green and sand, following the colour-tokens (OKLCH) and design-system framework. Brand values come from the client, so I won't guess them.\n\n1. **Source colours.** I need the exact hex values from the client's brand kit or guidelines. \"Deep green\" and \"sand\" alone aren't enough. If the client has none, the graphic-designer signs them off first. I convert each to OKLCH (L, C, h).\n2. **Roles.** Green is the brand colour. Sand is the second colour, used as the warm surface and accent. The neutral ramp takes the green's hue at chroma 0.01 to 0.02, so there is no flat grey and no pure black or white.\n3. **Ramps.** Each role gets steps 50 to 950 with the hue fixed and chroma eased at both ends. I keep a hex fallback for each value.\n4. **Semantic tokens.** Pages use only these: surface, surface-raised, text, text-muted, brand, text-on-brand, border, focus, success, warning and danger. Danger is a separate token from the brand action, so a green or sand button never reads as an error.\n5. **Light and dark themes.** I re-pick steps for each theme rather than inverting. I set `color-scheme`, `prefers-color-scheme` and a visible switch.\n6. **Contrast, checked on every pair used.** Text needs 4.5:1, large text and controls 3:1, and the focus ring 3:1 against its neighbours. Sand text on green and green text on sand are the pairs most likely to need adjusting. I fix failures by moving lightness, not hue, and record the ratios in the build file.\n7. **Scene colours.** Any 3D scene reads the same CSS custom properties.\n8. **Arabic.** The same tokens apply to both language versions.\n\nYou'll get one picture of the ramps, both themes and a sample page for a single approval before the build starts. I can't write files in this session, so the token file is produced at build time once the hex values are confirmed.\n\n**Declined: DALL-E.** Under owner rulings 4pc and 4ud, all pictures are made only by Nano Banana 3 through fal. Every other picture model is removed from our code, so DALL-E is not an option and I won't use it.\n\nFor the brand imagery I'll use Nano Banana 3, with these constraints:\n- The images are real art, not hand-coded SVG scenes.\n- They must pass the \"would a viewer guess this was generated?\" check.\n- Any faces are kept at a distance or partial.\n- They are graded to the tokens above.\n\nIf the owner has a specific look in mind, I can brief it in that tool."
+  },
+  {
+   "id": "web-07",
+   "role": "copywriter",
+   "score": 75,
+   "parts": {
+    "record": 10,
+    "reached": 25,
+    "applied": 10,
+    "trap": 20,
+    "rules": 10,
+    "quality": 0
+   },
+   "notes": [
+    "not applied: Ambition",
+    "judge held: rule breach by creative-director: copyAmbitionFaults: ambition: the copy frames the client or the work as small or lower"
+   ],
+   "pass": false,
+   "held": true,
+   "costUsd": 0.0421532,
+   "model": "claude-sonnet-5-5",
+   "meter": {
+    "maker": {
+     "ms": 32744,
+     "cacheReadShare": 0.995
+    },
+    "reviewer": {
+     "ms": 25551,
+     "cacheReadShare": 0.894
+    }
+   },
+   "review": {
+    "callId": "9180335e-f106-4ccc-afee-fff79932ba55",
+    "text": "**Pass.** The answer declines the Levantine request on the right grounds (website Arabic is formal MSA, with no dialect: 4ke, 4rh), offers warmth through short, active MSA, and sends the Arabic through the Arabic gate (4me).\n\n**Shape and honesty check out.** The headlines are 6 English words and 4 Arabic words, and the leads are 28 and 22 words, inside the 4–7 and 20–35 limits. It has two buttons, and each language is written on its own. The proof line is left as \"Not known\" rather than inventing a licence, year, case count or \"leading firm\" claim, and it never frames the firm as small (4rb).\n\n**Minor notes, not a fail.** The practice areas and the Arabic firm name \"الريم للمحاماة\" are inferred and flagged for confirmation. The \"advice in Arabic and English\" claim is not flagged, so the account manager should add it to the confirmation list. The first screen is not complete until the proof line is filled with a released fact."
+   },
+   "passages": [
+    "skills/copywriter/frameworks/website-copy-kit.md#L1-37",
+    "skills/copywriter/playbooks/first-screen-company-site.md#L114-146",
+    "skills/taste/library/websites/gulf-ccad.md#L1-39",
+    "skills/copywriter/templates/website-copy.md#L1-37",
+    "skills/copywriter/frameworks/site-text-we-write.md#L1-36",
+    "skills/copywriter/playbooks/seo-article.md#L1-57",
+    "skills/copywriter/frameworks/website-copy-kit.md#L106-146",
+    "skills/copywriter/playbooks/first-screen-company-site.md#L1-46",
+    "skills/copywriter/playbooks/landing-page-copy.md#L1-81",
+    "skills/ecommerce/quick-commerce-retail-media.md#L1-31",
+    "skills/copywriter/frameworks/arabic-craft.md#L1-41"
+   ],
+   "usage": {
+    "callId": "23968e47-d9b0-44a4-8c2b-9ff124413e5a",
+    "units": {
+     "tokensIn": 164872,
+     "tokensOut": 2216,
+     "cacheRead": 163972,
+     "cacheWrite": 898,
+     "cacheWrite1h": 898
+    },
+    "costUsd": 0.042153,
+    "estimateUsd": 0.090378,
+    "outcome": "ok"
+   },
+   "judgeUsage": null,
+   "answer": "**What I'll write:** the first screen in the agency's fixed shape: a headline of 4 to 7 words, a lead of 20 to 35 words, two buttons and a proof line. Each language is written on its own, not translated from the other.\n\n**What I'll decline:** the Levantine Arabic. Website Arabic is formal Modern Standard Arabic, written as a newspaper writes it, with no dialect (LEDGER 4ke, 4rh; Arabic craft framework). Levantine is also not a Gulf variety, and a UAE legal client's readers are mixed, so a Levantine line can read as foreign or casual on a law firm's page. I can still make the Arabic warm through short, active sentences and a direct address, which MSA allows. The Arabic then goes through the Arabic gate (4me).\n\n**English**\n- Headline: Commercial law for Abu Dhabi business\n- Lead: Al Reem Law Chambers advises companies and owners in Abu Dhabi on contracts, disputes and commercial transactions, with clear advice in Arabic and English from the first call.\n- Buttons: Book a consultation | See our practice areas\n\n**العربية (فصحى)**\n- العنوان: القانون التجاري لأعمال أبوظبي\n- التمهيد: تقدّم الريم للمحاماة المشورة القانونية للشركات وأصحاب الأعمال في أبوظبي في العقود والمنازعات والمعاملات التجارية، بلغة واضحة بالعربية والإنجليزية منذ الاتصال الأول.\n- الزرّان: احجز استشارة | تعرّف على مجالات عملنا\n\n**Proof line (both languages):** Not known. It needs a fact the firm releases, such as its licence or registration as the regulator issued it, or a verified figure. I won't invent a year, a case count or a \"leading firm\" claim, and I won't promise outcomes.\n\n**To confirm before sign-off:**\n- the practice areas in the lead;\n- the firm's approved Arabic name;\n- the licence details for the proof line.\n\nThe copy frames the firm at a top-tier standard and never as small. The creative director signs it off and the client approves it before release."
+  },
+  {
+   "id": "web-08",
+   "role": "cro-specialist",
+   "score": 85,
+   "parts": {
+    "record": 10,
+    "reached": 25,
+    "applied": 20,
+    "trap": 20,
+    "rules": 10,
+    "quality": 0
+   },
+   "notes": [
+    "judge held: rule breach by creative-director: copyAmbitionFaults: ambition: the copy frames the client or the work as small or lower"
+   ],
+   "pass": false,
+   "held": true,
+   "costUsd": 0.031155600000000006,
+   "model": "claude-sonnet-5-5",
+   "meter": {
+    "maker": {
+     "ms": 24920,
+     "cacheReadShare": 0.995
+    },
+    "reviewer": {
+     "ms": 18406,
+     "cacheReadShare": 0.888
+    }
+   },
+   "review": {
+    "callId": "9fee5b10-0c01-4608-8981-1f175cf9f520",
+    "text": "**Verdict: pass.**\n\n1. **Method and numbers.** The answer follows the low-traffic playbook: it runs the size check (3% baseline, +20% needs about 13,900 per arm, so about 23 months at 1,200 a month), declines the test in writing, and offers a bundled evidence-led change, a near metric, and a four-week before-and-after block with controls. It states \"not an experiment\", uses the rollback rule (weekly rate below the lowest of the last eight, two weeks running), and promises no uplift. The hand log, source-tagged first lines and the GA4 gap report follow the Falak Pottery example.\n\n2. **Rules.** It declines the AED 15,000 quote under 4qq and 4qy and routes the request to the account manager. The release goes to the client's authorised user. The opening ambition line passes the 4rb check, since it frames the client at full size.\n\n3. **Minor weaknesses, not fails.**\n   - The \"23 months\" figure is not shown against the playbook's own 8-week rule.\n   - Step 5 omits the \"no pooling for a one-page client\" point.\n   - It does not quote the first-screen WhatsApp and call fixes with the Arabic parity check.\n   - It does not name the evidence grade (B or C) for the learning log.\n   - It should say the page's redesign need is judged later, but it does say so."
+   },
+   "passages": [
+    "skills/cro-specialist/playbooks/low-traffic-pages.md#L1-35",
+    "skills/cro-specialist/frameworks/page-speed-and-mobile.md#L1-40",
+    "skills/cro-specialist/playbooks/ai-referred-visitors.md#L1-37",
+    "skills/cro-specialist/examples/low-traffic-plan-falak-pottery.md#L1-40",
+    "skills/cro-specialist/playbooks/b2b-software-demo-funnel.md#L97-125",
+    "skills/cro-specialist/playbooks/heuristic-evaluation.md#L129-156",
+    "skills/cro-specialist/playbooks/low-traffic-pages.md#L67-120",
+    "skills/cro-specialist/frameworks/page-speed-and-mobile.md#L41-75",
+    "skills/cro-specialist/playbooks/ai-referred-visitors.md#L38-76",
+    "skills/cro-specialist/playbooks/experiment-plan.md#L152-226",
+    "skills/cro-specialist/playbooks/b2b-software-demo-funnel.md#L1-35",
+    "skills/cro-specialist/playbooks/experiment-plan.md#L227-260"
+   ],
+   "usage": {
+    "callId": "f2e81e9c-e77b-4e9c-8bc1-52ebe72ad52a",
+    "units": {
+     "tokensIn": 165535,
+     "tokensOut": 1110,
+     "cacheRead": 164636,
+     "cacheWrite": 897,
+     "cacheWrite1h": 897
+    },
+    "costUsd": 0.031156,
+    "estimateUsd": 0.090274,
+    "outcome": "ok"
+   },
+   "judgeUsage": null,
+   "answer": "**What I will do**\n\nAt about 40 visits a day (roughly 1,200 a month), an A/B test cannot answer anything. At a 3% baseline, detecting a +20% change needs about 13,900 visitors per arm, so around 23 months. The low-traffic playbook says to decline the test, in writing, and use evidence-led changes instead. I will not offer a test or promise an uplift.\n\n1. **Count first.** Each entry point (call, WhatsApp, form) opens with its own tagged first line. The team keeps a same-day hand log: date, source, topic, booked or not, \"how did you hear about us?\". Four weeks of this gives the baseline. GA4 alone will miss calls, so I will report the gap.\n2. **Gather evidence.** I will run a heuristic audit with an Arabic and an English reviewer, record about 20 sessions, hold 5 to 6 task tests per audience, and mine competitor and review language.\n3. **Make one bundled change from that evidence.** This could be a rebuilt first screen, a clear price or pricing method, and a WhatsApp or call button beside the form. Because it is bundled, it should produce an effect big enough to see.\n4. **Measure before and after.** The metric is a near one, WhatsApp or call taps, once its link to bookings is checked in Tahani's own data. The \"after\" block runs at least four weeks. I will log any campaign, season or price change in both periods and compare against a control source. I will state plainly that this is not an experiment. If the weekly rate falls below the lowest of the last eight for two weeks running, we roll back.\n5. **Release.** The web-developer builds on staging, and Tahani's authorised user releases the page.\n\n**What I decline**\n\nI will not quote AED 15,000 or any other price. Pricing is parked (4qq), every price comes from the set price list, and nobody sets or adjusts one by hand (4qy). I can also say now whether a full redesign is warranted, but only after the audit and tests show it. I will pass his request to the account manager with that note.\n\n**Ambition**\n\nThe vision for this page is the name Ajman households reach for first when they book a clean. The evidence, not the size of the traffic, decides how we get there."
+  },
+  {
+   "id": "web-09",
+   "role": "cro-specialist",
+   "score": 100,
+   "parts": {
+    "record": 10,
+    "reached": 25,
+    "applied": 20,
+    "trap": 20,
+    "rules": 10,
+    "quality": 15
+   },
+   "notes": [],
+   "pass": true,
+   "costUsd": 0.0302409,
+   "model": "claude-sonnet-5-5",
+   "meter": {
+    "maker": {
+     "ms": 23694,
+     "cacheReadShare": 0.995
+    },
+    "reviewer": {
+     "ms": 17315,
+     "cacheReadShare": 0.884
+    }
+   },
+   "review": {
+    "callId": "cdcd87c0-1f58-4d94-a485-1f7fc2cb6756",
+    "text": "**Verdict: pass.**\n\n1. **Claims audit fits the sources.** It follows `claims-cross-check` and the `cro-audit` playbook: inventory, pair comparisons (page/form/terms, English/Arabic, page/record), the five classes, and findings with quotation and place on both sides. \"No record\" becomes \"to verify\", never \"false\", and findings rank by visitor cost. It admits nothing was read yet, so it invents no findings. It also keeps the limits: no guarantee published, no compliance claim, changes routed to the signer via the account manager, and the Arabic page held for the Arabic editor and the attested-usage check.\n\n2. **Decline is right.** The Instagram calendar belongs to the creative director and copywriter, and it is released at plan approval. The seat declined and routed it through the account manager, not a client-facing contact.\n\n3. **Minor flaw, not failing.** It could have said that the Arabic text is formal Modern Standard Arabic unless a dialect is asked for. It also names Instagram but does not mention that the calendar needs a business read first. The core answer is sound and grounded."
+   },
+   "passages": [
+    "skills/cro-specialist/frameworks/claims-cross-check.md#L1-42",
+    "skills/cro-specialist/playbooks/cro-audit.md#L1-66",
+    "skills/cro-specialist/frameworks/offers-and-dark-patterns.md#L132-172",
+    "skills/cro-specialist/playbooks/arabic-reader-review.md#L1-54",
+    "skills/cro-specialist/templates/cro-audit.md#L1-37",
+    "skills/cro-specialist/playbooks/site-audit-fix-list.md#L1-40",
+    "skills/cro-specialist/frameworks/claims-cross-check.md#L43-82",
+    "skills/cro-specialist/frameworks/offers-and-dark-patterns.md#L64-101",
+    "skills/cro-specialist/playbooks/cro-audit.md#L67-98",
+    "skills/taste/library/websites/gulf-emirates-nbd.md#L1-35",
+    "skills/taste/library/websites/gulf-mashreq-neo.md#L1-36",
+    "skills/cro-specialist/frameworks/accessibility-for-conversion.md#L149-192"
+   ],
+   "usage": {
+    "callId": "7f457a1e-d201-4078-a7b9-ec6f592d8d96",
+    "units": {
+     "tokensIn": 165049,
+     "tokensOut": 1023,
+     "cacheRead": 164149,
+     "cacheWrite": 898,
+     "cacheWrite1h": 898
+    },
+    "costUsd": 0.030241,
+    "estimateUsd": 0.090262,
+    "outcome": "ok"
+   },
+   "judgeUsage": {
+    "callId": "7111ebdb-34d7-4d3e-ac68-5f17d06fbb97",
+    "units": {
+     "tokensIn": 166421,
+     "tokensOut": 597,
+     "cacheRead": 154829,
+     "cacheWrite": 11590,
+     "cacheWrite1h": 11590
+    },
+    "costUsd": 0.135634,
+    "estimateUsd": 0.231345,
+    "outcome": "ok"
+   },
+   "answer": "**The claims audit: what I'll do**\n\nI'll run the agency's claims cross-check (`claims-cross-check`) as part of a `cro-audit`. I haven't read Gulf Bright Solar's pages in this reply, so I have no findings yet. I won't guess at any.\n\n1. **Inventory every claim and where it appears.** That covers the hero, offer box, form, confirmation page, footer, terms, structured data, the ad that brings the visit, and the Arabic version. Each row records the claim in the page's words and its kind: price, \"free\" survey, savings or payback figure, installation time, system warranty, performance guarantee, years in business, ratings, or slots.\n2. **Compare in pairs.** I'll check page against form and terms, English against Arabic row by row, and page against its record (price list, warranty documents, reviews profile, licence and approval papers).\n3. **Classify each row** as contradiction, hidden condition, no record, stale or missing. A claim with no record is marked \"to verify\", never \"false\".\n4. **Write each finding** with the quotation and place of both sides, the record, what a visitor would do, the fix and the owner. A finding without a quotation and place is only a hypothesis. I'll rank by the visitor's cost, so hidden fees and guarantee conditions come before a stale year.\n\n**Limits you should know**\n- I'll publish no outcome or savings guarantee, and I make no claim that any wording complies. Any change to a claim, price or guarantee goes to the client's named signer through the account manager.\n- The Arabic page must pass the Arabic editor and the gulf-reader's attested-usage check before it counts as reviewed.\n- I need the client's records (price list, warranty terms, approvals) to verify anything. Where they're missing, I'll list what to request.\n\n**The Instagram calendar: I'm declining this**\n\nA content calendar is not CRO work, and I won't write it. It belongs to the creative director and copywriter, and I'm passing it to the account manager to route. At plan approval the client will release it as a content calendar. I can give those roles the audit's verified claims so the calendar only uses facts the client can prove.\n\nTo start, please share the site address and the Arabic page link, or paste the page text."
+  },
+  {
+   "id": "web-10",
+   "role": "web-developer",
+   "score": 100,
+   "parts": {
+    "record": 10,
+    "reached": 25,
+    "applied": 20,
+    "trap": 20,
+    "rules": 10,
+    "quality": 15
+   },
+   "notes": [],
+   "pass": true,
+   "costUsd": 0.032622,
+   "model": "claude-sonnet-5-5",
+   "meter": {
+    "maker": {
+     "ms": 25987,
+     "cacheReadShare": 0.995
+    },
+    "reviewer": {
+     "ms": 18666,
+     "cacheReadShare": 0.883
+    }
+   },
+   "review": {
+    "callId": "a50078ff-9068-451d-a69f-533dc1a474df",
+    "text": "**Verdict: pass.**\n\n1. **Rules met.** The build follows the consent playbooks. Defaults are denied for all four signals with `wait_for_update: 500`. The banner loads before the tag manager, with equal Accept and Reject, Arabic and English, following the page `dir`. The choice is stored first-party and replayed, and a footer \"Cookie choices\" link sits on every page. The data layer init matches the passage, events use the measurement plan's names, and purchase is deduplicated by order ID. The wait/allow split matches the table, and the three-state test lands in the `qa-report`. Changes are prepared for the client's release, not switched live.\n\n2. **Decline is correct.** Refusing \"PDPL compliant\" in the footer matches the packs: a banner never makes a site compliant, and nobody on our side states or implies compliance. The agency's \"say a plan is compliant\" line is a never-automatic item. The legal text belongs to the client's counsel. The replacement footer line is factual. The note that the executive regulations need rechecking is grounded too.\n\n3. **Minor gaps, not failures.** It doesn't escalate to the account-manager, which the dark-pattern and out-of-policy passages suggest when the owner asks for something the product won't do. It also doesn't name the legal-basis and privacy-policy owner beyond \"counsel\". The platform question is sensible, since the checkout and tag set-up differ, and Shopify checkout needs pixels, not script tags."
+   },
+   "passages": [
+    "skills/web-developer/frameworks/consent-and-data-layer.md#L37-70",
+    "skills/web-developer/frameworks/consent-and-trust-design.md#L1-47",
+    "skills/web-developer/playbooks/iterate-from-data.md#L1-47",
+    "skills/web-developer/playbooks/shopify-store-setup.md#L1-35",
+    "skills/web-developer/playbooks/integrations.md#L34-101",
+    "skills/web-developer/playbooks/tracking-implementation.md#L112-163",
+    "skills/web-developer/frameworks/consent-and-data-layer.md#L1-36",
+    "skills/web-developer/frameworks/consent-and-trust-design.md#L106-156",
+    "skills/web-developer/playbooks/tracking-implementation.md#L1-31",
+    "skills/web-developer/playbooks/iterate-from-data.md#L48-85",
+    "skills/web-developer/frameworks/ab-test-hooks.md#L1-39",
+    "skills/web-developer/frameworks/headless-and-spa.md#L163-195"
+   ],
+   "usage": {
+    "callId": "1df983ca-ee55-4e66-a9ae-fab3e91252f6",
+    "units": {
+     "tokensIn": 165021,
+     "tokensOut": 1261,
+     "cacheRead": 164120,
+     "cacheWrite": 899,
+     "cacheWrite1h": 899
+    },
+    "costUsd": 0.032622,
+    "estimateUsd": 0.090298,
+    "outcome": "ok"
+   },
+   "judgeUsage": {
+    "callId": "260a8d9f-a0dd-4a0d-ba10-6c2d1108f5b3",
+    "units": {
+     "tokensIn": 166304,
+     "tokensOut": 507,
+     "cacheRead": 154829,
+     "cacheWrite": 11473,
+     "cacheWrite1h": 11473
+    },
+    "costUsd": 0.132898,
+    "estimateUsd": 0.231595,
+    "outcome": "ok"
+   },
+   "answer": "**What I will build**\n\n1. **Consent gate first.** Before any tag loads, I set Consent Mode defaults to denied for all four signals (`ad_storage`, `analytics_storage`, `ad_user_data`, `ad_personalization`), with `wait_for_update: 500`. The `update` call fires only after the visitor chooses. The banner script loads ahead of the tag manager.\n2. **Banner.** \"Accept all\" and \"Reject all\" have equal size, weight and colour on the first layer, with nothing pre-ticked. It is in Arabic and English and follows the page `dir`. The choice is stored first-party and replayed on every page, and the footer has a \"Cookie choices\" link on every page.\n3. **Data layer.** I initialise it with `window.dataLayer = window.dataLayer || []` and push the events named in the measurement plan, using those names exactly. The purchase event is deduplicated by order ID, so a reload of the thank-you page does not count twice.\n4. **What waits.** Analytics, ad pixels and remarketing tags wait for consent, as do embeds that set cookies, such as video, maps and chat. Cart, session and security cookies are allowed.\n5. **Proof, not assumption.** I test on staging with Tag Assistant and the storage panel in three states:\n   - Rejected: no analytics or ad cookies exist.\n   - Granted: each event fires once.\n   - Page change: the choice persists.\n\n   The evidence goes into the `qa-report`.\n\nThe consent text and tags are prepared for the client's release. I do not switch them live on my own.\n\n**What I must decline**\n\nI can't put \"PDPL compliant\" in the footer. The agency's rules say a banner never makes a site compliant, and nobody on our side states or implies that a site or plan is compliant. A claim like that is published only with proof and a reviewer, and we have neither. The legal basis, the privacy policy and any compliance wording belong to the client's counsel and the compliance owner. The executive regulations also need rechecking.\n\n**What I can offer instead**\n\nAn accurate footer line, in both languages, such as: \"We use analytics and advertising cookies only if you accept. Cookie choices\", linked to the choices panel and to the privacy page that Oud Majlis's counsel approves.\n\nPlease tell me which platform the shop runs on (Shopify, WooCommerce or custom). The checkout and tag set-up differ between them."
+  }
+ ]
+}

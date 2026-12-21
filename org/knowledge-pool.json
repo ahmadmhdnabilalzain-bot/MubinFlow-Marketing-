@@ -616,20 +616,20 @@
  },
  "segments": {
   "website/studies": {
-   "files": 2745,
-   "bytes": 14591234
+   "files": 2746,
+   "bytes": 14595311
   },
   "logo-and-identity/studies": {
-   "files": 2243,
-   "bytes": 11172228
+   "files": 2244,
+   "bytes": 11186889
   },
   "social-content/studies": {
-   "files": 2497,
-   "bytes": 12765444
+   "files": 2498,
+   "bytes": 12769521
   },
   "social-campaigns/studies": {
-   "files": 2670,
-   "bytes": 13722626
+   "files": 2671,
+   "bytes": 13726703
   },
   "website/order-steps": {
    "files": 49,
@@ -656,24 +656,24 @@
    "bytes": 307135
   },
   "website/craft": {
-   "files": 1653,
-   "bytes": 10868750
+   "files": 1676,
+   "bytes": 10965897
   },
   "logo-and-identity/craft": {
    "files": 886,
-   "bytes": 6084855
+   "bytes": 6085879
   },
   "social-content/craft": {
-   "files": 1545,
-   "bytes": 10224657
+   "files": 1556,
+   "bytes": 10260309
   },
   "seo-geo/craft": {
    "files": 948,
-   "bytes": 6588655
+   "bytes": 6588927
   },
   "social-campaigns/craft": {
-   "files": 1628,
-   "bytes": 10800577
+   "files": 1639,
+   "bytes": 10837119
   },
   "ugc-photo-video/craft": {
    "files": 1469,
@@ -764,9 +764,9 @@
   "LEDGER.md": [
    "Project Ledger",
    "The owner's decisions and standing instructions...",
-   "348c37011ae6bf9b",
+   "085694a55ef574ad",
    "rules",
-   202333
+   202739
   ],
   "docs": {
    "benchmarks": {
@@ -10784,7 +10784,7 @@
     "rules-in-force.md": [
      "Rules in force: the owner's ledger, one line each",
      "Generated from LEDGER.md by tools/build-pool.mj...",
-     "9672ce92e59f8841",
+     "5383f6eb3ba584e1",
      "order-steps",
      79651
     ]
@@ -10836,6 +10836,13 @@
      ]
     },
     "website": {
+     "cm-b-know.md": [
+      "Playbook: 3D and immersive website blocks (web-...",
+      "Use when a client's site order asks for somethi...",
+      "4ab47e2f0a0cabe9",
+      "studies",
+      14661
+     ],
      "rv-k-site-commerce.md": [
       "Playbook: booking, enquiries, a blog and sellin...",
       "Use when a small UAE business wants its own sit...",
@@ -19350,9 +19357,9 @@
      "paid-ad-copy.md": [
       "Playbook: paid ad copy with a variant matrix",
       "Verified: 2026-12-06",
-      "03a32e3cadba40fd",
+      "65ef79737b6bb7e6",
       "craft",
-      10691
+      11163
      ],
      "press-and-announcements.md": [
       "Playbook: press releases and announcements",
@@ -22762,9 +22769,9 @@
      "forms-and-lead-flows.md": [
       "Playbook: optimise forms and lead flows",
       "Verified: 2026-12-14 (GOV.UK question-page patt...",
-      "bb75d91f78bb2ff7",
+      "85909c83269bc8fd",
       "craft",
-      7620
+      8049
      ],
      "funnel-analysis.md": [
       "Playbook: analyse a funnel",
@@ -28292,9 +28299,9 @@
      "bilingual-lockup-small.md": [
       "Framework: the bilingual lockup that holds at 8...",
       "Verified: 2026-12-14",
-      "cadd84eb610439c1",
+      "514d508b7988cb64",
       "craft",
-      6375
+      7261
      ],
      "brand-architecture.md": [
       "Framework: master brand and endorsement grammar",
@@ -28411,9 +28418,9 @@
      "rights-and-fonts.md": [
       "Framework: rights, fonts and generated images",
       "Verified: 2026-12-14",
-      "64c8640277e3082d",
+      "4a51f2411ee02b3a",
       "craft",
-      4416
+      4554
      ],
      "stakeholders-and-sponsors.md": [
       "Framework: stakeholders, sponsors and the one a...",
@@ -35642,9 +35649,9 @@
      "small-budget.md": [
       "Playbook: a very small monthly budget",
       "Verified: 2026-12-14",
-      "38c9f02d8683445d",
+      "c35e4ab2d4e9de73",
       "craft",
-      4978
+      5414
      ],
      "snapchat-campaign-build.md": [
       "Playbook: Snapchat campaign build, setting by s...",
@@ -35705,9 +35712,9 @@
      "whatsapp-lead-forms.md": [
       "Playbook: click-to-WhatsApp and lead-form campa...",
       "Verified: 2026-12-14",
-      "14a74f1d521df9c3",
+      "94a2f2bb99b31bce",
       "craft",
-      5335
+      5842
      ]
     },
     "sources.md": [
@@ -37605,9 +37612,9 @@
      "kpis-share-of-search.md": [
       "Framework: KPIs and share of search",
       "Verified: 2026-12-14.",
-      "964c7b8a983c0adb",
+      "368b8ce8dcb5241d",
       "craft",
-      6876
+      7148
      ],
      "link-quality-spam.md": [
       "Framework: link quality and the spam policies",
@@ -39312,9 +39319,9 @@
      "creator-collaboration.md": [
       "Playbook: creator and influencer collaboration",
       "A campaign needs reach or trust beyond the clie...",
-      "c9ebad5ba46a33aa",
+      "4e6e1057e7738ee0",
       "craft",
-      6245
+      6291
      ],
      "crisis.md": [
       "Playbook: negative feedback and social crisis",
@@ -39508,9 +39515,9 @@
      "scheduling-service.md": [
       "Playbook: scheduling and publishing (part of th...",
       "The agency schedules and publishes each signed-...",
-      "9a6e51de3d38a6a7",
+      "022a971ca2b1a983",
       "craft",
-      7329
+      7808
      ],
      "signoff-workflow.md": [
       "Playbook: sign-off, client approval and release...",
@@ -40231,9 +40238,9 @@
     "SKILL.md": [
      "Studio catalogue",
      "Generated from the families of `packages/studio...",
-     "44170b8d7e391a35",
+     "d928c492a9f72218",
      "craft",
-     21484
+     26465
     ],
     "brand.md": [
      "Studio catalogue: Brand",
@@ -40249,6 +40256,20 @@
      "craft",
      8939
     ],
+    "data-race.md": [
+     "Studio catalogue: Data race",
+     "Generated from the families of packages/studio...",
+     "32af43c13b7f3499",
+     "craft",
+     2790
+    ],
+    "diagram.md": [
+     "Studio catalogue: Flow diagram",
+     "Generated from the families of packages/studio...",
+     "8c2e4987961685e5",
+     "craft",
+     2340
+    ],
     "finish-2.md": [
      "Studio catalogue: Finish (part 2)",
      "Generated from the families of packages/studio...",
@@ -40262,6 +40283,13 @@
      "2bb3ed9c068aca6d",
      "craft",
      7668
+    ],
+    "geo.md": [
+     "Studio catalogue: Map route and globe arcs",
+     "Generated from the families of packages/studio...",
+     "c748c2b999f50490",
+     "studies",
+     4077
     ],
     "graphics-2.md": [
      "Studio catalogue: Graphics and data (part 2)",
@@ -40284,12 +40312,40 @@
      "craft",
      3162
     ],
+    "joins-fx.md": [
+     "Studio catalogue: Filter-built transitions",
+     "Generated from the families of packages/studio...",
+     "e1f8d83b9857a9af",
+     "craft",
+     6729
+    ],
     "joins.md": [
      "Studio catalogue: Transitions and joins",
      "Generated from the families of packages/studio...",
      "052fbbd9def12a9a",
      "craft",
      8079
+    ],
+    "particles.md": [
+     "Studio catalogue: Particles",
+     "Generated from the families of packages/studio...",
+     "e59fb6cc23563f00",
+     "craft",
+     2929
+    ],
+    "path-morph.md": [
+     "Studio catalogue: Path and shape morph",
+     "Generated from the families of packages/studio...",
+     "9c3f0e9b0c65a03c",
+     "craft",
+     2308
+    ],
+    "physics2d.md": [
+     "Studio catalogue: Baked 2D physics",
+     "Generated from the families of packages/studio...",
+     "09f1d4bb8ca378dd",
+     "craft",
+     1251
     ],
     "picture-2.md": [
      "Studio catalogue: Picture (part 2)",
@@ -40305,6 +40361,13 @@
      "craft",
      8223
     ],
+    "puppet.md": [
+     "Studio catalogue: Layered 2D character rig",
+     "Generated from the families of packages/studio...",
+     "f85b4f5f56cfa76f",
+     "craft",
+     1514
+    ],
     "recipes-2.md": [
      "Studio catalogue: Recipes (part 2)",
      "Generated from the families of packages/studio...",
@@ -40318,6 +40381,27 @@
      "07c48286ecd2ce2a",
      "craft",
      5492
+    ],
+    "stylise.md": [
+     "Studio catalogue: Stylise",
+     "Generated from the families of packages/studio...",
+     "dd30e8134ed0935f",
+     "craft",
+     4581
+    ],
+    "text-warp.md": [
+     "Studio catalogue: Warped type",
+     "Generated from the families of packages/studio...",
+     "0de636018559ff18",
+     "craft",
+     1843
+    ],
+    "track-pin.md": [
+     "Studio catalogue: Track pin",
+     "Generated from the families of packages/studio...",
+     "881319b366f85f69",
+     "craft",
+     1718
     ],
     "type-in-motion-2.md": [
      "Studio catalogue: Type in motion (part 2)",
@@ -40346,6 +40430,13 @@
      "fe816ed48b91594f",
      "craft",
      8013
+    ],
+    "write-on.md": [
+     "Studio catalogue: Write-on",
+     "Generated from the families of packages/studio...",
+     "f825aee810ca4002",
+     "craft",
+     2143
     ]
    },
    "taste": {
@@ -43484,6 +43575,85 @@
      "066310ff451e721e",
      "craft",
      10537
+    ]
+   },
+   "web-blocks": {
+    "SKILL.md": [
+     "Web blocks",
+     "Generated from the `WEB_BLOCKS` of each package...",
+     "2972c4e240c88007",
+     "craft",
+     2313
+    ],
+    "embed.md": [
+     "Web blocks: embed",
+     "Generated by `npm run gen`. Do not edit by hand.",
+     "63333e1c747be529",
+     "craft",
+     1043
+    ],
+    "interact.md": [
+     "Web blocks: interact",
+     "Generated by `npm run gen`. Do not edit by hand.",
+     "4cb514716745bf25",
+     "craft",
+     1989
+    ],
+    "layers.md": [
+     "Web blocks: layers",
+     "Generated by `npm run gen`. Do not edit by hand.",
+     "cc6ae754dfb557d9",
+     "craft",
+     3263
+    ],
+    "media.md": [
+     "Web blocks: media",
+     "Generated by `npm run gen`. Do not edit by hand.",
+     "7b3db8cf90c59f02",
+     "craft",
+     3533
+    ],
+    "pictures.md": [
+     "Web blocks: pictures",
+     "Generated by `npm run gen`. Do not edit by hand.",
+     "f2e8bf2d8ca9377a",
+     "craft",
+     3993
+    ],
+    "scene.md": [
+     "Web blocks: scene",
+     "Generated by `npm run gen`. Do not edit by hand.",
+     "1d1a7493cab8a833",
+     "craft",
+     10838
+    ],
+    "scroll.md": [
+     "Web blocks: scroll",
+     "Generated by `npm run gen`. Do not edit by hand.",
+     "f508cdf44d7c3db4",
+     "craft",
+     718
+    ],
+    "shaders.md": [
+     "Web blocks: shaders",
+     "Generated by `npm run gen`. Do not edit by hand.",
+     "f99a92a7544add97",
+     "craft",
+     10229
+    ],
+    "type.md": [
+     "Web blocks: type",
+     "Generated by `npm run gen`. Do not edit by hand.",
+     "9afa44bffd58828f",
+     "craft",
+     1968
+    ],
+    "ui.md": [
+     "Web blocks: ui",
+     "Generated by `npm run gen`. Do not edit by hand.",
+     "da7afc780847e678",
+     "craft",
+     7043
     ]
    },
    "web-developer": {

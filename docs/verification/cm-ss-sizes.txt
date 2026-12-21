@@ -1,0 +1,20 @@
+cm-ss-sizes live proof, 2026-12-20. Run: node --import tsx lab/cap-map/social-static/cm-ss-sizes/prove.mjs
+picture: drawn in code (fal path refused by its plan gate), spend USD 0
+lang | platform | placement | shape | size | profile | measure | spill
+en | Meta | Instagram feed | 4:5 | 1080x1350 | instagram.feed-image | PASS | spill: none
+en | Meta | carousel card, square | 1:1 | 1080x1080 | meta-ads.carousel-card-square | PASS | spill: none
+en | LinkedIn | single image, landscape | 1.91:1 | 1200x628 | linkedin-ads.single-image-landscape | PASS | spill: none
+en | X | image post | 16:9 | 1920x1080 | x.image | PASS | spill: none
+en | Pinterest | image pin | 2:3 | 1000x1500 | pinterest.image-pin | PASS | spill: none
+en | Google Business Profile | photo | 4:3 | 1440x1080 | gbp.photo | PASS | spill: none
+ar | Meta | Instagram feed | 4:5 | 1080x1350 | instagram.feed-image | PASS | spill: none
+ar | Meta | carousel card, square | 1:1 | 1080x1080 | meta-ads.carousel-card-square | PASS | spill: none
+ar | LinkedIn | single image, landscape | 1.91:1 | 1200x628 | linkedin-ads.single-image-landscape | PASS | spill: none
+ar | X | image post | 16:9 | 1920x1080 | x.image | PASS | spill: none
+ar | Pinterest | image pin | 2:3 | 1000x1500 | pinterest.image-pin | PASS | spill: none
+ar | Google Business Profile | photo | 4:3 | 1440x1080 | gbp.photo | PASS | spill: none
+
+Files: lab/cap-map/social-static/cm-ss-sizes/out/{en,ar}/reflow-*.jpg, contact-en.jpg, contact-ar.jpg
+Unit tests: before (module absent) 1 file failed to load; after 20 passed. Package: 60 passed, tsc ok, check-lines ok, ingest-check ok.
+Spend: USD 0 (fal path refused by plan gate; picture drawn in code).
+4:3 has no delivery profile that fixes its size; 1440 x 1080 is ours, accepted by gbp.photo and x.image.

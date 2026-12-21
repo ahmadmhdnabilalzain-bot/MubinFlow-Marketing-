@@ -1,5 +1,5 @@
 // `arabic-gate run client:<group> --tier tools` and `arabic-gate gated`
-// (LEDGER 4vq): file the tools-tier record of a client group and write
+// (LEDGER 4vq, 4vr): file the tools-tier record of a client group and write
 // org/client-arabic/gated.json from the records that pass.
 import fs from "node:fs";
 import path from "node:path";
@@ -11,19 +11,30 @@ const ROOT = path.join(path.dirname(fileURLToPath(import.meta.url)),
 const SRC = (p) => pathToFileURL(path.join(ROOT, p)).href;
 const DIR = path.join(ROOT, "org/client-arabic");
 export const GATED_FILE = path.join(DIR, "gated.json");
-const recordOf = (g) => path.join(DIR, "records", `client_${g}.json`);
+const recordOf = (g, dir = DIR) => path.join(dir, "records",
+  `client_${g}.json`);
+const toolsRecordOf = (g, dir = DIR) => path.join(dir, "records",
+  `client_${g}.tools.json`);
 
-/** The groups of the store whose filed record passes for the text now. */
-export async function passingGroups() {
+/** The groups of the store whose records pass for the text now: both
+ * tiers (LEDGER 4vr), the tools tier and the seat tier. */
+export async function passingGroups(dir = DIR) {
   const gate = await import(SRC("packages/arabic-gate/src/index.ts"));
   const st = await import(SRC(
     "packages/contract/src/marketing-client-arabic.ts"));
   const out = [];
   for (const g of st.marketingClientArabicGroups()) {
-    if (!fs.existsSync(recordOf(g))) continue;
-    const rec = JSON.parse(fs.readFileSync(recordOf(g), "utf8"));
-    if (gate.marketingArabicRecordProblems(rec,
-      st.marketingClientArabicLines(g)).length === 0) out.push(g);
+    const lines = st.marketingClientArabicLines(g);
+    // each file must be of its own tier: a tools record copied to the
+    // seat file (or the reverse) must not stand for the other tier
+    const ok = [[recordOf(g, dir), false], [toolsRecordOf(g, dir), true]]
+      .every(([f, tools]) => {
+        if (!fs.existsSync(f)) return false;
+        const rec = JSON.parse(fs.readFileSync(f, "utf8"));
+        return (rec?.tier === "tools") === tools
+          && gate.marketingArabicRecordProblems(rec, lines).length === 0;
+      });
+    if (ok) out.push(g);
   }
   return out.sort();
 }
@@ -66,8 +77,8 @@ export async function runToolsTier(subject) {
     if (dead.length > 0) console.log(`  not run: ${dead.join("; ")}`);
     return 3;
   }
-  fs.mkdirSync(path.dirname(recordOf(g)), { recursive: true });
-  fs.writeFileSync(recordOf(g), gate.marketingArabicRecordJson(record));
-  console.log(`  record org/client-arabic/records/client_${g}.json`);
+  fs.mkdirSync(path.dirname(toolsRecordOf(g)), { recursive: true });
+  fs.writeFileSync(toolsRecordOf(g), gate.marketingArabicRecordJson(record));
+  console.log(`  record org/client-arabic/records/client_${g}.tools.json`);
   return writeGated();
 }

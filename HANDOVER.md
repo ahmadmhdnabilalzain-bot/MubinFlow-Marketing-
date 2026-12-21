@@ -2,7 +2,7 @@
 
 ## START HERE (lead, 20 December 2026: new account)
 
-Updated: 2026-12-20T20:38Z
+Updated: 2026-12-21T00:01Z
 
 Rule 4uw: the lead pushes this file at least every 30 minutes while
 work runs. Live state is in "Running now" below. Rule 4ux: when load
@@ -223,6 +223,148 @@ of `claude/keen-hawking-l3f8cw`). Older state is in
   made until picture work resumes (4tr); W-SPEND-LOG records each one.
 - Not on GitHub from the old account: three pool-exam sessions
   (web, shared, logo) pushed nothing; they re-run at stage 5.
+
+Night state 2026-12-21T00:01Z. Merged since 23:38: FIX-POOL-GENERATED (generated
+catalogues recorded by `npm run gen`; ingest-check green), reviews
+cap-batch4 and cap-batch5 (12 bugs fixed), FIX-FOLLOWUPS-2 (13 items),
+FIX-EXAM-3 (4 of 6 services pass a sit; reviewer told to fail only on
+broken rules, accepted by the lead; revision-rounds audit is check 10
+beside door scope 9), R3 W-REACH-SOCIAL-VIDEO (a live social order
+rendered two reels at 1080x1920), FIX-STUDIO-FAMILIES-N (20 families).
+Pool audit: every service at 0 except check 5 (2 call paths), owned by
+FIX-STUDIO-RENDERED. Arabic seat re-run held all four groups again:
+FIX-ARABIC-HELD-2 runs on claude/w-arabic-seat-2. New units:
+FIX-SEAT-SEES (reviewers and judges see pixels), FIX-STUDIO-RENDERED,
+FIX-COUNCIL-SPEED (a council call spends ~11 s before the model),
+FIX-FOLLOWUPS-3A/3B, review cap-batch6. Running also: R1, FIX-INTEG-2,
+cap-web-c map. Briefs ready: w-rows-reach (R6), w-fable-pool,
+w-fable-audit.
+
+Night state 2026-12-20T23:38Z. Merged since 22:56: review cap-social
+(15 bugs fixed), FIX-ARABIC-HELD (tools tier clean for search, social,
+ads-order, schedule-order; the lead re-runs their seat tier next),
+cm-vb-track (track-pin family; FIX-STUDIO-FAMILIES-N registers it),
+review cap-batch3 (fixes in scene-sequence, embed-targets, loop-check,
+geo-motion). Typecheck across the workspace: no errors. Suites:
+video-tools 56, scene-sequence 47, embed-targets 48, social-templates
+148, social-chain 51, worker-service 532. Known red in tools tests:
+arabic-bypass (FIX-INTEG-2 classifies the files). Running: R1
+web-catalogue, R3 social-video, FIX-STUDIO-FAMILIES-N,
+FIX-POOL-GENERATED, FIX-INTEG-2, FIX-EXAM-3, FIX-FOLLOWUPS-2, reviews
+batch4 and batch5, cap-web-c map. Queue: R2 after R1, R4 after R1-R3,
+R6 rows, follow-ups-3, judging (4vx), Fable pool, Fable code audit.
+
+Night state 2026-12-20T22:56Z. Merged since 22:41: cm-b-strands, ar,
+cap-shader-author, scene-events, scene-sequence, embed-targets,
+cm-vb-stylise, geo-motion, loop-check, liquid, particles, 3d-path,
+fx-joins, data-batch, puppet, physics2d (rapier2d-compat 0.21.0 added
+by the worker on the lead's ruling), alpha-out, lottie-out,
+dialogue-shot (USD 0.65 fal), cm-b-hls, cm-b-alpha, review cap-video
+(8 fixes), w-arabic-gate (seat tier done: 26 groups gated; search,
+social, ads-order, schedule-order held, FIX-ARABIC-HELD clears them,
+then the lead re-runs the seat tier for those four). Suites after
+merge: site-runtime 597, media-gen 572, video-tools 55, shader-library
+361, scene-sequence 38, embed-targets 44, studio 1076 with one known
+red (families folder list: FIX-STUDIO-FAMILIES, then
+FIX-STUDIO-FAMILIES-N registers stylise, geo, particles, joins-fx,
+puppet, physics2d and the rest). Running: va-cat-flags, cm-b-know,
+review cap-batch3, rive-play, lottie-in, track, diagram, FIX-INTEG-1,
+FIX-EXAM-3, FIX-FOLLOWUPS-2, review cap-social, cap-web-c map.
+Next, the reach step (4vy): packages are built but no order path
+imports web-a packages yet; one reach unit per group wires them into
+the maker's path and its knowledge, then rows close with that proof.
+
+Night state 2026-12-20T22:29Z. Merged 20 units: review-combo-arabic (7 bugs
+fixed), cm-vb-path-morph, cm-vb-bar-race, cm-vb-writeon, cm-b-fluid,
+clip, ktx2, atmos, loader, msdf, cap-ui-motion, ui-micro, video-fx,
+effects-stylise, particle-form, text-presets, sdf-solids,
+depth-relight, va-speech-shot, fix-proof-paths. Lockfile re-resolved.
+Known red: media-gen test types (fix-va-speech-type), studio
+families test (fix-studio-families registers path-morph, data-race,
+write-on), arabic-bypass list (FIX-INTEG-1). Started 17: cap-cloth-
+layer, env-scenes, mockup-screen, scene-variables, scene-events,
+scene-sequence, shader-author, embed-targets; cm-b-explode, strands,
+portal, shatter, screen, audio, keys, alpha, hls. Still queued:
+cm-b-ar, cm-b-wire, cm-b-know; video-b fx-joins onward; web-c units.
+Open notes: toktx not in the runner image (cm-b-ktx2); hero3d does
+not pass basisPath; sdf-solids not in library-mcp.
+
+Night state 22:18Z. Merged: w-cap-intake (all six groups' rows are
+in the gap lists: social-content 45 capability rows, website 41),
+cap-layer-stack, cm-vb-3d-glb, review wire-green (8 bugs fixed),
+w-door-split. Door split (4vn) A/B done by the lead: B won 3 of 6, so
+the rule (4 of 6) is not met and active stays false. B lost on rules the
+split door dropped (bilingual hooks, 4ul). Hand that to the Fable pool
+session. Every new LEDGER id needs an entry in org/ledger-scope.json, or
+tools/ledger-scope.test.mjs fails. Arabic seat tier: lead runs
+/tmp/claude-0/s/010914413934/scratchpad/ag-drive.sh in the worktree
+wt-ag (branch claude/w-arabic-gate, pushes per group). It needs
+LanguageTool on :8081 (/opt/arabic-tools); merge the branch when done.
+FIX-PROOF-PATHS is built: its live voice and picture proofs wait for the
+hold to lift (4vx: once all builds are merged and green). Started:
+cap-fx-blur-lens, cap-fx-distort, cm-vb-3d-type, FIX-FOLLOWUPS-2 (13
+items from reports) and reviews cap-web, cap-social, cap-video (brief
+docs/briefs/w-review-cap.md).
+
+Night state 21:53Z (30 sessions running). Merged since 21:25:
+cm-b-post, cap-shader-extra, cm-ss-loop, cm-ss-trend, cm-ss-families,
+cm-ss-runs; tests green except FIX-INTEG-1's known reds (host-prod
+ads-doors event, 12 adsFigures names, arabic-bypass x1). Started:
+FIX-PROOF-PATHS (fal voice route + sanctioned plan-call path for
+picture proofs), FIX-EXAM-3 (judge off checkRoles, revision-round
+conflict, maker misses, re-sit), and 19 units: cap-effects-stylise,
+cap-video-fx, cap-depth-relight, cap-sdf-solids, cap-particle-form,
+cap-ui-micro, cap-ui-motion, cap-text-presets, cm-b-ktx2, msdf, clip,
+atmos, fluid, loader, cm-vb-bar-race, path-morph, text-warp, writeon,
+va-speech-shot. Workers refuse paid runs relayed by the lead: LEDGER
+4vx now quotes the owner's "No cap" (judging and Fable) so they can
+check it; if still refused, the lead runs the paid step. Skipped:
+cap-figma-assets (4ti, no Figma; row made an exception).
+
+Unit queue 21:25Z (brief docs/briefs/w-cap-unit.md, branch
+claude/w-<unit>, at most 30 sessions running). Started: cm-ss-* x9,
+va-* x7 (not va-speech-shot), cap-layer-stack, cap-shader-extra,
+cm-b-post, cm-vb-3d-glb. Waiting:
+- web-a (docs/plan/cap-map/web-a.md): cap-fx-blur-lens and
+  cap-fx-distort after cap-layer-stack; cap-effects-stylise,
+  cap-video-fx, cap-depth-relight, cap-sdf-solids, cap-cloth-layer,
+  cap-particle-form, cap-env-scenes, cap-ui-micro, cap-ui-motion,
+  cap-mockup-screen, cap-figma-assets, cap-text-presets,
+  cap-scene-variables, cap-scene-events, cap-scene-sequence,
+  cap-shader-author, cap-embed-targets.
+- web-b (web-b.md): cm-b-ktx2, msdf, clip, explode, atmos, fluid,
+  strands, portal, shatter, screen, loader, audio, keys, alpha, hls,
+  ar; then cm-b-wire (last) and cm-b-know.
+- video-b (video-b-units.md): cm-vb-3d-type then 3d-path (after
+  3d-glb, same schema.ts); bar-race, path-morph, text-warp, writeon,
+  fx-joins, stylise, particles, liquid, geo-motion, data-batch,
+  puppet, physics2d, diagram, track, alpha-out, loop-check, lottie-in,
+  lottie-out, rive-play, dialogue-shot.
+- va-speech-shot after va-char-voice.
+- A naming check: packages/image-effects/src/looks.json names may
+  echo a rival's texture names (web-a report); rename to our own.
+
+Night state 21:15Z. Merged: fix-green, w-wire-site, rows-workflow-gaps
+(3 rows), rv-ads-dashboard, rv-timing, cap maps social-static and
+video-a, w-arabic-gate (17 groups gated). Known red on the branch:
+host-prod test typecheck (paid() event) and 12 ar.json adsFigures
+names: FIX-INTEG-1 owns them, plus WL-17 (lead ruling: page-level SEO
+and GEO gates at build, site-level at delivery) and full-suite runs.
+Running: 4 cap maps (web-a, web-b, web-c, video-b; branch prefix now
+claude/w-cap-), W-CAP-INTAKE (pending rows into gap lists), 16
+cap units (cm-ss-* x9, va-* x7; va-speech-shot waits on
+va-char-voice), W-DOOR-SPLIT (s03, cap USD 17), W-ARABIC-GATE (cap USD
+45; guides, search, logo, social, campaigns), FIX-EXAM-2,
+rv-combo-order, three reviews. Spend caps raised under 4vx "No cap".
+Owner morning list: video-a T06/T25/T26 need models outside 4pa/4pc;
+14 human-call and 16 by-design rows; ads-conversions has no writer.
+
+Merged 20:50Z: rows-social-campaigns (8 rows closed), rv-sched-labels,
+w-site-blocks, rv-model-upload, rv-ads-roi. Reviews running:
+claude/w-review-blocks-labels, claude/w-review-model-roi. W-ARABIC-GATE
+also gates client:social and the campaigns order texts (14+14 rows).
+Owner list: 14 social-campaigns human-call rows and 16 logo by-design
+rows need an owner ruling or a new exception kind.
 
 ### Capability maps (LEDGER 4vy), launched 20:37Z
 Six W-CAP-MAP sessions (brief docs/briefs/w-cap-map.md), branches

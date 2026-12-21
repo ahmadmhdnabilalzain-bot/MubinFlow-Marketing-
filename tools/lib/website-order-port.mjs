@@ -7,7 +7,7 @@ import fs from 'node:fs';
 import path from 'node:path';
 import { stateOf } from './website-state.mjs';
 import { allowance, BOUND, runBound } from './website-steps.mjs';
-import { takeLockedPick } from './pick-lock.mjs';
+import { takeClientActs, takeLockedPick } from './pick-lock.mjs';
 import { takeAdjustments } from './concept-adjust-bridge.mjs';
 
 export { stateOf };
@@ -22,6 +22,14 @@ export function jobNumberOf(file, id) {
     || fs.existsSync(path.join(jobs, 'internal', inner)) ? inner : id;
 }
 const readJson = (f) => JSON.parse(fs.readFileSync(f, 'utf8'));
+
+/** The product a step needs that nothing else makes: its artifact, or
+ * null when the order holds it. */
+const PRE = {
+  'council-record': (o) => (o.businessRead ? null : 'business-read'),
+  'website-design': (o) => (o.signed?.includes('website-copy') ? null
+    : 'website-copy'),
+};
 
 const ARGV = {
   'council-record': (f) => ['council', f],
@@ -50,11 +58,20 @@ export function websiteOrderPort(client, files, flow, dry = false,
     const locked = readJson(files[id]).picks?.[0]?.pick ?? null;
     await takeAdjustments(files[id], list, locked);
   };
+  /** The client's approval and hosting choice join the order file
+   * (WL-10), once the build stands. */
+  const takeActs = async (c, id) => {
+    if (!picks?.acts || !readJson(files[id]).signed?.includes(
+      'website-build')) return;
+    takeClientActs(files[id], await picks.acts(c,
+      jobNumberOf(files[id], id)));
+  };
   return {
     orders: async () => Object.keys(files),
     state: async (c, id) => {
       const waiting = await lockPick(c, id);
       await takeAdjusts(c, id);
+      await takeActs(c, id);
       return waiting ? { step: 'pick-lock', until: waiting }
         : stateOf(readJson(files[id]));
     },
@@ -62,6 +79,17 @@ export function websiteOrderPort(client, files, flow, dry = false,
     run: async (c, id, step) => {
       if (dry) return { ok: true, note: `dry: ${step} not run` };
       const jobNumber = jobNumberOf(files[id], id);
+      // what a step reads is made first, once, by the flow's own `make`
+      // (the seats' runner): the business read before the council
+      // (WL-5), the signed copy before the design (WL-16)
+      const pre = PRE[step]?.(readJson(files[id]));
+      if (pre) {
+        process.exitCode = 0;
+        await flow.main(['make', files[id], pre, '--job-number',
+          jobNumber]);
+        if (process.exitCode) return { ok: false, code: 'failed',
+          message: `${pre} was refused by the flow` };
+      }
       if (BOUND.includes(step)) return runBound(step, { file: files[id],
         flow, makers, jobNumber });
       const argv = ARGV[step]?.(files[id], jobNumber);

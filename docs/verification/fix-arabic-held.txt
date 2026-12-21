@@ -1,0 +1,462 @@
+FIX-ARABIC-HELD: tools-tier findings and verdicts (2026-12-20)
+
+Tools: hunspell, LanguageTool 6.6, CAMeL Tools 1.6.0, run with `node
+  tools/arabic-gate.mjs run client:<group> --tier tools` (vendored set-up of
+  tools/arabic-tools-setup.sh).
+Verdict key: allowed = the checker is wrong for that line, entered in
+  tools/arabic-tools-cleared.json with its reason; fixed = the line was
+  changed at its source. No line of ar.json or en.json was changed: every
+  finding is a checker misfire or correct Arabic the tools lack.
+New entries this run: 2 (both search, marked NEW below). All other entries
+  were in the list before.
+Seat tier not run; no group marked gated (gated.json unchanged).
+
+== client:search: 83 finding(s), 2 open before, 0 after
+
+1. [languagetool] client.search.title.home-unreachable
+   words: الرئيسية
+   rule: wrong_adj_use
+   verdict: allowed: correct: الرئيسية is standard (home page)
+2. [languagetool] client.search.fix.home-unreachable
+   words: الرئيسية
+   rule: wrong_adj_use
+   verdict: allowed: correct: الرئيسية is standard (home page)
+3. [languagetool] client.search.fix.redirect-chain
+   words: مباشرة
+   rule: AR_SIMPLE_REPLACE
+   verdict: allowed: correct, current Arabic; a purist rule
+4. [languagetool] client.search.title.orphan-page
+   words: صفحات في
+   rule: syntax_125_mobtadaa_nakira_1
+   verdict: allowed: misfire: a heading phrase, not a sentence
+5. [languagetool] client.search.title.orphan-page
+   words: لا تشير
+   rule: grammar_0010_jazem_la_nahia
+   verdict: allowed NEW: misfire: لا negates a relative clause, not a ban
+6. [languagetool] client.search.title.sitemap-problems
+   words: أخطاء في
+   rule: syntax_125_mobtadaa_nakira_1
+   verdict: allowed: misfire: a heading phrase, not a sentence
+7. [languagetool] client.search.fix.sitemap-problems
+   words: البروتوكول
+   rule: AR_DARJA_REPLACE
+   verdict: allowed: correct, standard word for protocol
+8. [languagetool] client.search.title.sitemap-bad-urls
+   words: صفحات في الخريطة
+   rule: syntax_125_mobtadaa_nakira_2
+   verdict: allowed: misfire: a heading phrase, not a sentence
+9. [languagetool] client.search.title.h1-missing
+   words: رئيسي
+   rule: wrong_adj_use
+   verdict: allowed: correct: الرئيسية is standard (home page)
+10. [languagetool] client.search.title.h1-multiple
+   words: صفحات فيها
+   rule: syntax_125_mobtadaa_nakira_1
+   verdict: allowed: misfire: a heading phrase, not a sentence
+11. [languagetool] client.search.title.noindex-home
+   words: الرئيسية
+   rule: wrong_adj_use
+   verdict: allowed: correct: الرئيسية is standard (home page)
+12. [languagetool] client.search.fix.noindex-home
+   words: الرئيسية
+   rule: wrong_adj_use
+   verdict: allowed: correct: الرئيسية is standard (home page)
+13. [languagetool] client.search.title.no-structured-data
+   words: الرئيسية
+   rule: wrong_adj_use
+   verdict: allowed: correct: الرئيسية is standard (home page)
+14. [languagetool] client.search.fix.no-structured-data
+   words: الرئيسية
+   rule: wrong_adj_use
+   verdict: allowed: correct: الرئيسية is standard (home page)
+15. [languagetool] client.search.title.mixed-content-active
+   words: سكربتات
+   rule: HUNSPELL_RULE_AR
+   verdict: allowed: correct word, name or loan the dictionary lacks
+16. [languagetool] client.search.fix.mixed-content-active
+   words: كل سكربت
+   rule: HUNSPELL_RULE_AR
+   verdict: allowed: correct word, name or loan the dictionary lacks
+17. [languagetool] client.search.fix.image-no-size
+   words: أثناء
+   rule: collo_0086_fi_athnaa
+   verdict: allowed: correct, current Arabic; a style choice
+18. [languagetool] client.search.title.image-heavy
+   words: كيلوبايت
+   rule: HUNSPELL_RULE_AR
+   verdict: allowed: correct word, name or loan the dictionary lacks
+19. [languagetool] client.search.title.no-contact-route
+   words: الرئيسية
+   rule: wrong_adj_use
+   verdict: allowed: correct: الرئيسية is standard (home page)
+20. [languagetool] client.search.fix.no-contact-route
+   words: رقم
+   rule: AR_HOMOPHONES_REPLACE
+   verdict: allowed: correct, standard word in this sense
+21. [languagetool] client.search.fix.no-contact-route
+   words: الرئيسية
+   rule: wrong_adj_use
+   verdict: allowed: correct: الرئيسية is standard (home page)
+22. [languagetool] client.search.title.cls-high
+   words: اهتزاز في التخطيط
+   rule: syntax_125_mobtadaa_nakira_2
+   verdict: allowed: misfire: a heading phrase, not a sentence
+23. [languagetool] client.search.title.cls-high
+   words: أثناء
+   rule: collo_0086_fi_athnaa
+   verdict: allowed: correct, current Arabic; a style choice
+24. [languagetool] client.search.fix.inp-slow
+   words: السكربتات
+   rule: HUNSPELL_RULE_AR
+   verdict: allowed: correct word, name or loan the dictionary lacks
+25. [languagetool] client.search.fix.page-heavy
+   words: والسكربتات
+   rule: HUNSPELL_RULE_AR
+   verdict: allowed: correct word, name or loan the dictionary lacks
+26. [languagetool] client.search.title.console-errors
+   words: سكربت
+   rule: HUNSPELL_RULE_AR
+   verdict: allowed: correct word, name or loan the dictionary lacks
+27. [languagetool] client.search.fix.console-errors
+   words: أصلح
+   rule: verb_256_SlH_AkhTA2
+   verdict: allowed: correct, current Arabic; a style choice
+28. [languagetool] client.search.fix.phone-overflow
+   words: الأعرض
+   rule: HUNSPELL_RULE_AR
+   verdict: allowed: correct word, name or loan the dictionary lacks
+29. [languagetool] client.search.fix.browser-failed
+   words: السكربتات
+   rule: HUNSPELL_RULE_AR
+   verdict: allowed: correct word, name or loan the dictionary lacks
+30. [languagetool] client.search.title.ai-thin-html
+   words: صفحات فيها
+   rule: syntax_125_mobtadaa_nakira_1
+   verdict: allowed: misfire: a heading phrase, not a sentence
+31. [languagetool] client.search.fix.ai-thin-html
+   words: السكربتات
+   rule: HUNSPELL_RULE_AR
+   verdict: allowed: correct word, name or loan the dictionary lacks
+32. [languagetool] client.search.title.ai-answer-first
+   words: الفقرة
+   rule: AR_HOMOPHONES_REPLACE
+   verdict: allowed: correct, standard word in this sense
+33. [languagetool] client.search.fix.ai-answer-first
+   words: أقل من 70 كلمة
+   rule: syntax_0002_as_ka_1
+   verdict: allowed: misfire: no as-ka use in this phrase
+34. [languagetool] client.search.owner.seo-specialist
+   words: أخصائي
+   rule: worduse_0065_akhiSaI
+   verdict: allowed: correct, current Arabic; a style choice
+35. [languagetool] client.search.owner.cro-specialist
+   words: أخصائي
+   rule: worduse_0065_akhiSaI
+   verdict: allowed: correct, current Arabic; a style choice
+36. [languagetool] client.search.guide.intro
+   words: النطاقات
+   rule: HUNSPELL_RULE_AR
+   verdict: allowed: correct plural of نطاق; not in the dictionary
+37. [languagetool] client.search.pack.readme
+   words: كل ما
+   rule: AR_SIMPLE_REPLACE
+   verdict: allowed: correct, current Arabic; a purist rule
+38. [languagetool] client.search.form.err.no-area
+   words: على الأقل
+   rule: AR_SIMPLE_REPLACE
+   verdict: allowed: correct, current Arabic; a purist rule
+39. [languagetool] client.search.form.err.no-goal
+   words: على الأقل
+   rule: AR_SIMPLE_REPLACE
+   verdict: allowed: correct, current Arabic; a purist rule
+40. [languagetool] client.search.form.area.umm-al-quwain
+   words: القيوين
+   rule: HUNSPELL_RULE_AR
+   verdict: allowed: correct word, name or loan the dictionary lacks
+41. [languagetool] client.search.form.area.downtown-dubai
+   words: وسط
+   rule: AR_HOMOPHONES_REPLACE
+   verdict: allowed: correct, standard word in this sense
+42. [languagetool] client.search.form.area.jumeirah
+   words: جميرا
+   rule: HUNSPELL_RULE_AR
+   verdict: allowed: correct word, name or loan the dictionary lacks
+43. [languagetool] client.search.form.area.yas-island
+   words: ياس
+   rule: HUNSPELL_RULE_AR
+   verdict: allowed: correct word, name or loan the dictionary lacks
+44. [languagetool] client.search.form.goal.bookings
+   words: حجوزات
+   rule: HUNSPELL_RULE_AR
+   verdict: allowed: correct word, name or loan the dictionary lacks
+45. [languagetool] client.search.pages.title
+   words: صفحات للكتابة
+   rule: syntax_125_mobtadaa_nakira_3
+   verdict: allowed: misfire: a heading phrase, not a sentence
+46. [languagetool] client.search.pages.lead
+   words: يحتاجها
+   rule: HUNSPELL_RULE_AR
+   verdict: allowed: correct word, name or loan the dictionary lacks
+47. [languagetool] client.search.pages.lead
+   words: بحسب
+   rule: worduse_0067_bihasabi
+   verdict: allowed: correct, current Arabic; a style choice
+48. [languagetool] client.search.pages.goal.calls.fix
+   words: رقم
+   rule: AR_HOMOPHONES_REPLACE
+   verdict: allowed: correct, standard word in this sense
+49. [languagetool] client.search.pages.goal.bookings.title
+   words: الحجوزات
+   rule: HUNSPELL_RULE_AR
+   verdict: allowed: correct word, name or loan the dictionary lacks
+50. [camel] client.search.title.no-structured-data
+   words: مهيكلة
+   rule: unknown to the lexicon of Modern Standard Arabic
+   verdict: allowed: correct word or loan; not in the lexicon
+51. [camel] client.search.title.jsonld-invalid
+   words: مهيكلة
+   rule: unknown to the lexicon of Modern Standard Arabic
+   verdict: allowed: correct word or loan; not in the lexicon
+52. [camel] client.search.title.jsonld-issues
+   words: مهيكلة
+   rule: unknown to the lexicon of Modern Standard Arabic
+   verdict: allowed: correct word or loan; not in the lexicon
+53. [camel] client.search.title.hreflang-faults
+   words: روابط hreflang فيها أخطاء
+   rule: dialect: reads as Maghreb Arabic, not Gulf or Mo
+   verdict: allowed: a short technical phrase with Latin words; no dialect
+54. [camel] client.search.title.mixed-content-active
+   words: سكربتات
+   rule: unknown to the lexicon of Modern Standard Arabic
+   verdict: allowed: correct word or loan; not in the lexicon
+55. [camel] client.search.fix.mixed-content-active
+   words: سكربت
+   rule: unknown to the lexicon of Modern Standard Arabic
+   verdict: allowed: correct word or loan; not in the lexicon
+56. [camel] client.search.title.image-heavy
+   words: كيلوبايت
+   rule: unknown to the lexicon of Modern Standard Arabic
+   verdict: allowed: correct word or loan; not in the lexicon
+57. [camel] client.search.title.image-heavy
+   words: صور أكبر من 300 كيلوبايت
+   rule: dialect: reads as Levant Arabic, not Gulf or Mod
+   verdict: allowed: a short technical phrase with Latin words; no dialect
+58. [camel] client.search.fix.no-contact-route
+   words: ضع
+   rule: unknown to the lexicon of Modern Standard Arabic
+   verdict: allowed: correct word or loan; not in the lexicon
+59. [camel] client.search.fix.inp-slow
+   words: السكربتات
+   rule: unknown to the lexicon of Modern Standard Arabic
+   verdict: allowed: correct word or loan; not in the lexicon
+60. [camel] client.search.fix.page-heavy
+   words: والسكربتات
+   rule: unknown to the lexicon of Modern Standard Arabic
+   verdict: allowed: correct word or loan; not in the lexicon
+61. [camel] client.search.title.console-errors
+   words: سكربت
+   rule: unknown to the lexicon of Modern Standard Arabic
+   verdict: allowed: correct word or loan; not in the lexicon
+62. [camel] client.search.title.console-errors
+   words: أخطاء سكربت في وحدة التحكم
+   rule: dialect: reads as Maghreb Arabic, not Gulf or Mo
+   verdict: allowed: a short technical phrase with Latin words; no dialect
+63. [camel] client.search.title.phone-overflow
+   words: الهاتف أفقيًا
+   rule: agreement: number does not agree
+   verdict: allowed NEW: misread: أفقيًا is an adverb, not an adjective
+64. [camel] client.search.fix.phone-overflow
+   words: الأعرض
+   rule: unknown to the lexicon of Modern Standard Arabic
+   verdict: allowed: correct word or loan; not in the lexicon
+65. [camel] client.search.fix.browser-failed
+   words: السكربتات
+   rule: unknown to the lexicon of Modern Standard Arabic
+   verdict: allowed: correct word or loan; not in the lexicon
+66. [camel] client.search.title.arabic-missing
+   words: لا صفحات عربية
+   rule: dialect: reads as Nile Basin Arabic, not Gulf or
+   verdict: allowed: a short technical phrase with Latin words; no dialect
+67. [camel] client.search.fix.arabic-unread
+   words: هذه الصفحات
+   rule: agreement: number does not agree
+   verdict: allowed: correct: a non-human plural takes هذه
+68. [camel] client.search.title.ai-robots-unreachable
+   words: البحث الذكية
+   rule: agreement: gender does not agree
+   verdict: allowed: misread: the adjective belongs to another word
+69. [camel] client.search.fix.ai-thin-html
+   words: ضع
+   rule: unknown to the lexicon of Modern Standard Arabic
+   verdict: allowed: correct word or loan; not in the lexicon
+70. [camel] client.search.fix.ai-thin-html
+   words: السكربتات
+   rule: unknown to the lexicon of Modern Standard Arabic
+   verdict: allowed: correct word or loan; not in the lexicon
+71. [camel] client.search.title.ai-answer-first
+   words: الفقرة الأولى
+   rule: agreement: gender does not agree
+   verdict: allowed: misread: the adjective belongs to another word
+72. [camel] client.search.title.ai-no-jsonld
+   words: مهيكلة
+   rule: unknown to the lexicon of Modern Standard Arabic
+   verdict: allowed: correct word or loan; not in the lexicon
+73. [camel] client.search.fix.ai-no-date
+   words: مهيكل
+   rule: unknown to the lexicon of Modern Standard Arabic
+   verdict: allowed: correct word or loan; not in the lexicon
+74. [camel] client.search.sec.technical
+   words: الموقع التقنية
+   rule: agreement: gender does not agree
+   verdict: allowed: misread: the adjective belongs to another word
+75. [camel] client.search.owner.arabic-editor
+   words: محرّر العربية
+   rule: dialect: reads as Nile Basin Arabic, not Gulf or
+   verdict: allowed: a short technical phrase with Latin words; no dialect
+76. [camel] client.search.guide.intro
+   words: النطاقات
+   rule: unknown to the lexicon of Modern Standard Arabic
+   verdict: allowed: correct plural of نطاق; not in the dictionary
+77. [camel] client.search.msg.revision-used
+   words: التعديل المشمولتان
+   rule: agreement: number does not agree
+   verdict: allowed: misread: the adjective belongs to another word
+78. [camel] client.search.form.area.jumeirah
+   words: جميرا
+   rule: unknown to the lexicon of Modern Standard Arabic
+   verdict: allowed: correct word or loan; not in the lexicon
+79. [camel] client.search.form.area.yas-island
+   words: ياس
+   rule: spelling: the lexicon writes this word as يأس
+   verdict: allowed: correct place name
+80. [camel] client.search.form.goal.bookings
+   words: حجوزات
+   rule: unknown to the lexicon of Modern Standard Arabic
+   verdict: allowed: correct word or loan; not in the lexicon
+81. [camel] client.search.pages.goal.calls.fix
+   words: ضع
+   rule: unknown to the lexicon of Modern Standard Arabic
+   verdict: allowed: correct word or loan; not in the lexicon
+82. [camel] client.search.pages.goal.bookings.title
+   words: الحجوزات
+   rule: unknown to the lexicon of Modern Standard Arabic
+   verdict: allowed: correct word or loan; not in the lexicon
+83. [camel] client.search.pages.goal.ai-answers.fix
+   words: العملاء أكثر
+   rule: agreement: plural noun with a masculine singular
+   verdict: allowed: misread: the adjective belongs to another word
+
+== client:social: 16 finding(s), 0 open before, 0 after
+
+1. [languagetool] client.social.lines.preview
+   words: جاهز
+   rule: AR_SIMPLE_REPLACE
+   verdict: allowed: correct, current Arabic; a purist rule
+2. [languagetool] client.social.lines.silence
+   words: فاعتمدنا منشورك ليوم
+   rule: syntax_1492_L_modda_2
+   verdict: allowed: misfire: a date phrase (ليوم), not a duration
+3. [languagetool] client.social.lines.revising
+   words: نعدّل الآن منشورك ليوم
+   rule: syntax_1492_L_modda_2
+   verdict: allowed: misfire: a date phrase (ليوم), not a duration
+4. [languagetool] client.social.lines.revised
+   words: جاهز
+   rule: AR_SIMPLE_REPLACE
+   verdict: allowed: correct, current Arabic; a purist rule
+5. [languagetool] client.social.lines.hold
+   words: نصقل منشورك ليوم
+   rule: syntax_1492_L_modda_2
+   verdict: allowed: misfire: a date phrase (ليوم), not a duration
+6. [languagetool] client.social.lines.busy-revising
+   words: نعدّل بالفعل منشورك ليوم
+   rule: syntax_1492_L_modda_2
+   verdict: allowed: misfire: a date phrase (ليوم), not a duration
+7. [languagetool] client.social.lines.busy-approved
+   words: تم اعتماد منشورك ليوم
+   rule: syntax_1492_L_modda_2
+   verdict: allowed: misfire: a date phrase (ليوم), not a duration
+8. [languagetool] client.social.lines.busy-approved
+   words: بالفعل
+   rule: AR_SIMPLE_REPLACE
+   verdict: allowed: correct, current Arabic; a purist rule
+9. [languagetool] client.social.guide.step2
+   words: بحسب
+   rule: worduse_0067_bihasabi
+   verdict: allowed: correct, current Arabic; a style choice
+10. [camel] client.social.lines.revising
+   words: التعديل المشمولتين
+   rule: agreement: number does not agree
+   verdict: allowed: misread: the adjective belongs to another word
+11. [camel] client.social.lines.revision-used
+   words: التعديل المشمولتان
+   rule: agreement: number does not agree
+   verdict: allowed: misread: the adjective belongs to another word
+12. [camel] client.social.guide.folders
+   words: النص بالإنجليزية
+   rule: agreement: gender does not agree
+   verdict: allowed: misread: the adjective belongs to another word
+13. [camel] client.social.ui.captionEn
+   words: النص بالإنجليزية
+   rule: agreement: gender does not agree
+   verdict: allowed: misread: the adjective belongs to another word
+14. [camel] client.social.ui.captionAr
+   words: النص بالعربية
+   rule: agreement: gender does not agree
+   verdict: allowed: misread: the adjective belongs to another word
+15. [camel] client.social.ui.held
+   words: قيد الصقل
+   rule: dialect: reads as Maghreb Arabic, not Gulf or Mo
+   verdict: allowed: a short phrase: the model cannot judge its dialect
+16. [camel] client.social.ui.done
+   words: شكرًا لك. وصلنا ردّك.
+   rule: dialect: reads as Levant Arabic, not Gulf or Mod
+   verdict: allowed: a short phrase: the model cannot judge its dialect
+
+== client:ads-order: 5 finding(s), 0 open before, 0 after
+
+1. [languagetool] client.ads-order.launched
+   words: درهمًا التي
+   rule: gender_0010_alladhi
+   verdict: allowed: correct: التي follows a non-human plural
+2. [languagetool] client.ads-order.linkAccounts
+   words: نطلب كلمة
+   rule: syntax_0002_as_ka_1
+   verdict: allowed: misfire: no as-ka use in this phrase
+3. [languagetool] client.ads-order.notYours
+   words: ربطتموه
+   rule: HUNSPELL_RULE_AR
+   verdict: allowed: correct word, name or loan the dictionary lacks
+4. [languagetool] client.ads-order.silenceReminder
+   words: من توافقون
+   rule: grammar_0000_jar_plural
+   verdict: allowed: misfire: من here is a pronoun (whom)
+5. [camel] client.ads-order.linkAccounts
+   words: اربطوا
+   rule: unknown to the lexicon of Modern Standard Arabic
+   verdict: allowed: correct word or loan; not in the lexicon
+
+== client:schedule-order: 5 finding(s), 0 open before, 0 after
+
+1. [languagetool] client.schedule-order.calendarReady
+   words: جاهز
+   rule: AR_SIMPLE_REPLACE
+   verdict: allowed: correct, current Arabic; a purist rule
+2. [languagetool] client.schedule-order.campaignAsk
+   words: واحد لمدة
+   rule: syntax_1492_L_modda_1
+   verdict: allowed: misfire: a date phrase (ليوم), not a duration
+3. [languagetool] client.schedule-order.campaignStopped
+   words: درهمًا التي
+   rule: gender_0010_alladhi
+   verdict: allowed: correct: التي follows a non-human plural
+4. [languagetool] client.schedule-order.report
+   words: الفترة
+   rule: AR_SIMPLE_REPLACE
+   verdict: allowed: correct, current Arabic; a purist rule
+5. [camel] client.schedule-order.linkAccounts
+   words: اربطوا
+   rule: unknown to the lexicon of Modern Standard Arabic
+   verdict: allowed: correct word or loan; not in the lexicon
+
+Total: 109 findings, 0 fixed, 109 allowed, 0 open.

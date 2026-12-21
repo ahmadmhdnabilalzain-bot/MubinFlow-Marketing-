@@ -1,15 +1,14 @@
 {
  "version": 1,
- "tier": "tools",
  "subject": "client:guide-github-pages",
  "textHash": [
-  "70442cedc7b15e8e4b680b285286568d7b292631de1e393aa8d4",
-  "9249f6cb1463"
+  "eb3a314cbd2178ecb3055a4336d7638a8786d7a1a9c1afdf8ff1",
+  "117e364b0859"
  ],
  "lines": [
   {
    "id": "client.guide-github-pages.title",
-   "ar": "GitHub Pages: نشر موقعك وإضافة اسم نطاقك",
+   "ar": "‏GitHub Pages: نشر موقعك وإضافة اسم نطاقك",
    "en": [
     "GitHub Pages: publish your website and add your ",
     "domain"
@@ -34,8 +33,8 @@
    "id": "client.guide-github-pages.s1",
    "ar": [
     "أنشئ حسابًا على GitHub، واختر أيقونة الزائد، ثم ",
-    "`New repository`، واكتب اسمًا، واختر مستودعًا ",
-    "عامًا، ثم اختر `Create repository`."
+    "«New repository»، واكتب اسمًا، واختر مستودعًا ",
+    "عامًا، ثم اختر «Create repository»."
    ],
    "en": [
     "Create a GitHub account, select the plus icon, ",
@@ -46,9 +45,9 @@
   {
    "id": "client.guide-github-pages.s2",
    "ar": [
-    "في المستودع اختر `Add file` ثم `Upload files`، ",
+    "في المستودع اختر «Add file» ثم «Upload files»، ",
     "واسحب ملفات موقعك ومجلداته دون `guide` ",
-    "و`README.txt`. ثم اختر `Commit changes`."
+    "و`README.txt`. ثم اختر «Commit changes»."
    ],
    "en": [
     "In the repository select `Add file`, then `Upload ",
@@ -60,7 +59,7 @@
   {
    "id": "client.guide-github-pages.s3",
    "ar": [
-    "افتح `Settings` للمستودع ثم `Pages`، واختر مصدر ",
+    "افتح «Settings» للمستودع ثم «Pages»، واختر مصدر ",
     "النشر: الفرع الذي يضم ملفاتك."
    ],
    "en": [
@@ -72,7 +71,7 @@
   {
    "id": "client.guide-github-pages.s4",
    "ar": [
-    "ضمن `Custom domain` اكتب اسم نطاقك واختر `Save`. ",
+    "ضمن «Custom domain» اكتب اسم نطاقك واختر «Save». ",
     "افعل ذلك قبل تغيير أي شيء لدى مزوّد DNS."
    ],
    "en": [
@@ -108,8 +107,8 @@
   {
    "id": "client.guide-github-pages.s7",
    "ar": [
-    "انتظر حتى 24 ساعة. ثم اختر `Enforce HTTPS` ضمن ",
-    "`Pages`."
+    "انتظر حتى 24 ساعة. ثم اختر «Enforce HTTPS» ضمن ",
+    "«Pages»."
    ],
    "en": [
     "Wait up to 24 hours. Then, under `Pages`, select ",
@@ -140,46 +139,97 @@
    ]
   }
  ],
- "date": "2026-12-20",
- "tools": [
+ "date": "2026-12-20T22:21:22.646Z",
+ "verdict": "approved",
+ "rounds": [
   {
-   "tool": "hunspell",
-   "version": "Hunspell 1.7.2, ar_AE dictionary 7aeb03467039",
-   "ran": true,
-   "findings": 0
-  },
-  {
-   "tool": "languagetool",
-   "version": "LanguageTool 6.6",
-   "ran": true,
-   "findings": 0
-  },
-  {
-   "tool": "camel",
-   "version": [
-    "camel-tools 1.6.0; morphology-db-msa-r13 0.4.0, ",
-    "disambig-mle-calima-msa-r13 0.2.5, ",
-    "dialectid-model26 1.1.2"
+   "n": 0,
+   "textHash": [
+    "eb3a314cbd2178ecb3055a4336d7638a8786d7a1a9c1afdf8ff1",
+    "117e364b0859"
    ],
-   "ran": true,
-   "findings": 2
-  }
- ],
- "findings": [
-  {
-   "tool": "camel",
-   "line": "client.guide-github-pages.s1",
-   "excerpt": "أيقونة",
-   "message": "spelling: the lexicon writes this word as إيقونة",
-   "fix": "إيقونة",
-   "clearedBecause": "correct, standard spelling"
-  },
-  {
-   "tool": "camel",
-   "line": "client.guide-github-pages.n1",
-   "excerpt": "المتصفح",
-   "message": "unknown to the lexicon of Modern Standard Arabic",
-   "clearedBecause": "correct form; not in the CAMeL lexicon"
+   "engineFaults": [],
+   "tools": [
+    {
+     "tool": "languagetool",
+     "ran": true,
+     "findings": []
+    },
+    {
+     "tool": "camel",
+     "ran": true,
+     "findings": [
+      {
+       "source": "camel",
+       "line": "client.guide-github-pages.s1",
+       "excerpt": "أيقونة",
+       "message": "spelling: the lexicon writes this word as إيقونة",
+       "fix": "إيقونة",
+       "ref": "F1"
+      },
+      {
+       "source": "camel",
+       "line": "client.guide-github-pages.n1",
+       "excerpt": "المتصفح",
+       "message": "unknown to the lexicon of Modern Standard Arabic",
+       "ref": "F2"
+      }
+     ]
+    }
+   ],
+   "reviews": [
+    {
+     "role": "editor",
+     "seat": "arabic-editor",
+     "model": "claude-sonnet-5-5",
+     "verdict": "pass",
+     "faults": [],
+     "clears": [
+      {
+       "ref": "F1",
+       "because": [
+        "\"أيقونة\" is the standard, widely used spelling of ",
+        "\"icon\", so the lexicon's إيقونة is not a fault."
+       ]
+      },
+      {
+       "ref": "F2",
+       "because": [
+        "\"المتصفح\" (browser) is correct Modern Standard ",
+        "Arabic and only missing from the lexicon."
+       ]
+      }
+     ],
+     "at": "2026-12-20T22:20:34.114Z"
+    },
+    {
+     "role": "second",
+     "seat": "arabic-second",
+     "model": "claude-opus-5-5",
+     "verdict": "pass",
+     "faults": [],
+     "clears": [
+      {
+       "ref": "F1",
+       "because": [
+        "this is the usual Modern Standard Arabic spelling, ",
+        "used in dictionaries, software and the press in the ",
+        "UAE. «إيقونة» is a variant the lexicon prefers, so ",
+        "this is a choice of spelling, not an error."
+       ]
+      },
+      {
+       "ref": "F2",
+       "because": [
+        "this is the standard Modern Standard Arabic word ",
+        "for a web browser and is spelled correctly. It is a ",
+        "gap in the lexicon, not an error in the text."
+       ]
+      }
+     ],
+     "at": "2026-12-20T22:21:22.646Z"
+    }
+   ]
   }
  ]
 }

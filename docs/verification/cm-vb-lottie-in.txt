@@ -1,0 +1,72 @@
+cm-vb-lottie-in (closes t31): Lottie to alpha frames
+Run on 2026-12-20 through the real code: the studio probe reads a Lottie
+file, renderLottie draws it in the pre-installed Chromium with lottie-web
+(light build, no expressions), and the studio renderer composites the
+frames over a plate through the overlay component and encodes the film.
+No model step, no fal call: spend is USD 0.
+
+What was built
+- packages/studio/src/lottie/: probe.ts (size, rate, frame count, and
+  what the player cannot draw, in words), render-lottie.ts (frames as
+  00001.png onwards, alpha, a `source(id)` entry for a composition),
+  index.ts. One export line added at the end of packages/studio/src/
+  index.ts (marketingStudioLottieProbe, marketingStudioLottieRender).
+- packages/studio/tests/lottie/: fixtures, probe and render tests.
+- lab/cap-map/video-b/cm-vb-lottie-in/: run.mts (the live proof), the
+  licence note, out/.
+- Dependency: lottie-web 5.13.0 (MIT) was not yet in the repository, so
+  it is added to packages/studio/package.json and the lockfile. The lead
+  may replace this with its own commit.
+
+Tests (before the change: 2 files fail, no tests run, nothing to import;
+after: 2 files, 18 tests pass)
+- probe: frame count, size, rate and seconds come from the file; the
+  work area is followed; pre-composition layers counted once; broken
+  files refused in words; a 3D layer, text layer, audio layer,
+  expression, merge path, layer effect and a picture kept in a separate
+  file are each listed in words, once; faults inside a pre-composition.
+- render: 60 frames numbered from 00001; PNGs with clear corners and an
+  opaque, growing disc; fewer frames and a narrower width on request;
+  asking for more frames than the file holds is refused in words; the
+  unsupported list comes back with the frames; the sequence, listed as a
+  `sequence` source with alpha, is composited by the overlay clip over a
+  plate (the plate shows outside the disc, the disc centre is solid).
+
+Checks
+- whole studio package: 1447 pass, 2 skipped, 1 fails: tests/families
+  .test.ts "are the eight folders" (the folder list no longer equals the
+  registered list: data-race and other folders wait for the lead's
+  registration lines). It reads src/families only; this unit does not
+  touch it.
+- tsc --noEmit for packages/studio, both tsconfigs: clean.
+- node tools/check-lines.mjs: ok. node tools/pool.mjs ingest-check: ok.
+
+Live proof (lab/cap-map/video-b/cm-vb-lottie-in/out/, run.log is the log)
+  probe: 400x400, 30 fps, 60 frames (2s), 2 layers, version 5.7.0
+  probe: unsupported none
+  render: 60 frames at 540x540, 2.4 s
+  alpha: corners 0 and 0 (clear); centre 255 (solid)
+  alpha: solid pixels frame 1 32029, frame 30 154472, frame 60 157235
+  film: 60 frames, 1426297 bytes, 12.7 s (1080x1920, 30 fps)
+  composite at frame 59 against the plate alone: 160972 pixels changed
+  inside the 540x540 box, 0 outside it
+Files: badge.json (the Lottie), frames/00001.png-00060.png (alpha),
+film.mp4, sheet.png (frames 0, 10, 20, 30, 45, 59), still-59.png, the
+compositions as JSON. The plate is the studio stand-in (the real
+assets were not fetched here). The numbers are measures, not a claim
+about how the film looks.
+
+Licence of the file
+- badge.json is written in this repository by code for this unit (the
+  fixture disc plus a trim-path ring). No third-party file is used, so
+  no third-party licence applies. See LICENCE.txt beside it. The map
+  asked for a CC0 file from outside; none whose licence could be checked
+  was found, so none was added. The lottie-web player is MIT.
+
+Rival-gap rows closed: t31 (the lead closes it; org/rival-gaps not edited).
+
+Limits, named
+- Expressions are not run (light player): the layer keeps its plain
+  keyframes, and the probe says so.
+- Text layers need the browser's font; outline the words instead.
+- Frames are drawn at the file's frame rate; no re-timing.

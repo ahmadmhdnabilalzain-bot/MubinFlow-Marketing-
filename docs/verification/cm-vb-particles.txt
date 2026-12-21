@@ -1,0 +1,58 @@
+cm-vb-particles: particle emitter (family particles), run 2026-12-20
+=====================================================================
+
+What ran
+- Component particles (packages/studio/src/families/particles/:
+  index, emitter, kinds, cases), through the real studio renderer
+  (src/cli.ts render): Chromium frames, FFmpeg encode. No model step,
+  no fal call: spend USD 0.00 (no spend lines).
+- Family registered only for the run (src/families/index.ts, one line,
+  reverted before commit; registration is the lead's line).
+- Compositions: lab/cap-map/video-b/cm-vb-particles/comp-confetti.json
+  and comp-dust.json, made by make.mjs. 1080 x 1920, 90 frames at
+  30 fps. Confetti: 220 particles from one point, fan of 80 degrees,
+  three colours. Dust: 140 looping particles over the whole frame.
+- The plate is the studio's neutral stand-in picture: the Wikimedia
+  fetch is not reachable from this container, so assets/media/
+  skyline.jpg is the generated stand-in (scripts/fetch-assets.mjs).
+
+Outputs (lab/cap-map/video-b/cm-vb-particles/)
+- particles-confetti.mp4, particles-dust.mp4: 1080x1920, 90 frames.
+- frame-{confetti,dust}-{000,020,045,089}.jpg taken from them.
+- Render lines: "rendered 90 frames ... in 22.4 s" (confetti),
+  "rendered 90 frames ... in 24.3 s" (dust).
+
+Checks run today
+- tests/families/particles/emitter.test.ts: 17 tests pass. Seeded: same
+  frames each run for all three kinds, a frame is a function of the
+  frame alone in any order, the drawn shapes repeat, a new seed
+  changes them. Cap: alive never above cap in 360 frames for every
+  kind, drawn shapes never above cap, count above cap refused in
+  words. Clamp: every particle's whole box inside the safe canvas for
+  every kind with clamp on (and a control showing particles do leave
+  with it off).
+- Mutation check: cap ignored fails 3 tests; Math.random in the draws
+  fails 2; clamp skipped fails 1. Restored: 17 pass.
+- Rendered cases "particles confetti" and "particles dust"
+  (tests/rendered.test.ts -t particles, family registered): 10 passed,
+  394 skipped: element in every frame, same frame twice byte-
+  identical.
+- Studio suite, family unregistered: 1446 passed, 1 failed
+  (tests/families.test.ts "are the eight folders"). That test reads
+  the folders on disk against FAMILIES, so it also fails on the base
+  (data-race and other unregistered folders are there); named, not
+  fixed. The lead's registration line must update its list.
+- tsc --noEmit (studio): clean. node tools/check-lines.mjs: ok.
+  node tools/pool.mjs ingest-check: ok.
+
+Known limits, named
+- Confetti is flat rectangles that turn over; no paper shading.
+- Dust over a real photograph was not run (stand-in plate only).
+- npm run gen was not run: the catalogue lists registered families
+  only, so the lead regenerates it after registering.
+Closes: t18
+
+Registered run (fix-studio-families-n)
+- With all nineteen families listed, comp-dust.json rendered through
+  the real renderer: 90 frames, 2,189,890 bytes, 19.4 s. Stand-in
+  media (the fetch was blocked); no look judged. Spend: USD 0.

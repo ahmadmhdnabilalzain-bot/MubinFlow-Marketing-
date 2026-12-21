@@ -1,0 +1,69 @@
+cm-b-audio: sound that waits for consent, cues and a ducking bed (closes I10)
+Run: 20 December 2026, headless Chromium, the real mountAudio through
+our own bundle, a local server, real Web Audio (44 100 Hz context, state
+running). No model step, no fal call, no sound-tool call: spend USD 0.00
+(no spend lines to file).
+
+Code: packages/site-runtime/src/web-b/audio/{index,bank,cues}.ts, plus
+one export line at the end of src/index.ts (webBAudio).
+Tests: tests/web-b-audio.test.ts (28, node, a recording stand-in for
+Web Audio), tests/web-b-audio.browser.test.ts (6, Chromium; page script
+tests/web-b-audio-entry.ts). Proof script: packages/site-runtime/
+scripts/proof-web-b-audio.ts. Outputs: lab/cap-map/web-b/cm-b-audio/
+(numbers.json, toggle-en.png, toggle-ar.png: made files, not judged).
+
+Before: both test files fail on the base (module ../src/web-b/audio not
+found, 0 tests ran). After: 28 of 28 and 6 of 6 pass; whole package 35
+files (34 run, 1 skipped as before), 395 tests pass; tsc --noEmit passes
+for both configs; check-lines and `pool.mjs ingest-check` pass.
+
+What it does. The manifest lists every sound: a cue or bed, as a file
+(url, bytes) or made in code (a tone, or a pad that loops). Only
+manifest entries are fetched or played; manifestFiles() gives the files
+in the intro loader's shape. Nothing is built, fetched or played until
+the visible toggle is pressed; then one AudioContext starts and the bank
+loads. Cues are bound to hover and click (selectors, read from the
+document), and to the entry or exit of a scroll chapter (a slice of the
+scroll distance). The bed loops and ducks to one fifth of its level under
+each cue (80 ms down, held for the cue, 500 ms back). A failed fetch,
+bad status, timeout (8 s) or decode error is kept as a reason and that
+sound stays silent; nothing throws.
+
+Live proof (Chromium, desktop 1280 wide):
+1. Before the toggle: hover, click and scroll were driven; contexts made
+   0, files fetched 0, cues played 0, sources started 0.
+2. After pressing the toggle: context running at 44 100 Hz; the one file
+   (/s/made.wav, a made 16-bit WAV) was fetched and decoded; the bed
+   started looping (4.000 s buffer, at 0.041 s).
+3. Events: three code-made cues played on a hover (0.070 s, at 0.781 s),
+   a click (0.160 s, at 0.952 s) and entering the scroll chapter "proof"
+   (0.260 s, at 1.100 s); entering "close" played the file cue (0.250 s,
+   at 1.132 s). Report: played 4, failed none, loaded bed, chapter,
+   click, file, hover.
+4. Graph read back from the browser: AudioBufferSourceNode > GainNode
+   (cue or bed bus) > GainNode (master) > AudioDestinationNode. One
+   looping source (the bed) and four one-shot sources.
+5. Ducking read back (bed level sampled every 20 ms, 132 samples): rest
+   0.2200; lowest while a cue sounded 0.0440 (one fifth); back to 0.2200
+   1.5 s after the last cue.
+6. Press again: bed off, hover afterwards played 0 cues.
+7. Decode failure (a made file of bytes that are not audio): the
+   browser said "Unable to decode audio data"; report lists that one id
+   as failed, the other sounds loaded, entering its chapter played
+   nothing, no page error, the headline stayed visible.
+8. Reduced motion: form still; the bed is not started (bed none); hover
+   and scroll cues did not play; a click cue did (played 1).
+9. Arabic (rtl): toggle at the left corner (left 16 px, right 1110 px),
+   Arabic label, aria-pressed false until pressed.
+
+Plan by reader (unit test): phone (touch or narrow) drops hover and
+quietens the bed to 0.12; a data saver fetches no file (code-made sounds
+only); reduced motion as above.
+
+Rows closed: I10 (named for the lead to close; no row file edited).
+Left open: real cue files come from the sound tool in a later order; the
+proof used code-made cues and one made WAV. Not tested: a real phone,
+Safari's audio unlock, or what anything sounded like (no listener here);
+the proof is the graph and the numbers. Chapter enter cues fire on
+crossing a boundary, so a page that loads already inside a chapter does
+not sound that chapter's entry until the reader leaves and returns.

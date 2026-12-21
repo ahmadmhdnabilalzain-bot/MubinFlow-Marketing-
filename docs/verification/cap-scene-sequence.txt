@@ -1,0 +1,49 @@
+cap-scene-sequence: live proof, 2026-12-20
+
+Unit: multi-shot sequence with transitions and layered easing, MP4,
+WebM, widths to 3840, a 120 fps option, stills (T05, T35), in
+packages/scene-sequence. Run: pnpm --filter
+@payroll/marketing-scene-sequence live (tsx live/run.ts).
+Path: every frame drawn by the real shader-library look renderer in
+headless Chromium (software WebGL2), joined by one ffmpeg filter
+graph (xfade and concat), then ffprobe -count_frames on each file.
+Shots: jade-flute-glass-001, ember-rays-011, lagoon-iridescent-flow-106
+with eased speed tracks; joins fade 1 s and wipeleft 1 s.
+
+sequence-1080p.mp4 (3 shots of 4 s, two 1 s joins, crf 26)
+  h264 1920x1080, planned 240 frames, probed frames=240 24/1
+  duration=10 s, 1.2 MB
+  sha256=a365c18d8cbbf7dffcf07a1b39bb7f769414c4d7e0bf4ffcab884365743e216e
+sequence-720p.webm (same clip, VP9)
+  vp9 1280x720, planned 240, probed frames=240, duration=10 s
+  sha256=59058efc8d3695edca6510e520c95f87bee834c7e05fe077b3234ae09c2eefa9
+sequence-120fps.mp4 (3 shots of 2 s, two 0.5 s joins, 120 fps)
+  h264 1280x720, planned 600, probed frames=600 120/1, duration=5 s
+  sha256=c1b10b040f29f1c43efa2c5b53bae64599520f5f1ceeb1b60553a53705cb99d8
+still-3840.jpg (ember-rays-011 at 1.5 s)
+  mjpeg 3840x2160, 1 frame, 1.5 MB
+  sha256=ae46534def77660381ae1343c4d1449189f5c1333bf184226e8bea1ff80cb71c
+Frames are not flat: mean luma at frames 20, 72, 120, 200 of the 1080p
+clip is 123.0, 126.0, 97.4, 149.6.
+
+Refusals, each with its reason (checked, nothing drawn):
+  width 4096 is outside 320 to 3840
+  3840x2160 at 120 fps is over the pixel budget (995 of 500 megapixels
+  a second); lower the width to 1920 for 120 fps
+  fps 90 is not offered; use one of 12, 15, 24, 30, 60, 120
+During the run the limits also refused my first 120 fps spec (1 s joins
+on 1.5 s shots: "its joins overlap 2 s of a 1.5 s shot"); the spec was
+shortened to 2 s shots and 0.5 s joins.
+
+Outputs: lab/cap-map/web-a/cap-scene-sequence/ (run.json, 3 clips, 1
+still).
+Spend: USD 0.00. No fal call, no model call; every step is local.
+Tests: 38 passed in 4 files (limits and refusals, easing and tracks,
+filter graph, MP4/WebM/120 fps files probed, mid-fade colour between
+the shots, stills, 2 in Chromium). Before the code existed: 3 files
+failed to load (no module). Mutation: moving every xfade offset by 6
+frames made 4 tests fail, then undone.
+Checks: tsc --noEmit clean; tools/check-lines.mjs ok; tools/pool.mjs
+ingest-check ok. shader-library is only read; its tests are untouched.
+Closes rows: T05 (shader scene to video file), T35 (multi-shot
+sequence).

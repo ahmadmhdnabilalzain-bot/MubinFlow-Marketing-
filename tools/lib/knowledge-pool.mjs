@@ -8,6 +8,8 @@ import fs from "node:fs";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
 import { refreshService } from "./pool-copies.mjs";
+import { DIGEST_FILE } from "./ledger-digest.mjs";
+import { doorDigest } from "./ledger-scope.mjs";
 import { loadMap, plan, ruleFor, groupsOf, stripScoped, coverageFaults,
   SERVICES, SEGMENTS, sha16, parseCopy, copyPath, walkKnowledge }
   from "./pool-map.mjs";
@@ -149,6 +151,10 @@ function check(svc, seg, map) {
 function textOf(root, rel, scope, map) {
   const f = path.join(root, rel);
   if (!fs.existsSync(f)) throw new PoolRefusal(`${rel} is missing`);
+  // a door carries the rule cards of its services, not the whole
+  // digest (LEDGER 4vn)
+  const cards = rel === DIGEST_FILE ? doorDigest(root, scope) : null;
+  if (cards) return cards;
   return stripScoped(fs.readFileSync(f, "utf8"), rel, scope, map);
 }
 

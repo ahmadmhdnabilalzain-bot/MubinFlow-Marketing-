@@ -64,13 +64,15 @@ const failed = (o: Parameters<Book["saveOrder"]>[0], at: string) =>
 
 /** What an order file holds for a payment (LEDGER 4qx): made here and
  * nowhere else, from an event the provider signed and the call-back
- * verified. Only this builder writes `paid: true`; the order file's
- * own gate reads it as the payment of the order it names. */
-export type PaymentRecord = { order: string; paid: true; event: {
+ * verified. Only this builder writes `paid: true`, and only for a sum
+ * above nothing: an amount of 0 or less (or one that is not a number)
+ * is recorded as not paid. The order file's own gate reads it as the
+ * payment of the order it names. */
+export type PaymentRecord = { order: string; paid: boolean; event: {
   id: string; amount: number; currency: "AED"; at: string } };
 
 export function paymentRecord(order: string, event: { id: string;
   amountFils: number }, at: string): PaymentRecord {
-  return { order, paid: true, event: { id: event.id,
+  return { order, paid: event.amountFils > 0, event: { id: event.id,
     amount: event.amountFils, currency: "AED", at } };
 }

@@ -21,7 +21,7 @@ vec3 c=vec3(0.);
 for(int i=0;i<5;i++){for(int j=0;j<5;j++){
 c+=texture2D(u_tex,uv+vec2(float(i)-2.,float(j)-2.)*vec2(.016,.02)).rgb;}}
 c=pow(c/25.,vec3(2.2))*1.3;
-return c*smoothstep(1.9,.2,length(p));}
+return c*(1.-smoothstep(.2,1.9,length(p)));}
 `;
 
 const MARCH = `${ENVPIC}
@@ -30,7 +30,7 @@ float t=u_time*.5;
 float d=length(p)-1.;
 float an=atan(p.z,p.x);
 float pm=smoothstep(.0,.4,length(p.xz));
-d+=k*sin(an*3.+p.y*2.4+t*1.2)*smoothstep(1.4,.2,abs(p.y))*pm;
+d+=k*sin(an*3.+p.y*2.4+t*1.2)*(1.-smoothstep(.2,1.4,abs(p.y)))*pm;
 d+=k*.5*sin(p.x*1.6+t)*sin(p.y*1.5-t*.8);
 d+=k*.25*sin(p.y*4.+an*2.-t*1.5)*pm;
 return d*.6;}
@@ -39,18 +39,18 @@ return normalize(e.xyy*sd(p+e.xyy,k)+e.yyx*sd(p+e.yyx,k)
 +e.yxy*sd(p+e.yxy,k)+e.xxx*sd(p+e.xxx,k));}
 float strip(float az,float at,float w){
 float d=abs(mod(az-at+3.14159,6.28318)-3.14159);
-return smoothstep(w,w*.4,d);}
+return (1.-smoothstep(w*.4,w,d));}
 vec3 env(vec3 d){
 if(u_hasTex>.5)return pic(d);
 float a=u_time*.4;
 float az=atan(d.x,d.z);
-float vert=smoothstep(-.35,-.1,d.y)*smoothstep(.95,.55,d.y);
+float vert=smoothstep(-.35,-.1,d.y)*(1.-smoothstep(.55,.95,d.y));
 vec3 s=mix(pal(1.)*.12,pal(1.)*.5+pal(2.)*.25,smoothstep(-.2,.9,d.y));
-s+=pal(1.)*.7*smoothstep(.12,.0,abs(d.y+.02));
+s+=pal(1.)*.7*(1.-smoothstep(.0,.12,abs(d.y+.02)));
 s+=mix(pal(3.),vec3(1.),.3)*strip(az,a,.34)*vert*2.6;
 s+=vec3(1.)*strip(az,a+2.1,.14)*vert*2.4;
 s+=mix(pal(2.),vec3(1.),.25)*strip(az,a+4.2,.3)*vert*2.2;
-s+=pal(4.)*smoothstep(.5,.0,length(d.xz))*smoothstep(.2,.95,d.y)*1.6;
+s+=pal(4.)*(1.-smoothstep(.0,.5,length(d.xz)))*smoothstep(.2,.95,d.y)*1.6;
 return s;}
 vec3 ray(vec2 p,out float cov,out vec3 rdo,float k){
 vec3 ro=vec3(0.,0.,3.7),rd=normalize(vec3(p,-2.3));
@@ -62,7 +62,7 @@ float tt=0.,md=9.;vec3 qm=ro;cov=0.;
 for(int i=0;i<44;i++){vec3 q=ro+rd*tt;float d=sd(q,k);
 if(d<md){md=d;qm=q;}
 if(d<.0015){cov=1.;qm=q;break;}tt+=d;if(tt>8.)break;}
-if(cov<.5)cov=smoothstep(.02,.0,md);
+if(cov<.5)cov=(1.-smoothstep(.0,.02,md));
 rdo=rd;return qm;}
 `;
 
@@ -72,8 +72,8 @@ if(u_hasTex>.5)return pic(d);
 float y=d.y*.5+.5;
 vec3 s=mix(pal(1.)*.12,pal(1.)*.6,smoothstep(.2,.5,y));
 s=mix(s,mix(pal(2.),vec3(1.),.5),smoothstep(.62,.95,y));
-s+=vec3(1.)*smoothstep(.2,.0,length(d.xy-vec2(-.55,.5)))*1.2;
-s+=mix(pal(3.),vec3(1.),.4)*smoothstep(.3,.0,length(d.xy-vec2(.7,.1)));
+s+=vec3(1.)*(1.-smoothstep(.0,.2,length(d.xy-vec2(-.55,.5))))*1.2;
+s+=mix(pal(3.),vec3(1.),.4)*(1.-smoothstep(.0,.3,length(d.xy-vec2(.7,.1))));
 return s;}
 void main(){
 vec2 p=(gl_FragCoord.xy*2.-u_res)/min(u_res.x,u_res.y);

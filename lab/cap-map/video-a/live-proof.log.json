@@ -1,0 +1,23 @@
+[
+ {
+  "name": "portrait",
+  "endpoint": "google/nano-banana-3",
+  "usdMillionths": 57255,
+  "bytes": 2051255,
+  "id": "01a29532-eedd-7841-ae53-9cae23cc6aa8"
+ },
+ {
+  "name": "shot1-speaks",
+  "endpoint": "alibaba/happy-wan/image-to-video",
+  "usdMillionths": 200000,
+  "bytes": 2487807,
+  "id": "01a29533-18a2-78e0-8838-dc982be54e87"
+ },
+ {
+  "name": "shot2-same-face",
+  "endpoint": "alibaba/happy-wan/reference-to-video",
+  "usdMillionths": 200000,
+  "bytes": 1715501,
+  "id": "01a29534-a5dc-7df1-9b94-4198bff63960"
+ }
+]

@@ -19,6 +19,7 @@ import type { ProdHost } from "./build";
 import { pgRecords } from "./kv";
 import { applyPayments, recordVerifiedPayment } from "./runner-orders";
 import type { RunnerWiring } from "./runner-steps";
+import { openWebsiteOrder } from "./website-open";
 import { readSocialForm } from "./social-form";
 import { socialBookPorts } from "./social-ports";
 import { jobsEnv } from "./runner-steps";
@@ -94,7 +95,7 @@ OrderMachine {
   return { id: "ads", owns: (_c, _o, service) => service === "paid-social",
     async paid(p) {
       await openAdsOrder(env(), { client: p.client, order: p.order,
-        at: p.at, event: p.event.id });
+        at: p.at, event: p.event });
       const ran = await adsOrderJobs(env(), ports, p.client, p.at);
       return { ok: true, ...(ran[0] ? { first: ran[0].slot } : {}) };
     } };
@@ -111,8 +112,15 @@ export async function machinesOf(h: ProdHost, w: RunnerWiring,
   if (w.order) out.push({ id: "website",
     owns: (_c, _o, v) => v.startsWith("web"),
     async paid(p) {
+      // the paid order's file is opened from its signed intake first
+      // (WL-1); the payment is kept either way (WL-2)
+      const dir = w.env?.MARKETING_ORDERS_DIR;
       await recordVerifiedPayment(h.db, p);
+      const open = dir ? await openWebsiteOrder(h, w.order!, dir, p)
+        : undefined;
       await applyPayments(h.db, w.order!.files);
+      if (open && !open.ok) return { ok: true,
+        message: `website: ${open.message}` };
       const ran = await run(p.client, p.at);
       return { ok: true, ...(ran[0] ? { first: ran[0] } : {}) };
     } });
@@ -162,19 +170,30 @@ export function orderStarter(h: ProdHost, machines: OrderMachine[]) {
   return async (client: string, order: string): Promise<Started> => {
     const o = await h.ports.store.get(client, "signup-order", order);
     const service = o.ok ? o.record.service ?? "" : "";
-    // only the verified event the call-back settled counts (4qx): its
-    // record is the one `signup-payment`; with none, nothing is paid
+    // only the verified events the call-back settled count (4qx): the
+    // record is `signup-payment`; with none, nothing is paid. An order
+    // may be paid in more than one event (a part, then the rest): each
+    // distinct event is applied, once, by its id.
     const pays = await h.ports.store.list(client, "signup-payment",
       (x) => x.order === order && x.kind === "paid");
-    const ev = pays.ok ? pays.records[0]?.record : undefined;
+    const seen = new Set<string>();
+    const events = (pays.ok ? pays.records : []).map((r) => r.record)
+      .filter((e) => !seen.has(e.id) && !!seen.add(e.id));
     for (const m of machines) {
       if (!await m.owns(client, order, service)) continue;
-      if (!ev) return { ok: true, message: "no verified payment event "
-        + "is on record for this order: nothing is paid" };
-      const r = await m.paid({ client, order, at: h.time.iso(),
-        event: { id: ev.id, amountFils: ev.amountFils } });
-      return r.ok ? { ok: true, ...(r.message ? { message: r.message }
-        : {}) } : { ok: false, message: r.message ?? "not started" };
+      if (events.length === 0) return { ok: true, message: "no verified "
+        + "payment event is on record for this order: nothing is paid" };
+      let first: string | undefined;
+      const said: string[] = [];
+      for (const ev of events) {
+        const r = await m.paid({ client, order, at: h.time.iso(),
+          event: { id: ev.id, amountFils: ev.amountFils } });
+        if (!r.ok) return { ok: false, message: r.message ?? "not started" };
+        first ??= r.first;
+        if (r.message) said.push(r.message);
+      }
+      return { ok: true, ...(first ? { first } : {}),
+        ...(said.length ? { message: said.join("; ") } : {}) };
     }
     return { ok: true, message: `${service || order}: no order machine `
       + "is joined for it on this host" };

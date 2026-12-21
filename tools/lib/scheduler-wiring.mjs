@@ -16,7 +16,6 @@ import { CLIENT_STEPS } from
   '../../packages/worker-service/src/order-steps.ts';
 import { orderIsPaid } from './order-wiring.mjs';
 import { websiteOrderPort } from './website-order-port.mjs';
-import { gatedFetch } from './usage.mjs';
 
 /** `host` is a file host (ports.store); `folder` holds the outbox and
  * the scheduler's records. `http` and `resolver` default to the real
@@ -53,6 +52,12 @@ export function schedulerDeps({ host, folder, builds, now, http,
   };
 }
 
+/** The job number the order's reminders, rounds and approval are filed
+ * under (WL-14): the file's `jobNumber`, never its kind (`client`). */
+const jobOf = (o) => (typeof o.jobNumber === 'string' && o.jobNumber
+  ? { job: o.jobNumber } : typeof o.job === 'string' ? { job: o.job }
+    : {});
+
 /** The order watch over the real website-order flow (LEDGER 4rg):
  * `files` maps a client to { orderId: path of its order file }. The
  * step, paid and job come from the flow's own functions and the order
@@ -68,7 +73,7 @@ export function flowWatch({ store, records, files }) {
       facts: async (c, id) => {
         const o = JSON.parse(fs.readFileSync(files(c)[id], 'utf8'));
         return { paid: orderIsPaid(o),
-          ...(typeof o.job === 'string' ? { job: o.job } : {}) };
+          ...jobOf(o) };
       },
     } });
 }

@@ -438,21 +438,22 @@
   ]},
   {"file":
    "bilingual-lockup-small.md",
-   "hash":"5960294da2",
+   "hash":"966674c8aa",
    "tags":[
    "lockup","arabic","names","latin","small","stem","wide","side"
   ],"sections":[
    [1,1,"Framework: the bilingual lockup that holds at 80 px wide"],
    [5,2,"When to use"],
-   [13,2,"The two lockups"],
-   [24,2,"Rules"],
-   [49,2,"The measured checks"],
-   [70,2,"Worked mini-example"],
-   [78,2,"Failure modes"],
-   [86,2,"What the standards add, read 14 Dec 2026"],
-   [105,2,"Methods the best specialists use"],
-   [117,2,"Traps"],
-   [125,2,"Choosing"]
+   [13,2,"Requests that sit outside the lockup"],
+   [29,2,"The two lockups"],
+   [40,2,"Rules"],
+   [65,2,"The measured checks"],
+   [86,2,"Worked mini-example"],
+   [94,2,"Failure modes"],
+   [102,2,"What the standards add, read 14 Dec 2026"],
+   [121,2,"Methods the best specialists use"],
+   [133,2,"Traps"],
+   [141,2,"Choosing"]
   ]},
   {"file":
    "brand-architecture.md",
@@ -747,19 +748,19 @@
   ]},
   {"file":
    "rights-and-fonts.md",
-   "hash":"1b4eb118a2",
+   "hash":"d6fbbdf1eb",
    "tags":[
-   "face","licence","logo","fonts","mark","outlining","artwork","read"
+   "face","licence","logo","mark","fonts","outlining","artwork","read"
   ],"sections":[
    [1,1,"Framework: rights, fonts and generated images"],
    [5,2,"When to use"],
    [10,2,"Rules"],
-   [30,2,"A print licence is not a logo licence"],
-   [44,2,"What the open licence says, read 14 Dec 2026"],
-   [64,2,"Choosing"],
-   [78,2,"How"],
-   [85,2,"Worked mini-example"],
-   [90,2,"Failure modes"]
+   [32,2,"A print licence is not a logo licence"],
+   [46,2,"What the open licence says, read 14 Dec 2026"],
+   [66,2,"Choosing"],
+   [80,2,"How"],
+   [87,2,"Worked mini-example"],
+   [92,2,"Failure modes"]
   ]},
   {"file":
    "stakeholders-and-sponsors.md",

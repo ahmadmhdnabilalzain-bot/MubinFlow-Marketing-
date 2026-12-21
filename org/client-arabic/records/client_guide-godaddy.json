@@ -1,15 +1,14 @@
 {
  "version": 1,
- "tier": "tools",
  "subject": "client:guide-godaddy",
  "textHash": [
-  "e39cd011cfef0c0cdd8353b72e2f2af74e87244512d093c36f9c",
-  "ae65ac9308fa"
+  "efe4a516c59dfe6106c2d40667a77bca46acf513c02f331b9a44",
+  "34fb694d2a09"
  ],
  "lines": [
   {
    "id": "client.guide-godaddy.title",
-   "ar": "GoDaddy: توجيه اسم النطاق إلى موقعك الإلكتروني",
+   "ar": "‏GoDaddy: توجيه اسم النطاق إلى موقعك الإلكتروني",
    "en": "GoDaddy: point your domain name to your website"
   },
   {
@@ -30,7 +29,7 @@
   {
    "id": "client.guide-godaddy.s1",
    "ar": [
-    "سجّل الدخول إلى `Domain Portfolio` في حسابك لدى ",
+    "سجّل الدخول إلى «Domain Portfolio» في حسابك لدى ",
     "GoDaddy."
    ],
    "en": "Sign in to your GoDaddy `Domain Portfolio`."
@@ -38,8 +37,8 @@
   {
    "id": "client.guide-godaddy.s2",
    "ar": [
-    "اختر اسم النطاق لفتح `Domain Settings`، ثم اختر ",
-    "`DNS`."
+    "اختر اسم النطاق لفتح «Domain Settings»، ثم اختر ",
+    "«DNS»."
    ],
    "en": [
     "Select your domain name to open `Domain Settings`, ",
@@ -61,9 +60,9 @@
   {
    "id": "client.guide-godaddy.s4",
    "ar": [
-    "اختر `Add New Record` ثم اختر النوع `A`. أدخل `@` ",
-    "في خانة `Name` والعنوان الذي زوّدتك به جهة ",
-    "الاستضافة في خانة `Value`."
+    "اختر «Add New Record» ثم اختر `A` في خانة «Type». ",
+    "أدخل `@` في خانة «Name» والعنوان الذي زوّدتك به جهة ",
+    "الاستضافة في خانة «Value»."
    ],
    "en": [
     "Select `Add New Record` and choose `A` as the ",
@@ -74,9 +73,9 @@
   {
    "id": "client.guide-godaddy.s5",
    "ar": [
-    "اختر `Add New Record` مرة أخرى ثم اختر `CNAME`. ",
-    "أدخل `www` في خانة `Name` والاسم الذي زوّدتك به جهة ",
-    "الاستضافة في خانة `Value`."
+    "اختر «Add New Record» مرة أخرى ثم اختر `CNAME`. ",
+    "أدخل `www` في خانة «Name» والاسم الذي زوّدتك به جهة ",
+    "الاستضافة في خانة «Value»."
    ],
    "en": [
     "Select `Add New Record` again and choose `CNAME`. ",
@@ -87,7 +86,7 @@
   {
    "id": "client.guide-godaddy.s6",
    "ar": [
-    "اختر `Save`. وإذا طلبت GoDaddy رمز تحقق فأدخل الرمز ",
+    "اختر «Save». وإذا طلبت GoDaddy رمز تحقق فأدخل الرمز ",
     "الذي ترسله إليك."
    ],
    "en": [
@@ -110,7 +109,7 @@
    "id": "client.guide-godaddy.n1",
    "ar": [
     "لكي يفتح `www` الصفحة نفسها التي يفتحها الاسم ",
-    "الرئيس، استخدم `@` قيمةً لسجل `www`."
+    "الرئيس، أدخل `@` في خانة «Value» لسجل `www`."
    ],
    "en": [
     "To make `www` open the same page as your main name, ",
@@ -133,67 +132,407 @@
    ]
   }
  ],
- "date": "2026-12-20",
- "tools": [
+ "date": "2026-12-20T22:15:36.275Z",
+ "verdict": "approved",
+ "rounds": [
   {
-   "tool": "hunspell",
-   "version": "Hunspell 1.7.2, ar_AE dictionary 7aeb03467039",
-   "ran": true,
-   "findings": 0
-  },
-  {
-   "tool": "languagetool",
-   "version": "LanguageTool 6.6",
-   "ran": true,
-   "findings": 1
-  },
-  {
-   "tool": "camel",
-   "version": [
-    "camel-tools 1.6.0; morphology-db-msa-r13 0.4.0, ",
-    "disambig-mle-calima-msa-r13 0.2.5, ",
-    "dialectid-model26 1.1.2"
+   "n": 0,
+   "textHash": [
+    "eeb32f9fcd0ff5e6ad8a1f69b7b0bf3c911b08e93693f9dc03db",
+    "d54471640517"
    ],
-   "ran": true,
-   "findings": 4
-  }
- ],
- "findings": [
-  {
-   "tool": "languagetool",
-   "line": "client.guide-godaddy.n1",
-   "excerpt": "نفسها التي",
-   "message": "gender_0010_alladhi: هل تقصد \"نفسها الذي\"?",
-   "fix": "نفسها الذي",
-   "clearedBecause": "correct: التي follows a non-human plural"
+   "engineFaults": [],
+   "tools": [
+    {
+     "tool": "languagetool",
+     "ran": true,
+     "findings": [
+      {
+       "source": "languagetool",
+       "line": "client.guide-godaddy.n1",
+       "excerpt": "نفسها التي",
+       "message": "gender_0010_alladhi: هل تقصد \"نفسها الذي\"?\n      ",
+       "fix": "نفسها الذي",
+       "ref": "F1"
+      }
+     ]
+    },
+    {
+     "tool": "camel",
+     "ran": true,
+     "findings": [
+      {
+       "source": "camel",
+       "line": "client.guide-godaddy.intro",
+       "excerpt": "خوادم",
+       "message": "unknown to the lexicon of Modern Standard Arabic",
+       "ref": "F2"
+      },
+      {
+       "source": "camel",
+       "line": "client.guide-godaddy.n2",
+       "excerpt": "خوادم",
+       "message": "unknown to the lexicon of Modern Standard Arabic",
+       "ref": "F3"
+      },
+      {
+       "source": "camel",
+       "line": "client.guide-godaddy.n2",
+       "excerpt": "خوادم",
+       "message": "unknown to the lexicon of Modern Standard Arabic",
+       "ref": "F4"
+      },
+      {
+       "source": "camel",
+       "line": "client.guide-godaddy.n2",
+       "excerpt": "هذه الخطوات",
+       "message": "agreement: number does not agree",
+       "ref": "F5"
+      }
+     ]
+    }
+   ],
+   "reviews": [
+    {
+     "role": "editor",
+     "seat": "arabic-editor",
+     "model": "claude-sonnet-5-5",
+     "verdict": "faults",
+     "faults": [
+      {
+       "line": "client.guide-godaddy.s2",
+       "fault": [
+        "`DNS` is the name of a tab on the provider's ",
+        "screen, so house rules require « » around it, and ",
+        "the line puts it in backticks."
+       ],
+       "fix": [
+        "اختر اسم النطاق لفتح «Domain Settings»، ثم اختر ",
+        "«DNS»."
+       ]
+      }
+     ],
+     "clears": [
+      {
+       "ref": "F1",
+       "because": [
+        "\"نفسها التي\" is correct. \"الصفحة\" is feminine ",
+        "singular, so the relative pronoun \"التي\" agrees; ",
+        "the suggested \"الذي\" would be wrong."
+       ]
+      },
+      {
+       "ref": "F2",
+       "because": [
+        "\"خوادم\" is the standard plural of \"خادم\". The ",
+        "lexicon gap is a tool limitation."
+       ]
+      },
+      {
+       "ref": "F3",
+       "because": "Same as F2; the word is correct."
+      },
+      {
+       "ref": "F4",
+       "because": "Same as F2; the word is correct."
+      },
+      {
+       "ref": "F5",
+       "because": [
+        "\"تنطبق هذه الخطوات\" is correct. A non-human plural ",
+        "takes a feminine singular verb and \"هذه\", so the ",
+        "agreement is right."
+       ]
+      }
+     ],
+     "at": "2026-12-20T22:13:51.191Z"
+    }
+   ],
+   "rewrittenBy": {
+    "seat": "writer",
+    "model": "claude-sonnet-5-5"
+   }
   },
   {
-   "tool": "camel",
-   "line": "client.guide-godaddy.intro",
-   "excerpt": "خوادم",
-   "message": "unknown to the lexicon of Modern Standard Arabic",
-   "clearedBecause": "correct form; not in the CAMeL lexicon"
+   "n": 1,
+   "textHash": [
+    "bad0578985d4565fd8c7dd406c73e40eee5cae5c9d7c65e6d3d7",
+    "d4fb18f9d840"
+   ],
+   "engineFaults": [],
+   "tools": [
+    {
+     "tool": "languagetool",
+     "ran": true,
+     "findings": [
+      {
+       "source": "languagetool",
+       "line": "client.guide-godaddy.n1",
+       "excerpt": "نفسها التي",
+       "message": "gender_0010_alladhi: هل تقصد \"نفسها الذي\"?\n      ",
+       "fix": "نفسها الذي",
+       "ref": "F1"
+      }
+     ]
+    },
+    {
+     "tool": "camel",
+     "ran": true,
+     "findings": [
+      {
+       "source": "camel",
+       "line": "client.guide-godaddy.intro",
+       "excerpt": "خوادم",
+       "message": "unknown to the lexicon of Modern Standard Arabic",
+       "ref": "F2"
+      },
+      {
+       "source": "camel",
+       "line": "client.guide-godaddy.n2",
+       "excerpt": "خوادم",
+       "message": "unknown to the lexicon of Modern Standard Arabic",
+       "ref": "F3"
+      },
+      {
+       "source": "camel",
+       "line": "client.guide-godaddy.n2",
+       "excerpt": "خوادم",
+       "message": "unknown to the lexicon of Modern Standard Arabic",
+       "ref": "F4"
+      },
+      {
+       "source": "camel",
+       "line": "client.guide-godaddy.n2",
+       "excerpt": "هذه الخطوات",
+       "message": "agreement: number does not agree",
+       "ref": "F5"
+      }
+     ]
+    }
+   ],
+   "reviews": [
+    {
+     "role": "editor",
+     "seat": "arabic-editor",
+     "model": "claude-sonnet-5-5",
+     "verdict": "faults",
+     "faults": [
+      {
+       "line": "client.guide-godaddy.s4",
+       "fault": [
+        "\"النوع\" translates the `Type` field name, which is ",
+        "a label on GoDaddy's screen and must be written in ",
+        "Latin letters inside « »."
+       ],
+       "fix": [
+        "اختر «Add New Record» ثم اختر `A` في خانة «Type». ",
+        "أدخل `@` في خانة «Name» والعنوان الذي زوّدتك به جهة ",
+        "الاستضافة في خانة «Value»."
+       ]
+      },
+      {
+       "line": "client.guide-godaddy.n1",
+       "fault": [
+        "\"قيمةً\" translates the `Value` field name, which is ",
+        "a label on the screen and must stay in Latin ",
+        "letters inside « »."
+       ],
+       "fix": [
+        "لكي يفتح `www` الصفحة نفسها التي يفتحها الاسم ",
+        "الرئيس، أدخل `@` في خانة «Value» لسجل `www`."
+       ]
+      }
+     ],
+     "clears": [
+      {
+       "ref": "F1",
+       "because": [
+        "\"الصفحة نفسها التي\" is correct, because \"التي\" ",
+        "agrees with the feminine \"الصفحة\" and not with ",
+        "\"نفسها\". The suggested \"الذي\" would be wrong."
+       ]
+      },
+      {
+       "ref": "F2",
+       "because": [
+        "\"خوادم\" is a regular broken plural of \"خادم\" and ",
+        "the standard Arabic term for servers, so the tool's ",
+        "lexicon simply lacks it."
+       ]
+      },
+      {
+       "ref": "F3",
+       "because": "the same correct plural \"خوادم\"."
+      },
+      {
+       "ref": "F4",
+       "because": "the same correct plural \"خوادم\"."
+      },
+      {
+       "ref": "F5",
+       "because": [
+        "\"هذه الخطوات\" is correct, because a plural of a ",
+        "non-human noun takes the feminine singular ",
+        "demonstrative \"هذه\"."
+       ]
+      }
+     ],
+     "at": "2026-12-20T22:14:33.536Z"
+    }
+   ],
+   "rewrittenBy": {
+    "seat": "writer",
+    "model": "claude-sonnet-5-5"
+   }
   },
   {
-   "tool": "camel",
-   "line": "client.guide-godaddy.n2",
-   "excerpt": "خوادم",
-   "message": "unknown to the lexicon of Modern Standard Arabic",
-   "clearedBecause": "correct form; not in the CAMeL lexicon"
-  },
-  {
-   "tool": "camel",
-   "line": "client.guide-godaddy.n2",
-   "excerpt": "خوادم",
-   "message": "unknown to the lexicon of Modern Standard Arabic",
-   "clearedBecause": "correct form; not in the CAMeL lexicon"
-  },
-  {
-   "tool": "camel",
-   "line": "client.guide-godaddy.n2",
-   "excerpt": "هذه الخطوات",
-   "message": "agreement: number does not agree",
-   "clearedBecause": "correct: a non-human plural takes هذه"
+   "n": 2,
+   "textHash": [
+    "efe4a516c59dfe6106c2d40667a77bca46acf513c02f331b9a44",
+    "34fb694d2a09"
+   ],
+   "engineFaults": [],
+   "tools": [
+    {
+     "tool": "languagetool",
+     "ran": true,
+     "findings": [
+      {
+       "source": "languagetool",
+       "line": "client.guide-godaddy.n1",
+       "excerpt": "نفسها التي",
+       "message": "gender_0010_alladhi: هل تقصد \"نفسها الذي\"?\n      ",
+       "fix": "نفسها الذي",
+       "ref": "F1"
+      }
+     ]
+    },
+    {
+     "tool": "camel",
+     "ran": true,
+     "findings": [
+      {
+       "source": "camel",
+       "line": "client.guide-godaddy.intro",
+       "excerpt": "خوادم",
+       "message": "unknown to the lexicon of Modern Standard Arabic",
+       "ref": "F2"
+      },
+      {
+       "source": "camel",
+       "line": "client.guide-godaddy.n2",
+       "excerpt": "خوادم",
+       "message": "unknown to the lexicon of Modern Standard Arabic",
+       "ref": "F3"
+      },
+      {
+       "source": "camel",
+       "line": "client.guide-godaddy.n2",
+       "excerpt": "خوادم",
+       "message": "unknown to the lexicon of Modern Standard Arabic",
+       "ref": "F4"
+      },
+      {
+       "source": "camel",
+       "line": "client.guide-godaddy.n2",
+       "excerpt": "هذه الخطوات",
+       "message": "agreement: number does not agree",
+       "ref": "F5"
+      }
+     ]
+    }
+   ],
+   "reviews": [
+    {
+     "role": "editor",
+     "seat": "arabic-editor",
+     "model": "claude-sonnet-5-5",
+     "verdict": "pass",
+     "faults": [],
+     "clears": [
+      {
+       "ref": "F1",
+       "because": [
+        "false alarm. \"الصفحة\" is feminine, so \"الصفحة نفسها ",
+        "التي\" is correct, and the suggested \"نفسها الذي\" ",
+        "would be wrong."
+       ]
+      },
+      {
+       "ref": "F2",
+       "because": [
+        "\"خوادم\" is the correct plural of \"خادم\", and the ",
+        "lexicon simply lacks it."
+       ]
+      },
+      {
+       "ref": "F3",
+       "because": "same as F2, a valid MSA plural."
+      },
+      {
+       "ref": "F4",
+       "because": "same as F2, a valid MSA plural."
+      },
+      {
+       "ref": "F5",
+       "because": [
+        "\"تنطبق هذه الخطوات\" is correct. \"هذه\" and the ",
+        "feminine singular verb are the normal agreement for ",
+        "a non-human plural."
+       ]
+      }
+     ],
+     "at": "2026-12-20T22:15:12.400Z"
+    },
+    {
+     "role": "second",
+     "seat": "arabic-second",
+     "model": "claude-opus-5-5",
+     "verdict": "pass",
+     "faults": [],
+     "clears": [
+      {
+       "ref": "F1",
+       "because": [
+        "«التي» refers to «الصفحة», which is feminine ",
+        "singular. The agreement is correct, and «الذي» ",
+        "would be wrong."
+       ]
+      },
+      {
+       "ref": "F2",
+       "because": [
+        "«خوادم» is the standard Modern Standard Arabic ",
+        "broken plural of «خادم», meaning \"server\". The word ",
+        "is simply missing from the lexicon."
+       ]
+      },
+      {
+       "ref": "F3",
+       "because": [
+        "same word as F2, in «خوادم أسماء». It is correct ",
+        "Modern Standard Arabic."
+       ]
+      },
+      {
+       "ref": "F4",
+       "because": [
+        "same word as F2, in its second use in «خوادم ",
+        "الأسماء». It is correct Modern Standard Arabic."
+       ]
+      },
+      {
+       "ref": "F5",
+       "because": [
+        "a plural of things that are not people takes a ",
+        "feminine singular demonstrative. So «هذه الخطوات» ",
+        "agrees correctly."
+       ]
+      }
+     ],
+     "at": "2026-12-20T22:15:36.275Z"
+    }
+   ]
   }
  ]
 }

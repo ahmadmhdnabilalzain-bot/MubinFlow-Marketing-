@@ -94,7 +94,8 @@ describe("an order without its form record", () => {
       const { h, ads } = await rig();
       await adsFormStore(h.db, h.time.iso).save(CLIENT, ORDER, FIELDS);
       await openAdsOrder(ads.env(), { client: CLIENT, order: ORDER,
-        at: h.time.iso() }, false);
+        at: h.time.iso(),
+        event: { id: "evt-ads-1", amountFils: 90000 } }, false);
       expect(await ads.ports.order.orders(CLIENT)).toEqual([ORDER]);
       const c = await ads.ports.order.config(CLIENT, ORDER);
       expect(c.form?.adBudget.monthlyAed).toBe(3000);
@@ -121,7 +122,8 @@ describe("the client's acts", () => {
     async () => {
       const { h, records, ads } = await rig();
       await openAdsOrder(ads.env(), { client: CLIENT, order: ORDER,
-        at: h.time.iso() }, false);
+        at: h.time.iso(),
+        event: { id: "evt-ads-1", amountFils: 90000 } }, false);
       const seat = { client: CLIENT, name: "Noor" };
       const a = { kind: "approve-creative" as const, creative: "cr-meta" };
       expect(await actAds(h, seat, ORDER, a)).toEqual({ ok: true });
@@ -147,7 +149,7 @@ describe("the Meta build's inputs", () => {
   it("a creative with no Facebook post is a named hold", async () => {
     const { h, records, ads } = await rig();
     await openAdsOrder(ads.env(), { client: CLIENT, order: ORDER,
-      at: h.time.iso() }, false);
+      at: h.time.iso(), event: { id: "evt-1" } }, false);
     await adsFormStore(h.db, h.time.iso).save(CLIENT, ORDER, FIELDS);
     const inputs = metaInputsOf(h);
     const none = await inputs(CLIENT, ORDER, p, [cr]);

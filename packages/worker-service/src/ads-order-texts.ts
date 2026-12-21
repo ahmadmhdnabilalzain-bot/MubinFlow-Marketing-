@@ -14,7 +14,7 @@ export const linkAccounts = (links: string[]): Words => ({
   en: "To start, link your own ad accounts with one tap each: "
     + `${links.join(", ")}. We never ask for a password.`,
   ar: "للبدء، اربطوا حساباتكم الإعلانية الخاصة بنقرة واحدة لكل حساب: "
-    + `${links.join("، ")}. لا نطلب كلمة مرور أبداً.` });
+    + `${links.join("، ")}. لا نطلب كلمة مرور أبدًا.` });
 
 export const payFirst = (): Words => ({
   en: "Your ads service starts once the payment is made. Nothing is "
@@ -27,7 +27,7 @@ export const silenceReminder = (by: string): Words => ({
     + `${by} the wording goes ahead as shown. The money is never `
     + "approved this way: you approve it yourself.",
   ar: `إعلاناتكم بانتظاركم. إن لم نسمع منكم قبل ${by} نعتمد الصياغة `
-    + "كما عُرضت. أما المبلغ فلا يُعتمد بهذه الطريقة أبداً: أنتم من "
+    + "كما عُرضت. أما المبلغ فلا يُعتمد بهذه الطريقة أبدًا: أنتم من "
     + "توافقون عليه." });
 
 export const moneyAsk = (total: number, daily: number): Words => ({
@@ -36,15 +36,15 @@ export const moneyAsk = (total: number, daily: number): Words => ({
     + "per platform. It is your own budget, paid to the platforms. "
     + "Nothing is spent until you approve.",
   ar: "حملاتكم جاهزة ومتوقفة. لبدئها ادخلوا ووافقوا على "
-    + `${total} درهماً إجمالاً، وبحد أقصى ${daily} درهماً يومياً لكل `
+    + `${total} درهمًا إجمالًا، وبحد أقصى ${daily} درهمًا يوميًا لكل `
     + "منصة. هذه ميزانيتكم الخاصة وتُدفع للمنصات. لن يُصرف شيء قبل "
     + "موافقتكم." });
 
 export const launched = (total: number): Words => ({
   en: `Your campaigns have started within the AED ${total} you approved. `
     + "They pause by themselves at that amount.",
-  ar: `بدأت حملاتكم ضمن ${total} درهماً التي وافقتم عليها. تتوقف `
-    + "تلقائياً عند هذا المبلغ." });
+  ar: `بدأت حملاتكم ضمن ${total} درهمًا التي وافقتم عليها. تتوقف `
+    + "تلقائيًا عند هذا المبلغ." });
 
 export const held = (): Words => ({
   en: "We could not finish a step of your ads set-up and are fixing it. "
@@ -75,6 +75,6 @@ export const notYours = (platform: string): Words => {
     en: `The ${n.en} ad account you linked is not one of your own, so `
       + "we have not used it and nothing is started or spent. Please "
       + "link an ad account that belongs to you.",
-    ar: `حساب إعلانات ${n.ar} الذي ربطتموه ليس حساباً خاصاً بكم، لذلك `
+    ar: `حساب إعلانات ${n.ar} الذي ربطتموه ليس حسابًا خاصًا بكم، لذلك `
       + "لم نستخدمه ولم يبدأ أو يُصرف شيء. يرجى ربط حساب إعلانات يخصكم." };
 };

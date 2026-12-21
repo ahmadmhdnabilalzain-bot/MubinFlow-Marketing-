@@ -24,7 +24,7 @@
   },
   {
    "id": "HANDOVER.md",
-   "rules": 10,
+   "rules": 12,
    "kinds": "all",
    "words": [
     "Rule 4uw: the lead pushes this file at least every 30 ",
@@ -14932,6 +14932,21 @@
    ]
   },
   {
+   "id": "org/client-arabic/groups/ads-order.json",
+   "rules": 3,
+   "kinds": "all",
+   "words": [
+    "\"{links}. We never ask for a password.\" ⏎ \"{daily} a day ",
+    "at most per platform. It is your own \","
+   ],
+   "check": "review",
+   "reasonKey": "guidance",
+   "reason": [
+    "guidance to an agent: the door hands it over (tested), and ",
+    "whether the work obeys it is judged by the reviewers"
+   ]
+  },
+  {
    "id": "org/client-arabic/groups/guide-check.json",
    "rules": 1,
    "kinds": "all",
@@ -15037,6 +15052,65 @@
    ]
   },
   {
+   "id": "org/client-arabic/groups/social.json",
+   "rules": 2,
+   "kinds": "all",
+   "words": [
+    "\"We make your content; we do not post it.\" ⏎ \"We make your ",
+    "content; we do not post it. Every post is \","
+   ],
+   "check": "review",
+   "reasonKey": "guidance",
+   "reason": [
+    "guidance to an agent: the door hands it over (tested), and ",
+    "whether the work obeys it is judged by the reviewers"
+   ]
+  },
+  {
+   "id": "org/client-arabic/records/client_ads-order.tools.json",
+   "rules": 3,
+   "kinds": "all",
+   "words": [
+    "\"each: {links}. We never ask for a password.\" ⏎ \"{daily} a ",
+    "day at most per platform. It is your own \","
+   ],
+   "check": "review",
+   "reasonKey": "guidance",
+   "reason": [
+    "guidance to an agent: the door hands it over (tested), and ",
+    "whether the work obeys it is judged by the reviewers"
+   ]
+  },
+  {
+   "id": "org/client-arabic/records/client_ads.json",
+   "rules": 4,
+   "kinds": "all",
+   "words": [
+    "\"the rewrite changed a word that must not differ: A \", ⏎ ",
+    "\"word that must not differ differs: ايام الايام.\""
+   ],
+   "check": "review",
+   "reasonKey": "guidance",
+   "reason": [
+    "guidance to an agent: the door hands it over (tested), and ",
+    "whether the work obeys it is judged by the reviewers"
+   ]
+  },
+  {
+   "id": "org/client-arabic/records/client_delay.json",
+   "rules": 1,
+   "kinds": "all",
+   "words": [
+    "\"rule 5) refuses this pattern. \\\"قصير\\\" also matches \","
+   ],
+   "check": "review",
+   "reasonKey": "guidance",
+   "reason": [
+    "guidance to an agent: the door hands it over (tested), and ",
+    "whether the work obeys it is judged by the reviewers"
+   ]
+  },
+  {
    "id": "org/client-arabic/records/client_guide-check.json",
    "rules": 1,
    "kinds": "all",
@@ -15051,7 +15125,24 @@
    ]
   },
   {
-   "id": "org/client-arabic/records/client_guide-cloudflare-pages.json",
+   "id": "org/client-arabic/records/client_guide-check.tools.json",
+   "rules": 1,
+   "kinds": "all",
+   "words": [
+    "\"Do not worry if it does not work at once. Waiting \","
+   ],
+   "check": "review",
+   "reasonKey": "guidance",
+   "reason": [
+    "guidance to an agent: the door hands it over (tested), and ",
+    "whether the work obeys it is judged by the reviewers"
+   ]
+  },
+  {
+   "id": [
+    "org/client-arabic/records/client_guide-cloudflare-pages.",
+    "tools.json"
+   ],
    "rules": 1,
    "kinds": "all",
    "words": [
@@ -15065,7 +15156,7 @@
    ]
   },
   {
-   "id": "org/client-arabic/records/client_guide-cpanel.json",
+   "id": "org/client-arabic/records/client_guide-cpanel.tools.json",
    "rules": 1,
    "kinds": "all",
    "words": [
@@ -15079,7 +15170,7 @@
    ]
   },
   {
-   "id": "org/client-arabic/records/client_guide-github-pages.json",
+   "id": "org/client-arabic/records/client_guide-github-pages.tools.json",
    "rules": 1,
    "kinds": "all",
    "words": [
@@ -15093,7 +15184,7 @@
    ]
   },
   {
-   "id": "org/client-arabic/records/client_guide-https.json",
+   "id": "org/client-arabic/records/client_guide-https.tools.json",
    "rules": 1,
    "kinds": "all",
    "words": [
@@ -15113,6 +15204,79 @@
    "words": [
     "\"en\": \"1. I do not have a domain name yet\" ⏎ \"help pages. ",
     "We do not endorse any provider named \","
+   ],
+   "check": "review",
+   "reasonKey": "guidance",
+   "reason": [
+    "guidance to an agent: the door hands it over (tested), and ",
+    "whether the work obeys it is judged by the reviewers"
+   ]
+  },
+  {
+   "id": "org/client-arabic/records/client_guide-start.tools.json",
+   "rules": 4,
+   "kinds": "all",
+   "words": [
+    "\"en\": \"1. I do not have a domain name yet\" ⏎ \"help pages. ",
+    "We do not endorse any provider named \","
+   ],
+   "check": "review",
+   "reasonKey": "guidance",
+   "reason": [
+    "guidance to an agent: the door hands it over (tested), and ",
+    "whether the work obeys it is judged by the reviewers"
+   ]
+  },
+  {
+   "id": "org/client-arabic/records/client_guide-vercel.json",
+   "rules": 1,
+   "kinds": "all",
+   "words": [
+    "\"wrongly turn the line into an order: \\\"do not be \","
+   ],
+   "check": "review",
+   "reasonKey": "guidance",
+   "reason": [
+    "guidance to an agent: the door hands it over (tested), and ",
+    "whether the work obeys it is judged by the reviewers"
+   ]
+  },
+  {
+   "id": "org/client-arabic/records/client_refusal.json",
+   "rules": 1,
+   "kinds": "all",
+   "words": [
+    "\"which the ambition rule (4rb) refuses in Arabic \","
+   ],
+   "check": "review",
+   "reasonKey": "guidance",
+   "reason": [
+    "guidance to an agent: the door hands it over (tested), and ",
+    "whether the work obeys it is judged by the reviewers"
+   ]
+  },
+  {
+   "id": "org/client-arabic/records/client_search.tools.json",
+   "rules": 6,
+   "kinds": "all",
+   "words": [
+    "\"Break the loop: each old address must end at one \", ⏎ ",
+    "\"Each version must list itself and all others, with \","
+   ],
+   "check": "review",
+   "reasonKey": "guidance",
+   "reason": [
+    "guidance to an agent: the door hands it over (tested), and ",
+    "whether the work obeys it is judged by the reviewers"
+   ]
+  },
+  {
+   "id": "org/client-arabic/records/client_social.tools.json",
+   "rules": 2,
+   "kinds": "all",
+   "words": [
+    "\"them. We make your content; we do not post it.\" ⏎ \"We ",
+    "make your content; we do not post it. Every post \","
    ],
    "check": "review",
    "reasonKey": "guidance",
@@ -15345,7 +15509,7 @@
   },
   {
    "id": "org/rival-gaps/social-campaigns.json",
-   "rules": 10,
+   "rules": 15,
    "kinds": "all",
    "words": [
     "\"the client signed in to approve; silence never approves\", ",
@@ -15361,7 +15525,7 @@
   },
   {
    "id": "org/rival-gaps/social-content.json",
-   "rules": 15,
+   "rules": 19,
    "kinds": "all",
    "words": [
     "\"its sha256; we do not post (4gl).\" ⏎ \"its sha256; we do ",
@@ -15374,11 +15538,26 @@
   },
   {
    "id": "org/rival-gaps/website.json",
-   "rules": 35,
+   "rules": 36,
    "kinds": "website",
    "words": [
     "\"First concepts must arrive in 2 to 3 minutes after\", ⏎ ",
     "\"First concepts must arrive in 2 to 3 minutes after\","
+   ],
+   "check": "review",
+   "reasonKey": "guidance",
+   "reason": [
+    "guidance to an agent: the door hands it over (tested), and ",
+    "whether the work obeys it is judged by the reviewers"
+   ]
+  },
+  {
+   "id": "packages/ad-report/src/creative-rows.ts",
+   "rules": 1,
+   "kinds": "all",
+   "words": [
+    "// A count the network did not give is `null`, never 0, so ",
+    "\"no sales\""
    ],
    "check": "review",
    "reasonKey": "guidance",
@@ -15409,6 +15588,20 @@
     "// `null`, never 0, so \"no conversions\" differs from \"not ",
     "reported\". ⏎ /** A row that could not be made, and why ",
     "(never shown as 0). */"
+   ],
+   "check": "review",
+   "reasonKey": "guidance",
+   "reason": [
+    "guidance to an agent: the door hands it over (tested), and ",
+    "whether the work obeys it is judged by the reviewers"
+   ]
+  },
+  {
+   "id": "packages/ad-report/src/winners.ts",
+   "rules": 1,
+   "kinds": "all",
+   "words": [
+    "// \"not measured\": it is held apart and never read as 0."
    ],
    "check": "review",
    "reasonKey": "guidance",
@@ -15746,6 +15939,34 @@
    "reason": [
     "guidance to an agent: the door hands it over (tested), and ",
     "whether the work obeys it is judged by the reviewers"
+   ]
+  },
+  {
+   "id": "packages/asset-pipe/src/ktx2.ts",
+   "rules": 1,
+   "kinds": "all",
+   "words": [
+    "// roughness and metal) use ETC1S, linear. A missing ",
+    "encoder is never"
+   ],
+   "check": "review",
+   "reasonKey": "guidance",
+   "reason": [
+    "guidance to an agent: the door hands it over (tested), and ",
+    "whether the work obeys it is judged by the reviewers"
+   ]
+  },
+  {
+   "id": "packages/asset-pipe/src/msdf-atlas.ts",
+   "rules": 1,
+   "kinds": "all",
+   "words": [
+    "// begins; the joins inside a flattened curve never split ",
+    "a colour."
+   ],
+   "check": "code",
+   "evidence": [
+    "packages/asset-pipe/tests/msdf-atlas.test.ts"
    ]
   },
   {
@@ -18392,7 +18613,7 @@
   },
   {
    "id": "packages/connect-tiktok/src/publish.ts",
-   "rules": 2,
+   "rules": 3,
    "kinds": "all",
    "words": [
     "// stopped part-way resumes and a repeat never starts a ",
@@ -20986,6 +21207,51 @@
    ]
   },
   {
+   "id": "packages/depth-relight/src/depth-fal.ts",
+   "rules": 1,
+   "kinds": "all",
+   "words": [
+    "/** Turns fal's picture file into numbers; 1 must mean ",
+    "near. */"
+   ],
+   "check": "review",
+   "reasonKey": "guidance",
+   "reason": [
+    "guidance to an agent: the door hands it over (tested), and ",
+    "whether the work obeys it is judged by the reviewers"
+   ]
+  },
+  {
+   "id": "packages/depth-relight/src/depth.ts",
+   "rules": 1,
+   "kinds": "all",
+   "words": [
+    "// refuses a bad answer, scales it to 0..1 (1 near), fits ",
+    "it to the"
+   ],
+   "check": "review",
+   "reasonKey": "guidance",
+   "reason": [
+    "guidance to an agent: the door hands it over (tested), and ",
+    "whether the work obeys it is judged by the reviewers"
+   ]
+  },
+  {
+   "id": "packages/depth-relight/src/scene.ts",
+   "rules": 1,
+   "kinds": "all",
+   "words": [
+    "* map must have the photo's pixel size (estimateDepth fits ",
+    "it). */"
+   ],
+   "check": "review",
+   "reasonKey": "guidance",
+   "reason": [
+    "guidance to an agent: the door hands it over (tested), and ",
+    "whether the work obeys it is judged by the reviewers"
+   ]
+  },
+  {
    "id": "packages/domain-connect/src/assisted-connect.ts",
    "rules": 2,
    "kinds": "all",
@@ -21677,6 +21943,49 @@
    "check": "code",
    "evidence": [
     "packages/edit/tests/look.test.ts"
+   ]
+  },
+  {
+   "id": "packages/effects-stylise/src/grid.ts",
+   "rules": 1,
+   "kinds": "all",
+   "words": [
+    "/** Every cell is cut at least this many times. */"
+   ],
+   "check": "review",
+   "reasonKey": "guidance",
+   "reason": [
+    "guidance to an agent: the door hands it over (tested), and ",
+    "whether the work obeys it is judged by the reviewers"
+   ]
+  },
+  {
+   "id": "packages/effects-stylise/src/index.ts",
+   "rules": 1,
+   "kinds": "all",
+   "words": [
+    "/** Runs one effect by id; an id we do not have is an ",
+    "error. */"
+   ],
+   "check": "review",
+   "reasonKey": "guidance",
+   "reason": [
+    "guidance to an agent: the door hands it over (tested), and ",
+    "whether the work obeys it is judged by the reviewers"
+   ]
+  },
+  {
+   "id": "packages/effects-stylise/src/stretch.ts",
+   "rules": 1,
+   "kinds": "all",
+   "words": [
+    "/** Luminance a pixel must pass to start a stretch. */"
+   ],
+   "check": "review",
+   "reasonKey": "guidance",
+   "reason": [
+    "guidance to an agent: the door hands it over (tested), and ",
+    "whether the work obeys it is judged by the reviewers"
    ]
   },
   {
@@ -24551,11 +24860,10 @@
     "id), else the ⏎ * client's one file that names no order ",
     "yet. Never another's. */"
    ],
-   "check": "review",
-   "reasonKey": "guidance",
-   "reason": [
-    "guidance to an agent: the door hands it over (tested), and ",
-    "whether the work obeys it is judged by the reviewers"
+   "check": "code",
+   "evidence": [
+    "packages/host-prod/tests/review-wire-green.test.ts",
+    "packages/host-prod/tests/website-wire.test.ts"
    ]
   },
   {
@@ -24648,6 +24956,20 @@
    ]
   },
   {
+   "id": "packages/host-prod/src/site-bar-step.ts",
+   "rules": 2,
+   "kinds": "website",
+   "words": [
+    "// job waits, it is never killed. ⏎ * handler never throws ",
+    "(a throw there would end the process). */"
+   ],
+   "check": "code",
+   "evidence": [
+    "packages/host-prod/tests/review-wire-green.test.ts",
+    "packages/host-prod/tests/website-wire.test.ts"
+   ]
+  },
+  {
    "id": "packages/host-prod/src/social-form.ts",
    "rules": 5,
    "kinds": "all",
@@ -24705,6 +25027,21 @@
    ]
   },
   {
+   "id": "packages/host-prod/src/study.ts",
+   "rules": 1,
+   "kinds": "all",
+   "words": [
+    "// and the read names the gap (WL-3); it is never \"not ",
+    "connected\""
+   ],
+   "check": "review",
+   "reasonKey": "guidance",
+   "reason": [
+    "guidance to an agent: the door hands it over (tested), and ",
+    "whether the work obeys it is judged by the reviewers"
+   ]
+  },
+  {
    "id": "packages/host-prod/src/terms.ts",
    "rules": 1,
    "kinds": "all",
@@ -24726,6 +25063,21 @@
    "words": [
     "// made only when it is switched on and its secret is ",
     "stored; each says"
+   ],
+   "check": "review",
+   "reasonKey": "guidance",
+   "reason": [
+    "guidance to an agent: the door hands it over (tested), and ",
+    "whether the work obeys it is judged by the reviewers"
+   ]
+  },
+  {
+   "id": "packages/host-prod/src/website-makers.ts",
+   "rules": 1,
+   "kinds": "website",
+   "words": [
+    "// no batch route). The motion maker is joined only when ",
+    "the owner sets"
    ],
    "check": "review",
    "reasonKey": "guidance",
@@ -24941,6 +25293,64 @@
    "kinds": "all",
    "words": [
     "/** Why an SVG must not be read, or null if it may be. */"
+   ],
+   "check": "review",
+   "reasonKey": "guidance",
+   "reason": [
+    "guidance to an agent: the door hands it over (tested), and ",
+    "whether the work obeys it is judged by the reviewers"
+   ]
+  },
+  {
+   "id": "packages/layer-stack/src/effect.ts",
+   "rules": 1,
+   "kinds": "all",
+   "words": [
+    "/** Full-canvas passes this effect takes; default 1, at ",
+    "most 8. */"
+   ],
+   "check": "review",
+   "reasonKey": "guidance",
+   "reason": [
+    "guidance to an agent: the door hands it over (tested), and ",
+    "whether the work obeys it is judged by the reviewers"
+   ]
+  },
+  {
+   "id": "packages/layer-stack/src/mount.ts",
+   "rules": 1,
+   "kinds": "all",
+   "words": [
+    "// breaks a limit. Never throws for a missing GPU."
+   ],
+   "check": "review",
+   "reasonKey": "guidance",
+   "reason": [
+    "guidance to an agent: the door hands it over (tested), and ",
+    "whether the work obeys it is judged by the reviewers"
+   ]
+  },
+  {
+   "id": "packages/layer-stack/src/renderer.ts",
+   "rules": 1,
+   "kinds": "all",
+   "words": [
+    "// loop WebGL refuses even for an unused sampler)"
+   ],
+   "check": "review",
+   "reasonKey": "guidance",
+   "reason": [
+    "guidance to an agent: the door hands it over (tested), and ",
+    "whether the work obeys it is judged by the reviewers"
+   ]
+  },
+  {
+   "id": "packages/layer-stack/src/still.ts",
+   "rules": 1,
+   "kinds": "all",
+   "words": [
+    "/** Paints the stack once on `canvas` (which must be unset ",
+    "or 2D). */"
    ],
    "check": "review",
    "reasonKey": "guidance",
@@ -25704,6 +26114,21 @@
    "reason": [
     "guidance to an agent: the door hands it over (tested), and ",
     "whether the work obeys it is judged by the reviewers"
+   ]
+  },
+  {
+   "id": "packages/marketing/src/marketing/services/combo-chat.ts",
+   "rules": 4,
+   "kinds": "all",
+   "words": [
+    "// service never spends the other's, a fact of the ",
+    "client's own uses no ⏎ // money words and figures, English ",
+    "and Arabic: the chat never says one"
+   ],
+   "check": "code",
+   "evidence": [
+    "packages/marketing/tests/marketing/combo-chat.test.ts",
+    "packages/marketing/tests/marketing/review-combo-chat.test.ts"
    ]
   },
   {
@@ -29087,7 +29512,7 @@
    "check": "code",
    "evidence": [
     "packages/media-gen/tests/film-chain.test.ts",
-    "packages/media-gen/tests/storyboard.test.ts"
+    "packages/media-gen/tests/film-voice-join.test.ts"
    ]
   },
   {
@@ -29113,6 +29538,21 @@
     "// character or product with no reference is refused, ",
     "never guessed. ⏎ /** What a subject adds: pictures first, ",
     "else refuse. */"
+   ],
+   "check": "review",
+   "reasonKey": "guidance",
+   "reason": [
+    "guidance to an agent: the door hands it over (tested), and ",
+    "whether the work obeys it is judged by the reviewers"
+   ]
+  },
+  {
+   "id": "packages/media-gen/src/film-voice-join.ts",
+   "rules": 1,
+   "kinds": "all",
+   "words": [
+    "* shot id. Refuses, free, a voice that is missing, off its ",
+    "script's"
    ],
    "check": "review",
    "reasonKey": "guidance",
@@ -29819,6 +30259,21 @@
    ]
   },
   {
+   "id": "packages/media-gen/src/storyboard-batch.ts",
+   "rules": 1,
+   "kinds": "all",
+   "words": [
+    "* waits for it, and a speaker with no voice refuses the ",
+    "plan. */"
+   ],
+   "check": "review",
+   "reasonKey": "guidance",
+   "reason": [
+    "guidance to an agent: the door hands it over (tested), and ",
+    "whether the work obeys it is judged by the reviewers"
+   ]
+  },
+  {
    "id": "packages/media-gen/src/storyboard-bible.ts",
    "rules": 1,
    "kinds": "all",
@@ -29869,6 +30324,19 @@
    "kinds": "all",
    "words": [
     "// prompt only says the person speaks, never the words."
+   ],
+   "check": "code",
+   "evidence": [
+    "packages/media-gen/tests/storyboard-voice.test.ts"
+   ]
+  },
+  {
+   "id": "packages/media-gen/src/storyboard-voice.ts",
+   "rules": 1,
+   "kinds": "all",
+   "words": [
+    "// client name. A Gulf form of Arabic is by the voice ",
+    "chosen, never by"
    ],
    "check": "review",
    "reasonKey": "guidance",
@@ -30251,6 +30719,21 @@
    ]
   },
   {
+   "id": "packages/motion-html/src/gif.ts",
+   "rules": 1,
+   "kinds": "all",
+   "words": [
+    "/** How many times the loop plays in the file; players ",
+    "that do not"
+   ],
+   "check": "review",
+   "reasonKey": "guidance",
+   "reason": [
+    "guidance to an agent: the door hands it over (tested), and ",
+    "whether the work obeys it is judged by the reviewers"
+   ]
+  },
+  {
    "id": "packages/motion-html/src/runtime.ts",
    "rules": 1,
    "kinds": "all",
@@ -30525,6 +31008,76 @@
    "reason": [
     "guidance to an agent: the door hands it over (tested), and ",
     "whether the work obeys it is judged by the reviewers"
+   ]
+  },
+  {
+   "id": "packages/page-templates/src/needs.ts",
+   "rules": 1,
+   "kinds": "all",
+   "words": [
+    "// made template: a site gets one only when its client ",
+    "needs it (4tj)."
+   ],
+   "check": "review",
+   "reasonKey": "guidance",
+   "reason": [
+    "guidance to an agent: the door hands it over (tested), and ",
+    "whether the work obeys it is judged by the reviewers"
+   ]
+  },
+  {
+   "id": "packages/page-templates/src/site-data.ts",
+   "rules": 2,
+   "kinds": "website",
+   "words": [
+    "// passes the client's own data, or the block refuses to ",
+    "render (4tj). ⏎ /** What the client's brief says the site ",
+    "must do. */"
+   ],
+   "check": "review",
+   "reasonKey": "guidance",
+   "reason": [
+    "guidance to an agent: the door hands it over (tested), and ",
+    "whether the work obeys it is judged by the reviewers"
+   ]
+  },
+  {
+   "id": "packages/page-templates/src/types.ts",
+   "rules": 1,
+   "kinds": "all",
+   "words": [
+    "/** The client's own data for the site blocks; never a ",
+    "sample. */"
+   ],
+   "check": "review",
+   "reasonKey": "guidance",
+   "reason": [
+    "guidance to an agent: the door hands it over (tested), and ",
+    "whether the work obeys it is judged by the reviewers"
+   ]
+  },
+  {
+   "id": "packages/particle-form/src/fill.ts",
+   "rules": 1,
+   "kinds": "all",
+   "words": [
+    "// never lose a descender, a tip or a tail."
+   ],
+   "check": "code",
+   "evidence": [
+    "packages/particle-form/tests/fill.test.ts"
+   ]
+  },
+  {
+   "id": "packages/particle-form/src/text.ts",
+   "rules": 1,
+   "kinds": "all",
+   "words": [
+    "// line box, so a descender or a tail is never cut off."
+   ],
+   "check": "code",
+   "evidence": [
+    "packages/particle-form/tests/text.test.ts"
    ]
   },
   {
@@ -31695,6 +32248,37 @@
    "words": [
     "// editable source of the text. Refuses frames that do not ",
     "match their"
+   ],
+   "check": "review",
+   "reasonKey": "guidance",
+   "reason": [
+    "guidance to an agent: the door hands it over (tested), and ",
+    "whether the work obeys it is judged by the reviewers"
+   ]
+  },
+  {
+   "id": "packages/sdf-solids/src/budget.ts",
+   "rules": 2,
+   "kinds": "all",
+   "words": [
+    "// are capped: at most PHONE_PIXELS rendered pixels (the ",
+    "canvas is ⏎ // scaled down on a dense screen) and at most ",
+    "PHONE_STEPS march steps a"
+   ],
+   "check": "review",
+   "reasonKey": "guidance",
+   "reason": [
+    "guidance to an agent: the door hands it over (tested), and ",
+    "whether the work obeys it is judged by the reviewers"
+   ]
+  },
+  {
+   "id": "packages/sdf-solids/src/shapes.ts",
+   "rules": 1,
+   "kinds": "all",
+   "words": [
+    "// distance that never overstates (the march steps by it), ",
+    "so the"
    ],
    "check": "review",
    "reasonKey": "guidance",
@@ -33040,6 +33624,181 @@
    ]
   },
   {
+   "id": "packages/site-runtime/src/web-b/atmos/ribbons.ts",
+   "rules": 1,
+   "kinds": "website",
+   "words": [
+    "// built once and never touched again: the vertex shader ",
+    "bends every"
+   ],
+   "check": "review",
+   "reasonKey": "guidance",
+   "reason": [
+    "guidance to an agent: the door hands it over (tested), and ",
+    "whether the work obeys it is judged by the reviewers"
+   ]
+  },
+  {
+   "id": "packages/site-runtime/src/web-b/clip/index.ts",
+   "rules": 1,
+   "kinds": "website",
+   "words": [
+    "// A clip never starts on load. Under reduced motion the ",
+    "model rests"
+   ],
+   "check": "code",
+   "evidence": [
+    "packages/site-runtime/tests/client-model.test.ts",
+    "packages/site-runtime/tests/consent.test.ts"
+   ]
+  },
+  {
+   "id": "packages/site-runtime/src/web-b/clip/mixer.ts",
+   "rules": 1,
+   "kinds": "website",
+   "words": [
+    "// two never fight over the same bones and weights. A use ",
+    "count lets"
+   ],
+   "check": "review",
+   "reasonKey": "guidance",
+   "reason": [
+    "guidance to an agent: the door hands it over (tested), and ",
+    "whether the work obeys it is judged by the reviewers"
+   ]
+  },
+  {
+   "id": "packages/site-runtime/src/web-b/clip/scrub.ts",
+   "rules": 1,
+   "kinds": "website",
+   "words": [
+    "// Scroll or click to clip time. The clip never plays by ",
+    "itself: its"
+   ],
+   "check": "review",
+   "reasonKey": "guidance",
+   "reason": [
+    "guidance to an agent: the door hands it over (tested), and ",
+    "whether the work obeys it is judged by the reviewers"
+   ]
+  },
+  {
+   "id": "packages/site-runtime/src/web-b/fluid/index.ts",
+   "rules": 1,
+   "kinds": "website",
+   "words": [
+    "// section keeps the existing `fluid-gradient` shader, so ",
+    "a page never"
+   ],
+   "check": "code",
+   "evidence": [
+    "packages/site-runtime/tests/client-model.test.ts",
+    "packages/site-runtime/tests/consent.test.ts"
+   ]
+  },
+  {
+   "id": "packages/site-runtime/src/web-b/ktx2/loader.ts",
+   "rules": 1,
+   "kinds": "website",
+   "words": [
+    "// only when a KTX2 file is really loaded."
+   ],
+   "check": "code",
+   "evidence": [
+    "packages/site-runtime/tests/web-b-loader-entry.ts",
+    "packages/site-runtime/tests/web-b-loader.browser.test.ts"
+   ]
+  },
+  {
+   "id": "packages/site-runtime/src/web-b/loader/index.ts",
+   "rules": 3,
+   "kinds": "website",
+   "words": [
+    "// of a manifest of files, the wait ends after at most six ",
+    "seconds ⏎ // from the first byte; this strip never hides ",
+    "it."
+   ],
+   "check": "code",
+   "evidence": [
+    "packages/site-runtime/tests/client-model.test.ts",
+    "packages/site-runtime/tests/consent.test.ts"
+   ]
+  },
+  {
+   "id": "packages/site-runtime/src/web-b/loader/progress.ts",
+   "rules": 3,
+   "kinds": "website",
+   "words": [
+    "// bytes in a manifest, never a clock. A clock only ends ",
+    "the wait (the ⏎ // hard cap); it never moves the bar. The ",
+    "share never goes backward."
+   ],
+   "check": "review",
+   "reasonKey": "guidance",
+   "reason": [
+    "guidance to an agent: the door hands it over (tested), and ",
+    "whether the work obeys it is judged by the reviewers"
+   ]
+  },
+  {
+   "id": "packages/site-runtime/src/web-b/loader/shell.ts",
+   "rules": 1,
+   "kinds": "website",
+   "words": [
+    "// screen with a bar, a percentage and a skip button. It ",
+    "never covers"
+   ],
+   "check": "review",
+   "reasonKey": "guidance",
+   "reason": [
+    "guidance to an agent: the door hands it over (tested), and ",
+    "whether the work obeys it is judged by the reviewers"
+   ]
+  },
+  {
+   "id": "packages/site-runtime/src/web-b/msdf/index.ts",
+   "rules": 1,
+   "kinds": "website",
+   "words": [
+    "/** The atlas image must be read raw: no colour transform, ",
+    "no flip. */"
+   ],
+   "check": "code",
+   "evidence": [
+    "packages/site-runtime/tests/client-model.test.ts",
+    "packages/site-runtime/tests/consent.test.ts"
+   ]
+  },
+  {
+   "id": "packages/site-runtime/src/web-b/msdf/text.ts",
+   "rules": 1,
+   "kinds": "website",
+   "words": [
+    "// spaces only (a word is never split), and each line is ",
+    "put in visual"
+   ],
+   "check": "review",
+   "reasonKey": "guidance",
+   "reason": [
+    "guidance to an agent: the door hands it over (tested), and ",
+    "whether the work obeys it is judged by the reviewers"
+   ]
+  },
+  {
+   "id": "packages/site-runtime/src/web-b/post/index.ts",
+   "rules": 1,
+   "kinds": "website",
+   "words": [
+    "// mirror is one extra small draw into its own target, ",
+    "only when a"
+   ],
+   "check": "code",
+   "evidence": [
+    "packages/site-runtime/tests/client-model.test.ts",
+    "packages/site-runtime/tests/consent.test.ts"
+   ]
+  },
+  {
    "id": "packages/site-shaders/src/colour.ts",
    "rules": 1,
    "kinds": "website",
@@ -33332,6 +34091,20 @@
    ]
   },
   {
+   "id": "packages/social-chain/src/variants.ts",
+   "rules": 4,
+   "kinds": "all",
+   "words": [
+    "/** At most VARIANT_CAP; a larger number is held to it. */ ",
+    "⏎ * ids on every run and the id of a variant never depends ",
+    "on its place. */"
+   ],
+   "check": "code",
+   "evidence": [
+    "packages/social-chain/tests/variants.test.ts"
+   ]
+  },
+  {
    "id": "packages/social-templates/src/fit.ts",
    "rules": 1,
    "kinds": "all",
@@ -33339,11 +34112,9 @@
     "/** Refuses copy the layouts were not drawn for; says ",
     "which and why. */"
    ],
-   "check": "review",
-   "reasonKey": "guidance",
-   "reason": [
-    "guidance to an agent: the door hands it over (tested), and ",
-    "whether the work obeys it is judged by the reviewers"
+   "check": "code",
+   "evidence": [
+    "packages/social-templates/tests/trend.test.ts"
    ]
   },
   {
@@ -33362,6 +34133,45 @@
    ]
   },
   {
+   "id": "packages/social-templates/src/overlay.ts",
+   "rules": 1,
+   "kinds": "all",
+   "words": [
+    "* The headline box and the other text are never covered. ",
+    "*/"
+   ],
+   "check": "code",
+   "evidence": [
+    "packages/social-templates/tests/overlay.test.ts"
+   ]
+  },
+  {
+   "id": "packages/social-templates/src/reflow-css.ts",
+   "rules": 1,
+   "kinds": "all",
+   "words": [
+    "/** What must hold in every reflowed post: text stays 24 ",
+    "px inside the"
+   ],
+   "check": "code",
+   "evidence": [
+    "packages/social-templates/tests/reflow.test.ts"
+   ]
+  },
+  {
+   "id": "packages/social-templates/src/reflow.ts",
+   "rules": 1,
+   "kinds": "all",
+   "words": [
+    "* browser. Refuses what a family layout refuses: a bad ",
+    "brand, copy over"
+   ],
+   "check": "code",
+   "evidence": [
+    "packages/social-templates/tests/reflow.test.ts"
+   ]
+  },
+  {
    "id": "packages/social-templates/src/render.ts",
    "rules": 2,
    "kinds": "all",
@@ -33372,7 +34182,21 @@
    ],
    "check": "code",
    "evidence": [
-    "packages/social-templates/tests/render.test.ts"
+    "packages/social-templates/tests/keepsake-listing.test.ts",
+    "packages/social-templates/tests/overlay.test.ts"
+   ]
+  },
+  {
+   "id": "packages/social-templates/src/runs.ts",
+   "rules": 1,
+   "kinds": "all",
+   "words": [
+    "* padding of a marker take room the fit must leave. 1 ",
+    "means none. */"
+   ],
+   "check": "code",
+   "evidence": [
+    "packages/social-templates/tests/runs.test.ts"
    ]
   },
   {
@@ -33385,7 +34209,21 @@
    ],
    "check": "code",
    "evidence": [
+    "packages/social-templates/tests/reflow.test.ts",
     "packages/social-templates/tests/tag.test.ts"
+   ]
+  },
+  {
+   "id": "packages/social-templates/src/trend.ts",
+   "rules": 4,
+   "kinds": "all",
+   "words": [
+    "/** When set, every picture must carry this business tag ",
+    "(4og). */ ⏎ /** Real names to refuse outright. */"
+   ],
+   "check": "code",
+   "evidence": [
+    "packages/social-templates/tests/trend.test.ts"
    ]
   },
   {
@@ -33400,7 +34238,7 @@
    "check": "code",
    "evidence": [
     "packages/social-templates/tests/held.test.ts",
-    "packages/social-templates/tests/kit.ts"
+    "packages/social-templates/tests/keepsake-listing.test.ts"
    ]
   },
   {
@@ -33597,8 +34435,8 @@
    ],
    "check": "code",
    "evidence": [
-    "packages/studio/tests/families/graphics/badge.test.ts",
-    "packages/studio/tests/families/graphics/callout.test.ts"
+    "packages/studio/tests/families/data-race/race.test.ts",
+    "packages/studio/tests/families/graphics/badge.test.ts"
    ]
   },
   {
@@ -33728,6 +34566,20 @@
    ]
   },
   {
+   "id": "packages/studio/src/families/data-race/racekit.ts",
+   "rules": 2,
+   "kinds": "all",
+   "words": [
+    "* of any step. Bars start at zero and the scale never ",
+    "moves. */ ⏎ /** The horizontal band of row slots: one slot ",
+    "a rank, never touching"
+   ],
+   "check": "code",
+   "evidence": [
+    "packages/studio/tests/families/data-race/race.test.ts"
+   ]
+  },
+  {
    "id": "packages/studio/src/families/graphics/badge.ts",
    "rules": 1,
    "kinds": "all",
@@ -33763,6 +34615,7 @@
    ],
    "check": "code",
    "evidence": [
+    "packages/studio/tests/families/write-on/outline.test.ts",
     "packages/studio/tests/sound/doc.test.ts"
    ]
   },
@@ -33876,8 +34729,8 @@
    ],
    "check": "code",
    "evidence": [
-    "packages/studio/tests/families/picture/matte.test.ts",
-    "packages/studio/tests/families/type-in-motion/effects.test.ts"
+    "packages/studio/tests/families/data-race/race.test.ts",
+    "packages/studio/tests/families/picture/matte.test.ts"
    ]
   },
   {
@@ -34234,6 +35087,35 @@
    ]
   },
   {
+   "id": "packages/text-presets/src/plan.ts",
+   "rules": 1,
+   "kinds": "all",
+   "words": [
+    "/** Joined scripts are cut at the word, never between ",
+    "letters. */"
+   ],
+   "check": "review",
+   "reasonKey": "guidance",
+   "reason": [
+    "guidance to an agent: the door hands it over (tested), and ",
+    "whether the work obeys it is judged by the reviewers"
+   ]
+  },
+  {
+   "id": "packages/text-presets/src/types.ts",
+   "rules": 1,
+   "kinds": "all",
+   "words": [
+    "/** Words for joined scripts, never single letters. */"
+   ],
+   "check": "review",
+   "reasonKey": "guidance",
+   "reason": [
+    "guidance to an agent: the door hands it over (tested), and ",
+    "whether the work obeys it is judged by the reviewers"
+   ]
+  },
+  {
    "id": "packages/ui-library/src/elements/forms/controls.tsx",
    "rules": 1,
    "kinds": "all",
@@ -34294,6 +35176,22 @@
    ]
   },
   {
+   "id": "packages/ui-motion/src/base.ts",
+   "rules": 2,
+   "kinds": "all",
+   "words": [
+    "// finished picture and never a half-drawn one. ⏎ /** A ",
+    "CSS colour is allowed only as a plain token, never as ",
+    "markup. */"
+   ],
+   "check": "review",
+   "reasonKey": "guidance",
+   "reason": [
+    "guidance to an agent: the door hands it over (tested), and ",
+    "whether the work obeys it is judged by the reviewers"
+   ]
+  },
+  {
    "id": "packages/vector-kit/src/measure.ts",
    "rules": 2,
    "kinds": "all",
@@ -34335,6 +35233,48 @@
    ]
   },
   {
+   "id": "packages/video-fx/src/presets.ts",
+   "rules": 1,
+   "kinds": "all",
+   "words": [
+    "/** How many frames the history must hold. */"
+   ],
+   "check": "review",
+   "reasonKey": "guidance",
+   "reason": [
+    "guidance to an agent: the door hands it over (tested), and ",
+    "whether the work obeys it is judged by the reviewers"
+   ]
+  },
+  {
+   "id": "packages/video-fx/src/run.ts",
+   "rules": 1,
+   "kinds": "all",
+   "words": [
+    "// H.264. Frames stream through, so a long clip never sits ",
+    "in memory."
+   ],
+   "check": "review",
+   "reasonKey": "guidance",
+   "reason": [
+    "guidance to an agent: the door hands it over (tested), and ",
+    "whether the work obeys it is judged by the reviewers"
+   ]
+  },
+  {
+   "id": "packages/video-tools/src/frames.ts",
+   "rules": 1,
+   "kinds": "all",
+   "words": [
+    "/** Length of the clip in seconds; refuses a file with no ",
+    "picture. */"
+   ],
+   "check": "code",
+   "evidence": [
+    "packages/video-tools/tests/frames.test.ts"
+   ]
+  },
+  {
    "id": "packages/video-tools/src/motion-checks.ts",
    "rules": 3,
    "kinds": "all",
@@ -34342,6 +35282,21 @@
     "/** Dead stop: the last step is at least this much of full ",
     "scale... */ ⏎ /** ...and at least this share of the move's ",
     "fastest step. */"
+   ],
+   "check": "review",
+   "reasonKey": "guidance",
+   "reason": [
+    "guidance to an agent: the door hands it over (tested), and ",
+    "whether the work obeys it is judged by the reviewers"
+   ]
+  },
+  {
+   "id": "packages/video-tools/src/sync-check.ts",
+   "rules": 1,
+   "kinds": "all",
+   "words": [
+    "/** Correlation at the best offset must reach this to ",
+    "count as"
    ],
    "check": "review",
    "reasonKey": "guidance",
@@ -34850,8 +35805,8 @@
    ],
    "check": "code",
    "evidence": [
-    "packages/worker-service/tests/ads-order.test.ts",
-    "packages/worker-service/tests/ads-report.test.ts"
+    "packages/worker-service/tests/ads-order-proof.test.ts",
+    "packages/worker-service/tests/ads-order.test.ts"
    ]
   },
   {
@@ -34921,7 +35876,8 @@
    ],
    "check": "code",
    "evidence": [
-    "packages/worker-service/tests/ads-kit.ts"
+    "packages/worker-service/tests/ads-kit.ts",
+    "packages/worker-service/tests/ads-order-proof.test.ts"
    ]
   },
   {
@@ -35009,10 +35965,21 @@
    "check": "code",
    "evidence": [
     "packages/worker-service/tests/ads-report.test.ts",
-    [
-     "packages/worker-service/tests/review-ads-preview-report.",
-     "test.ts"
-    ]
+    "packages/worker-service/tests/ads-roi.test.ts"
+   ]
+  },
+  {
+   "id": "packages/worker-service/src/ads-roi.ts",
+   "rules": 1,
+   "kinds": "all",
+   "words": [
+    "// \"paid for\" are never written, and no return figure is ",
+    "ever given."
+   ],
+   "check": "code",
+   "evidence": [
+    "packages/worker-service/tests/ads-roi.test.ts",
+    "packages/worker-service/tests/review-ads-roi.test.ts"
    ]
   },
   {
@@ -35057,6 +36024,21 @@
    "reason": [
     "guidance to an agent: the door hands it over (tested), and ",
     "whether the work obeys it is judged by the reviewers"
+   ]
+  },
+  {
+   "id": "packages/worker-service/src/combo-order.ts",
+   "rules": 2,
+   "kinds": "all",
+   "words": [
+    "* uses one of that service's rounds; a fact of the ",
+    "client's own never ⏎ * does; the other service's rounds ",
+    "are never touched (4rl). */"
+   ],
+   "check": "code",
+   "evidence": [
+    "packages/worker-service/tests/combo-order-live.test.ts",
+    "packages/worker-service/tests/combo-order.test.ts"
    ]
   },
   {
@@ -35113,8 +36095,8 @@
    ],
    "check": "code",
    "evidence": [
-    "packages/worker-service/tests/logo-client.test.ts",
-    "packages/worker-service/tests/logo-events.test.ts"
+    "packages/worker-service/tests/combo-order-live.test.ts",
+    "packages/worker-service/tests/logo-client.test.ts"
    ]
   },
   {
@@ -35406,6 +36388,20 @@
    ]
   },
   {
+   "id": "packages/worker-service/src/social-look.ts",
+   "rules": 2,
+   "kinds": "all",
+   "words": [
+    "// never given a look (it must stay a labelled stand-in). ",
+    "⏎ * cannot take the look is left as it was; the order ",
+    "never stops. */"
+   ],
+   "check": "code",
+   "evidence": [
+    "packages/worker-service/tests/social-picture-pipe.test.ts"
+   ]
+  },
+  {
    "id": "packages/worker-service/src/social-order-close.ts",
    "rules": 1,
    "kinds": "all",
@@ -35542,8 +36538,8 @@
    ],
    "check": "code",
    "evidence": [
-    "packages/worker-service/tests/figures-joined.test.ts",
-    "packages/worker-service/tests/figures-proof.test.ts"
+    "packages/worker-service/tests/combo-order.test.ts",
+    "packages/worker-service/tests/figures-joined.test.ts"
    ]
   },
   {

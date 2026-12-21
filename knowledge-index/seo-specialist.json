@@ -827,21 +827,21 @@
   ]},
   {"file":
    "kpis-share-of-search.md",
-   "hash":"72e0df8997",
+   "hash":"38f327edd5",
    "tags":[
-   "share","brand","search","non-brand","clicks","leads","page","queries"
+   "share","brand","search","report","non-brand","clicks","leads","page"
   ],"sections":[
    [1,1,"Framework: KPIs and share of search"],
-   [8,2,"The SEO KPIs under the strategy's KPI tree"],
-   [36,2,"Brand versus non-brand"],
-   [43,2,"Share of search"],
-   [67,2,"Impression share floors (paid data beside organic)"],
-   [83,2,"Targets"],
-   [88,2,"Failure modes"],
-   [95,2,"Data rules read from the vendors, 2026-12-14"],
-   [114,2,"Advanced methods"],
-   [131,2,"Choosing"],
-   [144,2,"More traps"]
+   [13,2,"The SEO KPIs under the strategy's KPI tree"],
+   [41,2,"Brand versus non-brand"],
+   [48,2,"Share of search"],
+   [72,2,"Impression share floors (paid data beside organic)"],
+   [88,2,"Targets"],
+   [93,2,"Failure modes"],
+   [100,2,"Data rules read from the vendors, 2026-12-14"],
+   [119,2,"Advanced methods"],
+   [136,2,"Choosing"],
+   [149,2,"More traps"]
   ]},
   {"file":
    "link-quality-spam.md",

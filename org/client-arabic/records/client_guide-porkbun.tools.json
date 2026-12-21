@@ -1,0 +1,191 @@
+{
+ "version": 1,
+ "tier": "tools",
+ "subject": "client:guide-porkbun",
+ "textHash": [
+  "c8003d5c2bf8c5b495dc30d427ff42d68bc58d859c5b44c885ad",
+  "a857e177bcfc"
+ ],
+ "lines": [
+  {
+   "id": "client.guide-porkbun.title",
+   "ar": "‏Porkbun: توجيه اسم النطاق إلى موقعك الإلكتروني",
+   "en": "Porkbun: point your domain name to your website"
+  },
+  {
+   "id": "client.guide-porkbun.intro",
+   "ar": [
+    "استخدم هذه الصفحة إذا كان اسم نطاقك مسجَّلًا لدى ",
+    "Porkbun وتحتفظ بسجلات DNS الخاصة به لديها."
+   ],
+   "en": [
+    "Use this page when your domain name is registered ",
+    "with Porkbun and you keep its DNS records at ",
+    "Porkbun."
+   ]
+  },
+  {
+   "id": "client.guide-porkbun.s1",
+   "ar": [
+    "سجّل الدخول إلى Porkbun، واختر «ACCOUNT» في الزاوية ",
+    "العلوية اليمنى ثم اختر «Domain Management»."
+   ],
+   "en": [
+    "Log in to Porkbun, choose `ACCOUNT` in the ",
+    "top-right corner and select `Domain Management`."
+   ]
+  },
+  {
+   "id": "client.guide-porkbun.s2",
+   "ar": [
+    "ابحث عن اسم نطاقك وافتح القائمة المنسدلة «Details» ",
+    "الخاصة به ثم انقر أيقونة التعديل بجانب «DNS ",
+    "Records»."
+   ],
+   "en": [
+    "Find your domain name, open its `Details` drop-down ",
+    "list and click the edit icon next to `DNS Records`."
+   ]
+  },
+  {
+   "id": "client.guide-porkbun.s3",
+   "ar": [
+    "في القسم «Current Records» احذف أي سجل `ALIAS` أو ",
+    "`CNAME` أو `A` يشير إلى جهة أخرى، بالنقر على أيقونة ",
+    "سلة المهملات."
+   ],
+   "en": [
+    "In the `Current Records` section, delete any ",
+    "`ALIAS`, `CNAME` or `A` record that points ",
+    "somewhere else, using the trash can icon."
+   ]
+  },
+  {
+   "id": "client.guide-porkbun.s4",
+   "ar": [
+    "في الأعلى أضف سجلًا: اختر في «Type» القيمة «A - ",
+    "Address record»، واترك خانة «Host» فارغة، وأدخل ",
+    "العنوان الذي زوّدتك به جهة الاستضافة في خانة ",
+    "«Answer». ثم انقر «Add»."
+   ],
+   "en": [
+    "At the top, add a record: `Type` is `A - Address ",
+    "record`, leave `Host` blank and enter the address ",
+    "from your host as the `Answer`. Click `Add`."
+   ]
+  },
+  {
+   "id": "client.guide-porkbun.s5",
+   "ar": [
+    "أضف سجلًا ثانيًا: النوع نفسه، و`www` في خانة ",
+    "«Host»، والعنوان نفسه في خانة «Answer». ثم انقر ",
+    "«Add»."
+   ],
+   "en": [
+    "Add a second record: the same type, `www` as the ",
+    "`Host` and the same address as the `Answer`. Click ",
+    "`Add`."
+   ]
+  },
+  {
+   "id": "client.guide-porkbun.s6",
+   "ar": [
+    "أغلق نافذة «Manage DNS Records» بالنقر على أيقونة ",
+    "`X`."
+   ],
+   "en": [
+    "Close the `Manage DNS Records` window with the `X` ",
+    "icon."
+   ]
+  },
+  {
+   "id": "client.guide-porkbun.n1",
+   "ar": [
+    "إذا زوّدتك جهة الاستضافة بسجل `CNAME` بدلًا من ",
+    "عنوان، فأدخل ما زوّدتك به كما هو تمامًا."
+   ],
+   "en": [
+    "If your host gives you a `CNAME` record instead of ",
+    "an address, enter exactly what your host gave you."
+   ]
+  },
+  {
+   "id": "client.guide-porkbun.n2",
+   "ar": "تبدأ التغييرات عادةً بالعمل بعد نحو خمس دقائق.",
+   "en": [
+    "Changes usually start to work after about five ",
+    "minutes."
+   ]
+  }
+ ],
+ "date": "2026-12-20",
+ "tools": [
+  {
+   "tool": "hunspell",
+   "version": "Hunspell 1.7.2, ar_AE dictionary 7aeb03467039",
+   "ran": true,
+   "findings": 0
+  },
+  {
+   "tool": "languagetool",
+   "version": "LanguageTool 6.6",
+   "ran": true,
+   "findings": 1
+  },
+  {
+   "tool": "camel",
+   "version": [
+    "camel-tools 1.6.0; morphology-db-msa-r13 0.4.0, ",
+    "disambig-mle-calima-msa-r13 0.2.5, ",
+    "dialectid-model26 1.1.2"
+   ],
+   "ran": true,
+   "findings": 4
+  }
+ ],
+ "findings": [
+  {
+   "tool": "languagetool",
+   "line": "client.guide-porkbun.n2",
+   "excerpt": "خمس",
+   "message": [
+    "number_under_10_masculine: أتقصد \"خمسة\"؟ الأعداد ",
+    "المفردة من ثلاثة إلى تسعة، تكون مؤنثة قبل الأسماء ",
+    "المذكرة. قل ثلاثة رجال، ولا تقل ثلاث رجال."
+   ],
+   "fix": "خمسة",
+   "clearedBecause": "correct: دقائق is feminine, so خمس is right"
+  },
+  {
+   "tool": "camel",
+   "line": "client.guide-porkbun.s2",
+   "excerpt": "المنسدلة",
+   "message": "unknown to the lexicon of Modern Standard Arabic",
+   "clearedBecause": "correct form; not in the CAMeL lexicon"
+  },
+  {
+   "tool": "camel",
+   "line": "client.guide-porkbun.s2",
+   "excerpt": "أيقونة",
+   "message": "spelling: the lexicon writes this word as إيقونة",
+   "fix": "إيقونة",
+   "clearedBecause": "correct, standard spelling"
+  },
+  {
+   "tool": "camel",
+   "line": "client.guide-porkbun.s3",
+   "excerpt": "أيقونة",
+   "message": "spelling: the lexicon writes this word as إيقونة",
+   "fix": "إيقونة",
+   "clearedBecause": "correct, standard spelling"
+  },
+  {
+   "tool": "camel",
+   "line": "client.guide-porkbun.s6",
+   "excerpt": "أيقونة",
+   "message": "spelling: the lexicon writes this word as إيقونة",
+   "fix": "إيقونة",
+   "clearedBecause": "correct, standard spelling"
+  }
+ ]
+}

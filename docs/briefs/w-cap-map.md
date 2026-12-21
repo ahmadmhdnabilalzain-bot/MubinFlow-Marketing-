@@ -68,7 +68,7 @@ good (4tr). No compliance claims.
 The table covers every technique you saw on every rival in your
 group; every MISSING has a unit spec; check-lines passes. No
 sub-sessions; contact nobody. Merge origin/claude/magical-wright-
-yhgtbn first. Branch `claude/cap-<group>`; push there only; no pull
+yhgtbn first. Branch `claude/w-cap-<group>`; push there only; no pull
 request. Time limit 120 minutes. Report to
 session_01MHFn2qZfGw49HcEZ9PSRiG with send_message: counts (seen,
 have, missing), the unit ids, spend.

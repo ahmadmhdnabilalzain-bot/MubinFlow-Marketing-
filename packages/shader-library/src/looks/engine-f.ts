@@ -19,9 +19,9 @@ float f=fl(vec2(a*S(0)*.05,rr*3.),vec2(0.,.5));
 float fil=pow(rdg(fract(f*S(0)*.12+rr)),6.)*S(4);
 float sheen=pow(.5+.5*cos(a*2.-u_a+rr*5.),4.)*S(2);
 vec3 irid=.5+.5*cos(TAU*(rr*.8+vec3(0.,.33,.67)));
-vec3 c=u_c[1]*fil*smoothstep(2.1,.2,r);
+vec3 c=u_c[1]*fil*(1.-smoothstep(.2,2.1,r));
 c=mix(c,c*irid*1.6,S(3)*.8);
-c+=u_c[2]*sheen*.18*smoothstep(1.6,.2,r);
+c+=u_c[2]*sheen*.18*(1.-smoothstep(.2,1.6,r));
 return u_b+c;}` });
 
 export const SPECTRUM = piece({ id: "radial-spectrum",
@@ -71,7 +71,7 @@ export const RINGS = piece({ id: "ring-lines", name: "Ring lines",
 float r=length(p);float a=atan(p.y,p.x);
 float dist=S(2)*(sin(a*3.+u_a)+sin(a*5.-u_a*2.)*.6);
 float d=r-S(1)*.8+dist;
-float lines=smoothstep(.55,.0,abs(fract(d*S(0)*.5)-.5)*2.-.15)*
+float lines=(1.-smoothstep(.0,.55,abs(fract(d*S(0)*.5)-.5)*2.-.15))*
 exp(-d*d*(3.2/S(4)));
 float glow=exp(-d*d*6.)*S(3)*.35;
 vec3 c=vec3(.05,.06,.09)+vec3(.55,.75,1.)*lines*S(3)*.9
@@ -92,7 +92,7 @@ f=clamp((f-.5)*S(2)+.5,0.,1.);
 float gr=hs(gl_FragCoord.xy+vec2(cos(u_a),sin(u_a))*13.);
 f=clamp(f+(gr-.5)*.28,0.,1.);
 vec3 c=mix(u_c[1],u_c[0],smoothstep(.25,.7,f));
-c=mix(c,u_c[2],smoothstep(.5,.2,abs(f-.4))*.6);
+c=mix(c,u_c[2],(1.-smoothstep(.2,.5,abs(f-.4)))*.6);
 return c;}` });
 
 export const SILK_CURRENT = piece({ id: "silk-current",
@@ -134,7 +134,7 @@ vec2 id=floor(g),f=fract(g)-.5;id.x=mod(id.x,24.);
 vec2 j=(vec2(hs(id),hs(id+5.))-.5)*.7;
 vec2 d=f-j;d.x/=1.+S(2)*2.2;
 float r=length(d);
-float pt=smoothstep(S(1)*.08,0.,r)*step(.35,hs(id+9.));
+float pt=(1.-smoothstep(0.,S(1)*.08,r))*step(.35,hs(id+9.));
 float bright=.4+.6*hs(id+2.);
 vec3 c=u_c[1]*pt*bright*env*S(5)*1.6;
 c+=u_c[1]*exp(-w.y*w.y*8.)*.04;
@@ -174,7 +174,7 @@ vec2 w=vec2(fl(q,d),fl(q+4.,-d))-.5;
 float h=fl(q*.8+w*S(4)*1.2,d*.6);
 h=nz(h)*S(3);
 float v=h*S(1);
-float line=smoothstep(S(2)*.09,0.,abs(fract(v)-.5)*2.*.5-.0);
+float line=(1.-smoothstep(0.,S(2)*.09,abs(fract(v)-.5)*2.*.5-.0));
 float foc=exp(-pow((q.y/S(0)*.5+.5-S(5))*2.2,2.));
 vec3 c=u_b*1.4+u_c[1]*line*(.35+.65*foc)*S(6);
 c+=u_c[1]*h*.05;

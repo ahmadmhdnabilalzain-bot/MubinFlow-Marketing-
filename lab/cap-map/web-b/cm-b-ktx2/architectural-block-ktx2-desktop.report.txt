@@ -1,0 +1,11 @@
+architectural-block-ktx2-desktop (desktop) within budget
+  ok   triangles            156 / 150000
+  ok   drawCalls              3 / 60
+  ok   textureBytes   1365.3 KB / 65536.0 KB
+  ok   fileBytes       144.4 KB / 3072.0 KB
+  - dedup, instance repeats, prune, weld
+  - ktx2 concrete-grain: colour, etc1s, 1024x1024, 1046.9 KB -> 138.3 KB
+  - textures: ktx2, at most 2048px
+  - geometry: meshopt
+  licences:
+  MIT procedural:made-in-code

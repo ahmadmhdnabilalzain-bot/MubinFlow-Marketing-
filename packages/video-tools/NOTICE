@@ -5,6 +5,16 @@ the job and wrapper code is our own.
   BSD-3-Clause. Installed from PyPI at the version in py/requirements.txt.
 - librosa (https://github.com/librosa/librosa), ISC. Installed likewise.
 - NumPy and python-soundfile, BSD-3-Clause. Installed likewise.
+- OpenCV (https://opencv.org), Apache-2.0, installed from PyPI as
+  opencv-python-headless. scikit-image (BSD-3-Clause) is test only; its
+  bundled public-domain NASA photo is the second face in the tests.
+- Face models, downloaded by `py/face_hold.py fetch-models` with a
+  pinned checksum and never stored in git: YuNet face detector
+  (MIT, Shiqi Yu) and SFace face embedder (Apache-2.0, Yaoyao Zhong),
+  both from the OpenCV model zoo
+  (https://github.com/opencv/opencv_zoo). The zoo licenses the weights;
+  it does not say what SFace was trained on (the paper names public
+  face-recognition sets whose own terms were not checked here).
 - FFmpeg (https://ffmpeg.org) is run from the machine's PATH as a
   separate program; it is not bundled or installed here.
 

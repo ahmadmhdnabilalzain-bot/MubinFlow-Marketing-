@@ -1,0 +1,60 @@
+cap-effects-stylise (T24 stylise extras), live proof, 2026-12-20
+================================================================
+
+What was built
+  packages/effects-stylise: guilloche, recursive grid, mondrian blocks,
+  tracking markers (box, circle, label, link) and pixel stretch, all on
+  the image-effects MarketingRaster type. Each returns raster, svg, marks
+  and info; the source raster is never changed.
+
+Tests (packages/effects-stylise, vitest)
+  before the change (src removed): 6 files fail, "Cannot find module
+    '../src'", no tests run
+  after: 6 files, 31 tests, all pass
+  tsc --noEmit: clean
+  node tools/check-lines.mjs: line length ok (max 80)
+  node tools/pool.mjs ingest-check: pass
+  tests per effect: guilloche 5, recursive grid 5, mondrian 7,
+    tracking 6, pixel stretch 5, set 3
+
+Live run (real code, one realistic UAE case)
+  command: NODE_USE_ENV_PROXY=1 node --import tsx \
+    lab/cap-map/web-a/cap-effects-stylise/prove.mjs
+  source: one picture of a family spice and dates shop in the old souk of
+    Deira, Dubai, made through our planner (planFalOp "nano_banana_3"
+    "generate", then runFalOp), 1K, 4:5, no people, no text.
+    file: lab/cap-map/web-a/cap-effects-stylise/source.png
+  stills (640 x 801), mean absolute difference from the source:
+    guilloche.png        0.4478   rings 46, 1103 svg segments
+    recursive-grid.png   0.1028   3679 cells
+    mondrian.png         0.4805   26 blocks
+    tracking.png         0.0922   7 blobs, 21 marks, labels JARS,
+                                  SAFFRON, DATES, SCALES, LIMES, SACK,
+                                  SHELF
+    pixel-stretch.png    0.1396   368 streaks
+  gate in prove.mjs: every still at least 0.02 from the source and from
+    every other still. Result: RESULT line says all five pass.
+  each still also has an .svg beside it in the same folder.
+  run time of the five effects: 37 to 226 ms each.
+
+Spend
+  nano_banana_3 generate, one 1K picture: USD 0.0573 (planned price),
+  fal id 01a29576-2e5a-7d51-b6cc-1bfa31d2a01b. Unit total USD 0.0573,
+  under the USD 5 cap. Line also in lab/cap-map/web-a/cap-effects-stylise/
+  spend.txt. No other model call; no text step.
+
+Found while proving, fixed
+  Mondrian first mapped each block to its nearest palette colour, so a
+  warm photograph came out almost all red. It now gives accents to the
+  most colourful share of the blocks (accent, default 0.4), penalises a
+  colour used often, and leaves the rest white. Test added.
+  Pixel stretch defaults were too faint on a small picture (mean change
+  0.0097); density and length raised, so the default now reads.
+
+Left open
+  Tracking circles on big blobs can overlap each other and crowd close
+  labels (SACK, SHELF). No tidy-up pass yet.
+
+Closes
+  gap row for T24 (guilloche, recursive grid, mondrian, tracking
+  markers, pixel stretch); the lead closes the rival-gaps row.

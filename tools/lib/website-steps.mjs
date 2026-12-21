@@ -114,8 +114,11 @@ async function fileMade(step, made, ctx) {
     for (const rec of made.records ?? []) {
       const recFile = path.join(dir, `rec-${n++}.json`);
       fs.writeFileSync(recFile, JSON.stringify(rec));
+      // the built site is filed with --doc so the change chat sees it
+      // as a website-build document (WL-11)
       const argv = step === 'website-build'
-        ? ['build', ctx.file, recFile]
+        ? ['build', ctx.file, recFile, ...(docFile ? ['--doc', docFile]
+          : [])]
         : ['step', ctx.file, recFile, ...(docFile ? ['--doc', docFile]
           : [])];
       const r = await fileThrough(ctx.flow, argv);
@@ -123,6 +126,6 @@ async function fileMade(step, made, ctx) {
         + `flow: ${r.lines.filter((l) => l.startsWith('REFUSED'))
           .join('; ') || 'no reason given'}`);
     }
-    return { ok: true };
+    return { ok: true, ...(made.doc ? { doc: made.doc } : {}) };
   } finally { fs.rmSync(dir, { recursive: true, force: true }); }
 }

@@ -1,6 +1,5 @@
 {
  "version": 1,
- "tier": "tools",
  "subject": "client:rounds",
  "textHash": [
   "d22a66278cb2529ec72594b9220d73079eaef96085e40f54487b",
@@ -31,30 +30,48 @@
    "en": "Round {n} of {total}"
   }
  ],
- "date": "2026-12-20",
- "tools": [
+ "date": "2026-12-20T20:25:52.656Z",
+ "verdict": "approved",
+ "rounds": [
   {
-   "tool": "hunspell",
-   "version": "Hunspell 1.7.2, ar_AE dictionary 7aeb03467039",
-   "ran": true,
-   "findings": 0
-  },
-  {
-   "tool": "languagetool",
-   "version": "LanguageTool 6.6",
-   "ran": true,
-   "findings": 0
-  },
-  {
-   "tool": "camel",
-   "version": [
-    "camel-tools 1.6.0; morphology-db-msa-r13 0.4.0, ",
-    "disambig-mle-calima-msa-r13 0.2.5, ",
-    "dialectid-model26 1.1.2"
+   "n": 0,
+   "textHash": [
+    "d22a66278cb2529ec72594b9220d73079eaef96085e40f54487b",
+    "6e259c871c32"
    ],
-   "ran": true,
-   "findings": 0
+   "engineFaults": [],
+   "tools": [
+    {
+     "tool": "languagetool",
+     "ran": true,
+     "findings": []
+    },
+    {
+     "tool": "camel",
+     "ran": true,
+     "findings": []
+    }
+   ],
+   "reviews": [
+    {
+     "role": "editor",
+     "seat": "arabic-editor",
+     "model": "claude-sonnet-5-5",
+     "verdict": "pass",
+     "faults": [],
+     "clears": [],
+     "at": "2026-12-20T20:25:32.897Z"
+    },
+    {
+     "role": "second",
+     "seat": "arabic-second",
+     "model": "claude-opus-5-5",
+     "verdict": "pass",
+     "faults": [],
+     "clears": [],
+     "at": "2026-12-20T20:25:52.656Z"
+    }
+   ]
   }
- ],
- "findings": []
+ ]
 }

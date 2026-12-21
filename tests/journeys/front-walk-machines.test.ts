@@ -2,9 +2,9 @@
 // machines (rival-gap unit rv-front-walk; LEDGER 4kg, 4un, 4ro): a post
 // is not published without its approval, and the ads order asks for the
 // money before it starts anything. The ads plan screen the client is
-// mailed to is a finding (reported by name, never fixed here): the last
-// test fails when a finding is fixed (update the report) or when a new
-// one appears. The screens are walked in front-walk.test.ts.
+// mailed to now exists (apps/web ads-preview) with its signed-in door;
+// the last test fails when it goes missing or stops asking for the
+// money. The screens are walked in front-walk.test.ts.
 import fs from "node:fs";
 import path from "node:path";
 import { describe, expect, it } from "vitest";
@@ -103,21 +103,24 @@ describe("the ads order asks for the money before it starts anything",
       expect(starts(r)).toEqual(["start:meta", "start:tiktok"]);
     });
 
-    it("names the ads plan screen the client is sent to; the app has "
-      + "no such screen and no door for the approval (reported)", () => {
+    it("the mailed ads plan link leads to a screen that asks for the "
+      + "money, and a signed-in door writes the approval", () => {
       const link = adsPreviewLink(ORDER, `${ORDER}-plan1`);
-      if (!appHasRoute(path.join(WEB, "src/app"), link)) {
+      const app = path.join(WEB, "src/app");
+      if (!appHasRoute(app, link)) {
         FINDINGS.push(`the mailed ads plan link ${link} leads to no page`);
       }
-      const src = path.join(WEB, "src");
-      const door = fs.readdirSync(src, { recursive: true,
-        encoding: "utf8" }).filter((f) => /\.tsx?$/.test(f))
-        .some((f) => fs.readFileSync(path.join(src, f), "utf8")
-          .includes("approve-money"));
-      if (!door) FINDINGS.push("no signed-in door writes an ads-act");
-      process.stdout.write(`FINDINGS:\n${FINDINGS.join("\n")}\n`);
-      expect(FINDINGS).toEqual([
-        `the mailed ads plan link ${link} leads to no page`,
-        "no signed-in door writes an ads-act"]);
+      const dir = path.join(app, "ads-preview/[order]/[plan]");
+      const read = (f: string) => fs.readFileSync(path.join(dir, f),
+        "utf8");
+      const page = read("page.tsx"), acts = read("actions.ts");
+      if (!/moneyAsked/.test(page) || !/approve-money/.test(page)) {
+        FINDINGS.push("the ads plan screen does not ask for the money");
+      }
+      if (!/kind: "approve-money"/.test(acts)
+        || !/requireClientPerson/.test(acts)) {
+        FINDINGS.push("no signed-in door writes an ads-act");
+      }
+      expect(FINDINGS).toEqual([]);
     });
   });

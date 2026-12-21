@@ -1,7 +1,8 @@
 // The website-build step's SEO and GEO gate (LEDGER 4tc): the flow
 // refuses a build record whose built folder fails any gate, or that
 // names no folder to check. The folder is `buildDir`, relative to the
-// order file; `origin` (optional) is the site's public address.
+// order file; `origin` (optional) is the site's public address. It runs
+// the page-level gates only; the site level runs at site delivery.
 import fs from 'node:fs';
 import os from 'node:os';
 import path from 'node:path';
@@ -17,7 +18,8 @@ export function seoGeoRefusals(rec, orderFile, opts = {}) {
   const dir = path.resolve(path.dirname(orderFile), rec.buildDir);
   if (!fs.existsSync(dir)) return [`website-build: buildDir ${rec.buildDir} `
     + 'does not exist'];
-  const r = checkSeoGeoDir(dir, { origin: rec.origin,
+  // WL-17: a build is one page; the site-level gates run at delivery
+  const r = checkSeoGeoDir(dir, { origin: rec.origin, level: 'page',
     config: { ...(rec.seoGeo ?? {}), ...(opts.config ?? {}) },
     lighthouse: rec.lighthouse && path.resolve(path.dirname(orderFile),
       rec.lighthouse) });

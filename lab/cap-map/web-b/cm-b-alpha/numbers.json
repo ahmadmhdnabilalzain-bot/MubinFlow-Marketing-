@@ -1,0 +1,82 @@
+{
+  "webm": {
+    "rung": "webm",
+    "alphaCorner": 0,
+    "alphaHole": 0,
+    "alphaWall": 255,
+    "nearestSourceFrame": 7,
+    "meanAlphaDiff": 0.09612847222222222,
+    "screenshotPixels": {
+      "corner": [
+        47,
+        125,
+        107,
+        255
+      ],
+      "hole": [
+        47,
+        125,
+        107,
+        255
+      ],
+      "wall": [
+        187,
+        136,
+        45,
+        255
+      ]
+    }
+  },
+  "fallback": {
+    "rung": "sequence",
+    "failed": [
+      "webm: video/webm did not play"
+    ]
+  },
+  "sequence": [
+    {
+      "scroll": 0,
+      "frame": 0,
+      "meanAlphaDiff": 0
+    },
+    {
+      "scroll": 0.5,
+      "frame": 12,
+      "meanAlphaDiff": 0
+    },
+    {
+      "scroll": 1,
+      "frame": 23,
+      "meanAlphaDiff": 0
+    }
+  ],
+  "still": {
+    "rung": "still"
+  },
+  "made": {
+    "checks": {
+      "frames": 12,
+      "core": 98672,
+      "edge": 24618,
+      "outside": 567910,
+      "coreLowShare": 0,
+      "outsideHighShare": 0,
+      "edgeMeanDiff": 1.9325290437890974,
+      "areaDiff": 0.00014608660695373662,
+      "tolerance": {
+        "coreLow": 0.005,
+        "outsideHigh": 0.005,
+        "edgeMean": 24,
+        "area": 0.03
+      }
+    },
+    "mov": null,
+    "movReason": "no HEVC alpha encoder (hevc_videotoolbox) in this ffmpeg",
+    "sequence": {
+      "dir": "/tmp/mf-alpha-site-171Ck3/media/ring-seq",
+      "pattern": "%04d.webp",
+      "count": 24,
+      "step": 1
+    }
+  }
+}

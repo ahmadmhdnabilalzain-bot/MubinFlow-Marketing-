@@ -1,0 +1,181 @@
+{
+ "version": 1,
+ "tier": "tools",
+ "subject": "client:guide-cloudflare-pages",
+ "textHash": [
+  "52d5235c2fda9231d3752426e644a92f46bc4f0ec89176f63d6e",
+  "d1eaa428377c"
+ ],
+ "lines": [
+  {
+   "id": "client.guide-cloudflare-pages.title",
+   "ar": "‏Cloudflare Pages: نشر موقعك وإضافة اسم نطاقك",
+   "en": [
+    "Cloudflare Pages: publish your website and add your ",
+    "domain"
+   ]
+  },
+  {
+   "id": "client.guide-cloudflare-pages.intro",
+   "ar": [
+    "تنشر Cloudflare Pages مجلد موقع جاهزًا بالسحب ",
+    "والإفلات. ويُقدَّم الموقع على عنوان ينتهي باللاحقة ",
+    "`pages.dev`، ثم يمكنك إضافة اسم نطاقك الخاص."
+   ],
+   "en": [
+    "Cloudflare Pages publishes a prebuilt website ",
+    "folder by drag and drop. The site is served at an ",
+    "address ending in `pages.dev`. You can then add ",
+    "your own domain name."
+   ]
+  },
+  {
+   "id": "client.guide-cloudflare-pages.s1",
+   "ar": [
+    "فُكَّ ضغط الملف الذي تسلّمته. أنشئ مجلدًا جديدًا ",
+    "وانسخ إليه كل ملف ومجلد باستثناء `guide` ",
+    "و`README.txt`."
+   ],
+   "en": [
+    "Unzip your delivery. Make a new folder and copy ",
+    "into it every file and folder except `guide` and ",
+    "`README.txt`."
+   ]
+  },
+  {
+   "id": "client.guide-cloudflare-pages.s2",
+   "ar": "في لوحة تحكم Cloudflare انتقل إلى «Workers & Pages».",
+   "en": "In the Cloudflare dashboard go to `Workers & Pages`."
+  },
+  {
+   "id": "client.guide-cloudflare-pages.s3",
+   "ar": [
+    "اختر «Create application»، ثم «Get started»، ثم ",
+    "«Drag and drop your files»."
+   ],
+   "en": [
+    "Select `Create application`, then `Get started`, ",
+    "then `Drag and drop your files`."
+   ]
+  },
+  {
+   "id": "client.guide-cloudflare-pages.s4",
+   "ar": [
+    "اكتب اسم المشروع، واسحب مجلدك وأفلته، ثم اختر ",
+    "«Deploy site»."
+   ],
+   "en": [
+    "Type a project name, drag in your folder and select ",
+    "`Deploy site`."
+   ]
+  },
+  {
+   "id": "client.guide-cloudflare-pages.s5",
+   "ar": [
+    "يُقدَّم موقعك على العنوان `<project ",
+    "name>.pages.dev`. افتحه وتحقق من الصفحات."
+   ],
+   "en": [
+    "Your website is served at `<project ",
+    "name>.pages.dev`. Open it and check the pages."
+   ]
+  },
+  {
+   "id": "client.guide-cloudflare-pages.s6",
+   "ar": [
+    "لاستخدام اسم نطاقك افتح مشروعك ثم «Custom domains». ",
+    "اختر «Set up a custom domain»، واكتب اسم النطاق، ثم ",
+    "اختر «Continue»."
+   ],
+   "en": [
+    "To use your own domain name, open your project, ",
+    "then `Custom domains`. Select `Set up a custom ",
+    "domain`, type the domain name and select `Continue`."
+   ]
+  },
+  {
+   "id": "client.guide-cloudflare-pages.s7",
+   "ar": [
+    "للاسم الرئيس يجب أن يكون النطاق منطقة (zone) في ",
+    "حسابك لدى Cloudflare، وأن تشير خوادم أسمائه إلى ",
+    "Cloudflare. وعندها تنشئ Cloudflare سجل `CNAME` ",
+    "نيابةً عنك."
+   ],
+   "en": [
+    "For a main name, the domain must be a zone on your ",
+    "Cloudflare account, with its name servers pointed ",
+    "to Cloudflare. Cloudflare then creates the `CNAME` ",
+    "record for you."
+   ]
+  },
+  {
+   "id": "client.guide-cloudflare-pages.s8",
+   "ar": [
+    "أما النطاق الفرعي مثل `www` فيمكنك إبقاء DNS الحالي ",
+    "لديك: أضف سجل `CNAME` يشير إلى `<project ",
+    "name>.pages.dev`."
+   ],
+   "en": [
+    "For a subdomain such as `www`, you can keep your ",
+    "current DNS: add a `CNAME` record that points to ",
+    "`<project name>.pages.dev`."
+   ]
+  },
+  {
+   "id": "client.guide-cloudflare-pages.n1",
+   "ar": [
+    "يقبل السحب والإفلات ما يصل إلى 1,000 ملف، لا يتجاوز ",
+    "كل ملف 25 ميغابايت."
+   ],
+   "en": [
+    "Drag and drop accepts up to 1,000 files, each up to ",
+    "25 MiB."
+   ]
+  },
+  {
+   "id": "client.guide-cloudflare-pages.n2",
+   "ar": [
+    "لنشر تحديث اختر «Create a new deployment» ثم اسحب ",
+    "المجلد الجديد وأفلته."
+   ],
+   "en": [
+    "To publish an update, select `Create a new ",
+    "deployment` and drag in the new folder."
+   ]
+  }
+ ],
+ "date": "2026-12-20",
+ "tools": [
+  {
+   "tool": "hunspell",
+   "version": "Hunspell 1.7.2, ar_AE dictionary 7aeb03467039",
+   "ran": true,
+   "findings": 0
+  },
+  {
+   "tool": "languagetool",
+   "version": "LanguageTool 6.6",
+   "ran": true,
+   "findings": 0
+  },
+  {
+   "tool": "camel",
+   "version": [
+    "camel-tools 1.6.0; morphology-db-msa-r13 0.4.0, ",
+    "disambig-mle-calima-msa-r13 0.2.5, ",
+    "dialectid-model26 1.1.2"
+   ],
+   "ran": true,
+   "findings": 1
+  }
+ ],
+ "findings": [
+  {
+   "tool": "camel",
+   "line": "client.guide-cloudflare-pages.s7",
+   "excerpt": "خوادم",
+   "message": "unknown to the lexicon of Modern Standard Arabic",
+   "clearedBecause": "correct form; not in the CAMeL lexicon"
+  }
+ ]
+}

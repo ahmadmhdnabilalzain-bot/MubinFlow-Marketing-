@@ -1,0 +1,81 @@
+FIX-GREEN verification (branch claude/fix-green, 2026-12-20/21)
+
+1. ads-preflight "runs through the order step"
+   Failing first: expected [] to deeply equal ['a','d','b'].
+   Cause: not the preflight wiring. The order step (creatives) now
+   refuses a plan with a platform that has no ads ("no creatives were
+   made for tiktok", a review fix). The test's order linked meta and
+   tiktok but its maker made meta ads only, so the step held and the
+   run had no creatives. Fix: the test's order is meta only (form and
+   linked account), the expectation is unchanged.
+   After: tests/ads-preflight.test.ts 10 passed.
+
+2. pnpm -r typecheck: clean (no error TS, no Failed), run twice.
+   Fixed: connect-snapchat tests/review-clock.test.ts(81) (`as never`
+   like the sibling tests); host-prod tests/ads-accounts.test.ts(27)
+   (fakeZernio([])); host-prod tests/live-fix-social-order.test.ts(44)
+   (`?? 0`); worker-service tests/social-order-kit.ts(45) (a local
+   count). The last two were not named in the brief.
+
+3. no-mark-paid
+   site-shop orders.ts: allowed, with the comment (the pay door's word).
+   openAdsOrder now takes the verified payment event as proof
+   ({ id }), throws and writes nothing without one; its one caller is
+   host-prod adsMachine (passes p.event); the test asserts that caller
+   list. Failing first: tests/ads-order-proof.test.ts (2 failed, then
+   2 passed). no-mark-paid.test.ts 5 passed.
+
+4. preview tile route
+   Cause: the route imported PREVIEW_TOKEN_HEADER from a "use client"
+   file. Moved to src/lib/preview-header.ts; viewer and route import it.
+   The route answers 401 with no token (was 403), 403 with a wrong one,
+   200 with a good one. Failing first: tests/preview-tile-route.test.ts
+   (2 failed, then 3 passed).
+   Also found and fixed: ads-preview/[order]/[plan]/actions.ts exported
+   arrow functions from a "use server" file, which broke `next build`
+   (tests/e2e/production.test.ts); now async functions.
+
+5. spend check
+   tools/lib/pool-exam-run.mjs: fileSpend() files a spend line for each
+   usage line of the case's job (idempotent), called after every case.
+   Failing first: tools/pool-exam-spend.test.mjs (import error, then 1
+   passed). Live: a dry sit of one seo-geo case through the door gave 6
+   usage lines and 6 spend lines.
+   Backfill of the 82: done with the repository's own
+   `node tools/spend.mjs backfill` ("82 line(s) added"), so no one-off
+   script exists to delete. `node tools/spend.mjs check`: every usage
+   line has a spend line.
+   `npm run check` does NOT exit 0 yet, see the report: the later gaps
+   gate (SOC-09 pointed at a function that moved to social-order-make.ts)
+   is fixed in org/workflow-gaps.json; what remains is node --test
+   tools/arabic-bypass.test.mjs (2 failures, Arabic in files of other
+   units, not in this brief's scope).
+
+6. host-prod social-ports.test.ts: no test depends on the date. Pinned
+   Date to 2027-03-01 and ran: 8 passed, same as today. File unchanged.
+
+Other reds fixed because their packages' full runs must be green:
+   host-prod tests/ads-doors.test.ts (stale TikTok row: TikTok ads now
+   connect as tiktokads, so the mark test uses snapchat);
+   apps/web tests/ads-form-own-order.test.ts and review-ads-host.test.ts
+   (the action now checks the client's own orders; the mocks and
+   records did not).
+
+Full runs (vitest), after the fixes:
+   worker-service  51 files passed, 1 skipped; 442 tests passed, 2 skipped
+   host-prod       50 files passed, 3 skipped; 258 tests passed, 3 skipped
+   connect-snapchat 9 files passed, 1 skipped; 84 tests passed, 2 skipped
+   check-lines: line length ok (max 80)
+   apps/web        104 files passed; 881 tests passed
+
+Not green, outside this brief (for the lead):
+   node --test tools/arabic-bypass.test.mjs: 2 fail with and without
+   this branch's changes (Arabic in files the gate does not know, and
+   apps/web .../client/finish/[job]/page.tsx missing from the queue
+   document).
+   tools/concept-preview-flow.test.mjs "speed: concepts run
+   concurrently" failed once while four suites ran at once; it did not
+   finish inside 110 s alone here, so it is unverified, not shown to
+   pass.
+   tools/pool-exam.test.mjs did not finish in 600 s here (no output),
+   so it is unverified; the pool-exam live dry sit above ran fine.

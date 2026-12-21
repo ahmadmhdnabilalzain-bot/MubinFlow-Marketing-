@@ -1,4 +1,5 @@
 // Validation that refuses with reasons a writer can act on.
+import { pathRefusals } from "./camera-path";
 import { shotSchema, type Shot } from "./schema";
 
 export class ShotRefused extends Error {
@@ -7,6 +8,7 @@ export class ShotRefused extends Error {
   }
 }
 
+type V3 = [number, number, number];
 const path = (p: PropertyKey[]) => p.map(String).join(".") || "(shot)";
 
 function semantic(s: Shot): string[] {
@@ -40,6 +42,21 @@ function semantic(s: Shot): string[] {
   s.camera.focusPull?.keys.forEach((k) => {
     if (typeof k.focus === "string") named(k.focus, "camera.focusPull");
   });
+  const cp = s.camera.path;
+  if (cp) {
+    for (const k of ["push", "orbit", "frame"] as const) {
+      if (s.camera[k]) {
+        out.push(`camera: path and ${k} both move the camera; use one`);
+      }
+    }
+    const point = (l: V3 | string | undefined): V3 | undefined => {
+      if (l === undefined) return s.camera.lookAt;
+      if (typeof l !== "string") return l;
+      const o = s.objects.find((x) => x.id === l);
+      return o ? (o.position ?? o.scatter?.center ?? [0, 0, 0]) : undefined;
+    };
+    out.push(...pathRefusals(cp.keys, s.canvas.seconds, ids, point));
+  }
   const keys = s.camera.focusPull?.keys.map((k) => k.at) ?? [];
   if (keys.some((v, i) => i > 0 && v <= keys[i - 1]!)) {
     out.push("camera.focusPull: key times must increase");

@@ -1,0 +1,13 @@
+{
+  "webm": "ring.webm",
+  "mov": null,
+  "poster": "ring-seq/0001.webp",
+  "width": 320,
+  "height": 180,
+  "fps": 24,
+  "frames": 24,
+  "sequence": {
+    "pattern": "ring-seq/%04d.webp",
+    "count": 24
+  }
+}

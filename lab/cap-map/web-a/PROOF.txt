@@ -1,0 +1,20 @@
+web-a proof runs, 20 December 2026 (worker w-cap-map, brief LEDGER 4vy)
+
+1. Shader to MP4 through our own path (T01, T05).
+   cd packages/shader-library
+   npx tsx live/looks-video.ts jade-flute-glass-001 \
+     ../../lab/cap-map/web-a/look-fluted-glass.mp4 \
+     --size 720 --seconds 5 --fps 24
+   Result: look-fluted-glass.mp4, h264, 540x720, 24 fps, 120 frames,
+   187488 bytes. frame-fluted-glass.png is the frame at 2 s (360696
+   bytes, not a flat picture). Limits seen in the tool: sizes to 2160,
+   fps 12 to 60, 5, 10 or 15 s, MP4 only (the gap of T05).
+
+2. Image effects through our own path (T06).
+   marketingRender on marketingSampleScene(480, 640), t 0.5, written
+   with marketingJpeg: fx-image-dithering.jpg, fx-halftone-generator.jpg,
+   fx-crt-filter.jpg, fx-fluted-glass.jpg (222999, 241465, 174052 and
+   133582 bytes). 84 presets are registered.
+
+Not run: every row marked "read from code" in docs/plan/cap-map/web-a.md.
+No fal spend. No model call. Nothing judged (4tr).

@@ -14,7 +14,8 @@ import { useSpawn } from "./claude-spawn.mjs";
 import { claudeAsk } from "./claude-ask.mjs";
 import { barJudge } from "./bar-judge.mjs";
 import { judgingOpenHere } from "./judging-hold.mjs";
-import { jobDir, readUsage, withUsage } from "./usage.mjs";
+import { importLines } from "./spend.mjs";
+import { jobDir, readUsage, readUsageRaw, withUsage } from "./usage.mjs";
 import { REPO, taskOf } from "./pool-exam-cases.mjs";
 import { markCase, meterOf } from "./pool-exam-mark.mjs";
 
@@ -92,17 +93,46 @@ const judgeLine = (ctx, callId) => callId ? readUsage(jobDir(ctx.root,
 /** The planted fault: a judge asked for another service's pool. */
 const other = (s) => s === "seo-geo" ? "website" : "seo-geo";
 
+/** The first balanced JSON object of a reply, or null: the judge may
+ * add words, or a second object, after its ranking. */
+export function firstJson(text) {
+  const t = String(text ?? "");
+  const from = t.indexOf("{");
+  let depth = 0;
+  let str = false;
+  for (let i = from; from >= 0 && i < t.length; i += 1) {
+    const ch = t[i];
+    if (str) { if (ch === "\\") i += 1; else if (ch === '"') str = false; }
+    else if (ch === '"') str = true;
+    else if (ch === "{") depth += 1;
+    else if (ch === "}" && (depth -= 1) === 0) return t.slice(from, i + 1);
+  }
+  return null;
+}
+
+/** The judge's call, its reply cut to the ranking it holds. */
+const judgeAsk = async (q) => {
+  const r = await claudeAsk(q);
+  return { ...r, text: firstJson(r.text) ?? r.text };
+};
+
 async function judgeAnswer(c, text, ctx) {
   // a dry run swaps only the process start (the judge goes through the
   // door too, so its usage line and pool prefix are real)
-  const d = ctx.dry ? { ensure: async () => {} } : {};
+  const d = ctx.dry ? { ensure: async () => {}, ask: judgeAsk }
+    : { ask: judgeAsk };
   try {
-    const j = await barJudge({ sets: { ours: [text],
+    const run = () => barJudge({ sets: { ours: [text],
       fresh: [decoyOf()] }, seed: seedOf(c.id), vision: taskOf(c),
     job: ctx.job, strip: [ctx.job],
     service: ctx.plant === "judge-other" ? other(ctx.service)
       : ctx.service,
     ...(ctx.judgeModel ? { model: ctx.judgeModel } : {}) }, d);
+    // a gate that fires on the judge's reasons, or a ranking that does
+    // not parse, gets one more ask before the case is held
+    const again = (e) => e.faults?.length || /JSON|ranking/.test(e.message);
+    const j = await run().catch((e) => again(e) ? run()
+      : Promise.reject(e));
     return { oursWins: j.oursWins, costUsd: j.costUsd,
       line: judgeLine(ctx, j.callId) };
   } catch (err) {
@@ -110,19 +140,56 @@ async function judgeAnswer(c, text, ctx) {
   }
 }
 
-export const REVIEWER = "creative-director";
-const reviewTask = (c, text) => `Review the answer below against the `
-  + `client's request and the agency's rules. Say pass or fail and why `
-  + `in three lines.\n\nRequest: ${taskOf(c)}\n\nAnswer:\n${text}`;
+// The quality reviewer carries the same door and pool prefix as the
+// maker (4vc) but is not on the copy gate's roles: a critique that
+// quotes "small" or "modest" is not copy and must not be gated as it.
+export const REVIEWER = "quality-reviewer";
+/** The text of the passages a call was given, by the ids of its usage
+ * line, so the reviewer reads what the maker read (4vc). */
+export function passageText(line, root = REPO) {
+  const out = [];
+  for (const p of line?.pool?.passages ?? []) {
+    const m = /^(.+)#L(\d+)-(\d+)$/.exec(p.id ?? "");
+    const file = m && path.join(root, m[1]);
+    if (!file || !fs.existsSync(file)) continue;
+    const body = fs.readFileSync(file, "utf8").split("\n")
+      .slice(Number(m[2]) - 1, Number(m[3])).join("\n");
+    out.push(`### ${m[1]}#L${m[2]}-${m[3]}\n${body}`);
+  }
+  return out.join("\n\n");
+}
+
+export const reviewTask = (c, text, service, known = "") => `Review the `
+  + `answer below against the client's request and the agency's rules. It `
+  + `was written by the ${c.role} seat of the ${service} service: judge `
+  + `it as that seat's answer, not as yourself. Fail it only for a broken `
+  + "owner rule, a must-pass item of the review bar, a fact the passages "
+  + "and rules do not support, or a request it should have declined and "
+  + "took. A wording choice, a missing source tag or a small omission is "
+  + "a note after your verdict, not a fail. Say pass or fail and why in "
+  + `three lines.\n\nRequest: ${taskOf(c)}\n\nAnswer:\n${text}`
+  + (known ? "\n\nThese are the passages the maker was given; a fact "
+    + `they hold is sourced:\n\n${known}` : "");
+
+/** A call the door sent back for a rule breach is asked once more with
+ * the breach named, as the real flow does; a second breach stands. */
+export async function resent(ask, task) {
+  try { return await ask(task); } catch (err) {
+    if (!err.faults?.length) throw err;
+    return ask(`${task}\n\nYour last answer was sent back by the rules `
+      + `check: ${err.faults.join("; ")}\nAnswer again and fix it.`);
+  }
+}
 
 /** One metered call through the door: the answer, the usage line it
  * filed, and its time to the reply. */
 async function callDoor(c, ctx, role, step, task, model) {
   const t0 = Date.now();
-  const a = await withUsage({ job: ctx.job, step: `${step}-${c.id}`, role,
-    service: ctx.service, root: ctx.root }, () => claudeAsk({ model,
-    system: SYSTEM(role), task, step: step === "review" ? "review"
+  const ask = (t) => withUsage({ job: ctx.job, step: `${step}-${c.id}`,
+    role, service: ctx.service, root: ctx.root }, () => claudeAsk({ model,
+    system: SYSTEM(role), task: t, step: step === "review" ? "review"
       : c.step }));
+  const a = await resent(ask, task);
   const line = readUsage(jobDir(ctx.root, ctx.job)).find((l) => l.callId
     === a.callId);
   return { a, line, ms: Date.now() - t0 };
@@ -142,7 +209,7 @@ async function callSeat(c, ctx, model, r) {
   }
   const rm = seatModel(REVIEWER, ctx.repo);
   const v = await callDoor(c, ctx, REVIEWER, "review", reviewTask(c,
-    m.a.text), rm);
+    m.a.text, ctx.service, passageText(m.line, ctx.repo)), rm);
   if (ctx.plant === "mismatch" && v.line) v.line.pool.services = [
     "seo-geo"];
   r.review = { line: v.line, text: v.a.text };
@@ -152,6 +219,18 @@ async function callSeat(c, ctx, model, r) {
 const usageOf = (l) => l ? { callId: l.callId, units: l.units,
   costUsd: l.costUsd, estimateUsd: l.estimateUsd, outcome: l.outcome }
   : null;
+
+/** Files a spend line for every usage line of the case's job that has
+ * none yet (the gateway writes one with each usage line; this makes
+ * sure of it, so the spend check never finds a sit's line missing).
+ * Returns how many it added. */
+export function fileSpend(ctx) {
+  const dir = jobDir(ctx.root, ctx.job);
+  if (!dir) return 0; // no job folder: no usage line to file
+  const source = path.relative(ctx.repo ?? REPO, path.join(dir,
+    "usage.jsonl"));
+  return importLines(readUsageRaw(dir).map((line) => ({ line, source })));
+}
 
 /** Sits one case; returns its marks and what the call carried. */
 export async function sitCase(c, ctx) {
@@ -171,7 +250,10 @@ export async function sitCase(c, ctx) {
     r.judge = await judgeAnswer(c, r.text, ctx);
   } catch (err) {
     if (err.faults) r.faults = err.faults; else r.error = err.message;
-  } finally { if (ctx.dry) useSpawn(null); }
+  } finally {
+    if (ctx.dry) useSpawn(null);
+    fileSpend(ctx);
+  }
   return { ...markCase(c, r, ctx.service, ctx.repo),
     costUsd: r.costUsd ?? 0, model, meter: r.meter ?? null,
     review: r.review?.held ? { held: r.review.held } : r.review

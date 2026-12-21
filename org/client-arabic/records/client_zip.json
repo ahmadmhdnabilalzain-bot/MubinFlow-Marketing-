@@ -1,10 +1,9 @@
 {
  "version": 1,
- "tier": "tools",
  "subject": "client:zip",
  "textHash": [
-  "c397de86dc2b66e416d7ec5ee2b1bbc1d7faaf5654fbfa6ee5ef",
-  "f3562b96b1d1"
+  "35ac2c031431d9e12a8d0e6f7920aeebab494ed0cf841a9ee1cd",
+  "13ac00377e56"
  ],
  "lines": [
   {
@@ -27,7 +26,7 @@
   },
   {
    "id": "client.zip.index",
-   "ar": "index.html وبقية الصفحات: موقعك جاهز للرفع",
+   "ar": "‏index.html وبقية الصفحات: موقعك جاهز للرفع",
    "en": [
     "index.html and the pages: your website, ready to ",
     "upload"
@@ -36,7 +35,7 @@
   {
    "id": "client.zip.assets",
    "ar": [
-    "assets/: الصور والخطوط والملفات التي تستخدمها ",
+    "‏assets/: الصور والخطوط والملفات التي تستخدمها ",
     "الصفحات"
    ],
    "en": [
@@ -46,13 +45,13 @@
   },
   {
    "id": "client.zip.readme",
-   "ar": "README.txt: هذه الملاحظة",
+   "ar": "‏README.txt: هذه الملاحظة",
    "en": "README.txt: this note"
   },
   {
    "id": "client.zip.guide",
    "ar": [
-    "guide/index.html: كيف تنشر موقعك على الإنترنت خطوة ",
+    "‏guide/index.html: كيف تنشر موقعك على الإنترنت خطوة ",
     "بعد خطوة، مع أي مزوّد لأسماء النطاقات والاستضافة"
    ],
    "en": [
@@ -86,7 +85,7 @@
   {
    "id": "client.zip.reminder",
    "ar": [
-    "مرّت {days} يومًا على تسليم موقعك ({name}). متى ",
+    "عدد الأيام منذ تسليم موقعك ({name}) هو {days}. متى ",
     "أصبح لديك اسم نطاق واستضافة خاصان بك، فإن الدليل في ",
     "الملف المضغوط يبيّن كل خطوة. ولأي سؤال تواصل مع ",
     "الدعم. لا شيء مطلوب منك قبل ذلك."
@@ -100,72 +99,275 @@
    ]
   }
  ],
- "date": "2026-12-20",
- "tools": [
+ "date": "2026-12-20T20:30:31.960Z",
+ "verdict": "approved",
+ "rounds": [
   {
-   "tool": "hunspell",
-   "version": "Hunspell 1.7.2, ar_AE dictionary 7aeb03467039",
-   "ran": true,
-   "findings": 0
-  },
-  {
-   "tool": "languagetool",
-   "version": "LanguageTool 6.6",
-   "ran": true,
-   "findings": 3
-  },
-  {
-   "tool": "camel",
-   "version": [
-    "camel-tools 1.6.0; morphology-db-msa-r13 0.4.0, ",
-    "disambig-mle-calima-msa-r13 0.2.5, ",
-    "dialectid-model26 1.1.2"
+   "n": 0,
+   "textHash": [
+    "750ac943159072856e93c1fcd1a0574c4ccb49a6ca2df1bc7c3b",
+    "5c0da5521b02"
    ],
-   "ran": true,
-   "findings": 1
-  }
- ],
- "findings": [
-  {
-   "tool": "languagetool",
-   "line": "client.zip.index",
-   "excerpt": "جاهز",
-   "message": [
-    "AR_SIMPLE_REPLACE: لأن \"جاهز\" إذا عُدّ مشتقًّا من ",
-    "الفعل \"جهز\" كان معناه إسراع القتل، وقد يكون له وجه ",
-    "لغويّ إذا استعمل بمعنى \"ذو جهاز\"، فيقال: مدفع جاهز، ",
-    "أي ذو جهاز"
+   "engineFaults": [
+    {
+     "source": "engine",
+     "line": "client.zip.index",
+     "excerpt": "index.html",
+     "message": [
+      "latin-start: the piece starts with a Latin word, so ",
+      "the line is set left to right and the Arabic ends ",
+      "on the wrong side; put a right-to-left mark first"
+     ],
+     "fix": "‏index.html",
+     "ref": "F1"
+    },
+    {
+     "source": "engine",
+     "line": "client.zip.assets",
+     "excerpt": "assets/:",
+     "message": [
+      "latin-start: the piece starts with a Latin word, so ",
+      "the line is set left to right and the Arabic ends ",
+      "on the wrong side; put a right-to-left mark first"
+     ],
+     "fix": "‏assets/:",
+     "ref": "F2"
+    },
+    {
+     "source": "engine",
+     "line": "client.zip.readme",
+     "excerpt": "README.txt:",
+     "message": [
+      "latin-start: the piece starts with a Latin word, so ",
+      "the line is set left to right and the Arabic ends ",
+      "on the wrong side; put a right-to-left mark first"
+     ],
+     "fix": "‏README.txt:",
+     "ref": "F3"
+    },
+    {
+     "source": "engine",
+     "line": "client.zip.guide",
+     "excerpt": "guide/index.html:",
+     "message": [
+      "latin-start: the piece starts with a Latin word, so ",
+      "the line is set left to right and the Arabic ends ",
+      "on the wrong side; put a right-to-left mark first"
+     ],
+     "fix": "‏guide/index.html:",
+     "ref": "F4"
+    }
    ],
-   "fix": "مُعدّ",
-   "clearedBecause": "correct, current Arabic; a purist rule"
-  },
-  {
-   "tool": "languagetool",
-   "line": "client.zip.guide",
-   "excerpt": "النطاقات",
-   "message": "HUNSPELL_RULE_AR: وُجد خطأ إملائي محتمل",
-   "fix": "النطافات",
-   "clearedBecause": "correct plural of نطاق; not in the dictionary"
-  },
-  {
-   "tool": "languagetool",
-   "line": "client.zip.delivery",
-   "excerpt": "جاهز",
-   "message": [
-    "AR_SIMPLE_REPLACE: لأن \"جاهز\" إذا عُدّ مشتقًّا من ",
-    "الفعل \"جهز\" كان معناه إسراع القتل، وقد يكون له وجه ",
-    "لغويّ إذا استعمل بمعنى \"ذو جهاز\"، فيقال: مدفع جاهز، ",
-    "أي ذو جهاز"
+   "tools": [
+    {
+     "tool": "languagetool",
+     "ran": true,
+     "findings": [
+      {
+       "source": "languagetool",
+       "line": "client.zip.index",
+       "excerpt": "جاهز",
+       "message": [
+        "AR_SIMPLE_REPLACE: لأن \"جاهز\" إذا عُدّ مشتقًّا من ",
+        "الفعل \"جهز\" كان معناه إسراع القتل، وقد يكون له وجه ",
+        "لغويّ إذا استعمل بمعنى \"ذو جهاز\"، فيقال: مدفع جاهز، ",
+        "أي ذو جهاز"
+       ],
+       "fix": "مُعدّ",
+       "ref": "F5"
+      },
+      {
+       "source": "languagetool",
+       "line": "client.zip.guide",
+       "excerpt": "النطاقات",
+       "message": "HUNSPELL_RULE_AR: وُجد خطأ إملائي محتمل",
+       "fix": "النطافات",
+       "ref": "F6"
+      },
+      {
+       "source": "languagetool",
+       "line": "client.zip.delivery",
+       "excerpt": "جاهز",
+       "message": [
+        "AR_SIMPLE_REPLACE: لأن \"جاهز\" إذا عُدّ مشتقًّا من ",
+        "الفعل \"جهز\" كان معناه إسراع القتل، وقد يكون له وجه ",
+        "لغويّ إذا استعمل بمعنى \"ذو جهاز\"، فيقال: مدفع جاهز، ",
+        "أي ذو جهاز"
+       ],
+       "fix": "مُعدّ",
+       "ref": "F7"
+      }
+     ]
+    },
+    {
+     "tool": "camel",
+     "ran": true,
+     "findings": [
+      {
+       "source": "camel",
+       "line": "client.zip.guide",
+       "excerpt": "النطاقات",
+       "message": "unknown to the lexicon of Modern Standard Arabic",
+       "ref": "F8"
+      }
+     ]
+    }
    ],
-   "fix": "مُعدّ",
-   "clearedBecause": "correct, current Arabic; a purist rule"
+   "reviews": [],
+   "rewrittenBy": {
+    "seat": "writer",
+    "model": "claude-sonnet-5-5"
+   }
   },
   {
-   "tool": "camel",
-   "line": "client.zip.guide",
-   "excerpt": "النطاقات",
-   "message": "unknown to the lexicon of Modern Standard Arabic",
-   "clearedBecause": "correct plural of نطاق; not in the dictionary"
+   "n": 1,
+   "textHash": [
+    "35ac2c031431d9e12a8d0e6f7920aeebab494ed0cf841a9ee1cd",
+    "13ac00377e56"
+   ],
+   "engineFaults": [],
+   "tools": [
+    {
+     "tool": "languagetool",
+     "ran": true,
+     "findings": [
+      {
+       "source": "languagetool",
+       "line": "client.zip.index",
+       "excerpt": "جاهز",
+       "message": [
+        "AR_SIMPLE_REPLACE: لأن \"جاهز\" إذا عُدّ مشتقًّا من ",
+        "الفعل \"جهز\" كان معناه إسراع القتل، وقد يكون له وجه ",
+        "لغويّ إذا استعمل بمعنى \"ذو جهاز\"، فيقال: مدفع جاهز، ",
+        "أي ذو جهاز"
+       ],
+       "fix": "مُعدّ",
+       "ref": "F1"
+      },
+      {
+       "source": "languagetool",
+       "line": "client.zip.guide",
+       "excerpt": "النطاقات",
+       "message": "HUNSPELL_RULE_AR: وُجد خطأ إملائي محتمل",
+       "fix": "النطافات",
+       "ref": "F2"
+      },
+      {
+       "source": "languagetool",
+       "line": "client.zip.delivery",
+       "excerpt": "جاهز",
+       "message": [
+        "AR_SIMPLE_REPLACE: لأن \"جاهز\" إذا عُدّ مشتقًّا من ",
+        "الفعل \"جهز\" كان معناه إسراع القتل، وقد يكون له وجه ",
+        "لغويّ إذا استعمل بمعنى \"ذو جهاز\"، فيقال: مدفع جاهز، ",
+        "أي ذو جهاز"
+       ],
+       "fix": "مُعدّ",
+       "ref": "F3"
+      }
+     ]
+    },
+    {
+     "tool": "camel",
+     "ran": true,
+     "findings": [
+      {
+       "source": "camel",
+       "line": "client.zip.guide",
+       "excerpt": "النطاقات",
+       "message": "unknown to the lexicon of Modern Standard Arabic",
+       "ref": "F4"
+      }
+     ]
+    }
+   ],
+   "reviews": [
+    {
+     "role": "editor",
+     "seat": "arabic-editor",
+     "model": "claude-sonnet-5-5",
+     "verdict": "pass",
+     "faults": [],
+     "clears": [
+      {
+       "ref": "F1",
+       "because": [
+        "\"جاهز\" is correct, ordinary Modern Standard Arabic ",
+        "for \"ready\". The checker's replacement rule is a ",
+        "pedantic etymological objection, not an error a ",
+        "reader would notice."
+       ]
+      },
+      {
+       "ref": "F2",
+       "because": [
+        "\"النطاقات\" is the plural of \"نطاق\", the standard ",
+        "UAE term for \"domain name\". The suggested ",
+        "\"النطافات\" is a wrong spelling, so the hunspell ",
+        "flag is a false positive from a missing dictionary ",
+        "entry."
+       ]
+      },
+      {
+       "ref": "F3",
+       "because": "\"جاهز\" is correct here for the same reason as F1."
+      },
+      {
+       "ref": "F4",
+       "because": [
+        "\"النطاقات\" is a valid Modern Standard Arabic ",
+        "plural; the lexicon simply lacks the entry, so this ",
+        "is not a fault."
+       ]
+      }
+     ],
+     "at": "2026-12-20T20:30:07.198Z"
+    },
+    {
+     "role": "second",
+     "seat": "arabic-second",
+     "model": "claude-opus-5-5",
+     "verdict": "pass",
+     "faults": [],
+     "clears": [
+      {
+       "ref": "F1",
+       "because": [
+        "This is the standard Modern Standard Arabic word ",
+        "for \"ready\" and is in common use in UAE writing. ",
+        "The checker's objection is an old purist rule that ",
+        "no reader shares. \"مُعدّ\" would only be a style ",
+        "change."
+       ]
+      },
+      {
+       "ref": "F2",
+       "because": [
+        "This is the correct plural of \"نطاق\", the settled ",
+        "term for internet domains (أسماء النطاقات). The ",
+        "suggested \"النطافات\" is a spelling error, not a fix."
+       ]
+      },
+      {
+       "ref": "F3",
+       "because": [
+        "This is the same as F1. \"موقعك {name} جاهز\" is ",
+        "correct and natural."
+       ]
+      },
+      {
+       "ref": "F4",
+       "because": [
+        "The word is missing from the lexicon, but it is not ",
+        "wrong. It is the standard Modern Standard Arabic ",
+        "plural and the established technical term, spelled ",
+        "correctly and with the right meaning."
+       ]
+      }
+     ],
+     "at": "2026-12-20T20:30:31.960Z"
+    }
+   ]
   }
  ]
 }

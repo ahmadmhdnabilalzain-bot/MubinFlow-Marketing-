@@ -1,0 +1,265 @@
+{
+ "stamp": "2026-12-20T22:33:50.703Z",
+ "spendUsd": 0,
+ "phone": {
+  "w": 390,
+  "h": 844,
+  "dpr": 3
+ },
+ "budget": {
+  "maxPixels": 600000,
+  "canvas": "526x1139"
+ },
+ "rows": [
+  {
+   "family": "sky",
+   "frame": {
+    "file": "sky-dusk.png",
+    "triangles": 9600,
+    "mean": 65.4,
+    "colours": 451,
+    "sha256": "b145a3374666"
+   },
+   "times": [
+    {
+     "file": "sky-dawn.png",
+     "triangles": 9600,
+     "mean": 84.1,
+     "colours": 411,
+     "sha256": "ee0d1a1933ec"
+    },
+    {
+     "file": "sky-noon.png",
+     "triangles": 9600,
+     "mean": 156.2,
+     "colours": 217,
+     "sha256": "2357bf3ffc42"
+    },
+    {
+     "file": "sky-dusk.png",
+     "triangles": 9600,
+     "mean": 65.4,
+     "colours": 451,
+     "sha256": "b145a3374666"
+    },
+    {
+     "file": "sky-night.png",
+     "triangles": 9600,
+     "mean": 5,
+     "colours": 48,
+     "sha256": "a58cf9ef6205"
+    }
+   ],
+   "video": {
+    "file": "sky-phone-6s.mp4",
+    "canvas": "526x1139",
+    "pixels": 599114,
+    "frames": 144,
+    "seconds": 6,
+    "triangles": 5280,
+    "frameMs": 14,
+    "sha256": "87a3b195ae6c"
+   }
+  },
+  {
+   "family": "coast",
+   "frame": {
+    "file": "coast-noon.png",
+    "triangles": 35704,
+    "mean": 88.7,
+    "colours": 220,
+    "sha256": "8efdfc31257b"
+   },
+   "times": [
+    {
+     "file": "coast-dawn.png",
+     "triangles": 35704,
+     "mean": 53.6,
+     "colours": 298,
+     "sha256": "3ddc73c7c756"
+    },
+    {
+     "file": "coast-noon.png",
+     "triangles": 35704,
+     "mean": 88.7,
+     "colours": 220,
+     "sha256": "8efdfc31257b"
+    },
+    {
+     "file": "coast-dusk.png",
+     "triangles": 35704,
+     "mean": 42.9,
+     "colours": 279,
+     "sha256": "958e370a4e6c"
+    },
+    {
+     "file": "coast-night.png",
+     "triangles": 35704,
+     "mean": 5.5,
+     "colours": 59,
+     "sha256": "d7dc54f0af70"
+    }
+   ],
+   "video": {
+    "file": "coast-phone-6s.mp4",
+    "canvas": "526x1139",
+    "pixels": 599114,
+    "frames": 144,
+    "seconds": 6,
+    "triangles": 6584,
+    "frameMs": 16,
+    "sha256": "7ecf36e44936"
+   }
+  },
+  {
+   "family": "terrain",
+   "frame": {
+    "file": "terrain-dusk.png",
+    "triangles": 33728,
+    "mean": 51.5,
+    "colours": 412,
+    "sha256": "f48092bd41b2"
+   },
+   "times": [
+    {
+     "file": "terrain-dawn.png",
+     "triangles": 33728,
+     "mean": 63.2,
+     "colours": 375,
+     "sha256": "9ed84f81f513"
+    },
+    {
+     "file": "terrain-noon.png",
+     "triangles": 33728,
+     "mean": 155.6,
+     "colours": 325,
+     "sha256": "f8c2d09dfade"
+    },
+    {
+     "file": "terrain-dusk.png",
+     "triangles": 33728,
+     "mean": 51.5,
+     "colours": 412,
+     "sha256": "f48092bd41b2"
+    },
+    {
+     "file": "terrain-night.png",
+     "triangles": 33728,
+     "mean": 5.1,
+     "colours": 56,
+     "sha256": "b57fce1b8c24"
+    }
+   ],
+   "video": {
+    "file": "terrain-phone-6s.mp4",
+    "canvas": "526x1139",
+    "pixels": 599114,
+    "frames": 144,
+    "seconds": 6,
+    "triangles": 5568,
+    "frameMs": 15,
+    "sha256": "e265f9079345"
+   }
+  },
+  {
+   "family": "interior",
+   "frame": {
+    "file": "interior-night.png",
+    "triangles": 1505,
+    "mean": 79.5,
+    "colours": 161,
+    "sha256": "492c2b33da96"
+   },
+   "times": [
+    {
+     "file": "interior-dawn.png",
+     "triangles": 1505,
+     "mean": 96.6,
+     "colours": 242,
+     "sha256": "c575c2426cf8"
+    },
+    {
+     "file": "interior-noon.png",
+     "triangles": 1505,
+     "mean": 118.5,
+     "colours": 617,
+     "sha256": "4a71c7acbf74"
+    },
+    {
+     "file": "interior-dusk.png",
+     "triangles": 1505,
+     "mean": 92.2,
+     "colours": 191,
+     "sha256": "a4cd17b69034"
+    },
+    {
+     "file": "interior-night.png",
+     "triangles": 1505,
+     "mean": 79.5,
+     "colours": 161,
+     "sha256": "492c2b33da96"
+    }
+   ],
+   "video": {
+    "file": "interior-phone-6s.mp4",
+    "canvas": "526x1139",
+    "pixels": 599114,
+    "frames": 144,
+    "seconds": 6,
+    "triangles": 1505,
+    "frameMs": 23,
+    "sha256": "c25e622c8bf6"
+   }
+  },
+  {
+   "family": "abstract",
+   "frame": {
+    "file": "abstract-noon.png",
+    "triangles": 1280,
+    "mean": 83.8,
+    "colours": 983,
+    "sha256": "395e1fc6f037"
+   },
+   "times": [
+    {
+     "file": "abstract-dawn.png",
+     "triangles": 1280,
+     "mean": 67.4,
+     "colours": 572,
+     "sha256": "7feaf9a05040"
+    },
+    {
+     "file": "abstract-noon.png",
+     "triangles": 1280,
+     "mean": 83.8,
+     "colours": 983,
+     "sha256": "395e1fc6f037"
+    },
+    {
+     "file": "abstract-dusk.png",
+     "triangles": 1280,
+     "mean": 54.4,
+     "colours": 764,
+     "sha256": "05b1a8ea2605"
+    },
+    {
+     "file": "abstract-night.png",
+     "triangles": 1280,
+     "mean": 14,
+     "colours": 231,
+     "sha256": "dc485797e18b"
+    }
+   ],
+   "video": {
+    "file": "abstract-phone-6s.mp4",
+    "canvas": "526x1139",
+    "pixels": 599114,
+    "frames": 144,
+    "seconds": 6,
+    "triangles": 320,
+    "frameMs": 2,
+    "sha256": "3c9a706cdef3"
+   }
+  }
+ ]
+}

@@ -1,0 +1,61 @@
+cm-vb-diagram: animated flow diagram (video-b map, closes t27)
+Date: 2026-12-20. Branch claude/w-cm-vb-diagram.
+
+Built: packages/studio/src/families/diagram/ (index, layout, edges,
+cases) and packages/studio/tests/families/diagram/diagram.test.ts.
+One export line added at the end of packages/studio/src/index.ts.
+Component flow-diagram: 2 to 8 steps on a snake grid; each box shows in
+step order, the link to the next draws, then dots travel along it.
+Arabic mirrors the grid and reads right to left. Family not registered
+in src/families/index.ts (the lead's line).
+
+Tests (tests/families/diagram/diagram.test.ts, 23 tests)
+- before the change: the module is absent, 1 file failed, 0 tests ran.
+- after: 23 passed. They cover: no node overlap (n 2..8, 1..4 columns,
+  portrait, landscape, square, both directions, inside the box); links
+  enter no box, run between the two boxes' sides, read back from the
+  component's own nodes; RTL mirrors the grid exactly (same rows, x
+  flipped, badge and label sides, dir and alignment); reveal order
+  (boxes in step order, none before the one ahead, link after its box,
+  dots only on drawn links, first-shown order 0, link 0, 1, link 1...);
+  a box is solid from its first frame; byte-identical frames; the
+  component's refusals naming the property.
+- mutation check (each fails the suite, restored after): no RTL mirror
+  3 failures; negative gap 8; link run inside a box 3; dots before the
+  link is drawn 1; reveal order reversed 5.
+
+Rendered cases (family registered for the run only, then reverted)
+- tests/rendered.test.ts -t "flow diagram": 15 passed. A first run
+  found a real fault: the number badge sat on a half-faded box at the
+  frame the test samples (contrast 4.07 of 4.5). Fixed: a box is solid
+  from its first frame, the pop is mostly scale; now passes.
+
+Checks (all run today on this branch)
+- tsc --noEmit (npm run typecheck, both configs): pass.
+- node tools/check-lines.mjs: pass. node tools/pool.mjs ingest-check:
+  pass.
+- Studio package, all test files, family unregistered: 1452 passed, 1
+  failed, 2 skipped. The one failure is tests/families.test.ts "are the
+  eight folders": the new folder is not yet listed in
+  src/families/index.ts (the lead's line) and the test hard-codes the
+  names. It passes on the base without this folder. With the family
+  registered the same test would also need the ninth name.
+
+Live proof (real renderer: Chromium frames, FFmpeg encode)
+- Compositions: lab/cap-map/video-b/cm-vb-diagram/comp-en.json and
+  comp-ar.json, made by make.mjs. Five-step booking flow (customer
+  enquires, slot offered, deposit paid, booking confirmed, reminder
+  sent; Arabic equivalents), fictional business, 1080 x 1920, 30 fps,
+  120 frames, 2 columns, stepFrames 16, delay 6, 2 dots a link.
+- Outputs: flow-en.mp4, flow-ar.mp4 (probe: 1080x1920, 120 frames each),
+  frame-{en,ar}-{000,030,060,090,119}.jpg, render.log.
+- Render lines: "rendered 120 frames ... in 22.3 s" (en), "... in 22.8 s"
+  (ar).
+- Backdrop is the repo's neutral stand-in photograph: the Wikimedia
+  Commons originals could not be fetched in this environment
+  (scripts/fetch-assets.mjs says so); fonts are the real IBM Plex.
+
+Spend: USD 0. No fal call; no model step.
+Rows closed (for the lead): t27.
+Left open: registration of the family and the ninth folder name in
+tests/families.test.ts (lead).

@@ -3212,11 +3212,19 @@
  ],
  "leftOut": [
   {
+   "match": "org/web-blocks.json",
+   "why": "source data of the generated skills/web-blocks pages"
+  },
+  {
    "match": "org/pool-scope-allow.json",
    "why": "a gate or hold of the checker, not guidance for making"
   },
   {
    "match": "org/pool-rule-scope.json",
+   "why": "a gate or hold of the checker, not guidance for making"
+  },
+  {
+   "match": "org/ledger-scope.json",
    "why": "a gate or hold of the checker, not guidance for making"
   },
   {
@@ -3973,6 +3981,12 @@
     "website",
     "social-content",
     "social-campaigns"
+   ]
+  },
+  {
+   "match": "skills/web-blocks",
+   "services": [
+    "website"
    ]
   },
   {
@@ -11766,6 +11780,19 @@
    "segment": "studies",
    "in": {
     "social-content": {
+     "segment": "craft"
+    }
+   }
+  },
+  {
+   "match": "docs/references/website/cm-b-know.md",
+   "services": [
+    "logo-and-identity",
+    "website"
+   ],
+   "segment": "studies",
+   "in": {
+    "website": {
      "segment": "craft"
     }
    }

@@ -3835,6 +3835,12 @@ The owner's words are in
   "No cap". Rule: the hold lifts for every judged live run once the
   lead has seen all builds merged and the checks green; no spend cap
   is set, and the lead reports the spend at each check.
+  The same question put to the owner (AskUserQuestion, 2026-12-20
+  21:0xZ) also asked the cap for the two Fable sessions; answer: "No
+  cap". Scopes already lifted with a cap (door-ab 4vh, arabic-gate
+  4vr, pool-exam 4va) keep their lift and lose the cap from now on:
+  their briefs' USD limits are working limits the lead may raise, not
+  owner caps. Each worker records its spend; the lead reports it.
 - **4vy** (2026-12-20) Owner, on what closing a gap means: "there is
   no single design of a website, for example, that Horizon X can do
   and we can't ... They use whatever elements, whatever tools,

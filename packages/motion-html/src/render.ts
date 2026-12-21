@@ -4,6 +4,7 @@ import { createRequire } from "node:module";
 import { dirname, join } from "node:path";
 import { compose, type Piece } from "./compose";
 import { brandTokens, type BrandInput, type Format } from "./tokens";
+import { assetFile } from "./templates/util";
 
 export type RenderOptions = {
   out: string;
@@ -39,7 +40,7 @@ export function writeProject(
   }
   mkdirSync(join(work, "assets"), { recursive: true });
   for (const a of piece.assets ?? []) {
-    copyFileSync(a, join(work, "assets", a.split("/").pop()!));
+    copyFileSync(a, join(work, "assets", assetFile(a)));
   }
   writeFileSync(join(work, "index.html"), clip.html);
   writeFileSync(

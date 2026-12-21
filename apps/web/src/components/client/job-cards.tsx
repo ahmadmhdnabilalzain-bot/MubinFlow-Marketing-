@@ -8,7 +8,7 @@ import type { JobView } from "../../server/data/mine-job";
 import { Badge, Card, CardHeader, Status, Textarea, Field, Button }
   from "../app";
 import { Submit } from "./submit";
-import { approveFinal, askChange } from
+import { approveFinal, askChange, chooseMotionAction } from
   "../../app/client/job/[job]/actions";
 
 type P = { v: JobView; job: string; client: string };
@@ -98,5 +98,36 @@ export async function JobApproval({ v, job }: P) {
     <p className="app-t-small mt-3" data-testid="live">
       {v.live ? t(v.live.passed ? "live.passed" : "live.failed",
         { domain: v.live.domain }) : t("live.none")}</p>
+  </Card>;
+}
+
+/** The choice of motion (WL-6, WL-7): static, always; 3D and animated
+ * only where a motion maker is joined, else the page says so. */
+export async function JobMotion({ job, card }: { job: string;
+  card: import("../../server/data/mine-motion").MotionCard }) {
+  const a = await getTranslations("app.job");
+  if (!card.open && card.chosen === null) return null;
+  const label = { static: a("motionStatic"), "3d": a("motion3d"),
+    animated: a("motionAnimated") };
+  return <Card data-testid="motion">
+    <CardHeader level={2} title={a("motionTitle")}
+      {...(card.chosen ? {} : { hint: a("motionLead") })} />
+    {card.chosen ? <p data-testid="motion-chosen" className="app-t-body">
+      {a("motionChosen", { motion: label[card.chosen] })}</p>
+      : !card.canChoose ? <p data-testid="motion-owner-only"
+        className="app-t-body">{a("motionOwnerOnly")}</p>
+      : <form action={chooseMotionAction} className="grid gap-3">
+        <Hidden job={job} />
+        <fieldset className="m-0 grid gap-2 border-0 p-0">
+          {card.offered.map((m, i) => <label key={m} className={
+            "flex items-center gap-2"}>
+            <input type="radio" name="motion" value={m} required
+              defaultChecked={i === 0} />
+            <span className="app-t-body">{label[m]}</span></label>)}
+        </fieldset>
+        {card.motionOffered ? null : <p data-testid="motion-not-offered"
+          className="app-t-small">{a("motionNotOffered")}</p>}
+        <Submit className="w-full sm:w-auto">{a("motionSave")}</Submit>
+      </form>}
   </Card>;
 }

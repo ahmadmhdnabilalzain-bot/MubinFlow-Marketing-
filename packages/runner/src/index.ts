@@ -43,5 +43,6 @@ export {
 } from "./guide-agents";
 export type { RunnerExtra } from "./intake-agents";
 export {
-  runnerSocialAgents, type SeatAnswer, type SocialBrief, type WrittenPiece,
+  runnerSocialAgents, type FilmFacts, type Motion, type SeatAnswer,
+  type SocialBrief, type WrittenPiece,
 } from "./social-agents";

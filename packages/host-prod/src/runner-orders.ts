@@ -11,6 +11,7 @@ import { readBuildOf } from "@payroll/marketing-site-deploy";
 import type { WebsiteOrderPorts } from "@payroll/marketing-worker-service";
 import type { SqlRunner } from "@payroll/marketing-host-pg";
 import { paymentRecord } from "@payroll/marketing-signup";
+import { marketingSaveVersion } from "@payroll/marketing/marketing";
 import type { ProdHost } from "./build";
 
 type Files = (client: string) => Record<string, string>;
@@ -38,10 +39,17 @@ export async function loadTools(): Promise<Tools | null> {
     picks: k.storePicks as Tools["picks"], flow: f };
 }
 
-/** One folder for each client: `<dir>/<client>/order.json`. */
+/** One folder for each client: `<dir>/<client>/order.json`. The order
+ * is keyed by the job number its file carries (WL-15), so the rules
+ * read it as `client/job`; the client's id stands for a file not yet
+ * numbered. */
 export const filesIn = (dir: string): Files => (c) => {
   const f = path.resolve(dir, c, "order.json");
-  return fs.existsSync(f) ? { [c]: f } : {};
+  if (!fs.existsSync(f)) return {};
+  let job: unknown;
+  try { job = JSON.parse(fs.readFileSync(f, "utf8")).jobNumber; }
+  catch { /* an unreadable file keeps the client's key */ }
+  return { [typeof job === "string" && job ? job : c]: f };
 };
 
 export type OrderDeps = { files: Files; tools: Tools; makers?: object;
@@ -57,7 +65,20 @@ WebsiteOrderPorts {
   return { orders: (c) => of(c).orders(c),
     state: (c, id) => of(c).state(c, id),
     maySpend: (c, id, step) => of(c).maySpend(c, id, step),
-    run: (c, id, step, at) => of(c).run(c, id, step, at) };
+    run: async (c, id, step, at) => {
+      const r = await of(c).run(c, id, step, at) as { ok: boolean;
+        doc?: { envelope: object; body: object } };
+      // the built site is the job's website-build document, so the
+      // change chat and the client's review find it (WL-11)
+      if (step === "website-build" && r.ok && r.doc) {
+        await marketingSaveVersion({ store: h.ports.store,
+          now: h.time.iso } as never, { kind: "agent",
+          id: "web-developer" }, { client: c, jobNumber: d.tools
+          .jobNumberOf(d.files(c)[id]!, id), envelope: { ...r.doc
+          .envelope, client: c }, body: r.doc.body });
+      }
+      return r as never;
+    } };
 }
 
 const area = "paid-events";
@@ -78,6 +99,19 @@ string | undefined {
   if (named) return named;
   const bare = files.filter((f) => idIn(f) === undefined);
   return bare.length === 1 && files.length === 1 ? bare[0] : undefined;
+}
+
+/** The order file is replaced whole, never half written: the text goes
+ * beside it and is renamed over it. */
+export function writeAtomic(file: string, text: string): void {
+  const tmp = `${file}.${process.pid}.tmp`;
+  try {
+    fs.writeFileSync(tmp, text);
+    fs.renameSync(tmp, file);
+  } catch (e) {
+    fs.rmSync(tmp, { force: true });
+    throw e;
+  }
 }
 
 /** The verified event the payment work hands over (LEDGER 4qx): its id
@@ -110,17 +144,19 @@ Promise<string[]> {
       order: string; event: VerifiedEvent; at: string };
     const file = fileOfOrder(files(e.client), e.order);
     if (file) {
-      const o = JSON.parse(fs.readFileSync(file, "utf8")) as {
-        orderId?: string; payments?: { event?: { id?: string } }[] };
+      let o: { orderId?: string; payments?: { event?: { id?: string } }[] };
+      // an unreadable file keeps its payment and holds back no other's
+      try { o = JSON.parse(fs.readFileSync(file, "utf8")); }
+      catch { continue; }
       const id = o.orderId ?? e.order;
       const list = o.payments ?? [];
       if (!list.some((p) => p.event?.id === e.event.id)) {
-        fs.writeFileSync(file, JSON.stringify({ ...o, orderId: id,
+        writeAtomic(file, JSON.stringify({ ...o, orderId: id,
           payments: [...list, paymentRecord(id, e.event, e.at)] },
         null, 2) + "\n");
       }
       touched.add(e.client);
-    }
+    } else continue; // no file holds the order yet: keep the payment
     await db.query("delete from host_kv where area = $1 and key = $2",
       [area, String(r.key)]);
   }

@@ -4,6 +4,7 @@
 import { describe, expect, it, vi } from "vitest";
 import { adsFormStore } from "../../../packages/host-prod/src/ads-form";
 import { freshDb, host } from "../../../packages/host-prod/tests/kit";
+import { openOrder } from "./ads-kit";
 
 const OWN = vi.hoisted((): Record<string, string[]> => ({
   "kestrel-bakery": ["ord-1"], "other-florist": ["ord-9"] }));
@@ -30,7 +31,11 @@ function form(order: string) {
   const f = new FormData();
   for (const [k, v] of Object.entries({ order, platform: "meta",
     goal: "sales", emirate: "dubai", language: "english",
-    budget: "5000", tier: "" })) f.append(k, v);
+    budget: "5000", tier: "",
+    // the destination the goal needs (the page, its form, the pixel)
+    "lead-page": "100200300", "lead-form": "400500600",
+    "lead-link": "https://bakery.example/enquire",
+    "pixel-id": "700800900", "pixel-event": "PURCHASE" })) f.append(k, v);
   return f;
 }
 async function run(f: FormData) {
@@ -44,6 +49,9 @@ describe("the ads form is filed only for the client's own order", () => {
     async () => {
       const h = await host(await freshDb());
       state.prod = h;
+      // the sign-up's own records: the action checks them as well
+      await openOrder(h, "kestrel-bakery", "ord-1");
+      await openOrder(h, "other-florist", "ord-9");
       const s = adsFormStore(h.db, h.time.iso);
       expect(await run(form("ord-9"))).toContain("error=not-yours");
       expect(await run(form("made-up"))).toContain("error=not-yours");

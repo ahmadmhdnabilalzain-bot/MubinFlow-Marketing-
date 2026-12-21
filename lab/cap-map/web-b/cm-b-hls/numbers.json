@@ -1,0 +1,81 @@
+{
+  "hlsjs-clock": [
+    1.04483,
+    2.049451,
+    3.052978,
+    4.056182
+  ],
+  "hlsjs-video": {
+    "paused": false,
+    "ready": 4,
+    "t": 0.044227,
+    "buffered": [
+      [
+        0,
+        20.066666
+      ]
+    ],
+    "err": null,
+    "state": "playing"
+  },
+  "hlsjs-rungs": {
+    "slowKBps": 87,
+    "framesShown": 605,
+    "series": [
+      [
+        236,
+        2,
+        "r720",
+        720,
+        646205943
+      ],
+      [
+        15037,
+        0,
+        "r360",
+        360,
+        720724
+      ],
+      [
+        21004,
+        2,
+        "r720",
+        720,
+        1824539
+      ]
+    ]
+  },
+  "phone-start": {
+    "firstRung": [
+      0,
+      "r360",
+      360
+    ],
+    "firstMediaRequests": [
+      "/film/r360/index.m3u8",
+      "/film/r360/init.mp4",
+      "/film/r360/seg000.m4s"
+    ]
+  },
+  "native": {
+    "size": [
+      640,
+      360
+    ],
+    "state": "playing"
+  },
+  "failed-stream": [
+    "poster",
+    "http://127.0.0.1:44335/film/poster.jpg",
+    false
+  ],
+  "held-en": {
+    "label": "Play film",
+    "side": "left"
+  },
+  "held-ar": {
+    "label": "تشغيل الفيلم",
+    "side": "right"
+  },
+  "off-screen": "idle until seen; paused after scrolling away"
+}

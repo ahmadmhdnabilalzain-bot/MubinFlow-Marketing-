@@ -25,6 +25,11 @@ export function listFiles(root) {
   return out.sort();
 }
 
+/** The address the gates read a build under when its order names none
+ * (a site handed over as a zip has no address yet): a reserved name that
+ * resolves nowhere, used for reading only, never written to a file. */
+export const NO_ADDRESS = 'https://address-not-given.invalid';
+
 export const urlFor = (origin, rel) => `${origin}/${rel
   .replace(/(^|\/)index\.html?$/i, '$1')}`;
 
@@ -78,7 +83,7 @@ export function loadDir(dir, opts = {}) {
   const all = listFiles(root);
   const htmlFiles = all.filter((f) => /\.html?$/i.test(f));
   const origin = (opts.origin ?? opts.config?.origin
-    ?? guessOrigin(root, htmlFiles) ?? '').replace(/\/$/, '');
+    ?? guessOrigin(root, htmlFiles) ?? NO_ADDRESS).replace(/\/$/, '');
   const files = { robots: readText(root, 'robots.txt'),
     sitemap: readText(root, 'sitemap.xml'),
     llms: readText(root, 'llms.txt'),

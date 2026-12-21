@@ -11,3 +11,10 @@ export { marketingMountShader, type MarketingMounted,
 export { MarketingShader, type MarketingShaderProps } from "./react";
 export { marketingShaderCatalogue, type MarketingShaderRow }
   from "./catalogue";
+export { createSceneVariables, type SceneVariableDef,
+  type SceneVariableValue, type SceneVariants, type SceneVariableChange,
+  type SceneManifest, type SceneVariables } from "./variables";
+export { bindSceneToShader, bindClock, bindAudio, audioLevel,
+  type SettingsTarget, type Schedule, type LevelReader }
+  from "./variables-bind";
+export { WEB_BLOCKS } from "./web-blocks";

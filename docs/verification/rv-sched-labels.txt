@@ -1,0 +1,13 @@
+rv-sched-labels live proof, 2026-12-20
+Requests built by the real publish code against the recorded platform stand-in (no live account: 4uo). Documented fields read today from developers.tiktok.com (direct post, photo post, upload video pages) and developers.google.com (Video resource).
+
+Documented: TikTok direct video: post_info.is_aigc (Boolean). Photo: is_aigc at the top of the body, both modes. Draft video (inbox/video/init): body has source_info only, no label field. YouTube: status.containsSyntheticMedia (Boolean, videos.insert).
+
+
+PROOF tiktok short-video {} /v2/post/publish/video/init/ {"post_info":{"privacy_level":"SELF_ONLY","title":"x","disable_comment":false,"disable_duet":true,"disable_stitch":true,"brand_content_toggle":false,"brand_organic_toggle":false,"is_aigc":true},"source_info":{"source":"PULL_FROM_URL","video_url":"https://files.example.com/film.mp4?ttl=3600"}} aiLabel=sent
+PROOF tiktok short-video {"mode":"inbox"} /v2/post/publish/inbox/video/init/ {"source_info":{"source":"PULL_FROM_URL","video_url":"https://files.example.com/film.mp4?ttl=3600"}} aiLabel=holder-must-label
+PROOF tiktok image {} /v2/post/publish/content/init/ {"post_info":{"description":"x","privacy_level":"SELF_ONLY","disable_comment":false,"auto_add_music":false,"brand_content_toggle":false,"brand_organic_toggle":false},"source_info":{"source":"PULL_FROM_URL","photo_cover_index":0,"photo_images":["https://files.example.com/a.jpg?ttl=3600"]},"post_mode":"DIRECT_POST","media_type":"PHOTO","is_aigc":true} aiLabel=sent
+PROOF youtube videos.insert {"snippet":{"title":"T","description":"T"},"status":{"privacyStatus":"private","selfDeclaredMadeForKids":false,"containsSyntheticMedia":true}} aiLabel=sent
+
+Result: each field sits where the page puts it; a draft film sends none and reports aiLabel=holder-must-label.
+Tests: connect-tiktok 139 pass, connect-youtube 78 pass; tsc clean; check-lines and pool ingest-check pass.

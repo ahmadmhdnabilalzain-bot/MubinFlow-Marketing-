@@ -1,15 +1,14 @@
 {
  "version": 1,
- "tier": "tools",
  "subject": "client:guide-cloudflare-pages",
  "textHash": [
-  "a1149f94497b65285538d6d47caa2d8979b31c98896f56cd5dd1",
-  "ca59e7fcba3a"
+  "52d5235c2fda9231d3752426e644a92f46bc4f0ec89176f63d6e",
+  "d1eaa428377c"
  ],
  "lines": [
   {
    "id": "client.guide-cloudflare-pages.title",
-   "ar": "Cloudflare Pages: نشر موقعك وإضافة اسم نطاقك",
+   "ar": "‏Cloudflare Pages: نشر موقعك وإضافة اسم نطاقك",
    "en": [
     "Cloudflare Pages: publish your website and add your ",
     "domain"
@@ -44,14 +43,14 @@
   },
   {
    "id": "client.guide-cloudflare-pages.s2",
-   "ar": "في لوحة تحكم Cloudflare انتقل إلى `Workers & Pages`.",
+   "ar": "في لوحة تحكم Cloudflare انتقل إلى «Workers & Pages».",
    "en": "In the Cloudflare dashboard go to `Workers & Pages`."
   },
   {
    "id": "client.guide-cloudflare-pages.s3",
    "ar": [
-    "اختر `Create application`، ثم `Get started`، ثم ",
-    "`Drag and drop your files`."
+    "اختر «Create application»، ثم «Get started»، ثم ",
+    "«Drag and drop your files»."
    ],
    "en": [
     "Select `Create application`, then `Get started`, ",
@@ -62,7 +61,7 @@
    "id": "client.guide-cloudflare-pages.s4",
    "ar": [
     "اكتب اسم المشروع، واسحب مجلدك وأفلته، ثم اختر ",
-    "`Deploy site`."
+    "«Deploy site»."
    ],
    "en": [
     "Type a project name, drag in your folder and select ",
@@ -83,9 +82,9 @@
   {
    "id": "client.guide-cloudflare-pages.s6",
    "ar": [
-    "لاستخدام اسم نطاقك افتح مشروعك ثم `Custom domains`. ",
-    "اختر `Set up a custom domain`، واكتب اسم النطاق، ثم ",
-    "اختر `Continue`."
+    "لاستخدام اسم نطاقك افتح مشروعك ثم «Custom domains». ",
+    "اختر «Set up a custom domain»، واكتب اسم النطاق، ثم ",
+    "اختر «Continue»."
    ],
    "en": [
     "To use your own domain name, open your project, ",
@@ -111,8 +110,8 @@
   {
    "id": "client.guide-cloudflare-pages.s8",
    "ar": [
-    "أما العنوان الفرعي مثل `www` فيمكنك إبقاء DNS ",
-    "الحالي لديك: أضف سجل `CNAME` يشير إلى `<project ",
+    "أما النطاق الفرعي مثل `www` فيمكنك إبقاء DNS الحالي ",
+    "لديك: أضف سجل `CNAME` يشير إلى `<project ",
     "name>.pages.dev`."
    ],
    "en": [
@@ -135,7 +134,7 @@
   {
    "id": "client.guide-cloudflare-pages.n2",
    "ar": [
-    "لنشر تحديث اختر `Create a new deployment` ثم اسحب ",
+    "لنشر تحديث اختر «Create a new deployment» ثم اسحب ",
     "المجلد الجديد وأفلته."
    ],
    "en": [
@@ -144,38 +143,139 @@
    ]
   }
  ],
- "date": "2026-12-20",
- "tools": [
+ "date": "2026-12-20T22:19:52.369Z",
+ "verdict": "approved",
+ "rounds": [
   {
-   "tool": "hunspell",
-   "version": "Hunspell 1.7.2, ar_AE dictionary 7aeb03467039",
-   "ran": true,
-   "findings": 0
-  },
-  {
-   "tool": "languagetool",
-   "version": "LanguageTool 6.6",
-   "ran": true,
-   "findings": 0
-  },
-  {
-   "tool": "camel",
-   "version": [
-    "camel-tools 1.6.0; morphology-db-msa-r13 0.4.0, ",
-    "disambig-mle-calima-msa-r13 0.2.5, ",
-    "dialectid-model26 1.1.2"
+   "n": 0,
+   "textHash": [
+    "ee330f03760bbcdf7f0c74e1906463f6bcf96d971229a264c868",
+    "e50139a11463"
    ],
-   "ran": true,
-   "findings": 1
-  }
- ],
- "findings": [
+   "engineFaults": [],
+   "tools": [
+    {
+     "tool": "languagetool",
+     "ran": true,
+     "findings": []
+    },
+    {
+     "tool": "camel",
+     "ran": true,
+     "findings": [
+      {
+       "source": "camel",
+       "line": "client.guide-cloudflare-pages.s7",
+       "excerpt": "خوادم",
+       "message": "unknown to the lexicon of Modern Standard Arabic",
+       "ref": "F1"
+      }
+     ]
+    }
+   ],
+   "reviews": [
+    {
+     "role": "editor",
+     "seat": "arabic-editor",
+     "model": "claude-sonnet-5-5",
+     "verdict": "faults",
+     "faults": [
+      {
+       "line": "client.guide-cloudflare-pages.s2",
+       "fault": [
+        "`Workers & Pages` is a label on a provider's ",
+        "screen, so house rules require « » around it. Here ",
+        "it is in backticks."
+       ],
+       "fix": "في لوحة تحكم Cloudflare انتقل إلى «Workers & Pages»."
+      }
+     ],
+     "clears": [
+      {
+       "ref": "F1",
+       "because": [
+        "\"خوادم\" is a valid Modern Standard Arabic word, the ",
+        "plural of \"خادم\" (server), and it is the correct ",
+        "term for name servers. The lexicon flag is a gap in ",
+        "the tool, not an error in the text."
+       ]
+      }
+     ],
+     "at": "2026-12-20T22:18:54.282Z"
+    }
+   ],
+   "rewrittenBy": {
+    "seat": "writer",
+    "model": "claude-sonnet-5-5"
+   }
+  },
   {
-   "tool": "camel",
-   "line": "client.guide-cloudflare-pages.s7",
-   "excerpt": "خوادم",
-   "message": "unknown to the lexicon of Modern Standard Arabic",
-   "clearedBecause": "correct form; not in the CAMeL lexicon"
+   "n": 1,
+   "textHash": [
+    "52d5235c2fda9231d3752426e644a92f46bc4f0ec89176f63d6e",
+    "d1eaa428377c"
+   ],
+   "engineFaults": [],
+   "tools": [
+    {
+     "tool": "languagetool",
+     "ran": true,
+     "findings": []
+    },
+    {
+     "tool": "camel",
+     "ran": true,
+     "findings": [
+      {
+       "source": "camel",
+       "line": "client.guide-cloudflare-pages.s7",
+       "excerpt": "خوادم",
+       "message": "unknown to the lexicon of Modern Standard Arabic",
+       "ref": "F1"
+      }
+     ]
+    }
+   ],
+   "reviews": [
+    {
+     "role": "editor",
+     "seat": "arabic-editor",
+     "model": "claude-sonnet-5-5",
+     "verdict": "pass",
+     "faults": [],
+     "clears": [
+      {
+       "ref": "F1",
+       "because": [
+        "«خوادم» is the ordinary plural of «خادم» and is ",
+        "correct Modern Standard Arabic. The lexicon simply ",
+        "lacks the form, so this is not a fault."
+       ]
+      }
+     ],
+     "at": "2026-12-20T22:19:31.576Z"
+    },
+    {
+     "role": "second",
+     "seat": "arabic-second",
+     "model": "claude-opus-5-5",
+     "verdict": "pass",
+     "faults": [],
+     "clears": [
+      {
+       "ref": "F1",
+       "because": [
+        "«خوادم» is the standard plural of «خادم» (server). ",
+        "It is established in Modern Standard Arabic ",
+        "technical writing, and «خوادم أسمائه» correctly ",
+        "renders \"its name servers\". The lexicon simply ",
+        "lacks the word."
+       ]
+      }
+     ],
+     "at": "2026-12-20T22:19:52.369Z"
+    }
+   ]
   }
  ]
 }
