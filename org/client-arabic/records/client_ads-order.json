@@ -2,8 +2,8 @@
  "version": 1,
  "subject": "client:ads-order",
  "textHash": [
-  "b5ef5836edb27141215850947f5f2afdcd1d13af45e0a3ba3e9f",
-  "af097525ca2c"
+  "a4baf49805835731de5c1dbd41402762b421174d0962522716fd",
+  "93841ac036bb"
  ],
  "lines": [
   {
@@ -44,10 +44,10 @@
   {
    "id": "client.ads-order.moneyAsk",
    "ar": [
-    "حملاتكم جاهزة ومتوقفة. لبدئها ادخلوا ووافقوا على ",
-    "{total} درهم إجمالًا، وبحد أقصى {daily} درهم يوميًا ",
-    "لكل منصة. هذه ميزانيتكم الخاصة وتُدفع للمنصات. لن ",
-    "يُصرف شيء قبل موافقتكم."
+    "حملاتكم جاهزة ومتوقفة. لبدئها سجّلوا الدخول ووافقوا ",
+    "على {total} درهم إجمالًا، وبحد أقصى {daily} درهم ",
+    "يوميًا لكل منصة. هذه ميزانيتكم الخاصة وتُدفع ",
+    "للمنصات. لن يُصرف شيء قبل موافقتكم."
    ],
    "en": [
     "Your campaigns are built and paused. To start them, ",
@@ -120,182 +120,14 @@
    ]
   }
  ],
- "date": "2026-12-20T23:52:31.960Z",
- "verdict": "held",
- "heldBecause": "6 fault(s) stand after 2 rewrites",
+ "date": "2026-12-21T00:16:08.221Z",
+ "verdict": "approved",
  "rounds": [
   {
    "n": 0,
    "textHash": [
-    "1342620f3cf13987f1b35586486a935bf96c2f8cb33710ac73d4",
-    "bd9e54070bc8"
-   ],
-   "engineFaults": [],
-   "tools": [
-    {
-     "tool": "languagetool",
-     "ran": true,
-     "findings": [
-      {
-       "source": "languagetool",
-       "line": "client.ads-order.launched",
-       "excerpt": "درهمًا التي",
-       "message": "gender_0010_alladhi: هل تقصد \"درهمًا الذي\"?\n      ",
-       "fix": "درهمًا الذي",
-       "ref": "F1"
-      },
-      {
-       "source": "languagetool",
-       "line": "client.ads-order.linkAccounts",
-       "excerpt": "نطلب كلمة",
-       "message": [
-        "syntax_0002_as_ka_1: استخدام الكاف للصفة استخدام ",
-        "أجنبي أدخله المترجمون، إذ يستعملون\n            ",
-        "\"as\"\n            بمعنى الكاف، فالأَوْلَى النصب على ",
-        "الحالية مثل  \" أعمل مديرًا \" أو على الاختصاص في: ",
-        "\"نحن المسلمين\".\n        \"نطلب كلمة\", \"نطلب كلمتة\", ",
-        "\"نطلب لمة\", \"نطلب لمتة\"\n        \"نطلب بصفة لمة\"\n\n   ",
-        "   "
-       ],
-       "fix": "نطلب كلمة",
-       "ref": "F2"
-      },
-      {
-       "source": "languagetool",
-       "line": "client.ads-order.notYours",
-       "excerpt": "ربطتموه",
-       "message": "HUNSPELL_RULE_AR: وُجد خطأ إملائي محتمل",
-       "fix": "ربطتماه",
-       "ref": "F3"
-      },
-      {
-       "source": "languagetool",
-       "line": "client.ads-order.silenceReminder",
-       "excerpt": "من توافقون",
-       "message": [
-        "grammar_0000_jar_plural: :انتبه لحرف الجر فالجمع ",
-        "المذكر السالم  يُجَرّ بالياء\n        \"من توافقين\"\n  ",
-        "    "
-       ],
-       "fix": "من توافقين",
-       "ref": "F4"
-      }
-     ]
-    },
-    {
-     "tool": "camel",
-     "ran": true,
-     "findings": [
-      {
-       "source": "camel",
-       "line": "client.ads-order.linkAccounts",
-       "excerpt": "اربطوا",
-       "message": "unknown to the lexicon of Modern Standard Arabic",
-       "ref": "F5"
-      }
-     ]
-    }
-   ],
-   "reviews": [
-    {
-     "role": "editor",
-     "seat": "arabic-editor",
-     "model": "claude-sonnet-5-5",
-     "verdict": "faults",
-     "faults": [
-      {
-       "line": "client.ads-order.launched",
-       "fault": [
-        "\"التي\" is feminine, but it refers back to \"درهمًا\", ",
-        "which is masculine singular and indefinite. A ",
-        "relative pronoun cannot follow an indefinite noun, ",
-        "and the gender does not match."
-       ],
-       "fix": [
-        "بدأت حملاتكم ضمن المبلغ الذي وافقتم عليه، وقدره ",
-        "{total} درهمًا. تتوقف تلقائيًا عند هذا المبلغ."
-       ]
-      },
-      {
-       "line": "client.ads-order.needForm",
-       "fault": [
-        "\"وصلنا دفعكم\" means \"we arrived at your payment\". ",
-        "The payment is the subject of وصل, so the verb must ",
-        "agree with it, and \"دفعكم\" is not a good noun for a ",
-        "single payment."
-       ],
-       "fix": [
-        "استلمنا دفعتكم، لكن نموذج إعلاناتكم لم يُملأ بعد. ",
-        "يرجى ملؤه حتى نتمكن من بدء خدمة إعلاناتكم."
-       ]
-      },
-      {
-       "line": "client.ads-order.paidAndStarting",
-       "fault": "the same error with \"وصلنا دفعكم\".",
-       "fix": [
-        "استلمنا دفعتكم. نجهّز الآن خدمة إعلاناتكم وسنطلب ",
-        "منكم ربط حساباتكم الإعلانية الخاصة."
-       ]
-      }
-     ],
-     "clears": [
-      {
-       "ref": "F1",
-       "because": [
-        "it is a real fault, reported above under ",
-        "[client.ads-order.launched]. The suggested \"الذي\" ",
-        "alone is not enough, because \"درهمًا\" is ",
-        "indefinite, so the sentence is rebuilt."
-       ]
-      },
-      {
-       "ref": "F2",
-       "because": [
-        "false positive. \"نطلب كلمة مرور\" is correct, a ",
-        "plain verb with its object and no foreign ",
-        "\"as\"-construction."
-       ]
-      },
-      {
-       "ref": "F3",
-       "because": [
-        "\"ربطتموه\" is correct, the past tense with the ",
-        "plural-you ending and the object pronoun. The ",
-        "checker's \"ربطتماه\" is a dual form and does not ",
-        "apply here."
-       ]
-      },
-      {
-       "ref": "F4",
-       "because": [
-        "\"من توافقون\" is correct. \"توافقون\" is a ",
-        "present-tense verb inside the relative clause and ",
-        "takes the nominative ending ون. The jar-plural rule ",
-        "is for nouns after a preposition, and there is no ",
-        "preposition here."
-       ]
-      },
-      {
-       "ref": "F5",
-       "because": [
-        "\"اربطوا\" is a correct plural imperative. The ",
-        "lexicon simply does not list it."
-       ]
-      }
-     ],
-     "at": "2026-12-20T23:51:32.484Z"
-    }
-   ],
-   "rewrittenBy": {
-    "seat": "writer",
-    "model": "claude-sonnet-5-5"
-   }
-  },
-  {
-   "n": 1,
-   "textHash": [
-    "a7a9a154e3ab672c1dd8c09c4f6adcb152b3ea0b325c4d0f8b6a",
-    "477e9a2112c7"
+    "a4baf49805835731de5c1dbd41402762b421174d0962522716fd",
+    "93841ac036bb"
    ],
    "engineFaults": [],
    "tools": [
@@ -360,172 +192,118 @@
      "role": "editor",
      "seat": "arabic-editor",
      "model": "claude-sonnet-5-5",
-     "verdict": "faults",
-     "faults": [
+     "verdict": "pass",
+     "faults": [],
+     "clears": [
       {
-       "line": "client.ads-order.launched",
-       "fault": [
-        "\"{total} درهمًا\" is wrong for most amounts. A ",
-        "budget in hundreds or thousands takes a genitive ",
-        "singular tamyiz, and 3 to 10 take the plural, so ",
-        "the fixed accusative \"درهمًا\" misleads the reader."
-       ],
-       "fix": [
-        "بدأت حملاتكم ضمن المبلغ الذي وافقتم عليه، وقدره ",
-        "{total} درهم. تتوقف تلقائيًا عند هذا المبلغ."
+       "ref": "F2",
+       "because": [
+        "the past-tense verb ربط, with the plural-addressee ",
+        "ending تم and the object pronoun ـه. The Hunspell ",
+        "flag is a dictionary gap, not an error. CLEAR F3 ",
+        "[client.ads-order.silenceReminder] \"من توافقون\" is ",
+        "correct. \"توافقون\" is the verb in the predicate of ",
+        "the relative clause \"أنتم من توافقون عليه\", so it ",
+        "takes the indicative ـون. There is no preposition ",
+        "governing it, so the ـين form suggested by the ",
+        "checker would be wrong. CLEAR F4 ",
+        "[client.ads-order.linkAccounts] \"اربطوا\" is the ",
+        "correct imperative plural of ربط, with the silent ",
+        "alif after the waw. The lexicon simply lacks the ",
+        "imperative form."
        ]
       },
       {
-       "line": "client.ads-order.moneyAsk",
-       "fault": [
-        "the same error appears twice, in \"{total} درهمًا\" ",
-        "and \"{daily} درهمًا\"."
-       ],
-       "fix": [
-        "حملاتكم جاهزة ومتوقفة. لبدئها ادخلوا ووافقوا على ",
-        "{total} درهم إجمالًا، وبحد أقصى {daily} درهم يوميًا ",
-        "لكل منصة. هذه ميزانيتكم الخاصة وتُدفع للمنصات. لن ",
-        "يُصرف شيء قبل موافقتكم."
-       ]
-      }
-     ],
-     "clears": [
-      {
        "ref": "F1",
        "because": [
-        "false positive. \"نطلب كلمة مرور\" is a verb plus a ",
-        "direct object (\"كلمة مرور\"), not the foreign use of ",
-        "the kaf that the rule describes."
+        "\"كلمة مرور\" is a plain noun phrase meaning ",
+        "\"password\", and \"نطلب\" is a verb. The \"as\" (الكاف) ",
+        "rule does not apply here, so this is a false ",
+        "positive."
        ]
       },
       {
        "ref": "F2",
        "because": [
-        "\"ربطتموه\" is the correct second-person masculine ",
-        "plural past form with the object pronoun. The ",
-        "spellchecker only lacks the form in its dictionary."
+        "\"ربطتموه\" is the correct perfect-tense form: ربط + ",
+        "تم (you, plural) + ه (it). The checker suggests the ",
+        "dual form \"ربطتماه\", which would be wrong for ",
+        "plural \"you\". The spell-checker simply lacks the ",
+        "word."
        ]
       },
       {
        "ref": "F3",
        "because": [
-        "\"من\" here is the relative pronoun \"the one who\", ",
-        "not a preposition, so \"من توافقون\" is correct, with ",
-        "the verb nominative."
+        "\"أنتم من توافقون عليه\" has \"من\" as a relative ",
+        "pronoun and \"توافقون\" as a verb in the relative ",
+        "clause. It is not a noun after a preposition, so it ",
+        "does not take the oblique case (ين). The nominative ",
+        "form is correct, and the rule that fired does not ",
+        "apply."
        ]
       },
       {
        "ref": "F4",
        "because": [
-        "\"اربطوا\" is the correct plural imperative of ربط, ",
-        "with the written alif after the waw. The lexicon ",
-        "gap is not a fault."
+        "\"اربطوا\" is the standard plural imperative of the ",
+        "verb ربط (to link), spelled correctly with the ",
+        "silent alif after the waw. The CAMeL lexicon gap is ",
+        "a tool limitation, not a language error."
        ]
       }
      ],
-     "at": "2026-12-20T23:52:14.710Z"
-    }
-   ],
-   "rewrittenBy": {
-    "seat": "writer",
-    "model": "claude-sonnet-5-5"
-   }
-  },
-  {
-   "n": 2,
-   "textHash": [
-    "b5ef5836edb27141215850947f5f2afdcd1d13af45e0a3ba3e9f",
-    "af097525ca2c"
-   ],
-   "engineFaults": [
-    {
-     "source": "engine",
-     "line": "client.ads-order.launched",
-     "excerpt": [
-      "بدأت حملاتكم ضمن المبلغ الذي وافقتم عليه، وقدره ",
-      "{total} درهم. تتوقف تلقائيًا عند هذا المبلغ."
-     ],
-     "message": [
-      "the rewrite changed a word that must not differ: A ",
-      "word that must not differ differs: عليها درهم."
-     ],
-     "ref": "F1"
+     "at": "2026-12-21T00:15:42.606Z"
     },
     {
-     "source": "engine",
-     "line": "client.ads-order.moneyAsk",
-     "excerpt": [
-      "حملاتكم جاهزة ومتوقفة. لبدئها ادخلوا ووافقوا على ",
-      "{total} درهم إجمالًا، وبحد أقصى {daily} درهم يوميًا ",
-      "لكل منصة. هذه ميزانيتكم الخاصة وتُدفع للمنصات. لن ",
-      "يُصرف شيء قبل موافقتكم."
-     ],
-     "message": [
-      "the rewrite changed a word that must not differ: A ",
-      "word that must not differ differs: درهما درهم. A ",
-      "word that must not differ differs: درهما درهم."
-     ],
-     "ref": "F2"
-    }
-   ],
-   "tools": [
-    {
-     "tool": "languagetool",
-     "ran": true,
-     "findings": [
+     "role": "second",
+     "seat": "arabic-second",
+     "model": "claude-opus-5-5",
+     "verdict": "pass",
+     "faults": [],
+     "clears": [
       {
-       "source": "languagetool",
-       "line": "client.ads-order.linkAccounts",
-       "excerpt": "نطلب كلمة",
-       "message": [
-        "syntax_0002_as_ka_1: استخدام الكاف للصفة استخدام ",
-        "أجنبي أدخله المترجمون، إذ يستعملون\n            ",
-        "\"as\"\n            بمعنى الكاف، فالأَوْلَى النصب على ",
-        "الحالية مثل  \" أعمل مديرًا \" أو على الاختصاص في: ",
-        "\"نحن المسلمين\".\n        \"نطلب كلمة\", \"نطلب كلمتة\", ",
-        "\"نطلب لمة\", \"نطلب لمتة\"\n        \"نطلب بصفة لمة\"\n\n   ",
-        "   "
-       ],
-       "fix": "نطلب كلمة",
-       "ref": "F3"
+       "ref": "F1",
+       "because": [
+        "«لا نطلب كلمة مرور» is a plain verb followed by its ",
+        "object, «كلمة مرور» (password). There is no ",
+        "comparative kaf in it; the checker split «كلمة» ",
+        "into ك + لمة."
+       ]
       },
       {
-       "source": "languagetool",
-       "line": "client.ads-order.notYours",
-       "excerpt": "ربطتموه",
-       "message": "HUNSPELL_RULE_AR: وُجد خطأ إملائي محتمل",
-       "fix": "ربطتماه",
-       "ref": "F4"
+       "ref": "F2",
+       "because": [
+        "«ربطتموه» is the correct spelling. It is the plural ",
+        "past form «ربطتم» with the waw restored before the ",
+        "object pronoun, and it agrees with the plural ",
+        "address used throughout. The suggested «ربطتماه» is ",
+        "the dual form, which would be wrong here."
+       ]
       },
       {
-       "source": "languagetool",
-       "line": "client.ads-order.silenceReminder",
-       "excerpt": "من توافقون",
-       "message": [
-        "grammar_0000_jar_plural: :انتبه لحرف الجر فالجمع ",
-        "المذكر السالم  يُجَرّ بالياء\n        \"من توافقين\"\n  ",
-        "    "
-       ],
-       "fix": "من توافقين",
-       "ref": "F5"
-      }
-     ]
-    },
-    {
-     "tool": "camel",
-     "ran": true,
-     "findings": [
+       "ref": "F3",
+       "because": [
+        "«من» in «أنتم من توافقون عليه» is the relative ",
+        "pronoun \"who\", not the preposition \"from\". No ",
+        "genitive case is involved. «توافقون» is the correct ",
+        "present-tense form agreeing with «أنتم», and ",
+        "«توافقين» would be feminine singular."
+       ]
+      },
       {
-       "source": "camel",
-       "line": "client.ads-order.linkAccounts",
-       "excerpt": "اربطوا",
-       "message": "unknown to the lexicon of Modern Standard Arabic",
-       "ref": "F6"
+       "ref": "F4",
+       "because": [
+        "«اربطوا» is the standard plural imperative of ",
+        "«ربط». The final alif is correct, and it matches ",
+        "«سجّلوا» and «وافقوا» in the other lines. The ",
+        "checker's lexicon is missing this form."
+       ]
       }
-     ]
+     ],
+     "at": "2026-12-21T00:16:08.221Z"
     }
-   ],
-   "reviews": []
+   ]
   }
  ]
 }

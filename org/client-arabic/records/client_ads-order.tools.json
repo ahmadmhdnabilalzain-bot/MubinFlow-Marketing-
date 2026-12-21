@@ -3,8 +3,8 @@
  "tier": "tools",
  "subject": "client:ads-order",
  "textHash": [
-  "1342620f3cf13987f1b35586486a935bf96c2f8cb33710ac73d4",
-  "bd9e54070bc8"
+  "a4baf49805835731de5c1dbd41402762b421174d0962522716fd",
+  "93841ac036bb"
  ],
  "lines": [
   {
@@ -22,8 +22,8 @@
   {
    "id": "client.ads-order.launched",
    "ar": [
-    "بدأت حملاتكم ضمن {total} درهمًا التي وافقتم عليها. ",
-    "تتوقف تلقائيًا عند هذا المبلغ."
+    "بدأت حملاتكم ضمن المبلغ الذي وافقتم عليه، وقدره ",
+    "{total} درهم. تتوقف تلقائيًا عند هذا المبلغ."
    ],
    "en": [
     "Your campaigns have started within the AED {total} ",
@@ -45,8 +45,8 @@
   {
    "id": "client.ads-order.moneyAsk",
    "ar": [
-    "حملاتكم جاهزة ومتوقفة. لبدئها ادخلوا ووافقوا على ",
-    "{total} درهمًا إجمالًا، وبحد أقصى {daily} درهمًا ",
+    "حملاتكم جاهزة ومتوقفة. لبدئها سجّلوا الدخول ووافقوا ",
+    "على {total} درهم إجمالًا، وبحد أقصى {daily} درهم ",
     "يوميًا لكل منصة. هذه ميزانيتكم الخاصة وتُدفع ",
     "للمنصات. لن يُصرف شيء قبل موافقتكم."
    ],
@@ -61,8 +61,8 @@
   {
    "id": "client.ads-order.needForm",
    "ar": [
-    "وصلنا دفعكم، لكن نموذج إعلاناتكم لم يُملأ بعد. يرجى ",
-    "ملؤه حتى نتمكن من بدء خدمة إعلاناتكم."
+    "استلمنا دفعتكم، لكن نموذج إعلاناتكم لم يُملأ بعد. ",
+    "يرجى ملؤه حتى نتمكن من بدء خدمة إعلاناتكم."
    ],
    "en": [
     "Your payment is received, but your ads form is not ",
@@ -87,8 +87,8 @@
   {
    "id": "client.ads-order.paidAndStarting",
    "ar": [
-    "وصلنا دفعكم. نجهّز الآن خدمة إعلاناتكم وسنطلب منكم ",
-    "ربط حساباتكم الإعلانية الخاصة."
+    "استلمنا دفعتكم. نجهّز الآن خدمة إعلاناتكم وسنطلب ",
+    "منكم ربط حساباتكم الإعلانية الخاصة."
    ],
    "en": [
     "Your payment is received. We are setting up your ",
@@ -121,7 +121,7 @@
    ]
   }
  ],
- "date": "2026-12-20",
+ "date": "2026-12-21",
  "tools": [
   {
    "tool": "hunspell",
@@ -133,7 +133,7 @@
    "tool": "languagetool",
    "version": "LanguageTool 6.6",
    "ran": true,
-   "findings": 4
+   "findings": 3
   },
   {
    "tool": "camel",
@@ -147,14 +147,6 @@
   }
  ],
  "findings": [
-  {
-   "tool": "languagetool",
-   "line": "client.ads-order.launched",
-   "excerpt": "درهمًا التي",
-   "message": "gender_0010_alladhi: هل تقصد \"درهمًا الذي\"?",
-   "fix": "درهمًا الذي",
-   "clearedBecause": "correct: التي follows a non-human plural"
-  },
   {
    "tool": "languagetool",
    "line": "client.ads-order.linkAccounts",
