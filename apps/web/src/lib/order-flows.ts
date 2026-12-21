@@ -24,7 +24,7 @@ export const FLOW: readonly FlowStep[] = [
   site("step", "pick", "concept-picked"),
   site("auto", "website-visuals", "pictures-made"),
   site("auto", "website-design", "design-filed"),
-  site("step", "website-motion-choice", "motion-applies"),
+  site("step", "website-motion-choice", "motion-chosen"),
   site("auto", "website-motion", "motion-filed"),
   site("auto", "website-build", "build-finished"),
   site("step", "approve", "approved"),

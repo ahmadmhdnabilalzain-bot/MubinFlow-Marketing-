@@ -169,7 +169,9 @@ async function serviceView(service: Service | undefined, client: string,
  * where no document records it. */
 function motionOf(client: string, job: Job): string[] {
   const m = job ? chosenMotion(client, job.number) : null;
-  return m && m !== "static" ? ["motion-applies"] : [];
+  if (!m) return [];
+  return m === "static" ? ["motion-chosen"]
+    : ["motion-chosen", "motion-applies"];
 }
 
 /** The timeline of one order and its job, if it has one. */
@@ -196,6 +198,16 @@ async function timelineOf(s: Store, client: string, job: Job,
     withUs: own?.withUs ?? false };
 }
 
+/** A combined order stands on one brief: its website half takes the
+ * client's approval of it, whichever job is the first. */
+async function sharedBrief(s: Store, client: string,
+  t: ClientTimeline): Promise<ClientTimeline> {
+  const l = await s.list(client, "document", (d) =>
+    d.envelope.artifact === "client-brief" && !!d.envelope.clientApproval);
+  return t.website && l.ok && l.records.length > 0
+    ? { ...t, passed: [...t.passed ?? [], "brief-signed"] } : t;
+}
+
 /** The other half of a combined logo and website order. */
 async function halves(s: Store, client: string, jobs: readonly JobRow[],
   one: ClientTimeline, order: Order): Promise<ClientTimeline> {
@@ -210,7 +222,8 @@ async function halves(s: Store, client: string, jobs: readonly JobRow[],
   const job = jobs.find((j) => j.order === l.record.id);
   const also = await timelineOf(s, client, job, l.record,
     job?.number === jobs[0]?.number);
-  return { ...one, half, also: { ...also, half: rest } };
+  return { ...await sharedBrief(s, client, one), half,
+    also: { ...await sharedBrief(s, client, also), half: rest } };
 }
 
 /** The timeline of the client's latest job (or order with no job). */

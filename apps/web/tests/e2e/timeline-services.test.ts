@@ -23,7 +23,7 @@ async function social(r: ServiceRecords, client: string, order: string) {
   await openSocialOrder(r, { client, order, business: "Fixture Bakery",
     count: 2, regulated: false });
   await confirmSocialBrief(r, client, order, { business: "Fixture",
-    sector: "Bakery", goals: "visits", tone: "warm", days: ["Mon"] });
+    sector: "Bakery", goals: "visits", tone: "warm", days: ["Mon"] }, at(2));
   await markSocialPaid(r, client, order, paid(order));
   const piece = (id: string, status: string) =>
     ({ id, status, shownAt: at(6) });
@@ -104,7 +104,8 @@ async function home(app: Server, name: string, lang: "en" | "ar",
 
 const WANT = {
   social: { done: ["social-approved", "social-shown", "paid",
-    "order-placed"], next: ["social-approve", "social-deliver"] },
+    "social-briefed", "order-placed"],
+    next: ["social-approve", "social-deliver"] },
   logo: { done: ["logo-changed", "logo-picked", "logo-shown", "paid",
     "order-placed"], next: ["with-us", "logo-kit", "logo-accept",
     "logo-deliver"] },

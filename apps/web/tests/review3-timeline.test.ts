@@ -61,6 +61,6 @@ describe("a filed result", () => {
       siteView({ documents }).passed;
     expect(passed([design(1, "changes-requested")])).toEqual([]);
     expect(passed([design(1, "changes-requested"),
-      design(2, "draft")])).toEqual(["design-filed"]);
+      design(2, "signed-off")])).toEqual(["design-filed"]);
   });
 });

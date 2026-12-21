@@ -44,7 +44,6 @@ const FINISHED = ["delivered", "site-live", "social-delivered",
 
 /** Flow steps that apply only when a record says so. */
 const ONLY_WHEN: Record<string, string> = {
-  "website-motion-choice": "motion-applies",
   "website-motion": "motion-applies" };
 
 /** The steps still to come: those after the furthest one the records
@@ -68,6 +67,7 @@ export function stepsToCome(entries: readonly TimelineEntry[],
   if (done.has("approval-stale")) done.delete("approved");
   if (done.has("accept-stale")) done.delete("logo-accepted");
   if (done.has("ideas-stale")) done.delete("logo-shown");
+  if (done.has("launch-partial")) done.delete("ads-live");
   const reached = service === "website" && newSetAwaited(entries)
     ? flow.findIndex((s) => s.id === "concept-preview") - 1
     : flow.reduce((m, s, i) => done.has(s.done) ? i : m, -1);
