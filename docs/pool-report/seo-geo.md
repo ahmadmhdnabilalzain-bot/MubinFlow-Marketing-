@@ -5,8 +5,13 @@ token is counted as four characters unless a line says it was measured.
 
 ## What was upgraded (from git)
 
-141 commits touched the pool's map, scope, cards or door in the last day:
+144 commits touched the pool's map, scope, cards or door in the last day:
+- Round 2: wrapLines keeps CSS strings whole; ledger-map; packs; fonts preload
+  400 only; type errors
+- Regenerate after w-web-fix-site; lab rebuild re-run
 - Wrap pool-ingests lines
+- Form mount in the site runtime folder; regenerate pool; loader held back
+  tests (W-WEB-FIX-SITE)
 - Fix suite 3h: frozen owner order for sign tests, Zernio v2 body in tests,
   gen-loop, option, month, frame and actor lists, Choosing section, Markov
   wording, dvh
@@ -19,9 +24,6 @@ token is counted as four characters unless a line says it was measured.
 - Regenerate after LEDGER 4xq
 - Regenerate pool after fix-suite-3
 - Merge fix-suite-3 (perPeriod); LEDGER 4xq lead's web calls
-- Regenerate after merging review-memory, script-first r2, social-doors
-- Owner signs the mubinflow.ae brief (typed Confirmed); LEDGER 4xp visuals win
-- LEDGER 4xo: owner signs off the mubinflow.ae client brief
 
 Ingest journal: 31 ingests on 2026-12-20, 2026-12-21.
 
