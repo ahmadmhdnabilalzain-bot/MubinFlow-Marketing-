@@ -1,0 +1,549 @@
+{
+ "note": [
+  "Pending rows from cap-map web-c (LEDGER 4vy).",
+  "The lead merges them into org/rival-gaps/website.json."
+ ],
+ "service": "website",
+ "rows": [
+  {
+   "id": "website.reactbits.tx04",
+   "rival": "reactbits",
+   "aspect": "capability",
+   "theirBest": {
+    "url": "https://reactbits.dev",
+    "what": [
+     "Scramble, decrypt and shuffle character cycling"
+    ],
+    "evidence": [
+     "RB decrypted-text: 'cycling random glyphs until resolving'"
+    ]
+   },
+   "ours": [
+    "No path a maker can call (cap-map web-c, probe.txt)."
+   ],
+   "gap": [
+    "Build capc-text-cycle: Scramble, decrypt and shuffle character",
+    "cycling."
+   ],
+   "unit": "capc-text-cycle",
+   "status": "open"
+  },
+  {
+   "id": "website.reactbits.tx05",
+   "rival": "reactbits",
+   "aspect": "capability",
+   "theirBest": {
+    "url": "https://reactbits.dev",
+    "what": [
+     "Typewriter and typing cadence with caret"
+    ],
+    "evidence": [
+     "RB text-type: 'blinking cursor, adjustable cadence'"
+    ]
+   },
+   "ours": [
+    "No path a maker can call (cap-map web-c, probe.txt)."
+   ],
+   "gap": [
+    "Build capc-text-cycle: Typewriter and typing cadence with caret."
+   ],
+   "unit": "capc-text-cycle",
+   "status": "open"
+  },
+  {
+   "id": "website.reactbits.tx06",
+   "rival": "reactbits",
+   "aspect": "capability",
+   "theirBest": {
+    "url": "https://reactbits.dev",
+    "what": [
+     "Rotating phrase swap (3D flip, slide, roll)"
+    ],
+    "evidence": [
+     "RB rotating-text: 'cycles phrases with 3D flip'"
+    ]
+   },
+   "ours": [
+    "No path a maker can call (cap-map web-c, probe.txt)."
+   ],
+   "gap": [
+    "Build capc-text-swap: Rotating phrase swap (3D flip, slide,",
+    "roll)."
+   ],
+   "unit": "capc-text-swap",
+   "status": "open"
+  },
+  {
+   "id": "website.reactbits.tx07",
+   "rival": "reactbits",
+   "aspect": "capability",
+   "theirBest": {
+    "url": "https://reactbits.dev",
+    "what": [
+     "Split-flap departure board text"
+    ],
+    "evidence": [
+     "RB split-flap-text: 'clacks through to each new phrase'"
+    ]
+   },
+   "ours": [
+    "No path a maker can call (cap-map web-c, probe.txt)."
+   ],
+   "gap": [
+    "Build capc-text-swap: Split-flap departure board text."
+   ],
+   "unit": "capc-text-swap",
+   "status": "open"
+  },
+  {
+   "id": "website.reactbits.tx08",
+   "rival": "reactbits",
+   "aspect": "capability",
+   "theirBest": {
+    "url": "https://reactbits.dev",
+    "what": [
+     "Glitch and RGB-split DOM text"
+    ],
+    "evidence": [
+     "RB glitch-text: 'RGB split and distortion, jitter'"
+    ]
+   },
+   "ours": [
+    "No path a maker can call (cap-map web-c, probe.txt)."
+   ],
+   "gap": [
+    "Build capc-text-glyph: Glitch and RGB-split DOM text."
+   ],
+   "unit": "capc-text-glyph",
+   "status": "open"
+  },
+  {
+   "id": "website.reactbits.tx09",
+   "rival": "reactbits",
+   "aspect": "capability",
+   "theirBest": {
+    "url": "https://reactbits.dev",
+    "what": [
+     "Outline draw-on then fill; gradient sheen on text"
+    ],
+    "evidence": [
+     "RB stroke-text: 'letterforms draw themselves on, then fill'"
+    ]
+   },
+   "ours": [
+    "No path a maker can call (cap-map web-c, probe.txt)."
+   ],
+   "gap": [
+    "Build capc-text-glyph: Outline draw-on then fill; gradient sheen",
+    "on text."
+   ],
+   "unit": "capc-text-glyph",
+   "status": "open"
+  },
+  {
+   "id": "website.reactbits.tx14",
+   "rival": "reactbits",
+   "aspect": "capability",
+   "theirBest": {
+    "url": "https://reactbits.dev",
+    "what": [
+     "Animated emphasis marks and word focus"
+    ],
+    "evidence": [
+     "RB true-focus: 'blur and clarity over words in order'"
+    ]
+   },
+   "ours": [
+    "No path a maker can call (cap-map web-c, probe.txt)."
+   ],
+   "gap": [
+    "Build capc-text-marks: Animated emphasis marks and word focus."
+   ],
+   "unit": "capc-text-marks",
+   "status": "open"
+  },
+  {
+   "id": "website.reactbits.tx15",
+   "rival": "reactbits",
+   "aspect": "capability",
+   "theirBest": {
+    "url": "https://reactbits.dev",
+    "what": [
+     "Text through a shader (warp, ASCII, particles)"
+    ],
+    "evidence": [
+     "RB warp-text: 'WebGL warp bends and refracts text'"
+    ]
+   },
+   "ours": [
+    "No path a maker can call (cap-map web-c, probe.txt)."
+   ],
+   "gap": [
+    "Build capc-text-gl: Text through a shader (warp, ASCII,",
+    "particles)."
+   ],
+   "unit": "capc-text-gl",
+   "status": "open"
+  },
+  {
+   "id": "website.reactbits.cu04",
+   "rival": "reactbits",
+   "aspect": "capability",
+   "theirBest": {
+    "url": "https://reactbits.dev",
+    "what": [
+     "Image trail: pictures spawn along the pointer path"
+    ],
+    "evidence": [
+     "RB image-trail: 'cursor-based image trail, variants'"
+    ]
+   },
+   "ours": [
+    "No path a maker can call (cap-map web-c, probe.txt)."
+   ],
+   "gap": [
+    "Build capc-cursor-image: Image trail: pictures spawn along the",
+    "pointer path."
+   ],
+   "unit": "capc-cursor-image",
+   "status": "open"
+  },
+  {
+   "id": "website.overrrides.cu06",
+   "rival": "overrrides",
+   "aspect": "capability",
+   "theirBest": {
+    "url": "https://overrrides.com",
+    "what": [
+     "Live visitor cursors (multiplayer presence)"
+    ],
+    "evidence": [
+     "OV multiplayer-cursors: 'real time visitor cursors'"
+    ]
+   },
+   "ours": [
+    "No path a maker can call (cap-map web-c, probe.txt)."
+   ],
+   "gap": [
+    "Build owner:4uo: Live visitor cursors (multiplayer presence)."
+   ],
+   "unit": "owner:4uo",
+   "status": "open"
+  },
+  {
+   "id": "website.reactbits.cu07",
+   "rival": "reactbits",
+   "aspect": "capability",
+   "theirBest": {
+    "url": "https://reactbits.dev",
+    "what": [
+     "Pointer spotlight, travelling border light, glare"
+    ],
+    "evidence": [
+     "RB border-glow: 'mesh-gradient border follows direction'"
+    ]
+   },
+   "ours": [
+    "No path a maker can call (cap-map web-c, probe.txt)."
+   ],
+   "gap": [
+    "Build capc-glow-surfaces: Pointer spotlight, travelling border",
+    "light, glare."
+   ],
+   "unit": "capc-glow-surfaces",
+   "status": "open"
+  },
+  {
+   "id": "website.reactbits.cu10",
+   "rival": "reactbits",
+   "aspect": "capability",
+   "theirBest": {
+    "url": "https://reactbits.dev",
+    "what": [
+     "Cursor burns a halftone or dither image to colour"
+    ],
+    "evidence": [
+     "RB dither-veil: '1-bit dithered photo burns to colour'"
+    ]
+   },
+   "ours": [
+    "No path a maker can call (cap-map web-c, probe.txt)."
+   ],
+   "gap": [
+    "Build capc-cursor-image: Cursor burns a halftone or dither image",
+    "to colour."
+   ],
+   "unit": "capc-cursor-image",
+   "status": "open"
+  },
+  {
+   "id": "website.reactbits.bg07",
+   "rival": "reactbits",
+   "aspect": "capability",
+   "theirBest": {
+    "url": "https://reactbits.dev",
+    "what": [
+     "Retro screens: CRT, radar, terminal glyphs, live dither"
+    ],
+    "evidence": [
+     "RB crt-warp: 'curved CRT, scanlines, phosphor mask'"
+    ]
+   },
+   "ours": [
+    "No path a maker can call (cap-map web-c, probe.txt)."
+   ],
+   "gap": [
+    "Build capc-bg-retro: Retro screens: CRT, radar, terminal glyphs,",
+    "live dither."
+   ],
+   "unit": "capc-bg-retro",
+   "status": "open"
+  },
+  {
+   "id": "website.reactbits.bg08",
+   "rival": "reactbits",
+   "aspect": "capability",
+   "theirBest": {
+    "url": "https://reactbits.dev",
+    "what": [
+     "Liquid metal, metaballs, ferrofluid, molten fields"
+    ],
+    "evidence": [
+     "RB metallic-paint: 'liquid chrome over logo or text'"
+    ]
+   },
+   "ours": [
+    "No path a maker can call (cap-map web-c, probe.txt)."
+   ],
+   "gap": [
+    "Build capc-bg-liquid: Liquid metal, metaballs, ferrofluid,",
+    "molten fields."
+   ],
+   "unit": "capc-bg-liquid",
+   "status": "open"
+  },
+  {
+   "id": "website.reactbits.bg10",
+   "rival": "reactbits",
+   "aspect": "capability",
+   "theirBest": {
+    "url": "https://reactbits.dev",
+    "what": [
+     "Lightning and electric arcs"
+    ],
+    "evidence": [
+     "RB lightning: 'branching bolts bend to the cursor'"
+    ]
+   },
+   "ours": [
+    "No path a maker can call (cap-map web-c, probe.txt)."
+   ],
+   "gap": [
+    "Build capc-electric: Lightning and electric arcs."
+   ],
+   "unit": "capc-electric",
+   "status": "open"
+  },
+  {
+   "id": "website.aceternity.cp03",
+   "rival": "aceternity",
+   "aspect": "capability",
+   "theirBest": {
+    "url": "https://ui.aceternity.com",
+    "what": [
+     "SVG path drawn or followed by scroll"
+    ],
+    "evidence": [
+     "AC tracing-beam: 'beam traces the page as you scroll'"
+    ]
+   },
+   "ours": [
+    "No path a maker can call (cap-map web-c, probe.txt)."
+   ],
+   "gap": [
+    "Build capc-path-scrub: SVG path drawn or followed by scroll."
+   ],
+   "unit": "capc-path-scrub",
+   "status": "open"
+  },
+  {
+   "id": "website.reactbits.cp04",
+   "rival": "reactbits",
+   "aspect": "capability",
+   "theirBest": {
+    "url": "https://reactbits.dev",
+    "what": [
+     "Dock magnification and morphing navigation"
+    ],
+    "evidence": [
+     "RB dock: 'macOS dock with smooth magnification'"
+    ]
+   },
+   "ours": [
+    "No path a maker can call (cap-map web-c, probe.txt)."
+   ],
+   "gap": [
+    "Build capc-nav-fx: Dock magnification and morphing navigation."
+   ],
+   "unit": "capc-nav-fx",
+   "status": "open"
+  },
+  {
+   "id": "website.reactbits.cp05",
+   "rival": "reactbits",
+   "aspect": "capability",
+   "theirBest": {
+    "url": "https://reactbits.dev",
+    "what": [
+     "Masonry, expanding layout and accordion galleries"
+    ],
+    "evidence": [
+     "RB masonry: 'springs into place, reflows, lightbox'"
+    ]
+   },
+   "ours": [
+    "No path a maker can call (cap-map web-c, probe.txt)."
+   ],
+   "gap": [
+    "Build capc-gallery-fx: Masonry, expanding layout and accordion",
+    "galleries."
+   ],
+   "unit": "capc-gallery-fx",
+   "status": "open"
+  },
+  {
+   "id": "website.reactbits.cp06",
+   "rival": "reactbits",
+   "aspect": "capability",
+   "theirBest": {
+    "url": "https://reactbits.dev",
+    "what": [
+     "Tactile micro controls (hold, slide, squish, scrub)"
+    ],
+    "evidence": [
+     "RB hold-button: 'liquid fill rises while pressed'"
+    ]
+   },
+   "ours": [
+    "No path a maker can call (cap-map web-c, probe.txt)."
+   ],
+   "gap": [
+    "Build capc-micro-tactile: Tactile micro controls (hold, slide,",
+    "squish, scrub)."
+   ],
+   "unit": "capc-micro-tactile",
+   "status": "open"
+  },
+  {
+   "id": "website.aceternity.cp09",
+   "rival": "aceternity",
+   "aspect": "capability",
+   "theirBest": {
+    "url": "https://ui.aceternity.com",
+    "what": [
+     "Globe and dotted world map with arcs and pins"
+    ],
+    "evidence": [
+     "AC github-globe: 'dotted globe with arcs'"
+    ]
+   },
+   "ours": [
+    "No path a maker can call (cap-map web-c, probe.txt)."
+   ],
+   "gap": [
+    "Build capc-globe: Globe and dotted world map with arcs and pins."
+   ],
+   "unit": "capc-globe",
+   "status": "open"
+  },
+  {
+   "id": "website.reactbits.cp10",
+   "rival": "reactbits",
+   "aspect": "capability",
+   "theirBest": {
+    "url": "https://reactbits.dev",
+    "what": [
+     "Hanging 3D prop on a physics rope (lanyard)"
+    ],
+    "evidence": [
+     "RB lanyard: 'swinging badge on a band, drag or throw'"
+    ]
+   },
+   "ours": [
+    "No path a maker can call (cap-map web-c, probe.txt)."
+   ],
+   "gap": [
+    "Build capc-lanyard: Hanging 3D prop on a physics rope (lanyard)."
+   ],
+   "unit": "capc-lanyard",
+   "status": "open"
+  },
+  {
+   "id": "website.reactbits.cp11",
+   "rival": "reactbits",
+   "aspect": "capability",
+   "theirBest": {
+    "url": "https://reactbits.dev",
+    "what": [
+     "Paper effects: peel, tear, fold, flip"
+    ],
+    "evidence": [
+     "RB sticker-peel: 'die-cut sticker you can peel'"
+    ]
+   },
+   "ours": [
+    "No path a maker can call (cap-map web-c, probe.txt)."
+   ],
+   "gap": [
+    "Build capc-paper-fx: Paper effects: peel, tear, fold, flip."
+   ],
+   "unit": "capc-paper-fx",
+   "status": "open"
+  },
+  {
+   "id": "website.aceternity.cp12",
+   "rival": "aceternity",
+   "aspect": "capability",
+   "theirBest": {
+    "url": "https://ui.aceternity.com",
+    "what": [
+     "Webcam-driven pixel grid and reflection"
+    ],
+    "evidence": [
+     "AC webcam-pixel-grid: 'webcam as a pixel grid'"
+    ]
+   },
+   "ours": [
+    "No path a maker can call (cap-map web-c, probe.txt)."
+   ],
+   "gap": [
+    "Build capc-webcam-grid: Webcam-driven pixel grid and reflection."
+   ],
+   "unit": "capc-webcam-grid",
+   "status": "open"
+  },
+  {
+   "id": "website.overrrides.cp13",
+   "rival": "overrrides",
+   "aspect": "capability",
+   "theirBest": {
+    "url": "https://overrrides.com",
+    "what": [
+     "Scroll progress, hide-on-scroll, exit and share"
+    ],
+    "evidence": [
+     "OV hide-on-scroll: 'hide an element while scrolling'"
+    ]
+   },
+   "ours": [
+    "No path a maker can call (cap-map web-c, probe.txt)."
+   ],
+   "gap": [
+    "Build capc-site-utils: Scroll progress, hide-on-scroll, exit and",
+    "share."
+   ],
+   "unit": "capc-site-utils",
+   "status": "open"
+  }
+ ]
+}
