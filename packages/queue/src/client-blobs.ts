@@ -33,5 +33,12 @@ export function prefixedBlobs(inner: BlobStore): BlobStore {
     put: async (c, ref, bytes) => inner.put(c, checked(c, ref), bytes),
     get: async (c, ref) => inner.get(c, checked(c, ref)),
     remove: async (c, ref) => inner.remove(c, checked(c, ref)),
+    putStream: async (c, ref, s) => inner.putStream(c, checked(c, ref), s),
+    getStream: async (c, ref) => inner.getStream(c, checked(c, ref)),
+    move: async (c, from, to) =>
+      inner.move(c, checked(c, from), checked(c, to)),
+    ...(inner.sign ? { sign: async (c: string, ref: string, ttl: number,
+      size: number, at?: Date) => inner.sign!(c, checked(c, ref), ttl, size,
+      at) } : {}),
   };
 }

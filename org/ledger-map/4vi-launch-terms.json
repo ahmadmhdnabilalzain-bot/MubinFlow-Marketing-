@@ -254,8 +254,14 @@
  {
   "id": "4wj",
   "class": "rule",
-  "grade": "partial",
-  "evidence": [],
-  "why": "fix-large-media builds 500 MB files; test lands with it"
+  "grade": "enforced",
+  "evidence": [
+   "packages/host-file/tests/large-media.test.ts",
+   "packages/host-pg/tests/object-stream.test.ts",
+   "packages/marketing/tests/marketing/contracts/small.ts",
+   "apps/web/tests/large-upload.test.ts"
+  ],
+  "fix": "None needed",
+  "why": "client film of 500 MB and more is stored and delivered by streams"
  }
 ]

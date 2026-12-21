@@ -32,6 +32,42 @@ export function dbBlobs(db: SqlRunner, piece = PIECE_BYTES): BlobStore {
       for (const p of parts) { out.set(p, at); at += p.length; }
       return out;
     },
+    putStream: (client, ref, stream) => db.transaction(async (tx) => {
+      const c = forClient(tx, client);
+      await c.run(S.lockFile, ref);
+      await c.run(S.pieceDrop, ref);
+      let n = 0;
+      let held = Buffer.alloc(0);
+      const add = (b: Uint8Array) =>
+        c.run(S.pieceAdd, ref, n++, Buffer.from(b).toString("base64"));
+      for await (const part of stream) {
+        held = Buffer.concat([held, part]);
+        while (held.length >= piece) {
+          await add(held.subarray(0, piece));
+          held = held.subarray(piece);
+        }
+      }
+      if (held.length > 0) await add(held);
+    }),
+    getStream: async (client, ref) => {
+      const c = forClient(db, client);
+      const total = Number((await c.run(S.pieceTotal, ref)).rows[0]?.total);
+      if (!total) return null;
+      async function* pieces() {
+        for (let n = 0; ; n += 1) {
+          const r = (await c.run(S.pieceOne, ref, n)).rows[0];
+          if (!r) return;
+          yield new Uint8Array(Buffer.from(String(r.text), "base64"));
+        }
+      }
+      return { stream: pieces(), size: total };
+    },
+    move: (client, from, to) => db.transaction(async (tx) => {
+      const c = forClient(tx, client);
+      await c.run(S.lockFile, to);
+      await c.run(S.pieceDrop, to);
+      await c.run(S.pieceMove, from, to);
+    }),
     remove: (client, ref) => db.transaction(async (tx) => {
       const c = forClient(tx, client);
       await c.run(S.lockFile, ref);

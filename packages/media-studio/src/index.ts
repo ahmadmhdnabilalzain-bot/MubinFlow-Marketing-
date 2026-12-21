@@ -21,10 +21,7 @@ export function createStudioMedia(o: StudioMediaOptions): MarketingMedia {
   return {
     renderPiece: (client, request) => renderPiece(o, client, request),
     analyse: async (client, ref) => {
-      const got = await o.files.read(client, ref);
-      if (!got.ok) return marketingRefuse(got.code === "client-mismatch"
-        ? "client-mismatch" : "not-found", got.message);
-      return withLocal(o, client, ref, got.bytes);
+      return withLocal(o, client, ref);
     },
     estimate: async () => marketingOk({ estimate: 0 }),
     generate: async () => no("generation"),
@@ -33,12 +30,15 @@ export function createStudioMedia(o: StudioMediaOptions): MarketingMedia {
 }
 
 async function withLocal(o: StudioMediaOptions, client: string,
-  ref: string, bytes: Uint8Array) {
+  ref: string) {
   const dir = fs.mkdtempSync(path.join(o.workRoot ?? os.tmpdir(),
     "media-studio-"));
   try {
     const file = path.join(dir, `file.${ref.split(".").pop() ?? "bin"}`);
-    fs.writeFileSync(file, bytes);
+    // Written to the folder in pieces: a film is never held whole.
+    const got = await o.files.readToFile(client, ref, file);
+    if (!got.ok) return marketingRefuse(got.code === "client-mismatch"
+      ? "client-mismatch" : "not-found", got.message);
     return await analyseFile(o, client, ref, file);
   } catch {
     return marketingRefuse("invalid-input", "the file could not be "

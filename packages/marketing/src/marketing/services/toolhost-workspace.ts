@@ -8,7 +8,7 @@ import {
   MARKETING_IMPORT_EXTENSIONS, MARKETING_WORKSPACE_CALLERS,
   MARKETING_WORKSPACE_LIMITS, type MarketingWorkspaceInput,
 } from "@payroll/contract";
-import { marketingOk } from "../ports";
+import { marketingFileSize, marketingOk } from "../ports";
 import { MARKETING_PUBLIC_PURPOSES } from "../ports/files";
 import { marketingAuditMove } from "./toolhost-moves";
 import {
@@ -76,14 +76,21 @@ async function importBytes(env: MarketingToolEnv, ref: string,
     return marketingToolNo("action-refused", "only a picture, film or "
       + "render made for the client's pages can be imported");
   }
+  // The size is asked first: a client's film is never read whole to be
+  // refused for being over the limit.
+  const size = await marketingFileSize(env.ports.files, client, ref);
+  if (size === null) {
+    return marketingToolNo("no-such-document", "no such file for this "
+      + "client: name the file as its tool gave it");
+  }
+  if (size > MARKETING_WORKSPACE_LIMITS.maxImportBytes) {
+    return marketingToolNo("over-size", "an import holds at most "
+      + `${MARKETING_WORKSPACE_LIMITS.maxImportBytes} bytes`);
+  }
   const f = await env.ports.files.read(client, ref);
   if (!f.ok) {
     return marketingToolNo("no-such-document", "no such file for this "
       + "client: name the file as its tool gave it");
-  }
-  if (f.bytes.length > MARKETING_WORKSPACE_LIMITS.maxImportBytes) {
-    return marketingToolNo("over-size", "an import holds at most "
-      + `${MARKETING_WORKSPACE_LIMITS.maxImportBytes} bytes`);
   }
   return f.bytes;
 }

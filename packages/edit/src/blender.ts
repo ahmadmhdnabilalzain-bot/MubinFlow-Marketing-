@@ -14,6 +14,7 @@ import { buildJob, DEFAULT_EXPORT, type Device, type ExportSettings,
 import { writeOcio } from "./blender-ocio";
 import type { FinishingEngine } from "./finishing";
 import { ffmpeg } from "./ff";
+import { sha256File } from "./hash-file";
 import { loudnessOf } from "./probe";
 import { gateRender } from "./render-gate";
 import { type Ctx, type EngineTag, type Refused,
@@ -66,8 +67,7 @@ export type BlenderOptions = { python?: string; export?: ExportSettings;
   layers?: Record<string, LayerFile>; gpu?: "auto" | "off" };
 
 async function sha(file: string) {
-  const { createHash } = await import("node:crypto");
-  return createHash("sha256").update(fs.readFileSync(file)).digest("hex");
+  return sha256File(file);
 }
 
 /** Blender writes the time it ran into the file. A stream copy

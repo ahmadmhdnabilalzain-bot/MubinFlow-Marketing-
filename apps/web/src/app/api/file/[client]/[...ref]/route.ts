@@ -1,5 +1,6 @@
 import { NextResponse } from "next/server";
-import { fileAllowed, readFile } from "../../../../../server/files";
+import { Readable } from "node:stream";
+import { fileAllowed, streamFile } from "../../../../../server/files";
 import { currentSeat } from "../../../../../server/seat";
 
 /** A kept file (a picture, a frame), if the seat may open it. */
@@ -16,9 +17,12 @@ export async function GET(_: Request, ctx: { params: Promise<
   if (!(await fileAllowed(seat, client, key))) {
     return new NextResponse("not allowed", { status: 403 });
   }
-  const f = await readFile(client, key);
+  const f = await streamFile(client, key);
   if (!f) return new NextResponse("not found", { status: 404 });
-  return new NextResponse(new Uint8Array(f.bytes), { headers: {
-    "Content-Type": f.type, "Cache-Control": "private, max-age=60",
+  // Sent in pieces: a film of hundreds of megabytes is never held whole.
+  return new NextResponse(Readable.toWeb(Readable.from(f.stream)) as
+    unknown as ReadableStream, { headers: {
+    "Content-Type": f.type, "Content-Length": String(f.size),
+    "Cache-Control": "private, max-age=60",
     "X-Content-Type-Options": "nosniff" } });
 }
