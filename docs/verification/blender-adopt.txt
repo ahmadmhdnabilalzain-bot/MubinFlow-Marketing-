@@ -1,0 +1,59 @@
+Proof commands: adopted open Blender tools on the RunPod machine
+(worker W-BLENDER-ADOPT, 2026-12-21). NOT RUN yet: this container has no
+Blender that may be run, and a paid pod is not started by the worker. The
+lead runs the block below on the pod; paste its output under "Output".
+
+Source: skills/external/blender-* at EL4CTEO/blender-skills commit
+164b01d081a3a45920402b527c0dddb4b02a3b14 (MIT). Version under test:
+Blender 5.3.x of the image ghcr.io/ahmadmhdnabilalzain-bot/mf-blender.
+Route: packages/edit-remote (runpod.ts, remote.ts). Each step is a
+headless `blender -b --factory-startup -P <script> -- <args>`; the host
+runner run_in_blender.py is not needed on the pod. Each tool prints one
+line `@@JSON@@{...}`; read `ok` (ran) and `pass` (accepted).
+
+Setup on the pod (S = skills/external, W = /work/proof, copy S to /work):
+  S=/work/skills/external; W=/work/proof; mkdir -p $W
+  B="blender -b --factory-startup"
+
+0. Build a small scene (ball on a floor) and save it:
+  cat > $W/build.py <<'PY'
+  import bpy
+  bpy.ops.wm.read_factory_settings(use_empty=True)
+  bpy.ops.mesh.primitive_uv_sphere_add(radius=0.5, location=(0,0,0.5))
+  bpy.context.object.name = "Ball"
+  m = bpy.data.materials.new("Ball_mat")
+  bpy.context.object.data.materials.append(m)
+  bpy.ops.mesh.primitive_plane_add(size=4)
+  bpy.context.object.name = "Floor"
+  bpy.context.object.data.materials.append(m)
+  bpy.ops.wm.save_as_mainfile(filepath="/work/proof/scene.blend")
+  PY
+  $B -P $W/build.py
+
+1. env_report:
+  $B $W/scene.blend --python-exit-code 1 -P $S/blender-core/scripts/env_report.py -- --limit 5
+2. camera_frame (expect pass true, fill between 0.5 and 1):
+  $B $W/scene.blend --python-exit-code 1 -P $S/blender-camera-framing/scripts/camera_frame.py -- --objects Ball --create Packshot --lens 85 --azimuth 30 --elevation 12 --safe 0.06 0.10 0.94 0.90 --activate --save $W/framed.blend
+3. qa_check (expect pass true):
+  $B $W/framed.blend --python-exit-code 1 -P $S/blender-asset-qa/scripts/qa_check.py -- --objects Ball --profile render
+4. turntable:
+  $B $W/framed.blend --python-exit-code 1 -P $S/blender-lighting-lookdev/scripts/turntable.py -- --objects Ball --rig studio --frames 24 --lens 85 --backdrop --save $W/studio.blend
+5. render_batch (Cycles, GPU; report `device`):
+  $B $W/studio.blend --python-exit-code 1 -P $S/blender-rendering/scripts/render_batch.py -- --engine CYCLES --preset preview --samples 24 --res 640 360 --frames 1 --out $W/render/ball.png
+6. composite:
+  $B $W/studio.blend --python-exit-code 1 -P $S/blender-compositing/scripts/composite.py -- --apply --name Finish --exposure 0.25 --saturation 0.95 --save $W/graded.blend
+7. export_asset then check_export (glTF, plain preset):
+  $B $W/framed.blend --python-exit-code 1 -P $S/blender-export-pipelines/scripts/export_asset.py -- --preset gltf --objects Ball --out $W/export/Ball.glb
+  $B $W/framed.blend --python-exit-code 1 -P $S/blender-export-pipelines/scripts/check_export.py -- --file $W/export/Ball.glb --source-objects Ball --require uv materials
+8. gn_builder (subdivide spec from skills/external/blender-geometry-nodes/SKILL.md saved as $W/subdivide.json):
+  $B $W/framed.blend --python-exit-code 1 -P $S/blender-geometry-nodes/scripts/gn_builder.py -- --spec $W/subdivide.json --apply Floor --set Steps=2 --save $W/procedural.blend
+
+Expected: every line has ok true; steps 2, 3 and 7 (check_export) have
+pass true; step 5 writes $W/render/ball.png and names the device.
+
+Gap (not built): no adopted tool is wired into packages/edit-remote or
+the job builder, and the image holds no skills folder. Until the lead
+wires a tool in, the skills are knowledge (see _blender-bridge).
+
+Output:
+(to be filed by the lead)
