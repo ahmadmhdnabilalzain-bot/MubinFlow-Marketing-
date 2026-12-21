@@ -1,0 +1,104 @@
+{
+ "version": 1,
+ "subject": "client:order-notes",
+ "textHash": [
+  "80a57f44ebd82605d36d03859cbce54958e96648474ad34996c1",
+  "ed08a40693e7"
+ ],
+ "lines": [
+  {
+   "id": "client.order-notes.closed",
+   "ar": [
+    "تم إغلاق طلبك: لم نتلقَّ ردًّا منك منذ 30 يومًا من ",
+    "تاريخ الدفع. وكما تنص الشروط، لا يوجد استرداد ",
+    "للمبلغ. للمتابعة، يرجى تقديم طلب جديد."
+   ],
+   "en": [
+    "Your order is now closed: we have not heard from ",
+    "you for 30 days since you paid. As the terms say, ",
+    "there is no refund. To go ahead, please place a new ",
+    "order."
+   ]
+  },
+  {
+   "id": "client.order-notes.issue",
+   "ar": [
+    "لقد استخدمتَ جولتَي التعديل ولم يصلنا اعتمادك. ما ",
+    "المشكلة بالتحديد؟ نرجو أن تردّ علينا وتخبرنا بها. ",
+    "وسيقرأ ردَّك مسؤول كبير في فريقنا."
+   ],
+   "en": [
+    "You have used both rounds of changes and we have ",
+    "not received your approval. What exactly is the ",
+    "issue? Please reply and tell us. A senior member of ",
+    "our team will read your answer."
+   ]
+  },
+  {
+   "id": "client.order-notes.issueLink",
+   "ar": "ويمكنك أيضًا مراسلتنا من هنا: {link}",
+   "en": "You can also write to us here: {link}"
+  },
+  {
+   "id": "client.order-notes.nudge",
+   "ar": [
+    "تذكير منا: لنواصل العمل على طلبك نحتاج منك {owes}. ",
+    "سنذكّرك مرة كل يوم إلى أن يتم ذلك."
+   ],
+   "en": [
+    "A reminder from us: to carry on with your order we ",
+    "need you to {owes}. We will remind you once a day ",
+    "until you do."
+   ]
+  },
+  {
+   "id": "client.order-notes.owes",
+   "ar": "الرد على سؤالنا الأخير",
+   "en": "reply to our last question"
+  }
+ ],
+ "date": "2026-12-21T03:20:29.290Z",
+ "verdict": "approved",
+ "rounds": [
+  {
+   "n": 0,
+   "textHash": [
+    "80a57f44ebd82605d36d03859cbce54958e96648474ad34996c1",
+    "ed08a40693e7"
+   ],
+   "engineFaults": [],
+   "tools": [
+    {
+     "tool": "languagetool",
+     "ran": true,
+     "findings": []
+    },
+    {
+     "tool": "camel",
+     "ran": true,
+     "findings": []
+    }
+   ],
+   "reviews": [
+    {
+     "role": "editor",
+     "seat": "arabic-editor",
+     "model": "claude-sonnet-5-5",
+     "verdict": "pass",
+     "faults": [],
+     "clears": [],
+     "at": "2026-12-21T03:20:19.696Z"
+    },
+    {
+     "role": "second",
+     "seat": "arabic-second",
+     "model": "claude-opus-5-5",
+     "verdict": "pass",
+     "faults": [],
+     "clears": [],
+     "at": "2026-12-21T03:20:29.290Z"
+    }
+   ]
+  }
+ ]
+}
