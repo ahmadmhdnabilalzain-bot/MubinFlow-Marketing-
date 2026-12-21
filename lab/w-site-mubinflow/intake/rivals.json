@@ -1,0 +1,28 @@
+{
+  "readOn": "2026-12-21",
+  "rule": "4yj: the biggest companies worldwide doing the same kind of service; weak or basic sites dropped; at most six kept",
+  "how": "Each line is one reading of the rival's own home page by tools/web.mjs read (text only: layout and menus are read from headings, not seen). Never copied, never named on a page.",
+  "rivals": [
+    { "name": "Salesforce", "url": "https://www.salesforce.com",
+      "line": "Hero is \"The #1 AI CRM\" with a customer-story strip; the family appears below as product sections around one platform." },
+    { "name": "Microsoft Dynamics 365", "url": "https://www.microsoft.com/dynamics-365",
+      "line": "Hero is \"Agentic CRM and ERP\"; the family is split into CRM and ERP product groups, each carried by named customer stories with figures." },
+    { "name": "SAP", "url": "https://www.sap.com",
+      "line": "Hero is one big idea (\"the Autonomous Enterprise\") with an AI assistant front and centre; products come after it as one platform and a what's-new feed." },
+    { "name": "HubSpot", "url": "https://www.hubspot.com",
+      "line": "One headline for the whole family (\"all on one platform\"), then one hub per function (marketing, sales, service) each with its own screen." },
+    { "name": "Adobe", "url": "https://www.adobe.com/experience-cloud.html",
+      "line": "Hero is \"Orchestrate every experience\" with an ask-me concierge that finds the right product; the products follow as a finder." },
+    { "name": "Vertafore", "url": "https://www.vertafore.com",
+      "line": "Insurance-only: the hero says the industry runs on it, then splits the family by role (agencies, MGAs, carriers), each with its own software." }
+  ],
+  "dropped": [
+    { "name": "Oracle", "url": "https://www.oracle.com",
+      "why": "not seen: the page answered 403, and rendered it showed a \"technical difficulties\" notice" },
+    { "name": "Applied Systems", "url": "https://www.appliedsystems.com",
+      "why": "not seen: behind a bot check (fetch failed, render showed a security verification)" }
+  ],
+  "craft": [
+    { "name": "horizonx.so", "note": "A benchmark for scrolling and UI only, not a rival." }
+  ]
+}

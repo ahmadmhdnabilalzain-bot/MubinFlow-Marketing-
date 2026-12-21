@@ -1,0 +1,106 @@
+{
+ "job": "INT-mubinflow-ae-site",
+ "status": "refused",
+ "refusedWhy": "after round 1 only 2 members are left, at least 3 are needed",
+ "coreHash": "013ec4059d8c9ad1d6fba0ffb72508a5830d9663fd74339bc211ae3f15f628bf",
+ "seats": [
+  {
+   "id": "claude-opus-creative-director",
+   "vendor": "anthropic",
+   "model": "claude-opus-5-5",
+   "ms": 49483,
+   "costUsd": 1.002066,
+   "core": {
+    "hash": "013ec4059d8c9ad1d6fba0ffb72508a5830d9663fd74339bc211ae3f15f628bf",
+    "readsPacks": true,
+    "filesRead": [
+     "web-developer/library/floor/software-2.md",
+     "web-developer/library/floor/software-3.md",
+     "web-developer/library/floor/software-4.md",
+     "web-developer/library/floor/software.md",
+     "website-guide/anti-patterns-2.md",
+     "website-guide/anti-patterns.md",
+     "website-guide/master-guide-2.md",
+     "website-guide/master-guide-3.md",
+     "website-guide/master-guide.md",
+     "website-guide/minimum-bar.md",
+     "website-guide/premium-brand-site.md"
+    ]
+   },
+   "cited": [],
+   "failures": []
+  },
+  {
+   "id": "claude-sonnet",
+   "vendor": "anthropic",
+   "model": "claude-sonnet-5-5",
+   "ms": 28848,
+   "costUsd": 0,
+   "core": {
+    "hash": "",
+    "readsPacks": true,
+    "filesRead": []
+   },
+   "cited": [],
+   "failures": [
+    {
+     "phase": "brainstorm",
+     "why": "rule breach by marketing-strategist: copyAmbitionFaults: ambition: the copy frames the client or the work as small or lowers the bar (\"small tool\"); the vision is big for every client, size changes scope never quality (4rb); the sentence: \"d equal. They should see a serious global technology company, never a small tool.\",\"attractive\":\"One lit 3D scene as the page's centrepiece, with the\""
+    }
+   ]
+  },
+  {
+   "id": "claude-sonnet-web",
+   "vendor": "anthropic",
+   "model": "claude-sonnet-5-5",
+   "ms": 28171,
+   "costUsd": 0.291966,
+   "core": {
+    "hash": "013ec4059d8c9ad1d6fba0ffb72508a5830d9663fd74339bc211ae3f15f628bf",
+    "readsPacks": true,
+    "filesRead": [
+     "website-guide/anti-patterns-2.md",
+     "website-guide/anti-patterns.md",
+     "website-guide/minimum-bar.md"
+    ]
+   },
+   "cited": [],
+   "failures": []
+  }
+ ],
+ "notes": [
+  {
+   "member": "claude-opus-creative-director",
+   "sector": "UAE owners and managers of every size buying a company system want proof in seconds: their own sector named, the real product working (renewals, claims, payroll in one place), Arabic equal to English, and one calm step to a demo. Leaders (SAP, Zoho, HubSpot) name the category plainly.",
+   "attractive": "One idea held page-wide: one system, every sector. A lit 3D MubinFlow core on #10151C whose faces open onto sectors; the real Insurance Brokers screens full-bleed as the proof; six sectors as a quiet named roadmap; #F7C948 only on actions; display type equal in EN and AR.",
+   "extraValue": "A product-page system that every coming sector drops into at launch; answer blocks, FAQ schema and llms.txt in EN and AR so assistants cite MubinFlow; one shared picture grade; a 'what it runs' map per live product, from filed facts only, e.g. renewals flagged at 45, 30 and 15 days."
+  },
+  {
+   "member": "claude-sonnet-web",
+   "sector": "Software. UAE owners and managers of companies of every size want to see in seconds that this is a world-class platform with a complete system for their sector, then ask for a demo in one step. They want proof from real screens, Arabic equal to English, and calm authority.",
+   "attractive": "One lit 3D object as the first screen, with the real Insurance Brokers screens as proof. Huge calm type and generous space in the owner's inks, with the #F7C948 accent on the action only. Roadmap sectors enter as a visible line of systems on the platform, native RTL Arabic.",
+   "extraValue": "A sector chooser that opens Contact with the product already chosen. A guided tour of the live Insurance Brokers screens. Arabic and English product pages of equal depth. A roadmap that makes the six coming-soon sectors read as one platform. Fast loading, plus a stills-only mode for reduced motion."
+  }
+ ],
+ "drafts": [],
+ "dropped": [],
+ "reviews": [],
+ "picks": [],
+ "failureBudget": {
+  "limit": 2,
+  "used": 1,
+  "held": false
+ },
+ "elapsedMs": 49485,
+ "targetMs": 120000,
+ "limitMs": 300000,
+ "withinTarget": true,
+ "phaseMs": {
+  "brainstorm": 49483,
+  "draft": 0,
+  "review": 0,
+  "distinct": 0,
+  "bench": 0
+ },
+ "costUsd": 1.2940319999999998
+}

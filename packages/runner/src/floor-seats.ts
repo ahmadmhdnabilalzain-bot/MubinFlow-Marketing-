@@ -33,7 +33,11 @@ export function marketingMeteredSeat(inner: MarketingCouncilMember,
     estimateOf?: (a: Parameters<MarketingCouncilMember["ask"]>[0]) =>
       number }):
   MarketingCouncilMember {
-  return { ...inner, async ask(a) {
+  const renew = inner.renew;
+  return { ...inner,
+    ...(renew ? { renew: () => marketingMeteredSeat(renew.call(inner), c) }
+      : {}),
+    async ask(a) {
     const r = await withUsage({ job: c.job, step: c.step, role: c.role,
       service: c.service },
       () => gatedCommand({ provider: inner.vendor, model: inner.model,

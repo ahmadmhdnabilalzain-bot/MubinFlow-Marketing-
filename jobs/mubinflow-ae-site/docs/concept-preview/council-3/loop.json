@@ -1,0 +1,44 @@
+{
+ "version": 1,
+ "job": "INT-mubinflow-ae-site:council-3",
+ "kind": "picture",
+ "service": "website",
+ "pool": {
+  "segments": [
+   {
+    "id": "website/rules",
+    "sha": "caf783dc4cc81263"
+   },
+   {
+    "id": "website/order-steps",
+    "sha": "626f5fc0e370e800"
+   }
+  ]
+ },
+ "steps": [
+  {
+   "name": "pool",
+   "status": "done"
+  },
+  {
+   "name": "draft",
+   "status": "done"
+  },
+  {
+   "name": "review",
+   "status": "held"
+  },
+  {
+   "name": "adjust",
+   "status": "held"
+  },
+  {
+   "name": "final",
+   "status": "held"
+  }
+ ],
+ "draftModel": "claude-opus-5-5",
+ "reviewModel": "creative-director",
+ "adjustments": [],
+ "status": "held"
+}

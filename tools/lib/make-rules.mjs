@@ -3,6 +3,7 @@
 // must hold before the agent runs, and what the client's sign-off is.
 // Pure: each rule returns coded reasons for a refusal, [] when it
 // stands. Nothing here runs a model and nothing here writes.
+import { ownerJudges } from './judge-by.mjs';
 import fs from 'node:fs';
 import { holdProblems } from './order-holds.mjs';
 import { businessReadProblems } from './business-read.mjs';
@@ -23,7 +24,8 @@ export const READ_SIGNER = 'account-manager';
 
 /** The artifacts this command makes, in the order a job needs them. */
 export const MAKEABLE = [READ, 'client-brief', 'assessment-website',
-  'website-concept', 'concept-preview'];
+  'website-concept', 'concept-preview', 'website-brief',
+  'measurement-plan', 'arabic-brand-sheet', 'website-copy'];
 
 /** The statements of a read the council works from (at least five). */
 export const READ_STATEMENTS = 5;
@@ -72,8 +74,13 @@ export function readExistsProblems(order) {
  * website-concept document (LEDGER 4qe). */
 export function previewStartProblems(order, artifact) {
   if (artifact !== 'concept-preview') return [];
-  return list(order.records).some((r) => r.artifact === 'website-concept')
-    ? [] : ['make-needs: concept-preview needs the filed website-concept'];
+  if (!list(order.records).some((r) => r.artifact === 'website-concept')) {
+    return ['make-needs: concept-preview needs the filed website-concept'];
+  }
+  // LEDGER 4xu: written concepts first; no picture until the owner picks
+  return ownerJudges(order) && list(order.ownerPick?.ids).length === 0
+    ? ['make-needs: the owner has not picked which concepts to make '
+      + '(4xu): no picture until owner-pick records the pick'] : [];
 }
 
 /** The version an artifact was filed at on the order, or 0 when it

@@ -773,6 +773,51 @@
     "file": "tools/browser-fn.test.mjs",
     "name": "am-38: a capture of a local page"
    }
+  },
+  {
+   "id": "am-39",
+   "seen": "2026-12-21",
+   "order": "mubinflow-ae-site",
+   "agent": "lead",
+   "what": [
+    "The website-concept gate checks the order's sector-pattern ",
+    "list, but the maker's task said only \"one of the order's list\" ",
+    "and never printed it, so the creative director invented a ",
+    "pattern name and five concepts were refused (4xt)."
+   ],
+   "fix": [
+    "tools/lib/order-context.mjs",
+    "tools/gate-lists-fed.test.mjs"
+   ],
+   "test": {
+    "file": "tools/gate-lists-fed.test.mjs",
+    "name": "am-39: the maker sees every sector pattern the gate checks"
+   }
+  },
+  {
+   "id": "am-40",
+   "seen": "2026-12-21",
+   "order": "mubinflow-ae-site",
+   "agent": "lead",
+   "what": [
+    "An agent could not see a step's gates before it submitted: ",
+    "the host's gates ran only after its session ended and the ",
+    "tool told shape faults eight at a time, so the creative ",
+    "director learnt each rule by being refused for it (12 ",
+    "attempts; the last runs submitted 4 and 5 times each)."
+   ],
+   "fix": [
+    "tools/lib/gate-rules.mjs",
+    "tools/lib/gate-rules-concept.mjs",
+    "tools/lib/concept-gates.mjs",
+    "packages/marketing/src/marketing/services/toolhost-docs-submit.ts",
+    "packages/marketing/src/marketing/services/toolhost-submit-checks.ts",
+    "tools/converge-replay.mjs"
+   ],
+   "test": {
+    "file": "tools/converge.test.mjs",
+    "name": "am-40: every gate of every gated step is in its task text"
+   }
   }
  ]
 }

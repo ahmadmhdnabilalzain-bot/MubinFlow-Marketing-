@@ -5,36 +5,38 @@ token is counted as four characters unless a line says it was measured.
 
 ## What was upgraded (from git)
 
-196 commits touched the pool's map, scope, cards or door in the last day:
-- Survey ten repositories; three ingests; scroll-kit address-bar fix
-- Handover for the owner's account switch; chat record of 20-21 December
-- Record 4xx: no spend cap stops a run; repair and resume, no blind reruns
-- Record 4xw: own-site cap USD 70, council repair pass
-- Merge FIX-SUITE-3 slice 8; click depth back to the owner's 2; HANDOVER
-  trimmed to current state
-- Record 4xv: Supabase URL set by the owner
-- Record 4xu: written concepts first on the owner's site
-- Record 4xt: concepts read as the client's real sector
-- Record 4xs: every concept carries the whole brief, all clients
-- LEDGER 4xr: a home-page concept carries the whole offer
-- Fix ui-bans breaches in the build steps: font-synthesis, 404 share tags,
-  peel default grey, scene layers only when asked
-- Round 2: wrapLines keeps CSS strings whole; ledger-map; packs; fonts preload
-  400 only; type errors
+184 commits touched the pool's map, scope, cards or door in the last day:
+- Regenerate after w-web-fix-site; lab rebuild re-run
+- Wrap pool-ingests lines
+- Form mount in the site runtime folder; regenerate pool; loader held back
+  tests (W-WEB-FIX-SITE)
+- Fix suite 3h: frozen owner order for sign tests, Zernio v2 body in tests,
+  gen-loop, option, month, frame and actor lists, Choosing section, Markov
+  wording, dvh
+- Regenerate after fix-suite-3 and w-web-fix-pool
+- Regenerate after fix-suite-3 s6 and w-web-fix-platform
+- Pool: align website knowledge with the lead's rulings 4xp, 4xq
+- Fix suite 3g: espeak-ng in CI, craft paragraph measure, true-peak claim
+  follows the measure, marketing prefix on 21 exports, Arabic scope for new
+  cases
+- Regenerate after LEDGER 4xq
+- Regenerate pool after fix-suite-3
+- Merge fix-suite-3 (perPeriod); LEDGER 4xq lead's web calls
+- Regenerate after merging review-memory, script-first r2, social-doors
 
-Ingest journal: 448 ingests on 2026-12-20, 2026-12-21.
+Ingest journal: 447 ingests on 2026-12-20, 2026-12-21.
 
 ## What it includes
 
-4919 sources, 27619 KB.
+4919 sources, 27591 KB.
 
 | segment | sources | size |
 | --- | --- | --- |
-| rules | 31 | 267 KB |
+| rules | 31 | 268 KB |
 | craft | 1732 | 11034 KB |
 | taste | 93 | 292 KB |
 | studies | 2760 | 14337 KB |
-| review-bar | 242 | 1288 KB |
+| review-bar | 242 | 1260 KB |
 | order-steps | 61 | 400 KB |
 
 - rules: Ban lists, standards and owner rules binding every output
@@ -46,10 +48,10 @@ Ingest journal: 448 ingests on 2026-12-20, 2026-12-21.
 
 ## Common knowledge copied into it
 
-1779 sources (10584 KB) are common to every service and copied into this one;
+1779 sources (10557 KB) are common to every service and copied into this one;
 2383 (12457 KB) are shared with some services; 757 (4578 KB) are this
 service's own.
-- docs/standards/judge-standards.md (160 KB)
+- docs/standards/judge-standards.md (146 KB)
 - skills/measurement/sources.md (124 KB)
 - skills/compliance/sources.md (101 KB)
 - skills/copywriter/sources.md (73 KB)
@@ -102,7 +104,7 @@ Left out of the pool on purpose:
 
 | part | characters | tokens (about) |
 | --- | --- | --- |
-| stable door prefix (cached) | 376964 | 94241 |
+| stable door prefix (cached) | 377502 | 94376 |
 | pack list after it | 462 | 116 |
 
 By size, 93.2 per cent of a call is the stable prefix, which a warm call reads
