@@ -959,17 +959,17 @@
           "access": "يعمل بلوحة المفاتيح والتكبير وقارئات الشاشة"
         }
       },
-      "count": "{done} of {total} steps done",
-      "leftMinutes": "About {n} minutes left",
-      "leftHours": "About {h} hours {m} minutes left",
-      "slower": "Taking a little longer than usual. We are on it.",
+      "count": "{done} من {total} خطوات مكتملة",
+      "leftMinutes": "الوقت المتبقي بالدقائق: نحو {n}",
+      "leftHours": "الوقت المتبقي: نحو {h} س و{m} د",
+      "slower": "يستغرق وقتًا أطول قليلًا من المعتاد. نحن نعمل على ذلك.",
       "doing": {
-        "paid": "Waiting for your payment",
-        "designing": "Designing your pages, words and pictures",
-        "building": "Building your site",
-        "checking": "Testing your site on phones and computers",
-        "ready": "Your site is ready",
-        "live": "Your site is live"
+        "paid": "بانتظار الدفع",
+        "designing": "نصمّم صفحات موقعك ونصوصه وصوره",
+        "building": "نبني موقعك",
+        "checking": "نختبر موقعك على الهواتف والحواسيب",
+        "ready": "موقعك جاهز",
+        "live": "موقعك يعمل الآن"
       }
     },
     "help": {

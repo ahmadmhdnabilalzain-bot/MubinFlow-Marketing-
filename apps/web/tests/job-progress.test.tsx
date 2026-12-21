@@ -133,9 +133,12 @@ describe.each(["en", "ar"] as const)("the page parts in %s", (l) => {
       rows: timelineOf(f), progress: clockOf(f), paid: true }));
     expect(html).toContain('role="progressbar"');
     expect(html).toContain('aria-valuenow="92"');
-    expect(html).toContain("Testing your site on phones and computers");
-    expect(html).toContain("3 of 6 steps done");
-    expect(html).toContain("About 5 minutes left");
+    expect(html).toContain(l === "ar" ? "نختبر موقعك" : "Testing your site"
+      + " on phones and computers");
+    expect(html).toContain(l === "ar" ? "3 من 6 خطوات مكتملة"
+      : "3 of 6 steps done");
+    expect(html).toContain(l === "ar" ? "الوقت المتبقي بالدقائق: نحو 5"
+      : "About 5 minutes left");
     expect(html).not.toMatch(/\bdays?\b|\bweeks?\b/i);
   });
   it("says a slow step takes a little longer, never a failure",
@@ -144,7 +147,8 @@ describe.each(["en", "ar"] as const)("the page parts in %s", (l) => {
       const html = renderToStaticMarkup(await JobProgress({
         rows: timelineOf(f), paid: true, progress: clockOf(f, {
           since: "2026-12-21T10:00:00Z", now: "2026-12-21T10:30:00Z" }) }));
-      expect(html).toContain("a little longer");
+      expect(html).toContain(l === "ar" ? "أطول قليلًا"
+        : "a little longer");
       expect(html).not.toMatch(/\b(fail|failed|error|late|delay)\b/i);
     });
   it("has no bar to wait on once the site is live", async () => {
