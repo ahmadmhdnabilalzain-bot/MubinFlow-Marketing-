@@ -1816,3 +1816,8 @@ LEDGER.md (`node tools/pool.mjs read LEDGER.md`).
   that fails when a built site misses a point it can meet.
 - 4xo: Owner, after reading the mubinflow.ae client brief (version 8 with the
   answers of 4xg to 4xk): "brief is fine".
+- 4xp: where a checklist point would lower a site's visual quality (motion, 3D,
+  autoplay video, font or DOM limits), the visuals win, built cheaply (late
+  loading, a reduced-motion version). Foreign-law points become UAE practice
+  (4fq). The no-compliance-claim rule stays: we build the practice but never
+  claim compliance; the lead explained why.

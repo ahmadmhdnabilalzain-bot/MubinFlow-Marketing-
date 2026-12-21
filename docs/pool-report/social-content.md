@@ -24,7 +24,7 @@ measured.
 - Merge craft cgi-vfx; LEDGER 4wz, 4xa, 4xb; briefs W-ADS-ROI, W-SCRIPT-FIRST
 - Grow the env-scene library: oasis, creek, fort, gallery sets (gs-lib-3d)
 
-Ingest journal: 167 ingests on 2026-12-20, 2026-12-21.
+Ingest journal: 169 ingests on 2026-12-20, 2026-12-21.
 
 ## What it includes
 
@@ -69,11 +69,11 @@ cached prefix; a seat with a shell may open a segment or read a source.
 
 | step | size | tokens (about) |
 | --- | --- | --- |
-| make | 410 KB | 104849 |
-| review | 247 KB | 63326 |
-| plan | 212 KB | 54320 |
-| study | 534 KB | 136736 |
-| all | 206 KB | 52706 |
+| make | 410 KB | 104887 |
+| review | 248 KB | 63364 |
+| plan | 212 KB | 54359 |
+| study | 534 KB | 136774 |
+| all | 206 KB | 52745 |
 
 - make opens: rules, craft, taste
 - review opens: rules, review-bar, taste
@@ -104,7 +104,7 @@ Left out of the pool on purpose:
 
 | part | characters | tokens (about) |
 | --- | --- | --- |
-| stable door prefix (cached) | 404621 | 101155 |
+| stable door prefix (cached) | 404774 | 101194 |
 | pack list after it | 462 | 116 |
 
 By size, 93.6 per cent of a call is the stable prefix, which a warm call reads
