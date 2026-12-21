@@ -71,10 +71,38 @@ function nameProblems(names: NameEntry[]): string[] {
   return out;
 }
 
+const isWords = (w: unknown): boolean => typeof w === "object" && w !== null
+  && typeof (w as Words).en === "string"
+  && typeof (w as Words).ar === "string";
+
+/** A model's draft is data of any shape: the step holds on a wrong
+ * one with its reason and never throws out of the order's run. */
+function shapeProblems(d: NamingDraft): string[] {
+  if (typeof d !== "object" || d === null) return ["the draft is not an "
+    + "object"];
+  const out: string[] = [];
+  if (!isWords(d.positioning)) out.push("the positioning page is not "
+    + "text in both languages");
+  if (d.rebrand != null && !isWords(d.rebrand)) out.push("the old-to-new "
+    + "map is not text in both languages");
+  if (!Array.isArray(d.names)) return [...out, "the shortlist is not a "
+    + "list"];
+  d.names.forEach((n, i) => {
+    const ok = typeof n === "object" && n !== null
+      && typeof n.en === "string" && typeof n.ar === "string"
+      && isWords(n.why);
+    if (!ok) out.push(`name ${i + 1}: not an English form, an Arabic form `
+      + "and a reason in each language");
+  });
+  return out;
+}
+
 /** What is wrong with a draft, so the step can hold: both languages
  * on every page, ten different names, a map only for an old mark, and
  * no word the owner-terms gate or the domain ban refuses. */
 export function namingProblems(d: NamingDraft, b: NamingBrief): string[] {
+  const shape = shapeProblems(d);
+  if (shape.length) return shape;
   const out = nameProblems(d.names);
   if (!clean(d.positioning.en) || !hasAr(d.positioning.ar)) {
     out.push("the positioning page lacks a language");

@@ -92,6 +92,24 @@ export function sleeveFlat(id: Identity, c: Carton): Flat {
       panel(id, "side-right", b(3), "ink", "mark")] };
 }
 
+/** The default sizes, grown whole in quarter steps (up to four times)
+ * until every panel holds its lockup at the brand's minimum print
+ * size: a large minimum or clear space must not refuse the kit. A size
+ * the caller states is never grown; the preflight refuses it instead. */
+export function fitSpec(id: Identity, base: PackSpec = DEFAULT_SPEC):
+  PackSpec {
+  const up = (v: number, f: number) => Math.ceil(v * f);
+  for (let f = 1; f <= 4; f += 0.25) {
+    const s: PackSpec = { carton: { w: up(base.carton.w, f),
+      d: up(base.carton.d, f), h: up(base.carton.h, f) },
+    label: { w: up(base.label.w, f), h: up(base.label.h, f) } };
+    const flats = [labelFlat(id, s.label), sleeveFlat(id, s.carton)];
+    if (flats.every((fl) => fl.panels.every((p) =>
+      p.widthMm >= id.minSize.printMm))) return s;
+  }
+  return base;
+}
+
 /** The colour a panel prints an item in: paper on an ink ground. */
 export const itemColour = (id: Identity, p: Panel, i: Item): string =>
   p.side === "ink" ? id.paper : i.colour;
