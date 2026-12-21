@@ -1,0 +1,25 @@
+filed: 2026-12-21
+cmd: node tools/validate-pack.mjs skills/video-editing
+PASS frontmatter
+PASS files
+PASS length
+PASS router
+PASS links
+PASS structure
+PASS sources
+PASS citations
+PASS placeholders
+PASS evals
+PASS frame
+PASS words
+PASS examples
+Summary
+  files: 57
+  lines: 7866
+  sources: 72 (P 59, S 5, X 8)
+  [judgment] tags: 206
+  [unverified] tags: 35
+  deferred links: 0
+  examples that are not artifacts: 0
+RESULT: PASS
+exit: 0

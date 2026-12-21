@@ -19,5 +19,6 @@
   "gaps": [
     "first-screen-craft s5: client strip needs permission pointer"
   ],
-  "status": "done"
+  "status": "not done",
+  "reason": "not done 2026-12-21: gaps open"
 }

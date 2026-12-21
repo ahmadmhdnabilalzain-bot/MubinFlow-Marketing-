@@ -8,6 +8,9 @@ const FIELDS = ['unit', 'branch', 'sha', 'date', 'ledger', 'checks',
   'live', 'review', 'gaps', 'status'];
 const FAILING = [/^#\s*fail\s+([1-9][0-9]*)/m, /\bfailed\b/i,
   /error TS\d*/];
+// "reopened": the evidence of an earlier "done" cannot be found or was
+// never filed; the record says why and the unit is not counted done.
+const STATUSES = ['done', 'not done', 'reopened'];
 export const UI_BANS_TOOL = 'tools/check-ui-bans.mjs';
 
 const has = (v) => v !== undefined && v !== null && v !== '';
@@ -20,8 +23,8 @@ function missingFields(rec) {
   if (has(rec.date) && !/^\d{4}-\d{2}-\d{2}$/.test(rec.date)) {
     out.push('date is not an ISO day (YYYY-MM-DD)');
   }
-  if (has(rec.status) && !['done', 'not done'].includes(rec.status)) {
-    out.push('status must be "done" or "not done"');
+  if (has(rec.status) && !STATUSES.includes(rec.status)) {
+    out.push('status must be "done", "not done" or "reopened"');
   }
   if (has(rec.checks) && !Array.isArray(rec.checks)) {
     out.push('checks must be a list');
@@ -96,6 +99,10 @@ function doorProblems(file, fs) {
 export function recordProblems(rec, fs = realFs()) {
   if (!rec || typeof rec !== 'object') return ['record is not an object'];
   const out = missingFields(rec);
+  if (rec.status === 'reopened') {
+    if (!has(rec.reason)) out.push('reopened record has no reason');
+    return out;
+  }
   out.push(...checkProblems(rec, fs));
   if (has(rec.live)) out.push(...fileProblems(rec.live, fs, 'live'));
   out.push(...visualProblems(rec, fs));

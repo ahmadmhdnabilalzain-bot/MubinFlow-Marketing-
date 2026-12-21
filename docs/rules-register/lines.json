@@ -41607,38 +41607,6 @@
    ]
   },
   {
-   "id": "org/pool-ingests.json:23560",
-   "file": "org/pool-ingests.json",
-   "line": 23560,
-   "words": [
-    "\"file\": ",
-    "\"skills/web-developer/frameworks/never-ship-may-bend.md\","
-   ],
-   "kinds": "all",
-   "check": "review",
-   "reasonKey": "guidance",
-   "reason": [
-    "guidance to an agent: the door hands it over (tested), and ",
-    "whether the work obeys it is judged by the reviewers"
-   ]
-  },
-  {
-   "id": "org/pool-ingests.json:23560",
-   "file": "org/pool-ingests.json",
-   "line": 23560,
-   "words": [
-    "\"file\": ",
-    "\"skills/web-developer/frameworks/never-ship-may-bend.md\","
-   ],
-   "kinds": "all",
-   "check": "review",
-   "reasonKey": "guidance",
-   "reason": [
-    "guidance to an agent: the door hands it over (tested), and ",
-    "whether the work obeys it is judged by the reviewers"
-   ]
-  },
-  {
    "id": "org/pool-rule-scope.json:4",
    "file": "org/pool-rule-scope.json",
    "line": 4,

@@ -18,5 +18,6 @@
   "gaps": [
     "host needs libegl1 and libgles2 for the sync measure"
   ],
-  "status": "done"
+  "status": "not done",
+  "reason": "not done 2026-12-21: gaps open"
 }

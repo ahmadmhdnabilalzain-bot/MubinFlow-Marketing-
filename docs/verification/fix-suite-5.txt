@@ -1,0 +1,59 @@
+filed: 2026-12-21
+FIX-SUITE-5 report (branch claude/fix-suite-3)
+
+1. tsc packages/marketing, concept-pick tests (10 errors)
+- Cause: the test doubles passed pick functions typed for the catalogue
+  libraries (own mood union, optional-property rules) where the picker
+  asks for CatalogueSource / PickQuery; plus unchecked indexed reads.
+- Fix: each double is now a typed CatalogueSource whose pick adapts the
+  PickQuery to the library call; indexed reads asserted with "!". Types
+  in src untouched; no assertion changed.
+- Test: tsc -p tsconfig.node.json 0 errors; vitest concept-pick* 21 pass.
+
+2. rules-u03 (4t) 61 packs against 60
+- Cause: skills/web-blocks is built by gen:web-blocks; no agent lists it
+  as its own pack (agents/, org/pack-services only as a service map).
+- Fix: GENERATED_EXEMPT = judge-standards, web-blocks, by name, in
+  tools/rules-u03.test.mjs (packsIn).
+- Test: new test: a temp skills dir with web-blocks, judge-standards,
+  copy-pack, web-blocks-notes counts only the last two. 19 pass.
+
+3. done-gate over org/acceptance (104 problems -> 0)
+- Gate: status "reopened" added (needs a "reason"; the evidence files
+  are not required, since missing evidence is why it is reopened).
+  A reopened record still needs every other field. Test added.
+- 44 outputs lacked "filed:": the nine shared batch outputs and
+  docs/verification/w-staging-2.txt exist; each got a "filed:" line
+  with the day of the commit that added it (git history). No content
+  changed.
+- w-cinetic-adopt (5 outputs were result words, not files) and
+  w-web-fix-site-r2 (3): the named checks were re-run today and filed
+  in org/acceptance/runs/ (validate-pack x2, ingest-check, pool
+  --check, pace/export review tests, ui-bans, ui-bans tests, lines).
+  cinetic gaps made a list.
+- Live prose fields pointing to a file that exists were set to the
+  file (w-instant-build, w-web-fix-pool, w-web-fix-site, w-staging-2).
+- 17 reopened (no live proof file in git history, or a visual unit with
+  no ui-bans output and no door trace, which cannot be made after the
+  run): fix-studio-rendered, fix-ui-bans-orders, w-blender-survey,
+  w-studies, w-web-fix-site-r2 and the 12 visual units gap-ban-fit-a/b,
+  gap-cursors, gap-depth-relight, gap-lib-3d, gap-lib-pick,
+  gap-lib-style, gap-web-reach, w-launch-walk, w-fable-pool,
+  w-talent-signup, gap-lib-ui.
+- 19 "not done" (open gaps listed in the record, or a failing check
+  output: gap-video-measure "# fail 1", w-staging-2). Evidence is
+  kept; they are not claimed done.
+- Counts: done 45, not done 19, reopened 17. Lead decides which
+  reopened/not-done units to re-prove.
+
+4. Full set (machine: pip requirements, hunspell, hunspell-ar,
+   espeak-ng, studio assets installed first)
+- node --test tools/*.test.mjs: 6453 tests, 6443 pass, 2 fail on the
+  first run: rules-register sweep (my edits made the generated register
+  stale; regenerated with rules-register build, test passes) and
+  web-presence-browser (load; passes alone).
+- npm run typecheck: 0 errors, all packages.
+- check-lines ok. check-org ok. done-gate ok.
+- contract vitest 165 files, 3800 pass. engine vitest 147 files,
+  2817 pass. marketing vitest 251 files, 2952 pass.
+- apps/web vitest: see the end of this file.
