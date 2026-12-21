@@ -57,7 +57,7 @@ with no margin ([checks](../checklists/plan-and-field-work-checks.md)).
   sum of its services at their own fixed prices, no bundle discount (4ml).
   A generation line carries at most 1 / 0.9 of its unit cost (4de).
 - Social media has two packages at fixed prices (4hi, 4hj): 16 pieces
-  a month, AED 5,000 (4 posts, 4 carousels, 4 motion-graphics reels,
+  a period, AED 5,000 (4 posts, 4 carousels, 4 motion-graphics reels,
   4 cinematic reels), and 30 pieces, AED 8,000 (6 posts, 8 carousels
   and 16 videos, 8 motion and 8 cinematic unless the client picks
   otherwise); no VAT charged. The price is not worked

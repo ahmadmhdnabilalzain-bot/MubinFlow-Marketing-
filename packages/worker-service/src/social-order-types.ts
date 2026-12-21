@@ -88,7 +88,7 @@ export type SocialFacts = {
   /** When the verified payment arrived. */
   paidAt?: string;
   /** The package's per-month mix; an even share when not given. */
-  perMonth?: Partial<Mix>;
+  perPeriod?: Partial<Mix>;
 };
 
 /** An act of the client on a piece, written by the app. */

@@ -69,7 +69,7 @@ describe("the first day and the video split reach the job", () => {
       w.order, FORM);
     const f = await socialBookPorts(w.h).facts(CLIENT, w.order);
     expect(f.count).toBe(30);
-    expect(f.perMonth).toMatchObject({ motion: 8, cinematic: 8 });
+    expect(f.perPeriod).toMatchObject({ motion: 8, cinematic: 8 });
     expect(f.firstDay).toBeUndefined();
     expect(f.paidAt).toBeTruthy();
     await w.h.close();
@@ -81,7 +81,7 @@ describe("the first day and the video split reach the job", () => {
     await fileRecords(path.join(FOLDER, "service")).put(SPLIT,
       `${CLIENT}/${w.order}`, { motion: 2, cinematic: 14 });
     const f = await socialBookPorts(w.h).facts(CLIENT, w.order);
-    expect(f.perMonth).toMatchObject({ motion: 2, cinematic: 14 });
+    expect(f.perPeriod).toMatchObject({ motion: 2, cinematic: 14 });
     await w.h.close();
   }, 90_000);
   it("planted: a day inside 72 hours, or a split that does not add up, "

@@ -112,12 +112,12 @@ export function formOf(p: { kind: string; form?: Form; film?: unknown;
   return p.film ? "cinematic" : "motion";
 }
 
-/** The mix of a package month (org/packages.json `perMonth`, 4wn):
+/** The mix of a package month (org/packages.json `perPeriod`, 4wn):
  * its counts or, when only a count is known, an even share. */
-export function mixOf(count: number, perMonth?: Partial<Mix>): Mix {
-  if (perMonth) return { static: perMonth.static ?? 0,
-    carousel: perMonth.carousel ?? 0, motion: perMonth.motion ?? 0,
-    cinematic: perMonth.cinematic ?? 0 };
+export function mixOf(count: number, perPeriod?: Partial<Mix>): Mix {
+  if (perPeriod) return { static: perPeriod.static ?? 0,
+    carousel: perPeriod.carousel ?? 0, motion: perPeriod.motion ?? 0,
+    cinematic: perPeriod.cinematic ?? 0 };
   const q = Math.floor(count / 4);
   return { static: q, carousel: q, motion: q,
     cinematic: count - 3 * q };

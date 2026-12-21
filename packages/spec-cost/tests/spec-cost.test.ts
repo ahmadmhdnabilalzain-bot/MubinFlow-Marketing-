@@ -246,14 +246,14 @@ describe("the two packages are org data, costed on the dearer model "
     const pk = (id: string) => packages.packages
       .find((p: { id: string }) => p.id === id);
     expect(packages.weeksPerMonth).toBe(4);
-    expect(pk("social-package-1").perMonth).toEqual(
+    expect(pk("social-package-1").perPeriod).toEqual(
       { static: 4, carousel: 4, motion: 4, cinematic: 4 });
-    expect(pk("social-package-2").perMonth).toEqual(
+    expect(pk("social-package-2").perPeriod).toEqual(
       { static: 6, carousel: 8, motion: 8, cinematic: 8 });
     expect(pk("social-package-2").videoChoice).toEqual({ total: 16,
       default: { motion: 8, cinematic: 8 } });
     for (const p of packages.packages) {
-      const month = Object.values(p.perMonth as Record<string, number>)
+      const month = Object.values(p.perPeriod as Record<string, number>)
         .reduce((n, v) => n + v, 0);
       expect(p.piecesPerMonth).toBe(month);
     }
@@ -340,7 +340,7 @@ describe("a story (4nm)", () => {
 
 describe("the month's cost follows the chosen video split (4wn)", () => {
   const unit = { static: 1, carousel: 2, motion: 3, cinematic: 10 };
-  const p2 = packages.packages[1].perMonth;
+  const p2 = packages.packages[1].perPeriod;
   it("moving a reel from motion to cinematic adds the difference", () => {
     const base = costOfMix(p2, unit);
     const moved = costOfMix({ ...p2, motion: p2.motion - 1,
@@ -351,7 +351,7 @@ describe("the month's cost follows the chosen video split (4wn)", () => {
     const n = (m: Record<string, number>) =>
       Object.values(m).reduce((a, b) => a + b, 0);
     expect(n(p2)).toBe(30);
-    expect(n(packages.packages[0].perMonth)).toBe(16);
+    expect(n(packages.packages[0].perPeriod)).toBe(16);
     expect(costOfMix(p2, { static: 1, carousel: 1, motion: 1,
       cinematic: 1 })).toBe(30);
   });

@@ -234,26 +234,26 @@ describe("the video split of package 2 (4wn)", () => {
   it("any split that adds up is kept, and the order reads it", async () => {
     const rec = memoryRecords();
     await openSocialOrder(rec, { client: "c", order: "o", business: "K",
-      count: 30, regulated: false, perMonth: MIX2 });
+      count: 30, regulated: false, perPeriod: MIX2 });
     await confirmSocialBrief(rec, "c", "o", { business: "K",
       sector: "bakery", goals: "x", tone: "w", days: [] });
     expect((await setSplit(rec, "c", "o", 3, 13)).ok).toBe(true);
     const ports = recordsPorts(rec, {} as never);
     const f = await ports.facts("c", "o");
-    expect(f.perMonth).toMatchObject({ static: 6, carousel: 8, motion: 3,
+    expect(f.perPeriod).toMatchObject({ static: 6, carousel: 8, motion: 3,
       cinematic: 13 });
   });
   it("without a choice the default 8 and 8 stands", async () => {
     const rec = memoryRecords();
     await openSocialOrder(rec, { client: "c", order: "o", business: "K",
-      count: 30, regulated: false, perMonth: MIX2 });
+      count: 30, regulated: false, perPeriod: MIX2 });
     const f = await recordsPorts(rec, {} as never).facts("c", "o");
-    expect(f.perMonth).toMatchObject({ motion: 8, cinematic: 8 });
+    expect(f.perPeriod).toMatchObject({ motion: 8, cinematic: 8 });
   });
   it("the capacity offer follows the split", async () => {
     const rec = memoryRecords();
     await openSocialOrder(rec, { client: "c", order: "o", business: "K",
-      count: 30, regulated: false, perMonth: MIX2 });
+      count: 30, regulated: false, perPeriod: MIX2 });
     const now = "2026-12-21T08:00:00.000Z";
     const load = { ahead: 0, perHour: 4 };
     await setSplit(rec, "c", "o", 16, 0);

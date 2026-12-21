@@ -429,6 +429,24 @@
    "files": [
     "tools/lib/door-ab-run.mjs"
    ]
+  },
+  {
+   "why": "plans a long film's shots in code; the shots use the loop",
+   "files": [
+    "tools/lib/social-genfilm-long.mjs"
+   ]
+  },
+  {
+   "why": "free proof: request sheets from the prompt builder; no call",
+   "files": [
+    "tools/nb3-request-sheets.mjs"
+   ]
+  },
+  {
+   "why": "free proof: the prompt builder with and without cues; no call",
+   "files": [
+    "tools/video-acting-proof.mjs"
+   ]
   }
  ]
 }
