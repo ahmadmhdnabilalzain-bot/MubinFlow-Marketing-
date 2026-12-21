@@ -571,5 +571,14 @@
    "tools/web-b-adapters.test.mjs: an order that places the loader"
   ],
   "why": "gate: contrast, 44 px targets, no preloader, fonts"
+ },
+ {
+  "id": "4xr",
+  "class": "rule",
+  "grade": "partial",
+  "evidence": [
+   "tools/lib/visual-flow-council.mjs"
+  ],
+  "why": "whole-offer check in the concept door (W-OWN-SITE-3)"
  }
 ]

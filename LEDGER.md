@@ -4184,3 +4184,14 @@ The owner's words are in
   SF only through the system stack; touch targets 44 px with an 8 px
   gap; no preloader. The checklist audits are kept private until their
   gaps are fixed.
+- **4xr** (2026-12-21) Owner, judging the mubinflow.ae concepts:
+  "concept 5 is purely about marketing and it ignored the rest of the
+  products. why? concept 4 is wrong because its not all in one system.
+  each product server a separate purpose. why? concept 3 also is just
+  about the insurance broker app and it ignored the rest. why? concept
+  1 & 2 could work but lets see. this is not acceptable." Rule: a home
+  or company page concept carries the whole offer the brief lists
+  (every product or service line); a statement is a concept's angle,
+  never its scope; a feature of one product is never claimed for the
+  family. Code refuses a concept that rests on one product. Concepts
+  3 to 5 are remade under the rule; 1 and 2 stand.
