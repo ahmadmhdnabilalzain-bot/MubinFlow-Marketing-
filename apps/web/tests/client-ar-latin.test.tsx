@@ -6,6 +6,16 @@
 // line fails here, with the route and the words.
 import { prerender } from "react-dom/static";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
+import {
+  marketingClientArabicLines, marketingClientLine,
+} from "@payroll/contract";
+import held from "../../../org/client-arabic/held.json";
+
+// LEDGER 4wa: the timeline's lines (4yn) are held in English until their
+// Arabic passes the gate. Only those pinned lines are let through here.
+const HELD_KEYS = Object.keys(held.lines.timeline);
+const HELD = Object.values(held.lines.timeline).map((v) => v.join(""))
+  .sort((a, b) => b.length - a.length);
 
 const hoisted = vi.hoisted(() => ({
   lang: { value: "en" as "en" | "ar" },
@@ -76,6 +86,11 @@ const tier = { tier: "standard", lines: [line("reel on tiktok, 15 seconds"),
 grossFils: 96_000 };
 const ok = <T,>(value: T) => ({ ok: true as const, value });
 
+vi.mock("../src/server/data/mine-timeline", () => ({
+  timelineOfClient: async () => ok({ website: true, pay: true,
+    entries: [{ step: "paid", at: "2026-12-01T09:00:00.000Z",
+      href: "/client/orders" }] }),
+}));
 vi.mock("../src/server/data/mine-money", () => ({
   moneyOf: async () => ok({ orders: [order],
     invoices: [{ number: "INV-2026-0001", issuedOn: "2026-12-01",
@@ -196,8 +211,15 @@ const DATA = ["MubinFlow", "Cloudflare", "GoDaddy", "WhatsApp", "Instagram",
   "So the plan fits.", "Fresh bread every morning.", "Noor Owner",
   "Bakes", "Dubai", "site.zip", "Your website", "Buy it.", "picture post"
   + " on instagram", "reel on tiktok, 15 seconds"];
+// Held lines are let through inside the timeline's own section only,
+// so "Open" or "Done" in English anywhere else still fails.
+const TIMELINE = /<section data-testid="order-timeline">[\s\S]*?<\/section>/g;
+const dropHeld = (section: string) =>
+  HELD.reduce((s, h) => s.split(h).join(" "), section);
+
 const strip = (html: string) => {
-  let t = html.replace(/<(script|style)[\s\S]*?<\/\1>/g, " ")
+  let t = html.replace(TIMELINE, dropHeld)
+    .replace(/<(script|style)[\s\S]*?<\/\1>/g, " ")
     .replace(/<[^>]*>/g, " ").replace(/&#x27;|&#39;/g, "'")
     .replace(/&amp;/g, "&").replace(/&quot;/g, '"');
   for (const d of DATA) t = t.split(d).join(" ");
@@ -217,5 +239,17 @@ describe("every client screen in Arabic holds no English sentence", () => {
     const html = await new Response(prelude as never).text();
     const found = strip(html).match(ENGLISH) ?? [];
     expect(found, `${name}: English on the Arabic page`).toEqual([]);
+  });
+});
+
+// The exemption above must not outlive its reason.
+describe("the timeline's held-line exemption", () => {
+  it("covers only lines that still have no gated Arabic", () => {
+    const gated = marketingClientArabicLines("timeline").map((l) => l.id);
+    for (const k of HELD_KEYS) {
+      const line = marketingClientLine(`timeline.${k}`);
+      expect(gated, k).not.toContain(`client.timeline.${k}`);
+      expect(line.ar, k).toBe(line.en);
+    }
   });
 });

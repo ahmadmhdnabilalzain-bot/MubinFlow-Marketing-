@@ -2,8 +2,8 @@ import { Check } from "lucide-react";
 import { cn } from "../../lib/cn";
 
 export type StepState = "done" | "current" | "upcoming";
-export type Step = { id: string; title: string; note?: string;
-  state: StepState };
+export type Step = { id: string; title: React.ReactNode;
+  note?: React.ReactNode; state: StepState };
 
 function Marker({ state }: { state: StepState }) {
   if (state === "done") return <span aria-hidden className={
@@ -19,13 +19,15 @@ function Marker({ state }: { state: StepState }) {
 /** Where an order stands: a vertical list that reads well at 360 px.
  * The line joins markers with logical offsets, so it flips for Arabic.
  * `doneLabel` and `currentLabel` give screen readers the state. */
-export function Stepper({ steps, doneLabel, currentLabel }: {
-  steps: Step[]; doneLabel: string; currentLabel: string }) {
+export function Stepper({ steps, doneLabel, currentLabel, joined }: {
+  steps: Step[]; doneLabel: string; currentLabel: string;
+  /** The list goes on below: the line runs past its last marker. */
+  joined?: boolean }) {
   return <ol className="m-0 list-none p-0">
     {steps.map((s, i) => <li key={s.id}
       aria-current={s.state === "current" ? "step" : undefined}
-      className="relative flex gap-3 pb-6 last:pb-0">
-      {i < steps.length - 1 ? <span aria-hidden className={cn(
+      className={cn("relative flex gap-3 pb-6", !joined && "last:pb-0")}>
+      {joined || i < steps.length - 1 ? <span aria-hidden className={cn(
         "absolute start-3 top-6 -bottom-0 w-px -translate-x-1/2 "
         + "rtl:translate-x-1/2", s.state === "done"
         ? "bg-app-ink" : "bg-app-line-strong")} /> : null}
@@ -36,7 +38,7 @@ export function Stepper({ steps, doneLabel, currentLabel }: {
           {s.state !== "upcoming" ? <span className="sr-only">
             {` (${s.state === "done" ? doneLabel : currentLabel})`}
           </span> : null}</p>
-        {s.note ? <p className="app-t-small">{s.note}</p> : null}
+        {s.note ? <div className="app-t-small">{s.note}</div> : null}
       </div>
     </li>)}
   </ol>;
