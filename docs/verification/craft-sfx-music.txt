@@ -1,0 +1,46 @@
+Dry run, W-CRAFT sfx-music, 2026-12-21. Two UAE briefs through the coded
+generated-film flow (makeGenFilm) with fake doors: no model call, no spend.
+The flow now records a sound plan that names the craft lines it used. Run:
+  node tools/craft-sound-dry-run.mjs
+
+Craft lines in the sound craft files: 141
+
+== Cafe in Jumeirah, Dubai: cardamom latte reel, 15 s, no voice
+ask refused: no
+shots: 4, 15 s
+doors called (fake, no spend): 11
+error: none
+Sound plan (music-led, bed 100 bpm, 25 beats = 15.0 s of 15 s; target -14 LUFS): whoosh at 4.0 s (frame 120, SFX1+SFX7+SFX10); riser at 8.6 s (frame 258, SFX2+SFX11+SFX14); impact at 11.0 s (frame 328, SFX3+SFX16+SFX17); sting at 14.0 s (frame 420, SFX4+LUD15). Craft lines used: LUD1, LUD11, LUD12, LUD15, LUD20, MIX2, MUS1, MUS2, MUS4, PRM24, PRM9, SFX1, SFX10, SFX11, SFX14, SFX16, SFX17, SFX2, SFX3, SFX4, SFX7. Dropped for spacing: whoosh at 7.0 s.
+cited ids not in the files: none
+bed prompt the plan suggests: Soft lo-fi, warm keys and light brushes, 100 BPM, instrumental only, builds to a clean stop
+
+== Apartment tour in Dubai Marina: one Arabic line, voice-led
+ask refused: no
+shots: 3, 12 s
+doors called (fake, no spend): 15
+error: none
+Sound plan (voice-led, bed 90 bpm, 18 beats = 12.0 s of 12 s; target -14 LUFS): riser at 5.3 s (frame 160, SFX2+SFX11+SFX14); impact at 8.0 s (frame 238, SFX3+SFX16+SFX17); sting at 11.0 s (frame 330, SFX4+LUD15). Craft lines used: LUD1, LUD11, LUD12, LUD15, LUD20, MIX1, MIX7, MIX9, MUS1, MUS2, MUS4, PRM24, PRM9, SFX11, SFX14, SFX16, SFX17, SFX2, SFX3, SFX4. Dropped for spacing: whoosh at 4.0 s. Faults: MUS21, PRM10: the score prompt does not say "instrumental only".
+cited ids not in the files: none
+bed prompt the plan suggests: Warm acoustic guitar, soft piano and a light pad, 90 BPM, instrumental only, builds to a clean stop
+
+== Retrieval: ten paraphrased questions, top 3 passages
+hit at 1 | make/social-content | Where should a whoosh go in a 15 second reel and how many accents are too many?
+    sfx-whooshes-risers-impacts.md ; facebook.md
+hit at 1 | make/social-content | How long should a riser be and where does it end relative to the reveal frame?
+    sfx-whooshes-risers-impacts.md ; effects-vocabulary.md
+hit at 1 | make/social-campaigns | What sound kit do I use for a cafe pour shot and a cup set on marble?
+    foley-and-spot-kits-uae.md ; effects-vocabulary.md
+hit at 1 | make/ugc-photo-video | Which tempo makes the beat a whole number of frames so cuts land on the music?
+    music-bed-and-cut-to-beat.md ; music-editing.md ; cut-point-rule.md
+hit at 3 | make/social-content | How do I fit a 30 second music bed to a 15 second cut-down without a click?
+    music-for-the-piece.md ; music-and-licensing.md ; music-bed-and-cut-to-beat.md
+hit at 1 | make/social-campaigns | How deep should the music duck under the voice-over and what release time?
+    ad-mix-recipes-and-ducking.md ; audio-mixing-and-ducking.md
+hit at 1 | make/social-content | What loudness and true peak do I deliver for a reel, and does the piece work muted?
+    platform-loudness-and-sound-off.md ; export-review.md ; audio-loudness.md
+hit at 1 | make/website | Write the prompt for a sound effect of a jewellery box closing, close and dry
+    sound-prompt-patterns-by-model.md ; foley-and-spot-kits-uae.md
+hit at 1 | make/ugc-photo-video | Which sounds do we avoid for a clinic ad: impacts, risers, heartbeat?
+    sfx-whooshes-risers-impacts.md ; sound-design.md
+hit at 1 | review/social-content | Review the sound of this reel: which checks are measured and which must a viewer hear?
+    sound-craft-review-bar.md ; SKILL.md

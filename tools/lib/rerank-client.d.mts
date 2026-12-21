@@ -7,7 +7,8 @@ export class Reranker extends PyServer {
 }
 export function sharedReranker(): { reranker: Reranker | null; why: string };
 export const textOf: (d: { heading: string; text: string }) => string;
-export type RerankInfo = { used: boolean; warning?: string };
+export type RerankInfo = { used: boolean; model?: string;
+  warning?: string };
 export function rerankHits<H extends { doc: { heading: string;
   text: string } }>(query: string, hits: H[], o?: {
   cache?: Map<string, number>; reranker?: Reranker; why?: string }):

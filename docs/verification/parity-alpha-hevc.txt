@@ -1,0 +1,27 @@
+parity-alpha-hevc: the order makes the loop's web forms (A05b)
+Run: 21 December 2026, ffmpeg with libvpx-vp9 and libwebp, headless
+Chromium. This runner has no HEVC alpha encoder (the only one, Apple's
+hevc_videotoolbox, runs on macOS). Frames with alpha are made in code
+(packages/edit/tests/support/alpha-frames.ts). No fal call: USD 0.00.
+
+Code: tools/lib/web-reach-alpha.mjs (new build step, registered in
+web-reach-b.mjs), `frames` and `fps` props on alpha-loop (catalogue-a.ts),
+the sequence and the mov reason carried by tools/lib/web-runtime/media/
+film.ts. The step calls packWebAlpha (packages/edit/src/web-alpha.ts).
+Order path: alpha-loop with "frames": "<folder of PNG frames>".
+Tests: tools/web-parity-alpha.test.mjs (4).
+
+1. A folder of PNG frames with alpha in the order becomes, beside the
+   page: loop.webm (vp9, alpha_mode=1), loop-seq/0001.webp ... and
+   loop.alpha.json. Props webm and sequence are filled by the build.
+2. The .mov is made only where hevc_videotoolbox is listed. Here it is
+   not: no mov is written, mov is "", and the reason travels to the page
+   (data-alpha-mov). Nothing is faked. On a macOS build host the same
+   step writes loop.mov; that path was NOT run here.
+3. Refused in words: a folder of fewer than two frames, frames with no
+   alpha, fps outside 1 to 60, more than 240 frames.
+4. Live: the assembled page in Chromium chose "plays VP9 alpha", the
+   made WebM played (videoWidth 320, time advancing, no error), no page
+   error.
+Floor for Safari: the image sequence with alpha; native HEVC alpha was
+not run on a Safari device.

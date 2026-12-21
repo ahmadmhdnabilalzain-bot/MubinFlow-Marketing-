@@ -15,6 +15,7 @@ export function readEvidence(e) {
   const f = Object.fromEntries(e.slice(TAG.length).split(' ')
     .map((x) => x.split('=')));
   const lift = Number(f.lift);
+  if (f.sector === 'unspecified') return null;
   if (!f.ch || !f.trait || !f.dir || !f.sector || !(lift > 0)) return null;
   return { channel: f.ch, trait: f.trait, direction: f.dir,
     sector: f.sector, lift, season: f.season === 'none' ? null : f.season };

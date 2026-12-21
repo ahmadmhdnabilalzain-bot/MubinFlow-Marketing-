@@ -1072,5 +1072,75 @@
   ],
   "due": "2026-12-21",
   "added": "2026-12-21"
+ },
+ {
+  "id": "4wz",
+  "grade": "partial",
+  "unit": "w-ads-roi",
+  "plan": [
+   "Report shows cost per result, return and platform share;",
+   "14 after-sale rows to exception human-calls."
+  ],
+  "files": [
+   "packages/worker-service/src/ads-report.ts"
+  ],
+  "due": "2026-12-22",
+  "added": "2026-12-21"
+ },
+ {
+  "id": "4xa",
+  "grade": "partial",
+  "unit": "w-script-first",
+  "plan": [
+   "Plan and scripts first, 2 working days to approve,",
+   "first day 5 UAE working days after payment."
+  ],
+  "files": [
+   "packages/worker-service/src/social-first-day.ts"
+  ],
+  "due": "2026-12-22",
+  "added": "2026-12-21"
+ },
+ {
+  "id": "4xb",
+  "grade": "partial",
+  "unit": "w-script-first",
+  "plan": [
+   "Plan and scripts first, 2 working days to approve,",
+   "first day 5 UAE working days after payment."
+  ],
+  "files": [
+   "packages/worker-service/src/social-first-day.ts"
+  ],
+  "due": "2026-12-22",
+  "added": "2026-12-21"
+ },
+ {
+  "id": "4xc",
+  "grade": "partial",
+  "unit": "w-staging",
+  "plan": [
+   "Staging run: connect TikTok and Facebook through the",
+   "app connect button, owner approving on the phone."
+  ],
+  "files": [
+   "docs/briefs/w-staging.md"
+  ],
+  "due": "2026-12-22",
+  "added": "2026-12-21"
+ },
+ {
+  "id": "4xd",
+  "grade": "partial",
+  "unit": "w-own-site-3",
+  "plan": [
+   "After the green suite: mubinflow.ae made through the",
+   "coded flow and judged, before the Fable units."
+  ],
+  "files": [
+   "docs/briefs/w-own-site-3.md"
+  ],
+  "due": "2026-12-22",
+  "added": "2026-12-21"
  }
 ]

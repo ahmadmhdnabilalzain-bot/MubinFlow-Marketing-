@@ -5,40 +5,37 @@ token is counted as four characters unless a line says it was measured.
 
 ## What was upgraded (from git)
 
-160 commits touched the pool's map, scope, cards or door in the last day:
+168 commits touched the pool's map, scope, cards or door in the last day:
+- Merge craft cgi-vfx; LEDGER 4wz, 4xa, 4xb; briefs W-ADS-ROI, W-SCRIPT-FIRST
+- W-AD-SCRIPTS: explainer and launch shapes, required check when a shape is
+  named
+- LEDGER 4wy logo scope; brief W-LOGO-SCOPE
+- Effects craft: ingests, index, dry run and retrieval file
+- Merge review-film r3, fix-suite-3, concat, motion craft; 4ww, 4wx
+- Review bar: reflow
+- W-AD-SCRIPTS: ad and video script craft, hook bank, script check, analyst
+  reading
 - Regenerate after chain-e web segment, video-acting follow-up and capacity r2
+- Fix review bar line length; retrieval prefix
 - Motion craft: short step text for the craft key; regenerate reel segment and
   pool pages
 - Move more props to enums.md for the new blocks; list the first-day and split
   inputs
-- Concat survey: freeze, join, clean and key edit steps
-- Motion craft: name a clean zone by position; retrieval check; fresh proof
-- Regenerate after pack-30 r2, result lessons, film review r2 and NB3 addendum
-- Record ingests of Muse prompting, short-film concepts and performance
-  prompts
-- Bring the web segment under its cap: shorter lines for the cursor, fx and
-  scroll blocks
-- Motion craft: richer openings for retrieval, counter props; proof script and
-  output
-- Ledger 4wv: keep the 80-character limit
-- Regenerate after the logo r2, calendar r3 and NB3 guide merges; ingest
-  merged judging.md
-- Route Nano Banana 3 techniques to every service; add layered web art and
-  carousel set rules
+- Review bar: wording for floating products and hand-over checks
 
-Ingest journal: 18 ingests on 2026-12-20, 2026-12-21.
+Ingest journal: 29 ingests on 2026-12-20, 2026-12-21.
 
 ## What it includes
 
-2079 sources, 12530 KB.
+2082 sources, 12552 KB.
 
 | segment | sources | size |
 | --- | --- | --- |
 | rules | 25 | 190 KB |
-| craft | 950 | 6440 KB |
+| craft | 951 | 6451 KB |
 | taste | 40 | 125 KB |
-| studies | 829 | 4450 KB |
-| review-bar | 214 | 1190 KB |
+| studies | 830 | 4457 KB |
+| review-bar | 215 | 1193 KB |
 | order-steps | 21 | 136 KB |
 
 - rules: Ban lists, standards and owner rules binding every output
@@ -50,7 +47,7 @@ Ingest journal: 18 ingests on 2026-12-20, 2026-12-21.
 
 ## Common knowledge copied into it
 
-1776 sources (10534 KB) are common to every service and copied into this one;
+1779 sources (10555 KB) are common to every service and copied into this one;
 208 (1298 KB) are shared with some services; 95 (704 KB) are this service's
 own.
 - docs/standards/judge-standards.md (146 KB)
@@ -71,10 +68,10 @@ cached prefix; a seat with a shell may open a segment or read a source.
 
 | step | size | tokens (about) |
 | --- | --- | --- |
-| make | 288 KB | 73744 |
-| review | 198 KB | 50725 |
+| make | 288 KB | 73777 |
+| review | 198 KB | 50757 |
 | plan | 167 KB | 42652 |
-| study | 273 KB | 69935 |
+| study | 273 KB | 69969 |
 | all | 164 KB | 41967 |
 
 - make opens: rules, craft, taste

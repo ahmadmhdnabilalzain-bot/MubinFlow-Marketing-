@@ -6,9 +6,13 @@
 // light. A hollow word (a genre word, a quality booster, a request
 // for words on screen) is refused in words before any call. What the
 // writer already named is never overwritten. Free: no call, no file.
-// The word lists are the ones packages/media-gen holds, copied so a
-// plain node test can read them; tools/lib/social-genfilm-cases.mjs
-// (run under tsx) fails if one drifts from its source.
+// A shot that shows an effect also names the craft lines it used
+// (social-genfilm-craft.mjs). The word lists are the ones packages/
+// media-gen holds, copied so a plain node test can read them;
+// tools/lib/social-genfilm-cases.mjs (run under tsx) fails if one
+// drifts from its source.
+
+import { craftOf, craftRefusal } from './social-genfilm-craft.mjs';
 
 /** Words refused in a scene, by kind. */
 export const WORDS = {
@@ -44,18 +48,20 @@ export function bannedIn(scene) {
 }
 
 /** The reasons a scene cannot be sent, in words; [] when it can. */
-export const lookRefusal = (scene) => bannedIn(scene).map((b) => `the `
-  + `scene holds "${b.word}": ${WHY[b.kind]}`);
+export const lookRefusal = (scene) => [...bannedIn(scene).map((b) => `the `
+  + `scene holds "${b.word}": ${WHY[b.kind]}`), ...craftRefusal(scene)];
 
-const MOVE = new RegExp('\\b(push(es|ing)?[- ]in|pull(s|ing)?[- ](out|back)'
+export const MOVE = new RegExp(
+  '\\b(push(es|ing)?[- ]in|pull(s|ing)?[- ](out|back)'
   + '|dolly|zoom(s|ing)? (in|out)|pan(s|ning)? (left|right|across|up|down'
   + '|over|along|to)|(slow|smooth|gentle|whip) pan|tilt(s|ing)? (up|down)'
   + '|tracking (shot|camera|move)|track(s|ing)? (left|right|alongside)'
   + '|orbit(s|ing)?|arc(s|ing)? around|crane|boom(s)? up|hand-?held'
   + '|locked[- ]off|static camera|rack focus|camera (does not|doesn\'t) '
   + 'move)\\b', 'i');
-const LENS = /\b\d{2,3}\s?mm\b|\b(wide|telephoto|macro|anamorphic) lens\b/i;
-const LIGHT = new RegExp('\\b(light|lighting|lit|lamps?|sun|sunlight'
+export const LENS =
+  /\b\d{2,3}\s?mm\b|\b(wide|telephoto|macro|anamorphic) lens\b/i;
+export const LIGHT = new RegExp('\\b(light|lighting|lit|lamps?|sun|sunlight'
   + '|sunrise|sunset|dawn|dusk|daylight|golden hour|window|overcast|neon'
   + '|candle(light)?|glow|shadows?)\\b', 'i');
 const TIGHT = /\b(close-?up|detail|macro|hands?|fingers|steam|crumbs?)\b/i;
@@ -108,6 +114,8 @@ export async function looksOf({ plan, d }) {
       : undefined;
     s.look = { asked: s.scene, added: lk.added,
       ...(check?.faults?.length ? { faults: check.faults } : {}) };
+    const craft = craftOf(s.scene);
+    if (craft) s.look.craft = craft;
     s.scene = lk.text;
   }
   return plan;

@@ -46,7 +46,7 @@ describe("the scheduling doors on the host", () => {
       const ports = await registerSchedule(h);
       expect(ports).toBeDefined();
       expect(h.queue.handlers["social-post"]).toBeDefined();
-      await expect(ports!.zernio.pauseCampaign("c1"))
+      await expect(ports!.zernio.pauseCampaign("c1", "facebook"))
         .rejects.toThrow(/live posting is off/);
     });
   it("the order is on the clock's door, and the kind is the queue's",
@@ -120,11 +120,11 @@ describe("the order on the host, end to end on fakes", () => {
       settings: h.queue.settings });
     expect(await round()).toBeGreaterThanOrEqual(1);
     expect(fake.posts.size).toBe(1);
-    const sent = fake.calls.find((c) => c.url.includes("/posts"))!
+    const sent = fake.calls.find((c) => c.url.endsWith("/posts"))!
       .body as { platforms: { accountId: string;
-      platformSpecificData?: unknown }[] };
+      platformOptions?: unknown }[] };
     expect(sent.platforms[0]!.accountId).toBe("ig1");
-    expect(sent.platforms[0]!.platformSpecificData).toEqual({
+    expect(sent.platforms[0]!.platformOptions).toEqual({
       isAiGenerated: true });
     await runJobs(env, "demo-bakery", h.time.iso());
     await round(); // one unit, one post

@@ -140,20 +140,20 @@ describe("the AI label is sent at creation, where the platform takes one",
         ...(ai === undefined ? {} : { aiGenerated: ai }) }).body!)
       .platforms[0];
     it("labels instagram, facebook, tiktok and youtube when AI-made", () => {
-      expect(entry("instagram", true).platformSpecificData)
+      expect(entry("instagram", true).platformOptions)
         .toEqual({ isAiGenerated: true });
-      expect(entry("facebook", true).platformSpecificData)
+      expect(entry("facebook", true).platformOptions)
         .toEqual({ isAiGenerated: true });
-      expect(entry("tiktok", true).platformSpecificData)
-        .toEqual({ is_aigc: true });
-      expect(entry("youtube", true).platformSpecificData)
+      expect(entry("tiktok", true).platformOptions)
+        .toEqual({ videoMadeWithAi: true });
+      expect(entry("youtube", true).platformOptions)
         .toEqual({ containsSyntheticMedia: true });
     });
     it("planted: no label when the post is not AI-made, none invented",
       () => {
-        expect(entry("tiktok", false).platformSpecificData).toBeUndefined();
-        expect(entry("tiktok").platformSpecificData).toBeUndefined();
-        expect(entry("snapchat", true).platformSpecificData)
+        expect(entry("tiktok", false).platformOptions).toBeUndefined();
+        expect(entry("tiktok").platformOptions).toBeUndefined();
+        expect(entry("snapchat", true).platformOptions)
           .toBeUndefined(); // no field: never claimed as labelled
         expect(sendsAiLabel("snapchat")).toBe(false);
         expect(sendsAiLabel("tiktok")).toBe(true);
@@ -161,8 +161,8 @@ describe("the AI label is sent at creation, where the platform takes one",
     it("says which field names are not yet read in the live reference",
       () => {
         expect(LABEL_FIELDS.instagram!.verified).toBe(true);
-        expect(LABEL_FIELDS.tiktok!.verified).toBe(false);
-        expect(LABEL_FIELDS.youtube!.verified).toBe(false);
+        expect(LABEL_FIELDS.tiktok!.verified).toBe(true);
+        expect(LABEL_FIELDS.youtube!.verified).toBe(true);
       });
   });
 
@@ -176,8 +176,9 @@ describe("every piece is also a Story where the platform has them", () => {
   it("lists the account twice: the feed post, then the Story", () => {
     const p = body("instagram", 1).platforms;
     expect(p).toHaveLength(2);
-    expect(p[0].contentType).toBeUndefined();
-    expect(p[1].contentType).toBe("story");
+    expect(p[0].platformOptions?.contentType).toBeUndefined();
+    expect(p[1].platformOptions.contentType).toBe("story");
+    expect(p[1].contentType).toBeUndefined(); // v2: not beside the entry
     expect(p[1].customContent).toBeUndefined(); // no caption on a Story
     expect(body("facebook", 1).platforms).toHaveLength(2);
   });
@@ -200,8 +201,8 @@ describe("every piece is also a Story where the platform has them", () => {
       "2026-12-22T15:30:00Z", platforms: [{ platform: "instagram",
         accountId: "a" }], mediaItems: [{ type: "image", url:
         "https://cdn.fake/m0" }] }).body!).platforms;
-    expect(p.map((e: { platformSpecificData: unknown }) =>
-      e.platformSpecificData)).toEqual([{ isAiGenerated: true },
-      { isAiGenerated: true }]);
+    expect(p.map((e: { platformOptions: unknown }) =>
+      e.platformOptions)).toEqual([{ isAiGenerated: true },
+      { isAiGenerated: true, contentType: "story" }]);
   });
 });

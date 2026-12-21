@@ -7,44 +7,67 @@ import {
 
 const IN = { platform: "instagram", profileId: "p1",
   redirectUrl: "https://app.example.test/done" };
-const scopes = (r: Req) => new URL(r.url).searchParams.get("scopes");
+const sent = (r: Req) => JSON.parse(r.body!) as Record<string, unknown>;
+const scopes = (r: Req) => sent(r).scopes ?? null;
 
+// Docs: `POST /v2/connections` (openapi-v2.yaml, read 2026-12-21)
 describe("connect", () => {
+  it("is POST /v2/connections with a JSON body, not v1's GET", () => {
+    const r = connectRequest("k", IN);
+    expect(r.method).toBe("POST");
+    expect(new URL(r.url).pathname).toBe("/v2/connections");
+    expect(sent(r)).toMatchObject({ platform: "instagram", profileId: "p1",
+      redirectUrl: "https://app.example.test/done", welcome: true });
+  });
   it("asks for posting rights only by default", () => {
     expect(POSTING_ONLY).toEqual(["posting"]);
-    expect(scopes(connectRequest("k", IN))).toBe("posting");
+    expect(scopes(connectRequest("k", IN))).toEqual(["posting"]);
   });
   it("adds an area only when it is named", () => {
     expect(scopes(connectRequest("k", { ...IN,
-      areas: ["posting", "analytics"] }))).toBe("posting,analytics");
+      areas: ["posting", "analytics"] }))).toEqual(["posting", "analytics"]);
   });
   it("leaves scopes off for a platform that refuses them", () => {
     expect(scopes(connectRequest("k", { ...IN, platform: "snapchat" })))
       .toBe(null);
   });
-  it("connects TikTok ads as tiktokads at /connect/tiktok/ads", () => {
+  it("connects TikTok ads as tiktokads, which takes no scopes", () => {
     const c = adsConnectIn({ platform: "tiktok", profileId: "p1",
       redirectUrl: "https://app.test/back" });
     expect(c.platform).toBe("tiktokads");
     const r = connectRequest("k", c);
-    expect(new URL(r.url).pathname).toBe("/v2/connect/tiktok/ads");
-    expect(new URL(r.url).pathname).not.toContain("%2F");
+    expect(sent(r).platform).toBe("tiktokads");
     expect(scopes(r)).toBe(null);
     expect(adsConnectIn({ platform: "meta", profileId: "p1",
       redirectUrl: "https://app.test/back" }).platform).toBe("metaads");
+  });
+  it("names every ads platform by its ads connection, sending no "
+    + "scopes to any (strict inputs)", () => {
+    for (const [p, z] of [["meta", "metaads"], ["tiktok", "tiktokads"],
+      ["google", "googleads"], ["snapchat", "snapchatads"],
+      ["linkedin", "linkedinads"], ["x", "xads"],
+      ["pinterest", "pinterestads"]] as const) {
+      const r = connectRequest("k", adsConnectIn({ platform: p,
+        profileId: "p1", redirectUrl: "https://app.test/back" }));
+      expect(sent(r).platform).toBe(z);
+      expect(Object.keys(sent(r)).sort()).toEqual(["platform", "profileId",
+        "redirectUrl", "welcome"]);
+    }
   });
   it("reads a tiktokads account as TikTok ads, not posting", () => {
     const a = (platform: string, ads: boolean) => ({ accountId: "a",
       platform, username: "u", profileId: "p1", ads });
     expect(adsPlatformOf(a("tiktokads", true))).toBe("tiktok");
+    expect(adsPlatformOf(a("xads", true))).toBe("x");
     expect(adsPlatformOf(a("tiktok", false))).toBeNull();
   });
-  it("refuses a handoff without the welcome screen", () => {
-    expect(() => connectRequest("k", { ...IN, handoff: true,
-      welcome: false })).toThrow(/handoff/);
-    expect(() => connectRequest("k", { ...IN, redirectUrl: "/x" }))
-      .toThrow(/absolute/);
-  });
+  it("refuses what v2's connect has no field for, and a relative address",
+    () => {
+      expect(() => connectRequest("k", { ...IN, handoff: true }))
+        .toThrow(/handoff/);
+      expect(() => connectRequest("k", { ...IN, redirectUrl: "/x" }))
+        .toThrow(/absolute/);
+    });
 });
 
 describe("post", () => {
@@ -78,8 +101,9 @@ describe("client", () => {
     const seen: Req[] = [];
     const http: Http = async (r) => {
       seen.push(r);
-      return r.method === "GET"
-        ? { status: 200, body: { authUrl: "https://x.test/auth" } }
+      return r.url.endsWith("/connections")
+        ? { status: 201, body: { id: "c1", status: "awaiting_authorization",
+          authUrl: "https://x.test/auth" } }
         : { status: 207, body: {} };
     };
     const z = createZernio({ apiKey: "k", http });

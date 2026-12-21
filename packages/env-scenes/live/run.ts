@@ -22,7 +22,9 @@ const PHONE = { w: 390, h: 844, dpr: 3 };
 const FPS = 24, SECONDS = 6;
 const DEFAULT_TIME: Record<FamilyId, string> = { sky: "dusk",
   coast: "noon", terrain: "dusk", interior: "night", abstract: "noon",
-  dunes: "dusk", skyline: "dawn", studio: "noon", arcade: "noon" };
+  dunes: "dusk", skyline: "dawn", studio: "noon", arcade: "noon",
+  oasis: "dusk", creek: "dawn", fort: "dusk",
+  gallery: "noon" };
 type Live = Record<string, (...x: unknown[]) => unknown>;
 const call = <T,>(page: Page, fn: string, ...args: unknown[]) =>
   page.evaluate(([f, a]) => (globalThis as unknown as { LIVE: Live })

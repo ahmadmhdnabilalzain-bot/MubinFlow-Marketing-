@@ -5,6 +5,8 @@ import { card, renderSheet, type Shot } from "./check";
 import { ACTION_ELEMENTS } from "./actions";
 import { FEEDBACK_ELEMENTS } from "./feedback";
 import { LAYOUT_ELEMENTS } from "./layout";
+import { CHART_ELEMENTS } from "./charts";
+import { UNIT as CHARTS } from "./charts/unit";
 import { UNIT as ACTIONS } from "./actions/unit";
 import { UNIT as FEEDBACK } from "./feedback/unit";
 import { UNIT as LAYOUT } from "./layout/unit";
@@ -26,7 +28,8 @@ async function states(p: Page, id: string): Promise<Shot[]> {
 
 for (const [slug, unit, specs] of [["layout", LAYOUT, LAYOUT_ELEMENTS],
   ["actions", ACTIONS, ACTION_ELEMENTS],
-  ["feedback", FEEDBACK, FEEDBACK_ELEMENTS]] as const) {
+  ["feedback", FEEDBACK, FEEDBACK_ELEMENTS],
+  ["charts", CHARTS, CHART_ELEMENTS]] as const) {
   await renderSheet({ entry: unit.entry, slug, states,
     items: specs.map((s) => ({ id: s.id, name: s.name })) }, out);
   console.log(`${slug}: ${specs.length} elements`);

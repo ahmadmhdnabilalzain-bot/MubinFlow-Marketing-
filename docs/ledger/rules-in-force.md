@@ -1753,3 +1753,28 @@ LEDGER.md (`node tools/pool.mjs read LEDGER.md`).
   knowledge pool, to the 4sb pass mark and the 4sd bans, like our own site
   (4wq). Never drawn by hand or by a side brief. Runs after the builds freeze,
   beside the own-site order.
+- 4wy: the logo service makes no names, strategy, packaging or digital cards
+  (wallet passes included). Rival rows for those are exceptions of kind
+  `logo-scope`: every row of the card platforms, and the work rows of the
+  naming, strategy and packaging studios (their price rows stay under 4ro). Unit
+  W-LOGO-SCOPE.
+- 4wz: the ads package has no monthly review call or other human call; the
+  client has the live dashboard and the written monthly report. Rival rows for
+  it are exceptions of kind `human-calls`, once the report shows return on spend
+  (unit W-ADS-ROI).
+- 4xa: in the social media packages, after payment the client first gets the
+  month plan (every piece with date, time, hook, caption and hashtags) and the
+  script of every video. Video is made only from an approved script.
+- 4xb: the earliest first publishing day of a social order is 5 UAE working days
+  after payment (Saturday, Sunday and UAE public holidays do not count), in
+  place of the 72 hours of 4wm. The script window of 4xa fits inside it: plan
+  and scripts at once, 2 working days to approve, then the videos are made, then
+  the client reviews the finished content before the...
+- 4xc: nothing connects them from outside the app; the app's own connect button
+  is tested with them in the staging run. Reads against the live account are
+  allowed; no post, connect, move or disconnect without the owner's word.
+- 4xd: the order of work changes: the running units finish and merge, the full
+  suite goes green (4vx), then our own site (mubinflow.ae, order
+  mubinflow-ae-site, 4wq) is made through the coded flow before the Fable pool
+  and whole-code audit. No new build unit starts that is not needed for the site
+  or already running.

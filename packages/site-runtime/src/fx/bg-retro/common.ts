@@ -30,7 +30,8 @@ export type Palette = [string, string, string, string, string];
 export const PALETTES: Record<RetroKind, Palette> = {
   crt: ["#06130d", "#0d3a26", "#1f8a56", "#7be0a4", "#e8ffd9"],
   radar: ["#03100f", "#08302d", "#0f6f66", "#3fd0b8", "#f4b860"],
-  glyphs: ["#050a12", "#0b2440", "#1b5fa3", "#5cb4ff", "#eaf6ff"],
+  // Glyph columns stay grey and paper white: no neon, no green rain.
+  glyphs: ["#0d0f11", "#22252a", "#4a4e54", "#989da3", "#eceeef"],
   dither: ["#120d08", "#3d2a14", "#a46a28", "#e9b45f", "#fff1d0"],
 };
 

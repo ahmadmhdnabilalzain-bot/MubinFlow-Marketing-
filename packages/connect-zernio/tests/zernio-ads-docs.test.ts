@@ -6,7 +6,10 @@ import { describe, expect, it } from "vitest";
 import {
   boostedCampaign, campaignMetricsRequest, campaignRequest, createZernio,
   fakeZernio, pauseRequest, pausedOk, readAccountTotals, readCampaignDay,
-  readJob, ZERNIO_API, type CampaignApproval, type CampaignPlan,
+  adAccountsRequest, readAccounts, readAdAccounts, readJob,
+  analyticsRequest, postOutcome, postRequest, presignRequest, readPresign,
+  readTotals, setSlotsRequest, statusPlatformOf,
+  ZERNIO_API, type CampaignApproval, type CampaignPlan,
 } from "../src";
 
 const DOC_JOB_BOOST = { id: "job_6650f6a7b8c9d0e1f2a3b4c5", type: "ad_boost",
@@ -121,9 +124,9 @@ describe("the client follows the jobs on the fake", () => {
       spentAed: 40, results: 0 });
     expect(await c.campaignInsights(id, "2026-12-03")).toEqual({
       clicks: 5, impressions: 900 });
-    expect(await c.pauseCampaign(id)).toBe(true);
+    expect(await c.pauseCampaign(id, "facebook")).toBe(true);
     expect(f.campaigns.get(id)!.paused).toBe(true);
-    expect(await c.pauseCampaign(id)).toBe(true); // already paused
+    expect(await c.pauseCampaign(id, "facebook")).toBe(true); // already paused
   });
   it("refuses a day priced in another currency", async () => {
     const { f, z: c } = z();
@@ -132,7 +135,7 @@ describe("the client follows the jobs on the fake", () => {
     await expect(c.campaignSpend(id, "2026-12-03")).rejects.toThrow();
   });
   it("a pause of a campaign that is not there is not a pause", async () => {
-    expect(await z().z.pauseCampaign("nope")).toBe(false);
+    expect(await z().z.pauseCampaign("nope", "facebook")).toBe(false);
   });
   it("account totals through the fake", async () => {
     const { f, z: c } = z();
@@ -155,5 +158,154 @@ describe("the whole spend so far", () => {
       results: 0 });
     f.currency.v = "USD";
     await expect(c.campaignSpend(id)).rejects.toThrow();
+  });
+});
+
+describe("the platform a campaign is paused on", () => {
+  it("is the connection's, never a default", () => {
+    expect(statusPlatformOf("metaads")).toBe("facebook");
+    expect(statusPlatformOf("tiktokads")).toBe("tiktok");
+    expect(statusPlatformOf("googleads")).toBe("google");
+    expect(statusPlatformOf("instagramads")).toBe("instagram");
+    expect(statusPlatformOf("x")).toBe("twitter");
+    expect(statusPlatformOf("bluesky")).toBeNull();
+  });
+});
+
+// docs.zernio.com/v2, `GET /v2/ad-accounts` example (openapi-v2.yaml)
+const DOC_AD_ACCOUNTS = { data: [{ id: "6650a0f1c2d3e4f5a6b7c8d9",
+  platform: "facebook", platformAdAccountId: "act_1234567890",
+  name: "Acme Store Ads", currency: "USD", timezone: "America/New_York",
+  businessName: "Acme Inc", status: "ACTIVE", lastDiscoveredAt:
+  "2026-12-03T08:00:00.000Z", hourlyMetrics: false }],
+pagination: { nextCursor: null, hasMore: false },
+meta: { stale: false, staleSince: null } };
+// `GET /v2/accounts` example row (same file)
+const DOC_ACCOUNTS = { data: [{ id: "64e1f0a9e2b5af0012ab34cd", platform:
+  "twitter", profileId: "64f0a1b2c3d4e5f6a7b8c9d0", platformUserId:
+  "1234567890", username: "acme", displayName: "Acme", status: "connected",
+isActive: true }], pagination: { nextCursor: null, hasMore: false } };
+
+describe("the ad account behind a linked account", () => {
+  it("reads the docs' ad-accounts answer: the Zernio id and the act_ id",
+    () => {
+      expect(readAdAccounts(DOC_AD_ACCOUNTS)).toEqual([{
+        id: "6650a0f1c2d3e4f5a6b7c8d9", platform: "facebook",
+        platformAdAccountId: "act_1234567890", currency: "USD" }]);
+      expect(readAdAccounts({ data: [{ id: "x" }] })).toEqual([]);
+      const u = new URL(adAccountsRequest("k", { profileId: "p1",
+        platform: "facebook" }).url);
+      expect(u.pathname).toBe("/v2/ad-accounts");
+      expect(u.searchParams.get("profileId")).toBe("p1");
+    });
+  it("reads the docs' accounts answer, which is `data`, not `accounts`",
+    () => {
+      expect(readAccounts(DOC_ACCOUNTS)).toMatchObject([{ accountId:
+        "64e1f0a9e2b5af0012ab34cd", username: "acme", profileId:
+        "64f0a1b2c3d4e5f6a7b8c9d0" }]);
+    });
+  it("asks the fake for a profile's ad accounts", async () => {
+    const f = fakeZernio([]);
+    f.adAccountList.set("p1", DOC_AD_ACCOUNTS.data);
+    const c = createZernio({ apiKey: "k", http: f.http });
+    expect((await c.adAccounts("p1", "facebook"))[0]!.id).toBe(
+      "6650a0f1c2d3e4f5a6b7c8d9");
+    expect(await c.adAccounts("p1", "tiktok")).toEqual([]);
+  });
+});
+
+// docs.zernio.com/v2: `POST /v2/media/uploads` example answer, and
+// `POST /v2/profiles/{profileId}/queues` (openapi-v2.yaml, 2026-12-21)
+describe("the media and queue calls are v2's", () => {
+  it("reads the docs' media upload answer", () => {
+    expect(readPresign({ id: "dGVtcC8xNzY0ODQ1MjAwMDAwX2FiYzEyM19sYXVuY2gubXA0",
+      uploadUrl: "https://uploads.example.com/temp/1764845200000_abc123"
+        + "_launch.mp4?X-Amz-Signature=abc123", url: "https://media.zernio"
+        + ".com/temp/1764845200000_abc123_launch.mp4", expiresIn: 3600 }))
+      .toMatchObject({ publicUrl: expect.stringContaining("media.zernio"),
+        uploadUrl: expect.stringContaining("uploads.example.com") });
+    const r = presignRequest("k", { name: "a.jpg", contentType:
+      "image/jpeg", bytes: new Uint8Array(3) });
+    expect(new URL(r.url).pathname).toBe("/v2/media/uploads");
+    expect(JSON.parse(r.body!)).toEqual({ filename: "a.jpg",
+      contentType: "image/jpeg", size: 3 });
+  });
+  it("sets the queue under the profile, with name, timezone, slots", () => {
+    const r = setSlotsRequest("k", { profileId: "p1", name: "Evening",
+      slots: [{ dayOfWeek: 1, time: "18:00" }] });
+    expect(new URL(r.url).pathname).toBe("/v2/profiles/p1/queues");
+    expect(JSON.parse(r.body!)).toEqual({ name: "Evening", timezone:
+      "Asia/Dubai", slots: [{ dayOfWeek: 1, time: "18:00" }] });
+  });
+});
+
+// docs.zernio.com/v2 `POST /v2/posts` request example (openapi-v2.yaml,
+// read 2026-12-21), and its strict destination keys
+describe("a post is v2's: strict destinations, options inside them", () => {
+  const ALLOWED = ["platform", "accountId", "customContent", "customMedia",
+    "scheduledFor", "platformOptions"];
+  const DOC = { content: "We just launched!", mediaItems: [{ type: "image",
+    url: "https://cdn.example.com/launch.jpg" }], platforms: [
+    { platform: "twitter", accountId: "64e1f0a9e2b5af0012ab34cd" },
+    { platform: "instagram", accountId: "64e1f0a9e2b5af0012ab34ce",
+      customContent: "We just launched! Link in bio.", platformOptions: {
+        firstComment: "#launch #startup" } }],
+  scheduledFor: "2026-12-10T09:00:00-05:00" };
+  it("keeps the docs' own example as it is", () => {
+    const r = postRequest("k", { ...DOC, idempotencyKey: "k1" } as never);
+    expect(new URL(r.url).pathname).toBe("/v2/posts");
+    const b = JSON.parse(r.body!);
+    expect(b.platforms[0]).toEqual(DOC.platforms[0]);
+    expect(b.platforms[1].platformOptions).toEqual({
+      firstComment: "#launch #startup" });
+    expect(b.scheduledFor).toBe(DOC.scheduledFor);
+  });
+  it("sends no key a destination or the body does not have", () => {
+    const r = postRequest("k", { content: "x", idempotencyKey: "k1",
+      alsoStory: true, aiGenerated: true, publishNow: true,
+      mediaItems: [{ type: "image", url: "https://cdn.test/a.jpg" }],
+      tiktokSettings: { content_preview_confirmed: true,
+        express_consent_given: true, privacy_level: "PUBLIC_TO_EVERYONE",
+        allow_comment: true, allow_duet: false, allow_stitch: false },
+      platforms: [{ platform: "instagram", accountId: "a" },
+        { platform: "tiktok", accountId: "t" }] });
+    const b = JSON.parse(r.body!);
+    for (const d of b.platforms) {
+      expect(Object.keys(d).filter((k) => !ALLOWED.includes(k))).toEqual([]);
+    }
+    expect(Object.keys(b)).not.toEqual(expect.arrayContaining([
+      "idempotencyKey", "aiGenerated", "alsoStory", "tiktokSettings"]));
+    const tt = b.platforms.find((d: { platform: string }) =>
+      d.platform === "tiktok");
+    expect(tt.platformOptions).toEqual({ videoMadeWithAi: true,
+      contentPreviewConfirmed: true, expressConsentGiven: true,
+      privacyLevel: "PUBLIC_TO_EVERYONE", allowComment: true,
+      allowDuet: false, allowStitch: false });
+  });
+  it("a dry run is /posts/validations; 202 is a post accepted", () => {
+    const r = postRequest("k", { ...DOC, idempotencyKey: "k1",
+      dryRun: true } as never);
+    expect(new URL(r.url).pathname).toBe("/v2/posts/validations");
+    expect(postOutcome(201, {})).toBe("posted");
+    expect(postOutcome(202, {})).toBe("posted");
+    expect(postOutcome(400, { error: { retryable: false } })).toBe(
+      "refused");
+  });
+});
+
+// docs.zernio.com/v2 `GET /v2/metrics/accounts` example row
+describe("the account figures are v2's `metrics/accounts`", () => {
+  it("reads the docs' row, a null metric as nothing", () => {
+    const doc = { data: [{ date: "2026-11-01", accountId:
+      "64e1f0a9e2b5af0012ab34ce", platform: "instagram", profileId: "p",
+    username: "acme.store", metrics: { followers: 4210, impressions: 52340,
+      engagement: 2402, postCount: 22, reach: null, clicks: 9 } }],
+    pagination: { nextCursor: null, hasMore: false } };
+    expect(readTotals(doc)).toEqual({ posts: 22, reach: 0, impressions:
+      52340, engagements: 2402, clicks: 9, followers: 4210 });
+    const u = new URL(analyticsRequest("k", { profileId: "p", from:
+      "2026-11-01", to: "2026-11-30" }).url);
+    expect(u.pathname).toBe("/v2/metrics/accounts");
+    expect(u.searchParams.get("granularity")).toBe("total");
   });
 });

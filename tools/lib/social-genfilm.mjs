@@ -20,10 +20,12 @@ import { bedOf, beatCut, beatRecord, captioned }
   from './social-genfilm-assemble.mjs';
 import { bannedOf, filmRecords } from './social-genfilm-record.mjs';
 import { looksOf } from './social-genfilm-look.mjs';
+import { soundPlan } from './social-genfilm-sound.mjs';
 import { callOf, guestOf, personText }
   from './social-genfilm-refs.mjs';
 import { anchorsOf, extendCall, extensionRecord, settle }
   from './social-genfilm-extend.mjs';
+import { promptTrace } from './plan-prompt.mjs';
 
 /** `{ error }` when the order cannot be made; the film record else. */
 export async function makeGenFilm({ w, plate, id, dir, d }) {
@@ -85,14 +87,19 @@ async function voiceOf({ film, id, dir, d }) {
 }
 
 /** One shot's call: the spoken shot from the speaker and the voice, a
- * silent one from its start frame. */
+ * silent one from its start frame. The prompt keeps the shot's id and is
+ * checked against the writer's plan before the call is paid for. */
 async function makeShot({ s, film, start, speaker, voice, guest, plate,
   prev, d }) {
   const prompt = shotPrompt(s, personText(film.speaker));
-  return d.shot({ fn: s.fn, seconds: s.seconds,
-    ...(s.extends ? { prompt, ...await extendCall({ prev, d }) }
-      : callOf({ s, film, start, speaker, guest, plate, prompt })),
-    ...(s.spoken ? { audio: voice.bytes } : {}) });
+  const call = s.extends ? { prompt, ...await extendCall({ prev, d }) }
+    : callOf({ s, film, start, speaker, guest, plate, prompt });
+  const t = promptTrace({ s, film, call, voiceText: voice?.text,
+    planned: film.shots[Number(s.id.slice(1)) - 1] });
+  if (t.faults.length) throw new Error(t.faults.join('; '));
+  const got = await d.shot({ fn: s.fn, seconds: s.seconds, shot: s.id,
+    ...call, ...(s.spoken ? { audio: voice.bytes } : {}) });
+  return { ...got, trace: { shot: t.shot, prompt: t.prompt } };
 }
 
 async function shots({ plan, film, plate, speaker, voice, guest, id, dir,
@@ -123,7 +130,7 @@ async function shots({ plan, film, plate, speaker, voice, guest, id, dir,
     made.push({ id: s.id, spoken: s.spoken, start: s.start, fn: s.fn,
       look: s.look, with: s.with, end: s.end, extends: s.extends,
       ...(ext ? { holdsSource: ext.holdsSource } : {}), seconds: secs,
-      file, costUsd: got.costUsd ?? 0,
+      file, costUsd: got.costUsd ?? 0, prompt: got.trace?.prompt,
       ...(took ? { takes: took.takes, takeFiles: took.files } : {}) });
   }
   return made;
@@ -200,11 +207,13 @@ async function recordOf({ r, film, cut, budget, id, dir, out, d }) {
   return { file: path.basename(out), route: 'generated',
     lengthMs: probe.lengthMs, frames: probe.frames, width: probe.width,
     height: probe.height, animatic: r.animatic.file,
+    soundPlan: r.sound,
     shots: made.map((m) => ({ id: m.id, spoken: m.spoken,
       ...(m.spoken && voice ? { voice: voice.voice } : {}),
       start: m.start, fn: m.fn, look: m.look, with: m.with, end: m.end,
       extends: m.extends, holdsSource: m.holdsSource, seconds: m.seconds,
       file: path.basename(m.file), costUsd: m.costUsd,
+      ...(m.prompt ? { prompt: m.prompt } : {}),
       ...(m.takes ? { takes: m.takes } : {}) })),
     ...(more.length ? { more } : {}),
     ...(recs.files.length || recs.error ? { records: { count:
@@ -226,6 +235,8 @@ async function run({ film, cut, plate, id, dir, d }) {
   const over = spendRefusal(film, budget);
   if (over.length) throw new Error(over.join('; '));
   const plan = anchorsOf(await looksOf({ plan: planShots(film), d }));
+  const sound = soundPlan(film, planShots(film),
+    { sector: film.sector });
   const animatic = await previs({ plan, plate, id, dir, d });
   const speaker = await speakerOf({ film, id, dir, d });
   const guest = await guestOf({ film, id, dir, d });
@@ -249,5 +260,5 @@ async function run({ film, cut, plate, id, dir, d }) {
   const probe = await d.probe(out);
   const checks = await measures({ made, speaker, d });
   return recordOf({ r: { made, speaker, guest, voice, dub, fin, probe,
-    animatic, checks }, film, cut, budget, id, dir, out, d });
+    animatic, checks, sound }, film, cut, budget, id, dir, out, d });
 }

@@ -56,16 +56,56 @@ function shareWords(b: Block, l: "en" | "ar"): string {
   return ` ${say("shareList", { list })[l]}`;
 }
 
+const money = (v: number) => v >= 100 ? n(v) : v.toFixed(2);
+const sayR = (key: string, vars: Vars = {}): Words =>
+  marketingClientLine(`ads-roi-return.${key}`, vars);
+
+/** The cost of each result, platform by platform: from the platforms'
+ * own figures, so it is said whatever the client's records hold. */
+function costWords(b: Block, l: "en" | "ar"): string {
+  if (b.platforms.length === 0) return "";
+  const list = b.platforms.map((f, i) => {
+    const last = i === b.platforms.length - 1, vars = {
+      place: place(f.platform, l), spent: n(f.spendAed),
+      results: n(f.results), cost: money(f.costPerResultAed ?? 0) };
+    const key = f.costPerResultAed === null
+      ? (last ? "costNoneLast" : "costNone") : (last ? "costLast"
+        : "costMore");
+    return sayR(key, vars)[l];
+  }).join(" ");
+  return ` ${sayR("costHead", { list })[l]}`;
+}
+
+/** Each platform's credit by Markov and Shapley, and the value credited
+ * for each dirham spent. Not recorded is said, never filled in. */
+function creditWords(b: Block, l: "en" | "ar"): string {
+  const shown = b.platforms.filter((f) => f.markov !== null
+    && f.shapley !== null);
+  if (b.paths < SHARE_FROM || shown.length === 0) {
+    return ` ${sayR("creditNoShare")[l]}`;
+  }
+  const list = shown.map((f, i) => {
+    const r = f.returnPerAed;
+    const value = r ? sayR("creditValue", { low: money(r.low),
+      high: money(r.high) })[l] : sayR("creditNoValue")[l];
+    return sayR(i < shown.length - 1 ? "creditMore" : "creditLast", {
+      place: place(f.platform, l), markov: f.markov!, shapley: f.shapley!,
+      value })[l];
+  }).join(" ");
+  return ` ${sayR("creditHead", { list })[l]}`;
+}
+
 /** The sentences, from the common results wording, in both languages. */
 export function roiWords(b: Block): Words {
   return both((l) => {
     if (b.state === "none") return ` ${say("none",
-      { from: b.recordFrom })[l]}`;
+      { from: b.recordFrom })[l]}${costWords(b, l)}`;
     const few = b.state === "few" ? ` ${say("fewResults")[l]}` : "";
     const left = b.left === 0 ? ""
       : ` ${say(b.left === 1 ? "leftOne" : "leftMany",
         { n: n(b.left) })[l]}`;
-    return recorded(b, l) + sources(b, l) + shareWords(b, l) + few
+    return recorded(b, l) + sources(b, l) + shareWords(b, l)
+      + costWords(b, l) + creditWords(b, l) + few
       + ` ${say("cannotSay")[l]}` + left;
   });
 }

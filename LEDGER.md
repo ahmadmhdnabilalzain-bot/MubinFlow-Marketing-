@@ -4045,3 +4045,43 @@ The owner's words are in
   of the card platforms, and the work rows of the naming, strategy and
   packaging studios (their price rows stay under 4ro). Unit
   W-LOGO-SCOPE.
+- **4wz** (2026-12-21) Owner: "Yea exclude human call." Rule: the ads
+  package has no monthly review call or other human call; the client
+  has the live dashboard and the written monthly report. Rival rows for
+  it are exceptions of kind `human-calls`, once the report shows return
+  on spend (unit W-ADS-ROI).
+- **4xa** (2026-12-21) Owner, on sharing social media scripts for
+  approval before making: "48 hours. And build it ya. Basically 2
+  working days. Weekends or holidays don't count". Rule: in the social
+  media packages, after payment the client first gets the month plan
+  (every piece with date, time, hook, caption and hashtags) and the
+  script of every video. Video is made only from an approved script.
+  The client has 2 UAE working days to approve or edit (Saturday,
+  Sunday and UAE public holidays do not count); a script not answered
+  by then counts as approved. Static posts and carousels are made at
+  once without a script step. The calendar never places a video before
+  its script deadline plus the making and the client's content review,
+  so the first days are filled by statics and carousels. Unit
+  W-SCRIPT-FIRST.
+- **4xb** (2026-12-21) Owner: "So now its of 72 hours we change it to 5
+  working days". Rule: the earliest first publishing day of a social
+  order is 5 UAE working days after payment (Saturday, Sunday and UAE
+  public holidays do not count), in place of the 72 hours of 4wm. The
+  script window of 4xa fits inside it: plan and scripts at once, 2
+  working days to approve, then the videos are made, then the client
+  reviews the finished content before the first day. Unit
+  W-SCRIPT-FIRST.
+- **4xc** (2026-12-21) Owner: the Zernio key is saved on the environment
+  (api.zernio.com, network proxy). On the missing TikTok and Facebook in
+  the Default profile: "yea i left them on purpose to check the
+  connection button in the app". Rule: nothing connects them from
+  outside the app; the app's own connect button is tested with them in
+  the staging run. Reads against the live account are allowed; no post,
+  connect, move or disconnect without the owner's word.
+- **4xd** (2026-12-21) Owner: "once you finish the current running
+  tasks. we should finish website upgrade first. \"mubinflow.ae\"".
+  Rule: the order of work changes: the running units finish and merge,
+  the full suite goes green (4vx), then our own site (mubinflow.ae,
+  order mubinflow-ae-site, 4wq) is made through the coded flow before
+  the Fable pool and whole-code audit. No new build unit starts that
+  is not needed for the site or already running.
