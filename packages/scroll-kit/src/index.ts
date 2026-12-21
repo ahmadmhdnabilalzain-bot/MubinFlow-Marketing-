@@ -12,3 +12,5 @@ export * from "./seam";
 export * from "./runtime";
 export * from "./page";
 export * from "./site";
+export * from "./feature-story";
+export { WEB_BLOCKS } from "./web-blocks";
