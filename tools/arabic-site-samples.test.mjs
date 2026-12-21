@@ -26,7 +26,8 @@ const SAMPLE_FILES = [
 const OWN_TOOLS = new Set(['tools/template-art.mjs',
   'tools/templates-beat.mjs', 'tools/templates-beat.test.mjs',
   'tools/lib/door-scan-pool.mjs', 'tools/lib/element-library.mjs',
-  'tools/arabic-site-samples.test.mjs', 'tools/lib/arabic-scope.mjs']);
+  'tools/arabic-site-samples.test.mjs', 'tools/lib/arabic-scope.mjs',
+  'tools/gap-lib-style-run.mjs']);
 const CODE = /\.(ts|tsx|mjs|js|cjs)$/;
 const SKIP = /(^|\/)(node_modules|dist|\.next|\.cache|lab|docs|tests?)$/;
 const MENTION = new RegExp(`(packages/|@payroll/(marketing-)?|\\.\\./)`

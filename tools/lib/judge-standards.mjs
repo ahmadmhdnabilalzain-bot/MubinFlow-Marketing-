@@ -66,8 +66,12 @@ function referenceLine(r, entry) {
  * names none is refused, never filed under a general group. */
 function referenceNotes(ev) {
   const line = (r) => referenceLine(r, ev.find((e) => e.id === r.id));
-  const bare = ev.filter((e) => !e.retired && (!Array.isArray(e.sectors)
-    || e.sectors.length === 0)).map((e) => e.id);
+  // category rival accounts are evidence, not references: they are
+  // judged by their own file, so only a reference needs a sector
+  const refIds = new Set(c.MARKETING_REFERENCES.map((r) => r.id));
+  const bare = ev.filter((e) => refIds.has(e.id) && !e.retired
+    && (!Array.isArray(e.sectors) || e.sectors.length === 0))
+    .map((e) => e.id);
   if (bare.length > 0) {
     throw new Error(`reference notes: no sectors on ${bare.join(', ')}`);
   }
