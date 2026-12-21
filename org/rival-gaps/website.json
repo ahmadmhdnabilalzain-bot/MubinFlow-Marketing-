@@ -6694,14 +6694,22 @@
     ]
    },
    "ours": [
-    "site-runtime/src/scroll has them; no block names them."
+    "site-runtime/src/scroll has the pin, track, clip reveal and",
+    "marquee; four blocks (scroll-pin, scroll-hscroll, clip-reveal,",
+    "marquee) place them over a mount's children (parity-scroll-block)."
    ],
    "gap": [
-    "Built, unreached: no block. Parity audit 2026-12-21:",
-    "docs/plan/parity/web-a.md T17b."
+    "Closed 2026-12-21: each block works over the mount's own",
+    "children, is refused in words with none, and is plain markup",
+    "without script; built through the order's assemble step and",
+    "run in Chromium at 390 and 1440 px; tests:",
+    "tools/web-scroll-block.test.mjs,",
+    "packages/site-runtime/tests/scroll-blocks.test.ts.",
+    "Parity audit: docs/plan/parity/web-a.md T17b."
    ],
    "unit": "parity-scroll-block",
-   "status": "open"
+   "status": "closed-with-proof",
+   "proof": "docs/verification/parity-scroll-block.txt"
   },
   {
    "id": "website.unicorn-studio.parity-t21b",

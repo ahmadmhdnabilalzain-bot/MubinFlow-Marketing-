@@ -7,6 +7,7 @@ import { PICTURE_HOST } from '../registry.mjs';
 import { altFaults, fxFaults } from '../fx/checks.mjs';
 import { cursorFaults } from '../fx/cursor-check.mjs';
 import { fxPieceFaults } from '../fx/fx-check.mjs';
+import { scrollFaults } from '../fx/scroll-check.mjs';
 
 const root = path.resolve(path.dirname(new URL(import.meta.url).pathname),
   '..', '..', '..', '..');
@@ -106,6 +107,7 @@ export async function stageFaults(d, props, inner, files) {
   if (d.id === 'layer-stack') out.push(...await stackEffects(d, props));
   if (d.id === 'cursor-piece') out.push(...await cursorFaults(d, props));
   if (d.id === 'fx-piece') out.push(...fxPieceFaults(d, props, inner, files));
+  out.push(...scrollFaults(d, props, inner));
   out.push(...fxFaults(d, props, inner, files));
   return out;
 }

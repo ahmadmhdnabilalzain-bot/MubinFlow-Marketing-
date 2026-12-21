@@ -4,7 +4,7 @@
     "WEB_BLOCKS of each package. Do not edit. Text fields are",
     "lists of lines: join them with a space."
   ],
-  "count": 87,
+  "count": 91,
   "blocks": [
     {
       "id": "alpha-loop",
@@ -464,6 +464,64 @@
       ],
       "needs": [
         "picture"
+      ]
+    },
+    {
+      "id": "clip-reveal",
+      "package": "@payroll/marketing-site-runtime",
+      "family": "scroll",
+      "kind": "mount",
+      "mount": "mountClipReveal",
+      "what": [
+        "Each child of the mount is uncovered by a clip as it",
+        "scrolls into view."
+      ],
+      "props": {
+        "type": "object",
+        "properties": {
+          "kind": {
+            "type": "string",
+            "default": "up",
+            "enum": [
+              "up",
+              "down",
+              "start",
+              "end",
+              "circle"
+            ]
+          },
+          "duration": {
+            "type": "integer",
+            "default": 800,
+            "minimum": 200,
+            "maximum": 2000
+          },
+          "stagger": {
+            "type": "integer",
+            "default": 80,
+            "minimum": 0,
+            "maximum": 300
+          }
+        },
+        "additionalProperties": false
+      },
+      "budget": {
+        "gzipBytes": 1500
+      },
+      "reducedMotion": [
+        "Every child is shown at once, uncovered."
+      ],
+      "rtl": {
+        "supported": true,
+        "how": [
+          "Start and end follow the page direction."
+        ]
+      },
+      "fallback": [
+        "The children, visible, in order."
+      ],
+      "needs": [
+        "none"
       ]
     },
     {
@@ -2416,6 +2474,57 @@
       ]
     },
     {
+      "id": "marquee",
+      "package": "@payroll/marketing-site-runtime",
+      "family": "scroll",
+      "kind": "mount",
+      "mount": "mountMarquee",
+      "what": [
+        "The mount's children run as a looping strip; it pauses",
+        "on hover and focus."
+      ],
+      "props": {
+        "type": "object",
+        "properties": {
+          "speed": {
+            "type": "integer",
+            "default": 60,
+            "minimum": 10,
+            "maximum": 200
+          },
+          "reverse": {
+            "type": "boolean",
+            "default": false
+          },
+          "gap": {
+            "type": "integer",
+            "default": 32,
+            "minimum": 0,
+            "maximum": 96
+          }
+        },
+        "additionalProperties": false
+      },
+      "budget": {
+        "gzipBytes": 1500
+      },
+      "reducedMotion": [
+        "The strip stops and scrolls by hand as a row."
+      ],
+      "rtl": {
+        "supported": true,
+        "how": [
+          "The strip runs the other way."
+        ]
+      },
+      "fallback": [
+        "The children as a wrapping row."
+      ],
+      "needs": [
+        "none"
+      ]
+    },
+    {
       "id": "micro-tactile",
       "package": "@payroll/marketing-site-runtime",
       "family": "interact",
@@ -3708,6 +3817,92 @@
         "model",
         "video",
         "picture"
+      ]
+    },
+    {
+      "id": "scroll-hscroll",
+      "package": "@payroll/marketing-site-runtime",
+      "family": "scroll",
+      "kind": "mount",
+      "mount": "mountHScroll",
+      "what": [
+        "The mount's children sit in a track that slides sideways",
+        "as the page scrolls down."
+      ],
+      "props": {
+        "type": "object",
+        "properties": {
+          "gap": {
+            "type": "integer",
+            "default": 24,
+            "minimum": 0,
+            "maximum": 96
+          }
+        },
+        "additionalProperties": false
+      },
+      "budget": {
+        "gzipBytes": 1500
+      },
+      "reducedMotion": [
+        "A native swipe row with snap points; also on phones."
+      ],
+      "rtl": {
+        "supported": true,
+        "how": [
+          "The track slides the other way."
+        ]
+      },
+      "fallback": [
+        "The children stacked, in order."
+      ],
+      "needs": [
+        "none"
+      ]
+    },
+    {
+      "id": "scroll-pin",
+      "package": "@payroll/marketing-site-runtime",
+      "family": "scroll",
+      "kind": "mount",
+      "mount": "mountPin",
+      "what": [
+        "The mount pins to the screen while the page scrolls;",
+        "with steps its children appear one after another."
+      ],
+      "props": {
+        "type": "object",
+        "properties": {
+          "length": {
+            "type": "number",
+            "default": 3,
+            "minimum": 1.5,
+            "maximum": 6
+          },
+          "steps": {
+            "type": "boolean",
+            "default": false
+          }
+        },
+        "additionalProperties": false
+      },
+      "budget": {
+        "gzipBytes": 1500
+      },
+      "reducedMotion": [
+        "Nothing moves; the content shows as written."
+      ],
+      "rtl": {
+        "supported": true,
+        "how": [
+          "Nothing depends on direction."
+        ]
+      },
+      "fallback": [
+        "The children, visible, in order."
+      ],
+      "needs": [
+        "none"
       ]
     },
     {

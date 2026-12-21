@@ -145,6 +145,10 @@ first time.
   chromatic-aberration="gaussian-blur", params:object={} the mount holds <img
   src=(a file of the order) alt=...>: that is its picture. Budget: 6.0 KB
   gzip. RTL: yes.
+- clip-reveal: Each child of the mount is uncovered by a clip as it scrolls
+  into view. props: kind:up | down | start | end | circle="up",
+  duration:integer=800, stagger:integer=80 the mount's children are what is
+  uncovered; write 2 or more. Budget: 1.5 KB gzip. RTL: yes.
 - clip-scrub: A glTF animation clip scrubbed by scroll or played by click.
   props: glbUrl:string="/models/product.glb", clip:string="", trigger:scroll |
   click="scroll", mode:pin | pass="pin", maxSeconds:number=10. Budget: 4.5 KB
@@ -334,6 +338,10 @@ first time.
   of the order" alt="client words">; props.svg is that same file (filled
   shapes only: no text, gradients, masks or filters); the page gets the mark
   as a model turning on a stage. One per page. Budget: 40.0 KB gzip. RTL: yes.
+- marquee: The mount's children run as a looping strip; it pauses on hover
+  and focus. props: speed:integer=60, reverse:boolean=false, gap:integer=32
+  the children are short items (words or logos); write enough for one screen
+  width. Budget: 1.5 KB gzip. RTL: yes.
 - micro-tactile: A press-and-hold button or a slide-to-confirm track; the
   mount's text is the label, a confirmed press opens a page. props: mode:hold
   | slide="hold", ms:integer=1500, lang:en="en", href:string="" the mount's
@@ -429,6 +437,15 @@ first time.
   screen:string="Screen", video:string="/media/screen.mp4",
   videoPhone:string="/media/screen-s.mp4", poster:string="/media/screen.png",
   sway:number=0. Budget: 4.5 KB gzip. RTL: yes.
+- scroll-hscroll: The mount's children sit in a track that slides sideways
+  as the page scrolls down. props: gap:integer=24 the children are cards of a
+  set width (a min-width or width in px); 3 or more. Budget: 1.5 KB gzip. RTL:
+  yes.
+- scroll-pin: The mount pins to the screen while the page scrolls; with
+  steps its children appear one after another. props: length:number=3,
+  steps:boolean=false the children are what stays on screen; style them with
+  var(--pin) (0 to 1); with steps they appear in turn and must fit one screen.
+  Budget: 1.5 KB gzip. RTL: yes.
 - sdf-solid: A raymarched 3D solid in clay, lacquer, metal, glass or matcap,
   drawn in one WebGL2 shader over the page picture. props: shape:sphere |
   torus | gem | blob | star | link | ribbon="sphere", material:clay | lacquer
