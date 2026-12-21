@@ -93,6 +93,7 @@
 //     client gets only the watermarked preview until the order is paid
 //     and approved; LEDGER 4mg: no picture is shown to the client or the
 //     owner before its concept passed the floor gate)
+import { withUsage } from './lib/usage.mjs';
 import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
@@ -322,8 +323,13 @@ export async function main(argv) {
     // a hold is a refusal with its reason, never a throw: a job that
     // met it waits, it is not killed (WL-8)
     try {
-      await ensureReferences({ pack: ['creative-director'],
+      // the hold reads the order from the job's folder: name the job
+      const at = argv.indexOf('--job-number');
+      const job = at >= 0 ? argv[at + 1] : undefined;
+      const check = () => ensureReferences({ pack: ['creative-director'],
         guidelines: true, evidence: true });
+      await (job ? withUsage({ job, step: cmd, service: 'website',
+        root: process.env.MF_JOBS_ROOT }, check) : check());
     } catch (e) {
       console.log(`REFUSED held: ${cmd}: ${e.message}`);
       process.exitCode = 1;
