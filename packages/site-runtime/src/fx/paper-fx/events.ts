@@ -55,3 +55,12 @@ export function ensurePositioned(el: HTMLElement): void {
     el.style.position = "relative";
   }
 }
+
+/** Pixels a press must travel before it is a drag. Capturing the
+ * pointer on press would send the click of a link or button inside the
+ * card to the card itself, so capture waits for the drag. */
+export const DRAG_PX = 4;
+
+export function dragged(e: PointerEvent, x0: number, y0: number): boolean {
+  return Math.hypot(e.clientX - x0, e.clientY - y0) > DRAG_PX;
+}
