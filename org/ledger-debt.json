@@ -553,21 +553,6 @@
   "due": "2026-12-22"
  },
  {
-  "id": "4x",
-  "grade": "partial",
-  "unit": "w-g-ledger",
-  "plan": [
-   "Gate now needs score 90+, no critical failure, a reviewer who",
-   "is not the maker. No run has been made; runs are paid."
-  ],
-  "files": [
-   "packages/contract/src/marketing-art-review-decision-release.ts",
-   "packages/contract/tests/marketing-art-review-decision.test.ts",
-   "tools/lib/practical-tests.mjs"
-  ],
-  "due": "2026-12-22"
- },
- {
   "id": "4af",
   "grade": "text only",
   "unit": "w-g-ledger",
@@ -1299,17 +1284,6 @@
   "grade": "missing",
   "unit": "lead",
   "plan": "move scheduling out of the campaign service; ads on all platforms",
-  "files": [
-   "docs/plan/phases.md"
-  ],
-  "due": "2026-12-22",
-  "added": "2026-12-20"
- },
- {
-  "id": "4uo",
-  "grade": "missing",
-  "unit": "lead",
-  "plan": "ads service form and replies; monthly advance billing",
   "files": [
    "docs/plan/phases.md"
   ],

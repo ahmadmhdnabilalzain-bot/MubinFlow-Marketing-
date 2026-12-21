@@ -2263,8 +2263,14 @@
  {
   "id": "4uo",
   "class": "rule",
-  "grade": "missing",
-  "evidence": [],
+  "grade": "enforced",
+  "evidence": [
+   "tools/socpack-4un.test.mjs",
+   "packages/signup/tests/monthly.test.ts",
+   "packages/host-prod/tests/ads-form.test.ts",
+   "test: planted: the content service replies to comments or DMs",
+   "test: a month runs to the day before the same day next month"
+  ],
   "why": "replies with ads service; monthly, paid in advance",
   "note": "ads order form due; content service never replies"
  }
