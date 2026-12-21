@@ -5,15 +5,20 @@ import { Button, Card } from "../app";
 
 /** The home banner. It reads the same two counts as the tiles under
  * it: "something waits" only for what "What waits for me" counts, and
- * open questions under their own name. */
-export async function HomeStatus({ waiting, openQuestions }:
-  { waiting: number; openQuestions: number }) {
+ * open questions under their own name. `docs`: the website documents
+ * wait for this client's one approval; that comes first. */
+export async function HomeStatus({ waiting, openQuestions, docs = null }:
+  { waiting: number; openQuestions: number;
+    docs?: { title: string; action: string } | null }) {
   const a = await getTranslations("app.home");
   const q = await getTranslations("me.questions");
-  const state = waiting > 0 ? "needs" : openQuestions > 0 ? "ask" : "clear";
+  const state = docs || waiting > 0 ? "needs"
+    : openQuestions > 0 ? "ask" : "clear";
   const view = {
-    needs: { Icon: Bell, title: a("needsTitle"), lead: a("needsLead"),
-      go: { href: "/client/waiting", label: a("needsAction") } },
+    needs: { Icon: Bell, title: docs?.title ?? a("needsTitle"),
+      lead: a("needsLead"), go: docs
+        ? { href: "/client/documents", label: docs.action }
+        : { href: "/client/waiting", label: a("needsAction") } },
     ask: { Icon: CircleHelp, title: q("title"), lead: q("lead"),
       go: { href: "/client/questions", label: q("open") } },
     clear: { Icon: CheckCircle2, title: a("clearTitle"),
