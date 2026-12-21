@@ -20,7 +20,10 @@ NEW packages/site-runtime/src/index.ts [gimmick-libs] 0 -> 1  129: particle fiel
 NEW packages/site-runtime/src/scenes/camera-path.ts [decorative-3d] 0 -> 1  26: code-drawn decorative 3D object (TorusGeometry) (4sz)
 NEW packages/site-runtime/src/scenes/glass.ts [decorative-3d] 0 -> 1  43: code-drawn decorative 3D object (TorusKnotGeometry) (4sz)
 NEW packages/site-runtime/src/scenes/mount.ts [webgl-budget] 0 -> 2  75: WebGL without a device pixel ratio cap of 2; 75: WebGL without a reduced-motion fallback
+NEW packages/site-runtime/src/shaders/pass.ts [webgl-budget] 0 -> 1  108: WebGL without a device pixel ratio cap of 2
 NEW packages/site-runtime/src/smooth-scroll.ts [scroll-hijack] 0 -> 10  1: the native scroll is hijacked; 11: the native scroll is hijacked; 13: the native scroll is hijacked
+NEW packages/site-runtime/src/web-b/fluid/index.ts [webgl-budget] 0 -> 1  81: WebGL without a device pixel ratio cap of 2
 NEW packages/site-runtime/src/web-b/portal/index.ts [webgl-budget] 0 -> 2  126: WebGL without a device pixel ratio cap of 2; 126: WebGL without a reduced-motion fallback
-ui-bans: 343 files, 48 breaches, 18 new, 0 stale
+NEW packages/site-runtime/src/web-b/strands/index.ts [webgl-budget] 0 -> 1  96: WebGL without a device pixel ratio cap of 2
+ui-bans: 343 files, 51 breaches, 21 new, 0 stale
 exit 1
