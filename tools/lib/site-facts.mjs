@@ -5,6 +5,8 @@
 import fs from 'node:fs';
 import { conceptOf } from './website-makers.mjs';
 import { suiteRecordOf } from './visual-flow-council.mjs';
+import { currentWords } from './site-current.mjs';
+import { legalOf } from './site-legal.mjs';
 import { intakeFile } from './need-sources.mjs';
 
 const list = (v) => (Array.isArray(v) ? v : []);
@@ -42,13 +44,15 @@ export function factsOf(order) {
   const concept = conceptOf(order);
   const suite = suiteRecordOf(order);
   const goal = brief?.goalTargetCeilingLeadDefinition ?? {};
-  return { client: order.names?.en ?? order.client,
+  const notLive = [...list(suite?.next), ...list(suite?.coming)];
+  const now = currentWords(brief, val(intake, 'offer'), { notLive });
+  return { client: order.names?.en ?? order.client, legal: legalOf(order),
     names: order.names, sector: order.sector,
     pages: pagesOf(intake), live: list(suite?.live),
     stocked: list(brief?.offerAndSalesProcess?.heroStock).length > 0,
-    notLive: [...list(suite?.next), ...list(suite?.coming)],
+    notLive, audience: now.audience,
     offer: brief?.offerAndSalesProcess ?? null,
-    offerWords: val(intake, 'offer'), action: val(intake, 'action'),
+    offerWords: now.need, action: val(intake, 'action'),
     whyUs: val(intake, 'whyUs'), feel: val(intake, 'feel'),
     tools: val(intake, 'tools'), language: val(intake, 'language'),
     licence: val(intake, 'licence'), domain: val(intake, 'domain'),

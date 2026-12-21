@@ -7,6 +7,7 @@ signed website-concept is stood in from the picked card (signing it is
 other work), and the lift entries live only in the proof's memory.
 
 `samples/` holds the website-brief and website-copy it made, for the
-page builder. The shapes are the contract's, unchanged. The English
+page builder. Privacy and Terms are not in them: no client text is on
+file, so both are open items and the brief marks them "later". The English
 and Arabic text is stand-in filler, not site copy: the Arabic is one
 line of a contract fixture repeated.

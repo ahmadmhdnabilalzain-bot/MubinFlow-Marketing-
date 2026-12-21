@@ -3,6 +3,7 @@
 // one fact sheet, so they agree; each answer is checked and kept.
 import { envelopeOf, fit, openItem, today } from './site-doc-frame.mjs';
 import { LEGAL, slugOf } from './site-facts.mjs';
+import { legalItem, legalRow, missingLegal } from './site-legal.mjs';
 import { copyFaults, faultLines } from './site-copy-gates.mjs';
 import { gateOnce, splitPage } from './site-gate-lines.mjs';
 import { SHAPE, sectionsOf, shapeFaults } from './site-copy-shape.mjs';
@@ -29,12 +30,8 @@ const homeRule = (page, f) => (isHome(page)
     + `and the picked message "${f.concept.message}" in \`english\`. `
     + 'This page may end with a line "---" and short footer lines.' : '');
 
-const legalRule = (page) => (LEGAL.test(page)
-  ? '\nDraft no legal text: every paragraph says only that this page '
-    + 'carries the current text of the existing site, unchanged.' : '');
-
-const englishTask = (page, f) => `Page "${page}".${homeRule(page, f)}${
-  legalRule(page)}\n${SHAPE}\n\`english\` holds that whole text.`
+const englishTask = (page, f) => `Page "${page}".${homeRule(page, f)}\n${
+  SHAPE}\n\`english\` holds that whole text.`
   + `\nAnswer {"heading","english","ctaLabel",`
   + `"titleEn" (60),"descriptionEn" (160)}.\n${factSheet(f)}`;
 
@@ -49,10 +46,14 @@ const arabicTask = (page, en, f) => `Page "${page}". Write it in Modern `
   + '"ctaLabelAr","titleAr" (60),"descriptionAr" (160)}.\n'
   + `[ENGLISH]\n${JSON.stringify(en)}\n[END ENGLISH]`;
 
-/** The contract's page text size: a cut page would lose its shape. */
-const PAGE_MAX = 2000;
-const sizeFaults = (field, text) => (String(text ?? '').trim().length
-  > PAGE_MAX ? [{ field, fault: `is over ${PAGE_MAX} characters` }] : []);
+/** The contract's sizes. Over one goes back for repair: nothing is
+ * ever cut. */
+const MAX = { heading: 120, english: 2000, arabic: 2000, gloss: 2000,
+  ctaLabel: 160, ctaLabelAr: 160, titleEn: 60, titleAr: 60,
+  descriptionEn: 160, descriptionAr: 160 };
+const sizeFaults = (parts) => Object.entries(MAX)
+  .filter(([k, n]) => String(parts[k] ?? '').trim().length > n)
+  .map(([k, n]) => ({ field: k, fault: `is over ${n} characters` }));
 
 function englishFaults(page, f) {
   return (a) => {
@@ -67,7 +68,7 @@ function englishFaults(page, f) {
     if (isHome(page) && a.heading !== f.concept.headline.en) {
       out.push({ field: 'heading', fault: 'is not the picked headline' });
     }
-    return [...out, ...sizeFaults('english', a.english),
+    return [...out, ...sizeFaults(a),
       ...shapeFaults(a.english, { heading: a.heading,
         home: isHome(page) }).map((x) => ({ field: 'english', fault: x }))];
   };
@@ -86,8 +87,7 @@ const arabicFaults = (f, page, en) => (a) => {
   }
   if (!/[\u0600-\u06FF]/.test(a.arabic ?? '')) out.push({ field: 'arabic',
     fault: 'holds no Arabic' });
-  return [...out, ...sizeFaults('arabic', a.arabic),
-    ...sizeFaults('gloss', a.gloss), ...arabicShape(page, en, a.arabic)
+  return [...out, ...sizeFaults(a), ...arabicShape(page, en, a.arabic)
       .map((x) => ({ field: 'arabic', fault: x }))];
 };
 
@@ -108,6 +108,7 @@ async function gated(ctx, f, step, en, ar) {
   return rebuilt(await gateOnce(ctx, step, lines, (back) => {
     const { gloss, ...shown } = rebuilt(back);
     return [...faultLines(copyFaults(shown, f)),
+      ...faultLines(sizeFaults(shown)),
       ...shapeFaults(shown.arabic, { count: sectionsOf(en.english),
         home: step === HOME_STEP })];
   }));
@@ -124,21 +125,16 @@ async function writePage(ctx, f, name) {
   return { name, en, ar: await gated(ctx, f, step, en, ar) };
 }
 
-function pageRow({ name, en, ar }, f, cuts) {
-  const cut = (v, max, field) => fit(v, max, cuts, `${name}.${field}`);
+function pageRow({ name, en, ar }, f) {
   const home = name.toLowerCase() === 'home';
-  return { heading: cut(en.heading, 120, 'heading'), path: slugOf(name),
+  const t = (v) => String(v).trim();
+  return { heading: t(en.heading), path: slugOf(name),
     purpose: `The ${name} page of the signed brief.`,
-    english: cut(en.english, 2000, 'english'),
-    arabic: cut(ar.arabic, 2000, 'arabic'),
-    gloss: cut(ar.gloss, 2000, 'gloss'),
-    callsToAction: [{ label: { en: cut(en.ctaLabel, 160, 'cta'),
-      ar: cut(ar.ctaLabelAr, 160, 'ctaAr') },
-    destination: /^contact/i.test(name) ? '/contact#form' : '/contact' }],
-    seo: { titleEn: cut(en.titleEn, 60, 'titleEn'),
-      descriptionEn: cut(en.descriptionEn, 160, 'descriptionEn'),
-      titleAr: cut(ar.titleAr, 60, 'titleAr'),
-      descriptionAr: cut(ar.descriptionAr, 160, 'descriptionAr') },
+    english: t(en.english), arabic: t(ar.arabic), gloss: t(ar.gloss),
+    callsToAction: [{ label: { en: t(en.ctaLabel), ar: t(ar.ctaLabelAr) },
+      destination: /^contact/i.test(name) ? '/contact#form' : '/contact' }],
+    seo: { titleEn: t(en.titleEn), descriptionEn: t(en.descriptionEn),
+      titleAr: t(ar.titleAr), descriptionAr: t(ar.descriptionAr) },
     evidence: home && f.concept.message ? ['c1'] : [] };
 }
 
@@ -154,13 +150,16 @@ export async function websiteCopy(order, given, ctx) {
     { ...given.concept.headline, ar: await headlineAr(ctx, given) } } };
   // every page at once; a failure waits for the others, so none is paid
   // for again on the next run
-  const done = await Promise.allSettled(f.pages.map((p) =>
+  const written = f.pages.filter((p) => !LEGAL.test(p));
+  const done = await Promise.allSettled(written.map((p) =>
     writePage(ctx, f, p)));
   const bad = done.filter((d) => d.status === 'rejected');
   if (bad.length > 0) throw new Error(bad.map((b) => b.reason.message)
     .join(' | '));
   const cuts = [];
-  const pages = done.map((d) => pageRow(d.value, f, cuts));
+  const byName = new Map(done.map((d) => [d.value.name, d.value]));
+  const pages = f.pages.filter((p) => !missingLegal(f, p)).map((p) =>
+    (LEGAL.test(p) ? legalRow(f, p) : pageRow(byName.get(p), f)));
   const body = { brief: { concept: fit(f.concept.centralIdea, 500, cuts,
     'brief.concept'), reader: fit(f.offerWords || f.sector, 500, cuts,
     'brief.reader'), singleAction: fit(f.action, 200, cuts,
@@ -170,5 +169,7 @@ export async function websiteCopy(order, given, ctx) {
     'Code checked every page: facts, live products, prices, names, AI '
     + 'mention, claims, UAE; Arabic passed the Arabic gate.' } };
   return { document: { envelope: envelopeOf('website-copy', order,
-    cuts.map((c) => openItem(c, 'copywriter'))), body } };
+    [...cuts.map((c) => openItem(c, 'copywriter')), ...f.pages
+      .filter((p) => missingLegal(f, p))
+      .map((p) => openItem(legalItem(p)))]), body } };
 }

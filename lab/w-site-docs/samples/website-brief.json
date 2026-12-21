@@ -31,7 +31,7 @@
       "name": "mubinflow-ae-site",
       "role": "owner",
       "date": "2026-12-22",
-      "proof": "typed \"yes\" at 2026-12-22T01:56:50.813+04:00 through the signoff command"
+      "proof": "typed \"yes\" at 2026-12-22T02:27:58.288+04:00 through the signoff command"
     },
     "openItems": [],
     "handOff": [],
@@ -42,8 +42,8 @@
       "audiences": [
         {
           "device": "Phone and desktop",
-          "need": "Sector-specific business systems (CRM and ERP) for UAE companies; eight products, two live (Marketing, Insurance Brokers), six coming soon. Buyers: owners and managers of small and mid-sized UAE businesses.",
-          "who": "Owners and managers of UAE businesses"
+          "need": "most business software sells separate modules; each product is a complete system for one sector, covering everything a business there needs, with smoother workflow and reporting and smart-tool connections; built for UAE businesses, Arabic and English; the client approves every piece of work and see…",
+          "who": "UAE businesses of every company size: small, mid-sized and large. Owners and managers decide."
         }
       ],
       "proof": []
@@ -79,7 +79,7 @@
         "role": "Approves on the order page"
       },
       "launchDate": {
-        "notGiven": "Not given: no signed document states a launch date."
+        "notGiven": "Not given as a date; the client wrote: No fixed date; after client approves the final preview"
       }
     },
     "limits": {
@@ -131,13 +131,13 @@
       {
         "action": "Read the text",
         "name": "Privacy",
-        "priority": "must",
+        "priority": "later",
         "purpose": "The Privacy page, as confirmed in the signed brief. Address /privacy. Screens: Privacy: heading and text; Contact action."
       },
       {
         "action": "Read the text",
         "name": "Terms",
-        "priority": "must",
+        "priority": "later",
         "purpose": "The Terms page, as confirmed in the signed brief. Address /terms. Screens: Terms: heading and text; Contact action."
       }
     ]

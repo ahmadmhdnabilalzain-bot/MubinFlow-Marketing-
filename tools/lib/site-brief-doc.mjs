@@ -3,6 +3,7 @@
 // document states reads "not given" with its reason: none is filled in
 // and the client is not asked for it.
 import { envelopeOf, fit, openItem } from './site-doc-frame.mjs';
+import { missingLegal } from './site-legal.mjs';
 import { slugOf } from './site-facts.mjs';
 
 const purposeOf = (name, f) => (name.toLowerCase() === 'home'
@@ -21,7 +22,8 @@ const pageRows = (f, cuts) => f.pages.map((name) => ({ name:
   fit(name, 80, cuts, 'pages.name'),
 purpose: fit(`${purposeOf(name, f)} Address ${slugOf(name)}. Screens: `
   + `${screensOf(name, f).join('; ')}.`, 300, cuts, `pages.${name}`),
-action: actionOf(name), priority: 'must' }));
+action: actionOf(name),
+priority: missingLegal(f, name) ? 'later' : 'must' }));
 
 const notGiven = (what) => ({ notGiven:
   `Not given: no signed document states ${what}.` });
@@ -34,17 +36,28 @@ target: typeof f.targetValue === 'number'
 baseline: { notKnown: 'Not known: no earlier figure is held.' },
 primary: true }];
 
-/** A launch date only as the signed intake writes it. */
-const launchOf = (f) => String(f.launch).match(/\d{4}-\d\d-\d\d/)?.[0]
-  ?? notGiven('a launch date');
+const DATE_GIVEN = new RegExp('^(?:(?:the )?launch(?: date)?(?: is)?'
+  + '(?: on)?:?\\s*)?(\\d{4}-\\d\\d-\\d\\d)\\.?$', 'i');
+
+/** A launch date only when the client gave it as the date; any other
+ * wording ("not before ...") is kept as words. */
+function launchOf(f) {
+  const said = String(f.launch ?? '').trim();
+  const date = DATE_GIVEN.exec(said)?.[1];
+  if (date) return date;
+  if (!said) return notGiven('a launch date');
+  return { notGiven: `Not given as a date; the client wrote: ${said}`
+    .slice(0, 300) };
+}
 
 export function websiteBrief(order, f) {
   const cuts = [];
   const person = { name: 'The client\'s own team',
     role: 'Approves on the order page' };
   const body = { goals: goalsOf(f), pages: pageRows(f, cuts),
-    audienceAndProof: { audiences: [{ who: fit(f.offer?.buyers
-      ?? 'Not stated in the signed brief: the client says who', 200),
+    audienceAndProof: { audiences: [{ who: fit(f.audience
+      || 'Not stated in the signed brief: the client says who', 200,
+    cuts, 'audience'),
     need: fit(f.offerWords || f.sector, 300),
     device: 'Phone and desktop' }], proof: [] },
     languages: { languages: ['English', 'Modern Standard Arabic'],
