@@ -970,7 +970,8 @@
         "checking": "Testing your site on phones and computers",
         "ready": "Your site is ready",
         "live": "Your site is live"
-      }
+      },
+      "yourTurn": "It is your turn. We carry on the moment you reply."
     },
     "help": {
       "open": "Need help?",

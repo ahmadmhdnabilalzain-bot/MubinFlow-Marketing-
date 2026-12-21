@@ -151,6 +151,14 @@ describe.each(["en", "ar"] as const)("the page parts in %s", (l) => {
         : "a little longer");
       expect(html).not.toMatch(/\b(fail|failed|error|late|delay)\b/i);
     });
+  it("says it is the client's turn, with no time left", async () => {
+    const f = { ...F, buildStarted: true };
+    const html = renderToStaticMarkup(await JobProgress({
+      rows: timelineOf(f), paid: true, progress: clockOf(f, { order: {
+        waiting: true, left: 38, slower: false } }) }));
+    expect(html).toContain(l === "ar" ? "حان دورك" : "It is your turn");
+    expect(html).not.toContain('data-testid="bar-left"');
+  });
   it("has no bar to wait on once the site is live", async () => {
     const f = { ...F, built: true, checked: true, live: true };
     const html = renderToStaticMarkup(await JobProgress({

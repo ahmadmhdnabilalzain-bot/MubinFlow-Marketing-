@@ -167,3 +167,4 @@ export {
   correlationOf, currentCorrelation, errorLine, idFrom, logError,
   newCorrelationId, withCorrelation, type LogLine,
 } from "./error-log";
+export { orderClockOf, type OrderClock } from "./order-clock";

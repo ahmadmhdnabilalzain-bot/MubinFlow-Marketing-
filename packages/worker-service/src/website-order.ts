@@ -20,6 +20,9 @@ import type { JobResult, OrderState } from "./types";
 
 export type OrderRecord = {
   step: string; since: string; done?: boolean;
+  /** When the step really began (the run's own clock), for the build
+   * bar's time left; `since` is the scheduler's tick time. */
+  began?: string;
   /** Closed by the scheduler after 30 silent days: no step runs. */
   closed?: boolean;
 };
@@ -119,7 +122,8 @@ async function one(e: JobEnv, row: JobRow, k: OrderKind, client: string,
     }
     if (rec === undefined || rec.step !== st.step) {
       await announce(e, k, client, order, st, at);
-      rec = { step: st.step, since: at };
+      rec = { step: st.step, since: at,
+        began: new Date((k.now ?? Date.now)()).toISOString() };
     }
     if (st.until !== undefined) {
       await e.records.put(k.record, rk, rec);
