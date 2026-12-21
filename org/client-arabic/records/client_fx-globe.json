@@ -1,0 +1,50 @@
+{
+ "version": 1,
+ "subject": "client:fx-globe",
+ "textHash": [
+  "c88f1e98781c9c884a8486e20b7145571ae9c552cceb4973b7fb",
+  "0cabb2c16bec"
+ ],
+ "lines": [
+  {
+   "id": "client.fx-globe.label",
+   "ar": "خريطة الإمارات مع دبابيس وأقواس بين إماراتها",
+   "en": [
+    "Map of the UAE with pins and arcs between its ",
+    "emirates"
+   ]
+  }
+ ],
+ "date": "2026-12-21T02:41:11.356Z",
+ "verdict": "held",
+ "heldBecause": [
+  "the arabic-editor seat did not answer: seat exited ",
+  "1: judging is held by the owner (4oj, 4ok): ",
+  "ensureReferences not run (no order named; only the ",
+  "owner lifts the hold); rules still unproven: (no ",
+  "owner lift: liftedBy)\n"
+ ],
+ "rounds": [
+  {
+   "n": 0,
+   "textHash": [
+    "c88f1e98781c9c884a8486e20b7145571ae9c552cceb4973b7fb",
+    "0cabb2c16bec"
+   ],
+   "engineFaults": [],
+   "tools": [
+    {
+     "tool": "languagetool",
+     "ran": true,
+     "findings": []
+    },
+    {
+     "tool": "camel",
+     "ran": true,
+     "findings": []
+    }
+   ],
+   "reviews": []
+  }
+ ]
+}

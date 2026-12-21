@@ -1,6 +1,7 @@
 import { describe, expect, it } from "vitest";
 import {
   MARKETING_INTAKE_SERVICES, MARKETING_SIGNUP_SERVICES,
+  marketingClientArabicShown,
 } from "@payroll/contract";
 import services from "../../../org/services.json";
 import { SERVICE_CHATS, chatRouteOf, serviceChat } from
@@ -25,7 +26,10 @@ describe("org/service-chats.json", () => {
   it("gives each service its names, EN and formal AR", () => {
     for (const s of SERVICE_CHATS) {
       expect(s.name.en.length).toBeGreaterThan(2);
-      expect(/[\u0600-\u06FF]/.test(s.name.ar)).toBe(true);
+      // Arabic once the group has a passing record, else the English.
+      if (marketingClientArabicShown("service-chats")) {
+        expect(/[\u0600-\u06FF]/.test(s.name.ar)).toBe(true);
+      } else expect(s.name.ar).toBe(s.name.en);
       expect(/\bAI\b/.test(s.name.en)).toBe(false);
     }
   });

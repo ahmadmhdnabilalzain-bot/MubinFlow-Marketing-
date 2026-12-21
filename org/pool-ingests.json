@@ -2227,96 +2227,17 @@
    "prefixChanged": []
   },
   {
-   "file": "skills/studio-catalogue/SKILL.md",
-   "sha": "6e429eddcfb309dd",
+   "file": "skills/web-blocks/placeable.md",
+   "sha": "a582f0ae09092c3b",
    "service": "website",
    "services": [
-    "website",
-    "social-content",
-    "social-campaigns"
-   ],
-   "segment": "craft",
-   "date": "2026-12-21",
-   "before": {
-    "1": 0,
-    "2": 3,
-    "3": 0,
-    "4": 0,
-    "5": 0,
-    "6": 0,
-    "7": 0,
-    "8": 0,
-    "10": 0
-   },
-   "after": {
-    "1": 0,
-    "2": 0,
-    "3": 0,
-    "4": 0,
-    "5": 0,
-    "6": 0,
-    "7": 0,
-    "8": 0,
-    "10": 0
-   },
-   "prefixChanged": [
-    "website",
-    "social-content",
-    "social-campaigns"
-   ]
-  },
-  {
-   "file": "skills/studio-catalogue/made.md",
-   "sha": "3eac6dfeefcc494a",
-   "service": "website",
-   "services": [
-    "website",
-    "social-content",
-    "social-campaigns"
-   ],
-   "segment": "craft",
-   "date": "2026-12-21",
-   "before": {
-    "1": 0,
-    "2": 3,
-    "3": 0,
-    "4": 0,
-    "5": 0,
-    "6": 0,
-    "7": 0,
-    "8": 0,
-    "10": 0
-   },
-   "after": {
-    "1": 0,
-    "2": 0,
-    "3": 0,
-    "4": 0,
-    "5": 0,
-    "6": 0,
-    "7": 0,
-    "8": 0,
-    "10": 0
-   },
-   "prefixChanged": [
-    "website",
-    "social-content",
-    "social-campaigns"
-   ]
-  },
-  {
-   "file": "skills/studio-catalogue/reel-summary.md",
-   "sha": "a3f891030b856e1f",
-   "service": "social-content",
-   "services": [
-    "social-content",
-    "social-campaigns"
+    "website"
    ],
    "segment": "rules",
    "date": "2026-12-21",
    "before": {
     "1": 0,
-    "2": 3,
+    "2": 17570,
     "3": 0,
     "4": 0,
     "5": 0,
@@ -2337,9 +2258,42 @@
     "10": 0
    },
    "prefixChanged": [
-    "website",
-    "social-content",
-    "social-campaigns"
+    "website"
+   ]
+  },
+  {
+   "file": "skills/web-blocks/scroll.md",
+   "sha": "f37cfcd7a2775c7b",
+   "service": "website",
+   "services": [
+    "website"
+   ],
+   "segment": "craft",
+   "date": "2026-12-21",
+   "before": {
+    "1": 0,
+    "2": 17570,
+    "3": 0,
+    "4": 0,
+    "5": 0,
+    "6": 0,
+    "7": 0,
+    "8": 0,
+    "10": 0
+   },
+   "after": {
+    "1": 0,
+    "2": 0,
+    "3": 0,
+    "4": 0,
+    "5": 0,
+    "6": 0,
+    "7": 0,
+    "8": 0,
+    "10": 0
+   },
+   "prefixChanged": [
+    "website"
    ]
   }
  ]

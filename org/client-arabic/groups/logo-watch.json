@@ -1,0 +1,16 @@
+{
+  "en": {
+    "brief-confirm": "confirm your brief",
+    "intake": "answer our questions about your business",
+    "payment": "complete your payment",
+    "pick": "pick your logo",
+    "review": "approve your logo kit or tell us what to change"
+  },
+  "ar": {
+    "brief-confirm": "تأكيد ملخص طلبك",
+    "intake": "الإجابة عن أسئلتنا حول نشاطك",
+    "payment": "إتمام الدفع",
+    "pick": "اختيار شعارك",
+    "review": "اعتماد حقيبة شعارك أو إخبارنا بما نغيّره"
+  }
+}

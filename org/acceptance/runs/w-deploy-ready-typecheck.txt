@@ -1,0 +1,287 @@
+Scope: 143 of 144 workspace projects
+packages/ai-visibility typecheck$ tsc --noEmit && tsc --noEmit -p tsconfig.node.json
+packages/arabic-nlp typecheck$ tsc --noEmit && tsc --noEmit -p tsconfig.node.json
+packages/asset-pipe typecheck$ tsc --noEmit && tsc --noEmit -p tsconfig.node.json
+packages/attribution typecheck$ tsc --noEmit
+packages/attribution typecheck: Done
+packages/audio-check typecheck$ tsc --noEmit && tsc --noEmit -p tsconfig.node.json
+packages/arabic-nlp typecheck: Done
+packages/captions typecheck$ tsc --noEmit && tsc --noEmit -p tsconfig.node.json
+packages/ai-visibility typecheck: Done
+packages/client-api typecheck$ tsc --noEmit
+packages/asset-pipe typecheck: Done
+packages/clv typecheck$ tsc --noEmit && tsc --noEmit -p tsconfig.node.json
+packages/audio-check typecheck: Done
+packages/connect-zernio typecheck$ tsc --noEmit && tsc --noEmit -p tsconfig.node.json
+packages/captions typecheck: Done
+packages/contract typecheck$ tsc --noEmit && tsc --noEmit -p tsconfig.node.json
+packages/connect-zernio typecheck: Done
+packages/copy-lint typecheck$ tsc --noEmit
+packages/clv typecheck: Done
+packages/embed-targets typecheck$ tsc --noEmit && tsc --noEmit -p tsconfig.node.json
+packages/client-api typecheck: Done
+packages/env-scenes typecheck$ tsc --noEmit
+packages/copy-lint typecheck: Done
+packages/experiment-stats typecheck$ tsc --noEmit && tsc --noEmit -p tsconfig.node.json
+packages/env-scenes typecheck: Done
+packages/field-library typecheck$ tsc --noEmit && tsc --noEmit -p tsconfig.node.json
+packages/embed-targets typecheck: Done
+packages/image-effects typecheck$ tsc --noEmit
+packages/experiment-stats typecheck: Done
+packages/image-score typecheck$ tsc --noEmit
+packages/image-effects typecheck: Done
+packages/layer-stack typecheck$ tsc --noEmit && tsc --noEmit -p tsconfig.node.json
+packages/image-score typecheck: Done
+packages/lift typecheck$ tsc --noEmit && tsc --noEmit -p tsconfig.node.json
+packages/field-library typecheck: Done
+packages/listening typecheck$ tsc --noEmit && tsc --noEmit -p tsconfig.node.json
+packages/lift typecheck: Done
+packages/lottie-kit typecheck$ tsc --noEmit
+packages/layer-stack typecheck: Done
+packages/mix-model typecheck$ tsc --noEmit && tsc --noEmit -p tsconfig.node.json
+packages/listening typecheck: Done
+packages/package-plan typecheck$ tsc --noEmit && tsc --noEmit -p tsconfig.node.json
+packages/lottie-kit typecheck: Done
+packages/proof-clinic typecheck$ tsc --noEmit
+packages/mix-model typecheck: Done
+packages/proof-gpu typecheck$ tsc --noEmit && tsc --noEmit -p tsconfig.node.json
+packages/package-plan typecheck: Done
+packages/scene-events typecheck$ tsc --noEmit
+packages/proof-clinic typecheck: Done
+packages/scene-kit typecheck$ tsc --noEmit && tsc --noEmit -p tsconfig.node.json
+packages/scene-events typecheck: Done
+packages/schema-ld typecheck$ tsc --noEmit
+packages/proof-gpu typecheck: Done
+packages/scroll-kit typecheck$ tsc --noEmit && tsc --noEmit -p tsconfig.node.json
+packages/scene-kit typecheck: Done
+packages/sdf-solids typecheck$ tsc --noEmit && tsc --noEmit -p tsconfig.node.json
+packages/scroll-kit typecheck: Done
+packages/shader-author typecheck$ tsc --noEmit && tsc --noEmit -p tsconfig.node.json
+packages/sdf-solids typecheck: Done
+packages/site-audit typecheck$ tsc --noEmit && tsc --noEmit -p tsconfig.node.json
+packages/shader-author typecheck: Done
+packages/site-booking typecheck$ tsc --noEmit && tsc --noEmit -p tsconfig.node.json
+packages/schema-ld typecheck: Done
+packages/site-judge typecheck$ tsc --noEmit && tsc --noEmit -p tsconfig.node.json
+packages/site-booking typecheck: Done
+packages/site-runtime typecheck$ tsc --noEmit && tsc --noEmit -p tsconfig.node.json
+packages/site-judge typecheck: Done
+packages/site-shaders typecheck$ tsc --noEmit && tsc --noEmit -p tsconfig.node.json
+packages/site-shaders typecheck: Done
+packages/site-shop typecheck$ tsc --noEmit && tsc --noEmit -p tsconfig.node.json
+packages/site-shop typecheck: Done
+packages/studio typecheck$ tsc --noEmit && tsc --noEmit -p tsconfig.node.json
+packages/site-runtime typecheck: Done
+packages/studio/three-d typecheck$ tsc --noEmit
+packages/studio/three-d typecheck: Done
+packages/topics typecheck$ tsc --noEmit && tsc --noEmit -p tsconfig.node.json
+packages/contract typecheck: Done
+packages/ui-micro typecheck$ tsc --noEmit
+packages/studio typecheck: Done
+packages/ui-motion typecheck$ tsc --noEmit
+packages/topics typecheck: Done
+packages/vector-kit typecheck$ tsc --noEmit
+packages/ui-motion typecheck: Done
+packages/video-tools typecheck$ tsc --noEmit && tsc --noEmit -p tsconfig.node.json
+packages/vector-kit typecheck: Done
+packages/watch typecheck$ tsc --noEmit && tsc --noEmit -p tsconfig.node.json
+packages/ui-micro typecheck: Done
+packages/watch typecheck: Done
+packages/video-tools typecheck: Done
+packages/site-audit typecheck: Done
+packages/ad-report typecheck$ tsc --noEmit && tsc --noEmit -p tsconfig.node.json
+packages/arabic-check typecheck$ tsc --noEmit
+packages/client-sdk typecheck$ tsc --noEmit
+packages/cloth-layer typecheck$ tsc --noEmit && tsc --noEmit -p tsconfig.node.json
+packages/arabic-check typecheck: Done
+packages/conversions typecheck$ tsc --noEmit && tsc --noEmit -p tsconfig.node.json
+packages/cloth-layer typecheck: Done
+packages/cursor-library typecheck$ tsc --noEmit && tsc --noEmit -p tsconfig.node.json
+packages/client-sdk typecheck: Done
+packages/delivery-profiles typecheck$ tsc --noEmit && tsc --noEmit -p tsconfig.node.json
+packages/cursor-library typecheck: Done
+packages/effects-stylise typecheck$ tsc --noEmit
+packages/conversions typecheck: Done
+packages/engine typecheck$ tsc --noEmit && tsc --noEmit -p tsconfig.node.json
+packages/effects-stylise typecheck: Done
+packages/feed-opt typecheck$ tsc --noEmit && tsc --noEmit -p tsconfig.node.json
+packages/feed-opt typecheck: Done
+packages/fx-blur-lens typecheck$ tsc --noEmit && tsc --noEmit -p tsconfig.node.json
+packages/fx-blur-lens typecheck: Done
+packages/fx-distort typecheck$ tsc --noEmit && tsc --noEmit -p tsconfig.node.json
+packages/fx-distort typecheck: Done
+packages/mockup-studio typecheck$ tsc --noEmit && tsc --noEmit -p tsconfig.node.json
+packages/delivery-profiles typecheck: Done
+packages/particle-form typecheck$ tsc --noEmit
+packages/particle-form typecheck: Done
+packages/proof-cafe typecheck$ tsc --noEmit && tsc --noEmit -p tsconfig.node.json
+packages/ad-report typecheck: Done
+packages/proof-law typecheck$ tsc --noEmit && tsc --noEmit -p tsconfig.node.json
+packages/proof-cafe typecheck: Done
+packages/proof-scroll typecheck$ tsc --noEmit && tsc --noEmit -p tsconfig.node.json
+packages/proof-law typecheck: Done
+packages/shader-library typecheck$ tsc --noEmit && tsc --noEmit -p tsconfig.node.json
+packages/shader-library typecheck: Done
+packages/site-editor typecheck$ tsc --noEmit && tsc --noEmit -p tsconfig.node.json
+packages/proof-scroll typecheck: Done
+packages/site-workspace typecheck$ tsc --noEmit && tsc --noEmit -p tsconfig.node.json
+packages/site-editor typecheck: Done
+packages/vectorise typecheck$ tsc --noEmit
+packages/vectorise typecheck: Done
+packages/video-fx typecheck$ tsc --noEmit
+packages/video-fx typecheck: Done
+packages/mockup-studio typecheck: Done
+packages/engine typecheck: Done
+packages/site-workspace typecheck: Done
+packages/arabic-gate typecheck$ tsc --noEmit && tsc --noEmit -p tsconfig.node.json
+packages/motion-html typecheck$ tsc --noEmit
+packages/edit typecheck$ tsc --noEmit && tsc --noEmit -p tsconfig.node.json
+packages/mockup-screen typecheck$ tsc --noEmit
+packages/edit typecheck: Done
+packages/scene-sequence typecheck$ tsc --noEmit
+packages/scene-sequence typecheck: Done
+packages/shader-extra typecheck$ tsc --noEmit && tsc --noEmit -p tsconfig.node.json
+packages/shader-extra typecheck: Done
+packages/motion-html typecheck: Done
+packages/mockup-screen typecheck: Done
+packages/arabic-gate typecheck: Done
+packages/edit-remote typecheck$ tsc --noEmit && tsc --noEmit -p tsconfig.node.json
+packages/text-presets typecheck$ tsc --noEmit
+packages/edit-remote typecheck: Done
+packages/text-presets typecheck: Done
+packages/marketing typecheck$ tsc --noEmit && tsc --noEmit -p tsconfig.node.json
+packages/site-check typecheck$ tsc --noEmit && tsc --noEmit -p tsconfig.node.json
+packages/site-look typecheck$ tsc --noEmit && tsc --noEmit -p tsconfig.node.json
+packages/site-look typecheck: Done
+packages/site-check typecheck: Done
+packages/marketing typecheck: Done
+packages/connect-crm typecheck$ tsc --noEmit && tsc --noEmit -p tsconfig.node.json
+packages/connect-email typecheck$ tsc --noEmit && tsc --noEmit -p tsconfig.node.json
+packages/connect-gbp typecheck$ tsc --noEmit && tsc --noEmit -p tsconfig.node.json
+packages/connect-google typecheck$ tsc --noEmit && tsc --noEmit -p tsconfig.node.json
+packages/connect-crm typecheck: Done
+packages/connect-linkedin typecheck$ tsc --noEmit && tsc --noEmit -p tsconfig.node.json
+packages/connect-gbp typecheck: Done
+packages/connect-meta typecheck$ tsc --noEmit && tsc --noEmit -p tsconfig.node.json
+packages/connect-google typecheck: Done
+packages/connect-pinterest typecheck$ tsc --noEmit && tsc --noEmit -p tsconfig.node.json
+packages/connect-email typecheck: Done
+packages/connect-shopify typecheck$ tsc --noEmit && tsc --noEmit -p tsconfig.node.json
+packages/connect-pinterest typecheck: Done
+packages/connect-snapchat typecheck$ tsc --noEmit && tsc --noEmit -p tsconfig.node.json
+packages/connect-shopify typecheck: Done
+packages/connect-threads typecheck$ tsc --noEmit && tsc --noEmit -p tsconfig.node.json
+packages/connect-meta typecheck: Done
+packages/connect-tiktok typecheck$ tsc --noEmit && tsc --noEmit -p tsconfig.node.json
+packages/connect-linkedin typecheck: Done
+packages/connect-whatsapp typecheck$ tsc --noEmit && tsc --noEmit -p tsconfig.node.json
+packages/connect-snapchat typecheck: Done
+packages/connect-wordpress typecheck$ tsc --noEmit && tsc --noEmit -p tsconfig.node.json
+packages/connect-threads typecheck: Done
+packages/connect-x typecheck$ tsc --noEmit && tsc --noEmit -p tsconfig.node.json
+packages/connect-tiktok typecheck: Done
+packages/connect-youtube typecheck$ tsc --noEmit && tsc --noEmit -p tsconfig.node.json
+packages/connect-whatsapp typecheck: Done
+packages/host-file typecheck$ tsc --noEmit && tsc --noEmit -p tsconfig.node.json
+packages/connect-wordpress typecheck: Done
+packages/host-pg typecheck$ tsc --noEmit && tsc --noEmit -p tsconfig.node.json
+packages/connect-x typecheck: Done
+packages/media-studio typecheck$ tsc --noEmit && tsc --noEmit -p tsconfig.node.json
+packages/connect-youtube typecheck: Done
+packages/public-provider typecheck$ tsc --noEmit && tsc --noEmit -p tsconfig.node.json
+packages/host-file typecheck: Done
+packages/runner typecheck$ tsc --noEmit && tsc --noEmit -p tsconfig.node.json
+packages/host-pg typecheck: Done
+packages/site-deploy typecheck$ tsc --noEmit && tsc --noEmit -p tsconfig.node.json
+packages/public-provider typecheck: Done
+packages/vision typecheck$ tsc --noEmit && tsc --noEmit -p tsconfig.node.json
+packages/runner typecheck: Done
+packages/web-read typecheck$ tsc --noEmit && tsc --noEmit -p tsconfig.node.json
+packages/media-studio typecheck: Done
+packages/site-deploy typecheck: Done
+packages/web-read typecheck: Done
+packages/vision typecheck: Done
+packages/domain-connect typecheck$ tsc --noEmit && tsc --noEmit -p tsconfig.node.json
+packages/eval-run typecheck$ tsc --noEmit && tsc --noEmit -p tsconfig.node.json
+packages/intake-reader typecheck$ tsc --noEmit && tsc --noEmit -p tsconfig.node.json
+packages/notify typecheck$ tsc --noEmit
+packages/notify typecheck: Done
+packages/queue typecheck$ tsc --noEmit && tsc --noEmit -p tsconfig.node.json
+packages/domain-connect typecheck: Done
+packages/reader-panel typecheck$ tsc --noEmit && tsc --noEmit -p tsconfig.node.json
+packages/eval-run typecheck: Done
+packages/rival-find typecheck$ tsc --noEmit && tsc --noEmit -p tsconfig.node.json
+packages/intake-reader typecheck: Done
+packages/site-blog typecheck$ tsc --noEmit && tsc --noEmit -p tsconfig.node.json
+packages/queue typecheck: Done
+packages/site-forms typecheck$ tsc --noEmit && tsc --noEmit -p tsconfig.node.json
+packages/rival-find typecheck: Done
+packages/stranger-test typecheck$ tsc --noEmit
+packages/reader-panel typecheck: Done
+packages/task-visitor typecheck$ tsc --noEmit && tsc --noEmit -p tsconfig.node.json
+packages/site-blog typecheck: Done
+packages/viewer-frames typecheck$ tsc --noEmit && tsc --noEmit -p tsconfig.node.json
+packages/stranger-test typecheck: Done
+packages/web-capture typecheck$ tsc --noEmit && tsc --noEmit -p tsconfig.node.json
+packages/site-forms typecheck: Done
+packages/task-visitor typecheck: Done
+packages/viewer-frames typecheck: Done
+packages/web-capture typecheck: Done
+packages/brand-kit typecheck$ tsc --noEmit && tsc --noEmit -p tsconfig.node.json
+packages/finish typecheck$ tsc --noEmit && tsc --noEmit -p tsconfig.node.json
+packages/media-gen typecheck$ tsc --noEmit && tsc --noEmit -p tsconfig.node.json
+packages/page-templates typecheck$ tsc --noEmit && tsc --noEmit -p tsconfig.node.json
+packages/brand-kit typecheck: Done
+packages/shop-read typecheck$ tsc --noEmit && tsc --noEmit -p tsconfig.node.json
+packages/media-gen typecheck: Done
+packages/viewer-av typecheck$ tsc --noEmit && tsc --noEmit -p tsconfig.node.json
+packages/page-templates typecheck: Done
+packages/finish typecheck: Done
+packages/shop-read typecheck: Done
+packages/viewer-av typecheck: Done
+packages/beat-gate typecheck$ tsc --noEmit && tsc --noEmit -p tsconfig.node.json
+packages/business-kit typecheck$ tsc --noEmit && tsc --noEmit -p tsconfig.node.json
+packages/depth-relight typecheck$ tsc --noEmit && tsc --noEmit -p tsconfig.node.json
+packages/email-build typecheck$ tsc --noEmit
+packages/email-build typecheck: Done
+packages/finish-editor typecheck$ tsc --noEmit
+packages/beat-gate typecheck: Done
+packages/ig-study typecheck$ tsc --noEmit && tsc --noEmit -p tsconfig.node.json
+packages/depth-relight typecheck: Done
+packages/library-mcp typecheck$ tsc --noEmit && tsc --noEmit -p tsconfig.node.json
+packages/business-kit typecheck: Done
+packages/logo-library typecheck$ tsc --noEmit
+packages/finish-editor typecheck: Done
+packages/pilot typecheck$ tsc --noEmit && tsc --noEmit -p tsconfig.node.json
+packages/logo-library typecheck: Done
+packages/signup typecheck$ tsc --noEmit && tsc --noEmit -p tsconfig.node.json
+packages/library-mcp typecheck: Done
+packages/social-templates typecheck$ tsc --noEmit && tsc --noEmit -p tsconfig.node.json
+packages/ig-study typecheck: Done
+packages/spec-cost typecheck$ tsc --noEmit && tsc --noEmit -p tsconfig.node.json
+packages/pilot typecheck: Done
+packages/ui-library typecheck$ tsc --noEmit
+packages/signup typecheck: Done
+packages/ui-library typecheck: Done
+packages/social-templates typecheck: Done
+packages/spec-cost typecheck: Done
+packages/pay-stripe typecheck$ tsc --noEmit && tsc --noEmit -p tsconfig.node.json
+packages/piece-make typecheck$ tsc --noEmit && tsc --noEmit -p tsconfig.node.json
+packages/piece-post typecheck$ tsc --noEmit && tsc --noEmit -p tsconfig.node.json
+packages/ig-fetch typecheck$ tsc --noEmit && tsc --noEmit -p tsconfig.node.json
+packages/ig-fetch typecheck: Done
+packages/worker-service typecheck$ tsc --noEmit && tsc --noEmit -p tsconfig.node.json
+packages/pay-stripe typecheck: Done
+packages/piece-post typecheck: Done
+packages/piece-make typecheck: Done
+packages/worker-service typecheck: Done
+packages/e2e-agency typecheck$ tsc --noEmit -p tsconfig.node.json
+packages/host-prod typecheck$ tsc --noEmit && tsc --noEmit -p tsconfig.node.json
+packages/social-chain typecheck$ tsc --noEmit && tsc --noEmit -p tsconfig.node.json
+packages/e2e-agency typecheck: Done
+packages/social-chain typecheck: Done
+packages/host-prod typecheck: Done
+apps/web typecheck$ tsc --noEmit
+packages/road typecheck$ tsc --noEmit && tsc --noEmit -p tsconfig.node.json
+apps/web typecheck: Done
+packages/road typecheck: Done

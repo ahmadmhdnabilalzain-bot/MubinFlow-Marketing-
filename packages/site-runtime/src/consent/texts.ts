@@ -1,7 +1,10 @@
 // Banner and panel wording, English and Arabic. Plain statements of
-// what each choice does; no claim about any law or standard.
-// ARABIC: written for layout and plain meaning; the attested-usage check
-// (LEDGER 4cx) is still pending.
+// what each choice does; no claim about any law or standard. The words
+// are lines of the gated store (group `consent`, LEDGER 4me): the
+// Arabic shows only once that group has a passing gate record; until
+// then the visitor reads the English.
+import { clientLine } from "../../../../org/client-arabic/lines";
+
 export interface Row { title: string; description: string }
 export interface Texts {
   dir: "ltr" | "rtl";
@@ -12,52 +15,23 @@ export interface Texts {
     Row>;
 }
 
-export const EN: Texts = {
-  dir: "ltr",
-  title: "Your choice about cookies",
-  description: "We use cookies the site needs to work. With your "
-    + "agreement we also measure visits and show relevant adverts. "
-    + "Nothing else runs until you choose.",
-  acceptAll: "Accept all", rejectAll: "Reject all",
-  manage: "Manage choices", prefsTitle: "Cookie choices",
-  save: "Save my choices", close: "Close", accept: "Accept all",
-  rows: {
-    necessary: { title: "Needed for the site",
-      description: "Keeps the site working and remembers this choice. "
-        + "Always on." },
-    analytics: { title: "Measuring visits",
-      description: "Counts visits and pages so we can improve the "
-        + "site." },
-    marketing: { title: "Adverts",
-      description: "Lets us measure our adverts and show you relevant "
-        + "ones, including by sending sign-up and purchase events to "
-        + "advertising platforms." },
-    preferences: { title: "Your settings",
-      description: "Remembers choices such as language." },
-  },
-};
+type L = "en" | "ar";
+const t = (key: string, l: L): string => clientLine(`consent.${key}`)[l];
+const row = (r: string, l: L): Row => ({
+  title: t(`${r}.title`, l), description: t(`${r}.description`, l) });
 
-export const AR: Texts = {
-  dir: "rtl",
-  title: "خيارك بشأن ملفات تعريف الارتباط",
-  description: "نستخدم ملفات تعريف الارتباط اللازمة لعمل الموقع. "
-    + "وبموافقتك نقيس الزيارات ونعرض إعلانات مناسبة. "
-    + "لا يعمل شيء آخر حتى تختار.",
-  acceptAll: "قبول الكل", rejectAll: "رفض الكل",
-  manage: "إدارة الخيارات", prefsTitle: "خيارات ملفات تعريف الارتباط",
-  save: "حفظ خياراتي", close: "إغلاق", accept: "قبول الكل",
-  rows: {
-    necessary: { title: "لازمة لعمل الموقع",
-      description: "تُبقي الموقع يعمل وتحفظ هذا الاختيار. مفعّلة دائماً." },
-    analytics: { title: "قياس الزيارات",
-      description: "تحصي الزيارات والصفحات لنحسّن الموقع." },
-    marketing: { title: "الإعلانات",
-      description: "تتيح لنا قياس إعلاناتنا وعرض إعلانات مناسبة لك، "
-        + "ومنها إرسال أحداث التسجيل والشراء إلى منصات الإعلان." },
-    preferences: { title: "إعداداتك",
-      description: "تحفظ خيارات مثل اللغة." },
-  },
-};
+const build = (l: L): Texts => ({
+  dir: l === "ar" ? "rtl" : "ltr",
+  title: t("title", l), description: t("description", l),
+  acceptAll: t("acceptAll", l), rejectAll: t("rejectAll", l),
+  manage: t("manage", l), prefsTitle: t("prefsTitle", l),
+  save: t("save", l), close: t("close", l), accept: t("accept", l),
+  rows: { necessary: row("necessary", l), analytics: row("analytics", l),
+    marketing: row("marketing", l), preferences: row("preferences", l) },
+});
+
+export const EN: Texts = build("en");
+export const AR: Texts = build("ar");
 
 export const TEXTS = { en: EN, ar: AR } as const;
 export type Lang = keyof typeof TEXTS;

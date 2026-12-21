@@ -1,0 +1,22 @@
+{
+  "unit": "cap-web-adapt",
+  "branch": "claude/cap-web-adapt",
+  "sha": "ff98e91f",
+  "date": "2026-12-21",
+  "ledger": [
+    "4vy"
+  ],
+  "checks": [
+    {
+      "cmd": "node --test tools/web-b-adapters.test.mjs (and media)",
+      "output": "org/acceptance/runs/cap-web-adapt-tests.txt"
+    }
+  ],
+  "live": "docs/verification/web-adapt.txt",
+  "visual": false,
+  "review": "lead 2026-12-21: re-ran checks, read report and diff; merged",
+  "gaps": [
+    "ar-viewer, msdf-text, audio-bed rows stay open (no order input)"
+  ],
+  "status": "done"
+}

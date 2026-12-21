@@ -3,7 +3,8 @@
 // for any scheduling tool, and is told plainly that the agency does not
 // post them. A zip of stored entries, no dependency.
 import { crc32 } from "node:zlib";
-import lines from "../../../../org/social-client-lines.json";
+import { marketingClientArabicShown, marketingClientLine }
+  from "@payroll/contract";
 
 export type ContentPiece = {
   /** The day the piece is meant for, `YYYY-MM-DD`. */
@@ -25,18 +26,20 @@ const safe = (s: string) => s.toLowerCase().replace(/[^a-z0-9]+/g, "-")
 const cell = (s: string) => `"${s.replace(/"/g, '""').replace(/\r?\n/g,
   " ")}"`;
 
-type Both = { en: string | string[]; ar: string | string[] };
-const G = lines.guide as unknown as Record<string, Both>;
-const part = (k: string, l: "en" | "ar") => [G[k]![l]].flat().join("");
+const part = (k: string, l: "en" | "ar") =>
+  marketingClientLine(`social.guide.${k}`)[l];
 
 /** How to use the package, in English and then in Arabic (4rs): what
- * is inside, the three steps to use a post, and that we do not post. */
+ * is inside, the three steps to use a post, and that we do not post.
+ * The Arabic follows once its group has its gate record (4me); until
+ * then the guide is the English alone. */
 export function usageGuide(): string {
   const one = (l: "en" | "ar") => [part("title", l), "",
     part("inside", l) + ":", `- ${part("folders", l)}`,
     `- ${part("schedule", l)}`, `- ${part("standin", l)}`, "",
     part("steps_title", l) + ":", part("step1", l), part("step2", l),
     part("step3", l), "", part("own", l), part("changes", l)].join("\n");
+  if (!marketingClientArabicShown("social")) return `${one("en")}\n`;
   return `${one("en")}\n\n${"=".repeat(40)}\n\n${one("ar")}\n`;
 }
 
