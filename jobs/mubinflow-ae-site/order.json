@@ -242,6 +242,30 @@
       "decidedBy": null,
       "costUsd": 0,
       "orderFileVersion": 1
+    },
+    {
+      "artifact": "website-concept",
+      "role": "creative-director",
+      "kind": "make",
+      "model": "claude-sonnet-5-5",
+      "round": 2,
+      "files": [
+        "jobs/mubinflow-ae-site/docs/website-concept.json"
+      ],
+      "findings": 0,
+      "points": [],
+      "returns": 2,
+      "decidedBy": null,
+      "done": true,
+      "started": "2026-12-21T17:55:52.951+04:00",
+      "finished": "2026-12-21T18:09:11.239+04:00",
+      "costUsd": 5.5326298000000005,
+      "orderFileVersion": 1,
+      "reviewFile": "jobs/mubinflow-ae-site/docs/website-concept-review-2.md",
+      "reviewFiles": [
+        "jobs/mubinflow-ae-site/docs/website-concept-review-1.md",
+        "jobs/mubinflow-ae-site/docs/website-concept-review-2.md"
+      ]
     }
   ],
   "sent": [],
@@ -791,11 +815,29 @@
       "decidedBy": "account-manager",
       "via": "make",
       "at": "2026-12-20T11:23:13.081+04:00"
+    },
+    {
+      "kind": "approval",
+      "artifact": "website-concept",
+      "seat": "creative-director",
+      "decidedBy": "creative-director",
+      "via": "make",
+      "at": "2026-12-21T18:09:11.239+04:00"
     }
   ],
   "standIn": {
     "file": "jobs/mubinflow-ae-site/docs/client-brief.json",
     "by": "lead"
   },
-  "judgeBy": "owner"
+  "judgeBy": "owner",
+  "barTest": {
+    "oursWins": null,
+    "rounds": 1,
+    "retried": false,
+    "path": "create-edit",
+    "reasons": [],
+    "narrow": [
+      4
+    ]
+  }
 }
