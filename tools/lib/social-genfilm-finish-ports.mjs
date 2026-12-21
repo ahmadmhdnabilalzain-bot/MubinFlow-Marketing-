@@ -26,7 +26,7 @@ export async function finishPorts(o = {}) {
   const ln = await mod('packages/edit/src/loudnorm.ts');
   const pr = await mod('packages/edit/src/probe.ts');
   return { distance: s.distance, matchGrade: g.matchGrade,
-    look: (file, secs) => lk.measureSpan(file, 0, secs ?? 4),
+    shotLook: (file, secs) => lk.measureSpan(file, 0, secs ?? 4),
     async applyGrade(file, grade, out) {
       const vf = g.gradeFilter(grade);
       ffmpeg(['-i', file, ...(vf ? ['-vf', `${vf},format=yuv420p`] : []),

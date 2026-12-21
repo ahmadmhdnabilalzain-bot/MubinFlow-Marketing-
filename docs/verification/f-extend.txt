@@ -1,0 +1,58 @@
+f-extend: a shot continues the shot before through extend-video
+(row video-a.higgsfield.parity-t08-extend-clip; plan unit f-extend)
+Run: 21 December 2026. Free: fake doors and ffmpeg lavfi clips, no fal
+call, no model call, no real order, spend USD 0.00. Nothing here calls a
+result good (4tr).
+
+Before: a silent shot after a shot always started from the last frame of
+the one before; the model's extend-video function was built and no film
+key asked for it.
+
+Change: tools/lib/social-genfilm-extend.mjs.
+- `shots[].extends: true` (a silent shot after the first): the shot is
+  planned as extend-video (`start: "extend"`) and the door is sent the
+  film before as its source, with its length, and no start frame. The
+  port builds the call with planShotOp (social-genfilm-ports.mjs): the
+  source is the upload `video_url`, no ratio is sent (the function
+  takes none), and the price counts the source's seconds as fal bills
+  them (new seconds + source seconds, 5 s + 4 s = USD 0.45 at 480p).
+- the shot before an extension is written to end still moving
+  (media-gen's "extension-anchor" ending, checked for drift in the reach
+  cases); the extending scene says the move, lens and light carry on.
+- refused in words before any call: the first shot extends, a spoken
+  shot extends, an extension with tagged pictures or an end frame, a
+  value other than true. The new seconds are shots like any other, so
+  the film's 14 s cap holds (8 s + 8 s is refused with or without
+  `extends`). LIMITS are not raised.
+- what the model returns is measured, not assumed: a file about as long
+  as the source and the new seconds together holds the source, which
+  then leaves the join (no second is shown twice); the film record names
+  `extension`: the shots, the cap, the measured length and `withinCap`.
+- the writer's tool and the order's schema take `extends`; the playbook
+  tells the writer.
+
+Tests (each fails without the change: 7 of 9 fail on the base files):
+  tools/social-genfilm-extend.test.mjs  9 cases
+  tools/social-genfilm-reach.test.mjs   two cases ("f-extend": an order
+    reaches the door with the source; the real planner takes
+    extend-video, bills the source, refuses a start frame)
+Run: node --import tsx lab/parity/video-a/f-extend/proof.mts
+Output (the real ffmpeg joins and measures; the doors are fake):
+
+=== the extension holds its source (as long as both) ===
+  planned alibaba/happy-wan/extend-video: uploads video_url; 5 s source + 4 s new = 450000 millionths of a dollar
+  joined: p1-s2.mp4
+  s1 fn=image-to-video start=plate extends=false holdsSource=n/a
+  s2 fn=extend-video start=extend extends=true holdsSource=true
+  film: 9.01 s measured by ffprobe (asked 9 s; the cap is 14 s)
+  extension record: {"shots":["s2"],"capSeconds":14,"lengthMs":9009,"withinCap":true,"absorbed":["s1"]}
+
+=== the extension is the new seconds only ===
+  planned alibaba/happy-wan/extend-video: uploads video_url; 5 s source + 4 s new = 450000 millionths of a dollar
+  joined: p1-s1.mp4 + p1-s2.mp4
+  s1 fn=image-to-video start=plate extends=false holdsSource=n/a
+  s2 fn=extend-video start=extend extends=true holdsSource=false
+  film: 9.03 s measured by ffprobe (asked 9 s; the cap is 14 s)
+  extension record: {"shots":["s2"],"capSeconds":14,"lengthMs":9032,"withinCap":true,"absorbed":[]}
+
+fal calls made: 0
