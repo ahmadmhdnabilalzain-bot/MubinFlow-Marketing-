@@ -12,7 +12,8 @@ import {
   vapidOf, webPushPort, type NotifyDeps, type PushPort,
 } from "@payroll/marketing-notify";
 import {
-  runJobs, serviceSettings, type JobPorts, type SchedulePorts,
+  insightsFromSchedule, runJobs, serviceSettings, type JobPorts,
+  type SchedulePorts,
   type SocialOrderPorts,
 } from "@payroll/marketing-worker-service";
 import type { ProdHost } from "./build";
@@ -131,7 +132,8 @@ export function jobsEnv(h: ProdHost, w: RunnerWiring, owner: string) {
   const orders = { ...(w.order ? { websiteOrders: websiteOrders(h,
     w.order) } : {}), ...(w.search ? { searchOrders: { ...w.search.ports,
     rules: w.search.rules } } : {}),
-  ...(w.schedule ? { scheduleOrders: w.schedule } : {}) };
+  ...(w.schedule ? { scheduleOrders: w.schedule,
+    insightsSync: insightsFromSchedule(w.schedule) } : {}) };
   return { host: serviceHost(h), records: pgRecords(h.db, h.time.iso),
     ports: { ...serviceJobs(h, w.social), ...orders, ...w.jobs } as JobPorts,
     settings: serviceSettings(), owner };

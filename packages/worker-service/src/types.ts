@@ -86,6 +86,9 @@ export interface JobPorts {
   /** The scheduling and campaigns orders of a client (LEDGER 4rw);
    * absent: none are run. */
   scheduleOrders?: import("./schedule-order").SchedulePorts;
+  /** The account's best hours, read daily from Zernio (LEDGER 4wm);
+   * absent: the calendar keeps its starting hours. */
+  insightsSync?: import("./social-insights").InsightsPorts;
   /** The ads management orders (LEDGER 4un): the machine, the daily
    * run and the month's report read these doors; absent: none run. */
   adsOrders?: import("./ads-ports").AdsPorts;

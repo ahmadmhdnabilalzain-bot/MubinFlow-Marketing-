@@ -13,6 +13,8 @@ export type FakeZernio = { http: Http;
     spent: number; body: Record<string, unknown> }>;
   /** Totals the analytics answer gives for a range, by `from` date. */
   totals: Map<string, Totals>;
+  /** The slots `/analytics/best-time` answers, by platform. */
+  bestTime: Map<string, unknown[]>;
   /** What the insights answer gives for a campaign's day. */
   insights: Map<string, { clicks: number; impressions: number }>;
   /** What was PUT to the upload address: type, size, and any auth. */
@@ -28,6 +30,7 @@ export function fakeZernio(accounts: LinkedAccount[]): FakeZernio {
   const totals = new Map<string, Totals>();
   const insights = new Map<string, { clicks: number;
     impressions: number }>();
+  const bestTime = new Map<string, unknown[]>();
   const profiles = new Map<string, string>();
   const uploads: FakeZernio["uploads"] = new Map();
   const tiktokInfo = { privacyLevels: ["PUBLIC_TO_EVERYONE"],
@@ -74,6 +77,8 @@ export function fakeZernio(accounts: LinkedAccount[]): FakeZernio {
       posts.set(key, { id, status: "scheduled" });
       return { status: 201, body: posts.get(key) };
     }
+    if (path === "/analytics/best-time") return { status: 200, body: {
+      slots: bestTime.get(u.searchParams.get("platform") ?? "") ?? [] } };
     if (path === "/analytics/dashboard") return { status: 200, body: {
       totals: totals.get(u.searchParams.get("fromDate") ?? "") ?? {} } };
     if (path === "/ads/campaigns") {
@@ -96,6 +101,7 @@ export function fakeZernio(accounts: LinkedAccount[]): FakeZernio {
     return { status: 404, body: null };
   };
   return { http, calls, posts, campaigns, totals, uploads, insights,
+    bestTime,
     failNext: (p, s) => { fails.set(p, s); } };
 }
 

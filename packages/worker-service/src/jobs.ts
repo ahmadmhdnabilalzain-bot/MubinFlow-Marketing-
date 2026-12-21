@@ -7,6 +7,7 @@ import { logoJobs } from "./logo-ports";
 import { scheduleJobs } from "./schedule-order";
 import { ADS_JOBS } from "./ads-jobs";
 import { socialOrderJobs } from "./social-order";
+import { insightsJobs } from "./social-insights";
 import { orderJobs } from "./website-order";
 import { searchJobs } from "./search-jobs";
 import {
@@ -166,7 +167,8 @@ export async function runJobs(e: JobEnv, client: string, at: string):
       const run = row.id === "logo-order" ? logoJobs
         : row.id === "search-order" ? searchJobs
           : row.id === "social-order" ? socialOrderJobs
-            : row.id === "schedule-order" ? scheduleJobs
+            : row.id === "social-insights" ? insightsJobs
+              : row.id === "schedule-order" ? scheduleJobs
               : ADS_JOBS[row.id] ?? orderJobs;
       out.push(...await run(e, row, client, at, zone));
       continue;

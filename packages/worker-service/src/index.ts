@@ -56,7 +56,10 @@ export {
   BEFORE_PAYMENT, earliestFirstDay, firstDayFault, floorOf, GULF, mixOf,
   timeLabel, type Mix,
 } from "./social-calendar";
-export { bestHoursOf, INSIGHTS } from "./social-insights";
+export {
+  bestHoursOf, insightsFromSchedule, insightsJobs, INSIGHTS,
+  type InsightsPorts,
+} from "./social-insights";
 export { FIRST_DAY } from "./social-first-day";
 export { SPLIT, splitOf, withSplit } from "./social-split";
 export { progressOf, type Making, type Progress } from "./social-window";
@@ -143,3 +146,4 @@ export {
 export type * from "./ads-ports";
 export { applyLook, isLook, lookOnPng, lookPort } from "./social-look";
 export type { PicturePipe } from "./social-look";
+export { DEFAULT_PER_HOUR, queueLoad } from "./social-load";
