@@ -15,6 +15,8 @@ import {
 } from "./search-report";
 import { fixApplies, fixRun, type FixDoors, type FixState }
   from "./search-fix-step";
+import { startWeekly, type WeeklyPorts, type WeeklyState }
+  from "./search-weekly";
 import {
   changeSetOf, packFiles, setProblems, unwritten,
   type Approval, type ChangeSet, type FindingIn,
@@ -71,6 +73,8 @@ export type SearchOrder = {
   zip?: { name: string; paths: string[] };
   /** The fixes of the client's own WordPress, and where they stand. */
   fix?: FixState;
+  /** The four weekly notes of a monthly order (S18). */
+  weekly?: WeeklyState;
   /** Closed by the scheduler after 30 silent days (4rg). */
   closed?: boolean; attempts: Record<string, number>; log: string[];
 };
@@ -104,6 +108,8 @@ export interface SearchPorts {
    * the set is made again from the findings. */
   revise?(set: ChangeSet, notes: string[]): Promise<ChangeSet>;
   report?(order: SearchOrder): Promise<string>;
+  /** Reads Search Console for one week's days (the weekly note). */
+  week?: WeeklyPorts["week"];
   /** Reads the month's figures for the report: Search Console when the
    * client has connected it, and the AI-answer check, capped by the
    * plan. Absent: the report shows no figure and says so. */
@@ -185,6 +191,7 @@ async function run(o: SearchOrder, s: Step, p: SearchPorts, at: string,
     const z = deliveryZip(o.pack);
     await p.storeZip?.(o, z.name, z.bytes);
     o.zip = { name: z.name, paths: z.paths };
+    startWeekly(o, at);
     await p.tell?.(o, `search/${o.id}/delivery`, "stage",
       searchLine("delivery"), at, searchPreviewLink(o));
   } else if (s.id === "monthly-report") {

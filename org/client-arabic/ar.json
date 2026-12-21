@@ -1210,5 +1210,43 @@
     "state.rolledBack": "أُعيدت كما كانت",
     "state.check": "يُرجى مراجعة موقعك",
     "state.rollbackAsked": "جارٍ إعادة التعديلات"
+  },
+  "search-weekly": {
+    "title": [
+      "‏تحديثك الأسبوعي للبحث: الأسبوع {n} من {weeks}، من {from} إلى {to}"
+    ],
+    "gsc.read": [
+      "‏Google Search Console، من {from} إلى {to}: {clicks} نقرة، ",
+      "و{impressions} ظهور، ومتوسط الترتيب {position}."
+    ],
+    "gsc.readNoPosition": [
+      "‏Google Search Console، من {from} إلى {to}: {clicks} نقرة، ",
+      "و{impressions} ظهور. لم يُبلَّغ عن متوسط الترتيب."
+    ],
+    "gsc.empty": [
+      "‏Google Search Console، من {from} إلى {to}: لم يظهر موقعك ",
+      "في أي بحث هذا الأسبوع."
+    ],
+    "gsc.none": [
+      "لم تُسجَّل أي أرقام للبحث هذا الأسبوع لأن Google Search ",
+      "Console غير مربوط بحسابك. اربطه من حسابك وسيتضمنها تحديث ",
+      "الأسبوع القادم."
+    ],
+    "gsc.failed": [
+      "‏Google Search Console مربوط لكن تعذّرت قراءته هذا الأسبوع، ",
+      "لذلك لا تُعرض أي أرقام. سنحاول مجددًا الأسبوع القادم."
+    ],
+    "before.read": [
+      "‏الأسبوع السابق، Google Search Console، من {from} إلى {to}: ",
+      "{clicks} نقرة، و{impressions} ظهور، ومتوسط الترتيب {position}."
+    ],
+    "before.readNoPosition": [
+      "‏الأسبوع السابق، Google Search Console، من {from} إلى {to}: ",
+      "{clicks} نقرة، و{impressions} ظهور."
+    ],
+    "source": [
+      "كل رقم هنا هو ما أبلغ عنه Google Search Console. لا شيء ",
+      "مقدَّر."
+    ]
   }
 }

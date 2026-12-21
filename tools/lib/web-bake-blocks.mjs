@@ -12,6 +12,7 @@ import { parseMounts, plainOf, schemaTools } from './web-mounts.mjs';
 import { bakeMockup, digest } from './web-bake-clip.mjs';
 import { decodeEntities } from './html-entities.mjs';
 import { bakeEmbed, bakeSequence, bakeShaderLoop } from './web-bake-gen.mjs';
+import { bakeMockupStill, MOCKUP_STILLS_MAX } from './web-bake-still.mjs';
 
 const ROOT = path.resolve(path.dirname(new URL(import.meta.url).pathname),
   '..', '..');
@@ -34,7 +35,8 @@ const run = (cmd, args, opt) => {
 export const BAKES = { 'stylise-picture': 'a picture and an SVG',
   'video-fx-clip': 'a clip', 'mockup-screen-clip': 'a clip',
   'scene-sequence': 'a clip', 'shader-author-loop': 'a clip',
-  'embed-target': 'the files of one target, linked' };
+  'embed-target': 'the files of one target, linked',
+  'mockup-still': 'a picture', 'image-look': 'a picture' };
 export const BAKED_VIDEO = 'baked-video';
 /** Each mockup bake starts its own Chromium (software WebGL) and plays
  * the recording on a device: measured here at about 6.2 s a bake, one
@@ -86,6 +88,37 @@ async function bakeStylise({ props, m, dir, files }) {
     + 'height:auto">', files: [`${name}.png`] };
 }
 
+/** image-look (T06): one of the 84 looks on a picture of the order,
+ * mixed with the original by `strength`. The page gets a baked PNG; the
+ * order's own picture stays under it for a reader without <picture>. */
+async function bakeLook({ props, m, dir, files }) {
+  const img = /<img\b[^>]*\bsrc="([^"]+)"[^>]*>/i.exec(m.inner);
+  if (!img) return { faults: ['image-look: the fallback must hold the '
+    + 'order\'s picture as <img src="..." alt="...">'] };
+  const bad = own(img[1], files, 'image-look', 'img src');
+  if (bad) return { faults: [bad] };
+  const alt = decodeEntities(/\balt="([^"]+)"/i.exec(img[0])?.[1] ?? '');
+  if (!alt) return { faults: ['image-look: the <img> needs the client\'s '
+    + 'own alt text'] };
+  const fx = await pk('image-effects');
+  const src = path.join(dir, img[1].replace(/^\//, ''));
+  const r = raster(src, fx.marketingFromRgba8);
+  const out = fx.marketingRender(props.look, r).raster;
+  const k = props.strength;
+  if (out.width === r.width && out.height === r.height && k < 1) {
+    for (let i = 0; i < out.data.length; i++) {
+      out.data[i] = r.data[i] + (out.data[i] - r.data[i]) * k;
+    }
+  }
+  const name = `baked/look-${sha(props.look, k, digest(src), r.width)}`;
+  fs.mkdirSync(path.join(dir, 'baked'), { recursive: true });
+  fs.writeFileSync(path.join(dir, `${name}.png`), fx.marketingPng(out));
+  return { html: `<picture><source srcset="${name}.png"><img src="${
+    esc(img[1])}" alt="${esc(alt)}" width="${out.width}" height="${
+    out.height}" style="max-width:100%;height:auto"></picture>`,
+  files: [`${name}.png`] };
+}
+
 /** The first frame of a clip as a still, so a page that never plays it
  * (reduced motion, no script) still shows the picture. */
 const poster = (mp4, jpg) => run('ffmpeg', ['-v', 'error', '-y', '-i', mp4,
@@ -121,7 +154,8 @@ const MAKERS = { 'stylise-picture': bakeStylise,
   'mockup-screen-clip': (a) => bakeMockup({ ...a,
     words: plainOf(a.m.inner) }),
   'scene-sequence': bakeSequence, 'shader-author-loop': bakeShaderLoop,
-  'embed-target': bakeEmbed };
+  'embed-target': bakeEmbed, 'mockup-still': bakeMockupStill,
+  'image-look': bakeLook };
 const GONE = /\sdata-mf-(block|props)\s*=\s*("[^"]*"|'[^']*')/gi;
 const attrsOf = (open) => open.replace(GONE, '');
 
@@ -136,6 +170,10 @@ export async function bakeAll(html, ctx, cat) {
   if (clips > MOCKUP_BAKES_MAX) return { html, baked, faults: [`the page `
     + `places ${clips} mockup-screen-clip blocks; ${MOCKUP_BAKES_MAX} is `
     + 'the most (each one is baked in its own browser, about 6 seconds)'] };
+  const stills = mounts.filter((x) => x.id === 'mockup-still').length;
+  if (stills > MOCKUP_STILLS_MAX) return { html, baked, faults: [`the page `
+    + `places ${stills} mockup-still blocks; ${MOCKUP_STILLS_MAX} is the `
+    + 'most (each one is baked in its own browser, about 6 seconds)'] };
   let out = html;
   const t = await schemaTools();
   for (const m of mounts.reverse()) {

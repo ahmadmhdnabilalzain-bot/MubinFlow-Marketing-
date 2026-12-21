@@ -6,7 +6,9 @@ measured.
 
 ## What was upgraded (from git)
 
-54 commits touched the pool's map, scope, cards or door in the last day:
+55 commits touched the pool's map, scope, cards or door in the last day:
+- f-refs: place, second character, tagged references and end frames in the
+  film ask (rows T03, T04, T05)
 - f-grammar: film scenes get a camera move, lens and light; hollow words
   refused (row T01)
 - Regenerate pool ingests after the merge
@@ -20,13 +22,12 @@ measured.
 - Regenerate after merging six units
 - Split the proposal step: proposal-draft (scope) then costed proposal after
   cost-model
-- Regenerate after gap-cursors and gap-ban-fit-a
 
-Ingest journal: 33 ingests on 2026-12-20, 2026-12-21.
+Ingest journal: 32 ingests on 2026-12-20, 2026-12-21.
 
 ## What it includes
 
-4448 sources, 24561 KB.
+4448 sources, 24563 KB.
 
 | segment | sources | size |
 | --- | --- | --- |
@@ -35,7 +36,7 @@ Ingest journal: 33 ingests on 2026-12-20, 2026-12-21.
 | taste | 76 | 224 KB |
 | studies | 2502 | 12487 KB |
 | review-bar | 233 | 1231 KB |
-| order-steps | 48 | 335 KB |
+| order-steps | 48 | 337 KB |
 
 - rules: Ban lists, standards and owner rules binding every output
 - craft: How the work is made: playbooks, frameworks, matrices
@@ -46,7 +47,7 @@ Ingest journal: 33 ingests on 2026-12-20, 2026-12-21.
 
 ## Common knowledge copied into it
 
-1776 sources (10530 KB) are common to every service and copied into this one;
+1776 sources (10532 KB) are common to every service and copied into this one;
 2360 (12411 KB) are shared with some services; 312 (1633 KB) are this
 service's own.
 - docs/standards/judge-standards.md (146 KB)
@@ -60,7 +61,7 @@ service's own.
 The door: every call of the service carries 45 rule and order-step files
 whole, then the map of the six segments, as one stable prefix before the cache
 boundary. Maker, reviewer, judge and chat seats carry the same prefix.
-Rule cards: 117 cards of 97 owner rules (10788 characters) bind this service;
+Rule cards: 137 cards of 97 owner rules (13152 characters) bind this service;
 the doors carry the cards.
 Retrieval: the passages that match the task ride in the message, after the
 cached prefix; a seat with a shell may open a segment or read a source.
@@ -102,7 +103,7 @@ Left out of the pool on purpose:
 
 | part | characters | tokens (about) |
 | --- | --- | --- |
-| stable door prefix (cached) | 398954 | 99739 |
+| stable door prefix (cached) | 401478 | 100370 |
 | pack list after it | 462 | 116 |
 
 By size, 93.6 per cent of a call is the stable prefix, which a warm call reads

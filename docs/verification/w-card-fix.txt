@@ -1,0 +1,34 @@
+W-CARD-FIX verification (counts and ids only)
+
+Check 11, card fidelity (node tools/pool.mjs fidelity)
+  before: 111 clauses of 71 cards, all seeded in the known list
+  after : 41 clauses of 21 cards in the known list,
+          5 more marked noise (4dq 4eb 4ec 4fu 4nt, one reason each)
+  carried by the cards now: 65 clauses of 50 cards
+
+Superseded rows (org/ledger-supersedes.json): 4hi (by 4uk, 4pa, 4pc),
+4mb (by 4qt, 4rz). 4hi's card now agrees with 4uk.
+
+Door sizes, check 8 (tokens; ceilings unchanged)
+  website            101729 of 102385
+  logo-and-identity   93147 of  97118
+  social-content     106640 of 108752
+  seo-geo             69120 of  71724
+  social-campaigns    71744 of  74179
+  ugc-photo-video     85887 of  88526
+Card digests (bytes; tests hold each under 15000)
+  website 14887, logo 11581, social-content 14422, seo-geo 9720,
+  social-campaigns 12646, ugc-photo-video 13583
+
+Why clauses remain in the known list: the website card digest has 1837
+bytes of room under the 15000-byte test limit (pool-audit-door and
+door-split tests); all cards of the 21 ids below do not fit in it.
+Clauses left (ids, count):
+  4gv(2) 4jb(1) 4jg(1) 4jh(3) 4jn(1) 4jq(3) 4jw(2) 4jz(3) 4ke(2)
+  4kh(1) 4lm(8) 4mg(2) 4mw(1) 4ng(1) 4pc(1) 4px(1) 4sf(3) 4sn(1)
+  4uc(1) 4vk(2) 4vz(1)
+
+Audit --full: every check passes except check 5 (another worker's fix).
+Known failures at the base, not caused here: pool tests 'segments are
+small beside the door' (web 10135 tokens) and npm run gen (judge
+standards: reference notes with no sectors).
