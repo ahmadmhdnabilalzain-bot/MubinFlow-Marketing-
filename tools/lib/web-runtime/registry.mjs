@@ -9,4 +9,12 @@ export const ADAPTERS = {
   'shader-extra': ['shader.ts', 'shaderExtra'],
   'fluid-ink': ['fluid.ts', 'fluidInk'],
   'particle-form': ['particle.ts', 'particleForm'],
+  ...Object.fromEntries(['switch', 'checkbox', 'range', 'stepper',
+    'input', 'selector', 'tooltip', 'pagination', 'breadcrumb',
+    'accordion', 'modal'].map((c) => [`ui-micro-${c}`,
+    ['markup/micro.ts', `micro${c[0].toUpperCase()}${c.slice(1)}`]])),
+  'ui-motion-piece': ['markup/motion.ts', 'uiMotion'],
+  'text-preset': ['markup/motion.ts', 'textPreset'],
+  'layer-stack': ['markup/stack.ts', 'layerStack'],
+  'baked-video': ['markup/video.ts', 'bakedVideo'],
 };

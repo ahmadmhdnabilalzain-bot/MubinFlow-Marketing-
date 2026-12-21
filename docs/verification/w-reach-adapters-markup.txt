@@ -1,0 +1,274 @@
+w-reach-adapters (R2B, group markup): live proof, 21 December 2026
+(LEDGER 4kg, 4vy). Branch claude/w-reach-adapters-markup, from
+claude/magical-wright-yhgtbn. Written by a worker; no look is judged
+here (4tr): the screenshots are filed, unjudged.
+
+BLOCKS MADE PLACEABLE (17 of the group's 18)
+ ui-micro-switch, -checkbox, -range, -stepper, -input, -selector,
+ -tooltip, -pagination, -breadcrumb, -accordion, -modal; text-preset;
+ ui-motion-piece; layer-stack (image, text and solid layers);
+ stylise-picture, video-fx-clip, mockup-screen-clip (bake blocks).
+LEFT OUT, WITH THE REASON
+ embed-target: its output is source code for another platform (React,
+  Vue, Framer, Webflow); the html target needs an inline script, which
+  the page's Content-Security-Policy refuses. It is a hand-off for a
+  client's developer, not a block of this page. Refused in words.
+ layer-stack video layers: refused in words (the media group owns the
+  placed video files); image, text and solid layers are placed.
+ ui-motion-piece ids orb, thinking, loader-dots, assistant-pill:
+  refused by the owner's UI bans (docs/standards/ui-bans-2.md, part C:
+  orbs used to mean "smart"; "thinking" dots where nothing is being
+  made; an assistant pill is a control that does nothing). The bans
+  are not changed. Placeable ids: loader-bar, loader-ring, glow-card,
+  chart-bars. glow-card is a judge-level question (a glowing card) that
+  code cannot answer; the visual judges own it.
+ Bans checked for every block: no other clash found by code. Not a
+  code matter, left to the judges: text-preset on many blocks "with
+  the same stagger" (part C, Motion); an FAQ accordion inside the stock
+  landing formula (part C, Layout).
+
+HOW A MARKUP BLOCK IS FILLED (never with sample text)
+ The catalogue props hold no words, so the client's own words are read
+ from the plain HTML the maker writes under the mount (the fallback the
+ page must read without script): a <label>, <option>s, <details>,
+ <li>s and so on, per block (tools/lib/web-notes.mjs, told to the maker
+ in the block list). The same reader (tools/lib/web-runtime/markup/
+ fill.ts) runs at build (refuses in words when there are none) and in
+ the page (draws the control; the fallback is kept hidden and comes
+ back if the control cannot be drawn). text-preset's "text" must be
+ written by the model and equal its fallback (the sample "Dubai" is
+ never used). glow-card and chart-bars take their lines and figures
+ from the fallback; the package's built-in sample words never show.
+ A picture a block names must be a file of the order, else refused.
+ Bake blocks run in Node at build (tools/lib/web-bake-blocks.mjs,
+ web-bake-clip.mjs), write files under baked/ and the page holds the
+ result: a picture, or a clip played by the runtime only while visible
+ (never under reduced motion: the poster stays; no script: poster).
+CHANGES OUTSIDE THE ADAPTERS (small, needed to reach an order)
+ - assembler: markup blocks hold no GPU context, so they have their
+   own cap (24) beside the 8 drawing blocks.
+ - technical layer (site-layer-spec.mjs): a Q and A shown as <details>
+   is told as FAQPage; without it the SEO gate refused every accordion.
+ - seed.mjs takes a concept (default unchanged).
+
+TESTS
+ node --test tools/web-assemble*.test.mjs tools/web-adapters-markup.test.mjs
+  tools/website*.test.mjs tools/site-layer*.test.mjs: 121 tests, 121
+  pass, 0 fail, 0 skipped. New: tools/web-adapters-markup.test.mjs, 12
+  tests (each of 15 blocks placed; no words refused; ban refusals;
+  bad prop; file not of the order; unplaceable; block list notes; a
+  bake writes its file; FAQPage; the whole page mounts in Chromium with
+  0 console errors and a clicked control). site-runtime vitest: no
+  file of packages/site-runtime was touched.
+
+PROOF ONE: stand-in pages through the assembler (this machine)
+ tools/web-adapters-proof.mjs. Page "markup" places 14 blocks (16
+ mounts); page "bake" bakes a picture, a clip and a device clip from
+ the order's files. STOOD IN: the picture is a drawn card; the two
+ recordings are ffmpeg test patterns made by the script (roast.mp4,
+ app.mp4); no model call, spend USD 0. Software GL, http served.
+ === markup: assembled true in 249 ms
+ blocks: text-preset, ui-motion-piece, ui-micro-switch, ui-micro-checkbox, ui-micro-range, ui-micro-stepper, ui-micro-input, ui-micro-selector, ui-micro-tooltip, ui-micro-pagination, ui-micro-breadcrumb, ui-micro-accordion, ui-mic
+ runtime: 305235 bytes, 96126 gzip, sha256-67FH9c2xgYmq1gv...; one script, hashed in CSP
+ build weight (gzip, every file): 266884 bytes
+ 390 px, normal: console errors 0, sideways overflow false, mounted 16/16, runtime reduced=false
+   text-preset: state mounted, 358x24px, words 22, drawn 1, canvases 0, animations 20
+   ui-motion-piece: state mounted, 358x24px, words 0, drawn 1, canvases 0, animations 1
+   ui-motion-piece: state mounted, 358x99px, words 52, drawn 1, canvases 0, animations 1
+   ui-motion-piece: state mounted, 358x135px, words 27, drawn 1, canvases 0, animations 4
+   ui-micro-switch: state mounted, 358x48px, words 39, drawn 1, canvases 0, animations 0
+   ui-micro-checkbox: state mounted, 358x44px, words 31, drawn 1, canvases 0, animations 0
+   ui-micro-range: state mounted, 358x70px, words 17, drawn 1, canvases 0, animations 0
+   ui-micro-stepper: state mounted, 358x72px, words 17, drawn 1, canvases 0, animations 0
+   ui-micro-input: state mounted, 358x100px, words 37, drawn 1, canvases 0, animations 0
+   ui-micro-selector: state mounted, 358x79px, words 23, drawn 1, canvases 0, animations 0
+   ui-micro-tooltip: state mounted, 358x44px, words 13, drawn 1, canvases 0, animations 0
+   ui-micro-pagination: state mounted, 358x44px, words 7, drawn 1, canvases 0, animations 0
+   ui-micro-breadcrumb: state mounted, 358x44px, words 24, drawn 1, canvases 0, animations 0
+   ui-micro-accordion: state mounted, 358x146px, words 68, drawn 1, canvases 0, animations 0
+   ui-micro-modal: state mounted, 358x44px, words 14, drawn 1, canvases 0, animations 0
+   layer-stack: state mounted, 358x188px, words 0, drawn 1, canvases 1, animations 0, img [{"ok":true,"w":1200}]
+   click switch: true -> false
+   click accordion: second item expanded true
+   click modal: dialog open true
+   canvas 1200x630: 94 distinct colours in a 24x24 sample (drawn when more than 1)
+ 390 px, reduced-motion: console errors 0, sideways overflow false, mounted 16/16, runtime reduced=true
+   text-preset: state mounted, 358x24px, words 22, drawn 1, canvases 0, animations 0
+   ui-motion-piece: state mounted, 358x24px, words 0, drawn 1, canvases 0, animations 0
+   ui-motion-piece: state mounted, 358x99px, words 52, drawn 1, canvases 0, animations 0
+   ui-motion-piece: state mounted, 358x135px, words 27, drawn 1, canvases 0, animations 0
+   ui-micro-switch: state mounted, 358x48px, words 39, drawn 1, canvases 0, animations 0
+   ui-micro-checkbox: state mounted, 358x44px, words 31, drawn 1, canvases 0, animations 0
+   ui-micro-range: state mounted, 358x70px, words 17, drawn 1, canvases 0, animations 0
+   ui-micro-stepper: state mounted, 358x72px, words 17, drawn 1, canvases 0, animations 0
+   ui-micro-input: state mounted, 358x100px, words 37, drawn 1, canvases 0, animations 0
+   ui-micro-selector: state mounted, 358x79px, words 23, drawn 1, canvases 0, animations 0
+   ui-micro-tooltip: state mounted, 358x44px, words 13, drawn 1, canvases 0, animations 0
+   ui-micro-pagination: state mounted, 358x44px, words 7, drawn 1, canvases 0, animations 0
+   ui-micro-breadcrumb: state mounted, 358x44px, words 24, drawn 1, canvases 0, animations 0
+   ui-micro-accordion: state mounted, 358x146px, words 68, drawn 1, canvases 0, animations 0
+   ui-micro-modal: state mounted, 358x44px, words 14, drawn 1, canvases 0, animations 0
+   layer-stack: state mounted, 358x188px, words 0, drawn 1, canvases 1, animations 0, img [{"ok":true,"w":1200}]
+ 390 px, no-script: console errors 0, sideways overflow false
+   text-preset: state null, 358x24px, words 22, drawn 0, canvases 0, animations 0
+   ui-motion-piece: state null, 358x24px, words 20, drawn 1, canvases 0, animations 0
+   ui-motion-piece: state null, 358x71px, words 53, drawn 2, canvases 0, animations 0
+   ui-motion-piece: state null, 358x136px, words 36, drawn 2, canvases 0, animations 0
+   ui-micro-switch: state null, 358x24px, words 36, drawn 1, canvases 0, animations 0
+   ui-micro-checkbox: state null, 358x24px, words 31, drawn 1, canvases 0, animations 0
+   ui-micro-range: state null, 358x24px, words 14, drawn 1, canvases 0, animations 0
+   ui-micro-stepper: state null, 358x24px, words 13, drawn 1, canvases 0, animations 0
+   ui-micro-input: state null, 358x48px, words 36, drawn 3, canvases 0, animations 0
+   ui-micro-selector: state null, 358x24px, words 23, drawn 2, canvases 0, animations 0
+   ui-micro-tooltip: state null, 358x48px, words 76, drawn 2, canvases 0, animations 0
+   ui-micro-pagination: state null, 358x24px, words 4, drawn 1, canvases 0, animations 0
+   ui-micro-breadcrumb: state null, 358x72px, words 24, drawn 1, canvases 0, animations 0
+   ui-micro-accordion: state null, 358x72px, words 68, drawn 2, canvases 0, animations 0
+   ui-micro-modal: state null, 358x164px, words 91, drawn 4, canvases 0, animations 0
+   layer-stack: state null, 358x234px, words 31, drawn 2, canvases 0, animations 0, img [{"ok":true,"w":1200}]
+ 1440 px, normal: console errors 0, sideways overflow false, mounted 16/16, runtime reduced=false
+   text-preset: state mounted, 1408x24px, words 22, drawn 1, canvases 0, animations 20
+   ui-motion-piece: state mounted, 1408x24px, words 0, drawn 1, canvases 0, animations 1
+   ui-motion-piece: state mounted, 1408x99px, words 52, drawn 1, canvases 0, animations 1
+   ui-motion-piece: state mounted, 1408x135px, words 27, drawn 1, canvases 0, animations 4
+   ui-micro-switch: state mounted, 1408x44px, words 39, drawn 1, canvases 0, animations 0
+   ui-micro-checkbox: state mounted, 1408x44px, words 31, drawn 1, canvases 0, animations 0
+   ui-micro-range: state mounted, 1408x70px, words 17, drawn 1, canvases 0, animations 0
+   ui-micro-stepper: state mounted, 1408x72px, words 17, drawn 1, canvases 0, animations 0
+   ui-micro-input: state mounted, 1408x100px, words 37, drawn 1, canvases 0, animations 0
+   ui-micro-selector: state mounted, 1408x79px, words 23, drawn 1, canvases 0, animations 0
+   ui-micro-tooltip: state mounted, 1408x44px, words 13, drawn 1, canvases 0, animations 0
+   ui-micro-pagination: state mounted, 1408x44px, words 7, drawn 1, canvases 0, animations 0
+   ui-micro-breadcrumb: state mounted, 1408x44px, words 24, drawn 1, canvases 0, animations 0
+   ui-micro-accordion: state mounted, 1408x146px, words 68, drawn 1, canvases 0, animations 0
+   ui-micro-modal: state mounted, 1408x44px, words 14, drawn 1, canvases 0, animations 0
+   layer-stack: state mounted, 600x315px, words 0, drawn 1, canvases 1, animations 0, img [{"ok":true,"w":1200}]
+   click switch: true -> false
+   click accordion: second item expanded true
+   click modal: dialog open true
+   canvas 1200x630: 94 distinct colours in a 24x24 sample (drawn when more than 1)
+ 1440 px, reduced-motion: console errors 0, sideways overflow false, mounted 16/16, runtime reduced=true
+   text-preset: state mounted, 1408x24px, words 22, drawn 1, canvases 0, animations 0
+   ui-motion-piece: state mounted, 1408x24px, words 0, drawn 1, canvases 0, animations 0
+   ui-motion-piece: state mounted, 1408x99px, words 52, drawn 1, canvases 0, animations 0
+   ui-motion-piece: state mounted, 1408x135px, words 27, drawn 1, canvases 0, animations 0
+   ui-micro-switch: state mounted, 1408x44px, words 39, drawn 1, canvases 0, animations 0
+   ui-micro-checkbox: state mounted, 1408x44px, words 31, drawn 1, canvases 0, animations 0
+   ui-micro-range: state mounted, 1408x70px, words 17, drawn 1, canvases 0, animations 0
+   ui-micro-stepper: state mounted, 1408x72px, words 17, drawn 1, canvases 0, animations 0
+   ui-micro-input: state mounted, 1408x100px, words 37, drawn 1, canvases 0, animations 0
+   ui-micro-selector: state mounted, 1408x79px, words 23, drawn 1, canvases 0, animations 0
+   ui-micro-tooltip: state mounted, 1408x44px, words 13, drawn 1, canvases 0, animations 0
+   ui-micro-pagination: state mounted, 1408x44px, words 7, drawn 1, canvases 0, animations 0
+   ui-micro-breadcrumb: state mounted, 1408x44px, words 24, drawn 1, canvases 0, animations 0
+   ui-micro-accordion: state mounted, 1408x146px, words 68, drawn 1, canvases 0, animations 0
+   ui-micro-modal: state mounted, 1408x44px, words 14, drawn 1, canvases 0, animations 0
+   layer-stack: state mounted, 600x315px, words 0, drawn 1, canvases 1, animations 0, img [{"ok":true,"w":1200}]
+ 1440 px, no-script: console errors 0, sideways overflow false
+   text-preset: state null, 1408x24px, words 22, drawn 0, canvases 0, animations 0
+   ui-motion-piece: state null, 1408x24px, words 20, drawn 1, canvases 0, animations 0
+   ui-motion-piece: state null, 1408x71px, words 53, drawn 2, canvases 0, animations 0
+   ui-motion-piece: state null, 1408x136px, words 36, drawn 2, canvases 0, animations 0
+   ui-micro-switch: state null, 1408x24px, words 36, drawn 1, canvases 0, animations 0
+   ui-micro-checkbox: state null, 1408x24px, words 31, drawn 1, canvases 0, animations 0
+   ui-micro-range: state null, 1408x24px, words 14, drawn 1, canvases 0, animations 0
+   ui-micro-stepper: state null, 1408x24px, words 13, drawn 1, canvases 0, animations 0
+   ui-micro-input: state null, 1408x24px, words 36, drawn 3, canvases 0, animations 0
+   ui-micro-selector: state null, 1408x24px, words 23, drawn 2, canvases 0, animations 0
+   ui-micro-tooltip: state null, 1408x24px, words 76, drawn 2, canvases 0, animations 0
+   ui-micro-pagination: state null, 1408x24px, words 4, drawn 1, canvases 0, animations 0
+   ui-micro-breadcrumb: state null, 1408x72px, words 24, drawn 1, canvases 0, animations 0
+   ui-micro-accordion: state null, 1408x72px, words 68, drawn 2, canvases 0, animations 0
+   ui-micro-modal: state null, 1408x164px, words 91, drawn 4, canvases 0, animations 0
+   layer-stack: state null, 600x361px, words 31, drawn 2, canvases 0, animations 0, img [{"ok":true,"w":1200}]
+ === bake: assembled true in 16500 ms
+ blocks: baked-video, mockup-screen-clip, video-fx-clip, stylise-picture
+ runtime: 1645 bytes, 864 gzip, sha256-6gEHqeiU+gnmurq...; one script, hashed in CSP
+ build weight (gzip, every file): 1457230 bytes
+ 390 px, normal: console errors 0, sideways overflow false, mounted 2/2, runtime reduced=false
+   stylise-picture: state null, 358x194px, words 0, drawn 1, canvases 0, animations 0, img [{"ok":true,"w":720}]
+   baked-video: state mounted, 358x246px, words 0, drawn 1, canvases 0, animations 0, video [{"paused":false,"t":0.8,"ready":4,"h264":"probably","poster":true,"loaded":true}]
+   baked-video: state mounted, 358x642px, words 0, drawn 1, canvases 0, animations 0, video [{"paused":false,"t":0.8,"ready":4,"h264":"probably","poster":true,"loaded":true}]
+ 390 px, reduced-motion: console errors 0, sideways overflow false, mounted 2/2, runtime reduced=true
+   stylise-picture: state null, 358x194px, words 0, drawn 1, canvases 0, animations 0, img [{"ok":true,"w":720}]
+   baked-video: state mounted, 358x246px, words 0, drawn 1, canvases 0, animations 0, video [{"paused":true,"t":0,"ready":0,"h264":"probably","poster":true,"loaded":false}]
+   baked-video: state mounted, 358x642px, words 0, drawn 1, canvases 0, animations 0, video [{"paused":true,"t":0,"ready":0,"h264":"probably","poster":true,"loaded":false}]
+ 390 px, no-script: console errors 0, sideways overflow false
+   stylise-picture: state null, 358x194px, words 0, drawn 1, canvases 0, animations 0, img [{"ok":true,"w":720}]
+   baked-video: state null, 358x246px, words 0, drawn 1, canvases 0, animations 0, video [{"paused":true,"t":0,"ready":0,"h264":"probably","poster":true,"loaded":false}]
+   baked-video: state null, 358x642px, words 0, drawn 1, canvases 0, animations 0, video [{"paused":true,"t":0,"ready":0,"h264":"probably","poster":true,"loaded":false}]
+ 1440 px, normal: console errors 0, sideways overflow false, mounted 2/2, runtime reduced=false
+   stylise-picture: state null, 1408x384px, words 0, drawn 1, canvases 0, animations 0, img [{"ok":true,"w":720}]
+   baked-video: state mounted, 1408x246px, words 0, drawn 1, canvases 0, animations 0, video [{"paused":false,"t":0.8,"ready":4,"h264":"probably","poster":true,"loaded":true}]
+   baked-video: state mounted, 1408x646px, words 0, drawn 1, canvases 0, animations 0, video [{"paused":true,"t":0,"ready":0,"h264":"probably","poster":true,"loaded":false}]
+ 1440 px, reduced-motion: console errors 0, sideways overflow false, mounted 2/2, runtime reduced=true
+   stylise-picture: state null, 1408x384px, words 0, drawn 1, canvases 0, animations 0, img [{"ok":true,"w":720}]
+   baked-video: state mounted, 1408x246px, words 0, drawn 1, canvases 0, animations 0, video [{"paused":true,"t":0,"ready":0,"h264":"probably","poster":true,"loaded":false}]
+   baked-video: state mounted, 1408x646px, words 0, drawn 1, canvases 0, animations 0, video [{"paused":true,"t":0,"ready":0,"h264":"probably","poster":true,"loaded":false}]
+ 1440 px, no-script: console errors 0, sideways overflow false
+   stylise-picture: state null, 1408x384px, words 0, drawn 1, canvases 0, animations 0, img [{"ok":true,"w":720}]
+   baked-video: state null, 1408x246px, words 0, drawn 1, canvases 0, animations 0, video [{"paused":true,"t":0,"ready":0,"h264":"probably","poster":true,"loaded":false}]
+   baked-video: state null, 1408x646px, words 0, drawn 1, canvases 0, animations 0, video [{"paused":true,"t":0,"ready":0,"h264":"probably","poster":true,"loaded":false}]
+
+PROOF TWO: the stand-in order through the flow's own build step
+ tools/web-adapters-live.mjs (same path as tools/web-assemble-live.mjs):
+ the flow's port (state, maySpend, run) at website-build. The draft is
+ a real Sonnet 5.5 call on the session (the Claude command line, no
+ API key, 4us); the review is held (4ts, nothing to adjust); the
+ earlier steps are filed records, not remade (as in R2); SEO_GEO_
+ VITALS=off (no Lighthouse here, the flow's dry-machine switch); the
+ one picture is the drawn card. The concept names text-preset,
+ stylise-picture, ui-micro-stepper, ui-micro-selector and
+ ui-micro-accordion. The maker placed all five: four mounts and one
+ bake. Five runs were needed; the first four were refused and said so:
+   1 gate share-meta (no og:image: the page named none);
+   2 gates faq-schema (a Q and A with no FAQPage) and meta-lengths;
+   3 gate faq-schema again (the layer did not tell the FAQ: fixed in
+     site-layer-spec.mjs, with a test);
+   4 "a script" (my block note had asked the model for JSON-LD; the
+     note now says to write no script).
+ Spend: five runs, eight draft calls, USD 2.25 by the usage lines
+ (cap 3). No fal call.
+ state before: {"step":"website-build","ahead":["approve","hosting","launch"]}
+ spend: {"ok":true}
+ run: {"ok":true,"doc":{"envelope":{"artifact":"website-build","client":"stand-in-marsa","version":1,"date":"2026-12-21","author":"web-developer","status":"in-review","builtFrom":[],"reviews":[],"openItems":[],"handOff":[]},"body"
+ state after: {"step":"approve","ahead":["hosting","launch"]}
+ record: {"assembled":{"blocks":["text-preset","ui-micro-stepper","ui-micro-selector","ui-micro-accordion","stylise-picture"],"runtimeGzip":87694,"hash":"sha256-/1isi484OjqU/puqUl441QW8kcI4QrL79V3djtVuays="},"layer":{"files":["rob
+ 390 px, normal: console errors 0, sideways overflow false, mounted 4/4, runtime reduced=false
+   text-preset: state mounted, 342x27px, words 22, drawn 1, canvases 0, animations 20
+   stylise-picture: state null, 342x180px, words 0, drawn 1, canvases 0, animations 0, img [{"ok":true,"w":720}]
+   ui-micro-stepper: state mounted, 342x72px, words 17, drawn 1, canvases 0, animations 0
+   ui-micro-selector: state mounted, 342x79px, words 23, drawn 1, canvases 0, animations 0
+   ui-micro-accordion: state mounted, 342x368px, words 351, drawn 1, canvases 0, animations 0
+   click accordion: second item expanded true
+ 390 px, reduced-motion: console errors 0, sideways overflow false, mounted 4/4, runtime reduced=true
+   text-preset: state mounted, 342x27px, words 22, drawn 1, canvases 0, animations 0
+   stylise-picture: state null, 342x180px, words 0, drawn 1, canvases 0, animations 0, img [{"ok":true,"w":720}]
+   ui-micro-stepper: state mounted, 342x72px, words 17, drawn 1, canvases 0, animations 0
+   ui-micro-selector: state mounted, 342x79px, words 23, drawn 1, canvases 0, animations 0
+   ui-micro-accordion: state mounted, 342x368px, words 351, drawn 1, canvases 0, animations 0
+ 390 px, no-script: console errors 0, sideways overflow false
+   text-preset: state null, 342x98px, words 22, drawn 1, canvases 0, animations 0
+   stylise-picture: state null, 342x180px, words 0, drawn 1, canvases 0, animations 0, img [{"ok":true,"w":720}]
+   ui-micro-stepper: state null, 342x80px, words 13, drawn 1, canvases 0, animations 0
+   ui-micro-selector: state null, 342x72px, words 23, drawn 2, canvases 0, animations 0
+   ui-micro-accordion: state null, 342x172px, words 90, drawn 3, canvases 0, animations 0
+ 1440 px, normal: console errors 0, sideways overflow false, mounted 4/4, runtime reduced=false
+   text-preset: state mounted, 1152x27px, words 22, drawn 1, canvases 0, animations 20
+   stylise-picture: state null, 544x286px, words 0, drawn 1, canvases 0, animations 0, img [{"ok":true,"w":720}]
+   ui-micro-stepper: state mounted, 416x72px, words 17, drawn 1, canvases 0, animations 0
+   ui-micro-selector: state mounted, 416x79px, words 23, drawn 1, canvases 0, animations 0
+   ui-micro-accordion: state mounted, 768x292px, words 351, drawn 1, canvases 0, animations 0
+   click accordion: second item expanded true
+ 1440 px, reduced-motion: console errors 0, sideways overflow false, mounted 4/4, runtime reduced=true
+   text-preset: state mounted, 1152x27px, words 22, drawn 1, canvases 0, animations 0
+   stylise-picture: state null, 544x286px, words 0, drawn 1, canvases 0, animations 0, img [{"ok":true,"w":720}]
+   ui-micro-stepper: state mounted, 416x72px, words 17, drawn 1, canvases 0, animations 0
+   ui-micro-selector: state mounted, 416x79px, words 23, drawn 1, canvases 0, animations 0
+   ui-micro-accordion: state mounted, 768x292px, words 351, drawn 1, canvases 0, animations 0
+ 1440 px, no-script: console errors 0, sideways overflow false
+   text-preset: state null, 1152x261px, words 22, drawn 1, canvases 0, animations 0
+   stylise-picture: state null, 544x286px, words 0, drawn 1, canvases 0, animations 0, img [{"ok":true,"w":720}]
+   ui-micro-stepper: state null, 416x80px, words 13, drawn 1, canvases 0, animations 0
+   ui-micro-selector: state null, 416x72px, words 23, drawn 2, canvases 0, animations 0
+   ui-micro-accordion: state null, 768x172px, words 90, drawn 3, canvases 0, animations 0
