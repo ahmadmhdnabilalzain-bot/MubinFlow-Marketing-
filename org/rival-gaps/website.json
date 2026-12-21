@@ -4196,8 +4196,18 @@
      "  code. UAE service: none stated on the page read."
     ]
    },
-   "ours": "tools/props-3d.mjs, scenes-3d.mjs, packages/scene-kit.",
-   "gap": "Far fewer models and scenes; grow the set our makers use.",
+   "ours": [
+    "packages/env-scenes (9 families, 6 lighting rigs, 6 finishes),",
+    "tools/lib/scenes (20 scenes), tools/props-3d.mjs (310 props)."
+   ],
+   "gap": [
+    "Library grown 2026-12-21 (gap-lib-3d): 9 scene families",
+    "(was 5), 6 lighting rigs and 6 material finishes (was 4 times",
+    "of day only), placed by an order through block env-scene. Props",
+    "stay at 310 and scenes at 20: model count is still far below",
+    "theirs. Proof docs/verification/gap-lib-3d.txt. Judging waits",
+    "for green (4vx)."
+   ],
    "unit": "owner:4tr",
    "status": "open"
   },
@@ -4280,10 +4290,17 @@
      "  code. UAE service: none stated on the page read."
     ]
    },
-   "ours": "packages/scene-kit terrain and textures; hero3d.",
+   "ours": [
+    "packages/env-scenes (9 families, 6 lighting rigs, 6 finishes),",
+    "tools/lib/scenes (20 scenes), tools/props-3d.mjs (310 props)."
+   ],
    "gap": [
-    "Few worlds and families; the lighting and material finish",
-    "is the bar to reach."
+    "Worlds grown 2026-12-21 (gap-lib-3d): 9 families (added dunes,",
+    "skyline, studio, arcade), 6 rigs and 6 finishes with a baked",
+    "reflection room for metal and lacquer; was 5 families and 4",
+    "times of day. Proof docs/verification/gap-lib-3d.txt. Whether",
+    "the lighting and finish reach the bar waits for judging: judging",
+    "waits for green (4vx)."
    ],
    "unit": "owner:4tr",
    "status": "open"
@@ -4315,8 +4332,12 @@
    },
    "ours": "packages/mockup-studio, tools/mockup-beat.mjs.",
    "gap": [
-    "Scene families and lighting breadth; business cards and",
-    "brand print also meet the logo service."
+    "Breadth grown 2026-12-21 (gap-lib-3d): the studio family (a",
+    "vessel on a plinth under softbox panels) shows 6 rigs and 6",
+    "finishes; mockup families (screens, packaging, cards, apparel,",
+    "signage) are not touched here and business cards stay with the",
+    "logo service. Proof docs/verification/gap-lib-3d.txt. Judging",
+    "waits for green (4vx)."
    ],
    "unit": "owner:4tr",
    "status": "open"

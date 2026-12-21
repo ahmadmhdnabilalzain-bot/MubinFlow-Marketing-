@@ -1,7 +1,7 @@
 import { afterAll, beforeAll, describe, expect, it } from "vitest";
 import { has, launch, shot, type Live } from "./helpers";
 import { budgetSize, PHONE_PIXELS } from "../src/budget";
-import { FAMILY_IDS } from "../src/types";
+import { FAMILY_IDS, FINISH_IDS, RIG_IDS } from "../src/types";
 
 const PHONE = { w: 390, h: 844, dpr: 3 };
 let live: Live;
@@ -34,4 +34,25 @@ describe.skipIf(!has).each(FAMILY_IDS)("%s in a real browser", (family) => {
       expect(a.hash).not.toBe(b.hash);
       expect(a.hash).toBe(c.hash);
     }, 60_000);
+});
+
+describe.skipIf(!has)("rigs and finishes in a real browser", () => {
+  const base = { family: "studio" as const, w: 195, h: 422, dpr: 1 };
+  const go = (options: object) => shot(live, { ...base, options:
+    { form: "phone" as const, ...options } });
+  it("every rig draws its own picture", async () => {
+    const hashes = new Set<number>();
+    for (const rig of RIG_IDS) {
+      const s = await go({ rig });
+      expect(s.std).toBeGreaterThan(5);
+      hashes.add(s.hash);
+    }
+    expect(hashes.size).toBe(RIG_IDS.length);
+  }, 120_000);
+  it("every finish draws its own picture", async () => {
+    const hashes = new Set<number>();
+    for (const finish of FINISH_IDS) hashes.add((await go({ finish,
+      rig: "softbox" })).hash);
+    expect(hashes.size).toBe(FINISH_IDS.length);
+  }, 120_000);
 });

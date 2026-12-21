@@ -921,7 +921,9 @@
       "mount": "envRenderer",
       "what": [
         "A real-time three.js world behind text: sky, coast,",
-        "desert terrain, interior or abstract shapes."
+        "desert terrain, interior, abstract shapes, dunes, a",
+        "skyline, a product studio or an arcade of arches, lit by",
+        "a chosen rig and finish."
       ],
       "props": {
         "type": "object",
@@ -934,7 +936,11 @@
               "coast",
               "terrain",
               "interior",
-              "abstract"
+              "abstract",
+              "dunes",
+              "skyline",
+              "studio",
+              "arcade"
             ]
           },
           "time": {
@@ -951,6 +957,30 @@
             "type": "string",
             "default": "#2b3fff",
             "pattern": "^#[0-9a-fA-F]{6}$"
+          },
+          "rig": {
+            "type": "string",
+            "default": "daylight",
+            "enum": [
+              "daylight",
+              "golden",
+              "overcast",
+              "softbox",
+              "moonlit",
+              "lamplit"
+            ]
+          },
+          "finish": {
+            "type": "string",
+            "default": "satin",
+            "enum": [
+              "matte",
+              "satin",
+              "gloss",
+              "chrome",
+              "frosted",
+              "brushed"
+            ]
           },
           "seed": {
             "type": "number",
