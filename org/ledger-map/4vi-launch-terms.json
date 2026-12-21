@@ -706,5 +706,14 @@
    "tools/ledger-map.test.mjs"
   ],
   "why": "own site first; Fable advice pending"
+ },
+ {
+  "id": "4yg",
+  "class": "rule",
+  "grade": "partial",
+  "evidence": [
+   "docs/briefs/w-cards-1.md"
+  ],
+  "why": "card path stage 1 in build (W-CARDS-1)"
  }
 ]

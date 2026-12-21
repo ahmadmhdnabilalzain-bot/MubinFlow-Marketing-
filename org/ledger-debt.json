@@ -1409,5 +1409,20 @@
   ],
   "due": "2026-12-22",
   "added": "2026-12-21"
+ },
+ {
+  "id": "4yg",
+  "grade": "partial",
+  "unit": "W-CARDS-1",
+  "plan": [
+   "stage 1: sheet, card contract, card gates, writers and choice, text run",
+   "stage 2: pictures with code-set facts; expansion of the pick"
+  ],
+  "files": [
+   "tools/lib/concept-sheet.mjs",
+   "tools/lib/concept-cards.mjs"
+  ],
+  "due": "2026-12-23",
+  "added": "2026-12-21"
  }
 ]

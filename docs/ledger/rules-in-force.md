@@ -1881,3 +1881,8 @@ LEDGER.md (`node tools/pool.mjs read LEDGER.md`).
 - 4yf: withdraws 4ye's fictional-client benchmark. The proof is our own site
   (mubinflow.ae) first; the Fable advisor answers the owner's question for this
   order, designed to serve clients later.
+- 4yg: the website concept path becomes the card path, built in stages and
+  proved on mubinflow-ae-site first. Code builds a one-page concept sheet; three
+  writers read only the sheet and draft twelve short cards; code gates, a blind
+  ranking and the fresh reader keep five; facts (names, licence, footer,
+  actions) are slots filled by code; pictures come with the...

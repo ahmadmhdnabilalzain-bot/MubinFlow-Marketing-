@@ -4338,3 +4338,16 @@ The owner's words are in
   withdraws 4ye's fictional-client benchmark. The proof is our own
   site (mubinflow.ae) first; the Fable advisor answers the owner's
   question for this order, designed to serve clients later.
+- **4yg** (2026-12-21) Owner, after the Fable concept-path review
+  (docs/plan/concept-path-review.md on claude/w-concept-path) was
+  explained: "fine lets see". Rule: the website concept path becomes
+  the card path, built in stages and proved on mubinflow-ae-site
+  first. Code builds a one-page concept sheet; three writers read only
+  the sheet and draft twelve short cards; code gates, a blind ranking
+  and the fresh reader keep five; facts (names, licence, footer,
+  actions) are slots filled by code; pictures come with the cards,
+  art by the image model and facts set by code; the full written
+  concept, its review and every gate run once, on the pick. This
+  replaces, on this path, the council debate (4lp), eight written
+  concepts, three reviews of the set and written-before-pictures
+  (4xu). Stage 1 is text cards; the owner sees them before pictures.
