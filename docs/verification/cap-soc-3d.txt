@@ -109,3 +109,17 @@ tools   node --test tools/social-layers.test.mjs      11 passed
   the studio accepts and refuses each component, the catalogue lists all
   four, and a painted rig reaches a real render 1080x1920, 150 frames)
 tsc --noEmit: studio, three-d, shader-library (both configs): clean.
+studio  tests/families.test.ts (folder list now 21, with made)  passed;
+  tests/rendered.test.ts 569 passed, 5 failed: all five in the geo family
+  (route Dubai to Abu Dhabi, globe with three arcs; contrast and centring)
+  and none in the made family. The container's media are neutral stand-ins
+  (assets/media not fetched), the likely cause; not touched by this unit.
+  The made family has one rendered case (pinned-label): the shared fixture
+  holds at most 110 cases of 130 frames (the studio's 14400-frame limit)
+  and the other families already use 109. The lead should chunk that
+  fixture before more cases are added (cap-soc-motion adds some too).
+tools   node --test tools/social*.test.mjs             89 passed
+gates   node tools/check-lines.mjs ok; node tools/build-pool.mjs --check
+  ok; node tools/pool.mjs ingest-check ok; node tools/rival-gaps-index.mjs run.
+Spend: model steps on the session only (USD 0.2649 reported for the final
+live run, 1.7297 for the first try; no API key); fal: 0; GPU: none.
