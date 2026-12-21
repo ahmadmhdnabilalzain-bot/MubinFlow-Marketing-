@@ -1,0 +1,92 @@
+{
+ "version": 1,
+ "tier": "tools",
+ "subject": "client:site-words",
+ "textHash": [
+  "747bb89e7a91829bc6477ab1a520b32b1c320931d72d894a6b69",
+  "7f4b51d179bc"
+ ],
+ "lines": [
+  {
+   "id": "client.site-words.ar-button",
+   "ar": "اعرضه في مساحتك",
+   "en": "View in your space"
+  },
+  {
+   "id": "client.site-words.ar-hint",
+   "ar": "اسحب لتدوير النموذج",
+   "en": "Drag to turn the model"
+  },
+  {
+   "id": "client.site-words.ar-loading",
+   "ar": "جارٍ تحميل العرض ثلاثي الأبعاد",
+   "en": "Loading the 3D view"
+  },
+  {
+   "id": "client.site-words.ar-failed",
+   "ar": "تعذّر تحميل العرض ثلاثي الأبعاد",
+   "en": "The 3D view could not load"
+  },
+  {
+   "id": "client.site-words.sound-on",
+   "ar": "الصوت يعمل",
+   "en": "Sound on"
+  },
+  {
+   "id": "client.site-words.sound-off",
+   "ar": "الصوت متوقف",
+   "en": "Sound off"
+  },
+  {
+   "id": "client.site-words.play-film",
+   "ar": "تشغيل الفيلم",
+   "en": "Play film"
+  },
+  {
+   "id": "client.site-words.loader-busy",
+   "ar": "جارٍ التحميل",
+   "en": "Loading"
+  },
+  {
+   "id": "client.site-words.loader-skip",
+   "ar": "تخطّي",
+   "en": "Skip"
+  },
+  {
+   "id": "client.site-words.loader-done",
+   "ar": "اكتمل التحميل",
+   "en": "Loaded"
+  },
+  {
+   "id": "client.site-words.percent-arabic",
+   "ar": "٪",
+   "en": "%"
+  }
+ ],
+ "date": "2026-12-21",
+ "tools": [
+  {
+   "tool": "hunspell",
+   "version": "Hunspell 1.7.2, ar_AE dictionary 7aeb03467039",
+   "ran": true,
+   "findings": 0
+  },
+  {
+   "tool": "languagetool",
+   "version": "LanguageTool 6.6",
+   "ran": true,
+   "findings": 0
+  },
+  {
+   "tool": "camel",
+   "version": [
+    "camel-tools 1.6.0; morphology-db-msa-r13 0.4.0, ",
+    "disambig-mle-calima-msa-r13 0.2.5, ",
+    "dialectid-model26 1.1.2"
+   ],
+   "ran": true,
+   "findings": 0
+  }
+ ],
+ "findings": []
+}

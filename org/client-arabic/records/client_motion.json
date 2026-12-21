@@ -1,0 +1,210 @@
+{
+ "version": 1,
+ "subject": "client:motion",
+ "textHash": [
+  "09ac2e45ee19b4881d83339f14bd6f7d5ebbd28eafe00872a646",
+  "b80211eee9f7"
+ ],
+ "lines": [
+  {
+   "id": "client.motion.dotsLoader",
+   "ar": "مؤشر النقاط",
+   "en": "Dots loader"
+  },
+  {
+   "id": "client.motion.barLoader",
+   "ar": "مؤشر الشريط",
+   "en": "Bar loader"
+  },
+  {
+   "id": "client.motion.ringLoader",
+   "ar": "مؤشر الحلقة",
+   "en": "Ring loader"
+  },
+  {
+   "id": "client.motion.thinkingState",
+   "ar": "حالة التفكير",
+   "en": "Thinking state"
+  },
+  {
+   "id": "client.motion.assistantPill",
+   "ar": "زر المساعد",
+   "en": "Assistant pill"
+  },
+  {
+   "id": "client.motion.orb",
+   "ar": "كرة مضيئة",
+   "en": "Orb"
+  },
+  {
+   "id": "client.motion.glowCard",
+   "ar": "بطاقة مضيئة",
+   "en": "Glow card"
+  },
+  {
+   "id": "client.motion.animatedChartBars",
+   "ar": "أعمدة بيانية متحركة",
+   "en": "Animated chart bars"
+  },
+  {
+   "id": "client.motion.loading",
+   "ar": "جارٍ التحميل",
+   "en": "Loading"
+  },
+  {
+   "id": "client.motion.thinking",
+   "ar": "جارٍ التفكير",
+   "en": "Thinking"
+  },
+  {
+   "id": "client.motion.askTheAssistant",
+   "ar": "اسأل المساعد",
+   "en": "Ask the assistant"
+  },
+  {
+   "id": "client.motion.weeklyReport",
+   "ar": "تقرير الأسبوع",
+   "en": "Weekly report"
+  },
+  {
+   "id": "client.motion.campaignsLive",
+   "ar": "3 حملات نشطة",
+   "en": "3 campaigns live"
+  },
+  {
+   "id": "client.motion.enquiries",
+   "ar": "الاستفسارات",
+   "en": "Enquiries"
+  },
+  {
+   "id": "client.motion.day.sat",
+   "ar": "السبت",
+   "en": "Sat"
+  },
+  {
+   "id": "client.motion.day.sun",
+   "ar": "الأحد",
+   "en": "Sun"
+  },
+  {
+   "id": "client.motion.day.mon",
+   "ar": "الاثنين",
+   "en": "Mon"
+  },
+  {
+   "id": "client.motion.day.tue",
+   "ar": "الثلاثاء",
+   "en": "Tue"
+  },
+  {
+   "id": "client.motion.day.wed",
+   "ar": "الأربعاء",
+   "en": "Wed"
+  }
+ ],
+ "date": "2026-12-21T05:06:00.661Z",
+ "verdict": "approved",
+ "rounds": [
+  {
+   "n": 0,
+   "textHash": [
+    "c7fcb40b57041e81ad0b0e6ca38fbbdcd61628a4b13832dab6c4",
+    "c6d255e934df"
+   ],
+   "engineFaults": [
+    {
+     "source": "engine",
+     "line": "client.motion.campaignsLive",
+     "excerpt": "٣",
+     "message": [
+      "numerals-general: the general figure ٣ is in ",
+      "Arabic-Indic digits; the brand sheet asks for ",
+      "Western digits"
+     ],
+     "fix": "3",
+     "ref": "F1"
+    }
+   ],
+   "tools": [
+    {
+     "tool": "languagetool",
+     "ran": true,
+     "findings": []
+    },
+    {
+     "tool": "camel",
+     "ran": true,
+     "findings": [
+      {
+       "source": "camel",
+       "line": "client.motion.orb",
+       "excerpt": "متوهجة",
+       "message": "unknown to the lexicon of Modern Standard Arabic",
+       "ref": "F2"
+      },
+      {
+       "source": "camel",
+       "line": "client.motion.glowCard",
+       "excerpt": "متوهجة",
+       "message": "unknown to the lexicon of Modern Standard Arabic",
+       "ref": "F3"
+      },
+      {
+       "source": "camel",
+       "line": "client.motion.day.mon",
+       "excerpt": "الإثنين",
+       "message": "spelling: the lexicon writes this word as الاثنين",
+       "fix": "الاثنين",
+       "ref": "F4"
+      }
+     ]
+    }
+   ],
+   "reviews": [],
+   "rewrittenBy": {
+    "seat": "writer",
+    "model": "claude-sonnet-5-5"
+   }
+  },
+  {
+   "n": 1,
+   "textHash": [
+    "09ac2e45ee19b4881d83339f14bd6f7d5ebbd28eafe00872a646",
+    "b80211eee9f7"
+   ],
+   "engineFaults": [],
+   "tools": [
+    {
+     "tool": "languagetool",
+     "ran": true,
+     "findings": []
+    },
+    {
+     "tool": "camel",
+     "ran": true,
+     "findings": []
+    }
+   ],
+   "reviews": [
+    {
+     "role": "editor",
+     "seat": "arabic-editor",
+     "model": "claude-sonnet-5-5",
+     "verdict": "pass",
+     "faults": [],
+     "clears": [],
+     "at": "2026-12-21T05:05:51.946Z"
+    },
+    {
+     "role": "second",
+     "seat": "arabic-second",
+     "model": "claude-opus-5-5",
+     "verdict": "pass",
+     "faults": [],
+     "clears": [],
+     "at": "2026-12-21T05:06:00.661Z"
+    }
+   ]
+  }
+ ]
+}

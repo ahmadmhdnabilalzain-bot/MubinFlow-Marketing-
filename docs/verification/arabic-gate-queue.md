@@ -1420,7 +1420,7 @@ then add the group to `org/client-arabic/gated.json`.
   EN: Confirm
   AR: تأكيد
 
-### site-words (11 lines, waiting)
+### site-words (11 lines, gated)
 
 - `site-words.ar-button`
   EN: View in your space
@@ -1504,7 +1504,7 @@ then add the group to `org/client-arabic/gated.json`.
   EN: your ads and pages
   AR: إعلاناتكم وصفحاتكم
 
-### site-empty (2 lines, waiting)
+### site-empty (2 lines, gated)
 
 - `site-empty.blogNone`
   EN: There are no posts yet. New posts will appear here.
@@ -1696,13 +1696,13 @@ then add the group to `org/client-arabic/gated.json`.
   EN: Cancel
   AR: إلغاء الموعد
 
-### site-blog (1 line, waiting)
+### site-blog (1 line, gated)
 
 - `site-blog.blog`
   EN: Blog
   AR: المدونة
 
-### site-shop (18 lines, waiting)
+### site-shop (18 lines, gated)
 
 - `site-shop.add`
   EN: Add to cart
@@ -1759,7 +1759,7 @@ then add the group to `org/client-arabic/gated.json`.
   EN: Fujairah
   AR: الفجيرة
 
-### fx-globe (1 line, waiting)
+### fx-globe (1 line, gated)
 
 - `fx-globe.label`
   EN: Map of the UAE with pins and arcs between its emirates
@@ -1795,7 +1795,7 @@ then add the group to `org/client-arabic/gated.json`.
   EN: Drag, use the arrow keys, or type a number
   AR: اسحب أو استخدم مفاتيح الأسهم أو اكتب رقمًا
 
-### fx-webcam (12 lines, waiting)
+### fx-webcam (12 lines, gated)
 
 - `fx-webcam.on`
   EN: Turn on camera
@@ -3505,7 +3505,7 @@ then add the group to `org/client-arabic/gated.json`.
   EN: Unsubscribe
   AR: إلغاء الاشتراك
 
-### expectation (1 line, waiting)
+### expectation (1 line, gated)
 
 - `expectation.text`
   EN: Tick the kinds of content and enter the content budget to see what your
@@ -4700,7 +4700,7 @@ then add the group to `org/client-arabic/gated.json`.
   EN: Offer and reminder led: timely, plain and useful.
   AR: تقودها العروض والتذكيرات: في وقتها وبسيطة ومفيدة.
 
-### intake-logo-identity (28 lines, waiting)
+### intake-logo-identity (28 lines, gated)
 
 - `intake-logo-identity.name`
   EN: Logo and identity
@@ -5140,7 +5140,7 @@ then add the group to `org/client-arabic/gated.json`.
   EN: Clean product first: the product, plain background, few words.
   AR: المنتج أولًا بنظافة: المنتج وخلفية بسيطة وكلمات قليلة.
 
-### intake-paid (28 lines, waiting)
+### intake-paid (28 lines, gated)
 
 - `intake-paid.name`
   EN: Paid media
@@ -5461,7 +5461,7 @@ then add the group to `org/client-arabic/gated.json`.
   EN: Service pages first: fix the pages that earn the enquiry.
   AR: صفحات الخدمات أولًا: نحسّن الصفحات التي تجلب الاستفسارات.
 
-### intake-website (30 lines, waiting)
+### intake-website (31 lines, waiting)
 
 - `intake-website.name`
   EN: Website
@@ -5580,6 +5580,15 @@ then add the group to `org/client-arabic/gated.json`.
 - `intake-website.dir.warm-minimalist`
   EN: Warm minimalist: soft light tones, space and real photography.
   AR: بساطة دافئة: ألوان فاتحة ناعمة ومساحات واسعة وصور حقيقية.
+- `intake-website.q.exports`
+  EN: Would you like a video file of a moving scene to keep in your hand-off
+  folder? Name the format (MP4 or WebM), the width (1280, 1920 or 4K) and the
+  frames a second (24, 30, 60 or 120). Big, fast files make the build much
+  longer and heavier (4K at 120 is the most we make: 60 MB for each 2
+  seconds). Say none if you do not need one.
+  AR: تودّ فيديو لمشهد متحرك بمجلد التسليم؟ حدّد الصيغة (MP4 أو WebM) والعرض
+  (1280 أو 1920 أو 4K) والإطارات (24 أو 30 أو 60 أو 120). الأكبر والأسرع يطيل
+  البناء؛ وأقصاه نحو 60 ميغابايت لكل ثانيتين. أو «لا».
 
 ### invoice (16 lines, gated)
 
@@ -6625,7 +6634,7 @@ then add the group to `org/client-arabic/gated.json`.
   EN: Family and kids services
   AR: خدمات عائلية
 
-### service-chats (8 lines, waiting)
+### service-chats (8 lines, gated)
 
 - `service-chats.name.website`
   EN: Website

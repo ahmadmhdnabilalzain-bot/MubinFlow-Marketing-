@@ -1,0 +1,359 @@
+{
+ "version": 1,
+ "subject": "client:intake-website",
+ "textHash": [
+  "c706daa3f7c091ecf7b18a48a416305660be807d949467f5548b",
+  "6e1f3555fd78"
+ ],
+ "lines": [
+  {
+   "id": "client.intake-website.name",
+   "ar": "موقع إلكتروني",
+   "en": "Website"
+  },
+  {
+   "id": "client.intake-website.stage.business-goal",
+   "ar": "النشاط وهدف التحويل",
+   "en": "Business and conversion goal"
+  },
+  {
+   "id": "client.intake-website.q.contact",
+   "ar": "ما اسمك، وما أفضل رقم أو بريد إلكتروني للتواصل معك؟",
+   "en": [
+    "What is your name, and what is the best number or ",
+    "email to reach you on?"
+   ]
+  },
+  {
+   "id": "client.intake-website.q.site",
+   "ar": [
+    "هل لديك موقع إلكتروني اليوم؟ إن كان لديك فما ",
+    "عنوانه، وإن لم يكن فاكتب لا يوجد."
+   ],
+   "en": [
+    "Do you have a website today? If yes, what is the ",
+    "address; if not, say none."
+   ]
+  },
+  {
+   "id": "client.intake-website.q.offer",
+   "ar": [
+    "في جملة واحدة واضحة، ماذا تبيع ومن هو المشتري ",
+    "المثالي لديك؟"
+   ],
+   "en": [
+    "In one plain sentence, what do you sell and who is ",
+    "your ideal buyer?"
+   ]
+  },
+  {
+   "id": "client.intake-website.q.action",
+   "ar": [
+    "عندما يصل أحدهم إلى موقعك، ما الإجراء الأهم الذي ",
+    "تريده أن يتخذه (حجز مكالمة، الشراء، طلب عرض سعر، ",
+    "مراسلتك على WhatsApp)؟"
+   ],
+   "en": [
+    "When someone lands on your site, what is the single ",
+    "most important action you want them to take (book a ",
+    "call, buy, request a quote, WhatsApp you)?"
+   ]
+  },
+  {
+   "id": "client.intake-website.q.whyUs",
+   "ar": "لماذا يختارك أفضل عملائك بدلًا من أقوى منافسَين لك؟",
+   "en": [
+    "Why do your best customers choose you over your top ",
+    "two competitors?"
+   ]
+  },
+  {
+   "id": "client.intake-website.stage.taste-references",
+   "ar": "هوية العلامة والذوق البصري",
+   "en": "Brand vibe and visual taste"
+  },
+  {
+   "id": "client.intake-website.q.references",
+   "ar": [
+    "شاركنا موقعين أو ثلاثة تعجبك، حتى من خارج مجالك، ",
+    "وأخبرنا بكلمات قليلة ما يعجبك في كل منها. ولا شيء ",
+    "في بالك؟ قل: اعرض عليّ ثلاثة اتجاهات."
+   ],
+   "en": [
+    "Share two or three websites you love, even outside ",
+    "your industry, and tell me in a few words what you ",
+    "like about each. No sites in mind? Say: show me ",
+    "three directions."
+   ]
+  },
+  {
+   "id": "client.intake-website.q.feel",
+   "ar": [
+    "لو دخلت علامتك التجارية إلى غرفة، فما الانطباع الذي ",
+    "ستتركه؟"
+   ],
+   "en": "If your brand walked into a room, how would it feel?"
+  },
+  {
+   "id": "client.intake-website.q.feel.c0",
+   "ar": "فخامة فائقة وبساطة",
+   "en": "ultra-luxury and minimal"
+  },
+  {
+   "id": "client.intake-website.q.feel.c1",
+   "ar": "جريئة ونشيطة وعصرية",
+   "en": "bold, high-energy and modern"
+  },
+  {
+   "id": "client.intake-website.q.feel.c2",
+   "ar": "دافئة وموثوقة وقريبة من الناس",
+   "en": "warm, trustworthy and approachable"
+  },
+  {
+   "id": "client.intake-website.q.assets",
+   "ar": [
+    "هل لديك شعار أو ألوان للعلامة (برموز HEX) أو نصوص ",
+    "مكتوبة للصفحات أو صور للمنتجات والفريق، أم سننشئ ",
+    "الهوية البصرية من الصفر؟"
+   ],
+   "en": [
+    "Do you already have a logo, brand colours (HEX ",
+    "codes), written text for the pages, or product and ",
+    "team photos, or are we creating the visual identity ",
+    "from scratch?"
+   ]
+  },
+  {
+   "id": "client.intake-website.stage.scope",
+   "ar": "النطاق والجوانب العملية",
+   "en": "Scope and practical logistics"
+  },
+  {
+   "id": "client.intake-website.q.pages",
+   "ar": [
+    "هل تحتاج إلى صفحة هبوط واحدة عالية التحويل، أم عدة ",
+    "صفحات (الخدمات، من نحن، دراسات الحالة)؟"
+   ],
+   "en": [
+    "Do you need a single high-converting landing page, ",
+    "or several pages (services, about, case studies)?"
+   ]
+  },
+  {
+   "id": "client.intake-website.q.tools",
+   "ar": [
+    "بأي أدوات يجب أن يرتبط الموقع: WhatsApp، الحجز، ",
+    "إدارة العملاء، الدفع، البريد؟ اكتب لا شيء إن لم يكن ",
+    "هناك."
+   ],
+   "en": [
+    "Which tools must the site connect to: WhatsApp, ",
+    "booking, CRM, payment, email? Say none if none."
+   ]
+  },
+  {
+   "id": "client.intake-website.q.language",
+   "ar": [
+    "هل يكون الموقع بالإنجليزية أم بالعربية أم بهما؟ ",
+    "سيُكتب المحتوى العربي بالفصحى المعاصرة."
+   ],
+   "en": [
+    "Should the site be in English, Arabic or both? The ",
+    "Arabic will be Modern Standard Arabic."
+   ]
+  },
+  {
+   "id": "client.intake-website.q.deliverables",
+   "ar": [
+    "هذه هي القائمة الدقيقة لما سنسلّمه. يُرجى قراءتها ",
+    "ثم الضغط على «موافقة» أو كتابة: نعم."
+   ],
+   "en": [
+    "Here is the exact list of what we will deliver. ",
+    "Please read it, then press Approve or say yes."
+   ]
+  },
+  {
+   "id": "client.intake-website.stage.technical-launch",
+   "ar": "الجوانب التقنية والإطلاق",
+   "en": "Technical and launch logistics"
+  },
+  {
+   "id": "client.intake-website.q.domain",
+   "ar": [
+    "هل تملك اسم النطاق بالفعل، وهل تعرف من يحتفظ ",
+    "ببيانات الدخول إليه؟"
+   ],
+   "en": [
+    "Do you already own your domain name, and do you ",
+    "know who holds the login?"
+   ]
+  },
+  {
+   "id": "client.intake-website.q.traffic",
+   "ar": [
+    "من أين يأتي زوّارك (إعلانات، محركات البحث، التواصل ",
+    "الاجتماعي، التوصية الشفهية)؟"
+   ],
+   "en": [
+    "Where is your traffic coming from (ads, search, ",
+    "social, word of mouth)?"
+   ]
+  },
+  {
+   "id": "client.intake-website.q.maintainer",
+   "ar": "من سيحدّث النصوص أو الأسعار أو المقالات بعد الإطلاق؟",
+   "en": [
+    "Who will update text, prices or blog posts after ",
+    "launch?"
+   ]
+  },
+  {
+   "id": "client.intake-website.q.launch",
+   "ar": [
+    "في أي تاريخ تحتاج إلى أن يكون الموقع جاهزًا ",
+    "ومنشورًا؟"
+   ],
+   "en": "By what date do you need the site live?"
+  },
+  {
+   "id": "client.intake-website.q.enquiries",
+   "ar": [
+    "إلى أين يجب أن تصل استفسارات النماذج (أي بريد أو ",
+    "رقم WhatsApp أو نظام)، ومن يردّ عليها؟"
+   ],
+   "en": [
+    "Where must form enquiries arrive (which email, ",
+    "WhatsApp number or system), and who answers them?"
+   ]
+  },
+  {
+   "id": "client.intake-website.stage.local-details",
+   "ar": "التفاصيل المحلية",
+   "en": "Local details"
+  },
+  {
+   "id": "client.intake-website.q.licence",
+   "ar": [
+    "هل يحتاج التذييل إلى عرض رقم الرخصة التجارية في ",
+    "الإمارات أو الرقم الضريبي (TRN) أو رقم تصريح قطاعي ",
+    "(مثل تصريح RERA للعقار أو رخصة هيئة الصحة بدبي ",
+    "للعيادة)؟ نعرض فقط ما تزوّدنا به."
+   ],
+   "en": [
+    "Does the footer need to show a UAE trade licence ",
+    "number, a TRN, or a sector permit number (for ",
+    "example a RERA permit for property, a DHA licence ",
+    "for a clinic)? We only display what you give us."
+   ]
+  },
+  {
+   "id": "client.intake-website.dir.dark-editorial-luxury",
+   "ar": [
+    "فخامة تحريرية داكنة: ألوان عميقة وخطوط كبيرة ",
+    "وانتقالات هادئة."
+   ],
+   "en": [
+    "Dark editorial luxury: deep tones, large type, slow ",
+    "reveals."
+   ]
+  },
+  {
+   "id": "client.intake-website.dir.clean-swiss-tech",
+   "ar": [
+    "تقنية سويسرية نظيفة: شبكة دقيقة وخطوط بسيطة ولون ",
+    "مميز واحد."
+   ],
+   "en": [
+    "Clean Swiss tech: crisp grid, plain type, one sharp ",
+    "accent."
+   ]
+  },
+  {
+   "id": "client.intake-website.dir.warm-minimalist",
+   "ar": [
+    "بساطة دافئة: ألوان فاتحة ناعمة ومساحات واسعة وصور ",
+    "حقيقية."
+   ],
+   "en": [
+    "Warm minimalist: soft light tones, space and real ",
+    "photography."
+   ]
+  },
+  {
+   "id": "client.intake-website.q.exports",
+   "ar": [
+    "تودّ فيديو لمشهد متحرك بمجلد التسليم؟ حدّد الصيغة ",
+    "(MP4 أو WebM) والعرض (1280 أو 1920 أو 4K) والإطارات ",
+    "(24 أو 30 أو 60 أو 120). الأكبر والأسرع يطيل ",
+    "البناء؛ وأقصاه نحو 60 ميغابايت لكل ثانيتين. أو «لا»."
+   ],
+   "en": [
+    "Would you like a video file of a moving scene to ",
+    "keep in your hand-off folder? Name the format (MP4 ",
+    "or WebM), the width (1280, 1920 or 4K) and the ",
+    "frames a second (24, 30, 60 or 120). Big, fast ",
+    "files make the build much longer and heavier (4K at ",
+    "120 is the most we make: 60 MB for each 2 seconds). ",
+    "Say none if you do not need one."
+   ]
+  }
+ ],
+ "date": "2026-12-21T04:56:41.466Z",
+ "verdict": "held",
+ "heldBecause": "the languagetool checker did not run",
+ "rounds": [
+  {
+   "n": 0,
+   "textHash": [
+    "c706daa3f7c091ecf7b18a48a416305660be807d949467f5548b",
+    "6e1f3555fd78"
+   ],
+   "engineFaults": [
+    {
+     "source": "bilingual",
+     "line": "client.intake-website.q.tools",
+     "excerpt": "CRM",
+     "message": "\"CRM\" is in the English source and not in the Arabic",
+     "ref": "F1"
+    },
+    {
+     "source": "bilingual",
+     "line": "client.intake-website.q.licence",
+     "excerpt": "DHA",
+     "message": "\"DHA\" is in the English source and not in the Arabic",
+     "ref": "F2"
+    },
+    {
+     "source": "bilingual",
+     "line": "client.intake-website.q.exports",
+     "excerpt": "MB",
+     "message": "\"MB\" is in the English source and not in the Arabic",
+     "ref": "F3"
+    }
+   ],
+   "tools": [
+    {
+     "tool": "languagetool",
+     "ran": false,
+     "why": "fetch failed",
+     "findings": []
+    },
+    {
+     "tool": "camel",
+     "ran": true,
+     "findings": [
+      {
+       "source": "camel",
+       "line": "client.intake-website.q.language",
+       "excerpt": "الموقع بالإنجليزية",
+       "message": "agreement: gender does not agree",
+       "ref": "F4"
+      }
+     ]
+    }
+   ],
+   "reviews": []
+  }
+ ]
+}

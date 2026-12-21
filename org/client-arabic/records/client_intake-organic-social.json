@@ -1,0 +1,664 @@
+{
+ "version": 1,
+ "subject": "client:intake-organic-social",
+ "textHash": [
+  "3f59f1228dd45838ad68c87b3b0cd91a871c212ad635eab04842",
+  "fa845573139b"
+ ],
+ "lines": [
+  {
+   "id": "client.intake-organic-social.name",
+   "ar": "التواصل الاجتماعي العضوي",
+   "en": "Organic social"
+  },
+  {
+   "id": "client.intake-organic-social.stage.business-goal",
+   "ar": "النشاط والهدف",
+   "en": "Business and goal"
+  },
+  {
+   "id": "client.intake-organic-social.q.contact",
+   "ar": "ما اسمك، وما أفضل رقم أو بريد إلكتروني للتواصل معك؟",
+   "en": [
+    "What is your name, and what is the best number or ",
+    "email to reach you on?"
+   ]
+  },
+  {
+   "id": "client.intake-organic-social.q.offer",
+   "ar": [
+    "في جملة واحدة واضحة، ماذا تبيع ومن هو المشتري ",
+    "المثالي لديك؟"
+   ],
+   "en": [
+    "In one plain sentence, what do you sell and who is ",
+    "your ideal buyer?"
+   ]
+  },
+  {
+   "id": "client.intake-organic-social.q.goal",
+   "ar": [
+    "ما الذي تريد من حساباتك على التواصل الاجتماعي أن ",
+    "تحققه أولًا للنشاط: استفسارات، حجوزات، مبيعات، ",
+    "وعيًا بالعلامة أم ثقة؟"
+   ],
+   "en": [
+    "What should your social media do for the business ",
+    "first: enquiries, bookings, sales, awareness or ",
+    "trust?"
+   ]
+  },
+  {
+   "id": "client.intake-organic-social.q.audience",
+   "ar": [
+    "من الذي تريد الوصول إليه، وفي أي إمارات، وعلى أي ",
+    "منصات يقضي وقته؟"
+   ],
+   "en": [
+    "Who do you want to reach, in which emirates, and on ",
+    "which platforms do they spend time?"
+   ]
+  },
+  {
+   "id": "client.intake-organic-social.q.whyUs",
+   "ar": [
+    "لماذا يختارك أفضل عملائك بدلًا من أقوى منافسَين لك؟ ",
+    "اذكرهما إن أمكن."
+   ],
+   "en": [
+    "Why do your best customers choose you over your top ",
+    "two competitors? Name them if you can."
+   ]
+  },
+  {
+   "id": "client.intake-organic-social.stage.taste-references",
+   "ar": "الذوق والمراجع",
+   "en": "Taste and references"
+  },
+  {
+   "id": "client.intake-organic-social.q.references",
+   "ar": [
+    "شاركنا حسابين أو ثلاثة على التواصل الاجتماعي تعجبك، ",
+    "حتى من خارج مجالك، وأخبرنا بكلمات قليلة ما يعجبك في ",
+    "كل منها. ولا شيء في بالك؟ قل: اعرض عليّ ثلاثة ",
+    "اتجاهات."
+   ],
+   "en": [
+    "Share two or three social accounts you love, even ",
+    "outside your industry, and tell me in a few words ",
+    "what you like about each. No sites in mind? Say: ",
+    "show me three directions."
+   ]
+  },
+  {
+   "id": "client.intake-organic-social.q.feel",
+   "ar": "لو كان حسابك شخصًا، فكيف سيبدو للناس؟",
+   "en": [
+    "If your feed were a person, how would it come ",
+    "across?"
+   ]
+  },
+  {
+   "id": "client.intake-organic-social.q.feel.c0",
+   "ar": "أنيق وراقٍ",
+   "en": "polished and premium"
+  },
+  {
+   "id": "client.intake-organic-social.q.feel.c1",
+   "ar": "مرح وسريع ويواكب الاتجاهات",
+   "en": "playful, fast and trend-aware"
+  },
+  {
+   "id": "client.intake-organic-social.q.feel.c2",
+   "ar": "دافئ ومفيد ومهتم بمجتمعه",
+   "en": "warm, helpful and community-minded"
+  },
+  {
+   "id": "client.intake-organic-social.q.assets",
+   "ar": [
+    "هل لديك شعار وألوان وصور أو مقاطع فيديو ونصوص ",
+    "منشورات يمكننا استخدامها، أم سننشئها من الصفر؟"
+   ],
+   "en": [
+    "Do you already have a logo, brand colours, photos ",
+    "or videos and written captions we can use, or are ",
+    "we creating them from scratch?"
+   ]
+  },
+  {
+   "id": "client.intake-organic-social.stage.scope",
+   "ar": "النطاق",
+   "en": "Scope"
+  },
+  {
+   "id": "client.intake-organic-social.q.channels",
+   "ar": [
+    "ما المنصات التي تستخدمها أو تريدها (Instagram، ",
+    "TikTok، LinkedIn، Facebook، YouTube، Snapchat)، وما ",
+    "أسماء حساباتك؟"
+   ],
+   "en": [
+    "Which platforms do you use or want (Instagram, ",
+    "TikTok, LinkedIn, Facebook, YouTube, Snapchat), and ",
+    "what are your handles?"
+   ]
+  },
+  {
+   "id": "client.intake-organic-social.q.cadence",
+   "ar": [
+    "ما عدد المنشورات التي تريدها أسبوعيًا، وبأي صيغ: ",
+    "صور، منشورات متعددة الصور، Reels، قصص، بث مباشر؟"
+   ],
+   "en": [
+    "How many posts a week do you want, and in which ",
+    "formats: photos, carousels, reels, stories, live?"
+   ]
+  },
+  {
+   "id": "client.intake-organic-social.q.language",
+   "ar": [
+    "بأي لغة يكون العمل: الإنجليزية أم العربية أم ",
+    "كلتاهما؟ تُكتب العربية بالفصحى المعاصرة."
+   ],
+   "en": [
+    "Which language should the work be in: English, ",
+    "Arabic or both? Arabic is written in Modern ",
+    "Standard Arabic."
+   ]
+  },
+  {
+   "id": "client.intake-organic-social.q.community",
+   "ar": [
+    "من يردّ على التعليقات والرسائل المباشرة، وفي أي ",
+    "ساعات؟"
+   ],
+   "en": [
+    "Who answers comments and direct messages, and ",
+    "during which hours?"
+   ]
+  },
+  {
+   "id": "client.intake-organic-social.q.deliverables",
+   "ar": [
+    "هذه هي القائمة الدقيقة لما سنسلّمه. يُرجى قراءتها ",
+    "ثم الضغط على «موافقة» أو كتابة: نعم."
+   ],
+   "en": [
+    "Here is the exact list of what we will deliver. ",
+    "Please read it, then press Approve or say yes."
+   ]
+  },
+  {
+   "id": "client.intake-organic-social.stage.technical-launch",
+   "ar": "الجوانب التقنية والإطلاق",
+   "en": "Technical and launch"
+  },
+  {
+   "id": "client.intake-organic-social.q.access",
+   "ar": [
+    "من يحتفظ بصلاحية الإدارة لكل حساب، وهل يمكنه ",
+    "إضافتنا شريكًا؟"
+   ],
+   "en": [
+    "Who holds the admin login of each account, and can ",
+    "they add us as a partner?"
+   ]
+  },
+  {
+   "id": "client.intake-organic-social.q.approvals",
+   "ar": "من يعتمد المنشورات قبل نشرها، وما سرعة ردّه؟",
+   "en": [
+    "Who approves posts before they go live, and how ",
+    "fast can they answer?"
+   ]
+  },
+  {
+   "id": "client.intake-organic-social.q.launch",
+   "ar": "في أي تاريخ يجب أن تُنشر أولى المنشورات؟",
+   "en": "By what date should the first posts go live?"
+  },
+  {
+   "id": "client.intake-organic-social.stage.local-details",
+   "ar": "التفاصيل المحلية",
+   "en": "Local details"
+  },
+  {
+   "id": "client.intake-organic-social.q.licence",
+   "ar": [
+    "هل يحتاج قطاعك إلى عرض رقم رخصة أو تصريح أو موافقة ",
+    "على منشوراتك (مثل الرخصة التجارية أو تصريح قطاعي)؟ ",
+    "نعرض فقط ما تزوّدنا به ولا ندّعي الامتثال."
+   ],
+   "en": [
+    "Does your sector need a licence, permit or approval ",
+    "number shown on your posts (for example a trade ",
+    "licence or a sector permit)? We only show what you ",
+    "give us and never claim compliance."
+   ]
+  },
+  {
+   "id": [
+    "client.intake-organic-social.dir.polished-premium-fe",
+    "ed"
+   ],
+   "ar": "حساب أنيق وراقٍ: شبكة هادئة وتصوير قوي وكلمات قليلة.",
+   "en": [
+    "Polished premium feed: a calm grid, strong ",
+    "photography, few words."
+   ]
+  },
+  {
+   "id": "client.intake-organic-social.dir.playful-short-video",
+   "ar": [
+    "فيديو قصير مرح أولًا: Reels ومواكبة للرائج ومقاطع ",
+    "سريعة."
+   ],
+   "en": [
+    "Playful short-video first: reels, trends and fast ",
+    "cuts."
+   ]
+  },
+  {
+   "id": "client.intake-organic-social.dir.warm-community",
+   "ar": "مجتمع دافئ: وجوه الناس وكواليس العمل والردود.",
+   "en": [
+    "Warm community: people, behind the scenes and ",
+    "replies."
+   ]
+  }
+ ],
+ "date": "2026-12-21T05:04:38.581Z",
+ "verdict": "approved",
+ "rounds": [
+  {
+   "n": 0,
+   "textHash": [
+    "4f443d5b950f22848a9b961d85ad0193bd952d2f64483e1d533d",
+    "9e6151f3ec32"
+   ],
+   "engineFaults": [],
+   "tools": [
+    {
+     "tool": "languagetool",
+     "ran": true,
+     "findings": [
+      {
+       "source": "languagetool",
+       "line": "client.intake-organic-social.q.contact",
+       "excerpt": "رقم",
+       "message": [
+        "AR_HOMOPHONES_REPLACE: لأن الرَّقَم هو جانب الوادي ",
+        "والروضة"
+       ],
+       "fix": "رَقَم",
+       "ref": "F1"
+      },
+      {
+       "source": "languagetool",
+       "line": "client.intake-organic-social.q.goal",
+       "excerpt": "حجوزات",
+       "message": "HUNSPELL_RULE_AR: وُجد خطأ إملائي محتمل",
+       "fix": "كجوزات",
+       "ref": "F2"
+      },
+      {
+       "source": "languagetool",
+       "line": "client.intake-organic-social.q.feel.c2",
+       "excerpt": "دافئ",
+       "message": "AR_SIMPLE_REPLACE: قل \"دفئ\" أو  \"دفيء\"",
+       "fix": "دفئ",
+       "ref": "F3"
+      },
+      {
+       "source": "languagetool",
+       "line": "client.intake-organic-social.q.licence",
+       "excerpt": "رقم",
+       "message": [
+        "AR_HOMOPHONES_REPLACE: لأن الرَّقَم هو جانب الوادي ",
+        "والروضة"
+       ],
+       "fix": "رَقَم",
+       "ref": "F4"
+      },
+      {
+       "source": "languagetool",
+       "line": "client.intake-organic-social.dir.warm-community",
+       "excerpt": "دافئ",
+       "message": "AR_SIMPLE_REPLACE: قل \"دفئ\" أو  \"دفيء\"",
+       "fix": "دفئ",
+       "ref": "F5"
+      }
+     ]
+    },
+    {
+     "tool": "camel",
+     "ran": true,
+     "findings": [
+      {
+       "source": "camel",
+       "line": "client.intake-organic-social.q.goal",
+       "excerpt": "حجوزات",
+       "message": "unknown to the lexicon of Modern Standard Arabic",
+       "ref": "F6"
+      }
+     ]
+    }
+   ],
+   "reviews": [
+    {
+     "role": "editor",
+     "seat": "arabic-editor",
+     "model": "claude-sonnet-5-5",
+     "verdict": "pass",
+     "faults": [],
+     "clears": [
+      {
+       "ref": "F1",
+       "because": [
+        "\"رقم\" here means a phone number, which is the right ",
+        "word. The suggested \"رَقَم\" (a valley side) does ",
+        "not fit the context."
+       ]
+      },
+      {
+       "ref": "F2",
+       "because": [
+        "\"حجوزات\" is the correct plural of \"حجز\" (bookings) ",
+        "and is correctly spelled. The hunspell dictionary ",
+        "simply lacks it."
+       ]
+      },
+      {
+       "ref": "F3",
+       "because": [
+        "\"دافئ\" is the standard, correct spelling of \"warm\". ",
+        "The suggested \"دفئ\" or \"دفيء\" is not better."
+       ]
+      },
+      {
+       "ref": "F4",
+       "because": [
+        "\"رقم رخصة\" means a licence number, so \"رقم\" is ",
+        "correct. The suggested homophone does not fit."
+       ]
+      },
+      {
+       "ref": "F5",
+       "because": "\"دافئ\" is correctly spelled, as in F3."
+      },
+      {
+       "ref": "F6",
+       "because": [
+        "\"حجوزات\" is a regular broken plural of \"حجز\" that a ",
+        "lexicon may miss. It is a normal Modern Standard ",
+        "Arabic word and not a fault."
+       ]
+      }
+     ],
+     "at": "2026-12-21T05:03:09.514Z"
+    },
+    {
+     "role": "second",
+     "seat": "arabic-second",
+     "model": "claude-opus-5-5",
+     "verdict": "faults",
+     "faults": [
+      {
+       "line": "client.intake-organic-social.dir.playful-short-video",
+       "fault": [
+        "«اتجاهات» stands for \"trends\" here, but the same ",
+        "text uses «اتجاهات» for the three style directions ",
+        "offered to the client («اعرض عليّ ثلاثة اتجاهات»). ",
+        "Inside a direction line, «Reels واتجاهات» reads as ",
+        "\"reels and directions\", which misleads the reader ",
+        "on what this direction contains."
+       ],
+       "fix": [
+        "فيديو قصير مرح أولًا: Reels ومواكبة للرائج ومقاطع ",
+        "سريعة."
+       ]
+      }
+     ],
+     "clears": [
+      {
+       "ref": "F1",
+       "because": [
+        "the word means \"number\" (رَقْم), which is the ",
+        "intended meaning, so the checker's homophone note ",
+        "does not apply."
+       ]
+      },
+      {
+       "ref": "F2",
+       "because": [
+        "this is a correct, current MSA plural of حجز ",
+        "(bookings). The suggestion «كجوزات» is not a word."
+       ]
+      },
+      {
+       "ref": "F3",
+       "because": [
+        "this is the correct spelling of the adjective ",
+        "\"warm\", with hamza on the line after the ya-seat ",
+        "letter, matching the English. «دفئ» is the noun ",
+        "\"warmth\" and is wrong here."
+       ]
+      },
+      {
+       "ref": "F4",
+       "because": [
+        "the word means \"number\" (رقم رخصة, licence number), ",
+        "as intended."
+       ]
+      },
+      {
+       "ref": "F5",
+       "because": [
+        "this is the correct adjective \"warm\", agreeing with ",
+        "«مجتمع». The suggestion is the noun."
+       ]
+      },
+      {
+       "ref": "F6",
+       "because": [
+        "the lexicon is missing this plural. It is standard ",
+        "and widely used in MSA, so it is not an error."
+       ]
+      }
+     ],
+     "at": "2026-12-21T05:03:43.796Z"
+    }
+   ],
+   "rewrittenBy": {
+    "seat": "writer",
+    "model": "claude-sonnet-5-5"
+   }
+  },
+  {
+   "n": 1,
+   "textHash": [
+    "3f59f1228dd45838ad68c87b3b0cd91a871c212ad635eab04842",
+    "fa845573139b"
+   ],
+   "engineFaults": [],
+   "tools": [
+    {
+     "tool": "languagetool",
+     "ran": true,
+     "findings": [
+      {
+       "source": "languagetool",
+       "line": "client.intake-organic-social.q.contact",
+       "excerpt": "رقم",
+       "message": [
+        "AR_HOMOPHONES_REPLACE: لأن الرَّقَم هو جانب الوادي ",
+        "والروضة"
+       ],
+       "fix": "رَقَم",
+       "ref": "F1"
+      },
+      {
+       "source": "languagetool",
+       "line": "client.intake-organic-social.q.goal",
+       "excerpt": "حجوزات",
+       "message": "HUNSPELL_RULE_AR: وُجد خطأ إملائي محتمل",
+       "fix": "كجوزات",
+       "ref": "F2"
+      },
+      {
+       "source": "languagetool",
+       "line": "client.intake-organic-social.q.feel.c2",
+       "excerpt": "دافئ",
+       "message": "AR_SIMPLE_REPLACE: قل \"دفئ\" أو  \"دفيء\"",
+       "fix": "دفئ",
+       "ref": "F3"
+      },
+      {
+       "source": "languagetool",
+       "line": "client.intake-organic-social.q.licence",
+       "excerpt": "رقم",
+       "message": [
+        "AR_HOMOPHONES_REPLACE: لأن الرَّقَم هو جانب الوادي ",
+        "والروضة"
+       ],
+       "fix": "رَقَم",
+       "ref": "F4"
+      },
+      {
+       "source": "languagetool",
+       "line": "client.intake-organic-social.dir.warm-community",
+       "excerpt": "دافئ",
+       "message": "AR_SIMPLE_REPLACE: قل \"دفئ\" أو  \"دفيء\"",
+       "fix": "دفئ",
+       "ref": "F5"
+      }
+     ]
+    },
+    {
+     "tool": "camel",
+     "ran": true,
+     "findings": [
+      {
+       "source": "camel",
+       "line": "client.intake-organic-social.q.goal",
+       "excerpt": "حجوزات",
+       "message": "unknown to the lexicon of Modern Standard Arabic",
+       "ref": "F6"
+      }
+     ]
+    }
+   ],
+   "reviews": [
+    {
+     "role": "editor",
+     "seat": "arabic-editor",
+     "model": "claude-sonnet-5-5",
+     "verdict": "pass",
+     "faults": [],
+     "clears": [
+      {
+       "ref": "F1",
+       "because": [
+        "\"رقم\" here means a phone number. The checker's ",
+        "homophone suggestion (رَقَم, a valley side) does ",
+        "not apply."
+       ]
+      },
+      {
+       "ref": "F2",
+       "because": [
+        "\"حجوزات\" is the correct plural of \"حجز\" (bookings). ",
+        "The spelling flag is a false positive from the ",
+        "dictionary."
+       ]
+      },
+      {
+       "ref": "F3",
+       "because": [
+        "\"دافئ\" is the standard, correct spelling. The ",
+        "suggested \"دفئ\" is not a normal form."
+       ]
+      },
+      {
+       "ref": "F4",
+       "because": [
+        "\"رقم\" means a number (licence number). The ",
+        "homophone flag does not apply."
+       ]
+      },
+      {
+       "ref": "F5",
+       "because": "\"دافئ\" is correct, same as F3."
+      },
+      {
+       "ref": "F6",
+       "because": [
+        "\"حجوزات\" is a valid Modern Standard Arabic plural. ",
+        "The lexicon gap does not make it an error."
+       ]
+      }
+     ],
+     "at": "2026-12-21T05:04:07.687Z"
+    },
+    {
+     "role": "second",
+     "seat": "arabic-second",
+     "model": "claude-opus-5-5",
+     "verdict": "pass",
+     "faults": [],
+     "clears": [
+      {
+       "ref": "F1",
+       "because": [
+        "the line means a phone number, and رقم is the ",
+        "correct and usual MSA word for it. The tool's ",
+        "homophone rule confuses it with the rare رَقَم (the ",
+        "side of a valley), which does not fit here."
+       ]
+      },
+      {
+       "ref": "F2",
+       "because": [
+        "this is the standard plural of حجز (booking) and is ",
+        "used widely in formal MSA for hotels, clinics and ",
+        "restaurants. The suggestion كجوزات is not a word."
+       ]
+      },
+      {
+       "ref": "F3",
+       "because": [
+        "this is the correct spelling of the active ",
+        "participle of دفئ, with the hamza on the line after ",
+        "a long alif. Both suggested forms, دفئ and دفيء, ",
+        "are wrong for this adjective."
+       ]
+      },
+      {
+       "ref": "F4",
+       "because": [
+        "this means a licence or permit number, as in F1. ",
+        "The word is correct."
+       ]
+      },
+      {
+       "ref": "F5",
+       "because": [
+        "the spelling is correct, as in F3. مجتمع دافئ ",
+        "agrees in gender and number."
+       ]
+      },
+      {
+       "ref": "F6",
+       "because": [
+        "this is a gap in the lexicon, not a fault. The ",
+        "plural of حجز is well attested in contemporary MSA ",
+        "and is the natural term in this list."
+       ]
+      }
+     ],
+     "at": "2026-12-21T05:04:38.581Z"
+    }
+   ]
+  }
+ ]
+}

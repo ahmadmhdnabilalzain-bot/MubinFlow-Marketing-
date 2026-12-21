@@ -1,0 +1,577 @@
+{
+ "version": 1,
+ "subject": "client:intake-paid-search",
+ "textHash": [
+  "4aede682cd2122525ed014357d6e24f589583c4159ac69ebf792",
+  "b822499cf300"
+ ],
+ "lines": [
+  {
+   "id": "client.intake-paid-search.name",
+   "ar": "الإعلانات على محركات البحث",
+   "en": "Paid search"
+  },
+  {
+   "id": "client.intake-paid-search.stage.business-goal",
+   "ar": "النشاط والهدف",
+   "en": "Business and goal"
+  },
+  {
+   "id": "client.intake-paid-search.q.contact",
+   "ar": "ما اسمك، وما أفضل رقم أو بريد إلكتروني للتواصل معك؟",
+   "en": [
+    "What is your name, and what is the best number or ",
+    "email to reach you on?"
+   ]
+  },
+  {
+   "id": "client.intake-paid-search.q.offer",
+   "ar": [
+    "في جملة واحدة واضحة، ماذا تبيع ومن هو المشتري ",
+    "المثالي لديك؟"
+   ],
+   "en": [
+    "In one plain sentence, what do you sell and who is ",
+    "your ideal buyer?"
+   ]
+  },
+  {
+   "id": "client.intake-paid-search.q.goal",
+   "ar": [
+    "ماذا يجب أن تصبح النقرة على إعلانك: مكالمة، أو ",
+    "نموذجًا، أو رسالة WhatsApp، أو عملية بيع؟ وكم تساوي ",
+    "لك الواحدة منها بالدرهم؟"
+   ],
+   "en": [
+    "What should a click on your ad become: a call, a ",
+    "form, a WhatsApp message or a sale, and what is one ",
+    "worth in AED?"
+   ]
+  },
+  {
+   "id": "client.intake-paid-search.q.whyUs",
+   "ar": [
+    "لماذا يختارك أفضل عملائك بدلًا من أقوى منافسَين لك؟ ",
+    "اذكرهما إن أمكن."
+   ],
+   "en": [
+    "Why do your best customers choose you over your top ",
+    "two competitors? Name them if you can."
+   ]
+  },
+  {
+   "id": "client.intake-paid-search.stage.taste-references",
+   "ar": "الذوق والمراجع",
+   "en": "Taste and references"
+  },
+  {
+   "id": "client.intake-paid-search.q.references",
+   "ar": [
+    "اذكر إعلانين أو ثلاثة أو مواقع في نتائج البحث ",
+    "تعجبك، حتى من خارج مجالك، وأخبرنا بكلمات قليلة ما ",
+    "يعجبك في كل منها. ولا شيء في بالك؟ قل: اعرض عليّ ",
+    "ثلاثة اتجاهات."
+   ],
+   "en": [
+    "Name two or three ads or sites in search results ",
+    "you admire, even outside your industry, and tell me ",
+    "in a few words what you like about each. No sites ",
+    "in mind? Say: show me three directions."
+   ]
+  },
+  {
+   "id": "client.intake-paid-search.q.feel",
+   "ar": "كيف تريد أن يبدو نص إعلانك؟",
+   "en": "How should your ad copy sound?"
+  },
+  {
+   "id": "client.intake-paid-search.q.feel.c0",
+   "ar": "رسمي وراقٍ",
+   "en": "formal and premium"
+  },
+  {
+   "id": "client.intake-paid-search.q.feel.c1",
+   "ar": "مباشر يبدأ بالعرض ويحمل إلحاحًا",
+   "en": "direct, offer-first and urgent"
+  },
+  {
+   "id": "client.intake-paid-search.q.feel.c2",
+   "ar": "ودود ومحلي يبعث الطمأنينة",
+   "en": "friendly, local and reassuring"
+  },
+  {
+   "id": "client.intake-paid-search.q.assets",
+   "ar": [
+    "هل لديك نص إعلاني وشعار وصفحة هبوط جاهزة، أم يجب أن ",
+    "نكتبها ونبنيها؟"
+   ],
+   "en": [
+    "Do you already have ad copy, a logo, and a landing ",
+    "page that is ready, or must we write and build them?"
+   ]
+  },
+  {
+   "id": "client.intake-paid-search.stage.scope",
+   "ar": "النطاق",
+   "en": "Scope"
+  },
+  {
+   "id": "client.intake-paid-search.q.services",
+   "ar": [
+    "ما المنتجات أو الخدمات التي نعلن عنها أولًا، وما ",
+    "التي لن نعلن عنها أبدًا؟"
+   ],
+   "en": [
+    "Which products or services should we advertise ",
+    "first, and which should we never advertise?"
+   ]
+  },
+  {
+   "id": "client.intake-paid-search.q.campaigns",
+   "ar": [
+    "ما أنواع الحملات التي تريدها: بحث، تسوّق، ",
+    "«Performance Max»، فيديو؟ اكتب: لا أعرف، لنقترح ",
+    "عليك."
+   ],
+   "en": [
+    "Which campaign types do you want: search, shopping, ",
+    "performance max, video? Say I don't know to let us ",
+    "advise."
+   ]
+  },
+  {
+   "id": "client.intake-paid-search.q.budget",
+   "ar": "كم ميزانيتك الإعلانية الشهرية بالدرهم؟",
+   "en": "What is your monthly ad budget in AED?"
+  },
+  {
+   "id": "client.intake-paid-search.q.areas",
+   "ar": [
+    "ما الإمارات أو المناطق التي يجب أن تغطيها ",
+    "الإعلانات، وبأي لغات يبحث مشتروك؟"
+   ],
+   "en": [
+    "Which emirates or areas should the ads cover, and ",
+    "in which languages do your buyers search?"
+   ]
+  },
+  {
+   "id": "client.intake-paid-search.q.deliverables",
+   "ar": [
+    "هذه هي القائمة الدقيقة لما سنسلّمه. يُرجى قراءتها ",
+    "ثم الضغط على «موافقة» أو كتابة: نعم."
+   ],
+   "en": [
+    "Here is the exact list of what we will deliver. ",
+    "Please read it, then press Approve or say yes."
+   ]
+  },
+  {
+   "id": "client.intake-paid-search.stage.technical-launch",
+   "ar": "الجوانب التقنية والإطلاق",
+   "en": "Technical and launch"
+  },
+  {
+   "id": "client.intake-paid-search.q.landing",
+   "ar": [
+    "إلى أي صفحة يجب أن تقود الإعلانات الناس، ومن يستطيع ",
+    "تعديلها؟"
+   ],
+   "en": [
+    "Which page should the ads send people to, and who ",
+    "can edit it?"
+   ]
+  },
+  {
+   "id": "client.intake-paid-search.q.tracking",
+   "ar": [
+    "هل لديك حساب إعلانات Google وتحليلات وتتبع ",
+    "للمكالمات أو النماذج، ومن يملكها؟"
+   ],
+   "en": [
+    "Do you have a Google Ads account, analytics and ",
+    "call or form tracking, and who owns them?"
+   ]
+  },
+  {
+   "id": "client.intake-paid-search.q.launch",
+   "ar": "في أي تاريخ يجب أن تظهر أولى الإعلانات؟",
+   "en": "By what date should the first ads run?"
+  },
+  {
+   "id": "client.intake-paid-search.stage.local-details",
+   "ar": "التفاصيل المحلية",
+   "en": "Local details"
+  },
+  {
+   "id": "client.intake-paid-search.q.licence",
+   "ar": [
+    "هل يحتاج قطاعك إلى عرض رقم رخصة أو تصريح أو موافقة ",
+    "على إعلاناتك (مثل الرخصة التجارية أو تصريح قطاعي)؟ ",
+    "نعرض فقط ما تزوّدنا به ولا ندّعي الامتثال."
+   ],
+   "en": [
+    "Does your sector need a licence, permit or approval ",
+    "number shown on your ads (for example a trade ",
+    "licence or a sector permit)? We only show what you ",
+    "give us and never claim compliance."
+   ]
+  },
+  {
+   "id": "client.intake-paid-search.dir.offer-first-copy",
+   "ar": "نص يبدأ بالعرض: الصفقة والإجراء في السطر الأول.",
+   "en": [
+    "Offer-first copy: the deal and the action in the ",
+    "first line."
+   ]
+  },
+  {
+   "id": "client.intake-paid-search.dir.trust-and-proof-copy",
+   "ar": [
+    "نص الثقة والإثبات: سنوات الخبرة والتقييمات وضمانات ",
+    "واضحة."
+   ],
+   "en": [
+    "Trust and proof copy: years, reviews and clear ",
+    "guarantees."
+   ]
+  },
+  {
+   "id": "client.intake-paid-search.dir.local-convenience-copy",
+   "ar": "نص الراحة المحلية: قريب منك ومفتوح الآن وحجز سريع.",
+   "en": [
+    "Local convenience copy: near you, open now, quick ",
+    "to book."
+   ]
+  }
+ ],
+ "date": "2026-12-21T05:09:42.728Z",
+ "verdict": "held",
+ "heldBecause": "4 fault(s) stand after 2 rewrites",
+ "rounds": [
+  {
+   "n": 0,
+   "textHash": [
+    "74925d2e96b8a339320a001835d0b8b6b1e49d33e8ed9059e772",
+    "dbc23a77a831"
+   ],
+   "engineFaults": [],
+   "tools": [
+    {
+     "tool": "languagetool",
+     "ran": true,
+     "findings": [
+      {
+       "source": "languagetool",
+       "line": "client.intake-paid-search.q.contact",
+       "excerpt": "رقم",
+       "message": [
+        "AR_HOMOPHONES_REPLACE: لأن الرَّقَم هو جانب الوادي ",
+        "والروضة"
+       ],
+       "fix": "رَقَم",
+       "ref": "F1"
+      },
+      {
+       "source": "languagetool",
+       "line": "client.intake-paid-search.q.tracking",
+       "excerpt": "النماذج",
+       "message": "AR_SIMPLE_REPLACE: قل \"النموذجات\" أو  \"الأنموذجات\"",
+       "fix": "النموذجات",
+       "ref": "F2"
+      },
+      {
+       "source": "languagetool",
+       "line": "client.intake-paid-search.q.licence",
+       "excerpt": "رقم",
+       "message": [
+        "AR_HOMOPHONES_REPLACE: لأن الرَّقَم هو جانب الوادي ",
+        "والروضة"
+       ],
+       "fix": "رَقَم",
+       "ref": "F3"
+      }
+     ]
+    },
+    {
+     "tool": "camel",
+     "ran": true,
+     "findings": []
+    }
+   ],
+   "reviews": [
+    {
+     "role": "editor",
+     "seat": "arabic-editor",
+     "model": "claude-sonnet-5-5",
+     "verdict": "faults",
+     "faults": [
+      {
+       "line": "client.intake-paid-search.q.campaigns",
+       "fault": [
+        "\"أقصى أداء\" translates the name of a provider's ",
+        "campaign type. Google Ads shows it as \"Performance ",
+        "Max\", so under the house rule it must stay in Latin ",
+        "letters inside « »."
+       ],
+       "fix": [
+        "ما أنواع الحملات التي تريدها: بحث، تسوّق، ",
+        "«Performance Max»، فيديو؟ اكتب لا أعرف لنقترح عليك."
+       ]
+      }
+     ],
+     "clears": [
+      {
+       "ref": "F1",
+       "because": [
+        "\"رقم\" here means \"number\" (a phone number), so the ",
+        "homophone suggestion does not apply."
+       ]
+      },
+      {
+       "ref": "F2",
+       "because": [
+        "\"النماذج\" is the correct, standard plural of ",
+        "\"نموذج\", and \"النموذجات\" is not needed."
+       ]
+      },
+      {
+       "ref": "F3",
+       "because": [
+        "\"رقم\" here means \"number\" (a licence number), so ",
+        "the homophone suggestion does not apply."
+       ]
+      }
+     ],
+     "at": "2026-12-21T05:08:27.151Z"
+    }
+   ],
+   "rewrittenBy": {
+    "seat": "writer",
+    "model": "claude-sonnet-5-5"
+   }
+  },
+  {
+   "n": 1,
+   "textHash": [
+    "99289faf0951e016f7ea9a8b1845621929f76c71e84619440154",
+    "42f4bb1d558f"
+   ],
+   "engineFaults": [],
+   "tools": [
+    {
+     "tool": "languagetool",
+     "ran": true,
+     "findings": [
+      {
+       "source": "languagetool",
+       "line": "client.intake-paid-search.q.contact",
+       "excerpt": "رقم",
+       "message": [
+        "AR_HOMOPHONES_REPLACE: لأن الرَّقَم هو جانب الوادي ",
+        "والروضة"
+       ],
+       "fix": "رَقَم",
+       "ref": "F1"
+      },
+      {
+       "source": "languagetool",
+       "line": "client.intake-paid-search.q.tracking",
+       "excerpt": "النماذج",
+       "message": "AR_SIMPLE_REPLACE: قل \"النموذجات\" أو  \"الأنموذجات\"",
+       "fix": "النموذجات",
+       "ref": "F2"
+      },
+      {
+       "source": "languagetool",
+       "line": "client.intake-paid-search.q.licence",
+       "excerpt": "رقم",
+       "message": [
+        "AR_HOMOPHONES_REPLACE: لأن الرَّقَم هو جانب الوادي ",
+        "والروضة"
+       ],
+       "fix": "رَقَم",
+       "ref": "F3"
+      }
+     ]
+    },
+    {
+     "tool": "camel",
+     "ran": true,
+     "findings": []
+    }
+   ],
+   "reviews": [
+    {
+     "role": "editor",
+     "seat": "arabic-editor",
+     "model": "claude-sonnet-5-5",
+     "verdict": "pass",
+     "faults": [],
+     "clears": [
+      {
+       "ref": "F1",
+       "because": [
+        "\"رقم\" here means a phone number, which is the ",
+        "correct word. The homophone \"رَقَم\" (a valley's ",
+        "side) does not fit the context, so the finding is a ",
+        "false positive."
+       ]
+      },
+      {
+       "ref": "F2",
+       "because": [
+        "\"النماذج\" is the standard, correct plural of ",
+        "\"نموذج\" (forms). The suggested \"النموذجات\" is not ",
+        "preferred usage, so this is not a fault."
+       ]
+      },
+      {
+       "ref": "F3",
+       "because": [
+        "\"رقم رخصة\" means a licence number, which is the ",
+        "correct word. The homophone suggestion does not fit ",
+        "the context, so this is a false positive."
+       ]
+      }
+     ],
+     "at": "2026-12-21T05:08:56.240Z"
+    },
+    {
+     "role": "second",
+     "seat": "arabic-second",
+     "model": "claude-opus-5-5",
+     "verdict": "faults",
+     "faults": [
+      {
+       "line": "client.intake-paid-search.q.goal",
+       "fault": [
+        "\"وكم تساوي\" has النقرة as its subject, so it asks ",
+        "what a click is worth. The English asks what one ",
+        "result (a call, form, message or sale) is worth. A ",
+        "client could give a cost per click in place of the ",
+        "value of a conversion. \"أم\" in a list after \"ماذا\" ",
+        "should also be \"أو\"."
+       ],
+       "fix": [
+        "ماذا يجب أن تصبح النقرة على إعلانك: مكالمة، أو ",
+        "نموذجًا، أو رسالة WhatsApp، أو عملية بيع؟ وكم تساوي ",
+        "لك الواحدة منها بالدرهم؟"
+       ]
+      },
+      {
+       "line": "client.intake-paid-search.q.campaigns",
+       "fault": [
+        "The reply to type, \"لا أعرف\", has no colon. The ",
+        "line then reads as a run-on, \"write, I don't know, ",
+        "so we advise\". The other lines set a reply off with ",
+        "a colon (\"كتابة: نعم\", \"قل: اعرض عليّ\")."
+       ],
+       "fix": [
+        "ما أنواع الحملات التي تريدها: بحث، تسوّق، ",
+        "«Performance Max»، فيديو؟ اكتب: لا أعرف، لنقترح ",
+        "عليك."
+       ]
+      }
+     ],
+     "clears": [
+      {
+       "ref": "F1",
+       "because": [
+        "\"رقم\" (number) is the standard Modern Standard ",
+        "Arabic word here. The rule's other sense (side of a ",
+        "valley) does not apply."
+       ]
+      },
+      {
+       "ref": "F2",
+       "because": [
+        "\"النماذج\" is the standard plural of نموذج. ",
+        "\"النموذجات\" is rare and not needed."
+       ]
+      },
+      {
+       "ref": "F3",
+       "because": [
+        "\"رقم رخصة\" (licence number) is correct and ",
+        "standard. This is the same false alarm as F1."
+       ]
+      }
+     ],
+     "at": "2026-12-21T05:09:28.293Z"
+    }
+   ],
+   "rewrittenBy": {
+    "seat": "writer",
+    "model": "claude-sonnet-5-5"
+   }
+  },
+  {
+   "n": 2,
+   "textHash": [
+    "4aede682cd2122525ed014357d6e24f589583c4159ac69ebf792",
+    "b822499cf300"
+   ],
+   "engineFaults": [
+    {
+     "source": "engine",
+     "line": "client.intake-paid-search.q.goal",
+     "excerpt": [
+      "ماذا يجب أن تصبح النقرة على إعلانك: مكالمة، أو ",
+      "نموذجًا، أو رسالة WhatsApp، أو عملية بيع؟ وكم تساوي ",
+      "لك الواحدة منها بالدرهم؟"
+     ],
+     "message": [
+      "the rewrite changed a word that must not differ: A ",
+      "word that must not differ differs: الواحده."
+     ],
+     "ref": "F1"
+    }
+   ],
+   "tools": [
+    {
+     "tool": "languagetool",
+     "ran": true,
+     "findings": [
+      {
+       "source": "languagetool",
+       "line": "client.intake-paid-search.q.contact",
+       "excerpt": "رقم",
+       "message": [
+        "AR_HOMOPHONES_REPLACE: لأن الرَّقَم هو جانب الوادي ",
+        "والروضة"
+       ],
+       "fix": "رَقَم",
+       "ref": "F2"
+      },
+      {
+       "source": "languagetool",
+       "line": "client.intake-paid-search.q.tracking",
+       "excerpt": "النماذج",
+       "message": "AR_SIMPLE_REPLACE: قل \"النموذجات\" أو  \"الأنموذجات\"",
+       "fix": "النموذجات",
+       "ref": "F3"
+      },
+      {
+       "source": "languagetool",
+       "line": "client.intake-paid-search.q.licence",
+       "excerpt": "رقم",
+       "message": [
+        "AR_HOMOPHONES_REPLACE: لأن الرَّقَم هو جانب الوادي ",
+        "والروضة"
+       ],
+       "fix": "رَقَم",
+       "ref": "F4"
+      }
+     ]
+    },
+    {
+     "tool": "camel",
+     "ran": true,
+     "findings": []
+    }
+   ],
+   "reviews": []
+  }
+ ]
+}

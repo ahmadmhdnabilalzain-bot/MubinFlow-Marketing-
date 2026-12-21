@@ -1,0 +1,574 @@
+{
+ "version": 1,
+ "subject": "client:intake-paid-social",
+ "textHash": [
+  "d1e143cc3f9b58b3541988e239f5c6c2657418e8d9f2423fb01b",
+  "e5638bad7bae"
+ ],
+ "lines": [
+  {
+   "id": "client.intake-paid-social.name",
+   "ar": "الإعلانات على المنصات الاجتماعية",
+   "en": "Paid social"
+  },
+  {
+   "id": "client.intake-paid-social.stage.business-goal",
+   "ar": "النشاط والهدف",
+   "en": "Business and goal"
+  },
+  {
+   "id": "client.intake-paid-social.q.contact",
+   "ar": "ما اسمك، وما أفضل رقم أو بريد إلكتروني للتواصل معك؟",
+   "en": [
+    "What is your name, and what is the best number or ",
+    "email to reach you on?"
+   ]
+  },
+  {
+   "id": "client.intake-paid-social.q.offer",
+   "ar": [
+    "في جملة واحدة واضحة، ماذا تبيع ومن هو المشتري ",
+    "المثالي لديك؟"
+   ],
+   "en": [
+    "In one plain sentence, what do you sell and who is ",
+    "your ideal buyer?"
+   ]
+  },
+  {
+   "id": "client.intake-paid-social.q.goal",
+   "ar": [
+    "ما الذي يجب أن يدفع الإعلان الاجتماعي الناس إلى ",
+    "فعله: مراسلتك، تعبئة نموذج، الشراء أم الزيارة، وكم ",
+    "تساوي كل نتيجة بالدرهم؟"
+   ],
+   "en": [
+    "What should a social ad make people do: message ",
+    "you, fill a form, buy or visit, and what is one ",
+    "result worth in AED?"
+   ]
+  },
+  {
+   "id": "client.intake-paid-social.q.whyUs",
+   "ar": [
+    "لماذا يختارك أفضل عملائك بدلًا من أقوى منافسَين لك؟ ",
+    "اذكرهما إن أمكن."
+   ],
+   "en": [
+    "Why do your best customers choose you over your top ",
+    "two competitors? Name them if you can."
+   ]
+  },
+  {
+   "id": "client.intake-paid-social.stage.taste-references",
+   "ar": "الذوق والمراجع",
+   "en": "Taste and references"
+  },
+  {
+   "id": "client.intake-paid-social.q.references",
+   "ar": [
+    "شاركنا إعلانين أو ثلاثة على المنصات الاجتماعية ",
+    "تعجبك، حتى من خارج مجالك، وأخبرنا بكلمات قليلة ما ",
+    "يعجبك في كل منها. ولا شيء في بالك؟ قل: اعرض عليّ ",
+    "ثلاثة اتجاهات."
+   ],
+   "en": [
+    "Share two or three social ads you love, even ",
+    "outside your industry, and tell me in a few words ",
+    "what you like about each. No sites in mind? Say: ",
+    "show me three directions."
+   ]
+  },
+  {
+   "id": "client.intake-paid-social.q.feel",
+   "ar": "كيف تريد أن تبدو إعلاناتك في موجز المنصة؟",
+   "en": "How should your ads feel in the feed?"
+  },
+  {
+   "id": "client.intake-paid-social.q.feel.c0",
+   "ar": "راقية ومتحفظة",
+   "en": "premium and restrained"
+  },
+  {
+   "id": "client.intake-paid-social.q.feel.c1",
+   "ar": "جريئة ونشيطة تركز على العرض",
+   "en": "bold, high-energy and offer-led"
+  },
+  {
+   "id": "client.intake-paid-social.q.feel.c2",
+   "ar": "دافئة وإنسانية تعتمد على الإثباتات",
+   "en": "warm, human and proof-led"
+  },
+  {
+   "id": "client.intake-paid-social.q.assets",
+   "ar": [
+    "هل لديك شعار وألوان وصور أو مقاطع للمنتجات ونصوص ",
+    "إعلانية، أم سننشئها من الصفر؟"
+   ],
+   "en": [
+    "Do you already have a logo, brand colours, product ",
+    "photos or videos and ad copy, or are we creating ",
+    "them from scratch?"
+   ]
+  },
+  {
+   "id": "client.intake-paid-social.stage.scope",
+   "ar": "النطاق",
+   "en": "Scope"
+  },
+  {
+   "id": "client.intake-paid-social.q.channels",
+   "ar": [
+    "على أي المنصات تريد الإعلانات: Instagram، Facebook، ",
+    "TikTok، Snapchat، LinkedIn؟"
+   ],
+   "en": [
+    "Which platforms should run ads: Instagram, ",
+    "Facebook, TikTok, Snapchat, LinkedIn?"
+   ]
+  },
+  {
+   "id": "client.intake-paid-social.q.budget",
+   "ar": "كم ميزانيتك الإعلانية الشهرية بالدرهم؟",
+   "en": "What is your monthly ad budget in AED?"
+  },
+  {
+   "id": "client.intake-paid-social.q.audience",
+   "ar": [
+    "أين يوجد مشتروك (في أي إمارات)، وما اللغات التي ",
+    "يستخدمونها، ومن الذين ينبغي استبعادهم؟"
+   ],
+   "en": [
+    "Where are your buyers (which emirates), what ",
+    "languages do they use, and who should we leave out?"
+   ]
+  },
+  {
+   "id": "client.intake-paid-social.q.language",
+   "ar": [
+    "بأي لغة يكون العمل: الإنجليزية أم العربية أم ",
+    "كلتاهما؟ تُكتب العربية بالفصحى المعاصرة."
+   ],
+   "en": [
+    "Which language should the work be in: English, ",
+    "Arabic or both? Arabic is written in Modern ",
+    "Standard Arabic."
+   ]
+  },
+  {
+   "id": "client.intake-paid-social.q.deliverables",
+   "ar": [
+    "هذه هي القائمة الدقيقة لما سنسلّمه. يُرجى قراءتها ",
+    "ثم الضغط على «موافقة» أو كتابة: نعم."
+   ],
+   "en": [
+    "Here is the exact list of what we will deliver. ",
+    "Please read it, then press Approve or say yes."
+   ]
+  },
+  {
+   "id": "client.intake-paid-social.stage.technical-launch",
+   "ar": "الجوانب التقنية والإطلاق",
+   "en": "Technical and launch"
+  },
+  {
+   "id": "client.intake-paid-social.q.destination",
+   "ar": [
+    "إلى أين تقود الإعلانات الناس: صفحة، نموذج، WhatsApp ",
+    "أم متجر، وهل التتبع مثبّت هناك؟"
+   ],
+   "en": [
+    "Where do the ads send people: a page, a form, ",
+    "WhatsApp or a shop, and is tracking installed there?"
+   ]
+  },
+  {
+   "id": "client.intake-paid-social.q.access",
+   "ar": [
+    "من يملك حساب مدير الأعمال والحساب الإعلاني، ومن ",
+    "يحتفظ ببطاقة الدفع؟"
+   ],
+   "en": [
+    "Who owns your business manager and ad account, and ",
+    "who holds the payment card?"
+   ]
+  },
+  {
+   "id": "client.intake-paid-social.q.launch",
+   "ar": "في أي تاريخ يجب أن تظهر أولى الإعلانات؟",
+   "en": "By what date should the first ads run?"
+  },
+  {
+   "id": "client.intake-paid-social.stage.local-details",
+   "ar": "التفاصيل المحلية",
+   "en": "Local details"
+  },
+  {
+   "id": "client.intake-paid-social.q.licence",
+   "ar": [
+    "هل يحتاج قطاعك إلى عرض رقم رخصة أو تصريح أو موافقة ",
+    "على إعلاناتك (مثل الرخصة التجارية أو تصريح قطاعي)؟ ",
+    "نعرض فقط ما تزوّدنا به ولا ندّعي الامتثال."
+   ],
+   "en": [
+    "Does your sector need a licence, permit or approval ",
+    "number shown on your ads (for example a trade ",
+    "licence or a sector permit)? We only show what you ",
+    "give us and never claim compliance."
+   ]
+  },
+  {
+   "id": "client.intake-paid-social.dir.offer-led-creative",
+   "ar": [
+    "إعلانات تقودها العروض: السعر أو الصفقة أولًا وزر ",
+    "واضح."
+   ],
+   "en": [
+    "Offer-led creative: the price or deal first, a ",
+    "clear button."
+   ]
+  },
+  {
+   "id": "client.intake-paid-social.dir.story-led-video",
+   "ar": "فيديو تقوده القصة: حكايات قصيرة إنسانية قبل العرض.",
+   "en": [
+    "Story-led video: short, human stories before the ",
+    "offer."
+   ]
+  },
+  {
+   "id": "client.intake-paid-social.dir.clean-product-first",
+   "ar": [
+    "المنتج أولًا بتصميم صافٍ: المنتج وخلفية بسيطة ",
+    "وكلمات قليلة."
+   ],
+   "en": [
+    "Clean product first: the product, plain background, ",
+    "few words."
+   ]
+  }
+ ],
+ "date": "2026-12-21T05:08:00.819Z",
+ "verdict": "approved",
+ "rounds": [
+  {
+   "n": 0,
+   "textHash": [
+    "ba48e03a68dc7d9a36386aca5c04971ff8a3419fe1e608c26635",
+    "78768c4f19e5"
+   ],
+   "engineFaults": [],
+   "tools": [
+    {
+     "tool": "languagetool",
+     "ran": true,
+     "findings": [
+      {
+       "source": "languagetool",
+       "line": "client.intake-paid-social.q.contact",
+       "excerpt": "رقم",
+       "message": [
+        "AR_HOMOPHONES_REPLACE: لأن الرَّقَم هو جانب الوادي ",
+        "والروضة"
+       ],
+       "fix": "رَقَم",
+       "ref": "F1"
+      },
+      {
+       "source": "languagetool",
+       "line": "client.intake-paid-social.q.audience",
+       "excerpt": "يستخدمونها",
+       "message": "HUNSPELL_RULE_AR: وُجد خطأ إملائي محتمل",
+       "fix": "يستخدمنها",
+       "ref": "F2"
+      },
+      {
+       "source": "languagetool",
+       "line": "client.intake-paid-social.q.licence",
+       "excerpt": "رقم",
+       "message": [
+        "AR_HOMOPHONES_REPLACE: لأن الرَّقَم هو جانب الوادي ",
+        "والروضة"
+       ],
+       "fix": "رَقَم",
+       "ref": "F3"
+      }
+     ]
+    },
+    {
+     "tool": "camel",
+     "ran": true,
+     "findings": [
+      {
+       "source": "camel",
+       "line": "client.intake-paid-social.dir.offer-led-creative",
+       "excerpt": "الصفقة أولًا",
+       "message": "agreement: gender does not agree",
+       "ref": "F4"
+      }
+     ]
+    }
+   ],
+   "reviews": [
+    {
+     "role": "editor",
+     "seat": "arabic-editor",
+     "model": "claude-sonnet-5-5",
+     "verdict": "pass",
+     "faults": [],
+     "clears": [
+      {
+       "ref": "F1",
+       "because": [
+        "«رقم» here means a telephone number. The suggested ",
+        "«رَقَم» (valley side) does not fit the sentence, so ",
+        "this is a false positive."
+       ]
+      },
+      {
+       "ref": "F2",
+       "because": [
+        "«يستخدمونها» is correct. The subject is the buyers ",
+        "(masculine plural, human), so the verb takes «ـون» ",
+        "and the pronoun refers to the languages. ",
+        "«يستخدمنها» would be wrong."
+       ]
+      },
+      {
+       "ref": "F3",
+       "because": [
+        "«رقم رخصة» means a licence number. The homophone ",
+        "suggestion does not apply, so this is a false ",
+        "positive."
+       ]
+      },
+      {
+       "ref": "F4",
+       "because": [
+        "«أولًا» is an invariable adverb, so it takes no ",
+        "gender agreement with «الصفقة». The camel flag is a ",
+        "false positive."
+       ]
+      }
+     ],
+     "at": "2026-12-21T05:06:32.991Z"
+    },
+    {
+     "role": "second",
+     "seat": "arabic-second",
+     "model": "claude-opus-5-5",
+     "verdict": "faults",
+     "faults": [
+      {
+       "line": "client.intake-paid-social.q.feel",
+       "fault": [
+        "«الخلاصة» means \"the summary\" to most readers, so ",
+        "the question reads as \"how should your ads look in ",
+        "the summary\". The English means the social feed."
+       ],
+       "fix": "كيف تريد أن تبدو إعلاناتك في موجز المنصة؟"
+      },
+      {
+       "line": "client.intake-paid-social.dir.clean-product-first",
+       "fault": [
+        "«بنظافة» reads as \"hygienically\" or \"with ",
+        "cleanliness\". It is a literal rendering of \"clean\". ",
+        "The English means an uncluttered visual style."
+       ],
+       "fix": [
+        "المنتج أولًا بتصميم صافٍ: المنتج وخلفية بسيطة ",
+        "وكلمات قليلة."
+       ]
+      }
+     ],
+     "clears": [
+      {
+       "ref": "F1",
+       "because": [
+        "«رقم» here means a phone number, which is its ",
+        "correct and common meaning. The checker's sense ",
+        "\"side of a valley\" does not apply, and adding the ",
+        "vowel mark would be wrong."
+       ]
+      },
+      {
+       "ref": "F2",
+       "because": [
+        "«يستخدمونها» is the correct masculine plural verb ",
+        "for «مشتروك» with an attached object pronoun. The ",
+        "suggested «يستخدمنها» is feminine plural and would ",
+        "break agreement."
+       ]
+      },
+      {
+       "ref": "F3",
+       "because": [
+        "«رقم رخصة» means a licence number, which is the ",
+        "correct sense. The checker's homophone note does ",
+        "not apply."
+       ]
+      },
+      {
+       "ref": "F4",
+       "because": [
+        "«أولًا» is an adverb and takes no gender, so there ",
+        "is no agreement for «الصفقة أولًا» to break. The ",
+        "line is correct as written."
+       ]
+      }
+     ],
+     "at": "2026-12-21T05:07:06.804Z"
+    }
+   ],
+   "rewrittenBy": {
+    "seat": "writer",
+    "model": "claude-sonnet-5-5"
+   }
+  },
+  {
+   "n": 1,
+   "textHash": [
+    "d1e143cc3f9b58b3541988e239f5c6c2657418e8d9f2423fb01b",
+    "e5638bad7bae"
+   ],
+   "engineFaults": [],
+   "tools": [
+    {
+     "tool": "languagetool",
+     "ran": true,
+     "findings": [
+      {
+       "source": "languagetool",
+       "line": "client.intake-paid-social.q.contact",
+       "excerpt": "رقم",
+       "message": [
+        "AR_HOMOPHONES_REPLACE: لأن الرَّقَم هو جانب الوادي ",
+        "والروضة"
+       ],
+       "fix": "رَقَم",
+       "ref": "F1"
+      },
+      {
+       "source": "languagetool",
+       "line": "client.intake-paid-social.q.audience",
+       "excerpt": "يستخدمونها",
+       "message": "HUNSPELL_RULE_AR: وُجد خطأ إملائي محتمل",
+       "fix": "يستخدمنها",
+       "ref": "F2"
+      },
+      {
+       "source": "languagetool",
+       "line": "client.intake-paid-social.q.licence",
+       "excerpt": "رقم",
+       "message": [
+        "AR_HOMOPHONES_REPLACE: لأن الرَّقَم هو جانب الوادي ",
+        "والروضة"
+       ],
+       "fix": "رَقَم",
+       "ref": "F3"
+      }
+     ]
+    },
+    {
+     "tool": "camel",
+     "ran": true,
+     "findings": [
+      {
+       "source": "camel",
+       "line": "client.intake-paid-social.dir.offer-led-creative",
+       "excerpt": "الصفقة أولًا",
+       "message": "agreement: gender does not agree",
+       "ref": "F4"
+      }
+     ]
+    }
+   ],
+   "reviews": [
+    {
+     "role": "editor",
+     "seat": "arabic-editor",
+     "model": "claude-sonnet-5-5",
+     "verdict": "pass",
+     "faults": [],
+     "clears": [
+      {
+       "ref": "F1",
+       "because": [
+        "«رقم» here means \"number\" (a phone number), which ",
+        "is correct; the homophone rule suggests the ",
+        "unrelated word رَقَم."
+       ]
+      },
+      {
+       "ref": "F2",
+       "because": [
+        "«اللغات التي يستخدمونها» is correct. The relative ",
+        "pronoun refers to a non-human plural, which takes ",
+        "the feminine singular «التي», and the pronoun «ـها» ",
+        "refers back to it. The suggested «يستخدمنها» would ",
+        "be wrong because the subject is the buyers ",
+        "(masculine plural human), so «يستخدمونها» is right."
+       ]
+      },
+      {
+       "ref": "F3",
+       "because": [
+        "«رقم ترخيص» means \"licence number\", which is ",
+        "correct; the suggested homophone does not apply."
+       ]
+      },
+      {
+       "ref": "F4",
+       "because": [
+        "«أولًا» is an invariable adverb in the accusative ",
+        "with tanwin, not an adjective of «الصفقة», so there ",
+        "is no gender agreement to enforce."
+       ]
+      }
+     ],
+     "at": "2026-12-21T05:07:33.596Z"
+    },
+    {
+     "role": "second",
+     "seat": "arabic-second",
+     "model": "claude-opus-5-5",
+     "verdict": "pass",
+     "faults": [],
+     "clears": [
+      {
+       "ref": "F1",
+       "because": [
+        "«رقم» (raqm) means a number, which is the intended ",
+        "sense; «رَقَم» is a different word and does not fit ",
+        "here."
+       ]
+      },
+      {
+       "ref": "F2",
+       "because": [
+        "«يستخدمونها» is correct. It is the masculine plural ",
+        "present form with its attached pronoun and agrees ",
+        "with «مشتروك». «يستخدمنها» would be feminine plural."
+       ]
+      },
+      {
+       "ref": "F3",
+       "because": [
+        "«رقم رخصة» means a licence number, as intended. The ",
+        "suggested homophone does not apply."
+       ]
+      },
+      {
+       "ref": "F4",
+       "because": [
+        "«أولًا» is an adverb and takes no gender agreement, ",
+        "so «السعر أو الصفقة أولًا» is correct."
+       ]
+      }
+     ],
+     "at": "2026-12-21T05:08:00.819Z"
+    }
+   ]
+  }
+ ]
+}

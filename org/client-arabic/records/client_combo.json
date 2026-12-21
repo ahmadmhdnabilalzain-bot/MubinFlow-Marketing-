@@ -1,0 +1,243 @@
+{
+ "version": 1,
+ "subject": "client:combo",
+ "textHash": [
+  "57bfa5f64ef5629df0e50132d6e5d341b19c14c7764a0b2be04a",
+  "21ffffd9d9b1"
+ ],
+ "lines": [
+  {
+   "id": "client.combo.concept",
+   "ar": [
+    "شعاركم وموقعكم يشتركان في فكرة واحدة. اختاروا ",
+    "المفهوم الذي يعجبكم: سنعتمده للاثنين."
+   ],
+   "en": [
+    "Your logo and your website share one idea. Choose ",
+    "the concept you like: it is used for both."
+   ]
+  },
+  {
+   "id": "client.combo.fixed",
+   "ar": [
+    "تم اعتماد مفهومكم: {headline}. شعاركم وموقعكم ",
+    "يتبعانه معاً."
+   ],
+   "en": [
+    "Your concept is set: {headline}. Your logo and your ",
+    "website both follow it."
+   ]
+  },
+  {
+   "id": "client.combo.roundsUsedLogo",
+   "ar": "انتهت تعديلات الشعار. الموقع يحتفظ بتعديلاته الخاصة.",
+   "en": [
+    "The changes for your logo are used. Your website ",
+    "keeps its own changes."
+   ]
+  },
+  {
+   "id": "client.combo.roundsUsedSite",
+   "ar": "انتهت تعديلات الموقع. الشعار يحتفظ بتعديلاته الخاصة.",
+   "en": [
+    "The changes for your website are used. Your logo ",
+    "keeps its own changes."
+   ]
+  }
+ ],
+ "date": "2026-12-21T05:08:22.269Z",
+ "verdict": "approved",
+ "rounds": [
+  {
+   "n": 0,
+   "textHash": [
+    "3f790137bd2665d4a360deb3ebcd9bb60e4708940967a96dea8d",
+    "207a0b4b0062"
+   ],
+   "engineFaults": [],
+   "tools": [
+    {
+     "tool": "languagetool",
+     "ran": true,
+     "findings": [
+      {
+       "source": "languagetool",
+       "line": "client.combo.fixed",
+       "excerpt": "معاً",
+       "message": [
+        "typo_000_tanwin_nasb: لأنه من الأخطاء الشائعة كتابة ",
+        "التنوين على الألف، والصحيح أن تُكتب على الحرف الذي ",
+        "قبل الألف؛ لأن التنوين نون ساكنة والألف ساكنة، فلا ",
+        "يجتمع ساكنان\n: \"معًا\"\n      "
+       ],
+       "fix": "معًا",
+       "ref": "F1"
+      }
+     ]
+    },
+    {
+     "tool": "camel",
+     "ran": true,
+     "findings": [
+      {
+       "source": "camel",
+       "line": "client.combo.concept",
+       "excerpt": "للإثنين",
+       "message": "spelling: the lexicon writes this word as للاثنين",
+       "fix": "للاثنين",
+       "ref": "F2"
+      }
+     ]
+    }
+   ],
+   "reviews": [
+    {
+     "role": "editor",
+     "seat": "arabic-editor",
+     "model": "claude-sonnet-5-5",
+     "verdict": "faults",
+     "faults": [
+      {
+       "line": "client.combo.concept",
+       "fault": [
+        "«للإثنين» is misspelled. The alif of «اثنين» is a ",
+        "connecting alif (hamzat wasl), so after the ",
+        "preposition لِـ it takes no hamza."
+       ],
+       "fix": [
+        "شعاركم وموقعكم يشتركان في فكرة واحدة. اختاروا ",
+        "المفهوم الذي يعجبكم: سنعتمده للاثنين."
+       ]
+      }
+     ],
+     "clears": [
+      {
+       "ref": "F1",
+       "because": [
+        "«معاً» with the tanwin on the alif is an accepted ",
+        "spelling in common usage. «معًا» is only the ",
+        "stricter placement, so this is a style preference ",
+        "and not a fault."
+       ]
+      },
+      {
+       "ref": "F2",
+       "because": [
+        "this finding is a fault. It is reported above as ",
+        "the FAULT line."
+       ]
+      }
+     ],
+     "at": "2026-12-21T05:07:47.043Z"
+    }
+   ],
+   "rewrittenBy": {
+    "seat": "writer",
+    "model": "claude-sonnet-5-5"
+   }
+  },
+  {
+   "n": 1,
+   "textHash": [
+    "57bfa5f64ef5629df0e50132d6e5d341b19c14c7764a0b2be04a",
+    "21ffffd9d9b1"
+   ],
+   "engineFaults": [],
+   "tools": [
+    {
+     "tool": "languagetool",
+     "ran": true,
+     "findings": [
+      {
+       "source": "languagetool",
+       "line": "client.combo.concept",
+       "excerpt": "للاثنين",
+       "message": "HUNSPELL_RULE_AR: وُجد خطأ إملائي محتمل",
+       "fix": "للإثنين",
+       "ref": "F1"
+      },
+      {
+       "source": "languagetool",
+       "line": "client.combo.fixed",
+       "excerpt": "معاً",
+       "message": [
+        "typo_000_tanwin_nasb: لأنه من الأخطاء الشائعة كتابة ",
+        "التنوين على الألف، والصحيح أن تُكتب على الحرف الذي ",
+        "قبل الألف؛ لأن التنوين نون ساكنة والألف ساكنة، فلا ",
+        "يجتمع ساكنان\n: \"معًا\"\n      "
+       ],
+       "fix": "معًا",
+       "ref": "F2"
+      }
+     ]
+    },
+    {
+     "tool": "camel",
+     "ran": true,
+     "findings": []
+    }
+   ],
+   "reviews": [
+    {
+     "role": "editor",
+     "seat": "arabic-editor",
+     "model": "claude-sonnet-5-5",
+     "verdict": "pass",
+     "faults": [],
+     "clears": [
+      {
+       "ref": "F1",
+       "because": [
+        "\"للاثنين\" is correct spelling; the alif is a wasl ",
+        "alif in the dual numeral after the preposition lām, ",
+        "so no hamza is written. \"للإثنين\" would be wrong ",
+        "here."
+       ]
+      },
+      {
+       "ref": "F2",
+       "because": [
+        "\"معاً\" is an accepted spelling with tanwin fath ",
+        "written on the final alif; \"معًا\" is an alternative ",
+        "convention, so this is a style preference and not ",
+        "an error a reader would notice."
+       ]
+      }
+     ],
+     "at": "2026-12-21T05:08:03.324Z"
+    },
+    {
+     "role": "second",
+     "seat": "arabic-second",
+     "model": "claude-opus-5-5",
+     "verdict": "pass",
+     "faults": [],
+     "clears": [
+      {
+       "ref": "F1",
+       "because": [
+        "the spelling is correct. اثنين begins with a hamzat ",
+        "wasl, which takes no hamza on the alif. After the ",
+        "preposition lam the form is للاثنين, as in الاثنين. ",
+        "The suggested للإثنين is wrong."
+       ]
+      },
+      {
+       "ref": "F2",
+       "because": [
+        "writing the tanwin on the alif (معاً) and on the ",
+        "letter before it (معًا) are both established and ",
+        "accepted spellings in Modern Standard Arabic print. ",
+        "This line has only one such word, so nothing in the ",
+        "text is inconsistent. A reader would not notice it ",
+        "or be misled by it, so it is a style choice, not a ",
+        "fault."
+       ]
+      }
+     ],
+     "at": "2026-12-21T05:08:22.269Z"
+    }
+   ]
+  }
+ ]
+}
