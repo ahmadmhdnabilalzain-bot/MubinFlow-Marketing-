@@ -24,6 +24,7 @@ transcript: 'Owner: we roast every Thursday and ship fresh. We want people '
   + 'name on the page is Marsa Roasters.' };
 
 export const CONCEPT = { id: 'c1', name: 'Thursday roast',
+  headline: 'Roasted on Thursday / محمّصة يوم الخميس',
   centralIdea: 'Every bag is roasted on a Thursday and shipped fresh.',
   palette: ['1F1A17', 'F2E8DC', 'C9803A'], layout: ['header with the '
     + 'wordmark Marsa Roasters', 'hero', 'the roast', 'subscription',

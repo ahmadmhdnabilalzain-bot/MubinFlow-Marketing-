@@ -29,8 +29,12 @@ export function takeLockedPick(file, rec, now) {
   const order = JSON.parse(fs.readFileSync(file, 'utf8'));
   if (list(order.picks).length > 0) return { status: 'had' };
   if (!rec) return { status: 'none' };
-  const p = lockedPick(rec, now);
-  if (!p) return { status: 'waiting', until: rec.lockedAt };
+  const locked = lockedPick(rec, now);
+  if (!locked) return { status: 'waiting', until: rec.lockedAt };
+  // on our own site the owner is the customer (LEDGER 4xu): the app
+  // files the pick as the client's, the flow reads it as the owner's
+  const p = { ...locked, by: { ...locked.by, role: order.job === 'client'
+    ? 'client' : 'owner' } };
   const bad = pickProblems(p, order.job, order.pictures, order.shortlist);
   if (bad.length > 0) return { status: 'refused', problems: bad };
   const kept = keepShown({ ...order, picks: [...list(order.picks), p] },

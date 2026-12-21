@@ -20,7 +20,8 @@ export type OrderClock = {
 };
 
 const AUTO = Object.keys(AUTO_STEPS);
-const EARLY = ["pick", "payment", "intake", "brief-confirm", "logo-job"];
+const EARLY = ["pick", "payment", "intake", "brief-confirm",
+  "logo-job"];
 const FIRST_BUILD = AUTO.indexOf("website-visuals");
 
 /** The automatic steps still ahead while the order waits on `step`. */
@@ -28,7 +29,9 @@ function afterClient(step: string): string[] {
   if (["payment", "intake", "brief-confirm", "logo-job"].includes(step)) {
     return AUTO.slice(AUTO.indexOf("council-record"));
   }
-  if (step === "pick") return AUTO.slice(FIRST_BUILD);
+  if (step === "pick" || step === "pick-lock") {
+    return AUTO.slice(FIRST_BUILD);
+  }
   if (step === "website-motion-choice") {
     return AUTO.slice(AUTO.indexOf("website-motion"));
   }
@@ -47,7 +50,10 @@ export async function orderClockOf(records: ServiceRecords, client: string,
   const table = await loadTable(records);
   const from = Date.parse(open.began ?? open.since);
   const spent = Math.max(0, (Date.parse(now) - from) / 60_000);
-  const ahead = at >= 0 ? AUTO.slice(at) : afterClient(open.step);
+  const rest = at >= 0 ? AUTO.slice(at) : afterClient(open.step);
+  // the flow's own count of what follows: a static site has no film
+  const ahead = open.ahead ? rest.filter((s) => s === open.step
+    || open.ahead!.includes(s)) : rest;
   const built = at >= FIRST_BUILD || (at < 0 && !EARLY.includes(open.step));
   const cur = at >= 0 ? minutesFor([open.step], table) : 0;
   return { stage: built ? "building" : "designing", waiting,

@@ -135,6 +135,8 @@ import { judgementProblems } from './media-review.mjs';
 import { readText } from './lib/read-text.mjs';
 import { signoffPreviewProblems } from './lib/preview-flow.mjs';
 import { benchProblems } from './lib/concept-bench.mjs';
+import { arabicHeadlineProblems } from './lib/arabic-headlines.mjs';
+import { conceptOf } from './lib/website-makers.mjs';
 import { readMark } from './lib/watermark.mjs';
 import { ensureReferences } from './lib/ensure-references.mjs';
 import { seoGeoRefusals, vitalsRefusals } from './lib/build-seo-gate.mjs';
@@ -162,6 +164,10 @@ const approves = (rec, doc) => rec.artifact === 'website-concept'
   && (rec.kind === 'sign-off' || rec.verdict === 'approved'
     || doc?.body?.conceptReview?.job === 'agency-only');
 
+const readJsonOrNull = (f) => {
+  try { return JSON.parse(readText(f)); } catch { return null; }
+};
+
 /** Every reason a record is refused for this order; [] when it stands. */
 export function refusals(order, rec, doc, needs, producer, row) {
   const other = (order.records ?? []).filter((r) =>
@@ -180,6 +186,8 @@ export function refusals(order, rec, doc, needs, producer, row) {
     ...(rec.artifact === 'council-record' && !doc?.preflight
       ? councilProblems(doc?.body) : []),
     ...designBuildProblems(rec.artifact, rec, order),
+    ...arabicHeadlineProblems(rec.artifact, order, conceptOf(order,
+      readJsonOrNull)),
     ...openPoints(other), ...approvalProblems(rec),
     ...trailProblems(order, rec),
     ...selfSignProblems(rec, producer),

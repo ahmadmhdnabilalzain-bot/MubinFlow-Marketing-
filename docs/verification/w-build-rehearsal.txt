@@ -1,0 +1,187 @@
+W-BUILD-REHEARSAL: the website build path after the owner's pick
+Date 2026-12-21. Branch claude/w-build-rehearsal. No paid call of any kind.
+
+1. PATH MAP (what runs, in order, and the file that runs it)
+The brief names `visual-flow go <order> --concept <id>` and
+tools/lib/owner-pick.mjs. Neither exists. The real path is below.
+
+ a. Owner answers the written concepts: `visual-flow owner-answer`
+    tools/lib/owner-answer-command.mjs -> judge-by.mjs applyOwnerAnswers
+    (a pick passes the concept preview; reject/change hold with reasons).
+ b. The pick joins the order file, two doors:
+    - owner by file: `visual-flow pick` tools/lib/visual-flow-moves.mjs
+    - owner in the client app: app/client/job/[job]/concepts/actions.ts
+      -> apps/web/src/server/data/mine-concepts.ts pickConcept files a
+      `concept-pick` record (lockedAt = first pick + 5 min, 4rn);
+      tools/lib/pick-lock.mjs takeLockedPick puts it on the order.
+ c. Tick: packages/host-prod/src/runner.ts every 60 s ->
+    packages/worker-service/src/jobs.ts runJobs -> website-order.ts
+    orderJobs/one(): up to 12 automatic steps per tick.
+ d. Port: tools/lib/website-order-port.mjs: state = website-state.mjs
+    stateOf (SEQUENCE); run = visual-flow `main` or runBound.
+ e. Steps after the pick (tools/lib/website-steps.mjs BOUND):
+    website-visuals -> website-design (needs website-copy, made first by
+    `make`) -> website-motion-choice (owner, client step) ->
+    website-motion (skipped when static) -> website-build
+    (website-build-maker.mjs: pageFaults, banFaults (4sd), termFaults,
+    assemble, site-qa siteQaFaults: dead links, covered controls,
+    console errors, accessibility; then `build` command: SEO/GEO gate and
+    lab vitals (build-seo-gate.mjs vitalsRefusals = speed)).
+ f. Owner review: approve (client step) -> hosting -> launch.
+ g. Client app bar: apps/web/src/lib/job-clock.ts clockOf, fed by
+    packages/worker-service/src/order-clock.ts (step table measured in
+    step-times.ts); drawn by components/client/job-progress.tsx.
+
+2. WHAT WAS BROKEN (found by the rehearsal)
+ B1 Owner pick in the app never reached the order. The app files the
+    pick as role client; on our own site the flow wants the owner
+    (step-loop pickProblems), so takeLockedPick answered `refused` and
+    the order stayed at `pick` for ever.
+    Fix: pick-lock.mjs reads the role from the job (own site: owner).
+ B2 Own-site pick waited for the 5-minute lock (4rn) though 4xm says
+    no clock wait. Fix: website-order-port.mjs takes the pick at once
+    when order.ownSite. A client job still waits (test keeps 4rn).
+ B3 After the pick the chain stopped at `ready-to-judge` after
+    website-visuals, for ever: judging is held (4sm) and 4xe says no
+    model judges, so nobody could sign. Design, motion and build never
+    ran. Fix: tools/lib/owner-through.mjs (35 lines) passes a made
+    visuals/design/motion step on an order with judgeBy owner and
+    records it in order.ownerThrough; runBound calls it. Client jobs
+    unchanged (test). The build is still signed by the flow's own
+    build command and the order then stops at `approve`, the owner's.
+
+3. TESTS (tools/build-rehearsal.test.mjs, node --test)
+ - 4xm pick starts at once (fails without B2+B1 fix); 4rn client lock
+ - 4xe owner-judged chain: visuals, design, build, stops at approve; no
+   judge/maker call beyond the steps (fails without B3 fix); client job
+   still waits for a judge
+ - 4xm bar: current step, done, minutes 30 to 60, percent
+   (apps/web/tests/job-clock.test.ts and job-progress.test.tsx also hold)
+ - hard checks: dead link, covered control, console error, alt; 4sd ban;
+   speed run refuses when Lighthouse is missing (never passed unmeasured)
+ - 4mn Arabic headlines before the build: TODO test (gate missing)
+
+4. NOT FIXED, WITH SIZE
+ M1 Arabic headlines (4qg, 4mn): no gate in the flow requires the Arabic
+    editor's approval of the concept's Arabic headlines before the build
+    starts. packages/arabic-gate marketingArabicApproved exists but only
+    the arabic-gate CLI calls it. Size: about 70 lines (a problems
+    function in order-wiring.mjs wired into refusals + a step that runs
+    the gate on the picked concept's headline lines + tests); the gate
+    call itself is a paid Claude seat call, so it was not rehearsed.
+ M2 Nothing starts the order at the pick. Only a verified payment queues
+    `website-order-start` (signup-world.ts, 4rp); a pick waits for the
+    next 60-second tick. Size: about 25 lines (enqueue the same unit
+    from pickConcept's action for an own-site order, plus a test).
+ M3 Decision for the lead: 4rn (client may change a pick for 5 minutes)
+    against 4xm (no clock wait). Left as is for client jobs.
+ M4 website-motion has no maker (GAPS: needs Gemini). With animated or
+    3d chosen the order stalls there; static skips it. Not a build here.
+ M5 Bar overstates time by the motion step's minutes when static is
+    chosen (order-clock.ts counts website-motion in `ahead`); while the
+    pick lock waits the bar says building. About 10 lines.
+ M6 The working-step lines to the client are English in the Arabic
+    slot (seen in the proof run below); the Arabic store is gated (4me).
+
+5. REHEARSAL RUNS (live proof, 4kg)
+ - node --test tools/build-rehearsal.test.mjs: 7 pass, 0 fail, 1 todo.
+   Fixture orders in a temp folder; stand-in makers; no model, picture
+   or fal call. jobs/mubinflow-ae-site was not touched.
+ - packages/worker-service/scripts/w-instant-build-proof.ts (real order
+   job, stand-in steps and clock), tail of its output:
+     
+     >> client approves the site
+     RAN []
+     
+     -- client approves the site (stand-in time 11:02 UTC) --
+     MSG order/o1/done
+         EN: Your website is complete. Thank you for working with us.
+         AR: اكتمل موقعك. شكرًا لتعاونك معنا.
+     BAR ready 4/6 left=0min 100% slower=false
+     
+     TABLE after the run {"floor-guidelines":3,"council-record":4,"website-con
+     LEAD ALERTS (triage records)
+       demo/o1/website-build/slow: {"seat":"operations-manager","client":"demo
+     CLIENT SAW A FAILURE LINE: false
+
+6. SUITE RESULT
+ node --test tools/*.test.mjs: 6459 tests, 6408 pass, 38 fail, 1 todo
+ (the Arabic row above). None of the 38 is in a file this unit touched.
+ Seen failing on the base branch too: the rules-register sweep (3),
+ video-paths 4ot, rules-u03 4t. The rest are media tests (ffmpeg,
+ real renders, captions, reframe, OTIO) that need tools this machine
+ lacks; not re-run one by one on the base.
+ vitest worker-service: 809 pass, 2 skipped. vitest apps/web job-clock
+ and job-progress: 34 pass. check-lines: ok.
+
+7. SECOND ROUND (the lead's M1, M2, M5, M6)
+ M1 DONE. tools/lib/arabic-headlines.mjs: the picked concept's headline
+    is "English / Arabic"; its Arabic part must be approved by the Arabic
+    editor before any step builds on the pick or the build. The approval
+    is filed on the order (arabicHeadlines: concept, hash of the lines,
+    models) and holds only for those exact lines and only when every model
+    is Claude (Gemini or a held review refuses). runBound asks the gate
+    once when the approval is missing and refuses while it is absent;
+    visual-flow `refusals` refuses the same records. The seat is a
+    seam: a recorded stand-in in tests (4sm), liveGate (paid) when
+    makersFor runs live. Tests: build-rehearsal.test.mjs (5 on the gate).
+    The TODO row is now a real test. No paid call was made.
+ M2 DONE. mine-concepts.ts startAtPick: a filed pick queues the same
+    `website-order-start` unit a payment queues (key pick:<order>); our
+    own site then takes the pick at once (B2), a client job still waits
+    for its lock (4rn). The app cannot see the flow's judgeBy, so the
+    decision stays with the order's port, not with the app. Queue down:
+    the pick stays filed. Test: apps/web/tests/concept-pick-start.test.ts.
+ M5 DONE. The flow's own `ahead` leaves out website-motion on a static
+    site (website-state.mjs); the order record keeps `ahead` and, in a
+    pick lock, `until`; order-clock.ts counts only those steps and
+    reports lockedUntil; the bar says the pick may be changed until the
+    time (the gated order.pick-locked line, both languages) instead of
+    "building", and the lock counts as designing. Tests: worker-service
+    order-clock and website-order, apps/web job-progress (en and ar),
+    build-rehearsal (static ahead).
+ M6 BLOCKED, not built. The Arabic of order.working-time and
+    order.needs-you-time is held in English (4wa) until the Arabic gate
+    (Claude writer and two reviewers, a paid call) approves it; writing
+    Arabic by hand would bypass 4me. Needed: run the gate on client:order
+    for those two lines plus an Arabic time phrase ("about N minutes"),
+    then move them out of org/client-arabic/held.json (no code change; a
+    time-phrase function of about 15 lines for the Arabic words). A TODO
+    test (4wa) fails until then.
+
+ Gate wiring notes. The real seats are opt-in: the host passes
+ arabicLive (packages/host-prod/src/website-makers.ts); a test or a
+ --stub run passes arabicGate (standInGate, recorded, no seat). The gate
+ is carried under a symbol key of the makers map, so code that walks the
+ makers never calls it (a test found the first version did, and it
+ would have been a paid call). The four web-*-live --stub scripts now
+ pass the stand-in and their seed concept carries a bilingual headline.
+ Suite: second full run 6465 tests; the only differences from the first
+ run were the four stub scripts (fixed, pass) and the browser test that
+ passed this time. Remaining failures are the same 37 media and
+ register tests as in section 6. typecheck: worker-service, apps/web and
+ host-prod clean; the repo-wide typecheck stops earlier on
+ packages/shader-library (dpr-cap.test.ts, not touched here).
+
+8. M3 DECIDED (LEDGER 4yc): no change window for a website pick
+ - apps/web concept-rules.ts CHANGE_WINDOW_MS = 0: a pick locks the
+   moment it is made (lockedAt = firstAt); a second pick is refused as
+   locked; the concept chat reads it as locked at once.
+ - tools/lib/website-order-port.mjs takes the pick at once for every
+   order, whatever lock time an older record carries; no pick-lock wait.
+ - The concepts page no longer shows the "change for 5 minutes" note.
+ - Tests: tools/pick-lock.test.mjs and build-rehearsal.test.mjs (client
+   job picks and starts at once), apps/web concepts, change-guard and
+   concept-pick-start, journeys/website, e2e concepts (note count 0).
+ - The client's page already lists the five concepts, with a pick form;
+   nothing expires, so they have the whole day.
+ GAPS (client text, both languages, gated Arabic, so a paid gate run):
+   en.json me.job concepts "changeLeft" and "locked" wording and the FAQ
+   answer support "locked" a1-a3 ("within five minutes of picking")
+   still describe the old window; the unused order.pick-locked line and
+   the bar's lock path stay for the logo job. Size: 2 to 4 lines of
+   copy and their Arabic through the gate; no code.
+ Logo and social orders are unchanged (own locks).
+ The bar's "change it until" path (M5, second half) is removed: no
+ lockedUntil in the clock, the record or the component, and its two
+ tests; websites never show it. The static-motion half of M5 stays.
