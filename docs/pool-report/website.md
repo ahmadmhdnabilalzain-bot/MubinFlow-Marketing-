@@ -23,16 +23,16 @@ token is counted as four characters unless a line says it was measured.
 - Place loader-intro and keys-scroll from a real website order
 - W-DEBT 1: pool ingests for the technique files, in progress
 
-Ingest journal: 194 ingests on 2026-12-20, 2026-12-21.
+Ingest journal: 195 ingests on 2026-12-20, 2026-12-21.
 
 ## What it includes
 
-4847 sources, 27178 KB.
+4848 sources, 27185 KB.
 
 | segment | sources | size |
 | --- | --- | --- |
 | rules | 30 | 269 KB |
-| craft | 1682 | 10730 KB |
+| craft | 1683 | 10736 KB |
 | taste | 93 | 292 KB |
 | studies | 2744 | 14250 KB |
 | review-bar | 238 | 1243 KB |
@@ -48,7 +48,7 @@ Ingest journal: 194 ingests on 2026-12-20, 2026-12-21.
 ## Common knowledge copied into it
 
 1776 sources (10530 KB) are common to every service and copied into this one;
-2319 (12114 KB) are shared with some services; 752 (4534 KB) are this
+2320 (12120 KB) are shared with some services; 752 (4534 KB) are this
 service's own.
 - docs/standards/judge-standards.md (146 KB)
 - skills/measurement/sources.md (124 KB)
@@ -68,7 +68,7 @@ cached prefix; a seat with a shell may open a segment or read a source.
 
 | step | size | tokens (about) |
 | --- | --- | --- |
-| make | 454 KB | 116184 |
+| make | 454 KB | 116214 |
 | review | 280 KB | 71646 |
 | plan | 245 KB | 62693 |
 | study | 596 KB | 152528 |
