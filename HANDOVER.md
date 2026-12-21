@@ -2,7 +2,7 @@
 
 ## START HERE (lead, 20 December 2026: new account)
 
-Updated: 2026-12-21T00:27Z
+Updated: 2026-12-21T00:51Z
 
 Rule 4uw: the lead pushes this file at least every 30 minutes while
 work runs. Live state is in "Running now" below. Rule 4ux: when load
@@ -223,6 +223,18 @@ of `claude/keen-hawking-l3f8cw`). Older state is in
   made until picture work resumes (4tr); W-SPEND-LOG records each one.
 - Not on GitHub from the old account: three pool-exam sessions
   (web, shared, logo) pushed nothing; they re-run at stage 5.
+
+Night state 2026-12-21T00:51Z. Merged since 00:27: FIX-COUNCIL-SPEED
+(pool map cached per process: an ask's prep 7.6 s -> 45 ms, prefix
+bytes unchanged; runner run-record usage fix, so real runs finish),
+FIX-FOLLOWUPS-4 (Rive timelines and memory, HLS levels, track-pin
+label), guard widened to claude/cap-* and claude/rows-* (cap-web-c was
+blocked). Lead ruling: council seats get the door knowledge in the
+system prompt (cached), not paged by artifact_read (seats read 6 of
+24 pages or ran out of turns); FIX-COUNCIL-PAGES applies it. New:
+FIX-FOLLOWUPS-5 (spend-writing tests, runner timing, ui-bans hang,
+_bridge map test, ffprobe paths). Running also: R2, FIX-STUDIO-
+RENDERED, FIX-ARABIC-HELD-2, FIX-SEAT-SEES, FIX-INTEG-2, cap-web-c.
 
 Night state 2026-12-21T00:27Z. Merged since 00:01: review
 cap-batch6, FIX-FOLLOWUPS-3A and 3B, R1 W-REACH-WEB-CATALOGUE (54 web
