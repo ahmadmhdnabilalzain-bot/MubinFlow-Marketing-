@@ -80,6 +80,8 @@ export const NOT_ON_AN_ORDER = [
     why: 'a live proof run for a made-up client; it delivers nothing' },
   { file: 'tools/web-assemble-live.mjs',
     why: 'a live proof run for a made-up client; it delivers nothing' },
+  { file: 'tools/web-orders-live.mjs',
+    why: 'a live proof run for made-up clients; it delivers nothing' },
   { file: 'tools/web-capc-wire-live.mjs',
     why: 'a live proof run for a made-up client; it delivers nothing' },
   { file: 'tools/web-reach-stage-live.mjs',
