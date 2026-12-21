@@ -21,8 +21,8 @@ fs.mkdirSync(dir, { recursive: true });
 writeCap(dir, 30);
 const WEB = "Answer in at most 90 words, from your system text only: "
   + "(1) the ids of the blocks you may place on a page, (2) how a block "
-  + "is placed, (3) the rule for particle-form, (4) the title and meta description "
-  + "limits and the share tags the build checks.";
+  + "is placed, (3) the rule for particle-form, (4) the title and meta "
+  + "description limits and the share tags the build checks.";
 const REEL = "Answer in at most 60 words, from your system text only: "
   + "(1) the family headings of the studio catalogue for a reel, (2) "
   + "two components of the type-in-motion family and what each needs, "

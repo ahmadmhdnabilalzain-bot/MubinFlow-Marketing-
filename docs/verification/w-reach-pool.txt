@@ -128,3 +128,33 @@ summaryOf) and the spend file (both sides kept).
   door-cache, cache-check, seo-geo*: 562 of 563; the one failure was the
   test above, fixed (17 of 17). Audit unchanged: check 8 door size 0,
   check 5 still 2 (base).
+
+ADDENDUM 2 (lead, 01:30): the lists reach a maker only through the door.
+- Merged origin/claude/magical-wright-yhgtbn again (FIX-GREEN-2); the
+  base already held R2B-stage and R2B-markup: 36 blocks, with hints and
+  notes, in skills/web-blocks/placeable.md (regenerated, nothing new to
+  record), gate rules from the gates' own constants (see ADDENDUM).
+- The website maker's task no longer carries the block list:
+  fileNotes(files) names the order's files and points to the system
+  text ("Web page build"). `deps.blocks` is gone. The reel writer's task
+  carried the studio catalogue twice over (tools/lib/social-loop.mjs and
+  packages/runner/src/social-agents.ts); both now only point to it.
+- Tests that fail if a list is in a task: web-assemble-maker.test.mjs
+  (no pool list, no block line, no FALLBACK: text in the website task),
+  social-loop.test.mjs and packages/runner/tests/social-agents.test.ts
+  (no catalogue text, no <studio-catalogue> block in the writer's or
+  repair's task). The door-side sha test is unchanged and passes.
+- npm run gen:agents regenerated knowledge-index/studio-catalogue.json
+  (the runner refused a stale index after track-pin.md changed).
+- Live re-run (tools/fixtures/w-reach-pool-live.mjs, all four calls, the
+  prefix still warm from the earlier run, same bytes): website maker in
+  173,834 read 172,934 write 898 (99.5%); reviewer read 172,953 (99.5%);
+  social maker in 183,171 read 182,272 (99.5%); reviewer read 182,368.
+  Answers: 36-block ids, meta 60/155, share tags, family headings,
+  plate. Spend about USD 0.10 (the four lines), fal 0.
+- Suites: pool*, knowledge*, model-door*, web-assemble*, website-*,
+  social*, door-cache, cache-check, seo-geo*: 640 of 640; runner
+  social-agents and council-system-once: 23 of 23.
+- Found on the base after the merge: node tools/pool.mjs ingest-check
+  says org/gen-models.json changed outside an ingest (FIX-GREEN-2,
+  2adffbe4). Not ingested here: not this unit's file.
