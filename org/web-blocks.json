@@ -2278,8 +2278,9 @@
       "kind": "mount",
       "mount": "mountFlip",
       "what": [
-        "A card that flips between two faces, or a card with a",
-        "perforated stub that tears off."
+        "A card that flips between two faces, a card with a",
+        "perforated stub that tears off, or a sticker whose",
+        "corner peels."
       ],
       "props": {
         "type": "object",
@@ -2289,7 +2290,8 @@
             "default": "flip",
             "enum": [
               "flip",
-              "tear"
+              "tear",
+              "corner"
             ]
           },
           "ms": {
@@ -2315,6 +2317,12 @@
             "default": 7,
             "minimum": 1,
             "maximum": 99
+          },
+          "flap": {
+            "type": "string",
+            "default": "#e4e7eb",
+            "pattern": "^#[0-9a-fA-F]{6}$",
+            "maxLength": 7
           }
         },
         "additionalProperties": false
@@ -2323,7 +2331,8 @@
         "gzipBytes": 3500
       },
       "reducedMotion": [
-        "The faces swap at once; the stub is removed at once."
+        "The faces swap at once; the stub is removed at once; the",
+        "sticker lies flat."
       ],
       "rtl": {
         "supported": true,
@@ -4327,8 +4336,9 @@
       "mount": "mountProgress",
       "what": [
         "A small page utility on the mount: a reading progress",
-        "bar, a header that hides on scroll down, a share button",
-        "or squircle corners."
+        "bar, a header that hides on scroll down, a share button,",
+        "squircle corners or single-key shortcuts that move down,",
+        "up and to search."
       ],
       "props": {
         "type": "object",
@@ -4340,7 +4350,8 @@
               "progress",
               "hide",
               "share",
-              "squircle"
+              "squircle",
+              "keys"
             ]
           },
           "colour": {
@@ -4758,7 +4769,8 @@
             "default": "highlight",
             "enum": [
               "highlight",
-              "underline"
+              "underline",
+              "strike"
             ]
           },
           "duration": {

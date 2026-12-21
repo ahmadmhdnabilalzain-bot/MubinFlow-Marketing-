@@ -8,6 +8,22 @@ import { PICTURES_IN_MOUNT } from '../registry.mjs';
 const srcs = (inner) => [...inner.matchAll(
   /<img\b[^>]*\ssrc\s*=\s*("([^"]*)"|'([^']*)')/gi)]
   .map((m) => (m[2] ?? m[3]).replace(/^\//, ''));
+/** Beige or cream: a warm hue, soft saturation, light. The same rule as
+ * isBeige in packages/site-runtime/src/fx/paper-fx/flap.ts (a test holds
+ * the two together). */
+export function isBeige(hex) {
+  if (!/^#[0-9a-f]{6}$/i.test(hex)) return false;
+  const [r, g, b] = [1, 3, 5].map((i) => parseInt(hex.slice(i, i + 2), 16)
+    / 255);
+  const hi = Math.max(r, g, b), lo = Math.min(r, g, b), d = hi - lo;
+  const l = (hi + lo) / 2;
+  if (d === 0) return false;
+  const s = d / (1 - Math.abs(2 * l - 1));
+  const h = hi === r ? ((g - b) / d + (g < b ? 6 : 0)) * 60
+    : hi === g ? ((b - r) / d + 2) * 60 : ((r - g) / d + 4) * 60;
+  return h >= 25 && h <= 60 && s >= 0.08 && s <= 0.6 && l >= 0.55
+    && l <= 0.97;
+}
 const count = (inner, re) => (inner.match(re) ?? []).length;
 
 /** Each <img> of a mount needs words in its alt: the page is refused
@@ -40,9 +56,17 @@ const RULES = {
   'text-swap': (d, p, i) => count(i, /<(li|span)\b/gi) ? []
     : [`${d.id}: the mount must hold its phrases, one <li> or <span> `
       + 'each'],
+  'site-utils': (d, p, i) => p.mode === 'keys'
+    && !i.replace(/<[^>]*>/g, '').trim()
+    ? [`${d.id}: keys needs the mount to name the shortcuts in words `
+      + '(for example "J and K move down and up"), so visitors can read '
+      + 'them'] : [],
   'text-marks': (d, p, i) => p.mode === 'mark' && !count(i, /<em\b/gi)
     ? [`${d.id}: mark needs each phrase to mark wrapped in <em>`] : [],
-  'paper-fx': (d, p, i) => p.mode === 'flip'
+  'paper-fx': (d, p, i) => p.mode === 'corner' && isBeige(p.flap ?? '')
+    ? [`${d.id}: the sticker's back (props.flap ${p.flap}) is beige or `
+      + 'cream, which the design bans keep off; name a grey or a colour of '
+      + 'the brand'] : p.mode === 'flip'
     && !(/data-face\s*=\s*["']?front/i.test(i)
       && /data-face\s*=\s*["']?back/i.test(i))
     ? [`${d.id}: flip needs two children, data-face="front" and `

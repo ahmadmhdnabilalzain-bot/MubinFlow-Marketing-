@@ -6471,6 +6471,263 @@
    "unit": "capc-site-utils",
    "status": "closed-with-proof",
    "proof": "docs/verification/w-cap-web-orders.txt"
+  },
+  {
+   "id": "website.igloo.parity-ktx2-reach",
+   "rival": "igloo",
+   "aspect": "capability",
+   "theirBest": {
+    "url": "https://www.igloo.inc",
+    "what": [
+     "KTX2 textures reach an assembled page (I02)"
+    ],
+    "evidence": [
+     "technique I02 in docs/plan/cap-map/web-b.md; parity audit",
+     "docs/plan/parity/web-b.md"
+    ]
+   },
+   "ours": [
+    "Audit 2026-12-21: see docs/plan/parity/web-b.md row I02."
+   ],
+   "gap": [
+    "Open: The loader and block exist, but a page may not carry the",
+    "eval the Basis transcoder needs, so an order serves the plain copy",
+    "(tools/web-ktx2-page.test.mjs). Unit parity-ktx2-reach in",
+    "docs/plan/parity/web-b.md."
+   ],
+   "unit": "parity-ktx2-reach",
+   "status": "open"
+  },
+  {
+   "id": "website.igloo.parity-explode-hover",
+   "rival": "igloo",
+   "aspect": "capability",
+   "theirBest": {
+    "url": "https://www.igloo.inc",
+    "what": [
+     "Cage and per-part hover highlight on the exploded product (I07b)"
+    ],
+    "evidence": [
+     "technique I07b in docs/plan/cap-map/web-b.md; parity audit",
+     "docs/plan/parity/web-b.md"
+    ]
+   },
+   "ours": [
+    "Audit 2026-12-21: see docs/plan/parity/web-b.md row I07b."
+   ],
+   "gap": [
+    "Open: The explode block has no cage or per-part hover;",
+    "docs/verification/cm-b-explode.txt lists them as not built. Unit",
+    "parity-explode-hover in docs/plan/parity/web-b.md."
+   ],
+   "unit": "parity-explode-hover",
+   "status": "open"
+  },
+  {
+   "id": "website.apple.parity-alpha-hevc",
+   "rival": "apple",
+   "aspect": "capability",
+   "theirBest": {
+    "url": "https://www.apple.com/airpods-pro/",
+    "what": [
+     "HEVC alpha .mov made by us (A05b)"
+    ],
+    "evidence": [
+     "technique A05b in docs/plan/cap-map/web-b.md; parity audit",
+     "docs/plan/parity/web-b.md"
+    ]
+   },
+   "ours": [
+    "Audit 2026-12-21: see docs/plan/parity/web-b.md row A05b."
+   ],
+   "gap": [
+    "Open: The mov prop exists but no step makes the file; no encoder",
+    "in the Linux runner. VP9 and the image sequence are the floor.",
+    "Unit parity-alpha-hevc in docs/plan/parity/web-b.md."
+   ],
+   "unit": "parity-alpha-hevc",
+   "status": "open"
+  },
+  {
+   "id": "website.reactbits.parity-marks-strike",
+   "rival": "reactbits",
+   "aspect": "capability",
+   "theirBest": {
+    "url": "https://reactbits.dev",
+    "what": [
+     "Strike mark on text (TX14b)"
+    ],
+    "evidence": [
+     "technique TX14b in docs/plan/cap-map/web-c.md; parity audit",
+     "docs/plan/parity/web-c.md"
+    ]
+   },
+   "ours": [
+    "Audit 2026-12-21: see docs/plan/parity/web-c.md row TX14b."
+   ],
+   "gap": [
+    "Closed 2026-12-21: the mode is in the catalogue, an order",
+    "places it through the real assembler, tools/web-parity-fx.test.mjs",
+    "fails without it, and a live run in Chromium at 1440 and 375,",
+    "normal and reduced motion, is filed in the proof."
+   ],
+   "unit": "parity-marks-strike",
+   "status": "closed-with-proof",
+   "proof": "docs/verification/parity-fx.txt"
+  },
+  {
+   "id": "website.reactbits.parity-bg-glyphs",
+   "rival": "reactbits",
+   "aspect": "capability",
+   "theirBest": {
+    "url": "https://reactbits.dev",
+    "what": [
+     "Glyph-column background (BG07b)"
+    ],
+    "evidence": [
+     "technique BG07b in docs/plan/cap-map/web-c.md; parity audit",
+     "docs/plan/parity/web-c.md"
+    ]
+   },
+   "ours": [
+    "Audit 2026-12-21: see docs/plan/parity/web-c.md row BG07b."
+   ],
+   "gap": [
+    "Open: glyphs.ts is built, not in the bg-retro enum; held out by",
+    "capc-wire. A lead ruling is needed. Unit parity-bg-glyphs in",
+    "docs/plan/parity/web-c.md."
+   ],
+   "unit": "parity-bg-glyphs",
+   "status": "open"
+  },
+  {
+   "id": "website.reactbits.parity-bg-metal",
+   "rival": "reactbits",
+   "aspect": "capability",
+   "theirBest": {
+    "url": "https://reactbits.dev",
+    "what": [
+     "Liquid-metal paint background (BG08b)"
+    ],
+    "evidence": [
+     "technique BG08b in docs/plan/cap-map/web-c.md; parity audit",
+     "docs/plan/parity/web-c.md"
+    ]
+   },
+   "ours": [
+    "Audit 2026-12-21: see docs/plan/parity/web-c.md row BG08b."
+   ],
+   "gap": [
+    "Open: metal-paint.ts is built, not in the bg-liquid enum; it needs",
+    "a mask the order does not supply. Unit parity-bg-metal in",
+    "docs/plan/parity/web-c.md."
+   ],
+   "unit": "parity-bg-metal",
+   "status": "open"
+  },
+  {
+   "id": "website.reactbits.parity-micro-squish",
+   "rival": "reactbits",
+   "aspect": "capability",
+   "theirBest": {
+    "url": "https://reactbits.dev",
+    "what": [
+     "Squish switch and scrub control (CP06b)"
+    ],
+    "evidence": [
+     "technique CP06b in docs/plan/cap-map/web-c.md; parity audit",
+     "docs/plan/parity/web-c.md"
+    ]
+   },
+   "ours": [
+    "Audit 2026-12-21: see docs/plan/parity/web-c.md row CP06b."
+   ],
+   "gap": [
+    "Open: squish.ts and scrub.ts are built, not in the micro-tactile",
+    "enum; held out for want of a script. Unit parity-micro-squish in",
+    "docs/plan/parity/web-c.md."
+   ],
+   "unit": "parity-micro-squish",
+   "status": "open"
+  },
+  {
+   "id": "website.reactbits.parity-paper-peel",
+   "rival": "reactbits",
+   "aspect": "capability",
+   "theirBest": {
+    "url": "https://reactbits.dev",
+    "what": [
+     "Sticker peel (CP11b)"
+    ],
+    "evidence": [
+     "technique CP11b in docs/plan/cap-map/web-c.md; parity audit",
+     "docs/plan/parity/web-c.md"
+    ]
+   },
+   "ours": [
+    "Audit 2026-12-21: see docs/plan/parity/web-c.md row CP11b."
+   ],
+   "gap": [
+    "Closed 2026-12-21: the mode is in the catalogue, an order",
+    "places it through the real assembler, tools/web-parity-peel.test.mjs",
+    "fails without it, and a live run in Chromium at 1440 and 375,",
+    "normal and reduced motion, is filed in the proof."
+   ],
+   "unit": "parity-paper-peel",
+   "status": "closed-with-proof",
+   "proof": "docs/verification/parity-fx.txt"
+  },
+  {
+   "id": "website.overrrides.parity-utils-keys",
+   "rival": "overrrides",
+   "aspect": "capability",
+   "theirBest": {
+    "url": "https://overrrides.com",
+    "what": [
+     "Keyboard shortcuts on a page (CP13b)"
+    ],
+    "evidence": [
+     "technique CP13b in docs/plan/cap-map/web-c.md; parity audit",
+     "docs/plan/parity/web-c.md"
+    ]
+   },
+   "ours": [
+    "Audit 2026-12-21: see docs/plan/parity/web-c.md row CP13b."
+   ],
+   "gap": [
+    "Closed 2026-12-21: the mode is in the catalogue, an order",
+    "places it through the real assembler, tools/web-parity-fx.test.mjs",
+    "fails without it, and a live run in Chromium at 1440 and 375,",
+    "normal and reduced motion, is filed in the proof."
+   ],
+   "unit": "parity-utils-keys",
+   "status": "closed-with-proof",
+   "proof": "docs/verification/parity-fx.txt"
+  },
+  {
+   "id": "website.overrrides.parity-utils-exit",
+   "rival": "overrrides",
+   "aspect": "capability",
+   "theirBest": {
+    "url": "https://overrrides.com",
+    "what": [
+     "Exit prompt after consent (CP13c)"
+    ],
+    "evidence": [
+     "technique CP13c in docs/plan/cap-map/web-c.md; parity audit",
+     "docs/plan/parity/web-c.md"
+    ]
+   },
+   "ours": [
+    "Audit 2026-12-21: see docs/plan/parity/web-c.md row CP13c."
+   ],
+   "gap": [
+    "Open: exit.ts is built, not in the site-utils enum. A lead ruling",
+    "is needed first. Unit parity-utils-exit in",
+    "docs/plan/parity/web-c.md."
+   ],
+   "unit": "parity-utils-exit",
+   "status": "open"
   }
  ]
 }
