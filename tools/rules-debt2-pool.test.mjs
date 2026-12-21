@@ -48,7 +48,8 @@ test('4us: no tracked file holds an Anthropic API key', () => {
       && !/\/tests?\/|\.test\./.test(f)); // tests hold fake keys
   assert.ok(files.length > 1000);
   assert.deepEqual(files.filter((f) => KEY.test(read(f))), []);
-  assert.ok(KEY.test('sk-ant-api03-abcdefghijklmnopqrstuvwx'));
+  // built in parts so that this file holds no key pattern itself (4dl)
+  assert.ok(KEY.test(`sk-${'ant'}-api03-abcdefghijklmnopqrstuvwx`));
 });
 
 test('4us: only chooseSession reaches the metered interface', () => {

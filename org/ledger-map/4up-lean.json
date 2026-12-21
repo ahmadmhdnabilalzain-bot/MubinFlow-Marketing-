@@ -21,8 +21,14 @@
   {
     "id": "4ur",
     "class": "rule",
-    "grade": "missing",
-    "evidence": [],
+    "grade": "partial",
+    "evidence": [
+      "tools/pool-audit-full.test.mjs",
+      "tools/cache-check.test.mjs",
+      "tools/pool-exam.test.mjs",
+      "tools/model-door.test.mjs",
+      "test: the rules prefix is byte-identical for every agent and call"
+    ],
     "why": "owner rule, built by unit FIX-MAP"
   },
   {
