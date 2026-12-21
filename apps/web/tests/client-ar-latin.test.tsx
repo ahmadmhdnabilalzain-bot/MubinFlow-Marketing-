@@ -11,6 +11,14 @@ const hoisted = vi.hoisted(() => ({
   lang: { value: "en" as "en" | "ar" },
 }));
 
+// The groups of this move have no seat-tier record yet, so they show the
+// English; this test reads their Arabic as if each had passed the gate.
+vi.mock("../../../org/client-arabic/gated.json", async (orig) => {
+  const o = (await orig()) as { default: { gated: string[] } };
+  return { default: { ...o.default, gated: [...o.default.gated,
+    "setup-choices", "services", "service-chats", "expectation"] } };
+});
+
 vi.mock("next-intl/server", async () => {
   const msgs = {
     en: (await import("../src/messages/en.json")).default,
