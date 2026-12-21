@@ -1,0 +1,113 @@
+{
+ "version": 1,
+ "tier": "tools",
+ "subject": "client:ads-crisis",
+ "textHash": [
+  "48c5d39d1e1eec707af200d4935b855164548e4037d29df38d0b",
+  "e1302d263b34"
+ ],
+ "lines": [
+  {
+   "id": "client.ads-crisis.alert",
+   "ar": [
+    "ارتفعت التعليقات على {name} ارتفاعًا حادًا، وكثير ",
+    "منها غاضب أو يتضمن ادعاءات جدية. لا يُصرف شيء جديد ",
+    "ولا يخرج أي رد تلقائي. خطتنا الآن: صوت هادئ واحد ",
+    "وعبارة واضحة واحدة؛ لا نخفي النقد الصادق (نخفي فقط ",
+    "الإساءة والرسائل المزعجة والبيانات الشخصية)؛ ونحفظ ",
+    "الأدلة مع أوقاتها. نرجو قراءة التعليقات وإخبارنا ",
+    "بالعبارة المناسبة لكم. لا يعود شيء من تلقاء نفسه: ",
+    "حين يهدأ الوضع أخبرونا من التطبيق فتعود إعلاناتكم ",
+    "وردودكم. الصمت لا يعيدها أبدًا."
+   ],
+   "en": [
+    "Comments on {name} have risen sharply, and many are ",
+    "unhappy or make serious claims. Nothing new is ",
+    "spent and no automatic reply goes out. Our plan ",
+    "now: one calm voice and one clear line; honest ",
+    "criticism is never hidden (only abuse, spam and ",
+    "personal details); the evidence is saved with its ",
+    "times. Please read the comments and tell us the ",
+    "line you want. Nothing restarts by itself: when it ",
+    "is calm, tell us in the app and your ads and ",
+    "replies start again. Silence never restarts them."
+   ]
+  },
+  {
+   "id": "client.ads-crisis.major",
+   "ar": " الارتفاع كبير، فنرجو أن تردوا علينا اليوم.",
+   "en": " This is a major rise, so please answer today."
+  },
+  {
+   "id": "client.ads-crisis.sensitive",
+   "ar": [
+    " الموضوع حساس: نرجو أن تتواصلوا معنا قبل أن يُقال ",
+    "شيء علنًا."
+   ],
+   "en": [
+    " The subject is sensitive: please speak to us ",
+    "before anything is said in public."
+   ]
+  },
+  {
+   "id": "client.ads-crisis.notPaused",
+   "ar": [
+    "لم نتمكن بعد من إيقاف {names} ونعيد المحاولة. ",
+    "سنخبركم عند الانتهاء."
+   ],
+   "en": [
+    "We could not pause {names} yet and are trying ",
+    "again. We will tell you when it is done."
+   ]
+  },
+  {
+   "id": "client.ads-crisis.liftedAll",
+   "ar": [
+    "شكرًا لكم: رفعتم الإيقاف. تعود إعلاناتكم ضمن المبلغ ",
+    "الذي وافقتم عليه وتُستأنف الردود التلقائية."
+   ],
+   "en": [
+    "Thank you: you lifted the hold. Your ads start ",
+    "again within the amount you approved, and automatic ",
+    "replies resume."
+   ]
+  },
+  {
+   "id": "client.ads-crisis.liftedOne",
+   "ar": [
+    "شكرًا لكم: رُفع ذلك الإيقاف. ما زال آخر مفتوحًا، ",
+    "فلا يعود شيء بعد."
+   ],
+   "en": [
+    "Thank you: that hold is lifted. Another one is ",
+    "still open, so nothing restarts yet."
+   ]
+  }
+ ],
+ "date": "2026-12-21",
+ "tools": [
+  {
+   "tool": "hunspell",
+   "version": "Hunspell 1.7.2, ar_AE dictionary 7aeb03467039",
+   "ran": true,
+   "findings": 0
+  },
+  {
+   "tool": "languagetool",
+   "version": "LanguageTool 6.6",
+   "ran": true,
+   "findings": 0
+  },
+  {
+   "tool": "camel",
+   "version": [
+    "camel-tools 1.6.0; morphology-db-msa-r13 0.4.0, ",
+    "disambig-mle-calima-msa-r13 0.2.5, ",
+    "dialectid-model26 1.1.2"
+   ],
+   "ran": true,
+   "findings": 0
+  }
+ ],
+ "findings": []
+}

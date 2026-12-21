@@ -4,6 +4,7 @@
 // read 2026-12-10: ffmpeg-filters docs (lut3d, hqdn3d, vidstabdetect,
 // vidstabtransform) and the ffmpeg-formats rawvideo output.
 import { execFile } from "node:child_process";
+import { resolve } from "node:path";
 import { promisify } from "node:util";
 
 const exec = promisify(execFile);
@@ -41,7 +42,7 @@ export async function sizeOf(file: string):
   try {
     const r = await exec("ffprobe", ["-v", "error", "-select_streams",
       "v:0", "-show_entries", "stream=width,height", "-of", "csv=p=0",
-      file], BIG);
+      resolve(file)], BIG);
     const [w, h] = String(r.stdout).trim().split(",").map(Number);
     return w && h ? { w, h } : null;
   } catch {

@@ -2670,6 +2670,14 @@
    "why": "the lead's conduct or the repository (4ut)"
   },
   {
+   "file": "docs/ledger/rules-in-force.md",
+   "item": "- 4we:",
+   "services": [
+    "lead"
+   ],
+   "why": "a fact entry, not a rule: for the lead (4ut)"
+  },
+  {
    "file": "docs/standards/product-policy-2.md",
    "item": "#### `pause-own-social-schedule-and-replies`",
    "services": [
@@ -3232,6 +3240,10 @@
    "why": "a gate or hold of the checker, not guidance for making"
   },
   {
+   "match": "org/concept-wire.json",
+   "why": "a switch of the flow (which path makes the five), not guidance"
+  },
+  {
    "match": "org/judging-hold.json",
    "why": "a gate or hold of the checker, not guidance for making"
   },
@@ -3289,10 +3301,6 @@
   },
   {
    "match": "org/mubinflow-family.json",
-   "why": "selling prices: read by the engine, never by a maker"
-  },
-  {
-   "match": "org/social-client-lines.json",
    "why": "selling prices: read by the engine, never by a maker"
   },
   {
@@ -3454,6 +3462,10 @@
   {
    "match": "org/door-size.json",
    "why": "the audit's ceiling of the door's size, a number to guard"
+  },
+  {
+   "match": "org/device-profiles.json",
+   "why": "the device list our browser checks run under, a tool setting"
   },
   {
    "match": "org/cursor-verdicts.json",
@@ -3976,12 +3988,29 @@
    ]
   },
   {
+   "match": "skills/studio-catalogue/reel-summary.md",
+   "services": [
+    "social-content",
+    "social-campaigns"
+   ],
+   "segment": "rules",
+   "why": "the reel and story list: writer, reviewer and judge read one"
+  },
+  {
    "match": "skills/studio-catalogue",
    "services": [
     "website",
     "social-content",
     "social-campaigns"
    ]
+  },
+  {
+   "match": "skills/web-blocks/placeable.md",
+   "services": [
+    "website"
+   ],
+   "segment": "rules",
+   "why": "the blocks an order may place: maker, reviewer, judge read one"
   },
   {
    "match": "skills/web-blocks",
@@ -4901,18 +4930,6 @@
   {
    "match": "org/pre-make.json",
    "services": "all",
-   "segment": "rules",
-   "inline": false
-  },
-  {
-   "match": "org/gen-models.json",
-   "services": [
-    "website",
-    "logo-and-identity",
-    "social-content",
-    "social-campaigns",
-    "ugc-photo-video"
-   ],
    "segment": "rules",
    "inline": false
   },
@@ -11796,6 +11813,41 @@
      "segment": "craft"
     }
    }
+  },
+  {
+   "match": "skills/studio-catalogue/geo.md",
+   "services": [
+    "website",
+    "social-content",
+    "social-campaigns"
+   ],
+   "byName": true,
+   "in": {
+    "website": {
+     "segment": "studies",
+     "inline": false
+    },
+    "social-content": {
+     "segment": "studies",
+     "inline": false
+    },
+    "social-campaigns": {
+     "segment": "studies",
+     "inline": false
+    }
+   }
+  },
+  {
+   "match": "org/gen-models.json",
+   "services": "all",
+   "segment": "rules"
+  },
+  {
+   "match": "skills/social-design/SKILL.md",
+   "services": [
+    "social-content"
+   ],
+   "segment": "rules"
   }
  ]
 }

@@ -9,6 +9,7 @@
     "test": "vitest run --passWithNoTests"
   },
   "dependencies": {
+    "@payroll/contract": "workspace:*",
     "@payroll/marketing-brand-kit": "workspace:*",
     "@usewaypoint/email-builder": "0.0.9",
     "react": "18.3.1",

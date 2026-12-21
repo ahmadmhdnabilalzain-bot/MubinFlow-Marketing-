@@ -7,6 +7,11 @@ outside it. Mixing craft and loudness targets are in
 [video-editing](../video-editing/SKILL.md) `mixing-and-loudness.md` and
 `loudness-standards.md`; do not restate them here.
 
+Fits: what the sequencer does with sound and what must be done outside it.
+
+Not for: mixing craft and loudness targets, which are in video-editing
+`mixing-and-loudness.md` and `loudness-standards.md`.
+
 ## What Blender carries
 
 - Sound strips play audio from a file and stay in sync with the

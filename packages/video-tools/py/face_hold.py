@@ -159,6 +159,16 @@ def measure(reference: str, videos: list, folder: str, n: int,
     return out
 
 
+def count(reference: str, folder: str) -> dict:
+    """How many faces one picture shows (the speaker must show one)."""
+    img = cv2.imread(reference)
+    if img is None:
+        raise ValueError(f"cannot read image: {reference}")
+    det, _ = load(folder)
+    return {"engine": "opencv-sface", "file": reference,
+            "faces": len(faces_in(det, img))}
+
+
 def main() -> int:
     p = argparse.ArgumentParser()
     sub = p.add_subparsers(dest="cmd", required=True)
@@ -168,13 +178,21 @@ def main() -> int:
     m.add_argument("--samples", type=int, default=7)
     m.add_argument("--split", action="store_true")
     m.add_argument("--models")
+    c = sub.add_parser("count")
+    c.add_argument("reference")
+    c.add_argument("--models")
     f = sub.add_parser("fetch-models")
     f.add_argument("--models")
     a = p.parse_args()
     try:
         folder = model_dir(a.models)
-        out = fetch_models(folder) if a.cmd == "fetch-models" else \
-            measure(a.reference, a.videos, folder, a.samples, a.split)
+        if a.cmd == "fetch-models":
+            out = fetch_models(folder)
+        elif a.cmd == "count":
+            out = count(a.reference, folder)
+        else:
+            out = measure(a.reference, a.videos, folder, a.samples,
+                          a.split)
     except (ValueError, RuntimeError, OSError) as e:
         print(json.dumps({"error": str(e)}))
         return 2

@@ -1,0 +1,167 @@
+{
+ "writes": [
+  [
+   {
+    "kind": "reel",
+    "platform": "instagram",
+    "day": "2026-12-23",
+    "picture": "A wooden bakery counter in Al Quoz at early morning, a tray of freshly baked loaves with flour dust on the wood, soft window light from the left, no people, no text",
+    "caption": {
+     "en": "Some people cross the city for good bread. Yours is in Al Quoz. Come by on a weekday morning, Dune Bakery is waiting.",
+     "ar": "يقطع بعضهم المدينة بحثاً عن خبز طيب، وخبزك في القوز. مرّ علينا صباح يوم عمل، ومخبز الكثبان بانتظارك."
+    },
+    "motion": {
+     "family": "geo",
+     "component": "geo-route",
+     "props": {
+      "from": "dubai",
+      "to": "abu-dhabi",
+      "lang": "en",
+      "color": "#f2b84b",
+      "duration": 60
+     },
+     "finish": {
+      "kind": "halftone",
+      "props": {
+       "strength": 0.6
+      }
+     },
+     "alpha": true,
+     "loop": true
+    }
+   },
+   {
+    "kind": "reel",
+    "platform": "instagram",
+    "day": "2026-12-25",
+    "picture": "Close view of a baker's hands-free workbench in a Dubai bakery at dawn: rolled dough, a bench scraper and a dusting of flour, warm side light, no face, no text",
+    "caption": {
+     "en": "One line, then the road. Fresh bread at six, and a weekday morning stop in Al Quoz.",
+     "ar": "سطر واحد ثم الطريق. خبز طازج عند السادسة، ومحطة صباحية في القوز في أيام العمل."
+    },
+    "motion": {
+     "family": "type-in-motion",
+     "component": "headline",
+     "props": {
+      "text": {
+       "text": "Fresh bread at six",
+       "lang": "en"
+      }
+     },
+     "then": {
+      "family": "geo",
+      "component": "geo-route",
+      "props": {
+       "from": "dubai",
+       "to": "abu-dhabi",
+       "lang": "en",
+       "color": "#f2b84b"
+      },
+      "join": {
+       "kind": "ripple",
+       "props": {
+        "seed": 5,
+        "amplitude": 70,
+        "scale": 1,
+        "ease": "sineInOut"
+       },
+       "frames": 18
+      }
+     },
+     "lottie": {
+      "make": "tick",
+      "text": "Fresh",
+      "lang": "en"
+     }
+    }
+   },
+   {
+    "kind": "reel",
+    "platform": "instagram",
+    "day": "2026-12-28",
+    "picture": "A bakery doorway in Al Quoz on a Monday morning, open door, a rack of warm loaves visible inside, low golden sun on the pavement, no people, no text",
+    "caption": {
+     "en": "Fresh bread at six, come in and say hello. Monday mornings suit us fine.",
+     "ar": "خبز طازج عند السادسة، تفضّل وألقِ علينا التحية. صباح الاثنين يناسبنا تماماً."
+    },
+    "motion": {
+     "family": "picture",
+     "component": "picture",
+     "props": {
+      "source": "plate"
+     },
+     "rive": {
+      "file": "birb",
+      "inputs": {
+       "dance": true
+      }
+     },
+     "dialogue": {
+      "line": "Fresh bread at six, come in and say hello",
+      "scene": "A friendly bird dances over a bakery doorway in the early morning"
+     }
+    }
+   },
+   {
+    "kind": "reel",
+    "platform": "instagram",
+    "day": "2026-12-30",
+    "picture": "A paper bag of loaves on a bakery counter in Al Quoz, morning light through the shop window, a handwritten-free clean surface, no people, no text",
+    "caption": {
+     "en": "Noor, Omar, this one is for you: fresh bread at six, and a weekday morning visit to Dune Bakery.",
+     "ar": "نور، عمر، هذا لكما: خبز طازج عند السادسة، وزيارة صباحية إلى مخبز الكثبان في أيام العمل."
+    },
+    "motion": {
+     "family": "type-in-motion",
+     "component": "headline",
+     "props": {
+      "text": {
+       "text": "{{name}}, fresh bread at six",
+       "lang": "en"
+      }
+     },
+     "batch": {
+      "rows": [
+       {
+        "id": "noor",
+        "name": "Noor"
+       },
+       {
+        "id": "omar",
+        "name": "Omar"
+       }
+      ]
+     }
+    }
+   }
+  ]
+ ],
+ "repairs": [],
+ "verdicts": [
+  {
+   "kind": "reel",
+   "day": "2026-12-23",
+   "seat": "creative-director",
+   "skipped": "not asked: a judged run is not part of this unit"
+  },
+  {
+   "kind": "reel",
+   "day": "2026-12-25",
+   "seat": "creative-director",
+   "skipped": "not asked: a judged run is not part of this unit"
+  },
+  {
+   "kind": "reel",
+   "day": "2026-12-28",
+   "seat": "creative-director",
+   "skipped": "not asked: a judged run is not part of this unit"
+  },
+  {
+   "kind": "reel",
+   "day": "2026-12-30",
+   "seat": "creative-director",
+   "skipped": "not asked: a judged run is not part of this unit"
+  }
+ ],
+ "notes": []
+}

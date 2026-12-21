@@ -146,7 +146,7 @@ describe("Arabic mirror", () => {
   it("is right to left, with Arabic words on every control", () => {
     expect(pa).toContain('<html lang="ar" dir="rtl">');
     for (const w of ["حفظ جهة الاتصال", "الهاتف", "البريد الإلكتروني",
-      "الموقع الإلكتروني", "العنوان", "واتساب", "مشاركة", "امسح للحفظ"]) {
+      "الموقع الإلكتروني", "العنوان", "WhatsApp", "مشاركة", "امسح للحفظ"]) {
       expect(pa).toContain(w);
     }
     expect(pa).not.toContain(">Save contact<");

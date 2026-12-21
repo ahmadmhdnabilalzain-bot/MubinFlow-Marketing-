@@ -6,10 +6,11 @@ export type Lang = "en" | "ar";
 export type Form = "full" | "phone" | "still";
 
 export interface Words { busy: string; skip: string; done: string }
-const WORDS: Record<Lang, Words> = {
-  en: { busy: "Loading", skip: "Skip", done: "Loaded" },
-  ar: { busy: "جارٍ التحميل", skip: "تخطّي", done: "اكتمل التحميل" },
-};
+const pick = (l: Lang): Words => ({
+  busy: clientLine("site-words.loader-busy")[l],
+  skip: clientLine("site-words.loader-skip")[l],
+  done: clientLine("site-words.loader-done")[l] });
+const WORDS: Record<Lang, Words> = { en: pick("en"), ar: pick("ar") };
 export const words = (lang: Lang): Words => WORDS[lang];
 
 export function percentText(share: number, lang: Lang,
@@ -17,7 +18,8 @@ export function percentText(share: number, lang: Lang,
   const n = Math.round(Math.min(1, Math.max(0, share)) * 100);
   const tag = lang === "ar" ? `ar-AE-u-nu-${arabicDigits ? "arab" : "latn"}` :
     "en-AE";
-  const sign = lang === "ar" && arabicDigits ? "٪" : "%";
+  const sign = lang === "ar" && arabicDigits
+    ? clientLine("site-words.percent-arabic").ar : "%";
   return new Intl.NumberFormat(tag).format(n) + sign;
 }
 
@@ -49,7 +51,9 @@ export interface ShellOptions {
 }
 
 export function mountShell(host: HTMLElement, o: ShellOptions): Shell {
-  const doc = host.ownerDocument, w = words(o.lang), rtl = o.lang === "ar";
+  // the words read Arabic only once gated (4me); lang and dir follow
+  const lang = shownLang(o.lang, "site-words.loader-busy");
+  const doc = host.ownerDocument, w = words(lang), rtl = lang === "ar";
   if (!doc.getElementById(STYLE_ID)) {
     const st = doc.createElement("style");
     st.id = STYLE_ID; st.textContent = shellCss(o.form);
@@ -57,7 +61,7 @@ export function mountShell(host: HTMLElement, o: ShellOptions): Shell {
   }
   const el = doc.createElement("div");
   el.className = "mf-loader"; el.dataset["form"] = o.form;
-  el.dir = rtl ? "rtl" : "ltr"; el.lang = o.lang;
+  el.dir = rtl ? "rtl" : "ltr"; el.lang = lang;
   el.setAttribute("role", "progressbar");
   el.setAttribute("aria-label", w.busy);
   el.setAttribute("aria-valuemin", "0");
@@ -73,7 +77,7 @@ export function mountShell(host: HTMLElement, o: ShellOptions): Shell {
   const update = (share: number) => {
     const s = Math.min(1, Math.max(0, share));
     fill.style.transform = `scaleX(${s})`;
-    pct.textContent = percentText(s, o.lang, o.arabicDigits);
+    pct.textContent = percentText(s, lang, o.arabicDigits);
     el.setAttribute("aria-valuenow", String(Math.round(s * 100)));
   };
   update(0); host.appendChild(el);
@@ -84,4 +88,6 @@ export function mountShell(host: HTMLElement, o: ShellOptions): Shell {
     setTimeout(() => el.remove(), 220);
   };
   return { el, update, close };
-}
+}import { clientLine, shownLang }
+  from "../../../../../org/client-arabic/lines";
+

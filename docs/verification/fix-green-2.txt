@@ -1,0 +1,93 @@
+FIX-GREEN-2 results (no spend: every seat and network call replaced)
+
+1. Arabic gate. tools/arabic-bypass.test.mjs failed on four files:
+   org/web-blocks.json, tools/lib/social-film-cases.mjs,
+   tools/live/web-blocks/fixtures.mjs, tools/seat-sees-social-live.mjs.
+   The last three are test cases, a live fixture and a made-up client:
+   sample rules in tools/lib/arabic-scope.mjs. The catalogue holds one
+   Arabic word, the particle block's sample word, and a new test holds
+   it to that word. Result: tools/arabic-bypass.test.mjs 6 pass, 0 fail.
+2. Generation loop. tools/gen-loop-scan.test.mjs listed 11 problems.
+   - tools/lib/social-people.mjs: a product path. falDoor now makes
+     each frame through generateWith (draft, review, adjust, render).
+     New test tools/social-people-loop.test.mjs: 2 fail before, 2 pass
+     after, with a planted held review.
+   - packages/host-prod/src/model-ask.ts: already runs generateWith in
+     askOf; it replaces runner-wiring.ts in the routes (that file only
+     imports askOf now). readerOf is a judge.
+   - dialogue-shot.ts, dub-relip.ts: typed seams with no route calling
+     them; listed with the render seams, and a new test fails if any
+     file outside media-gen calls runDialogueShot or dubThenRelip.
+   - live proofs (depth-relight, seat-sees-social, seat-sees-website,
+     social-video, web-assemble) and the door A/B harness: not
+     generation, listed with a reason. No product path added to a list.
+   Result: 6 of 6 loop scan tests pass (the open list is unchanged).
+3. Removed models. The pool baseline names reference films only;
+   samples-cinema-kling-2.md and -3.md describe public feed shots and
+   teach no agent to use the model. org/pool-baseline.json and
+   org/rival-gaps/ are exempt in org/gen-models.json with reasons.
+   New test: the real exemptions lift those two and still catch a
+   removed model in org/, packages/*/src and tools. Result: pass.
+4. Typecheck. site-runtime web-b-alpha-review test: observer helper.
+   video-tools run-refusal test: timeoutMs only when set. Both
+   packages typecheck with exit 0; their vitest files pass (3, 12).
+5. Spelling. hunspell was not installed; installed it, ran
+   npm run arabic: 2 findings, as briefed. Corrected the two words to
+   the dictionary form. npm run arabic: 2142 lines, 0 findings.
+
+After the second merge of the base branch
+Three files arrived on the base with client-facing Arabic the gate does
+not know: site-runtime src/fx/globe/uae-map.ts, micro-tactile/copy.ts
+and webcam-grid/texts.ts. They are another unit's words and belong in
+org/client-arabic/ (gated); not done here. Two new live scripts
+(web-adapters-live, web-reach-stage-live) and the digit and lab files
+(scrub.ts, page-entry.ts) are classified. arabic-bypass fails on the
+three until they move.
+
+Items 6 to 9 (lead's later messages)
+6. review-arabic-gate test 9: the test now copies the source file and
+   every relative import it makes, marks the copy as ES modules and
+   links the package's node_modules, so it follows the source's imports.
+   tools/review-arabic-gate.test.mjs: 11 pass, 0 fail (was 1 fail).
+7. option-keep (4nz): adsShownFor and adsShownOf answer yes or no, offer
+   no choice: two exemptions with reasons in org/option-sites.json.
+   reference-consumers (4ny): claude-seat main now calls
+   ensureReferences itself before it acts (the call had moved out into
+   seat); the list names seat as the act. The live proof
+   seat-sees-website-live is exempt as a proof run. The 4pa/4pc test is
+   item 3 and passes. option-keep, reference-consumers, gen-models: pass.
+8. apps/web tests/job-motion-card.test.tsx: typed the reduce through
+   unknown. npx tsc --noEmit in apps/web exits 0; vitest 2 pass.
+9. pool audit check 5: model-ask.ts askOf now requires its service
+   (runner-wiring passes "seo-geo"; ads passes "paid-social"; readerOf
+   takes none, being a read). order-timing.mjs reads the service
+   without a default operator (it makes no model call). pathItems: [].
+
+Items 8 and 10 (lead's last message)
+8. pnpm -r --no-bail typecheck: exit 0. Fixed: shader-extra mount.ts
+   (dispose on both returns), runner tests (a types file for
+   tools/lib/model-door.mjs; a loop in place of Array.fromAsync),
+   worker-service combo-order-live (a duplicate type removed), apps/web
+   job-motion-card. The new rapier dependency needed pnpm install.
+10. The tools failures on the base:
+   - gen-studio: SKILL.md of the catalogue never linked reel-summary.md
+     (the generator added the file and no link); the generator now adds
+     the link; the catalogue, knowledge-index, pool map and ingest
+     record were regenerated with npm run gen.
+   - the test that wrote into the repository was gen-studio.test.mjs:
+     two of its tests changed skills/studio-catalogue (SKILL.md, a stray
+     file) while other test files read it, which also left stray.md in
+     pool/ and failed knowledge-pool. They now work in a temporary copy
+     (MF_STUDIO_DIR); a stray.md left in pool/ was removed.
+   - flow-map x3: pass after the merge; nothing to fix.
+   - knowledge-pool: failed on the stray copy; passes.
+   - ledger-map (4mx): fails only because 20 ledger debts fell due on
+     2026-12-20 and today is 2026-12-21. A due date is a lead decision;
+     not moved here.
+   tools/gen-studio.test.mjs 4 pass; knowledge-pool 35 pass;
+   build-agents and concept-preview-flow pass.
+   Red on the base without my changes: 12 tests in no-email-marketing,
+   no-person-waits, order-context, pack-services, period-model,
+   pool-reach-segments, pre-make, rules-4ve, rules-register-sweep and
+   rules-u01, plus the HANDOVER done-gate and arabic-bypass (the three
+   fx files owned by W-CAPC-WIRE).

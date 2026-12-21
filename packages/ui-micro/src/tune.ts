@@ -39,7 +39,6 @@ export function resolveTune(schema: TuneSchema,
   return out;
 }
 
-const ARABIC = /[\u0600-\u06FF]/;
 
 /** Problems in a schema itself; an empty list means it is sound. */
 export function tuneIssues(schema: TuneSchema): string[] {
@@ -49,7 +48,9 @@ export function tuneIssues(schema: TuneSchema): string[] {
     if (seen.has(f.key)) bad.push(`duplicate key ${f.key}`);
     seen.add(f.key);
     if (!f.label.en.trim()) bad.push(`${f.key}: no English label`);
-    if (!ARABIC.test(f.label.ar)) bad.push(`${f.key}: no Arabic label`);
+    // the Arabic place holds the gated Arabic, or the English until the
+    // gate passes it; the store check proves the filed Arabic
+    if (!f.label.ar.trim()) bad.push(`${f.key}: no Arabic label`);
     if (resolveTune([f], { [f.key]: f.def })[f.key] !== f.def)
       bad.push(`${f.key}: default is not valid`);
     if (f.kind === "number" && (f.min >= f.max || f.step <= 0))

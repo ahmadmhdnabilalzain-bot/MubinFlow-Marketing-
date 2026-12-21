@@ -7,6 +7,12 @@ setting to use for which brief. The full parameter list is in
 [cycles-settings.md](cycles-settings.md); engine and price choices are in
 [render-engines-and-cost.md](render-engines-and-cost.md).
 
+Fits: what each Cycles setting costs and buys, measured, and which setting to
+use for which brief.
+
+Not for: the full parameter list (cycles-settings.md) or engine and price
+choices (render-engines-and-cost.md).
+
 ## Re-read today and measured trade-offs
 
 All 110 settings listed above were compared with `bpy` 5.3.1 read

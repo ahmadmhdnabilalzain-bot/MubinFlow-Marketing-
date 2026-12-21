@@ -85,9 +85,11 @@ export function firstGap(
   return null;
 }
 
-/** Centre of a box of size (w, h) moved to stay inside [lo, hi]. */
+/** Centre of a box of this size moved to stay inside [lo, hi]. A box
+ * wider than the zone is centred in it, not pushed to one edge. */
 export function keepInside(
   c: number, size: number, lo: number, hi: number,
 ): number {
+  if (size >= hi - lo - 1e-6) return (lo + hi) / 2;
   return Math.min(hi - size / 2, Math.max(lo + size / 2, c));
 }

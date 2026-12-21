@@ -1,0 +1,84 @@
+{
+ "version": 1,
+ "tier": "tools",
+ "subject": "client:logo-readme",
+ "textHash": [
+  "c92a8836b1649dce39c9b5becb7456bf9d7dfd5270f50374a215",
+  "b378cb4daced"
+ ],
+ "lines": [
+  {
+   "id": "client.logo-readme.title",
+   "ar": "حقيبة شعارك",
+   "en": "Your logo kit"
+  },
+  {
+   "id": "client.logo-readme.logo",
+   "ar": [
+    "شعارك. استخدمه على لافتتك وعبواتك وموقعك وصفحاتك ",
+    "على مواقع التواصل الاجتماعي."
+   ],
+   "en": [
+    "your logo. Use it on your sign, packaging, ",
+    "website\nand social pages."
+   ]
+  },
+  {
+   "id": "client.logo-readme.cards",
+   "ar": "هذه مسودات بطاقات العمل. سلّمها إلى المطبعة.",
+   "en": "your business card drafts. Give them to a printer."
+  },
+  {
+   "id": "client.logo-readme.signature",
+   "ar": "توقيع بريدك الإلكتروني. أضفه إلى إعدادات بريدك.",
+   "en": [
+    "your email signature. Paste it into your ",
+    "email\nsettings."
+   ]
+  },
+  {
+   "id": "client.logo-readme.stamp",
+   "ar": [
+    "تصميم ختم شركتك، دائري ومستطيل، بالأزرق ",
+    "وبالأسود.\nسلّمه إلى صانع الأختام الذي تختاره؛ وهو ",
+    "ليس ختمًا\nرسميًا."
+   ],
+   "en": [
+    "artwork for your company stamp, round ",
+    "and\nrectangular, in blue and in black. Give it to ",
+    "your\nown stamp maker; it is not an official stamp."
+   ]
+  },
+  {
+   "id": "client.logo-readme.guide",
+   "ar": "كيفية ربط نطاقك وإعداد الاستضافة.",
+   "en": "how to point your domain and set up hosting."
+  }
+ ],
+ "date": "2026-12-21",
+ "tools": [
+  {
+   "tool": "hunspell",
+   "version": "Hunspell 1.7.2, ar_AE dictionary 7aeb03467039",
+   "ran": true,
+   "findings": 0
+  },
+  {
+   "tool": "languagetool",
+   "version": "LanguageTool 6.6",
+   "ran": true,
+   "findings": 0
+  },
+  {
+   "tool": "camel",
+   "version": [
+    "camel-tools 1.6.0; morphology-db-msa-r13 0.4.0, ",
+    "disambig-mle-calima-msa-r13 0.2.5, ",
+    "dialectid-model26 1.1.2"
+   ],
+   "ran": true,
+   "findings": 0
+  }
+ ],
+ "findings": []
+}

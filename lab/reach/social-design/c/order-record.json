@@ -1,0 +1,113 @@
+{
+ "step": "paid",
+ "since": "2026-12-21T10:00:00.000Z",
+ "pieces": [
+  {
+   "id": "p1",
+   "kind": "post",
+   "platform": "instagram",
+   "day": "2026-12-23",
+   "caption": {
+    "en": "Brass that keeps your place. Our bookmarks wait for you at Souq Keepsakes in Al Karama, one for every reader you are buying for. @souqkeepsakes.ae",
+    "ar": "فاصل كتاب من النحاس يحفظ لكم الصفحة التي وصلتم إليها. تجدونه في Souq Keepsakes بحي الكرامة، ولكل قارئ تحبونه فاصل يناسبه. @souqkeepsakes.ae"
+   },
+   "files": [
+    "p1.png",
+    "p1-ar.png"
+   ],
+   "standIn": false,
+   "design": {
+    "family": "keepsake",
+    "shape": "4:5",
+    "look": "halftone-generator",
+    "overlay": [],
+    "sizes": [],
+    "variants": [],
+    "loop": null
+   },
+   "status": "approved",
+   "stage": "first",
+   "reminded": false,
+   "revised": 0,
+   "check": "passed",
+   "shownAt": "2026-12-21T10:00:00.000Z",
+   "approvedBy": "client"
+  },
+  {
+   "id": "p2",
+   "kind": "post",
+   "platform": "instagram",
+   "day": "2026-12-25",
+   "caption": {
+    "en": "A tea tin earns its spot on the shelf. Come and choose yours at Souq Keepsakes in Al Karama. @souqkeepsakes.ae",
+    "ar": "علبة الشاي الجميلة تستحق مكانًا ظاهرًا على الرف. اختاروا علبتكم من Souq Keepsakes في الكرامة. @souqkeepsakes.ae"
+   },
+   "files": [
+    "p2.png",
+    "p2-ar.png"
+   ],
+   "standIn": false,
+   "design": {
+    "family": "keepsake",
+    "shape": "4:5",
+    "look": null,
+    "overlay": [
+     {
+      "layer": "circle",
+      "asked": "headline-end",
+      "used": "middle-end",
+      "moved": true
+     },
+     {
+      "layer": "scribble",
+      "asked": "headline-below",
+      "used": "bottom-start",
+      "moved": true
+     }
+    ],
+    "sizes": [],
+    "variants": [],
+    "loop": null
+   },
+   "status": "waiting",
+   "stage": "first",
+   "reminded": false,
+   "revised": 0,
+   "check": "passed",
+   "shownAt": "2026-12-21T11:00:00.000Z"
+  }
+ ],
+ "stories": [
+  {
+   "id": "p1-story",
+   "kind": "story",
+   "platform": "instagram",
+   "day": "2026-12-23",
+   "caption": {
+    "en": "Brass that keeps your place. Our bookmarks wait for you at Souq Keepsakes in Al Karama, one for every reader you are buying for. @souqkeepsakes.ae",
+    "ar": "فاصل كتاب من النحاس يحفظ لكم الصفحة التي وصلتم إليها. تجدونه في Souq Keepsakes بحي الكرامة، ولكل قارئ تحبونه فاصل يناسبه. @souqkeepsakes.ae"
+   },
+   "files": [
+    "p1.png",
+    "p1-ar.png"
+   ],
+   "standIn": false
+  },
+  {
+   "id": "p2-story",
+   "kind": "story",
+   "platform": "instagram",
+   "day": "2026-12-25",
+   "caption": {
+    "en": "A tea tin earns its spot on the shelf. Come and choose yours at Souq Keepsakes in Al Karama. @souqkeepsakes.ae",
+    "ar": "علبة الشاي الجميلة تستحق مكانًا ظاهرًا على الرف. اختاروا علبتكم من Souq Keepsakes في الكرامة. @souqkeepsakes.ae"
+   },
+   "files": [
+    "p2.png",
+    "p2-ar.png"
+   ],
+   "standIn": false
+  }
+ ],
+ "made": true
+}

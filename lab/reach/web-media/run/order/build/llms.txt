@@ -1,0 +1,13 @@
+# Dar Al Oud
+
+> Deira, Dubai
+
+Last updated: 2026-12-21
+
+## Core pages
+
+- [Dar Al Oud | Hand-blended bakhoor from Deira, Dubai](https://dar-al-oud.example/): Deira, Dubai
+
+## Full text
+
+- [llms-full.txt](https://dar-al-oud.example/llms-full.txt): the facts of the site in one plain file.

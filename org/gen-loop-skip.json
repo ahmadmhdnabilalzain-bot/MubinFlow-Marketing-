@@ -157,9 +157,28 @@
    "files": [
     "packages/runner/src/floor-seats.ts"
    ]
+  },
+  {
+   "why": "typed fal operations: the loop's render port (a test guards)",
+   "files": [
+    "packages/media-gen/src/dialogue-shot.ts",
+    "packages/media-gen/src/dub-relip.ts"
+   ]
   }
  ],
  "notGeneration": [
+  {
+   "why": "cases of the generated film's reach test: fake doors, nothing sent",
+   "files": [
+    "tools/lib/social-genfilm-cases.mjs"
+   ]
+  },
+  {
+   "why": "local open-source checkers; no model call, no work made",
+   "files": [
+    "tools/lib/arabic-tools-tier.mjs"
+   ]
+  },
   {
    "why": "an exam or live-proof run: it tests the pool, makes no work",
    "files": [
@@ -170,8 +189,10 @@
   },
   {
    "why": "a profile study: reads a public page, writes a report",
-   "files": ["tools/social-study-read.mjs",
-    "tools/lib/study-claude.mjs"]
+   "files": [
+    "tools/social-study-read.mjs",
+    "tools/lib/study-claude.mjs"
+   ]
   },
   {
    "why": "a judge or beat check: it scores a made piece, makes none",
@@ -232,6 +253,14 @@
    "why": "proof script, delivers nothing; its call is the loop's",
    "files": [
     "tools/social-order-live.mjs"
+   ]
+  },
+  {
+   "why": "live-proof script, delivers nothing; its calls are the proof",
+   "files": [
+    "tools/social-3d-live.mjs",
+    "tools/social-film-live.mjs",
+    "tools/web-reach-bake-live.mjs"
    ]
   },
   {
@@ -333,6 +362,12 @@
    ]
   },
   {
+   "why": "make-concept passes: metered; not yet via generate()",
+   "files": [
+    "tools/lib/concept-wire.mjs"
+   ]
+  },
+  {
    "why": "one-word brief check, not a generation",
    "files": [
     "apps/web/scripts/w-c8-chat-run.ts"
@@ -361,6 +396,30 @@
    "files": [
     "tools/fixtures/door-cache-live.mjs",
     "tools/fixtures/w-cache-live.mjs"
+   ]
+  },
+  {
+   "why": "a live proof run: delivers nothing; metered by the gateway",
+   "files": [
+    "packages/depth-relight/live/run.ts",
+    "tools/seat-sees-social-live.mjs",
+    "tools/seat-sees-website-live.mjs",
+    "tools/social-video-live.mjs",
+    "tools/social-design-live.mjs",
+    "tools/web-assemble-live.mjs",
+    "tools/web-orders-live.mjs",
+    "tools/web-adapters-live.mjs",
+    "tools/web-reach-stage-live.mjs",
+    "tools/web-capc-wire-live.mjs",
+    "tools/fixtures/w-reach-pool-live.mjs",
+    "tools/live/web-media/live.mjs",
+    "tools/live/web-b-adapt/live.mjs"
+   ]
+  },
+  {
+   "why": "door A/B measurement on test answers; delivers nothing",
+   "files": [
+    "tools/lib/door-ab-run.mjs"
    ]
   }
  ]

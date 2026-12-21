@@ -10,10 +10,12 @@ import {
   type AdsState,
 } from "./ads-core";
 import { queueClientMessage } from "./client-messages";
+import { PLATFORM_NAMES } from "./platform-names";
 import type {
   AdsPlatform, AdsPlatformPlan, AdsPlan, AdsPorts,
 } from "./ads-ports";
 import type { Words } from "./ads-order-texts";
+import { adsLine } from "./ads-lines";
 import type { JobEnv, JobRan } from "./jobs";
 
 export const RUN = "ads-run";
@@ -215,46 +217,26 @@ export async function adsRunJobs(e: JobEnv, p: AdsPorts, client: string,
   return out;
 }
 
-const NAMES: Record<AdsPlatform, Words> = {
-  meta: { en: "Facebook and Instagram", ar: "فيسبوك وإنستغرام" },
-  tiktok: { en: "TikTok", ar: "تيك توك" },
-  google: { en: "Google", ar: "جوجل" },
-  snapchat: { en: "Snapchat", ar: "سناب شات" },
-  linkedin: { en: "LinkedIn", ar: "لينكدإن" },
-  x: { en: "X", ar: "إكس" },
-  pinterest: { en: "Pinterest", ar: "بنترست" } };
+const NAMES = PLATFORM_NAMES;
 
 /** The 80 per cent warning: plain, the client's own money. */
-export const warningWords = (spent: number, cap: number): Words => ({
-  en: `Your ads have spent AED ${spent} of the AED ${cap} you approved. `
-    + "They pause by themselves at that amount; nothing goes beyond it.",
-  ar: `صُرف ${spent} درهماً من ${cap} درهماً التي وافقتم عليها. `
-    + "تتوقف الحملات تلقائياً عند هذا المبلغ ولا يُصرف شيء فوقه." });
+export const warningWords = (spent: number, cap: number): Words =>
+  adsLine("ads-run.warning", { spent, cap });
 
 /** Why a platform's ads paused, in plain words. */
 export function pausedWords(x: AdsPlatform, why: Why, spent: number,
   pp: AdsPlatformPlan): Words {
-  const n = NAMES[x];
-  if (why === "days") return {
-    en: `Your ${n.en} ads have finished their ${pp.days} days and are `
-      + `paused. They spent AED ${spent} of the AED ${pp.totalAed} set.`,
-    ar: `انتهت أيام إعلانات ${n.ar} (${pp.days} يوماً) وتوقفت. صُرف `
-      + `${spent} درهماً من ${pp.totalAed} درهماً المحددة.` };
-  if (why === "unreadable") return {
-    en: `We could not read what your ${n.en} ads spent, so we paused `
-      + "them to keep your budget safe. We are fixing it and will tell "
-      + "you before they start again.",
-    ar: `لم نتمكن من قراءة ما صرفته إعلانات ${n.ar}، فأوقفناها لحماية `
-      + "ميزانيتكم. نعمل على إصلاح ذلك وسنخبركم قبل أن تعود." };
-  const early = why === "next-day" ? {
-    en: " This platform cannot hold a total by itself, so we stop it "
-      + "when one more day could pass the amount.",
-    ar: " هذه المنصة لا تستطيع الالتزام بمبلغ إجمالي بنفسها، فنوقفها "
-      + "حين قد يتجاوز يوم آخر المبلغ." } : { en: "", ar: "" };
-  return {
-    en: `Your ${n.en} ads have paused: they spent AED ${spent} of the `
-      + `AED ${pp.totalAed} you approved. Nothing more is spent.`
-      + early.en,
-    ar: `توقفت إعلانات ${n.ar}: صُرف ${spent} درهماً من ${pp.totalAed} `
-      + "درهماً التي وافقتم عليها. لن يُصرف شيء آخر." + early.ar };
+  const n = NAMES[x], name = { name: n.en }, arName = { name: n.ar };
+  if (why === "days") return adsLine("ads-run.days",
+    { ...name, days: pp.days, spent, total: pp.totalAed },
+    { ...arName, days: pp.days, spent, total: pp.totalAed });
+  if (why === "unreadable") return adsLine("ads-run.unreadable", name,
+    arName);
+  // The stored line holds no leading space: it is put here.
+  const e = adsLine("ads-run.early");
+  const early = why === "next-day" ? { en: ` ${e.en}`, ar: ` ${e.ar}` }
+    : { en: "", ar: "" };
+  return adsLine("ads-run.paused",
+    { ...name, spent, total: pp.totalAed, early: early.en },
+    { ...arName, spent, total: pp.totalAed, early: early.ar });
 }

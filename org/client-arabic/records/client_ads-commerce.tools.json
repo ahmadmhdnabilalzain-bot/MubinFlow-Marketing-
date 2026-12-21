@@ -1,0 +1,81 @@
+{
+ "version": 1,
+ "tier": "tools",
+ "subject": "client:ads-commerce",
+ "textHash": [
+  "913161b8844e282269f8db01ceb3e8b6b2c8257ce6b91d1c2911",
+  "e07392623396"
+ ],
+ "lines": [
+  {
+   "id": "client.ads-commerce.ready",
+   "ar": [
+    "منتجات متجركم جاهزة كإعلان كتالوج، مبني ومتوقف. عدد ",
+    "المنتجات فيه: {n}{left}. يستعمل مبلغ {total} درهم ",
+    "من مبلغ {all} درهم الذي وافقتم عليه دون زيادة، ",
+    "ويبقى متوقفًا حتى تطلبوا منا تشغيله."
+   ],
+   "en": [
+    "Your shop's products are ready as a catalogue ad, ",
+    "built and paused: {n} products are in it{left}. It ",
+    "uses AED {total} of the AED {all} you approved, ",
+    "never more, and it stays paused until you ask us to ",
+    "start it."
+   ]
+  },
+  {
+   "id": "client.ads-commerce.left",
+   "ar": [
+    "، وتركنا {out} خارجه لأن المتجر لا يوفر لها سعرًا ",
+    "أو صورة أو مخزونًا صالحًا"
+   ],
+   "en": [
+    ", {out} left out because the shop gives no usable ",
+    "price, picture or stock for them"
+   ]
+  }
+ ],
+ "date": "2026-12-21",
+ "tools": [
+  {
+   "tool": "hunspell",
+   "version": "Hunspell 1.7.2, ar_AE dictionary 7aeb03467039",
+   "ran": true,
+   "findings": 1
+  },
+  {
+   "tool": "languagetool",
+   "version": "LanguageTool 6.6",
+   "ran": true,
+   "findings": 1
+  },
+  {
+   "tool": "camel",
+   "version": [
+    "camel-tools 1.6.0; morphology-db-msa-r13 0.4.0, ",
+    "disambig-mle-calima-msa-r13 0.2.5, ",
+    "dialectid-model26 1.1.2"
+   ],
+   "ran": true,
+   "findings": 0
+  }
+ ],
+ "findings": [
+  {
+   "tool": "hunspell",
+   "line": "client.ads-commerce.ready",
+   "excerpt": "كتالوج",
+   "message": "spelling: not in the Arabic spelling dictionary",
+   "fix": "كجالوت",
+   "clearedBecause": "correct loanword (catalogue); not in the dictionary"
+  },
+  {
+   "tool": "languagetool",
+   "line": "client.ads-commerce.ready",
+   "excerpt": "كتالوج",
+   "message": "HUNSPELL_RULE_AR: وُجد خطأ إملائي محتمل",
+   "fix": "كجالوت",
+   "clearedBecause": "correct loanword (catalogue); not in the dictionary"
+  }
+ ]
+}

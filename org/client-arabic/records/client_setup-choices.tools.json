@@ -1,0 +1,180 @@
+{
+ "version": 1,
+ "tier": "tools",
+ "subject": "client:setup-choices",
+ "textHash": [
+  "251722917e7d6c9effa07a86ebf1870a88847563a60054922f03",
+  "7a7d925b095b"
+ ],
+ "lines": [
+  {
+   "id": "client.setup-choices.offers.legend",
+   "ar": "الأسعار أو العروض الخاصة في الحملة",
+   "en": "Prices or special offers in the campaign"
+  },
+  {
+   "id": "client.setup-choices.offers.yes",
+   "ar": "نعم، تُعرض",
+   "en": "Yes, show them"
+  },
+  {
+   "id": "client.setup-choices.offers.no",
+   "ar": "لا، لا تُعرض",
+   "en": "No, leave them out"
+  },
+  {
+   "id": "client.setup-choices.leads.legend",
+   "ar": "وجهة المهتمين",
+   "en": "Where interested people are sent"
+  },
+  {
+   "id": "client.setup-choices.leads.whatsapp",
+   "ar": "WhatsApp الخاص بي",
+   "en": "My WhatsApp"
+  },
+  {
+   "id": "client.setup-choices.leads.platform",
+   "ar": "الرسائل على المنصة نفسها",
+   "en": "Messages kept on the platform"
+  },
+  {
+   "id": "client.setup-choices.focus.legend",
+   "ar": "نطاق الاستهداف",
+   "en": "Where to focus"
+  },
+  {
+   "id": "client.setup-choices.focus.emirate",
+   "ar": "الإمارة المذكورة في رخصتي التجارية",
+   "en": "The emirate of my trade licence"
+  },
+  {
+   "id": "client.setup-choices.focus.uae",
+   "ar": "دولة الإمارات العربية المتحدة كاملة",
+   "en": "The whole UAE"
+  },
+  {
+   "id": "client.setup-choices.messages.legend",
+   "ar": "الرسائل",
+   "en": "Messages"
+  },
+  {
+   "id": "client.setup-choices.messages.agency",
+   "ar": "تتولى الوكالة الرد",
+   "en": "The agency replies"
+  },
+  {
+   "id": "client.setup-choices.messages.client",
+   "ar": "أتولى الرد بنفسي",
+   "en": "I reply"
+  },
+  {
+   "id": "client.setup-choices.comments.legend",
+   "ar": "تعليقات الجمهور",
+   "en": "Comments from the audience"
+  },
+  {
+   "id": "client.setup-choices.comments.agency",
+   "ar": "تتولى الوكالة الرد",
+   "en": "The agency replies"
+  },
+  {
+   "id": "client.setup-choices.comments.client",
+   "ar": "أتولى الرد بنفسي",
+   "en": "I reply"
+  },
+  {
+   "id": "client.setup-choices.consider",
+   "ar": "النظر في إنتاج محتوى باللغة العربية",
+   "en": "Consider Arabic for content creation"
+  },
+  {
+   "id": "client.setup-choices.item.pages-and-profiles",
+   "ar": "الصفحات والحسابات",
+   "en": "Pages and profiles"
+  },
+  {
+   "id": "client.setup-choices.item.advertising-accounts",
+   "ar": "الحسابات الإعلانية",
+   "en": "Advertising accounts"
+  },
+  {
+   "id": "client.setup-choices.item.analytics-and-tags",
+   "ar": "التحليلات والوسوم",
+   "en": "Analytics and tags"
+  },
+  {
+   "id": "client.setup-choices.item.search-console",
+   "ar": "أداة بحث الموقع",
+   "en": "Search console"
+  },
+  {
+   "id": "client.setup-choices.item.website-and-domain",
+   "ar": "الموقع الإلكتروني والنطاق",
+   "en": "Website and domain"
+  },
+  {
+   "id": "client.setup-choices.item.store-and-product-feed",
+   "ar": "المتجر وقائمة المنتجات",
+   "en": "Store and product feed"
+  },
+  {
+   "id": "client.setup-choices.item.customer-list-and-email",
+   "ar": "قائمة العملاء والبريد الإلكتروني",
+   "en": "Customer list and email"
+  },
+  {
+   "id": "client.setup-choices.item.crm-and-messaging",
+   "ar": "أنظمة إدارة العملاء ومنصات المراسلة",
+   "en": "CRM and messaging platforms"
+  },
+  {
+   "id": "client.setup-choices.item.brand-files",
+   "ar": "ملفات العلامة التجارية",
+   "en": "The brand's own files"
+  }
+ ],
+ "date": "2026-12-21",
+ "tools": [
+  {
+   "tool": "hunspell",
+   "version": "Hunspell 1.7.2, ar_AE dictionary 7aeb03467039",
+   "ran": true,
+   "findings": 0
+  },
+  {
+   "tool": "languagetool",
+   "version": "LanguageTool 6.6",
+   "ran": true,
+   "findings": 0
+  },
+  {
+   "tool": "camel",
+   "version": [
+    "camel-tools 1.6.0; morphology-db-msa-r13 0.4.0, ",
+    "disambig-mle-calima-msa-r13 0.2.5, ",
+    "dialectid-model26 1.1.2"
+   ],
+   "ran": true,
+   "findings": 2
+  }
+ ],
+ "findings": [
+  {
+   "tool": "camel",
+   "line": "client.setup-choices.focus.uae",
+   "excerpt": "دولة الإمارات العربية المتحدة كاملة",
+   "message": [
+    "dialect: reads as Nile Basin Arabic, not Gulf or ",
+    "Modern Standard Arabic"
+   ],
+   "clearedBecause": "misfire: plain MSA; short phrase read as dialect"
+  },
+  {
+   "tool": "camel",
+   "line": "client.setup-choices.item.brand-files",
+   "excerpt": "العلامة التجارية",
+   "message": "agreement: gender does not agree",
+   "clearedBecause": "misfire: the phrase agrees"
+  }
+ ]
+}

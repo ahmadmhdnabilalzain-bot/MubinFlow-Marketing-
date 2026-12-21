@@ -1,0 +1,98 @@
+// The page runtime's bundle (R2): the entry is written from the blocks
+// the page uses, then esbuild folds our own packages into one classic
+// script (iife, so it also opens from a file). Nothing is fetched.
+import fs from 'node:fs';
+import path from 'node:path';
+import { createRequire } from 'node:module';
+import { ADAPTERS } from './web-runtime/registry.mjs';
+
+const ROOT = path.resolve(path.dirname(new URL(import.meta.url).pathname),
+  '..', '..');
+const RT = path.join(ROOT, 'packages/site-runtime');
+const DIR = path.join(ROOT, 'tools/lib/web-runtime');
+
+/** The entry: only the adapters of `ids`, and the shapes as data. */
+export function runtimeSource(ids, shapes = {}) {
+  const used = [...new Set(ids.map((i) => ADAPTERS[i]))]
+    .filter(Boolean).sort((a, b) => a.join().localeCompare(b.join()));
+  const imp = used.map(([f, n]) => `import { ${n} } from "${DIR}/${f}";`);
+  const map = ids.filter((i) => ADAPTERS[i]).sort()
+    .map((i) => `  "${i}": ${ADAPTERS[i][1]},`);
+  return [`import { boot } from "${DIR}/core.ts";`, ...imp,
+    `boot({\n${map.join('\n')}\n}, ${JSON.stringify(shapes)});`, ''].join('\n');
+}
+
+const stubs = { name: 'stubs', setup(b) {
+  const node = 'node:.*|fs|path|os|util|module|zlib|url|crypto|child_process';
+  b.onResolve({ filter: new RegExp(`^(${node}|playwright-core|`
+    + '@napi-rs/canvas)$') }, (a) => ({ path: a.path, namespace: 'stub' }));
+  b.onLoad({ filter: /.*/, namespace: 'stub' }, () => ({
+    contents: 'export default {}; export const existsSync = () => false;',
+    loader: 'js' }));
+} };
+
+// One copy of three.js: a model made by another copy is not drawn, so
+// every import of it resolves from the site runtime's own install. The
+// physics engine (rapier) is held to the same copy, so a package that
+// carries it never leaves a path the bundle cannot resolve.
+const oneThree = { name: 'one-three', setup(b) {
+  b.onResolve({ filter: /^(three(\/|$)|@dimforge\/rapier3d-compat$)/ },
+    (a) => a.pluginData === 'own' ? null
+    : b.resolve(a.path, { resolveDir: RT, kind: a.kind,
+      pluginData: 'own' }));
+} };
+
+// The client's lines (org/client-arabic) are one store of every group
+// the product shows; a page reads only the groups its blocks name. A
+// first pass finds the groups named in the sources that are bundled,
+// the second cuts both language files to those groups.
+const LINES = path.join(ROOT, 'org/client-arabic');
+const SOURCE = /\.(tsx?|mjs)$/;
+const lineGroups = () => Object.keys(JSON.parse(fs.readFileSync(
+  path.join(LINES, 'en.json'), 'utf8')));
+
+const linesPlugin = (used) => ({ name: 'client-lines', setup(b) {
+  const groups = lineGroups();
+  const names = new RegExp(`["'\`](${groups.join('|')})\\.`, 'g');
+  b.onLoad({ filter: SOURCE }, (a) => {
+    if (a.path.startsWith(LINES) || /node_modules/.test(a.path)) return null;
+    for (const m of fs.readFileSync(a.path, 'utf8').matchAll(names)) {
+      used.add(m[1]);
+    }
+    return null;
+  });
+  b.onLoad({ filter: /client-arabic[\\/](ar|en)\.json$/ }, (a) => {
+    const all = JSON.parse(fs.readFileSync(a.path, 'utf8'));
+    const kept = Object.fromEntries(Object.entries(all).filter(
+      ([g]) => used.has(g)));
+    return { contents: JSON.stringify(kept), loader: 'json' };
+  });
+} });
+
+const pkgs = () => fs.readdirSync(path.join(ROOT, 'packages')).filter((p) =>
+  fs.existsSync(path.join(ROOT, `packages/${p}/src/index.ts`)));
+
+/** One minified script from the entry source; returns its text. */
+export async function bundle(source) {
+  const used = new Set();
+  await build(source, [linesPlugin(used)], used, false);
+  return build(source, [linesPlugin(used)], used, true);
+}
+
+async function build(source, extra, used, keep) {
+  const esbuild = createRequire(path.join(RT, 'package.json'))('esbuild');
+  const list = pkgs();
+  const r = await esbuild.build({ stdin: { contents: source,
+    resolveDir: ROOT, loader: 'ts' }, bundle: true, minify: keep,
+  format: 'iife', write: false, platform: 'browser', target: 'es2022',
+  logLevel: 'error', plugins: [stubs, oneThree, ...extra],
+  legalComments: 'none',
+  alias: { '@rt': `${RT}/src`, '@src': `${ROOT}/packages`,
+    ...Object.fromEntries(list.map((p) => [`@pk/${p}`,
+      `${ROOT}/packages/${p}/src/index.ts`])) },
+  nodePaths: list.map((p) => `${ROOT}/packages/${p}/node_modules`)
+    .filter((p) => fs.existsSync(p)).concat(`${RT}/node_modules`),
+  define: { 'process.env.NODE_ENV': '"production"', 'process.env': '{}' },
+  loader: { '.glsl': 'text' } });
+  return Buffer.from(r.outputFiles[0].contents);
+}

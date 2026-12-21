@@ -3,9 +3,11 @@ export {};
 type MF = {
   marketingMountShader: (c: HTMLCanvasElement, id: string,
     o?: { settings?: unknown; hints?: unknown }) => { mode: string;
-    reason: string | null; frames: number; stop: () => void };
+    reason: string | null; frames: number; stop: () => void;
+    dispose: () => void };
   marketingRenderer: (gl: WebGL2RenderingContext, d: unknown) => {
-    draw: (t: number, s: Record<string, unknown>) => void };
+    draw: (t: number, s: Record<string, unknown>) => void;
+    dispose: () => void };
   marketingShaderSchema: (id: string) => { controls: { key: string;
     default: unknown }[] };
   MARKETING_SHADERS: { id: string; stillAt: number }[];
@@ -57,15 +59,29 @@ async function check(id: string, w: number, h: number) {
   return out;
 }
 
+/** A WebGL2 context for one piece of work, released when the work is
+ * done or fails: a page that makes many frames must not hoard them. */
+function withGl<T>(w: number, h: number,
+  work: (gl: WebGL2RenderingContext) => T): T {
+  const c = document.createElement("canvas");
+  c.width = w; c.height = h;
+  const gl = c.getContext("webgl2", { preserveDrawingBuffer: true });
+  if (!gl) throw new Error("no webgl2");
+  try { return work(gl); }
+  finally { gl.getExtension("WEBGL_lose_context")?.loseContext(); }
+}
+
 /** One frame at time t, as a data URL, from the shared renderer. */
 function frame(id: string, t: number, w: number, h: number,
   type: string): string {
-  const c = document.createElement("canvas");
-  c.width = w; c.height = h;
-  const gl = c.getContext("webgl2", { preserveDrawingBuffer: true })!;
-  const def = MF.MARKETING_SHADERS.find((s) => s.id === id)!;
-  MF.marketingRenderer(gl, def).draw(t, defaults(id));
-  return c.toDataURL(type, 0.92);
+  return withGl(w, h, (gl) => {
+    const def = MF.MARKETING_SHADERS.find((s) => s.id === id)!;
+    const r = MF.marketingRenderer(gl, def);
+    try {
+      r.draw(t, defaults(id));
+      return (gl.canvas as HTMLCanvasElement).toDataURL(type, 0.92);
+    } finally { r.dispose(); }
+  });
 }
 
 /** Mounts with the given options, waits, reports what happened. */
@@ -86,14 +102,64 @@ async function mount(id: string, o: unknown, waitMs: number) {
 /** Pixels of a small frame, flat RGBA, from the shared renderer. */
 function pixels(id: string, t: number, s: Record<string, unknown>,
   w: number, h: number): number[] {
-  const c = document.createElement("canvas");
-  c.width = w; c.height = h;
-  const gl = c.getContext("webgl2", { preserveDrawingBuffer: true })!;
-  const def = MF.MARKETING_SHADERS.find((d) => d.id === id)!;
-  MF.marketingRenderer(gl, def).draw(t, { ...defaults(id), ...s });
-  const px = new Uint8Array(w * h * 4);
-  gl.readPixels(0, 0, w, h, gl.RGBA, gl.UNSIGNED_BYTE, px);
-  return Array.from(px);
+  return withGl(w, h, (gl) => {
+    const def = MF.MARKETING_SHADERS.find((d) => d.id === id)!;
+    const r = MF.marketingRenderer(gl, def);
+    try {
+      r.draw(t, { ...defaults(id), ...s });
+      const px = new Uint8Array(w * h * 4);
+      gl.readPixels(0, 0, w, h, gl.RGBA, gl.UNSIGNED_BYTE, px);
+      return Array.from(px);
+    } finally { r.dispose(); }
+  });
 }
 
-Object.assign(globalThis, { LIVE: { check, frame, mount, pixels } });
+/** Forces the browser to take the context away from a live mount. */
+async function lose(id: string) {
+  const c = document.createElement("canvas");
+  c.style.width = "320px"; c.style.height = "180px";
+  document.body.appendChild(c);
+  const m = MF.marketingMountShader(c, id, { settings: { budget: false } });
+  await new Promise((r) => setTimeout(r, 400));
+  const before = m.frames;
+  c.getContext("webgl2")!.getExtension("WEBGL_lose_context")!
+    .loseContext();
+  await new Promise((r) => setTimeout(r, 400));
+  const out = { before, mode: m.mode, reason: m.reason,
+    background: c.style.background, after: m.frames };
+  await new Promise((r) => setTimeout(r, 400));
+  const out2 = { ...out, later: m.frames };
+  m.dispose(); c.remove();
+  return out2;
+}
+
+/** After dispose(), how many of the GL objects the mount made live on. */
+async function dispose(id: string) {
+  const c = document.createElement("canvas");
+  c.style.width = "320px"; c.style.height = "180px";
+  const gl = c.getContext("webgl2", { preserveDrawingBuffer: true })!;
+  const made: [string, unknown][] = [];
+  for (const k of ["Program", "Shader", "Buffer"] as const) {
+    type Make = (...a: unknown[]) => unknown;
+    const g = gl as never as Record<string, Make>;
+    const orig = g[`create${k}`]!.bind(gl);
+    g[`create${k}`] = (...a) => { const o = orig(...a);
+      made.push([k, o]); return o; };
+  }
+  document.body.appendChild(c);
+  const m = MF.marketingMountShader(c, id, { settings: { budget: false } });
+  await new Promise((r) => setTimeout(r, 300));
+  const during = made.filter(([k, o]) => alive(gl, k, o)).length;
+  m.dispose();
+  const after = made.filter(([k, o]) => alive(gl, k, o)).length;
+  c.remove();
+  return { made: made.length, during, after,
+    kinds: made.filter(([k, o]) => alive(gl, k, o)).map(([k]) => k) };
+}
+const alive = (gl: WebGL2RenderingContext, k: string, o: unknown) =>
+  k === "Program" ? gl.isProgram(o as WebGLProgram)
+    : k === "Shader" ? gl.isShader(o as WebGLShader)
+      : gl.isBuffer(o as WebGLBuffer);
+
+Object.assign(globalThis, { LIVE: { check, frame, mount, pixels, lose,
+  dispose } });

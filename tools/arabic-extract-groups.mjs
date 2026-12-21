@@ -2,7 +2,9 @@
 // Extracts the client messages written in code (Words functions) into
 // gated groups of org/client-arabic/groups/, with each argument shown
 // as a {slot}. The code is not moved: a test keeps the group equal to
-// what the code says (tools/arabic-extract-groups.test.mjs).
+// what the code says (tools/arabic-extract-groups.test.mjs). The social
+// and scheduling groups are moved: the code reads their files, which
+// are now the only copy.
 //   node tools/arabic-extract-groups.mjs [--check]
 import fs from "node:fs";
 import path from "node:path";
@@ -11,7 +13,6 @@ import { fileURLToPath, pathToFileURL } from "node:url";
 const ROOT = path.join(path.dirname(fileURLToPath(import.meta.url)), "..");
 export const SOURCES = {
   "ads-order": "packages/worker-service/src/ads-order-texts.ts",
-  "schedule-order": "packages/worker-service/src/schedule-order-texts.ts",
 };
 const slots = () => new Proxy({}, { get: (_, k) => typeof k === "string"
   ? `{${k}}` : undefined });
@@ -30,26 +31,7 @@ const wrap = (s) => {
       - 1] += c; return a; }, []));
 };
 
-/** The social order lines (org/social-client-lines.json) as one group:
- * every { en, ar } pair, keyed by its path (lines.intake, ui.title). */
-export function socialGroup() {
-  const src = JSON.parse(fs.readFileSync(path.join(ROOT,
-    "org/social-client-lines.json"), "utf8"));
-  const file = { en: {}, ar: {} };
-  const walk = (v, id) => {
-    if (v && typeof v === "object" && !Array.isArray(v)) {
-      if ("en" in v && "ar" in v) {
-        file.en[id] = wrap([].concat(v.en).join(""));
-        file.ar[id] = wrap([].concat(v.ar).join(""));
-      } else for (const k of Object.keys(v)) walk(v[k], `${id}.${k}`);
-    }
-  };
-  for (const k of ["lines", "guide", "ui", "labels"]) walk(src[k], k);
-  return { file, skipped: [] };
-}
-
 export async function extract(group) {
-  if (group === "social") return socialGroup();
   const mod = await import(pathToFileURL(path.join(ROOT, SOURCES[group]))
     .href);
   return extractModule(mod);
@@ -77,9 +59,15 @@ export function extractModule(mod) {
   return { file, skipped };
 }
 
-export const GROUPS = ["social", ...Object.keys(SOURCES)];
+export const GROUPS = Object.keys(SOURCES);
 export const groupFile = (g) => path.join(ROOT, "org/client-arabic/groups",
   `${g}.json`);
+
+/** Writes a group's file from its source (the code is not moved). */
+export async function writeGroup(g) {
+  const { file } = await extract(g);
+  fs.writeFileSync(groupFile(g), `${JSON.stringify(file, null, 2)}\n`);
+}
 
 if (process.argv[1] === fileURLToPath(import.meta.url)) {
   const { register } = await import("tsx/esm/api");

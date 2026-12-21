@@ -112,10 +112,36 @@ Props (JSON):
 - `force` (number, default `1`): How hard the pointer pushes. values: 0 to
   4
 
+## globe
+
+A slow globe of the UAE with the seven emirates pinned and arcs drawn
+out of Dubai, behind a caption.
+
+**Package:** `@payroll/marketing-site-runtime`, `mountGlobe` (mount)
+**Needs:** none
+**Budget:** 21000 bytes gzip, 16 ms a frame
+**Reduced motion:** A flat map of the UAE, drawn once.
+**Right to left:** yes; Built-in words are English until gated.
+**No-script fallback:** The mount's caption; no canvas keeps a flat
+map.
+
+Props (JSON):
+
+- `lang` (string, default `en`): Language of the built-in words. values:
+  en
+- `labels` (boolean, default `true`): Name the pinned emirates
+- `zoom` (number, default `1`): How close the globe sits. values: 0.5 to 3
+- `tilt` (number, default `14`): Tilt in degrees. values: 0 to 40
+- `sway` (number, default `4`): Sway in degrees. values: 0 to 20
+- `period` (integer, default `24000`): One turn in ms. values: 8000 to
+  60000
+
 ## ktx2-model
 
 Loads a glTF with compressed KTX2 textures and falls back to a plain
-file where the GPU lacks the format.
+file where the GPU lacks the format. The page keeps the Meshopt path
+only and bans unsafe-eval, so KTX2 textures fall back to the plain
+copy.
 
 **Package:** `@payroll/marketing-site-runtime`, `loadModel` (mount)
 **Needs:** model

@@ -10,7 +10,7 @@ import { safeHeight, safeWidth } from '../../textkit';
 import { lengthOf, parsePath, pointAt } from '../graphics/pathkit';
 import { layer, strokeNodes } from '../graphics/strokekit';
 import {
-  bowed, boxFault, CITY_IDS, cityOf, fitMercator, labelBelow, labelNode,
+  bowed, boxFault, CITY_IDS, cityOf, fitMercator, labelBelow, labelNodes,
   labelWidth, type Xy,
 } from './project';
 
@@ -64,9 +64,9 @@ function render(pr: Props, ctx: Ctx): StudioNode[] {
     dot('from', a, 9 * k, pr.color), dot('to', b, 9 * k, pr.color),
     dot('head', head, 14 * k, '#ffffff')];
   return [layer('art', ctx.canvas.width, ctx.canvas.height, art, true),
-    labelNode('l-from', cityOf(pr.from), pr.lang, a, 44 * k, ctx,
+    ...labelNodes('from', cityOf(pr.from), pr.lang, a, 44 * k, ctx,
       '#ffffff', labelBelow(a, [pointAt(cmds, 60 * k)])),
-    labelNode('l-to', cityOf(pr.to), pr.lang, b, 44 * k, ctx,
+    ...labelNodes('to', cityOf(pr.to), pr.lang, b, 44 * k, ctx,
       '#ffffff', labelBelow(b, [pointAt(cmds, len - 60 * k)]))];
 }
 

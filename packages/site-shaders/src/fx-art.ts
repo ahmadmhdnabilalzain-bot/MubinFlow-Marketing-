@@ -9,7 +9,7 @@ vec3 dunes(vec2 q,float id){
 vec3 a=pal(id),b=pal(id+1.),c=pal(id+2.);
 vec3 col=mix(b*1.15,a*.8,smoothstep(-.5,.5,q.y));
 float sd=length((q-vec2(.12*sin(id),.18))*vec2(1.,1.));
-col=mix(col,vec3(1.,.96,.88),smoothstep(.14,.13,sd));
+col=mix(col,vec3(1.,.96,.88),(1.-smoothstep(.13,.14,sd)));
 col+=mix(c,vec3(1.),.4)*exp(-sd*4.)*.55;
 for(int i=0;i<3;i++){float k=float(i);
 float x=q.x*2.2+id*3.+k*5.;
@@ -20,7 +20,7 @@ vec3 lit=mix(c,vec3(1.),.35*(1.-k*.3));
 vec3 dk=mix(a*.35,c*.5,.3+.2*k);
 vec3 dc=mix(dk,lit,smoothstep(-.2,.35,-sl*(1.+k)));
 dc=mix(dc,b,.18*(2.-k));
-col=mix(col,dc,smoothstep(.006,-.004,q.y-y));}
+col=mix(col,dc,(1.-smoothstep(-.004,.006,q.y-y)));}
 return col;}
 vec3 skyline(vec2 q,float id){
 vec3 a=pal(id),b=pal(id+1.),c=pal(id+2.);
@@ -44,7 +44,7 @@ return col;}
 vec3 orbs(vec2 q,float id){
 vec3 a=pal(id),b=pal(id+1.),c=pal(id+2.);
 vec3 col=mix(a*.5,b,smoothstep(-.5,.6,q.y)*.8);
-col=mix(col,a*.35,smoothstep(.0,-.4,q.y)*.6);
+col=mix(col,a*.35,(1.-smoothstep(-.4,.0,q.y))*.6);
 vec3 L=normalize(vec3(-.5,.7,.6));
 for(int i=0;i<3;i++){float k=float(i);
 vec2 cn=vec2(-.2+.2*k+.08*sin(id+k),-.12+.16*h1(id+k*3.)-.08*k);
@@ -64,46 +64,46 @@ vec3 a=pal(id),b=pal(id+1.),c=pal(id+2.);
 float d=length(q),an=atan(q.y,q.x);
 float f=abs(cos(an*4.+id))*.5+.5;
 float star=d-(.12+.2*f);
-vec3 col=mix(a*.5,b*.8,smoothstep(.6,.0,d));
+vec3 col=mix(a*.5,b*.8,(1.-smoothstep(.0,.6,d)));
 float ring=abs(d-.32)-.012;
-col=mix(col,c,smoothstep(.01,.0,ring));
-col=mix(col,mix(c,vec3(1.),.12)*.95,smoothstep(.008,.0,star)*.8
+col=mix(col,c,(1.-smoothstep(.0,.01,ring)));
+col=mix(col,mix(c,vec3(1.),.12)*.95,(1.-smoothstep(.0,.008,star))*.8
 *smoothstep(.0,.02,-star+.2));
-float hole=abs(star)-.008;col=mix(col,a*.3,smoothstep(.006,.0,hole)*.7);
+float hole=abs(star)-.008;col=mix(col,a*.3,(1.-smoothstep(.0,.006,hole))*.7);
 col+=c*.2*exp(-abs(star)*30.);
-float g=smoothstep(.02,.0,abs(fract(d*10.)-.5)-.46)*.18;
+float g=(1.-smoothstep(.0,.02,abs(fract(d*10.)-.5)-.46))*.18;
 col+=g*mix(c,vec3(1.),.5);
 return col;}
 vec3 ribbons(vec2 q,float id){
 vec3 a=pal(id),b=pal(id+1.),c=pal(id+2.);
-vec3 col=mix(a*.4,b*.7,smoothstep(.5,-.5,q.y));
+vec3 col=mix(a*.4,b*.7,(1.-smoothstep(-.5,.5,q.y)));
 for(int i=0;i<4;i++){float k=float(i);
 float y=-.25+.17*k+.12*sin(q.x*5.+id+k*1.3+u_time*.2);
 float t=(q.y-y)/.085;
 if(abs(t)<1.){float n=sqrt(1.-t*t);
 vec3 rc=mix(mix(b,c,k*.35),vec3(1.),.12);
 vec3 m=rc*(.35+.75*n)+vec3(1.)*pow(n,14.)*.5*(.4+.6*h1(k+id));
-col=mix(col,m,smoothstep(1.,.93,abs(t)));}}
+col=mix(col,m,(1.-smoothstep(.93,1.,abs(t))));}}
 return col;}
 vec3 panel(vec2 q,float id){
 vec3 a=pal(id),b=pal(id+1.),c=pal(id+2.);
 vec3 col=mix(a,b,smoothstep(-.5,.5,q.x+q.y*.6));
-float sh=smoothstep(.12,.0,rb(q-vec2(.0,-.03),vec2(.27,.38),.05))*.35;
+float sh=(1.-smoothstep(.0,.12,rb(q-vec2(.0,-.03),vec2(.27,.38),.05)))*.35;
 col*=1.-sh;
 float pn=rb(q,vec2(.26,.38),.05);
 vec3 pc=mix(vec3(.97),c*.2+.8,.1);
-col=mix(col,pc,smoothstep(.004,-.004,pn));
+col=mix(col,pc,(1.-smoothstep(-.004,.004,pn)));
 float ring=abs(length(q-vec2(.0,.12))-.12)-.025;
 float an=atan(q.y-.12,q.x);
 float arc=step(an,-3.14159+6.28*(.35+.5*h1(id)));
-col=mix(col,mix(b,a,.3),smoothstep(.004,-.004,ring)*smoothstep(-.4,.4,pn));
-col=mix(col,b,smoothstep(.004,-.004,ring)*arc*step(pn,0.));
+col=mix(col,mix(b,a,.3),(1.-smoothstep(-.004,.004,ring))*smoothstep(-.4,.4,pn));
+col=mix(col,b,(1.-smoothstep(-.004,.004,ring))*arc*step(pn,0.));
 float t1=rb(q-vec2(-.05,.32),vec2(.13,.012),.01);
-col=mix(col,vec3(.12),smoothstep(.003,-.003,t1)*step(pn,-.04));
+col=mix(col,vec3(.12),(1.-smoothstep(-.003,.003,t1))*step(pn,-.04));
 for(int i=0;i<3;i++){float k=float(i);
 float bw=.08+.15*h1(id+k*3.);
 float bar=rb(q-vec2(-.2+bw*.5,-.1-.07*k),vec2(bw*.5,.018),.016);
-col=mix(col,mix(a,c,k*.4),smoothstep(.003,-.003,bar)*step(pn,-.04));}
+col=mix(col,mix(a,c,k*.4),(1.-smoothstep(-.003,.003,bar))*step(pn,-.04));}
 return col;}
 vec3 art(vec2 uv,float id){
 vec2 q=(uv-.5)*vec2(.7,1.);

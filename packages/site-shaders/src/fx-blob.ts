@@ -56,19 +56,19 @@ return normalize(e.xyy*mp(p+e.xyy).x+e.yyx*mp(p+e.yyx).x
 +e.yxy*mp(p+e.yxy).x+e.xxx*mp(p+e.xxx).x);}
 float strip(float az,float at,float w){
 float d=abs(mod(az-at+3.14159,6.28318)-3.14159);
-return smoothstep(w,w*.35,d);}
+return (1.-smoothstep(w*.35,w,d));}
 vec3 envA(vec3 d){
 float az=atan(d.x,d.z);
 float y=d.y;
 vec3 s=mix(u_c[0]*.5+pal(1.)*.05,pal(1.)*.34+pal(2.)*.12,
 smoothstep(-.5,.9,y));
-float band=smoothstep(-.3,-.05,y)*smoothstep(.9,.5,y);
+float band=smoothstep(-.3,-.05,y)*(1.-smoothstep(.5,.9,y));
 s+=vec3(1.)*strip(az,-.9,.2)*band*2.6;
 s+=mix(pal(2.),vec3(1.),.5)*strip(az,2.2,.12)*band*2.2;
 s+=mix(pal(3.),vec3(1.),.55)*strip(az,4.4,.28)*band*1.1;
-s+=vec3(1.)*smoothstep(.6,.1,length(vec2(d.x*.7,d.z+.25)))
+s+=vec3(1.)*(1.-smoothstep(.1,.6,length(vec2(d.x*.7,d.z+.25))))
 *smoothstep(.45,.92,y)*3.1;
-s+=pal(1.)*smoothstep(.3,-.9,y)*.55;
+s+=pal(1.)*(1.-smoothstep(-.9,.3,y))*.55;
 return s;}
 vec3 env(vec3 d){
 vec3 e=envA(d);
@@ -84,7 +84,7 @@ float tt=0.,md=9.,id=0.;vec3 q=ro,qm=ro;float hit=0.,gl=9.;
 for(int i=0;i<64;i++){q=ro+rd*tt;vec2 m=mp(q);gl=min(gl,rg(q));
 if(m.x<md){md=m.x;qm=q;id=m.y;}
 if(m.x<.0012){hit=1.;break;}tt+=m.x*.85;if(tt>9.)break;}
-float cov=hit>.5?1.:smoothstep(.016,.0,md);
+float cov=hit>.5?1.:(1.-smoothstep(.0,.016,md));
 vec3 g=u_c[0];
 float vg=length(p*vec2(.55,.8));
 vec3 bg=mix(g*1.3,g*.7,smoothstep(0.,1.9,vg));

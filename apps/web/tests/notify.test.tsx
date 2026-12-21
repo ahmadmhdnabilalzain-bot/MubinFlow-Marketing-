@@ -1,6 +1,7 @@
 import { readFileSync } from "node:fs";
 import path from "node:path";
 import vm from "node:vm";
+import { marketingClientArabicShown } from "@payroll/contract";
 import { prerender } from "react-dom/static";
 import { describe, expect, it } from "vitest";
 import { Bell } from "../src/components/client/bell";
@@ -24,15 +25,20 @@ WebSub => ({ id: subId(client, `https://push.test/${n}`), client,
   kind: "web", endpoint: `https://push.test/${n}`,
   keys: { p256dh: "p".repeat(20), auth: "a".repeat(20) } });
 
+// 4me: the Arabic of the notices is shown once its group has its gate
+// record; until then the client reads the English in its place.
+const SHOWN = marketingClientArabicShown("notices");
+const LETTERS = /[\u0600-\u06FF]/;
+
 describe("the words, in English and Arabic", () => {
   for (const kind of KINDS) {
     it(`${kind}: both languages, plain, with a link in the app`, () => {
       const en = notificationFor(kind, "en", { base: "/marketing" });
       const ar = notificationFor(kind, "ar", { base: "/marketing" });
       expect(en.title.length).toBeGreaterThan(5);
-      expect(ar.title).toMatch(/[\u0600-\u06FF]/);
-      expect(ar.body).toMatch(/[\u0600-\u06FF]/);
-      expect(ar.title).not.toBe(en.title);
+      expect(LETTERS.test(ar.title)).toBe(SHOWN);
+      expect(LETTERS.test(ar.body)).toBe(SHOWN);
+      expect(ar.title === en.title).toBe(!SHOWN);
       expect(en.url).toMatch(/^\/marketing\/client/);
       expect(ar.url).toBe(en.url);
       const all = JSON.stringify([en, ar, uiWords("en"), uiWords("ar")]);
@@ -131,7 +137,7 @@ describe("who is told, and in which language", () => {
       expect(port.sent.map((s) => s.to).sort())
         .toEqual(["https://push.test/1", "https://push.test/2"]);
       const ar = port.sent.find((s) => s.to.endsWith("/2"))!.payload;
-      expect(ar.title).toMatch(/[\u0600-\u06FF]/);
+      expect(LETTERS.test(ar.title)).toBe(SHOWN);
       expect(ar.kind).toBe("question-waiting");
       expect(await store.inboxOf("b")).toEqual([]);
     });
@@ -331,7 +337,7 @@ describe("the bell and the opt-in render", () => {
       expect(en).toContain('aria-label="Notifications, 3 unread"');
       const ar = await html(<Bell lang="ar"
         initial={{ unread: 12, items: [] }} />);
-      expect(ar).toContain("12 غير مقروء");
+      expect(ar).toContain(SHOWN ? "12 غير مقروء" : "12 unread");
       expect(ar).toContain("9+");
     });
   it("the opt-in asks nothing until pressed (it renders empty first)",

@@ -3,8 +3,8 @@
  "tier": "tools",
  "subject": "client:social",
  "textHash": [
-  "a8c61c3c83f75e25b1c79bbf8e09df3086cae8388385cc9d9690",
-  "4f45f3934c5e"
+  "926513a7476769eb718b450d3c2289f8f495133fa4d5d23b0218",
+  "2197c8cd90ce"
  ],
  "lines": [
   {
@@ -199,7 +199,7 @@
   {
    "id": "client.social.guide.schedule",
    "ar": [
-    "schedule.csv: كل منشور مع يومه وشبكته ومجلده ",
+    "‏schedule.csv: كل منشور مع يومه وشبكته ومجلده ",
     "والنصّين، لتحميله في أي أداة جدولة تستخدمها."
    ],
    "en": [
@@ -265,8 +265,9 @@
   {
    "id": "client.social.guide.standin",
    "ar": [
-    "الملفات التي ينتهي اسمها بالرمز standin- صورة مؤقتة ",
-    "معلَّمة لا صورة نهائية؛ اطلب منا صنعها من جديد."
+    "الملفات التي ينتهي اسمها بالرمز ‎-standin‎ تحمل ",
+    "صورة مؤقتة معلَّمة لا صورة نهائية؛ اطلب منا صنعها ",
+    "من جديد."
    ],
    "en": [
     "Files whose name ends in -standin hold a labelled ",
@@ -366,7 +367,7 @@
    "en": "Your order"
   }
  ],
- "date": "2026-12-20",
+ "date": "2026-12-21",
  "tools": [
   {
    "tool": "hunspell",

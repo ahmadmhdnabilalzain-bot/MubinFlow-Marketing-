@@ -19,8 +19,16 @@ export const RULES = 'You write social posts for a business in the United '
   + '"day","picture","caption":{"en","ar"}}. A reel or a story '
   + '(kind "reel" or "story") is a video and carries `motion`: '
   + '{"family","component","props"}, one component of the studio '
-  + 'catalogue given in <studio-catalogue>, with only the props it '
-  + 'lists; a post carries none.';
+  + 'catalogue in your system text ("Studio catalogue for reels and '
+  + 'stories"), with only the props it '
+  + 'lists; a post carries none. A post may carry `design`: the '
+  + 'picture laid out by a family with its own words, '
+  + '{"copy":{"en":{"headline",...},"ar":{...}},"family","shape",'
+  + '"look","overlay","trend","sizes","variants","loop","people",'
+  + '"seed"}; its options are in your system text ("Social design '
+  + 'options"). When winners are given, follow one seed and name it in '
+  + '`design.seed`. When `design.people` is set the picture is a scene '
+  + 'of one invented adult in modest dress, never a real person.';
 
 /** The loop's draft text as the posts it holds. */
 export function parsePieces(text) {
@@ -40,16 +48,18 @@ export class ReviewHeld extends Error {
   }
 }
 
-/** `write(brief, days, platform, catalogue)` of the social agents, on
- * the loop; `catalogue` is the studio catalogue summary for a reel.
+/** `write(brief, days, platform, catalogue, winners)` of the social
+ * agents, on the loop; `catalogue` is no longer sent: the list is in the
+ * system text. `winners` are the seed lines of the winners step.
  * `onRecord(record)` files each loop record. */
 export function loopWriter(ask, { config, onRecord, id = 'social' } = {}) {
-  return async (brief, days, platform, catalogue) => {
+  return async (brief, days, platform, _catalogue, winners = []) => {
+    const won = winners.length ? `\nWinners of the client's earlier `
+      + `posts (traits only):\n${winners.join('\n')}` : '';
     const r = await generateWith({ id: `${id}:write`, kind: 'social',
       service: 'social', task: `${RULES}\n\nPlatform: ${platform}\n`
-        + `Days: ${days.join(', ')}\n<brief>${JSON.stringify(brief)}`
-        + `</brief>${catalogue ? `\n<studio-catalogue>${catalogue}`
-          + '</studio-catalogue>' : ''}` }, ask, { config });
+        + `Days: ${days.join(', ')}${won}\n<brief>${JSON.stringify(
+          brief)}</brief>` }, ask, { config });
     onRecord?.(r.record, r);
     if (r.held) throw new ReviewHeld(r.record);
     // the exit of the writer: owner terms on every caption (post-copy)

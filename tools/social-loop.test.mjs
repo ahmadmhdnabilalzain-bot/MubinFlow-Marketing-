@@ -60,3 +60,16 @@ test('planted: the loop writer refuses a caption that breaks an owner '
   await assert.rejects(open2({ business: 'K' }, ['2026-12-28'], 'ig'),
     /4sv/);
 });
+
+test('the studio catalogue is never in the task: it is in the system '
+  + 'text (R4, 4vc)', async () => {
+  const tasks = [];
+  const spy = async (c) => { tasks.push(c.task); return ask(c); };
+  const write = loopWriter(spy, { config: open });
+  await write({ business: 'K' }, ['2026-12-28'], 'ig',
+    '- headline: type that builds');
+  assert.ok(tasks.length > 0 && tasks[0]);
+  assert.ok(!tasks[0].includes('headline: type that builds'));
+  assert.ok(!tasks[0].includes('<studio-catalogue>'));
+  assert.match(tasks[0], /studio catalogue in your system text/);
+});

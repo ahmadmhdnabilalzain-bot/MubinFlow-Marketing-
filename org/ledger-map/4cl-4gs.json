@@ -656,13 +656,14 @@
  {
   "id": "4ez",
   "class": "rule",
-  "grade": "partial",
+  "grade": "enforced",
   "evidence": [
+   "packages/social-chain/tests/chain.test.ts",
+   "packages/social-chain/tests/stops.test.ts",
    "packages/social-chain/tests/ez.test.ts",
-   "packages/engine/tests/marketing/ez-gate-revisions.test.ts",
+   "packages/e2e-agency/tests/agency.test.ts",
    "tools/rules-u07-b.test.mjs"
-  ],
-  "fix": "wire chain into host (packages/marketing, not U07's)"
+  ]
  },
  {
   "id": "4fa",
@@ -847,11 +848,13 @@
  {
   "id": "4ft",
   "class": "rule",
-  "grade": "partial",
+  "grade": "enforced",
   "evidence": [
-   "packages/worker-service/tests/silence.test.ts"
+   "packages/worker-service/tests/silence.test.ts",
+   "packages/engine/tests/marketing/silence.test.ts",
+   "apps/web/tests/sign-in-code.test.ts"
   ],
-  "fix": "wire stage final and the 5 day and 24 h revision times"
+  "fix": []
  },
  {
   "id": "4fu",

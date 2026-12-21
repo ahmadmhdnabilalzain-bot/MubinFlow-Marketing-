@@ -1,0 +1,95 @@
+capc-bg-retro: live CRT, radar, glyph-rain and Bayer-dither backgrounds
+Run date: 2026-12-21. Closes: BG07. Branch: claude/w-capc-bg-retro.
+
+What was built (packages/site-runtime/src/fx/bg-retro/)
+  common.ts  loop clock (shader library LOOP_SECONDS), palettes, settings
+  gl.ts      WebGL2 runner: one triangle, one fragment, shared uniforms
+  crt.ts     barrel glass, scanlines, dot mask, rolling bar, flicker
+  radar.ts   range rings, spokes, sweep, contacts lit as the sweep passes
+  glyphs.ts  glyph columns, whole laps per loop, glyphs redrawn 6x a loop
+  dither.ts  flowing field cut to 2-6 tones with the post chain's own
+             Bayer table (bayer(8) from web-b/post/dither, reused)
+  index.ts   planBgRetro, mountBgRetro, bgRetroPoster, stepDownPlan
+One export statement added at the end of src/index.ts. Nothing else
+changed. Registration waits for capc-wire.
+
+Reuse check (before building)
+  packages/shader-library: LOOP_SECONDS and VERTEX reused. It has no live
+    CRT, radar, glyph or dither background (its dither/CRT are stills).
+  packages/site-runtime: Bayer table, frame budget (makeBudget,
+    frameLoop), tierFor and the Env type reused. No live retro screen.
+  docs/standards/ui-bans-2.md: lab hero uses tinted neutrals, one accent
+    under 10 per cent, no stock imagery, named buttons, 0.5 px hairline,
+    visible focus ring, no price.
+
+Tests (the section names three)
+  1. Each loops cleanly: tests/bg-retro.browser.test.ts, real GPU path
+     (Chromium, WebGL2). Frame at t equals frame at t+12 s, t+24 s: 0 of
+     518400 pixels differ by more than 8 levels (mean difference 0.000)
+     for all four; half a loop later 5.5 to 65 per cent of pixels differ,
+     so the picture really moves. Also node tests: u_a only in whole
+     multiples, no free clock (shaders.test.ts), phaseAt repeats
+     (common.test.ts), radar contacts repeat after one sweep.
+  2. Poster frame exported: bgRetroPoster returns a PNG data URI whose
+     picture matches the live frame at POSTER_PHASE (std within 6).
+  3. Frame cost inside the interact budget: the real mount loop run 2.5 s
+     at 1440x800 with makeBudget(4): 148 to 150 frames, steps 0, frames
+     over budget 0, for all four. Frame finished on the GPU, median:
+     crt     1440x800   6.4 ms   375x700  0.9 ms
+     radar   1440x800  10.7 ms   375x700  1.3 ms
+     glyphs  1440x800   9.8 ms   375x700  1.2 ms
+     dither  1440x800   8.1 ms   375x700  1.0 ms
+     That is Chromium's software rasteriser (SwiftShader) in this
+     container, no hardware GPU; the test ceiling is one 60 Hz frame
+     (16.7 ms). Cost on a real phone GPU was not measured.
+  Before the change: the five new files fail (module not found, 0 of 50
+  tests run). After: 50 of 50 pass (18 node + 5 radar + 27 browser).
+  Also: slow-frame step-down (observed: 3 steps, then the poster),
+  reduced motion (one still frame, 0 frames drawn, two screenshots 700 ms
+  apart byte-identical; the live one differs), no WebGL (no canvas, CSS
+  gradient kept).
+
+Live proof (lab/cap-map/web-c/bg-retro/proof.mjs, run today)
+  Four backgrounds behind a UAE trade-shop hero (lab page index.html),
+  Chromium, 1440 and 375 wide and reduced motion; 20 frames in frames/,
+  a second frame 4 s later for each live run. Text contrast is measured:
+  99th percentile luminance behind the copy against the text colour.
+  A first run found dither at 375 wide at 2.0:1 (under 4.5:1); the lab
+  page's phone scrim and dither intensity were changed and it was re-run.
+  Run log (also lab/cap-map/web-c/bg-retro/run.log):
+    ok  crt    1440          live  frames=278 steps=0 sc=0.75 cr>=14.5:1 e=0
+    ok  crt    375           live  frames=275 steps=0 sc=0.50 cr>=14.7:1 e=0
+    ok  crt    1440-reduced  still frames=0   steps=0 sc=0.75 cr>=13.7:1 e=0
+    ok  radar  1440          live  frames=280 steps=0 sc=0.75 cr>=15.3:1 e=0
+    ok  radar  375           live  frames=275 steps=0 sc=0.50 cr>=13.9:1 e=0
+    ok  radar  1440-reduced  still frames=0   steps=0 sc=0.75 cr>=15.3:1 e=0
+    ok  glyphs 1440          live  frames=279 steps=0 sc=0.75 cr>=13.6:1 e=0
+    ok  glyphs 375           live  frames=275 steps=0 sc=0.50 cr>=15.2:1 e=0
+    ok  glyphs 1440-reduced  still frames=0   steps=0 sc=0.75 cr>=12.5:1 e=0
+    ok  dither 1440          live  frames=279 steps=0 sc=0.75 cr>=6.1:1 e=0
+    ok  dither 375           live  frames=275 steps=0 sc=0.50 cr>=9.1:1 e=0
+    ok  dither 1440-reduced  still frames=0   steps=0 sc=0.75 cr>=6.2:1 e=0
+    all 12 runs passed
+  Numbers from the browser tests: lab/cap-map/web-c/bg-retro/browser/
+  numbers.json.
+
+Checks run (all after the last change)
+  vitest, all of packages/site-runtime: 668 pass, 1 fails, 2 skipped.
+    The one failure is tests/post-chain.test.ts ("builds the same passes
+    in the same order, then the grade", tDither undefined). It fails the
+    same way on the base without my files (stashed and re-run); not fixed.
+  tsc --noEmit (tsconfig.json): clean.
+  tsc --noEmit -p tsconfig.node.json: two errors in
+    tests/web-b-alpha-review.test.ts, none in my files; on the base.
+  node tools/check-lines.mjs: ok (max 80).
+  node tools/pool.mjs ingest-check: ok.
+
+Spend
+  fal: USD 0.00. No picture, video or voice model step: the backgrounds
+  are drawn by our own shaders. No model text step, so no stand-in.
+
+Left open / for the lead
+  Rows closed: BG07 (org/rival-gaps not edited).
+  Registration waits for capc-wire. GPU cost measured in software only.
+  No claim is made that any frame looks good; the proof is the files
+  made and the checks passed.

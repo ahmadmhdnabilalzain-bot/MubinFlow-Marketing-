@@ -1,0 +1,44 @@
+state before: {"step":"website-build","ahead":["approve","hosting","launch"]}
+spend: {"ok":true}
+run: {"ok":true,"doc":{"envelope":{"artifact":"website-build","client":"stand-in-marsa","version":1,"date":"2026-12-21","author":"web-developer","status":"in-review","builtFrom":[],"reviews":[],"openItems":[],"handOff":[]},"body":{"round":{"round":1,"stagingUrl":"build/index.html","buildReference":{"ref":"build of INT-w-reach-web-assemble","date":"2026-12-21"},"pages":[{"path":"/","lang":"en","dir":"ltr","state":"new"}],"changedSinceLastRound":{"notApplicable":"the first round"}},"buildAndTests":{"checks":[{"check":"Page kept after the build gates","result":"pass","evidence":"doctype, language, tit
+state after: {"step":"approve","ahead":["hosting","launch"]}
+record: {"assembled":{"blocks":["shader-sky","fluid-ink","particle-form"],"runtimeGzip":179897,"hash":"sha256-eVjzxbmmbrhIO+WuE7UUiu3HXmImosfMMzwkylTeVD0="},"layer":{"files":["robots.txt","sitemap.xml","llms.txt","llms-full.txt","404.html"],"pages":1,"renamed":0},"costUsd":0.280853,"model":"claude-sonnet-5-5"}
+
+390 px, normal: console errors 0
+  frames: draws 116, frames that drew 99, in the last second 60; mounted 3/3, runtime says reduced=false
+  shader-sky: state mounted, canvases 1, text 446 chars, 390x896px, shown true
+  fluid-ink: state mounted, canvases 1, text 363 chars, 390x565px, shown true
+  particle-form: state mounted, canvases 1, text 5 chars, 390x240px, shown true
+
+390 px, reduced-motion: console errors 0
+  frames: draws 775, frames that drew 0, in the last second 0; mounted 3/3, runtime says reduced=true
+  shader-sky: state mounted, canvases 1, text 446 chars, 390x896px, shown true
+  fluid-ink: state mounted, canvases 1, text 363 chars, 390x565px, shown true
+  particle-form: state mounted, canvases 1, text 5 chars, 390x240px, shown true
+
+390 px, no-script: console errors 0
+  shader-sky: state null, canvases 0, text 446 chars, 390x896px, shown true
+  fluid-ink: state null, canvases 0, text 363 chars, 390x565px, shown true
+  particle-form: state null, canvases 0, text 5 chars, 390x240px, shown true
+
+1440 px, normal: console errors 0
+  frames: draws 86, frames that drew 36, in the last second 16; mounted 3/3, runtime says reduced=false
+  shader-sky: state mounted, canvases 1, text 446 chars, 1440x896px, shown true
+  fluid-ink: state mounted, canvases 1, text 363 chars, 1440x379px, shown true
+  particle-form: state mounted, canvases 1, text 5 chars, 1440x256px, shown true
+
+1440 px, reduced-motion: console errors 0
+  frames: draws 1159, frames that drew 0, in the last second 0; mounted 3/3, runtime says reduced=true
+  shader-sky: state mounted, canvases 1, text 446 chars, 1440x896px, shown true
+  fluid-ink: state mounted, canvases 1, text 363 chars, 1440x379px, shown true
+  particle-form: state mounted, canvases 1, text 5 chars, 1440x256px, shown true
+
+1440 px, no-script: console errors 0
+  shader-sky: state null, canvases 0, text 446 chars, 1440x896px, shown true
+  fluid-ink: state null, canvases 0, text 363 chars, 1440x379px, shown true
+  particle-form: state null, canvases 0, text 5 chars, 1440x256px, shown true
+
+weight (gzip, every file of the build): 269439 bytes (263 KiB) in 8 files
+  404.html: 401 bytes, gzip 265
+  index.html: 13344 bytes, gzip 3960
+  mf-runtime.js: 660631 bytes, gzip 179897

@@ -1,0 +1,898 @@
+{
+ "version": 1,
+ "subject": "client:intake-search-optimisation",
+ "textHash": [
+  "104c196797fee05e52b20cee0abc994a12185eb15d7ab2f2f655",
+  "75e2d268c3ff"
+ ],
+ "lines": [
+  {
+   "id": "client.intake-search-optimisation.name",
+   "ar": "SEO وGEO وAEO وAIO وSXO",
+   "en": "SEO, GEO, AEO, AIO and SXO"
+  },
+  {
+   "id": [
+    "client.intake-search-optimisation.stage.business-goa",
+    "l"
+   ],
+   "ar": "النشاط والهدف",
+   "en": "Business and goal"
+  },
+  {
+   "id": "client.intake-search-optimisation.q.contact",
+   "ar": "ما اسمك، وما أفضل رقم أو بريد إلكتروني للتواصل معك؟",
+   "en": [
+    "What is your name, and what is the best number or ",
+    "email to reach you on?"
+   ]
+  },
+  {
+   "id": "client.intake-search-optimisation.q.offer",
+   "ar": [
+    "في جملة واحدة واضحة، ماذا تبيع ومن هو المشتري ",
+    "المثالي لديك؟"
+   ],
+   "en": [
+    "In one plain sentence, what do you sell and who is ",
+    "your ideal buyer?"
+   ]
+  },
+  {
+   "id": "client.intake-search-optimisation.q.goal",
+   "ar": [
+    "ما الذي تريد أن يحققه تحسين الظهور في البحث وفي ",
+    "الإجابات الذكية: مكالمات، حجوزات، مبيعات أم ثقة، ",
+    "وما عددها شهريًا اليوم؟"
+   ],
+   "en": [
+    "What should better search and smart-answer ",
+    "visibility bring you: calls, bookings, sales or ",
+    "trust, and how many per month today?"
+   ]
+  },
+  {
+   "id": "client.intake-search-optimisation.q.whyUs",
+   "ar": [
+    "لماذا يختارك أفضل عملائك بدلًا من أقوى منافسَين لك؟ ",
+    "اذكرهما إن أمكن."
+   ],
+   "en": [
+    "Why do your best customers choose you over your top ",
+    "two competitors? Name them if you can."
+   ]
+  },
+  {
+   "id": [
+    "client.intake-search-optimisation.stage.taste-refere",
+    "nces"
+   ],
+   "ar": "الذوق والمراجع",
+   "en": "Taste and references"
+  },
+  {
+   "id": "client.intake-search-optimisation.q.references",
+   "ar": [
+    "اذكر موقعين أو ثلاثة تحتل مراتب جيدة أو يُستشهد بها ",
+    "في مجالك أو تعجبك، وأخبرنا بكلمات قليلة ما يعجبك في ",
+    "كل منها. ولا شيء في بالك؟ قل: اعرض عليّ ثلاثة ",
+    "اتجاهات."
+   ],
+   "en": [
+    "Name two or three sites that rank or get cited well ",
+    "in your field, or that you admire, and tell me what ",
+    "you like about each. No sites in mind? Say: show me ",
+    "three directions."
+   ]
+  },
+  {
+   "id": "client.intake-search-optimisation.q.feel",
+   "ar": "أي مسار نعتمد عليه أولًا؟",
+   "en": "Which route should we lean on first?"
+  },
+  {
+   "id": "client.intake-search-optimisation.q.feel.c0",
+   "ar": "الظهور المحلي: الخرائط والتقييمات وصفحات المناطق",
+   "en": "local visibility: maps, reviews and area pages"
+  },
+  {
+   "id": "client.intake-search-optimisation.q.feel.c1",
+   "ar": "أدلة موثوقة وإجابات مباشرة",
+   "en": "authority guides and direct answers"
+  },
+  {
+   "id": "client.intake-search-optimisation.q.feel.c2",
+   "ar": "صفحات خدمات ومنتجات تحقق التحويل",
+   "en": "service and product pages that convert"
+  },
+  {
+   "id": "client.intake-search-optimisation.q.assets",
+   "ar": [
+    "هل لديك نصوص صفحات ودراسات حالة وتقييمات وصور وشعار ",
+    "يمكننا استخدامها، أم يجب كتابتها أو إنشاؤها؟"
+   ],
+   "en": [
+    "Do you already have page copy, case studies, ",
+    "reviews, photos and a logo we can use, or must they ",
+    "be written or made?"
+   ]
+  },
+  {
+   "id": "client.intake-search-optimisation.stage.scope",
+   "ar": "النطاق",
+   "en": "Scope"
+  },
+  {
+   "id": "client.intake-search-optimisation.q.site",
+   "ar": [
+    "ما عنوان موقعك الإلكتروني؟ اكتب لا يوجد إن لم يكن ",
+    "لديك موقع بعد."
+   ],
+   "en": [
+    "What is your website address? Say none if you have ",
+    "no site yet."
+   ]
+  },
+  {
+   "id": "client.intake-search-optimisation.q.priorities",
+   "ar": [
+    "ما الخدمات أو المنتجات أو الصفحات الأهم للظهور، ",
+    "وأيّها يمكن تأجيله؟"
+   ],
+   "en": [
+    "Which services, products or pages matter most to ",
+    "rank, and which can wait?"
+   ]
+  },
+  {
+   "id": "client.intake-search-optimisation.q.locations",
+   "ar": [
+    "ما عدد فروعك أو المناطق التي تخدمها، وهل لكل منها ",
+    "ملف نشاط تجاري على Google؟"
+   ],
+   "en": [
+    "How many branches or areas do you serve, and do you ",
+    "have a Google Business Profile for each?"
+   ]
+  },
+  {
+   "id": "client.intake-search-optimisation.q.language",
+   "ar": [
+    "بأي لغة يكون العمل: الإنجليزية أم العربية أم ",
+    "كلتاهما؟ تُكتب العربية بالفصحى المعاصرة."
+   ],
+   "en": [
+    "Which language should the work be in: English, ",
+    "Arabic or both? Arabic is written in Modern ",
+    "Standard Arabic."
+   ]
+  },
+  {
+   "id": "client.intake-search-optimisation.q.deliverables",
+   "ar": [
+    "هذه هي القائمة الدقيقة لما سنسلّمه. يُرجى قراءتها ",
+    "ثم الضغط على «Approve» أو كتابة: نعم."
+   ],
+   "en": [
+    "Here is the exact list of what we will deliver. ",
+    "Please read it, then press Approve or say yes."
+   ]
+  },
+  {
+   "id": [
+    "client.intake-search-optimisation.stage.technical-la",
+    "unch"
+   ],
+   "ar": "الجوانب التقنية والإطلاق",
+   "en": "Technical and launch"
+  },
+  {
+   "id": "client.intake-search-optimisation.q.access",
+   "ar": [
+    "من يستطيع منحنا صلاحية Search Console والتحليلات ",
+    "ومحرر الموقع؟"
+   ],
+   "en": [
+    "Who can give us Search Console, analytics and ",
+    "website editor access?"
+   ]
+  },
+  {
+   "id": "client.intake-search-optimisation.q.developer",
+   "ar": [
+    "من يعدّل موقعك (وكالة أم مطوّر أم أنت)، وهل هناك ",
+    "تصميم جديد أو نقل مخطط له؟"
+   ],
+   "en": [
+    "Who changes your website (an agency, a developer or ",
+    "you), and are any redesigns or moves planned?"
+   ]
+  },
+  {
+   "id": "client.intake-search-optimisation.q.launch",
+   "ar": "في أي تاريخ يجب أن يبدأ العمل؟",
+   "en": "By what date should the work begin?"
+  },
+  {
+   "id": [
+    "client.intake-search-optimisation.stage.local-detail",
+    "s"
+   ],
+   "ar": "التفاصيل المحلية",
+   "en": "Local details"
+  },
+  {
+   "id": "client.intake-search-optimisation.q.licence",
+   "ar": [
+    "هل يحتاج قطاعك إلى عرض رقم رخصة أو تصريح أو موافقة ",
+    "على صفحاتك (مثل الرخصة التجارية أو تصريح قطاعي)؟ ",
+    "نعرض فقط ما تزوّدنا به ولا ندّعي الامتثال."
+   ],
+   "en": [
+    "Does your sector need a licence, permit or approval ",
+    "number shown on your pages (for example a trade ",
+    "licence or a sector permit)? We only show what you ",
+    "give us and never claim compliance."
+   ]
+  },
+  {
+   "id": [
+    "client.intake-search-optimisation.dir.local-visibili",
+    "ty-first"
+   ],
+   "ar": [
+    "الظهور المحلي أولًا: الخرائط والتقييمات وصفحات ",
+    "المناطق."
+   ],
+   "en": [
+    "Local visibility first: maps, reviews and area ",
+    "pages."
+   ]
+  },
+  {
+   "id": [
+    "client.intake-search-optimisation.dir.authority-and-",
+    "answers"
+   ],
+   "ar": [
+    "الموثوقية والإجابات: أدلة تستشهد بها محركات البحث ",
+    "والمساعدات الذكية."
+   ],
+   "en": [
+    "Authority and answers: guides that search and smart ",
+    "assistants cite."
+   ]
+  },
+  {
+   "id": [
+    "client.intake-search-optimisation.dir.service-pages-",
+    "first"
+   ],
+   "ar": [
+    "صفحات الخدمات أولًا: نحسّن الصفحات التي تجلب ",
+    "الاستفسارات."
+   ],
+   "en": [
+    "Service pages first: fix the pages that earn the ",
+    "enquiry."
+   ]
+  }
+ ],
+ "date": "2026-12-21T05:13:09.898Z",
+ "verdict": "held",
+ "heldBecause": "13 fault(s) stand after 2 rewrites",
+ "rounds": [
+  {
+   "n": 0,
+   "textHash": [
+    "42e256e9784831413b9050e77eb4e437ff9ff6638da7781f28f5",
+    "1ce7a7cddee1"
+   ],
+   "engineFaults": [],
+   "tools": [
+    {
+     "tool": "languagetool",
+     "ran": true,
+     "findings": [
+      {
+       "source": "languagetool",
+       "line": "client.intake-search-optimisation.name",
+       "excerpt": "وGEO",
+       "message": "HUNSPELL_RULE_AR: وُجد خطأ إملائي محتمل",
+       "ref": "F1"
+      },
+      {
+       "source": "languagetool",
+       "line": "client.intake-search-optimisation.name",
+       "excerpt": "وAEO",
+       "message": "HUNSPELL_RULE_AR: وُجد خطأ إملائي محتمل",
+       "ref": "F2"
+      },
+      {
+       "source": "languagetool",
+       "line": "client.intake-search-optimisation.name",
+       "excerpt": "وAIO",
+       "message": "HUNSPELL_RULE_AR: وُجد خطأ إملائي محتمل",
+       "ref": "F3"
+      },
+      {
+       "source": "languagetool",
+       "line": "client.intake-search-optimisation.name",
+       "excerpt": "وSXO",
+       "message": "HUNSPELL_RULE_AR: وُجد خطأ إملائي محتمل",
+       "ref": "F4"
+      },
+      {
+       "source": "languagetool",
+       "line": "client.intake-search-optimisation.q.contact",
+       "excerpt": "رقم",
+       "message": [
+        "AR_HOMOPHONES_REPLACE: لأن الرَّقَم هو جانب الوادي ",
+        "والروضة"
+       ],
+       "fix": "رَقَم",
+       "ref": "F5"
+      },
+      {
+       "source": "languagetool",
+       "line": "client.intake-search-optimisation.q.goal",
+       "excerpt": "حجوزات",
+       "message": "HUNSPELL_RULE_AR: وُجد خطأ إملائي محتمل",
+       "fix": "كجوزات",
+       "ref": "F6"
+      },
+      {
+       "source": "languagetool",
+       "line": "client.intake-search-optimisation.q.feel.c1",
+       "excerpt": "مباشرة",
+       "message": [
+        "AR_SIMPLE_REPLACE: فاستعمال \"المباشرة\" بمعنى القصد ",
+        "من أسوأ ترجمات المترجمين الذين يفتخرون بإتقانهم ",
+        "اللغات الأعجمية، ولكنهم يجهلون اللغة العربية؛ ",
+        "تهاونًا بها"
+       ],
+       "fix": "قاصدًا",
+       "ref": "F7"
+      },
+      {
+       "source": "languagetool",
+       "line": "client.intake-search-optimisation.q.licence",
+       "excerpt": "رقم",
+       "message": [
+        "AR_HOMOPHONES_REPLACE: لأن الرَّقَم هو جانب الوادي ",
+        "والروضة"
+       ],
+       "fix": "رَقَم",
+       "ref": "F8"
+      },
+      {
+       "source": "languagetool",
+       "line": [
+        "client.intake-search-optimisation.dir.authority-and-",
+        "answers"
+       ],
+       "excerpt": "الموثوقية",
+       "message": "HUNSPELL_RULE_AR: وُجد خطأ إملائي محتمل",
+       "fix": "ألموثوقيه",
+       "ref": "F9"
+      }
+     ]
+    },
+    {
+     "tool": "camel",
+     "ran": true,
+     "findings": [
+      {
+       "source": "camel",
+       "line": "client.intake-search-optimisation.q.goal",
+       "excerpt": "حجوزات",
+       "message": "unknown to the lexicon of Modern Standard Arabic",
+       "ref": "F10"
+      },
+      {
+       "source": "camel",
+       "line": [
+        "client.intake-search-optimisation.dir.authority-and-",
+        "answers"
+       ],
+       "excerpt": "الموثوقية",
+       "message": "unknown to the lexicon of Modern Standard Arabic",
+       "ref": "F11"
+      },
+      {
+       "source": "camel",
+       "line": [
+        "client.intake-search-optimisation.dir.service-pages-",
+        "first"
+       ],
+       "excerpt": "الخدمات أولًا",
+       "message": [
+        "agreement: plural noun with a masculine singular ",
+        "adjective"
+       ],
+       "ref": "F12"
+      }
+     ]
+    }
+   ],
+   "reviews": [
+    {
+     "role": "editor",
+     "seat": "arabic-editor",
+     "model": "claude-sonnet-5-5",
+     "verdict": "faults",
+     "faults": [
+      {
+       "line": "client.intake-search-optimisation.q.priorities",
+       "fault": [
+        "\"ما\" cannot be paired with the relative pronoun ",
+        "\"التي\". It should refer back to the services, ",
+        "products and pages."
+       ],
+       "fix": [
+        "ما الخدمات أو المنتجات أو الصفحات الأهم للظهور، ",
+        "وأيّها يمكن تأجيله؟"
+       ]
+      },
+      {
+       "line": "client.intake-search-optimisation.q.deliverables",
+       "fault": [
+        "House rule broken. The button on the provider's ",
+        "screen is \"Approve\", so it must be written in Latin ",
+        "letters exactly as shown, inside « », and not ",
+        "translated. The line has «موافقة» instead."
+       ],
+       "fix": [
+        "هذه هي القائمة الدقيقة لما سنسلّمه. يُرجى قراءتها ",
+        "ثم الضغط على «Approve» أو كتابة: نعم."
+       ]
+      }
+     ],
+     "clears": [
+      {
+       "ref": "F1",
+       "because": [
+        "the conjunction و attached to a Latin acronym is ",
+        "normal usage, and the checker only flags the Latin ",
+        "letters."
+       ]
+      },
+      {
+       "ref": "F2",
+       "because": "same as F1."
+      },
+      {
+       "ref": "F3",
+       "because": "same as F1."
+      },
+      {
+       "ref": "F4",
+       "because": [
+        "same as F1. CLEAR F5 [q.contact] \"رقم\" means ",
+        "\"number\" here. The homophone suggestion (valley ",
+        "side) does not fit the meaning. CLEAR F6 [q.goal] ",
+        "\"حجوزات\" is the standard plural of \"حجز\" (booking), ",
+        "correctly spelled. CLEAR F7 [q.feel.c1] \"إجابات ",
+        "مباشرة\" means \"direct answers\", an established and ",
+        "correct usage. The checker's suggestion is a purist ",
+        "objection, not a fault. CLEAR F8 [q.licence] \"رقم ",
+        "رخصة\" means \"licence number\". The homophone ",
+        "suggestion does not fit the meaning. CLEAR F9 ",
+        "[dir.authority-and-answers] \"الموثوقية\" is a valid ",
+        "abstract noun (reliability, trustworthiness), ",
+        "correctly spelled."
+       ]
+      },
+      {
+       "ref": "F10",
+       "because": "the lexicon gap does not make it a fault. See F6."
+      },
+      {
+       "ref": "F11",
+       "because": "see F9."
+      },
+      {
+       "ref": "F12",
+       "because": [
+        "\"أولًا\" is an adverb meaning \"first\", not an ",
+        "adjective, so there is no agreement error. The line ",
+        "reads \"صفحات الخدمات أولًا\"."
+       ]
+      },
+      {
+       "ref": "F1",
+       "because": [
+        "\"وGEO\" is the conjunction و attached to a Latin ",
+        "acronym, which is correct Arabic writing. The ",
+        "checker simply does not know the Latin token."
+       ]
+      },
+      {
+       "ref": "F2",
+       "because": "\"وAEO\" is the same case as F1."
+      },
+      {
+       "ref": "F3",
+       "because": "\"وAIO\" is the same case as F1."
+      },
+      {
+       "ref": "F4",
+       "because": "\"وSXO\" is the same case as F1."
+      },
+      {
+       "ref": "F5",
+       "because": [
+        "\"رقم\" means \"number\" (a phone number), which is the ",
+        "intended meaning. The homophone suggestion \"رَقَم\" ",
+        "(the side of a valley) does not fit."
+       ]
+      },
+      {
+       "ref": "F6",
+       "because": [
+        "\"حجوزات\" is the correct plural of \"حجز\" (bookings). ",
+        "It is a dictionary gap in the checker, and \"كجوزات\" ",
+        "is nonsense."
+       ]
+      },
+      {
+       "ref": "F7",
+       "because": [
+        "\"إجابات مباشرة\" uses \"مباشر\" in the ordinary sense ",
+        "of \"direct\", matching the English \"direct answers\". ",
+        "The calque warning applies only to the sense of ",
+        "\"intending\", which is not used here."
+       ]
+      },
+      {
+       "ref": "F8",
+       "because": [
+        "\"رقم رخصة\" means \"licence number\", which is ",
+        "correct. The homophone suggestion does not fit, as ",
+        "in F5."
+       ]
+      },
+      {
+       "ref": "F9",
+       "because": [
+        "\"الموثوقية\" is a valid MSA word meaning ",
+        "\"reliability\" or \"trustworthiness\", and the ",
+        "spelling is correct. The suggestion \"ألموثوقيه\" is ",
+        "wrong."
+       ]
+      },
+      {
+       "ref": "F10",
+       "because": [
+        "This is the same lexicon gap as F6. \"حجوزات\" is ",
+        "correct."
+       ]
+      },
+      {
+       "ref": "F11",
+       "because": [
+        "This is the same lexicon gap as F9. \"الموثوقية\" is ",
+        "correct."
+       ]
+      },
+      {
+       "ref": "F12",
+       "because": [
+        "\"أولًا\" is an adverb meaning \"first\", not an ",
+        "adjective, so there is no agreement problem with ",
+        "the plural noun \"الخدمات\"."
+       ]
+      }
+     ],
+     "at": "2026-12-21T05:12:31.972Z"
+    }
+   ],
+   "rewrittenBy": {
+    "seat": "writer",
+    "model": "claude-sonnet-5-5"
+   }
+  },
+  {
+   "n": 1,
+   "textHash": [
+    "104c196797fee05e52b20cee0abc994a12185eb15d7ab2f2f655",
+    "75e2d268c3ff"
+   ],
+   "engineFaults": [
+    {
+     "source": "engine",
+     "line": "client.intake-search-optimisation.q.priorities",
+     "excerpt": [
+      "ما الخدمات أو المنتجات أو الصفحات الأهم للظهور، ",
+      "وأيّها يمكن تأجيله؟"
+     ],
+     "message": [
+      "the rewrite changed a word that must not differ: A ",
+      "word that must not differ differs: وما."
+     ],
+     "ref": "F1"
+    }
+   ],
+   "tools": [
+    {
+     "tool": "languagetool",
+     "ran": true,
+     "findings": [
+      {
+       "source": "languagetool",
+       "line": "client.intake-search-optimisation.name",
+       "excerpt": "وGEO",
+       "message": "HUNSPELL_RULE_AR: وُجد خطأ إملائي محتمل",
+       "ref": "F2"
+      },
+      {
+       "source": "languagetool",
+       "line": "client.intake-search-optimisation.name",
+       "excerpt": "وAEO",
+       "message": "HUNSPELL_RULE_AR: وُجد خطأ إملائي محتمل",
+       "ref": "F3"
+      },
+      {
+       "source": "languagetool",
+       "line": "client.intake-search-optimisation.name",
+       "excerpt": "وAIO",
+       "message": "HUNSPELL_RULE_AR: وُجد خطأ إملائي محتمل",
+       "ref": "F4"
+      },
+      {
+       "source": "languagetool",
+       "line": "client.intake-search-optimisation.name",
+       "excerpt": "وSXO",
+       "message": "HUNSPELL_RULE_AR: وُجد خطأ إملائي محتمل",
+       "ref": "F5"
+      },
+      {
+       "source": "languagetool",
+       "line": "client.intake-search-optimisation.q.contact",
+       "excerpt": "رقم",
+       "message": [
+        "AR_HOMOPHONES_REPLACE: لأن الرَّقَم هو جانب الوادي ",
+        "والروضة"
+       ],
+       "fix": "رَقَم",
+       "ref": "F6"
+      },
+      {
+       "source": "languagetool",
+       "line": "client.intake-search-optimisation.q.goal",
+       "excerpt": "حجوزات",
+       "message": "HUNSPELL_RULE_AR: وُجد خطأ إملائي محتمل",
+       "fix": "كجوزات",
+       "ref": "F7"
+      },
+      {
+       "source": "languagetool",
+       "line": "client.intake-search-optimisation.q.feel.c1",
+       "excerpt": "مباشرة",
+       "message": [
+        "AR_SIMPLE_REPLACE: فاستعمال \"المباشرة\" بمعنى القصد ",
+        "من أسوأ ترجمات المترجمين الذين يفتخرون بإتقانهم ",
+        "اللغات الأعجمية، ولكنهم يجهلون اللغة العربية؛ ",
+        "تهاونًا بها"
+       ],
+       "fix": "قاصدًا",
+       "ref": "F8"
+      },
+      {
+       "source": "languagetool",
+       "line": "client.intake-search-optimisation.q.licence",
+       "excerpt": "رقم",
+       "message": [
+        "AR_HOMOPHONES_REPLACE: لأن الرَّقَم هو جانب الوادي ",
+        "والروضة"
+       ],
+       "fix": "رَقَم",
+       "ref": "F9"
+      },
+      {
+       "source": "languagetool",
+       "line": [
+        "client.intake-search-optimisation.dir.authority-and-",
+        "answers"
+       ],
+       "excerpt": "الموثوقية",
+       "message": "HUNSPELL_RULE_AR: وُجد خطأ إملائي محتمل",
+       "fix": "ألموثوقيه",
+       "ref": "F10"
+      }
+     ]
+    },
+    {
+     "tool": "camel",
+     "ran": true,
+     "findings": [
+      {
+       "source": "camel",
+       "line": "client.intake-search-optimisation.q.goal",
+       "excerpt": "حجوزات",
+       "message": "unknown to the lexicon of Modern Standard Arabic",
+       "ref": "F11"
+      },
+      {
+       "source": "camel",
+       "line": [
+        "client.intake-search-optimisation.dir.authority-and-",
+        "answers"
+       ],
+       "excerpt": "الموثوقية",
+       "message": "unknown to the lexicon of Modern Standard Arabic",
+       "ref": "F12"
+      },
+      {
+       "source": "camel",
+       "line": [
+        "client.intake-search-optimisation.dir.service-pages-",
+        "first"
+       ],
+       "excerpt": "الخدمات أولًا",
+       "message": [
+        "agreement: plural noun with a masculine singular ",
+        "adjective"
+       ],
+       "ref": "F13"
+      }
+     ]
+    }
+   ],
+   "reviews": [],
+   "rewrittenBy": {
+    "seat": "writer",
+    "model": "claude-sonnet-5-5"
+   }
+  },
+  {
+   "n": 2,
+   "textHash": [
+    "104c196797fee05e52b20cee0abc994a12185eb15d7ab2f2f655",
+    "75e2d268c3ff"
+   ],
+   "engineFaults": [
+    {
+     "source": "engine",
+     "line": "client.intake-search-optimisation.q.priorities",
+     "excerpt": [
+      "ما الخدمات أو المنتجات أو الصفحات الأهم للظهور، ",
+      "وأيّها يمكن تأجيله؟"
+     ],
+     "message": [
+      "the rewrite changed a word that must not differ: A ",
+      "word that must not differ differs: وما."
+     ],
+     "ref": "F1"
+    }
+   ],
+   "tools": [
+    {
+     "tool": "languagetool",
+     "ran": true,
+     "findings": [
+      {
+       "source": "languagetool",
+       "line": "client.intake-search-optimisation.name",
+       "excerpt": "وGEO",
+       "message": "HUNSPELL_RULE_AR: وُجد خطأ إملائي محتمل",
+       "ref": "F2"
+      },
+      {
+       "source": "languagetool",
+       "line": "client.intake-search-optimisation.name",
+       "excerpt": "وAEO",
+       "message": "HUNSPELL_RULE_AR: وُجد خطأ إملائي محتمل",
+       "ref": "F3"
+      },
+      {
+       "source": "languagetool",
+       "line": "client.intake-search-optimisation.name",
+       "excerpt": "وAIO",
+       "message": "HUNSPELL_RULE_AR: وُجد خطأ إملائي محتمل",
+       "ref": "F4"
+      },
+      {
+       "source": "languagetool",
+       "line": "client.intake-search-optimisation.name",
+       "excerpt": "وSXO",
+       "message": "HUNSPELL_RULE_AR: وُجد خطأ إملائي محتمل",
+       "ref": "F5"
+      },
+      {
+       "source": "languagetool",
+       "line": "client.intake-search-optimisation.q.contact",
+       "excerpt": "رقم",
+       "message": [
+        "AR_HOMOPHONES_REPLACE: لأن الرَّقَم هو جانب الوادي ",
+        "والروضة"
+       ],
+       "fix": "رَقَم",
+       "ref": "F6"
+      },
+      {
+       "source": "languagetool",
+       "line": "client.intake-search-optimisation.q.goal",
+       "excerpt": "حجوزات",
+       "message": "HUNSPELL_RULE_AR: وُجد خطأ إملائي محتمل",
+       "fix": "كجوزات",
+       "ref": "F7"
+      },
+      {
+       "source": "languagetool",
+       "line": "client.intake-search-optimisation.q.feel.c1",
+       "excerpt": "مباشرة",
+       "message": [
+        "AR_SIMPLE_REPLACE: فاستعمال \"المباشرة\" بمعنى القصد ",
+        "من أسوأ ترجمات المترجمين الذين يفتخرون بإتقانهم ",
+        "اللغات الأعجمية، ولكنهم يجهلون اللغة العربية؛ ",
+        "تهاونًا بها"
+       ],
+       "fix": "قاصدًا",
+       "ref": "F8"
+      },
+      {
+       "source": "languagetool",
+       "line": "client.intake-search-optimisation.q.licence",
+       "excerpt": "رقم",
+       "message": [
+        "AR_HOMOPHONES_REPLACE: لأن الرَّقَم هو جانب الوادي ",
+        "والروضة"
+       ],
+       "fix": "رَقَم",
+       "ref": "F9"
+      },
+      {
+       "source": "languagetool",
+       "line": [
+        "client.intake-search-optimisation.dir.authority-and-",
+        "answers"
+       ],
+       "excerpt": "الموثوقية",
+       "message": "HUNSPELL_RULE_AR: وُجد خطأ إملائي محتمل",
+       "fix": "ألموثوقيه",
+       "ref": "F10"
+      }
+     ]
+    },
+    {
+     "tool": "camel",
+     "ran": true,
+     "findings": [
+      {
+       "source": "camel",
+       "line": "client.intake-search-optimisation.q.goal",
+       "excerpt": "حجوزات",
+       "message": "unknown to the lexicon of Modern Standard Arabic",
+       "ref": "F11"
+      },
+      {
+       "source": "camel",
+       "line": [
+        "client.intake-search-optimisation.dir.authority-and-",
+        "answers"
+       ],
+       "excerpt": "الموثوقية",
+       "message": "unknown to the lexicon of Modern Standard Arabic",
+       "ref": "F12"
+      },
+      {
+       "source": "camel",
+       "line": [
+        "client.intake-search-optimisation.dir.service-pages-",
+        "first"
+       ],
+       "excerpt": "الخدمات أولًا",
+       "message": [
+        "agreement: plural noun with a masculine singular ",
+        "adjective"
+       ],
+       "ref": "F13"
+      }
+     ]
+    }
+   ],
+   "reviews": []
+  }
+ ]
+}

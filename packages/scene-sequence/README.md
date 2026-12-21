@@ -50,8 +50,8 @@ later track wins on the same setting while it is moving.
 - fps 12, 15, 24, 30, 60 or 120.
 - 1 to 12 shots, each 0.5 to 15 s; joins up to 3 s; every shot keeps
   0.25 s showing on its own.
-- At most 3600 frames, and at most 500 megapixels drawn a second:
-  3840 wide at 120 fps is refused; 1920 at 120 is allowed.
+- At most 3600 frames, and at most 1000 megapixels drawn a second:
+  3840 wide at 120 fps (995 of 1000) is the most a sequence may ask.
 - Stills: PNG or JPEG, width to 3840, from one shot or from a moment
   of a sequence (inside a join the incoming shot owns the second half).
 
@@ -64,3 +64,12 @@ the same reasons without drawing anything.
 easing, graph, render, still and Chromium tests.
 `pnpm --filter @payroll/marketing-scene-sequence live` renders the live
 proof; the run is filed in `docs/verification/cap-scene-sequence.txt`.
+
+## From an order
+
+A client page carries only the page clip (MP4, 640 wide, 24 fps). The
+client's own export is the optional intake answer `exports` (format,
+width, frame rate); the website build reads it (`tools/lib/web-exports.mjs`),
+tells the maker to place this block, and the bake writes each format to
+`handoff/exports/` beside the build, after checking the spec against the
+limits above. The page never links or plays those files.

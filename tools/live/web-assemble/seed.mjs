@@ -1,0 +1,97 @@
+// The stand-in order of the R2 live proof: a fictional UAE business,
+// its order file at the build step. Earlier steps are filed records,
+// not remade (each is its own unit with its own proof); the build step
+// then runs through the flow's own port. Nothing here is a client's.
+import fs from 'node:fs';
+import path from 'node:path';
+import { createRequire } from 'node:module';
+
+export const STAND_IN = { client: 'stand-in-marsa', name: 'Marsa Roasters',
+  origin: 'https://marsa-roasters.example' };
+
+const INTAKE = { brief: { businessName: 'Marsa Roasters',
+  city: 'Dubai, Al Quoz', summary: 'A small coffee roastery in Al Quoz, '
+    + 'Dubai. It roasts single-origin beans every Thursday and sells them '
+    + 'by the bag online and at the roastery door.',
+  goal: 'Sell the monthly subscription and fill Saturday cupping seats.',
+  audience: 'Home coffee drinkers and offices in Dubai and Abu Dhabi.',
+  tone: 'Warm, precise, never loud. Calm and craft-led.',
+  languages: 'English page; an Arabic page is a second file.' },
+deliverables: { list: ['One English landing page that shows the name '
+  + 'Marsa Roasters in its header, a hero, three sections and a footer.'] },
+transcript: 'Owner: we roast every Thursday and ship fresh. We want people '
+  + 'to take the monthly bag and to book a Saturday cupping seat. The '
+  + 'name on the page is Marsa Roasters.' };
+
+export const CONCEPT = { id: 'c1', name: 'Thursday roast',
+  centralIdea: 'Every bag is roasted on a Thursday and shipped fresh.',
+  palette: ['1F1A17', 'F2E8DC', 'C9803A'], layout: ['header with the '
+    + 'wordmark Marsa Roasters', 'hero', 'the roast', 'subscription',
+  'cupping'], heroTreatment: 'A calm, slowly moving field sits behind '
+    + 'the large headline: place the block shader-sky as the hero '
+    + 'background. In the roast section a slow ink field band: place '
+    + 'the block fluid-ink. The footer band carries the word Marsa '
+    + 'formed by particles: place the block particle-form with the word '
+    + 'Marsa. Each block holds its real text as the fallback.',
+  lookAndFeel: 'Warm paper tones, deep roast brown, one copper accent; '
+    + 'quiet motion, large type. Dark text on light, light on dark.' };
+
+/** Writes the order folder; returns the order file's path. */
+export function seedOrder(out, given = {}) {
+  // a bare concept (the earlier calls) or { intake, concept, standIn }
+  const c = given.centralIdea ? { concept: given } : given;
+  const INTAKE_ = c.intake ?? INTAKE, CONCEPT_ = c.concept ?? CONCEPT;
+  const ME = c.standIn ?? STAND_IN;
+  const dir = path.join(out, 'order');
+  fs.mkdirSync(dir, { recursive: true });
+  const w = (n, v) => {
+    const f = path.join(dir, n);
+    fs.writeFileSync(f, typeof v === 'string' ? v : JSON.stringify(v));
+    return f;
+  };
+  const intake = w('intake.json', INTAKE_);
+  const b = INTAKE_.brief;
+  const read = w('business-read.md', `# Business read\n\n${b.summary}\n`
+    + `\nName: ${b.businessName}\nGoal: ${b.goal}\n`
+    + `Audience: ${b.audience}\n`);
+  const doc = w('concept.json', { body: { landingConcepts: [CONCEPT_] } });
+  const rec = (artifact, kind = 'make') => ({ artifact, kind, done: true,
+    role: 'stand-in', orderFileVersion: 1 });
+  const signed = ['website-concept', 'website-concept-pictures',
+    'website-visuals', 'website-design', 'website-copy', 'website-brief',
+    'measurement-plan', 'website-motion-choice', 'brand-guidelines'];
+  const order = { client: ME.client, sector: 'food-drink',
+    brand: { kind: 'existing', name: ME.name }, orderVersion: 1,
+    orderId: 'o-stand-in',
+    job: 'C-0001-J001', jobNumber: 'INT-w-reach-web-assemble',
+    payments: [{ order: 'o-stand-in', paid: true }],
+    spend: { cap: 3 }, intake: { file: intake },
+    businessRead: { file: read, version: 1, writtenBy: 'strategist',
+      signedBy: 'creative-director' },
+    motion: { motion: 'static' }, picks: [{ pick: 'c1' }], signed,
+    records: [rec('council-record'),
+      { ...rec('website-concept'), files: [doc] }, rec('concept-preview'),
+      ...signed.filter((s) => s !== 'website-concept').map((s) =>
+        rec(s))] };
+  return w('order.json', order);
+}
+
+/** The one stand-in picture of the order (the picture steps are not
+ * run: no fal call): a drawn 1200x630 card made in headless Chromium. */
+export async function standInPicture(out,
+  name = 'marsa-roasters-copper-coffee-bean.png') {
+  const req = createRequire(path.resolve('packages/site-runtime/package.json'));
+  const { chromium } = req('playwright-core');
+  const { findChromium } = await import(
+    '../../../packages/site-look/src/chromium.ts');
+  const b = await chromium.launch({ executablePath: await findChromium() });
+  const page = await b.newPage({ viewport: { width: 1200, height: 630 } });
+  await page.setContent('<body style="margin:0;background:#1f1a17;'
+    + 'display:grid;place-items:center;height:630px"><div style="width:'
+    + '420px;height:420px;border-radius:50%;background:radial-gradient('
+    + 'circle at 35% 30%,#e7b27a,#c9803a 55%,#6b3b12)"></div></body>');
+  const f = path.join(out, 'order', name);
+  await page.screenshot({ path: f });
+  await b.close();
+  return f;
+}

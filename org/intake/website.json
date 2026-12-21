@@ -4,199 +4,313 @@
   "Each text is an array of lines, joined by a space (the",
   "80-column rule). The contract mirrors the stage and field",
   "ids (marketing-intake-stages.ts); a test fails when the two",
-  "differ. `source` is the pack file the question came from."
+  "differ. `source` is the pack file the question came from.",
+  "The Arabic is kept in the gated store:",
+  "org/client-arabic/groups/intake-website.json."
  ],
  "service": "website",
- "name": { "en": "Website",
-   "ar": "موقع إلكتروني" },
- "needs": {"site": true, "brandSource": true},
+ "name": {
+  "en": "Website"
+ },
+ "needs": {
+  "site": true,
+  "brandSource": true
+ },
  "stages": [
-  { "id": "business-goal",
-    "title": { "en": "Business and conversion goal",
-      "ar": "النشاط وهدف التحويل" },
-    "questions": [
-    { "id": "contact",
-      "field": "contact", "required": true,
-      "source": "client-onboarding/playbooks/write-client-brief.md",
-      "en": ["What is your name, and what is the best number or email",
-            "to reach you on?"],
-      "ar": ["ما اسمك، وما أفضل رقم أو بريد إلكتروني للتواصل معك؟"] },
-    { "id": "site",
-      "field": "site", "required": true,
-      "source": "client-onboarding/library/discovery/index.md",
-      "en": ["Do you have a website today? If yes, what is the",
-            "address; if not, say none."],
-      "ar": ["هل لديك موقع إلكتروني اليوم؟ إن كان لديك فما عنوانه، وإن",
-            "لم يكن فاكتب لا يوجد."] },
-    { "id": "offer",
-      "field": "offer", "required": true,
-      "source": "client-onboarding/library/discovery/new-site.md",
-      "en": ["In one plain sentence, what do you sell and who is your",
-            "ideal buyer?"],
-      "ar": ["في جملة واحدة واضحة، ماذا تبيع ومن هو المشتري المثالي",
-            "لديك؟"] },
-    { "id": "action",
-      "field": "action", "required": true,
-      "source": "client-onboarding/library/discovery/new-site.md",
-      "en": ["When someone lands on your site, what is the single most",
-            "important action you want them to take (book a call,",
-            "buy, request a quote, WhatsApp you)?"],
-      "ar": ["عندما يصل أحدهم إلى موقعك، ما الإجراء الأهم الذي تريده",
-            "أن يتخذه (حجز مكالمة، الشراء، طلب عرض سعر، مراسلتك على",
-            "واتساب)؟"] },
-    { "id": "whyUs",
-      "field": "whyUs", "required": true,
-      "source": "client-onboarding/library/discovery/new-site.md",
-      "en": ["Why do your best customers choose you over your top two",
-            "competitors?"],
-      "ar": ["لماذا يختارك أفضل عملائك بدلًا من أقوى منافسَين لك؟"] }
-    ] },
-  { "id": "taste-references",
-    "title": { "en": "Brand vibe and visual taste",
-      "ar": "هوية العلامة والذوق البصري" },
-    "questions": [
-    { "id": "references",
-      "records": "benchmarks", "required": true,
-      "source": "client-onboarding/library/discovery/new-site.md",
-      "en": ["Share two or three websites you love, even outside your",
-            "industry, and tell me in a few words what you like about",
-            "each.",
-            "No sites in mind? Say: show me three directions."],
-      "ar": ["شاركنا موقعين أو ثلاثة تعجبك، حتى من خارج مجالك، وأخبرنا",
-            "بكلمات قليلة ما يعجبك في كل منها.",
-            "ولا شيء في بالك؟ قل: اعرض عليّ ثلاثة اتجاهات."] },
-    { "id": "feel",
-      "field": "feel", "required": true,
-      "source": "client-onboarding/library/discovery/index.md",
-      "choices": [
-        { "en": "ultra-luxury and minimal",
-          "ar": "فخامة فائقة وبساطة" },
-        { "en": "bold, high-energy and modern",
-          "ar": "جريئة ونشيطة وعصرية" },
-        { "en": "warm, trustworthy and approachable",
-          "ar": "دافئة وموثوقة وقريبة من الناس" }],
-      "en": ["If your brand walked into a room, how would it feel?"],
-      "ar": ["لو دخلت علامتك التجارية إلى غرفة، فما الانطباع الذي",
-            "ستتركه؟"] },
-    { "id": "assets",
-      "records": "assets", "required": true,
-      "source": "client-onboarding/library/discovery/index.md",
-      "en": ["Do you already have a logo, brand colours (HEX codes),",
-            "written text for the pages, or product and team photos,",
-            "or are we creating the visual identity from scratch?"],
-      "ar": ["هل لديك شعار أو ألوان للعلامة (برموز HEX) أو نصوص مكتوبة",
-            "للصفحات أو صور للمنتجات والفريق، أم سننشئ الهوية البصرية",
-            "من الصفر؟"] }
-    ] },
-  { "id": "scope",
-    "title": { "en": "Scope and practical logistics",
-      "ar": "النطاق والجوانب العملية" },
-    "questions": [
-    { "id": "pages",
-      "field": "pages", "required": true,
-      "source": "client-onboarding/library/discovery/site-types.md",
-      "en": ["Do you need a single high-converting landing page, or",
-            "several pages (services, about, case studies)?"],
-      "ar": ["هل تحتاج إلى صفحة هبوط واحدة عالية التحويل، أم عدة صفحات",
-            "(الخدمات، من نحن، دراسات الحالة)؟"] },
-    { "id": "tools",
-      "field": "tools", "required": true,
-      "source": "client-onboarding/library/discovery/site-types.md",
-      "en": ["Which tools must the site connect to: WhatsApp, booking,",
-            "CRM, payment, email? Say none if none."],
-      "ar": ["بأي أدوات يجب أن يرتبط الموقع: واتساب، الحجز، إدارة",
-            "العملاء، الدفع، البريد؟ اكتب لا شيء إن لم يكن هناك."] },
-    { "id": "language",
-      "field": "language", "required": true,
-      "source": "client-onboarding/library/discovery/index.md",
-      "en": ["Should the site be in English, Arabic or both? The",
-            "Arabic will be Modern Standard Arabic."],
-      "ar": ["هل يكون الموقع بالإنجليزية أم بالعربية أم بهما؟ سيُكتب",
-            "المحتوى العربي بالفصحى المعاصرة."] },
-    { "id": "deliverables",
-      "records": "deliverables", "required": true, "askLast": true,
-      "source": "client-onboarding/playbooks/contract-scope-handoff.md",
-      "en": ["Here is the exact list of what we will deliver. Please",
-            "read it, then press Approve or say yes."],
-      "ar": ["هذه هي القائمة الدقيقة لما سنسلّمه. يُرجى قراءتها ثم",
-            "الضغط على «موافقة» أو كتابة: نعم."] }
-    ] },
-  { "id": "technical-launch",
-    "title": { "en": "Technical and launch logistics",
-      "ar": "الجوانب التقنية والإطلاق" },
-    "questions": [
-    { "id": "domain",
-      "field": "domain", "required": true,
-      "source": "client-onboarding/library/discovery/new-site.md",
-      "en": ["Do you already own your domain name, and do you know who",
-            "holds the login?"],
-      "ar": ["هل تملك اسم النطاق بالفعل، وهل تعرف من يحتفظ ببيانات",
-            "الدخول إليه؟"] },
-    { "id": "traffic",
-      "field": "traffic", "required": false,
-      "source": "client-onboarding/library/discovery/upgrade.md",
-      "en": ["Where is your traffic coming from (ads, search, social,",
-            "word of mouth)?"],
-      "ar": ["من أين يأتي زوّارك (إعلانات، محركات البحث، التواصل",
-            "الاجتماعي، التوصية الشفهية)؟"] },
-    { "id": "maintainer",
-      "field": "maintainer", "required": false,
-      "source": "client-onboarding/library/discovery/index.md",
-      "en": ["Who will update text, prices or blog posts after launch?"],
-      "ar": ["من سيحدّث النصوص أو الأسعار أو المقالات بعد الإطلاق؟"] },
-    { "id": "launch",
-      "field": "launch", "required": true,
-      "source": "client-onboarding/library/discovery/new-site.md",
-      "en": ["By what date do you need the site live?"],
-      "ar": ["في أي تاريخ تحتاج إلى أن يكون الموقع جاهزًا ومنشورًا؟"] },
-    { "id": "enquiries",
-      "field": "enquiries", "required": true,
-      "source": "client-onboarding/library/discovery/index.md",
-      "en": ["Where must form enquiries arrive (which email, WhatsApp",
-            "number or system), and who answers them?"],
-      "ar": ["إلى أين يجب أن تصل استفسارات النماذج (أي بريد أو رقم",
-            "واتساب أو نظام)، ومن يردّ عليها؟"] }
-    ] },
-  { "id": "local-details",
-    "title": { "en": "Local details",
-      "ar": "التفاصيل المحلية" },
-    "questions": [
-    { "id": "licence",
-      "field": "licence", "required": false,
-      "requiredFor": ["health", "property", "finance", "law",
-        "education", "construction", "hotels-hospitality",
-        "travel-tourism", "food-drink", "beauty-salons",
-        "fitness-wellness"],
-      "source": "web-developer/library/legal/index.md",
-      "en": ["Does the footer need to show a UAE trade licence number,",
-            "a TRN, or a sector permit number (for example a RERA",
-            "permit for property, a DHA licence for a clinic)? We",
-            "only display what you give us."],
-      "ar": ["هل يحتاج التذييل إلى عرض رقم الرخصة التجارية في الإمارات",
-            "أو الرقم الضريبي (TRN) أو رقم تصريح قطاعي (مثل تصريح",
-            "ريرا للعقار أو رخصة هيئة الصحة بدبي للعيادة)؟ نعرض فقط",
-            "ما تزوّدنا به."] }
-    ] }
+  {
+   "id": "business-goal",
+   "title": {
+    "en": "Business and conversion goal"
+   },
+   "questions": [
+    {
+     "id": "contact",
+     "field": "contact",
+     "required": true,
+     "source": "client-onboarding/playbooks/write-client-brief.md",
+     "en": [
+      "What is your name, and what is the best number or email",
+      "to reach you on?"
+     ]
+    },
+    {
+     "id": "site",
+     "field": "site",
+     "required": true,
+     "source": "client-onboarding/library/discovery/index.md",
+     "en": [
+      "Do you have a website today? If yes, what is the",
+      "address; if not, say none."
+     ]
+    },
+    {
+     "id": "offer",
+     "field": "offer",
+     "required": true,
+     "source": "client-onboarding/library/discovery/new-site.md",
+     "en": [
+      "In one plain sentence, what do you sell and who is your",
+      "ideal buyer?"
+     ]
+    },
+    {
+     "id": "action",
+     "field": "action",
+     "required": true,
+     "source": "client-onboarding/library/discovery/new-site.md",
+     "en": [
+      "When someone lands on your site, what is the single most",
+      "important action you want them to take (book a call,",
+      "buy, request a quote, WhatsApp you)?"
+     ]
+    },
+    {
+     "id": "whyUs",
+     "field": "whyUs",
+     "required": true,
+     "source": "client-onboarding/library/discovery/new-site.md",
+     "en": [
+      "Why do your best customers choose you over your top two",
+      "competitors?"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "taste-references",
+   "title": {
+    "en": "Brand vibe and visual taste"
+   },
+   "questions": [
+    {
+     "id": "references",
+     "records": "benchmarks",
+     "required": true,
+     "source": "client-onboarding/library/discovery/new-site.md",
+     "en": [
+      "Share two or three websites you love, even outside your",
+      "industry, and tell me in a few words what you like about",
+      "each.",
+      "No sites in mind? Say: show me three directions."
+     ]
+    },
+    {
+     "id": "feel",
+     "field": "feel",
+     "required": true,
+     "source": "client-onboarding/library/discovery/index.md",
+     "choices": [
+      {
+       "en": "ultra-luxury and minimal"
+      },
+      {
+       "en": "bold, high-energy and modern"
+      },
+      {
+       "en": "warm, trustworthy and approachable"
+      }
+     ],
+     "en": [
+      "If your brand walked into a room, how would it feel?"
+     ]
+    },
+    {
+     "id": "assets",
+     "records": "assets",
+     "required": true,
+     "source": "client-onboarding/library/discovery/index.md",
+     "en": [
+      "Do you already have a logo, brand colours (HEX codes),",
+      "written text for the pages, or product and team photos,",
+      "or are we creating the visual identity from scratch?"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "scope",
+   "title": {
+    "en": "Scope and practical logistics"
+   },
+   "questions": [
+    {
+     "id": "pages",
+     "field": "pages",
+     "required": true,
+     "source": "client-onboarding/library/discovery/site-types.md",
+     "en": [
+      "Do you need a single high-converting landing page, or",
+      "several pages (services, about, case studies)?"
+     ]
+    },
+    {
+     "id": "tools",
+     "field": "tools",
+     "required": true,
+     "source": "client-onboarding/library/discovery/site-types.md",
+     "en": [
+      "Which tools must the site connect to: WhatsApp, booking,",
+      "CRM, payment, email? Say none if none."
+     ]
+    },
+    {
+     "id": "language",
+     "field": "language",
+     "required": true,
+     "source": "client-onboarding/library/discovery/index.md",
+     "en": [
+      "Should the site be in English, Arabic or both? The",
+      "Arabic will be Modern Standard Arabic."
+     ]
+    },
+    {
+     "id": "exports",
+     "field": "exports",
+     "required": false,
+     "source": "client-onboarding/library/discovery/site-types.md",
+     "en": [
+      "Would you like a video file of a moving scene to keep in your",
+      "hand-off folder? Name the format (MP4 or WebM), the width (1280,",
+      "1920 or 4K) and the frames a second (24, 30, 60 or 120). Big, fast",
+      "files make the build much longer and heavier (4K at 120 is the",
+      "most we make: 60 MB for each 2 seconds). Say none if you do not",
+      "need one."
+     ]
+    },
+    {
+     "id": "deliverables",
+     "records": "deliverables",
+     "required": true,
+     "askLast": true,
+     "source": "client-onboarding/playbooks/contract-scope-handoff.md",
+     "en": [
+      "Here is the exact list of what we will deliver. Please",
+      "read it, then press Approve or say yes."
+     ]
+    }
+   ]
+  },
+  {
+   "id": "technical-launch",
+   "title": {
+    "en": "Technical and launch logistics"
+   },
+   "questions": [
+    {
+     "id": "domain",
+     "field": "domain",
+     "required": true,
+     "source": "client-onboarding/library/discovery/new-site.md",
+     "en": [
+      "Do you already own your domain name, and do you know who",
+      "holds the login?"
+     ]
+    },
+    {
+     "id": "traffic",
+     "field": "traffic",
+     "required": false,
+     "source": "client-onboarding/library/discovery/upgrade.md",
+     "en": [
+      "Where is your traffic coming from (ads, search, social,",
+      "word of mouth)?"
+     ]
+    },
+    {
+     "id": "maintainer",
+     "field": "maintainer",
+     "required": false,
+     "source": "client-onboarding/library/discovery/index.md",
+     "en": [
+      "Who will update text, prices or blog posts after launch?"
+     ]
+    },
+    {
+     "id": "launch",
+     "field": "launch",
+     "required": true,
+     "source": "client-onboarding/library/discovery/new-site.md",
+     "en": [
+      "By what date do you need the site live?"
+     ]
+    },
+    {
+     "id": "enquiries",
+     "field": "enquiries",
+     "required": true,
+     "source": "client-onboarding/library/discovery/index.md",
+     "en": [
+      "Where must form enquiries arrive (which email, WhatsApp",
+      "number or system), and who answers them?"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "local-details",
+   "title": {
+    "en": "Local details"
+   },
+   "questions": [
+    {
+     "id": "licence",
+     "field": "licence",
+     "required": false,
+     "requiredFor": [
+      "health",
+      "property",
+      "finance",
+      "law",
+      "education",
+      "construction",
+      "hotels-hospitality",
+      "travel-tourism",
+      "food-drink",
+      "beauty-salons",
+      "fitness-wellness"
+     ],
+     "source": "web-developer/library/legal/index.md",
+     "en": [
+      "Does the footer need to show a UAE trade licence number,",
+      "a TRN, or a sector permit number (for example a RERA",
+      "permit for property, a DHA licence for a clinic)? We",
+      "only display what you give us."
+     ]
+    }
+   ]
+  }
  ],
  "guardrails": {
   "directions": [
-   { "id": "dark-editorial-luxury",
-     "en": ["Dark editorial luxury: deep tones, large type,",
-            "slow reveals."],
-     "ar": ["فخامة تحريرية داكنة: ألوان عميقة وخطوط كبيرة",
-            "وانتقالات هادئة."] },
-   { "id": "clean-swiss-tech",
-     "en": ["Clean Swiss tech: crisp grid, plain type, one",
-            "sharp accent."],
-     "ar": ["تقنية سويسرية نظيفة: شبكة دقيقة وخطوط بسيطة ولون",
-            "مميز واحد."] },
-   { "id": "warm-minimalist",
-     "en": ["Warm minimalist: soft light tones, space and real",
-            "photography."],
-     "ar": ["بساطة دافئة: ألوان فاتحة ناعمة ومساحات واسعة وصور",
-            "حقيقية."] }
+   {
+    "id": "dark-editorial-luxury",
+    "en": [
+     "Dark editorial luxury: deep tones, large type,",
+     "slow reveals."
+    ]
+   },
+   {
+    "id": "clean-swiss-tech",
+    "en": [
+     "Clean Swiss tech: crisp grid, plain type, one",
+     "sharp accent."
+    ]
+   },
+   {
+    "id": "warm-minimalist",
+    "en": [
+     "Warm minimalist: soft light tones, space and real",
+     "photography."
+    ]
+   }
   ],
-  "assetKinds": ["copy", "photos", "logo"],
-  "confirmWords": ["Confirmed", "تم التأكيد"]
+  "assetKinds": [
+   "copy",
+   "photos",
+   "logo"
+  ],
+  "confirmWords": [
+   "Confirmed"
+  ]
  }
 }

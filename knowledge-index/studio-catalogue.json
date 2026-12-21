@@ -2,7 +2,7 @@
  {"dir":"","files":[
   {"file":
    "SKILL.md",
-   "hash":"260b1f312f",
+   "hash":"e292563ab3",
    "tags":[
    "picture","frame","line","camera","clips","move","word","depth"
   ],"sections":[
@@ -33,7 +33,9 @@
    [467,3,"Layered 2D character rig"],
    [474,3,"Baked 2D physics"],
    [480,3,"Flow diagram"],
-   [488,3,"Track pin"]
+   [488,3,"Track pin"],
+   [495,3,"Layers made for the order"],
+   [516,3,"Reel summary"]
   ]},
   {"file":
    "brand.md",
@@ -172,6 +174,18 @@
    [219,2,"flash-and-leak (join)"]
   ]},
   {"file":
+   "made.md",
+   "hash":"1aa265c8a6",
+   "tags":[
+   "default","text","colour","number","picture","order","point","example"
+  ],"sections":[
+   [1,1,"Studio catalogue: Layers made for the order"],
+   [6,2,"liquid-flow"],
+   [43,2,"scene-3d"],
+   [89,2,"pinned-label"],
+   [141,2,"puppet-figure"]
+  ]},
+  {"file":
    "particles.md",
    "hash":"8f527f7f4d",
    "tags":[
@@ -260,6 +274,31 @@
    [214,2,"recipe-key-word"]
   ]},
   {"file":
+   "reel-summary.md",
+   "hash":"2025bb2847",
+   "tags":[
+   "needs","line","word","text","frames","picture","read","labels"
+  ],"sections":[
+   [1,1,"Studio catalogue for reels and stories"],
+   [16,3,"type-in-motion"],
+   [51,3,"picture"],
+   [77,3,"graphics"],
+   [91,3,"brand"],
+   [98,3,"recipes"],
+   [124,3,"write-on"],
+   [130,3,"path-morph"],
+   [134,3,"data-race"],
+   [139,3,"text-warp"],
+   [143,3,"geo"],
+   [149,3,"particles"],
+   [153,3,"puppet"],
+   [157,3,"physics2d"],
+   [161,3,"diagram"],
+   [166,3,"track-pin"],
+   [171,3,"made"],
+   [186,3,"Steps of a motion (optional keys of motion, beside the …"]
+  ]},
+  {"file":
    "stylise.md",
    "hash":"4971bee897",
    "tags":[
@@ -282,9 +321,9 @@
   ]},
   {"file":
    "track-pin.md",
-   "hash":"135026d294",
+   "hash":"0e3ac8ed83",
    "tags":[
-   "track","text","default","frame","point","label","number","clip"
+   "track","text","default","frame","label","point","number","clip"
   ],"sections":[
    [1,1,"Studio catalogue: Track pin"],
    [6,2,"track-pin"]

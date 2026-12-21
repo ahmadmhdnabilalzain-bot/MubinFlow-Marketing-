@@ -12,6 +12,8 @@ import type { Browser, CDPSession, Page } from "playwright-core";
 import { launch } from "./serve";
 import { packHls, type HlsManifest } from "../../edit/src/hls-pack";
 import type { HlsHandle, RungEvent } from "../src/web-b/hls";
+import { clientGroupShown, clientLine }
+  from "../../../org/client-arabic/lines";
 
 const PROOF = process.env["PROOF_DIR"];
 const proof: Record<string, unknown> = {};
@@ -244,11 +246,13 @@ describe("a held film", () => {
       const side = box.x - root.x < root.x + root.width - box.x - box.width ?
         "left" : "right";
       proof[`held-${lang}`] = { label: await b.textContent(), side };
-      expect(await b.textContent()).toBe(lang === "ar" ? "تشغيل الفيلم" :
+      expect(await b.textContent()).toBe(lang === "ar"
+        ? clientLine("site-words.play-film").ar :
         "Play film");
-      expect(side).toBe(lang === "ar" ? "right" : "left");
+      const rtl = lang === "ar" && clientGroupShown("site-words.play-film");
+      expect(side).toBe(rtl ? "right" : "left");
       expect(await p.locator(".mf-hls").getAttribute("dir"))
-        .toBe(lang === "ar" ? "rtl" : "ltr");
+        .toBe(rtl ? "rtl" : "ltr");
       await b.click();
       expect(await until(p, async () => (await handle(p, (h) => h.state()))
         === "playing", 30000)).toBe(true);

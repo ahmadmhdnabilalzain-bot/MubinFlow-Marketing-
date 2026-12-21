@@ -1,0 +1,57 @@
+{
+ "version": 1,
+ "tier": "tools",
+ "subject": "client:finish-controls",
+ "textHash": [
+  "899d5f9d73c2fbd34f8e2cf5486de32897f59862b6cc019be107",
+  "e2a39399b59e"
+ ],
+ "lines": [
+  {
+   "id": "client.finish-controls.exposure",
+   "ar": "السطوع",
+   "en": "Brightness"
+  },
+  {
+   "id": "client.finish-controls.contrast",
+   "ar": "التباين",
+   "en": "Contrast"
+  },
+  {
+   "id": "client.finish-controls.saturation",
+   "ar": "قوة اللون",
+   "en": "Colour strength"
+  },
+  {
+   "id": "client.finish-controls.warmth",
+   "ar": "الدفء",
+   "en": "Warmth"
+  }
+ ],
+ "date": "2026-12-21",
+ "tools": [
+  {
+   "tool": "hunspell",
+   "version": "Hunspell 1.7.2, ar_AE dictionary 7aeb03467039",
+   "ran": true,
+   "findings": 0
+  },
+  {
+   "tool": "languagetool",
+   "version": "LanguageTool 6.6",
+   "ran": true,
+   "findings": 0
+  },
+  {
+   "tool": "camel",
+   "version": [
+    "camel-tools 1.6.0; morphology-db-msa-r13 0.4.0, ",
+    "disambig-mle-calima-msa-r13 0.2.5, ",
+    "dialectid-model26 1.1.2"
+   ],
+   "ran": true,
+   "findings": 0
+  }
+ ],
+ "findings": []
+}

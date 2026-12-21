@@ -24,7 +24,7 @@ const seat = (role, journey, service) => ({ judging: true, service,
     + "tools/lib/approval-run.mjs", calls: [{ role, step: "approve",
     task: vet(role, "the plan and creatives for a Sharjah cafe "
       + "launch offer") }] });
-const owner = (ask) => ({ kind: "owner", awaits: ask, calls: [] });
+const owner = (ask) => ({ kind: "owner-input", awaits: ask, calls: [] });
 
 export const TABLE = {
   "WEB-02": { judging: false, service: "website", proof: "website "
@@ -42,7 +42,6 @@ export const TABLE = {
       + "words, with its layout and palette") }] },
   "WEB-09": seat("creative-director", "website", "website"),
   "WEB-17": owner("the owner sets the price table (4ro)"),
-  "WEB-AR": ar("website"),
   "LOGO-09": seat("creative-director", "logo", "logo-and-identity"),
   "LOGO-AR": ar("logo-and-identity"),
   "SOC-08": { judging: true, service: "social-content", proof: "social "
@@ -51,7 +50,6 @@ export const TABLE = {
       + "weekend offer") }] },
   "SOC-09": seat("creative-director", "social-content",
     "social-content"),
-  "SOC-AR": ar("social-content"),
   "SOC-19": owner("the builds finish, then the owner allows accounts "
     + "to be connected (4uo)"),
   "SOC-24": owner("the owner sets the price table (4ro)"),
@@ -59,7 +57,6 @@ export const TABLE = {
   "SEO-AR": ar("seo-geo"),
   "CAM-09": seat("performance-lead", "social-campaigns",
     "social-campaigns"),
-  "CAM-AR": ar("social-campaigns"),
   "CAM-25": owner("the owner decides the ads packages and prices "
     + "(4ro)"),
   "SUP-06": { judging: false, service: "website", proof: "support "

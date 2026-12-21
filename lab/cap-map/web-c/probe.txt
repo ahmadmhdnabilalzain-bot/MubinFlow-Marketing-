@@ -1,0 +1,94 @@
+seen 60  have 34  missing 24  out 2  probe failures 0
+PASS TX01 packages/site-runtime/src/split-text.ts /splitElement/
+PASS TX01 packages/site-runtime/src/reveal.ts /export function reveal/
+PASS TX02 packages/site-runtime/src/scroll-timeline/scrub.ts /scrub/i
+PASS TX02 packages/site-runtime/src/scroll/clip-reveal.ts /mountClipReveal/
+PASS TX03 packages/site-runtime/src/scroll/kinetic.ts /fontVariation/
+PASS TX03 packages/cursor-library/src/cursors /variable-type/
+MISS TX04 Scramble, decrypt and shuffle character cycling
+MISS TX05 Typewriter and typing cadence with caret
+MISS TX06 Rotating phrase swap (3D flip, slide, roll)
+MISS TX07 Split-flap departure board text
+MISS TX08 Glitch and RGB-split DOM text
+MISS TX09 Outline draw-on then fill; gradient sheen on text
+PASS TX10 skills/web-developer/library/craft/cap-kinetic.md /Spiral text/
+PASS TX10 lab/cap-kinetic/index.html /textPath/
+PASS TX11 skills/web-developer/library/craft/cap-kinetic.md /masked lines/i
+PASS TX11 packages/site-runtime/src/scroll/clip-reveal.ts /clip/
+PASS TX12 packages/site-runtime/src/scroll/counter.ts /mountCounter/
+PASS TX13 packages/site-runtime/src/scroll/marquee.ts /mountMarquee/
+MISS TX14 Animated emphasis marks and word focus
+MISS TX15 Text through a shader (warp, ASCII, particles)
+PASS CU01 packages/cursor-library/src/catalogue.ts /marketingCursorCatalogue/
+PASS CU01 packages/site-runtime/src/interact/cursor.ts /mountCursor/
+PASS CU02 packages/cursor-library/src/sim/fluid.ts /fluid/i
+PASS CU03 packages/cursor-library/src/cursors /click-burst/
+PASS CU03 packages/cursor-library/src/cursors /stardust/
+MISS CU04 Image trail: pictures spawn along the pointer path
+PASS CU05 packages/site-runtime/src/interact/math.ts /magnetPull/
+PASS CU05 packages/cursor-library/src/cursors /magnetic/
+MISS CU06 Live visitor cursors (multiplayer presence)
+MISS CU07 Pointer spotlight, travelling border light, glare
+PASS CU08 packages/site-runtime/src/interact/tilt.ts /mountTilt/
+PASS CU08 packages/site-runtime/src/shaders/iridescent.ts /holographic/
+PASS CU09 packages/site-runtime/src/interact/hover-distort.ts /mountHoverDistort/
+PASS CU09 packages/site-runtime/src/shaders/ripple.ts /ripple/
+MISS CU10 Cursor burns a halftone or dither image to colour
+PASS CU11 packages/cursor-library/src/cursors /liquid-glass/
+PASS CU11 packages/site-runtime/src/scenes/glass.ts /mountGlass/
+PASS BG01 packages/shader-library/src/shaders/aurora.ts /curtain-aurora/
+PASS BG01 packages/shader-library/src/shaders/fabric.ts /satin-silk/
+PASS BG01 packages/site-runtime/src/shaders/fluid-gradient.ts /fluid/i
+PASS BG02 packages/shader-library/src/shaders/light.ts /searchlight-sweep/
+PASS BG02 packages/site-shaders/src/fx-beams.ts /beams/i
+PASS BG03 packages/shader-library/src/shaders/vortex.ts /hyperdrive-tunnel/
+PASS BG03 packages/shader-library/src/shaders/sky.ts /stellar-sky/
+PASS BG03 packages/site-shaders/src/fx-tunnel.ts /tunnel/i
+PASS BG04 packages/site-runtime/src/scenes/particles.ts /mountParticles/
+PASS BG04 packages/site-runtime/src/gpu/sim.ts /./
+PASS BG05 packages/site-runtime/src/scenes/grid.ts /mountGrid/
+PASS BG05 packages/cursor-library/src/cursors /dot-grid-warp/
+PASS BG05 packages/cursor-library/src/cursors /magnet-lines/
+PASS BG06 packages/shader-library/src/shaders/pattern.ts /topo-contours/
+PASS BG06 packages/shader-library/src/shaders/water.ts /ribbon-wave/
+MISS BG07 Retro screens: CRT, radar, terminal glyphs, live dither
+MISS BG08 Liquid metal, metaballs, ferrofluid, molten fields
+PASS BG09 lab/cap-physics/01-pile.html /./
+PASS BG09 skills/web-developer/templates/cap-physics-starter /rapier/i
+MISS BG10 Lightning and electric arcs
+PASS BG11 packages/site-runtime/src/scenes/glass.ts /mountGlass/
+PASS BG11 lab/cap-shaders/04-glass.html /./
+PASS CP01 packages/site-shaders/src/fx-gallery.ts /gallery/i
+PASS CP01 packages/site-shaders/src/fx-helix.ts /helix/i
+PASS CP01 packages/site-shaders/src/fx-marquee.ts /marquee/i
+PASS CP02 packages/site-runtime/src/scroll/pin.ts /mountPin/
+PASS CP02 packages/site-runtime/src/scroll/hscroll.ts /mountHScroll/
+PASS CP02 packages/site-runtime/src/scroll-timeline/pin.ts /./
+MISS CP03 SVG path drawn or followed by scroll
+MISS CP04 Dock magnification and morphing navigation
+MISS CP05 Masonry, expanding layout and accordion galleries
+MISS CP06 Tactile micro controls (hold, slide, squish, scrub)
+PASS CP07 packages/ui-library/src/elements/forms/specs.tsx /otp-input/
+PASS CP07 packages/ui-library/src/elements/forms/loaders.tsx /./
+PASS CP08 packages/ui-library/src/families.ts /before-after/
+MISS CP09 Globe and dotted world map with arcs and pins
+MISS CP10 Hanging 3D prop on a physics rope (lanyard)
+MISS CP11 Paper effects: peel, tear, fold, flip
+MISS CP12 Webcam-driven pixel grid and reflection
+MISS CP13 Scroll progress, hide-on-scroll, exit and share
+PASS CP14 packages/site-runtime/src/scenes/camera-path.ts /./
+PASS CP14 lab/cap-camera/01-path.html /./
+PASS CP15 packages/site-runtime/src/shaders/film.ts /./
+PASS CP15 packages/image-effects/src/looks.json /./
+PASS OB01 skills/web-developer/library/craft/cap-domgl.md /./
+PASS OB01 skills/web-developer/templates/domgl-starter /./
+PASS OB02 packages/site-runtime/src/interact/hover-distort.ts /HOVER_FRAG/
+PASS OB02 packages/site-runtime/src/shaders/reveal-masks.ts /wipe/
+PASS OB03 packages/site-runtime/src/smooth-scroll.ts /startSmoothScroll/
+PASS OB04 packages/site-runtime/src/interact/page-transition.ts /mountPageTransitions/
+PASS OB04 lab/cap-transitions/README.md /View Transitions/
+PASS OB05 lab/cap-layoutsys/LICENCE.md /./
+PASS OB05 skills/web-developer/library/craft/layout-tokens.md /./
+PASS OB06 packages/site-runtime/src/interact/cursor.ts /blend/
+OUT  OB07 Portrait-only guard on phones
+OUT  CP16 Developer-only parts (code block, CLI, install docs)

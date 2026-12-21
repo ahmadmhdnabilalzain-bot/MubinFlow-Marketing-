@@ -2,8 +2,8 @@
  "version": 1,
  "subject": "client:schedule-order",
  "textHash": [
-  "7fb56b43bd3ad998c500cafe5971fc98a57c1873254333704c19",
-  "cb5d4c69fb56"
+  "85a3fc39560126f56e8a9081b32de7aa0df187a62b3f4fce67ba",
+  "cd5b28078c98"
  ],
  "lines": [
   {
@@ -44,7 +44,10 @@
   },
   {
    "id": "client.schedule-order.campaignStopped",
-   "ar": "بلغت حملتكم {total} درهمًا وافقتم عليها، وأُوقفت.",
+   "ar": [
+    "بلغت حملتكم المبلغ الذي وافقتم عليه، وهو {total} ",
+    "درهمًا، وأُوقفت."
+   ],
    "en": [
     "Your campaign reached the AED {total} you approved ",
     "and was paused."
@@ -52,7 +55,7 @@
   },
   {
    "id": "client.schedule-order.held",
-   "ar": "لم يُرسل المنشور \"{id}\": {why}. نعمل على إصلاحه.",
+   "ar": "لم يُرسل المنشور «{id}»: {why}. نعمل على إصلاحه.",
    "en": [
     "The post \"{id}\" was not sent: {why}. We are fixing ",
     "it."
@@ -68,6 +71,11 @@
     "To start, link your own accounts with one tap each: ",
     "{links}. We only ask for the right to post."
    ]
+  },
+  {
+   "id": "client.schedule-order.listJoin",
+   "ar": "{a}، {b}",
+   "en": "{a}, {b}"
   },
   {
    "id": "client.schedule-order.paidAndStarting",
@@ -107,7 +115,7 @@
   {
    "id": "client.schedule-order.posted",
    "ar": [
-    "المنشور \"{id}\" مجدول في {when} (بتوقيت الخليج) على ",
+    "المنشور «{id}» مجدول في {when} (بتوقيت الخليج) على ",
     "حسابكم."
    ],
    "en": [
@@ -131,9 +139,22 @@
    ]
   },
   {
+   "id": "client.schedule-order.reportNoBase",
+   "ar": [
+    "تقريركم عن الفترة من {from} إلى {to}: {posts} ",
+    "منشورات، الوصول {reach}، {engagements} تفاعلًا؛ لا ",
+    "توجد مدة سابقة للمقارنة."
+   ],
+   "en": [
+    "Your report for {from} to {to}: {posts} posts, ",
+    "reach {reach}, {engagements} engagements; there is ",
+    "no earlier period to compare with."
+   ]
+  },
+  {
    "id": "client.schedule-order.silenceReminder",
    "ar": [
-    "المنشور \"{id}\" بانتظاركم. إن لم نسمع منكم قبل {by} ",
+    "المنشور «{id}» بانتظاركم. إن لم نسمع منكم قبل {by} ",
     "فسيُنشر كما هو. ادخلوا للموافقة أو لطلب تعديل."
    ],
    "en": [
@@ -143,14 +164,14 @@
    ]
   }
  ],
- "date": "2026-12-20T22:51:07.393Z",
+ "date": "2026-12-21T03:31:15.777Z",
  "verdict": "approved",
  "rounds": [
   {
    "n": 0,
    "textHash": [
-    "9f15825bb8d9a8981586a26bfb5a79ae7874b2667260c3cc4b8d",
-    "2c0c68768bf4"
+    "85a3fc39560126f56e8a9081b32de7aa0df187a62b3f4fce67ba",
+    "cd5b28078c98"
    ],
    "engineFaults": [],
    "tools": [
@@ -186,15 +207,19 @@
       },
       {
        "source": "languagetool",
-       "line": "client.schedule-order.campaignStopped",
-       "excerpt": "درهمًا التي",
-       "message": "gender_0010_alladhi: هل تقصد \"درهمًا الذي\"?\n      ",
-       "fix": "درهمًا الذي",
+       "line": "client.schedule-order.report",
+       "excerpt": "الفترة",
+       "message": [
+        "AR_SIMPLE_REPLACE: الفترة في اللغة العربية الضعف ",
+        "والسكون وانكسار الحدة والنشاط، وتطلق على ما بين ",
+        "نبيين"
+       ],
+       "fix": "المدّة",
        "ref": "F3"
       },
       {
        "source": "languagetool",
-       "line": "client.schedule-order.report",
+       "line": "client.schedule-order.reportNoBase",
        "excerpt": "الفترة",
        "message": [
         "AR_SIMPLE_REPLACE: الفترة في اللغة العربية الضعف ",
@@ -225,188 +250,48 @@
      "role": "editor",
      "seat": "arabic-editor",
      "model": "claude-sonnet-5-5",
-     "verdict": "faults",
-     "faults": [
-      {
-       "line": "client.schedule-order.campaignStopped",
-       "fault": [
-        "\"التي\" is a relative pronoun that needs a definite ",
-        "antecedent, but \"{total} درهمًا\" is indefinite, so ",
-        "the relative clause is ungrammatical. ",
-        "LanguageTool's suggestion \"الذي\" is also wrong, ",
-        "because it does not agree with the feminine plural ",
-        "and does not fix the definiteness."
-       ],
-       "fix": "بلغت حملتكم {total} درهمًا وافقتم عليها، وأُوقفت."
-      },
-      {
-       "line": "client.schedule-order.silenceReminder",
-       "fault": [
-        "the apodosis of the conditional begins with \"سـ\" ",
-        "(future), so it needs the linking \"فـ\" after \"إن لم ",
-        "نسمع...\"."
-       ],
-       "fix": [
-        "المنشور \"{id}\" بانتظاركم. إن لم نسمع منكم قبل {by} ",
-        "فسيُنشر كما هو. ادخلوا للموافقة أو لطلب تعديل."
-       ]
-      }
-     ],
-     "clears": [
-      {
-       "ref": "F1",
-       "because": [
-        "\"جاهز\" is correct and common in MSA, and the ",
-        "suggested etymological objection is pedantic."
-       ]
-      },
-      {
-       "ref": "F2",
-       "because": [
-        "\"لمدة {days} أيام\" is correct MSA, and the rule ",
-        "that drops \"ل\" before a duration is a preference, ",
-        "not an error."
-       ]
-      },
-      {
-       "ref": "F3",
-       "because": [
-        "covered by the FAULT on campaignStopped above. The ",
-        "tool's reading is only a partial diagnosis, and its ",
-        "suggested fix is not accepted."
-       ]
-      },
-      {
-       "ref": "F4",
-       "because": [
-        "\"الفترة\" is the ordinary MSA word for a period of ",
-        "time, and \"المدّة\" is only an alternative."
-       ]
-      },
-      {
-       "ref": "F5",
-       "because": [
-        "\"اربطوا\" is the correct imperative plural of \"ربط\" ",
-        "and is a lexicon gap in the tool, not an error."
-       ]
-      }
-     ],
-     "at": "2026-12-20T22:50:00.796Z"
-    }
-   ],
-   "rewrittenBy": {
-    "seat": "writer",
-    "model": "claude-sonnet-5-5"
-   }
-  },
-  {
-   "n": 1,
-   "textHash": [
-    "7fb56b43bd3ad998c500cafe5971fc98a57c1873254333704c19",
-    "cb5d4c69fb56"
-   ],
-   "engineFaults": [],
-   "tools": [
-    {
-     "tool": "languagetool",
-     "ran": true,
-     "findings": [
-      {
-       "source": "languagetool",
-       "line": "client.schedule-order.calendarReady",
-       "excerpt": "جاهز",
-       "message": [
-        "AR_SIMPLE_REPLACE: لأن \"جاهز\" إذا عُدّ مشتقًّا من ",
-        "الفعل \"جهز\" كان معناه إسراع القتل، وقد يكون له وجه ",
-        "لغويّ إذا استعمل بمعنى \"ذو جهاز\"، فيقال: مدفع جاهز، ",
-        "أي ذو جهاز"
-       ],
-       "fix": "مُعدّ",
-       "ref": "F1"
-      },
-      {
-       "source": "languagetool",
-       "line": "client.schedule-order.campaignAsk",
-       "excerpt": "واحد لمدة",
-       "message": [
-        "syntax_1492_L_modda_1: \n            التعبير ",
-        "بالظرفية \"ساعتين، ثلاث ساعات\" هو المراد، وليس ",
-        "بالجار والمجرور\"\nاللام تحذف فلا ضرورة لها، قبل ",
-        "الظرف\n            : \"واحد مدة\"\n\n      "
-       ],
-       "fix": "واحد مدة",
-       "ref": "F2"
-      },
-      {
-       "source": "languagetool",
-       "line": "client.schedule-order.report",
-       "excerpt": "الفترة",
-       "message": [
-        "AR_SIMPLE_REPLACE: الفترة في اللغة العربية الضعف ",
-        "والسكون وانكسار الحدة والنشاط، وتطلق على ما بين ",
-        "نبيين"
-       ],
-       "fix": "المدّة",
-       "ref": "F3"
-      }
-     ]
-    },
-    {
-     "tool": "camel",
-     "ran": true,
-     "findings": [
-      {
-       "source": "camel",
-       "line": "client.schedule-order.linkAccounts",
-       "excerpt": "اربطوا",
-       "message": "unknown to the lexicon of Modern Standard Arabic",
-       "ref": "F4"
-      }
-     ]
-    }
-   ],
-   "reviews": [
-    {
-     "role": "editor",
-     "seat": "arabic-editor",
-     "model": "claude-sonnet-5-5",
      "verdict": "pass",
      "faults": [],
      "clears": [
       {
        "ref": "F1",
        "because": [
-        "\"جاهز\" is ordinary, correct Modern Standard Arabic ",
-        "for \"ready\". The checker's replacement rule is a ",
-        "pedantic preference."
+        "\"جاهز\" is correct Modern Standard Arabic, and the ",
+        "checker's objection is a false positive."
        ]
       },
       {
        "ref": "F2",
        "because": [
-        "\"لمدة {days} أيام\" is standard, correct usage. The ",
-        "suggested \"مدة\" without the preposition is only a ",
-        "stylistic alternative."
+        "\"لمدة {days} أيام\" is correct and idiomatic, so ",
+        "dropping the لام as the checker suggests is not ",
+        "needed."
        ]
       },
       {
        "ref": "F3",
        "because": [
-        "\"الفترة\" in the sense of a time period is standard ",
-        "Modern Standard Arabic. The suggested \"المدّة\" is a ",
-        "preference, not a correction."
+        "\"الفترة\" is standard modern usage for a time ",
+        "period, so this is not a fault."
        ]
       },
       {
        "ref": "F4",
        "because": [
-        "\"اربطوا\" is the correct plural imperative of \"ربط\" ",
-        "and is spelled correctly. The lexicon simply lacks ",
-        "the form, so this is not a language fault."
+        "the line uses \"مدة\", and the \"الفترة\" flag does not ",
+        "apply to it as a fault."
+       ]
+      },
+      {
+       "ref": "F5",
+       "because": [
+        "\"اربطوا\" is a correct plural imperative of ربط with ",
+        "hamzat al-wasl, and the lexicon simply lacks the ",
+        "inflected form."
        ]
       }
      ],
-     "at": "2026-12-20T22:50:38.578Z"
+     "at": "2026-12-21T03:31:00.131Z"
     },
     {
      "role": "second",
@@ -418,38 +303,42 @@
       {
        "ref": "F1",
        "because": [
-        "\"جاهز\" is the standard Modern Standard Arabic word ",
-        "for \"ready\". The tool's objection rests on a rare ",
-        "classical sense, and its suggestion \"مُعدّ\" is a ",
-        "preference."
+        "standard Modern Standard Arabic for \"ready\", ",
+        "attested in current usage (جدول جاهز). The ",
+        "checker's lexical objection is an archaic reading ",
+        "and does not apply here."
        ]
       },
       {
        "ref": "F2",
        "because": [
-        "\"لمدة {days} أيام\" is correct and common for a ",
-        "duration. Dropping the لام is optional, so keeping ",
-        "it is no error."
+        "\"لمدة\" before a stated duration is correct, common ",
+        "MSA. Dropping the lam is an optional style, not a ",
+        "correction."
        ]
       },
       {
        "ref": "F3",
        "because": [
-        "In current Modern Standard Arabic, \"الفترة\" means ",
-        "\"period\" and is fully accepted. The tool cites an ",
-        "archaic sense, and \"المدّة\" is only a preference."
+        "\"الفترة\" for a span of time is established modern ",
+        "usage. The classical sense the checker cites would ",
+        "not mislead a reader."
        ]
       },
       {
        "ref": "F4",
+       "because": "same reason as F3."
+      },
+      {
+       "ref": "F5",
        "because": [
-        "\"اربطوا\" is the regular plural imperative of ربط ",
-        "and is correct Modern Standard Arabic. The lexicon ",
-        "simply lacks this inflected form."
+        "this is the correct plural imperative of ربط ",
+        "(اربطوا), standard MSA. The word is missing from ",
+        "the checker's lexicon, but it is not an error."
        ]
       }
      ],
-     "at": "2026-12-20T22:51:07.393Z"
+     "at": "2026-12-21T03:31:15.777Z"
     }
    ]
   }

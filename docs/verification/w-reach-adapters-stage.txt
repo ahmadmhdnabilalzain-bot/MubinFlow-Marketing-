@@ -1,0 +1,303 @@
+w-reach-adapters (stage): live proof, 21 December 2026 (LEDGER 4vy, 4kg)
+Branch claude/w-reach-adapters-stage, from magical-wright-yhgtbn after R2.
+
+BLOCKS MADE PLACEABLE (9 of the 9 in the group; 19 of 54 can now be
+placed on a built page, 10 from R2 and 9 here):
+  cloth-layer, depth-relight, sdf-solid, blur-lens-effects,
+  distort-effects, distort-feedback   the mount's own <img> (a file of
+                                      the order) is the picture
+  env-scene                           a three.js world behind the text
+  scene-events, scene-variables       the page's own parameters, read by
+                                      the client's CSS as --mf-<name>
+Adapters: tools/lib/web-runtime/stage/ (pic, cloth, relight, solid, fx,
+feedback, env, drive); one line each in registry.mjs. The assembler's
+stage checks: stage/checks.mjs. Tests: tools/web-assemble-stage.test.mjs.
+Proof: tools/live/web-reach-stage/proof.mjs (two pages, every block);
+order: tools/web-reach-stage-live.mjs (the flow's own build step).
+
+WHAT THE GROUP IS. The brief names scene-sequence (video: left out of
+the catalogue by R1), scene-events, env-scenes, sdf-solids, cloth,
+depth-relight "and the like". I took every web-a block of a scene or an
+effect on a picture that markup does not own: the nine above. layer-stack
+is in the markup group (the brief names it there).
+
+HOW EACH ONE IS PLACED (the model writes no script, 4vy):
+- Picture blocks: <div data-mf-block="cloth-layer" data-mf-props=...>
+  <img src=FILE alt=...></div>. FILE must be a file of the order; any
+  other src, or no <img>, is refused in words. The adapter draws on a
+  canvas behind the <img> and hides the <img> only once it drew. If it
+  cannot (no WebGL2, a bad picture) the <img> stays and data-mf-state is
+  "fallback" with the reason.
+- Reduced motion: cloth settles once and draws still; depth-relight,
+  blur, distort draw one frame; sdf-solid draws the resting frame;
+  env-scene draws its first view; scene-events jump to the end value.
+  distort-feedback does not run: the plain picture stays (the block's
+  own rule: the canvas stays clear).
+- No script: the fallback text and the <img> show (measured below).
+- scene-events: the catalogue's spec { kind, param, from, to, duration }
+  is turned into the package's ranges; it writes --mf-<param> on the
+  mount (a number). The model styles the mount's children with
+  var(--mf-amount, 1). The maker is told this in its block list.
+- scene-variables: number and boolean variables only (see LEFT OUT);
+  --mf-v-<name> on the mount; an <input data-mf-set=NAME> inside the
+  mount drives it; an "mf:vars" event bubbles.
+
+STOOD IN (said plainly, 4tr):
+- depth-relight uses the package's recorded stand-in depth (centre and
+  lower part near, bright parts a little nearer; the same every run).
+  No depth model runs. A real depth map for an order is a build step of
+  its own (depth-fal exists in the package) and is not made here.
+- The proof pages hold a drawn card picture made in headless Chromium
+  (the R2 stand-in), not a client's photograph.
+- The order: earlier steps are filed records (the R2 seed); the SEO and
+  GEO lab vitals run is off (Lighthouse is not on this machine,
+  SEO_GEO_VITALS=off, the flow's documented dry-machine switch). The
+  pre-make gate is opened in code as the tool tests do. Review step
+  held (4ts); no worker runs Opus (4ge). No fal call.
+- No look is judged here (4tr). Screenshots are filed, unjudged.
+- Software GL (swiftshader); a real GPU is faster. Pages served over
+  http (a file page cannot check the integrity hash).
+
+LEFT OUT / LIMITS
+- scene-variables, kind "colour": the catalogue's schema gives every
+  variable a numeric default, which cannot hold a colour, so a colour
+  variable is refused in words ("the block takes number and boolean
+  variables only"). "variant" is refused too (no variants are defined
+  in the schema). Fix is in the descriptor (packages/shader-library),
+  which this unit did not change.
+- scene-variables drives CSS and page controls only. It does not yet
+  drive a shader block (the shader blocks do not read variables); a
+  clock or audio source is not wired.
+- env-scene's camera travels with page scroll; there is no pointer or
+  stage control.
+- distort-feedback under reduced motion: not run, the picture stays.
+- Blocks that need a camera permission are in the media group (AR), not
+  here: none of these nine asks the visitor for any permission.
+
+UI BANS (docs/standards/ui-bans-2.md): the scanner finds no hit on any
+enum value of the nine blocks (checked per value). Soft clashes the
+maker or the judge must watch, because a scanner cannot see them:
+- scene-events: section C "Every block fading up on scroll with the
+  same stagger": the block makes that one line easy. Use it on one or
+  two things only.
+- blur-lens-effects (bokeh-blur, bloom, halation): section C "lens
+  flare and bokeh on everything" and the generator look; fine on one
+  picture with a reason, a clash when used on every picture.
+- sdf-solid shape "blob" and the default blue-violet palette
+  (#2b3fff, #7d8cff): section C "purple-blue gradient blobs ... as
+  filler"; a solid is a placed object, not a background, and its colours
+  should be the brand's. Glass sphere reads as the banned "glowing orb"
+  if used to mean "smart".
+- env-scene family "abstract": coloured abstract shapes behind text
+  can read as the banned mesh/aurora filler; sky, coast, terrain and
+  interior are the safe families.
+- No ban is changed.
+
+
+===== 1. EVERY BLOCK, two pages, headless Chromium (proof.mjs) =====
+Per canvas: "drawn pixels" is the share of 24x24 sampled pixels with
+alpha above zero; "change in 700 ms" is the sum of pixel differences
+between two reads (0 under reduced motion: the frame is held; a block
+with no time in it, such as a blur, changes only if the picture does);
+"differs from the plain picture" compares with the order's own <img>
+(-1: the mount has none).
+
+===== stage-a: cloth-layer, depth-relight, sdf-solid, blur-lens-effects, distort-effects, distort-feedback
+runtime 71980 bytes, gzip 26345, declared 35500
+
+390 px, normal: console errors 0
+  frames: draws 210, frames that drew 85, in the last second 40; mounted 6/6, runtime says reduced=false
+  cloth-layer: state mounted, canvases 1, text 58 chars, 390x261px, shown true
+  depth-relight: state mounted, canvases 1, text 60 chars, 390x261px, shown true
+  sdf-solid: state mounted, canvases 1, text 56 chars, 390x261px, shown true
+  blur-lens-effects: state mounted, canvases 1, text 64 chars, 390x261px, shown true
+  distort-effects: state mounted, canvases 1, text 62 chars, 390x261px, shown true
+  distort-feedback: state mounted, canvases 1, text 63 chars, 390x261px, shown true
+
+390 px, reduced-motion: console errors 0
+  frames: draws 13, frames that drew 0, in the last second 0; mounted 6/6, runtime says reduced=true
+  cloth-layer: state mounted, canvases 1, text 58 chars, 390x261px, shown true
+  depth-relight: state mounted, canvases 1, text 60 chars, 390x261px, shown true
+  sdf-solid: state mounted, canvases 1, text 56 chars, 390x261px, shown true
+  blur-lens-effects: state mounted, canvases 1, text 64 chars, 390x261px, shown true
+  distort-effects: state mounted, canvases 1, text 62 chars, 390x261px, shown true
+  distort-feedback: state mounted, canvases 0, text 63 chars, 390x261px, shown true
+
+390 px, no-script: console errors 0
+  cloth-layer: state null, canvases 0, text 58 chars, 390x261px, shown true
+  depth-relight: state null, canvases 0, text 60 chars, 390x261px, shown true
+  sdf-solid: state null, canvases 0, text 56 chars, 390x261px, shown true
+  blur-lens-effects: state null, canvases 0, text 64 chars, 390x261px, shown true
+  distort-effects: state null, canvases 0, text 62 chars, 390x261px, shown true
+  distort-feedback: state null, canvases 0, text 63 chars, 390x261px, shown true
+
+1440 px, normal: console errors 0
+  frames: draws 90, frames that drew 35, in the last second 5; mounted 6/6, runtime says reduced=false
+  cloth-layer: state mounted, canvases 1, text 58 chars, 1440x792px, shown true
+  depth-relight: state mounted, canvases 1, text 60 chars, 1440x792px, shown true
+  sdf-solid: state mounted, canvases 1, text 56 chars, 1440x792px, shown true
+  blur-lens-effects: state mounted, canvases 1, text 64 chars, 1440x792px, shown true
+  distort-effects: state mounted, canvases 1, text 62 chars, 1440x792px, shown true
+  distort-feedback: state mounted, canvases 1, text 63 chars, 1440x792px, shown true
+
+1440 px, reduced-motion: console errors 0
+  frames: draws 13, frames that drew 0, in the last second 0; mounted 6/6, runtime says reduced=true
+  cloth-layer: state mounted, canvases 1, text 58 chars, 1440x792px, shown true
+  depth-relight: state mounted, canvases 1, text 60 chars, 1440x792px, shown true
+  sdf-solid: state mounted, canvases 1, text 56 chars, 1440x792px, shown true
+  blur-lens-effects: state mounted, canvases 1, text 64 chars, 1440x792px, shown true
+  distort-effects: state mounted, canvases 1, text 62 chars, 1440x792px, shown true
+  distort-feedback: state mounted, canvases 0, text 63 chars, 1440x792px, shown true
+
+1440 px, no-script: console errors 0
+  cloth-layer: state null, canvases 0, text 58 chars, 1440x792px, shown true
+  depth-relight: state null, canvases 0, text 60 chars, 1440x792px, shown true
+  sdf-solid: state null, canvases 0, text 56 chars, 1440x792px, shown true
+  blur-lens-effects: state null, canvases 0, text 64 chars, 1440x792px, shown true
+  distort-effects: state null, canvases 0, text 62 chars, 1440x792px, shown true
+  distort-feedback: state null, canvases 0, text 63 chars, 1440x792px, shown true
+
+weight (gzip, every file of the build): 112033 bytes (109 KiB) in 3 files
+  index.html: 2838 bytes, gzip 1140
+  mf-runtime.js: 71980 bytes, gzip 26345
+
+===== stage-b: env-scene, scene-events, scene-variables
+runtime 727168 bytes, gzip 191449, declared 14000
+
+390 px, normal: console errors 0
+  frames: draws 380, frames that drew 95, in the last second 60; mounted 3/3, runtime says reduced=false
+  env-scene: state mounted, canvases 1, text 46 chars, 390x120px, shown true
+  scene-events: state mounted, canvases 0, text 63 chars, 390x120px, shown true
+  scene-variables: state mounted, canvases 0, text 13 chars, 390x120px, shown true
+
+390 px, reduced-motion: console errors 0
+  frames: draws 4, frames that drew 0, in the last second 0; mounted 3/3, runtime says reduced=true
+  env-scene: state mounted, canvases 1, text 46 chars, 390x120px, shown true
+  scene-events: state mounted, canvases 0, text 63 chars, 390x120px, shown true
+  scene-variables: state mounted, canvases 0, text 13 chars, 390x120px, shown true
+
+390 px, no-script: console errors 0
+  env-scene: state null, canvases 0, text 46 chars, 390x120px, shown true
+  scene-events: state null, canvases 0, text 63 chars, 390x120px, shown true
+  scene-variables: state null, canvases 0, text 13 chars, 390x120px, shown true
+
+1440 px, normal: console errors 0
+  frames: draws 316, frames that drew 79, in the last second 48; mounted 3/3, runtime says reduced=false
+  env-scene: state mounted, canvases 1, text 46 chars, 1440x120px, shown true
+  scene-events: state mounted, canvases 0, text 63 chars, 1440x120px, shown true
+  scene-variables: state mounted, canvases 0, text 13 chars, 1440x120px, shown true
+
+1440 px, reduced-motion: console errors 0
+  frames: draws 4, frames that drew 0, in the last second 0; mounted 3/3, runtime says reduced=true
+  env-scene: state mounted, canvases 1, text 46 chars, 1440x120px, shown true
+  scene-events: state mounted, canvases 0, text 63 chars, 1440x120px, shown true
+  scene-variables: state mounted, canvases 0, text 13 chars, 1440x120px, shown true
+
+1440 px, no-script: console errors 0
+  env-scene: state null, canvases 0, text 46 chars, 1440x120px, shown true
+  scene-events: state null, canvases 0, text 63 chars, 1440x120px, shown true
+  scene-variables: state null, canvases 0, text 13 chars, 1440x120px, shown true
+
+weight (gzip, every file of the build): 276971 bytes (270 KiB) in 3 files
+  index.html: 1791 bytes, gzip 974
+  mf-runtime.js: 727168 bytes, gzip 191449
+
+===== canvases and page parameters read in the page
+  390px normal cloth-layer: drawn pixels 576/576, change in 700 ms 1785, differs from the plain picture by 147958
+  390px normal depth-relight: drawn pixels 576/576, change in 700 ms 0, differs from the plain picture by 18161
+  390px normal sdf-solid: drawn pixels 576/576, change in 700 ms 15599, differs from the plain picture by 12190
+  390px normal blur-lens-effects: drawn pixels 576/576, change in 700 ms 0, differs from the plain picture by 9404
+  390px normal distort-effects: drawn pixels 576/576, change in 700 ms 0, differs from the plain picture by 13143
+  390px normal distort-feedback: drawn pixels 576/576, change in 700 ms 41100, differs from the plain picture by 17758
+  390px reduced cloth-layer: drawn pixels 576/576, change in 700 ms 0, differs from the plain picture by 147567
+  390px reduced depth-relight: drawn pixels 576/576, change in 700 ms 0, differs from the plain picture by 18161
+  390px reduced sdf-solid: drawn pixels 576/576, change in 700 ms 0, differs from the plain picture by 18602
+  390px reduced blur-lens-effects: drawn pixels 576/576, change in 700 ms 0, differs from the plain picture by 9404
+  390px reduced distort-effects: drawn pixels 576/576, change in 700 ms 0, differs from the plain picture by 13143
+  1440px normal cloth-layer: drawn pixels 576/576, change in 700 ms 120, differs from the plain picture by 147950
+  1440px normal depth-relight: drawn pixels 576/576, change in 700 ms 0, differs from the plain picture by 18161
+  1440px normal sdf-solid: drawn pixels 576/576, change in 700 ms 10368, differs from the plain picture by 13217
+  1440px normal blur-lens-effects: drawn pixels 576/576, change in 700 ms 0, differs from the plain picture by 2204
+  1440px normal distort-effects: drawn pixels 576/576, change in 700 ms 0, differs from the plain picture by 6190
+  1440px normal distort-feedback: drawn pixels 576/576, change in 700 ms 10957, differs from the plain picture by 11296
+  1440px reduced cloth-layer: drawn pixels 576/576, change in 700 ms 0, differs from the plain picture by 147567
+  1440px reduced depth-relight: drawn pixels 576/576, change in 700 ms 0, differs from the plain picture by 18161
+  1440px reduced sdf-solid: drawn pixels 576/576, change in 700 ms 0, differs from the plain picture by 16794
+  1440px reduced blur-lens-effects: drawn pixels 576/576, change in 700 ms 0, differs from the plain picture by 2204
+  1440px reduced distort-effects: drawn pixels 576/576, change in 700 ms 0, differs from the plain picture by 6190
+  390px normal env-scene: drawn pixels 576/576, change in 700 ms 601, differs from the plain picture by -1
+{"reduced":false,"w":390,"amountTop":"0.6649203431372549","amountSeen":"0.8825674019607843","glowBefore":"0.5","glowAfter":"0.9"}
+  390px reduced env-scene: drawn pixels 576/576, change in 700 ms 0, differs from the plain picture by -1
+{"reduced":true,"w":390,"amountTop":"1","amountSeen":"1","glowBefore":"0.5","glowAfter":"0.9"}
+  1440px normal env-scene: drawn pixels 576/576, change in 700 ms 4180, differs from the plain picture by -1
+{"reduced":false,"w":1440,"amountTop":"0.6649203431372549","amountSeen":"0.8825674019607843","glowBefore":"0.5","glowAfter":"0.9"}
+  1440px reduced env-scene: drawn pixels 576/576, change in 700 ms 0, differs from the plain picture by -1
+{"reduced":true,"w":1440,"amountTop":"1","amountSeen":"1","glowBefore":"0.5","glowAfter":"0.9"}
+
+===== 2. ONE STAND-IN UAE ORDER through the flow's own build step =====
+Command: MF_JOBS_ROOT=<scratch> node --import tsx \
+  tools/web-reach-stage-live.mjs lab/reach/stage/run
+Order: Marsa Roasters, a fictional coffee roastery in Al Quoz, Dubai.
+state before: website-build   spend: ok   state after: approve
+Blocks the model placed: cloth-layer, env-scene, scene-events (three
+blocks of the group, placed by the maker from the concept's hero
+treatment; the picture is the order's own file assets/marsa-roasters-
+copper-coffee-bean.png). Record: runtime mf-runtime.js 734227 bytes,
+gzip 193879; costUsd 0.2501; assembled faults none.
+
+390 px, normal: console errors 0
+  frames: draws 341, frames that drew 135, in the last second 79; mounted 3/3, runtime says reduced=false
+  cloth-layer: state mounted, canvases 1, text 0 chars, 280x280px, shown true
+  env-scene: state mounted, canvases 1, text 273 chars, 342x360px, shown true
+  scene-events: state mounted, canvases 0, text 313 chars, 342x347px, shown true
+
+390 px, reduced-motion: console errors 0
+  frames: draws 6, frames that drew 0, in the last second 0; mounted 3/3, runtime says reduced=true
+  cloth-layer: state mounted, canvases 1, text 0 chars, 280x280px, shown true
+  env-scene: state mounted, canvases 1, text 273 chars, 342x360px, shown true
+  scene-events: state mounted, canvases 0, text 313 chars, 342x347px, shown true
+
+390 px, no-script: console errors 0
+  cloth-layer: state null, canvases 0, text 0 chars, 280x280px, shown true
+  env-scene: state null, canvases 0, text 273 chars, 342x360px, shown true
+  scene-events: state null, canvases 0, text 313 chars, 342x347px, shown true
+
+1440 px, normal: console errors 0
+  frames: draws 201, frames that drew 79, in the last second 45; mounted 3/3, runtime says reduced=false
+  cloth-layer: state mounted, canvases 1, text 0 chars, 461x461px, shown true
+  env-scene: state mounted, canvases 1, text 273 chars, 1072x360px, shown true
+  scene-events: state mounted, canvases 0, text 313 chars, 1072x259px, shown true
+
+1440 px, reduced-motion: console errors 0
+  frames: draws 6, frames that drew 0, in the last second 0; mounted 3/3, runtime says reduced=true
+  cloth-layer: state mounted, canvases 1, text 0 chars, 461x461px, shown true
+  env-scene: state mounted, canvases 1, text 273 chars, 1072x360px, shown true
+  scene-events: state mounted, canvases 0, text 313 chars, 1072x259px, shown true
+
+1440 px, no-script: console errors 0
+  cloth-layer: state null, canvases 0, text 0 chars, 461x461px, shown true
+  env-scene: state null, canvases 0, text 273 chars, 1072x360px, shown true
+  scene-events: state null, canvases 0, text 313 chars, 1072x259px, shown true
+
+weight (gzip, every file of the build): 283053 bytes (276 KiB) in 8 files
+  404.html: 401 bytes, gzip 265
+  index.html: 11459 bytes, gzip 3724
+  mf-runtime.js: 734227 bytes, gzip 193879
+
+TESTS (before and after)
+  node --test tools/web-assemble*.test.mjs tools/website*.test.mjs
+    before 104 pass, 0 fail; after 111 pass, 0 fail (7 new, in
+    tools/web-assemble-stage.test.mjs: every block has an adapter and is
+    placed from its mount; the runtime holds only the blocks used; a bad
+    prop refused in words; a picture not on the order's list refused;
+    effect params checked by the layer stack; page parameter names and
+    variables refused; the maker's block list tells which blocks need a
+    picture). With tools/web-blocks.test.mjs and web-scripts.test.mjs:
+    121 pass, 0 fail.
+  site-runtime vitest: no file of packages/ was touched, so none run.
+  check-lines ok; pool ingest-check ok; gen-web-blocks --check up to
+  date (no descriptor changed).
+
+SPEND: USD 0.25 (one accepted live run of Sonnet 5.5 on the session,
+usage line in lab/reach/stage/run/jobs and spend/2026-12-21.jsonl). The
+stub run before it cost nothing. No fal call.

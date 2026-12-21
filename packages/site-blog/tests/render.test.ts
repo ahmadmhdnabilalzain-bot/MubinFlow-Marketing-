@@ -3,6 +3,8 @@ import {
   checkFeed, renderFeed, renderIndex, renderPost, type BlogSite,
 } from "../src";
 import { AR, approved, EN, SITE } from "./kit";
+import { clientGroupShown, clientLine, filedArabic }
+  from "../../../org/client-arabic/lines";
 
 const en = approved(EN, "p1");
 const ar = approved(AR, "p2");
@@ -13,7 +15,26 @@ describe("right to left", () => {
     expect(h).toContain('<html lang="ar-AE" dir="rtl">');
     expect(h).toContain('<body dir="rtl">');
     expect(h).toContain("<h1>أوقات العمل في رمضان</h1>");
-    expect(h).toContain("المدونة");
+    expect(h).toContain(clientLine("site-blog.blog").ar);
+  });
+  it("the words around a post follow the gate, the post its own", () => {
+    const shown = clientGroupShown("site-blog.blog");
+    const h = renderPost(SITE, ar);
+    expect(h).toContain('<html lang="ar-AE" dir="rtl">');
+    expect(h).toContain(shown ? '<header lang="ar-AE" dir="rtl">'
+      : '<header lang="en-AE" dir="ltr">');
+  });
+  it("an Arabic index reads English, ltr, until its words are gated", () => {
+    const shown = clientGroupShown("site-blog.blog");
+    const h = renderIndex({ ...SITE, lang: "ar" }, [ar]);
+    expect(h).toContain(shown ? '<html lang="ar-AE" dir="rtl">'
+      : '<html lang="en-AE" dir="ltr">');
+    expect(h).toContain(shown ? '<body dir="rtl">' : '<body dir="ltr">');
+    // each post item keeps its own language and direction
+    expect(h).toContain('<li lang="ar-AE" dir="rtl">');
+    const none = renderIndex({ ...SITE, lang: "ar" }, []);
+    expect(none).toContain(shown ? '<html lang="ar-AE" dir="rtl">'
+      : '<html lang="en-AE" dir="ltr">');
   });
   it("an English post stays left to right", () => {
     const h = renderPost(SITE, en);
@@ -33,8 +54,10 @@ describe("right to left", () => {
   it("an Arabic site's index is itself right to left", () => {
     const site: BlogSite = { ...SITE, lang: "ar", name: "مخبز العينة" };
     const h = renderIndex(site, [ar]);
-    expect(h).toContain('<html lang="ar-AE" dir="rtl">');
-    expect(h).toContain("<h1>المدونة</h1>");
+    const shown = clientGroupShown("site-blog.blog");
+    expect(h).toContain(shown ? '<html lang="ar-AE" dir="rtl">'
+      : '<html lang="en-AE" dir="ltr">');
+    expect(h).toContain(`<h1>${clientLine("site-blog.blog").ar}</h1>`);
   });
   it("the author and site name are isolated so Latin names do not "
     + "flip", () => {
@@ -84,7 +107,28 @@ describe("the feed", () => {
     expect(checkFeed(good, 2)).not.toEqual([]);
   });
   it("an empty blog still has a well-formed feed shell", () => {
-    expect(checkFeed(renderFeed(SITE, []), 0)).toContain(
-      "the feed has no updated");
+    expect(checkFeed(renderFeed(SITE, []), 0)).toEqual([]);
+    expect(renderFeed(SITE, [])).toContain("<updated>1970-01-01T00:00:00Z");
+    const open = renderFeed(SITE, [], "2026-12-20T09:00:00+04:00");
+    expect(checkFeed(open, 0)).toEqual([]);
+    expect(open).toContain("<updated>2026-12-20T09:00:00+04:00</updated>");
+  });
+  it("an empty blog says so on its index, in both languages", () => {
+    for (const lang of ["en", "ar"] as const) {
+      const page = renderIndex({ ...SITE, lang }, []);
+      const said = clientLine("site-empty.blogNone")[lang];
+      expect(page).toContain(`<p>${said}</p>`);
+      expect(page).not.toContain("<ul>");
+    }
+    expect(clientLine("site-empty.blogNone").en).toMatch(/no posts yet/i);
+    expect(filedArabic("site-empty.blogNone")).toMatch(/[\u0600-\u06FF]/);
+  });
+});
+
+describe("until the gate passes", () => {
+  it("the client reads the English where Arabic is not yet gated", () => {
+    const l = clientLine("site-blog.blog");
+    const shown = clientGroupShown("site-blog.blog");
+    expect(l.ar).toBe(shown ? filedArabic("site-blog.blog") : l.en);
   });
 });

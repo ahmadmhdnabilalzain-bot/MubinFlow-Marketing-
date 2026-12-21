@@ -13,9 +13,12 @@
   {
     "id": "4vj",
     "class": "rule",
-    "grade": "missing",
-    "evidence": [],
-    "why": "accounts set up by the lead; no code can test it (debt)"
+    "grade": "enforced",
+    "evidence": [
+      "tools/licence-file.test.mjs: 4vj: no trade licence document is tracked",
+      "tools/licence-file.test.mjs: planted 4vj: a licence scan or PDF is",
+      "apps/web/tests/invoice-issuer.test.ts: the invoice issuer"
+    ]
   },
   {
     "id": "4vk",
@@ -29,9 +32,13 @@
   {
     "id": "4vl",
     "class": "rule",
-    "grade": "partial",
+    "grade": "enforced",
     "evidence": [
-      "tools/ledger-map.test.mjs"
+      "tools/debt-w1.test.mjs",
+      "test: 4vl: no shipped file holds the invoice contact address;",
+      "test: 4vl: the licence folder is git-ignored; the issuer is",
+      "test: whole",
+      "apps/web/tests/invoice-issuer.test.ts"
     ],
     "why": "licence kept private; contact set on the host"
   },
@@ -56,9 +63,13 @@
   {
     "id": "4vo",
     "class": "rule",
-    "grade": "partial",
+    "grade": "enforced",
     "evidence": [
-      "tools/ledger-map.test.mjs"
+      "tools/pool-report.test.mjs",
+      "test: 4vo: every service has a section answering every question;",
+      "test: planted: a page with a service or a question cut is",
+      "test: refused",
+      "docs/verification/pool-report.md"
     ],
     "why": "pool report built by W-DOOR-SPLIT item 8"
   },
@@ -101,11 +112,12 @@
   {
     "id": "4vt",
     "class": "rule",
-    "grade": "partial",
+    "grade": "enforced",
     "evidence": [
-      "tools/ledger-map.test.mjs"
-    ],
-    "why": "the invoice brief carries the HELD line until the pool is done"
+      "tools/invoice-hold.test.mjs: 4vt: the real repository honours the",
+      "tools/invoice-hold.test.mjs: planted 4vt: an invoice order under a HELD",
+      "tools/invoice-hold.test.mjs: planted 4vt: an acceptance record under a"
+    ]
   },
   {
     "id": "4vu",
@@ -146,10 +158,74 @@
   {
     "id": "4vy",
     "class": "rule",
+    "grade": "enforced",
+    "evidence": [
+      "tools/rival-gaps.test.mjs: planted: closed without proof, or with a",
+      "tools/rival-gaps.test.mjs: planted: both or neither of aspect and",
+      "tools/rival-gaps.test.mjs: the gate refuses a service with an open row"
+    ]
+  },
+  {
+    "id": "4vz",
+    "class": "rule",
     "grade": "partial",
     "evidence": [
       "tools/ledger-map.test.mjs"
     ],
-    "why": "capability maps per technique, then builds, then judging"
+    "why": "4K export off for clients; the code switch is briefed"
+  },
+  {
+    "id": "4wa",
+    "class": "rule",
+    "grade": "enforced",
+    "evidence": [
+      "tools/arabic-bypass.test.mjs"
+    ],
+    "why": "the gate stays; no unchecked Arabic is shown, English is"
+  },
+  {
+    "id": "4wb",
+    "class": "rule",
+    "grade": "partial",
+    "evidence": [
+      "tools/ledger-map.test.mjs"
+    ],
+    "why": "the self-serve exception kind is briefed"
+  },
+  {
+    "id": "4wc",
+    "class": "rule",
+    "grade": "partial",
+    "evidence": [
+      "tools/ledger-map.test.mjs"
+    ],
+    "why": "talent sign-up briefed as W-TALENT-SIGNUP"
+  },
+  {
+    "id": "4wd",
+    "class": "rule",
+    "grade": "partial",
+    "evidence": [
+      "tools/ledger-map.test.mjs"
+    ],
+    "why": "the app-edit and studio-meeting exception kinds are briefed"
+  },
+  {
+    "id": "4we",
+    "class": "fact",
+    "grade": "enforced",
+    "evidence": [
+      "tools/ledger-map.test.mjs"
+    ],
+    "why": "the 4vz debt date in org/ledger-debt.json"
+  },
+  {
+    "id": "4wf",
+    "class": "rule",
+    "grade": "partial",
+    "evidence": [
+      "tools/ledger-map.test.mjs"
+    ],
+    "why": "briefed as FIX-NO-4K"
   }
 ]

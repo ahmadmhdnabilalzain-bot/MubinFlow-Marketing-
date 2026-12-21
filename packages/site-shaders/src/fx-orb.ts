@@ -7,7 +7,7 @@
 export const ORB = `float on(float m,float i){
 return mod(floor(m/exp2(i)),2.);}
 float bx(vec2 q,vec2 c,vec2 e){vec2 d=abs(q-c)-e;
-return smoothstep(.05,-.05,max(d.x,d.y));}
+return (1.-smoothstep(-.05,.05,max(d.x,d.y)));}
 float seg(vec2 q,float m){
 float s=on(m,0.)*bx(q,vec2(0.,.86),vec2(.34,.07))
 +on(m,1.)*bx(q,vec2(.42,.43),vec2(.07,.36))
@@ -32,7 +32,7 @@ if(i<0.||i>7.||abs(q.y)>.05)return 0.;
 vec2 u=(q-vec2((i-3.5)*.07,0.))/.04;
 if(abs(abs(i-3.5)-1.5)<.1){
 float dd=min(length(u-vec2(0.,.5)),length(u+vec2(0.,.5)));
-return smoothstep(.22,.14,dd)*(.4+.6*step(fract(u_time),.5));}
+return (1.-smoothstep(.14,.22,dd))*(.4+.6*step(fract(u_time),.5));}
 return seg(u,digit(u_time,i));}
 vec2 rot(vec2 q,float a){float c=cos(a),s=sin(a);
 return vec2(c*q.x-s*q.y,s*q.x+c*q.y);}
@@ -42,14 +42,14 @@ float e=length(q/ab);
 vec2 gq=q/(ab*ab);
 float gl=length(gq)/max(e,.001);
 float ds=(e-1.)/max(gl,.001);
-float nf=smoothstep(.02,-.02,q.y);
+float nf=(1.-smoothstep(-.02,.02,q.y));
 float hf=mix(1.-nf,nf,fr);
 float an=atan(q.y/ab.y,q.x/ab.x);
 float th=u_time*sp+k;
 float tr=exp(-mod(th-an,6.2832)*1.5);
 vec3 ac=pal(2.),lt=pal(u_n-1.);
 float w=.0115,s=ds/w;
-float al=smoothstep(1.,.8,abs(s));
+float al=(1.-smoothstep(.8,1.,abs(s)));
 vec3 nn=vec3(rot(normalize(gq+.00001),-ph)*s,sqrt(max(1.-s*s,0.)));
 vec3 L=normalize(vec3(-.5,.6,.6));
 float df=max(dot(nn,L),0.);
@@ -58,8 +58,8 @@ vec3 c=(ac*(.2+1.*df)*(.7+1.2*tr)+lt*sp2*1.1)*al*hf*(.5+.5*hf);
 c+=ac*.3*tr*exp(-abs(ds)*60.)*hf;
 vec2 bp=vec2(cos(th)*ab.x,sin(th)*ab.y);
 float bd=length(q-bp);
-float bf=smoothstep(.15,-.15,sin(th));
-vec3 bc=mix(ac,lt,.7)*(smoothstep(.022,.008,bd)*1.6
+float bf=(1.-smoothstep(-.15,.15,sin(th)));
+vec3 bc=mix(ac,lt,.7)*((1.-smoothstep(.008,.022,bd))*1.6
 +.45*exp(-bd*22.));
 return c+bc*mix(1.-bf,bf,fr);}
 void main(){
@@ -99,13 +99,13 @@ core+=mix(ac,lt,.35+.4*f1)*f1*(.8+1.2*z);
 core+=mix(ac,lt,.5)*exp(-pow(r/R*2.4,2.));
 core+=ac*exp(-pow(r/R*1.2,2.))*.25;
 float lon=atan(m.x,m.z)*6./6.2832,lat=asin(clamp(m.y,-1.,1.))*5./1.5708;
-float gr=max(smoothstep(.05,.0,abs(fract(lon)-.5)-.45),
-smoothstep(.05,.0,abs(fract(lat)-.5)-.45));
+float gr=max((1.-smoothstep(.0,.05,abs(fract(lon)-.5)-.45)),
+(1.-smoothstep(.0,.05,abs(fract(lat)-.5)-.45)));
 core+=mt*gr*.1*smoothstep(.0,.5,z);
 core+=mix(ac,lt,.4)*pow(fr,1.5);
-core+=lt*smoothstep(.05,.0,abs(r-R*.995))*.5*(.5+.5*n.y);
+core+=lt*(1.-smoothstep(.0,.05,abs(r-R*.995)))*.5*(.5+.5*n.y);
 core+=lt*pow(max(dot(n,normalize(vec3(-.45,.6,.65))),0.),40.)*.35;
-float edge=smoothstep(R,R-.008,r);
+float edge=(1.-smoothstep(R-.008,R,r));
 float halo=exp(-max(r-R,0.)*3.6)*(1.-edge);
 vec3 col=g*(1.-.18*length(p0))+mix(ac,lt,.25)*halo*.6;
 col+=(ringc(pp,R*1.2,.34,t*.5+.4,.9,.0,0.)
@@ -121,23 +121,23 @@ float D=min(R*1.7,ar.x-.07),ang=atan(pp.y,pp.x);
 float k=ang/6.2832*96.,ti=floor(k);
 float mj=1.-step(.5,mod(ti,8.));
 float nz=vn(vec2(ti*.45,u_time*1.1));
-float tk=smoothstep(.2,.1,abs(fract(k)-.5))
+float tk=(1.-smoothstep(.1,.2,abs(fract(k)-.5)))
 *step(D-.014-.06*nz*nz-.012*mj,r)*step(r,D);
 float lit=exp(-mod(u_time*.5-ang,6.2832)*1.1);
 col+=mix(mt*.5,ac*1.3,min(lit+nz*nz,1.))*(tk*(.5+.5*mj)
-+smoothstep(.004,.001,abs(r-D))*.35);
++(1.-smoothstep(.001,.004,abs(r-D)))*.35);
 vec2 b=abs(p0)-ar+.07;
-col+=mt*.7*max(smoothstep(.005,.002,abs(b.y))*step(-.12,b.x)
-*step(b.x,.005),smoothstep(.005,.002,abs(b.x))*step(-.12,b.y)
+col+=mt*.7*max((1.-smoothstep(.002,.005,abs(b.y)))*step(-.12,b.x)
+*step(b.x,.005),(1.-smoothstep(.002,.005,abs(b.x)))*step(-.12,b.y)
 *step(b.y,.005));
 float hy=max(c.y-D-.17,-ar.y+.14);
 col+=mix(lt,ac,.35)*hud(p0-vec2(0.,hy))*.85;
 vec2 rq2=p0-vec2(0.,hy-.09);
 float rk=floor(rq2.x/.014+.5);
-float rl=step(abs(rk),20.)*smoothstep(.003,.0012,abs(rq2.x-rk*.014))
+float rl=step(abs(rk),20.)*(1.-smoothstep(.0012,.003,abs(rq2.x-rk*.014)))
 *step(abs(rq2.y+.005*step(.5,mod(rk,5.))),.012+.012*(1.-step(.5,
 mod(rk,5.))));
-float notch=smoothstep(.01,.003,abs(rq2.x-(fract(u_time*.1)*2.-1.)*.28))
+float notch=(1.-smoothstep(.003,.01,abs(rq2.x-(fract(u_time*.1)*2.-1.)*.28)))
 *step(abs(rq2.y),.03);
 col+=mt*.55*rl+ac*1.4*notch;
 col+=(h(gl_FragCoord.xy+t)-.5)*.02;

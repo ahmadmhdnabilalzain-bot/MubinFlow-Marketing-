@@ -1,0 +1,20 @@
+capc-text-glyph live proof (4kg), 2026-12-21
+Tool: packages/site-runtime/src/fx/text-glyph (glitch, draw-on, sheen)
+Outline: vector-kit outlineText, noto-sans-bold, 'Dubai Marina'
+Browser: Chromium via Playwright, 1440 and 375 wide, plus reduced motion
+Spend: USD 0 (no model or fal step)
+Files: lab/cap-map/web-c/text-glyph/ (index.html, run.ts, run-log.txt, PNG frames)
+Note: aria-hidden is vacuously true where 0 layers exist (reduced motion)
+--- run log ---
+outline: 12 glyphs, width 1207.6
+w1440 t0: dashoffset 5990.63px, fill rgba(0, 0, 0, 0), len 5990.6, glitch layers 2, aria-hidden true
+w1440 mid: dashoffset 1388.37px, fill rgba(0, 0, 0, 0), len 5990.6, glitch layers 2, aria-hidden true
+w1440 filled: dashoffset 0px, fill rgb(244, 241, 234), len 5990.6, glitch layers 2, aria-hidden true
+w1440 arabic: glitch refused "glitch would split joined letters: Arabic takes sheen and fill only", layers 0, sheen clip text
+w375 t0: dashoffset 5990.63px, fill rgba(0, 0, 0, 0), len 5990.6, glitch layers 2, aria-hidden true
+w375 mid: dashoffset 1753.94px, fill rgba(0, 0, 0, 0), len 5990.6, glitch layers 2, aria-hidden true
+w375 filled: dashoffset 0px, fill rgb(244, 241, 234), len 5990.6, glitch layers 2, aria-hidden true
+w375 arabic: glitch refused "glitch would split joined letters: Arabic takes sheen and fill only", layers 0, sheen clip text
+w1440-reduced t0: dashoffset 0px, fill rgb(244, 241, 234), len 5990.6, glitch layers 0, aria-hidden true
+w1440-reduced filled: dashoffset 0px, fill rgb(244, 241, 234), len 5990.6, glitch layers 0, aria-hidden true
+w1440-reduced arabic: glitch refused "glitch would split joined letters: Arabic takes sheen and fill only", layers 0, sheen clip text

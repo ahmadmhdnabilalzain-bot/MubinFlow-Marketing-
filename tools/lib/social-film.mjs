@@ -5,7 +5,9 @@
 // `mp` is the motion's two doors: { refusal, render } of
 // social-motion.mjs; a test passes its own.
 import path from 'node:path';
+import { filmFacts } from './seat-eyes.mjs';
 import { CANVAS, motionRefusal, renderMotion } from './social-motion.mjs';
+import { filmRefusal } from './social-genfilm-plan.mjs';
 
 export const REAL = { refusal: motionRefusal, render: renderMotion };
 
@@ -14,33 +16,81 @@ export const isFilm = (w) => w.kind === 'reel' || w.kind === 'story';
 
 /** Why the piece's motion cannot be rendered, in words; [] if it can. */
 export async function motionReasons(w, mp = REAL) {
+  if (isFilm(w) && w.film !== undefined) return w.motion !== undefined
+    ? ['a reel or a story carries `motion` or `film`, not both']
+    : filmRefusal(w.film);
   if (isFilm(w)) return mp.refusal(w.motion);
-  return w.motion ? [`a ${w.kind} is a picture and carries no motion; `
-    + 'only a reel or a story does'] : [];
+  return w.motion || w.film ? [`a ${w.kind} is a picture and carries `
+    + 'no motion or film; only a reel or a story does'] : [];
 }
 
-/** The piece's film record: made, or `{ error }`. Not a film: none. */
-export async function makeFilm({ w, plate, id, dir, mp = REAL }) {
+/** What the film is made of, for its record: the component and each
+ * step the motion asked for (the output shows the technique). */
+export function usesOf(m) {
+  return { component: m.component,
+    ...(m.finish ? { finish: m.finish.kind } : {}),
+    ...(m.then ? { then: m.then.component, join: m.then.join?.kind } : {}),
+    ...(m.lottie ? { lottie: m.lottie.make } : {}),
+    ...(m.rive ? { rive: m.rive.file } : {}),
+    ...(m.alpha ? { alpha: true } : {}), ...(m.loop ? { loop: true } : {}),
+    ...(m.batch ? { batchRows: m.batch.rows?.length } : {}),
+    ...(m.dialogue ? { dialogue: true } : {}) };
+}
+
+/** The piece's film record: made, or `{ error }`. Not a film: none. A
+ * `film` ask goes to `gen` (the generated film, social-genfilm.mjs);
+ * a `motion` ask to the studio's composition route. */
+export async function makeFilm({ w, plate, id, dir, mp = REAL, gen }) {
   if (!isFilm(w)) return undefined;
+  if (w.film !== undefined) return gen ? gen({ w, plate, id, dir })
+    : { error: 'the generated film has no door on this host' };
   const r = await mp.render({ motion: w.motion, plate, id, dir });
   if (!r.ok) return { error: r.message };
   return { file: path.basename(r.film),
     contactSheet: path.basename(r.sheet), lengthMs: r.measures.lengthMs,
     frames: r.measures.framesWritten, width: CANVAS.width,
-    height: CANVAS.height, frameTimesMs: r.frames };
+    height: CANVAS.height, frameTimesMs: r.frames, uses: usesOf(w.motion),
+    ...(r.more?.files.length ? { more: r.more.files } : {}),
+    ...(Object.keys(r.more?.record ?? {}).length
+      ? { steps: r.more.record } : {}) };
 }
 
-/** What the seat is given of a film: full paths, or the error. */
+/** What the seat is given of a film: its path and measured figures,
+ * or the error. The written description is added by `seatFacts`; the
+ * contact sheet and the frame times never go to a seat (LEDGER 4or). */
 export function factsOf(dir, film) {
   if (!film) return undefined;
   if (film.error) return { error: film.error };
-  return { ...film, file: path.join(dir, film.file),
-    contactSheet: path.join(dir, film.contactSheet) };
+  const { file, lengthMs, width, height, frames } = film;
+  return { file: path.join(dir, file), lengthMs, width, height, frames };
+}
+
+/** The film facts with its written description: `describe(file)` gives
+ * { text }; it makes the description once and reuses it (motion-gemini
+ * describeFilm). A film that was not made has no description to give. */
+export async function seatFacts(dir, film, describe) {
+  const facts = factsOf(dir, film);
+  if (!facts || facts.error) return facts;
+  const text = (await describe(facts.file)).text;
+  return filmFacts(facts, film.checks ? `${text}\n\n${checkText(film)}`
+    : text);
+}
+
+/** The measures code took of a generated film, in words (the mouth
+ * against the sound, the face against the speaker's picture). */
+export function checkText({ checks, shots = [] }) {
+  const one = (name, c) => c ? `${name}: ${c.verdict}${c.reason ? ` (${
+    c.reason})` : ''}.` : `${name}: no spoken shot to measure.`;
+  return `Measured by code, not seen: ${shots.length} shots. `
+    + `${one('mouth against sound', checks.sync)} `
+    + one('face against the speaker picture', checks.face);
 }
 
 /** The piece's files: the film first (when made), then the plate. */
 export const filesOf = (id, film) => [
-  ...(film?.file ? [film.file] : []), `${id}.png`];
+  ...(film?.file ? [film.file] : []), ...(film?.more ?? []),
+  `${id}.png`];
 
 export const sameMotion = (a, b) =>
-  JSON.stringify(a.motion ?? null) === JSON.stringify(b.motion ?? null);
+  JSON.stringify([a.motion ?? null, a.film ?? null])
+  === JSON.stringify([b.motion ?? null, b.film ?? null]);

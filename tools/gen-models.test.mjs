@@ -54,6 +54,24 @@ test('4pa, 4pc: no removed model is named in a generation path', () => {
   assert.deepEqual(offListHits('.', list().exemptions ?? []), []);
 });
 
+test('FIX-GREEN-2: the exemptions lift the pool and rival notes, not a '
+  + 'generation path', () => {
+  const ex = list().exemptions;
+  const root = fs.mkdtempSync(path.join(os.tmpdir(), 'gm-'));
+  for (const [rel, text, hit] of [
+    ['org/pool-baseline.json', '"samples-cinema-kling-2.md": "9f4f"', 0],
+    ['org/rival-gaps/x.json', '{"rival": "kling"}', 0],
+    ['org/pricing.json', '{"model": "kling-video/v4.0"}', 1],
+    ['packages/x/src/a.ts', 'const m = "seedance-2.5";', 1],
+    ['tools/c.mjs', "const v = 'veo-3.1';", 1]]) {
+    fs.mkdirSync(path.dirname(path.join(root, rel)), { recursive: true });
+    fs.writeFileSync(path.join(root, rel), text);
+    assert.equal(offListHits(root, ex).filter((h) => h.startsWith(rel))
+      .length, hit, rel);
+  }
+  fs.rmSync(root, { recursive: true });
+});
+
 test('4pa, 4pc: the scan sees a planted model in each generation path',
   () => {
     const root = fs.mkdtempSync(path.join(os.tmpdir(), 'gm-'));

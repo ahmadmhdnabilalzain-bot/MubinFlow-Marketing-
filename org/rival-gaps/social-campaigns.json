@@ -2,7 +2,9 @@
  "note": [
   "Rival gaps of social-campaigns, now the ads management service",
   "(LEDGER 4un, 4uo): no form yet. Scheduling rows moved to",
-  "social-content.json. Judging is held (4sm). No row is closed."
+  "social-content.json. Judging is held (4sm). Rows closed with proof",
+  "are the ads techniques an order reaches; the rest are held by an",
+  "owner ruling or wait on a named unit."
  ],
  "service": "social-campaigns",
  "rows": [
@@ -85,13 +87,23 @@
     ]
    },
    "ours": [
-    "Client links accounts with one tap, approves in the app,",
-    "gets plain English and Arabic messages. The approval",
-    "screen belongs to the content unit (U7); not seen here."
+    "Client links accounts through each platform's own consent",
+    "screen (gu-ads-accounts), approves and asks changes through the",
+    "signed-in act door of the ads plan page (gu-ads-wire), and gets",
+    "plain English and Arabic messages. The piece approval screen is",
+    "walked (rv-front-walk, 2026-12-21: 3 files, 19 passed), and so is",
+    "the ads plan page (2 files, 14 passed after it was added)."
    ],
-   "gap": "Approval screen is another unit's; not walked here.",
+   "gap": [
+    "Closed 2026-12-21: the ads plan page is walked on a phone",
+    "screen in English and Arabic over the real ads order machine",
+    "(recorded platforms): a change asked, both ads approved, the",
+    "money approved, a member refused; tests/journeys/front-walk",
+    ".test.ts."
+   ],
    "unit": "rv-front-walk",
-   "status": "building"
+   "status": "closed-with-proof",
+   "proof": "docs/verification/rv-front-walk.txt"
   },
   {
    "id": "social-campaigns.feedbird.arabic",
@@ -285,13 +297,23 @@
     ]
    },
    "ours": [
-    "Client links accounts with one tap, approves in the app,",
-    "gets plain English and Arabic messages. The approval",
-    "screen belongs to the content unit (U7); not seen here."
+    "Client links accounts through each platform's own consent",
+    "screen (gu-ads-accounts), approves and asks changes through the",
+    "signed-in act door of the ads plan page (gu-ads-wire), and gets",
+    "plain English and Arabic messages. The piece approval screen is",
+    "walked (rv-front-walk, 2026-12-21: 3 files, 19 passed), and so is",
+    "the ads plan page (2 files, 14 passed after it was added)."
    ],
-   "gap": "Approval screen is another unit's; not walked here.",
+   "gap": [
+    "Closed 2026-12-21: the ads plan page is walked on a phone",
+    "screen in English and Arabic over the real ads order machine",
+    "(recorded platforms): a change asked, both ads approved, the",
+    "money approved, a member refused; tests/journeys/front-walk",
+    ".test.ts."
+   ],
    "unit": "rv-front-walk",
-   "status": "building"
+   "status": "closed-with-proof",
+   "proof": "docs/verification/rv-front-walk.txt"
   },
   {
    "id": "social-campaigns.mixbloom.arabic",
@@ -473,13 +495,23 @@
     ]
    },
    "ours": [
-    "Client links accounts with one tap, approves in the app,",
-    "gets plain English and Arabic messages. The approval",
-    "screen belongs to the content unit (U7); not seen here."
+    "Client links accounts through each platform's own consent",
+    "screen (gu-ads-accounts), approves and asks changes through the",
+    "signed-in act door of the ads plan page (gu-ads-wire), and gets",
+    "plain English and Arabic messages. The piece approval screen is",
+    "walked (rv-front-walk, 2026-12-21: 3 files, 19 passed), and so is",
+    "the ads plan page (2 files, 14 passed after it was added)."
    ],
-   "gap": "Approval screen is another unit's; not walked here.",
+   "gap": [
+    "Closed 2026-12-21: the ads plan page is walked on a phone",
+    "screen in English and Arabic over the real ads order machine",
+    "(recorded platforms): a change asked, both ads approved, the",
+    "money approved, a member refused; tests/journeys/front-walk",
+    ".test.ts."
+   ],
    "unit": "rv-front-walk",
-   "status": "building"
+   "status": "closed-with-proof",
+   "proof": "docs/verification/rv-front-walk.txt"
   },
   {
    "id": "social-campaigns.lyfemarketing.arabic",
@@ -665,13 +697,23 @@
     ]
    },
    "ours": [
-    "Client links accounts with one tap, approves in the app,",
-    "gets plain English and Arabic messages. The approval",
-    "screen belongs to the content unit (U7); not seen here."
+    "Client links accounts through each platform's own consent",
+    "screen (gu-ads-accounts), approves and asks changes through the",
+    "signed-in act door of the ads plan page (gu-ads-wire), and gets",
+    "plain English and Arabic messages. The piece approval screen is",
+    "walked (rv-front-walk, 2026-12-21: 3 files, 19 passed), and so is",
+    "the ads plan page (2 files, 14 passed after it was added)."
    ],
-   "gap": "Approval screen is another unit's; not walked here.",
+   "gap": [
+    "Closed 2026-12-21: the ads plan page is walked on a phone",
+    "screen in English and Arabic over the real ads order machine",
+    "(recorded platforms): a change asked, both ads approved, the",
+    "money approved, a member refused; tests/journeys/front-walk",
+    ".test.ts."
+   ],
    "unit": "rv-front-walk",
-   "status": "building"
+   "status": "closed-with-proof",
+   "proof": "docs/verification/rv-front-walk.txt"
   },
   {
    "id": "social-campaigns.99dollarsocial.arabic",
@@ -862,13 +904,23 @@
     ]
    },
    "ours": [
-    "Client links accounts with one tap, approves in the app,",
-    "gets plain English and Arabic messages. The approval",
-    "screen belongs to the content unit (U7); not seen here."
+    "Client links accounts through each platform's own consent",
+    "screen (gu-ads-accounts), approves and asks changes through the",
+    "signed-in act door of the ads plan page (gu-ads-wire), and gets",
+    "plain English and Arabic messages. The piece approval screen is",
+    "walked (rv-front-walk, 2026-12-21: 3 files, 19 passed), and so is",
+    "the ads plan page (2 files, 14 passed after it was added)."
    ],
-   "gap": "Approval screen is another unit's; not walked here.",
+   "gap": [
+    "Closed 2026-12-21: the ads plan page is walked on a phone",
+    "screen in English and Arabic over the real ads order machine",
+    "(recorded platforms): a change asked, both ads approved, the",
+    "money approved, a member refused; tests/journeys/front-walk",
+    ".test.ts."
+   ],
    "unit": "rv-front-walk",
-   "status": "building"
+   "status": "closed-with-proof",
+   "proof": "docs/verification/rv-front-walk.txt"
   },
   {
    "id": "social-campaigns.superside.arabic",
@@ -1054,13 +1106,23 @@
     ]
    },
    "ours": [
-    "Client links accounts with one tap, approves in the app,",
-    "gets plain English and Arabic messages. The approval",
-    "screen belongs to the content unit (U7); not seen here."
+    "Client links accounts through each platform's own consent",
+    "screen (gu-ads-accounts), approves and asks changes through the",
+    "signed-in act door of the ads plan page (gu-ads-wire), and gets",
+    "plain English and Arabic messages. The piece approval screen is",
+    "walked (rv-front-walk, 2026-12-21: 3 files, 19 passed), and so is",
+    "the ads plan page (2 files, 14 passed after it was added)."
    ],
-   "gap": "Approval screen is another unit's; not walked here.",
+   "gap": [
+    "Closed 2026-12-21: the ads plan page is walked on a phone",
+    "screen in English and Arabic over the real ads order machine",
+    "(recorded platforms): a change asked, both ads approved, the",
+    "money approved, a member refused; tests/journeys/front-walk",
+    ".test.ts."
+   ],
    "unit": "rv-front-walk",
-   "status": "building"
+   "status": "closed-with-proof",
+   "proof": "docs/verification/rv-front-walk.txt"
   },
   {
    "id": "social-campaigns.vaynermedia.arabic",
@@ -1238,13 +1300,23 @@
     ]
    },
    "ours": [
-    "Client links accounts with one tap, approves in the app,",
-    "gets plain English and Arabic messages. The approval",
-    "screen belongs to the content unit (U7); not seen here."
+    "Client links accounts through each platform's own consent",
+    "screen (gu-ads-accounts), approves and asks changes through the",
+    "signed-in act door of the ads plan page (gu-ads-wire), and gets",
+    "plain English and Arabic messages. The piece approval screen is",
+    "walked (rv-front-walk, 2026-12-21: 3 files, 19 passed), and so is",
+    "the ads plan page (2 files, 14 passed after it was added)."
    ],
-   "gap": "Approval screen is another unit's; not walked here.",
+   "gap": [
+    "Closed 2026-12-21: the ads plan page is walked on a phone",
+    "screen in English and Arabic over the real ads order machine",
+    "(recorded platforms): a change asked, both ads approved, the",
+    "money approved, a member refused; tests/journeys/front-walk",
+    ".test.ts."
+   ],
    "unit": "rv-front-walk",
-   "status": "building"
+   "status": "closed-with-proof",
+   "proof": "docs/verification/rv-front-walk.txt"
   },
   {
    "id": "social-campaigns.wearesocial.arabic",
@@ -1419,13 +1491,23 @@
     ]
    },
    "ours": [
-    "Client links accounts with one tap, approves in the app,",
-    "gets plain English and Arabic messages. The approval",
-    "screen belongs to the content unit (U7); not seen here."
+    "Client links accounts through each platform's own consent",
+    "screen (gu-ads-accounts), approves and asks changes through the",
+    "signed-in act door of the ads plan page (gu-ads-wire), and gets",
+    "plain English and Arabic messages. The piece approval screen is",
+    "walked (rv-front-walk, 2026-12-21: 3 files, 19 passed), and so is",
+    "the ads plan page (2 files, 14 passed after it was added)."
    ],
-   "gap": "Approval screen is another unit's; not walked here.",
+   "gap": [
+    "Closed 2026-12-21: the ads plan page is walked on a phone",
+    "screen in English and Arabic over the real ads order machine",
+    "(recorded platforms): a change asked, both ads approved, the",
+    "money approved, a member refused; tests/journeys/front-walk",
+    ".test.ts."
+   ],
    "unit": "rv-front-walk",
-   "status": "building"
+   "status": "closed-with-proof",
+   "proof": "docs/verification/rv-front-walk.txt"
   },
   {
    "id": "social-campaigns.jellyfish.arabic",
@@ -1603,13 +1685,23 @@
     ]
    },
    "ours": [
-    "Client links accounts with one tap, approves in the app,",
-    "gets plain English and Arabic messages. The approval",
-    "screen belongs to the content unit (U7); not seen here."
+    "Client links accounts through each platform's own consent",
+    "screen (gu-ads-accounts), approves and asks changes through the",
+    "signed-in act door of the ads plan page (gu-ads-wire), and gets",
+    "plain English and Arabic messages. The piece approval screen is",
+    "walked (rv-front-walk, 2026-12-21: 3 files, 19 passed), and so is",
+    "the ads plan page (2 files, 14 passed after it was added)."
    ],
-   "gap": "Approval screen is another unit's; not walked here.",
+   "gap": [
+    "Closed 2026-12-21: the ads plan page is walked on a phone",
+    "screen in English and Arabic over the real ads order machine",
+    "(recorded platforms): a change asked, both ads approved, the",
+    "money approved, a member refused; tests/journeys/front-walk",
+    ".test.ts."
+   ],
    "unit": "rv-front-walk",
-   "status": "building"
+   "status": "closed-with-proof",
+   "proof": "docs/verification/rv-front-walk.txt"
   },
   {
    "id": "social-campaigns.monks.arabic",
@@ -1781,13 +1873,23 @@
     ]
    },
    "ours": [
-    "Client links accounts with one tap, approves in the app,",
-    "gets plain English and Arabic messages. The approval",
-    "screen belongs to the content unit (U7); not seen here."
+    "Client links accounts through each platform's own consent",
+    "screen (gu-ads-accounts), approves and asks changes through the",
+    "signed-in act door of the ads plan page (gu-ads-wire), and gets",
+    "plain English and Arabic messages. The piece approval screen is",
+    "walked (rv-front-walk, 2026-12-21: 3 files, 19 passed), and so is",
+    "the ads plan page (2 files, 14 passed after it was added)."
    ],
-   "gap": "Approval screen is another unit's; not walked here.",
+   "gap": [
+    "Closed 2026-12-21: the ads plan page is walked on a phone",
+    "screen in English and Arabic over the real ads order machine",
+    "(recorded platforms): a change asked, both ads approved, the",
+    "money approved, a member refused; tests/journeys/front-walk",
+    ".test.ts."
+   ],
    "unit": "rv-front-walk",
-   "status": "building"
+   "status": "closed-with-proof",
+   "proof": "docs/verification/rv-front-walk.txt"
   },
   {
    "id": "social-campaigns.whalar.arabic",
@@ -1962,13 +2064,23 @@
     ]
    },
    "ours": [
-    "Client links accounts with one tap, approves in the app,",
-    "gets plain English and Arabic messages. The approval",
-    "screen belongs to the content unit (U7); not seen here."
+    "Client links accounts through each platform's own consent",
+    "screen (gu-ads-accounts), approves and asks changes through the",
+    "signed-in act door of the ads plan page (gu-ads-wire), and gets",
+    "plain English and Arabic messages. The piece approval screen is",
+    "walked (rv-front-walk, 2026-12-21: 3 files, 19 passed), and so is",
+    "the ads plan page (2 files, 14 passed after it was added)."
    ],
-   "gap": "Approval screen is another unit's; not walked here.",
+   "gap": [
+    "Closed 2026-12-21: the ads plan page is walked on a phone",
+    "screen in English and Arabic over the real ads order machine",
+    "(recorded platforms): a change asked, both ads approved, the",
+    "money approved, a member refused; tests/journeys/front-walk",
+    ".test.ts."
+   ],
    "unit": "rv-front-walk",
-   "status": "building"
+   "status": "closed-with-proof",
+   "proof": "docs/verification/rv-front-walk.txt"
   },
   {
    "id": "social-campaigns.viralnation.arabic",
@@ -2148,13 +2260,23 @@
     ]
    },
    "ours": [
-    "Client links accounts with one tap, approves in the app,",
-    "gets plain English and Arabic messages. The approval",
-    "screen belongs to the content unit (U7); not seen here."
+    "Client links accounts through each platform's own consent",
+    "screen (gu-ads-accounts), approves and asks changes through the",
+    "signed-in act door of the ads plan page (gu-ads-wire), and gets",
+    "plain English and Arabic messages. The piece approval screen is",
+    "walked (rv-front-walk, 2026-12-21: 3 files, 19 passed), and so is",
+    "the ads plan page (2 files, 14 passed after it was added)."
    ],
-   "gap": "Approval screen is another unit's; not walked here.",
+   "gap": [
+    "Closed 2026-12-21: the ads plan page is walked on a phone",
+    "screen in English and Arabic over the real ads order machine",
+    "(recorded platforms): a change asked, both ads approved, the",
+    "money approved, a member refused; tests/journeys/front-walk",
+    ".test.ts."
+   ],
    "unit": "rv-front-walk",
-   "status": "building"
+   "status": "closed-with-proof",
+   "proof": "docs/verification/rv-front-walk.txt"
   },
   {
    "id": "social-campaigns.ignitesocialmedia.arabic",
@@ -2331,13 +2453,23 @@
     ]
    },
    "ours": [
-    "Client links accounts with one tap, approves in the app,",
-    "gets plain English and Arabic messages. The approval",
-    "screen belongs to the content unit (U7); not seen here."
+    "Client links accounts through each platform's own consent",
+    "screen (gu-ads-accounts), approves and asks changes through the",
+    "signed-in act door of the ads plan page (gu-ads-wire), and gets",
+    "plain English and Arabic messages. The piece approval screen is",
+    "walked (rv-front-walk, 2026-12-21: 3 files, 19 passed), and so is",
+    "the ads plan page (2 files, 14 passed after it was added)."
    ],
-   "gap": "Approval screen is another unit's; not walked here.",
+   "gap": [
+    "Closed 2026-12-21: the ads plan page is walked on a phone",
+    "screen in English and Arabic over the real ads order machine",
+    "(recorded platforms): a change asked, both ads approved, the",
+    "money approved, a member refused; tests/journeys/front-walk",
+    ".test.ts."
+   ],
    "unit": "rv-front-walk",
-   "status": "building"
+   "status": "closed-with-proof",
+   "proof": "docs/verification/rv-front-walk.txt"
   },
   {
    "id": "social-campaigns.ogilvy.arabic",
@@ -2509,13 +2641,23 @@
     ]
    },
    "ours": [
-    "Client links accounts with one tap, approves in the app,",
-    "gets plain English and Arabic messages. The approval",
-    "screen belongs to the content unit (U7); not seen here."
+    "Client links accounts through each platform's own consent",
+    "screen (gu-ads-accounts), approves and asks changes through the",
+    "signed-in act door of the ads plan page (gu-ads-wire), and gets",
+    "plain English and Arabic messages. The piece approval screen is",
+    "walked (rv-front-walk, 2026-12-21: 3 files, 19 passed), and so is",
+    "the ads plan page (2 files, 14 passed after it was added)."
    ],
-   "gap": "Approval screen is another unit's; not walked here.",
+   "gap": [
+    "Closed 2026-12-21: the ads plan page is walked on a phone",
+    "screen in English and Arabic over the real ads order machine",
+    "(recorded platforms): a change asked, both ads approved, the",
+    "money approved, a member refused; tests/journeys/front-walk",
+    ".test.ts."
+   ],
    "unit": "rv-front-walk",
-   "status": "building"
+   "status": "closed-with-proof",
+   "proof": "docs/verification/rv-front-walk.txt"
   },
   {
    "id": "social-campaigns.edelman.arabic",

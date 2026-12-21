@@ -2,6 +2,7 @@
 // orbs, glow cards and animated chart bars. Plain HTML and CSS (no
 // script), English and Arabic (right to left), motion on transform and
 // opacity only; reduced motion shows the finished picture.
+import { clientLine, shownLang } from "../../../org/client-arabic/lines";
 import { BASE_CSS, safeColour } from "./base";
 import { A } from "./pieces-a";
 import { B } from "./pieces-b";
@@ -12,20 +13,20 @@ const ALL = { ...A, ...B };
 
 export const UI_MOTION_CATALOGUE: CatalogueRow[] = [
   { id: "loader-dots", group: "loaders",
-    title: { en: "Dots loader", ar: "مؤشر النقاط" } },
+    title: clientLine("motion.dotsLoader") },
   { id: "loader-bar", group: "loaders",
-    title: { en: "Bar loader", ar: "مؤشر الشريط" } },
+    title: clientLine("motion.barLoader") },
   { id: "loader-ring", group: "loaders",
-    title: { en: "Ring loader", ar: "مؤشر الحلقة" } },
+    title: clientLine("motion.ringLoader") },
   { id: "thinking", group: "thinking",
-    title: { en: "AI thinking state", ar: "حالة تفكير الذكاء الاصطناعي" } },
+    title: clientLine("motion.thinkingState") },
   { id: "assistant-pill", group: "assistant",
-    title: { en: "Assistant pill", ar: "زر المساعد" } },
-  { id: "orb", group: "orbs", title: { en: "Orb", ar: "كرة متوهجة" } },
+    title: clientLine("motion.assistantPill") },
+  { id: "orb", group: "orbs", title: clientLine("motion.orb") },
   { id: "glow-card", group: "cards",
-    title: { en: "Glow card", ar: "بطاقة متوهجة" } },
+    title: clientLine("motion.glowCard") },
   { id: "chart-bars", group: "charts",
-    title: { en: "Animated chart bars", ar: "أعمدة بيانية متحركة" } },
+    title: clientLine("motion.animatedChartBars") },
 ];
 
 export const UI_MOTION_IDS = UI_MOTION_CATALOGUE.map((r) => r.id);
@@ -34,7 +35,9 @@ export const UI_MOTION_IDS = UI_MOTION_CATALOGUE.map((r) => r.id);
 export function uiMotionPiece(id: PieceId, opts: PieceOptions = {}): Piece {
   const raw = ALL[id];
   if (!raw) throw new Error(`unknown ui-motion piece: ${id}`);
-  const lang: Lang = opts.lang ?? "en";
+  // the words read Arabic only once their group is gated (4me), and
+  // the piece's lang and dir say what the words really are
+  const lang: Lang = shownLang(opts.lang ?? "en", "motion.loading");
   let html = raw.html({ ...opts, lang }, lang)
     .replace('class="mfu', `class="mfu${opts.still ? " mfu-still" : ""}`);
   html = html.replace('<div class="mfu', `<div dir="${lang === "ar"

@@ -6,6 +6,7 @@ import {
 import { Submit } from "../../../components/client/submit";
 import { Card, Frame } from "../../../components/signup/frame";
 import { requireSeat } from "../../../server/seat";
+import { appArabic } from "../../../lib/app-lines";
 import { saveAdsForm } from "./actions";
 
 // The words, in English and Arabic (plain Modern Standard Arabic);
@@ -51,45 +52,7 @@ const en = {
     "Modern Standard Arabic", "emirati-arabic": "Emirati Arabic" },
   tiers: { start: "Start", grow: "Grow", everywhere: "Everywhere" },
 };
-const ar: typeof en = {
-  title: "إدارة إعلاناتي المدفوعة",
-  lead: "أخبرنا أين تريد الإعلان وماذا تريد. أنت تدفع لمنصات الإعلان "
-    + "بنفسك، وأتعابنا مبلغ منفصل.",
-  saved: "تم الحفظ. وصلنا نموذج إعلاناتك.",
-  error: "تعذر حفظ النموذج.",
-  platforms: "أين نعلن لك؟",
-  account: "حسابك الإعلاني (اتركه فارغاً إن لم يكن لديك)",
-  goal: "ما الذي تريده أكثر؟",
-  emirates: "أي الإمارات يجب أن تصلها الإعلانات؟",
-  language: "لغة الإعلان",
-  budget: "ميزانية الإعلان الشهرية بالدرهم (تدفعها أنت للمنصات)",
-  budgetNote: "هذا مالك الخاص ينفق على منصات الإعلان. لا نأخذه أبداً.",
-  where: "لإعلانات فيسبوك وإنستغرام، املأ ما يناسب هدفك (صفحتك "
-    + "وبكسل موقعك وتطبيقك أنت)",
-  leadPage: "استفسارات وحجوزات: رقم صفحتك على فيسبوك",
-  leadForm: "استفسارات وحجوزات: رقم نموذجك الفوري",
-  leadLink: "استفسارات وحجوزات: الصفحة التي يذهب إليها الناس (https://)",
-  pixel: "مبيعات: رقم البكسل",
-  pixelEvent: "مبيعات: الحدث المراد عدّه",
-  appId: "تثبيت التطبيق: رقم تطبيقك",
-  appStore: "تثبيت التطبيق: المتجر",
-  appUrl: "تثبيت التطبيق: صفحة المتجر (https://)",
-  tier: "الباقة",
-  tierOpen: "أقرر لاحقاً",
-  save: "حفظ نموذج إعلاناتي",
-  platform: { meta: "فيسبوك وإنستغرام", tiktok: "تيك توك",
-    google: "غوغل ويوتيوب", snapchat: "سناب شات", linkedin: "لينكد إن",
-    x: "إكس", pinterest: "بنترست" },
-  goals: { enquiries: "استفسارات", sales: "مبيعات", visits: "زيارات",
-    followers: "متابعون", bookings: "حجوزات", installs: "تثبيت التطبيق",
-    awareness: "الوعي بالعلامة" },
-  emirate: { "abu-dhabi": "أبوظبي", dubai: "دبي", sharjah: "الشارقة",
-    ajman: "عجمان", "umm-al-quwain": "أم القيوين",
-    "ras-al-khaimah": "رأس الخيمة", fujairah: "الفجيرة" },
-  languages: { english: "الإنجليزية", "modern-standard-arabic":
-    "العربية الفصحى", "emirati-arabic": "العربية الإماراتية" },
-  tiers: { start: "البداية", grow: "النمو", everywhere: "في كل مكان" },
-};
+const ar: typeof en = appArabic("app-start-ads", en);
 const WORDS = { en, ar };
 
 type Q = { order?: string; saved?: string; error?: string; why?: string };

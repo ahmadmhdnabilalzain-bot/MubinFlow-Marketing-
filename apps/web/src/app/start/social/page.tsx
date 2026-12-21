@@ -7,10 +7,14 @@ import { POSTING, type Posting } from "../../../lib/platforms";
 import {
   filedForm, orderPaid, ordersOf,
 } from "../../../server/data/social-form-write";
+import { appLine } from "../../../lib/app-lines";
 import { requireSeat } from "../../../server/seat";
 import { signupWorld } from "../../../server/signup";
 import { startPayment } from "../../checkout/[client]/actions";
 import { sendSocialForm } from "./actions";
+
+/** The Arabic line of this page (English until its group is gated). */
+const T = (k: string) => appLine("app-start-social", k, "ar");
 
 type L = "en" | "ar";
 type Q = Record<string, string | undefined>;
@@ -21,65 +25,64 @@ const MARK: Record<Posting, string> = { instagram: "Ig", facebook: "f",
   tiktok: "Tk", youtube: "Yt", x: "X", linkedin: "in", snapchat: "Sc",
   "google-business-profile": "G" };
 const NAME: Record<Posting, Record<L, string>> = {
-  instagram: { en: "Instagram", ar: "إنستغرام" },
-  facebook: { en: "Facebook", ar: "فيسبوك" },
-  tiktok: { en: "TikTok", ar: "تيك توك" },
-  youtube: { en: "YouTube", ar: "يوتيوب" },
-  x: { en: "X", ar: "إكس" },
-  linkedin: { en: "LinkedIn", ar: "لينكدإن" },
-  snapchat: { en: "Snapchat", ar: "سناب شات" },
+  instagram: { en: "Instagram", ar: T("instagram") },
+  facebook: { en: "Facebook", ar: T("facebook") },
+  tiktok: { en: "TikTok", ar: T("tiktok") },
+  youtube: { en: "YouTube", ar: T("youtube") },
+  x: { en: "X", ar: T("x") },
+  linkedin: { en: "LinkedIn", ar: T("linkedin") },
+  snapchat: { en: "Snapchat", ar: T("snapchat") },
   "google-business-profile": { en: "Google Business Profile",
-    ar: "ملف النشاط التجاري على غوغل" } };
+    ar: T("google-business-profile") } };
 const GOALS: Record<string, Record<L, string>> = {
   awareness: { en: "Be known by more people",
-    ar: "التعريف بنشاطي لجمهور أوسع" },
-  followers: { en: "Grow my followers", ar: "زيادة المتابعين" },
-  enquiries: { en: "Get more enquiries", ar: "الحصول على استفسارات أكثر" },
-  orders: { en: "Get more orders", ar: "الحصول على طلبات أكثر" },
-  footfall: { en: "Bring people to my shop", ar: "جذب الزوار إلى متجري" },
-  launch: { en: "Launch something new", ar: "إطلاق منتج أو خدمة جديدة" } };
+    ar: T("be-known-by-more-people") },
+  followers: { en: "Grow my followers", ar: T("grow-my-followers") },
+  enquiries: { en: "Get more enquiries", ar: T("get-more-enquiries") },
+  orders: { en: "Get more orders", ar: T("get-more-orders") },
+  footfall: { en: "Bring people to my shop", ar: T("bring-people-to-my-shop") },
+  launch: { en: "Launch something new", ar: T("launch-something-new") } };
 const PACKAGES: [string, Record<L, string>, Record<L, string>][] = [
-  ["1", { en: "Package 1", ar: "الباقة الأولى" },
-    { en: "Four posts a week", ar: "أربعة منشورات في الأسبوع" }],
-  ["2", { en: "Package 2", ar: "الباقة الثانية" },
-    { en: "Seven posts a week", ar: "سبعة منشورات في الأسبوع" }]];
+  ["1", { en: "Package 1", ar: T("package-1") },
+    { en: "Four posts a week", ar: T("four-posts-a-week") }],
+  ["2", { en: "Package 2", ar: T("package-2") },
+    { en: "Seven posts a week", ar: T("seven-posts-a-week") }]];
 const W: Record<string, Record<L, string>> = {
-  title: { en: "Set up your content", ar: "إعداد المحتوى الخاص بك" },
+  title: { en: "Set up your content", ar: T("set-up-your-content") },
   lead: { en: "Tick where you want to post and give each handle. Every post "
-    + "is also shared as a story.", ar: "حدّد المنصات التي تريد النشر عليها "
-    + "وأدخل اسم الحساب لكل منصة. كل منشور يُشارك أيضًا كقصة." },
-  platforms: { en: "Platforms", ar: "المنصات" },
-  handle: { en: "Handle", ar: "اسم الحساب" },
-  goal: { en: "Your goal", ar: "هدفك" },
-  pack: { en: "How many posts", ar: "عدد المنشورات" },
-  send: { en: "Save", ar: "حفظ" },
-  price: { en: "Your price", ar: "السعر" },
-  month: { en: "a month, paid in advance", ar: "شهريًا، يُدفع مقدّمًا" },
-  pay: { en: "Pay now", ar: "ادفع الآن" },
+    + "is also shared as a story.", ar: T("tick-where-you-want-to-post") },
+  platforms: { en: "Platforms", ar: T("platforms") },
+  handle: { en: "Handle", ar: T("handle") },
+  goal: { en: "Your goal", ar: T("your-goal") },
+  pack: { en: "How many posts", ar: T("how-many-posts") },
+  send: { en: "Save", ar: T("save") },
+  price: { en: "Your price", ar: T("your-price") },
+  month: { en: "a month, paid in advance", ar: T("a-month-paid-in-advance") },
+  pay: { en: "Pay now", ar: T("pay-now") },
   payWait: { en: "You can pay once your brief is confirmed.",
-    ar: "يمكنك الدفع بعد تأكيد الملخص." },
-  done: { en: "Saved", ar: "تم الحفظ" },
+    ar: T("you-can-pay-once-your-brief") },
+  done: { en: "Saved", ar: T("saved") },
   doneBody: { en: "We have your choices. The next step is a short chat "
-    + "about your photos, music and voice.", ar: "وصلتنا اختياراتك. الخطوة "
-    + "التالية محادثة قصيرة عن صورك وموسيقاك وصوتك." },
+    + "about your photos, music and voice.",
+    ar: T("we-have-your-choices-the-next") },
   studyWaits: { en: "Your page study starts once payment is received.",
-    ar: "تبدأ دراسة صفحتك فور استلام الدفعة." },
+    ar: T("your-page-study-starts-once-payment") },
   none: { en: "There is no order to set up yet.",
-    ar: "لا يوجد طلب لإعداده بعد." },
+    ar: T("there-is-no-order-to-set") },
   "missing-handle": { en: "Give the handle for",
-    ar: "أدخل اسم الحساب لمنصة" },
+    ar: T("give-the-handle-for") },
   "bad-handle": { en: "Give the handle, not a link, for",
-    ar: "أدخل اسم الحساب لا الرابط لمنصة" },
+    ar: T("give-the-handle-not-a-link") },
   "no-platform": { en: "Tick at least one platform.",
-    ar: "حدّد منصة واحدة على الأقل." },
-  "bad-goal": { en: "Choose a goal.", ar: "اختر هدفًا." },
-  "bad-package": { en: "Choose a package.", ar: "اختر باقة." },
+    ar: T("tick-at-least-one-platform") },
+  "bad-goal": { en: "Choose a goal.", ar: T("choose-a-goal") },
+  "bad-package": { en: "Choose a package.", ar: T("choose-a-package") },
   "already-filed": { en: "This order is already set up.",
-    ar: "تم إعداد هذا الطلب من قبل." },
+    ar: T("this-order-is-already-set-up") },
   "too-many": { en: "Too many tries. Please wait a little.",
-    ar: "محاولات كثيرة. يرجى الانتظار قليلًا." },
+    ar: T("too-many-tries-please-wait-a") },
   other: { en: "This could not be saved. Please try again.",
-    ar: "تعذّر الحفظ. يرجى المحاولة مرة أخرى." } };
+    ar: T("this-could-not-be-saved-please") } };
 
 function Mark({ p }: { p: Posting }) {
   return <span aria-hidden data-logo={p} className={"inline-flex size-8 "

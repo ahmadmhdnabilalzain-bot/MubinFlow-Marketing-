@@ -1,0 +1,107 @@
+bake-exports: live proof, 21 December 2026 (CAP-BAKE-EXPORTS)
+Branch claude/cap-bake-exports, from magical-wright-yhgtbn, with
+claude/cap-web-bake merged in. Row: horizonx.capmap-t05 (website),
+unit cap-scene-sequence. The look is not judged here (4tr, 4vy): the
+proof is that an order's choice reaches the bake and the files made are
+counted with ffprobe.
+
+WHAT WAS BUILT (the order's way to the 4K, WebM and 120 fps files)
+  intake       org/intake/website.json: a new optional question
+               `exports` (stage scope, before the deliverable list):
+               format (MP4 or WebM), width (1280, 1920 or 4K) and
+               frames a second (24, 30, 60 or 120), with the limits and
+               the cost in the client's words: bigger and faster files
+               make the build much longer and heavier, 4K at 120 is the
+               most, about 60 MB for each 2 seconds. English and Arabic
+               in org/client-arabic/groups/intake-website.json; the
+               contract mirror lists `exports` as an optional field.
+  the build    tools/lib/web-exports.mjs reads the answer (a chat
+               intake's floor answer `exports`, or a recorded brief's
+               own `exports`) into { format, width, fps }. The
+               website-build maker tells the Sonnet seat to place the
+               block scene-sequence when the order holds one, and
+               refuses a page that does not ("place the block
+               scene-sequence"), so the repair round asks again.
+  the bake     bakeSequence (tools/lib/web-bake-gen.mjs) keeps the page
+               clip as it was (MP4, 640 wide, 24 fps) and, for the
+               choice, checks each spec against the package's limits
+               first (a refusal names every reason and nothing is
+               drawn), then draws the same shots again at the chosen
+               width and frame rate into handoff/exports/, one file per
+               format. The page never links or plays them.
+  the record   the order's website-build record files each export
+               (file, format, size, fps, frames, seconds, bytes).
+
+LIVE ORDER: tools/web-reach-bake-live.mjs, set c (real Sonnet draft)
+Command: node --import tsx tools/web-reach-bake-live.mjs \
+           lab/reach/bake/exports c
+Order: Marsa Roasters, the fictional R2 stand-in coffee roastery (not a
+client), driven through the flow's own port at its website-build step,
+as the earlier bake orders. The order's intake holds the client's
+answer: "WebM, 4K, 120 frames a second". The concept asks for one
+scene-sequence block (two looks, join dissolve, 1 s a look).
+Wall time 5 min 53 s (an earlier run, 7 min 37 s, made files of the same names and sizes).
+state before: {"step":"website-build","ahead":["approve","hosting","launch"]
+  }
+spend: {"ok":true}
+state after: {"step":"approve","ahead":["hosting","launch"]}
+record: {"assembled":{"blocks":["baked-video","scene-sequence"],"runtimeGzip
+  ":1068},"costUsd":0.2513937,"model":"claude-sonnet-5-5","exports":[{"file"
+  :"handoff/exports/scene-612db3a985-3840w-120fps.webm","format":"webm","wid
+  th":3840,"height":2160,"fps":120,"frames":204,"seconds":1.7,"bytes":629376
+  75}]}
+build dir: lab/reach/bake/exports/order/build
+baked/sequence-612db3a985.mp4 (227093 bytes): h264 640x360, 41 frames, 1.71 
+  s; frames at 10, 50, 90 % differ: true (7371062123 cef589d27b 6df55f3945)
+handoff/exports/scene-612db3a985-3840w-120fps.webm (62937675 bytes): vp9 384
+  0x2160, 120/1 fps, 204 frames, 1.70 s; frames at 10, 50, 90 % differ: true
+   (b9733a4ffc 9e1aa0b603 00648360c8)
+index.html: 1 video, 1 baked mounts, 0 hand-off links, 2 script tag(s)
+weight (gzip, every file of the build): 63292321 bytes (61809 KiB) in 11 fil
+  es
+
+ffprobe, run again by hand on the export (not by the proof script)
+  ffprobe -v error -count_frames -select_streams v:0 -show_entries \
+    stream=codec_name,width,height,r_frame_rate,nb_read_frames:format=\
+    format_name,duration -of default=nw=1 <the export>
+  codec_name=vp9  width=3840  height=2160  r_frame_rate=120/1
+  nb_read_frames=204  format_name=matroska,webm  duration=1.700000
+  sha256 7fd4685abb50f3f7d71e9be15728c767a484b72d403368b7d0c8c1aa24ebce0e
+  (the 63 MB file is not kept in the repository; the commands above
+  make it again, and the hash is of the file this run made)
+The page clip beside it is h264 640x360, 41 frames, 1.71 s at 24 fps:
+the page carries no heavier clip.
+
+TESTS (tools/web-exports.test.mjs, 6 tests, pass)
+  the client's words read into format, width and frame rate; the
+  order holds its choice as a chat floor answer or a recorded brief's
+  field; the export file name; scene-sequence with a choice of both
+  formats at 320 px and 12 fps files MP4 and WebM in handoff/exports,
+  ffprobed (codec, width, frame count), the page clip unchanged; an
+  export the package refuses (fps 100) is refused before anything is
+  drawn, with its reasons, and no hand-off folder appears; the build
+  step tells the maker to place the scene clip when the order holds a
+  choice and only then. Also passing: tools/intake-stages.test.mjs,
+  tools/launch-services.test.mjs, tools/arabic-extract-groups.test.mjs,
+  tools/web-bake-gen.test.mjs, and packages/marketing's intake-arabic-
+  store and intake-fields-parity tests.
+
+FINDINGS
+  1. Honest limits: the page clip stays MP4, 640 wide, 24 fps. 4K at
+     120 fps is the largest the package allows (995 of 1000 megapixels
+     a second); anything else outside its limits is refused with the
+     reasons. The scene-sequence README said 3840 at 120 was refused;
+     it is allowed, and the README now says so.
+  2. Cost, measured: 4K at 120 fps draws about one frame a second in
+     software WebGL (a 2 s clip took 242 s alone), so a 15 s clip would
+     add about half an hour; the WebM of 1.7 s weighs 63 MB. Money: the
+     bake spends no model call and no price line of the order changes;
+     whether the client is charged for it is the owner's call.
+  3. An order on a chat intake also waits for the client's read-back of
+     the signed brief (held-by-read-back); that seam is not this
+     unit's, so this run uses the recorded brief's field. The chat
+     path is covered by the unit test of the floor answer.
+  4. The Arabic of the new question is filed but its group is not
+     gated here: the tools tier needs hunspell, languagetool and camel,
+     none of which run on this machine, so no record was filed and the
+     client reads the English until the gate passes (4me).

@@ -24,6 +24,9 @@ import type {
   AdsInbound, AdsMoney, AdsPlatform, AdsPorts, AdsRepliesPort,
 } from "./ads-ports";
 import { queueClientMessage } from "./client-messages";
+import { platformAds } from "./platform-names";
+import { adsLine, AR_COMMA } from "./ads-lines";
+import { COMPLAINT } from "./ads-reply-rules";
 import type { JobEnv, JobRan } from "./jobs";
 import type { ServiceRecords } from "./records";
 
@@ -64,23 +67,13 @@ const NO_BASELINE: SpikeBaseline = { hourlyMean: Infinity,
   hourlyP95: Infinity, negativeShare: null };
 
 /** The recorded stand-in for the sentiment test (4sm): a short list of
- * plain complaint words, English and Arabic. It never judges a reply. */
-const COMPLAINT = ["terrible", "worst", "rubbish", "disgusting", "awful",
-  "never again", "سيئ", "سيء", "أسوأ", "اسوأ", "مقرف", "فاشل", "لن أعود"];
+ * plain complaint words, English and Arabic (held in ads-reply-rules).
+ * It never judges a reply. */
 export const recordedNegative = (text: string): boolean =>
   COMPLAINT.some((w) => text.toLowerCase().includes(w));
 
 type Words = { en: string; ar: string };
-const NAMES: Record<string, Words> = {
-  meta: { en: "your Facebook and Instagram ads", ar: "إعلانات فيسبوك "
-    + "وإنستغرام" }, tiktok: { en: "your TikTok ads", ar: "إعلانات "
-    + "تيك توك" }, google: { en: "your Google ads", ar: "إعلانات جوجل" },
-  snapchat: { en: "your Snapchat ads", ar: "إعلانات سناب شات" },
-  linkedin: { en: "your LinkedIn ads", ar: "إعلانات لينكدإن" },
-  x: { en: "your X ads", ar: "إعلانات إكس" }, pinterest: {
-    en: "your Pinterest ads", ar: "إعلانات بنترست" } };
-const nameOf = (subject: string): Words => NAMES[subject]
-  ?? { en: "your ads and pages", ar: "إعلاناتكم وصفحاتكم" };
+const nameOf = (subject: string): Words => platformAds(subject);
 const HELD_NOTE = "Held: a comment alarm is open on this order.";
 
 /** What the client reads when an alarm opens: the crisis playbook's
@@ -88,46 +81,18 @@ const HELD_NOTE = "Held: a comment alarm is open on this order.";
 export function alertWords(subject: string, level: number,
   sensitive: boolean): Words {
   const n = nameOf(subject);
-  return {
-    en: `Comments on ${n.en} have risen sharply, and many are unhappy or `
-      + "make serious claims. Nothing new is spent and no automatic reply "
-      + "goes out. Our plan now: one calm voice and one clear line; honest "
-      + "criticism is never hidden (only abuse, spam and personal "
-      + "details); the evidence is saved with its times. Please read the "
-      + "comments and tell us the line you want. Nothing restarts by "
-      + "itself: when it is calm, tell us in the app and your ads and "
-      + "replies start again. Silence never restarts them."
-      + (level >= 3 ? " This is a major rise, so please answer today." : "")
-      + (sensitive ? " The subject is sensitive: please speak to us "
-        + "before anything is said in public." : ""),
-    ar: `ارتفعت التعليقات على ${n.ar} ارتفاعاً حاداً، وكثير منها غاضب أو `
-      + "يتضمن ادعاءات جدية. لا يُصرف شيء جديد ولا يخرج أي رد تلقائي. "
-      + "خطتنا الآن: صوت هادئ واحد وعبارة واضحة واحدة؛ لا نخفي النقد "
-      + "الصادق (نخفي فقط الإساءة والرسائل المزعجة والبيانات الشخصية)؛ "
-      + "ونحفظ الأدلة مع أوقاتها. نرجو أن تقرؤوا التعليقات وتخبرونا "
-      + "بالعبارة التي تريدونها. لا يعود شيء من تلقاء نفسه: حين يهدأ "
-      + "الوضع أخبرونا من التطبيق فتعود إعلاناتكم وردودكم. الصمت لا "
-      + "يعيدها أبداً."
-      + (level >= 3 ? " الارتفاع كبير، فنرجو أن تردوا علينا اليوم." : "")
-      + (sensitive ? " الموضوع حساس: نرجو أن تحدثونا قبل أي كلام علني."
-        : "") };
+  const a = adsLine("ads-crisis.alert", { name: n.en }, { name: n.ar });
+  const m = adsLine("ads-crisis.major"), s = adsLine("ads-crisis.sensitive");
+  return { en: a.en + (level >= 3 ? m.en : "") + (sensitive ? s.en : ""),
+    ar: a.ar + (level >= 3 ? m.ar : "") + (sensitive ? s.ar : "") };
 }
 
-const notPaused = (xs: AdsPlatform[]): Words => ({
-  en: `We could not pause ${xs.map((x) => nameOf(x).en).join(", ")} yet `
-    + "and are trying again. We will tell you when it is done.",
-  ar: `لم نتمكن بعد من إيقاف ${xs.map((x) => nameOf(x).ar).join("، ")} `
-    + "ونعيد المحاولة. سنخبركم عند الانتهاء." });
+const notPaused = (xs: AdsPlatform[]): Words => adsLine(
+  "ads-crisis.notPaused", { names: xs.map((x) => nameOf(x).en).join(", ") },
+  { names: xs.map((x) => nameOf(x).ar).join(AR_COMMA) });
 
-const liftedWords = (allClear: boolean): Words => allClear ? {
-  en: "Thank you: you lifted the hold. Your ads start again within the "
-    + "amount you approved, and automatic replies resume.",
-  ar: "شكراً لكم: رفعتم الإيقاف. تعود إعلاناتكم ضمن المبلغ الذي وافقتم "
-    + "عليه وتُستأنف الردود التلقائية." } : {
-  en: "Thank you: that hold is lifted. Another one is still open, so "
-    + "nothing restarts yet.",
-  ar: "شكراً لكم: رُفع ذلك الإيقاف. ما زال آخر مفتوحاً، فلا يعود شيء "
-    + "بعد." };
+const liftedWords = (allClear: boolean): Words => adsLine(
+  allClear ? "ads-crisis.liftedAll" : "ads-crisis.liftedOne");
 
 const keyOf = (c: string, o: string) => `${c}/${o}`;
 const load = async (rec: ServiceRecords, c: string, o: string) =>

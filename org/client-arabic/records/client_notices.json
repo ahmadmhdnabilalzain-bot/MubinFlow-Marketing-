@@ -1,0 +1,591 @@
+{
+ "version": 1,
+ "subject": "client:notices",
+ "textHash": [
+  "921bd475d8c7a4fcc4ce15cac88bedbdd71ef424ee77f0c6a85e",
+  "95a79e97fa59"
+ ],
+ "lines": [
+  {
+   "id": "client.notices.conceptsReadyTitle",
+   "ar": "تصاميمك جاهزة",
+   "en": "Your concepts are ready"
+  },
+  {
+   "id": "client.notices.conceptsReadyBody",
+   "ar": "اطّلع على التصاميم واختر ما يعجبك.",
+   "en": "Have a look and pick the one you like."
+  },
+  {
+   "id": "client.notices.questionWaitingTitle",
+   "ar": "نحتاج إجابة واحدة منك",
+   "en": "We need one answer from you"
+  },
+  {
+   "id": "client.notices.questionWaitingBody",
+   "ar": "هناك سؤال ينتظرك حتى يستمر العمل.",
+   "en": "A question is waiting so your work can go on."
+  },
+  {
+   "id": "client.notices.briefToApproveTitle",
+   "ar": "ملخص مشروعك جاهز للاعتماد",
+   "en": "Your brief is ready to approve"
+  },
+  {
+   "id": "client.notices.briefToApproveBody",
+   "ar": "اقرأه وأكّد، ثم نبدأ العمل.",
+   "en": "Read it and confirm, and we will begin."
+  },
+  {
+   "id": "client.notices.roundDoneTitle",
+   "ar": "اكتملت جولة التعديلات",
+   "en": "Your round of changes is done"
+  },
+  {
+   "id": "client.notices.roundDoneBody",
+   "ar": "اطّلع على ما تغيّر وأخبرنا إن كان مناسبًا.",
+   "en": "See what changed and tell us if it is right."
+  },
+  {
+   "id": "client.notices.siteDeliveredTitle",
+   "ar": "موقعك جاهز للتحميل",
+   "en": "Your website is ready to download"
+  },
+  {
+   "id": "client.notices.siteDeliveredBody",
+   "ar": "يصلك ملفٌّ مضغوط مع خطوات بسيطة لنشره.",
+   "en": [
+    "It comes as a zip with simple steps to put it ",
+    "online."
+   ]
+  },
+  {
+   "id": "client.notices.siteLiveTitle",
+   "ar": "موقعك أصبح مباشرًا",
+   "en": "Your website is live"
+  },
+  {
+   "id": "client.notices.siteLiveBody",
+   "ar": "الموقع متاح الآن للجميع. يمكنك زيارته الآن.",
+   "en": "It is now public. Take a look."
+  },
+  {
+   "id": "client.notices.reminderTitle",
+   "ar": "تذكير بسيط",
+   "en": "A small reminder"
+  },
+  {
+   "id": "client.notices.reminderBody",
+   "ar": "ما زال هناك أمر ينتظرك.",
+   "en": "Something is still waiting for you."
+  },
+  {
+   "id": "client.notices.issueAskedTitle",
+   "ar": "أخبرنا ما الذي لا يرضيك",
+   "en": "Tell us what is not right"
+  },
+  {
+   "id": "client.notices.issueAskedBody",
+   "ar": "نودّ أن نعرف بالضبط ما هي المشكلة.",
+   "en": "We would like to hear exactly what the issue is."
+  },
+  {
+   "id": "client.notices.newMessageTitle",
+   "ar": "لديك رسالة جديدة",
+   "en": "You have a new message"
+  },
+  {
+   "id": "client.notices.newMessageBody",
+   "ar": "وصلتك رسالة من فريقك.",
+   "en": "Your team has written to you."
+  },
+  {
+   "id": "client.notices.uiAsk",
+   "ar": "أخبرني عندما يحتاج أمر إلى انتباهي",
+   "en": "Tell me when something needs me"
+  },
+  {
+   "id": "client.notices.uiOn",
+   "ar": "الإشعارات مفعّلة",
+   "en": "Notifications are on"
+  },
+  {
+   "id": "client.notices.uiOff",
+   "ar": "تفعيل الإشعارات",
+   "en": "Turn on notifications"
+  },
+  {
+   "id": "client.notices.uiWait",
+   "ar": "جارٍ التفعيل...",
+   "en": "Turning on..."
+  },
+  {
+   "id": "client.notices.uiDenied",
+   "ar": [
+    "الإشعارات محظورة في هذا المتصفح. اسمح بها من ",
+    "إعدادات الموقع."
+   ],
+   "en": [
+    "Notifications are blocked in this browser. Allow ",
+    "them in the site settings."
+   ]
+  },
+  {
+   "id": "client.notices.uiUnsupported",
+   "ar": "لا يدعم هذا المتصفح عرض الإشعارات.",
+   "en": "This browser cannot show notifications."
+  },
+  {
+   "id": "client.notices.uiBell",
+   "ar": "الإشعارات",
+   "en": "Notifications"
+  },
+  {
+   "id": "client.notices.uiNone",
+   "ar": "لا جديد.",
+   "en": "Nothing new."
+  },
+  {
+   "id": "client.notices.uiRead",
+   "ar": "تعليم الكل كمقروء",
+   "en": "Mark all read"
+  },
+  {
+   "id": "client.notices.uiUnread",
+   "ar": "‏{n} غير مقروء",
+   "en": "{n} unread"
+  }
+ ],
+ "date": "2026-12-21T05:14:35.249Z",
+ "verdict": "held",
+ "heldBecause": "2 fault(s) stand after 2 rewrites",
+ "rounds": [
+  {
+   "n": 0,
+   "textHash": [
+    "2b21b7ad0a3211de486788393595c2aa00092e7831880c04fea6",
+    "911c396e3f4d"
+   ],
+   "engineFaults": [
+    {
+     "source": "engine",
+     "line": "client.notices.uiUnread",
+     "excerpt": "{n}",
+     "message": [
+      "latin-start: the piece starts with a Latin word, so ",
+      "the line is set left to right and the Arabic ends ",
+      "on the wrong side; put a right-to-left mark first"
+     ],
+     "fix": "‏{n}",
+     "ref": "F1"
+    }
+   ],
+   "tools": [
+    {
+     "tool": "languagetool",
+     "ran": true,
+     "findings": [
+      {
+       "source": "languagetool",
+       "line": "client.notices.briefToApproveTitle",
+       "excerpt": "جاهز",
+       "message": [
+        "AR_SIMPLE_REPLACE: لأن \"جاهز\" إذا عُدّ مشتقًّا من ",
+        "الفعل \"جهز\" كان معناه إسراع القتل، وقد يكون له وجه ",
+        "لغويّ إذا استعمل بمعنى \"ذو جهاز\"، فيقال: مدفع جاهز، ",
+        "أي ذو جهاز"
+       ],
+       "fix": "مُعدّ",
+       "ref": "F2"
+      },
+      {
+       "source": "languagetool",
+       "line": "client.notices.siteDeliveredTitle",
+       "excerpt": "جاهز",
+       "message": [
+        "AR_SIMPLE_REPLACE: لأن \"جاهز\" إذا عُدّ مشتقًّا من ",
+        "الفعل \"جهز\" كان معناه إسراع القتل، وقد يكون له وجه ",
+        "لغويّ إذا استعمل بمعنى \"ذو جهاز\"، فيقال: مدفع جاهز، ",
+        "أي ذو جهاز"
+       ],
+       "fix": "مُعدّ",
+       "ref": "F3"
+      }
+     ]
+    },
+    {
+     "tool": "camel",
+     "ran": true,
+     "findings": [
+      {
+       "source": "camel",
+       "line": "client.notices.uiDenied",
+       "excerpt": "المتصفح",
+       "message": "unknown to the lexicon of Modern Standard Arabic",
+       "ref": "F4"
+      },
+      {
+       "source": "camel",
+       "line": "client.notices.uiUnsupported",
+       "excerpt": "المتصفح",
+       "message": "unknown to the lexicon of Modern Standard Arabic",
+       "ref": "F5"
+      }
+     ]
+    }
+   ],
+   "reviews": [],
+   "rewrittenBy": {
+    "seat": "writer",
+    "model": "claude-sonnet-5-5"
+   }
+  },
+  {
+   "n": 1,
+   "textHash": [
+    "505261d37090f3ed85b1287c37db7433beacf66a086ad5793512",
+    "0aee83d168ef"
+   ],
+   "engineFaults": [],
+   "tools": [
+    {
+     "tool": "languagetool",
+     "ran": true,
+     "findings": [
+      {
+       "source": "languagetool",
+       "line": "client.notices.briefToApproveTitle",
+       "excerpt": "جاهز",
+       "message": [
+        "AR_SIMPLE_REPLACE: لأن \"جاهز\" إذا عُدّ مشتقًّا من ",
+        "الفعل \"جهز\" كان معناه إسراع القتل، وقد يكون له وجه ",
+        "لغويّ إذا استعمل بمعنى \"ذو جهاز\"، فيقال: مدفع جاهز، ",
+        "أي ذو جهاز"
+       ],
+       "fix": "مُعدّ",
+       "ref": "F1"
+      },
+      {
+       "source": "languagetool",
+       "line": "client.notices.siteDeliveredTitle",
+       "excerpt": "جاهز",
+       "message": [
+        "AR_SIMPLE_REPLACE: لأن \"جاهز\" إذا عُدّ مشتقًّا من ",
+        "الفعل \"جهز\" كان معناه إسراع القتل، وقد يكون له وجه ",
+        "لغويّ إذا استعمل بمعنى \"ذو جهاز\"، فيقال: مدفع جاهز، ",
+        "أي ذو جهاز"
+       ],
+       "fix": "مُعدّ",
+       "ref": "F2"
+      }
+     ]
+    },
+    {
+     "tool": "camel",
+     "ran": true,
+     "findings": [
+      {
+       "source": "camel",
+       "line": "client.notices.uiDenied",
+       "excerpt": "المتصفح",
+       "message": "unknown to the lexicon of Modern Standard Arabic",
+       "ref": "F3"
+      },
+      {
+       "source": "camel",
+       "line": "client.notices.uiUnsupported",
+       "excerpt": "المتصفح",
+       "message": "unknown to the lexicon of Modern Standard Arabic",
+       "ref": "F4"
+      }
+     ]
+    }
+   ],
+   "reviews": [
+    {
+     "role": "editor",
+     "seat": "arabic-editor",
+     "model": "claude-sonnet-5-5",
+     "verdict": "pass",
+     "faults": [],
+     "clears": [
+      {
+       "ref": "F1",
+       "because": [
+        "\"جاهز\" is standard, widely used Modern Standard ",
+        "Arabic for \"ready\". The checker's replacement hint ",
+        "is a purist preference, not an error a reader would ",
+        "notice."
+       ]
+      },
+      {
+       "ref": "F2",
+       "because": [
+        "the same finding as F1. \"جاهز\" is correct and ",
+        "idiomatic here."
+       ]
+      },
+      {
+       "ref": "F3",
+       "because": [
+        "\"المتصفح\" (browser) is the established word in UAE ",
+        "and wider Arabic interfaces. The lexicon gap is a ",
+        "tool limitation, and the spelling and agreement are ",
+        "correct."
+       ]
+      },
+      {
+       "ref": "F4",
+       "because": "the same finding as F3. \"المتصفح\" is correct."
+      }
+     ],
+     "at": "2026-12-21T05:13:02.858Z"
+    },
+    {
+     "role": "second",
+     "seat": "arabic-second",
+     "model": "claude-opus-5-5",
+     "verdict": "faults",
+     "faults": [
+      {
+       "line": "client.notices.siteDeliveredBody",
+       "fault": [
+        "يصلك الموقع في ملف مضغوط مع خطوات بسيطة لنشره. ",
+        "CLEAR F1 [client.notices.briefToApproveTitle] ",
+        "\"جاهز\" meaning \"ready\" is standard, accepted Modern ",
+        "Standard Arabic usage in Arabic press and ",
+        "interfaces. The checker's old purist objection does ",
+        "not mislead any reader, and \"مُعدّ\" would be a ",
+        "style choice, not a correction. CLEAR F2 ",
+        "[client.notices.siteDeliveredTitle] The ruling is ",
+        "the same as F1. \"جاهز للتحميل\" is correct and ",
+        "clear. CLEAR F3 [client.notices.uiDenied] \"المتصفح\" ",
+        "is the settled Modern Standard Arabic term for a ",
+        "web browser in UAE government and software ",
+        "interfaces. It is spelled correctly; the lexicon ",
+        "simply lacks this modern technical word. CLEAR F4 ",
+        "[client.notices.uiUnsupported] The ruling is the ",
+        "same as F3. \"المتصفح\" is correct and standard."
+       ]
+      },
+      {
+       "line": "client.notices.siteDeliveredBody",
+       "fault": [
+        "\"ملفًا مضغوطًا\" is in the accusative, but ملف is ",
+        "the subject of يصلك and must be nominative."
+       ],
+       "fix": "يصلك ملفٌّ مضغوط مع خطوات بسيطة لنشره."
+      }
+     ],
+     "clears": [
+      {
+       "ref": "F1",
+       "because": [
+        "\"جاهز\" meaning \"ready\" is standard, accepted Modern ",
+        "Standard Arabic and the usual word in interface ",
+        "notices. The old purist objection does not make it ",
+        "an error a reader would notice, and \"مُعدّ\" would ",
+        "be a style preference."
+       ]
+      },
+      {
+       "ref": "F2",
+       "because": [
+        "The same reason as F1 applies. \"موقعك جاهز للتحميل\" ",
+        "is correct Modern Standard Arabic."
+       ]
+      },
+      {
+       "ref": "F3",
+       "because": [
+        "\"متصفح\" is the established Modern Standard Arabic ",
+        "term for a web browser. It is used in UAE ",
+        "government technology terms and browser interfaces. ",
+        "The checker flags it only because the word is ",
+        "missing from its lexicon."
+       ]
+      },
+      {
+       "ref": "F4",
+       "because": [
+        "The same reason as F3 applies. The word is correct ",
+        "and standard here."
+       ]
+      }
+     ],
+     "at": "2026-12-21T05:13:45.070Z"
+    }
+   ],
+   "rewrittenBy": {
+    "seat": "writer",
+    "model": "claude-sonnet-5-5"
+   }
+  },
+  {
+   "n": 2,
+   "textHash": [
+    "921bd475d8c7a4fcc4ce15cac88bedbdd71ef424ee77f0c6a85e",
+    "95a79e97fa59"
+   ],
+   "engineFaults": [],
+   "tools": [
+    {
+     "tool": "languagetool",
+     "ran": true,
+     "findings": [
+      {
+       "source": "languagetool",
+       "line": "client.notices.briefToApproveTitle",
+       "excerpt": "جاهز",
+       "message": [
+        "AR_SIMPLE_REPLACE: لأن \"جاهز\" إذا عُدّ مشتقًّا من ",
+        "الفعل \"جهز\" كان معناه إسراع القتل، وقد يكون له وجه ",
+        "لغويّ إذا استعمل بمعنى \"ذو جهاز\"، فيقال: مدفع جاهز، ",
+        "أي ذو جهاز"
+       ],
+       "fix": "مُعدّ",
+       "ref": "F1"
+      },
+      {
+       "source": "languagetool",
+       "line": "client.notices.siteDeliveredTitle",
+       "excerpt": "جاهز",
+       "message": [
+        "AR_SIMPLE_REPLACE: لأن \"جاهز\" إذا عُدّ مشتقًّا من ",
+        "الفعل \"جهز\" كان معناه إسراع القتل، وقد يكون له وجه ",
+        "لغويّ إذا استعمل بمعنى \"ذو جهاز\"، فيقال: مدفع جاهز، ",
+        "أي ذو جهاز"
+       ],
+       "fix": "مُعدّ",
+       "ref": "F2"
+      }
+     ]
+    },
+    {
+     "tool": "camel",
+     "ran": true,
+     "findings": [
+      {
+       "source": "camel",
+       "line": "client.notices.uiDenied",
+       "excerpt": "المتصفح",
+       "message": "unknown to the lexicon of Modern Standard Arabic",
+       "ref": "F3"
+      },
+      {
+       "source": "camel",
+       "line": "client.notices.uiUnsupported",
+       "excerpt": "المتصفح",
+       "message": "unknown to the lexicon of Modern Standard Arabic",
+       "ref": "F4"
+      }
+     ]
+    }
+   ],
+   "reviews": [
+    {
+     "role": "editor",
+     "seat": "arabic-editor",
+     "model": "claude-sonnet-5-5",
+     "verdict": "pass",
+     "faults": [],
+     "clears": [
+      {
+       "ref": "F1",
+       "because": [
+        "\"جاهز\" is standard, widely used Modern Standard ",
+        "Arabic for \"ready\". The LanguageTool suggestion is ",
+        "a purist preference, so the usage is not an error ",
+        "and no reader is misled."
+       ]
+      },
+      {
+       "ref": "F2",
+       "because": [
+        "Same as F1. \"موقعك جاهز للتحميل\" is correct and ",
+        "natural."
+       ]
+      },
+      {
+       "ref": "F3",
+       "because": [
+        "\"المتصفح\" (browser) is correct, current Modern ",
+        "Standard Arabic. The lexicon simply lacks this ",
+        "modern term, so it is not an error."
+       ]
+      },
+      {
+       "ref": "F4",
+       "because": [
+        "Same as F3. \"لا يدعم هذا المتصفح عرض الإشعارات\" is ",
+        "correct."
+       ]
+      }
+     ],
+     "at": "2026-12-21T05:14:13.937Z"
+    },
+    {
+     "role": "second",
+     "seat": "arabic-second",
+     "model": "claude-opus-5-5",
+     "verdict": "faults",
+     "faults": [
+      {
+       "line": "client.notices.siteLiveTitle",
+       "fault": [
+        "«مباشرًا» is a calque of English \"live\". In Arabic, ",
+        "a site described as «مباشر» reads like a live ",
+        "broadcast, not a site that is published and open to ",
+        "the public."
+       ],
+       "fix": "موقعك منشور الآن على الإنترنت"
+      },
+      {
+       "line": "client.notices.uiUnread",
+       "fault": [
+        "«غير مقروء» is singular masculine and does not ",
+        "agree with a counted plural of notifications. «‏5 ",
+        "غير مقروء» reads wrong."
+       ],
+       "fix": "‏غير المقروءة: {n}"
+      }
+     ],
+     "clears": [
+      {
+       "ref": "F1",
+       "because": [
+        "«جاهز» means \"ready\". It is established Modern ",
+        "Standard Arabic in this sense, accepted in standard ",
+        "usage and dictionaries. The objection only covers a ",
+        "rare older sense that no reader will take."
+       ]
+      },
+      {
+       "ref": "F2",
+       "because": [
+        "«جاهز» is the same case as F1: standard, correct ",
+        "Modern Standard Arabic for \"ready\"."
+       ]
+      },
+      {
+       "ref": "F3",
+       "because": [
+        "«المتصفح» is the settled standard Arabic term for a ",
+        "web browser in UAE government and interface usage. ",
+        "The lexicon simply lacks the modern term."
+       ]
+      },
+      {
+       "ref": "F4",
+       "because": [
+        "«المتصفح» is the same case as F3: the standard term ",
+        "for \"browser\", correctly spelled."
+       ]
+      }
+     ],
+     "at": "2026-12-21T05:14:35.249Z"
+    }
+   ]
+  }
+ ]
+}

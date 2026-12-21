@@ -22,7 +22,7 @@ vec4 fx(vec4 c, vec2 uv) {
     float t = float(i) / ${FRINGE_STEPS - 1}. * 2. - 1.;
     vec4 p = pm(uv + off * t / u_res);
     vec3 k = vec3(smoothstep(-.4, .9, t), exp(-3. * t * t),
-      smoothstep(.4, -.9, t));
+      (1.-smoothstep(-.9,.4, t)));
     s += p.rgb * k; al += p.a * k; w += k;
   }
   s /= w; al /= w;

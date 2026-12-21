@@ -1,0 +1,155 @@
+{
+ "version": 1,
+ "subject": "client:scene-chat-ui",
+ "textHash": [
+  "c6dcecea6879299e4bb80fa1a4153beb4249d5877432596f7687",
+  "4e7191cad5af"
+ ],
+ "lines": [
+  {
+   "id": "client.scene-chat-ui.title",
+   "ar": "حرّك المشهد",
+   "en": "Move the scene"
+  },
+  {
+   "id": "client.scene-chat-ui.hint",
+   "ar": [
+    "اكتب ما تريد تغييره في المشهد المتحرك: لونه أو ",
+    "سرعته أو كثافته. سنعيد صياغته لك، ولن نغيّر شيئاً ",
+    "حتى توافق."
+   ],
+   "en": [
+    "Say what you would like changed in the moving ",
+    "scene: its colour, speed or density. We say it back ",
+    "and change nothing until you agree."
+   ]
+  },
+  {
+   "id": "client.scene-chat-ui.label",
+   "ar": "ما الذي تريد تغييره؟",
+   "en": "What would you like to change?"
+  },
+  {
+   "id": "client.scene-chat-ui.send",
+   "ar": "إرسال",
+   "en": "Send"
+  },
+  {
+   "id": "client.scene-chat-ui.you",
+   "ar": "أنت",
+   "en": "You"
+  },
+  {
+   "id": "client.scene-chat-ui.us",
+   "ar": "نحن",
+   "en": "Us"
+  },
+  {
+   "id": "client.scene-chat-ui.none",
+   "ar": "لا رسائل بعد.",
+   "en": "Nothing said yet."
+  },
+  {
+   "id": "client.scene-chat-ui.waiting",
+   "ar": [
+    "بانتظار ردّك. اكتب نعم للمتابعة، أو قل ما تريد ",
+    "تغييره."
+   ],
+   "en": [
+    "Waiting for your answer. Reply yes to go ahead, or ",
+    "say what to change."
+   ]
+  },
+  {
+   "id": "client.scene-chat-ui.round",
+   "ar": [
+    "كل طلب تؤكده يستهلك واحدة من الجولات المشمولة في ",
+    "طلبك."
+   ],
+   "en": [
+    "Each request you confirm uses one of your included ",
+    "rounds."
+   ]
+  }
+ ],
+ "date": "2026-12-21T05:12:07.335Z",
+ "verdict": "approved",
+ "rounds": [
+  {
+   "n": 0,
+   "textHash": [
+    "c6dcecea6879299e4bb80fa1a4153beb4249d5877432596f7687",
+    "4e7191cad5af"
+   ],
+   "engineFaults": [],
+   "tools": [
+    {
+     "tool": "languagetool",
+     "ran": true,
+     "findings": [
+      {
+       "source": "languagetool",
+       "line": "client.scene-chat-ui.hint",
+       "excerpt": "شيئاً",
+       "message": [
+        "typo_000_tanwin_nasb: لأنه من الأخطاء الشائعة كتابة ",
+        "التنوين على الألف، والصحيح أن تُكتب على الحرف الذي ",
+        "قبل الألف؛ لأن التنوين نون ساكنة والألف ساكنة، فلا ",
+        "يجتمع ساكنان\n: \"شيئًا\"\n      "
+       ],
+       "fix": "شيئًا",
+       "ref": "F1"
+      }
+     ]
+    },
+    {
+     "tool": "camel",
+     "ran": true,
+     "findings": []
+    }
+   ],
+   "reviews": [
+    {
+     "role": "editor",
+     "seat": "arabic-editor",
+     "model": "claude-sonnet-5-5",
+     "verdict": "pass",
+     "faults": [],
+     "clears": [
+      {
+       "ref": "F1",
+       "because": [
+        "«شيئاً» with the tanwin written on the alif is a ",
+        "widely accepted orthographic variant. It is a ",
+        "spelling-style preference, not an error a reader ",
+        "would notice or be misled by, and no house rule is ",
+        "broken, so there is no fault."
+       ]
+      }
+     ],
+     "at": "2026-12-21T05:11:52.963Z"
+    },
+    {
+     "role": "second",
+     "seat": "arabic-second",
+     "model": "claude-opus-5-5",
+     "verdict": "pass",
+     "faults": [],
+     "clears": [
+      {
+       "ref": "F1",
+       "because": [
+        "\"شيئاً\" puts the tanwin on the alif. This is an ",
+        "accepted, widespread convention in Modern Standard ",
+        "Arabic print, alongside \"شيئًا\", so it is not an ",
+        "error. It appears once in the text, so there is no ",
+        "mixing of the two forms within the piece."
+       ]
+      }
+     ],
+     "at": "2026-12-21T05:12:07.334Z"
+    }
+   ]
+  }
+ ]
+}

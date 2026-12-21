@@ -144,6 +144,7 @@ Director. Paid amplification: PPC Specialist.
 - [Crisis](playbooks/crisis.md), [weekly report](playbooks/weekly-report.md).
 - [Make assets](playbooks/produce-video-and-graphic.md): read to make video.
 - [Direct a video](playbooks/direct-the-video.md): read to script, shoot, edit.
+- [Generated film](playbooks/generated-film-for-reels.md): read for `film`.
 - [Carousels](playbooks/carousel-and-thumbnail-brief.md): read for carousels.
 - [Live](playbooks/live-and-event-coverage.md): read for lives, events.
 - [Live selling](playbooks/live-selling-show.md): read to sell on a live show.
@@ -159,8 +160,7 @@ Director. Paid amplification: PPC Specialist.
 - [Boost hand-off](playbooks/boost-handoff.md): read to pick a post to boost.
 - [Instagram](playbooks/platform-instagram.md): read for Instagram.
 - [Stories](playbooks/stories.md): read to plan Stories and Highlights.
-- [Account stages](playbooks/instagram-account-stages.md): work by follower
-  stage.
+- [Account stages](playbooks/instagram-account-stages.md): by follower stage.
 - [Brand collaborations](playbooks/brand-collaborations.md): a joint post.
 - [TikTok](playbooks/platform-tiktok.md): read for TikTok.
 - [Facebook](playbooks/platform-facebook.md): read for Facebook Pages.

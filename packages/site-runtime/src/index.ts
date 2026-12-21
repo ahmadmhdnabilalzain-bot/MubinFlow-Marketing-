@@ -107,6 +107,10 @@ export * as webBAr from "./web-b/ar";
 export * as webBAlpha from "./web-b/alpha";
 // web-b hls
 export * as webBHls from "./web-b/hls";
+// fx lanyard
+export * as fxLanyard from "./fx/lanyard";
+// capc-bg-liquid: metaballs, ferrofluid and masked metal paint
+export * as fxBgLiquid from "./fx/bg-liquid";
 // R1: the web block catalogue
 export {
   checkDescriptor, checkSchema, defaultsOf, validateValue,
@@ -117,3 +121,38 @@ export { WEB_B_BLOCKS } from "./web-b/catalogue";
 import { WEB_B_BLOCKS } from "./web-b/catalogue";
 /** Every block this package lists for the web block catalogue. */
 export const WEB_BLOCKS = WEB_B_BLOCKS;
+// capc-text-glyph
+export * as textGlyph from "./fx/text-glyph";
+
+// capc-text-cycle: scramble and typewriter text
+export * as textCycle from "./fx/text-cycle";
+
+// capc-text-marks
+export * as fxTextMarks from "./fx/text-marks";
+export * as fxSiteUtils from "./fx/site-utils";
+export {
+  mountBeam, pathThrough, mirrorPathD, beamProgress,
+  type Beam, type BeamOptions,
+} from "./fx/path-scrub";
+export * as navFx from "./fx/nav-fx";
+// capc-micro-tactile
+export * as microTactile from "./fx/micro-tactile";
+export * as fxTextSwap from "./fx/text-swap";
+// web-c text through a shader
+export * as textGl from "./fx/text-gl";
+// capc-webcam-grid
+export * as fxWebcamGrid from "./fx/webcam-grid";
+// capc glow surfaces
+export * as glowSurfaces from "./fx/glow-surfaces";
+export * as cursorImage from "./fx/cursor-image";
+// capc-electric
+export * as fxElectric from "./fx/electric";
+// capc-paper-fx: sticker peel, ticket tear, 3D card flip
+export * as paperFx from "./fx/paper-fx";
+// capc-globe: dotted globe and flat UAE map with arcs and pins
+export * as fxGlobe from "./fx/globe";
+export {
+  RETRO_KINDS, bgRetroPoster, mountBgRetro, planBgRetro, retroGradientCss,
+  type RetroKind, type RetroMount, type RetroPlan, type RetroWant,
+} from "./fx/bg-retro";
+export * as fxGalleryFx from "./fx/gallery-fx";

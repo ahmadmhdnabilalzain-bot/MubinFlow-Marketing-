@@ -6,6 +6,12 @@ Read for: a job that failed, returned the wrong file, or returned
 success with nothing to show. Each row below was reproduced with the
 `bpy` 5.3.1 module [S40]; the exact wording is Blender's.
 
+Fits: a job that failed, returned the wrong file, or returned success with
+nothing to show.
+
+Not for: writing a job script from scratch, which is python-headless.md and
+python-recipes.md.
+
 ## Failures that stop the job
 
 - **Process dies, exit code 134, message `Couldn't open

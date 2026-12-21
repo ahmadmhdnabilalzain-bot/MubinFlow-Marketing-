@@ -24,7 +24,10 @@ export type MarketingMounted = {
   readonly reason: string | null;
   readonly frames: number;
   update: (settings: unknown) => void;
+  /** Stops the loop; the last picture stays. */
   stop: () => void;
+  /** Stops, lets go of the listeners and frees the GL objects. */
+  dispose: () => void;
 };
 
 function size(canvas: HTMLCanvasElement, maxDpr: number): void {
@@ -33,6 +36,14 @@ function size(canvas: HTMLCanvasElement, maxDpr: number): void {
   const h = Math.max(1, Math.round(canvas.clientHeight * dpr));
   if (canvas.width !== w) canvas.width = w;
   if (canvas.height !== h) canvas.height = h;
+}
+
+/** Calls `onLost` when the browser takes the WebGL context away. */
+function watchContextLoss(canvas: HTMLCanvasElement,
+  onLost: () => void): () => void {
+  const h = (e: Event): void => { e.preventDefault(); onLost(); };
+  canvas.addEventListener("webglcontextlost", h);
+  return () => canvas.removeEventListener("webglcontextlost", h);
 }
 
 export function marketingMountShader(canvas: HTMLCanvasElement,
@@ -57,9 +68,14 @@ export function marketingMountShader(canvas: HTMLCanvasElement,
     gradient();
     return { get mode() { return state.mode; },
       get reason() { return state.reason; }, frames: 0,
-      update: () => undefined, stop: () => undefined };
+      update: () => undefined, stop: () => undefined,
+      dispose: () => undefined };
   }
   const r = marketingRenderer(gl, def);
+  const unwatch = watchContextLoss(canvas, () => {
+    stopped = true; cancelAnimationFrame(raf);
+    state.reason = "context-lost"; gradient();
+  });
   const paint = (t: number): void => {
     size(canvas, Number(s["maxDpr"]));
     r.draw(t, s);
@@ -87,13 +103,17 @@ export function marketingMountShader(canvas: HTMLCanvasElement,
     document.addEventListener("visibilitychange", onVisible);
     raf = requestAnimationFrame(tick);
   }
+  const stop = (): void => {
+    stopped = true; cancelAnimationFrame(raf);
+    document.removeEventListener("visibilitychange", onVisible);
+  };
   return {
     get mode() { return state.mode; },
     get reason() { return state.reason; },
     get frames() { return state.frames; },
     update(next) { s = marketingShaderNormalise(schema, next);
       if (state.mode === "still") still(); },
-    stop() { stopped = true; cancelAnimationFrame(raf);
-      document.removeEventListener("visibilitychange", onVisible); },
+    stop,
+    dispose() { stop(); unwatch(); r.dispose(); },
   };
 }

@@ -16,6 +16,7 @@ import {
 } from "./ads-core";
 import { queueClientMessage } from "./client-messages";
 import type { Words } from "./ads-order-texts";
+import { adsLine, AR_COMMA } from "./ads-lines";
 import type { AdsPorts } from "./ads-ports";
 import type { JobEnv, JobRan } from "./jobs";
 
@@ -164,14 +165,8 @@ function noShare(r: DigestRecord): Words {
   const m = r.voice.reasons[0] ?? "";
   const rival = /two or more brands/.test(m);
   const test = /untested/.test(m);
-  return {
-    en: rival ? "No share of voice yet: name at least one rival."
-      : test ? "No share of voice this week: a rival's search is not "
-        + "tested yet." : "No share of voice this week: nothing was "
-        + "counted.",
-    ar: rival ? "لا حصة حضور بعد: سمّوا منافساً واحداً على الأقل."
-      : test ? "لا حصة حضور هذا الأسبوع: بحث أحد المنافسين لم يُختبر بعد."
-        : "لا حصة حضور هذا الأسبوع: لم يُحصَ شيء." };
+  return adsLine(rival ? "ads-listen.noShareRival"
+    : test ? "ads-listen.noShareTest" : "ads-listen.noShareNone");
 }
 
 function shareWords(r: DigestRecord): Words {
@@ -179,58 +174,41 @@ function shareWords(r: DigestRecord): Words {
   const rows = (sep: string) => r.voice.rows.map((x) =>
     `${x.brand} ${pc(x.share.value)}`).join(sep);
   const n = r.voice.rows[0]!.share.base.n;
-  return { en: `Share of voice over ${n} public posts: ${rows(", ")}.`,
-    ar: `حصة الحضور، محسوبة على المنشورات العامة وعددها ${n}: `
-      + `${rows("، ")}.` };
+  return adsLine("ads-listen.share", { n, rows: rows(", ") },
+    { n, rows: rows(AR_COMMA) });
 }
 
 function moveWords(r: DigestRecord): Words {
   const m = r.move;
   if (!m) return { en: "", ar: "" };
-  const p = Math.abs(m.points);
-  if (m.verdict === "noise") return {
-    en: " Against last week this is within normal weekly movement.",
-    ar: " مقارنة بالأسبوع الماضي، هذا ضمن التذبذب الأسبوعي المعتاد." };
-  const up = m.points >= 0;
-  return { en: ` Against last week, ${r.own} is ${up ? "up" : "down"} `
-    + `${p} points.`, ar: ` مقارنة بالأسبوع الماضي، ${up ? "ارتفعت"
-    : "انخفضت"} حصة ${r.own} ${p} نقطة.` };
+  const p = Math.abs(m.points), own = r.own;
+  if (m.verdict === "noise") return adsLine("ads-listen.moveNoise");
+  return adsLine(m.points >= 0 ? "ads-listen.moveUp"
+    : "ads-listen.moveDown", { own, p });
 }
 
 function feelingWords(r: DigestRecord): Words {
   const f = r.feeling, s = f.split;
-  if (f.mode === "none") return {
-    en: " We show no sentiment split this week: our reading is not "
-      + "reliable enough yet.",
-    ar: " لا نعرض تقسيماً للمشاعر هذا الأسبوع: قراءتنا ليست موثوقة بعد." };
-  const hand = f.mode === "read-by-hand";
-  return { en: ` Feeling in ${r.own}'s mentions: ${s.positive} positive, `
-    + `${s.negative} negative, ${s.neutral} neutral`
-    + `${hand ? " (read by hand: this is a guide, not a count)" : ""}.`,
-  ar: ` المشاعر في الإشارات إلى ${r.own}: ${s.positive} إيجابي، ${s.negative} `
-    + `سلبي، ${s.neutral} محايد${hand ? " (تُقرأ يدوياً: هذا مؤشر وليس "
-      + "عدّاً)" : ""}.` };
+  if (f.mode === "none") return adsLine("ads-listen.feelingNone");
+  const hand = f.mode === "read-by-hand" ? adsLine("ads-listen.hand")
+    : { en: "", ar: "" };
+  const v = { own: r.own, pos: s.positive, neg: s.negative,
+    neu: s.neutral };
+  return adsLine("ads-listen.feeling", { ...v, hand: hand.en },
+    { ...v, hand: hand.ar });
 }
 
 /** The digest as the client reads it: plain, in both languages. */
 export function digestWords(r: DigestRecord): Words {
-  if (r.counted === 0) return {
-    en: `Your weekly listening digest (${r.from} to ${r.to}). We found `
-      + "no public mentions this week.",
-    ar: `ملخص الاستماع الأسبوعي (${r.from} إلى ${r.to}). لم نجد أي `
-      + "إشارة عامة هذا الأسبوع." };
+  const span = { from: r.from, to: r.to };
+  if (r.counted === 0) return adsLine("ads-listen.empty", span);
   const sh = shareWords(r), mv = moveWords(r), fe = feelingWords(r);
-  const mix = `${r.mix.en ?? 0} English, ${r.mix.ar ?? 0} Arabic`;
-  return {
-    en: `Your weekly listening digest (${r.from} to ${r.to}). We found `
-      + `${r.counted} public mentions across your brand and the rivals `
-      + `you named (${mix}). ${sh.en}${mv.en}${fe.en} These are public `
-      + "mentions we could find, not every mention.",
-    ar: `ملخص الاستماع الأسبوعي (${r.from} إلى ${r.to}). `
-      + "عدد الإشارات العامة لعلامتكم ولمنافسيكم الذين سمّيتموهم: "
-      + `${r.counted} (${r.mix.en ?? 0} بالإنجليزية، `
-      + `${r.mix.ar ?? 0} بالعربية). ${sh.ar}${mv.ar}${fe.ar} هذه `
-      + "إشارات عامة استطعنا إيجادها، وليست كل ما قيل." };
+  const m = adsLine("ads-listen.mix", { en: r.mix.en ?? 0,
+    ar: r.mix.ar ?? 0 });
+  const v = { ...span, counted: r.counted };
+  return adsLine("ads-listen.digest",
+    { ...v, mix: m.en, share: sh.en, move: mv.en, feeling: fe.en },
+    { ...v, mix: m.ar, share: sh.ar, move: mv.ar, feeling: fe.ar });
 }
 
 /** Makes each due digest once, on the Monday after the week ends. The

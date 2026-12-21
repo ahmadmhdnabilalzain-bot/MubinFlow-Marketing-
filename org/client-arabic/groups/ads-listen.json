@@ -1,0 +1,93 @@
+{
+  "en": {
+    "noShareRival": [
+      "No share of voice yet: name at least one ",
+      "rival."
+    ],
+    "noShareTest": [
+      "No share of voice this week: a rival's search ",
+      "is not tested yet."
+    ],
+    "noShareNone": [
+      "No share of voice this week: nothing was ",
+      "counted."
+    ],
+    "share": "Share of voice over {n} public posts: {rows}.",
+    "moveNoise": [
+      " Against last week this is within normal ",
+      "weekly movement."
+    ],
+    "moveUp": " Against last week, {own} is up {p} points.",
+    "moveDown": " Against last week, {own} is down {p} points.",
+    "feelingNone": [
+      " We show no sentiment split this week: our ",
+      "reading is not reliable enough yet."
+    ],
+    "feeling": [
+      " Feeling in {own}'s mentions: {pos} positive, ",
+      "{neg} negative, {neu} neutral{hand}."
+    ],
+    "hand": " (read by hand: this is a guide, not a count)",
+    "mix": "{en} English, {ar} Arabic",
+    "empty": [
+      "Your weekly listening digest ({from} to ",
+      "{to}). We found no public mentions this week."
+    ],
+    "digest": [
+      "Your weekly listening digest ({from} to ",
+      "{to}). We found {counted} public mentions ",
+      "across your brand and the rivals you named ",
+      "({mix}). {share}{move}{feeling} These are ",
+      "public mentions we could find, not every ",
+      "mention."
+    ]
+  },
+  "ar": {
+    "noShareRival": [
+      "لا حصة حضور بعد: سمّوا منافسًا واحدًا على ",
+      "الأقل."
+    ],
+    "noShareTest": [
+      "لا حصة حضور هذا الأسبوع: بحث أحد المنافسين لم ",
+      "يُختبر بعد."
+    ],
+    "noShareNone": "لا حصة حضور هذا الأسبوع: لم يُحصَ شيء.",
+    "share": [
+      "حصة الحضور، محسوبة على المنشورات العامة ",
+      "وعددها {n}: {rows}."
+    ],
+    "moveNoise": [
+      " بالمقارنة مع الأسبوع الماضي، هذا ضمن التذبذب ",
+      "الأسبوعي المعتاد."
+    ],
+    "moveUp": [
+      " بالمقارنة مع الأسبوع الماضي، ارتفعت حصة ",
+      "{own}، والفرق بالنقاط: {p}."
+    ],
+    "moveDown": [
+      " بالمقارنة مع الأسبوع الماضي، انخفضت حصة ",
+      "{own}، والفرق بالنقاط: {p}."
+    ],
+    "feelingNone": [
+      " لا نعرض تقسيمًا للمشاعر هذا الأسبوع: قراءتنا ",
+      "ليست موثوقة بعد."
+    ],
+    "feeling": [
+      " المشاعر في الإشارات إلى {own}: {pos} إيجابي، ",
+      "{neg} سلبي، {neu} محايد{hand}."
+    ],
+    "hand": " (تُقرأ يدويًا: هذا مؤشر وليس عدًّا)",
+    "mix": "‏{en} بالإنجليزية، {ar} بالعربية",
+    "empty": [
+      "ملخص الاستماع الأسبوعي ({from} إلى {to}). لم ",
+      "نجد أي إشارة عامة هذا الأسبوع."
+    ],
+    "digest": [
+      "ملخص الاستماع الأسبوعي ({from} إلى {to}). عدد ",
+      "الإشارات العامة لعلامتكم ولمنافسيكم المذكورين ",
+      "في طلبكم: {counted} ({mix}). ",
+      "{share}{move}{feeling} هذه إشارات عامة ",
+      "استطعنا إيجادها، وليست كل ما قيل."
+    ]
+  }
+}

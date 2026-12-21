@@ -9,6 +9,11 @@ and a printed label, and a check that the render still shows the
 brand colour. Shapes are in three-d-modelling.md; light in
 three-d-lighting-camera.md; colour management in colour-ocio-aces.md.
 
+Fits: building the surfaces of a product shot in a script: Principled BSDF
+inputs, plastic, glass, metal and a printed label.
+
+Not for: shapes (three-d-modelling.md) or light, which have their own files.
+
 ## The Principled BSDF on 5.3.1
 
 Input names, read from a new material [S40]: Base Color, Metallic,

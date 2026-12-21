@@ -42,6 +42,112 @@ import gAdsOrder from
   "../../../org/client-arabic/groups/ads-order.json";
 import gScheduleOrder from
   "../../../org/client-arabic/groups/schedule-order.json";
+import gAdsClose from
+  "../../../org/client-arabic/groups/ads-close.json";
+import gAdsCommerce from
+  "../../../org/client-arabic/groups/ads-commerce.json";
+import gAdsCore from
+  "../../../org/client-arabic/groups/ads-core.json";
+import gAdsCrisis from
+  "../../../org/client-arabic/groups/ads-crisis.json";
+import gAdsListen from
+  "../../../org/client-arabic/groups/ads-listen.json";
+import gAdsPreflight from
+  "../../../org/client-arabic/groups/ads-preflight.json";
+import gAdsPreview from
+  "../../../org/client-arabic/groups/ads-preview.json";
+import gAdsReplies from
+  "../../../org/client-arabic/groups/ads-replies.json";
+import gAdsReport from
+  "../../../org/client-arabic/groups/ads-report.json";
+import gAdsRun from
+  "../../../org/client-arabic/groups/ads-run.json";
+import gAdsRepliesDoor from
+  "../../../org/client-arabic/groups/ads-replies-door.json";
+import gSceneChat from
+  "../../../org/client-arabic/groups/scene-chat.json";
+import gSceneChatUi from
+  "../../../org/client-arabic/groups/scene-chat-ui.json";
+import gLogoReadme from
+  "../../../org/client-arabic/groups/logo-readme.json";
+import gSocialReportRoi from
+  "../../../org/client-arabic/groups/social-report-roi.json";
+import gClientQuestions from
+  "../../../org/client-arabic/groups/client-questions.json";
+import gWatermark from
+  "../../../org/client-arabic/groups/watermark.json";
+import gSupportAnswer from
+  "../../../org/client-arabic/groups/support-answer.json";
+import gSupportDecide from
+  "../../../org/client-arabic/groups/support-decide.json";
+import gSupportEntry from
+  "../../../org/client-arabic/groups/support-entry.json";
+import gOrderNotes from
+  "../../../org/client-arabic/groups/order-notes.json";
+import gLogoWatch from
+  "../../../org/client-arabic/groups/logo-watch.json";
+import gAdsRoi from
+  "../../../org/client-arabic/groups/ads-roi.json";
+import gIntakeWebsite from
+  "../../../org/client-arabic/groups/intake-website.json";
+import gIntakeOrganicSocial from
+  "../../../org/client-arabic/groups/intake-organic-social.json";
+import gIntakePaid from
+  "../../../org/client-arabic/groups/intake-paid.json";
+import gIntakePaidSocial from
+  "../../../org/client-arabic/groups/intake-paid-social.json";
+import gIntakePaidSearch from
+  "../../../org/client-arabic/groups/intake-paid-search.json";
+import gIntakeSearchKeywords from
+  "../../../org/client-arabic/groups/intake-search-keywords.json";
+import gIntakeSearchOptimisation from
+  "../../../org/client-arabic/groups/intake-search-optimisation.json";
+import gIntakeEmailAndMessaging from
+  "../../../org/client-arabic/groups/intake-email-and-messaging.json";
+import gIntakeConversion from
+  "../../../org/client-arabic/groups/intake-conversion.json";
+import gIntakeLogoIdentity from
+  "../../../org/client-arabic/groups/intake-logo-identity.json";
+import gServiceChats from
+  "../../../org/client-arabic/groups/service-chats.json";
+import gServices from
+  "../../../org/client-arabic/groups/services.json";
+import gSetupChoices from
+  "../../../org/client-arabic/groups/setup-choices.json";
+import gExpectation from
+  "../../../org/client-arabic/groups/expectation.json";
+import gSectors from
+  "../../../org/client-arabic/groups/sectors.json";
+import gCities from
+  "../../../org/client-arabic/groups/cities.json";
+import gOccasions from
+  "../../../org/client-arabic/groups/occasions.json";
+import gPrintLabels from
+  "../../../org/client-arabic/groups/print-labels.json";
+import gInvoice from
+  "../../../org/client-arabic/groups/invoice.json";
+import gTermsPlain from
+  "../../../org/client-arabic/groups/terms-plain.json";
+import gEmailFooter from
+  "../../../org/client-arabic/groups/email-footer.json";
+import gServiceNames from
+  "../../../org/client-arabic/groups/service-names.json";
+import gBrandGuide from
+  "../../../org/client-arabic/groups/brand-guide.json";
+import gLogoGuide from
+  "../../../org/client-arabic/groups/logo-guide.json";
+import gAppStartAds from
+  "../../../org/client-arabic/groups/app-start-ads.json";
+import gAppStartSocial from
+  "../../../org/client-arabic/groups/app-start-social.json";
+import gAppStudy from
+  "../../../org/client-arabic/groups/app-study.json";
+import gAppSetup from
+  "../../../org/client-arabic/groups/app-setup.json";
+import gAppFinish from
+  "../../../org/client-arabic/groups/app-finish.json";
+import gAppOrders from
+  "../../../org/client-arabic/groups/app-orders.json";
 
 type Group = Readonly<Record<string, string | readonly string[]>>;
 type File = { readonly en: Group; readonly ar: Group };
@@ -66,6 +172,56 @@ const FILES: Readonly<Record<string, File>> = {
   social: gSocial,
   "ads-order": gAdsOrder,
   "schedule-order": gScheduleOrder,
+  "ads-replies-door": gAdsRepliesDoor,
+  "scene-chat": gSceneChat,
+  "scene-chat-ui": gSceneChatUi,
+  "logo-readme": gLogoReadme,
+  "social-report-roi": gSocialReportRoi,
+  "client-questions": gClientQuestions,
+  "watermark": gWatermark,
+  "support-answer": gSupportAnswer,
+  "support-decide": gSupportDecide,
+  "support-entry": gSupportEntry,
+  "ads-close": gAdsClose,
+  "ads-commerce": gAdsCommerce,
+  "ads-core": gAdsCore,
+  "ads-crisis": gAdsCrisis,
+  "ads-listen": gAdsListen,
+  "ads-preflight": gAdsPreflight,
+  "ads-preview": gAdsPreview,
+  "ads-replies": gAdsReplies,
+  "ads-report": gAdsReport,
+  "ads-run": gAdsRun,
+  "intake-website": gIntakeWebsite,
+  "intake-organic-social": gIntakeOrganicSocial,
+  "intake-paid": gIntakePaid,
+  "intake-paid-social": gIntakePaidSocial,
+  "intake-paid-search": gIntakePaidSearch,
+  "intake-search-keywords": gIntakeSearchKeywords,
+  "intake-search-optimisation": gIntakeSearchOptimisation,
+  "intake-email-and-messaging": gIntakeEmailAndMessaging,
+  "intake-conversion": gIntakeConversion,
+  "intake-logo-identity": gIntakeLogoIdentity,
+  "service-chats": gServiceChats,
+  "services": gServices,
+  "setup-choices": gSetupChoices,
+  "expectation": gExpectation,
+  "sectors": gSectors,
+  "cities": gCities,
+  "occasions": gOccasions,
+  "print-labels": gPrintLabels,
+  "invoice": gInvoice,
+  "terms-plain": gTermsPlain,
+  "email-footer": gEmailFooter,
+  "service-names": gServiceNames,
+  "brand-guide": gBrandGuide,
+  "logo-guide": gLogoGuide,
+  "app-start-ads": gAppStartAds,
+  "app-start-social": gAppStartSocial,
+  "app-study": gAppStudy,
+  "app-setup": gAppSetup,
+  "app-finish": gAppFinish,
+  "app-orders": gAppOrders,
 };
 
 /** The groups held as files, in one language. */

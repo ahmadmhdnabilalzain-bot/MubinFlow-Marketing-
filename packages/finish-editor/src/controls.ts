@@ -1,6 +1,7 @@
 // The finishing controls: five tone adjustments and an auto level.
 // Nothing here is a look or a pack; each is a number the client sets
 // on their own picture. Values outside a range are clamped to it.
+import { clientLine } from "../../../org/client-arabic/lines";
 import {
   marketingAutoLevel, marketingRaster, type MarketingRaster,
 } from "@payroll/marketing-image-effects";
@@ -8,15 +9,15 @@ import {
 export type FinishControl = { key: string; min: number; max: number;
   step: number; def: number; en: string; ar: string };
 
+const WORDS = (k: string) => clientLine(`finish-controls.${k}`);
+const control = (key: string): FinishControl => ({ key, min: -1, max: 1,
+  step: 0.05, def: 0, en: WORDS(key).en, ar: WORDS(key).ar });
+
+/** The labels live in the gated store (group `finish-controls`): the
+ * Arabic shows only once its gate record passes, else the English. */
 export const FINISH_CONTROLS: readonly FinishControl[] = [
-  { key: "exposure", min: -1, max: 1, step: 0.05, def: 0,
-    en: "Brightness", ar: "السطوع" },
-  { key: "contrast", min: -1, max: 1, step: 0.05, def: 0,
-    en: "Contrast", ar: "التباين" },
-  { key: "saturation", min: -1, max: 1, step: 0.05, def: 0,
-    en: "Colour strength", ar: "قوة اللون" },
-  { key: "warmth", min: -1, max: 1, step: 0.05, def: 0,
-    en: "Warmth", ar: "الدفء" },
+  control("exposure"), control("contrast"), control("saturation"),
+  control("warmth"),
 ];
 
 export type FinishValues = { exposure: number; contrast: number;

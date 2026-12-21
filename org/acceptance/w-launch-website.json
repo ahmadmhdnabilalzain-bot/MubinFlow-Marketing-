@@ -1,0 +1,21 @@
+{
+  "unit": "W-LAUNCH-WEBSITE",
+  "branch": "claude/w-launch-website",
+  "sha": "f195d7af",
+  "date": "2026-12-21",
+  "ledger": [
+    "4sm",
+    "4vi"
+  ],
+  "checks": [
+    {
+      "cmd": "vitest (command in the output file)",
+      "output": "org/acceptance/runs/w-launch-website-tests.txt"
+    }
+  ],
+  "live": "docs/verification/w-launch-website.txt",
+  "visual": false,
+  "review": "lead 2026-12-20: re-ran checks, read diff; merged",
+  "gaps": [],
+  "status": "done"
+}

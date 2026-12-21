@@ -1,0 +1,276 @@
+{
+ "version": 1,
+ "subject": "client:invoice",
+ "textHash": [
+  "b6f896053fa85e6051821f5558b323430e095e9ae9997c7965ee",
+  "fc4afa47643c"
+ ],
+ "lines": [
+  {
+   "id": "client.invoice.invoice",
+   "ar": "فاتورة",
+   "en": "Invoice"
+  },
+  {
+   "id": "client.invoice.number",
+   "ar": "الرقم",
+   "en": "Number"
+  },
+  {
+   "id": "client.invoice.date",
+   "ar": "التاريخ",
+   "en": "Date"
+  },
+  {
+   "id": "client.invoice.from",
+   "ar": "من",
+   "en": "From"
+  },
+  {
+   "id": "client.invoice.trade-name-arabic",
+   "ar": "الاسم التجاري (بالعربية)",
+   "en": "Trade name (Arabic)"
+  },
+  {
+   "id": "client.invoice.address",
+   "ar": "العنوان",
+   "en": "Address"
+  },
+  {
+   "id": "client.invoice.contact",
+   "ar": "التواصل",
+   "en": "Contact"
+  },
+  {
+   "id": "client.invoice.licence-number",
+   "ar": "رقم الرخصة",
+   "en": "Licence number"
+  },
+  {
+   "id": "client.invoice.registration-number",
+   "ar": "رقم السجل",
+   "en": "Registration number"
+  },
+  {
+   "id": "client.invoice.to",
+   "ar": "إلى",
+   "en": "To"
+  },
+  {
+   "id": "client.invoice.total-aed",
+   "ar": "الإجمالي بالدرهم",
+   "en": "Total (AED)"
+  },
+  {
+   "id": "client.invoice.credit-for-the-study-fee-paid",
+   "ar": "رصيد رسوم الدراسة المدفوعة بالدرهم",
+   "en": "Credit for the study fee paid (AED)"
+  },
+  {
+   "id": "client.invoice.amount-due-aed",
+   "ar": "المبلغ المستحق بالدرهم",
+   "en": "Amount due (AED)"
+  },
+  {
+   "id": "client.invoice.line-content",
+   "ar": "محتوى",
+   "en": "Content"
+  },
+  {
+   "id": "client.invoice.line-boosting",
+   "ar": "ترويج",
+   "en": "Boosting"
+  },
+  {
+   "id": "client.invoice.line-service",
+   "ar": "خدمة",
+   "en": "Service"
+  }
+ ],
+ "date": "2026-12-21T03:21:38.743Z",
+ "verdict": "approved",
+ "rounds": [
+  {
+   "n": 0,
+   "textHash": [
+    "b6f896053fa85e6051821f5558b323430e095e9ae9997c7965ee",
+    "fc4afa47643c"
+   ],
+   "engineFaults": [],
+   "tools": [
+    {
+     "tool": "languagetool",
+     "ran": true,
+     "findings": [
+      {
+       "source": "languagetool",
+       "line": "client.invoice.invoice",
+       "excerpt": "فاتورة",
+       "message": [
+        "AR_DARJA_REPLACE: الكلمة عامية  أو أجنبية يفضل أن ",
+        "يقال \"وَرقة الحساب\" أو  \"بَيَانُ الحساب\""
+       ],
+       "fix": "وَرقة الحساب",
+       "ref": "F1"
+      },
+      {
+       "source": "languagetool",
+       "line": "client.invoice.number",
+       "excerpt": "الرقم",
+       "message": [
+        "AR_HOMOPHONES_REPLACE: لأن الرَّقَم هو جانب الوادي ",
+        "والروضة"
+       ],
+       "fix": "الرَّقَم",
+       "ref": "F2"
+      },
+      {
+       "source": "languagetool",
+       "line": "client.invoice.licence-number",
+       "excerpt": "رقم",
+       "message": [
+        "AR_HOMOPHONES_REPLACE: لأن الرَّقَم هو جانب الوادي ",
+        "والروضة"
+       ],
+       "fix": "رَقَم",
+       "ref": "F3"
+      },
+      {
+       "source": "languagetool",
+       "line": "client.invoice.registration-number",
+       "excerpt": "رقم",
+       "message": [
+        "AR_HOMOPHONES_REPLACE: لأن الرَّقَم هو جانب الوادي ",
+        "والروضة"
+       ],
+       "fix": "رَقَم",
+       "ref": "F4"
+      },
+      {
+       "source": "languagetool",
+       "line": "client.invoice.amount-due-aed",
+       "excerpt": "المستحق",
+       "message": "AR_HOMOPHONES_REPLACE: اسم فاعل واسم مفعول",
+       "fix": "المستحِقّ",
+       "ref": "F5"
+      }
+     ]
+    },
+    {
+     "tool": "camel",
+     "ran": true,
+     "findings": []
+    }
+   ],
+   "reviews": [
+    {
+     "role": "editor",
+     "seat": "arabic-editor",
+     "model": "claude-sonnet-5-5",
+     "verdict": "pass",
+     "faults": [],
+     "clears": [
+      {
+       "ref": "F1",
+       "because": [
+        "\"فاتورة\" is the standard, correct Modern Standard ",
+        "Arabic term for an invoice, used in UAE legal and ",
+        "commercial documents; the suggested \"وَرقة الحساب\" ",
+        "is a rare alternative, not a correction, and ",
+        "\"فاتورة\" is not a spoken Gulf word."
+       ]
+      },
+      {
+       "ref": "F2",
+       "because": [
+        "\"الرقم\" here means \"the number\", which is right for ",
+        "an invoice number; the homophone \"الرَّقَم\" (valley ",
+        "side) does not fit the context."
+       ]
+      },
+      {
+       "ref": "F3",
+       "because": [
+        "\"رقم الرخصة\" is correct, with \"رقم\" meaning ",
+        "\"number\"; the homophone suggestion does not fit the ",
+        "context."
+       ]
+      },
+      {
+       "ref": "F4",
+       "because": [
+        "\"رقم السجل\" is correct, with \"رقم\" meaning ",
+        "\"number\"; the homophone suggestion does not fit the ",
+        "context."
+       ]
+      },
+      {
+       "ref": "F5",
+       "because": [
+        "\"المبلغ المستحق\" is the standard phrase for \"amount ",
+        "due\", with \"المستحَق\" as a passive participle ",
+        "meaning \"owed\"; the suggested active form ",
+        "\"المستحِقّ\" would mean \"the one who deserves\", so ",
+        "it would change the meaning."
+       ]
+      }
+     ],
+     "at": "2026-12-21T03:21:27.772Z"
+    },
+    {
+     "role": "second",
+     "seat": "arabic-second",
+     "model": "claude-opus-5-5",
+     "verdict": "pass",
+     "faults": [],
+     "clears": [
+      {
+       "ref": "F1",
+       "because": [
+        "«فاتورة» is the standard Modern Standard Arabic ",
+        "term for an invoice in UAE commercial and official ",
+        "use. It is not dialect, and «ورقة الحساب» would ",
+        "read as archaic and unclear to a UAE reader."
+       ]
+      },
+      {
+       "ref": "F2",
+       "because": [
+        "«الرقم», meaning number, is correct and needs no ",
+        "vowel marks. The word cannot be read as the rare ",
+        "sense the checker names, so adding marks to running ",
+        "label text would be the over-vowelling the house ",
+        "rules avoid."
+       ]
+      },
+      {
+       "ref": "F3",
+       "because": [
+        "«رقم الرخصة» is the standard UAE phrase for a ",
+        "licence number. The word is unambiguous in this ",
+        "phrase, so it needs no vowel marks."
+       ]
+      },
+      {
+       "ref": "F4",
+       "because": [
+        "«رقم السجل» is correct and unambiguous in this ",
+        "phrase, so no vowel marks are needed."
+       ]
+      },
+      {
+       "ref": "F5",
+       "because": [
+        "in «المبلغ المستحق» the context makes the word the ",
+        "passive form «المستحَق», meaning the amount owed. A ",
+        "reader cannot take it as the active form ",
+        "«المستحِق», so the line stays unvowelled."
+       ]
+      }
+     ],
+     "at": "2026-12-21T03:21:38.743Z"
+    }
+   ]
+  }
+ ]
+}

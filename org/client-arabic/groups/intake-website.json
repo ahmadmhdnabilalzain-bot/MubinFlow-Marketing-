@@ -1,0 +1,207 @@
+{
+ "en": {
+  "name": "Website",
+  "stage.business-goal": "Business and conversion goal",
+  "q.contact": [
+   "What is your name, and what is the best number or email to ",
+   "reach you on?"
+  ],
+  "q.site": [
+   "Do you have a website today? If yes, what is the address; ",
+   "if not, say none."
+  ],
+  "q.offer": [
+   "In one plain sentence, what do you sell and who is your ",
+   "ideal buyer?"
+  ],
+  "q.action": [
+   "When someone lands on your site, what is the single most ",
+   "important action you want them to take (book a call, buy, ",
+   "request a quote, WhatsApp you)?"
+  ],
+  "q.whyUs": [
+   "Why do your best customers choose you over your top two ",
+   "competitors?"
+  ],
+  "stage.taste-references": "Brand vibe and visual taste",
+  "q.references": [
+   "Share two or three websites you love, even outside your ",
+   "industry, and tell me in a few words what you like about ",
+   "each. No sites in mind? Say: show me three directions."
+  ],
+  "q.feel": [
+   "If your brand walked into a room, how would it feel?"
+  ],
+  "q.feel.c0": "ultra-luxury and minimal",
+  "q.feel.c1": "bold, high-energy and modern",
+  "q.feel.c2": "warm, trustworthy and approachable",
+  "q.assets": [
+   "Do you already have a logo, brand colours (HEX codes), ",
+   "written text for the pages, or product and team photos, or ",
+   "are we creating the visual identity from scratch?"
+  ],
+  "stage.scope": "Scope and practical logistics",
+  "q.pages": [
+   "Do you need a single high-converting landing page, or ",
+   "several pages (services, about, case studies)?"
+  ],
+  "q.tools": [
+   "Which tools must the site connect to: WhatsApp, booking, ",
+   "CRM, payment, email? Say none if none."
+  ],
+  "q.language": [
+   "Should the site be in English, Arabic or both? The Arabic ",
+   "will be Modern Standard Arabic."
+  ],
+  "q.deliverables": [
+   "Here is the exact list of what we will deliver. Please ",
+   "read it, then press Approve or say yes."
+  ],
+  "stage.technical-launch": "Technical and launch logistics",
+  "q.domain": [
+   "Do you already own your domain name, and do you know who ",
+   "holds the login?"
+  ],
+  "q.traffic": [
+   "Where is your traffic coming from (ads, search, social, ",
+   "word of mouth)?"
+  ],
+  "q.maintainer": [
+   "Who will update text, prices or blog posts after launch?"
+  ],
+  "q.launch": "By what date do you need the site live?",
+  "q.enquiries": [
+   "Where must form enquiries arrive (which email, WhatsApp ",
+   "number or system), and who answers them?"
+  ],
+  "stage.local-details": "Local details",
+  "q.licence": [
+   "Does the footer need to show a UAE trade licence number, a ",
+   "TRN, or a sector permit number (for example a RERA permit ",
+   "for property, a DHA licence for a clinic)? We only display ",
+   "what you give us."
+  ],
+  "dir.dark-editorial-luxury": [
+   "Dark editorial luxury: deep tones, large type, slow ",
+   "reveals."
+  ],
+  "dir.clean-swiss-tech": [
+   "Clean Swiss tech: crisp grid, plain type, one sharp ",
+   "accent."
+  ],
+  "dir.warm-minimalist": [
+   "Warm minimalist: soft light tones, space and real ",
+   "photography."
+  ],
+  "q.exports": [
+   "Would you like a video file of a moving scene to keep in your ",
+   "hand-off folder? Name the format (MP4 or WebM), the width (1280, ",
+   "1920 or 4K) and the frames a second (24, 30, 60 or 120). Big, fast ",
+   "files make the build much longer and heavier (4K at 120 is the ",
+   "most we make: 60 MB for each 2 seconds). Say none if you do not ",
+   "need one."
+  ]
+ },
+ "ar": {
+  "name": "موقع إلكتروني",
+  "stage.business-goal": "النشاط وهدف التحويل",
+  "q.contact": [
+   "ما اسمك، وما أفضل رقم أو بريد إلكتروني للتواصل معك؟"
+  ],
+  "q.site": [
+   "هل لديك موقع إلكتروني اليوم؟ إن كان لديك فما عنوانه، وإن ",
+   "لم يكن فاكتب لا يوجد."
+  ],
+  "q.offer": [
+   "في جملة واحدة واضحة، ماذا تبيع ومن هو المشتري المثالي ",
+   "لديك؟"
+  ],
+  "q.action": [
+   "عندما يصل أحدهم إلى موقعك، ما الإجراء الأهم الذي تريده أن ",
+   "يتخذه (حجز مكالمة، الشراء، طلب عرض سعر، مراسلتك على ",
+   "WhatsApp)؟"
+  ],
+  "q.whyUs": [
+   "لماذا يختارك أفضل عملائك بدلًا من أقوى منافسَين لك؟"
+  ],
+  "stage.taste-references": "هوية العلامة والذوق البصري",
+  "q.references": [
+   "شاركنا موقعين أو ثلاثة تعجبك، حتى من خارج مجالك، وأخبرنا ",
+   "بكلمات قليلة ما يعجبك في كل منها. ولا شيء في بالك؟ قل: ",
+   "اعرض عليّ ثلاثة اتجاهات."
+  ],
+  "q.feel": [
+   "لو دخلت علامتك التجارية إلى غرفة، فما الانطباع الذي ",
+   "ستتركه؟"
+  ],
+  "q.feel.c0": "فخامة فائقة وبساطة",
+  "q.feel.c1": "جريئة ونشيطة وعصرية",
+  "q.feel.c2": "دافئة وموثوقة وقريبة من الناس",
+  "q.assets": [
+   "هل لديك شعار أو ألوان للعلامة (برموز HEX) أو نصوص مكتوبة ",
+   "للصفحات أو صور للمنتجات والفريق، أم سننشئ الهوية البصرية ",
+   "من الصفر؟"
+  ],
+  "stage.scope": "النطاق والجوانب العملية",
+  "q.pages": [
+   "هل تحتاج إلى صفحة هبوط واحدة عالية التحويل، أم عدة صفحات ",
+   "(الخدمات، من نحن، دراسات الحالة)؟"
+  ],
+  "q.tools": [
+   "بأي أدوات يجب أن يرتبط الموقع: WhatsApp، الحجز، إدارة ",
+   "العملاء، الدفع، البريد؟ اكتب لا شيء إن لم يكن هناك."
+  ],
+  "q.language": [
+   "هل يكون الموقع بالإنجليزية أم بالعربية أم بهما؟ سيُكتب ",
+   "المحتوى العربي بالفصحى المعاصرة."
+  ],
+  "q.deliverables": [
+   "هذه هي القائمة الدقيقة لما سنسلّمه. يُرجى قراءتها ثم الضغط ",
+   "على «موافقة» أو كتابة: نعم."
+  ],
+  "stage.technical-launch": "الجوانب التقنية والإطلاق",
+  "q.domain": [
+   "هل تملك اسم النطاق بالفعل، وهل تعرف من يحتفظ ببيانات ",
+   "الدخول إليه؟"
+  ],
+  "q.traffic": [
+   "من أين يأتي زوّارك (إعلانات، محركات البحث، التواصل ",
+   "الاجتماعي، التوصية الشفهية)؟"
+  ],
+  "q.maintainer": [
+   "من سيحدّث النصوص أو الأسعار أو المقالات بعد الإطلاق؟"
+  ],
+  "q.launch": [
+   "في أي تاريخ تحتاج إلى أن يكون الموقع جاهزًا ومنشورًا؟"
+  ],
+  "q.enquiries": [
+   "إلى أين يجب أن تصل استفسارات النماذج (أي بريد أو رقم ",
+   "WhatsApp أو نظام)، ومن يردّ عليها؟"
+  ],
+  "stage.local-details": "التفاصيل المحلية",
+  "q.licence": [
+   "هل يحتاج التذييل إلى عرض رقم الرخصة التجارية في الإمارات ",
+   "أو الرقم الضريبي (TRN) أو رقم تصريح قطاعي (مثل تصريح RERA ",
+   "للعقار أو رخصة هيئة الصحة بدبي للعيادة)؟ نعرض فقط ما ",
+   "تزوّدنا به."
+  ],
+  "dir.dark-editorial-luxury": [
+   "فخامة تحريرية داكنة: ألوان عميقة وخطوط كبيرة وانتقالات ",
+   "هادئة."
+  ],
+  "dir.clean-swiss-tech": [
+   "تقنية سويسرية نظيفة: شبكة دقيقة وخطوط بسيطة ولون مميز ",
+   "واحد."
+  ],
+  "dir.warm-minimalist": [
+   "بساطة دافئة: ألوان فاتحة ناعمة ومساحات واسعة وصور حقيقية."
+  ],
+  "q.exports": [
+   "تودّ فيديو لمشهد متحرك بمجلد التسليم؟ حدّد ",
+   "الصيغة (MP4 أو WebM) والعرض (1280 أو 1920 أو ",
+   "4K) والإطارات (24 أو 30 أو 60 أو 120). الأكبر ",
+   "والأسرع يطيل البناء؛ وأقصاه نحو 60 ميغابايت ",
+   "لكل ثانيتين. أو «لا»."
+  ]
+ }
+}

@@ -1,0 +1,170 @@
+{
+ "version": 1,
+ "tier": "tools",
+ "subject": "client:invoice",
+ "textHash": [
+  "b6f896053fa85e6051821f5558b323430e095e9ae9997c7965ee",
+  "fc4afa47643c"
+ ],
+ "lines": [
+  {
+   "id": "client.invoice.invoice",
+   "ar": "فاتورة",
+   "en": "Invoice"
+  },
+  {
+   "id": "client.invoice.number",
+   "ar": "الرقم",
+   "en": "Number"
+  },
+  {
+   "id": "client.invoice.date",
+   "ar": "التاريخ",
+   "en": "Date"
+  },
+  {
+   "id": "client.invoice.from",
+   "ar": "من",
+   "en": "From"
+  },
+  {
+   "id": "client.invoice.trade-name-arabic",
+   "ar": "الاسم التجاري (بالعربية)",
+   "en": "Trade name (Arabic)"
+  },
+  {
+   "id": "client.invoice.address",
+   "ar": "العنوان",
+   "en": "Address"
+  },
+  {
+   "id": "client.invoice.contact",
+   "ar": "التواصل",
+   "en": "Contact"
+  },
+  {
+   "id": "client.invoice.licence-number",
+   "ar": "رقم الرخصة",
+   "en": "Licence number"
+  },
+  {
+   "id": "client.invoice.registration-number",
+   "ar": "رقم السجل",
+   "en": "Registration number"
+  },
+  {
+   "id": "client.invoice.to",
+   "ar": "إلى",
+   "en": "To"
+  },
+  {
+   "id": "client.invoice.total-aed",
+   "ar": "الإجمالي بالدرهم",
+   "en": "Total (AED)"
+  },
+  {
+   "id": "client.invoice.credit-for-the-study-fee-paid",
+   "ar": "رصيد رسوم الدراسة المدفوعة بالدرهم",
+   "en": "Credit for the study fee paid (AED)"
+  },
+  {
+   "id": "client.invoice.amount-due-aed",
+   "ar": "المبلغ المستحق بالدرهم",
+   "en": "Amount due (AED)"
+  },
+  {
+   "id": "client.invoice.line-content",
+   "ar": "محتوى",
+   "en": "Content"
+  },
+  {
+   "id": "client.invoice.line-boosting",
+   "ar": "ترويج",
+   "en": "Boosting"
+  },
+  {
+   "id": "client.invoice.line-service",
+   "ar": "خدمة",
+   "en": "Service"
+  }
+ ],
+ "date": "2026-12-21",
+ "tools": [
+  {
+   "tool": "hunspell",
+   "version": "Hunspell 1.7.2, ar_AE dictionary 7aeb03467039",
+   "ran": true,
+   "findings": 0
+  },
+  {
+   "tool": "languagetool",
+   "version": "LanguageTool 6.6",
+   "ran": true,
+   "findings": 5
+  },
+  {
+   "tool": "camel",
+   "version": [
+    "camel-tools 1.6.0; morphology-db-msa-r13 0.4.0, ",
+    "disambig-mle-calima-msa-r13 0.2.5, ",
+    "dialectid-model26 1.1.2"
+   ],
+   "ran": true,
+   "findings": 0
+  }
+ ],
+ "findings": [
+  {
+   "tool": "languagetool",
+   "line": "client.invoice.invoice",
+   "excerpt": "فاتورة",
+   "message": [
+    "AR_DARJA_REPLACE: الكلمة عامية أو أجنبية يفضل أن ",
+    "يقال \"وَرقة الحساب\" أو \"بَيَانُ الحساب\""
+   ],
+   "fix": "وَرقة الحساب",
+   "clearedBecause": "correct, current Arabic for an invoice"
+  },
+  {
+   "tool": "languagetool",
+   "line": "client.invoice.number",
+   "excerpt": "الرقم",
+   "message": [
+    "AR_HOMOPHONES_REPLACE: لأن الرَّقَم هو جانب الوادي ",
+    "والروضة"
+   ],
+   "fix": "الرَّقَم",
+   "clearedBecause": "misfire: الرقم is the number, as meant"
+  },
+  {
+   "tool": "languagetool",
+   "line": "client.invoice.licence-number",
+   "excerpt": "رقم",
+   "message": [
+    "AR_HOMOPHONES_REPLACE: لأن الرَّقَم هو جانب الوادي ",
+    "والروضة"
+   ],
+   "fix": "رَقَم",
+   "clearedBecause": "correct, standard word in this sense"
+  },
+  {
+   "tool": "languagetool",
+   "line": "client.invoice.registration-number",
+   "excerpt": "رقم",
+   "message": [
+    "AR_HOMOPHONES_REPLACE: لأن الرَّقَم هو جانب الوادي ",
+    "والروضة"
+   ],
+   "fix": "رَقَم",
+   "clearedBecause": "correct, standard word in this sense"
+  },
+  {
+   "tool": "languagetool",
+   "line": "client.invoice.amount-due-aed",
+   "excerpt": "المستحق",
+   "message": "AR_HOMOPHONES_REPLACE: اسم فاعل واسم مفعول",
+   "fix": "المستحِقّ",
+   "clearedBecause": "correct: the amount due; passive sense as meant"
+  }
+ ]
+}

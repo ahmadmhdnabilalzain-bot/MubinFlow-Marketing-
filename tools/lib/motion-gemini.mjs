@@ -16,8 +16,8 @@ import { measureVideo } from './motion-measure.mjs';
 import { voiceOf } from './motion-voice.mjs';
 import { cutPart, mergeAnswers, planSegments } from './motion-segments.mjs';
 import {
-  hashOf, noteProblems, readNote, SECTIONS, SHEET, wordFloor, wordsOf,
-  writeNote,
+  hashOf, judgeText, MotionNoteGap, noteProblems, readNote, SECTIONS, SHEET,
+  wordFloor, wordsOf, writeNote,
 } from './motion-notes.mjs';
 
 export const MOTION_MODEL = 'gemini-3.8-flash';
@@ -62,7 +62,9 @@ export function sheetPrompt() {
 export function promptFor(m, problems = [], part = null) {
   const floor = wordFloor(m.durationS);
   const redo = problems.length === 0 ? '' : '\n\nYour last answer was '
-    + `refused: ${problems.join('; ')}. Write it again, fuller.`;
+    + `refused: ${problems.join('; ')}. Write it again, `
+    + `${problems.some((p) => /output limit/.test(p)) ? 'tighter'
+      : 'fuller'}.`;
   const sound = m.hasAudio ? 'It has a sound track.'
     : 'It has no sound track: sfx, music and voiceover are "none".';
   return 'You watch a video for a motion designer who cannot watch or '
@@ -153,16 +155,45 @@ async function ask(bytes, mime, prompt, usage) {
       { method: 'POST', headers: { 'content-type': 'application/json',
         'user-agent': 'mubinflow-marketing-review/1' },
       body: bodyOf(bytes, mime, prompt) });
-    const j = await res.json();
-    if (!res.ok) {
-      throw new Error(`gemini ${res.status}: `
-        + JSON.stringify(j).slice(0, 300));
-    }
-    const text = j.candidates?.[0]?.content?.parts?.map((p) => p.text)
-      .join('') ?? '';
-    return { answer: parseAnswer(text), model: j.modelVersion
-      ?? MOTION_MODEL };
+    return answered(res);
   });
+}
+
+/** Thrown when the answer stopped at the output limit: asked again,
+ * shorter (never mistaken for a bad JSON or for a refused key). */
+export class OutputCut extends Error {}
+
+/** Why a relay status is not an answer, in plain words. */
+export function relayProblem(status, text) {
+  const said = String(text).replace(/\s+/g, ' ').trim().slice(0, 200);
+  if (status === 401 || status === 403) {
+    return `the Gemini relay refused the call (HTTP ${status}, "${said}"): `
+      + 'no Google key reaches it from here. The key is added by the '
+      + 'egress proxy for host mf-gemini-relay.mubinflow.workers.dev; '
+      + 'save a credential for that host in this environment and run '
+      + 'with NODE_USE_ENV_PROXY=1';
+  }
+  return `gemini ${status}: ${said}`;
+}
+
+/** The status first, then the JSON: a relay's plain-text refusal is
+ * never read as a bad answer. */
+export async function answered(res) {
+  const raw = await res.text();
+  if (!res.ok) throw new Error(relayProblem(res.status, raw));
+  let j;
+  try { j = JSON.parse(raw); } catch {
+    throw new Error(`gemini answered, but not JSON: ${raw.slice(0, 120)}`);
+  }
+  const cand = j.candidates?.[0];
+  const text = cand?.content?.parts?.map((p) => p.text).join('') ?? '';
+  if (cand?.finishReason === 'MAX_TOKENS') {
+    throw new OutputCut(`the answer stopped at the output limit `
+      + `(${j.usageMetadata?.candidatesTokenCount ?? '?'} tokens out, `
+      + `${j.usageMetadata?.thoughtsTokenCount ?? 0} of them thinking)`);
+  }
+  return { answer: parseAnswer(text), model: j.modelVersion
+    ?? MOTION_MODEL };
 }
 
 /** The note of a video: the figures from `measured` (code), the rest
@@ -197,6 +228,11 @@ async function describePart({ sent, mime, facts, usage, asked, part }) {
     try {
       r = await asked(sent, mime, promptFor(facts, problems, part), usage);
     } catch (e) {
+      if (e instanceof OutputCut) {
+        problems = [`${e.message}; write every field in fewer words`];
+        refused.push(problems);
+        continue;
+      }
       if (!(e instanceof SyntaxError) && !/no timeline/.test(e.message)) {
         throw e;
       }
@@ -264,4 +300,34 @@ export async function addVoice(file, { usage, root, voiceAsk }) {
   else delete note.arabicVoice;
   writeNote(note, root);
   return note;
+}
+
+/** The written description of a film a seat judges from (LEDGER 4or,
+ * 4os, 4vc): made by Gemini Flash once, kept beside the film as
+ * `<film>.description.txt` (the note itself under `root`, default the
+ * film's folder) and reused by every seat; a film that already has a
+ * valid note is never described again. Never frames: a film that falls
+ * short after its asks is a gap, thrown. Returns { text, note, made }. */
+export async function describeFilm(file, { usage, root, askFn, date,
+  withVoice = false } = {}) {
+  const dir = root ?? path.dirname(file);
+  const hash = hashOf(new Uint8Array(fs.readFileSync(file)));
+  let note = readNote(hash, dir);
+  const made = !note || note.sha256 !== hash
+    || noteProblems(note).length > 0;
+  if (made) {
+    const r = await describeVideo(file, { usage, root: dir, askFn,
+      withVoice, date: date ?? new Date().toISOString().slice(0, 10) });
+    if (!r.note) {
+      throw new MotionNoteGap(`${path.basename(file)}: the description `
+        + `fell short after ${r.asks} asks: ${(r.problems ?? []).join('; ')}`);
+    }
+    note = r.note;
+  }
+  const text = judgeText(path.basename(file), note);
+  const side = `${file}.description.txt`;
+  if (!fs.existsSync(side) || fs.readFileSync(side, 'utf8') !== text) {
+    fs.writeFileSync(side, text);
+  }
+  return { text, note, made, file: side };
 }

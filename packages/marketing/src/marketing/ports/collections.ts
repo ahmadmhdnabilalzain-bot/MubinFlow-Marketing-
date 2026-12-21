@@ -63,7 +63,8 @@ import {
   MarketingSupportEntry, MarketingSupportReply, MarketingOwnerDecision,
   MarketingOwnerAnswer,
   marketingVisualKey,
-  MarketingAdjustChat, MarketingConceptAdjustment, MarketingConceptChat,
+  MarketingAdjustChat, MarketingSceneChat, MarketingConceptAdjustment,
+  MarketingConceptChat,
   marketingConceptAdjustKey, MarketingGuideDraft, MarketingGuideTask,
   MarketingJobRequestRouting, marketingRequestRoutingKey, MarketingHelpTicket,
   MarketingJobDelivery, marketingDeliveryKey, MarketingClientMessage,
@@ -269,6 +270,7 @@ export const MARKETING_COLLECTIONS = {
   // 4lo, 4mb). The guides kept for the next client sit under the
   // operator's own client, one per provider, only once checked.
   "adjust-chat": def(MarketingAdjustChat, (r) => r.jobNumber),
+  "scene-chat": def(MarketingSceneChat, (r) => r.jobNumber),
   // The concept chat and the one-concept adjustments it files (LEDGER
   // 4rq): an adjustment is written once.
   "concept-chat": def(MarketingConceptChat, (r) => r.jobNumber),

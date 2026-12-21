@@ -7,6 +7,12 @@ retiming, joins, multicam, ripple. Cutting craft itself (rhythm, take
 choice) lives in [video-editing](../video-editing/SKILL.md)
 `cutting-craft.md`; this file is how Blender carries it out.
 
+Fits: building a timeline in the Video Sequencer: strips, retiming, joins,
+multicam and ripple.
+
+Not for: cutting craft itself (rhythm, take choice), which is video-editing
+`cutting-craft.md`.
+
 ## The model
 
 - Strips sit on numbered channels. A higher channel draws over a

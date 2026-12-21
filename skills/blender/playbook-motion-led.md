@@ -8,6 +8,11 @@ craft numbers are in [motion-design](../motion-design/SKILL.md).
 Example client: Tharwa Advisory, a 30-second film on a VAT filing
 deadline reminder in English and Arabic.
 
+Fits: films carried by graphics, type and diagrams rather than footage:
+explainers, announcements, offers and data stories.
+
+Not for: the craft numbers, which are in motion-design.
+
 ## Trigger
 
 Approved script, brand sheet, facts and dates verified, and the

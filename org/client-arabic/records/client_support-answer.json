@@ -1,0 +1,142 @@
+{
+ "version": 1,
+ "subject": "client:support-answer",
+ "textHash": [
+  "4ebd3307669fcb6f4c1d4b586e00b5cfbd8036dd11adf401942d",
+  "357f5da4252b"
+ ],
+ "lines": [
+  {
+   "id": "client.support-answer.daysOne",
+   "ar": "يوم عمل واحد",
+   "en": "1 working day"
+  },
+  {
+   "id": "client.support-answer.daysTwo",
+   "ar": "يومَي عمل ({n})",
+   "en": "{n} working days"
+  },
+  {
+   "id": "client.support-answer.daysFew",
+   "ar": "‏{n} أيام عمل",
+   "en": "{n} working days"
+  },
+  {
+   "id": "client.support-answer.daysMany",
+   "ar": "‏{n} يوم عمل",
+   "en": "{n} working days"
+  },
+  {
+   "id": "client.support-answer.management",
+   "ar": [
+    "يحتاج هذا الأمر إلى قرار من إدارة MubinFlow، وسيصلك ",
+    "الرد خلال {days}."
+   ],
+   "en": [
+    "This needs a decision from MubinFlow's management; ",
+    "you will hear back within {days}."
+   ]
+  }
+ ],
+ "date": "2026-12-21T02:56:48.423Z",
+ "verdict": "approved",
+ "rounds": [
+  {
+   "n": 0,
+   "textHash": [
+    "3c7e50b84cbad3e290b3f81174a91a76d134a2cb4394b90f4e66",
+    "5e3bc2a565e2"
+   ],
+   "engineFaults": [
+    {
+     "source": "bilingual",
+     "line": "client.support-answer.daysTwo",
+     "excerpt": "{n}",
+     "message": "\"{n}\" is in the English source and not in the Arabic",
+     "ref": "F1"
+    },
+    {
+     "source": "engine",
+     "line": "client.support-answer.daysFew",
+     "excerpt": "{n}",
+     "message": [
+      "latin-start: the piece starts with a Latin word, so ",
+      "the line is set left to right and the Arabic ends ",
+      "on the wrong side; put a right-to-left mark first"
+     ],
+     "fix": "‏{n}",
+     "ref": "F2"
+    },
+    {
+     "source": "engine",
+     "line": "client.support-answer.daysMany",
+     "excerpt": "{n}",
+     "message": [
+      "latin-start: the piece starts with a Latin word, so ",
+      "the line is set left to right and the Arabic ends ",
+      "on the wrong side; put a right-to-left mark first"
+     ],
+     "fix": "‏{n}",
+     "ref": "F3"
+    }
+   ],
+   "tools": [
+    {
+     "tool": "languagetool",
+     "ran": true,
+     "findings": []
+    },
+    {
+     "tool": "camel",
+     "ran": true,
+     "findings": []
+    }
+   ],
+   "reviews": [],
+   "rewrittenBy": {
+    "seat": "writer",
+    "model": "claude-sonnet-5-5"
+   }
+  },
+  {
+   "n": 1,
+   "textHash": [
+    "4ebd3307669fcb6f4c1d4b586e00b5cfbd8036dd11adf401942d",
+    "357f5da4252b"
+   ],
+   "engineFaults": [],
+   "tools": [
+    {
+     "tool": "languagetool",
+     "ran": true,
+     "findings": []
+    },
+    {
+     "tool": "camel",
+     "ran": true,
+     "findings": []
+    }
+   ],
+   "reviews": [
+    {
+     "role": "editor",
+     "seat": "arabic-editor",
+     "model": "claude-sonnet-5-5",
+     "verdict": "pass",
+     "faults": [],
+     "clears": [],
+     "at": "2026-12-21T02:56:37.206Z"
+    },
+    {
+     "role": "second",
+     "seat": "arabic-second",
+     "model": "claude-opus-5-5",
+     "verdict": "pass",
+     "faults": [],
+     "clears": [],
+     "at": "2026-12-21T02:56:48.422Z"
+    }
+   ]
+  }
+ ]
+}

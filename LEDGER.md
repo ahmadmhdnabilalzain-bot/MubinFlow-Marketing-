@@ -3857,3 +3857,38 @@ The owner's words are in
   map each rival's techniques and tools, build each one we lack, prove
   it with a built output and a test; judging comes only after all of
   that is merged and green. "Reels exist on both sides" closes nothing.
+- **4vz** (2026-12-21) Owner: "We dont do 4k at the moment. That might
+  be done after a month or so." Rule: no 4K output is offered or made
+  now; video exports top out at 1920 wide. The 4K export built
+  overnight (cap-bake-exports) stays in code, switched off for clients
+  until the owner turns it on.
+- **4wa** (2026-12-21) Owner: "Dont spend more time on arabic. We will
+  launch with the current existing level we reached and do upgrade on
+  weekly basis. So it should hold the launch." Read by the lead as:
+  Arabic does not hold the launch. Rule: no more gate runs before the
+  launch beyond the batch already paid for; groups that passed are
+  gated, every other group shows English (the gate is unchanged, so no
+  unchecked Arabic reaches a client). Arabic upgrades run weekly.
+- **4wb** (2026-12-21) Owner: "The same applies for 4k. So its not a
+  launch blocker and it stays for later." and "We dont do self service
+  generators so exclude". Rule: 4K (4vz) does not block the launch.
+  Self-serve logo generators (pick styles, see many logos, edit in a
+  browser editor, unlimited changes) are not a service we sell: those
+  rival rows are an exception, not a gap.
+- **4wc** (2026-12-21) Owner: "For ugc and photo video sign up, we will
+  have it in the launch. Its just a sign up, not a big deal. However
+  clients cant use the service". Rule: the launch app has the talent
+  sign-up for UGC creators (4ga, 4gb) and for photographers and
+  videographers (4gc); talent can register. Clients cannot order UGC,
+  influencer or shoot work until enough talent is registered (4so).
+- **4wd** (2026-12-21) Owner, on the other ten by-design logo rows:
+  "There isnt edit any time in app feature. Note studio brief and
+  meetings. Exclude them" (read as "No studio brief and meetings").
+  Rule: we offer no edit-any-time-in-an-app feature and no studio
+  brief or meetings; those rival rows are an exception, not a gap.
+- **4we** (2026-12-21) Owner: "Yes move the dates of 4k after launch".
+  Rule: the 4K debt (4vz) is due 2027-01-21, after the launch.
+- **4wf** (2026-12-21) Owner: "Yea clients cant select 4k". Rule: from
+  the launch no client can choose a 4K export; the export question
+  names no 4K and an answer asking for 4K gets 1920 wide, said so to
+  the client. Building 4K for clients stays after the launch (4we).

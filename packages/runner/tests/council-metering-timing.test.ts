@@ -1,7 +1,8 @@
 // Two faults of the paid council run of order mubinflow-ae-site: its
 // seats' calls never reached the order's usage log (LEDGER 4la), and
 // its Opus draft was stopped by a limit that did not fit the work.
-import { mkdirSync, mkdtempSync, readFileSync } from "node:fs";
+import { existsSync, mkdirSync, mkdtempSync, readdirSync, readFileSync }
+  from "node:fs";
 import { tmpdir } from "node:os";
 import path from "node:path";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
@@ -40,15 +41,18 @@ const ask = (phase: string) => ({ phase, system: "s",
 beforeEach(() => {
   jobs = mkdtempSync(path.join(tmpdir(), "council-jobs-"));
   mkdirSync(path.join(jobs, "internal", JOB), { recursive: true });
-  saved = { r: process.env["MF_JOBS_ROOT"], j: process.env["MF_USAGE_JOB"] };
+  saved = { r: process.env["MF_JOBS_ROOT"], j: process.env["MF_USAGE_JOB"],
+    s: process.env["MF_SPEND_ROOT"] };
   process.env["MF_JOBS_ROOT"] = jobs;
+  process.env["MF_SPEND_ROOT"] = path.join(jobs, "spend");
   delete process.env["MF_USAGE_JOB"];
   seen.length = 0; hangs = false;
 });
 afterEach(() => {
   vi.useRealTimers();
   for (const [k, v] of [["MF_JOBS_ROOT", saved["r"]],
-    ["MF_USAGE_JOB", saved["j"]]] as const) {
+    ["MF_USAGE_JOB", saved["j"]],
+    ["MF_SPEND_ROOT", saved["s"]]] as const) {
     if (v === undefined) delete process.env[k]; else process.env[k] = v;
   }
 });
@@ -62,6 +66,9 @@ describe("METERING: every council call is in the order's usage log", () => {
       service: "website" });
     const phases = ["brainstorm", "draft", "review", "distinct", "bench"];
     for (const s of seats) for (const p of phases) await s.ask(ask(p));
+    // spend went to this test's own root, whatever else runs beside it
+    expect(existsSync(path.join(jobs, "spend"))
+      && readdirSync(path.join(jobs, "spend")).length > 0).toBe(true);
     const got = lines().filter((l) => l.outcome === "ok");
     expect(got.length).toBe(seats.length * phases.length);
     expect(got.every((l) => l.job === JOB && l.step === "council"

@@ -1,0 +1,21 @@
+birb.riv is a third-party sample file from Rive's example folders; we
+did not make it.
+
+Source: https://github.com/rive-app/rive-wasm (master, read through
+jsDelivr on 21 December 2026), file
+js/examples/_frameworks/parcel_example_canvas/birb.riv (the same bytes
+are at wasm/examples/parcel_example/birb.riv).
+Licence: MIT, Copyright (c) 2020-2021 Rive, the licence in that
+repository's LICENSE file. The repository gives this example file no
+separate licence.
+
+- birb.riv, 411989 bytes
+  sha256 384a6e3ecc20ae6bff7a77e58e04c97c40fb2a72df22cc8724e96a94d795838b
+
+MIT licence text (from the upstream LICENSE): permission is granted,
+free of charge, to use, copy, modify, merge, publish, distribute,
+sublicense and sell copies of the software and its associated files,
+provided the copyright notice and the permission notice are kept in
+all copies or substantial portions. The software is provided "as is",
+without warranty of any kind. Read the upstream LICENSE for the full
+text.

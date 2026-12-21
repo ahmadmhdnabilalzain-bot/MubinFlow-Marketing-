@@ -1,0 +1,152 @@
+{
+ "version": 1,
+ "subject": "client:ads-run",
+ "textHash": [
+  "d345d1f1df9cfd8c1b8b7cdb52b2611d115ea8e4c8c876e46c24",
+  "68cdd952529e"
+ ],
+ "lines": [
+  {
+   "id": "client.ads-run.warning",
+   "ar": [
+    "صُرف مبلغ {spent} درهم من مبلغ {cap} درهم وافقتم ",
+    "عليه. تتوقف الحملات تلقائيًا عند هذا المبلغ ولا ",
+    "يُصرف شيء فوقه."
+   ],
+   "en": [
+    "Your ads have spent AED {spent} of the AED {cap} ",
+    "you approved. They pause by themselves at that ",
+    "amount; nothing goes beyond it."
+   ]
+  },
+  {
+   "id": "client.ads-run.days",
+   "ar": [
+    "انتهت أيام إعلانات {name} وعددها {days} وتوقفت. ",
+    "صُرف مبلغ {spent} درهم من مبلغ {total} درهم محدد."
+   ],
+   "en": [
+    "Your {name} ads have finished their {days} days and ",
+    "are paused. They spent AED {spent} of the AED ",
+    "{total} set."
+   ]
+  },
+  {
+   "id": "client.ads-run.unreadable",
+   "ar": [
+    "لم نتمكن من قراءة ما صرفته إعلانات {name}، ",
+    "فأوقفناها لحماية ميزانيتكم. نعمل على إصلاح ذلك ",
+    "وسنخبركم قبل أن تعود."
+   ],
+   "en": [
+    "We could not read what your {name} ads spent, so we ",
+    "paused them to keep your budget safe. We are fixing ",
+    "it and will tell you before they start again."
+   ]
+  },
+  {
+   "id": "client.ads-run.early",
+   "ar": [
+    "هذه المنصة لا تستطيع الالتزام بمبلغ إجمالي بنفسها، ",
+    "فنوقفها حين قد يتجاوز يوم آخر المبلغ."
+   ],
+   "en": [
+    "This platform cannot hold a total by itself, so we ",
+    "stop it when one more day could pass the amount."
+   ]
+  },
+  {
+   "id": "client.ads-run.paused",
+   "ar": [
+    "توقفت إعلانات {name}: صُرف مبلغ {spent} درهم من ",
+    "مبلغ {total} درهم وافقتم عليه. لن يُصرف شيء ",
+    "آخر.{early}"
+   ],
+   "en": [
+    "Your {name} ads have paused: they spent AED {spent} ",
+    "of the AED {total} you approved. Nothing more is ",
+    "spent.{early}"
+   ]
+  }
+ ],
+ "date": "2026-12-21T03:07:12.560Z",
+ "verdict": "approved",
+ "rounds": [
+  {
+   "n": 0,
+   "textHash": [
+    "d345d1f1df9cfd8c1b8b7cdb52b2611d115ea8e4c8c876e46c24",
+    "68cdd952529e"
+   ],
+   "engineFaults": [],
+   "tools": [
+    {
+     "tool": "languagetool",
+     "ran": true,
+     "findings": [
+      {
+       "source": "languagetool",
+       "line": "client.ads-run.early",
+       "excerpt": "لا تستطيع",
+       "message": [
+        "grammar_0010_jazem_la_nahia: \nالفعل المضارع بعد \"لا ",
+        "الناهية\" يأتي مجزوما. أتقصد؟\n\n        \"لا تستطع\"\n\n  ",
+        "    "
+       ],
+       "fix": "لا تستطع",
+       "ref": "F1"
+      }
+     ]
+    },
+    {
+     "tool": "camel",
+     "ran": true,
+     "findings": []
+    }
+   ],
+   "reviews": [
+    {
+     "role": "editor",
+     "seat": "arabic-editor",
+     "model": "claude-sonnet-5-5",
+     "verdict": "pass",
+     "faults": [],
+     "clears": [
+      {
+       "ref": "F1",
+       "because": [
+        "\"لا تستطيع\" is a false positive. Here لا is the ",
+        "negating particle (لا النافية), not the prohibiting ",
+        "one (لا الناهية), because the sentence states that ",
+        "the platform cannot do something. The indicative ",
+        "\"تستطيع\" is therefore correct, and \"تستطع\" would ",
+        "turn the statement into a command."
+       ]
+      }
+     ],
+     "at": "2026-12-21T03:06:59.729Z"
+    },
+    {
+     "role": "second",
+     "seat": "arabic-second",
+     "model": "claude-opus-5-5",
+     "verdict": "pass",
+     "faults": [],
+     "clears": [
+      {
+       "ref": "F1",
+       "because": [
+        "here «لا» is the negating particle (نافية), not the ",
+        "prohibiting one (ناهية). The line states a fact: ",
+        "the platform cannot hold a total. So «لا تستطيع» in ",
+        "the indicative is correct, and «لا تستطع» would be ",
+        "wrong."
+       ]
+      }
+     ],
+     "at": "2026-12-21T03:07:12.560Z"
+    }
+   ]
+  }
+ ]
+}

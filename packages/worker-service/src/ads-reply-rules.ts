@@ -167,3 +167,9 @@ export function holdNote(why: HoldWhy, lang: Lang, f: ReplyFacts): string {
   return lang === "ar" ? "شكرا لتواصلك. سيتابع معك أحد أفراد فريقنا."
     : "Thank you for writing. A team member will follow up with you.";
 }
+
+/** Plain complaint words, English and Arabic: the recorded stand-in for
+ * the sentiment test (4sm) looks for them; they are never shown. */
+export const COMPLAINT = ["terrible", "worst", "rubbish", "disgusting",
+  "awful", "never again", "سيئ", "سيء", "أسوأ", "اسوأ", "مقرف", "فاشل",
+  "لن أعود"];

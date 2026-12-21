@@ -32,11 +32,12 @@ test('a reel and a story go to the render, a post to the picture', () => {
 test('the writer is given the catalogue summary', () => {
   assert.equal(got.routes.catalogue, 'THE CATALOGUE SUMMARY');
 });
-test('the creative director is given the film: its path, its '
-  + 'contact sheet and its measures', () => {
-  assert.deepEqual(got.routes.seatFilm[0], ['contactSheet', 'file',
-    'frameTimesMs', 'frames', 'height', 'lengthMs', 'width']);
-  assert.deepEqual(got.routes.seatPaths, [true, true, true]);
+test('the creative director is given the film as words: its path, '
+  + 'its measures and its written description, no contact sheet', () => {
+  assert.deepEqual(got.routes.seatFilm[0], ['description', 'file',
+    'frames', 'height', 'lengthMs', 'width']);
+  assert.deepEqual(got.routes.seatPaths, [true, true]);
+  assert.equal(got.routes.seatWords, 'WRITTEN DESCRIPTION of p2.mp4');
   assert.equal(got.routes.approved, true);
 });
 for (const [k, words] of [['unknown', /not in the studio catalogue/],
@@ -103,4 +104,14 @@ test('a real render: 1080x1920 from a catalogue component', {
   assert.deepEqual([s.width, s.height, Number(s.nb_frames)],
     [1080, 1920, 150]);
   assert.ok(fs.statSync(out.sheet).size > 1000);
+});
+test('a render the studio refuses goes back to the writer in words; '
+  + 'the repaired motion is rendered', () => {
+  const x = got.contrast;
+  assert.equal(x.ok, true);
+  assert.equal(x.repairs, 1);
+  assert.match(x.reason, /the studio refused the render: .*4\.5 to 1/);
+  assert.equal(x.renders, 2);
+  assert.equal(x.film, 'p1.mp4');
+  assert.equal(x.error, undefined);
 });

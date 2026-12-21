@@ -22,7 +22,7 @@ const piece = (kind, day, motion) => ({ kind, platform: 'instagram', day,
 const brief = async () => ({ business: 'K', sector: 'bakery',
   goals: 'orders', tone: 'warm' });
 
-function rig(name, { writes, fix, renderFails = false }) {
+function rig(name, { writes, fix, renderFails = false, failFirst = 0 }) {
   const log = { picture: [], render: [], repairs: [], seat: [], wrote: [],
     catalogue: [] };
   const agents = {
@@ -39,6 +39,8 @@ function rig(name, { writes, fix, renderFails = false }) {
     log.render.push({ id, component: motion.component,
       plateBytes: plate.length });
     if (renderFails) return { ok: false, message: 'the studio failed' };
+    if (log.render.length <= failFirst) return { ok: false, message:
+      'text refused before render: contrast 2.76 to 1, needs 4.5 to 1' };
     fs.mkdirSync(dir, { recursive: true });
     fs.writeFileSync(path.join(dir, `${id}.mp4`), 'film');
     fs.writeFileSync(path.join(dir, `${id}-sheet.png`), standInPng());
@@ -52,7 +54,9 @@ function rig(name, { writes, fix, renderFails = false }) {
     seams: (extra = {}) => socialSeams({ agents, pictures, base,
       platform: 'instagram', jobsRoot: path.join(base, 'jobs'),
       job: `INT-social-${name}`, briefOf: brief,
-      catalogue: 'THE CATALOGUE SUMMARY', ...extra }) };
+      catalogue: 'THE CATALOGUE SUMMARY',
+      describe: async (file) => ({ text: `WRITTEN DESCRIPTION of `
+        + `${path.basename(file)}` }), ...extra }) };
 }
 
 const out = {};
@@ -75,8 +79,8 @@ const AT = '2026-12-21T08:00:00Z';
   rendered: r.log.render.map((x) => x.id), catalogue: r.log.catalogue[0],
   seatFilm: r.log.seat.map((f) => f && Object.keys(f).sort()),
   seatPaths: r.log.seat[0] && [fs.existsSync(r.log.seat[0].file),
-    fs.existsSync(r.log.seat[0].contactSheet),
-    path.isAbsolute(r.log.seat[0].file)], approved: a.ok,
+    path.isAbsolute(r.log.seat[0].file)],
+  seatWords: r.log.seat[0]?.description, approved: a.ok,
   deliveredOk: d.ok };
 }
 // 2. refusals in words, before any picture or render; one repair fixes
@@ -124,5 +128,17 @@ for (const [name, bad] of [['unknown', { family: 'x', component: 'nope',
   out.fails = { ok: set.ok, count: set.pieces.length,
     film: set.pieces[0].film, files: set.pieces[0].files,
     seatSaw: r.log.seat[0], approved: a.ok, delivered: d.ok };
+}
+// 6. a render the studio refuses (contrast) goes back to the writer
+// with the refusal in words, and the repaired motion is rendered
+{
+  const r = rig('contrast', { writes: [piece('reel', '2026-12-25', GOOD)],
+    fix: (p) => ({ ...p, motion: { ...GOOD, props: { ...GOOD.props,
+      color: '#ffffff' } } }), failFirst: 1 });
+  const set = await r.seams({ motion: motion(r) })
+    .makeSet('c', 'o-contrast', 1, AT);
+  out.contrast = { ok: set.ok, repairs: r.log.repairs.length,
+    reason: r.log.repairs[0]?.join(' | '), renders: r.log.render.length,
+    film: set.pieces[0].film?.file, error: set.pieces[0].film?.error };
 }
 console.log(JSON.stringify(out));

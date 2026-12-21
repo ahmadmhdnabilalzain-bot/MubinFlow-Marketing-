@@ -10,6 +10,7 @@ import {
   type ApprovedFact,
   type ReplyFacts,
 } from "@payroll/marketing-worker-service";
+import { marketingClientLine } from "@payroll/contract";
 import type { ProdHost } from "./build";
 import { pgRecords } from "./kv";
 import { serviceHost } from "./service-host";
@@ -60,10 +61,12 @@ export function replyFactsOf(h: ProdHost) {
     const address = text(b["snapshot"]?.["address"]);
     const hours = text(b["offerAndSalesProcess"]?.["openingHours"]);
     const approved: ApprovedFact[] = [
-      ...(address ? [{ topic: "address" as const, en: `Our address: `
-        + address, ar: `عنواننا: ${address}` }] : []),
-      ...(hours ? [{ topic: "hours" as const, en: `Our hours: ${hours}`,
-        ar: `ساعات عملنا: ${hours}` }] : [])];
+      ...(address ? [{ topic: "address" as const,
+        ...marketingClientLine("ads-replies-door.address", { address }) }]
+        : []),
+      ...(hours ? [{ topic: "hours" as const,
+        ...marketingClientLine("ads-replies-door.hours", { hours }) }]
+        : [])];
     const never = Object.values(b).flatMap((sec) => ["forbiddenClaims",
       "claimsRestrictions"].flatMap((k) => Array.isArray(sec?.[k])
       ? (sec![k] as unknown[]).filter((x): x is string =>
@@ -88,13 +91,8 @@ async function digest(h: ProdHost, client: string, order: string,
   const n = mine.length;
   await queueClientMessage({ host: serviceHost(h), records: rec }, {
     client, key: `ads/${order}/held/${at.slice(0, 16)}`, kind: "stage", at,
-    en: `${n === 1 ? "A message on your ads needs"
-      : `${n} messages on your ads need`} your own answer. We did not `
-      + `reply to ${n === 1 ? "it" : "them"}. Please read ${n === 1
-        ? "it" : "them"} and answer in your own words.`,
-    ar: `${n === 1 ? "هناك رسالة على إعلاناتكم تحتاج"
-      : `هناك ${n} رسائل على إعلاناتكم تحتاج`} إلى ردكم الشخصي. لم نرد `
-      + "عليها. يرجى قراءتها والرد بكلماتكم." });
+    ...marketingClientLine(n === 1 ? "ads-replies-door.heldOne"
+      : "ads-replies-door.heldMany", { n }) });
   for (const x of mine) await rec.put(HELD, x.key,
     { ...x.value, digested: at });
   return n;

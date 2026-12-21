@@ -9,16 +9,20 @@ import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { buildJson, buildPages } from './lib/web-blocks-gen.mjs';
+import { scanText } from './check-ui-bans.mjs';
+import { segmentText } from './lib/web-pool-summary.mjs';
 
 const DIR = 'skills/web-blocks';
 const JSON_FILE = 'org/web-blocks.json';
 const check = process.argv.includes('--check');
 
-// Packages that list blocks. site-runtime lists its web-b folder.
+// Packages that list blocks. site-runtime lists its web-b and fx folders.
 export async function collect() {
   const blocks = [];
   const mod = await import('../packages/site-runtime/src/web-b/catalogue.ts');
   blocks.push(...mod.WEB_B_BLOCKS);
+  const fx = await import('../packages/site-runtime/src/fx/catalogue.ts');
+  blocks.push(...fx.FX_BLOCKS);
   for (const p of fs.readdirSync('packages').sort()) {
     if (p === 'site-runtime') continue;
     if (!fs.existsSync(`packages/${p}/src/web-blocks.ts`)) continue;
@@ -39,12 +43,24 @@ if (import.meta.url === `file://${process.argv[1]}` && bare) {
   process.exit(r.status ?? 1);
 }
 
+/** Why the bans (docs/standards/ui-bans-*.md) keep a block off client
+ * pages, from the same scan the assembler's list uses; or null. */
+export function banOf(d) {
+  const hit = scanText('index.html', `<div data-mf-block="${d.id}" `
+    + `data-x='${JSON.stringify(d.props)}'>`)[0];
+  return hit ? `${hit.why} (${hit.rule}, docs/standards/ui-bans-2.md)` : null;
+}
+
 if (import.meta.url === `file://${process.argv[1]}`) {
   const blocks = await collect();
   const files = { [JSON_FILE]: buildJson(blocks) };
-  for (const [name, text] of Object.entries(buildPages(blocks))) {
+  for (const [name, text] of Object.entries(buildPages(blocks, banOf))) {
     files[path.join(DIR, name)] = text;
   }
+  // the website pool's block segment, from the catalogue just built
+  const cat = new Map(JSON.parse(files[JSON_FILE]).blocks.map((b) =>
+    [b.id, b]));
+  files[path.join(DIR, 'placeable.md')] = segmentText(cat);
   const stale = [];
   for (const [file, text] of Object.entries(files)) {
     const have = fs.existsSync(file) ? fs.readFileSync(file, 'utf8') : null;

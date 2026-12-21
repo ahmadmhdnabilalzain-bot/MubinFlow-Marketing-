@@ -1,0 +1,25 @@
+{
+ "order": "o-c",
+ "count": 4,
+ "brief": {
+  "business": "Dune Bakery",
+  "sector": "bakery, Al Quoz, Dubai",
+  "tone": "warm, local, plain",
+  "days": [],
+  "goals": [
+   "Four Instagram reels (video, no posts) over the next two weeks ",
+   "to bring walk-in customers on weekday mornings. Make each reel ",
+   "with a different effect from the studio's own list of steps: ",
+   "reel one is a route on a map from Dubai to Abu Dhabi finished in ",
+   "a halftone print look, also delivered on a clear background for ",
+   "our own footage, and checked that it loops; reel two cuts from a ",
+   "line of type to a route on a map with a ripple join, and has a ",
+   "light tick animation written from code laid over the picture; ",
+   "reel three has the Rive bird character playing its dance over ",
+   "the picture, with one planned spoken take of the line 'Fresh ",
+   "bread at six, come in and say hello'; reel four is one template ",
+   "filled for two customers, Noor and Omar, with a hook line that ",
+   "says their name (batch of two films)."
+  ]
+ }
+}

@@ -8,6 +8,8 @@ import type { MarketingShaderDef, MarketingShaderSettings }
 export type MarketingRenderer = {
   /** Draws at `timeS` seconds of the loop; returns nothing. */
   draw: (timeS: number, s: MarketingShaderSettings) => void;
+  /** Frees the program and buffer; the renderer is then spent. */
+  dispose: () => void;
 };
 
 function compile(gl: WebGL2RenderingContext, type: number,
@@ -16,8 +18,11 @@ function compile(gl: WebGL2RenderingContext, type: number,
   if (!sh) throw new Error("no shader object");
   gl.shaderSource(sh, src);
   gl.compileShader(sh);
-  if (!gl.getShaderParameter(sh, gl.COMPILE_STATUS))
-    throw new Error(`shader failed: ${gl.getShaderInfoLog(sh) ?? ""}`);
+  if (!gl.getShaderParameter(sh, gl.COMPILE_STATUS)) {
+    const log = gl.getShaderInfoLog(sh) ?? "";
+    gl.deleteShader(sh);
+    throw new Error(`shader failed: ${log}`);
+  }
   return sh;
 }
 
@@ -25,13 +30,23 @@ function link(gl: WebGL2RenderingContext,
   def: MarketingShaderDef): WebGLProgram {
   const prog = gl.createProgram();
   if (!prog) throw new Error("no program object");
-  gl.attachShader(prog, compile(gl, gl.VERTEX_SHADER, VERTEX));
-  gl.attachShader(prog, compile(gl, gl.FRAGMENT_SHADER,
-    marketingFragment(def.body)));
-  gl.linkProgram(prog);
-  if (!gl.getProgramParameter(prog, gl.LINK_STATUS))
-    throw new Error(`link failed: ${gl.getProgramInfoLog(prog) ?? ""}`);
-  return prog;
+  const parts: WebGLShader[] = [];
+  try {
+    parts.push(compile(gl, gl.VERTEX_SHADER, VERTEX));
+    parts.push(compile(gl, gl.FRAGMENT_SHADER,
+      marketingFragment(def.body)));
+    parts.forEach((p) => gl.attachShader(prog, p));
+    gl.linkProgram(prog);
+    if (!gl.getProgramParameter(prog, gl.LINK_STATUS))
+      throw new Error(`link failed: ${gl.getProgramInfoLog(prog) ?? ""}`);
+    return prog;
+  } catch (e) {
+    gl.deleteProgram(prog);
+    throw e;
+  } finally {
+    // The program keeps its own copy once linked; free ours.
+    parts.forEach((p) => gl.deleteShader(p));
+  }
 }
 
 function colours(s: MarketingShaderSettings): Float32Array {
@@ -50,7 +65,8 @@ export function marketingRenderer(gl: WebGL2RenderingContext,
   def: MarketingShaderDef): MarketingRenderer {
   const prog = link(gl, def);
   gl.useProgram(prog);
-  gl.bindBuffer(gl.ARRAY_BUFFER, gl.createBuffer());
+  const buf = gl.createBuffer();
+  gl.bindBuffer(gl.ARRAY_BUFFER, buf);
   gl.bufferData(gl.ARRAY_BUFFER, new Float32Array(
     [-1, -1, 1, -1, -1, 1, 1, 1]), gl.STATIC_DRAW);
   const loc = gl.getAttribLocation(prog, "p");
@@ -68,5 +84,9 @@ export function marketingRenderer(gl: WebGL2RenderingContext,
     gl.uniform1f(u("u_i"), Number(s["intensity"]));
     gl.uniform1f(u("u_x"), Number(s[def.extra.key]));
     gl.drawArrays(gl.TRIANGLE_STRIP, 0, 4);
+  }, dispose() {
+    // A program still in use is only flagged; let it go first.
+    if (gl.getParameter(gl.CURRENT_PROGRAM) === prog) gl.useProgram(null);
+    gl.deleteBuffer(buf); gl.deleteProgram(prog);
   } };
 }

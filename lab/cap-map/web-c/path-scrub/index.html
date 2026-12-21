@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="en" dir="ltr">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Path scrub lab</title>
+<style>
+  :root { --ink:#1b1a17; --paper:#f6f2ea; --gold:#b8892e; --mute:#8a8478; }
+  * { box-sizing: border-box; }
+  body { margin:0; background:var(--paper); color:var(--ink);
+    font:16px/1.5 system-ui, sans-serif; }
+  header, footer { padding:18vh 6vw; }
+  h1 { font-size:clamp(28px,5vw,56px); margin:0 0 .4em; }
+  #tl { position:relative; height:240vh; margin:0 6vw; }
+  svg { position:absolute; inset:0; width:100%; height:100%;
+    overflow:visible; pointer-events:none; }
+  path { fill:none; stroke:var(--gold); stroke-width:3;
+    stroke-linecap:round; }
+  circle { fill:var(--ink); }
+  .step { position:absolute; width:min(44%,360px); }
+  .step h2 { margin:0; font-size:20px; }
+  .step p { margin:.2em 0 0; color:var(--mute); }
+  .dot { position:absolute; width:14px; height:14px; border-radius:50%;
+    background:var(--paper); border:2px solid var(--ink); }
+</style>
+<header>
+  <h1 id="title">Your first 90 days in Dubai</h1>
+  <p id="lede">Five milestones, from licence to first booking.</p>
+</header>
+<section id="tl">
+  <svg aria-hidden="true"><path d="M0 0"/><circle r="7" cx="0" cy="0"/></svg>
+  <div class="dot" style="inset-inline-start:20%;top:4%"></div>
+  <div class="step" style="inset-inline-start:26%;top:3%">
+    <h2>Trade licence confirmed</h2><p>DET licence checked, activity matched.</p></div>
+  <div class="dot" style="inset-inline-start:80%;top:24%"></div>
+  <div class="step" style="inset-inline-end:26%;top:23%">
+    <h2>Brand and website live</h2><p>English and Arabic pages published.</p></div>
+  <div class="dot" style="inset-inline-start:20%;top:46%"></div>
+  <div class="step" style="inset-inline-start:26%;top:45%">
+    <h2>Google profile verified</h2><p>Opening hours, services, WhatsApp link.</p></div>
+  <div class="dot" style="inset-inline-start:80%;top:68%"></div>
+  <div class="step" style="inset-inline-end:26%;top:67%">
+    <h2>First campaign running</h2><p>Instagram and search, one budget.</p></div>
+  <div class="dot" style="inset-inline-start:50%;top:92%"></div>
+  <div class="step" style="inset-inline-start:56%;top:91%">
+    <h2>First bookings reported</h2><p>Monthly report in your inbox.</p></div>
+</section>
+<footer><p>End of the timeline.</p></footer>
+<script type="module" src="./beam.js"></script>
+</html>

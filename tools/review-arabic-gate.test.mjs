@@ -45,6 +45,8 @@ test('both tiers: a seat record in the tools file is not a tools record',
   });
 
 const { applyRecord } = await import('./lib/arabic-apply-record.mjs');
+const { isCodeGroup, TS_SOURCES } = await import(
+  './lib/arabic-apply-source.mjs');
 
 function storeCopy() {
   const d = copyOf();
@@ -59,8 +61,10 @@ const seatGroups = () => fs.readdirSync(path.join(REAL, 'records'))
 
 test('apply: every real record lands on keys the store holds', () => {
   const d = storeCopy();
-  for (const g of seatGroups()) assert.doesNotThrow(() => applyRecord(g, d),
-    g);
+  // a code-held group is set in its source: see its own test below
+  for (const g of seatGroups().filter((x) => !isCodeGroup(x))) {
+    assert.doesNotThrow(() => applyRecord(g, d), g);
+  }
 });
 
 function planted(mutate) {
@@ -94,6 +98,55 @@ test('apply: a changed line is set on its own key', () => {
   const j = JSON.parse(fs.readFileSync(path.join(d, 'ar.json'), 'utf8'));
   assert.equal(j.rounds[id.slice('client.rounds.'.length)], 'نص جديد.');
 });
+
+test('apply: a group with its own file is written there', () => {
+  const d = storeCopy();
+  const f = path.join(d, 'records/client_guide-dns.json');
+  const rec = JSON.parse(fs.readFileSync(f, 'utf8'));
+  const id = rec.lines[0].id;
+  rec.lines[0].ar = 'نص جديد.';
+  fs.writeFileSync(f, JSON.stringify(rec));
+  const before = fs.readFileSync(path.join(d, 'ar.json'), 'utf8');
+  assert.ok(applyRecord('guide-dns', d) >= 1);
+  assert.equal(applyRecord('guide-dns', d), 0);
+  const j = JSON.parse(fs.readFileSync(path.join(d,
+    'groups/guide-dns.json'), 'utf8'));
+  assert.equal(j.ar[id.slice('client.guide-dns.'.length)], 'نص جديد.');
+  assert.equal(fs.readFileSync(path.join(d, 'ar.json'), 'utf8'), before);
+});
+
+test('apply: a code-held group is set in its source, slots kept',
+  async () => {
+    const { register } = await import('tsx/esm/api');
+    register();
+    const d = storeCopy();
+    const root = fs.mkdtempSync(path.join(os.tmpdir(), 'src-'));
+    // no real group is held in code now: a fixture stands in for one
+    const rel = 'packages/worker-service/src/held-words.ts';
+    fs.mkdirSync(path.join(root, path.dirname(rel)), { recursive: true });
+    fs.copyFileSync('tools/fixtures/held-words.ts.txt',
+      path.join(root, rel));
+    TS_SOURCES['ads-order'] = rel;
+    try {
+      // as ES modules, so the copy's extensionless imports resolve
+      fs.writeFileSync(path.join(root, 'package.json'),
+        '{"type":"module"}');
+      const f = path.join(d, 'records/client_ads-order.json');
+      const rec = JSON.parse(fs.readFileSync(f, 'utf8'));
+      const l = rec.lines.find((x) => x.id.endsWith('.launched'));
+      l.ar = 'بدأت حملاتكم. المبلغ المعتمد {total} درهم، ولن يزيد.';
+      fs.writeFileSync(f, JSON.stringify(rec));
+      assert.ok(applyRecord('ads-order', d, root) >= 1);
+      const src = fs.readFileSync(path.join(root, rel), 'utf8');
+      assert.ok(src.includes('${total} درهم، ولن يزيد.'));
+      const mod = await import(`${path.join(root, rel)}?v=${Date.now()}`);
+      assert.equal(mod.launched(7).ar,
+        'بدأت حملاتكم. المبلغ المعتمد 7 درهم، ولن يزيد.');
+      l.ar = 'مبلغ {nothere} درهم.';
+      fs.writeFileSync(f, JSON.stringify(rec));
+      assert.throws(() => applyRecord('ads-order', d, root), /no slot/);
+    } finally { delete TS_SOURCES['ads-order']; }
+  });
 
 const { inGateScope, ARABIC_GATE_JOB } = await import('./claude-seat.mjs');
 

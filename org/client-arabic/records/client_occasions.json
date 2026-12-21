@@ -1,0 +1,146 @@
+{
+ "version": 1,
+ "subject": "client:occasions",
+ "textHash": [
+  "3e91616688ced79b98c1aa0d896e0103e91fcaa290a7f9925b86",
+  "e98bc6136c95"
+ ],
+ "lines": [
+  {
+   "id": "client.occasions.new-year",
+   "ar": "رأس السنة الميلادية",
+   "en": "New Year"
+  },
+  {
+   "id": "client.occasions.national-day",
+   "ar": "اليوم الوطني (عيد الاتحاد)",
+   "en": "National Day (Eid Al Etihad)"
+  },
+  {
+   "id": "client.occasions.flag-day",
+   "ar": "يوم العلم",
+   "en": "Flag Day"
+  },
+  {
+   "id": "client.occasions.commemoration-day",
+   "ar": "يوم الشهيد",
+   "en": "Commemoration Day"
+  },
+  {
+   "id": "client.occasions.ramadan-start",
+   "ar": "بداية شهر رمضان",
+   "en": "Ramadan begins"
+  },
+  {
+   "id": "client.occasions.ramadan-end",
+   "ar": "آخر يوم من رمضان",
+   "en": "Last day of Ramadan"
+  },
+  {
+   "id": "client.occasions.eid-al-fitr",
+   "ar": "عيد الفطر",
+   "en": "Eid al-Fitr"
+  },
+  {
+   "id": "client.occasions.arafat-day",
+   "ar": "يوم عرفة",
+   "en": "Arafat Day"
+  },
+  {
+   "id": "client.occasions.eid-al-adha",
+   "ar": "عيد الأضحى",
+   "en": "Eid al-Adha"
+  },
+  {
+   "id": "client.occasions.hijri-new-year",
+   "ar": "رأس السنة الهجرية",
+   "en": "Hijri New Year"
+  },
+  {
+   "id": "client.occasions.prophets-birthday",
+   "ar": "المولد النبوي الشريف",
+   "en": "Prophet's birthday"
+  },
+  {
+   "id": "client.occasions.ae-week",
+   "ar": "الإمارات العربية المتحدة",
+   "en": "United Arab Emirates"
+  }
+ ],
+ "date": "2026-12-21T03:30:58.827Z",
+ "verdict": "approved",
+ "rounds": [
+  {
+   "n": 0,
+   "textHash": [
+    "3e91616688ced79b98c1aa0d896e0103e91fcaa290a7f9925b86",
+    "e98bc6136c95"
+   ],
+   "engineFaults": [],
+   "tools": [
+    {
+     "tool": "languagetool",
+     "ran": true,
+     "findings": [
+      {
+       "source": "languagetool",
+       "line": "client.occasions.ramadan-end",
+       "excerpt": "من رمضان",
+       "message": [
+        "grammar_0000_jar_dual: انتبه لحرف الجر فالمثنى يجر ",
+        "بالياء\n\n        \"من رمضين\"\n      "
+       ],
+       "fix": "من رمضين",
+       "ref": "F1"
+      }
+     ]
+    },
+    {
+     "tool": "camel",
+     "ran": true,
+     "findings": []
+    }
+   ],
+   "reviews": [
+    {
+     "role": "editor",
+     "seat": "arabic-editor",
+     "model": "claude-sonnet-5-5",
+     "verdict": "pass",
+     "faults": [],
+     "clears": [
+      {
+       "ref": "F1",
+       "because": [
+        "\"من رمضان\" is correct. Here رمضان is a singular ",
+        "proper noun (the month of Ramadan) governed by ",
+        "\"من\", not a dual; the checker misreads it as a dual ",
+        "form and its suggestion \"رمضين\" is not a word."
+       ]
+      }
+     ],
+     "at": "2026-12-21T03:30:52.118Z"
+    },
+    {
+     "role": "second",
+     "seat": "arabic-second",
+     "model": "claude-opus-5-5",
+     "verdict": "pass",
+     "faults": [],
+     "clears": [
+      {
+       "ref": "F1",
+       "because": [
+        "\"رمضان\" is the proper name of the month, not a dual ",
+        "noun ending in ـان, so the dual rule does not ",
+        "apply. \"من رمضان\" is correct, and the suggested \"من ",
+        "رمضين\" would be an error."
+       ]
+      }
+     ],
+     "at": "2026-12-21T03:30:58.827Z"
+    }
+   ]
+  }
+ ]
+}

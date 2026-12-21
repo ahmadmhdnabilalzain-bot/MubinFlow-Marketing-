@@ -1,0 +1,28 @@
+{
+  "en": {
+    "chat_1": "We do the work you selected and asked for in the order chat.",
+    "record_1": "The chat is kept as the record of what you selected.",
+    "record_2": "It cannot be changed after you pay.",
+    "record_3": "We check our delivery against it.",
+    "revision_1": "The price includes two revision rounds.",
+    "revision_2": "Your feedback must be clear: name the points to change.",
+    "change_1": "Anything more is a paid new order.",
+    "change_2": "You pay for it before the work starts.",
+    "money_1": "Payments are not refunded.",
+    "money_2": "We give no credits.",
+    "law_1": "Where a law gives you a right, the law applies."
+  },
+  "ar": {
+    "chat_1": "يُنفَّذ العمل وفق ما اخترتَه وطلبتَه في المحادثة.",
+    "record_1": "تُحفظ المحادثة سجلًّا لما اخترتَه وطلبتَه.",
+    "record_2": "ولا يمكن تغييرها بعد الدفع.",
+    "record_3": "ونتحقق من التسليم بالرجوع إليها.",
+    "revision_1": "يشمل السعر جولتي تعديل.",
+    "revision_2": "يجب أن تكون ملاحظاتك واضحة: حدّد النقاط المطلوب تغييرها.",
+    "change_1": "أي طلب إضافي هو طلب جديد مدفوع.",
+    "change_2": "تدفع قيمته قبل بدء العمل.",
+    "money_1": "لا تُرَدّ المبالغ المدفوعة.",
+    "money_2": "ولا نمنح أرصدة.",
+    "law_1": "وحيثما يمنحك القانون حقًّا، يسري القانون."
+  }
+}

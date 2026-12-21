@@ -23,10 +23,13 @@ const root = path.resolve(import.meta.dirname, '../..');
  * a reel or a story (R3; built from the studio when not given, until
  * the knowledge pool carries it, unit R4); `motion` and `pictures`
  * replace the studio's render and the picture maker (a trial that
- * must not spend). */
+ * must not spend); `genPorts(c, o, dir)` the generated film's doors
+ * (soc-film: a proof sends its own), `capUsd` the job's cap. `proof` lets
+ * a studio proof reach a held family. */
 export async function socialOrderWiring({ records, model, base, jobsRoot,
   platform = 'instagram', agents: given, briefOf: bookBrief, catalogue,
-  motion, pictures }) {
+  motion, pictures, describe, genPorts, capUsd, proof, draw, trial,
+  peopleDoor, brandOf, performanceOf }) {
   const runner = path.join(root, 'packages/runner/src/index.ts');
   const store = path.join(root,
     'packages/worker-service/src/social-order-store.ts');
@@ -53,6 +56,19 @@ export async function socialOrderWiring({ records, model, base, jobsRoot,
     catalogue: catalogue ?? await catalogueSummary(),
     ...(motion ? { motion } : {}),
     ...(pictures ? { pictures } : {}),
+    ...(describe ? { describe } : {}),
+    ...(genPorts ? { genPorts } : {}),
+    ...(capUsd ? { capUsd } : {}),
+    // the design step (cap map group social-static): the client's brand
+    // and earlier per-ad results come from the host's records; `proof`
+    // is the studio's flag for held families, set by code, never by a
+    // client or the maker
+    proof: proof === true, ...(draw ? { draw } : {}),
+    ...(trial ? { trial } : {}), ...(peopleDoor ? { peopleDoor } : {}),
+    brandOf: brandOf ?? (async (c, o) => await records.get(
+      'social-brand', `${c}/${o}`) ?? undefined),
+    performanceOf: performanceOf ?? (async (c, o) => (await records.get(
+      'social-performance', `${c}/${o}`))?.rows),
     job: (o) => `INT-social-${String(o).toLowerCase()
       .replace(/[^a-z0-9]+/g, '-')}` });
   return { ports: recordsPorts(records, seams), agents };

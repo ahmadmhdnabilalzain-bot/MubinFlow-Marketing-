@@ -24,6 +24,7 @@
       "To start, link your own accounts with one tap each: ",
       "{links}. We only ask for the right to post."
     ],
+    "listJoin": "{a}, {b}",
     "paidAndStarting": [
       "Your payment is received. We are setting up your ",
       "posting calendar now and will ask you to link your ",
@@ -48,6 +49,11 @@
       "{reachChange} per cent against the period before we ",
       "started."
     ],
+    "reportNoBase": [
+      "Your report for {from} to {to}: {posts} posts, reach ",
+      "{reach}, {engagements} engagements; there is no earlier ",
+      "period to compare with."
+    ],
     "silenceReminder": [
       "The post \"{id}\" waits for you. If we hear nothing by ",
       "{by} it goes out as approved. Sign in to approve it or ",
@@ -69,16 +75,17 @@
       "وافقتم عليها. ستتوقف عند المبلغ كاملًا."
     ],
     "campaignStopped": [
-      "بلغت حملتكم {total} درهمًا التي وافقتم عليها وتم ",
-      "إيقافها."
+      "بلغت حملتكم المبلغ الذي وافقتم عليه، وهو {total} ",
+      "درهمًا، وأُوقفت."
     ],
     "held": [
-      "لم يُرسل المنشور \"{id}\": {why}. نعمل على إصلاحه."
+      "لم يُرسل المنشور «{id}»: {why}. نعمل على إصلاحه."
     ],
     "linkAccounts": [
       "للبدء، اربطوا حساباتكم الخاصة بنقرة واحدة لكل حساب: ",
       "{links}. نطلب فقط صلاحية النشر."
     ],
+    "listJoin": "{a}، {b}",
     "paidAndStarting": [
       "وصلنا دفعكم. نجهّز الآن جدول النشر وسنطلب منكم ربط ",
       "حساباتكم."
@@ -91,7 +98,7 @@
       "تبدأ خدمة الجدولة بعد إتمام الدفع. لن يُنشر شيء قبل ذلك."
     ],
     "posted": [
-      "المنشور \"{id}\" مجدول في {when} (بتوقيت الخليج) على ",
+      "المنشور «{id}» مجدول في {when} (بتوقيت الخليج) على ",
       "حسابكم."
     ],
     "report": [
@@ -100,9 +107,14 @@
       "بنسبة {reachChange} بالمئة مقارنة بالفترة التي سبقت ",
       "بدايتنا."
     ],
+    "reportNoBase": [
+      "تقريركم عن الفترة من {from} إلى {to}: {posts} منشورات، ",
+      "الوصول {reach}، {engagements} تفاعلًا؛ لا توجد مدة سابقة ",
+      "للمقارنة."
+    ],
     "silenceReminder": [
-      "المنشور \"{id}\" بانتظاركم. إن لم نسمع منكم قبل {by} ",
-      "سيُنشر كما هو. ادخلوا للموافقة أو لطلب تعديل."
+      "المنشور «{id}» بانتظاركم. إن لم نسمع منكم قبل {by} ",
+      "فسيُنشر كما هو. ادخلوا للموافقة أو لطلب تعديل."
     ]
   }
 }

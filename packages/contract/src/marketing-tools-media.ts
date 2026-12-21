@@ -162,6 +162,11 @@ export const MarketingMediaRenderInput = z.strictObject({
   files: z.array(MarketingRenderFile).optional(),
   mode: MarketingRenderMode,
   times: z.array(z.number().min(0).max(L.maxSeconds)).optional(),
+  /** The size asked, in pixels and frames a second. The piece is made
+   * at the smallest size its destinations show, never above this. */
+  size: z.strictObject({ width: z.number().int().min(1).max(8192),
+    height: z.number().int().min(1).max(8192),
+    frameRate: z.number().positive().max(240).optional() }).optional(),
 }).superRefine((v, ctx) => {
   checkFiles(v, ctx);
   checkModel(v, ctx);

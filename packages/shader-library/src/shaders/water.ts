@@ -27,7 +27,7 @@ c+=ramp(.85)*sh*smoothstep(-.7,1.,p.y)*.75*u_i;
 vec2 g=p*14.+vec2(0.,u_a/TAU*14.);
 vec2 id=floor(g);id.y=mod(id.y,14.);float r=hs(id);
 float d=length(fract(g)-.5-(vec2(hs(id+1.),hs(id+2.))-.5)*.5);
-c+=u_c[4]*smoothstep(.07,.0,d)*step(.85,r)*.8*u_i;
+c+=u_c[4]*(1.-smoothstep(.0,.07,d))*step(.85,r)*.8*u_i;
 return c;}` },
   { id: "wave-tank", name: "Wave tank", family: "water",
     about: "Two sources of ripples crossing in an interference net.",
@@ -51,7 +51,7 @@ for(int i=0;i<6;i++){float f=float(i);
 float y=.4*sin(p.x*(1.1+.22*f)+u_a*(1.+mod(f,3.))+f*1.7)
 +.12*sin(p.x*3.+u_a*2.+f);
 float d=abs(p.y-y*(.6+.1*f)-(f-2.5)*.1);
-float m=smoothstep(u_x,0.,d)+.3*exp(-d*14.);
+float m=(1.-smoothstep(0.,u_x,d))+.3*exp(-d*14.);
 c+=ramp(.25+f*.13)*m*.55*u_i;}
 return c;}` },
 ];

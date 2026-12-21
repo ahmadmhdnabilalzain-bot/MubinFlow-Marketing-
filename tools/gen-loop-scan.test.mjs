@@ -4,6 +4,7 @@ import assert from "node:assert/strict";
 import fs from "node:fs";
 import os from "node:os";
 import path from "node:path";
+import { spawnSync } from "node:child_process";
 import { callSites, loopProblems, loopSites } from
   "./lib/gen-loop-scan.mjs";
 
@@ -87,4 +88,15 @@ test("planted: only test kits open the loop in code (4ua)", () => {
   };
   for (const d of ["tools", "packages", "apps"]) walk(path.join(REPO, d));
   assert.deepEqual(bad, []);
+});
+
+test("FIX-GREEN-2: no route outside media-gen calls the film seams", () => {
+  const out = spawnSync("git", ["grep", "-lE",
+    "(runDialogueShot|dubThenRelip)\\(", "--", "tools", "packages",
+    "apps"], { cwd: REPO, encoding: "utf8" }).stdout.split("\n")
+    .filter(Boolean);
+  const bad = out.filter((f) => !f.startsWith("packages/media-gen/")
+    && !/(\/tests?\/|\.test\.)/.test(f));
+  assert.deepEqual(bad, [], "a product path must reach a film through "
+    + "generate(), not through the typed seam");
 });

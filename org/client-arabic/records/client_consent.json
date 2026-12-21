@@ -1,0 +1,185 @@
+{
+ "version": 1,
+ "subject": "client:consent",
+ "textHash": [
+  "db4cef77fe002d0f86530f42ca8e89ce625914b084548e9e3b6d",
+  "b6d8e127c56a"
+ ],
+ "lines": [
+  {
+   "id": "client.consent.title",
+   "ar": "خيارك بشأن ملفات تعريف الارتباط",
+   "en": "Your choice about cookies"
+  },
+  {
+   "id": "client.consent.description",
+   "ar": [
+    "نستخدم ملفات تعريف الارتباط اللازمة لعمل الموقع. ",
+    "وبموافقتك نقيس الزيارات ونعرض إعلانات مناسبة. لا ",
+    "يعمل شيء آخر حتى تختار."
+   ],
+   "en": [
+    "We use cookies the site needs to work. With your ",
+    "agreement we also measure visits and show relevant ",
+    "adverts. Nothing else runs until you choose."
+   ]
+  },
+  {
+   "id": "client.consent.acceptAll",
+   "ar": "قبول الكل",
+   "en": "Accept all"
+  },
+  {
+   "id": "client.consent.rejectAll",
+   "ar": "رفض الكل",
+   "en": "Reject all"
+  },
+  {
+   "id": "client.consent.manage",
+   "ar": "إدارة الخيارات",
+   "en": "Manage choices"
+  },
+  {
+   "id": "client.consent.prefsTitle",
+   "ar": "خيارات ملفات تعريف الارتباط",
+   "en": "Cookie choices"
+  },
+  {
+   "id": "client.consent.save",
+   "ar": "حفظ خياراتي",
+   "en": "Save my choices"
+  },
+  {
+   "id": "client.consent.close",
+   "ar": "إغلاق",
+   "en": "Close"
+  },
+  {
+   "id": "client.consent.accept",
+   "ar": "قبول الكل",
+   "en": "Accept all"
+  },
+  {
+   "id": "client.consent.necessary.title",
+   "ar": "ما يلزم لعمل الموقع",
+   "en": "Needed for the site"
+  },
+  {
+   "id": "client.consent.necessary.description",
+   "ar": "تُبقي الموقع يعمل وتحفظ هذا الاختيار. مفعّلة دائمًا.",
+   "en": [
+    "Keeps the site working and remembers this choice. ",
+    "Always on."
+   ]
+  },
+  {
+   "id": "client.consent.analytics.title",
+   "ar": "قياس الزيارات",
+   "en": "Measuring visits"
+  },
+  {
+   "id": "client.consent.analytics.description",
+   "ar": "تحصي الزيارات والصفحات لنحسّن الموقع.",
+   "en": "Counts visits and pages so we can improve the site."
+  },
+  {
+   "id": "client.consent.marketing.title",
+   "ar": "الإعلانات",
+   "en": "Adverts"
+  },
+  {
+   "id": "client.consent.marketing.description",
+   "ar": [
+    "تتيح لنا قياس إعلاناتنا وعرض إعلانات مناسبة لك، ",
+    "ومنها إرسال أحداث التسجيل والشراء إلى منصات الإعلان."
+   ],
+   "en": [
+    "Lets us measure our adverts and show you relevant ",
+    "ones, including by sending sign-up and purchase ",
+    "events to advertising platforms."
+   ]
+  },
+  {
+   "id": "client.consent.preferences.title",
+   "ar": "إعداداتك",
+   "en": "Your settings"
+  },
+  {
+   "id": "client.consent.preferences.description",
+   "ar": "تحفظ خيارات مثل اللغة.",
+   "en": "Remembers choices such as language."
+  }
+ ],
+ "date": "2026-12-21T02:46:20.532Z",
+ "verdict": "approved",
+ "rounds": [
+  {
+   "n": 0,
+   "textHash": [
+    "db4cef77fe002d0f86530f42ca8e89ce625914b084548e9e3b6d",
+    "b6d8e127c56a"
+   ],
+   "engineFaults": [],
+   "tools": [
+    {
+     "tool": "languagetool",
+     "ran": true,
+     "findings": []
+    },
+    {
+     "tool": "camel",
+     "ran": true,
+     "findings": [
+      {
+       "source": "camel",
+       "line": "client.consent.description",
+       "excerpt": "الارتباط اللازمة",
+       "message": "agreement: gender does not agree",
+       "ref": "F1"
+      }
+     ]
+    }
+   ],
+   "reviews": [
+    {
+     "role": "editor",
+     "seat": "arabic-editor",
+     "model": "claude-sonnet-5-5",
+     "verdict": "pass",
+     "faults": [],
+     "clears": [
+      {
+       "ref": "F1",
+       "because": [
+        "not a fault. \"ملفات\" is a plural of a non-human ",
+        "noun, and Arabic gives such nouns feminine singular ",
+        "agreement, so the feminine singular adjective ",
+        "\"اللازمة\" is correct."
+       ]
+      }
+     ],
+     "at": "2026-12-21T02:46:10.537Z"
+    },
+    {
+     "role": "second",
+     "seat": "arabic-second",
+     "model": "claude-opus-5-5",
+     "verdict": "pass",
+     "faults": [],
+     "clears": [
+      {
+       "ref": "F1",
+       "because": [
+        "\"اللازمة\" correctly agrees with \"ملفات\". A plural ",
+        "of a non-human noun takes a feminine singular ",
+        "adjective, so \"ملفات تعريف الارتباط اللازمة\" is ",
+        "correct."
+       ]
+      }
+     ],
+     "at": "2026-12-21T02:46:20.532Z"
+    }
+   ]
+  }
+ ]
+}

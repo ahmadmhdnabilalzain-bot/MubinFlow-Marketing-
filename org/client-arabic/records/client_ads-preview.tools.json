@@ -1,0 +1,91 @@
+{
+ "version": 1,
+ "tier": "tools",
+ "subject": "client:ads-preview",
+ "textHash": [
+  "754c615f88f42a4de826ab8ad92dc8aad581019edaba9fddbeda",
+  "bea1f66709a9"
+ ],
+ "lines": [
+  {
+   "id": "client.ads-preview.standIn",
+   "ar": "طازج ومصنوع لكم. قدّموا طلبكم اليوم.",
+   "en": "Fresh and made for you. Order today."
+  },
+  {
+   "id": "client.ads-preview.platformLine",
+   "ar": [
+    "‏{name}: بحد أقصى {daily} درهم في اليوم، وعدد ",
+    "الأيام: {days} (الإجمالي {total} درهم)"
+   ],
+   "en": [
+    "{name} up to AED {daily} a day for {days} days (AED ",
+    "{total})"
+   ]
+  },
+  {
+   "id": "client.ads-preview.plan",
+   "ar": [
+    "خِطَّة إعلاناتكم جاهزة للمعاينة. الميزانية {total} ",
+    "درهم إجمالًا ابتداءً من {start}: {platforms}. ",
+    "إعلاناتكم: {ads}. سجّلوا الدخول وافتحوا الوصلة ",
+    "للموافقة على إعلان أو إخبارنا بما نغيّره. الميزانية ",
+    "ميزانيتكم الخاصة وتُدفع للمنصات، ولن يُصرف شيء قبل ",
+    "موافقتكم."
+   ],
+   "en": [
+    "Your ads plan is ready to see. Budget: AED {total} ",
+    "in all, from {start}: {platforms}. Your ads: {ads}. ",
+    "Sign in and open the link to approve an ad or tell ",
+    "us what to change. It is your own budget, paid to ",
+    "the platforms; nothing is spent until you approve ",
+    "it."
+   ]
+  },
+  {
+   "id": "client.ads-preview.roundOk",
+   "ar": "نعدّل هذا الإعلان كما طلبتم (التعديل {n} من 2).",
+   "en": [
+    "We are changing this ad as you asked (change {n} of ",
+    "2)."
+   ]
+  },
+  {
+   "id": "client.ads-preview.roundOut",
+   "ar": [
+    "استُخدم تعديلا هذا الإعلان. يسعدنا أن نصنع لكم ",
+    "إعلانًا جديدًا بدلًا منه."
+   ],
+   "en": [
+    "This ad has had its two changes. We would be glad ",
+    "to make you a new ad instead."
+   ]
+  }
+ ],
+ "date": "2026-12-21",
+ "tools": [
+  {
+   "tool": "hunspell",
+   "version": "Hunspell 1.7.2, ar_AE dictionary 7aeb03467039",
+   "ran": true,
+   "findings": 0
+  },
+  {
+   "tool": "languagetool",
+   "version": "LanguageTool 6.6",
+   "ran": true,
+   "findings": 0
+  },
+  {
+   "tool": "camel",
+   "version": [
+    "camel-tools 1.6.0; morphology-db-msa-r13 0.4.0, ",
+    "disambig-mle-calima-msa-r13 0.2.5, ",
+    "dialectid-model26 1.1.2"
+   ],
+   "ran": true,
+   "findings": 0
+  }
+ ],
+ "findings": []
+}

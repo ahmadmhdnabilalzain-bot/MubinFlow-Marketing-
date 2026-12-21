@@ -27,7 +27,40 @@ Props (JSON):
 - `damping` (number, default `0.98`): Speed kept each step. values: 0.5 to
   1
 
+## cursor-image
+
+The mount's own pictures follow the pointer as a trail, or one picture
+is burnt through to colour where the pointer passes.
+
+**Package:** `@payroll/marketing-site-runtime`, `mountImageTrail`
+(mount)
+**Needs:** picture
+**Budget:** 4500 bytes gzip, 16 ms a frame
+**Reduced motion:** No trail; the burn-through shows the colour
+picture.
+**Right to left:** yes; No text; pointer effects are symmetric.
+**No-script fallback:** The mount's <img> files, shown as they are.
+
+Props (JSON):
+
+- `mode` (string, default `trail`): Trail or burn-through. values: trail,
+  burn
+- `size` (integer, default `150`): Trail picture edge in px. values: 60 to
+  300
+- `life` (integer, default `900`): How long a trail picture lives, ms.
+  values: 300 to 3000
+- `cap` (integer, default `12`): Most trail pictures alive at once.
+  values: 1 to 12
+- `veil` (string, default `halftone`): The burn-through's screen. values:
+  halftone, dither
+- `cell` (integer, default `6`): Burn screen cell in px. values: 2 to 24
+- `radius` (integer, default `70`): Burn radius in px. values: 20 to 200
+
 ## depth-relight
+
+**Not on client pages:** a parallax effect (parallax,
+docs/standards/ui-bans-2.md). The assembler refuses this block; do not
+place it.
 
 Gives a flat photo depth: pointer parallax, point and window light and
 shadows cast from a depth map.
@@ -56,6 +89,33 @@ Props (JSON):
 - `soft` (number, default `0.5`): Softness of a shadow edge. values: 0 to
   1
 
+## gallery-fx
+
+A gallery from the mount's own children: a masonry that reflows,
+pictures that open large, or accordion panels.
+
+**Package:** `@payroll/marketing-site-runtime`, `mountGalleryFx`
+(mount)
+**Needs:** picture
+**Budget:** 3500 bytes gzip
+**Reduced motion:** Items sit in place; nothing slides or grows.
+**Right to left:** yes; The first column and arrows follow dir.
+**No-script fallback:** The children as a plain list; the pictures
+show.
+
+Props (JSON):
+
+- `mode` (string, default `masonry`): Which gallery. values: masonry,
+  expand, panels
+- `gap` (integer, default `12`): Space between items in px. values: 0 to
+  64
+- `minColumn` (integer, default `220`): Narrowest column in px. values:
+  120 to 600
+- `maxColumns` (integer, default `4`): Most columns. values: 1 to 6
+- `duration` (integer, default `320`): Open and close time, ms. values:
+  100 to 1200
+- `single` (boolean, default `true`): Panels: only one open at a time
+
 ## mockup-screen-clip
 
 A screen recording played on the screen of a posed, lit device and
@@ -76,6 +136,55 @@ Props (JSON):
 - `recording` (string, default `recording.mp4`): The screen recording
 - `longEdge` (number, default `1280`): Longest edge in pixels. values: 320
   to 3840
+
+## scene-sequence
+
+Two to four shader looks joined by a transition, their speed eased,
+baked into one H.264 MP4 clip the page plays.
+
+**Package:** `@payroll/marketing-scene-sequence`, `renderSequence`
+(bake)
+**Needs:** none
+**Budget:** 82500 bytes gzip
+**Reduced motion:** The poster frame stays; the clip never autoplays.
+**Right to left:** yes; No text; the picture is direction free.
+**No-script fallback:** A poster <img> inside the <video>; no script
+needed.
+
+Props (JSON):
+
+- `looks` (array, default `a list of 2`): Look ids of the shader library,
+  in order
+- `shotSeconds` (number, default `3`): Seconds each look is on screen.
+  values: 1 to 4
+- `join` (string, default `fade`): How one look gives way to the next.
+  values: fade, dissolve, fadeblack, wipeleft, slideleft, zoomin
+- `joinSeconds` (number, default `0.8`): Seconds each join lasts. values:
+  0.3 to 1.5
+- `ease` (string, default `inOut`): How the speed of each look moves.
+  values: linear, in, out, inOut, outCubic, outBack
+- `width` (number, default `640`): Width of the clip in pixels. values:
+  320 to 1280
+
+## shader-author-loop
+
+A shader written from the client's brief, compile-checked and drawn as
+a 12 second seamless loop baked into an H.264 MP4 the page plays; its
+GLSL source is kept in the build.
+
+**Package:** `@payroll/marketing-shader-author`, `authorShader` (bake)
+**Needs:** none
+**Budget:** 82500 bytes gzip
+**Reduced motion:** The poster frame stays; the clip never autoplays.
+**Right to left:** yes; No text; the picture is direction free.
+**No-script fallback:** A poster <img> inside the <video>; no script
+needed.
+
+Props (JSON):
+
+- `brief` (string, default `Warm light moving across desert dunes at
+  dusk`): What the picture is, in the client's words
+- `colours` (array, default `[]`): Up to five hex colours, dark to light
 
 ## stylise-picture
 

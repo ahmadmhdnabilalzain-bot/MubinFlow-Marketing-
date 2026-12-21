@@ -3,6 +3,7 @@ import pathlib
 import subprocess
 import sys
 
+import numpy as np
 import pytest
 
 pytest.importorskip("cv2")
@@ -110,3 +111,20 @@ def test_the_clip_is_read_a_frame_at_a_time(tmp_path):
     tracemalloc.stop()
     assert len(out["frames"]) == tm.N
     assert peak < tm.N * tm.W * tm.H / 4, peak
+
+
+SQUARE = np.array([[0, 0], [100, 0], [100, 100], [0, 100]], np.float32)
+
+
+def test_sane_refuses_a_mirrored_quad():
+    mirrored = SQUARE[[1, 0, 3, 2]]  # left and right swapped: a reflection
+    assert track.convex(mirrored) and track.area(mirrored) == 10000
+    assert not track.sane(SQUARE, mirrored)
+    assert not track.sane(SQUARE[::-1], SQUARE)
+
+
+def test_sane_still_accepts_a_moved_scaled_or_turned_quad():
+    assert track.sane(SQUARE, SQUARE * 1.3 + 20)
+    turned = SQUARE[[1, 2, 3, 0]]  # same shape, other first corner
+    assert track.sane(SQUARE, turned)
+    assert track.sane(SQUARE[::-1], SQUARE[::-1] * 0.8)

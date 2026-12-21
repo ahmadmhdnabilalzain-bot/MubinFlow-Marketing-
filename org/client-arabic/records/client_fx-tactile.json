@@ -1,0 +1,150 @@
+{
+ "version": 1,
+ "subject": "client:fx-tactile",
+ "textHash": [
+  "9affddef3bee2c8b04f0527711440ece0852e34407a22a71a77d",
+  "940f9145fb7d"
+ ],
+ "lines": [
+  {
+   "id": "client.fx-tactile.digits",
+   "ar": "٠١٢٣٤٥٦٧٨٩",
+   "en": "0123456789"
+  },
+  {
+   "id": "client.fx-tactile.holdHint",
+   "ar": [
+    "اضغط باستمرار على «Enter» أو اضغط مطولًا مدة {s} ",
+    "ثوانٍ"
+   ],
+   "en": "Hold Enter or press and hold for {s} seconds"
+  },
+  {
+   "id": "client.fx-tactile.holdDone",
+   "ar": "تم التأكيد",
+   "en": "Confirmed"
+  },
+  {
+   "id": "client.fx-tactile.holdCancel",
+   "ar": "تم الإلغاء، اضغط مدة أطول",
+   "en": "Cancelled, hold for longer"
+  },
+  {
+   "id": "client.fx-tactile.slideHint",
+   "ar": "استخدم مفاتيح الأسهم للوصول إلى النهاية",
+   "en": "Use the arrow keys to slide to the end"
+  },
+  {
+   "id": "client.fx-tactile.slideDone",
+   "ar": "تم التأكيد",
+   "en": "Confirmed"
+  },
+  {
+   "id": "client.fx-tactile.switchOn",
+   "ar": "مفعّل",
+   "en": "On"
+  },
+  {
+   "id": "client.fx-tactile.switchOff",
+   "ar": "متوقف",
+   "en": "Off"
+  },
+  {
+   "id": "client.fx-tactile.scrubHint",
+   "ar": "اسحب أو استخدم مفاتيح الأسهم أو اكتب رقمًا",
+   "en": "Drag, use the arrow keys, or type a number"
+  }
+ ],
+ "date": "2026-12-21T05:01:57.728Z",
+ "verdict": "approved",
+ "rounds": [
+  {
+   "n": 0,
+   "textHash": [
+    "85d3a05598a1e084c64382201aa78e0aea8970fd8878cd8405c1",
+    "4c971df04617"
+   ],
+   "engineFaults": [],
+   "tools": [
+    {
+     "tool": "languagetool",
+     "ran": true,
+     "findings": []
+    },
+    {
+     "tool": "camel",
+     "ran": true,
+     "findings": []
+    }
+   ],
+   "reviews": [
+    {
+     "role": "editor",
+     "seat": "arabic-editor",
+     "model": "claude-sonnet-5-5",
+     "verdict": "faults",
+     "faults": [
+      {
+       "line": "client.fx-tactile.holdHint",
+       "fault": [
+        "the Arabic leaves out the Enter key, which the ",
+        "English gives as a separate way to confirm. A ",
+        "keyboard user is not told to hold Enter."
+       ],
+       "fix": [
+        "اضغط باستمرار على «Enter» أو اضغط مطولًا مدة {s} ",
+        "ثوانٍ"
+       ]
+      }
+     ],
+     "clears": [],
+     "at": "2026-12-21T05:01:32.025Z"
+    }
+   ],
+   "rewrittenBy": {
+    "seat": "writer",
+    "model": "claude-sonnet-5-5"
+   }
+  },
+  {
+   "n": 1,
+   "textHash": [
+    "9affddef3bee2c8b04f0527711440ece0852e34407a22a71a77d",
+    "940f9145fb7d"
+   ],
+   "engineFaults": [],
+   "tools": [
+    {
+     "tool": "languagetool",
+     "ran": true,
+     "findings": []
+    },
+    {
+     "tool": "camel",
+     "ran": true,
+     "findings": []
+    }
+   ],
+   "reviews": [
+    {
+     "role": "editor",
+     "seat": "arabic-editor",
+     "model": "claude-sonnet-5-5",
+     "verdict": "pass",
+     "faults": [],
+     "clears": [],
+     "at": "2026-12-21T05:01:48.628Z"
+    },
+    {
+     "role": "second",
+     "seat": "arabic-second",
+     "model": "claude-opus-5-5",
+     "verdict": "pass",
+     "faults": [],
+     "clears": [],
+     "at": "2026-12-21T05:01:57.728Z"
+    }
+   ]
+  }
+ ]
+}

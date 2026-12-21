@@ -170,8 +170,15 @@ export const inGateScope = (a) => a.job === ARABIC_GATE_JOB
 
 export async function main(argv, d = {}) {
   const a = parse(argv);
-  return inGateScope(a)
-    ? withScope("arabic-gate", () => seat(a, d)) : seat(a, d);
+  // the references the files name, before any call is made (4ny); for
+  // the gate's own call they are checked inside its scope (4vr)
+  const refs = () => ensureReferences({ files: [a.task, ...(a.system
+    ? [a.system] : [])] }, a.work ? { seatWork: true } : {});
+  if (!inGateScope(a)) { await refs(); return seat(a, d); }
+  return withScope("arabic-gate", async () => {
+    await refs();
+    return seat(a, d);
+  });
 }
 
 async function seat(a, d) {
@@ -181,8 +188,6 @@ async function seat(a, d) {
     const why = seatWorkProblem(a.work, a.step);
     if (why) throw new Error(`seat work refused: ${why}`);
   }
-  await ensureReferences({ files: [a.task, ...(a.system ? [a.system]
-    : [])] }, a.work ? { seatWork: true } : {});
   const system = a.system ? fs.readFileSync(a.system, "utf8") : "";
   const task = fs.readFileSync(a.task, "utf8");
   if (a.work) {

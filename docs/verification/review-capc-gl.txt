@@ -1,0 +1,134 @@
+review-capc-gl: independent review of capc-bg-liquid, capc-electric,
+capc-paper-fx, capc-globe, capc-lanyard and the stage adapters
+(tools/lib/web-runtime/stage). 21 December 2026. No fal, no model call:
+spend USD 0.00. Nothing visual is judged (4tr).
+
+Checked in each: WebGL context loss and release, animation-frame
+clean-up, pausing off screen and in a hidden tab, reduced motion, the
+physics engine's load path, odd input (empty, zero size, Arabic).
+
+BUGS FOUND, EACH WITH A TEST THAT FAILED FIRST, THEN THE FIX
+bg-liquid
+ 1. A second WebGL2 context was opened just to probe support and never
+    given back, so each mount held two. Now one canvas: the probe is the
+    live context, and it is released when the page settles for the
+    poster. (lifecycle.test.ts: 4 tests)
+ 2. stop() left the context and program alive; twenty mount/stop cycles
+    left forty. stop() now deletes the program and loses the context.
+ 3. No webglcontextlost handler: a GPU reset left a blank canvas. The
+    event is cancelled and the poster takes over (plan.reason "context
+    lost"); stop() is safe afterwards.
+ 4. After a tab was hidden at the moment a frame landed, the loop never
+    restarted. A visibilitychange listener wakes it. A long pause no
+    longer feeds a long step to the easing (dt capped at 0.1 s).
+electric
+ 5. An outline `shape` of 0 or 1 points threw (TypeError in resample).
+    It now draws nothing.
+ 6. The frame loop ran for ever off screen. New pause()/resume() on the
+    handle; mountElectric pauses through an IntersectionObserver (live
+    tier only) and releases it in stop(). A paused bolt takes no strikes;
+    the three-a-second guard is unchanged. (electric.test.ts: 4 tests)
+paper-fx
+ 7. Enter or Space pressed on a link or button inside a card was taken
+    by the card (preventDefault), so the link could not be used from the
+    keyboard. keyHandler now acts only on the card's own key events.
+ 8. dispose() left role, tabindex, aria-pressed, data attributes behind,
+    and (flip) left the faces inert, aria-hidden and absolutely
+    placed: a card disposed on its back face had an unreachable front.
+    asButton now returns an undo, and flip restores each face's own
+    style and attributes. Browser test fails before, passes after.
+ 9. A zero-size element gave NaN in peelAngle and tearProgress (so
+    "NaNpx" polygons). Both are 0 now. (cleanup.test.ts, 7 tests)
+globe
+10. The loop kept asking for frames off screen and in a hidden tab (it
+    only skipped the paint). It now asks for none, and the observers and
+    visibilitychange restart it. A page without ResizeObserver or
+    IntersectionObserver threw at mount; now guarded. dispose() also
+    removes the visibilitychange listener. (lifecycle.test.ts: 5 tests)
+lanyard
+11. engineReady() cached a failed start for ever, and mountLanyard
+    rejected with nothing on the page when WebAssembly could not start
+    (blocked, offline). A failed start is forgotten (a later mount tries
+    again) and the mount keeps the still badge, reason "engine failed".
+12. The engine (about 4 MB of WebAssembly inside rapier3d-compat) was
+    imported statically, so a page that shows the still badge (reduced
+    motion, data saver, low memory) still loaded it. The numbers and
+    types moved to rig-config.ts; the engine is imported only for the
+    live form. (load.test.ts: 3 tests; rig.ts public exports unchanged)
+stage adapters (env-scene, sdf-solid, distort-feedback)
+13. Their loops never paused off screen. New stage/life.ts:
+    visibleFrames (on screen and tab shown), onContextLost, releaseGl.
+14. A lost context left a dead canvas: env-scene now removes it (text
+    stays), sdf-solid and distort-feedback give the plain picture back.
+15. distort-feedback dispose() kept the WebGL context; now released, as
+    are sdf-solid's and env-scene's. env-scene removes its canvas if the
+    renderer fails to start. (tools/web-runtime-life.test.mjs: 5 tests)
+
+NOT FIXED, named
+- cloth-layer's own loop (packages/cloth-layer/src/mount.ts) has no
+  offscreen pause and no context-loss handler. It is outside the units
+  named for this review; the adapter only calls its stop().
+- Reduced motion is read once at mount in every unit; a visitor who
+  changes the setting while the page is open sees it on the next load.
+- mountLanyard cannot be cancelled while the engine loads (the promise
+  is the only handle).
+
+LIVE PROOFS RE-RUN (software WebGL2, headless Chromium), against filed
+- bg-liquid prove.mjs: every check passed, 0 page errors. Frames: 91
+  metaballs, 47 ferro, 96 metal (filed 92, 46, 93); pointer movement
+  20.6, 5.0, 1.5 /255 (filed 19.7, 4.7, 1.4); masks matched, outside the
+  mask clear, inside painted 100 per cent, as filed.
+- electric run.mjs: desktop-1440 strikes 12, peak 2, bolt 361, border
+  366, outline 366, errors 0 (filed 12, 2, 360, 365, 365). phone-375
+  strikes 12, peak 2, bolt 360, border 362, errors 0; outline 1 frame
+  (filed 362): the outline canvas is below the fold at 375x812 (top
+  836 px), so it is now paused. Scrolled into view it drew 48 frames in
+  0.8 s. reduced-1440: still, 1 strike, 0 frames, as filed.
+- globe proof.mjs: page errors 0; forms, pins, arcs and labels as filed.
+- lanyard run-proof.ts: rest length 1.19999 m and 1.20000 m (designed
+  1.2), settle 3.10 s and 3.16 s after release (filed 3.1 and 3.2 s).
+- paper-fx: the Chromium test (13 tests, one added) passes.
+- adapters: tools/web-assemble-stage.test.mjs 7 pass. The stage live
+  proof (tools/live/web-reach-stage/proof.mjs, both pages, 390 and 1440,
+  normal, reduced motion and no script) ran again: 12 page runs, console
+  errors 0 in all, mounted 6/6 and 3/3, reduced motion draws 0 frames;
+  frames that drew at 390 normal 82 (filed 85), at 1440 normal 28 (filed
+  35); env-scene change in 700 ms 574 and 4727. Its outputs are not
+  re-filed (the run clears lab/reach/stage/proof; restored from git).
+Frames and run.json of the filed proofs were not replaced.
+
+COUNTS
+- packages/site-runtime vitest run: 105 files pass, 1 fails, 1 skipped;
+  1077 tests pass, 1 fails, 2 skipped (was 62 files / 653 tests at the
+  paper-fx proof; new here: 35 tests). The one failure is
+  tests/post-chain.test.ts (known, not mine).
+- tsc --noEmit: clean. tsc -p tsconfig.node.json: the same two errors in
+  tests/web-b-alpha-review.test.ts (51, 58), known.
+- tools: web-runtime-life 5 pass, web-assemble-stage 7 pass.
+- node tools/check-lines.mjs: ok.
+
+ADDED UNITS: capc-bg-retro and capc-gallery-fx (same rules)
+bg-retro
+16. No webglcontextlost handler: a lost context left a black canvas
+    (alpha off). The event is cancelled, the loop ends, the canvas is
+    removed and the host's own gradient shows (mode "still").
+17. The loop ran while the hero was off screen. An IntersectionObserver
+    now stops and restarts it; dispose() disconnects it.
+18. A shader that failed to compile or link left its context open;
+    now released. (bg-retro/lifecycle.test.ts, 3 tests)
+gallery-fx
+19. expand: dispose() during the close animation threw a TypeError
+    after the animation (stage already null). Guarded.
+20. panels: an index that is not a panel (initial or toggle) was kept
+    in the open set; ignored now. dispose() left every closed body
+    hidden for good; the bodies show again, as without script.
+21. masonry: dispose() removed the whole style attribute of each item,
+    wiping the page's own inline styles; only the seven properties the
+    mount set are removed now. (gallery-fx.browser.test.ts, 4 tests)
+Live proofs re-run: bg-retro proof.mjs "all 12 runs passed" (frames
+278 to 279 desktop, 275 phone, as filed); gallery proof script: page
+errors 0, layout shift 0.0000 in every run. Frames not re-filed.
+Whole package after both: 117 files pass, 1 fails (post-chain, known),
+1205 tests pass, 2 skipped. Counts for these two: 56 tests pass in the two folders; tsc clean;
+check-lines ok. Not fixed: gallery-fx reserve() styles on the
+pictures' boxes are not undone by dispose (it only sets layout boxes).

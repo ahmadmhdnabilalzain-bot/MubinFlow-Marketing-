@@ -1,0 +1,193 @@
+{
+ "version": 1,
+ "tier": "tools",
+ "subject": "client:app-study",
+ "textHash": [
+  "3af6ac2637cf9489827a4c85b11c86037864963a0bf60e6cae1d",
+  "4e2bce1c22ee"
+ ],
+ "lines": [
+  {
+   "id": "client.app-study.studying-your-page",
+   "ar": "ندرس صفحتك",
+   "en": "Studying your page"
+  },
+  {
+   "id": "client.app-study.your-page-study",
+   "ar": "دراسة صفحتك",
+   "en": "Your page study"
+  },
+  {
+   "id": "client.app-study.what-you-made",
+   "ar": "ما نشرتَه",
+   "en": "What you made"
+  },
+  {
+   "id": "client.app-study.the-bar-to-beat",
+   "ar": "المستوى الذي نتفوق عليه",
+   "en": "The bar to beat"
+  },
+  {
+   "id": "client.app-study.pages-read",
+   "ar": "الصفحات التي قرأناها",
+   "en": "Pages read"
+  },
+  {
+   "id": "client.app-study.we-could-not-read-your-page",
+   "ar": "تعذّرت قراءة صفحتك",
+   "en": "We could not read your page"
+  },
+  {
+   "id": "client.app-study.not-read",
+   "ar": "لم تُقرأ",
+   "en": "not read"
+  },
+  {
+   "id": "client.app-study.pieces-read",
+   "ar": "منشورات تمت قراءتها",
+   "en": "pieces read"
+  },
+  {
+   "id": "client.app-study.posts-a-week",
+   "ar": "منشورات في الأسبوع",
+   "en": "posts a week"
+  },
+  {
+   "id": "client.app-study.could-not-be-read",
+   "ar": "تعذّرت قراءتها",
+   "en": "Could not be read"
+  },
+  {
+   "id": "client.app-study.words-0",
+   "ar": "نفتح صفحتك",
+   "en": "Opening your page"
+  },
+  {
+   "id": "client.app-study.words-1",
+   "ar": "نقرأ آخر منشوراتك ومقاطعك",
+   "en": "Reading your latest posts and reels"
+  },
+  {
+   "id": "client.app-study.words-2",
+   "ar": "ننظر فيما ينشره منافسوك",
+   "en": "Looking at what your neighbours post"
+  },
+  {
+   "id": "client.app-study.words-3",
+   "ar": "نحدد المستوى الذي نتفوق عليه",
+   "en": "Finding the bar to beat"
+  },
+  {
+   "id": "client.app-study.words-4",
+   "ar": "نكتب تقريرك",
+   "en": "Writing your report"
+  },
+  {
+   "id": "client.app-study.why-no-form",
+   "ar": "لم يُحفظ نموذج طلبك بعد.",
+   "en": "Your order form has not been saved yet."
+  },
+  {
+   "id": "client.app-study.why-no-handle",
+   "ar": "لم نجد في نموذجك اسم صفحة Instagram صالحًا.",
+   "en": [
+    "We did not find a valid Instagram page name in your ",
+    "form."
+   ]
+  },
+  {
+   "id": "client.app-study.metric-perWeek",
+   "ar": "منشورات في الأسبوع",
+   "en": "Posts a week"
+  },
+  {
+   "id": "client.app-study.metric-reelShare",
+   "ar": "نسبة المقاطع",
+   "en": "Share of reels"
+  },
+  {
+   "id": "client.app-study.metric-medianLikes",
+   "ar": "وسيط الإعجابات",
+   "en": "Median likes"
+  },
+  {
+   "id": "client.app-study.metric-hookShare",
+   "ar": "مقاطع تتغير في أول ثانيتين",
+   "en": "Reels that change in the first two seconds"
+  },
+  {
+   "id": "client.app-study.metric-medianShots",
+   "ar": "وسيط اللقطات في المقطع",
+   "en": "Median shots per reel"
+  },
+  {
+   "id": "client.app-study.limit-0",
+   "ar": "نقرأ أحدث منشورات الصفحة فقط.",
+   "en": "Only the newest posts of a page are read."
+  },
+  {
+   "id": "client.app-study.limit-1",
+   "ar": "لا نقرأ الوصول ولا نصوص التعليقات.",
+   "en": "No reach and no comment text are read."
+  },
+  {
+   "id": "client.app-study.limit-2",
+   "ar": "الصوت كما سمعه النموذج القارئ ولم يُتحقق منه.",
+   "en": [
+    "Sound is as heard by the reading model and is ",
+    "unverified."
+   ]
+  }
+ ],
+ "date": "2026-12-21",
+ "tools": [
+  {
+   "tool": "hunspell",
+   "version": "Hunspell 1.7.2, ar_AE dictionary 7aeb03467039",
+   "ran": true,
+   "findings": 0
+  },
+  {
+   "tool": "languagetool",
+   "version": "LanguageTool 6.6",
+   "ran": true,
+   "findings": 2
+  },
+  {
+   "tool": "camel",
+   "version": [
+    "camel-tools 1.6.0; morphology-db-msa-r13 0.4.0, ",
+    "disambig-mle-calima-msa-r13 0.2.5, ",
+    "dialectid-model26 1.1.2"
+   ],
+   "ran": true,
+   "findings": 0
+  }
+ ],
+ "findings": [
+  {
+   "tool": "languagetool",
+   "line": "client.app-study.posts-a-week",
+   "excerpt": "منشورات في الأسبوع",
+   "message": [
+    "syntax_125_mobtadaa_nakira_2: لا يجوز الابتداء ",
+    "بنكرة، فيتقدم الخبر شبه الجملة مثلا \"كتاب في البيت\" ",
+    "تصبح \"في البيت كتاب\" : \"في الأسبوع منشورات\""
+   ],
+   "fix": "في الأسبوع منشورات",
+   "clearedBecause": "misfire: a label, not a sentence"
+  },
+  {
+   "tool": "languagetool",
+   "line": "client.app-study.metric-perWeek",
+   "excerpt": "منشورات في الأسبوع",
+   "message": [
+    "syntax_125_mobtadaa_nakira_2: لا يجوز الابتداء ",
+    "بنكرة، فيتقدم الخبر شبه الجملة مثلا \"كتاب في البيت\" ",
+    "تصبح \"في البيت كتاب\" : \"في الأسبوع منشورات\""
+   ],
+   "fix": "في الأسبوع منشورات",
+   "clearedBecause": "misfire: a label, not a sentence"
+  }
+ ]
+}

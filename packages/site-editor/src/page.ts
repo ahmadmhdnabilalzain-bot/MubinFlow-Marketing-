@@ -3,9 +3,11 @@
 // left). Colours come only from the palette's custom properties.
 import { MARKETING_DEMOS } from "@payroll/marketing-site-shaders";
 import { MARKETING_EDITOR_CLIENT } from "./client";
-import { MARKETING_EDITOR_LANGS, MARKETING_EDITOR_WORDS,
+import { MARKETING_EDITOR_ARABIC_NAME, MARKETING_EDITOR_LANGS,
+  MARKETING_EDITOR_WORDS,
   type MarketingEditorLang } from "./i18n";
 import { MARKETING_EDITOR_PRESETS } from "./schema";
+import { shownLang } from "../../../org/client-arabic/lines";
 
 const CSS = `*{box-sizing:border-box}
 [hidden]{display:none!important}
@@ -74,8 +76,8 @@ function presetPicker(o: MarketingEditorPageOptions): string {
 
 function langPicker(o: MarketingEditorPageOptions): string {
   const opts = MARKETING_EDITOR_LANGS.map((l) => `<option value="${l}"`
-    + `${l === o.lang ? " selected" : ""}>${l === "ar" ? "العربية"
-      : "English"}</option>`).join("");
+    + `${l === o.lang ? " selected" : ""}>${l === "ar"
+      ? MARKETING_EDITOR_ARABIC_NAME : "English"}</option>`).join("");
   return `<select id="lang" class="ctl" style="grid-column:auto;`
     + `width:auto">${opts}</select>`;
 }
@@ -83,14 +85,16 @@ function langPicker(o: MarketingEditorPageOptions): string {
 export function marketingEditorPage(
   o: MarketingEditorPageOptions): string {
   const w = MARKETING_EDITOR_WORDS[o.lang];
-  const dir = o.lang === "ar" ? "rtl" : "ltr";
+  // lang and dir follow whether the words are shown in Arabic (4me)
+  const shown = shownLang(o.lang, "editor-words.title");
+  const dir = shown === "ar" ? "rtl" : "ltr";
   const boot = JSON.stringify({ preset: o.preset, lang: o.lang,
     section: o.section, words: MARKETING_EDITOR_WORDS })
     .replace(/</g, "\\u003c");
   const hasSection = MARKETING_DEMOS.some((d) => d.name === o.preset);
   const T = (k: string) => esc(w[k] as string);
   return `<!doctype html>
-<html lang="${o.lang}" dir="${dir}"><head><meta charset="utf-8">
+<html lang="${shown}" dir="${dir}"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>${T("title")} - MubinFlow</title>
 <link rel="stylesheet" href="/palette.css">

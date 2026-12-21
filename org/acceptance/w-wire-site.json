@@ -1,0 +1,22 @@
+{
+  "unit": "W-WIRE-SITE",
+  "branch": "claude/w-wire-site",
+  "sha": "2012a36d",
+  "date": "2026-12-21",
+  "ledger": [
+    "4oj",
+    "4ok",
+    "4sm"
+  ],
+  "checks": [
+    {
+      "cmd": "node --test (files listed in the output)",
+      "output": "org/acceptance/runs/w-wire-site-tests.txt"
+    }
+  ],
+  "live": "docs/verification/w-wire-site.txt",
+  "visual": false,
+  "review": "lead 2026-12-20: re-ran checks, read diff; merged",
+  "gaps": [],
+  "status": "done"
+}

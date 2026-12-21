@@ -9,7 +9,8 @@
 // record says "review held (4ts)"; nothing becomes final. Every call
 // goes through `ports.model`, which the call sites wire to the usage
 // gateway, so the Opus review shares the run budget with every seat.
-import { assertPremake } from "./pre-make.mjs";
+import { assertPremake, current } from "./pre-make.mjs";
+import { guidelinesOf } from "./plan-guidelines.mjs";
 import { isOpus, isSonnet, kindInfo, loopConfig, LoopRefusal, loopModels,
   reviewHeld } from "./gen-loop-config.mjs";
 import { openPool } from "./gen-loop-pool.mjs";
@@ -54,12 +55,18 @@ async function ask(ctx, step, model, task, files = []) {
 const mark = (r, name, status) => r.steps.push({ name, status });
 
 async function draftStep(ctx, media) {
-  const text = await ask(ctx, "draft", ctx.models.draft, ctx.job.task);
+  // a plan that makes a picture is written with the gate's guideline
+  // files in front of it, and lists them (4tn); else the gate refuses
+  const g = media ? guidelinesOf(ctx.job.premakeConfig ?? current())
+    : { files: [], text: "" };
+  const text = await ask(ctx, "draft", ctx.models.draft, g.text
+    ? `${g.text}\n\n--- job ---\n${ctx.job.task}` : ctx.job.task);
   mark(ctx.record, "pool", "done");
   mark(ctx.record, "draft", "done");
   if (!media) return { text };
   assertPremake({ kind: ctx.job.premakeKind ?? ctx.job.kind,
-    madeBy: ctx.job.madeBy, inputs: ctx.job.inputs ?? [], prompt: text },
+    madeBy: ctx.job.madeBy, inputs: ctx.job.inputs ?? [], prompt: text,
+    checklist: g.files },
   { config: ctx.job.premakeConfig });
   const render = await ctx.ports.render({ plan: text, stage: "draft",
     job: ctx.job, planId: ctx.planId });
@@ -70,8 +77,15 @@ async function draftStep(ctx, media) {
 async function reviewStep(ctx, draft) {
   const task = `${ctx.job.task}\n\n--- draft ---\n${draft.text}`
     + (draft.render ? `\n\n--- render ---\n${draft.render.note ?? ""}` : "");
-  const text = await ask(ctx, "review", ctx.models.review, task,
-    draft.render?.files ?? []);
+  // the reviewer sees the draft's pixels: the render's pictures, or,
+  // for text that is a page, the page shot by the port (fix-seat-sees)
+  const files = draft.render?.files
+    ?? (ctx.ports.look ? await ctx.ports.look({ text: draft.text,
+      job: ctx.job }) : []);
+  if (ctx.job.visual && files.length === 0) {
+    throw new LoopRefusal("the review of a visual job carries no picture");
+  }
+  const text = await ask(ctx, "review", ctx.models.review, task, files);
   mark(ctx.record, "review", "done");
   return parseReview(text, ctx.pool.segments);
 }

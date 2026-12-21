@@ -9,6 +9,8 @@ import {
 } from "./ads-core";
 import { addRoi, type RoiBlock } from "./ads-roi";
 import { queueClientMessage } from "./client-messages";
+import { PLATFORM_NAMES } from "./platform-names";
+import { adsLine, AR_COMMA } from "./ads-lines";
 import type { Words } from "./ads-order-texts";
 import type { AdsPlatform, AdsPorts, AdsTotals } from "./ads-ports";
 import type { JobEnv, JobRan } from "./jobs";
@@ -66,53 +68,37 @@ export async function monthReport(p: AdsPorts, client: string,
 
 const n = (v: number) => String(Math.round(v)).replace(
   /\B(?=(\d{3})+(?!\d))/g, ",");
-const NAMES: Record<AdsPlatform, Words> = {
-  meta: { en: "Facebook and Instagram", ar: "فيسبوك وإنستغرام" },
-  tiktok: { en: "TikTok", ar: "تيك توك" },
-  google: { en: "Google", ar: "جوجل" },
-  snapchat: { en: "Snapchat", ar: "سناب شات" },
-  linkedin: { en: "LinkedIn", ar: "لينكدإن" },
-  x: { en: "X", ar: "إكس" },
-  pinterest: { en: "Pinterest", ar: "بنترست" } };
+const NAMES = PLATFORM_NAMES;
 const LABEL: Record<Key, Words> = {
-  reach: { en: "people reached", ar: "وصلنا إلى" },
-  clicks: { en: "clicks", ar: "نقرات" },
-  results: { en: "results", ar: "نتائج" } };
+  reach: adsLine("ads-report.reach"), clicks: adsLine("ads-report.clicks"),
+  results: adsLine("ads-report.results") };
 
 function delta(c: number | null, lang: "en" | "ar"): string {
-  if (c === null) return lang === "en" ? "new" : "جديد";
-  const up = c >= 0;
-  return lang === "en" ? `${up ? "up" : "down"} ${Math.abs(c)}%`
-    : `${up ? "ارتفاع" : "انخفاض"} ${Math.abs(c)}%`;
+  if (c === null) return adsLine("ads-report.fresh")[lang];
+  return adsLine(c >= 0 ? "ads-report.up" : "ads-report.down",
+    { c: Math.abs(c) })[lang];
 }
 
 function rowLine(r: Row, lang: "en" | "ar"): string {
-  const bits = KEYS.map((k) => {
-    const was = r.before ? n(r.before[k]) : "-";
-    return `${n(r.now[k])} ${LABEL[k][lang]} (${lang === "en" ? "before"
-      : "قبل"} ${was}; ${delta(r.before ? r.change[k] : null, lang)})`;
-  });
+  const bits = KEYS.map((k) => adsLine("ads-report.bit", {
+    now: n(r.now[k]), label: LABEL[k][lang],
+    was: r.before ? n(r.before[k]) : "-",
+    delta: delta(r.before ? r.change[k] : null, lang) })[lang]);
   return `${NAMES[r.platform][lang]}: ${bits.join(lang === "en" ? ", "
-    : "، ")}.`;
+    : AR_COMMA)}.`;
 }
 
 /** The report as the client reads it: plain, in both languages. */
 export function reportWords(r: MonthReport): Words {
   const lines = (l: "en" | "ar") => r.rows.map((x) => rowLine(x, l))
     .join(" ");
-  const gap = r.rows.some((x) => x.before === null);
-  return {
-    en: `Your first month of ads is complete (${r.from} to ${r.to}). `
-      + `Spent AED ${n(r.spentAed)} of the AED ${n(r.approvedAed)} you `
-      + `approved. This month beside the 30 days before we started: `
-      + `${lines("en")}${gap ? " Where earlier figures are missing, we "
-        + "show none." : ""} These are the figures each platform reports.`
-      + (r.roi?.words.en ?? ""),
-    ar: `اكتمل شهركم الأول من الإعلانات (${r.from} إلى ${r.to}). صُرف `
-      + `${n(r.spentAed)} درهماً من ${n(r.approvedAed)} درهماً التي `
-      + `وافقتم عليها. هذا الشهر مقابل الثلاثين يوماً قبل أن نبدأ: `
-      + `${lines("ar")}${gap ? " حيث تغيب أرقام سابقة لا نعرض شيئاً."
-        : ""} هذه الأرقام كما تعلنها كل منصة.` + (r.roi?.words.ar ?? "") };
+  const gap = r.rows.some((x) => x.before === null)
+    ? adsLine("ads-report.gap") : { en: "", ar: "" };
+  const v = { from: r.from, to: r.to, spent: n(r.spentAed),
+    approved: n(r.approvedAed) };
+  return adsLine("ads-report.report",
+    { ...v, lines: lines("en"), gap: gap.en, roi: r.roi?.words.en ?? "" },
+    { ...v, lines: lines("ar"), gap: gap.ar, roi: r.roi?.words.ar ?? "" });
 }
 
 /** Makes each due report once. It is due the day after the month ends;

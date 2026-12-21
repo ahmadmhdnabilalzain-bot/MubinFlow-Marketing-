@@ -4,6 +4,8 @@
 // always the floor: if nothing can play, or the stream fails, the
 // poster stays and the page is whole. `mountHls` returns { form,
 // dispose } like the other web-b blocks, plus what the film is doing.
+import { clientLine, shownDir }
+  from "../../../../../org/client-arabic/lines";
 import type { Env } from "../../capabilities";
 import { attachEngine, detectSupport, planHls, type Attached, type Engine,
   type Form, type HlsFilm, type HlsPlan, type RungEvent, type Support,
@@ -27,7 +29,7 @@ export interface HlsHandle {
   play(): void; dispose(): void;
 }
 
-const WORDS: Record<Lang, string> = { en: "Play film", ar: "تشغيل الفيلم" };
+const WORDS: Record<Lang, string> = clientLine("site-words.play-film");
 const CSS = `.mf-hls{position:relative;display:block}
 .mf-hls video{display:block;width:100%;height:auto;background:#10141c}
 .mf-hls__play{position:absolute;inset-block-end:12px;inset-inline-start:12px;
@@ -42,7 +44,8 @@ function build(o: HlsOptions, poster: string) {
     s.id = "mf-hls-style"; s.textContent = CSS; doc.head.append(s);
   }
   const root = doc.createElement("div");
-  root.className = "mf-hls"; root.dir = o.lang === "ar" ? "rtl" : "ltr";
+  root.className = "mf-hls";
+  root.dir = shownDir(o.lang, "site-words.play-film");
   const video = doc.createElement("video");
   video.muted = true; video.loop = true; video.playsInline = true;
   video.preload = "none"; video.poster = poster;

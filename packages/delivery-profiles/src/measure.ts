@@ -2,6 +2,7 @@
 // judges: a fact the tool could not read is left out.
 import { execFile } from "node:child_process";
 import fs from "node:fs";
+import { resolve } from "node:path";
 import { promisify } from "node:util";
 
 const exec = promisify(execFile);
@@ -41,7 +42,7 @@ const kbps = (v: string | number | undefined) =>
 
 async function probe(file: string) {
   const r = await exec("ffprobe", ["-v", "error", "-show_format",
-    "-show_streams", "-of", "json", file], BIG);
+    "-show_streams", "-of", "json", resolve(file)], BIG);
   const j = JSON.parse(String(r.stdout)) as
     { format?: S; streams?: S[] };
   return { format: j.format ?? {}, streams: j.streams ?? [] };

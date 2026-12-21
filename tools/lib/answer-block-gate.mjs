@@ -45,9 +45,9 @@ function markdownFaults(text) {
   return out;
 }
 
-function htmlFaults(html) {
+function htmlFaults(html, exempt) {
   return readSeoPage(html).headings.flatMap((h, i) => {
-    if (i === 0 && h.level === 1 && h.answer !== null
+    if (exempt && i === 0 && h.level === 1 && h.answer !== null
       && isFirstScreen(h.text, h.answer)) return [];
     const label = `h${h.level} "${h.text.slice(0, 40)}"`;
     if (h.answer === null) return [fault(label, null)];
@@ -56,8 +56,11 @@ function htmlFaults(html) {
   });
 }
 
-/** Faults of a written text, [] when every H1 and H2 has its block. */
-export function answerBlockFaults(text) {
+/** Faults of a written text, [] when every H1 and H2 has its block.
+ * `exemptFirst` false: the first screen is not exempt either, as the
+ * site gate `bluf` reads a built page (the website maker uses it). */
+export function answerBlockFaults(text, exemptFirst = true) {
   const s = String(text ?? '');
-  return /<h[12]\b/i.test(s) ? htmlFaults(s) : markdownFaults(s);
+  return /<h[12]\b/i.test(s) ? htmlFaults(s, exemptFirst)
+    : markdownFaults(s);
 }

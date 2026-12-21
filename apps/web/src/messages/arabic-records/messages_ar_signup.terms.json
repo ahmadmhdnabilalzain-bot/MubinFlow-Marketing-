@@ -2,8 +2,8 @@
  "version": 1,
  "subject": "messages:ar:signup.terms",
  "textHash": [
-  "06fa5ded4b49c020d91b0508f3568de012029c0c18db96b25db1",
-  "e1ec693c3e9d"
+  "eb659e8dc2e44a76847039001870331eb8b1143265ffa9cc4ef5",
+  "af574e862769"
  ],
  "lines": [
   {
@@ -52,7 +52,7 @@
   },
   {
    "id": "signup.terms.change_1",
-   "ar": "أي طلب إضافي هو أمر تغيير مدفوع.",
+   "ar": "أي طلب إضافي هو طلب جديد مدفوع.",
    "en": "Anything more is a paid new order."
   },
   {
@@ -76,14 +76,14 @@
    "en": "Where a law gives you a right, the law applies."
   }
  ],
- "date": "2026-12-17T18:58:28.743Z",
+ "date": "2026-12-21T03:50:16.683Z",
  "verdict": "approved",
  "rounds": [
   {
    "n": 0,
    "textHash": [
-    "06fa5ded4b49c020d91b0508f3568de012029c0c18db96b25db1",
-    "e1ec693c3e9d"
+    "eb659e8dc2e44a76847039001870331eb8b1143265ffa9cc4ef5",
+    "af574e862769"
    ],
    "engineFaults": [],
    "tools": [
@@ -106,7 +106,7 @@
      "verdict": "pass",
      "faults": [],
      "clears": [],
-     "at": "2026-12-17T18:58:19.609Z"
+     "at": "2026-12-21T03:50:06.790Z"
     },
     {
      "role": "second",
@@ -115,7 +115,7 @@
      "verdict": "pass",
      "faults": [],
      "clears": [],
-     "at": "2026-12-17T18:58:28.743Z"
+     "at": "2026-12-21T03:50:16.683Z"
     }
    ]
   }

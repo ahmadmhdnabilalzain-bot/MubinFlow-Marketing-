@@ -3,8 +3,8 @@
  "tier": "tools",
  "subject": "client:schedule-order",
  "textHash": [
-  "9f15825bb8d9a8981586a26bfb5a79ae7874b2667260c3cc4b8d",
-  "2c0c68768bf4"
+  "85a3fc39560126f56e8a9081b32de7aa0df187a62b3f4fce67ba",
+  "cd5b28078c98"
  ],
  "lines": [
   {
@@ -46,8 +46,8 @@
   {
    "id": "client.schedule-order.campaignStopped",
    "ar": [
-    "بلغت حملتكم {total} درهمًا التي وافقتم عليها وتم ",
-    "إيقافها."
+    "بلغت حملتكم المبلغ الذي وافقتم عليه، وهو {total} ",
+    "درهمًا، وأُوقفت."
    ],
    "en": [
     "Your campaign reached the AED {total} you approved ",
@@ -56,7 +56,7 @@
   },
   {
    "id": "client.schedule-order.held",
-   "ar": "لم يُرسل المنشور \"{id}\": {why}. نعمل على إصلاحه.",
+   "ar": "لم يُرسل المنشور «{id}»: {why}. نعمل على إصلاحه.",
    "en": [
     "The post \"{id}\" was not sent: {why}. We are fixing ",
     "it."
@@ -72,6 +72,11 @@
     "To start, link your own accounts with one tap each: ",
     "{links}. We only ask for the right to post."
    ]
+  },
+  {
+   "id": "client.schedule-order.listJoin",
+   "ar": "{a}، {b}",
+   "en": "{a}, {b}"
   },
   {
    "id": "client.schedule-order.paidAndStarting",
@@ -111,7 +116,7 @@
   {
    "id": "client.schedule-order.posted",
    "ar": [
-    "المنشور \"{id}\" مجدول في {when} (بتوقيت الخليج) على ",
+    "المنشور «{id}» مجدول في {when} (بتوقيت الخليج) على ",
     "حسابكم."
    ],
    "en": [
@@ -135,10 +140,23 @@
    ]
   },
   {
+   "id": "client.schedule-order.reportNoBase",
+   "ar": [
+    "تقريركم عن الفترة من {from} إلى {to}: {posts} ",
+    "منشورات، الوصول {reach}، {engagements} تفاعلًا؛ لا ",
+    "توجد مدة سابقة للمقارنة."
+   ],
+   "en": [
+    "Your report for {from} to {to}: {posts} posts, ",
+    "reach {reach}, {engagements} engagements; there is ",
+    "no earlier period to compare with."
+   ]
+  },
+  {
    "id": "client.schedule-order.silenceReminder",
    "ar": [
-    "المنشور \"{id}\" بانتظاركم. إن لم نسمع منكم قبل {by} ",
-    "سيُنشر كما هو. ادخلوا للموافقة أو لطلب تعديل."
+    "المنشور «{id}» بانتظاركم. إن لم نسمع منكم قبل {by} ",
+    "فسيُنشر كما هو. ادخلوا للموافقة أو لطلب تعديل."
    ],
    "en": [
     "The post \"{id}\" waits for you. If we hear nothing ",
@@ -147,7 +165,7 @@
    ]
   }
  ],
- "date": "2026-12-20",
+ "date": "2026-12-21",
  "tools": [
   {
    "tool": "hunspell",
@@ -200,15 +218,19 @@
   },
   {
    "tool": "languagetool",
-   "line": "client.schedule-order.campaignStopped",
-   "excerpt": "درهمًا التي",
-   "message": "gender_0010_alladhi: هل تقصد \"درهمًا الذي\"?",
-   "fix": "درهمًا الذي",
-   "clearedBecause": "correct: التي follows a non-human plural"
+   "line": "client.schedule-order.report",
+   "excerpt": "الفترة",
+   "message": [
+    "AR_SIMPLE_REPLACE: الفترة في اللغة العربية الضعف ",
+    "والسكون وانكسار الحدة والنشاط، وتطلق على ما بين ",
+    "نبيين"
+   ],
+   "fix": "المدّة",
+   "clearedBecause": "correct, current Arabic; a purist rule"
   },
   {
    "tool": "languagetool",
-   "line": "client.schedule-order.report",
+   "line": "client.schedule-order.reportNoBase",
    "excerpt": "الفترة",
    "message": [
     "AR_SIMPLE_REPLACE: الفترة في اللغة العربية الضعف ",

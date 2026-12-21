@@ -84,7 +84,9 @@ export function plan(root = ROOT) {
 export function holds(row, root = ROOT) {
   const out = [];
   if (row.kind === "unmapped") out.push("no live path is defined");
-  if (row.kind === "owner") out.push(`waits for the owner: ${row.awaits}`);
+  if (row.kind === "owner-input") {
+    out.push(`waits for the owner: ${row.awaits}`);
+  }
   if (row.kind !== "model") return out;
   const held = judgingHeld(root);
   if (row.judging && held) out.push("judging is held by the owner "

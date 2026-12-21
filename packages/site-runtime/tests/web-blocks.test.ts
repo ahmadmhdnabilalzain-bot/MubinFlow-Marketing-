@@ -72,3 +72,11 @@ describe("the schema checks", () => {
     expect(checkDescriptor(d).some((m) => m.includes("no default"))).toBe(true);
   });
 });
+
+describe("the ktx2-model note (FIX-FOLLOWUPS-7, lead ruling)", () => {
+  it("says KTX2 textures fall back to the plain copy", () => {
+    const b = WEB_B_BLOCKS.find((x) => x.id === "ktx2-model")!;
+    expect(b.what).toMatch(/KTX2 textures fall back to the plain copy/);
+    expect(b.what).toMatch(/Meshopt/);
+  });
+});

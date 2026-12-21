@@ -98,7 +98,7 @@ describe("content beyond a contact list", () => {
     expect(page(clinicIdentity, clinicSheet)).toContain(
       "Book an appointment");
     expect(page(cafeIdentity, cafeSheet)).toContain("See the menu");
-    expect(page(clinicIdentity, clinicSheet, "ar")).toContain("احجز موعداً");
+    expect(page(clinicIdentity, clinicSheet, "ar")).toContain("احجز موعدًا");
   });
   it("fails without the featured action", () => {
     expect(ok(page().replace('<a class="feat', '<a class="x'))).toBe(false);

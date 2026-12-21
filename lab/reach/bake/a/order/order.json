@@ -1,0 +1,232 @@
+{
+  "client": "stand-in-marsa",
+  "sector": "food-drink",
+  "brand": {
+    "kind": "existing",
+    "name": "Marsa Roasters"
+  },
+  "orderVersion": 1,
+  "orderId": "o-stand-in",
+  "job": "C-0001-J001",
+  "jobNumber": "INT-w-reach-web-assemble",
+  "payments": [
+    {
+      "order": "o-stand-in",
+      "paid": true
+    }
+  ],
+  "spend": {
+    "cap": 3
+  },
+  "intake": {
+    "file": "/home/user/MubinFlow-Marketing-/lab/reach/bake/a/order/intake.json"
+  },
+  "businessRead": {
+    "file": "/home/user/MubinFlow-Marketing-/lab/reach/bake/a/order/business-read.md",
+    "version": 1,
+    "writtenBy": "strategist",
+    "signedBy": "creative-director"
+  },
+  "motion": {
+    "motion": "static"
+  },
+  "picks": [
+    {
+      "pick": "c1"
+    }
+  ],
+  "signed": [
+    "website-concept",
+    "website-concept-pictures",
+    "website-visuals",
+    "website-design",
+    "website-copy",
+    "website-brief",
+    "measurement-plan",
+    "website-motion-choice",
+    "brand-guidelines",
+    "website-build"
+  ],
+  "records": [
+    {
+      "artifact": "council-record",
+      "kind": "make",
+      "done": true,
+      "role": "stand-in",
+      "orderFileVersion": 1
+    },
+    {
+      "artifact": "website-concept",
+      "kind": "make",
+      "done": true,
+      "role": "stand-in",
+      "orderFileVersion": 1,
+      "files": [
+        "/home/user/MubinFlow-Marketing-/lab/reach/bake/a/order/concept.json"
+      ]
+    },
+    {
+      "artifact": "concept-preview",
+      "kind": "make",
+      "done": true,
+      "role": "stand-in",
+      "orderFileVersion": 1
+    },
+    {
+      "artifact": "website-concept-pictures",
+      "kind": "make",
+      "done": true,
+      "role": "stand-in",
+      "orderFileVersion": 1
+    },
+    {
+      "artifact": "website-visuals",
+      "kind": "make",
+      "done": true,
+      "role": "stand-in",
+      "orderFileVersion": 1
+    },
+    {
+      "artifact": "website-design",
+      "kind": "make",
+      "done": true,
+      "role": "stand-in",
+      "orderFileVersion": 1
+    },
+    {
+      "artifact": "website-copy",
+      "kind": "make",
+      "done": true,
+      "role": "stand-in",
+      "orderFileVersion": 1
+    },
+    {
+      "artifact": "website-brief",
+      "kind": "make",
+      "done": true,
+      "role": "stand-in",
+      "orderFileVersion": 1
+    },
+    {
+      "artifact": "measurement-plan",
+      "kind": "make",
+      "done": true,
+      "role": "stand-in",
+      "orderFileVersion": 1
+    },
+    {
+      "artifact": "website-motion-choice",
+      "kind": "make",
+      "done": true,
+      "role": "stand-in",
+      "orderFileVersion": 1
+    },
+    {
+      "artifact": "brand-guidelines",
+      "kind": "make",
+      "done": true,
+      "role": "stand-in",
+      "orderFileVersion": 1
+    },
+    {
+      "artifact": "website-build",
+      "role": "web-developer",
+      "kind": "make",
+      "design": "c1",
+      "model": "claude-sonnet-5-5",
+      "round": 1,
+      "loop": {
+        "version": 1,
+        "job": "INT-w-reach-web-assemble:website-build:1",
+        "kind": "website",
+        "service": "website",
+        "pool": {
+          "segments": [
+            {
+              "id": "website/bar",
+              "sha": "a391afd89875ff0a92d6bfa479f68794da2c675cc19d8f1fba56d3cd76b4f27e"
+            }
+          ]
+        },
+        "draftModel": "claude-sonnet-5-5",
+        "reviewModel": "claude-opus-5-5",
+        "steps": [
+          {
+            "name": "pool",
+            "status": "done"
+          },
+          {
+            "name": "draft",
+            "status": "done"
+          },
+          {
+            "name": "review",
+            "status": "done"
+          },
+          {
+            "name": "adjust",
+            "status": "none-needed"
+          },
+          {
+            "name": "final",
+            "status": "done"
+          }
+        ],
+        "calls": [
+          {
+            "step": "draft",
+            "model": "claude-sonnet-5-5",
+            "segments": [
+              "a391afd89875ff0a92d6bfa479f68794da2c675cc19d8f1fba56d3cd76b4f27e"
+            ]
+          },
+          {
+            "step": "review",
+            "model": "claude-opus-5-5",
+            "segments": [
+              "a391afd89875ff0a92d6bfa479f68794da2c675cc19d8f1fba56d3cd76b4f27e"
+            ]
+          }
+        ],
+        "adjustments": [],
+        "status": "final",
+        "finalHash": "3da3bae62ad6b8309e235964dec234404f46c1c82eff8635ce2356452d1414f3"
+      },
+      "buildDir": "build",
+      "origin": "https://marsa-roasters.example",
+      "layer": {
+        "files": [
+          "robots.txt",
+          "sitemap.xml",
+          "llms.txt",
+          "llms-full.txt",
+          "404.html"
+        ],
+        "pages": 1,
+        "renamed": 0
+      },
+      "assembled": {
+        "blocks": [
+          "baked-video",
+          "embed-target",
+          "mockup-screen-clip",
+          "video-fx-clip"
+        ],
+        "runtimeGzip": 900,
+        "hash": "sha256-4pXKIkRc3zZ5JKQx9ipMf0Y98cx/79DeO+k9Yi/Bgho="
+      },
+      "files": [
+        "lab/reach/bake/a/order/build/index.html"
+      ],
+      "findings": 0,
+      "points": [],
+      "returns": 0,
+      "decidedBy": null,
+      "done": true,
+      "started": "2026-12-21T07:17:28.939+04:00",
+      "finished": "2026-12-21T07:19:10.654+04:00",
+      "costUsd": 0.92193,
+      "orderFileVersion": 1
+    }
+  ]
+}

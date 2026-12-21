@@ -8,6 +8,13 @@ reading time and caption styling are at home in video-editing
 fast and what never to animate. Arabic lettering rules are in
 video-editing `arabic-titles.md` and creative-director typography.
 
+Fits: a piece where the words themselves are the animation: a hook, a quote, a
+statistic, a spoken line shown word by word.
+
+Not for: title timing to speech, reading time, caption styling or Arabic
+lettering rules, which are in the video-editing and video-production files it
+names.
+
 ## Choose the unit
 
 The unit is the smallest piece that moves on its own.

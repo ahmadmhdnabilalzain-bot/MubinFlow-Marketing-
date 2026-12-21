@@ -1,0 +1,224 @@
+{
+ "version": 1,
+ "subject": "client:ads-roi",
+ "textHash": [
+  "d1c7d84e8aee80af16262eb8ea9f4ddc59f5587aaf196da1233e",
+  "cc3255c95c48"
+ ],
+ "lines": [
+  {
+   "id": "client.ads-roi.placeOther",
+   "ar": "أماكن أخرى",
+   "en": "other places"
+  },
+  {
+   "id": "client.ads-roi.purchaseOne",
+   "ar": "عملية شراء ({n})",
+   "en": "{n} purchase"
+  },
+  {
+   "id": "client.ads-roi.purchaseMany",
+   "ar": "عمليات شراء عددها {n}",
+   "en": "{n} purchases"
+  },
+  {
+   "id": "client.ads-roi.enquiryOne",
+   "ar": "استفسار ({n})",
+   "en": "{n} enquiry"
+  },
+  {
+   "id": "client.ads-roi.enquiryMany",
+   "ar": "استفسارات عددها {n}",
+   "en": "{n} enquiries"
+  },
+  {
+   "id": "client.ads-roi.datesBetween",
+   "ar": "بين {from} و{to}",
+   "en": "between {from} and {to}"
+  },
+  {
+   "id": "client.ads-roi.recordedOne",
+   "ar": "تُظهر سجلاتكم {a} {dates}.",
+   "en": "Your records show {a} {dates}."
+  },
+  {
+   "id": "client.ads-roi.recordedTwo",
+   "ar": "تُظهر سجلاتكم {a} و{b} {dates}.",
+   "en": "Your records show {a} and {b} {dates}."
+  },
+  {
+   "id": "client.ads-roi.valueLine",
+   "ar": [
+    "القيمة الإجمالية للمشتريات المسجلة بالدرهم ",
+    "الإماراتي: {value}."
+   ],
+   "en": "The purchases are recorded at AED {value} in all."
+  },
+  {
+   "id": "client.ads-roi.otherCurrency",
+   "ar": [
+    "لا تدخل في هذا المبلغ عمليات الشراء بعملة أخرى، ",
+    "وعددها {count}."
+   ],
+   "en": "{count} in another currency are left out of that."
+  },
+  {
+   "id": "client.ads-roi.sourcesOne",
+   "ar": [
+    "عدد النتائج التي أظهرتها المنصات {shown}، وعدد ما ",
+    "تُظهره سجلاتكم {counted}. تحتسب كل جهة بطريقتها، ",
+    "لذلك لا نجمع بينهما."
+   ],
+   "en": [
+    "The platforms showed {shown} result; your records ",
+    "show {counted}. They count differently, so we do ",
+    "not add them."
+   ]
+  },
+  {
+   "id": "client.ads-roi.sourcesMany",
+   "ar": [
+    "عدد النتائج التي أظهرتها المنصات {shown}، وعدد ما ",
+    "تُظهره سجلاتكم {counted}. تحتسب كل جهة بطريقتها، ",
+    "لذلك لا نجمع بينهما."
+   ],
+   "en": [
+    "The platforms showed {shown} results; your records ",
+    "show {counted}. They count differently, so we do ",
+    "not add them."
+   ]
+  },
+  {
+   "id": "client.ads-roi.shareFew",
+   "ar": [
+    "عدد مسارات العملاء المسجلة قليل جدًّا لتوزيع الفضل ",
+    "بين الأماكن."
+   ],
+   "en": [
+    "There are too few recorded customer paths to share ",
+    "the credit between places."
+   ]
+  },
+  {
+   "id": "client.ads-roi.shareMore",
+   "ar": "{place}: نحو {low}% إلى {high}%؛",
+   "en": "{place}: about {low}% to {high}%;"
+  },
+  {
+   "id": "client.ads-roi.shareLast",
+   "ar": "{place}: نحو {low}% إلى {high}%",
+   "en": "{place}: about {low}% to {high}%"
+  },
+  {
+   "id": "client.ads-roi.shareList",
+   "ar": [
+    "هذا تقديرنا لأماكن لقاء عملائكم بكم في الطريق إلى ",
+    "الشراء أو الاستفسار. حُسب وفق 6 طرق شائعة وعُرض في ",
+    "صورة نطاق: {list}. وهو يبيّن الأماكن في الطريق، لا ",
+    "ما تسبب في الشراء أو الاستفسار."
+   ],
+   "en": [
+    "Our estimate of where your customers met you on the ",
+    "way to a sale or enquiry, shared by six common ",
+    "methods and shown as a range: {list}. This shows ",
+    "the places along the way, not what caused the sale ",
+    "or enquiry."
+   ]
+  },
+  {
+   "id": "client.ads-roi.fewResults",
+   "ar": [
+    "النتائج قليلة جدًّا فلا نستطيع تمييزها عن المصادفة. ",
+    "سننظر فيها مرة أخرى بعد أرقام الشهر القادم."
+   ],
+   "en": [
+    "There are too few results to tell from chance. We ",
+    "will look again after next month's figures."
+   ]
+  },
+  {
+   "id": "client.ads-roi.cannotSay",
+   "ar": "لا نستطيع القول كم جاء من هذا من الإعلانات.",
+   "en": "We cannot say how much of this came from the ads."
+  },
+  {
+   "id": "client.ads-roi.leftOne",
+   "ar": "تُرك سجل ({n}): غير صالح أو خارج هذا الشهر أو مكرر.",
+   "en": [
+    "{n} record was left out: not valid, outside this ",
+    "month or repeated."
+   ]
+  },
+  {
+   "id": "client.ads-roi.leftMany",
+   "ar": [
+    "تُركت سجلات عددها {n}: غير صالحة أو خارج هذا الشهر ",
+    "أو مكررة."
+   ],
+   "en": [
+    "{n} records were left out: not valid, outside this ",
+    "month or repeated."
+   ]
+  },
+  {
+   "id": "client.ads-roi.none",
+   "ar": [
+    "المبيعات والاستفسارات غير قابلة للقياس بعد: لم نجد ",
+    "سجلًّا صالحًا لها لهذا الشهر. لجعلها قابلة للقياس، ",
+    "ستسجلون كل عملية بيع واستفسار وكيف عرفكم كل عميل، ",
+    "ابتداءً من {from}؛ وسنقرأ ذلك بعد أربعة أسابيع."
+   ],
+   "en": [
+    "Sales and enquiries are not measurable yet: no ",
+    "valid record of them was found for this month. To ",
+    "make it measurable, you will record each sale and ",
+    "enquiry, and how each customer heard of you, from ",
+    "{from}; we will read it after four weeks."
+   ]
+  }
+ ],
+ "date": "2026-12-21T03:40:31.312Z",
+ "verdict": "approved",
+ "rounds": [
+  {
+   "n": 0,
+   "textHash": [
+    "d1c7d84e8aee80af16262eb8ea9f4ddc59f5587aaf196da1233e",
+    "cc3255c95c48"
+   ],
+   "engineFaults": [],
+   "tools": [
+    {
+     "tool": "languagetool",
+     "ran": true,
+     "findings": []
+    },
+    {
+     "tool": "camel",
+     "ran": true,
+     "findings": []
+    }
+   ],
+   "reviews": [
+    {
+     "role": "editor",
+     "seat": "arabic-editor",
+     "model": "claude-sonnet-5-5",
+     "verdict": "pass",
+     "faults": [],
+     "clears": [],
+     "at": "2026-12-21T03:40:21.207Z"
+    },
+    {
+     "role": "second",
+     "seat": "arabic-second",
+     "model": "claude-opus-5-5",
+     "verdict": "pass",
+     "faults": [],
+     "clears": [],
+     "at": "2026-12-21T03:40:31.312Z"
+    }
+   ]
+  }
+ ]
+}

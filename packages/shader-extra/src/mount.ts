@@ -37,7 +37,8 @@ export function extraMountShader(canvas: HTMLCanvasElement, id: string,
     state.mode = "gradient";
     return { get mode() { return state.mode; },
       get reason() { return state.reason; }, frames: 0,
-      update: () => undefined, stop: () => undefined };
+      update: () => undefined, stop: () => undefined,
+      dispose: () => undefined };
   }
   const r = extraRenderer(gl, def);
   const paint = (t: number): void => {
@@ -74,5 +75,6 @@ export function extraMountShader(canvas: HTMLCanvasElement, id: string,
       if (state.mode === "still") still(); },
     stop() { stopped = true; cancelAnimationFrame(raf);
       document.removeEventListener("visibilitychange", onVisible); },
+    dispose() { this.stop(); r.dispose(); },
   };
 }

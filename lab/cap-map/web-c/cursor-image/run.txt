@@ -1,0 +1,11 @@
+1440 trail: mode=path, visible=7, elements=7
+1440 trail after 600 moves: elements=8 (pool cap 8), slots made=8
+1440 burn before: coverage=0.0000
+1440 burn during: coverage=0.1605
+1440 burn after leave: coverage=0.0000
+1440 page errors: 0
+375 tap trail: mode=tap, visible=4
+375 tap burn: coverage=0.0409
+375 page errors: 0
+reduced motion: trail=null, trail images=0, burn state=colour, mean abs diff of canvas from the colour picture=0.000
+reduced page errors: 0

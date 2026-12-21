@@ -7,6 +7,9 @@ export const ORDER_CALL_SITES = [
     needle: 'orderContext(order)' },
   { file: 'tools/lib/make-concept-run.mjs', call: 'blind bench',
     needle: 'benchTask(items, orderContext(order))' },
+  { file: 'tools/lib/concept-wire.mjs',
+    call: 'concept wire seats (input is wireCtx: the order context)',
+    needle: 'study: ctx.study, brief: ctx.brief' },
   { file: 'tools/lib/make-concept.mjs', call: 'maker start',
     needle: 'orderContext(order)' },
   { file: 'tools/lib/make-preview.mjs', call: 'writer and floor judge',
@@ -73,6 +76,39 @@ export const NOT_ON_AN_ORDER = [
   { file: 'tools/lib/bar-judge.mjs',
     why: 'the blind bar comparison: sets are shuffled and stripped of '
       + 'every mark of their maker, so no order context may reach it' },
+  { file: 'tools/seat-sees-website-live.mjs',
+    why: 'a live proof run of one page for a made-up client; it '
+      + 'delivers nothing and its asks are the recording seat\'s' },
+  { file: 'tools/web-adapters-live.mjs',
+    why: 'a live proof run for a made-up client; it delivers nothing' },
+  { file: 'tools/web-assemble-live.mjs',
+    why: 'a live proof run for a made-up client; it delivers nothing' },
+  { file: 'tools/web-orders-live.mjs',
+    why: 'a live proof run for made-up clients; it delivers nothing' },
+  { file: 'tools/web-capc-wire-live.mjs',
+    why: 'a live proof run for a made-up client; it delivers nothing' },
+  { file: 'tools/web-reach-bake-live.mjs',
+    why: 'a live proof run for a made-up client; it delivers nothing' },
+  { file: 'tools/web-reach-stage-live.mjs',
+    why: 'a live proof run for a made-up client; it delivers nothing' },
+  { file: 'tools/lib/door-ab-run.mjs',
+    why: 'the door A/B measurement runs on test answers, not an order (4vh)' },
+  { file: 'tools/lib/live-run-exec.mjs',
+    why: 'the live harness asks on the owner-held gap rows, not an '
+      + 'order (4sm)' },
+  { file: 'tools/lib/live-run.mjs',
+    why: 'the live harness plan; its calls are in live-run-exec.mjs, '
+      + 'off any order' },
+  { file: 'tools/lib/pool-exam-run.mjs',
+    why: 'a pool exam case sits through the knowledge door; no order '
+      + 'exists (4tz)' },
+  { file: 'tools/lib/social-people.mjs',
+    why: 'the picture writer gets the prompt its caller built for one '
+      + 'AI character; it is not given the order itself (4vy)' },
+  { file: 'tools/lib/social-genfilm-ports.mjs',
+    why: 'the film prompt writer is given the prompt its caller built '
+      + 'from the confirmed brief and the one character; the order is '
+      + 'only an id here, never the order itself (4vy)' },
   ...['cursors-beat', 'effects-beat', 'interface-beat', 'logo-beat',
     'mockup-beat', 'pack-beat', 'shaders-beat', 'templates-beat',
     'props-judge', 'scenes-judge', 'effects-imagery-judge'].map((n) => ({

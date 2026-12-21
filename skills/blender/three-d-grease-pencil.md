@@ -9,6 +9,11 @@ type and layout of the finished film are in
 [motion-design](../motion-design/SKILL.md); compositing the result in
 three-d-compositor-handoffs.md.
 
+Fits: hand-drawn style lines, underlines and arrows, a drawn-on reveal, or a
+sketch look over a 3D product, made from a script.
+
+Not for: the type and layout of the finished film, which are motion-design.
+
 ## What Grease Pencil is in 5.3
 
 - Grease Pencil v3: data lives in `bpy.data.grease_pencils`, each with

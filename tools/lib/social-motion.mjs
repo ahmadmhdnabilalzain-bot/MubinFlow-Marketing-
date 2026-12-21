@@ -11,6 +11,11 @@ import fs from 'node:fs';
 import os from 'node:os';
 import path from 'node:path';
 import { createHash } from 'node:crypto';
+import { SEAM_PROPS, STEPS_TEXT, extraParts, makeOverlays, prepareMotion,
+  stepsRefusal, thenClips } from './social-motion-steps.mjs';
+import { alphaOut, batchOf, batchRefusal, dialogueOf, fillProps,
+  loopOf } from './social-motion-after.mjs';
+import { isMade, makeLayers, stubLayers } from './social-layers.mjs';
 
 const pkg = (f) => new URL(`../../packages/${f}`, import.meta.url).href;
 const studioDir = new URL('../../packages/studio/', import.meta.url)
@@ -26,21 +31,40 @@ const FONTS = [['plex', 'en', 400, 'IBMPlexSans-Regular', 1],
   ['plex-ar', 'ar', 700, 'IBMPlexSansArabic-Bold', 1.17]]
   .map(([id, lang, weight, f, scale]) => ({ id, lang, weight, scale,
     file: `../assets/fonts/${f}.woff2` }));
+/** The delivery gate (LEDGER 4ae) wants motion blur and a camera move
+ * with a focus and an aperture: a slow push, nothing the writer sets. */
+const DRIFT = { zoom: 1.05, dx: 0, dy: 0, travel: 0.9, ease: 'sineInOut',
+  focus: 1.8, aperture: 8 };
 /** The id the plate picture has among a composition's sources. */
 export const PLATE = 'plate';
 
 /** The composition of a motion: the plate under, the component over.
  * The plate is graded down (gain 0.6) so light type over it keeps the
- * studio's 4.5 to 1 ground; a plate is not shown at full brightness. */
-export function buildComposition(motion, plateFile, frames = CANVAS.frames) {
+ * studio's 4.5 to 1 ground; a plate is not shown at full brightness.
+ * `overlays` are Lottie or Rive frames laid over the plate; a motion's
+ * `finish` and `then` (a second component and its join) are added.
+ * `made` (social-layers.mjs) adds the sources of a made component and,
+ * as `under`, the source that takes the plate's place under it. */
+export function buildComposition(motion, plateFile, frames = CANVAS.frames,
+  made = undefined, overlays = []) {
   const last = frames - 1;
+  const under = made?.under ?? PLATE;
+  const x = extraParts(motion, frames, overlays);
+  const two = motion.then ? thenClips(motion, frames) : null;
+  const props = { ...motion.props, ...made?.props };
   return { canvas: { ...CANVAS, frames }, safe: SAFE, fonts: FONTS,
-    sources: [{ id: PLATE, kind: 'photograph', path: plateFile }],
+    sources: [{ id: PLATE, kind: 'photograph', path: plateFile },
+      ...(made?.sources ?? []), ...x.sources],
     tracks: [{ id: 'under', clips: [{ id: 'plate', component: 'picture',
-      from: 0, to: last, layer: 0, props: { source: PLATE,
-        push: 1.06, gain: 0.6 } }] },
-    { id: 'motion', clips: [{ id: 'motion', component: motion.component,
-      from: 0, to: last, layer: 3, props: motion.props }] }], cues: [] };
+      from: 0, to: last, layer: 0, props: { source: under,
+        push: under === PLATE ? 1.06 : 1, gain: 0.6 } }] },
+    { id: 'motion', clips: [...(two ? two.clips : [{ id: 'motion',
+      component: motion.component, from: 0, to: last, layer: 3,
+      props }]), ...x.clips] }], cues: [],
+    ...(two ? { joins: [two.join] } : {}),
+    ...(x.finish.length ? { finish: x.finish } : {}),
+    camera: { moves: [{ id: 'drift', kind: 'push', from: 0, to: last,
+      props: DRIFT }] }, render: { blurSamples: 4, shutter: 0.5 } };
 }
 
 /** The reasons, in words, a motion cannot be rendered; [] when it can.
@@ -66,9 +90,15 @@ export async function motionRefusal(motion) {
     return [`the component "${component}" belongs to the family `
       + `"${def.meta.family}", not "${family}"`];
   }
+  const steps = await stepsRefusal(motion);
+  if (motion.batch) steps.push(...batchRefusal(motion.batch, props));
+  if (steps.length) return steps;
   const v = await import(pkg('studio/src/validate.ts'));
-  const r = v.validateComposition(buildComposition(motion,
-    '../assets/plates/check.png'));
+  const row = motion.batch?.rows?.[0];
+  const prep = await prepareMotion(row ? { ...motion, props:
+    await fillProps(props, row) } : motion);
+  const r = v.validateComposition(buildComposition(prep,
+    '../assets/plates/check.png', CANVAS.frames, stubLayers(prep)));
   return r.ok ? [] : r.refusals.map(v.format);
 }
 
@@ -80,20 +110,28 @@ export async function catalogueSummary() {
   const { isOptional } = await import(pkg('studio/src/props.ts'));
   const by = new Map();
   for (const c of reg.COMPONENT_LIST) {
-    const need = c.props.filter((s) => !isOptional(s)).map((s) => s.name);
+    const given = SEAM_PROPS[c.meta.id] ?? [];
+    const need = c.props.filter((s) => !isOptional(s)
+      && !given.includes(s.name)).map((s) => s.name);
     const line = `- ${c.meta.id}: ${c.meta.purpose.split('. ')[0]
       .replace(/\.$/, '')}.${need.length ? ` Needs: ${need.join(', ')}.`
-      : ''}`;
+      : ''}${given.length ? ' The seam shapes the outline from your '
+      + 'text; give no outline props.' : ''}`;
     by.set(c.meta.family, [...(by.get(c.meta.family) ?? []), line]);
   }
   return ['The studio catalogue for a reel or a story. A reel or a '
     + 'story is a video: give it `motion` = { family, component, props } '
     + 'naming ONE component below (its family is the heading). The '
     + `plate picture you describe is the source id "${PLATE}"; a `
-    + 'component that takes a source takes that id. Text props are '
+    + 'component that takes a source takes that id. The family `made` '
+    + 'is made for the order before the film: liquid-flow, scene-3d and '
+    + 'pinned-label are drawn, shot or tracked by the order from the '
+    + 'props you give, and puppet-figure builds its own rig; never name '
+    + 'their source or track. Text props are '
     + '{ text, lang } with lang "en" or "ar". Props outside what the '
     + 'component takes are refused.',
-  ...[...by].map(([f, l]) => `\n### ${f}\n${l.join('\n')}`)].join('\n');
+  ...[...by].map(([f, l]) => `\n### ${f}\n${l.join('\n')}`),
+  STEPS_TEXT].join('\n');
 }
 
 const read = async (files, ref) => {
@@ -102,43 +140,110 @@ const read = async (files, ref) => {
   return Buffer.from(got.bytes);
 };
 
+/** Renders a composition through the studio's composition route into
+ * `dir` as `<id>.mp4` and `<id>-sheet.png`; `{ ok: false, message }`
+ * when the studio refuses or fails. */
+async function renderComp(comp, id, dir) {
+  const mk = await import(pkg('marketing/src/marketing/index.ts'));
+  const { createStudioMedia } = await import(pkg(
+    'media-studio/src/index.ts'));
+  const clock = mk.marketingTestClock(new Date().toISOString());
+  const files = mk.marketingMemoryFiles(clock.port);
+  const media = createStudioMedia({ files, clock: clock.port,
+    workRoot: os.tmpdir(), workers: 2 });
+  const put = await files.put(CLIENT, { purpose: 'request-sheet',
+    extension: 'json', bytes: new TextEncoder().encode(JSON.stringify({
+      route: 'composition', source: JSON.stringify(comp),
+      files: [] })) });
+  if (!put.ok) return { ok: false, message: put.message };
+  const r = await media.renderPiece(CLIENT, { piece: id,
+    route: 'composition', source: put.ref, mode: 'final' });
+  if (!r.ok) return { ok: false, message: r.message };
+  const o = r.rendered;
+  fs.mkdirSync(dir, { recursive: true });
+  const film = path.join(dir, `${id}.mp4`);
+  const sheet = path.join(dir, `${id}-sheet.png`);
+  fs.writeFileSync(film, await read(files, o.file));
+  fs.writeFileSync(sheet, await read(files, o.contactSheet));
+  return { ok: true, film, sheet, measures: o.measures,
+    frames: o.frames.map((f) => f.atMs) };
+}
+
+/** A clip of a composition, kept in `dir` for the tracker to read. */
+export async function renderClip(comp, dir) {
+  try {
+    const r = await renderComp({ ...comp, fonts: FONTS, safe: SAFE },
+      'clip', dir);
+    return r.ok ? { ok: true, file: r.film } : r;
+  } catch (e) {
+    return { ok: false, message: String(e?.message ?? e).slice(0, 400) };
+  }
+}
+
 /** Renders a motion over its plate: the film, its contact sheet and
- * its measures, kept in `dir` as `<id>.mp4` and `<id>-sheet.png`.
- * `{ ok: false, message }` when the studio refuses or fails; the
- * caller records it and goes on. */
-export async function renderMotion({ motion, plate, id, dir }) {
+ * its measures, kept in `dir` as `<id>.mp4` and `<id>-sheet.png`, and
+ * what its steps made (`more`: files and a record each). `{ ok: false,
+ * message }` when the studio refuses or fails; the caller records it
+ * and goes on. A made component (social-layers.mjs) has its frames
+ * made first, in a work folder removed after. */
+export async function renderMotion({ motion, plate, id, dir, doors }) {
   const hash = createHash('sha256').update(plate).digest('hex')
     .slice(0, 16);
   const plates = path.join(studioDir, 'assets', 'plates');
   const plateFile = path.join(plates, `${hash}.png`);
+  // made frames must sit inside the studio's folders to be read
+  const madeRoot = path.join(studioDir, 'assets', 'made');
+  fs.mkdirSync(madeRoot, { recursive: true });
+  const work = fs.mkdtempSync(path.join(madeRoot, 'm-'));
+  let ov = { overlays: [], cleanup: () => {} };
   try {
-    fs.mkdirSync(plates, { recursive: true });
+    fs.mkdirSync(path.dirname(plateFile), { recursive: true });
     fs.writeFileSync(plateFile, plate);
-    const mk = await import(pkg('marketing/src/marketing/index.ts'));
-    const { createStudioMedia } = await import(pkg(
-      'media-studio/src/index.ts'));
-    const clock = mk.marketingTestClock(new Date().toISOString());
-    const files = mk.marketingMemoryFiles(clock.port);
-    const media = createStudioMedia({ files, clock: clock.port,
-      workRoot: os.tmpdir(), workers: 2 });
-    const comp = buildComposition(motion, `../assets/plates/${hash}.png`);
-    const put = await files.put(CLIENT, { purpose: 'request-sheet',
-      extension: 'json', bytes: new TextEncoder().encode(JSON.stringify({
-        route: 'composition', source: JSON.stringify(comp),
-        files: [] })) });
-    if (!put.ok) return { ok: false, message: put.message };
-    const r = await media.renderPiece(CLIENT, { piece: id,
-      route: 'composition', source: put.ref, mode: 'final' });
-    if (!r.ok) return { ok: false, message: r.message };
-    const o = r.rendered;
-    fs.mkdirSync(dir, { recursive: true });
-    const film = path.join(dir, `${id}.mp4`);
-    const sheet = path.join(dir, `${id}-sheet.png`);
-    fs.writeFileSync(film, await read(files, o.file));
-    fs.writeFileSync(sheet, await read(files, o.contactSheet));
-    return { ok: true, film, sheet, measures: o.measures,
-      frames: o.frames.map((f) => f.atMs) };
+    const row = motion.batch?.rows?.[0];
+    const prep = await prepareMotion(row ? { ...motion, props:
+      await fillProps(motion.props, row) } : motion);
+    ov = await makeOverlays(prep);
+    const rel = `../assets/plates/${hash}.png`;
+    let made;
+    if (isMade(prep)) {
+      const m = await makeLayers({ motion: prep, work, doors, ctx: {
+        canvas: { width: CANVAS.width, height: CANVAS.height,
+          fps: CANVAS.fps }, plateFile: rel, frames: CANVAS.frames } });
+      if (!m.ok) return m;
+      made = m.made;
+    }
+    const comp = buildComposition(prep, rel, CANVAS.frames, made,
+      ov.overlays);
+    const r = await renderComp(comp, id, dir);
+    if (!r.ok) return r;
+    const more = await steps({ motion, rel, comp, id, dir,
+      film: r.film, overlays: ov.overlays });
+    return { ...r, more, ...(made ? { made: { frames: made.frames,
+      tracked: made.tracked } } : {}) };
   } catch (e) {
     return { ok: false, message: String(e?.message ?? e).slice(0, 500) };
-  } finally { fs.rmSync(plateFile, { force: true }); }
+  } finally {
+    ov.cleanup();
+    fs.rmSync(plateFile, { force: true });
+    fs.rmSync(work, { recursive: true, force: true });
+  }
+}
+
+/** The steps beside the film: alpha, loop, batch, dialogue. Each says
+ * what it made or why it could not; one failing does not stop the
+ * film. */
+async function steps({ motion, rel, comp, id, dir, film, overlays }) {
+  const out = { files: [], record: {} };
+  const put = (key, r) => {
+    if (r.error) out.record[key] = { error: r.error };
+    else { out.files.push(...r.files); out.record[key] = r.record; }
+  };
+  if (motion.alpha) put('alpha', await alphaOut({ comp, id, dir }));
+  if (motion.loop) put('loop', await loopOf({ film }));
+  if (motion.batch) put('batch', await batchOf({ batch: motion.batch,
+    comp: buildComposition(motion, rel, CANVAS.frames, undefined,
+      overlays), id, dir }));
+  if (motion.dialogue) put('dialogue', await dialogueOf({
+    dialogue: motion.dialogue }));
+  return out;
 }

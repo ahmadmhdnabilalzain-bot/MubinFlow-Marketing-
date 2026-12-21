@@ -1,0 +1,149 @@
+{
+ "version": 1,
+ "subject": "client:fx-webcam",
+ "textHash": [
+  "eaa2fc7e924d66bb6ae9e358bb1492cff5644104d6fcbb35f223",
+  "88a8825dcafe"
+ ],
+ "lines": [
+  {
+   "id": "client.fx-webcam.on",
+   "ar": "تشغيل الكاميرا",
+   "en": "Turn on camera"
+  },
+  {
+   "id": "client.fx-webcam.off",
+   "ar": "إيقاف الكاميرا",
+   "en": "Turn off camera"
+  },
+  {
+   "id": "client.fx-webcam.again",
+   "ar": "التقاط صورة أخرى",
+   "en": "Take another"
+  },
+  {
+   "id": "client.fx-webcam.note",
+   "ar": "تبقى صورتك على جهازك. لا يتم تسجيل أي شيء أو إرساله.",
+   "en": [
+    "Your picture stays on this device. Nothing is ",
+    "recorded or sent."
+   ]
+  },
+  {
+   "id": "client.fx-webcam.label",
+   "ar": "صورة الكاميرا مرسومة على شكل شبكة من المربعات",
+   "en": "Your camera picture drawn as a grid of squares"
+  },
+  {
+   "id": "client.fx-webcam.stillLabel",
+   "ar": "صورة نموذجية مرسومة على شكل شبكة من المربعات",
+   "en": "A sample picture drawn as a grid of squares"
+  },
+  {
+   "id": "client.fx-webcam.idle",
+   "ar": "تظهر صورة نموذجية. الكاميرا متوقفة.",
+   "en": "Showing a sample picture. The camera is off."
+  },
+  {
+   "id": "client.fx-webcam.asking",
+   "ar": "في انتظار ردّك في المتصفح...",
+   "en": "Waiting for your answer in the browser..."
+  },
+  {
+   "id": "client.fx-webcam.live",
+   "ar": "الكاميرا قيد التشغيل.",
+   "en": "The camera is on."
+  },
+  {
+   "id": "client.fx-webcam.snapshot",
+   "ar": "تم التقاط صورة واحدة. الكاميرا متوقفة.",
+   "en": "One picture taken. The camera is off."
+  },
+  {
+   "id": "client.fx-webcam.denied",
+   "ar": "لم يتم السماح بالكاميرا. تظهر صورة نموذجية.",
+   "en": [
+    "The camera was not allowed. Showing a sample ",
+    "picture."
+   ]
+  },
+  {
+   "id": "client.fx-webcam.unavailable",
+   "ar": "لا توجد كاميرا متاحة. تظهر صورة نموذجية.",
+   "en": "No camera is available. Showing a sample picture."
+  }
+ ],
+ "date": "2026-12-21T05:02:21.053Z",
+ "verdict": "approved",
+ "rounds": [
+  {
+   "n": 0,
+   "textHash": [
+    "eaa2fc7e924d66bb6ae9e358bb1492cff5644104d6fcbb35f223",
+    "88a8825dcafe"
+   ],
+   "engineFaults": [],
+   "tools": [
+    {
+     "tool": "languagetool",
+     "ran": true,
+     "findings": []
+    },
+    {
+     "tool": "camel",
+     "ran": true,
+     "findings": [
+      {
+       "source": "camel",
+       "line": "client.fx-webcam.asking",
+       "excerpt": "المتصفح",
+       "message": "unknown to the lexicon of Modern Standard Arabic",
+       "ref": "F1"
+      }
+     ]
+    }
+   ],
+   "reviews": [
+    {
+     "role": "editor",
+     "seat": "arabic-editor",
+     "model": "claude-sonnet-5-5",
+     "verdict": "pass",
+     "faults": [],
+     "clears": [
+      {
+       "ref": "F1",
+       "because": [
+        "\"المتصفح\" is standard Modern Standard Arabic for ",
+        "\"the browser\" (متصفح), correctly spelled and used. ",
+        "The lexicon gap is a false positive, and no house ",
+        "rule applies because the line names no provider ",
+        "screen label."
+       ]
+      }
+     ],
+     "at": "2026-12-21T05:02:13.009Z"
+    },
+    {
+     "role": "second",
+     "seat": "arabic-second",
+     "model": "claude-opus-5-5",
+     "verdict": "pass",
+     "faults": [],
+     "clears": [
+      {
+       "ref": "F1",
+       "because": [
+        "\"المتصفح\" is the standard Modern Standard Arabic ",
+        "word for a web browser, in wide use in UAE ",
+        "government and software interfaces. It is correctly ",
+        "spelt and the line is correct as written."
+       ]
+      }
+     ],
+     "at": "2026-12-21T05:02:21.053Z"
+    }
+   ]
+  }
+ ]
+}

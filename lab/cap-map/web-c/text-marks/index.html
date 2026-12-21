@@ -1,0 +1,43 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Text marks</title>
+<style>
+  body { margin: 0; padding: 32px 16px; background: #fbf7ee;
+    color: #1a1a1a; font: 22px/1.6 Georgia, serif; }
+  main { max-width: 640px; margin: 0 auto; }
+  p { margin: 0 0 32px; }
+  [dir="rtl"] { font-size: 22px; }
+</style>
+</head>
+<body>
+<main>
+  <p id="en">Selling a villa in Dubai Hills? Our team builds a launch plan
+    for the right buyers, keeps every viewing on the calendar and
+    reports the numbers each Friday, so you always know where you
+    stand.</p>
+  <p id="ar" dir="rtl" lang="ar">نقدّم لك خطة تسويق عقاري متكاملة في دبي
+    تصل إلى المشترين المناسبين بسرعة وتبقيك على اطلاع بكل خطوة.</p>
+  <p id="old">Slow replies and missed calls are crossed off the list.</p>
+  <p id="focus">Clear offers, honest prices, one agent from first call to
+    handover.</p>
+</main>
+<script src="./text-marks.js"></script>
+<script>
+  window.__marks = [
+    TM.markPhrase(document.getElementById("en"), "launch plan for the right buyers",
+      { kind: "highlight", colour: "#ffd23f", alpha: 0.55 }),
+    TM.markPhrase(document.getElementById("en"), "every viewing on the calendar",
+      { kind: "underline", colour: "#0e7c86" }),
+    TM.markPhrase(document.getElementById("ar"), "خطة تسويق عقاري متكاملة",
+      { kind: "highlight", colour: "#ffd23f", alpha: 0.55 }),
+    TM.markPhrase(document.getElementById("old"), "Slow replies",
+      { kind: "strike" }),
+  ].filter(Boolean);
+  window.__focus = TM.trueFocus(document.getElementById("focus"),
+    { auto: false });
+</script>
+</body>
+</html>

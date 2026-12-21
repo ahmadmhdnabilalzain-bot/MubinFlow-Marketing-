@@ -7,6 +7,11 @@ captions, as made for Instagram, TikTok and YouTube Shorts. Example
 client: Rimal Roastery; a 30-second 9:16 piece on brewing a drip bag,
 with a founder on camera.
 
+Fits: vertical, fast, talking-head or hands-on films with captions, as made
+for Instagram, TikTok and YouTube Shorts.
+
+Not for: a long brand film or a testimonial, which is playbook-live-action.md.
+
 ## Trigger
 
 A hook line, a script or loose outline, a phone or camera original

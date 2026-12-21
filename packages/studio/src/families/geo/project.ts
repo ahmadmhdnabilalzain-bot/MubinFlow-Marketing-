@@ -145,6 +145,32 @@ export function labelNode(
       transform: 'translateX(-50%)' } };
 }
 
+/** The solid ground of a label: a dark rounded plate under the name,
+ * so the white letters reach the 4.5 to 1 floor over any plate or map
+ * (the ground is the label's own, never the picture's). */
+export const LABEL_GROUND = '#101114';
+
+/** A city name on its own ground: the plate, then the label over it. */
+export function labelNodes(
+  key: string, city: City, lang: Lang, at: Xy, px: number, ctx: Ctx,
+  color = '#ffffff', below = false,
+): StudioNode[] {
+  const label = labelNode(`l-${key}`, city, lang, at, px, ctx, color,
+    below);
+  const font = pickFont(ctx.fonts, lang, 700);
+  const size = px * font.scale;
+  const wide = ctx.measure(city[lang], cssFamily(font), 700, size);
+  const lh = lang === 'ar' ? 1.3 : 1.08;
+  const padX = px * 0.45;
+  const padY = px * 0.22;
+  const left = Number(label.style?.left);
+  return [{ key: `g-${key}`, tag: 'div', style: {
+    position: 'absolute', left: left - wide / 2 - padX,
+    top: Number(label.style?.top) - padY, width: wide + 2 * padX,
+    height: size * lh + 2 * padY, background: LABEL_GROUND,
+    borderRadius: Math.round(px * 0.3) } }, label];
+}
+
 /** Refusals for a box that runs past the safe zone. */
 export const boxFault = (
   pr: { x: number; y: number; w: number; h: number },

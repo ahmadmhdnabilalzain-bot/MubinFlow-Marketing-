@@ -1,0 +1,13 @@
+# Marsa Roasters
+
+> Marsa Roasters is a coffee roastery in Al Quoz, Dubai. We roast single-origin beans every Thursday, then ship them fresh by the bag to homes and offices
+
+Last updated: 2026-12-21
+
+## Core pages
+
+- [Marsa Roasters | Thursday-roasted coffee, Al Quoz, Dubai](https://marsa-roasters.example/): Marsa Roasters is a coffee roastery in Al Quoz, Dubai. We roast single-origin beans every Thursday, then ship them fresh by the bag to homes and offices
+
+## Full text
+
+- [llms-full.txt](https://marsa-roasters.example/llms-full.txt): the facts of the site in one plain file.
