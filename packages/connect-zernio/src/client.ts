@@ -2,7 +2,10 @@
 // run uses `fetch`. No other place sends anything out of the package.
 import { createReadStream } from "node:fs";
 import { Readable } from "node:stream";
-import { accountsRequest, profileRequest, readAccounts } from "./accounts";
+import {
+  accountsRequest, adAccountsRequest, profileRequest, readAccounts,
+  readAdAccounts,
+} from "./accounts";
 import {
   analyticsRequest, bestTimeRequest, readBestSlots, readTotals,
 } from "./insights";
@@ -74,7 +77,7 @@ export function createZernio(o: { apiKey: string; http?: Http;
     async connect(i: ConnectIn): Promise<string> {
       const r = await http(connectRequest(o.apiKey, i));
       const url = (r.body as { authUrl?: unknown } | null)?.authUrl;
-      if (r.status !== 200 || typeof url !== "string") {
+      if (r.status !== 201 && r.status !== 200 || typeof url !== "string") {
         throw new Error(`connect failed: ${r.status}`);
       }
       return url;
@@ -84,6 +87,14 @@ export function createZernio(o: { apiKey: string; http?: Http;
       const r = await http(accountsRequest(o.apiKey, profileId));
       if (r.status !== 200) throw new Error(`accounts failed: ${r.status}`);
       return readAccounts(r.body);
+    },
+    /** The ad accounts the profile's ads connections reach, with the
+     * Zernio id of each (`platform` is Zernio's: Meta is `facebook`). */
+    async adAccounts(profileId: string, platform: string) {
+      const r = await http(adAccountsRequest(o.apiKey, { profileId,
+        platform }));
+      if (r.status !== 200) throw new Error(`ad accounts failed: ${r.status}`);
+      return readAdAccounts(r.body);
     },
     /** The client's profile, made once (a second call finds it). */
     async createProfile(i: { name: string; externalId: string }) {
@@ -120,7 +131,7 @@ export function createZernio(o: { apiKey: string; http?: Http;
       return id;
     },
     /** Pauses one campaign and waits for the job to say so. */
-    async pauseCampaign(id: string, platform = "facebook") {
+    async pauseCampaign(id: string, platform: string) {
       const r = await http(pauseRequest(o.apiKey, id, platform));
       const j = await settle(r);
       return j !== null && pausedOk(j);
@@ -152,7 +163,8 @@ export function createZernio(o: { apiKey: string; http?: Http;
     /** One upload per asset: presign, then the bytes with no key sent. */
     async upload(f: MediaFile) {
       const p = await http(presignRequest(o.apiKey, f));
-      const pre = p.status === 200 ? readPresign(p.body) : null;
+      const pre = p.status === 200 || p.status === 201
+        ? readPresign(p.body) : null;
       if (!pre) throw new Error(`presign failed: ${p.status}`);
       const u = await http(uploadRequest(pre.uploadUrl, f));
       if (u.status !== 200) throw new Error(`upload failed: ${u.status}`);

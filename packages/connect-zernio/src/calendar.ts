@@ -28,9 +28,14 @@ export function setSlotsRequest(key: string, i: { profileId: string;
   name: string; slots: readonly QueueSlot[] }): Req {
   const bad = slotFault(i.slots);
   if (bad) throw new Error(`queue refused: ${bad}`);
-  return { method: "POST", url: `${ZERNIO_API}/queue/slots`,
-    headers: { ...auth(key), "content-type": "application/json" },
-    body: JSON.stringify({ ...i, timezone: "Asia/Dubai" }) };
+  // Docs: https://docs.zernio.com/v2 (`POST /v2/profiles/{profileId}/
+  // queues`, `createQueue`, read 2026-12-21): the profile is in the
+  // path; the body needs `name`, `timezone` and `slots`.
+  return { method: "POST", url: `${ZERNIO_API}/profiles/${
+    encodeURIComponent(i.profileId)}/queues`,
+  headers: { ...auth(key), "content-type": "application/json" },
+  body: JSON.stringify({ name: i.name, timezone: "Asia/Dubai",
+    slots: i.slots }) };
 }
 
 /** The instants of a weekly grid after `from`, in order. */

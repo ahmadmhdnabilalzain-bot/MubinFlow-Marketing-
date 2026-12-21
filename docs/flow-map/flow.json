@@ -8699,8 +8699,8 @@
       "exists": true,
       "validation": "PASS",
       "rules": {
-        "checklists": 3,
-        "frameworks": 17,
+        "checklists": 4,
+        "frameworks": 23,
         "playbooks": 25,
         "named": {
           "count": 1,

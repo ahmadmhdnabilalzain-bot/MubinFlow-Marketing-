@@ -1,7 +1,6 @@
-// FIX-ADS-DECISIONS h: the ads connect paths, as docs.zernio.com
-// shows them (read 2026-12-20, tools/render-text.mjs): Google ads at
-// /connect/googleads/ads, Meta ads at /connect/facebook/ads, Instagram
-// ads at /connect/instagram/ads, as TikTok ads at /connect/tiktok/ads.
+// FIX-ADS-DECISIONS h: the ads connects, as docs.zernio.com/v2 shows
+// them (`POST /v2/connections`, read 2026-12-21): Google ads as `googleads`,
+// Meta ads as `metaads`, TikTok ads as `tiktokads`; no scopes sent.
 import { describe, expect, it } from "vitest";
 import {
   adsConnectIn, adsPlatformOf, connectRequest, ZERNIO_API,
@@ -10,22 +9,21 @@ import {
 const IN = { profileId: "p1", redirectUrl: "https://app.test/back" };
 const path = (p: string) => new URL(connectRequest("k",
   adsConnectIn({ platform: p, ...IN })).url).pathname;
-const q = (p: string) => new URL(connectRequest("k",
-  adsConnectIn({ platform: p, ...IN })).url).searchParams;
+const sent = (p: string) => JSON.parse(connectRequest("k",
+  adsConnectIn({ platform: p, ...IN })).body!) as Record<string, unknown>;
 
-describe("ads connect paths", () => {
-  it("sends Google ads to /connect/googleads/ads, no scopes", () => {
-    expect(path("google")).toBe("/v2/connect/googleads/ads");
-    expect(q("google").get("scopes")).toBeNull();
+// Docs: `POST /v2/connections` (openapi-v2.yaml, read 2026-12-21)
+describe("ads connect", () => {
+  it("sends Google ads as googleads, no scopes", () => {
+    expect(path("google")).toBe("/v2/connections");
+    expect(sent("google")).toMatchObject({ platform: "googleads" });
+    expect(sent("google").scopes).toBeUndefined();
   });
-  it("sends Meta ads to /connect/facebook/ads, with the ads rights", () => {
-    expect(path("meta")).toBe("/v2/connect/facebook/ads");
-    expect(q("meta").get("scopes")).toBe("ads,comments,messaging");
-  });
-  it("sends Instagram ads to /connect/instagram/ads", () => {
-    const r = connectRequest("k", { platform: "instagramads", ...IN,
-      areas: ["ads"] });
-    expect(new URL(r.url).pathname).toBe("/v2/connect/instagram/ads");
+  it("sends Meta ads as metaads: the ads connection asks for the ads "
+    + "rights itself, so no scopes are sent (strict inputs)", () => {
+    expect(path("meta")).toBe("/v2/connections");
+    expect(sent("meta")).toMatchObject({ platform: "metaads" });
+    expect(sent("meta").scopes).toBeUndefined();
   });
   it("the ads accounts read back under their form names", () => {
     const a = (platform: string) => ({ accountId: "a", platform,

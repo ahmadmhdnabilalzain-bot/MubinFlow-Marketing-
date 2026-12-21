@@ -11,6 +11,7 @@ import { dialogueFilm } from './social-genfilm-plan.mjs';
 import { filmFaults } from './social-genfilm-long.mjs';
 import { takesText } from './social-genfilm-takes.mjs';
 import { finishText } from './social-genfilm-finish.mjs';
+import { keepTrace, planFaults, traceOf } from './plan-trace.mjs';
 
 export const REAL = { refusal: motionRefusal, render: renderMotion };
 
@@ -21,7 +22,7 @@ export const isFilm = (w) => w.kind === 'reel' || w.kind === 'story';
 export async function motionReasons(w, mp = REAL) {
   if (isFilm(w) && w.film !== undefined) return w.motion !== undefined
     ? ['a reel or a story carries `motion` or `film`, not both']
-    : await filmFaults(w.film);
+    : [...await filmFaults(w.film), ...planFaults(w)];
   if (isFilm(w)) return mp.refusal(w.motion);
   return w.motion || w.film ? [`a ${w.kind} is a picture and carries `
     + 'no motion or film; only a reel or a story does'] : [];
@@ -94,12 +95,14 @@ export function factsOf(dir, film) {
 /** The film facts with its written description: `describe(file)` gives
  * { text }; it makes the description once and reuses it (motion-gemini
  * describeFilm). A film that was not made has no description to give. */
-export async function seatFacts(dir, film, describe) {
+export async function seatFacts(dir, film, describe, w) {
   const facts = factsOf(dir, film);
   if (!facts || facts.error) return facts;
   const text = (await describe(facts.file)).text;
-  return filmFacts(facts, film.checks ? `${text}\n\n${checkText(film)}`
-    : text);
+  const trace = traceOf({ w, film, text });
+  const seen = filmFacts(facts, [text, film.checks ? checkText(film) : '',
+    trace?.text ?? ''].filter(Boolean).join('\n\n'));
+  return keepTrace(seen, trace);
 }
 
 /** The measures code took of a generated film, in words (the mouth

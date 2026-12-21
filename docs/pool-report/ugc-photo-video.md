@@ -24,19 +24,19 @@ measured.
   inputs
 - Review bar: wording for floating products and hand-over checks
 
-Ingest journal: 97 ingests on 2026-12-20, 2026-12-21.
+Ingest journal: 107 ingests on 2026-12-20, 2026-12-21.
 
 ## What it includes
 
-2800 sources, 17034 KB.
+2807 sources, 17074 KB.
 
 | segment | sources | size |
 | --- | --- | --- |
 | rules | 26 | 188 KB |
-| craft | 1490 | 9885 KB |
+| craft | 1495 | 9915 KB |
 | taste | 40 | 125 KB |
-| studies | 984 | 5387 KB |
-| review-bar | 224 | 1214 KB |
+| studies | 985 | 5392 KB |
+| review-bar | 225 | 1218 KB |
 | order-steps | 36 | 237 KB |
 
 - rules: Ban lists, standards and owner rules binding every output
@@ -49,7 +49,7 @@ Ingest journal: 97 ingests on 2026-12-20, 2026-12-21.
 ## Common knowledge copied into it
 
 1779 sources (10555 KB) are common to every service and copied into this one;
-821 (5178 KB) are shared with some services; 200 (1315 KB) are this service's
+828 (5218 KB) are shared with some services; 200 (1315 KB) are this service's
 own.
 - docs/standards/judge-standards.md (146 KB)
 - skills/measurement/sources.md (124 KB)
@@ -69,10 +69,10 @@ cached prefix; a seat with a shell may open a segment or read a source.
 
 | step | size | tokens (about) |
 | --- | --- | --- |
-| make | 341 KB | 87231 |
-| review | 192 KB | 49127 |
+| make | 341 KB | 87382 |
+| review | 192 KB | 49156 |
 | plan | 161 KB | 41183 |
-| study | 285 KB | 73080 |
+| study | 286 KB | 73110 |
 | all | 156 KB | 40059 |
 
 - make opens: rules, craft, taste

@@ -14,22 +14,6 @@ export const POSTING_ONLY: readonly ZernioArea[] = ["posting"];
 export const SCOPE_REFUSING =
   ["bluesky", "telegram", "discord", "snapchat", "whatsapp",
     "tiktokads", "googleads"] as const;
-/** Where a connect name is called, when it is not `/connect/{name}`.
- * Read at docs.zernio.com/platforms/{tiktok,google,meta}-ads on
- * 2026-12-20 (tools/render-text.mjs): TikTok ads `GET /connect/tiktok/
- * ads` (the account made is `tiktokads`); Google ads `GET /connect/
- * googleads/ads` (a standalone `googleads` account); Meta ads `GET
- * /connect/facebook/ads` (a `metaads` account), and Instagram ads `GET
- * /connect/instagram/ads`. Ads ask no per-request scopes on TikTok and
- * Google. The docs' examples show `zernio.com/api/v1/...`; our base is
- * the v2 base the same docs give (`api.zernio.com/v2`, open to all
- * since 2026-12-07; v1 is supported to 2027-03-07). The v2 pages list
- * connections under `POST /v2/connections`: not changed here, to be
- * proved with a live connect (4uo). */
-const CONNECT_PATH: Record<string, string> = { tiktokads: "tiktok/ads",
-  googleads: "googleads/ads", metaads: "facebook/ads",
-  instagramads: "instagram/ads" };
-
 export type Req = { method: "GET" | "POST" | "PUT"; url: string;
   headers: Record<string, string>; body?: string; bytes?: Uint8Array;
   /** A file sent from disk in pieces, with its size. */
@@ -50,28 +34,33 @@ export function connectFault(i: ConnectIn): string | null {
   for (const a of areas) {
     if (!ZERNIO_AREAS.includes(a)) return `unknown area ${a}`;
   }
-  if (i.handoff && (i.welcome === false || i.headless)) {
-    return "handoff always shows the welcome screen";
+  if (i.handoff || i.headless) {
+    return "handoff and headless are not part of the v2 connect call";
   }
   return null;
 }
 
-/** The connect call (`GET /connect/{platform}`), scopes always set so
- * the consent screen never asks for ad rights unprompted. */
+/** The connect call. Docs: https://docs.zernio.com/v2 (`POST /v2/
+ * connections`, openapi-v2.yaml `createConnection`, read 2026-12-21):
+ * the body is `{ platform, profileId, redirectUrl, welcome, scopes? }`
+ * and an OAuth platform answers `201` with `status:
+ * awaiting_authorization` and `authUrl`. Inputs are strict: `scopes` is
+ * a field of the posting platforms only (the ads connections `metaads`,
+ * `tiktokads`, `googleads`... ask for ads access on their own), so it is
+ * never sent to an ads connection. The older `GET /connect/{platform}`
+ * is v1's. */
 export function connectRequest(key: string, i: ConnectIn): Req {
   const bad = connectFault(i);
   if (bad) throw new Error(`connect refused: ${bad}`);
-  const q = new URLSearchParams({ profileId: i.profileId,
-    redirect_url: i.redirectUrl });
-  const refuses = (SCOPE_REFUSING as readonly string[])
-    .includes(i.platform.toLowerCase());
-  if (!refuses) q.set("scopes", (i.areas ?? POSTING_ONLY).join(","));
-  q.set("welcome", String(i.welcome ?? true));
-  if (i.handoff) q.set("handoff", "true");
-  if (i.headless) q.set("headless", "true");
-  return { method: "GET", headers: auth(key),
-    url: `${ZERNIO_API}/connect/${CONNECT_PATH[i.platform.toLowerCase()]
-      ?? encodeURIComponent(i.platform)}?${q}` };
+  const platform = i.platform.toLowerCase();
+  const ads = /ads$/.test(platform);
+  const refuses = (SCOPE_REFUSING as readonly string[]).includes(platform);
+  return { method: "POST", url: `${ZERNIO_API}/connections`,
+    headers: { ...auth(key), "content-type": "application/json" },
+    body: JSON.stringify({ platform, profileId: i.profileId,
+      redirectUrl: i.redirectUrl, welcome: i.welcome ?? true,
+      ...(ads || refuses ? {} : { scopes: [...(i.areas
+        ?? POSTING_ONLY)] }) }) };
 }
 
 export const auth = (key: string): Record<string, string> =>
@@ -109,34 +98,64 @@ export function postFault(i: PostIn): string | null {
   return null;
 }
 
+/** TikTok's settings as v2 names them (`TikTokPlatformOptions`); the
+ * older snake_case names are read too. */
+const TIKTOK_V2: Record<string, string> = {
+  content_preview_confirmed: "contentPreviewConfirmed",
+  express_consent_given: "expressConsentGiven",
+  privacy_level: "privacyLevel", allow_comment: "allowComment",
+  allow_duet: "allowDuet", allow_stitch: "allowStitch" };
+const tiktokOptions = (t: Record<string, unknown>) =>
+  Object.fromEntries(Object.entries(t).map(([k, v]) =>
+    [TIKTOK_V2[k] ?? k, v]));
+
+/** The post call. Docs: https://docs.zernio.com/v2 (`POST /v2/posts`,
+ * openapi-v2.yaml `createPost`, read 2026-12-21). Inputs are strict: a
+ * destination is `{ platform, accountId, customContent?, customMedia?,
+ * scheduledFor?, platformOptions? }` and nothing else, so what v1 kept
+ * beside the destination goes into its `platformOptions` (the Story
+ * switch `contentType`, the AI label, TikTok's settings). A dry run is
+ * `POST /v2/posts/validations`, with the same body; the key is the
+ * `Idempotency-Key` header and is never in the body. */
 export function postRequest(key: string, i: PostIn): Req {
   const bad = postFault(i);
   if (bad) throw new Error(`post refused: ${bad}`);
-  const { idempotencyKey, aiGenerated, alsoStory, ...rest } = i;
-  const one = (p: PostIn["platforms"][number]) => {
-    const d = withLabel(p.platform, aiGenerated, p.platformSpecificData);
-    return d ? { ...p, platformSpecificData: d } : p;
+  const { idempotencyKey, aiGenerated, alsoStory, tiktokSettings, dryRun,
+    ...rest } = i;
+  type Dest = PostIn["platforms"][number];
+  const dest = (p: Dest, story: boolean) => {
+    const { platformSpecificData, contentType: _t, ...d } = p;
+    const opts = withLabel(p.platform, aiGenerated, {
+      ...platformSpecificData,
+      ...(p.platform === "tiktok" && tiktokSettings
+        ? tiktokOptions(tiktokSettings) : {}),
+      ...(story ? { contentType: "story" } : {}) });
+    return { ...d, ...(opts && Object.keys(opts).length > 0
+      ? { platformOptions: opts } : {}) };
   };
   const items = i.mediaItems ?? [];
-  const story = (p: PostIn["platforms"][number]) => {
+  const story = (p: Dest) => {
     const { customContent: _c, ...bare } = p;
-    return one({ ...bare, contentType: "story", ...(items.length > 1
-      ? { customMedia: [items[0]!] } : {}) });
+    return dest({ ...bare, ...(items.length > 1
+      ? { customMedia: [items[0]!] } : {}) }, true);
   };
   const body = { ...rest, platforms: i.platforms.flatMap((p) =>
     alsoStory && items.length > 0 && takesStory(p.platform)
-      ? [one(p), story(p)] : [one(p)]) };
-  return { method: "POST", url: `${ZERNIO_API}/posts`,
-    headers: { ...auth(key), "content-type": "application/json",
-      "idempotency-key": idempotencyKey },
-    body: JSON.stringify(body) };
+      ? [dest(p, p.contentType === "story"), story(p)]
+      : [dest(p, p.contentType === "story")]) };
+  return { method: "POST", url: `${ZERNIO_API}/posts${dryRun
+    ? "/validations" : ""}`, headers: { ...auth(key),
+    "content-type": "application/json", "idempotency-key": idempotencyKey },
+  body: JSON.stringify(body) };
 }
 
 /** 201 and 200 (a replay of the same key) are done; 207 means some
  * target failed and is never success; the rest follow `retryable`. */
 export function postOutcome(status: number, body: unknown):
   "posted" | "partial" | "retry" | "refused" {
-  if (status === 201 || status === 200) return "posted";
+  // 201: saved; 202: due now, publishing under a job (`Location`);
+  // v2 reports a partial failure by webhook, 207 is v1's
+  if (status === 201 || status === 200 || status === 202) return "posted";
   if (status === 207) return "partial";
   const e = (body as { error?: { retryable?: boolean } })?.error;
   if (status === 429 || status >= 500 || e?.retryable === true) {
@@ -158,8 +177,11 @@ export type LabelField = { key: string; verified: boolean };
 export const LABEL_FIELDS: Readonly<Record<string, LabelField>> = {
   instagram: { key: "isAiGenerated", verified: true },
   facebook: { key: "isAiGenerated", verified: true },
-  tiktok: { key: "is_aigc", verified: false },
-  youtube: { key: "containsSyntheticMedia", verified: false },
+  // v2 `TikTokPlatformOptions.videoMadeWithAi` (docs.zernio.com/v2,
+  // openapi-v2.yaml, read 2026-12-21); `containsSyntheticMedia` is
+  // YouTube's `YouTubePlatformOptions` field
+  tiktok: { key: "videoMadeWithAi", verified: true },
+  youtube: { key: "containsSyntheticMedia", verified: true },
 };
 
 /** Whether the connector sends the AI label to this platform. */

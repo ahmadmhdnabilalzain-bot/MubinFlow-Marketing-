@@ -5,7 +5,8 @@ import type * as ThreeNs from "three";
 export type Three = typeof ThreeNs;
 
 export const FAMILY_IDS = ["sky", "coast", "terrain", "interior",
-  "abstract", "dunes", "skyline", "studio", "arcade"] as const;
+  "abstract", "dunes", "skyline", "studio", "arcade", "oasis", "creek",
+  "fort", "gallery"] as const;
 export type FamilyId = (typeof FAMILY_IDS)[number];
 
 export const TIME_IDS = ["dawn", "noon", "dusk", "night"] as const;

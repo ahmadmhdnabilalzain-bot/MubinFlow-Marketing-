@@ -9,7 +9,7 @@ import { embedText, loadCorpus } from './lib/retrieval-corpus.mjs';
 
 const docs = loadCorpus();
 const items = docs.map((d) => ({ esha: d.esha,
-  text: embedText(d.headPath, d.text) }));
+  text: embedText(d) }));
 const t0 = Date.now();
 const e = new Embedder();
 const r = await buildStore(items, e, { log: (m) => console.log(m) });

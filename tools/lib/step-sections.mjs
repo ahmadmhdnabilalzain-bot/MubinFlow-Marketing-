@@ -7,8 +7,8 @@ import { hashOf } from './knowledge-search.mjs';
 import { filterOf, passes } from './knowledge-meta.mjs';
 import { indexOf } from './retrieval-set.mjs';
 import { loadCorpus } from './retrieval-corpus.mjs';
-import { rerankHits } from './rerank-client.mjs';
-import { denseKit, hybridCandidates } from './hybrid.mjs';
+import { denseKit } from './hybrid.mjs';
+import { agenticSearch } from './search-loop.mjs';
 
 const BLOCK_CAP = 1200;
 
@@ -27,8 +27,9 @@ export function stepSearch(query, step = {}, o = {}) {
     || passes(d.meta, f)).map((h) => ({ ...h, q }));
 }
 
-/** The sections for a step: the filtered, labelled BM25 list and the
- * meaning search fused, then reranked, the best `limit` kept. Done
+/** The sections for a step by the agent's loop (tools/lib/search-loop.mjs):
+ * the ask and its rewrites, words and meaning fused, then reranked, the
+ * best `limit` kept. Done
  * once; the list goes on the step record and the reviewer reads that
  * list (4vc), so the two never rank apart. `o.cache` is the order's
  * cache. Where the model, the index or the reranker is missing, the
@@ -37,14 +38,14 @@ export function stepSearch(query, step = {}, o = {}) {
 export async function stepSearchRanked(query, step = {}, o = {}) {
   const docs = o.docs ?? loadCorpus();
   const f = filterOf(step);
-  const h = await hybridCandidates(query, { docs,
+  const r = await agenticSearch(query, { docs,
     bm: indexOf(docs, { label: true }), keep: (d) => !d.meta
       || passes(d.meta, f), kit: o.kit ?? denseKit(o.root ?? process.cwd()),
-    cache: o.cache });
-  const r = await rerankHits(query, h.hits, { cache: o.cache,
-    reranker: o.reranker, why: o.why });
+    cache: o.cache, reranker: o.reranker, why: o.why, ctx: { ...o.ctx,
+      service: step.service, step: step.kind, channel: step.channel,
+      asset: step.asset } });
   return { hits: r.hits.slice(0, o.limit ?? 5), rerank: r.rerank,
-    dense: h.dense };
+    dense: r.dense, weak: r.weak, queries: r.queries };
 }
 
 /** A step record with the sections its maker retrieved, and whether

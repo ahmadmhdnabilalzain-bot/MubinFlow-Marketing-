@@ -17,12 +17,14 @@ import {
 import {
   createOutline, layoutLabels, mountLabels, type Outline,
 } from "./outline";
+import { createHover, type Hover } from "./hover";
 
 export * from "./parts";
 export * from "./outline";
+export * from "./hover";
 
 export interface ExplodeWant extends Pose {
-  prefix?: string; outline?: boolean; snap?: boolean;
+  prefix?: string; outline?: boolean; snap?: boolean; hover?: boolean;
 }
 export type ExplodePlan =
   | { ok: true; form: Form; parts: Part[]; radius: number; pinned: boolean }
@@ -44,6 +46,7 @@ export function planExplode(env: Env, root: Object3D,
 
 export interface ExplodeController {
   plan: Extract<ExplodePlan, { ok: true }>; outline: Outline;
+  hover: Hover | null;
   seek: (p: number) => void; progress: () => number;
   partProgress: (name: string) => number; dispose: () => void;
 }
@@ -54,16 +57,19 @@ export function createExplode(root: Object3D, env: Env,
   if (!plan.ok) return { reason: plan.reason };
   const outline = createOutline(plan.parts, { width: plan.radius * 0.012 });
   outline.set(want.outline === true);
+  const hover = want.hover === true ? createHover(plan.parts,
+    { pulse: !env.reducedMotion }) : null;
   let at = 0;
   const seek = (p: number) => {
     at = plan.pinned ? 0 : Math.min(1, Math.max(0, Number.isFinite(p) ? p : 0));
     applyExplode(root, plan.parts, plan.radius, at, want);
   };
-  return { plan, outline, seek, progress: () => at,
+  return { plan, outline, hover, seek, progress: () => at,
     partProgress: (name) => partProgress(at,
       Math.max(0, plan.parts.findIndex((q) => q.name === name)),
       plan.parts.length, want.stagger),
-    dispose: () => { outline.dispose(); restParts(plan.parts); } };
+    dispose: () => { hover?.dispose(); outline.dispose();
+      restParts(plan.parts); } };
 }
 
 export interface ExplodeOptions extends ExplodeWant {
@@ -111,8 +117,13 @@ export const build: Builder<ExplodeOptions> = async (ctx, o) => {
     camera.updateProjectionMatrix();
   };
   const labels = mountLabels(ctx.el, ctl.plan.parts, ctx.rtl);
+  const off = ctl.hover ? wireHover(ctx.el, ctl.hover, camera,
+    ctx.env.coarsePointer, () => ctx.size()) : () => {};
+  if (ctl.hover) scene.add(ctl.hover.cage);
   return {
     draw: () => {
+      ctl.hover?.tick(performance.now() / 1000);
+      if (ctl.hover) ctx.el.dataset["hover"] = ctl.hover.current() ?? "";
       ctl.seek(read(ctx.el, o));
       ctx.el.dataset["explodeProgress"] = ctl.progress().toFixed(3);
       ctx.el.dataset["outline"] = String(ctl.outline.visible());
@@ -122,9 +133,40 @@ export const build: Builder<ExplodeOptions> = async (ctx, o) => {
         w, h, ctx.rtl), shown(ctl));
     },
     resize: fit,
-    dispose: () => { labels.dispose(); ctl.dispose(); disposeTree(scene); },
+    dispose: () => { off(); labels.dispose(); ctl.dispose();
+      disposeTree(scene); },
   };
 };
+
+// A mouse hovers; a touch screen taps (a drag is a scroll, not a tap).
+function wireHover(el: HTMLElement, h: Hover, camera: PerspectiveCamera,
+  touch: boolean, size: () => { w: number; h: number }): () => void {
+  const at = (e: PointerEvent): string | null => {
+    const r = el.getBoundingClientRect();
+    const { w, h: ht } = size();
+    return h.pick(((e.clientX - r.left) / (r.width || w)) * 2 - 1,
+      -(((e.clientY - r.top) / (r.height || ht)) * 2 - 1), camera);
+  };
+  let down: { x: number; y: number } | null = null;
+  const move = (e: PointerEvent) => { if (!touch) h.set(at(e)); };
+  const leave = () => { if (!touch) h.set(null); };
+  const dn = (e: PointerEvent) => { down = { x: e.clientX, y: e.clientY }; };
+  const up = (e: PointerEvent) => {
+    if (touch && down && Math.hypot(e.clientX - down.x,
+      e.clientY - down.y) < 10) h.tap(at(e));
+    down = null;
+  };
+  el.addEventListener("pointermove", move);
+  el.addEventListener("pointerleave", leave);
+  el.addEventListener("pointerdown", dn);
+  el.addEventListener("pointerup", up);
+  return () => {
+    el.removeEventListener("pointermove", move);
+    el.removeEventListener("pointerleave", leave);
+    el.removeEventListener("pointerdown", dn);
+    el.removeEventListener("pointerup", up);
+  };
+}
 
 const shown = (ctl: ExplodeController): Record<string, number> =>
   Object.fromEntries(ctl.plan.parts.map((p) =>

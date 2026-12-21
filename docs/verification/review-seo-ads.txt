@@ -73,3 +73,41 @@ Results: worker-service 638 passed / 2 skipped; host-prod 341 passed / 4
 skipped; connect-zernio 60 passed; tsc clean in the three; check-lines ok.
 Unverified (no key): the Zernio ad-account id that /metrics/ad-accounts
 takes, vs the account id the connect step stores (totals).
+
+Round 4 (Zernio v2 completed; ad-account id; platform; concurrency)
+Sources read 2026-12-21: docs.zernio.com/v2 and openapi-v2.yaml.
+(a) Ad-account id: GET /v2/ad-accounts?profileId&platform lists each ad
+    account with its Zernio `id` and `platformAdAccountId` (act_...). The
+    link step (adsAccountsPort.linked) now stores `adAccountId`: the one
+    the form names, else the only one; several and none named = none.
+    /metrics/ad-accounts totals use it; unknown = an error, not a guess.
+(b) Scheduling keeps the campaign's platform at launch (statusPlatformOf);
+    a campaign whose platform is not known is not started; the pause is
+    sent on it. Tests: tiktok, google, meta boosts; bluesky refused.
+(c) Older connect-zernio code against v2 (fixed, doc URL in each comment,
+    tests in connect-zernio/tests/zernio-ads-docs.test.ts):
+    - accounts: answer is `data` (was `accounts`);
+    - connect: POST /v2/connections {platform, profileId, redirectUrl,
+      welcome, scopes?}, answer authUrl (was GET /connect/{platform});
+      ads connections metaads, tiktokads, googleads, snapchatads,
+      linkedinads, xads, pinterestads take no scopes; handoff/headless
+      have no v2 field and are refused;
+    - posts: strict destinations; platformSpecificData -> platformOptions,
+      Story switch inside platformOptions, TikTok settings camelCase
+      inside the tiktok destination, AI label keys (tiktok videoMadeWithAi,
+      youtube containsSyntheticMedia), dry run = POST /posts/validations
+      (canPublish read from tiktokDirectPost); 202 = accepted;
+    - media: POST /media/uploads (answer id/uploadUrl/url);
+    - queue: POST /profiles/{profileId}/queues;
+    - account figures: GET /metrics/accounts; post figures: GET
+      /metrics/posts (was /analytics/dashboard and /analytics/posts).
+    NOT in v2 and left: TikTok creator-info (no route in openapi-v2.yaml);
+    a failed read is null and a TikTok post is then refused, as before.
+(d) ads-run makes its pauses together (Promise.allSettled); a test
+    needs both pauses begun before either ends; a failing one does not
+    keep the other from being paused.
+Results: connect-zernio 77 passed; worker-service 697 passed / 2 skipped;
+host-prod 358 passed / 4 skipped / 1 failed (live-fix-social-order: pieces
+read "held" at the retry; it fails the same without these changes, so it
+came with the base merge; not part of this round). tsc clean in the
+three; check-lines ok.

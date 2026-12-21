@@ -14,10 +14,10 @@ const PANEL = (t, b) => `<div class="fx-panel"><button type="button">${t}`
 const TALL = 'min-height:320px;padding:1.5rem;';
 
 export const MOUNTS = {
-  'bg-liquid': { props: { kind: 'ferro' }, bad: { kind: 'metal' },
+  'bg-liquid': { props: { kind: 'ferro' }, bad: { kind: 'plasma' },
     style: `${TALL}color:#f0ece4;background:#1a1612`,
     inner: '<h2>Roasted on Thursday</h2><p>Small batches, Al Quoz.</p>' },
-  'bg-retro': { props: { kind: 'dither' }, bad: { kind: 'glyphs' },
+  'bg-retro': { props: { kind: 'dither' }, bad: { kind: 'rain' },
     style: `${TALL}color:#f0ece4;background:#1a1612`,
     inner: '<h2>Roast log</h2><p>Batch 41, light roast, Ethiopia.</p>' },
   'cursor-image': { props: { mode: 'trail' }, bad: { cap: 40 },

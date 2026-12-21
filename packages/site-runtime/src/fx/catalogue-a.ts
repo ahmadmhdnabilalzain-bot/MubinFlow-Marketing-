@@ -16,10 +16,11 @@ const hex = (d: string, what: string) =>
 export const FX_A: WebBlockDescriptor[] = [
   { id: "bg-liquid", package: PKG, family: "background", kind: "mount",
     mount: "mountBgLiquid",
-    what: "A slow liquid background behind the words: metaballs or a " +
-      "ferrofluid, in the brand brass.",
+    what: "A slow liquid background behind the words: metaballs, a " +
+      "ferrofluid, or metal paint that fills the mount's own words.",
     props: obj({
-      kind: pick("metaballs", ["metaballs", "ferro"], "Which liquid"),
+      kind: pick("metaballs", ["metaballs", "ferro", "metal"],
+        "Which liquid; metal paints the mount's words"),
       seed: num(7, 1, 99, "Changes the shape of the pool", "integer"),
     }),
     budget: { gzipBytes: 7000, frameMs: 16 },
@@ -29,10 +30,11 @@ export const FX_A: WebBlockDescriptor[] = [
     needs: ["none"] },
   { id: "bg-retro", package: PKG, family: "background", kind: "mount",
     mount: "mountBgRetro",
-    what: "A retro screen behind the words: CRT glass, a radar scope " +
-      "or a dithered field that loops without a seam.",
+    what: "A retro screen behind the words: CRT glass, a radar scope, " +
+      "grey glyph columns or a dithered field that loops without a seam.",
     props: obj({
-      kind: pick("crt", ["crt", "radar", "dither"], "Which screen"),
+      kind: pick("crt", ["crt", "radar", "glyphs", "dither"],
+        "Which screen"),
       intensity: num(0.8, 0, 1, "How strong the effect is"),
       cell: num(3, 2, 48, "Size of one dither cell or scan line", "integer"),
     }),
@@ -131,10 +133,12 @@ export const FX_A: WebBlockDescriptor[] = [
     needs: ["none"] },
   { id: "micro-tactile", package: PKG, family: "interact", kind: "mount",
     mount: "mountHold",
-    what: "A press-and-hold button or a slide-to-confirm track; the " +
-      "mount's text is the label, a confirmed press opens a page.",
+    what: "A press-and-hold button, a slide-to-confirm track, a squish " +
+      "switch over the mount's checkbox or a scrub control over its " +
+      "range; the mount's text is the label.",
     props: obj({
-      mode: pick("hold", ["hold", "slide"], "Hold or slide"),
+      mode: pick("hold", ["hold", "slide", "squish", "scrub"],
+        "Hold, slide, squish (a checkbox) or scrub (a range)"),
       ms: num(1500, 600, 4000, "Hold time in ms", "integer"),
       lang: LANG,
       href: str("", "A page of this order to open when confirmed",
