@@ -257,5 +257,12 @@
   "grade": "partial",
   "evidence": [],
   "why": "fix-large-media builds 500 MB files; test lands with it"
+ },
+ {
+  "id": "4wk",
+  "class": "rule",
+  "grade": "partial",
+  "evidence": [],
+  "why": "W-CLIENT-MEMORY builds history, no-repeat, targets, pacing"
  }
 ]
