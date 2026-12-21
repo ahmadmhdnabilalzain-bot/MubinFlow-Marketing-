@@ -135,9 +135,19 @@ html{scroll-behavior:smooth}
 @supports (animation-timeline:view()){
 .rv{animation:rise linear both;animation-timeline:view();
 animation-range:entry 5% entry 55%}
+/* the shared motion language: on every page a heading settles into place
+and an accent rule draws itself across the top of its section */
+.sec h2{animation:rise linear both;animation-timeline:view();
+animation-range:entry 0% entry 70%}
+.sec::after{content:"";position:absolute;inset-block-start:-1px;
+inset-inline:0;block-size:2px;background:var(--accent);
+transform-origin:left;animation:draw linear both;
+animation-timeline:view();animation-range:entry 0% cover 35%}
+html[dir=rtl] .sec::after{transform-origin:right}
 .frame .device{animation:tilt linear both;animation-timeline:view();
 animation-range:entry 0% cover 45%}
 }}
+@keyframes draw{from{transform:scaleX(0)}to{transform:scaleX(.16)}}
 @keyframes enter{from{transform:translateY(28px)}to{transform:none}}
 @keyframes rise{from{transform:translateY(48px)}to{transform:none}}
 @keyframes tilt{from{transform:rotateX(24deg) rotateY(-10deg) scale(.92)}

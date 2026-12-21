@@ -166,7 +166,17 @@ const CSS = {
   home: '.hero-stage h1{font-size:clamp(2.8rem,8.4vw,7rem);max-width:15ch}\n'
     + '.sec.rows li{font-size:clamp(1.4rem,2.4vw,2rem)}',
   'insurance-brokers': '.sec.show h2{font-size:clamp(1.6rem,3vw,2.4rem)}',
+  // the seat's own layout: an oversized heading over two offset columns
+  about: '.x-big h2{font-size:clamp(2.4rem,7vw,5.5rem);max-width:14ch}\n'
+    + '.x-cols{display:grid;gap:2rem;margin-block-start:2rem}\n'
+    + '.x-first p{font-size:clamp(1.3rem,2vw,1.8rem);color:var(--ink)}\n'
+    + '@media(min-width:56rem){.x-cols{grid-template-columns:6fr 5fr}'
+    + '.x-rest{padding-block-start:6rem}}',
 };
+
+const OWN = '<div class="x-big">{{h}}</div><div class="x-cols">'
+  + '<div class="x-first rv">{{lead}}</div><div class="x-rest rv">{{more}}'
+  + '{{list}}</div></div>';
 
 const sec = (layout, screen = null) => ({ layout, screen });
 const PLANS = {
@@ -177,7 +187,7 @@ const PLANS = {
       sec('showcase', 'company-overview'), sec('band')] },
   marketing: { hero: 'type', heroScreen: null, sections: [sec('steps'),
     sec('statement'), sec('band')] },
-  about: { hero: 'type', heroScreen: null, sections: [sec('prose'),
+  about: { hero: 'type', heroScreen: null, sections: [{ html: OWN },
     sec('statement'), sec('rows')] },
   contact: { hero: 'type', heroScreen: null, sections: [sec('prose')] },
 };
@@ -187,7 +197,9 @@ export function standInAsk(log = []) {
   return async ({ unit, model }) => {
     log.push(unit);
     const key = String(unit).replace(/^page-/, '');
-    const json = unit === 'system' ? { ground: 'dark', accent: '#F7C948',
+    const json = unit === 'design-pass' ? { faults: [{ page: 'marketing',
+      say: 'the statement reads small; give it more scale' }] }
+      : unit === 'system' ? { ground: 'dark', accent: '#F7C948',
       scene: 'shader-light', css: CSS.system }
       : { ...PLANS[key], css: CSS[key] ?? '' };
     return { text: JSON.stringify(json), model, costUsd: 0 };

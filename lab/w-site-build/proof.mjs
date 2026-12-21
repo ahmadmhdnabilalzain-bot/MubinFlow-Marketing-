@@ -28,7 +28,8 @@ const r = await make({ step: 'website-build', order, file,
 const rec = r.records?.[0];
 console.log(JSON.stringify({ ok: r.ok ?? true, message: r.message,
   faults: r.faults?.slice(0, 40), pages: rec?.pages,
-  fallbacks: rec?.fallbacks, calls: calls.length,
+  fallbacks: rec?.fallbacks, designPass: rec?.designPass,
+  calls: calls.length,
   seconds: Math.round((Date.now() - started) / 1000),
   build: rec ? path.join(dir, rec.buildDir) : null }, null, 1));
 process.exit(rec ? 0 : 1);

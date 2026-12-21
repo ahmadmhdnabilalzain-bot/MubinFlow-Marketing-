@@ -110,10 +110,12 @@ function body(page, lang, plan, ctx) {
   let flip = false;
   doc.sections.forEach((nodes, i) => {
     const s = plan.sections[i];
-    const own = s.layout === 'band' ? actionsOf(page, lang, ctx) : '';
+    const own = s.layout === 'band' || s.html?.includes('{{actions}}')
+      ? actionsOf(page, lang, ctx) : '';
     const shot = screen(s.screen);
     const layout = s.layout === 'showcase' && !shot ? 'prose' : s.layout;
-    parts.push(section(nodes, { layout, screen: shot,
+    // a screen already shown leaves its slot empty
+    parts.push(section(nodes, { layout, html: s.html, screen: shot,
       acts: own, accent: ctx.theme.accent, n: i + 1, flip }));
     if (layout === 'showcase') flip = !flip;
   });

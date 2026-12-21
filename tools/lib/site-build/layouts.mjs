@@ -2,6 +2,7 @@
 // copy's own nodes of one section; none writes a word. Arabic pages use
 // the same layout and mirror through logical CSS properties.
 import { esc, mount, tagOf } from './html.mjs';
+import { fillSlots } from './slots.mjs';
 
 const of = (nodes, ...k) => nodes.filter((n) => k.includes(n.k));
 const head = (nodes) => tagOf(nodes[0]);
@@ -67,8 +68,13 @@ const CLASS = { showcase: 'show' };
 const plain = (nodes) => `<div class="words">${of(nodes, 'p', 'h3')
   .map((n) => tagOf(n)).join('\n')}\n${list(nodes)}</div>`;
 
-/** One section. `p`: { layout, screen, acts, accent, flip }. */
+/** One section. `p`: { layout, html, screen, acts, accent, flip }. */
 export function section(nodes, p) {
+  if (p.html && nodes[0].k === 'h2') {
+    return `<section class="sec own" id="s${p.n}">\n<div class="wrap">\n${
+      fillSlots(p.html, nodes, { figure: figure(p.screen, nodes[0].t),
+        acts: p.acts })}\n</div>\n</section>`;
+  }
   const cls = CLASS[p.layout] ?? p.layout;
   const body = nodes[0].k === 'h2'
     ? BODY[p.layout](nodes, p.screen, p.acts, p.accent) : plain(nodes);

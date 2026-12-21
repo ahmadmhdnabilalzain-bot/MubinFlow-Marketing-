@@ -14,6 +14,7 @@ import { buildSite, SYSTEM } from './maker.mjs';
 import { workCache } from './work-cache.mjs';
 import { targets } from './compose.mjs';
 import { urlOf } from './inputs.mjs';
+import { shoot } from './look.mjs';
 
 const ROLE = 'web-developer';
 const list = (v) => (Array.isArray(v) ? v : []);
@@ -92,7 +93,7 @@ export async function siteStep(ctx, concept, deps, gates) {
     ask: loopAsk(ctx, deps), check: gates.check, textCheck: gates.textCheck,
     origin: deps.origin, brand, hero: gates.hero(out, brand),
     board: boardOf(ctx.order), qa: deps.qa, layout: deps.layout,
-    harden: deps.harden });
+    harden: deps.harden, look: deps.look ?? shoot });
   if (!r.ok) {
     // `keep` leaves the refused pages on disk, to troubleshoot a fault
     if (!deps.keep) fs.rmSync(out, { recursive: true, force: true });
@@ -114,6 +115,7 @@ async function filed(ctx, deps, gates, { r, out, concept, started }) {
     buildDir: path.relative(path.dirname(ctx.file), out),
     ...(r.ctx.origin ? { origin: r.ctx.origin } : {}),
     pages: files, fallbacks: r.fallbacks,
+    ...(r.look ? { designPass: r.look } : {}),
     ...(r.englishOnArabic?.length ? { englishOnArabic:
       r.englishOnArabic } : {}),
     files: files.map((f) => path.relative(process.cwd(), path.join(out, f))),

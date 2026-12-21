@@ -3,6 +3,7 @@
 // of website-copy. Every answer is checked before it is used.
 import { cssFaults } from './css-guard.mjs';
 import { NEEDS } from './layouts.mjs';
+import { slotFaults } from './slots.mjs';
 
 export const SCENES = ['shader-light', 'env-scene', 'none'];
 export const HEROES = ['stage', 'split', 'type'];
@@ -57,10 +58,17 @@ export function pageTask(c, page) {
   data('the page', outline(page)),
   `Product screens (real, shown unaltered): ${c.screenIds.join(', ')
     || 'none'}.`,
+  'Design each section yourself where the layouts listed would look '
+  + 'ordinary. Give "html" instead of "layout": your own markup of div, '
+  + 'span, figure, aside and header with class names starting x-, and no '
+  + 'words. Put {{h}} (the heading), {{lead}} (its first paragraph), '
+  + '{{more}} (the other paragraphs) and {{list}} once each; {{screen}} '
+  + '(with "screen") and {{actions}} are optional. Style your classes in '
+  + '"css". The layouts are material, not a limit.',
   'JSON: {"hero":"stage"|"split"|"type","heroScreen":screen id|null,'
-  + '"sections":[{"layout":a layout listed for that section,"screen":'
-  + 'screen id|null (showcase needs one)}] one per section in order,'
-  + '"css":"rules nested inside this page only, at most 4000 characters"}']
+  + '"sections":[{"layout":a listed layout,"screen":screen id|null} or '
+  + '{"html":markup with slots,"screen":screen id|null}] one per section '
+  + 'in order,"css":"rules inside this page only, at most 4000 characters"}']
     .join('\n\n');
 }
 
@@ -93,10 +101,12 @@ export function planFaults(p, page, ids) {
     `sections: exactly ${sections.length}, one per section in order`];
   p.sections.forEach((s, i) => {
     out.push(...screenFault(s.screen, ids));
-    if (!fits(sections[i], s.screen).includes(s.layout)) out.push(
+    if (s.html !== undefined) out.push(...slotFaults(s.html, s.screen)
+      .map((f) => `section ${i + 1}: ${f}`));
+    else if (!fits(sections[i], s.screen).includes(s.layout)) out.push(
       `section ${i + 1}: layout "${s.layout}" cannot hold its content; `
       + `one of ${fits(sections[i], s.screen).join(', ')}`);
-    else if (i && p.sections[i - 1].layout === s.layout) out.push(
+    else if (i && s.layout && p.sections[i - 1].layout === s.layout) out.push(
       `section ${i + 1}: the layout "${s.layout}" twice in a row`);
   });
   return out;

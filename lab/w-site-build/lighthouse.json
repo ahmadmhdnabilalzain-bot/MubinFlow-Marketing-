@@ -1,4 +1,6 @@
 [
- "/ar/: total-blocking-time 492 is over the budget 200",
- "/ar/: performance score 0.87 is under 0.9"
+ "/en/insurance-brokers.html: total-blocking-time 218.5 is over the budget 200",
+ "/ar/: total-blocking-time 576 is over the budget 200",
+ "/ar/: performance score 0.85 is under 0.9",
+ "/ar/about.html: total-blocking-time 241.5 is over the budget 200"
 ]

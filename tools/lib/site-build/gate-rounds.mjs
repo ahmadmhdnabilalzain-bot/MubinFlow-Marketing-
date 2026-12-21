@@ -11,6 +11,7 @@ import { fallbackPlan, pageTask, planFaults, systemFaults, systemTask }
 import { seatDesign } from './seat-run.mjs';
 import { composeSite, targets } from './compose.mjs';
 import { layoutFaults, pool } from './gates.mjs';
+import { designPass } from './look.mjs';
 
 /** Every gate on every page: Map file -> faults. */
 async function gateAll(ctx, plan, d) {
@@ -85,22 +86,29 @@ function seoFaults(dir, origin) {
   return out;
 }
 
+/** Composes the site and runs every gate: { faults, lab }. */
+async function composed(state, plan, d) {
+  let faults = await composeSite(state.ctx, plan, { check: d.check,
+    harden: d.harden });
+  let lab = new Map();
+  if (count(faults)) return { faults, lab };
+  ({ faults, lab } = await gateAll(state.ctx, plan, d));
+  if (count(faults) || (d.harden ?? hardenSite) !== hardenSite) {
+    return { faults, lab };
+  }
+  const files = siteFileFaults(d.out);
+  if (files.length) faults = new Map([['index.html', files]]);
+  for (const [f, l] of seoFaults(d.out, state.ctx.origin)) {
+    faults.set(f, [...(faults.get(f) ?? []), ...l]);
+  }
+  return { faults, lab };
+}
+
 export async function gateRounds(state, plan, c, d, deps) {
   let faults = new Map();
   let lab = new Map();
   for (let round = 0; round < 3; round += 1) {
-    faults = await composeSite(state.ctx, plan, { check: d.check,
-      harden: d.harden });
-    if (!count(faults)) {
-      ({ faults, lab } = await gateAll(state.ctx, plan, d));
-      if (!count(faults) && (d.harden ?? hardenSite) === hardenSite) {
-        const files = siteFileFaults(d.out);
-        if (files.length) faults = new Map([['index.html', files]]);
-        for (const [f, l] of seoFaults(d.out, state.ctx.origin)) {
-          faults.set(f, [...(faults.get(f) ?? []), ...l]);
-        }
-      }
-    }
+    ({ faults, lab } = await composed(state, plan, d));
     // every round's faults are kept beside the cache, to troubleshoot
     d.cache.note(`round-${round}`, Object.fromEntries(faults));
     if (!count(faults) || round === 2) break;
@@ -112,7 +120,12 @@ export async function gateRounds(state, plan, c, d, deps) {
     `design: plain design used for ${f}`));
   if (listed.length) return { ok: false, code: 'failed', cost: state.cost,
     faults: listed };
-  return { ok: true, cost: state.cost, plan, lab, ctx: state.ctx,
+  const look = d.look ? await designPass(state, c, d, deps, async () => {
+    const again = await composed(state, plan, d);
+    lab = again.lab;
+    return again.faults;
+  }) : null;
+  return { ok: true, cost: state.cost, plan, lab, look, ctx: state.ctx,
     fallbacks: [...new Set(state.fallbacks)],
     record: state.design.system.record };
 }
