@@ -40,8 +40,8 @@ What the run showed (run.log, copied below):
    light and 375).
 4. Contrast: glow alpha is capped so text keeps 4.5:1. Measured on the
    rendered card with the text hidden and the glow at its peak, the worst
-   pixel against the text colour gave 11.6 to 13.1 (dark, light, 375) and
-   8.10 (reduced motion). Node tests show the uncapped alpha would fall
+   pixel against the text colour gave 11.61 (dark), 12.37 (light), 11.61 (375)
+   and 8.10 (reduced motion). Node tests show the uncapped alpha would fall
    under 4.5 in both themes.
 5. Reduced motion: live flags all false, no listeners, spotlight fixed at
    30%/20%, beam angle 45deg at both samples, glare fixed (135deg, 10%,
