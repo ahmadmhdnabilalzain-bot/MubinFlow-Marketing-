@@ -126,12 +126,20 @@ export function markPhrase(root: HTMLElement, phrase: string,
       h.boxes = build(root, range, layer, o);
     }, revert: () => {
       ro?.disconnect();
+      fonts?.removeEventListener("loadingdone", relay);
+      gone = true;
       h.animations.forEach((a) => a.cancel());
       layer.remove();
       root.style.position = was.pos;
       root.style.isolation = was.iso;
     } };
   h.layout();
+  // A webfont that loads later moves the words: lay the boxes again.
+  const fonts = root.ownerDocument.fonts;
+  let gone = false;
+  const relay = (): void => { if (!gone) h.layout(); };
+  fonts?.addEventListener("loadingdone", relay);
+  if (fonts?.status === "loading") void fonts.ready.then(relay);
   if (o.animate !== false && !reduced()) sweep(h, o.duration ?? 600);
   // An observer reports once on start; only a real size change re-lays.
   let size = `${root.clientWidth}x${root.clientHeight}`;

@@ -9,6 +9,8 @@ import { fillOf } from "./fill";
 import { swapIn } from "./swap";
 import type { Adapter } from "../core";
 
+const ARABIC = /[\u0600-\u06ff]/;
+
 const load = (src: string): Promise<HTMLImageElement> => new Promise(
   (ok, bad) => {
     const i = new Image();
@@ -26,20 +28,28 @@ export const layerStack: Adapter = async (host, p, env) => {
   const sourceOf = (l: any): SourceSpec => {
     if (l.kind === "image") return { kind: "image", image: pics[at++]! };
     if (l.kind === "text") {
-      return { kind: "text", text: words[tx++]!, colour: l.colour };
+      const text = words[tx++]!;
+      return { kind: "text", text, colour: l.colour, dir: ARABIC.test(text)
+        ? "rtl" : "ltr" };
     }
     return { kind: "solid", colour: l.colour };
   };
   const layers: LayerSpec[] = (p["layers"] as any[]).map((l) => ({
     id: l.id, blend: l.blend, opacity: l.opacity,
     sizing: { fit: "cover" }, source: sourceOf(l) }));
-  swapIn(host, "en", (box) => {
+  // the label is the client's own words (a text layer, else the alt of
+  // the order's picture) in the page's own language, never a stock word
+  const label = words[0] ?? (f.props["alts"] as string[])[0]
+    ?? host.getAttribute("aria-label") ?? "";
+  const lang = host.closest("[lang]")?.getAttribute("lang") ?? "en";
+  swapIn(host, lang, (box) => {
     const cv = document.createElement("canvas");
     cv.width = p["width"]; cv.height = p["height"];
     cv.style.cssText = "display:block;width:100%;height:auto";
-    cv.setAttribute("role", "img");
-    cv.setAttribute("aria-label", words[0]
-      ?? host.getAttribute("aria-label") ?? "Picture");
+    if (label) {
+      cv.setAttribute("role", "img");
+      cv.setAttribute("aria-label", label);
+    } else cv.setAttribute("aria-hidden", "true");
     box.append(cv);
     const m = mountStack(cv, { width: p["width"], height: p["height"],
       layers }, { forceStill: env.reducedMotion });
