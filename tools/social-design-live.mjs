@@ -8,7 +8,7 @@
 // The order's pictures are drawn in code (the loop's final render is
 // held by 4ts, so the fal path makes only stand-ins); the people door is
 // the real loop. A held family is reached by the studio proof flag.
-//   node --import tsx tools/social-design-live.mjs <a|b> [out-dir]
+//   node --import tsx tools/social-design-live.mjs <a|b|c> [out-dir]
 import fs from 'node:fs';
 import os from 'node:os';
 import path from 'node:path';
@@ -28,7 +28,7 @@ import { liveOrders } from './lib/social-design-orders.mjs';
 
 const which = process.argv[2] ?? 'a';
 const spec = liveOrders[which];
-if (!spec) throw new Error(`order "${which}" is a or b`);
+if (!spec) throw new Error(`order "${which}" is a, b or c`);
 const repo = path.resolve(import.meta.dirname, '..');
 const out = path.resolve(process.argv[3]
   ?? `${repo}/lab/reach/social-design/${which}`);

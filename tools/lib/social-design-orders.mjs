@@ -42,6 +42,20 @@ export const liveOrders = {
     row(6, 640, 30, 1, { hook: 'offer', cta: 'order', family: 'poster' }),
     row(7, 8100, 170, 6, { hook: 'offer', cta: 'visit', family: 'hearth' },
       3.6)] },
+  c: { client: 'souq-keepsakes', count: 2, art: ['#e8b04a', '#7a3b1d'],
+  brand: { name: 'Souq Keepsakes', handle: '@souqkeepsakes.ae', colours: {
+    ground: '#fbf4e8', ink: '#2a1b12', accent: '#a8431a' } },
+  brief: { business: 'Souq Keepsakes',
+    sector: 'gift and stationery shop, Al Karama, Dubai',
+    goals: 'Two Instagram posts for our brass bookmarks and tea tins. '
+      + 'On the first post we want a halftone print look on the picture '
+      + 'itself, before the words go over it. On the second we want a '
+      + 'little hand-drawn doodle over the finished post: a circle on '
+      + 'the right and a scribble underline below the headline. '
+      + ART('from warm ochre to deep terracotta')
+      + ' Our Instagram handle is @souqkeepsakes.ae.',
+    tone: 'warm, local, a little playful' },
+  performance: [] },
   b: { client: 'marina-nest', count: 2, art: ['#9ec3d9', '#274b63'],
   brand: { name: 'Marina Nest Properties', handle: 'marinanest.example',
     colours: { ground: '#f2f5f7', ink: '#16232e', accent: '#1b5e8c' } },
