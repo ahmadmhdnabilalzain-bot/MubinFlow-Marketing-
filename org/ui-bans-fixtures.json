@@ -144,6 +144,11 @@
   },
   {
    "kind": "lab-capture",
+   "path": "lab/reach",
+   "reason": "proof builds of live reach runs (FIX-GREEN-4); source: packages/"
+  },
+  {
+   "kind": "lab-capture",
    "path": "lab/cap-map",
    "reason": "rival site captures and proof pages, never client output"
   },

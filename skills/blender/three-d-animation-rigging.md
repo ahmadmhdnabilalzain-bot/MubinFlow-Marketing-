@@ -8,6 +8,12 @@ and building a small rig. Motion rules for marketing (turntable speed,
 loops) are in three-d-marketing.md; motion graphics timing numbers are
 in [motion-design](../motion-design/SKILL.md).
 
+Fits: animating a product, a camera or a light from a script, shaping curves,
+constraining one object to another and building a small rig.
+
+Not for: marketing motion rules such as turntable speed and loops (three-d-
+marketing.md) or motion graphics timing (motion-design).
+
 ## Actions are layered in 5.x
 
 - `action.fcurves` no longer exists. The legacy action API was removed

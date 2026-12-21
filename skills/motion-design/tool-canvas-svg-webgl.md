@@ -9,6 +9,13 @@ Verified: 2026-12-06, in Chromium with software graphics, seeked by
 HyperFrames 0.10.15 (latest 0.10.42, read 2026-12-14 [S17800]) and
 by a 30-line capture loop of my own [S52][S65]
 
+Fits: a piece, or part of one, drawn with the browser's own drawing APIs:
+Canvas 2D particles and paths, SVG strokes and filters, a WebGL shader
+background or transition.
+
+Not for: a piece built in HyperFrames or Remotion, which have their own files
+(tool-hyperframes.md, tool-remotion.md).
+
 ## The one rule
 
 The picture at time `t` is a pure function of `t`: one `renderAt(t)`

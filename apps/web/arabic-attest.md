@@ -86,3 +86,9 @@ The health view (`build-ops.ts`): صلاحيات الربط; الربط; تنت�
 - `support.*` (the support page: title, lead, the ten FAQ answers, the
   form's words and its errors): plain Modern Standard Arabic (4rh),
   no record yet. Stripe stays in Latin letters.
+
+## Added by ads-walk (the ads plan page), awaiting the gate
+
+- `me.adsPreview.failed`, `.refused` and `.said.*` (what the client is
+  told after approving an ad, asking a change or approving the budget):
+  plain Modern Standard wording, no native reader yet.

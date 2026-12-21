@@ -1,0 +1,10 @@
+{
+  "en": {
+    "ack": "We have your message and will reply by e-mail.",
+    "forward": "Support entry {id}: {body}"
+  },
+  "ar": {
+    "ack": "وصلتنا رسالتك وسنردّ عليك بالبريد الإلكتروني.",
+    "forward": "طلب دعم {id}: {body}"
+  }
+}

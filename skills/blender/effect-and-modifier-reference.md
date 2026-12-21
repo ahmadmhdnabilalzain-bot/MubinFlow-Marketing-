@@ -8,6 +8,11 @@ Each line is `name` (type; RNA default; hard range) then enum choices after a
 bar, then Blender's own description. Defaults are those of a fresh scene in bpy
 5.3.1, which can differ from what the interface or an operator sets [S40].
 
+Fits: looking up a parameter of an effect strip, a transition or a modifier.
+
+Not for: cutting craft or deciding which effect to use, which are in vse-
+cutting.md and the playbooks.
+
 ## What each effect is for
 
 - Add, Subtract, Multiply: pixel arithmetic of two inputs; Add gives light-leak

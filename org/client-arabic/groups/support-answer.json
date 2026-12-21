@@ -1,0 +1,22 @@
+{
+  "en": {
+    "daysOne": "1 working day",
+    "daysTwo": "{n} working days",
+    "daysFew": "{n} working days",
+    "daysMany": "{n} working days",
+    "management": [
+      "This needs a decision from MubinFlow's ",
+      "management; you will hear back within {days}."
+    ]
+  },
+  "ar": {
+    "daysOne": "يوم عمل واحد",
+    "daysTwo": "يومَي عمل ({n})",
+    "daysFew": "‏{n} أيام عمل",
+    "daysMany": "‏{n} يوم عمل",
+    "management": [
+      "يحتاج هذا الأمر إلى قرار من إدارة MubinFlow، ",
+      "وسيصلك الرد خلال {days}."
+    ]
+  }
+}

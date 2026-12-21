@@ -13,6 +13,12 @@ When you need X, read from the line of Y:
 - several facts one after another: `## Lists`
 - a price, a discount, a dated offer: `## Price and offer`
 
+Fits: a shot that carries a true figure, a person, a spoken claim, a list of
+facts, a price or an offer.
+
+Not for: the shared rules (recipes.md), the curves (easing-and-springs.md) or
+Arabic rules (method-arabic-and-gulf.md).
+
 ## Proof
 
 ### R1 Figure roll (`recipe-proof-figure`)

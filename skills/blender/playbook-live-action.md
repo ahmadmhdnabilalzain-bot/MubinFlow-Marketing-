@@ -7,6 +7,11 @@ on a camera. Example client: Daleel Home Care, a 60-technician
 maintenance firm; a 90-second testimonial of an annual-contract
 customer, 16:9 master with a 9:16 cut.
 
+Fits: brand films, testimonials, interviews and event films shot on a camera.
+
+Not for: a short vertical creator film (playbook-creator.md) or a film of
+generated pictures (playbook-generated.md).
+
 ## Trigger
 
 An approved brief, a shot list and footage with its consent and

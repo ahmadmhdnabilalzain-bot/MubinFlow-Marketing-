@@ -1,17 +1,16 @@
 // Where the lines of the code-held client groups live (LEDGER 4me): the
-// social order lines in org/social-client-lines.json, the ads and
-// scheduling messages in the Words functions of two .ts files. The group
-// files of org/client-arabic/groups/ are generated from these sources
+// ads messages in the Words functions of a .ts file. The group file of
+// org/client-arabic/groups/ is generated from it
 // (tools/arabic-extract-groups.mjs), so an approved line is set here.
+// The social and scheduling groups are held as their group files, which
+// the code reads: an approved line is set in the file itself.
 import fs from "node:fs";
 import path from "node:path";
 
-export const SOCIAL_SOURCE = "org/social-client-lines.json";
 export const TS_SOURCES = {
   "ads-order": "packages/worker-service/src/ads-order-texts.ts",
-  "schedule-order": "packages/worker-service/src/schedule-order-texts.ts",
 };
-export const isCodeGroup = (g) => g === "social" || g in TS_SOURCES;
+export const isCodeGroup = (g) => g in TS_SOURCES;
 
 const len = (s) => [...s].length;
 
@@ -23,15 +22,6 @@ function pieces(s, max) {
     cur += w;
   }
   out.push(cur); return out;
-}
-
-/** Sets one social line's Arabic; returns true when it changed. */
-function setSocial(src, key, ar) {
-  const node = key.split(".").reduce((o, k) => o?.[k], src);
-  if (!node || !("ar" in node)) throw new Error(`no social line ${key}`);
-  if ([].concat(node.ar).join("") === ar) return false;
-  node.ar = len(ar) <= 60 ? ar : pieces(ar, 64);
-  return true;
 }
 
 /** The string literals of the `ar:` expression of a Words function: its
@@ -134,17 +124,8 @@ export function applySource(g, lines, root, dir) {
       throw new Error(`line ${l.id} is not of group ${g}`);
     }
   }
-  const file = path.join(root, g === "social" ? SOCIAL_SOURCE
-    : TS_SOURCES[g]);
+  const file = path.join(root, TS_SOURCES[g]);
   let n = 0;
-  if (g === "social") {
-    const j = JSON.parse(fs.readFileSync(file, "utf8"));
-    for (const l of lines) {
-      if (setSocial(j, l.id.slice(prefix.length), l.ar)) n++;
-    }
-    if (n > 0) fs.writeFileSync(file, `${JSON.stringify(j, null, 2)}\n`);
-    return n;
-  }
   // A line already equal to the group file (generated from this source)
   // is left alone: a function that builds its text is not rewritten.
   const gf = JSON.parse(fs.readFileSync(path.join(dir, "groups",

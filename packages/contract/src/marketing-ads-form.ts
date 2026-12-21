@@ -113,7 +113,7 @@ export const MarketingAdsForm = z.strictObject({
 export type MarketingAdsForm = z.infer<typeof MarketingAdsForm>;
 
 /** Arabic-Indic and Persian digits as plain ones: a client may type
- * the budget in Arabic numerals (٥٠٠٠). */
+ * the budget in Arabic numerals (the Arabic-Indic digits for 5000). */
 const digits = (t: string) => t.replace(/[\u0660-\u0669\u06f0-\u06f9]/g,
   (c) => String(c.charCodeAt(0) - (c.charCodeAt(0) >= 0x06f0 ? 0x06f0
     : 0x0660)));

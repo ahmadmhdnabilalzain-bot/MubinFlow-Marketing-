@@ -1,0 +1,359 @@
+filed: 2026-12-21
+TAP version 13
+# Subtest: 4me: no client-facing Arabic in code bypasses the gate
+ok 1 - 4me: no client-facing Arabic in code bypasses the gate
+  ---
+  duration_ms: 6.301332
+  type: 'test'
+  ...
+# Subtest: 4me: a planted violation is caught
+ok 2 - 4me: a planted violation is caught
+  ---
+  duration_ms: 1.738797
+  type: 'test'
+  ...
+# Subtest: 4me: the places moved into the gated store hold no Arabic
+ok 3 - 4me: the places moved into the gated store hold no Arabic
+  ---
+  duration_ms: 0.14749
+  type: 'test'
+  ...
+# Subtest: 4me: every rule covers a file, so none is left stale
+ok 4 - 4me: every rule covers a file, so none is left stale
+  ---
+  duration_ms: 81.905335
+  type: 'test'
+  ...
+# Subtest: 4me: the queued list is the one the queue document names
+ok 5 - 4me: the queued list is the one the queue document names
+  ---
+  duration_ms: 6.916498
+  type: 'test'
+  ...
+# Subtest: FIX-GREEN-2: the generated block catalogue holds one sample word
+ok 6 - FIX-GREEN-2: the generated block catalogue holds one sample word
+  ---
+  duration_ms: 0.713742
+  type: 'test'
+  ...
+# Subtest: the website segment is what the generator writes, and current
+ok 7 - the website segment is what the generator writes, and current
+  ---
+  duration_ms: 52.663924
+  type: 'test'
+  ...
+# Subtest: the segment's blocks are the assembler's placeable blocks, with budget and right to left
+ok 8 - the segment's blocks are the assembler's placeable blocks, with budget and right to left
+  ---
+  duration_ms: 92.232356
+  type: 'test'
+  ...
+# Subtest: the placing rule is in the segment
+ok 9 - the placing rule is in the segment
+  ---
+  duration_ms: 0.380889
+  type: 'test'
+  ...
+# Subtest: particle-form carries its rule beside it: forms the brand's mark, never a field
+ok 10 - particle-form carries its rule beside it: forms the brand's mark, never a field
+  ---
+  duration_ms: 0.21833
+  type: 'test'
+  ...
+# Subtest: no block an owner ban refuses reaches a pool segment (4se)
+ok 11 - no block an owner ban refuses reaches a pool segment (4se)
+  ---
+  duration_ms: 4023.990972
+  type: 'test'
+  ...
+# Subtest: the maker's block list is the pool segment's, byte for byte
+ok 12 - the maker's block list is the pool segment's, byte for byte
+  ---
+  duration_ms: 0.222122
+  type: 'test'
+  ...
+# Subtest: the reel segment holds the writer's catalogue summary
+ok 13 - the reel segment holds the writer's catalogue summary
+  ---
+  duration_ms: 393.353803
+  type: 'test'
+  ...
+# Subtest: each segment sits in the rules of the services that use it, and no others
+ok 14 - each segment sits in the rules of the services that use it, and no others
+  ---
+  duration_ms: 788.222241
+  type: 'test'
+  ...
+# Subtest: the door carries the segment, same sha, in every seat's system text of the service (maker, reviewer, judge, council seat)
+ok 15 - the door carries the segment, same sha, in every seat's system text of the service (maker, reviewer, judge, council seat)
+  ---
+  duration_ms: 223.15485
+  type: 'test'
+  ...
+# Subtest: the door carries the reel segment, same sha, for the social services' seats
+ok 16 - the door carries the reel segment, same sha, for the social services' seats
+  ---
+  duration_ms: 239.449792
+  type: 'test'
+  ...
+# Subtest: cache: the prefix of two orders of a service is byte-identical and holds the segment
+ok 17 - cache: the prefix of two orders of a service is byte-identical and holds the segment
+  ---
+  duration_ms: 660.684038
+  type: 'test'
+  ...
+# Subtest: the segments are small beside the door: under 6 and 4 thousand tokens
+ok 18 - the segments are small beside the door: under 6 and 4 thousand tokens
+  ---
+  duration_ms: 0.227005
+  type: 'test'
+  ...
+# Subtest: every gate the build runs is in what the maker reads, with the gate's own constants (meta lengths, share tags)
+ok 19 - every gate the build runs is in what the maker reads, with the gate's own constants (meta lengths, share tags)
+  ---
+  duration_ms: 0.837889
+  type: 'test'
+  ...
+# Subtest: the door carries the gate rules to the maker and the reviewer
+ok 20 - the door carries the gate rules to the maker and the reviewer
+  ---
+  duration_ms: 81.341359
+  type: 'test'
+  ...
+# Subtest: the media blocks all have an adapter and a one-line registry row
+ok 21 - the media blocks all have an adapter and a one-line registry row
+  ---
+  duration_ms: 67.866937
+  type: 'test'
+  ...
+# Subtest: video blocks mount from their mounts and bundle with one hash
+ok 22 - video blocks mount from their mounts and bundle with one hash
+  ---
+  duration_ms: 508.820754
+  type: 'test'
+  ...
+# Subtest: model blocks mount: explode, clip, shatter
+ok 23 - model blocks mount: explode, clip, shatter
+  ---
+  duration_ms: 213.184506
+  type: 'test'
+  ...
+# Subtest: blocks with no file prop are given the order model by name
+ok 24 - blocks with no file prop are given the order model by name
+  ---
+  duration_ms: 626.30879
+  type: 'test'
+  ...
+# Subtest: a KTX2 model block mounts with its plain copy
+ok 25 - a KTX2 model block mounts with its plain copy
+  ---
+  duration_ms: 207.288868
+  type: 'test'
+  ...
+# Subtest: a bad prop is refused in words
+ok 26 - a bad prop is refused in words
+  ---
+  duration_ms: 26.697155
+  type: 'test'
+  ...
+# Subtest: a file that is not on the order's list is refused
+ok 27 - a file that is not on the order's list is refused
+  ---
+  duration_ms: 34.708451
+  type: 'test'
+  ...
+# Subtest: the model's own parts are checked in words
+ok 28 - the model's own parts are checked in words
+  ---
+  duration_ms: 24.770077
+  type: 'test'
+  ...
+# Subtest: a model too large, or not a model, is refused
+ok 29 - a model too large, or not a model, is refused
+  ---
+  duration_ms: 20.700789
+  type: 'test'
+  ...
+# Subtest: an order with no model refuses the blocks that need one
+ok 30 - an order with no model refuses the blocks that need one
+  ---
+  duration_ms: 1.844296
+  type: 'test'
+  ...
+# Subtest: blocks no page can place are refused with the reason
+ok 31 - blocks no page can place are refused with the reason
+  ---
+  duration_ms: 47.662875
+  type: 'test'
+  ...
+# Subtest: a strands block mounts and needs no file
+ok 32 - a strands block mounts and needs no file
+  ---
+  duration_ms: 157.853451
+  type: 'test'
+  ...
+# Subtest: a folder of an order is listed once, not file by file
+ok 33 - a folder of an order is listed once, not file by file
+  ---
+  duration_ms: 0.513827
+  type: 'test'
+  ...
+# Subtest: glbFacts reads names and clips
+ok 34 - glbFacts reads names and clips
+  ---
+  duration_ms: 19.029644
+  type: 'test'
+  ...
+# Subtest: mount parsing: nested divs, both quote styles, an unclosed one
+ok 35 - mount parsing: nested divs, both quote styles, an unclosed one
+  ---
+  duration_ms: 1.954826
+  type: 'test'
+  ...
+# Subtest: the mount keeps the model's own attributes and class
+ok 36 - the mount keeps the model's own attributes and class
+  ---
+  duration_ms: 213.995513
+  type: 'test'
+  ...
+# Subtest: a page with no mount is returned as it is, with no script
+ok 37 - a page with no mount is returned as it is, with no script
+  ---
+  duration_ms: 1.062434
+  type: 'test'
+  ...
+# Subtest: refuses in words: unknown id, schema, fallback, bake, no adapter
+ok 38 - refuses in words: unknown id, schema, fallback, bake, no adapter
+  ---
+  duration_ms: 6.577871
+  type: 'test'
+  ...
+# Subtest: refuses a page over the total budget and too many blocks
+ok 39 - refuses a page over the total budget and too many blocks
+  ---
+  duration_ms: 1.725872
+  type: 'test'
+  ...
+# Subtest: an order file replaces a placeholder path; none is refused
+ok 40 - an order file replaces a placeholder path; none is refused
+  ---
+  duration_ms: 0.83705
+  type: 'test'
+  ...
+# Subtest: the runtime holds only the blocks the page uses; no request
+ok 41 - the runtime holds only the blocks the page uses; no request
+  ---
+  duration_ms: 71.557665
+  type: 'test'
+  ...
+# Subtest: the CSP hash is the hash of the file; a changed file is caught
+ok 42 - the CSP hash is the hash of the file; a changed file is caught
+  ---
+  duration_ms: 178.32362
+  type: 'test'
+  ...
+# Subtest: assembledFaults: only our script, no inline code, none external
+ok 43 - assembledFaults: only our script, no inline code, none external
+  ---
+  duration_ms: 230.948903
+  type: 'test'
+  ...
+# Subtest: the model's own script is still refused before assembly
+ok 44 - the model's own script is still refused before assembly
+  ---
+  duration_ms: 6.518768
+  type: 'test'
+  ...
+# Subtest: the same page gives the same bytes; the layer's wrap keeps it whole
+ok 45 - the same page gives the same bytes; the layer's wrap keeps it whole
+  ---
+  duration_ms: 58.132302
+  type: 'test'
+  ...
+# Subtest: the order's files reach the maker as data; the block list does not (it is in the system text)
+ok 46 - the order's files reach the maker as data; the block list does not (it is in the system text)
+  ---
+  duration_ms: 65.018464
+  type: 'test'
+  ...
+# Subtest: the probe runs
+ok 47 - the probe runs
+  ---
+  duration_ms: 0.587817
+  type: 'test'
+  ...
+# Subtest: every web-b folder and listed package has valid descriptors
+ok 48 - every web-b folder and listed package has valid descriptors
+  ---
+  duration_ms: 3.884604
+  type: 'test'
+  ...
+# Subtest: the catalogue on disk is what the packages list
+ok 49 - the catalogue on disk is what the packages list
+  ---
+  duration_ms: 2497.162376
+  type: 'test'
+  ...
+# Subtest: wrap keeps every line within the width
+ok 50 - wrap keeps every line within the width
+  ---
+  duration_ms: 0.30956
+  type: 'test'
+  ...
+# Subtest: json and pages are stable for the same blocks
+ok 51 - json and pages are stable for the same blocks
+  ---
+  duration_ms: 2.462527
+  type: 'test'
+  ...
+# Subtest: blocks are sorted by id in the JSON
+ok 52 - blocks are sorted by id in the JSON
+  ---
+  duration_ms: 0.251378
+  type: 'test'
+  ...
+# Subtest: gallery reserve gives the picture boxes back on dispose
+ok 53 - gallery reserve gives the picture boxes back on dispose
+  ---
+  duration_ms: 670.667099
+  type: 'test'
+  ...
+# Subtest: text-swap and text-cycle give the client markup back
+ok 54 - text-swap and text-cycle give the client markup back
+  ---
+  duration_ms: 557.753426
+  type: 'test'
+  ...
+# Subtest: the scramble keeps the markup when it finishes by itself
+ok 55 - the scramble keeps the markup when it finishes by itself
+  ---
+  duration_ms: 519.847986
+  type: 'test'
+  ...
+# Subtest: marks and the text raster are laid again when a font loads
+ok 56 - marks and the text raster are laid again when a font loads
+  ---
+  duration_ms: 394.369984
+  type: 'test'
+  ...
+# Subtest: image trail and burn-through: positioned host, named canvas
+ok 57 - image trail and burn-through: positioned host, named canvas
+  ---
+  duration_ms: 6036.923704
+  type: 'test'
+  ...
+# Subtest: a banned block is marked "not on client pages" on every page
+ok 58 - a banned block is marked "not on client pages" on every page
+  ---
+  duration_ms: 55.391145
+  type: 'test'
+  ...
+1..58
+# tests 58
+# suites 0
+# pass 58
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 10490.716411

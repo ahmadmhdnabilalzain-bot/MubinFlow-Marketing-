@@ -1,0 +1,107 @@
+{
+ "version": 1,
+ "subject": "client:watermark",
+ "textHash": [
+  "916860b56c08e1ccf5c3047359719589d34c79c674ee384987dc",
+  "60d3e766243f"
+ ],
+ "lines": [
+  {
+   "id": "client.watermark.mark",
+   "ar": "MubinFlow · معاينة",
+   "en": "MubinFlow · Concept preview"
+  }
+ ],
+ "date": "2026-12-21T02:56:27.659Z",
+ "verdict": "approved",
+ "rounds": [
+  {
+   "n": 0,
+   "textHash": [
+    "bc970297324bcfaf0482e5dea4be599d83fb403663fddd99902e",
+    "a49b81e7680f"
+   ],
+   "engineFaults": [
+    {
+     "source": "engine",
+     "line": "client.watermark.mark",
+     "excerpt": "مبين فلو",
+     "message": [
+      "\"MubinFlow\" is a brand kept in Latin letters; this ",
+      "Arabic spelling of it is a transliteration"
+     ],
+     "fix": "MubinFlow",
+     "ref": "F1"
+    },
+    {
+     "source": "engine",
+     "line": "client.watermark.mark",
+     "excerpt": "MubinFlow",
+     "message": [
+      "the English names \"MubinFlow\"; the Arabic must hold ",
+      "the brand as written, not translated or ",
+      "transliterated"
+     ],
+     "ref": "F2"
+    }
+   ],
+   "tools": [
+    {
+     "tool": "languagetool",
+     "ran": true,
+     "findings": []
+    },
+    {
+     "tool": "camel",
+     "ran": true,
+     "findings": []
+    }
+   ],
+   "reviews": [],
+   "rewrittenBy": {
+    "seat": "writer",
+    "model": "claude-sonnet-5-5"
+   }
+  },
+  {
+   "n": 1,
+   "textHash": [
+    "916860b56c08e1ccf5c3047359719589d34c79c674ee384987dc",
+    "60d3e766243f"
+   ],
+   "engineFaults": [],
+   "tools": [
+    {
+     "tool": "languagetool",
+     "ran": true,
+     "findings": []
+    },
+    {
+     "tool": "camel",
+     "ran": true,
+     "findings": []
+    }
+   ],
+   "reviews": [
+    {
+     "role": "editor",
+     "seat": "arabic-editor",
+     "model": "claude-sonnet-5-5",
+     "verdict": "pass",
+     "faults": [],
+     "clears": [],
+     "at": "2026-12-21T02:56:19.514Z"
+    },
+    {
+     "role": "second",
+     "seat": "arabic-second",
+     "model": "claude-opus-5-5",
+     "verdict": "pass",
+     "faults": [],
+     "clears": [],
+     "at": "2026-12-21T02:56:27.659Z"
+    }
+   ]
+  }
+ ]
+}

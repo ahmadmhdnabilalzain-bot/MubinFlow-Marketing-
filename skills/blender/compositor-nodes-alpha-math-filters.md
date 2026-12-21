@@ -10,6 +10,12 @@ accept the display name and list the valid choices in the error when wrong
 [S40]. Defaults below are the socket defaults of a new node; the list after
 `of` is the choice set [S40].
 
+Fits: alpha handling, shared maths nodes, blurs, glare, defocus and denoise
+nodes.
+
+Not for: colour nodes, input and output nodes, or keying and transform nodes,
+which have their own compositor-nodes files.
+
 ## Notes
 
 - Mix, Math, Map Range, Clamp, Color Ramp, RGB Curves and Gamma are shader-type

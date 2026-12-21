@@ -27,7 +27,8 @@ function longAsk(verdicts) {
   const base = scriptedAsk(verdicts);
   let k = 0;
   const ask = (a) => base.ask(a).then((x) => {
-    if (a.task.startsWith('Ten') || a.task.startsWith('[DATA')) return x;
+    if (/^(Ten|\[DATA|\[THE CLIENT|Apply every|My website|The client)/
+      .test(a.task)) return x;
     k += 1;
     return { ...x, text: `${x.text}\n${'Point. '.repeat(300)}MARK-${k}` };
   });

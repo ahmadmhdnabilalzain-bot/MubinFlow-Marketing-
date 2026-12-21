@@ -1,0 +1,56 @@
+{
+  "en": {
+    "warning": [
+      "Your ads have spent AED {spent} of the AED ",
+      "{cap} you approved. They pause by themselves ",
+      "at that amount; nothing goes beyond it."
+    ],
+    "days": [
+      "Your {name} ads have finished their {days} ",
+      "days and are paused. They spent AED {spent} ",
+      "of the AED {total} set."
+    ],
+    "unreadable": [
+      "We could not read what your {name} ads spent, ",
+      "so we paused them to keep your budget safe. ",
+      "We are fixing it and will tell you before ",
+      "they start again."
+    ],
+    "early": [
+      "This platform cannot hold a total by itself, ",
+      "so we stop it when one more day could pass ",
+      "the amount."
+    ],
+    "paused": [
+      "Your {name} ads have paused: they spent AED ",
+      "{spent} of the AED {total} you approved. ",
+      "Nothing more is spent.{early}"
+    ]
+  },
+  "ar": {
+    "warning": [
+      "صُرف مبلغ {spent} درهم من مبلغ {cap} درهم ",
+      "وافقتم عليه. تتوقف الحملات تلقائيًا عند هذا ",
+      "المبلغ ولا يُصرف شيء فوقه."
+    ],
+    "days": [
+      "انتهت أيام إعلانات {name} وعددها {days} ",
+      "وتوقفت. صُرف مبلغ {spent} درهم من مبلغ ",
+      "{total} درهم محدد."
+    ],
+    "unreadable": [
+      "لم نتمكن من قراءة ما صرفته إعلانات {name}، ",
+      "فأوقفناها لحماية ميزانيتكم. نعمل على إصلاح ",
+      "ذلك وسنخبركم قبل أن تعود."
+    ],
+    "early": [
+      "هذه المنصة لا تستطيع الالتزام بمبلغ إجمالي ",
+      "بنفسها، فنوقفها حين قد يتجاوز يوم آخر المبلغ."
+    ],
+    "paused": [
+      "توقفت إعلانات {name}: صُرف مبلغ {spent} درهم ",
+      "من مبلغ {total} درهم وافقتم عليه. لن يُصرف ",
+      "شيء آخر.{early}"
+    ]
+  }
+}

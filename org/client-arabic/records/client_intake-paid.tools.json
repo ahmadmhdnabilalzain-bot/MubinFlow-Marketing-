@@ -1,0 +1,365 @@
+{
+ "version": 1,
+ "tier": "tools",
+ "subject": "client:intake-paid",
+ "textHash": [
+  "cb058695c2039aadaa8b9e86c3ed0b94bcbbcfeafde489226994",
+  "a55352a8f365"
+ ],
+ "lines": [
+  {
+   "id": "client.intake-paid.name",
+   "ar": "الإعلانات المدفوعة",
+   "en": "Paid media"
+  },
+  {
+   "id": "client.intake-paid.stage.business-goal",
+   "ar": "النشاط والهدف",
+   "en": "Business and goal"
+  },
+  {
+   "id": "client.intake-paid.q.contact",
+   "ar": "ما اسمك، وما أفضل رقم أو بريد إلكتروني للتواصل معك؟",
+   "en": [
+    "What is your name, and what is the best number or ",
+    "email to reach you on?"
+   ]
+  },
+  {
+   "id": "client.intake-paid.q.offer",
+   "ar": [
+    "في جملة واحدة واضحة، ماذا تبيع ومن هو المشتري ",
+    "المثالي لديك؟"
+   ],
+   "en": [
+    "In one plain sentence, what do you sell and who is ",
+    "your ideal buyer?"
+   ]
+  },
+  {
+   "id": "client.intake-paid.q.goal",
+   "ar": [
+    "ما النتيجة التي يجب أن يحققها الإعلان المدفوع: ",
+    "عملاء محتملون، مبيعات، حجوزات أم وعي بالعلامة، وكم ",
+    "تساوي كل نتيجة بالدرهم؟"
+   ],
+   "en": [
+    "What result must paid media deliver: leads, sales, ",
+    "bookings or awareness, and what is one worth to you ",
+    "in AED?"
+   ]
+  },
+  {
+   "id": "client.intake-paid.q.whyUs",
+   "ar": [
+    "لماذا يختارك أفضل عملائك بدلًا من أقوى منافسَين لك؟ ",
+    "اذكرهما إن أمكن."
+   ],
+   "en": [
+    "Why do your best customers choose you over your top ",
+    "two competitors? Name them if you can."
+   ]
+  },
+  {
+   "id": "client.intake-paid.stage.taste-references",
+   "ar": "الذوق والمراجع",
+   "en": "Taste and references"
+  },
+  {
+   "id": "client.intake-paid.q.references",
+   "ar": [
+    "شاركنا إعلانين أو ثلاثة تعجبك، حتى من خارج مجالك، ",
+    "وأخبرنا بكلمات قليلة ما يعجبك في كل منها. ولا شيء ",
+    "في بالك؟ قل: اعرض عليّ ثلاثة اتجاهات."
+   ],
+   "en": [
+    "Share two or three ads or campaigns you love, even ",
+    "outside your industry, and tell me in a few words ",
+    "what you like about each. No sites in mind? Say: ",
+    "show me three directions."
+   ]
+  },
+  {
+   "id": "client.intake-paid.q.feel",
+   "ar": "كيف تريد أن تبدو إعلاناتك لمن يشاهدها؟",
+   "en": "How should your ads feel to the people who see them?"
+  },
+  {
+   "id": "client.intake-paid.q.feel.c0",
+   "ar": "راقية ومتحفظة",
+   "en": "premium and restrained"
+  },
+  {
+   "id": "client.intake-paid.q.feel.c1",
+   "ar": "جريئة ومباشرة تركز على العرض",
+   "en": "bold, direct and offer-led"
+  },
+  {
+   "id": "client.intake-paid.q.feel.c2",
+   "ar": "ودودة تعتمد على الإثباتات وتبعث الطمأنينة",
+   "en": "friendly, proof-led and reassuring"
+  },
+  {
+   "id": "client.intake-paid.q.assets",
+   "ar": [
+    "هل لديك شعار وألوان وصور أو مقاطع للمنتجات ونصوص ",
+    "إعلانية، أم سننشئها من الصفر؟"
+   ],
+   "en": [
+    "Do you already have a logo, brand colours, product ",
+    "photos or videos and ad copy, or are we creating ",
+    "them from scratch?"
+   ]
+  },
+  {
+   "id": "client.intake-paid.stage.scope",
+   "ar": "النطاق",
+   "en": "Scope"
+  },
+  {
+   "id": "client.intake-paid.q.channels",
+   "ar": [
+    "ما القنوات التي تريد دراستها: البحث، التواصل ",
+    "الاجتماعي، الفيديو، الإعلانات المصوّرة، الإعلانات ",
+    "الخارجية؟"
+   ],
+   "en": [
+    "Which channels do you want considered: search, ",
+    "social, video, display, outdoor?"
+   ]
+  },
+  {
+   "id": "client.intake-paid.q.budget",
+   "ar": [
+    "كم ميزانيتك الشهرية للإعلانات بالدرهم، وهل هي ثابتة ",
+    "أم تتغير بحسب النتائج؟"
+   ],
+   "en": [
+    "What is your monthly media budget in AED, and is it ",
+    "fixed or can it move with results?"
+   ]
+  },
+  {
+   "id": "client.intake-paid.q.audience",
+   "ar": [
+    "أين يوجد مشتروك (في أي إمارات)، وما اللغات التي ",
+    "يستخدمونها، ومن الذين ينبغي استبعادهم؟"
+   ],
+   "en": [
+    "Where are your buyers (which emirates), what ",
+    "languages do they use, and who should we leave out?"
+   ]
+  },
+  {
+   "id": "client.intake-paid.q.language",
+   "ar": [
+    "بأي لغة يكون العمل: الإنجليزية أم العربية أم ",
+    "كلتاهما؟ تُكتب العربية بالفصحى المعاصرة."
+   ],
+   "en": [
+    "Which language should the work be in: English, ",
+    "Arabic or both? Arabic is written in Modern ",
+    "Standard Arabic."
+   ]
+  },
+  {
+   "id": "client.intake-paid.q.deliverables",
+   "ar": [
+    "هذه هي القائمة الدقيقة لما سنسلّمه. يُرجى قراءتها ",
+    "ثم الضغط على «موافقة» أو كتابة: نعم."
+   ],
+   "en": [
+    "Here is the exact list of what we will deliver. ",
+    "Please read it, then press Approve or say yes."
+   ]
+  },
+  {
+   "id": "client.intake-paid.stage.technical-launch",
+   "ar": "الجوانب التقنية والإطلاق",
+   "en": "Technical and launch"
+  },
+  {
+   "id": "client.intake-paid.q.tracking",
+   "ar": [
+    "أين يُحتسب النجاح: نموذج، مكالمات، WhatsApp أم صفحة ",
+    "دفع، وهل التتبع مثبّت بالفعل؟"
+   ],
+   "en": [
+    "Where should a result be counted: a form, calls, ",
+    "WhatsApp or a checkout, and is tracking already ",
+    "installed?"
+   ]
+  },
+  {
+   "id": "client.intake-paid.q.access",
+   "ar": [
+    "من يملك حساباتك الإعلانية وبطاقة الدفع، وهل يمكنه ",
+    "إضافتنا شريكًا؟"
+   ],
+   "en": [
+    "Who owns your ad accounts and the payment card, and ",
+    "can they add us as a partner?"
+   ]
+  },
+  {
+   "id": "client.intake-paid.q.launch",
+   "ar": "في أي تاريخ يجب أن تظهر أولى الإعلانات؟",
+   "en": "By what date should the first ads run?"
+  },
+  {
+   "id": "client.intake-paid.stage.local-details",
+   "ar": "التفاصيل المحلية",
+   "en": "Local details"
+  },
+  {
+   "id": "client.intake-paid.q.licence",
+   "ar": [
+    "هل يحتاج قطاعك إلى عرض رقم رخصة أو تصريح أو موافقة ",
+    "على إعلاناتك (مثل الرخصة التجارية أو تصريح قطاعي)؟ ",
+    "نعرض فقط ما تزوّدنا به ولا ندّعي الامتثال."
+   ],
+   "en": [
+    "Does your sector need a licence, permit or approval ",
+    "number shown on your ads (for example a trade ",
+    "licence or a sector permit)? We only show what you ",
+    "give us and never claim compliance."
+   ]
+  },
+  {
+   "id": "client.intake-paid.dir.search-led",
+   "ar": "يقوده البحث: نصل إلى من يبحث بالفعل ثم نوسّع.",
+   "en": [
+    "Search-led: catch people already looking, then ",
+    "widen."
+   ]
+  },
+  {
+   "id": "client.intake-paid.dir.social-led",
+   "ar": [
+    "تقوده المنصات الاجتماعية: نصنع الطلب بصور وفيديو ",
+    "قويين."
+   ],
+   "en": [
+    "Social-led: create demand with strong visuals and ",
+    "video."
+   ]
+  },
+  {
+   "id": "client.intake-paid.dir.balanced-mix",
+   "ar": [
+    "مزيج متوازن: يتقاسم البحث والتواصل الاجتماعي ",
+    "الميزانية."
+   ],
+   "en": "Balanced mix: search and social share the budget."
+  }
+ ],
+ "date": "2026-12-21",
+ "tools": [
+  {
+   "tool": "hunspell",
+   "version": "Hunspell 1.7.2, ar_AE dictionary 7aeb03467039",
+   "ran": true,
+   "findings": 0
+  },
+  {
+   "tool": "languagetool",
+   "version": "LanguageTool 6.6",
+   "ran": true,
+   "findings": 7
+  },
+  {
+   "tool": "camel",
+   "version": [
+    "camel-tools 1.6.0; morphology-db-msa-r13 0.4.0, ",
+    "disambig-mle-calima-msa-r13 0.2.5, ",
+    "dialectid-model26 1.1.2"
+   ],
+   "ran": true,
+   "findings": 1
+  }
+ ],
+ "findings": [
+  {
+   "tool": "languagetool",
+   "line": "client.intake-paid.q.contact",
+   "excerpt": "رقم",
+   "message": [
+    "AR_HOMOPHONES_REPLACE: لأن الرَّقَم هو جانب الوادي ",
+    "والروضة"
+   ],
+   "fix": "رَقَم",
+   "clearedBecause": "correct, standard word in this sense"
+  },
+  {
+   "tool": "languagetool",
+   "line": "client.intake-paid.q.goal",
+   "excerpt": "حجوزات",
+   "message": "HUNSPELL_RULE_AR: وُجد خطأ إملائي محتمل",
+   "fix": "كجوزات",
+   "clearedBecause": "correct word, name or loan the dictionary lacks"
+  },
+  {
+   "tool": "languagetool",
+   "line": "client.intake-paid.q.budget",
+   "excerpt": "بحسب",
+   "message": [
+    "worduse_0067_bihasabi: ويفضل أن يقال: \"حَسَبَ\" ",
+    "\"تَبَعاً لـِ\" \"طِبْقاً لـِ\" \"وَفْقاً لـِ\" \"بمقتضى\" ",
+    "\"بمُوْجب\" \"بناءً على\" \"استناداً إلى\" \"عملاً بـ\" ",
+    "\"انطلاقاً من\" (ترجمة غير صحيحة لـ According to) ",
+    "حَسَبُ الشيءِ: قَدْرُه وعددُه، فيقال على ",
+    "الصواب:حَسَبَ ما ذُكر. وليكن عملك بحَسَبِ ذلك"
+   ],
+   "fix": "حَسَبَ",
+   "clearedBecause": "correct, current Arabic; a style choice"
+  },
+  {
+   "tool": "languagetool",
+   "line": "client.intake-paid.q.audience",
+   "excerpt": "يستخدمونها",
+   "message": "HUNSPELL_RULE_AR: وُجد خطأ إملائي محتمل",
+   "fix": "يستخدمنها",
+   "clearedBecause": "correct word or Latin acronym; not in dictionary"
+  },
+  {
+   "tool": "languagetool",
+   "line": "client.intake-paid.q.tracking",
+   "excerpt": "بالفعل",
+   "message": [
+    "AR_SIMPLE_REPLACE: ما أريده فعلًا، ذلك الاستخدام ",
+    "الصواب"
+   ],
+   "fix": "فعلًا",
+   "clearedBecause": "correct, current Arabic; a purist rule"
+  },
+  {
+   "tool": "languagetool",
+   "line": "client.intake-paid.q.licence",
+   "excerpt": "رقم",
+   "message": [
+    "AR_HOMOPHONES_REPLACE: لأن الرَّقَم هو جانب الوادي ",
+    "والروضة"
+   ],
+   "fix": "رَقَم",
+   "clearedBecause": "correct, standard word in this sense"
+  },
+  {
+   "tool": "languagetool",
+   "line": "client.intake-paid.dir.search-led",
+   "excerpt": "بالفعل",
+   "message": [
+    "AR_SIMPLE_REPLACE: ما أريده فعلًا، ذلك الاستخدام ",
+    "الصواب"
+   ],
+   "fix": "فعلًا",
+   "clearedBecause": "correct, current Arabic; a purist rule"
+  },
+  {
+   "tool": "camel",
+   "line": "client.intake-paid.q.goal",
+   "excerpt": "حجوزات",
+   "message": "unknown to the lexicon of Modern Standard Arabic",
+   "clearedBecause": "correct word or loan; not in the lexicon"
+  }
+ ]
+}

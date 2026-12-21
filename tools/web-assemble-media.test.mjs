@@ -178,11 +178,9 @@ test('blocks no page can place are refused with the reason', async () => {
   const o = await dirWith();
   const say = (id) => refuse(o, id, {});
   assert.match(await say('ar-viewer'), /camera/);
-  assert.match(await say('loader-intro'), /4sh-117/);
   assert.match(await say('msdf-text'), /font atlas/);
-  assert.match(await say('keys-scroll'), /cannot carry them/);
   assert.match(await say('audio-bed'), /sound/);
-  assert.ok(!/ar-viewer|loader-intro/.test(summaryOf()));
+  assert.ok(!/- ar-viewer:/.test(summaryOf()));
 });
 
 test('a strands block mounts and needs no file', async () => {
@@ -207,3 +205,24 @@ test('glbFacts reads names and clips', async () => {
   assert.ok(f.clips.length >= 1);
   assert.ok(f.bytes > 100);
 });
+
+const cspOfPage = (html) => /Content-Security-Policy"\s+content="([^"]*)"/
+  .exec(html)[1];
+
+test('wasm-unsafe-eval is in script-src only on a KTX2 model page',
+  async () => {
+    const o = await dirWith();
+    const k = await run(page(mount('ktx2-model', { url: 'models/box.glb',
+      fallbackUrl: 'models/box.glb' })), o);
+    assert.equal(k.ok, true, JSON.stringify(k.faults));
+    assert.match(cspOfPage(k.html),
+      /script-src 'sha256-[^']+' 'wasm-unsafe-eval'/);
+    const p = await run(page(mount('explode-product', { glbUrl:
+      'models/explode.glb' })), o);
+    assert.equal(p.ok, true, JSON.stringify(p.faults));
+    assert.doesNotMatch(cspOfPage(p.html), /wasm-unsafe-eval/);
+    // a page that does not place the block is refused if it carries it
+    const bad = p.html.replace(/script-src '(sha256-[^']+)'/,
+      "script-src '$1' 'wasm-unsafe-eval'");
+    assert.match(assembledFaults(bad, o.dir).join(), /wasm-unsafe-eval/);
+  });

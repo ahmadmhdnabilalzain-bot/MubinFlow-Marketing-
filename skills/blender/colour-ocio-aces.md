@@ -7,6 +7,12 @@ and the order of a grade. The finishing engine's own grade is in
 engine-support.md; grading craft is in
 [video-editing](../video-editing/SKILL.md) `colour-grading.md`.
 
+Fits: colour management, view transforms, HDR, intermediate files and the
+order of a grade.
+
+Not for: the finishing engine's own grade (engine-support.md) or grading craft
+(video-editing `colour-grading.md`).
+
 ## One pipeline, four stages
 
 1. **Input.** Every source has a colour space. Camera or phone video

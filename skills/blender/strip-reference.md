@@ -9,6 +9,12 @@ Each line is `name` (type; RNA default; hard range) then enum choices after a
 bar, then Blender's own description. Defaults are those of a fresh scene in bpy
 5.3.1, which can differ from what the interface or an operator sets [S40].
 
+Fits: looking up a property of a strip type: its default, range and effect,
+when a script sets, reads or checks a strip.
+
+Not for: cutting a timeline (vse-cutting.md) or effect and modifier parameters
+(effect-and-modifier-reference.md).
+
 ## Making strips in a script
 
 - `se = scene.sequence_editor_create()` then `se.strips.new_movie`,

@@ -617,7 +617,7 @@
  "segments": {
   "website/studies": {
    "files": 2746,
-   "bytes": 14595311
+   "bytes": 14596142
   },
   "logo-and-identity/studies": {
    "files": 2244,
@@ -625,15 +625,15 @@
   },
   "social-content/studies": {
    "files": 2498,
-   "bytes": 12769521
+   "bytes": 12770352
   },
   "social-campaigns/studies": {
    "files": 2671,
-   "bytes": 13726703
+   "bytes": 13727534
   },
   "website/order-steps": {
    "files": 49,
-   "bytes": 407741
+   "bytes": 407986
   },
   "logo-and-identity/order-steps": {
    "files": 34,
@@ -641,7 +641,7 @@
   },
   "social-content/order-steps": {
    "files": 48,
-   "bytes": 410264
+   "bytes": 410509
   },
   "seo-geo/order-steps": {
    "files": 21,
@@ -649,15 +649,15 @@
   },
   "social-campaigns/order-steps": {
    "files": 44,
-   "bytes": 349442
+   "bytes": 349687
   },
   "ugc-photo-video/order-steps": {
    "files": 36,
-   "bytes": 307135
+   "bytes": 307380
   },
   "website/craft": {
    "files": 1681,
-   "bytes": 10980781
+   "bytes": 10993289
   },
   "logo-and-identity/craft": {
    "files": 886,
@@ -665,7 +665,7 @@
   },
   "social-content/craft": {
    "files": 1556,
-   "bytes": 10260455
+   "bytes": 10272287
   },
   "seo-geo/craft": {
    "files": 948,
@@ -673,15 +673,15 @@
   },
   "social-campaigns/craft": {
    "files": 1639,
-   "bytes": 10837265
+   "bytes": 10849097
   },
   "ugc-photo-video/craft": {
    "files": 1469,
-   "bytes": 9947992
+   "bytes": 9959824
   },
   "ugc-photo-video/studies": {
    "files": 981,
-   "bytes": 5492428
+   "bytes": 5493259
   },
   "seo-geo/studies": {
    "files": 828,
@@ -689,7 +689,7 @@
   },
   "website/rules": {
    "files": 30,
-   "bytes": 263914
+   "bytes": 264805
   },
   "social-content/rules": {
    "files": 29,
@@ -13678,9 +13678,9 @@
     "arabic-and-uae.md": [
      "Arabic and the UAE in Blender work",
      "Verified: 2026-12-10 (Blender 5.3).",
-     "137515fa611ae1f7",
+     "7326f842f3827944",
      "craft",
-     4864
+     5086
     ],
     "b4-abstract-loops.md": [
      "Abstract and satisfying loops, geometry-nodes m...",
@@ -13734,23 +13734,23 @@
     "b4-playbook-logo.md": [
      "Playbook: logo sting and 3D type",
      "Verified: 2026-12-14 (read in full; the worked...",
-     "bbe84eebeae86035",
+     "0af48388ffc4cad5",
      "studies",
-     3584
+     3800
     ],
     "b4-playbook-loop.md": [
      "Playbook: abstract and satisfying loop",
      "Verified: 2026-12-14 (read in full; the worked...",
-     "2e5c2ed5bff94bff",
+     "e943997d2efe3c76",
      "craft",
-     3903
+     4100
     ],
     "b4-playbook-product.md": [
      "Playbook: product film (turntable, exploded vie...",
      "Verified: 2026-12-13 (a design from the manual...",
-     "ccb473f7a9e7c98e",
+     "45657605314bd0c5",
      "craft",
-     4850
+     5009
     ],
     "b4-product-films.md": [
      "Product films: turntables, exploded views, stud...",
@@ -13818,65 +13818,65 @@
     "colour-ocio-aces.md": [
      "Colour in OpenColorIO and ACES",
      "Verified: 2026-12-13 (Blender 5.3).",
-     "cafc7ee93e51323f",
+     "a0a790acfcb2558a",
      "craft",
-     6166
+     6376
     ],
     "compositor-keying-masks.md": [
      "Keying, masks and rotoscoping",
      "Verified: 2026-12-10 (Blender 5.3).",
-     "c7a81c16cbf51f4f",
+     "3c6abd2a243db79b",
      "craft",
-     4508
+     4731
     ],
     "compositor-nodes-alpha-math-filters.md": [
      "Compositor nodes: alpha, maths, filters and blurs",
      "Verified: 2026-12-10 (Blender 5.3.1 module).",
-     "496057bc85b16b9f",
+     "ba430a2a2fedb430",
      "craft",
-     9653
+     9861
     ],
     "compositor-nodes-color.md": [
      "Compositor nodes: colour",
      "Verified: 2026-12-10 (Blender 5.3.1 module).",
-     "00d936eec2f3ab04",
+     "cf8c0d5715c0e0f0",
      "craft",
-     10063
+     10275
     ],
     "compositor-nodes-io.md": [
      "Compositor nodes: input and output",
      "Verified: 2026-12-10 (Blender 5.3.1 module).",
-     "1b5820e2bbfe0f3c",
+     "1a546d93af23b8b2",
      "craft",
-     4796
+     4993
     ],
     "compositor-nodes-matte-transform.md": [
      "Compositor nodes: keying, masks and transforms",
      "Verified: 2026-12-10 (Blender 5.3.1 module).",
-     "b6417f698c26cc3c",
+     "d99f2530e2ec9c34",
      "craft",
-     9474
+     9686
     ],
     "cycles-settings-measured.md": [
      "Cycles settings: measured trade-offs and choosing",
      "Verified: 2026-12-14 (bpy 5.3.1, run headless o...",
-     "3f824a8bdd70b751",
+     "70e05afef182cfd6",
      "craft",
-     3842
+     4055
     ],
     "cycles-settings.md": [
      "Cycles settings: every parameter",
      "Verified: 2026-12-10 (Blender 5.3.1 module).",
-     "336ca651a2d405e2",
+     "e769d77bbf3568e2",
      "craft",
-     17935
+     18092
     ],
     "delivery-and-export.md": [
      "Delivery and export",
      "Verified: 2026-12-10 (Blender 5.3).",
-     "1e6149abaae0550d",
+     "db20097d97aba857",
      "craft",
-     5686
+     5908
     ],
     "eevee-and-layer-settings.md": [
      "EEVEE and Cycles view-layer settings",
@@ -13888,44 +13888,44 @@
     "effect-and-modifier-reference.md": [
      "Effect strips and strip modifiers: reference",
      "Verified: 2026-12-10 (Blender 5.3.1 module).",
-     "180fa985fc8be74e",
+     "7271a337f6b68ee5",
      "craft",
-     10782
+     10965
     ],
     "encoding-and-colour-settings.md": [
      "Encoding and colour settings",
      "Verified: 2026-12-10 (Blender 5.3.1 module).",
-     "27554a9760f877cb",
+     "bddc390277322801",
      "craft",
-     8239
+     8438
     ],
     "engine-support.md": [
      "What the finishing engine builds today",
      "Source: `packages/edit/docs/finishing-blender.m...",
-     "06dfc32adf793102",
+     "ef31889d13be1b4d",
      "craft",
-     4147
+     4350
     ],
     "headless-troubleshooting.md": [
      "Headless errors and how to recover",
      "Verified: 2026-12-10 (bpy 5.3.1, Linux containe...",
-     "69e8ace84b9d1035",
+     "56fe5cd1308523e3",
      "craft",
-     7360
+     7549
     ],
     "judging-a-finish.md": [
      "Judging a Blender finish",
      "Verified: 2026-12-10.",
-     "5dcb618c456b3825",
+     "39b2224454d7cc69",
      "craft",
-     5910
+     6110
     ],
     "lens-and-finish-effects.md": [
      "Lens and finish effects",
      "Verified: 2026-12-10 (Blender 5.3).",
-     "895ea27a0eb73cc4",
+     "bc43875376facd63",
      "craft",
-     5617
+     5846
     ],
     "library": {
      "characters": {
@@ -14081,23 +14081,23 @@
       "repos-vehicles-action.md": [
        "Open repositories, add-ons and free assets: veh...",
        "Verified: 2026-12-14 (read in full). Extension...",
-       "c5598bcc894dd8c7",
+       "8aa784d23d65d5f7",
        "studies",
-       8450
+       8658
       ],
       "shooter-style-action.md": [
        "Shooter-style action: flashes, tracers, sparks,...",
        "Verified: 2026-12-14 (read in full; node types...",
-       "e361e269e2b0ffb8",
+       "2dee7499edfae0d8",
        "studies",
-       6235
+       6438
       ],
       "sim-caches-and-cost.md": [
        "Simulation caches, headless baking and cost",
        "Verified: 2026-12-14 (read in full; bpy 5.3.1 p...",
-       "b464f3ff6f287983",
+       "02bca9310d4f207a",
        "studies",
-       6191
+       6395
       ],
       "speed-cues-and-camera.md": [
        "Speed cues, motion blur, shake and speed ramps",
@@ -14146,51 +14146,51 @@
     "playbook-creator.md": [
      "Playbook: creator-style film",
      "Verified: 2026-12-10.",
-     "e6e56b508730db39",
+     "6ce8933c46f40643",
      "craft",
-     3715
+     3914
     ],
     "playbook-generated.md": [
      "Playbook: generated film",
      "Verified: 2026-12-10.",
-     "e57089e1ceda4440",
+     "17db6156ebefdc58",
      "craft",
-     4265
+     4457
     ],
     "playbook-live-action.md": [
      "Playbook: live-action film",
      "Verified: 2026-12-10 (engine note read the same...",
-     "d371c449c7bf83b4",
+     "274e29178e35d47d",
      "craft",
-     4810
+     5008
     ],
     "playbook-motion-led.md": [
      "Playbook: motion-led film",
      "Verified: 2026-12-10.",
-     "b4a1694181e8d4fc",
+     "83a1b542c63ab911",
      "craft",
-     3554
+     3736
     ],
     "playbook-product.md": [
      "Playbook: product film",
      "Verified: 2026-12-10.",
-     "dd89feddc67dfc19",
+     "08434e207a49e7f7",
      "craft",
-     4401
+     4585
     ],
     "python-headless.md": [
      "Python and headless Blender",
      "Verified: 2026-12-10 (Blender 5.3).",
-     "1c00b5034f3d90cd",
+     "1c879ebaeaf858f6",
      "craft",
-     7236
+     7421
     ],
     "python-recipes.md": [
      "Tested recipes: bpy 5.3.1, headless",
      "Verified: 2026-12-10 (bpy 5.3.1 on Python 3.13,...",
-     "c6eea979b6b2abd4",
+     "26181e54149a8d31",
      "craft",
-     7038
+     7216
     ],
     "render-engines-and-cost.md": [
      "Render engines and cost",
@@ -14202,30 +14202,30 @@
     "render-output-settings.md": [
      "Render and output settings",
      "Verified: 2026-12-10 (Blender 5.3.1 module).",
-     "02a2bc13fdef23d7",
+     "488a9ecdf13df4c5",
      "craft",
-     15362
+     15540
     ],
     "repos-and-add-ons.md": [
      "Open repositories, add-ons and free libraries",
      "Verified: 2026-12-13. Licence files were read f...",
-     "3817546d5d00eeb3",
+     "f1e106dfbb943cef",
      "craft",
-     10501
+     10744
     ],
     "repos-b4.md": [
      "Repositories and libraries for product, loops a...",
      "Verified: 2026-12-13 (GitHub search API and sha...",
-     "08e7f504dae5d77d",
+     "ad1d550c2e377927",
      "craft",
-     7433
+     7644
     ],
     "sound-in-blender.md": [
      "Sound inside Blender, and where it leaves",
      "Verified: 2026-12-10 (Blender 5.3).",
-     "1eae757ba056fbfe",
+     "326e3b3ee25b317c",
      "craft",
-     4132
+     4334
     ],
     "sources.md": [
      "Sources",
@@ -14237,16 +14237,16 @@
     "strip-reference.md": [
      "Sequencer strip reference",
      "Verified: 2026-12-10 (Blender 5.3.1 module).",
-     "512eab1be9f0bfaa",
+     "ba3670477c87ed2c",
      "craft",
-     13583
+     13821
     ],
     "three-d-animation-rigging.md": [
      "Animation and rigging: keyframes, curves, const...",
      "Verified: 2026-12-10 (bpy 5.3.1, run headless).",
-     "a3d9897abf151e38",
+     "904c6508a63cd2d5",
      "craft",
-     11282
+     11556
     ],
     "three-d-arabic-text.md": [
      "Arabic and right-to-left text in 3D: shaping, f...",
@@ -14258,30 +14258,30 @@
     "three-d-compositor-handoffs.md": [
      "Compositor hand-offs: passes, camera match, pro...",
      "Verified: 2026-12-10 (bpy 5.3.1, Cycles on the...",
-     "817f31f2de64b25f",
+     "8026296938999f6b",
      "order-steps",
-     12130
+     12375
     ],
     "three-d-geometry-nodes.md": [
      "Geometry nodes: scatter, arrays, procedural mot...",
      "Verified: 2026-12-10 (bpy 5.3.1, run headless).",
-     "5e7dc939eab871ea",
+     "acd9cdce6f5600ad",
      "craft",
-     12103
+     12334
     ],
     "three-d-grease-pencil.md": [
      "Grease pencil: drawn strokes in a 3D scene",
      "Verified: 2026-12-10 (bpy 5.3.1, run headless;...",
-     "dda6c91759cc8214",
+     "532a6b0920a97653",
      "craft",
-     7583
+     7789
     ],
     "three-d-lighting-camera-choosing.md": [
      "Lighting and camera: choosing",
      "Verified: 2026-12-14.",
-     "09a074ce85480500",
+     "b58f8566da7c6a39",
      "craft",
-     1319
+     1460
     ],
     "three-d-lighting-camera.md": [
      "Lighting and camera: product, interior, studio",
@@ -14293,16 +14293,16 @@
     "three-d-marketing.md": [
      "3D for marketing",
      "Verified: 2026-12-10 (Blender 5.3).",
-     "c48400d137f025b4",
+     "f93bd724578701ea",
      "craft",
-     5236
+     5462
     ],
     "three-d-materials.md": [
      "Materials and shader nodes: PBR, glass, metal,...",
      "Verified: 2026-12-10 (bpy 5.3.1, run headless;...",
-     "a7b82b61a7b15ddb",
+     "c2f14554b8e27b9b",
      "craft",
-     9408
+     9613
     ],
     "three-d-modelling.md": [
      "3D modelling: product shapes, bevels, modifiers",
@@ -14314,9 +14314,9 @@
     "three-d-simulations.md": [
      "Simulations: cloth, fluid, particles, and what...",
      "Verified: 2026-12-10 (bpy 5.3.1, run headless o...",
-     "f24d6ecd3e86b9bd",
+     "ab860b2c8b46c442",
      "craft",
-     10666
+     10880
     ],
     "tracking-and-stabilisation.md": [
      "Tracking and stabilising",
@@ -14328,30 +14328,30 @@
     "vse-cutting.md": [
      "Cutting in the sequencer",
      "Verified: 2026-12-10 (Blender 5.3).",
-     "8a241ab86f3935b4",
+     "b5fd090f88742f5e",
      "craft",
-     4641
+     4835
     ],
     "vse-proxies-sync-framerates.md": [
      "Proxies, frame rates and sync",
      "Verified: 2026-12-10 (Blender 5.3).",
-     "edaffc162a633920",
+     "a2ca8e95a018690f",
      "craft",
-     2772
+     2884
     ],
     "vse-versus-resolve-premiere.md": [
      "Blender against Resolve and Premiere",
      "Verified: 2026-12-10 (Blender 5.3; Resolve 21 p...",
-     "9cfd394c0f52daa1",
+     "26e0eb747f39cbdf",
      "craft",
-     4064
+     4276
     ],
     "website-product-hero-scene.md": [
      "Playbook: a product packshot scene for a websit...",
      "Verified: 2026-12-16",
-     "bfae753fa3649c57",
+     "3b775ff64e3313c1",
      "craft",
-     5491
+     5727
     ]
    },
    "business-kit-designer": {
@@ -32411,9 +32411,9 @@
     "easing-and-springs.md": [
      "Easing curves and springs",
      "Read when choosing how a value moves between tw...",
-     "a2c6beac696aa55e",
+     "dc535f1f92b64afe",
      "craft",
-     6052
+     6264
     ],
     "end-cards.md": [
      "End cards: hierarchy, one action, and the time...",
@@ -32453,16 +32453,16 @@
     "in-code.md": [
      "In code: carrying the specification out in a co...",
      "Read when the piece is rendered by a code rende...",
-     "0e6a16facd53bc78",
+     "33996fbe64d0ad44",
      "craft",
-     10346
+     10562
     ],
     "interface-animation.md": [
      "Interface and app walkthrough animation",
      "Read when animating a walkthrough of an app, a...",
-     "dea8c89988270ed3",
+     "49560e95eb13fe2e",
      "craft",
-     8146
+     8388
     ],
     "keying-and-roto.md": [
      "Keying, spill and rotoscoping",
@@ -32474,9 +32474,9 @@
     "kinetic-type.md": [
      "Kinetic typography",
      "Read when the words themselves are the animatio...",
-     "a3b953bff64c0527",
+     "4f8ac0f2df55b8fa",
      "craft",
-     7184
+     7468
     ],
     "logo-reveals.md": [
      "Logo reveals and brand stings",
@@ -32488,9 +32488,9 @@
     "measuring-a-render.md": [
      "Measuring a render",
      "Verified: 2026-12-14",
-     "ad82099da95e678b",
+     "231598f116567abb",
      "craft",
-     9964
+     10148
     ],
     "method-arabic-and-gulf.md": [
      "The method for Arabic and right-to-left motion",
@@ -32509,9 +32509,9 @@
     "method-type.md": [
      "The method for kinetic type",
      "Verified: 2026-12-14",
-     "ed5a8bfabd78d3ff",
+     "e01c00cdd4678fac",
      "craft",
-     9786
+     10026
     ],
     "method.md": [
      "The method for motion and type",
@@ -32551,30 +32551,30 @@
     "product-and-hook-frame.md": [
      "The product, and the hook frame",
      "Verified: 2026-12-14",
-     "0922fba2498a8e49",
+     "be7f998c2f315b0d",
      "craft",
-     7796
+     8055
     ],
     "recipes-hook-product.md": [
      "Recipes: hooks and product shots",
      "Verified: 2026-12-16",
-     "e8342f2187a74b6d",
+     "086b1d0670da0ac8",
      "craft",
-     6215
+     6424
     ],
     "recipes-proof-list-offer.md": [
      "Recipes: proof, lists, prices and offers",
      "Verified: 2026-12-16",
-     "16e434e44ab001d1",
+     "84713e131313ef70",
      "craft",
-     5799
+     6026
     ],
     "recipes-transition-end-arabic.md": [
      "Recipes: transitions, end cards and Arabic type",
      "Verified: 2026-12-16",
-     "3138e6ec3b84be42",
+     "ecca3f2febb90cf1",
      "craft",
-     7098
+     7291
     ],
     "recipes.md": [
      "Shot recipes: pick one by job",
@@ -32600,16 +32600,16 @@
     "restraint.md": [
      "Restraint: what not to animate, and motion levels",
      "Read when the brand is serious, when a piece lo...",
-     "096e55324bcd8c48",
+     "6b4dd17c4a1a2705",
      "craft",
-     7239
+     7439
     ],
     "sample-patterns.md": [
      "Sample patterns: animation and motion graphics",
      "Verified: 2026-12-10",
-     "a2b20f435cccca80",
+     "a69fadc683dd8b20",
      "craft",
-     6682
+     6938
     ],
     "scoring-sheet.md": [
      "Scoring sheet for a motion specification or a r...",
@@ -32656,9 +32656,9 @@
     "tool-canvas-svg-webgl.md": [
      "Canvas 2D, SVG and WebGL with GLSL: drawing fra...",
      "Read when a piece, or part of one, is drawn wit...",
-     "c2765a44222ea22b",
+     "8248272be7cad9db",
      "craft",
-     12373
+     12665
     ],
     "tool-ffmpeg-assembly.md": [
      "FFmpeg and editly: cutting, assembly, sound and...",
@@ -32670,9 +32670,9 @@
     "tool-hyperframes.md": [
      "HyperFrames: HTML rendered to video",
      "Read when the piece is built in HyperFrames (th...",
-     "874fe3b3fa1c1ee5",
+     "fdf5e352d43948f8",
      "craft",
-     14816
+     15057
     ],
     "tool-lottie-rive.md": [
      "Lottie and Rive: ready-made animation inside a...",
@@ -32705,9 +32705,9 @@
     "tracking-and-repair.md": [
      "Tracking, stabilising, clean plates and repair",
      "Verified: 2026-12-14",
-     "d4c5e4f67fc6886a",
+     "de0c5318e719ed4c",
      "craft",
-     6675
+     6965
     ],
     "transitions.md": [
      "Transitions between scenes",
@@ -32719,16 +32719,16 @@
     "transparency-and-delivery.md": [
      "Transparency and delivery of motion elements",
      "Read when a motion element must carry alpha (a...",
-     "3706be26c33a1647",
+     "2a0c997bd5b15903",
      "craft",
-     5579
+     5862
     ],
     "two-candidates.md": [
      "Choosing between two motion pieces",
      "Verified: 2026-12-14",
-     "b45119e1a796de8b",
+     "5ab1a8c4ad8c94d1",
      "craft",
-     5928
+     6184
     ],
     "type-led-pieces.md": [
      "Type-led pieces and two languages as one system",
@@ -43651,9 +43651,9 @@
     "placeable.md": [
      "Web page build: the gates and the blocks",
      "Generated by `npm run gen` from the block catal...",
-     "7199ef10864a7029",
+     "a582f0ae09092c3b",
      "rules",
-     25925
+     26816
     ],
     "scene.md": [
      "Web blocks: scene",
@@ -43665,9 +43665,9 @@
     "scroll.md": [
      "Web blocks: scroll",
      "Generated by `npm run gen`. Do not edit by hand.",
-     "f508cdf44d7c3db4",
+     "f37cfcd7a2775c7b",
      "craft",
-     718
+     866
     ],
     "shaders.md": [
      "Web blocks: shaders",

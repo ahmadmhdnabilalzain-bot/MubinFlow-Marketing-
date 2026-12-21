@@ -46,9 +46,11 @@ const HOW = 'Apply every rule and signed fact below to each concept by '
   + 'flatten its ambition: code refuses the concept if the headline or '
   + 'lead loses more than 30% of its content words. A status mark '
   + '(Live, Coming soon) goes in its own badge field (`status`), never '
-  + 'into the headline. Return the concepts, each with `changes`: a list '
-  + 'of {field, was, now, rule}; a concept with no fault has an empty '
-  + 'list.';
+  + 'into the headline. Return {"concepts": [...]}, each concept with '
+  + '`changes`: a list of {field, was, now, rule}; a concept with no fault '
+  + 'has an empty list. Mark `narrow: true` and `narrowWhy` on a concept '
+  + 'whose idea is only a list of sectors, a language or a feature, not '
+  + 'a big idea of its own: the director\'s team may rewrite it.';
 
 /** The editor task. `rules`: the existing rule texts, as data (a string
  * or a list); `facts`: the signed facts (suite record, brand, footer). */

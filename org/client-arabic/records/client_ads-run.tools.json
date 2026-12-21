@@ -1,0 +1,111 @@
+{
+ "version": 1,
+ "tier": "tools",
+ "subject": "client:ads-run",
+ "textHash": [
+  "d345d1f1df9cfd8c1b8b7cdb52b2611d115ea8e4c8c876e46c24",
+  "68cdd952529e"
+ ],
+ "lines": [
+  {
+   "id": "client.ads-run.warning",
+   "ar": [
+    "صُرف مبلغ {spent} درهم من مبلغ {cap} درهم وافقتم ",
+    "عليه. تتوقف الحملات تلقائيًا عند هذا المبلغ ولا ",
+    "يُصرف شيء فوقه."
+   ],
+   "en": [
+    "Your ads have spent AED {spent} of the AED {cap} ",
+    "you approved. They pause by themselves at that ",
+    "amount; nothing goes beyond it."
+   ]
+  },
+  {
+   "id": "client.ads-run.days",
+   "ar": [
+    "انتهت أيام إعلانات {name} وعددها {days} وتوقفت. ",
+    "صُرف مبلغ {spent} درهم من مبلغ {total} درهم محدد."
+   ],
+   "en": [
+    "Your {name} ads have finished their {days} days and ",
+    "are paused. They spent AED {spent} of the AED ",
+    "{total} set."
+   ]
+  },
+  {
+   "id": "client.ads-run.unreadable",
+   "ar": [
+    "لم نتمكن من قراءة ما صرفته إعلانات {name}، ",
+    "فأوقفناها لحماية ميزانيتكم. نعمل على إصلاح ذلك ",
+    "وسنخبركم قبل أن تعود."
+   ],
+   "en": [
+    "We could not read what your {name} ads spent, so we ",
+    "paused them to keep your budget safe. We are fixing ",
+    "it and will tell you before they start again."
+   ]
+  },
+  {
+   "id": "client.ads-run.early",
+   "ar": [
+    "هذه المنصة لا تستطيع الالتزام بمبلغ إجمالي بنفسها، ",
+    "فنوقفها حين قد يتجاوز يوم آخر المبلغ."
+   ],
+   "en": [
+    "This platform cannot hold a total by itself, so we ",
+    "stop it when one more day could pass the amount."
+   ]
+  },
+  {
+   "id": "client.ads-run.paused",
+   "ar": [
+    "توقفت إعلانات {name}: صُرف مبلغ {spent} درهم من ",
+    "مبلغ {total} درهم وافقتم عليه. لن يُصرف شيء ",
+    "آخر.{early}"
+   ],
+   "en": [
+    "Your {name} ads have paused: they spent AED {spent} ",
+    "of the AED {total} you approved. Nothing more is ",
+    "spent.{early}"
+   ]
+  }
+ ],
+ "date": "2026-12-21",
+ "tools": [
+  {
+   "tool": "hunspell",
+   "version": "Hunspell 1.7.2, ar_AE dictionary 7aeb03467039",
+   "ran": true,
+   "findings": 0
+  },
+  {
+   "tool": "languagetool",
+   "version": "LanguageTool 6.6",
+   "ran": true,
+   "findings": 1
+  },
+  {
+   "tool": "camel",
+   "version": [
+    "camel-tools 1.6.0; morphology-db-msa-r13 0.4.0, ",
+    "disambig-mle-calima-msa-r13 0.2.5, ",
+    "dialectid-model26 1.1.2"
+   ],
+   "ran": true,
+   "findings": 0
+  }
+ ],
+ "findings": [
+  {
+   "tool": "languagetool",
+   "line": "client.ads-run.early",
+   "excerpt": "لا تستطيع",
+   "message": [
+    "grammar_0010_jazem_la_nahia: الفعل المضارع بعد \"لا ",
+    "الناهية\" يأتي مجزوما. أتقصد؟ \"لا تستطع\""
+   ],
+   "fix": "لا تستطع",
+   "clearedBecause": "misfire: a negation (you cannot), not a ban"
+  }
+ ]
+}

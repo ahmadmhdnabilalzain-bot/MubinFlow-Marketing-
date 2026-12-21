@@ -9,6 +9,12 @@ shadow. The nodes themselves are in compositor-nodes-io.md and
 compositor-nodes-alpha-math-filters.md; keying and tracking are in
 compositor-keying-masks.md and tracking-and-stabilisation.md.
 
+Fits: what a 3D render must hand to the compositor and the grader: passes, a
+multi-layer EXR, camera numbers that match a plate, and a product rendered
+into live footage.
+
+Not for: the nodes themselves, which are in the compositor-nodes files.
+
 ## Passes on 5.3.1
 
 - View-layer pass switches [S40]: combined, z, vector, position,

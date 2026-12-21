@@ -7,6 +7,7 @@ import { mountBlock, type Builder } from "@rt/scenes/mount";
 import type { Adapter } from "../core";
 import { need, settle } from "./util";
 import { stage } from "./stage";
+import { withStage } from "./dress";
 
 interface Fx { render: (dt: number) => void; size: (w: number, h: number) =>
   void; dispose: () => void }
@@ -29,8 +30,8 @@ export function gradeLut(size = 33): Lut3D {
 
 const build: Builder<Opts> = async (ctx, o) => {
   const { renderer } = ctx;
-  const st = await stage(ctx, o.url);
-  const fx = await o.dress(ctx, st.scene, st.camera, st.radius);
+  const { st, fx } = await withStage(() => stage(ctx, o.url),
+    (s) => o.dress(ctx, s.scene, s.camera, s.radius));
   const dir = ctx.rtl ? -1 : 1;
   return {
     draw: (f) => {

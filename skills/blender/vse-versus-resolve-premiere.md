@@ -9,6 +9,12 @@ reserve for a film type a test shows Blender cannot finish
 (`LEDGER.md` 4bv). This file states the limits plainly so the call
 is made on evidence.
 
+Fits: deciding whether a film can be finished in Blender or must go to another
+tool.
+
+Not for: buying Resolve Studio or Adobe; the owner's ruling is that Blender is
+the editor and free Resolve stays in reserve.
+
 ## What Blender does as well as or better than they do
 
 - Everything computed: 3D, particles, true motion blur, depth of

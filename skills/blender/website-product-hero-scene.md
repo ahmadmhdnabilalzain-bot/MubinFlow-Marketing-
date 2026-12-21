@@ -2,6 +2,12 @@
 
 Verified: 2026-12-16
 
+Fits: a website order that must show a real object whose exact shape has to
+hold: a client's own product or packshot.
+
+Not for: hero and section pictures, which are made by the picture service;
+this is the only website use of Blender.
+
 ## Trigger
 
 A website order must show a real object whose exact shape has to hold:

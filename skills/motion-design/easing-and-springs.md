@@ -9,6 +9,12 @@ the speed check and the choice rule.
 
 Verified: 2026-12-06
 
+Fits: choosing how a value moves between two numbers: the curve library,
+springs, the speed check and the choice rule.
+
+Not for: the three standard title curves, which are in video-editing `motion-
+numbers.md`.
+
 ## Reading a curve
 
 A cubic Bezier easing is written `cubic-bezier(x1, y1, x2, y2)`.

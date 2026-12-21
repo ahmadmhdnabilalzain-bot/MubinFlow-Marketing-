@@ -9,6 +9,11 @@ Each line is `name` (type; RNA default; hard range) then enum choices after a
 bar, then Blender's own description. Defaults are those of a fresh scene in bpy
 5.3.1, which can differ from what the interface or an operator sets [S40].
 
+Fits: looking up a `scene.render` or image-format setting, including the
+compositor and sequencer switches.
+
+Not for: choosing a delivery spec, which is delivery-and-export.md.
+
 ## Notes
 
 - `use_compositing` and `use_sequencer` default on: a render runs the

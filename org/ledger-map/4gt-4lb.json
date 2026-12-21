@@ -46,13 +46,13 @@
   {
     "id": "4gx",
     "class": "rule",
-    "grade": "partial",
+    "grade": "enforced",
     "evidence": [
-      "tools/rules-u03.test.mjs 4gx ratchet"
-    ],
-    "fix": [
-      "Fit and misfit lines: motion catalogue 17 and Blender 46 files",
-      "still lack them; the numbers may only fall."
+      "tools/rules-u03.test.mjs",
+      "test: 4gx: the motion catalogue: no new file lacks a fit and",
+      "test: misfit line; 4gx: the Blender genres: no new file lacks a",
+      "test: fit and misfit line; 4gx: a technique with no misfit line",
+      "test: is found"
     ]
   },
   {

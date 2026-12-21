@@ -10,6 +10,12 @@ video-editing `motion-and-titles.md`, `motion-numbers.md` and
 `arabic-titles.md`. Spine: [method.md](method.md). Numbers marked
 [judgment] elsewhere stay so here.
 
+Fits: reasoning about animated words: a hook, a quote, a figure, a spoken line
+or a title over footage.
+
+Not for: the recipes, sizes and Arabic rules, which stay in kinetic-type.md,
+type-led-pieces.md and the video-editing files it names.
+
 ## The one law: type is read, not watched
 
 Everything animated on a word costs the viewer reading time unless it

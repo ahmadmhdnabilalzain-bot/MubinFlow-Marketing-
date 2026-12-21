@@ -1,0 +1,40 @@
+{
+  "en": {
+    "reach": "people reached",
+    "clicks": "clicks",
+    "results": "results",
+    "fresh": "new",
+    "up": "up {c}%",
+    "down": "down {c}%",
+    "bit": "{now} {label} (before {was}; {delta})",
+    "gap": [
+      " Where earlier figures are missing, we show ",
+      "none."
+    ],
+    "report": [
+      "Your first month of ads is complete ({from} ",
+      "to {to}). Spent AED {spent} of the AED ",
+      "{approved} you approved. This month beside ",
+      "the 30 days before we started: {lines}{gap} ",
+      "These are the figures each platform ",
+      "reports.{roi}"
+    ]
+  },
+  "ar": {
+    "reach": "أشخاص وصلنا إليهم",
+    "clicks": "نقرات",
+    "results": "نتائج",
+    "fresh": "جديد",
+    "up": "ارتفاع {c}%",
+    "down": "انخفاض {c}%",
+    "bit": "{now} {label} (قبل {was}؛ {delta})",
+    "gap": " حيث تغيب أرقام سابقة، لا نعرض شيئًا.",
+    "report": [
+      "اكتمل شهركم الأول من الإعلانات ({from} إلى ",
+      "{to}). صُرف مبلغ {spent} درهم من مبلغ ",
+      "{approved} درهم الذي وافقتم عليه. هذا الشهر ",
+      "مقابل 30 يومًا قبل أن نبدأ: {lines}{gap} هذه ",
+      "هي الأرقام كما تعلنها كل منصة.{roi}"
+    ]
+  }
+}

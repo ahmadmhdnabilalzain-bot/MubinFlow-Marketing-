@@ -10,6 +10,11 @@ accept the display name and list the valid choices in the error when wrong
 [S40]. Defaults below are the socket defaults of a new node; the list after
 `of` is the choice set [S40].
 
+Fits: input, output and utility nodes, and the file output node.
+
+Not for: colour nodes, alpha, maths and filter nodes, or keying and transform
+nodes, which have their own compositor-nodes files.
+
 ## Notes
 
 - Since 5.3 the default compositor tree is Group Input to Group Output with no

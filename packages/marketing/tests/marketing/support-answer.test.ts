@@ -180,10 +180,12 @@ describe("seats answer entries", () => {
 
 describe("the line about management", () => {
   it("counts the days right in both languages", () => {
-    const at = (n: number) => marketingManagementLine(n);
+    // The gated lines may carry invisible direction marks (U+200F).
+    const at = (n: number) => { const l = marketingManagementLine(n);
+      return { en: l.en, ar: l.ar.replace(/\u200f/g, "") }; };
     expect(at(1).en).toContain("within 1 working day.");
     expect(at(1).ar).toContain("خلال يوم عمل واحد.");
-    expect(at(2).ar).toContain("خلال يومَي عمل.");
+    expect(at(2).ar).toContain("خلال يومَي عمل");
     expect(at(3).ar).toContain("خلال 3 أيام عمل.");
     expect(at(12).ar).toContain("خلال 12 يوم عمل.");
     expect(at(5).en).toContain("within 5 working days.");

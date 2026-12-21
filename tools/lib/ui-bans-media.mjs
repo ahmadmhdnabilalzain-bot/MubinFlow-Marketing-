@@ -50,18 +50,27 @@ const GL_USE = new RegExp([
 const OFF_SCREEN = new RegExp(['IntersectionObserver', 'visibilitychange',
   'document\\.hidden', 'visibilityState', 'useInView', 'webgl-budget',
   'frameloop\\s*=\\s*["{\']*demand'].join('|'));
+// The second argument may be a number or a ternary of numbers, as in
+// `Math.min(env.dpr, phone ? 1.5 : 2)`; the highest branch is the cap.
+const NUM = '\\d(?:\\.\\d+)?';
 const DPR_CAP = new RegExp([
-  'Math\\.min\\([^)]*(?:devicePixelRatio|dpr)[^)]*,'
-    + '\\s*(\\d(?:\\.\\d+)?)\\s*\\)',
+  'Math\\.min\\([^)]*(?:devicePixelRatio|dpr)[^)]*,\\s*'
+    + `((?:[^,:?()]+\\?\\s*)?${NUM}(?:\\s*:\\s*${NUM})?)\\s*\\)`,
   'dpr\\s*=\\s*\\{\\s*\\[\\s*[\\d.]+\\s*,\\s*(\\d(?:\\.\\d+)?)\\s*\\]',
   'webgl-budget'].join('|'));
+// A capability probe, `!!(c.getContext("webgl2") || c.getContext("webgl"))`,
+// draws nothing: it only asks whether WebGL exists, so it is no use.
+const PROBE = new RegExp('!!\\(\\s*[\\w.$]+\\.getContext\\(\\s*["\'`]'
+  + 'webgl2["\'`]\\s*\\)\\s*\\|\\|\\s*[\\w.$]+\\.getContext\\('
+  + '\\s*["\'`]webgl["\'`]\\s*\\)\\s*\\)', 'g');
+const blank = (m) => m.replace(/[^\n]/g, ' ');
 const REDUCED = new RegExp('prefers-reduced-motion|useReducedMotion'
   + '|reducedMotion|webgl-budget');
 
 // 4sh 67 and the 4sh ruling: pause off screen, DPR cap 2, reduced-motion
 // fallback. A shared `webgl-budget` helper counts as all three.
 export function webglBudget({ text }) {
-  const m = GL_USE.exec(text);
+  const m = GL_USE.exec(text.replace(PROBE, blank));
   if (!m) return [];
   const at = lineIndex(text)(m.index);
   const out = [];
@@ -69,7 +78,8 @@ export function webglBudget({ text }) {
     out.push({ line: at, why: 'WebGL not paused off screen or when hidden' });
   }
   const cap = DPR_CAP.exec(text);
-  const level = cap && +(cap[1] ?? cap[2] ?? 2);
+  const nums = cap && (cap[1] ?? cap[2] ?? '2').match(/\d(?:\.\d+)?/g);
+  const level = nums ? Math.max(...nums.map(Number)) : 0;
   if (!cap || level > 2) {
     out.push({ line: at, why: 'WebGL without a device pixel ratio cap of 2' });
   }
