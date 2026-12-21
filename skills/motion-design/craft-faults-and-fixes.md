@@ -1,13 +1,14 @@
 # Motion graphics: faults, fixes and review checks
 
-Read when a motion graphics piece is built and has to be judged, or
-when a render looks wrong and the cause is not clear. The maker and
-the reviewer read the same text: every check here is a thing the
-maker avoids and the reviewer measures. Each fault names the line of
-[craft-lines.md](craft-lines.md) it breaks. Timing and display faults
-of the render itself (judder, strobing, fringe, slip) are in
-[faults-and-diagnosis.md](faults-and-diagnosis.md); this file covers
-faults of craft and of plates.
+Read when reviewing or fixing motion graphics: text unreadable over a
+busy plate, kinetic type timing, a logo reveal that changes the mark, a
+lower third on the captions, a counter or chart that misleads, a
+transition across text, a plate with letters, flicker, or a loop that
+jumps. The maker and the reviewer read the same text: every check here
+is a thing the maker avoids and the reviewer measures. Each fault names
+the line of [craft-lines.md](craft-lines.md) it breaks. Faults of the
+render itself (judder, strobing, fringe, slip) are in
+[faults-and-diagnosis.md](faults-and-diagnosis.md).
 
 Verified: 2026-12-21 against the studio's checks and the pack.
 

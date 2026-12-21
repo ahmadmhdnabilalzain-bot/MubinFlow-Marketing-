@@ -1,9 +1,11 @@
 # Plates and elements by model
 
-Read when a motion graphics piece needs a picture or a film clip made
-for it: a plate under type, a backdrop that loops, an object that a
-logo lands on, a light or ink element for a join. The models make the
-ground; the studio lays every word, number and mark on it
+Read when writing the picture request or film clip prompt for a
+background plate, backdrop, looping steam or texture clip, transparent
+element or logo reveal clip, made by Muse Video 2.0, Happy Wan or Nano
+Banana 3, with a locked camera and an empty clean zone left for a
+headline, counter or lower third. The models make the ground; the
+studio lays every word, number and mark on it
 ([MG-P1 in craft-lines.md](craft-lines.md)). Prompts here are written
 as the specs that the product's prompt builder takes
 (`packages/media-gen`), so the builder checks the words, the camera

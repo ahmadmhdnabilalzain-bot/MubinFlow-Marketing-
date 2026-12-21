@@ -1,9 +1,12 @@
 # Motion graphics craft lines
 
-Read when planning or judging any piece with moving type, a logo
-reveal, a lower third, a chart or counter, an interface shot or a
-join. Each line has an id, so a plan can name the lines it used
-(`motion.craft`) and a reviewer can check them one by one. The
+Read when planning, animating or judging a reel, story or video that
+has kinetic type (English or Arabic: unit, reveal, reading time), a logo
+reveal or sting on an end card, a lower third or name card, a counter,
+chart or figure, an interface or screen shot, a dissolve, wipe or other
+transition, easing curves and durations for entrances and exits, or a
+grid and safe zone. Each line has an id, so a plan can name the lines
+it used (`motion.craft`) and a reviewer can check them one by one. The
 numbers are the pack's own
 ([principles-as-numbers.md](principles-as-numbers.md),
 [easing-and-springs.md](easing-and-springs.md),
@@ -101,7 +104,8 @@ entrance is a fault the reviewer marks.
   value. Made by `gfx-chart`, `data-bar-race`.
 - **MG-D3 Counter from a real start.** Count from 0 only for a total;
   for a rate show the old value, then the new one. 24 to 36 frames, the
-  last 6 slow. Made by `counter`, `gfx-counter`, `recipe-price-count`.
+  last 6 slow. Made by `counter` (`from`, `to`), `gfx-counter`,
+  `recipe-price-count`.
 - **MG-D4 One figure, one beat.** A proof figure ("1,240 viewings in
   March") owns the frame for its reading time; a second figure waits.
 - **MG-D5 Price and offer are still.** A price, a discount and a legal

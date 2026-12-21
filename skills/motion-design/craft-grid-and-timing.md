@@ -1,11 +1,14 @@
 # Grids and timing for moving graphics
 
-Read when laying out a motion piece: where each element sits on the
-frame, how big it is, and when it comes and goes. It turns the lines
-MG-G1 to MG-G5, MG-E1 to MG-E5 and MG-K3 in
-[craft-lines.md](craft-lines.md) into frames and pixels for each format.
-Safe zones per platform are in [platform-specs](../platform-specs/SKILL.md);
-the 9:16 numbers below are the ones the studio uses.
+Read when laying out a vertical reel or story: where the hook, the
+product and the call to action go inside the safe zone, type sizes,
+margins and spacing steps, the profile grid crop, Arabic right-to-left
+layout, and when each element enters and how long it stays. It turns
+the lines MG-G1 to MG-G5, MG-E1 to MG-E5 and MG-K3 in
+[craft-lines.md](craft-lines.md) into frames and pixels for each
+format. Safe zones per platform are in
+[platform-specs](../platform-specs/SKILL.md); the 9:16 numbers below
+are the ones the studio uses.
 
 Verified: 2026-12-21 against the studio's canvas and safe zone.
 Numbers marked [judgment] are starting points a frame check may move.
@@ -73,7 +76,8 @@ right edge ([MG-G3](craft-lines.md)). For a bilingual piece choose
 the language of the audience first: its block is larger and earlier, the
 other is smaller and 6 to 12 frames later. Numbers keep the digits of
 the approved copy; do not convert between Western and Arabic-Indic
-digits unless the copy does ([MG-D1](craft-lines.md)). Animations that
+digits unless the copy does ([MG-D1](craft-lines.md)); `counter`
+takes `digits`: western or eastern. Animations that
 have a direction (a wipe, an underline, a lower third, a progress bar)
 mirror for Arabic. An icon that shows time passing or a chart axis does
 not mirror.
