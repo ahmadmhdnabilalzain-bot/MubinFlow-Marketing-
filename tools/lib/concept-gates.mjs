@@ -3,6 +3,8 @@
 // each submission (make-concept-run.mjs) and `tools/concept-gates.mjs`
 // runs on a stored submission, with no model call. One list, so the two
 // can never differ. Pure: nothing here runs a model or writes a file.
+import fs from 'node:fs';
+import { wholeOfferFaults } from './concept-whole-offer.mjs';
 import { keptProblems, docProblems } from './make-concept.mjs';
 import { producedFaults } from './make-facts.mjs';
 import { suiteRecordOf } from './visual-flow-council.mjs';
@@ -40,6 +42,22 @@ export function conceptDistinctFaults(order, body, read = readText) {
     adj.length > 0 ? undefined : conceptFingerprint(approved), adj);
 }
 
+/** The whole-offer rule (4xr) on the order's approved concepts: all of
+ * them, or only the ids `order.wholeOffer.ids` names (concepts the owner
+ * kept stay as they are). The product features are the order's data. */
+export function wholeOfferGate(order, body) {
+  const suite = suiteRecordOf(order);
+  if (!suite) return [];
+  let features = {};
+  try {
+    features = JSON.parse(fs.readFileSync(order.productFeatures?.file,
+      'utf8')).features ?? {};
+  } catch { /* none recorded: the other checks still run */ }
+  const ids = order.wholeOffer?.ids;
+  return approvedOf(body).filter((c) => !ids || ids.includes(c.id))
+    .flatMap((c) => wholeOfferFaults(c, suite, features));
+}
+
 /** Every fault of the document `body` against the order: the kept five
  * (`kept`), the flow's design, signed-fact and review rules, then the
  * record of the uploads and the talk of the agent's own tools. `m`: the
@@ -52,5 +70,6 @@ export function conceptGateFaults(m, order, body, kept) {
     ...docProblems(body, order, suiteRecordOf(order)),
     ...producedFaults(m, order, body), ...conceptAmbitionFaults(body),
     ...elementAskFaults(approvedOf(body), order),
-    ...conceptDistinctFaults(order, body)];
+    ...conceptDistinctFaults(order, body),
+    ...wholeOfferGate(order, body)];
 }

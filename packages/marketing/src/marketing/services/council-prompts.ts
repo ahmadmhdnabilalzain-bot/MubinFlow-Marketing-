@@ -60,7 +60,14 @@ export const FAMILY_RULE = [
   "fact the concept carries, never the whole of its idea. The family's",
   "count of sectors is a fact for the page, not a picture to build the",
   "hero on: a concept whose hero is an N-part object standing for the N",
-  "sectors shares its idea with any other that does the same."].join(" ");
+  "sectors shares its idea with any other that does the same.",
+  "Whole offer (4xr): a statement is the angle of a concept, never its",
+  "scope. The headline, central idea and message speak for every product",
+  "the brief lists; a feature found in one product is never credited to",
+  "the family; each hero note and proof line names the product it comes",
+  "from; the first screen names every coming-soon product or shows",
+  '"+N coming soon". Concepts differ by idea, visual world, story.'
+].join(" ");
 
 const data = (name: string, text: string) =>
   `[DATA ${name}]\n${text.split("[END DATA]").join("[END DATA (quoted)]")}`
