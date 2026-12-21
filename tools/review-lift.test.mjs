@@ -65,3 +65,16 @@ test('the loop holds the sign-off unless lifted, and records the lift',
     assert.equal(at(step({ artifact: 'website-concept' })).held, true);
     assert.equal(at(step({ version: 10 })).held, true);
   });
+
+test('a caller that names no run folder or job stays held', () => {
+  assert.equal(liftFor(real, step({ runsDir: undefined })), null);
+  assert.equal(liftFor(real, step({ jobNumber: 'task-id' })), null);
+});
+
+test('the runner and the host pass the step the lift is matched on', () => {
+  const read = (f) => fs.readFileSync(path.join(REPO, f), 'utf8');
+  assert.match(read('packages/runner/src/runner.ts'),
+    /version: t\.version,[\s\S]{0,160}runsDir: cfg\.liftStep\?\.runsDir/);
+  assert.match(read('tools/lib/make-host.mjs'),
+    /liftStep: \{ jobNumber: spec\.jobNumber, runsDir: spec\.runsDir \}/);
+});

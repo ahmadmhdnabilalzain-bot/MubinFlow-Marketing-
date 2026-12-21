@@ -31,6 +31,8 @@ const names = (e, step) => e?.lifted_by === 'owner' && said(e.date)
 
 /** The loop record of a step already run under this lift. */
 function spent(step, e) {
+  // no run folder: whether it was used cannot be known, so it was
+  if (!step.runsDir) return true;
   try {
     const rec = JSON.parse(fs.readFileSync(path.join(step.runsDir,
       `${step.artifact}-${step.agent}-sign-off.loop.json`), 'utf8'));

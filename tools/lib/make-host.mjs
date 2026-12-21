@@ -191,6 +191,7 @@ export async function runStep(w, spec, deps = {}) {
     session,
     limits: deps.limits ?? LIMITS, sink, services: SERVICES,
     ...(spec.shared ? { shared: spec.shared } : {}),
+    liftStep: { jobNumber: spec.jobNumber, runsDir: spec.runsDir },
     ...(deps.loop ? { loop: deps.loop } : {}),
     ...(deps.jobsRoot ? { jobsRoot: deps.jobsRoot } : {}) });
   const tools = w.tools.forRun({ client: w.client, agent: spec.agent,
