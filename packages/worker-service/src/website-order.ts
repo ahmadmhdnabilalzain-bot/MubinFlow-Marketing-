@@ -7,12 +7,13 @@
 // stops a closed order's flow by marking its record `closed`. Every
 // change of stage queues one plain message. Paid steps ask the spend
 // rule first; a refusal holds the step and asks the client to pay.
-import { dateAfter, queueClientMessage } from "./client-messages";
+import { queueClientMessage } from "./client-messages";
 import { runSlot, type JobEnv, type JobRan } from "./jobs";
 import type { JobRow } from "./jobs-table";
 import {
-  daysFor, isClientStep, isHeldStep, PAID_STEPS, stretch,
+  isClientStep, isHeldStep, PAID_STEPS, stretch,
 } from "./order-steps";
+import { noteStepTime, timeLeft } from "./order-timing";
 import type { WebsiteOrderPorts } from "./types";
 import * as say from "./order-texts";
 import type { JobResult, OrderState } from "./types";
@@ -30,7 +31,9 @@ const MAX_STEPS = 12;
 export type OrderKind = { record: string; ports: WebsiteOrderPorts;
   isClient: (step: string) => boolean; paid: readonly string[];
   /** The words the client reads; absent: the website's own. */
-  words?: Pick<typeof say, "working" | "needsYou" | "finished"> };
+  words?: Pick<typeof say, "working" | "needsYou" | "finished">;
+  /** Milliseconds now, for timing a step; absent: the real clock. */
+  now?: () => number };
 
 const tell = (e: JobEnv, client: string, key: string, at: string,
   kind: string, w: say.Words, link?: string) =>
@@ -61,15 +64,15 @@ async function announce(e: JobEnv, k: OrderKind, client: string,
     return;
   }
   if (k.isClient(st.step)) {
-    const by = dateAfter(at, 1 + daysFor(stretch(st.ahead ?? [])));
+    const time = await timeLeft(e, stretch(st.ahead ?? []));
     await tell(e, client, key, at, "stage",
-      (k.words ?? say).needsYou(st.step, by),
+      (k.words ?? say).needsYou(st.step, time),
       await linkOf(e, client, st.step));
     return;
   }
-  const by = dateAfter(at, daysFor(stretch([st.step, ...(st.ahead ?? [])])));
+  const time = await timeLeft(e, stretch([st.step, ...(st.ahead ?? [])]));
   await tell(e, client, key, at, "stage",
-    (k.words ?? say).working(st.step, by));
+    (k.words ?? say).working(st.step, time));
 }
 
 /** A paid step is held until the spend rule lets it through. */
@@ -85,8 +88,7 @@ async function guarded(e: JobEnv, k: OrderKind, client: string,
     }
     if (!m.ok) {
       await tell(e, client, `order/${order}/payment/${step}`, at, "stage",
-        (k.words ?? say).needsYou("payment", dateAfter(at,
-          1 + daysFor([step]))));
+        (k.words ?? say).needsYou("payment", await timeLeft(e, [step])));
       return { ok: false, code: "not-connected", message: m.reason };
     }
   }
@@ -132,11 +134,14 @@ async function one(e: JobEnv, row: JobRow, k: OrderKind, client: string,
       return;
     }
     await e.records.put(k.record, rk, rec);
+    const t0 = (k.now ?? Date.now)();
     const ran = await runSlot(e, row, client, `${order}:${st.step}`,
       `${k.record}:${order}`, at, zone, () =>
         guarded(e, k, client, order, st.step, at));
     if (ran) out.push(ran);
     if (ran?.state !== "done") return;
+    await noteStepTime(e, client, order, st.step,
+      ((k.now ?? Date.now)() - t0) / 60_000, at);
   }
 }
 

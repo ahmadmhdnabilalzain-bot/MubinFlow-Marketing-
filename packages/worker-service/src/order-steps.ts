@@ -1,5 +1,5 @@
 // The website order's steps as the client meets them: who moves each,
-// how long an automatic one takes, and what the client is told in plain
+// what the client is told in plain
 // words, in English and in Arabic. Step names are the flow's own
 // (tools/visual-flow.mjs `next`); no name or number reaches the client.
 import { marketingClientLine } from "@payroll/contract";
@@ -22,19 +22,18 @@ export const CLIENT_STEPS: Readonly<Record<string, Words>> = {
   "launch": say("step.launch"),
 };
 
-/** Automatic steps: what they make, and days they take. */
-export const AUTO_STEPS: Readonly<Record<string, Words & { days: number }>> =
-{
-  "floor-guidelines": { days: 1, ...say("auto.floor-guidelines") },
-  "council-record": { days: 1, ...say("auto.council-record") },
-  "website-concept": { days: 2, ...say("auto.website-concept") },
-  "concept-preview": { days: 1, ...say("auto.concept-preview") },
-  "website-concept-pictures": { days: 2,
-    ...say("auto.website-concept-pictures") },
-  "website-visuals": { days: 2, ...say("auto.website-visuals") },
-  "website-design": { days: 2, ...say("auto.website-design") },
-  "website-motion": { days: 1, ...say("auto.website-motion") },
-  "website-build": { days: 3, ...say("auto.website-build") },
+/** Automatic steps: what they make. How long they take is the
+ * measured table of step-times.ts, in minutes, never in days. */
+export const AUTO_STEPS: Readonly<Record<string, Words>> = {
+  "floor-guidelines": say("auto.floor-guidelines"),
+  "council-record": say("auto.council-record"),
+  "website-concept": say("auto.website-concept"),
+  "concept-preview": say("auto.concept-preview"),
+  "website-concept-pictures": say("auto.website-concept-pictures"),
+  "website-visuals": say("auto.website-visuals"),
+  "website-design": say("auto.website-design"),
+  "website-motion": say("auto.website-motion"),
+  "website-build": say("auto.website-build"),
 };
 
 /** Steps that spend on a paid call, held by the spend rule. */
@@ -48,10 +47,6 @@ export const HELD_STEPS: readonly string[] = ["ready-to-judge"];
 export const isHeldStep = (s: string) => HELD_STEPS.includes(s);
 
 export const isClientStep = (s: string) => s in CLIENT_STEPS;
-
-/** Days from now until the work in `steps` is done. */
-export const daysFor = (steps: readonly string[]): number =>
-  steps.reduce((n, s) => n + (AUTO_STEPS[s]?.days ?? 1), 0);
 
 /** The automatic steps of a stretch, up to the client's next move. */
 export function stretch(steps: readonly string[]): string[] {
