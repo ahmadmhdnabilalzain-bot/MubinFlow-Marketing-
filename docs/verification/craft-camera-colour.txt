@@ -1,0 +1,60 @@
+Dry run, camera and colour craft, 2026-12-21
+Command: node tools/craft-dry-run.mjs (free part of the film plan:
+refusals, plan of shots, price check, prompts; no door is imported).
+
+== Brief A: Rimal Roastery, 15 s reel, the first cup of the day
+refused: no
+shots: 5, 15 s, price check 750000 USD millionths (never charged by a dry run)
+  s1 [3 s, plate] Extreme close-up, roasted beans pouring into a steel scoop, soft window ligh
+  s2 [3 s, last-frame] Medium shot, a barista in a dark apron and grey cap tamps the coffee, short 
+  s3 [3 s, last-frame] Close-up, espresso pours into a white cup, warm rim of light on the edge, lo
+  s4 [3 s, last-frame] Wide, the roastery floor in the morning, deep focus, slow track left, natura
+  s5 [3 s, last-frame] Medium close-up, the barista lifts the cup and smiles, natural skin tone, so
+craft lines used:
+  CAM-CL-1: ask for a neutral, gradable base.
+  CAM-CR-1: plan a rhythm table before clip lengths.
+  CAM-CR-3: change something every 2 to 3 seconds.
+  CAM-CT-1: a continuity sheet, one label, fixed words.
+  CAM-CT-3: cut on action.
+  CAM-CT-8: change size by a step between shots.
+  CAM-LT-1: name the key by direction and softness.
+  CAM-LT-3: ask for separation with a rim of light.
+  CAM-LT-6: natural skin, never "glowing".
+  CAM-MV-1: a move has a written reason, else lock the frame.
+  CAM-MV-2: one move, one speed, one end state per clip.
+  CAM-MV-3: start and end a move on a composed frame.
+  CAM-SZ-1: one named size per shot, from the ladder.
+  CAM-SZ-2: plan sizes as a ladder, not a pile.
+  CAM-SZ-3: on 9:16, face or product wants close or medium close.
+notes: none
+
+== Brief B: Sahaab Skin Clinic, 12 s reel, a calm first visit
+refused: no
+shots: 3, 12 s, price check 600000 USD millionths (never charged by a dry run)
+  s1 [4 s, plate] Wide, a bright clinic reception in Jumeirah, normal lens look, soft daylight
+  s2 [4 s, last-frame] Medium close-up, a receptionist in a neat navy tunic greets a woman, short t
+  s3 [4 s, last-frame] Extreme close-up, a hand rests on a skincare jar on a white shelf, soft box 
+craft lines used:
+  CAM-CL-1: ask for a neutral, gradable base.
+  CAM-CR-1: plan a rhythm table before clip lengths.
+  CAM-CT-3: cut on action.
+  CAM-CT-8: change size by a step between shots.
+  CAM-LT-1: name the key by direction and softness.
+  CAM-LT-6: natural skin, never "glowing".
+  CAM-MV-1: a move has a written reason, else lock the frame.
+  CAM-MV-2: one move, one speed, one end state per clip.
+  CAM-MV-3: start and end a move on a composed frame.
+  CAM-SZ-1: one named size per shot, from the ladder.
+  CAM-SZ-2: plan sizes as a ladder, not a pile.
+  CAM-SZ-3: on 9:16, face or product wants close or medium close.
+notes: none
+
+no model was called; no money was spent.
+
+Retrieval check (node --test tools/craft-retrieval.test.mjs):
+ok 1 - social-content: ten questions reach the craft in the top 3
+ok 2 - social-campaigns: ten questions reach the craft in the top 3
+ok 3 - ugc-photo-video: ten questions reach the craft in the top 3
+ok 4 - website: ten questions reach the craft in the top 3
+# pass 4
+# fail 0

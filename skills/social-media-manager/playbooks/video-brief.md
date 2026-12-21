@@ -37,6 +37,14 @@ location, client approver for claims.
    captions and platform interface: run the numbered shot-plan checks
    in [vertical cutdowns](../frameworks/vertical-cutdowns.md) (lengths
    and the safe box per placement, with a worked case).
+   Write one line under the list, "Craft lines used:", naming the ids
+   from the [craft index](
+   ../../generation-specialist/frameworks/craft-camera-colour-index.md) that the
+   sizes, moves, light, cuts and sound joins follow. Example: Craft
+   lines used: CAM-SZ-1, CAM-SZ-2, CAM-MV-1, CAM-LT-1, CAM-CT-1,
+   CAM-CR-1, CAM-CR-4, CAM-CR-7, CAM-CR-10 (sound joins and held
+   titles are CAM-CR-7 and CAM-CR-10). Done when each size, move and
+   light in the list has its line.
 6. Plan sound: voice, location sound, music from a library cleared for
    business use (TikTok business accounts use the Commercial Music
    Library [S88]); plan captions in each language. Write the sound plan

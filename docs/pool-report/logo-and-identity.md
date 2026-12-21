@@ -6,23 +6,23 @@ measured.
 
 ## What was upgraded (from git)
 
-168 commits touched the pool's map, scope, cards or door in the last day:
+179 commits touched the pool's map, scope, cards or door in the last day:
+- Merge gs-film-finish and camera-colour; LEDGER 4xg-4xj (site answers, start
+  now)
+- Brief w-own-site-3 for 4xe (owner judges); LEDGER 4xf Gemini key saved
+- LEDGER 4xe: the owner judges mubinflow.ae; brief w-own-site-3 rewritten
+- Merge fixes: separate CAM tests, declared craft key, regenerate, retrieval
+  wording
+- Merge w-ads-roi; LEDGER 4xd site first
+- Merge w-review-seo-ads r5; LEDGER 4xc
+- W-AD-SCRIPTS: shorten the reel text; one source of truth for plan shapes
+- Merge sfx-music, plan-trace, gs-lib-3d, gs-web-enums, gs-lib-ui,
+  gs-lib-charts, gs-web-b, result-lessons r2; regen; proof fields as paths
+- Merge w-logo-scope, w-ad-scripts r2; regen
+- gs-web-enums: glyph columns, metal paint, squish and scrub, exit prompt
+  reach an order
 - Merge craft cgi-vfx; LEDGER 4wz, 4xa, 4xb; briefs W-ADS-ROI, W-SCRIPT-FIRST
-- W-AD-SCRIPTS: explainer and launch shapes, required check when a shape is
-  named
-- LEDGER 4wy logo scope; brief W-LOGO-SCOPE
-- Effects craft: ingests, index, dry run and retrieval file
-- Merge review-film r3, fix-suite-3, concat, motion craft; 4ww, 4wx
-- Review bar: reflow
-- W-AD-SCRIPTS: ad and video script craft, hook bank, script check, analyst
-  reading
-- Regenerate after chain-e web segment, video-acting follow-up and capacity r2
-- Fix review bar line length; retrieval prefix
-- Motion craft: short step text for the craft key; regenerate reel segment and
-  pool pages
-- Move more props to enums.md for the new blocks; list the first-day and split
-  inputs
-- Review bar: wording for floating products and hand-over checks
+- Grow the env-scene library: oasis, creek, fort, gallery sets (gs-lib-3d)
 
 Ingest journal: 62 ingests on 2026-12-20, 2026-12-21.
 

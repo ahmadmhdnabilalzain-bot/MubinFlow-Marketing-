@@ -48,7 +48,8 @@ export type FilmAsk = { speaker?: { look: string;
   beats?: { beat: string; shots: string[];
     applied?: Applied | undefined }[] | undefined;
   retry?: boolean | undefined;
-  score?: { prompt: string } | undefined };
+  score?: { prompt: string } | undefined;
+  beat?: boolean | undefined; captions?: boolean | undefined };
 export type WrittenPiece = { kind: "post" | "carousel" | "story" | "reel";
   platform: string; day: string; picture: string;
   caption: { en: string; ar: string };
@@ -56,6 +57,10 @@ export type WrittenPiece = { kind: "post" | "carousel" | "story" | "reel";
   hashtags?: string[] | undefined;
   motion?: Motion | undefined; film?: FilmAsk | undefined;
   design?: Design | undefined; applied?: Applied | undefined;
+  /** A spoken reel's named script shape and its script (W-AD-SCRIPTS):
+   * checked by the order (ad-script.ts), so the schema must keep them. */
+  shape?: string | undefined;
+  adScript?: Record<string, unknown> | undefined;
   /** The sections the writer's own step retrieved: attached by code,
    * never written by the model (W-PLAN-TRACE). */
   retrieved?: { id: string; sha: string }[] | undefined };
@@ -110,7 +115,11 @@ const FILM = { type: "object", description: "A reel or a story only, "
     properties: { look: str, bible: { type: "object" } } },
 dub: { enum: ["en", "ar"] }, retry: { type: "boolean" },
   score: { type: "object", required: ["prompt"],
-    properties: { prompt: str } } } };
+    properties: { prompt: str } },
+  beat: { type: "boolean" }, captions: { type: "boolean" } } };
+const ADSCRIPT = { type: "object", description: "A spoken reel or "
+  + "story: the script of its fields, as the pool file ad-script-fields.md "
+  + "lists them; a piece that names a `shape` must carry it." };
 const DESIGN = { type: "object", required: ["copy"], description: "A "
   + "post only: the design laid over its picture, from the social "
   + "design options in your system text.", properties: { family: str,
@@ -123,7 +132,7 @@ const DESIGN = { type: "object", required: ["copy"], description: "A "
   seed: { type: "number" } } };
 const PIECE = { type: "object", required: ["kind", "platform", "day",
   "picture", "caption"], properties: { motion: MOTION, film: FILM,
-  design: DESIGN, applied: APPLIED,
+  design: DESIGN, applied: APPLIED, shape: str, adScript: ADSCRIPT,
   kind: { enum: ["post", "carousel", "story", "reel"] }, platform: str,
   day: str, picture: str,
   hashtags: { type: "array", items: str },
@@ -174,7 +183,8 @@ place: z.string().min(1).optional(),
 guest: z.object({ look: z.string().min(1), bible: Bible.optional() })
   .optional(),
 dub: z.enum(["en", "ar"]).optional(), retry: z.boolean().optional(),
-score: z.object({ prompt: z.string().min(1) }).optional() })
+score: z.object({ prompt: z.string().min(1) }).optional(),
+beat: z.boolean().optional(), captions: z.boolean().optional() })
   .refine((f) => (f.shots === undefined) !== (f.script === undefined),
     { message: "`shots` or `script`, not both and not neither" });
 // a line given in one language or in both: the English one is drawn
@@ -207,6 +217,8 @@ const Piece = z.object({ kind: z.enum(["post", "carousel", "story",
 caption: z.object({ en: z.string().min(1), ar: z.string().min(1) }),
 hashtags: z.array(z.string().min(2)).max(10).optional(),
 motion: Motion.optional(), film: Film.optional(),
+shape: z.string().min(1).optional(),
+adScript: z.record(z.string(), z.unknown()).optional(),
 applied: Applied.optional(), design: Design.optional() })
   .superRefine((p, ctx) => {
     if (p.design && p.kind !== "post") ctx.addIssue({ code: "custom",

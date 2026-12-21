@@ -7,10 +7,11 @@
 // the edit package's normaliser. Every number is a measure, none is a
 // verdict on how the film looks. Every call is a port of `d`; a port
 // that is absent means that step is not run (nothing is guessed).
-// Captions are not made here.
+// Cuts on the beat and captions: social-genfilm-assemble.mjs.
 import fs from 'node:fs';
 import path from 'node:path';
 import { sceneFaults } from './social-people.mjs';
+import { assemblyText } from './social-genfilm-assemble.mjs';
 
 /** How near the shots end: distance of their mean colour and of their
  * spread, on the 0 to 255 scale of the edit package's `distance`. */
@@ -76,18 +77,22 @@ const rounded = (x) => ({ mean: round(x.mean), spread: round(x.spread) });
 
 /** The music bed made and laid under the joined film; { error } and
  * the film left as it was when it cannot be made. */
-export async function laidScore({ film, out, seconds, d }) {
+export async function laidScore({ film, out, seconds, d, bed }) {
   if (!film.score) return undefined;
   if (!d.music || !d.mix) return { verdict: 'not run',
     reason: 'no music door on this host' };
-  let paid = 0;
+  // `bed`: made before the join (social-genfilm-assemble): not made again
+  let paid = bed?.costUsd ?? 0;
   const got = await tried(async () => {
-    const m = await d.music({ prompt: film.score.prompt, seconds });
-    paid = m.costUsd ?? 0;
-    const bed = `${out}.bed.mp3`;
-    fs.writeFileSync(bed, m.bytes);
-    try { await d.mix(out, bed, seconds); } finally {
-      fs.rmSync(bed, { force: true });
+    let file = bed?.file;
+    if (!file) {
+      const m = await d.music({ prompt: film.score.prompt, seconds });
+      paid = m.costUsd ?? 0;
+      file = `${out}.bed.mp3`;
+      fs.writeFileSync(file, m.bytes);
+    }
+    try { await d.mix(out, file, seconds); } finally {
+      fs.rmSync(file, { force: true });
     }
     return { verdict: 'laid', costUsd: paid,
       prompt: film.score.prompt };
@@ -129,5 +134,5 @@ export function finishText(fin) {
   const s = fin.score?.verdict === 'laid' ? ' A music bed is laid under '
     + 'the film.' : '';
   return ` Finish:${col.length ? ` ${col.join('; ')}.` : ' shots left '
-    + 'as made.'}${l}${s}`;
+    + 'as made.'}${l}${s}${assemblyText(fin)}`;
 }

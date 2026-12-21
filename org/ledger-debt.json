@@ -1156,5 +1156,131 @@
   ],
   "due": "2026-12-22",
   "added": "2026-12-21"
+ },
+ {
+  "id": "4xg",
+  "grade": "partial",
+  "unit": "w-own-site-3",
+  "plan": [
+   "Applied in the mubinflow.ae order by W-OWN-SITE-3,",
+   "with a test in its run."
+  ],
+  "files": [
+   "docs/briefs/w-own-site-3.md"
+  ],
+  "due": "2026-12-22",
+  "added": "2026-12-21"
+ },
+ {
+  "id": "4xh",
+  "grade": "partial",
+  "unit": "w-own-site-3",
+  "plan": [
+   "Applied in the mubinflow.ae order by W-OWN-SITE-3,",
+   "with a test in its run."
+  ],
+  "files": [
+   "docs/briefs/w-own-site-3.md"
+  ],
+  "due": "2026-12-22",
+  "added": "2026-12-21"
+ },
+ {
+  "id": "4xi",
+  "grade": "partial",
+  "unit": "w-own-site-3",
+  "plan": [
+   "Applied in the mubinflow.ae order by W-OWN-SITE-3,",
+   "with a test in its run."
+  ],
+  "files": [
+   "docs/briefs/w-own-site-3.md"
+  ],
+  "due": "2026-12-22",
+  "added": "2026-12-21"
+ },
+ {
+  "id": "4xj",
+  "grade": "partial",
+  "unit": "w-own-site-3",
+  "plan": [
+   "Applied in the mubinflow.ae order by W-OWN-SITE-3,",
+   "with a test in its run."
+  ],
+  "files": [
+   "docs/briefs/w-own-site-3.md"
+  ],
+  "due": "2026-12-22",
+  "added": "2026-12-21"
+ },
+ {
+  "id": "4xk",
+  "grade": "partial",
+  "unit": "w-own-site-3",
+  "plan": [
+   "Broker page built from the summary in the",
+   "mubinflow.ae order by W-OWN-SITE-3."
+  ],
+  "files": [
+   "docs/briefs/site-v3-client/insurance-brokers.md"
+  ],
+  "due": "2026-12-22",
+  "added": "2026-12-21"
+ },
+ {
+  "id": "4xl",
+  "grade": "partial",
+  "unit": "w-own-site-3",
+  "plan": [
+   "judgeBy owner keeps the creative director loop and",
+   "turns off only the floor judge and judged marks."
+  ],
+  "files": [
+   "docs/briefs/w-own-site-3.md"
+  ],
+  "due": "2026-12-22",
+  "added": "2026-12-21"
+ },
+ {
+  "id": "4xm",
+  "grade": "partial",
+  "unit": "w-instant-build",
+  "plan": [
+   "Step times in minutes, no days outside social;",
+   "live build progress bar in the client app."
+  ],
+  "files": [
+   "docs/briefs/w-instant-build.md"
+  ],
+  "due": "2026-12-22",
+  "added": "2026-12-21"
+ },
+ {
+  "id": "4xn",
+  "grade": "partial",
+  "unit": "w-web200",
+  "plan": [
+   "Audit both sides with evidence; build the",
+   "missing points; site check per point."
+  ],
+  "files": [
+   "docs/briefs/w-web200.md"
+  ],
+  "due": "2026-12-23",
+  "added": "2026-12-21"
+ },
+ {
+  "id": "4xo",
+  "grade": "partial",
+  "unit": "w-own-site-3",
+  "plan": [
+   "Typed sign-off of client-brief in the order,",
+   "by the owner, through visual-flow signoff."
+  ],
+  "files": [
+   "jobs/mubinflow-ae-site/order.json"
+  ],
+  "due": "2026-12-22",
+  "added": "2026-12-21"
  }
 ]

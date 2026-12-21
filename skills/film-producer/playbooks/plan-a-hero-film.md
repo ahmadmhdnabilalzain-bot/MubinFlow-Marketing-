@@ -38,7 +38,12 @@ files). Standards: `frameworks/studio-standards.md`.
 5. Plan the coverage scene by scene (`playbooks/design-coverage.md`):
    master, singles, inserts, with a reason for each. For a 90 s film
    plan 28 to 36 shots at an average 2.5 to 3.2 s [judgment]. Done
-   when the shots sum to the length and each has a reason.
+   when the shots sum to the length and each has a reason. Under the
+   shot list write "Craft lines used:" with the ids from the
+   [craft index](
+   ../../generation-specialist/frameworks/craft-camera-colour-index.md).
+   Example: CAM-SZ-2, CAM-MV-1, CAM-LT-1, CAM-CT-2, CAM-CT-8, CAM-CR-6,
+   CAM-CL-3.
 6. Run previs on the costly scenes (`playbooks/previs-and-
    storyboard.md`): a greybox in Blender or a storyboard, with the
    lens and the move for each. Cheaper than a failed generation

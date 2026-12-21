@@ -2,10 +2,10 @@
  {"dir":"","files":[
   {"file":
    "SKILL.md",
-   "hash":"72cf5fa578",
+   "hash":"0f9cea1cdd",
    "tags":[
-   "playbooks","frameworks","examples","model","prompts","plan","skill",
-   "words"
+   "playbooks","frameworks","examples","model","plan","prompts","skill",
+   "shot"
   ],"sections":[
    [14,1,"Generation Specialist"],
    [16,2,"Role in brief"],
@@ -27,7 +27,7 @@
   ]},
   {"file":
    "sources.md",
-   "hash":"abf331714b",
+   "hash":"4664223f6a",
    "tags":[
    "supports","https","published","publisher","retrieved","tier","title",
    "c2pa"
@@ -59,9 +59,17 @@
    [244,2,"S40210"],
    [256,2,"S40211"],
    [269,2,"S40212"],
-   [282,2,"S17630"],
-   [291,2,"S17631"],
-   [300,2,"S17633"]
+   [282,2,"S40213"],
+   [292,2,"S40214"],
+   [302,2,"S40215"],
+   [312,2,"S40216"],
+   [322,2,"S40217"],
+   [332,2,"S40218"],
+   [342,2,"S40219"],
+   [352,2,"S40220"],
+   [361,2,"S17630"],
+   [370,2,"S17631"],
+   [379,2,"S17633"]
   ]},
   {"file":
    "tools.md",
@@ -110,6 +118,19 @@
    [42,2,"Interface"],
    [50,2,"Layers (decomposed poster)"],
    [61,2,"After"]
+  ]},
+  {"file":
+   "camera-colour-review.md",
+   "hash":"c7f1f5433e",
+   "tags":[
+   "shot","move","seconds","colour","light","look","size","line"
+  ],"sections":[
+   [1,1,"Review: camera, light and colour of generated film"],
+   [10,2,"Before generation: the plan"],
+   [32,2,"After generation: the clip"],
+   [47,2,"After the cut: the film"],
+   [59,2,"Verdicts"],
+   [69,2,"Common failures and the first fix to try"]
   ]},
   {"file":
    "plan-review.md",
@@ -414,6 +435,110 @@
    [68,2,"Table: word, effect, risk [judgment unless tagged]"],
    [86,2,"Choosing"],
    [102,2,"Decision rule"]
+  ]},
+  {"file":
+   "craft-camera-colour-index.md",
+   "hash":"92d47ebd37",
+   "tags":[
+   "shot","look","moves","lines","colour","clip","lens","light"
+  ],"sections":[
+   [1,1,"Index: camera, light, colour and cut lines"],
+   [11,2,"Where each line lives"],
+   [27,2,"The lines in one sentence each"],
+   [78,2,"Gaps (what we lack for this craft)"]
+  ]},
+  {"file":
+   "craft-camera-moves-by-model.md",
+   "hash":"2eee73b0f4",
+   "tags":[
+   "moves","frame","subject","camera","model","slow","push-in","shot"
+  ],"sections":[
+   [1,1,"Craft: camera moves, by model, with a reason for each"],
+   [12,2,"A move needs a reason"],
+   [35,2,"Asking for a slow push-in: speed, distance and where th…"],
+   [42,2,"The moves and what each is for"],
+   [62,2,"Prompt patterns per model"],
+   [90,2,"9:16 notes"],
+   [97,2,"UAE examples (fictional clients)"],
+   [106,2,"Failures and fixes"],
+   [119,2,"Choosing"]
+  ]},
+  {"file":
+   "craft-colour-and-looks.md",
+   "hash":"b36bd86097",
+   "tags":[
+   "looks","grade","colour","shots","skin","makers","matching","true"
+  ],"sections":[
+   [1,1,"Craft: colour words for makers, and looks for the grade"],
+   [14,2,"Two jobs, two moments"],
+   [45,2,"Looks by brief type (UAE, fictional clients)"],
+   [66,2,"Prompt patterns per model"],
+   [80,2,"Matching shots, step by step"],
+   [92,2,"Checks a reviewer can apply"],
+   [102,2,"Failures and fixes"],
+   [114,2,"Choosing"]
+  ]},
+  {"file":
+   "craft-continuity.md",
+   "hash":"d3af36067e",
+   "tags":[
+   "shots","same","reference","light","right","keep","left","person"
+  ],"sections":[
+   [1,1,"Craft: continuity across generated shots"],
+   [11,2,"Why generated shots drift"],
+   [17,2,"Rules of the lines (ids CAM-CT)"],
+   [44,2,"Tools in our flow"],
+   [59,2,"Prompt patterns per model"],
+   [75,2,"Checks a reviewer can apply"],
+   [86,2,"Failures and fixes"],
+   [99,2,"UAE example (fictional client)"],
+   [106,2,"Choosing"]
+  ]},
+  {"file":
+   "craft-cutting-rhythm.md",
+   "hash":"2fcf3188e3",
+   "tags":[
+   "shots","beats","frame","seconds","clips","hold","action","size"
+  ],"sections":[
+   [1,1,"Craft: cutting rhythm for generated shots"],
+   [13,2,"The idea"],
+   [52,2,"How long each shot is on screen, and how much longer to…"],
+   [64,2,"A fifteen-second reel: how long each shot runs (fiction…"],
+   [79,2,"Cut to the beat, and where to hold the end frame"],
+   [84,2,"Where to hold the end frame so the call to action can b…"],
+   [92,2,"Prompt patterns per model"],
+   [106,2,"Checks a reviewer can apply"],
+   [116,2,"Failures and fixes"],
+   [128,2,"Choosing"]
+  ]},
+  {"file":
+   "craft-light-setups.md",
+   "hash":"6cce924269",
+   "tags":[
+   "lighting","soft","shadows","warm","edge","skin","window","fill"
+  ],"sections":[
+   [1,1,"Craft: lighting set-ups to ask for, and how to check th…"],
+   [11,2,"The classic set-up, as words"],
+   [35,2,"Set-ups as prompt phrases"],
+   [54,2,"UAE light notes"],
+   [66,2,"Prompt patterns per model"],
+   [88,2,"Checks a reviewer can apply"],
+   [98,2,"Failures and fixes"],
+   [110,2,"Choosing"]
+  ]},
+  {"file":
+   "craft-shot-size-and-lens.md",
+   "hash":"7cd6a8b272",
+   "tags":[
+   "look","size","wide","shot","lens","close-up","frame","medium"
+  ],"sections":[
+   [1,1,"Craft: shot size and lens, for plans and prompts"],
+   [12,2,"The size ladder"],
+   [41,2,"Lens, in words a model obeys"],
+   [71,2,"Prompt patterns per model"],
+   [101,2,"UAE examples (fictional clients)"],
+   [113,2,"Failures and fixes"],
+   [126,2,"Choosing"]
   ]},
   {"file":
    "cut-cues-and-carry-over.md",

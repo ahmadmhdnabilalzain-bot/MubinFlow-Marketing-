@@ -10,14 +10,17 @@ const STOP = new Set(('a an the and or but of to in on at by for with '
 
 /** A word cut to a plain form: plural and -ing/-ed endings dropped. */
 export function stem(w) {
-  const x = w.toLowerCase();
-  if (x.length > 5 && x.endsWith('ing')) return x.slice(0, -3);
-  if (x.length > 4 && x.endsWith('ed')) return x.slice(0, -2);
-  if (x.length > 4 && x.endsWith('es')) return x.slice(0, -2);
-  if (x.length > 3 && x.endsWith('s') && !x.endsWith('ss')) {
-    return x.slice(0, -1);
+  let x = w.toLowerCase();
+  if (x.length > 5 && x.endsWith('ing')) x = x.slice(0, -3);
+  else if (x.length > 4 && x.endsWith('ed')) x = x.slice(0, -2);
+  else if (x.length > 4 && x.endsWith('ies')) x = `${x.slice(0, -3)}y`;
+  // `es` is a plural only after s, x, z, ch, sh (boxes, watches)
+  else if (/(s|x|z|ch|sh)es$/.test(x) && x.length > 4) x = x.slice(0, -2);
+  else if (x.length > 3 && x.endsWith('s') && !x.endsWith('ss')) {
+    x = x.slice(0, -1);
   }
-  return x;
+  // cake, cakes, bake, baking and baked are one word
+  return x.length > 3 && x.endsWith('e') ? x.slice(0, -1) : x;
 }
 
 /** Every word of a text in plain form (no stop words by default). */
