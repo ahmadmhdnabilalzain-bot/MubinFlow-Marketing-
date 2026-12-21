@@ -46,6 +46,10 @@ export const EXCEPTIONS_4WB = ['self-serve'];
 /** The owner's rule (4wd): no edit-any-time app feature, and no
  * studio brief or meetings; the brief is the order chat. */
 export const EXCEPTIONS_4WD = ['app-edits', 'studio-meetings'];
+/** 4wy: "exclude all four from the logo service at launch, because
+ * they are separate services and we don't offer them" (naming, brand
+ * strategy, packaging design, digital business-card platforms). */
+export const EXCEPTIONS_4WY = ['logo-scope'];
 export const IDS_4UE = ['website.wix.cap43', 'website.lovable.cap23',
   'website.wix.cap46', 'website.figma.cap31'];
 const SKIPPED = new RegExp('game assets?|weapons|sprites|courses?|\\blabs?\\b'
@@ -105,7 +109,7 @@ const str = (v) => typeof flat(v) === 'string' && flat(v).trim().length > 0
   && (!Array.isArray(v) || v.every((x) => typeof x === 'string'));
 
 /** Problems in one row, in plain words. */
-export function rowProblems(row, known) {
+export function rowProblems(row, known, service) {
   const p = [], at = `row ${row?.id ?? '?'}`;
   for (const k of ['id', 'rival', 'ours', 'gap', 'unit']) {
     if (!str(row[k])) p.push(`${at}: ${k} is empty`);
@@ -154,11 +158,14 @@ export function rowProblems(row, known) {
   const kinds = { '4so': EXCEPTIONS, '4ti': EXCEPTIONS_4TI,
     '4tj': EXCEPTIONS_4TJ, '4tk': EXCEPTIONS_4TK,
     '4ue': EXCEPTIONS_4UE, '4wb': EXCEPTIONS_4WB,
-    '4wd': EXCEPTIONS_4WD }[x?.ledger];
+    '4wd': EXCEPTIONS_4WD, '4wy': EXCEPTIONS_4WY }[x?.ledger];
   if (x !== undefined && (!kinds || !kinds.includes(x.kind)
     || !str(x.why))) {
-    p.push(`${at}: an exception names 4so, 4ti, 4tj, 4tk, 4ue, 4wb or 4wd,`
-      + ' a kind and why');
+    p.push(`${at}: an exception names 4so, 4ti, 4tj, 4tk, 4ue, 4wb, 4wd`
+      + ' or 4wy, a kind and why');
+  }
+  if (x?.ledger === '4wy' && service !== undefined && service !== 'logo') {
+    p.push(`${at}: 4wy covers the logo service only`);
   }
   if (x?.ledger === '4ue' && !IDS_4UE.includes(row.id)) {
     p.push(`${at}: 4ue covers only ${IDS_4UE.join(', ')}`);
@@ -186,7 +193,7 @@ export function fileProblems(service, data) {
   for (const row of data.rows) {
     if (seen.has(row.id)) p.push(`duplicate row ${row.id}`);
     seen.add(row.id);
-    p.push(...rowProblems(row, known));
+    p.push(...rowProblems(row, known, service));
   }
   for (const r of rivals) for (const a of ASPECTS) {
     const hit = data.rows.some((x) => x.rival === r.id && x.aspect === a);

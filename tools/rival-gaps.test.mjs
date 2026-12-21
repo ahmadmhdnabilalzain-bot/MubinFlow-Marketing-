@@ -146,7 +146,8 @@ test('planted 4ti: an open app row fails; the exception passes', () => {
   const bad = clone(d);
   const b = bad.rows.find((r) => r.id === row.id);
   b.exception.kind = 'ugc-shoots';
-  assert.match(fileProblems('website', bad).join('\n'), /4tk, 4ue, 4wb or 4wd/);
+  assert.match(fileProblems('website', bad).join('\n'),
+    /4tk, 4ue, 4wb, 4wd or 4wy/);
 });
 
 test('4tj: no template row is open or building', () => {
@@ -170,7 +171,8 @@ test('planted 4tj: an open template row, or a wrong ledger, fails', () => {
   x.exception = { ledger: '4so', kind: 'ugc-shoots', why: 'x' };
   assert.match(fileProblems('website', a).join('\n'), /4tj exc/);
   x.exception = { ledger: '4tj', kind: 'outside-uae', why: 'x' };
-  assert.match(fileProblems('website', a).join('\n'), /4tk, 4ue, 4wb or 4wd/);
+  assert.match(fileProblems('website', a).join('\n'),
+    /4tk, 4ue, 4wb, 4wd or 4wy/);
   assert.equal(isTemplateRow({ capability: 'ready-made sector sites' }),
     true);
   assert.equal(isTemplateRow({ capability: 'scene editor' }), false);
@@ -249,7 +251,7 @@ test('4wb: a self-serve exception passes, another kind is refused', () => {
   assert.equal(row.exception.kind, 'self-serve');
   assert.deepEqual(fileProblems('logo', d), []);
   row.exception.kind = 'templates';
-  assert.match(fileProblems('logo', d).join('\n'), /4tk, 4ue, 4wb or 4wd/);
+  assert.match(fileProblems('logo', d).join('\n'), /4tk, 4ue, 4wb, 4wd or 4wy/);
 });
 
 test('4wd: app-edits and studio-meetings pass, others are refused', () => {
@@ -267,5 +269,24 @@ test('4wd: app-edits and studio-meetings pass, others are refused', () => {
   d.rows.find((x) => x.id === 'logo.blinq.me.after-sale')
     .exception.kind = 'self-serve';
   assert.match(fileProblems('logo', d).join('\n'),
-    /4tk, 4ue, 4wb or 4wd/);
+    /4tk, 4ue, 4wb, 4wd or 4wy/);
+});
+
+test('4wy: logo-scope passes in the logo service only, with 4wy', () => {
+  const d = clone(readGaps('logo'));
+  const ids = d.rows.filter((r) => r.exception?.ledger === '4wy')
+    .map((r) => r.id);
+  assert.ok(ids.includes('logo.blinq.me.work'));
+  assert.deepEqual(fileProblems('logo', d), []);
+  const r = d.rows.find((x) => x.id === 'logo.blinq.me.work');
+  r.exception.ledger = '4wd'; // same kind, another ledger
+  assert.match(fileProblems('logo', d).join('\n'),
+    /4tk, 4ue, 4wb, 4wd or 4wy/);
+  r.exception.ledger = '4wy'; r.exception.kind = 'self-serve';
+  assert.match(fileProblems('logo', d).join('\n'), /4wy/);
+  const w = clone(readGaps('website'));
+  const row = w.rows.find((x) => x.exception);
+  row.exception = { ledger: '4wy', kind: 'logo-scope', why: 'x' };
+  assert.match(fileProblems('website', w).join('\n'),
+    /4wy covers the logo service only/);
 });
