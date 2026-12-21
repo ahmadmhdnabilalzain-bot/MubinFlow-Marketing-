@@ -210,13 +210,19 @@ export async function genFilmPorts(o) {
       return vt.faceHold(png, files, { python: o.python });
     },
     async dubRelip({ film, seconds: secs, language, sourceLanguage }) {
-      const c = ctx();
-      const got = await metered('social-film-dub', () => m.dubThenRelip(c,
-        { film, seconds: secs, language, sourceLanguage, via: 'fal',
-          check }));
-      if (got.ok === false) throw new Error(got.message);
-      return { bytes: Buffer.from(got.files[0]),
-        costUsd: ((got.cost ?? 0) + (got.dub?.estimate ?? 0)) / 1e6 };
+      const c = () => ctx();
+      return loop('film', m.RELIP_PROMPT, async () => {
+        const dub = await metered('social-film-dub', () => m.dubAudio(c(),
+          { film, seconds: secs, language, sourceLanguage, via: 'fal' }));
+        if (dub.ok === false) throw new Error(dub.message);
+        const op = planned(m.planRelip({ film, seconds: secs,
+          dub: dub.audio, check }));
+        const got = await send('social-film-relip', op);
+        const cost = (got.cost + dub.estimate) / 1e6;
+        return { content: Buffer.from(got.files[0]), files: [],
+          note: 'the dubbed shot', costUsd: cost,
+          bytes: Buffer.from(got.files[0]) };
+      });
     },
   };
 }

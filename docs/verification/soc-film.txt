@@ -56,6 +56,10 @@ LIVE PROOF (two real orders, coded flow: socialOrderJobs, wiring, seams,
      0.96, plan accepted offline) did not complete; no dubbed film was
      filed. fal spend USD 0.5877 in all. Session model steps: real order
      USD 2.66, dub order USD 1.17 (metered, no key).
+  After the runs the dub door was changed to dubAudio, planRelip and one
+  send inside the loop wrapper (the repository's FIX-GREEN-2 test refuses
+  a product path that calls dubThenRelip directly); that door has the
+  fake-door test only, not a live run.
   Measures on the live spoken shot, by the same functions the step calls
   (run by hand after installing libegl1; in the two orders the host lacked
   it, so the order record read "not run" for both):
