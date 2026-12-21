@@ -20,6 +20,8 @@
 //   node tools/visual-flow.mjs reintake <order.json> --intake <signed>
 //     (LEDGER 4pr: the client changed the list after confirming; only
 //     before any step is recorded; the old intake is kept superseded)
+//   node tools/visual-flow.mjs screens <order.json> --dir <folder>
+//     (files the folder's product screens as intake uploads; no call)
 //   node tools/visual-flow.mjs ask <order.json> --question <q.json>
 //     (an agent's question for the client: {question, why, options?,
 //     blocking, needs, by}; one bilingual message is queued; a blocking
@@ -101,8 +103,9 @@ import { trailProblems } from './lib/approval-gate.mjs';
 import { approveCommand } from './lib/approve-command.mjs';
 import { onCardPath } from './lib/card-path.mjs';
 import { countsOf } from './lib/concept-expand.mjs';
-import { benchOfFive,
-  cardDesignFaults, conceptSetFaults, withCardPick,
+import {
+  benchOfFive, cardDesignFaults, conceptDocFaults, conceptSetFaults,
+  withCardPick,
 } from './lib/concept-set.mjs';
 import { cardsExpandCommand } from './lib/cards-expand-command.mjs';
 import { cardsCommand } from './lib/cards-command.mjs';
@@ -120,6 +123,8 @@ import { init } from './lib/visual-flow-init.mjs';
 import { reintake } from './lib/visual-flow-reintake.mjs';
 import { amendCommand } from './lib/visual-flow-amend.mjs';
 import { materialCommand } from './lib/visual-flow-material.mjs';
+import { screensCommand } from './lib/visual-flow-screens.mjs';
+import { legalCommand } from './lib/visual-flow-legal.mjs';
 import { clientCommand } from './lib/client-flow-commands.mjs';
 import { holdProblems } from './lib/order-holds.mjs';
 import { payHolds } from './lib/pay-first.mjs';
@@ -214,6 +219,10 @@ export function refusals(order, rec, doc, needs, producer, row) {
       ? signoffPreviewProblems(order, doc?.body) : [])];
   if (rec.artifact === 'website-concept-pictures' && doc) {
     out.push(...conceptSetFaults(order, doc.body));
+  }
+  if (rec.artifact === 'website-concept' && rec.kind === 'sign-off'
+    && doc) {
+    out.push(...conceptDocFaults(order, doc.body));
   }
   out.push(...cardDesignFaults(order, rec));
   const whole = rec.artifact === 'website-concept'
@@ -348,9 +357,9 @@ export async function main(argv) {
   const makeRecord = ['step', 'build'].includes(cmd)
     && read(rec).kind === 'make';
   if (!makeRecord && !['init', 'paid', 'next', 'reintake', 'make',
-    'signoff', 'amend', 'material', 'spend', 'stand-in', 'approve', 'cards',
-    'cards-preview', 'cards-expand', 'owner-answer', 'owner-pick', 'pick',
-    'motion', ...CLIENT_TALK]
+    'signoff', 'amend', 'material', 'screens', 'legal', 'spend',
+    'stand-in', 'approve', 'cards', 'cards-preview', 'cards-expand',
+    'owner-answer', 'owner-pick', 'pick', 'motion', ...CLIENT_TALK]
     .includes(cmd)) {
     // a hold is a refusal with its reason, never a throw: a job that
     // met it waits, it is not killed (WL-8)
@@ -370,7 +379,8 @@ export async function main(argv) {
   }
   const opts = {};
   const args = ['init', 'paid', 'next', 'reintake', 'council', 'cards',
-    'cards-preview', 'cards-expand', 'amend', 'material', 'spend',
+    'cards-preview', 'cards-expand', 'amend', 'material', 'screens',
+    'legal', 'spend',
     'stand-in', ...CLIENT_TALK,
     ...NO_FILE]
     .includes(cmd) ? [rec, ...rest] : rest;
@@ -400,6 +410,10 @@ export async function main(argv) {
   else if (cmd === 'material') {
     await materialCommand(file, opts, { read, write });
   }
+  else if (cmd === 'screens') {
+    await screensCommand(file, opts, { read, write });
+  }
+  else if (cmd === 'legal') await legalCommand(file, opts, { read, write });
   else if (cmd === 'spend') await spendCommand(file, opts, { read, write });
   else if (cmd === 'stand-in') {
     await standInCommand(file, opts, { read, write });

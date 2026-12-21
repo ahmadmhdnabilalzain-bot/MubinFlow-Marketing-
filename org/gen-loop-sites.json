@@ -6,6 +6,12 @@
   "A scan test fails on a file in none of the lists."
  ],
  "routes": [
+    {
+      "why": "the website documents' writer seats (W-SITE-DOCS)",
+      "files": [
+        "tools/lib/site-seat.mjs"
+      ]
+    },
   {
    "files": [
     "tools/claude-seat.mjs"

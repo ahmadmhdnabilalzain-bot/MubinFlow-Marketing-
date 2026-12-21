@@ -1,0 +1,28 @@
+filed: 2026-12-21
+checks re-run for w-web-fix-site-r2
+
+$ (.) node tools/check-ui-bans.mjs
+exit 0
+ui-bans: scanning 1808 files
+ui-bans: scanned 250 of 1808 files
+ui-bans: scanned 500 of 1808 files
+ui-bans: scanned 750 of 1808 files
+ui-bans: scanned 1000 of 1808 files
+ui-bans: scanned 1250 of 1808 files
+ui-bans: scanned 1500 of 1808 files
+ui-bans: scanned 1750 of 1808 files
+ui-bans: scanned 1808 of 1808 files
+ui-bans: 1808 files, 0 breaches, 0 new, 0 stale
+
+$ (.) node --test tools/check-ui-bans.test.mjs tools/ui-bans-*.test.mjs
+exit 0
+ok 40 - the app judge packet rubric carries the visual criteria
+ok 44 - the gateway package itself is not flagged, a plain file is clean
+# tests 48
+# pass 48
+# fail 0
+# skipped 0
+
+$ (.) node tools/check-lines.mjs
+exit 0
+line length ok (max 80)

@@ -193,7 +193,7 @@ test('4mn: the approval is asked once, filed with its hash and its '
   const f = withConcept();
   const log = [];
   const gate = gateOf(log, { approved: true,
-    models: ['claude-opus-5-5', 'claude-sonnet-5-5'] });
+    models: ['claude-opus-5-6', 'claude-sonnet-5-6'] });
   const r = await visuals(f, { 'website-visuals': stub(log, 'v'),
     [ARABIC_GATE]: gate });
   assert.equal(r.ok, true, JSON.stringify(r));
@@ -206,9 +206,9 @@ test('4mn: the approval is asked once, filed with its hash and its '
 
 test('4mn: a held review, or any model that is not Claude, refuses',
   async () => {
-    for (const r of [{ approved: false, models: ['claude-opus-5-5'],
+    for (const r of [{ approved: false, models: ['claude-opus-5-6'],
       heldBecause: 'a fault stands' }, { approved: true,
-      models: ['claude-opus-5-5', 'gemini-3-pro'] }]) {
+      models: ['claude-opus-5-6', 'gemini-3-pro'] }]) {
       const f = withConcept();
       const log = [];
       const out = await visuals(f, { 'website-visuals': stub(log, 'v'),
@@ -223,7 +223,7 @@ test('4mn: a headline changed after the approval is not approved, and '
   const f = withConcept();
   await visuals(f, { 'website-visuals': stub([], 'v'),
     [ARABIC_GATE]: gateOf([], { approved: true,
-      models: ['claude-opus-5-5'] }) });
+      models: ['claude-opus-5-6'] }) });
   const o = read(f);
   const { arabicHeadlineProblems } = await import(
     './lib/arabic-headlines.mjs');

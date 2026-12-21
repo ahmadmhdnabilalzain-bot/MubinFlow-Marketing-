@@ -62,6 +62,16 @@ export function conceptSetFaults(order, body) {
     : [`concepts: exactly the picked card ${id}, no other concept`];
 }
 
+/** Why a concept document about to be signed is not the picked
+ * card's: an expansion of an earlier card stays on file after a
+ * re-pick. [] on an order without a card. */
+export function conceptDocFaults(order, body) {
+  const id = pickedIdOf(order);
+  return !id || list(body?.landingConcepts).map((c) => c.id).join() === id
+    ? [] : [`concepts: this concept is not the picked card ${id}; make `
+      + 'website-concept again'];
+}
+
 /** Why a record names another design than the card; [] otherwise. */
 export function cardDesignFaults(order, rec) {
   const id = pickedIdOf(order);
@@ -72,9 +82,10 @@ export function cardDesignFaults(order, rec) {
 
 /** Why `card` may not be picked over what the order already holds. */
 export function repickFaults(order, card) {
+  // five concepts signed with no card: no card is picked over them
   const had = list(order?.picks).at(-1)?.pick
     ?? (list(order?.signed).includes('website-concept')
-      ? pickedIdOf(order) : null);
+      ? pickedIdOf(order) ?? 'a concept of five' : null);
   return had && had !== card ? [`owner-pick: ${had} is already picked and `
     + 'built on; it is not picked again'] : [];
 }

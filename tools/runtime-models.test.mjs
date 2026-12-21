@@ -2,7 +2,7 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
 
-const OPUS = 'claude-opus-5-5';
+const OPUS = 'claude-opus-5-6';
 // LEDGER 4hg (managing director, final-prompt writers) and 4lf
 // (the two agents that talk to clients).
 // and 4na (the creative director, on Opus for good).
@@ -26,10 +26,10 @@ test('the Opus set is exactly the named agents (4hg, 4lf)', () => {
 
 // LEDGER 4na, 4nb: the creative director runs Claude Opus; every role
 // names a model the runner has a session for (claude-*).
-test('the creative director runs on claude-opus-5-5 (4na)', () => {
+test('the creative director runs on claude-opus-5-6 (4na)', () => {
   assert.equal(models['creative-director'], OPUS);
   const file = fs.readFileSync('agents/creative-director/agent.md', 'utf8');
-  assert.match(file, /^model: claude-opus-5-5$/m);
+  assert.match(file, /^model: claude-opus-5-6$/m);
 });
 
 // LEDGER 4mk: org/runtime.json is the one place the seat is set; every

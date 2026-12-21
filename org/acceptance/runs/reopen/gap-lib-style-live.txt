@@ -1,0 +1,66 @@
+filed: 2026-12-21
+live re-run for gap-lib-style (free, no paid call)
+$ (.) node --import tsx tools/gap-lib-style-run.mjs /tmp/claude-0/s/5926050048
+56/scratchpad/out/style2
+exit 0
+
+{"page":"scene-studio","blocks":["env-scene"],"gzip":203274,"size":"1440x900",
+{"page":"scene-arcade","blocks":["env-scene"],"gzip":203274,"size":"390x844","
+{"page":"scene-arcade","blocks":["env-scene"],"gzip":203274,"size":"1440x900",
+{"page":"scene-oasis","blocks":["env-scene"],"gzip":203274,"size":"390x844","s
+{"page":"scene-oasis","blocks":["env-scene"],"gzip":203274,"size":"1440x900","
+{"page":"scene-creek","blocks":["env-scene"],"gzip":203274,"size":"390x844","s
+{"page":"scene-creek","blocks":["env-scene"],"gzip":203274,"size":"1440x900","
+{"page":"scene-fort","blocks":["env-scene"],"gzip":203274,"size":"390x844","st
+{"page":"scene-fort","blocks":["env-scene"],"gzip":203274,"size":"1440x900","s
+{"page":"scene-gallery","blocks":["env-scene"],"gzip":203274,"size":"390x844",
+{"page":"scene-gallery","blocks":["env-scene"],"gzip":203274,"size":"1440x900"
+{"page":"shader-particles-1","blocks":["shader-particles"],"gzip":40223,"size"
+{"page":"shader-particles-1","blocks":["shader-particles"],"gzip":40223,"size"
+{"page":"shader-particles-2","blocks":["shader-particles"],"gzip":40223,"size"
+{"page":"shader-particles-2","blocks":["shader-particles"],"gzip":40223,"size"
+{"page":"shader-particles-3","blocks":["shader-particles"],"gzip":40223,"size"
+{"page":"shader-particles-3","blocks":["shader-particles"],"gzip":40223,"size"
+{"page":"shader-lines-1","blocks":["shader-lines"],"gzip":40223,"size":"390x84
+{"page":"shader-lines-1","blocks":["shader-lines"],"gzip":40223,"size":"1440x9
+{"page":"shader-lines-2","blocks":["shader-lines"],"gzip":40223,"size":"390x84
+{"page":"shader-lines-2","blocks":["shader-lines"],"gzip":40223,"size":"1440x9
+{"page":"shader-lines-3","blocks":["shader-lines"],"gzip":40223,"size":"390x84
+{"page":"shader-lines-3","blocks":["shader-lines"],"gzip":40223,"size":"1440x9
+{"page":"shader-ripples-1","blocks":["shader-ripples"],"gzip":40223,"size":"39
+{"page":"shader-ripples-1","blocks":["shader-ripples"],"gzip":40223,"size":"14
+{"page":"shader-ripples-2","blocks":["shader-ripples"],"gzip":40223,"size":"39
+{"page":"shader-ripples-2","blocks":["shader-ripples"],"gzip":40223,"size":"14
+{"page":"shader-ripples-3","blocks":["shader-ripples"],"gzip":40223,"size":"39
+{"page":"shader-ripples-3","blocks":["shader-ripples"],"gzip":40223,"size":"14
+{"page":"shader-waves-1","blocks":["shader-waves"],"gzip":40223,"size":"390x84
+{"page":"shader-waves-1","blocks":["shader-waves"],"gzip":40223,"size":"1440x9
+{"page":"shader-waves-2","blocks":["shader-waves"],"gzip":40223,"size":"390x84
+{"page":"shader-waves-2","blocks":["shader-waves"],"gzip":40223,"size":"1440x9
+{"page":"shader-waves-3","blocks":["shader-waves"],"gzip":40223,"size":"390x84
+{"page":"shader-waves-3","blocks":["shader-waves"],"gzip":40223,"size":"1440x9
+{"page":"style-gulf-editorial","blocks":["style-system","shader-particles"],"g
+{"page":"style-gulf-editorial","blocks":["style-system","shader-particles"],"g
+{"page":"style-dune-minimal","blocks":["style-system","shader-waves"],"gzip":4
+{"page":"style-dune-minimal","blocks":["style-system","shader-waves"],"gzip":4
+{"page":"style-lagoon-clinic","blocks":["style-system","shader-ripples"],"gzip
+{"page":"style-lagoon-clinic","blocks":["style-system","shader-ripples"],"gzip
+{"page":"style-midnight-atelier","blocks":["style-system","shader-particles"],
+{"page":"style-midnight-atelier","blocks":["style-system","shader-particles"],
+{"page":"style-rose-salon","blocks":["style-system","shader-waves"],"gzip":429
+{"page":"style-rose-salon","blocks":["style-system","shader-waves"],"gzip":429
+{"page":"style-souk-ledger","blocks":["style-system","shader-lines"],"gzip":42
+{"page":"style-souk-ledger","blocks":["style-system","shader-lines"],"gzip":42
+{"page":"style-atlas-bold","blocks":["style-system","shader-waves"],"gzip":429
+{"page":"style-atlas-bold","blocks":["style-system","shader-waves"],"gzip":429
+{"page":"style-quiet-gallery","blocks":["style-system","shader-lines"],"gzip":
+{"page":"style-quiet-gallery","blocks":["style-system","shader-lines"],"gzip":
+{"page":"style-harbour-navy","blocks":["style-system","shader-lines"],"gzip":4
+{"page":"style-harbour-navy","blocks":["style-system","shader-lines"],"gzip":4
+{"page":"style-orchard-fresh","blocks":["style-system","shader-particles"],"gz
+{"page":"style-orchard-fresh","blocks":["style-system","shader-particles"],"gz
+{"page":"style-void-signal","blocks":["style-system","shader-ripples"],"gzip":
+{"page":"style-void-signal","blocks":["style-system","shader-ripples"],"gzip":
+{"page":"story","blocks":["feature-story"],"gzip":96241,"size":"390x844","stat
+{"page":"story","blocks":["feature-story"],"gzip":96241,"size":"1440x900","sta
+wrote 77 rows

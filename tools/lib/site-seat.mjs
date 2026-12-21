@@ -1,0 +1,87 @@
+// One Claude writer call of a website document (W-SITE-DOCS): through
+// the one generation loop, metered under the order's job number and
+// spend rule, its answer kept on disk so that a restart pays nothing
+// twice. Faults are told all at once and repaired by field only.
+import fs from 'node:fs';
+import path from 'node:path';
+import crypto from 'node:crypto';
+import { writeAtomic } from './atomic-write.mjs';
+import { claudeAsk } from './claude-ask.mjs';
+import { generateWith } from './gen-loop-ports.mjs';
+import { jsonOf } from './gen-loop-record.mjs';
+import { sharedTask } from './site-shared.mjs';
+import { withUsage } from './usage.mjs';
+
+export const REPAIRS = 2;
+
+export const keyOf = (s) => crypto.createHash('sha256').update(s)
+  .digest('hex').slice(0, 16);
+
+/** The default call: one seat through the loop and the usage gateway. */
+async function live(ctx, { step, role, system, message: task }) {
+  const meter = (fn, as) => withUsage({ job: ctx.jobNumber, step: as,
+    role, service: 'website', root: ctx.jobsRoot,
+    spend: ctx.order.spend }, fn);
+  const ask = ctx.ask ?? claudeAsk;
+  const r = await generateWith({ id: `${ctx.jobNumber}:${step}`,
+    kind: 'text', service: 'website', madeBy: 'gateway', task },
+  (q) => meter(() => ask({ ...q, system: `${system}\n\n${q.system}` }),
+    `${step}-${q.step}`), { config: ctx.loop });
+  return r.content ?? r.draft;
+}
+
+/** A JSON answer, from the cache when this exact call was made.
+ * `ctx.seat` (a test's stand-in) replaces the paid call. */
+export async function seatJson(ctx, spec, used = []) {
+  const file = path.join(ctx.cacheDir, `${spec.step}-${keyOf(
+    `${spec.system}\n${spec.task}\n${
+      JSON.stringify(spec.facts ?? null)}`)}.json`);
+  used.push(file);
+  if (fs.existsSync(file)) return JSON.parse(fs.readFileSync(file, 'utf8'));
+  // the key leaves the context out: it grows as documents are filed
+  const sent = { ...spec, message: sharedTask(ctx, spec) };
+  const text = await (ctx.seat ?? ((s) => live(ctx, s)))(sent);
+  const out = jsonOf(text, `the answer of ${spec.step}`);
+  fs.mkdirSync(ctx.cacheDir, { recursive: true });
+  writeAtomic(file, `${JSON.stringify(out, null, 2)}\n`);
+  return out;
+}
+
+/** The faults an earlier run gave up on, told with the task again. */
+const faultsFile = (ctx, spec) => path.join(ctx.cacheDir,
+  `${spec.step}-faults-${keyOf(`${spec.system}\n${spec.task}`)}.txt`);
+
+const lines = (faults) => faults
+  .map((b) => `- ${b.field}: ${b.fault}`).join('\n');
+
+const repairSpec = (spec, out, bad, n) => ({ ...spec,
+  step: `${spec.step}-repair-${n}`,
+  task: `${spec.task}\n\nYour answer:\n${JSON.stringify(out)}\n\n`
+    + `Faults, all of them:\n${lines(bad)}\nAnswer one JSON object `
+    + `holding ONLY these fields, repaired: ${
+      [...new Set(bad.map((b) => b.field))].join(', ')}.` });
+
+/** Asks, then repairs only the faulted fields, at most REPAIRS times.
+ * `check(answer)` returns [{ field, fault }]. An answer still wrong is
+ * never kept as final: its files go, and a restart asks again. */
+export async function seatRepaired(ctx, spec, check) {
+  const note = faultsFile(ctx, spec);
+  const asked = fs.existsSync(note) ? { ...spec,
+    task: `${spec.task}\n\nAn earlier answer was refused for:\n${
+      fs.readFileSync(note, 'utf8')}` } : spec;
+  const used = [];
+  let out = await seatJson(ctx, asked, used);
+  for (let n = 1; n <= REPAIRS; n += 1) {
+    const bad = check(out);
+    if (bad.length === 0) return out;
+    const patch = await seatJson(ctx, repairSpec(asked, out, bad, n), used);
+    out = { ...out, ...Object.fromEntries(bad.map((b) => b.field)
+      .filter((k) => k in patch).map((k) => [k, patch[k]])) };
+  }
+  const left = check(out);
+  if (left.length === 0) return out;
+  for (const file of used) fs.rmSync(file, { force: true });
+  writeAtomic(note, `${lines(left)}\n`);
+  throw new Error(`${spec.step}: still wrong after ${REPAIRS} repairs: ${
+    left.map((b) => `${b.field}: ${b.fault}`).join('; ')}`);
+}

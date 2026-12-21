@@ -48,7 +48,7 @@ async function metered(env: Env, o: ReadOpts) {
 
 /** One model call by a seat through the knowledge door and the usage
  * gateway (LEDGER 4sk, 4kg): a job of its own under the jobs root with
- * a cap in USD, refused past it. Model: Sonnet 5.5. */
+ * a cap in USD, refused past it. Model: Sonnet 5.6. */
 export async function askOf(env: Env, o: AskOpts):
 Promise<Ask | null> {
   const m = await metered(env, o);
@@ -80,5 +80,5 @@ Promise<Ask | null> {
   const { u, c, root, job } = m;
   return async ({ role, system, task }) => (await u.withUsage({ job,
     step: role, role, root }, () => c.claudeAsk({
-    model: "claude-sonnet-5-5", system, task }))).text;
+    model: "claude-sonnet-5-6", system, task }))).text;
 }

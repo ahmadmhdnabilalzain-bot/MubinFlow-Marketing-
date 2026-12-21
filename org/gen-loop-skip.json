@@ -472,6 +472,12 @@
    "files": [
     "tools/social-doors-live.mjs"
    ]
+  },
+  {
+   "why": "reads a finished card picture and reports faults",
+   "files": [
+    "tools/lib/card-preview-command.mjs"
+   ]
   }
  ]
 }

@@ -24,8 +24,13 @@ const SIZE = 'small|tiny|little|simple|basic|modest|humble|limited|'
   + 'lightweight|starter|entry-level|budget|cheap|low-cost';
 const SIZED = new RegExp(`\\b(?:${SIZE})(?:[ ,]+(?:and |or )?(?:${SIZE})`
   + `)*[ ,]+(?:[\\w-]+ ){0,2}(?:${NOUNS})\\b`, 'gi');
+// a part of a page is small by design: "the mark is a small dot"
+const PARTS = 'dots?|marks?|labels?|icons?|gaps?|lines?|rules?|corners?|'
+  + 'radius|captions?|text|type|letters?|caps|screens?|buttons?|badges?|'
+  + 'arrows?|shadows?|motions?|movements?|steps?|chips?|tags?|figures?';
 const IS_SMALL = new RegExp('\\b(?:is|are|as|being|be|was)\\s+(?:just\\s+|'
-  + `only\\s+)?(?:an?\\s+)?(?:${SIZE})\\b`, 'gi');
+  + `only\\s+)?(?:an?\\s+)?(?:${SIZE})\\b(?!\\s+(?:[\\w-]+\\s+)?(?:${
+    PARTS})\\b)`, 'gi');
 const JUST_A = /\b(?:just|only|merely|simply) an? [\w-]+/gi;
 const LOWERS = [/good enough/i, /does(?:n't| not) (?:need|deserve)/i,
   /\b(?:no|not|n't) need (?:a |any |for )?(?:premium|top|high|pro)/i,

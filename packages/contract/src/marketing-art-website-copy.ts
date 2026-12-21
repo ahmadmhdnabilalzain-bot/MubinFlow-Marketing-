@@ -31,18 +31,26 @@ const Seo = z.strictObject({
   descriptionAr: text(1, 160),
 });
 
+/** The client's own legal text is carried whole; a written page is
+ * held to PAGE_MAX below. */
+const LEGAL_MAX = 30000;
+const PAGE_MAX = 2000;
+const LEGAL_PATH = /^\/(privacy|terms)/i;
+
 const Page = z.strictObject({
   heading: text(1, 120),
   path: text(1, 200),
   purpose: marketingProse(300),
-  english: marketingProse(2000),
-  arabic: marketingProse(2000),
-  gloss: marketingProse(2000),
+  english: marketingProse(LEGAL_MAX),
+  arabic: marketingProse(LEGAL_MAX),
+  gloss: marketingProse(LEGAL_MAX),
   callsToAction: marketingTable(z.strictObject({
     label: Both,
     destination: text(1, 300),
   }), { min: 1 }),
   seo: Seo,
+  /** A legal page with no Arabic original: linked, never translated. */
+  englishOnly: z.literal(true).optional(),
   evidence: z.array(text(1, 40)),
 });
 
@@ -71,9 +79,19 @@ function checkPages(b: Body, ctx: z.RefinementCtx) {
       ctx.addIssue({ code: "custom", path: ["pages", i, "arabic"],
         message: "the Arabic text is written in Arabic script" });
     }
-    if (ARABIC.test(p.english)) {
+    if (!LEGAL_PATH.test(p.path) && ARABIC.test(p.english)) {
       ctx.addIssue({ code: "custom", path: ["pages", i, "english"],
         message: "the English text holds no Arabic script" });
+    }
+    if (p.englishOnly && !LEGAL_PATH.test(p.path)) {
+      ctx.addIssue({ code: "custom", path: ["pages", i, "englishOnly"],
+        message: "only a legal page is published in English alone" });
+    }
+    for (const k of ["english", "arabic", "gloss"] as const) {
+      if (!LEGAL_PATH.test(p.path) && p[k].length > PAGE_MAX) {
+        ctx.addIssue({ code: "custom", path: ["pages", i, k],
+          message: `a written page is at most ${PAGE_MAX} characters` });
+      }
     }
     p.evidence.forEach((x, j) => {
       if (!ids.includes(x)) {

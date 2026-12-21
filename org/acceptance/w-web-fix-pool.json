@@ -10,17 +10,16 @@
   ],
   "checks": [
     {
-      "cmd": "pool.mjs ingest-check; check-lines; validate-pack x5",
-      "output": "org/acceptance/runs/batch-1215-tests.txt"
+      "cmd": "(.) node tools/pool.mjs ingest-check; (.) node ...",
+      "output": "org/acceptance/runs/reopen/w-web-fix-pool-checks.txt"
     }
   ],
   "live": "docs/verification/w-web-fix-pool.txt",
   "visual": "n/a",
   "review": "lead read",
   "gaps": [
-    "AR viewer note waits on AR build accepting compressed models",
-    "loader-intro block sent to W-WEB-FIX-SITE"
+    "AR viewer note waits for compressed models in the AR build"
   ],
   "status": "not done",
-  "reason": "not done 2026-12-21: gaps open"
+  "reason": "not done 2026-12-21: see gaps"
 }

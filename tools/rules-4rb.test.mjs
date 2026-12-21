@@ -80,10 +80,11 @@ test('4rb: a concept that frames the client as small is refused', () => {
   assert.ok(conceptAmbitionFaults(b).some((x) => /centralIdea/.test(x)));
 });
 
-test('4rb: the real concept set of the mubinflow.ae order is refused', () => {
-  const d = JSON.parse(fs.readFileSync(`${REAL}website-concept.json`,
+// frozen: the order's live document moves on to better concepts
+test('4rb: the older concept set of the mubinflow.ae order is refused', () => {
+  const d = JSON.parse(fs.readFileSync('tools/fixtures/concept-set-4rb.json',
     'utf8'));
-  const f = conceptAmbitionFaults(d.body);
+  const f = conceptAmbitionFaults(d);
   assert.ok(f.some((x) => /headlines are process/.test(x)), f.join('\n'));
 });
 
@@ -116,4 +117,10 @@ test('4rb: the gate is wired into the read and the concept checks', () => {
   assert.match(read, /\.\.\.readAmbitionFaults\(t\)/);
   assert.match(gates, /run: \(c\) => conceptAmbitionFaults\(c\.body\)/);
   assert.match(runs, /gateFaults\(ART,/);
+});
+
+test('4rb: the order\'s live concept document passes the rule', () => {
+  const d = JSON.parse(fs.readFileSync(`${REAL}website-concept.json`,
+    'utf8'));
+  assert.deepEqual(conceptAmbitionFaults(d.body), []);
 });

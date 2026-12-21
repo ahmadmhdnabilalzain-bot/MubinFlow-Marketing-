@@ -77,13 +77,23 @@ export async function openMakeHost(file, order) {
   const flagger = m.marketingFlagger({ ...ports,
     classifier: m.marketingScriptedClassifier(() => undefined) });
   // the gates `make` applies after a run, by artifact: the agent's
-  // `artifact_check` runs them on a draft (am-40); a step registers its own
+  // `artifact_check` runs them on a draft (am-40); a step registers its own.
+  // MAKE_TEST_UNCHECKED=1 (tests only) stands in a maker that never
+  // checks, to prove the host's own gates still judge what it files.
   const gates = new Map();
   const stepGates = (artifact, body) => gates.get(artifact)?.(body) ?? [];
   return { m, e, host, env, store: env.store, client, job, gates,
-    clock, tools: m.marketingToolHost(ports, flagger, { stepGates }),
+    clock, tools: m.marketingToolHost(ports, flagger, { stepGates,
+      checkFirst: checkFirstOf(process.env) }),
     close: () => host.close() };
 }
+
+/** Whether a for-review submit needs a clean `artifact_check` (am-40).
+ * Only a test run (node's own test runner sets NODE_TEST_CONTEXT) may
+ * turn it off with MAKE_TEST_UNCHECKED=1: a real run never does, even
+ * with the variable left in the shell. */
+export const checkFirstOf = (vars) => !(vars.MAKE_TEST_UNCHECKED === '1'
+  && vars.NODE_TEST_CONTEXT);
 
 /** The document of an artifact's version, with the store's version
  * of the record; undefined when none is kept. Without a version, the

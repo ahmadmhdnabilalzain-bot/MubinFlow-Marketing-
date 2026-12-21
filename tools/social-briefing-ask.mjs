@@ -9,7 +9,7 @@ import { spawnClaude } from "./lib/claude-spawn.mjs";
 import { withKnowledge } from "./lib/model-door.mjs";
 import { gatedCommand, withUsage } from "./lib/usage.mjs";
 
-export const MODEL = "claude-sonnet-5-5";
+export const MODEL = "claude-sonnet-5-6";
 /** What a call is expected to cost, USD, by kind (the first runs). */
 export const EXPECTED = { agent: 0.08, agentFirst: 0.7, client: 0.03,
   extract: 0.05, grade: 0.12 };

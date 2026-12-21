@@ -33,7 +33,7 @@ export function liveAsk(job, service) {
       a.step ?? 'ask'}`, role: seat, service }, () => claudeAsk(a)),
     { services: [].concat(service ?? []),
       usage: { job, role: seat, service } });
-    return talk({ model: 'claude-sonnet-5-5', system, task });
+    return talk({ model: 'claude-sonnet-5-6', system, task });
   };
 }
 

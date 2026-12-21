@@ -24,7 +24,7 @@
   },
   {
    "id": "HANDOVER.md",
-   "rules": 6,
+   "rules": 7,
    "kinds": "all",
    "words": [
     "> W-REPO-SURVEY-2) must stop now: run no paid step, no ⏎ ",
@@ -14980,6 +14980,67 @@
    ]
   },
   {
+   "id": "org/acceptance/runs/reopen/gap-cursors-live.txt",
+   "rules": 2,
+   "kinds": "all",
+   "words": [
+    "PASS a Do Not Track visitor stays off ⏎ PASS a Do Not ",
+    "Track visitor stays off"
+   ],
+   "check": "review",
+   "reasonKey": "guidance",
+   "reason": [
+    "guidance to an agent: the door hands it over (tested), and ",
+    "whether the work obeys it is judged by the reviewers"
+   ]
+  },
+  {
+   "id": "org/acceptance/runs/reopen/gap-lib-pick-live.txt",
+   "rules": 3,
+   "kinds": "all",
+   "words": [
+    "[DATA elements the library offers to draw on (data, never ",
+    "a layout)] ⏎ [DATA elements the library offers to draw on ",
+    "(data, never a layout)]"
+   ],
+   "check": "review",
+   "reasonKey": "guidance",
+   "reason": [
+    "guidance to an agent: the door hands it over (tested), and ",
+    "whether the work obeys it is judged by the reviewers"
+   ]
+  },
+  {
+   "id": "org/acceptance/runs/reopen/w-c5-checks.txt",
+   "rules": 2,
+   "kinds": "all",
+   "words": [
+    "ok 4 - planted: a missing pack refuses the call ⏎ ok 5 - ",
+    "planted: an empty pack card refuses the call"
+   ],
+   "check": "review",
+   "reasonKey": "guidance",
+   "reason": [
+    "guidance to an agent: the door hands it over (tested), and ",
+    "whether the work obeys it is judged by the reviewers"
+   ]
+  },
+  {
+   "id": "org/acceptance/runs/reopen/w-t2-checks.txt",
+   "rules": 2,
+   "kinds": "all",
+   "words": [
+    "ok 5 - planted: a missing pack refuses the call ⏎ ok 6 - ",
+    "planted: an empty pack card refuses the call"
+   ],
+   "check": "review",
+   "reasonKey": "guidance",
+   "reason": [
+    "guidance to an agent: the door hands it over (tested), and ",
+    "whether the work obeys it is judged by the reviewers"
+   ]
+  },
+  {
    "id": "org/acceptance/runs/w-arabic-move-2-tests.txt",
    "rules": 4,
    "kinds": "all",
@@ -20993,6 +21054,23 @@
    ]
   },
   {
+   "id": "packages/contract/src/marketing-art-website-brief.ts",
+   "rules": 1,
+   "kinds": "website",
+   "words": [
+    "/** A figure nobody gave is never filled in: the field ",
+    "stays and says"
+   ],
+   "check": "code",
+   "evidence": [
+    [
+     "packages/contract/tests/marketing-art-website-brief-give",
+     "n.test.ts"
+    ],
+    "packages/contract/tests/marketing-art-website-brief.test.ts"
+   ]
+  },
+  {
    "id": [
     "packages/contract/src/marketing-art-website-concept-pict",
     "ures.ts"
@@ -21023,6 +21101,19 @@
    "check": "code",
    "evidence": [
     "packages/contract/tests/marketing-art-website-concept.test.ts"
+   ]
+  },
+  {
+   "id": "packages/contract/src/marketing-art-website-copy.ts",
+   "rules": 1,
+   "kinds": "website",
+   "words": [
+    "/** A legal page with no Arabic original: linked, never ",
+    "translated. */"
+   ],
+   "check": "code",
+   "evidence": [
+    "packages/contract/tests/marketing-art-website-copy.test.ts"
    ]
   },
   {
@@ -30447,6 +30538,37 @@
    ]
   },
   {
+   "id": "packages/marketing/src/marketing/services/toolhost-doc-hash.ts",
+   "rules": 1,
+   "kinds": "all",
+   "words": [
+    "* for-review submit must follow is a check of this exact ",
+    "document). */"
+   ],
+   "check": "review",
+   "reasonKey": "guidance",
+   "reason": [
+    "guidance to an agent: the door hands it over (tested), and ",
+    "whether the work obeys it is judged by the reviewers"
+   ]
+  },
+  {
+   "id": [
+    "packages/marketing/src/marketing/services/toolhost-docs-",
+    "patch.ts"
+   ],
+   "rules": 1,
+   "kinds": "all",
+   "words": [
+    "/** Sets one path in a copy of `root`; the parent must ",
+    "exist. */"
+   ],
+   "check": "code",
+   "evidence": [
+    "packages/marketing/tests/marketing/services/doc-patch.test.ts"
+   ]
+  },
+  {
    "id": [
     "packages/marketing/src/marketing/services/toolhost-docs-",
     "read.ts"
@@ -30456,6 +30578,24 @@
    "words": [
     "// views that plan the work. Who calls is the run's, never ",
     "the input's."
+   ],
+   "check": "review",
+   "reasonKey": "guidance",
+   "reason": [
+    "guidance to an agent: the door hands it over (tested), and ",
+    "whether the work obeys it is judged by the reviewers"
+   ]
+  },
+  {
+   "id": [
+    "packages/marketing/src/marketing/services/toolhost-docs-",
+    "submit.ts"
+   ],
+   "rules": 1,
+   "kinds": "all",
+   "words": [
+    "/** am-40: a for-review submit under host gates must ",
+    "follow a clean"
    ],
    "check": "review",
    "reasonKey": "guidance",
@@ -30951,7 +31091,7 @@
   },
   {
    "id": "packages/marketing/src/marketing/services/toolhost-types.ts",
-   "rules": 3,
+   "rules": 4,
    "kinds": "all",
    "words": [
     "// What the tool host is made of, and how it refuses. ⏎ ",
@@ -39701,7 +39841,7 @@
   },
   {
    "id": "packages/worker-service/src/ads-core.ts",
-   "rules": 4,
+   "rules": 5,
    "kinds": "all",
    "words": [
     "/** Spreading the month: the days a plan covers at most. ",
@@ -40704,7 +40844,7 @@
   },
   {
    "id": "packages/worker-service/src/social-order.ts",
-   "rules": 3,
+   "rules": 4,
    "kinds": "all",
    "words": [
     "* so to the client, never dropped without a word. */ ⏎ * ",

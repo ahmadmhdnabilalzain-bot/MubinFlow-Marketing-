@@ -31,6 +31,12 @@ const cache = (m: string, w5: number, w1: number, rd: number,
 export const ANTHROPIC_USAGE_PRICES: UsageTable = {
   provider: "anthropic", currency: "USD", readAt: "2026-12-20",
   rows: {
+    // 5.6 rows: read 2026-12-21 from the same page. The 5.5 rows stay:
+    // past spend is costed with them.
+    "claude-sonnet-5-6:in": row(2, "input token", "USD 2 per million"),
+    "claude-sonnet-5-6:out": row(10, "output token", "USD 10 per million"),
+    "claude-opus-5-6:in": row(4, "input token", "USD 4 per million"),
+    "claude-opus-5-6:out": row(20, "output token", "USD 20 per million"),
     "claude-sonnet-5-5:in": row(2, "input token", "USD 2 per million"),
     "claude-sonnet-5-5:out": row(10, "output token", "USD 10 per million"),
     "claude-opus-5-5:in": row(4, "input token", "USD 4 per million"),
@@ -46,6 +52,9 @@ export const ANTHROPIC_USAGE_PRICES: UsageTable = {
     // other models use the standard 0.1x multiplier": read at 0.1x.
     ...cache("claude-sonnet-5-5", 2.5, 4, 0.2, 1, 5),
     ...cache("claude-opus-5-5", 5, 8, 0.4, 2, 10),
+    // 5.6 cache reads are 0.05 of input (the page, 2026-12-21).
+    ...cache("claude-sonnet-5-6", 2.5, 4, 0.1, 1, 5),
+    ...cache("claude-opus-5-6", 5, 8, 0.2, 2, 10),
     ...cache("claude-haiku-5-5", 0.125, 0.2, 0.01, 0.05, 0.25),
     "web_search:request": { micros: 10_000, unit: "search", source: P,
       note: "USD 10 per 1,000 searches, on top of tokens; a failed "

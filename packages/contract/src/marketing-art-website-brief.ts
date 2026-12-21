@@ -11,10 +11,15 @@ import {
 } from "./marketing-fields";
 import { marketingArtifact } from "./marketing-envelope";
 
+/** A figure nobody gave is never filled in: the field stays and says
+ * "not given" and why (W-SITE-DOCS). A real figure reads as before. */
+const orNotGiven = <T extends z.ZodType>(schema: T) =>
+  z.union([schema, z.strictObject({ notGiven: text(1, 300) })]);
+
 const Goal = z.strictObject({
   goal: marketingProse(300),
   measure: text(1, 200),
-  target: MarketingQuantity,
+  target: orNotGiven(MarketingQuantity),
   baseline: marketingKnown(MarketingQuantity),
   primary: z.boolean(),
 });
@@ -46,8 +51,8 @@ const Language = marketingSection({
 });
 
 const Limits = marketingSection({
-  budget: Money,
-  deliveryWeeks: z.number().int().min(1),
+  budget: orNotGiven(Money),
+  deliveryWeeks: orNotGiven(z.number().int().min(1)),
   tech: marketingProse(600),
   outOfScope: z.array(text(1, 200)),
 });
@@ -63,7 +68,7 @@ export const MarketingWebsiteBriefBody = z.strictObject({
   languages: Language,
   limits: Limits,
   launchAndApproval: marketingSection({
-    launchDate: IsoDate,
+    launchDate: orNotGiven(IsoDate),
     approver: MarketingPerson,
     delegate: MarketingPerson,
   }),

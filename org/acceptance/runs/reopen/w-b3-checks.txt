@@ -1,0 +1,12 @@
+filed: 2026-12-21
+checks re-run for w-b3
+
+$ (packages/worker-service) npx vitest run search-order search-set
+exit 0
+ Test Files  2 passed (2)
+      Tests  28 passed (28)
+
+$ (packages/site-audit) npx vitest run sections
+exit 0
+ Test Files  1 passed (1)
+      Tests  3 passed (3)

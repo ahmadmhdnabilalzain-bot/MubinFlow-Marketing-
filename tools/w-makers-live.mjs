@@ -1,6 +1,6 @@
 // The live run of the picture makers on a SCRATCH copy of the own-site
 // order (never under jobs/): one real maker call per maker type, under
-// a USD 3 cap, a writer seat on Sonnet 5.5, pictures by Nano Banana 3
+// a USD 3 cap, a writer seat on Sonnet 5.6, pictures by Nano Banana 3
 // on fal, all through the metered gateway. Motion, the build and the
 // floor guidelines are named gaps and are not called.
 //   node --import tsx tools/w-makers-live.mjs <scratch-dir> [--live]
@@ -56,7 +56,7 @@ const o2 = JSON.parse(fs.readFileSync(file, 'utf8'));
 console.log(`scratch order ${file}, state ${stateOf(o2).step}, live ${live}`);
 const makers = makersFor({ live, jobsRoot, floorCapUsd: CAP,
   brandDir: 'site-v2/public/brand',
-  model: 'claude-sonnet-5-5' });
+  model: 'claude-sonnet-5-6' });
 const only = process.argv.find((a) => a.startsWith('--only='))
   ?.slice(7).split(',');
 const want = (k) => !only || only.includes(k);

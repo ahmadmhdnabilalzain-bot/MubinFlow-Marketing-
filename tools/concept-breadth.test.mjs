@@ -206,7 +206,7 @@ test('a missing or other-model review file does not stand', () => {
   fs.writeFileSync(badFile, 'Model: some-other-model\nCost: USD 0.01\n');
   assert.match(judged({ kind: 'sign-off',
     reviewFile: path.relative(root, badFile) })[0],
-  /is not a claude-opus-5-5 review with its cost/);
+  /is not a claude-opus-5-6 review with its cost/);
 });
 
 test('an approval by a role other than the director needs it too', () => {

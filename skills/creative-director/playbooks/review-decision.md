@@ -134,7 +134,7 @@ the maker can make. "Make it better", "more premium", "pop" and
 ## Pictures and films: the Opus seat judges
 
 When the work to judge is a picture or a clip, the judgement is made by
-Claude Opus (`claude-opus-5-5`, the model of `org/runtime.json`), which
+Claude Opus (`claude-opus-5-6`, the model of `org/runtime.json`), which
 sees pictures and the stills of a film, not by the worker. It cannot
 hear: sound is checked by ear by a person. LEDGER 4kc, 4na. Through
 `tools/media-review.mjs`:

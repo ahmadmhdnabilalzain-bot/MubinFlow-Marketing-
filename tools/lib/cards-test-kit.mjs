@@ -8,7 +8,7 @@ import { fileURLToPath } from 'node:url';
 
 export const ROOT = path.resolve(path.dirname(fileURLToPath(
   import.meta.url)), '..', '..');
-export const MODELS = { cd: 'claude-opus-5-5', sonnet: 'claude-sonnet-5-5' };
+export const MODELS = { cd: 'claude-opus-5-6', sonnet: 'claude-sonnet-5-6' };
 
 /** The stored own-site order, read from the repository root. */
 export function ownOrder() {
@@ -37,4 +37,16 @@ export function otherOrder() {
     sectorPatterns: { names: ['suite-first', 'proof-wall'] },
     freshEyes: { sector: ['clinic', 'health'], offer: ['booking',
       'software'] } };
+}
+
+/** The own-site order as it stood before its concept was written: a test
+ * of the card path starts there, however far the live order has gone. */
+export function beforeConcept(order) {
+  const early = (a) => ['assessment-website', 'council-record',
+    'client-brief'].includes(a);
+  const keep = (rows) => (rows ?? []).filter((r) => early(r.artifact));
+  const { waits, arabicHeadlines, ownerPick, ...rest } = order;
+  return { ...rest, signed: (order.signed ?? []).filter(early),
+    records: keep(order.records), approvals: keep(order.approvals),
+    awaiting: keep(order.awaiting) };
 }

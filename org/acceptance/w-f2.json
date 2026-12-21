@@ -2,7 +2,7 @@
   "unit": "W-F2",
   "branch": "claude/w-f-notify",
   "sha": "2da63d06",
-  "date": "2026-12-20",
+  "date": "2026-12-21",
   "ledger": [
     "4kg",
     "4qu",
@@ -10,22 +10,19 @@
   ],
   "checks": [
     {
-      "cmd": "pnpm notify package test",
-      "output": "org/acceptance/runs/notify-pkg-tests.txt"
-    },
-    {
-      "cmd": "web vitest: notify-api, notify-hooks, notify (tests/)",
-      "output": "org/acceptance/runs/notify-web-tests.txt"
+      "cmd": "(packages/notify) npx vitest run --testTimeout=60000; ...",
+      "output": "org/acceptance/runs/reopen/w-f2-checks.txt"
     }
   ],
-  "live": "org/acceptance/runs/notify-live.txt",
+  "live": "org/acceptance/runs/reopen/w-f2-live.txt",
   "visual": true,
   "review": "W-Y 2026-12-20: re-ran checks, read output; lead review open",
   "gaps": [
-    "Visual: client opt-in component, but no ui-bans tool on keen (4ss)",
-    "No uiBans output and no door trace filed for the opt-in screen",
-    "Live run uses a stand-in push service and a made subscription"
+    "no door trace (only a model run through the door files one)",
+    "opt-in and bell are on no client screen (live run mounts them)",
+    "push service is a local stand-in: no vendor or device"
   ],
   "status": "not done",
-  "reason": "not done 2026-12-21: gaps open"
+  "reason": "not done 2026-12-21: see gaps",
+  "uiBans": "org/acceptance/runs/reopen/w-f2-uibans.txt"
 }

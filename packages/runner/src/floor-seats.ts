@@ -1,6 +1,6 @@
 // The two seats of the floor-guidelines step (LEDGER 4mj, 4mu): the
-// creative director's seat on Claude Sonnet 5.5 and the web developer's
-// on Claude Opus 5.5, each an agent that reads its packs and each
+// creative director's seat on Claude Sonnet 5.6 and the web developer's
+// on Claude Opus 5.6, each an agent that reads its packs and each
 // metered by the usage gateway under `job`. No Gemini sits here. The
 // checker may read the whole study, so its limits are wider than a
 // council seat's.

@@ -50,7 +50,7 @@ test('4kc: a creative judgement needs a media-review file', () => {
   const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'gate-'));
   const good = path.join(dir, 'ok.md');
   fs.writeFileSync(good, reviewFile({ text: 'Fine.', inputTokens: 1,
-    outputTokens: 1, thoughtTokens: 0 }, 'claude-opus-5-5', '0.0100'));
+    outputTokens: 1, thoughtTokens: 0 }, 'claude-opus-5-6', '0.0100'));
   const wrong = path.join(dir, 'wrong.md');
   fs.writeFileSync(wrong, 'Fine.\nModel: other\n');
   const r = (o) => rec({ role: 'creative-director', kind: 'review',
@@ -61,7 +61,7 @@ test('4kc: a creative judgement needs a media-review file', () => {
   assert.match(judgementProblems(r({ reviewFile: path.join(dir, 'no.md') }),
     rd)[0], /does not exist/);
   assert.match(judgementProblems(r({ reviewFile: wrong }), rd)[0],
-    /not a claude-opus-5-5/);
+    /not a claude-opus-5-6/);
   assert.match(judgementProblems(rec({ judgement: 'picture' }), rd)[0],
     /no media-review file/);
   assert.deepEqual(judgementProblems(rec(), rd), []);

@@ -3,6 +3,7 @@
 // refused) puts the start unit; the unit's handler is the production
 // starter; it hands the verified payment to the machine of the order's
 // service, which marks the order paid and makes its first step.
+import crypto from "node:crypto";
 import fs from "node:fs";
 import os from "node:os";
 import path from "node:path";
@@ -24,6 +25,9 @@ import { CLIENT, freshDb, host } from "./kit";
 // the pre-make pause (LEDGER 4tr) holds every visual step; no variable
 // lifts it, so a test that makes with fakes opens the gate in code
 import "../../../tools/lib/gate-testkit.mjs";
+import { hashOf, headlineLines }
+  // @ts-expect-error plain module of the tools
+  from "../../../tools/lib/arabic-headlines.mjs";
 
 const OID = "00000000-0000-4000-8000-0000000000a1";
 const PRICES = path.join(fs.mkdtempSync(path.join(os.tmpdir(), "pr-")),
@@ -114,6 +118,19 @@ function heldText(text: string): boolean {
       .test(text));
 }
 
+/** The picked concept and the Arabic editor's recorded approval of its
+ * headline (4qg, 4sm): the build waits for both. */
+function approvedPick(dir: string) {
+  const concept = { id: "idea-1", headline: "Fresh daily | طازج كل يوم" };
+  const file = path.join(dir, "concept.json");
+  fs.writeFileSync(file,
+    JSON.stringify({ body: { landingConcepts: [concept] } }));
+  return { records: { artifact: "website-concept", files: [file] },
+    arabicHeadlines: { concept: concept.id, approved: true,
+      hash: hashOf(headlineLines(concept)),
+      models: ["claude-opus-5-5", "claude-sonnet-5-5"] } };
+}
+
 describe("a signed paid event reaches each order machine", () => {
   it("website: the payment reaches order.json and the build step runs",
     async () => {
@@ -125,14 +142,16 @@ describe("a signed paid event reaches each order machine", () => {
             async () => { calls.push(step); return { records: [] }; } }) } }));
       const file = path.join(w.dir, CLIENT, "order.json");
       fs.mkdirSync(path.dirname(file), { recursive: true });
+      const ok = approvedPick(path.dirname(file));
       fs.writeFileSync(file, JSON.stringify({ client: CLIENT,
+        arabicHeadlines: ok.arabicHeadlines,
         job: "client", jobNumber: "J-1", orderId: w.order, pictures: 5,
         shortlist: ["idea-1", "idea-2", "idea-3", "idea-4", "idea-5"],
         brand: { kind: "existing" }, orderVersion: 1, motion:
         { motion: "static" }, picks: [{ pick: "idea-1" }], signed: [
           "website-concept", "website-concept-pictures", "website-visuals",
           "website-design", "website-motion"], records: [
-          { artifact: "council-record" }, { artifact: "website-concept" },
+          { artifact: "council-record" }, ok.records,
           { artifact: "concept-preview" },
           { artifact: "website-concept-pictures" }] }));
       expect((await w.s.callback(w.ev.body, "0".repeat(64))).ok).toBe(false);
@@ -372,7 +391,7 @@ describe("a signed paid event reaches each order machine", () => {
     const records = pgRecords(h.db, h.time.iso);
     expect(await records.get("logo-order-events", `${CLIENT}/${OID}`))
       .toEqual([{ kind: "intake" }, { kind: "brief-confirmed" },
-        { kind: "paid" }]);
+        { kind: "paid", at: expect.any(String) }]);
     await m.paid(p);
     expect((await records.get<unknown[]>("logo-order-events",
       `${CLIENT}/${OID}`))!.length).toBe(3);

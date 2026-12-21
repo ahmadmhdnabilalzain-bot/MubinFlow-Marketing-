@@ -19,8 +19,10 @@ function ledgerSays(id, words, root) {
   try {
     const item = fs.readFileSync(path.join(root, 'LEDGER.md'), 'utf8')
       .split(/^(?=- \*\*)/m).find((t) => t.startsWith(`- **${id}**`));
-    return !!item && /Owner[^"\n]*(\n[^"\n]*)?"/.test(item)
-      && flat(item).includes(flat(words));
+    if (!item || !/Owner[^"\n]*(\n[^"\n]*)?"/.test(item)) return false;
+    // only what stands between quotation marks was said by the owner
+    return (flat(item).match(/"[^"]*"/g) ?? [])
+      .some((q) => q.includes(flat(words)));
   } catch { return false; }
 }
 
@@ -38,7 +40,10 @@ function spent(step, e) {
       `${step.artifact}-${step.agent}-sign-off.loop.json`), 'utf8'));
     return rec.ownerLift?.ledger === e.ledger
       && rec.docVersion === step.version;
-  } catch { return false; }
+  } catch (e) {
+    // never run: no record. A record that cannot be read is a doubt.
+    return e.code !== 'ENOENT';
+  }
 }
 
 /** The lift that opens this step, as { ledger, words }, or null.

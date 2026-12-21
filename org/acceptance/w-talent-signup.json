@@ -8,16 +8,18 @@
   ],
   "checks": [
     {
-      "cmd": "targeted tests, tsc, pool audit --full",
-      "output": "org/acceptance/runs/batch-0725-tests.txt"
+      "cmd": "(apps/web) npx vitest run talent-rules talent-save ...",
+      "output": "org/acceptance/runs/reopen/w-talent-signup-checks.txt"
     }
   ],
-  "live": "docs/verification/talent-signup.txt",
+  "live": "org/acceptance/runs/reopen/w-talent-signup-live.txt",
   "visual": true,
   "review": "lead 2026-12-21: re-ran checks; merged; not judged (4tr)",
   "gaps": [
+    "no door trace (only a model run through the door files one)",
     "needs a real e-mail provider before launch"
   ],
   "status": "reopened",
-  "reason": "reopened 2026-12-21: no ui-bans output or door trace was filed"
+  "reason": "reopened 2026-12-21: see gaps",
+  "uiBans": "org/acceptance/runs/reopen/w-talent-signup-uibans.txt"
 }

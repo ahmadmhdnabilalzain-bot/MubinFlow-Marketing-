@@ -10,13 +10,19 @@ import {
   good, keptOf, make, prepare,
 } from './lib/concept-flow-kit.mjs';
 
+// These tests stand in a maker that submits faults unchecked, to prove the
+// host's own gates still judge it (am-40: a real one checks first).
+process.env.MAKE_TEST_UNCHECKED = '1';
+
 const rewrite = (b) => {
   b.landingConcepts[2].lookAndFeel = 'A look the council never wrote.';
   return b;
 };
 const spy = (seen, input) => session(async (r) => {
   seen.push(`${r.system}\n${r.first}`);
-  await r.dispatch('artifact_submit', input());
+  const sent = input();
+  await r.dispatch('artifact_check', sent);
+  await r.dispatch('artifact_submit', sent);
   r.emit({ kind: 'message', text: 'Submitted for review.' });
 });
 const versioned = (w, kept, plan) => {

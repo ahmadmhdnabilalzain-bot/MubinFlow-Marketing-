@@ -26,6 +26,10 @@ import {
 } from './lib/concept-testkit.mjs';
 import { previewed } from './lib/preview-flowkit.mjs';
 
+// These tests stand in a maker that submits faults unchecked, to prove the
+// host's own gates still judge it (am-40: a real one checks first).
+process.env.MAKE_TEST_UNCHECKED = '1';
+
 test('am-12: the five carry the kept palette and the logo by ground',
   async () => {
     const m = await import('../packages/marketing/src/marketing/index.ts');
@@ -290,7 +294,7 @@ test('a gate fault is revised once and the document then stands, '
   assert.match(usage, /"step":"website-concept"/);
   assert.match(usage, /"step":"concept-bench"/);
   const review = fs.readFileSync(rec.reviewFile, 'utf8');
-  assert.match(review, /^Model: claude-opus-5-5$/m);
+  assert.match(review, /^Model: claude-opus-5-6$/m);
   assert.equal(nextStep(order, true, (f) => read(f)).step,
     'concept-preview', '4qe: the previews come before the go');
 });

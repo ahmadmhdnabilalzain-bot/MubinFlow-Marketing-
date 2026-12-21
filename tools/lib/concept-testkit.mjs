@@ -42,8 +42,8 @@ function draft(n, drafter) {
 
 /** An accepted council run: six drafts, five picked, three seats. */
 export function councilRun() {
-  const seats = [['m-one', 'anthropic', 'claude-opus-5-5'],
-    ['m-two', 'anthropic', 'claude-sonnet-5-5'],
+  const seats = [['m-one', 'anthropic', 'claude-opus-5-6'],
+    ['m-two', 'anthropic', 'claude-sonnet-5-6'],
     ['m-three', 'google', 'gemini-test']];
   const drafts = [1, 2, 3, 4, 5, 6].map((n) => draft(n, seats[n % 3][0]));
   return { job: 'INT-make-test', status: 'accepted', coreHash: 'a'.repeat(64),
@@ -224,7 +224,9 @@ export function scriptedAsk(verdicts = ['approved'], behind = false,
 /** A maker's session that submits `inputs` in turn, one for each run. */
 export function makerSession(call) {
   return session(async (r) => {
-    const out = (await r.dispatch('artifact_submit', call())).text;
+    const input = call();
+    await r.dispatch('artifact_check', input);
+    const out = (await r.dispatch('artifact_submit', input)).text;
     if (!/"ok":\s*true/.test(out)) throw new Error(`refused: ${out}`);
     r.emit({ kind: 'message', text: 'Submitted for review.' });
   });

@@ -73,11 +73,39 @@
       "limits": {
         "type": "object",
         "properties": {
-          "budget": {"$ref": "#/$defs/__schema24"},
+          "budget": {
+            "anyOf": [
+              {"$ref": "#/$defs/__schema24"},
+              {
+                "type": "object",
+                "properties": {
+                  "notGiven": {
+                    "type": "string",
+                    "minLength": 1,
+                    "maxLength": 300
+                  }
+                },
+                "required": ["notGiven"],
+                "additionalProperties": false
+              }
+            ]
+          },
           "deliveryWeeks": {
-            "type": "integer",
-            "minimum": 1,
-            "maximum": 9007199254740991
+            "anyOf": [
+              {"type": "integer", "minimum": 1, "maximum": 9007199254740991},
+              {
+                "type": "object",
+                "properties": {
+                  "notGiven": {
+                    "type": "string",
+                    "minLength": 1,
+                    "maxLength": 300
+                  }
+                },
+                "required": ["notGiven"],
+                "additionalProperties": false
+              }
+            ]
           },
           "tech": {"type": "string", "minLength": 1, "maxLength": 600},
           "outOfScope": {
@@ -91,7 +119,23 @@
       "launchAndApproval": {
         "type": "object",
         "properties": {
-          "launchDate": {"$ref": "#/$defs/__schema2"},
+          "launchDate": {
+            "anyOf": [
+              {"$ref": "#/$defs/__schema2"},
+              {
+                "type": "object",
+                "properties": {
+                  "notGiven": {
+                    "type": "string",
+                    "minLength": 1,
+                    "maxLength": 300
+                  }
+                },
+                "required": ["notGiven"],
+                "additionalProperties": false
+              }
+            ]
+          },
           "approver": {"$ref": "#/$defs/__schema29"},
           "delegate": {"$ref": "#/$defs/__schema29"}
         },
@@ -572,7 +616,23 @@
         "properties": {
           "goal": {"type": "string", "minLength": 1, "maxLength": 300},
           "measure": {"type": "string", "minLength": 1, "maxLength": 200},
-          "target": {"$ref": "#/$defs/__schema23"},
+          "target": {
+            "anyOf": [
+              {"$ref": "#/$defs/__schema23"},
+              {
+                "type": "object",
+                "properties": {
+                  "notGiven": {
+                    "type": "string",
+                    "minLength": 1,
+                    "maxLength": 300
+                  }
+                },
+                "required": ["notGiven"],
+                "additionalProperties": false
+              }
+            ]
+          },
           "baseline": {
             "anyOf": [
               {"$ref": "#/$defs/__schema23"},

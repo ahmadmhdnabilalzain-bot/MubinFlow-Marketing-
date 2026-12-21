@@ -4,7 +4,7 @@
 import { EventEmitter } from "node:events";
 import { PassThrough, Writable } from "node:stream";
 
-const IDS = { sonnet: "claude-sonnet-5-5", opus: "claude-opus-5-5",
+const IDS = { sonnet: "claude-sonnet-5-6", opus: "claude-opus-5-6",
   haiku: "claude-haiku-5-5" };
 
 export const FAKE_TEXT = "A plain answer in words. ".repeat(12).trim();

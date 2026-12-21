@@ -18,8 +18,8 @@ test("held (4ts): the run fails and nothing reaches the filing tool", () => {
 });
 
 test("open: Sonnet, Opus review, Sonnet, one filing of the adjusted", () => {
-  assert.match(b, /model runs: claude-sonnet-5-5, claude-sonnet-5-5/);
-  assert.match(b, /Opus reviews: claude-opus-5-5/);
+  assert.match(b, /model runs: claude-sonnet-5-6, claude-sonnet-5-6/);
+  assert.match(b, /Opus reviews: claude-opus-5-6/);
   assert.match(b, /: artifact_submit:checklist v2\n/);
   assert.doesNotMatch(b, /checklist v1/);
   assert.match(b, /run done/);

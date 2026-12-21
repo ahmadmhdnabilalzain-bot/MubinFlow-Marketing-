@@ -45,7 +45,7 @@ function mainModel(use: unknown, fallback: string): string {
 }
 
 /** The model that sees, over the signed-in client. */
-export function sdkSee(model = "claude-sonnet-5-5", exe?: string): See {
+export function sdkSee(model = "claude-sonnet-5-6", exe?: string): See {
   // through the knowledge door (LEDGER 4sk): the call names its job, step
   // and role with `withUsage`; its rules and brief go into the system
   return (r) => gatedCommand({ provider: "anthropic", model,

@@ -169,6 +169,21 @@ export const MarketingArtifactCheckInput = z.strictObject({
 export type MarketingArtifactCheckInput =
   z.infer<typeof MarketingArtifactCheckInput>;
 
+/** A field-level repair of the draft last sent (4xx): only the faulted
+ * paths travel, and the host checks or submits the patched document. */
+export const MarketingArtifactPatchInput = z.strictObject({
+  client,
+  artifact: z.string().min(1).max(80),
+  patches: z.array(z.strictObject({
+    path: z.string().min(1).max(200),
+    value: z.unknown(),
+  })).min(1).max(60),
+  then: z.enum(["check", "submit"]),
+  as: SubmitAs,
+});
+export type MarketingArtifactPatchInput =
+  z.infer<typeof MarketingArtifactPatchInput>;
+
 /** The host records the calling agent's review of a version: points,
  * and the closing of its own earlier blocking points. The verdict
  * follows from them; one given must agree with them. */
@@ -341,6 +356,8 @@ export const MARKETING_TOOLS = {
   artifact_check: { input: MarketingArtifactCheckInput,
     description: "Dry run of `artifact_submit` (same input): all "
       + "faults; stores nothing." },
+  artifact_patch: { input: MarketingArtifactPatchInput,
+    description: "Repair fields of your last draft; then check or submit." },
   review_record: { input: MarketingReviewRecordInput,
     description: "Record your verdict on a version you review." },
   signoff_decide: { input: MarketingSignoffDecideInput,
@@ -378,12 +395,11 @@ export const MARKETING_TOOLS = {
       + "your piece to the renderer for stills, a draft or the final; "
       + "you get the measures and the frames, not the film." },
   media_make: { input: MarketingMediaMakeInput,
-    description: "Make the picture, film, voice, music or effects an "
-      + "asset of your signed generation plan names (act make), or, as "
-      + "the quality reviewer, accept or refuse an attempt (act judge). "
-      + "The host picks the model, checks the plan's money and "
-      + "attempts first, keeps every attempt and has the viewer look "
-      + "at what was made." },
+    description: "Make the media an asset of your signed generation "
+      + "plan names (act make), or, as quality reviewer, accept or "
+      + "refuse an attempt (act judge). The host picks the model, "
+      + "checks money and attempts, keeps every try and has it "
+      + "looked at." },
   public_read: { input: MarketingPublicReadInput,
     description: "Read a public business account's figures or recent "
       + "posts, or the computed measures of what was stored: what the "
@@ -515,10 +531,9 @@ export const MARKETING_TOOLS = {
       + "the PPC specialist may." },
   lesson_propose: { input: MarketingLessonProposeInput,
     description: "Propose a lesson: one \"Do ...\" or \"Do not ...\" "
-      + "rule of at most 300 characters, for named roles and artifacts, "
-      + "from a return, a client amend, a failed check or a retro. It "
-      + "is filed as proposed; a decider approves it. Never put a "
-      + "client's words in a rule." },
+      + "rule, at most 300 characters, for named roles and artifacts, "
+      + "from a return, amend, failed check or retro. A decider "
+      + "approves it. Never put a client's words in a rule." },
   lesson_decide: { input: MarketingLessonDecideInput,
     description: "Approve or retire a proposed lesson, with a reason. "
       + "A client lesson is decided by the signer of its artifact or "

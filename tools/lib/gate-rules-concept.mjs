@@ -7,7 +7,9 @@ import fs from 'node:fs';
 import { AMBITION_NOTE, conceptAmbitionFaults } from './ambition-gate.mjs';
 import { briefItemsOf, coverageFaults } from './brief-coverage.mjs';
 import { brandKept } from './brand-source.mjs';
-import { changeListFaults, changeListProblems } from './change-list.mjs';
+import {
+  changeListFaults, changeListOf, changeListProblems,
+} from './change-list.mjs';
 import { clientNoveltyFaults } from './client-novelty-gate.mjs';
 import { benchProblems } from './concept-bench.mjs';
 import { conceptCopyProblems } from './concept-copy.mjs';
@@ -140,7 +142,10 @@ export const CONCEPT_GATES = [
       + 'no item it marks removed appears anywhere in the document.',
     run: (c) => [...changeListProblems(c.order, intakeOf(c.order)),
       ...changeListFaults(c.order, JSON.stringify(c.body ?? {}), {},
-        intakeOf(c.order))] },
+        intakeOf(c.order))],
+    lists: (c) => ({ 'removed items': changeListOf(c.order,
+      intakeOf(c.order)).filter((x) => x.action === 'remove')
+      .map((x) => x.name) }) },
   { id: 'five', ledger: '4lk', by: 'code',
     checks: 'The approved concepts are exactly the count below, each '
       + 'its own.',
@@ -155,8 +160,12 @@ export const CONCEPT_GATES = [
       + 'mark said in `suite.how`, each coming one shown, the count of '
       + 'coming ones as signed), makes no claim of approval, and keeps '
       + 'the brand.',
-    lists: (c) => ({ 'written concepts, at least':
-      countsOf(c.order).written }),
+    lists: (c) => {
+      const suite = suiteRecordOf(c.order) ?? {};
+      return { 'written concepts, at least': countsOf(c.order).written,
+        'live products': suite.live, 'next': suite.next,
+        'coming soon': suite.coming, 'coming count': suite.comingCount };
+    },
     run: (c) => conceptLoopProblems(c.body, { whole: true,
       job: c.order.job, counts: countsOf(c.order), brand: brandKept(c.order),
       suite: suiteRecordOf(c.order) }) },

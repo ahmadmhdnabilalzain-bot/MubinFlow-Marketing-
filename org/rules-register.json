@@ -28570,6 +28570,25 @@
    "kinds": "all"
   },
   {
+   "id": "L-4yp",
+   "source": {
+    "ledger": "4yp",
+    "file": "LEDGER.md"
+   },
+   "words": [
+    "\"So from now on, any new subsession you want to open, you ",
+    "can use Sonnet 5.6 instead of 5.5.\""
+   ],
+   "applies": [
+    "flow"
+   ],
+   "check": "code",
+   "evidence": [
+    "tools/rules-u08.test.mjs"
+   ],
+   "kinds": "all"
+  },
+  {
    "id": "L-4yq",
    "source": {
     "ledger": "4yq",
@@ -28585,6 +28604,62 @@
    "evidence": [
     "tools/review-lift.test.mjs",
     "tools/cards-expand.test.mjs"
+   ],
+   "kinds": "all"
+  },
+  {
+   "id": "L-4yr",
+   "source": {
+    "ledger": "4yr",
+    "file": "LEDGER.md"
+   },
+   "words": [
+    "\"and the same for Opus. Whoever was on 5.5, make him 5.6.\""
+   ],
+   "applies": [
+    "flow"
+   ],
+   "check": "code",
+   "evidence": [
+    "tools/model-ids.test.mjs"
+   ],
+   "kinds": "all"
+  },
+  {
+   "id": "L-4ys",
+   "source": {
+    "ledger": "4ys",
+    "file": "LEDGER.md"
+   },
+   "words": [
+    "\"dont put limits on cost. we still didnt launch and i ",
+    "wanna know exactly what is going on.\""
+   ],
+   "applies": [
+    "flow",
+    "copy"
+   ],
+   "check": "code",
+   "evidence": [
+    "tools/claude-uncapped.test.mjs"
+   ],
+   "kinds": "all"
+  },
+  {
+   "id": "L-4yt",
+   "source": {
+    "ledger": "4yt",
+    "file": "LEDGER.md"
+   },
+   "words": [
+    "\"Keep the check\""
+   ],
+   "applies": [
+    "process"
+   ],
+   "check": "code",
+   "evidence": [
+    "tools/done-gate.test.mjs"
    ],
    "kinds": "all"
   },

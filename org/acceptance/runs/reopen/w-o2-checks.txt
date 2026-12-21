@@ -1,0 +1,7 @@
+filed: 2026-12-21
+checks re-run for w-o2
+
+$ (apps/web) npx vitest run limit-store sign-in-security demo-seed
+exit 0
+ Test Files  3 passed (3)
+      Tests  17 passed (17)

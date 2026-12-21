@@ -40,7 +40,8 @@ test('it carries every item of the brief exactly once', () => {
 
 test('every sector pattern and kept colour once, taste and assets in',
   () => {
-    const o = ownOrder();
+    const o = { ...ownOrder(), screenAssets: [{ id: 'm',
+      product: 'MubinFlow - Marketing', file: 'x/marketing-home.png' }] };
     const s = conceptSheet(o).text;
     for (const n of o.sectorPatterns.names) {
       assert.equal(count(s, `- ${n}:`), 1, n);
@@ -48,7 +49,7 @@ test('every sector pattern and kept colour once, taste and assets in',
     for (const c of o.brand.colours) {
       assert.equal(count(s, `#${c.hex}`), 1, c.hex);
     }
-    assert.match(s, /Real product screens on file \(8\)/);
+    assert.match(s, /Real product screens on file \(9\).*marketing home/);
     assert.match(s, /Brand marks on file: 5/);
     assert.match(s, /calm modern motion/);
   });

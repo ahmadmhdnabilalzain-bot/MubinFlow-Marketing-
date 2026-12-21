@@ -16,6 +16,10 @@ import { conceptKeptProblems } from './lib/make-concept-kept.mjs';
 import { directionFaults, narrowOf } from './lib/concept-wire.mjs';
 import { assemble, REPO } from './lib/model-door.mjs';
 
+// These tests stand in a maker that submits faults unchecked, to prove the
+// host's own gates still judge it (am-40: a real one checks first).
+process.env.MAKE_TEST_UNCHECKED = '1';
+
 /** A maker that notes what it was given, then submits. */
 const spy = (seen, input) => session(async (r) => {
   seen.push({ system: r.system, first: r.first });
