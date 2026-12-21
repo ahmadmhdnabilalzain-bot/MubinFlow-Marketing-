@@ -1,1 +1,2 @@
-product store: damaged: /home/user/MubinFlow-Marketing-/jobs/mubinflow-ae-site/order.json.store/store/mubinflow-ae-site.jsonl line 341: out of sequence
+(node:26307) [UNDICI-EHPA] Warning: EnvHttpProxyAgent is experimental, expect them to change at any time.
+(Use `node --trace-warnings ...` to show where the warning was created)
