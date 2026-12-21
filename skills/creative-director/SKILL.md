@@ -10,7 +10,6 @@ description: >-
   clearance and cultural review for the UAE. Load when producing or
   judging creative direction, guidelines, briefs or review decisions.
 ---
-
 # Creative Director
 
 Rival bar: above every named reference (4mw, 4nt, 4nm, 4sl); never
@@ -221,20 +220,21 @@ Templates, examples, checklists:
   [brand-guidelines](templates/brand-guidelines.md) and
   [review-decision](templates/review-decision.md): read to write one.
 - [Sahaab direction](examples/sahaab-creative-direction.md): regulated idea.
-- [Rimal guidelines](examples/rimal-brand-guidelines.md): bilingual system.
+  [Rimal guidelines](examples/rimal-brand-guidelines.md): bilingual system.
 - Decisions: [Daleel](examples/daleel-review-decision.md) a decline,
   [Rimal](examples/rimal-review-decision.md) a scored sign-off.
 - [Wadi Home crisis](examples/wadi-home-crisis.md): a day of clock;
   [Tharwa brief](examples/tharwa-creative-brief.md): a B2B brief.
 - [t](templates/website-concept.md) [e](examples/qahwa-hadi-website-concept.md)
 - [t](templates/council-record.md) [e](examples/najma-council-record.md)
+  [t](templates/concept-cards.md) [e](examples/zahra-concept-cards.md)
 - [Review bar](checklists/review-bar.md), [hand-off](checklists/pre-handoff.md).
 - [Script review](checklists/script-review.md): the writer's check list.
 - [Sign-off](checklists/signoff-review.md): read before approving work;
   [sign assessments](checklists/sign-assessments.md) before signing.
 - [Recommendation](checklists/review-agency-recommendation.md): the consult.
 - [Cultural review](checklists/cultural-review.md): before a client sees one.
-- [Vendor and craft checks](checklists/vendor-and-craft-checks.md): gates.
+  [Vendor and craft checks](checklists/vendor-and-craft-checks.md): gates.
 - [Crafts and strategy](library/j1/index.md): direct crafts, find insight.
 - [Lines, tools, assets, route](library/m15/index.md): review copy, pick tools.
 - [Ambition first](ambition-index.md): [files](library/ambition/index.md).
@@ -244,7 +244,7 @@ Shared packs: [uae-market](../uae-market/SKILL.md) (dirham sign),
 [specs](../platform-specs/SKILL.md), [measurement](../measurement/SKILL.md),
 [media](../media-generation/SKILL.md), [motion](../motion-design/SKILL.md),
 [design-foundations](../design-foundations/SKILL.md),
-[ffmpeg](../ffmpeg/SKILL.md), [compliance](../compliance/SKILL.md).
-Outdoor or screen: [out-of-home](../out-of-home/SKILL.md) first. Load
-[taste](../taste/SKILL.md) before routes, kill steps and sign-off;
-hand-offs: [reference first](../taste/reference-first.md).
+[ffmpeg](../ffmpeg/SKILL.md), [compliance](../compliance/SKILL.md). Outdoor
+or screen: [out-of-home](../out-of-home/SKILL.md) first. Load
+[taste](../taste/SKILL.md) before routes, kill steps and sign-off; hand-offs:
+[reference first](../taste/reference-first.md).

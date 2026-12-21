@@ -218,9 +218,9 @@ Documents: assessment-conversion, cro-audit, experiment-plan, landing-page-spec.
 #### `website`
 Website: available.
 Documents: assessment-website, landing-page-build, qa-report, website-brief,
-website-concept, concept-preview, council-record, website-concept-pictures,
-website-motion-choice, website-copy, website-visuals, website-design,
-website-motion, website-build, website-launch.
+website-concept, concept-preview, concept-cards, card-preview, council-record,
+website-concept-pictures, website-motion-choice, website-copy, website-visuals,
+website-design, website-motion, website-build, website-launch.
 
 #### `agency-only`
 The agency's own work: not available yet.

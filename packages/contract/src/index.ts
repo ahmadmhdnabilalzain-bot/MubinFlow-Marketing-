@@ -31,6 +31,7 @@ export * from "./marketing-art-community-rules";
 export * from "./marketing-art-competitor-watch";
 export * from "./marketing-art-competitor-watch-rows";
 export * from "./marketing-art-composite-pass";
+export * from "./marketing-art-concept-cards";
 export * from "./marketing-art-concept-preview";
 export * from "./marketing-art-content-calendar";
 export * from "./marketing-art-content-pillars";
