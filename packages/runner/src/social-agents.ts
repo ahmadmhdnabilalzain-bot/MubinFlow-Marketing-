@@ -28,7 +28,8 @@ export type Motion = { family: string; component: string;
 export type FilmAsk = { speaker?: { look: string;
   voice: { id: string; language: "en" | "ar" } } | undefined;
   shots: { scene: string; seconds?: number | undefined;
-    line?: string | undefined }[]; dub?: "en" | "ar" | undefined };
+    line?: string | undefined }[]; dub?: "en" | "ar" | undefined;
+  retry?: boolean | undefined };
 export type WrittenPiece = { kind: "post" | "carousel" | "story" | "reel";
   platform: string; day: string; picture: string;
   caption: { en: string; ar: string };
@@ -65,7 +66,7 @@ const FILM = { type: "object", required: ["shots"], description: "A reel "
     "voice"], properties: { look: str, voice: { type: "object",
       required: ["id", "language"], properties: { id: str,
         language: { enum: ["en", "ar"] } } } } },
-dub: { enum: ["en", "ar"] } } };
+dub: { enum: ["en", "ar"] }, retry: { type: "boolean" } } };
 const DESIGN = { type: "object", required: ["copy"], description: "A "
   + "post only: the design laid over its picture, from the social "
   + "design options in your system text.", properties: { family: str,
@@ -107,7 +108,7 @@ const Film = z.object({ shots: z.array(z.object({
   line: z.string().min(1).optional() })).min(1).max(3),
 speaker: z.object({ look: z.string().min(1), voice: z.object({
   id: z.string().min(1), language: z.enum(["en", "ar"]) }) }).optional(),
-dub: z.enum(["en", "ar"]).optional() });
+dub: z.enum(["en", "ar"]).optional(), retry: z.boolean().optional() });
 // a line given in one language or in both: the English one is drawn
 const Line = z.union([z.string().min(1), z.object({ en: z.string().min(1),
   ar: z.string().optional() })]);

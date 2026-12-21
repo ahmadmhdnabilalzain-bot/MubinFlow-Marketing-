@@ -98,4 +98,34 @@ const AT = '2026-12-21T08:00:00Z';
     .map((f) => [f, row.can.includes(f), !!row.proofs?.[f]?.source,
       !!row.proofs?.[f]?.proof]), lip: row.can.includes('lip-sync') };
 }
+{ // 6. a reel that asks for `retry`: a shot that fails its face
+  // measure is made again once, by the real ladder (takes-ladder)
+  const m = await import(new URL('../../packages/media-gen/src/'
+    + 'index.ts', import.meta.url).href);
+  const r = rig('retry', [reel('2026-12-25', { ...SPOKEN, retry: true })]);
+  let n = 0; let secs = 4;
+  const d = fakePorts(r.log.calls);
+  const ports = { ...d, ladder: (t) => m.nextStep(t, { total: 1,
+    unit: 'usd' }),
+  shot: async (a) => { secs = a.seconds; n += 1; return d.shot(a); },
+  probe: async () => ({ lengthMs: secs * 1000, frames: 90, width: 1080,
+    height: 1920 }),
+  face: async () => ({ verdict: n === 1 ? 'fail' : 'pass', shots: [] }) };
+  const seams = socialSeams({ agents: { write: async () => [reel(
+    '2026-12-25', { ...SPOKEN, retry: true })], repair: async (_b, p) => p,
+  seat: async (_b, _p, _w, film) => { r.log.seat.push(film);
+    return { ok: true }; }, revise: async (_b, p) => p },
+  pictures: async () => ({ bytes: standInPng(), standIn: true }), base,
+  platform: 'instagram', jobsRoot: path.join(base, 'jobs'),
+  job: 'INT-social-retry', briefOf: brief, catalogue: 'CAT',
+  describe: async () => ({ text: 'WRITTEN DESCRIPTION' }),
+  genPorts: async () => ports });
+  const set = await seams.makeSet('c1', 'o-retry', 1, AT);
+  const p = set.pieces?.[0];
+  const sen = await seams.senior('c1', 'o-retry', p);
+  out.retry = { ok: set.ok, shots: names(r.log.calls).filter((x) => x
+    === 'shot').length, takes: p?.film?.shots?.[0]?.takes?.map((t) => [
+    t.attempt, t.kept]), files: p?.files, seat: r.log.seat[0]
+    ?.description };
+}
 console.log(JSON.stringify(out));

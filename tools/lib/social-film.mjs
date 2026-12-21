@@ -8,6 +8,7 @@ import path from 'node:path';
 import { filmFacts } from './seat-eyes.mjs';
 import { CANVAS, motionRefusal, renderMotion } from './social-motion.mjs';
 import { dialogueFilm, filmRefusal } from './social-genfilm-plan.mjs';
+import { takesText } from './social-genfilm-takes.mjs';
 
 export const REAL = { refusal: motionRefusal, render: renderMotion };
 
@@ -105,7 +106,8 @@ export function checkText({ checks, shots = [] }) {
     c.reason})` : ''}.` : `${name}: no spoken shot to measure.`;
   return `Measured by code, not seen: ${shots.length} shots. `
     + `${one('mouth against sound', checks.sync)} `
-    + one('face against the speaker picture', checks.face);
+    + one('face against the speaker picture', checks.face)
+    + takesText(shots);
 }
 
 /** The piece's files: the film first (when made), then the plate. */

@@ -616,12 +616,12 @@
  },
  "segments": {
   "website/studies": {
-   "files": 2744,
-   "bytes": 14592163
+   "files": 2745,
+   "bytes": 14592584
   },
   "logo-and-identity/studies": {
-   "files": 2245,
-   "bytes": 11192240
+   "files": 2246,
+   "bytes": 11192661
   },
   "social-content/studies": {
    "files": 2502,
@@ -664,8 +664,8 @@
    "bytes": 6085988
   },
   "social-content/craft": {
-   "files": 1559,
-   "bytes": 10288349
+   "files": 1560,
+   "bytes": 10288770
   },
   "seo-geo/craft": {
    "files": 950,
@@ -10827,6 +10827,13 @@
      ]
     },
     "social-content": {
+     "genfilm-retakes.md": [
+      "Retakes of a generated film",
+      "Add `retry: true` to `film` when the reel is a...",
+      "685fa30c9708f235",
+      "studies",
+      421
+     ],
      "rv-k-roi.md": [
       "Playbook: what a small client can measure from...",
       "Use when a small UAE client (a shop, a clinic,...",

@@ -200,6 +200,9 @@ export async function genFilmPorts(o) {
           bytes: Buffer.from(got.files[0]) };
       });
     },
+    /** The retry ladder (takes-ladder): the next step for a shot's
+     * takes; the ceiling per shot is one dollar of takes. */
+    ladder: (takes) => m.nextStep(takes, { total: 1, unit: 'usd' }),
     sync: async (f) => {
       const need = measureLibsProblem();
       if (need) throw new Error(need);

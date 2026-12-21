@@ -5098,11 +5098,17 @@
     "measures but never makes a failed shot again."
    ],
    "gap": [
-    "Parity audit 2026-12-21: BUILT-UNREACHED..",
-    "Read: docs/plan/parity/video-a.md"
+    "Closed 2026-12-21 (f-takes): `film.retry` makes a shot that fails",
+    "its length, mouth or face measure again once, by the media-gen",
+    "takes ladder, with one clause changed; both takes are kept in the",
+    "zip and the cost of both is counted; never a third take. Test:",
+    "tools/social-genfilm-takes.test.mjs and the retry case of",
+    "tools/social-genfilm-reach.test.mjs. Proof:",
+    "docs/verification/f-takes.txt."
    ],
    "unit": "parity-f-takes",
-   "status": "open"
+   "status": "closed-with-proof",
+   "proof": "docs/verification/f-takes.txt"
   },
   {
    "id": "video-a.promise.parity-t22-grade-match",
