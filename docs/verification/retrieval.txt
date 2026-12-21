@@ -124,3 +124,72 @@ hard held          n= 32  R@3  62.5  R@10  75.0  MRR 0.596
   that list (tested: the reviewer asks the reranker nothing).
 - Runner scope now carries service, step segments, channel and asset kind
   read from the task's artifact id.
+
+================ ROUND 3 addendum (2026-12-21) ================
+Owner: "Questions will never be worded exactly" (LEDGER 4wt).
+
+== (A) Set 2: 148 asks written as an agent sends them at an order step ==
+Source: sections read by hand from the packs of each service, asks worded
+in an agent's voice at a step (artifact, doubt); NEVER labelled from search
+output. 78 share no key word with their section (key word = a stem in
+under 1% of sections), 66 share some, 4 exact. 53 held out by id hash
+(40% of the 144 hard asks), never tuned on. Set 1 (170) is unchanged.
+Total 318 questions. Set 2 per service: logo 21, website 30, social-content
+25, campaigns 24, ugc 26, seo-geo 22.
+
+== (B) Meaning search ==
+Model: Xenova/multilingual-e5-small (8-bit onnx, 118 MB, CPU, English and
+Arabic), pinned revision; tools/embed.py; index tools/build-embeddings.mjs
+into lab/private/embeddings/ (generated, not committed), stored by the sha of the
+text embedded (heading path + first 700 characters).
+Index: 49,200 unique texts of 49,378 sections, vectors 18.9 MB + manifest
+0.6 MB; first build 509 s on 4 cores; a rebuild embeds only changed text.
+Fusion: BM25 top 100 (filtered) + meaning top 100 by reciprocal rank (k=60),
+top 30 reranked. One list, built once, on the step record (4vc).
+
+== Scores, all 318 questions ==
+filter + label (BM25 only):
+overall            n=318  R@3  54.4  R@10  66.4  MRR 0.493
+  hard held-out (set 1)  / hard HELD-OUT (set 2):
+hard held-out (set 1) n= 32  R@3  53.1  R@10  62.5  MRR 0.497
+hard HELD-OUT (set 2) n= 53  R@3  45.3  R@10  60.4  MRR 0.342
++ meaning (fusion, no reranker):
+overall            n=318  R@3  50.3  R@10  67.0  MRR 0.471
+hard held-out (set 1) n= 32  R@3  53.1  R@10  71.9  MRR 0.448
+hard HELD-OUT (set 2) n= 53  R@3  32.1  R@10  60.4  MRR 0.299
++ rerank only (no meaning):
+overall            n=318  R@3  66.4  R@10  72.6  MRR 0.635
+hard held-out (set 1) n= 32  R@3  59.4  R@10  75.0  MRR 0.600
+hard HELD-OUT (set 2) n= 53  R@3  67.9  R@10  71.7  MRR 0.575
+FULL: filter + label + meaning + rerank (heading path in the rerank text):
+retrieval score: plain BM25 + filter + label + meaning + rerank, meaning on 318, reranked 318 of 318 (515 ms a query)
+overall            n=318  R@3  68.9  R@10  77.0  MRR 0.657
+logo-and-identity  n= 49  R@3  63.3  R@10  71.4  MRR 0.584
+seo-geo            n= 50  R@3  68.0  R@10  82.0  MRR 0.686
+social-campaigns   n= 54  R@3  75.9  R@10  85.2  MRR 0.722
+social-content     n= 53  R@3  60.4  R@10  66.0  MRR 0.569
+ugc-photo-video    n= 54  R@3  75.9  R@10  83.3  MRR 0.737
+website            n= 58  R@3  69.0  R@10  74.1  MRR 0.638
+type exact         n= 72  R@3  97.2  R@10  97.2  MRR 0.972
+type none          n=113  R@3  40.7  R@10  54.0  MRR 0.366
+type paraphrase    n=133  R@3  77.4  R@10  85.7  MRR 0.732
+hard train (set 1) n= 70  R@3  57.1  R@10  67.1  MRR 0.545
+hard held-out (set 1) n= 32  R@3  62.5  R@10  81.3  MRR 0.636
+hard train (set 2) n= 91  R@3  54.9  R@10  63.7  MRR 0.516
+hard HELD-OUT (set 2) n= 53  R@3  73.6  R@10  83.0  MRR 0.630
+
+== (C) The 85% floor on held-out hard asks of set 2: NOT REACHED ==
+Real number: R@3 73.6% (R@10 83.0%) on 53 held-out asks. The bar stays at
+85%; tools/retrieval-floor.test.mjs asserts it and is marked todo, so it
+prints the number each run and fails the day it is still unmet after the
+todo is removed. Exact asks: held (>= 92.6%), asserted in the same file.
+What is left: (85 held-out asks of both sets) the right section is in the fused top 30 for 86%,
+in the top 3 for 40% before reranking and 69.4% after (73.6% on set 2 alone).
+The reranker is the limit. Tried on the 85 held-out asks of both sets:
+  MiniLM-L6 (kept):      R@3 69.4, 280 ms a query
+  bge-reranker-base:     R@3 72.9, 1,420 ms a query (multilingual, 3.5
+                         points, five times slower; not adopted)
+A reranker able to reach 85% needs an instruction-tuned model; that is a
+model call, which is paid, so nothing further was built.
+Time per query: meaning fusion about 190 ms, with rerank about 500 ms
+(BM25 over 49,378 sections + query embedding + 30 rerank pairs, 4 cores).

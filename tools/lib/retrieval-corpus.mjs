@@ -68,9 +68,15 @@ function fileDocs(ctx, pack, dir, f) {
     return { id: sectionId(file, headPath, seen), path: file, pack, rel,
       heading: level === 0 ? '' : headPath.at(-1) ?? '', headPath,
       tags: f.tags, text: body, start, end, meta,
-      label: labelOf(meta, headPath) };
+      label: labelOf(meta, headPath),
+      esha: hashOf(embedText(headPath, body)) };
   }).filter((d) => d.text.trim() !== '');
 }
+
+/** The text a section is embedded as: its heading path, then its body
+ * (the model reads the first 128 tokens, so 700 characters is enough). */
+export const embedText = (headPath, text) => `${headPath.join(' > ')}\n${
+  text}`.slice(0, 700);
 
 const CACHE = new Map();
 

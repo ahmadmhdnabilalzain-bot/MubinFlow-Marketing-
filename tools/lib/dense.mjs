@@ -1,0 +1,111 @@
+// Meaning-based search (W-RETRIEVAL): sections are embedded once by a
+// small multilingual model (tools/embed.py), stored by the sha of the
+// text embedded, and searched by dot product. Fusion with BM25 is by
+// reciprocal rank. The store is built at pool build time
+// (node tools/build-embeddings.mjs) into lab/private/embeddings/, which is
+// generated and not committed; a section whose text is unchanged is
+// never embedded again.
+import fs from 'node:fs';
+import path from 'node:path';
+import { fileURLToPath } from 'node:url';
+import { PyServer } from './rerank-client.mjs';
+
+const HERE = path.dirname(fileURLToPath(import.meta.url));
+const REPO = path.join(HERE, '..', '..');
+export const EMBED_SCRIPT = path.join(HERE, '..', 'embed.py');
+export const DIM = 384;
+export const MODEL = 'Xenova/multilingual-e5-small@761b726d (8-bit onnx)';
+export const STORE_DIR = 'lab/private/embeddings';
+const SCALE = 127;
+
+/** The embedding model process. */
+export class Embedder extends PyServer {
+  constructor() { super(EMBED_SCRIPT); }
+
+  /** Unit vectors (arrays of 384) for texts; kind is query or passage. */
+  async embed(kind, texts) {
+    return (await this.call({ kind, texts })).vectors;
+  }
+}
+
+const dirOf = (root) => path.join(root, STORE_DIR);
+
+/** The stored vectors: { rows: Map sha -> row, mat: Int8Array } or null
+ * when none are built. */
+export function loadStore(root = REPO) {
+  const m = path.join(dirOf(root), 'manifest.json');
+  if (!fs.existsSync(m)) return null;
+  const man = JSON.parse(fs.readFileSync(m, 'utf8'));
+  const buf = fs.readFileSync(path.join(dirOf(root), 'vectors.i8'));
+  const mat = new Int8Array(buf.buffer, buf.byteOffset, buf.length);
+  return { man, mat, rows: new Map(man.shas.map((s, i) => [s, i])) };
+}
+
+/** Writes the store: shas (in row order) and their int8 rows. */
+export function saveStore(root, shas, mat) {
+  fs.mkdirSync(dirOf(root), { recursive: true });
+  fs.writeFileSync(path.join(dirOf(root), 'vectors.i8'), Buffer.from(
+    mat.buffer, mat.byteOffset, mat.length));
+  fs.writeFileSync(path.join(dirOf(root), 'manifest.json'),
+    JSON.stringify({ model: MODEL, dim: DIM, count: shas.length, shas }));
+}
+
+const quant = (v) => Int8Array.from(v, (x) => Math.round(x * SCALE));
+
+/** Embeds what the store lacks and keeps the rest. `items` is
+ * [{ esha, text }] (one per section); returns { added, kept, total }. */
+export async function buildStore(items, embedder, { root = REPO, batch = 64,
+  log = () => {} } = {}) {
+  const old = loadStore(root);
+  const want = new Map(items.map((i) => [i.esha, i.text]));
+  const shas = [...want.keys()];
+  const mat = new Int8Array(shas.length * DIM);
+  const todo = [];
+  shas.forEach((s, i) => {
+    const r = old?.rows.get(s);
+    if (r === undefined) todo.push(i);
+    else mat.set(old.mat.subarray(r * DIM, (r + 1) * DIM), i * DIM);
+  });
+  for (let b = 0; b < todo.length; b += batch) {
+    const ix = todo.slice(b, b + batch);
+    const vecs = await embedder.embed('passage', ix.map((i) => want.get(
+      shas[i])));
+    ix.forEach((i, j) => mat.set(quant(vecs[j]), i * DIM));
+    if ((b / batch) % 50 === 0) log(`${b + ix.length} of ${todo.length}`);
+  }
+  saveStore(root, shas, mat);
+  return { added: todo.length, kept: shas.length - todo.length,
+    total: shas.length };
+}
+
+/** The best `k` of docs by meaning: [{ doc, score }]. `keep` is the
+ * metadata filter; a section with no stored vector is left out. */
+export function denseSearch(store, qvec, docs, keep, k = 100) {
+  const q = Int8Array.from(qvec, (x) => Math.round(x * SCALE));
+  const top = [];
+  for (const doc of docs) {
+    const r = store.rows.get(doc.esha);
+    if (r === undefined || (keep && !keep(doc))) continue;
+    let dot = 0;
+    const o = r * DIM;
+    for (let i = 0; i < DIM; i++) dot += q[i] * store.mat[o + i];
+    top.push({ doc, score: dot / (SCALE * SCALE) });
+  }
+  return top.sort((a, b) => b.score - a.score).slice(0, k);
+}
+
+/** Reciprocal-rank fusion of ranked lists of { doc }: each document
+ * scores the sum of 1 / (k + rank) over the lists it is in. */
+export function fuse(lists, k = 60) {
+  const score = new Map();
+  const doc = new Map();
+  for (const list of lists) {
+    list.forEach((h, i) => {
+      const key = h.doc.id ?? `${h.doc.path}:${h.doc.start}`;
+      doc.set(key, h.doc);
+      score.set(key, (score.get(key) ?? 0) + 1 / (k + i + 1));
+    });
+  }
+  return [...score].sort((a, b) => b[1] - a[1])
+    .map(([key, s]) => ({ doc: doc.get(key), score: s }));
+}
