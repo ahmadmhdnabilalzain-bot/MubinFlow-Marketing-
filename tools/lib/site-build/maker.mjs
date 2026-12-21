@@ -42,6 +42,33 @@ function media(files, concept) {
   return { screens, mark };
 }
 
+/** Words repeated across pages: the SEO gate (38, 86) refuses them, and
+ * the builder may not change a word, so they are refused up front. */
+export function repeatFaults(pages, languages) {
+  const seen = new Map();
+  const out = [];
+  const take = (what, text, name) => {
+    const k = `${what}:${String(text ?? '').toLowerCase()}`;
+    const first = seen.get(k);
+    if (first && first !== name) out.push(`website-copy page "${name}": `
+      + `its ${what} repeats page "${first}": "${String(text).slice(0, 40)}"`);
+    else seen.set(k, name);
+  };
+  for (const p of pages) for (const lang of languages) {
+    const ar = lang === 'ar';
+    take('description', ar ? p.copy.seo.descriptionAr
+      : p.copy.seo.descriptionEn, p.name);
+    take('title', ar ? p.copy.seo.titleAr : p.copy.seo.titleEn, p.name);
+    const doc = p.doc[lang];
+    for (const n of [...doc.lead, ...doc.sections.flat()]) {
+      if (n.k === 'p' && n.t.split(/\s+/).length >= 25) {
+        take('paragraph', n.t, p.name);
+      }
+    }
+  }
+  return [...new Set(out)];
+}
+
 /** Faults of the signed words themselves: the builder cannot change a
  * word, so these stop the build before any seat is paid. */
 export function copyFaults(pages, checks) {
@@ -75,11 +102,15 @@ export async function buildSite(d) {
     faults: plan.faults };
   const { screens, mark } = media(d.files, d.concept);
   const brand = d.brand;
+  // the social picture: the concept's own, else the first product screen
+  const hero = d.hero ?? Object.values(screens)[0]?.src ?? null;
   const base = { out: d.out, pages: plan.pages, languages: plan.languages,
-    formKey: formPageKey(plan.pages), brand, screens, mark, hero: d.hero,
+    formKey: formPageKey(plan.pages), brand, screens, mark, hero,
+    legalName: d.order.legalName,
     origin: d.origin ?? originOf(d.order), files: d.files.map((f) => f.to),
     words: await uiWords(d.order.legalName ?? brand) };
-  const bad = [...linkFaults(base), ...copyFaults(plan.pages, d.textCheck)];
+  const bad = [...linkFaults(base), ...copyFaults(plan.pages, d.textCheck),
+    ...repeatFaults(plan.pages, plan.languages)];
   if (bad.length) return { ok: false, code: 'failed', faults: bad };
   const c = { concept: d.concept, pages: plan.pages, board: d.board,
     conceptText: conceptText(d.concept), screenIds: Object.keys(screens) };

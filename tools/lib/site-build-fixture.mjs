@@ -13,21 +13,15 @@ const S = SOURCE.en.sectors;
 const A = SOURCE.ar.sectors;
 const F = SOURCE.ar.footer;
 
-/** The approval paragraph of docs/link/terms-silence.md, without the
- * bold marks: Arabic already in the repository. */
-function approvalAr() {
+/** Arabic paragraphs already in the repository (docs/link), without the
+ * bold marks: what happens when a client goes quiet, and approval. */
+function termsAr() {
   const text = fs.readFileSync(path.join(ROOT,
     'docs/link/terms-silence.md'), 'utf8');
-  const p = text.split(/\n\s*\n/).find((x) => /^\*\*[\u0600-\u06FF]/.test(x
-    .trim()) && x.includes('7'));
-  const all = p.replace(/\*\*[^*]+\*\*\s*/, '').replace(/\s+/g, ' ').trim();
-  // whole sentences up to the answer block's length
-  let out = '';
-  for (const one of all.split(/(?<=\.)\s+/)) {
-    if (`${out} ${one}`.trim().split(/\s+/).length > 60) break;
-    out = `${out} ${one}`.trim();
-  }
-  return out;
+  return text.split(/\n\s*\n/).map((x) => x.trim())
+    .filter((x) => /^\*\*[\u0600-\u06FF]/.test(x))
+    .map((x) => x.replace(/\*\*[^*]+\*\*\s*/, '').replace(/\s+/g, ' '))
+    .join(' ');
 }
 
 // the owner writes the brand "MubinFlow - <Product>" (LEDGER 4sv)
@@ -35,31 +29,41 @@ const branded = (t) => t.replace(/MubinFlow(?! - )/g,
   'MubinFlow - Marketing');
 const made = branded(F.made);
 const LIVE = `- ${A.insurance.name}\n- ${A.marketing.name}`;
-const P = {
-  // the marketing line's last sentence: the rest names "AI" (4kl)
-  mk: `${A.marketing.line.split(/\.\s+/).at(-1)}. ${F.tagline} ${made} `
-    + `${F.licence}. ${F.tagline}`,
-  ib: `${A.insurance.line} ${F.tagline} ${made} ${F.licence}`,
-  ok: approvalAr(),
-};
 
-const E = {
-  mk: 'MubinFlow - Marketing uses smart specialists to make your social posts, '
-    + 'ads, logos, websites and SEO and GEO content, which means being '
-    + 'found on Google and named in smart answer engines. You approve '
-    + 'every piece of work before it is used, and you can see what each '
-    + 'one cost.',
-  ib: 'MubinFlow - Insurance Brokers keeps client records, renewal '
-    + 'reminders, quotations from several insurers, premiums, commissions '
-    + 'and claims in one system for UAE insurance brokers. It is one of a '
-    + 'family of systems, one for each UAE sector, made in Dubai by '
-    + 'QuotesDone Technologies.',
-  ok: 'Your order includes two rounds of changes. If seven days pass after '
-    + 'the last round and you have not approved the site, we do not treat '
-    + 'it as approved. We write to you and ask what exactly is wrong, and a '
-    + 'senior member of our team reads your answer before anything is done.',
-};
+const SENT = /(?<=[.!?؟])\s+/;
+/** Whole sentences, none naming "AI" (4kl). */
+const sentences = (...texts) => texts.flatMap((t) => t.split(SENT))
+  .map((t) => t.trim()).filter((t) => t && !/\bAI\b|الذكاء/.test(t));
 
+const AR = sentences(A.insurance.line, F.tagline, termsAr(),
+  A.marketing.line);
+const EN = sentences('MubinFlow - Insurance Brokers keeps client records, '
+  + 'renewal reminders, quotations from several insurers, premiums, '
+  + 'commissions and claims in one system for UAE insurance brokers. It '
+  + 'is one of a family of systems, one for each UAE sector, made in Dubai '
+  + 'by QuotesDone Technologies. Your order includes two rounds of '
+  + 'changes. If seven days pass after the last round and you have not '
+  + 'approved the site, we do not treat it as approved. We write to you '
+  + 'and ask what exactly is wrong. A senior member of our team reads '
+  + 'your answer before anything is done.', 'MubinFlow - Marketing uses '
+  + 'smart specialists to make your social posts, ads, logos, websites '
+  + 'and SEO and GEO content. That means being found on Google and named '
+  + 'in smart answer engines. You approve every piece of work before it is '
+  + 'used. You can see what each one cost.');
+
+const count = (t) => t.split(/\s+/).length;
+
+/** The i-th answer block: whole sentences, 40 to 60 words, and a different
+ * run for every i (a paragraph repeated on two pages is refused). */
+function block(pool, i) {
+  const step = 1 + Math.floor(i / pool.length);
+  let out = '';
+  for (let k = 0; k < pool.length && count(out) < 40; k += 1) {
+    const next = pool[(i + k * step) % pool.length];
+    if (count(`${out} ${next}`) <= 60) out = `${out} ${next}`.trim();
+  }
+  return out;
+}
 
 const md = (h1, lead, sections, footer = '') => [`# ${h1}`, lead,
   ...sections.map(([h, ...rest]) => [`## ${h}`, ...rest].join('\n\n')),
@@ -80,63 +84,69 @@ const FOOT_EN = [branded(SOURCE.en.footer.made), SOURCE.en.footer.licence,
   SOURCE.en.footer.copyright].join('\n\n');
 const FOOT_AR = `${made}\n\n${F.licence}\n\n${F.copyright}`;
 
-export const copyFixture = () => ({ brief: {}, claimsList: [], selfCheck: {},
+export const copyFixture = () => {
+  let e = 0;
+  let a = 0;
+  const en = () => block(EN, e++);
+  const ar = () => block(AR, a++);
+  return { brief: {}, claimsList: [], selfCheck: {},
   pages: [
     page({ heading: 'Home', path: '/', purpose: 'say what MubinFlow is',
       callsToAction: [DEMO, START],
-      english: md('Business systems built for the work you do', E.ib, [
-        [S.insurance.name, E.ib],
-        [S.marketing.name, E.mk],
-        ['Systems you can use today', E.mk,
+      english: md('Business systems built for the work you do', en(), [
+        [S.insurance.name, en()],
+        [S.marketing.name, en()],
+        ['Systems you can use today', en(),
           '- Insurance Brokers\n- Marketing'],
-        ['You approve every piece of work', E.ok]], FOOT_EN),
-      arabic: md(F.tagline, P.ib, [[A.insurance.name, P.ib],
-        [A.marketing.name, P.mk], [F.product, P.mk, LIVE],
-        [F.about, P.ok]], FOOT_AR),
+        ['You approve every piece of work', en()]], FOOT_EN),
+      arabic: md(F.tagline, ar(), [[A.insurance.name, ar()],
+        [A.marketing.name, ar()], [F.product, ar(), LIVE],
+        [F.about, ar()]], FOOT_AR),
       seo: seo('Business systems for the UAE', F.tagline.slice(0, 40),
-      E.ib, P.ib) }),
+      en(), ar()) }),
     page({ heading: 'Insurance Brokers', path: '/insurance-brokers',
       purpose: 'show the live insurance system', callsToAction: [DEMO],
-      english: md('One system for UAE insurance brokers', E.ib, [
-        ['Client records and renewals', E.ib],
-        ['Quotations and premiums', E.ib,
+      english: md('One system for UAE insurance brokers', en(), [
+        ['Client records and renewals', en()],
+        ['Quotations and premiums', en(),
           '- Client records\n- Renewal reminders\n- Quotations\n- Claims'],
-        ['Claims and commissions', E.ib],
-        ['See it working', E.ok]]),
-      arabic: md(A.insurance.name, P.ib, [[F.tagline, P.ib],
-        [F.product, P.ib, LIVE],
-        [F.company, P.ib], [F.about, P.ok]]),
-      seo: seo('MubinFlow - Insurance Brokers', A.insurance.name, E.ib,
-        P.ib) }),
+        ['Claims and commissions', en()],
+        ['See it working', en()]]),
+      arabic: md(A.insurance.name, ar(), [[F.tagline, ar()],
+        [F.product, ar(), LIVE],
+        [F.company, ar()], [F.about, ar()]]),
+      seo: seo('MubinFlow - Insurance Brokers', A.insurance.name, en(),
+        ar()) }),
     page({ heading: 'Marketing', path: '/marketing',
       purpose: 'explain the marketing service', callsToAction: [START],
-      english: md('Marketing you approve before it is used', E.mk, [
-        ['What the specialists make', E.mk,
+      english: md('Marketing you approve before it is used', en(), [
+        ['What the specialists make', en(),
           '- Social posts\n- Ads\n- Logos\n- Websites\n- SEO and GEO content'],
-        ['How you stay in control', E.ok],
-        ['Start a request', E.mk]]),
-      arabic: md(A.marketing.name, P.mk, [
-        [F.product, P.mk, LIVE], [F.about, P.ok],
-        [F.contact, P.mk]]),
+        ['How you stay in control', en()],
+        ['Start a request', en()]]),
+      arabic: md(A.marketing.name, ar(), [
+        [F.product, ar(), LIVE], [F.about, ar()],
+        [F.contact, ar()]]),
       seo: seo('MubinFlow - Marketing', A.marketing.name,
-        E.mk, P.mk) }),
+        en(), ar()) }),
     page({ heading: 'About', path: '/about', purpose: 'who makes it',
       callsToAction: [DEMO],
-      english: md('Made in Dubai by QuotesDone Technologies', E.ib, [
-        ['A family of systems', E.ib], ['What you can expect', E.ok],
-        ['The company', E.ib, '- QuotesDone Technologies\n- Dubai, United '
+      english: md('Made in Dubai by QuotesDone Technologies', en(), [
+        ['A family of systems', en()], ['What you can expect', en()],
+        ['The company', en(), '- QuotesDone Technologies\n- Dubai, United '
           + 'Arab Emirates\n- DET Dubai Trader Licence No. 1633275']]),
-      arabic: md(F.about, P.ib, [[F.tagline, P.ib], [F.contact, P.ok],
-        [F.company, P.ib, `- ${made}\n- ${F.licence}\n- ${F.copyright}`]]),
-      seo: seo('About the company', F.about, E.ib, P.ib) }),
+      arabic: md(F.about, ar(), [[F.tagline, ar()], [F.contact, ar()],
+        [F.company, ar(), `- ${made}\n- ${F.licence}\n- ${F.copyright}`]]),
+      seo: seo('About the company', F.about, en(), ar()) }),
     page({ heading: 'Contact', path: '/contact', purpose: 'take an enquiry',
       callsToAction: [cta('Send an enquiry', F.contact, '#form')],
-      english: md('Tell us what your company does', E.ib, [
-        ['What happens next', E.ok]]),
-      arabic: md(F.contact, P.ib, [[F.about, P.ok]]),
-      seo: seo('Contact the team', F.contact, E.ib,
-        P.ib) }),
-  ] });
+      english: md('Tell us what your company does', en(), [
+        ['What happens next', en()]]),
+      arabic: md(F.contact, ar(), [[F.about, ar()]]),
+      seo: seo('Contact the team', F.contact, en(),
+        ar()) }),
+  ] };
+};
 
 export const briefFixture = () => ({ goals: [], pages: [
   ['Home', 'say what MubinFlow is', 'book a demo'],

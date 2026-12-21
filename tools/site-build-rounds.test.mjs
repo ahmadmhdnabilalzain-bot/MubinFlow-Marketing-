@@ -34,14 +34,15 @@ function setup(dir, { qa = () => [], held = false, log = [] } = {}) {
       : { content: text, costUsd: 1 };
   };
   const seen = {};
+  const seenAt = (file) => path.relative(out, file);
   return { order, concept, files, out, ask, brand: 'MubinFlow', hero: null,
     cache: workCache(path.join(dir, 'site-work')), board: [], harden: false,
     check: () => [], textCheck: () => [], layout: async () =>
       ({ faults: new Map(), lab: new Map() }),
     qa: async (file) => {
       const name = path.basename(file);
-      seen[name] = (seen[name] ?? 0) + 1;
-      return qa(name, seen[name]);
+      seen[seenAt(file)] = (seen[seenAt(file)] ?? 0) + 1;
+      return qa(name, seen[seenAt(file)]);
     } };
 }
 
@@ -77,7 +78,8 @@ test('what still fails after repair is refused and named', async () => {
   const r = await buildSite(setup(tmp(), {
     qa: (f) => (f === 'contact.html' ? ['overlap: z'] : []) }));
   assert.equal(r.ok, false);
-  assert.deepEqual(r.faults, ['contact.html: overlap: z']);
+  assert.deepEqual(r.faults, ['en/contact.html: overlap: z',
+    'ar/contact.html: overlap: z']);
 });
 
 test('a held review keeps the drafts and never pays twice', async () => {

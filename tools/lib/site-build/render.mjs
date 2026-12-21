@@ -6,12 +6,11 @@ import { esc, isolateLatin } from './html.mjs';
 import { hero, section } from './layouts.mjs';
 import { formSection } from './form.mjs';
 import { vars } from './theme.mjs';
-import { keyOf } from './inputs.mjs';
+import { keyOf, urlOf } from './inputs.mjs';
 
 const BASE = path.join(path.dirname(new URL(import.meta.url).pathname),
   'base.css');
 const other = (lang) => (lang === 'en' ? 'ar' : 'en');
-const hrefOf = (file) => (file === 'index.html' ? './' : file);
 
 /** The page the contact form sits on: the brief's contact page. */
 export const formPageKey = (pages) => (pages.find((p) => /contact/i
@@ -25,9 +24,9 @@ export function linkOf(dest, lang, ctx) {
   if (/^(https?:|mailto:|tel:)/i.test(d)) return d;
   const form = ctx.pages.find((p) => p.key === ctx.formKey);
   if (/^#(form|contact)$/i.test(d)) return form
-    ? `${form.files[lang]}#contact` : null;
+    ? `${urlOf(form.files[lang])}#contact` : null;
   const page = ctx.pages.find((p) => p.key === keyOf(d.split('#')[0]));
-  return page ? hrefOf(page.files[lang]) : null;
+  return page ? urlOf(page.files[lang]) : null;
 }
 
 /** Every call to action that points nowhere. */
@@ -57,7 +56,8 @@ const actionsOf = (page, lang, ctx) => {
 function header(page, lang, ctx) {
   const u = ctx.words[lang];
   const nav = ctx.pages.filter((p) => p.key !== 'home').map((p) => `<a href="`
-    + `${p.files[lang]}"${p.key === page.key ? ' aria-current="page"' : ''}>`
+    + `${urlOf(p.files[lang])}"${p.key === page.key
+      ? ' aria-current="page"' : ''}>`
     + `${esc(navLabel(p, lang))}</a>`).join('\n');
   const home = ctx.pages[0].files[lang];
   const brand = ctx.mark ? `<img src="${ctx.mark.src}" width="${ctx.mark.w}" `
@@ -65,10 +65,10 @@ function header(page, lang, ctx) {
     : esc(ctx.brand);
   const o = other(lang);
   const to = ctx.languages.includes(o) ? `<a class="lang" lang="${o}" `
-    + `hreflang="${o}" href="${hrefOf(page.files[o])}">${esc(u.other)}</a>`
+    + `hreflang="${o}" href="${urlOf(page.files[o])}">${esc(u.other)}</a>`
     : '';
   return `<header class="top"><div class="wrap">\n<a class="mark" `
-    + `href="${hrefOf(home)}">${brand}</a>\n<nav class="nav" aria-label="${
+    + `href="${urlOf(home)}">${brand}</a>\n<nav class="nav" aria-label="${
       esc(u.pages)}">\n${nav}\n</nav>\n${to}\n</div></header>`;
 }
 
@@ -76,7 +76,7 @@ function footer(lang, ctx) {
   const lines = ctx.pages[0].doc[lang].footer.map((t) => `<p>${esc(t)}</p>`);
   // the wordmark is the way home; the menu names the other pages
   const links = ctx.pages.filter((p) => p.key !== 'home').map((p) => `<a href="`
-    + `${hrefOf(p.files[lang])}">${esc(navLabel(p, lang))}</a>`);
+    + `${urlOf(p.files[lang])}">${esc(navLabel(p, lang))}</a>`);
   return `<footer class="foot"><div class="wrap">\n<nav class="nav">${
     links.join('\n')}</nav>\n${lines.join('\n')}\n</div></footer>`;
 }
@@ -104,8 +104,8 @@ function body(page, lang, plan, ctx) {
 const alternates = (page, ctx) => (ctx.origin && ctx.languages.length > 1
   ? [...ctx.languages, 'x-default'].map((l) => {
     const file = page.files[l === 'x-default' ? 'en' : l];
-    return `<link rel="alternate" hreflang="${l}" href="${ctx.origin}/${
-      file === 'index.html' ? '' : file}">`;
+    return `<link rel="alternate" hreflang="${l}" href="${ctx.origin}${
+      urlOf(file)}">`;
   }).join('\n') : '');
 
 /** One page as a whole document. */

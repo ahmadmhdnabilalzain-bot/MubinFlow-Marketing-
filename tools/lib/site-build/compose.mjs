@@ -11,6 +11,8 @@ import { hardenSite } from '../site-harden.mjs';
 import { wrapLines } from '../site-layer.mjs';
 import { vars } from './theme.mjs';
 import { renderPage } from './render.mjs';
+import { urlOf } from './inputs.mjs';
+import { esc } from './html.mjs';
 
 /** Every (page, language) with its file name. */
 export const targets = (plan) => plan.pages.flatMap((page) =>
@@ -20,38 +22,58 @@ async function writeOne(t, ctx, check) {
   const html = renderPage(t.page, t.lang, ctx.plans[t.page.key], ctx);
   const bad = check(html);
   if (bad.length) return bad;
+  const runtime = `mf-${t.file.replace('.html', '').replace('/', '-')}.js`;
   const built = await assemble(html, { dir: ctx.out, files: ctx.files,
-    runtime: `mf-${path.basename(t.file, '.html')}.js`,
+    runtime,
     ...(ctx.catalogueFile ? { catalogueFile: ctx.catalogueFile } : {}) });
   if (!built.ok) return built.faults;
   const bound = bindForms(built.html).html;
-  fs.writeFileSync(path.join(ctx.out, t.file), `${bound}\n`);
-  return assembledFaults(bound, ctx.out, undefined,
-    `mf-${path.basename(t.file, '.html')}.js`);
+  const faults = assembledFaults(bound, ctx.out, undefined, runtime);
+  fs.mkdirSync(path.join(ctx.out, path.dirname(t.file)), { recursive: true });
+  fs.writeFileSync(path.join(ctx.out, t.file), `${rootUrls(bound)}\n`);
+  return faults;
 }
 
-const urlPath = (file) => (file === 'index.html' ? '/' : `/${file}`);
+/** A page sits in /en/ or /ar/: the shared files are named from the root. */
+const rootUrls = (html) => html.replace(
+  /((?:src|href)=")(assets\/|mf-[\w-]+\.js")/g, '$1/$2');
+
+/** The root address sends a visitor to the English home. */
+function frontDoor(ctx) {
+  const to = urlOf(ctx.pages[0].files.en);
+  const canon = ctx.origin
+    ? `<link rel="canonical" href="${ctx.origin}${to}">\n` : '';
+  fs.writeFileSync(path.join(ctx.out, 'index.html'), '<!doctype html>\n'
+    + '<html lang="en">\n<head>\n<meta charset="utf-8">\n'
+    + `<meta http-equiv="refresh" content="0; url=${to}">\n${canon}`
+    + `<title>${esc(ctx.brand)}</title>\n</head>\n<body>\n`
+    + `<a href="${to}">${esc(ctx.brand)}</a>\n</body>\n</html>\n`);
+}
 
 /** The technical layer spec of the whole site. */
 export function siteSpec(ctx, list) {
   const pages = list.map(({ page, lang, file }) => {
     const seo = page.copy.seo;
     const ar = lang === 'ar';
-    return { path: urlPath(file), lang, core: true,
+    return { path: urlOf(file), lang, core: true,
       title: ar ? seo.titleAr : seo.titleEn,
-      description: ar ? seo.descriptionAr : seo.descriptionEn,
+      // markup may only say what the page shows (SEO gate 51): its own
+      // first paragraph, not the separate meta description
+      description: page.doc[lang].lead.find((n) => n.k === 'p')?.t
+        ?? (ar ? seo.descriptionAr : seo.descriptionEn),
       ...(page.key === 'home' ? { home: true, homeLabel: ctx.brand }
-        : { crumbs: [[ctx.brand, urlPath(ctx.pages[0].files[lang])],
-          [ar ? seo.titleAr : page.name, urlPath(file)]] }),
+        : { crumbs: [[ctx.brand, urlOf(ctx.pages[0].files[lang])],
+          [ar ? seo.titleAr : page.name, urlOf(file)]] }),
       ...(ctx.hero ? { image: `/${ctx.hero}`, imageAlt: ctx.brand } : {}),
       ...(ctx.languages.length > 1 ? { alternates: [...ctx.languages
-        .map((l) => [l, urlPath(page.files[l])]),
-      ['x-default', urlPath(page.files.en)]] } : {}) };
+        .map((l) => [l, urlOf(page.files[l])]),
+      ['x-default', urlOf(page.files.en)]] } : {}) };
   });
   const home = pages[0];
   return { origin: ctx.origin, now: new Date().toISOString().slice(0, 10),
     name: ctx.brand, brand: ctx.brand, summary: home.description, facts: [],
-    org: { name: ctx.brand }, pages };
+    org: { name: ctx.brand, ...(ctx.legalName
+      ? { legalName: ctx.legalName } : {}) }, pages };
 }
 
 /** The 404 page in the site's own colours. */
@@ -76,6 +98,7 @@ export async function composeSite(ctx, plan, { check, harden }) {
   if (ctx.origin) applyTechnicalLayer(ctx.out, siteSpec(ctx, list));
   else applyPageBasics(ctx.out);
   dress404(ctx);
+  frontDoor(ctx);
   const step = harden === false ? null : harden ?? hardenSite;
   if (step) await step(ctx.out, { name: ctx.brand, origin: ctx.origin });
   return faults;

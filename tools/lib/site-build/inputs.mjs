@@ -30,10 +30,12 @@ const pathKey = (p) => String(p).replace(/^https?:\/\/[^/]+/, '')
 export const keyOf = (p) => (pathKey(p) || 'home').toLowerCase()
   .replace(/[^a-z0-9]+/g, '-');
 
-const fileOf = (key, lang) => {
-  if (lang === 'ar') return key === 'home' ? 'ar.html' : `ar-${key}.html`;
-  return key === 'home' ? 'index.html' : `${key}.html`;
-};
+// each language has its own address (SEO gate 61)
+const fileOf = (key, lang) =>
+  `${lang}/${key === 'home' ? 'index' : key}.html`;
+
+/** The address of a page file on the site. */
+export const urlOf = (file) => `/${file.replace(/(^|\/)index\.html$/, '$1')}`;
 
 /** A brief page's copy: the same name, else the same path. */
 function copyFor(brief, pages) {

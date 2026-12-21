@@ -12,6 +12,7 @@ import { dirOf, uae } from '../make-util.mjs';
 import { buildSite, SYSTEM } from './maker.mjs';
 import { workCache } from './work-cache.mjs';
 import { targets } from './compose.mjs';
+import { urlOf } from './inputs.mjs';
 
 const ROLE = 'web-developer';
 const list = (v) => (Array.isArray(v) ? v : []);
@@ -93,7 +94,7 @@ export async function siteStep(ctx, concept, deps, gates) {
 async function filed(ctx, deps, gates, { r, out, concept, started }) {
   const files = targets(r.plan).map((t) => t.file);
   const doc = await gates.doc(ctx, out, { ...deps, pages: targets(r.plan)
-    .map((t) => ({ path: t.file === 'index.html' ? '/' : `/${t.file}`,
+    .map((t) => ({ path: urlOf(t.file),
       lang: t.lang, dir: t.lang === 'ar' ? 'rtl' : 'ltr', state: 'new' })) });
   return { ...(doc ? { doc } : {}), records: [{ artifact: 'website-build',
     role: ROLE, kind: 'make', design: concept.id,

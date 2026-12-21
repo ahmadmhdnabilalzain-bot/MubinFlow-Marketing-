@@ -8,6 +8,7 @@ import { cssFaults } from './lib/site-build/css-guard.mjs';
 import { fallbackPlan, fits, jsonOf, planFaults, systemFaults }
   from './lib/site-build/design.mjs';
 import { usable } from './lib/site-build/design-stage.mjs';
+import { repeatFaults } from './lib/site-build/maker.mjs';
 import { themeOf } from './lib/site-build/theme.mjs';
 import { section } from './lib/site-build/layouts.mjs';
 import { briefFixture, copyFixture, SCREENS, standInAsk }
@@ -21,7 +22,7 @@ test('the page list is the signed brief: five pages, two files each', () => {
   assert.deepEqual(p.languages, ['en', 'ar']);
   assert.equal(p.pages[0].key, 'home');
   assert.deepEqual(p.pages.map((x) => x.files.ar).slice(0, 2),
-    ['ar.html', 'ar-insurance-brokers.html']);
+    ['ar/index.html', 'ar/insurance-brokers.html']);
 });
 
 test('a brief page with no copy stops the plan; "later" is skipped', () => {
@@ -31,6 +32,13 @@ test('a brief page with no copy stops the plan; "later" is skipped', () => {
   brief.pages.at(-1).priority = 'later';
   assert.deepEqual(sitePlanOf(brief, copyFixture()).faults, []);
   assert.equal(keyOf('https://x.ae/about.html'), 'about');
+});
+
+test('words repeated across pages are refused before any spend', () => {
+  const p = planned();
+  assert.deepEqual(repeatFaults(p.pages, p.languages), []);
+  p.pages[1].copy.seo.descriptionEn = p.pages[0].copy.seo.descriptionEn;
+  assert.match(repeatFaults(p.pages, p.languages)[0], /description repeats/);
 });
 
 test('the copy is placed, never rewritten', () => {

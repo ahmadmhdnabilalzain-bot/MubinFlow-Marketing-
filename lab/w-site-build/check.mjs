@@ -16,7 +16,8 @@ const WIDTHS = [320, 390, 768, 1024, 1440];
 
 const server = http.createServer((q, s) => {
   const rel = decodeURIComponent(q.url.split(/[?#]/)[0]).replace(/^\//, '');
-  const f = path.join(path.resolve(build), rel || 'index.html');
+  const f = path.join(path.resolve(build), rel.replace(/(^|\/)$/,
+    '$1index.html'));
   const ok = f.startsWith(path.resolve(build)) && fs.existsSync(f)
     && fs.statSync(f).isFile();
   s.writeHead(ok ? 200 : 404, { 'content-type': TYPES[path.extname(f)]
@@ -87,15 +88,15 @@ function judge(file, mode, f) {
     .join(' | ')}`);
   if (f.words < 100) say(`only ${f.words} characters in main`);
   if (f.hidden && mode !== '1440') say(`${f.hidden} texts not opaque`);
-  const ar = file.startsWith('ar');
+  const ar = file.startsWith('ar/');
   if (f.dir !== (ar ? 'rtl' : 'ltr') || !f.lang.startsWith(ar ? 'ar' : 'en')) {
     say(`dir ${f.dir} lang ${f.lang}`);
   }
   for (const href of f.links) {
     const [to, hash] = href.split('#');
     if (/^(https?:|mailto:|tel:)/.test(to)) continue;
-    const target = path.join(build, to.replace(/^\//, '') || (to === '/'
-      ? 'index.html' : file));
+    const rel = to.replace(/^\//, '').replace(/(^|\/)$/, '$1index.html');
+    const target = path.join(build, to ? rel : file);
     if (!fs.existsSync(target)) say(`link to nothing: ${href}`);
     else if (hash && !fs.readFileSync(target, 'utf8').includes(
       `id="${hash}"`)) say(`no anchor: ${href}`);
@@ -106,12 +107,12 @@ function judge(file, mode, f) {
 await new Promise((r) => server.listen(0, r));
 const base = `http://127.0.0.1:${server.address().port}`;
 const browser = await chromium.launch();
-const files = fs.readdirSync(build).filter((f) => f.endsWith('.html')
-  && f !== '404.html').sort();
+const files = ['en', 'ar'].flatMap((l) => fs.readdirSync(path.join(build, l))
+  .filter((f) => f.endsWith('.html')).map((f) => `${l}/${f}`)).sort();
 if (shots) fs.mkdirSync(shots, { recursive: true });
 const faults = [];
 for (const file of files) {
-  const name = file.replace('.html', '');
+  const name = file.replace('.html', '').replace('/', '-');
   for (const width of WIDTHS) {
     const shot = shots && (width === 1440 || width === 390)
       ? path.join(shots, `${name}-${width}.jpg`) : null;

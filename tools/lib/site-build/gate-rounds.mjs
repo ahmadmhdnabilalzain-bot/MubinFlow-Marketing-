@@ -4,6 +4,7 @@ import path from 'node:path';
 import { siteQaFaults } from '../site-qa.mjs';
 import { FORM_HANDLER } from '../site-form-bind.mjs';
 import { siteFileFaults } from '../site-qa-files.mjs';
+import { checkSeoGeoDir } from '../seo-geo-gates.mjs';
 import { hardenSite } from '../site-harden.mjs';
 import { fallbackPlan, pageTask, planFaults, systemFaults, systemTask }
   from './design.mjs';
@@ -16,7 +17,8 @@ async function gateAll(ctx, plan, d) {
   const files = targets(plan).map((t) => t.file);
   const layout = await (d.layout ?? layoutFaults)(ctx.out, files);
   const found = await pool(files, 3, async (f) => [f, await (d.qa
-    ?? siteQaFaults)(path.join(ctx.out, f), { handlers: [FORM_HANDLER] })]);
+    ?? siteQaFaults)(path.join(ctx.out, f), { handlers: [FORM_HANDLER],
+      root: ctx.out })]);
   const faults = new Map(found.map(([f, list]) => [f,
     [...list, ...(layout.faults.get(f) ?? [])]]));
   return { faults, lab: layout.lab };
@@ -70,6 +72,19 @@ async function repair(state, plan, faults, round, c, deps) {
   }
 }
 
+/** The flow's own SEO and GEO page gates (4tc), by page file, so a
+ * refusal is met here and not after the record is filed. */
+function seoFaults(dir, origin) {
+  const out = new Map();
+  if (!origin) return out;
+  for (const p of checkSeoGeoDir(dir, { origin, level: 'page' }).problems) {
+    const at = new URL(p.where, origin).pathname.replace(/^\//, '');
+    const file = /(^|\/)$/.test(at) ? `${at}index.html` : at;
+    out.set(file, [...(out.get(file) ?? []), `seo ${p.gate}: ${p.message}`]);
+  }
+  return out;
+}
+
 export async function gateRounds(state, plan, c, d, deps) {
   let faults = new Map();
   let lab = new Map();
@@ -81,6 +96,9 @@ export async function gateRounds(state, plan, c, d, deps) {
       if (!count(faults) && (d.harden ?? hardenSite) === hardenSite) {
         const files = siteFileFaults(d.out);
         if (files.length) faults = new Map([['index.html', files]]);
+        for (const [f, l] of seoFaults(d.out, state.ctx.origin)) {
+          faults.set(f, [...(faults.get(f) ?? []), ...l]);
+        }
       }
     }
     // every round's faults are kept beside the cache, to troubleshoot
