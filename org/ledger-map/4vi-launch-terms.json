@@ -191,5 +191,14 @@
       "tools/ledger-map.test.mjs"
     ],
     "why": "the self-serve exception kind is briefed"
+  },
+  {
+    "id": "4wc",
+    "class": "rule",
+    "grade": "partial",
+    "evidence": [
+      "tools/ledger-map.test.mjs"
+    ],
+    "why": "talent sign-up briefed as W-TALENT-SIGNUP"
   }
 ]

@@ -3875,3 +3875,9 @@ The owner's words are in
   Self-serve logo generators (pick styles, see many logos, edit in a
   browser editor, unlimited changes) are not a service we sell: those
   rival rows are an exception, not a gap.
+- **4wc** (2026-12-21) Owner: "For ugc and photo video sign up, we will
+  have it in the launch. Its just a sign up, not a big deal. However
+  clients cant use the service". Rule: the launch app has the talent
+  sign-up for UGC creators (4ga, 4gb) and for photographers and
+  videographers (4gc); talent can register. Clients cannot order UGC,
+  influencer or shoot work until enough talent is registered (4so).
