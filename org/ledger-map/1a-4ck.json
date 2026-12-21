@@ -1,5 +1,8 @@
 {
- "range": ["1a", "4ck"],
+ "range": [
+  "1a",
+  "4ck"
+ ],
  "note": [
   "One row per LEDGER.md entry from 1a to 4ck.",
   "fix and quote are lists of lines: join with a space.",
@@ -7,7 +10,11 @@
   "conflict, or n/a for a fact or a superseded entry."
  ],
  "counts": {
-  "classes": {"rule": 93, "fact": 10, "superseded": 10},
+  "classes": {
+   "rule": 93,
+   "fact": 10,
+   "superseded": 10
+  },
   "rulesByGrade": {
    "enforced": 75,
    "partial": 13,
@@ -50,13 +57,18 @@
    "class": "superseded",
    "grade": "n/a",
    "why": "Replaced by 4bf",
-   "evidence": ["org/org.json", "tools/check-org.test.mjs"],
+   "evidence": [
+    "org/org.json",
+    "tools/check-org.test.mjs"
+   ],
    "fix": [
     "Count replaced. Placements still stand and check-org keeps",
     "reportsTo and manages in step."
    ],
    "supersededBy": "4bf",
-   "quote": ["Eight new agents, twenty-six in all"]
+   "quote": [
+    "Eight new agents, twenty-six in all"
+   ]
   },
   {
    "id": "3c",
@@ -75,7 +87,9 @@
    "class": "superseded",
    "grade": "n/a",
    "why": "replaced by 4bb",
-   "evidence": [".github/workflows/check.yml"],
+   "evidence": [
+    ".github/workflows/check.yml"
+   ],
    "fix": [],
    "supersededBy": "4bb",
    "quote": [
@@ -139,7 +153,10 @@
    "class": "superseded",
    "grade": "n/a",
    "why": "Replaced by 4ak",
-   "evidence": ["tools/check-external-skills.mjs", "org/external-deny.json"],
+   "evidence": [
+    "tools/check-external-skills.mjs",
+    "org/external-deny.json"
+   ],
    "fix": [
     "Reading rule stands for research; bringing skills in is now",
     "allowed under a gate (see 4ak)."
@@ -164,8 +181,14 @@
    "title": "Rate limit: no helper agents",
    "class": "rule",
    "grade": "text only",
-   "evidence": ["docs/standards/knowledge-pack.md", "CLAUDE.md"],
-   "fix": ["Session behaviour; nothing in the repo can fail. Keep as", "text."]
+   "evidence": [
+    "docs/standards/knowledge-pack.md",
+    "CLAUDE.md"
+   ],
+   "fix": [
+    "Session behaviour; nothing in the repo can fail. Keep as",
+    "text."
+   ]
   },
   {
    "id": "3l",
@@ -259,15 +282,22 @@
    "class": "fact",
    "grade": "n/a",
    "why": "Record of review fixes; each fix carries its own test",
-   "evidence": ["packages/engine/tests/marketing/major.test.ts"],
-   "fix": ["Record of fixes; each carries its own test."]
+   "evidence": [
+    "packages/engine/tests/marketing/major.test.ts"
+   ],
+   "fix": [
+    "Record of fixes; each carries its own test."
+   ]
   },
   {
    "id": "3t",
    "title": "Released documents are read from templates",
    "class": "rule",
    "grade": "enforced",
-   "evidence": ["tools/lib/release-flag.mjs", "tools/release-flag.test.mjs"],
+   "evidence": [
+    "tools/lib/release-flag.mjs",
+    "tools/release-flag.test.mjs"
+   ],
    "fix": []
   },
   {
@@ -318,7 +348,9 @@
     "packages/engine/tests/marketing/scope.test.ts",
     "packages/marketing/tests/marketing/capabilities-demo.test.ts"
    ],
-   "fix": ["One bullet was changed by 4d (platforms invoice the client)."]
+   "fix": [
+    "One bullet was changed by 4d (platforms invoice the client)."
+   ]
   },
   {
    "id": "4c",
@@ -370,7 +402,9 @@
     "packages/marketing/tests/marketing/services/meter.test.ts",
     "packages/marketing/tests/marketing/secrets-never.test.ts"
    ],
-   "fix": ["Multiplier of two replaced (4g, 4bh). The rest stands."]
+   "fix": [
+    "Multiplier of two replaced (4g, 4bh). The rest stands."
+   ]
   },
   {
    "id": "4g",
@@ -378,10 +412,16 @@
    "class": "superseded",
    "grade": "n/a",
    "why": "replaced by 4bh",
-   "evidence": ["packages/engine/tests/marketing/agency-margin.test.ts"],
-   "fix": ["Margin reporting stands. Only the multiplier moved."],
+   "evidence": [
+    "packages/engine/tests/marketing/agency-margin.test.ts"
+   ],
+   "fix": [
+    "Margin reporting stands. Only the multiplier moved."
+   ],
    "supersededBy": "4bh",
-   "quote": ["The multiplier of three is replaced by five"]
+   "quote": [
+    "The multiplier of three is replaced by five"
+   ]
   },
   {
    "id": "4h",
@@ -689,7 +729,9 @@
    "class": "superseded",
    "grade": "n/a",
    "why": "replaced by 4ae",
-   "evidence": ["skills/motion-design/SKILL.md"],
+   "evidence": [
+    "skills/motion-design/SKILL.md"
+   ],
    "fix": [],
    "supersededBy": "4ae",
    "quote": [
@@ -733,22 +775,22 @@
    "id": "4af",
    "title": "Repository public for the whole build",
    "class": "rule",
-   "grade": "text only",
+   "grade": "enforced",
    "evidence": [
-    "CLAUDE.md",
-    "tools/rules-u03.test.mjs: 4af"
+    "tools/rules-u03.test.mjs: 4af: no secret file",
+    "tools/rules-u02.test.mjs: 3c: no tracked file names a client",
+    "tools/secret-scan.test.mjs"
    ],
-   "fix": [
-    "Secret files and key patterns are tested (4dl scan). The",
-    "client-name half is 3c (U02)."
-   ]
+   "fix": []
   },
   {
    "id": "4ag",
    "title": "A new lead, and standing rules restated",
    "class": "rule",
    "grade": "text only",
-   "evidence": ["CLAUDE.md"],
+   "evidence": [
+    "CLAUDE.md"
+   ],
    "fix": [
     "Lead behaviour (frames looked at, 'not judged'). Viewer",
     "holds cover the product side (4u)."
@@ -824,7 +866,9 @@
    "class": "superseded",
    "grade": "n/a",
    "why": "replaced by 4hg",
-   "evidence": ["org/runtime.json"],
+   "evidence": [
+    "org/runtime.json"
+   ],
    "fix": [
     "runtime.json now holds claude-opus-5-5 for graphic-designer.",
     "4hg lists Opus only for the MD and prompt writers: check it."
@@ -842,7 +886,9 @@
    "grade": "n/a",
    "why": "One-off direction for the first run, long finished",
    "evidence": [],
-   "fix": ["One-off run direction."]
+   "fix": [
+    "One-off run direction."
+   ]
   },
   {
    "id": "4ao",
@@ -902,9 +948,9 @@
    "class": "rule",
    "grade": "enforced",
    "evidence": [
-      "packages/media-gen/tests/first-shot.test.ts",
-      "packages/media-gen/src/prompt-lint.ts"
-    ]
+    "packages/media-gen/tests/first-shot.test.ts",
+    "packages/media-gen/src/prompt-lint.ts"
+   ]
   },
   {
    "id": "4at",
@@ -936,8 +982,12 @@
    "class": "superseded",
    "grade": "n/a",
    "why": "replaced by 4bv",
-   "evidence": ["org/org.json"],
-   "fix": ["The six agents are in the roster. The software line moved."],
+   "evidence": [
+    "org/org.json"
+   ],
+   "fix": [
+    "The six agents are in the roster. The software line moved."
+   ],
    "supersededBy": "4bv",
    "quote": [
     "Resolve Studio and Adobe are not bought; free Resolve stays",
@@ -1080,7 +1130,9 @@
    "grade": "n/a",
    "why": "Findings of one day; follow-ups have their own entries",
    "evidence": [],
-   "fix": ["Findings of 2026-12-06."]
+   "fix": [
+    "Findings of 2026-12-06."
+   ]
   },
   {
    "id": "4bh",
@@ -1114,7 +1166,9 @@
    "title": "The example client, and no waiting for keys",
    "class": "rule",
    "grade": "partial",
-   "evidence": ["HANDOVER.md"],
+   "evidence": [
+    "HANDOVER.md"
+   ],
    "fix": [
     "Phase proofs are checked (rules-u04). The client-name half",
     "cannot be enforced: no name list may sit in a public repo."
@@ -1125,8 +1179,12 @@
    "title": "Build to the end without stopping",
    "class": "rule",
    "grade": "text only",
-   "evidence": ["HANDOVER.md"],
-   "fix": ["Lead conduct; no owned file can fail on it."]
+   "evidence": [
+    "HANDOVER.md"
+   ],
+   "fix": [
+    "Lead conduct; no owned file can fail on it."
+   ]
   },
   {
    "id": "4bl",
@@ -1252,9 +1310,9 @@
    "class": "rule",
    "grade": "enforced",
    "evidence": [
-      "packages/media-gen/tests/first-shot.test.ts",
-      "packages/media-gen/src/route-guard.ts"
-    ]
+    "packages/media-gen/tests/first-shot.test.ts",
+    "packages/media-gen/src/route-guard.ts"
+   ]
   },
   {
    "id": "4bu",
@@ -1288,10 +1346,10 @@
    "class": "rule",
    "grade": "enforced",
    "evidence": [
-     "tools/lead-edit-guard.mjs",
-     "tools/rules-u05.test.mjs: 4bw settings.json wires the hook",
-     "tools/rules-u05.test.mjs: 4bw in-session subagent may edit",
-     "tools/rules-u05.test.mjs: 4bw the hook exits 2 or 0"
+    "tools/lead-edit-guard.mjs",
+    "tools/rules-u05.test.mjs: 4bw settings.json wires the hook",
+    "tools/rules-u05.test.mjs: 4bw in-session subagent may edit",
+    "tools/rules-u05.test.mjs: 4bw the hook exits 2 or 0"
    ],
    "fix": "None needed"
   },
@@ -1325,10 +1383,14 @@
    "class": "superseded",
    "grade": "n/a",
    "why": "replaced by 4sq, then by 4up",
-   "evidence": ["CLAUDE.md"],
+   "evidence": [
+    "CLAUDE.md"
+   ],
    "fix": [],
    "supersededBy": "4up",
-   "quote": ["Opus writes exams 2 and 3; up to 20 sessions"]
+   "quote": [
+    "Opus writes exams 2 and 3; up to 20 sessions"
+   ]
   },
   {
    "id": "4ca",
@@ -1336,8 +1398,12 @@
    "class": "fact",
    "grade": "n/a",
    "why": "One-off assessment; the results are filed",
-   "evidence": ["docs/assessment/"],
-   "fix": ["One-off assessment; results are filed."]
+   "evidence": [
+    "docs/assessment/"
+   ],
+   "fix": [
+    "One-off assessment; results are filed."
+   ]
   },
   {
    "id": "4cb",
@@ -1345,8 +1411,12 @@
    "class": "fact",
    "grade": "n/a",
    "why": "A permission to keep a file in the repository, not a duty",
-   "evidence": ["docs/assessment/"],
-   "fix": ["A permission, not a rule of work."]
+   "evidence": [
+    "docs/assessment/"
+   ],
+   "fix": [
+    "A permission, not a rule of work."
+   ]
   },
   {
    "id": "4cc",
@@ -1370,8 +1440,12 @@
    "class": "fact",
    "grade": "n/a",
    "why": "A sent email, later corrected by 4ck",
-   "evidence": ["LEDGER.md"],
-   "fix": ["Email sent; later corrected by 4ck."]
+   "evidence": [
+    "LEDGER.md"
+   ],
+   "fix": [
+    "Email sent; later corrected by 4ck."
+   ]
   },
   {
    "id": "4ce",
@@ -1392,21 +1466,20 @@
    "grade": "n/a",
    "why": "State of a key; spend rules sit in other entries",
    "evidence": [],
-   "fix": ["Key state. 'Free credits only on real work' is text."]
+   "fix": [
+    "Key state. 'Free credits only on real work' is text."
+   ]
   },
   {
    "id": "4cg",
    "title": "The trial runs on the owner's own website",
    "class": "rule",
-   "grade": "partial",
+   "grade": "enforced",
    "evidence": [
-    "packages/marketing/tests/marketing/services/lesson-loop.test.ts: (4cg)",
-    "tools/rules-u05.test.mjs: 4cg"
-   ],
-   "fix": [
-    "Corrections are logged per agent and no client job is committed.",
-    "Still open: a run-start gate on an owner-site flag needs a source",
-    "change outside the files of unit U05."
+    "packages/host-prod/tests/owner-site.test.ts: 4cg: refuses a client's",
+    "packages/host-prod/tests/owner-site.test.ts: 4cg: a missing or misspelt",
+    "packages/host-prod/tests/owner-site.test.ts: 4cg: the real gate file",
+    "tools/rules-u05.test.mjs: 4cg: no client other than client zero has a"
    ]
   },
   {
@@ -1443,9 +1516,9 @@
    "class": "rule",
    "grade": "enforced",
    "evidence": [
-      "packages/media-gen/tests/first-shot.test.ts",
-      "org/provider-clearance.json"
-    ]
+    "packages/media-gen/tests/first-shot.test.ts",
+    "org/provider-clearance.json"
+   ]
   },
   {
    "id": "4ck",
@@ -1453,8 +1526,12 @@
    "class": "fact",
    "grade": "n/a",
    "why": "Audit and rehearsal record, filed",
-   "evidence": ["docs/assessment/enterprise/"],
-   "fix": ["Audit and rehearsal record."]
+   "evidence": [
+    "docs/assessment/enterprise/"
+   ],
+   "fix": [
+    "Audit and rehearsal record."
+   ]
   }
  ]
 }
