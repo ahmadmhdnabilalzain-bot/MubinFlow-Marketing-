@@ -11747,7 +11747,7 @@
   },
   {
    "id": "evals/retrieval/questions.json",
-   "rules": 10,
+   "rules": 21,
    "kinds": "all",
    "words": [
     "\"What must be answered before the business cards are ",
