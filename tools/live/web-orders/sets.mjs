@@ -113,4 +113,18 @@ export const SETS = {
       + 'url and the same file as its fallbackUrl.',
       ['2A1A12', 'F4E9DA', 'C0392B']),
     blocks: ['ktx2-model'], pictures: 1, models: ['meshopt'] },
+  badge: { standIn: ME('al-ward-events', 'Al Ward Events'),
+    intake: intake('Al Ward Events', 'Dubai, Business Bay',
+      'A small events team in Business Bay that runs conferences and '
+      + 'private dinners across the emirates.',
+      'Book event days and introduce the team.'),
+    concept: concept('The team, hanging', 'Every host wears a badge.',
+      'Place these blocks, each once. The team lead\'s badge is the '
+      + 'block lanyard: its first three lines are the name, the role '
+      + 'and the company, and the mount has a min-height of 480px. The '
+      + 'event timeline is the block path-scrub: the mount\'s children '
+      + 'are the milestones, top to bottom, and the page draws no SVG '
+      + 'of its own.',
+      ['1F2A2E', 'F1ECE2', 'B8892E']),
+    blocks: ['lanyard', 'path-scrub'], pictures: 1 },
 };

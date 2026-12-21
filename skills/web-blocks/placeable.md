@@ -216,6 +216,11 @@ first time.
   props: url:string="/models/product.glb",
   fallbackUrl:string="/models/product-plain.glb". Budget: 1.0 KB gzip. RTL:
   yes.
+- lanyard: A name badge hanging on a rope; the visitor can grab it, throw it
+  and watch it swing to rest. The first three lines of the mount are its name,
+  role and company. props: links:integer=6, length:number=1.2 the first three
+  children are the badge's name, role and company; give the mount a height
+  (min-height 420px or more). Budget: 9.0 KB gzip. RTL: yes.
 - layer-stack: Layers of picture, video, text or colour laid over one canvas
   with blend modes, masks and effect passes. props: width:number=1280,
   height:number=720, layers:array=[{"id":"base", "kind":"solid",
@@ -257,6 +262,11 @@ first time.
   Budget: 2.5 KB gzip. RTL: yes. Rule: Place it only when the concept asks for
   it, and only to form the brand's own word or mark (the `word` prop) or the
   content; particles never fill a section as a field (owner ban 4se).
+- path-scrub: A line drawn down the page, through the mount's children taken
+  as milestones, as the visitor scrolls, with a marker carried along it.
+  props: colour:string="#b8892e", weight:number=2 the mount's children are the
+  milestones, top to bottom; a line is drawn through them as the visitor
+  scrolls; draw no <svg> of your own. Budget: 4.0 KB gzip. RTL: yes.
 - portal-scene: A stencil frame with one scene inside another, growing to
   fill the view as the page scrolls. props: innerColour:string="#0b1020",
   mode:pin | pass="pin", width:number=0.4, height:number=0.5,

@@ -19,6 +19,7 @@ const SAMPLE_FILES = [
   'packages/ui-library/src/samples.ts',
   'packages/ui-library/src/elements/index-views/sample.ts',
   'packages/ui-library/src/elements/forms/words.ts',
+  'packages/ui-library/src/elements/kit-words.ts',
 ];
 // our own tools that read them: image makers, our judging shoots, and a
 // count of the element specs

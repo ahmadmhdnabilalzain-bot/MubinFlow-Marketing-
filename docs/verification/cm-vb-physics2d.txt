@@ -51,3 +51,12 @@ Registered run (fix-studio-families-n)
   (rapierReady) and a guard in bake(). The bundle now builds. The
   full-renderer proof of physics2d itself is NOT yet run, and node
   callers must await rapierReady first (see the unit report).
+
+FIX-STUDIO-RENDERED live run, 2026-12-21 (family registered)
+- Through the real renderer (Chromium page, real fonts, the stand-in
+  backdrop assets/standin/scene.webm; real media was blocked, below).
+- Script: packages/studio/scripts/prove-families.ts, run with tsx from
+  packages/studio. Counts and bytes only; no visual judgement (4tr).
+- ten icons drop and stack: 9 frames sampled, 9 distinct, drawn in 9/9; ink 0 (0 inside safe); rest frame twice identical
+- six bouncy icons: 9 frames sampled, 9 distinct, drawn in 9/9; ink 0 (0 inside safe); rest frame twice identical
+Spend: USD 0.

@@ -66,3 +66,14 @@ org/rival-gaps; this worker did not edit it.
 Open: register the family in src/families/index.ts and the family
 count test; rendered cases (kinds-rendered / rendered tests) run only
 after registration, so labels over a real frame are not yet proven.
+
+FIX-STUDIO-RENDERED live run, 2026-12-21 (family registered)
+- Through the real renderer (Chromium page, real fonts, the stand-in
+  backdrop assets/standin/scene.webm; real media was blocked, below).
+- Script: packages/studio/scripts/prove-families.ts, run with tsx from
+  packages/studio. Counts and bytes only; no visual judgement (4tr).
+- route Dubai to Abu Dhabi: 9 frames sampled, 8 distinct, drawn in 9/9; ink 2 (2 inside safe); rest frame twice identical
+- route Dubai to Abu Dhabi in Arabic: 9 frames sampled, 8 distinct, drawn in 9/9; ink 2 (2 inside safe); rest frame twice identical
+- globe with three arcs: 9 frames sampled, 9 distinct, drawn in 9/9; ink 4 (4 inside safe); rest frame twice identical
+- globe with three arcs in Arabic: 9 frames sampled, 9 distinct, drawn in 9/9; ink 4 (4 inside safe); rest frame twice identical
+Spend: USD 0.

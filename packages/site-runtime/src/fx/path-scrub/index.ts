@@ -43,3 +43,5 @@ export function mountBeam(path: SVGGeometryElement, env: Env,
     else o.marker?.setAttribute("style", markerStyle);
   } };
 }
+export { mountPathScrub, milestonePoints, type PathScrubProps }
+  from "./block";
