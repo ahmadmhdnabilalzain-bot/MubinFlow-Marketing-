@@ -227,5 +227,14 @@
       "tools/ledger-map.test.mjs"
     ],
     "why": "briefed as FIX-NO-4K"
+  },
+  {
+    "id": "4wg",
+    "class": "fact",
+    "grade": "enforced",
+    "evidence": [
+      "docs/briefs/w-e2e.md"
+    ],
+    "why": "the E2E brief is marked HELD and no worker runs it"
   }
 ]

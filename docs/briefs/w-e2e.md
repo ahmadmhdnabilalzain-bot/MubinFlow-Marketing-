@@ -1,5 +1,7 @@
 ROLE: WORKER
 
+# HELD (LEDGER 4wg), do not start
+
 # W-E2E: one real order through the whole flow, per service
 
 Read `docs/briefs/attachments/lean-rules.md` first (token use).

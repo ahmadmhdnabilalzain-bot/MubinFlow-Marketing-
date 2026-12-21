@@ -3892,3 +3892,7 @@ The owner's words are in
   the launch no client can choose a 4K export; the export question
   names no 4K and an answer asking for 4K gets 1920 wide, said so to
   the client. Building 4K for clients stays after the launch (4we).
+- **4wg** (2026-12-21) Owner, on running one real order per service
+  through the flow now: "Dont test real orders now." Rule: no end-to-end
+  real-order runs until the owner says so; docs/briefs/w-e2e.md is held
+  and no worker is started on it.
