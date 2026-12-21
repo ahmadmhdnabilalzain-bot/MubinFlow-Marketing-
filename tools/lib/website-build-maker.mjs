@@ -38,6 +38,7 @@ import { assemble, assembledFaults, fileNotes }
 import { exportsOf, formatsOf } from './web-exports.mjs';
 
 const PICTURE_FAULT = /\bpicture: /;
+const IMAGE = /\.(png|jpe?g|webp|svg)$/i;
 const ROLE = 'web-developer';
 const list = (v) => (Array.isArray(v) ? v : []);
 const slug = (s) => String(s).toLowerCase().normalize('NFKD')
@@ -50,7 +51,10 @@ const slug = (s) => String(s).toLowerCase().normalize('NFKD')
 export function copyHero(order, out, name) {
   const rec = list(order.records).findLast((r) => r.artifact
     === 'website-concept-pictures' && r.files?.[0]);
-  const from = rec && path.resolve(rec.files[0]);
+  // a picture only: a card's record files its document, and the card's
+  // preview (with the faults its fixes name) never goes on the site
+  const from = rec && IMAGE.test(rec.files[0])
+    && path.resolve(rec.files[0]);
   if (!from || !fs.existsSync(from)) return null;
   const file = `${slug(name)}-hero-picture${path.extname(from)}`;
   fs.copyFileSync(from, path.join(out, file));

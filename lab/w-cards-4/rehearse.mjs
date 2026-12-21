@@ -1,6 +1,7 @@
-// Rehearsal (LEDGER 4kg, 4sm): a copy of the real order goes from the
-// card expansion to a built page, then one five-concept copy goes the
-// same way. Stand-ins only, USD 0; the real order is only read.
+// Rehearsal (LEDGER 4kg, 4sm): four orders, each to where it should
+// end: a command-line card order (a copy of the real one), an app card
+// order, a five-concept copy and a logo-only order with no concepts.
+// Stand-ins only, USD 0; the real order is only read.
 //   node --import tsx lab/w-cards-4/rehearse.mjs
 import '../../tools/lib/gate-testkit.mjs';
 import { execFileSync } from 'node:child_process';
@@ -15,9 +16,15 @@ import { conceptOf, makersFor } from '../../tools/lib/website-makers.mjs';
 import { config as loopOf, stepAsk } from
   '../../tools/lib/gen-loop-testkit.mjs';
 import { arabicPart } from '../../tools/lib/arabic-headlines.mjs';
+import { websiteOrderPort } from
+  '../../tools/lib/website-order-port.mjs';
+import { takeLockedPick } from '../../tools/lib/pick-lock.mjs';
+import { cardOrder, standInDeps } from
+  '../../tools/lib/card-steps-testkit.mjs';
 import * as fx from './fixtures.mjs';
 
 const REAL = 'jobs/mubinflow-ae-site';
+const AT = '2026-12-21T10:00:00+04:00';
 const print = () => crypto.createHash('sha256').update(fs.readFileSync(
   path.join(REAL, 'order.json'))).digest('hex').slice(0, 16);
 const top = fs.mkdtempSync(path.join(os.tmpdir(), 'w-cards-4-'));
@@ -75,23 +82,34 @@ async function bound(file, step, text = 'a picture prompt') {
   at(file, `${step} made (design ${rec.design})`);
 }
 
-/** Pictures to a built page: the same calls for one concept and five. */
-async function later(file, card) {
-  const pics = await fx.picturesDoc(card);
-  const { MarketingWebsiteConceptPictures: contract } = await import(
-    '../../packages/contract/src/index.ts');
-  contract.parse(pics);
+/** The pictures of five: signed, then the owner picks among them. */
+async function fivePictures(file) {
+  const pics = await fx.picturesDoc();
   const ids = pics.body.concepts.map((c) => c.id);
-  say(`pictures document passes the contract: ${ids.length} concept(s)`);
   await sign(file, 'website-concept-pictures', pics, {}, ids);
-  if (!card) {
-    const order = [pics.body.choice.winner,
-      ...ids.filter((i) => i !== pics.body.choice.winner)];
-    await move(file, 'owner picks among five', 'pick', { pick: order[0], order,
-      turnedDown: [], comments: '', by: { name: 'owner', role: 'owner' } });
-  }
+  const order = [pics.body.choice.winner,
+    ...ids.filter((i) => i !== pics.body.choice.winner)];
+  await move(file, 'owner picks among five', 'pick', { pick: order[0],
+    order, turnedDown: [], comments: '', by: { name: 'owner',
+      role: 'owner' } });
+}
+
+/** The pictures of a card order: code files the card's own picture. */
+async function cardPictures(file) {
+  process.exitCode = 0;
+  await main(['make', file, 'website-concept-pictures']);
+  if (process.exitCode) throw new Error('card pictures were refused');
+  const rec = fx.read(file).records.at(-1);
+  say(`pictures filled by code: model ${rec.model}, USD ${rec.costUsd}`);
+  at(file, 'website-concept-pictures');
+}
+
+/** Pictures to a built page: one card or five. */
+async function later(file, pictures) {
+  await pictures(file);
+  const who = fx.read(file).job === 'client' ? 'client' : 'owner';
   await move(file, 'motion choice: static', 'motion', { motion: 'static',
-    by: { name: 'owner', role: 'owner' } });
+    by: { name: who, role: who } });
   const { picks } = fx.read(file);
   say(`picks on file: ${picks.length} (${picks.at(-1).pick})`);
   // the copy has no make step on any path (not in MAKEABLE)
@@ -147,13 +165,12 @@ function fiveCopy(ids, arabic) {
   return file;
 }
 
-async function cardRun() {
-  say('== card path: copy of the real order ==');
+/** Expands the picked card with stand-ins, signs it, goes on. Returns
+ * the Arabic half of the stand-in's headline (none is written here). */
+async function expandAndBuild(order) {
   const out = execFileSync('node', ['--import', 'tsx',
-    'tools/visual-flow.mjs', 'cards-expand', `${REAL}/order.json`,
-    '--rehearse'], { encoding: 'utf8' });
-  say(out.trim().split('\n').filter((l) => /RECORDED|REHEARSAL|AWAIT/
-    .test(l)).map((l) => l.replace(/ in \/\S+/, ' in a copy')).join('\n'));
+    'tools/visual-flow.mjs', 'cards-expand', order, '--rehearse'],
+  { encoding: 'utf8' });
   const file = path.join(out.match(/REHEARSAL \(USD 0\) in (\S+)/)[1],
     'order.json');
   at(file, 'expansion');
@@ -164,16 +181,64 @@ async function cardRun() {
   // makers read the concept from the newest record: it names the file
   await sign(file, 'website-concept', doc, { files: rec.files });
   const concept = conceptOf(fx.read(file));
-  await later(file, concept);
-  // the stand-in's Arabic half, reused: none is written here
+  await later(file, cardPictures);
   return arabicPart(concept.headline);
 }
 
+async function cliRun() {
+  say('== 1. command-line card order: copy of the real order ==');
+  return expandAndBuild(`${REAL}/order.json`);
+}
+
+/** The app's steps through the worker's own port, then the same. */
+async function appRun() {
+  say('== 2. app card order: made-up paid order ==');
+  // the trade name kept in Latin letters (no Arabic is written here)
+  const file = cardOrder({ jobNumber: 'job-1', names: {
+    en: 'Acme Clinics', ar: 'Acme Clinics', arKept: true } });
+  // the testkit order names an intake file it never writes
+  fx.write(fx.read(file).intake.file, { uploads: [] });
+  // and a brand with no origins: a real order records them at intake
+  const made = fx.read(file);
+  const from = 'client-upload';
+  fx.write(file, { ...made, brand: { ...made.brand,
+    confirmedByClient: true,
+    logo: { ...made.brand.logo, from },
+    colours: made.brand.colours.map((c) => ({ ...c, from })),
+    tone: made.brand.tone.map((t) => ({ ...t, from })) } });
+  const { deps } = standInDeps(file);
+  const port = websiteOrderPort('acme', { 'job-1': file }, { main }, false,
+    makersFor({ cards: deps }));
+  for (const step of ['concept-cards', 'card-preview']) {
+    const r = await port.run('acme', 'job-1', step);
+    if (!r.ok) throw new Error(`${step}: ${r.message}`);
+    at(file, step);
+  }
+  const shown = fx.read(file).shortlist;
+  const taken = takeLockedPick(file, { pick: shown[0], order: shown,
+    comments: '', by: { name: 'client' }, lockedAt: AT }, AT);
+  say(`app pick: ${taken.status}; stored as the card pick ${
+    fx.read(file).ownerPick.card.id}`);
+  at(file, 'client picks a card');
+  await expandAndBuild(file);
+}
+
+async function logoRun() {
+  say('== 4. logo-only order: no concepts ==');
+  const out = execFileSync('npx', ['vitest', 'run', '-c',
+    'vitest.journeys.config.ts', 'tests/journeys/logo.test.ts'],
+  { encoding: 'utf8' });
+  say(out.split('\n').filter((l) => /Test Files|Tests /.test(l))
+    .map((l) => l.trim()).join('; '));
+}
+
 const before = print();
-const arabic = await cardRun();
-say('== five concepts: the same later steps ==');
+const arabic = await cliRun();
+await appRun();
+say('== 3. five concepts: the same later steps ==');
 const five = (await fx.packDoc()).body.concepts.map((c) => c.id);
 const file = fiveCopy(five, arabic);
 at(file, 'five signed concepts');
-await later(file, null);
+await later(file, fivePictures);
+await logoRun();
 say(`real order unchanged: ${before === print()}`);

@@ -4,6 +4,7 @@
 // themselves, through the package runner against a product store kept
 // beside the order file, and filed on the order the way `step` files a
 // record. The client's approval is only ever a typed confirming word.
+import { onCardPath } from './card-path.mjs';
 import { reportBarFaults } from './client-memory-hooks.mjs';
 import fs from 'node:fs';
 import path from 'node:path';
@@ -171,7 +172,8 @@ function recordsOf(order, artifact, runs, files) {
 export function recordProblems(order, recs, agents) {
   return recs.flatMap((r) => [...gateProblems(r, { agents,
     orderVersion: order.orderVersion, businessRead: order.businessRead,
-    businessVersion: order.businessRead?.version }), ...doneProblems(r)]);
+    businessVersion: order.businessRead?.version,
+    cardPicked: Boolean(order.ownerPick?.card) }), ...doneProblems(r)]);
 }
 
 /** Puts the made document and its records on the order; the client's
@@ -284,6 +286,10 @@ export async function makeCommand(fileName, artifact, opts, deps) {
   const jobsRoot = opts['jobs-root'] ?? process.env.MF_JOBS_ROOT;
   const folder = jobsRoot && opts['job-number']
     ? jobDir(jobsRoot, opts['job-number']) : null;
+  // a card order's pictures are filled by code: no maker, no call
+  if (artifact === 'website-concept-pictures' && onCardPath(order)) {
+    return makeCardPictures(fileName);
+  }
   const council = artifact === 'website-concept'
     ? await councilOf(order, opts) : undefined;
   const bad = makeProblems(order, artifact, { row: life?.row,
@@ -315,6 +321,14 @@ export async function makeCommand(fileName, artifact, opts, deps) {
     if (!made.doc) return refuse([made.why]);
     await file(w, fileName, order, artifact, made, life, d);
   } finally { await w.close(); }
+}
+
+async function makeCardPictures(file) {
+  const { fillCardPictures } = await import('./card-concept-pictures.mjs');
+  const r = await fillCardPictures(file);
+  if (!r.ok) return refuse([r.message]);
+  console.log(`MADE ${file}: website-concept-pictures from the picked `
+    + 'card, USD 0');
 }
 
 /** The dispatch of `make` and `signoff` from the flow tool. */

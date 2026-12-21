@@ -24,6 +24,7 @@ import { floorMaker } from './floor-preflight.mjs';
 import { buildMaker } from './website-build-maker.mjs';
 import { loadPicker } from './pick-catalogues.mjs';
 import { ARABIC_GATE, liveGate } from './arabic-headlines.mjs';
+import { CARDS, cardDeps } from './card-deps.mjs';
 
 const list = (v) => (Array.isArray(v) ? v : []);
 const repo = path.resolve(path.dirname(new URL(import.meta.url).pathname),
@@ -150,6 +151,8 @@ export function makersFor(deps = {}) {
   const gate = deps.arabicGate ?? (deps.arabicLive ? liveGate({ root: repo,
     jobNumber: deps.jobNumber, jobsRoot: deps.jobsRoot }) : null);
   if (gate) out[ARABIC_GATE] = gate;
+  const cards = cardDeps(deps);
+  if (cards) out[CARDS] = cards;
   out['floor-guidelines'] = floorMaker({ live: deps.live,
     capUsd: deps.floorCapUsd, extra: deps.floorArgs ?? [],
     ...(deps.floorRun ? { run: deps.floorRun }

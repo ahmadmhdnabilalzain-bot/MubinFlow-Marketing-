@@ -10,6 +10,9 @@ import fs from 'node:fs';
 import { writeAtomic } from './atomic-write.mjs';
 import { keepShown } from './option-keep.mjs';
 import { pickProblems } from './step-loop.mjs';
+import { onCardPath } from './card-path.mjs';
+import { cardFiles, cardPickRecord } from './card-pick.mjs';
+import { CLIENT_WORDS } from './card-expand-live.mjs';
 
 const list = (v) => (Array.isArray(v) ? v : []);
 
@@ -20,6 +23,14 @@ export function lockedPick(rec, now) {
   return { pick: rec.pick, order: rec.order, turnedDown: [],
     comments: rec.comments, by: { name: rec.by.name, role: 'client' },
     at: rec.lockedAt };
+}
+
+/** On a card order the client's pick is stored as the card pick, the
+ * one form every later step reads; {} on any other order. */
+function cardForm(file, order, p) {
+  if (!onCardPath(order) || order.ownerPick?.card) return {};
+  return { ownerPick: cardPickRecord(file, { ids: [p.pick],
+    words: p.comments || CLIENT_WORDS, fixes: {} }, p.by.name, p.at) };
 }
 
 /** What the order is doing about the pick: `none` (no record), `had`
@@ -37,7 +48,13 @@ export function takeLockedPick(file, rec, now) {
     ? 'client' : 'owner' } };
   const bad = pickProblems(p, order.job, order.pictures, order.shortlist);
   if (bad.length > 0) return { status: 'refused', problems: bad };
-  const kept = keepShown({ ...order, picks: [...list(order.picks), p] },
+  if (onCardPath(order) && !fs.existsSync(cardFiles(file, p.pick)
+    .picture)) {
+    return { status: 'refused', problems: [`pick: card ${p.pick} has no `
+      + 'picture on file'] };
+  }
+  const kept = keepShown({ ...order, ...cardForm(file, order, p),
+    picks: [...list(order.picks), p] },
     'website-concept-pictures', p.order, p.pick, p.at);
   writeAtomic(file, JSON.stringify(kept, null, 2) + '\n');
   return { status: 'taken' };

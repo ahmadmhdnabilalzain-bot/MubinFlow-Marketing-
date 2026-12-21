@@ -1916,3 +1916,6 @@ LEDGER.md (`node tools/pool.mjs read LEDGER.md`).
 - 4yo: Owner, after seeing the five card previews of mubinflow.ae (Nano Banana,
   run 2): "1 approved". The owner picks card-s-3, "The Working Proof" (headline
   "See complete business systems built for the...
+- 4yq: the 4ua hold is lifted for every seat review of order mubinflow-ae-site,
+  one recorded entry a review (org/gen-loop.json, as 4ym); every other order
+  stays held until 4ua's own condition is met.

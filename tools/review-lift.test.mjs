@@ -19,7 +19,14 @@ const LIFT = real.reviewHold.lifts[0];
 
 test('the one named step opens, on the owner\'s quoted words', () => {
   assert.equal(real.reviewHold.held, true, 'the hold itself stands');
-  assert.equal(real.reviewHold.lifts.length, 1);
+  // 4yq: the owner allows every review of this one order, an entry each
+  for (const e of real.reviewHold.lifts) {
+    assert.equal(e.order, 'mubinflow-ae-site');
+    assert.equal(e.lifted_by, 'owner');
+    assert.ok(['4ym', '4yq'].includes(e.ledger), e.ledger);
+    assert.deepEqual(liftFor(real, step({ ...e, kind: 'sign-off' })),
+      { ledger: e.ledger, words: e.words });
+  }
   assert.deepEqual(liftFor(real, step()), { ledger: '4ym',
     words: LIFT.words });
 });

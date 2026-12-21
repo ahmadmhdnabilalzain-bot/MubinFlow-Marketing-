@@ -20,6 +20,7 @@ import { keptProblems } from './make-concept-kept.mjs';
 import { groundFacts } from './concept-facts-ground.mjs';
 import { countsOf, expandShared } from './concept-expand.mjs';
 import { cardPickOf } from './card-pick.mjs';
+import { benchOfFive } from './concept-set.mjs';
 import { signedProblems, SIGNED_NOTE } from './concept-signed.mjs';
 import { designProblems } from './make-concept-design.mjs';
 import { conceptCopyProblems } from './concept-copy.mjs';
@@ -90,10 +91,13 @@ export function conceptsOf(m, run, brand, rule) {
     - spare.length) };
 }
 
-/** The concept review of our own site: the creative director signs it
- * off (LEDGER 4qp); no person of ours sees or approves it. */
-export const reviewOf = (bench, distinct) => ({ job: 'agency-only',
-  bench, ...(distinct ? { distinct } : {}) });
+/** The concept review: the creative director signs it off (LEDGER 4qp);
+ * no person of ours sees or approves it. A client job says the client is
+ * shown no concept, as the flow and the contract require. */
+export const reviewOf = (bench, distinct, job) => ({
+  ...(job === 'client' ? { job, shownToClient: false }
+    : { job: 'agency-only', bench }),
+  ...(distinct ? { distinct } : {}) });
 
 export { keptProblems, groundFacts };
 
@@ -110,7 +114,8 @@ export function docProblems(body, order, suite) {
     ...conceptReviewProblems(body, order.job, true),
     ...signedProblems(body, order, suite), ...designProblems(approved),
     ...conceptCopyProblems(body, order.job),
-    ...(ownerJudges(order) ? []
+    // a bench judges five side by side; a picked card is one
+    ...(!benchOfFive(order) ? []
       : benchProblems(body?.conceptReview?.bench, readText))];
 }
 
@@ -270,8 +275,8 @@ export function reviewTask(body, record, brand, tail = '', context = '',
  * the concept task. */
 export function makerShared(shared, order, kept, extra, bench0, screens,
   distinct0, directions = '') {
-  const review = ownerJudges(order) ? reviewOf()
-    : reviewOf(bench0, distinct0);
+  const review = ownerJudges(order) ? reviewOf(undefined, undefined,
+    order.job) : reviewOf(bench0, distinct0, order.job);
   const task = cardPickOf(order)
     ? expandShared(order, kept[0], brandHeader(order), review)
     : conceptShared(kept, extra, review, brandHeader(order), screens,

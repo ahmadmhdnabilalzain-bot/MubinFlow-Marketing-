@@ -17,7 +17,8 @@ export const readerTask = (facts) => 'Read the picture. Answer '
   + 'the designed page draws, each exactly as drawn (keep misspellings), '
   + 'a sentence that wraps as one line. Leave out all text inside the '
   + 'app screenshots. "faults": garbled or half-formed lettering, a '
-  + 'misspelling, a redrawn or misspelt MubinFlow wordmark, another '
+  + `misspelling, a redrawn or misspelt ${facts.brand ?? 'MubinFlow'} `
+  + 'wordmark, another '
   + `company's logo. Expected product names: ${facts.products.join(', ')}.`;
 
 const flat = (s) => String(s).toLowerCase().replace(/[\u2019']/g, '\'')
