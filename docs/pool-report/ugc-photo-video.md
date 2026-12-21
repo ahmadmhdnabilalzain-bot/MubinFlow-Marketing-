@@ -6,23 +6,24 @@ measured.
 
 ## What was upgraded (from git)
 
-135 commits touched the pool's map, scope, cards or door in the last day:
+184 commits touched the pool's map, scope, cards or door in the last day:
+- Regenerate after w-web-fix-site; lab rebuild re-run
+- Wrap pool-ingests lines
+- Form mount in the site runtime folder; regenerate pool; loader held back
+  tests (W-WEB-FIX-SITE)
+- Fix suite 3h: frozen owner order for sign tests, Zernio v2 body in tests,
+  gen-loop, option, month, frame and actor lists, Choosing section, Markov
+  wording, dvh
+- Regenerate after fix-suite-3 and w-web-fix-pool
+- Regenerate after fix-suite-3 s6 and w-web-fix-platform
+- Pool: align website knowledge with the lead's rulings 4xp, 4xq
+- Fix suite 3g: espeak-ng in CI, craft paragraph measure, true-peak claim
+  follows the measure, marketing prefix on 21 exports, Arabic scope for new
+  cases
 - Regenerate after LEDGER 4xq
 - Regenerate pool after fix-suite-3
 - Merge fix-suite-3 (perPeriod); LEDGER 4xq lead's web calls
 - Regenerate after merging review-memory, script-first r2, social-doors
-- Owner signs the mubinflow.ae brief (typed Confirmed); LEDGER 4xp visuals win
-- LEDGER 4xo: owner signs off the mubinflow.ae client brief
-- LEDGER 4xn: 200-point website checklist; brief w-web200
-- LEDGER 4xm: no days outside social, live build progress; brief
-  w-instant-build
-- gs-social-doors: a client's own files and clip enter the social order
-- LEDGER 4xl: regular flow with the creative director for our site; only the
-  judge is off
-- Fix suite 3f: held lines skipped by apply, enums of placeable blocks only,
-  nb3 sheet kind, film-producer 249 lines, media test reads the section
-- LEDGER 4xk: Insurance Brokers page from the owner's overview (own-words
-  summary)
 
 Ingest journal: 114 ingests on 2026-12-20, 2026-12-21.
 
