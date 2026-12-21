@@ -36,6 +36,7 @@ export const ADAPTERS = {
   'gallery-fx': ['fx/gallery.ts', 'galleryFx'],
   'globe': ['fx/globe.ts', 'globe'],
   'glow-surfaces': ['fx/glow.ts', 'glowSurfaces'],
+  'live-cursors': ['fx/presence.ts', 'liveCursors'],
   'micro-tactile': ['fx/micro.ts', 'microTactile'],
   'lanyard': ['fx/lanyard.ts', 'lanyard'],
   'nav-fx': ['fx/nav.ts', 'navFx'],
@@ -101,6 +102,9 @@ export const HINTS = {
   'path-scrub': 'the mount\'s children are the milestones, top to '
     + 'bottom; a line is drawn through them as the visitor scrolls; '
     + 'draw no <svg> of your own',
+  'live-cursors': 'wrap the page\'s main content; props.on must be true '
+    + 'and a relay must answer at props.relay on the site\'s own host '
+    + '(none is placed for you); visitors see only rings, no names',
   'micro-tactile': 'the mount\'s text is the button\'s label; href is a '
     + 'page of this order that a confirmed press opens',
   'nav-fx': 'the mount is the <nav>; its <a> links are the items',

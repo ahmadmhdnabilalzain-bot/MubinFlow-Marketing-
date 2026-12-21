@@ -232,6 +232,13 @@ first time.
   client's words), in layer order; a layer has only id, kind, colour, blend
   and opacity: no src, its picture is the next <img> of the mount. Budget: 9.0
   KB gzip. RTL: yes.
+- live-cursors: Visitors on the same page see each other's pointers as small
+  rings that glide; no names, no storage, off until the order turns it on and
+  the site's own host runs the relay. props: on:boolean=false,
+  relay:string="/mf-presence", max:integer=8, lang:en="en" wrap the page's
+  main content; props.on must be true and a relay must answer at props.relay
+  on the site's own host (none is placed for you); visitors see only rings, no
+  names. Budget: 3.0 KB gzip. RTL: yes.
 - loader-intro: An intro wait with real byte progress, a six second cap, a
   skip button and nothing on a repeat visit. props: lang:en | ar="en",
   capMs:integer=6000, arabicDigits:boolean=false a thin strip at the foot of
