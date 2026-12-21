@@ -24,12 +24,11 @@
   },
   {
    "id": "HANDOVER.md",
-   "rules": 4,
+   "rules": 8,
    "kinds": "all",
    "words": [
-    "Rule 4uw: the lead pushes this file at least every 30 ",
-    "minutes while ⏎ refuses a missing ref (two silent ",
-    "non-merges caught). Website door"
+    "never has to repeat themselves. ⏎ Rule 4uw: push this file ",
+    "at least every 30 minutes while work runs."
    ],
    "check": "review",
    "reasonKey": "guidance",

@@ -634,5 +634,32 @@
    "tools/lib/visual-flow-council.mjs"
   ],
   "why": "repair in place and resume per part (W-OWN-SITE-3)"
+ },
+ {
+  "id": "4xy",
+  "class": "fact",
+  "grade": "enforced",
+  "evidence": [
+   "tools/ledger-map.test.mjs"
+  ],
+  "why": "handover and chat record filed"
+ },
+ {
+  "id": "4xz",
+  "class": "fact",
+  "grade": "enforced",
+  "evidence": [
+   "tools/ledger-map.test.mjs"
+  ],
+  "why": "Fable unit W-CONVERGE started"
+ },
+ {
+  "id": "4ya",
+  "class": "rule",
+  "grade": "partial",
+  "evidence": [
+   "jobs/mubinflow-ae-site/docs/client-brief.json"
+  ],
+  "why": "brief amendment and concept remake pending (W-OWN-SITE-4)"
  }
 ]

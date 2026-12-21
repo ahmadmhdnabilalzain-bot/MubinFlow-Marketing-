@@ -1850,3 +1850,15 @@ LEDGER.md (`node tools/pool.mjs read LEDGER.md`).
   retrying: a gate fault sends back only the faulty sentence or field for
   repair, and a refused run keeps every part that passed and reruns only the
   failed part. A blind rerun of a whole step is refused.
+- 4xy: "let's wrap up the work here. I want to switch to my other account, save
+  a checkpoint here, do a proper handover, full one, make sure even the chat is
+  included in the repo somewhere so that the...
+- 4xz: one Fable sub-session runs unit W-CONVERGE (docs/briefs/w-converge.md):
+  every gated step shows its agent the gates as data and offers a pre-submit
+  check on the same gate code, so a step passes in one submission. This is the
+  owner's own exception to 4ge for this unit; other workers stay Sonnet or
+  Haiku.
+- 4ya: the mubinflow.ae site shows only the live products, MubinFlow - Insurance
+  Brokers and MubinFlow - Marketing. The six coming-soon products are removed
+  from every page, concept and picture; no roadmap or "coming soon" mark is
+  shown.

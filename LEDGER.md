@@ -4250,3 +4250,31 @@ The owner's words are in
   retrying: a gate fault sends back only the faulty sentence or field
   for repair, and a refused run keeps every part that passed and reruns
   only the failed part. A blind rerun of a whole step is refused.
+- **4xy** (2026-12-21) Owner: "let's wrap up the work here. I want to
+  switch to my other account, save a checkpoint here, do a proper
+  handover, full one, make sure even the chat is included in the repo
+  somewhere so that the other session is not lost anywhere and I don't
+  have to repeat myself." Done: HANDOVER.md rewritten for the next lead;
+  the chat of 20 and 21 December is in
+  docs/history/chat-2026-12-20-21.md (emails, ids and keys removed, the
+  repository being public). The next lead reads it before acting.
+
+- **4xz** (2026-12-21) Owner: "run a fable sub session to fix this
+  matter once and for all. it has been 4 hours for me almost and the
+  concepts didnt work out". Rule: one Fable sub-session runs unit
+  W-CONVERGE (docs/briefs/w-converge.md): every gated step shows its
+  agent the gates as data and offers a pre-submit check on the same
+  gate code, so a step passes in one submission. This is the owner's
+  own exception to 4ge for this unit; other workers stay Sonnet or
+  Haiku.
+- **4ya** (2026-12-21) Owner, after reading version 30 of the
+  concepts and the signed brief: "i have an idea. lets remove all
+  coming soon products and keep only the live ones". Rule: the
+  mubinflow.ae site shows only the live products, MubinFlow -
+  Insurance Brokers and MubinFlow - Marketing. The six coming-soon
+  products are removed from every page, concept and picture; no
+  roadmap or "coming soon" mark is shown. This amends the signed
+  client brief (version 8) through the flow's own amendment path,
+  and the concepts are made again from the amended brief. Changes
+  4xr/4xs for this order: the whole offer is now the two live
+  products.

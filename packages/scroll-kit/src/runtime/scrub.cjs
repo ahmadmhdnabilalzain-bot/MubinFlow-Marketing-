@@ -52,7 +52,10 @@
       release: function (im) { im.src = ""; },
       maxLive: cfg.maxLive || 60, onframe: function () { draw(want); } });
     var want = 0, shown = null, busy = false;
+    var viewW = 0, viewH = 0;
+    var touch = win.matchMedia("(hover: none)").matches;
     function size() {
+      viewW = win.innerWidth; viewH = win.innerHeight;
       var r = Math.min(win.devicePixelRatio || 1, 2);
       cv.width = Math.round(cv.clientWidth * r);
       cv.height = Math.round(cv.clientHeight * r);
@@ -74,7 +77,7 @@
     function tick() {
       busy = false;
       var r = sec.getBoundingClientRect();
-      var span = r.height - win.innerHeight;
+      var span = r.height - viewH;
       var p = span > 0 ? Math.min(1, Math.max(0, -r.top / span)) : 0;
       want = K.frameAt(set.stops, set.total, p);
       loader.set(want); draw(want); words(p);
@@ -85,7 +88,13 @@
     sec.style.height = set.sectionVh + "vh";
     sec.classList.add("sk-live");
     win.addEventListener("scroll", ask, { passive: true });
-    win.addEventListener("resize", size);
+    // A phone's address bar showing or hiding fires a resize that only
+    // changes the height, mid-scroll: redrawing then flashes the canvas
+    // and moves the progress. Only a new width (a turned phone) counts.
+    win.addEventListener("resize", function () {
+      if (touch && win.innerWidth === viewW) return;
+      size();
+    });
     size(); tick();
     return { mode: "live", loader: loader };
   };
