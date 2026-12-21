@@ -30,7 +30,7 @@ test('a mount with no children is refused, naming the rule', async () => {
 test('a wrong prop is refused and a full set is placed', async () => {
   assert.match(await faults('clip-reveal', { kind: 'zig' }, KIDS),
     /not one of the listed values/);
-  assert.match(await faults('marquee', { speed: 900 }, WORDS), /high/);
+  assert.match(await faults('marquee', { speed: 90 }, WORDS), /not allowed/);
   for (const [id, [props, kids]] of Object.entries(IDS)) {
     assert.equal(await faults(id, props, kids), '', id);
   }
@@ -80,7 +80,7 @@ test('with the script off the page is the page as written',
 
 test('pin: the pinned element holds its place; steps are reachable '
   + 'by keyboard and never trap it', { skip: !chrome }, async () => {
-  const pg = await open('scroll-pin', { steps: true, length: 3 }, KIDS);
+  const pg = await open('scroll-pin', { steps: true }, KIDS);
   const probe = () => pg.evaluate(() => {
     const h = document.querySelector('#blk'), i = h.firstElementChild;
     return { top: Math.round(i.getBoundingClientRect().top),

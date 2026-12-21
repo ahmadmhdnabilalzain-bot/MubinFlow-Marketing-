@@ -9,9 +9,7 @@ const IDS = MARKETING_CURSORS.map((c) => c.id);
 export const WEB_BLOCKS: WebBlockDescriptor[] = [
   { id: "cursor-piece", package: "@payroll/marketing-cursor-library",
     family: "interact", kind: "mount", mount: "marketingMountCursor",
-    what: "One of 41 cursors (pointers, trails, physics, fields, lenses, " +
-      "text) drawn over the mount; the native cursor stays on touch " +
-      "screens and under reduced motion.",
+    what: "A cursor.",
     props: { type: "object", additionalProperties: false, properties: {
       cursor: { type: "string", default: "silky", enum: IDS,
         description: "The cursor" } as JsonSchema,
