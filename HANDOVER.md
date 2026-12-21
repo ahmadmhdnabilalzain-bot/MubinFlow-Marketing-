@@ -37,9 +37,15 @@ report except W-REPO-SURVEY-2. Fresh Sonnet workers started:
   the sector-pattern list its gate checks (wiring fault). W-OWN-SITE-4
   fixes that at its cause, resumes (no rerun, 4xx), gets the coded
   sign-off and renders concepts-written.md. No pictures (4xu).
-- The new account's environment has no network secrets yet (fal,
-  Gemini relay, RunPod, Zernio, ElevenLabs, Higgsfield, ScrapeCreators).
-  The concepts need none; pictures after the owner's pick need fal.
+- Environment `MubinFlow-Marketing` (env_0192RPNYns8UFp1CKfdrxtCG,
+  personal, limited network: the service hosts plus package
+  registries) made at 16:45Z; setup script installs pnpm deps and the
+  reranker runtime and model (the creative director's search ran
+  keyword-only without it). Start new workers on it. Keys are not on
+  it yet: the owner adds them under Network secrets (the form cannot
+  open from a session). Workers started before 16:45 run on Default
+  (unrestricted, no keys). Site captures need any host: widen the
+  network when a unit needs them.
 
 ## Branches
 
