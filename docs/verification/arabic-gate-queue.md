@@ -1530,6 +1530,295 @@ then add the group to `org/client-arabic/gated.json`.
   AR: العنوان "{domain}" لا يبدو اسم نطاق (مثل اسمك.ae). يُرجى تصحيحه في صفحة
   طلبك وسنسلّم الموقع بعد ذلك مباشرة.
 
+### site-forms (13 lines, waiting)
+
+- `site-forms.name`
+  EN: Full name
+  AR: الاسم
+- `site-forms.email`
+  EN: Email address
+  AR: البريد الإلكتروني
+- `site-forms.phone`
+  EN: Phone number
+  AR: رقم الهاتف
+- `site-forms.message`
+  EN: Your message
+  AR: رسالتك
+- `site-forms.send`
+  EN: Send
+  AR: إرسال
+- `site-forms.trap`
+  EN: Leave this empty
+  AR: اتركه فارغًا
+- `site-forms.consent`
+  EN: I agree that {business} may use my name, email address and phone number
+  to reply to this enquiry and follow it up. I can ask them to stop at any
+  time.
+  AR: أوافق على أن تستخدم {business} اسمي وبريدي الإلكتروني ورقم هاتفي للرد
+  على هذا الاستفسار ومتابعته، ويمكنني أن أطلب منها التوقف عن ذلك في أي وقت.
+- `site-forms.received`
+  EN: Thank you. We have your message and will reply soon.
+  AR: شكرًا لك. وصلتنا رسالتك وسنرد عليك قريبًا.
+- `site-forms.noConsent`
+  EN: Please tick the box to agree before sending.
+  AR: يرجى وضع علامة في المربع للموافقة قبل الإرسال.
+- `site-forms.invalid`
+  EN: Some details are missing or not valid. Please check them and send again.
+  AR: بعض البيانات ناقصة أو غير صحيحة. يرجى مراجعتها ثم الإرسال مرة أخرى.
+- `site-forms.spam`
+  EN: We could not accept this message.
+  AR: تعذّر قبول هذه الرسالة.
+- `site-forms.held`
+  EN: We could not pass your message on just now. Please send it again in a
+  few minutes.
+  AR: تعذّر إيصال رسالتك الآن. يرجى إرسالها مرة أخرى بعد دقائق.
+- `site-forms.wrongForm`
+  EN: This form is not available.
+  AR: هذا النموذج غير متاح.
+
+### site-booking (34 lines, waiting)
+
+- `site-booking.sun`
+  EN: Sunday
+  AR: الأحد
+- `site-booking.mon`
+  EN: Monday
+  AR: الاثنين
+- `site-booking.tue`
+  EN: Tuesday
+  AR: الثلاثاء
+- `site-booking.wed`
+  EN: Wednesday
+  AR: الأربعاء
+- `site-booking.thu`
+  EN: Thursday
+  AR: الخميس
+- `site-booking.fri`
+  EN: Friday
+  AR: الجمعة
+- `site-booking.sat`
+  EN: Saturday
+  AR: السبت
+- `site-booking.jan`
+  EN: January
+  AR: يناير
+- `site-booking.feb`
+  EN: February
+  AR: فبراير
+- `site-booking.mar`
+  EN: March
+  AR: مارس
+- `site-booking.apr`
+  EN: April
+  AR: أبريل
+- `site-booking.may`
+  EN: May
+  AR: مايو
+- `site-booking.jun`
+  EN: June
+  AR: يونيو
+- `site-booking.jul`
+  EN: July
+  AR: يوليو
+- `site-booking.aug`
+  EN: August
+  AR: أغسطس
+- `site-booking.sep`
+  EN: September
+  AR: سبتمبر
+- `site-booking.oct`
+  EN: October
+  AR: أكتوبر
+- `site-booking.nov`
+  EN: November
+  AR: نوفمبر
+- `site-booking.dec`
+  EN: December
+  AR: ديسمبر
+- `site-booking.when`
+  EN: {day}, {span} UAE time (UTC+4)
+  AR: {day}، {span} بتوقيت الإمارات (UTC+4)
+- `site-booking.hello`
+  EN: Hello {name},
+  AR: أهلًا {name}،
+- `site-booking.confirmedSubject`
+  EN: Your booking is confirmed
+  AR: تم تأكيد حجزك
+- `site-booking.confirmedLead`
+  EN: Your booking is confirmed for
+  AR: تم تأكيد حجزك في يوم
+- `site-booking.confirmedLinks`
+  EN: Need a different time?
+  AR: هل تحتاج إلى موعد آخر؟
+- `site-booking.changedSubject`
+  EN: Your booking has moved
+  AR: تم نقل حجزك
+- `site-booking.changedLead`
+  EN: Your booking has moved to
+  AR: تم نقل حجزك إلى يوم
+- `site-booking.changedLinks`
+  EN: Need another change?
+  AR: هل تحتاج إلى تغيير آخر؟
+- `site-booking.cancelledSubject`
+  EN: Your booking is cancelled
+  AR: تم إلغاء حجزك
+- `site-booking.cancelledLead`
+  EN: Your booking is cancelled. It was set for
+  AR: تم إلغاء حجزك. كان الموعد يوم
+- `site-booking.heldSubject`
+  EN: We have your request
+  AR: استلمنا طلبك
+- `site-booking.heldLead`
+  EN: We hold this time for you, and will confirm it shortly:
+  AR: نحجز لك هذا الموعد وسنؤكده قريبًا:
+- `site-booking.heldLinks`
+  EN: You can already change or cancel it:
+  AR: يمكنك تغيير الموعد أو إلغاؤه من الآن:
+- `site-booking.change`
+  EN: Change
+  AR: تغيير الموعد
+- `site-booking.cancel`
+  EN: Cancel
+  AR: إلغاء الموعد
+
+### site-blog (1 line, waiting)
+
+- `site-blog.blog`
+  EN: Blog
+  AR: المدونة
+
+### site-shop (18 lines, waiting)
+
+- `site-shop.add`
+  EN: Add to cart
+  AR: أضف إلى السلة
+- `site-shop.total`
+  EN: Total
+  AR: المجموع
+- `site-shop.name`
+  EN: Full name
+  AR: الاسم الكامل
+- `site-shop.phone`
+  EN: UAE mobile
+  AR: رقم الجوال الإماراتي
+- `site-shop.emirate`
+  EN: Emirate
+  AR: الإمارة
+- `site-shop.address`
+  EN: Delivery address
+  AR: عنوان التوصيل
+- `site-shop.pay`
+  EN: Pay on the secure page
+  AR: ادفع في الصفحة الآمنة
+- `site-shop.refund`
+  EN: Refund policy
+  AR: سياسة الاسترداد
+- `site-shop.delivery`
+  EN: Delivery
+  AR: التوصيل
+- `site-shop.cart`
+  EN: Your cart
+  AR: سلتك
+- `site-shop.aed`
+  EN: AED
+  AR: د.إ
+- `site-shop.abu-dhabi`
+  EN: Abu Dhabi
+  AR: أبوظبي
+- `site-shop.dubai`
+  EN: Dubai
+  AR: دبي
+- `site-shop.sharjah`
+  EN: Sharjah
+  AR: الشارقة
+- `site-shop.ajman`
+  EN: Ajman
+  AR: عجمان
+- `site-shop.umm-al-quwain`
+  EN: Umm Al Quwain
+  AR: أم القيوين
+- `site-shop.ras-al-khaimah`
+  EN: Ras Al Khaimah
+  AR: رأس الخيمة
+- `site-shop.fujairah`
+  EN: Fujairah
+  AR: الفجيرة
+
+### fx-globe (1 line, waiting)
+
+- `fx-globe.label`
+  EN: Map of the UAE with pins and arcs between its emirates
+  AR: خريطة الإمارات مع دبابيس وأقواس بين إماراتها
+
+### fx-tactile (9 lines, waiting)
+
+- `fx-tactile.digits`
+  EN: 0123456789
+  AR: ٠١٢٣٤٥٦٧٨٩
+- `fx-tactile.holdHint`
+  EN: Hold Enter or press and hold for {s} seconds
+  AR: اضغط باستمرار مدة {s} ثوانٍ
+- `fx-tactile.holdDone`
+  EN: Confirmed
+  AR: تم التأكيد
+- `fx-tactile.holdCancel`
+  EN: Cancelled, hold for longer
+  AR: تم الإلغاء، اضغط مدة أطول
+- `fx-tactile.slideHint`
+  EN: Use the arrow keys to slide to the end
+  AR: استخدم مفاتيح الأسهم للوصول إلى النهاية
+- `fx-tactile.slideDone`
+  EN: Confirmed
+  AR: تم التأكيد
+- `fx-tactile.switchOn`
+  EN: On
+  AR: مفعّل
+- `fx-tactile.switchOff`
+  EN: Off
+  AR: متوقف
+- `fx-tactile.scrubHint`
+  EN: Drag, use the arrow keys, or type a number
+  AR: اسحب أو استخدم مفاتيح الأسهم أو اكتب رقمًا
+
+### fx-webcam (12 lines, waiting)
+
+- `fx-webcam.on`
+  EN: Turn on camera
+  AR: تشغيل الكاميرا
+- `fx-webcam.off`
+  EN: Turn off camera
+  AR: إيقاف الكاميرا
+- `fx-webcam.again`
+  EN: Take another
+  AR: التقاط صورة أخرى
+- `fx-webcam.note`
+  EN: Your picture stays on this device. Nothing is recorded or sent.
+  AR: تبقى صورتك على جهازك. لا يتم تسجيل أي شيء أو إرساله.
+- `fx-webcam.label`
+  EN: Your camera picture drawn as a grid of squares
+  AR: صورة الكاميرا مرسومة على شكل شبكة من المربعات
+- `fx-webcam.stillLabel`
+  EN: A sample picture drawn as a grid of squares
+  AR: صورة نموذجية مرسومة على شكل شبكة من المربعات
+- `fx-webcam.idle`
+  EN: Showing a sample picture. The camera is off.
+  AR: تظهر صورة نموذجية. الكاميرا متوقفة.
+- `fx-webcam.asking`
+  EN: Waiting for your answer in the browser...
+  AR: في انتظار ردّك في المتصفح...
+- `fx-webcam.live`
+  EN: The camera is on.
+  AR: الكاميرا قيد التشغيل.
+- `fx-webcam.snapshot`
+  EN: One picture taken. The camera is off.
+  AR: تم التقاط صورة واحدة. الكاميرا متوقفة.
+- `fx-webcam.denied`
+  EN: The camera was not allowed. Showing a sample picture.
+  AR: لم يتم السماح بالكاميرا. تظهر صورة نموذجية.
+- `fx-webcam.unavailable`
+  EN: No camera is available. Showing a sample picture.
+  AR: لا توجد كاميرا متاحة. تظهر صورة نموذجية.
+
 ### ads-order (9 lines, gated)
 
 - `ads-order.held`
@@ -3434,118 +3723,6 @@ Large site sets are gated per site, not per string.
 - `packages/field-library/src/map/property-auto.ts`: 42 strings
 - `packages/field-library/src/map/retail.ts`: 36 strings
 - `packages/field-library/src/map/services.ts`: 73 strings
-
-### site blocks: forms, booking, blog, shop (65 strings in 7 files)
-
-- `packages/site-blog/src/render.ts`: 1 strings
-    (none) | المدونة
-- `packages/site-booking/src/confirm.ts`: 32 strings
-    (none) | الأحد
-    (none) | الاثنين
-    (none) | الثلاثاء
-    (none) | الأربعاء
-    (none) | الخميس
-    (none) | الجمعة
-    (none) | السبت
-    (none) | يناير
-    (none) | فبراير
-    (none) | مارس
-    (none) | أبريل
-    (none) | مايو
-    (none) | يونيو
-    (none) | يوليو
-    (none) | أغسطس
-    (none) | سبتمبر
-    (none) | أكتوبر
-    (none) | نوفمبر
-    (none) | ديسمبر
-    You can already change or cancel it: | تم تأكيد حجزك
-    You can already change or cancel it: | تم تأكيد حجزك يوم
-    You can already change or cancel it: | هل تحتاج إلى موعد آخر؟
-    You can already change or cancel it: | تم نقل حجزك
-    You can already change or cancel it: | تم نقل حجزك إلى يوم
-    You can already change or cancel it: | هل تحتاج إلى تغيير آخر؟
-    You can already change or cancel it: | تم إلغاء حجزك
-    You can already change or cancel it: | تم إلغاء حجزك. كان الموعد يوم
-    (none) | استلمنا طلبك
-    (none) | نحجز لك هذا الموعد وسنؤكده قريباً:
-    (none) | يمكنك تغيير الموعد أو إلغاؤه من الآن:
-    (none) | تغيير الموعد
-    (none) | إلغاء الموعد
-- `packages/site-forms/src/block.ts`: 6 strings
-    Leave this empty | الاسم
-    Leave this empty | البريد الإلكتروني
-    Leave this empty | رقم الهاتف
-    Leave this empty | رسالتك
-    Leave this empty | إرسال
-    Leave this empty | اتركه فارغًا
-- `packages/site-forms/src/consent.ts`: 2 strings
-    ask them to stop at any time. | ورقم هاتفي للرد على هذا الاستفسار
-    ومتابعته، ويمكنني أن أطلب 
-    ask them to stop at any time. | منها التوقف عن ذلك في أي وقت.
-- `packages/site-forms/src/notices.ts`: 8 strings
-    Thank you. We have your message and will reply | شكرًا لك. وصلتنا رسالتك
-    وسنرد عليك قريبًا.
-    Please tick the box to agree before sending. | يرجى وضع علامة في المربع
-    للموافقة قبل الإرسال.
-    check them and send again. | بعض البيانات ناقصة أو غير 
-    check them and send again. | صحيحة. يرجى مراجعتها ثم الإرسال مرة أخرى.
-    We could not accept this message. | تعذّر قبول هذه الرسالة.
-    it again in a few minutes. | تعذّر إيصال رسالتك الآن. 
-    it again in a few minutes. | يرجى إرسالها مرة أخرى بعد دقائق.
-    This form is not available. | هذا النموذج غير متاح.
-- `packages/site-shop/src/card-guard.ts`: 0 strings
-- `packages/site-shop/src/render.ts`: 16 strings
-    Your cart | أضف إلى السلة
-    Your cart | المجموع
-    Your cart | الاسم الكامل
-    Your cart | رقم الجوال الإماراتي
-    Your cart | الإمارة
-    Your cart | عنوان التوصيل
-    Your cart | ادفع في الصفحة الآمنة
-    Your cart | سياسة الاسترداد
-    Your cart | التوصيل
-    Your cart | سلتك
-    Your cart | أبوظبي
-    (none) | الشارقة
-    (none) | عجمان
-    (none) | أم القيوين
-    (none) | رأس الخيمة
-    (none) | الفجيرة
-
-### site effect words (21 strings in 3 files)
-
-- `packages/site-runtime/src/fx/globe/uae-map.ts`: 1 strings
-    Map of the UAE with pins and arcs between its emirates | خريطة الإمارات مع
-    دبابيس وأقواس بين إماراتها
-- `packages/site-runtime/src/fx/micro-tactile/copy.ts`: 8 strings
-    (none) | ٠١٢٣٤٥٦٧٨٩
-    Drag, use the arrow keys, or type a number | تم التأكيد
-    Drag, use the arrow keys, or type a number | تم الإلغاء، اضغط لفترة أطول
-    Drag, use the arrow keys, or type a number | استخدم مفاتيح الأسهم للوصول
-    إلى النهاية
-    Drag, use the arrow keys, or type a number | تم التأكيد
-    Drag, use the arrow keys, or type a number | مفعّل
-    Drag, use the arrow keys, or type a number | متوقف
-    Drag, use the arrow keys, or type a number | اسحب أو استخدم مفاتيح الأسهم
-    أو اكتب رقماً
-- `packages/site-runtime/src/fx/webcam-grid/texts.ts`: 12 strings
-    No camera is available. Showing a sample picture. | تشغيل الكاميرا
-    No camera is available. Showing a sample picture. | إيقاف الكاميرا
-    No camera is available. Showing a sample picture. | التقاط صورة أخرى
-    No camera is available. Showing a sample picture. | تبقى صورتك على جهازك.
-    لا يتم تسجيل أي شيء أو إرساله.
-    No camera is available. Showing a sample picture. | صورة الكاميرا مرسومة
-    على شكل شبكة من المربعات
-    No camera is available. Showing a sample picture. | صورة نموذجية مرسومة
-    على شكل شبكة من المربعات
-    No camera is available. Showing a sample picture. | تظهر صورة نموذجية.
-    الكاميرا متوقفة.
-    (none) | في انتظار ردّك في المتصفح...
-    (none) | الكاميرا قيد التشغيل.
-    (none) | تم التقاط صورة واحدة. الكاميرا متوقفة.
-    (none) | لم يتم السماح بالكاميرا. تظهر صورة نموذجية.
-    (none) | لا توجد كاميرا متاحة. تظهر صورة نموذجية.
 
 ### site templates and samples (1323 strings in 31 files)
 

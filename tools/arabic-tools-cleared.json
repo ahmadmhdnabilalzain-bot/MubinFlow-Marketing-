@@ -410,6 +410,9 @@
      "because": "misread: أفقيًا is an adverb, not an adjective"},
     {"tool": "camel", "excerpt": "المهيكلة",
      "startsWith": "unknown to the lexicon of Modern Standard Arabic",
-     "because": "correct: structured data (بيانات مهيكلة); not in lexicon"}
+     "because": "correct: structured data (بيانات مهيكلة); not in lexicon"},
+    {"tool": "camel", "excerpt": "رقم الهاتف",
+     "startsWith": "dialect: reads as Maghreb",
+     "because": "misfire: a three-word label, plain MSA, used in the Gulf"}
   ]
 }
