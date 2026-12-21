@@ -1,9 +1,8 @@
-import { afterEach, beforeAll, describe, expect, it } from "vitest";
-import { createRig, DEFAULT_RIG, engineReady, MAX_THROW, STEP,
+import { afterEach, describe, expect, it } from "vitest";
+import { createRig, DEFAULT_RIG, MAX_THROW, STEP,
   type Rig } from "./rig";
 
 let rig: Rig | undefined;
-beforeAll(engineReady);
 afterEach(() => { rig?.dispose(); rig = undefined; });
 
 // Seconds until the badge has stayed settled for half a second.

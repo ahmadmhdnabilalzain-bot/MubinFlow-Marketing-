@@ -6,7 +6,8 @@
 import type { Page } from "playwright-core";
 import { bundle, openPage } from "./bundle";
 import { budgetSize } from "../src/budget";
-import { FAMILY_IDS, TIME_IDS, type EnvOptions, type FamilyId }
+import { FAMILY_IDS, FINISH_IDS, RIG_IDS, TIME_IDS, type EnvOptions,
+  type FamilyId }
   from "../src/types";
 import { execFileSync } from "node:child_process";
 import { createHash } from "node:crypto";
@@ -15,11 +16,13 @@ import path from "node:path";
 import { fileURLToPath } from "node:url";
 
 const here = path.dirname(fileURLToPath(import.meta.url));
-const out = path.resolve(here, "../../../lab/cap-map/web-a/cap-env-scenes");
+const out = path.resolve(here, process.env["ENV_SCENES_OUT"]
+  ?? "../../../lab/cap-map/web-a/cap-env-scenes");
 const PHONE = { w: 390, h: 844, dpr: 3 };
 const FPS = 24, SECONDS = 6;
 const DEFAULT_TIME: Record<FamilyId, string> = { sky: "dusk",
-  coast: "noon", terrain: "dusk", interior: "night", abstract: "noon" };
+  coast: "noon", terrain: "dusk", interior: "night", abstract: "noon",
+  dunes: "dusk", skyline: "dawn", studio: "noon", arcade: "noon" };
 type Live = Record<string, (...x: unknown[]) => unknown>;
 const call = <T,>(page: Page, fn: string, ...args: unknown[]) =>
   page.evaluate(([f, a]) => (globalThis as unknown as { LIVE: Live })
@@ -70,6 +73,27 @@ async function clip(page: Page, family: FamilyId) {
     triangles, frameMs: +median(ms).toFixed(0), sha256: sha(mp4) };
 }
 
+/** The studio under each rig and each finish: the lighting breadth. */
+async function presets(page: Page) {
+  const rows: { file: string; mean: number; colours: number;
+    sha256: string }[] = [];
+  const one = async (name: string, options: EnvOptions) => {
+    const r = await call<{ url: string; mean: number; colours: number }>(
+      page, "frame", { family: "studio", w: 540, h: 540,
+        type: "image/png", progress: 0.2, seconds: 1.5,
+        options: { form: "desktop", ...options } });
+    const file = `studio-${name}.png`;
+    save(path.join(out, file), r.url);
+    rows.push({ file, mean: +r.mean.toFixed(1), colours: r.colours,
+      sha256: sha(path.join(out, file)) });
+  };
+  for (const rig of RIG_IDS) await one(`rig-${rig}`, { rig, finish:
+    "gloss" });
+  for (const finish of FINISH_IDS) await one(`finish-${finish}`, { finish,
+    rig: "softbox" });
+  return rows;
+}
+
 async function main() {
   mkdirSync(out, { recursive: true });
   const { browser, page } = await openPage(await bundle());
@@ -82,11 +106,13 @@ async function main() {
     rows.push({ family, frame, times, video });
     console.log(JSON.stringify({ family, frame, video }));
   }
+  const presetRows = await presets(page);
   await browser.close();
   const b = budgetSize(PHONE.w, PHONE.h, PHONE.dpr);
   writeFileSync(path.join(out, "run.json"), JSON.stringify({
     stamp: new Date().toISOString(), spendUsd: 0, phone: PHONE,
-    budget: { maxPixels: 600000, canvas: `${b.width}x${b.height}` }, rows },
+    budget: { maxPixels: 600000, canvas: `${b.width}x${b.height}` }, rows,
+    presets: presetRows },
   null, 1) + "\n");
 }
 main().catch((e) => { console.error(e); process.exit(1); });

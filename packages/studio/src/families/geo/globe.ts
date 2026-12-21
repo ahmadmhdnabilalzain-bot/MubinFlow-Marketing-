@@ -11,7 +11,8 @@ import { safeHeight, safeWidth } from '../../textkit';
 import { lengthOf, parsePath } from '../graphics/pathkit';
 import { layer, strokeNodes } from '../graphics/strokekit';
 import {
-  arcPoints, boxFault, CITY_IDS, cityOf, labelNodes, ortho, polyline,
+  arcPoints, boxFault, CITY_IDS, cityOf, labelBelow, labelNodes,
+  labelWidth, ortho, polyline,
   type City, type Frame, type View, type Xy,
 } from './project';
 
@@ -90,11 +91,29 @@ function arcNodes(pr: Props, v: View, ctx: Ctx, k: number): StudioNode[] {
   });
 }
 
+/** How far to slide the globe sideways so the names, not the points,
+ * sit centred on the box: the names differ in width. */
+function slide(
+  pr: Props, ctx: Ctx, v: View, cities: City[], px: number,
+  box: { x: number; w: number },
+): number {
+  if (!pr.labels || cities.length === 0) return 0;
+  const edges = cities.map((c) => {
+    const half = labelWidth(c, pr.lang, px, ctx) / 2;
+    const x = dotAt(v, c)[0];
+    return [x - half, x + half];
+  });
+  const x0 = Math.min(...edges.map((e) => e[0]!));
+  const x1 = Math.max(...edges.map((e) => e[1]!));
+  return box.x + box.w / 2 - (x0 + x1) / 2;
+}
+
 function render(pr: Props, ctx: Ctx): StudioNode[] {
   const box = boxOf(pr, ctx);
-  const v = viewOf(pr, ctx, box);
   const k = ctx.canvas.width / 1080;
   const cities = [...new Set(pairsOf(pr.arcs).flat())];
+  const v0 = viewOf(pr, ctx, box);
+  const v = { ...v0, cx: v0.cx + slide(pr, ctx, v0, cities, 40 * k, box) };
   const dots = cities.map((c) => ({ key: `d-${c.id}`, tag: 'circle' as const,
     attrs: { cx: dotAt(v, c)[0], cy: dotAt(v, c)[1], r: 9 * k,
       fill: '#ffffff' } }));
@@ -111,8 +130,17 @@ function render(pr: Props, ctx: Ctx): StudioNode[] {
         fill: 'none', stroke: 'rgba(255,255,255,0.22)',
         'stroke-width': 1.5 * k } },
       ...arcNodes(pr, v, ctx, k), ...dots] };
-  const names = pr.labels ? cities.flatMap((c) => labelNodes(c.id, c,
-    pr.lang, dotAt(v, c), 40 * k, ctx)) : [];
+  const pairs = pairsOf(pr.arcs);
+  const names = pr.labels ? cities.flatMap((c) => {
+    const at = dotAt(v, c);
+    const toward = pairs.flatMap(([a, b]) => {
+      if (a !== c && b !== c) return [];
+      const pts = arcPoints(a, b, v, pr.lift, 64);
+      return [a === c ? pts[6]! : pts[pts.length - 7]!];
+    });
+    return labelNodes(c.id, c, pr.lang, at, 40 * k, ctx, '#ffffff',
+      labelBelow(at, toward));
+  }) : [];
   return [layer('art', ctx.canvas.width, ctx.canvas.height,
     [{ key: 'defs', tag: 'defs', children: [clip] }, world], true), ...names];
 }

@@ -30,7 +30,8 @@ const COUNT = `(() => { let d = 0; const hit = (p, ns) => { for (const n of
 /** The two pages, built into `root`; returns the folders. */
 export async function build(root) {
   const dirs = [];
-  for (const [n, chunk] of [IDS.slice(0, 8), IDS.slice(8)].entries()) {
+  for (const [n, chunk] of [IDS.slice(0, 6), IDS.slice(6, 12),
+    IDS.slice(12)].entries()) {
     const dir = path.join(root, `page${n + 1}`);
     fs.mkdirSync(path.join(dir, 'media'), { recursive: true });
     for (const f of FILES) fs.writeFileSync(path.join(dir, f), PNG);

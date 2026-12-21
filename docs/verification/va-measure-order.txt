@@ -1,0 +1,58 @@
+va-sync-check and va-face-hold, re-run through the order's own doors
+(rows video-a.fal.lip-sync-measure, video-a.utopai.face-drift-measure)
+Run: 21 December 2026. Free: no fal call, no model call, spend USD 0.00.
+
+What was wrong on the live order (soc-film, 21 December): the sync
+measure read "not run" because the host lacked libegl1 and libgles2
+(MediaPipe loads them); the reference picture showed two faces, so the
+face measure refused it. Both are host and picture faults, not faults
+of the measures. This host had the same gap: after
+`apt-get install -y libegl1 libgles2` the measure ran.
+tools/lib/genfilm-needs.mjs already names the missing packages in the
+order record instead of a bare "not run"; the order refuses a speaker
+picture that is not exactly one face before anything is paid for
+(tools/lib/social-genfilm.mjs, speakerOf).
+
+Change: the fail reason now prints the correlation to three places and
+the limit. A near miss (0.398 against 0.40) used to print "0.40" on a
+fail. Test: tests/sync-check.test.ts, "shows a near-miss correlation";
+it fails without the change (1 failed) and passes with it.
+
+Run: node --import tsx lab/cap-map/video-a/va-measure-order/proof.mts
+It builds genFilmPorts (tools/lib/social-genfilm-ports.mjs) and calls
+the three doors the generated film calls after its shots: faces, sync,
+face. Output: lab/cap-map/video-a/va-measure-order/result.json.
+Tools: MediaPipe 1.5.0 (Apache-2.0) with face_landmarker.task (sha256
+64184e22...e0bc9ff, checked), YuNet (MIT), SFace (Apache-2.0); licences
+as in packages/video-tools/NOTICE.
+
+=== numbers (existing footage in lab/cap-map/video-a) ===
+faces in portrait.png                  1
+shot1-speaks.mp4   sync  fail  best offset +507 ms  r 0.049  (limit 0.40)
+shot2-same-face    sync  fail  best offset +469 ms  r 0.398  (limit 0.40)
+face hold, portrait.png against both clips (7 frames a shot):
+  shot1 median 0.2250  worst 0.2411  7/7 faces  pass
+  shot2 median 0.2313  worst 0.4099  7/7 faces  pass
+  overall pass (threshold 0.637)
+Controls, same code (tests and proof.mts of va-sync-check, va-face-hold):
+  mouth drawn at the beat, sound aligned     +1 ms   r 0.976  pass
+  same film, sound 400 ms late             +401 ms   r 0.975  fail
+  a different person as reference: median 0.9548 and 0.9436  fail
+
+Deterministic: va-sync-check/proof.mts and va-face-hold/proof.mts were
+run again today; every number equals the 20 December run, and the
+committed result files did not change. A test now measures one film
+twice and requires equal output.
+
+=== checks (host with libegl1, libgles2, a venv of py/requirements.txt
+plus py/requirements-sync.txt, both model folders) ===
+video-tools vitest: 13 files, 89 passed, 3 skipped (the tracker tests,
+which need another Python package; not this slice); pytest py/tests:
+28 passed; tsc --noEmit both configs clean.
+
+=== limits ===
+The two live clips are one speaker on a model's footage; the measure
+says what it sees, not why. Thresholds are ours, not tuned on real
+speakers. The order record itself was not re-run (no order runs, 4wg):
+the next order on a host with the two libraries and a one-face speaker
+picture will carry both measures.

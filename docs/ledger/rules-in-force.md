@@ -1681,3 +1681,7 @@ LEDGER.md (`node tools/pool.mjs read LEDGER.md`).
   Building 4K for clients stays after the launch (4we).
 - 4wg: no end-to-end real-order runs until the owner says so;
   docs/briefs/w-e2e.md is held and no worker is started on it.
+- 4wh: rows video-a.higgsfield.trained-character,
+  video-a.runway.enlarge-new-frames and video-a.primordial-soup.relight-hybrid
+  stay open, are not excepted and do not hold the launch; they are built after
+  it, and relighting is first tried as a Muse regeneration within 4pa.

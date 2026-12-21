@@ -18,9 +18,9 @@ describe("still fallback", () => {
     expect(stillFallbackSvg("sky", { time: "noon" }))
       .not.toBe(stillFallbackSvg("sky", { time: "night" }));
   });
-  it("shows the family: five different pictures", () => {
+  it("shows the family: one picture each", () => {
     const all = new Set(FAMILY_IDS.map((f) => stillFallbackSvg(f)));
-    expect(all.size).toBe(5);
+    expect(all.size).toBe(FAMILY_IDS.length);
   });
   it("is the same every time it is asked", () => {
     expect(stillFallbackSvg("terrain", { time: 7 }))

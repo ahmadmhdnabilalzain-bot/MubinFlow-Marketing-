@@ -136,8 +136,8 @@ const solid: Adapter = (c) => {
 const env: Adapter = (c) => {
   const cv = canvasIn(c, 480, 320);
   const r = envRenderer(THREE as never, cv, c.p.family, { time: c.p.time,
-    accent: c.p.accent, seed: c.p.seed, form: c.reduced ? "still" :
-      "desktop" });
+    accent: c.p.accent, seed: c.p.seed, rig: c.p.rig,
+    finish: c.p.finish, form: c.reduced ? "still" : "desktop" });
   r.resize(480, 320, 1);
   let live = !c.reduced;
   const tick = (t: number) => {

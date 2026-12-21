@@ -1,6 +1,6 @@
 // Descriptors for the fx effects of the order maker, part two: paper,
 // site utilities, text and the camera. See catalogue-a.ts.
-import { num, obj, pick, str, type WebBlockDescriptor }
+import { bool, num, obj, pick, str, type WebBlockDescriptor }
   from "../web-blocks";
 
 const PKG = "@payroll/marketing-site-runtime";
@@ -10,6 +10,38 @@ const GL = "Needs WebGL; none, a data saver or reduced motion keeps the " +
   "plain text.";
 
 export const FX_B: WebBlockDescriptor[] = [
+  { id: "lanyard", package: PKG, family: "interact", kind: "mount",
+    mount: "mountLanyard",
+    what: "A name badge hanging on a rope; the visitor can grab it, " +
+      "throw it and watch it swing to rest. The first three lines of " +
+      "the mount are its name, role and company.",
+    props: obj({
+      links: num(6, 3, 10, "Joints in the rope", "integer"),
+      length: num(1.2, 0.6, 2, "Rope length in metres"),
+    }),
+    budget: { gzipBytes: 9000, frameMs: 16 },
+    reducedMotion: "One posed badge on its rope; nothing moves.",
+    rtl: { supported: true, how: "The badge hangs centred; its words " +
+      "follow the page direction." },
+    fallback: "The three lines as plain text.",
+    needs: ["none"] },
+  { id: "path-scrub", package: PKG, family: "scroll", kind: "mount",
+    mount: "mountPathScrub",
+    what: "A line drawn down the page, through the mount's children " +
+      "taken as milestones, as the visitor scrolls, with a marker " +
+      "carried along it.",
+    props: obj({
+      colour: str("#b8892e", "Colour of the line",
+        { pattern: "^#[0-9a-fA-F]{6}$", minLength: 7, maxLength: 7 }),
+      weight: num(2, 1, 4, "Line width in px"),
+    }),
+    budget: { gzipBytes: 4000, frameMs: 16 },
+    reducedMotion: "The whole line is drawn and the marker rests at " +
+      "the end.",
+    rtl: { supported: true, how: "The line starts on the right and " +
+      "mirrors." },
+    fallback: "The children as a plain list.",
+    needs: ["none"] },
   { id: "paper-fx", package: PKG, family: "interact", kind: "mount",
     mount: "mountFlip",
     what: "A card that flips between two faces, or a card with a " +
@@ -72,6 +104,22 @@ export const FX_B: WebBlockDescriptor[] = [
     rtl: { supported: true, how: "The text keeps the page direction." },
     fallback: "The mount's own words, still selectable. " + GL,
     needs: ["none"] },
+  { id: "text-glyph", package: PKG, family: "text", kind: "mount",
+    mount: "mountTextGlyph",
+    what: "The mount's own words either jitter as two faint ghost " +
+      "copies a few times and settle, or wipe on as a hairline outline " +
+      "and then fill. No colour split, no gradient.",
+    props: obj({
+      mode: pick("split", ["split", "outline"], "Which effect"),
+      seconds: num(1, 0.4, 3, "Time of one pass in s"),
+      shift: num(3, 1, 6, "Split jitter in px", "integer"),
+    }),
+    budget: { gzipBytes: 2500 },
+    reducedMotion: "The words show at once, filled; no ghost is made.",
+    rtl: { supported: true, how: "The outline wipes in from the end " +
+      "edge; Arabic keeps the plain words." },
+    fallback: "The mount's own words.",
+    needs: ["none"] },
   { id: "text-marks", package: PKG, family: "text", kind: "mount",
     mount: "markPhrase",
     what: "Marks phrases of the mount's own text as the page scrolls " +
@@ -101,6 +149,25 @@ export const FX_B: WebBlockDescriptor[] = [
     reducedMotion: "The first phrase shows; no swapping.",
     rtl: { supported: true, how: "The flip turns the other way in dir=rtl." },
     fallback: "The phrases as a plain list.",
+    needs: ["none"] },
+  { id: "live-cursors", package: PKG, family: "interact", kind: "mount",
+    mount: "mountLiveCursors",
+    what: "Visitors on the same page see each other's pointers as small " +
+      "rings that glide; no names, no storage, off until the order " +
+      "turns it on and the site's own host runs the relay.",
+    props: obj({
+      on: bool(false, "Off by default; true turns the cursors on"),
+      relay: str("/mf-presence", "Path of the relay on the site's own " +
+        "host", { pattern: "^/[a-z0-9/_-]{1,40}$", minLength: 2,
+        maxLength: 41 }),
+      max: num(8, 1, 12, "Most other cursors drawn at once", "integer"),
+      lang: LANG,
+    }),
+    budget: { gzipBytes: 3000, frameMs: 4 },
+    reducedMotion: "Off: no ring is drawn, nothing is sent or heard.",
+    rtl: { supported: true, how: "Positions are shares of the box and " +
+      "mirror with dir; the button sits at the end edge." },
+    fallback: "The mount's own content, with no rings and no button.",
     needs: ["none"] },
   { id: "webcam-grid", package: PKG, family: "camera", kind: "mount",
     mount: "mountWebcamGrid",

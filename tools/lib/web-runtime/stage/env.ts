@@ -15,7 +15,8 @@ export const envScene: Adapter = (host, p, env) => {
     const b = host.getBoundingClientRect();
     const phone = innerWidth < 700;
     const r = envRenderer(T as any, cv, p.family, { time: p.time,
-      accent: p.accent, seed: p.seed, rtl: rtlOf(host),
+      accent: p.accent, seed: p.seed, rig: p.rig,
+      finish: p.finish, rtl: rtlOf(host),
       form: env.reducedMotion ? "still" : phone ? "phone" : "desktop" });
     r.resize(Math.max(1, b.width), Math.max(1, b.height),
       Math.min(devicePixelRatio || 1, 2));
