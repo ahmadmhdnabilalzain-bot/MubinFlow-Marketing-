@@ -15,6 +15,7 @@ import type { Name, TimelineEntry } from "../../lib/order-timeline";
 import {
   groupTimeline, stepsToCome, type TimelineRow,
 } from "../../lib/order-timeline-view";
+import type { Service } from "../../lib/order-flows";
 
 /** The done rows shown before "Show all". */
 export const SHOWN_DONE = 5;
@@ -75,7 +76,8 @@ function comingSteps(todo: ReturnType<typeof stepsToCome>,
     state: i === 0 ? "current" as const : "upcoming" as const,
     title: <span data-testid="timeline-next" data-step={s.id}
       className="flex flex-wrap items-center gap-2">
-      <Words id={`order.${s.line}.${s.id}`} locale={locale} />
+      <Words id={s.line === "flow" ? `timeline.flow-${s.id}`
+        : `order.${s.line}.${s.id}`} locale={locale} />
       {i === 0 ? <Status tone="mark">
         <Words id="timeline.now" locale={locale} /></Status> : null}
     </span> }));
@@ -86,28 +88,37 @@ function Heading({ id, locale }: { id: string; locale: Locale }) {
     <Words id={id} locale={locale} /></h3>;
 }
 
-export function OrderTimeline({ entries, locale, ...flow }: {
-  entries: TimelineEntry[]; website: boolean; pay: boolean;
+export type OrderTimelineProps = { entries: TimelineEntry[];
+  website: boolean; pay: boolean; service?: Service | undefined;
+  withUs?: boolean | undefined;
   passed?: readonly string[] | undefined;
-  skipped?: readonly string[] | undefined; locale: Locale }) {
+  /** The half of a combined order this is. */
+  half?: "logo" | "website" | undefined };
+
+export function OrderTimeline({ entries, half, locale, ...flow }:
+  OrderTimelineProps & { locale: Locale }) {
   const say = (id: string) => marketingClientLine(`timeline.${id}`)[locale];
   const done = groupTimeline(entries).map((r, i) =>
     doneStep(r, i, locale));
   const todo = comingSteps(stepsToCome(entries, flow), locale);
   const older = done.slice(SHOWN_DONE);
   const labels = { doneLabel: say("done"), currentLabel: say("now") };
-  return <section data-testid="order-timeline">
+  return <section data-testid="order-timeline" data-half={half}>
     <h2 className="app-t-h2 mb-3 mt-8">
-      <Words id="timeline.title" locale={locale} /></h2>
-    {entries.length === 0 ? <EmptyState title={say("empty")} />
+      <Words id={`timeline.${half ? `half-${half}` : "title"}`}
+        locale={locale} /></h2>
+    {entries.length === 0
+      ? <EmptyState title={say("empty")} />
       : <Card>
         {todo.length > 0 ? <div className="mb-6">
           <Heading id="timeline.next" locale={locale} />
           <Stepper {...labels} steps={todo} />
         </div> : null}
-        <Heading id="timeline.done" locale={locale} />
-        <Stepper {...labels} joined={older.length > 0}
-          steps={done.slice(0, SHOWN_DONE)} />
+        {done.length > 0 ? <>
+          <Heading id="timeline.done" locale={locale} />
+          <Stepper {...labels} joined={older.length > 0}
+            steps={done.slice(0, SHOWN_DONE)} />
+        </> : null}
         {older.length > 0 ? <details>
           <summary data-testid="timeline-all" className={"app-t-label "
             + "min-h-11 cursor-pointer py-3"}>

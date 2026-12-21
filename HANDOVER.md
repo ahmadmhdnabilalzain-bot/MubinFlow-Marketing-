@@ -8,7 +8,7 @@
 
 ## START HERE (lead on the owner's next account, from 21 December)
 
-Updated: 2026-12-21T20:25Z (new lead)
+Updated: 2026-12-21T21:22Z (new lead)
 
 The owner is moving to another account again. Nothing is lost: all
 work is on GitHub, and this file, LEDGER.md and the chat record below
@@ -16,7 +16,7 @@ hold everything the owner said and decided.
 
 Read, in this order:
 1. CLAUDE.md (your role: lead), then this file.
-2. LEDGER.md, newest entries first (today: 4xe to 4ym).
+2. LEDGER.md, newest entries first (today: 4xe to 4yq).
 3. docs/history/chat-2026-12-20-21.md: the owner's messages and the
    lead's replies of 20 and 21 December, word for word (emails, ids
    and keys removed; the repository is public). Read it so the owner
@@ -25,7 +25,7 @@ Read, in this order:
 
 Rule 4uw: push this file at least every 30 minutes while work runs.
 
-## Current state (21 December, 20:25Z)
+## Current state (21 December, 21:22Z)
 
 Lead session `session_01VEtrwk35GCShxK7z6Jiygu` (new account). Owner
 decisions today: LEDGER 4xy to 4ym. Detailed log of the day:
@@ -40,20 +40,32 @@ docs/history/handover-archive.md (top).
 - Owner picked card-s-3 "The Working Proof" (4yo). Card pictures: 5
   Nano Banana first screens in 100 s, USD 1.48 (claude/w-cards-2,
   jobs/mubinflow-ae-site/docs/card-preview).
-- Running (20:41Z): W-CARDS-3 (session_01VEtrwkAff6vGhy3vxDPPjG,
-  record pick, cards-expand), W-CLIENT-TIMELINE
-  (session_01VEtrwivSP8uQ5JyRZ61SzF, 4yn), FIX-SUITE-6
-  (session_01VEtrwjwHkxcdMSak6ZqXNj), W-BUILD-PRECHECK
-  (session_01VEtrwkCxL21iZy29T3QDXw), W-REVIEW cards
-  (session_01VEtrwjMiQ4kH9L3ziAW2Yn), W-ACCEPT-REOPEN
-  (session_01VEtrwmKpMjbHX2iESh68qY, the 36 records),
-  W-MARKETING-SCREENS (session_01VEtrwkwtVeHqNkm3aaExkx). The lead
-  runs every paid step. Next: expansion, Arabic headline gate, the
-  real build, owner review; app visuals (4wx) after builds freeze.
-- Reviewed; merge into integration still to do: W-CONVERGE-APPLY with
-  its review (claude/w-review-converge, replay 57/57, patch 271 B);
-  W-CARDS-1 stage 1 (claude/w-cards-1; needs its independent review).
-  Both sit on claude/w-own-site-3 history (job records).
+- Owner since then: new sub-sessions on Sonnet 5.6 (4yp); every held
+  review of order mubinflow-ae-site may run, one lift entry each (4yq,
+  "allow all"); the app's agents move from 5.5 to 5.6 (4yr, to be
+  written in LEDGER with the merge); websites have no five-minute
+  change window (4yc).
+- Known gap: the build step makes one static English page. The whole
+  site (5 pages, English and Arabic, 3D and motion) is W-SITE-BUILD.
+- Running (21:22Z), none may do a paid run or open a PR:
+  W-SITE-BUILD (session_01VEtrwm2YnYEWDq7cRQXT7w),
+  W-SITE-DOCS (session_01VEtrwmQAnx3XvMYC2sBxoC, copy, site brief,
+  measurement plan, Arabic sheet; map agreed),
+  W-MODELS-56 (session_01VEtrwmb39QsbKpVGu4uEri),
+  W-CARDS-4 (session_01VEtrwmJfufpDQ6ZGNan3Rf, sign-off and build),
+  W-CARDS-APP (session_01VEtrwmCHBJoFaEo3iihADS, live app),
+  W-REVIEW cards (session_01VEtrwjMiQ4kH9L3ziAW2Yn),
+  W-MARKETING-SCREENS (session_01VEtrwkwtVeHqNkm3aaExkx),
+  W-ACCEPT-REOPEN (session_01VEtrwmKpMjbHX2iESh68qY, 36 records),
+  W-CLIENT-TIMELINE round 2 (session_01VEtrwivSP8uQ5JyRZ61SzF) and
+  its review (session_01VEtrwo3DXTegmR16E3xFYb).
+- Next paid step (lead, on claude/w-cards-3): register the Marketing
+  screens, `cards-expand`, `signoff ... website-concept`, then the
+  Arabic headline gate. Waits for the screens and the cards review.
+- Waiting to be integrated: claude/w-own-site-3 with
+  claude/w-review-converge (merged and tested on the lead's machine,
+  not pushed), claude/fix-suite-6, claude/w-build-precheck (needs its
+  review), claude/w-cards-3, claude/w-review-client-timeline.
 - Merged into integration: W-REPO-SURVEY-2, W-BUILD-REHEARSAL (with
   review), FIX-SUITE-5. Full tools run here: 6418 pass, 41 fail; most
   are machine tools absent here (ffmpeg prores/webm, pysubs2, opencv,

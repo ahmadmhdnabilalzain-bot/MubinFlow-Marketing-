@@ -1,15 +1,22 @@
 // Reads the records of the seat's own client's latest order for its
 // timeline (LEDGER 4yn). It only reads and hands them to the mapping in
 // lib/order-timeline.ts; nothing else of a record leaves the server.
+import { marketingJobEventKey } from "@payroll/contract";
 import type { MarketingStoreOps } from "@payroll/marketing/marketing";
 import {
   forPayments, orderTimeline, type TimelineEntry, type TimelineRecords,
 } from "../../lib/order-timeline";
+import type { Service } from "../../lib/order-flows";
+import {
+  adsView, logoView, siteView, socialView, type ServiceView,
+} from "../../lib/service-timeline";
+import { loadServer } from "../load";
+import type * as Node from "../service-timeline-node";
 import { paymentsOn } from "../flags";
 import type { Seat } from "../seat";
 import { seatFor, yes, type Result } from "./common";
-import { jobsOf, type JobRow } from "./mine-api";
 import { chosenMotion } from "./mine-motion";
+import { jobsOf, type JobRow } from "./mine-api";
 
 type Store = MarketingStoreOps;
 type OfJob = "step-record" | "job-adjustment" | "job-hosting"
@@ -30,10 +37,36 @@ async function documentsOf(s: Store, client: string, job: string) {
   return l.ok ? l.records.map((r) => r.record) : [];
 }
 
+const PAGE = 1000;
+
+/** Every event of the job's history, read page by page. */
 async function historyOfJob(s: Store, client: string, job: string) {
-  const r = await s.range(client, "job-history",
-    { from: `${job}/000000`, to: `${job}/999999`, limit: 1000 });
-  return r.ok ? r.records.map((x) => x.record) : [];
+  const all = [];
+  let from = `${job}/000000`;
+  for (;;) {
+    const r = await s.range(client, "job-history",
+      { from, to: `${job}/999999`, limit: PAGE });
+    if (!r.ok) return all;
+    all.push(...r.records.map((x) => x.record));
+    const last = all.at(-1);
+    if (r.records.length < PAGE || !last) return all;
+    from = marketingJobEventKey({ jobNumber: job, seq: last.seq + 1 });
+  }
+}
+
+type Doc = { jobNumber?: string | undefined;
+  envelope: { artifact: string; version: number } };
+type Event = { kind: string; step?: string | undefined;
+  ref?: string | undefined };
+
+/** The client brief belongs to no job. A later job shows an approval of
+ * it only when that job's own history records it. */
+function ofThisJob<D extends Doc>(docs: D[], history: readonly Event[],
+  first: boolean): D[] {
+  return docs.filter((d) => first || d.jobNumber
+    || history.some((h) => h.kind === "client-approval"
+      && h.step === "client-brief"
+      && new RegExp(`(^|\\D)v?${d.envelope.version}$`).test(h.ref ?? "")));
 }
 
 /** When work on a step began: the job's step records, and, when the
@@ -50,22 +83,8 @@ async function startsOf(s: Store, client: string, job: string,
     artifact: x.record.artifact, at: x.record.startedAt }))];
 }
 
-/** The website steps the records answer that make no timeline entry,
- * and the ones this order never takes. */
-function flowOf(client: string, job: string,
-  documents: readonly { envelope: { artifact: string;
-    status: string } }[], hosted: boolean) {
-  const filed = ["website-concept-pictures", "website-design",
-    "website-motion"].filter((a) => documents.some((d) =>
-    d.envelope.artifact === a && d.envelope.status === "signed-off"));
-  const motion = chosenMotion(client, job);
-  return { passed: [...filed, ...(motion ? ["website-motion-choice"] : []),
-    ...(hosted ? ["hosting"] : [])],
-  skipped: motion === "static" ? ["website-motion"] : [] };
-}
-
 async function jobRecords(s: Store, client: string, job: string,
-  openedAt: string, onlySite: boolean) {
+  openedAt: string, onlySite: boolean, first: boolean) {
   const of = (c: OfJob) => rows(s, client, c, job) as Promise<never[]>;
   const [history, documents, starts, pick, more, changes, approvals,
     liveChecks, deliveries, hosting] = await Promise.all([
@@ -75,12 +94,12 @@ async function jobRecords(s: Store, client: string, job: string,
     s.get(client, "concept-more", job), of("job-adjustment"),
     of("job-approval"), of("job-live-check"), of("job-delivery"),
     of("job-hosting")]);
-  const records: TimelineRecords = { openedAt, history, documents, starts,
+  const records: TimelineRecords = { openedAt, history, starts,
+    documents: ofThisJob(documents, history, first),
     changes, approvals, liveChecks, deliveries,
     pick: pick.ok ? pick.record : undefined,
     more: more.ok ? more.record : undefined };
-  return { records,
-    ...flowOf(client, job, documents, hosting.length > 0) };
+  return { records, passed: hosting.length > 0 ? ["hosting"] : [] };
 }
 
 /** The job the timeline is of and its order: the latest job, unless a
@@ -117,9 +136,82 @@ export type ClientTimeline = { entries: TimelineEntry[];
   website: boolean;
   /** The order has a payment to make or made. */
   pay: boolean;
-  /** Flow steps the records answer that make no entry, and the ones
-   * this order never takes. */
-  passed?: string[]; skipped?: string[] };
+  /** Flow steps the records answer that make no entry. */
+  passed?: string[];
+  service?: Service | undefined;
+  /** A change the client asked for is being made. */
+  withUs?: boolean;
+  /** The order's half and the other half of a combined order. */
+  half?: "logo" | "website"; also?: ClientTimeline };
+
+const SERVICE: Record<string, Service> = { "website": "website",
+  "organic-social": "social", "logo-identity": "logo",
+  "paid-social": "ads" };
+
+type Order = Awaited<ReturnType<typeof subjectOf>>["order"];
+type Job = JobRow | undefined;
+
+/** What a social, logo or ads order's own records say. */
+async function serviceView(service: Service | undefined, client: string,
+  order: string | undefined): Promise<ServiceView | undefined> {
+  if (!order || !service || service === "website") return;
+  const node = await loadServer<typeof Node>("service-timeline-node.ts");
+  if (service === "social") {
+    return socialView(await node.socialRaw(client, order));
+  }
+  if (service === "logo") {
+    return logoView(await node.logoRaw(client, order));
+  }
+  return adsView(await node.adsRaw(client, order));
+}
+
+/** The choice the client made on the job page is on the order file,
+ * where no document records it. */
+function motionOf(client: string, job: Job): string[] {
+  const m = job ? chosenMotion(client, job.number) : null;
+  return m && m !== "static" ? ["motion-applies"] : [];
+}
+
+/** The timeline of one order and its job, if it has one. */
+async function timelineOf(s: Store, client: string, job: Job,
+  order: Order, first: boolean): Promise<ClientTimeline> {
+  const kind = job ? await siteJobs(s, client, job.number)
+    : { website: false, onlySite: false };
+  const service = SERVICE[order?.service ?? ""]
+    ?? (kind.website ? "website" : undefined);
+  const found = job ? await jobRecords(s, client, job.number,
+    job.openedAt, kind.onlySite, first) : { records: {}, passed: [] };
+  const site: TimelineRecords = { ...found.records, order,
+    orderId: order?.id };
+  const own = await serviceView(service, client, order?.id)
+    ?? (service === "website" ? { ...siteView(site), facts: [] }
+      : undefined);
+  const all = orderTimeline({ ...site, extra: own?.facts ?? [] },
+    job?.number ?? null);
+  return { entries: forPayments(all, paymentsOn()),
+    website: service === "website", service,
+    pay: paymentsOn() && order !== undefined,
+    passed: [...found.passed, ...own?.passed ?? [],
+      ...(service === "website" ? motionOf(client, job) : [])],
+    withUs: own?.withUs ?? false };
+}
+
+/** The other half of a combined logo and website order. */
+async function halves(s: Store, client: string, jobs: readonly JobRow[],
+  one: ClientTimeline, order: Order): Promise<ClientTimeline> {
+  if (!order) return one;
+  const node = await loadServer<typeof Node>("service-timeline-node.ts");
+  const combo = await node.comboOf(client, order.id);
+  if (!combo?.logo || !combo.website) return one;
+  const half = combo.logo === order.id ? "logo" : "website";
+  const rest = half === "logo" ? "website" : "logo";
+  const l = await s.get(client, "signup-order", combo[rest]!);
+  if (!l.ok) return one;
+  const job = jobs.find((j) => j.order === l.record.id);
+  const also = await timelineOf(s, client, job, l.record,
+    job?.number === jobs[0]?.number);
+  return { ...one, half, also: { ...also, half: rest } };
+}
 
 /** The timeline of the client's latest job (or order with no job). */
 export async function timelineOfClient(seat: Seat, client: string):
@@ -130,13 +222,7 @@ Promise<Result<ClientTimeline>> {
   if (!jobs.ok) return jobs;
   const s = k.value.ports.store;
   const { job, order } = await subjectOf(s, client, jobs.value);
-  const kind = job ? await siteJobs(s, client, job.number)
-    : { website: false, onlySite: false };
-  const found = job ? await jobRecords(s, client, job.number,
-    job.openedAt, kind.onlySite) : { records: {}, passed: [], skipped: [] };
-  const all = orderTimeline({ ...found.records, order },
-    job?.number ?? null);
-  return yes({ entries: forPayments(all, paymentsOn()),
-    website: kind.website, pay: paymentsOn() && order !== undefined,
-    passed: found.passed, skipped: found.skipped });
+  const one = await timelineOf(s, client, job, order,
+    jobs.value.length < 2);
+  return yes(await halves(s, client, jobs.value, one, order));
 }

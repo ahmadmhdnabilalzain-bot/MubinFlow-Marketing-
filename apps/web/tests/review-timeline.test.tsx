@@ -10,8 +10,7 @@ import {
   type TimelineDoc,
   type TimelineRecords,
 } from "../src/lib/order-timeline";
-import { FLOW, INTERNAL, RULES, stepsToCome }
-  from "../src/lib/order-timeline-view";
+import { FLOW, NOT_LISTED, stepsToCome } from "../src/lib/order-timeline-view";
 
 const at = (d: number, h = 9) =>
   `2026-12-${String(d).padStart(2, "0")}` +
@@ -88,24 +87,11 @@ describe("the steps still to come", () => {
   const ids = (r: TimelineRecords, o = SITE, passed: string[] = []) =>
     stepsToCome(orderTimeline(r, "J"), { ...o, passed }).map((s) => s.id);
 
-  it("fails when the flow gains a step in neither list", () => {
-    expect([...Object.keys(RULES), ...INTERNAL].sort())
-      .toEqual([...(SEQUENCE as string[])].sort());
-  });
-  it("are the flow's own, in its order, without the internal", () => {
-    expect(FLOW.map((s) => s.id)).toEqual((SEQUENCE as string[])
-      .filter((s) => !INTERNAL.includes(s)));
-  });
-  it("name no motion step on a static order", () => {
-    const left = stepsToCome([], { ...SITE, skipped: ["website-motion"] });
-    expect(left.map((s) => s.id)).not.toContain("website-motion");
-  });
-  it("keep the design in progress until it is filed", () => {
-    const r = { documents: [doc("website-visuals", 1, {})],
-      starts: [{ artifact: "website-design", at: at(9) }] };
-    expect(ids(r)[0]).toBe("website-design");
-    expect(ids(r, SITE, ["website-design"])[0])
-      .toBe("website-motion-choice");
+  it("are the flow's own, in its order, bar the named ones", () => {
+    const listed = (SEQUENCE as string[]).filter(
+      (s) => !NOT_LISTED.includes(s),
+    );
+    expect(FLOW.map((s) => s.id)).toEqual(listed);
   });
   it("go back to the previews when new concepts are asked", () => {
     const shown = doc("concept-preview", 1, {
@@ -122,7 +108,7 @@ describe("the steps still to come", () => {
       "2026-12-09",
     );
     const r = { documents: [shown], more: { at: at(8) } };
-    expect(ids(r)[0]).toBe("website-concept-pictures");
+    expect(ids(r)[0]).toBe("pick");
   });
   it("drop the hosting question once it is answered", () => {
     const r = { approvals: [{ at: at(9) }] };
