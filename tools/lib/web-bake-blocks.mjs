@@ -169,6 +169,8 @@ const attrsOf = (open) => open.replace(GONE, '');
 export async function bakeAll(html, ctx, cat) {
   const depth = await bakeDepth(html, ctx);
   html = depth.html;
+  if (depth.faults.length) return { html, baked: depth.baked,
+    faults: depth.faults };
   const mounts = parseMounts(html).filter((x) => cat.get(x.id)?.kind
     === 'bake' && !x.broken);
   const faults = [], baked = [...depth.baked];
