@@ -21,6 +21,18 @@ import { estimateSeatTokens, estimateSeatUsd } from
 
 /** What one call is held at against the cap, by model (the first runs:
  * Opus 0.065, Sonnet 0.03 a call, doubled; pictures add to it). */
+/** The model that answered a call for `model`: the same id, or a newer
+ * release of the same family (claude-sonnet-5-5 asked, claude-sonnet-5-6
+ * served), which the provider may do without notice. Another family is
+ * not accepted. The served id is what the usage line records. */
+export function servedAs(model, served) {
+  const want = String(model).replace(/\[.*$/, '');
+  const exact = served.find((m) => m.startsWith(want));
+  if (exact) return exact;
+  const fam = /^(claude-[a-z]+)-/.exec(want)?.[1];
+  return fam ? served.find((m) => m.startsWith(`${fam}-`)) : undefined;
+}
+
 export const ESTIMATE_USD = { opus: 0.3, sonnet: 0.12, haiku: 0.04 };
 export const aliasOf = (m) => /opus/.test(m) ? "opus"
   : /haiku/.test(m) ? "haiku" : "sonnet";
@@ -97,7 +109,7 @@ export async function claudeAsk({ model, system = "", task, files = [],
     if (j.is_error) throw new Error(`claude failed: ${j.result}`);
     markWarm(k.prefix);
     const served = Object.keys(j.modelUsage ?? {});
-    const at = served.find((m) => m.startsWith(model.replace(/\[.*$/, "")));
+    const at = servedAs(model, served);
     if (!at) throw new Error(`asked for ${model}, served by ${served}`);
     return { text: j.result, costUsd: j.total_cost_usd ?? 0, model: at,
       requestId: j.session_id, units: { ...claudeUnits(j.usage),
