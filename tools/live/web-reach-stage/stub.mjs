@@ -5,7 +5,7 @@ const A = (t) => `<p>${t} We roast every Thursday in Al Quoz, Dubai, `
   + 'cupping, so you taste the roast the way we do, with a table, a cup '
   + 'and nobody rushing you at all.</p>';
 const IMG = 'assets/marsa-roasters-copper-coffee-bean.png';
-export const draft = async () => ({ costUsd: 0, model: 'claude-sonnet-5-5',
+export const draft = async () => ({ costUsd: 0, model: 'claude-sonnet-5-6',
   text: `<!doctype html>
 <html lang="en" dir="ltr"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">

@@ -11,7 +11,7 @@ description: "Colourist. Senior colour practice for UAE marketing film: a clip \
   re-encoding, and proving consistency with a before-and-after sheet. Written \
   to hold in DaVinci Resolve Studio and in Blender. Load to grade a rough cut \
   or to write or review a grade-pass."
-model: claude-sonnet-5-5
+model: claude-sonnet-5-6
 skills:
   - "../../skills/colourist"
   - "../../skills/blender"

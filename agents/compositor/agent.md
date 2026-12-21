@@ -11,7 +11,7 @@ description: "Compositor. Senior compositing practice for UAE marketing film \
   what a person must do. Load when a piece declares piece-needs-compositing, \
   when a rough cut is locked and shots need work, or when a composite is to be \
   checked."
-model: claude-sonnet-5-5
+model: claude-sonnet-5-6
 skills:
   - "../../skills/compositor"
   - "../../skills/blender"

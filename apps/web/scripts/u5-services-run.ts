@@ -13,7 +13,7 @@ import { chatAct, chatView } from "../src/server/chat-run";
 import { startServiceOrder } from "../src/server/service-hooks";
 
 const say = (s: string) => console.log(s);
-const MODEL = "claude-sonnet-5-5";
+const MODEL = "claude-sonnet-5-6";
 const SERVICE = "search-optimisation";
 const w = await jobWorld();
 const people = runnerChatPeople(MODEL);

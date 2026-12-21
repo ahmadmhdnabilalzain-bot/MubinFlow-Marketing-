@@ -11,7 +11,7 @@ description: "Community Manager. Knowledge pack for the Community Manager of a \
   law that are referred and never judged, leads, content ideas, the engagement \
   log, the community rules and how answering is measured. Load to write the \
   community rules, answer or log any inbound item, or report on replies."
-model: claude-sonnet-5-5
+model: claude-sonnet-5-6
 skills:
   - "../../skills/community-manager"
   - "../../skills/compliance"

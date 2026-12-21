@@ -10,7 +10,7 @@ description: "SEO Specialist. Senior SEO specialist knowledge for UAE \
   attribution and reporting, with sourced thresholds. Load when auditing a \
   site, mapping keywords, specifying search changes or reporting organic \
   performance."
-model: claude-sonnet-5-5
+model: claude-sonnet-5-6
 skills:
   - "../../skills/seo-specialist"
   - "../../skills/ai-search"

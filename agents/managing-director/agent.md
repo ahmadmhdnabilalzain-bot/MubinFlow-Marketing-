@@ -10,7 +10,7 @@ description: "Managing Director. Expertise of the Managing Director of a UAE \
   agency economics, media money and transparency, risk, decision rights and \
   running an agency of AI agents. Load when deciding what the agency sells, at \
   what price, to whom, or when work needs final sign-off."
-model: claude-opus-5-5
+model: claude-opus-5-6
 skills:
   - "../../skills/managing-director"
   - "../../skills/compliance"

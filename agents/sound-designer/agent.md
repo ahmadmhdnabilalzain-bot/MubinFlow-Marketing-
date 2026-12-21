@@ -11,7 +11,7 @@ description: "Sound Designer and Mixer. Senior sound design and mixing for UAE \
   the sound-pass, ElevenLabs voice, effects and music, stems and hand-off. \
   Load when a film has a signed rough cut and needs its sound, or when a \
   voice, track or mix is judged."
-model: claude-opus-5-5
+model: claude-opus-5-6
 skills:
   - "../../skills/sound-designer"
   - "../../skills/blender"

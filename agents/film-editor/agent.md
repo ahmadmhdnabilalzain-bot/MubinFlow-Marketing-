@@ -14,7 +14,7 @@ description: "Film Editor. Senior film editing practice for short vertical \
   same-day event edits and smart-assisted post. Load to make a rough-cut, to \
   take in the grade, sound and composite passes, or to deliver a \
   video-deliverable."
-model: claude-sonnet-5-5
+model: claude-sonnet-5-6
 skills:
   - "../../skills/film-editor"
   - "../../skills/blender"

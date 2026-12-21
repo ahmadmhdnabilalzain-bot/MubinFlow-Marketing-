@@ -36,7 +36,7 @@ async function go(opts, held, say, adj = [{ what: "w", where: "p",
   const s = loopSession(inner(log, say), { services: ["logo"], ask,
     config: config(held), ...opts });
   const end = await withUsage({ job: "J", step: "logo-make", role: "x" },
-    () => s.run({ first: "make the logo", model: "claude-opus-5-5",
+    () => s.run({ first: "make the logo", model: "claude-opus-5-6",
       dispatch: host(log), emit: (e) => log.said.push(e.text) }));
   return { log, end };
 }
@@ -51,15 +51,15 @@ test("held (4ts): the draft run is made, nothing is filed", async () => {
   assert.equal(end.reason, "error");
   assert.match(end.error, /review held \(4ts\)/);
   assert.equal(end.loop.status, "review-held");
-  assert.deepEqual(log.runs.map((x) => x.model), ["claude-sonnet-5-5"]);
+  assert.deepEqual(log.runs.map((x) => x.model), ["claude-sonnet-5-6"]);
   assert.deepEqual(log.ask, []);
 });
 
 test("open: draft, Opus review, adjust, then one filing", async () => {
   const { log, end } = await go({}, false, say2);
   assert.deepEqual(log.runs.map((x) => x.model),
-    ["claude-sonnet-5-5", "claude-sonnet-5-5"]);
-  assert.deepEqual(log.ask, ["claude-opus-5-5"]);
+    ["claude-sonnet-5-6", "claude-sonnet-5-6"]);
+  assert.deepEqual(log.ask, ["claude-opus-5-6"]);
   const filed = log.host.filter(([n]) => n === "submit");
   assert.deepEqual(filed, [["submit", "v2"]]);
   assert.equal(end.reason, "finished", end.error);

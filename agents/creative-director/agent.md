@@ -10,7 +10,7 @@ description: Creative Director. Creative Director knowledge pack for a UAE
   smart-asset direction, ambition-first ideas, creative testing, rights
   clearance and cultural review for the UAE. Load when producing or judging
   creative direction, guidelines, briefs or review decisions.
-model: claude-opus-5-5
+model: claude-opus-5-6
 skills:
   - "../../skills/creative-director"
   - "../../skills/blender"

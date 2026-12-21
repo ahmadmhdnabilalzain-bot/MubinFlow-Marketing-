@@ -10,7 +10,7 @@ description: Marketing Analyst. Role pack for the Marketing Analyst (the
   APIs, consent effects, statistics traps and UAE specifics (AED, Gulf time,
   Ramadan, WhatsApp leads). Load when a task asks to measure, report, explain a
   number or recommend from data.
-model: claude-sonnet-5-5
+model: claude-sonnet-5-6
 skills:
   - "../../skills/marketing-analyst"
   - "../../skills/ai-search"

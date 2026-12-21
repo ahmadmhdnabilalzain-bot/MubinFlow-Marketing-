@@ -10,7 +10,7 @@ description: "Generation Specialist. Senior practice for generating pictures \
   settings, recipes, the catalogue of faults, queues, refusals, limits, small \
   tests, scope, and writing the generation-plan with its accept rows. Load it \
   to plan, prompt, review or repair any generated picture or shot."
-model: claude-opus-5-5
+model: claude-opus-5-6
 skills:
   - "../../skills/generation-specialist"
   - "../../skills/blender"
