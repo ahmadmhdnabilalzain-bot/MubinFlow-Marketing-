@@ -4,7 +4,7 @@
 // their ports and keeps nothing itself. See README.
 export { FormSpec, Lang } from "./spec";
 export { CONSENT_LINES, consentLine } from "./consent";
-export { esc, FORM_SCRIPT, renderBlock, renderBlocks } from "./block";
+export { esc, renderBlock, renderBlocks } from "./block";
 export { judgeSpam, MAX_FILL_MS, MAX_LINKS, MIN_FILL_MS } from "./guard";
 export type { Spam, SpamInput } from "./guard";
 export { notice } from "./notices";

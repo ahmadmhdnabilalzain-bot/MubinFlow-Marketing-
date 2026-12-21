@@ -364,6 +364,9 @@ skills/web-blocks/enums.md#shader-waves>. Budget: 31.0 KB gzip. RTL: yes.
 - shatter-shards: A model that bursts into shards as the page scrolls. props:
 glbUrl:string="/models/shards.glb", shards:integer=24, mode:pin|pass="pin".
 Budget: 9.0 KB gzip. RTL: yes.
+- site-form: Makes the enquiry <form> inside it work: the runtime adds its
+submission id, open time and consent time. No script on the page. props:
+lang:en|ar="en". Budget: 0.5 KB gzip. RTL: yes.
 - site-utils: A small page utility on the mount: a reading progress bar, a
 header that hides on scroll down, a share button, squircle corners, single-key
 shortcuts or one calm exit prompt of the mount's words, shown once after cookie

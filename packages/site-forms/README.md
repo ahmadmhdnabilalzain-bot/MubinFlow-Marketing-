@@ -12,9 +12,9 @@ ports and keeps nothing itself.
   are asked, and the destination: `crm`, `inbox` or `both`.
 - `renderBlock(spec, lang)` / `renderBlocks(spec)` (`src/block.ts`):
   plain HTML, one block per language, Arabic right to left. A trap field
-  people cannot see, hidden ids and times filled by a small script
-  (`FORM_SCRIPT`), the consent line unticked and required. Classes
-  only: nothing is styled or judged here (4tr).
+  people cannot see, hidden ids and times filled by the site runtime's
+  `site-form` block (the form holds no script), the consent line
+  unticked and required. Classes only: nothing is styled or judged here (4tr).
 - `consentLine(spec, lang)` (`src/consent.ts`): the line in English and
   Modern Standard Arabic. It says who may use the name, email and phone
   and for what, and that the visitor may ask them to stop. It claims
@@ -82,5 +82,5 @@ connector would remove that limit; it is the lead's call.
 ## Not here
 
 No live account: the doors are the connectors' recorded stand-ins in
-tests. The script that sets the ids needs a browser; a visitor with
+tests. The runtime block that sets the ids needs a browser; a visitor with
 scripts off is refused as `invalid-input`.

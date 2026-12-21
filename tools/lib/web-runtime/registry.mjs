@@ -19,6 +19,7 @@ export const ADAPTERS = {
   'style-system': ['markup/style.ts', 'styleSystem'],
   'feature-story': ['markup/story.ts', 'featureStory'],
   'baked-video': ['markup/video.ts', 'bakedVideo'],
+  'site-form': ['markup/form.ts', 'siteForm'],
   // the stage group (W-REACH-ADAPTERS): scenes and effects on the
   // order's own picture, and the page's parameters
   'cloth-layer': ['stage/cloth.ts', 'clothLayer'],
