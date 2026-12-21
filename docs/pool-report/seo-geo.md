@@ -5,7 +5,13 @@ token is counted as four characters unless a line says it was measured.
 
 ## What was upgraded (from git)
 
-142 commits touched the pool's map, scope, cards or door in the last day:
+98 commits touched the pool's map, scope, cards or door in the last day:
+- Motion craft: name a clean zone by position; retrieval check; fresh proof
+- Motion craft: richer openings for retrieval, counter props; proof script and
+  output
+- Motion graphics craft: craft lines, plates by model, grid and timing, faults
+  and fixes; craft key on a motion plan
+- Regenerate after the review-logo, social-calendar and merge-film merges
 - Regenerate after the web chain-e merge
 - Build parity-scroll-block: pin, sideways track, clip reveal and marquee over
   a mount's children
@@ -17,11 +23,6 @@ token is counted as four characters unless a line says it was measured.
 - Build parity-fx-block: the live 3D pieces of the shader package placeable by
   an order
 - LEDGER 4ws: Zernio for the test; HANDOVER 09:02
-- Regenerate and re-ingest after merging the base
-- LEDGER 4wr: social judged run is a package 1 order on the owner's page, one
-  piece at a time
-- LEDGER 4wq: our own site is the website judged run
-- LEDGER 4wp: no verdict before the judging lift counts; judging starts fresh
 
 Ingest journal: 12 ingests on 2026-12-20, 2026-12-21.
 

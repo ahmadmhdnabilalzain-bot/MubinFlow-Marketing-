@@ -25,8 +25,9 @@ test('the lines are unique and cover every craft group', () => {
   }
   assert.ok(ids.length >= 40);
 });
-test('the writer is told every line', () => {
+test('the writer is told every group and its id range', () => {
   assert.deepEqual(got.told, []);
+  assert.ok(got.stepsChars < 1200, `${got.stepsChars} characters`);
 });
 test('a plan may cite lines, or none', () => {
   assert.deepEqual(got.none, []);

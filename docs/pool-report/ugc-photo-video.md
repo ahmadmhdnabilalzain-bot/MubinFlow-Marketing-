@@ -6,7 +6,13 @@ measured.
 
 ## What was upgraded (from git)
 
-142 commits touched the pool's map, scope, cards or door in the last day:
+98 commits touched the pool's map, scope, cards or door in the last day:
+- Motion craft: name a clean zone by position; retrieval check; fresh proof
+- Motion craft: richer openings for retrieval, counter props; proof script and
+  output
+- Motion graphics craft: craft lines, plates by model, grid and timing, faults
+  and fixes; craft key on a motion plan
+- Regenerate after the review-logo, social-calendar and merge-film merges
 - Regenerate after the web chain-e merge
 - Build parity-scroll-block: pin, sideways track, clip reveal and marquee over
   a mount's children
@@ -18,22 +24,17 @@ measured.
 - Build parity-fx-block: the live 3D pieces of the shader package placeable by
   an order
 - LEDGER 4ws: Zernio for the test; HANDOVER 09:02
-- Regenerate and re-ingest after merging the base
-- LEDGER 4wr: social judged run is a package 1 order on the owner's page, one
-  piece at a time
-- LEDGER 4wq: our own site is the website judged run
-- LEDGER 4wp: no verdict before the judging lift counts; judging starts fresh
 
-Ingest journal: 31 ingests on 2026-12-20, 2026-12-21.
+Ingest journal: 32 ingests on 2026-12-20, 2026-12-21.
 
 ## What it includes
 
-2780 sources, 16870 KB.
+2784 sources, 16903 KB.
 
 | segment | sources | size |
 | --- | --- | --- |
 | rules | 26 | 188 KB |
-| craft | 1473 | 9747 KB |
+| craft | 1477 | 9779 KB |
 | taste | 40 | 125 KB |
 | studies | 983 | 5370 KB |
 | review-bar | 222 | 1205 KB |
@@ -49,7 +50,7 @@ Ingest journal: 31 ingests on 2026-12-20, 2026-12-21.
 ## Common knowledge copied into it
 
 1776 sources (10531 KB) are common to every service and copied into this one;
-810 (5067 KB) are shared with some services; 194 (1286 KB) are this service's
+814 (5100 KB) are shared with some services; 194 (1286 KB) are this service's
 own.
 - docs/standards/judge-standards.md (146 KB)
 - skills/measurement/sources.md (124 KB)
@@ -69,7 +70,7 @@ cached prefix; a seat with a shell may open a segment or read a source.
 
 | step | size | tokens (about) |
 | --- | --- | --- |
-| make | 339 KB | 86728 |
+| make | 339 KB | 86857 |
 | review | 192 KB | 49066 |
 | plan | 161 KB | 41183 |
 | study | 285 KB | 73046 |

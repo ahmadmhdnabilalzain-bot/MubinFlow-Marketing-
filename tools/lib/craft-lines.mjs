@@ -18,18 +18,22 @@ export function craftLines() {
   });
 }
 
-/** What the writer reads: the ids with their short titles. */
+const GROUPS = { K: 'type', L: 'marks', T: 'cards', D: 'data',
+  U: 'interface', X: 'joins', E: 'easing', G: 'grids', P: 'plates',
+  R: 'review' };
+
+/** What the writer reads: the groups and their id ranges; the lines
+ * themselves are in the pack file the pool carries. */
 export function craftText() {
-  const by = new Map();
-  for (const { id, title } of craftLines()) {
-    const g = id.slice(3, 4);
-    by.set(g, [...(by.get(g) ?? []), `${id} ${title.toLowerCase()}`]);
+  const n = new Map();
+  for (const { id } of craftLines()) {
+    n.set(id[3], Math.max(n.get(id[3]) ?? 0, Number(id.slice(4))));
   }
+  const parts = Object.entries(GROUPS).filter(([g]) => n.has(g))
+    .map(([g, w]) => `MG-${g}1 to ${g}${n.get(g)} ${w}`);
   return [`- craft: ["MG-K1", ...] up to ${MAX_CRAFT}: the craft lines of `
-    + 'skills/motion-design/craft-lines.md this plan uses, each one '
-    + 'visible in its numbers (type K, marks L, cards T, data D, '
-    + 'interface U, joins X, easing E, grids G, plates P):',
-  ...[...by.values()].map((l) => `  ${l.join('; ')}.`)].join('\n');
+    + 'skills/motion-design/craft-lines.md this plan used, each one '
+    + `visible in its numbers (${parts.join('; ')}).`].join('\n');
 }
 
 /** The reasons a `craft` list cannot stand; [] when it can. */

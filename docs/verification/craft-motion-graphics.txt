@@ -2,7 +2,8 @@ Motion graphics craft: dry run through the order seam (2026-12-21)
 Command: node --import tsx tools/craft-motion-proof.mjs
 No model call, no render, no spend.
 
-the writer is told 51 of 51 craft lines in its step text
+what the writer is told of the craft lines:
+- craft: ["MG-K1", ...] up to 8: the craft lines of skills/motion-design/craft-lines.md this plan used, each one visible in its numbers (MG-K1 to K7 type; MG-L1 to L5 marks; MG-T1 to T5 cards; MG-D1 to D5 data; MG-U1 to U4 interface; MG-X1 to X5 joins; MG-E1 to E5 easing; MG-G1 to G5 grids; MG-P1 to P6 plates; MG-R1 to R4 review).
 
 --- Dubai skin clinic, 15 s reel, English and Arabic
 craft: MG-T1 Two lines, eight words; MG-T2 First speech, 3 to 4 s; MG-T3 Inside the zone, clear of captions; MG-T5 No decoration in a regulated sector; MG-G1 Zone first; MG-L4 Quiet is allowed; MG-P2 Plate with a clean zone

@@ -10,9 +10,13 @@ const plan = (craft) => ({ ...head, ...(craft === undefined ? {}
   : { craft }) });
 const cat = await catalogueSummary();
 const ids = craftLines().map((l) => l.id);
+const groups = [...new Set(ids.map((i) => i[3]))];
+const range = (g) => `MG-${g}1 to ${g}${Math.max(...ids.filter((i) =>
+  i[3] === g).map((i) => Number(i.slice(4))))}`;
 const out = {
   ids,
-  told: ids.filter((id) => !cat.includes(id)),
+  told: groups.filter((g) => !cat.includes(range(g))),
+  stepsChars: cat.slice(cat.indexOf('- craft:')).length,
   none: await motionRefusal(plan()),
   ok: await motionRefusal(plan(['MG-K1', 'MG-K6', 'MG-G2'])),
   unknown: await motionRefusal(plan(['MG-K1', 'MG-Z9'])),

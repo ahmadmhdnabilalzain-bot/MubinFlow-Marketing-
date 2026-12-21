@@ -6,7 +6,13 @@ measured.
 
 ## What was upgraded (from git)
 
-142 commits touched the pool's map, scope, cards or door in the last day:
+98 commits touched the pool's map, scope, cards or door in the last day:
+- Motion craft: name a clean zone by position; retrieval check; fresh proof
+- Motion craft: richer openings for retrieval, counter props; proof script and
+  output
+- Motion graphics craft: craft lines, plates by model, grid and timing, faults
+  and fixes; craft key on a motion plan
+- Regenerate after the review-logo, social-calendar and merge-film merges
 - Regenerate after the web chain-e merge
 - Build parity-scroll-block: pin, sideways track, clip reveal and marquee over
   a mount's children
@@ -18,22 +24,17 @@ measured.
 - Build parity-fx-block: the live 3D pieces of the shader package placeable by
   an order
 - LEDGER 4ws: Zernio for the test; HANDOVER 09:02
-- Regenerate and re-ingest after merging the base
-- LEDGER 4wr: social judged run is a package 1 order on the owner's page, one
-  piece at a time
-- LEDGER 4wq: our own site is the website judged run
-- LEDGER 4wp: no verdict before the judging lift counts; judging starts fresh
 
-Ingest journal: 43 ingests on 2026-12-20, 2026-12-21.
+Ingest journal: 55 ingests on 2026-12-20, 2026-12-21.
 
 ## What it includes
 
-4486 sources, 24715 KB.
+4490 sources, 24748 KB.
 
 | segment | sources | size |
 | --- | --- | --- |
-| rules | 30 | 236 KB |
-| craft | 1584 | 10135 KB |
+| rules | 30 | 237 KB |
+| craft | 1588 | 10167 KB |
 | taste | 76 | 224 KB |
 | studies | 2515 | 12551 KB |
 | review-bar | 233 | 1231 KB |
@@ -49,7 +50,7 @@ Ingest journal: 43 ingests on 2026-12-20, 2026-12-21.
 ## Common knowledge copied into it
 
 1776 sources (10531 KB) are common to every service and copied into this one;
-2396 (12561 KB) are shared with some services; 314 (1635 KB) are this
+2400 (12593 KB) are shared with some services; 314 (1635 KB) are this
 service's own.
 - docs/standards/judge-standards.md (146 KB)
 - skills/measurement/sources.md (124 KB)
@@ -69,11 +70,11 @@ cached prefix; a seat with a shell may open a segment or read a source.
 
 | step | size | tokens (about) |
 | --- | --- | --- |
-| make | 406 KB | 104011 |
-| review | 246 KB | 63035 |
-| plan | 211 KB | 54085 |
-| study | 532 KB | 136301 |
-| all | 205 KB | 52540 |
+| make | 407 KB | 104225 |
+| review | 247 KB | 63121 |
+| plan | 212 KB | 54170 |
+| study | 533 KB | 136386 |
+| all | 206 KB | 52625 |
 
 - make opens: rules, craft, taste
 - review opens: rules, review-bar, taste
@@ -104,7 +105,7 @@ Left out of the pool on purpose:
 
 | part | characters | tokens (about) |
 | --- | --- | --- |
-| stable door prefix (cached) | 402847 | 100712 |
+| stable door prefix (cached) | 403188 | 100797 |
 | pack list after it | 462 | 116 |
 
 By size, 93.6 per cent of a call is the stable prefix, which a warm call reads

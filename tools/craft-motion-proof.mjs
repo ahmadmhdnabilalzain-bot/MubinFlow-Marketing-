@@ -45,9 +45,8 @@ const briefs = [
 ];
 
 const cat = await catalogueSummary();
-const told = [...titles.keys()].filter((i) => cat.includes(i));
-console.log(`the writer is told ${told.length} of ${titles.size} craft `
-  + 'lines in its step text');
+console.log('what the writer is told of the craft lines:');
+console.log(cat.slice(cat.indexOf('- craft:')));
 for (const b of briefs) {
   console.log(`\n--- ${b.name}`);
   console.log(`craft: ${cite(b.motion.craft)}`);
