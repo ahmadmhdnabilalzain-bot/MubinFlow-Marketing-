@@ -29,7 +29,7 @@ Ingest journal: 66 ingests on 2026-12-20, 2026-12-21.
 
 ## What it includes
 
-3568 sources, 18968 KB.
+3568 sources, 18997 KB.
 
 | segment | sources | size |
 | --- | --- | --- |
@@ -37,7 +37,7 @@ Ingest journal: 66 ingests on 2026-12-20, 2026-12-21.
 | craft | 905 | 6021 KB |
 | taste | 140 | 387 KB |
 | studies | 2253 | 10973 KB |
-| review-bar | 208 | 1148 KB |
+| review-bar | 208 | 1177 KB |
 | order-steps | 34 | 217 KB |
 
 - rules: Ban lists, standards and owner rules binding every output
@@ -49,10 +49,10 @@ Ingest journal: 66 ingests on 2026-12-20, 2026-12-21.
 
 ## Common knowledge copied into it
 
-1779 sources (10555 KB) are common to every service and copied into this one;
+1779 sources (10584 KB) are common to every service and copied into this one;
 1462 (6874 KB) are shared with some services; 327 (1555 KB) are this service's
 own.
-- docs/standards/judge-standards.md (146 KB)
+- docs/standards/judge-standards.md (160 KB)
 - skills/measurement/sources.md (124 KB)
 - skills/compliance/sources.md (101 KB)
 - skills/copywriter/sources.md (73 KB)

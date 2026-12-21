@@ -72,6 +72,10 @@ async function fileSocialForm(p: Page) {
   await p.fill("input[name=handle-instagram]", "walkcafe");
   await p.check("input[name=goal][value=enquiries]");
   await p.check("input[name=package][value='1']");
+  // 4wm: the client picks the first publishing day, no sooner than the
+  // earliest day the page offers
+  const earliest = await p.getAttribute("input[name=firstDay]", "min");
+  await p.fill("input[name=firstDay]", earliest ?? "");
   await shot(p, "social-content-1c-form");
   await p.click('[data-testid="social-form"] button[type=submit]');
   await p.waitForSelector('[data-testid="done"]', { timeout: 60_000 });
