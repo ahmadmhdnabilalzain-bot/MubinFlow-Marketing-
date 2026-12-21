@@ -7,6 +7,12 @@ mattes, edge repair. The engine does not build a local grade or a
 `fix` step (engine-support.md), so a key is a separate compositor job
 whose output returns as a picture or film layer.
 
+Fits: removing a background, isolating a subject, garbage mattes and edge
+repair, as a separate compositor job.
+
+Not for: a local grade or a `fix` step in the finishing engine, which it does
+not build (engine-support.md).
+
 ## Decide first: key, roto or reshoot
 
 - **Key** when the backdrop is a lit, even green or blue: one

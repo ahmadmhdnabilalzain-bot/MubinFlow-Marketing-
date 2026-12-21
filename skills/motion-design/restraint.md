@@ -6,6 +6,12 @@ motion rules are at home in video-production `accessibility.md`; this
 file gives the test, a motion level to set in every specification,
 and what stays still.
 
+Fits: a serious brand, a piece that looks busy, and the approval of any motion
+that has no job.
+
+Not for: flashing limits and reduced-motion rules, which are in video-
+production `accessibility.md`.
+
 ## The test
 
 For every event ask three things.

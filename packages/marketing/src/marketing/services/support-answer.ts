@@ -8,8 +8,9 @@
 // and the matter is filed in the owner's queue. Nothing is ever held
 // with only a plain line, and no person is waited for in between. A
 // drafter that fails leaves the entry open for the next pass.
-import type {
-  MarketingSupportEntry, MarketingSupportReply,
+import {
+  marketingClientLine,
+  type MarketingSupportEntry, type MarketingSupportReply,
 } from "@payroll/contract";
 import type { MarketingNotify } from "../ports/notify";
 import type { MarketingStore } from "../ports/store";
@@ -36,16 +37,17 @@ export type MarketingSupportPass = { answered: number; escalated: number;
 /** The working days a client is told to wait for management. */
 export const MARKETING_OWNER_REPLY_DAYS = 2;
 /** "within 2 working days" in each language (Arabic has the dual). */
-const daysWords = (n: number) => ({
-  en: n === 1 ? "1 working day" : `${n} working days`,
-  ar: n === 1 ? "يوم عمل واحد" : n === 2 ? "يومَي عمل"
-    : n <= 10 ? `${n} أيام عمل` : `${n} يوم عمل` });
+const daysWords = (n: number) => marketingClientLine(
+  n === 1 ? "support-answer.daysOne" : n === 2 ? "support-answer.daysTwo"
+    : n <= 10 ? "support-answer.daysFew" : "support-answer.daysMany",
+  { n });
 /** The honest line added to the last seat's draft (LEDGER 4td). */
-export const marketingManagementLine = (days: number) => ({
-  en: `This needs a decision from MubinFlow's management; you will hear `
-    + `back within ${daysWords(days).en}.`,
-  ar: `يحتاج هذا الأمر إلى قرار من إدارة MubinFlow، وسيصلك الرد خلال `
-    + `${daysWords(days).ar}.` });
+export const marketingManagementLine = (days: number) => {
+  const d = daysWords(days);
+  return { en: marketingClientLine("support-answer.management",
+    { days: d.en }).en, ar: marketingClientLine("support-answer.management",
+    { days: d.ar }).ar };
+};
 const line = (s: string, n = 1200) =>
   s.replace(/\s+/g, " ").trim().slice(0, n);
 const MAX_PER_PASS = 20;

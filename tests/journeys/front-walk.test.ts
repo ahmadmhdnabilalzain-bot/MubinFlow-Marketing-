@@ -3,7 +3,10 @@
 // signs in to the running application on a made-up client and sees,
 // comments on and approves a post; opens a website concept preview and
 // the concept screen; reads the plan and the figures; in English and in
-// Arabic. Then the stored approval is read as the publishing gate
+// Arabic. The ads plan page the client is mailed to is walked on the
+// same phone screen over the real ads order machine (recorded
+// platforms): asking a change and approving the money, in both
+// languages. Then the stored approval is read as the publishing gate
 // reads it. A screen that fails is
 // named as a finding and never fixed here. The machines are asked in
 // front-walk-machines.test.ts.
@@ -273,4 +276,127 @@ describe("the client's front on the real screens (made-up bakery)", () => {
     expect(seen.returned.by).not.toBe("awaiting");
     for (const s of Object.values(seen)) expect(GATE).not.toContain(s.state);
   }, 120_000);
+});
+
+const ORDER = "o1", PLAN = "/ads-preview/o1/o1-plan1";
+const AR_WORDS = ["خطة إعلاناتكم", "الموافقة على هذا الإعلان",
+  "اطلبوا تعديلاً"];
+type Kept = { rows: Record<string, Record<string, { kind: string;
+  by: string; totalAed?: number; creative?: string }>>; log: string[] };
+
+describe("the ads plan page the client is mailed to (phone screen, "
+  + "recorded platforms)", () => {
+  let file = "";
+  const ad = (p: Page, c: string, b: string) =>
+    p.locator(`[data-testid=ad-${c}] button:has-text("${b}")`);
+  const said = async (p: Page) => {
+    await p.waitForSelector("main p[role=status]");
+    return p.locator("main p[role=status]").innerText();
+  };
+  beforeAll(async () => {
+    const dir = fs.mkdtempSync(path.join(os.tmpdir(), "fw-ads-"));
+    file = path.join(dir, "ads.json");
+    app = await startApp(makeRun(), 3183, { MARKETING_ADS_FIXTURE:
+      path.join(WEB, "tests/e2e/ads-fixture.ts"),
+    MARKETING_ADS_FIXTURE_FILE: file });
+    browser = await chromium.launch();
+  }, 240_000);
+  afterAll(async () => { await browser?.close(); stop(); });
+
+  it("shows the budget and both ads, asks no money yet; a member is "
+    + "refused; a change is asked (English)", async () => {
+    const { p, ctx } = await as("owner");
+    const text = await opened(p, PLAN);
+    for (const w of ["Your ads plan", "Nothing is spent until you approve",
+      "AED 3000", "You can approve the budget once every ad is ready"]) {
+      expect(text).toContain(w);
+    }
+    expect(text).not.toMatch(/VAT|fee/i);
+    expect(await has(p, "[data-testid=approve-money]")).toBe(0);
+    expect(await has(p, "main button:has-text('Approve this ad')")).toBe(2);
+    expect(await p.locator("[lang=ar]").first().innerText())
+      .toMatch(ARABIC);
+    expect(await has(p, "form button[lang=ar]")).toBe(1);
+    expect(await fits(p)).toBe(true);
+    await shot(p, "ads-plan-en");
+    const gone = await p.goto(`${app!.url}/ads-preview/${ORDER}/x-plan`);
+    expect(gone!.status()).toBe(404);
+    expect(await has(p, "button:has-text('Approve')")).toBe(0);
+    const m = await as("member");
+    await m.p.goto(`${app!.url}${PLAN}`);
+    await ad(m.p, "cr-meta", "Approve this ad").click();
+    await m.p.waitForSelector("main p[role=alert]");
+    expect(await m.p.locator("main p[role=alert]").innerText())
+      .toContain("Your account cannot do this");
+    await m.ctx.close();
+    await p.goto(`${app!.url}${PLAN}`);
+    await p.locator("[data-testid=ad-cr-meta] textarea")
+      .fill("Show the cake on a blue plate.");
+    await ad(p, "cr-meta", "Ask for a change").click();
+    expect(await said(p)).toContain("We have your note");
+    expect(await mainText(p)).toContain("Changes left for this ad: 1.");
+    const anon = await fetch(`${app!.url}${PLAN}`, { redirect: "manual" });
+    expect([302, 303, 307, 308]).toContain(anon.status);
+    await ctx.close();
+  }, 180_000);
+
+  it("takes a change and the approvals in Arabic, right to left, "
+    + "and then the money in English", async () => {
+    const { p, ctx } = await as("owner");
+    await p.goto(`${app!.url}${PLAN}`);
+    await arabic(p);
+    const text = await mainText(p);
+    for (const w of AR_WORDS) expect(text).toContain(w);
+    expect(await fits(p)).toBe(true);
+    await shot(p, "ads-plan-ar");
+    await p.locator("[data-testid=ad-cr-tiktok] textarea")
+      .fill("أضيفوا صورة الخبز الطازج.");
+    await ad(p, "cr-tiktok", "اطلبوا تعديلاً").click();
+    expect(await said(p)).toContain("وصلتنا ملاحظتكم");
+    for (const c of ["cr-meta", "cr-tiktok"]) {
+      await p.goto(`${app!.url}${PLAN}`); // a clean address, no old note
+      await ad(p, c, "الموافقة على هذا الإعلان").click();
+      expect(await said(p)).toContain("وصلتنا موافقتكم على هذا الإعلان");
+    }
+    expect(await has(p, "main button:has-text('الموافقة على هذا')"))
+      .toBe(0);
+    await shot(p, "ads-ads-approved-ar");
+    await p.goto(`${app!.url}${PLAN}?lang=en`);
+    expect(await has(p, "[data-testid=approve-money]")).toBe(1);
+    expect(await p.locator("[data-testid=approve-money]").innerText())
+      .toContain("Approve AED 3000");
+    await shot(p, "ads-money-asked-en");
+    await p.click("[data-testid=approve-money]");
+    expect(await said(p)).toContain("Your budget approval is received");
+    expect(await p.locator("[data-testid=money-done]").innerText())
+      .toContain("You approved this budget");
+    expect(await has(p, "[data-testid=approve-money]")).toBe(0);
+    expect(await fits(p)).toBe(true);
+    await shot(p, "ads-money-done-en");
+    await arabic(p);
+    expect(await p.locator("[data-testid=money-done]").innerText())
+      .toContain("وافقتم على هذه الميزانية");
+    await ctx.close();
+  }, 180_000);
+
+  it("kept the client's own acts and started the campaigns only after "
+    + "the money act", async () => {
+    await browser.close();
+    stop();
+    const kept = JSON.parse(fs.readFileSync(file, "utf8")) as Kept;
+    const acts = Object.values(kept.rows["ads-act-row"] ?? {});
+    process.stdout.write(`ads acts: ${JSON.stringify(acts.map((a) =>
+      `${a.kind}:${a.by}`))} log: ${kept.log.join(",")}\n`);
+    // the member's refused tap wrote nothing: two approvals, two changes
+    expect(acts.map((a) => a.kind).sort()).toEqual(["approve-creative",
+      "approve-creative", "approve-money", "revise", "revise"]);
+    expect(acts.filter((a) => a.kind === "approve-money")).toHaveLength(1);
+    expect(acts.find((a) => a.kind === "approve-money")?.totalAed)
+      .toBe(3000);
+    expect(acts.filter((a) => a.kind === "revise")).toHaveLength(2);
+    expect(acts.every((a) => a.by !== "")).toBe(true);
+    expect(kept.log.indexOf("start:meta"))
+      .toBeGreaterThan(kept.log.indexOf("build:meta"));
+    expect(kept.log).toContain("start:tiktok");
+  }, 60_000);
 });

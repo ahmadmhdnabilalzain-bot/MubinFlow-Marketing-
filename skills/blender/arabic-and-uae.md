@@ -7,6 +7,12 @@ UAE facts that change how a Blender finish is made. General UAE facts
 are in [uae-market](../uae-market/SKILL.md); Arabic language review is
 the Arabic editor's job.
 
+Fits: any film with Arabic text or a right-to-left layout, and the UAE facts
+that change how a Blender finish is made.
+
+Not for: general UAE facts (uae-market) or Arabic language review, which is
+the Arabic editor's job.
+
 ## Arabic lettering: do not set it in Blender
 
 - Blender shows right-to-left order in text input boxes, but not for

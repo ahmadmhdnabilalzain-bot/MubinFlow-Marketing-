@@ -8,6 +8,7 @@
 // offered. The creative maker is a model step, so it is a stand-in (4sm).
 import { classifyByRules, decideRevision } from "@payroll/engine/marketing";
 import { queueClientMessage, quoted } from "./client-messages";
+import { adsLine, AR_SEMI } from "./ads-lines";
 import type {
   AdsAct, AdsCreative, AdsPlan, AdsPlatform, AdsPreviewPort, AdsShown,
 } from "./ads-ports";
@@ -29,8 +30,7 @@ type Rounds = { piece: string; kind: "minor" | "full"; note: string;
  * platform, in English and in Modern Standard Arabic (4sm, 4fq). */
 export const standInCreatives: CreativeMaker = async (_c, _o, plan) =>
   plan.platforms.map((p) => ({ id: `cr-${p.platform}`,
-    platform: p.platform, text: { en: "Fresh and made for you. Order "
-      + "today.", ar: "طازج ومصنوع لكم. اطلبوا اليوم." } }));
+    platform: p.platform, text: adsLine("ads-preview.standIn") }));
 
 /** The page the client opens after signing in; it holds no id of a
  * person and no price of ours. */
@@ -65,34 +65,22 @@ const NAMES: Record<AdsPlatform, { en: string; ar: string }> = {
 /** The mail: the plan, each ad's wording and the budget, at once. The
  * money is the client's own, paid to the platforms; no fee of ours. */
 function planWords(plan: AdsPlan, cs: AdsCreative[]) {
-  const line = (l: "en" | "ar") => plan.platforms.map((p) => l === "en"
-    ? `${NAMES[p.platform].en} up to AED ${p.dailyAed} a day for `
-      + `${p.days} days (AED ${p.totalAed})`
-    : `${NAMES[p.platform].ar} بحد أقصى ${p.dailyAed} درهماً يومياً لمدة `
-      + `${p.days} يوماً (${p.totalAed} درهماً)`);
-  const ads = (l: "en" | "ar") => cs.map((c) =>
-    `${NAMES[c.platform][l]}: ${quoted(c.text[l].replace(/[.!?؟]+$/, ""))}`);
-  return {
-    en: `Your ads plan is ready to see. Budget: AED ${plan.totalAed} in `
-      + `all, from ${plan.startDate}: ${line("en").join("; ")}. Your ads: `
-      + `${ads("en").join(" | ")}. Sign in and open the link to approve `
-      + "an ad or tell us what to change. It is your own budget, paid to "
-      + "the platforms; nothing is spent until you approve it.",
-    ar: `خطة إعلاناتكم جاهزة للمعاينة. الميزانية ${plan.totalAed} درهماً `
-      + `إجمالاً ابتداءً من ${plan.startDate}: ${line("ar").join("؛ ")}. `
-      + `إعلاناتكم: ${ads("ar").join(" | ")}. ادخلوا وافتحوا الرابط `
-      + "للموافقة على إعلان أو إخبارنا بما نغيّره. الميزانية ميزانيتكم "
-      + "الخاصة وتُدفع للمنصات، ولن يُصرف شيء قبل موافقتكم." };
+  const line = (l: "en" | "ar") => plan.platforms.map((p) => adsLine(
+    "ads-preview.platformLine", { name: NAMES[p.platform][l],
+      daily: p.dailyAed, days: p.days, total: p.totalAed })[l]);
+  // The closing full stop or question mark (Arabic ones as escapes).
+  const ads = (l: "en" | "ar") => cs.map((c) => `${NAMES[c.platform][l]}: `
+    + quoted(c.text[l].replace(/[.!?\u061F]+$/, "")));
+  const v = { total: plan.totalAed, start: plan.startDate };
+  return adsLine("ads-preview.plan",
+    { ...v, platforms: line("en").join("; "), ads: ads("en").join(" | ") },
+    { ...v, platforms: line("ar").join(AR_SEMI),
+      ads: ads("ar").join(" | ") });
 }
 
 /** What the client hears of a revision: taken, or no more free rounds. */
-const roundWords = (ok: boolean, n: number) => ok ? {
-  en: `We are changing this ad as you asked (change ${n} of 2).`,
-  ar: `نعدّل هذا الإعلان كما طلبتم (التعديل ${n} من 2).` } : {
-  en: "This ad has had its two changes. We would be glad to make you a "
-    + "new ad instead.",
-  ar: "استُخدم تعديلا هذا الإعلان. يسعدنا أن نصنع لكم إعلاناً جديداً "
-    + "بدلاً منه." };
+const roundWords = (ok: boolean, n: number) => adsLine(
+  ok ? "ads-preview.roundOk" : "ads-preview.roundOut", { n });
 
 export function adsPreviewOver(e: Env, make: CreativeMaker =
   standInCreatives, now: () => string = () => new Date().toISOString()):

@@ -1,0 +1,47 @@
+{
+ "version": 1,
+ "tier": "tools",
+ "subject": "client:support-entry",
+ "textHash": [
+  "77d8ca206e95920eae5bf05d3b84b016b887aaa059584bd77d03",
+  "3674ae1bd0ce"
+ ],
+ "lines": [
+  {
+   "id": "client.support-entry.ack",
+   "ar": "وصلتنا رسالتك وسنردّ عليك بالبريد الإلكتروني.",
+   "en": "We have your message and will reply by e-mail."
+  },
+  {
+   "id": "client.support-entry.forward",
+   "ar": "طلب دعم {id}: {body}",
+   "en": "Support entry {id}: {body}"
+  }
+ ],
+ "date": "2026-12-21",
+ "tools": [
+  {
+   "tool": "hunspell",
+   "version": "Hunspell 1.7.2, ar_AE dictionary 7aeb03467039",
+   "ran": true,
+   "findings": 0
+  },
+  {
+   "tool": "languagetool",
+   "version": "LanguageTool 6.6",
+   "ran": true,
+   "findings": 0
+  },
+  {
+   "tool": "camel",
+   "version": [
+    "camel-tools 1.6.0; morphology-db-msa-r13 0.4.0, ",
+    "disambig-mle-calima-msa-r13 0.2.5, ",
+    "dialectid-model26 1.1.2"
+   ],
+   "ran": true,
+   "findings": 0
+  }
+ ],
+ "findings": []
+}

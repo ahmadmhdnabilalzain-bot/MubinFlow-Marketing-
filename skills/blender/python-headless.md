@@ -7,6 +7,12 @@ and version notes. The product's engine builds jobs from a job file
 with `engines/blender/finish.py`, using the `bpy` module in its own
 Python (engine-support.md).
 
+Fits: writing and debugging a job script run without a screen, and version
+notes.
+
+Not for: building the product's own jobs, which the engine does from a job
+file (engine-support.md).
+
 ## Two ways to run
 
 - **Application in background**: `blender -b file.blend -P script.py

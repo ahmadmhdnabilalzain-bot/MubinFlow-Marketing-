@@ -32,9 +32,13 @@
   {
     "id": "4vl",
     "class": "rule",
-    "grade": "partial",
+    "grade": "enforced",
     "evidence": [
-      "tools/ledger-map.test.mjs"
+      "tools/debt-w1.test.mjs",
+      "test: 4vl: no shipped file holds the invoice contact address;",
+      "test: 4vl: the licence folder is git-ignored; the issuer is",
+      "test: whole",
+      "apps/web/tests/invoice-issuer.test.ts"
     ],
     "why": "licence kept private; contact set on the host"
   },
@@ -59,9 +63,13 @@
   {
     "id": "4vo",
     "class": "rule",
-    "grade": "partial",
+    "grade": "enforced",
     "evidence": [
-      "tools/ledger-map.test.mjs"
+      "tools/pool-report.test.mjs",
+      "test: 4vo: every service has a section answering every question;",
+      "test: planted: a page with a service or a question cut is",
+      "test: refused",
+      "docs/verification/pool-report.md"
     ],
     "why": "pool report built by W-DOOR-SPLIT item 8"
   },

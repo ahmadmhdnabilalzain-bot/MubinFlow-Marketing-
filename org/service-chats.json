@@ -4,8 +4,7 @@
     {
       "id": "website",
       "name": {
-        "en": "Website",
-        "ar": "الموقع الإلكتروني"
+        "en": "Website"
       },
       "route": "/client/chat?service=website",
       "launch": true,
@@ -15,8 +14,7 @@
     {
       "id": "logo",
       "name": {
-        "en": "Logo and identity (business cards, email signatures, stamps)",
-        "ar": "الشعار والهوية البصرية (بطاقات الأعمال وتواقيع البريد والأختام)"
+        "en": "Logo and identity (business cards, email signatures, stamps)"
       },
       "route": "/client/chat?service=logo",
       "launch": true,
@@ -26,8 +24,7 @@
     {
       "id": "social-content",
       "name": {
-        "en": "Social media content creation",
-        "ar": "إنشاء محتوى وسائل التواصل الاجتماعي"
+        "en": "Social media content creation"
       },
       "route": "/client/chat?service=social-content",
       "launch": true,
@@ -37,8 +34,7 @@
     {
       "id": "seo-geo",
       "name": {
-        "en": "SEO, GEO and related services",
-        "ar": "تحسين محركات البحث (SEO) و(GEO) والخدمات ذات الصلة"
+        "en": "SEO, GEO and related services"
       },
       "route": "/client/chat?service=seo-geo",
       "launch": true,
@@ -48,8 +44,7 @@
     {
       "id": "social-campaigns",
       "name": {
-        "en": "Social media scheduling and campaign management",
-        "ar": "جدولة المحتوى وإدارة الحملات على وسائل التواصل الاجتماعي"
+        "en": "Social media scheduling and campaign management"
       },
       "route": "/client/chat?service=social-campaigns",
       "launch": true,
@@ -59,8 +54,7 @@
     {
       "id": "ugc",
       "name": {
-        "en": "UGC",
-        "ar": "محتوى صنّاع المحتوى (UGC)"
+        "en": "UGC"
       },
       "route": null,
       "launch": false,
@@ -70,8 +64,7 @@
     {
       "id": "photography",
       "name": {
-        "en": "Photography",
-        "ar": "التصوير الفوتوغرافي"
+        "en": "Photography"
       },
       "route": null,
       "launch": false,
@@ -81,8 +74,7 @@
     {
       "id": "videography",
       "name": {
-        "en": "Videography",
-        "ar": "التصوير بالفيديو"
+        "en": "Videography"
       },
       "route": null,
       "launch": false,

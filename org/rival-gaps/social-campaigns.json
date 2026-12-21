@@ -91,16 +91,19 @@
     "screen (gu-ads-accounts), approves and asks changes through the",
     "signed-in act door of the ads plan page (gu-ads-wire), and gets",
     "plain English and Arabic messages. The piece approval screen is",
-    "walked (rv-front-walk, 2026-12-21: 3 files, 19 passed)."
+    "walked (rv-front-walk, 2026-12-21: 3 files, 19 passed), and so is",
+    "the ads plan page (2 files, 14 passed after it was added)."
    ],
    "gap": [
-    "Not closed: the ads plan page itself (apps/web ads-preview)",
-    "is not yet walked on a real phone screen in English and Arabic",
-    "(only its act door is proven, over recorded doors, 4uo). Build",
-    "unit: add the ads-preview page to front-walk.test.ts."
+    "Closed 2026-12-21: the ads plan page is walked on a phone",
+    "screen in English and Arabic over the real ads order machine",
+    "(recorded platforms): a change asked, both ads approved, the",
+    "money approved, a member refused; tests/journeys/front-walk",
+    ".test.ts."
    ],
    "unit": "rv-front-walk",
-   "status": "building"
+   "status": "closed-with-proof",
+   "proof": "docs/verification/rv-front-walk.txt"
   },
   {
    "id": "social-campaigns.feedbird.arabic",
@@ -298,16 +301,19 @@
     "screen (gu-ads-accounts), approves and asks changes through the",
     "signed-in act door of the ads plan page (gu-ads-wire), and gets",
     "plain English and Arabic messages. The piece approval screen is",
-    "walked (rv-front-walk, 2026-12-21: 3 files, 19 passed)."
+    "walked (rv-front-walk, 2026-12-21: 3 files, 19 passed), and so is",
+    "the ads plan page (2 files, 14 passed after it was added)."
    ],
    "gap": [
-    "Not closed: the ads plan page itself (apps/web ads-preview)",
-    "is not yet walked on a real phone screen in English and Arabic",
-    "(only its act door is proven, over recorded doors, 4uo). Build",
-    "unit: add the ads-preview page to front-walk.test.ts."
+    "Closed 2026-12-21: the ads plan page is walked on a phone",
+    "screen in English and Arabic over the real ads order machine",
+    "(recorded platforms): a change asked, both ads approved, the",
+    "money approved, a member refused; tests/journeys/front-walk",
+    ".test.ts."
    ],
    "unit": "rv-front-walk",
-   "status": "building"
+   "status": "closed-with-proof",
+   "proof": "docs/verification/rv-front-walk.txt"
   },
   {
    "id": "social-campaigns.mixbloom.arabic",
@@ -493,16 +499,19 @@
     "screen (gu-ads-accounts), approves and asks changes through the",
     "signed-in act door of the ads plan page (gu-ads-wire), and gets",
     "plain English and Arabic messages. The piece approval screen is",
-    "walked (rv-front-walk, 2026-12-21: 3 files, 19 passed)."
+    "walked (rv-front-walk, 2026-12-21: 3 files, 19 passed), and so is",
+    "the ads plan page (2 files, 14 passed after it was added)."
    ],
    "gap": [
-    "Not closed: the ads plan page itself (apps/web ads-preview)",
-    "is not yet walked on a real phone screen in English and Arabic",
-    "(only its act door is proven, over recorded doors, 4uo). Build",
-    "unit: add the ads-preview page to front-walk.test.ts."
+    "Closed 2026-12-21: the ads plan page is walked on a phone",
+    "screen in English and Arabic over the real ads order machine",
+    "(recorded platforms): a change asked, both ads approved, the",
+    "money approved, a member refused; tests/journeys/front-walk",
+    ".test.ts."
    ],
    "unit": "rv-front-walk",
-   "status": "building"
+   "status": "closed-with-proof",
+   "proof": "docs/verification/rv-front-walk.txt"
   },
   {
    "id": "social-campaigns.lyfemarketing.arabic",
@@ -692,16 +701,19 @@
     "screen (gu-ads-accounts), approves and asks changes through the",
     "signed-in act door of the ads plan page (gu-ads-wire), and gets",
     "plain English and Arabic messages. The piece approval screen is",
-    "walked (rv-front-walk, 2026-12-21: 3 files, 19 passed)."
+    "walked (rv-front-walk, 2026-12-21: 3 files, 19 passed), and so is",
+    "the ads plan page (2 files, 14 passed after it was added)."
    ],
    "gap": [
-    "Not closed: the ads plan page itself (apps/web ads-preview)",
-    "is not yet walked on a real phone screen in English and Arabic",
-    "(only its act door is proven, over recorded doors, 4uo). Build",
-    "unit: add the ads-preview page to front-walk.test.ts."
+    "Closed 2026-12-21: the ads plan page is walked on a phone",
+    "screen in English and Arabic over the real ads order machine",
+    "(recorded platforms): a change asked, both ads approved, the",
+    "money approved, a member refused; tests/journeys/front-walk",
+    ".test.ts."
    ],
    "unit": "rv-front-walk",
-   "status": "building"
+   "status": "closed-with-proof",
+   "proof": "docs/verification/rv-front-walk.txt"
   },
   {
    "id": "social-campaigns.99dollarsocial.arabic",
@@ -896,16 +908,19 @@
     "screen (gu-ads-accounts), approves and asks changes through the",
     "signed-in act door of the ads plan page (gu-ads-wire), and gets",
     "plain English and Arabic messages. The piece approval screen is",
-    "walked (rv-front-walk, 2026-12-21: 3 files, 19 passed)."
+    "walked (rv-front-walk, 2026-12-21: 3 files, 19 passed), and so is",
+    "the ads plan page (2 files, 14 passed after it was added)."
    ],
    "gap": [
-    "Not closed: the ads plan page itself (apps/web ads-preview)",
-    "is not yet walked on a real phone screen in English and Arabic",
-    "(only its act door is proven, over recorded doors, 4uo). Build",
-    "unit: add the ads-preview page to front-walk.test.ts."
+    "Closed 2026-12-21: the ads plan page is walked on a phone",
+    "screen in English and Arabic over the real ads order machine",
+    "(recorded platforms): a change asked, both ads approved, the",
+    "money approved, a member refused; tests/journeys/front-walk",
+    ".test.ts."
    ],
    "unit": "rv-front-walk",
-   "status": "building"
+   "status": "closed-with-proof",
+   "proof": "docs/verification/rv-front-walk.txt"
   },
   {
    "id": "social-campaigns.superside.arabic",
@@ -1095,16 +1110,19 @@
     "screen (gu-ads-accounts), approves and asks changes through the",
     "signed-in act door of the ads plan page (gu-ads-wire), and gets",
     "plain English and Arabic messages. The piece approval screen is",
-    "walked (rv-front-walk, 2026-12-21: 3 files, 19 passed)."
+    "walked (rv-front-walk, 2026-12-21: 3 files, 19 passed), and so is",
+    "the ads plan page (2 files, 14 passed after it was added)."
    ],
    "gap": [
-    "Not closed: the ads plan page itself (apps/web ads-preview)",
-    "is not yet walked on a real phone screen in English and Arabic",
-    "(only its act door is proven, over recorded doors, 4uo). Build",
-    "unit: add the ads-preview page to front-walk.test.ts."
+    "Closed 2026-12-21: the ads plan page is walked on a phone",
+    "screen in English and Arabic over the real ads order machine",
+    "(recorded platforms): a change asked, both ads approved, the",
+    "money approved, a member refused; tests/journeys/front-walk",
+    ".test.ts."
    ],
    "unit": "rv-front-walk",
-   "status": "building"
+   "status": "closed-with-proof",
+   "proof": "docs/verification/rv-front-walk.txt"
   },
   {
    "id": "social-campaigns.vaynermedia.arabic",
@@ -1286,16 +1304,19 @@
     "screen (gu-ads-accounts), approves and asks changes through the",
     "signed-in act door of the ads plan page (gu-ads-wire), and gets",
     "plain English and Arabic messages. The piece approval screen is",
-    "walked (rv-front-walk, 2026-12-21: 3 files, 19 passed)."
+    "walked (rv-front-walk, 2026-12-21: 3 files, 19 passed), and so is",
+    "the ads plan page (2 files, 14 passed after it was added)."
    ],
    "gap": [
-    "Not closed: the ads plan page itself (apps/web ads-preview)",
-    "is not yet walked on a real phone screen in English and Arabic",
-    "(only its act door is proven, over recorded doors, 4uo). Build",
-    "unit: add the ads-preview page to front-walk.test.ts."
+    "Closed 2026-12-21: the ads plan page is walked on a phone",
+    "screen in English and Arabic over the real ads order machine",
+    "(recorded platforms): a change asked, both ads approved, the",
+    "money approved, a member refused; tests/journeys/front-walk",
+    ".test.ts."
    ],
    "unit": "rv-front-walk",
-   "status": "building"
+   "status": "closed-with-proof",
+   "proof": "docs/verification/rv-front-walk.txt"
   },
   {
    "id": "social-campaigns.wearesocial.arabic",
@@ -1474,16 +1495,19 @@
     "screen (gu-ads-accounts), approves and asks changes through the",
     "signed-in act door of the ads plan page (gu-ads-wire), and gets",
     "plain English and Arabic messages. The piece approval screen is",
-    "walked (rv-front-walk, 2026-12-21: 3 files, 19 passed)."
+    "walked (rv-front-walk, 2026-12-21: 3 files, 19 passed), and so is",
+    "the ads plan page (2 files, 14 passed after it was added)."
    ],
    "gap": [
-    "Not closed: the ads plan page itself (apps/web ads-preview)",
-    "is not yet walked on a real phone screen in English and Arabic",
-    "(only its act door is proven, over recorded doors, 4uo). Build",
-    "unit: add the ads-preview page to front-walk.test.ts."
+    "Closed 2026-12-21: the ads plan page is walked on a phone",
+    "screen in English and Arabic over the real ads order machine",
+    "(recorded platforms): a change asked, both ads approved, the",
+    "money approved, a member refused; tests/journeys/front-walk",
+    ".test.ts."
    ],
    "unit": "rv-front-walk",
-   "status": "building"
+   "status": "closed-with-proof",
+   "proof": "docs/verification/rv-front-walk.txt"
   },
   {
    "id": "social-campaigns.jellyfish.arabic",
@@ -1665,16 +1689,19 @@
     "screen (gu-ads-accounts), approves and asks changes through the",
     "signed-in act door of the ads plan page (gu-ads-wire), and gets",
     "plain English and Arabic messages. The piece approval screen is",
-    "walked (rv-front-walk, 2026-12-21: 3 files, 19 passed)."
+    "walked (rv-front-walk, 2026-12-21: 3 files, 19 passed), and so is",
+    "the ads plan page (2 files, 14 passed after it was added)."
    ],
    "gap": [
-    "Not closed: the ads plan page itself (apps/web ads-preview)",
-    "is not yet walked on a real phone screen in English and Arabic",
-    "(only its act door is proven, over recorded doors, 4uo). Build",
-    "unit: add the ads-preview page to front-walk.test.ts."
+    "Closed 2026-12-21: the ads plan page is walked on a phone",
+    "screen in English and Arabic over the real ads order machine",
+    "(recorded platforms): a change asked, both ads approved, the",
+    "money approved, a member refused; tests/journeys/front-walk",
+    ".test.ts."
    ],
    "unit": "rv-front-walk",
-   "status": "building"
+   "status": "closed-with-proof",
+   "proof": "docs/verification/rv-front-walk.txt"
   },
   {
    "id": "social-campaigns.monks.arabic",
@@ -1850,16 +1877,19 @@
     "screen (gu-ads-accounts), approves and asks changes through the",
     "signed-in act door of the ads plan page (gu-ads-wire), and gets",
     "plain English and Arabic messages. The piece approval screen is",
-    "walked (rv-front-walk, 2026-12-21: 3 files, 19 passed)."
+    "walked (rv-front-walk, 2026-12-21: 3 files, 19 passed), and so is",
+    "the ads plan page (2 files, 14 passed after it was added)."
    ],
    "gap": [
-    "Not closed: the ads plan page itself (apps/web ads-preview)",
-    "is not yet walked on a real phone screen in English and Arabic",
-    "(only its act door is proven, over recorded doors, 4uo). Build",
-    "unit: add the ads-preview page to front-walk.test.ts."
+    "Closed 2026-12-21: the ads plan page is walked on a phone",
+    "screen in English and Arabic over the real ads order machine",
+    "(recorded platforms): a change asked, both ads approved, the",
+    "money approved, a member refused; tests/journeys/front-walk",
+    ".test.ts."
    ],
    "unit": "rv-front-walk",
-   "status": "building"
+   "status": "closed-with-proof",
+   "proof": "docs/verification/rv-front-walk.txt"
   },
   {
    "id": "social-campaigns.whalar.arabic",
@@ -2038,16 +2068,19 @@
     "screen (gu-ads-accounts), approves and asks changes through the",
     "signed-in act door of the ads plan page (gu-ads-wire), and gets",
     "plain English and Arabic messages. The piece approval screen is",
-    "walked (rv-front-walk, 2026-12-21: 3 files, 19 passed)."
+    "walked (rv-front-walk, 2026-12-21: 3 files, 19 passed), and so is",
+    "the ads plan page (2 files, 14 passed after it was added)."
    ],
    "gap": [
-    "Not closed: the ads plan page itself (apps/web ads-preview)",
-    "is not yet walked on a real phone screen in English and Arabic",
-    "(only its act door is proven, over recorded doors, 4uo). Build",
-    "unit: add the ads-preview page to front-walk.test.ts."
+    "Closed 2026-12-21: the ads plan page is walked on a phone",
+    "screen in English and Arabic over the real ads order machine",
+    "(recorded platforms): a change asked, both ads approved, the",
+    "money approved, a member refused; tests/journeys/front-walk",
+    ".test.ts."
    ],
    "unit": "rv-front-walk",
-   "status": "building"
+   "status": "closed-with-proof",
+   "proof": "docs/verification/rv-front-walk.txt"
   },
   {
    "id": "social-campaigns.viralnation.arabic",
@@ -2231,16 +2264,19 @@
     "screen (gu-ads-accounts), approves and asks changes through the",
     "signed-in act door of the ads plan page (gu-ads-wire), and gets",
     "plain English and Arabic messages. The piece approval screen is",
-    "walked (rv-front-walk, 2026-12-21: 3 files, 19 passed)."
+    "walked (rv-front-walk, 2026-12-21: 3 files, 19 passed), and so is",
+    "the ads plan page (2 files, 14 passed after it was added)."
    ],
    "gap": [
-    "Not closed: the ads plan page itself (apps/web ads-preview)",
-    "is not yet walked on a real phone screen in English and Arabic",
-    "(only its act door is proven, over recorded doors, 4uo). Build",
-    "unit: add the ads-preview page to front-walk.test.ts."
+    "Closed 2026-12-21: the ads plan page is walked on a phone",
+    "screen in English and Arabic over the real ads order machine",
+    "(recorded platforms): a change asked, both ads approved, the",
+    "money approved, a member refused; tests/journeys/front-walk",
+    ".test.ts."
    ],
    "unit": "rv-front-walk",
-   "status": "building"
+   "status": "closed-with-proof",
+   "proof": "docs/verification/rv-front-walk.txt"
   },
   {
    "id": "social-campaigns.ignitesocialmedia.arabic",
@@ -2421,16 +2457,19 @@
     "screen (gu-ads-accounts), approves and asks changes through the",
     "signed-in act door of the ads plan page (gu-ads-wire), and gets",
     "plain English and Arabic messages. The piece approval screen is",
-    "walked (rv-front-walk, 2026-12-21: 3 files, 19 passed)."
+    "walked (rv-front-walk, 2026-12-21: 3 files, 19 passed), and so is",
+    "the ads plan page (2 files, 14 passed after it was added)."
    ],
    "gap": [
-    "Not closed: the ads plan page itself (apps/web ads-preview)",
-    "is not yet walked on a real phone screen in English and Arabic",
-    "(only its act door is proven, over recorded doors, 4uo). Build",
-    "unit: add the ads-preview page to front-walk.test.ts."
+    "Closed 2026-12-21: the ads plan page is walked on a phone",
+    "screen in English and Arabic over the real ads order machine",
+    "(recorded platforms): a change asked, both ads approved, the",
+    "money approved, a member refused; tests/journeys/front-walk",
+    ".test.ts."
    ],
    "unit": "rv-front-walk",
-   "status": "building"
+   "status": "closed-with-proof",
+   "proof": "docs/verification/rv-front-walk.txt"
   },
   {
    "id": "social-campaigns.ogilvy.arabic",
@@ -2606,16 +2645,19 @@
     "screen (gu-ads-accounts), approves and asks changes through the",
     "signed-in act door of the ads plan page (gu-ads-wire), and gets",
     "plain English and Arabic messages. The piece approval screen is",
-    "walked (rv-front-walk, 2026-12-21: 3 files, 19 passed)."
+    "walked (rv-front-walk, 2026-12-21: 3 files, 19 passed), and so is",
+    "the ads plan page (2 files, 14 passed after it was added)."
    ],
    "gap": [
-    "Not closed: the ads plan page itself (apps/web ads-preview)",
-    "is not yet walked on a real phone screen in English and Arabic",
-    "(only its act door is proven, over recorded doors, 4uo). Build",
-    "unit: add the ads-preview page to front-walk.test.ts."
+    "Closed 2026-12-21: the ads plan page is walked on a phone",
+    "screen in English and Arabic over the real ads order machine",
+    "(recorded platforms): a change asked, both ads approved, the",
+    "money approved, a member refused; tests/journeys/front-walk",
+    ".test.ts."
    ],
    "unit": "rv-front-walk",
-   "status": "building"
+   "status": "closed-with-proof",
+   "proof": "docs/verification/rv-front-walk.txt"
   },
   {
    "id": "social-campaigns.edelman.arabic",

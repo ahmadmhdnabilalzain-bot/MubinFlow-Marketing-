@@ -1,0 +1,62 @@
+{
+ "version": 1,
+ "tier": "tools",
+ "subject": "client:logo-watch",
+ "textHash": [
+  "c21528e2f58fd20f7b11ac496053d4afc8718fb89fa7d3b4498d",
+  "1197f9ed1e64"
+ ],
+ "lines": [
+  {
+   "id": "client.logo-watch.brief-confirm",
+   "ar": "تأكيد ملخص طلبك",
+   "en": "confirm your brief"
+  },
+  {
+   "id": "client.logo-watch.intake",
+   "ar": "الإجابة عن أسئلتنا حول نشاطك",
+   "en": "answer our questions about your business"
+  },
+  {
+   "id": "client.logo-watch.payment",
+   "ar": "إتمام الدفع",
+   "en": "complete your payment"
+  },
+  {
+   "id": "client.logo-watch.pick",
+   "ar": "اختيار شعارك",
+   "en": "pick your logo"
+  },
+  {
+   "id": "client.logo-watch.review",
+   "ar": "اعتماد حقيبة شعارك أو إخبارنا بما نغيّره",
+   "en": "approve your logo kit or tell us what to change"
+  }
+ ],
+ "date": "2026-12-21",
+ "tools": [
+  {
+   "tool": "hunspell",
+   "version": "Hunspell 1.7.2, ar_AE dictionary 7aeb03467039",
+   "ran": true,
+   "findings": 0
+  },
+  {
+   "tool": "languagetool",
+   "version": "LanguageTool 6.6",
+   "ran": true,
+   "findings": 0
+  },
+  {
+   "tool": "camel",
+   "version": [
+    "camel-tools 1.6.0; morphology-db-msa-r13 0.4.0, ",
+    "disambig-mle-calima-msa-r13 0.2.5, ",
+    "dialectid-model26 1.1.2"
+   ],
+   "ran": true,
+   "findings": 0
+  }
+ ],
+ "findings": []
+}

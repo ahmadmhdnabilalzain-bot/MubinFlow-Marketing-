@@ -8,6 +8,12 @@ are compositor effects; the engine builds only what
 engine-support.md lists, so every effect below is a separate pass
 until the engine lists it.
 
+Fits: glow, grain, depth of field, motion blur and denoising, and what makes a
+node tree read as expensive or cheap.
+
+Not for: an effect the engine does not list (engine-support.md); that is a
+separate pass, not an engine step.
+
 ## The rule that decides most of it
 
 Add an effect only where it does a job: separate foreground from

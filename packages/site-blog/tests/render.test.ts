@@ -3,7 +3,7 @@ import {
   checkFeed, renderFeed, renderIndex, renderPost, type BlogSite,
 } from "../src";
 import { AR, approved, EN, SITE } from "./kit";
-import { clientLine, filedArabic }
+import { clientGroupShown, clientLine, filedArabic }
   from "../../../org/client-arabic/lines";
 
 const en = approved(EN, "p1");
@@ -15,7 +15,7 @@ describe("right to left", () => {
     expect(h).toContain('<html lang="ar-AE" dir="rtl">');
     expect(h).toContain('<body dir="rtl">');
     expect(h).toContain("<h1>أوقات العمل في رمضان</h1>");
-    expect(h).toContain("المدونة");
+    expect(h).toContain(clientLine("site-blog.blog").ar);
   });
   it("an English post stays left to right", () => {
     const h = renderPost(SITE, en);
@@ -36,7 +36,7 @@ describe("right to left", () => {
     const site: BlogSite = { ...SITE, lang: "ar", name: "مخبز العينة" };
     const h = renderIndex(site, [ar]);
     expect(h).toContain('<html lang="ar-AE" dir="rtl">');
-    expect(h).toContain("<h1>المدونة</h1>");
+    expect(h).toContain(`<h1>${clientLine("site-blog.blog").ar}</h1>`);
   });
   it("the author and site name are isolated so Latin names do not "
     + "flip", () => {
@@ -101,5 +101,13 @@ describe("the feed", () => {
     }
     expect(clientLine("site-empty.blogNone").en).toMatch(/no posts yet/i);
     expect(filedArabic("site-empty.blogNone")).toMatch(/[\u0600-\u06FF]/);
+  });
+});
+
+describe("until the gate passes", () => {
+  it("the client reads the English where Arabic is not yet gated", () => {
+    const l = clientLine("site-blog.blog");
+    const shown = clientGroupShown("site-blog.blog");
+    expect(l.ar).toBe(shown ? filedArabic("site-blog.blog") : l.en);
   });
 });

@@ -1,0 +1,142 @@
+{
+ "version": 1,
+ "subject": "client:scene-chat",
+ "textHash": [
+  "91c8c137ac3729416687f7c2a3079bade9ca2905cce25352bddc",
+  "b3ac3ecdb154"
+ ],
+ "lines": [
+  {
+   "id": "client.scene-chat.colour",
+   "ar": "اللون",
+   "en": "colour"
+  },
+  {
+   "id": "client.scene-chat.speed",
+   "ar": "السرعة",
+   "en": "speed"
+  },
+  {
+   "id": "client.scene-chat.density",
+   "ar": "الكثافة",
+   "en": "density"
+  },
+  {
+   "id": "client.scene-chat.outside",
+   "ar": [
+    "هذه المحادثة تغيّر لون المشهد وسرعته وكثافته فقط، ",
+    "ولا يمكنني تغيير ذلك هنا."
+   ],
+   "en": [
+    "This chat moves only the colour, speed and density ",
+    "of the scene. I cannot change that here."
+   ]
+  },
+  {
+   "id": "client.scene-chat.missing",
+   "ar": "ليس في هذا المشهد إعداد {word} يمكنني تغييره.",
+   "en": "This scene has no {word} setting I can move."
+  }
+ ],
+ "date": "2026-12-21T02:56:08.377Z",
+ "verdict": "approved",
+ "rounds": [
+  {
+   "n": 0,
+   "textHash": [
+    "eaa1233735ac782a2220066308f6f14f3b2cb1bee1f682a27976",
+    "c609e80ee42d"
+   ],
+   "engineFaults": [],
+   "tools": [
+    {
+     "tool": "languagetool",
+     "ran": true,
+     "findings": []
+    },
+    {
+     "tool": "camel",
+     "ran": true,
+     "findings": []
+    }
+   ],
+   "reviews": [
+    {
+     "role": "editor",
+     "seat": "arabic-editor",
+     "model": "claude-sonnet-5-5",
+     "verdict": "pass",
+     "faults": [],
+     "clears": [],
+     "at": "2026-12-21T02:55:33.912Z"
+    },
+    {
+     "role": "second",
+     "seat": "arabic-second",
+     "model": "claude-opus-5-5",
+     "verdict": "faults",
+     "faults": [
+      {
+       "line": "client.scene-chat.outside",
+       "fault": [
+        "\"تغيير هذا الطلب\" means \"change this request\", not ",
+        "\"change that here\" (do what was asked), so a reader ",
+        "is misled about what cannot be done."
+       ],
+       "fix": [
+        "هذه المحادثة تغيّر لون المشهد وسرعته وكثافته فقط، ",
+        "ولا يمكنني تغيير ذلك هنا."
+       ]
+      }
+     ],
+     "clears": [],
+     "at": "2026-12-21T02:55:44.712Z"
+    }
+   ],
+   "rewrittenBy": {
+    "seat": "writer",
+    "model": "claude-sonnet-5-5"
+   }
+  },
+  {
+   "n": 1,
+   "textHash": [
+    "91c8c137ac3729416687f7c2a3079bade9ca2905cce25352bddc",
+    "b3ac3ecdb154"
+   ],
+   "engineFaults": [],
+   "tools": [
+    {
+     "tool": "languagetool",
+     "ran": true,
+     "findings": []
+    },
+    {
+     "tool": "camel",
+     "ran": true,
+     "findings": []
+    }
+   ],
+   "reviews": [
+    {
+     "role": "editor",
+     "seat": "arabic-editor",
+     "model": "claude-sonnet-5-5",
+     "verdict": "pass",
+     "faults": [],
+     "clears": [],
+     "at": "2026-12-21T02:56:00.296Z"
+    },
+    {
+     "role": "second",
+     "seat": "arabic-second",
+     "model": "claude-opus-5-5",
+     "verdict": "pass",
+     "faults": [],
+     "clears": [],
+     "at": "2026-12-21T02:56:08.377Z"
+    }
+   ]
+  }
+ ]
+}

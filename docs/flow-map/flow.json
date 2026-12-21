@@ -1267,7 +1267,10 @@
     {
       "order": 6,
       "id": "concepts",
-      "title": "Five landing concepts drafted",
+      "title": [
+        "Five landing concepts created, edited, checked",
+        "and blind-tested"
+      ],
       "inCode": true,
       "status": "proven",
       "actors": [],
@@ -1384,6 +1387,25 @@
             "tools/web-capc-wire-live.mjs",
             "tools/web-reach-stage-live.mjs"
           ]
+        },
+        {
+          "file": "tools/lib/concept-wire.mjs",
+          "fn": "directionFaults",
+          "found": true,
+          "calledBy": [
+            "tools/lib/card-ban-surface.mjs",
+            "tools/lib/concept-wire.mjs"
+          ],
+          "runners": []
+        },
+        {
+          "file": "tools/lib/concept-wire.mjs",
+          "fn": "narrowOf",
+          "found": true,
+          "calledBy": [
+            "tools/lib/concept-wire.mjs"
+          ],
+          "runners": []
         },
         {
           "file": "tools/lib/step-loop.mjs",
@@ -7638,7 +7660,7 @@
       "id": "blender",
       "path": "skills/blender",
       "exists": true,
-      "validation": "PASS",
+      "validation": "FAIL",
       "rules": {
         "checklists": 0,
         "frameworks": 0,
@@ -8183,7 +8205,7 @@
       "id": "motion-design",
       "path": "skills/motion-design",
       "exists": true,
-      "validation": "PASS",
+      "validation": "FAIL",
       "rules": {
         "checklists": 0,
         "frameworks": 0,
@@ -8492,6 +8514,14 @@
         "tools/visual-flow.mjs does not run this step",
         "through the step loop; only static checks apply"
       ]
+    },
+    {
+      "step": "concepts",
+      "gap": "directionFaults is run by no tool"
+    },
+    {
+      "step": "concepts",
+      "gap": "narrowOf is run by no tool"
     },
     {
       "step": "previews",

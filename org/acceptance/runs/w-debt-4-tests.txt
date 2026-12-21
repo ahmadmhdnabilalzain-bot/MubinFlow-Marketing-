@@ -1,0 +1,1160 @@
+filed: 2026-12-21
+TAP version 13
+# Subtest: a clean card passes every gate
+ok 1 - a clean card passes every gate
+  ---
+  duration_ms: 3.443441
+  type: 'test'
+  ...
+# Subtest: planted 2 and 74: type or QR inside 6 mm of the trim
+ok 2 - planted 2 and 74: type or QR inside 6 mm of the trim
+  ---
+  duration_ms: 0.873886
+  type: 'test'
+  ...
+# Subtest: planted 1: more than a third of the card is ink
+ok 3 - planted 1: more than a third of the card is ink
+  ---
+  duration_ms: 0.262425
+  type: 'test'
+  ...
+# Subtest: planted 6, 7, 9: mixed or wrong alignment, no common axis
+ok 4 - planted 6, 7, 9: mixed or wrong alignment, no common axis
+  ---
+  duration_ms: 0.788976
+  type: 'test'
+  ...
+# Subtest: planted 11: name block against the details
+ok 5 - planted 11: name block against the details
+  ---
+  duration_ms: 0.487753
+  type: 'test'
+  ...
+# Subtest: planted 12, 13, 20, 22: band, rule, border, pattern
+ok 6 - planted 12, 13, 20, 22: band, rule, border, pattern
+  ---
+  duration_ms: 0.572137
+  type: 'test'
+  ...
+# Subtest: planted 15, 92, 53, 91: the QR
+ok 7 - planted 15, 92, 53, 91: the QR
+  ---
+  duration_ms: 1.209312
+  type: 'test'
+  ...
+# Subtest: planted 3, 17, 96, 97: tagline, brochure, art that is not the logo
+ok 8 - planted 3, 17, 96, 97: tagline, brochure, art that is not the logo
+  ---
+  duration_ms: 0.474981
+  type: 'test'
+  ...
+# Subtest: planted 26, 27: type sizes
+ok 9 - planted 26, 27: type sizes
+  ---
+  duration_ms: 0.484471
+  type: 'test'
+  ...
+# Subtest: planted 33, 34, 35, 36, 37, 44: how the lines are set
+ok 10 - planted 33, 34, 35, 36, 37, 44: how the lines are set
+  ---
+  duration_ms: 2.330049
+  type: 'test'
+  ...
+# Subtest: planted 41, 42, 63: phone numbers
+ok 11 - planted 41, 42, 63: phone numbers
+  ---
+  duration_ms: 1.325998
+  type: 'test'
+  ...
+# Subtest: planted 43, 49, 50, 51, 55, 71, 72: mail, web, address, dates
+ok 12 - planted 43, 49, 50, 51, 55, 71, 72: mail, web, address, dates
+  ---
+  duration_ms: 1.110132
+  type: 'test'
+  ...
+# Subtest: planted 58: tracking on Arabic
+ok 13 - planted 58: tracking on Arabic
+  ---
+  duration_ms: 0.230579
+  type: 'test'
+  ...
+# Subtest: planted 29, 76, 80, 93, 98: weights and colours and production
+ok 14 - planted 29, 76, 80, 93, 98: weights and colours and production
+  ---
+  duration_ms: 0.688453
+  type: 'test'
+  ...
+# Subtest: planted 52, 79, 88: small type under 7:1
+ok 15 - planted 52, 79, 88: small type under 7:1
+  ---
+  duration_ms: 0.205934
+  type: 'test'
+  ...
+# Subtest: planted 56, 62, 69, 60, 68, 8, 87: the two faces together
+ok 16 - planted 56, 62, 69, 60, 68, 8, 87: the two faces together
+  ---
+  duration_ms: 1.084601
+  type: 'test'
+  ...
+# Subtest: the item map equals the gates and covers the brief
+ok 17 - the item map equals the gates and covers the brief
+  ---
+  duration_ms: 0.32481
+  type: 'test'
+  ...
+# Subtest: the standard holds all 100 items, and the rubric the rest
+ok 18 - the standard holds all 100 items, and the rubric the rest
+  ---
+  duration_ms: 0.88827
+  type: 'test'
+  ...
+# Subtest: every agent carries the whole card standard through the door
+ok 19 - every agent carries the whole card standard through the door
+  ---
+  duration_ms: 3282.508475
+  type: 'test'
+  ...
+# Subtest: every listed name in its exact form is clean
+ok 20 - every listed name in its exact form is clean
+  ---
+  duration_ms: 2.954651
+  type: 'test'
+  ...
+# Subtest: planted: "MubinFlow for X"
+ok 21 - planted: "MubinFlow for X"
+  ---
+  duration_ms: 0.387462
+  type: 'test'
+  ...
+# Subtest: planted: no dash
+ok 22 - planted: no dash
+  ---
+  duration_ms: 0.265737
+  type: 'test'
+  ...
+# Subtest: planted: wrong case of a listed product
+ok 23 - planted: wrong case of a listed product
+  ---
+  duration_ms: 0.201622
+  type: 'test'
+  ...
+# Subtest: planted: a product name missing from the list
+ok 24 - planted: a product name missing from the list
+  ---
+  duration_ms: 0.217641
+  type: 'test'
+  ...
+# Subtest: planted: wrong dash or spacing
+ok 25 - planted: wrong dash or spacing
+  ---
+  duration_ms: 0.417957
+  type: 'test'
+  ...
+# Subtest: planted: a product name translated into Arabic
+ok 26 - planted: a product name translated into Arabic
+  ---
+  duration_ms: 0.162991
+  type: 'test'
+  ...
+# Subtest: the repository name is not a name form
+ok 27 - the repository name is not a name form
+  ---
+  duration_ms: 0.078914
+  type: 'test'
+  ...
+# Subtest: planted: a sign-up, price or start on a non-Marketing product
+ok 28 - planted: a sign-up, price or start on a non-Marketing product
+  ---
+  duration_ms: 0.549054
+  type: 'test'
+  ...
+# Subtest: planted: a per-product logo or icon file
+ok 29 - planted: a per-product logo or icon file
+  ---
+  duration_ms: 0.491128
+  type: 'test'
+  ...
+# Subtest: a planted file in a scanned folder fails the scan
+ok 30 - a planted file in a scanned folder fails the scan
+  ---
+  duration_ms: 5.230477
+  type: 'test'
+  ...
+# Subtest: the repository itself has no product-name fault
+ok 31 - the repository itself has no product-name fault
+  ---
+  duration_ms: 350.454091
+  type: 'test'
+  ...
+# Subtest: planted: Marketing not live, next, or its Start to Contact (4sx)
+ok 32 - planted: Marketing not live, next, or its Start to Contact (4sx)
+  ---
+  duration_ms: 0.322817
+  type: 'test'
+  ...
+# Subtest: planted: a product named in Arabic in a sentence about it
+ok 33 - planted: a product named in Arabic in a sentence about it
+  ---
+  duration_ms: 0.116682
+  type: 'test'
+  ...
+# Subtest: costs add up per order, step and service
+ok 34 - costs add up per order, step and service
+  ---
+  duration_ms: 2.525941
+  type: 'test'
+  ...
+# Subtest: a pending line closed by an answer is counted once
+ok 35 - a pending line closed by an answer is counted once
+  ---
+  duration_ms: 0.455573
+  type: 'test'
+  ...
+# Subtest: an unknown cost is listed, never priced as zero
+ok 36 - an unknown cost is listed, never priced as zero
+  ---
+  duration_ms: 0.823758
+  type: 'test'
+  ...
+# Subtest: usageDirs finds usage files and no others
+ok 37 - usageDirs finds usage files and no others
+  ---
+  duration_ms: 0.279844
+  type: 'test'
+  ...
+# Subtest: the report reads and never writes the jobs folder
+ok 38 - the report reads and never writes the jobs folder
+  ---
+  duration_ms: 0.441507
+  type: 'test'
+  ...
+# Subtest: a raw fetch in a listed seam is a gap with file and line
+ok 39 - a raw fetch in a listed seam is a gap with file and line
+  ---
+  duration_ms: 0.391558
+  type: 'test'
+  ...
+# Subtest: the three Claude API seams go through the gateway
+ok 40 - the three Claude API seams go through the gateway
+  ---
+  duration_ms: 120.537951
+  type: 'test'
+  ...
+# Subtest: orders are grouped by type, with a mean per order
+ok 41 - orders are grouped by type, with a mean per order
+  ---
+  duration_ms: 1.282866
+  type: 'test'
+  ...
+# Subtest: a price row carries its dated page
+ok 42 - a price row carries its dated page
+  ---
+  duration_ms: 0.2931
+  type: 'test'
+  ...
+# Subtest: every priced vendor has rows with a page and a date
+ok 43 - every priced vendor has rows with a page and a date
+  ---
+  duration_ms: 0.557305
+  type: 'test'
+  ...
+# Subtest: Telr is not a gap (4rj) and the Batches seam is metered
+ok 44 - Telr is not a gap (4rj) and the Batches seam is metered
+  ---
+  duration_ms: 92.952818
+  type: 'test'
+  ...
+# Subtest: the gateway import sits between statements, not inside one
+ok 45 - the gateway import sits between statements, not inside one
+  ---
+  duration_ms: 0.242026
+  type: 'test'
+  ...
+# premake refused picture: visual making is paused (picture); the lead lifts it on the owner's word
+# Subtest: the five steps run in order and the record is whole
+ok 46 - the five steps run in order and the record is whole
+  ---
+  duration_ms: 2.729673
+  type: 'test'
+  ...
+# Subtest: draft and review carry the same segments, with shas
+ok 47 - draft and review carry the same segments, with shas
+  ---
+  duration_ms: 0.62434
+  type: 'test'
+  ...
+# Subtest: a draft on a non-Sonnet model is refused
+ok 48 - a draft on a non-Sonnet model is refused
+  ---
+  duration_ms: 0.599566
+  type: 'test'
+  ...
+# Subtest: a review on a non-Opus model is refused
+ok 49 - a review on a non-Opus model is refused
+  ---
+  duration_ms: 0.551557
+  type: 'test'
+  ...
+# Subtest: the config's roles are Sonnet and Opus ids (the shipped file)
+ok 50 - the config's roles are Sonnet and Opus ids (the shipped file)
+  ---
+  duration_ms: 0.121942
+  type: 'test'
+  ...
+# Subtest: an unapplied adjustment blocks the final
+ok 51 - an unapplied adjustment blocks the final
+  ---
+  duration_ms: 0.781854
+  type: 'test'
+  ...
+# Subtest: a review without what, where or rule is refused
+ok 52 - a review without what, where or rule is refused
+  ---
+  duration_ms: 0.313635
+  type: 'test'
+  ...
+# Subtest: an empty review needs a reason per segment
+ok 53 - an empty review needs a reason per segment
+  ---
+  duration_ms: 0.542029
+  type: 'test'
+  ...
+# Subtest: a job with no service or no segment opens no pool
+ok 54 - a job with no service or no segment opens no pool
+  ---
+  duration_ms: 0.449332
+  type: 'test'
+  ...
+# Subtest: a kind outside the config is refused
+ok 55 - a kind outside the config is refused
+  ---
+  duration_ms: 0.364726
+  type: 'test'
+  ...
+# Subtest: an artefact without a whole record is refused at delivery
+ok 56 - an artefact without a whole record is refused at delivery
+  ---
+  duration_ms: 0.667307
+  type: 'test'
+  ...
+# Subtest: while the hold is on nothing becomes final (4ts)
+ok 57 - while the hold is on nothing becomes final (4ts)
+  ---
+  duration_ms: 0.539457
+  type: 'test'
+  ...
+# Subtest: the shipped config holds the review until the lead flips it
+ok 58 - the shipped config holds the review until the lead flips it
+  ---
+  duration_ms: 0.096388
+  type: 'test'
+  ...
+# Subtest: media: pre-make runs before any render, final renders the plan
+ok 59 - media: pre-make runs before any render, final renders the plan
+  ---
+  duration_ms: 1.814681
+  type: 'test'
+  ...
+# Subtest: the loop opens W-POOL's real pool when no stub is named
+ok 60 - the loop opens W-POOL's real pool when no stub is named
+  ---
+  duration_ms: 1925.742861
+  type: 'test'
+  ...
+# Subtest: a made picture's asset record names model, route and loop id
+ok 61 - a made picture's asset record names model, route and loop id
+  ---
+  duration_ms: 1.227252
+  type: 'test'
+  ...
+# Subtest: the real map, index and copies are current and sound
+ok 62 - the real map, index and copies are current and sound
+  ---
+  duration_ms: 4029.979032
+  type: 'test'
+  ...
+# Subtest: every service has the six segments, each with an entry
+ok 63 - every service has the six segments, each with an entry
+  ---
+  duration_ms: 3.653519
+  type: 'test'
+  ...
+# Subtest: planted: a knowledge file outside the map fails the check
+ok 64 - planted: a knowledge file outside the map fails the check
+  ---
+  duration_ms: 14.220983
+  type: 'test'
+  ...
+# Subtest: planted: a segment with no entry fails
+ok 65 - planted: a segment with no entry fails
+  ---
+  duration_ms: 8.22668
+  type: 'test'
+  ...
+# Subtest: planted: an empty segment fails unless it says why
+ok 66 - planted: an empty segment fails unless it says why
+  ---
+  duration_ms: 21.141821
+  type: 'test'
+  ...
+# Subtest: planted: a file in two segments of a service fails
+ok 67 - planted: a file in two segments of a service fails
+  ---
+  duration_ms: 7.681275
+  type: 'test'
+  ...
+# Subtest: planted: a copy that differs, or is missing, fails
+ok 68 - planted: a copy that differs, or is missing, fails
+  ---
+  duration_ms: 9.353789
+  type: 'test'
+  ...
+# Subtest: planted: a changed source makes its copies stale
+ok 69 - planted: a changed source makes its copies stale
+  ---
+  duration_ms: 10.150898
+  type: 'test'
+  ...
+# Subtest: a copy names its source and sha in its first lines
+ok 70 - a copy names its source and sha in its first lines
+  ---
+  duration_ms: 7.207893
+  type: 'test'
+  ...
+# Subtest: the top of the map stays small, and every call carries it
+ok 71 - the top of the map stays small, and every call carries it
+  ---
+  duration_ms: 1427.894992
+  type: 'test'
+  ...
+# Subtest: a call with no service is refused; so is an unknown one
+ok 72 - a call with no service is refused; so is an unknown one
+  ---
+  duration_ms: 8.866663
+  type: 'test'
+  ...
+# Subtest: same service, same prefix, whatever the role
+ok 73 - same service, same prefix, whatever the role
+  ---
+  duration_ms: 949.313492
+  type: 'test'
+  ...
+# Subtest: a read-back carries the website rules; two services both
+ok 74 - a read-back carries the website rules; two services both
+  ---
+  duration_ms: 859.12348
+  type: 'test'
+  ...
+# Subtest: a door never inlines a segment outside the call's rules
+ok 75 - a door never inlines a segment outside the call's rules
+  ---
+  duration_ms: 56.570358
+  type: 'test'
+  ...
+# Subtest: a rule dropped from a call is found
+ok 76 - a rule dropped from a call is found
+  ---
+  duration_ms: 298.996046
+  type: 'test'
+  ...
+# Subtest: every module of the door is mapped to a service
+ok 77 - every module of the door is mapped to a service
+  ---
+  duration_ms: 7.621486
+  type: 'test'
+  ...
+# Subtest: the loop's interface: segments with files, sha and text
+ok 78 - the loop's interface: segments with files, sha and text
+  ---
+  duration_ms: 21.034834
+  type: 'test'
+  ...
+# Subtest: search finds a planted term in a pack the role does not own
+ok 79 - search finds a planted term in a pack the role does not own
+  ---
+  duration_ms: 11.437172
+  type: 'test'
+  ...
+# Subtest: map levels: services, segments, files
+ok 80 - map levels: services, segments, files
+  ---
+  duration_ms: 32.906126
+  type: 'test'
+  ...
+# Subtest: map is built from the sources, not from a copy of them
+ok 81 - map is built from the sources, not from a copy of them
+  ---
+  duration_ms: 486.360721
+  type: 'test'
+  ...
+# Subtest: copies are a build product: open() rebuilds a missing service
+ok 82 - copies are a build product: open() rebuilds a missing service
+  ---
+  duration_ms: 11.397686
+  type: 'test'
+  ...
+# Subtest: pool/ is ignored by git, the map and the index are not
+ok 83 - pool/ is ignored by git, the map and the index are not
+  ---
+  duration_ms: 0.168444
+  type: 'test'
+  ...
+# Subtest: planted: a standard no rule names is an orphan, no catch-all
+ok 84 - planted: a standard no rule names is an orphan, no catch-all
+  ---
+  duration_ms: 12.154011
+  type: 'test'
+  ...
+# Subtest: JSON sources are copied byte for byte with a .pool sidecar
+ok 85 - JSON sources are copied byte for byte with a .pool sidecar
+  ---
+  duration_ms: 0.404194
+  type: 'test'
+  ...
+# Subtest: the rules segment lists mistakes, inlines the rest; the ledger digest rides in the order steps
+ok 86 - the rules segment lists mistakes, inlines the rest; the ledger digest rides in the order steps
+  ---
+  duration_ms: 20.255977
+  type: 'test'
+  ...
+# Subtest: a logo call carries the logo order steps whole: routes, rounds
+ok 87 - a logo call carries the logo order steps whole: routes, rounds
+  ---
+  duration_ms: 86.568718
+  type: 'test'
+  ...
+# Subtest: only the files a rule names are carried; the rest are listed
+ok 88 - only the files a rule names are carried; the rest are listed
+  ---
+  duration_ms: 51.92394
+  type: 'test'
+  ...
+# Subtest: a website-only rule item stays out of every other service
+ok 89 - a website-only rule item stays out of every other service
+  ---
+  duration_ms: 2423.289963
+  type: 'test'
+  ...
+# Subtest: planted: a scoped item is cut for other services, kept for its own
+ok 90 - planted: a scoped item is cut for other services, kept for its own
+  ---
+  duration_ms: 0.204094
+  type: 'test'
+  ...
+# Subtest: terms and passages
+ok 91 - terms and passages
+  ---
+  duration_ms: 0.610649
+  type: 'test'
+  ...
+# Subtest: retrieval: top passages of the service for the task, with ids
+ok 92 - retrieval: top passages of the service for the task, with ids
+  ---
+  duration_ms: 123.643809
+  type: 'test'
+  ...
+# Subtest: the passages ride the message and the record, never the system
+ok 93 - the passages ride the message and the record, never the system
+  ---
+  duration_ms: 136.598269
+  type: 'test'
+  ...
+# Subtest: pack scopes are dropped at the pool boundary; unknown refuses
+ok 94 - pack scopes are dropped at the pool boundary; unknown refuses
+  ---
+  duration_ms: 25.1662
+  type: 'test'
+  ...
+# Subtest: the loop's real pool takes pack scopes too, refuses unknown
+ok 95 - the loop's real pool takes pack scopes too, refuses unknown
+  ---
+  duration_ms: 15.888176
+  type: 'test'
+  ...
+# Subtest: every pack-scope id of org/services.json resolves or is ignored
+ok 96 - every pack-scope id of org/services.json resolves or is ignored
+  ---
+  duration_ms: 64.302278
+  type: 'test'
+  ...
+# Subtest: the readers find the lists (the test is not vacuous)
+ok 97 - the readers find the lists (the test is not vacuous)
+  ---
+  duration_ms: 0.624268
+  type: 'test'
+  ...
+# Subtest: the chat starts for the order service, not a fixed one
+ok 98 - the chat starts for the order service, not a fixed one
+  ---
+  duration_ms: 0.21771
+  type: 'test'
+  ...
+# Subtest: the chat page offers a start for every signup service
+ok 99 - the chat page offers a start for every signup service
+  ---
+  duration_ms: 0.143841
+  type: 'test'
+  ...
+# Subtest: website: chat entry in the service map
+ok 100 - website: chat entry in the service map
+  ---
+  duration_ms: 0.088147
+  type: 'test'
+  ...
+# Subtest: website: intake path
+ok 101 - website: intake path
+  ---
+  duration_ms: 0.122523
+  type: 'test'
+  ...
+# Subtest: website: not listed as coming only
+ok 102 - website: not listed as coming only
+  ---
+  duration_ms: 0.146495
+  type: 'test'
+  ...
+# Subtest: logo, cards, signatures, stamps: chat entry in the service map
+ok 103 - logo, cards, signatures, stamps: chat entry in the service map
+  ---
+  duration_ms: 0.05534
+  type: 'test'
+  ...
+# Subtest: logo, cards, signatures, stamps: intake path
+ok 104 - logo, cards, signatures, stamps: intake path
+  ---
+  duration_ms: 0.052177
+  type: 'test'
+  ...
+# Subtest: logo, cards, signatures, stamps: not listed as coming only
+ok 105 - logo, cards, signatures, stamps: not listed as coming only
+  ---
+  duration_ms: 0.218174
+  type: 'test'
+  ...
+# Subtest: social media content creation: chat entry in the service map
+ok 106 - social media content creation: chat entry in the service map
+  ---
+  duration_ms: 0.189962
+  type: 'test'
+  ...
+# Subtest: social media content creation: intake path
+ok 107 - social media content creation: intake path
+  ---
+  duration_ms: 0.0745
+  type: 'test'
+  ...
+# Subtest: social media content creation: not listed as coming only
+ok 108 - social media content creation: not listed as coming only
+  ---
+  duration_ms: 0.060255
+  type: 'test'
+  ...
+# Subtest: SEO, GEO and related: chat entry in the service map
+ok 109 - SEO, GEO and related: chat entry in the service map
+  ---
+  duration_ms: 0.031529
+  type: 'test'
+  ...
+# Subtest: SEO, GEO and related: intake path
+ok 110 - SEO, GEO and related: intake path
+  ---
+  duration_ms: 0.029739
+  type: 'test'
+  ...
+# Subtest: SEO, GEO and related: not listed as coming only
+ok 111 - SEO, GEO and related: not listed as coming only
+  ---
+  duration_ms: 0.038922
+  type: 'test'
+  ...
+# Subtest: social scheduling and campaigns: chat entry in the service map
+ok 112 - social scheduling and campaigns: chat entry in the service map
+  ---
+  duration_ms: 0.02762
+  type: 'test'
+  ...
+# Subtest: social scheduling and campaigns: intake path
+ok 113 - social scheduling and campaigns: intake path
+  ---
+  duration_ms: 0.99063
+  type: 'test'
+  ...
+# Subtest: social scheduling and campaigns: not listed as coming only
+ok 114 - social scheduling and campaigns: not listed as coming only
+  ---
+  duration_ms: 0.075517
+  type: 'test'
+  ...
+# usage refused: job INT-door: door refused: role "not-an-agent" is not a roster agent and has no alias in org/model-door.json
+# usage refused: job INT-door: door refused: the call names no service: every call opens the pool of its service first
+# Subtest: every roster agent assembles its packs and rules
+ok 115 - every roster agent assembles its packs and rules
+  ---
+  duration_ms: 3295.92421
+  type: 'test'
+  ...
+# Subtest: a design agent carries the UI bans, whole
+ok 116 - a design agent carries the UI bans, whole
+  ---
+  duration_ms: 35.755154
+  type: 'test'
+  ...
+# Subtest: a role that is not a roster agent is refused
+ok 117 - a role that is not a roster agent is refused
+  ---
+  duration_ms: 0.455201
+  type: 'test'
+  ...
+# Subtest: planted: a missing pack refuses the call
+ok 118 - planted: a missing pack refuses the call
+  ---
+  duration_ms: 76.423535
+  type: 'test'
+  ...
+# Subtest: planted: an empty pack card refuses the call
+ok 119 - planted: an empty pack card refuses the call
+  ---
+  duration_ms: 70.114202
+  type: 'test'
+  ...
+# Subtest: planted: an empty rules module refuses the call
+ok 120 - planted: an empty rules module refuses the call
+  ---
+  duration_ms: 1253.557251
+  type: 'test'
+  ...
+# Subtest: planted: a missing rules file refuses the call
+ok 121 - planted: a missing rules file refuses the call
+  ---
+  duration_ms: 1196.567348
+  type: 'test'
+  ...
+# Subtest: the scan finds no call site that bypasses the door
+ok 122 - the scan finds no call site that bypasses the door
+  ---
+  duration_ms: 304.516786
+  type: 'test'
+  ...
+# Subtest: planted: a raw call to a model host is named
+ok 123 - planted: a raw call to a model host is named
+  ---
+  duration_ms: 0.458022
+  type: 'test'
+  ...
+# Subtest: planted: a door call that never carries its knowledge
+ok 124 - planted: a door call that never carries its knowledge
+  ---
+  duration_ms: 0.341603
+  type: 'test'
+  ...
+# Subtest: a call files its agent, pack hashes and rules version
+ok 125 - a call files its agent, pack hashes and rules version
+  ---
+  duration_ms: 55.9847
+  type: 'test'
+  ...
+# Subtest: a call on an order files the brief's hash on its line
+ok 126 - a call on an order files the brief's hash on its line
+  ---
+  duration_ms: 50.773676
+  type: 'test'
+  ...
+# Subtest: a call with no roster role is refused, unsent and logged
+ok 127 - a call with no roster role is refused, unsent and logged
+  ---
+  duration_ms: 1.300527
+  type: 'test'
+  ...
+# Subtest: planted breach: an output that breaks a carried rule is stopped
+ok 128 - planted breach: an output that breaks a carried rule is stopped
+  ---
+  duration_ms: 46.018608
+  type: 'test'
+  ...
+# Subtest: a clean output passes the judge for its rules
+ok 129 - a clean output passes the judge for its rules
+  ---
+  duration_ms: 38.799769
+  type: 'test'
+  ...
+# Subtest: an HTTP model call carries the door's text in its system part
+ok 130 - an HTTP model call carries the door's text in its system part
+  ---
+  duration_ms: 62.207861
+  type: 'test'
+  ...
+# Subtest: every agent carries the same rule set, not a slice
+ok 131 - every agent carries the same rule set, not a slice
+  ---
+  duration_ms: 1264.931153
+  type: 'test'
+  ...
+# Subtest: planted: a rule module bound to some roles is a refused slice
+ok 132 - planted: a rule module bound to some roles is a refused slice
+  ---
+  duration_ms: 316.513326
+  type: 'test'
+  ...
+# Subtest: planted: no ui-bans module in the set is refused
+ok 133 - planted: no ui-bans module in the set is refused
+  ---
+  duration_ms: 297.245815
+  type: 'test'
+  ...
+# Subtest: a call on an order carries the signed brief in full
+ok 134 - a call on an order carries the signed brief in full
+  ---
+  duration_ms: 74.341031
+  type: 'test'
+  ...
+# Subtest: planted: an order with no brief refuses the call
+ok 135 - planted: an order with no brief refuses the call
+  ---
+  duration_ms: 21.118434
+  type: 'test'
+  ...
+# Subtest: planted: an unsigned brief refuses the call
+ok 136 - planted: an unsigned brief refuses the call
+  ---
+  duration_ms: 17.585295
+  type: 'test'
+  ...
+# Subtest: planted: a brief older than its latest amendment is refused
+ok 137 - planted: a brief older than its latest amendment is refused
+  ---
+  duration_ms: 18.458123
+  type: 'test'
+  ...
+# Subtest: a brief amended after signing changes the hash
+ok 138 - a brief amended after signing changes the hash
+  ---
+  duration_ms: 75.439732
+  type: 'test'
+  ...
+# Subtest: the expected standards are all present (W-K lands the rest)
+ok 139 - the expected standards are all present (W-K lands the rest)
+  ---
+  duration_ms: 0.179251
+  type: 'test'
+  ...
+# Subtest: planted: a model session outside the door is named
+ok 140 - planted: a model session outside the door is named
+  ---
+  duration_ms: 0.156935
+  type: 'test'
+  ...
+# Subtest: a call that makes the brief may go without one, and says so
+ok 141 - a call that makes the brief may go without one, and says so
+  ---
+  duration_ms: 60.581757
+  type: 'test'
+  ...
+# Subtest: no file in the repository, lab and scripts included, calls a fal or model host outside the gateway
+ok 142 - no file in the repository, lab and scripts included, calls a fal or model host outside the gateway
+  ---
+  duration_ms: 270.747659
+  type: 'test'
+  ...
+# Subtest: planted: a raw fal or Gemini call in lab or scripts is named
+ok 143 - planted: a raw fal or Gemini call in lab or scripts is named
+  ---
+  duration_ms: 0.235783
+  type: 'test'
+  ...
+# Subtest: fal without NODE_USE_ENV_PROXY is refused with a clear message
+ok 144 - fal without NODE_USE_ENV_PROXY is refused with a clear message
+  ---
+  duration_ms: 0.118713
+  type: 'test'
+  ...
+# Subtest: every chat agent and reader runs through the door
+ok 145 - every chat agent and reader runs through the door
+  ---
+  duration_ms: 0.303062
+  type: 'test'
+  ...
+# Subtest: planted: an SDK query outside the door is named
+ok 146 - planted: an SDK query outside the door is named
+  ---
+  duration_ms: 0.15274
+  type: 'test'
+  ...
+# Subtest: every expected standard is a module the door attaches
+ok 147 - every expected standard is a module the door attaches
+  ---
+  duration_ms: 3819.884633
+  type: 'test'
+  ...
+# Subtest: the rules prefix is byte-identical for every agent and call
+ok 148 - the rules prefix is byte-identical for every agent and call
+  ---
+  duration_ms: 1444.000631
+  type: 'test'
+  ...
+# Subtest: the rules come in the registry's order, every call
+ok 149 - the rules come in the registry's order, every call
+  ---
+  duration_ms: 50.099689
+  type: 'test'
+  ...
+# Subtest: the brief is the order's block after the pool and the packs
+ok 150 - the brief is the order's block after the pool and the packs
+  ---
+  duration_ms: 89.405763
+  type: 'test'
+  ...
+# Subtest: planted: a rules block that changes order between calls differs
+ok 151 - planted: a rules block that changes order between calls differs
+  ---
+  duration_ms: 1249.360985
+  type: 'test'
+  ...
+# Subtest: the system text puts the prefix first and the packs last
+ok 152 - the system text puts the prefix first and the packs last
+  ---
+  duration_ms: 55.462789
+  type: 'test'
+  ...
+# Subtest: a call with no service is refused before it runs
+ok 153 - a call with no service is refused before it runs
+  ---
+  duration_ms: 4.508249
+  type: 'test'
+  ...
+# Subtest: the usage line carries the pool record: services, shas
+ok 154 - the usage line carries the pool record: services, shas
+  ---
+  duration_ms: 78.767639
+  type: 'test'
+  ...
+# Subtest: planted: a usage context with no service is named by the scan
+ok 155 - planted: a usage context with no service is named by the scan
+  ---
+  duration_ms: 0.158984
+  type: 'test'
+  ...
+# Subtest: an entry is read from the clone: commit and hash recorded
+ok 156 - an entry is read from the clone: commit and hash recorded
+  ---
+  duration_ms: 10.685608
+  type: 'test'
+  ...
+# Subtest: planted: bad entries are refused
+ok 157 - planted: bad entries are refused
+  ---
+  duration_ms: 5.916222
+  type: 'test'
+  ...
+# Subtest: the door text carries the source, text only, names stripped
+ok 158 - the door text carries the source, text only, names stripped
+  ---
+  duration_ms: 9.108035
+  type: 'test'
+  ...
+# Subtest: planted: a changed file or a moved clone is refused
+ok 159 - planted: a changed file or a moved clone is refused
+  ---
+  duration_ms: 136.198539
+  type: 'test'
+  ...
+# Subtest: stripNames takes every listed name out
+ok 160 - stripNames takes every listed name out
+  ---
+  duration_ms: 0.261044
+  type: 'test'
+  ...
+# Subtest: a filed source adds the read-back fact; a page without it fails
+ok 161 - a filed source adds the read-back fact; a page without it fails
+  ---
+  duration_ms: 0.732348
+  type: 'test'
+  ...
+# Subtest: website: the file is valid and covers every rival and aspect
+ok 162 - website: the file is valid and covers every rival and aspect
+  ---
+  duration_ms: 12.139448
+  type: 'test'
+  ...
+# Subtest: logo: the file is valid and covers every rival and aspect
+ok 163 - logo: the file is valid and covers every rival and aspect
+  ---
+  duration_ms: 5.600355
+  type: 'test'
+  ...
+# Subtest: social-content: the file is valid and covers every rival and aspect
+ok 164 - social-content: the file is valid and covers every rival and aspect
+  ---
+  duration_ms: 2.271835
+  type: 'test'
+  ...
+# Subtest: seo-geo: the file is valid and covers every rival and aspect
+ok 165 - seo-geo: the file is valid and covers every rival and aspect
+  ---
+  duration_ms: 0.586103
+  type: 'test'
+  ...
+# Subtest: social-campaigns: the file is valid and covers every rival and aspect
+ok 166 - social-campaigns: the file is valid and covers every rival and aspect
+  ---
+  duration_ms: 1.636983
+  type: 'test'
+  ...
+# Subtest: the rivals include the filed sources and the 4iq and 4ip picks
+ok 167 - the rivals include the filed sources and the 4iq and 4ip picks
+  ---
+  duration_ms: 0.509429
+  type: 'test'
+  ...
+# Subtest: the gate refuses a service with an open row
+ok 168 - the gate refuses a service with an open row
+  ---
+  duration_ms: 5.996044
+  type: 'test'
+  ...
+# Subtest: the gate opens when every row is closed with proof
+ok 169 - the gate opens when every row is closed with proof
+  ---
+  duration_ms: 3.459318
+  type: 'test'
+  ...
+# Subtest: planted: one open row blocks an otherwise closed service
+ok 170 - planted: one open row blocks an otherwise closed service
+  ---
+  duration_ms: 1.082157
+  type: 'test'
+  ...
+# Subtest: planted: a missing aspect for a rival is named
+ok 171 - planted: a missing aspect for a rival is named
+  ---
+  duration_ms: 1.065508
+  type: 'test'
+  ...
+# Subtest: planted: closed without proof, or with a missing file
+ok 172 - planted: closed without proof, or with a missing file
+  ---
+  duration_ms: 2.529711
+  type: 'test'
+  ...
+# Subtest: planted: an exception must name 4so and a listed kind
+ok 173 - planted: an exception must name 4so and a listed kind
+  ---
+  duration_ms: 10.855502
+  type: 'test'
+  ...
+# Subtest: planted: an exception status without an exception, and back
+ok 174 - planted: an exception status without an exception, and back
+  ---
+  duration_ms: 5.502963
+  type: 'test'
+  ...
+# Subtest: planted: unknown rival, bad aspect, duplicate id, empty gap
+ok 175 - planted: unknown rival, bad aspect, duplicate id, empty gap
+  ---
+  duration_ms: 1.793415
+  type: 'test'
+  ...
+# Subtest: planted: both or neither of aspect and capability
+ok 176 - planted: both or neither of aspect and capability
+  ---
+  duration_ms: 0.938753
+  type: 'test'
+  ...
+# Subtest: text may be a list of lines; a list of non-text is refused
+ok 177 - text may be a list of lines; a list of non-text is refused
+  ---
+  duration_ms: 1.240046
+  type: 'test'
+  ...
+# Subtest: 4ti: no assistant or Figma app row is open or building
+ok 178 - 4ti: no assistant or Figma app row is open or building
+  ---
+  duration_ms: 4.103906
+  type: 'test'
+  ...
+# Subtest: planted 4ti: an open app row fails; the exception passes
+ok 179 - planted 4ti: an open app row fails; the exception passes
+  ---
+  duration_ms: 6.133261
+  type: 'test'
+  ...
+# Subtest: 4tj: no template row is open or building
+ok 180 - 4tj: no template row is open or building
+  ---
+  duration_ms: 2.091875
+  type: 'test'
+  ...
+# Subtest: planted 4tj: an open template row, or a wrong ledger, fails
+ok 181 - planted 4tj: an open template row, or a wrong ledger, fails
+  ---
+  duration_ms: 7.632844
+  type: 'test'
+  ...
+# Subtest: 4tk: no skipped row is open or building
+ok 182 - 4tk: no skipped row is open or building
+  ---
+  duration_ms: 1.952784
+  type: 'test'
+  ...
+# Subtest: planted 4tk: each skipped kind, and a client newsletter
+ok 183 - planted 4tk: each skipped kind, and a client newsletter
+  ---
+  duration_ms: 3.385454
+  type: 'test'
+  ...
+# Subtest: planted 4ti: other rows are not taken for apps
+ok 184 - planted 4ti: other rows are not taken for apps
+  ---
+  duration_ms: 0.128411
+  type: 'test'
+  ...
+# Subtest: docs/plan/rival-gaps.md is the generated index
+ok 185 - docs/plan/rival-gaps.md is the generated index
+  ---
+  duration_ms: 10.552979
+  type: 'test'
+  ...
+# Subtest: 4ue: the four owner exceptions pass, on those ids only
+ok 186 - 4ue: the four owner exceptions pass, on those ids only
+  ---
+  duration_ms: 1.810957
+  type: 'test'
+  ...
+# Subtest: planted 4ue: the ground on any other row is refused
+ok 187 - planted 4ue: the ground on any other row is refused
+  ---
+  duration_ms: 2.997505
+  type: 'test'
+  ...
+# Subtest: planted 4ue: a wrong kind on a listed id is refused
+ok 188 - planted 4ue: a wrong kind on a listed id is refused
+  ---
+  duration_ms: 2.423704
+  type: 'test'
+  ...
+# Subtest: 4dl: no tracked file carries a key pattern
+ok 189 - 4dl: no tracked file carries a key pattern
+  ---
+  duration_ms: 1420.89787
+  type: 'test'
+  ...
+# Subtest: 4dl: no real .env file is tracked
+ok 190 - 4dl: no real .env file is tracked
+  ---
+  duration_ms: 32.1359
+  type: 'test'
+  ...
+# Subtest: 4dl: the scan catches each key shape and spares fixtures
+ok 191 - 4dl: the scan catches each key shape and spares fixtures
+  ---
+  duration_ms: 0.376405
+  type: 'test'
+  ...
+1..191
+# tests 191
+# suites 0
+# pass 191
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 18131.123188

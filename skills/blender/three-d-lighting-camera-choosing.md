@@ -5,6 +5,10 @@ Verified: 2026-12-14.
 Read for: which light, lens and exposure to choose by brief. The settings
 and scripts are in [three-d-lighting-camera.md](three-d-lighting-camera.md).
 
+Fits: choosing which light, lens and exposure to use by brief.
+
+Not for: the settings and scripts, which are in three-d-lighting-camera.md.
+
 ## Choosing
 
 Deepened 2026-12-14.

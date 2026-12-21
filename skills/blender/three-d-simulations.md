@@ -9,6 +9,12 @@ rented machine. Procedural motion without physics is in
 three-d-geometry-nodes.md; rendering cost in
 render-engines-and-cost.md.
 
+Fits: a fabric draping over a product, a liquid pour, or particles such as
+dust, confetti and sparks, and the cost of baking them.
+
+Not for: procedural motion without physics, which is three-d-geometry-
+nodes.md.
+
 ## The key fact for cost: these run on the processor
 
 Cloth and particles ran with no graphics card present [S40]. A rented

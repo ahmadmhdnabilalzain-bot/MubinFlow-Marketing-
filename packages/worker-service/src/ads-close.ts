@@ -9,6 +9,7 @@ import {
 } from "./ads-core";
 import { RUN, readLast, type RunState } from "./ads-run";
 import { queueClientMessage } from "./client-messages";
+import { adsLine } from "./ads-lines";
 import type { Words } from "./ads-order-texts";
 import type { AdsPlatform, AdsPorts } from "./ads-ports";
 import type { JobEnv, JobRan } from "./jobs";
@@ -19,12 +20,7 @@ export type ClosedRecord = { at: string; paused: AdsPlatform[];
   read?: AdsPlatform[]; tries?: number };
 
 /** What the client hears when a closed order's ads are paused. */
-export const closedWords = (): Words => ({
-  en: "Your ads order is closed, so we paused every ad that was "
-    + "running. Nothing more is spent. Nothing starts again unless you "
-    + "ask us for a new one.",
-  ar: "تم إغلاق طلب الإعلانات، فأوقفنا كل إعلان كان يعمل. لن يُصرف "
-    + "أي مبلغ آخر. لن يبدأ شيء من جديد إلا إذا طلبتم منا طلباً جديداً." });
+export const closedWords = (): Words => adsLine("ads-close.closed");
 
 /** Pauses what still runs on one closed order, reads it a last time
  * and tells the client; null when the order is open, never started a

@@ -11,6 +11,7 @@ import crypto from 'node:crypto';
 import path from 'node:path';
 import { createRequire } from 'node:module';
 import { fileURLToPath } from 'node:url';
+import { storeLine } from './client-store.mjs';
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)),
   '..', '..');
@@ -82,9 +83,12 @@ function copyOf(ctx, r, id, x, y, arabic) {
   ctx.rotate(angle);
   ctx.textAlign = 'center';
   ctx.textBaseline = 'middle';
-  const line1 = arabic ? 'مبين فلو · معاينة' : 'MubinFlow · Concept preview';
-  ctx.font = `bold ${size}px ${arabic ? 'MarkArabic' : 'MarkLatin'}`;
-  if (arabic) ctx.direction = 'rtl';
+  // The Arabic mark shows once its group has a passing gate record.
+  const mark = storeLine('watermark.mark');
+  const line1 = arabic ? mark.ar : mark.en;
+  const rtl = arabic && mark.ar !== mark.en;
+  ctx.font = `bold ${size}px ${rtl ? 'MarkArabic' : 'MarkLatin'}`;
+  if (rtl) ctx.direction = 'rtl';
   const w = Math.max(ctx.measureText(line1).width, size * 9);
   texture(ctx, r, w * 1.15, size * 2.8);
   ctx.globalAlpha = alpha;

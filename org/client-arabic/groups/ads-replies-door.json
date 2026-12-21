@@ -1,0 +1,30 @@
+{
+  "en": {
+    "heldOne": [
+      "A message on your ads needs your own answer. ",
+      "We did not reply to it. Please read it and ",
+      "answer in your own words."
+    ],
+    "heldMany": [
+      "{n} messages on your ads need your own ",
+      "answer. We did not reply to them. Please read ",
+      "them and answer in your own words."
+    ],
+    "address": "Our address: {address}",
+    "hours": "Our hours: {hours}"
+  },
+  "ar": {
+    "heldOne": [
+      "هناك رسالة على إعلاناتكم تحتاج إلى ردكم ",
+      "الشخصي. لم نرد عليها. يرجى قراءتها والرد ",
+      "بكلماتكم."
+    ],
+    "heldMany": [
+      "هناك رسائل على إعلاناتكم تحتاج إلى ردكم الشخصي، ",
+      "وعددها {n}. لم نرد عليها. يرجى قراءتها والرد ",
+      "بكلماتكم."
+    ],
+    "address": "عنواننا: {address}",
+    "hours": "ساعات عملنا: {hours}"
+  }
+}

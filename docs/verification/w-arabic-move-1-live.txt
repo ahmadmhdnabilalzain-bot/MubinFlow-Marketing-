@@ -1,0 +1,12 @@
+W-ARABIC-MOVE n=1 live run, 2026-12-21: real renderers, language set to ar,
+groups not yet gated, so the client reads the English (LEDGER 4me).
+
+group shown in Arabic: {"site-forms":false,"site-booking":false,"site-blog":false,"site-shop":false,"fx-globe":false,"fx-tactile":false,"fx-webcam":false}
+FORM ar: Full name Email address Phone number Your message Leave this empty I agree that مخبز العرض may use my name, email address and phone number to reply to this enquiry and follow it up. I can ask them to stop at any time. Send (function(f){var r=function(){return window.crypto&&crypto.randomUUID?crypto.randomUUID():'f'+Date.now().to
+NOTICE ar spam: We could not accept this message.
+BOOKING ar: {"lang":"ar","dir":"rtl","subject":"We have your request","body":"Hello Huda,\n\nWe hold this time for you, and will confirm it shortly: Monday 21 December 2026, 09:00 - 09:30 UAE time (UTC+4)\n\nYou can already change or cancel it:\nChange: https://x/c\nCancel: https://x/x"}
+SHOP ar money: 45.05 AED
+SHOP ar checkout: Pay on the secure page Pay on the secure page Total: 45.05 AED Full name UAE mobile Emirate Dubai — Delivery 15.00 AED Delivery address Pay on the secure page Refund policy r
+GLOBE ar: Map of the UAE with pins and arcs between its emirates
+TACTILE ar: Hold Enter or press and hold for 2 seconds | Cancelled, hold for longer
+WEBCAM ar: Turn on camera | Your picture stays on this device. Nothing is recorded or sent.
