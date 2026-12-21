@@ -165,7 +165,7 @@ export async function marketingToolDocCheck(env: MarketingToolEnv,
   const shape: SubmitFault[] = p.success ? [] : p.error.issues.slice(0,
     MARKETING_DOC_ISSUES).map((x) => ({ code: "bad-input",
     message: marketingIssueText(x) }));
-  const body = raw.document["body"];
+  const body = (raw.document as { body?: unknown } | null)?.body;
   const artifact = run.step.artifact;
   const r = await ports.store.transaction(run.client,
     async (tx: MarketingStoreOps) => {

@@ -1,0 +1,112 @@
+W-CONVERGE: a gated step passes its gates in one submission (am-40)
+Branch claude/w-converge, from origin/claude/w-own-site-3. 2026-12-21.
+
+ROOT CAUSE
+1. The host's gates on a made document (tools/lib/concept-gates.mjs)
+   ran only after the agent's session had ended. The agent had no way
+   to run them on a draft, so it met each rule as a refusal.
+2. Inside a session, artifact_submit told faults a part at a time: the
+   shape faults eight at most, then each of its own checks alone, the
+   first one that failed. The run logs show it: the last run of
+   attempt 11 submitted 4 times and of attempt 12 5 times, a 60 to
+   75 KB document sent again each time, before any host gate ran.
+3. The gate rules were restated by hand in the task text, so a gate
+   and its words could differ (am-17, am-18, am-19, am-39 each
+   patched one). The reviewer was told none of the measured limits,
+   so a review could ask for a change a gate then refused.
+
+DESIGN
+- One list of gates a step, as data: tools/lib/gate-rules.mjs (any
+  made document) and tools/lib/gate-rules-concept.mjs (website-concept,
+  18 gates). Each gate: id, ledger rule, what it checks, its limits
+  (the code's own constants), its lists (read from the order), how its
+  refusal reads, and the function that runs it. conceptGateFaults and
+  make's pre-sign-off check now run that list and nothing else.
+- New agent tool artifact_check (contract, tool host, runner rules,
+  31 agent files regenerated). It takes the input of artifact_submit
+  and answers { clean, faults, stored: false }: every shape fault, the
+  tool's own checks, and the step's gates, in one answer. It writes
+  nothing and counts no revision. The host gives it the step's gates
+  (MarketingToolOptions.stepGates; registered by makeConcept and by
+  make for every other document).
+- artifact_submit and artifact_check share one function
+  (marketingSubmitFaults): the door, the terms, all twelve checks and
+  the status move. Submit now refuses with every fault at once; a
+  single fault reads as it always did. Shape faults of a submission
+  are told up to 60, not 8.
+- The maker's shared material and the reviewer's task carry the gate
+  text printed from the list (gateBrief). Every maker of a submitted
+  document is told to run artifact_check until clean, then submit.
+- No gate is loosened, removed or skipped. The replay reproduces the
+  host's own refusals of attempts 11 and 12 word for word (19 and 2).
+
+FILES
+packages/contract/src/marketing-tools.ts (artifact_check)
+packages/marketing/src/marketing/services/toolhost-docs-submit.ts
+packages/marketing/src/marketing/services/toolhost-submit-checks.ts
+packages/marketing/src/marketing/services/toolhost-shape.ts
+packages/marketing/src/marketing/services/toolhost.ts, -types.ts
+packages/runner/src/tool-rules.ts; agents/*/agent.md (generated)
+tools/lib/gate-rules.mjs, gate-rules-concept.mjs, concept-gates.mjs
+tools/lib/make-concept.mjs, make-concept-run.mjs, make-host.mjs
+tools/lib/make-text.mjs, visual-flow-make.mjs
+tools/converge-replay.mjs, tools/converge.test.mjs
+lab/w-converge/fixture/** (copy of the order, the files its gates
+read, the recorded submissions and refusals of attempts 11 and 12)
+lab/w-converge/replay.txt (the replay's output)
+org/mistakes-of-agents.json (am-40)
+
+REPLAY (no model call, no spend)
+node --import tsx tools/converge-replay.mjs
+Each recorded artifact_submit of the last run of attempts 11 and 12
+is sent to artifact_check on a fresh copy of the fixture.
+  recorded refusal reasons: 57
+  told by artifact_check before any submission: 57
+  documents stored by the check: 0
+Of the 57: 35 shape faults and 1 set-by-agent the tool refused over
+seven submissions, 19 host-gate reasons of attempt 11 and the 2
+headline-overlap reasons of attempt 12. Full lines: lab/w-converge/
+replay.txt.
+
+TESTS
+tools/converge.test.mjs: 6 pass (replay; every gate of every gated
+  step in the maker's and reviewer's text with each limit, list and
+  refusal; lists printed from the order; the text reaches maker and
+  reviewer; one list for make and the check tool; all faults in one
+  pass). tools/gate-lists-fed.test.mjs (am-39): 4 pass.
+packages/marketing vitest: 2963 pass, 0 fail. tsc: clean.
+packages/runner vitest: 303 pass, 1 fail (see below). tsc: clean.
+packages/contract vitest: 3799 pass, 1 fail (see below). tsc: clean.
+node tools/check-lines.mjs: line length ok.
+node --test tools/*.test.mjs: see the last lines of this file.
+
+NOT MINE, STILL RED
+- runner tests/tool-subsets.test.ts, the review-step ceiling:
+  "web-developer proposal-draft review: 33116 < 33000". It failed the
+  same way before the agent files held the new tool, and the tool is
+  not given to a review step. The maker ceiling (56000) holds with
+  the new tool; its description was cut to fit.
+- contract tests/marketing-floor-all.test.ts: "@zumadubai is in no
+  group" (org/visual-evidence.json, untouched here).
+
+NOT DONE, OR LEFT FOR THE LEAD
+- No live paid run (the brief keeps it for the lead). The proof is
+  the fixture replay through the real tool host and gate code.
+- The hand-written KEEP_NOTE in make-concept.mjs still stands beside
+  the generated gate text; it holds guidance that is not a gate. The
+  gates' own numbers now come only from the generated block.
+- The tool host's twelve checks are run by the check tool but are not
+  yet described as data in the task text (their rules sit in the
+  shape pack and the role skills).
+- Nothing forces the agent to call artifact_check before it submits;
+  the task tells it to. A host rule "no for-review submit without a
+  clean check of the same document" would close that, and is a
+  change of behaviour the lead should decide.
+- Each check and each submit still sends the whole document (60 to
+  75 KB). A submit that names an already checked draft would halve
+  the output of a clean run.
+- tools/concept-gates.mjs (the CLI on a stored submission) builds the
+  kept five without the wire's directions, so it reports idea faults
+  `make` does not. The replay applies the directions as make does.
+- independent review worker (docs/briefs/w-review.md) not run: the
+  lead assigns it.

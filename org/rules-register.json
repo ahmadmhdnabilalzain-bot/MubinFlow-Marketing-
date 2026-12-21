@@ -28080,6 +28080,73 @@
    "kinds": "social-content social-campaigns ugc-photo-video"
   },
   {
+   "id": "L-4xv",
+   "source": {
+    "ledger": "4xv",
+    "file": "LEDGER.md"
+   },
+   "words": [
+    "\"done for supabase\""
+   ],
+   "applies": [
+    "process"
+   ],
+   "check": "n/a",
+   "reasonKey": "fact",
+   "reason": [
+    "fact (ledger map): owner set the Supabase URL; nothing to ",
+    "build"
+   ],
+   "kinds": "all"
+  },
+  {
+   "id": "L-4xw",
+   "source": {
+    "ledger": "4xw",
+    "file": "LEDGER.md"
+   },
+   "words": [
+    "Lead, technical: the mubinflow.ae unit's spend cap rises ",
+    "from USD 55 to USD 70 (hard stop) for the council remake ",
+    "under 4xs-4xu; a council draft that breaks a shape limit ",
+    "or the ambition door gets one coded repair pass before it ",
+    "counts as a"
+   ],
+   "applies": [
+    "process"
+   ],
+   "check": "n/a",
+   "reasonKey": "fact",
+   "reason": [
+    "fact (ledger map): cap and repair pass set for one unit"
+   ],
+   "kinds": "all"
+  },
+  {
+   "id": "L-4xx",
+   "source": {
+    "ledger": "4xx",
+    "file": "LEDGER.md"
+   },
+   "words": [
+    "\"Remove the spending cap. I don't want the work to stop ",
+    "suddenly just because there's a cap and then we repeat ",
+    "things over and over again ... what's the solution? ... ",
+    "Are we gonna keep on doing attempts after attempts?\""
+   ],
+   "applies": [
+    "flow"
+   ],
+   "check": "review",
+   "reasonKey": "open",
+   "reason": [
+    "no code check fails on a breach yet (ledger map: partial). ",
+    "field-level repair for every concept gate fault council ",
+    "and concept runs resume from the last passed part"
+   ],
+   "kinds": "all"
+  },
+  {
    "id": "am-1",
    "source": {
     "ledger": "4pt",
@@ -28861,6 +28928,50 @@
     "tools/browser-fn.test.mjs"
    ],
    "kinds": "social-content social-campaigns ugc-photo-video"
+  },
+  {
+   "id": "am-39",
+   "source": {
+    "ledger": "4pt",
+    "file": "org/mistakes-of-agents.json"
+   },
+   "words": [
+    "The website-concept gate checks the order's sector-pattern ",
+    "list, but the maker's task said only \"one of the order's ",
+    "list\" and never printed it, so the creative director ",
+    "invented a pattern name and five concepts were refused ",
+    "(4xt)."
+   ],
+   "applies": [
+    "flow"
+   ],
+   "check": "code",
+   "evidence": [
+    "tools/gate-lists-fed.test.mjs"
+   ],
+   "kinds": "all"
+  },
+  {
+   "id": "am-40",
+   "source": {
+    "ledger": "4pt",
+    "file": "org/mistakes-of-agents.json"
+   },
+   "words": [
+    "An agent could not see a step's gates before it submitted: ",
+    "the host's gates ran only after its session ended and the ",
+    "tool told shape faults eight at a time, so the creative ",
+    "director learnt each rule by being refused for it (12 ",
+    "attempts; the last runs submitted 4 and 5 times each)."
+   ],
+   "applies": [
+    "flow"
+   ],
+   "check": "code",
+   "evidence": [
+    "tools/converge.test.mjs"
+   ],
+   "kinds": "all"
   }
  ]
 }

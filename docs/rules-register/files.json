@@ -24,12 +24,12 @@
   },
   {
    "id": "HANDOVER.md",
-   "rules": 4,
+   "rules": 2,
    "kinds": "all",
    "words": [
     "Rule 4uw: the lead pushes this file at least every 30 ",
-    "minutes while ⏎ refuses a missing ref (two silent ",
-    "non-merges caught). Website door"
+    "minutes while ⏎ (order mubinflow-ae-site); Arabic checked ",
+    "by a tool, never a person;"
    ],
    "check": "review",
    "reasonKey": "guidance",
@@ -30760,6 +30760,22 @@
    ]
   },
   {
+   "id": "packages/marketing/src/marketing/services/toolhost-shape.ts",
+   "rules": 3,
+   "kinds": "all",
+   "words": [
+    "// each field expects. Only paths and the schema's own ",
+    "words, never the ⏎ * repairs them in one revision, never ",
+    "eight at a time. */"
+   ],
+   "check": "review",
+   "reasonKey": "guidance",
+   "reason": [
+    "guidance to an agent: the door hands it over (tested), and ",
+    "whether the work obeys it is judged by the reviewers"
+   ]
+  },
+  {
    "id": [
     "packages/marketing/src/marketing/services/toolhost-site-",
     "rivals.ts"
@@ -30808,6 +30824,23 @@
      "packages/marketing/tests/marketing/services/p2-workspace",
      ".test.ts"
     ]
+   ]
+  },
+  {
+   "id": [
+    "packages/marketing/src/marketing/services/toolhost-submi",
+    "t-checks.ts"
+   ],
+   "rules": 1,
+   "kinds": "all",
+   "words": [
+    "// gathered, so a refusal never names one check at a time."
+   ],
+   "check": "review",
+   "reasonKey": "guidance",
+   "reason": [
+    "guidance to an agent: the door hands it over (tested), and ",
+    "whether the work obeys it is judged by the reviewers"
    ]
   },
   {
@@ -30974,12 +31007,11 @@
   },
   {
    "id": "packages/marketing/src/marketing/services/toolhost.ts",
-   "rules": 3,
+   "rules": 1,
    "kinds": "all",
    "words": [
     "// client and the task from the run, never from the input; ",
-    "it parses ⏎ /** What one issue says. A list of unknown ",
-    "keys is only counted, never"
+    "it parses"
    ],
    "check": "code",
    "evidence": [

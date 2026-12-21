@@ -1,0 +1,67 @@
+attempt 11, submission 1 (refused by the tool): artifact_check tells 82 fault(s), stores 0
+  CAUGHT  document.body.sourcesRead.0.cited: Too big: expected string to have <=300 characters
+  CAUGHT  document.body.landingConcepts.0.layout.0: Too big: expected string to have <=80 characters
+  CAUGHT  document.body.landingConcepts.0.layout.4: Too big: expected string to have <=80 characters
+  CAUGHT  document.body.landingConcepts.0.layout.5: Too big: expected string to have <=80 characters
+  CAUGHT  document.body.landingConcepts.0.layout.6: Too big: expected string to have <=80 characters
+  CAUGHT  document.body.landingConcepts.0.layout.7: Too big: expected string to have <=80 characters
+  CAUGHT  document.body.landingConcepts.0.layout.8: Too big: expected string to have <=80 characters
+  CAUGHT  document.body.landingConcepts.0.layout.9: Too big: expected string to have <=80 characters
+attempt 11, submission 2 (refused by the tool): artifact_check tells 29 fault(s), stores 0
+  CAUGHT  document.body.landingConcepts.0.type.scale: Too big: expected string to have <=200 characters
+  CAUGHT  document.body.landingConcepts.0.heroTreatment: Too big: expected string to have <=400 characters
+  CAUGHT  document.body.landingConcepts.0.productAndWork: Too big: expected string to have <=400 characters
+  CAUGHT  document.body.landingConcepts.1.lookAndFeel: Too big: expected string to have <=400 characters
+  CAUGHT  document.body.landingConcepts.1.heroTreatment: Too big: expected string to have <=400 characters
+  CAUGHT  document.body.landingConcepts.1.productAndWork: Too big: expected string to have <=400 characters
+  CAUGHT  document.body.landingConcepts.2.heroTreatment: Too big: expected string to have <=400 characters
+attempt 11, submission 3 (refused by the tool): artifact_check tells 21 fault(s), stores 0
+  CAUGHT  document.body.landingConcepts.0.pagePicture.prompt: Too big: expected string to have <=2000 characters
+  CAUGHT  document.body.landingConcepts.1.pagePicture.prompt: Too big: expected string to have <=2000 characters
+attempt 11, submission 4 (stored, then refused by the host gates): artifact_check tells 19 fault(s), stores 0
+  CAUGHT  concept council-4: logo is not the council's; it is kept as given
+  CAUGHT  concept council-6: lookAndFeel differs from the council's and is not listed in `corrections` (field, was, now, rule)
+  CAUGHT  concept council-6: heroTreatment differs from the council's and is not listed in `corrections` (field, was, now, rule)
+  CAUGHT  concept council-6: productAndWork differs from the council's and is not listed in `corrections` (field, was, now, rule)
+  CAUGHT  concept council-6: rejectedWhy differs from the council's and is not listed in `corrections` (field, was, now, rule)
+  CAUGHT  concept council-1: layout names no language switch; the signed brief has english and arabic
+  CAUGHT  concept council-2: layout names no language switch; the signed brief has english and arabic
+  CAUGHT  concept council-3: layout names no language switch; the signed brief has english and arabic
+  CAUGHT  concept council-4: layout names no language switch; the signed brief has english and arabic
+  CAUGHT  concept council-5: layout names no language switch; the signed brief has english and arabic
+  CAUGHT  concept council-1: the concept rests on one product's features (MubinFlow - Insurance Brokers); it must present the whole offer (4xr)
+  CAUGHT  concept council-2: a feature of MubinFlow - Insurance Brokers is claimed for the family: "One line runs through your company's work in MubinFlow: the 
+  CAUGHT  concept council-3: a note rests on one product's feature (MubinFlow - Insurance Brokers) without naming it: "A photoreal render of eight objects on on
+  CAUGHT  concept council-3: a note rests on one product's feature (MubinFlow - Insurance Brokers) without naming it: "The real client-home screen, the customer
+  CAUGHT  concept council-1: "Software platform suite: one all-in-one system per sector" is not one of the sector patterns: suite-first, industry-led, product-c
+  CAUGHT  concept council-2: "Software platform suite: one all-in-one system per sector" is not one of the sector patterns: suite-first, industry-led, product-c
+  CAUGHT  concept council-3: "Software platform suite: one all-in-one system per sector" is not one of the sector patterns: suite-first, industry-led, product-c
+  CAUGHT  concept council-4: "Software platform suite: one all-in-one system per sector" is not one of the sector patterns: suite-first, industry-led, product-c
+  CAUGHT  concept council-5: "Software platform suite: one all-in-one system per sector" is not one of the sector patterns: suite-first, industry-led, product-c
+attempt 12, submission 1 (refused by the tool): artifact_check tells 63 fault(s), stores 0
+  CAUGHT  document.envelope.answers.0.done: Too big: expected string to have <=300 characters
+  CAUGHT  document.envelope.answers.2.done: Too big: expected string to have <=300 characters
+  CAUGHT  document.envelope.answers.0.done: Too big: expected string to have <=300 characters
+  CAUGHT  document.envelope.answers.2.done: Too big: expected string to have <=300 characters
+  CAUGHT  document.body.theIdea.bigIdea: Too big: expected string to have <=600 characters
+  CAUGHT  document.body.lessonsShown: Too big: expected array to have <=5 items
+  CAUGHT  document.body.landingConcepts.0.layout.0: Too big: expected string to have <=80 characters
+attempt 12, submission 2 (refused by the tool): artifact_check tells 18 fault(s), stores 0
+  CAUGHT  document.body.lessonsShown.4: Too big: expected string to have <=40 characters
+  CAUGHT  document.body.landingConcepts.0.productAndWork: Too big: expected string to have <=400 characters
+  CAUGHT  document.body.landingConcepts.1.productAndWork: Too big: expected string to have <=400 characters
+  CAUGHT  document.body.landingConcepts.2.heroTreatment: Too big: expected string to have <=400 characters
+  CAUGHT  document.body.landingConcepts.2.productAndWork: Too big: expected string to have <=400 characters
+  CAUGHT  document.body.landingConcepts.3.layout.0: Too big: expected string to have <=80 characters
+  CAUGHT  document.body.landingConcepts.3.layout.9: Too big: expected string to have <=80 characters
+attempt 12, submission 3 (refused by the tool): artifact_check tells 7 fault(s), stores 0
+  CAUGHT  document.body.landingConcepts.3.message: Too big: expected string to have <=200 characters
+  CAUGHT  document.body.landingConcepts.3.lookAndFeel: Too big: expected string to have <=400 characters
+  CAUGHT  document.body.landingConcepts.3.productAndWork: Too big: expected string to have <=400 characters
+  CAUGHT  document.body.landingConcepts.4.heroTreatment: Too big: expected string to have <=400 characters
+attempt 12, submission 4 (refused by the tool): artifact_check tells 3 fault(s), stores 0
+  CAUGHT  an agent sets no decision, ledger, count of returns or list of changed sections
+attempt 12, submission 5 (stored, then refused by the host gates): artifact_check tells 2 fault(s), stores 0
+  CAUGHT  concept council-4: headline is not the council's idea (shares 33% of its words, 60% is the floor); tighten the wording, keep the idea
+  CAUGHT  concept council-5: headline is not the council's idea (shares 25% of its words, 60% is the floor); tighten the wording, keep the idea
+recorded refusal reasons: 57; told by artifact_check before any submission: 57; documents stored by the check: 0

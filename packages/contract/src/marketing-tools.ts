@@ -163,7 +163,7 @@ export type MarketingArtifactSubmitInput =
  * `artifact_submit`, taken loosely so that the host can tell every
  * fault of its shape with every other fault, in one answer. */
 export const MarketingArtifactCheckInput = z.strictObject({
-  document: z.record(z.string(), z.unknown()),
+  document: z.unknown(),
   as: SubmitAs,
 });
 export type MarketingArtifactCheckInput =
@@ -339,12 +339,8 @@ export const MARKETING_TOOLS = {
   artifact_submit: { input: MarketingArtifactSubmitInput,
     description: "Store your document as a draft, or put it in review." },
   artifact_check: { input: MarketingArtifactCheckInput,
-    description: "Check a document before you submit it: the same input "
-      + "as `artifact_submit` (`document` with its `envelope` and "
-      + "`body`, and `as`), run through the same checks and your "
-      + "step's own gates. It answers with every fault at once, stores "
-      + "nothing and counts no revision. Run it until `clean` is true, "
-      + "then submit that same document." },
+    description: "Dry run of `artifact_submit` (same input): all "
+      + "faults; stores nothing." },
   review_record: { input: MarketingReviewRecordInput,
     description: "Record your verdict on a version you review." },
   signoff_decide: { input: MarketingSignoffDecideInput,

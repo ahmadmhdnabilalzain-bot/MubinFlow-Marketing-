@@ -328,7 +328,8 @@ test('the real files carry the tools and no shell', () => {
     const text = fs.readFileSync(path.join(dir, id, 'agent.md'), 'utf8');
     const names = [...text.matchAll(/^ {4}name: (\w+)$/gm)].map((m) => m[1]);
     assert.deepEqual(names.sort(), ['ad_build', 'ad_math', 'alarm_answer',
-      'artifact_read', 'artifact_submit', 'brand_kit', 'comment_moderate',
+      'artifact_check', 'artifact_read', 'artifact_submit', 'brand_kit',
+      'comment_moderate',
       'consult', 'consult_answer', 'escalate', 'film_finish', 'hour_to_post',
       'intake_read', 'learning_note', 'lesson_decide', 'lesson_list',
       'lesson_propose',
