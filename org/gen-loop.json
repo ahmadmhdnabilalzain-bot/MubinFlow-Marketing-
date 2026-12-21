@@ -81,6 +81,16 @@
    },
    {
     "order": "mubinflow-ae-site",
+    "artifact": "website-brief",
+    "version": 2,
+    "agent": "operations-manager",
+    "lifted_by": "owner",
+    "date": "2026-12-21",
+    "ledger": "4yq",
+    "words": "allow all"
+   },
+   {
+    "order": "mubinflow-ae-site",
     "artifact": "measurement-plan",
     "version": 1,
     "agent": "account-manager",

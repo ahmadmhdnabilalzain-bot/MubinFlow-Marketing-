@@ -32,7 +32,7 @@ test('only the order\'s own domain is read', async () => {
   assert.match((await entry({}, {}, {})).why.join(), /no domain/);
 });
 
-test('marks go, words stay; markup is plain text', () => {
+test('marks go, words stay; markup is plain text', async () => {
   assert.equal(plainText('## A\n\n**Bold** [a link](https://x.y) 1\\. z'),
     '## A\n\nBold a link 1. z');
 });
@@ -77,7 +77,7 @@ test('English only: no translation; the Arabic site links the English',
       /no Arabic original/);
     assert.ok(!ctx.calls.some((c) => c.includes('privacy')));
     valid('website-copy', document);
-    assert.equal(websiteBrief(ORDER, facts).document.body.pages[1]
+    assert.equal((await websiteBrief(ORDER, facts)).document.body.pages[1]
       .priority, 'must');
   });
 
@@ -87,7 +87,7 @@ test('the writers are not sent the legal text', async () => {
     legal: { privacy: { en: BODY, ar: AR } } }), /We keep what/);
 });
 
-test('invisible direction marks go; the document takes the text', () => {
+test('invisible direction marks go; the document takes the text', async () => {
   assert.equal(plainText('آخر تحديث: \u20683\u2069 ديسمبر\u200f.'),
     'آخر تحديث: 3 ديسمبر\u200f.');
 });

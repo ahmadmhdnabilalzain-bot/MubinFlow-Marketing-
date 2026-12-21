@@ -9,7 +9,7 @@ import { standInSeat, reviewingSession } from './standins.mjs';
 import { conceptStandIn } from './concept-standin.mjs';
 import { makeDispatch } from '../../../tools/lib/visual-flow-make.mjs';
 import { loopConfig } from '../../../tools/lib/gen-loop-config.mjs';
-import { factsOf } from '../../../tools/lib/site-facts.mjs';
+import { nextVersion, openOf } from './store.mjs';
 import { standInPageGate } from '../../../tools/lib/site-arabic-gate.mjs';
 import { main, needsOf } from '../../../tools/visual-flow.mjs';
 
@@ -42,8 +42,10 @@ function loop(lifted) {
     order: 'mubinflow-ae-site', version: 1, date: '2026-12-21',
     ...quoted() });
   const { SIGNER } = loop.frame;
-  return { ...cfg, reviewHold: { ...cfg.reviewHold, lifts:
-    lifted ? Object.entries(SIGNER).map(([a, s]) => entry(a, s)) : [] } };
+  const rows = Object.entries(SIGNER).flatMap(([a, s]) => [1, 2]
+    .map((version) => ({ ...entry(a, s), version })));
+  return { ...cfg, reviewHold: { ...cfg.reviewHold,
+    lifts: lifted ? rows : [] } };
 }
 
 if (cmd === 'concept') {
@@ -60,8 +62,9 @@ if (cmd === 'concept') {
     { read, write, needsOf, agents, root, seat: standInSeat(seats,
         mode === 'crash' ? 'website-copy-contact-ar' : null),
       pageGate: standInPageGate, loop: loop(mode !== 'held'),
-      session: reviewingSession(order.client,
-        { artifact, version: 1 }, acts) });
+      session: reviewingSession(order.client, { artifact,
+        version: nextVersion(file, artifact),
+        open: (by, kind) => openOf(file, artifact, by, kind) }, acts) });
   console.log(`seat calls: ${seats.length}; agent runs: ${
     acts.join(', ') || 'none'}`);
   fs.appendFileSync(seatsFile, `${seats.join('\n')}\n`);

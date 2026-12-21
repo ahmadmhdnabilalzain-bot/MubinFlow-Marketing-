@@ -8,11 +8,15 @@ import { docOf, runStep, specOf } from './make-util.mjs';
 import { PRODUCER, REVIEWERS, SIGNER } from './site-doc-frame.mjs';
 import { taskOf } from './make-host.mjs';
 
-export async function submitBuilt(w, artifact, document, base) {
+export async function submitBuilt(w, artifact, document, base,
+  returned = null) {
   const agent = PRODUCER[artifact];
-  const step = { kind: 'start', artifact, version: 1, by: agent };
-  const task = await taskOf(w, specOf(w, base, { agent, kind: 'start',
-    artifact, version: 1, builtFrom: document.envelope.builtFrom }), step);
+  // a returned version is answered: the store's `submit` step
+  const at = { kind: returned ? 'submit' : 'start',
+    version: returned ?? 1 };
+  const step = { ...at, artifact, by: agent };
+  const task = await taskOf(w, specOf(w, base, { agent, artifact, ...at,
+    builtFrom: document.envelope.builtFrom }), step);
   const tools = w.tools.forRun({ client: w.client, agent, task, step });
   const input = { as: 'for-review', document };
   const checked = await tools.call('artifact_check', input);
