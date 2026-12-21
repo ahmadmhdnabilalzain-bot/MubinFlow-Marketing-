@@ -27115,6 +27115,52 @@
    "kinds": "all"
   },
   {
+   "id": "L-4wi",
+   "source": {
+    "ledger": "4wi",
+    "file": "LEDGER.md"
+   },
+   "words": [
+    "\"We have to be able to create up to 1 minute reels. ",
+    "Standard is 30-45 seconds but in few cases maybe we will ",
+    "reach 1 minute\""
+   ],
+   "applies": [
+    "flow"
+   ],
+   "check": "review",
+   "reasonKey": "open",
+   "reason": [
+    "no code check fails on a breach yet (ledger map: partial). ",
+    "Reel films up to 60 s (standard 30-45 s) through the film ",
+    "ask, spend capped and shown before making."
+   ],
+   "kinds": "all"
+  },
+  {
+   "id": "L-4wj",
+   "source": {
+    "ledger": "4wj",
+    "file": "LEDGER.md"
+   },
+   "words": [
+    "\"who set the repo size rule? 16.8 mb video file is ",
+    "nothing. We should he able to go even for 500 mb video ",
+    "files\""
+   ],
+   "applies": [
+    "process"
+   ],
+   "check": "review",
+   "reasonKey": "open",
+   "reason": [
+    "no code check fails on a breach yet (ledger map: partial). ",
+    "Client media files of 500 MB and more: streamed to ",
+    "storage, a test with a generated file over 500 MB."
+   ],
+   "kinds": "all"
+  },
+  {
    "id": "am-1",
    "source": {
     "ledger": "4pt",

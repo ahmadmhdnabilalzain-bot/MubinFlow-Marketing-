@@ -2686,6 +2686,14 @@
    "why": "a fact entry, not a rule: for the lead (4ut)"
   },
   {
+   "file": "docs/ledger/rules-in-force.md",
+   "item": "- 4wj:",
+   "services": [
+    "lead"
+   ],
+   "why": "the lead's conduct or the repository (4ut)"
+  },
+  {
    "file": "docs/standards/product-policy-2.md",
    "item": "#### `pause-own-social-schedule-and-replies`",
    "services": [
@@ -10844,25 +10852,6 @@
    "byName": true
   },
   {
-   "match": "skills/video-editing/SKILL.md",
-   "services": [
-    "ugc-photo-video",
-    "social-content",
-    "social-campaigns"
-   ],
-   "byName": true,
-   "in": {
-    "social-content": {
-     "segment": "studies",
-     "inline": false
-    },
-    "social-campaigns": {
-     "segment": "studies",
-     "inline": false
-    }
-   }
-  },
-  {
    "match": "skills/video-editing/arabic-titles.md",
    "services": [
     "ugc-photo-video"
@@ -12161,7 +12150,27 @@
      "inline": false
     },
     "social-campaigns": {
-     "segment": "craft"
+     "segment": "studies",
+     "inline": false
+    }
+   }
+  },
+  {
+   "match": "skills/video-editing/SKILL.md",
+   "services": [
+    "ugc-photo-video",
+    "social-content",
+    "social-campaigns"
+   ],
+   "byName": true,
+   "in": {
+    "social-content": {
+     "segment": "studies",
+     "inline": false
+    },
+    "social-campaigns": {
+     "segment": "studies",
+     "inline": false
     }
    }
   }

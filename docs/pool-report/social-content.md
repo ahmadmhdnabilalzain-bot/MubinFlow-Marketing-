@@ -6,32 +6,37 @@ measured.
 
 ## What was upgraded (from git)
 
-104 commits touched the pool's map, scope, cards or door in the last day:
+112 commits touched the pool's map, scope, cards or door in the last day:
+- Merge signage, packaging, naming, seo-weekly, mockup-still, image-look,
+  card-fix; regenerate
+- Build parity-relight-order: tri light, light prop on the order, depth bake
+- Re-ingest the caption-craft note on the merged base
+- Build parity-stack-layers: video and 3D scene layers in a stack, with
+  effects
+- Build parity-mark-3d: a client's SVG mark extruded to a model on a turning
+  stage
 - Build parity-image-look: any of the 84 looks on a picture of the order
 - Build parity-mockup-still: the client's picture printed on a mockup recipe
 - Card fidelity: 65 clauses carried, 41 left under the website digest limit
+- Ingest the reframe note for social-campaigns
+- Add the reframe and beat-cuts craft note, ingested for social-content and
+  social-campaigns
 - Regenerate pool ingests after the merge
-- Serve the pace and export reviews to social content as well
-- Adopt pace review, export review and transition timings
-- Build parity-particle-path: particles form an SVG path of the client's mark
-- Build parity-video-fx-extra: motion blur and CRT on a clip
-- Card fidelity: cards carry the dropped clauses; noise list; supersedes rows
-- Pool checks: card fidelity, superseded rules, token-true door sizes
-- Regenerate after fix-ui-bans-orders
-- Record the proposal-draft pool ingests
+- Parity audit web-b and web-c; strike marks, page keys and sticker corner
+  reach orders
 
-Ingest journal: 31 ingests on 2026-12-20, 2026-12-21.
+Ingest journal: 39 ingests on 2026-12-20, 2026-12-21.
 
 ## What it includes
 
-4448 sources, 24562 KB.
+4451 sources, 24581 KB.
 
 | segment | sources | size |
 | --- | --- | --- |
-| rules | 30 | 235 KB |
-| craft | 1559 | 10047 KB |
+| rules | 30 | 236 KB |
+| craft | 1560 | 10053 KB |
 | taste | 76 | 224 KB |
-| studies | 2502 | 12487 KB |
+| studies | 2504 | 12499 KB |
 | review-bar | 233 | 1231 KB |
 | order-steps | 48 | 337 KB |
 
@@ -45,7 +50,7 @@ Ingest journal: 31 ingests on 2026-12-20, 2026-12-21.
 ## Common knowledge copied into it
 
 1776 sources (10532 KB) are common to every service and copied into this one;
-2360 (12411 KB) are shared with some services; 312 (1631 KB) are this
+2363 (12430 KB) are shared with some services; 312 (1631 KB) are this
 service's own.
 - docs/standards/judge-standards.md (146 KB)
 - skills/measurement/sources.md (124 KB)
@@ -65,11 +70,11 @@ cached prefix; a seat with a shell may open a segment or read a source.
 
 | step | size | tokens (about) |
 | --- | --- | --- |
-| make | 402 KB | 102987 |
-| review | 245 KB | 62780 |
-| plan | 210 KB | 53829 |
-| study | 530 KB | 135634 |
-| all | 204 KB | 52284 |
+| make | 403 KB | 103279 |
+| review | 246 KB | 63035 |
+| plan | 211 KB | 54085 |
+| study | 531 KB | 135950 |
+| all | 205 KB | 52540 |
 
 - make opens: rules, craft, taste
 - review opens: rules, review-bar, taste
@@ -100,7 +105,7 @@ Left out of the pool on purpose:
 
 | part | characters | tokens (about) |
 | --- | --- | --- |
-| stable door prefix (cached) | 401478 | 100370 |
+| stable door prefix (cached) | 402501 | 100625 |
 | pack list after it | 462 | 116 |
 
 By size, 93.6 per cent of a call is the stable prefix, which a warm call reads

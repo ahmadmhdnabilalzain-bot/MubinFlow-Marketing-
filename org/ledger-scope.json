@@ -856,7 +856,13 @@
    "ugc-photo-video"
   ],
   "4wg": "lead",
-  "4wh": "lead"
+  "4wh": "lead",
+  "4wi": [
+   "social-content",
+   "social-campaigns",
+   "ugc-photo-video"
+  ],
+  "4wj": "all"
  },
  "card": {
   "3g": [

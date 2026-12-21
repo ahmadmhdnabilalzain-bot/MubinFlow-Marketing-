@@ -5,19 +5,24 @@ token is counted as four characters unless a line says it was measured.
 
 ## What was upgraded (from git)
 
-104 commits touched the pool's map, scope, cards or door in the last day:
+112 commits touched the pool's map, scope, cards or door in the last day:
+- Merge signage, packaging, naming, seo-weekly, mockup-still, image-look,
+  card-fix; regenerate
+- Build parity-relight-order: tri light, light prop on the order, depth bake
+- Re-ingest the caption-craft note on the merged base
+- Build parity-stack-layers: video and 3D scene layers in a stack, with
+  effects
+- Build parity-mark-3d: a client's SVG mark extruded to a model on a turning
+  stage
 - Build parity-image-look: any of the 84 looks on a picture of the order
 - Build parity-mockup-still: the client's picture printed on a mockup recipe
 - Card fidelity: 65 clauses carried, 41 left under the website digest limit
+- Ingest the reframe note for social-campaigns
+- Add the reframe and beat-cuts craft note, ingested for social-content and
+  social-campaigns
 - Regenerate pool ingests after the merge
-- Serve the pace and export reviews to social content as well
-- Adopt pace review, export review and transition timings
-- Build parity-particle-path: particles form an SVG path of the client's mark
-- Build parity-video-fx-extra: motion blur and CRT on a clip
-- Card fidelity: cards carry the dropped clauses; noise list; supersedes rows
-- Pool checks: card fidelity, superseded rules, token-true door sizes
-- Regenerate after fix-ui-bans-orders
-- Record the proposal-draft pool ingests
+- Parity audit web-b and web-c; strike marks, page keys and sticker corner
+  reach orders
 
 Ingest journal: 12 ingests on 2026-12-20, 2026-12-21.
 
