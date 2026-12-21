@@ -345,62 +345,6 @@
       "read": true,
       "summary": "Sahra Demo Insurance Brokers Hide amounts Switch view Sign out Overview | Group medical | Fleet | Property | Claims | Invoices and payments | Documents | Messages Welcome, Noura Al Ketbi Harbour Demo Logistics LLC, HR and Administration Manager Policies in force | Invoices due | Open requests | Staff medical claims 2 | 1 | 0 | 0 Quick actions Add a joiner Add a new member to the group medical policy. Add a vehicle Add a vehicle to the fleet policy. Pay Card, wallet or instalments (demo). Quote a new fleet Request a quotation for more vehicles. Quote group medical Request a quotation for staff health cover. Quote property Request a quotation for offices, shops, warehouses or factories. Your policies Ask",
       "at": "2026-12-18T07:30:29.351Z"
-    },
-    {
-      "name": "marketing-dashboard.png",
-      "ref": "docs/briefs/site-v3-client/screens/marketing/marketing-dashboard.png",
-      "read": true,
-      "summary": "Client dashboard: Where the order is, what waits for the client, and the way on. Example: demo with fictional data.",
-      "at": "2026-12-21T21:07:11.925Z"
-    },
-    {
-      "name": "marketing-dashboard-ar.png",
-      "ref": "docs/briefs/site-v3-client/screens/marketing/marketing-dashboard-ar.png",
-      "read": true,
-      "summary": "Client dashboard (Arabic): The same dashboard in Arabic, right to left. Example: demo with fictional data.",
-      "at": "2026-12-21T21:07:11.925Z"
-    },
-    {
-      "name": "marketing-order-timeline.png",
-      "ref": "docs/briefs/site-v3-client/screens/marketing/marketing-order-timeline.png",
-      "read": true,
-      "summary": "Order timeline: A website order, paid to live, with its private preview link. Example: demo with fictional data.",
-      "at": "2026-12-21T21:07:11.925Z"
-    },
-    {
-      "name": "marketing-order-timeline-ar.png",
-      "ref": "docs/briefs/site-v3-client/screens/marketing/marketing-order-timeline-ar.png",
-      "read": true,
-      "summary": "Order timeline (Arabic): The same order timeline in Arabic, right to left. Example: demo with fictional data.",
-      "at": "2026-12-21T21:07:11.925Z"
-    },
-    {
-      "name": "marketing-concepts.png",
-      "ref": "docs/briefs/site-v3-client/screens/marketing/marketing-concepts.png",
-      "read": true,
-      "summary": "Concepts page: Five website ideas as full pages, to choose a direction. Example: demo with fictional data.",
-      "at": "2026-12-21T21:07:11.925Z"
-    },
-    {
-      "name": "marketing-content-calendar.png",
-      "ref": "docs/briefs/site-v3-client/screens/marketing/marketing-content-calendar.png",
-      "read": true,
-      "summary": "Content calendar: A month of posts: day, time, picture and approval state. Example: demo with fictional data.",
-      "at": "2026-12-21T21:07:11.925Z"
-    },
-    {
-      "name": "marketing-approvals.png",
-      "ref": "docs/briefs/site-v3-client/screens/marketing/marketing-approvals.png",
-      "read": true,
-      "summary": "Approvals: A post waiting: approve in one touch, or comment to say no. Example: demo with fictional data.",
-      "at": "2026-12-21T21:07:11.925Z"
-    },
-    {
-      "name": "marketing-results.png",
-      "ref": "docs/briefs/site-v3-client/screens/marketing/marketing-results.png",
-      "read": true,
-      "summary": "Results: Each target against its path, ahead or behind, with charts. Example: demo with fictional data.",
-      "at": "2026-12-21T21:07:11.925Z"
     }
   ],
   "brandSource": {

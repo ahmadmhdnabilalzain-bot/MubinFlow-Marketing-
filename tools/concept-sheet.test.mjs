@@ -48,7 +48,7 @@ test('every sector pattern and kept colour once, taste and assets in',
     for (const c of o.brand.colours) {
       assert.equal(count(s, `#${c.hex}`), 1, c.hex);
     }
-    assert.match(s, /Real product screens on file \(16\)/);
+    assert.match(s, /Real product screens on file \(8\)/);
     assert.match(s, /Brand marks on file: 5/);
     assert.match(s, /calm modern motion/);
   });
