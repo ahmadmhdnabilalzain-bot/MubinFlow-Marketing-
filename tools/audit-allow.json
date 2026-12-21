@@ -1,0 +1,8 @@
+{
+  "note": [
+    "Advisories the dependency audit may pass, each with the reason",
+    "it cannot be fixed yet. Empty: every high or critical finding is",
+    "fixed."
+  ],
+  "allow": []
+}

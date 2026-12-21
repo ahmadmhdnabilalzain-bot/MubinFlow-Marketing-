@@ -2,10 +2,12 @@
 // The talent sign-up steps (LEDGER 4wc): the e-mail code first, as in
 // the client sign-up and with the same limits, then the form. No
 // client, seat or session is made: it is a registration only.
+import { randomUUID } from "node:crypto";
 import { headers } from "next/headers";
 import { redirect } from "next/navigation";
 import { clientIp } from "../../server/rate-limit";
 import { signupWait } from "../../server/signup-limits";
+import { guardForm } from "../../server/spam-guard";
 import { signupWorld } from "../../server/signup";
 import { saveTalent } from "../../server/talent";
 import { checkTalent, type FileIn, type Kind, type Raw }
@@ -56,6 +58,11 @@ async function rawOf(f: FormData, kind: Kind): Promise<Raw> {
 /** Step 1: send a code to the address. */
 export async function sendCode(form: FormData) {
   const kind = kindOf(form);
+  const g = await guardForm(form, clientIp(await headers()), "join");
+  // a program is shown the next step, and no code is sent
+  if (!g.ok && g.why === "bot") return back(kind, { step: "code",
+    proof: randomUUID() });
+  if (!g.ok) return back(kind, { error: "too-many" });
   const w = await signupWorld();
   const email = text(form, "email");
   if (await signupWait("start", email, clientIp(await headers()))) {
@@ -69,8 +76,11 @@ export async function sendCode(form: FormData) {
 /** Step 2: read the code back. */
 export async function checkCode(form: FormData) {
   const kind = kindOf(form);
-  const w = await signupWorld();
   const proof = text(form, "proof");
+  const g = await guardForm(form, clientIp(await headers()), "join");
+  if (!g.ok) return back(kind, { step: "code", proof,
+    error: g.why === "bot" ? "code" : "too-many" });
+  const w = await signupWorld();
   if (await signupWait("check", proof, clientIp(await headers()))) {
     return back(kind, { step: "code", proof, error: "too-many" });
   }
@@ -91,6 +101,9 @@ const typed = (f: FormData) => Object.fromEntries([...f.entries()]
 export async function submit(_prev: State, form: FormData):
 Promise<State> {
   const kind = kindOf(form);
+  const g = await guardForm(form, clientIp(await headers()), "join");
+  if (!g.ok) return g.why === "bot" ? back(kind, { error: "proof" })
+    : back(kind, { error: "too-many" });
   const w = await signupWorld();
   const email = text(form, "email");
   const proof = text(form, "proof");

@@ -6,6 +6,7 @@
 // A step that throws is noted and tried again at its next slot; one that
 // fails never stops the others.
 import type { ProdHost } from "./build";
+import { idFrom, logError } from "./error-log";
 import { claim, finish, slotOf, sweep } from "./runner-lease";
 import { runnerSteps, type RunnerStep, type RunnerWiring }
   from "./runner-steps";
@@ -27,6 +28,8 @@ export async function runnerTick(h: ProdHost, steps: RunnerStep[],
       await finish(h.db, s.id, slot, owner, h.time.iso(), "done");
       out.push({ step: s.id, ran: true });
     } catch (x) {
+      logError(x, { correlationId: idFrom(s.id, String(slot)),
+        step: s.id, owner, ts: h.time.iso() });
       const error = String((x as Error)?.message ?? x).slice(0, 300);
       await finish(h.db, s.id, slot, owner, h.time.iso(), `failed: ${error}`);
       out.push({ step: s.id, ran: true, error });

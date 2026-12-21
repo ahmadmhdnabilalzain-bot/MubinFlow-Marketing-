@@ -9,6 +9,7 @@ import { ConfigError } from "../../../server/host";
 import { signupWorld } from "../../../server/signup";
 import { errorWords, PAGE } from "../../../lib/talent-words";
 import { checkCode, sendCode } from "../actions";
+import { Honeypot } from "../../../components/signup/honeypot";
 
 // English only at launch (4wa): the title is not a message key, so no
 // Arabic text is needed for it.
@@ -39,6 +40,7 @@ export default async function Join({ params, searchParams }: {
       + "!text-app-bad shadow-app-ring"}>{problem}</p> : null}
     {step === "email" ? <Card>
       <form action={sendCode} className="flex flex-col gap-4">
+        <Honeypot />
         <input type="hidden" name="kind" value={kind} />
         <Field id="email" label="Your e-mail address" type="email" required
           autoComplete="email" dir="ltr" />
@@ -46,6 +48,7 @@ export default async function Join({ params, searchParams }: {
       </form></Card> : null}
     {step === "code" ? <Card>
       <form action={checkCode} className="flex flex-col gap-4">
+        <Honeypot />
         <input type="hidden" name="kind" value={kind} />
         <input type="hidden" name="proof" value={q.proof} />
         <Field id="code" label="The code we sent you" inputMode="numeric"
