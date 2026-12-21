@@ -1906,3 +1906,7 @@ LEDGER.md (`node tools/pool.mjs read LEDGER.md`).
   block library must equal or beat its template library.
 - 4yl: Owner, asked to sign off brief version 9 of mubinflow.ae (Amendments 11
   and 12 with the rivals of 4yj and 4yk): "appoved".
+- 4ym: a narrow owner lift of 4ua for one step only: the account-manager review
+  and sign-off of client brief v9 of order mubinflow-ae-site, recorded as an
+  owner lift with these words; 4ua otherwise stands. The owner's typed sign-off
+  of v9 (4yl) is recorded beside it.

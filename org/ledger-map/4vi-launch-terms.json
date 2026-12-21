@@ -760,5 +760,14 @@
    "tools/ledger-map.test.mjs"
   ],
   "why": "owner signed brief v9"
+ },
+ {
+  "id": "4ym",
+  "class": "fact",
+  "grade": "enforced",
+  "evidence": [
+   "tools/ledger-map.test.mjs"
+  ],
+  "why": "one-step owner lift of 4ua"
  }
 ]

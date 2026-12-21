@@ -4413,3 +4413,11 @@ The owner's words are in
   "appoved". This is the client's typed sign-off of client brief v9
   for order mubinflow-ae-site, to be recorded through the flow's
   typed owner sign-off with the owner's word verbatim.
+- **4ym** (2026-12-21) Owner, asked whether the account manager's
+  review may run once to sign brief v9 while 4ua holds reviews: "Okay,
+  fine, but what's the point if the account manager reviews it? If the
+  agent is not able to actually generate the concept?" Rule: a narrow
+  owner lift of 4ua for one step only: the account-manager review and
+  sign-off of client brief v9 of order mubinflow-ae-site, recorded as
+  an owner lift with these words; 4ua otherwise stands. The owner's
+  typed sign-off of v9 (4yl) is recorded beside it.
