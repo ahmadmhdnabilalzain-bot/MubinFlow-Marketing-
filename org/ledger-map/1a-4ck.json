@@ -733,15 +733,13 @@
    "id": "4af",
    "title": "Repository public for the whole build",
    "class": "rule",
-   "grade": "text only",
+   "grade": "enforced",
    "evidence": [
-    "CLAUDE.md",
-    "tools/rules-u03.test.mjs: 4af"
+    "tools/rules-u03.test.mjs: 4af: no secret file",
+    "tools/rules-u02.test.mjs: 3c: no tracked file names a client",
+    "tools/secret-scan.test.mjs"
    ],
-   "fix": [
-    "Secret files and key patterns are tested (4dl scan). The",
-    "client-name half is 3c (U02)."
-   ]
+   "fix": []
   },
   {
    "id": "4ag",

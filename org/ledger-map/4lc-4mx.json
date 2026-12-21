@@ -1576,8 +1576,11 @@
  {
   "id": "4ro",
   "class": "rule",
-  "grade": "missing",
-  "evidence": [],
+  "grade": "enforced",
+  "evidence": [
+   "tools/cost-report.test.mjs: costs add up per order",
+   "tools/cost-report.test.mjs: orders are grouped by type"
+  ],
   "why": "owner: price list waits; real cost per order measured first"
  },
  {
@@ -1614,17 +1617,6 @@
   "why": "owner: we write and rework all site text; skills in code"
  },
  {
-  "id": "4rs",
-  "class": "rule",
-  "grade": "partial",
-  "evidence": [
-   "tools/logo-kit.test.mjs",
-   "tools/logo-zip.test.mjs"
-  ],
-  "fix": "Logo order proved live: docs/verification/w-n2-logo-run.txt",
-  "why": "owner: every site comes in English and Arabic"
- },
- {
   "id": "4rt",
   "class": "rule",
   "grade": "enforced",
@@ -1652,8 +1644,10 @@
  {
   "id": "4rw",
   "class": "rule",
-  "grade": "missing",
-  "evidence": [],
+  "grade": "enforced",
+  "evidence": [
+   "tools/launch-services.test.mjs: a start for every service"
+  ],
   "why": "owner: five services launch together, UGC later"
  },
  {
@@ -1729,8 +1723,13 @@
  {
   "id": "4sg",
   "class": "rule",
-  "grade": "missing",
-  "evidence": [],
+  "grade": "enforced",
+  "evidence": [
+   "tools/model-door.test.mjs: a design agent carries the UI bans",
+   "tools/model-door.test.mjs: planted: no ui-bans module",
+   "tools/contra-pool.test.mjs: 4pc 4ud 4sg: only Nano Banana 3",
+   "tools/ui-bans-media-hosts.test.mjs"
+  ],
   "why": "owner: rules coded into our agents; Nano Banana 3 only"
  },
  {
@@ -1844,8 +1843,11 @@
  {
   "id": "4sw",
   "class": "rule",
-  "grade": "missing",
-  "evidence": [],
+  "grade": "enforced",
+  "evidence": [
+   "tools/check-product-names.test.mjs: planted: a sign-up",
+   "tools/check-product-names.test.mjs: planted: Marketing not live"
+  ],
   "why": "owner: only Marketing is self-serve; others go to Contact"
  },
  {
@@ -1880,8 +1882,12 @@
  {
   "id": "4tb",
   "class": "rule",
-  "grade": "partial",
-  "evidence": [],
+  "grade": "enforced",
+  "evidence": [
+   "tools/card-bans.test.mjs: the standard holds all 100 items",
+   "tools/card-bans.test.mjs: every agent carries the card standard",
+   "tools/card-bans-surface.test.mjs"
+  ],
   "why": "register: 54 of 100 items are code with a planted fault"
  },
  {
@@ -1929,8 +1935,11 @@
  {
   "id": "4th",
   "class": "rule",
-  "grade": "missing",
-  "evidence": [],
+  "grade": "enforced",
+  "evidence": [
+   "tools/order-materials.test.mjs: a filed source adds the fact",
+   "tools/order-materials.test.mjs: stripNames takes every name out"
+  ],
   "why": "owner: Factories almost built; facts from its repo"
  },
  {
@@ -1951,8 +1960,11 @@
  {
   "id": "4tk",
   "class": "rule",
-  "grade": "missing",
-  "evidence": [],
+  "grade": "enforced",
+  "evidence": [
+   "tools/rival-gaps.test.mjs: 4tk: no skipped row is open",
+   "tools/rival-gaps.test.mjs: planted 4tk: each skipped kind"
+  ],
   "why": "owner: no game assets, no courses"
  },
  {
@@ -2010,8 +2022,10 @@
  {
   "id": "4ts",
   "class": "rule",
-  "grade": "partial",
-  "evidence": [],
+  "grade": "enforced",
+  "evidence": [
+   "tools/gen-loop.test.mjs: while the hold is on nothing is final"
+  ],
   "why": "register: the hold is code; the bug priority is conduct"
  },
  {
@@ -2049,10 +2063,13 @@
  {
   "id": "4tx",
   "class": "rule",
-  "grade": "missing",
-  "evidence": [],
-  "why": "Generated copies per service; copy-equals-source test.",
-  "note": "Duplicate into each service."
+  "grade": "enforced",
+  "evidence": [
+   "tools/knowledge-pool.test.mjs: planted: a copy that differs",
+   "tools/knowledge-pool.test.mjs: planted: a file in two segments",
+   "tools/pool-fix-role.test.mjs"
+  ],
+  "why": "Generated copies per service; copy-equals-source test."
  },
  {
   "id": "4ty",

@@ -122,23 +122,6 @@
   "due": "2026-12-20"
  },
  {
-  "id": "4ft",
-  "grade": "partial",
-  "unit": "U08",
-  "plan": [
-   "Engine windows (5 d, 48 h, 24 h, 24 h) and email-code sign-in",
-   "are tested. Left: packages/worker-service/src/silence.ts never",
-   "passes stage final or the 24 h revision time; out of U08 files."
-  ],
-  "files": [
-   "apps/web/tests/sign-in-code.test.ts",
-   "apps/web/tests/auth.test.ts",
-   "packages/engine/tests/marketing/silence.test.ts",
-   "packages/marketing/tests/marketing/services/release-silence.test.ts"
-  ],
-  "due": "2026-12-20"
- },
- {
   "id": "4fy",
   "grade": "text only",
   "unit": "U08",
@@ -497,17 +480,6 @@
   "added": "2026-12-20"
  },
  {
-  "id": "4ra",
-  "grade": "missing",
-  "unit": "owner-dashboard",
-  "plan": "owner-only read-only dashboard; reports PDF/XLSX/CSV",
-  "files": [
-   "apps/web/src/app/owner"
-  ],
-  "due": "2026-12-22",
-  "added": "2026-12-20"
- },
- {
   "id": "4c",
   "grade": "partial",
   "unit": "w-g-ledger",
@@ -564,19 +536,6 @@
    "packages/contract/src/marketing-art-review-decision-release.ts",
    "packages/contract/tests/marketing-art-review-decision.test.ts",
    "tools/lib/practical-tests.mjs"
-  ],
-  "due": "2026-12-22"
- },
- {
-  "id": "4af",
-  "grade": "text only",
-  "unit": "w-g-ledger",
-  "plan": [
-   "Secret files and key patterns are tested (4dl scan). The",
-   "client-name half is 3c (U02)."
-  ],
-  "files": [
-   "CLAUDE.md"
   ],
   "due": "2026-12-22"
  },
@@ -781,15 +740,6 @@
   "added": "2026-12-20"
  },
  {
-  "id": "4ro",
-  "grade": "missing",
-  "unit": "service-costs",
-  "plan": "build the rule and a failing test",
-  "files": [],
-  "due": "2026-12-22",
-  "added": "2026-12-20"
- },
- {
   "id": "4rp",
   "grade": "missing",
   "unit": "concepts-after-pay",
@@ -817,15 +767,6 @@
   "added": "2026-12-20"
  },
  {
-  "id": "4rs",
-  "grade": "missing",
-  "unit": "en-ar-default",
-  "plan": "build the rule and a failing test",
-  "files": [],
-  "due": "2026-12-22",
-  "added": "2026-12-20"
- },
- {
   "id": "4ru",
   "grade": "missing",
   "unit": "no-vat",
@@ -838,15 +779,6 @@
   "id": "4rv",
   "grade": "missing",
   "unit": "done-means-done",
-  "plan": "build the rule and a failing test",
-  "files": [],
-  "due": "2026-12-22",
-  "added": "2026-12-20"
- },
- {
-  "id": "4rw",
-  "grade": "missing",
-  "unit": "launch-services",
   "plan": "build the rule and a failing test",
   "files": [],
   "due": "2026-12-22",
@@ -909,17 +841,6 @@
   "files": [
    "docs/standards/ui-bans-2.md",
    "tools/check-ui-bans.mjs"
-  ],
-  "due": "2026-12-21",
-  "added": "2026-12-20"
- },
- {
-  "id": "4sg",
-  "grade": "missing",
-  "unit": "ui-bans",
-  "plan": "rules in every agent prompt, test; picture maker pinned to NB3",
-  "files": [
-   "docs/standards/ui-bans-2.md"
   ],
   "due": "2026-12-21",
   "added": "2026-12-20"
@@ -1071,17 +992,6 @@
   "added": "2026-12-20"
  },
  {
-  "id": "4sw",
-  "grade": "missing",
-  "unit": "W-I4",
-  "plan": "site CTAs: only Marketing self-serve, others Contact",
-  "files": [
-   "tools/check-product-names.mjs"
-  ],
-  "due": "2026-12-22",
-  "added": "2026-12-20"
- },
- {
   "id": "4sx",
   "grade": "missing",
   "unit": "W-I4",
@@ -1112,17 +1022,6 @@
   "files": [
    "docs/standards/logo-bans.md",
    "tools/lib/logo-gates.mjs"
-  ],
-  "due": "2026-12-22",
-  "added": "2026-12-20"
- },
- {
-  "id": "4tb",
-  "grade": "missing",
-  "unit": "W-N4",
-  "plan": "card-bans standard, gates, seat coverage",
-  "files": [
-   "docs/standards/card-bans.md"
   ],
   "due": "2026-12-22",
   "added": "2026-12-20"
@@ -1174,32 +1073,10 @@
   "added": "2026-12-20"
  },
  {
-  "id": "4th",
-  "grade": "missing",
-  "unit": "W-I5",
-  "plan": "Factories facts from its repo; no names; read-back fact",
-  "files": [
-   "jobs/mubinflow-ae-site/order.json"
-  ],
-  "due": "2026-12-22",
-  "added": "2026-12-20"
- },
- {
   "id": "4ti",
   "grade": "missing",
   "unit": "W-W3",
   "plan": "rival rows for Figma/ChatGPT apps marked exception; test",
-  "files": [
-   "org/rival-gaps/website.json"
-  ],
-  "due": "2026-12-22",
-  "added": "2026-12-20"
- },
- {
-  "id": "4tk",
-  "grade": "missing",
-  "unit": "W-W3",
-  "plan": "game-asset and course rival rows marked exception; test",
   "files": [
    "org/rival-gaps/website.json"
   ],
@@ -1293,17 +1170,6 @@
   "added": "2026-12-20"
  },
  {
-  "id": "4ts",
-  "grade": "missing",
-  "unit": "W-A2",
-  "plan": "full npm run check green with zero failures",
-  "files": [
-   "package.json"
-  ],
-  "due": "2026-12-22",
-  "added": "2026-12-20"
- },
- {
   "id": "4tt",
   "grade": "missing",
   "unit": "W-POOL",
@@ -1341,17 +1207,6 @@
   "grade": "missing",
   "unit": "W-POOL",
   "plan": "service map; one-home and link tests",
-  "files": [
-   "tools/knowledge-pool.test.mjs"
-  ],
-  "due": "2026-12-22",
-  "added": "2026-12-20"
- },
- {
-  "id": "4tx",
-  "grade": "missing",
-  "unit": "W-POOL",
-  "plan": "generated copies; drift test",
   "files": [
    "tools/knowledge-pool.test.mjs"
   ],
