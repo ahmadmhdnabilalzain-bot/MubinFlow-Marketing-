@@ -4463,3 +4463,8 @@ The owner's words are in
   limit stands on any work before launch, a worker's brief included
   (4ui, 4xx widened); the lead reports in plain words what is running,
   what is finished, what is stuck and what was spent.
+- **4yt** (2026-12-21) Owner, asked whether a visual part that never
+  calls the AI may be marked done without proof of an AI call: "Keep the
+  check". Rule: the done check stays as it is (4st): a visual record
+  without a model-call trace is not done, whatever reason it gives; no
+  field, flag or note stands in for the trace.

@@ -28619,13 +28619,9 @@
    "applies": [
     "flow"
    ],
-   "check": "review",
-   "reasonKey": "open",
-   "reason": [
-    "no code check fails on a breach yet (ledger map: partial). ",
-    "every agent file and default on 5.6; price rows of 5.5 ",
-    "kept a test that fails on a 5.5 Sonnet or Opus for a new ",
-    "run"
+   "check": "code",
+   "evidence": [
+    "tools/model-ids.test.mjs"
    ],
    "kinds": "all"
   },
@@ -28646,6 +28642,24 @@
    "check": "code",
    "evidence": [
     "tools/claude-uncapped.test.mjs"
+   ],
+   "kinds": "all"
+  },
+  {
+   "id": "L-4yt",
+   "source": {
+    "ledger": "4yt",
+    "file": "LEDGER.md"
+   },
+   "words": [
+    "\"Keep the check\""
+   ],
+   "applies": [
+    "process"
+   ],
+   "check": "code",
+   "evidence": [
+    "tools/done-gate.test.mjs"
    ],
    "kinds": "all"
   },
