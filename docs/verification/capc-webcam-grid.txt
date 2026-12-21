@@ -7,9 +7,9 @@ lines to file).
 Code: packages/site-runtime/src/fx/webcam-grid/{index,consent,grid,still,
 texts,css,page-entry}.ts; lab page lab/cap-map/web-c/webcam-grid/index.html;
 one export line at the end of packages/site-runtime/src/index.ts.
-Tests (beside the code): consent.test.ts (8), grid.test.ts (8),
+Tests (beside the code): consent.test.ts (7), grid.test.ts (8),
 still.test.ts (2), source.test.ts (22) in node; index.browser.test.ts
-(9) in Chromium.
+(10) in Chromium.
 Outputs: lab/cap-map/web-c/capc-webcam-grid/ (numbers.json and seven
 pictures: 1-still-1440, 2-live-a-1440, 2-live-b-1440, 3-live-375,
 4-live-ar-1440, 5-denied-1440, 6-reduced-motion-1440).
