@@ -15,6 +15,7 @@ import {
 } from "./search-report";
 import { fixApplies, fixRun, type FixDoors, type FixState }
   from "./search-fix-step";
+import { geoFilesOf, type GeoRead } from "./search-geo";
 import {
   changeSetOf, packFiles, setProblems, unwritten,
   type Approval, type ChangeSet, type FindingIn,
@@ -58,6 +59,8 @@ export type SearchOrder = {
   brief?: SearchBrief;
   done: string[]; paid: boolean; findings: FindingIn[];
   set?: ChangeSet; returns: number; pack?: Record<string, string>;
+  /** The AI-visibility files made from the pages the geo audit read. */
+  geo?: Record<string, string>;
   stuck?: string;
   /** What one month of this order includes (the AI-answer checks). */
   plan?: SearchPlan;
@@ -91,6 +94,8 @@ export type Rules = { seat: string; escalateTo: string;
 /** What the machine calls. Each audit gives its findings. */
 export interface SearchPorts {
   audit(step: string, site: string): Promise<FindingIn[]>;
+  /** The pages the AI reading saw; the geo files come only from them. */
+  geoRead?(site: string): Promise<GeoRead>;
   approve(set: ChangeSet, seat: string): Promise<Approval>;
   store(order: SearchOrder, files: Record<string, string>): Promise<void>;
   /** Keeps the delivery zip and its set-up guide. */
@@ -163,6 +168,10 @@ async function run(o: SearchOrder, s: Step, p: SearchPorts, at: string,
   if (s.id.startsWith("fix-")) return fixRun(o, p, s.id, at);
   if (s.id.startsWith("audit-")) {
     o.findings.push(...await p.audit(s.id, o.site));
+    if (s.id === "audit-geo" && p.geoRead) {
+      const geo = geoFilesOf(await p.geoRead(o.site), o.brief, at);
+      if (Object.keys(geo).length > 0) o.geo = geo;
+    }
   } else if (s.id === "change-set") {
     const lost = unwritten(o.findings);
     if (lost.length > 0) throw new Error(`no words for ${lost.join(", ")}`);
@@ -180,7 +189,7 @@ async function run(o: SearchOrder, s: Step, p: SearchPorts, at: string,
   } else if (s.id === "preview") {
     await show(o, p, at);
   } else if (s.id === "handover") {
-    o.pack = packFiles(o.set as ChangeSet);
+    o.pack = packFiles(o.set as ChangeSet, o.geo);
     await p.store(o, o.pack);
     const z = deliveryZip(o.pack);
     await p.storeZip?.(o, z.name, z.bytes);

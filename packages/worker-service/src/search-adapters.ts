@@ -9,6 +9,7 @@ import { audit } from "../../site-audit/src/audit";
 import type { AuditOptions, Finding } from "../../site-audit/src/types";
 import { sectionOf, type Section } from "../../site-audit/src/sections";
 import { readiness } from "../../ai-visibility/src/readiness";
+import type { GeoRead } from "./search-geo";
 import type { SearchJobPorts } from "./search-jobs";
 import type { Rules, SearchOrder } from "./search-order";
 import { levelOfGeo, setProblems, type FindingIn } from "./search-set";
@@ -28,19 +29,24 @@ async function text(url: string) {
   return { status: r.status, text: await r.text() };
 }
 
-/** The AI-readiness findings of a read site, one per id with the
- * places it was seen. */
-async function geoFindings(site: string, run: AuditRun):
-  Promise<FindingIn[]> {
+/** What the AI reading saw: the pages as served and its findings. */
+async function geoRead(site: string, run: AuditRun): Promise<GeoRead> {
   const base = new URL(site);
   const robots = await text(new URL("/robots.txt", base).href);
   const pages = await Promise.all(run.pages.filter((p) => p.status === 200)
     .slice(0, 5).map(async (p) => ({ url: p.url,
       html: (await text(p.url)).text })));
-  const found = readiness({ robots: { status: robots.status,
+  const findings = readiness({ robots: { status: robots.status,
     text: robots.status === 200 ? robots.text : null }, pages });
+  return { site, pages, findings };
+}
+
+/** The AI-readiness findings of a read site, one per id with the
+ * places it was seen. */
+function geoFindings(site: string, read: GeoRead): FindingIn[] {
+  const base = new URL(site);
   const by = new Map<string, FindingIn>();
-  for (const f of found) {
+  for (const f of read.findings) {
     const ev = { url: f.page ?? new URL("/robots.txt", base).href };
     const had = by.get(f.id);
     by.set(f.id, had ? { ...had, count: had.count + 1,
@@ -51,20 +57,34 @@ async function geoFindings(site: string, run: AuditRun):
   return [...by.values()];
 }
 
-/** The audit steps: one read of the site, kept for its four sections. */
+/** The audit steps: one read of the site, kept for its four sections.
+ * `.geoRead` gives the pages the AI reading saw (for the geo files). */
 export function siteAuditPort(opts: Partial<AuditOptions> = {}) {
   const runs = new Map<string, AuditRun>();
-  return async (step: string, site: string): Promise<FindingIn[]> => {
+  const reads = new Map<string, GeoRead>();
+  const get = async (step: string, site: string) => {
     if (step === "audit-technical" || !runs.has(site)) {
       runs.set(site, await audit({ maxPages: 12, browser: false,
         gapMs: 1000, ...opts, url: site, out: opts.out ?? "audit" }));
+      reads.delete(site);
     }
-    const run = runs.get(site) as AuditRun;
+    return runs.get(site) as AuditRun;
+  };
+  const port = async (step: string, site: string): Promise<FindingIn[]> => {
+    const run = await get(step, site);
     const sec = SECTION_OF_STEP[step];
     if (sec) return run.findings.filter((f) => sectionOf(f.id) === sec)
       .map(inOf);
-    return geoFindings(site, run);
+    if (!reads.has(site)) reads.set(site, await geoRead(site, run));
+    return geoFindings(site, reads.get(site) as GeoRead);
   };
+  const read = async (site: string): Promise<GeoRead> => {
+    if (!reads.has(site)) {
+      reads.set(site, await geoRead(site, await get("audit-geo", site)));
+    }
+    return reads.get(site) as GeoRead;
+  };
+  return Object.assign(port, { geoRead: read });
 }
 
 /** The approving seat's coded gate: the set must have no problem and the
@@ -83,7 +103,9 @@ export const folderStore = (dir: string) => async (o: SearchOrder,
   const d = path.join(dir, o.client, o.id);
   mkdirSync(d, { recursive: true });
   for (const [n, t] of Object.entries(files)) {
-    writeFileSync(path.join(d, n), t);
+    const at = path.join(d, n);
+    mkdirSync(path.dirname(at), { recursive: true });
+    writeFileSync(at, t);
   }
 };
 
@@ -98,7 +120,8 @@ export const folderZip = (dir: string) => async (o: SearchOrder,
 /** The ports the job needs, over a folder for the packs. */
 export function searchJobPorts(o: { packs: string; rules: Rules;
   audit?: Partial<AuditOptions> }): SearchJobPorts {
-  return { audit: siteAuditPort(o.audit), approve: gateApprover(),
+  const read = siteAuditPort(o.audit);
+  return { audit: read, geoRead: read.geoRead, approve: gateApprover(),
     store: folderStore(o.packs), storeZip: folderZip(o.packs),
     rules: o.rules };
 }

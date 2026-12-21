@@ -6,7 +6,14 @@
 // the set says which are missing.
 import { Prompt, type Client, type Form } from "./types";
 
-export type Kind = "best" | "price" | "open-now" | "near";
+export type Kind = "best" | "price" | "open-now" | "near" | "reviews"
+  | "top" | "affordable" | "recommend" | "choose" | "trusted" | "who"
+  | "services" | "quote" | "compare";
+
+/** Every kind, in the order a 40-question sheet draws them. */
+export const KINDS: readonly Kind[] = ["best", "price", "open-now",
+  "near", "reviews", "top", "affordable", "recommend", "choose",
+  "trusted", "who", "services", "quote", "compare"];
 
 export interface Intent {
   id: string; kind: Kind; placeIndex?: number;
@@ -24,12 +31,32 @@ const EN: Record<Kind, Say> = {
   price: (c, p) => `how much does ${c} cost${p ? ` in ${p}` : ""}`,
   "open-now": (c, p) => `${c} open now${p ? ` in ${p}` : ""}`,
   near: (c, p) => `${c} near ${p || "me"}`,
+  reviews: (c, p) => `${c} reviews${p ? ` in ${p}` : ""}`,
+  top: (c, p) => `top rated ${c}${p ? ` in ${p}` : ""}`,
+  affordable: (c, p) => `affordable ${c}${p ? ` in ${p}` : ""}`,
+  recommend: (c, p) => `recommend a ${c}${p ? ` in ${p}` : ""}`,
+  choose: (c, p) => `how to choose ${c}${p ? ` in ${p}` : ""}`,
+  trusted: (c, p) => `trusted ${c}${p ? ` in ${p}` : ""}`,
+  who: (c, p) => `who is the best ${c}${p ? ` in ${p}` : ""}`,
+  services: (c, p) => `${c} services${p ? ` in ${p}` : ""}`,
+  quote: (c, p) => `get a quote from a ${c}${p ? ` in ${p}` : ""}`,
+  compare: (c, p) => `compare ${c}${p ? ` in ${p}` : ""}`,
 };
 const AR: Record<Kind, Say> = {
   best: (c, p) => `أفضل ${c}${p ? ` في ${p}` : ""}`,
   price: (c, p) => `كم سعر ${c}${p ? ` في ${p}` : ""}`,
   "open-now": (c, p) => `${c} مفتوح الآن${p ? ` في ${p}` : ""}`,
   near: (c, p) => `${c} قريب من ${p || "موقعي"}`,
+  reviews: (c, p) => `تقييمات ${c}${p ? ` في ${p}` : ""}`,
+  top: (c, p) => `${c} الأعلى تقييماً${p ? ` في ${p}` : ""}`,
+  affordable: (c, p) => `${c} بسعر مناسب${p ? ` في ${p}` : ""}`,
+  recommend: (c, p) => `أرشح لي ${c}${p ? ` في ${p}` : ""}`,
+  choose: (c, p) => `كيف أختار ${c}${p ? ` في ${p}` : ""}`,
+  trusted: (c, p) => `${c} موثوق${p ? ` في ${p}` : ""}`,
+  who: (c, p) => `من أفضل ${c}${p ? ` في ${p}` : ""}`,
+  services: (c, p) => `خدمات ${c}${p ? ` في ${p}` : ""}`,
+  quote: (c, p) => `أريد عرض سعر ${c}${p ? ` في ${p}` : ""}`,
+  compare: (c, p) => `مقارنة بين ${c}${p ? ` في ${p}` : ""}`,
 };
 
 const FORMS: Form[] = ["plain", "msa", "gulf", "arabizi", "mixed"];
