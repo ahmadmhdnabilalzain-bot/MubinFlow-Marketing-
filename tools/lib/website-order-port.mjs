@@ -3,6 +3,7 @@
 // from `nextStep` and the order file; a step is run by calling the
 // flow's `main` in this process (no shell, no copy of its logic). Paid
 // steps ask the order's spend rule. `dry: true` runs nothing at all.
+import { SITE_APPROVAL, SITE_APPROVED } from './make-signoff.mjs';
 import fs from 'node:fs';
 import path from 'node:path';
 import { stateOf } from './website-state.mjs';
@@ -35,6 +36,22 @@ const PRE = {
   'website-build': missing,
 };
 
+/** What the client's page needs when documents wait for approval: one
+ * step for all three, never one each. */
+function approvalNeed(order) {
+  const left = SITE_APPROVED.filter((a) => !order.signed?.includes(a));
+  const waits = left.filter((a) => order.awaiting
+    ?.some((x) => x.artifact === a));
+  if (waits.length === 0) return [];
+  if (waits.length < left.length) {
+    return [`the one approval opens when all of ${left.join(', ')} are `
+      + 'signed by their agency signers'];
+  }
+  return [`one client approval is due: show ${left.join(', ')} on the `
+    + "client's page with one Approve and typed word, which runs "
+    + `\`signoff <order> ${SITE_APPROVAL} --typed <word>\``];
+}
+
 /** Makes each missing product once, by the flow's own `make`. A wait
  * (held review, client approval) stops the step cleanly; the others are
  * still made where their needs stand, and a product that needs a waiting
@@ -55,7 +72,8 @@ export async function makePre(flow, file, step, jobNumber) {
   process.exitCode = 0;
   if (waiting.length > 0) {
     return { ok: false, code: 'not-connected',
-      message: [...waiting, ...failed].join(' | ') };
+      message: [...waiting, ...approvalNeed(readJson(file)),
+        ...failed].join(' | ') };
   }
   return failed.length === 0 ? null
     : { ok: false, code: 'failed', message: failed.join(' | ') };

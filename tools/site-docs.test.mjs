@@ -14,11 +14,15 @@ import { arabicSheet } from './lib/site-sheet-doc.mjs';
 import { websiteCopy } from './lib/site-copy-doc.mjs';
 import { holdReason } from './lib/site-doc-file.mjs';
 import { factsProblems, pagesOf, slugOf } from './lib/site-facts.mjs';
-import { metFromSources } from './lib/need-sources.mjs';
 import { makePre } from './lib/website-order-port.mjs';
 
 const contract = await import('../packages/contract/src/index.ts');
 const AR = 'حدّثنا عن نشاطك التجاري';
+const words = (w, n) => Array(n).fill(w).join(' ');
+const page = (h1, block) => `# ${h1}\n\n${block}\n\n## ${h1} part`
+  + `\n\n${block}`;
+const EN_BLOCK = `Cakes made for your event. ${words('cake', 42)}`;
+const AR_PAGE = (h1) => page(h1, words('كعك', 45));
 const ORDER = { client: 'demo-bakery', payments: [], records: [] };
 const FACTS = { client: 'Demo Bakery', sector: 'food-drink',
   pages: ['Home', 'Contact'], live: ['Demo Box'], notLive: ['Demo Later'],
@@ -37,13 +41,13 @@ function ctxOf(cacheDir, die = null) {
     if (step === die) throw new Error(`died at ${step}`);
     calls.push(step);
     if (step === 'headline-ar') return JSON.stringify({ arabic: AR });
-    if (step.endsWith('-ar')) return JSON.stringify({ arabic: AR,
-      gloss: 'Tell us about your business', ctaLabelAr: AR, titleAr: AR,
-      descriptionAr: AR });
     const home = task.startsWith('Page "Home"');
-    return JSON.stringify({ heading: home ? 'Cakes worth the table'
-      : 'Contact', english: 'Cakes made for your event.',
-    ctaLabel: 'Ask us', titleEn: 'Demo', descriptionEn: 'Demo page.' });
+    if (step.endsWith('-ar')) return JSON.stringify({
+      arabic: AR_PAGE(home ? AR : 'اتصل'), gloss: 'Cakes for events',
+      ctaLabelAr: AR, titleAr: AR, descriptionAr: AR });
+    const heading = home ? 'Cakes worth the table' : 'Contact';
+    return JSON.stringify({ heading, english: page(heading, EN_BLOCK),
+      ctaLabel: 'Ask us', titleEn: 'Demo', descriptionEn: 'Demo page.' });
   };
   return { calls, cacheDir, seat,
     pageGate: async (lines) => ({ approved: true, lines }) };
@@ -67,9 +71,10 @@ test('the four documents pass the contract schema', async () => {
   assert.equal(copy.body.pages[0].heading, FACTS.concept.headline.en);
 });
 
-test('the brief says what is not signed, so the client is asked', () => {
-  const { newFacts } = websiteBrief(ORDER, FACTS);
-  assert.match(newFacts.join(' '), /count of confirmed pages/);
+test('the brief lists what is not signed as open items', () => {
+  const items = websiteBrief(ORDER, FACTS).document.envelope.openItems;
+  assert.match(items.map((i) => i.item).join(' '),
+    /count of confirmed pages/);
 });
 
 test('no baseline or target is invented in the plan', () => {
@@ -110,14 +115,13 @@ test('a held sign-off names the entry it waits for', () => {
     { loop: { reviewHold: { held: false } } }), null);
 });
 
-test('facts, pages and needs of needs come from signed sources', () => {
+test('facts and pages come from the signed intake', () => {
   assert.deepEqual(pagesOf({ floor: { pages: { value:
     'Home, About and Contact. Terms later.' } } }),
   ['Home', 'About', 'Contact']);
   assert.equal(slugOf('Insurance Brokers'), '/insurance-brokers');
   assert.match(factsProblems({ ...FACTS, live: [] }).join(),
     /no live product/);
-  assert.equal(metFromSources(ORDER, []).length, 0);
 });
 
 const orderFile = (order) => {
@@ -141,7 +145,19 @@ test('a step waits cleanly for a held or unapproved document', async () => {
     'website-copy']);
   assert.equal(out.code, 'not-connected');
   assert.match(out.message, /arabic-brand-sheet: held/);
+  assert.doesNotMatch(out.message, /one client approval is due/);
   const done = orderFile({ signed: ['website-brief', 'measurement-plan',
     'arabic-brand-sheet', 'website-copy'] });
   assert.equal(await makePre(flow, done, 'website-build', 'INT-demo'), null);
+});
+
+test('three documents awaiting the client ask for one approval', async () => {
+  const awaiting = ['website-brief', 'arabic-brand-sheet', 'website-copy']
+    .map((artifact) => ({ artifact }));
+  const file = orderFile({ signed: ['measurement-plan'], awaiting });
+  const out = await makePre({ main: async () => {} }, file,
+    'website-design', 'INT-demo');
+  assert.equal(out.code, 'not-connected');
+  assert.equal(out.message.match(/one client approval is due/g).length, 1);
+  assert.match(out.message, /signoff <order> website-documents/);
 });

@@ -14,8 +14,7 @@ import { websiteCopy } from './site-copy-doc.mjs';
 import { livePageGate } from './site-arabic-gate.mjs';
 import { PRODUCER, SIGNER } from './site-doc-frame.mjs';
 import { holdReason, reviewRuns, submitBuilt } from './site-doc-file.mjs';
-import { approveDoc, dirOf, docOf, refuse, rel, uae }
-  from './make-util.mjs';
+import { dirOf, docOf, refuse, uae } from './make-util.mjs';
 
 export const SITE_DOCS = ['website-brief', 'measurement-plan',
   'arabic-brand-sheet', 'website-copy'];
@@ -52,29 +51,7 @@ async function ensureBuilt(w, order, artifact, base, deps) {
   const { faults } = await submitBuilt(w, artifact, built.document, base);
   if (faults.length > 0) return { bad: faults.map((f) =>
     `make-check: ${f}`) };
-  if (built.newFacts) order.newFacts = { ...order.newFacts,
-    [artifact]: built.newFacts };
   return { doc: await docOf(w, artifact) };
-}
-
-/** A client approval carried from the signed brief: only when the
- * document says nothing the client has not signed. */
-async function carry(w, fileName, order, artifact, deps) {
-  if (artifact !== 'website-brief'
-    || order.newFacts?.[artifact]?.length !== 0) return;
-  const from = order.records.findLast((r) => r.artifact === 'client-brief'
-    && r.kind === 'sign-off' && ['client', 'owner'].includes(r.role));
-  if (!from) return;
-  const done = await approveDoc(w, artifact, 1, { name: order.client,
-    role: from.role, proof: `carried from the signed client brief of ${
-      from.at}` });
-  if (!done.ok) return refuse([`signoff-store: ${done.message}`]);
-  order.records.push({ ...from, artifact, carriedFrom: from.at,
-    at: uae(Date.now()), files: [`docs/${artifact}.json`] });
-  order.awaiting = order.awaiting.filter((a) => a.artifact !== artifact);
-  order.signed.push(artifact);
-  deps.write(fileName, order);
-  console.log(`CARRIED ${artifact}: client approval from the signed brief`);
 }
 
 const makerRun = (artifact) => ({ role: PRODUCER[artifact], kind: 'make',
@@ -87,6 +64,8 @@ const makerRun = (artifact) => ({ role: PRODUCER[artifact], kind: 'make',
 export async function makeSiteDoc(w, fileName, order, life, base, deps,
   loop) {
   const artifact = life.artifact;
+  // a wait of an earlier run is not this run's
+  if (order.waits) delete order.waits[artifact];
   if (order.awaiting?.some((a) => a.artifact === artifact)) {
     return waits(order, fileName, deps, artifact,
       'the client has not yet approved it on their page');
@@ -108,8 +87,6 @@ export async function makeSiteDoc(w, fileName, order, life, base, deps,
   const made = await loop.makeDoc(w, artifact, { ...life,
     signer: SIGNER[artifact] }, base, deps);
   if (!made.doc) return refuse([made.why]);
-  if (order.waits) delete order.waits[artifact];
   await loop.file(w, fileName, order, artifact, { ...made,
     runs: [makerRun(artifact), ...made.runs] }, life, deps);
-  await carry(w, fileName, order, artifact, deps);
 }

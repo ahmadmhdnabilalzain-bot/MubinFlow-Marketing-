@@ -23,14 +23,42 @@ function signOrder(order, artifact, who, typed, doc) {
   order.signed.push(artifact);
 }
 
+/** The website documents the client approves in one step. */
+export const SITE_APPROVAL = 'website-documents';
+export const SITE_APPROVED = ['website-brief', 'arabic-brand-sheet',
+  'website-copy'];
+
+/** `signoff <order> website-documents --typed <word>`: one typed word,
+ * on one page that shows all three, approves each; none is approved
+ * unless all of them (those not yet signed) are waiting and pass. */
+async function signSiteDocuments(fileName, opts, deps) {
+  const order = deps.read(fileName);
+  const left = SITE_APPROVED.filter((a) => !order.signed?.includes(a));
+  const isWord = await confirmWordOf(order);
+  const bad = left.flatMap((a) => signoffProblems(order, a, opts.typed,
+    opts.by, { isWord, agents: deps.agents,
+      ownSite: order.ownSite === true }));
+  if (left.length === 0) bad.push('signoff-not-awaiting: nothing waits');
+  if (bad.length > 0) return refuse([...new Set(bad)]);
+  for (const a of left) await signOne(fileName, a, opts, deps);
+}
+
 /** `signoff <order> <artifact> --typed <word> [--by name]`: the
  * client's approval, by the typed confirming word alone. */
 export async function signoffCommand(fileName, artifact, opts, deps) {
+  if (artifact === SITE_APPROVAL) {
+    return signSiteDocuments(fileName, opts, deps);
+  }
   const order = deps.read(fileName);
   const isWord = await confirmWordOf(order);
   const bad = signoffProblems(order, artifact, opts.typed, opts.by,
     { isWord, agents: deps.agents, ownSite: order.ownSite === true });
   if (bad.length > 0) return refuse(bad);
+  await signOne(fileName, artifact, opts, deps);
+}
+
+async function signOne(fileName, artifact, opts, deps) {
+  const order = deps.read(fileName);
   const w = await openMakeHost(fileName, order);
   try {
     const who = { name: String(opts.by ?? order.client).slice(0, 80),

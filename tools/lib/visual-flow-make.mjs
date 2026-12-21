@@ -32,7 +32,7 @@ import { makePreview } from './make-preview.mjs';
 import { guidelinesOf } from './website-steps.mjs';
 import { escalation, heldWhy } from './make-escalate.mjs';
 import { makeSiteDoc, SITE_DOCS } from './make-site-docs.mjs';
-import { signedWithSources } from './need-sources.mjs';
+import { signedWithSources, unmetLines } from './need-sources.mjs';
 import { trailOf } from './approval-gate.mjs';
 
 /** The row, needs, producer and signer of an artifact (the roster and
@@ -312,8 +312,10 @@ export async function makeCommand(fileName, artifact, opts, deps) {
     needs: life?.needs ?? [], jobNumber: opts['job-number'],
     jobFolder: folder, opts, file: fileName, signed: council?.signed
       ?? (SITE_DOCS.includes(artifact)
-        ? signedWithSources(order, life?.needs ?? []) : undefined),
-    extra: council?.problems });
+        ? signedWithSources(order, life?.needs ?? [], life?.row)
+        : undefined),
+    extra: council?.problems ?? (SITE_DOCS.includes(artifact)
+      ? unmetLines(order, artifact, life?.needs ?? []) : undefined) });
   if (bad.length > 0) return refuse(bad);
   order.names = { en: opts['name-en'] ?? order.names?.en ?? order.client,
     ar: opts['name-ar'] ?? order.names?.ar };

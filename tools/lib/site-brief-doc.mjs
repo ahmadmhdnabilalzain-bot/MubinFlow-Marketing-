@@ -1,7 +1,7 @@
 // website-brief, built by code from the signed brief, its amendments and
 // the picked concept (W-SITE-DOCS). No model call. Whatever the schema
-// asks for that the client never signed is listed in `newFacts`, and
-// then the client is asked on their page instead of carrying approval.
+// asks for that the client never signed is an open item on the document;
+// the client approves it on their page. No approval is carried over.
 import { envelopeOf, fit, openItem, today } from './site-doc-frame.mjs';
 import { slugOf } from './site-facts.mjs';
 
@@ -47,7 +47,7 @@ function unsigned(order, f) {
 
 export function websiteBrief(order, f) {
   const cuts = [];
-  const newFacts = unsigned(order, f);
+  const notSigned = unsigned(order, f);
   const person = { name: 'The client\'s own team',
     role: 'Approves on the order page' };
   const body = { goals: goalsOf(f), pages: pageRows(f, cuts),
@@ -66,5 +66,5 @@ export function websiteBrief(order, f) {
     launchAndApproval: { launchDate: today(), approver: person,
       delegate: person } };
   return { document: { envelope: envelopeOf('website-brief', order,
-    [...newFacts, ...cuts].map((n) => openItem(n))), body }, newFacts };
+    [...notSigned, ...cuts].map((n) => openItem(n))), body } };
 }
