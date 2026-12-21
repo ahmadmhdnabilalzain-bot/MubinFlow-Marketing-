@@ -1,6 +1,7 @@
 // A page's HTML read into plain facts (linkedom). Nothing on the page
 // is run, and nothing it says is taken as an instruction.
 import { parseHTML } from "linkedom";
+import { extrasOf } from "./parse-extra";
 import type { Facts, Got, Img, Link } from "./types";
 
 type Doc = ReturnType<typeof parseHTML>["document"];
@@ -86,6 +87,8 @@ export function factsOf(got: Got): Facts {
   const l = linksOf(d, base);
   const images = imagesOf(d, base);
   const mixed = mixedOf(d, base);
+  const scripts = d.querySelectorAll("script[src],script:not([type])")
+    .length;
   d.querySelectorAll("script,style,noscript").forEach((e) => e.remove());
   const root = d.documentElement;
   const text = squash(d.body?.textContent);
@@ -104,5 +107,6 @@ export function factsOf(got: Got): Facts {
     mixed, digits: digitsOf(d.body?.textContent ?? ""),
     contact: l.contact || d.querySelector("form") !== null,
     formCount: d.querySelectorAll("form").length,
-    text: text.slice(0, 3000), textLength: text.length };
+    text: text.slice(0, 3000), textLength: text.length,
+    extras: extrasOf(d, text, scripts) };
 }
