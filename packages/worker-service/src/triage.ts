@@ -4,7 +4,8 @@
 // client that there is a delay and when to expect the work. No person
 // is asked: nothing is addressed to an operator.
 import { marketingClientLine } from "@payroll/contract";
-import { queueClientMessage, dateAfter } from "./client-messages";
+import { queueClientMessage } from "./client-messages";
+import { timePhrase } from "./step-times";
 import type { JobEnv, JobState } from "./jobs";
 
 export const TRIAGE_SEAT = "operations-manager";
@@ -13,11 +14,13 @@ export type TriageRecord = {
   seat: typeof TRIAGE_SEAT; client: string; job: string; slot: string;
   at: string; error?: string | undefined;
   alternative: "none" | "recovered" | "failed";
-  expectedBy: string;
+  /** Minutes the work was expected to take (a slow run) or to resume. */
+  expectedMinutes: number;
 };
 
-/** Days a client is told to expect work to resume after a delay. */
-export const DELAY_DAYS = 2;
+/** Minutes a client is told to expect work to resume after a delay
+ * (LEDGER 4xm: no days, no dates for our own work). */
+export const DELAY_MINUTES = 60;
 
 const wordsOf = (job: string): { en: string; ar: string } =>
   marketingClientLine(job.startsWith("website-order") ? "delay.website"
@@ -32,16 +35,17 @@ export async function triage(e: JobEnv, client: string, s: JobState,
     const alt = await e.ports.alternativeRoute?.(client, s.job, s.slot);
     if (alt) alternative = alt.ok ? "recovered" : "failed";
   } catch { alternative = "failed"; }
-  const expectedBy = dateAfter(at, DELAY_DAYS);
+  const time = timePhrase(DELAY_MINUTES);
   const rec: TriageRecord = { seat: TRIAGE_SEAT, client, job: s.job,
-    slot: s.slot, at, error: s.lastError, alternative, expectedBy };
+    slot: s.slot, at, error: s.lastError, alternative,
+    expectedMinutes: DELAY_MINUTES };
   await e.records.put("triage", `${client}/${s.job}/${s.slot}`, rec);
   const w = wordsOf(s.job);
   await queueClientMessage(e, { client, kind: "delay", at,
     key: `delay/${s.job}/${s.slot}`,
-    en: marketingClientLine("delay.message",
-      { what: w.en, by: expectedBy }).en,
-    ar: marketingClientLine("delay.message",
-      { what: w.ar, by: expectedBy }).ar });
+    en: marketingClientLine("delay.message-time",
+      { what: w.en, time }).en,
+    ar: marketingClientLine("delay.message-time",
+      { what: w.ar, time }).ar });
   return rec;
 }

@@ -6,6 +6,7 @@
 import { Badge, Button, Card, Textarea } from "../app";
 import { appLine } from "../../lib/app-lines";
 import { day as dayLabel } from "../../lib/format";
+import { SCRIPT_TEXT_MAX } from "../../lib/script-limits";
 import type { Month } from "../../server/social-view";
 import type { PieceState } from "@payroll/marketing-worker-service";
 
@@ -37,7 +38,7 @@ function Script({ p, order, l, approve, edit }: { p: PieceState;
           <label htmlFor={`s-${p.id}`} className="app-t-label">
             {w(l, "script.edit")}</label>
           <Textarea id={`s-${p.id}`} name="text" dir="auto" required
-            maxLength={600} defaultValue={s.text.en} />
+            maxLength={SCRIPT_TEXT_MAX} defaultValue={s.text.en} />
           <Button type="submit" variant="secondary" block
             data-testid="edit-script">{w(l, "script.send")}</Button>
         </form></>}

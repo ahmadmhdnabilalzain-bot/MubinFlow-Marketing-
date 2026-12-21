@@ -127,7 +127,7 @@ describe("the website order job", () => {
       await p.close();
     });
 
-  it("queues one message per stage change, with the date to expect",
+  it("queues one message per stage change, with the minutes to expect",
     async () => {
       const o = stubOrder(LADDER.slice(0, 4));
       const { s, p, rec, notified } = rig(o);
@@ -139,7 +139,8 @@ describe("the website order job", () => {
       expect(keys).toContain("order/o1/website-concept");
       const first = (await queuedMessages(rec, "demo-bakery")).find((x) =>
         x.key === "order/o1/council-record");
-      expect(first?.en).toContain("2026-12-");
+      expect(first?.en).toMatch(/in about \d+ minutes?/);
+      expect(first?.en).not.toMatch(/\d{4}-\d{2}-\d{2}|\bdays?\b/);
       await p.close();
     });
 

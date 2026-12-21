@@ -54,7 +54,7 @@ export default async function JobPage({ params, searchParams }: {
       "app-t-label rounded-app-control bg-app-ok-wash px-4 py-3 "
       + "text-app-ok"}>{t("saved")}</p> : null}
     <h1 className="app-t-h1 break-words" dir="auto">{title}</h1>
-    <JobProgress rows={v.stage.rows} expected={v.stage.expected}
+    <JobProgress rows={v.stage.rows} progress={v.stage.progress}
       paid={v.paid} />
     {v.staging ? <JobStaging staging={v.staging} labels={labels} />
       : null}

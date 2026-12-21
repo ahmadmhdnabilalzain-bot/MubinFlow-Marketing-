@@ -27,8 +27,9 @@ import {
   marketingDayPeriodKey, type MarketingHostGrant,
   type MarketingJobRequestRouting,
 } from "@payroll/contract";
+import { clockOf } from "../lib/job-clock";
 import {
-  expectedOn, stageOf, stagingOf, timelineOf, type StageFacts,
+  stageOf, stagingOf, timelineOf, type StageFacts,
 } from "../lib/job-stage";
 import { qualityOf, type BuildBody, type QaBody }
   from "../lib/job-quality";
@@ -144,14 +145,11 @@ export async function jobView(k: HostKit, client: string, job: string,
   const next = await nextOf(k, h.ok ? h.record : null, job, deps, lang);
   const tickets = await marketingTicketsOf(s, client, job);
   const waiting = gate.missing.map((m) => m.artifact);
-  const order = await s.list(client, "signup-order");
   const prog = await progressOf(s, client, job, { paid,
     documentsIn: waiting.length === 0, built: false,
     live: lc.ok && lc.records.at(-1)?.record.passed === true });
   const built = await builtVersion(s, client, job);
   const facts = { ...prog.facts, built: built > 0 };
-  const orderPeriod = order.ok ? order.records.find((x) =>
-    x.record.id === pay.order)?.record.period : undefined;
   return { job: j.record, gate: { ok: gate.ok, code: gate.code ?? null,
     waiting }, order: pay.order ?? null, paid,
   hosting: h.ok ? h.record : null,
@@ -163,7 +161,7 @@ export async function jobView(k: HostKit, client: string, job: string,
   requestRoutings: [] as MarketingJobRequestRouting[],
   chat: chat.ok ? chat.record.turns.slice(-20) : [],
   built, stage: { rows: timelineOf(facts), now: stageOf(facts),
-    expected: expectedOn(orderPeriod, facts) },
+    progress: clockOf(facts, { now: new Date().toISOString() }) },
   staging: prog.staging, quality: prog.quality,
   steps: MARKETING_NONE_YET_STEPS.map((x) => ({ id: x.id, en: x.en,
     ar: x.ar })),

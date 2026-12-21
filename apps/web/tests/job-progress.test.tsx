@@ -4,7 +4,7 @@ import ar from "../src/messages/ar.json";
 import en from "../src/messages/en.json";
 import { qaPassed, qualityOf, type QaBody } from "../src/lib/job-quality";
 import {
-  expectedOn, stageOf, stagingOf, stagingPage, timelineOf,
+  stageOf, stagingOf, stagingPage, timelineOf,
   type StageFacts,
 } from "../src/lib/job-stage";
 
@@ -22,8 +22,11 @@ vi.mock("next-intl/server", () => ({
     };
   },
 }));
+vi.mock("next/navigation", () => ({
+  useRouter: () => ({ refresh: () => undefined }) }));
 import { JobProgress } from "../src/components/client/job-progress";
 import { JobQuality } from "../src/components/client/job-quality";
+import { clockOf } from "../src/lib/job-clock";
 
 const F: StageFacts = { paid: true, documentsIn: true, built: false,
   checked: false, live: false };
@@ -52,12 +55,6 @@ describe("the stage comes from what the job holds", () => {
       .toBe("current");
     expect(timelineOf({ ...F, built: true, checked: true, live: true })
       .every((r) => r.state === "done")).toBe(true);
-  });
-  it("gives the expected day only while the job is not live", () => {
-    expect(expectedOn({ end: "2027-02-01" }, F)).toBe("2027-02-01");
-    expect(expectedOn({ end: "2027-02-01" }, { ...F, live: true }))
-      .toBeNull();
-    expect(expectedOn(undefined, F)).toBeNull();
   });
 });
 
@@ -119,15 +116,47 @@ describe("the quality check", () => {
 
 describe.each(["en", "ar"] as const)("the page parts in %s", (l) => {
   beforeEach(() => { locale = l; });
-  it("shows six stages, one current, with the expected day", async () => {
+  it("shows six stages, one current, with the time left", async () => {
+    const f = { ...F, built: true };
     const html = renderToStaticMarkup(await JobProgress({
-      rows: timelineOf({ ...F, built: true }), expected: "2027-02-01",
-      paid: true }));
+      rows: timelineOf(f), progress: clockOf(f), paid: true }));
     expect(html.match(/data-testid="stage"/g)).toHaveLength(6);
     expect(html.match(/aria-current="step"/g)).toHaveLength(1);
     expect(html).toContain(l === "ar" ? "الفحص" : "Checking");
-    expect(html).toContain('data-testid="expected"');
-    expect(html).not.toMatch(/\{|undefined|LEDGER/);
+    expect(html).toContain('data-testid="bar"');
+    expect(html).toContain('data-testid="bar-left"');
+    expect(html).not.toMatch(/\{|undefined|LEDGER|\d{4}-\d{2}-\d{2}/);
+  });
+  it("draws the bar: step in words, 3 of 6, minutes left", async () => {
+    const f = { ...F, built: true };
+    const html = renderToStaticMarkup(await JobProgress({
+      rows: timelineOf(f), progress: clockOf(f), paid: true }));
+    expect(html).toContain('role="progressbar"');
+    expect(html).toContain('aria-valuenow="92"');
+    expect(html).toContain(l === "ar" ? "نختبر موقعك" : "Testing your site"
+      + " on phones and computers");
+    expect(html).toContain(l === "ar" ? "3 من 6 خطوات مكتملة"
+      : "3 of 6 steps done");
+    expect(html).toContain(l === "ar" ? "الوقت المتبقي بالدقائق: نحو 5"
+      : "About 5 minutes left");
+    expect(html).not.toMatch(/\bdays?\b|\bweeks?\b/i);
+  });
+  it("says a slow step takes a little longer, never a failure",
+    async () => {
+      const f = { ...F, built: true };
+      const html = renderToStaticMarkup(await JobProgress({
+        rows: timelineOf(f), paid: true, progress: clockOf(f, {
+          since: "2026-12-21T10:00:00Z", now: "2026-12-21T10:30:00Z" }) }));
+      expect(html).toContain(l === "ar" ? "أطول قليلًا"
+        : "a little longer");
+      expect(html).not.toMatch(/\b(fail|failed|error|late|delay)\b/i);
+    });
+  it("has no bar to wait on once the site is live", async () => {
+    const f = { ...F, built: true, checked: true, live: true };
+    const html = renderToStaticMarkup(await JobProgress({
+      rows: timelineOf(f), progress: clockOf(f), paid: true }));
+    expect(html).toContain('aria-valuenow="100"');
+    expect(html).not.toContain('data-testid="bar-left"');
   });
   it("shows the quality card, and nothing with no checks", async () => {
     const html = renderToStaticMarkup(await JobQuality({

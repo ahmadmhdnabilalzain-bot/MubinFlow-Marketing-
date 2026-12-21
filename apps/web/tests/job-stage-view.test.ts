@@ -28,7 +28,9 @@ describe("the job view's progress", () => {
     await payByEvent(w.w, CLIENT, w.orderId);
     const v = await view();
     expect(v.stage.now).toBe("building");
-    expect(v.stage.expected).toMatch(/^\d{4}-\d{2}-\d{2}$/);
+    expect(v.stage.progress.left).toBe(20);
+    expect(v.stage.progress.current).toBe("building");
+    expect(JSON.stringify(v.stage)).not.toMatch(/\d{4}-\d{2}-\d{2}/);
   });
   it("is checking when the build exists but its check is not signed",
     async () => {

@@ -919,7 +919,6 @@
     "jobProgress": {
       "title": "Where your site is",
       "done": "done",
-      "expected": "Expected by {date}",
       "stage": {
         "paid": "Paid",
         "designing": "Designing",
@@ -959,6 +958,18 @@
           "mail": "Email records are set up",
           "access": "Works with a keyboard, zoom and screen readers"
         }
+      },
+      "count": "{done} of {total} steps done",
+      "leftMinutes": "About {n} minutes left",
+      "leftHours": "About {h} hours {m} minutes left",
+      "slower": "Taking a little longer than usual. We are on it.",
+      "doing": {
+        "paid": "Waiting for your payment",
+        "designing": "Designing your pages, words and pictures",
+        "building": "Building your site",
+        "checking": "Testing your site on phones and computers",
+        "ready": "Your site is ready",
+        "live": "Your site is live"
       }
     },
     "help": {

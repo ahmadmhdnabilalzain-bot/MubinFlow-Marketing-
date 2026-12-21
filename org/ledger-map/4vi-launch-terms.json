@@ -519,11 +519,11 @@
  {
   "id": "4xm",
   "class": "rule",
-  "grade": "partial",
+  "grade": "enforced",
   "evidence": [
-   "tools/rules-4up.test.mjs"
+   "packages/worker-service/tests/no-days-promised.test.ts"
   ],
-  "why": "no-days test and live progress land with W-INSTANT-BUILD"
+  "why": "no days or dates outside social; step minutes"
  },
  {
   "id": "4xn",
@@ -551,5 +551,14 @@
    "tools/rules-4up.test.mjs"
   ],
   "why": "visuals win over checklist points; W-WEB200 grades it"
+ },
+ {
+  "id": "4xq",
+  "class": "rule",
+  "grade": "partial",
+  "evidence": [
+   "tools/rules-4up.test.mjs"
+  ],
+  "why": "W-WEB-FIX units land the gates"
  }
 ]

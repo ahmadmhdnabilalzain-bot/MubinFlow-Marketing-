@@ -1,0 +1,21 @@
+{
+  "unit": "W-REVIEW-SCRIPTFIRST",
+  "branch": "claude/w-review-scriptfirst",
+  "sha": "7f82e029",
+  "date": "2026-12-21",
+  "ledger": [
+    "4xa",
+    "4xb"
+  ],
+  "checks": [
+    {
+      "cmd": "review tests 23 pass, web tsc clean, review-script-act 2 pass",
+      "output": "org/acceptance/runs/batch-1215-tests.txt"
+    }
+  ],
+  "live": "docs/verification/review-scriptfirst.txt",
+  "visual": false,
+  "review": "lead 2026-12-21: read, re-ran checks, merged",
+  "gaps": [],
+  "status": "done"
+}

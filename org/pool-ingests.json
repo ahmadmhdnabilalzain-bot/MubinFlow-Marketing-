@@ -22065,7 +22065,7 @@
   },
   {
    "file": "skills/web-blocks/enums.md",
-   "sha": "1637093f6e50f584",
+   "sha": "4c28560ed0127e03",
    "service": "website",
    "services": [
     "website"
@@ -22074,11 +22074,11 @@
    "date": "2026-12-21",
    "before": {
     "1": 0,
-    "2": 128,
+    "2": 5,
     "3": 0,
     "4": 0,
     "5": 0,
-    "6": 110,
+    "6": 22,
     "7": 0,
     "8": 0,
     "9": 0,
@@ -22088,7 +22088,7 @@
    },
    "after": {
     "1": 0,
-    "2": 1,
+    "2": 0,
     "3": 0,
     "4": 0,
     "5": 0,
@@ -22100,7 +22100,50 @@
     "11": 0,
     "12": 0
    },
-   "prefixChanged": []
+   "prefixChanged": [
+    "website"
+   ]
+  },
+  {
+   "file": "skills/web-blocks/placeable.md",
+   "sha": "8ee40337ee48c91e",
+   "service": "website",
+   "services": [
+    "website"
+   ],
+   "segment": "rules",
+   "date": "2026-12-21",
+   "before": {
+    "1": 0,
+    "2": 5,
+    "3": 0,
+    "4": 0,
+    "5": 0,
+    "6": 22,
+    "7": 0,
+    "8": 0,
+    "9": 0,
+    "10": 0,
+    "11": 0,
+    "12": 0
+   },
+   "after": {
+    "1": 0,
+    "2": 0,
+    "3": 0,
+    "4": 0,
+    "5": 0,
+    "6": 0,
+    "7": 0,
+    "8": 0,
+    "9": 0,
+    "10": 0,
+    "11": 0,
+    "12": 0
+   },
+   "prefixChanged": [
+    "website"
+   ]
   },
   {
    "file": "skills/managing-director/frameworks/ai-agency-pricing.md",
@@ -22114,7 +22157,7 @@
     "3": 0,
     "4": 0,
     "5": 0,
-    "6": 0,
+    "6": 6,
     "7": 0,
     "8": 0,
     "9": 0,
@@ -22175,6 +22218,45 @@
    "prefixChanged": []
   },
   {
+   "file": "skills/web-blocks/enums.md",
+   "sha": "ae869f6655fe1a8a",
+   "service": "website",
+   "services": [
+    "website"
+   ],
+   "segment": "craft",
+   "date": "2026-12-21",
+   "before": {
+    "1": 0,
+    "2": 0,
+    "3": 0,
+    "4": 0,
+    "5": 0,
+    "6": 0,
+    "7": 0,
+    "8": 0,
+    "9": 0,
+    "10": 0,
+    "11": 0,
+    "12": 0
+   },
+   "after": {
+    "1": 0,
+    "2": 0,
+    "3": 0,
+    "4": 0,
+    "5": 0,
+    "6": 0,
+    "7": 0,
+    "8": 0,
+    "9": 0,
+    "10": 0,
+    "11": 0,
+    "12": 0
+   },
+   "prefixChanged": []
+  },
+  {
    "file": "skills/film-producer/SKILL.md",
    "sha": "9fd4f927bc9aef73",
    "service": "website",
@@ -22208,7 +22290,9 @@
     "11": 0,
     "12": 0
    },
-   "prefixChanged": []
+   "prefixChanged": [
+    "ugc-photo-video"
+   ]
   },
   {
    "file": "skills/film-producer/SKILL.md",
@@ -22244,7 +22328,9 @@
     "11": 0,
     "12": 0
    },
-   "prefixChanged": []
+   "prefixChanged": [
+    "ugc-photo-video"
+   ]
   },
   {
    "file": "skills/film-producer/SKILL.md",
@@ -22259,6 +22345,47 @@
     "4": 0,
     "5": 0,
     "6": 0,
+    "7": 0,
+    "8": 0,
+    "9": 0,
+    "10": 0,
+    "11": 0,
+    "12": 0
+   },
+   "after": {
+    "1": 0,
+    "2": 0,
+    "3": 0,
+    "4": 0,
+    "5": 0,
+    "6": 0,
+    "7": 0,
+    "8": 0,
+    "9": 0,
+    "10": 0,
+    "11": 0,
+    "12": 0
+   },
+   "prefixChanged": [
+    "ugc-photo-video"
+   ]
+  },
+  {
+   "file": "skills/web-blocks/enums.md",
+   "sha": "1637093f6e50f584",
+   "service": "website",
+   "services": [
+    "website"
+   ],
+   "segment": "craft",
+   "date": "2026-12-21",
+   "before": {
+    "1": 0,
+    "2": 0,
+    "3": 0,
+    "4": 0,
+    "5": 0,
+    "6": 16,
     "7": 0,
     "8": 0,
     "9": 0,
