@@ -1,0 +1,56 @@
+W-REVIEW cards: live proof, 2026-12-21. No paid call.
+
+## stored paid readings, re-judged by the fixed reader (no call)
+rival forms: Salesforce, Microsoft Dynamics 365, Dynamics 365, SAP, HubSpot, 
+Adobe, Vertafore, horizonx.so, horizonx | liveOnly true
+card-s-3 was held | now: []
+card-s-4 was held | now: ["the line \"1555 Skype 203597\" is not as the records 
+give it","the line \"mubinflow.com\" carries a name the records do not 
+give","the line \"moreinfo@mubinflow.com\" carries a name the records do not 
+give","the line \"mubinflow.com\" carries a name the records do not give"]
+card-b-3 was held | now: []
+card-s-1 was held | now: []
+card-s-2 was passed | now: []
+## cards --preflight
+      "usd": 0.11592
+    }
+  ],
+  "oneRoundUsd": 0.3432,
+  "worstCaseUsd": 0.6863
+}
+## cards --rehearse
+READY: 6 cards kept of 12 drafted in 1 round(s); shown card-p-2, card-p-3, 
+card-b-1, card-b-2, card-s-1; spare card-s-2; sheet 5855 bytes; cost USD 0
+## cards-preview --rehearse
+  card-p-2: held (0 round(s), 0s, USD 0) no wordmark file 
+mubinflow-wordmark-paper.svg (--brand-dir); no file for the screen 
+client-claims (--screens-dir)
+  card-p-3: held (0 round(s), 0s, USD 0) no wordmark file 
+mubinflow-wordmark-paper.svg (--brand-dir); no file for the screen 
+company-fleet (--screens-dir)
+  card-b-1: held (0 round(s), 0s, USD 0) no wordmark file 
+mubinflow-wordmark-paper.svg (--brand-dir); the card names no real screen
+  card-b-2: held (0 round(s), 0s, USD 0) no wordmark file 
+mubinflow-wordmark-paper.svg (--brand-dir); the card names no real screen
+  card-s-1: held (0 round(s), 0s, USD 0) no wordmark file 
+mubinflow-wordmark-paper.svg (--brand-dir); the card names no real screen
+0/5 passed; USD 0; <tmp>/prev
+## cards-preview --rehearse with the order's brand and screen folders
+  card-p-2: passed (1 round(s), 3s, USD 0) 
+  card-p-3: passed (1 round(s), 3s, USD 0) 
+  card-b-1: held (0 round(s), 0s, USD 0) the card names no real screen
+  card-b-2: held (0 round(s), 0s, USD 0) the card names no real screen
+  card-s-1: held (0 round(s), 0s, USD 0) the card names no real screen
+2/5 passed; USD 0; <tmp>/prev2
+
+Note: the re-judging above runs the code checks only; the
+model's own fault list of each stored reading is not replayed.
+
+## checks
+node --test tools/*.test.mjs (web-live-stub left out, it hangs here):
+# tests 6581
+# pass 6524
+# fail 41
+# cancelled 4
+packages/contract vitest: 3808 of 3809 pass; tsc --noEmit clean.
+line length ok (max 80)

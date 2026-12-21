@@ -26,3 +26,21 @@ export function rivalsOf(order) {
     craft: list(r.craft) };
 }
 
+
+/** A name and the shorter forms a writer or a picture would use: the
+ * web ending dropped ("horizonx"), the maker's name dropped from a long
+ * product name ("Dynamics 365"). */
+const formsOf = (name) => {
+  const bare = name.replace(/\.[a-z]{2,6}$/i, '');
+  const words = bare.split(/\s+/);
+  return [name, bare, ...(words.length > 2
+    ? [words.slice(1).join(' ')] : [])];
+};
+
+/** Every form of every rival and craft benchmark of the order: none is
+ * ever named on a page or drawn in a picture (4yj). */
+export const rivalNames = (order) => {
+  const r = rivalsOf(order);
+  return [...new Set([...r.rivals, ...r.craft]
+    .flatMap((x) => formsOf(String(x.name))))];
+};

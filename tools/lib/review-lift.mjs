@@ -38,7 +38,10 @@ function spent(step, e) {
       `${step.artifact}-${step.agent}-sign-off.loop.json`), 'utf8'));
     return rec.ownerLift?.ledger === e.ledger
       && rec.docVersion === step.version;
-  } catch { return false; }
+  } catch (e) {
+    // never run: no record. A record that cannot be read is a doubt.
+    return e.code !== 'ENOENT';
+  }
 }
 
 /** The lift that opens this step, as { ledger, words }, or null.
