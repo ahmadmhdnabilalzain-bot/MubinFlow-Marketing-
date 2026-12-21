@@ -6,7 +6,12 @@ measured.
 
 ## What was upgraded (from git)
 
-151 commits touched the pool's map, scope, cards or door in the last day:
+154 commits touched the pool's map, scope, cards or door in the last day:
+- Regenerate after pack-30 r2, result lessons, film review r2 and NB3 addendum
+- Record ingests of Muse prompting, short-film concepts and performance
+  prompts
+- Bring the web segment under its cap: shorter lines for the cursor, fx and
+  scroll blocks
 - Ledger 4wv: keep the 80-character limit
 - Regenerate after the logo r2, calendar r3 and NB3 guide merges; ingest
   merged judging.md
@@ -18,10 +23,6 @@ measured.
 - W-PACK-30: social packages 16 and 30 a month across the packs
 - Regenerate after 4wu
 - Ledger 4wu: add the craft the owner did not send
-- Ingest the performance craft into social-content, social-campaigns,
-  ugc-photo-video; record ingests
-- Marquee: a visible, labelled pause button (held English lines, 4wa)
-- Regenerate after the review-logo, social-calendar and merge-film merges
 
 Ingest journal: 50 ingests on 2026-12-20, 2026-12-21.
 

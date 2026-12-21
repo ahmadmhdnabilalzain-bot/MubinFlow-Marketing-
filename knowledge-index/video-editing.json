@@ -592,18 +592,19 @@
   ]},
   {"file":
    "performance-prompts.md",
-   "hash":"7326f91a76",
+   "hash":"b6e18a1110",
    "tags":[
-   "shot","action","words","camera","builder","performance","beats",
-   "cause"
+   "shot","action","words","camera","builder","faces","performance",
+   "beats"
   ],"sections":[
    [1,1,"Saying performance in a prompt: Muse Video 2.0 and Happ…"],
    [11,2,"Two models, one habit"],
    [25,2,"The performance line"],
    [41,2,"The action line"],
-   [57,2,"Which model for which job"],
-   [65,2,"Sound for performance"],
-   [72,2,"What the builder flags (review checks)"]
+   [57,2,"What Meta adds for Muse (official)"],
+   [64,2,"Which model for which job"],
+   [72,2,"Sound for performance"],
+   [79,2,"What the builder flags (review checks)"]
   ]},
   {"file":
    "problem-solving.md",

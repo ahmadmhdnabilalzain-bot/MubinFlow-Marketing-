@@ -2,7 +2,7 @@
  {"dir":"","files":[
   {"file":
    "SKILL.md",
-   "hash":"5a2582ec26",
+   "hash":"e02efd77ff",
    "tags":[
    "read","request","generation","model","piece","voice","attempt",
    "every"
@@ -101,6 +101,21 @@
    [70,2,"Account limits and retries"],
    [78,2,"ElevenLabs"],
    [110,2,"Choosing"]
+  ]},
+  {"file":
+   "muse-prompting.md",
+   "hash":"cf03dcef7b",
+   "tags":[
+   "official","clip","shots","take","keep","prompting","words","camera"
+  ],"sections":[
+   [1,1,"Muse Video 2.0: what the maker says and what is only re…"],
+   [12,2,"Writing the prompt"],
+   [33,2,"Length"],
+   [51,2,"Sound"],
+   [66,2,"People, props and continuity"],
+   [84,2,"Realism habits"],
+   [95,2,"Modes"],
+   [111,2,"Review"]
   ]},
   {"file":
    "never-in-a-request.md",
@@ -314,7 +329,7 @@
   ]},
   {"file":
    "sources.md",
-   "hash":"f3135fa657",
+   "hash":"649b0282e6",
    "tags":[
    "elevenlabs","docs","https","published","publisher","retrieved",
    "supports","tier"
@@ -348,7 +363,11 @@
    [243,2,"S17632"],
    [252,2,"S17633"],
    [262,2,"S17634"],
-   [271,2,"S17635"]
+   [271,2,"S17635"],
+   [280,2,"S17835"],
+   [290,2,"S17836"],
+   [300,2,"S17837"],
+   [309,2,"S17838"]
   ]},
   {"file":
    "still-requests.md",
