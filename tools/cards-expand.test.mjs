@@ -9,7 +9,9 @@ import { execFileSync } from 'node:child_process';
 import {
   cardPickProblems, cardPickRecord, cardPictureProblems,
 } from './lib/card-pick.mjs';
-import { cardExpandFaults, countsOf } from './lib/concept-expand.mjs';
+import {
+  cardConcept, cardExpandFaults, countsOf, expandShared, pickedCard,
+} from './lib/concept-expand.mjs';
 import { reviewBlock } from './lib/expand-hold.mjs';
 import { ROOT } from './lib/cards-test-kit.mjs';
 
@@ -64,7 +66,7 @@ test('the fixes of the pick are gated on the document', () => {
   const bad = cardExpandFaults(order, doc({ layout: ['Pricing'],
     heroTreatment: 'MubinFlow - Marketing shows 48 leads.' })).join(' ');
   assert.match(bad, /"Pricing" is not on the brief's pages/);
-  assert.match(bad, /no figures beside/);
+  assert.match(bad, /no invented figures beside/);
 });
 
 test('a paid expansion is held until the owner lifts 4ua', () => {
@@ -75,8 +77,52 @@ test('a paid expansion is held until the owner lifts 4ua', () => {
     held: false } }), null);
 });
 
-test('the rehearsal files the one picked concept', () => {
+/** The order with one Marketing screen registered, or none. */
+function withScreen(file, on) {
+  if (!on) return;
+  const shot = path.join(path.dirname(file), 'marketing-home.png');
+  fs.writeFileSync(shot, 'png');
+  const order = JSON.parse(fs.readFileSync(file, 'utf8'));
+  order.screenAssets = [{ id: 'marketing-home',
+    product: 'MubinFlow - Marketing', file: shot }];
+  fs.writeFileSync(file, JSON.stringify(order));
+}
+
+const told = (on) => {
+  const { file, order } = picked();
+  withScreen(file, on);
+  const o = { ...order, screenAssets: JSON.parse(fs.readFileSync(file,
+    'utf8')).screenAssets };
+  const c = cardConcept(o, pickedCard(o));
+  return { o, c, text: expandShared(o, c, {}, {}) };
+};
+
+test('registered Marketing screens are read, else none are claimed', () => {
+  const none = told(false);
+  assert.ok(!none.c.screenIds.includes('marketing-home'));
+  assert.match(none.text, /Marketing: no screens are on file/);
+  const has = told(true);
+  assert.ok(has.c.screenIds.includes('marketing-home'));
+  assert.ok(has.c.screenIds.length <= 6);
+  assert.match(has.text, /real screens on file \(marketing-home\)/);
+  assert.doesNotMatch(has.text, /Marketing: no screens/);
+  const doc = { cardPick: { id: 'card-s-3' }, landingConcepts: [{
+    ...has.c, status: 'approved',
+    heroTreatment: 'MubinFlow - Marketing shows 48 leads.' }] };
+  assert.match(cardExpandFaults(has.o, doc).join(' '), /invented figures/);
+});
+
+test('a registered screen with no file is refused, never ignored', () => {
+  const { order } = picked();
+  const o = { ...order, screenAssets: [{ id: 'm', product: 'x',
+    file: 'no-such.png' }] };
+  assert.throws(() => cardConcept(o, pickedCard(o)), /needs id, product/);
+});
+
+for (const on of [false, true]) test(`the rehearsal files the one picked `
+  + `concept (Marketing screens: ${on})`, () => {
   const { file } = copy();
+  withScreen(file, on);
   const pick = path.join(path.dirname(file), 'pick.json');
   fs.writeFileSync(pick, JSON.stringify(JSON.parse(fs.readFileSync(
     path.join(JOB, 'docs/card-pick.json'), 'utf8'))));

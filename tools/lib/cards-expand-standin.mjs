@@ -3,6 +3,7 @@
 // picked concept filled out as a maker would, and a review that
 // approves. They prove the wiring and the gates, not the writing.
 import { cardPickOf } from './card-pick.mjs';
+import { figureScreens } from './concept-expand.mjs';
 import { FRESH_SYSTEM } from './fresh-eyes.mjs';
 import { suiteRecordOf } from './visual-flow-council.mjs';
 
@@ -23,14 +24,16 @@ function written(order, c, suite) {
     + `with Book a demo; beside them ${suite.live[0]} by name with its `
     + `Start action.`;
   const corrections = [{ field: 'heroTreatment', was: c.heroTreatment,
-    now: hero, rule: `no screens on file for ${none} (4yo)` }];
+    now: hero, rule: `no invented figures beside ${none} (4yo)` }];
   return { ...c, headline: `${c.headline} / ${AR}`, heroTreatment: hero,
     type: { families: 'Inter Display; IBM Plex Sans Arabic',
       scale: 'Display 64 px, Arabic line height 1.4, body 18 px' },
     suite: { live: suite.live, coming: suite.coming ?? [],
       how: `${live}, each with a Live mark and its action.` },
-    productAndWork: `The broker screens as filed; ${none} by name and `
-      + 'action only, no screens are on file.',
+    productAndWork: figureScreens(order).length > 0
+      ? `The screens as filed (${screens}), ${none} among them.`
+      : `The broker screens as filed; ${none} by name and action only, `
+        + 'no screens are on file.',
     pagePicture: { target: 'full landing page', prompt: 'A full landing '
       + `page: header, first screen (${hero}), products, footer.` },
     angle: 'The working software shown first.',
