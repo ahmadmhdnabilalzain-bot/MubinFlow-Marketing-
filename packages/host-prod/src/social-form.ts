@@ -50,7 +50,7 @@ const PKG = (n: 1 | 2) => packages.packages.find(
  * the client's video split in place of the default (4wn). */
 export function mixForForm(f: Pick<SocialForm, "package"
   | "videoSplit">): Month {
-  const m = { ...PKG(f.package).perMonth };
+  const m = { ...PKG(f.package).perPeriod };
   return f.package === 2 && f.videoSplit ? { ...m, ...f.videoSplit } : m;
 }
 

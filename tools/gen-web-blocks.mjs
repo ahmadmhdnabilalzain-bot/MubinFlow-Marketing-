@@ -11,6 +11,7 @@ import { fileURLToPath } from 'node:url';
 import { buildJson, buildPages } from './lib/web-blocks-gen.mjs';
 import { scanText } from './check-ui-bans.mjs';
 import { segmentText } from './lib/web-pool-summary.mjs';
+import { placeable } from './lib/web-assemble.mjs';
 import { enumsText } from './lib/web-enums.mjs';
 
 const DIR = 'skills/web-blocks';
@@ -66,7 +67,7 @@ if (import.meta.url === `file://${process.argv[1]}`) {
     [b.id, b]));
   files[path.join(DIR, 'placeable.md')] = segmentText(cat);
   // the long enums of the placeable blocks, one section a block
-  files[path.join(DIR, 'enums.md')] = enumsText([...cat.values()]);
+  files[path.join(DIR, 'enums.md')] = enumsText(placeable(cat));
   const stale = [];
   for (const [file, text] of Object.entries(files)) {
     const have = fs.existsSync(file) ? fs.readFileSync(file, 'utf8') : null;

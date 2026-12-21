@@ -34,16 +34,22 @@ const wrap = (s) => {
 export async function extract(group) {
   const mod = await import(pathToFileURL(path.join(ROOT, SOURCES[group]))
     .href);
-  return extractModule(mod);
+  return extractModule(mod, heldOf(group));
 }
+
+/** The names of a group's lines held in English (LEDGER 4wa): they are
+ * read from org/client-arabic/held.json, never written to the group. */
+export const heldOf = (group) => Object.keys(JSON.parse(fs.readFileSync(
+  path.join(ROOT, "org/client-arabic/held.json"), "utf8")).lines[group]
+  ?? {});
 
 /** The Words functions of a module. A function that cannot be read (it
  * throws, or takes a destructured argument that a slot cannot fill) is
  * listed in `skipped`, never written with "undefined" in its text. */
-export function extractModule(mod) {
+export function extractModule(mod, held = []) {
   const file = { en: {}, ar: {} }; const skipped = [];
   for (const [name, fn] of Object.entries(mod)) {
-    if (typeof fn !== "function") continue;
+    if (typeof fn !== "function" || held.includes(name)) continue;
     const head = fn.toString().split("=>")[0].trim();
     const params = head.replace(/^(async\s*)?\(?|\)?$/g, "")
       .split(",").map((p) => p.trim().split(/[:=\s]/)[0]).filter(Boolean);
