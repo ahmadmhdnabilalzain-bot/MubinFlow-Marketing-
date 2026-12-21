@@ -5,34 +5,34 @@ token is counted as four characters unless a line says it was measured.
 
 ## What was upgraded (from git)
 
-179 commits touched the pool's map, scope, cards or door in the last day:
-- Merge gs-film-finish and camera-colour; LEDGER 4xg-4xj (site answers, start
-  now)
-- Brief w-own-site-3 for 4xe (owner judges); LEDGER 4xf Gemini key saved
-- LEDGER 4xe: the owner judges mubinflow.ae; brief w-own-site-3 rewritten
-- Merge fixes: separate CAM tests, declared craft key, regenerate, retrieval
-  wording
-- Merge w-ads-roi; LEDGER 4xd site first
-- Merge w-review-seo-ads r5; LEDGER 4xc
-- W-AD-SCRIPTS: shorten the reel text; one source of truth for plan shapes
-- Merge sfx-music, plan-trace, gs-lib-3d, gs-web-enums, gs-lib-ui,
-  gs-lib-charts, gs-web-b, result-lessons r2; regen; proof fields as paths
-- Merge w-logo-scope, w-ad-scripts r2; regen
-- gs-web-enums: glyph columns, metal paint, squish and scrub, exit prompt
-  reach an order
-- Merge craft cgi-vfx; LEDGER 4wz, 4xa, 4xb; briefs W-ADS-ROI, W-SCRIPT-FIRST
-- Grow the env-scene library: oasis, creek, fort, gallery sets (gs-lib-3d)
+141 commits touched the pool's map, scope, cards or door in the last day:
+- Wrap pool-ingests lines
+- Fix suite 3h: frozen owner order for sign tests, Zernio v2 body in tests,
+  gen-loop, option, month, frame and actor lists, Choosing section, Markov
+  wording, dvh
+- Regenerate after fix-suite-3 and w-web-fix-pool
+- Regenerate after fix-suite-3 s6 and w-web-fix-platform
+- Pool: align website knowledge with the lead's rulings 4xp, 4xq
+- Fix suite 3g: espeak-ng in CI, craft paragraph measure, true-peak claim
+  follows the measure, marketing prefix on 21 exports, Arabic scope for new
+  cases
+- Regenerate after LEDGER 4xq
+- Regenerate pool after fix-suite-3
+- Merge fix-suite-3 (perPeriod); LEDGER 4xq lead's web calls
+- Regenerate after merging review-memory, script-first r2, social-doors
+- Owner signs the mubinflow.ae brief (typed Confirmed); LEDGER 4xp visuals win
+- LEDGER 4xo: owner signs off the mubinflow.ae client brief
 
-Ingest journal: 434 ingests on 2026-12-20, 2026-12-21.
+Ingest journal: 437 ingests on 2026-12-20, 2026-12-21.
 
 ## What it includes
 
-4915 sources, 27567 KB.
+4916 sources, 27568 KB.
 
 | segment | sources | size |
 | --- | --- | --- |
 | rules | 30 | 262 KB |
-| craft | 1729 | 11017 KB |
+| craft | 1730 | 11018 KB |
 | taste | 93 | 292 KB |
 | studies | 2760 | 14337 KB |
 | review-bar | 242 | 1260 KB |
@@ -48,7 +48,7 @@ Ingest journal: 434 ingests on 2026-12-20, 2026-12-21.
 ## Common knowledge copied into it
 
 1779 sources (10555 KB) are common to every service and copied into this one;
-2383 (12457 KB) are shared with some services; 753 (4556 KB) are this
+2383 (12457 KB) are shared with some services; 754 (4556 KB) are this
 service's own.
 - docs/standards/judge-standards.md (146 KB)
 - skills/measurement/sources.md (124 KB)
@@ -68,11 +68,11 @@ cached prefix; a seat with a shell may open a segment or read a source.
 
 | step | size | tokens (about) |
 | --- | --- | --- |
-| make | 453 KB | 115875 |
-| review | 274 KB | 70024 |
-| plan | 238 KB | 60974 |
-| study | 591 KB | 151297 |
-| all | 231 KB | 59058 |
+| make | 453 KB | 115863 |
+| review | 273 KB | 69990 |
+| plan | 238 KB | 60940 |
+| study | 591 KB | 151262 |
+| all | 231 KB | 59023 |
 
 - make opens: rules, craft, taste
 - review opens: rules, review-bar, taste
@@ -103,7 +103,7 @@ Left out of the pool on purpose:
 
 | part | characters | tokens (about) |
 | --- | --- | --- |
-| stable door prefix (cached) | 371818 | 92955 |
+| stable door prefix (cached) | 371680 | 92920 |
 | pack list after it | 462 | 116 |
 
 By size, 93.1 per cent of a call is the stable prefix, which a warm call reads
