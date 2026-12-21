@@ -8,7 +8,8 @@ import { signoffCommand } from './lib/make-signoff.mjs';
 import { conceptDocFaults, repickFaults } from './lib/concept-set.mjs';
 import { refusals } from './visual-flow.mjs';
 
-const card = (id) => ({ ownerPick: { card: { id, pictureFile: 'none' } }, records: [],
+const card = (id) => ({
+  ownerPick: { card: { id, pictureFile: 'none' } }, records: [],
   signed: [], job: 'agency-only' });
 const doc = (...ids) => ({ body: { landingConcepts: ids.map((id) =>
   ({ id })) } });
