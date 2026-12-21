@@ -4,8 +4,10 @@
 // package lists. `--check` writes nothing and exits 1 when a file on
 // disk differs, is missing or is stray.
 // Run with the tsx loader: node --import tsx tools/gen-web-blocks.mjs
+import { spawnSync } from 'node:child_process';
 import fs from 'node:fs';
 import path from 'node:path';
+import { fileURLToPath } from 'node:url';
 import { buildJson, buildPages } from './lib/web-blocks-gen.mjs';
 
 const DIR = 'skills/web-blocks';
@@ -24,6 +26,17 @@ export async function collect() {
     blocks.push(...m.WEB_BLOCKS);
   }
   return blocks;
+}
+
+// The pool runs this as `node tools/gen-web-blocks.mjs`; the package
+// lists are TypeScript, so it starts itself again under tsx.
+const bare = !process.execArgv.some((a) => a.includes('tsx'))
+  && !(process.env.NODE_OPTIONS ?? '').includes('tsx');
+if (import.meta.url === `file://${process.argv[1]}` && bare) {
+  const r = spawnSync(process.execPath, ['--import', 'tsx',
+    fileURLToPath(import.meta.url), ...process.argv.slice(2)],
+  { stdio: 'inherit' });
+  process.exit(r.status ?? 1);
 }
 
 if (import.meta.url === `file://${process.argv[1]}`) {
