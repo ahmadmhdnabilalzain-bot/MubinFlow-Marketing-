@@ -92,3 +92,9 @@ The health view (`build-ops.ts`): صلاحيات الربط; الربط; تنت�
 - `me.adsPreview.failed`, `.refused` and `.said.*` (what the client is
   told after approving an ad, asking a change or approving the budget):
   plain Modern Standard wording, no native reader yet.
+
+## Added by w-launch-walk, awaiting the attested-usage check (4cx)
+
+- `me.chat.begin` (now takes the service's name), `me.thread.kind.intake`
+  ("Order chat"), `me.thread.sendIntake`: plain Modern Standard wording,
+  no native reader yet.

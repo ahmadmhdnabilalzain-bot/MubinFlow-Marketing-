@@ -2,6 +2,7 @@
 import { redirect } from "next/navigation";
 import { seatForClient } from "../../../server/signup-seat";
 import { signupWorld } from "../../../server/signup";
+import { chatRouteOf } from "../../../lib/service-chats";
 
 /** Chooses a tier for the period the client names (the day it starts
  * and its days) and goes to its order. */
@@ -14,7 +15,13 @@ export async function chooseTier(form: FormData) {
     { start: String(form.get("start") ?? ""),
       days: Number(form.get("days")) }, service);
   // the pick opens the job and the client lands in its intake chat
-  if (r.ok && r.job) redirect("/client/chat");
+  // the chat of the service picked, not the website's; a content
+  // order files its form first (SOC-17), which the chat waits for
+  if (r.ok && r.job && service === "organic-social") {
+    redirect(`/start/social?order=${encodeURIComponent(r.order.id)}`);
+  }
+  if (r.ok && r.job) redirect(chatRouteOf(service ?? "website")
+    ?? "/client/chat");
   redirect(`/checkout/${client}${r.ok ? "" : `?error=${r.code}`}`);
 }
 

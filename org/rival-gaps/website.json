@@ -835,16 +835,17 @@
    },
    "ours": [
     "Client app under apps/web: sign-up, chat intake, brief",
-    "read-back, picks, messages. Only the website service is",
-    "open."
+    "read-back, checkout, picks, messages, build progress. The",
+    "five launch services are each walked from sign-up to the",
+    "signed brief (docs/verification/launch-walk/)."
    ],
    "gap": [
-    "Ordering and chat experience cover one service of five; no",
-    "live edit by chat after delivery; no preview of the site",
-    "while it builds."
+    "Live edit by chat after delivery is not built (4wd). The",
+    "private preview of the site shows once a build round",
+    "exists; the stub host builds none, so it was not walked."
    ],
    "unit": "rv-front-walk",
-   "status": "open"
+   "status": "building"
   },
   {
    "id": "website.unicorn-studio.experience",
@@ -867,16 +868,17 @@
    },
    "ours": [
     "Client app under apps/web: sign-up, chat intake, brief",
-    "read-back, picks, messages. Only the website service is",
-    "open."
+    "read-back, checkout, picks, messages, build progress. The",
+    "five launch services are each walked from sign-up to the",
+    "signed brief (docs/verification/launch-walk/)."
    ],
    "gap": [
-    "Ordering and chat experience cover one service of five; no",
-    "live edit by chat after delivery; no preview of the site",
-    "while it builds."
+    "Live edit by chat after delivery is not built (4wd). The",
+    "private preview of the site shows once a build round",
+    "exists; the stub host builds none, so it was not walked."
    ],
    "unit": "rv-front-walk",
-   "status": "open"
+   "status": "building"
   },
   {
    "id": "website.lusion.experience",
@@ -898,16 +900,17 @@
    },
    "ours": [
     "Client app under apps/web: sign-up, chat intake, brief",
-    "read-back, picks, messages. Only the website service is",
-    "open."
+    "read-back, checkout, picks, messages, build progress. The",
+    "five launch services are each walked from sign-up to the",
+    "signed brief (docs/verification/launch-walk/)."
    ],
    "gap": [
-    "Ordering and chat experience cover one service of five; no",
-    "live edit by chat after delivery; no preview of the site",
-    "while it builds."
+    "Live edit by chat after delivery is not built (4wd). The",
+    "private preview of the site shows once a build round",
+    "exists; the stub host builds none, so it was not walked."
    ],
    "unit": "rv-front-walk",
-   "status": "open"
+   "status": "building"
   },
   {
    "id": "website.igloo.experience",
@@ -928,16 +931,17 @@
    },
    "ours": [
     "Client app under apps/web: sign-up, chat intake, brief",
-    "read-back, picks, messages. Only the website service is",
-    "open."
+    "read-back, checkout, picks, messages, build progress. The",
+    "five launch services are each walked from sign-up to the",
+    "signed brief (docs/verification/launch-walk/)."
    ],
    "gap": [
-    "Ordering and chat experience cover one service of five; no",
-    "live edit by chat after delivery; no preview of the site",
-    "while it builds."
+    "Live edit by chat after delivery is not built (4wd). The",
+    "private preview of the site shows once a build round",
+    "exists; the stub host builds none, so it was not walked."
    ],
    "unit": "rv-front-walk",
-   "status": "open"
+   "status": "building"
   },
   {
    "id": "website.paper-shaders.experience",
@@ -959,16 +963,17 @@
    },
    "ours": [
     "Client app under apps/web: sign-up, chat intake, brief",
-    "read-back, picks, messages. Only the website service is",
-    "open."
+    "read-back, checkout, picks, messages, build progress. The",
+    "five launch services are each walked from sign-up to the",
+    "signed brief (docs/verification/launch-walk/)."
    ],
    "gap": [
-    "Ordering and chat experience cover one service of five; no",
-    "live edit by chat after delivery; no preview of the site",
-    "while it builds."
+    "Live edit by chat after delivery is not built (4wd). The",
+    "private preview of the site shows once a build round",
+    "exists; the stub host builds none, so it was not walked."
    ],
    "unit": "rv-front-walk",
-   "status": "open"
+   "status": "building"
   },
   {
    "id": "website.react-bits.experience",
@@ -989,16 +994,17 @@
    },
    "ours": [
     "Client app under apps/web: sign-up, chat intake, brief",
-    "read-back, picks, messages. Only the website service is",
-    "open."
+    "read-back, checkout, picks, messages, build progress. The",
+    "five launch services are each walked from sign-up to the",
+    "signed brief (docs/verification/launch-walk/)."
    ],
    "gap": [
-    "Ordering and chat experience cover one service of five; no",
-    "live edit by chat after delivery; no preview of the site",
-    "while it builds."
+    "Live edit by chat after delivery is not built (4wd). The",
+    "private preview of the site shows once a build round",
+    "exists; the stub host builds none, so it was not walked."
    ],
    "unit": "rv-front-walk",
-   "status": "open"
+   "status": "building"
   },
   {
    "id": "website.aceternity.experience",
@@ -1020,16 +1026,17 @@
    },
    "ours": [
     "Client app under apps/web: sign-up, chat intake, brief",
-    "read-back, picks, messages. Only the website service is",
-    "open."
+    "read-back, checkout, picks, messages, build progress. The",
+    "five launch services are each walked from sign-up to the",
+    "signed brief (docs/verification/launch-walk/)."
    ],
    "gap": [
-    "Ordering and chat experience cover one service of five; no",
-    "live edit by chat after delivery; no preview of the site",
-    "while it builds."
+    "Live edit by chat after delivery is not built (4wd). The",
+    "private preview of the site shows once a build round",
+    "exists; the stub host builds none, so it was not walked."
    ],
    "unit": "rv-front-walk",
-   "status": "open"
+   "status": "building"
   },
   {
    "id": "website.obys-agency.experience",
@@ -1051,16 +1058,17 @@
    },
    "ours": [
     "Client app under apps/web: sign-up, chat intake, brief",
-    "read-back, picks, messages. Only the website service is",
-    "open."
+    "read-back, checkout, picks, messages, build progress. The",
+    "five launch services are each walked from sign-up to the",
+    "signed brief (docs/verification/launch-walk/)."
    ],
    "gap": [
-    "Ordering and chat experience cover one service of five; no",
-    "live edit by chat after delivery; no preview of the site",
-    "while it builds."
+    "Live edit by chat after delivery is not built (4wd). The",
+    "private preview of the site shows once a build round",
+    "exists; the stub host builds none, so it was not walked."
    ],
    "unit": "rv-front-walk",
-   "status": "open"
+   "status": "building"
   },
   {
    "id": "website.apple-siri.experience",
@@ -1082,16 +1090,17 @@
    },
    "ours": [
     "Client app under apps/web: sign-up, chat intake, brief",
-    "read-back, picks, messages. Only the website service is",
-    "open."
+    "read-back, checkout, picks, messages, build progress. The",
+    "five launch services are each walked from sign-up to the",
+    "signed brief (docs/verification/launch-walk/)."
    ],
    "gap": [
-    "Ordering and chat experience cover one service of five; no",
-    "live edit by chat after delivery; no preview of the site",
-    "while it builds."
+    "Live edit by chat after delivery is not built (4wd). The",
+    "private preview of the site shows once a build round",
+    "exists; the stub host builds none, so it was not walked."
    ],
    "unit": "rv-front-walk",
-   "status": "open"
+   "status": "building"
   },
   {
    "id": "website.overrrides.experience",
@@ -1112,16 +1121,17 @@
    },
    "ours": [
     "Client app under apps/web: sign-up, chat intake, brief",
-    "read-back, picks, messages. Only the website service is",
-    "open."
+    "read-back, checkout, picks, messages, build progress. The",
+    "five launch services are each walked from sign-up to the",
+    "signed brief (docs/verification/launch-walk/)."
    ],
    "gap": [
-    "Ordering and chat experience cover one service of five; no",
-    "live edit by chat after delivery; no preview of the site",
-    "while it builds."
+    "Live edit by chat after delivery is not built (4wd). The",
+    "private preview of the site shows once a build round",
+    "exists; the stub host builds none, so it was not walked."
    ],
    "unit": "rv-front-walk",
-   "status": "open"
+   "status": "building"
   },
   {
    "id": "website.lovable.experience",
@@ -1144,16 +1154,17 @@
    },
    "ours": [
     "Client app under apps/web: sign-up, chat intake, brief",
-    "read-back, picks, messages. Only the website service is",
-    "open."
+    "read-back, checkout, picks, messages, build progress. The",
+    "five launch services are each walked from sign-up to the",
+    "signed brief (docs/verification/launch-walk/)."
    ],
    "gap": [
-    "Ordering and chat experience cover one service of five; no",
-    "live edit by chat after delivery; no preview of the site",
-    "while it builds."
+    "Live edit by chat after delivery is not built (4wd). The",
+    "private preview of the site shows once a build round",
+    "exists; the stub host builds none, so it was not walked."
    ],
    "unit": "rv-front-walk",
-   "status": "open"
+   "status": "building"
   },
   {
    "id": "website.figma.experience",
@@ -1176,16 +1187,17 @@
    },
    "ours": [
     "Client app under apps/web: sign-up, chat intake, brief",
-    "read-back, picks, messages. Only the website service is",
-    "open."
+    "read-back, checkout, picks, messages, build progress. The",
+    "five launch services are each walked from sign-up to the",
+    "signed brief (docs/verification/launch-walk/)."
    ],
    "gap": [
-    "Ordering and chat experience cover one service of five; no",
-    "live edit by chat after delivery; no preview of the site",
-    "while it builds."
+    "Live edit by chat after delivery is not built (4wd). The",
+    "private preview of the site shows once a build round",
+    "exists; the stub host builds none, so it was not walked."
    ],
    "unit": "rv-front-walk",
-   "status": "open"
+   "status": "building"
   },
   {
    "id": "website.wix.experience",
@@ -1210,16 +1222,17 @@
    },
    "ours": [
     "Client app under apps/web: sign-up, chat intake, brief",
-    "read-back, picks, messages. Only the website service is",
-    "open."
+    "read-back, checkout, picks, messages, build progress. The",
+    "five launch services are each walked from sign-up to the",
+    "signed brief (docs/verification/launch-walk/)."
    ],
    "gap": [
-    "Ordering and chat experience cover one service of five; no",
-    "live edit by chat after delivery; no preview of the site",
-    "while it builds."
+    "Live edit by chat after delivery is not built (4wd). The",
+    "private preview of the site shows once a build round",
+    "exists; the stub host builds none, so it was not walked."
    ],
    "unit": "rv-front-walk",
-   "status": "open"
+   "status": "building"
   },
   {
    "id": "website.horizonx.arabic",
