@@ -145,6 +145,7 @@ export * as fxWebcamGrid from "./fx/webcam-grid";
 // capc glow surfaces
 export * as glowSurfaces from "./fx/glow-surfaces";
 export * as cursorImage from "./fx/cursor-image";
+export * as liveCursors from "./fx/live-cursors";
 // capc-electric
 export * as fxElectric from "./fx/electric";
 // capc-paper-fx: sticker peel, ticket tear, 3D card flip

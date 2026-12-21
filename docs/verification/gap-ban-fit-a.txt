@@ -1,0 +1,78 @@
+gap-ban-fit-a: electric (BG10) and text-glyph (TX08, TX09) made to fit
+the design bans and entered in the catalogue (LEDGER 4vy)
+Run: 21 December 2026, headless Chromium, no model call, no cost.
+
+WHAT WAS WRONG. check-ui-bans.mjs saw no breach in the folders; they were
+held out by hand (FX_HELD_OUT) for what the code did: a 18 px glow and
+cyan #6fc8ff (4sd s2), pink and cyan glitch layers (4se C, 4sd s2), an
+SVG outline path (4sf) and a gradient sheen (gradient-text gate, 4se C).
+The bans and their checker are unchanged.
+
+WHAT CHANGED
+ electric: one hairline pass (at most 1.25 px), shadowBlur 0, opacity at
+   most 95%, colour only a grey or paper #F4F6F8 (neutralColour turns any
+   hue, pure white and pure black into paper). Block id electric (kind
+   bolt or border). Flash governor kept (under three strikes a second).
+ text-glyph: split (two aria-hidden whole-word ghosts in the text's own
+   colour at 50% and 30%, three passes at most, none under reduced
+   motion; no pink or cyan) and outline (hairline text outline wiped on
+   along the reading direction by a spring easing, then fill; plain CSS,
+   no SVG). Sheen and the SVG draw-on are removed. Arabic: plain fill
+   only. Block id text-glyph (mode split or outline).
+ entered: descriptors (catalogue-a/b), adapters (tools/lib/web-runtime/
+   fx/electric.ts, glyph.ts), registry ADAPTERS and HINTS, FX_HELD_OUT now
+   holds only path-scrub and lanyard; org/web-blocks.json, skills/
+   web-blocks and the pool regenerated and ingested.
+
+TESTS (each fails on the old code: no HAIRLINE/neutralColour/splitText/
+outlineFill, and the held-out list refused both blocks)
+ packages/site-runtime vitest, fx/electric (5 files) and fx/text-glyph:
+   38 pass. ban-fit.test.ts: no shadow, width <= 1.25, one colour.
+ tools/web-assemble-fx.test.mjs: 12 pass (both blocks mount, bad prop
+   refused: kind plasma, mode glitch).
+ tools/web-orders.test.mjs: 7 pass; the order set fit (concept names
+   electric and text-glyph) is placeable, in the door, and a page built
+   as the concept says assembles with both mounted.
+
+FREE CAPTURE (node --import tsx tools/web-ban-fit-live.mjs)
+order set fit: electric, text-glyph
+assemble ok: true; blocks: 2; runtime gzip: 5158
+
+390 px, normal: console errors 0
+  frames: draws 4096, frames that drew 32, in the last second 24; mounted 2/2, runtime says reduced=false
+  electric: state mounted, canvases 1, text 39 chars, 390x368px, shown true, data {"mfBlock":"electric","mfAt":"0","mfProps":"{\"kind\":\"bolt\",\"seed\":7,\"amp\":3,\"radius\":16}","mfState":"mounted","video":null}
+  text-glyph: state mounted, canvases 0, text 19 chars, 390x476px, shown true, data {"mfBlock":"text-glyph","mfAt":"1","mfProps":"{\"mode\":\"outline\",\"seconds\":1,\"shift\":3}","mfState":"mounted","video":null}
+
+390 px, reduced-motion: console errors 0
+  frames: draws 128, frames that drew 0, in the last second 0; mounted 2/2, runtime says reduced=true
+  electric: state mounted, canvases 1, text 39 chars, 390x368px, shown true, data {"mfBlock":"electric","mfAt":"0","mfProps":"{\"kind\":\"bolt\",\"seed\":7,\"amp\":3,\"radius\":16}","mfState":"mounted","video":null}
+  text-glyph: state mounted, canvases 0, text 19 chars, 390x476px, shown true, data {"mfBlock":"text-glyph","mfAt":"1","mfProps":"{\"mode\":\"outline\",\"seconds\":1,\"shift\":3}","mfState":"mounted","video":null}
+
+390 px, no-script: console errors 0
+  electric: state null, canvases 0, text 39 chars, 390x368px, shown true
+  text-glyph: state null, canvases 0, text 19 chars, 390x476px, shown true
+
+1440 px, normal: console errors 0
+  frames: draws 4096, frames that drew 32, in the last second 24; mounted 2/2, runtime says reduced=false
+  electric: state mounted, canvases 1, text 39 chars, 1440x368px, shown true, data {"mfBlock":"electric","mfAt":"0","mfProps":"{\"kind\":\"bolt\",\"seed\":7,\"amp\":3,\"radius\":16}","mfState":"mounted","video":null}
+  text-glyph: state mounted, canvases 0, text 19 chars, 1440x260px, shown true, data {"mfBlock":"text-glyph","mfAt":"1","mfProps":"{\"mode\":\"outline\",\"seconds\":1,\"shift\":3}","mfState":"mounted","video":null}
+
+1440 px, reduced-motion: console errors 0
+  frames: draws 128, frames that drew 0, in the last second 0; mounted 2/2, runtime says reduced=true
+  electric: state mounted, canvases 1, text 39 chars, 1440x368px, shown true, data {"mfBlock":"electric","mfAt":"0","mfProps":"{\"kind\":\"bolt\",\"seed\":7,\"amp\":3,\"radius\":16}","mfState":"mounted","video":null}
+  text-glyph: state mounted, canvases 0, text 19 chars, 1440x260px, shown true, data {"mfBlock":"text-glyph","mfAt":"1","mfProps":"{\"mode\":\"outline\",\"seconds\":1,\"shift\":3}","mfState":"mounted","video":null}
+
+1440 px, no-script: console errors 0
+  electric: state null, canvases 0, text 39 chars, 1440x368px, shown true
+  text-glyph: state null, canvases 0, text 19 chars, 1440x260px, shown true
+
+weight (gzip, every file of the build): 5813 bytes (6 KiB) in 2 files
+  index.html: 1112 bytes, gzip 655
+  mf-runtime.js: 11362 bytes, gzip 5158
+
+Frames: docs/verification/gap-ban-fit-a-shots/ (390 and 1440, normal,
+reduced motion, no script). Numbers only; no look is judged (4tr).
+
+ROWS. bg10 and tx08 closed-with-proof. tx09 stays open: the draw-on then
+fill is built and proved; the gradient sheen is barred by 4se C
+(gate gradient-text) and will not be built.

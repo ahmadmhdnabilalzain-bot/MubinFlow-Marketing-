@@ -41,6 +41,19 @@ export const SETS = {
       ['211F1C', 'F3EDE2', 'B5472E']),
     blocks: ['text-gl', 'bg-retro', 'cursor-image', 'gallery-fx',
       'micro-tactile', 'paper-fx'], pictures: 4 },
+  fit: { standIn: ME('volt-bay', 'Volt Bay Charging'),
+    intake: intake('Volt Bay Charging', 'Dubai, Al Quoz',
+      'A fast-charging hub for electric cars in Al Quoz with a lounge '
+      + 'and bays open all night.',
+      'Bring drivers to the hub and sell lounge memberships.'),
+    concept: concept('Open all night', 'The bays never close.',
+      'Place these blocks, each once. The hero is the block electric '
+      + '(kind bolt) behind the headline Open all night, in a band with '
+      + 'a min-height. The strap line under the headline is the block '
+      + 'text-glyph (mode outline) holding the words Charging bays, '
+      + 'Al Quoz.',
+      ['0F1316', 'F4F6F8', '8A8F98']),
+    blocks: ['electric', 'text-glyph'], pictures: 1 },
   ui: { standIn: ME('dunes-cycles', 'Dunes Cycles'),
     intake: intake('Dunes Cycles', 'Dubai, Al Quoz',
       'A bicycle workshop in Al Quoz that services and builds bikes and '
@@ -127,4 +140,17 @@ export const SETS = {
       + 'of its own.',
       ['1F2A2E', 'F1ECE2', 'B8892E']),
     blocks: ['lanyard', 'path-scrub'], pictures: 1 },
+  depth: { standIn: ME('majlis-lamps', 'Majlis Lamps'),
+    intake: intake('Majlis Lamps', 'Dubai, Al Serkal Avenue',
+      'A lighting studio on Al Serkal Avenue that makes brass and glass '
+      + 'lamps for homes and cafes.',
+      'Sell the lamp collection and book home lighting visits.'),
+    concept: concept('Light, moved', 'A lamp is judged by the light it '
+      + 'throws.', 'Place the block depth-relight once, in the hero, '
+      + 'holding the order\'s picture of the brass lamp as its <img> '
+      + '(heightScale 0.08, strength 0.03). It gives the photo a soft '
+      + 'point light that follows the pointer and a small depth shift. '
+      + 'Behind it the <img> stays as the fallback.',
+      ['1E1A16', 'F4EEE4', 'C2862F']),
+    blocks: ['depth-relight'], pictures: 1 },
 };

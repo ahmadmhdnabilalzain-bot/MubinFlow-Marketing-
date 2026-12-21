@@ -4,7 +4,7 @@
     "WEB_BLOCKS of each package. Do not edit. Text fields are",
     "lists of lines: join them with a space."
   ],
-  "count": 73,
+  "count": 76,
   "blocks": [
     {
       "id": "alpha-loop",
@@ -632,7 +632,7 @@
       "kind": "mount",
       "mount": "mountRelight",
       "what": [
-        "Gives a flat photo depth: pointer parallax, point and",
+        "Gives a flat photo depth: pointer depth shift, point and",
         "window light and shadows cast from a depth map."
       ],
       "props": {
@@ -819,6 +819,70 @@
       ],
       "needs": [
         "picture"
+      ]
+    },
+    {
+      "id": "electric",
+      "package": "@payroll/marketing-site-runtime",
+      "family": "background",
+      "kind": "mount",
+      "mount": "mountElectric",
+      "what": [
+        "A hairline bolt of light that strikes now and then",
+        "behind the words, or a hairline border that ripples",
+        "round the mount. One thin stroke in the words' own grey",
+        "or paper, no glow."
+      ],
+      "props": {
+        "type": "object",
+        "properties": {
+          "kind": {
+            "type": "string",
+            "default": "bolt",
+            "enum": [
+              "bolt",
+              "border"
+            ]
+          },
+          "seed": {
+            "type": "integer",
+            "default": 7,
+            "minimum": 1,
+            "maximum": 99
+          },
+          "amp": {
+            "type": "integer",
+            "default": 3,
+            "minimum": 1,
+            "maximum": 4
+          },
+          "radius": {
+            "type": "integer",
+            "default": 16,
+            "minimum": 0,
+            "maximum": 40
+          }
+        },
+        "additionalProperties": false
+      },
+      "budget": {
+        "gzipBytes": 3500,
+        "frameMs": 8
+      },
+      "reducedMotion": [
+        "One frozen frame; no timer runs and nothing flashes."
+      ],
+      "rtl": {
+        "supported": true,
+        "how": [
+          "No text; the picture is symmetric."
+        ]
+      },
+      "fallback": [
+        "The mount's own words on its own colour."
+      ],
+      "needs": [
+        "none"
       ]
     },
     {
@@ -1713,6 +1777,69 @@
       ],
       "needs": [
         "picture"
+      ]
+    },
+    {
+      "id": "live-cursors",
+      "package": "@payroll/marketing-site-runtime",
+      "family": "interact",
+      "kind": "mount",
+      "mount": "mountLiveCursors",
+      "what": [
+        "Visitors on the same page see each other's pointers as",
+        "small rings that glide; no names, no storage, off until",
+        "the order turns it on and the site's own host runs the",
+        "relay."
+      ],
+      "props": {
+        "type": "object",
+        "properties": {
+          "on": {
+            "type": "boolean",
+            "default": false
+          },
+          "relay": {
+            "type": "string",
+            "default": "/mf-presence",
+            "pattern": "^/[a-z0-9/_-]{1,40}$",
+            "minLength": 2,
+            "maxLength": 41
+          },
+          "max": {
+            "type": "integer",
+            "default": 8,
+            "minimum": 1,
+            "maximum": 12
+          },
+          "lang": {
+            "type": "string",
+            "default": "en",
+            "enum": [
+              "en"
+            ]
+          }
+        },
+        "additionalProperties": false
+      },
+      "budget": {
+        "gzipBytes": 3000,
+        "frameMs": 4
+      },
+      "reducedMotion": [
+        "Off: no ring is drawn, nothing is sent or heard."
+      ],
+      "rtl": {
+        "supported": true,
+        "how": [
+          "Positions are shares of the box and mirror with dir; the",
+          "button sits at the end edge."
+        ]
+      },
+      "fallback": [
+        "The mount's own content, with no rings and no button."
+      ],
+      "needs": [
+        "none"
       ]
     },
     {
@@ -3987,6 +4114,63 @@
         "The mount's own words, still selectable. Needs WebGL;",
         "none, a data saver or reduced motion keeps the plain",
         "text."
+      ],
+      "needs": [
+        "none"
+      ]
+    },
+    {
+      "id": "text-glyph",
+      "package": "@payroll/marketing-site-runtime",
+      "family": "text",
+      "kind": "mount",
+      "mount": "mountTextGlyph",
+      "what": [
+        "The mount's own words either jitter as two faint ghost",
+        "copies a few times and settle, or wipe on as a hairline",
+        "outline and then fill. No colour split, no gradient."
+      ],
+      "props": {
+        "type": "object",
+        "properties": {
+          "mode": {
+            "type": "string",
+            "default": "split",
+            "enum": [
+              "split",
+              "outline"
+            ]
+          },
+          "seconds": {
+            "type": "number",
+            "default": 1,
+            "minimum": 0.4,
+            "maximum": 3
+          },
+          "shift": {
+            "type": "integer",
+            "default": 3,
+            "minimum": 1,
+            "maximum": 6
+          }
+        },
+        "additionalProperties": false
+      },
+      "budget": {
+        "gzipBytes": 2500
+      },
+      "reducedMotion": [
+        "The words show at once, filled; no ghost is made."
+      ],
+      "rtl": {
+        "supported": true,
+        "how": [
+          "The outline wipes in from the end edge; Arabic keeps the",
+          "plain words."
+        ]
+      },
+      "fallback": [
+        "The mount's own words."
       ],
       "needs": [
         "none"

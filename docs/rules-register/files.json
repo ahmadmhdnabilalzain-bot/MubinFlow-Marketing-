@@ -14871,6 +14871,21 @@
    ]
   },
   {
+   "id": "org/acceptance/runs/gap-video-voice-tests.txt",
+   "rules": 4,
+   "kinds": "all",
+   "words": [
+    "# Subtest: the gate refuses a service with an open row ⏎ ",
+    "ok 13 - the gate refuses a service with an open row"
+   ],
+   "check": "review",
+   "reasonKey": "guidance",
+   "reason": [
+    "guidance to an agent: the door hands it over (tested), and ",
+    "whether the work obeys it is judged by the reviewers"
+   ]
+  },
+  {
    "id": "org/acceptance/runs/q3-engine-tests.txt",
    "rules": 6,
    "kinds": "all",
@@ -16677,7 +16692,7 @@
   },
   {
    "id": "org/rival-gaps/website.json",
-   "rules": 37,
+   "rules": 38,
    "kinds": "website",
    "words": [
     "\"First concepts must arrive in 2 to 3 minutes after\", ⏎ ",
@@ -25175,6 +25190,18 @@
    "evidence": [
     "packages/env-scenes/tests/browser.test.ts",
     "packages/env-scenes/tests/budget.test.ts"
+   ]
+  },
+  {
+   "id": "packages/env-scenes/src/catalogue.ts",
+   "rules": 1,
+   "kinds": "all",
+   "words": [
+    "// on, never a page."
+   ],
+   "check": "code",
+   "evidence": [
+    "packages/env-scenes/tests/catalogue.test.ts"
    ]
   },
   {
@@ -35119,6 +35146,21 @@
    ]
   },
   {
+   "id": "packages/site-runtime/src/fx/electric/draw.ts",
+   "rules": 1,
+   "kinds": "website",
+   "words": [
+    "// neon. One hairline pass, never wider than HAIRLINE, no ",
+    "shadow at all;"
+   ],
+   "check": "review",
+   "reasonKey": "guidance",
+   "reason": [
+    "guidance to an agent: the door hands it over (tested), and ",
+    "whether the work obeys it is judged by the reviewers"
+   ]
+  },
+  {
    "id": "packages/site-runtime/src/fx/electric/flash.ts",
    "rules": 1,
    "kinds": "website",
@@ -35131,6 +35173,20 @@
    "reason": [
     "guidance to an agent: the door hands it over (tested), and ",
     "whether the work obeys it is judged by the reviewers"
+   ]
+  },
+  {
+   "id": "packages/site-runtime/src/fx/electric/index.ts",
+   "rules": 1,
+   "kinds": "website",
+   "words": [
+    "* (the neon the bans refuse), pure white and pure black ",
+    "fall to paper. */"
+   ],
+   "check": "code",
+   "evidence": [
+    "packages/site-runtime/tests/client-model.test.ts",
+    "packages/site-runtime/tests/consent.test.ts"
    ]
   },
   {
@@ -35243,30 +35299,14 @@
    "rules": 2,
    "kinds": "website",
    "words": [
-    "// must not move (reduced motion, data saver, low memory, ",
-    "no WebAssembly) ⏎ /** Mount the badge in `host`; the host ",
-    "must have a height. */"
+    "// must not move (reduced motion, data saver, low memory) ",
+    "⏎ /** Mount the badge in `host`; the host must have a ",
+    "height. */"
    ],
    "check": "code",
    "evidence": [
     "packages/site-runtime/tests/client-model.test.ts",
     "packages/site-runtime/tests/consent.test.ts"
-   ]
-  },
-  {
-   "id": "packages/site-runtime/src/fx/lanyard/load.test.ts",
-   "rules": 2,
-   "kinds": "website",
-   "words": [
-    "// WebAssembly build of about four megabytes: it must not ",
-    "load for a ⏎ // page that shows the still badge, and a ",
-    "failed load must leave the"
-   ],
-   "check": "review",
-   "reasonKey": "guidance",
-   "reason": [
-    "guidance to an agent: the door hands it over (tested), and ",
-    "whether the work obeys it is judged by the reviewers"
    ]
   },
   {
@@ -35285,12 +35325,74 @@
    ]
   },
   {
+   "id": "packages/site-runtime/src/fx/lanyard/rig.ts",
+   "rules": 2,
+   "kinds": "website",
+   "words": [
+    "// times a step, then one exact pass so the rope never ",
+    "stretches. Motion ⏎ // one exact pass: the rope's length ",
+    "never stretches, whatever pulls"
+   ],
+   "check": "review",
+   "reasonKey": "guidance",
+   "reason": [
+    "guidance to an agent: the door hands it over (tested), and ",
+    "whether the work obeys it is judged by the reviewers"
+   ]
+  },
+  {
    "id": "packages/site-runtime/src/fx/lanyard/wire.ts",
    "rules": 1,
    "kinds": "website",
    "words": [
     "/** A release counts as a throw only if the pointer moved ",
     "a moment ago. */"
+   ],
+   "check": "review",
+   "reasonKey": "guidance",
+   "reason": [
+    "guidance to an agent: the door hands it over (tested), and ",
+    "whether the work obeys it is judged by the reviewers"
+   ]
+  },
+  {
+   "id": "packages/site-runtime/src/fx/live-cursors/mount.ts",
+   "rules": 1,
+   "kinds": "website",
+   "words": [
+    "// Do Not Track or Global Privacy Control. A visible ",
+    "button turns the"
+   ],
+   "check": "review",
+   "reasonKey": "guidance",
+   "reason": [
+    "guidance to an agent: the door hands it over (tested), and ",
+    "whether the work obeys it is judged by the reviewers"
+   ]
+  },
+  {
+   "id": "packages/site-runtime/src/fx/live-cursors/peers.ts",
+   "rules": 1,
+   "kinds": "website",
+   "words": [
+    "/** Sends at most one move every `gap` ms, and only when ",
+    "it has moved"
+   ],
+   "check": "review",
+   "reasonKey": "guidance",
+   "reason": [
+    "guidance to an agent: the door hands it over (tested), and ",
+    "whether the work obeys it is judged by the reviewers"
+   ]
+  },
+  {
+   "id": "packages/site-runtime/src/fx/live-cursors/protocol.ts",
+   "rules": 2,
+   "kinds": "website",
+   "words": [
+    "/** A random id for this page load only; it is never ",
+    "stored. */ ⏎ * address never carries a query or a fragment ",
+    "into the room. */"
    ],
    "check": "review",
    "reasonKey": "guidance",
@@ -35542,42 +35644,42 @@
    ]
   },
   {
-   "id": "packages/site-runtime/src/fx/text-glyph/draw-on.ts",
+   "id": "packages/site-runtime/src/fx/text-glyph/index.ts",
    "rules": 1,
    "kinds": "website",
    "words": [
-    "// getTotalLength, never guessed from the font size. The ",
-    "stroke runs"
+    "// The gradient sheen is not built: gradient text is ",
+    "banned (4se C)."
    ],
-   "check": "review",
-   "reasonKey": "guidance",
-   "reason": [
-    "guidance to an agent: the door hands it over (tested), and ",
-    "whether the work obeys it is judged by the reviewers"
-   ]
-  },
-  {
-   "id": "packages/site-runtime/src/fx/text-glyph/glitch.ts",
-   "rules": 1,
-   "kinds": "website",
-   "words": [
-    "// two pseudo-layers (copies of the words, never of single ",
-    "letters) sit"
-   ],
-   "check": "review",
-   "reasonKey": "guidance",
-   "reason": [
-    "guidance to an agent: the door hands it over (tested), and ",
-    "whether the work obeys it is judged by the reviewers"
+   "check": "code",
+   "evidence": [
+    "packages/site-runtime/tests/client-model.test.ts",
+    "packages/site-runtime/tests/consent.test.ts"
    ]
   },
   {
    "id": "packages/site-runtime/src/fx/text-glyph/plan.ts",
-   "rules": 1,
+   "rules": 2,
    "kinds": "website",
    "words": [
     "// shape by their neighbours, so a joined script is never ",
-    "split into"
+    "split into ⏎ // There is no sheen: gradient text is banned ",
+    "(4se C)."
+   ],
+   "check": "review",
+   "reasonKey": "guidance",
+   "reason": [
+    "guidance to an agent: the door hands it over (tested), and ",
+    "whether the work obeys it is judged by the reviewers"
+   ]
+  },
+  {
+   "id": "packages/site-runtime/src/fx/text-glyph/split.ts",
+   "rules": 1,
+   "kinds": "website",
+   "words": [
+    "// revert() removes them. It plays a few times and stops, ",
+    "never loops"
    ],
    "check": "review",
    "reasonKey": "guidance",
@@ -37758,6 +37860,36 @@
    ]
   },
   {
+   "id": "packages/ui-library/src/elements/feedback/css-feedback.ts",
+   "rules": 1,
+   "kinds": "all",
+   "words": [
+    "* is never the only signal; every loop stops when motion ",
+    "is reduced. */"
+   ],
+   "check": "review",
+   "reasonKey": "guidance",
+   "reason": [
+    "guidance to an agent: the door hands it over (tested), and ",
+    "whether the work obeys it is judged by the reviewers"
+   ]
+  },
+  {
+   "id": "packages/ui-library/src/elements/feedback/status.tsx",
+   "rules": 1,
+   "kinds": "all",
+   "words": [
+    "/** A status: a small glowing dot and plain words. Colour ",
+    "is never the"
+   ],
+   "check": "review",
+   "reasonKey": "guidance",
+   "reason": [
+    "guidance to an agent: the door hands it over (tested), and ",
+    "whether the work obeys it is judged by the reviewers"
+   ]
+  },
+  {
    "id": "packages/ui-library/src/elements/forms/controls.tsx",
    "rules": 1,
    "kinds": "all",
@@ -37779,6 +37911,20 @@
    "words": [
     "* Home and End go to the ends. The ends stop; they do not ",
     "wrap. */"
+   ],
+   "check": "review",
+   "reasonKey": "guidance",
+   "reason": [
+    "guidance to an agent: the door hands it over (tested), and ",
+    "whether the work obeys it is judged by the reviewers"
+   ]
+  },
+  {
+   "id": "packages/ui-library/src/elements/layout/carousel.tsx",
+   "rules": 1,
+   "kinds": "all",
+   "words": [
+    "* phone never scrolls across. */"
    ],
    "check": "review",
    "reasonKey": "guidance",
@@ -98666,12 +98812,12 @@
   },
   {
    "id": "skills/web-blocks/pictures.md",
-   "rules": 5,
+   "rules": 4,
    "kinds": "website",
    "words": [
     "Generated by `npm run gen`. Do not edit by hand. ⏎ ",
-    "docs/standards/ui-bans-2.md). The assembler refuses this ",
-    "block; do not"
+    "**Reduced motion:** The poster frame stays; the clip never ",
+    "autoplays."
    ],
    "check": "review",
    "reasonKey": "guidance",
@@ -98682,7 +98828,7 @@
   },
   {
    "id": "skills/web-blocks/placeable.md",
-   "rules": 14,
+   "rules": 15,
    "kinds": "website",
    "words": [
     "Generated by `npm run gen` from the block catalogue. Do ",
