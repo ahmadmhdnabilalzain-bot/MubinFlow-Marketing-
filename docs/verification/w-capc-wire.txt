@@ -126,3 +126,28 @@ MEASURES OF RUN 2 (Chromium, 390 and 1440 px)
   weight (gzip, every file of the build): 126346 bytes (123 KiB) in 8 files
     index.html: 13868 bytes, gzip 4233
     mf-runtime.js: 101293 bytes, gzip 36666
+
+FOLLOW-UP ITEMS FROM THE LEAD (after the first push)
+  1. Banned blocks on pages: tools/lib/web-blocks-gen.mjs marks a block
+     the bans refuse (same scan as the maker's list) "Not on client
+     pages" with the rule and the ban, on its page and in SKILL.md.
+     shader-aurora and depth-relight are marked. Test in
+     tools/web-fx-behaviour.test.mjs.
+  2. Arabic: the three fx files stay queued, not moved to the gated
+     store. Moving them needs the paid Arabic gate run, which a worker
+     does not make; no block offers ar until it is done.
+  3. cursor-image: the adapter makes a static mount position:relative;
+     the burn-through canvas is role img and takes the fallback's alt.
+  4. text-marks and text-gl lay out again on fonts loadingdone (and on
+     fonts.ready when a font was loading at mount); one listener each,
+     removed on revert and dispose.
+  5. text-swap (rotate, flap) and text-cycle (scramble, typewriter)
+     keep the original child nodes and put them back on finish and on
+     dispose. text-glyph is held out and was not changed.
+  6. gallery-fx reserve() returns an undo; each mode calls it on dispose.
+  Each of 3 to 6 has a Chromium test in tools/web-fx-behaviour.test.mjs;
+  five of its six tests failed on the old code and pass now.
+  The probe (tools/web-blocks-probe.mjs) now checks the fx folders too.
+  Checks: web-assemble*, website*, web-blocks, arabic-bypass, web-fx-*,
+  pool-ingest*, arabic-gate-scope: 185 tests, all pass. site-runtime
+  tsc clean; vitest src/fx 560 of 560.

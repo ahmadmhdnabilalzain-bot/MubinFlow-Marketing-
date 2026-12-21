@@ -128,6 +128,7 @@ export function mountFlapBoard(el: HTMLElement, phrases: string[], env: Env,
   const dwell = o.dwell ?? 3000, stepMs = o.stepMs ?? 60;
   const stagger = o.stagger ?? 40;
   ensureStyle(el.ownerDocument);
+  const saved = Array.from(el.childNodes);
   const { cells, live, root } = build(el, phrases, cols, stepMs, o.rtl);
   let idx = 0, timers: Array<() => void> = [], dead = false;
   const clear = () => { timers.forEach((t) => t()); timers = []; };
@@ -156,5 +157,7 @@ export function mountFlapBoard(el: HTMLElement, phrases: string[], env: Env,
   loop(dwell);
   return { index: () => idx, show: (i) => { clear(); loop(dwell + show(i)); },
     cells: () => cells.map((c) => c.char),
-    dispose() { dead = true; clear(); el.replaceChildren(); } };
+    dispose() {
+      dead = true; clear(); el.replaceChildren(...saved);
+    } };
 }

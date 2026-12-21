@@ -57,7 +57,10 @@ function serve(dir) {
 
 const READ = () => [...document.querySelectorAll('[data-mf-block]')]
   .map((e) => ({ id: e.dataset.mfBlock, state: e.dataset.mfState,
-    why: e.dataset.mfWhy ?? '', canvases: e.querySelectorAll('canvas').length,
+    why: e.dataset.mfWhy ?? '', position: getComputedStyle(e).position,
+    role: e.querySelector('canvas')?.getAttribute('role') ?? null,
+    label: e.querySelector('canvas')?.getAttribute('aria-label') ?? null,
+    canvases: e.querySelectorAll('canvas').length,
     text: (e.innerText || '').trim() }));
 
 /** One row per page, width and mode; `cam` is the camera test. */
