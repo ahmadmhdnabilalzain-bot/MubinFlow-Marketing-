@@ -145,3 +145,5 @@ export * as fxWebcamGrid from "./fx/webcam-grid";
 // capc glow surfaces
 export * as glowSurfaces from "./fx/glow-surfaces";
 export * as cursorImage from "./fx/cursor-image";
+// capc-electric
+export * as fxElectric from "./fx/electric";
