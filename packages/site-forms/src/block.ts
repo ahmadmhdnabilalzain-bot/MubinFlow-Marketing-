@@ -2,15 +2,16 @@
 // Arabic is right to left. A trap field hidden from people, a form id,
 // a submission id and the times are filled by the small script at the
 // foot of the block. Nothing here is styled or judged: classes only.
+import { clientLine } from "../../../org/client-arabic/lines";
 import { consentLine } from "./consent";
 import type { FormSpec, Lang } from "./spec";
 
-const WORDS = {
-  en: { name: "Full name", email: "Email address", phone: "Phone number",
-    message: "Your message", send: "Send", trap: "Leave this empty" },
-  ar: { name: "الاسم", email: "البريد الإلكتروني", phone: "رقم الهاتف",
-    message: "رسالتك", send: "إرسال", trap: "اتركه فارغًا" },
-} as const;
+const KEYS = ["name", "email", "phone", "message", "send",
+  "trap"] as const;
+const WORDS = Object.fromEntries((["en", "ar"] as const).map((l) =>
+  [l, Object.fromEntries(KEYS.map((k) =>
+    [k, clientLine(`site-forms.${k}`)[l]]))])) as
+  Record<Lang, Record<typeof KEYS[number], string>>;
 
 export const esc = (s: string): string => s.replace(/[&<>"']/g,
   (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;",

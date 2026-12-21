@@ -7,7 +7,8 @@ import { bundle, chromiumFound, openPage } from "../live/bundle";
 const has = chromiumFound();
 const opts = { cloth: { cols: 13, rows: 9, width: 240, height: 160,
   pins: "top" as const, wind: { x: 80, z: 240, gust: 0.6 } }, warm: 1 };
-type L = { open: (o: unknown, l: string) => { mode: string };
+type L = { scroll: (away: boolean) => void; context: (k: string) =>
+  boolean; open: (o: unknown, l: string) => { mode: string };
   frames: () => number; sum: () => number; wait: (m: number) =>
   Promise<void>; setLook: (l: string) => void; mid: () => number };
 const call = <T,>(p: Page, fn: keyof L, ...a: unknown[]) =>
@@ -63,4 +64,35 @@ describe.skipIf(!has)("cloth in a browser", () => {
     expect(await call<number>(page, "frames")).toBe(f);
     expect(await call<number>(page, "sum")).toBe(a);
   });
+  it("pauses off screen and runs again when it is back", async () => {
+    const { browser, page } = await openPage(await bundle());
+    closers.push(browser);
+    await call(page, "open", opts, "solid");
+    await call(page, "wait", 300);
+    await call(page, "scroll", true);
+    await call(page, "wait", 300);
+    const gone = await call<number>(page, "frames");
+    await call(page, "wait", 500);
+    expect(await call<number>(page, "frames")).toBe(gone);
+    await call(page, "scroll", false);
+    await call(page, "wait", 500);
+    expect(await call<number>(page, "frames")).toBeGreaterThan(gone + 3);
+  });
+  it("stops on a lost context and draws again when it is restored",
+    async () => {
+      const { browser, page } = await openPage(await bundle());
+      closers.push(browser);
+      await call(page, "open", opts, "solid");
+      await call(page, "wait", 300);
+      expect(await call<boolean>(page, "context", "contextlost"))
+        .toBe(true);
+      await call(page, "wait", 100);
+      const lost = await call<number>(page, "frames");
+      await call(page, "wait", 400);
+      expect(await call<number>(page, "frames")).toBe(lost);
+      await call(page, "context", "contextrestored");
+      await call(page, "wait", 400);
+      expect(await call<number>(page, "frames")).toBeGreaterThan(lost + 3);
+      expect(await call<number>(page, "sum")).toBeGreaterThan(0);
+    });
 });

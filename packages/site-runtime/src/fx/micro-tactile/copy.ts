@@ -1,5 +1,6 @@
 // The words the five controls speak, in English and in Arabic (UAE).
 // Each is read out by a screen reader, so none relies on a picture.
+import { clientLine } from "../../../../../org/client-arabic/lines";
 export type Lang = "en" | "ar";
 
 export interface Copy {
@@ -13,29 +14,20 @@ export interface Copy {
   scrubHint: string;
 }
 
-const AR_DIGITS = "٠١٢٣٤٥٦٧٨٩";
-const arabic = (n: number): string =>
-  String(n).replace(/\d/g, (d) => AR_DIGITS[Number(d)]!);
-
-export const COPY: Record<Lang, Copy> = {
-  en: {
-    holdHint: (s) => `Hold Enter or press and hold for ${s} seconds`,
-    holdDone: "Confirmed",
-    holdCancel: "Cancelled, hold for longer",
-    slideHint: "Use the arrow keys to slide to the end",
-    slideDone: "Confirmed",
-    switchOn: "On",
-    switchOff: "Off",
-    scrubHint: "Drag, use the arrow keys, or type a number",
-  },
-  ar: {
-    holdHint: (s) => `اضغط باستمرار لمدة ${arabic(s)} ثوانٍ`,
-    holdDone: "تم التأكيد",
-    holdCancel: "تم الإلغاء، اضغط لفترة أطول",
-    slideHint: "استخدم مفاتيح الأسهم للوصول إلى النهاية",
-    slideDone: "تم التأكيد",
-    switchOn: "مفعّل",
-    switchOff: "متوقف",
-    scrubHint: "اسحب أو استخدم مفاتيح الأسهم أو اكتب رقماً",
-  },
+const say = (k: string, l: Lang, vars = {}): string =>
+  clientLine(`fx-tactile.${k}`, vars)[l];
+const digitsOf = (n: number, l: Lang): string => {
+  const set = say("digits", l);
+  return String(n).replace(/\d/g, (d) => set[Number(d)]!);
 };
+
+const copyFor = (l: Lang): Copy => ({
+  holdHint: (s) => say("holdHint", l, { s: digitsOf(s, l) }),
+  holdDone: say("holdDone", l), holdCancel: say("holdCancel", l),
+  slideHint: say("slideHint", l), slideDone: say("slideDone", l),
+  switchOn: say("switchOn", l), switchOff: say("switchOff", l),
+  scrubHint: say("scrubHint", l),
+});
+
+export const COPY: Record<Lang, Copy> = { en: copyFor("en"),
+  ar: copyFor("ar") };

@@ -1,0 +1,239 @@
+{
+ "version": 1,
+ "subject": "client:ui-words",
+ "textHash": [
+  "d21010273b81aaa9b74805de996c7686cf3f347bd480089746a7",
+  "c00ac51f2ebc"
+ ],
+ "lines": [
+  {
+   "id": "client.ui-words.menu",
+   "ar": "القائمة",
+   "en": "Menu"
+  },
+  {
+   "id": "client.ui-words.closeMenu",
+   "ar": "إغلاق القائمة",
+   "en": "Close menu"
+  },
+  {
+   "id": "client.ui-words.close",
+   "ar": "إغلاق",
+   "en": "Close"
+  },
+  {
+   "id": "client.ui-words.previous",
+   "ar": "السابق",
+   "en": "Previous"
+  },
+  {
+   "id": "client.ui-words.next",
+   "ar": "التالي",
+   "en": "Next"
+  },
+  {
+   "id": "client.ui-words.play",
+   "ar": "تشغيل",
+   "en": "Play"
+  },
+  {
+   "id": "client.ui-words.pause",
+   "ar": "إيقاف مؤقت",
+   "en": "Pause"
+  },
+  {
+   "id": "client.ui-words.skip",
+   "ar": "انتقل إلى المحتوى",
+   "en": "Skip to content"
+  },
+  {
+   "id": "client.ui-words.mostChosen",
+   "ar": "الأكثر اختيارًا",
+   "en": "Most chosen"
+  },
+  {
+   "id": "client.ui-words.required",
+   "ar": "مطلوب",
+   "en": "required"
+  },
+  {
+   "id": "client.ui-words.sent",
+   "ar": "شكرًا لك. استلمنا طلبك.",
+   "en": "Thank you. We received it."
+  },
+  {
+   "id": "client.ui-words.dismiss",
+   "ar": "تجاهل",
+   "en": "Dismiss"
+  },
+  {
+   "id": "client.ui-words.breadcrumb",
+   "ar": "مسار التصفح",
+   "en": "Breadcrumb"
+  },
+  {
+   "id": "client.ui-words.pages",
+   "ar": "الصفحات",
+   "en": "Pages"
+  },
+  {
+   "id": "client.ui-words.page",
+   "ar": "صفحة",
+   "en": "Page"
+  },
+  {
+   "id": "client.ui-words.slide",
+   "ar": "شريحة",
+   "en": "Slide"
+  },
+  {
+   "id": "client.ui-words.of",
+   "ar": "من",
+   "en": "of"
+  },
+  {
+   "id": "client.ui-words.zoom",
+   "ar": "عرض أكبر",
+   "en": "View larger"
+  },
+  {
+   "id": "client.ui-words.compare",
+   "ar": "قارن بين قبل وبعد",
+   "en": "Compare before and after"
+  },
+  {
+   "id": "client.ui-words.accept",
+   "ar": "موافق",
+   "en": "Accept"
+  },
+  {
+   "id": "client.ui-words.decline",
+   "ar": "رفض",
+   "en": "Decline"
+  },
+  {
+   "id": "client.ui-words.days",
+   "ar": "أيام",
+   "en": "days"
+  },
+  {
+   "id": "client.ui-words.hours",
+   "ar": "ساعات",
+   "en": "hours"
+  },
+  {
+   "id": "client.ui-words.minutes",
+   "ar": "دقائق",
+   "en": "minutes"
+  },
+  {
+   "id": "client.ui-words.seconds",
+   "ar": "ثوانٍ",
+   "en": "seconds"
+  },
+  {
+   "id": "client.ui-words.ends",
+   "ar": "ينتهي العرض بعد",
+   "en": "Offer ends in"
+  },
+  {
+   "id": "client.ui-words.language",
+   "ar": "اللغة",
+   "en": "Language"
+  },
+  {
+   "id": "client.ui-words.included",
+   "ar": "مشمول",
+   "en": "Included"
+  },
+  {
+   "id": "client.ui-words.notIncluded",
+   "ar": "غير مشمول",
+   "en": "Not included"
+  },
+  {
+   "id": "client.ui-words.stepOf",
+   "ar": "الخطوة",
+   "en": "Step"
+  },
+  {
+   "id": "client.ui-words.total",
+   "ar": "المجموع",
+   "en": "Total"
+  },
+  {
+   "id": "client.ui-words.before",
+   "ar": "قبل",
+   "en": "Before"
+  },
+  {
+   "id": "client.ui-words.after",
+   "ar": "بعد",
+   "en": "After"
+  },
+  {
+   "id": "client.ui-words.oneDay",
+   "ar": "لمدة يوم واحد",
+   "en": "for 1 day"
+  },
+  {
+   "id": "client.ui-words.twoDays",
+   "ar": "لمدة يومين",
+   "en": "for 2 days"
+  },
+  {
+   "id": "client.ui-words.fewDays",
+   "ar": "لمدة {n} أيام",
+   "en": "for {n} days"
+  },
+  {
+   "id": "client.ui-words.manyDays",
+   "ar": "لمدة {n} يومًا",
+   "en": "for {n} days"
+  }
+ ],
+ "date": "2026-12-21T02:49:13.428Z",
+ "verdict": "approved",
+ "rounds": [
+  {
+   "n": 0,
+   "textHash": [
+    "d21010273b81aaa9b74805de996c7686cf3f347bd480089746a7",
+    "c00ac51f2ebc"
+   ],
+   "engineFaults": [],
+   "tools": [
+    {
+     "tool": "languagetool",
+     "ran": true,
+     "findings": []
+    },
+    {
+     "tool": "camel",
+     "ran": true,
+     "findings": []
+    }
+   ],
+   "reviews": [
+    {
+     "role": "editor",
+     "seat": "arabic-editor",
+     "model": "claude-sonnet-5-5",
+     "verdict": "pass",
+     "faults": [],
+     "clears": [],
+     "at": "2026-12-21T02:49:03.717Z"
+    },
+    {
+     "role": "second",
+     "seat": "arabic-second",
+     "model": "claude-opus-5-5",
+     "verdict": "pass",
+     "faults": [],
+     "clears": [],
+     "at": "2026-12-21T02:49:13.428Z"
+    }
+   ]
+  }
+ ]
+}

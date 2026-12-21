@@ -124,15 +124,19 @@ describe("service names (LEDGER 4dz)", () => {
     profile: ["Company Profile & Business Kit", "ملف الشركة وأدوات الأعمال"],
   } as const;
   const data = JSON.parse(read("../../org/services.json")) as
-    { routes: { id: string; name: string; nameAr: string }[] };
+    { routes: { id: string; name: string; nameAr?: string }[] };
+  const store = JSON.parse(read(
+    "../../org/client-arabic/groups/services.json")) as
+    { ar: Record<string, string | string[]> };
+  const filed = (k: string) => [store.ar[k]].flat().join("");
   const contract = read("../../packages/contract/src/marketing-product.ts");
   for (const [id, [english, arabic]] of Object.entries(NAMES)) {
     it(`${id} has the agreed names in data, contract and messages`, () => {
       const route = data.routes.find((r) => r.id === id);
       expect(route?.name).toBe(english);
-      expect(route?.nameAr).toBe(arabic);
+      expect(route?.nameAr).toBeUndefined();
+      expect(filed(`${id}.name`)).toBe(arabic);
       expect(contract).toContain(`name: "${english}"`);
-      expect(contract).toContain(`nameAr: "${arabic}"`);
       expect(en.services[id as keyof typeof NAMES]).toBe(english);
       expect(ar.services[id as keyof typeof NAMES]).toBe(arabic);
     });

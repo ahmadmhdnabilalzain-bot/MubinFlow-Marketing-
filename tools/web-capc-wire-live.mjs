@@ -7,6 +7,7 @@
 import fs from 'node:fs';
 import path from 'node:path';
 import { claudeAsk } from './lib/claude-ask.mjs';
+import { guardStub } from './lib/stub-guard.mjs';
 import { makersFor } from './lib/website-makers.mjs';
 import { websiteOrderPort } from './lib/website-order-port.mjs';
 import { summaryOf } from './lib/web-assemble.mjs';
@@ -17,6 +18,7 @@ import { measure } from './live/web-assemble/measure.mjs';
 
 const out = path.resolve(process.argv[2] ?? 'lab/reach/capc-wire/run');
 const stub = process.argv.includes('--stub');
+guardStub(stub);
 fs.rmSync(out, { recursive: true, force: true });
 fs.mkdirSync(out, { recursive: true });
 process.env.SEO_GEO_VITALS = process.env.SEO_GEO_VITALS ?? 'off';

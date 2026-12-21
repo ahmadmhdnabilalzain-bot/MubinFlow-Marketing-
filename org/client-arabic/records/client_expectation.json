@@ -1,0 +1,72 @@
+{
+ "version": 1,
+ "subject": "client:expectation",
+ "textHash": [
+  "61129242690dd05c323cae96bc313c3a7962a8877168048bfbbf",
+  "8c0e3d61c22f"
+ ],
+ "lines": [
+  {
+   "id": "client.expectation.text",
+   "ar": [
+    "اختر أنواع المحتوى وأدخل ميزانية إنتاج المحتوى لترى ",
+    "ما يُتوقع أن تشمله الفترة التي اخترتها: عدد القطع ",
+    "من كل نوع، ومدة كل قطعة في الفيديو والصوت. هذا ",
+    "تقدير فقط، والخطة التي توافق عليها تذكر الأرقام ",
+    "النهائية."
+   ],
+   "en": [
+    "Tick the kinds of content and enter the content ",
+    "budget to see what your period is expected to hold: ",
+    "how many pieces of each kind and, for video and ",
+    "voice, how long each is. This is an estimate. The ",
+    "plan you approve states the final numbers."
+   ]
+  }
+ ],
+ "date": "2026-12-21T02:41:51.186Z",
+ "verdict": "held",
+ "heldBecause": [
+  "the arabic-editor seat did not answer: seat exited ",
+  "1: judging is held by the owner (4oj, 4ok): ",
+  "ensureReferences not run (no order named; only the ",
+  "owner lifts the hold); rules still unproven: (no ",
+  "owner lift: liftedBy)\n"
+ ],
+ "rounds": [
+  {
+   "n": 0,
+   "textHash": [
+    "61129242690dd05c323cae96bc313c3a7962a8877168048bfbbf",
+    "8c0e3d61c22f"
+   ],
+   "engineFaults": [],
+   "tools": [
+    {
+     "tool": "languagetool",
+     "ran": true,
+     "findings": [
+      {
+       "source": "languagetool",
+       "line": "client.expectation.text",
+       "excerpt": "الفترة",
+       "message": [
+        "AR_SIMPLE_REPLACE: الفترة في اللغة العربية الضعف ",
+        "والسكون وانكسار الحدة والنشاط، وتطلق على ما بين ",
+        "نبيين"
+       ],
+       "fix": "المدّة",
+       "ref": "F1"
+      }
+     ]
+    },
+    {
+     "tool": "camel",
+     "ran": true,
+     "findings": []
+    }
+   ],
+   "reviews": []
+  }
+ ]
+}

@@ -1,0 +1,96 @@
+w-reach-seo (R-SEO): live proof, 21 December 2026 (LEDGER 4vy, 4rw, 4kg)
+Branch claude/w-reach-seo, from magical-wright-yhgtbn.
+
+WHAT RAN. One real seo-geo order for a stand-in UAE client, English and
+Arabic, on the production door: sign-up by e-mail code, the search form
+(the signed brief: sector food, area dubai, goal enquiries), the signed
+Stripe payment, the real site audit and AI-readiness reading of a small
+site on this machine, the senior seat's approval, the client's approval
+and the hand-over, with the flow's own tools (host-prod machines, the
+real store, recordSearchAct, runJobs). Then the delivered change set went
+to the fix door of host-prod: proposeForOrder (packages/host-prod/src/
+search-reach.ts) reads the client's pages through the real WordPress
+connector, works the order's fixable findings out as a diff in the
+client's language, and search-fixes approves, applies and rolls back.
+
+Command: REACH_PROOF_FILE=<file> npx vitest run \
+  -c vitest.journeys.config.ts tests/journeys/seo-reach.test.ts
+Tests:   2 passed (en, ar). Order ids below are the two runs'.
+
+STOOD IN (said plainly, 4tr):
+- The approving seat's judge and the copywriter seat's new words are
+  stubbed (the judging hold, 4sm/4vx; no paid call made, no model spend).
+- The site audited is a small one on 127.0.0.1 (allowLocal: a proofs-only
+  option of the door; production never sets it). The WordPress is the
+  connector kit's local server that keeps pages in memory. No live site,
+  no real account or password.
+- The client's yes to the fix is a call by "Client owner" (the order's own
+  approval is the real recorded one); the connector client id is
+  demo-bakery, the order's client id differs (a fresh sign-up each run).
+- Only title-missing and desc-missing are fixable alone (REACH). The
+  other 15 items of the set stay in the pack for the client's developer.
+
+FINDINGS
+1. The Arabic print path. rv-seo-fixes.txt printed English in the "ar"
+   field because client:search had no passing gate record then. It has one
+   now (org/client-arabic/gated.json), and the fix's shown lines read the
+   gated Arabic: "صفحات بلا عنوان" (below). Two older tests that still
+   asserted the English stand-in were failing before this work (checked
+   on the base) and are corrected; the pack's README.md, English-only,
+   now carries its Arabic line too. Tests: search-fixes (shown ar is
+   Arabic and differs from en), search-set (ar sets, README, pages to
+   write read in Arabic), search-reach (shownLines ar and en).
+2. The audit door could not read a site on this machine, so no journey
+   had ever produced a page-level finding (title-missing) from the real
+   audit. DoorOpts.allowLocal (proofs only) fixes that; tested in
+   search-doors.test.ts.
+
+OUTPUT (REACH_PROOF_FILE)
+[en] order demo-bakery-6f3c01-2026-12-20-45d for client demo-bakery-6f3c01; sign-up by e-mail code
+[en] the brief filed: sector food, area dubai, goal enquiries
+[en] steps: brief > readback > payment > audit-technical > audit-onpage > audit-local > audit-geo > change-set > approval > preview > client-approval > handover > monthly-report; approved by client
+[en] set: ai-lang, soft-404-probe, title-missing, ai-canonical, ai-no-jsonld, ai-thin-html, canonical-missing, desc-missing, lang-missing, viewport-missing, arabic-missing, no-contact-route, no-structured-data, soft-404, ai-no-date, ai-no-list, sitemap-problems, title-length
+[en] shown to the client (en):
+  Pages with no title [c1] title: "About us" -> "Demo Bakery | About us"
+  Pages with no meta description [c2] meta:_yoast_wpseo_metadesc: "Bakery" -> "Fresh sourdough and Arabic bread baked daily in Dubai (/)."
+  Pages with no meta description [c3] meta:_yoast_wpseo_metadesc: "Bakery in Dubai" -> "Fresh sourdough and Arabic bread baked daily in Dubai (/about)."
+[en] left for the developer (page not in WordPress): 0; writes before the yes: 0
+[en] files changed on the site: page:1 (http://127.0.0.1:33067/about) title "Demo Bakery | About us", description "Fresh sourdough and Arabic bread baked daily in Dubai (/about)."; page:2 (http://127.0.0.1:33067/) description "Fresh sourdough and Arabic bread baked daily in Dubai (/)."
+[en] rolled back: page:1 title "About us"
+[en] log proposed 3 change(s) shown
+[en] log declined no approval for this set
+[en] log approved approved by Client owner
+[en] log applied c1 applied
+[en] log applied c2 applied
+[en] log applied c3 applied
+[en] log rolled-back c3 reverted
+[en] log rolled-back c2 reverted
+[en] log rolled-back c1 reverted
+[ar] order demo-bakery-a91252-2026-12-20-45d for client demo-bakery-a91252; sign-up by e-mail code
+[ar] the brief filed: sector food, area dubai, goal enquiries
+[ar] steps: brief > readback > payment > audit-technical > audit-onpage > audit-local > audit-geo > change-set > approval > preview > client-approval > handover > monthly-report; approved by client
+[ar] set: ai-lang, soft-404-probe, title-missing, ai-canonical, ai-no-jsonld, ai-thin-html, canonical-missing, desc-missing, lang-missing, viewport-missing, arabic-missing, no-contact-route, no-structured-data, soft-404, ai-no-date, ai-no-list, sitemap-problems, title-length
+[ar] shown to the client (ar):
+  صفحات بلا عنوان [c1] title: "About us" -> "Demo Bakery | About us"
+  صفحات بلا وصف [c2] meta:_yoast_wpseo_metadesc: "Bakery" -> "Fresh sourdough and Arabic bread baked daily in Dubai (/)."
+  صفحات بلا وصف [c3] meta:_yoast_wpseo_metadesc: "Bakery in Dubai" -> "Fresh sourdough and Arabic bread baked daily in Dubai (/about)."
+[ar] left for the developer (page not in WordPress): 0; writes before the yes: 0
+[ar] files changed on the site: page:1 (http://127.0.0.1:45837/about) title "Demo Bakery | About us", description "Fresh sourdough and Arabic bread baked daily in Dubai (/about)."; page:2 (http://127.0.0.1:45837/) description "Fresh sourdough and Arabic bread baked daily in Dubai (/)."
+[ar] rolled back: page:1 title "About us"
+[ar] log proposed 3 change(s) shown
+[ar] log declined no approval for this set
+[ar] log approved approved by Client owner
+[ar] log applied c1 applied
+[ar] log applied c2 applied
+[ar] log applied c3 applied
+[ar] log rolled-back c3 reverted
+[ar] log rolled-back c2 reverted
+[ar] log rolled-back c1 reverted
+
+CHECKS
+  journeys seo-geo, seo-launch, seo-reach, seo-report-revise: 13 pass
+  packages/worker-service (whole suite): 539 pass, 2 skipped, 0 fail
+  packages/host-prod (whole suite): 326 pass, 3 skipped, 0 fail
+  node tools/check-lines.mjs: line length ok (max 80)
+  node tools/build-pool.mjs --check: knowledge pool is current
+  tsc --noEmit in host-prod and worker-service: no errors

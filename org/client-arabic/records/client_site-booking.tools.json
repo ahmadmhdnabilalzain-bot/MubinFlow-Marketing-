@@ -1,0 +1,210 @@
+{
+ "version": 1,
+ "tier": "tools",
+ "subject": "client:site-booking",
+ "textHash": [
+  "ff6c0c4dabb0c4e2b6bf9fc368ce813c20f64b366262c69bb41d",
+  "4b8416b3d8fe"
+ ],
+ "lines": [
+  {
+   "id": "client.site-booking.sun",
+   "ar": "الأحد",
+   "en": "Sunday"
+  },
+  {
+   "id": "client.site-booking.mon",
+   "ar": "الاثنين",
+   "en": "Monday"
+  },
+  {
+   "id": "client.site-booking.tue",
+   "ar": "الثلاثاء",
+   "en": "Tuesday"
+  },
+  {
+   "id": "client.site-booking.wed",
+   "ar": "الأربعاء",
+   "en": "Wednesday"
+  },
+  {
+   "id": "client.site-booking.thu",
+   "ar": "الخميس",
+   "en": "Thursday"
+  },
+  {
+   "id": "client.site-booking.fri",
+   "ar": "الجمعة",
+   "en": "Friday"
+  },
+  {
+   "id": "client.site-booking.sat",
+   "ar": "السبت",
+   "en": "Saturday"
+  },
+  {
+   "id": "client.site-booking.jan",
+   "ar": "يناير",
+   "en": "January"
+  },
+  {
+   "id": "client.site-booking.feb",
+   "ar": "فبراير",
+   "en": "February"
+  },
+  {
+   "id": "client.site-booking.mar",
+   "ar": "مارس",
+   "en": "March"
+  },
+  {
+   "id": "client.site-booking.apr",
+   "ar": "أبريل",
+   "en": "April"
+  },
+  {
+   "id": "client.site-booking.may",
+   "ar": "مايو",
+   "en": "May"
+  },
+  {
+   "id": "client.site-booking.jun",
+   "ar": "يونيو",
+   "en": "June"
+  },
+  {
+   "id": "client.site-booking.jul",
+   "ar": "يوليو",
+   "en": "July"
+  },
+  {
+   "id": "client.site-booking.aug",
+   "ar": "أغسطس",
+   "en": "August"
+  },
+  {
+   "id": "client.site-booking.sep",
+   "ar": "سبتمبر",
+   "en": "September"
+  },
+  {
+   "id": "client.site-booking.oct",
+   "ar": "أكتوبر",
+   "en": "October"
+  },
+  {
+   "id": "client.site-booking.nov",
+   "ar": "نوفمبر",
+   "en": "November"
+  },
+  {
+   "id": "client.site-booking.dec",
+   "ar": "ديسمبر",
+   "en": "December"
+  },
+  {
+   "id": "client.site-booking.when",
+   "ar": "{day}، {span} بتوقيت الإمارات (UTC+4)",
+   "en": "{day}, {span} UAE time (UTC+4)"
+  },
+  {
+   "id": "client.site-booking.hello",
+   "ar": "أهلًا {name}،",
+   "en": "Hello {name},"
+  },
+  {
+   "id": "client.site-booking.confirmedSubject",
+   "ar": "تم تأكيد حجزك",
+   "en": "Your booking is confirmed"
+  },
+  {
+   "id": "client.site-booking.confirmedLead",
+   "ar": "تم تأكيد حجزك في يوم",
+   "en": "Your booking is confirmed for"
+  },
+  {
+   "id": "client.site-booking.confirmedLinks",
+   "ar": "هل تحتاج إلى موعد آخر؟",
+   "en": "Need a different time?"
+  },
+  {
+   "id": "client.site-booking.changedSubject",
+   "ar": "تم نقل حجزك",
+   "en": "Your booking has moved"
+  },
+  {
+   "id": "client.site-booking.changedLead",
+   "ar": "تم نقل حجزك إلى يوم",
+   "en": "Your booking has moved to"
+  },
+  {
+   "id": "client.site-booking.changedLinks",
+   "ar": "هل تحتاج إلى تغيير آخر؟",
+   "en": "Need another change?"
+  },
+  {
+   "id": "client.site-booking.cancelledSubject",
+   "ar": "تم إلغاء حجزك",
+   "en": "Your booking is cancelled"
+  },
+  {
+   "id": "client.site-booking.cancelledLead",
+   "ar": "تم إلغاء حجزك. كان الموعد يوم",
+   "en": "Your booking is cancelled. It was set for"
+  },
+  {
+   "id": "client.site-booking.heldSubject",
+   "ar": "استلمنا طلبك",
+   "en": "We have your request"
+  },
+  {
+   "id": "client.site-booking.heldLead",
+   "ar": "نحجز لك هذا الموعد وسنؤكده قريبًا:",
+   "en": [
+    "We hold this time for you, and will confirm it ",
+    "shortly:"
+   ]
+  },
+  {
+   "id": "client.site-booking.heldLinks",
+   "ar": "يمكنك تغيير الموعد أو إلغاؤه من الآن:",
+   "en": "You can already change or cancel it:"
+  },
+  {
+   "id": "client.site-booking.change",
+   "ar": "تغيير الموعد",
+   "en": "Change"
+  },
+  {
+   "id": "client.site-booking.cancel",
+   "ar": "إلغاء الموعد",
+   "en": "Cancel"
+  }
+ ],
+ "date": "2026-12-21",
+ "tools": [
+  {
+   "tool": "hunspell",
+   "version": "Hunspell 1.7.2, ar_AE dictionary 7aeb03467039",
+   "ran": true,
+   "findings": 0
+  },
+  {
+   "tool": "languagetool",
+   "version": "LanguageTool 6.6",
+   "ran": true,
+   "findings": 0
+  },
+  {
+   "tool": "camel",
+   "version": [
+    "camel-tools 1.6.0; morphology-db-msa-r13 0.4.0, ",
+    "disambig-mle-calima-msa-r13 0.2.5, ",
+    "dialectid-model26 1.1.2"
+   ],
+   "ran": true,
+   "findings": 0
+  }
+ ],
+ "findings": []
+}
