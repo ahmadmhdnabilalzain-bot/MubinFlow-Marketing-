@@ -27000,14 +27000,11 @@
    "applies": [
     "3D"
    ],
-   "check": "review",
-   "reasonKey": "open",
-   "reason": [
-    "no code check fails on a breach yet (ledger map: partial). ",
-    "technique maps per rival group, then build units per gap"
-   ],
-   "also": [
-    "tools/ledger-map.test.mjs"
+   "check": "code",
+   "evidence": [
+    "tools/rival-gaps.test.mjs",
+    "tools/rival-gaps.test.mjs",
+    "tools/rival-gaps.test.mjs"
    ],
    "kinds": "social-content social-campaigns ugc-photo-video"
   },

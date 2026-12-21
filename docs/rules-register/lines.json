@@ -40278,9 +40278,9 @@
    ]
   },
   {
-   "id": "org/ledger-debt.json:927",
+   "id": "org/ledger-debt.json:915",
    "file": "org/ledger-debt.json",
-   "line": 927,
+   "line": 915,
    "words": [
     "\"plan\": \"capability map marks only these exceptions; test ",
     "refuses others\","
@@ -40293,9 +40293,9 @@
    ]
   },
   {
-   "id": "org/ledger-debt.json:1099",
+   "id": "org/ledger-debt.json:1087",
    "file": "org/ledger-debt.json",
-   "line": 1099,
+   "line": 1087,
    "words": [
     "\"Built: catalogue, recount, never-sold test, verdicts ",
     "void.\","
@@ -40308,9 +40308,9 @@
    ]
   },
   {
-   "id": "org/ledger-debt.json:1118",
+   "id": "org/ledger-debt.json:1106",
    "file": "org/ledger-debt.json",
-   "line": 1118,
+   "line": 1106,
    "words": [
     "\"plan\": \"brief v7 and a read-back fact: all-in-one, never ",
     "only CRM/ERP\","
@@ -40323,9 +40323,9 @@
    ]
   },
   {
-   "id": "org/ledger-debt.json:1151",
+   "id": "org/ledger-debt.json:1139",
    "file": "org/ledger-debt.json",
-   "line": 1151,
+   "line": 1139,
    "words": [
     "\"plan\": \"pre-make gate in every make tool; banned paths ",
     "removed\","
