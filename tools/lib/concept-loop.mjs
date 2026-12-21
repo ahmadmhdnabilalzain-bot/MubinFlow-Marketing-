@@ -35,20 +35,23 @@ function approvedProblems(c, comments, job, kept, suite) {
 /** Why the concepts of a document do not hold; [] when they do.
  * `whole`: the set is complete (awaiting the go, or signed off). */
 export function conceptLoopProblems(body, { whole = true, job, brand,
-  suite } = {}) {
+  suite, counts = { written: WRITTEN_MIN, approved: COUNT } } = {}) {
   const all = list(body?.landingConcepts);
   const comments = list(body?.conceptComments);
   const approved = all.filter((c) => c.status === 'approved');
   const out = [];
-  if (whole && all.length < WRITTEN_MIN) {
-    out.push(`concepts: ${all.length} written, at least ${WRITTEN_MIN}`);
+  if (whole && all.length < counts.written) {
+    out.push(`concepts: ${all.length} written, at least ${counts.written}`);
   }
-  if (whole && approved.length !== COUNT) {
-    out.push(`concepts: ${approved.length} approved, ${COUNT} needed`);
+  if (whole && approved.length !== counts.approved) {
+    out.push(`concepts: ${approved.length} approved, ${counts.approved} `
+      + 'needed');
   }
   for (const c of approved) {
     out.push(...approvedProblems(c, comments, job, brand, suite));
   }
   out.push(...breadthProblems(approved));
-  return whole ? out : out.filter((p) => !/strategy statements/.test(p));
+  // one concept (the card path) cannot carry several statements
+  return whole && counts.approved > 1 ? out
+    : out.filter((p) => !/strategy statements/.test(p));
 }

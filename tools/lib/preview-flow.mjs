@@ -5,6 +5,7 @@
 // anyone sees it. No preview, no sign-off; the creative director signs
 // off only with previews that passed; a held concept is never listed
 // with a capture.
+import { cardPickOf, cardPictureProblems } from './card-pick.mjs';
 import fs from 'node:fs';
 import os from 'node:os';
 import path from 'node:path';
@@ -97,6 +98,8 @@ export function lastPrompt(text) {
  * the previews: none stands, or none of the five passed the floor gate
  * (a concept whose preview was held is not carried forward). */
 export function signoffPreviewProblems(order, body, read = readText) {
+  // card path (4yg): the picture the owner picked is the preview
+  if (cardPickOf(order)) return cardPictureProblems(order);
   if (!previewStands(order, body, read)) {
     return ['sign-off: no concept preview stands for these five; run make '
       + 'concept-preview (LEDGER 4qe: no preview, no sign-off)'];

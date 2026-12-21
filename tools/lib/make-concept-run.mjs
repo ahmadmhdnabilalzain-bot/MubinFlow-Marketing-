@@ -34,6 +34,9 @@ import {
   brandHeader, CONCEPT_TODO, conceptsOf, makerShared, reviewContext,
   reviewOf, reviewTask,
 } from './make-concept.mjs';
+import { cardPickOf } from './card-pick.mjs';
+import { cardConcept, pickedCard } from './concept-expand.mjs';
+import { reviewBlock } from './expand-hold.mjs';
 import {
   currentOf, logRuns, recordProblems, runOne, supersede,
 } from './visual-flow-make.mjs';
@@ -274,6 +277,9 @@ export async function makeConcept(w, fileName, order, life, base, deps,
   c.benchRel = rel(c.benchAbs);
   c.distinctRel = rel(c.distinctAbs);
   const rule = await import('../../packages/contract/src/index.ts');
+  if (cardPickOf(order)) {
+    return expandCard(w, fileName, order, life, base, deps, council, c, rule);
+  }
   const set = conceptsOf(w.m, council.run, brandHeader(order), rule);
   const { cfg, ctx, wire } = await wired(deps, order, council.run,
     base.job, path.join(dir, `${ART}-wire.json`));
@@ -292,11 +298,38 @@ export async function makeConcept(w, fileName, order, life, base, deps,
   if (bn.beaten) return refuse([`make-bench: the five are beaten by the `
     + `owner's five (${bn.totals.ours} to ${bn.totals.theirs}); nothing `
     + 'is written']);
+  return finishMake(w, fileName, order, life, base, deps, council, c,
+    bn.costUsd + (wire.costUsd ?? 0));
+}
+
+/** Card path (LEDGER 4yg): the picked card alone, with no wire and no
+ * bench. A paid run is refused while the review it ends in is held. */
+async function expandCard(w, fileName, order, life, base, deps, council,
+  c, rule) {
+  if (!deps.ask) {
+    const held = reviewBlock(order, base.runsDir);
+    if (held) return refuse([held]);
+  }
+  c.kept = [cardConcept(order, pickedCard(order), brandHeader(order), rule)];
+  Object.assign(c, { extra: 0, directions: '', seat: '' });
+  registerConceptGates(w, order, c.kept);
+  // a stored document of the old five is not carried on: it is replaced
+  const had = await docOf(w, ART);
+  const own = had?.record.body.cardPick?.id === order.ownerPick.card.id;
+  const from = had && !own ? { ...life,
+    after: had.record.envelope.version } : life;
+  return finishMake(w, fileName, order, from, base, deps, council, c, 0);
+}
+
+/** The maker and review loop, then the record filed. `spent`: what the
+ * steps before the maker cost. */
+async function finishMake(w, fileName, order, life, base, deps, council, c,
+  spent) {
   const made = await loop(w, order, life, base, deps, c);
   if (!made.doc) return refuse([made.why]);
   const kept = { ...order, signed: council.signed };
   const cost = made.runs.reduce((a, r) => a + (r.costUsd ?? 0), 0)
-    + bn.costUsd + (wire.costUsd ?? 0) + judgeCost(c.distinctAbs)
+    + spent + judgeCost(c.distinctAbs)
     + c.reviews.reduce((a, x) => a + x.costUsd, 0);
   const rec = recordOf(order, made.runs, c, cost);
   const { envelope, body } = made.doc.record;

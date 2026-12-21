@@ -100,6 +100,8 @@ import { fileURLToPath } from 'node:url';
 import { trailProblems } from './lib/approval-gate.mjs';
 import { approveCommand } from './lib/approve-command.mjs';
 import { onCardPath } from './lib/card-path.mjs';
+import { countsOf } from './lib/concept-expand.mjs';
+import { cardsExpandCommand } from './lib/cards-expand-command.mjs';
 import { cardsCommand } from './lib/cards-command.mjs';
 import { cardsPreviewCommand } from './lib/card-preview-command.mjs';
 import { loadLifecycle } from './lib/split.mjs';
@@ -204,7 +206,7 @@ export function refusals(order, rec, doc, needs, producer, row) {
   out.push(...doneProblems(rec));
   if (rec.artifact === 'website-concept') {
     out.push(...conceptLoopProblems(doc?.body, { whole: true,
-      job: order.job, brand: brandKept(order),
+      job: order.job, counts: countsOf(order), brand: brandKept(order),
       suite: suiteRecordOf(order) }),
     ...citeProblems(doc?.body, order.signed),
     ...conceptReviewProblems(doc?.body, order.job));
@@ -322,7 +324,7 @@ export async function main(argv) {
     && read(rec).kind === 'make';
   if (!makeRecord && !['init', 'paid', 'next', 'reintake', 'make',
     'signoff', 'amend', 'material', 'spend', 'stand-in', 'approve', 'cards',
-    'cards-preview', 'owner-answer', 'owner-pick',
+    'cards-preview', 'cards-expand', 'owner-answer', 'owner-pick',
     ...CLIENT_TALK]
     .includes(cmd)) {
     // a hold is a refusal with its reason, never a throw: a job that
@@ -343,7 +345,8 @@ export async function main(argv) {
   }
   const opts = {};
   const args = ['init', 'paid', 'next', 'reintake', 'council', 'cards',
-    'cards-preview', 'amend', 'material', 'spend', 'stand-in', ...CLIENT_TALK,
+    'cards-preview', 'cards-expand', 'amend', 'material', 'spend',
+    'stand-in', ...CLIENT_TALK,
     ...NO_FILE]
     .includes(cmd) ? [rec, ...rest] : rest;
   for (let i = 0; i < args.length;) {
@@ -363,6 +366,10 @@ export async function main(argv) {
   else if (cmd === 'cards') await cardsCommand(file, opts, { read });
   else if (cmd === 'cards-preview') {
     await cardsPreviewCommand(file, opts, { read });
+  }
+  else if (cmd === 'cards-expand') {
+    await cardsExpandCommand(file, opts,
+      { read, write, needsOf, agents, root, refusals });
   }
   else if (cmd === 'amend') await amendCommand(file, opts, { read, write });
   else if (cmd === 'material') {
