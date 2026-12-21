@@ -324,16 +324,13 @@
    "id": "4c",
    "title": "The content selection box",
    "class": "rule",
-   "grade": "partial",
+   "grade": "enforced",
    "evidence": [
-    "packages/contract/src/marketing-product-ids.ts",
     "packages/engine/tests/marketing/scope.test.ts",
-    "packages/contract/tests/marketing-product-media.test.ts",
-    "packages/connect-linkedin/tests/publish.test.ts"
-   ],
-   "fix": [
-    "The rule and its test stand (marketingKindsWithoutCatalogue).",
-    "scope.ts, not in U03, must call it."
+    "test: 4c: a shoppable-only choice is out until a catalogue is",
+    "test: linked; 4c: other ticked kinds are unaffected by the",
+    "test: missing catalogue",
+    "packages/contract/tests/marketing-product-media.test.ts"
    ]
   },
   {
