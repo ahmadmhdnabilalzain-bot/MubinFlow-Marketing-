@@ -42,7 +42,7 @@ seat calls: 0; agent runs: sign arabic-brand-sheet
 
 $ make website-copy crash
 REFUSED make-run-failed: website-copy: the process died at website-copy-contact-ar
-seat calls: 11; agent runs: none
+seat calls: 7; agent runs: none
 
 $ make website-copy lifted
 RECORDED website-copy make by copywriter (USD 0.0000)
@@ -67,4 +67,4 @@ website-build: needs still open: website-visuals, website-design, website-motion
 signed: assessment-website, council-record, client-brief, website-concept, measurement-plan, website-brief, arabic-brand-sheet, website-copy
 needs met by signed sources: marketing-strategy<-website-brief, access-checklist<-measurement-plan, agency-recommendation<-measurement-plan
 
-Copy of the order: /tmp/w-site-docs-VrRO1m/order
+Copy of the order: <tmp>/order

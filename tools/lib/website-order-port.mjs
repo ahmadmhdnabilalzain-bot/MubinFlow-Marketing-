@@ -48,7 +48,9 @@ function approvalNeed(order) {
   }
   return [`one client approval is due: show ${names} on the client's page `
     + 'with one Approve and typed word, which runs '
-    + `\`signoff <order> ${SITE_APPROVAL} --typed <word>\``];
+    + `\`signoff <order> ${SITE_APPROVAL} --typed <word> `
+    + `--versions ${due.map((d) => `${d.artifact}=${d.version}`)
+      .join(',')}\``];
 }
 
 /** Makes each missing product once, by the flow's own `make`. A wait

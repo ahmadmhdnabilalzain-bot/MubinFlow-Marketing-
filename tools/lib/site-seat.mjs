@@ -31,9 +31,10 @@ async function live(ctx, { step, role, system, task }) {
 
 /** A JSON answer, from the cache when this exact call was made.
  * `ctx.seat` (a test's stand-in) replaces the paid call. */
-export async function seatJson(ctx, spec) {
+export async function seatJson(ctx, spec, used = []) {
   const file = path.join(ctx.cacheDir, `${spec.step}-${keyOf(
     `${spec.system}\n${spec.task}`)}.json`);
+  used.push(file);
   if (fs.existsSync(file)) return JSON.parse(fs.readFileSync(file, 'utf8'));
   const text = await (ctx.seat ?? ((s) => live(ctx, s)))(spec);
   const out = jsonOf(text, `the answer of ${spec.step}`);
@@ -42,25 +43,41 @@ export async function seatJson(ctx, spec) {
   return out;
 }
 
+/** The faults an earlier run gave up on, told with the task again. */
+const faultsFile = (ctx, spec) => path.join(ctx.cacheDir,
+  `${spec.step}-faults-${keyOf(`${spec.system}\n${spec.task}`)}.txt`);
+
+const lines = (faults) => faults
+  .map((b) => `- ${b.field}: ${b.fault}`).join('\n');
+
+const repairSpec = (spec, out, bad, n) => ({ ...spec,
+  step: `${spec.step}-repair-${n}`,
+  task: `${spec.task}\n\nYour answer:\n${JSON.stringify(out)}\n\n`
+    + `Faults, all of them:\n${lines(bad)}\nAnswer one JSON object `
+    + `holding ONLY these fields, repaired: ${
+      [...new Set(bad.map((b) => b.field))].join(', ')}.` });
+
 /** Asks, then repairs only the faulted fields, at most REPAIRS times.
- * `check(answer)` returns [{ field, fault }]. */
+ * `check(answer)` returns [{ field, fault }]. An answer still wrong is
+ * never kept as final: its files go, and a restart asks again. */
 export async function seatRepaired(ctx, spec, check) {
-  let out = await seatJson(ctx, spec);
+  const note = faultsFile(ctx, spec);
+  const asked = fs.existsSync(note) ? { ...spec,
+    task: `${spec.task}\n\nAn earlier answer was refused for:\n${
+      fs.readFileSync(note, 'utf8')}` } : spec;
+  const used = [];
+  let out = await seatJson(ctx, asked, used);
   for (let n = 1; n <= REPAIRS; n += 1) {
     const bad = check(out);
     if (bad.length === 0) return out;
-    const names = [...new Set(bad.map((b) => b.field))];
-    const patch = await seatJson(ctx, { ...spec,
-      step: `${spec.step}-repair-${n}`,
-      task: `${spec.task}\n\nYour answer:\n${JSON.stringify(out)}\n\n`
-        + `Faults, all of them:\n${bad.map((b) => `- ${b.field}: ${
-          b.fault}`).join('\n')}\nAnswer one JSON object holding ONLY `
-        + `these fields, repaired: ${names.join(', ')}.` });
-    out = { ...out, ...Object.fromEntries(names
+    const patch = await seatJson(ctx, repairSpec(asked, out, bad, n), used);
+    out = { ...out, ...Object.fromEntries(bad.map((b) => b.field)
       .filter((k) => k in patch).map((k) => [k, patch[k]])) };
   }
   const left = check(out);
   if (left.length === 0) return out;
+  for (const file of used) fs.rmSync(file, { force: true });
+  writeAtomic(note, `${lines(left)}\n`);
   throw new Error(`${spec.step}: still wrong after ${REPAIRS} repairs: ${
     left.map((b) => `${b.field}: ${b.fault}`).join('; ')}`);
 }
