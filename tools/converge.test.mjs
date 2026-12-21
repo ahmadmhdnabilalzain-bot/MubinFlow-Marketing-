@@ -1,0 +1,100 @@
+// am-40: an agent could not see a step's gates before it submitted, so
+// it learnt each rule only by being refused for it. Every gate is data
+// (tools/lib/gate-rules*.mjs): `make` runs that list, the agent's
+// `artifact_check` runs the same list on a draft, and the maker's and
+// the reviewer's task text is printed from it.
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import fs from 'node:fs';
+import { register } from 'tsx/esm/api';
+import { replay } from './converge-replay.mjs';
+import {
+  gateBrief, gateFaults, gateLines, gatesOf, STEP_GATES,
+} from './lib/gate-rules.mjs';
+import { makerShared, reviewContext } from './lib/make-concept.mjs';
+import { CHECK_FIRST, makeTodo } from './lib/make-text.mjs';
+
+register();
+const NAMES = ['suite-first', 'industry-led', 'proof-wall'];
+const order = { client: 'x', job: 'agency-only',
+  sectorPatterns: { names: NAMES, ledger: '4xt' } };
+const flat = (v) => (Array.isArray(v) ? v.join(', ') : String(v));
+const src = (f) => fs.readFileSync(new URL(f, import.meta.url), 'utf8');
+
+test('am-40: every recorded refusal of attempts 11 and 12 is told by '
+  + 'artifact_check before any submission, and nothing is stored',
+async () => {
+  const r = await replay();
+  assert.ok(r.reasons >= 57, `recorded reasons: ${r.reasons}`);
+  assert.equal(r.caught, r.reasons);
+  assert.equal(r.stored, 0);
+  assert.ok(r.rows.every((x) => x.reasons.length > 0));
+});
+
+// the maker's and the reviewer's text, each limit, list and refusal
+test('am-40: every gate of every gated step is in its task text', () => {
+  for (const [artifact, gates] of Object.entries(STEP_GATES)) {
+    assert.ok(gates.length > 0, artifact);
+    for (const who of ['maker', 'reviewer']) {
+      const text = gateBrief(artifact, { order }, who);
+      for (const g of gates) {
+        assert.ok(text.includes(`[${g.id}`), `${artifact} ${who} ${g.id}`);
+        assert.ok(text.includes(g.checks), `${g.id}: its rule`);
+        for (const v of Object.values(g.limits ?? {})) {
+          assert.ok(text.includes(flat(v)), `${g.id}: limit ${flat(v)}`);
+        }
+        for (const r of g.refusals ?? []) {
+          assert.ok(text.includes(r), `${g.id}: refusal text`);
+        }
+      }
+    }
+  }
+});
+
+test('am-40: a list a gate reads from the order is printed from the '
+  + 'order', () => {
+  const g = gatesOf('website-concept').find((x) => x.id
+    === 'sector-pattern');
+  for (const n of NAMES) assert.ok(gateLines(g, { order }).includes(n), n);
+});
+
+test('am-40: the concept maker and its reviewer are given the gate '
+  + 'text, and every maker is told to check first', () => {
+  const maker = makerShared('', order, [], 0, 'b', 's', 'd');
+  assert.ok(maker.includes(gateBrief('website-concept', { order })));
+  assert.ok(reviewContext(order, '').includes(gateBrief('website-concept',
+    { order }, 'reviewer')));
+  for (const a of ['website-concept', 'client-brief',
+    'assessment-website']) assert.ok(makeTodo(a).includes(CHECK_FIRST), a);
+  assert.match(CHECK_FIRST, /artifact_check/);
+});
+
+test('am-40: every gate is run by code or named as the host\'s; the '
+  + 'check tool and `make` run one list', () => {
+  for (const gates of Object.values(STEP_GATES)) {
+    for (const g of gates) {
+      assert.ok(typeof g.run === 'function' || g.by === 'host', g.id);
+      assert.ok(g.checks.length > 20 && g.ledger, g.id);
+    }
+  }
+  // the step's gate file holds no gate of its own: only the list
+  const own = src('./lib/concept-gates.mjs').replace(/\/\*[\s\S]*?\*\//g, '')
+    .replace(/\/\/.*$/gm, '');
+  const calls = [...own.matchAll(/\b(\w+(?:Problems|Faults|Gate))\(/g)]
+    .map((m) => m[1]).filter((n) => !['gateFaults', 'conceptGateFaults',
+      'conceptDraftFaults'].includes(n));
+  assert.deepEqual(calls, []);
+  assert.match(src('./lib/make-concept-run.mjs'), /registerConceptGates\(/);
+  assert.match(src('./lib/visual-flow-make.mjs'),
+    /w\.gates\?\.set\(artifact/);
+  assert.match(src('./lib/make-host.mjs'), /stepGates/);
+});
+
+test('am-40: the gates of a document tell all their faults in one pass',
+  () => {
+    const m = { marketingUploadFaults: () => ['an upload fault'] };
+    const got = gateFaults('client-brief', { m, order, body: {
+      note: 'my tools could not call the site' } });
+    assert.ok(got.includes('an upload fault'));
+    assert.ok(got.length >= 2, got.join(' | '));
+  });

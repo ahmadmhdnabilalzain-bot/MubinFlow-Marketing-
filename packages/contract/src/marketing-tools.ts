@@ -159,6 +159,16 @@ export const MarketingArtifactSubmitInput = z.strictObject({
 export type MarketingArtifactSubmitInput =
   z.infer<typeof MarketingArtifactSubmitInput>;
 
+/** A draft to check before it is submitted (am-40): the same input as
+ * `artifact_submit`, taken loosely so that the host can tell every
+ * fault of its shape with every other fault, in one answer. */
+export const MarketingArtifactCheckInput = z.strictObject({
+  document: z.record(z.string(), z.unknown()),
+  as: SubmitAs,
+});
+export type MarketingArtifactCheckInput =
+  z.infer<typeof MarketingArtifactCheckInput>;
+
 /** The host records the calling agent's review of a version: points,
  * and the closing of its own earlier blocking points. The verdict
  * follows from them; one given must agree with them. */
@@ -328,6 +338,13 @@ export const MARKETING_TOOLS = {
       + "facts and an outline; with a part, that part, paged by `cursor`." },
   artifact_submit: { input: MarketingArtifactSubmitInput,
     description: "Store your document as a draft, or put it in review." },
+  artifact_check: { input: MarketingArtifactCheckInput,
+    description: "Check a document before you submit it: the same input "
+      + "as `artifact_submit` (`document` with its `envelope` and "
+      + "`body`, and `as`), run through the same checks and your "
+      + "step's own gates. It answers with every fault at once, stores "
+      + "nothing and counts no revision. Run it until `clean` is true, "
+      + "then submit that same document." },
   review_record: { input: MarketingReviewRecordInput,
     description: "Record your verdict on a version you review." },
   signoff_decide: { input: MarketingSignoffDecideInput,

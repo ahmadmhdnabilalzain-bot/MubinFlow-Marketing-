@@ -57,6 +57,11 @@ export type MarketingToolRun = {
 
 /** What the host is given besides ports. */
 export type MarketingToolOptions = {
+  /** The gates the host's own code applies to a step's document after
+   * the run (am-40): `artifact_check` runs them on a draft, so the
+   * maker sees every fault before it submits. None: no step gates. */
+  stepGates?: (artifact: string, body: Record<string, unknown>) =>
+    readonly string[] | Promise<readonly string[]>;
   /** Hours a held action may wait past its due time; 168 if unset. */
   notAfterHours?: number;
   /** The most bytes of a platform's answer returned; 8000 if unset. */

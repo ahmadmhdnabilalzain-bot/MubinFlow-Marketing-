@@ -76,8 +76,12 @@ export async function openMakeHost(file, order) {
     site: sl.createSiteLook({ files: host.ports.files }) };
   const flagger = m.marketingFlagger({ ...ports,
     classifier: m.marketingScriptedClassifier(() => undefined) });
-  return { m, e, host, env, store: env.store, client, job,
-    clock, tools: m.marketingToolHost(ports, flagger, {}),
+  // the gates `make` applies after a run, by artifact: the agent's
+  // `artifact_check` runs them on a draft (am-40); a step registers its own
+  const gates = new Map();
+  const stepGates = (artifact, body) => gates.get(artifact)?.(body) ?? [];
+  return { m, e, host, env, store: env.store, client, job, gates,
+    clock, tools: m.marketingToolHost(ports, flagger, { stepGates }),
     close: () => host.close() };
 }
 
@@ -94,7 +98,7 @@ export async function docOf(w, artifact, version) {
 
 /** The task of a step, made in the store (or taken again after a run
  * that did not finish) and set running. */
-async function taskOf(w, spec, step) {
+export async function taskOf(w, spec, step) {
   const { m, store, client } = w;
   const id = m.marketingTaskId(client, step);
   const task = { id, client, agent: spec.agent,

@@ -819,6 +819,8 @@
             "type": "array",
             "items": {"$ref": "#/$defs/__schema38"}
           },
+          "angle": {"type": "string", "minLength": 1, "maxLength": 300},
+          "sectorPattern": {"type": "string", "minLength": 1, "maxLength": 120},
           "distinct": {"$ref": "#/$defs/__schema39"}
         },
         "required": [

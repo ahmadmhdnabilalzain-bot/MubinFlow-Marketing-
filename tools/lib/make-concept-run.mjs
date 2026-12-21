@@ -20,7 +20,9 @@ import { ourFive, theirFive } from '../concept-bench.mjs';
 import { conceptFingerprint } from './step-loop.mjs';
 import { withUsage } from './usage.mjs';
 import { ownerJudges } from './judge-by.mjs';
-import { conceptGateFaults } from './concept-gates.mjs';
+import {
+  conceptGateFaults, onlyJudgeLeft, registerConceptGates,
+} from './concept-gates.mjs';
 import { elementNote } from './concept-elements.mjs';
 import { distinctProblems } from './concept-distinct.mjs';
 import { judgeSet } from './concept-distinct-judge.mjs';
@@ -29,7 +31,8 @@ import { makeTodo } from './make-text.mjs';
 import { orderContext } from './order-context.mjs';
 import { verdictOf } from './make-rules.mjs';
 import {
-  brandHeader, CONCEPT_TODO, conceptsOf, makerShared, reviewOf, reviewTask,
+  brandHeader, CONCEPT_TODO, conceptsOf, makerShared, reviewContext,
+  reviewOf, reviewTask,
 } from './make-concept.mjs';
 import {
   currentOf, logRuns, recordProblems, runOne, supersede,
@@ -88,8 +91,6 @@ export const COUNCIL_RULE = 'Rule restated: every field of a concept '
   + 'left exactly as the council wrote it. Fix only what the reasons name; '
   + 'do not rewrite other fields.';
 
-const JUDGE_FILE = /^website-concept: the distinctness judge/;
-
 /** The blind pairwise distinctness judge (LEDGER 4rf), a metered Sonnet
  * seat, on the five as the document holds them; filed with their
  * fingerprint, and not paid for again on the same five. Run only once
@@ -123,11 +124,6 @@ async function freshEyes(order, job, body, deps) {
   return freshFaults(freshAnswers(r.text), five, order.freshEyes);
 }
 
-/** The order context, whole, then the wire's directions when there are
- * any: the review reads what the maker reads (LEDGER 4ol). */
-const withDirections = (context, directions) => (directions
-  ? `${context}\n\n${directions}` : context);
-
 /** The creative director's review of the document, filed under its own
  * name; its text and verdict, what it cost and where it is. `earlier`:
  * the texts of the reviews before it. */
@@ -136,7 +132,7 @@ async function review(order, job, doc, deps, file, earlier, c = {}) {
     business: order.businessRead?.file });
   const r = await ask(deps, ART, job, reviewTask(doc.record.body,
     suiteRecordOf(order), brandHeader(order), FORMAT_NOTE,
-    withDirections(orderContext(order), c.directions), earlier), system);
+    reviewContext(order, c.directions), earlier), system);
   fs.writeFileSync(file, reviewFile({ text: r.text, inputTokens:
     r.units?.tokensIn ?? 0, outputTokens: r.units?.tokensOut ?? 0,
   thoughtTokens: 0 }, r.model ?? MODEL, r.costUsd.toFixed(4), sent));
@@ -180,8 +176,7 @@ async function judge(w, order, base, deps, c) {
   const body = c.doc.record.body;
   let bad = conceptGateFaults(w.m, order, body, c.kept);
   // the judge is paid for only once every other gate stands
-  if (!ownerJudges(order) && bad.length > 0
-    && bad.every((f) => JUDGE_FILE.test(f))) {
+  if (!ownerJudges(order) && onlyJudgeLeft(bad)) {
     await distinctJudge(base.job, order, body, deps, c.distinctAbs);
     bad = conceptGateFaults(w.m, order, body, c.kept);
   }
@@ -289,6 +284,8 @@ export async function makeConcept(w, fileName, order, life, base, deps,
     cfg.directorLed), seat: cfg.directorLed ? cfg.independentSeat : '' });
   c.kept = [...five, ...set.spare];
   c.extra = set.extra;
+  // the maker's `artifact_check` runs the gates `judge` runs (am-40)
+  registerConceptGates(w, order, c.kept);
   order.barTest = barRecordOf(wire, cfg);
   const bn = ownerJudges(order) ? { costUsd: 0 }
     : await bench(base.job, five, deps, c.benchAbs, order);

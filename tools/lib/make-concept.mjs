@@ -15,6 +15,7 @@ import { ownerJudges } from './judge-by.mjs';
 import { benchProblems } from './concept-bench.mjs';
 import { readText } from './read-text.mjs';
 import { orderContext } from './order-context.mjs';
+import { gateBrief } from './gate-rules.mjs';
 import { keptProblems } from './make-concept-kept.mjs';
 import { signedProblems, SIGNED_NOTE } from './concept-signed.mjs';
 import { designProblems } from './make-concept-design.mjs';
@@ -24,6 +25,7 @@ import {
 } from './make-concept-reviews.mjs';
 
 const list = (v) => (Array.isArray(v) ? v : []);
+const ART = 'website-concept';
 
 /** The run a council-record was made from: the file named by `--council-run`
  * or the one the order recorded; why it is not usable, [] when it is. */
@@ -276,5 +278,13 @@ export function makerShared(shared, order, kept, extra, bench0, screens,
   return `${shared}\n\n${orderContext(order)}\n\n${conceptShared(kept,
     extra, ownerJudges(order) ? reviewOf() : reviewOf(bench0, distinct0),
     brandHeader(order), screens,
-    directions)}`;
+    directions)}\n\n${gateBrief(ART, { order }, 'maker')}`;
 }
+
+/** What the review reads besides the document: the order context,
+ * whole, the wire's directions when there are any (the review reads
+ * what the maker reads, LEDGER 4ol), and the gates code has applied
+ * (am-40), so that it asks for no change a gate refuses. */
+export const reviewContext = (order, directions) => [orderContext(order),
+  directions, gateBrief(ART, { order }, 'reviewer')].filter(Boolean)
+  .join('\n\n');

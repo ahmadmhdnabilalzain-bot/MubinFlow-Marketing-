@@ -22,7 +22,7 @@ import {
   MAX_RUNS, dirOf, docOf, json, logEvent, openMakeHost, outOfStep,
   refuse, rel, runStep, specOf, uae,
 } from './make-util.mjs';
-import { briefFaults, producedFaults } from './make-facts.mjs';
+import { gateFaults } from './gate-rules.mjs';
 import { makeConcept } from './make-concept-run.mjs';
 import { councilOf } from './make-concept-council.mjs';
 import { makePreview } from './make-preview.mjs';
@@ -98,6 +98,9 @@ async function makeDoc(w, artifact, first, base, deps) {
   let life = { ...first, artifact };
   let revised = false;
   let returns = 0;
+  // the maker's `artifact_check` runs the gates applied below (am-40)
+  w.gates?.set(artifact, (body) => gateFaults(artifact, { m: w.m,
+    order: base.order, body }));
   for (;;) {
     const doc = currentOf(await docOf(w, artifact), life);
     const at = doc?.record.envelope.status;
@@ -114,8 +117,8 @@ async function makeDoc(w, artifact, first, base, deps) {
     if (next?.kind === 'sign-off') {
       // LEDGER 4pt (am-4, am-5): the signer sees no document that is
       // out of step with the record or speaks of the agent's tools
-      const bad = [...producedFaults(w.m, base.order, doc.record.body),
-        ...briefFaults(artifact, doc.record.body)];
+      const bad = gateFaults(artifact, { m: w.m, order: base.order,
+        body: doc.record.body });
       if (bad.length > 0 && revised) return outOfStep(artifact, bad, runs);
       if (bad.length > 0) {
         revised = true;
