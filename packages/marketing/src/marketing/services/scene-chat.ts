@@ -92,6 +92,28 @@ export function marketingSceneStateMemory(): SceneChatState {
     set: async (c, j, r) => { m.set(`${c}/${j}`, r); } };
 }
 
+/** The chat's turns and pending request kept in the job's own store, so
+ * a request said back in one visit is confirmed in the next. */
+export function marketingSceneStateStore(store: MarketingPorts["store"]):
+SceneChatState {
+  return {
+    get: async (client, job) => {
+      const g = await store.get(client, "scene-chat", job);
+      return g.ok ? { turns: g.record.turns,
+        ...(g.record.pending ? { pending: g.record.pending } : {}) }
+        : null;
+    },
+    set: async (client, job, r) => {
+      const had = await store.get(client, "scene-chat", job);
+      const rec = { client, jobNumber: job, turns: r.turns,
+        ...(r.pending ? { pending: r.pending } : {}) };
+      const w = had.ok
+        ? await store.replace(client, "scene-chat", rec, had.version)
+        : await store.create(client, "scene-chat", rec);
+      if (!w.ok) throw new Error(w.message);
+    } };
+}
+
 type Ports = Pick<MarketingPorts, "store" | "clock">;
 export type MarketingSceneChatDeps = { ports: Ports; agent: SceneAgent;
   schema: SceneSchema; state: SceneChatState; tries?: number;

@@ -27,6 +27,19 @@ export const MarketingAdjustChat = z.strictObject({
 });
 export type MarketingAdjustChat = z.infer<typeof MarketingAdjustChat>;
 
+/** The scene chat (LEDGER 4rl): the client moves the delivered scene by
+ * words. Key: the job. `pending` is the change last said back, with the
+ * settings the host checked, until the client confirms. */
+export const MarketingSceneChat = z.strictObject({
+  client: MarketingClientId,
+  jobNumber: MarketingJobNumber,
+  turns: z.array(Say).max(400),
+  pending: z.strictObject({ request: text(1, 600), at: Timestamp,
+    changes: z.record(z.string().max(60), z.union([z.string().max(60),
+      z.number().finite(), z.boolean()])) }).optional(),
+});
+export type MarketingSceneChat = z.infer<typeof MarketingSceneChat>;
+
 const Both = z.strictObject({ en: text(1, 2000), ar: z.string().max(2000) });
 
 /** One step of a built guide: its words, the picture it needs and the

@@ -29,6 +29,8 @@ export const connectCloudflare = async (f: FormData) =>
   act(String(f.get("job")), "connectCloudflare", f);
 export const adjustSay = async (f: FormData) =>
   act(String(f.get("job")), "adjustSay", f);
+export const sceneSay = async (f: FormData) =>
+  act(String(f.get("job")), "sceneSay", f);
 export const quoteChange = async (f: FormData) =>
   act(String(f.get("job")), "quoteChange", f);
 export const payChange = async (f: FormData) =>
