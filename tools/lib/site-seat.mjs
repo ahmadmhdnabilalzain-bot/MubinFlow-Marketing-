@@ -13,7 +13,7 @@ import { withUsage } from './usage.mjs';
 
 export const REPAIRS = 2;
 
-const keyOf = (s) => crypto.createHash('sha256').update(s)
+export const keyOf = (s) => crypto.createHash('sha256').update(s)
   .digest('hex').slice(0, 16);
 
 /** The default call: one seat through the loop and the usage gateway. */

@@ -1,6 +1,6 @@
 // The client's one approval of their website documents (LEDGER 4te,
 // 4yn): the order file of the seat's own client, read and written only
-// through the flow's functions (tools/lib/site-approval.mjs).
+// through the flow's functions (tools/lib/site-client.mjs).
 import fs from "node:fs";
 import path from "node:path";
 import { pathToFileURL } from "node:url";
@@ -31,7 +31,7 @@ const repo = () => process.env["MARKETING_REPO_ROOT"]
 let tools: Promise<Tools> | undefined;
 const load = () => (tools ??= import(/* webpackIgnore: true */
   /* turbopackIgnore: true */
-  pathToFileURL(path.join(repo(), "tools/lib/site-approval.mjs")).href)
+  pathToFileURL(path.join(repo(), "tools/lib/site-client.mjs")).href)
   .then((m) => m as unknown as Tools));
 
 /** The client's own order file, and no other. */

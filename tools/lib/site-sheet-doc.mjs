@@ -4,6 +4,7 @@
 // by a Claude seat and passed by the Arabic gate. Never Gemini.
 import { envelopeOf, fit, openItem } from './site-doc-frame.mjs';
 import { seatRepaired } from './site-seat.mjs';
+import { gateOnce } from './site-gate-lines.mjs';
 
 const name = (kind, latin) => ({ kind, latinForm: fit(latin, 120),
   arabicForm: fit(latin, 160), saidAs: fit(latin, 200),
@@ -19,11 +20,13 @@ const FORMATS = [
   ['percentage', '50%', 'Figure then sign'],
   ['unit', '5 km', 'Figure then unit']];
 
-const avoided = [['CRM', 'customer records software'],
+/** The suite's own reason is the agency's own site's only. */
+const avoided = (own) => [['CRM', 'customer records software'],
   ['ERP', 'resource planning software']].map(([word, gloss]) => ({
-  word, gloss, reason: 'Each product is an all-in-one system for its '
-    + 'sector; it is never called by this name.',
-  useInstead: 'The all-in-one system for the sector' }));
+  word, gloss, reason: own ? 'Each product is an all-in-one system for '
+    + 'its sector; it is never called by this name.'
+    : 'Software shorthand is not used on this site.',
+  useInstead: own ? 'The all-in-one system for the sector' : gloss }));
 
 const ARABIC = /[\u0600-\u06FF]/;
 const HEADLINE = 'You write Modern Standard Arabic for a UAE business '
@@ -40,12 +43,9 @@ export async function headlineAr(ctx, f) {
       + `"${f.concept.headline.en}"\nAnswer {"arabic"}.` },
   (x) => (ARABIC.test(x.arabic ?? '') ? []
     : [{ field: 'arabic', fault: 'holds no Arabic' }]));
-  const lines = [{ id: 'arabic', ar: a.arabic,
-    en: f.concept.headline.en }];
-  const r = await ctx.pageGate(lines, 'headline-ar');
-  if (!r.approved) throw new Error(`headline-ar: held by the Arabic `
-    + `gate: ${r.heldBecause ?? 'not approved'}`);
-  return r.lines?.[0]?.ar ?? a.arabic;
+  const [line] = await gateOnce(ctx, 'headline-ar',
+    [{ id: 'arabic', ar: a.arabic, en: f.concept.headline.en }]);
+  return line.ar;
 }
 
 export async function arabicSheet(order, f, ctx) {
@@ -63,7 +63,7 @@ export async function arabicSheet(order, f, ctx) {
   formats: FORMATS.map(([kind, written, readAloud]) =>
     ({ kind, written, readAloud })),
   calendars: 'Gregorian calendar.' },
-  wordsNotUsed: avoided,
+  wordsNotUsed: avoided(order.ownSite === true),
   latinNamesInArabicLines: { placement: 'Inside the Arabic line, where '
     + 'the name falls in the sentence.', punctuation: 'Arabic '
     + 'punctuation around it, never inside the name.',
