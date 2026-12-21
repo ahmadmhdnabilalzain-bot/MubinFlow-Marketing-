@@ -4,8 +4,8 @@ Made by `node tools/rival-gaps-index.mjs`; do not edit by hand.
 A service launches only with no open or building row (LEDGER 4sl).
 
 - **website**: 226 rows
-  - open 69, building 26
-  - closed 118, excepted 13
+  - open 67, building 26
+  - closed 120, excepted 13
   - gate: refuses
 - **logo**: 68 rows
   - open 25, building 0

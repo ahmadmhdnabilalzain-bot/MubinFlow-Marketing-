@@ -57,8 +57,16 @@ function headline(id: string, n: Nodes, given: Record<string, any>): Fill {
 function stack(id: string, n: Nodes, given: Record<string, any>): Fill {
   const layers: any[] = given["layers"] ?? [];
   const kinds = (k: string) => layers.filter((l) => l.kind === k).length;
-  if (kinds("video")) return no(`${id}: a video layer is not placed on a `
-    + 'page yet; use image, text or solid layers');
+  const bad = layers.find((l) => l.kind === "scene"
+    && !["sdf-solid", "env-scene"].includes(l.scene ?? "sdf-solid"));
+  if (bad) return no(`${id}: scene layer "${bad.id}" must name sdf-solid `
+    + 'or env-scene');
+  const clips = all(n, "video").map((v) => v.attrs["src"]
+    ?? all(v.kids, "source")[0]?.attrs["src"] ?? "");
+  if (clips.length < kinds("video") || clips.some((c) => !c)) {
+    return no(`${id}: ${kinds("video")} video layer(s) need that many `
+      + '<video src="..."> of the order\'s own clips in the fallback');
+  }
   const src = all(n, "img").map((i) => i.attrs["src"] ?? "");
   const words = all(n, "p", "h2", "h3", "h4", "figcaption")
     .map((e) => textOf(e.kids)).filter(Boolean);
@@ -73,7 +81,9 @@ function stack(id: string, n: Nodes, given: Record<string, any>): Fill {
   const alts = all(n, "img").map((i) => squash(i.attrs["alt"] ?? ""));
   return ok({ images: src.slice(0, kinds("image")),
     words: words.slice(0, kinds("text")), alts: alts.filter(Boolean),
-    files: src.slice(0, kinds("image")) });
+    videos: clips.slice(0, kinds("video")),
+    files: [...src.slice(0, kinds("image")),
+      ...clips.slice(0, kinds("video"))] });
 }
 
 export const MORE: Record<string, (id: string, n: Nodes,

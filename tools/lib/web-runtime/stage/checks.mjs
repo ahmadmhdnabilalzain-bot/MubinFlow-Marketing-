@@ -63,6 +63,25 @@ async function effect(d, props) {
   return v.ok ? [] : [`${d.id}: ${v.reason}`];
 }
 
+/** Faults of the effects a layer-stack's layers name: both effect
+ * families are registered, then the stack's own check judges each. */
+async function stackEffects(d, props) {
+  const stack = await import(path.join(root,
+    'packages/layer-stack/src/plan.ts'));
+  for (const [file, fn] of Object.values(FX)) {
+    (await import(path.join(root, 'packages', `${file}.ts`)))[fn]();
+  }
+  const out = [];
+  for (const l of props.layers ?? []) {
+    if (!l.effect) continue;
+    const v = stack.checkStack({ width: 64, height: 64, layers: [{
+      id: l.id, source: { kind: 'solid', colour: '#000000' },
+      effects: [{ id: l.effect }] }] });
+    if (!v.ok) out.push(`${d.id}: ${v.reason}`);
+  }
+  return out;
+}
+
 /** Faults of one stage mount; [] for a block with no stage rule. */
 export async function stageFaults(d, props, inner, files) {
   const out = [];
@@ -70,6 +89,7 @@ export async function stageFaults(d, props, inner, files) {
   if (d.id === 'scene-events') out.push(...events(d, props));
   if (d.id === 'scene-variables') out.push(...variables(d, props));
   if (FX[d.id]) out.push(...await effect(d, props));
+  if (d.id === 'layer-stack') out.push(...await stackEffects(d, props));
   out.push(...fxFaults(d, props, inner, files));
   return out;
 }

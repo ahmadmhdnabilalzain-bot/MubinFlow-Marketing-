@@ -37,7 +37,9 @@ HTMLCanvasElement {
     return c;
   }
   const d = (s.kind === "text" ? textCanvas(s)
-    : s.kind === "video" ? s.video : s.image) as Drawable;
+    : s.kind === "video" ? s.video
+    : s.kind === "canvas" ? (s.paint?.(0), s.canvas)
+    : s.image) as Drawable;
   const w = (d as HTMLVideoElement).videoWidth || d.width;
   const h = (d as HTMLVideoElement).videoHeight || d.height;
   const r = placeRect({ w, h }, cv, sz);

@@ -6693,15 +6693,19 @@
     ]
    },
    "ours": [
-    "layer-stack supports a video source; the order refuses",
-    "it."
+    "layer-stack takes a video layer of an order file; the page",
+    "plays it muted and looped (parity-stack-layers)."
    ],
    "gap": [
-    "Built, unreached: fill-more.ts refuses a video layer.",
-    "Parity audit 2026-12-21: docs/plan/parity/web-a.md T21b."
+    "Closed 2026-12-21: fill-more places a video layer of a",
+    "file on the order's list; an effect runs over it; built",
+    "through the order's assemble step and run in Chromium;",
+    "tests: tools/web-adapters-markup.test.mjs.",
+    "Parity audit: docs/plan/parity/web-a.md T21b."
    ],
    "unit": "parity-stack-layers",
-   "status": "open"
+   "status": "closed-with-proof",
+   "proof": "docs/verification/parity-stack-layers.txt"
   },
   {
    "id": "website.unicorn-studio.parity-t21c",
@@ -6718,14 +6722,21 @@
     ]
    },
    "ours": [
-    "layer-stack sources are image, video, solid and text."
+    "layer-stack sources are image, video, canvas, solid and",
+    "text; a scene layer is an sdf-solid or env-scene canvas."
    ],
    "gap": [
-    "Missing: a canvas source for a 3D scene. Parity audit",
-    "2026-12-21: docs/plan/parity/web-a.md T21c."
+    "Closed 2026-12-21: source kind canvas, repainted per",
+    "frame; a scene layer takes an effect; built through the",
+    "order's assemble step; the Chromium run uses sdf-solid",
+    "(env-scene is accepted by the build, not run); tests:",
+    "packages/layer-stack/tests/browser.test.ts,",
+    "tools/web-adapters-markup.test.mjs.",
+    "Parity audit: docs/plan/parity/web-a.md T21c."
    ],
    "unit": "parity-stack-layers",
-   "status": "open"
+   "status": "closed-with-proof",
+   "proof": "docs/verification/parity-stack-layers.txt"
   },
   {
    "id": "website.unicorn-studio.parity-t26",
