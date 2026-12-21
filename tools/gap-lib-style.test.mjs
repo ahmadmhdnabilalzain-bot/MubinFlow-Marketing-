@@ -10,7 +10,8 @@ import path from 'node:path';
 import { assemble } from './lib/web-assemble.mjs';
 import { ADAPTERS, PICTURES_IN_MOUNT } from './lib/web-runtime/registry.mjs';
 import { catalogue } from './lib/web-mounts.mjs';
-import { NEW_SHADER_FAMILIES, SCENE_FAMILIES, STYLES, mount, page,
+import { NEW_SHADER_FAMILIES, REDUCED_PAGES, SCENE_FAMILIES,
+  STYLES, mount, page,
   scenePage, shaderPage, storyPage, stylePage as stylePageOf }
   from './lib/gap-lib-style-pages.mjs';
 
@@ -94,3 +95,8 @@ test('a feature story with a slot left wrong is refused in words',
       + ' alt="A" width="10" height="10"></figure></section>');
     assert.match(await said(page('t', one)), /2 to 8/);
   });
+
+test('every reduced-motion page of the proof is one it builds', () => {
+  const built = ['story', ...SCENE_FAMILIES.map((f) => `scene-${f}`)];
+  for (const id of REDUCED_PAGES) assert.ok(built.includes(id), id);
+});

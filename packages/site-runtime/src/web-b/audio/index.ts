@@ -77,7 +77,9 @@ export interface AudioOptions {
   fetch?: typeof fetch; createContext?: () => CtxLike; gapMs?: number;
 }
 
-const STYLE = "position:fixed;inset-block-end:1rem;inset-inline-end:1rem;" +
+// Sits above the motion pause control (pause.ts: 16px up, 44px high)
+// with the 8px gap, so neither covers the other on a page with both.
+const STYLE = "position:fixed;inset-block-end:4.25rem;inset-inline-end:1rem;" +
   "min-inline-size:44px;min-block-size:44px;padding:0 14px;" +
   "z-index:2147482000;border-radius:999px;border:2px solid currentColor;" +
   "background:Canvas;color:CanvasText;font:inherit;cursor:pointer";

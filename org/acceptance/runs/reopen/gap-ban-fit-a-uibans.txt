@@ -1,0 +1,7 @@
+filed: 2026-12-21
+ui-bans over the repo's lab/ and apps/ and this unit's built output
+$ node tools/check-ui-bans.mjs <live output of gap-ban-fit-a>
+exit 0
+ui-bans: scanning 2 files
+ui-bans: 2 files, 0 breaches, 0 new, 0 stale
+files under the unit's output: 8, of which pages/code: 2

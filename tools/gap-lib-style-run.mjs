@@ -16,7 +16,8 @@ import { MARKETING_STYLE_SYSTEMS } from
   '../packages/ui-library/src/style-systems.ts';
 import { marketingStyleVars } from
   '../packages/ui-library/src/style-systems.ts';
-import { NEW_SHADER_FAMILIES, SCENE_FAMILIES, scenePage, shaderPage,
+import { NEW_SHADER_FAMILIES, REDUCED_PAGES, SCENE_FAMILIES,
+  scenePage, shaderPage,
   storyPage, stylePage } from './lib/gap-lib-style-pages.mjs';
 
 const OUT = path.resolve(process.argv[2] ?? 'lab/w-gap-lib-style');
@@ -89,7 +90,7 @@ async function main() {
       `${base}/${p.id}/`, size, file, opt) };
     rows.push(row); say(JSON.stringify({ ...row, extra: undefined }));
   }
-  for (const id of ['story', 'scene-city']) rows.push({ page: id,
+  for (const id of REDUCED_PAGES) rows.push({ page: id,
     mode: 'reduced-motion', ...await shoot(browser, `${base}/${id}/`,
       SIZES[0], path.join(CAPS, `${id}-reduced.webp`), { reduced: true,
         probe: id === 'story' ? probeStory : null }) });

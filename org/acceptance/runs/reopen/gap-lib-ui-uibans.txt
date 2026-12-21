@@ -1,0 +1,17 @@
+filed: 2026-12-21
+ui-bans over the repo's lab/ and apps/ and this unit's built output
+$ node tools/check-ui-bans.mjs <live output of gap-lib-ui>
+exit 1
+NEW ../../../tmp/claude-0/s/592605004856/scratchpad/out/libui/feedback-en-ligh
+NEW ../../../tmp/claude-0/s/592605004856/scratchpad/out/libui/feedback-en-ligh
+NEW ../../../tmp/claude-0/s/592605004856/scratchpad/out/libui/layout-ar-dark.p
+NEW ../../../tmp/claude-0/s/592605004856/scratchpad/out/libui/layout-ar-dark.p
+NEW ../../../tmp/claude-0/s/592605004856/scratchpad/out/libui/layout-ar-dark.p
+NEW ../../../tmp/claude-0/s/592605004856/scratchpad/out/libui/layout-ar-dark.p
+NEW ../../../tmp/claude-0/s/592605004856/scratchpad/out/libui/layout-ar-dark.p
+NEW ../../../tmp/claude-0/s/592605004856/scratchpad/out/libui/layout-en-light.
+NEW ../../../tmp/claude-0/s/592605004856/scratchpad/out/libui/layout-en-light.
+NEW ../../../tmp/claude-0/s/592605004856/scratchpad/out/libui/layout-en-light.
+NEW ../../../tmp/claude-0/s/592605004856/scratchpad/out/libui/layout-en-light.
+ui-bans: 8 files, 396 breaches, 36 new, 0 stale
+files under the unit's output: 16, of which pages/code: 8

@@ -1,0 +1,23 @@
+filed: 2026-12-21
+live re-run for gap-lib-3d (free, no paid call)
+$ (.) ENV_SCENES_OUT=/tmp/claude-0/s/592605004856/scratchpad/out/lib3d pnpm --
+filter @payroll/marketing-env-scenes live
+exit 0
+
+
+> @payroll/marketing-env-scenes@0.0.0 live /home/user/MubinFlow-Marketing-/pac
+> tsx live/run.ts
+
+{"family":"sky","frame":{"file":"sky-dusk.png","triangles":9600,"mean":65.4,"c
+{"family":"coast","frame":{"file":"coast-noon.png","triangles":35704,"mean":88
+{"family":"terrain","frame":{"file":"terrain-dusk.png","triangles":33728,"mean
+{"family":"interior","frame":{"file":"interior-night.png","triangles":1505,"me
+{"family":"abstract","frame":{"file":"abstract-noon.png","triangles":1280,"mea
+{"family":"dunes","frame":{"file":"dunes-dusk.png","triangles":33728,"mean":46
+{"family":"skyline","frame":{"file":"skyline-dawn.png","triangles":4802,"mean"
+{"family":"studio","frame":{"file":"studio-noon.png","triangles":1608,"mean":1
+{"family":"arcade","frame":{"file":"arcade-noon.png","triangles":3984,"mean":1
+{"family":"oasis","frame":{"file":"oasis-dusk.png","triangles":9804,"mean":41.
+{"family":"creek","frame":{"file":"creek-dawn.png","triangles":2196,"mean":58.
+{"family":"fort","frame":{"file":"fort-dusk.png","triangles":1392,"mean":54.5,
+{"family":"gallery","frame":{"file":"gallery-noon.png","triangles":4488,"mean"

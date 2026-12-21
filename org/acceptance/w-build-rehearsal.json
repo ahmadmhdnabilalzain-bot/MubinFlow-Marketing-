@@ -13,7 +13,7 @@
   "checks": [
     {
       "cmd": "packages/worker-service: npx vitest run",
-      "output": "org/acceptance/runs/w-build-rehearsal-worker-service.txt"
+      "output": "org/acceptance/runs/reopen/w-build-rehearsal-checks.txt"
     }
   ],
   "live": "docs/verification/w-build-rehearsal.txt",

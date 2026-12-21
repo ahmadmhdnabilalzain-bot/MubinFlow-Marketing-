@@ -7,7 +7,7 @@ import { tmpdir } from "node:os";
 import path from "node:path";
 import { afterAll, beforeAll, describe, expect, it } from "vitest";
 import { fresh, notifyStore, notify, subId, webPushPort,
-  type WebSub } from "../src";
+  notificationFor, type WebSub } from "../src";
 
 // LEDGER 4kg, 4qu, 4rv: the real web-push sender, over real TLS, to a
 // real local push endpoint that does what a browser vendor's service
@@ -114,7 +114,10 @@ describe("web push, end to end over TLS to a local endpoint", () => {
     console.log(`[web-push] decrypted by the browser: ${JSON.stringify(msg)}`);
     expect(msg).toMatchObject({ kind: "concepts-ready", lang: "ar",
       url: "/marketing/client/job/C-0001-J001/concepts" });
-    expect(msg.title).toMatch(/[\u0600-\u06FF]/);
+    // 4me: the store gives the Arabic only once its gate record is
+    // filed, English until then; the push carries what the store gives.
+    expect(msg.title).toBe(
+      notificationFor("concepts-ready", "ar").title);
   });
   it("a push signed with another key does not verify", async () => {
     const mine = fresh(), other = fresh();

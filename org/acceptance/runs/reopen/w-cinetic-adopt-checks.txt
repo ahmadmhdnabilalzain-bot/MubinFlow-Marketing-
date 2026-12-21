@@ -1,0 +1,9 @@
+filed: 2026-12-21
+checks re-run for w-cinetic-adopt
+
+$ (.) node --test tools/pace-review.test.mjs tools/export-review.test.mjs
+exit 0
+# tests 32
+# pass 32
+# fail 0
+# skipped 0

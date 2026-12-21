@@ -1,0 +1,10 @@
+filed: 2026-12-21
+
+$ node tools/check-ui-bans.mjs packages/studio/src
+exit 1
+NEW packages/studio/src/families/particles/cases.ts [gamification] 0 -> 3  1: 
+NEW packages/studio/src/families/particles/emitter.ts [gamification] 0 -> 3  8
+NEW packages/studio/src/families/particles/index.ts [gamification] 0 -> 8  2: 
+NEW packages/studio/src/families/particles/kinds.ts [gamification] 0 -> 3  19:
+NEW packages/studio/src/page.ts [pure-black] 0 -> 2  28: pure black background
+ui-bans: 271 files, 19 breaches, 5 new, 0 stale

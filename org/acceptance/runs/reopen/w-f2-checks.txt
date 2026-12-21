@@ -1,0 +1,12 @@
+filed: 2026-12-21
+checks re-run for w-f2
+
+$ (packages/notify) npx vitest run --testTimeout=60000
+exit 0
+ Test Files  6 passed (6)
+      Tests  16 passed (16)
+
+$ (apps/web) npx vitest run notify-api notify-hooks notify.
+exit 0
+ Test Files  3 passed (3)
+      Tests  47 passed (47)

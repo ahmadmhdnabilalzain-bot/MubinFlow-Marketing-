@@ -1,0 +1,65 @@
+filed: 2026-12-21
+live re-run for gap-video-voice (free, no paid call)
+$ (.) node --import tsx lab/reach/gap-video-voice/run.mjs
+exit 0
+
+      "speaker"
+     ],
+     "seconds": 4,
+     "file": "p3-dialogue-s1.mp4",
+     "costUsd": 0.2,
+     "prompt": "She greets the camera at the counter. Camera: locked-off, the 
+    }
+   ],
+   "voice": {
+    "id": "v-en-1",
+    "language": "en",
+    "seconds": 3.2,
+    "file": "p3-dialogue-voice.mp3"
+   },
+   "checks": {
+    "sync": {
+     "verdict": "pass",
+     "reason": "within the working limits"
+    },
+    "face": {
+     "verdict": "pass",
+     "shots": []
+    }
+   },
+   "spendUsd": 0.2586
+  }
+ },
+ "calls": [
+  "animatic",
+  "portrait",
+  "faces",
+  "speech",
+  "seconds",
+  "shot",
+  "lastFrame",
+  "join",
+  "probe",
+  "sync",
+  "face"
+ ],
+ "filmShotVoices": [
+  {
+   "id": "s1",
+   "spoken": true,
+   "voice": "v-en-1"
+  },
+  {
+   "id": "s2",
+   "spoken": false
+  }
+ ],
+ "dubKept": {
+  "language": "ar",
+  "shot": "s1",
+  "costUsd": 0.3,
+  "retimed": false,
+  "reason": "the re-timing call did not complete",
+  "file": "p6-s1-ar.mp4"
+ }
+}

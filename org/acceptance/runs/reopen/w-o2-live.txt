@@ -1,0 +1,67 @@
+filed: 2026-12-21
+live re-run for w-o2 (free, no paid call)
+$ (apps/web) npx tsx scripts/live-security.ts /tmp/claude-0/s/592605004856/scr
+atchpad/out/security.md; cat /tmp/claude-0/s/592605004856/scratchpad/out/secur
+ity.md
+exit 0
+
+ok  12 code requests for one address, new caller each time: 429, Retry-After 5
+ok  14 wrong codes for one address, new caller each time: last 429
+ok  45 refreshes, a different written address each time: last 429
+ok  GET /me with no sign-in: 401
+ok  GET /orders with no sign-in: 401
+ok  GET /auth/devices with no sign-in: 401
+ok  a made-up bearer token: 401
+ok  a kept file with no sign-in: 401
+ok  the owner's page with no sign-in: 404
+ok  a frame on the sign-in page: frame-src 'none'
+ok  a frame of any host on a job page: only the named host
+ok  finishing sign-up for another person's proved address: email-not-proved, 0
+# Live run: attacks on the way in
+
+The real app, scripted sign-in, a made-up bakery.
+
+- 12 code requests for one address, new caller each time
+  - answer: 429, Retry-After 599
+  - refused
+- 14 wrong codes for one address, new caller each time
+  - answer: last 429
+  - refused
+- 45 refreshes, a different written address each time
+  - answer: last 429
+  - refused
+- GET /me with no sign-in
+  - answer: 401
+  - refused
+- GET /orders with no sign-in
+  - answer: 401
+  - refused
+- GET /auth/devices with no sign-in
+  - answer: 401
+  - refused
+- a made-up bearer token
+  - answer: 401
+  - refused
+- a kept file with no sign-in
+  - answer: 401
+  - refused
+- the owner's page with no sign-in
+  - answer: 404
+  - refused
+- a frame on the sign-in page
+  - answer: frame-src 'none'
+  - refused
+- a frame of any host on a job page
+  - answer: only the named host
+  - refused
+- finishing sign-up for another person's proved address
+  - answer: email-not-proved, 0 clients made
+  - refused
+
+$ DATABASE_URL=<throwaway PostgreSQL 16> (apps/web) npx tsx
+  scripts/limit-store-live.ts
+exit 0
+migrated 101_host.sql 102_secrets.sql
+process A, 3 tries of 5 allowed: [0,0,0]
+process B, 3 more: [0,0,57]
+PASS the sixth try is held across processes

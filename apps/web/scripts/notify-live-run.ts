@@ -45,7 +45,8 @@ const ROUTE = `import { marketingMemoryChannel, marketingSendQueued }
   from "@payroll/marketing/marketing";
 import { kit } from "../../../server/host";
 import { currentSeat } from "../../../server/seat";
-import { pushedChannel } from "../../../server/notify-run";
+import { pushChannel, tellerOf } from "../../../server/notify-hooks";
+import { liveNotifyDeps } from "../../../server/notify-run";
 export async function POST() {
   const seat = await currentSeat();
   if (!seat?.client) return new Response("no", { status: 403 });
@@ -58,7 +59,11 @@ export async function POST() {
   const mail = marketingMemoryChannel();
   const env = { store: k.ports.store, now: () => new Date().toISOString() };
   const r = await marketingSendQueued(env as never, seat.client,
-    pushedChannel(mail), async () => "owner@example.test");
+    // a midday Gulf clock: at night the push is rightly held (4qu), so
+    // the run would depend on when it is started
+    pushChannel(mail, tellerOf({ ...liveNotifyDeps(),
+      now: () => new Date(new Date().setUTCHours(9, 0, 0, 0)) })),
+    async () => "owner@example.test");
   return Response.json({ queued: made.ok, handed: r.ok ? r : r.message,
     mailed: mail.sent.length });
 }

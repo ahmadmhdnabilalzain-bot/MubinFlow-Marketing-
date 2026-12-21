@@ -1,0 +1,15 @@
+filed: 2026-12-21
+checks re-run for gap-lib-pick
+
+$ (.) node --test tools/concept-elements.test.mjs tools/website-makers.test.mj
+  s
+exit 0
+# tests 30
+# pass 30
+# fail 0
+# skipped 0
+
+$ (packages/marketing) npx vitest run concept-pick
+exit 0
+ Test Files  2 passed (2)
+      Tests  21 passed (21)

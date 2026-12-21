@@ -8,16 +8,13 @@
   ],
   "checks": [
     {
-      "cmd": "vitest sync-check; node --test rival-gaps",
-      "output": "org/acceptance/runs/gap-video-measure-tests.txt"
+      "cmd": "(packages/video-tools) npx vitest run sync-check; (.) ...",
+      "output": "org/acceptance/runs/reopen/gap-video-measure-checks.txt"
     }
   ],
-  "live": "docs/verification/va-measure-order.txt",
+  "live": "org/acceptance/runs/reopen/gap-video-measure-live.txt",
   "visual": false,
   "review": "lead 2026-12-21: re-ran checks; merged; USD 0 proof",
-  "gaps": [
-    "host needs libegl1 and libgles2 for the sync measure"
-  ],
-  "status": "not done",
-  "reason": "not done 2026-12-21: gaps open"
+  "gaps": [],
+  "status": "done"
 }

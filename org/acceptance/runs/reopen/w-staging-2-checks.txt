@@ -1,0 +1,7 @@
+filed: 2026-12-21
+checks re-run for w-staging-2
+
+$ (apps/web) npx vitest run start-script
+exit 0
+ Test Files  1 passed (1)
+      Tests  2 passed (2)

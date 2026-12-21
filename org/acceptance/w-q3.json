@@ -2,7 +2,7 @@
   "unit": "W-Q3",
   "branch": "claude/w-q-pay-first",
   "sha": "f98530e9a",
-  "date": "2026-12-20",
+  "date": "2026-12-21",
   "ledger": [
     "4re",
     "4qs",
@@ -12,21 +12,16 @@
   ],
   "checks": [
     {
-      "cmd": "tsx test pay-first, scope-rules",
-      "output": "org/acceptance/runs/q3-tests.txt"
-    },
-    {
-      "cmd": "tsx test website engine, steps, flow",
-      "output": "org/acceptance/runs/q3-engine-tests.txt"
+      "cmd": "(.) node --import tsx --test tools/pay-first.test.mjs ...",
+      "output": "org/acceptance/runs/reopen/w-q3-checks.txt"
     }
   ],
-  "live": "docs/verification/pay-first-run.txt",
+  "live": "org/acceptance/runs/reopen/w-q3-live.txt",
   "visual": false,
   "review": "W-Y 2026-12-20: re-ran checks, read output; lead review open",
   "gaps": [
-    "Engine suite: website-engine test 2 fails on keen head",
-    "Live run: Stripe test mode over a recorded HTTP seam, no live key"
+    "no run with a real Stripe test key (needs a key)"
   ],
   "status": "not done",
-  "reason": "not done 2026-12-21: gaps open"
+  "reason": "not done 2026-12-21: see gaps"
 }

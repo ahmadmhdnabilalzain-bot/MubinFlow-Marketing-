@@ -1,0 +1,15 @@
+filed: 2026-12-21
+live re-run for w-launch-walk (free, no paid call)
+$ (apps/web) SHOTS=/tmp/claude-0/s/592605004856/scratchpad/out/walk npx vitest
+ run tests/e2e/launch-walk.test.ts
+exit 0
+
+
+ RUN  v5.1.2 /home/user/MubinFlow-Marketing-/apps/web
+
+
+ Test Files  1 passed (1)
+      Tests  5 passed (5)
+   Start at  21:02:41
+   Duration  100.78s (tests 100%)
+

@@ -1,0 +1,22 @@
+filed: 2026-12-21
+checks re-run for fix-studio-rendered
+
+$ (packages/studio) npx vitest run 
+exit 1
+ FAIL  tests/families/stylise/stylise.test.ts > the frame budget > runs 30 fra
+AssertionError: dither-atkinson-colour: expected 129.95442000000003 to be less
+ Test Files  1 failed | 92 passed | 15 skipped (108)
+      Tests  1 failed | 1241 passed | 715 skipped (1957)
+
+$ (.) node --test tools/pool-audit-door.test.mjs
+exit 0
+# tests 5
+# pass 5
+# fail 0
+# skipped 0
+
+$ (packages/studio) npx vitest run stylise   (re-run alone, unloaded)
+exit 0
+ Test Files  1 passed (1)
+      Tests  42 passed (42)
+The one miss above is a CPU frame-time budget under load.
