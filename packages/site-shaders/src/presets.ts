@@ -16,7 +16,7 @@ export const PRESET_NAMES: readonly BackgroundName[] = ["grain", "mesh",
 const MESH = `void main(){vec2 uv=gl_FragCoord.xy/u_res;vec3 c=u_c[0];
 for(int i=1;i<${MAX_COLOURS};i++){if(float(i)<u_n){float a=float(i)*2.1
 +u_time*.15;vec2 q=vec2(.5+.4*cos(a),.5+.4*sin(a*.8));
-c=mix(c,u_c[i],smoothstep(.7,.0,distance(uv,q)));}}
+c=mix(c,u_c[i],(1.-smoothstep(.0,.7,distance(uv,q))));}}
 gl_FragColor=vec4(c,1.);}`;
 
 const NOISE = `void main(){vec2 uv=gl_FragCoord.xy/u_res*3.;

@@ -5,6 +5,7 @@ import { execFileSync } from "node:child_process";
 import path from "node:path";
 import { openLooks } from "./looks-bundle";
 import { catalogueRows } from "./gen-looks";
+import { answersOf } from "./sources";
 import { slugOf } from "./classify";
 import looks from "../src/looks/looks.json" with { type: "json" };
 import type { MarketingLookRow } from "../src/looks/types";
@@ -22,7 +23,7 @@ for (const slug of slugs) {
   const c = cat.get(slug) as unknown as { url: string;
     capture: { dir: string } };
   const row = (looks as MarketingLookRow[]).find((l) =>
-    l.answers.includes(c.url))!;
+    answersOf(l).includes(c.url))!;
   const mine = `/tmp/side-${slug}-ours.png`;
   writeFileSync(mine, await frame(row, {}, Number(t), 291, 385));
   const ref = `/tmp/side-${slug}-ref.png`;

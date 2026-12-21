@@ -2,7 +2,7 @@
 
 ## START HERE (lead, 20 December 2026: new account)
 
-Updated: 2026-12-20T23:38Z
+Updated: 2026-12-21T00:47Z
 
 Rule 4uw: the lead pushes this file at least every 30 minutes while
 work runs. Live state is in "Running now" below. Rule 4ux: when load
@@ -223,6 +223,45 @@ of `claude/keen-hawking-l3f8cw`). Older state is in
   made until picture work resumes (4tr); W-SPEND-LOG records each one.
 - Not on GitHub from the old account: three pool-exam sessions
   (web, shared, logo) pushed nothing; they re-run at stage 5.
+
+Night state 2026-12-21T00:47Z. Merged since 00:27: FIX-COUNCIL-SPEED
+(pool map cached per process: an ask's prep 7.6 s -> 45 ms, prefix
+bytes unchanged; runner run-record usage fix, so real runs finish),
+FIX-FOLLOWUPS-4 (Rive timelines and memory, HLS levels, track-pin
+label), guard widened to claude/cap-* and claude/rows-* (cap-web-c was
+blocked). Lead ruling: council seats get the door knowledge in the
+system prompt (cached), not paged by artifact_read (seats read 6 of
+24 pages or ran out of turns); FIX-COUNCIL-PAGES applies it. New:
+FIX-FOLLOWUPS-5 (spend-writing tests, runner timing, ui-bans hang,
+_bridge map test, ffprobe paths). Running also: R2, FIX-STUDIO-
+RENDERED, FIX-ARABIC-HELD-2, FIX-SEAT-SEES, FIX-INTEG-2, cap-web-c.
+
+Night state 2026-12-21T00:27Z. Merged since 00:01: review
+cap-batch6, FIX-FOLLOWUPS-3A and 3B, R1 W-REACH-WEB-CATALOGUE (54 web
+blocks reach the website pool via skills/web-blocks), and the 80 MB of
+stray wheel files removed (`*.whl` ignored). Found: real runs break on
+a strict usage schema (cacheWriteTokens); FIX-COUNCIL-SPEED fixes it
+with a failing-first test. Running: R2 W-REACH-WEB-ASSEMBLE,
+FIX-FOLLOWUPS-4, FIX-COUNCIL-SPEED, FIX-STUDIO-RENDERED,
+FIX-ARABIC-HELD-2, FIX-SEAT-SEES, FIX-INTEG-2, cap-web-c map
+(unblocked). Next: R4 after R2, R6 after R4, then judging (4vx), then
+Fable pool, then Fable audit.
+
+Night state 2026-12-21T00:01Z. Merged since 23:38: FIX-POOL-GENERATED (generated
+catalogues recorded by `npm run gen`; ingest-check green), reviews
+cap-batch4 and cap-batch5 (12 bugs fixed), FIX-FOLLOWUPS-2 (13 items),
+FIX-EXAM-3 (4 of 6 services pass a sit; reviewer told to fail only on
+broken rules, accepted by the lead; revision-rounds audit is check 10
+beside door scope 9), R3 W-REACH-SOCIAL-VIDEO (a live social order
+rendered two reels at 1080x1920), FIX-STUDIO-FAMILIES-N (20 families).
+Pool audit: every service at 0 except check 5 (2 call paths), owned by
+FIX-STUDIO-RENDERED. Arabic seat re-run held all four groups again:
+FIX-ARABIC-HELD-2 runs on claude/w-arabic-seat-2. New units:
+FIX-SEAT-SEES (reviewers and judges see pixels), FIX-STUDIO-RENDERED,
+FIX-COUNCIL-SPEED (a council call spends ~11 s before the model),
+FIX-FOLLOWUPS-3A/3B, review cap-batch6. Running also: R1, FIX-INTEG-2,
+cap-web-c map. Briefs ready: w-rows-reach (R6), w-fable-pool,
+w-fable-audit.
 
 Night state 2026-12-20T23:38Z. Merged since 22:56: review cap-social
 (15 bugs fixed), FIX-ARABIC-HELD (tools tier clean for search, social,

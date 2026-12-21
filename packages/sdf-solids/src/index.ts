@@ -5,3 +5,4 @@ export { PHONE_PIXELS, PHONE_STEPS, budgetDpr, budgetSize }
   from "./budget";
 export { solidFragment } from "./glsl";
 export { solidRenderer, type SolidRenderer } from "./render";
+export { WEB_BLOCKS } from "./web-blocks";

@@ -31,6 +31,10 @@ export function readPin(json: string): Read {
     return { fault: 'the track is not valid JSON; use the file '
       + 'video-tools pinFile writes' };
   }
+  if (typeof raw !== 'object' || raw === null || Array.isArray(raw)) {
+    return { fault: 'the track must be an object with width, height, fps '
+      + 'and points; use the file video-tools pinFile writes' };
+  }
   for (const k of ['width', 'height', 'fps']) {
     if (!isNum(raw[k]) || (raw[k] as number) <= 0) {
       return { fault: `the track needs a positive "${k}"` };
@@ -81,9 +85,11 @@ export function firstGap(
   return null;
 }
 
-/** Centre of a box of size (w, h) moved to stay inside [lo, hi]. */
+/** Centre of a box of this size moved to stay inside [lo, hi]. A box
+ * wider than the zone is centred in it, not pushed to one edge. */
 export function keepInside(
   c: number, size: number, lo: number, hi: number,
 ): number {
+  if (size >= hi - lo - 1e-6) return (lo + hi) / 2;
   return Math.min(hi - size / 2, Math.max(lo + size / 2, c));
 }

@@ -40,10 +40,10 @@ float r=length(q);float a=atan(q.x,q.y);
 float P=floor(u_x+.5)*4.;
 float rays=smoothstep(.3,.9,vp(vec2(a/TAU*P,r*2.)+lp(.6)*vec2(0.,1.),P));
 float ring=.5+.5*sin(r*9.-u_a*2.+rays*3.);
-float m=smoothstep(.15,.5,r)*smoothstep(1.8,1.1,r);
+float m=smoothstep(.15,.5,r)*(1.-smoothstep(1.1,1.8,r));
 vec3 c=ramp(.06+.08*r);
 c+=ramp(.4+.5*rays)*m*(.25+.75*ring)*(.25+rays)*1.2*u_i;
-c+=u_c[4]*smoothstep(.03,.0,abs(r-1.1-.04*sin(u_a)))*.5*u_i;
+c+=u_c[4]*(1.-smoothstep(.0,.03,abs(r-1.1-.04*sin(u_a))))*.5*u_i;
 return c;}` },
   { id: "barcode-curtain", name: "Barcode curtain", family: "aurora",
     about: "Vertical bars of light rising and falling in waves.",
@@ -54,11 +54,11 @@ return c;}` },
 float g=p.x*u_x*.5;float id=floor(g);float f=fract(g);
 float ph=hs(vec2(id,1.))*TAU;
 float h=.55+.4*sin(u_a+ph)*sin(u_a*2.+id*.7);
-float bar=smoothstep(.5,.4,abs(f-.5));
-float top=smoothstep(h,h-.02,p.y+.9-.9);
+float bar=(1.-smoothstep(.4,.5,abs(f-.5)));
+float top=(1.-smoothstep(h-.02,h,p.y+.9-.9));
 float y=p.y*.5+.5;
-float body2=smoothstep(h+.02,h-.4,y);
+float body2=(1.-smoothstep(h-.4,h+.02,y));
 c+=ramp(.2+.7*y+hs(vec2(id,2.))*.2)*bar*body2*u_i;
-c+=u_c[4]*bar*smoothstep(.03,.0,abs(y-h))*.8*u_i;
+c+=u_c[4]*bar*(1.-smoothstep(.0,.03,abs(y-h)))*.8*u_i;
 return c*(1.-.25*top*0.);}` },
 ];

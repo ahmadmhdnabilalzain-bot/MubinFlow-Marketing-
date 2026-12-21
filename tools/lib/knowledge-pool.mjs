@@ -11,7 +11,8 @@ import { refreshService } from "./pool-copies.mjs";
 import { DIGEST_FILE } from "./ledger-digest.mjs";
 import { doorDigest } from "./ledger-scope.mjs";
 import { loadMap, plan, ruleFor, groupsOf, stripScoped, coverageFaults,
-  SERVICES, SEGMENTS, sha16, parseCopy, copyPath, walkKnowledge }
+  SERVICES, SEGMENTS, sha16, parseCopy, copyPath, walkKnowledge, poolStamp,
+  clearPoolCache }
   from "./pool-map.mjs";
 
 export { SERVICES, SEGMENTS, sha16, stripScoped };
@@ -110,17 +111,35 @@ const need = (root) => {
  * where each is seated (one row per place). A rule marked `first` (the
  * owner's ledger) comes before the rest. */
 export function sourcesOf(root, map) {
+  const key = `${root}\0${poolStamp(root)}\0`
+    + sha16(JSON.stringify(map.sources ?? []));
+  if (!rowCache.has(key)) rowCache.set(key, sourceRows(root, map));
+  return rowCache.get(key);
+}
+
+// the rows of one build of the pool: matching every indexed source to
+// its rule costs seconds, and a council ask opens the pool many times
+const rowCache = new Map();
+
+/** Forgets every per-process cache of the pool (a test that compares a
+ * cold read with a warm one). */
+export const clearPoolCaches = () => {
+  clearPoolCache();
+  rowCache.clear();
+};
+
+function sourceRows(root, map) {
   const rules = map.sources ?? [];
-  const rows = flatten(loadPool(root).tree).flatMap((f) => {
+  const all = flatten(loadPool(root).tree).flatMap((f) => {
     const rule = ruleFor(rules, f.path);
     if (!rule) return [{ ...f, services: [], inline: false }];
     return groupsOf(rule, f.path, root).map((g) => ({ ...f,
       segment: g.segment, services: g.services, inline: g.inline,
       first: !!rule.first }));
   });
-  const lead = rows.filter((r) => r.first);
+  const lead = all.filter((r) => r.first);
   return [...lead.filter((r) => r.inline), ...lead.filter((r) => !r.inline),
-    ...rows.filter((r) => !r.first)];
+    ...all.filter((r) => !r.first)];
 }
 
 /** The top of the map, or one level down: map(), map("website"),

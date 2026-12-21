@@ -1,0 +1,65 @@
+review cap-batch6: cm-vb-rive-play and cm-vb-track, 20 December 2026
+Independent review. No fal call, no model step: spend USD 0.
+Visuals not judged (4tr). Python used: opencv-python-headless 5.1.0
+(the filed runs were on another OpenCV; every number matched anyway).
+
+Bugs found, each with a test that failed first, then the fix
+1. track.py: nan, inf, a negative or nan radius, or a negative start gave
+   a raw traceback (exit 1) or, for a negative start, ran from frame 0
+   while recording start -3. Now refused in words (exit 2). Tests:
+   test_numbers_that_are_not_numbers_are_refused_in_words.
+2. track.py: a plane quad with corners out of order (bow-tie) or flat was
+   "found" on frame 0 and then lost on frame 1 as "the plane folded". Now
+   refused at the start in words. Test:
+   test_a_plane_start_quad_must_be_a_real_quad.
+3. track.py: a bad command line (e.g. --start abc) printed usage text and
+   no JSON. Now a refusal in words.
+4. track.py: every frame of the clip was held in memory (60 frames of
+   320x240 peaked at 5.0 MB, all of it; a minute of 1080p is about 3.7 GB).
+   Now read a frame at a time. Test:
+   test_the_clip_is_read_a_frame_at_a_time (tracemalloc peak under a
+   quarter of the clip). Same numbers out.
+5. track.ts: a refusal with no JSON line (or an answer that was not JSON)
+   made JSON.parse throw inside the process "close" handler: an uncaught
+   exception that crashed the caller (the test run hung before the fix).
+   Now a VideoToolsError. Also start, frames, radius, at and quad are
+   checked before the job starts. Tests: "the job's answer is checked,
+   never trusted" (3 tests, a stand-in job).
+6. track-pin pin.ts: readPin("null") threw a TypeError (JSON that is not
+   an object). Now a fault in words, as for every other bad track. Test:
+   "refuses JSON that is not a track, in words, never throws".
+7. rive render-rive.ts: if the page could not be set up after Chromium
+   launched, the browser was never closed (leak). Now closed. Test:
+   tests/rive/leak.test.ts (stand-in browser, close called once).
+8. rive render-rive.ts: a shorter run into the same folder left the end
+   of an earlier longer run (frame-0005.png ... ), so an image-sequence
+   read took stale frames. Now files named like our own frames
+   (<prefix>-NNNN.png) are removed after the run succeeds; other files
+   stay. Test: "leaves no frame of an earlier, longer run".
+Added without a bug: non-square size kept (160x64), a file that is not a
+Rive file refused in words. Both pass on the unchanged code.
+
+Open points are in the report to the lead, not filed here.
+
+Live proof replayed, compared with the filed numbers
+- rive: birb.riv, 384x384, 60 frames, dance false and true. visible px
+  min/max 57404/58382 and 57355/59392: identical to the filed run. All
+  120 PNGs are byte-identical to the filed ones. "dancing" is refused
+  with the filed words and no folder is written.
+- track (run.mts, family registered for the run only, then reverted; the
+  filed out/ folder restored): point 60 frames, pass, worst 0.151 px,
+  mean 0.046 px; plane worst 0.410 px; covered clip lostAt 40, found 40
+  of 60; pin refused naming clip frame 40; en 125814 bytes, dot in 60 of
+  60, worst 1.26 px; ar 123647 bytes, 60 of 60, worst 1.35 px. All
+  identical to out/run.log.
+
+Package counts, after the fixes
+- video-tools vitest: 62 pass, 12 skip, 0 fail. tsc (both configs) clean.
+- video-tools py (without test_job.py): 13 pass, 3 skip (face models).
+- studio vitest, all files: 1762 pass, 24 skip, 1 fail. The fail is
+  tests/families.test.ts "are the twelve folders": expects folders
+  diagram and geo that this branch does not hold; unchanged by this
+  review. tsc (both configs) clean. Assets fetched with pnpm assets.
+- node tools/check-lines.mjs: ok. node tools/pool.mjs ingest-check
+  reports 5 pool files changed outside an ingest (skills/studio-
+  catalogue/...); none touched here.

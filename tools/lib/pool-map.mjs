@@ -156,8 +156,30 @@ export function loadMap(root, raw = false) {
   const m = JSON.parse(fs.readFileSync(f, "utf8"));
   if (!m.sources) return m;
   const out = { ...m, sources: m.sources.map(joinMatch) };
-  return raw ? out : expandMap(root, out);
+  if (raw) return out;
+  // expanding walks every knowledge file (about half a second): once
+  // per build of the pool, a copy each time so no caller shares state
+  const key = `${root}\0${poolStamp(root)}`;
+  if (!expanded.has(key)) expanded.set(key, expandMap(root, out));
+  return structuredClone(expanded.get(key));
 }
+
+const expanded = new Map();
+const INDEX_FILE = "org/knowledge-pool.json";
+
+/** The build hash of the pool: the map and the index as they are on
+ * disk. A rebuilt pool or an edited map gives another stamp, so every
+ * per-process cache keyed on it refreshes (LEDGER 4ut). */
+export function poolStamp(root) {
+  const text = (rel) => {
+    const f = path.join(root, rel);
+    return fs.existsSync(f) ? fs.readFileSync(f) : "";
+  };
+  return `${sha16(text(MAP_FILE))}${sha16(text(INDEX_FILE))}`;
+}
+
+/** Forgets what the pool caches hold (a test that rewrites files). */
+export const clearPoolCache = () => expanded.clear();
 
 /** The map as the pool reads it: its sources and the byName rules. */
 export function expandMap(root, map) {

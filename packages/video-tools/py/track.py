@@ -22,6 +22,7 @@ Exit 0 on success (last stdout line is JSON), 2 on a refusal with
 """
 import argparse
 import json
+import math
 import sys
 
 import cv2
@@ -43,7 +44,14 @@ class Refusal(Exception):
     pass
 
 
-def gray_frames(path: str, start: int, count):
+class Args(argparse.ArgumentParser):
+    """Says a bad command line as a refusal, not as usage text."""
+
+    def error(self, message):
+        raise Refusal(message)
+
+
+def open_clip(path: str, start: int):
     cap = cv2.VideoCapture(path)
     if not cap.isOpened():
         raise Refusal(f"cannot open the video {path}")
@@ -51,16 +59,21 @@ def gray_frames(path: str, start: int, count):
             "height": int(cap.get(cv2.CAP_PROP_FRAME_HEIGHT)),
             "fps": round(cap.get(cv2.CAP_PROP_FPS), 3)}
     cap.set(cv2.CAP_PROP_POS_FRAMES, start)
-    out = []
-    while count is None or len(out) < count:
-        ok, img = cap.read()
-        if not ok:
-            break
-        out.append(cv2.cvtColor(img, cv2.COLOR_BGR2GRAY))
-    cap.release()
-    if not out:
-        raise Refusal(f"no frames from frame {start}")
-    return meta, out
+    return cap, meta
+
+
+def gray_frames(cap, count):
+    """Grey frames one at a time, so a long clip is never held whole."""
+    n = 0
+    try:
+        while count is None or n < count:
+            ok, img = cap.read()
+            if not ok:
+                return
+            n += 1
+            yield cv2.cvtColor(img, cv2.COLOR_BGR2GRAY)
+    finally:
+        cap.release()
 
 
 def seed(gray, mask, need: int) -> np.ndarray:
@@ -113,6 +126,10 @@ class Plane:
 
     def __init__(self, quad):
         self.quad = np.array(quad, np.float32).reshape(4, 2)
+        if area(self.quad) <= 0 or not convex(self.quad):
+            raise Refusal("--quad must give the 4 corners in order around "
+                          "the region (a bow-tie or flat shape has no area "
+                          "to follow)")
 
     def region(self, shape, _radius):
         m = np.zeros(shape, np.uint8)
@@ -136,17 +153,28 @@ def area(q) -> float:
     return abs(cv2.contourArea(q.astype(np.float32)))
 
 
-def convex(q) -> bool:
+def turns(q) -> list:
+    """The cross product at each corner; one sign all round is convex."""
     s = []
     for i in range(4):
         a, b, c = q[i], q[(i + 1) % 4], q[(i + 2) % 4]
         s.append((b[0] - a[0]) * (c[1] - b[1]) - (b[1] - a[1]) * (c[0] - b[0]))
+    return s
+
+
+def convex(q) -> bool:
+    s = turns(q)
     return all(v > 0 for v in s) or all(v < 0 for v in s)
+
+
+def same_hand(q0, q1) -> bool:
+    """A quad turns the same way as before; a mirror image does not."""
+    return (turns(q0)[0] > 0) == (turns(q1)[0] > 0)
 
 
 def sane(q0, q1) -> bool:
     a0 = area(q0)
-    return convex(q1) and a0 > 0 and \
+    return convex(q1) and same_hand(q0, q1) and a0 > 0 and \
         AREA_RANGE[0] <= area(q1) / a0 <= AREA_RANGE[1]
 
 
@@ -172,9 +200,9 @@ def first_row(model, kind, fps, n) -> dict:
     return row(0, fps, True, res, n)
 
 
-def step(model, frames, i, ref, cur):
+def step(model, prev, img, ref, cur):
     """One frame on: (result, ref, cur, why-lost)."""
-    nxt, ok = follow(frames[i - 1], frames[i], cur)
+    nxt, ok = follow(prev, img, cur)
     ref, cur = ref[ok], nxt[ok]
     if len(ref) < model.need:
         return None, ref, cur, "too few features survive"
@@ -183,23 +211,37 @@ def step(model, frames, i, ref, cur):
 
 
 def run(kind, video, init, radius=32, start=0, count=None) -> dict:
-    meta, frames = gray_frames(video, start, count)
+    check_numbers(radius, start, count)
     model = Point(init) if kind == "point" else Plane(init)
-    ref = seed(frames[0], model.region(frames[0].shape, radius),
-               model.need)
+    cap, meta = open_clip(video, start)
+    frames = gray_frames(cap, count)
+    prev = next(frames, None)
+    if prev is None:
+        raise Refusal(f"no frames from frame {start}")
+    ref = seed(prev, model.region(prev.shape, radius), model.need)
     cur = ref.copy()
     rows = [first_row(model, kind, meta["fps"], len(ref))]
     lost = None
-    for i in range(1, len(frames)):
+    for i, img in enumerate(frames, 1):
         res = None
         if not lost:
-            res, ref, cur, lost = step(model, frames, i, ref, cur)
+            res, ref, cur, lost = step(model, prev, img, ref, cur)
         rows.append(row(i, meta["fps"], res is not None, res,
                         len(ref), lost))
+        prev = img
     first = next((r["frame"] for r in rows if not r["found"]), None)
     return {"version": VERSION, "engine": "opencv-lk", "mode": kind,
             "video": video, "start": start, **meta, "frames": rows,
             "lostAt": first}
+
+
+def check_numbers(radius, start, count) -> None:
+    if not (math.isfinite(radius) and radius > 0):
+        raise Refusal("--radius must be a number above 0")
+    if start < 0:
+        raise Refusal("--start must be 0 or more")
+    if count is not None and count < 1:
+        raise Refusal("--frames must be 1 or more")
 
 
 def floats(text: str, n: int, what: str):
@@ -209,11 +251,13 @@ def floats(text: str, n: int, what: str):
         raise Refusal(f"{what} must be {n} numbers separated by commas")
     if len(v) != n:
         raise Refusal(f"{what} must be {n} numbers, got {len(v)}")
+    if not all(math.isfinite(x) for x in v):
+        raise Refusal(f"{what} must be finite numbers")
     return v
 
 
 def main(argv=None) -> int:
-    ap = argparse.ArgumentParser()
+    ap = Args()
     sub = ap.add_subparsers(dest="cmd", required=True)
     for name in ("point", "plane"):
         s = sub.add_parser(name)
@@ -225,14 +269,15 @@ def main(argv=None) -> int:
             s.add_argument("--radius", type=float, default=32)
         else:
             s.add_argument("--quad", required=True)
-    a = ap.parse_args(argv)
     try:
+        a = ap.parse_args(argv)
         if a.cmd == "point":
             init = floats(a.at, 2, "--at")
             out = run("point", a.video, init, a.radius, a.start, a.frames)
         else:
             init = floats(a.quad, 8, "--quad")
-            out = run("plane", a.video, init, 0, a.start, a.frames)
+            out = run("plane", a.video, init, start=a.start,
+                      count=a.frames)
     except Refusal as e:
         print(json.dumps({"error": str(e)}))
         return 2

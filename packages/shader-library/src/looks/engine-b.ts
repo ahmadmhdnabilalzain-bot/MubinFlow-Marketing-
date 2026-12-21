@@ -60,7 +60,7 @@ float u=a*cos(u_a)+b*sin(u_a)*S(1)+S(2)*.2*sin(k*q.x*q.y*3.);
 float line=exp(-abs(u)*S(3)*6./S(6));
 float t=clamp(line*.9+.1*(.5+.5*u),0.,1.);
 vec3 c=spl(clamp(t+.25*sin(u*2.5+u_a),0.,1.),S(9)*.05);
-c*=smoothstep(2.3,.2,length(p));
+c*=(1.-smoothstep(.2,2.3,length(p)));
 c+=u_c[4]*line*line*S(7)*.3;
 c+=pal(.4)*(.5+.5*u)*S(8)*.12;
 return mix(u_b,c,smoothstep(0.,.3,t+.1));}` });
@@ -78,7 +78,8 @@ for(int i=0;i<4;i++){float f=float(i)*.6;
 float ln=fl(vec2(q.x*(6.+f*5.)*S(0)*.4+w*S(1)*4.,q.y*.5+f),d*.5);
 acc+=pow(1.-abs(2.*ln-1.),S(3)*6.+2.)*(1.-f*.3)*min(1.,S(2)*.6+.4);}
 float t=1.-exp(-acc*.7);
-t*=smoothstep(1.3,-.2,q.y*S(6)*.6+.2)*smoothstep(2.2,.3,length(p*vec2(.7,1.)));
+t*=(1.-smoothstep(-.2,1.3,q.y*S(6)*.6+.2))
+*(1.-smoothstep(.3,2.2,length(p*vec2(.7,1.))));
 vec3 c=spl(t,S(9)*.05);
 c+=u_c[4]*t*t*S(7)*.3;
 c+=pal(.3)*fl(p*1.5,d)*S(8)*.12;
@@ -118,7 +119,7 @@ vec2 cell=fract(g)-.5;
 float r=length(cell);
 float rad=clamp(f*S(6)*.9+S(2)*.03*hs(floor(g)),0.,.75);
 float aa=.08+S(8)*.12;
-float m=smoothstep(rad+aa,rad-aa,r);
+float m=(1.-smoothstep(rad-aa,rad+aa,r));
 m=pow(m,S(3));
 vec3 c=spl(f,S(9)*.05);
 c=mix(u_b,c,m);

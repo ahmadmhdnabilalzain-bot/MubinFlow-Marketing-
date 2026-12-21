@@ -5,7 +5,7 @@
 export const BEAMS = `void main(){
 vec2 p=(gl_FragCoord.xy*2.-u_res)/min(u_res.x,u_res.y);
 p.x+=(u_mouse.x-.5)*.25*p.y;
-vec3 col=u_c[0]*(.9+.3*smoothstep(1.4,0.,length(p-vec2(0.,.2))));
+vec3 col=u_c[0]*(.9+.3*(1.-smoothstep(0.,1.4,length(p-vec2(0.,.2)))));
 float fl=-.68;
 float live=smoothstep(fl-.01,fl+.01,p.y);
 for(int i=0;i<20;i++){float k=float(i);
