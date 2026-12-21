@@ -175,7 +175,10 @@ const KEEP_NOTE = 'Website concept task. The five landing concepts of '
   + 'such as page, work, design, offer, suite or app; do not put just, '
   + 'only, merely or simply before a or an; and write no line on what a '
   + 'page or a client has no use for. Say compact, fine, restrained or a '
-  + 'plain positive statement, or give a size in px. '
+  + 'plain positive statement, or give a size in px. Never say that '
+  + 'something "does" or "doesn\'t" "need" or "deserve" a thing: '
+  + 'for an absent feature (a preloader, a pop-up) write "no preloader; '
+  + 'the page opens at once", never a sentence about need. '
   + NAMES_NOTE + ' ' + SIGNED_NOTE + ' ' + DESIGN_NOTE + ' '
   + DISTINCT_NOTE;
 
