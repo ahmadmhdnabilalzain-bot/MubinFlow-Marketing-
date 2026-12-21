@@ -4,7 +4,7 @@
     "WEB_BLOCKS of each package. Do not edit. Text fields are",
     "lists of lines: join them with a space."
   ],
-  "count": 82,
+  "count": 83,
   "blocks": [
     {
       "id": "alpha-loop",
@@ -2120,6 +2120,149 @@
       ],
       "needs": [
         "video"
+      ]
+    },
+    {
+      "id": "mockup-still",
+      "package": "@payroll/marketing-mockup-studio",
+      "family": "pictures",
+      "kind": "bake",
+      "mount": "marketingStill",
+      "what": [
+        "The client's own picture printed on a posed, lit mockup",
+        "(a box, a bag, a phone, a shirt and 42 more) and written",
+        "as a PNG."
+      ],
+      "props": {
+        "type": "object",
+        "properties": {
+          "recipe": {
+            "type": "string",
+            "default": "device",
+            "enum": [
+              "device",
+              "phone-duo",
+              "rock-phone",
+              "hand",
+              "fold",
+              "wide-fold",
+              "laptop",
+              "night-laptop",
+              "slim-laptop",
+              "rock-laptop",
+              "tablet",
+              "rock-tablet",
+              "slate-tablet",
+              "daylight",
+              "desktop",
+              "home-display",
+              "smart-display",
+              "watch",
+              "credit-card",
+              "card",
+              "dune-card",
+              "id-badge",
+              "lanyard",
+              "glass-tile",
+              "cube-box",
+              "ajar-box",
+              "open-box",
+              "gable-box",
+              "matchbox",
+              "shipping-box",
+              "carrier",
+              "mailer",
+              "chips-bag",
+              "coffee-bag",
+              "coffee-pouch",
+              "coffee-bean-bed",
+              "tote-bag",
+              "t-shirt",
+              "cap",
+              "billboard",
+              "signboard",
+              "banner",
+              "stage",
+              "vial",
+              "lighter",
+              "chopsticks"
+            ]
+          },
+          "design": {
+            "type": "string",
+            "default": "design.png"
+          },
+          "pose": {
+            "type": "string",
+            "default": "standing",
+            "enum": [
+              "hero",
+              "front",
+              "angled",
+              "side",
+              "back",
+              "top",
+              "overhead",
+              "high",
+              "low",
+              "standing",
+              "leaning",
+              "tilt",
+              "table",
+              "tabletop",
+              "flat",
+              "studio",
+              "turned",
+              "held",
+              "cover",
+              "lifted",
+              "corner",
+              "above",
+              "close-up",
+              "wide",
+              "photo",
+              "full",
+              "cap",
+              "patch"
+            ]
+          },
+          "frame": {
+            "type": "string",
+            "default": "4:5",
+            "enum": [
+              "4:5",
+              "1:1",
+              "9:16",
+              "16:9"
+            ]
+          },
+          "longEdge": {
+            "type": "number",
+            "default": 1000,
+            "minimum": 320,
+            "maximum": 2000
+          }
+        },
+        "additionalProperties": false
+      },
+      "budget": {
+        "gzipBytes": 1000
+      },
+      "reducedMotion": [
+        "A still picture; there is no motion to reduce."
+      ],
+      "rtl": {
+        "supported": true,
+        "how": [
+          "No text of its own; the design is printed as given."
+        ]
+      },
+      "fallback": [
+        "The baked PNG as an <img> with the client's own alt",
+        "text; it needs no script."
+      ],
+      "needs": [
+        "picture"
       ]
     },
     {
