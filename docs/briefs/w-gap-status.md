@@ -1,11 +1,9 @@
 ROLE: WORKER
 
 Lean rules: `docs/briefs/attachments/lean-rules.md`; read it first.
-Standards: docs/standards/judge-standards.md.
+Standards: docs/standards/judge-standards.md
 
 # W-GAP-STATUS: bring every rival-gap row's status up to date
-
-Standards: docs/standards/judge-standards.md.
 
 org/rival-gaps/*.json hold 97 rows marked `building` and 149 `open`.
 Many building rows were built by units now merged on the base. Goal:
