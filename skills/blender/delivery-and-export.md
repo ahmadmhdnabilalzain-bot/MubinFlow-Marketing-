@@ -7,6 +7,12 @@ for a delivery, and the checks on the file. Destination ceilings and
 specs are in [platform-specs](../platform-specs/SKILL.md); loudness in
 [video-editing](../video-editing/SKILL.md) `loudness-standards.md`.
 
+Fits: setting codec, container, bit depth, colour tags and audio for a
+delivery, and the checks on the file.
+
+Not for: destination ceilings and specs (platform-specs) or loudness (video-
+editing `loudness-standards.md`).
+
 ## The path
 
 1. Render picture to an **image sequence** (OpenEXR for graded

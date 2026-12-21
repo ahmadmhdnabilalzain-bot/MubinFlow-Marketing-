@@ -10,6 +10,13 @@ animation and motion-graphics sample benchmarks in `docs/benchmarks/`. For
 real-camera film patterns see
 `skills/generation-specialist/frameworks/sample-patterns.md`.
 
+Fits: an animated piece (cartoon, illustration, paper or ink, 2D, 3D) or
+motion graphics, made in code or asked of a film model, held to the bar the
+owner set.
+
+Not for: the evidence and rows themselves, which are in the benchmarks in
+`docs/benchmarks/`.
+
 ## The anchor and what carries over
 
 The owner's reference is a 45 s, 1080p film with nine shots and a dense

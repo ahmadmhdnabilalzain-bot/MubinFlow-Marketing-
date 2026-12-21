@@ -6,6 +6,11 @@ Read for: reviewing or scoring a finished render against the quality
 bar (`docs/standards/quality-bar.md`). The bar is a gate, not a
 release; the recorded score is the Quality Reviewer agent's, never the maker's.
 
+Fits: reviewing or scoring a finished render against the quality bar.
+
+Not for: releasing work: the bar is a gate, not a release, and the recorded
+score is the Quality Reviewer's, never the maker's.
+
 ## What the agent can and cannot judge
 
 - **Measured by the agent** (name the input for each): file and

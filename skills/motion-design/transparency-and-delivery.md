@@ -10,6 +10,12 @@ and how to produce and check them.
 
 Verified: 2026-12-06
 
+Fits: a motion element that must carry alpha (a lower third, a sticker, a logo
+sting, a transition) or be handed to an editor, a page or a platform.
+
+Not for: output sizes and ceilings (platform-specs) or the export of a
+finished programme (video-editing `export-and-delivery.md`).
+
 ## Formats that carry alpha
 
 - **Apple ProRes 4444 and 4444 XQ**: 4:4:4:4 with a mathematically
