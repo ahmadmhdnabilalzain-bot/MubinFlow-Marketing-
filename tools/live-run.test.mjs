@@ -50,7 +50,7 @@ test('plan prints through the command and files nothing', async () => {
     r.blocker === 'owner').map((r) => r.id);
   assert.match(lines[0], new RegExp(`${held.length} owner-held rows`));
   assert.match(lines[0], new RegExp(`${held[0]}[\\s\\S]*${held.at(-1)}`));
-  assert.match(lines[0], /creative-director=claude-opus-5-5/);
+  assert.match(lines[0], /creative-director=claude-opus-5-6/);
 });
 
 test('run refuses while the hold stands, and runs nothing', async () => {
@@ -93,7 +93,7 @@ test('--dry files a proof through the real door, spending nothing',
     assert.match(chat, /door: agent=client-onboarding packs=[1-9]\d* /);
     assert.match(chat, /delivered=true/);
     const ar = fs.readFileSync(path.join(out, 'live-LOGO-AR.txt'), 'utf8');
-    assert.match(ar, /model=claude-opus-5-5/);
+    assert.match(ar, /model=claude-opus-5-6/);
     assert.match(fs.readFileSync(path.join(out, 'live-WEB-17.txt'),
       'utf8'), /WAITS FOR: the owner sets the price table/);
     assert.equal(spendNow(), before, 'a dry run leaves no spend line');
@@ -108,7 +108,7 @@ test('a live step with the hold open is one door call and a usage line',
     process.env.MF_WARM_FILE = path.join(jobs, 'warm.json');
     let asked = 0;
     const fake = standIn({ text: 'a draft reply',
-      model: 'claude-opus-5-5' });
+      model: 'claude-opus-5-6' });
     useSpawn((...a) => {
       asked += 1;
       return fake(...a);

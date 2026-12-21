@@ -11,7 +11,7 @@ description: "Trend and Culture Analyst. Role pack for the Trend and Culture \
   slots, the next 30 days of moments, riding a trend on its day, and when not \
   to follow. Load when a task asks what is rising, whether to use a trend, or \
   what to fill an open slot with."
-model: claude-sonnet-5-5
+model: claude-sonnet-5-6
 skills:
   - "../../skills/trend-analyst"
   - "../../skills/ai-search"

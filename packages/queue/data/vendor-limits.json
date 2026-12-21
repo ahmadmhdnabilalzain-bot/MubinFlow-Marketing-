@@ -4,7 +4,8 @@
     "A tier is the organisation's; the operator changes the row when the",
     "account moves tier. The page lists no daily limit for the Messages",
     "API, so none is stored (it lists a monthly spend cap by tier, which",
-    "the budgets here do not stand in for)."
+    "the budgets here do not stand in for).",
+    "5.5 and 5.6 of one family share one limit at the provider."
   ],
   "tiers": {
     "start": {
@@ -47,6 +48,26 @@
       "output-tokens": 800000,
       "sourceUrl": "https://platform.claude.com/docs/en/api/rate-limits",
       "readOn": "2026-12-07"
+    },
+    {
+      "vendor": "anthropic",
+      "model": "claude-opus-5-6",
+      "tier": "scale",
+      "requests": 13000,
+      "input-tokens": 10000000,
+      "output-tokens": 2000000,
+      "sourceUrl": "https://platform.claude.com/docs/en/api/rate-limits",
+      "readOn": "2026-12-21"
+    },
+    {
+      "vendor": "anthropic",
+      "model": "claude-sonnet-5-6",
+      "tier": "scale",
+      "requests": 13000,
+      "input-tokens": 10000000,
+      "output-tokens": 2000000,
+      "sourceUrl": "https://platform.claude.com/docs/en/api/rate-limits",
+      "readOn": "2026-12-21"
     },
     {
       "vendor": "anthropic",

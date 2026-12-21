@@ -13,7 +13,7 @@ description: Business Kit Designer. Senior practice for a company profile and
   two directions, check or hand off any kit item, including the business cards,
   email signatures and stamp of the logo package, or when a client orders a
   profile and kit.
-model: claude-sonnet-5-5
+model: claude-sonnet-5-6
 skills:
   - "../../skills/business-kit-designer"
   - "../../skills/compliance"

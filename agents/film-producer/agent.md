@@ -13,7 +13,7 @@ description: "Producer-Director. Senior producer and director-of-photography \
   standard; and how each choice becomes words a video model obeys. Load to \
   write a production-plan for any film, motion piece, generated picture, voice \
   or sound track, or to review one."
-model: claude-sonnet-5-5
+model: claude-sonnet-5-6
 skills:
   - "../../skills/film-producer"
   - "../../skills/blender"

@@ -9,7 +9,7 @@ description: "Web Developer. Knowledge pack for the Web Developer agent of a \
   WhatsApp, QA, Core Web Vitals, bilingual right-to-left pages, locale \
   routing, hosting, motion, 3D. Load it for a client's site, landing page, \
   store, handoff, tags, forms, speed, access."
-model: claude-sonnet-5-5
+model: claude-sonnet-5-6
 skills:
   - "../../skills/web-developer"
   - "../../skills/ai-search"

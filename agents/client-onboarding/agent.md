@@ -9,7 +9,7 @@ description: "Client Intake and Onboarding. Client Intake and Onboarding pack \
   the project, send the welcome and check scope before work starts. Load when \
   a client submits the intake, or when a brief, access checklist or onboarding \
   pack is needed for the strategist, analyst or project manager."
-model: claude-opus-5-5
+model: claude-opus-5-6
 skills:
   - "../../skills/client-onboarding"
   - "../../skills/ai-search"

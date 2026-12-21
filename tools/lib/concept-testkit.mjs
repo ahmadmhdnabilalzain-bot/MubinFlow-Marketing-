@@ -42,8 +42,8 @@ function draft(n, drafter) {
 
 /** An accepted council run: six drafts, five picked, three seats. */
 export function councilRun() {
-  const seats = [['m-one', 'anthropic', 'claude-opus-5-5'],
-    ['m-two', 'anthropic', 'claude-sonnet-5-5'],
+  const seats = [['m-one', 'anthropic', 'claude-opus-5-6'],
+    ['m-two', 'anthropic', 'claude-sonnet-5-6'],
     ['m-three', 'google', 'gemini-test']];
   const drafts = [1, 2, 3, 4, 5, 6].map((n) => draft(n, seats[n % 3][0]));
   return { job: 'INT-make-test', status: 'accepted', coreHash: 'a'.repeat(64),

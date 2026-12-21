@@ -73,7 +73,7 @@ export function marketingCouncilMembers(job: string,
   }
   // every call of a seat, the refill rounds too, is metered (LEDGER 4la)
   // under the job, the step `council` and the seat's agent as its role
-  const claude = (id: string, agent: string, model = "claude-sonnet-5-5") =>
+  const claude = (id: string, agent: string, model = "claude-sonnet-5-6") =>
     metered(job, agent, marketingClaudeCouncilMember({
     id, agent: agent as never, model, root: c.root,
     client: "mubinflow-council", clock: marketingTestClock().port,

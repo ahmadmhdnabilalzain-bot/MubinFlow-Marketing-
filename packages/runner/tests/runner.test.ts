@@ -28,7 +28,7 @@ describe("the prompt and tools", () => {
       expect(r.system).not.toMatch(/CLAUDE\.md|Claude Code|HANDOVER/);
       // A maker's step runs on Sonnet (LEDGER 4ty), whatever the agent's
       // file names; the pool segments go before the first message.
-      expect(r.model).toBe("claude-sonnet-5-5");
+      expect(r.model).toBe("claude-sonnet-5-6");
       expect(r.first).toContain("## segment ");
       expect(r.first).toContain(TASK.id);
       expect(r.first).toContain("to do: Take the start step");

@@ -4,7 +4,7 @@
 // image parts, each with its time (frames.ts).
 /** The model that reads and judges: the creative director's seat
  * (org/runtime.json; a test holds the two equal). */
-export const VIEWER_MODEL = "claude-opus-5-5";
+export const VIEWER_MODEL = "claude-opus-5-6";
 
 export type Part = { type: "text"; text: string }
   | { type: "image"; mime_type: string; data: string };

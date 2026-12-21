@@ -89,9 +89,9 @@ test('4vh: one brief runs through the door with both arms and the '
     const { done } = await run({ priv, budget: 5 });
     assert.equal(done.length, 1);
     const r = done[0];
-    assert.equal(r.A.model, 'claude-sonnet-5-5');
+    assert.equal(r.A.model, 'claude-sonnet-5-6');
     assert.equal(r.B.model, r.A.model, 'the same maker model');
-    assert.equal(r.judgeModel, 'claude-opus-5-5');
+    assert.equal(r.judgeModel, 'claude-opus-5-6');
     assert.ok(r.prefixChars.B < r.prefixChars.A, 'the lean door is leaner');
     assert.ok(['A', 'B'].includes(r.verdict.winner));
     const usage = fs.readFileSync(path.join(priv, 'jobs', 'internal',

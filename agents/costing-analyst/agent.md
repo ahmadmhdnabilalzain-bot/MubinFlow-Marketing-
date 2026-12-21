@@ -11,7 +11,7 @@ description: "Costing Analyst. Costing Analyst: prices a client's exact \
   the client's; permits, licences, printing apart. Load when a package is \
   offered, a rate or a package changes, or monthly spend runs over the \
   estimate."
-model: claude-sonnet-5-5
+model: claude-sonnet-5-6
 skills:
   - "../../skills/costing-analyst"
   - "../../skills/blender"

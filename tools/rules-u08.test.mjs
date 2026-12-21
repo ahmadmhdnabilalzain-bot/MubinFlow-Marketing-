@@ -76,8 +76,8 @@ test('4fr: Opus is for the named set; every other agent is Sonnet', () => {
     'managing-director', 'sound-designer'];
   const m = runtime().models;
   for (const [id, model] of Object.entries(m)) {
-    const want = OPUS_SET.includes(id) ? 'claude-opus-5-5'
-      : 'claude-sonnet-5-5';
+    const want = OPUS_SET.includes(id) ? 'claude-opus-5-6'
+      : 'claude-sonnet-5-6';
     assert.equal(model, want, `${id} runs ${model}, expected ${want}`);
   }
 });
@@ -94,16 +94,16 @@ test('4fr: HANDOVER.md keeps "Haiku for mechanical work"', () => {
 // writers (generation-specialist, graphic-designer, sound-designer).
 test('4hg: the Opus set is these seven and the runner note says so', () => {
   const opus = Object.entries(runtime().models)
-    .filter(([, v]) => v === 'claude-opus-5-5').map(([k]) => k).sort();
+    .filter(([, v]) => v === 'claude-opus-5-6').map(([k]) => k).sort();
   assert.deepEqual(opus, ['account-manager', 'client-onboarding',
     'creative-director', 'generation-specialist', 'graphic-designer',
     'managing-director', 'sound-designer']);
   assert.match(flat(runtime().note.join(' ')),
     /Opus: MD, prompt writers \(4hg\)/);
   const bad = runtime();
-  bad.models['costing-analyst'] = 'claude-opus-5-5';
+  bad.models['costing-analyst'] = 'claude-opus-5-6';
   const got = Object.entries(bad.models)
-    .filter(([, v]) => v === 'claude-opus-5-5').length;
+    .filter(([, v]) => v === 'claude-opus-5-6').length;
   assert.equal(got, 8, 'an extra Opus agent changes the set');
 });
 

@@ -12,7 +12,7 @@
     "live": "MARKETING_READER_LIVE=1 vitest run tests/live.test.ts"
   },
   "dependencies": {
-    "@anthropic-ai/claude-agent-sdk": "0.3.337",
+    "@anthropic-ai/claude-agent-sdk": "0.3.354",
     "@payroll/contract": "workspace:*",
     "@payroll/marketing": "workspace:*",
     "@payroll/marketing-runner": "workspace:*",

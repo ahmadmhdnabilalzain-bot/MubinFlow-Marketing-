@@ -1,0 +1,14 @@
+[
+ {
+  "asked": "claude-sonnet-5-6",
+  "served": "claude-sonnet-5-6",
+  "answer": "Dubai is one of the seven emirates of the UAE.",
+  "costUsd": 0.55689
+ },
+ {
+  "asked": "claude-opus-5-6",
+  "served": "claude-opus-5-6",
+  "answer": "Sharjah (الشارقة).",
+  "costUsd": 1.1135920000000001
+ }
+]

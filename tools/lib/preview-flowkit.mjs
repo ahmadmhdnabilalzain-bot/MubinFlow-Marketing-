@@ -26,5 +26,5 @@ export const fakeOne = (outcomes = {}) => async (c, i) => {
 
 /** `make concept-preview` on a prepared order, through the real command. */
 export const previewed = (w, outcomes, deps = {}) => run('make', w.file,
-  'concept-preview', { ...w.o, model: 'claude-sonnet-5-5' },
+  'concept-preview', { ...w.o, model: 'claude-sonnet-5-6' },
   { previewOne: fakeOne(outcomes), wordmark: '/x/wordmark.png', ...deps });

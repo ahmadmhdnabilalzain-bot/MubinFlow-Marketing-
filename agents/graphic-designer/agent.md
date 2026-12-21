@@ -11,7 +11,7 @@ description: "Graphic Designer. Senior graphic design judgement for UAE \
   piece, leaving the default and choosing with a reason. Load to make, choose \
   between, review or hand off a visual asset, or when a design-deliverable is \
   due."
-model: claude-opus-5-5
+model: claude-opus-5-6
 skills:
   - "../../skills/graphic-designer"
   - "../../skills/compliance"

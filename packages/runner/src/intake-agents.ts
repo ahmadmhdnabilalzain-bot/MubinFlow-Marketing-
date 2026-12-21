@@ -24,7 +24,7 @@ import type {
 
 /** What a pair of agents is given. */
 export type IntakeAgentsConfig = { root: string; session: ModelSession;
-  /** The model both run on, e.g. `claude-sonnet-5-5`. */
+  /** The model both run on, e.g. `claude-sonnet-5-6`. */
   model: string; limits: RunLimits };
 
 /** What the runs cost and which pack files were read, as they go. */

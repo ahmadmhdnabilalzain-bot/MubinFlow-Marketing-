@@ -36,7 +36,7 @@ async function go(held, o = {}, says = []) {
 test("under the hold the reply is live: Sonnet, segments, no review",
   async () => {
     const { log, end } = await go(true);
-    assert.deepEqual(log.runs.map((r) => r.model), ["claude-sonnet-5-5"]);
+    assert.deepEqual(log.runs.map((r) => r.model), ["claude-sonnet-5-6"]);
     assert.match(log.runs[0].first, /segment support\/bar/);
     assert.deepEqual(log.said, ["reply 1"]);
     assert.deepEqual(log.ask, []);
@@ -48,7 +48,7 @@ test("under the hold the reply is live: Sonnet, segments, no review",
 test("hold lifted, nothing to adjust: Opus reviews, one run, final",
   async () => {
     const { log, end } = await go(false);
-    assert.deepEqual(log.ask, ["claude-opus-5-5"]);
+    assert.deepEqual(log.ask, ["claude-opus-5-6"]);
     assert.equal(log.runs.length, 1);
     assert.deepEqual(log.said, ["reply 1"]);
     assert.equal(end.loop.status, "final");
@@ -101,7 +101,7 @@ test("a talk to the client: Sonnet answers, not held, no review", async () => {
   const { log, ask } = asker(true);
   const r = await ask({ model: "x", system: "s", task: "t" });
   assert.equal(r.text, "answer");
-  assert.deepEqual(log.asks, ["claude-sonnet-5-5"]);
+  assert.deepEqual(log.asks, ["claude-sonnet-5-6"]);
   assert.deepEqual(log.reviews, []);
   assert.equal(log.rec[0].status, "chat-draft");
 });
@@ -112,7 +112,7 @@ test("a talk, hold lifted: Opus reviews and an adjustment is applied",
     const { log, ask } = asker(false, { adj, texts: ["first", "second"] });
     const r = await ask({ model: "x", system: "s", task: "t" });
     assert.equal(r.text, "second");
-    assert.deepEqual(log.reviews, ["claude-opus-5-5"]);
+    assert.deepEqual(log.reviews, ["claude-opus-5-6"]);
     assert.equal(log.rec[0].status, "final");
   });
 
