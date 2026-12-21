@@ -68,7 +68,11 @@ export const FAMILY_RULE = [
   'product or shows "+N coming soon". Shape: every `layout` item is one',
   "short line of at most 80 characters, so list sections, never prose;",
   "`centralIdea` is at most 300 characters. A model that breaks a limit",
-  "is dropped; with the whole brief to carry, write less per item."
+  "is dropped; with the whole brief to carry, write less per item.",
+  "Code refuses a sentence that frames a thing as minor, even to deny",
+  "it: never put just, only, merely or simply before a or an (not even",
+  'after "not"), and no size adjective (small, simple, basic) before a',
+  "noun such as tool, system or page. Say what it is, not what it is not."
 ].join(" ");
 
 const data = (name: string, text: string) =>
