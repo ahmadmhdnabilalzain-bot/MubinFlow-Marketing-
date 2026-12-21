@@ -861,5 +861,33 @@
   "due": "2027-01-21",
   "added": "2026-12-21",
   "redatedBy": "4wh"
+ },
+ {
+  "id": "4wi",
+  "grade": "partial",
+  "unit": "parity-film-long",
+  "plan": [
+   "Reel films up to 60 s (standard 30-45 s) through the",
+   "film ask, spend capped and shown before making."
+  ],
+  "files": [
+   "tools/lib/social-genfilm-plan.mjs"
+  ],
+  "due": "2026-12-22",
+  "added": "2026-12-21"
+ },
+ {
+  "id": "4wj",
+  "grade": "partial",
+  "unit": "fix-large-media",
+  "plan": [
+   "Client media files of 500 MB and more: streamed to",
+   "storage, a test with a generated file over 500 MB."
+  ],
+  "files": [
+   "packages/marketing/src/marketing/ports/files.ts"
+  ],
+  "due": "2026-12-22",
+  "added": "2026-12-21"
  }
 ]
