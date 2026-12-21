@@ -8,7 +8,8 @@ the writer is told 51 of 51 craft lines in its step text
 craft: MG-T1 Two lines, eight words; MG-T2 First speech, 3 to 4 s; MG-T3 Inside the zone, clear of captions; MG-T5 No decoration in a regulated sector; MG-G1 Zone first; MG-L4 Quiet is allowed; MG-P2 Plate with a clean zone
 seam: accepted
 composition: picture over lower-third, 1080x1920, 150 frames
-plate REFUSED [{"code":"screen-text","message":"asks for words on screen (\"lower third\"); the renderer lays words on"}]
+plate prompt (nano-banana): Create a vertical advertisement plate for a Dubai skin clinic: a calm treatment room with a pale oak shelf and one white towel, soft morning light, warm neutral tones. Framed as wide, eye level, camera still. the bottom band of the frame is plain warm cream and empty. Natural photographic detail on clean, unmarked surfaces.
+plate flags: none
 
 --- Dubai Marina off-plan, 30 s reel, one figure
 craft: MG-D1 The numbers come from the approved copy; MG-D3 Counter from a real start; MG-D4 One figure, one beat; MG-D5 Price and offer are still; MG-E2 Entrance 9 to 12 frames, exit 70 to 80 per cent of that; MG-G2 Three bands; MG-P3 Locked-off under type

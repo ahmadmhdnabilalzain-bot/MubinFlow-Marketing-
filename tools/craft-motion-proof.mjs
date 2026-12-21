@@ -23,7 +23,7 @@ const briefs = [
       subject: 'a calm treatment room with a pale oak shelf and one '
         + 'white towel', scene: 'soft morning light, warm neutral tones',
       framing: 'wide, eye level, camera still',
-      clean: { where: 'the lower third of the frame',
+      clean: { where: 'the bottom band of the frame',
         colour: 'warm cream' } },
     motion: { family: 'brand', component: 'lower-third',
       props: { name: text('Dr Layla Haddad'),

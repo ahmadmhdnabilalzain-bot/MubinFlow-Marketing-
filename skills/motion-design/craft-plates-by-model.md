@@ -66,6 +66,10 @@ Reads as: *Create a vertical advertisement plate for a Dubai skin
 clinic: a calm treatment room ... The upper third of the frame is plain
 warm cream and empty.* The headline goes in that third.
 
+Name the zone by position ("the upper third", "the bottom band"), never
+by what will sit there: a request that says "lower third", "title" or
+"caption" is refused by the builder as asking for words in the picture.
+
 **Pattern B: alpha element to animate**
 
 ```

@@ -657,15 +657,15 @@
   },
   "social-content/craft": {
    "files": 1588,
-   "bytes": 10410566
+   "bytes": 10411228
   },
   "social-campaigns/craft": {
    "files": 1670,
-   "bytes": 10984413
+   "bytes": 10985075
   },
   "website/craft": {
    "files": 1710,
-   "bytes": 11126349
+   "bytes": 11127011
   },
   "logo-and-identity/craft": {
    "files": 904,
@@ -677,7 +677,7 @@
   },
   "ugc-photo-video/craft": {
    "files": 1477,
-   "bytes": 10012711
+   "bytes": 10013373
   },
   "ugc-photo-video/studies": {
    "files": 983,
@@ -32760,31 +32760,31 @@
     ],
     "craft-faults-and-fixes.md": [
      "Motion graphics: faults, fixes and review checks",
-     "Read when a motion graphics piece is built and...",
-     "a831bb031424ad20",
+     "Read when reviewing or fixing motion graphics:...",
+     "9c718ae8ed211c85",
      "craft",
-     7211
+     7306
     ],
     "craft-grid-and-timing.md": [
      "Grids and timing for moving graphics",
-     "Read when laying out a motion piece: where each...",
-     "404aea6dd12a4127",
+     "Read when laying out a vertical reel or story:...",
+     "1403282f179fff96",
      "craft",
-     6502
+     6696
     ],
     "craft-lines.md": [
      "Motion graphics craft lines",
-     "Read when planning or judging any piece with mo...",
-     "d6c5ac5ca632afac",
+     "Read when planning, animating or judging a reel...",
+     "2b2513ed0e87be71",
      "craft",
-     11142
+     11397
     ],
     "craft-plates-by-model.md": [
      "Plates and elements by model",
-     "Read when a motion graphics piece needs a pictu...",
-     "d4f56b356c08d3c2",
+     "Read when writing the picture request or film c...",
+     "7c9f439469af541e",
      "craft",
-     7318
+     7436
     ],
     "depth-and-richness.md": [
      "Depth and richness in a drawn piece",
