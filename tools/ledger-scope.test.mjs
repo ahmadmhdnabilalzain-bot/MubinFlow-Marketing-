@@ -9,6 +9,7 @@ import path from "node:path";
 import { REPO } from "./lib/knowledge-pool.mjs";
 import { ledgerIds, ledgerRows } from "./lib/ledger-digest.mjs";
 import { cardOf, cardsDigest, cardsFor, doorDigest, isActive, loadScope,
+  moreOf,
   mapServices, scopeFaults, serviceDigest, CARD_MAX }
   from "./lib/ledger-scope.mjs";
 import { ledgerFaults } from "./lib/pool-ingest-check.mjs";
@@ -161,4 +162,25 @@ test("the ingest gate asks for a scope of every new ledger id", () => {
   fs.writeFileSync(path.join(r, "org/ledger-scope.json"),
     JSON.stringify(sc));
   assert.deepEqual(ledgerFaults(r), []);
+});
+
+test("a further card may name the services it goes to", () => {
+  const sc = withScope((s) => {
+    s.more = { "1aa": ["Plain for all.",
+      { services: ["seo-geo"], text: "Plain pages only here." }] };
+  });
+  assert.deepEqual(faults(sc), []);
+  const texts = (service) => moreOf("1aa", sc, service);
+  assert.deepEqual(texts("seo-geo"), ["Plain for all.",
+    "Plain pages only here."]);
+  assert.deepEqual(texts("website"), ["Plain for all."]);
+  assert.equal(moreOf("1aa", sc).length, 2, "no service: every card");
+  const out = withScope((s) => {
+    s.more = { "1ac": [{ services: ["website"], text: "Not mine." }] };
+  });
+  assert.match(faults(out)[0], /1ac: a further card names services outside/);
+  const none = withScope((s) => {
+    s.more = { "1aa": [{ services: [], text: "No door." }] };
+  });
+  assert.match(faults(none)[0], /1aa: a further card names services/);
 });

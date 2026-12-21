@@ -8,7 +8,7 @@ import {
   type MarketingBrandKitPart, type MarketingFiles,
   type MarketingStoreOps,
 } from "@payroll/marketing/marketing";
-import { buildKit, KitRefused } from "@payroll/marketing-brand-kit";
+import { buildKitFull, KitRefused } from "@payroll/marketing-brand-kit";
 
 const sha = (b: Uint8Array | string) => createHash("sha256").update(b)
   .digest("hex");
@@ -20,7 +20,7 @@ export function brandKitPart(store: MarketingStoreOps,
   const ledger = marketingStoreLedger(store, now);
   return { build: async (client, i) => {
     let kit;
-    try { kit = buildKit(i.identity); } catch (e) {
+    try { kit = await buildKitFull(i.identity); } catch (e) {
       const issues = (e as { issues?: { path: unknown[]; message: string
       }[] }).issues;
       if (e instanceof KitRefused) return marketingRefuse("kit-refused",

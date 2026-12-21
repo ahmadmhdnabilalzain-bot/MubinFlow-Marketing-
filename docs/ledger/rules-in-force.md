@@ -1685,3 +1685,12 @@ LEDGER.md (`node tools/pool.mjs read LEDGER.md`).
   video-a.runway.enlarge-new-frames and video-a.primordial-soup.relight-hybrid
   stay open, are not excepted and do not hold the launch; they are built after
   it, and relighting is first tried as a Muse regeneration within 4pa.
+- 4wi: a reel order can make a film of up to 60 seconds; 30 to 45 seconds is the
+  standard length. This answers the open f-long question (longer films, more
+  spend per order): build it for launch. Spend stays capped per order and shown
+  before making.
+- 4wj: the product takes and delivers client video files of at least 500 MB
+  (today a media file is capped at 256 MB and held whole in memory). The 5 MB
+  limit is on files committed to this public git repository, not on client
+  files: test and proof videos stay out of git (kept in storage or git-ignored,
+  with a checksum), as GitHub refuses files over 100 MB and...

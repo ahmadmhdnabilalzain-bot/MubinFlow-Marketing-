@@ -856,7 +856,14 @@
    "ugc-photo-video"
   ],
   "4wg": "lead",
-  "4wh": "lead"
+  "4wh": "lead",
+  "4wi": [
+   "social-content",
+   "social-campaigns",
+   "ugc-photo-video"
+  ],
+  "4wj": "lead",
+  "4wk": "lead"
  },
  "card": {
   "3g": [
@@ -1170,9 +1177,8 @@
    "Add AEO, AIO and SXO to SEO and GEO work."
   ],
   "4kz": [
-   "Check the concepts first: make more than 5 and keep preparing",
-   "until 5 are approved, rectifying whatever comments the creative",
-   "director gives."
+   "Check the concepts first: prepare more than five and keep going",
+   "until five pass the creative director."
   ],
   "4lj": [
    "Make every concept a whole landing-page design, not a hero",
@@ -1183,9 +1189,8 @@
    "client's current site, concepts, build, adjust, deploy."
   ],
   "4lp": [
-   "Whoever brainstorms or drafts must have the website knowledge,",
-   "do's and don'ts and guidelines, not one agent only; knowledge",
-   "reachable, used smartly."
+   "Give every council member the full website knowledge, do's and",
+   "don'ts and guidelines."
   ],
   "4ls": [
    "Treat \"no website\" as a new-site job, not an upgrade; the",
@@ -1397,9 +1402,8 @@
    "can do that we cannot."
   ],
   "4so": [
-   "The only exceptions to 4sn: selling domains or hosting, markets",
-   "outside the UAE, and UGC, influencer and shoots until enough",
-   "talent is registered."
+   "Take no exception to 4sn except selling domains, hosting and",
+   "markets outside the UAE."
   ],
   "4sp": [
    "Serve UAE businesses of every size; never narrow our own audience",
@@ -1413,9 +1417,7 @@
    "Call nothing done until it is proven."
   ],
   "4su": [
-   "Every seat (intake, strategy, writing, pictures, design, build,",
-   "review, approval, judging, account, support) carries the same rule",
-   "set, not a per-role slice,"
+   "Give every agent on an order the same full rule set and brief."
   ],
   "4ta": [
    "Avoid the 150 flagship logo-design blunders (clichés, geometry,",
@@ -1552,6 +1554,11 @@
   "4nf": [
    "Write every set-up guide so plainly that any customer can follow",
    "it step by step."
+  ],
+  "4wi": [
+   "A reel order can make a film of up to 60 seconds; 30 to 45 seconds",
+   "is the standard length. Spend stays capped per order and shown",
+   "before making."
   ]
  },
  "more": {
@@ -1630,12 +1637,8 @@
     "for the client's \"Confirmed\"."
    ],
    [
-    "Offer three style directions if the client names no sites they",
-    "love; flag missing assets: placeholder copy and Nano Banana 3",
-    "pictures stand in."
-   ],
-   [
-    "Every other service follows the same pattern."
+    "Offer three style directions when the client names no sites they",
+    "love; flag missing assets and say what will stand in."
    ]
   ],
   "4rg": [
@@ -1767,7 +1770,26 @@
    [
     "Write website Arabic as authentic Modern Standard Arabic, as a",
     "newspaper is written: no dialect, no accent."
-   ]
+   ],
+   {
+    "services": [
+     "seo-geo"
+    ],
+    "text": [
+     "Each agent's knowledge must be sufficient (add from GitHub or",
+     "elsewhere); seniors in their positions, knowledge and logic",
+     "linked."
+    ]
+   },
+   {
+    "services": [
+     "seo-geo"
+    ],
+    "text": [
+     "The Gulf reader and dialect voice depend on client social content",
+     "later, not on websites."
+    ]
+   }
   ],
   "4hi": [
    [
@@ -1835,21 +1857,10 @@
     "No paid footage test: the USD 120 test is off."
    ]
   ],
-  "4in": [
-   [
-    "The first Marketing site could not be sold for AED 50."
-   ]
-  ],
   "4lq": [
    [
     "Same capabilities as the owner's chat with the lead, and better:",
     "the agent holds all our knowledge and guidelines."
-   ]
-  ],
-  "4mb": [
-   [
-    "No general guide: each provider has its own (Cloudflare, GoDaddy,",
-    "Etisalat by e&, du, Tasjeel and the like)."
    ]
   ],
   "4mt": [
@@ -1870,15 +1881,31 @@
    ]
   ],
   "4nr": [
-   [
-    "A monthly plan is one order per month; decide later, once each",
-    "service's actual cost is known."
-   ]
+   {
+    "services": [
+     "social-content",
+     "social-campaigns",
+     "ugc-photo-video"
+    ],
+    "text": [
+     "A monthly plan is one order per month; decide later, once each",
+     "service's actual cost is known."
+    ]
+   }
   ],
   "4ph": [
-   [
-    "The order carries the sector (one of the 22) as a required field."
-   ]
+   {
+    "services": [
+     "logo-and-identity",
+     "social-content",
+     "seo-geo",
+     "social-campaigns",
+     "ugc-photo-video"
+    ],
+    "text": [
+     "The order carries the sector (one of the 22) as a required field."
+    ]
+   }
   ],
   "4pi": [
    [
@@ -1892,27 +1919,62 @@
    ]
   ],
   "4qp": [
-   [
-    "Every such step (operator, owner, lead, managing director) goes to",
-    "an agent or the code, with a fallback when it fails."
-   ]
+   {
+    "services": [
+     "logo-and-identity",
+     "social-content",
+     "seo-geo",
+     "social-campaigns",
+     "ugc-photo-video"
+    ],
+    "text": [
+     "Every such step (operator, owner, lead, managing director) goes to",
+     "an agent or the code, with a fallback when it fails."
+    ]
+   }
   ],
   "4ro": [
-   [
-    "Each service's real cost per order (every paid API call) is",
-    "measured and reported to the owner first."
-   ]
-  ],
-  "4rz": [
-   [
-    "Our help with going live is guidance only: the zip guides and",
-    "answers in the chat."
-   ]
+   {
+    "services": [
+     "logo-and-identity",
+     "social-content",
+     "seo-geo",
+     "social-campaigns",
+     "ugc-photo-video"
+    ],
+    "text": [
+     "Each service's real cost per order (every paid API call) is",
+     "measured and reported to the owner first."
+    ]
+   }
   ],
   "4su": [
-   [
-    "and the same signed brief with its amendments."
-   ]
+   {
+    "services": [
+     "logo-and-identity",
+     "social-content",
+     "seo-geo",
+     "social-campaigns",
+     "ugc-photo-video"
+    ],
+    "text": [
+     "Every seat (intake, strategy, writing, pictures, design, build,",
+     "review, approval, judging, account, support) carries the same rule",
+     "set, not a per-role slice,"
+    ]
+   },
+   {
+    "services": [
+     "logo-and-identity",
+     "social-content",
+     "seo-geo",
+     "social-campaigns",
+     "ugc-photo-video"
+    ],
+    "text": [
+     "and the same signed brief with its amendments."
+    ]
+   }
   ],
   "4ta": [
    [
@@ -1940,10 +2002,19 @@
    ]
   ],
   "4tq": [
-   [
-    "The creative director's review (Opus seat) holds every piece to",
-    "perfection."
-   ]
+   {
+    "services": [
+     "logo-and-identity",
+     "social-content",
+     "seo-geo",
+     "social-campaigns",
+     "ugc-photo-video"
+    ],
+    "text": [
+     "The creative director's review (Opus seat) holds every piece to",
+     "perfection."
+    ]
+   }
   ],
   "4un": [
    [
@@ -1964,10 +2035,237 @@
     "4K does not block the launch."
    ]
   ],
-  "4wf": [
-   [
-    "Building 4K for clients stays after the launch."
-   ]
+  "4sf": [
+   {
+    "services": [
+     "logo-and-identity",
+     "social-campaigns"
+    ],
+    "text": [
+     "Inline SVG only for 16-24 px one-colour UI icons at 1.25 px; no",
+     "flat geometric or Corporate Memphis art,"
+    ]
+   },
+   {
+    "services": [
+     "logo-and-identity",
+     "social-campaigns"
+    ],
+    "text": [
+     "wireframe-block previews or flat beige template cards."
+    ]
+   },
+   {
+    "services": [
+     "logo-and-identity",
+     "social-campaigns"
+    ],
+    "text": [
+     "Previews: studio-lit editorial photographs or photoreal 3D",
+     "renders; site previews live styled frames with real type and",
+     "assets;"
+    ]
+   },
+   {
+    "services": [
+     "logo-and-identity",
+     "social-campaigns"
+    ],
+    "text": [
+     "ambient: WebGL shaders, 3D scenes or soft light with film grain."
+    ]
+   },
+   {
+    "services": [
+     "logo-and-identity",
+     "social-campaigns"
+    ],
+    "text": [
+     "Self-audit before UI ships: delete SVG over 28 px and solid",
+     "decorative divs;"
+    ]
+   },
+   {
+    "services": [
+     "logo-and-identity",
+     "social-campaigns"
+    ],
+    "text": [
+     "turn flat light cards into dark obsidian glass (08080A void, heavy",
+     "backdrop blur, 0.5 px hairlines)."
+    ]
+   }
+  ],
+  "4px": [
+   {
+    "services": [
+     "logo-and-identity",
+     "seo-geo",
+     "social-campaigns",
+     "ugc-photo-video"
+    ],
+    "text": [
+     "Every agent shares the same knowledge, access and brief; the",
+     "difference is that the creative director is on Opus."
+    ]
+   },
+   {
+    "services": [
+     "logo-and-identity",
+     "seo-geo",
+     "social-campaigns",
+     "ugc-photo-video"
+    ],
+    "text": [
+     "Every agent call on an order (council, maker, reviewer, bench,",
+     "judge, each flow step) gets the same order context, built by one",
+     "function:"
+    ]
+   },
+   {
+    "services": [
+     "logo-and-identity",
+     "seo-geo",
+     "social-campaigns",
+     "ugc-photo-video"
+    ],
+    "text": [
+     "signed brief with deliverables, onboarding website study, business",
+     "read."
+    ]
+   }
+  ],
+  "4jz": [
+   {
+    "services": [
+     "logo-and-identity",
+     "seo-geo",
+     "social-campaigns"
+    ],
+    "text": [
+     "The four site-v3 concepts were one idea, none speaking to",
+     "MubinFlow as a technology company."
+    ]
+   },
+   {
+    "services": [
+     "logo-and-identity",
+     "seo-geo",
+     "social-campaigns"
+    ],
+    "text": [
+     "Anyone redesigning a website first asks what business it serves;",
+     "not understanding the type of business gives random concepts and",
+     "thoughts."
+    ]
+   },
+   {
+    "services": [
+     "logo-and-identity",
+     "seo-geo",
+     "social-campaigns"
+    ],
+    "text": [
+     "Every agent does the same, for anything."
+    ]
+   }
+  ],
+  "4sn": [
+   {
+    "services": [
+     "logo-and-identity",
+     "seo-geo",
+     "social-campaigns",
+     "ugc-photo-video",
+     "social-content"
+    ],
+    "text": [
+     "For each launch service, list every capability each filed rival",
+     "offers (read from their public pages, with the source) and match",
+     "it to ours."
+    ]
+   }
+  ],
+  "4uc": [
+   {
+    "services": [
+     "logo-and-identity",
+     "seo-geo",
+     "social-campaigns",
+     "ugc-photo-video",
+     "social-content"
+    ],
+    "text": [
+     "The 80, 85 and 90 values in packs and standards collapse to 90 in",
+     "one source (org/cd-rubric.json)."
+    ]
+   }
+  ],
+  "4vk": [
+   {
+    "services": [
+     "logo-and-identity",
+     "seo-geo",
+     "social-campaigns"
+    ],
+    "text": [
+     "Invoice issuer: QuotesDone Technologies, Dubai, DET Dubai Trader",
+     "Licence No. 1633275; only a contact e-mail for the invoice is",
+     "still the owner's to give."
+    ]
+   }
+  ],
+  "4pc": [
+   {
+    "services": [
+     "logo-and-identity",
+     "social-campaigns",
+     "ugc-photo-video"
+    ],
+    "text": [
+     "Every other picture model, and every video model but the two of",
+     "4pa, is removed from code (adapters, routing, prices, prompt",
+     "dialects);"
+    ]
+   },
+   {
+    "services": [
+     "logo-and-identity",
+     "social-campaigns",
+     "ugc-photo-video"
+    ],
+    "text": [
+     "a test fails if an off-list model is named in a generation path."
+    ]
+   }
+  ],
+  "4vz": [
+   {
+    "services": [
+     "social-campaigns",
+     "ugc-photo-video"
+    ],
+    "text": [
+     "The 4K export built overnight (cap-bake-exports) stays in code,",
+     "switched off for clients until the owner turns it on."
+    ]
+   }
+  ],
+  "4so": [
+   {
+    "services": [
+     "logo-and-identity",
+     "social-content",
+     "seo-geo",
+     "social-campaigns",
+     "ugc-photo-video"
+    ],
+    "text": [
+     "The only exceptions to 4sn: selling domains or hosting, markets",
+     "outside the UAE, and UGC, influencer and shoots until enough",
+     "talent is registered."
+    ]
+   }
   ]
  },
  "first": [

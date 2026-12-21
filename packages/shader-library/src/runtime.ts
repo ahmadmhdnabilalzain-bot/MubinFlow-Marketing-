@@ -10,6 +10,8 @@ import { marketingShaderById } from "./shaders";
 import { marketingShaderDefaults, marketingShaderNormalise,
   marketingShaderSchema } from "./schema";
 import type { MarketingShaderSettings } from "./types";
+import { createPointerFeed, type PointerFeed, type PointerMode }
+  from "./pointer";
 
 export type MarketingShaderMode = "shader" | "still" | "gradient";
 export type MarketingMountOptions = {
@@ -18,6 +20,9 @@ export type MarketingMountOptions = {
   hints?: Partial<Hints>;
   /** Frame-budget limits; the defaults suit a page background. */
   budget?: BudgetOptions;
+  /** Lean toward the pointer: off, follow it, or hold its last place.
+   * Never with a still frame (reduced motion, low power). */
+  pointer?: PointerMode;
 };
 export type MarketingMounted = {
   readonly mode: MarketingShaderMode;
@@ -80,16 +85,17 @@ export function marketingMountShader(canvas: HTMLCanvasElement,
     stopped = true; cancelAnimationFrame(raf);
     state.reason = "context-lost"; gradient();
   });
-  const paint = (t: number): void => {
+  let feed: PointerFeed | null = null;
+  const paint = (t: number, now?: number): void => {
     size(canvas, Number(s["maxDpr"]));
-    r.draw(t, s);
+    r.draw(t, s, feed && now !== undefined ? feed.sample(now) : undefined);
     state.frames++;
   };
   const still = (): void => { paint(def.stillAt); state.mode = "still"; };
   const tick = (now: number): void => {
     if (stopped) return;
-    if (s["paused"]) paint(Number(s["time"]));
-    else paint(now / 1000);
+    if (s["paused"]) paint(Number(s["time"]), now);
+    else paint(now / 1000, now);
     if (s["budget"] && budget.frame(now) === "tripped") {
       state.reason = "slow"; still(); return;
     }
@@ -104,12 +110,17 @@ export function marketingMountShader(canvas: HTMLCanvasElement,
   };
   if (choice.mode === "static") still();
   else {
+    const host = canvas.parentElement;
+    if (host && opts.pointer && opts.pointer !== "off")
+      feed = createPointerFeed(host,
+        () => canvas.getBoundingClientRect(), opts.pointer);
     document.addEventListener("visibilitychange", onVisible);
     raf = requestAnimationFrame(tick);
   }
   const stop = (): void => {
     stopped = true; cancelAnimationFrame(raf);
     document.removeEventListener("visibilitychange", onVisible);
+    feed?.dispose(); feed = null;
   };
   return {
     get mode() { return state.mode; },

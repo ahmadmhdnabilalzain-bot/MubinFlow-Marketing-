@@ -9,6 +9,12 @@
   "its own role pack (LEDGER 4on). Service ids are org/services.json."
  ],
  "packs": {
+  "_blender-bridge": [
+   "logo-identity",
+   "organic-social",
+   "paid",
+   "website"
+  ],
   "_bridge": [
    "organic-social",
    "paid",
@@ -27,6 +33,69 @@
   ],
   "arabic-editor": "all",
   "blender": [
+   "organic-social",
+   "paid",
+   "website"
+  ],
+  "blender-animation": [
+   "logo-identity",
+   "organic-social",
+   "paid",
+   "website"
+  ],
+  "blender-asset-qa": [
+   "logo-identity",
+   "organic-social",
+   "paid",
+   "website"
+  ],
+  "blender-camera-framing": [
+   "logo-identity",
+   "organic-social",
+   "paid",
+   "website"
+  ],
+  "blender-compositing": [
+   "logo-identity",
+   "organic-social",
+   "paid",
+   "website"
+  ],
+  "blender-core": [
+   "logo-identity",
+   "organic-social",
+   "paid",
+   "website"
+  ],
+  "blender-export-pipelines": [
+   "organic-social",
+   "paid",
+   "website"
+  ],
+  "blender-geometry-nodes": [
+   "logo-identity",
+   "organic-social",
+   "paid",
+   "website"
+  ],
+  "blender-lighting-lookdev": [
+   "logo-identity",
+   "organic-social",
+   "paid",
+   "website"
+  ],
+  "blender-rendering": [
+   "logo-identity",
+   "organic-social",
+   "paid",
+   "website"
+  ],
+  "blender-simulation": [
+   "organic-social",
+   "paid",
+   "website"
+  ],
+  "blender-video-editing": [
    "organic-social",
    "paid",
    "website"

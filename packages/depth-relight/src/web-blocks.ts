@@ -20,9 +20,19 @@ const HEX = "^#[0-9a-fA-F]{6}$";
 export const WEB_BLOCKS: WebBlockDescriptor[] = [
   { id: "depth-relight", package: "@payroll/marketing-depth-relight",
     family: "pictures", kind: "mount", mount: "mountRelight",
-    what: "Gives a flat photo depth: pointer depth shift, point and window " +
-      "light and shadows cast from a depth map.",
+    what: "Gives a flat photo depth: pointer depth shift, point, window " +
+      "or cone (tri) light and shadows cast from a depth map.",
     props: obj({
+      light: pick("point", ["point", "window", "tri"],
+        "The light: a point, sun through a window, or a cone (tri)"),
+      angle: num(30, 5, 85,
+        "Tri light: half-width of the cone, in degrees"),
+      colour: str("#ffeecc", "Colour of the light, as #rrggbb",
+        { pattern: HEX }),
+      lightX: num(0.3, 0, 1,
+        "Point and tri light: across the picture, 0 left to 1 right"),
+      lightY: num(0.25, 0, 1,
+        "Point and tri light: down the picture, 0 top to 1 bottom"),
       heightScale: num(0.08, 0, 0.5, "Relief height in picture widths"),
       strength: num(0.03, 0, 0.2,
         "Depth shift at full pointer, in picture widths"),

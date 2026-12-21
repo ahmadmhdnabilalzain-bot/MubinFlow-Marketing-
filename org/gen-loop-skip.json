@@ -170,7 +170,14 @@
   {
    "why": "cases of the generated film's reach test: fake doors, nothing sent",
    "files": [
-    "tools/lib/social-genfilm-cases.mjs"
+    "tools/lib/social-genfilm-cases.mjs",
+    "tools/lib/social-genfilm-record-cases.mjs"
+   ]
+  },
+  {
+   "why": "free proof of the film's takes, finish and record: fake doors",
+   "files": [
+    "tools/genfilm-proof-b.mjs"
    ]
   },
   {

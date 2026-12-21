@@ -1,0 +1,279 @@
+W-CAPTIONS live proof: timed captions, SRT and ASS, level sound, burn-in
+Run on 2026-12-21 by tools/captions-live.mjs. Free and local: no paid call,
+  no real order.
+
+Test clip: spoken by a local text-to-speech, NOT a person and NOT a CC0
+  sample: eSpeak NG text-to-speech: 1.51. The voice is synthetic and flat;
+  real voices differ (see "What this does not show").
+Heard by: faster-whisper, model "small" (weights downloaded from the model
+  hub for this run). Versions (faster-whisper pysubs2 av): 1.2.1 1.9.1
+  16.1.0
+Arabic is run twice: "ar-9x16" is the engine's own answer; "ar-stub-9x16"
+  replaces that answer by the saved word list
+  tools/fixtures/captions-words-ar.json (a STUB transcript), because the
+  synthetic Arabic voice is not one the engine understands. The stub run
+  proves the Arabic layout, not the engine.
+Loudness target (named constant LOUDNESS_TARGET): -14 LUFS integrated, -1
+  dBTP. Source: product delivery level (delivery-profiles LOUD); no platform
+  states a target; measured as ITU-R BS.1770 / EBU R 128.
+Reading limits: 32 characters a line, 2 lines, 20 characters a second.
+
+== en-9x16 ==
+transcript from the engine
+ratio 9:16, en, engine faster-whisper, model small, 35 words, 6 captions,
+  writer pysubs2 1.9.1
+word error rate against the spoken text: 0.00 percent (0 of 35 words)
+reading faults: none
+loudness before: -20.01 LUFS, true peak -2.00 dBTP, LRA 0.90
+loudness method: gain-limiter, gain 9.26 dB
+loudness after (measured again): -14.23 LUFS, true peak -1.61 dBTP, LRA
+  1.10; within target: true
+frame grab: en-9x16-captions-frame.png (burned in; the thin white box is a
+  guide drawn on the test film at the safe margins)
+transcript: Dubai Summer Sale starts today. Everything is half price at our
+  new store in Dubai Marina, but only until Friday night. Visit us this
+  week, and bring a friend. Free parking is available all day.
+
+--- en-9x16-captions.srt
+1
+00:00:00,000 --> 00:00:02,020
+Dubai Summer Sale starts today.
+
+2
+00:00:02,560 --> 00:00:05,980
+Everything is half price at
+our new store in Dubai Marina,
+
+3
+00:00:06,220 --> 00:00:08,180
+but only until Friday night.
+
+4
+00:00:08,660 --> 00:00:09,760
+Visit us this week,
+
+5
+00:00:10,020 --> 00:00:10,980
+and bring a friend.
+
+6
+00:00:11,580 --> 00:00:13,600
+Free parking is
+available all day.
+
+--- en-9x16-captions.ass (style and events)
+Style: Caption,Inter,68,&H00FFFFFF,&H00FFFFFF,&H00000000,&H60000000,-1,0,0,0
+  ,100,100,0,0,1,4,1,2,70,70,677,1
+Dialogue: 0,0:00:00.00,0:00:02.02,Caption,,0,0,0,,Dubai Summer Sale starts
+  today.
+Dialogue: 0,0:00:02.56,0:00:05.98,Caption,,0,0,0,,Everything is half price
+  at\Nour new store in Dubai Marina,
+Dialogue: 0,0:00:06.22,0:00:08.18,Caption,,0,0,0,,but only until Friday
+  night.
+Dialogue: 0,0:00:08.66,0:00:09.76,Caption,,0,0,0,,Visit us this week,
+Dialogue: 0,0:00:10.02,0:00:10.98,Caption,,0,0,0,,and bring a friend.
+Dialogue: 0,0:00:11.58,0:00:13.60,Caption,,0,0,0,,Free parking is\Navailable
+  all day.
+
+== en-4x5 ==
+transcript from the engine
+ratio 4:5, en, engine faster-whisper, model small, 35 words, 6 captions,
+  writer pysubs2 1.9.1
+word error rate against the spoken text: 0.00 percent (0 of 35 words)
+reading faults: none
+loudness before: -20.01 LUFS, true peak -2.00 dBTP, LRA 0.90
+loudness method: gain-limiter, gain 9.26 dB
+loudness after (measured again): -14.23 LUFS, true peak -1.61 dBTP, LRA
+  1.10; within target: true
+frame grab: en-4x5-captions-frame.png (burned in; the thin white box is a
+  guide drawn on the test film at the safe margins)
+transcript: Dubai Summer Sale starts today. Everything is half price at our
+  new store in Dubai Marina, but only until Friday night. Visit us this
+  week, and bring a friend. Free parking is available all day.
+
+--- en-4x5-captions.srt
+1
+00:00:00,000 --> 00:00:02,020
+Dubai Summer Sale starts today.
+
+2
+00:00:02,560 --> 00:00:05,980
+Everything is half price at
+our new store in Dubai Marina,
+
+3
+00:00:06,220 --> 00:00:08,180
+but only until Friday night.
+
+4
+00:00:08,660 --> 00:00:09,760
+Visit us this week,
+
+5
+00:00:10,020 --> 00:00:10,980
+and bring a friend.
+
+6
+00:00:11,580 --> 00:00:13,600
+Free parking is
+available all day.
+
+--- en-4x5-captions.ass (style and events)
+Style: Caption,Inter,62,&H00FFFFFF,&H00FFFFFF,&H00000000,&H60000000,-1,0,0,0
+  ,100,100,0,0,1,4,1,2,70,70,194,1
+Dialogue: 0,0:00:00.00,0:00:02.02,Caption,,0,0,0,,Dubai Summer Sale starts
+  today.
+Dialogue: 0,0:00:02.56,0:00:05.98,Caption,,0,0,0,,Everything is half price
+  at\Nour new store in Dubai Marina,
+Dialogue: 0,0:00:06.22,0:00:08.18,Caption,,0,0,0,,but only until Friday
+  night.
+Dialogue: 0,0:00:08.66,0:00:09.76,Caption,,0,0,0,,Visit us this week,
+Dialogue: 0,0:00:10.02,0:00:10.98,Caption,,0,0,0,,and bring a friend.
+Dialogue: 0,0:00:11.58,0:00:13.60,Caption,,0,0,0,,Free parking is\Navailable
+  all day.
+
+== en-1x1 ==
+transcript from the engine
+ratio 1:1, en, engine faster-whisper, model small, 35 words, 6 captions,
+  writer pysubs2 1.9.1
+word error rate against the spoken text: 0.00 percent (0 of 35 words)
+reading faults: none
+loudness before: -20.01 LUFS, true peak -2.00 dBTP, LRA 0.90
+loudness method: gain-limiter, gain 9.26 dB
+loudness after (measured again): -14.23 LUFS, true peak -1.61 dBTP, LRA
+  1.10; within target: true
+frame grab: en-1x1-captions-frame.png (burned in; the thin white box is a
+  guide drawn on the test film at the safe margins)
+transcript: Dubai Summer Sale starts today. Everything is half price at our
+  new store in Dubai Marina, but only until Friday night. Visit us this
+  week, and bring a friend. Free parking is available all day.
+
+--- en-1x1-captions.srt
+1
+00:00:00,000 --> 00:00:02,020
+Dubai Summer Sale starts today.
+
+2
+00:00:02,560 --> 00:00:05,980
+Everything is half price at
+our new store in Dubai Marina,
+
+3
+00:00:06,220 --> 00:00:08,180
+but only until Friday night.
+
+4
+00:00:08,660 --> 00:00:09,760
+Visit us this week,
+
+5
+00:00:10,020 --> 00:00:10,980
+and bring a friend.
+
+6
+00:00:11,580 --> 00:00:13,600
+Free parking is
+available all day.
+
+--- en-1x1-captions.ass (style and events)
+Style: Caption,Inter,58,&H00FFFFFF,&H00FFFFFF,&H00000000,&H60000000,-1,0,0,0
+  ,100,100,0,0,1,4,1,2,70,70,156,1
+Dialogue: 0,0:00:00.00,0:00:02.02,Caption,,0,0,0,,Dubai Summer Sale starts
+  today.
+Dialogue: 0,0:00:02.56,0:00:05.98,Caption,,0,0,0,,Everything is half price
+  at\Nour new store in Dubai Marina,
+Dialogue: 0,0:00:06.22,0:00:08.18,Caption,,0,0,0,,but only until Friday
+  night.
+Dialogue: 0,0:00:08.66,0:00:09.76,Caption,,0,0,0,,Visit us this week,
+Dialogue: 0,0:00:10.02,0:00:10.98,Caption,,0,0,0,,and bring a friend.
+Dialogue: 0,0:00:11.58,0:00:13.60,Caption,,0,0,0,,Free parking is\Navailable
+  all day.
+
+== ar-9x16 ==
+transcript from the engine
+ratio 9:16, ar, engine faster-whisper, model small, 22 words, 3 captions,
+  writer pysubs2 1.9.1
+word error rate against the spoken text: 111.11 percent (20 of 18 words)
+reading faults: none
+loudness before: -20.25 LUFS, true peak -4.06 dBTP, LRA 1.90
+loudness method: gain-limiter, gain 7.69 dB
+loudness after (measured again): -14.29 LUFS, true peak -1.62 dBTP, LRA
+  2.00; within target: true
+frame grab: ar-9x16-captions-frame.png (burned in; the thin white box is a
+  guide drawn on the test film at the safe margins)
+transcript: با با كام في دو باي تفي دا تا سايفت ألياوم كول شايفنس فاسي بفيم
+  دا ألجا بيد في مرسا دو باي
+
+--- ar-9x16-captions.srt
+1
+00:00:00,000 --> 00:00:04,620
+با با كام في دو
+باي تفي دا تا سايفت
+
+2
+00:00:04,700 --> 00:00:09,380
+ألياوم كول شايفنس
+فاسي بفيم دا ألجا
+
+3
+00:00:09,460 --> 00:00:11,480
+بيد في مرسا دو باي
+
+--- ar-9x16-captions.ass (style and events)
+Style: Caption,Noto Sans
+  Arabic,75,&H00FFFFFF,&H00FFFFFF,&H00000000,&H60000000,-1,0,0,0,100,100,0,0
+  ,1,4,1,2,70,70,677,178
+Dialogue: 0,0:00:00.00,0:00:04.62,Caption,,0,0,0,,با با كام في دو\Nباي تفي
+  دا تا سايفت
+Dialogue: 0,0:00:04.70,0:00:09.38,Caption,,0,0,0,,ألياوم كول شايفنس\Nفاسي
+  بفيم دا ألجا
+Dialogue: 0,0:00:09.46,0:00:11.48,Caption,,0,0,0,,بيد في مرسا دو باي
+
+== ar-stub-9x16 ==
+STUB TRANSCRIPT (saved word list, not the engine)
+ratio 9:16, ar, engine faster-whisper, model small, 18 words, 3 captions,
+  writer pysubs2 1.9.1
+word error rate against the spoken text: 0.00 percent (0 of 18 words)
+reading faults: none
+loudness before: -20.25 LUFS, true peak -4.06 dBTP, LRA 1.90
+loudness method: gain-limiter, gain 7.69 dB
+loudness after (measured again): -14.29 LUFS, true peak -1.62 dBTP, LRA
+  2.00; within target: true
+frame grab: ar-stub-9x16-captions-frame.png (burned in; the thin white box
+  is a guide drawn on the test film at the safe margins)
+transcript: مرحبا بكم في دبي. تخفيضات الصيف تبدأ اليوم. كل شيء بنصف السعر في
+  متجرنا الجديد في مرسى دبي.
+
+--- ar-stub-9x16-captions.srt
+1
+00:00:00,000 --> 00:00:01,720
+مرحبا بكم في دبي.
+
+2
+00:00:01,800 --> 00:00:03,520
+تخفيضات الصيف تبدأ اليوم.
+
+3
+00:00:03,600 --> 00:00:08,050
+كل شيء بنصف السعر في
+متجرنا الجديد في مرسى دبي.
+
+--- ar-stub-9x16-captions.ass (style and events)
+Style: Caption,Noto Sans
+  Arabic,75,&H00FFFFFF,&H00FFFFFF,&H00000000,&H60000000,-1,0,0,0,100,100,0,0
+  ,1,4,1,2,70,70,677,178
+Dialogue: 0,0:00:00.00,0:00:01.72,Caption,,0,0,0,,مرحبا بكم في دبي.
+Dialogue: 0,0:00:01.80,0:00:03.52,Caption,,0,0,0,,تخفيضات الصيف تبدأ اليوم.
+Dialogue: 0,0:00:03.60,0:00:08.05,Caption,,0,0,0,,كل شيء بنصف السعر
+  في\Nمتجرنا الجديد في مرسى دبي.
+
+What this does not show:
+- the look of any frame: no worker calls a visual good; the frame
+  grabs are filed for the lead and the Arabic editor to judge;
+- a real voice: the speech is a synthetic voice, so word error and
+  loudness figures are for this clip only; Arabic accuracy on UAE
+  voices is not measured by this run;
+- 4:5 and 1:1 safe margins are the product's judgement, not a
+  platform's published figure.
+
+Files are in docs/verification/captions/.

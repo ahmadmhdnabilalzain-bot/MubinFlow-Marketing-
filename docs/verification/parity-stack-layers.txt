@@ -1,0 +1,83 @@
+parity-stack-layers: free local proof, 21 December 2026 (LEDGER 4kg)
+Branch claude/gap-parity-stack-layers. Closes T21b and T21c of
+docs/plan/parity/web-a.md (a video layer by order; effects over a 3D
+scene layer). No model call, no paid service, no real order (4wg).
+Nothing is judged (4tr): every line below is a number.
+
+WHAT WAS BUILT
+- packages/layer-stack: source kind `canvas` (types.ts, sources.ts,
+  still.ts, plan.ts): a canvas another renderer draws is a layer. Its
+  `paint(t)` runs at every frame just before the stack reads it
+  (renderer.ts passes the frame's time to refresh). A canvas with no
+  size is refused in words. The block lists kind `scene` and the layer
+  props scene, family, shape, material, effect (web-blocks.ts).
+- tools/lib/web-runtime/markup/stack.ts, stack-parts.ts: a video layer
+  is a muted looping clip of an order file; a scene layer is an
+  sdf-solid or env-scene drawn on its own canvas in the same mount; a
+  layer's `effect` is an id of the blur-lens or distort family. Frames
+  run only while the mount is on screen; reduced motion draws one frame
+  (the clip's first frame, the scene at time 0, the effect applied).
+- tools/lib/web-runtime/markup/fill-more.ts: the video layer is no
+  longer refused; its <video src> (or <source src>) joins the files the
+  build checks against the order's list. tools/lib/web-runtime/stage/
+  checks.mjs: an unknown effect id is refused at build time.
+- tools/lib/web-notes.mjs, org/web-blocks.json, skills/web-blocks
+  regenerated (npm run gen:web-blocks) and ingested (node tools/pool.mjs
+  ingest-generated); node tools/pool.mjs ingest-check passes.
+
+TESTS (each fails without the change)
+- packages/layer-stack, vitest: 88 passed. With src/ stashed: 4 failed
+  (the four new canvas-layer tests), 84 passed. New: a canvas layer is
+  repainted at every frame with the frame's time; a blur over a canvas
+  differs from the canvas and bleeds past its edge; the still draws the
+  canvas; a canvas with no size is refused.
+- tools/web-adapters-markup.test.mjs: 15 passed. With fill-more.ts and
+  checks.mjs stashed: 3 failed. The old test that refused every video
+  layer is replaced by: a clip not on the order's list is refused
+  ("is not a file of this order"), a listed clip (<video src> or
+  <source>) is accepted, a video layer with no <video> is refused in
+  words, a scene layer and an effect pass, an unknown effect and an
+  unknown scene are refused.
+- tools/web-orders, web-review-reach-mm, web-assemble: all pass except
+  "the bundle resolves the physics engine from the runtime install",
+  which fails the same way on the base (named, not fixed).
+- tsc --noEmit for packages/layer-stack (both configs): clean.
+  node tools/check-lines.mjs: ok. node --test tools/rival-gaps.test.mjs:
+  29 passed.
+
+ORDER PATH
+A layer-stack mount with layers of kind video (a clip of the order in
+the fallback) or scene (sdf-solid or env-scene) and an `effect` goes
+through assemble() (tools/lib/web-assemble.mjs); the page runtime's
+layerStack adapter mounts it. env-scene is placed and accepted by the
+build; the Chromium run below exercises sdf-solid only.
+
+CHROMIUM RUN (node --import tsx tools/live/web-adapters/stack-proof.mjs)
+One order page, four layer-stack mounts, 480 x 270 canvases: a blur
+over an sdf-solid scene layer; the same scene with no effect; a bloom
+over a 2 s local clip (320 x 180, VP8, made with ffmpeg); the same clip
+with no effect. Mean colour distance per pixel, 0 (same) to 765:
+mean colour distance per pixel, 0 (same) to 765; sources are the same layers with no effect; names: solid+blur, solid, clip+bloom, clip
+390 px, reduced motion: mounted 4 of 4, console errors 0; states mounted, mounted, mounted, mounted
+  solid+blur vs solid: 10.27; clip+bloom vs clip: 12.04
+  moved over 0.7 s: solid 0, clip 0, bloomed clip 0
+390 px, motion: mounted 4 of 4, console errors 0; states mounted, mounted, mounted, mounted
+  solid+blur vs solid: 6.7; clip+bloom vs clip: 13.93
+  moved over 0.7 s: solid 25.57, clip 63.16, bloomed clip 60.47
+1440 px, reduced motion: mounted 4 of 4, console errors 0; states mounted, mounted, mounted, mounted
+  solid+blur vs solid: 10.27; clip+bloom vs clip: 12.04
+  moved over 0.7 s: solid 0, clip 0, bloomed clip 0
+1440 px, motion: mounted 4 of 4, console errors 0; states mounted, mounted, mounted, mounted
+  solid+blur vs solid: 6.78; clip+bloom vs clip: 32.16
+  moved over 0.7 s: solid 22.96, clip 22.73, bloomed clip 36.57
+
+READING THE NUMBERS
+- Reduced motion is the like-for-like comparison (same frame, no
+  playback): the blurred scene is 10.27 from the plain scene, the
+  bloomed clip 12.04 from the plain clip, at 390 and at 1440 px; frames
+  taken 0.7 s apart are identical (0), so reduced motion holds.
+- With motion the scene and the clip change between frames (23 to 63).
+  The motion rows compare two mounts that run on their own clocks, so
+  their effect-versus-source distances vary from run to run; they are
+  not the evidence for the effect.
+- 8 visits, 4 mounts each, all mounted; 0 console errors.

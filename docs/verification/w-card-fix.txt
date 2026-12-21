@@ -2,33 +2,32 @@ W-CARD-FIX verification (counts and ids only)
 
 Check 11, card fidelity (node tools/pool.mjs fidelity)
   before: 111 clauses of 71 cards, all seeded in the known list
-  after : 41 clauses of 21 cards in the known list,
+  round 1: 41 left (website digest limit)
+  round 2 (per-service `more` cards): 36 clauses of 19 cards,
           5 more marked noise (4dq 4eb 4ec 4fu 4nt, one reason each)
-  carried by the cards now: 65 clauses of 50 cards
 
-Superseded rows (org/ledger-supersedes.json): 4hi (by 4uk, 4pa, 4pc),
-4mb (by 4qt, 4rz). 4hi's card now agrees with 4uk.
+Scoping: a `more` card may be {services, text}; the door of a service
+carries the cards of the whole scope and those naming it. Pool audit
+checks 8, 9, 11 and door-split read it through cardsFor. A clause counts
+as carried when some door holds it whole. Tests: ledger-scope.test and
+card-fidelity.test (each fails without the change).
+Scoped: 4sf 4px 4jz 4sn 4uc 4vk 4pc 4vz 4ke to the doors they bind; the
+order-process clauses of 4su 4so 4qp 4ro 4tq 4ph and 4nr's monthly plan
+card keep to the doors they bind, not the website.
 
 Door sizes, check 8 (tokens; ceilings unchanged)
-  website            101729 of 102385
-  logo-and-identity   93147 of  97118
-  social-content     106640 of 108752
-  seo-geo             69120 of  71724
-  social-campaigns    71744 of  74179
-  ugc-photo-video     85887 of  88526
-Card digests (bytes; tests hold each under 15000)
-  website 14887, logo 11581, social-content 14422, seo-geo 9720,
-  social-campaigns 12646, ugc-photo-video 13583
+  website 102345 of 102385 (base alone grew to 102217 after the merge)
+  logo-and-identity 93606 of 97118; social-content 106756 of 108752
+  seo-geo 69414 of 71724; social-campaigns 72270 of 74179
+  ugc-photo-video 86159 of 88526
+Card digests (bytes, under 15000): website 13679, logo 13318,
+  social-content 14768, seo-geo 10903, social-campaigns 14555, ugc 14615
 
-Why clauses remain in the known list: the website card digest has 1837
-bytes of room under the 15000-byte test limit (pool-audit-door and
-door-split tests); all cards of the 21 ids below do not fit in it.
-Clauses left (ids, count):
-  4gv(2) 4jb(1) 4jg(1) 4jh(3) 4jn(1) 4jq(3) 4jw(2) 4jz(3) 4ke(2)
-  4kh(1) 4lm(8) 4mg(2) 4mw(1) 4ng(1) 4pc(1) 4px(1) 4sf(3) 4sn(1)
-  4uc(1) 4vk(2) 4vz(1)
+Clauses left, all website-only (scope cannot move them) and over the
+website token ceiling (40 tokens spare). Ids and count:
+  4gv(2) 4in(1) 4jb(1) 4jg(1) 4jh(3) 4jn(1) 4jq(3) 4jw(2) 4kh(1)
+  4kz(2) 4lm(8) 4lp(2) 4mb(1) 4mg(2) 4mw(1) 4ng(1) 4pj(2) 4rz(1)
+  4wf(1)
 
-Audit --full: every check passes except check 5 (another worker's fix).
-Known failures at the base, not caused here: pool tests 'segments are
-small beside the door' (web 10135 tokens) and npm run gen (judge
-standards: reference notes with no sectors).
+Audit --full: all checks pass. Known base failures: pool test
+'segments are small beside the door' (npm run gen now passes).

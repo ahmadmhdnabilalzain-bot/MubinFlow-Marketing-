@@ -4,7 +4,7 @@
 // the two together.
 import { clamp, depthAt, smoothstep } from "./field";
 import type {
-  Colour, DepthMap, Light, Settings, Uv, Vec3, WindowLight,
+  Colour, DepthMap, Light, Settings, TriLight, Uv, Vec3, WindowLight,
 } from "./types";
 
 export type Resolved = Required<Settings>;
@@ -35,13 +35,39 @@ export function normalAt(d: DepthMap, uv: Uv, s: Settings): Vec3 {
 /** Unit vector from a surface point to the light, and the distance. */
 export function toLight(l: Light, p: Vec3, aspect: number):
 { dir: Vec3; dist: number } {
-  if (l.kind === "point") {
+  if (l.kind !== "window") {
     const v: Vec3 = [l.x - p[0], l.y * aspect - p[1], l.z - p[2]];
     return { dir: unit(v), dist: Math.hypot(...v) };
   }
   const a = l.angle * Math.PI / 180, e = l.elevation * Math.PI / 180;
   return { dir: [Math.cos(a) * Math.cos(e), Math.sin(a) * Math.cos(e),
     Math.sin(e)], dist: 0 };
+}
+
+/** The inner share of a cone that stays full: never quite the whole
+ * angle, so the rim always has a width the shader can step over. */
+export const TRI_MIN_EDGE = 0.02;
+
+/** A tri light's unit axis, from the light toward its aim point. */
+export function triAxis(l: TriLight, aspect: number): Vec3 {
+  return unit([l.aimX - l.x, (l.aimY - l.y) * aspect, -l.z]);
+}
+
+/** The cone's cosines: outside the first nothing is lit, inside the
+ * second the light is full. */
+export function triCosines(l: TriLight): [number, number] {
+  const a = Math.max(l.angle, 0.1) * Math.PI / 180;
+  const e = Math.min(Math.max(l.edge, TRI_MIN_EDGE), 1);
+  return [Math.cos(a), Math.cos(a * (1 - e))];
+}
+
+/** How much of a tri light reaches a direction: 0 outside its cone,
+ * 1 well inside, a smooth fade across the soft edge. `dir` points from
+ * the surface to the light, so the cone is read against its negation. */
+export function coneMask(l: TriLight, dir: Vec3, aspect: number):
+number {
+  const [outer, inner] = triCosines(l);
+  return smoothstep(outer, inner, -dot(dir, triAxis(l, aspect)));
 }
 
 const bars = (f: number, bar: number): number => {
@@ -93,8 +119,10 @@ export function lightAt(d: DepthMap, uv: Uv, n: Vec3, l: Light,
   const { dir, dist } = toLight(l, [uv[0], uv[1] * aspect, h], aspect);
   const facing = Math.max(dot(n, dir), 0);
   if (facing === 0) return [0, 0, 0];
-  const reach = l.kind === "point" ? 1 / (1 + (dist / l.radius) ** 2)
-    : windowMask(l, uv, h, WINDOW_PLANE, aspect);
+  const fall = (r: number): number => 1 / (1 + (dist / r) ** 2);
+  const reach = l.kind === "point" ? fall(l.radius)
+    : l.kind === "tri" ? fall(l.radius) * coneMask(l, dir, aspect)
+      : windowMask(l, uv, h, WINDOW_PLANE, aspect);
   const a = l.intensity * facing * reach * shadowAt(d, uv, h, dir, s);
   return [l.colour[0] * a, l.colour[1] * a, l.colour[2] * a];
 }

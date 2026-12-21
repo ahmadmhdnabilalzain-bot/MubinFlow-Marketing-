@@ -34,6 +34,24 @@ test('the kit makes cards, signatures and stamps in both languages',
     assert.ok(kit.checks.every((c) => c.ok));
   });
 
+test('the logo order kit is the full kit: signage and the file matrix',
+  { timeout: 240_000 }, async () => {
+    const BKK = await import(new URL(
+      '../packages/brand-kit/src/index.ts', import.meta.url).href);
+    const r = withSvg(), sheet = cafeSheet();
+    const kit = await makeKit(r, sheet);
+    const have = new Set(kit.files.map((f) => f.path));
+    const id = BKK.parseIdentity(identityOf(r, sheet));
+    const lks = BKK.lockupNames(id);
+    assert.ok([...have].some((p) => p.startsWith('logo/signage/')));
+    for (const row of BKK.MATRIX) {
+      for (const p of row.paths(id.slug, lks)) {
+        // print PDFs wait for Ghostscript and a profile (listed pending)
+        assert.ok(have.has(`logo/${p}`) || row.status === 'gs', p);
+      }
+    }
+  });
+
 test('a stamp is refused until the client clears the wording', async () => {
   const s = cafeSheet(); s.wordingCleared = false;
   const kit = await makeKit(withSvg(), s);

@@ -3920,3 +3920,16 @@ The owner's words are in
   repository, not on client files: test and proof videos stay out of
   git (kept in storage or git-ignored, with a checksum), as GitHub
   refuses files over 100 MB and every clone carries them.
+- **4wk** (2026-12-21) Owner, on returning clients: "imagine i am a
+  client and i have used the social media package and i liked the
+  results. Next month i did it again, so my expectations will be
+  higher for sure. Also for the client there is a live dashboard for
+  all social media accounts he uses with us. So we give him detailed
+  insights. So imagine he looks at current month results and notices
+  that previous month was actually doing better". Rule: every repeat
+  order knows the client's earlier work and results; work never
+  repeats an earlier idea, hook or visual; each period states the
+  figures to beat; the live dashboard compares this period with the
+  previous one; while a period runs, pacing behind the previous one
+  raises a corrective step in the plan before the period ends, and
+  the report says plainly what fell and why. Unit W-CLIENT-MEMORY.

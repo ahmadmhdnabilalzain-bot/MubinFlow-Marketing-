@@ -115,3 +115,23 @@ test("the fingerprint follows the words, not the spelling", () => {
 test("the real repository's cards drop nothing that is not known", () => {
   assert.deepEqual(fidelityFaults(REPO), []);
 });
+
+test("a clause on a card scoped to a service is carried there", () => {
+  const rest = "Never send more than 3 proofs a day; each proof carries "
+    + "the order number; pick platform, then format, then length.";
+  const scoped = scopeOf("Send a proof before payment.", [
+    { services: ["website"], text: rest }]);
+  assert.deepEqual(fidelityFaults(fixtureRoot(scoped)), []);
+  const split = scopeOf("Send a proof before payment.", [
+    { services: ["website"], text: "Never send more than 3 proofs a day;"
+      + " each proof carries the order number." },
+    { services: ["seo-geo"], text: "Pick platform, then format, then "
+      + "length." }]);
+  assert.deepEqual(fidelityFaults(fixtureRoot(split)), [],
+    "each clause is carried whole by some door");
+  const torn = scopeOf("Send a proof before payment.", [
+    { services: ["website"], text: "Never send more than 3 proofs." },
+    { services: ["seo-geo"], text: "A day." }]);
+  assert.ok(fidelityFaults(fixtureRoot(torn)).length > 0,
+    "a clause torn across two doors is carried by neither");
+});

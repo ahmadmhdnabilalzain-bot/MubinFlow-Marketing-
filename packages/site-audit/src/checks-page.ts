@@ -2,6 +2,9 @@
 // canonical, robots meta, viewport, lang, structured data, mixed
 // content, pictures. Evidence is the URL, the element and the number.
 import { checkJsonLd } from "../../site-look/src/audit-jsonld";
+import { croChecks } from "./checks-cro";
+import { engineChecks } from "./checks-engines";
+import { storeChecks } from "./checks-store";
 import { Bag } from "./rules";
 import { keyOf, sameSite } from "./site";
 import type { Facts } from "./types";
@@ -96,6 +99,9 @@ export function pageChecks(bag: Bag, pages: Facts[], start: string): void {
     markup(bag, p);
     images(bag, p);
     data(bag, p, home);
+    croChecks(bag, p, home);
+    engineChecks(bag, p, home);
+    storeChecks(bag, p);
   }
   same(bag, pages, "title-duplicate", (p) => p.title, "<title>");
   same(bag, pages, "desc-duplicate", (p) => p.description,

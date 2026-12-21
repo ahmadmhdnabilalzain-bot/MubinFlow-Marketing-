@@ -1,0 +1,127 @@
+// The finish of the generated film (LEDGER 4vy, parity T22 T23 T24):
+// after the shots are made and before they are joined, each shot is
+// brought to the colour and light of the first by a measured match
+// (media edit grade: matchGrade); after the join, an optional music bed
+// (`film.score`) is laid under the film and the loudness is measured
+// and, when it sits outside the working range of a reel, set to it by
+// the edit package's normaliser. Every number is a measure, none is a
+// verdict on how the film looks. Every call is a port of `d`; a port
+// that is absent means that step is not run (nothing is guessed).
+// Captions are not made here.
+import fs from 'node:fs';
+import path from 'node:path';
+import { sceneFaults } from './social-people.mjs';
+
+/** How near the shots end: distance of their mean colour and of their
+ * spread, on the 0 to 255 scale of the edit package's `distance`. */
+export const MATCH_WITHIN = { mean: 6, spread: 10 };
+/** The loudness of a reel (the delivery-profiles figure: -14 LUFS,
+ * true peak -1 dBTP, 2 LU either side). */
+export const LOUD = { targetLufs: -14, maxTruePeakDb: -1, toleranceLu: 2 };
+export const SCORE_MAX = 200;
+const round = (n, k = 10) => Math.round(n * k) / k;
+const tried = async (fn) => {
+  try { return await fn(); } catch (e) {
+    return { verdict: 'not run', reason: String(e?.message ?? e)
+      .slice(0, 200) };
+  }
+};
+
+/** The reasons, in words, `film.score` cannot be made; [] when fine. */
+export function scoreFaults(film) {
+  const s = film?.score;
+  if (s === undefined) return [];
+  if (!s || typeof s !== 'object' || typeof s.prompt !== 'string'
+    || !s.prompt.trim() || s.prompt.length > SCORE_MAX) {
+    return [`score is { prompt }: 1 to ${SCORE_MAX} characters, the `
+      + 'mood of an instrumental bed in English words'];
+  }
+  return sceneFaults(s.prompt).map((x) => `score: ${x}`);
+}
+
+const near = (d) => d.mean <= MATCH_WITHIN.mean
+  && d.spread <= MATCH_WITHIN.spread;
+
+/** The later shots brought to the look of the first, in place (the
+ * shot as made is kept beside it as `-raw`). Returns one row a shot
+ * after the first: the distance before and after, and whether it was
+ * brought; [] when there is one shot or no door. */
+export async function matchLook({ made, id, dir, d }) {
+  if (made.length < 2 || !d.look) return [];
+  const ref = await tried(() => d.look(made[0].file, made[0].seconds));
+  if (ref.verdict) return made.slice(1).map((m) => ({ id: m.id, ...ref }));
+  const rows = [];
+  for (const m of made.slice(1)) {
+    rows.push({ id: m.id, ...await tried(() => oneShot({ m, ref, id, dir,
+      d })) });
+  }
+  return rows;
+}
+
+async function oneShot({ m, ref, id, dir, d }) {
+  const from = await d.look(m.file, m.seconds);
+  const before = d.distance(from, ref);
+  if (near(before)) return { id: m.id, applied: false,
+    before: rounded(before), after: rounded(before) };
+  const raw = path.join(dir, `${id}-${m.id}-raw.mp4`);
+  const graded = path.join(dir, `${id}-${m.id}-graded.mp4`);
+  await d.applyGrade(m.file, d.matchGrade(from, ref), graded);
+  const after = d.distance(await d.look(graded, m.seconds), ref);
+  fs.copyFileSync(m.file, raw);
+  fs.copyFileSync(graded, m.file);
+  return { id: m.id, applied: true, before: rounded(before),
+    after: rounded(after), within: near(after) };
+}
+const rounded = (x) => ({ mean: round(x.mean), spread: round(x.spread) });
+
+/** The music bed made and laid under the joined film; { error } and
+ * the film left as it was when it cannot be made. */
+export async function laidScore({ film, out, seconds, d }) {
+  if (!film.score) return undefined;
+  if (!d.music || !d.mix) return { verdict: 'not run',
+    reason: 'no music door on this host' };
+  return tried(async () => {
+    const m = await d.music({ prompt: film.score.prompt, seconds });
+    const bed = `${out}.bed.mp3`;
+    fs.writeFileSync(bed, m.bytes);
+    await d.mix(out, bed, seconds);
+    fs.rmSync(bed, { force: true });
+    return { verdict: 'laid', costUsd: m.costUsd ?? 0,
+      prompt: film.score.prompt };
+  });
+}
+
+/** The loudness of the joined film measured, and set to the reel's
+ * range when it is outside it. */
+export async function loudened({ out, d }) {
+  if (!d.loudness) return undefined;
+  const before = await tried(() => d.loudness(out));
+  if (before.verdict) return before;
+  const off = Math.abs(before.integratedLufs - LOUD.targetLufs);
+  const over = before.truePeakDb > LOUD.maxTruePeakDb;
+  if (off <= LOUD.toleranceLu && !over) return { normalised: false,
+    before: figs(before), after: figs(before), target: LOUD };
+  if (!d.normalise) return { verdict: 'not run', before: figs(before),
+    reason: 'no normaliser on this host' };
+  const done = await tried(() => d.normalise(out));
+  if (done?.verdict) return { ...done, before: figs(before) };
+  const after = await tried(() => d.loudness(out));
+  return { normalised: true, before: figs(before),
+    after: after.verdict ? after : figs(after), target: LOUD };
+}
+const figs = (l) => ({ lufs: round(l.integratedLufs),
+  truePeakDb: round(l.truePeakDb) });
+
+/** What the finish did of a film, in words for the seat; '' if none. */
+export function finishText(fin) {
+  if (!fin) return '';
+  const col = (fin.grade ?? []).filter((g) => g.applied).map((g) => `${
+    g.id} brought to the first shot (colour distance ${g.before.mean} to `
+    + `${g.after.mean})`);
+  const l = fin.loudness?.normalised ? ` Loudness set from ${fin.loudness
+    .before.lufs} to ${fin.loudness.after.lufs} LUFS.` : '';
+  const s = fin.score?.verdict === 'laid' ? ' A music bed is laid under '
+    + 'the film.' : '';
+  return ` Finish:${col.length ? ` ${col.join('; ')}.` : ' shots left '
+    + 'as made.'}${l}${s}`;
+}

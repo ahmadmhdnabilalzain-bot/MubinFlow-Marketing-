@@ -57,6 +57,11 @@ export { searchPreviewLink } from "./search-client";
 export { runWeekly, startWeekly, weekRange, weeklyNote, weeksDue, WEEKS }
   from "./search-weekly";
 export type { WeekFacts, WeeklyPorts, WeeklyState } from "./search-weekly";
+export {
+  approveTarget as approvePlacement, dispatchable as placementsToSend,
+  placementFiles, placementsOf, readPages as readPlacementPages,
+} from "./search-placements";
+export type { PageRead, PlacementList } from "./search-placements";
 export type { SearchJobPorts } from "./search-jobs";
 export type { FixDoors, FixState, FixTools } from "./search-fix-step";
 export {

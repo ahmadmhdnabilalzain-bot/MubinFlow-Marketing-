@@ -1,0 +1,144 @@
+// The site QA gate (fix-site-qa): a built page must work, not only look
+// right. The page folder is served on this machine and opened in
+// headless Chromium at 390 and 1440 px, as a visitor would. Faults:
+// an uncaught or console error; a same-site request that fails or
+// answers 4xx/5xx; a control that is under 24 by 24 px, covered, a dead
+// link or throws when clicked; a form with no action and no handler
+// the order supplies (d.handlers); Tab missing a control, out of
+// reading order, or with no visible focus; and a small accessibility
+// read (alt text, names, unique ids, lang). Free: no model is called.
+import fs from 'node:fs';
+import { createRequire } from 'node:module';
+import path from 'node:path';
+import { CONTROLS, a11yRead, clickAll, focusProbe, readControls,
+  readForms, readTraits } from './site-qa-dom.mjs';
+import { serve } from './site-qa-serve.mjs';
+
+export const QA_WIDTHS = [390, 1440];
+export const MIN_TARGET = 24;
+const CHROMIUM = '/opt/pw-browsers/chromium-1243/chrome-linux64/chrome';
+
+/** Faults of the controls read: size, covering and dead links. */
+export function controlFaults(controls) {
+  const out = [];
+  for (const c of controls) {
+    if (c.w < MIN_TARGET || c.h < MIN_TARGET) {
+      if (!c.inline) out.push(`control too small: ${c.what} is ${c.w} by `
+        + `${c.h} px (least ${MIN_TARGET} by ${MIN_TARGET})`);
+    }
+    if (c.covered) out.push(`control covered: ${c.what} lies under `
+      + `${c.coveredBy}`);
+    if (c.href !== null && /^(#?|javascript:.*)$/i.test(c.href.trim()))
+      out.push(`dead link: ${c.what} has href="${c.href}"`);
+    if (!c.frag) out.push(`dead link: ${c.what} points at ${c.href}, `
+      + 'which is not on the page');
+  }
+  return out;
+}
+
+/** Faults of the forms: each needs an action or a supplied handler. */
+export function formFaults(forms, handlers = []) {
+  return forms.filter((f) => (!f.action || f.action === '#')
+    && !handlers.includes(f.handler)).map((f) => `form without action: `
+    + `${f.what} names no action and no handler the order supplies`);
+}
+
+/** Tab walks the page: every stop reached, in order, with a focus look. */
+async function tabFaults(page, controls) {
+  const want = controls.filter((c) => c.tab);
+  await page.evaluate(focusProbe, 'snap');
+  const seen = [];
+  const out = [];
+  for (let k = 0; k < want.length + 3; k += 1) {
+    await page.keyboard.press('Tab');
+    const f = await page.evaluate(focusProbe, 'read');
+    if (!f || seen.includes(f.i)) continue;
+    if (seen.length && f.i < seen[seen.length - 1]) out.push('keyboard: Tab '
+      + `reaches ${controls[f.i].what} out of reading order`);
+    seen.push(f.i);
+    if (!f.shows) out.push(`keyboard: ${controls[f.i].what} shows no `
+      + 'visible focus');
+  }
+  for (const c of want) if (!seen.includes(c.i)) out.push('keyboard: Tab '
+    + `never reaches ${c.what}`);
+  return out;
+}
+
+/** The same-site link targets that answer an error. */
+async function linkFaults(ctx, base, controls, hrefs) {
+  const out = [];
+  for (const c of controls) {
+    const raw = c.href;
+    if (!raw || /^(#|mailto:|tel:|javascript:)/i.test(raw)) continue;
+    const url = new URL(raw, `${base}/`);
+    if (url.origin !== base) continue;
+    url.hash = '';
+    if (!hrefs.has(url.href)) hrefs.set(url.href, (await ctx.request
+      .get(url.href).catch(() => null))?.status() ?? 0);
+    const s = hrefs.get(url.href);
+    if (s === 0 || s >= 400) out.push(`dead link: ${c.what} goes to `
+      + `${raw}, which answers ${s || 'nothing'}`);
+  }
+  return out;
+}
+
+/** Listeners for errors and failed requests; the fault list they fill. */
+function watch(page, base) {
+  const out = [];
+  const here = (u) => u.startsWith(`${base}/`);
+  page.on('pageerror', (e) => out.push(`page error: ${e.message}`));
+  page.on('console', (m) => {
+    if (m.type() === 'error' && !/Failed to load resource/.test(m.text()))
+      out.push(`console error: ${m.text()}`);
+  });
+  page.on('requestfailed', (r) => here(r.url()) && out.push(
+    `request failed: ${r.url().slice(base.length)} `
+    + `(${r.failure()?.errorText})`));
+  page.on('response', (r) => here(r.url()) && r.status() >= 400
+    && out.push(`request failed: ${r.url().slice(base.length)} `
+    + `answers ${r.status()}`));
+  return out;
+}
+
+/** One width: every check on the page as a visitor meets it. */
+async function checkWidth(browser, base, file, width, d, hrefs) {
+  const ctx = await browser.newContext({ viewport: { width, height: 900 },
+    ...(width < 500 ? { isMobile: true } : {}) });
+  try {
+    const page = await ctx.newPage();
+    const out = watch(page, base);
+    await page.goto(`${base}/${path.basename(file)}`);
+    await page.evaluate(() => document.getAnimations().forEach((a) => {
+      try { a.finish(); } catch { /* an endless animation stays */ } }));
+    await page.waitForTimeout(150);
+    const read = await page.evaluate(readControls, CONTROLS);
+    const traits = await page.evaluate(readTraits);
+    const controls = read.map((c) => ({ ...c, ...traits[c.i] }));
+    const rest = [...controlFaults(controls),
+      ...formFaults(await page.evaluate(readForms), d.handlers),
+      ...await linkFaults(ctx, base, controls, hrefs),
+      ...await tabFaults(page, controls),
+      ...(await page.evaluate(a11yRead)).map((x) => `accessibility: ${x}`)];
+    await page.evaluate(clickAll);
+    await page.waitForTimeout(100);
+    return [...out, ...rest].map((f) => `${width} px: ${f}`);
+  } finally { await ctx.close(); }
+}
+
+/** The faults of one page file; [] when the page works. */
+export async function siteQaFaults(file, d = {}) {
+  const { chromium } = createRequire(import.meta.url)('playwright');
+  const exe = process.env.MARKETING_SITE_CHROMIUM
+    || (fs.existsSync(CHROMIUM) ? CHROMIUM : undefined);
+  const site = await serve(path.dirname(path.resolve(file)));
+  const browser = await chromium.launch({ ...(exe ? { executablePath: exe }
+    : {}), args: ['--no-sandbox'] });
+  const faults = [];
+  const hrefs = new Map();
+  try {
+    for (const width of d.widths ?? QA_WIDTHS)
+      faults.push(...await checkWidth(browser, site.origin, file, width, d,
+        hrefs));
+  } finally { await browser.close(); await site.close(); }
+  return [...new Set(faults)];
+}

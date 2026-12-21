@@ -26,7 +26,7 @@ test('a good ask is not refused', () => {
 test('what cannot be made is refused in words, free', () => {
   const bad = (f) => filmRefusal(f).join(' | ');
   assert.match(bad(null), /film. is/);
-  assert.match(bad({ shots: [] }), /1 to 3 shots/);
+  assert.match(bad({ shots: [] }), /1 to 12 shots/);
   assert.match(bad({ shots: [{ scene: 'a', seconds: 4, line: 'x' }] }),
     /needs `speaker`/);
   assert.match(bad({ ...SPOKEN, shots: [{ scene: 'a', seconds: 4,
@@ -38,8 +38,8 @@ test('what cannot be made is refused in words, free', () => {
   assert.match(bad({ shots: [{ scene: 'a', seconds: 20 }] }),
     /seconds are 2 to 8/);
   assert.match(bad({ shots: [{ scene: 'a' }] }), /names its seconds/);
-  assert.match(bad({ shots: [8, 8].map(() => ({ scene: 'a',
-    seconds: 8 })) }), /16 s at the longest/);
+  assert.match(bad({ shots: Array(8).fill(0).map(() => ({ scene: 'a',
+    seconds: 8 })) }), /64 s at the longest/);
   assert.match(bad({ ...SPOKEN, speaker: { ...SPOKEN.speaker, look:
     'Sheikh Hamdan on a balcony' } }), /real person/);
   assert.match(bad({ ...SPOKEN, dub: 'en' }), /another language/);
@@ -152,6 +152,6 @@ test('an ask the plan refuses makes no call at all', async () => {
   const log = [];
   const r = await makeGenFilm({ w: { film: { shots: [] } },
     plate: Buffer.from('p'), id: 'p2', dir: tmp(), d: fakePorts(log) });
-  assert.match(r.error, /1 to 3 shots/);
+  assert.match(r.error, /1 to 12 shots/);
   assert.deepEqual(log, []);
 });

@@ -63,7 +63,7 @@ export const MOUNTS = {
   'text-glyph': { props: { mode: 'outline' }, bad: { mode: 'glitch' },
     style: 'padding:1rem;font-size:48px',
     inner: '<h2>Roasted on Thursday</h2>' },
-  'text-marks': { props: { mode: 'mark' }, bad: { kind: 'strike' },
+  'text-marks': { props: { mode: 'mark' }, bad: { kind: 'wavy' },
     style: 'padding:1rem',
     inner: '<p>Every bag is <em>roasted on Thursday</em> and shipped '
       + '<em>within a day</em>.</p>' },

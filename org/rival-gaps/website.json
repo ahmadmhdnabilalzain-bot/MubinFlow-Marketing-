@@ -6492,11 +6492,14 @@
     "feeds none."
    ],
    "gap": [
-    "Built, unreached: shader blocks have no pointer option.",
-    "Parity audit 2026-12-21: docs/plan/parity/web-a.md T02."
+    "Closed 2026-12-21: shader blocks take pointer (off, follow,",
+    "hold); built through the order's assemble step and run in",
+    "Chromium; tests: tools/web-shader-pointer.test.mjs.",
+    "Parity audit: docs/plan/parity/web-a.md T02."
    ],
    "unit": "parity-shader-pointer",
-   "status": "open"
+   "status": "closed-with-proof",
+   "proof": "docs/verification/parity-shader-pointer.txt"
   },
   {
    "id": "website.horizonx.parity-t06",
@@ -6626,15 +6629,18 @@
     ]
    },
    "ours": [
-    "tools/svg-to-3d.mjs and vectorise extrude; no block",
-    "takes a mark."
+    "mark-3d extrudes the client's own SVG mark (holes kept)",
+    "and a turning stage shows it (parity-mark-3d)."
    ],
    "gap": [
-    "Built, unreached: no order can place an extruded mark.",
-    "Parity audit 2026-12-21: docs/plan/parity/web-a.md T13."
+    "Closed 2026-12-21: the block bakes the glb through the",
+    "order's assemble step and a stage mounts it; tests:",
+    "tools/web-mark-3d.test.mjs. No bevel: straight walls only.",
+    "Parity audit: docs/plan/parity/web-a.md T13."
    ],
    "unit": "parity-mark-3d",
-   "status": "open"
+   "status": "closed-with-proof",
+   "proof": "docs/verification/parity-mark-3d.txt"
   },
   {
    "id": "website.horizonx.parity-t16",
@@ -6702,15 +6708,19 @@
     ]
    },
    "ours": [
-    "layer-stack supports a video source; the order refuses",
-    "it."
+    "layer-stack takes a video layer of an order file; the page",
+    "plays it muted and looped (parity-stack-layers)."
    ],
    "gap": [
-    "Built, unreached: fill-more.ts refuses a video layer.",
-    "Parity audit 2026-12-21: docs/plan/parity/web-a.md T21b."
+    "Closed 2026-12-21: fill-more places a video layer of a",
+    "file on the order's list; an effect runs over it; built",
+    "through the order's assemble step and run in Chromium;",
+    "tests: tools/web-adapters-markup.test.mjs.",
+    "Parity audit: docs/plan/parity/web-a.md T21b."
    ],
    "unit": "parity-stack-layers",
-   "status": "open"
+   "status": "closed-with-proof",
+   "proof": "docs/verification/parity-stack-layers.txt"
   },
   {
    "id": "website.unicorn-studio.parity-t21c",
@@ -6727,14 +6737,21 @@
     ]
    },
    "ours": [
-    "layer-stack sources are image, video, solid and text."
+    "layer-stack sources are image, video, canvas, solid and",
+    "text; a scene layer is an sdf-solid or env-scene canvas."
    ],
    "gap": [
-    "Missing: a canvas source for a 3D scene. Parity audit",
-    "2026-12-21: docs/plan/parity/web-a.md T21c."
+    "Closed 2026-12-21: source kind canvas, repainted per",
+    "frame; a scene layer takes an effect; built through the",
+    "order's assemble step; the Chromium run uses sdf-solid",
+    "(env-scene is accepted by the build, not run); tests:",
+    "packages/layer-stack/tests/browser.test.ts,",
+    "tools/web-adapters-markup.test.mjs.",
+    "Parity audit: docs/plan/parity/web-a.md T21c."
    ],
    "unit": "parity-stack-layers",
-   "status": "open"
+   "status": "closed-with-proof",
+   "proof": "docs/verification/parity-stack-layers.txt"
   },
   {
    "id": "website.unicorn-studio.parity-t26",
@@ -6751,16 +6768,19 @@
     ]
    },
    "ours": [
-    "depth-relight has point, window and flat; the order has",
-    "one point light."
+    "depth-relight has point, window, tri and flat; the order",
+    "offers point, window or tri with a colour (prop light)."
    ],
    "gap": [
-    "Built, unreached: window light and extra lights are not",
-    "offered. Parity audit 2026-12-21:",
-    "docs/plan/parity/web-a.md T26."
+    "Closed 2026-12-21: the block's light prop reaches the",
+    "window light through the order's build, run in Chromium.",
+    "Tests: tools/web-relight-order.test.mjs,",
+    "packages/depth-relight/tests/tri.test.ts.",
+    "Parity audit: docs/plan/parity/web-a.md T26."
    ],
    "unit": "parity-relight-order",
-   "status": "open"
+   "status": "closed-with-proof",
+   "proof": "docs/verification/parity-relight-order.txt"
   },
   {
    "id": "website.unicorn-studio.parity-t26b",
@@ -6777,14 +6797,21 @@
     ]
    },
    "ours": [
-    "depth-relight lights are point or window."
+    "depth-relight lights are point, window or tri (a cone",
+    "with an angle and a soft edge), in the CPU model and the",
+    "shader."
    ],
    "gap": [
-    "Missing: a tri light kind. Parity audit 2026-12-21:",
-    "docs/plan/parity/web-a.md T26b."
+    "Closed 2026-12-21: the tri light lights inside its cone",
+    "and not outside, matches the shader in Chromium and is",
+    "offered by the order.",
+    "Tests: tools/web-relight-order.test.mjs,",
+    "packages/depth-relight/tests/tri.test.ts.",
+    "Parity audit: docs/plan/parity/web-a.md T26b."
    ],
    "unit": "parity-relight-order",
-   "status": "open"
+   "status": "closed-with-proof",
+   "proof": "docs/verification/parity-relight-order.txt"
   },
   {
    "id": "website.unicorn-studio.parity-t28",
@@ -6801,14 +6828,21 @@
     ]
    },
    "ours": [
-    "depth-relight is built; the order uses a stand-in depth."
+    "depth-relight is built; the build bakes a depth file",
+    "beside the order's picture from the depth port, and the",
+    "page falls back to the stand-in without one."
    ],
    "gap": [
-    "Built, unreached: no depth bake step. Parity audit",
-    "2026-12-21: docs/plan/parity/web-a.md T28."
+    "Closed 2026-12-21 for the build and the page: no real",
+    "model call was made (the lead's pass runs it); the bake is",
+    "proved with a stand-in model.",
+    "Tests: tools/web-relight-order.test.mjs,",
+    "packages/depth-relight/tests/tri.test.ts.",
+    "Parity audit: docs/plan/parity/web-a.md T28."
    ],
    "unit": "parity-relight-order",
-   "status": "open"
+   "status": "closed-with-proof",
+   "proof": "docs/verification/parity-relight-order.txt"
   },
   {
    "id": "website.unicorn-studio.parity-t31b",
@@ -6858,12 +6892,15 @@
     "and switches."
    ],
    "gap": [
-    "Built, unreached: checks.mjs refuses colour and",
-    "variants. Parity audit 2026-12-21:",
-    "docs/plan/parity/web-a.md T33b."
+    "Closed 2026-12-21: scene-variables takes colours, variants,",
+    "a clock and a microphone toggle and drives a shader block;",
+    "built through the order's assemble step and run in",
+    "Chromium; tests: tools/web-scene-bind.test.mjs.",
+    "Parity audit: docs/plan/parity/web-a.md T33b."
    ],
    "unit": "parity-scene-bind",
-   "status": "open"
+   "status": "closed-with-proof",
+   "proof": "docs/verification/parity-scene-bind.txt"
   },
   {
    "id": "website.unicorn-studio.parity-t34b",
@@ -6884,10 +6921,270 @@
     "scene-events has them; the block enum has four kinds."
    ],
    "gap": [
-    "Built, unreached: four of eight kinds are offered.",
-    "Parity audit 2026-12-21: docs/plan/parity/web-a.md T34b."
+    "Closed 2026-12-21: scene-events offers all eight kinds;",
+    "built through the order's assemble step and run in",
+    "Chromium; tests: tools/web-scene-bind.test.mjs.",
+    "Parity audit: docs/plan/parity/web-a.md T34b."
    ],
    "unit": "parity-scene-bind",
+   "status": "closed-with-proof",
+   "proof": "docs/verification/parity-scene-bind.txt"
+  },
+  {
+   "id": "website.igloo.parity-ktx2-reach",
+   "rival": "igloo",
+   "aspect": "capability",
+   "theirBest": {
+    "url": "https://www.igloo.inc",
+    "what": [
+     "KTX2 textures reach an assembled page (I02)"
+    ],
+    "evidence": [
+     "technique I02 in docs/plan/cap-map/web-b.md; parity audit",
+     "docs/plan/parity/web-b.md"
+    ]
+   },
+   "ours": [
+    "Audit 2026-12-21: see docs/plan/parity/web-b.md row I02."
+   ],
+   "gap": [
+    "Open: The loader and block exist, but a page may not carry the",
+    "eval the Basis transcoder needs, so an order serves the plain copy",
+    "(tools/web-ktx2-page.test.mjs). Unit parity-ktx2-reach in",
+    "docs/plan/parity/web-b.md."
+   ],
+   "unit": "parity-ktx2-reach",
+   "status": "open"
+  },
+  {
+   "id": "website.igloo.parity-explode-hover",
+   "rival": "igloo",
+   "aspect": "capability",
+   "theirBest": {
+    "url": "https://www.igloo.inc",
+    "what": [
+     "Cage and per-part hover highlight on the exploded product (I07b)"
+    ],
+    "evidence": [
+     "technique I07b in docs/plan/cap-map/web-b.md; parity audit",
+     "docs/plan/parity/web-b.md"
+    ]
+   },
+   "ours": [
+    "Audit 2026-12-21: see docs/plan/parity/web-b.md row I07b."
+   ],
+   "gap": [
+    "Open: The explode block has no cage or per-part hover;",
+    "docs/verification/cm-b-explode.txt lists them as not built. Unit",
+    "parity-explode-hover in docs/plan/parity/web-b.md."
+   ],
+   "unit": "parity-explode-hover",
+   "status": "open"
+  },
+  {
+   "id": "website.apple.parity-alpha-hevc",
+   "rival": "apple",
+   "aspect": "capability",
+   "theirBest": {
+    "url": "https://www.apple.com/airpods-pro/",
+    "what": [
+     "HEVC alpha .mov made by us (A05b)"
+    ],
+    "evidence": [
+     "technique A05b in docs/plan/cap-map/web-b.md; parity audit",
+     "docs/plan/parity/web-b.md"
+    ]
+   },
+   "ours": [
+    "Audit 2026-12-21: see docs/plan/parity/web-b.md row A05b."
+   ],
+   "gap": [
+    "Open: The mov prop exists but no step makes the file; no encoder",
+    "in the Linux runner. VP9 and the image sequence are the floor.",
+    "Unit parity-alpha-hevc in docs/plan/parity/web-b.md."
+   ],
+   "unit": "parity-alpha-hevc",
+   "status": "open"
+  },
+  {
+   "id": "website.reactbits.parity-marks-strike",
+   "rival": "reactbits",
+   "aspect": "capability",
+   "theirBest": {
+    "url": "https://reactbits.dev",
+    "what": [
+     "Strike mark on text (TX14b)"
+    ],
+    "evidence": [
+     "technique TX14b in docs/plan/cap-map/web-c.md; parity audit",
+     "docs/plan/parity/web-c.md"
+    ]
+   },
+   "ours": [
+    "Audit 2026-12-21: see docs/plan/parity/web-c.md row TX14b."
+   ],
+   "gap": [
+    "Closed 2026-12-21: the mode is in the catalogue, an order",
+    "places it through the real assembler, tools/web-parity-fx.test.mjs",
+    "fails without it, and a live run in Chromium at 1440 and 375,",
+    "normal and reduced motion, is filed in the proof."
+   ],
+   "unit": "parity-marks-strike",
+   "status": "closed-with-proof",
+   "proof": "docs/verification/parity-fx.txt"
+  },
+  {
+   "id": "website.reactbits.parity-bg-glyphs",
+   "rival": "reactbits",
+   "aspect": "capability",
+   "theirBest": {
+    "url": "https://reactbits.dev",
+    "what": [
+     "Glyph-column background (BG07b)"
+    ],
+    "evidence": [
+     "technique BG07b in docs/plan/cap-map/web-c.md; parity audit",
+     "docs/plan/parity/web-c.md"
+    ]
+   },
+   "ours": [
+    "Audit 2026-12-21: see docs/plan/parity/web-c.md row BG07b."
+   ],
+   "gap": [
+    "Open: glyphs.ts is built, not in the bg-retro enum; held out by",
+    "capc-wire. A lead ruling is needed. Unit parity-bg-glyphs in",
+    "docs/plan/parity/web-c.md."
+   ],
+   "unit": "parity-bg-glyphs",
+   "status": "open"
+  },
+  {
+   "id": "website.reactbits.parity-bg-metal",
+   "rival": "reactbits",
+   "aspect": "capability",
+   "theirBest": {
+    "url": "https://reactbits.dev",
+    "what": [
+     "Liquid-metal paint background (BG08b)"
+    ],
+    "evidence": [
+     "technique BG08b in docs/plan/cap-map/web-c.md; parity audit",
+     "docs/plan/parity/web-c.md"
+    ]
+   },
+   "ours": [
+    "Audit 2026-12-21: see docs/plan/parity/web-c.md row BG08b."
+   ],
+   "gap": [
+    "Open: metal-paint.ts is built, not in the bg-liquid enum; it needs",
+    "a mask the order does not supply. Unit parity-bg-metal in",
+    "docs/plan/parity/web-c.md."
+   ],
+   "unit": "parity-bg-metal",
+   "status": "open"
+  },
+  {
+   "id": "website.reactbits.parity-micro-squish",
+   "rival": "reactbits",
+   "aspect": "capability",
+   "theirBest": {
+    "url": "https://reactbits.dev",
+    "what": [
+     "Squish switch and scrub control (CP06b)"
+    ],
+    "evidence": [
+     "technique CP06b in docs/plan/cap-map/web-c.md; parity audit",
+     "docs/plan/parity/web-c.md"
+    ]
+   },
+   "ours": [
+    "Audit 2026-12-21: see docs/plan/parity/web-c.md row CP06b."
+   ],
+   "gap": [
+    "Open: squish.ts and scrub.ts are built, not in the micro-tactile",
+    "enum; held out for want of a script. Unit parity-micro-squish in",
+    "docs/plan/parity/web-c.md."
+   ],
+   "unit": "parity-micro-squish",
+   "status": "open"
+  },
+  {
+   "id": "website.reactbits.parity-paper-peel",
+   "rival": "reactbits",
+   "aspect": "capability",
+   "theirBest": {
+    "url": "https://reactbits.dev",
+    "what": [
+     "Sticker peel (CP11b)"
+    ],
+    "evidence": [
+     "technique CP11b in docs/plan/cap-map/web-c.md; parity audit",
+     "docs/plan/parity/web-c.md"
+    ]
+   },
+   "ours": [
+    "Audit 2026-12-21: see docs/plan/parity/web-c.md row CP11b."
+   ],
+   "gap": [
+    "Closed 2026-12-21: the mode is in the catalogue, an order",
+    "places it through the real assembler, tools/web-parity-peel.test.mjs",
+    "fails without it, and a live run in Chromium at 1440 and 375,",
+    "normal and reduced motion, is filed in the proof."
+   ],
+   "unit": "parity-paper-peel",
+   "status": "closed-with-proof",
+   "proof": "docs/verification/parity-fx.txt"
+  },
+  {
+   "id": "website.overrrides.parity-utils-keys",
+   "rival": "overrrides",
+   "aspect": "capability",
+   "theirBest": {
+    "url": "https://overrrides.com",
+    "what": [
+     "Keyboard shortcuts on a page (CP13b)"
+    ],
+    "evidence": [
+     "technique CP13b in docs/plan/cap-map/web-c.md; parity audit",
+     "docs/plan/parity/web-c.md"
+    ]
+   },
+   "ours": [
+    "Audit 2026-12-21: see docs/plan/parity/web-c.md row CP13b."
+   ],
+   "gap": [
+    "Closed 2026-12-21: the mode is in the catalogue, an order",
+    "places it through the real assembler, tools/web-parity-fx.test.mjs",
+    "fails without it, and a live run in Chromium at 1440 and 375,",
+    "normal and reduced motion, is filed in the proof."
+   ],
+   "unit": "parity-utils-keys",
+   "status": "closed-with-proof",
+   "proof": "docs/verification/parity-fx.txt"
+  },
+  {
+   "id": "website.overrrides.parity-utils-exit",
+   "rival": "overrrides",
+   "aspect": "capability",
+   "theirBest": {
+    "url": "https://overrrides.com",
+    "what": [
+     "Exit prompt after consent (CP13c)"
+    ],
+    "evidence": [
+     "technique CP13c in docs/plan/cap-map/web-c.md; parity audit",
+     "docs/plan/parity/web-c.md"
+    ]
+   },
+   "ours": [
+    "Audit 2026-12-21: see docs/plan/parity/web-c.md row CP13c."
+   ],
+   "gap": [
+    "Open: exit.ts is built, not in the site-utils enum. A lead ruling",
+    "is needed first. Unit parity-utils-exit in",
+    "docs/plan/parity/web-c.md."
+   ],
+   "unit": "parity-utils-exit",
    "status": "open"
   }
  ]

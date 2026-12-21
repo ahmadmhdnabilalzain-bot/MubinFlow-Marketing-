@@ -199,7 +199,7 @@ test('the build maker: dry calls nothing; live keeps a checked page',
     assert.match((await dry({ order, file: f })).message, /dry/);
     assert.deepEqual(log, []);
     const m = makersFor({ live: true, ...loopy(ask),
-      clip: async () => [] })[
+      clip: async () => [], qa: async () => [] })[
       'website-build'];
     const r = await m({ order, file: f, jobNumber: 'j' });
     assert.deepEqual(log, ['claude-sonnet-5-5']);
@@ -214,7 +214,8 @@ test('the build maker refuses a page that fails its checks', async () => {
   const ask = async () => ({ text: '<html><h1>a</h1><h1>b</h1>',
     costUsd: 0.1 });
   const r = await makersFor({ live: true, ...loopy(ask),
-    clip: async () => [] })['website-build']({ order, file: f,
+    clip: async () => [], qa: async () => [] })['website-build']({
+    order, file: f,
     jobNumber: 'j' });
   assert.equal(r.ok, false);
   assert.match(r.message, /no doctype.*not one h1/);
@@ -242,6 +243,38 @@ test('a clipped page gets one repair round, then is dropped', async () => {
   assert.equal(ok.records[0].costUsd, 0.2);
 });
 
+test('fix-site-qa: the QA gate is called and its fault blocks the build',
+  async () => {
+    const f = put(base({ spend: { cap: 3 }, ...PAID }));
+    const order = JSON.parse(fs.readFileSync(f, 'utf8'));
+    const asks = [];
+    const ask = async (r) => { asks.push(r.task.includes('refused'));
+      return { text: PAGE, costUsd: 0.1 }; };
+    const seen = [];
+    const qa = async (file, d) => { seen.push([path.basename(file), d]);
+      return ['390 px: control covered: <button#go> lies under <div>']; };
+    const r = await makersFor({ live: true, ...loopy(ask),
+      clip: async () => [], qa, handlers: ['lead'] })['website-build']({
+      order, file: f, jobNumber: 'j' });
+    assert.equal(r.ok, false);
+    assert.match(r.message, /control covered/);
+    assert.deepEqual(asks, [false, true]);
+    assert.deepEqual(seen, [['index.html', { handlers: ['lead'] }],
+      ['index.html', { handlers: ['lead'] }]]);
+    assert.ok(!fs.existsSync(path.join(path.dirname(f), 'build',
+      'index.html')));
+  });
+
+test('fix-site-qa: the real gate passes the fixture page', async () => {
+  const f = put(base({ spend: { cap: 3 }, ...PAID }));
+  const order = JSON.parse(fs.readFileSync(f, 'utf8'));
+  const ask = async () => ({ text: PAGE, costUsd: 0.1 });
+  const r = await makersFor({ live: true, ...loopy(ask),
+    clip: async () => [] })['website-build']({ order, file: f,
+    jobNumber: 'j' });
+  assert.ok(r.records, JSON.stringify(r));
+});
+
 test('the build maker runs the ui bans: a drawn svg is repaired once',
   async () => {
     const f = put(base({ spend: { cap: 3 }, ...PAID }));
@@ -254,7 +287,7 @@ test('the build maker runs the ui bans: a drawn svg is repaired once',
     const ask = async (r) => { tasks.push(r.task);
       return { text: tasks.length === 1 ? art : PAGE, costUsd: 0.1 }; };
     const m = makersFor({ live: true, ...loopy(ask),
-      clip: async () => [] })[
+      clip: async () => [], qa: async () => [] })[
       'website-build'];
     const r = await m({ order, file: f, jobNumber: 'j' });
     assert.ok(r.records, JSON.stringify(r));
@@ -272,6 +305,7 @@ test('4tc: the build maker gives every build the technical layer', async () => {
   const f = put(base({ spend: { cap: 3 }, ...PAID }));
   const order = JSON.parse(fs.readFileSync(f, 'utf8'));
   const m = makersFor({ live: true, ...loopy(ask), clip: async () => [],
+    qa: async () => [],
     origin: 'https://example.test', now: '2026-12-20' })['website-build'];
   const rec = (await m({ order, file: f, jobNumber: 'j' })).records[0];
   const built = path.resolve(path.dirname(f), rec.buildDir);
@@ -287,7 +321,7 @@ test('4tc: the build maker gives every build the technical layer', async () => {
   assert.match(html, /rel="canonical"/);
   // no address on the order: filed without the layer, so the gate refuses
   const none = makersFor({ live: true, ...loopy(ask),
-    clip: async () => [] })[
+    clip: async () => [], qa: async () => [] })[
     'website-build'];
   const r2 = (await none({ order, file: f, jobNumber: 'j' })).records[0];
   assert.match(r2.layer.skipped, /no site address/);
@@ -305,7 +339,7 @@ test('no domain yet: the page and its description, the hero beside it,'
       files: [hero] }] }));
   const order = JSON.parse(fs.readFileSync(f, 'utf8'));
   const none = makersFor({ live: true, ...loopy(ask),
-    clip: async () => [] })['website-build'];
+    clip: async () => [], qa: async () => [] })['website-build'];
   const rec = (await none({ order, file: f, jobNumber: 'j' })).records[0];
   const built = path.resolve(path.dirname(f), rec.buildDir);
   assert.equal(rec.origin, undefined);
@@ -329,6 +363,7 @@ test('no domain yet: the page and its description, the hero beside it,'
   }
   // with an address, og:image is the hero picture of the order
   const yes = makersFor({ live: true, ...loopy(ask), clip: async () => [],
+    qa: async () => [],
     origin: 'https://example.test', now: '2026-12-20' })['website-build'];
   const r2 = (await yes({ order, file: f, jobNumber: 'j' })).records[0];
   const h2 = fs.readFileSync(path.join(path.resolve(path.dirname(f),
@@ -350,7 +385,8 @@ test('4tm: a page that calls the products CRM or ERP is refused', async () => {
   const ask = async (r) => { asks.push(r.system.includes('Never describe'));
     return { text: bad, costUsd: 0.1 }; };
   const r = await makersFor({ live: true, ...loopy(ask),
-    clip: async () => [] })['website-build']({ order, file: f,
+    clip: async () => [], qa: async () => [] })['website-build']({
+    order, file: f,
     jobNumber: 'j' });
   assert.equal(r.ok, false);
   assert.match(r.message, /4tm/);
@@ -365,7 +401,8 @@ test('the picture and build makers put the guideline text in the task',
     const tasks = [];
     const ask = async (r) => { tasks.push(r.task);
       return { text: PAGE, costUsd: 0.1 }; };
-    await makersFor({ live: true, ask, clip: async () => [] })[
+    await makersFor({ live: true, ask, clip: async () => [],
+      qa: async () => [] })[
       'website-build']({ order, file: f, jobNumber: 'j', guidelines });
     assert.match(tasks[0], /\[DATA guideline g\.md\]/);
     const ask2 = async (r) => { tasks.push(r.task);

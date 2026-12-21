@@ -7,6 +7,7 @@ import { JPG_WIDTHS } from "./jpg";
 import { type LockupName, VARIANTS } from "./types";
 import { AVATARS } from "./social";
 import { COVERS } from "./covers";
+import { mockupPaths } from "./mockups";
 import { IOS_SIZES } from "./app-icons";
 import { WEBP_WIDTHS } from "./webp";
 import { signagePaths } from "./signage";
@@ -62,6 +63,9 @@ export const MATRIX: Row[] = [
     status: "made", paths: (slug) => COVERS.flatMap((c) =>
       ["light", "dark"].map((s) =>
         `social/${slug}-${c.platform}-${c.w}x${c.h}-${s}.png`)) },
+  { id: "mockups", use: "scenes: card, bag, shirt, box",
+    spec: "the logo on four flat scenes, Arabic right to left, PNG",
+    status: "made", paths: (slug) => mockupPaths(slug) },
   { id: "pdf-x3", use: "print", spec: "CMYK, named profile, marked PDF/X-3",
     status: "gs", paths: printed("x3") },
   { id: "pdf-x4", use: "print with transparency",

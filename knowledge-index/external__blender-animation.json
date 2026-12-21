@@ -1,0 +1,28 @@
+{"pack":"external/blender-animation","dirs":[
+ {"dir":"","files":[
+  {"file":
+   "PROVENANCE.md",
+   "hash":"8b19d41f50",
+   "tags":[
+   "skills","file","scripts","read","agents","blender","folder","line"
+  ],"sections":[
+   [1,1,"Provenance: blender-animation"],
+   [15,2,"Vetting"],
+   [32,2,"What was changed, and why"],
+   [36,2,"Where our pack wins"],
+   [42,2,"What was left out"]
+  ]},
+  {"file":
+   "SKILL.md",
+   "hash":"85093d7cde",
+   "tags":[
+   "action","blend","poses","slots","target","blender","check","bake"
+  ],"sections":[
+   [10,1,"Animation, retargeting and clip delivery"],
+   [14,2,"Establish readable motion"],
+   [20,2,"Write keys in Blender 5.x"],
+   [37,2,"Retarget a take"],
+   [48,2,"Bake, loop and export"]
+  ]}
+ ]}
+]}

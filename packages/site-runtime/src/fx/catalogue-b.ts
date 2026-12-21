@@ -44,27 +44,32 @@ export const FX_B: WebBlockDescriptor[] = [
     needs: ["none"] },
   { id: "paper-fx", package: PKG, family: "interact", kind: "mount",
     mount: "mountFlip",
-    what: "A card that flips between two faces, or a card with a " +
-      "perforated stub that tears off.",
+    what: "A card that flips between two faces, a card with a " +
+      "perforated stub that tears off, or a sticker whose corner peels.",
     props: obj({
-      mode: pick("flip", ["flip", "tear"], "Flip or tear"),
+      mode: pick("flip", ["flip", "tear", "corner"],
+        "Flip, tear or a peeling corner"),
       ms: num(600, 200, 1500, "Flip time in ms", "integer"),
       perspective: num(1200, 400, 2400, "Flip depth in px", "integer"),
       perforation: num(0.25, 0.1, 0.5, "Tear: stub share of the width"),
       seed: num(7, 1, 99, "Tear: shape of the torn edge", "integer"),
+      flap: str("#e4e7eb", "Peel: colour of the sticker's back",
+        { pattern: "^#[0-9a-fA-F]{6}$", maxLength: 7 }),
     }),
     budget: { gzipBytes: 3500 },
-    reducedMotion: "The faces swap at once; the stub is removed at once.",
+    reducedMotion: "The faces swap at once; the stub is removed at once; " +
+      "the sticker lies flat.",
     rtl: { supported: true, how: "The flip and the tear start from the end." },
     fallback: "Both faces one under the other, in plain text.",
     needs: ["none"] },
   { id: "site-utils", package: PKG, family: "utility", kind: "mount",
     mount: "mountProgress",
     what: "A small page utility on the mount: a reading progress bar, " +
-      "a header that hides on scroll down, a share button or squircle " +
-      "corners.",
+      "a header that hides on scroll down, a share button, squircle " +
+      "corners or single-key shortcuts that move down, up and to search.",
     props: obj({
-      mode: pick("progress", ["progress", "hide", "share", "squircle"],
+      mode: pick("progress",
+        ["progress", "hide", "share", "squircle", "keys"],
         "Which utility"),
       colour: str("currentColor", "Progress bar colour",
         { pattern: "^(currentColor|#[0-9a-fA-F]{6})$", maxLength: 12 }),
@@ -126,7 +131,8 @@ export const FX_B: WebBlockDescriptor[] = [
       "in, or moves a focus from word to word.",
     props: obj({
       mode: pick("mark", ["mark", "focus"], "Mark phrases or focus words"),
-      kind: pick("highlight", ["highlight", "underline"], "Mark style"),
+      kind: pick("highlight", ["highlight", "underline", "strike"],
+        "Mark style"),
       duration: num(700, 200, 2000, "Mark sweep in ms", "integer"),
       interval: num(1400, 400, 4000, "Focus: ms on each word", "integer"),
       blur: num(3, 0, 8, "Focus: blur of the other words in px"),

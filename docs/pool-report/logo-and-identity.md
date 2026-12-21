@@ -6,32 +6,37 @@ measured.
 
 ## What was upgraded (from git)
 
-104 commits touched the pool's map, scope, cards or door in the last day:
+112 commits touched the pool's map, scope, cards or door in the last day:
+- Merge signage, packaging, naming, seo-weekly, mockup-still, image-look,
+  card-fix; regenerate
+- Build parity-relight-order: tri light, light prop on the order, depth bake
+- Re-ingest the caption-craft note on the merged base
+- Build parity-stack-layers: video and 3D scene layers in a stack, with
+  effects
+- Build parity-mark-3d: a client's SVG mark extruded to a model on a turning
+  stage
 - Build parity-image-look: any of the 84 looks on a picture of the order
 - Build parity-mockup-still: the client's picture printed on a mockup recipe
 - Card fidelity: 65 clauses carried, 41 left under the website digest limit
+- Ingest the reframe note for social-campaigns
+- Add the reframe and beat-cuts craft note, ingested for social-content and
+  social-campaigns
 - Regenerate pool ingests after the merge
-- Serve the pace and export reviews to social content as well
-- Adopt pace review, export review and transition timings
-- Build parity-particle-path: particles form an SVG path of the client's mark
-- Build parity-video-fx-extra: motion blur and CRT on a clip
-- Card fidelity: cards carry the dropped clauses; noise list; supersedes rows
-- Pool checks: card fidelity, superseded rules, token-true door sizes
-- Regenerate after fix-ui-bans-orders
-- Record the proposal-draft pool ingests
+- Parity audit web-b and web-c; strike marks, page keys and sticker corner
+  reach orders
 
 Ingest journal: 15 ingests on 2026-12-20, 2026-12-21.
 
 ## What it includes
 
-3540 sources, 18843 KB.
+3541 sources, 18849 KB.
 
 | segment | sources | size |
 | --- | --- | --- |
 | rules | 28 | 222 KB |
 | craft | 886 | 5943 KB |
 | taste | 140 | 387 KB |
-| studies | 2245 | 10930 KB |
+| studies | 2246 | 10936 KB |
 | review-bar | 207 | 1145 KB |
 | order-steps | 34 | 216 KB |
 
@@ -45,7 +50,7 @@ Ingest journal: 15 ingests on 2026-12-20, 2026-12-21.
 ## Common knowledge copied into it
 
 1776 sources (10532 KB) are common to every service and copied into this one;
-1437 (6775 KB) are shared with some services; 327 (1555 KB) are this service's
+1438 (6781 KB) are shared with some services; 327 (1555 KB) are this service's
 own.
 - docs/standards/judge-standards.md (146 KB)
 - skills/measurement/sources.md (124 KB)
@@ -68,7 +73,7 @@ cached prefix; a seat with a shell may open a segment or read a source.
 | make | 319 KB | 81716 |
 | review | 236 KB | 60474 |
 | plan | 196 KB | 50133 |
-| study | 484 KB | 123951 |
+| study | 484 KB | 123987 |
 | all | 191 KB | 49007 |
 
 - make opens: rules, craft, taste

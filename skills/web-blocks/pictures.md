@@ -58,8 +58,8 @@ Props (JSON):
 
 ## depth-relight
 
-Gives a flat photo depth: pointer depth shift, point and window light
-and shadows cast from a depth map.
+Gives a flat photo depth: pointer depth shift, point, window or cone
+(tri) light and shadows cast from a depth map.
 
 **Package:** `@payroll/marketing-depth-relight`, `mountRelight`
 (mount)
@@ -72,6 +72,15 @@ light.
 
 Props (JSON):
 
+- `light` (string, default `point`): The light: a point, sun through a
+  window, or a cone (tri). values: point, window, tri
+- `angle` (number, default `30`): Tri light: half-width of the cone, in
+  degrees. values: 5 to 85
+- `colour` (string, default `#ffeecc`): Colour of the light, as #rrggbb
+- `lightX` (number, default `0.3`): Point and tri light: across the
+  picture, 0 left to 1 right. values: 0 to 1
+- `lightY` (number, default `0.25`): Point and tri light: down the
+  picture, 0 top to 1 bottom. values: 0 to 1
 - `heightScale` (number, default `0.08`): Relief height in picture widths.
   values: 0 to 0.5
 - `strength` (number, default `0.03`): Depth shift at full pointer, in
@@ -150,6 +159,32 @@ Props (JSON):
   spectral-split-default-look, trace-motion-default-look
 - `strength` (number, default `1`): 0 keeps the picture, 1 is the full
   look. values: 0 to 1
+
+## mark-3d
+
+Extrudes the client's own flat SVG mark into a 3D model, holes kept,
+and shows it turning on a light rig.
+
+**Package:** `@payroll/marketing-vectorise`, `extrudeSvg` (bake)
+**Needs:** picture, model
+**Budget:** 40000 bytes gzip
+**Reduced motion:** The model stays still; the no-script picture
+shows.
+**Right to left:** yes; The stage turns the other way in right-to-left
+pages; the mark itself is never mirrored.
+**No-script fallback:** An <img> of the same SVG with the client's own
+alt text.
+
+Props (JSON):
+
+- `svg` (string, default `mark.svg`): The client's mark: an SVG file of
+  the order made of filled shapes (no text, gradients, masks or filters)
+- `depth` (number, default `0.05`): Thickness of the mark in metres.
+  values: 0.01 to 0.2
+- `pose` (string, default `upright`): upright stands the mark on a plinth;
+  flat lies it on the ground. values: upright, flat
+- `stage` (string, default `post-grade`): The turning stage that shows the
+  model. values: post-grade, atmos-hero
 
 ## mockup-screen-clip
 

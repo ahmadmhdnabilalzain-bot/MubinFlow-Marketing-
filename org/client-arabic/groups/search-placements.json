@@ -1,0 +1,132 @@
+{
+  "en": {
+    "match.food": "food, restaurant, bakery, cafe, coffee, dining, catering",
+    "match.retail": "shop, shops, retail, boutique, store, gifts",
+    "match.health": "health, clinic, dental, medical, wellbeing, pharmacy",
+    "match.beauty": "beauty, salon, spa, wellness, skincare, barber",
+    "match.property": "property, real estate, rental, apartments, villas",
+    "match.education": "school, nursery, tutoring, education, training",
+    "match.hospitality": "hotel, hotels, tourism, resort, stay, tours",
+    "match.automotive": "car, cars, garage, workshop, tyres, automotive",
+    "match.professional": "consultancy, accounting, legal, advisory, agency",
+    "match.trades": "cleaning, plumbing, maintenance, repairs, home services",
+    "match.technology": "software, technology, it support, digital, apps",
+    "match.other": "business, businesses, local, services",
+    "match.uae": "uae, emirates, united arab emirates",
+    "match.roundup": "best, top, favourite, round-up, roundup, where to, guide",
+    "match.directory": "directory, listings, listing, add your business",
+    "match.association": "association, chamber, council, federation, society",
+    "match.spam": "buy links, paid links, link exchange, guest post",
+    "subject.roundup": "A suggestion for \"{title}\": {client}",
+    "subject.directory": "A listing request for {target}: {client}",
+    "subject.association": "A member's note for {target}: {client}",
+    "hello": "Hello {target} team,",
+    "body.roundup": [
+      "I read \"{title}\" and think your readers looking for ",
+      "{sector} in {area} may find {full} useful. If it suits the page, ",
+      "we can send a short description, photographs and a named contact."
+    ],
+    "body.directory": [
+      "I would like to ask how {full} can be listed with ",
+      "{target} under {sector} in {area}. Please tell us what you need ",
+      "from us: a description, photographs, opening hours or a licence ",
+      "number that you check yourselves."
+    ],
+    "body.association": [
+      "I read \"{title}\" and would like to ask how {full}, ",
+      "a business in {sector} in {area}, can take part in the work of ",
+      "{target}. We can send a short description and a named contact."
+    ],
+    "close": [
+      "Thank you for your time. If you would rather not hear from us, ",
+      "tell us and we will not write again."
+    ],
+    "sign": "Kind regards, {client}",
+    "note.unsent": [
+      "Draft only. Nothing is sent until the client says yes to this ",
+      "one target."
+    ],
+    "note.links": [
+      "We never ask for a link in return for a payment or a gift. Any ",
+      "paid or sponsored link must say so in the page's own markup."
+    ],
+    "file.title": "Placements: places that may write about {client}",
+    "file.lead": [
+      "Each place below was read on the date shown. The pitch for it is a ",
+      "draft. Nothing is sent to anyone without your yes for that place."
+    ],
+    "file.read": "Read on {day}",
+    "file.state": "Status: not sent",
+    "file.none": [
+      "No public page was read for this order, so there is no place to ",
+      "pitch yet. Nothing was made up in its place."
+    ],
+    "file.kind.roundup": "A round-up or list",
+    "file.kind.directory": "A directory",
+    "file.kind.association": "An association or chamber"
+  },
+  "ar": {
+    "match.food": "طعام، مطعم، مخبز، مقهى، قهوة، تقديم الطعام",
+    "match.retail": "متجر، متاجر، تجزئة، بوتيك، هدايا",
+    "match.health": "صحة، عيادة، أسنان، طبي، صيدلية",
+    "match.beauty": "تجميل، صالون، سبا، عناية بالبشرة، حلاقة",
+    "match.property": "عقارات، عقار، إيجار، شقق، فلل",
+    "match.education": "مدرسة، حضانة، دروس، تعليم، تدريب",
+    "match.hospitality": "فندق، فنادق، سياحة، منتجع، جولات",
+    "match.automotive": "سيارات، سيارة، ورشة، إطارات",
+    "match.professional": "استشارات، محاسبة، قانوني، وكالة",
+    "match.trades": "تنظيف، سباكة، صيانة، إصلاح، خدمات منزلية",
+    "match.technology": "برمجيات، تقنية، دعم تقني، تطبيقات",
+    "match.other": "أعمال، محلي، خدمات",
+    "match.uae": "الإمارات، دولة الإمارات",
+    "match.roundup": "أفضل، أبرز، قائمة، دليل",
+    "match.directory": "دليل، قوائم، أضف نشاطك",
+    "match.association": "جمعية، غرفة، مجلس، اتحاد",
+    "match.spam": "شراء روابط، روابط مدفوعة، تبادل روابط",
+    "subject.roundup": "اقتراح لصفحة \"{title}\": {client}",
+    "subject.directory": "طلب إدراج لدى {target}: {client}",
+    "subject.association": "رسالة من عضو محتمل إلى {target}: {client}",
+    "hello": "السادة فريق {target}، تحية طيبة،",
+    "body.roundup": [
+      "قرأتُ صفحة \"{title}\" وأرى أن قراءكم الباحثين عن {sector} في ",
+      "{area} قد يجدون {full} مفيدًا. إن ناسب ذلك الصفحة ",
+      "فيسعدنا إرسال وصف قصير وصور وجهة اتصال باسم شخص محدد."
+    ],
+    "body.directory": [
+      "أودّ أن أسأل كيف يمكن إدراج {full} لدى {target} ",
+      "ضمن {sector} في {area}. نرجو إخبارنا بما تحتاجونه منا: وصف ",
+      "أو صور أو ساعات العمل أو رقم رخصة تتحققون منه بأنفسكم."
+    ],
+    "body.association": [
+      "قرأتُ صفحة \"{title}\" وأودّ أن أسأل كيف يمكن لـ{full}، ",
+      "وهو نشاط في {sector} في {area}، أن يشارك في عمل ",
+      "{target}. يمكننا إرسال وصف قصير وجهة اتصال باسم شخص محدد."
+    ],
+    "close": [
+      "شكرًا لوقتكم. وإن فضّلتم ألا تصلكم رسائل منا فأخبرونا ",
+      "ولن نكتب إليكم مرة أخرى."
+    ],
+    "sign": "مع الشكر، {client}",
+    "note.unsent": [
+      "مسودة فقط. لا يُرسل شيء قبل أن توافق على هذه الجهة بعينها."
+    ],
+    "note.links": [
+      "لا نطلب رابطًا مقابل مال أو هدية. وأي رابط مدفوع أو ",
+      "برعاية يجب أن يُذكر ذلك في وسم الصفحة نفسها."
+    ],
+    "file.title": "الجهات التي قد تكتب عن {client}",
+    "file.lead": [
+      "قُرئت كل جهة أدناه في التاريخ المذكور. والرسالة الخاصة بها مسودة. ",
+      "لا يُرسل شيء إلى أحد قبل موافقتك على تلك الجهة."
+    ],
+    "file.read": "قُرئت بتاريخ {day}",
+    "file.state": "الحالة: لم تُرسل",
+    "file.none": [
+      "لم تُقرأ أي صفحة عامة لهذا الطلب، فلا توجد جهة بعد لنراسلها. ",
+      "ولم نختلق شيئًا مكانها."
+    ],
+    "file.kind.roundup": "قائمة أو مقال ترشيحات",
+    "file.kind.directory": "دليل",
+    "file.kind.association": "جمعية أو غرفة"
+  }
+}
