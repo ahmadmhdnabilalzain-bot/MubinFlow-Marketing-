@@ -6,7 +6,8 @@ measured.
 
 ## What was upgraded (from git)
 
-195 commits touched the pool's map, scope, cards or door in the last day:
+196 commits touched the pool's map, scope, cards or door in the last day:
+- Survey ten repositories; three ingests; scroll-kit address-bar fix
 - Handover for the owner's account switch; chat record of 20-21 December
 - Record 4xx: no spend cap stops a run; repair and resume, no blind reruns
 - Record 4xw: own-site cap USD 70, council repair pass
@@ -21,7 +22,6 @@ measured.
   peel default grey, scene layers only when asked
 - Round 2: wrapLines keeps CSS strings whole; ledger-map; packs; fonts preload
   400 only; type errors
-- Regenerate after w-web-fix-site; lab rebuild re-run
 
 Ingest journal: 179 ingests on 2026-12-20, 2026-12-21.
 

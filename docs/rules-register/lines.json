@@ -41607,6 +41607,38 @@
    ]
   },
   {
+   "id": "org/pool-ingests.json:23560",
+   "file": "org/pool-ingests.json",
+   "line": 23560,
+   "words": [
+    "\"file\": ",
+    "\"skills/web-developer/frameworks/never-ship-may-bend.md\","
+   ],
+   "kinds": "all",
+   "check": "review",
+   "reasonKey": "guidance",
+   "reason": [
+    "guidance to an agent: the door hands it over (tested), and ",
+    "whether the work obeys it is judged by the reviewers"
+   ]
+  },
+  {
+   "id": "org/pool-ingests.json:23560",
+   "file": "org/pool-ingests.json",
+   "line": 23560,
+   "words": [
+    "\"file\": ",
+    "\"skills/web-developer/frameworks/never-ship-may-bend.md\","
+   ],
+   "kinds": "all",
+   "check": "review",
+   "reasonKey": "guidance",
+   "reason": [
+    "guidance to an agent: the door hands it over (tested), and ",
+    "whether the work obeys it is judged by the reviewers"
+   ]
+  },
+  {
    "id": "org/pool-rule-scope.json:4",
    "file": "org/pool-rule-scope.json",
    "line": 4,
@@ -42433,9 +42465,9 @@
    ]
   },
   {
-   "id": "org/video-paths.json:262",
+   "id": "org/video-paths.json:267",
    "file": "org/video-paths.json",
-   "line": 262,
+   "line": 267,
    "words": [
     "\"why\": \"used for a still; the viewer refuses a film (4ox)\""
    ],
@@ -42446,9 +42478,9 @@
    ]
   },
   {
-   "id": "org/video-paths.json:267",
+   "id": "org/video-paths.json:272",
    "file": "org/video-paths.json",
-   "line": 267,
+   "line": 272,
    "words": [
     "\"why\": \"exports only; the viewer refuses a film (4ox)\""
    ],
@@ -42459,9 +42491,9 @@
    ]
   },
   {
-   "id": "org/video-paths.json:347",
+   "id": "org/video-paths.json:352",
    "file": "org/video-paths.json",
-   "line": 347,
+   "line": 352,
    "words": [
     "\"why\": \"the creative director reads paths and measures, ",
     "never the bytes\""

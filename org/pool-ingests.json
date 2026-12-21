@@ -24684,8 +24684,8 @@
    ]
   },
   {
-   "file": "skills/judge-standards/reference-notes.md",
-   "sha": "96dc8011952239ee",
+   "file": "docs/standards/judge-standards.md",
+   "sha": "d696adc2f9d94247",
    "service": "common",
    "segment": "review-bar",
    "date": "2026-12-21",
@@ -24720,8 +24720,8 @@
    "prefixChanged": []
   },
   {
-   "file": "docs/standards/judge-standards.md",
-   "sha": "d696adc2f9d94247",
+   "file": "skills/judge-standards/reference-notes.md",
+   "sha": "96dc8011952239ee",
    "service": "common",
    "segment": "review-bar",
    "date": "2026-12-21",

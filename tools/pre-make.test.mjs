@@ -243,7 +243,7 @@ test('planted: only tests open the gate in code (4tr)', () => {
   const bad = [];
   const walk = (d) => {
     for (const e of fs.readdirSync(d, { withFileTypes: true })) {
-      if (['node_modules', '.git', '.next', 'jobs'].includes(e.name)) continue;
+      if (['node_modules', '.git', 'jobs', '.next'].includes(e.name)) continue;
       const p = path.join(d, e.name);
       if (e.isDirectory()) { walk(p); continue; }
       if (!/\.(mjs|ts|js)$/.test(e.name)) continue;

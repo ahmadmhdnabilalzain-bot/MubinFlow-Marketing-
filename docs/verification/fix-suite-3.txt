@@ -1,0 +1,45 @@
+FIX-SUITE-3 final report (branch claude/fix-suite-3)
+
+State at the last runs
+- tools suite: 6451 tests, 6441 pass. Failing: 4t (61 unassessed packs
+  against 60; stays open until go-live by ruling). The pre-make gate scan
+  failure was fixed afterwards (it read apps/web/.next build output).
+- apps/web vitest: 1059 of 1059. tsc clean in apps/web and host-prod.
+- packages/contract vitest: 3800 of 3800.
+- Merge the integration branch, then run gen, build-pool,
+  ingest-generated, ingest-check, rules-register build before a push.
+
+Cause per fix, slice 9 (web)
+- bundle-imports x3: server/social-capacity.ts imported worker-service
+  by value; renamed social-capacity-node.ts (Node-loaded).
+- client-numbers: film-upload.tsx used toFixed; now num(locale) and a
+  locale prop passed by the set-up Files step.
+- e2e journeys (set-up, Arabic): the film file input was 1px wider than
+  its column; input is w-full min-w-0.
+- e2e rtl /sign-up x2: the honeypot sat at left:-10000px, which makes an
+  RTL page scroll sideways; now clipped in place.
+- e2e launch-walk social-content: 4wm made the first publishing day
+  required; the walk fills the form's earliest day.
+- sign-orders (unit and e2e) and sign-brief-arabic: they copied the live
+  order; they now copy jobs/fixtures/site-order-awaiting-brief.
+- social-view: since 4wm the month is one preview entry linking
+  /client/month/o1; the Arabic of a held line is the English (4wa).
+- tsc @payroll/marketing-piece-make: only the workspace link was
+  missing; pnpm install --frozen-lockfile restores it. No code change.
+- contract marketing-floor-all: group category-rivals (kinds []) in
+  org/reference-floor.json holds the 59 rival accounts as references;
+  they judge no kind. judge-standards and reference-notes grew 255
+  lines each and were re-ingested (common/review-bar).
+
+Earlier slices (summary)
+- Stub live scripts: the draft QA pass leaves picture faults to the
+  final-site read; block-mount pictures are exempt from srcset.
+- App error and maintenance lines are held English lines (4wa) pinned
+  in org/client-arabic/held-list.json.
+- Arabic scope, dictionary, gen-loop, option, month, frame lists, the
+  true-peak claim, marketing prefix, frozen owner fixture, Zernio v2
+  test reads, dense start check, WEB-10 test name.
+
+Still open (not mine)
+- 4t by ruling. lab/cap/web-orders ui-bans go to W-WEB-FIX-SITE.
+- No test was skipped, weakened or given an exemption to pass.
