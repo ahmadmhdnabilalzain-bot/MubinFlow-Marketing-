@@ -616,92 +616,92 @@
  },
  "segments": {
   "website/studies": {
-   "files": 2747,
-   "bytes": 14602437
+   "files": 2744,
+   "bytes": 14591742
   },
   "logo-and-identity/studies": {
    "files": 2245,
-   "bytes": 11195212
+   "bytes": 11192240
   },
   "social-content/studies": {
-   "files": 2498,
-   "bytes": 12770352
+   "files": 2500,
+   "bytes": 12775823
   },
   "social-campaigns/studies": {
-   "files": 2671,
-   "bytes": 13727534
+   "files": 2673,
+   "bytes": 13741880
   },
   "website/order-steps": {
-   "files": 49,
-   "bytes": 409512
+   "files": 60,
+   "bytes": 404676
   },
   "logo-and-identity/order-steps": {
    "files": 34,
-   "bytes": 290451
+   "bytes": 218619
   },
   "social-content/order-steps": {
    "files": 48,
-   "bytes": 412104
+   "bytes": 342825
   },
   "seo-geo/order-steps": {
    "files": 21,
-   "bytes": 209753
+   "bytes": 136926
   },
   "social-campaigns/order-steps": {
    "files": 44,
-   "bytes": 351213
+   "bytes": 280740
   },
   "ugc-photo-video/order-steps": {
    "files": 36,
-   "bytes": 308906
-  },
-  "social-content/craft": {
-   "files": 1559,
-   "bytes": 10288203
-  },
-  "social-campaigns/craft": {
-   "files": 1641,
-   "bytes": 10862266
+   "bytes": 238666
   },
   "website/craft": {
    "files": 1682,
-   "bytes": 11006672
+   "bytes": 10985868
   },
   "logo-and-identity/craft": {
    "files": 886,
-   "bytes": 6085844
+   "bytes": 6085988
+  },
+  "social-content/craft": {
+   "files": 1558,
+   "bytes": 10282052
   },
   "seo-geo/craft": {
-   "files": 948,
-   "bytes": 6588927
+   "files": 950,
+   "bytes": 6592361
+  },
+  "social-campaigns/craft": {
+   "files": 1642,
+   "bytes": 10859405
   },
   "ugc-photo-video/craft": {
    "files": 1469,
-   "bytes": 9959605
+   "bytes": 9959749
   },
   "ugc-photo-video/studies": {
-   "files": 981,
-   "bytes": 5493259
+   "files": 983,
+   "bytes": 5498730
   },
   "seo-geo/studies": {
-   "files": 828,
-   "bytes": 4552250
+   "files": 829,
+   "bytes": 4555573
   },
   "website/rules": {
    "files": 30,
-   "bytes": 268743
+   "bytes": 273734
   },
   "social-content/rules": {
    "files": 30,
-   "bytes": 240689
+   "bytes": 240872
   },
   "seo-geo/rules": {
    "files": 25,
-   "bytes": 194065
+   "bytes": 194248
   },
   "social-campaigns/rules": {
    "files": 28,
-   "bytes": 213699
+   "bytes": 213882
   },
   "website/review-bar": {
    "files": 238,
@@ -729,11 +729,11 @@
   },
   "logo-and-identity/rules": {
    "files": 28,
-   "bytes": 227652
+   "bytes": 227835
   },
   "ugc-photo-video/rules": {
    "files": 26,
-   "bytes": 191860
+   "bytes": 192043
   },
   "website/taste": {
    "files": 93,
@@ -10786,19 +10786,10 @@
      "Generated from LEDGER.md by tools/build-pool.mj...",
      "8da9c67b1a824709",
      "order-steps",
-     81177
+     13162
     ]
    },
    "references": {
-    "ad-captions": {
-     "captions-craft.md": [
-      "Playbook: timed captions for a reel or a story",
-      "Use when a UAE client's video carries speech an...",
-      "408b30333a0c5c37",
-      "studies",
-      6295
-     ]
-    },
     "common": {
      "rv-k-roi-wording.md": [
       "Results wording for a small UAE client",
@@ -11518,23 +11509,23 @@
     "product-policy-5.md": [
      "The product policy map, part 5",
      "Contact a client or regulator",
-     "8ecef1d73cef77a1",
+     "e7c64b0e9ee52dc2",
      "rules",
-     8911
+     8927
     ],
     "product-policy-6.md": [
      "The product policy map, part 6",
      "Row: qa-report needs landing-page-spec (signed-...",
-     "708f539a56dde054",
+     "771fdcc0eaf856c9",
      "rules",
-     9930
+     9936
     ],
     "product-policy-7.md": [
      "The product policy map, part 7",
      "Row: video-brief needs arabic-brand-sheet (sign...",
-     "60e8018c72f322cb",
+     "4a211cc63f2c85f6",
      "rules",
-     8533
+     8551
     ],
     "product-policy-8.md": [
      "The product policy map, part 8",
@@ -11546,9 +11537,9 @@
     "product-policy-9.md": [
      "The product policy map, part 9",
      "Service: website. Cadence: once.",
-     "e1a05f6d93dc7c93",
+     "a2c35e3abc294674",
      "rules",
-     3306
+     3449
     ],
     "product-policy.md": [
      "The product policy map",
@@ -12045,9 +12036,9 @@
      "request-routing-tharwa.md": [
       "Where a request goes: scope and dates (`request...",
       "Sender: Hessa, managing partner. Date: 2026-10-...",
-      "c13b32b1a639f0a4",
-      "studies",
-      2305
+      "ea1bf7617c67bbc8",
+      "order-steps",
+      2311
      ],
      "roster-review-basma.md": [
       "Example: Basma Home, a new chief reviews the ro...",
@@ -12059,9 +12050,9 @@
      "work-request-rimal.md": [
       "Client request turned into an internal brief (`...",
       "Sender: Layla, founder. Date: 2026-10-21. Chann...",
-      "1f4b5d9e291d3745",
-      "studies",
-      2942
+      "a41a2a8862976d7f",
+      "order-steps",
+      2948
      ]
     },
     "frameworks": {
@@ -12687,9 +12678,9 @@
      "request-routing.md": [
       "Template: request-routing",
       "Where a client request goes, with no price (4qy...",
-      "b5ace92bc24ddba3",
-      "craft",
-      2846
+      "69c68dcceb2d538f",
+      "order-steps",
+      2852
      ],
      "website-brief.md": [
       "Template: website-brief",
@@ -12708,9 +12699,9 @@
      "work-request.md": [
       "Template: work-request",
       "A client request turned into an internal brief,...",
-      "c729360ae85c2518",
-      "craft",
-      2321
+      "f59c2f3abfcf9af5",
+      "order-steps",
+      2327
      ]
     },
     "tools.md": [
@@ -15320,10 +15311,10 @@
      ],
      "sahaab-client-brief.md": [
       "Client brief (`client-brief`)",
-      "answers; `proposal` v1, as the clinic came by one",
-      "f7588712880c1c2a",
-      "studies",
-      10176
+      "answers; `proposal-draft` v1, as the clinic cam...",
+      "140f1200d7072774",
+      "order-steps",
+      10182
      ],
      "takeover-worked.md": [
       "Example: takeover baseline for Rumman Pet Suppl...",
@@ -15842,9 +15833,9 @@
      "write-client-brief.md": [
       "Playbook: write the client brief",
       "Trigger: the intake is read and its questions l...",
-      "3b7b02ce991a15ca",
-      "craft",
-      8022
+      "54fb9f7abc3c11bb",
+      "order-steps",
+      8028
      ]
     },
     "sources.md": [
@@ -15865,9 +15856,9 @@
      "client-brief.md": [
       "Client brief (`client-brief`)",
       "Producer: client-onboarding. A line marked Opti...",
-      "b1d4cf17cfa6008b",
-      "craft",
-      9327
+      "7ae6dfc7c5123911",
+      "order-steps",
+      9333
      ],
      "onboarding-pack.md": [
       "Onboarding pack (`onboarding-pack`)",
@@ -23565,6 +23556,38 @@
       4988
      ]
     },
+    "cro": {
+     "PROVENANCE.md": [
+      "Provenance: cro",
+      "Every other line is as published, read to its e...",
+      "c184b6479a84ba24",
+      "craft",
+      2321
+     ],
+     "SKILL.md": [
+      "Conversion Rate Optimization (CRO)",
+      "You are a conversion rate optimization expert....",
+      "f9395dc5fc682fa1",
+      "craft",
+      7215
+     ],
+     "references": {
+      "form.md": [
+       "Form CRO",
+       "You are an expert in form optimization. Your go...",
+       "8116d9efcd8c0bc4",
+       "studies",
+       11023
+      ],
+      "screen-simplification.md": [
+       "Screen Simplification",
+       "Use this when the user asks to simplify an exis...",
+       "a6004d76d56a28d5",
+       "studies",
+       2148
+      ]
+     }
+    },
     "explainer-default": {
      "PROVENANCE.md": [
       "Provenance: explainer-default",
@@ -23779,6 +23802,22 @@
       ]
      }
     },
+    "risk-assessment": {
+     "PROVENANCE.md": [
+      "Provenance: risk-assessment",
+      "Every other line is as published, read to its e...",
+      "6d97e4327368cf57",
+      "craft",
+      825
+     ],
+     "SKILL.md": [
+      "Risk Assessment",
+      "Systematically identify, assess, and plan mitig...",
+      "82e29810a762c396",
+      "craft",
+      1630
+     ]
+    },
     "sound-effects": {
      "LICENSES.md": [
       "Licences",
@@ -23800,6 +23839,22 @@
       "e621636ef2dcd0be",
       "craft",
       9723
+     ]
+    },
+    "status-report": {
+     "PROVENANCE.md": [
+      "Provenance: status-report",
+      "Every other line is as published, read to its e...",
+      "8c34ac08fccae7ef",
+      "craft",
+      1105
+     ],
+     "SKILL.md": [
+      "/status-report",
+      "Generate a polished status report for leadershi...",
+      "8af8835874ccf29d",
+      "craft",
+      2185
      ]
     }
    },
@@ -28883,9 +28938,9 @@
     "SKILL.md": [
      "Managing Director",
      "You own the agency's direction, money and stand...",
-     "7ef0a9fa5b9a18d9",
-     "craft",
-     14673
+     "3429ce8800b8e290",
+     "order-steps",
+     14811
     ],
     "checklists": {
      "monthly-review-checks.md": [
@@ -28959,6 +29014,13 @@
       "1385c50b49d3c8f2",
       "studies",
       1850
+     ],
+     "draft-tharwa.md": [
+      "Proposal draft (`proposal-draft`)",
+      "Goal: 25 qualified leads a month (a company wit...",
+      "9ada50ef0068560e",
+      "order-steps",
+      3305
      ],
      "field-work-signoff-case.md": [
       "Example: sign-off of a plan with field work (in...",
@@ -29576,12 +29638,19 @@
       "craft",
       3273
      ],
+     "proposal-draft.md": [
+      "Template: proposal draft",
+      "Artifact `proposal-draft`. Producer: Managing D...",
+      "2217ba1779edfb5b",
+      "order-steps",
+      1890
+     ],
      "proposal.md": [
       "Template: proposal",
-      "Artifact `proposal`. Producer: Managing Directo...",
-      "6f14a674abb53631",
-      "craft",
-      5046
+      "Artifact `proposal`, the costed one that goes t...",
+      "017a43f449444bba",
+      "order-steps",
+      5192
      ]
     },
     "tools.md": [
@@ -43620,9 +43689,9 @@
     "SKILL.md": [
      "Web blocks",
      "Generated from the `WEB_BLOCKS` of each package...",
-     "cb31606f3d452ea8",
+     "f27ddb9a4e028f00",
      "craft",
-     2777
+     2902
     ],
     "background.md": [
      "Web blocks: background",
@@ -43648,9 +43717,9 @@
     "interact.md": [
      "Web blocks: interact",
      "Generated by `npm run gen`. Do not edit by hand.",
-     "b83408f2fd3b7af2",
+     "59a2935480a3fdba",
      "craft",
-     5971
+     6139
     ],
     "layers.md": [
      "Web blocks: layers",
@@ -43676,37 +43745,44 @@
     "pictures.md": [
      "Web blocks: pictures",
      "Generated by `npm run gen`. Do not edit by hand.",
-     "51b89c37be04ffa9",
+     "82e7bca434c6e713",
      "craft",
-     7863
+     7899
     ],
     "placeable.md": [
      "Web page build: the gates and the blocks",
      "Generated by `npm run gen` from the block catal...",
-     "47750de5c02e0367",
+     "177d69434cf87352",
      "rules",
-     30754
+     35562
     ],
     "scene.md": [
      "Web blocks: scene",
      "Generated by `npm run gen`. Do not edit by hand.",
-     "265dab6756f14fad",
+     "f6c646259bcaf3ef",
      "craft",
-     12277
+     12368
     ],
     "scroll.md": [
      "Web blocks: scroll",
      "Generated by `npm run gen`. Do not edit by hand.",
-     "033d059a03381db4",
+     "8cc5072a31b364ae",
      "craft",
-     1488
+     2146
     ],
     "shaders.md": [
      "Web blocks: shaders",
      "Generated by `npm run gen`. Do not edit by hand.",
-     "ad754a89c553e057",
+     "e0f38bc955ebe680",
      "craft",
-     10385
+     15578
+    ],
+    "style.md": [
+     "Web blocks: style",
+     "Generated by `npm run gen`. Do not edit by hand.",
+     "a6a0d79477fd83a9",
+     "craft",
+     851
     ],
     "text.md": [
      "Web blocks: text",
@@ -43718,9 +43794,9 @@
     "type.md": [
      "Web blocks: type",
      "Generated by `npm run gen`. Do not edit by hand.",
-     "9afa44bffd58828f",
+     "62d4c56099698d9c",
      "craft",
-     1968
+     2138
     ],
     "ui.md": [
      "Web blocks: ui",

@@ -74,8 +74,7 @@ test('refuses in words: unknown id, schema, fallback, bake, no adapter',
     assert.match(await say(mount('video-fx-clip')), /must be a file of/);
     assert.match(await say(mount('embed-target')),
       /must be a file of this order/);
-    assert.match(await say(mount('ar-viewer')), /cannot be placed/);
-    assert.match(await say(mount('msdf-text')), /cannot be placed/);
+    assert.match(await say(mount('ar-viewer')), /must be a file of/);
     assert.match(await say('<div data-mf-block="fluid-ink"><p>x'),
       /never closed/);
   });
@@ -202,7 +201,7 @@ test('the order\'s files reach the maker as data; the block list does '
   + 'not (it is in the system text)', () => {
   const s = summaryOf();
   assert.match(s, /- fluid-ink: .*props: sim:integer=192/);
-  assert.ok(!/ar-viewer/.test(s));
+  assert.ok(/- ar-viewer:/.test(s));
   assert.ok(/alpha-loop/.test(s));
   const n = fileNotes(['assets/a.glb']);
   assert.match(n, /assets\/a\.glb/);

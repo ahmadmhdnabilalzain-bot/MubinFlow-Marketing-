@@ -2,7 +2,7 @@
 
 ## START HERE (lead, 20 December 2026: new account)
 
-Updated: 2026-12-21T06:05Z
+Updated: 2026-12-21T07:28Z
 
 Rule 4uw: the lead pushes this file at least every 30 minutes while
 work runs. Live state is in "Running now" below. Rule 4ux: when load
@@ -13,6 +13,51 @@ Integration branch is now `claude/magical-wright-yhgtbn` (it holds all
 of `claude/keen-hawking-l3f8cw`). Older state is in
 `docs/history/handover-archive.md`.
 
+- 07:33: parity-web-a merged (docs/plan/parity/web-a.md; 2 units
+  built and closed: video-fx-extra, particle-path). Six more workers:
+  chain C (scene-bind then shader-pointer), stack-layers, and chain D
+  in parallel (image-look, mockup-still, mark-3d, relight-order; they
+  append to web-bake-blocks.mjs and web-notes.mjs, resolve at merge).
+  Chain E (cursor, fx, scroll blocks) starts after D merges. 24 running.
+- 07:30: parity-static audit merged (docs/plan/parity/social-static.md,
+  other-services.md; 13 open rows). Social static: no build gap. Ten
+  build workers started (branches claude/gap-parity-*): geo-files,
+  logo-mockups, logo-packaging, logo-signage, logo-naming, seo-themes,
+  seo-weekly, seo-placements, ads-forecast, seo-checks (S19-S21).
+  Logo units each add one line to brand-kit kit-extra.ts: resolve at
+  merge. Not started (owner calls): wallet pass, live shopping, PR,
+  follower growth, live AI-engine asks, interiors scope. 19 running.
+- 07:28: integration at ca2e00eca. Merged and accepted 13 more
+  (records in org/acceptance): fix-studio-rendered (554 rendered tests
+  pass with MARKETING_STUDIO_CHROMIUM set and `pnpm --filter
+  @payroll/marketing-studio assets`), fix-ui-bans-orders (0 breaches,
+  no exemptions; runtimes ship no three.js shape classes),
+  gap-lib-pick (concept names element, style and look families),
+  w-pool-checks (audit checks 11 card fidelity, 12 superseded rules,
+  token-true check 8). Pool audit --full: all PASS but check 5 (2
+  items, FIX-SUITE-3). Lead merge fix: duplicate client-group keys.
+  Running (12): FIX-SUITE-3, W-CARD-FIX (71 cards drop 111 clauses),
+  parity-web-a, parity-web-bc, parity-video, parity-static (brief
+  docs/briefs/w-parity-audit.md: re-verify the cap maps, track and
+  build what is truly missing), W-CAPTIONS, W-REFRAME,
+  W-CINETIC-ADOPT, W-BLENDER-ADOPT. Merge tree: worktree
+  scratchpad/wt-int; scripts m1.sh, mres.py, jmerge.py (3-way JSON).
+- 07:02: integration at 603ea768c. Merged and accepted gap-lib-3d,
+  gap-depth-relight, gap-cursors, gap-ban-fit-a (org/acceptance).
+  Merged (checks re-run, acceptance records to follow): gap-web-reach,
+  gap-lib-style, w-talent-signup, w-skills-adopt, w-launch-walk,
+  w-blender-survey, w-fable-pool (per-service doors switched; split
+  won 5/6 A/B; warm cache >= 90% on 10/11), fix-proposal-cost,
+  w-studies, and the 27-failure fixer (prompt-cache cost tests pass
+  again; gen-models carried by pointer). Full tools suite before the
+  last merges: 5720 pass, 23 fail; 19 left, all given to FIX-SUITE-3.
+  Running: FIX-SUITE-3, FIX-UI-BANS-ORDERS (told: no exemptions, remove
+  the banned three.js classes), FIX-STUDIO-RENDERED, gap-lib-pick part
+  c (style and look kinds), W-BLENDER-ADOPT (proofs run on RunPod:
+  owner says Blender lives there), W-CINETIC-ADOPT, W-POOL-CHECKS
+  (Fable plan items 6-8), W-CAPTIONS, W-REFRAME. Talent sign-up needs a
+  real e-mail provider before launch. 4t needs a paid graded run of
+  skills/social-design after green.
 - 06:05: merged and accepted gap-video-voice (t36 closed), gap-video-
   measure (lip sync and face drift closed; host needs libegl1 and
   libgles2), gap-lib-ui (4 to 20 families; orders reach them only

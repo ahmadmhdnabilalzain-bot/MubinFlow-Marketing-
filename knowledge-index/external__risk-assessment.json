@@ -1,0 +1,29 @@
+{"pack":"external/risk-assessment","dirs":[
+ {"dir":"","files":[
+  {"file":
+   "PROVENANCE.md",
+   "hash":"4a2b95a5b3",
+   "tags":[
+   "file","nothing","published","anthropics","every","https",
+   "knowledge-work-plugins","licence"
+  ],"sections":[
+   [1,1,"Provenance: risk-assessment"],
+   [9,2,"What was changed, and why"],
+   [13,2,"What was left out"],
+   [17,2,"The rest"]
+  ]},
+  {"file":
+   "SKILL.md",
+   "hash":"af09a37328",
+   "tags":[
+   "risks","medium","high","impact","likelihood","mitigations",
+   "assessment","operational"
+  ],"sections":[
+   [6,1,"Risk Assessment"],
+   [10,2,"Risk Assessment Matrix"],
+   [18,2,"Risk Categories"],
+   [27,2,"Risk Register Format"],
+   [38,2,"Output"]
+  ]}
+ ]}
+]}

@@ -3,7 +3,8 @@
 // packages/site-editor derives (colour, range, toggle, select, text),
 // so the editor can show these shaders with no new code.
 export type MarketingShaderFamily = "sky" | "aurora" | "water"
-  | "fabric" | "vortex" | "light" | "pattern" | "solid";
+  | "fabric" | "vortex" | "light" | "pattern" | "solid" | "particles"
+  | "lines" | "ripples" | "waves";
 
 /** A shader's own slider: read in GLSL as `u_x`. */
 export type MarketingShaderExtra = { key: string; label: string;

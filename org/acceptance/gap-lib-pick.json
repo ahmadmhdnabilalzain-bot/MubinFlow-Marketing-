@@ -1,0 +1,20 @@
+{
+  "unit": "GAP-LIB-PICK",
+  "branch": "claude/gap-lib-pick",
+  "sha": "e5f02a42",
+  "date": "2026-12-21",
+  "ledger": [
+    "4vy"
+  ],
+  "checks": [
+    {
+      "cmd": "targeted tests, tsc, pool audit --full",
+      "output": "org/acceptance/runs/batch-0725-tests.txt"
+    }
+  ],
+  "live": "docs/verification/gap-lib-pick/output.txt",
+  "visual": true,
+  "review": "lead 2026-12-21: re-ran checks; merged; not judged (4tr)",
+  "gaps": [],
+  "status": "done"
+}

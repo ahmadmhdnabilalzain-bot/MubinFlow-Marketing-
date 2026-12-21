@@ -1,5 +1,5 @@
-// The three moves that need the frames before this one: a slit scan
-// through time, a motion trail and tape ghosting.
+// The moves that need the frames before this one: a slit scan through
+// time, a motion trail, tape ghosting and a shutter blur.
 import {
   marketingRaster, type MarketingRaster,
 } from '@payroll/marketing-image-effects';
@@ -75,6 +75,29 @@ export function tapeGhost(now: MarketingRaster, last: MarketingRaster,
       }
       out.data[i + 3] = now.data[i + 3] ?? 1;
     }
+  }
+  return out;
+}
+
+/** Motion blur: the frame blended with the `frames` before it, newest
+ * heaviest, as a camera shutter held open would. A still picture comes
+ * out unchanged, because the blend of equal frames is the frame. */
+export function shutterBlur(h: FrameHistory, frames: number):
+  MarketingRaster {
+  const n = Math.max(1, Math.min(Math.round(frames), h.size));
+  const now = h.get(0);
+  const out = marketingRaster(now.width, now.height);
+  let total = 0;
+  for (let k = 0; k < n; k++) {
+    const w = n - k;
+    total += w;
+    const src = h.get(k).data;
+    for (let i = 0; i < out.data.length; i++) {
+      out.data[i] = (out.data[i] ?? 0) + (src[i] ?? 0) * w;
+    }
+  }
+  for (let i = 0; i < out.data.length; i++) {
+    out.data[i] = (out.data[i] ?? 0) / total;
   }
   return out;
 }

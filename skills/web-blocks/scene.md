@@ -191,6 +191,8 @@ Props (JSON):
 - `align` (string, default `start`): Line alignment. values: start,
   center, end
 - `colour` (string, default `#ffffff`): Text colour
+- `font` (string, default ``): A .ttf or .otf file of the order; empty is
+  the brand font
 
 ## portal-scene
 
@@ -258,7 +260,7 @@ Props (JSON):
   torus, gem, blob, star, link, ribbon
 - `material` (string, default `clay`): The material setting. values: clay,
   lacquer, metal, glass, matcap
-- `colour0` (string, default `#10151c`): The colour0 setting
+- `colour0` (string, default `#111111`): The colour0 setting
 - `colour1` (string, default `#2b3fff`): The colour1 setting
 - `colour2` (string, default `#7d8cff`): The colour2 setting
 - `colour3` (string, default `#f7c948`): The colour3 setting

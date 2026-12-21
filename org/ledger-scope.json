@@ -10,9 +10,11 @@
   "an entry here before it can be ingested (4uv).",
   "`active` switches the doors to the cards: false until the",
   "live A/B (tools/door-ab.mjs run --split) passes; then",
-  "node tools/door-split.mjs switch."
+  "node tools/door-split.mjs switch.",
+  "`more` gives an id further cards (same form) for the sub-rules of a",
+  "long entry that one card cannot hold."
  ],
- "active": false,
+ "active": true,
  "scope": {
   "1a": "lead",
   "1b": "lead",
@@ -322,8 +324,12 @@
   "4hv": [
    "logo-and-identity"
   ],
-  "4hw": "lead",
-  "4hy": "lead",
+  "4hw": [
+   "logo-and-identity"
+  ],
+  "4hy": [
+   "logo-and-identity"
+  ],
   "4hz": [
    "logo-and-identity"
   ],
@@ -439,7 +445,9 @@
   "4ld": "lead",
   "4le": "lead",
   "4lf": "lead",
-  "4lg": "lead",
+  "4lg": [
+   "seo-geo"
+  ],
   "4lh": "lead",
   "4li": "lead",
   "4lj": [
@@ -455,7 +463,7 @@
   "4lp": [
    "website"
   ],
-  "4lq": "lead",
+  "4lq": "all",
   "4lr": "lead",
   "4ls": [
    "website"
@@ -476,7 +484,9 @@
    "logo-and-identity"
   ],
   "4ma": "lead",
-  "4mb": "lead",
+  "4mb": [
+   "website"
+  ],
   "4md": "lead",
   "4me": "all",
   "4mf": "lead",
@@ -511,7 +521,9 @@
   "4nc": "lead",
   "4nd": "lead",
   "4ne": "lead",
-  "4nf": "lead",
+  "4nf": [
+   "website"
+  ],
   "4ng": [
    "website"
   ],
@@ -551,7 +563,7 @@
   "4oe": "lead",
   "4of": "lead",
   "4og": "all",
-  "4oh": "lead",
+  "4oh": "all",
   "4oi": "lead",
   "4oj": "lead",
   "4ok": "lead",
@@ -570,17 +582,31 @@
   "4ox": "lead",
   "4oy": "lead",
   "4oz": "lead",
-  "4pa": "lead",
+  "4pa": [
+   "social-content",
+   "social-campaigns",
+   "ugc-photo-video"
+  ],
   "4pb": "lead",
-  "4pc": "lead",
+  "4pc": [
+   "website",
+   "logo-and-identity",
+   "social-content",
+   "social-campaigns",
+   "ugc-photo-video"
+  ],
   "4pd": "lead",
   "4pe": "lead",
   "4pf": "lead",
-  "4pg": "lead",
+  "4pg": "all",
   "4ph": "all",
   "4pi": "all",
   "4pj": "all",
-  "4pk": "lead",
+  "4pk": [
+   "social-content",
+   "social-campaigns",
+   "ugc-photo-video"
+  ],
   "4pl": "lead",
   "4pm": "lead",
   "4pn": "lead",
@@ -630,7 +656,7 @@
   "4qv": "lead",
   "4qw": "lead",
   "4qx": "lead",
-  "4qy": "lead",
+  "4qy": "all",
   "4qz": "lead",
   "4ra": "lead",
   "4rb": "all",
@@ -716,7 +742,9 @@
   "4tg": "lead",
   "4th": "lead",
   "4ti": "lead",
-  "4tj": "lead",
+  "4tj": [
+   "website"
+  ],
   "4tk": "lead",
   "4tl": "lead",
   "4tm": [
@@ -727,7 +755,7 @@
    "website"
   ],
   "4tp": "all",
-  "4tq": "lead",
+  "4tq": "all",
   "4tr": "lead",
   "4ts": "lead",
   "4tt": "lead",
@@ -739,7 +767,7 @@
   "4tz": "lead",
   "4ua": "lead",
   "4ub": "lead",
-  "4uc": "lead",
+  "4uc": "all",
   "4ud": "lead",
   "4ue": "lead",
   "4uf": [
@@ -764,6 +792,7 @@
    "social-campaigns"
   ],
   "4uo": [
+   "social-content",
    "social-campaigns"
   ],
   "4up": "lead",
@@ -803,13 +832,29 @@
   "4vw": "lead",
   "4vx": "lead",
   "4vy": "lead",
-  "4vz": "lead",
+  "4vz": [
+   "website",
+   "social-content",
+   "social-campaigns",
+   "ugc-photo-video"
+  ],
   "4wa": "lead",
-  "4wb": "lead",
-  "4wc": "lead",
-  "4wd": "lead",
+  "4wb": [
+   "logo-and-identity"
+  ],
+  "4wc": [
+   "ugc-photo-video"
+  ],
+  "4wd": [
+   "logo-and-identity"
+  ],
   "4we": "lead",
-  "4wf": "lead",
+  "4wf": [
+   "website",
+   "social-content",
+   "social-campaigns",
+   "ugc-photo-video"
+  ],
   "4wg": "lead",
   "4wh": "lead"
  },
@@ -865,8 +910,9 @@
    "any work starts."
   ],
   "4bm": [
-   "Produce Arabic content only on one of the two grounds the owner",
-   "set."
+   "Propose Arabic content only when the client's own pages already",
+   "carry Arabic posts or the client ticked \"consider Arabic for",
+   "content creation\"."
   ],
   "4bn": [
    "Never show the client how the work was made: no agent counts, no",
@@ -907,7 +953,8 @@
    "quality."
   ],
   "4dc": [
-   "Never generate 4K media unless the client clearly asks."
+   "Make media at the best size each platform shows without",
+   "compression; make no 4K (4vz)."
   ],
   "4df": [
    "Make one piece of content for all platforms; only the size",
@@ -1399,7 +1446,7 @@
   ],
   "4ul": [
    "Include scheduling and publishing through the connected accounts",
-   "in the social package."
+   "in the social package; connecting is one click."
   ],
   "4um": [
    "Make voiceover in any Arabic dialect the client names; ask, and do",
@@ -1410,8 +1457,8 @@
    "management on every ad platform."
   ],
   "4uo": [
-   "Handle comment and DM replies in the ads service with its own",
-   "form; bill monthly, paid in full in advance."
+   "Reply to comments and DMs in the ads service only, never in the",
+   "content service; both bill monthly, paid in full in advance."
   ],
   "4vf": [
    "Show the two social packages at AED 5,000 and AED 8,000 a month,",
@@ -1419,6 +1466,248 @@
   ],
   "4vk": [
    "Ask for and show no tax registration number (TRN): we have no VAT."
+  ],
+  "4vz": [
+   "Offer and make no 4K output: video exports top out at 1920 wide."
+  ],
+  "4wf": [
+   "Never offer 4K as an export choice; when a client asks for 4K,",
+   "deliver 1920 wide and tell them so."
+  ],
+  "4wb": [
+   "Sell no self-serve logo generator: no style picker, browser logo",
+   "editor or unlimited changes; never promise one."
+  ],
+  "4wd": [
+   "Offer no edit-any-time-in-an-app feature and no studio brief or",
+   "studio meetings; never promise either."
+  ],
+  "4wc": [
+   "Take no client order for UGC, influencer or shoot work until",
+   "enough talent is registered; talent may sign up now."
+  ],
+  "4oh": [
+   "Make and judge every piece on all a creative director weighs:",
+   "hook and big idea, narrative arc, copy and story, as well as the",
+   "look."
+  ],
+  "4tq": [
+   "Hold every piece to perfection: work that is only fine or good",
+   "goes back with what to change and never counts as passed."
+  ],
+  "4uc": [
+   "Pass a judged piece only at 90 of 100 or more, in every service."
+  ],
+  "4lq": [
+   "Run the intake as a real, free conversation: ask whatever this",
+   "business needs, beyond any list."
+  ],
+  "4pg": [
+   "Never use a \"general\" sector: name the client's real sector and",
+   "read only that sector's references."
+  ],
+  "4qy": [
+   "Take no change orders and never set or adjust a price by hand;",
+   "every price comes from the set price list."
+  ],
+  "4hw": [
+   "Ask for the client's trade licence before the stamp; work out a",
+   "UAE job's usual requirements yourself and ask for them."
+  ],
+  "4hy": [
+   "Ready the cards for three names and share the editable template,",
+   "so the client or a print shop can change names later."
+  ],
+  "4pk": [
+   "Treat reference video reports as ways of thinking, never",
+   "templates: copy no reference's timeline, captions or wording."
+  ],
+  "4pa": [
+   "Plan video only for Muse Video 2.0 and Happy Wan; there is no",
+   "other video model and no fallback."
+  ],
+  "4pc": [
+   "Plan pictures only for Nano Banana 3; there is no other picture",
+   "model."
+  ],
+  "4tj": [
+   "Sell no ready-made or template sites: tailor every design to the",
+   "client's need."
+  ],
+  "4lg": [
+   "Name all five parts of the search service in public (SEO, GEO,",
+   "AEO, AIO, SXO); \"Search\" alone is not enough."
+  ],
+  "4mb": [
+   "Make going live simple: the client names their provider and gets",
+   "that provider's own set-up guide; no general guide."
+  ],
+  "4nf": [
+   "Write every set-up guide so plainly that any customer can follow",
+   "it step by step."
+  ]
+ },
+ "more": {
+  "4ul": [
+   [
+    "Share every piece, post or reel, also as a story, on every",
+    "platform that has stories."
+   ],
+   [
+    "Brief as an open conversation like a real agency briefing, not a",
+    "fixed list; study the client's pages visually, as a visitor",
+    "would."
+   ],
+   [
+    "Ask about the client's own photos and material, music (none, no",
+    "lyrics, calm, other) and voiceover (male or female, language,",
+    "Arabic dialect)."
+   ]
+  ],
+  "4um": [
+   [
+    "Be ready for any briefing scenario beyond the examples given;",
+    "add your own questions where the business needs them."
+   ],
+   [
+    "File a profile study of the client's posts and reels like a",
+    "reference study; set the bar above the client's page and every",
+    "competitor."
+   ]
+  ],
+  "4uk": [
+   [
+    "Package 1 is four pieces a week (1 static post, 1 carousel, 2",
+    "reels); package 2 is seven (2 static posts, 2 carousels, 3",
+    "reels)."
+   ],
+   [
+    "Keep the order's sequence: form, public-profile study, briefing,",
+    "prices, payment on the same page, then account connection."
+   ],
+   [
+    "Charge the same package price for any number of platforms."
+   ]
+  ],
+  "4ry": [
+   [
+    "Email every content piece to the sign-up address with its",
+    "preview link at once; the client signs in to approve or comment."
+   ],
+   [
+    "Publish a piece only once approved: by the client, or by 48",
+    "hours of silence after its preview email; plan slots to allow",
+    "that."
+   ]
+  ],
+  "4bq": [
+   [
+    "The five questions: prices or offers in the campaign? Leads to",
+    "WhatsApp or platform messages? The licence's emirate or the",
+    "whole UAE?"
+   ],
+   [
+    "And: who replies to messages, the agency or the client? Who",
+    "replies to comments, the agency or the client?"
+   ]
+  ],
+  "4pj": [
+   [
+    "Before any building starts, show the deliverable list and wait",
+    "for the client's \"Confirmed\"."
+   ],
+   [
+    "Offer three style directions when the client names no sites they",
+    "love; flag missing assets and say what will stand in."
+   ]
+  ],
+  "4rg": [
+   [
+    "Remind a silent client once every 24 hours at the sign-up email,",
+    "before and after payment."
+   ]
+  ],
+  "4n": [
+   [
+    "In the ad manager choose the campaign type and set every",
+    "parameter: audiences, placements, bids, schedules and tracking."
+   ]
+  ],
+  "4ax": [
+   [
+    "Take the five biggest of the client's field in the same city as",
+    "the competitors; plan to beat what they publish."
+   ]
+  ],
+  "4ao": [
+   [
+    "Make content people would watch and share: every piece needs its",
+    "reason to be watched, not just a picture of the business."
+   ]
+  ],
+  "4hn": [
+   [
+    "Ask the client for the monthly ad spend and to keep it on their",
+    "card; show every integration as one \"Connect\" button."
+   ]
+  ],
+  "4hr": [
+   [
+    "Answer each comment or message when it arrives; replies are",
+    "automated, not batched."
+   ]
+  ],
+  "4hb": [
+   [
+    "Know the property advertising permit process and ask the client",
+    "for the right documents before any property ad."
+   ]
+  ],
+  "4fz": [
+   [
+    "Without usable real footage, offer a shoot, or make the content",
+    "from what the client has (website, menu, photos)."
+   ]
+  ],
+  "4ga": [
+   [
+    "Let a UGC client choose creators by follower band, nationality",
+    "and language; the price shown follows the band."
+   ]
+  ],
+  "4gb": [
+   [
+    "Send every creator the agency's standard UGC brief (dress,",
+    "set-up, how to shoot); clips run up to one minute."
+   ],
+   [
+    "Pay a creator only after the content is posted and verified; no",
+    "advance. No reply in 3 working days: refund the client in full."
+   ]
+  ],
+  "4gc": [
+   [
+    "Let clients see each shooter's samples by category and choose;",
+    "then the UGC procedure follows."
+   ]
+  ],
+  "4gx": [
+   [
+    "Choose the treatment by reasoning from the scenario: what suits",
+    "one task may be wrong for another."
+   ]
+  ],
+  "4ke": [
+   [
+    "Write website Arabic as authentic Modern Standard Arabic, as a",
+    "newspaper is written: no dialect, no accent."
+   ]
+  ],
+  "4hi": [
+   [
+    "Reels in a package are motion-graphics reels and cinematic",
+    "reels, both kinds."
+   ]
   ]
  },
  "first": [
@@ -1450,6 +1739,8 @@
   "4sf",
   "4sn",
   "4sq",
-  "4fq"
+  "4fq",
+  "4oh",
+  "4tq"
  ]
 }

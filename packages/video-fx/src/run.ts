@@ -47,8 +47,8 @@ export async function runVideoFx(o: VideoFxOptions): Promise<VideoFxResult> {
     for await (const raw of decodeFrames(o.input, { ...size, fps,
       ...(o.limit !== undefined ? { limit: o.limit } : {}),
       ...(o.ffmpeg ? { ffmpeg: o.ffmpeg } : {}) })) {
-      const frame = marketingRender(preset.imageSlug, raw, {}, i / fps)
-        .raster;
+      const frame = preset.imageSlug
+        ? marketingRender(preset.imageSlug, raw, {}, i / fps).raster : raw;
       history.push(frame);
       ctx.frame = frame;
       ctx.last = preset.step(ctx);

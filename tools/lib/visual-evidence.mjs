@@ -24,7 +24,7 @@ export function requiredRefs({ brand, social, seo, category }, floor = [],
   for (const c of category.categories ?? []) {
     for (const a of c.accounts ?? []) {
       out.push({ id: typeof a === 'string' ? a : a.id ?? a.handle,
-        category: 'social' });
+        category: 'social', siteOk: true });
     }
   }
   for (const id of [...floor, ...named]) out.push({ id, category: 'website' });
@@ -55,10 +55,13 @@ export function checkVisual(ev, required, matrices, now = Date.now(),
     if (refs[e.id]) out.push(`visual evidence ${e.id} twice`);
     refs[e.id] = e;
   }
-  for (const { id, category } of required) {
+  for (const { id, category, siteOk } of required) {
     const r = refs[id];
     if (!r) { out.push(`rival ${id} has no visual evidence`); continue; }
-    if (r.category !== category) {
+    // A category account may be seen through its own site (posts not
+    // read), filed as a website capture with source "site".
+    const viaSite = siteOk && r.source === 'site' && r.category === 'website';
+    if (r.category !== category && !viaSite) {
       out.push(`reference ${id}: category ${r.category}, need ${category}`);
     }
   }

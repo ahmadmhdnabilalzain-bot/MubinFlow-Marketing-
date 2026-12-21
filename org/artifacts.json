@@ -2,8 +2,17 @@
   "note": "signOff null: none. consumers all: every agent. approval: org.json.",
   "artifacts": [
     {
+      "id": "proposal-draft",
+      "name": "Proposal draft: scope of work only, no prices or figures",
+      "stage": "onboarding",
+      "inProduct": false,
+      "producer": "managing-director",
+      "consumers": ["client-onboarding", "account-manager"],
+      "signOff": null
+    },
+    {
       "id": "proposal",
-      "name": "Proposal with pricing and scope of work",
+      "name": "Costed proposal with pricing and scope of work",
       "stage": "onboarding",
       "inProduct": false,
       "producer": "managing-director",

@@ -4,257 +4,265 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1,
 viewport-fit=cover">
-<title>Falaj Glass | Hand-blown lamps and weekend classes</title>
+<title>Falaj Glass: glass lamps and weekend classes, Ras Al Khaimah</title>
 <meta name="description" content="Falaj Glass is a glassblowing studio in Al
-Hamra, Ras Al Khaimah, making lamps, vases and tableware and teaching weekend
-classes.">
+Hamra, Ras Al Khaimah. See the blown glass lamp collection and ask about our
+weekend glassblowing classes, UAE.">
 <style>
 :root{
   --ink:#16201F;
-  --ink-2:#1B2827;
   --paper:#F1EEE6;
-  --paper-soft:rgba(241,238,230,.78);
+  --muted:#C8C6BE;
   --accent:#3E9C8F;
   --hair:rgba(241,238,230,.14);
-  --gap:96px;
-  --r:8px;
+  --r-media:16px;
+  --r-ctl:8px;
+  --display:"Inter Display","Inter","IBM Plex Sans",system-ui,sans-serif;
+  --text:"Inter","IBM Plex Sans",system-ui,sans-serif;
 }
 *,*::before,*::after{box-sizing:border-box}
-html{-webkit-text-size-adjust:100%}
+html{scroll-behavior:auto;-webkit-text-size-adjust:100%}
 body{
-  margin:0;
-  background:var(--ink);
-  color:var(--paper);
-  font-family:"Inter","Helvetica Neue",sans-serif;
-  font-size:1.0625rem;
-  line-height:1.6;
-  min-block-size:100dvh;
+  margin:0;background:var(--ink);color:var(--paper);
+  font-family:var(--text);font-size:1.125rem;line-height:1.6;font-weight:400;
+  font-variant-numeric:tabular-nums;
   padding-inline:env(safe-area-inset-left) env(safe-area-inset-right);
 }
 ::selection{background:var(--accent);color:var(--ink)}
-h1,h2{
-  font-family:"Iowan Old Style","Palatino Linotype",Palatino,serif;
-  font-weight:500;
-  letter-spacing:-.02em;
-  line-height:1.08;
-  margin:0 0 24px;
-  text-wrap:balance;
-}
-h1{font-size:clamp(2.5rem,7vw,5.5rem);max-inline-size:14ch}
-h2{font-size:clamp(1.875rem,4vw,3rem)}
-p{margin:0 0 24px;max-inline-size:62ch}
 a{color:inherit}
-a:focus-visible,.btn:focus-visible{outline:2px solid
-var(--accent);outline-offset:4px;border-radius:4px}
-.wrap{max-inline-size:1200px;margin-inline:auto;padding-inline:24px}
-header{
-  border-block-end:.5px solid var(--hair);
-  position:sticky;inset-block-start:0;
-  background:var(--ink);
-  z-index:5;
-}
-.bar{display:flex;align-items:center;justify-content:space-between;gap:24px;min-block-size:64px}
-.mark{
-  font-family:"Iowan Old Style","Palatino Linotype",Palatino,serif;
-  font-size:1.375rem;text-decoration:none;letter-spacing:-.01em;
-}
-nav ul{display:flex;gap:24px;list-style:none;margin:0;padding:0}
+:focus-visible{outline:2px solid
+var(--paper);outline-offset:4px;border-radius:4px}
+.skip{position:absolute;inset-inline-start:16px;inset-block-start:-100px;background:var(--paper);color:var(--ink);padding:12px
+16px;border-radius:var(--r-ctl);z-index:5}
+.skip:focus{inset-block-start:16px}
+.wrap{max-inline-size:1280px;margin-inline:auto;padding-inline:24px}
+header{border-block-end:.5px solid var(--hair)}
+.bar{display:flex;align-items:center;justify-content:space-between;gap:24px;min-block-size:72px;flex-wrap:wrap;padding-block:8px}
+.wordmark{font-family:var(--display);font-weight:600;font-size:1.25rem;letter-spacing:-.02em;text-decoration:none;display:inline-flex;align-items:center;min-block-size:44px}
+nav ul{display:flex;gap:8px;list-style:none;margin:0;padding:0;flex-wrap:wrap}
 nav
-a{display:inline-flex;align-items:center;min-block-size:44px;text-decoration:none;color:var(--paper-soft);transition:color
-150ms ease-out}
-nav a:hover{color:var(--paper)}
-.eyebrow{
-  font-size:.8125rem;text-transform:uppercase;letter-spacing:.12em;
-  color:var(--accent);margin:0 0 24px;
-}
-.hero{padding-block:64px var(--gap);min-block-size:calc(100dvh - 65px)}
-.lead{font-size:1.1875rem;color:var(--paper-soft)}
-.actions{display:flex;flex-wrap:wrap;gap:16px;margin-block:32px}
-.btn{
-  display:inline-flex;align-items:center;justify-content:center;
-  min-block-size:48px;padding-inline:24px;
-  border-radius:var(--r);text-decoration:none;font-weight:500;
-  transition:opacity 150ms ease-out,transform 150ms ease-out;
-}
+a{display:inline-flex;align-items:center;min-block-size:44px;padding-inline:16px;font-size:.9375rem;color:var(--muted);text-decoration:none}
+nav
+a:hover{color:var(--paper);text-decoration:underline;text-underline-offset:6px}
+h1,h2{font-family:var(--display);font-weight:500;margin:0;text-wrap:balance}
+h1{font-size:clamp(2.5rem,6.4vw,5.5rem);line-height:1.04;letter-spacing:-.03em}
+h2{font-size:clamp(1.75rem,3.6vw,3rem);line-height:1.12;letter-spacing:-.02em}
+p{margin:0}
+.answer{max-inline-size:62ch;color:var(--muted);margin-block-start:24px}
+.hero{padding-block:72px
+96px;min-block-size:min(100dvh,880px);display:grid;align-items:center}
+.hero-grid{display:grid;grid-template-columns:repeat(12,1fr);gap:48px
+24px;align-items:center}
+.hero-text{grid-column:1 / 7}
+.hero-mount{grid-column:7 / 13}
+.actions{display:flex;gap:16px;flex-wrap:wrap;margin-block-start:40px}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-block-size:48px;padding-inline:24px;border-radius:var(--r-ctl);font-weight:600;font-size:1rem;text-decoration:none;transition:transform
+120ms ease-out}
 .btn:active{transform:scale(.985)}
 .btn-main{background:var(--accent);color:var(--ink)}
-.btn-main:hover{opacity:.9}
-.btn-line{border:.5px solid rgba(241,238,230,.4);color:var(--paper)}
-.btn-line:hover{opacity:.8}
-.proof{font-size:.9375rem;color:var(--paper-soft);margin:0}
-.mount{
-  display:block;margin-block-start:32px;
-  border-radius:var(--r);overflow:hidden;
-  background:var(--ink-2);
-  border-block-start:.5px solid rgba(241,238,230,.22);
-}
-.mount
-img{display:block;inline-size:100%;block-size:auto;aspect-ratio:3/2;object-fit:cover}
-.mount p{margin:0;padding:16px
-20px;font-size:.9375rem;color:var(--paper-soft);max-inline-size:none}
-.hero .mount{margin-block-start:48px;max-inline-size:960px}
-section{padding-block:var(--gap);border-block-start:.5px solid var(--hair)}
-.split{display:grid;gap:48px;grid-template-columns:1fr}
-.band{background:var(--ink-2)}
-.story-grid{display:grid;gap:48px;grid-template-columns:1fr}
-footer{border-block-start:.5px solid var(--hair);padding-block:48px
-32px;padding-block-end:calc(32px + env(safe-area-inset-bottom))}
-footer .mount{margin-block:0 32px;max-inline-size:720px}
-footer ul{display:flex;flex-wrap:wrap;gap:8px 24px;list-style:none;margin:0 0
-24px;padding:0}
-footer li a{display:inline-flex;align-items:center;min-block-size:44px}
-.small{font-size:.9375rem;color:var(--paper-soft);margin:0}
-@media (min-width:900px){
-  .split{grid-template-columns:5fr 6fr;align-items:start}
-  .story-grid{grid-template-columns:6fr 5fr;align-items:center}
-  .split .mount,.story-grid .mount{margin-block-start:0}
-}
-@media (max-width:480px){
-  :root{--gap:64px}
-  nav ul{gap:16px}
+.btn-main:hover{background:#56b2a5}
+.btn-ghost{border:1px solid rgba(241,238,230,.32);color:var(--paper)}
+.btn-ghost:hover{background:rgba(241,238,230,.08)}
+.mount{aspect-ratio:3 /
+2;overflow:hidden;border-radius:var(--r-media);background:#1d2a29}
+.mount img{display:block;inline-size:100%;block-size:100%;object-fit:cover}
+section.band{padding-block:96px;border-block-start:.5px solid
+var(--hair);scroll-margin-block-start:16px}
+.split{display:grid;grid-template-columns:repeat(12,1fr);gap:48px
+24px;align-items:center}
+.lamps .copy{grid-column:1 / 6}
+.lamps .mount{grid-column:6 / 13}
+.classes .copy{grid-column:8 / 13;grid-row:1}
+.classes .mount{grid-column:1 / 8;grid-row:1}
+.story .mount{grid-column:1 / 5;aspect-ratio:1 / 1}
+.story .copy{grid-column:6 / 12}
+.kicker{font-size:.875rem;color:var(--accent);margin-block-end:16px;font-weight:600}
+footer{border-block-start:.5px solid var(--hair);padding-block:96px
+48px;scroll-margin-block-start:16px}
+.foot-mount{aspect-ratio:16 / 6;margin-block-end:48px}
+.foot-grid{display:grid;grid-template-columns:repeat(12,1fr);gap:32px 24px}
+.foot-brand{grid-column:1 / 7}
+.foot-brand .wordmark{margin-block-end:8px}
+.foot-brand p{color:var(--muted);max-inline-size:52ch}
+.foot-nav{grid-column:8 / 13}
+.foot-nav ul{display:block}
+.foot-nav a{padding-inline:0}
+.legal{margin-block-start:48px;font-size:.875rem;color:var(--muted)}
+.rise{animation:rise 900ms ease-out both}
+@keyframes
+rise{from{opacity:0;transform:translateY(16px)}to{opacity:1;transform:none}}
+@media (max-width:860px){
+  .hero{padding-block:48px 72px;min-block-size:0}
+  .hero-text,.hero-mount,.lamps .copy,.lamps .mount,.classes .copy,.classes
+.mount,.story .mount,.story .copy,.foot-brand,.foot-nav{grid-column:1 /
+-1;grid-row:auto}
+  .story .mount{max-inline-size:320px}
+  section.band{padding-block:72px}
+  footer{padding-block-start:72px}
+  .foot-mount{aspect-ratio:3 / 2}
 }
 @media (prefers-reduced-motion:reduce){
-  *{transition:none!important;animation:none!important}
+  .rise{animation:none}
+  .btn{transition:none}
 }
 </style>
 <meta http-equiv="Content-Security-Policy"
  content="default-src 'none'; script-src
-'sha256-Bx81pQ85Bb4Sv6esS51Fz1dcaA/bPEOtK56dAFg82g4='; style-src
+'sha256-KfpI7dS81pTr+pysGle9AB0sJVdrlw5LI/VgAip9VA0='; style-src
 'unsafe-inline'; img-src 'self' data: blob:; media-src 'self' blob:; connect-src
 'self' blob: data:; font-src 'self' data:; worker-src blob:; base-uri 'none';
 form-action 'self'">
 <script src="mf-runtime.js" defer
- integrity="sha256-Bx81pQ85Bb4Sv6esS51Fz1dcaA/bPEOtK56dAFg82g4="></script>
+ integrity="sha256-KfpI7dS81pTr+pysGle9AB0sJVdrlw5LI/VgAip9VA0="></script>
 <link rel="canonical" href="https://falaj-glass.example/">
+<link rel="apple-touch-icon"
+href="https://falaj-glass.example/apple-touch-icon.png">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Falaj Glass">
 <meta property="og:locale" content="en_AE">
 <meta property="og:url" content="https://falaj-glass.example/">
-<meta property="og:title" content="Falaj Glass | Hand-blown lamps and weekend
-classes">
-<meta property="og:description" content="Glassblowing studio, Ras Al Khaimah">
+<meta property="og:title" content="Falaj Glass: glass lamps and weekend classes,
+Ras Al Khaimah">
+<meta property="og:description" content="Falaj Glass is a glassblowing studio in
+Al Hamra, Ras Al Khaimah. We blow lamps, vases and tableware by hand, and we
+teach weekend classes in the studio">
 <meta property="og:image"
 content="https://falaj-glass.example/falaj-glass-hero-picture.png">
 <meta property="og:image:alt" content="Falaj Glass hero picture">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="Falaj Glass | Hand-blown lamps and weekend
-classes">
-<meta name="twitter:description" content="Glassblowing studio, Ras Al Khaimah">
+<meta name="twitter:title" content="Falaj Glass: glass lamps and weekend
+classes, Ras Al Khaimah">
+<meta name="twitter:description" content="Falaj Glass is a glassblowing studio
+in Al Hamra, Ras Al Khaimah. We blow lamps, vases and tableware by hand, and we
+teach weekend classes in the studio">
 <meta name="twitter:image"
 content="https://falaj-glass.example/falaj-glass-hero-picture.png">
 <script
-type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Organization","@id":"https://falaj-glass.example/#organization","name":"Falaj\u0020Glass","url":"https://falaj-glass.example","brand":{"@id":"https://falaj-glass.example/#brand"}},{"@type":"Brand","@id":"https://falaj-glass.example/#brand","name":"Falaj\u0020Glass"},{"@type":"WebSite","@id":"https://falaj-glass.example/#website","name":"Falaj\u0020Glass","url":"https://falaj-glass.example/","inLanguage":["en"],"publisher":{"@id":"https://falaj-glass.example/#organization"}},{"@type":"WebPage","@id":"https://falaj-glass.example/#webpage","url":"https://falaj-glass.example/","name":"Falaj\u0020Glass\u0020|\u0020Hand-blown\u0020lamps\u0020and\u0020weekend\u0020classes","description":"Glassblowing\u0020studio,\u0020Ras\u0020Al\u0020Khaimah","inLanguage":"en","isPartOf":{"@id":"https://falaj-glass.example/#website"},"publisher":{"@id":"https://falaj-glass.example/#organization"}}]}</script>
+type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Organization","@id":"https://falaj-glass.example/#organization","name":"Falaj\u0020Glass","url":"https://falaj-glass.example","brand":{"@id":"https://falaj-glass.example/#brand"}},{"@type":"Brand","@id":"https://falaj-glass.example/#brand","name":"Falaj\u0020Glass"},{"@type":"WebSite","@id":"https://falaj-glass.example/#website","name":"Falaj\u0020Glass","url":"https://falaj-glass.example/","inLanguage":["en"],"publisher":{"@id":"https://falaj-glass.example/#organization"}},{"@type":"WebPage","@id":"https://falaj-glass.example/#webpage","url":"https://falaj-glass.example/","name":"Falaj\u0020Glass:\u0020glass\u0020lamps\u0020and\u0020weekend\u0020classes,\u0020Ras\u0020Al\u0020Khaimah","description":"Falaj\u0020Glass\u0020is\u0020a\u0020glassblowing\u0020studio\u0020in\u0020Al\u0020Hamra,\u0020Ras\u0020Al\u0020Khaimah.\u0020We\u0020blow\u0020lamps,\u0020vases\u0020and\u0020tableware\u0020by\u0020hand,\u0020and\u0020we\u0020teach\u0020weekend\u0020classes\u0020in\u0020the\u0020studio","inLanguage":"en","isPartOf":{"@id":"https://falaj-glass.example/#website"},"publisher":{"@id":"https://falaj-glass.example/#organization"}}]}</script>
 </head>
-<body>
+<body id="top">
+<a class="skip" href="#main">Skip to content</a>
 <header>
   <div class="wrap bar">
-    <a class="mark" href="#top">Falaj Glass</a>
-    <nav aria-label="Main">
+    <a class="wordmark" href="#top">Falaj Glass</a>
+    <nav aria-label="Primary">
       <ul>
         <li><a href="#lamps">Lamps</a></li>
         <li><a href="#classes">Classes</a></li>
         <li><a href="#story">Studio</a></li>
+        <li><a href="#visit">Visit</a></li>
       </ul>
     </nav>
   </div>
 </header>
-
-<main id="top">
-  <div class="wrap hero">
-    <p class="eyebrow">Glassblowing studio, Ras Al Khaimah</p>
-    <h1>Glass is a liquid that holds still</h1>
-    <p class="lead">Falaj Glass is a glassblowing studio in Al Hamra, Ras Al
-Khaimah. We blow lamps, vases and tableware by hand, then teach weekend classes
-to residents and offices from Dubai, Sharjah and Abu Dhabi who want to try the
-furnace and shape a piece of their own.</p>
-    <div class="actions">
-      <a class="btn btn-main" href="#lamps">See the lamp collection</a>
-      <a class="btn btn-line" href="#classes">Book a weekend class</a>
-    </div>
-    <p class="proof">Hand-blown in Al Hamra, Ras Al Khaimah.</p>
-    <div class="mount" data-mf-block="blur-lens-effects"
+<main id="main">
+  <section class="hero" aria-labelledby="hero-title">
+    <div class="wrap hero-grid">
+      <div class="hero-text rise">
+        <h1 id="hero-title">Glass is a liquid that holds still</h1>
+        <p class="answer">Falaj Glass is a glassblowing studio in Al Hamra, Ras
+Al Khaimah. We blow lamps, vases and tableware by hand, and we teach weekend
+classes in the studio. Our lamp collection is for homes and offices in Dubai,
+Sharjah and Abu Dhabi.</p>
+        <div class="actions">
+          <a class="btn btn-main" href="#lamps">See the lamps</a>
+          <a class="btn btn-ghost" href="#classes">Ask about a class</a>
+        </div>
+      </div>
+      <div class="hero-mount">
+        <div class="mount" data-mf-block="blur-lens-effects"
  data-mf-at="0"
  data-mf-props='{"effect":"bokeh-blur","params":{}}'>
-      <img src="assets/falaj-glass-studio-card-1.png" width="1200" height="800"
-alt="A hand-blown Falaj Glass lamp lit softly against a dark ground">
-      <p>A Falaj Glass lamp, blown by hand in the studio.</p>
+          <img src="assets/falaj-glass-studio-card-1.png" width="1200"
+height="800" alt="A blown glass lamp from the Falaj Glass collection, lit from
+within">
+        </div>
+      </div>
     </div>
-  </div>
+  </section>
 
-  <section id="lamps" aria-labelledby="lamps-h">
+  <section class="band lamps" id="lamps" aria-labelledby="lamps-title">
     <div class="wrap split">
-      <div>
-        <h2 id="lamps-h">The lamp collection</h2>
-        <p>Each Falaj Glass lamp is blown by hand in Ras Al Khaimah, so no two
-shades are identical. Each one is made to soften the light of a room rather than
-glare, and it is shaped slowly, with the weight and thickness of the glass
-checked by hand. Lamps suit homes and offices across the UAE.</p>
-        <a class="btn btn-main" href="#classes">Visit the studio</a>
+      <div class="copy">
+        <h2 id="lamps-title">What lamps does Falaj Glass make?</h2>
+        <p class="answer">Falaj Glass makes blown glass lamps in its Ras Al
+Khaimah studio, alongside vases and tableware. Each lamp is shaped at the
+furnace, so no two are identical, and clear glass takes its colour from the
+light of the room. Ask the studio about the current lamp collection.</p>
       </div>
       <div class="mount" data-mf-block="distort-effects"
  data-mf-at="1"
  data-mf-props='{"effect":"distort-liquify","params":{}}'>
         <img src="assets/falaj-glass-studio-card-1.png" width="1200"
-height="800" alt="A Falaj Glass lamp showing the flow of hand-blown glass">
-        <p>Hand-blown lamps from the Falaj Glass studio.</p>
+height="800" alt="The Falaj Glass lamp, its glass rippling like liquid">
       </div>
     </div>
   </section>
 
-  <section id="classes" class="band" aria-labelledby="classes-h">
-    <div class="wrap">
-      <h2 id="classes-h">Weekend glassblowing classes</h2>
-      <p>Weekend classes at Falaj Glass let beginners gather glass from the
-furnace, blow it and shape a small piece with a studio glassblower beside them.
-Classes are held in the Ras Al Khaimah studio, an easy weekend drive from Dubai,
-Sharjah and Abu Dhabi. Ask us about the next open date.</p>
+  <section class="band classes" id="classes" aria-labelledby="classes-title">
+    <div class="wrap split">
+      <div class="copy">
+        <h2 id="classes-title">What happens in a weekend class?</h2>
+        <p class="answer">Weekend classes at Falaj Glass put you at the furnace
+with the studio's glassblowers. You gather molten glass, shape it with their
+guidance and see how a lamp or a vase is made. Classes run on weekends in Al
+Hamra, Ras Al Khaimah.</p>
+        <div class="actions">
+          <a class="btn btn-main" href="#visit">Ask about a class</a>
+        </div>
+      </div>
       <div class="mount" data-mf-block="distort-feedback"
  data-mf-at="2"
- data-mf-props='{"decay":0.9,"zoom":1.01,"rotate":1.5,"inject":0.35,"colour":"#ffffff","radius":0.05}'>
+ data-mf-props='{"decay":0.9,"zoom":1.01,"rotate":1.5,"inject":0.35,"colour":"#3E9C8F","radius":0.05}'>
         <img src="assets/falaj-glass-studio-card-1.png" width="1200"
-height="800" alt="Glass from the Falaj Glass studio, where weekend classes are
-taught">
-        <p>Weekend classes, taught in the Al Hamra studio.</p>
+height="800" alt="Glass from the studio furnace, caught in slow motion">
       </div>
     </div>
   </section>
 
-  <section id="story" aria-labelledby="story-h">
-    <div class="wrap story-grid">
-      <div>
-        <h2 id="story-h">The studio story</h2>
-        <p>Falaj Glass is built around one idea: glass made slowly, by hand, can
-be exact and still feel warm. The studio in Al Hamra makes lamps, vases and
-tableware for homes and offices, and the same glassblowers who make each piece
-teach the weekend classes.</p>
-      </div>
+  <section class="band story" id="story" aria-labelledby="story-title">
+    <div class="wrap split">
       <div class="mount" data-mf-block="sdf-solid"
  data-mf-at="3"
- data-mf-props='{"shape":"gem","material":"glass","colour0":"#10151c","colour1":"#2b3fff","colour2":"#7d8cff","colour3":"#f7c948","colour4":"#f4f6f8","size":1,"spin":0.4,"tilt":0.3,"twist":0,"bend":0,"taper":0,"light":0.6,"ior":1.45,"dispersion":0.03,"steps":48,"maxDpr":1.5,"transparent":false}'>
+ data-mf-props='{"shape":"gem","material":"glass","colour0":"#16201F","colour1":"#3E9C8F","colour2":"#3E9C8F","colour3":"#F1EEE6","colour4":"#F1EEE6","size":1,"spin":0.4,"tilt":0.3,"twist":0,"bend":0,"taper":0,"light":0.6,"ior":1.45,"dispersion":0.03,"steps":48,"maxDpr":1.5,"transparent":false}'>
         <img src="assets/falaj-glass-studio-card-1.png" width="1200"
-height="800" alt="Clear hand-blown glass catching the light in the Falaj Glass
-studio">
-        <p>Clear glass, made slowly in Ras Al Khaimah.</p>
+height="800" alt="A faceted glass form from the Falaj Glass studio">
+      </div>
+      <div class="copy">
+        <h2 id="story-title">What is Falaj Glass about?</h2>
+        <p class="answer">Falaj Glass treats glass as a liquid that holds still.
+Each piece is blown, shaped and cooled until the moving material settles into a
+lamp, a vase or a glass for the table. The studio works slowly and exactly, and
+keeps the finished forms quiet.</p>
       </div>
     </div>
   </section>
 </main>
 
-<footer>
+<footer id="visit">
   <div class="wrap">
-    <div class="mount" data-mf-block="layer-stack"
+    <div class="mount foot-mount" data-mf-block="layer-stack"
  data-mf-at="4"
- data-mf-props='{"width":1200,"height":800,"layers":[{"id":"lamp","kind":"image","blend":"normal","opacity":1}]}'>
+ data-mf-props='{"width":1280,"height":720,"layers":[{"id":"lamp","kind":"image","blend":"normal","opacity":1}]}'>
       <img src="assets/falaj-glass-studio-card-1.png" width="1200" height="800"
-alt="A Falaj Glass lamp glowing in the studio">
+alt="The Falaj Glass lamp, glowing in the studio">
     </div>
-    <ul>
-      <li><a href="#lamps">Lamps</a></li>
-      <li><a href="#classes">Weekend classes</a></li>
-      <li><a href="#story">The studio</a></li>
-    </ul>
-    <p class="small">Falaj Glass, Al Hamra, Ras Al Khaimah, United Arab
-Emirates.</p>
+    <div class="foot-grid">
+      <div class="foot-brand">
+        <a class="wordmark" href="#top">Falaj Glass</a>
+        <p>Falaj Glass, Al Hamra, Ras Al Khaimah, United Arab Emirates. Blown
+glass lamps, vases and tableware, and weekend classes, for residents and offices
+in Dubai, Sharjah and Abu Dhabi.</p>
+      </div>
+      <nav class="foot-nav" aria-label="Footer">
+        <ul>
+          <li><a href="#lamps">Lamps</a></li>
+          <li><a href="#classes">Weekend classes</a></li>
+          <li><a href="#story">The studio</a></li>
+        </ul>
+      </nav>
+    </div>
+    <p class="legal">Falaj Glass, Ras Al Khaimah.</p>
   </div>
 </footer>
 </body>

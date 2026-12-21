@@ -88,3 +88,19 @@ describe("a group with a passing record", () => {
     vi.doUnmock("../../../org/client-arabic/gated.json");
   });
 });
+
+// A group file that is not mapped makes every page that reads one of
+// its lines throw at load (the client chat page did, 2026-12-21).
+describe("every group file is mapped", () => {
+  it("reads each line of each file in org/client-arabic/groups", () => {
+    for (const f of readdirSync(GROUPS)) {
+      const g = f.replace(/\.json$/, "");
+      const lines = JSON.parse(readFileSync(`${GROUPS}/${f}`, "utf8")) as
+        { en: Record<string, unknown> };
+      for (const k of Object.keys(lines.en)) {
+        expect(() => marketingClientLine(`${g}.${k}`),
+          `${g}.${k}`).not.toThrow();
+      }
+    }
+  });
+});

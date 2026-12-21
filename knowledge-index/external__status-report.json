@@ -1,0 +1,28 @@
+{"pack":"external/status-report","dirs":[
+ {"dir":"","files":[
+  {"file":
+   "PROVENANCE.md",
+   "hash":"10f614a9fa",
+   "tags":[
+   "file","line","skills","nothing","published","anthropics","because",
+   "bracketed"
+  ],"sections":[
+   [1,1,"Provenance: status-report"],
+   [9,2,"What was changed, and why"],
+   [14,2,"What was left out"],
+   [18,2,"The rest"]
+  ]},
+  {"file":
+   "SKILL.md",
+   "hash":"92c2aa2e18",
+   "tags":[
+   "risks","status","decisions","project","need","priorities","context",
+   "date"
+  ],"sections":[
+   [7,1,"/status-report"],
+   [13,2,"Usage"],
+   [19,2,"Output"],
+   [62,2,"Tips"]
+  ]}
+ ]}
+]}

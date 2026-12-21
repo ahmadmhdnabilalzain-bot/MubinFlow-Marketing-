@@ -21,6 +21,9 @@ import { signupWorld } from "../../../server/signup";
 import Link from "next/link";
 import { SERVICE_CHATS, serviceChat } from
   "../../../lib/service-chats";
+import { appLine } from "../../../lib/app-lines";
+import { filedForm, SOCIAL_SERVICE } from
+  "../../../server/data/social-form-write";
 import {
   approveChat, approvePiece, commentPiece, confirmChat, handOverChat,
   sendChat, sendThread, startChat, uploadChat,
@@ -46,6 +49,11 @@ export default async function Messages({ searchParams }: {
   if (th && th.unread > 0) await markThreadRead(seat, seat.client);
   const orders = await (await signupWorld()).book.orders(seat.client);
   const website = orders.filter((o) => o.service === sid).at(-1);
+  // a content order files its form (SOC-17) before its chat opens
+  const form = sid === SOCIAL_SERVICE && website
+    ? await filedForm(seat, website.id) : null;
+  const needsForm = !!website && form !== null
+    && !(form.ok && form.value !== undefined);
   const svcField = <input type="hidden" name="service" value={sid} />;
   const labels = { kind: { ...(t.raw("kind") as Record<string, string>),
     ...kindWords(lang), thread: t("thread") }, open: uiWords(lang)["open"]!,
@@ -88,10 +96,17 @@ export default async function Messages({ searchParams }: {
         ? <Thread entries={th.entries} lang={lang} t={labels} />
         : !website ? <EmptyState icon={<MessagesSquare size={20} />}
           title={t("emptyTitle")} body={t("empty")} /> : null}
-      {!intake && website ? <Card data-testid="chat-none">
+      {!intake && website && needsForm ? <Card data-testid="chat-form">
+        <p>{c("begin", { name: shortName(asked?.name[lang] ?? "") })}</p>
+        <Button asChild className="mt-3"><Link data-testid="form-link"
+          href={`/start/social?order=${encodeURIComponent(website.id)}`}>
+          {appLine("app-start-social", "set-up-your-content", lang)}
+        </Link></Button></Card> : null}
+      {!intake && website && !needsForm ? <Card data-testid="chat-none">
         <form action={startChat} className="grid gap-3">{svcField}
           <input type="hidden" name="order" value={website.id} />
-          <p>{c("begin")}</p>
+          <p>{c("begin", { name: shortName(asked?.name[lang]
+            ?? "") })}</p>
           <Button type="submit">{c("start")}</Button>
         </form></Card> : null}
       {th?.reply ? <Card className="grid gap-3 p-3" data-testid="reply">
