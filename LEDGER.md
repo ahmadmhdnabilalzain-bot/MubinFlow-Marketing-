@@ -4022,3 +4022,5 @@ The owner's words are in
   judges (CGI, VFX, sound, music, motion graphics, camera, colour and
   more), through ingest only, used by the order steps. Units:
   W-CRAFT-PACK slices, W-CONCAT-SURVEY.
+- **4wv** (2026-12-21) Owner: "Keep the 80 characters limit". The
+  80-character line rule (2026-11-25 engineering standard) stands.

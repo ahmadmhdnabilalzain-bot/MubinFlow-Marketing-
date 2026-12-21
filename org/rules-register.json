@@ -27431,6 +27431,24 @@
    "kinds": "all"
   },
   {
+   "id": "L-4wv",
+   "source": {
+    "ledger": "4wv",
+    "file": "LEDGER.md"
+   },
+   "words": [
+    "\"Keep the 80 characters limit\""
+   ],
+   "applies": [
+    "process"
+   ],
+   "check": "code",
+   "evidence": [
+    "tools/check-lines.test.mjs"
+   ],
+   "kinds": "all"
+  },
+  {
    "id": "am-1",
    "source": {
     "ledger": "4pt",

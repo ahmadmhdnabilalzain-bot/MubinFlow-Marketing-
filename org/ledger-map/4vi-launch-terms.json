@@ -354,5 +354,14 @@
    "tools/rules-4up.test.mjs"
   ],
   "why": "W-CRAFT slices cite craft in step plans with a test each"
+ },
+ {
+  "id": "4wv",
+  "class": "rule",
+  "grade": "enforced",
+  "evidence": [
+   "tools/check-lines.test.mjs"
+  ],
+  "why": "check-lines fails any line over 80 characters"
  }
 ]
