@@ -1,4 +1,72 @@
-Proof commands: adopted open Blender tools on the RunPod machine
+Proof: adopted open Blender tools run headless (worker W-BLENDER-ADOPT)
+Date: 2026-12-21   Machine: container, CPU only, no GPU
+Blender: official 5.3.1 linux-x64 build from download.blender.org,
+  tarball SHA-256 32949925325bb85ee4273ea4c05841aa7abad81c5549c1543409f6824bc182fe
+  (equals the published blender-5.3.1.sha256); unpacked in a scratch folder,
+  not installed system-wide. Runner: skills/external/blender-core/scripts.
+Source commit of the skills: 164b01d081a3a45920402b527c0dddb4b02a3b14
+
+
+$ run_in_blender.py --list
+{"ok": true, "tools": {"bake_action": "blender-animation", "loop_check": "blender-animation", "retarget": "blender-animation", "qa_check": "blender-asset-qa", "review_shots": "blender-asset-qa", "camera_frame": "blender-camera-framing", "composite": "blender-compositing", "env_report": "blender-core", "check_export": "blender-export-pipelines", "export_asset": "blender-export-pipelines", "gn_builder": "blender-geometry-nodes", "turntable": "blender-lighting-lookdev", "render_batch": "blender-rendering", "sim_setup": "blender-simulation", "vse_edit": "blender-video-editing"}}
+
+$ run_in_blender.py --which
+/tmp/claude-0/s/202498682099/scratchpad/blender/blender-5.3.1-linux-x64/blender
+
+$ --empty --expr (build a small scene: a ball on a floor)
+Info: Saved as "scene.blend"
+
+$ tool 1: env_report
+{"ok":true,"blender":"5.3.1","build":"6dba84d904e6","python":"3.13.13","background":true,"file":"/tmp/claude-0/s/202498682099/scratchpad/proof/scene.blend","scene":"Scene","view_layer":"ViewLayer","mode":"OBJECT","active":"Floor","camera":null,"engines":["BLENDER_EEVEE","BLENDER_WORKBENCH","CYCLES"],"engine":"BLENDER_EEVEE","render":{"resolution":[1920,1080],"percentage":100,"effective_px":[1920,1080],"pixel_aspect":[1.0,1.0],"border":false,"crop":false},"gpu":{"backend":"NONE","devices":[]},"addons_enabled":["bl_pkg","cycles","io_anim_bvh","io_curve_svg","io_mesh_uv_layout","io_scene_fbx","io_scene_gltf2","pose_library"],"rigify_available":true,"units":{"system":"METRIC","scale_length":1.0,"length":"METERS"},"color":{"view":"AgX","look":"None","display":"sRGB"},"frame_range":[1,250,24],"frame":1,"fps":24.0,"objects":{"MESH":2},"data":{"meshes":2,"materials":1,"images":0,"actions":0,"node_groups":0,"collections":0},"matches":2,"inventory":[{"name":"Ball","type":"MESH","selected":false,"visible":true,"dimensions":[0.999999,1.0,1.0],"linked":false},{"name":"Floor","type":"MESH","selected":true,"visible":true,"dimensions":[4.0,4.0,0.0],"linked":false}]}
+
+$ tool 2: camera_frame --create (fit a camera to the ball, 9:16 safe area)
+{"ok":true,"pass":true,"camera":"Packshot","created":true,"method":"boxes","fill":1.0,"min_fill":null,"underfilled":false,"subjects":["Ball"],"safe":[0.06,0.1,0.94,0.9],"bounds":[0.25804,0.099999,0.752547,0.899999],"tightest_frames":{"left":1,"bottom":1,"right":1,"top":1},"samples":1,"failed_count":0,"failures":[],"warnings":[],"saved":"/tmp/claude-0/s/202498682099/scratchpad/proof/framed.blend"}
+exit: 0
+
+$ tool 3: qa_check (render profile)
+{"ok":true,"pass":true,"errors":[],"warnings":[],"skipped":[],"ground_z":0.0,"zfighting":[],"floating":[],"back_to_back":[],"enclosed":[],"objects":{"Ball":{"verts":482,"faces":512,"tris":960,"ngons":0,"boundary_edges":0,"nonmanifold_edges":0,"wire_edges":0,"loose_verts":0,"degenerate_faces":0,"zero_length_edges":0,"inconsistent_normals_edges":0,"duplicate_verts":0,"islands":1,"inside_out_islands":0,"scale":[1.0,1.0,1.0],"materials":1,"uv_maps":1,"uv_oob_pct":0.0,"uv_zero_area_faces":0,"uv_overlap_pct":0.0,"uv_coverage_pct":93.8}}}
+exit: 0
+
+$ tool 4: turntable (studio rig, 24 frames)
+{"ok":true,"camera":"LD_Cam","lens":85.0,"distance":8.054,"lights":3,"frames":24,"pivot":"LD_Pivot","collection":"LD_Lookdev","note":"frame N+1 == frame 1, so 1..N loops seamlessly","saved":"/tmp/claude-0/s/202498682099/scratchpad/proof/studio.blend"}
+exit: 0
+
+$ tool 5: render_batch (Cycles CPU, 24 samples, 160x90, one frame)
+{"engine":"CYCLES","frames_per_camera":1,"device":"CPU","res":[160,90],"view":"AgX","ok":true,"files":["/tmp/claude-0/s/202498682099/scratchpad/proof/render/ball.png"],"sec_per_image":0.919}
+exit: 0
+
+$ tool 6: composite --apply (exposure and saturation)
+{"ok":true,"stack":true,"effects":[{"name":"Finish","group":"BAS Finish","managed":true,"render":true,"preview":true,"output_linked":true,"nodes":4,"file_outputs":[]}],"enabled":true,"warnings":[],"changed":"Finish","saved":"/tmp/claude-0/s/202498682099/scratchpad/proof/graded.blend"}
+exit: 0
+
+$ tool 7: export_asset (glTF) then check_export
+{"ok":true,"preset":"gltf","format":"gltf","files":[{"file":"/tmp/claude-0/s/202498682099/scratchpad/proof/export/Ball.glb","ok":true,"kb":68.8,"objects":["Ball"],"summary":{"nodes":1,"meshes":1,"materials":1,"images":0,"animations":0,"skins":0,"tris":960,"extensions":[],"animation_names":[]}}],"warnings":[]}
+exit: 0
+{"ok":true,"pass":true,"errors":[],"file":"/tmp/claude-0/s/202498682099/scratchpad/proof/export/Ball.glb","bytes":70456,"frame":1,"source":{"meshes":1,"tris":960,"materials":1,"skinned":0,"morphs":0,"morph_names":[],"dimensions_m":[0.9999994,0.9999997,1.0],"center_m":[1.6391277313232422e-07,1.6391277313232422e-07,0.5],"uv_issues":null,"empty_meshes":[],"missing_uv":[],"missing_material":[]},"imported":{"meshes":1,"tris":960,"materials":1,"skinned":0,"morphs":0,"morph_names":[],"dimensions_m":[0.9999994,0.9999997,1.0],"center_m":[1.6391277313232422e-07,1.6391277313232422e-07,0.5],"uv_issues":null,"empty_meshes":[],"missing_uv":[],"missing_material":[],"images":0,"missing_images":[],"armatures":0,"bones":0,"actions":0,"clips":[],"clip_ranges":{},"fps":24.0},"positions":null}
+exit: 0
+
+$ tool 8: gn_builder (describe a node, then build and apply a subdivide)
+{"ok":true,"tree":"GN_PanelResolution","nodes":3,"links":3,"evaluated":{"verts":25,"faces":16},"modifier":"GN_PanelResolution","saved":"/tmp/claude-0/s/202498682099/scratchpad/proof/procedural.blend"}
+exit: 0
+
+Files written:
+./export/Ball.glb 70456 bytes
+./framed.blend 106491 bytes
+./graded.blend 112261 bytes
+./procedural.blend 107695 bytes
+./render/ball.png 11010 bytes
+./scene.blend 105900 bytes
+./studio.blend 110603 bytes
+
+
+=====
+Result: all 8 steps ran (ok true); camera_frame, qa_check and
+check_export returned pass true. CPU only here (device CPU, no GPU).
+=====
+
+Pod commands (to run on the RunPod machine, not yet run):
+
+Pod proof commands: adopted open Blender tools on the RunPod machine
 (worker W-BLENDER-ADOPT, 2026-12-21). NOT RUN yet: this container has no
 Blender that may be run, and a paid pod is not started by the worker. The
 lead runs the block below on the pod; paste its output under "Output".
