@@ -986,6 +986,7 @@
           "fn": "payHolds",
           "found": true,
           "calledBy": [
+            "tools/lib/card-concept-pictures.mjs",
             "tools/lib/order-holds.mjs",
             "tools/lib/website-steps.mjs",
             "tools/visual-flow.mjs"
@@ -7931,7 +7932,7 @@
       "id": "creative-director",
       "path": "skills/creative-director",
       "exists": true,
-      "validation": "PASS",
+      "validation": "FAIL",
       "rules": {
         "checklists": 8,
         "frameworks": 50,
@@ -8421,7 +8422,7 @@
       "id": "generation-specialist",
       "path": "skills/generation-specialist",
       "exists": true,
-      "validation": "PASS",
+      "validation": "FAIL",
       "rules": {
         "checklists": 3,
         "frameworks": 42,

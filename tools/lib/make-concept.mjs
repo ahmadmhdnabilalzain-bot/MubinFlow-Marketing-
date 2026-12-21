@@ -20,6 +20,7 @@ import { keptProblems } from './make-concept-kept.mjs';
 import { groundFacts } from './concept-facts-ground.mjs';
 import { countsOf, expandShared } from './concept-expand.mjs';
 import { cardPickOf } from './card-pick.mjs';
+import { cardBenchProblems } from './card-bench.mjs';
 import { benchOfFive } from './concept-set.mjs';
 import { signedProblems, SIGNED_NOTE } from './concept-signed.mjs';
 import { designProblems } from './make-concept-design.mjs';
@@ -114,9 +115,11 @@ export function docProblems(body, order, suite) {
     ...conceptReviewProblems(body, order.job, true),
     ...signedProblems(body, order, suite), ...designProblems(approved),
     ...conceptCopyProblems(body, order.job),
-    // a bench judges five side by side; a picked card is one
-    ...(!benchOfFive(order) ? []
-      : benchProblems(body?.conceptReview?.bench, readText))];
+    // a bench judges five side by side; a picked card is one, and its
+    // card record stands in its place (4yg)
+    ...(cardPickOf(order) ? cardBenchProblems(order)
+      : !benchOfFive(order) ? []
+        : benchProblems(body?.conceptReview?.bench, readText))];
 }
 
 /** am-16: where exact product names and statuses come from. */

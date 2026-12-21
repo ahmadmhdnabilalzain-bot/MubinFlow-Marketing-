@@ -6,23 +6,22 @@ measured.
 
 ## What was upgraded (from git)
 
-18 commits touched the pool's map, scope, cards or door in the last day:
+30 commits touched the pool's map, scope, cards or door in the last day:
 - LEDGER 4yq: owner allows the reviews of order mubinflow-ae-site
+- LEDGER 4yo: owner picks card 1, The Working Proof ("1 approved")
+- HANDOVER to current state (archive the day's log); close survey gap via
+  ingest; register regenerated; LEDGER 4yn: client timeline (owner)
 - Owner's one-step lift of 4ua for the brief v9 review (4ym)
-- LEDGER 4yd: Fable writes the spec only; Sonnet or Haiku applies fixes
+- LEDGER 4ym: one-step owner lift of 4ua for the brief v9 review
+- LEDGER 4yl: owner signs brief v9 ("appoved")
+- LEDGER 4yk: rivals for outlook only; horizonx is our website service's rival
   (owner)
-- LEDGER 4yc: no pick change window on website orders; select on the page
-  (owner)
-- LEDGER 4yb: brief v9 wording from the owner (brand, Vision, AI wording,
-  rivals)
-- LEDGER 4ya: mubinflow.ae shows only the live products (owner)
-- LEDGER 4xz: owner asks a Fable sub-session for W-CONVERGE; brief
-- Survey ten repositories; three ingests; scroll-kit address-bar fix
-- Handover for the owner's account switch; chat record of 20-21 December
-- Record 4xx: no spend cap stops a run; repair and resume, no blind reruns
-- Record 4xw: own-site cap USD 70, council repair pass
-- Merge FIX-SUITE-3 slice 8; click depth back to the owner's 2; HANDOVER
-  trimmed to current state
+- LEDGER 4yj: rivals are the biggest companies worldwide in the same service;
+  weak sites dropped (owner)
+- LEDGER 4yi: internal size ceilings monitor, not stop (owner)
+- LEDGER 4yh: previews by Nano Banana, facts checked by a reader (owner)
+- LEDGER 4yg: card concept path approved; brief W-CARDS-1 (stage 1)
+- LEDGER 4yf: no fictional-client benchmark; our site first (owner)
 
 Ingest journal: 66 ingests on 2026-12-20, 2026-12-21.
 

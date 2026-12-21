@@ -1336,7 +1336,7 @@ export const MARKETING_ARTIFACTS = [
     inProduct: true,
     consumers: ["generation-specialist", "account-manager"],
     reviewers: [],
-    signOff: null,
+    signOff: "creative-director",
     approval: null,
   },
   {
@@ -1347,7 +1347,7 @@ export const MARKETING_ARTIFACTS = [
     inProduct: true,
     consumers: ["creative-director", "account-manager"],
     reviewers: [],
-    signOff: null,
+    signOff: "creative-director",
     approval: null,
   },
   {

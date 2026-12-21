@@ -1,8 +1,8 @@
-// The card path's two records (LEDGER 4yg, 4yh, 4yn), filed as job
-// documents: `concept-cards`, the written cards and which are shown, and
-// `card-preview`, the first screen of each shown card. The code gates
-// are their sign-off. Costs, faults and seats stay internal: a client
-// page takes the card's words and picture only.
+// The card path's written record (LEDGER 4yg, 4yn), filed as a job
+// document: `concept-cards`, the written cards and which are shown. The
+// pictures are `card-preview`. The code gates are their sign-off. Costs,
+// faults and seats stay internal: a client page takes the card's words
+// and picture only.
 import { z } from "zod";
 import { text } from "./primitives";
 import { marketingTable } from "./marketing-fields";
@@ -44,28 +44,6 @@ export const MarketingConceptCardsBody = z.strictObject({
 export type MarketingConceptCardsBody =
   z.infer<typeof MarketingConceptCardsBody>;
 
-/** One shown card's picture. */
-const Picture = z.strictObject({
-  card: MarketingStepId, headline: text(1, 200),
-  outcome: z.enum(["passed", "held"]),
-  reasons: z.array(text(1, 2000)).max(40),
-  rounds: z.number().int().min(0),
-  costUsd: Money, seconds: z.number().int().min(0),
-  /** The picture's reference in the client's file store. */
-  image: text(1, 200).optional(),
-});
-export type MarketingCardPicture = z.infer<typeof Picture>;
-
-export const MarketingCardPreviewBody = z.strictObject({
-  passed: z.number().int().min(0),
-  total: z.number().int().min(0),
-  costUsd: Money,
-  cards: marketingTable(Picture, { min: 0 }),
-  at: z.iso.datetime(),
-});
-export type MarketingCardPreviewBody =
-  z.infer<typeof MarketingCardPreviewBody>;
-
 /** A ready set shows only cards it kept, and at least one. */
 export function marketingConceptCardsProblems(
   b: MarketingConceptCardsBody): string[] {
@@ -86,18 +64,9 @@ export const MarketingConceptCardsDoc = marketingArtifact(
   }
 });
 
-export const MarketingCardPreview = marketingArtifact(
-  "card-preview", MarketingCardPreviewBody,
-);
-
 export const MARKETING_CONCEPT_CARDS_SECTIONS = {
   "Cards": "kept",
 } as const;
 export const MARKETING_CONCEPT_CARDS_HEADER = ["mode", "rounds", "seats",
   "drafted", "gateDropped", "readerDropped", "costUsd", "sheetBytes",
   "status", "reasons", "shown", "spare", "at"] as const;
-export const MARKETING_CARD_PREVIEW_SECTIONS = {
-  "Pictures": "cards",
-} as const;
-export const MARKETING_CARD_PREVIEW_HEADER =
-  ["passed", "total", "costUsd", "at"] as const;
