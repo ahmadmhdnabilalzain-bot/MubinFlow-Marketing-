@@ -1057,5 +1057,20 @@
   ],
   "due": "2026-12-23",
   "added": "2026-12-21"
+ },
+ {
+  "id": "4wy",
+  "grade": "partial",
+  "unit": "w-logo-scope",
+  "plan": [
+   "Add exception kind logo-scope for 4wy, a planted test,",
+   "and mark the card, naming, strategy, packaging rows."
+  ],
+  "files": [
+   "tools/lib/rival-gaps.mjs",
+   "org/rival-gaps/logo.json"
+  ],
+  "due": "2026-12-21",
+  "added": "2026-12-21"
  }
 ]
