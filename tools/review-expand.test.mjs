@@ -18,7 +18,7 @@ import { docOf } from './lib/make-host.mjs';
 import { RuleBreach } from './lib/model-door.mjs';
 import { openMakeHost } from './lib/make-util.mjs';
 import { suiteRecordOf } from './lib/visual-flow-council.mjs';
-import { ROOT } from './lib/cards-test-kit.mjs';
+import { beforeConcept, ROOT } from './lib/cards-test-kit.mjs';
 import { plantBrief } from './lib/brief-fixture.mjs';
 import { pickedCard, cardConcept } from './lib/concept-expand.mjs';
 import { standInReview, standInSession, submission }
@@ -35,8 +35,7 @@ function picked() {
   const dir = path.join(top, 'order');
   fs.cpSync(JOB, dir, { recursive: true });
   const file = path.join(dir, 'order.json');
-  const order = read(file);
-  delete order.ownerPick;
+  const order = beforeConcept(read(file));
   order.ownerPick = cardPickRecord(file, read(path.join(JOB,
     'docs/card-pick.json')), 'owner', '2026-12-21T00:00:00Z');
   fs.writeFileSync(file, JSON.stringify(order));

@@ -79,6 +79,15 @@ test('visual needs uiBans and doorTrace with a rules version', () => {
   assert.ok(has(recordProblems(withVisual(), mem(f)), /rules version/));
 });
 
+test('4yt: nothing a record says stands in for the trace', () => {
+  for (const said of [{ noModelCall: true }, { noModelCall: 'code only' },
+    { doorTrace: 'none: no model call' }, { doorTrace: null }]) {
+    const r = withVisual(); delete r.doorTrace;
+    assert.ok(has(recordProblems({ ...r, ...said }, mem()), /doorTrace/),
+      JSON.stringify(said));
+  }
+});
+
 test('a not-done visual record may lack the evidence', () => {
   const r = { ...withVisual(), status: 'not done', gaps: ['no uiBans'] };
   delete r.uiBans; delete r.doorTrace;

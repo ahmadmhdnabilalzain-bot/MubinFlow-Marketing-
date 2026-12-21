@@ -16,7 +16,7 @@ hold everything the owner said and decided.
 
 Read, in this order:
 1. CLAUDE.md (your role: lead), then this file.
-2. LEDGER.md, newest entries first (today: 4xe to 4ys).
+2. LEDGER.md, newest entries first (today: 4xe to 4yt).
 3. docs/history/chat-2026-12-20-21.md: the owner's messages and the
    lead's replies of 20 and 21 December, word for word (emails, ids
    and keys removed; the repository is public). Read it so the owner
@@ -28,7 +28,7 @@ Rule 4uw: push this file at least every 30 minutes while work runs.
 ## Current state (21 December, 23:10Z)
 
 Lead session `session_01VEtrwk35GCShxK7z6Jiygu` (new account). Owner
-decisions today: LEDGER 4xy to 4ys. Detailed log of the day:
+decisions today: LEDGER 4xy to 4yt. Detailed log of the day:
 docs/history/handover-archive.md (top).
 
 - Own site (order mubinflow-ae-site): the card concept path is live
@@ -60,19 +60,19 @@ docs/history/handover-archive.md (top).
   client approval of three documents, client timeline, marketing
   screens, the app's agents on 5.6 (4yr) with its finished review.
 - Running, none may do a paid run or open a PR: W-SITE-BUILD
-  (session_01VEtrwm2YnYEWDq7cRQXT7w, the whole site: 5 pages, two
+  (session_01VEtrwm2YnYEWDq7cRQXT7w, the whole site: 7 pages, two
   languages, 3D and motion), W-CARDS-APP
   (session_01VEtrwmCHBJoFaEo3iihADS, the card path in the live app)
   with reviewer session_01VEtrwjGDkccmKPW8V2eB6k, W-CARDS-4
   (session_01VEtrwmJfufpDQ6ZGNan3Rf, last rule gaps),
-  W-SITE-DOCS (session_01VEtrwmQAnx3XvMYC2sBxoC, the source fix), W-CLIENT-TIMELINE's approval
-  page with reviewer session_01VEtrwo3DXTegmR16E3xFYb.
+  W-SITE-DOCS (session_01VEtrwmQAnx3XvMYC2sBxoC, the source fix).
+- Joined after its review: the client's approval page. Owed: one live
+  run of a client's change request reaching the maker (4kg).
 - Known red checks, each with an owner: option-keep (the shown set of
   cards is not kept with the pick, W-CARDS-4), pre-make 4tr (the
   rehearsal's test kit sits in the paid command, W-CARDS-4).
-- Waits for the owner: acceptance records of code that makes no model
-  call are asked for a model-call trace; the lead proposed that a
-  checked "no model call" line replaces it. A session cannot decide it.
+- Owner's answer (4yt): the model-call trace check stays as it is; the
+  five parts that make no model call stay reopened.
 - Acceptance: 35 open records, 4 done, 15 not done, 16 reopened
   (claude/w-accept-reopen; never cherry-pick its removed gate patch).
 - Spend recorded 21 December: about USD 311, the own site about 119.

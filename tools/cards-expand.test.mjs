@@ -13,7 +13,7 @@ import {
   cardConcept, cardExpandFaults, countsOf, expandShared, pickedCard,
 } from './lib/concept-expand.mjs';
 import { reviewBlock } from './lib/expand-hold.mjs';
-import { ROOT } from './lib/cards-test-kit.mjs';
+import { beforeConcept, ROOT } from './lib/cards-test-kit.mjs';
 
 const JOB = path.join(ROOT, 'jobs/mubinflow-ae-site');
 const PICK = { ids: ['card-s-3'], words: '1 approved', fixes: {
@@ -24,8 +24,7 @@ function copy() {
   const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'cards-expand-test-'));
   fs.cpSync(JOB, dir, { recursive: true });
   const file = path.join(dir, 'order.json');
-  const order = JSON.parse(fs.readFileSync(file, 'utf8'));
-  delete order.ownerPick;
+  const order = beforeConcept(JSON.parse(fs.readFileSync(file, 'utf8')));
   fs.writeFileSync(file, JSON.stringify(order));
   return { file, order };
 }

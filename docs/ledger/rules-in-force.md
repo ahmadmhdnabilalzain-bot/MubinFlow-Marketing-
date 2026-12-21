@@ -1928,3 +1928,6 @@ LEDGER.md (`node tools/pool.mjs read LEDGER.md`).
 - 4ys: no money limit stands on any work before launch, a worker's brief
   included (4ui, 4xx widened); the lead reports in plain words what is running,
   what is finished, what is stuck and what was spent.
+- 4yt: the done check stays as it is (4st): a visual record without a model-call
+  trace is not done, whatever reason it gives; no field, flag or note stands in
+  for the trace.
