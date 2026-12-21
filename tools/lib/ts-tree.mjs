@@ -1,10 +1,14 @@
 // A small view of the TypeScript parser already in the repository: parse
 // one file, walk it, resolve a name by lexical scope and tell whether a
 // node sits in code the file itself can reach.
+import { createRequire } from 'node:module';
+
+// Loaded with require, so no importer ends up waiting at its top level.
+const load = createRequire(import.meta.url);
 let api = null;
 try {
-  const [sync, fs, ast, is] = await Promise.all(['sync', 'fs', 'ast', 'ast/is']
-    .map((m) => import(`typescript/unstable/${m}`)));
+  const [sync, fs, ast, is] = ['sync', 'fs', 'ast', 'ast/is']
+    .map((m) => load(`typescript/unstable/${m}`));
   api = { ...sync, ...fs, K: ast.SyntaxKind, F: ast.NodeFlags, is };
 } catch { api = null; }
 

@@ -2,6 +2,7 @@
 // the parsed file proves it; each planted fault still draws the finding.
 import test from 'node:test';
 import assert from 'node:assert/strict';
+import { createRequire } from 'node:module';
 import { scanText } from './check-ui-bans.mjs';
 import { capsByHelper, helperMax } from './lib/ui-bans-helper-cap.mjs';
 
@@ -127,4 +128,10 @@ test('a helper above 2, or no parser, is refused', () => {
   assert.equal(helperMax('export function pixelRatioCap() {\n'
     + '  return window.devicePixelRatio;\n}\n'), Infinity);
   assert.equal(capsByHelper(file, { parse: null }), false);
+});
+
+// A module that awaits at its top level upsets every importer that hooks
+// the TypeScript loader afterwards (seen in judge-standards).
+test('the scanner still loads synchronously', () => {
+  createRequire(import.meta.url)('./check-ui-bans.mjs');
 });
