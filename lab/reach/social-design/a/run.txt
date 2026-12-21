@@ -1,0 +1,77 @@
+Live proof of the design step: order a, Souq Keepsakes
+payment: a signed Stripe test-mode event, verified; order paid
+first set: p1:post:waiting p2:post:waiting p3:post:waiting p4:post:waiting p5:post:waiting
+final: p1:post:approved p2:post:approved p3:post:approved p4:post:approved p5:post:approved done=true
+door: the writer's call carried the segments social-content/rules@a8249807, social-content/order-steps@b4467907; the rules segment holds "Social design options": true
+usage lines 20; metered USD 3.1793
+winners given to the writer: ["Seed 1: keep cta=visit, family=poster; try a new hook (rank 1 of 6).","Seed 2: keep hook=proof, family=poster; try a new cta (rank 2 of 6).","Seed 3: keep hook=proof, cta=visit; try a new family (rank 3 of 6)."]
+--- the pieces
+p1 post 2026-12-23 standIn=false
+  EN: Hand-bound, page by page. Our winter journals are on the shelves in Al Karama.
+
+Pick one for someone who keeps everything, or for yourself.
+
+@souqkeepsakes.ae
+  files: p1.png, p1-ar.png
+  design: {"family":"keepsake","shape":"4:5","look":null,"overlay":[],"sizes":[],"variants":[],"loop":null}
+    p1.png 1002653 bytes
+    p1-ar.png 977723 bytes
+p2 post 2026-12-25 standIn=false
+  EN: A brass bookmark for the page you will come back to.
+
+Winter gifting from Al Karama, Dubai.
+
+@souqkeepsakes.ae
+  files: p2.png, p2-ar.png, p2-loop.mp4, p2-loop.gif
+  design: {"family":"atelier","shape":"4:5","look":null,"overlay":[],"sizes":[],"variants":[],"loop":{"mp4":"p2-loop.mp4","gif":"p2-loop.gif","gifBytes":9582751}}
+    p2.png 966305 bytes
+    p2-ar.png 835584 bytes
+    p2-loop.mp4 1925730 bytes
+    p2-loop.gif 9582751 bytes
+p3 post 2026-12-28 standIn=false
+  EN: A tea tin is a gift that stays on the shelf long after the tea is gone.
+
+See the winter tins in Al Karama.
+
+@souqkeepsakes.ae
+  files: p3.png, p3-ar.png, p3-v-42010519cc.png, p3-v-915cd84ebc.png, p3-v-339a0e5e36.png, p3-v-6e94580e1a.png, p3-v-4af5d753f3.png, p3-v-0d89613c12.png, p3-v-abcb39e46d.png, p3-v-ac5e38e891.png, p3-variants.json
+  design: {"family":"poster","shape":"4:5","look":null,"overlay":[],"sizes":[],"variants":[{"id":"v-42010519cc","file":"p3-v-42010519cc.png","hook":"Tea tins that outlast the tea","cta":"Visit the shop","picture":"p3-art.png","family":"poster"},{"id":"v-915cd84ebc","file":"p3-v-915cd84ebc.png","hook":"A tin worth keeping after the tea","cta":"See the tins","picture":"p3-art.png","family":"collage"},{"id":"v-339a0e5e36","file":"p3-v-339a0e5e36.png","hook":"Tea tins that outlast the tea","cta":"Visit the shop","picture":"p3-art.png","family":"collage"},{"id":"v-6e94580e1a","file":"p3-v-6e94580e1a.png","hook":"Tea tins that outlast the tea","cta":"See the tins","picture":"p3-art.png","family":"poster"},{"id":"v-4af5d753f3","file":"p3-v-4af5d753f3.png","hook":"Tea tins that outlast the tea","cta":"See the tins","picture":"p3-art.png","family":"collage"},{"id":"v-0d89613c12","file":"p3-v-0d89613c12.png","hook":"A tin worth keeping after the tea","cta":"Visit the shop","picture":"p3-art.png","family":"poster"},{"id":"v-abcb39e46d","file":"p3-v-abcb39e46d.png","hook":"A tin worth keeping after the tea","cta":"Visit the shop","picture":"p3-art.png","family":"collage"},{"id":"v-ac5e38e891","file":"p3-v-ac5e38e891.png","hook":"A tin worth keeping after the tea","cta":"See the tins","picture":"p3-art.png","family":"poster"}],"loop":null,"seed":1}
+    p3.png 399169 bytes
+    p3-ar.png 402789 bytes
+    p3-v-42010519cc.png 397269 bytes
+    p3-v-915cd84ebc.png 262727 bytes
+    p3-v-339a0e5e36.png 277453 bytes
+    p3-v-6e94580e1a.png 397269 bytes
+    p3-v-4af5d753f3.png 276515 bytes
+    p3-v-0d89613c12.png 397563 bytes
+    p3-v-abcb39e46d.png 263697 bytes
+    p3-v-ac5e38e891.png 397563 bytes
+    p3-variants.json 1470 bytes
+p4 post 2026-12-30 standIn=false
+  EN: Me: one gift only.
+Al Karama: tea tins, brass bookmarks, hand-bound journals.
+
+@souqkeepsakes.ae
+  files: p4.png, p4-ar.png
+  design: {"family":"trend","shape":"4:5","look":null,"overlay":[],"sizes":[],"variants":[],"loop":null,"trend":"caption"}
+    p4.png 362370 bytes
+    p4-ar.png 350779 bytes
+p5 post 2027-01-01 standIn=false
+  EN: A blank first page is a good thing to hold on 1 January. Ours are bound by hand, and the brass bookmarks are already waiting beside them in Al Karama.
+
+@souqkeepsakes.ae
+  files: p5.png, p5-ar.png, p5-1_91x1.png, p5-ar-1_91x1.png
+  design: {"family":"poster","shape":"4:5","look":null,"overlay":[],"sizes":[{"shape":"1.91:1","lang":"en","file":"p5-1_91x1.png","w":1200,"h":628},{"shape":"1.91:1","lang":"ar","file":"p5-ar-1_91x1.png","w":1200,"h":628}],"variants":[],"loop":null,"seed":2}
+    p5.png 488818 bytes
+    p5-ar.png 457966 bytes
+    p5-1_91x1.png 118379 bytes
+    p5-ar-1_91x1.png 116582 bytes
+repairs sent back to the writer: 2 (The Arabic caption reads as a word-for-word carry-over of the English and is wrong in two places. "أشرطة نحاسية" means brass ribbons or stra || The words are sound. Both captions are there. The Arabic is formal Modern Standard Arabic with no English sentence in it, apart from the han)
+seat creative-director 2026-12-23: {"ok":true}
+seat creative-director 2026-12-25: {"ok":false,"reasons":["The Arabic caption reads as a word-for-word carry-over of the English and is wrong in two places. \"أشرطة نحاسية\" means brass ribbons or straps, not bookmarks. The design copy
+seat creative-director 2026-12-25: {"ok":true}
+seat creative-director 2026-12-28: {"ok":true}
+seat creative-director 2026-12-30: {"ok":true}
+seat creative-director 2027-01-01: {"ok":false,"reasons":["The words are sound. Both captions are there. The Arabic is formal Modern Standard Arabic with no English sentence in it, apart from the handle. The copy claims only what the b
+seat creative-director 2027-01-01: {"ok":true}
+delivery zip kept: 3bf3ae9c0c6679f84704cdea9cf39fe343fbf4e0415959947a49051b8b022e4f.zip

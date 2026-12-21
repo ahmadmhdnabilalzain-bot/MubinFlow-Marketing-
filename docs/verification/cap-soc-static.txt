@@ -1,0 +1,153 @@
+cap-soc-static: the social order calls the social-templates families (cap map group social-static)
+Date: 21 December 2026. Branch claude/cap-soc-static. Unit rows: social-static t10 to t20 and 99dollarsocial.cap-t15.
+
+== ROOT CAUSE (as the brief states it, confirmed)
+The social order made a post as a plain picture and never called packages/social-templates. Nothing in
+tools/lib/social-order-seams.mjs reached a family, a look, an overlay, a trend layout, a size set, a
+variant matrix, a loop or the winners step, so every row failed condition 2 (an order cannot reach it).
+
+== WHAT WAS BUILT (the order step)
+1. The writer gives a post an optional `design` (packages/runner/src/social-agents.ts, tools/lib/
+   social-loop.mjs): family, shape, copy in English and Arabic (headline with emphasis runs, kicker,
+   body, cta, stat), look, overlay layers, trend layout, sizes, variants, loop, people, seed.
+   Only a post carries it. The options reach the maker only through the door: skills/social-design/
+   SKILL.md, ingested with `node tools/pool.mjs ingest skills/social-design/SKILL.md --service
+   social-content --segment rules` (recorded in org/pool-ingests.json).
+2. tools/lib/social-design-spec.mjs checks a design in words before anything is drawn (family, held
+   families, copy limits, look, overlay, trend, sizes, variants, people dress and scene).
+   tools/lib/social-order-design.mjs: the owner terms gate on every word drawn in a picture (both
+   languages), a trial layout on a stand-in picture BEFORE any picture is paid for (a headline that
+   spills goes back to the writer), the one-character-across-the-set people frames, and finishPost.
+   tools/lib/social-design.mjs draws it: look on the picture, then the family layout (or the trend
+   layout), then the overlay, then the other sizes, the variants (packages/social-chain variantsOf)
+   and the loop (packages/motion-html postLoop, GIF and MP4). pN.png is the finished English post,
+   pN-ar.png the Arabic one, pN-art.png the picture.
+3. tools/lib/social-order-seams.mjs: makeSet, senior (rework), repair and revise vet and draw the
+   design; a design that cannot be made after two tries with the writer leaves the post a plain
+   picture and says why (piece.design.skipped). The wiring (social-order-wiring.mjs) takes the
+   client's brand kit and earlier per-ad results from the host's records (social-brand,
+   social-performance). A family on the floor's hold (4nt) is refused to a client; `proof` is the
+   studio flag, set by code in the wiring, never by the client or the maker.
+4. Winners step (tools/lib/social-winners.mjs over packages/ad-report): the order reads the earlier
+   per-ad rows before the writer, ranks them with a minimum-impressions guard, names the traits that
+   lift the result and gives the writer seeds (traits only); the post names the seed it followed.
+
+== T15, PEOPLE: THE CAUSE OF THE REFUSAL, FOUND AND FIXED (not the gate)
+The people frames were refused for one cause that also stopped EVERY picture the loop makes: the
+pre-make gate (4tn, 4tp) wants a plan to list the guideline files (docs/standards/ui-bans*.md) and
+nothing passed that list. Three places lacked it: the loop's draft step (tools/lib/gen-loop.mjs),
+the usage gateway's call context (the render's gate reads checklist from withUsage) and the render
+contexts of tools/lib/social-pictures.mjs and tools/lib/social-people.mjs. Fix: tools/lib/plan-guidelines.mjs
+(one copy; website-steps re-exports it) gives the plan call the guideline text and lists the files; the
+render carries the list in its context and in its usage context. The gate is unchanged.
+Before (live, tools/social-people-live.mjs):
+  premake refused pictures: the plan lists no answer for the guideline files: docs/standards/ui-bans.md, ...
+After (live, same script, 21 December 2026):
+  frame 1: character char-5ad99c8b, standIn=true, why=review held (4ts): the frame is a stand-in
+  frame 2: character char-5ad99c8b, standIn=true, why=-
+  usage: social-people-draft media-generation claude-sonnet-5-5 USD 0.0324
+  usage: social-people-draft media-generation google/nano-banana-3 USD 0.0395 plan 0085b1af-2aef-4a3e-9394-f53f39583bbf
+The draft render went out on fal naming its plan call and passed every gate. It cannot become a final
+frame while the generation loop's review is held (4ts, 4ua): the loop stops at the draft by rule, so the
+frames are labelled stand-ins. That is a hold the lead lifts on the owner's word, not a fault in the code.
+ROW T15 STAYS OPEN, condition 1 (made live): blocked by 4ts, not by the gate. Once 4ts lifts, re-run
+`NODE_USE_ENV_PROXY=1 node --import tsx tools/social-people-live.mjs` and the order (a people post).
+The same 4ts hold means every order picture is a stand-in in a real run; the proofs below used pictures
+drawn in code (a plain gradient, through the order's own `pictures` port) so the look could be applied.
+
+== LIVE ORDERS (tools/social-design-live.mjs <a|b|c>; real writer, creative director and managing
+director on the session through the knowledge door, signed Stripe test-mode payment, the job machine,
+the delivery zip; studio proof flag for held families; clients made up; per-ad rows a labelled fixture,
+no ad account touched, 4uo). Files: lab/reach/social-design/<a|b|c>/ (pictures at 540 px wide; the
+order's own files are 1080 px, sizes in run.txt).
+-- order a, a gift shop (made up): five posts
+Live proof of the design step: order a, Souq Keepsakes
+payment: a signed Stripe test-mode event, verified; order paid
+first set: p1:post:waiting p2:post:waiting p3:post:waiting p4:post:waiting p5:post:waiting
+final: p1:post:approved p2:post:approved p3:post:approved p4:post:approved p5:post:approved done=true
+door: the writer's call carried the segments social-content/rules@a8249807, social-content/order-steps@b4467907; the rules segment holds "Social design options": true
+usage lines 20; metered USD 3.1793
+winners given to the writer: ["Seed 1: keep cta=visit, family=poster; try a new hook (rank 1 of 6).","Seed 2: keep hook=proof, family=poster; try a new cta (rank 2 of 6).","Seed 3: keep hook=proof, cta=visit; try a new family (rank 3 of 6)."]
+p1 post 2026-12-23 standIn=false
+  files: p1.png, p1-ar.png
+  design: {"family":"keepsake","shape":"4:5","look":null,"overlay":[],"sizes":[],"variants":[],"loop":null}
+p2 post 2026-12-25 standIn=false
+  files: p2.png, p2-ar.png, p2-loop.mp4, p2-loop.gif
+  design: {"family":"atelier","shape":"4:5","look":null,"overlay":[],"sizes":[],"variants":[],"loop":{"mp4":"p2-loop.mp4","gif":"p2-loop.gif","gifBytes":9582751}}
+p3 post 2026-12-28 standIn=false
+  files: p3.png, p3-ar.png, p3-v-42010519cc.png, p3-v-915cd84ebc.png, p3-v-339a0e5e36.png, p3-v-6e94580e1a.png, p3-v-4af5d753f3.png, p3-v-0d89613c12.png, p3-v-abcb39e46d.png, p3-v-ac5e38e891.png, p3-variants.json
+  design: {"family":"poster","shape":"4:5","look":null,"overlay":[],"sizes":[],"variants":[{"id":"v-42010519cc","file":"p3-v-42010519cc.png","hook":"Tea tins that outlast the tea","cta":"Visit the shop","picture":"p3-art.png","family":"poster"},{"id":"v-915cd84ebc","file":"p3-v-915cd84ebc.png","hook":"A tin worth keeping after t
+p4 post 2026-12-30 standIn=false
+  files: p4.png, p4-ar.png
+  design: {"family":"trend","shape":"4:5","look":null,"overlay":[],"sizes":[],"variants":[],"loop":null,"trend":"caption"}
+p5 post 2027-01-01 standIn=false
+  files: p5.png, p5-ar.png, p5-1_91x1.png, p5-ar-1_91x1.png
+  design: {"family":"poster","shape":"4:5","look":null,"overlay":[],"sizes":[{"shape":"1.91:1","lang":"en","file":"p5-1_91x1.png","w":1200,"h":628},{"shape":"1.91:1","lang":"ar","file":"p5-ar-1_91x1.png","w":1200,"h":628}],"variants":[],"loop":null,"seed":2}
+repairs sent back to the writer: 2 (The Arabic caption reads as a word-for-word carry-over of the English and is wrong in two places. "أشرطة نحاسية" means brass ribbons or stra || The words are sound. Both captions are there. The Arabic is formal Modern Standard Arabic with no English sentence in it, apart from the han)
+delivery zip kept: 3bf3ae9c0c6679f84704cdea9cf39fe343fbf4e0415959947a49051b8b022e4f.zip
+-- order b, a property agency (made up): two listing posts
+Live proof of the design step: order b, Marina Nest Properties
+payment: a signed Stripe test-mode event, verified; order paid
+first set: p1:post:waiting p2:post:waiting
+final: p1:post:approved p2:post:approved done=true
+door: the writer's call carried 17 packs; "Social design options" in them: false
+usage lines 14; metered USD 0.7577
+winners given to the writer: []
+p1 post 2026-12-23 standIn=false
+  files: p1.png, p1-ar.png
+  design: {"family":"listing","shape":"4:5","look":null,"overlay":[],"sizes":[],"variants":[],"loop":null}
+p2 post 2026-12-25 standIn=false
+  files: p2.png, p2-ar.png
+  design: {"family":"listing","shape":"4:5","look":null,"overlay":[],"sizes":[],"variants":[],"loop":null}
+repairs sent back to the writer: 2 (The Arabic design stat reads "1.95 مليون" with no currency. The English side shows "AED 1.95M". The house rule is that every financial figur || The post is a property advert for a specific listing, and it carries no advertising permit number or QR code. The brief doesn't hold one eit)
+delivery zip kept: 6996dc09ad375cb9458960243cc3d8c4bd35d02b242531d0266d09025155eb60.zip
+-- order c, the same shop: a halftone look on one post, doodles on another
+Live proof of the design step: order c, Souq Keepsakes
+payment: a signed Stripe test-mode event, verified; order paid
+first set: p1:post:waiting p2:post:held
+final: p1:post:approved p2:post:waiting done=undefined
+door: the writer's call carried the segments social-content/rules@a8249807, social-content/order-steps@b4467907; the rules segment holds "Social design options": true
+usage lines 38; metered USD 1.9529
+winners given to the writer: []
+p1 post 2026-12-23 standIn=false
+  files: p1.png, p1-ar.png
+  design: {"family":"keepsake","shape":"4:5","look":"halftone-generator","overlay":[],"sizes":[],"variants":[],"loop":null}
+p2 post 2026-12-25 standIn=false
+  files: p2.png, p2-ar.png
+  design: {"family":"keepsake","shape":"4:5","look":null,"overlay":[{"layer":"circle","asked":"headline-end","used":"middle-end","moved":true},{"layer":"scribble","asked":"headline-below","used":"bottom-start","moved":true}],"sizes":[],"variants":[],"loop":null}
+repairs sent back to the writer: 8 (The Arabic names the district wrongly. The caption says «بحي كرامة», the body says «بحي كرامة» and the call to action says «زورونا في كرامة» || The doodle does not match the brief. The client asked for a scribble underline below the headline. In the rendered post the scribble sits at || The sc
+delivery zip kept: none
+What the writer chose (from the files above): t12 keepsake p1 (a); t13 listing p1, p2 (b); t11 runs
+(*italic* in the headlines of a p1, p2, p3, p5); t14 trend caption p4 (a); t17 loop p2 (a: p2-loop.mp4
+and the GIF, 9.6 MB under the 15 MB cap); t18 1.91:1 size of both languages p5 (a); t19 8 variants with
+hook, cta, picture and family labels p3 (a, p3-variants.json); t20 winners seeds 1 to 3 given, seed 1
+and 2 named by p3 and p5 (a); t10 halftone-generator applied to a made picture, p1 (c); t16 circle and
+scribble placed (asked and used anchors recorded) p2 (c). The seat returned some posts for caption
+and brief reasons (Arabic word choice, a duplicated handle, the picture against the brief, where a
+doodle sat); each went back to the writer and passed. Order c's second post was released to the
+client (waiting) when the proof's tick budget ended; the zip of c was not built.
+
+== TESTS
+tools/social-design.test.mjs (15, the order cases run through the real seams under tsx),
+tools/gen-loop-guidelines.test.mjs (4), tools/social-people-gate.test.mjs (1),
+packages/runner/tests/social-agents.test.ts (+3, 18 total).
+Planted: with the base social-order-seams.mjs put back, social-design.test.mjs: 0 pass, 15 fail (the
+order cannot reach the technique). With gen-loop.mjs of the base, gen-loop-guidelines.test.mjs fails
+test 2 (a picture plan under the real list). With the committed social-people.mjs before the usage
+context change, social-people-gate.test.mjs fails.
+Suites run today: node --test tools/social-*.test.mjs gen-loop* website-* visual-flow* make-preview*
+pool-* knowledge-pool order-* pre-make* flow-* rival-gaps*: 779 pass, 1 fail; the one failure is
+tools/gen-loop-scan.test.mjs "every call site is in a list", from two entries already in the base
+(web-capc-wire-live.mjs and lib/arabic-tools-tier.mjs listed twice in org/gen-loop-skip.json; also
+fails on the base without my files). My live script is listed there. worker-service social vitest
+(6 files, 59 tests), runner social-agents (18), social-templates (156): all pass; tsc --noEmit of
+runner and worker-service clean; node tools/check-lines.mjs, node tools/build-pool.mjs --check and
+node tools/pool.mjs ingest-check pass.
+Also changed: packages/social-templates/src/runs-css.ts, an italic run keeps a small gap after it (the
+seat read "writing in" as "writingin"; social-templates 156 pass).
+
+== SPEND
+Model steps on the session, no API key (4us): USD 27.6 metered across the order runs (the first runs
+looped between a mismatched code-drawn picture and the seat, about USD 9 of it, before the proof's
+brief named the artwork; two more stopped on a shape the writer used), USD 0.20 for the people frames.
+fal: USD 0.04 (one draft frame). No judged run, no look scored by the worker (4tr, 4sm).
