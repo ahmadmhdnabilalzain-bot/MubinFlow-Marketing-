@@ -48,6 +48,9 @@ export const ORDER_CALL_SITES = [
 
 const LIB = 'builds the library\'s own packs and pictures, not an order';
 export const NOT_ON_AN_ORDER = [
+  { file: 'tools/lib/card-preview-command.mjs',
+    why: 'the reader sees one finished picture and the facts it must '
+      + 'show, and reports faults; it writes nothing for the order' },
   { file: 'tools/lib/study-claude.mjs',
     why: 'the study reads a public profile before any order exists (the '
       + 'form step of 4uk); its input is the profile, not the order' },

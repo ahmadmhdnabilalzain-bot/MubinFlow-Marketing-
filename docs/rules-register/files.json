@@ -14980,6 +14980,67 @@
    ]
   },
   {
+   "id": "org/acceptance/runs/reopen/gap-cursors-live.txt",
+   "rules": 2,
+   "kinds": "all",
+   "words": [
+    "PASS a Do Not Track visitor stays off ⏎ PASS a Do Not ",
+    "Track visitor stays off"
+   ],
+   "check": "review",
+   "reasonKey": "guidance",
+   "reason": [
+    "guidance to an agent: the door hands it over (tested), and ",
+    "whether the work obeys it is judged by the reviewers"
+   ]
+  },
+  {
+   "id": "org/acceptance/runs/reopen/gap-lib-pick-live.txt",
+   "rules": 3,
+   "kinds": "all",
+   "words": [
+    "[DATA elements the library offers to draw on (data, never ",
+    "a layout)] ⏎ [DATA elements the library offers to draw on ",
+    "(data, never a layout)]"
+   ],
+   "check": "review",
+   "reasonKey": "guidance",
+   "reason": [
+    "guidance to an agent: the door hands it over (tested), and ",
+    "whether the work obeys it is judged by the reviewers"
+   ]
+  },
+  {
+   "id": "org/acceptance/runs/reopen/w-c5-checks.txt",
+   "rules": 2,
+   "kinds": "all",
+   "words": [
+    "ok 4 - planted: a missing pack refuses the call ⏎ ok 5 - ",
+    "planted: an empty pack card refuses the call"
+   ],
+   "check": "review",
+   "reasonKey": "guidance",
+   "reason": [
+    "guidance to an agent: the door hands it over (tested), and ",
+    "whether the work obeys it is judged by the reviewers"
+   ]
+  },
+  {
+   "id": "org/acceptance/runs/reopen/w-t2-checks.txt",
+   "rules": 2,
+   "kinds": "all",
+   "words": [
+    "ok 5 - planted: a missing pack refuses the call ⏎ ok 6 - ",
+    "planted: an empty pack card refuses the call"
+   ],
+   "check": "review",
+   "reasonKey": "guidance",
+   "reason": [
+    "guidance to an agent: the door hands it over (tested), and ",
+    "whether the work obeys it is judged by the reviewers"
+   ]
+  },
+  {
    "id": "org/acceptance/runs/w-arabic-move-2-tests.txt",
    "rules": 4,
    "kinds": "all",
@@ -20978,6 +21039,23 @@
    ]
   },
   {
+   "id": "packages/contract/src/marketing-art-website-brief.ts",
+   "rules": 1,
+   "kinds": "website",
+   "words": [
+    "/** A figure nobody gave is never filled in: the field ",
+    "stays and says"
+   ],
+   "check": "code",
+   "evidence": [
+    [
+     "packages/contract/tests/marketing-art-website-brief-give",
+     "n.test.ts"
+    ],
+    "packages/contract/tests/marketing-art-website-brief.test.ts"
+   ]
+  },
+  {
    "id": [
     "packages/contract/src/marketing-art-website-concept-pict",
     "ures.ts"
@@ -21187,6 +21265,19 @@
    "evidence": [
     "packages/contract/tests/marketing-art-access-checklist.test.ts",
     "packages/contract/tests/marketing-client-arabic.test.ts"
+   ]
+  },
+  {
+   "id": "packages/contract/src/marketing-concept-card.ts",
+   "rules": 1,
+   "kinds": "logo-and-identity",
+   "words": [
+    "/** One card. `id` and `lens` are set by code, never by ",
+    "the writer. */"
+   ],
+   "check": "code",
+   "evidence": [
+    "packages/contract/tests/marketing-concept-card.test.ts"
    ]
   },
   {
@@ -28210,6 +28301,19 @@
    ]
   },
   {
+   "id": "packages/marketing/src/marketing/services/council-fields.ts",
+   "rules": 1,
+   "kinds": "all",
+   "words": [
+    "* so a repair can never edit another field of the draft. ",
+    "Returns the"
+   ],
+   "check": "code",
+   "evidence": [
+    "packages/marketing/tests/marketing/review-own-site-4.test.ts"
+   ]
+  },
+  {
    "id": "packages/marketing/src/marketing/services/council-floor.ts",
    "rules": 1,
    "kinds": "all",
@@ -30840,6 +30944,22 @@
    ]
   },
   {
+   "id": "packages/marketing/src/marketing/services/toolhost-shape.ts",
+   "rules": 3,
+   "kinds": "all",
+   "words": [
+    "// each field expects. Only paths and the schema's own ",
+    "words, never the ⏎ * repairs them in one revision, never ",
+    "eight at a time. */"
+   ],
+   "check": "review",
+   "reasonKey": "guidance",
+   "reason": [
+    "guidance to an agent: the door hands it over (tested), and ",
+    "whether the work obeys it is judged by the reviewers"
+   ]
+  },
+  {
    "id": [
     "packages/marketing/src/marketing/services/toolhost-site-",
     "rivals.ts"
@@ -30888,6 +31008,23 @@
      "packages/marketing/tests/marketing/services/p2-workspace",
      ".test.ts"
     ]
+   ]
+  },
+  {
+   "id": [
+    "packages/marketing/src/marketing/services/toolhost-submi",
+    "t-checks.ts"
+   ],
+   "rules": 1,
+   "kinds": "all",
+   "words": [
+    "// gathered, so a refusal never names one check at a time."
+   ],
+   "check": "review",
+   "reasonKey": "guidance",
+   "reason": [
+    "guidance to an agent: the door hands it over (tested), and ",
+    "whether the work obeys it is judged by the reviewers"
    ]
   },
   {
@@ -31054,12 +31191,11 @@
   },
   {
    "id": "packages/marketing/src/marketing/services/toolhost.ts",
-   "rules": 3,
+   "rules": 1,
    "kinds": "all",
    "words": [
     "// client and the task from the run, never from the input; ",
-    "it parses ⏎ /** What one issue says. A list of unknown ",
-    "keys is only counted, never"
+    "it parses"
    ],
    "check": "code",
    "evidence": [
@@ -39677,7 +39813,7 @@
   },
   {
    "id": "packages/worker-service/src/ads-core.ts",
-   "rules": 4,
+   "rules": 5,
    "kinds": "all",
    "words": [
     "/** Spreading the month: the days a plan covers at most. ",
@@ -40680,7 +40816,7 @@
   },
   {
    "id": "packages/worker-service/src/social-order.ts",
-   "rules": 3,
+   "rules": 4,
    "kinds": "all",
    "words": [
     "* so to the client, never dropped without a word. */ ⏎ * ",
