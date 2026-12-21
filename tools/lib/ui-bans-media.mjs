@@ -1,6 +1,5 @@
 // Pictures, emoji, 3D, WebGL, image-model detectors (4sf, 4sg, 4sh, 4sz).
 import { isCommentLine, lineIndex } from './ui-bans-css.mjs';
-import { capsByHelper } from './ui-bans-helper-cap.mjs';
 
 const STOCK = new RegExp(['unsplash\\.com', 'pexels\\.com',
   'pixabay\\.com', 'shutterstock', 'istockphoto', 'gettyimages',
@@ -70,7 +69,7 @@ const REDUCED = new RegExp('prefers-reduced-motion|useReducedMotion'
 
 // 4sh 67 and the 4sh ruling: pause off screen, DPR cap 2, reduced-motion
 // fallback. A shared `webgl-budget` helper counts as all three.
-export function webglBudget({ rel, text }) {
+export function webglBudget({ text }) {
   const m = GL_USE.exec(text.replace(PROBE, blank));
   if (!m) return [];
   const at = lineIndex(text)(m.index);
@@ -81,7 +80,7 @@ export function webglBudget({ rel, text }) {
   const cap = DPR_CAP.exec(text);
   const nums = cap && (cap[1] ?? cap[2] ?? '2').match(/\d(?:\.\d+)?/g);
   const level = nums ? Math.max(...nums.map(Number)) : 0;
-  if ((!cap || level > 2) && !(!cap && capsByHelper({ rel, text }))) {
+  if (!cap || level > 2) {
     out.push({ line: at, why: 'WebGL without a device pixel ratio cap of 2' });
   }
   if (!REDUCED.test(text)) {
