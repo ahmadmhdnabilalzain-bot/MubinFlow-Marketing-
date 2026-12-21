@@ -1,178 +1,107 @@
 VERDICT: changes-asked
 
-The council stands, and no re-sit is asked. Every point below is a field
-the maker can correct while keeping the council's idea.
+The five are whole pages to the footer. Each carries the language switch, the
+exact suite names and statuses, all six coming-soon products on the first
+screen, Start MubinFlow - Marketing into the client app, Book a MubinFlow -
+Insurance Brokers demo into Contact, the footer word for word, and a sector
+pattern from the list. No re-sit is asked; the council stands. Each point
+below is a field the maker can correct.
 
-## What holds in all five
+## council-1, The Mechanism
 
-- Product names and statuses match the suite record. MubinFlow - Insurance
-  Brokers and MubinFlow - Marketing are marked Live, and the six others are
-  marked Coming soon with their exact names.
-- The actions are right. "Book a MubinFlow - Insurance Brokers demo" goes to
-  Contact with the product chosen. "Start MubinFlow - Marketing" opens the
-  client app, as Amendment 5 sets.
-- The footer lines are word for word, with no TRN.
-- No line says AI, CRM or ERP. No line narrows the audience, and there are
-  no prices or promised results.
-- Each text colour is named on its ground and meets AA. Yellow sits on the
-  action alone, and nothing is pure white or pure black.
-- Each concept uses a different real screen: client-claims,
-  company-overview, client-home, company-medical and client-cover.
+1. Field `leadBelief`. It still reads "present itself like the index of an
+   economy", which is left over from The Index (council-6). It does not carry
+   the mechanism idea.
+   - Rule: 4qh and 4rf, the concept holds one idea throughout.
+   - Change: rewrite it from the mechanism, for example "a company that runs
+     every sector on one shaft shows it in how its parts move together".
 
-## Faults common to all five approved concepts
+2. Fields `heroTreatment` and `lookAndFeel`. The sapphire-glass inserts repeat
+   the sapphire glass of council-2's columns and council-4's panes. Three of
+   the five then share one material world.
+   - Rule: 4rf, worlds differ in more than layout.
+   - Change: make the core machined metal alone, in brushed and polished
+     graphite with engraved edges. Glass then belongs to council-4.
 
-1. **The six coming-soon products are a count on the first screen, not
-   names.** Field: `layout` proof row, `heroTreatment` note 3 and
-   `pagePicture` rows 6 and 7.
-   - Today the first screen shows "+6 coming soon" and "Six sector systems
-     on the way".
-   - That leaves each coming-soon product off the first screen (4xr; lesson
-     am-13).
-   - Correction: name all six with their exact suite names and Coming soon,
-     either in the proof row or as note 3.
+## council-2, The Thread
 
-2. **The coming-soon cards cannot be reached.** Field: `suite.how` and the
-   suite-row line in `layout`.
-   - Today each card reads "no link, button, description or hover". That
-     breaks Amendments 4 and 6. The Products page holds seven tailored
-     products, each with its own professionally written page, and each page
-     leads to Contact with the product preselected.
-   - Correction: each of the seven tailored cards links to its own product
-     page.
-   - The six keep their Coming soon mark on the card and on the page, so
-     none reads as live.
-   - The Marketing card keeps its own treatment.
+3. Field `distinct.name`. "The Thread" keeps the textile word that the
+   correction removed from the hero.
+   - Rule: 4xt, no metaphor borrowed from another trade.
+   - Change: rename it, for example "The Line" or "First to Final".
 
-3. **Five first screens share one structure, against 4rf.** Field:
-   `layout`.
-   - All five run the same row order: eyebrow, headline, lead, two buttons,
-     proof, centrepiece, the Insurance Brokers screen chapter, the Marketing
-     chapter, the suite row, the closing band and the footer.
-   - All five carry the same three-note device, and notes 2 and 3 read the
-     same in every concept.
-   - Council-1, council-4 and council-5 all set the headline upper start
-     with the object on the end half.
-   - The `distinct.structure` labels promise five different structures, but
-     the layouts do not act them out. Each layout must carry its own:
-     - Council-1, full-bleed sections. Each chapter is a full-bleed section
-       that the arbor drives into the next.
-     - Council-2, timeline. The thread is the page's spine, and the
-       sections are stations on it.
-     - Council-3, grid-index. The eight objects form the index grid of the
-       page itself.
-     - Council-4, product tour. Pinned beats, one per party.
-     - Council-5, split screen. The globe stays pinned on one side while the
-       sector chapters scroll on the other.
-   - The notes must also differ in wording and placement per world.
+4. Fields `leadBelief`, `statement` and `motion`, plus the angle's "in both
+   scripts". These are left over from a bilingual-axis concept:
+   - the `leadBelief` is "a technology leader writes both its scripts";
+   - the `statement` is S5;
+   - the `motion` reads "the leading script takes its side".
 
-4. **The Marketing picture has no named subject.** Field:
-   `productAndWork` and `pagePicture` row 9.
-   - In four concepts it is "blank finished pieces", and in council-4 and
-     council-5 it is "finished work, no text". That breaks 4og: the picture
-     must show what MubinFlow - Marketing makes.
-   - The brief's own words give the subject: marketing and operations in
-     one place, with every piece approved by the client and what was done
-     shown.
-   - Name the subject in each concept's own visual world.
+   The page itself is one line of work from enquiry to report.
+   - Rule: 4qh, the concept holds its idea.
+   - Change: rewrite `leadBelief` and the angle from the unbroken line.
+   - Change: set `statement` to the S that the line acts out (S1 or S4).
+   - Change: write the Arabic motion as the line drawing from the right on
+     the right-to-left page.
 
-## Council-1, The Movement
+5. Field `heroTreatment`. The columns of "clear sapphire with caustics" share
+   council-4's material. See point 2.
+   - Rule: 4rf.
+   - Change: make the columns planes of light on the paper stage, or frosted
+     paper-toned ribs, so the line of ink light carries the world.
 
-5. **The hero borrows a metaphor from watchmaking (4xt).** Fields:
-   `heroTreatment`, `lookAndFeel`, `motion` and `pagePicture` row 7.
-   - A watch movement with jewel bearings and complications reads as a
-     watch house.
-   - Keep the council's idea: one part turns and every part turns. Word the
-     `centralIdea` as "a precision mechanism".
-   - Render it as a machined graphite and sapphire core of eight
-     interlocking rings, each carrying its product name in live text.
-   - Remove the watch cues: no jewels, no balance wheel, no dial.
+## council-3, One Standard
 
-## Council-2, The Thread
+6. Field `motion`, together with `lookAndFeel`. No Arabic page is described.
+   The camera's direction across the slab and the order of the 4 by 2 grid
+   are not mirrored for right to left.
+   - Rule: S5, Arabic is native and not mirrored by accident; 4rs.
+   - Change: state the Arabic camera path, the grid order from the right,
+     and the pad at the front-right.
 
-6. **The hero borrows a metaphor from weaving (4xt).** Fields:
-   `heroTreatment` and `pagePicture` row 7.
-   - A glass loom with warp strands reads as textile.
-   - Keep the unbroken line. Render eight glass sector columns, each named
-     in live text, with one line of light through all eight. Drop the words
-     loom, warp and woven.
+7. Field `layout`, "Lead of 28 words". Counted on spaces, as the standard
+   counts, the message is 30 words because the two dashes count.
+   - Rule: the stated count matches the text.
+   - Change: set the count to 30, or trim two words.
 
-7. **The lead repeats the headline.** Field: `message`.
-   - "From the first enquiry to the final report" restates the heading.
-     That is a slop tell, and it also drops who the system is for.
-   - Rewrite the lead to say what the all-in-one system covers. Name UAE
-     companies of every size.
+## council-4, One Record
 
-8. **The lead's word count is stale.** Field: `layout`, lead row. It says
-   28 words, but the corrected lead has 23. Match the count to the final
-   lead.
+8. Fields `headline` and `centralIdea`. "Your team and clients on one record"
+   and "every party to the work sees one truth" give the whole family a
+   feature that belongs to MubinFlow - Insurance Brokers. The source is the
+   brochure's "Three experiences, one system". The signed facts do not say
+   the six coming-soon systems give clients their own view.
+   - Rule: 4xr, no feature of one product credited to the family.
+   - Change: make the headline and idea the company-wide record, for example
+     "Every part of your company on one record." Keep the three parties
+     named as MubinFlow - Insurance Brokers' proof, as the message and hero
+     label already do.
 
-## Council-3, One Standard
+## council-5, Built in Dubai
 
-9. **The first screen shows no software, against S1 and field 6.** Field:
-   `heroTreatment` and `pagePicture` row 7.
-   - Every object on the slab is a craft object. A visitor reads "trades",
-     not "technology company", until the second chapter.
-   - Correction: bring the client-home screen onto the slab, composited
-     afterwards. Tag it "Live · MubinFlow - Insurance Brokers" and "Example:
-     demo with fictional data".
-   - Give each object its product name as live text beside it.
+9. Fields `centralIdea` and the `layout` eyebrow. "A national platform" can
+   read as an official or state-backed status, which the signed facts do not
+   hold.
+   - Rule: no compliance or regulator-style claims (ruling 5); 4pj.
+   - Change: write "a platform for the whole country" in the idea, and use an
+     eyebrow such as "From Dubai, one system for each sector".
 
-10. **The lead's word count is stale.** Field: `layout`, lead row. It says
-    26 words, but the corrected lead has about 30. Match the count.
+10. Fields `lookAndFeel` and `heroTreatment` disagree. One says "one matte
+    obsidian globe under a soft key light"; the other says "graphite relief
+    under one raking light".
+    - Rule: one art direction per page (ui-bans-2 B, imagery).
+    - Change: state one surface and one light in both fields.
 
-## Council-4, One Record
+## Across the set
 
-11. **One product's feature is credited to the whole family (4xr).**
-    Fields: `headline`, `message` and `centralIdea`.
-    - "Your team and clients on one record" and "Each MubinFlow system is
-      built this way" credit the three-party view to all eight. Customer
-      app plus corporate portal plus brokerage is a MubinFlow - Insurance
-      Brokers feature in the brochure. No source gives it to the other
-      seven.
-    - Correction: the headline speaks for the family, for example "Your
-      whole company on one record."
-    - The message names the three views as MubinFlow - Insurance Brokers'
-      proof.
-    - The family claim stays within Amendment 9: every part of a company's
-      work, with workflow and reporting on one record.
-
-12. **The header leaves out Marketing.** Field: `layout` row 1 and
-    `pagePicture` row 1.
-    - The header reads "Products, About, Contact". Amendment 6 gives
-      MubinFlow - Marketing its own page, and the other four headers carry
-      it.
-    - Add Marketing to the header.
-
-13. **The paper header band breaks the graphite page.** Field:
-    `lookAndFeel` and `layout` row 1.
-    - The light #F4F6F8 band at the top of a graphite page is a jarring
-      light-to-dark seam (ui-bans-3, item 187).
-    - Correction: either state how the band joins the page (a 0.5 px
-      hairline and a framed edge), or set the paper wordmark on the
-      graphite ground as the other dark concepts do.
-
-## Council-5, Built in Dubai
-
-14. **The headline states origin, not the vision (4rb, 4qn).** Field:
-    `headline`.
-    - "Built in Dubai for UAE companies." is a locator line. The
-      council's idea is a national platform with a system for each sector
-      of the economy.
-    - The headline must carry that, for example "A system for every sector
-      of the UAE."
-    - Keep Dubai in the eyebrow and in the proof.
-
-15. **The lead repeats itself.** Field: `message`.
-    - It names the UAE twice ("UAE economy ... across the UAE"), and the
-      headline already names it. Say it once.
-
-16. **The lead's word count is stale.** Field: `layout`, lead row. It says
-    29 words, but the corrected lead has 26. Match the count.
-
-## Rejected concepts
-
-Council-6, cd-register and cd-switchboard keep their reasons. No change is
-asked of them.
+- No AI wording appears, no result is promised, no price is shown, and the
+  licence stands as given. The checks pass on these.
+- With points 2 and 5 made, the five hold apart as follows:
+  - council-1: machined metal;
+  - council-2: light on paper;
+  - council-3: a photographed still life;
+  - council-4: glass panes carrying the real screen;
+  - council-5: a relief globe.
+- Rule 4rf is then met in material as well as structure.
 
 ---
 
@@ -180,5 +109,5 @@ Files sent (2):
 - skills/creative-director/SKILL.md
 - jobs/mubinflow-ae-site/docs/business-read.md
 Model: claude-opus-5-5
-Tokens: 226954 in, 14347 out, 0 thinking
-Cost: USD 0.9961
+Tokens: 227133 in, 8676 out, 0 thinking
+Cost: USD 0.8835
