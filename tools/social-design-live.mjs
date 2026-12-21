@@ -66,7 +66,7 @@ const art = (n) => { const f = path.join(work, `art-${n}.png`);
   const [c0, c1] = spec.art;
   execFileSync('ffmpeg', ['-v', 'error', '-y', '-f', 'lavfi', '-i',
     `gradients=s=1080x1350:c0=${c0}:c1=${c1}:x0=0:y0=0:x1=1080:y1=1350:`
-    + 'n=2:speed=0,format=rgb24', '-frames:v', '1', f]);
+    + 'n=2:speed=0.00001,format=rgb24', '-frames:v', '1', f]);
   return fs.readFileSync(f); };
 let drawn = 0;
 const wiring = await socialOrderWiring({ records, model, agents,
