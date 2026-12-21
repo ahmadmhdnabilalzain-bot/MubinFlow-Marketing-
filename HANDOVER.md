@@ -8,7 +8,7 @@
 
 ## START HERE (lead on the owner's next account, from 21 December)
 
-Updated: 2026-12-21T23:00Z (new lead)
+Updated: 2026-12-21T23:10Z (new lead)
 
 The owner is moving to another account again. Nothing is lost: all
 work is on GitHub, and this file, LEDGER.md and the chat record below
@@ -25,7 +25,7 @@ Read, in this order:
 
 Rule 4uw: push this file at least every 30 minutes while work runs.
 
-## Current state (21 December, 23:00Z)
+## Current state (21 December, 23:10Z)
 
 Lead session `session_01VEtrwk35GCShxK7z6Jiygu` (new account). Owner
 decisions today: LEDGER 4xy to 4ys. Detailed log of the day:
@@ -38,39 +38,44 @@ docs/history/handover-archive.md (top).
   page, sent back twice by the creative director's review (11 points,
   then 2) and approved at version 33. It is filed on the order. The
   three reviews: jobs/mubinflow-ae-site/docs/website-concept-review-*.
-- NEXT on the order, in this order: the concept's sign-off by code (the
-  approved review is the sign-off, 4qp; the command does not exist yet,
-  the lead writes it), the Arabic headline gate, four `legal` commands
-  (privacy and terms, en and ar, from the client's present site; before
-  website-brief is made), then website-brief, measurement plan, Arabic
-  sheet and copy, design and build.
+- SIGNED 22:57Z on that review through the flow's `step` command; the
+  picked picture is filed; the client's own Privacy and Terms texts
+  (English and Arabic) are filed with `legal`.
+- STOPPED at website-brief: v1 was returned by its review at 23:04Z
+  (USD 3.17). tools/lib/site-facts.mjs reads the first intake, not the
+  signed brief v9, so the Marketing page, the Vision and the footer were
+  missing. W-SITE-DOCS is fixing the source for all four documents; do
+  not run the other three before that is joined.
+- NEXT after the fix: website-brief v2, measurement-plan,
+  arabic-brand-sheet, website-copy (each `make`), the client's approval,
+  the Arabic headline gate (it runs inside website-visuals), design and
+  build. The client-app address for Marketing's Start is still open.
 - Reviews of this order are lifted one entry at a time (4yq): versions
-  31 to 33 of the concept are spent, 34 is open. The site documents
-  need one each at version 1: website-brief/operations-manager,
-  measurement-plan/account-manager, arabic-brand-sheet and
-  website-copy/creative-director.
+  31 to 33 of the concept and version 1 of website-brief are spent.
+  Open: measurement-plan/account-manager, arabic-brand-sheet and
+  website-copy/creative-director, all version 1. website-brief needs one
+  for version 2.
 - Joined and pushed with this file: cards 1 to 4 with their reviews,
-  own-site-3, site documents and legal pages up to 7395933f0, one
+  own-site-3, site documents and legal pages up to e2f63ce59, one
   client approval of three documents, client timeline, marketing
-  screens, the app's agents on 5.6 (4yr) with its review so far.
+  screens, the app's agents on 5.6 (4yr) with its finished review.
 - Running, none may do a paid run or open a PR: W-SITE-BUILD
   (session_01VEtrwm2YnYEWDq7cRQXT7w, the whole site: 5 pages, two
   languages, 3D and motion), W-CARDS-APP
   (session_01VEtrwmCHBJoFaEo3iihADS, the card path in the live app)
   with reviewer session_01VEtrwjGDkccmKPW8V2eB6k, W-CARDS-4
-  (session_01VEtrwmJfufpDQ6ZGNan3Rf, last rule gaps), W-REVIEW models
-  5.6 (session_01VEtrwjuapHVsPxZQgph8Dj), W-CLIENT-TIMELINE's approval
+  (session_01VEtrwmJfufpDQ6ZGNan3Rf, last rule gaps),
+  W-SITE-DOCS (session_01VEtrwmQAnx3XvMYC2sBxoC, the source fix), W-CLIENT-TIMELINE's approval
   page with reviewer session_01VEtrwo3DXTegmR16E3xFYb.
 - Known red checks, each with an owner: option-keep (the shown set of
   cards is not kept with the pick, W-CARDS-4), pre-make 4tr (the
-  rehearsal's test kit sits in the paid command, W-CARDS-4),
-  order-context (card-deps.mjs), arabic-bypass (two test files to list).
+  rehearsal's test kit sits in the paid command, W-CARDS-4).
 - Waits for the owner: acceptance records of code that makes no model
   call are asked for a model-call trace; the lead proposed that a
   checked "no model call" line replaces it. A session cannot decide it.
 - Acceptance: 35 open records, 4 done, 15 not done, 16 reopened
   (claude/w-accept-reopen; never cherry-pick its removed gate patch).
-- Spend recorded 21 December: about USD 308, the own site about 116.
+- Spend recorded 21 December: about USD 311, the own site about 119.
 - Full tools run at 6e6f50c7e: 6,418 of 6,461 pass; what stays red is
   mostly machine tools absent here (ffmpeg prores/webm, pysubs2,
   opencv, OTIO, hunspell). PR #66 merges when suite and check are green.
