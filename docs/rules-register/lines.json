@@ -38122,8 +38122,8 @@
    "kinds": "all",
    "check": "code",
    "evidence": [
-    "tools/contra-pool.test.mjs",
-    "tools/judge-standards.test.mjs"
+    "tools/cd-perfection.test.mjs",
+    "tools/contra-pool.test.mjs"
    ]
   },
   {
@@ -38773,9 +38773,9 @@
    ]
   },
   {
-   "id": "org/gen-loop-skip.json:217",
+   "id": "org/gen-loop-skip.json:223",
    "file": "org/gen-loop-skip.json",
-   "line": 217,
+   "line": 223,
    "words": [
     "\"why\": \"a test baseline, never delivered\","
    ],
@@ -38894,21 +38894,6 @@
    "id": "org/knowledge-map.json:3292",
    "file": "org/knowledge-map.json",
    "line": 3292,
-   "words": [
-    "\"why\": \"selling prices: read by the engine, never by a ",
-    "maker\""
-   ],
-   "kinds": "all",
-   "check": "code",
-   "evidence": [
-    "tools/gen-loop-services.test.mjs",
-    "tools/judging-service.test.mjs"
-   ]
-  },
-  {
-   "id": "org/knowledge-map.json:3296",
-   "file": "org/knowledge-map.json",
-   "line": 3296,
    "words": [
     "\"why\": \"selling prices: read by the engine, never by a ",
     "maker\""
@@ -40249,24 +40234,9 @@
    ]
   },
   {
-   "id": "org/ledger-debt.json:130",
+   "id": "org/ledger-debt.json:466",
    "file": "org/ledger-debt.json",
-   "line": 130,
-   "words": [
-    "\"are tested. Left: packages/worker-service/src/silence.ts ",
-    "never\","
-   ],
-   "kinds": "all",
-   "check": "code",
-   "evidence": [
-    "tools/ledger-map.test.mjs",
-    "tools/video-paths.test.mjs"
-   ]
-  },
-  {
-   "id": "org/ledger-debt.json:516",
-   "file": "org/ledger-debt.json",
-   "line": 516,
+   "line": 466,
    "words": [
     "\"scope.ts, not in U03, must call it.\""
    ],
@@ -40278,57 +40248,12 @@
    ]
   },
   {
-   "id": "org/ledger-debt.json:998",
+   "id": "org/ledger-debt.json:758",
    "file": "org/ledger-debt.json",
-   "line": 998,
-   "words": [
-    "\"plan\": \"capability map marks only these exceptions; test ",
-    "refuses others\","
-   ],
-   "kinds": "all",
-   "check": "code",
-   "evidence": [
-    "tools/ledger-map.test.mjs",
-    "tools/video-paths.test.mjs"
-   ]
-  },
-  {
-   "id": "org/ledger-debt.json:1214",
-   "file": "org/ledger-debt.json",
-   "line": 1214,
+   "line": 758,
    "words": [
     "\"Built: catalogue, recount, never-sold test, verdicts ",
     "void.\","
-   ],
-   "kinds": "all",
-   "check": "code",
-   "evidence": [
-    "tools/ledger-map.test.mjs",
-    "tools/video-paths.test.mjs"
-   ]
-  },
-  {
-   "id": "org/ledger-debt.json:1233",
-   "file": "org/ledger-debt.json",
-   "line": 1233,
-   "words": [
-    "\"plan\": \"brief v7 and a read-back fact: all-in-one, never ",
-    "only CRM/ERP\","
-   ],
-   "kinds": "all",
-   "check": "code",
-   "evidence": [
-    "tools/ledger-map.test.mjs",
-    "tools/video-paths.test.mjs"
-   ]
-  },
-  {
-   "id": "org/ledger-debt.json:1266",
-   "file": "org/ledger-debt.json",
-   "line": 1266,
-   "words": [
-    "\"plan\": \"pre-make gate in every make tool; banned paths ",
-    "removed\","
    ],
    "kinds": "all",
    "check": "code",
@@ -41540,48 +41465,6 @@
    ]
   },
   {
-   "id": "org/social-client-lines.json:4",
-   "file": "org/social-client-lines.json",
-   "line": 4,
-   "words": [
-    "\"languages (LEDGER 4rs). Plain words: no id, no rule ",
-    "number, never\","
-   ],
-   "kinds": "all",
-   "check": "code",
-   "evidence": [
-    "tools/contra-pool.test.mjs"
-   ]
-  },
-  {
-   "id": "org/social-client-lines.json:108",
-   "file": "org/social-client-lines.json",
-   "line": 108,
-   "words": [
-    "\"and a short guide on using them. We make your content; we ",
-    "do not \","
-   ],
-   "kinds": "all",
-   "check": "code",
-   "evidence": [
-    "tools/contra-pool.test.mjs"
-   ]
-  },
-  {
-   "id": "org/social-client-lines.json:206",
-   "file": "org/social-client-lines.json",
-   "line": 206,
-   "words": [
-    "\"We make your content; we do not post it. Every post is ",
-    "yours to \","
-   ],
-   "kinds": "all",
-   "check": "code",
-   "evidence": [
-    "tools/contra-pool.test.mjs"
-   ]
-  },
-  {
    "id": "org/step-record.json:38",
    "file": "org/step-record.json",
    "line": 38,
@@ -42007,6 +41890,38 @@
    ]
   },
   {
+   "id": "org/ui-bans-fixtures.json:148",
+   "file": "org/ui-bans-fixtures.json",
+   "line": 148,
+   "words": [
+    "\"reason\": \"rival site captures and proof pages, never ",
+    "client output\""
+   ],
+   "kinds": "all",
+   "check": "review",
+   "reasonKey": "guidance",
+   "reason": [
+    "guidance to an agent: the door hands it over (tested), and ",
+    "whether the work obeys it is judged by the reviewers"
+   ]
+  },
+  {
+   "id": "org/ui-bans-fixtures.json:153",
+   "file": "org/ui-bans-fixtures.json",
+   "line": 153,
+   "words": [
+    "\"reason\": \"proof pages of the web blocks: a study, never ",
+    "client output\""
+   ],
+   "kinds": "all",
+   "check": "review",
+   "reasonKey": "guidance",
+   "reason": [
+    "guidance to an agent: the door hands it over (tested), and ",
+    "whether the work obeys it is judged by the reviewers"
+   ]
+  },
+  {
    "id": "org/verdict-void.json:7",
    "file": "org/verdict-void.json",
    "line": 7,
@@ -42022,9 +41937,9 @@
    ]
   },
   {
-   "id": "org/video-paths.json:217",
+   "id": "org/video-paths.json:262",
    "file": "org/video-paths.json",
-   "line": 217,
+   "line": 262,
    "words": [
     "\"why\": \"used for a still; the viewer refuses a film (4ox)\""
    ],
@@ -42035,11 +41950,25 @@
    ]
   },
   {
-   "id": "org/video-paths.json:222",
+   "id": "org/video-paths.json:267",
    "file": "org/video-paths.json",
-   "line": 222,
+   "line": 267,
    "words": [
     "\"why\": \"exports only; the viewer refuses a film (4ox)\""
+   ],
+   "kinds": "all",
+   "check": "code",
+   "evidence": [
+    "tools/video-paths.test.mjs"
+   ]
+  },
+  {
+   "id": "org/video-paths.json:307",
+   "file": "org/video-paths.json",
+   "line": 307,
+   "words": [
+    "\"why\": \"the creative director reads paths and measures, ",
+    "never the bytes\""
    ],
    "kinds": "all",
    "check": "code",
@@ -42105,9 +42034,9 @@
    ]
   },
   {
-   "id": "org/web-blocks.json:1634",
+   "id": "org/web-blocks.json:1668",
    "file": "org/web-blocks.json",
-   "line": 1634,
+   "line": 1668,
    "words": [
     "\"never hides it.\""
    ],
@@ -42119,9 +42048,9 @@
    ]
   },
   {
-   "id": "org/web-blocks.json:1812",
+   "id": "org/web-blocks.json:1846",
    "file": "org/web-blocks.json",
-   "line": 1812,
+   "line": 1846,
    "words": [
     "\"The text is drawn still; it never moves on its own.\""
    ],
@@ -42133,9 +42062,9 @@
    ]
   },
   {
-   "id": "org/web-blocks.json:4490",
+   "id": "org/web-blocks.json:4524",
    "file": "org/web-blocks.json",
-   "line": 4490,
+   "line": 4524,
    "words": [
     "\"The poster frame stays; the clip never autoplays.\""
    ],

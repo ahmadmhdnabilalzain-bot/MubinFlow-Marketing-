@@ -13,7 +13,7 @@ export const LEFT_OUT = [
     "pool-scope-allow", "pool-rule-scope", "ledger-scope",
     "pool-ingests"),
   ...org("selling prices: read by the engine, never by a maker", "prices",
-    "packages", "logo-package", "mubinflow-family", "social-client-lines"),
+    "packages", "logo-package", "mubinflow-family"),
   ...org("service and pack scope: the map is built from it (4on, 4rw)",
     "pack-services", "pack-file-services", "services", "service-chats",
     "packs", "org", "product", "intake-fields", "artifacts"),

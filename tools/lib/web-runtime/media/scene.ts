@@ -12,6 +12,7 @@ import type { Adapter } from "../core";
 import { file, href, need, section, settle } from "./util";
 import { modelLayer } from "./layer";
 import { stage } from "./stage";
+import { createGltfLoader } from "@rt/web-b/ktx2/loader";
 
 const kept = (h: HTMLElement) => [...h.children];
 
@@ -46,17 +47,28 @@ export const screen: Adapter = (host, p, env) => {
     ...(poster ? { poster } : {}) }), k);
 };
 
-// KTX2 needs WebAssembly, which the page's script-src does not allow:
-// the plain copy of the model (fallbackUrl) is the one drawn.
+// The one block that may run WebAssembly: the page that places it has
+// 'wasm-unsafe-eval' in script-src, so a Meshopt-compressed model loads.
+// KTX2 textures do not: the Basis transcoder builds functions from
+// strings and the page may not carry 'unsafe-eval'. A model that needs
+// it fails to load, and the plain copy (fallbackUrl) is drawn instead.
 export const ktx2: Adapter = (host, p, env) => {
-  const k = kept(host), url = href(p["fallbackUrl"] || p["url"]);
+  const k = kept(host), url = href(p["url"]);
+  const fb = p["fallbackUrl"] ? href(p["fallbackUrl"]) : undefined;
   return settle(mountBlock(host, env, url, async (ctx, u) => {
-    const st = await stage(ctx, u);
+    const ml = await createGltfLoader(ctx.renderer);
+    let st, via = "compressed";
+    try { st = await stage(ctx, u, ml.loader); } catch (e) {
+      if (!fb || fb === u) throw e;
+      via = "fallback";
+      st = await stage(ctx, fb, ml.loader);
+    }
+    ctx.canvas.dataset.via = via;
     const dir = ctx.rtl ? -1 : 1;
     return { draw: (f) => {
       st.rig.rotation.y += dir * f.dt * 0.26;
       ctx.renderer.render(st.scene, st.camera);
-    }, resize: st.fit, dispose: st.dispose };
+    }, resize: st.fit, dispose: () => { st.dispose(); ml.dispose(); } };
   }, "model"), k);
 };
 

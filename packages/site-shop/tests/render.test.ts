@@ -5,7 +5,7 @@ import {
   addToCart, emptyCart, money, renderCart, renderCheckout, renderProduct,
 } from "../src";
 import { fresh } from "./kit";
-import { clientLine, filedArabic }
+import { clientGroupShown, clientLine, filedArabic }
   from "../../../org/client-arabic/lines";
 
 describe("pages", () => {
@@ -28,7 +28,7 @@ describe("pages", () => {
   });
   it("shows the client's own amount", () => {
     expect(money(4500, "en")).toBe("AED 45.00");
-    expect(money(4505, "ar")).toBe("45.05 د.إ");
+    expect(money(4505, "ar")).toBe(`45.05 ${clientLine("site-shop.aed").ar}`);
     expect(renderProduct(p, "en")).toContain("AED 45.00");
   });
   it("totals a cart without adding anything", () => {
@@ -65,5 +65,13 @@ describe("the source holds no price or card store", () => {
     const all = src.join("\n");
     expect(all).not.toMatch(/\b(USD|EUR|GBP|SAR|INR|PKR)\b/);
     expect(all).not.toMatch(/stripe|paypal|checkout\.com/i);
+  });
+});
+
+describe("until the gate passes", () => {
+  it("the client reads the English where Arabic is not yet gated", () => {
+    const l = clientLine("site-shop.aed");
+    const shown = clientGroupShown("site-shop.aed");
+    expect(l.ar).toBe(shown ? filedArabic("site-shop.aed") : l.en);
   });
 });

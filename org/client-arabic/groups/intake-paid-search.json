@@ -1,0 +1,158 @@
+{
+ "en": {
+  "name": "Paid search",
+  "stage.business-goal": "Business and goal",
+  "q.contact": [
+   "What is your name, and what is the best number or email to ",
+   "reach you on?"
+  ],
+  "q.offer": [
+   "In one plain sentence, what do you sell and who is your ",
+   "ideal buyer?"
+  ],
+  "q.goal": [
+   "What should a click on your ad become: a call, a form, a ",
+   "WhatsApp message or a sale, and what is one worth in AED?"
+  ],
+  "q.whyUs": [
+   "Why do your best customers choose you over your top two ",
+   "competitors? Name them if you can."
+  ],
+  "stage.taste-references": "Taste and references",
+  "q.references": [
+   "Name two or three ads or sites in search results you ",
+   "admire, even outside your industry, and tell me in a few ",
+   "words what you like about each. No sites in mind? Say: ",
+   "show me three directions."
+  ],
+  "q.feel": "How should your ad copy sound?",
+  "q.feel.c0": "formal and premium",
+  "q.feel.c1": "direct, offer-first and urgent",
+  "q.feel.c2": "friendly, local and reassuring",
+  "q.assets": [
+   "Do you already have ad copy, a logo, and a landing page ",
+   "that is ready, or must we write and build them?"
+  ],
+  "stage.scope": "Scope",
+  "q.services": [
+   "Which products or services should we advertise first, and ",
+   "which should we never advertise?"
+  ],
+  "q.campaigns": [
+   "Which campaign types do you want: search, shopping, ",
+   "performance max, video? Say I don't know to let us advise."
+  ],
+  "q.budget": "What is your monthly ad budget in AED?",
+  "q.areas": [
+   "Which emirates or areas should the ads cover, and in which ",
+   "languages do your buyers search?"
+  ],
+  "q.deliverables": [
+   "Here is the exact list of what we will deliver. Please ",
+   "read it, then press Approve or say yes."
+  ],
+  "stage.technical-launch": "Technical and launch",
+  "q.landing": [
+   "Which page should the ads send people to, and who can edit ",
+   "it?"
+  ],
+  "q.tracking": [
+   "Do you have a Google Ads account, analytics and call or ",
+   "form tracking, and who owns them?"
+  ],
+  "q.launch": "By what date should the first ads run?",
+  "stage.local-details": "Local details",
+  "q.licence": [
+   "Does your sector need a licence, permit or approval number ",
+   "shown on your ads (for example a trade licence or a sector ",
+   "permit)? We only show what you give us and never claim ",
+   "compliance."
+  ],
+  "dir.offer-first-copy": [
+   "Offer-first copy: the deal and the action in the first ",
+   "line."
+  ],
+  "dir.trust-and-proof-copy": [
+   "Trust and proof copy: years, reviews and clear guarantees."
+  ],
+  "dir.local-convenience-copy": [
+   "Local convenience copy: near you, open now, quick to book."
+  ]
+ },
+ "ar": {
+  "name": "الإعلانات على محركات البحث",
+  "stage.business-goal": "النشاط والهدف",
+  "q.contact": [
+   "ما اسمك، وما أفضل رقم أو بريد إلكتروني للتواصل معك؟"
+  ],
+  "q.offer": [
+   "في جملة واحدة واضحة، ماذا تبيع ومن هو المشتري المثالي ",
+   "لديك؟"
+  ],
+  "q.goal": [
+   "ماذا يجب أن تصبح النقرة على إعلانك: مكالمة، نموذجًا، رسالة ",
+   "WhatsApp أم عملية بيع، وكم تساوي بالدرهم؟"
+  ],
+  "q.whyUs": [
+   "لماذا يختارك أفضل عملائك بدلًا من أقوى منافسَين لك؟ ",
+   "اذكرهما إن أمكن."
+  ],
+  "stage.taste-references": "الذوق والمراجع",
+  "q.references": [
+   "اذكر إعلانين أو ثلاثة أو مواقع في نتائج البحث تعجبك، حتى ",
+   "من خارج مجالك، وأخبرنا بكلمات قليلة ما يعجبك في كل منها. ",
+   "ولا شيء في بالك؟ قل: اعرض عليّ ثلاثة اتجاهات."
+  ],
+  "q.feel": "كيف تريد أن يبدو نص إعلانك؟",
+  "q.feel.c0": "رسمي وراقٍ",
+  "q.feel.c1": "مباشر يبدأ بالعرض ويحمل إلحاحًا",
+  "q.feel.c2": "ودود ومحلي يبعث الطمأنينة",
+  "q.assets": [
+   "هل لديك نص إعلاني وشعار وصفحة هبوط جاهزة، أم يجب أن نكتبها ",
+   "ونبنيها؟"
+  ],
+  "stage.scope": "النطاق",
+  "q.services": [
+   "ما المنتجات أو الخدمات التي نعلن عنها أولًا، وما التي لن ",
+   "نعلن عنها أبدًا؟"
+  ],
+  "q.campaigns": [
+   "ما أنواع الحملات التي تريدها: بحث، تسوّق، أقصى أداء، ",
+   "فيديو؟ اكتب لا أعرف لنقترح عليك."
+  ],
+  "q.budget": "كم ميزانيتك الإعلانية الشهرية بالدرهم؟",
+  "q.areas": [
+   "ما الإمارات أو المناطق التي يجب أن تغطيها الإعلانات، وبأي ",
+   "لغات يبحث مشتروك؟"
+  ],
+  "q.deliverables": [
+   "هذه هي القائمة الدقيقة لما سنسلّمه. يُرجى قراءتها ثم الضغط ",
+   "على «موافقة» أو كتابة: نعم."
+  ],
+  "stage.technical-launch": "الجوانب التقنية والإطلاق",
+  "q.landing": [
+   "إلى أي صفحة يجب أن تقود الإعلانات الناس، ومن يستطيع ",
+   "تعديلها؟"
+  ],
+  "q.tracking": [
+   "هل لديك حساب إعلانات Google وتحليلات وتتبع للمكالمات أو ",
+   "النماذج، ومن يملكها؟"
+  ],
+  "q.launch": "في أي تاريخ يجب أن تظهر أولى الإعلانات؟",
+  "stage.local-details": "التفاصيل المحلية",
+  "q.licence": [
+   "هل يحتاج قطاعك إلى عرض رقم رخصة أو تصريح أو موافقة على ",
+   "إعلاناتك (مثل الرخصة التجارية أو تصريح قطاعي)؟ نعرض فقط ما ",
+   "تزوّدنا به ولا ندّعي الامتثال."
+  ],
+  "dir.offer-first-copy": [
+   "نص يبدأ بالعرض: الصفقة والإجراء في السطر الأول."
+  ],
+  "dir.trust-and-proof-copy": [
+   "نص الثقة والإثبات: سنوات الخبرة والتقييمات وضمانات واضحة."
+  ],
+  "dir.local-convenience-copy": [
+   "نص الراحة المحلية: قريب منك ومفتوح الآن وحجز سريع."
+  ]
+ }
+}

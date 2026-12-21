@@ -1,0 +1,25 @@
+{
+ "ledger": "4sj",
+ "note": [
+  "Real device profiles our browser checks run under (LEDGER 4sj):",
+  "WebKit and mobile Chromium. No paid device cloud until the owner",
+  "picks a tool; every report names the real-phone gap."
+ ],
+ "profiles": [
+  {
+   "id": "iphone-webkit",
+   "engine": "webkit",
+   "device": "iPhone 15"
+  },
+  {
+   "id": "pixel-chromium",
+   "engine": "chromium",
+   "device": "Pixel 7"
+  }
+ ],
+ "gap": [
+  "Real-phone gap: no physical phone was used; touch, GPU,",
+  "keyboard and browser chrome are unverified until the owner",
+  "picks a device cloud (4sj)."
+ ]
+}

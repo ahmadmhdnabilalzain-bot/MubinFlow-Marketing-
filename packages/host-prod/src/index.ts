@@ -48,8 +48,10 @@ export { recordVerifiedPayment, applyPayments, deliverDue, filesIn,
 export { machinesOf, orderStarter, type OrderMachine,
   type SearchWiring, type Started } from "./order-machines";
 export { allOrderWatch, socialWatch, searchWatch } from "./order-watch";
-export { searchDoors, searchWiring, verdictOf,
+export { fixDoor, searchDoors, searchWiring, verdictOf,
   type Ask, type DoorOpts } from "./search-doors";
+export { proposeForOrder, shownLines, sitePages, wishesOf, wordsOf,
+  type Page, type PageReader } from "./search-reach";
 export { gscDoor, gscOf, GOOGLE_APP_SECRETS } from "./search-gsc";
 export { agreedQuestions, namedIn, reportFacts, siteNames,
   type FactsOpts, type GscDoor } from "./search-facts";

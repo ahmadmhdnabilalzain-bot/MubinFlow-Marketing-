@@ -3481,7 +3481,10 @@
     "order calls them."
    ],
    "gap": [
-    "No order path applies a look to a picture before layout."
+    "No order path applies a look to a picture before layout.",
+    "Open 2026-12-21, condition 2 (an order cannot reach it): the look is",
+    "built and proven (cm-ss-picture-pipe B) but the reach run applied",
+    "none: stand-in pictures are skipped (w-reach-social-video)."
    ],
    "unit": "cm-ss-picture-pipe",
    "status": "open"
@@ -3507,7 +3510,11 @@
     "templates/src/types.ts); no run markup, marker or glow."
    ],
    "gap": [
-    "No inline emphasis runs in a headline, English or Arabic."
+    "No inline emphasis runs in a headline, English or Arabic.",
+    "Open 2026-12-21, condition 2 (an order cannot reach it): the social",
+    "order makes a post as a picture and does not call the",
+    "social-templates families (w-reach-social-video: posts carry no",
+    "motion)."
    ],
    "unit": "cm-ss-runs",
    "status": "open"
@@ -3531,7 +3538,9 @@
     "families/atelier.ts has a hairline frame only."
    ],
    "gap": [
-    "No photo-card family."
+    "No photo-card family.",
+    "Open 2026-12-21, condition 2 (an order cannot reach it): the social",
+    "order does not call the social-templates families."
    ],
    "unit": "cm-ss-families",
    "status": "open"
@@ -3556,7 +3565,9 @@
     "contact-footer layout."
    ],
    "gap": [
-    "No listing or contact-strip layout and no property icons."
+    "No listing or contact-strip layout and no property icons.",
+    "Open 2026-12-21, condition 2 (an order cannot reach it): the social",
+    "order does not call the social-templates families."
    ],
    "unit": "cm-ss-families",
    "status": "open"
@@ -3581,7 +3592,9 @@
     "packages/social-templates."
    ],
    "gap": [
-    "No trend-native format."
+    "No trend-native format.",
+    "Open 2026-12-21, condition 2 (an order cannot reach it): the social",
+    "order does not call the social-templates families."
    ],
    "unit": "cm-ss-trend",
    "status": "open"
@@ -3607,7 +3620,9 @@
     "the social order does not use."
    ],
    "gap": [
-    "No people pictures and no character kept across a set."
+    "No people pictures and no character kept across a set.",
+    "Open 2026-12-21, condition 1: the people frames were NOT MADE LIVE",
+    "(cm-ss-picture-pipe A); the plan-call gate refused them."
    ],
    "unit": "cm-ss-picture-pipe",
    "status": "open"
@@ -3632,7 +3647,9 @@
     "overlay set placed over a finished picture."
    ],
    "gap": [
-    "No overlay layer."
+    "No overlay layer.",
+    "Open 2026-12-21, condition 2 (an order cannot reach it): the social",
+    "order does not call the social-templates families."
    ],
    "unit": "cm-ss-overlay",
    "status": "open"
@@ -3657,7 +3674,9 @@
     "output, no animated-still template."
    ],
    "gap": [
-    "No animated post loop."
+    "No animated post loop.",
+    "Open 2026-12-21, condition 2 (an order cannot reach it): the social",
+    "order does not call the post loop."
    ],
    "unit": "cm-ss-loop",
    "status": "open"
@@ -3683,7 +3702,9 @@
     "1.91:1 ad refused."
    ],
    "gap": [
-    "No platform-native size set from one design."
+    "No platform-native size set from one design.",
+    "Open 2026-12-21, condition 2 (an order cannot reach it): the social",
+    "order does not make the platform size set."
    ],
    "unit": "cm-ss-sizes",
    "status": "open"
@@ -3708,7 +3729,9 @@
     "no trait labels."
    ],
    "gap": [
-    "No variant matrix."
+    "No variant matrix.",
+    "Open 2026-12-21, condition 2 (an order cannot reach it): the social",
+    "order does not make a variant matrix."
    ],
    "unit": "cm-ss-variants",
    "status": "open"
@@ -3733,7 +3756,9 @@
     "per-ad results or writes the next brief."
    ],
    "gap": [
-    "No winners step."
+    "No winners step.",
+    "Open 2026-12-21, condition 2 (an order cannot reach it): no order",
+    "step runs the winners step."
    ],
    "unit": "cm-ss-winners",
    "status": "open"
@@ -3760,7 +3785,9 @@
    ],
    "gap": [
     "No code makes the last frame of a clip, so a chained shot",
-    "cannot start from the one before (T09)."
+    "cannot start from the one before (T09).",
+    "Open 2026-12-21, condition 2 (an order cannot reach it): built and",
+    "proven, but no reach proof shows an order running a film flow."
    ],
    "unit": "va-lastframe",
    "status": "open"
@@ -3786,7 +3813,9 @@
     "technique. No standing verdict (4vy)."
    ],
    "gap": [
-    "A character has no voice on the continuity sheet (T13)."
+    "A character has no voice on the continuity sheet (T13).",
+    "Open 2026-12-21, conditions 1 and 2: its live proof was not run",
+    "(blocked) and no reach proof shows an order running a film flow."
    ],
    "unit": "va-char-voice",
    "status": "open"
@@ -3813,7 +3842,9 @@
    ],
    "gap": [
     "The ops take audio references but the storyboard batch has no",
-    "voice stage and no shot is fitted to a voice (T12)."
+    "voice stage and no shot is fitted to a voice (T12).",
+    "Open 2026-12-21, condition 2 (an order cannot reach it): no reach",
+    "proof shows an order running a film flow."
    ],
    "unit": "va-speech-shot",
    "status": "open"
@@ -3839,7 +3870,9 @@
     "technique. No standing verdict (4vy)."
    ],
    "gap": [
-    "Nothing measures mouth against sound (T14)."
+    "Nothing measures mouth against sound (T14).",
+    "Open 2026-12-21, condition 2 (an order cannot reach it): built and",
+    "proven, but no reach proof shows an order running a film flow."
    ],
    "unit": "va-sync-check",
    "status": "open"
@@ -3864,7 +3897,9 @@
     "technique. No standing verdict (4vy)."
    ],
    "gap": [
-    "Dub audio exists but no flow re-times the mouth to it (T15)."
+    "Dub audio exists but no flow re-times the mouth to it (T15).",
+    "Open 2026-12-21, conditions 1 and 2: the dub half of the live proof",
+    "did not run (no ElevenLabs key) and no order runs a film flow."
    ],
    "unit": "va-dub-relip",
    "status": "open"
@@ -3889,7 +3924,9 @@
     "technique. No standing verdict (4vy)."
    ],
    "gap": [
-    "No animatic from a storyboard (T19)."
+    "No animatic from a storyboard (T19).",
+    "Open 2026-12-21, condition 2 (an order cannot reach it): built and",
+    "proven, but no reach proof shows an order running a film flow."
    ],
    "unit": "va-animatic",
    "status": "open"
@@ -3915,7 +3952,9 @@
     "technique. No standing verdict (4vy)."
    ],
    "gap": [
-    "Face drift across shots is not measured by a machine (T21)."
+    "Face drift across shots is not measured by a machine (T21).",
+    "Open 2026-12-21, condition 2 (an order cannot reach it): built and",
+    "proven, but no reach proof shows an order running a film flow."
    ],
    "unit": "va-face-hold",
    "status": "open"
@@ -3942,7 +3981,9 @@
    ],
    "gap": [
     "The catalogue rows do not list multi-shot or motion-transfer",
-    "(T07, T17)."
+    "(T07, T17).",
+    "Open 2026-12-21, condition 1: there is no",
+    "docs/verification/va-cat-flags.txt."
    ],
    "unit": "va-cat-flags",
    "status": "open"
@@ -4040,14 +4081,20 @@
     ]
    },
    "ours": [
-    "MISSING: gfx-chart holds at most 6 marks and never reorders."
+    "Ranking bar race (data-bar-race) is built and in the studio",
+    "catalogue. A client order can reach it."
    ],
    "gap": [
-    "No path a maker can call from an order. Closed by build unit cm-",
-    "vb-bar-race: Ranking bar race."
+    "Closed 2026-12-21: built and merged",
+    "(docs/verification/cm-vb-bar-race.txt shows passing tests and a live",
+    "proof). Reach 2026-12-21: listed in the catalogue the writer reads",
+    "and rendered through the order seam (tools/lib/social-motion.mjs",
+    "renderMotion, 1080x1920) with props a writer can give; the path is",
+    "docs/verification/w-reach-social-video.txt items 1 and 2."
    ],
    "unit": "cm-vb-bar-race",
-   "status": "open"
+   "status": "closed-with-proof",
+   "proof": "docs/verification/cm-vb-bar-race.txt"
   },
   {
    "id": "video-b.lottie.t07",
@@ -4065,14 +4112,21 @@
     ]
    },
    "ours": [
-    "MISSING: gfx-stroke only draws; shape-match is a picture join."
+    "Path and shape morph (path-morph) is built and in the studio",
+    "catalogue. A client order can reach it."
    ],
    "gap": [
-    "No path a maker can call from an order. Closed by build unit cm-",
-    "vb-path-morph: Path and shape morph."
+    "Closed 2026-12-21: built and merged",
+    "(docs/verification/cm-vb-path-morph.txt shows passing tests and a",
+    "live proof). Reach 2026-12-21: listed in the catalogue the writer",
+    "reads and rendered through the order seam",
+    "(tools/lib/social-motion.mjs renderMotion, 1080x1920) with props a",
+    "writer can give; the path is",
+    "docs/verification/w-reach-social-video.txt items 1 and 2."
    ],
    "unit": "cm-vb-path-morph",
-   "status": "open"
+   "status": "closed-with-proof",
+   "proof": "docs/verification/cm-vb-path-morph.txt"
   },
   {
    "id": "video-b.remotion.t08",
@@ -4090,14 +4144,21 @@
     ]
    },
    "ours": [
-    "MISSING: no component bends type."
+    "Warped type (text-warp) is built and in the studio catalogue. A",
+    "client order can reach it."
    ],
    "gap": [
-    "No path a maker can call from an order. Closed by build unit cm-",
-    "vb-text-warp: Warped type: arc, wave, flag, bulge."
+    "Closed 2026-12-21: built and merged",
+    "(docs/verification/cm-vb-text-warp.txt shows passing tests and a",
+    "live proof). Reach 2026-12-21: listed in the catalogue the writer",
+    "reads and rendered through the order seam",
+    "(tools/lib/social-motion.mjs renderMotion, 1080x1920) with props a",
+    "writer can give; the path is",
+    "docs/verification/w-reach-social-video.txt items 1 and 2."
    ],
    "unit": "cm-vb-text-warp",
-   "status": "open"
+   "status": "closed-with-proof",
+   "proof": "docs/verification/cm-vb-text-warp.txt"
   },
   {
    "id": "video-b.remotion.t09",
@@ -4120,7 +4181,11 @@
    ],
    "gap": [
     "No path a maker can call from an order. Closed by build unit cm-",
-    "vb-writeon: Write-on text, Latin and Arabic."
+    "vb-writeon: Write-on text, Latin and Arabic.",
+    "Open 2026-12-21, condition 2 (an order cannot reach it): built and",
+    "proven, but the component needs the word's shaped outline (outline,",
+    "outlineWidth, outlineAscent), which the writer cannot give and no",
+    "order step makes."
    ],
    "unit": "cm-vb-writeon",
    "status": "open"
@@ -4145,7 +4210,9 @@
    ],
    "gap": [
     "No path a maker can call from an order. Closed by build unit cm-",
-    "vb-fx-joins: Filter-built transitions."
+    "vb-fx-joins: Filter-built transitions.",
+    "Open 2026-12-21, condition 2 (an order cannot reach it): the joins",
+    "are not a component of the catalogue the writer reads."
    ],
    "unit": "cm-vb-fx-joins",
    "status": "open"
@@ -4170,7 +4237,9 @@
    ],
    "gap": [
     "No path a maker can call from an order. Closed by build unit cm-",
-    "vb-stylise: Stylised video looks."
+    "vb-stylise: Stylised video looks.",
+    "Open 2026-12-21, condition 2 (an order cannot reach it): the stylise",
+    "looks are not a component of the catalogue the writer reads."
    ],
    "unit": "cm-vb-stylise",
    "status": "open"
@@ -4196,7 +4265,9 @@
    ],
    "gap": [
     "No path a maker can call from an order. Closed by build unit cm-",
-    "vb-liquid: Liquid shader looks."
+    "vb-liquid: Liquid shader looks.",
+    "Open 2026-12-21, condition 2 (an order cannot reach it): the shader",
+    "looks are not in the studio catalogue and no order step calls them."
    ],
    "unit": "cm-vb-liquid",
    "status": "open"
@@ -4217,14 +4288,21 @@
     ]
    },
    "ours": [
-    "MISSING: overlay plays a supplied pass; no emitter exists."
+    "Particle emitter pass (particles) is built and in the studio",
+    "catalogue. A client order can reach it."
    ],
    "gap": [
-    "No path a maker can call from an order. Closed by build unit cm-",
-    "vb-particles: Particle emitter pass."
+    "Closed 2026-12-21: built and merged",
+    "(docs/verification/cm-vb-particles.txt shows passing tests and a",
+    "live proof). Reach 2026-12-21: listed in the catalogue the writer",
+    "reads and rendered through the order seam",
+    "(tools/lib/social-motion.mjs renderMotion, 1080x1920) with props a",
+    "writer can give; the path is",
+    "docs/verification/w-reach-social-video.txt items 1 and 2."
    ],
    "unit": "cm-vb-particles",
-   "status": "open"
+   "status": "closed-with-proof",
+   "proof": "docs/verification/cm-vb-particles.txt"
   },
   {
    "id": "video-b.remotion.t20",
@@ -4246,7 +4324,9 @@
    ],
    "gap": [
     "No path a maker can call from an order. Closed by build unit cm-",
-    "vb-3d-glb: Supplied GLB in a 3D shot, with clips."
+    "vb-3d-glb: Supplied GLB in a 3D shot, with clips.",
+    "Open 2026-12-21, condition 2 (an order cannot reach it): the 3D shot",
+    "is not in the studio catalogue and no order step calls it."
    ],
    "unit": "cm-vb-3d-glb",
    "status": "open"
@@ -4271,7 +4351,9 @@
    ],
    "gap": [
     "No path a maker can call from an order. Closed by build unit cm-",
-    "vb-3d-type: Extruded type in a 3D shot."
+    "vb-3d-type: Extruded type in a 3D shot.",
+    "Open 2026-12-21, condition 2 (an order cannot reach it): the 3D shot",
+    "is not in the studio catalogue and no order step calls it."
    ],
    "unit": "cm-vb-3d-type",
    "status": "open"
@@ -4296,7 +4378,9 @@
    ],
    "gap": [
     "No path a maker can call from an order. Closed by build unit cm-",
-    "vb-3d-path: Spline camera path."
+    "vb-3d-path: Spline camera path.",
+    "Open 2026-12-21, condition 2 (an order cannot reach it): the 3D shot",
+    "is not in the studio catalogue and no order step calls it."
    ],
    "unit": "cm-vb-3d-path",
    "status": "open"
@@ -4321,7 +4405,11 @@
    ],
    "gap": [
     "No path a maker can call from an order. Closed by build unit cm-",
-    "vb-geo-motion: Map route and globe arcs."
+    "vb-geo-motion: Map route and globe arcs.",
+    "Open 2026-12-21, condition 2 (an order cannot reach it): in the",
+    "catalogue, but the seam refuses geo-route and geo-globe over the",
+    "order's plate: the label reaches 1.79 to 1 against the 4.5 to 1",
+    "floor. A build fix is needed."
    ],
    "unit": "cm-vb-geo-motion",
    "status": "open"
@@ -4346,7 +4434,9 @@
    ],
    "gap": [
     "No path a maker can call from an order. Closed by build unit cm-",
-    "vb-data-batch: Template with data rows."
+    "vb-data-batch: Template with data rows.",
+    "Open 2026-12-21, condition 2 (an order cannot reach it): no order",
+    "step fills a template from data rows."
    ],
    "unit": "cm-vb-data-batch",
    "status": "open"
@@ -4372,7 +4462,10 @@
    ],
    "gap": [
     "No path a maker can call from an order. Closed by build unit cm-",
-    "vb-puppet: Layered 2D character rig."
+    "vb-puppet: Layered 2D character rig.",
+    "Open 2026-12-21, condition 2 (an order cannot reach it): built and",
+    "proven, but the component needs a rig of layered art; no order step",
+    "makes a rig."
    ],
    "unit": "cm-vb-puppet",
    "status": "open"
@@ -4393,14 +4486,21 @@
     ]
    },
    "ours": [
-    "three-d has Rapier 3D; MISSING for flat studio layers."
+    "Baked 2D physics (physics2d) is built and in the studio catalogue. A",
+    "client order can reach it."
    ],
    "gap": [
-    "No path a maker can call from an order. Closed by build unit cm-",
-    "vb-physics2d: Baked 2D physics."
+    "Closed 2026-12-21: built and merged",
+    "(docs/verification/cm-vb-physics2d.txt shows passing tests and a",
+    "live proof). Reach 2026-12-21: listed in the catalogue the writer",
+    "reads and rendered through the order seam",
+    "(tools/lib/social-motion.mjs renderMotion, 1080x1920) with props a",
+    "writer can give; the path is",
+    "docs/verification/w-reach-social-video.txt items 1 and 2."
    ],
    "unit": "cm-vb-physics2d",
-   "status": "open"
+   "status": "closed-with-proof",
+   "proof": "docs/verification/cm-vb-physics2d.txt"
   },
   {
    "id": "video-b.giant-ant.t27",
@@ -4418,14 +4518,20 @@
     ]
    },
    "ours": [
-    "MISSING: callout and stroke exist; no node-link component."
+    "Animated flow diagram (flow-diagram) is built and in the studio",
+    "catalogue. A client order can reach it."
    ],
    "gap": [
-    "No path a maker can call from an order. Closed by build unit cm-",
-    "vb-diagram: Animated flow diagram."
+    "Closed 2026-12-21: built and merged",
+    "(docs/verification/cm-vb-diagram.txt shows passing tests and a live",
+    "proof). Reach 2026-12-21: listed in the catalogue the writer reads",
+    "and rendered through the order seam (tools/lib/social-motion.mjs",
+    "renderMotion, 1080x1920) with props a writer can give; the path is",
+    "docs/verification/w-reach-social-video.txt items 1 and 2."
    ],
    "unit": "cm-vb-diagram",
-   "status": "open"
+   "status": "closed-with-proof",
+   "proof": "docs/verification/cm-vb-diagram.txt"
   },
   {
    "id": "video-b.mvsm.t28",
@@ -4447,7 +4553,10 @@
    ],
    "gap": [
     "No path a maker can call from an order. Closed by build unit cm-",
-    "vb-track: Point and planar tracker."
+    "vb-track: Point and planar tracker.",
+    "Open 2026-12-21, condition 2 (an order cannot reach it): built and",
+    "proven, but track-pin needs a track made from footage; a reel in an",
+    "order lies over a still plate, so there is nothing to track."
    ],
    "unit": "cm-vb-track",
    "status": "open"
@@ -4472,7 +4581,9 @@
    ],
    "gap": [
     "No path a maker can call from an order. Closed by build unit cm-",
-    "vb-alpha-out: Alpha delivery."
+    "vb-alpha-out: Alpha delivery.",
+    "Open 2026-12-21, condition 2 (an order cannot reach it): no order",
+    "step asks for an alpha delivery."
    ],
    "unit": "cm-vb-alpha-out",
    "status": "open"
@@ -4497,7 +4608,9 @@
    ],
    "gap": [
     "No path a maker can call from an order. Closed by build unit cm-",
-    "vb-loop-check: Loop check."
+    "vb-loop-check: Loop check.",
+    "Open 2026-12-21, condition 2 (an order cannot reach it): no order",
+    "step runs the loop check."
    ],
    "unit": "cm-vb-loop-check",
    "status": "open"
@@ -4522,7 +4635,9 @@
    ],
    "gap": [
     "No path a maker can call from an order. Closed by build unit cm-",
-    "vb-lottie-in: Lottie to frames."
+    "vb-lottie-in: Lottie to frames.",
+    "Open 2026-12-21, condition 2 (an order cannot reach it): no order",
+    "step reads a Lottie file."
    ],
    "unit": "cm-vb-lottie-in",
    "status": "open"
@@ -4547,7 +4662,9 @@
    ],
    "gap": [
     "No path a maker can call from an order. Closed by build unit cm-",
-    "vb-lottie-out: Lottie writer."
+    "vb-lottie-out: Lottie writer.",
+    "Open 2026-12-21, condition 2 (an order cannot reach it): no order",
+    "step writes a Lottie file."
    ],
    "unit": "cm-vb-lottie-out",
    "status": "open"
@@ -4572,7 +4689,9 @@
    ],
    "gap": [
     "No path a maker can call from an order. Closed by build unit cm-",
-    "vb-rive-play: Rive file to frames."
+    "vb-rive-play: Rive file to frames.",
+    "Open 2026-12-21, condition 2 (an order cannot reach it): no order",
+    "step plays a Rive file."
    ],
    "unit": "cm-vb-rive-play",
    "status": "open"
@@ -4598,7 +4717,9 @@
    ],
    "gap": [
     "No path a maker can call from an order. Closed by build unit cm-",
-    "vb-dialogue-shot: Dialogue shot with own voice."
+    "vb-dialogue-shot: Dialogue shot with own voice.",
+    "Open 2026-12-21, condition 2 (an order cannot reach it): no order",
+    "step plans a dialogue shot."
    ],
    "unit": "cm-vb-dialogue-shot",
    "status": "open"

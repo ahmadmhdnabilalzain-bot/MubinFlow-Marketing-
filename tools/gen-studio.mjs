@@ -9,11 +9,14 @@ import path from 'node:path';
 import { buildCatalogue } from '../packages/studio/src/catalogue.ts';
 import { segmentText } from './lib/studio-pool-summary.mjs';
 
-const DIR = 'skills/studio-catalogue';
+// MF_STUDIO_DIR lets a test write to a temporary folder, never the repo
+const DIR = process.env.MF_STUDIO_DIR ?? 'skills/studio-catalogue';
 const check = process.argv.includes('--check');
 const files = buildCatalogue();
 // the reel and story list the social pools carry (R4)
 files['reel-summary.md'] = await segmentText();
+files['SKILL.md'] += '\n### Reel summary\n\n- [reel-summary](reel-summary.md): '
+  + 'reel and story pieces of the pools.\n';
 
 const stale = [];
 if (!check) fs.mkdirSync(DIR, { recursive: true });
