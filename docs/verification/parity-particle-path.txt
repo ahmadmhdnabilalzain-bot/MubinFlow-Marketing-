@@ -1,0 +1,56 @@
+parity-particle-path: free local proof, 21 December 2026 (LEDGER 4kg)
+Branch claude/gap-parity-web-a. Closes technique T31b of
+docs/plan/parity/web-a.md (particles that form an SVG silhouette).
+No model call, no paid service, no real order (4wg). Nothing is judged
+(4tr): every line below is a number.
+
+WHAT WAS BUILT
+- packages/particle-form/src/web-blocks.ts: the particle-form block has
+  a `path` prop (the d of one path of the client's own mark, at most
+  6000 characters). A set path wins over the word.
+- tools/lib/web-bake.mjs: shapeOf forms the path with the package's
+  formFromPath at build time (no font needed); a path with no outline
+  is refused in words. tools/lib/web-assemble.mjs: the refusal reads
+  "the word or path cannot be shaped".
+- org/web-blocks.json and skills/web-blocks regenerated (npm run
+  gen:web-blocks) and ingested (node tools/pool.mjs ingest-generated).
+
+TESTS (each fails without the change)
+- tools/web-particle-path.test.mjs: 5 passed. With tools/lib/web-bake.mjs
+  stashed the same file gives 4 failed, 1 passed; before the catalogue
+  was regenerated the order tests failed with "particle-form.props.path:
+  not allowed".
+- packages/particle-form: vitest run: 36 passed (unchanged).
+- tools/web-assemble.test.mjs: 12 passed, 1 failed (the physics-engine
+  bundle test). It fails the same way on the tree before this unit, so
+  it is not caused by it.
+
+ORDER PATH
+A particle-form block with `path` goes through assemble()
+(tools/lib/web-assemble.mjs); the points are shaped in Node and sent to
+the page, as for a word.
+
+LIVE RUN (node --import tsx tools/live/parity-particle-path.mjs)
+Stand-in mark (not a client's): a diamond with a square hole, 480 x 200.
+Built through the order's own assemble(), opened in headless Chromium
+(software GL). Counts are lit pixels of the particle canvas: all, inside
+the hole, and in a 25 px strip left of the mark.
+  390px normal: {"consoleErrors":0,"errors":[],"early":{"all":8167,"hole":312,
+      "left":22},"late":{"all":8473,"hole":0,"left":31}}
+  1440px normal: {"consoleErrors":0,"errors":[],"early":{"all":8167,"hole":312
+      ,"left":22},"late":{"all":8473,"hole":0,"left":31}}
+  390px reduced-motion: {"consoleErrors":0,"errors":[],"early":{"all":8473,"ho
+      le":0,"left":31},"late":{"all":8473,"hole":0,"left":31}}
+  1440px reduced-motion: {"consoleErrors":0,"errors":[],"early":{"all":8473,"h
+      ole":0,"left":31},"late":{"all":8473,"hole":0,"left":31}}
+
+READING THE NUMBERS
+- Early (150 ms, scattered start) 312 lit pixels sit in the hole; after
+  5 s formed, 0 do: the hole of the path is kept.
+- Under reduced motion the formed mark shows at once (hole 0 from the
+  first read), as the block promises.
+- 0 console errors at 390 and 1440 px in both modes.
+- Pointer scatter is the package's own (packages/particle-form/tests/
+  browser.test.ts); this run does not measure it.
+- The mark is a stand-in; a client's own mark, and anyone looking at the
+  result, wait for the lead's pass.

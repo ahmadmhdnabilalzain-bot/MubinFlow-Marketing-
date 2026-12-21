@@ -23,6 +23,7 @@ import { type PrintProfile, bundledProfile } from "./print-profile";
 import { gsVersion } from "./print-run";
 import { render } from "./raster";
 import { KitRefused } from "./refs";
+import { signageFiles } from "./signage";
 import { socialFiles } from "./social";
 import { coverFiles } from "./covers";
 import { coverPhotoFiles } from "./cover-photo";
@@ -134,7 +135,7 @@ export async function buildKitFull(raw: unknown,
     ...await webpFiles(id, lks), ...web, ...appIconFiles(id),
     ...socialFiles(id), ...coverFiles(id),
     ...(opts.photo ? coverPhotoFiles(id, opts.photo) : []),
-    ...await vectorPrintFiles(id, lks),
+    ...await vectorPrintFiles(id, lks), ...await signageFiles(id),
     ...pr.files, ...noteFiles(id, lks)];
   const failed = extra.flatMap((f) => f.checks).filter((c) => !c.ok);
   if (failed.length) {
