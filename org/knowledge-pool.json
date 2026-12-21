@@ -657,27 +657,27 @@
   },
   "social-content/craft": {
    "files": 1584,
-   "bytes": 10380247
+   "bytes": 10380282
   },
   "social-campaigns/craft": {
    "files": 1666,
-   "bytes": 10954018
+   "bytes": 10954053
   },
   "website/craft": {
    "files": 1706,
-   "bytes": 11095951
+   "bytes": 11095986
   },
   "logo-and-identity/craft": {
    "files": 904,
-   "bytes": 6153172
+   "bytes": 6153207
   },
   "seo-geo/craft": {
    "files": 950,
-   "bytes": 6593637
+   "bytes": 6593672
   },
   "ugc-photo-video/craft": {
    "files": 1477,
-   "bytes": 10003436
+   "bytes": 10003471
   },
   "ugc-photo-video/studies": {
    "files": 983,
@@ -19796,9 +19796,9 @@
      "two-part-costing.md": [
       "Two-part costing",
       "Use on every sheet (owner, LEDGER 4hg). The cos...",
-      "ed93882cf32f8551",
+      "e69b3bb9eae78ab6",
       "craft",
-      6753
+      6788
      ],
      "uae-benchmarks.md": [
       "UAE market benchmarks (parked)",

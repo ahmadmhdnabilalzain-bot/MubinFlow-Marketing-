@@ -81,7 +81,7 @@ Unit costs:
 | Static post | 0.45 |
 | Carousel | 2.26 |
 | Motion-graphics reel, 45 s | 9.35 |
-| Cinematic reel, 45 s | 124.75 |
+| Cinematic reel, 45 s | 28.76 |
 
 - **Static post**: 4 generations x 0.113 = 0.452.
 - **Carousel**: 5 slides x 4 generations x 0.113 = 2.26.
@@ -91,29 +91,30 @@ Unit costs:
   min 0.45; voice, 2 languages 0.36; effects 2 min 0.24. Total 3.39 +
   4.905 + 0.45 + 0.36 + 0.24 = 9.345.
 - **Cinematic reel, 45 s**: about 9 shots x 5 s x 2.5 takes = about
-  120 s generated, x 1 = 120.00 (the owner's two minutes for 45 s
-  clean; takes cover the failures, so no 0.9 is added). 27 keyframe
-  pictures x 0.113 = 3.051. Audio as above 1.05. Edit and composite
-  0.5 h x 1.09 = 0.545, + 20% = 0.654. Total 120 + 3.051 + 1.05 +
-  0.654 = 124.755.
+  120 s generated, x 0.20 = 24.00 (Happy Wan 1080p; the owner's two
+  minutes for 45 s clean; takes cover the failures, so no 0.9 is
+  added). 27 keyframe pictures x 0.113 = 3.051. Audio as above 1.05.
+  Edit and composite 0.5 h x 1.09 = 0.545, + 20% = 0.654. Total 24 +
+  3.051 + 1.05 + 0.654 = 28.755.
 - Audio quantities (music 3 min, voice 2 languages, effects 2 min)
   are the lead's working [judgment]; film is billed by the second
   at the allowed models' rates ([rate card](rate-card.md)).
 
 ### Packages, a month
-- P1: 4 x (0.452 + 2.26 + 9.345 + 124.755) = 4 x 136.812 = 547.25.
+- P1: 4 x (0.452 + 2.26 + 9.345 + 28.755) = 4 x 40.812 = 163.25.
 - P2, default 8 and 8: 6 x 0.452 + 8 x 2.26 + 8 x 9.345 + 8 x
-  124.755 = 2.712 + 18.08 + 74.76 + 998.04 = 1,093.59.
+  28.755 = 2.712 + 18.08 + 74.76 + 230.04 = 325.59.
 - P2, other splits: each motion reel swapped for a cinematic one adds
-  124.755 - 9.345 = 115.41. All 16 videos motion: 20.792 + 16 x 9.345
-  = 170.31. All cinematic: 20.792 + 16 x 124.755 = 2,016.87. Part one
+  28.755 - 9.345 = 19.41. All 16 videos motion: 20.792 + 16 x 9.345
+  = 170.31. All cinematic: 20.792 + 16 x 28.755 = 480.87. Part one
   also moves a little with the split (batch size); re-run it.
 - Add part one (P1 45.10, P2 75.81).
 
 ### No price, no margin, no flag (LEDGER 4qq, 4qy)
-The standard plans' cost today, in USD: P1 592.35 (547.25 + 45.10) and
-P2 1,169.40 (1,093.59 + 75.81, the default video split). Cinematic footage is
-most of the cost and the line to watch. The sheet shows cost in USD, the rate
+The standard plans' cost today, in USD: P1 208.35 (163.25 + 45.10) and
+P2 401.40 (325.59 + 75.81, the default video split). Cinematic footage
+is still the largest line (230.04 of P2's generation) and the one to
+watch. The sheet shows cost in USD, the rate
 card date and the lines; the owner sets what the client pays. Never change a
 model or a pass rate to bring a cost down: change the plan ([price
 rule](price-rule.md)).
