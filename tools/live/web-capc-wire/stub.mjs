@@ -27,8 +27,8 @@ assets/marsa-roasters-copper-coffee-bean.png">
 <style>body{margin:0;font:18px/1.6 system-ui;background:#f2e8dc;
 color:#1f1a17}main{max-width:60rem;margin:auto;padding:1rem}
 h1,h2{line-height:1.2;text-wrap:balance}
-header a{display:inline-block;min-height:24px;min-width:24px;
-padding:.35rem .5rem}</style></head><body>
+header a{display:inline-block;min-height:44px;min-width:44px;
+line-height:44px;padding:0 .5rem;margin:0 .35rem}</style></head><body>
 <header><div data-mf-block="nav-fx" data-mf-props='{"mode":"dock"}'>
 <a href="#roast">The roast</a> <a href="#cupping">Cupping</a>
 <a href="#ship">Shipping</a></div></header><main>

@@ -1835,3 +1835,18 @@ LEDGER.md (`node tools/pool.mjs read LEDGER.md`).
 - 4xt: the orbits and knob of "The Core" do not relate to the company, "it looks
   a bit silly" and "not really practical"; "I don't know why the agent didn't
   really think of the company as a tech company...
+- 4xu: for the owner's own site the concepts go to the owner in writing first;
+  no picture, preview or 3D is generated for a concept until the owner names
+  which to make. The owner, acting as the customer, is the judge (4xe).
+- 4xv: "done for supabase": the staging address
+  https://mubinflow-marketing-staging.onrender.com/marketing is set in the
+  Supabase project's URL configuration (site URL or redirect list) for sign-in
+  links.
+- 4xw: Lead, technical: the mubinflow.ae unit's spend cap rises from USD 55 to
+  USD 70 (hard stop) for the council remake under 4xs-4xu; a council draft that
+  breaks a shape limit or the ambition door gets...
+- 4xx: no spend cap stops a unit's run (supersedes the USD 70 of 4xw); every
+  paid call is still logged and reported. The flow converges instead of
+  retrying: a gate fault sends back only the faulty sentence or field for
+  repair, and a refused run keeps every part that passed and reruns only the
+  failed part. A blind rerun of a whole step is refused.

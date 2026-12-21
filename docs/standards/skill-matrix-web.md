@@ -673,7 +673,8 @@ Built: 2 rows. Partly built: 24. Not built: 8. Rows: 34.
   test.
 - Measured by: the sheet's concept heading; a link and depth check on the
   sitemap.
-- Pass line: every page within 3 clicks; one job per page; no dead end.
+- Pass line: every page within 2 clicks (stricter owner list); one job a
+  page; no dead end.
 - State: not built
 - Taught in: playbooks/ux-architecture.md, playbooks/no-dead-ends.md,
   playbooks/brief-to-build.md

@@ -105,12 +105,15 @@ export function pictureFaults(list) {
       + 'sits above the fold');
     if (!p.lazy && p.top >= p.fold * 1.2 && !p.mount) out.push(`picture: `
       + `${at} is below the fold and loads at once (loading=lazy)`);
-    if (RASTER.test(p.src) && !(p.picture && p.srcset && p.sizes)) {
+    // a picture a block reads is left as the order supplied it: the
+    // build leaves it alone (site-images), and the block draws it
+    if (RASTER.test(p.src) && !p.mount
+      && !(p.picture && p.srcset && p.sizes)) {
       out.push(`picture: ${at} has no WebP or AVIF source with srcset `
         + 'and sizes (a PNG or JPEG fallback stays in the img)');
     }
   }
-  const seen = list.filter((p) => !p.lazy && p.top < p.fold);
+  const seen = list.filter((p) => !p.lazy && !p.mount && p.top < p.fold);
   if (seen.length && !seen.some((p) => p.prio === 'high')) out.push(
     `picture: no picture above the fold has fetchpriority=high `
     + `(${seen[0].src.split('/').pop()} would be the one)`);

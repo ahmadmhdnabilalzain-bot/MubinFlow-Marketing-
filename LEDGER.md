@@ -4232,3 +4232,21 @@ The owner's words are in
   owner in writing first; no picture, preview or 3D is generated for
   a concept until the owner names which to make. The owner, acting as
   the customer, is the judge (4xe).
+- **4xv** (2026-12-21) Owner: "done for supabase": the staging address
+  https://mubinflow-marketing-staging.onrender.com/marketing is set in
+  the Supabase project's URL configuration (site URL or redirect
+  list) for sign-in links.
+- **4xw** (2026-12-21) Lead, technical: the mubinflow.ae unit's spend
+  cap rises from USD 55 to USD 70 (hard stop) for the council remake
+  under 4xs-4xu; a council draft that breaks a shape limit or the
+  ambition door gets one coded repair pass before it counts as a
+  failure; no gate is loosened. Client words in jobs/ stay verbatim.
+- **4xx** (2026-12-21) Owner: "Remove the spending cap. I don't want
+  the work to stop suddenly just because there's a cap and then we
+  repeat things over and over again ... what's the solution? ... Are
+  we gonna keep on doing attempts after attempts?" Rule: no spend cap
+  stops a unit's run (supersedes the USD 70 of 4xw); every paid call
+  is still logged and reported. The flow converges instead of
+  retrying: a gate fault sends back only the faulty sentence or field
+  for repair, and a refused run keeps every part that passed and reruns
+  only the failed part. A blind rerun of a whole step is refused.
