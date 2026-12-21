@@ -3957,3 +3957,11 @@ The owner's words are in
   caption, hashtags and publishing date and time; the review clock
   (4ry: 48 hours of silence approves, two revision rounds) starts
   when the month is shown. Unit W-SOCIAL-CALENDAR.
+- **4wn** (2026-12-21) Owner: "16 for 5000 and 30 for 8000"; on the
+  mix of the 30: "6 static, 8 carousel, 16 videos (depending on his
+  selection), default is 8 motion and 8 cinematic". Rule: package 1
+  (AED 5,000) is 16 pieces a month, mix unchanged; package 2 (AED
+  8,000) is 30 pieces a month: 6 static, 8 carousels and 16 videos,
+  the client choosing how the 16 split between motion and cinematic
+  reels, 8 and 8 when the client does not choose. Counted per month.
+  Unit W-SOCIAL-CALENDAR.

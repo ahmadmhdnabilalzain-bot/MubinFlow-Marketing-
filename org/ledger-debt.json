@@ -931,5 +931,19 @@
   ],
   "due": "2026-12-22",
   "added": "2026-12-21"
+ },
+ {
+  "id": "4wn",
+  "grade": "partial",
+  "unit": "w-social-calendar",
+  "plan": [
+   "Client media files of 500 MB and more: streamed to",
+   "storage, a test with a generated file over 500 MB."
+  ],
+  "files": [
+   "packages/marketing/src/marketing/ports/files.ts"
+  ],
+  "due": "2026-12-22",
+  "added": "2026-12-21"
  }
 ]
