@@ -6,6 +6,7 @@
   "exports": {
     "./marketing": "./src/marketing/index.ts",
     "./records": "./src/marketing/services/records-index.ts",
+    "./owner-terms": "./src/marketing/owner-terms-gate.ts",
     "./first-shot": "./src/marketing/services/first-shot-index.ts"
   },
   "scripts": {

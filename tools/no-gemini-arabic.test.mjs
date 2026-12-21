@@ -26,10 +26,10 @@ test('a Gemini Arabic seat fails (planted)', () => {
   assert.match(seatProblems(r)[0], /arabic-editor.*must be Claude/);
   const s = { seats: { 'arabic-second': 'gemini-4-neon' } };
   assert.equal(seatProblems(s).length, 3);
-  const t = { seats: { 'arabic-second-reviewer': 'claude-sonnet-5-5' } };
-  assert.match(seatProblems(t)[0], /not claude-opus-5-5/);
+  const t = { seats: { 'arabic-second-reviewer': 'claude-sonnet-5-6' } };
+  assert.match(seatProblems(t)[0], /not claude-opus-5-6/);
   assert.match(seatProblems({}, true)[0], /no arabic-second seat/);
-  const ok = { seats: { 'arabic-second': 'claude-opus-5-5' } };
+  const ok = { seats: { 'arabic-second': 'claude-opus-5-6' } };
   assert.deepEqual(seatProblems(ok, true), []);
 });
 

@@ -6,7 +6,7 @@ import { readFileSync } from "node:fs";
 import { EventEmitter } from "node:events";
 import { PassThrough } from "node:stream";
 
-const FULL = { sonnet: "claude-sonnet-5-5", opus: "claude-opus-5-5",
+const FULL = { sonnet: "claude-sonnet-5-6", opus: "claude-opus-5-6",
   haiku: "claude-haiku-5-5" };
 
 export function stepOf(system) {

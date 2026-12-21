@@ -1,0 +1,19 @@
+filed: 2026-12-21
+ui-bans over the repo's lab/ and apps/ and this unit's built output
+$ node tools/check-ui-bans.mjs <live output of gap-lib-style>
+exit 0
+ui-bans: scanning 0 files
+ui-bans: 0 files, 0 breaches, 0 new, 0 stale
+files under the unit's output: 78, of which pages/code: 0
+
+$ node tools/check-ui-bans.mjs packages/shader-library/src packages/ui-libra
+ry/src packages/scroll-kit/src
+exit 1
+NEW packages/shader-library/src/looks/export.ts [webgl-budget] 0 -> 1  27: Web
+NEW packages/shader-library/src/runtime.ts [webgl-budget] 0 -> 1  64: WebGL wi
+NEW packages/ui-library/src/components/overlay.tsx [scroll-lock] 0 -> 1  1: a 
+NEW packages/ui-library/src/css/footer.ts [arabic-body] 0 -> 1  17: Arabic bod
+NEW packages/ui-library/src/css/menus.ts [arabic-body] 0 -> 1  38: Arabic body
+NEW packages/ui-library/src/elements/check/sheet.ts [off-band-void] 0 -> 1  24
+NEW packages/ui-library/src/specs/gallery.tsx [scroll-lock] 0 -> 1  1: a modal
+ui-bans: 250 files, 10 breaches, 8 new, 0 stale

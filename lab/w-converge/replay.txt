@@ -65,3 +65,4 @@ attempt 12, submission 5 (stored, then refused by the host gates): artifact_chec
   CAUGHT  concept council-4: headline is not the council's idea (shares 33% of its words, 60% is the floor); tighten the wording, keep the idea
   CAUGHT  concept council-5: headline is not the council's idea (shares 25% of its words, 60% is the floor); tighten the wording, keep the idea
 recorded refusal reasons: 57; told by artifact_check before any submission: 57; documents stored by the check: 0
+patch replay: attempt 12 told 2 fault(s) on the whole check; a patch of landingConcepts.3.headline and landingConcepts.4.headline sends 271 bytes against 68462 for the whole document (0.4%); the patched draft is clean

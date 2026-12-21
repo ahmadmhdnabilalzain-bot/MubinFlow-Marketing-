@@ -1,0 +1,9 @@
+filed: 2026-12-21
+checks re-run for gap-video-voice
+
+$ (.) node --test tools/gap-video-voice.test.mjs tools/rival-gaps.test.mjs
+exit 0
+# tests 37
+# pass 37
+# fail 0
+# skipped 0

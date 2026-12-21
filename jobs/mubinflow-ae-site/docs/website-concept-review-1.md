@@ -1,114 +1,151 @@
 VERDICT: changes-asked
 
-The five approved concepts are whole page designs. Each has its own big idea,
-story, structure and visual world:
+The picked idea is right and stays as it is. The page around it is
+unfinished: it runs from first screen to footer with nothing between them.
+There are eleven points, all on concept `card-s-3`.
 
-- council-1 is a machined mechanism in full-bleed sections.
-- council-2 is a line of light down a timeline on paper.
-- council-3 is a still-life grid index.
-- council-4 is a pinned product tour on glass panes.
-- council-5 is a split screen with a pinned globe.
+## What holds
 
-All five name the eight products with their true status, as the suite record
-gives them. All five place the six coming-soon products on the first screen,
-and in each one every card opens its own page. Both actions name their
-product. Start MubinFlow - Marketing opens the client app (Amendment 5). Book
-a MubinFlow - Insurance Brokers demo goes to Contact with the product chosen.
-Each footer holds the lines exactly as given.
+- `headline`, `message`, `leadBelief` and `centralIdea` are the owner's
+  card. I ask for no change to them.
+- Product names, Live status, both actions and their targets match the suite
+  record and Amendments 4, 5, 11 and 12.
+- There are no prices, result promises, compliance claims or rival names. The
+  footer lines are as signed.
+- The text colour pairs are legible and stay within the kept palette.
 
-The council stands. No re-sit is asked. The maker can correct every point
-below in the field named.
+## Changes asked
 
-## council-1, The Mechanism
+1. **`layout`: this is a first screen, not a whole page.**
+   - Three of its six lines repeat parts of the first screen. The footer comes
+     next.
+   - `corrections` shows the Products line was taken out, yet
+     `pagePicture.prompt` still draws a Products row. `distinct.structure`
+     promises a product tour that no section delivers.
+   - Write the page in order, giving each section one job:
+     - First screen.
+     - What MubinFlow is: a complete system for each sector, where most
+       business software sells separate modules (Amendment 12).
+     - MubinFlow - Insurance Brokers tour, using its four listed screens.
+     - MubinFlow - Marketing tour, using its two listed screens.
+     - Products row, with each product's name, Live mark and own action.
+     - Closing section with both named actions.
+     - Footer.
+   - Take product facts only from the filed materials.
+   - Rule: 4lj, whole landing page; Amendment 12.
 
-1. heroTreatment, motion and pagePicture rows 2 and 8 break 4xt. The
-   interlocking machined rings, with "ring drives ring", read as a gear
-   train. That borrows the factory floor, which is the world of one of the
-   eight products. Make the rings smooth with no teeth, joined on one shaft.
-   Show the drive as light passing along the shaft and rims, not as meshing
-   metal.
-2. The layout puts all eight names above the fold twice: once in the proof
-   rows ("Coming soon, 1" to "3") and again in the ring labels. That gives
-   more than three focal points and breaks editorial restraint (review
-   bar). Keep one of the two, for example the ring labels, and the six stay
-   on the first screen.
-3. The ring labels in the layout and type fields sit as live text on curved
-   rims. On the Arabic page, text set on a curve breaks the letter joins
-   (bilingual RTL rules). Set each label flat beside its ring, in both
-   languages.
+2. **`layout`, header: the routes are incomplete.**
+   - "Products" has no stated target, and nothing leads to the signed
+     MubinFlow - Insurance Brokers page.
+   - State where Products goes: the Products page of Amendment 6, or the
+     Products row on Home. Link the Insurance Brokers card to its own page.
+   - Marketing keeps its own page and header link.
+   - Rule: signed page list; Amendment 6.
 
-## council-2, The Line
+3. **`layout`, header: name the logo file for the dark ground.**
+   - The `logo` field holds the ink wordmark, which would vanish on #10151C.
+     That field is fixed, so leave it.
+   - Write `mubinflow-wordmark-paper.svg` into the header line.
+   - In `pagePicture.prompt`, leave clear space for the wordmark and place the
+     official file afterwards, so the picture model never redraws it.
+   - Rule: kept brand; official logo files.
 
-4. The message breaks 4xr. "The quote, the payment, the payslip" are
-   features of MubinFlow - Insurance Brokers (quote links, payroll), here
-   credited to all eight. Replace them with stages every sector shares under
-   Amendment 9, for example "the first enquiry, every task and approval
-   between, and the report". Then recount the lead in the layout line.
-5. The layout and lookAndFeel set stations "in EN and AR, one size", which
-   puts Arabic on the English page. That breaks locale-paths and mixed-copy,
-   and 4qg in the picture. Set each station in the language of its own page.
-   S5 then rests on the Arabic page drawn right to left, as the motion field
-   already says.
-6. In palette and layout, the primary action is a dark fill on the first
-   screen but yellow in the closing band. One action then has two looks
-   (ui-bans-3 item 188). Give the primary one style everywhere: #10151C on
-   #F7C948 in both places, or dark in both.
-7. Layout, station 3, says "the six open their own product page". All eight
-   open their own page: Marketing has its own page (Amendment 6). Change the
-   line to say every name opens its page.
+4. **`heroTreatment`: the composition is unresolved.**
+   - Two screen groups of equal height compete with a ten-word headline
+     between them. At 80 px, that headline breaks into a tall, narrow stack.
+   - Give the column widths, the headline's line breaks at 1440 px, and the
+     reading order: headline, screens, actions.
+   - Name the front screen of each group and keep it readable, with the others
+     behind it.
+   - Both products stay in view at equal height, as picked.
+   - Rule: review bar, restraint and focal points; banned pattern 8.
 
-## council-3, One Standard
+5. **`heroTreatment`, `layout`, `pagePicture.prompt`: the demo label is
+   missing.**
+   - `productAndWork` promises the tag "Example: demo with fictional data".
+     None of these three fields carries it.
+   - Set it beside the Insurance Brokers screens, outside the image, wherever
+     they appear.
+   - Rule: signed brief, screens show fictional demo data; honest picture.
 
-8. heroTreatment and pagePicture row 7 light all eight objects with one key
-   light, at equal strength. The six coming-soon sectors then read as live
-   (business read, item 7). Bring back the direction's split: the policy
-   folio and the proof print lit warm for the two live systems, and the six
-   others in the slab's shade. The live-text status stays beside each one.
+6. **`sourcesRead` and `productAndWork`: record where the Marketing screens
+   came from.**
+   - Signed brief v9 says there are no Marketing screenshots. The concept
+     rests on two, citing the screen inventory and the owner's pick.
+   - Add their source and date to the inventory entry, and say whether they
+     hold example data. If they do, label them as in point 5.
+   - Rule: every asset claim agrees with the record.
 
-## council-4, One Record
+7. **`motion`: it covers one product and names an unlisted screen.**
+   - "Company overview" is not in `screenIds`, which is fixed. Use
+     `broker-home`, `company-fleet`, `company-medical` and `client-claims`.
+   - MubinFlow - Marketing has no movement at all. Bring its content calendar
+     and concepts screens forward in their own turn.
+   - State the reduced-motion view, the phone behaviour and the mirrored
+     direction in Arabic. Keep native scroll, with words and actions usable
+     at once.
+   - Say what is learned from horizonx.so for scrolling and UI, as technique
+     only.
+   - Rule: 4xr, whole offer; Amendments 8 and 12; motion bans 103 and 107.
 
-9. heroTreatment, screenIds, productAndWork and pagePicture row 7 describe
-   three panes, but only the front pane carries a screen. The two back panes
-   are blank glass. They read as placeholders, which the brief refuses, and
-   they break the idea that each party sees its own view. Composite
-   client-home on the customer pane and broker-home on the brokerage pane.
-   Add both to screenIds and tag each "Example: demo with fictional data".
-10. lookAndFeel describes graphite and a header band, but not the hero's
-    material. The correction says it matches the hero. Write the sapphire
-    glass panes into it: a specular top edge, at most three elevations, and
-    one cool key light.
+8. **`lookAndFeel` and `pagePicture.prompt`: yellow is doing two jobs.**
+   - #F7C948 colours both status words and the main button, so the accent no
+     longer points to the action.
+   - Make the Live mark a 4 px #F7C948 dot with words in #F4F6F8 on #10151C.
+     Keep the yellow fill for the button.
+   - Rule: UI bans, status badges; one accent for the point that matters.
 
-## council-5, Built in Dubai
+9. **`lookAndFeel`: the setting is the software category's default.**
+   - Floating screens in a dark room over a glossy floor could belong to any
+     software maker. Only the screens make it ours.
+   - Keep the picked scene and add one ownable device that runs through every
+     section. One candidate is the shared wordmark with the name after the
+     dash changing between products.
+   - Give #232B36, #434C59 and #5B6471 their roles as surfaces and hairlines.
+     State the spacing between sections.
+   - Rule: review bar, brand distinctiveness; taste defaults.
 
-11. heroTreatment, pagePicture row 2 and motion break 4xt and the Gulf
-    clichés list. Eight arcs flying out of Dubai read as an airline route
-    map. An arc that lands on an emirate also implies a presence there that
-    the brief does not state. Draw the arcs rising from Dubai to the label
-    ring, ending in open air above the relief, never on an emirate.
-12. leadBelief and Chapter 1 rest the idea on the licence and the maker.
-    Those are proof and honesty lines, which the ambition standard runs as
-    checks after writing, never as the creative brief. Rewrite leadBelief
-    from the ambition: a Dubai technology company building a complete system
-    for every sector of the country. Keep the licence as the proof line and
-    in the footer.
-13. The headline "Built in Dubai for UAE companies." states origin, not the
-    leader position the brief asks for (4rb, 4qn). Rewrite it to carry
-    scale, for example "Every UAE sector, built from Dubai." Keep it under
-    eight words, and keep the eyebrow from repeating it.
+10. **`type` and `layout`: Arabic and phone are not designed.**
+    - Arabic has a display line height but no display size or weight. There is
+      no phone display size and no section heading size in either script.
+    - Add them, keeping Arabic tracking at 0 and line height at 1.3.
+    - In `layout`, describe the right-to-left first screen: which side each
+      product takes, and the Arabic lead, action labels and Live marks in
+      Modern Standard Arabic.
+    - Give the phone order too, since both groups cannot sit side by side
+      there.
+    - Rule: brief, English and Arabic of equal standing, full right-to-left.
 
-## Across the five
+11. **`pagePicture.prompt`: it contradicts itself and leaves gaps.**
+    - It asks for a headline, buttons, tags and footer text, then ends with
+      "no lettering inside the render". Limit that ban to the screen surfaces.
+    - "A lead of two lines" gives no words, so the model will invent some.
+      Supply the `message` word for word, and the exact card text.
+    - The floor would reflect empty panels, then real screens are placed above
+      them. Build each reflection from the placed file, or ask only for soft
+      light on the floor.
+    - Ask for front-facing surfaces, so the files sit unaltered and
+      undistorted.
+    - Add every section from point 1, so the target "full landing page" is
+      true.
+    - Rule: 4lj; screens exactly as supplied; no invented text.
 
-14. None of the five carries the Amendment 9 line that each system connects
-    with smart tools. It is a strategic priority in the signed brief (4xs).
-    Add it to the chapter that states what an all-in-one system covers, in
-    each concept's layout, with the word "smart". A product page may say AI
-    where it states AI-tool integration (Amendment 10).
+## Staying inside the gates
+
+- Leave the four idea fields, `statement`, `screenIds`, `status`, `logo`, `id`
+  and `palette` untouched.
+- List every other field that differs from the card in `corrections`, with
+  `field`, `was`, `now` and `rule`. The present `layout` entry must describe
+  the full new layout.
+- Keep each action naming its product. Give each product feature to that
+  product by name.
+- Show only the two live products, with no roadmap and no count of others.
 
 ---
 
 Files sent (2):
 - skills/creative-director/SKILL.md
 - jobs/mubinflow-ae-site/docs/business-read.md
-Model: claude-opus-5-5
-Tokens: 228927 in, 13576 out, 0 thinking
-Cost: USD 0.8147
+Model: claude-opus-5-6
+Tokens: 200831 in, 7252 out, 0 thinking
+Cost: USD 0.6304

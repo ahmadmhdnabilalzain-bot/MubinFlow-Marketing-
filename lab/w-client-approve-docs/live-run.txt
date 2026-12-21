@@ -1,0 +1,12 @@
+Browser run, 21 December 2026. Fictional client "Demo Bakery", real
+document builders with stand-in seats, scripted sign-in. No paid call.
+
+npx vitest run tests/e2e/client-documents (apps/web): 3 passed
+- three documents at 390 and 1440, English and Arabic; site copy side
+  by side at 1440, stacked at 390; no sideways scroll
+- home banner -> page; wrong word refused, nothing changed; a double
+  press of Approve signs all three; home timeline shows the approval
+- one change asked by keyboard: only that document is re-asked
+With client, timeline and sign-orders e2e: 5 files, 30 passed.
+
+Not run: the remake of a returned document by its producer seat.

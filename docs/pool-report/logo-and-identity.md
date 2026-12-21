@@ -23,7 +23,7 @@ measured.
 - LEDGER 4yg: card concept path approved; brief W-CARDS-1 (stage 1)
 - LEDGER 4yf: no fictional-client benchmark; our site first (owner)
 
-Ingest journal: 66 ingests on 2026-12-20, 2026-12-21.
+Ingest journal: 67 ingests on 2026-12-20, 2026-12-21.
 
 ## What it includes
 

@@ -71,7 +71,7 @@ register.
 ### 3. Second check by Claude Opus (playbook)
 
 Who: the system sends the Arabic to Claude Opus (the `arabic-second`
-seat of `org/runtime.json`, `claude-opus-5-5`); the Arabic editor
+seat of `org/runtime.json`, `claude-opus-5-6`); the Arabic editor
 records the answer. Claude Sonnet wrote it and Opus checks it.
 Gemini never touches Arabic (`LEDGER.md` 4mn): no Arabic text,
 speech or lettering goes to a Gemini model. No agent holds a key;

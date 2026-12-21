@@ -1,0 +1,10 @@
+filed: 2026-12-21
+live re-run for gap-lib-ui (free, no paid call)
+$ (.) node --import tsx packages/ui-library/src/elements/kit-sheet.ts /tmp/cla
+ude-0/s/592605004856/scratchpad/out/libui
+exit 0
+
+layout: 8 elements
+actions: 7 elements
+feedback: 8 elements
+charts: 13 elements

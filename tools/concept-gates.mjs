@@ -16,6 +16,7 @@ import { conceptGateFaults } from './lib/concept-gates.mjs';
 import { staleReadProblems } from './lib/read-brief.mjs';
 import { brandHeader, conceptsOf } from './lib/make-concept.mjs';
 import { councilOf } from './lib/make-concept-council.mjs';
+import { applyDirections } from './lib/concept-wire-ctx.mjs';
 
 const ART = 'website-concept';
 
@@ -37,6 +38,22 @@ function logOf(dir) {
     ?? of('submit');
 }
 
+/** The kept concepts as `make` keeps them: the council's five with the
+ * wire's directions (the file beside the order, when it exists), then
+ * the spare; or the problems that stop the council's run. */
+export async function keptOf(order, orderFile, opts = {}) {
+  const council = await councilOf(order, opts);
+  if (council.problems.length > 0) return { problems: council.problems };
+  const m = await import('../packages/marketing/src/marketing/index.ts');
+  const rule = await import('../packages/contract/src/index.ts');
+  const set = conceptsOf(m, council.run, brandHeader(order), rule);
+  const wireFile = path.join(path.dirname(path.resolve(orderFile)), 'docs',
+    `${ART}-wire.json`);
+  const wire = fs.existsSync(wireFile)
+    ? JSON.parse(fs.readFileSync(wireFile, 'utf8')) : undefined;
+  return { m, kept: [...applyDirections(set.five, wire), ...set.spare] };
+}
+
 /** The faults of the order's last submission; `need` says why none can
  * be judged. The kept five come from the order's council run. */
 export async function conceptFaults(orderFile, opts = {}) {
@@ -44,13 +61,10 @@ export async function conceptFaults(orderFile, opts = {}) {
   const log = logOf(path.dirname(path.resolve(orderFile)));
   const body = lastSubmission(log);
   if (!body) return [`no submission in ${path.relative(process.cwd(), log)}`];
-  const council = await councilOf(order, opts);
-  if (council.problems.length > 0) return council.problems;
-  const m = await import('../packages/marketing/src/marketing/index.ts');
-  const rule = await import('../packages/contract/src/index.ts');
-  const set = conceptsOf(m, council.run, brandHeader(order), rule);
+  const { m, kept, problems } = await keptOf(order, orderFile, opts);
+  if (problems) return problems;
   return [...staleReadProblems(order, orderFile), ...conceptGateFaults(m,
-    order, body, [...set.five, ...set.spare])];
+    order, body, kept)];
 }
 
 const self = process.argv[1] && path.resolve(process.argv[1])

@@ -16,6 +16,7 @@ import { MARKETING_DOC_ISSUES, marketingShapeOf } from "./toolhost-shape";
 import {
   marketingToolDocCheck, marketingToolSubmit,
 } from "./toolhost-docs-submit";
+import { marketingToolPatch } from "./toolhost-docs-patch";
 import {
   marketingToolEscalate, marketingToolPlatform, marketingToolTask,
 } from "./toolhost-misc";
@@ -79,6 +80,7 @@ const TOOLS: Record<MarketingToolName,
   (env: MarketingToolEnv, input: never) => Promise<MarketingToolAnswer>> = {
   artifact_read: marketingToolRead, artifact_submit: marketingToolSubmit,
   artifact_check: marketingToolDocCheck,
+  artifact_patch: marketingToolPatch,
   review_record: marketingToolReview, signoff_decide: marketingToolDecide,
   release_request: marketingToolRelease, task_update: marketingToolTask,
   consult: marketingToolConsult,

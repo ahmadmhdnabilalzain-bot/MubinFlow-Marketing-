@@ -1,0 +1,16 @@
+filed: 2026-12-21
+checks re-run for w-t2
+
+$ (.) node --test tools/model-door.test.mjs tools/door-trace-run.test.mjs
+exit 0
+ok 1 - the trace run files each call with its packs and rules
+ok 2 - every roster agent assembles its packs and rules
+ok 5 - planted: a missing pack refuses the call
+ok 6 - planted: an empty pack card refuses the call
+ok 12 - a call files its agent, pack hashes and rules version
+ok 37 - the brief is the order's block after the pool and the packs
+ok 39 - the system text puts the prefix first and the packs last
+# tests 42
+# pass 42
+# fail 0
+# skipped 0

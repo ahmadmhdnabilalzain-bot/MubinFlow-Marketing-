@@ -5,6 +5,7 @@
 // director's sign-off (our own site, LEDGER 4qp). A gate fault gets one
 // revision and a
 // review's changes two (4mq, am-17, am-18), then refused. No picture.
+import { RuleBreach } from './model-door.mjs';
 import {
   FRESH_SYSTEM, freshAnswers, freshFaults, freshTask,
 } from './fresh-eyes.mjs';
@@ -36,14 +37,14 @@ import {
 } from './make-concept.mjs';
 import { cardPickOf } from './card-pick.mjs';
 import { cardConcept, pickedCard } from './concept-expand.mjs';
-import { reviewBlock } from './expand-hold.mjs';
+import { reviewBlock, reviewsOf, spendLift } from './expand-hold.mjs';
 import {
   currentOf, logRuns, recordProblems, runOne, supersede,
 } from './visual-flow-make.mjs';
 import { suiteRecordOf } from './visual-flow-council.mjs';
 import { dirOf, docOf, json, refuse, rel, uae } from './make-util.mjs';
 import {
-  pointerOf, reviewPath, reviewShared,
+  changedPaths, pointerOf, reviewPath, reviewShared,
 } from './make-concept-reviews.mjs';
 import { applyDirections, directionsBlock, independentCheck }
   from './concept-wire-ctx.mjs';
@@ -54,12 +55,24 @@ const OWNERS = 'docs/references/owner-concepts/gemini-five.md';
 const root = path.resolve(path.dirname(new URL(import.meta.url).pathname),
   '..', '..');
 
-/** One metered question to the creative director's model. */
+/** One metered question to the creative director's model. Each one
+ * judges work, so its notes are review text, never client copy (step
+ * review: usage.mjs reviewFaults). */
 async function ask(deps, step, job, task, system) {
   const call = deps.ask ?? claudeAsk;
   return withUsage({ job, step, role: 'creative-director',
     service: 'website', root: deps.jobsRoot }, () => call({
-    model: MODEL, system, task }));
+    model: MODEL, system, task, step: 'review' }));
+}
+
+/** The question, asked once more when its answer broke a rule it
+ * carried: a run is never lost over one phrase of a judge's notes. */
+async function askJudge(deps, step, job, task, system) {
+  try { return await ask(deps, step, job, task, system); } catch (e) {
+    if (!(e instanceof RuleBreach)) throw e;
+    return ask(deps, step, job, `${task}\n\nYour last answer broke a `
+      + `rule. Say the same without it: ${e.faults.join('; ')}`, system);
+  }
 }
 
 /** The blind bench of the five against the owner's five, filed; the
@@ -133,9 +146,10 @@ async function freshEyes(order, job, body, deps) {
 async function review(order, job, doc, deps, file, earlier, c = {}) {
   const { text: system, sent } = buildSystem('creative-director', {
     business: order.businessRead?.file });
-  const r = await ask(deps, ART, job, reviewTask(doc.record.body,
+  const r = await askJudge(deps, ART, job, reviewTask(doc.record.body,
     suiteRecordOf(order), brandHeader(order), FORMAT_NOTE,
-    reviewContext(order, c.directions), earlier), system);
+    reviewContext(order, c.directions), earlier,
+    c.before ? changedPaths(c.before, doc.record.body) : []), system);
   fs.writeFileSync(file, reviewFile({ text: r.text, inputTokens:
     r.units?.tokensIn ?? 0, outputTokens: r.units?.tokensOut ?? 0,
   thoughtTokens: 0 }, r.model ?? MODEL, r.costUsd.toFixed(4), sent));
@@ -171,6 +185,11 @@ function refusalOf(base, code, fix) {
     + `full: ${rel(file)})`;
 }
 
+/** Card path: why the review of this version may not run, or null. */
+const cardHeld = (order, base, deps, c, ahead = 0) => (cardPickOf(order)
+  ? reviewBlock(order, base.runsDir, deps.loopCfg,
+    c.doc.record.envelope.version + ahead) : null);
+
 /** The gates on the stored document, then (if they stand) the creative
  * director's review: approved, or the kind of fault, the words to send
  * back and every reason in full. The review reaches the maker whole,
@@ -188,12 +207,22 @@ async function judge(w, order, base, deps, c) {
       ? [COUNCIL_RULE] : [])];
     return { kind: 'gate', fix, whole: fix };
   }
+  // this very document was approved and paid for by a stopped run
+  if (c.approved === c.doc.record.envelope.version) return { approved: true };
   const eyes = await freshEyes(order, base.job, body, deps);
   if (eyes.length > 0) return { kind: 'gate', fix: eyes, whole: eyes };
+  const held = deps.ask ? null : cardHeld(order, base, deps, c);
+  if (held) return { kind: 'held', fix: [held], whole: [held] };
   const n = c.reviews.length + 1;
   const r = await review(order, base.job, c.doc, deps,
     reviewPath(c.dir, ART, n), c.reviews.map((x) => x.text), c);
   c.reviews.push(r);
+  c.before = body;
+  // the card path: the owner's lift covers this review and no other
+  if (cardPickOf(order)) {
+    spendLift(order, base.runsDir, c.doc.record.envelope.version,
+      deps.loopCfg, c.reviews.map((x) => rel(x.abs)));
+  }
   if (r.verdict === 'approved' && c.seat) {
     const s = await independentCheck(deps, c.ctx, (body.landingConcepts
       ?? []).filter((x) => x.status === 'approved'), c.seat);
@@ -211,6 +240,28 @@ async function judge(w, order, base, deps, c) {
  * one, a review's changes two. */
 const REVISIONS = { gate: 3, review: 2 };
 
+/** The maker's next run: the points to correct, with every review so
+ * far whole in the shared material. */
+const revision = (start, c, fix) => ({ agent: 'creative-director',
+  kind: 'submit', fix, shared: reviewShared(start.shared, c.reviews
+    .map((x) => x.text)), extra: start.extra, builtFrom: start.builtFrom,
+  version: c.doc.record.envelope.version });
+
+/** Takes up the reviews a stopped run already paid for: the maker
+ * answers the last one first, or, when it already has, the next review
+ * is a later one. */
+async function carryOn(w, order, base, c) {
+  const none = { reviews: [], sentBack: false };
+  if (!c.doc || !cardPickOf(order)) return none;
+  const had = reviewsOf(base.runsDir, c.doc.record.envelope.version,
+    reviewPath(c.dir, ART, 1));
+  if (had.reviews.length === 0) return none;
+  Object.assign(c, { reviews: had.reviews,
+    approved: had.approved ? had.of : undefined,
+    before: (await docOf(w, ART, had.of))?.record.body });
+  return had;
+}
+
 /** The maker's runs and the reviews, over the product store. A third
  * review that still asks for changes, or a second gate fault, is a
  * refusal: the maker runs four times at most (start, one gate revision,
@@ -223,6 +274,11 @@ async function loop(w, order, life, base, deps, c) {
     (life.after ?? 0) + 1, c.distinctRel, c.directions);
   let next = c.doc ? null : start;
   const spent = { gate: 0, review: 0 };
+  const had = await carryOn(w, order, base, c);
+  if (had.sentBack) {
+    next = revision(start, c, [pointerOf(c.reviews.length)]);
+  }
+  spent.review = had.reviews.length;
   for (let n = 0; n < 8; n++) {
     if (next) {
       const r = await runOne(w, ART, life, next, c.doc, base, deps);
@@ -235,14 +291,16 @@ async function loop(w, order, life, base, deps, c) {
     const j = await judge(w, order, base, deps, c);
     if (j.approved) return { runs, doc: c.doc };
     const { kind, fix, whole } = j;
+    // no maker is paid for a correction whose review is held
+    if (kind === 'held' || cardHeld(order, base, deps, c, 1)) {
+      return { runs, why: refusalOf(base, 'make-lift-spent: the next '
+        + 'review of this document is held, so nothing is filed', whole) };
+    }
     if (spent[kind] >= REVISIONS[kind]) return { runs, why: refusalOf(base,
       `make-out-of-step: ${ART} still fails after its ${kind} revision`
       + `${REVISIONS[kind] > 1 ? 's' : ''}, so nothing is filed`, whole) };
     spent[kind] += 1;
-    next = { agent: 'creative-director', kind: 'submit', fix,
-      shared: reviewShared(start.shared, c.reviews.map((x) => x.text)),
-      extra: start.extra, builtFrom: start.builtFrom,
-      version: c.doc.record.envelope.version };
+    next = revision(start, c, fix);
   }
   return { runs, why: 'make-out-of-step: too many runs' };
 }
@@ -262,7 +320,8 @@ export function runTime(runs, k) {
 /** The record of the made concept, awaiting the director's sign-off. */
 function recordOf(order, runs, c, cost) {
   return { artifact: ART, role: 'creative-director', kind: 'make',
-    model: runs.at(-1)?.model ?? 'unknown', round: runs.length,
+    model: runs.at(-1)?.model ?? 'unknown',
+    round: Math.max(1, runs.length),
     files: [rel(c.docFile)], findings: 0, points: [],
     returns: runs.filter((r) => r.kind === 'submit').length,
     decidedBy: null, done: true, started: runTime(runs, 0),
@@ -313,18 +372,25 @@ export async function makeConcept(w, fileName, order, life, base, deps,
  * bench. A paid run is refused while the review it ends in is held. */
 async function expandCard(w, fileName, order, life, base, deps, council,
   c, rule) {
-  if (!deps.ask) {
-    const held = reviewBlock(order, base.runsDir);
-    if (held) return refuse([held]);
-  }
-  c.kept = [cardConcept(order, pickedCard(order), brandHeader(order), rule)];
-  Object.assign(c, { extra: 0, directions: '', seat: '' });
-  registerConceptGates(w, order, c.kept);
   // a stored document of the old five is not carried on: it is replaced
   const had = await docOf(w, ART);
   const own = had?.record.body.cardPick?.id === order.ownerPick.card.id;
   const from = had && !own ? { ...life,
     after: had.record.envelope.version } : life;
+  if (!deps.ask) {
+    // the lift must name the version this run's review will judge: the
+    // stored one, or the next when that one was already sent back
+    const at = currentOf(had, from)?.record.envelope.version;
+    const paid = at === undefined ? {} : reviewsOf(base.runsDir, at,
+      reviewPath(c.dir, ART, 1));
+    const held = paid.approved ? null : reviewBlock(order, base.runsDir,
+      deps.loopCfg, at === undefined ? (from.after ?? 0) + 1
+        : at + (paid.sentBack ? 1 : 0));
+    if (held) return refuse([held]);
+  }
+  c.kept = [cardConcept(order, pickedCard(order), brandHeader(order), rule)];
+  Object.assign(c, { extra: 0, directions: '', seat: '' });
+  registerConceptGates(w, order, c.kept);
   return finishMake(w, fileName, order, from, base, deps, council, c, 0);
 }
 
@@ -349,7 +415,8 @@ async function finishMake(w, fileName, order, life, base, deps, council, c,
   order.records.push(rec);
   order.approvals = [...(order.approvals ?? []), trailOf(ART,
     rec.role, rec.finished)];
-  await logRuns(w, ART, [rec], made.runs.slice(-1));
+  await logRuns(w, ART, [rec], made.runs.length > 0 ? made.runs.slice(-1)
+    : [{ version: envelope.version }]);
   deps.write(fileName, order);
   console.log(`RECORDED ${ART} make by ${rec.role} (USD `
     + `${cost.toFixed(4)})\nAWAITING the creative director's sign-off: `

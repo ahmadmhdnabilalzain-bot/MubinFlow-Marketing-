@@ -18,12 +18,14 @@ const cite = (source) => ({ source, cited: `The ${source} was read.` });
 
 /** The fields the maker writes around the card, the fixes applied. */
 function written(order, c, suite) {
-  const none = (cardPickOf(order).fixes.noFigures ?? []).join(', ');
+  // a pick made on the client's own page carries no owner fixes
+  const bare = cardPickOf(order).fixes.noFigures ?? [];
+  const none = bare.join(', ');
   const screens = c.screenIds.join(', ');
   const live = suite.live.join(' and ');
-  const hero = `Real screens (${screens}) labelled ${suite.live[1]}, Live, `
-    + `with Book a demo; beside them ${suite.live[0]} by name with its `
-    + `Start action.`;
+  const shown = suite.live.filter((n) => !bare.includes(n)).join(', ');
+  const hero = `Real screens (${screens}) labelled ${shown}, Live, `
+    + `with Book a demo; beside them ${none} by name with its Start action.`;
   const corrections = [{ field: 'heroTreatment', was: c.heroTreatment,
     now: hero, rule: `no invented figures beside ${none} (4yo)` }];
   return { ...c, headline: `${c.headline} / ${AR}`, heroTreatment: hero,
@@ -55,9 +57,13 @@ export function standInBody(order, concept, brand) {
   conceptReview: reviewOf(undefined, undefined, order.job) };
 }
 
-/** The maker's session: submits the document the order's facts give. */
+/** The maker's session: checks the document the order's facts give, as
+ * the submit gate demands, then submits that exact document. */
 export const standInSession = (doc) => ({ async run(r) {
-  const out = (await r.dispatch('artifact_submit', doc())).text;
+  const made = doc();
+  const seen = (await r.dispatch('artifact_check', made)).text;
+  r.emit({ kind: 'message', text: seen });
+  const out = (await r.dispatch('artifact_submit', made)).text;
   r.emit({ kind: 'message', text: /"ok":\s*true/.test(out)
     ? 'Submitted for review.' : out });
   return END;

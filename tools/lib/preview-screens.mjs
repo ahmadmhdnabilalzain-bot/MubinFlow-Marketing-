@@ -38,9 +38,10 @@ function intakeUploads(order) {
  * entry that is not whole or has no file: never silently none. */
 export function screenAssetsOf(order) {
   return list(order?.screenAssets).map((a) => {
-    if (!a?.id || !a.product || !a.file || !fs.existsSync(a.file)) {
+    if (!a?.id || !a.product || !a.file || !IMAGE.test(a.file)
+      || !fs.existsSync(a.file)) {
       throw new Error(`screenAssets: ${a?.id ?? '?'} needs id, product `
-        + 'and a file that exists');
+        + 'and a picture file that exists');
     }
     return a;
   });

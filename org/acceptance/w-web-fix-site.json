@@ -10,18 +10,16 @@
   ],
   "checks": [
     {
-      "cmd": "node --test web-fix-site-form web-rebuild web-b-* site-qa*",
-      "output": "org/acceptance/runs/batch-1215-tests.txt"
+      "cmd": "(.) node --test tools/web-fix-site.test.mjs ...",
+      "output": "org/acceptance/runs/reopen/w-web-fix-site-checks.txt"
     }
   ],
   "live": "docs/verification/w-web-fix-site.txt",
   "visual": "n/a",
   "review": "lead read",
   "gaps": [
-    "font LCP on WebGL pages: software GL only",
-    "wrapLines splits quoted CSS strings",
-    "ledger-map entries for new gate checks"
+    "font paint time on WebGL pages: software GL only (needs GPU)"
   ],
   "status": "not done",
-  "reason": "not done 2026-12-21: gaps open"
+  "reason": "not done 2026-12-21: see gaps"
 }

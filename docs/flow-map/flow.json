@@ -405,19 +405,19 @@
       "agents": [
         {
           "role": "account-manager",
-          "model": "claude-opus-5-5"
+          "model": "claude-opus-5-6"
         },
         {
           "role": "client-onboarding",
-          "model": "claude-opus-5-5"
+          "model": "claude-opus-5-6"
         },
         {
           "role": "operations-manager",
-          "model": "claude-sonnet-5-5"
+          "model": "claude-sonnet-5-6"
         },
         {
           "role": "web-developer",
-          "model": "claude-sonnet-5-5"
+          "model": "claude-sonnet-5-6"
         }
       ],
       "artifacts": [
@@ -587,23 +587,23 @@
       "agents": [
         {
           "role": "account-manager",
-          "model": "claude-opus-5-5"
+          "model": "claude-opus-5-6"
         },
         {
           "role": "arabic-editor",
-          "model": "claude-sonnet-5-5"
+          "model": "claude-sonnet-5-6"
         },
         {
           "role": "creative-director",
-          "model": "claude-opus-5-5"
+          "model": "claude-opus-5-6"
         },
         {
           "role": "marketing-strategist",
-          "model": "claude-sonnet-5-5"
+          "model": "claude-sonnet-5-6"
         },
         {
           "role": "operations-manager",
-          "model": "claude-sonnet-5-5"
+          "model": "claude-sonnet-5-6"
         }
       ],
       "artifacts": [
@@ -1204,15 +1204,15 @@
       "agents": [
         {
           "role": "creative-director",
-          "model": "claude-opus-5-5"
+          "model": "claude-opus-5-6"
         },
         {
           "role": "operations-manager",
-          "model": "claude-sonnet-5-5"
+          "model": "claude-sonnet-5-6"
         },
         {
           "role": "quality-reviewer",
-          "model": "claude-sonnet-5-5"
+          "model": "claude-sonnet-5-6"
         }
       ],
       "artifacts": [
@@ -1335,11 +1335,11 @@
       "agents": [
         {
           "role": "creative-director",
-          "model": "claude-opus-5-5"
+          "model": "claude-opus-5-6"
         },
         {
           "role": "marketing-strategist",
-          "model": "claude-sonnet-5-5"
+          "model": "claude-sonnet-5-6"
         }
       ],
       "artifacts": [
@@ -1621,15 +1621,15 @@
       "agents": [
         {
           "role": "creative-director",
-          "model": "claude-opus-5-5"
+          "model": "claude-opus-5-6"
         },
         {
           "role": "generation-specialist",
-          "model": "claude-opus-5-5"
+          "model": "claude-opus-5-6"
         },
         {
           "role": "operations-manager",
-          "model": "claude-sonnet-5-5"
+          "model": "claude-sonnet-5-6"
         }
       ],
       "artifacts": [
@@ -1813,19 +1813,19 @@
       "agents": [
         {
           "role": "creative-director",
-          "model": "claude-opus-5-5"
+          "model": "claude-opus-5-6"
         },
         {
           "role": "generation-specialist",
-          "model": "claude-opus-5-5"
+          "model": "claude-opus-5-6"
         },
         {
           "role": "marketing-strategist",
-          "model": "claude-sonnet-5-5"
+          "model": "claude-sonnet-5-6"
         },
         {
           "role": "quality-reviewer",
-          "model": "claude-sonnet-5-5"
+          "model": "claude-sonnet-5-6"
         }
       ],
       "artifacts": [
@@ -2169,35 +2169,35 @@
       "agents": [
         {
           "role": "arabic-editor",
-          "model": "claude-sonnet-5-5"
+          "model": "claude-sonnet-5-6"
         },
         {
           "role": "copywriter",
-          "model": "claude-sonnet-5-5"
+          "model": "claude-sonnet-5-6"
         },
         {
           "role": "creative-director",
-          "model": "claude-opus-5-5"
+          "model": "claude-opus-5-6"
         },
         {
           "role": "cro-specialist",
-          "model": "claude-sonnet-5-5"
+          "model": "claude-sonnet-5-6"
         },
         {
           "role": "generation-specialist",
-          "model": "claude-opus-5-5"
+          "model": "claude-opus-5-6"
         },
         {
           "role": "graphic-designer",
-          "model": "claude-opus-5-5"
+          "model": "claude-opus-5-6"
         },
         {
           "role": "gulf-reader",
-          "model": "claude-sonnet-5-5"
+          "model": "claude-sonnet-5-6"
         },
         {
           "role": "quality-reviewer",
-          "model": "claude-sonnet-5-5"
+          "model": "claude-sonnet-5-6"
         }
       ],
       "artifacts": [
@@ -2423,19 +2423,19 @@
       "agents": [
         {
           "role": "creative-director",
-          "model": "claude-opus-5-5"
+          "model": "claude-opus-5-6"
         },
         {
           "role": "cro-specialist",
-          "model": "claude-sonnet-5-5"
+          "model": "claude-sonnet-5-6"
         },
         {
           "role": "quality-reviewer",
-          "model": "claude-sonnet-5-5"
+          "model": "claude-sonnet-5-6"
         },
         {
           "role": "web-developer",
-          "model": "claude-sonnet-5-5"
+          "model": "claude-sonnet-5-6"
         }
       ],
       "artifacts": [
@@ -2576,27 +2576,27 @@
       "agents": [
         {
           "role": "creative-director",
-          "model": "claude-opus-5-5"
+          "model": "claude-opus-5-6"
         },
         {
           "role": "cro-specialist",
-          "model": "claude-sonnet-5-5"
+          "model": "claude-sonnet-5-6"
         },
         {
           "role": "operations-manager",
-          "model": "claude-sonnet-5-5"
+          "model": "claude-sonnet-5-6"
         },
         {
           "role": "quality-reviewer",
-          "model": "claude-sonnet-5-5"
+          "model": "claude-sonnet-5-6"
         },
         {
           "role": "seo-specialist",
-          "model": "claude-sonnet-5-5"
+          "model": "claude-sonnet-5-6"
         },
         {
           "role": "web-developer",
-          "model": "claude-sonnet-5-5"
+          "model": "claude-sonnet-5-6"
         }
       ],
       "artifacts": [
@@ -3204,23 +3204,23 @@
       "agents": [
         {
           "role": "cro-specialist",
-          "model": "claude-sonnet-5-5"
+          "model": "claude-sonnet-5-6"
         },
         {
           "role": "operations-manager",
-          "model": "claude-sonnet-5-5"
+          "model": "claude-sonnet-5-6"
         },
         {
           "role": "project-manager",
-          "model": "claude-sonnet-5-5"
+          "model": "claude-sonnet-5-6"
         },
         {
           "role": "seo-specialist",
-          "model": "claude-sonnet-5-5"
+          "model": "claude-sonnet-5-6"
         },
         {
           "role": "web-developer",
-          "model": "claude-sonnet-5-5"
+          "model": "claude-sonnet-5-6"
         }
       ],
       "artifacts": [
@@ -3366,7 +3366,7 @@
         "agents": [
           {
             "role": "account-manager",
-            "model": "claude-opus-5-5"
+            "model": "claude-opus-5-6"
           }
         ],
         "state": "proven",
@@ -3430,11 +3430,11 @@
         "agents": [
           {
             "role": "account-manager",
-            "model": "claude-opus-5-5"
+            "model": "claude-opus-5-6"
           },
           {
             "role": "client-onboarding",
-            "model": "claude-opus-5-5"
+            "model": "claude-opus-5-6"
           }
         ],
         "state": "proven",
@@ -3504,11 +3504,11 @@
         "agents": [
           {
             "role": "account-manager",
-            "model": "claude-opus-5-5"
+            "model": "claude-opus-5-6"
           },
           {
             "role": "client-onboarding",
-            "model": "claude-opus-5-5"
+            "model": "claude-opus-5-6"
           }
         ],
         "state": "proven",
@@ -3598,15 +3598,15 @@
         "agents": [
           {
             "role": "account-manager",
-            "model": "claude-opus-5-5"
+            "model": "claude-opus-5-6"
           },
           {
             "role": "operations-manager",
-            "model": "claude-sonnet-5-5"
+            "model": "claude-sonnet-5-6"
           },
           {
             "role": "web-developer",
-            "model": "claude-sonnet-5-5"
+            "model": "claude-sonnet-5-6"
           }
         ],
         "state": "proven",
@@ -3695,11 +3695,11 @@
         "agents": [
           {
             "role": "account-manager",
-            "model": "claude-opus-5-5"
+            "model": "claude-opus-5-6"
           },
           {
             "role": "client-onboarding",
-            "model": "claude-opus-5-5"
+            "model": "claude-opus-5-6"
           }
         ],
         "state": "proven",
@@ -3763,23 +3763,23 @@
         "agents": [
           {
             "role": "arabic-editor",
-            "model": "claude-sonnet-5-5"
+            "model": "claude-sonnet-5-6"
           },
           {
             "role": "creative-director",
-            "model": "claude-opus-5-5"
+            "model": "claude-opus-5-6"
           },
           {
             "role": "gulf-reader",
-            "model": "claude-sonnet-5-5"
+            "model": "claude-sonnet-5-6"
           },
           {
             "role": "logo-designer",
-            "model": "claude-sonnet-5-5"
+            "model": "claude-sonnet-5-6"
           },
           {
             "role": "quality-reviewer",
-            "model": "claude-sonnet-5-5"
+            "model": "claude-sonnet-5-6"
           }
         ],
         "state": "proven",
@@ -3820,11 +3820,11 @@
         "agents": [
           {
             "role": "account-manager",
-            "model": "claude-opus-5-5"
+            "model": "claude-opus-5-6"
           },
           {
             "role": "client-onboarding",
-            "model": "claude-opus-5-5"
+            "model": "claude-opus-5-6"
           }
         ],
         "state": "proven",
@@ -3882,11 +3882,11 @@
         "agents": [
           {
             "role": "account-manager",
-            "model": "claude-opus-5-5"
+            "model": "claude-opus-5-6"
           },
           {
             "role": "client-onboarding",
-            "model": "claude-opus-5-5"
+            "model": "claude-opus-5-6"
           }
         ],
         "state": "proven",
@@ -3936,23 +3936,23 @@
         "agents": [
           {
             "role": "account-manager",
-            "model": "claude-opus-5-5"
+            "model": "claude-opus-5-6"
           },
           {
             "role": "arabic-editor",
-            "model": "claude-sonnet-5-5"
+            "model": "claude-sonnet-5-6"
           },
           {
             "role": "creative-director",
-            "model": "claude-opus-5-5"
+            "model": "claude-opus-5-6"
           },
           {
             "role": "marketing-strategist",
-            "model": "claude-sonnet-5-5"
+            "model": "claude-sonnet-5-6"
           },
           {
             "role": "operations-manager",
-            "model": "claude-sonnet-5-5"
+            "model": "claude-sonnet-5-6"
           }
         ],
         "state": "proven",
@@ -3984,7 +3984,7 @@
         "agents": [
           {
             "role": "creative-director",
-            "model": "claude-opus-5-5"
+            "model": "claude-opus-5-6"
           }
         ],
         "state": "proven",
@@ -4045,7 +4045,7 @@
         "agents": [
           {
             "role": "account-manager",
-            "model": "claude-opus-5-5"
+            "model": "claude-opus-5-6"
           }
         ],
         "state": "proven",
@@ -4204,27 +4204,27 @@
         "agents": [
           {
             "role": "creative-director",
-            "model": "claude-opus-5-5"
+            "model": "claude-opus-5-6"
           },
           {
             "role": "operations-manager",
-            "model": "claude-sonnet-5-5"
+            "model": "claude-sonnet-5-6"
           },
           {
             "role": "quality-reviewer",
-            "model": "claude-sonnet-5-5"
+            "model": "claude-sonnet-5-6"
           },
           {
             "role": "council seat claude-opus-creative-director",
-            "model": "claude-opus-5-5"
+            "model": "claude-opus-5-6"
           },
           {
             "role": "council seat claude-sonnet",
-            "model": "claude-sonnet-5-5"
+            "model": "claude-sonnet-5-6"
           },
           {
             "role": "council seat claude-sonnet-web",
-            "model": "claude-sonnet-5-5"
+            "model": "claude-sonnet-5-6"
           }
         ],
         "state": "proven",
@@ -4356,15 +4356,15 @@
         "agents": [
           {
             "role": "council seat claude-opus-creative-director",
-            "model": "claude-opus-5-5"
+            "model": "claude-opus-5-6"
           },
           {
             "role": "council seat claude-sonnet",
-            "model": "claude-sonnet-5-5"
+            "model": "claude-sonnet-5-6"
           },
           {
             "role": "council seat claude-sonnet-web",
-            "model": "claude-sonnet-5-5"
+            "model": "claude-sonnet-5-6"
           }
         ],
         "state": "proven",
@@ -4406,11 +4406,11 @@
         "agents": [
           {
             "role": "creative-director",
-            "model": "claude-opus-5-5"
+            "model": "claude-opus-5-6"
           },
           {
             "role": "marketing-strategist",
-            "model": "claude-sonnet-5-5"
+            "model": "claude-sonnet-5-6"
           }
         ],
         "state": "proven",
@@ -4465,31 +4465,31 @@
         "agents": [
           {
             "role": "creative-director",
-            "model": "claude-opus-5-5"
+            "model": "claude-opus-5-6"
           },
           {
             "role": "generation-specialist",
-            "model": "claude-opus-5-5"
+            "model": "claude-opus-5-6"
           },
           {
             "role": "operations-manager",
-            "model": "claude-sonnet-5-5"
+            "model": "claude-sonnet-5-6"
           },
           {
             "role": "web-developer",
-            "model": "claude-sonnet-5-5"
+            "model": "claude-sonnet-5-6"
           },
           {
             "role": "council seat claude-opus-creative-director",
-            "model": "claude-opus-5-5"
+            "model": "claude-opus-5-6"
           },
           {
             "role": "council seat claude-sonnet",
-            "model": "claude-sonnet-5-5"
+            "model": "claude-sonnet-5-6"
           },
           {
             "role": "council seat claude-sonnet-web",
-            "model": "claude-sonnet-5-5"
+            "model": "claude-sonnet-5-6"
           }
         ],
         "state": "proven",
@@ -4562,19 +4562,19 @@
         "agents": [
           {
             "role": "creative-director",
-            "model": "claude-opus-5-5"
+            "model": "claude-opus-5-6"
           },
           {
             "role": "generation-specialist",
-            "model": "claude-opus-5-5"
+            "model": "claude-opus-5-6"
           },
           {
             "role": "marketing-strategist",
-            "model": "claude-sonnet-5-5"
+            "model": "claude-sonnet-5-6"
           },
           {
             "role": "quality-reviewer",
-            "model": "claude-sonnet-5-5"
+            "model": "claude-sonnet-5-6"
           }
         ],
         "state": "proven",
@@ -4622,7 +4622,7 @@
         "agents": [
           {
             "role": "creative-director",
-            "model": "claude-opus-5-5"
+            "model": "claude-opus-5-6"
           }
         ],
         "state": "proven",
@@ -4655,15 +4655,15 @@
         "agents": [
           {
             "role": "council seat claude-opus-creative-director",
-            "model": "claude-opus-5-5"
+            "model": "claude-opus-5-6"
           },
           {
             "role": "council seat claude-sonnet",
-            "model": "claude-sonnet-5-5"
+            "model": "claude-sonnet-5-6"
           },
           {
             "role": "council seat claude-sonnet-web",
-            "model": "claude-sonnet-5-5"
+            "model": "claude-sonnet-5-6"
           }
         ],
         "state": "proven",
@@ -4754,7 +4754,7 @@
         "agents": [
           {
             "role": "creative-director",
-            "model": "claude-opus-5-5"
+            "model": "claude-opus-5-6"
           }
         ],
         "state": "proven",
@@ -4794,7 +4794,7 @@
         "agents": [
           {
             "role": "creative-director",
-            "model": "claude-opus-5-5"
+            "model": "claude-opus-5-6"
           }
         ],
         "state": "proven",
@@ -4836,15 +4836,15 @@
         "agents": [
           {
             "role": "account-manager",
-            "model": "claude-opus-5-5"
+            "model": "claude-opus-5-6"
           },
           {
             "role": "creative-director",
-            "model": "claude-opus-5-5"
+            "model": "claude-opus-5-6"
           },
           {
             "role": "operations-manager",
-            "model": "claude-sonnet-5-5"
+            "model": "claude-sonnet-5-6"
           }
         ],
         "state": "proven",
@@ -4895,35 +4895,35 @@
         "agents": [
           {
             "role": "arabic-editor",
-            "model": "claude-sonnet-5-5"
+            "model": "claude-sonnet-5-6"
           },
           {
             "role": "copywriter",
-            "model": "claude-sonnet-5-5"
+            "model": "claude-sonnet-5-6"
           },
           {
             "role": "creative-director",
-            "model": "claude-opus-5-5"
+            "model": "claude-opus-5-6"
           },
           {
             "role": "cro-specialist",
-            "model": "claude-sonnet-5-5"
+            "model": "claude-sonnet-5-6"
           },
           {
             "role": "generation-specialist",
-            "model": "claude-opus-5-5"
+            "model": "claude-opus-5-6"
           },
           {
             "role": "graphic-designer",
-            "model": "claude-opus-5-5"
+            "model": "claude-opus-5-6"
           },
           {
             "role": "gulf-reader",
-            "model": "claude-sonnet-5-5"
+            "model": "claude-sonnet-5-6"
           },
           {
             "role": "quality-reviewer",
-            "model": "claude-sonnet-5-5"
+            "model": "claude-sonnet-5-6"
           }
         ],
         "state": "proven",
@@ -4958,27 +4958,27 @@
         "agents": [
           {
             "role": "creative-director",
-            "model": "claude-opus-5-5"
+            "model": "claude-opus-5-6"
           },
           {
             "role": "cro-specialist",
-            "model": "claude-sonnet-5-5"
+            "model": "claude-sonnet-5-6"
           },
           {
             "role": "operations-manager",
-            "model": "claude-sonnet-5-5"
+            "model": "claude-sonnet-5-6"
           },
           {
             "role": "quality-reviewer",
-            "model": "claude-sonnet-5-5"
+            "model": "claude-sonnet-5-6"
           },
           {
             "role": "seo-specialist",
-            "model": "claude-sonnet-5-5"
+            "model": "claude-sonnet-5-6"
           },
           {
             "role": "web-developer",
-            "model": "claude-sonnet-5-5"
+            "model": "claude-sonnet-5-6"
           }
         ],
         "state": "proven",
@@ -5034,11 +5034,11 @@
         "agents": [
           {
             "role": "account-manager",
-            "model": "claude-opus-5-5"
+            "model": "claude-opus-5-6"
           },
           {
             "role": "web-developer",
-            "model": "claude-sonnet-5-5"
+            "model": "claude-sonnet-5-6"
           }
         ],
         "state": "proven",
@@ -5107,7 +5107,7 @@
         "agents": [
           {
             "role": "web-developer",
-            "model": "claude-sonnet-5-5"
+            "model": "claude-sonnet-5-6"
           }
         ],
         "state": "proven",
@@ -5163,11 +5163,11 @@
         "agents": [
           {
             "role": "quality-reviewer",
-            "model": "claude-sonnet-5-5"
+            "model": "claude-sonnet-5-6"
           },
           {
             "role": "web-developer",
-            "model": "claude-sonnet-5-5"
+            "model": "claude-sonnet-5-6"
           }
         ],
         "state": "proven",
@@ -5221,7 +5221,7 @@
         "agents": [
           {
             "role": "web-developer",
-            "model": "claude-sonnet-5-5"
+            "model": "claude-sonnet-5-6"
           }
         ],
         "state": "proven",
@@ -5258,7 +5258,7 @@
         "agents": [
           {
             "role": "project-manager",
-            "model": "claude-sonnet-5-5"
+            "model": "claude-sonnet-5-6"
           }
         ],
         "state": "proven",
@@ -5300,7 +5300,7 @@
         "agents": [
           {
             "role": "web-developer",
-            "model": "claude-sonnet-5-5"
+            "model": "claude-sonnet-5-6"
           }
         ],
         "state": "proven",
@@ -5344,7 +5344,7 @@
         "agents": [
           {
             "role": "web-developer",
-            "model": "claude-sonnet-5-5"
+            "model": "claude-sonnet-5-6"
           }
         ],
         "state": "proven",
@@ -5389,19 +5389,19 @@
         "agents": [
           {
             "role": "cro-specialist",
-            "model": "claude-sonnet-5-5"
+            "model": "claude-sonnet-5-6"
           },
           {
             "role": "operations-manager",
-            "model": "claude-sonnet-5-5"
+            "model": "claude-sonnet-5-6"
           },
           {
             "role": "seo-specialist",
-            "model": "claude-sonnet-5-5"
+            "model": "claude-sonnet-5-6"
           },
           {
             "role": "web-developer",
-            "model": "claude-sonnet-5-5"
+            "model": "claude-sonnet-5-6"
           }
         ],
         "state": "proven",
@@ -5430,7 +5430,7 @@
         "agents": [
           {
             "role": "web-developer",
-            "model": "claude-sonnet-5-5"
+            "model": "claude-sonnet-5-6"
           }
         ],
         "state": "proven",
@@ -5475,7 +5475,7 @@
         "agents": [
           {
             "role": "web-developer",
-            "model": "claude-sonnet-5-5"
+            "model": "claude-sonnet-5-6"
           }
         ],
         "state": "proven",
@@ -5508,7 +5508,7 @@
         "agents": [
           {
             "role": "web-developer",
-            "model": "claude-sonnet-5-5"
+            "model": "claude-sonnet-5-6"
           }
         ],
         "state": "proven",
@@ -5548,7 +5548,7 @@
         "agents": [
           {
             "role": "web-developer",
-            "model": "claude-sonnet-5-5"
+            "model": "claude-sonnet-5-6"
           }
         ],
         "state": "proven",
@@ -5588,15 +5588,15 @@
         "agents": [
           {
             "role": "council seat claude-opus-creative-director",
-            "model": "claude-opus-5-5"
+            "model": "claude-opus-5-6"
           },
           {
             "role": "council seat claude-sonnet",
-            "model": "claude-sonnet-5-5"
+            "model": "claude-sonnet-5-6"
           },
           {
             "role": "council seat claude-sonnet-web",
-            "model": "claude-sonnet-5-5"
+            "model": "claude-sonnet-5-6"
           }
         ],
         "state": "proven",
@@ -5692,7 +5692,7 @@
         "agents": [
           {
             "role": "web-developer",
-            "model": "claude-sonnet-5-5"
+            "model": "claude-sonnet-5-6"
           }
         ],
         "state": "proven",
@@ -5758,23 +5758,23 @@
         "agents": [
           {
             "role": "cro-specialist",
-            "model": "claude-sonnet-5-5"
+            "model": "claude-sonnet-5-6"
           },
           {
             "role": "operations-manager",
-            "model": "claude-sonnet-5-5"
+            "model": "claude-sonnet-5-6"
           },
           {
             "role": "project-manager",
-            "model": "claude-sonnet-5-5"
+            "model": "claude-sonnet-5-6"
           },
           {
             "role": "seo-specialist",
-            "model": "claude-sonnet-5-5"
+            "model": "claude-sonnet-5-6"
           },
           {
             "role": "web-developer",
-            "model": "claude-sonnet-5-5"
+            "model": "claude-sonnet-5-6"
           }
         ],
         "state": "proven",
@@ -7310,7 +7310,7 @@
   "roles": {
     "account-manager": {
       "agentFile": "agents/account-manager/agent.md",
-      "model": "claude-opus-5-5",
+      "model": "claude-opus-5-6",
       "packs": [
         "account-manager",
         "compliance",
@@ -7330,7 +7330,7 @@
     },
     "arabic-editor": {
       "agentFile": "agents/arabic-editor/agent.md",
-      "model": "claude-sonnet-5-5",
+      "model": "claude-sonnet-5-6",
       "packs": [
         "arabic-editor",
         "compliance",
@@ -7348,7 +7348,7 @@
     },
     "client-onboarding": {
       "agentFile": "agents/client-onboarding/agent.md",
-      "model": "claude-opus-5-5",
+      "model": "claude-opus-5-6",
       "packs": [
         "client-onboarding",
         "ai-search",
@@ -7366,7 +7366,7 @@
     },
     "copywriter": {
       "agentFile": "agents/copywriter/agent.md",
-      "model": "claude-sonnet-5-5",
+      "model": "claude-sonnet-5-6",
       "packs": [
         "copywriter",
         "ai-search",
@@ -7390,7 +7390,7 @@
     },
     "creative-director": {
       "agentFile": "agents/creative-director/agent.md",
-      "model": "claude-opus-5-5",
+      "model": "claude-opus-5-6",
       "packs": [
         "creative-director",
         "blender",
@@ -7452,7 +7452,7 @@
     },
     "cro-specialist": {
       "agentFile": "agents/cro-specialist/agent.md",
-      "model": "claude-sonnet-5-5",
+      "model": "claude-sonnet-5-6",
       "packs": [
         "cro-specialist",
         "ai-search",
@@ -7475,7 +7475,7 @@
     },
     "generation-specialist": {
       "agentFile": "agents/generation-specialist/agent.md",
-      "model": "claude-opus-5-5",
+      "model": "claude-opus-5-6",
       "packs": [
         "generation-specialist",
         "blender",
@@ -7522,7 +7522,7 @@
     },
     "graphic-designer": {
       "agentFile": "agents/graphic-designer/agent.md",
-      "model": "claude-opus-5-5",
+      "model": "claude-opus-5-6",
       "packs": [
         "graphic-designer",
         "compliance",
@@ -7556,7 +7556,7 @@
     },
     "gulf-reader": {
       "agentFile": "agents/gulf-reader/agent.md",
-      "model": "claude-sonnet-5-5",
+      "model": "claude-sonnet-5-6",
       "packs": [
         "gulf-reader",
         "compliance",
@@ -7575,7 +7575,7 @@
     },
     "marketing-strategist": {
       "agentFile": "agents/marketing-strategist/agent.md",
-      "model": "claude-sonnet-5-5",
+      "model": "claude-sonnet-5-6",
       "packs": [
         "marketing-strategist",
         "ai-search",
@@ -7600,7 +7600,7 @@
     },
     "operations-manager": {
       "agentFile": "agents/operations-manager/agent.md",
-      "model": "claude-sonnet-5-5",
+      "model": "claude-sonnet-5-6",
       "packs": [
         "operations-manager",
         "compliance",
@@ -7620,7 +7620,7 @@
     },
     "project-manager": {
       "agentFile": "agents/project-manager/agent.md",
-      "model": "claude-sonnet-5-5",
+      "model": "claude-sonnet-5-6",
       "packs": [
         "project-manager",
         "compliance",
@@ -7638,7 +7638,7 @@
     },
     "quality-reviewer": {
       "agentFile": "agents/quality-reviewer/agent.md",
-      "model": "claude-sonnet-5-5",
+      "model": "claude-sonnet-5-6",
       "packs": [
         "quality-reviewer",
         "blender",
@@ -7689,7 +7689,7 @@
     },
     "seo-specialist": {
       "agentFile": "agents/seo-specialist/agent.md",
-      "model": "claude-sonnet-5-5",
+      "model": "claude-sonnet-5-6",
       "packs": [
         "seo-specialist",
         "ai-search",
@@ -7710,7 +7710,7 @@
     },
     "web-developer": {
       "agentFile": "agents/web-developer/agent.md",
-      "model": "claude-sonnet-5-5",
+      "model": "claude-sonnet-5-6",
       "packs": [
         "web-developer",
         "ai-search",

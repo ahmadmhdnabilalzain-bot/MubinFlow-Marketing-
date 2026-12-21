@@ -1,0 +1,40 @@
+filed: 2026-12-21
+live re-run for gap-ban-fit-a (free, no paid call)
+$ (.) node --import tsx tools/web-ban-fit-live.mjs /tmp/claude-0/s/59260500485
+6/scratchpad/out/bfa
+exit 0
+
+order set fit: electric, text-glyph
+assemble ok: true; blocks: 2; runtime gzip: 6025
+
+390 px, normal: console errors 0
+  frames: draws 4096, frames that drew 32, in the last second 20; mounted 2/2,
+  electric: state mounted, canvases 1, text 39 chars, 390x368px, shown true, d
+  text-glyph: state mounted, canvases 0, text 19 chars, 390x476px, shown true,
+
+390 px, reduced-motion: console errors 0
+  frames: draws 128, frames that drew 0, in the last second 0; mounted 2/2, ru
+  electric: state mounted, canvases 1, text 39 chars, 390x368px, shown true, d
+  text-glyph: state mounted, canvases 0, text 19 chars, 390x476px, shown true,
+
+390 px, no-script: console errors 0
+  electric: state null, canvases 0, text 39 chars, 390x368px, shown true
+  text-glyph: state null, canvases 0, text 19 chars, 390x476px, shown true
+
+1440 px, normal: console errors 0
+  frames: draws 4096, frames that drew 32, in the last second 23; mounted 2/2,
+  electric: state mounted, canvases 1, text 39 chars, 1440x368px, shown true, 
+  text-glyph: state mounted, canvases 0, text 19 chars, 1440x260px, shown true
+
+1440 px, reduced-motion: console errors 0
+  frames: draws 128, frames that drew 0, in the last second 0; mounted 2/2, ru
+  electric: state mounted, canvases 1, text 39 chars, 1440x368px, shown true, 
+  text-glyph: state mounted, canvases 0, text 19 chars, 1440x260px, shown true
+
+1440 px, no-script: console errors 0
+  electric: state null, canvases 0, text 39 chars, 1440x368px, shown true
+  text-glyph: state null, canvases 0, text 19 chars, 1440x260px, shown true
+
+weight (gzip, every file of the build): 6688 bytes (7 KiB) in 2 files
+  index.html: 1133 bytes, gzip 663
+  mf-runtime.js: 13658 bytes, gzip 6025

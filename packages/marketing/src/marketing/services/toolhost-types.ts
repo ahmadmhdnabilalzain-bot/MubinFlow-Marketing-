@@ -62,6 +62,10 @@ export type MarketingToolOptions = {
    * maker sees every fault before it submits. None: no step gates. */
   stepGates?: (artifact: string, body: Record<string, unknown>) =>
     readonly string[] | Promise<readonly string[]>;
+  /** With `stepGates`, a for-review submit needs a clean
+   * `artifact_check` of the same document (am-40); false lifts that,
+   * for a test that stands in a maker that never checks. True if unset. */
+  checkFirst?: boolean;
   /** Hours a held action may wait past its due time; 168 if unset. */
   notAfterHours?: number;
   /** The most bytes of a platform's answer returned; 8000 if unset. */
@@ -138,10 +142,15 @@ export type MarketingToolEnv = {
 export type MarketingReads = {
   outline: Set<string>; done: Set<string>; seen: Map<string, Set<number>>;
   cache: Map<string, string>;
+  /** Artifact to the hash of its last clean `artifact_check` draft. */
+  checked: Map<string, string>;
+  /** Artifact to the last whole draft sent (checked or refused). */
+  draft: Map<string, unknown>;
 };
 /** An empty record of reads. */
 export const marketingNewReads = (): MarketingReads => ({
-  outline: new Set(), done: new Set(), seen: new Map(), cache: new Map() });
+  outline: new Set(), done: new Set(), seen: new Map(), cache: new Map(),
+  checked: new Map(), draft: new Map() });
 
 /** The answer of a tool: its output, or a refusal. */
 export type MarketingToolAnswer =

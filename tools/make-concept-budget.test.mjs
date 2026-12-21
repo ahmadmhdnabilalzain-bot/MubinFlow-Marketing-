@@ -14,6 +14,10 @@ import {
   good, keptOf, make, prepare, versioned,
 } from './lib/concept-flow-kit.mjs';
 
+// These tests stand in a maker that submits faults unchecked, to prove the
+// host's own gates still judge it (am-40: a real one checks first).
+process.env.MAKE_TEST_UNCHECKED = '1';
+
 const slip = (b) => { b.conceptReview.bench = 'no-such-bench.json'; };
 const sessions = (n, input) => inOrder(...Array.from({ length: n },
   () => makerSession(input)));

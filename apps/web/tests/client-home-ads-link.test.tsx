@@ -35,6 +35,9 @@ vi.mock("../src/server/seat", () => ({
   requireClientPerson: async () => ({ client: "C-0042", person: "p-1",
     role: "client-owner", reader: "client" as const }),
 }));
+vi.mock("../src/server/data/mine-timeline", () => ({
+  timelineOfClient: async () => ({ ok: true,
+    value: { entries: [], website: false, pay: false } }) }));
 vi.mock("../src/server/ads-figures", () => ({
   adsShownFor: async () => hoisted.ads.value }));
 vi.mock("../src/server/api-call", async () => {

@@ -106,7 +106,7 @@ test('4px: an approval seat call carries the order context (4rd)',
     let task = '';
     const call = async (r) => {
       task = r.task;
-      return { model: 'claude-opus-5-5', text: '{"verdict":"approve"}' };
+      return { model: 'claude-opus-5-6', text: '{"verdict":"approve"}' };
     };
     const run = (order) => seatAsk({ root, docOf: () => 'doc', call,
       order })({ kind: 'review', seat: 'creative-director',

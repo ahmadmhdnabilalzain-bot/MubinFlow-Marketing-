@@ -8,14 +8,18 @@
   ],
   "checks": [
     {
-      "cmd": "node --test web-orders etc; site-runtime vitest, tsc",
-      "output": "org/acceptance/runs/gap-batch-0621-tests.txt"
+      "cmd": "(.) node --test tools/env-scene-library.test.mjs ...",
+      "output": "org/acceptance/runs/reopen/gap-lib-3d-checks.txt"
     }
   ],
-  "live": "docs/verification/gap-lib-3d.txt",
+  "live": "org/acceptance/runs/reopen/gap-lib-3d-live.txt",
   "visual": true,
   "review": "lead 2026-12-21: re-ran checks; merged; not judged (4tr)",
-  "gaps": [],
+  "gaps": [
+    "no door trace (only a model run through the door files one)",
+    "ui-bans: 6 unjudged finding(s) on env-scenes sources"
+  ],
   "status": "reopened",
-  "reason": "reopened 2026-12-21: no ui-bans output or door trace was filed"
+  "reason": "reopened 2026-12-21: see gaps",
+  "uiBans": "org/acceptance/runs/reopen/gap-lib-3d-uibans.txt"
 }

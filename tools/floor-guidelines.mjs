@@ -1,7 +1,7 @@
 #!/usr/bin/env node
 // The floor-guidelines step (LEDGER 4mj, 4lc, 4mq, 4mu): the creative
-// director's seat (Claude Sonnet 5.5) studies every floor study file and
-// writes the guidelines, a seat on Claude Opus 5.5 checks them, no
+// director's seat (Claude Sonnet 5.6) studies every floor study file and
+// writes the guidelines, a seat on Claude Opus 5.6 checks them, no
 // Gemini anywhere, and only an
 // accepted set is written to skills/web-developer/library/floor/
 // guidelines-*.md pages (linked from index.md) and the twin org/

@@ -107,15 +107,16 @@ export function ownerView(file) {
  * (the flow resolves the order's relative paths there; a server's own
  * working folder is left alone). The word goes as an argument, never
  * through a shell. */
-function viaFlow(args) {
+export function viaFlow(args) {
   return new Promise((resolve) => {
     execFile(process.execPath, ['--import', 'tsx',
       path.join(root, 'tools', 'visual-flow.mjs'), ...args],
     { cwd: root, timeout: 120_000, maxBuffer: 1 << 20 },
     (err, out, errOut) => {
       const lines = String(out).split('\n').filter((l) =>
-        /^(REFUSED|SIGNED|CONFIRMED)/.test(l));
-      const ok = !err && lines.some((l) => /^(SIGNED|CONFIRMED)/.test(l));
+        /^(REFUSED|SIGNED|CONFIRMED|RETURNED)/.test(l));
+      const ok = !err && lines.some((l) =>
+        /^(SIGNED|CONFIRMED|RETURNED)/.test(l));
       resolve({ ok, lines: ok || lines.length > 0 ? lines
         : [`REFUSED the step did not run: ${String(errOut || err?.message)
           .slice(0, 120)}`] });
@@ -134,7 +135,12 @@ export function ownerSign(file, step, { typed, by }) {
   const args = step === 'brief'
     ? ['signoff', file, 'client-brief', ...who]
     : ['readback-confirm', file, ...who];
-  const next = busy.then(() => viaFlow(args));
+  return serial(() => viaFlow(args));
+}
+
+/** One write to an order file at a time, in this process. */
+export function serial(run) {
+  const next = busy.then(run);
   busy = next.catch(() => {});
   return next;
 }

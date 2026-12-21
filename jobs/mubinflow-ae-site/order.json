@@ -51,7 +51,9 @@
   "signed": [
     "assessment-website",
     "council-record",
-    "client-brief"
+    "client-brief",
+    "website-concept",
+    "website-concept-pictures"
   ],
   "orderId": "mubinflow-ae-site",
   "payments": [],
@@ -59,7 +61,7 @@
   "scenario": "upgrade",
   "ownSite": true,
   "orderVersion": 1,
-  "pictures": 0,
+  "pictures": 1,
   "intake": {
     "kind": "chat",
     "file": "lab/w-site-mubinflow/intake/signed-intake.json"
@@ -226,6 +228,78 @@
       "returns": 0,
       "decidedBy": null,
       "costUsd": 0,
+      "orderFileVersion": 1
+    },
+    {
+      "artifact": "website-concept",
+      "role": "creative-director",
+      "kind": "make",
+      "model": "unknown",
+      "round": 1,
+      "files": [
+        "jobs/mubinflow-ae-site/docs/website-concept.json"
+      ],
+      "findings": 0,
+      "points": [],
+      "returns": 0,
+      "decidedBy": null,
+      "done": true,
+      "started": "2026-12-22T02:53:28.385+04:00",
+      "finished": "2026-12-22T02:53:28.385+04:00",
+      "costUsd": 0,
+      "orderFileVersion": 1,
+      "reviewFile": "jobs/mubinflow-ae-site/docs/website-concept-review-3.md",
+      "reviewFiles": [
+        "jobs/mubinflow-ae-site/docs/website-concept-review-1.md",
+        "jobs/mubinflow-ae-site/docs/website-concept-review-2.md",
+        "jobs/mubinflow-ae-site/docs/website-concept-review-3.md"
+      ]
+    },
+    {
+      "artifact": "website-concept",
+      "role": "creative-director",
+      "kind": "sign-off",
+      "verdict": "approved",
+      "version": 33,
+      "model": "claude-opus-5-6",
+      "round": 3,
+      "files": [
+        "jobs/mubinflow-ae-site/docs/website-concept.json"
+      ],
+      "findings": 0,
+      "points": [],
+      "returns": 2,
+      "decidedBy": null,
+      "done": true,
+      "costUsd": 0,
+      "orderFileVersion": 1,
+      "reviewFile": "jobs/mubinflow-ae-site/docs/website-concept-review-3.md",
+      "reviewFiles": [
+        "jobs/mubinflow-ae-site/docs/website-concept-review-1.md",
+        "jobs/mubinflow-ae-site/docs/website-concept-review-2.md",
+        "jobs/mubinflow-ae-site/docs/website-concept-review-3.md"
+      ],
+      "started": "2026-12-22T02:53:28.385+04:00",
+      "finished": "2026-12-22T02:53:28.385+04:00"
+    },
+    {
+      "artifact": "website-concept-pictures",
+      "role": "generation-specialist",
+      "kind": "make",
+      "model": "code",
+      "round": 1,
+      "files": [
+        "jobs/mubinflow-ae-site/docs/website-concept-pictures.json"
+      ],
+      "findings": 0,
+      "points": [],
+      "returns": 0,
+      "decidedBy": null,
+      "done": true,
+      "started": "2026-12-22T03:01:48.591+04:00",
+      "finished": "2026-12-22T03:01:48.591+04:00",
+      "costUsd": 0,
+      "design": "card-s-3",
       "orderFileVersion": 1
     }
   ],
@@ -896,6 +970,14 @@
       "decidedBy": "account-manager",
       "via": "make",
       "at": "2026-12-21T23:59:44.760+04:00"
+    },
+    {
+      "kind": "approval",
+      "artifact": "website-concept",
+      "seat": "creative-director",
+      "decidedBy": "creative-director",
+      "via": "make",
+      "at": "2026-12-22T02:53:28.385+04:00"
     }
   ],
   "standIn": {
@@ -981,5 +1063,107 @@
         ]
       }
     }
-  }
+  },
+  "screenAssets": [
+    {
+      "id": "marketing-content-calendar",
+      "product": "MubinFlow - Marketing",
+      "file": "docs/briefs/site-v3-client/screens/marketing/marketing-content-calendar.png"
+    },
+    {
+      "id": "marketing-concepts",
+      "product": "MubinFlow - Marketing",
+      "file": "docs/briefs/site-v3-client/screens/marketing/marketing-concepts.png"
+    },
+    {
+      "id": "marketing-dashboard",
+      "product": "MubinFlow - Marketing",
+      "file": "docs/briefs/site-v3-client/screens/marketing/marketing-dashboard.png"
+    },
+    {
+      "id": "marketing-dashboard-ar",
+      "product": "MubinFlow - Marketing",
+      "file": "docs/briefs/site-v3-client/screens/marketing/marketing-dashboard-ar.png"
+    },
+    {
+      "id": "marketing-order-timeline",
+      "product": "MubinFlow - Marketing",
+      "file": "docs/briefs/site-v3-client/screens/marketing/marketing-order-timeline.png"
+    },
+    {
+      "id": "marketing-order-timeline-ar",
+      "product": "MubinFlow - Marketing",
+      "file": "docs/briefs/site-v3-client/screens/marketing/marketing-order-timeline-ar.png"
+    },
+    {
+      "id": "marketing-approvals",
+      "product": "MubinFlow - Marketing",
+      "file": "docs/briefs/site-v3-client/screens/marketing/marketing-approvals.png"
+    },
+    {
+      "id": "marketing-results",
+      "product": "MubinFlow - Marketing",
+      "file": "docs/briefs/site-v3-client/screens/marketing/marketing-results.png"
+    }
+  ],
+  "legalTexts": {
+    "privacy": {
+      "en": {
+        "file": "jobs/mubinflow-ae-site/docs/legal/privacy.en.txt",
+        "source": "https://mubinflow.ae/privacy/",
+        "date": "2026-12-22",
+        "sha256": "7c02ddc3bf48fc1d0577b4207ad58a14653a0011c1b716479bc409bf03a2b3b2"
+      },
+      "ar": {
+        "file": "jobs/mubinflow-ae-site/docs/legal/privacy.ar.txt",
+        "source": "https://mubinflow.ae/ar/privacy/",
+        "date": "2026-12-22",
+        "sha256": "050f4ef100262acdaa0480f3e40eb86396c4f1136d9edb1891ec360e82590765"
+      }
+    },
+    "terms": {
+      "en": {
+        "file": "jobs/mubinflow-ae-site/docs/legal/terms.en.txt",
+        "source": "https://mubinflow.ae/terms/",
+        "date": "2026-12-22",
+        "sha256": "64972fd39b0d3f2047e301cf5c3170040d8254482a22076c25fed4c881ce6e1d"
+      },
+      "ar": {
+        "file": "jobs/mubinflow-ae-site/docs/legal/terms.ar.txt",
+        "source": "https://mubinflow.ae/ar/terms/",
+        "date": "2026-12-22",
+        "sha256": "133fb3a75b89f3ab7ddedd9803b6b18d5076b3adc30faef776deacb7bd41d286"
+      }
+    }
+  },
+  "shortlist": [
+    "card-s-3"
+  ],
+  "picks": [
+    {
+      "pick": "card-s-3",
+      "order": [
+        "card-s-3"
+      ],
+      "turnedDown": [],
+      "comments": "1 approved",
+      "by": {
+        "name": "owner",
+        "role": "owner"
+      },
+      "at": "2026-12-21T20:45:25.032Z"
+    }
+  ],
+  "shown": [
+    {
+      "client": "mubinflow-ae-site",
+      "order": "mubinflow-ae-site",
+      "step": "website-concept-pictures",
+      "shown": [
+        "card-s-3"
+      ],
+      "picked": "card-s-3",
+      "at": "2026-12-21T20:45:25.032Z"
+    }
+  ]
 }

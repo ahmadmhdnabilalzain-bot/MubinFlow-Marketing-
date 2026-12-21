@@ -27,13 +27,23 @@ export type Progress = {
   slower: boolean;
   /** The job waits on the client: no time is shown. */
   waiting: boolean;
-  /** Percent of the bar, by minutes when there are some, else stages. */
+  /** Percent of the bar: the steps counted done, plus the part of the
+   * current step already worked through. */
   percent: number;
 };
 
 /** What the order job filed (worker-service order-clock.ts). */
 export type OrderFacts = { waiting: boolean; left: number;
   slower: boolean };
+
+/** The bar fills by steps, so it always agrees with "N of 6 steps
+ * done"; time inside a step moves it, never as far as the next count.
+ * A step with no minutes (the client's own) adds nothing. */
+function barPercent(done: number, minutes: number, left: number) {
+  const share = minutes > 0 ? 1 - left / minutes : 0;
+  const part = Math.min(0.9, Math.max(0, share));
+  return Math.round(100 * (done + part) / STAGES.length);
+}
 
 /** Where the job stands and the minutes left. `since` is when the
  * current stage began, `now` the present, both ISO instants; `order`
@@ -57,13 +67,11 @@ export function clockOf(f: StageFacts, o: { table?: Readonly<
     : !live && table[STAGES[i]!] > 0 && stageLeft < 0;
   const left = live ? 0 : ord ? ord.left + table.checking
     : Math.max(0, Math.round(ahead - spent));
-  const all = STAGES.reduce((n, s) => n + table[s], 0);
-  const percent = live ? 100 : all > 0
-    ? Math.round(100 * (all - left) / all)
-    : Math.round(100 * done / STAGES.length);
+  const stageNow = ord ? ord.left : stageLeft;
+  const percent = live ? 100
+    : barPercent(done, table[STAGES[i]!], stageNow);
   return { done, total: STAGES.length, current: STAGES[i]!, left, slower,
-    waiting: ord?.waiting ?? false,
-    percent: Math.min(100, Math.max(0, percent)) };
+    waiting: ord?.waiting ?? false, percent };
 }
 
 /** Minutes as the client reads them: 1 to 59 minutes, then hours. */

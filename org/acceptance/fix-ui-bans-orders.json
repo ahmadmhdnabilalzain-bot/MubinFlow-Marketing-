@@ -8,14 +8,18 @@
   ],
   "checks": [
     {
-      "cmd": "targeted tests, tsc, pool audit --full",
-      "output": "org/acceptance/runs/batch-0725-tests.txt"
+      "cmd": "(.) node --test tools/ui-bans-vendored-three.test.mjs ...",
+      "output": "org/acceptance/runs/reopen/fix-ui-bans-orders-checks.txt"
     }
   ],
-  "live": "worker report; no separate proof file",
+  "live": "org/acceptance/runs/reopen/fix-ui-bans-orders-live.txt",
   "visual": true,
   "review": "lead 2026-12-21: re-ran checks; merged; not judged (4tr)",
-  "gaps": [],
+  "gaps": [
+    "no door trace (only a model run through the door files one)",
+    "ui-bans: 25 unjudged finding(s) on runtime sources"
+  ],
   "status": "reopened",
-  "reason": "reopened 2026-12-21: live proof is no file; none in git history"
+  "reason": "reopened 2026-12-21: see gaps",
+  "uiBans": "org/acceptance/runs/reopen/fix-ui-bans-orders-uibans.txt"
 }

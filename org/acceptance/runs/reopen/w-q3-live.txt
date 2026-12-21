@@ -1,0 +1,50 @@
+filed: 2026-12-21
+live re-run for w-q3 (free, no paid call)
+$ (.) node --import tsx lab/w-q-pay-first/live-run.ts
+exit 0
+
+--- 0. the product's price table is empty
+packages/signup/texts/prices.json: {"organic-social-1":500000,"organic-social-
+
+--- 1. sign-up done, the website picked, the order opened
+order: {"id":"rimal-cafe-419edd-2026-12-20-45d","state":"awaiting-payment","jo
+
+--- 2. the intake is under way: payment is not asked
+pay(): {"ok":false,"code":"brief-not-confirmed","message":"Payment is asked af
+stripe sessions made: 0
+
+--- 3. concept work is refused on the unpaid order
+council step: unpaid: payment: order rimal-cafe-419edd-2026-12-20-45d is not p
+
+--- 4. the client confirms the brief (signed brief, approved by the client)
+brief filed: true
+
+--- 5. payment is asked: one session, the full amount
+pay(): {"url":"https://checkout.stripe.test/c/cs_test_1"}
+amount asked in fils (full, no deposit): 250000
+order state: awaiting-payment
+council step, still unpaid: refused: unpaid
+
+--- 6. a forged Stripe test event pays nothing
+wrong secret: {"ok":false,"code":"bad-signature","message":"The call-back is n
+order state: awaiting-payment
+
+--- 7. the signed Stripe test event pays the order
+verified call-back: {"ok":true,"applied":true}
+order: {"state":"paid","grossFils":250000,"invoice":"INV-operator-own-2026-000
+same event again: {"ok":true,"applied":false}
+orders started by the verified payment (4rp, once): ["rimal-cafe-419edd-2026-1
+
+--- 8. the concept step is now allowed
+council step: out-of-order
+
+--- 9. a job on another, unpaid order stays refused
+council step: unpaid
+
+--- 10. the flow tool: the same refusals on an order file
+make website-concept: REFUSED unpaid-order: website-concept is concept work an
+make concept-preview: REFUSED unpaid-order: concept-preview is concept work an
+council: REFUSED unpaid-order: council-record is concept work and starts only 
+next: {"step":"held","held":"council-record","why":"unpaid-order: council-reco
+(the tool tests stand for the verified event with a fixture, as every tool tes
+next, once paid: {"step":"council-record","why":"the brand is settled"}

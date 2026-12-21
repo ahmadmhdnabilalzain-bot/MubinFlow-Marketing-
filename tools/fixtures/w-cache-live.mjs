@@ -17,7 +17,7 @@ const [via, service, n, order] = process.argv.slice(2);
 const ROLES = ["account-manager", "copywriter", "account-manager",
   "web-developer", "creative-director", "copywriter", "web-developer",
   "account-manager"];
-const MODEL = "claude-sonnet-5-5";
+const MODEL = "claude-sonnet-5-6";
 const JOB = `INT-w-cache-${via}-${service}`;
 const dir = path.join(process.env.MF_JOBS_ROOT, "internal", JOB);
 fs.mkdirSync(dir, { recursive: true });

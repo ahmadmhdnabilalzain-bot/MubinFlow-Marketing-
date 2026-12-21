@@ -1,0 +1,9 @@
+filed: 2026-12-21
+checks re-run for w-blender-survey
+
+$ (.) node --test tools/env-scene-library.test.mjs
+exit 0
+# tests 5
+# pass 5
+# fail 0
+# skipped 0

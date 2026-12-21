@@ -77,7 +77,7 @@ function work(m: LogoMakers, step: string, c: string, o: string,
 function eventsAfter(step: string, list: LogoEvent[], at: string,
   r: { languages?: string[] }): LogoEvent[] {
   switch (step) {
-    case "naming": return [{ kind: "naming-made" }];
+    case "naming": return [{ kind: "naming-made", at }];
     case "routes":
     case "routes-more": return [{ kind: "routes", set: setsMade(list) + 1,
       routes: 5, at }];
@@ -90,10 +90,10 @@ function eventsAfter(step: string, list: LogoEvent[], at: string,
       revisionsPending(list, "fact")) }, () => ({
       kind: "fixed" as const, at }));
     case "kit": return [{ kind: "kit", languages: r.languages
-      ?? ["en", "ar"] }];
-    case "kit-gates": return [{ kind: "kit-gates" }];
-    case "approval": return [{ kind: "approved" }];
-    case "delivery": return [{ kind: "delivered" }];
+      ?? ["en", "ar"], at }];
+    case "kit-gates": return [{ kind: "kit-gates", at }];
+    case "approval": return [{ kind: "approved", at }];
+    case "delivery": return [{ kind: "delivered", at }];
     default: return [];
   }
 }
