@@ -104,7 +104,8 @@ async function home(app: Server, name: string, lang: "en" | "ar",
 
 const WANT = {
   social: { done: ["social-approved", "social-shown", "paid",
-    "social-briefed", "order-placed"], next: ["social-approve", "social-deliver"] },
+    "social-briefed", "order-placed"],
+    next: ["social-approve", "social-deliver"] },
   logo: { done: ["logo-changed", "logo-picked", "logo-shown", "paid",
     "order-placed"], next: ["with-us", "logo-kit", "logo-accept",
     "logo-deliver"] },
