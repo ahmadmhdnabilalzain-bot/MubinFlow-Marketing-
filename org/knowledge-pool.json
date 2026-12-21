@@ -640,8 +640,8 @@
    "bytes": 222592
   },
   "social-content/order-steps": {
-   "files": 48,
-   "bytes": 345879
+   "files": 49,
+   "bytes": 352052
   },
   "seo-geo/order-steps": {
    "files": 21,
@@ -656,8 +656,8 @@
    "bytes": 242417
   },
   "social-content/craft": {
-   "files": 1585,
-   "bytes": 10402362
+   "files": 1584,
+   "bytes": 10397208
   },
   "social-campaigns/craft": {
    "files": 1667,
@@ -39734,9 +39734,9 @@
      "generated-film-for-reels.md": [
       "Generated film for reels and stories (the `film...",
       "A reel or a story is a video and carries exactl...",
-      "ee2a7f74c0d1a52f",
-      "craft",
-      5154
+      "bf8b90a9880e25f1",
+      "order-steps",
+      6173
      ],
      "inbox-and-dms.md": [
       "Playbook: direct messages: care and selling in...",

@@ -12473,6 +12473,20 @@
      "inline": false
     }
    }
+  },
+  {
+   "match": [
+    "skills/social-media-manager/playbooks/generated-fi",
+    "lm-for-reels.md"
+   ],
+   "services": [
+    "social-content"
+   ],
+   "in": {
+    "social-content": {
+     "segment": "order-steps"
+    }
+   }
   }
  ]
 }

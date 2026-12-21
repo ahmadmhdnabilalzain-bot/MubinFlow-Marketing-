@@ -14,6 +14,9 @@ import { REAL, filesOf, isFilm, makeFilm, motionReasons,
   sameMotion, seatFacts } from './social-film.mjs';
 import { withUsage, writeCap } from './usage.mjs';
 import { makeGenFilm } from './social-genfilm.mjs';
+import { carryRetrieved, fileSheet, missingReasons, pictureReasons }
+  from './plan-trace-seams.mjs';
+import { picturePromptFaults } from './plan-picture.mjs';
 import { designReasons, finishPost, peopleFrames }
   from './social-order-design.mjs';
 import { makeDesign } from './social-design.mjs';
@@ -43,11 +46,13 @@ const root = new URL('../../', import.meta.url).pathname;
 const sameDesign = (a, b) => JSON.stringify(a.design ?? null)
   === JSON.stringify(b.design ?? null);
 
-export function socialSeams({ agents, briefOf: plainBrief, base, platform,
-  job, jobsRoot, capUsd = 3, catalogue, motion = REAL,
+export function socialSeams({ agents: given, briefOf: plainBrief, base,
+  platform, job, jobsRoot, capUsd = 3, catalogue, motion = REAL,
   pictures = pictureOrStandIn, describe = describeFilm, genPorts,
   proof = false, brandOf, performanceOf, draw = makeDesign, trial,
-  peopleDoor, metric, hashtags = false, memory = false }) {
+  peopleDoor, metric, hashtags = false, memory = false,
+  describePicture }) {
+  const agents = carryRetrieved(given);
   const jobOf = typeof job === 'function' ? job : () => job;
   const door = async (step, role, c, o, fn) => {
     writeCap(jobDir(jobsRoot, jobOf(o)), capUsd);
@@ -74,6 +79,7 @@ export function socialSeams({ agents, briefOf: plainBrief, base, platform,
   const picture = async (c, o, id, w, pre) => {
     const r = pre ?? await pictures({ prompt: w.picture,
       ratio: isFilm(w) ? '9:16' : '4:5', job: jobOf(o),
+      planCheck: (full) => picturePromptFaults(w, full),
       dir: jobDir(jobsRoot, jobOf(o)) });
     const f = await finishPost({ id, w, r, dir: dir(c, o), draw,
       brand: await brandFor(c, o), proof,
@@ -210,6 +216,7 @@ export function socialSeams({ agents, briefOf: plainBrief, base, platform,
       let now = p;
       let film = p.film;
       let reasons = [];
+      let sheet;
       const ask = async (i) => {
         if (i.kind === 'consult') return { stance: 'approve',
           reasons: [] };
@@ -219,7 +226,13 @@ export function socialSeams({ agents, briefOf: plainBrief, base, platform,
         const facts = await seatFacts(dir(c, o), film, (file) => describe(
           file, { usage: { job: jobOf(o), step: 'social-describe',
             role: MOTION_ROLE, order: o, service: 'social-content',
-            root: jobsRoot } }));
+            root: jobsRoot } }), cur);
+        sheet = fileSheet(dir(c, o), p.id, facts) ?? sheet;
+        // a shot of the plan the film does not show returns the piece
+        const bad = [...missingReasons(facts), ...await pictureReasons({
+          describePicture, w: cur, file: path.join(dir(c, o),
+            `${p.id}.png`), film })];
+        if (bad.length) return { verdict: 'return', reasons: (reasons = bad) };
         const pics = asImages(socialLook({ picture: path.join(dir(c, o),
           `${p.id}.png`) }));
         const a = await door('social-seat', i.seat, c, o,
@@ -255,7 +268,8 @@ export function socialSeams({ agents, briefOf: plainBrief, base, platform,
         agents: names, ask, rework });
       return r.status === 'signed-off' ? { ok: true, piece: { ...now,
         caption: cur.caption, files: film ? filesOf(p.id, film)
-          : now.files, ...(film ? { film } : {}) } }
+          : now.files, ...(film ? { film: sheet ? { ...film,
+          planSheet: sheet } : film } : {}) } }
         : { ok: false, reasons };
     },
     async repair(c, o, p, reasons) {
