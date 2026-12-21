@@ -10,6 +10,7 @@ import type { JobRow } from "./jobs-table";
 import type { ServiceRecords } from "./records";
 import { clientApprove, clientComment, type CommentAnswer }
   from "./search-client";
+import { fixAct } from "./search-fix-step";
 import {
   clientStep, newOrder, nextStep, tick, type Rules, type SearchBrief,
   type SearchOrder, type SearchPorts,
@@ -56,14 +57,17 @@ const outbox = (e: JobEnv): NonNullable<SearchPorts["tell"]> => async (
  * client app calls this; two rounds, then a new set is offered). */
 export async function recordClientAct(e: JobEnv,
   client: string, id: string, at: string, act: { kind: "approve" }
-    | { kind: "comment"; text: string }):
+    | { kind: "comment"; text: string }
+    | { kind: "fix"; answer: "yes" | "no" | "rollback"; by?: string }):
   Promise<{ ok: true } | { ok: false; message: string }> {
   const o = await e.records.get<SearchOrder>(COLLECTION, keyOf(client, id));
   if (!o) return { ok: false, message: "no such order" };
   const ports = { tell: outbox(e) };
   let r: { ok: true } | CommentAnswer | { ok: false; why: string };
   if (act.kind === "approve") r = clientApprove(o);
-  else r = await clientComment(o, ports, act.text, at);
+  else if (act.kind === "fix") {
+    r = await fixAct(o, ports, at, act.answer, act.by);
+  } else r = await clientComment(o, ports, act.text, at);
   await e.records.put(COLLECTION, keyOf(client, id), o);
   if (r.ok) return { ok: true };
   return { ok: false, message: "message" in r ? r.message : r.why };
@@ -84,10 +88,14 @@ async function one(e: JobEnv, p: SearchJobPorts, o: SearchOrder,
   const rec = (state: JobRan["state"], slot: string) =>
     out.push({ job: `search-order:${o.id}`, slot, state });
   // the preview mail already tells the client what to do
-  if (r.waitingFor && r.waitingFor !== "client-approval") {
+  const fix = (id: string) => id.startsWith("fix-");
+  if (r.waitingFor && r.waitingFor !== "client-approval"
+    && !fix(r.waitingFor)) {
     await say(e, o, `msg.${r.waitingFor}`, at);
   }
-  else if (o.done.length > was) await say(e, o, "msg.working", at);
+  else if (o.done.slice(was).some((id) => !fix(id))) {
+    await say(e, o, "msg.working", at);
+  }
   if (!nextStep(o)) await say(e, o, "msg.done", at);
   await e.records.put(COLLECTION, keyOf(o.client, o.id), o);
   if (o.stuck) rec("gave-up", o.stuck);

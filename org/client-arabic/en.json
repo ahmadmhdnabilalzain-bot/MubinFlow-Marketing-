@@ -1247,5 +1247,50 @@
     "view.vertical": "List",
     "view.horizontal": "Row",
     "view.grid": "Grid"
+  },
+  "search-fix": {
+    "offer": [
+      "We can make {count} small changes to your WordPress ",
+      "site for you: page titles and descriptions. Sign in to ",
+      "see each one as it is now and as it will be, then say ",
+      "yes or no. Nothing is changed until you say yes."
+    ],
+    "applied": [
+      "Your changes are made on your site. You can put them ",
+      "back from the same page whenever you like."
+    ],
+    "rolledBack": [
+      "One change did not go through, so we put back what we ",
+      "had changed. Your site is as it was. The changes stay ",
+      "in your pack for your developer."
+    ],
+    "check": [
+      "A change did not go through and we could not put ",
+      "everything back. Please check your site; the page lists ",
+      "what was written."
+    ],
+    "declined": [
+      "You said no, so nothing on your site was changed. The ",
+      "changes stay in your pack for your developer."
+    ],
+    "undone": "The changes are put back. Your site is as it was before.",
+    "title": "Changes we can make on your site",
+    "intro": [
+      "Each change is shown as it is now and as it will be. We ",
+      "write nothing to your site before you say yes."
+    ],
+    "now": "Now",
+    "will": "Will be",
+    "yes": "Yes, make these changes",
+    "no": "No, leave my site as it is",
+    "undo": "Put the changes back",
+    "left": "{count} more items stay in your pack for your developer.",
+    "state.offered": "Waiting for your answer",
+    "state.yes": "Making your changes",
+    "state.applied": "Made on your site",
+    "state.declined": "Not made",
+    "state.rolledBack": "Put back",
+    "state.check": "Please check your site",
+    "state.rollbackAsked": "Putting the changes back"
   }
 }

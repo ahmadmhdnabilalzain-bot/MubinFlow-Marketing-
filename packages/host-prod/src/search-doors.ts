@@ -19,6 +19,8 @@ import { reportFacts, type FactsOpts, type GscDoor } from "./search-facts";
 import {
   memoryFixLog, type FixDoor, type FixLog, type FixPorts,
 } from "../../worker-service/src/search-fixes";
+import type { FixDoors } from "../../worker-service/src/search-fix-step";
+import { proposeForOrder, type PageReader } from "./search-reach";
 
 /** One model call by a seat, through the knowledge door. */
 export type Ask = (a: { role: string; system: string; task: string }) =>
@@ -103,12 +105,35 @@ export type DoorOpts = { ask: Ask; out: string; maxPages?: number;
   allowLocal?: boolean;
   /** The clock, and the doors the month report reads its figures from
    * (SEO-L3): Search Console when connected, and the trade names. */
-  now?: () => string; gsc?: GscDoor; names?: FactsOpts["names"] };
+  now?: () => string; gsc?: GscDoor; names?: FactsOpts["names"];
+  /** The client's own connected WordPress (LEDGER 4vy), or null when
+   * they have none: the fix step then offers nothing and writes
+   * nothing. Never set for a client who did not connect one. */
+  wordpress?: (client: string) =>
+  Promise<{ wp: FixDoor & PageReader; log?: FixLog } | null> };
+
+/** The fix lane of the order over the client's own WordPress: the
+ * changes are worked out by reading it, and written only after their yes
+ * in the app (worker-service/search-fix-step.ts). */
+export function fixesOf(o: DoorOpts): FixDoors | undefined {
+  const wordpress = o.wordpress;
+  if (!wordpress) return undefined;
+  return async (client) => {
+    const w = await wordpress(client);
+    if (!w) return null;
+    const ports = fixDoor({ wp: w.wp, now: o.now ?? (() =>
+      new Date().toISOString()), ...(w.log ? { log: w.log } : {}) });
+    return { ports, propose: (order) => proposeForOrder({ fix: ports,
+      read: w.wp, ask: o.ask, order }) };
+  };
+}
 
 /** The ports of the search machine over the real audits and the door. */
 export function searchDoors(o: DoorOpts): SearchPorts {
   const read = reader(o.out, o);
+  const fixes = fixesOf(o);
   return {
+    ...(fixes ? { fixes } : {}),
     audit: async (step, site) => {
       const a = await read(site);
       if (step === "audit-technical") {

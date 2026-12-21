@@ -4,6 +4,7 @@
 // through `recordSearchAct`, the one function that holds the rules
 // (the reminder, silence, the revision rounds). Loaded by file address
 // like search-start.ts.
+import { marketingClientLine } from "@payroll/contract";
 import { REVISION_ROUNDS, roundsOf } from "@payroll/engine/marketing";
 import {
   queuedMessages, recordSearchAct, searchPreviewLink,
@@ -18,7 +19,16 @@ export type SearchView =
     approvedBy?: "client" | "silence"; canComment: boolean;
     revised: number; arabicShown: boolean; hours: number;
     items: { id: string; section: string; level: string; owner: string;
-      title: string; fix: string; where: string[] }[] };
+      title: string; fix: string; where: string[] }[];
+    fix?: FixView };
+
+/** The changes the client's own WordPress can make (LEDGER 4vy), as
+ * they read them: now and as it will be, and the words of the buttons. */
+export type FixView = { state: string; canAnswer: boolean;
+  canUndo: boolean; left: number;
+  changes: { title: string; field: string; before: string;
+    after: string }[];
+  words: Record<string, string> };
 
 const COLLECTION = "search-order";
 
@@ -27,6 +37,31 @@ export const searchIdOf = (piece: string | undefined): string | null => {
   const m = /^search\/([\w.-]{1,64})$/.exec(piece ?? "");
   return m ? m[1]! : null;
 };
+
+const FIX_WORDS = ["title", "intro", "now", "will", "yes", "no", "undo",
+  "state.offered", "state.yes", "state.applied", "state.declined",
+  "state.rolledBack", "state.check", "state.rollbackAsked"] as const;
+const FIX_STATE: Record<string, string> = { offered: "offered",
+  yes: "yes", applied: "applied", declined: "declined",
+  "rolled-back": "rolledBack", check: "check",
+  "rollback-asked": "rollbackAsked" };
+const show = (v: unknown): string => typeof v === "string" ? v
+  : JSON.stringify(v);
+
+/** What the client reads of the fixes offered on their own site. */
+export function fixViewOf(o: SearchOrder, lang: Lang): FixView | undefined {
+  const f = o.fix;
+  if (!f || f.status === "none" || !f.shown) return undefined;
+  const w = (id: string, vars = {}) =>
+    marketingClientLine(`search-fix.${id}`, vars)[lang];
+  return { state: FIX_STATE[f.status] ?? f.status,
+    canAnswer: f.status === "offered", canUndo: f.status === "applied",
+    left: f.left?.length ?? 0,
+    changes: f.shown.map((c) => ({ title: c.title[lang], field: c.field,
+      before: show(c.before), after: show(c.after) })),
+    words: { ...Object.fromEntries(FIX_WORDS.map((k) => [k, w(k)])),
+      left: w("left", { count: f.left?.length ?? 0 }) } };
+}
 
 /** What the client reads of their change set, in their language. */
 export async function searchViewOf(records: ServiceRecords,
@@ -45,11 +80,13 @@ export async function searchViewOf(records: ServiceRecords,
     items: state === "preparing" ? [] : (o.set?.items ?? []).map((i) => ({
       id: i.id, section: i.section, level: i.level, owner: i.owner,
       title: i.title[lang], fix: i.fix[lang],
-      where: i.evidence.map((e) => e.url).slice(0, 5) })) };
+      where: i.evidence.map((e) => e.url).slice(0, 5) })),
+    ...(fixViewOf(o, lang) ? { fix: fixViewOf(o, lang)! } : {}) };
 }
 
 export type SearchAct = { kind: "approve" }
-  | { kind: "comment"; text: string };
+  | { kind: "comment"; text: string }
+  | { kind: "fix"; answer: "yes" | "no" | "rollback" };
 
 /** The client's act, kept by the one function that holds the rules. */
 export function actOnSearch(env: Parameters<typeof recordSearchAct>[0],

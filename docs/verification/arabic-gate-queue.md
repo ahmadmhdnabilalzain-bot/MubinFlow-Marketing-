@@ -2115,6 +2115,85 @@ then add the group to `org/client-arabic/gated.json`.
   EN: Grid
   AR: شبكة
 
+### search-fix (21 lines, waiting)
+
+- `search-fix.offer`
+  EN: We can make {count} small changes to your WordPress site for you: page
+  titles and descriptions. Sign in to see each one as it is now and as it will
+  be, then say yes or no. Nothing is changed until you say yes.
+  AR: يمكننا إجراء {count} من التعديلات البسيطة على موقعك في WordPress نيابةً
+  عنك، وهي عناوين الصفحات وأوصافها. سجّل الدخول لترى كل تعديل كما هو الآن وكما
+  سيصبح، ثم أجب بنعم أو لا. لا يتغيّر شيء قبل أن تقول نعم.
+- `search-fix.applied`
+  EN: Your changes are made on your site. You can put them back from the same
+  page whenever you like.
+  AR: تم إجراء تعديلاتك على موقعك. يمكنك إعادتها كما كانت من الصفحة نفسها في
+  أي وقت.
+- `search-fix.rolledBack`
+  EN: One change did not go through, so we put back what we had changed. Your
+  site is as it was. The changes stay in your pack for your developer.
+  AR: لم يتم أحد التعديلات، فأعدنا ما غيّرناه كما كان. موقعك كما كان، وتبقى
+  التعديلات في حزمتك لمطوّرك.
+- `search-fix.check`
+  EN: A change did not go through and we could not put everything back. Please
+  check your site; the page lists what was written.
+  AR: لم يتم أحد التعديلات ولم نتمكن من إعادة كل شيء كما كان. يُرجى مراجعة
+  موقعك؛ تعرض الصفحة ما تمت كتابته.
+- `search-fix.declined`
+  EN: You said no, so nothing on your site was changed. The changes stay in
+  your pack for your developer.
+  AR: أجبتَ بلا، فلم يتغيّر شيء في موقعك. وتبقى التعديلات في حزمتك لمطوّرك.
+- `search-fix.undone`
+  EN: The changes are put back. Your site is as it was before.
+  AR: أُعيدت التعديلات كما كانت. موقعك كما كان قبلها.
+- `search-fix.title`
+  EN: Changes we can make on your site
+  AR: تعديلات يمكننا إجراؤها على موقعك
+- `search-fix.intro`
+  EN: Each change is shown as it is now and as it will be. We write nothing to
+  your site before you say yes.
+  AR: يظهر كل تعديل كما هو الآن وكما سيصبح. لا نكتب شيئاً في موقعك قبل أن تقول
+  نعم.
+- `search-fix.now`
+  EN: Now
+  AR: الآن
+- `search-fix.will`
+  EN: Will be
+  AR: سيصبح
+- `search-fix.yes`
+  EN: Yes, make these changes
+  AR: نعم، أجرِ هذه التعديلات
+- `search-fix.no`
+  EN: No, leave my site as it is
+  AR: لا، اترك موقعي كما هو
+- `search-fix.undo`
+  EN: Put the changes back
+  AR: أعد التعديلات كما كانت
+- `search-fix.left`
+  EN: {count} more items stay in your pack for your developer.
+  AR: يبقى {count} من البنود الأخرى في حزمتك لمطوّرك.
+- `search-fix.state.offered`
+  EN: Waiting for your answer
+  AR: بانتظار جوابك
+- `search-fix.state.yes`
+  EN: Making your changes
+  AR: جارٍ إجراء تعديلاتك
+- `search-fix.state.applied`
+  EN: Made on your site
+  AR: تم إجراؤها على موقعك
+- `search-fix.state.declined`
+  EN: Not made
+  AR: لم تُجرَ
+- `search-fix.state.rolledBack`
+  EN: Put back
+  AR: أُعيدت كما كانت
+- `search-fix.state.check`
+  EN: Please check your site
+  AR: يُرجى مراجعة موقعك
+- `search-fix.state.rollbackAsked`
+  EN: Putting the changes back
+  AR: جارٍ إعادة التعديلات
+
 ### ads-order (9 lines, gated)
 
 - `ads-order.held`

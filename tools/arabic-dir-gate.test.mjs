@@ -1,9 +1,10 @@
 // FIX-FOLLOWUPS-7: lang and dir follow the gate. A source file that
 // reads the gated store (org/client-arabic/lines) must not set a
 // direction straight from the language asked for: it goes through
-// shownLang / shownDir (a file that uses neither is refused), which say Arabic only once the group is shown.
-// The two files left are the city-name map (its text is the Arabic
-// names themselves) and the demo sites no client reads.
+// shownLang / shownDir, which say Arabic only once the group is shown.
+// A file that uses neither is refused. Left out: the city-name map
+// (its text is the Arabic names themselves), the blog post pages (the
+// post's own language) and the demo sites no client reads.
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
