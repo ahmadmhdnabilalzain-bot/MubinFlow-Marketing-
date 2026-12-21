@@ -1420,16 +1420,12 @@
    "id": "4cc",
    "title": "The minimum bar is a senior capability list",
    "class": "rule",
-   "grade": "partial",
+   "grade": "enforced",
    "evidence": [
-    "docs/assessment/bars/",
+    "tools/rules-u03.test.mjs",
     "tools/skill-matrix.test.mjs",
-    "tools/rules-u03.test.mjs: 4cc"
-   ],
-   "fix": [
-    "No new agent without a bar. Three bars (film-producer, logo-",
-    "designer, business-kit-designer) are missing and",
-    "docs/assessment/bars is not in U03."
+    "test: 4cc: every agent has a bar in docs/assessment/bars",
+    "test: 4cc: every bar has 15 or more capabilities"
    ]
   },
   {

@@ -16769,17 +16769,10 @@
     "seo",
     "flow"
    ],
-   "check": "review",
-   "reasonKey": "open",
-   "reason": [
-    "no code check fails on a breach yet (ledger map: partial). ",
-    "No new agent without a bar. Three bars (film-producer, ",
-    "logo-,designer, business-kit-designer) are missing ",
-    "and,docs/assessment/bars is not in U03."
-   ],
-   "also": [
-    "tools/skill-matrix.test.mjs",
-    "tools/rules-u03.test.mjs"
+   "check": "code",
+   "evidence": [
+    "tools/rules-u03.test.mjs",
+    "tools/skill-matrix.test.mjs"
    ],
    "kinds": "seo-geo"
   },
