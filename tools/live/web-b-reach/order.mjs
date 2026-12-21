@@ -31,7 +31,8 @@ export const BODY = [
     + 'Saturday.</p></section>',
   mount('ar-viewer', { src: 'bottle.glb', poster: 'poster.png',
     alt: 'A copper coffee bottle', lang: 'en' },
-  '<img src="poster.png" alt="A copper coffee bottle">'
+  '<img src="poster.png" width="640" height="640" '
+    + 'alt="A copper coffee bottle" style="max-width:100%;height:auto">'
     + '<p>The Marsa bottle, 500 ml</p>', 'min-height:360px'),
   mount('audio-bed', { lang: 'en', bed: 'pad', volume: 0.6,
     cues: [
