@@ -1142,5 +1142,19 @@
   ],
   "due": "2026-12-22",
   "added": "2026-12-21"
+ },
+ {
+  "id": "4xe",
+  "grade": "partial",
+  "unit": "w-own-site-3",
+  "plan": [
+   "Order judgeBy owner; test that no judge seat or",
+   "floor judge runs; concepts stop at the owner."
+  ],
+  "files": [
+   "docs/briefs/w-own-site-3.md"
+  ],
+  "due": "2026-12-22",
+  "added": "2026-12-21"
  }
 ]

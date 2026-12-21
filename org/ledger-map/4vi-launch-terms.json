@@ -442,5 +442,14 @@
    "tools/rules-4up.test.mjs"
   ],
   "why": "own-site order runs after the green suite, before the Fable units"
+ },
+ {
+  "id": "4xe",
+  "class": "rule",
+  "grade": "partial",
+  "evidence": [
+   "tools/rules-4up.test.mjs"
+  ],
+  "why": "owner-judge test lands with W-OWN-SITE-3 (judgeBy owner)"
  }
 ]

@@ -4085,3 +4085,16 @@ The owner's words are in
   order mubinflow-ae-site, 4wq) is made through the coded flow before
   the Fable pool and whole-code audit. No new build unit starts that
   is not needed for the site or already running.
+- **4xe** (2026-12-21) Owner: "for my website i dont want the judge
+  to work. because i wanna be the judge". Rule: for our own site
+  (order mubinflow-ae-site, 4wq, 4xd) no model judges: no creative
+  director seat mark, no floor judge against rival sites, no pass or
+  reject verdict from any model. The flow still makes the concepts
+  and then the site, runs its hard checks (4sd bans, dead links,
+  covered or unclickable controls, console errors, accessibility,
+  speed), and stops at the owner for every verdict: the owner picks,
+  rejects with reasons, or asks for changes, and that is the order's
+  only judgement. Updates 4wq: the owner's verdicts on this order
+  stand as the website service's judged run. The order carries
+  judgeBy "owner"; a test fails if the judge seat or floor judge is
+  called for such an order.
