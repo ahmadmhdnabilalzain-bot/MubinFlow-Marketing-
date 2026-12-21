@@ -506,5 +506,14 @@
    "tools/rules-4up.test.mjs"
   ],
   "why": "broker page copy from the summary, in the site run"
+ },
+ {
+  "id": "4xl",
+  "class": "rule",
+  "grade": "partial",
+  "evidence": [
+   "tools/rules-4up.test.mjs"
+  ],
+  "why": "own-site-owner-judge test: CD runs, judge off"
  }
 ]

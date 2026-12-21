@@ -1226,5 +1226,19 @@
   ],
   "due": "2026-12-22",
   "added": "2026-12-21"
+ },
+ {
+  "id": "4xl",
+  "grade": "partial",
+  "unit": "w-own-site-3",
+  "plan": [
+   "judgeBy owner keeps the creative director loop and",
+   "turns off only the floor judge and judged marks."
+  ],
+  "files": [
+   "docs/briefs/w-own-site-3.md"
+  ],
+  "due": "2026-12-22",
+  "added": "2026-12-21"
  }
 ]

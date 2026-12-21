@@ -1802,3 +1802,5 @@ LEDGER.md (`node tools/pool.mjs read LEDGER.md`).
   own-words summary (docs/briefs/site-v3-client/ insurance-brokers.md); the PDF
   is not committed; no compliance claim, no demo names or figures; its call to
   action is a walkthrough request through the site form.
+- 4xl: Owner, after the creative director's place in the website flow was
+  explained: "fine move in the regular workflow. we just avoid the judge".

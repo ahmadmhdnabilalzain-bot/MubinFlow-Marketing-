@@ -4126,3 +4126,13 @@ The owner's words are in
   insurance-brokers.md); the PDF is not committed; no compliance claim,
   no demo names or figures; its call to action is a walkthrough
   request through the site form.
+- **4xl** (2026-12-21) Owner, after the creative director's place in
+  the website flow was explained: "fine move in the regular workflow.
+  we just avoid the judge". Rule, refining 4xe: for order
+  mubinflow-ae-site the regular flow runs whole: the council's picks,
+  the creative director's team writing the concepts, the creative
+  director's reviews that send weak concepts back with reasons, and
+  its sign-off. Only the judge is off: no floor judge against rival
+  sites and no judged score or pass mark. After the creative
+  director signs off, the concepts stop at the owner, who has the
+  final word.
