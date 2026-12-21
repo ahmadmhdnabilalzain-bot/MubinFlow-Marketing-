@@ -12,7 +12,7 @@ import path from 'node:path';
 import { claudeAsk } from './lib/claude-ask.mjs';
 import { makersFor } from './lib/website-makers.mjs';
 import { websiteOrderPort } from './lib/website-order-port.mjs';
-import { summaryOf } from './lib/web-assemble.mjs';
+import { poolBlocks } from './lib/web-pool-summary.mjs';
 import { config as loopOf, stepAsk } from './lib/gen-loop-testkit.mjs';
 import { seedOrder, standInPicture, STAND_IN }
   from './live/web-assemble/seed.mjs';
@@ -32,7 +32,7 @@ const draft = stub ? (await import('./live/web-assemble/stub.mjs')).draft
   : claudeAsk;
 const makers = makersFor({ live: true, ask: stepAsk(draft),
   loop: loopOf(false), jobsRoot: path.join(out, 'jobs'),
-  blocks: summaryOf(), assets: [picture], origin: STAND_IN.origin,
+  blocks: poolBlocks(), assets: [picture], origin: STAND_IN.origin,
   now: '2026-12-21' });
 const port = websiteOrderPort(STAND_IN.client, { [STAND_IN.client]: file },
   flow, false, makers);

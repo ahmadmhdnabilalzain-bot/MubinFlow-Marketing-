@@ -3976,12 +3976,29 @@
    ]
   },
   {
+   "match": "skills/studio-catalogue/reel-summary.md",
+   "services": [
+    "social-content",
+    "social-campaigns"
+   ],
+   "segment": "rules",
+   "why": "the reel and story list: writer, reviewer and judge read one"
+  },
+  {
    "match": "skills/studio-catalogue",
    "services": [
     "website",
     "social-content",
     "social-campaigns"
    ]
+  },
+  {
+   "match": "skills/web-blocks/placeable.md",
+   "services": [
+    "website"
+   ],
+   "segment": "rules",
+   "why": "the blocks an order may place: maker, reviewer, judge read one"
   },
   {
    "match": "skills/web-blocks",
@@ -11794,6 +11811,29 @@
    "in": {
     "website": {
      "segment": "craft"
+    }
+   }
+  },
+  {
+   "match": "skills/studio-catalogue/geo.md",
+   "services": [
+    "website",
+    "social-content",
+    "social-campaigns"
+   ],
+   "byName": true,
+   "in": {
+    "website": {
+     "segment": "studies",
+     "inline": false
+    },
+    "social-content": {
+     "segment": "studies",
+     "inline": false
+    },
+    "social-campaigns": {
+     "segment": "studies",
+     "inline": false
     }
    }
   }

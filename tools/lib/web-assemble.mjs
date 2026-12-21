@@ -201,20 +201,28 @@ const hintOf = (d) => PICTURE_HOST.includes(d.id) ? ' the mount holds '
   + '<img src=(a file of the order) alt=...>: that is its picture'
   : HINTS[d.id] ? ` ${HINTS[d.id]}` : '';
 
-/** The block list the maker is told: one line a placeable block, with
- * what it does and its props (name:type=default). R4 puts the same
- * list in the service pools; a test passes it in directly. */
-export function summaryOf(cat = catalogue()) {
+/** The blocks a page may place: those with an adapter (or a build-time
+ * bake) that no owner ban refuses. The website pool's block segment
+ * (R4) is built from this list, so the maker, the reviewer and the
+ * judge read one list. */
+export function placeable(cat = catalogue()) {
   // a block the owner's UI bans would refuse on the page (the aurora
   // shaders: 4se-C09) is not offered, so no round is lost to it
   const allowed = (d) => !scanText('index.html', `<div data-mf-block="${
     d.id}" data-x='${JSON.stringify(d.props)}'>`).length;
   return [...cat.values()].filter((d) => (ADAPTERS[d.id] || BAKES[d.id])
-    && allowed(d))
-    .map((d) =>
-    `- ${d.id}: ${d.what.join(' ')} props: ${Object.entries(
-      d.props.properties).map(propLine).join(', ')}${hintOf(d)}${
-      NOTES[d.id] ? ` FALLBACK: ${NOTES[d.id]}` : ''}`).join('\n');
+    && allowed(d));
+}
+
+/** One block's line of the list: id, what it does, props, its hint
+ * and what its fallback holds. */
+export const blockLine = (d) => `- ${d.id}: ${d.what.join(' ')} props: ${
+  Object.entries(d.props.properties).map(propLine).join(', ')}${
+  hintOf(d)}${NOTES[d.id] ? ` FALLBACK: ${NOTES[d.id]}` : ''}`;
+
+/** The block list as plain lines (name:type=default props). */
+export function summaryOf(cat = catalogue()) {
+  return placeable(cat).map(blockLine).join('\n');
 }
 
 /** The block list and the order's files, as the end of the task. */

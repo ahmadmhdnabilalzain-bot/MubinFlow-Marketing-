@@ -16,10 +16,11 @@ approved wording.
 Output: the page with the chosen blocks mounted, a poster for each, a
 `qa-report` with the form each block took on a phone and on a desktop.
 
-Verified: 2026-12-20 against the merged code. Two blocks (alpha loops,
-adaptive films) were still being built when this was written, so their
-recipes follow the capability map and say so. Rules of thumb here are
-our judgement and carry `[judgment]`.
+Verified: 2026-12-21 against the merged code, every recipe (the alpha
+loop and the adaptive film included). Rules of thumb here are our
+judgement and carry `[judgment]`. A block is placed on an order only
+when the pool's list of placeable blocks names it; a test checks each
+recipe's mount and options against `org/web-blocks.json`.
 
 ## 0. Rules that hold for every block
 
@@ -62,8 +63,8 @@ our judgement and carry `[judgment]`.
 | a real intro wait with true progress | loader | none, page shows |
 | sound the reader asks for | audio | silent |
 | "see it in your room" on a phone | ar | poster, Quick Look link |
-| a cut-out product loop over any colour | alpha (map) | image sequence |
-| a long film that adapts to the line | hls (map) | poster |
+| a cut-out product loop over any colour | alpha | sequence, then still |
+| a long film that adapts to the line | hls | poster |
 
 Pick one hero block and at most two supporting ones per page
 [judgment]. A page with six effects is slow on the phones UAE
@@ -228,21 +229,51 @@ from a file the site hosts itself. Where AR is missing, nothing in the
 block speaks of AR. Device AR cannot be tested here: say so in the
 report and test on the client's own phones before handover.
 
-### 2.16 alpha: cut-out product loops (from the map, not yet merged)
-The plan: a matte output made into a VP9 alpha `.webm`, an HEVC alpha
-`.mov` only where the encoder can, a picker that chooses by
-`canPlayType`, and the image sequence with alpha as the last rung. Use
-for a product that turns over any page colour. Until the block merges,
-brief a maker to use the image sequence block and say the loop is
-pending.
+### 2.16 alpha: cut-out product loops
+Use for a product that turns over any page colour: a bottle, a watch, a
+shoe on a coloured section. The page holds the still from the first
+byte; the loop replaces it only where the browser can show alpha.
+Made by: `packWebAlpha` (the edit package) from matte output: a VP9
+alpha `.webm`, an HEVC alpha `.mov` only where the encoder exists, an
+image sequence with alpha and the poster. It decodes the webm again and
+compares its alpha with the matte; a loop whose edges drift is refused,
+never shipped. `sourcesFromManifest` turns the made manifest into the
+sources below.
+Call: `mountAlpha(host, env, { sources: { poster, webm?, mov?,
+sequence?: { count, src } }, alt, section?, support? })`.
+The picker reads `canPlayType`, never the browser's name, and tries,
+best first: `mov` (a browser that plays HEVC alpha, which is WebKit),
+`webm` (VP9 alpha, where `mov` is not played), `sequence` (the scroll
+block's canvas, wiped before every frame so a cut-out never smears) and
+`still`. WebKit with no `.mov` skips the webm, because its VP9 drops
+alpha, and takes the sequence: that rung is an assumption, not tested
+here. A file that fails to play drops to the next rung and `failed()`
+says why. The loop is muted, loops, plays inline and pauses off screen.
+Reduced motion and a data saver give the still; low memory skips the
+video and takes the sequence. Done when each rung shows with
+the others blocked, and the still reads with script off.
 
-### 2.17 hls: adaptive long films (from the map, not yet merged)
-The plan: a three-rung ladder with matching keyframe spacing, native
-HLS where the browser has it, an open-licence player otherwise, a
-phone starting on the low rung, and a poster floor. Use for a film over
-about thirty seconds on a page; shorter films stay one file
-[judgment]. Until the block merges, use one lightweight file and a
-poster.
+### 2.17 hls: adaptive long films
+Use for a film over about thirty seconds on a page; a shorter film
+stays one file [judgment]. A muted, looping film for a section, not a
+film with sound.
+Made by: `packHls` (the edit package): a three-rung ladder whose
+keyframes fall on the same two-second marks, so a player changes rung
+at any segment edge without a jump, with `master.m3u8`, one folder a
+rung, `poster.jpg` and `hls.json`. Bandwidths are measured, not guessed.
+Call: `mountHls({ host, base, film, env, lang, prefer?, bufferSeconds?,
+support?, loadHls?, onRung?, onState? })` where `film` is the content
+of `hls.json` and `base` the folder that holds it on the client's own
+domain. It returns `{ form, video, plan, state, engine, rungs, play,
+dispose }`.
+Native HLS is used where the browser has it; `hls.js` (open licence) is
+loaded only when it does not; the poster when neither can play or the
+stream fails. A phone starts on the lowest rung and buffers ten
+seconds, a desktop thirty. A data saver or reduced motion holds the film
+behind a visible play button; a free film starts when seen and pauses
+when it leaves the screen. The button reads "Play film" or its Arabic
+and the frame mirrors in Arabic. Done when the poster shows with the
+stream blocked and the film pauses off screen.
 
 ## 3. Page recipes
 

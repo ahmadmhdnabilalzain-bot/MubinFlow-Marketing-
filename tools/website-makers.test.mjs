@@ -223,10 +223,12 @@ test('a clipped page gets one repair round, then is dropped', async () => {
   const f = put(base({ spend: { cap: 3 }, ...PAID }));
   const order = JSON.parse(fs.readFileSync(f, 'utf8'));
   const asks = [];
+  // no block list: its words would carry 'refused' into every task
   const ask = async (r) => { asks.push(r.task.includes('refused'));
     return { text: PAGE, costUsd: 0.1 }; };
   const clip = async () => ['360 px ltr: text "Business" is clipped'];
-  const m = makersFor({ live: true, ...loopy(ask), clip })['website-build'];
+  const m = makersFor({ live: true, ...loopy(ask), clip,
+    blocks: '' })['website-build'];
   const r = await m({ order, file: f, jobNumber: 'j' });
   assert.deepEqual(asks, [false, true]);
   assert.equal(r.ok, false);
@@ -235,7 +237,8 @@ test('a clipped page gets one repair round, then is dropped', async () => {
     'index.html')));
   let n = 0;
   const heal = async () => (n++ === 0 ? ['x is clipped'] : []);
-  const ok = await makersFor({ live: true, ...loopy(ask), clip: heal })[
+  const ok = await makersFor({ live: true, ...loopy(ask), clip: heal,
+    blocks: '' })[
     'website-build']({ order, file: f, jobNumber: 'j' });
   assert.ok(ok.records, JSON.stringify(ok));
   assert.equal(ok.records[0].costUsd, 0.2);
