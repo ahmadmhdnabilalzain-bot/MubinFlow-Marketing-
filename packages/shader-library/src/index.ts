@@ -23,3 +23,7 @@ export { MARKETING_SHADER_LOOKS, marketingShaderLooks,
 export { WEB_BLOCKS } from "./web-blocks";
 export { LOOK_CATALOGUE, lookFamilies, pickLooks, type LookCatalogueEntry }
   from "./look-catalogue";
+export { createPointerFeed, POINTER_MODES, HOLD_TOUCH_MS }
+  from "./pointer";
+export type { PointerFeed, PointerMode, PointerSample } from "./pointer";
+export { marketingPointerPoint } from "./render";

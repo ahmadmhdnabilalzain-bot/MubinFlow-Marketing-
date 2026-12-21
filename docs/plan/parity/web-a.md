@@ -25,20 +25,20 @@ V/w-cap-web-bake.txt, V/w-reach-adapters-{markup,stage,media}.txt
 ## Counts
 
 Rows 52 (a split technique has a letter).
-BARRED 4, BUILT 34, BUILT-UNREACHED 10, DEFERRED 2, MISSING 2.
+BARRED 4, BUILT 35, BUILT-UNREACHED 9, DEFERRED 2, MISSING 2.
 At the start of the audit T07b stood MISSING and T31b stood
 BUILT-UNREACHED (3 MISSING, 30 BUILT, 13 BUILT-UNREACHED). U3 and U11
 were built the same day, so they count BUILT now, and U12 (T33b,
-T34b) the same.
-Units: 12 specified, 3 built here (U3, U11, U12), 9 left,
-covering 12 rows.
+T34b) and U1 (T02) the same.
+Units: 12 specified, 4 built here (U3, U11, U12, U1), 8 left,
+covering 11 rows.
 
 ## Verdicts
 
 | id | technique | verdict | evidence | unit |
 | --- | --- | --- | --- | --- |
 | T01 | WebGL2 shader families, 251 looks | BUILT | E-T01 | - |
-| T02 | Pointer-reactive shader on a page | BUILT-UNREACHED | E-T02 | U1 |
+| T02 | Pointer-reactive shader on a page | BUILT | E-T02 | U1 |
 | T03 | Fallback ladder (still, static, pause) | BUILT | E-T03 | - |
 | T04 | Live tuner and code export | BUILT | E-T04 | - |
 | T05 | Shader scene to MP4, WebM, 120 fps | BUILT | E-T05 | - |
@@ -93,8 +93,8 @@ covering 12 rows.
 ## Evidence
 
 - **E-T01** P/shader-library; 12 shader-* blocks; V/w-reach-web-assemble.
-- **E-T02** looks/render.ts takes a pointer; L/web-runtime/shader.ts feeds
-  none.
+- **E-T02** was unreached; built here: `pointer` choice on shader blocks;
+  V/parity-shader-pointer; tools/web-shader-pointer.test.mjs.
 - **E-T03** every block has reducedMotion+fallback; V/w-cap-web-orders.
 - **E-T04** looks/editor.ts, export.ts; P/library-mcp; row cap02.
 - **E-T05** P/scene-sequence; scene-sequence block; V/cap-scene-sequence.
@@ -163,11 +163,13 @@ chains share nothing and can run at once.
 | --- | --- | --- |
 | A | U3 (built) | none (packages/video-fx only) |
 | B | U9 | none (layer-stack, markup stack) |
-| C | U12 (built), U1 | shader-library web-blocks.ts, stage/drive.ts |
+| C | U12 (built), U1 (built) | shader-library web-blocks.ts, stage/drive.ts |
 | D | U2, U5, U6, U10, U11 (built) | L/web-bake-blocks.mjs, L/web-notes.mjs |
 | E | U4, U7, U8 | L/web-runtime/registry.mjs; after D merges |
 
-### U1 parity-shader-pointer (T02, 2.5 h)
+### U1 parity-shader-pointer (T02, 2.5 h) BUILT
+
+- Built 21 December 2026; proof `docs/verification/parity-shader-pointer.txt`.
 
 - Files: `packages/shader-library/src/web-blocks.ts` (a `pointer` choice:
   off, follow, hold), `tools/lib/web-runtime/shader.ts` (feed the

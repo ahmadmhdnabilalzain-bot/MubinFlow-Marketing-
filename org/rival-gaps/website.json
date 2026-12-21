@@ -6492,11 +6492,14 @@
     "feeds none."
    ],
    "gap": [
-    "Built, unreached: shader blocks have no pointer option.",
-    "Parity audit 2026-12-21: docs/plan/parity/web-a.md T02."
+    "Closed 2026-12-21: shader blocks take pointer (off, follow,",
+    "hold); built through the order's assemble step and run in",
+    "Chromium; tests: tools/web-shader-pointer.test.mjs.",
+    "Parity audit: docs/plan/parity/web-a.md T02."
    ],
    "unit": "parity-shader-pointer",
-   "status": "open"
+   "status": "closed-with-proof",
+   "proof": "docs/verification/parity-shader-pointer.txt"
   },
   {
    "id": "website.horizonx.parity-t06",

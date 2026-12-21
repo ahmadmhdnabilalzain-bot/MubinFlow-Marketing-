@@ -5,8 +5,11 @@ token is counted as four characters unless a line says it was measured.
 
 ## What was upgraded (from git)
 
-73 commits touched the pool's map, scope, cards or door in the last day:
+76 commits touched the pool's map, scope, cards or door in the last day:
 - Build parity-scene-bind: colour, variants, clock, audio and four more events
+- Regenerate pool ingests after the merge
+- Serve the pace and export reviews to social content as well
+- Adopt pace review, export review and transition timings
 - Build parity-particle-path: particles form an SVG path of the client's mark
 - Build parity-video-fx-extra: motion blur and CRT on a clip
 - Pool checks: card fidelity, superseded rules, token-true door sizes
@@ -16,23 +19,17 @@ token is counted as four characters unless a line says it was measured.
 - Split the proposal step: proposal-draft (scope) then costed proposal after
   cost-model
 - Regenerate after gap-cursors and gap-ban-fit-a
-- Adopt three external skills so leadership, operations and performance hold
-  one (4ev)
-- Merge base; drop duplicate scene families (gap-lib-3d owns them); style and
-  look catalogues for the picker
-- Regenerate pool and register after merge; gen-models by pointer,
-  social-design in map; drop stale exports line from held record
 
-Ingest journal: 199 ingests on 2026-12-20, 2026-12-21.
+Ingest journal: 201 ingests on 2026-12-20, 2026-12-21.
 
 ## What it includes
 
-4848 sources, 27183 KB.
+4848 sources, 27187 KB.
 
 | segment | sources | size |
 | --- | --- | --- |
-| rules | 30 | 267 KB |
-| craft | 1683 | 10735 KB |
+| rules | 30 | 268 KB |
+| craft | 1683 | 10739 KB |
 | taste | 93 | 292 KB |
 | studies | 2744 | 14250 KB |
 | review-bar | 238 | 1243 KB |
@@ -48,7 +45,7 @@ Ingest journal: 199 ingests on 2026-12-20, 2026-12-21.
 ## Common knowledge copied into it
 
 1776 sources (10530 KB) are common to every service and copied into this one;
-2320 (12120 KB) are shared with some services; 752 (4532 KB) are this
+2320 (12120 KB) are shared with some services; 752 (4536 KB) are this
 service's own.
 - docs/standards/judge-standards.md (146 KB)
 - skills/measurement/sources.md (124 KB)
@@ -68,11 +65,11 @@ cached prefix; a seat with a shell may open a segment or read a source.
 
 | step | size | tokens (about) |
 | --- | --- | --- |
-| make | 453 KB | 115936 |
-| review | 279 KB | 71368 |
-| plan | 244 KB | 62415 |
-| study | 595 KB | 152250 |
-| all | 236 KB | 60526 |
+| make | 453 KB | 116035 |
+| review | 279 KB | 71468 |
+| plan | 244 KB | 62514 |
+| study | 595 KB | 152349 |
+| all | 237 KB | 60625 |
 
 - make opens: rules, craft, taste
 - review opens: rules, review-bar, taste
@@ -103,7 +100,7 @@ Left out of the pool on purpose:
 
 | part | characters | tokens (about) |
 | --- | --- | --- |
-| stable door prefix (cached) | 377170 | 94293 |
+| stable door prefix (cached) | 377567 | 94392 |
 | pack list after it | 462 | 116 |
 
 By size, 93.2 per cent of a call is the stable prefix, which a warm call reads

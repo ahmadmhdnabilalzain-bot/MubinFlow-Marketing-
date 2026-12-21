@@ -51,7 +51,8 @@ dome-aurora, barcode-curtain.
 `marketingMountShader` (mount)
 **Needs:** none
 **Budget:** 31000 bytes gzip, 8 ms a frame
-**Reduced motion:** One still frame (the shader's own still time).
+**Reduced motion:** One still frame (the shader's own still time); the
+pointer is not read.
 **Right to left:** yes; No text; the picture is direction free.
 **No-script fallback:** A CSS gradient or SVG still of the same
 palette in the box.
@@ -66,6 +67,10 @@ Props (JSON):
   to 2
 - `maxDpr` (number, default `1.5`): Ceiling on device pixels per CSS
   pixel. values: 1 to 3
+- `pointer` (string, default `off`): Lean toward the visitor's pointer:
+  follow it while it is over the block, or hold its last place; a touch tap
+  leans for a moment. Fits a hero or a card with a shader behind its words;
+  the still frame never moves. values: off, follow, hold
 - `colour1` (string, default `#3a2f6b`): Second palette colour
 - `colour2` (string, default `#d9822b`): Third palette colour
 
@@ -106,7 +111,8 @@ shell-nacre, brushed-disc.
 `marketingMountShader` (mount)
 **Needs:** none
 **Budget:** 31000 bytes gzip, 8 ms a frame
-**Reduced motion:** One still frame (the shader's own still time).
+**Reduced motion:** One still frame (the shader's own still time); the
+pointer is not read.
 **Right to left:** yes; No text; the picture is direction free.
 **No-script fallback:** A CSS gradient or SVG still of the same
 palette in the box.
@@ -121,6 +127,10 @@ Props (JSON):
   to 2
 - `maxDpr` (number, default `1.5`): Ceiling on device pixels per CSS
   pixel. values: 1 to 3
+- `pointer` (string, default `off`): Lean toward the visitor's pointer:
+  follow it while it is over the block, or hold its last place; a touch tap
+  leans for a moment. Fits a hero or a card with a shader behind its words;
+  the still frame never moves. values: off, follow, hold
 - `colour1` (string, default `#3a2f6b`): Second palette colour
 - `colour2` (string, default `#d9822b`): Third palette colour
 
@@ -133,7 +143,8 @@ solar-flare, ember-plume.
 `marketingMountShader` (mount)
 **Needs:** none
 **Budget:** 31000 bytes gzip, 8 ms a frame
-**Reduced motion:** One still frame (the shader's own still time).
+**Reduced motion:** One still frame (the shader's own still time); the
+pointer is not read.
 **Right to left:** yes; No text; the picture is direction free.
 **No-script fallback:** A CSS gradient or SVG still of the same
 palette in the box.
@@ -148,6 +159,10 @@ Props (JSON):
   to 2
 - `maxDpr` (number, default `1.5`): Ceiling on device pixels per CSS
   pixel. values: 1 to 3
+- `pointer` (string, default `off`): Lean toward the visitor's pointer:
+  follow it while it is over the block, or hold its last place; a touch tap
+  leans for a moment. Fits a hero or a card with a shader behind its words;
+  the still frame never moves. values: off, follow, hold
 - `colour1` (string, default `#3a2f6b`): Second palette colour
 - `colour2` (string, default `#d9822b`): Third palette colour
 
@@ -160,7 +175,8 @@ hatch-drift.
 `marketingMountShader` (mount)
 **Needs:** none
 **Budget:** 31000 bytes gzip, 8 ms a frame
-**Reduced motion:** One still frame (the shader's own still time).
+**Reduced motion:** One still frame (the shader's own still time); the
+pointer is not read.
 **Right to left:** yes; No text; the picture is direction free.
 **No-script fallback:** A CSS gradient or SVG still of the same
 palette in the box.
@@ -175,6 +191,10 @@ Props (JSON):
   to 2
 - `maxDpr` (number, default `1.5`): Ceiling on device pixels per CSS
   pixel. values: 1 to 3
+- `pointer` (string, default `off`): Lean toward the visitor's pointer:
+  follow it while it is over the block, or hold its last place; a touch tap
+  leans for a moment. Fits a hero or a card with a shader behind its words;
+  the still frame never moves. values: off, follow, hold
 - `colour1` (string, default `#3a2f6b`): Second palette colour
 - `colour2` (string, default `#d9822b`): Third palette colour
 - `look` (string, default ``): A named look of the shader (its palette and
@@ -192,7 +212,8 @@ dust-motes.
 `marketingMountShader` (mount)
 **Needs:** none
 **Budget:** 31000 bytes gzip, 8 ms a frame
-**Reduced motion:** One still frame (the shader's own still time).
+**Reduced motion:** One still frame (the shader's own still time); the
+pointer is not read.
 **Right to left:** yes; No text; the picture is direction free.
 **No-script fallback:** A CSS gradient or SVG still of the same
 palette in the box.
@@ -207,6 +228,10 @@ Props (JSON):
   to 2
 - `maxDpr` (number, default `1.5`): Ceiling on device pixels per CSS
   pixel. values: 1 to 3
+- `pointer` (string, default `off`): Lean toward the visitor's pointer:
+  follow it while it is over the block, or hold its last place; a touch tap
+  leans for a moment. Fits a hero or a card with a shader behind its words;
+  the still frame never moves. values: off, follow, hold
 - `colour1` (string, default `#3a2f6b`): Second palette colour
 - `colour2` (string, default `#d9822b`): Third palette colour
 - `look` (string, default ``): A named look of the shader (its palette and
@@ -223,7 +248,8 @@ chladni-plate, lissajous-scope.
 `marketingMountShader` (mount)
 **Needs:** none
 **Budget:** 31000 bytes gzip, 8 ms a frame
-**Reduced motion:** One still frame (the shader's own still time).
+**Reduced motion:** One still frame (the shader's own still time); the
+pointer is not read.
 **Right to left:** yes; No text; the picture is direction free.
 **No-script fallback:** A CSS gradient or SVG still of the same
 palette in the box.
@@ -238,6 +264,10 @@ Props (JSON):
   to 2
 - `maxDpr` (number, default `1.5`): Ceiling on device pixels per CSS
   pixel. values: 1 to 3
+- `pointer` (string, default `off`): Lean toward the visitor's pointer:
+  follow it while it is over the block, or hold its last place; a touch tap
+  leans for a moment. Fits a hero or a card with a shader behind its words;
+  the still frame never moves. values: off, follow, hold
 - `colour1` (string, default `#3a2f6b`): Second palette colour
 - `colour2` (string, default `#d9822b`): Third palette colour
 
@@ -250,7 +280,8 @@ heat-shimmer.
 `marketingMountShader` (mount)
 **Needs:** none
 **Budget:** 31000 bytes gzip, 8 ms a frame
-**Reduced motion:** One still frame (the shader's own still time).
+**Reduced motion:** One still frame (the shader's own still time); the
+pointer is not read.
 **Right to left:** yes; No text; the picture is direction free.
 **No-script fallback:** A CSS gradient or SVG still of the same
 palette in the box.
@@ -265,6 +296,10 @@ Props (JSON):
   to 2
 - `maxDpr` (number, default `1.5`): Ceiling on device pixels per CSS
   pixel. values: 1 to 3
+- `pointer` (string, default `off`): Lean toward the visitor's pointer:
+  follow it while it is over the block, or hold its last place; a touch tap
+  leans for a moment. Fits a hero or a card with a shader behind its words;
+  the still frame never moves. values: off, follow, hold
 - `colour1` (string, default `#3a2f6b`): Second palette colour
 - `colour2` (string, default `#d9822b`): Third palette colour
 - `look` (string, default ``): A named look of the shader (its palette and
@@ -281,7 +316,8 @@ arc-horizon.
 `marketingMountShader` (mount)
 **Needs:** none
 **Budget:** 31000 bytes gzip, 8 ms a frame
-**Reduced motion:** One still frame (the shader's own still time).
+**Reduced motion:** One still frame (the shader's own still time); the
+pointer is not read.
 **Right to left:** yes; No text; the picture is direction free.
 **No-script fallback:** A CSS gradient or SVG still of the same
 palette in the box.
@@ -296,6 +332,10 @@ Props (JSON):
   to 2
 - `maxDpr` (number, default `1.5`): Ceiling on device pixels per CSS
   pixel. values: 1 to 3
+- `pointer` (string, default `off`): Lean toward the visitor's pointer:
+  follow it while it is over the block, or hold its last place; a touch tap
+  leans for a moment. Fits a hero or a card with a shader behind its words;
+  the still frame never moves. values: off, follow, hold
 - `colour1` (string, default `#3a2f6b`): Second palette colour
 - `colour2` (string, default `#d9822b`): Third palette colour
 
@@ -308,7 +348,8 @@ fresnel-lens, frost-glaze.
 `marketingMountShader` (mount)
 **Needs:** none
 **Budget:** 31000 bytes gzip, 8 ms a frame
-**Reduced motion:** One still frame (the shader's own still time).
+**Reduced motion:** One still frame (the shader's own still time); the
+pointer is not read.
 **Right to left:** yes; No text; the picture is direction free.
 **No-script fallback:** A CSS gradient or SVG still of the same
 palette in the box.
@@ -323,6 +364,10 @@ Props (JSON):
   to 2
 - `maxDpr` (number, default `1.5`): Ceiling on device pixels per CSS
   pixel. values: 1 to 3
+- `pointer` (string, default `off`): Lean toward the visitor's pointer:
+  follow it while it is over the block, or hold its last place; a touch tap
+  leans for a moment. Fits a hero or a card with a shader behind its words;
+  the still frame never moves. values: off, follow, hold
 - `colour1` (string, default `#3a2f6b`): Second palette colour
 - `colour2` (string, default `#d9822b`): Third palette colour
 
@@ -335,7 +380,8 @@ kelvin-shear, hyperdrive-tunnel.
 `marketingMountShader` (mount)
 **Needs:** none
 **Budget:** 31000 bytes gzip, 8 ms a frame
-**Reduced motion:** One still frame (the shader's own still time).
+**Reduced motion:** One still frame (the shader's own still time); the
+pointer is not read.
 **Right to left:** yes; No text; the picture is direction free.
 **No-script fallback:** A CSS gradient or SVG still of the same
 palette in the box.
@@ -350,6 +396,10 @@ Props (JSON):
   to 2
 - `maxDpr` (number, default `1.5`): Ceiling on device pixels per CSS
   pixel. values: 1 to 3
+- `pointer` (string, default `off`): Lean toward the visitor's pointer:
+  follow it while it is over the block, or hold its last place; a touch tap
+  leans for a moment. Fits a hero or a card with a shader behind its words;
+  the still frame never moves. values: off, follow, hold
 - `colour1` (string, default `#3a2f6b`): Second palette colour
 - `colour2` (string, default `#d9822b`): Third palette colour
 
@@ -362,7 +412,8 @@ wave-tank, ribbon-wave, mercury-pool, oil-film, lava-lamp, ink-marble.
 `marketingMountShader` (mount)
 **Needs:** none
 **Budget:** 31000 bytes gzip, 8 ms a frame
-**Reduced motion:** One still frame (the shader's own still time).
+**Reduced motion:** One still frame (the shader's own still time); the
+pointer is not read.
 **Right to left:** yes; No text; the picture is direction free.
 **No-script fallback:** A CSS gradient or SVG still of the same
 palette in the box.
@@ -378,6 +429,10 @@ Props (JSON):
   to 2
 - `maxDpr` (number, default `1.5`): Ceiling on device pixels per CSS
   pixel. values: 1 to 3
+- `pointer` (string, default `off`): Lean toward the visitor's pointer:
+  follow it while it is over the block, or hold its last place; a touch tap
+  leans for a moment. Fits a hero or a card with a shader behind its words;
+  the still frame never moves. values: off, follow, hold
 - `colour1` (string, default `#3a2f6b`): Second palette colour
 - `colour2` (string, default `#d9822b`): Third palette colour
 
@@ -390,7 +445,8 @@ cymatic-plate.
 `marketingMountShader` (mount)
 **Needs:** none
 **Budget:** 31000 bytes gzip, 8 ms a frame
-**Reduced motion:** One still frame (the shader's own still time).
+**Reduced motion:** One still frame (the shader's own still time); the
+pointer is not read.
 **Right to left:** yes; No text; the picture is direction free.
 **No-script fallback:** A CSS gradient or SVG still of the same
 palette in the box.
@@ -405,6 +461,10 @@ Props (JSON):
   to 2
 - `maxDpr` (number, default `1.5`): Ceiling on device pixels per CSS
   pixel. values: 1 to 3
+- `pointer` (string, default `off`): Lean toward the visitor's pointer:
+  follow it while it is over the block, or hold its last place; a touch tap
+  leans for a moment. Fits a hero or a card with a shader behind its words;
+  the still frame never moves. values: off, follow, hold
 - `colour1` (string, default `#3a2f6b`): Second palette colour
 - `colour2` (string, default `#d9822b`): Third palette colour
 - `look` (string, default ``): A named look of the shader (its palette and

@@ -7,7 +7,8 @@ import type { MarketingShaderDef, MarketingShaderSettings }
 
 export type MarketingRenderer = {
   /** Draws at `timeS` seconds of the loop; returns nothing. */
-  draw: (timeS: number, s: MarketingShaderSettings) => void;
+  draw: (timeS: number, s: MarketingShaderSettings,
+    pointer?: { x: number; y: number; k: number }) => void;
   /** Frees the program and buffer; the renderer is then spent. */
   dispose: () => void;
 };
@@ -57,6 +58,13 @@ function colours(s: MarketingShaderSettings): Float32Array {
   return out;
 }
 
+/** A pointer place over the canvas (0..1 from the top left) in the
+ * shader's own space, the one `p` of the fragment shader lives in. */
+export function marketingPointerPoint(x: number, y: number, w: number,
+  h: number, scale: number): [number, number] {
+  return [(x * 2 - 1) * (w / h) / scale, (1 - y * 2) / scale];
+}
+
 /** The loop angle: a whole 2pi every LOOP_SECONDS at speed 1. */
 export const marketingLoopAngle = (timeS: number, speed: number): number =>
   ((timeS * speed) / LOOP_SECONDS) * Math.PI * 2;
@@ -73,7 +81,7 @@ export function marketingRenderer(gl: WebGL2RenderingContext,
   gl.enableVertexAttribArray(loc);
   gl.vertexAttribPointer(loc, 2, gl.FLOAT, false, 0, 0);
   const u = (n: string) => gl.getUniformLocation(prog, n);
-  return { draw(timeS, s) {
+  return { draw(timeS, s, pointer) {
     const c = gl.canvas;
     gl.viewport(0, 0, c.width, c.height);
     gl.uniform3fv(u("u_c"), colours(s));
@@ -83,6 +91,9 @@ export function marketingRenderer(gl: WebGL2RenderingContext,
     gl.uniform1f(u("u_scale"), Number(s["scale"]));
     gl.uniform1f(u("u_i"), Number(s["intensity"]));
     gl.uniform1f(u("u_x"), Number(s[def.extra.key]));
+    const [px, py] = pointer ? marketingPointerPoint(pointer.x, pointer.y,
+      c.width, c.height, Number(s["scale"])) : [0, 0];
+    gl.uniform3f(u("u_p"), px, py, pointer ? pointer.k : 0);
     gl.drawArrays(gl.TRIANGLE_STRIP, 0, 4);
   }, dispose() {
     // A program still in use is only flagged; let it go first.
