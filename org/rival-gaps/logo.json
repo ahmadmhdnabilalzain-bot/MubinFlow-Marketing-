@@ -109,7 +109,15 @@
     "editor, by design."
    ],
    "unit": "owner:by-design",
-   "status": "open"
+   "status": "exception",
+   "exception": {
+    "ledger": "4wb",
+    "kind": "self-serve",
+    "why": [
+     "We sell a designed service with set change rounds, not a",
+     "self-serve generator or editor (4wb)."
+    ]
+   }
   },
   {
    "id": "logo.looka.com.arabic",
@@ -162,7 +170,15 @@
     "(4rl, owner rule)."
    ],
    "unit": "owner:by-design",
-   "status": "open"
+   "status": "exception",
+   "exception": {
+    "ledger": "4wb",
+    "kind": "self-serve",
+    "why": [
+     "We sell a designed service with set change rounds, not a",
+     "self-serve generator or editor (4wb)."
+    ]
+   }
   },
   {
    "id": "logo.looka.com.delivery",
@@ -320,7 +336,15 @@
     "editor, by design."
    ],
    "unit": "owner:by-design",
-   "status": "open"
+   "status": "exception",
+   "exception": {
+    "ledger": "4wb",
+    "kind": "self-serve",
+    "why": [
+     "We sell a designed service with set change rounds, not a",
+     "self-serve generator or editor (4wb)."
+    ]
+   }
   },
   {
    "id": "logo.brandmark.io.arabic",
@@ -375,7 +399,15 @@
     "(4rl, owner rule)."
    ],
    "unit": "owner:by-design",
-   "status": "open"
+   "status": "exception",
+   "exception": {
+    "ledger": "4wb",
+    "kind": "self-serve",
+    "why": [
+     "We sell a designed service with set change rounds, not a",
+     "self-serve generator or editor (4wb)."
+    ]
+   }
   },
   {
    "id": "logo.brandmark.io.delivery",
@@ -533,7 +565,15 @@
     "editor, by design."
    ],
    "unit": "owner:by-design",
-   "status": "open"
+   "status": "exception",
+   "exception": {
+    "ledger": "4wb",
+    "kind": "self-serve",
+    "why": [
+     "We sell a designed service with set change rounds, not a",
+     "self-serve generator or editor (4wb)."
+    ]
+   }
   },
   {
    "id": "logo.brandcrowd.com.arabic",
@@ -588,7 +628,15 @@
     "(4rl, owner rule)."
    ],
    "unit": "owner:by-design",
-   "status": "open"
+   "status": "exception",
+   "exception": {
+    "ledger": "4wb",
+    "kind": "self-serve",
+    "why": [
+     "We sell a designed service with set change rounds, not a",
+     "self-serve generator or editor (4wb)."
+    ]
+   }
   },
   {
    "id": "logo.brandcrowd.com.delivery",
