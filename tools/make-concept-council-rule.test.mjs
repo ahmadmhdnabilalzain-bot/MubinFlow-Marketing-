@@ -68,3 +68,14 @@ async () => {
   assert.deepEqual(copyAmbitionFaults(text), [],
     'the brief must not trip the door it passes through');
 });
+
+test('the review brief carries the word check and trips no gate',
+async () => {
+  const { reviewTask } = await import('./lib/make-concept.mjs');
+  const { copyAmbitionFaults } = await import('./lib/ambition-gate.mjs');
+  const text = reviewTask({ landingConcepts: [] }, undefined, undefined);
+  assert.match(text, /Word check \(4rb\)/);
+  const mine = text.slice(text.indexOf('Word check'),
+    text.indexOf('Your reply starts'));
+  assert.deepEqual(copyAmbitionFaults(mine), []);
+});

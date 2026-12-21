@@ -78,6 +78,14 @@ function hitsOf(re, line, cue) {
   return out;
 }
 
+/** The words around a refused phrase, to name the sentence (the run
+ * log shows what to reword); never more than 160 characters. */
+export function around(line, phrase) {
+  const at = Math.max(0, line.indexOf(phrase));
+  return line.slice(Math.max(0, at - 70), at + phrase.length + 70)
+    .replace(/\s+/g, ' ').trim();
+}
+
 /** Faults of one stretch of text that frames the client or the work as
  * small or lowers the bar. `where` names it. Audience lines exempt the
  * size words (not the lowered bar). */
@@ -97,7 +105,8 @@ export function sizeFaults(text, where = 'the text') {
     for (const f of new Set(found)) {
       out.push(`ambition: ${where} frames the client or the work as `
         + `small or lowers the bar ("${f.trim()}"); the vision is big `
-        + 'for every client, size changes scope never quality (4rb)');
+        + 'for every client, size changes scope never quality (4rb); '
+        + `the sentence: "${around(line, f)}"`);
     }
   }
   return out;

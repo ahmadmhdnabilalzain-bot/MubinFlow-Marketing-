@@ -1,200 +1,127 @@
 VERDICT: changes-asked
 
-The five approved concepts are whole landing pages. The suite names and
-statuses match the signed record. Every action names its product, and the
-footer lines match the signed brief. The set is not ready yet. Two faults
-run through all five concepts, and each concept has faults of its own.
-Every point below can be corrected by the maker, so the council does not
-need to sit again.
+The five approved concepts are whole page designs. Each has its own
+big idea, story and visual world: a machined core, a cut-away building,
+a prism, paper crossing a glass horizon, and a walnut still life. Every
+concept follows the suite record exactly. Both live products carry a
+named Live mark, the six coming products read "Coming soon" with no
+action, and Start MubinFlow - Marketing opens the client app. They also
+get the following right:
 
-## Faults that run across the set
+- The footer lines match the brief word for word.
+- No concept says AI.
+- No product is described as only CRM or ERP.
+- No price or result is promised.
+- Every product fact traces to the broker brochure.
 
-1. Text plates float over the hero picture (rule 4ai; ui-bans-2 C).
-   - Every hero puts live-text glass cards over the render:
-     - council-1: three cards off the rings.
-     - council-2: four floor cards on the building.
-     - council-3: three cards at the ends of the faces.
-     - council-4: four cards rising beside the glass.
-     - council-5: three cards on the stack.
-   - Fields to change: heroTreatment, layout, lookAndFeel, pagePicture.
-   - Fix: set the card words on the ground beside the picture, joined to
-     their place by a 0.5 px hairline at about 6%. Use no plate behind
-     the text, and bake no text into the picture.
+Each fault below can be corrected by the maker. None needs the council
+to sit again.
 
-2. The visual worlds share materials and devices (rule 4rf).
-   - Dark stone appears in four concepts: council-2 (the building),
-     council-3 (the plinth), council-5 (the surface) and four of the
-     Marketing pictures.
-   - Smoked glass on #10151C appears in four concepts.
-   - Each hero is carried by one thin line of yellow light: a seam, a
-     shaft, a beam, strips or a paper edge.
-   - Shown side by side, the five read as siblings in one dark-stone
-     world.
-   - Fields to change: lookAndFeel, heroTreatment, pagePicture.
-   - Fix: keep stone only in council-2, where the architecture needs it.
-     - council-3: put the prism on a mirror-dark glass floor.
-     - council-4: liquid glass and cotton paper, no stone.
-     - council-5: a surface no other concept uses.
-   - Let only one or two concepts use a thin line of light as their
-     device. Give the others a different accent gesture, such as a
-     lit face or a filled field.
+## Set-wide
 
-3. The Marketing pictures repeat one idea and do not show the product
-   (rules 4og, 4rf).
-   - The pictures are:
-     - council-1: a paper roll.
-     - council-2: a campaign board.
-     - council-3: a bound portfolio.
-     - council-4: proof sheets.
-     - council-5: a paper stack.
-   - All five are printed paper on dark stone. They read as a print
-     shop, not as a smart marketing system.
-   - Field to change: productAndWork, and the matching pagePicture row.
-   - Fix: give each concept a picture drawn from its own world that
-     shows the subject: work made, decided and sent out. Keep the
-     picture free of drawn interface and baked text.
-
-4. Arabic could be drawn into the concept pictures (rule 4qg).
-   - council-2 and the rejected concepts state "English side only".
-   - council-1, council-3, council-4 and council-5 do not.
-   - Their header language switch could be rendered with Arabic glyphs.
-   - Field to change: pagePicture.prompt.
-   - Fix: add "English side only; the language switch reads EN/AR in
-     Latin; no Arabic glyphs drawn".
-
-5. Three headlines turn on the same phrase (rule 4rf; copy is part of
-   the idea, 4dq).
-   - council-1: "One platform. A system for every sector."
-   - council-2: "Every part of your company, one system."
-   - council-3: "Your clients, your team, one live system."
-   - Fix: rewrite the council-3 headline from the prism idea, three
-     parties and one truth, without "one system". Keep it at 7 words
-     or fewer.
-
-6. The set never says that the systems connect with smart tools
-   (Amendment 9, strategic priority in the signed brief).
-   - This is part of what makes each product all-in-one.
-   - Fix: add a row to the layout of council-1 or council-2 that says
-     the systems connect with smart tools.
-   - Never use the word "AI" on the landing page (Amendment 10; 4kl).
-
-7. Calling Marketing a "sector system" is wrong.
-   - MubinFlow - Marketing is not a sector product.
-   - The council-1 proof line says "Eight sector systems under one name".
-   - The council-5 proof line says "eight all-in-one sector systems".
-   - Fix: change both to "eight all-in-one systems" or "eight MubinFlow
-     products". Correct the matching pagePicture rows too.
-
-8. A full-bleed screenshot may be upscaled (ui-bans-3 64; 4sd).
-   - Every concept shows a supplied .webp full-bleed at 1440 px.
-   - Field to change: productAndWork, plus the layout or pagePicture
-     row that names the screen.
-   - Fix: add "full-bleed only where the source is at least the display
-     width; otherwise set it at its native width on the ground".
+1. **council-1, council-2, council-4, council-5, `layout` and
+   `pagePicture` row 1.**
+   - Fault: the header carries a second yellow "Start MubinFlow -
+     Marketing" button above the yellow hero button. That puts two
+     accent focal points on the first screen.
+   - Rules: review bar restraint (one focal point per viewport);
+     ui-bans-2 B (accent at most about 10% of the view); ui-bans-3
+     item 8.
+   - Fix: set the header action as a quiet text link, as council-3
+     already does.
+2. **council-1, council-2, council-4, `layout`.**
+   - Fault: below the hero the three concepts run the same rows in the
+     same order: smart-tools row, Insurance Brokers screen chapter,
+     Marketing picture, roadmap or index, closing band, footer. Their
+     `distinct.structure` claims full-bleed, chaptered and long-scroll
+     pages, but the rows read as one page.
+   - Rule: LEDGER 4rf (concepts differ in structure, not only in the
+     hero).
+   - Fix for council-1: give each ring a full-bleed band, live rings
+     first and then the coming rings.
+   - Fix for council-2: carry the screen and the Marketing picture as
+     floors of the building.
+   - Fix for council-4: follow one request from paper to the team
+     through chapters.
 
 ## council-1, The Core
 
-- First screen (4qj; at most 3 focal points). The first screen has two
-  buttons plus the "Explore the products" text link, beside the header
-  action. That is one action too many. Move "Explore the products" below
-  the core, into the layout of the following row.
-- Message. "Insurance Brokers and Marketing are live." is fine as
-  prose. The Live marks elsewhere must keep the exact names, and they
-  do.
-- Otherwise sound. The council's idea is kept, the contrast pairs are
-  stated and the suite is correct.
+3. **`motion`.**
+   - Fault: "Light warms along the Marketing ring" contradicts the
+     cool silver seam named in `heroTreatment` and `lookAndFeel`.
+   - Rule: ui-bans-2 B (one light and one grade across a page).
+   - Fix: "the silver seam brightens along the Marketing ring".
 
 ## council-2, Every Floor of the Company
 
-- statement and leadBelief do not match the page.
-  - The concept is mapped to S5 (two languages as equals).
-  - Its headline, message, hero and proof never mention two languages.
-  - The bilingual half of the leadBelief is grafted onto the building
-    idea.
-  - Fix: show S5 on the page. Add "in Arabic and English" to the
-    message, and add a layout row where each floor's H2 and answer
-    block are shown as an English and Arabic pair.
-- Contrast. The yellow action on the #F4F6F8 ground has a fill-to-ground
-  ratio near 1.3:1. Its edge must pass WCAG 1.4.11. Fix in lookAndFeel:
-  add a 0.5 px #10151C edge to the yellow action on paper.
-- productAndWork wording.
-  - client-cover is the customer app, not the "client portal".
-  - The corporate portal is the company-* set.
-  - Fix: write "the customer app's cover screen".
+4. **`message` and `leadBelief`.**
+   - Fault: the message says the system runs "in Arabic and English",
+     and the belief says it is "born bilingual". These claim the
+     product itself is bilingual. No filed product material states
+     that.
+   - Rules: LEDGER 3g; Amendment 8 (product facts come only from the
+     filed materials).
+   - Fix: scope the bilingual claim to the site, for example "a front
+     door born bilingual". Otherwise drop the clause and keep the
+     council's words.
+5. **`productAndWork` and `layout`.**
+   - Fault: client-cover is called "the customer app's cover screen".
+     In the brochure, "cover" means insurance cover (motor, health and
+     home), shown in the customer's own app.
+   - Rule: LEDGER 4og.
+   - Fix: "the customer app's insurance cover view".
 
 ## council-3, Three Sides, One Record
 
-- The idea is shown on one face only.
-  - Two of the three faces are empty lit glass.
-  - That breaks "three parties seeing one truth" (4og).
-  - Fix: put client-home on the customer face and company-overview on
-    the company face. Each screen then appears in two concepts at most,
-    counting the rejected ones, which keeps the one-screen rule.
-  - Fields to change: screenIds, heroTreatment, productAndWork,
-    pagePicture row 7.
-  - Label every face "Example: demo with fictional data".
-- leadBelief still argues a different idea.
-  - "A standard shown as a measure every sector is held to" belongs to
-    another concept.
-  - Fix: rewrite the belief from the centralIdea in one sentence:
-    trust comes when the customer, the company and the brokerage see
-    the same live record.
-- Headline: see point 5 of the set.
+6. **`centralIdea`.**
+   - Fault: the field still says one beam is split into three faces.
+     `heroTreatment`, `motion` and `pagePicture` now show three beams
+     converging onto one screen.
+   - Rule: LEDGER 4qh (the concept is applied as written).
+   - Fix: "three beams, one from each party, meet on one live record".
+7. **`layout`.**
+   - Fault: the "See the product" text link does not name its product.
+   - Rule: the maker's own rule that an action names its product.
+   - Fix: "See MubinFlow - Insurance Brokers".
 
 ## council-4, Work Arrives Ready
 
-- The concept invents a family feature (rules 3g; 4tm: no invented
-  claims).
-  - The claim is "every MubinFlow system keeps one record from entry to
-    report".
-  - It appears in centralIdea and in pagePicture row 11, the family
-    line.
-  - No source supports this for the six coming systems.
-  - Fix: rewrite it as a fact about MubinFlow - Insurance Brokers. If a
-    family line is kept, take its words from Amendment 9 only.
-- Headline overreach.
-  - "Business systems where every request arrives ready." claims this
-    feature for every system.
-  - Fix: scope the headline to what MubinFlow - Insurance Brokers does,
-    or state the all-in-one promise from Amendment 9. Keep it at
-    7 words or fewer.
-- The story claims proof the screen does not show.
-  - distinct.story says "the real fleet screen proves it".
-  - company-fleet shows fleet certificates, not documents being read.
-  - Fix: change the story so the screen stands as live product proof
-    only.
-- An unlisted correction.
-  - distinct.name changed from "Paper Becomes Data" to "Work Arrives
-    Ready".
-  - corrections does not list this change. Add it.
+8. **`layout` and `pagePicture` rows 1 and 6.**
+   - Fault: the headline sells broker software, but the yellow primary
+     action is Start MubinFlow - Marketing.
+   - Rule: review bar arc (the hook leads straight to its action).
+   - Fix: make "Book a demo: MubinFlow - Insurance Brokers" the yellow
+     primary and set Start MubinFlow - Marketing as outlined.
+9. **`layout`.**
+   - Fault: the first screen names only broker software. The family of
+     eight systems first appears in row 11, at the foot of the page.
+   - Rules: S1 and S2; LEDGER 4rb and 4qn (the visitor sees a
+     multi-sector leader in seconds).
+   - Fix: move the family line ("eight all-in-one MubinFlow systems,
+     two live") into the proof line under the actions.
 
 ## council-5, Control Is the Luxury
 
-- The production route contradicts itself (rules 4pc, 4jw).
-  - heroTreatment and lookAndFeel say "a photographed still life, not a
-    CG render".
-  - pagePicture says "render finish".
-  - We hold no shoot, and every picture is made with Nano Banana 3.
-  - Fix: write "photoreal still life with photographic lighting, made
-    with Nano Banana 3".
-- leadBelief does not fit the idea.
-  - The belief says "begins with their own trade, not with the vendor's
-    catalogue".
-  - The page begins with the Marketing product, so it contradicts its
-    own first half.
-  - Fix: rewrite the belief from the centralIdea in one sentence:
-    owners trust a system where nothing goes out until they decide.
-- Ambition check (4rb; Amendment 2).
-  - A page led by Marketing must still read as the home of a global
-    technology company.
-  - The proof line is the only place the wider company appears.
-  - Fix: have the eyebrow or a second line name MubinFlow as the maker
-    of all eight systems.
+10. **`heroTreatment` and `pagePicture` row 7.**
+    - Fault: the notes say "Waiting for your decision" and "Decided by
+      you", while the headline and message say "approve". The voice
+      splits.
+    - Rule: review bar copy (one voice). The signed brief's Why us
+      states that the client approves every piece of work, so
+      "approve" is a signed fact.
+    - Fix: "Waiting for your approval" and "Approved by you".
+11. **`layout` and `pagePicture` rows 8 to 10.**
+    - Fault: the second Marketing picture comes after the Insurance
+      Brokers row and the coming row. The Marketing story breaks off
+      and then returns.
+    - Rule: review bar arc.
+    - Fix: place the dispatch-sleeve picture directly after the hero.
+      Then show the Insurance Brokers row, then the coming row.
 
 ## Rejected directions
 
-- council-6, cd-two-scripts and cd-sector-chapters are rightly left
-  out, and the reasons for rejecting them are clear.
+No points. council-6, cd-two-scripts and cd-sector-chapters are
+rejected with reasons, and they are not judged further here.
 
 ---
 
@@ -202,5 +129,5 @@ Files sent (2):
 - skills/creative-director/SKILL.md
 - jobs/mubinflow-ae-site/docs/business-read.md
 Model: claude-opus-5-5
-Tokens: 222701 in, 14260 out, 0 thinking
-Cost: USD 0.7795
+Tokens: 222692 in, 9870 out, 0 thinking
+Cost: USD 0.6916

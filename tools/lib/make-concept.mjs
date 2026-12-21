@@ -228,7 +228,11 @@ const REVIEW_TASK = 'You are the creative director. Review the website '
   + 'maker can correct, and say which field to change. Judge every scope, '
   + 'action, page, footer and asset claim against the signed client '
   + 'brief, website study and business read in the order context below, '
-  + 'not from memory. Your reply starts with `VERDICT: approved` or '
+  + 'not from memory. Word check (4rb): your review is read by the '
+  + 'maker and screened by code like the concept; frame nothing as '
+  + 'minor, and never write that something "does" or "doesn\'t" '
+  + '"need" a thing: say "the council stands" or "no re-sit is asked". '
+  + 'Your reply starts with `VERDICT: approved` or '
   + '`VERDICT: changes-asked`, then your '
   + 'reasons.\n\n';
 
