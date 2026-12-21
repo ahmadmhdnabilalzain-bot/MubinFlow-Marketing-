@@ -665,7 +665,7 @@
   },
   "website/craft": {
    "files": 1732,
-   "bytes": 11299290
+   "bytes": 11299267
   },
   "logo-and-identity/craft": {
    "files": 905,
@@ -44563,9 +44563,9 @@
      "3d-asset-rules.md": [
       "3D asset rules for a live page",
       "Use when a model, a texture or an environment w...",
-      "c63f930eeace86ac",
+      "d1b00677bee3d9c2",
       "craft",
-      7634
+      7611
      ],
      "ab-test-hooks.md": [
       "A/B test hooks",

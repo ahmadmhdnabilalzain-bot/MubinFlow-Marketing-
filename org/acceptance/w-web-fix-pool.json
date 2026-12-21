@@ -14,12 +14,9 @@
       "output": "org/acceptance/runs/reopen/w-web-fix-pool-checks.txt"
     }
   ],
-  "live": "docs/verification/w-web-fix-pool.txt",
+  "live": "org/acceptance/runs/reopen/w-web-fix-pool-live.txt",
   "visual": "n/a",
   "review": "lead read",
-  "gaps": [
-    "AR viewer note waits for compressed models in the AR build"
-  ],
-  "status": "not done",
-  "reason": "not done 2026-12-21: see gaps"
+  "gaps": [],
+  "status": "done"
 }

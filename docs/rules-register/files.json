@@ -14980,6 +14980,67 @@
    ]
   },
   {
+   "id": "org/acceptance/runs/reopen/gap-cursors-live.txt",
+   "rules": 2,
+   "kinds": "all",
+   "words": [
+    "PASS a Do Not Track visitor stays off ⏎ PASS a Do Not ",
+    "Track visitor stays off"
+   ],
+   "check": "review",
+   "reasonKey": "guidance",
+   "reason": [
+    "guidance to an agent: the door hands it over (tested), and ",
+    "whether the work obeys it is judged by the reviewers"
+   ]
+  },
+  {
+   "id": "org/acceptance/runs/reopen/gap-lib-pick-live.txt",
+   "rules": 3,
+   "kinds": "all",
+   "words": [
+    "[DATA elements the library offers to draw on (data, never ",
+    "a layout)] ⏎ [DATA elements the library offers to draw on ",
+    "(data, never a layout)]"
+   ],
+   "check": "review",
+   "reasonKey": "guidance",
+   "reason": [
+    "guidance to an agent: the door hands it over (tested), and ",
+    "whether the work obeys it is judged by the reviewers"
+   ]
+  },
+  {
+   "id": "org/acceptance/runs/reopen/w-c5-checks.txt",
+   "rules": 2,
+   "kinds": "all",
+   "words": [
+    "ok 4 - planted: a missing pack refuses the call ⏎ ok 5 - ",
+    "planted: an empty pack card refuses the call"
+   ],
+   "check": "review",
+   "reasonKey": "guidance",
+   "reason": [
+    "guidance to an agent: the door hands it over (tested), and ",
+    "whether the work obeys it is judged by the reviewers"
+   ]
+  },
+  {
+   "id": "org/acceptance/runs/reopen/w-t2-checks.txt",
+   "rules": 2,
+   "kinds": "all",
+   "words": [
+    "ok 5 - planted: a missing pack refuses the call ⏎ ok 6 - ",
+    "planted: an empty pack card refuses the call"
+   ],
+   "check": "review",
+   "reasonKey": "guidance",
+   "reason": [
+    "guidance to an agent: the door hands it over (tested), and ",
+    "whether the work obeys it is judged by the reviewers"
+   ]
+  },
+  {
    "id": "org/acceptance/runs/w-arabic-move-2-tests.txt",
    "rules": 4,
    "kinds": "all",
@@ -101457,8 +101518,8 @@
    "kinds": "website",
    "words": [
     "in Blender where the object is still; keep at most one ",
-    "real light ⏎ The `ar-viewer` block takes a plain .glb ",
-    "today (its build refuses"
+    "real light ⏎ The `ar-viewer` build unpacks a Draco or ",
+    "meshopt .glb and refuses"
    ],
    "check": "review",
    "reasonKey": "guidance",
