@@ -835,16 +835,17 @@
    },
    "ours": [
     "Client app under apps/web: sign-up, chat intake, brief",
-    "read-back, picks, messages. Only the website service is",
-    "open."
+    "read-back, checkout, picks, messages, build progress. The",
+    "five launch services are each walked from sign-up to the",
+    "signed brief (docs/verification/launch-walk/)."
    ],
    "gap": [
-    "Ordering and chat experience cover one service of five; no",
-    "live edit by chat after delivery; no preview of the site",
-    "while it builds."
+    "Live edit by chat after delivery is not built (4wd). The",
+    "private preview of the site shows once a build round",
+    "exists; the stub host builds none, so it was not walked."
    ],
    "unit": "rv-front-walk",
-   "status": "open"
+   "status": "building"
   },
   {
    "id": "website.unicorn-studio.experience",
@@ -867,16 +868,17 @@
    },
    "ours": [
     "Client app under apps/web: sign-up, chat intake, brief",
-    "read-back, picks, messages. Only the website service is",
-    "open."
+    "read-back, checkout, picks, messages, build progress. The",
+    "five launch services are each walked from sign-up to the",
+    "signed brief (docs/verification/launch-walk/)."
    ],
    "gap": [
-    "Ordering and chat experience cover one service of five; no",
-    "live edit by chat after delivery; no preview of the site",
-    "while it builds."
+    "Live edit by chat after delivery is not built (4wd). The",
+    "private preview of the site shows once a build round",
+    "exists; the stub host builds none, so it was not walked."
    ],
    "unit": "rv-front-walk",
-   "status": "open"
+   "status": "building"
   },
   {
    "id": "website.lusion.experience",
@@ -898,16 +900,17 @@
    },
    "ours": [
     "Client app under apps/web: sign-up, chat intake, brief",
-    "read-back, picks, messages. Only the website service is",
-    "open."
+    "read-back, checkout, picks, messages, build progress. The",
+    "five launch services are each walked from sign-up to the",
+    "signed brief (docs/verification/launch-walk/)."
    ],
    "gap": [
-    "Ordering and chat experience cover one service of five; no",
-    "live edit by chat after delivery; no preview of the site",
-    "while it builds."
+    "Live edit by chat after delivery is not built (4wd). The",
+    "private preview of the site shows once a build round",
+    "exists; the stub host builds none, so it was not walked."
    ],
    "unit": "rv-front-walk",
-   "status": "open"
+   "status": "building"
   },
   {
    "id": "website.igloo.experience",
@@ -928,16 +931,17 @@
    },
    "ours": [
     "Client app under apps/web: sign-up, chat intake, brief",
-    "read-back, picks, messages. Only the website service is",
-    "open."
+    "read-back, checkout, picks, messages, build progress. The",
+    "five launch services are each walked from sign-up to the",
+    "signed brief (docs/verification/launch-walk/)."
    ],
    "gap": [
-    "Ordering and chat experience cover one service of five; no",
-    "live edit by chat after delivery; no preview of the site",
-    "while it builds."
+    "Live edit by chat after delivery is not built (4wd). The",
+    "private preview of the site shows once a build round",
+    "exists; the stub host builds none, so it was not walked."
    ],
    "unit": "rv-front-walk",
-   "status": "open"
+   "status": "building"
   },
   {
    "id": "website.paper-shaders.experience",
@@ -959,16 +963,17 @@
    },
    "ours": [
     "Client app under apps/web: sign-up, chat intake, brief",
-    "read-back, picks, messages. Only the website service is",
-    "open."
+    "read-back, checkout, picks, messages, build progress. The",
+    "five launch services are each walked from sign-up to the",
+    "signed brief (docs/verification/launch-walk/)."
    ],
    "gap": [
-    "Ordering and chat experience cover one service of five; no",
-    "live edit by chat after delivery; no preview of the site",
-    "while it builds."
+    "Live edit by chat after delivery is not built (4wd). The",
+    "private preview of the site shows once a build round",
+    "exists; the stub host builds none, so it was not walked."
    ],
    "unit": "rv-front-walk",
-   "status": "open"
+   "status": "building"
   },
   {
    "id": "website.react-bits.experience",
@@ -989,16 +994,17 @@
    },
    "ours": [
     "Client app under apps/web: sign-up, chat intake, brief",
-    "read-back, picks, messages. Only the website service is",
-    "open."
+    "read-back, checkout, picks, messages, build progress. The",
+    "five launch services are each walked from sign-up to the",
+    "signed brief (docs/verification/launch-walk/)."
    ],
    "gap": [
-    "Ordering and chat experience cover one service of five; no",
-    "live edit by chat after delivery; no preview of the site",
-    "while it builds."
+    "Live edit by chat after delivery is not built (4wd). The",
+    "private preview of the site shows once a build round",
+    "exists; the stub host builds none, so it was not walked."
    ],
    "unit": "rv-front-walk",
-   "status": "open"
+   "status": "building"
   },
   {
    "id": "website.aceternity.experience",
@@ -1020,16 +1026,17 @@
    },
    "ours": [
     "Client app under apps/web: sign-up, chat intake, brief",
-    "read-back, picks, messages. Only the website service is",
-    "open."
+    "read-back, checkout, picks, messages, build progress. The",
+    "five launch services are each walked from sign-up to the",
+    "signed brief (docs/verification/launch-walk/)."
    ],
    "gap": [
-    "Ordering and chat experience cover one service of five; no",
-    "live edit by chat after delivery; no preview of the site",
-    "while it builds."
+    "Live edit by chat after delivery is not built (4wd). The",
+    "private preview of the site shows once a build round",
+    "exists; the stub host builds none, so it was not walked."
    ],
    "unit": "rv-front-walk",
-   "status": "open"
+   "status": "building"
   },
   {
    "id": "website.obys-agency.experience",
@@ -1051,16 +1058,17 @@
    },
    "ours": [
     "Client app under apps/web: sign-up, chat intake, brief",
-    "read-back, picks, messages. Only the website service is",
-    "open."
+    "read-back, checkout, picks, messages, build progress. The",
+    "five launch services are each walked from sign-up to the",
+    "signed brief (docs/verification/launch-walk/)."
    ],
    "gap": [
-    "Ordering and chat experience cover one service of five; no",
-    "live edit by chat after delivery; no preview of the site",
-    "while it builds."
+    "Live edit by chat after delivery is not built (4wd). The",
+    "private preview of the site shows once a build round",
+    "exists; the stub host builds none, so it was not walked."
    ],
    "unit": "rv-front-walk",
-   "status": "open"
+   "status": "building"
   },
   {
    "id": "website.apple-siri.experience",
@@ -1082,16 +1090,17 @@
    },
    "ours": [
     "Client app under apps/web: sign-up, chat intake, brief",
-    "read-back, picks, messages. Only the website service is",
-    "open."
+    "read-back, checkout, picks, messages, build progress. The",
+    "five launch services are each walked from sign-up to the",
+    "signed brief (docs/verification/launch-walk/)."
    ],
    "gap": [
-    "Ordering and chat experience cover one service of five; no",
-    "live edit by chat after delivery; no preview of the site",
-    "while it builds."
+    "Live edit by chat after delivery is not built (4wd). The",
+    "private preview of the site shows once a build round",
+    "exists; the stub host builds none, so it was not walked."
    ],
    "unit": "rv-front-walk",
-   "status": "open"
+   "status": "building"
   },
   {
    "id": "website.overrrides.experience",
@@ -1112,16 +1121,17 @@
    },
    "ours": [
     "Client app under apps/web: sign-up, chat intake, brief",
-    "read-back, picks, messages. Only the website service is",
-    "open."
+    "read-back, checkout, picks, messages, build progress. The",
+    "five launch services are each walked from sign-up to the",
+    "signed brief (docs/verification/launch-walk/)."
    ],
    "gap": [
-    "Ordering and chat experience cover one service of five; no",
-    "live edit by chat after delivery; no preview of the site",
-    "while it builds."
+    "Live edit by chat after delivery is not built (4wd). The",
+    "private preview of the site shows once a build round",
+    "exists; the stub host builds none, so it was not walked."
    ],
    "unit": "rv-front-walk",
-   "status": "open"
+   "status": "building"
   },
   {
    "id": "website.lovable.experience",
@@ -1144,16 +1154,17 @@
    },
    "ours": [
     "Client app under apps/web: sign-up, chat intake, brief",
-    "read-back, picks, messages. Only the website service is",
-    "open."
+    "read-back, checkout, picks, messages, build progress. The",
+    "five launch services are each walked from sign-up to the",
+    "signed brief (docs/verification/launch-walk/)."
    ],
    "gap": [
-    "Ordering and chat experience cover one service of five; no",
-    "live edit by chat after delivery; no preview of the site",
-    "while it builds."
+    "Live edit by chat after delivery is not built (4wd). The",
+    "private preview of the site shows once a build round",
+    "exists; the stub host builds none, so it was not walked."
    ],
    "unit": "rv-front-walk",
-   "status": "open"
+   "status": "building"
   },
   {
    "id": "website.figma.experience",
@@ -1176,16 +1187,17 @@
    },
    "ours": [
     "Client app under apps/web: sign-up, chat intake, brief",
-    "read-back, picks, messages. Only the website service is",
-    "open."
+    "read-back, checkout, picks, messages, build progress. The",
+    "five launch services are each walked from sign-up to the",
+    "signed brief (docs/verification/launch-walk/)."
    ],
    "gap": [
-    "Ordering and chat experience cover one service of five; no",
-    "live edit by chat after delivery; no preview of the site",
-    "while it builds."
+    "Live edit by chat after delivery is not built (4wd). The",
+    "private preview of the site shows once a build round",
+    "exists; the stub host builds none, so it was not walked."
    ],
    "unit": "rv-front-walk",
-   "status": "open"
+   "status": "building"
   },
   {
    "id": "website.wix.experience",
@@ -1210,16 +1222,17 @@
    },
    "ours": [
     "Client app under apps/web: sign-up, chat intake, brief",
-    "read-back, picks, messages. Only the website service is",
-    "open."
+    "read-back, checkout, picks, messages, build progress. The",
+    "five launch services are each walked from sign-up to the",
+    "signed brief (docs/verification/launch-walk/)."
    ],
    "gap": [
-    "Ordering and chat experience cover one service of five; no",
-    "live edit by chat after delivery; no preview of the site",
-    "while it builds."
+    "Live edit by chat after delivery is not built (4wd). The",
+    "private preview of the site shows once a build round",
+    "exists; the stub host builds none, so it was not walked."
    ],
    "unit": "rv-front-walk",
-   "status": "open"
+   "status": "building"
   },
   {
    "id": "website.horizonx.arabic",
@@ -4640,13 +4653,15 @@
     "docs/plan/cap-map/web-b.md row L18."
    ],
    "gap": [
-    "Open, condition 2 of 4vy: the AR viewer is a separate vendor",
-    "script (model-viewer) that the page's one-script policy and the",
-    "450 KB runtime cap do not allow, and an order holds no usdz file;",
-    "see docs/verification/web-adapt.txt."
+    "Closed 2026-12-21: ar-viewer has a page-runtime adapter; the",
+    "viewer is bundled into the page's one script and started on demand,",
+    "so no second script is added and no usdz is needed; a real order",
+    "places it and the viewer loads in Chromium. Device AR is not testable",
+    "here; proof: docs/verification/gap-web-reach.txt."
    ],
    "unit": "cm-b-ar",
-   "status": "open"
+   "status": "closed-with-proof",
+   "proof": "docs/verification/gap-web-reach.txt"
   },
   {
    "id": "website.igloo.cap01",
@@ -4700,12 +4715,15 @@
     "docs/plan/cap-map/web-b.md row I04."
    ],
    "gap": [
-    "Open, condition 2 of 4vy: MSDF text needs a signed-distance",
-    "font atlas and a text shaper file; an order holds neither, and no",
-    "coded step makes them; see docs/verification/web-adapt.txt."
+    "Closed 2026-12-21: msdf-text has a page-runtime adapter and a",
+    "build step that makes the font atlas and the shaping table from the",
+    "brand font (or a font of the order); a real order places it and it",
+    "draws English and Arabic in Chromium; proof:",
+    "docs/verification/gap-web-reach.txt."
    ],
    "unit": "cm-b-msdf",
-   "status": "open"
+   "status": "closed-with-proof",
+   "proof": "docs/verification/gap-web-reach.txt"
   },
   {
    "id": "website.igloo.cap03",
@@ -4852,12 +4870,15 @@
     "docs/plan/cap-map/web-b.md row I10."
    ],
    "gap": [
-    "Open, condition 2 of 4vy: the audio bed needs a manifest of",
-    "sound files and a visible toggle; an order holds no sound file and",
-    "no coded step makes one; see docs/verification/web-adapt.txt."
+    "Closed 2026-12-21: audio-bed has a page-runtime adapter and a",
+    "build step that makes the sound files and the manifest; a real order",
+    "places it, nothing loads or plays until the visible toggle is pressed,",
+    "and cues and the bed play in Chromium; proof:",
+    "docs/verification/gap-web-reach.txt."
    ],
    "unit": "cm-b-audio",
-   "status": "open"
+   "status": "closed-with-proof",
+   "proof": "docs/verification/gap-web-reach.txt"
   },
   {
    "id": "website.apple.cap01",
@@ -4968,13 +4989,15 @@
     "docs/plan/cap-map/web-b.md row A07."
    ],
    "gap": [
-    "Open, condition 2 of 4vy: the AR viewer is a separate vendor",
-    "script (model-viewer) that the page's one-script policy and the",
-    "450 KB runtime cap do not allow, and an order holds no usdz file;",
-    "see docs/verification/web-adapt.txt."
+    "Closed 2026-12-21: ar-viewer has a page-runtime adapter; the",
+    "viewer is bundled into the page's one script and started on demand,",
+    "so no second script is added and no usdz is needed; a real order",
+    "places it and the viewer loads in Chromium. Device AR is not testable",
+    "here; proof: docs/verification/gap-web-reach.txt."
    ],
    "unit": "cm-b-ar",
-   "status": "open"
+   "status": "closed-with-proof",
+   "proof": "docs/verification/gap-web-reach.txt"
   },
   {
    "id": "website.horizonx.capmap-t05",

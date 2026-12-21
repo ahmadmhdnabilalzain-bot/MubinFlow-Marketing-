@@ -2,7 +2,7 @@
 
 ## START HERE (lead, 20 December 2026: new account)
 
-Updated: 2026-12-21T06:05Z
+Updated: 2026-12-21T07:02Z
 
 Rule 4uw: the lead pushes this file at least every 30 minutes while
 work runs. Live state is in "Running now" below. Rule 4ux: when load
@@ -13,6 +13,22 @@ Integration branch is now `claude/magical-wright-yhgtbn` (it holds all
 of `claude/keen-hawking-l3f8cw`). Older state is in
 `docs/history/handover-archive.md`.
 
+- 07:02: integration at 603ea768c. Merged and accepted gap-lib-3d,
+  gap-depth-relight, gap-cursors, gap-ban-fit-a (org/acceptance).
+  Merged (checks re-run, acceptance records to follow): gap-web-reach,
+  gap-lib-style, w-talent-signup, w-skills-adopt, w-launch-walk,
+  w-blender-survey, w-fable-pool (per-service doors switched; split
+  won 5/6 A/B; warm cache >= 90% on 10/11), fix-proposal-cost,
+  w-studies, and the 27-failure fixer (prompt-cache cost tests pass
+  again; gen-models carried by pointer). Full tools suite before the
+  last merges: 5720 pass, 23 fail; 19 left, all given to FIX-SUITE-3.
+  Running: FIX-SUITE-3, FIX-UI-BANS-ORDERS (told: no exemptions, remove
+  the banned three.js classes), FIX-STUDIO-RENDERED, gap-lib-pick part
+  c (style and look kinds), W-BLENDER-ADOPT (proofs run on RunPod:
+  owner says Blender lives there), W-CINETIC-ADOPT, W-POOL-CHECKS
+  (Fable plan items 6-8), W-CAPTIONS, W-REFRAME. Talent sign-up needs a
+  real e-mail provider before launch. 4t needs a paid graded run of
+  skills/social-design after green.
 - 06:05: merged and accepted gap-video-voice (t36 closed), gap-video-
   measure (lip sync and face drift closed; host needs libegl1 and
   libgles2), gap-lib-ui (4 to 20 families; orders reach them only

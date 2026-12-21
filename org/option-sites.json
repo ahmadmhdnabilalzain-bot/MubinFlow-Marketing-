@@ -98,6 +98,12 @@
   },
   {
    "dir": "tools/lib",
+   "file": "social-design-spec.mjs",
+   "export": "VARIANT_MAX",
+   "why": "a cap on how many variants one post may make; shows no choice"
+  },
+  {
+   "dir": "tools/lib",
    "file": "client-store.mjs",
    "export": "groupShown",
    "why": "whether a text group has passed for Arabic; no option set"

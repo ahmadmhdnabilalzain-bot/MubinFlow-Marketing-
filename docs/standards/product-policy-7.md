@@ -44,7 +44,7 @@ search-optimisation, search-keywords, email-and-messaging, conversion, website.
 Service: always. Cadence: once.
 Client approval: always. Release: yes, by client.
 Screen: intake.
-Needs: proposal (came-by-proposal).
+Needs: proposal-draft (came-by-proposal).
 
 #### `access-checklist`
 Service: always. Cadence: once.
@@ -172,13 +172,14 @@ Needs: none.
 Service: always. Cadence: on-event.
 Client approval: none. Release: no.
 Screen: none.
-Needs: client-brief, proposal, marketing-strategy.
+Needs: client-brief, proposal-draft, marketing-strategy.
 
 #### `request-routing`
 Service: always. Cadence: on-event.
 Client approval: always. Release: yes, by client.
 Screen: change.
-Needs: proposal, roadmap-90d, work-request, service-plan (service-sold-alone).
+Needs: proposal-draft, roadmap-90d, work-request, service-plan
+(service-sold-alone).
 
 #### `brand-guidelines`
 Service: always. Cadence: once.

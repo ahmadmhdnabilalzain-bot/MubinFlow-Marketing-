@@ -209,6 +209,74 @@
             "default": 0.6,
             "minimum": 0,
             "maximum": 1
+          },
+          "cues": {
+            "type": "array",
+            "maxItems": 8,
+            "default": [],
+            "items": {
+              "type": "object",
+              "properties": {
+                "id": {
+                  "type": "string",
+                  "default": ""
+                },
+                "voice": {
+                  "type": "string",
+                  "default": ""
+                },
+                "src": {
+                  "type": "string",
+                  "default": ""
+                },
+                "on": {
+                  "type": "string",
+                  "default": "click",
+                  "enum": [
+                    "click",
+                    "hover",
+                    "enter",
+                    "leave"
+                  ]
+                },
+                "selector": {
+                  "type": "string",
+                  "default": ""
+                },
+                "chapter": {
+                  "type": "string",
+                  "default": ""
+                }
+              },
+              "additionalProperties": false
+            }
+          },
+          "chapters": {
+            "type": "array",
+            "maxItems": 8,
+            "default": [],
+            "items": {
+              "type": "object",
+              "properties": {
+                "id": {
+                  "type": "string",
+                  "default": ""
+                },
+                "from": {
+                  "type": "number",
+                  "default": 0,
+                  "minimum": 0,
+                  "maximum": 1
+                },
+                "to": {
+                  "type": "number",
+                  "default": 1,
+                  "minimum": 0,
+                  "maximum": 1
+                }
+              },
+              "additionalProperties": false
+            }
           }
         },
         "additionalProperties": false
@@ -2105,6 +2173,10 @@
             "type": "string",
             "default": "#ffffff",
             "pattern": "^#[0-9a-fA-F]{6}$"
+          },
+          "font": {
+            "type": "string",
+            "default": ""
           }
         },
         "additionalProperties": false

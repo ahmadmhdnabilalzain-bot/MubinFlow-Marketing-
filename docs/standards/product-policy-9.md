@@ -38,6 +38,12 @@ Needs: website-build, qa-report, usage-report.
 Service: agency-only. Cadence: once.
 Client approval: always. Release: yes, by client.
 Screen: not in the product.
+Needs: cost-model.
+
+#### `proposal-draft`
+Service: agency-only. Cadence: once.
+Client approval: none. Release: no.
+Screen: not in the product.
 Needs: none.
 
 #### `cost-model`

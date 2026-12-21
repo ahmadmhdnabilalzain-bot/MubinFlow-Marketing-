@@ -7417,7 +7417,8 @@
         "studio-catalogue",
         "taste",
         "uae-market",
-        "website-guide"
+        "website-guide",
+        "external/cro"
       ],
       "websiteGuide": true
     },
@@ -7529,7 +7530,8 @@
         "uae-market",
         "uae-media-buying",
         "video-production",
-        "website-guide"
+        "website-guide",
+        "external/status-report"
       ],
       "websiteGuide": true
     },
@@ -7548,7 +7550,8 @@
         "platform-specs",
         "taste",
         "uae-market",
-        "website-guide"
+        "website-guide",
+        "external/risk-assessment"
       ],
       "websiteGuide": true
     },
@@ -7565,7 +7568,8 @@
         "out-of-home",
         "platform-specs",
         "uae-market",
-        "website-guide"
+        "website-guide",
+        "external/risk-assessment"
       ],
       "websiteGuide": true
     },
@@ -7603,7 +7607,8 @@
         "video-production",
         "web-developer",
         "web-library",
-        "website-guide"
+        "website-guide",
+        "external/risk-assessment"
       ],
       "websiteGuide": true
     },
@@ -7947,6 +7952,21 @@
         }
       }
     },
+    "external/cro": {
+      "id": "external/cro",
+      "path": "skills/external/cro",
+      "exists": true,
+      "validation": "not-in-packs-json",
+      "rules": {
+        "checklists": 0,
+        "frameworks": 0,
+        "playbooks": 0,
+        "named": {
+          "count": 0,
+          "files": []
+        }
+      }
+    },
     "external/explainer-default": {
       "id": "external/explainer-default",
       "path": "skills/external/explainer-default",
@@ -8022,9 +8042,39 @@
         }
       }
     },
+    "external/risk-assessment": {
+      "id": "external/risk-assessment",
+      "path": "skills/external/risk-assessment",
+      "exists": true,
+      "validation": "not-in-packs-json",
+      "rules": {
+        "checklists": 0,
+        "frameworks": 0,
+        "playbooks": 0,
+        "named": {
+          "count": 0,
+          "files": []
+        }
+      }
+    },
     "external/sound-effects": {
       "id": "external/sound-effects",
       "path": "skills/external/sound-effects",
+      "exists": true,
+      "validation": "not-in-packs-json",
+      "rules": {
+        "checklists": 0,
+        "frameworks": 0,
+        "playbooks": 0,
+        "named": {
+          "count": 0,
+          "files": []
+        }
+      }
+    },
+    "external/status-report": {
+      "id": "external/status-report",
+      "path": "skills/external/status-report",
       "exists": true,
       "validation": "not-in-packs-json",
       "rules": {
@@ -8682,6 +8732,29 @@
       "pack": "external/sound-effects",
       "gap": [
         "a role loads skills/external/sound-effects,",
+        "which org/packs.json does not list: not",
+        "validated"
+      ]
+    },
+    {
+      "pack": "external/cro",
+      "gap": [
+        "a role loads skills/external/cro, which",
+        "org/packs.json does not list: not validated"
+      ]
+    },
+    {
+      "pack": "external/status-report",
+      "gap": [
+        "a role loads skills/external/status-report,",
+        "which org/packs.json does not list: not",
+        "validated"
+      ]
+    },
+    {
+      "pack": "external/risk-assessment",
+      "gap": [
+        "a role loads skills/external/risk-assessment,",
         "which org/packs.json does not list: not",
         "validated"
       ]

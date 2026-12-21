@@ -41,6 +41,7 @@ export type MarketingAgentId = z.infer<typeof MarketingAgentId>;
 
 /** The id of one hand-off artifact in the catalogue. */
 export const MarketingArtifactId = z.enum([
+  "proposal-draft",
   "proposal",
   "security-questionnaire-answers",
   "client-brief",
@@ -420,8 +421,19 @@ export const MARKETING_AGENTS = [
 /** The catalogue of artifacts: who makes, reads, reviews, signs. */
 export const MARKETING_ARTIFACTS = [
   {
+    id: "proposal-draft",
+    name: "Proposal draft: scope of work only, no prices or figures",
+    stage: "onboarding",
+    producer: "managing-director",
+    inProduct: false,
+    consumers: ["client-onboarding", "account-manager"],
+    reviewers: [],
+    signOff: null,
+    approval: null,
+  },
+  {
     id: "proposal",
-    name: "Proposal with pricing and scope of work",
+    name: "Costed proposal with pricing and scope of work",
     stage: "onboarding",
     producer: "managing-director",
     inProduct: false,
@@ -1883,6 +1895,7 @@ export const MARKETING_RULES = {
 
 /** The contract stage file that holds each artifact's schema. */
 export const MARKETING_STAGE_FILE = {
+  "proposal-draft": "onboarding",
   proposal: "onboarding",
   "security-questionnaire-answers": "onboarding",
   "client-brief": "onboarding",

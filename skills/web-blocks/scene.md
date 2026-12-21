@@ -191,6 +191,8 @@ Props (JSON):
 - `align` (string, default `start`): Line alignment. values: start,
   center, end
 - `colour` (string, default `#ffffff`): Text colour
+- `font` (string, default ``): A .ttf or .otf file of the order; empty is
+  the brand font
 
 ## portal-scene
 

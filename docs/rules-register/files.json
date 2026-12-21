@@ -14871,6 +14871,21 @@
    ]
   },
   {
+   "id": "org/acceptance/runs/gap-batch-0621-tests.txt",
+   "rules": 12,
+   "kinds": "all",
+   "words": [
+    "# Subtest: 4mx: a range record must list every id ⏎ ok 4 - ",
+    "4mx: a range record must list every id"
+   ],
+   "check": "review",
+   "reasonKey": "guidance",
+   "reason": [
+    "guidance to an agent: the door hands it over (tested), and ",
+    "whether the work obeys it is judged by the reviewers"
+   ]
+  },
+  {
    "id": "org/acceptance/runs/gap-video-voice-tests.txt",
    "rules": 4,
    "kinds": "all",
@@ -16254,7 +16269,7 @@
   },
   {
    "id": "org/client-arabic/records/client_intake-website.json",
-   "rules": 3,
+   "rules": 2,
    "kinds": "website",
    "words": [
     "\"Which tools must the site connect to: WhatsApp, \", ⏎ ",
@@ -16692,7 +16707,7 @@
   },
   {
    "id": "org/rival-gaps/website.json",
-   "rules": 38,
+   "rules": 36,
    "kinds": "website",
    "words": [
     "\"First concepts must arrive in 2 to 3 minutes after\", ⏎ ",
@@ -22004,6 +22019,21 @@
    ]
   },
   {
+   "id": "packages/contract/src/marketing-talent.ts",
+   "rules": 1,
+   "kinds": "all",
+   "words": [
+    "// stated, never checked. The creator's own price is kept ",
+    "as given;"
+   ],
+   "check": "review",
+   "reasonKey": "guidance",
+   "reason": [
+    "guidance to an agent: the door hands it over (tested), and ",
+    "whether the work obeys it is judged by the reviewers"
+   ]
+  },
+  {
    "id": "packages/contract/src/marketing-targets.ts",
    "rules": 3,
    "kinds": "all",
@@ -27117,11 +27147,12 @@
   },
   {
    "id": "packages/marketing/src/marketing/ports/collections.ts",
-   "rules": 1,
+   "rules": 2,
    "kinds": "all",
    "words": [
     "// against its schema on the way in; one that fails is ",
-    "never stored."
+    "never stored. ⏎ // operator's own client, never orderable ",
+    "by a client."
    ],
    "check": "review",
    "reasonKey": "guidance",
@@ -33755,6 +33786,22 @@
    ]
   },
   {
+   "id": "packages/scroll-kit/src/feature-story.ts",
+   "rules": 2,
+   "kinds": "all",
+   "words": [
+    "* shape its media must have. Ratios vary down the page. */ ",
+    "⏎ /** What the order must make for each slot (the picture ",
+    "plan's lines). */"
+   ],
+   "check": "review",
+   "reasonKey": "guidance",
+   "reason": [
+    "guidance to an agent: the door hands it over (tested), and ",
+    "whether the work obeys it is judged by the reviewers"
+   ]
+  },
+  {
    "id": "packages/scroll-kit/src/page.ts",
    "rules": 1,
    "kinds": "all",
@@ -33860,6 +33907,21 @@
    ]
   },
   {
+   "id": "packages/shader-library/src/shaders/lines.ts",
+   "rules": 1,
+   "kinds": "all",
+   "words": [
+    "// hairlines: a few pixels wide at most, never a thick ",
+    "stroke."
+   ],
+   "check": "review",
+   "reasonKey": "guidance",
+   "reason": [
+    "guidance to an agent: the door hands it over (tested), and ",
+    "whether the work obeys it is judged by the reviewers"
+   ]
+  },
+  {
    "id": "packages/shop-read/src/brand.ts",
    "rules": 1,
    "kinds": "all",
@@ -33934,12 +33996,12 @@
   },
   {
    "id": "packages/signup/src/flow.ts",
-   "rules": 3,
+   "rules": 4,
    "kinds": "all",
    "words": [
     "/** Proved addresses, by the proof that proved them: a ",
-    "finish must ⏎ // a job is for its own price at every step, ",
-    "never the tier's"
+    "finish must ⏎ * the proof is claimed for that address, ",
+    "never again. */"
    ],
    "check": "review",
    "reasonKey": "guidance",
@@ -35975,6 +36037,21 @@
    ]
   },
   {
+   "id": "packages/site-runtime/src/web-b/ar/plain/meshopt.ts",
+   "rules": 1,
+   "kinds": "website",
+   "words": [
+    "// build refuses a model that needs a decoder), so this ",
+    "one never decodes."
+   ],
+   "check": "review",
+   "reasonKey": "guidance",
+   "reason": [
+    "guidance to an agent: the door hands it over (tested), and ",
+    "whether the work obeys it is judged by the reviewers"
+   ]
+  },
+  {
    "id": "packages/site-runtime/src/web-b/atmos/ribbons.ts",
    "rules": 1,
    "kinds": "website",
@@ -37955,6 +38032,20 @@
    "words": [
     "* parts \"part|element|role or name|text that must be in ",
     "the HTML\" */"
+   ],
+   "check": "review",
+   "reasonKey": "guidance",
+   "reason": [
+    "guidance to an agent: the door hands it over (tested), and ",
+    "whether the work obeys it is judged by the reviewers"
+   ]
+  },
+  {
+   "id": "packages/ui-library/src/style-catalogue.ts",
+   "rules": 1,
+   "kinds": "all",
+   "words": [
+    "// what the brief can draw on, never a page."
    ],
    "check": "review",
    "reasonKey": "guidance",
@@ -62675,6 +62766,70 @@
    ]
   },
   {
+   "id": "skills/external/cro/PROVENANCE.md",
+   "rules": 1,
+   "kinds": "all",
+   "words": [
+    "The licence and spelling rules of this repository do not ",
+    "apply to the text."
+   ],
+   "check": "review",
+   "reasonKey": "guidance",
+   "reason": [
+    "guidance to an agent: the door hands it over (tested), and ",
+    "whether the work obeys it is judged by the reviewers"
+   ]
+  },
+  {
+   "id": "skills/external/cro/SKILL.md",
+   "rules": 2,
+   "kinds": "all",
+   "words": [
+    "- **Phone-first first screen:** At phone width before ",
+    "scrolling, are the promise, at least one proof point, and ",
+    "the phone number or primary ⏎ **Placement:** Near CTAs, ",
+    "after benefit claims, and with at least one proof point ",
+    "visible on the first phone screen"
+   ],
+   "check": "review",
+   "reasonKey": "guidance",
+   "reason": [
+    "guidance to an agent: the door hands it over (tested), and ",
+    "whether the work obeys it is judged by the reviewers"
+   ]
+  },
+  {
+   "id": "skills/external/cro/references/form.md",
+   "rules": 8,
+   "kinds": "all",
+   "words": [
+    "### 2. Value Must Exceed Effort ⏎ - Split needed only if ",
+    "personalization requires it"
+   ],
+   "check": "review",
+   "reasonKey": "guidance",
+   "reason": [
+    "guidance to an agent: the door hands it over (tested), and ",
+    "whether the work obeys it is judged by the reviewers"
+   ]
+  },
+  {
+   "id": "skills/external/cro/references/screen-simplification.md",
+   "rules": 1,
+   "kinds": "all",
+   "words": [
+    "Quote the words on the screen that give each answer. A ",
+    "missing or vague answer is the first gap to fix, before ",
+    "any cutting. Run the test on"
+   ],
+   "check": "review",
+   "reasonKey": "guidance",
+   "reason": [
+    "guidance to an agent: the door hands it over (tested), and ",
+    "whether the work obeys it is judged by the reviewers"
+   ]
+  },
+  {
    "id": "skills/external/explainer-default/PROVENANCE.md",
    "rules": 1,
    "kinds": "all",
@@ -63034,6 +63189,21 @@
    ]
   },
   {
+   "id": "skills/external/risk-assessment/PROVENANCE.md",
+   "rules": 1,
+   "kinds": "all",
+   "words": [
+    "The licence and spelling rules of this repository do not ",
+    "apply to the text."
+   ],
+   "check": "review",
+   "reasonKey": "guidance",
+   "reason": [
+    "guidance to an agent: the door hands it over (tested), and ",
+    "whether the work obeys it is judged by the reviewers"
+   ]
+  },
+  {
    "id": "skills/external/sound-effects/PROVENANCE.md",
    "rules": 1,
    "kinds": "all",
@@ -63058,6 +63228,21 @@
     "timestamps to check with headph ⏎ - **Never synthesize ",
     "music or sound effects in code** (no oscillator or sine ",
     "beeps). Use real recorded files."
+   ],
+   "check": "review",
+   "reasonKey": "guidance",
+   "reason": [
+    "guidance to an agent: the door hands it over (tested), and ",
+    "whether the work obeys it is judged by the reviewers"
+   ]
+  },
+  {
+   "id": "skills/external/status-report/PROVENANCE.md",
+   "rules": 1,
+   "kinds": "all",
+   "words": [
+    "The licence and spelling rules of this repository do not ",
+    "apply to the text."
    ],
    "check": "review",
    "reasonKey": "guidance",
@@ -73119,6 +73304,22 @@
    "words": [
     "We do not prepare a client-specific strategy before an ",
     "engagement, because that"
+   ],
+   "check": "review",
+   "reasonKey": "guidance",
+   "reason": [
+    "guidance to an agent: the door hands it over (tested), and ",
+    "whether the work obeys it is judged by the reviewers"
+   ]
+  },
+  {
+   "id": "skills/managing-director/examples/draft-tharwa.md",
+   "rules": 3,
+   "kinds": "all",
+   "words": [
+    "Goal: 25 qualified leads a month (a company with turnover ",
+    "of at least ⏎ 5,200 LinkedIn followers; company page 640; ",
+    "CRM of 1,900 contacts never"
    ],
    "check": "review",
    "reasonKey": "guidance",
@@ -98828,7 +99029,7 @@
   },
   {
    "id": "skills/web-blocks/placeable.md",
-   "rules": 15,
+   "rules": 17,
    "kinds": "website",
    "words": [
     "Generated by `npm run gen` from the block catalogue. Do ",
@@ -98880,6 +99081,20 @@
     "Generated by `npm run gen`. Do not edit by hand. ⏎ ",
     "(blob-bg, docs/standards/ui-bans-2.md). The assembler ",
     "refuses this"
+   ],
+   "check": "review",
+   "reasonKey": "guidance",
+   "reason": [
+    "guidance to an agent: the door hands it over (tested), and ",
+    "whether the work obeys it is judged by the reviewers"
+   ]
+  },
+  {
+   "id": "skills/web-blocks/style.md",
+   "rules": 1,
+   "kinds": "website",
+   "words": [
+    "Generated by `npm run gen`. Do not edit by hand."
    ],
    "check": "review",
    "reasonKey": "guidance",
