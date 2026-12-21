@@ -34,17 +34,17 @@
           "grade": "mid"
         },
         {
-          "handle": "@comptoir102",
-          "site": "https://www.comptoir102.com",
-          "reason": "Concept store with a healthy cafe",
-          "speciality": "healthy cafe",
-          "grade": "premium"
+          "handle": "@alsafadirestaurants",
+          "site": "https://alsafadi.ae",
+          "reason": "Lebanese restaurants, Dubai and Abu Dhabi",
+          "speciality": "lebanese dining",
+          "grade": "mid"
         },
         {
-          "handle": "@timeoutmarketdubai",
-          "site": "https://www.timeoutmarket.com/dubai",
-          "reason": "Food hall with many kitchens in one room",
-          "speciality": "food hall",
+          "handle": "@pizzaexpressuae",
+          "site": "https://www.pizzaexpress.ae",
+          "reason": "Casual pizza restaurant chain, UAE account",
+          "speciality": "casual dining",
           "grade": "mid"
         }
       ],
@@ -60,20 +60,20 @@
         ],
         "whoLeads": [
           "Two kinds lead: Emirati heritage tables (Arabian Tea House, Al",
-          "Fanar), and destination rooms (Zuma, Time Out Market, Comptoir",
-          "102)."
+          "Fanar), a destination room (Zuma), a Lebanese group (Al",
+          "Safadi) and a casual chain (PizzaExpress UAE)."
         ],
         "whyTheyWin": [
           "Each sells a place and a story before a menu. The Emirati pair",
           "lead with a founding year (1997, 2011); Zuma sells its sushi",
-          "and robata counters and sake bar; Comptoir 102 sells a store",
-          "and cafe in one."
+          "and robata counters and sake bar; Al Safadi sells Lebanese",
+          "tables across two emirates; the chain sells a familiar table."
         ],
         "contentAndHooks": [
           "Hooks on the sites: \"first authentic Emirati restaurant since",
           "1997\", \"Al Seef is in the MICHELIN Guide\" (Al Fanar site),",
-          "counters and a sake bar (Zuma), press acclaim (Comptoir 102).",
-          "Post style is not read."
+          "counters and a sake bar (Zuma), \"best Lebanese restaurant in",
+          "Dubai and Abu Dhabi\" (Al Safadi site). Post style is not read."
         ]
       },
       "source": [
@@ -82,7 +82,7 @@
         "posts, counts and dates are not read. Read on 2026-12-21."
       ],
       "readOn": "2026-12-21",
-      "signedBy": "marketing-strategist"
+      "signedBy": null
     },
     {
       "category": "real-estate",
@@ -95,11 +95,11 @@
           "grade": "premium"
         },
         {
-          "handle": "@damacofficial",
-          "site": "https://www.damacproperties.com",
-          "reason": "Luxury towers and branded residences",
-          "speciality": "luxury developer",
-          "grade": "luxury"
+          "handle": "@nakheelofficial",
+          "site": "https://www.nakheel.com",
+          "reason": "Master developer: communities and investment, Dubai",
+          "speciality": "master developer",
+          "grade": "premium"
         },
         {
           "handle": "@binghatti",
@@ -134,7 +134,7 @@
           "with one proof."
         ],
         "whoLeads": [
-          "Developers (Emaar, DAMAC, Binghatti) set the look; Property",
+          "Developers (Emaar, Nakheel, Binghatti) set the look; Property",
           "Finder owns search; Allsopp & Allsopp is the agency voice."
         ],
         "whyTheyWin": [
@@ -145,7 +145,7 @@
         ],
         "contentAndHooks": [
           "Sites lead with Dubai address, community and brand names",
-          "(Emaar; DAMAC; Binghatti \"Luxury Real Estate Developer in",
+          "(Emaar; Nakheel; Binghatti \"Luxury Real Estate Developer in",
           "Dubai\"). Post formats are not read."
         ]
       },
@@ -155,7 +155,7 @@
         "posts, counts and dates are not read. Read on 2026-12-21."
       ],
       "readOn": "2026-12-21",
-      "signedBy": "marketing-strategist"
+      "signedBy": null
     },
     {
       "category": "clinics-and-dental",
@@ -229,7 +229,7 @@
         "kind. Medical advertising rules apply to anything we write."
       ],
       "readOn": "2026-12-21",
-      "signedBy": "marketing-strategist"
+      "signedBy": null
     },
     {
       "category": "beauty-and-salons",
@@ -242,11 +242,11 @@
           "grade": "mid"
         },
         {
-          "handle": "@mariadowlingdubai",
-          "site": "https://www.mariadowling.com",
-          "reason": "Hair colour salon, Dubai",
-          "speciality": "hair colour",
-          "grade": "premium"
+          "handle": "@pastelssalon",
+          "site": "https://www.pastels-salon.com",
+          "reason": "Hair, skin and nails salon, Dubai",
+          "speciality": "ladies salon",
+          "grade": "mid"
         },
         {
           "handle": "@story92.dubai",
@@ -282,16 +282,18 @@
         ],
         "whoLeads": [
           "Chain salons (Tips & Toes) and specialist hair-colour or",
-          "lounge salons (Maria Dowling, Story92, Sisters)."
+          "lounge salons (Pastels, Story92, Sisters)."
         ],
         "whyTheyWin": [
           "One clear speciality and a place people can book: colour, a",
-          "nail and brow lounge, or a lounge with home visits."
+          "nail and brow lounge, or a lounge with home visits; Pastels",
+          "sells a full salon under one roof."
         ],
         "contentAndHooks": [
-          "Site hooks: \"award-winning\" (Tips & Toes, Sisters), \"leading",
-          "hair colour salon\" (Maria Dowling), home service (Story92).",
-          "Before and after posts are not read."
+          "Site hooks: \"award-winning\" (Tips & Toes, Sisters),",
+          "\"professionals in every domain of hairstyling, skin care\"",
+          "(Pastels), home service (Story92). Before and after posts are",
+          "not read."
         ]
       },
       "source": [
@@ -303,24 +305,24 @@
         "people: ask consent before using a client picture."
       ],
       "readOn": "2026-12-21",
-      "signedBy": "marketing-strategist"
+      "signedBy": null
     },
     {
       "category": "fitness-and-wellness",
       "accounts": [
         {
-          "handle": "@fitnessfirstme",
-          "site": "https://www.fitnessfirstme.com",
-          "reason": "Gym chain, Dubai, Abu Dhabi, Sharjah",
-          "speciality": "gym chain",
-          "grade": "premium"
+          "handle": "@binousgym_",
+          "site": "https://www.binousgym.com",
+          "reason": "Al Quoz bodybuilding and fitness gym",
+          "speciality": "bodybuilding gym",
+          "grade": "not known"
         },
         {
-          "handle": "@whgym",
-          "site": "https://www.warehousegym.com",
-          "reason": "Dubai gym with classes, CrossFit and training",
-          "speciality": "gym chain",
-          "grade": "mid"
+          "handle": "@1rebel_uae",
+          "site": "https://www.1rebel.ae",
+          "reason": "High-intensity classes in a luxury studio",
+          "speciality": "boutique studio",
+          "grade": "premium"
         },
         {
           "handle": "@gymnation_me",
@@ -355,28 +357,30 @@
           "with one proof."
         ],
         "whoLeads": [
-          "Three gym chains lead on reach (Fitness First, Warehouse,",
-          "GymNation); Reform Athletica leads the boutique studio side."
+          "GymNation leads on scale; 1Rebel and Reform Athletica lead the",
+          "boutique studio side; Binous and FitRepublik hold a place",
+          "each."
         ],
         "whyTheyWin": [
-          "The chains sell access: many sites, classes and a free trial.",
-          "The studio sells one method (Pilates, Lagree) and a community."
+          "The chain sells access: many sites and free classes. The",
+          "studios sell one method each (high intensity, Pilates,",
+          "Lagree). Binous sells size and a bodybuilding name."
         ],
         "contentAndHooks": [
-          "Site hooks: \"Dubai's favourite gym\", free trial, \"400+ free",
-          "classes\", ladies-only areas, Pilates and Lagree. Post formats",
-          "are not read."
+          "Site hooks: \"400+ free classes\" (GymNation), \"high-intensity",
+          "workouts\" and luxury facilities (1Rebel), Pilates and Lagree",
+          "(Reform Athletica). Post formats are not read."
         ]
       },
       "source": [
         "Handles come from links on each brand's own site; no handle is",
         "guessed. Instagram pages could not be read by our tools, so",
         "posts, counts and dates are not read. Read on 2026-12-21.",
-        "Gold's Gym UAE showed no handle on its site, so it is not",
-        "listed."
+        "Gold's Gym UAE showed no handle. Fitness First and Warehouse",
+        "Gym refused our capture, so they were replaced."
       ],
       "readOn": "2026-12-21",
-      "signedBy": "marketing-strategist"
+      "signedBy": null
     },
     {
       "category": "fashion-and-retail",
@@ -396,11 +400,11 @@
           "grade": "luxury"
         },
         {
-          "handle": "@facesbeautymiddleeast",
-          "site": "https://www.faces.com",
-          "reason": "Beauty retailer, Dubai and UAE",
-          "speciality": "beauty retail",
-          "grade": "mid"
+          "handle": "@ounass",
+          "site": "https://www.ounass.ae",
+          "reason": "Luxury online shopping with 2 hour delivery in Dubai",
+          "speciality": "luxury e-commerce",
+          "grade": "luxury"
         },
         {
           "handle": "@thedubaimall",
@@ -428,7 +432,7 @@
           "with one proof."
         ],
         "whoLeads": [
-          "A department store, a mall, a beauty retailer and one",
+          "A department store, a mall, an online luxury store and one",
           "home-grown boutique lead; they sell different things but share",
           "the same buyers."
         ],
@@ -439,8 +443,8 @@
         ],
         "contentAndHooks": [
           "Site hooks: \"Born in Dubai\" (Bambah), free shipping and cash",
-          "on delivery (Bloomingdale's UAE), authentic products (Faces).",
-          "Posts are not read."
+          "on delivery (Bloomingdale's UAE), 2 hour delivery in Dubai",
+          "(Ounass). Posts are not read."
         ]
       },
       "source": [
@@ -449,7 +453,7 @@
         "posts, counts and dates are not read. Read on 2026-12-21."
       ],
       "readOn": "2026-12-21",
-      "signedBy": "marketing-strategist"
+      "signedBy": null
     },
     {
       "category": "hotels-and-hospitality",
@@ -520,17 +524,17 @@
         "posts, counts and dates are not read. Read on 2026-12-21."
       ],
       "readOn": "2026-12-21",
-      "signedBy": "marketing-strategist"
+      "signedBy": null
     },
     {
       "category": "automotive",
       "accounts": [
         {
-          "handle": "@gargashmercedesbenz",
-          "site": "https://www.gargash.ae",
-          "reason": "Mercedes-Benz showrooms, Dubai and Northern Emirates",
-          "speciality": "car dealer",
-          "grade": "luxury"
+          "handle": "@zigwheels_uae",
+          "site": "https://www.zigwheels.ae",
+          "reason": "Car comparison portal: specs, reviews, launches",
+          "speciality": "car portal",
+          "grade": "not known"
         },
         {
           "handle": "@lexusuae",
@@ -572,28 +576,29 @@
           "with one proof."
         ],
         "whoLeads": [
-          "Dealers tied to a car brand (Gargash, Lexus via Al-Futtaim)",
-          "and two sites that sell used cars (DubiCars, CarSwitch)."
+          "One dealer tied to a car brand (Lexus via Al-Futtaim), a motor",
+          "group, and three sites that list or compare cars (DubiCars,",
+          "CarSwitch, ZigWheels)."
         ],
         "whyTheyWin": [
-          "Dealers own the showroom and the name; the used-car sites win",
-          "by stock and by trust steps such as inspection reports."
+          "The dealer owns the showroom and the name; the portals win by",
+          "stock, comparison and trust steps such as inspection reports."
         ],
         "contentAndHooks": [
-          "Site hooks: \"luxury sedans, SUVs and electric cars\" (Gargash),",
-          "inspection reports (CarSwitch), a large verified stock",
-          "(DubiCars). Posts are not read."
+          "Site hooks: compare specs and reviews across brands",
+          "(ZigWheels), inspection reports (CarSwitch), a large verified",
+          "stock (DubiCars). Posts are not read."
         ]
       },
       "source": [
         "Handles come from links on each brand's own site; no handle is",
         "guessed. Instagram pages could not be read by our tools, so",
         "posts, counts and dates are not read. Read on 2026-12-21.",
-        "Al-Futtaim is a group account, not car only; kept as the",
-        "nearest kind."
+        "Al-Futtaim is a group account, not car only. Gargash refused",
+        "our capture and was replaced."
       ],
       "readOn": "2026-12-21",
-      "signedBy": "marketing-strategist"
+      "signedBy": null
     },
     {
       "category": "education-and-training",
@@ -613,10 +618,10 @@
           "grade": "premium"
         },
         {
-          "handle": "@middlesexdubai",
-          "site": "https://www.mdx.ac.ae",
-          "reason": "UK university campus in Dubai",
-          "speciality": "university",
+          "handle": "@jessdubaischool",
+          "site": "https://www.jess.sch.ae",
+          "reason": "Jess Dubai school",
+          "speciality": "school",
           "grade": "premium"
         },
         {
@@ -645,17 +650,16 @@
           "with one proof."
         ],
         "whoLeads": [
-          "Two school groups (GEMS, Taaleem) and three universities",
-          "(Middlesex Dubai, AUD, AUS)."
+          "Two school groups (GEMS, Taaleem), one school (Jess) and two",
+          "universities (AUD, AUS)."
         ],
         "whyTheyWin": [
           "They sell a curriculum and a campus to parents and students;",
-          "the university sites lead with the degree and the campus life."
+          "the university sites lead with the degree and campus life."
         ],
         "contentAndHooks": [
-          "Site hooks: \"globally recognised UK education\" (Middlesex),",
-          "\"Get Life Ready\" (AUD), liberal arts (AUS). Posts are not",
-          "read."
+          "Site hooks: \"Get Life Ready\" (AUD), liberal arts (AUS). Posts",
+          "are not read."
         ]
       },
       "source": [
@@ -666,7 +670,7 @@
         "repeated."
       ],
       "readOn": "2026-12-21",
-      "signedBy": "marketing-strategist"
+      "signedBy": null
     },
     {
       "category": "professional-services",
@@ -679,9 +683,9 @@
           "grade": "mid"
         },
         {
-          "handle": "@ifzauae",
-          "site": "https://www.ifza.com",
-          "reason": "Free-zone business setup community",
+          "handle": "@meydanfreezone",
+          "site": "https://www.meydanfz.ae",
+          "reason": "Free-zone company formation, Dubai",
           "speciality": "business setup",
           "grade": "mid"
         },
@@ -739,19 +743,12 @@
         "chosen as the audit voice."
       ],
       "readOn": "2026-12-21",
-      "signedBy": "marketing-strategist"
+      "signedBy": null
     },
     {
       "category": "legal-services",
       "emirate": "abu-dhabi",
       "accounts": [
-        {
-          "handle": "@bsa_law",
-          "site": "https://www.bsabh.com",
-          "reason": "Lists Abu Dhabi, Dubai, Sharjah, RAK offices",
-          "speciality": "law firm",
-          "grade": "premium"
-        },
         {
           "handle": "@altamimicompany",
           "site": "https://www.tamimi.com",
@@ -779,6 +776,13 @@
           "reason": "Dubai firm of Emirati advocates",
           "speciality": "law firm",
           "grade": "not known"
+        },
+        {
+          "handle": "@raalc_group",
+          "site": "https://www.raalc.ae",
+          "reason": "Dubai law firm, litigation and corporate",
+          "speciality": "law firm",
+          "grade": "not known"
         }
       ],
       "study": {
@@ -792,8 +796,9 @@
           "with one proof."
         ],
         "whoLeads": [
-          "BSA lists an Abu Dhabi office on its site. Dubai firms set the",
-          "bar the playbook uses for every emirate."
+          "No Abu Dhabi-office firm with a readable handle could be",
+          "captured. Dubai firms set the bar the playbook uses for every",
+          "emirate."
         ],
         "whyTheyWin": [
           "A firm wins by showing a named practice and a local office on",
@@ -816,7 +821,7 @@
         "as the playbook allows (never another country)."
       ],
       "readOn": "2026-12-21",
-      "signedBy": "marketing-strategist"
+      "signedBy": null
     },
     {
       "category": "legal-services",
@@ -837,13 +842,6 @@
           "grade": "premium"
         },
         {
-          "handle": "@bsa_law",
-          "site": "https://www.bsabh.com",
-          "reason": "Lists Abu Dhabi, Dubai, Sharjah, RAK offices",
-          "speciality": "law firm",
-          "grade": "premium"
-        },
-        {
           "handle": "@unitedadvocates",
           "site": "https://united-advocates.com",
           "reason": "Dubai firm, founded 2004 per its site",
@@ -854,6 +852,13 @@
           "handle": "@askthelawdubaiuae",
           "site": "https://askthelaw.ae",
           "reason": "Dubai firm of Emirati advocates",
+          "speciality": "law firm",
+          "grade": "not known"
+        },
+        {
+          "handle": "@raalc_group",
+          "site": "https://www.raalc.ae",
+          "reason": "Dubai law firm, litigation and corporate",
           "speciality": "law firm",
           "grade": "not known"
         }
@@ -869,7 +874,7 @@
           "with one proof."
         ],
         "whoLeads": [
-          "Al Tamimi, Galadari and BSA lead. Dubai firms set the bar the",
+          "Al Tamimi and Galadari lead. Dubai firms set the bar the",
           "playbook uses for every emirate."
         ],
         "whyTheyWin": [
@@ -891,32 +896,18 @@
         "handle. Dubai is the bar for every emirate."
       ],
       "readOn": "2026-12-21",
-      "signedBy": "marketing-strategist"
+      "signedBy": null
     },
     {
       "category": "legal-services",
       "emirate": "sharjah",
       "accounts": [
         {
-          "handle": "@bineidadvocates",
-          "site": "https://bineidlawfirmuae.com",
-          "reason": "Offices in Dubai, Sharjah and Ras Al Khaimah",
-          "speciality": "law firm",
-          "grade": "not known"
-        },
-        {
-          "handle": "@bsa_law",
-          "site": "https://www.bsabh.com",
-          "reason": "Lists Abu Dhabi, Dubai, Sharjah, RAK offices",
+          "handle": "@altamimicompany",
+          "site": "https://www.tamimi.com",
+          "reason": "Region-wide corporate firm, Dubai bar",
           "speciality": "law firm",
           "grade": "premium"
-        },
-        {
-          "handle": "@askthelawdubaiuae",
-          "site": "https://askthelaw.ae",
-          "reason": "Dubai firm of Emirati advocates",
-          "speciality": "law firm",
-          "grade": "not known"
         },
         {
           "handle": "@galadarilaw",
@@ -929,6 +920,20 @@
           "handle": "@unitedadvocates",
           "site": "https://united-advocates.com",
           "reason": "Dubai firm, founded 2004 per its site",
+          "speciality": "law firm",
+          "grade": "not known"
+        },
+        {
+          "handle": "@askthelawdubaiuae",
+          "site": "https://askthelaw.ae",
+          "reason": "Dubai firm of Emirati advocates",
+          "speciality": "law firm",
+          "grade": "not known"
+        },
+        {
+          "handle": "@raalc_group",
+          "site": "https://www.raalc.ae",
+          "reason": "Dubai law firm, litigation and corporate",
           "speciality": "law firm",
           "grade": "not known"
         }
@@ -944,8 +949,9 @@
           "with one proof."
         ],
         "whoLeads": [
-          "Bin Eid and BSA name a Sharjah office on their sites. Dubai",
-          "firms set the bar the playbook uses for every emirate."
+          "No Sharjah-office firm with a readable handle could be",
+          "captured. Dubai firms set the bar the playbook uses for every",
+          "emirate."
         ],
         "whyTheyWin": [
           "A firm wins by showing a named practice and a local office on",
@@ -962,30 +968,24 @@
         "Handles come from links on each brand's own site; no handle is",
         "guessed. Instagram pages could not be read by our tools, so",
         "posts, counts and dates are not read. Read on 2026-12-21.",
-        "Sharjah: NJA lists Sharjah but shows no handle. Dubai accounts",
-        "fill the list as the nearest kind, as the playbook allows",
-        "(never another country)."
+        "Sharjah: Bin Eid and BSA name a Sharjah office but refused our",
+        "capture; NJA shows no handle. Dubai accounts fill the list as",
+        "the nearest kind, as the playbook allows (never another",
+        "country)."
       ],
       "readOn": "2026-12-21",
-      "signedBy": "marketing-strategist"
+      "signedBy": null
     },
     {
       "category": "legal-services",
       "emirate": "ajman",
       "accounts": [
         {
-          "handle": "@bineidadvocates",
-          "site": "https://bineidlawfirmuae.com",
-          "reason": "Offices in Dubai, Sharjah and Ras Al Khaimah",
+          "handle": "@altamimicompany",
+          "site": "https://www.tamimi.com",
+          "reason": "Region-wide corporate firm, Dubai bar",
           "speciality": "law firm",
-          "grade": "not known"
-        },
-        {
-          "handle": "@askthelawdubaiuae",
-          "site": "https://askthelaw.ae",
-          "reason": "Dubai firm of Emirati advocates",
-          "speciality": "law firm",
-          "grade": "not known"
+          "grade": "premium"
         },
         {
           "handle": "@galadarilaw",
@@ -1002,11 +1002,18 @@
           "grade": "not known"
         },
         {
-          "handle": "@altamimicompany",
-          "site": "https://www.tamimi.com",
-          "reason": "Region-wide corporate firm, Dubai bar",
+          "handle": "@askthelawdubaiuae",
+          "site": "https://askthelaw.ae",
+          "reason": "Dubai firm of Emirati advocates",
           "speciality": "law firm",
-          "grade": "premium"
+          "grade": "not known"
+        },
+        {
+          "handle": "@raalc_group",
+          "site": "https://www.raalc.ae",
+          "reason": "Dubai law firm, litigation and corporate",
+          "speciality": "law firm",
+          "grade": "not known"
         }
       ],
       "study": {
@@ -1020,9 +1027,8 @@
           "with one proof."
         ],
         "whoLeads": [
-          "No Ajman-office firm with a readable handle was found; Bin Eid",
-          "is listed in a directory only. Dubai firms set the bar the",
-          "playbook uses for every emirate."
+          "No Ajman-office firm with a readable handle was found. Dubai",
+          "firms set the bar the playbook uses for every emirate."
         ],
         "whyTheyWin": [
           "A firm wins by showing a named practice and a local office on",
@@ -1044,25 +1050,18 @@
         "the playbook allows (never another country)."
       ],
       "readOn": "2026-12-21",
-      "signedBy": "marketing-strategist"
+      "signedBy": null
     },
     {
       "category": "legal-services",
       "emirate": "umm-al-quwain",
       "accounts": [
         {
-          "handle": "@askthelawdubaiuae",
-          "site": "https://askthelaw.ae",
-          "reason": "Dubai firm of Emirati advocates",
+          "handle": "@altamimicompany",
+          "site": "https://www.tamimi.com",
+          "reason": "Region-wide corporate firm, Dubai bar",
           "speciality": "law firm",
-          "grade": "not known"
-        },
-        {
-          "handle": "@bineidadvocates",
-          "site": "https://bineidlawfirmuae.com",
-          "reason": "Offices in Dubai, Sharjah and Ras Al Khaimah",
-          "speciality": "law firm",
-          "grade": "not known"
+          "grade": "premium"
         },
         {
           "handle": "@galadarilaw",
@@ -1079,11 +1078,18 @@
           "grade": "not known"
         },
         {
-          "handle": "@altamimicompany",
-          "site": "https://www.tamimi.com",
-          "reason": "Region-wide corporate firm, Dubai bar",
+          "handle": "@askthelawdubaiuae",
+          "site": "https://askthelaw.ae",
+          "reason": "Dubai firm of Emirati advocates",
           "speciality": "law firm",
-          "grade": "premium"
+          "grade": "not known"
+        },
+        {
+          "handle": "@raalc_group",
+          "site": "https://www.raalc.ae",
+          "reason": "Dubai law firm, litigation and corporate",
+          "speciality": "law firm",
+          "grade": "not known"
         }
       ],
       "study": {
@@ -1121,7 +1127,7 @@
         "(never another country)."
       ],
       "readOn": "2026-12-21",
-      "signedBy": "marketing-strategist"
+      "signedBy": null
     },
     {
       "category": "legal-services",
@@ -1149,16 +1155,16 @@
           "grade": "not known"
         },
         {
-          "handle": "@bineidadvocates",
-          "site": "https://bineidlawfirmuae.com",
-          "reason": "Offices in Dubai, Sharjah and Ras Al Khaimah",
+          "handle": "@altamimicompany",
+          "site": "https://www.tamimi.com",
+          "reason": "Region-wide corporate firm, Dubai bar",
           "speciality": "law firm",
-          "grade": "not known"
+          "grade": "premium"
         },
         {
-          "handle": "@bsa_law",
-          "site": "https://www.bsabh.com",
-          "reason": "Lists Abu Dhabi, Dubai, Sharjah, RAK offices",
+          "handle": "@galadarilaw",
+          "site": "https://www.galadarilaw.com",
+          "reason": "Dubai firm of advocates and consultants",
           "speciality": "law firm",
           "grade": "premium"
         }
@@ -1194,10 +1200,10 @@
         "guessed. Instagram pages could not be read by our tools, so",
         "posts, counts and dates are not read. Read on 2026-12-21.",
         "Ras Al Khaimah: Aseel did not load and Jamal Al Najar showed",
-        "no handle. NJA lists RAK too."
+        "no handle. Bin Eid and BSA name RAK but refused capture."
       ],
       "readOn": "2026-12-21",
-      "signedBy": "marketing-strategist"
+      "signedBy": null
     },
     {
       "category": "legal-services",
@@ -1211,18 +1217,11 @@
           "grade": "not known"
         },
         {
-          "handle": "@askthelawdubaiuae",
-          "site": "https://askthelaw.ae",
-          "reason": "Dubai firm of Emirati advocates",
+          "handle": "@altamimicompany",
+          "site": "https://www.tamimi.com",
+          "reason": "Region-wide corporate firm, Dubai bar",
           "speciality": "law firm",
-          "grade": "not known"
-        },
-        {
-          "handle": "@bineidadvocates",
-          "site": "https://bineidlawfirmuae.com",
-          "reason": "Offices in Dubai, Sharjah and Ras Al Khaimah",
-          "speciality": "law firm",
-          "grade": "not known"
+          "grade": "premium"
         },
         {
           "handle": "@galadarilaw",
@@ -1235,6 +1234,13 @@
           "handle": "@unitedadvocates",
           "site": "https://united-advocates.com",
           "reason": "Dubai firm, founded 2004 per its site",
+          "speciality": "law firm",
+          "grade": "not known"
+        },
+        {
+          "handle": "@askthelawdubaiuae",
+          "site": "https://askthelaw.ae",
+          "reason": "Dubai firm of Emirati advocates",
           "speciality": "law firm",
           "grade": "not known"
         }
@@ -1273,7 +1279,7 @@
         "allows (never another country)."
       ],
       "readOn": "2026-12-21",
-      "signedBy": "marketing-strategist"
+      "signedBy": null
     }
   ]
 }

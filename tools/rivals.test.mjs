@@ -1,7 +1,7 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
-import { checkRivals } from './lib/rivals.mjs';
+import { checkRivals, awaitingSignOff } from './lib/rivals.mjs';
 
 const NOW = Date.parse('2026-12-14');
 const five = ['a', 'b', 'c', 'd', 'e'].map((h) => ({
@@ -44,9 +44,23 @@ test('a pending entry that holds accounts fails', () => {
   has(file(read({ pending: 'x' })), 'pending but holds accounts');
 });
 
-test('an unsigned or future entry fails', () => {
-  has(file(read({ signedBy: null })), 'signedBy must be');
+test('a wrong signature or a future entry fails', () => {
+  has(file(read({ signedBy: 'someone-else' })), 'signedBy must be');
+  has(file(read({ signedBy: '' })), 'signedBy must be');
   has(file(read({ readOn: '2027-01-01' })), 'in the future');
+});
+
+test('4vx: an unsigned entry passes and is reported as awaiting', () => {
+  const f = file(read({ signedBy: null }));
+  assert.deepEqual(checkRivals(f, NOW), []);
+  assert.deepEqual(awaitingSignOff(f), [
+    'category-rivals cafes: awaiting marketing-strategist sign-off']);
+  assert.deepEqual(awaitingSignOff(file(read())), []);
+});
+
+test('4vx: the stored entries are unsigned, nobody has signed', () => {
+  assert.equal(awaitingSignOff(real).length, 17);
+  assert.ok(real.categories.every((e) => e.signedBy === null));
 });
 
 test('a repeated category and a bad handle fail', () => {

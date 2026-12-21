@@ -88,7 +88,9 @@ function entryProblems(e, root, now) {
   }
   const out = [...where, ...accountProblems(at, accounts),
     ...studyProblems(at, e.study)];
-  if (e.signedBy !== root.signedBy) {
+  // Unsigned is allowed: the strategist's review comes later (4vx).
+  // A signature that is given must be the real signer's.
+  if (e.signedBy !== null && e.signedBy !== root.signedBy) {
     out.push(`${at}: signedBy must be ${root.signedBy}`);
   }
   return [...out, ...freshProblems(at, e, root, now)];
@@ -115,4 +117,13 @@ export function checkRivals(file, now = Date.now()) {
     out.push(...entryProblems(e, file, now));
   }
   return out;
+}
+
+/** Entries read but not yet signed: a notice, never a failure. */
+export function awaitingSignOff(file) {
+  return (file.categories ?? [])
+    .filter((e) => e.pending === undefined && e.signedBy === null)
+    .map((e) => `category-rivals ${e.category}${
+      e.emirate ? ` (${e.emirate})` : ''}: awaiting ${file.signedBy} `
+      + 'sign-off');
 }

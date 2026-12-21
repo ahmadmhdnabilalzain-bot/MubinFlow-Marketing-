@@ -117,8 +117,25 @@ test('4nu every rival, floor site and named reference is required', () => {
   assert.equal(floorSites().length, 47);
   for (const s of floorSites()) assert.ok(ids.includes(s.id), s.id);
   assert.ok(ids.includes('horizonx'));
-  const n = requiredRefs(a.rivals).filter((r) => r.category === 'social');
+  const n = requiredRefs(a.rivals).filter((r) => r.category === 'social'
+    && !r.siteOk);
   assert.equal(n.length, 14);
+});
+
+test('4hl a category account is seen through its own site', () => {
+  const need = [{ id: '@x', category: 'social', siteOk: true }];
+  const e = (o) => ({ ...mini(), id: '@x', ...o });
+  const run1 = (o) => checkVisual({ entries: [e(o)] }, need,
+    { brandM: { rows: [] }, socialM: { rows: [] }, seoM: { rows: [] } },
+    NOW, ALL);
+  assert.deepEqual(run1({ category: 'website', source: 'site' }), []);
+  assert.deepEqual(run1({ category: 'social' }), []);
+  has(run1({ category: 'website', source: 'floor' }), 'need social');
+  has(run1({ category: 'brand', source: 'site' }), 'need social');
+  const rival = [{ id: '@x', category: 'social' }];
+  has(checkVisual({ entries: [e({ category: 'website', source: 'site' })] },
+    rival, { brandM: { rows: [] }, socialM: { rows: [] },
+      seoM: { rows: [] } }, NOW, ALL), 'need social');
 });
 
 const looks = (a, id = 'digital-card-page') => a.matrices.brandM.rows
