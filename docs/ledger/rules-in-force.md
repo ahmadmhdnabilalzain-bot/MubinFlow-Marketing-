@@ -1835,3 +1835,6 @@ LEDGER.md (`node tools/pool.mjs read LEDGER.md`).
 - 4xt: the orbits and knob of "The Core" do not relate to the company, "it looks
   a bit silly" and "not really practical"; "I don't know why the agent didn't
   really think of the company as a tech company...
+- 4xu: for the owner's own site the concepts go to the owner in writing first;
+  no picture, preview or 3D is generated for a concept until the owner names
+  which to make. The owner, acting as the customer, is the judge (4xe).

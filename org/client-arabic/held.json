@@ -8,6 +8,18 @@
   "store: group, then key. English only, never Arabic letters."
  ],
  "lines": {
+  "app-pages": {
+   "problemTitle": [
+    "This page did not load"
+   ],
+   "problemBody": [
+    "Nothing is lost. Try again soon, or tell your manager."
+   ],
+   "maintenanceBody": [
+    "The service will be back in a few minutes. Your work ",
+    "is safe."
+   ]
+  },
   "intake-logo-identity": {
    "q.naming": [
     "Do you want help choosing the business name? If so, say ",
