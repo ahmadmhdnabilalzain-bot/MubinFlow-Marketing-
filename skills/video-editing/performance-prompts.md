@@ -54,6 +54,13 @@ steadies." Cause: "the whistle". End state: "balanced, facing the net".
 - Lock the identity: repeat the same two or three visible features of
   the person in every shot (`holds`), as faces drift after a cut.
 
+## What Meta adds for Muse (official)
+
+Facial acting in close-up needs expression close-ups of the same face in
+the reference sheet; pictures outweigh contradicting words; name each
+held prop and restate changes per shot; split fights and chases into
+short shots. Detail: media-generation `muse-prompting.md`.
+
 ## Which model for which job
 
 - Muse Video 2.0: testimonials, UGC and talking performance at 720p;
