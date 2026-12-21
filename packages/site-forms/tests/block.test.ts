@@ -36,6 +36,11 @@ describe("form block", () => {
     for (const n of ["formId", "lang", "submissionId", "openedAt",
       "consentAt"]) expect(h).toContain(`name="${n}"`);
   });
+  it("holds no script: the site runtime fills the ids and times", () => {
+    for (const lang of ["en", "ar"] as const) {
+      expect(renderBlock(s, lang)).not.toMatch(/<script/i);
+    }
+  });
   it("gives one block for each language the form speaks", () => {
     expect(Object.keys(renderBlocks(s))).toEqual(["en", "ar"]);
     const one = FormSpec.parse(spec({ languages: ["ar"] }));

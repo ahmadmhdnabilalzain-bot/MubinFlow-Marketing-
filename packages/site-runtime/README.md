@@ -107,6 +107,7 @@ listed in `src/web-b/catalogue.ts` (the web block catalogue,
 - `web-b/clip`: `mountClip`, a glTF clip scrubbed by scroll or click.
 - `web-b/explode`: `mountExplode`, named parts that slide apart on scroll.
 - `web-b/fluid`: `mountFluid`, a stable-fluids field under the pointer.
+- `web-b/form`: `siteForm`, fills an enquiry form's ids and times; no script.
 - `web-b/hls`: `mountHls`, an adaptive muted film with a poster floor.
 - `web-b/keys`: `mountKeys`, multi-stop scroll keyframe groups.
 - `web-b/ktx2`: `loadModel`, glTF with KTX2 textures and a fallback.
