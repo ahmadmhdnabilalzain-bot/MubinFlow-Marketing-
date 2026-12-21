@@ -1,5 +1,6 @@
-// The order's progress on the client's home page (LEDGER 4yn): the step
-// in progress, the steps to come, then what is done, newest first. The
+// The order's progress on the client's home page (LEDGER 4yn): two
+// groups, the step in progress with the steps to come, then what is
+// done, newest first. No line joins the two. The
 // words are client lines: one with no gated Arabic yet shows its
 // English, marked as English (4me, 4wa).
 import {
@@ -33,7 +34,7 @@ const when = (l: Locale, at: string) =>
 
 function Open({ href, locale }: { href: string | null; locale: Locale }) {
   return href ? <Link href={href} className={"app-t-label inline-flex "
-    + "min-h-11 w-fit items-center gap-1"}>
+    + "-my-2 min-h-11 w-fit items-center gap-1"}>
     <Words id="timeline.open" locale={locale} />
     <ChevronRight size={16} aria-hidden className="app-dir" />
   </Link> : null;
@@ -46,7 +47,7 @@ function Times({ row, locale }: { row: TimelineRow; locale: Locale }) {
       {when(locale, row.at)}</time>;
   }
   const id = row.step === "brief-amended" ? "changes" : "times";
-  return <details data-testid="timeline-group">
+  return <details data-testid="timeline-group" className="-mb-2">
     <summary className="min-h-11 cursor-pointer py-2">
       <Words id={`timeline.group-${id}`} locale={locale}
         vars={{ n: count(locale, row.times.length),
@@ -80,13 +81,19 @@ function comingSteps(todo: ReturnType<typeof stepsToCome>,
     </span> }));
 }
 
-export function OrderTimeline({ entries, website, pay, locale }: {
+function Heading({ id, locale }: { id: string; locale: Locale }) {
+  return <h3 className="app-t-h3 mb-3">
+    <Words id={id} locale={locale} /></h3>;
+}
+
+export function OrderTimeline({ entries, website, pay, passed, locale }: {
   entries: TimelineEntry[]; website: boolean; pay: boolean;
-  locale: Locale }) {
+  passed?: readonly string[] | undefined; locale: Locale }) {
   const say = (id: string) => marketingClientLine(`timeline.${id}`)[locale];
   const done = groupTimeline(entries).map((r, i) =>
     doneStep(r, i, locale));
-  const todo = comingSteps(stepsToCome(entries, { website, pay }), locale);
+  const todo = comingSteps(
+    stepsToCome(entries, { website, pay, passed }), locale);
   const older = done.slice(SHOWN_DONE);
   const labels = { doneLabel: say("done"), currentLabel: say("now") };
   return <section data-testid="order-timeline">
@@ -94,8 +101,13 @@ export function OrderTimeline({ entries, website, pay, locale }: {
       <Words id="timeline.title" locale={locale} /></h2>
     {entries.length === 0 ? <EmptyState title={say("empty")} />
       : <Card>
+        {todo.length > 0 ? <div className="mb-6">
+          <Heading id="timeline.next" locale={locale} />
+          <Stepper {...labels} steps={todo} />
+        </div> : null}
+        <Heading id="timeline.done" locale={locale} />
         <Stepper {...labels} joined={older.length > 0}
-          steps={[...todo, ...done.slice(0, SHOWN_DONE)]} />
+          steps={done.slice(0, SHOWN_DONE)} />
         {older.length > 0 ? <details>
           <summary data-testid="timeline-all" className={"app-t-label "
             + "min-h-11 cursor-pointer py-3"}>

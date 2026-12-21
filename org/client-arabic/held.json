@@ -397,6 +397,9 @@
    "group-times": [
     "{n} times, last on {date}"
    ],
+   "next": [
+    "Now and next"
+   ],
    "now": [
     "Now"
    ],

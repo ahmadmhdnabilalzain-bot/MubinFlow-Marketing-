@@ -3,6 +3,7 @@
 // record and its time; nothing is typed by hand. Only the kind, the
 // time and a link leave this file, so a cost, an agent, a model, a
 // review note or a refusal in a record can never reach the page.
+import { TIME_ZONE } from "../i18n/config";
 import { splitHeadline } from "./concept-rules";
 import { qualityOf, type BuildBody, type QaBody } from "./job-quality";
 
@@ -90,20 +91,33 @@ const listOf = (d: TimelineDoc, key: string) =>
   ((d.body as Record<string, unknown> | undefined)?.[key] ?? []) as
     Record<string, unknown>[];
 
+const ready = (d: TimelineDoc) =>
+  (d.body as { status?: string } | undefined)?.status === "ready";
+
 const passed = (d: TimelineDoc, key: string) =>
   listOf(d, key).some((p) => p["outcome"] === "passed");
+
+/** The rows a concept's name may come from, the newest set first. A
+ * held set or a concept that did not pass was never shown. */
+function namedRows(r: TimelineRecords) {
+  const latest = (artifact: string) => docsOf(r, artifact).reverse();
+  const shown = (artifact: string, key: string) => latest(artifact)
+    .flatMap((d) => listOf(d, key))
+    .filter((p) => p["outcome"] === "passed");
+  return [
+    ...shown("concept-preview", "previews"),
+    ...shown("card-preview", "cards"),
+    ...latest("concept-cards").filter(ready)
+      .flatMap((d) => listOf(d, "kept")
+        .map((k) => k["filled"] as Record<string, unknown> | undefined))];
+}
 
 /** A concept's name is its headline, from whichever record holds it:
  * the previews, the card pictures or the cards (LEDGER 4yg). */
 function nameOf(r: TimelineRecords, concept: string | undefined):
   Name | undefined {
-  const rows = [
-    ...docsOf(r, "concept-preview").flatMap((d) => listOf(d, "previews")),
-    ...docsOf(r, "card-preview").flatMap((d) => listOf(d, "cards")),
-    ...docsOf(r, "concept-cards").flatMap((d) => listOf(d, "kept")
-      .map((k) => k["filled"] as Record<string, unknown> | undefined))];
-  const row = rows.find((x) => x && [x["concept"], x["card"], x["id"]]
-    .includes(concept));
+  const row = namedRows(r).find((x) => x
+    && [x["concept"], x["card"], x["id"]].includes(concept));
   const head = concept ? row?.["headline"] : undefined;
   if (typeof head !== "string" || head === "") return undefined;
   const { en, ar } = splitHeadline(head);
@@ -121,8 +135,7 @@ function pickFacts(r: TimelineRecords): TimelineFact[] {
  * and their pictures, or the concept previews. */
 function conceptFacts(r: TimelineRecords): TimelineFact[] {
   if (r.order && !r.order.paidAt) return [];
-  const written = docsOf(r, "concept-cards").filter((d) =>
-    (d.body as { status?: string } | undefined)?.status === "ready")
+  const written = docsOf(r, "concept-cards").filter(ready)
     .flatMap((d) => fact("concepts-written", timeOf(r, d, SAVED)));
   const shown = [
     ...docsOf(r, "concept-preview").filter((d) => passed(d, "previews")),
@@ -160,30 +173,37 @@ function buildFacts(r: TimelineRecords): TimelineFact[] {
     ...fact("ready-for-review", readyAt(r))];
 }
 
-/** Every step the records show, one fact for each record. */
+/** Every step the records show, one fact for each record with a date
+ * that can be read: a broken one is left out, never shown or guessed. */
 export function timelineFacts(r: TimelineRecords): TimelineFact[] {
   const live = (r.liveChecks ?? []).filter((c) => c.passed)
     .map((c) => c.at).sort()[0];
-  return [...fact("order-placed", r.order?.createdAt ?? r.openedAt),
+  const all = [...fact("order-placed", r.order?.createdAt ?? r.openedAt),
     ...fact("paid", r.order?.paidAt), ...briefFacts(r),
     ...conceptFacts(r), ...buildFacts(r),
     ...(r.changes ?? []).flatMap((c) => fact("change-asked", c.askedAt)),
     ...(r.approvals ?? []).flatMap((a) => fact("approved", a.at)),
     ...(r.deliveries ?? []).flatMap((d) => fact("delivered", d.at)),
     ...fact("site-live", live)];
+  return all.filter((f) => !Number.isNaN(Date.parse(f.at)));
 }
 
 const rank = (s: TimelineStep) =>
   Object.keys(TIMELINE_STEPS).indexOf(s);
 const dayOnly = (at: string) => at.length === 10;
 
-/** A day-only time sorts after that day's earlier steps. */
+/** The UAE calendar day of a full time, as YYYY-MM-DD. */
+const uaeDay = (at: string) => new Intl.DateTimeFormat("en-CA",
+  { timeZone: TIME_ZONE }).format(Date.parse(at));
+
+/** A day-only time is a UAE day: it sorts from that day's start, and
+ * after the earlier steps of the same day. */
 function sortTime(f: TimelineFact, all: readonly TimelineFact[]) {
   if (!dayOnly(f.at)) return Date.parse(f.at);
   const before = all.filter((x) => !dayOnly(x.at)
-    && x.at.startsWith(f.at) && rank(x.step) < rank(f.step));
-  return Math.max(Date.parse(f.at), ...before.map((x) =>
-    Date.parse(x.at)));
+    && uaeDay(x.at) === f.at && rank(x.step) < rank(f.step));
+  return Math.max(Date.parse(`${f.at}T00:00:00+04:00`),
+    ...before.map((x) => Date.parse(x.at)));
 }
 
 function hrefOf(page: Page | null, job: string | null):

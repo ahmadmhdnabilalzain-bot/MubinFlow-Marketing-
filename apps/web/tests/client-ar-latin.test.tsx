@@ -211,11 +211,18 @@ const DATA = ["MubinFlow", "Cloudflare", "GoDaddy", "WhatsApp", "Instagram",
   "So the plan fits.", "Fresh bread every morning.", "Noor Owner",
   "Bakes", "Dubai", "site.zip", "Your website", "Buy it.", "picture post"
   + " on instagram", "reel on tiktok, 15 seconds"];
+// Held lines are let through inside the timeline's own section only,
+// so "Open" or "Done" in English anywhere else still fails.
+const TIMELINE = /<section data-testid="order-timeline">[\s\S]*?<\/section>/g;
+const dropHeld = (section: string) =>
+  HELD.reduce((s, h) => s.split(h).join(" "), section);
+
 const strip = (html: string) => {
-  let t = html.replace(/<(script|style)[\s\S]*?<\/\1>/g, " ")
+  let t = html.replace(TIMELINE, dropHeld)
+    .replace(/<(script|style)[\s\S]*?<\/\1>/g, " ")
     .replace(/<[^>]*>/g, " ").replace(/&#x27;|&#39;/g, "'")
     .replace(/&amp;/g, "&").replace(/&quot;/g, '"');
-  for (const d of [...HELD, ...DATA]) t = t.split(d).join(" ");
+  for (const d of DATA) t = t.split(d).join(" ");
   return t.replace(/\s+/g, " ");
 };
 const ENGLISH = /[A-Za-z][A-Za-z'-]+(?:[\s,.;:!?-]+[A-Za-z][A-Za-z'-]+)+/g;

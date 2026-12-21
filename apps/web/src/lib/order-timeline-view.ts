@@ -20,8 +20,8 @@ export function groupTimeline(entries: readonly TimelineEntry[]):
   return rows;
 }
 
-/** A step of the website flow (the step ids of the order job, in the
- * worker service's order-steps), the client line of the `order` group
+/** A step of the website flow (the flow's own list, SEQUENCE in
+ * tools/lib/website-state.mjs), the client line of the `order` group
  * that names it, and the timeline step that shows it is done. */
 export const FLOW: readonly { id: string; line: string;
   done: TimelineStep }[] = [
@@ -34,18 +34,40 @@ export const FLOW: readonly { id: string; line: string;
   { id: "website-design", line: "auto", done: "build-started" },
   { id: "website-build", line: "auto", done: "build-finished" },
   { id: "approve", line: "step", done: "approved" },
+  { id: "hosting", line: "step", done: "site-live" },
   { id: "launch", line: "step", done: "site-live" },
 ];
 
+/** Flow steps never listed to the client: the first two are internal,
+ * and the store does not say whether the others apply or are done. */
+export const NOT_LISTED: readonly string[] = ["floor-guidelines",
+  "council-record", "website-concept-pictures",
+  "website-motion-choice", "website-motion"];
+
+/** A new set of concepts was asked for and is not shown yet. */
+function newSetAwaited(entries: readonly TimelineEntry[]) {
+  const first = (step: TimelineStep) =>
+    entries.findIndex((e) => e.step === step);
+  const asked = first("concepts-asked");
+  const shown = first("concepts-shown");
+  return first("concept-picked") < 0 && asked >= 0
+    && (shown < 0 || asked < shown);
+}
+
 /** The steps still to come: those after the furthest one the records
- * show as done. The first is the one in progress. */
+ * show as done. The first is the one in progress. `passed` names flow
+ * steps the records answer that make no timeline entry. */
 export function stepsToCome(entries: readonly TimelineEntry[],
-  o: { website: boolean; pay: boolean }) {
+  o: { website: boolean; pay: boolean;
+    passed?: readonly string[] | undefined }) {
   const done = new Set(entries.map((e) => e.step));
   if (!o.website || done.has("delivered") || done.has("site-live")) {
     return [];
   }
-  const reached = FLOW.reduce((m, s, i) => done.has(s.done) ? i : m, -1);
+  const reached = newSetAwaited(entries)
+    ? FLOW.findIndex((s) => s.id === "concept-preview") - 1
+    : FLOW.reduce((m, s, i) => done.has(s.done)
+      || o.passed?.includes(s.id) ? i : m, -1);
   return FLOW.slice(reached + 1).filter((s) => o.pay
     || s.id !== "payment");
 }

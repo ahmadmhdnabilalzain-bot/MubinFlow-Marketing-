@@ -12,6 +12,7 @@ const CLIENT = "mubinflow-ae-site";
 const STORE = path.resolve(import.meta.dirname, "../../../..",
   "jobs", CLIENT, "order.json.store");
 const SHOTS = process.env["TIMELINE_SHOTS"];
+const TALL = 2600;
 let app: Server;
 let browser: Awaited<ReturnType<typeof chromium.launch>>;
 
@@ -39,8 +40,11 @@ async function home(lang: "en" | "ar", width: number) {
   const box = p.locator('[data-testid="order-timeline"]');
   await box.waitFor({ timeout: 90_000 });
   if (SHOTS) {
+    // tall for the crop, so no fixed bar lies across the card
+    await p.setViewportSize({ width, height: TALL });
     await box.screenshot({ path: path.join(SHOTS,
       `timeline-${lang}-${width}.png`) });
+    await p.setViewportSize({ width, height: 900 });
     await box.evaluate((el: Element) => {
       el.scrollIntoView();
       scrollBy(0, -88);
