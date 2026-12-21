@@ -1832,3 +1832,6 @@ LEDGER.md (`node tools/pool.mjs read LEDGER.md`).
 - 4xs: "I understand the priority if it's gonna be about like some products are
   popping more than the others ... but ignoring them totally, that's not
   priority anymore. This has become a selection.
+- 4xt: the orbits and knob of "The Core" do not relate to the company, "it looks
+  a bit silly" and "not really practical"; "I don't know why the agent didn't
+  really think of the company as a tech company...

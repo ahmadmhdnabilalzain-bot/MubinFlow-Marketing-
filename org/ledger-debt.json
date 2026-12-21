@@ -1324,5 +1324,19 @@
   ],
   "due": "2026-12-22",
   "added": "2026-12-21"
+ },
+ {
+  "id": "4xt",
+  "grade": "partial",
+  "unit": "W-OWN-SITE-3",
+  "plan": [
+   "sector-leader study filed before concepts; each concept names its pattern",
+   "fresh-eyes first-screen check names sector and offer, else refused"
+  ],
+  "files": [
+   "tools/lib/visual-flow-council.mjs"
+  ],
+  "due": "2026-12-22",
+  "added": "2026-12-21"
  }
 ]
