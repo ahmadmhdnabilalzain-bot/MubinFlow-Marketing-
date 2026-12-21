@@ -37,10 +37,10 @@
     "class": "rule",
     "grade": "enforced",
     "evidence": [
-      "tools/pool-audit-full.test.mjs: planted: a knowledge file in no rule fails check 1",
-      "tools/pool-audit-full.test.mjs: planted: a hand-edited copy fails check 2",
-      "tools/pool-cache.test.mjs: a call carries the same bytes and hash cold, warm and after a restart",
-      "tools/knowledge-pool.test.mjs: planted: a changed source makes its copies stale"
+      "tools/pool-audit-full.test.mjs: planted: a knowledge file in no rule",
+      "tools/pool-audit-full.test.mjs: planted: a hand-edited copy",
+      "tools/pool-cache.test.mjs: a call carries the same bytes and hash cold",
+      "tools/knowledge-pool.test.mjs: planted: a changed source makes its"
     ]
   },
   {

@@ -1478,10 +1478,10 @@
    "class": "rule",
    "grade": "enforced",
    "evidence": [
-    "packages/host-prod/tests/owner-site.test.ts: 4cg: refuses a client's walk while the build runs",
-    "packages/host-prod/tests/owner-site.test.ts: 4cg: a missing or misspelt flag keeps client work shut",
-    "packages/host-prod/tests/owner-site.test.ts: 4cg: the real gate file shuts client work today",
-    "tools/rules-u05.test.mjs: 4cg: no client other than client zero has a committed job"
+    "packages/host-prod/tests/owner-site.test.ts: 4cg: refuses a client's",
+    "packages/host-prod/tests/owner-site.test.ts: 4cg: a missing or misspelt",
+    "packages/host-prod/tests/owner-site.test.ts: 4cg: the real gate file",
+    "tools/rules-u05.test.mjs: 4cg: no client other than client zero has a"
    ]
   },
   {

@@ -1369,7 +1369,7 @@
   "evidence": [
    "apps/web/tests/client-api.test.ts: every endpoint, with a bearer token",
    "apps/web/tests/client-api.test.ts: one client never reads another's",
-   "tools/check-product-names.test.mjs: planted: Marketing not live, next, or its Start to Contact (4sx)"
+   "tools/check-product-names.test.mjs: planted: Marketing not live, next"
   ]
  },
  {
@@ -1478,9 +1478,9 @@
   "class": "rule",
   "grade": "enforced",
   "evidence": [
-   "tools/approval-flow.test.mjs: 4rd: a seat with no say, no reason, or a client step is refused",
-   "tools/website-flow.test.mjs: 4rd: after two returns the seat above decides, never a person",
-   "tools/visual-flow-make.test.mjs: 4rd: after two returns the seat above signs; no person is asked"
+   "tools/approval-flow.test.mjs: 4rd: a seat with no say, no reason, or a",
+   "tools/website-flow.test.mjs: 4rd: after two returns the seat above",
+   "tools/visual-flow-make.test.mjs: 4rd: after two returns the seat above"
   ]
  },
  {
@@ -1639,7 +1639,7 @@
   "class": "rule",
   "grade": "enforced",
   "evidence": [
-   "tools/done-gate.test.mjs: done with open gaps is a problem; not done may have gaps",
+   "tools/done-gate.test.mjs: done with open gaps is a problem; not done may",
    "tools/done-gate.test.mjs: a failing count in a done record is a problem",
    "tools/done-gate.test.mjs: check output from another day is a problem"
   ]
@@ -1717,9 +1717,12 @@
  {
   "id": "4sf",
   "class": "rule",
-  "grade": "partial",
-  "evidence": [],
-  "why": "register: 4 of 10 items are code with a planted fault"
+  "grade": "enforced",
+  "evidence": [
+   "tools/check-ui-bans.test.mjs: hand-drawn SVG over 28 px fails; a 24 px",
+   "tools/check-ui-bans-more.test.mjs: every gate from the 200 has a",
+   "tools/rules-register.test.mjs: the register file is current"
+  ]
  },
  {
   "id": "4sg",
@@ -1755,10 +1758,10 @@
   "grade": "enforced",
   "evidence": [
    "tools/model-door.test.mjs: planted: a missing pack refuses the call",
-   "tools/model-door.test.mjs: the scan finds no call site that bypasses the door",
+   "tools/model-door.test.mjs: the scan finds no call site that bypasses the",
    "tools/model-door.test.mjs: planted: a raw call to a model host is named",
-   "tools/model-door.test.mjs: a call files its agent, pack hashes and rules version",
-   "tools/model-door.test.mjs: a call with no roster role is refused, unsent and logged"
+   "tools/model-door.test.mjs: a call files its agent, pack hashes and rules",
+   "tools/model-door.test.mjs: a call with no roster role is refused, unsent"
   ]
  },
  {
@@ -1805,8 +1808,8 @@
   "supersededPart": "the 30-session count (now 6 at once)",
   "evidence": [
    "tools/rival-gaps.test.mjs: the gate refuses a service with an open row",
-   "tools/rival-gaps.test.mjs: planted: one open row blocks an otherwise closed service",
-   "tools/rival-gaps.test.mjs: planted: closed without proof, or with a missing file"
+   "tools/rival-gaps.test.mjs: planted: one open row blocks an otherwise",
+   "tools/rival-gaps.test.mjs: planted: closed without proof, or with a"
   ]
  },
  {
@@ -1821,9 +1824,9 @@
   "class": "rule",
   "grade": "enforced",
   "evidence": [
-   "tools/done-gate.test.mjs: visual needs uiBans and doorTrace with a rules version",
-   "tools/done-gate.test.mjs: visual cannot be done while the ui-bans tool is absent",
-   "tools/check-ui-bans.test.mjs: ratchet: a new breach fails, an old one passes"
+   "tools/done-gate.test.mjs: visual needs uiBans and doorTrace with a rules",
+   "tools/done-gate.test.mjs: visual cannot be done while the ui-bans tool",
+   "tools/check-ui-bans.test.mjs: ratchet: a new breach fails, an old one"
   ]
  },
  {
@@ -1845,9 +1848,9 @@
   "class": "rule",
   "grade": "enforced",
   "evidence": [
-   "tools/check-product-names.test.mjs: planted: Marketing not live, next, or its Start to Contact (4sx)",
+   "tools/check-product-names.test.mjs: planted: Marketing not live, next",
    "tools/check-product-names.test.mjs: planted: \"MubinFlow for X\"",
-   "tools/check-product-names.test.mjs: the repository itself has no product-name fault"
+   "tools/check-product-names.test.mjs: the repository itself has no"
   ]
  },
  {
@@ -1947,8 +1950,8 @@
   "class": "rule",
   "grade": "enforced",
   "evidence": [
-   "tools/rival-gaps.test.mjs: 4ti: no assistant or Figma app row is open or building",
-   "tools/rival-gaps.test.mjs: planted 4ti: an open app row fails; the exception passes"
+   "tools/rival-gaps.test.mjs: 4ti: no assistant or Figma app row is open or",
+   "tools/rival-gaps.test.mjs: planted 4ti: an open app row fails; the"
   ]
  },
  {
@@ -2055,9 +2058,9 @@
   "grade": "enforced",
   "evidence": [
    "tools/knowledge-pool.test.mjs: map levels: services, segments, files",
-   "tools/knowledge-pool.test.mjs: every service has the six segments, each with an entry",
-   "tools/knowledge-pool.test.mjs: planted: a file in two segments of a service fails",
-   "tools/knowledge-pool.test.mjs: planted: a copy that differs, or is missing, fails"
+   "tools/knowledge-pool.test.mjs: every service has the six segments, each",
+   "tools/knowledge-pool.test.mjs: planted: a file in two segments of a",
+   "tools/knowledge-pool.test.mjs: planted: a copy that differs, or is"
   ],
   "note": "Pool split by service (4rw)."
  },
