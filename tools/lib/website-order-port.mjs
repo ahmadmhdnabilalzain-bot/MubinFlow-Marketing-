@@ -23,13 +23,38 @@ export function jobNumberOf(file, id) {
 }
 const readJson = (f) => JSON.parse(fs.readFileSync(f, 'utf8'));
 
-/** The product a step needs that nothing else makes: its artifact, or
- * null when the order holds it. */
+/** The products a step needs that nothing else makes, in order: those
+ * the order does not hold yet. The copy comes after the brand sheet it
+ * needs; the build's documents are made before the design. */
+const SITE = ['website-brief', 'measurement-plan', 'arabic-brand-sheet',
+  'website-copy'];
+const missing = (o) => SITE.filter((a) => !o.signed?.includes(a));
 const PRE = {
-  'council-record': (o) => (o.businessRead ? null : 'business-read'),
-  'website-design': (o) => (o.signed?.includes('website-copy') ? null
-    : 'website-copy'),
+  'council-record': (o) => (o.businessRead ? [] : ['business-read']),
+  'website-design': missing,
+  'website-build': missing,
 };
+
+/** Makes each missing product once, by the flow's own `make`. A wait
+ * (held review, client approval) stops the step cleanly; the others are
+ * still made where their needs stand. */
+async function makePre(flow, file, step, jobNumber) {
+  const stops = [];
+  for (const pre of PRE[step]?.(readJson(file)) ?? []) {
+    process.exitCode = 0;
+    await flow.main(['make', file, pre, '--job-number', jobNumber]);
+    const wait = readJson(file).waits?.[pre];
+    if (wait) stops.push({ code: 'not-connected', message:
+      `${pre}: ${wait}` });
+    else if (process.exitCode) stops.push({ code: 'failed',
+      message: `${pre} was refused by the flow` });
+  }
+  process.exitCode = 0;
+  if (stops.length === 0) return null;
+  const failed = stops.find((s) => s.code === 'failed');
+  return { ok: false, code: failed ? 'failed' : 'not-connected',
+    message: stops.map((s) => s.message).join(' | ') };
+}
 
 const ARGV = {
   'council-record': (f) => ['council', f],
@@ -84,15 +109,9 @@ export function websiteOrderPort(client, files, flow, dry = false,
       const jobNumber = jobNumberOf(files[id], id);
       // what a step reads is made first, once, by the flow's own `make`
       // (the seats' runner): the business read before the council
-      // (WL-5), the signed copy before the design (WL-16)
-      const pre = PRE[step]?.(readJson(files[id]));
-      if (pre) {
-        process.exitCode = 0;
-        await flow.main(['make', files[id], pre, '--job-number',
-          jobNumber]);
-        if (process.exitCode) return { ok: false, code: 'failed',
-          message: `${pre} was refused by the flow` };
-      }
+      // (WL-5), the signed website documents before the design (WL-16)
+      const stop = await makePre(flow, files[id], step, jobNumber);
+      if (stop) return stop;
       if (BOUND.includes(step)) return runBound(step, { file: files[id],
         flow, makers, jobNumber });
       const argv = ARGV[step]?.(files[id], jobNumber);
