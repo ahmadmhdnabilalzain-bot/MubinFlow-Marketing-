@@ -1,0 +1,29 @@
+// LEDGER 4ya: when the order's suite record holds no coming or next
+// product (a site that shows only its live products), no concept
+// carries a roadmap, a "coming soon" mark or a "+N more" count. Pure.
+const list = (v) => (Array.isArray(v) ? v : []);
+const text = (v) => {
+  if (typeof v === 'string') return v;
+  if (Array.isArray(v)) return v.map(text).join('\n');
+  if (v && typeof v === 'object') return Object.values(v).map(text)
+    .join('\n');
+  return '';
+};
+const LATER = /coming[- ]soon|roadmap|\bnext up\b|\+\s*\d+\s+(?:more|further)/i;
+const NOT_SAID = /\b(no|not|never|without|nothing|none)\b/i;
+
+/** True when the record shows only live products. */
+export const liveOnly = (suite) => !!suite && list(suite.live).length > 0
+  && list(suite.next).length === 0 && list(suite.coming).length === 0
+  && suite.comingCount === undefined;
+
+/** The sentences of a concept that show a later product, unnegated. */
+export function liveOnlyFaults(c, suite) {
+  if (!liveOnly(suite)) return [];
+  const body = text({ ...c, corrections: undefined, distinct: undefined,
+    rejectedWhy: undefined });
+  return [...new Set(body.split(/(?<=[.;\n])\s*/)
+    .filter((s) => LATER.test(s) && !NOT_SAID.test(s))
+    .map((s) => `concept ${c.id}: the site shows only its live products `
+      + `and this line shows more ("${s.trim().slice(0, 80)}") (4ya)`))];
+}

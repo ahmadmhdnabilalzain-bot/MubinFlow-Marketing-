@@ -6,6 +6,7 @@
 import fs from 'node:fs';
 import { briefItemsOf, coverageFaults } from './brief-coverage.mjs';
 import { patternFaults } from './fresh-eyes.mjs';
+import { liveOnlyFaults } from './live-only.mjs';
 import { wholeOfferFaults } from './concept-whole-offer.mjs';
 import { keptProblems, docProblems } from './make-concept.mjs';
 import { producedFaults } from './make-facts.mjs';
@@ -67,6 +68,11 @@ export function coverageGate(order, body) {
   return approvedOf(body).flatMap((c) => coverageFaults(c, items));
 }
 
+/** Live products only (4ya): no roadmap or coming-soon line when the
+ * order's suite record holds nothing but live products. */
+export const liveOnlyGate = (order, body) => approvedOf(body).flatMap(
+  (c) => liveOnlyFaults(c, suiteRecordOf(order)));
+
 /** The sector patterns (4xt): each concept names one the CD's study of
  * the client's sector leaders recorded on the order. */
 export const patternGate = (order, body) => approvedOf(body).flatMap(
@@ -86,5 +92,5 @@ export function conceptGateFaults(m, order, body, kept) {
     ...elementAskFaults(approvedOf(body), order),
     ...conceptDistinctFaults(order, body),
     ...wholeOfferGate(order, body), ...coverageGate(order, body),
-    ...patternGate(order, body)];
+    ...patternGate(order, body), ...liveOnlyGate(order, body)];
 }

@@ -3,6 +3,7 @@
 // study and the business read, as one fenced block of data. The same
 // text goes to the maker and to the creative director's review.
 import fs from 'node:fs';
+import { liveOnly } from './live-only.mjs';
 import path from 'node:path';
 import { amendmentsText } from './visual-flow-amend.mjs';
 import { suiteRecordOf } from './visual-flow-council.mjs';
@@ -37,12 +38,17 @@ function talkOf(i, intakeFile) {
 
 /** The suite record as a line of the context: the only source of exact
  * product names and statuses (am-16). */
+export const LIVE_ONLY_LINE = 'The site shows only the products the record '
+  + 'lists as live (LEDGER 4ya): no roadmap, no "coming soon" mark and '
+  + 'no count of further products on any page, concept or picture.\n';
+
 function suiteLine(order) {
   let r;
   try { r = suiteRecordOf(order); } catch { r = undefined; }
   return 'Suite record (the ONLY source of exact product names and '
     + 'statuses; the client\'s words below are history, never copied as '
-    + `names): ${r ? JSON.stringify(r) : 'none recorded'}\n`;
+    + `names): ${r ? JSON.stringify(r) : 'none recorded'}\n${
+      liveOnly(r) ? LIVE_ONLY_LINE : ''}`;
 }
 
 /** The sector patterns the concept gate checks against (LEDGER 4xt,

@@ -592,6 +592,49 @@
           "name": "The word AI: a product page may say AI (and its Arabic) only where it states that the product integrates with AI tools; everywhere else on the site the word is smart, and AI never describes our agency's own work to clients (LEDGER 4to, 4kl)"
         }
       ]
+    },
+    {
+      "date": "2026-12-21",
+      "by": "MubinFlow owner",
+      "said": "i have an idea. lets remove all coming soon products and keep only the live ones",
+      "changes": [
+        {
+          "kind": "product",
+          "action": "remove",
+          "name": "MubinFlow - Projects Management"
+        },
+        {
+          "kind": "product",
+          "action": "remove",
+          "name": "MubinFlow - Legal"
+        },
+        {
+          "kind": "product",
+          "action": "remove",
+          "name": "MubinFlow - F&B"
+        },
+        {
+          "kind": "product",
+          "action": "remove",
+          "name": "MubinFlow - Event Management"
+        },
+        {
+          "kind": "product",
+          "action": "remove",
+          "name": "MubinFlow - Facilities Management"
+        },
+        {
+          "kind": "product",
+          "action": "remove",
+          "name": "MubinFlow - Factories"
+        },
+        {
+          "kind": "brand",
+          "action": "change",
+          "name": "guidelines",
+          "to": "The site shows only the two live products, MubinFlow - Insurance Brokers and MubinFlow - Marketing. No roadmap, no coming-soon mark and no count of further products appears on any page, concept or picture (LEDGER 4ya)."
+        }
+      ]
     }
   ],
   "spend": {
