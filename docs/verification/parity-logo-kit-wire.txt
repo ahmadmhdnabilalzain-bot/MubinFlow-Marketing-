@@ -1,0 +1,361 @@
+Proof: parity-logo-kit-wire (free, no paid call, no real order)
+Date: 2026-12-21
+
+What was run: one fake-door logo order through the step loop,
+  node --import tsx tools/logo-live-run.mjs --dry --out <dir>
+The order's "kit" step ran through the maker in tools/lib/logo-run.mjs,
+which calls makeKit (tools/lib/logo-kit.mjs). The step ended
+"L1:kit:done". The order then stopped at its kit gates on logo-ban
+faults that were already there (ban-105 / ban-146 / ban-33 / ban-74 and
+others); that stop is the existing, tolerated outcome of
+tools/logo-live-run.test.mjs and is not part of this slice.
+
+Change: the logo files of the order's kit (under logo/) now come from
+buildKitFull (packages/brand-kit/src/kit-extra.ts), not buildKit; the
+tool host's brand_kit part (packages/host-prod/src/kit-part.ts,
+build.ts) builds the same full kit, async, with the same KitRefused
+refusals. writeKit already takes a FullKit (FullKit extends Kit), so
+the written kit and the zip hold every folder the file matrix lists.
+
+Kit files of the order, by folder (287 files in all):
+    40  logo/webp
+    40  logo/png
+    40  logo/jpg
+    22  logo/social
+    21  logo/app
+    20  logo/svg
+    20  logo/pdf
+    20  logo/eps
+    11  logo/icons
+     9  logo/signage
+     5  logo/print
+     3  logo/licences
+     2  logo/notes
+     1  logo/type.json
+     1  logo/tokens.json
+     1  logo/tokens.css
+     1  logo/route-lockup.svg
+     1  logo/mark-colour.eps
+     1  logo/guide.html
+     1  logo/colours.json
+
+Signage files in the kit (the matrix row "signage"):
+  logo/signage/zaytoon-cafe-a-frame.pdf
+  logo/signage/zaytoon-cafe-a-frame.svg
+  logo/signage/zaytoon-cafe-door-vinyl.pdf
+  logo/signage/zaytoon-cafe-door-vinyl.svg
+  logo/signage/zaytoon-cafe-fascia.pdf
+  logo/signage/zaytoon-cafe-fascia.svg
+  logo/signage/zaytoon-cafe-signage-notes.md
+  logo/signage/zaytoon-cafe-van-side.pdf
+  logo/signage/zaytoon-cafe-van-side.svg
+
+Matrix folders present under logo/: eps, jpg, webp, icons, app, social,
+signage, print (vector print files; the X3/X4 PDFs are listed pending
+in the logo manifest when Ghostscript or a CMYK profile is missing),
+notes. Tests that fail without the change:
+  packages/host-prod/tests/parts.test.ts  "keeps the full kit"
+  tools/logo-kit.test.mjs  "the logo order kit is the full kit"
+  tools/logo-live-run.test.mjs  (kit folders eps/jpg/webp/icons/
+    notes/signage must hold files after the order's kit step)
+
+Gap rows in org/rival-gaps/logo.json (none changed here):
+- logo.marrow.red.cap-signage (closed-with-proof): signage now reaches
+  a real logo order's kit (logo/signage/), so its "an order reaches
+  it" claim now holds through the order flow, not only buildKitFull.
+- logo.looka.com.work, logo.brandmark.io.work, logo.brandcrowd.com.work
+  (exception): EPS logo files and social profile pictures and covers
+  are now in a real order's kit too (logo/eps, logo/social). Rows left
+  as they are; the lead decides on them.
+- logo.looka.com.cap-mockups and logo.skyne.com.cap-packaging (open):
+  other workers' units. They reach an order only once their files are
+  added to buildKitFull, which every order now builds.
+
+Full file list of the order's kit:
+  card/1-ar.html
+  card/1-en.html
+  data-sheet.json
+  deck/deck-ar.pptx
+  deck/deck-en.pptx
+  letterhead/letterhead-ar.docx
+  letterhead/letterhead-en.docx
+  logo/app/android/ic_launcher.xml
+  logo/app/android/ic_launcher_background-432.png
+  logo/app/android/ic_launcher_background.svg
+  logo/app/android/ic_launcher_foreground-432.png
+  logo/app/android/ic_launcher_foreground.svg
+  logo/app/android/ic_launcher_monochrome-432.png
+  logo/app/android/ic_launcher_monochrome.svg
+  logo/app/ios/AppIcon-1024.png
+  logo/app/ios/AppIcon-120.png
+  logo/app/ios/AppIcon-152.png
+  logo/app/ios/AppIcon-167.png
+  logo/app/ios/AppIcon-180.png
+  logo/app/ios/AppIcon-20.png
+  logo/app/ios/AppIcon-29.png
+  logo/app/ios/AppIcon-40.png
+  logo/app/ios/AppIcon-58.png
+  logo/app/ios/AppIcon-60.png
+  logo/app/ios/AppIcon-80.png
+  logo/app/ios/AppIcon-87.png
+  logo/app/ios/icon-composer/background.svg
+  logo/app/ios/icon-composer/foreground.svg
+  logo/colours.json
+  logo/eps/zaytoon-cafe-arabic-black.eps
+  logo/eps/zaytoon-cafe-arabic-colour.eps
+  logo/eps/zaytoon-cafe-arabic-one-colour.eps
+  logo/eps/zaytoon-cafe-arabic-reversed.eps
+  logo/eps/zaytoon-cafe-bilingual-black.eps
+  logo/eps/zaytoon-cafe-bilingual-colour.eps
+  logo/eps/zaytoon-cafe-bilingual-one-colour.eps
+  logo/eps/zaytoon-cafe-bilingual-reversed.eps
+  logo/eps/zaytoon-cafe-horizontal-black.eps
+  logo/eps/zaytoon-cafe-horizontal-colour.eps
+  logo/eps/zaytoon-cafe-horizontal-one-colour.eps
+  logo/eps/zaytoon-cafe-horizontal-reversed.eps
+  logo/eps/zaytoon-cafe-mark-black.eps
+  logo/eps/zaytoon-cafe-mark-colour.eps
+  logo/eps/zaytoon-cafe-mark-one-colour.eps
+  logo/eps/zaytoon-cafe-mark-reversed.eps
+  logo/eps/zaytoon-cafe-stacked-black.eps
+  logo/eps/zaytoon-cafe-stacked-colour.eps
+  logo/eps/zaytoon-cafe-stacked-one-colour.eps
+  logo/eps/zaytoon-cafe-stacked-reversed.eps
+  logo/guide.html
+  logo/icons/apple-touch-icon-180.png
+  logo/icons/favicon-16.png
+  logo/icons/favicon-32.png
+  logo/icons/favicon-48.png
+  logo/icons/favicon.ico
+  logo/icons/favicon.svg
+  logo/icons/head.html
+  logo/icons/icon-192.png
+  logo/icons/icon-512.png
+  logo/icons/icon-maskable-512.png
+  logo/icons/site.webmanifest
+  logo/jpg/zaytoon-cafe-arabic-black-1200.jpg
+  logo/jpg/zaytoon-cafe-arabic-black-600.jpg
+  logo/jpg/zaytoon-cafe-arabic-colour-1200.jpg
+  logo/jpg/zaytoon-cafe-arabic-colour-600.jpg
+  logo/jpg/zaytoon-cafe-arabic-one-colour-1200.jpg
+  logo/jpg/zaytoon-cafe-arabic-one-colour-600.jpg
+  logo/jpg/zaytoon-cafe-arabic-reversed-1200.jpg
+  logo/jpg/zaytoon-cafe-arabic-reversed-600.jpg
+  logo/jpg/zaytoon-cafe-bilingual-black-1200.jpg
+  logo/jpg/zaytoon-cafe-bilingual-black-600.jpg
+  logo/jpg/zaytoon-cafe-bilingual-colour-1200.jpg
+  logo/jpg/zaytoon-cafe-bilingual-colour-600.jpg
+  logo/jpg/zaytoon-cafe-bilingual-one-colour-1200.jpg
+  logo/jpg/zaytoon-cafe-bilingual-one-colour-600.jpg
+  logo/jpg/zaytoon-cafe-bilingual-reversed-1200.jpg
+  logo/jpg/zaytoon-cafe-bilingual-reversed-600.jpg
+  logo/jpg/zaytoon-cafe-horizontal-black-1200.jpg
+  logo/jpg/zaytoon-cafe-horizontal-black-600.jpg
+  logo/jpg/zaytoon-cafe-horizontal-colour-1200.jpg
+  logo/jpg/zaytoon-cafe-horizontal-colour-600.jpg
+  logo/jpg/zaytoon-cafe-horizontal-one-colour-1200.jpg
+  logo/jpg/zaytoon-cafe-horizontal-one-colour-600.jpg
+  logo/jpg/zaytoon-cafe-horizontal-reversed-1200.jpg
+  logo/jpg/zaytoon-cafe-horizontal-reversed-600.jpg
+  logo/jpg/zaytoon-cafe-mark-black-1200.jpg
+  logo/jpg/zaytoon-cafe-mark-black-600.jpg
+  logo/jpg/zaytoon-cafe-mark-colour-1200.jpg
+  logo/jpg/zaytoon-cafe-mark-colour-600.jpg
+  logo/jpg/zaytoon-cafe-mark-one-colour-1200.jpg
+  logo/jpg/zaytoon-cafe-mark-one-colour-600.jpg
+  logo/jpg/zaytoon-cafe-mark-reversed-1200.jpg
+  logo/jpg/zaytoon-cafe-mark-reversed-600.jpg
+  logo/jpg/zaytoon-cafe-stacked-black-1200.jpg
+  logo/jpg/zaytoon-cafe-stacked-black-600.jpg
+  logo/jpg/zaytoon-cafe-stacked-colour-1200.jpg
+  logo/jpg/zaytoon-cafe-stacked-colour-600.jpg
+  logo/jpg/zaytoon-cafe-stacked-one-colour-1200.jpg
+  logo/jpg/zaytoon-cafe-stacked-one-colour-600.jpg
+  logo/jpg/zaytoon-cafe-stacked-reversed-1200.jpg
+  logo/jpg/zaytoon-cafe-stacked-reversed-600.jpg
+  logo/licences/Inter-OFL.txt
+  logo/licences/NotoSansArabic-OFL.txt
+  logo/licences/fonts.json
+  logo/mark-colour.eps
+  logo/notes/file-matrix.md
+  logo/notes/hand-over.md
+  logo/pdf/zaytoon-cafe-arabic-black.pdf
+  logo/pdf/zaytoon-cafe-arabic-colour.pdf
+  logo/pdf/zaytoon-cafe-arabic-one-colour.pdf
+  logo/pdf/zaytoon-cafe-arabic-reversed.pdf
+  logo/pdf/zaytoon-cafe-bilingual-black.pdf
+  logo/pdf/zaytoon-cafe-bilingual-colour.pdf
+  logo/pdf/zaytoon-cafe-bilingual-one-colour.pdf
+  logo/pdf/zaytoon-cafe-bilingual-reversed.pdf
+  logo/pdf/zaytoon-cafe-horizontal-black.pdf
+  logo/pdf/zaytoon-cafe-horizontal-colour.pdf
+  logo/pdf/zaytoon-cafe-horizontal-one-colour.pdf
+  logo/pdf/zaytoon-cafe-horizontal-reversed.pdf
+  logo/pdf/zaytoon-cafe-mark-black.pdf
+  logo/pdf/zaytoon-cafe-mark-colour.pdf
+  logo/pdf/zaytoon-cafe-mark-one-colour.pdf
+  logo/pdf/zaytoon-cafe-mark-reversed.pdf
+  logo/pdf/zaytoon-cafe-stacked-black.pdf
+  logo/pdf/zaytoon-cafe-stacked-colour.pdf
+  logo/pdf/zaytoon-cafe-stacked-one-colour.pdf
+  logo/pdf/zaytoon-cafe-stacked-reversed.pdf
+  logo/png/zaytoon-cafe-arabic-black-256-ground.png
+  logo/png/zaytoon-cafe-arabic-black-256.png
+  logo/png/zaytoon-cafe-arabic-colour-256-ground.png
+  logo/png/zaytoon-cafe-arabic-colour-256.png
+  logo/png/zaytoon-cafe-arabic-one-colour-256-ground.png
+  logo/png/zaytoon-cafe-arabic-one-colour-256.png
+  logo/png/zaytoon-cafe-arabic-reversed-256-ground.png
+  logo/png/zaytoon-cafe-arabic-reversed-256.png
+  logo/png/zaytoon-cafe-bilingual-black-256-ground.png
+  logo/png/zaytoon-cafe-bilingual-black-256.png
+  logo/png/zaytoon-cafe-bilingual-colour-256-ground.png
+  logo/png/zaytoon-cafe-bilingual-colour-256.png
+  logo/png/zaytoon-cafe-bilingual-one-colour-256-ground.png
+  logo/png/zaytoon-cafe-bilingual-one-colour-256.png
+  logo/png/zaytoon-cafe-bilingual-reversed-256-ground.png
+  logo/png/zaytoon-cafe-bilingual-reversed-256.png
+  logo/png/zaytoon-cafe-horizontal-black-256-ground.png
+  logo/png/zaytoon-cafe-horizontal-black-256.png
+  logo/png/zaytoon-cafe-horizontal-colour-256-ground.png
+  logo/png/zaytoon-cafe-horizontal-colour-256.png
+  logo/png/zaytoon-cafe-horizontal-one-colour-256-ground.png
+  logo/png/zaytoon-cafe-horizontal-one-colour-256.png
+  logo/png/zaytoon-cafe-horizontal-reversed-256-ground.png
+  logo/png/zaytoon-cafe-horizontal-reversed-256.png
+  logo/png/zaytoon-cafe-mark-black-256-ground.png
+  logo/png/zaytoon-cafe-mark-black-256.png
+  logo/png/zaytoon-cafe-mark-colour-256-ground.png
+  logo/png/zaytoon-cafe-mark-colour-256.png
+  logo/png/zaytoon-cafe-mark-one-colour-256-ground.png
+  logo/png/zaytoon-cafe-mark-one-colour-256.png
+  logo/png/zaytoon-cafe-mark-reversed-256-ground.png
+  logo/png/zaytoon-cafe-mark-reversed-256.png
+  logo/png/zaytoon-cafe-stacked-black-256-ground.png
+  logo/png/zaytoon-cafe-stacked-black-256.png
+  logo/png/zaytoon-cafe-stacked-colour-256-ground.png
+  logo/png/zaytoon-cafe-stacked-colour-256.png
+  logo/png/zaytoon-cafe-stacked-one-colour-256-ground.png
+  logo/png/zaytoon-cafe-stacked-one-colour-256.png
+  logo/png/zaytoon-cafe-stacked-reversed-256-ground.png
+  logo/png/zaytoon-cafe-stacked-reversed-256.png
+  logo/print/zaytoon-cafe-arabic-vector.pdf
+  logo/print/zaytoon-cafe-bilingual-vector.pdf
+  logo/print/zaytoon-cafe-horizontal-vector.pdf
+  logo/print/zaytoon-cafe-mark-vector.pdf
+  logo/print/zaytoon-cafe-stacked-vector.pdf
+  logo/route-lockup.svg
+  logo/signage/zaytoon-cafe-a-frame.pdf
+  logo/signage/zaytoon-cafe-a-frame.svg
+  logo/signage/zaytoon-cafe-door-vinyl.pdf
+  logo/signage/zaytoon-cafe-door-vinyl.svg
+  logo/signage/zaytoon-cafe-fascia.pdf
+  logo/signage/zaytoon-cafe-fascia.svg
+  logo/signage/zaytoon-cafe-signage-notes.md
+  logo/signage/zaytoon-cafe-van-side.pdf
+  logo/signage/zaytoon-cafe-van-side.svg
+  logo/social/zaytoon-cafe-facebook-320-dark.png
+  logo/social/zaytoon-cafe-facebook-320-light.png
+  logo/social/zaytoon-cafe-facebook-cover-820x312-dark.png
+  logo/social/zaytoon-cafe-facebook-cover-820x312-light.png
+  logo/social/zaytoon-cafe-google-business-720-dark.png
+  logo/social/zaytoon-cafe-google-business-720-light.png
+  logo/social/zaytoon-cafe-instagram-1080-dark.png
+  logo/social/zaytoon-cafe-instagram-1080-light.png
+  logo/social/zaytoon-cafe-linkedin-400-dark.png
+  logo/social/zaytoon-cafe-linkedin-400-light.png
+  logo/social/zaytoon-cafe-linkedin-cover-1584x396-dark.png
+  logo/social/zaytoon-cafe-linkedin-cover-1584x396-light.png
+  logo/social/zaytoon-cafe-video-background-1920x1080-dark.png
+  logo/social/zaytoon-cafe-video-background-1920x1080-light.png
+  logo/social/zaytoon-cafe-x-400-dark.png
+  logo/social/zaytoon-cafe-x-400-light.png
+  logo/social/zaytoon-cafe-x-header-1500x500-dark.png
+  logo/social/zaytoon-cafe-x-header-1500x500-light.png
+  logo/social/zaytoon-cafe-youtube-196-dark.png
+  logo/social/zaytoon-cafe-youtube-196-light.png
+  logo/social/zaytoon-cafe-youtube-banner-2560x1440-dark.png
+  logo/social/zaytoon-cafe-youtube-banner-2560x1440-light.png
+  logo/svg/zaytoon-cafe-arabic-black.svg
+  logo/svg/zaytoon-cafe-arabic-colour.svg
+  logo/svg/zaytoon-cafe-arabic-one-colour.svg
+  logo/svg/zaytoon-cafe-arabic-reversed.svg
+  logo/svg/zaytoon-cafe-bilingual-black.svg
+  logo/svg/zaytoon-cafe-bilingual-colour.svg
+  logo/svg/zaytoon-cafe-bilingual-one-colour.svg
+  logo/svg/zaytoon-cafe-bilingual-reversed.svg
+  logo/svg/zaytoon-cafe-horizontal-black.svg
+  logo/svg/zaytoon-cafe-horizontal-colour.svg
+  logo/svg/zaytoon-cafe-horizontal-one-colour.svg
+  logo/svg/zaytoon-cafe-horizontal-reversed.svg
+  logo/svg/zaytoon-cafe-mark-black.svg
+  logo/svg/zaytoon-cafe-mark-colour.svg
+  logo/svg/zaytoon-cafe-mark-one-colour.svg
+  logo/svg/zaytoon-cafe-mark-reversed.svg
+  logo/svg/zaytoon-cafe-stacked-black.svg
+  logo/svg/zaytoon-cafe-stacked-colour.svg
+  logo/svg/zaytoon-cafe-stacked-one-colour.svg
+  logo/svg/zaytoon-cafe-stacked-reversed.svg
+  logo/tokens.css
+  logo/tokens.json
+  logo/type.json
+  logo/webp/zaytoon-cafe-arabic-black-400.webp
+  logo/webp/zaytoon-cafe-arabic-black-800.webp
+  logo/webp/zaytoon-cafe-arabic-colour-400.webp
+  logo/webp/zaytoon-cafe-arabic-colour-800.webp
+  logo/webp/zaytoon-cafe-arabic-one-colour-400.webp
+  logo/webp/zaytoon-cafe-arabic-one-colour-800.webp
+  logo/webp/zaytoon-cafe-arabic-reversed-400.webp
+  logo/webp/zaytoon-cafe-arabic-reversed-800.webp
+  logo/webp/zaytoon-cafe-bilingual-black-400.webp
+  logo/webp/zaytoon-cafe-bilingual-black-800.webp
+  logo/webp/zaytoon-cafe-bilingual-colour-400.webp
+  logo/webp/zaytoon-cafe-bilingual-colour-800.webp
+  logo/webp/zaytoon-cafe-bilingual-one-colour-400.webp
+  logo/webp/zaytoon-cafe-bilingual-one-colour-800.webp
+  logo/webp/zaytoon-cafe-bilingual-reversed-400.webp
+  logo/webp/zaytoon-cafe-bilingual-reversed-800.webp
+  logo/webp/zaytoon-cafe-horizontal-black-400.webp
+  logo/webp/zaytoon-cafe-horizontal-black-800.webp
+  logo/webp/zaytoon-cafe-horizontal-colour-400.webp
+  logo/webp/zaytoon-cafe-horizontal-colour-800.webp
+  logo/webp/zaytoon-cafe-horizontal-one-colour-400.webp
+  logo/webp/zaytoon-cafe-horizontal-one-colour-800.webp
+  logo/webp/zaytoon-cafe-horizontal-reversed-400.webp
+  logo/webp/zaytoon-cafe-horizontal-reversed-800.webp
+  logo/webp/zaytoon-cafe-mark-black-400.webp
+  logo/webp/zaytoon-cafe-mark-black-800.webp
+  logo/webp/zaytoon-cafe-mark-colour-400.webp
+  logo/webp/zaytoon-cafe-mark-colour-800.webp
+  logo/webp/zaytoon-cafe-mark-one-colour-400.webp
+  logo/webp/zaytoon-cafe-mark-one-colour-800.webp
+  logo/webp/zaytoon-cafe-mark-reversed-400.webp
+  logo/webp/zaytoon-cafe-mark-reversed-800.webp
+  logo/webp/zaytoon-cafe-stacked-black-400.webp
+  logo/webp/zaytoon-cafe-stacked-black-800.webp
+  logo/webp/zaytoon-cafe-stacked-colour-400.webp
+  logo/webp/zaytoon-cafe-stacked-colour-800.webp
+  logo/webp/zaytoon-cafe-stacked-one-colour-400.webp
+  logo/webp/zaytoon-cafe-stacked-one-colour-800.webp
+  logo/webp/zaytoon-cafe-stacked-reversed-400.webp
+  logo/webp/zaytoon-cafe-stacked-reversed-800.webp
+  nfc/1.json
+  print/card-1-back-ar.pdf
+  print/card-1-front-en.pdf
+  print/letterhead-ar.pdf
+  print/letterhead-en.pdf
+  profile/profile-ar.docx
+  profile/profile-ar.pdf
+  profile/profile-bilingual.pdf
+  profile/profile-en.docx
+  profile/profile-en.pdf
+  qr/site.svg
+  signature/email-signature-1.html
+  signature/install.txt
+  social/avatar.svg
+  social/cover.svg
+  stamp/stamp-rect-black.svg
+  stamp/stamp-rect-blue.svg
+  stamp/stamp-round-black.svg
+  stamp/stamp-round-blue.svg
+  vcard/1.vcf

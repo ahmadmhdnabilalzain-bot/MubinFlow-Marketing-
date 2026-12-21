@@ -108,8 +108,9 @@ export async function makeKit(route, sheet, pictures = {}) {
   const stamps = sheet.wordingCleared ? stampFiles(sheet) : [];
   // the logo itself: English, Arabic, bilingual, stacked and mark-only,
   // in colour, one colour, reversed and black, as svg, pdf and png
-  const logo = BKK.buildKit(BKK.parseIdentity(identity)).files.map((f) =>
-    ({ path: `logo/${f.path}`, bytes: Buffer.from(f.bytes) }));
+  const logo = (await BKK.buildKitFull(BKK.parseIdentity(identity)))
+    .files.map((f) => ({ path: `logo/${f.path}`,
+      bytes: Buffer.from(f.bytes) }));
   const files = [...kit.files.map((f) => ({ path: f.path, bytes: f.bytes })),
     ...stamps, ...logo, ...extraFiles(identity),
     { path: 'logo/route-lockup.svg', bytes: Buffer.from(route.svg) }];

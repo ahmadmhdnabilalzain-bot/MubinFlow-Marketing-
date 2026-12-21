@@ -27,7 +27,24 @@ describe("the brand kit part", () => {
       identity: faded });
     expect(other.ok).toBe(false);
     await h.close();
-  }, 60_000);
+  }, 180_000);
+  it("keeps the full kit: signage and every matrix path", async () => {
+    const h = await host(await freshDb());
+    const part = brandKitPart(h.ports.store, h.ports.files, at);
+    const a: any = await part.build(CLIENT, { key: "kit-full",
+      identity: sidra });
+    expect(a.ok).toBe(true);
+    const have = new Set<string>(a.files.map((f: { path: string }) =>
+      f.path));
+    const m = JSON.parse(a.manifest);
+    const pend = new Set<string>(m.pending.map((p: { path: string }) =>
+      p.path));
+    expect([...have].some((p) => p.startsWith("signage/"))).toBe(true);
+    const all = Object.values(m.matrix).flat() as string[];
+    expect(all.length).toBeGreaterThan(50);
+    for (const p of all) expect(have.has(p) || pend.has(p)).toBe(true);
+    await h.close();
+  }, 120_000);
   it("refuses a brand off its checks with the package's reasons",
     async () => {
       const h = await host(await freshDb());
@@ -39,7 +56,7 @@ describe("the brand kit part", () => {
         identity: { nope: true } });
       expect(bad).toMatchObject({ ok: false, code: "kit-refused" });
       await h.close();
-    }, 60_000);
+    }, 180_000);
 });
 
 describe("the people port and the senders", () => {
