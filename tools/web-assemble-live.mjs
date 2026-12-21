@@ -6,7 +6,6 @@
 // filed (see the verification file). Then the page is opened in
 // headless Chromium and measured. Run:
 //   node --import tsx tools/web-assemble-live.mjs <out-dir> [--stub]
-import './lib/gate-testkit.mjs';
 import fs from 'node:fs';
 import path from 'node:path';
 import { claudeAsk } from './lib/claude-ask.mjs';
