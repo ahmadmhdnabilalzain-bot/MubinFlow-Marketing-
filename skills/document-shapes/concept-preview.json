@@ -483,11 +483,23 @@
           "image": {"type": "string", "minLength": 1, "maxLength": 200},
           "prompt": {"type": "string", "minLength": 1, "maxLength": 200},
           "verdict": {"type": "string", "minLength": 1, "maxLength": 200},
-          "outcome": {"type": "string", "enum": ["passed", "held"]},
-          "reasons": {
+          "outcome": {
+            "type": "string",
+            "enum": ["passed", "held", "awaiting-owner"]
+          },
+          "hardChecks": {
             "maxItems": 40,
             "type": "array",
             "items": {"$ref": "#/$defs/__schema22"}
+          },
+          "ownerDecision": {
+            "type": "string",
+            "enum": ["pick", "reject", "change"]
+          },
+          "reasons": {
+            "maxItems": 40,
+            "type": "array",
+            "items": {"$ref": "#/$defs/__schema23"}
           },
           "rounds": {"type": "integer", "minimum": 1, "maximum": 4},
           "costUsd": {"type": "number", "minimum": 0}
@@ -502,7 +514,8 @@
         ],
         "additionalProperties": false
       },
-      "__schema22": {"type": "string", "minLength": 1, "maxLength": 2000}
+      "__schema22": {"type": "string", "minLength": 1, "maxLength": 400},
+      "__schema23": {"type": "string", "minLength": 1, "maxLength": 2000}
     }
   }
 }
