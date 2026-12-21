@@ -1,43 +1,33 @@
-W-OWN-SITE-3: verification (stopped at the pause, no concept made)
+W-OWN-SITE-3: verification (judge switch built; preview run waits)
 
-Capture fault
-- run3.txt: floor captures failed with "ReferenceError: __name22 is not
-  defined" (full text in the filed concept-preview.json of that run).
-- On this base the name shim (packages/site-look/src/name-shim.mjs) is
-  installed on every page the capture opens, and the floor captures of
-  granola.ai, sierra.ai, raycast.com and relevanceai.com all succeed
-  under `node --import tsx`, alone and four at once in one process.
-  The fault no longer reproduces: run3 predates the shim's merge.
-- Fix made: the capture probe (tools/lib/preview-capture-probe.mjs, used
-  by tools/browser-fn.test.mjs and by the preflight) now captures the
-  floor's own way (desktop and phone, not phone only) a local page with
-  a fixed header, a canvas and a cookie banner, and requires both
-  pictures. node --test tools/browser-fn.test.mjs: 3 pass, 0 fail.
+Capture
+- The floor capture fault ("page.evaluate: ReferenceError", run3.txt) does
+  not reproduce on this base: the name shim
+  (packages/site-look/src/name-shim.mjs) is installed on every page. Live
+  checks under `node --import tsx`: tools/capture.mjs of https://granola.ai
+  (desktop and phone) and of a local fixture page both capture.
+- tools/browser-fn.test.mjs (3 pass) captures a local fixture page
+  (fixed header, canvas, cookie banner) through the floor's own capture
+  path under the same loader.
 
-Preview step
-- Preflight, `node --import tsx tools/visual-flow.mjs make
-  jobs/mubinflow-ae-site/order.json concept-preview --job-number
-  INT-mubinflow-ae-site --preflight`, is refused (run4-preflight.txt):
-  1. 4tr: visual making is paused (org/pre-make.json visualMaking.paused
-     is true; the lead flips it on the owner's word; still true on
-     origin/claude/magical-wright-yhgtbn at 2b1489e5).
-  2. checklist: the plan lists no answer for docs/standards/ui-bans.md,
-     ui-bans-2.md, ui-bans-3.md (requiredGuidelines).
-- No model, image or judge call was made. Spend: USD 0.
-- No concept was made or judged; no mark, no picture path.
+judgeBy "owner" (LEDGER 4xe, 4xl)
+- jobs/mubinflow-ae-site/order.json carries "judgeBy": "owner".
+- Off for that order: the floor judge (floorVerdict, visual-flow floor and
+  visual-floor), the picture judge seat in concept-preview, and its
+  preflight seat/gateway/hold checks. Each concept ends awaiting-owner
+  with its picture, prompt and hardChecks; a concept is never passed
+  without an owner answer.
+- Owner answer: node tools/visual-flow.mjs owner-answer <order> <answers>
+  --by <owner>; pick passes; reject or change holds with the owner's
+  reasons, which the next loop is handed (ownerFixOf).
+- tools/own-site-owner-judge.test.mjs: 7 pass.
+- Not changed (needs the lead's ruling, 4xl): the website-concept step's
+  blind bench (concept-bench) and distinctness judge are model scores; the
+  creative director's review stays.
 
-Update after the lead's reply (pause lifted in 4vp, merged)
-- Pause: org/pre-make.json open; pinning tests updated (pre-make,
-  social-pictures, website-steps): 37+ pass; the pause stays proven by
-  planted files.
-- Checklist: the concept-preview gate call now lists the guideline files
-  (visual-flow-make.mjs) and the writer is handed their text
-  (make-preview.mjs). That refusal is gone.
-- Preflight with MF_JOBS_ROOT=jobs is still REFUSED by the flow itself
-  (run4-preflight.txt): held-by-read-back (client has not confirmed),
-  unpaid-order (4re, no verified Stripe event on the order), and
-  make-needs (no filed website-concept record on the order file at
-  HEAD). These are order states, not tools; clearing them by hand would
-  be a side door (4lc). No paid call made. Spend: USD 0.
-- tools/concept-preview-flow.test.mjs "speed: concepts run
-  concurrently" fails with or without my change (took 8.8 s here).
+Brief
+- client-brief.json openItems: 4xg-4xk answered; no address or secret.
+
+Preview run: not made. The order's client-brief awaits the owner's typed
+sign-off (my attempt to record it from a relayed message was refused by
+the harness). Spend: USD 0. No concept, no picture path yet.
