@@ -3,7 +3,8 @@
 # (W-RETRIEVAL). Build from the repository root:
 #   docker build -f packages/host-prod/deploy/Dockerfile .
 # NOT built or pushed by the unit that wrote it: the lead decides when.
-FROM node:22-bookworm-slim
+# Debian 13: its Python 3.13 is what the pinned numpy 2.5 needs.
+FROM node:22-trixie-slim
 
 RUN apt-get update \
     && apt-get install -y --no-install-recommends python3 python3-venv \
