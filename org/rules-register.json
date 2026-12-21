@@ -24200,12 +24200,10 @@
    "applies": [
     "process"
    ],
-   "check": "review",
-   "reasonKey": "open",
-   "reason": [
-    "no code check fails on a breach yet (ledger map: missing). ",
-    "copy standard and gate for concept headlines; concepts ",
-    "redone"
+   "check": "code",
+   "evidence": [
+    "tools/concept-copy.test.mjs",
+    "tools/copy-gate.test.mjs"
    ],
    "kinds": "all"
   },
@@ -24692,14 +24690,10 @@
    "applies": [
     "flow"
    ],
-   "check": "review",
-   "reasonKey": "open",
-   "reason": [
-    "no code check fails on a breach yet (ledger map: partial). ",
-    "build the rule and a failing test; due on the lead's plan"
-   ],
-   "also": [
-    "packages/worker-service/tests/logo-scheduler.test.ts"
+   "check": "code",
+   "evidence": [
+    "packages/site-deploy/tests/order-rules.test.ts",
+    "packages/site-deploy/tests/order-rules-all.test.ts"
    ],
    "kinds": "all"
   },
@@ -25422,11 +25416,10 @@
    "applies": [
     "process"
    ],
-   "check": "review",
-   "reasonKey": "open",
-   "reason": [
-    "no code check fails on a breach yet (ledger map: missing). ",
-    "acceptance register and done gate"
+   "check": "code",
+   "evidence": [
+    "tools/done-gate.test.mjs",
+    "tools/done-gate.test.mjs"
    ],
    "kinds": "all"
   },
@@ -25695,11 +25688,10 @@
    "applies": [
     "flow"
    ],
-   "check": "review",
-   "reasonKey": "open",
-   "reason": [
-    "no code check fails on a breach yet (ledger map: missing). ",
-    "pool index, search, rules by kind; tests green"
+   "check": "code",
+   "evidence": [
+    "tools/knowledge-pool.test.mjs",
+    "tools/knowledge-pool.test.mjs"
    ],
    "kinds": "all"
   },
@@ -25836,11 +25828,10 @@
    "applies": [
     "flow"
    ],
-   "check": "review",
-   "reasonKey": "open",
-   "reason": [
-    "no code check fails on a breach yet (ledger map: missing). ",
-    "service on every seat call; refusal and scan"
+   "check": "code",
+   "evidence": [
+    "tools/knowledge-pool.test.mjs",
+    "tools/model-door.test.mjs"
    ],
    "kinds": "all"
   },

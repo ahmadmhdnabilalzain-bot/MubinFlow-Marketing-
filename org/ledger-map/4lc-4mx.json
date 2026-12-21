@@ -1285,8 +1285,11 @@
  {
   "id": "4qm",
   "class": "rule",
-  "grade": "missing",
-  "evidence": [],
+  "grade": "enforced",
+  "evidence": [
+   "tools/concept-copy.test.mjs: own-site concepts held to the gate",
+   "tools/copy-gate.test.mjs: 4qm headline cases"
+  ],
   "why": "owner: concept copy must read like a leading software company"
  },
  {
@@ -1480,12 +1483,12 @@
  {
   "id": "4re",
   "class": "rule",
-  "grade": "partial",
+  "grade": "enforced",
   "evidence": [
-   "packages/worker-service/tests/logo-order.test.ts",
-   "packages/worker-service/tests/logo-ports.test.ts"
+   "tools/pay-first.test.mjs: 4re: no concept work unpaid",
+   "tools/pay-first.test.mjs: 4re planted: pay hold removed",
+   "packages/signup/tests/pay-first.test.ts"
   ],
-  "fix": "Logo order proved live: docs/verification/w-n2-logo-run.txt",
   "why": "owner: client pays before concepts"
  },
  {
@@ -1502,11 +1505,11 @@
  {
   "id": "4rg",
   "class": "rule",
-  "grade": "partial",
+  "grade": "enforced",
   "evidence": [
-   "packages/worker-service/tests/logo-scheduler.test.ts"
+   "packages/site-deploy/tests/order-rules.test.ts: 4rg: 24 hours",
+   "packages/site-deploy/tests/order-rules-all.test.ts: 4sy"
   ],
-  "fix": "Logo order proved live: docs/verification/w-n2-logo-run.txt",
   "why": "owner: reminders when a paying client goes silent"
  },
  {
@@ -1583,12 +1586,14 @@
  {
   "id": "4rp",
   "class": "rule",
-  "grade": "partial",
+  "grade": "enforced",
   "evidence": [
+   "packages/signup/tests/pay-first.test.ts",
+   "packages/host-prod/tests/order-start.test.ts",
+   "packages/worker-service/tests/website-order.test.ts",
    "packages/worker-service/tests/logo-order.test.ts",
-   "packages/worker-service/tests/logo-ports.test.ts"
+   "lab/w-q-pay-first/planted-faults.txt"
   ],
-  "fix": "Logo order proved live: docs/verification/w-n2-logo-run.txt",
   "why": "owner: concepts made and shown straight after payment"
  },
  {
@@ -1736,8 +1741,11 @@
  {
   "id": "4sh",
   "class": "rule",
-  "grade": "partial",
-  "evidence": [],
+  "grade": "enforced",
+  "evidence": [
+   "tools/ui-bans-items.test.mjs: module carries all 200 items",
+   "tools/ui-bans-items.test.mjs: judges carry the rest"
+  ],
   "why": "register: 115 of 200 items are code with a planted fault"
  },
  {
@@ -1823,8 +1831,11 @@
  {
   "id": "4st",
   "class": "rule",
-  "grade": "missing",
-  "evidence": [],
+  "grade": "enforced",
+  "evidence": [
+   "tools/done-gate.test.mjs: bad record exits 1",
+   "tools/done-gate.test.mjs: done with open gaps is a problem"
+  ],
   "why": "owner: nothing is done until an acceptance record and gate prove it"
  },
  {
@@ -1851,8 +1862,11 @@
  {
   "id": "4sx",
   "class": "rule",
-  "grade": "missing",
-  "evidence": [],
+  "grade": "enforced",
+  "evidence": [
+   "tools/check-product-names.test.mjs: planted: Marketing not live",
+   "tools/live-mark.test.mjs: family file states Marketing live"
+  ],
   "why": "owner: Marketing shows Live and links to our client app"
  },
  {
@@ -1968,8 +1982,11 @@
  {
   "id": "4tm",
   "class": "rule",
-  "grade": "missing",
-  "evidence": [],
+  "grade": "enforced",
+  "evidence": [
+   "tools/website-makers.test.mjs: 4tm: CRM or ERP page refused",
+   "tools/read-back-facts.test.mjs: planted: only CRM or ERP"
+  ],
   "why": "owner: all-in-one products, not only CRM or ERP"
  },
  {
@@ -1996,8 +2013,11 @@
  {
   "id": "4tq",
   "class": "rule",
-  "grade": "text only",
-  "evidence": [],
+  "grade": "enforced",
+  "evidence": [
+   "tools/cd-perfection.test.mjs: below 90 is returned, not passed",
+   "packages/contract/tests/marketing-cd.test.ts: rubric below 90"
+  ],
   "why": "register: 0 of 1 items are code with a planted fault"
  },
  {
@@ -2017,8 +2037,11 @@
  {
   "id": "4tt",
   "class": "rule",
-  "grade": "missing",
-  "evidence": [],
+  "grade": "enforced",
+  "evidence": [
+   "tools/knowledge-pool.test.mjs: search finds a planted term",
+   "tools/knowledge-pool.test.mjs: map levels"
+  ],
   "why": "Pool index, search for every seat, rules by kind of work.",
   "note": "Knowledge pool (W-POOL)."
  },
@@ -2070,8 +2093,11 @@
  {
   "id": "4tz",
   "class": "rule",
-  "grade": "missing",
-  "evidence": [],
+  "grade": "enforced",
+  "evidence": [
+   "tools/knowledge-pool.test.mjs: no service is refused",
+   "tools/model-door.test.mjs: no service refused before it runs"
+  ],
   "why": "Every seat call names its service and carries its segments.",
   "note": "Pool before every action."
  },

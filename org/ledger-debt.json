@@ -408,17 +408,6 @@
   "added": "2026-12-19"
  },
  {
-  "id": "4qm",
-  "grade": "missing",
-  "unit": "concept-copy",
-  "plan": "copy standard and gate for concept headlines; concepts redone",
-  "files": [
-   "tools/lib/make-concept.mjs"
-  ],
-  "due": "2026-12-21",
-  "added": "2026-12-20"
- },
- {
   "id": "4qn",
   "grade": "missing",
   "unit": "concept-redo",
@@ -718,27 +707,9 @@
   "added": "2026-12-20"
  },
  {
-  "id": "4re",
-  "grade": "missing",
-  "unit": "pay-before-concepts",
-  "plan": "build the rule and a failing test; due on the lead's plan",
-  "files": [],
-  "due": "2026-12-22",
-  "added": "2026-12-20"
- },
- {
   "id": "4rf",
   "grade": "missing",
   "unit": "distinct-concepts",
-  "plan": "build the rule and a failing test; due on the lead's plan",
-  "files": [],
-  "due": "2026-12-22",
-  "added": "2026-12-20"
- },
- {
-  "id": "4rg",
-  "grade": "missing",
-  "unit": "silence-reminders",
   "plan": "build the rule and a failing test; due on the lead's plan",
   "files": [],
   "due": "2026-12-22",
@@ -784,15 +755,6 @@
   "id": "4ro",
   "grade": "missing",
   "unit": "service-costs",
-  "plan": "build the rule and a failing test",
-  "files": [],
-  "due": "2026-12-22",
-  "added": "2026-12-20"
- },
- {
-  "id": "4rp",
-  "grade": "missing",
-  "unit": "concepts-after-pay",
   "plan": "build the rule and a failing test",
   "files": [],
   "due": "2026-12-22",
@@ -925,17 +887,6 @@
   "added": "2026-12-20"
  },
  {
-  "id": "4sh",
-  "grade": "missing",
-  "unit": "ui-bans",
-  "plan": "200 items in the rules module, checker or judge each",
-  "files": [
-   "docs/standards/ui-bans-3.md"
-  ],
-  "due": "2026-12-21",
-  "added": "2026-12-20"
- },
- {
   "id": "4si",
   "grade": "missing",
   "unit": "acceptance",
@@ -1036,18 +987,6 @@
   "added": "2026-12-20"
  },
  {
-  "id": "4st",
-  "grade": "missing",
-  "unit": "W-Y",
-  "plan": "acceptance register and done gate",
-  "files": [
-   "tools/lib/done-gate.mjs",
-   "org/acceptance/"
-  ],
-  "due": "2026-12-22",
-  "added": "2026-12-20"
- },
- {
   "id": "4su",
   "grade": "missing",
   "unit": "W-T3",
@@ -1075,17 +1014,6 @@
   "grade": "missing",
   "unit": "W-I4",
   "plan": "site CTAs: only Marketing self-serve, others Contact",
-  "files": [
-   "tools/check-product-names.mjs"
-  ],
-  "due": "2026-12-22",
-  "added": "2026-12-20"
- },
- {
-  "id": "4sx",
-  "grade": "missing",
-  "unit": "W-I4",
-  "plan": "Marketing card Live, Start links to the client app",
   "files": [
    "tools/check-product-names.mjs"
   ],
@@ -1227,17 +1155,6 @@
   "added": "2026-12-20"
  },
  {
-  "id": "4tm",
-  "grade": "missing",
-  "unit": "W-I5",
-  "plan": "brief v7 and a read-back fact: all-in-one, never only CRM/ERP",
-  "files": [
-   "tools/lib/read-back-facts.mjs"
-  ],
-  "due": "2026-12-22",
-  "added": "2026-12-20"
- },
- {
   "id": "4tn",
   "grade": "missing",
   "unit": "W-LIB",
@@ -1271,17 +1188,6 @@
   "added": "2026-12-20"
  },
  {
-  "id": "4tq",
-  "grade": "missing",
-  "unit": "W-LIB",
-  "plan": "CD seat rubric: perfection bar; fine or good returns",
-  "files": [
-   "org/approvals.json"
-  ],
-  "due": "2026-12-22",
-  "added": "2026-12-20"
- },
- {
   "id": "4tr",
   "grade": "missing",
   "unit": "W-T7",
@@ -1299,17 +1205,6 @@
   "plan": "full npm run check green with zero failures",
   "files": [
    "package.json"
-  ],
-  "due": "2026-12-22",
-  "added": "2026-12-20"
- },
- {
-  "id": "4tt",
-  "grade": "missing",
-  "unit": "W-POOL",
-  "plan": "pool index, search, rules by kind; tests green",
-  "files": [
-   "tools/knowledge-pool.test.mjs"
   ],
   "due": "2026-12-22",
   "added": "2026-12-20"
@@ -1365,17 +1260,6 @@
   "plan": "one loop in code; skip refused",
   "files": [
    "tools/gen-loop.test.mjs"
-  ],
-  "due": "2026-12-22",
-  "added": "2026-12-20"
- },
- {
-  "id": "4tz",
-  "grade": "missing",
-  "unit": "W-POOL",
-  "plan": "service on every seat call; refusal and scan",
-  "files": [
-   "tools/knowledge-pool.test.mjs"
   ],
   "due": "2026-12-22",
   "added": "2026-12-20"
