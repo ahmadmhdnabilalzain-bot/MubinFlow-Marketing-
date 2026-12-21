@@ -17,13 +17,15 @@ const sum = (rows, k) => rows.reduce((a, r) => a + (DETAIL.get(r)?.calls?.[k]
  * `e`: { estimateUsd, hardStopUsd }. */
 export function summaryOf(rows, cost, e) {
   const passed = rows.filter((r) => r.outcome === 'passed');
-  const held = rows.filter((r) => r.outcome !== 'passed');
+  const waiting = rows.filter((r) => r.outcome === 'awaiting-owner');
+  const held = rows.filter((r) => r.outcome === 'held');
   const bests = held.map((r) => ({ r, b: DETAIL.get(r)?.best }))
     .filter((x) => x.b).sort((a, b) => b.b.score - a.b.score);
   const stopped = rows.map((r) => DETAIL.get(r)?.stopped).find(Boolean);
-  const none = passed.length === 0;
-  return { outcome: none ? 'none passed' : held.length > 0
-    ? 'some held' : 'all passed', passed: passed.length, total: rows.length,
+  const none = passed.length === 0 && waiting.length === 0;
+  return { outcome: waiting.length > 0 ? 'awaiting owner' : none
+    ? 'none passed' : held.length > 0 ? 'some held' : 'all passed',
+  passed: passed.length, awaitingOwner: waiting.length, total: rows.length,
   calls: { writer: sum(rows, 'writer'), image: sum(rows, 'image'),
     judge: sum(rows, 'judge') }, costUsd: Number(cost.toFixed(4)),
   estimateUsd: Number(e.estimateUsd.toFixed(4)),
@@ -46,7 +48,8 @@ export function writeSummary(docs, s) {
 
 /** The summary as lines: loud when anything is held or stopped. */
 export function summaryLines(s) {
-  const out = [`SUMMARY concept-preview: ${s.passed} of ${s.total} passed; `
+  const out = [`SUMMARY concept-preview: ${s.passed} of ${s.total} passed, `
+    + `${s.awaitingOwner ?? 0} awaiting the owner; `
     + `${s.calls.writer} prompt, ${s.calls.image} image, ${s.calls.judge} `
     + `judge calls; USD ${s.costUsd} (estimate ${s.estimateUsd}, hard `
     + `stop ${s.hardStopUsd})`];

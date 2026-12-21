@@ -20,6 +20,7 @@ import {
 } from './preview-prompt.mjs';
 import { isLength, trimPrompt } from './preview-trim.mjs';
 import { previewFactsOf } from './preview-facts.mjs';
+import { ownerFixOf, ownerJudges } from './judge-by.mjs';
 import { makeImage, noWordmarkReason, wordmarkFor, wordmarkPng }
   from './preview-image.mjs';
 import { screensOf } from './preview-screens.mjs';
@@ -142,12 +143,15 @@ function loopOf(c, i, k, s) {
 function rowOf(c, i, k, s) {
   const has = (f) => fs.existsSync(path.join(k.dir, f));
   const row = { concept: c.id, headline: c.headline,
-    ...(s.passed ? { image: rel(i, path.join(k.dir, 'preview.png')) } : {}),
+    ...(s.passed || s.owner ? { image: rel(i, path.join(k.dir,
+      'preview.png')) } : {}),
     ...(has('prompt.txt') ? { prompt: rel(i, path.join(k.dir,
       'prompt.txt')) } : {}),
     ...(has('verdict.json') ? { verdict: rel(i, path.join(k.dir,
       'verdict.json')) } : {}),
-    outcome: s.passed ? 'passed' : 'held', reasons: s.reasons ?? [],
+    ...(s.owner ? { hardChecks: HARD } : {}),
+    outcome: s.passed ? 'passed' : s.owner ? 'awaiting-owner' : 'held',
+    reasons: s.reasons ?? [],
     rounds: Math.max(1, k.round), costUsd: Number(k.cost.toFixed(4)) };
   const best = k.best && !s.passed ? { image: rel(i, path.join(k.dir,
     k.best.file)), score: k.best.score, round: k.best.round } : undefined;
@@ -205,6 +209,12 @@ async function make(c, i, d, k) {
   return stop ? { kind: 'stop', plain: [stop] } : { png };
 }
 
+/** Under judgeBy owner the round ends at the picture: no judge seat, no
+ * floor judge is called (LEDGER 4xe). */
+const HARD = ['prompt gate: no Arabic letters, no "AI" word, no claim, '
+  + 'palette named, signed-brief facts held, length within the limit: '
+  + 'no fault'];
+
 /** One round: the prompt, the image, the judge. A result of `pass`,
  * `gate` or `floor` (what failed, with the reasons to write again), or
  * `stop`. */
@@ -213,6 +223,7 @@ async function oneRound(c, i, d, k) {
   if (early) return { kind: 'stop', plain: [early], early: true };
   const m = await make(c, i, d, k);
   if (!m.png) return m;
+  if (ownerJudges(i.order)) return { kind: 'owner' };
   const j = await judge(c, i, d, k, m.png);
   spend(i, k, j.cost);
   fs.writeFileSync(path.join(k.dir, 'verdict.json'), `${JSON.stringify(
@@ -239,6 +250,7 @@ async function rounds(c, i, d, k) {
     k.round += 1;
     const r = await oneRound(c, i, d, k);
     if (r.kind === 'pass') return rowOf(c, i, k, { passed: true });
+    if (r.kind === 'owner') return rowOf(c, i, k, { owner: true });
     k.reasons = r.plain;
     if (r.kind === 'stop') k.stopped = r.plain[0];
     if (r.early) k.round -= 1;
@@ -258,7 +270,8 @@ export async function previewOne(c, i0, d) {
   for (const f of ['prompt.txt', 'verdict.json', 'preview.png', 'best.png',
     'loop.json',
     'verdict.json.answers.txt']) fs.rmSync(path.join(dir, f), { force: true });
-  const k = { dir, round: 0, cost: 0, fix: [], log: [], verdicts: [],
+  const k = { dir, round: 0, cost: 0, fix: ownerFixOf(i.before, c.id),
+    log: [], verdicts: [],
     labels: [], calls: { writer: 0, image: 0, judge: 0 } };
   const sc = screensOf(c, i.order, i.opts);
   const stop = (reasons) => rowOf(c, i, k, { reasons });

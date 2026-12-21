@@ -10,19 +10,21 @@ import path from 'node:path';
 import { copyScreens, screenFaults, screensOf } from './preview-screens.mjs';
 import { noWordmarkReason, wordmarkFor } from './preview-image.mjs';
 import { capRefusal, withUsage } from './usage.mjs';
+import { ownerJudges } from './judge-by.mjs';
 import { assertJudgingOpen } from './judging-hold.mjs';
 import { JUDGE, WRITER } from './preview-prompt.mjs';
 
 const SEATS = ['generation-specialist', 'creative-director'];
 
 /** The seats missing from org/runtime.json, as reasons. */
-export function seatFaults(root) {
+export function seatFaults(root, order) {
   let models = {};
   try {
     models = JSON.parse(fs.readFileSync(path.join(root, 'org',
       'runtime.json'), 'utf8')).models ?? {};
   } catch { return ['org/runtime.json cannot be read']; }
-  return SEATS.filter((s) => !models[s]).map((s) => `org/runtime.json has `
+  const seats = ownerJudges(order) ? SEATS.slice(0, 1) : SEATS;
+  return seats.filter((s) => !models[s]).map((s) => `org/runtime.json has `
     + `no ${s} model`);
 }
 
@@ -34,7 +36,9 @@ export function gatewayFaults(i) {
   const ctx = { job: i.job, step: 'concept-preview', role: WRITER,
     root: i.jobsRoot, spend: i.order?.spend };
   const provider = /^gemini/.test(i.judge ?? '') ? 'google' : 'anthropic';
-  return [['fal', 'image', i.imageUsd ?? 0], [provider, 'judge', 0]]
+  const calls = [['fal', 'image', i.imageUsd ?? 0]];
+  if (!ownerJudges(i.order)) calls.push([provider, 'judge', 0]);
+  return calls
     .map(([p, what, usd]) => [what, capRefusal(ctx, p, usd)])
     .filter(([, why]) => why)
     .map(([what, why]) => `the gateway would refuse the ${what} call: ${
@@ -45,6 +49,7 @@ export function gatewayFaults(i) {
  * inside the usage context the run's judge has (job, step, root), which
  * names the order; [] when judging is open for it (am-36). */
 export function holdFaults(i) {
+  if (ownerJudges(i.order)) return [];
   const ctx = { job: i.job, step: 'concept-preview', role: JUDGE,
     root: i.jobsRoot, spend: i.order?.spend };
   try { withUsage(ctx, () => assertJudgingOpen('the picture judge')); }
@@ -70,7 +75,7 @@ export function preflightOne(c, i) {
   } finally { fs.rmSync(tmp, { recursive: true, force: true }); }
   const wm = wordmarkFor(c, i);
   if (!wm) reasons.push(noWordmarkReason(c));
-  reasons.push(...seatFaults(i.root), ...gatewayFaults(i),
+  reasons.push(...seatFaults(i.root, i.order), ...gatewayFaults(i),
     ...holdFaults(i));
   return { reasons, screens: sc.found.length,
     logo: wm ? path.basename(wm) : '' };

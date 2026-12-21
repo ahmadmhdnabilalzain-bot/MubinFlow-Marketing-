@@ -14,31 +14,31 @@
     },
     "openItems": [
       {
-        "item": "Client sets the form inbox address in the order account.",
+        "item": "ANSWERED (owner, 2026-12-21): the form inbox is read from the host setting SITE_FORM_INBOX; the value is never committed.",
         "owner": "client",
         "due": "2026-12-23",
         "point": "form-inbox"
       },
       {
-        "item": "Client gives the client app address for Marketing Start and confirms it is live.",
+        "item": "ANSWERED (owner, 2026-12-21): Start opens the client app on Render, read from the host setting SITE_APP_URL; never hard-coded.",
         "owner": "client",
         "due": "2026-12-23",
         "point": "marketing-app"
       },
       {
-        "item": "Client confirms the four linked social accounts are its own.",
+        "item": "ANSWERED (owner, 2026-12-21): the four linked social accounts are confirmed as the owner's own.",
         "owner": "client",
         "due": "2026-12-23",
         "point": "accounts"
       },
       {
-        "item": "Client names who approves the final preview and in how many working days.",
+        "item": "ANSWERED (owner, 2026-12-21): the owner approves, reviewing live; no review window, and silence never means approval.",
         "owner": "client",
         "due": "2026-12-23",
         "point": "approver"
       },
       {
-        "item": "Confirm with the owner whether Insurance Brokers needs an insurance-sector overlay.",
+        "item": "ANSWERED (owner, 2026-12-21): the Insurance Brokers page is built from docs/briefs/site-v3-client/insurance-brokers.md (4xk); no overlay.",
         "owner": "account-manager",
         "due": "2026-12-23",
         "point": "overlay"
