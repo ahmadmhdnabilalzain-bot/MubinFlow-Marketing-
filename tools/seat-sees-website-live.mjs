@@ -12,7 +12,6 @@ import path from 'node:path';
 import { buildMaker } from './lib/website-build-maker.mjs';
 import { claudeAsk } from './lib/claude-ask.mjs';
 import { loopConfig } from './lib/gen-loop-config.mjs';
-import { openGate } from './lib/pre-make.mjs';
 
 const repo = path.resolve(import.meta.dirname, '..');
 const out = path.resolve(process.argv[2]
@@ -46,7 +45,7 @@ const ask = async (r) => {
   return a;
 };
 const loop = { ...loopConfig(), reviewHold: { held: false } };
-const res = await buildMaker({ live: true, ask, premake: openGate(),
+const res = await buildMaker({ live: true, ask, premake: undefined,
   read: () => ({ body: { landingConcepts: [concept] } }),
   jobsRoot: process.env.MF_JOBS_ROOT, loop,
   clip: async () => [] })({ order, jobNumber: 'INT-seat-sees-web',

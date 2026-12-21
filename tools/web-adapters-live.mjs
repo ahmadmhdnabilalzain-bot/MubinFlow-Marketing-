@@ -3,7 +3,6 @@
 // its build step, as tools/web-assemble-live.mjs does (R2). The draft
 // is a real Sonnet call on the session (4us); the review is held (4ts).
 // Run: node --import tsx tools/web-adapters-live.mjs <out-dir> [--stub]
-import './lib/gate-testkit.mjs';
 import fs from 'node:fs';
 import path from 'node:path';
 import { claudeAsk } from './lib/claude-ask.mjs';

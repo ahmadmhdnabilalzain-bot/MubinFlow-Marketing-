@@ -167,3 +167,29 @@ there; the rest touch no file this unit changed.
     tests/materials.test.ts time out at 5 s (WebGL on the software
     renderer). Packages after it in the run did not run.
  All other steps pass.
+
+6. spend check (lead's added item)
+   `node tools/spend.mjs backfill`: 14 lines added (7 calls of
+   INT-social-o-r3, a pending and an ok line each, 0.77 to 0.09 USD
+   each, marked backfilled) to spend/2026-12-20.jsonl; a second run adds
+   0; `spend check` now says every usage line has a spend line. The
+   backfill path is tested already (tools/spend.test.mjs importLines:
+   adds once, then 0): 6 of 6 pass.
+
+7. Gate tests (lead's added item)
+   pre-make "only tests open the gate in code (4tr)": five live scripts
+   (web-assemble-live, web-adapters-live, web-reach-stage-live,
+   live/web-media/live, seat-sees-website-live) lifted the pause in code
+   through gate-testkit / openGate(). Cause fixed, not the test: they no
+   longer open the gate; they run under org/pre-make.json as it stands
+   (visualMaking.paused is false there). Before: 1 failed. After:
+   pre-make 20 of 20. concept-preview-run: 14 of 14 pass in the real
+   tree; it failed only in a bare worktree of the commit (missing
+   untracked files), so I could not reproduce "assessment-website not
+   signed off" and changed nothing for it.
+   Disclosure: to check the scripts under the real gate I ran them with
+   --stub; one of them (web-reach-stage-live / web-assemble) still made
+   2 real Sonnet calls, 0.28 and 0.26 USD, filed in spend/2026-12-21.jsonl.
+   The brief said no spend; that is my error and the lines are kept as
+   the ledger is append only. web-adapters-live then stopped on an
+   unresolved bundle path (@dimforge/rapier3d-compat), not the gate.

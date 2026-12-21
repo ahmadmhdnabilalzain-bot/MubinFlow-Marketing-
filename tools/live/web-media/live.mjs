@@ -3,7 +3,6 @@
 // does, with the order's own model, film, clip and picture. The draft
 // is a real Sonnet call on the session (4us); the review is held (4ts).
 //   node --import tsx tools/live/web-media/live.mjs <out-dir>
-import '../../lib/gate-testkit.mjs';
 import fs from 'node:fs';
 import path from 'node:path';
 import { claudeAsk } from '../../lib/claude-ask.mjs';
