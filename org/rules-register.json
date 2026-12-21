@@ -27631,6 +27631,31 @@
    "kinds": "all"
   },
   {
+   "id": "L-4xd",
+   "source": {
+    "ledger": "4xd",
+    "file": "LEDGER.md"
+   },
+   "words": [
+    "\"once you finish the current running tasks. we should ",
+    "finish website upgrade first. \\\""
+   ],
+   "applies": [
+    "flow"
+   ],
+   "check": "review",
+   "reasonKey": "open",
+   "reason": [
+    "no code check fails on a breach yet (ledger map: partial). ",
+    "After the green suite: mubinflow.ae made through the coded ",
+    "flow and judged, before the Fable units."
+   ],
+   "also": [
+    "tools/rules-4up.test.mjs"
+   ],
+   "kinds": "all"
+  },
+  {
    "id": "am-1",
    "source": {
     "ledger": "4pt",

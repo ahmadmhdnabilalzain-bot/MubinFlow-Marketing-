@@ -433,5 +433,14 @@
    "tools/rules-4up.test.mjs"
   ],
   "why": "connect-button test planned in the staging run (W-STAGING follow-up)"
+ },
+ {
+  "id": "4xd",
+  "class": "rule",
+  "grade": "partial",
+  "evidence": [
+   "tools/rules-4up.test.mjs"
+  ],
+  "why": "own-site order runs after the green suite, before the Fable units"
  }
 ]

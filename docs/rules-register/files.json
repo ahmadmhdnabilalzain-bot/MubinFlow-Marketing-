@@ -39810,7 +39810,33 @@
    "check": "code",
    "evidence": [
     "packages/worker-service/tests/ads-report.test.ts",
-    "packages/worker-service/tests/ads-roi.test.ts"
+    "packages/worker-service/tests/ads-roi-proof.test.ts"
+   ]
+  },
+  {
+   "id": "packages/worker-service/src/ads-roi-return.ts",
+   "rules": 2,
+   "kinds": "all",
+   "words": [
+    "// null, never a guess: the words say \"not recorded\". ⏎ * ",
+    "platforms is one place, \"other\", so it never fails. */"
+   ],
+   "check": "code",
+   "evidence": [
+    "packages/worker-service/tests/ads-roi-return.test.ts"
+   ]
+  },
+  {
+   "id": "packages/worker-service/src/ads-roi-words.ts",
+   "rules": 1,
+   "kinds": "all",
+   "words": [
+    "* for each dirham spent. Not recorded is said, never ",
+    "filled in. */"
+   ],
+   "check": "code",
+   "evidence": [
+    "packages/worker-service/tests/ads-roi-return.test.ts"
    ]
   },
   {
@@ -39823,8 +39849,8 @@
    ],
    "check": "code",
    "evidence": [
-    "packages/worker-service/tests/ads-roi.test.ts",
-    "packages/worker-service/tests/review-ads-roi.test.ts"
+    "packages/worker-service/tests/ads-roi-proof.test.ts",
+    "packages/worker-service/tests/ads-roi-return.test.ts"
    ]
   },
   {

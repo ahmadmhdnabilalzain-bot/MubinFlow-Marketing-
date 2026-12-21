@@ -1773,3 +1773,8 @@ LEDGER.md (`node tools/pool.mjs read LEDGER.md`).
 - 4xc: nothing connects them from outside the app; the app's own connect button
   is tested with them in the staging run. Reads against the live account are
   allowed; no post, connect, move or disconnect without the owner's word.
+- 4xd: the order of work changes: the running units finish and merge, the full
+  suite goes green (4vx), then our own site (mubinflow.ae, order
+  mubinflow-ae-site, 4wq) is made through the coded flow before the Fable pool
+  and whole-code audit. No new build unit starts that is not needed for the site
+  or already running.
