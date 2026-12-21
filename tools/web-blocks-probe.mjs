@@ -46,6 +46,22 @@ for (const f of folders) {
     && typeof m[d.mount] === 'function').map((d) => d.id);
   if (!folderMounts[f].length) problems.push(`web-b/${f}: no descriptor`);
 }
+// fx: each folder with an index lists a block whose mount it exports,
+// unless the bans or the size cap keep it out (FX_HELD_OUT).
+const { FX_HELD_OUT } = await import('./lib/web-runtime/registry.mjs');
+const fxFolders = fs.readdirSync(`${RT}/src/fx`, { withFileTypes: true })
+  .filter((e) => e.isDirectory()
+    && fs.existsSync(`${RT}/src/fx/${e.name}/index.ts`))
+  .map((e) => e.name).sort();
+for (const f of fxFolders) {
+  const m = await exported(`${RT}/src/fx/${f}/index.ts`);
+  folderMounts[`fx/${f}`] = blocks.filter((d) =>
+    d.package.endsWith('site-runtime') && typeof m[d.mount] === 'function')
+    .map((d) => d.id);
+  if (!folderMounts[`fx/${f}`].length && !FX_HELD_OUT[f]) {
+    problems.push(`fx/${f}: no descriptor and not held out`);
+  }
+}
 for (const d of blocks.filter((b) => b.package.endsWith('site-runtime'))) {
   if (!Object.values(folderMounts).some((l) => l.includes(d.id))) {
     problems.push(`${d.id}: mount ${d.mount} is not exported by a folder`);

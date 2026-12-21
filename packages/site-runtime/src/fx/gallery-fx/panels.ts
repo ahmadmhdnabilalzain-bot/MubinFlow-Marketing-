@@ -72,12 +72,12 @@ export function mountPanels(root: HTMLElement, env: { reducedMotion: boolean },
     const f = () => toggle(i); h.addEventListener("click", f); return f;
   });
   root.addEventListener("keydown", onKey);
-  reserve(root);
+  const unreserve = reserve(root);
   toggle(o.initial ?? 0);
   markReady(root);
   return { toggle, openIndexes: () => [...open].sort(),
     dispose() {
-      cancelAnimationFrame(arm); unmark(root);
+      cancelAnimationFrame(arm); unmark(root); unreserve();
       panels.forEach((p, i) => {   // the page as it is without script
         bodies[i]!.hidden = false; bodies[i]!.style.display = "";
         p.style.flexGrow = ""; delete p.dataset.open;

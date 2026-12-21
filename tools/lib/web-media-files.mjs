@@ -22,10 +22,11 @@ export function glbFacts(file) {
       ? JSON.parse(buf.subarray(20, 20 + buf.readUInt32LE(12)).toString())
       : JSON.parse(buf.toString());
   } catch { return { error: 'it is not a readable glTF file' }; }
-  return { bytes: buf.length,
-    nodes: (json.nodes ?? []).map((n) => n.name ?? ''),
-    meshes: (json.meshes ?? []).map((m) => m.name ?? ''),
-    clips: (json.animations ?? []).map((a) => a.name ?? '') };
+  // a file that lies about its lists is read as holding none
+  const names = (v) => (Array.isArray(v) ? v : []).map((n) => String(
+    typeof n?.name === 'string' ? n.name : ''));
+  return { bytes: buf.length, nodes: names(json?.nodes),
+    meshes: names(json?.meshes), clips: names(json?.animations) };
 }
 
 const modelOf = (id, p, files) => GIVEN.has(id) ? files.find((f) =>

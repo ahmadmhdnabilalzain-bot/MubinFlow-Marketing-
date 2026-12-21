@@ -11,6 +11,7 @@ import fs from "node:fs";
 import path from "node:path";
 import { fileURLToPath, pathToFileURL } from "node:url";
 import { checkLines, DICT_PATH } from "../arabic-check.mjs";
+import { gatedFetch } from "./usage.mjs";
 
 const ROOT = path.join(path.dirname(fileURLToPath(import.meta.url)),
   "../..");
@@ -35,7 +36,7 @@ export async function toolVersions() {
     } catch { return "data unknown"; }
   })();
   const hs = spawnSync("hunspell", ["--version"], { encoding: "utf8" });
-  const res = await fetch("http://127.0.0.1:8081/v2/check", { method:
+  const res = await gatedFetch("http://127.0.0.1:8081/v2/check", { method:
     "POST", headers: { "content-type": "application/x-www-form-urlencoded"
     }, body: new URLSearchParams({ language: "ar", text: "ا" }) })
     .then((r) => r.json()).catch(() => ({}));

@@ -3,17 +3,9 @@
 // site-page.mjs with the headings and their answer blocks, links,
 // images, FAQ pairs, dates, tables, JSON-LD and the social tags.
 import { readPage } from './site-page.mjs';
+import { decodeEntities } from './html-entities.mjs';
 
-const ENT = { amp: '&', lt: '<', gt: '>', quot: '"', apos: "'", nbsp: ' ' };
-export const decode = (s) => s.replace(/&(#x?[0-9a-f]+|[a-z]+);/gi,
-  (m, e) => {
-    if (e[0] === '#') {
-      const n = e[1].toLowerCase() === 'x' ? parseInt(e.slice(2), 16)
-        : parseInt(e.slice(1), 10);
-      return Number.isFinite(n) ? String.fromCodePoint(n) : m;
-    }
-    return ENT[e.toLowerCase()] ?? m;
-  });
+export const decode = decodeEntities;
 export const attrs = (tag) => {
   const o = {};
   for (const m of tag.matchAll(/([\w:-]+)\s*=\s*("([^"]*)"|'([^']*)')/g)) {
