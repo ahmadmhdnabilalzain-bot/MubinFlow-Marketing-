@@ -20966,7 +20966,7 @@
     "packages/contract/src/marketing-art-website-concept-pict",
     "ures.ts"
    ],
-   "rules": 2,
+   "rules": 3,
    "kinds": "website",
    "words": [
     "/** A page picture is as tall as a long page: height at ",
@@ -20978,7 +20978,8 @@
     [
      "packages/contract/tests/marketing-art-website-concept-pi",
      "ctures.test.ts"
-    ]
+    ],
+    "packages/contract/tests/marketing-concept-set.test.ts"
    ]
   },
   {
@@ -21206,6 +21207,21 @@
    "kinds": "all",
    "words": [
     "// refusal, never a change."
+   ],
+   "check": "review",
+   "reasonKey": "guidance",
+   "reason": [
+    "guidance to an agent: the door hands it over (tested), and ",
+    "whether the work obeys it is judged by the reviewers"
+   ]
+  },
+  {
+   "id": "packages/contract/src/marketing-concept-set.ts",
+   "rules": 1,
+   "kinds": "all",
+   "words": [
+    "// Which concepts a document must hold (LEDGER 4yg): the ",
+    "loop's five,"
    ],
    "check": "review",
    "reasonKey": "guidance",

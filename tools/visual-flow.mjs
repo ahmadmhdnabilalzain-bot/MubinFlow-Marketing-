@@ -241,6 +241,19 @@ export function needsOf(step, order) {
     producer: made?.producer };
 }
 
+/** The order with a record that passed its gates filed on it. */
+export function filed(order, rec, doc) {
+  order.records.push(rec);
+  if (rec.kind === 'sign-off') order.signed.push(rec.artifact);
+  if (rec.artifact !== 'website-concept-pictures') return order;
+  if (doc) {
+    order.pictures = doc.body?.pictures?.length ?? 0;
+    order.shortlist = shortlistOf(doc.body);
+  }
+  // the card pick is the pick among these pictures (4yg)
+  return withCardPick(order);
+}
+
 function step(file, recFile, opts) {
   const order = read(file);
   const rec = read(recFile);
@@ -261,15 +274,7 @@ function step(file, recFile, opts) {
     process.exitCode = 1;
     return;
   }
-  order.records.push(rec);
-  if (rec.artifact === 'website-concept-pictures' && doc) {
-    order.pictures = doc.body?.pictures?.length ?? 0;
-    order.shortlist = shortlistOf(doc.body);
-  }
-  if (rec.kind === 'sign-off') order.signed.push(rec.artifact);
-  // the card pick is the pick among these pictures (4yg)
-  write(file, rec.artifact === 'website-concept-pictures'
-    ? withCardPick(order) : order);
+  write(file, filed(order, rec, doc));
   console.log(`RECORDED ${rec.artifact} ${rec.kind} by ${rec.role}`);
 }
 
