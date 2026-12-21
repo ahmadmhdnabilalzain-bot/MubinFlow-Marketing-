@@ -107,6 +107,14 @@ o=vec4(c3,1.);}`;
 // packages/site-runtime/src/fx/bg-liquid/gl.ts
 var VERTEX = `#version 300 es
 in vec2 p;void main(){gl_Position=vec4(p,0.,1.);}`;
+var GL_OPTIONS = {
+  alpha: true,
+  premultipliedAlpha: true,
+  antialias: false
+};
+function releaseContext(gl) {
+  gl?.getExtension("WEBGL_lose_context")?.loseContext();
+}
 function compile(gl, type, src) {
   const s = gl.createShader(type);
   gl.shaderSource(s, src);
@@ -117,18 +125,17 @@ function compile(gl, type, src) {
   return s;
 }
 function buildProgram(canvas, fragment) {
-  const gl = canvas.getContext("webgl2", {
-    alpha: true,
-    premultipliedAlpha: true,
-    antialias: false
-  });
+  const gl = canvas.getContext("webgl2", GL_OPTIONS);
   if (!gl) return null;
   try {
     const prog = gl.createProgram();
     gl.attachShader(prog, compile(gl, gl.VERTEX_SHADER, VERTEX));
     gl.attachShader(prog, compile(gl, gl.FRAGMENT_SHADER, fragment));
     gl.linkProgram(prog);
-    if (!gl.getProgramParameter(prog, gl.LINK_STATUS)) return null;
+    if (!gl.getProgramParameter(prog, gl.LINK_STATUS)) {
+      releaseContext(gl);
+      return null;
+    }
     gl.useProgram(prog);
     gl.bindBuffer(gl.ARRAY_BUFFER, gl.createBuffer());
     gl.bufferData(
@@ -139,8 +146,17 @@ function buildProgram(canvas, fragment) {
     const loc = gl.getAttribLocation(prog, "p");
     gl.enableVertexAttribArray(loc);
     gl.vertexAttribPointer(loc, 2, gl.FLOAT, false, 0, 0);
-    return { gl, prog, u: (n) => gl.getUniformLocation(prog, n) };
+    return {
+      gl,
+      prog,
+      u: (n) => gl.getUniformLocation(prog, n),
+      dispose: () => {
+        gl.deleteProgram(prog);
+        releaseContext(gl);
+      }
+    };
   } catch {
+    releaseContext(gl);
     return null;
   }
 }
@@ -349,7 +365,8 @@ function startLive(a) {
       st.t0 = now;
       st.last = now;
     }
-    const t = (now - st.t0) / 1e3, dt = (now - st.last) / 1e3;
+    const t = (now - st.t0) / 1e3;
+    const dt = Math.min(0.1, (now - st.last) / 1e3);
     st.last = now;
     size(a);
     gl.uniform2f(u("u_res"), a.canvas.width, a.canvas.height);
@@ -380,6 +397,17 @@ function startLive(a) {
     schedule();
   });
   io.observe(a.host);
+  const doc = a.host.ownerDocument;
+  const seen = () => schedule();
+  const lost = (e) => {
+    e.preventDefault();
+    st.on = false;
+    cancelAnimationFrame(st.raf);
+    st.raf = 0;
+    a.onLost?.();
+  };
+  doc.addEventListener("visibilitychange", seen);
+  a.canvas.addEventListener("webglcontextlost", lost);
   a.host.addEventListener("pointermove", move);
   a.host.addEventListener("pointerleave", leave);
   schedule();
@@ -387,6 +415,8 @@ function startLive(a) {
     st.on = false;
     io.disconnect();
     cancelAnimationFrame(st.raf);
+    doc.removeEventListener("visibilitychange", seen);
+    a.canvas.removeEventListener("webglcontextlost", lost);
     a.host.removeEventListener("pointermove", move);
     a.host.removeEventListener("pointerleave", leave);
   } };
@@ -619,25 +649,47 @@ function mountBgLiquid(host, env, o) {
   if (o.kind === "metal" && !o.mask) {
     throw new Error("metal paint needs a mask");
   }
-  const probe = host.ownerDocument.createElement("canvas");
-  const webgl2 = env.webgl && !!probe.getContext("webgl2");
-  const plan = planBgLiquid(env, webgl2), poster = posterOf(o, plan);
-  const still = (p) => ({
-    plan: p,
-    poster,
-    canvas: paint(host, poster),
-    frames: () => 0,
-    stop: () => {
-    }
-  });
-  if (plan.mode !== "live") return still(plan);
   const canvas = host.ownerDocument.createElement("canvas");
+  const gl = env.webgl && !env.saveData ? canvas.getContext("webgl2", GL_OPTIONS) : null;
+  const plan = planBgLiquid(env, !!gl), poster = posterOf(o, plan);
+  const still = (p) => {
+    releaseContext(gl);
+    return {
+      plan: p,
+      poster,
+      canvas: paint(host, poster),
+      frames: () => 0,
+      stop: () => {
+      }
+    };
+  };
+  if (plan.mode !== "live") return still(plan);
   canvas.setAttribute("aria-hidden", "true");
   canvas.style.cssText = "position:absolute;inset:0;width:100%;height:100%";
   const pg = buildProgram(canvas, FRAGMENT[o.kind]);
   if (!pg) return still({ ...plan, mode: "fallback", reason: "GL failed" });
   host.appendChild(canvas);
-  const live = startLive({
+  let live;
+  const handle = {
+    plan,
+    canvas,
+    poster,
+    frames: () => live?.frames() ?? 0,
+    stop: () => {
+      live?.stop();
+      pg.dispose();
+      canvas.remove();
+    }
+  };
+  const onLost = () => {
+    live?.stop();
+    pg.dispose();
+    canvas.remove();
+    handle.plan = { ...plan, mode: "fallback", reason: "context lost" };
+    handle.canvas = paint(host, poster);
+    handle.stop = () => handle.canvas.remove();
+  };
+  live = startLive({
     host,
     canvas,
     pg,
@@ -647,12 +699,10 @@ function mountBgLiquid(host, env, o) {
     seed: o.seed ?? 7,
     blobs: plan.blobs,
     ...o.mask ? { mask: o.mask } : {},
-    ratio: plan.pixelRatio
+    ratio: plan.pixelRatio,
+    onLost
   });
-  return { plan, canvas, poster, frames: live.frames, stop: () => {
-    live.stop();
-    canvas.remove();
-  } };
+  return handle;
 }
 
 // lab/cap-map/web-c/bg-liquid/entry.ts

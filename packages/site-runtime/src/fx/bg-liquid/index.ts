@@ -7,7 +7,7 @@
 import type { Env } from "../../capabilities";
 import { tierFor } from "../../shaders/fallback";
 import { ferroFragment } from "./ferro";
-import { buildProgram } from "./gl";
+import { buildProgram, GL_OPTIONS, releaseContext } from "./gl";
 import { startLive, type Live, type LiquidKind } from "./live";
 import { metaballFragment } from "./metaballs";
 import { assertUsable, metalFragment, type Mask } from "./metal-paint";
@@ -71,24 +71,38 @@ export function mountBgLiquid(host: HTMLElement, env: Env,
   if (o.kind === "metal" && !o.mask) {
     throw new Error("metal paint needs a mask");
   }
-  const probe = host.ownerDocument.createElement("canvas");
-  const webgl2 = env.webgl && !!probe.getContext("webgl2");
-  const plan = planBgLiquid(env, webgl2), poster = posterOf(o, plan);
-  const still = (p: LiquidPlan): LiquidHandle => ({ plan: p, poster,
-    canvas: paint(host, poster), frames: () => 0, stop: () => {} });
-  if (plan.mode !== "live") return still(plan);
+  // One canvas, one context: the probe is the live context when live.
   const canvas = host.ownerDocument.createElement("canvas");
+  const gl = env.webgl && !env.saveData ?
+    canvas.getContext("webgl2", GL_OPTIONS) : null;
+  const plan = planBgLiquid(env, !!gl), poster = posterOf(o, plan);
+  const still = (p: LiquidPlan): LiquidHandle => {
+    releaseContext(gl);
+    return { plan: p, poster, canvas: paint(host, poster),
+      frames: () => 0, stop: () => {} };
+  };
+  if (plan.mode !== "live") return still(plan);
   canvas.setAttribute("aria-hidden", "true");
   canvas.style.cssText = "position:absolute;inset:0;width:100%;height:100%";
   const pg = buildProgram(canvas, FRAGMENT[o.kind]);
   if (!pg) return still({ ...plan, mode: "fallback", reason: "GL failed" });
   host.appendChild(canvas);
-  const live: Live = startLive({ host, canvas, pg, kind: o.kind, env,
+  let live: Live | undefined;
+  const handle: LiquidHandle = { plan, canvas, poster,
+    frames: () => live?.frames() ?? 0, stop: () => {
+      live?.stop(); pg.dispose(); canvas.remove();
+    } };
+  // Context lost (GPU reset, tab discarded): the poster takes over.
+  const onLost = () => {
+    live?.stop(); pg.dispose(); canvas.remove();
+    handle.plan = { ...plan, mode: "fallback", reason: "context lost" };
+    handle.canvas = paint(host, poster);
+    handle.stop = () => handle.canvas.remove();
+  };
+  live = startLive({ host, canvas, pg, kind: o.kind, env,
     pal: o.palette ?? BRASS, seed: o.seed ?? 7, blobs: plan.blobs,
-    ...(o.mask ? { mask: o.mask } : {}), ratio: plan.pixelRatio });
-  return { plan, canvas, poster, frames: live.frames, stop: () => {
-    live.stop(); canvas.remove();
-  } };
+    ...(o.mask ? { mask: o.mask } : {}), ratio: plan.pixelRatio, onLost });
+  return handle;
 }
 
 export { isBlank };

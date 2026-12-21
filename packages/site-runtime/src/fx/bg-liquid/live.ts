@@ -13,7 +13,8 @@ import { loopAngle, makeBlobs, stepBlobs, toSpace, type Pointer }
 export type LiquidKind = "metaballs" | "ferro" | "metal";
 export interface LiveArgs { host: HTMLElement; canvas: HTMLCanvasElement;
   pg: Program; kind: LiquidKind; pal: Palette; seed: number;
-  blobs: number; mask?: Mask | undefined; env: Env; ratio: number }
+  blobs: number; mask?: Mask | undefined; env: Env; ratio: number;
+  onLost?: () => void }
 export interface Live { frames: () => number; stop: () => void }
 
 const vec = (hex: string): number[] => hexToRgb(hex).map((v) => v / 255);
@@ -59,7 +60,9 @@ export function startLive(a: LiveArgs): Live {
     st.raf = 0;
     if (!st.on) return;
     if (st.t0 < 0) { st.t0 = now; st.last = now; }
-    const t = (now - st.t0) / 1000, dt = (now - st.last) / 1000;
+    const t = (now - st.t0) / 1000;
+    // a long pause is not a long step
+    const dt = Math.min(0.1, (now - st.last) / 1000);
     st.last = now;
     size(a);
     gl.uniform2f(u("u_res"), a.canvas.width, a.canvas.height);
@@ -88,11 +91,21 @@ export function startLive(a: LiveArgs): Live {
     st.vis = es.some((e) => e.isIntersecting); schedule();
   });
   io.observe(a.host);
+  const doc = a.host.ownerDocument;
+  const seen = () => schedule();   // a hidden tab stops the loop; wake it
+  const lost = (e: Event) => {
+    e.preventDefault(); st.on = false; cancelAnimationFrame(st.raf);
+    st.raf = 0; a.onLost?.();
+  };
+  doc.addEventListener("visibilitychange", seen);
+  a.canvas.addEventListener("webglcontextlost", lost);
   a.host.addEventListener("pointermove", move);
   a.host.addEventListener("pointerleave", leave);
   schedule();
   return { frames: () => st.frames, stop: () => {
     st.on = false; io.disconnect(); cancelAnimationFrame(st.raf);
+    doc.removeEventListener("visibilitychange", seen);
+    a.canvas.removeEventListener("webglcontextlost", lost);
     a.host.removeEventListener("pointermove", move);
     a.host.removeEventListener("pointerleave", leave);
   } };

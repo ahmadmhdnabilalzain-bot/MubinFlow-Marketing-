@@ -39,8 +39,11 @@ export function mountFlip(el: HTMLElement, env: Env, o: FlipOptions = {}):
   const front = el.querySelector<HTMLElement>("[data-face=front]");
   const back = el.querySelector<HTMLElement>("[data-face=back]");
   if (!front || !back) throw new Error("flip: needs data-face front and back");
+  const saved = [front, back].map((n) => ({ n, css: n.style.cssText,
+    hidden: n.getAttribute("aria-hidden"), inert: n.hasAttribute("inert") }));
+  const perspective = el.style.perspective;
   const inner = buildInner(el, front, back, env, rtl, o);
-  asButton(el, o.label);
+  const unbutton = asButton(el, o.label);
   let face: Face = o.start ?? "front";
   const show = (f: Face) => {
     face = f;
@@ -64,8 +67,15 @@ export function mountFlip(el: HTMLElement, env: Env, o: FlipOptions = {}):
     face: () => face, set: show, toggle,
     dispose() {
       off();
-      el.style.perspective = "";
       inner.replaceWith(front, back);
+      for (const s of saved) {   // each face as the page had it
+        s.n.style.cssText = s.css;
+        if (s.hidden === null) s.n.removeAttribute("aria-hidden");
+        else s.n.setAttribute("aria-hidden", s.hidden);
+        s.n.toggleAttribute("inert", s.inert);
+      }
+      el.style.perspective = perspective;
+      unbutton(); delete el.dataset.face;
     },
   };
 }
