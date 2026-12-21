@@ -23,7 +23,7 @@ token is counted as four characters unless a line says it was measured.
 - Merge craft cgi-vfx; LEDGER 4wz, 4xa, 4xb; briefs W-ADS-ROI, W-SCRIPT-FIRST
 - Grow the env-scene library: oasis, creek, fort, gallery sets (gs-lib-3d)
 
-Ingest journal: 392 ingests on 2026-12-20, 2026-12-21.
+Ingest journal: 394 ingests on 2026-12-20, 2026-12-21.
 
 ## What it includes
 
