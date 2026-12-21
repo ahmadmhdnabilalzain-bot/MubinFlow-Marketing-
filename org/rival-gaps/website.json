@@ -6471,6 +6471,407 @@
    "unit": "capc-site-utils",
    "status": "closed-with-proof",
    "proof": "docs/verification/w-cap-web-orders.txt"
+  },
+  {
+   "id": "website.horizonx.parity-t02",
+   "rival": "horizonx",
+   "aspect": "capability",
+   "theirBest": {
+    "url": "https://horizonx.so",
+    "what": [
+     "Pointer-reactive shader: the cursor lifts the picture, a",
+     "tap holds it."
+    ],
+    "evidence": [
+     "Read 2026-12-20, group web-a:",
+     "docs/plan/cap-map/web-a.md T02."
+    ]
+   },
+   "ours": [
+    "Looks take a pointer (looks/render.ts); the page adapter",
+    "feeds none."
+   ],
+   "gap": [
+    "Built, unreached: shader blocks have no pointer option.",
+    "Parity audit 2026-12-21: docs/plan/parity/web-a.md T02."
+   ],
+   "unit": "parity-shader-pointer",
+   "status": "open"
+  },
+  {
+   "id": "website.horizonx.parity-t06",
+   "rival": "horizonx",
+   "aspect": "capability",
+   "theirBest": {
+    "url": "https://horizonx.so",
+    "what": [
+     "Image texture filters (ASCII, dither, halftone, riso,",
+     "CRT, stipple) on any picture."
+    ],
+    "evidence": [
+     "Read 2026-12-20, group web-a:",
+     "docs/plan/cap-map/web-a.md T06."
+    ]
+   },
+   "ours": [
+    "image-effects has 84 presets; the website bake places 5",
+    "of them."
+   ],
+   "gap": [
+    "Built, unreached: no block takes a preset slug. Parity",
+    "audit 2026-12-21: docs/plan/parity/web-a.md T06."
+   ],
+   "unit": "parity-image-look",
+   "status": "open"
+  },
+  {
+   "id": "website.unicorn-studio.parity-t07b",
+   "rival": "unicorn-studio",
+   "aspect": "capability",
+   "theirBest": {
+    "url": "https://www.unicorn.studio",
+    "what": [
+     "Motion blur and a CRT filter on a clip."
+    ],
+    "evidence": [
+     "Read 2026-12-20, group web-a:",
+     "docs/plan/cap-map/web-a.md T07b."
+    ]
+   },
+   "ours": [
+    "video-fx has slit scan, trace and VHS only."
+   ],
+   "gap": [
+    "Missing: two presets and their enum values. Parity audit",
+    "2026-12-21: docs/plan/parity/web-a.md T07b."
+   ],
+   "unit": "parity-video-fx-extra",
+   "status": "open"
+  },
+  {
+   "id": "website.horizonx.parity-t08",
+   "rival": "horizonx",
+   "aspect": "capability",
+   "theirBest": {
+    "url": "https://horizonx.so",
+    "what": [
+     "Tuned cursors: 41 in 4 groups, tuned live."
+    ],
+    "evidence": [
+     "Read 2026-12-20, group web-a:",
+     "docs/plan/cap-map/web-a.md T08."
+    ]
+   },
+   "ours": [
+    "packages/cursor-library has 41; no catalogue block",
+    "places one."
+   ],
+   "gap": [
+    "Built, unreached: no block. Parity audit 2026-12-21:",
+    "docs/plan/parity/web-a.md T08."
+   ],
+   "unit": "parity-cursor-block",
+   "status": "open"
+  },
+  {
+   "id": "website.horizonx.parity-t09",
+   "rival": "horizonx",
+   "aspect": "capability",
+   "theirBest": {
+    "url": "https://horizonx.so",
+    "what": [
+     "3D print, packaging and apparel mockups with pose,",
+     "light, backdrop."
+    ],
+    "evidence": [
+     "Read 2026-12-20, group web-a:",
+     "docs/plan/cap-map/web-a.md T09."
+    ]
+   },
+   "ours": [
+    "mockup-studio has 46 recipes; blocks place screens only."
+   ],
+   "gap": [
+    "Built, unreached: no still-mockup block. Parity audit",
+    "2026-12-21: docs/plan/parity/web-a.md T09."
+   ],
+   "unit": "parity-mockup-still",
+   "status": "open"
+  },
+  {
+   "id": "website.horizonx.parity-t13",
+   "rival": "horizonx",
+   "aspect": "capability",
+   "theirBest": {
+    "url": "https://horizonx.so",
+    "what": [
+     "SVG or logo to an extruded 3D object."
+    ],
+    "evidence": [
+     "Read 2026-12-20, group web-a:",
+     "docs/plan/cap-map/web-a.md T13."
+    ]
+   },
+   "ours": [
+    "tools/svg-to-3d.mjs and vectorise extrude; no block",
+    "takes a mark."
+   ],
+   "gap": [
+    "Built, unreached: no order can place an extruded mark.",
+    "Parity audit 2026-12-21: docs/plan/parity/web-a.md T13."
+   ],
+   "unit": "parity-mark-3d",
+   "status": "open"
+  },
+  {
+   "id": "website.horizonx.parity-t16",
+   "rival": "horizonx",
+   "aspect": "capability",
+   "theirBest": {
+    "url": "https://horizonx.so",
+    "what": [
+     "3D and perspective components: tunnel, sphere, helix,",
+     "tilt."
+    ],
+    "evidence": [
+     "Read 2026-12-20, group web-a:",
+     "docs/plan/cap-map/web-a.md T16."
+    ]
+   },
+   "ours": [
+    "site-shaders fx-* pieces; only a capture tool calls",
+    "them."
+   ],
+   "gap": [
+    "Built, unreached: no catalogue block. Parity audit",
+    "2026-12-21: docs/plan/parity/web-a.md T16."
+   ],
+   "unit": "parity-fx-block",
+   "status": "open"
+  },
+  {
+   "id": "website.horizonx.parity-t17b",
+   "rival": "horizonx",
+   "aspect": "capability",
+   "theirBest": {
+    "url": "https://horizonx.so",
+    "what": [
+     "Pinned sections, horizontal scroll, marquee, image",
+     "reveal."
+    ],
+    "evidence": [
+     "Read 2026-12-20, group web-a:",
+     "docs/plan/cap-map/web-a.md T17b."
+    ]
+   },
+   "ours": [
+    "site-runtime/src/scroll has them; no block names them."
+   ],
+   "gap": [
+    "Built, unreached: no block. Parity audit 2026-12-21:",
+    "docs/plan/parity/web-a.md T17b."
+   ],
+   "unit": "parity-scroll-block",
+   "status": "open"
+  },
+  {
+   "id": "website.unicorn-studio.parity-t21b",
+   "rival": "unicorn-studio",
+   "aspect": "capability",
+   "theirBest": {
+    "url": "https://www.unicorn.studio",
+    "what": [
+     "Effects stack over a video layer."
+    ],
+    "evidence": [
+     "Read 2026-12-20, group web-a:",
+     "docs/plan/cap-map/web-a.md T21b."
+    ]
+   },
+   "ours": [
+    "layer-stack supports a video source; the order refuses",
+    "it."
+   ],
+   "gap": [
+    "Built, unreached: fill-more.ts refuses a video layer.",
+    "Parity audit 2026-12-21: docs/plan/parity/web-a.md T21b."
+   ],
+   "unit": "parity-stack-layers",
+   "status": "open"
+  },
+  {
+   "id": "website.unicorn-studio.parity-t21c",
+   "rival": "unicorn-studio",
+   "aspect": "capability",
+   "theirBest": {
+    "url": "https://www.unicorn.studio",
+    "what": [
+     "Effects stack over a 3D layer."
+    ],
+    "evidence": [
+     "Read 2026-12-20, group web-a:",
+     "docs/plan/cap-map/web-a.md T21c."
+    ]
+   },
+   "ours": [
+    "layer-stack sources are image, video, solid and text."
+   ],
+   "gap": [
+    "Missing: a canvas source for a 3D scene. Parity audit",
+    "2026-12-21: docs/plan/parity/web-a.md T21c."
+   ],
+   "unit": "parity-stack-layers",
+   "status": "open"
+  },
+  {
+   "id": "website.unicorn-studio.parity-t26",
+   "rival": "unicorn-studio",
+   "aspect": "capability",
+   "theirBest": {
+    "url": "https://www.unicorn.studio",
+    "what": [
+     "Lighting passes: 2D, point, window and normal-map light."
+    ],
+    "evidence": [
+     "Read 2026-12-20, group web-a:",
+     "docs/plan/cap-map/web-a.md T26."
+    ]
+   },
+   "ours": [
+    "depth-relight has point, window and flat; the order has",
+    "one point light."
+   ],
+   "gap": [
+    "Built, unreached: window light and extra lights are not",
+    "offered. Parity audit 2026-12-21:",
+    "docs/plan/parity/web-a.md T26."
+   ],
+   "unit": "parity-relight-order",
+   "status": "open"
+  },
+  {
+   "id": "website.unicorn-studio.parity-t26b",
+   "rival": "unicorn-studio",
+   "aspect": "capability",
+   "theirBest": {
+    "url": "https://www.unicorn.studio",
+    "what": [
+     "Tri light (a cone of light)."
+    ],
+    "evidence": [
+     "Read 2026-12-20, group web-a:",
+     "docs/plan/cap-map/web-a.md T26b."
+    ]
+   },
+   "ours": [
+    "depth-relight lights are point or window."
+   ],
+   "gap": [
+    "Missing: a tri light kind. Parity audit 2026-12-21:",
+    "docs/plan/parity/web-a.md T26b."
+   ],
+   "unit": "parity-relight-order",
+   "status": "open"
+  },
+  {
+   "id": "website.unicorn-studio.parity-t28",
+   "rival": "unicorn-studio",
+   "aspect": "capability",
+   "theirBest": {
+    "url": "https://www.unicorn.studio",
+    "what": [
+     "Image depth map with relight and cast shadows."
+    ],
+    "evidence": [
+     "Read 2026-12-20, group web-a:",
+     "docs/plan/cap-map/web-a.md T28."
+    ]
+   },
+   "ours": [
+    "depth-relight is built; the order uses a stand-in depth."
+   ],
+   "gap": [
+    "Built, unreached: no depth bake step. Parity audit",
+    "2026-12-21: docs/plan/parity/web-a.md T28."
+   ],
+   "unit": "parity-relight-order",
+   "status": "open"
+  },
+  {
+   "id": "website.unicorn-studio.parity-t31b",
+   "rival": "unicorn-studio",
+   "aspect": "capability",
+   "theirBest": {
+    "url": "https://www.unicorn.studio",
+    "what": [
+     "Particles that form an SVG silhouette."
+    ],
+    "evidence": [
+     "Read 2026-12-20, group web-a:",
+     "docs/plan/cap-map/web-a.md T31b."
+    ]
+   },
+   "ours": [
+    "formFromPath exists; the bake shapes words only."
+   ],
+   "gap": [
+    "Built, unreached: no svg prop. Parity audit 2026-12-21:",
+    "docs/plan/parity/web-a.md T31b."
+   ],
+   "unit": "parity-particle-path",
+   "status": "open"
+  },
+  {
+   "id": "website.unicorn-studio.parity-t33b",
+   "rival": "unicorn-studio",
+   "aspect": "capability",
+   "theirBest": {
+    "url": "https://www.unicorn.studio",
+    "what": [
+     "Colour variables, variants, clock and audio bound to a",
+     "shader."
+    ],
+    "evidence": [
+     "Read 2026-12-20, group web-a:",
+     "docs/plan/cap-map/web-a.md T33b."
+    ]
+   },
+   "ours": [
+    "shader-library variables exist; the order takes numbers",
+    "and switches."
+   ],
+   "gap": [
+    "Built, unreached: checks.mjs refuses colour and",
+    "variants. Parity audit 2026-12-21:",
+    "docs/plan/parity/web-a.md T33b."
+   ],
+   "unit": "parity-scene-bind",
+   "status": "open"
+  },
+  {
+   "id": "website.unicorn-studio.parity-t34b",
+   "rival": "unicorn-studio",
+   "aspect": "capability",
+   "theirBest": {
+    "url": "https://www.unicorn.studio",
+    "what": [
+     "Mouse move, stages, breakpoints and pointer-scrubbed",
+     "sequences."
+    ],
+    "evidence": [
+     "Read 2026-12-20, group web-a:",
+     "docs/plan/cap-map/web-a.md T34b."
+    ]
+   },
+   "ours": [
+    "scene-events has them; the block enum has four kinds."
+   ],
+   "gap": [
+    "Built, unreached: four of eight kinds are offered.",
+    "Parity audit 2026-12-21: docs/plan/parity/web-a.md T34b."
+   ],
+   "unit": "parity-scene-bind",
+   "status": "open"
   }
  ]
 }
