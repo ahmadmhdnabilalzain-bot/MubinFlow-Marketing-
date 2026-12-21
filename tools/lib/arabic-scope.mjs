@@ -48,8 +48,6 @@ export const RULES = [
   Q(/^packages\/(page-templates|ui-library)\//,
     'site templates and samples'),
   Q(/^packages\/proof-[a-z]+\/src\//, 'site templates and samples'),
-  Q('packages/site-editor/src/', 'site templates and samples'),
-  Q('packages/site-runtime/src/consent/', 'site templates and samples'),
   Q(['packages/site-runtime/src/fx/globe/uae-map.ts',
     'packages/site-runtime/src/fx/micro-tactile/copy.ts',
     'packages/site-runtime/src/fx/webcam-grid/texts.ts'],
