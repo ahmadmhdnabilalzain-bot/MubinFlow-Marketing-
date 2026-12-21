@@ -5336,16 +5336,16 @@
     "MISSING: nothing lights a flat layer"
    ],
    "gap": [
-    "Open, condition 2 of 4vy (an order reaches it): the block is",
-    "marked \"Not on client pages\" by the ui bans, so no order places",
-    "it. Unit cap-depth-relight:",
-    "docs/verification/cap-depth-relight.txt."
+    "Closed 2026-12-21: the block's words no longer trip the",
+    "parallax ban (bans unchanged); the catalogue and door offer it",
+    "and a stand-in order's page builds with it. Tests:",
+    "tools/web-depth-relight.test.mjs. Earlier unit proof:",
+    "docs/verification/cap-depth-relight.txt. The look is not",
+    "judged (4tr)."
    ],
    "unit": "cap-depth-relight",
-   "status": "open",
-   "proof": [
-    "docs/plan/cap-map/web-a.md T26"
-   ]
+   "status": "closed-with-proof",
+   "proof": "docs/verification/gap-depth-relight.txt"
   },
   {
    "id": "website.unicorn-studio.capmap-t27",
@@ -5401,16 +5401,16 @@
     "MISSING: only hover-distort and fx-tilt (flat tilt)"
    ],
    "gap": [
-    "Open, condition 2 of 4vy (an order reaches it): the block is",
-    "marked \"Not on client pages\" by the ui bans, so no order places",
-    "it. Unit cap-depth-relight:",
-    "docs/verification/cap-depth-relight.txt."
+    "Closed 2026-12-21: the block's words no longer trip the",
+    "parallax ban (bans unchanged); the catalogue and door offer it",
+    "and a stand-in order's page builds with it. Tests:",
+    "tools/web-depth-relight.test.mjs. Earlier unit proof:",
+    "docs/verification/cap-depth-relight.txt. The look is not",
+    "judged (4tr)."
    ],
    "unit": "cap-depth-relight",
-   "status": "open",
-   "proof": [
-    "docs/plan/cap-map/web-a.md T28"
-   ]
+   "status": "closed-with-proof",
+   "proof": "docs/verification/gap-depth-relight.txt"
   },
   {
    "id": "website.unicorn-studio.capmap-t29",
