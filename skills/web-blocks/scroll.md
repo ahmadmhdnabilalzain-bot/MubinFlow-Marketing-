@@ -21,3 +21,5 @@ Props (JSON):
   contain: while pinned. values: cover, contain
 - `force` (string, default `native`): Engine to use. values: native,
   motion
+- `tracks` (array, default `[]`): Elements of the mount with their stops
+- `anchors` (object, default `{}`): Named stops 0..1 shared by every track

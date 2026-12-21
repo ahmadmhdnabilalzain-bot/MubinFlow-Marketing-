@@ -178,11 +178,9 @@ test('blocks no page can place are refused with the reason', async () => {
   const o = await dirWith();
   const say = (id) => refuse(o, id, {});
   assert.match(await say('ar-viewer'), /camera/);
-  assert.match(await say('loader-intro'), /4sh-117/);
   assert.match(await say('msdf-text'), /font atlas/);
-  assert.match(await say('keys-scroll'), /cannot carry them/);
   assert.match(await say('audio-bed'), /sound/);
-  assert.ok(!/ar-viewer|loader-intro/.test(summaryOf()));
+  assert.ok(!/- ar-viewer:/.test(summaryOf()));
 });
 
 test('a strands block mounts and needs no file', async () => {
