@@ -31,12 +31,26 @@ export class Embedder extends PyServer {
 const dirOf = (root) => path.join(root, STORE_DIR);
 
 /** The stored vectors: { rows: Map sha -> row, mat: Int8Array } or null
- * when none are built. */
+ * when none are built; throws when what is built cannot be used. */
 export function loadStore(root = REPO) {
   const m = path.join(dirOf(root), 'manifest.json');
   if (!fs.existsSync(m)) return null;
-  const man = JSON.parse(fs.readFileSync(m, 'utf8'));
-  const buf = fs.readFileSync(path.join(dirOf(root), 'vectors.i8'));
+  const bad = (why) => new Error(`the embedding index is unusable (${why});`
+    + ' rebuild it: node tools/build-embeddings.mjs');
+  let man;
+  try { man = JSON.parse(fs.readFileSync(m, 'utf8')); } catch {
+    throw bad('manifest.json is not JSON');
+  }
+  if (man.model !== MODEL || man.dim !== DIM || !Array.isArray(man.shas)) {
+    throw bad(`built for ${man.model} (${man.dim}), not ${MODEL} (${DIM})`);
+  }
+  const v = path.join(dirOf(root), 'vectors.i8');
+  if (!fs.existsSync(v)) throw bad('vectors.i8 is missing');
+  const buf = fs.readFileSync(v);
+  if (buf.length !== man.shas.length * DIM) {
+    throw bad(`vectors.i8 holds ${buf.length} bytes, not ${man.shas.length}`
+      + ` x ${DIM}`);
+  }
   const mat = new Int8Array(buf.buffer, buf.byteOffset, buf.length);
   return { man, mat, rows: new Map(man.shas.map((s, i) => [s, i])) };
 }

@@ -1814,3 +1814,5 @@ LEDGER.md (`node tools/pool.mjs read LEDGER.md`).
   present, partial, missing, or not applicable with the reason. Missing points
   that apply become build units with tests; the website service gains a check
   that fails when a built site misses a point it can meet.
+- 4xo: Owner, after reading the mubinflow.ae client brief (version 8 with the
+  answers of 4xg to 4xk): "brief is fine".

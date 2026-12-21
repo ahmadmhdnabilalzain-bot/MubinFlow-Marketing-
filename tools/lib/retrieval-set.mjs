@@ -42,15 +42,17 @@ export function unknownIds(questions, docs) {
     .map((e) => `${q.id}: no such section ${e}`));
 }
 
-const INDEX = new Map();
-/** The BM25 index of the corpus, with or without the free labels. */
+const INDEX = new WeakMap();
+/** The BM25 index of the corpus, with or without the free labels: one
+ * for each array of documents, never one shared by their count. */
 export function indexOf(docs, { label }) {
-  const key = `${docs.length}|${label}`;
-  if (!INDEX.has(key)) {
-    INDEX.set(key, new Bm25(label ? docs : docs.map((d) => ({ ...d,
+  const by = INDEX.get(docs) ?? new Map();
+  INDEX.set(docs, by);
+  if (!by.has(!!label)) {
+    by.set(!!label, new Bm25(label ? docs : docs.map((d) => ({ ...d,
       label: undefined }))));
   }
-  return INDEX.get(key);
+  return by.get(!!label);
 }
 
 /** The filter an order step gives for a question: its service, the

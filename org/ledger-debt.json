@@ -1268,5 +1268,33 @@
   ],
   "due": "2026-12-23",
   "added": "2026-12-21"
+ },
+ {
+  "id": "4xo",
+  "grade": "partial",
+  "unit": "w-own-site-3",
+  "plan": [
+   "Typed sign-off of client-brief in the order,",
+   "by the owner, through visual-flow signoff."
+  ],
+  "files": [
+   "jobs/mubinflow-ae-site/order.json"
+  ],
+  "due": "2026-12-22",
+  "added": "2026-12-21"
+ },
+ {
+  "id": "4xp",
+  "grade": "partial",
+  "unit": "W-WEB200",
+  "plan": [
+   "web200 rows that cut visuals are marked visuals-win",
+   "a check fails if a fix removes motion or 3D from a site"
+  ],
+  "files": [
+   "docs/verification/web200-pool.md"
+  ],
+  "due": "2026-12-23",
+  "added": "2026-12-21"
  }
 ]

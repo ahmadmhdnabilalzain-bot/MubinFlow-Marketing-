@@ -2,7 +2,7 @@
 
 ## START HERE (lead, 20 December 2026: new account)
 
-Updated: 2026-12-21T11:30Z
+Updated: 2026-12-21T12:05Z
 
 Rule 4uw: the lead pushes this file at least every 30 minutes while
 work runs. Live state is in "Running now" below. Rule 4ux: when load
@@ -39,6 +39,16 @@ of `claude/keen-hawking-l3f8cw`). Older state is in
   in parallel (image-look, mockup-still, mark-3d, relight-order; they
   append to web-bake-blocks.mjs and web-notes.mjs, resolve at merge).
   Chain E (cursor, fx, scroll blocks) starts after D merges. 24 running.
+- 12:05: LEDGER 4xe-4xp: owner judges own site (CD loop stays, judge
+  off), Gemini relay key saved, form inbox kept private, Start opens the
+  app, instant builds outside social with a progress bar, both website
+  checklists (visuals win, UAE only, no compliance claims), Insurance
+  Brokers page. Owner typed Confirmed: mubinflow.ae brief signed through
+  the flow. Merged gs-film-finish, craft camera-colour, script-first r1,
+  review-plan, review-retrieval, review-calcap, own-site-3 (judgeBy
+  owner). Running: W-OWN-SITE-3 (concepts), W-INSTANT-BUILD, W-WEB200 x3,
+  W-SCRIPT-FIRST r2, W-STAGING, gs-social-doors, FIX-SUITE-3,
+  W-REVIEW-MEMORY.
 - 11:30: LEDGER 4xc (Zernio reads only), 4xd (mubinflow.ae next, after
   running units and a green suite; Fable pool and audit after the site).
   Merged w-ads-roi, w-review-seo-ads r5 and live reads, w-retrieval r4,

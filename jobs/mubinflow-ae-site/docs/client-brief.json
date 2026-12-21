@@ -12,33 +12,39 @@
       "by": "account-manager",
       "date": "2026-12-20"
     },
+    "clientApproval": {
+      "name": "owner",
+      "role": "owner",
+      "date": "2026-12-21",
+      "proof": "typed \"confirmed\" at 2026-12-21T15:51:57.628+04:00 through the signoff command"
+    },
     "openItems": [
       {
-        "item": "ANSWERED (owner, 2026-12-21): the form inbox is read from the host setting SITE_FORM_INBOX; the value is never committed.",
+        "item": "Client sets the form inbox address in the order account.",
         "owner": "client",
         "due": "2026-12-23",
         "point": "form-inbox"
       },
       {
-        "item": "ANSWERED (owner, 2026-12-21): Start opens the client app on Render, read from the host setting SITE_APP_URL; never hard-coded.",
+        "item": "Client gives the client app address for Marketing Start and confirms it is live.",
         "owner": "client",
         "due": "2026-12-23",
         "point": "marketing-app"
       },
       {
-        "item": "ANSWERED (owner, 2026-12-21): the four linked social accounts are confirmed as the owner's own.",
+        "item": "Client confirms the four linked social accounts are its own.",
         "owner": "client",
         "due": "2026-12-23",
         "point": "accounts"
       },
       {
-        "item": "ANSWERED (owner, 2026-12-21): the owner approves, reviewing live; no review window, and silence never means approval.",
+        "item": "Client names who approves the final preview and in how many working days.",
         "owner": "client",
         "due": "2026-12-23",
         "point": "approver"
       },
       {
-        "item": "ANSWERED (owner, 2026-12-21): the Insurance Brokers page is built from docs/briefs/site-v3-client/insurance-brokers.md (4xk); no overlay.",
+        "item": "Confirm with the owner whether Insurance Brokers needs an insurance-sector overlay.",
         "owner": "account-manager",
         "due": "2026-12-23",
         "point": "overlay"
@@ -450,58 +456,6 @@
         "notKnown": "Not known: not stated."
       }
     },
-    "sector": "software",
-    "sectorWords": "We build all-in-one business systems for UAE companies, one for each sector, covering every part of a company's work: eight products, including a marketing service and a product for insurance brokers",
-    "snapshot": {
-      "address": {
-        "askedOf": "client",
-        "notKnown": "Not known: only 'Dubai, United Arab Emirates' is stated; no street address."
-      },
-      "business": "MubinFlow is made by QuotesDone Technologies, Dubai. A multi-sector software and technology company building complete all-in-one systems for UAE businesses of every size, one for each sector, to read as an international technology leader. Each system goes beyond CRM and ERP: it covers every part of a company's work, smooths workflow and reporting, and connects with smart tools; a product page may say AI where it states integration with AI tools (Amendments 9, 10). Eight products under one logo, named 'MubinFlow - [sector]': Insurance Brokers (live), Marketing (live, Start opens the client app), and six coming soon: Projects Management, Legal, F&B, Event Management, Facilities Management, Factories. Only Marketing lives on the site; the others are tailored systems sold to related companies and lead to Contact. Order: upgrade of mubinflow.ae. Pages: Home, Products, seven product pages written by our copy team from the filed order materials (Amendment 8), a Marketing page, About, Contact, Privacy, Terms; English and Arabic (MSA), full right-to-left. Site read 2026-12-18: 6 of 6 pages read, ar and en, 4 social accounts linked, no prices. Sources: signed intake v2, Amendments 1 to 10.",
-      "businessModel": "Tailored all-in-one software systems sold by sector to UAE companies; demo or inquiry through a contact form; Marketing started in the client app (stated).",
-      "contractStart": {
-        "askedOf": "client",
-        "notKnown": "Not known: start waits for accepted terms and an approved plan; no date given."
-      },
-      "customerLanguageShare": {
-        "askedOf": "client",
-        "notKnown": "Not known: share of English against Arabic visitors."
-      },
-      "customerLanguages": [
-        "en",
-        "ar"
-      ],
-      "legalName": "QuotesDone Technologies",
-      "licenceAuthority": "DET Dubai (Dubai Department of Economy and Tourism), as stated by the client in the footer line",
-      "licenceNumber": "1633275 (stated); no TRN",
-      "markets": [
-        "United Arab Emirates"
-      ],
-      "phone": {
-        "askedOf": "client",
-        "notKnown": "Not known: no phone stated; the contact route is the form only."
-      },
-      "revenueDrivers": [
-        "Marketing starts in the client app",
-        "Demo and inquiry requests for Insurance Brokers and, as they arrive, the other tailored products"
-      ],
-      "serviceLines": [
-        "MubinFlow - Insurance Brokers (live)",
-        "MubinFlow - Marketing (live)",
-        "MubinFlow - Projects Management (coming soon)",
-        "MubinFlow - Legal (coming soon)",
-        "MubinFlow - F&B (coming soon)",
-        "MubinFlow - Event Management (coming soon)",
-        "MubinFlow - Facilities Management (coming soon)",
-        "MubinFlow - Factories (coming soon)"
-      ],
-      "tradeName": "MubinFlow",
-      "website": "https://mubinflow.ae/",
-      "zone": {
-        "askedOf": "client",
-        "notKnown": "Not known: mainland or free zone is not stated; no licence paper was attached."
-      }
-    },
     "questionsForClient": {
       "questions": [
         {
@@ -739,6 +693,58 @@
           "why": "Avoids clashes."
         }
       ]
+    },
+    "sector": "software",
+    "sectorWords": "We build all-in-one business systems for UAE companies, one for each sector, covering every part of a company's work: eight products, including a marketing service and a product for insurance brokers",
+    "snapshot": {
+      "address": {
+        "askedOf": "client",
+        "notKnown": "Not known: only 'Dubai, United Arab Emirates' is stated; no street address."
+      },
+      "business": "MubinFlow is made by QuotesDone Technologies, Dubai. A multi-sector software and technology company building complete all-in-one systems for UAE businesses of every size, one for each sector, to read as an international technology leader. Each system goes beyond CRM and ERP: it covers every part of a company's work, smooths workflow and reporting, and connects with smart tools; a product page may say AI where it states integration with AI tools (Amendments 9, 10). Eight products under one logo, named 'MubinFlow - [sector]': Insurance Brokers (live), Marketing (live, Start opens the client app), and six coming soon: Projects Management, Legal, F&B, Event Management, Facilities Management, Factories. Only Marketing lives on the site; the others are tailored systems sold to related companies and lead to Contact. Order: upgrade of mubinflow.ae. Pages: Home, Products, seven product pages written by our copy team from the filed order materials (Amendment 8), a Marketing page, About, Contact, Privacy, Terms; English and Arabic (MSA), full right-to-left. Site read 2026-12-18: 6 of 6 pages read, ar and en, 4 social accounts linked, no prices. Sources: signed intake v2, Amendments 1 to 10.",
+      "businessModel": "Tailored all-in-one software systems sold by sector to UAE companies; demo or inquiry through a contact form; Marketing started in the client app (stated).",
+      "contractStart": {
+        "askedOf": "client",
+        "notKnown": "Not known: start waits for accepted terms and an approved plan; no date given."
+      },
+      "customerLanguageShare": {
+        "askedOf": "client",
+        "notKnown": "Not known: share of English against Arabic visitors."
+      },
+      "customerLanguages": [
+        "en",
+        "ar"
+      ],
+      "legalName": "QuotesDone Technologies",
+      "licenceAuthority": "DET Dubai (Dubai Department of Economy and Tourism), as stated by the client in the footer line",
+      "licenceNumber": "1633275 (stated); no TRN",
+      "markets": [
+        "United Arab Emirates"
+      ],
+      "phone": {
+        "askedOf": "client",
+        "notKnown": "Not known: no phone stated; the contact route is the form only."
+      },
+      "revenueDrivers": [
+        "Marketing starts in the client app",
+        "Demo and inquiry requests for Insurance Brokers and, as they arrive, the other tailored products"
+      ],
+      "serviceLines": [
+        "MubinFlow - Insurance Brokers (live)",
+        "MubinFlow - Marketing (live)",
+        "MubinFlow - Projects Management (coming soon)",
+        "MubinFlow - Legal (coming soon)",
+        "MubinFlow - F&B (coming soon)",
+        "MubinFlow - Event Management (coming soon)",
+        "MubinFlow - Facilities Management (coming soon)",
+        "MubinFlow - Factories (coming soon)"
+      ],
+      "tradeName": "MubinFlow",
+      "website": "https://mubinflow.ae/",
+      "zone": {
+        "askedOf": "client",
+        "notKnown": "Not known: mainland or free zone is not stated; no licence paper was attached."
+      }
     }
   }
 }
