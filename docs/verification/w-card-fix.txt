@@ -30,4 +30,4 @@ website token ceiling (40 tokens spare). Ids and count:
   4wf(1)
 
 Audit --full: all checks pass. Known base failures: pool test
-'segments are small beside the door'; npm run gen (judge standards).
+'segments are small beside the door' (npm run gen now passes).
