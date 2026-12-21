@@ -85,7 +85,11 @@ re-run its checks, merge, accept (org/acceptance/<branch>.json).
    docs/briefs/w-repo-survey-2.md, report
    docs/verification/repo-survey-2.txt and docs/plan/repo-survey-2.md.
    Ten repositories the owner sent (geo-seo-claude, scroll-world,
-   thesvg, Motionsites claude-skill and six more). Then tell the
+   thesvg, Motionsites claude-skill and six more). DONE at 16:25:
+   commit d947add0d, report filed (2 ingested, 3 references, 4 and 6
+   and ouibounce refused, scroll-kit resize fix with a live phone
+   run). Still to do: re-run its checks, an independent review worker
+   (w-review), merge, accept. Then tell the
    owner in a few lines what was added and what was refused, and why.
 
 4. If any of the three stops before its report is on its branch (the
