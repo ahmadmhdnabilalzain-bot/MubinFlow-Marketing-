@@ -7,7 +7,7 @@ import {
   MARKETING_INTAKE_FIELDS, MARKETING_INTAKE_RECORDS,
   MARKETING_INTAKE_SCENARIOS, MARKETING_INTAKE_SERVICES,
   MARKETING_INTAKE_STAGES, MARKETING_SIGNUP_COMING,
-  MARKETING_SIGNUP_SERVICES,
+  MARKETING_SIGNUP_SERVICES, marketingClientArabicShown,
 } from "@payroll/contract";
 import {
   marketingIntakeFieldsOf, marketingIntakeSet, marketingIntakeSource,
@@ -44,6 +44,8 @@ describe("the intake chat's lists", () => {
 
 describe.each([...MARKETING_INTAKE_SERVICES])("the set of %s", (service) => {
   const set = marketingIntakeSet(service);
+  // Arabic once the group has a passing record, else the English.
+  const arabicShown = marketingClientArabicShown(`intake-${service}`);
   it("has the five stages in order, and the contract's fields", () => {
     expect(set.stages.map((s) => s.id)).toEqual([...MARKETING_INTAKE_STAGES]);
     const mine = marketingIntakeFieldsOf(set);
@@ -68,14 +70,15 @@ describe.each([...MARKETING_INTAKE_SERVICES])("the set of %s", (service) => {
     for (const q of set.stages.flatMap((s) => s.questions)) {
       expect(ids.has(q.id)).toBe(false);
       ids.add(q.id);
-      expect(ARABIC.test(marketingIntakeText(q.ar))).toBe(true);
+      expect(ARABIC.test(marketingIntakeText(q.ar))).toBe(arabicShown);
+      if (!arabicShown) expect(q.ar).toEqual(q.en);
       expect(ARABIC.test(marketingIntakeText(q.en))).toBe(false);
       expect(existsSync(new URL(`skills/${marketingIntakeSource(q)}`,
         ROOT))).toBe(true);
     }
     expect(set.guardrails.directions).toHaveLength(3);
     for (const d of set.guardrails.directions) {
-      expect(ARABIC.test(marketingIntakeText(d.ar))).toBe(true);
+      expect(ARABIC.test(marketingIntakeText(d.ar))).toBe(arabicShown);
     }
   });
 });

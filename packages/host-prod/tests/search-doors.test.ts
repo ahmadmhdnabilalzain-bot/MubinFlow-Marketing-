@@ -92,6 +92,19 @@ describe("the search order over its production doors", () => {
       expect(readFileSync(path.join(out, "pack", "c1", "S-1",
         "guide.en.md"), "utf8").length).toBeGreaterThan(40);
     }, 120_000);
+  it("reads a site on this machine only when told to (proofs only)",
+    async () => {
+      const ask: Ask = async () => "{}";
+      const on = (allowLocal: boolean) => searchDoors({ ask, maxPages: 4,
+        gapMs: 0, out: mkdtempSync(path.join(tmpdir(), "sd3-")),
+        ...(allowLocal ? { allowLocal } : {}) })
+        .audit("audit-onpage", site);
+      expect((await on(false)).map((x) => x.id)).not.toContain(
+        "title-missing");
+      const seen = await on(true);
+      expect(seen.find((x) => x.id === "title-missing")?.evidence
+        .map((e) => e.url)).toEqual([`${site}about`]);
+    }, 60_000);
   it("a seat that answers nothing usable stops the approval, not the "
     + "order's record", async () => {
     const ask: Ask = async () => "I think it looks fine.";

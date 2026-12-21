@@ -133,6 +133,23 @@ describe("each service keeps its own rounds", () => {
       x.half === "logo" && x.matter === "fact");
     expect(left).toHaveLength(1);
   });
+  it("4rl: facts of the client's own never spend a round, in any order",
+    async () => {
+      const r = await fixed();
+      await ask(r, change("logo", "our phone is 04 123 4567", "fact"));
+      await ask(r, change("logo", "our name is spelled Noor's", "fact"));
+      const [a, b] = await ask(r, change("logo", "warmer colour"));
+      expect(a.ok && b.ok).toBe(true);
+      const [c, d] = await ask(r, change("logo", "thinner line"));
+      expect(c.ok && d.ok).toBe(true);
+      // Two taste rounds are now used; a fact is still taken at once.
+      const [e, f] = await ask(r, change("logo", "new hours 9 to 6",
+        "fact"));
+      expect(e.ok && f.ok).toBe(true);
+      r.push(change("logo", "a third taste change"));
+      expect((await r.say("more")).ok).toBe(false);
+      expect(r.seen.at(-1)).toContain("logo rounds are used");
+    });
   it("a change waits for the one concept when both are held", async () => {
     const r = await rig();
     r.push(change("logo", "warmer colour"));

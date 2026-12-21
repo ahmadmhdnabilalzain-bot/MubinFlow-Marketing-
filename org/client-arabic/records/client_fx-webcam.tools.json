@@ -1,0 +1,111 @@
+{
+ "version": 1,
+ "tier": "tools",
+ "subject": "client:fx-webcam",
+ "textHash": [
+  "eaa2fc7e924d66bb6ae9e358bb1492cff5644104d6fcbb35f223",
+  "88a8825dcafe"
+ ],
+ "lines": [
+  {
+   "id": "client.fx-webcam.on",
+   "ar": "تشغيل الكاميرا",
+   "en": "Turn on camera"
+  },
+  {
+   "id": "client.fx-webcam.off",
+   "ar": "إيقاف الكاميرا",
+   "en": "Turn off camera"
+  },
+  {
+   "id": "client.fx-webcam.again",
+   "ar": "التقاط صورة أخرى",
+   "en": "Take another"
+  },
+  {
+   "id": "client.fx-webcam.note",
+   "ar": "تبقى صورتك على جهازك. لا يتم تسجيل أي شيء أو إرساله.",
+   "en": [
+    "Your picture stays on this device. Nothing is ",
+    "recorded or sent."
+   ]
+  },
+  {
+   "id": "client.fx-webcam.label",
+   "ar": "صورة الكاميرا مرسومة على شكل شبكة من المربعات",
+   "en": "Your camera picture drawn as a grid of squares"
+  },
+  {
+   "id": "client.fx-webcam.stillLabel",
+   "ar": "صورة نموذجية مرسومة على شكل شبكة من المربعات",
+   "en": "A sample picture drawn as a grid of squares"
+  },
+  {
+   "id": "client.fx-webcam.idle",
+   "ar": "تظهر صورة نموذجية. الكاميرا متوقفة.",
+   "en": "Showing a sample picture. The camera is off."
+  },
+  {
+   "id": "client.fx-webcam.asking",
+   "ar": "في انتظار ردّك في المتصفح...",
+   "en": "Waiting for your answer in the browser..."
+  },
+  {
+   "id": "client.fx-webcam.live",
+   "ar": "الكاميرا قيد التشغيل.",
+   "en": "The camera is on."
+  },
+  {
+   "id": "client.fx-webcam.snapshot",
+   "ar": "تم التقاط صورة واحدة. الكاميرا متوقفة.",
+   "en": "One picture taken. The camera is off."
+  },
+  {
+   "id": "client.fx-webcam.denied",
+   "ar": "لم يتم السماح بالكاميرا. تظهر صورة نموذجية.",
+   "en": [
+    "The camera was not allowed. Showing a sample ",
+    "picture."
+   ]
+  },
+  {
+   "id": "client.fx-webcam.unavailable",
+   "ar": "لا توجد كاميرا متاحة. تظهر صورة نموذجية.",
+   "en": "No camera is available. Showing a sample picture."
+  }
+ ],
+ "date": "2026-12-21",
+ "tools": [
+  {
+   "tool": "hunspell",
+   "version": "Hunspell 1.7.2, ar_AE dictionary 7aeb03467039",
+   "ran": true,
+   "findings": 0
+  },
+  {
+   "tool": "languagetool",
+   "version": "LanguageTool 6.6",
+   "ran": true,
+   "findings": 0
+  },
+  {
+   "tool": "camel",
+   "version": [
+    "camel-tools 1.6.0; morphology-db-msa-r13 0.4.0, ",
+    "disambig-mle-calima-msa-r13 0.2.5, ",
+    "dialectid-model26 1.1.2"
+   ],
+   "ran": true,
+   "findings": 1
+  }
+ ],
+ "findings": [
+  {
+   "tool": "camel",
+   "line": "client.fx-webcam.asking",
+   "excerpt": "المتصفح",
+   "message": "unknown to the lexicon of Modern Standard Arabic",
+   "clearedBecause": "correct form; not in the CAMeL lexicon"
+  }
+ ]
+}

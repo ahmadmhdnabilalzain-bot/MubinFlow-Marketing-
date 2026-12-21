@@ -32,24 +32,61 @@ const stubs = { name: 'stubs', setup(b) {
 } };
 
 // One copy of three.js: a model made by another copy is not drawn, so
-// every import of it resolves from the site runtime's own install.
+// every import of it resolves from the site runtime's own install. The
+// physics engine (rapier) is held to the same copy, so a package that
+// carries it never leaves a path the bundle cannot resolve.
 const oneThree = { name: 'one-three', setup(b) {
-  b.onResolve({ filter: /^three(\/|$)/ }, (a) => a.pluginData === 'own' ? null
+  b.onResolve({ filter: /^(three(\/|$)|@dimforge\/rapier3d-compat$)/ },
+    (a) => a.pluginData === 'own' ? null
     : b.resolve(a.path, { resolveDir: RT, kind: a.kind,
       pluginData: 'own' }));
 } };
+
+// The client's lines (org/client-arabic) are one store of every group
+// the product shows; a page reads only the groups its blocks name. A
+// first pass finds the groups named in the sources that are bundled,
+// the second cuts both language files to those groups.
+const LINES = path.join(ROOT, 'org/client-arabic');
+const SOURCE = /\.(tsx?|mjs)$/;
+const lineGroups = () => Object.keys(JSON.parse(fs.readFileSync(
+  path.join(LINES, 'en.json'), 'utf8')));
+
+const linesPlugin = (used) => ({ name: 'client-lines', setup(b) {
+  const groups = lineGroups();
+  const names = new RegExp(`["'\`](${groups.join('|')})\\.`, 'g');
+  b.onLoad({ filter: SOURCE }, (a) => {
+    if (a.path.startsWith(LINES) || /node_modules/.test(a.path)) return null;
+    for (const m of fs.readFileSync(a.path, 'utf8').matchAll(names)) {
+      used.add(m[1]);
+    }
+    return null;
+  });
+  b.onLoad({ filter: /client-arabic[\\/](ar|en)\.json$/ }, (a) => {
+    const all = JSON.parse(fs.readFileSync(a.path, 'utf8'));
+    const kept = Object.fromEntries(Object.entries(all).filter(
+      ([g]) => used.has(g)));
+    return { contents: JSON.stringify(kept), loader: 'json' };
+  });
+} });
 
 const pkgs = () => fs.readdirSync(path.join(ROOT, 'packages')).filter((p) =>
   fs.existsSync(path.join(ROOT, `packages/${p}/src/index.ts`)));
 
 /** One minified script from the entry source; returns its text. */
 export async function bundle(source) {
+  const used = new Set();
+  await build(source, [linesPlugin(used)], used, false);
+  return build(source, [linesPlugin(used)], used, true);
+}
+
+async function build(source, extra, used, keep) {
   const esbuild = createRequire(path.join(RT, 'package.json'))('esbuild');
   const list = pkgs();
   const r = await esbuild.build({ stdin: { contents: source,
-    resolveDir: ROOT, loader: 'ts' }, bundle: true, minify: true,
+    resolveDir: ROOT, loader: 'ts' }, bundle: true, minify: keep,
   format: 'iife', write: false, platform: 'browser', target: 'es2022',
-  logLevel: 'error', plugins: [stubs, oneThree], legalComments: 'none',
+  logLevel: 'error', plugins: [stubs, oneThree, ...extra],
+  legalComments: 'none',
   alias: { '@rt': `${RT}/src`, '@src': `${ROOT}/packages`,
     ...Object.fromEntries(list.map((p) => [`@pk/${p}`,
       `${ROOT}/packages/${p}/src/index.ts`])) },

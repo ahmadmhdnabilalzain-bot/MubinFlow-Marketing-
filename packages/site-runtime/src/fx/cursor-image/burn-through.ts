@@ -27,6 +27,13 @@ export interface BurnThrough {
   slow: () => boolean;
 }
 
+/** A slow phone burns only under a finger for this long; then the
+ * mouse path is tried again, and the budget trips again if it is still
+ * slow. (It used to stay stepped down for the life of the page.) */
+export const SLOW_HOLD_MS = 4000;
+export const stepDown = (since: number | null, now: number): boolean =>
+  since !== null && now - since < SLOW_HOLD_MS;
+
 export const burnWanted = (env: Env): boolean => !env.reducedMotion;
 
 /** Mounts the burn on `host`: it fills `host` with one canvas. */
@@ -62,7 +69,8 @@ BurnThrough {
   const frame = ctx.createImageData(width, height);
   frame.data.set(veil.data);
   ctx.putImageData(frame, 0, 0);
-  let last: { x: number; y: number } | null = null, slow = false;
+  let last: { x: number; y: number } | null = null;
+  let slow = false, slowAt: number | null = null;
   let box: { x0: number; y0: number; x1: number; y1: number } | null = null;
   const loop = frameLoop(() => {
     if (box) {
@@ -72,7 +80,7 @@ BurnThrough {
       box = null;
     }
     return false;
-  }, makeBudget(8), () => { slow = true; });
+  }, makeBudget(8), () => { slow = true; slowAt = performance.now(); });
   // Read at each move: a host hidden at mount has no width yet.
   const shown = () => canvas.getBoundingClientRect().width || width;
   const radius = () => (o.radius ?? 56) * width / shown();
@@ -91,6 +99,9 @@ BurnThrough {
       x1: Math.max(box.x1, nb.x1), y1: Math.max(box.y1, nb.y1) } : nb;
   };
   const move = (e: PointerEvent) => {
+    if (slow && !stepDown(slowAt, performance.now())) {
+      slow = false; slowAt = null; // fast again: the mouse burns too
+    }
     if (slow && e.pointerType !== "touch") return;
     const p = at(e), from = last ?? p;
     mask.burnLine(from.x, from.y, p.x, p.y, radius());

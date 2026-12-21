@@ -7,6 +7,7 @@ import {
 } from "./scrub";
 import { planConfetti, stepParticle } from "./confetti";
 import { COPY } from "./copy";
+import { clientLine } from "../../../../../org/client-arabic/lines";
 
 describe("hold by keyboard", () => {
   it("Enter held for the time confirms, once", () => {
@@ -127,6 +128,9 @@ describe("copy", () => {
     for (const l of ["en", "ar"] as const)
       for (const [k, v] of Object.entries(COPY[l]))
         expect(typeof v === "function" ? v(2) : v, `${l}.${k}`).not.toBe("");
-    expect(COPY.ar.holdHint(2)).toContain("٢");
+    // The digits follow the gate: Arabic-Indic once gated, Latin until.
+    expect(COPY.ar.holdHint(2)).toContain(clientLine("fx-tactile.digits")
+      .ar[2]);
+    expect(COPY.en.holdHint(2)).toContain("2");
   });
 });

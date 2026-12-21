@@ -2,7 +2,7 @@
 
 ## START HERE (lead, 20 December 2026: new account)
 
-Updated: 2026-12-21T02:50Z
+Updated: 2026-12-21T03:20Z
 
 Rule 4uw: the lead pushes this file at least every 30 minutes while
 work runs. Live state is in "Running now" below. Rule 4ux: when load
@@ -13,6 +13,20 @@ Integration branch is now `claude/magical-wright-yhgtbn` (it holds all
 of `claude/keen-hawking-l3f8cw`). Older state is in
 `docs/history/handover-archive.md`.
 
+- 03:20: merged rows-reach website (20 rows closed by real orders),
+  social-content (6), social-campaigns and seo-geo (0); W-DEBT-2,3,5
+  (about 40 more rules enforced by tests); FIX-GREEN-4A/4B;
+  FIX-FOLLOWUPS-6 (scoped wasm for Meshopt; KTX2 textures fall back,
+  'unsafe-eval' stays banned; --stub blocks model calls; bake cap 3;
+  runtime 417 KB to 310 KB); W-REACH-SEO (an SEO order reaches the
+  fixes); w-arabic-move-1, 4, 6 (Arabic seat tier unblocked:
+  claude-seat.mjs fix 471cf764). Tools suite 5498 pass, 6 fail; 5 of
+  the 6 fixed since. Left red: ledger-map 4mx (debts past due: owner
+  redate, 4ql precedent). Running build units: cap-web-adapt,
+  cap-web-bake, cap-web-orders, cap-soc-static, cap-soc-film,
+  cap-soc-motion, cap-soc-3d, cap-ads-walk, W-CONCEPT-WIRE,
+  FIX-FOLLOWUPS-7, w-arabic-move-1..5 seat tier, W-DEBT-1,
+  FIX-STUDIO-RENDERED.
 - 02:50: merged W-DEBT-4 (13 rules now enforced by tests),
   FIX-GREEN-2 items 6-10 (pnpm typecheck green except runner
   spend.d.mts, being fixed), rows-reach logo and seo-geo (no rows

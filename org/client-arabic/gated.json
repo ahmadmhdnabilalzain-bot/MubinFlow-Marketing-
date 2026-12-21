@@ -4,7 +4,10 @@
   "gated": [
     "ads",
     "ads-order",
+    "consent",
     "delay",
+    "editor-words",
+    "element-words",
     "guide-ae",
     "guide-check",
     "guide-cloudflare",
@@ -31,6 +34,7 @@
     "schedule-order",
     "search",
     "social",
+    "ui-words",
     "zip"
   ]
 }

@@ -4,179 +4,279 @@
   "Each text is an array of lines, joined by a space (the",
   "80-column rule). The contract mirrors the stage and field",
   "ids (marketing-intake-stages.ts); a test fails when the two",
-  "differ. `source` is the pack file the question came from."
+  "differ. `source` is the pack file the question came from.",
+  "The Arabic is kept in the gated store:",
+  "org/client-arabic/groups/intake-conversion.json."
  ],
  "service": "conversion",
- "name": { "en": "Conversion",
-   "ar": "تحسين التحويل" },
- "needs": {"site": false, "brandSource": false},
+ "name": {
+  "en": "Conversion"
+ },
+ "needs": {
+  "site": false,
+  "brandSource": false
+ },
  "stages": [
-  { "id": "business-goal",
-    "title": { "en": "Business and goal",
-      "ar": "النشاط والهدف" },
-    "questions": [
-    { "id": "contact",
-      "field": "contact", "required": true,
-      "source": "cro-specialist/playbooks/cro-audit.md",
-      "en": ["What is your name, and what is the best number or email",
-            "to reach you on?"],
-      "ar": ["ما اسمك، وما أفضل رقم أو بريد إلكتروني للتواصل معك؟"] },
-    { "id": "offer",
-      "field": "offer", "required": true,
-      "source": "cro-specialist/playbooks/cro-audit.md",
-      "en": ["In one plain sentence, what do you sell and who is your",
-            "ideal buyer?"],
-      "ar": ["في جملة واحدة واضحة، ماذا تبيع ومن هو المشتري المثالي",
-            "لديك؟"] },
-    { "id": "goal",
-      "field": "goal", "required": true,
-      "source": "cro-specialist/playbooks/funnel-analysis.md",
-      "en": ["What counts as a conversion for you (a call, a form, a",
-            "booking, a sale), and how many do you get per month",
-            "today?"],
-      "ar": ["ما الذي يُعدّ تحويلًا لديك (مكالمة، نموذج، حجز، عملية",
-            "بيع)، وكم عدد ما تحصل عليه شهريًا اليوم؟"] },
-    { "id": "whyUs",
-      "field": "whyUs", "required": true,
-      "source": "cro-specialist/playbooks/heuristic-evaluation.md",
-      "en": ["Why do your best customers choose you over your top two",
-            "competitors? Name them if you can."],
-      "ar": ["لماذا يختارك أفضل عملائك بدلًا من أقوى منافسَين لك؟",
-            "اذكرهما إن أمكن."] }
-    ] },
-  { "id": "taste-references",
-    "title": { "en": "Taste and references",
-      "ar": "الذوق والمراجع" },
-    "questions": [
-    { "id": "references",
-      "records": "benchmarks", "required": true,
-      "source": "cro-specialist/playbooks/landing-page-spec.md",
-      "en": ["Share two or three pages you love, even outside your",
-            "industry, and tell me in a few words what you like about",
-            "each.",
-            "No sites in mind? Say: show me three directions."],
-      "ar": ["شاركنا صفحتين أو ثلاثًا تعجبك، حتى من خارج مجالك،",
-            "وأخبرنا بكلمات قليلة ما يعجبك في كل منها.",
-            "ولا شيء في بالك؟ قل: اعرض عليّ ثلاثة اتجاهات."] },
-    { "id": "feel",
-      "field": "feel", "required": true,
-      "source": "cro-specialist/playbooks/landing-page-spec.md",
-      "choices": [
-        { "en": "trust and proof first",
-          "ar": "الثقة والإثباتات أولًا" },
-        { "en": "a short path to one action",
-          "ar": "مسار قصير نحو إجراء واحد" },
-        { "en": "detailed and reassuring",
-          "ar": "مفصّلة وتبعث الطمأنينة" }],
-      "en": ["How should the improved pages feel?"],
-      "ar": ["كيف تريد أن تبدو الصفحات بعد التحسين؟"] },
-    { "id": "assets",
-      "records": "assets", "required": true,
-      "source": "cro-specialist/playbooks/landing-page-spec.md",
-      "en": ["Do you already have reviews, case studies, photos, a",
-            "logo and page copy we can use, or must they be written",
-            "or made?"],
-      "ar": ["هل لديك تقييمات ودراسات حالة وصور وشعار ونصوص صفحات",
-            "يمكننا استخدامها، أم يجب كتابتها أو إنشاؤها؟"] }
-    ] },
-  { "id": "scope",
-    "title": { "en": "Scope",
-      "ar": "النطاق" },
-    "questions": [
-    { "id": "pages",
-      "field": "pages", "required": true,
-      "source": "cro-specialist/playbooks/cro-audit.md",
-      "en": ["Which pages or flows should we improve first",
-            "(addresses)?"],
-      "ar": ["ما الصفحات أو المسارات التي نحسّنها أولًا (العناوين)؟"] },
-    { "id": "numbers",
-      "field": "numbers", "required": true,
-      "source": "cro-specialist/playbooks/funnel-analysis.md",
-      "en": ["Roughly how many visitors, enquiries and sales do you",
-            "have per month? Say I will check if unsure."],
-      "ar": ["كم تقريبًا عدد الزوّار والاستفسارات والمبيعات شهريًا؟",
-            "اكتب سأتحقق إن لم تكن متأكدًا."] },
-    { "id": "language",
-      "field": "language", "required": true,
-      "source": "cro-specialist/frameworks/arabic-rtl-evidence.md",
-      "en": ["Which language should the work be in: English, Arabic or",
-            "both? Arabic is written in Modern Standard Arabic."],
-      "ar": ["بأي لغة يكون العمل: الإنجليزية أم العربية أم كلتاهما؟",
-            "تُكتب العربية بالفصحى المعاصرة."] },
-    { "id": "deliverables",
-      "records": "deliverables", "required": true, "askLast": true,
-      "source": "cro-specialist/playbooks/experiment-plan.md",
-      "en": ["Here is the exact list of what we will deliver. Please",
-            "read it, then press Approve or say yes."],
-      "ar": ["هذه هي القائمة الدقيقة لما سنسلّمه. يُرجى قراءتها ثم",
-            "الضغط على «موافقة» أو كتابة: نعم."] }
-    ] },
-  { "id": "technical-launch",
-    "title": { "en": "Technical and launch",
-      "ar": "الجوانب التقنية والإطلاق" },
-    "questions": [
-    { "id": "tools",
-      "field": "tools", "required": true,
-      "source": "cro-specialist/playbooks/clarity-settings.md",
-      "en": ["Which analytics, form, chat or heatmap tools are on your",
-            "pages, and who has access?"],
-      "ar": ["ما أدوات التحليلات والنماذج والدردشة وخرائط الحرارة",
-            "الموجودة في صفحاتك، ومن لديه صلاحية الوصول؟"] },
-    { "id": "editor",
-      "field": "editor", "required": true,
-      "source": "cro-specialist/playbooks/rollout-and-learning.md",
-      "en": ["Who can change the pages, and how fast?"],
-      "ar": ["من يستطيع تعديل الصفحات، وبأي سرعة؟"] },
-    { "id": "traffic",
-      "field": "traffic", "required": false,
-      "source": "cro-specialist/playbooks/low-traffic-pages.md",
-      "en": ["Where does your traffic come from (ads, search, social,",
-            "word of mouth)?"],
-      "ar": ["من أين يأتي زوّارك (إعلانات، محركات البحث، التواصل",
-            "الاجتماعي، التوصية الشفهية)؟"] },
-    { "id": "launch",
-      "field": "launch", "required": true,
-      "source": "cro-specialist/playbooks/experiment-plan.md",
-      "en": ["By what date do you want the first changes live?"],
-      "ar": ["في أي تاريخ تريد أن تُنشر أولى التغييرات؟"] }
-    ] },
-  { "id": "local-details",
-    "title": { "en": "Local details",
-      "ar": "التفاصيل المحلية" },
-    "questions": [
-    { "id": "licence",
-      "field": "licence", "required": false,
-      "requiredFor": ["health", "property", "finance", "law",
-        "education", "construction", "hotels-hospitality",
-        "travel-tourism", "food-drink", "beauty-salons",
-        "fitness-wellness"],
-      "source": "cro-specialist/playbooks/store-conversion.md",
-      "en": ["Does your sector need a licence, permit or approval",
-            "number shown on your pages (for example a trade licence",
-            "or a sector permit)? We only show what you give us and",
-            "never claim compliance."],
-      "ar": ["هل يحتاج قطاعك إلى عرض رقم رخصة أو تصريح أو موافقة على",
-            "صفحاتك (مثل الرخصة التجارية أو تصريح قطاعي)؟ نعرض فقط ما",
-            "تزوّدنا به ولا ندّعي الامتثال."] }
-    ] }
+  {
+   "id": "business-goal",
+   "title": {
+    "en": "Business and goal"
+   },
+   "questions": [
+    {
+     "id": "contact",
+     "field": "contact",
+     "required": true,
+     "source": "cro-specialist/playbooks/cro-audit.md",
+     "en": [
+      "What is your name, and what is the best number or email",
+      "to reach you on?"
+     ]
+    },
+    {
+     "id": "offer",
+     "field": "offer",
+     "required": true,
+     "source": "cro-specialist/playbooks/cro-audit.md",
+     "en": [
+      "In one plain sentence, what do you sell and who is your",
+      "ideal buyer?"
+     ]
+    },
+    {
+     "id": "goal",
+     "field": "goal",
+     "required": true,
+     "source": "cro-specialist/playbooks/funnel-analysis.md",
+     "en": [
+      "What counts as a conversion for you (a call, a form, a",
+      "booking, a sale), and how many do you get per month",
+      "today?"
+     ]
+    },
+    {
+     "id": "whyUs",
+     "field": "whyUs",
+     "required": true,
+     "source": "cro-specialist/playbooks/heuristic-evaluation.md",
+     "en": [
+      "Why do your best customers choose you over your top two",
+      "competitors? Name them if you can."
+     ]
+    }
+   ]
+  },
+  {
+   "id": "taste-references",
+   "title": {
+    "en": "Taste and references"
+   },
+   "questions": [
+    {
+     "id": "references",
+     "records": "benchmarks",
+     "required": true,
+     "source": "cro-specialist/playbooks/landing-page-spec.md",
+     "en": [
+      "Share two or three pages you love, even outside your",
+      "industry, and tell me in a few words what you like about",
+      "each.",
+      "No sites in mind? Say: show me three directions."
+     ]
+    },
+    {
+     "id": "feel",
+     "field": "feel",
+     "required": true,
+     "source": "cro-specialist/playbooks/landing-page-spec.md",
+     "choices": [
+      {
+       "en": "trust and proof first"
+      },
+      {
+       "en": "a short path to one action"
+      },
+      {
+       "en": "detailed and reassuring"
+      }
+     ],
+     "en": [
+      "How should the improved pages feel?"
+     ]
+    },
+    {
+     "id": "assets",
+     "records": "assets",
+     "required": true,
+     "source": "cro-specialist/playbooks/landing-page-spec.md",
+     "en": [
+      "Do you already have reviews, case studies, photos, a",
+      "logo and page copy we can use, or must they be written",
+      "or made?"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "scope",
+   "title": {
+    "en": "Scope"
+   },
+   "questions": [
+    {
+     "id": "pages",
+     "field": "pages",
+     "required": true,
+     "source": "cro-specialist/playbooks/cro-audit.md",
+     "en": [
+      "Which pages or flows should we improve first",
+      "(addresses)?"
+     ]
+    },
+    {
+     "id": "numbers",
+     "field": "numbers",
+     "required": true,
+     "source": "cro-specialist/playbooks/funnel-analysis.md",
+     "en": [
+      "Roughly how many visitors, enquiries and sales do you",
+      "have per month? Say I will check if unsure."
+     ]
+    },
+    {
+     "id": "language",
+     "field": "language",
+     "required": true,
+     "source": "cro-specialist/frameworks/arabic-rtl-evidence.md",
+     "en": [
+      "Which language should the work be in: English, Arabic or",
+      "both? Arabic is written in Modern Standard Arabic."
+     ]
+    },
+    {
+     "id": "deliverables",
+     "records": "deliverables",
+     "required": true,
+     "askLast": true,
+     "source": "cro-specialist/playbooks/experiment-plan.md",
+     "en": [
+      "Here is the exact list of what we will deliver. Please",
+      "read it, then press Approve or say yes."
+     ]
+    }
+   ]
+  },
+  {
+   "id": "technical-launch",
+   "title": {
+    "en": "Technical and launch"
+   },
+   "questions": [
+    {
+     "id": "tools",
+     "field": "tools",
+     "required": true,
+     "source": "cro-specialist/playbooks/clarity-settings.md",
+     "en": [
+      "Which analytics, form, chat or heatmap tools are on your",
+      "pages, and who has access?"
+     ]
+    },
+    {
+     "id": "editor",
+     "field": "editor",
+     "required": true,
+     "source": "cro-specialist/playbooks/rollout-and-learning.md",
+     "en": [
+      "Who can change the pages, and how fast?"
+     ]
+    },
+    {
+     "id": "traffic",
+     "field": "traffic",
+     "required": false,
+     "source": "cro-specialist/playbooks/low-traffic-pages.md",
+     "en": [
+      "Where does your traffic come from (ads, search, social,",
+      "word of mouth)?"
+     ]
+    },
+    {
+     "id": "launch",
+     "field": "launch",
+     "required": true,
+     "source": "cro-specialist/playbooks/experiment-plan.md",
+     "en": [
+      "By what date do you want the first changes live?"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "local-details",
+   "title": {
+    "en": "Local details"
+   },
+   "questions": [
+    {
+     "id": "licence",
+     "field": "licence",
+     "required": false,
+     "requiredFor": [
+      "health",
+      "property",
+      "finance",
+      "law",
+      "education",
+      "construction",
+      "hotels-hospitality",
+      "travel-tourism",
+      "food-drink",
+      "beauty-salons",
+      "fitness-wellness"
+     ],
+     "source": "cro-specialist/playbooks/store-conversion.md",
+     "en": [
+      "Does your sector need a licence, permit or approval",
+      "number shown on your pages (for example a trade licence",
+      "or a sector permit)? We only show what you give us and",
+      "never claim compliance."
+     ]
+    }
+   ]
+  }
  ],
  "guardrails": {
   "directions": [
-   { "id": "trust-and-proof-first",
-     "en": ["Trust and proof first: reviews, numbers and",
-            "guarantees up top."],
-     "ar": ["الثقة والإثباتات أولًا: التقييمات والأرقام",
-            "والضمانات في الأعلى."] },
-   { "id": "short-path-one-action",
-     "en": ["Short path to one action: fewer fields, one clear",
-            "button."],
-     "ar": ["مسار قصير نحو إجراء واحد: حقول أقل وزر واضح."] },
-   { "id": "detailed-and-reassuring",
-     "en": ["Detailed and reassuring: answers every doubt",
-            "before the ask."],
-     "ar": ["مفصّلة وتبعث الطمأنينة: تجيب عن كل شك قبل الطلب."] }
+   {
+    "id": "trust-and-proof-first",
+    "en": [
+     "Trust and proof first: reviews, numbers and",
+     "guarantees up top."
+    ]
+   },
+   {
+    "id": "short-path-one-action",
+    "en": [
+     "Short path to one action: fewer fields, one clear",
+     "button."
+    ]
+   },
+   {
+    "id": "detailed-and-reassuring",
+    "en": [
+     "Detailed and reassuring: answers every doubt",
+     "before the ask."
+    ]
+   }
   ],
-  "assetKinds": ["copy", "photos", "logo"],
-  "confirmWords": ["Confirmed", "تم التأكيد"]
+  "assetKinds": [
+   "copy",
+   "photos",
+   "logo"
+  ],
+  "confirmWords": [
+   "Confirmed"
+  ]
  }
 }

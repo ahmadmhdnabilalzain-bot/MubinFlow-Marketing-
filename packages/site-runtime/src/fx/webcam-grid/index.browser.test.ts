@@ -6,6 +6,7 @@ import { chromium, type Browser, type BrowserContext, type Page }
   from "playwright-core";
 import { afterAll, beforeAll, describe, expect, it } from "vitest";
 import { findChromium } from "../../../../site-look/src/chromium";
+import { clientLine } from "../../../../../org/client-arabic/lines";
 
 // Set PROOF_DIR to also file the numbers and the pictures.
 const PROOF = process.env["PROOF_DIR"];
@@ -172,7 +173,8 @@ describe("allowed", () => {
   it("shows Arabic right to left", async () => {
     const { c, p } = await open({ lang: "ar" });
     expect(await p.locator(".wcg").getAttribute("dir")).toBe("rtl");
-    expect(await p.locator(".wcg__btn").textContent()).toBe("تشغيل الكاميرا");
+    expect(await p.locator(".wcg__btn").textContent()).toBe(
+      clientLine("fx-webcam.on").ar);
     await press(p);
     await p.waitForFunction(() => (window as never as { __wcg: {
       frames(): number } }).__wcg.frames() > 3);
