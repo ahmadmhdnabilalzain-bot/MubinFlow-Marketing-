@@ -149,7 +149,10 @@ async function checkWidth(browser, base, file, width, d, hrefs) {
     const more = [...loaderFaults([...new Set([...early,
       ...await page.evaluate(readLoader)])]),
     ...contrastFaults(await page.evaluate(readText)),
-    ...pictureFaults(await page.evaluate(readPictures))];
+    // d.pictures false: a draft, before the hardening step makes the
+    // pictures (the final site is always read with them)
+    ...(d.pictures === false ? [] : pictureFaults(
+      await page.evaluate(readPictures)))];
     await page.evaluate(clickAll);
     await page.waitForTimeout(100);
     const m = await motionRead(browser, base, file, width);

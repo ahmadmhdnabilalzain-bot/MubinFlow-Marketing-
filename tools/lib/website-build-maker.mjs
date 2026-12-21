@@ -209,8 +209,8 @@ export function buildMaker(deps = {}) {
       deps.shaderModel ?? 'claude-sonnet-5-5', task: req.prompt,
     system: 'You write GLSL ES 3.00 fragment shaders for a UAE web page.',
     }))).text;
-    const qa = (f) => (deps.qa ?? siteQaFaults)(f,
-      { handlers: deps.handlers ?? [FORM_HANDLER] });
+    const qa = (f, more = {}) => (deps.qa ?? siteQaFaults)(f,
+      { handlers: deps.handlers ?? [FORM_HANDLER], ...more });
     const gen = (t) => generateWith({ id: `${ctx.jobNumber}:website-build:`
       + `${n += 1}`, kind: 'website', service: 'website', task: t,
     visual: true }, asked, { config: deps.loop, look });
@@ -248,7 +248,8 @@ export function buildMaker(deps = {}) {
         bad = [...assembledFaults(built.html, out),
           ...await (deps.clip ?? clipFaults)(file),
           // fix-site-qa: the page is opened as a visitor would use it
-          ...await qa(file)];
+          // the pictures are made by the hardening step: read at the end
+          ...await qa(file, { pictures: deps.harden === false })];
       }
       if (bad.length === 0 || round === 1) break;
       const fix = `${full}\n\nYour page was refused: ${bad.slice(0, 6)
