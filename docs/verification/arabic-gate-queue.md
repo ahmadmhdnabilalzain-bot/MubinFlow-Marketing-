@@ -2576,7 +2576,7 @@ then add the group to `org/client-arabic/gated.json`.
 - `intake-conversion.q.goal`
   EN: What counts as a conversion for you (a call, a form, a booking, a sale),
   and how many do you get per month today?
-  AR: ما الذي يُعدّ تحويلًا لديك (مكالمة، نموذج، حجز، عملية بيع)، وكم عدد ما
+  AR: ما الذي يُعدّ تحويلًا لديك (مكالمة، نموذج، حجز، عملية بيع)، وما عدد ما
   تحصل عليه شهريًا اليوم؟
 - `intake-conversion.q.whyUs`
   EN: Why do your best customers choose you over your top two competitors?
@@ -2617,8 +2617,8 @@ then add the group to `org/client-arabic/gated.json`.
 - `intake-conversion.q.numbers`
   EN: Roughly how many visitors, enquiries and sales do you have per month?
   Say I will check if unsure.
-  AR: كم تقريبًا عدد الزوّار والاستفسارات والمبيعات شهريًا؟ اكتب سأتحقق إن لم
-  تكن متأكدًا.
+  AR: ما العدد التقريبي للزوّار والاستفسارات والمبيعات شهريًا؟ اكتب سأتحقق إن
+  لم تكن متأكدًا.
 - `intake-conversion.q.language`
   EN: Which language should the work be in: English, Arabic or both? Arabic is
   written in Modern Standard Arabic.
@@ -2720,11 +2720,11 @@ then add the group to `org/client-arabic/gated.json`.
   AR: النطاق
 - `intake-email-and-messaging.q.channels`
   EN: Which channels do you want: email, WhatsApp, SMS?
-  AR: ما القنوات التي تريدها: البريد الإلكتروني، واتساب، الرسائل النصية؟
+  AR: ما القنوات التي تريدها: البريد الإلكتروني، WhatsApp، الرسائل النصية؟
 - `intake-email-and-messaging.q.list`
   EN: How many contacts do you have, where did they come from, and did they
   agree to hear from you? We record what you tell us.
-  AR: كم عدد جهات الاتصال لديك، ومن أين جاءت، وهل وافقوا على تلقي رسائلك؟
+  AR: ما عدد جهات الاتصال لديك، ومن أين جاءت، وهل وافقوا على تلقي رسائلك؟
   نسجّل ما تخبرنا به.
 - `intake-email-and-messaging.q.flows`
   EN: Which automatic messages do you need first: welcome, abandoned cart,
@@ -2945,13 +2945,13 @@ then add the group to `org/client-arabic/gated.json`.
 - `intake-organic-social.q.channels`
   EN: Which platforms do you use or want (Instagram, TikTok, LinkedIn,
   Facebook, YouTube, Snapchat), and what are your handles?
-  AR: ما المنصات التي تستخدمها أو تريدها (إنستغرام، تيك توك، لينكدإن، فيسبوك،
-  يوتيوب، سناب شات)، وما أسماء حساباتك؟
+  AR: ما المنصات التي تستخدمها أو تريدها (Instagram، TikTok، LinkedIn،
+  Facebook، YouTube، Snapchat)، وما أسماء حساباتك؟
 - `intake-organic-social.q.cadence`
   EN: How many posts a week do you want, and in which formats: photos,
   carousels, reels, stories, live?
-  AR: كم عدد المنشورات التي تريدها أسبوعيًا، وبأي صيغ: صور، منشورات متعددة
-  الصور، ريلز، قصص، بث مباشر؟
+  AR: ما عدد المنشورات التي تريدها أسبوعيًا، وبأي صيغ: صور، منشورات متعددة
+  الصور، Reels، قصص، بث مباشر؟
 - `intake-organic-social.q.language`
   EN: Which language should the work be in: English, Arabic or both? Arabic is
   written in Modern Standard Arabic.
@@ -2992,7 +2992,7 @@ then add the group to `org/client-arabic/gated.json`.
   AR: حساب أنيق وراقٍ: شبكة هادئة وتصوير قوي وكلمات قليلة.
 - `intake-organic-social.dir.playful-short-video`
   EN: Playful short-video first: reels, trends and fast cuts.
-  AR: فيديو قصير مرح أولًا: ريلز واتجاهات ومقاطع سريعة.
+  AR: فيديو قصير مرح أولًا: Reels واتجاهات ومقاطع سريعة.
 - `intake-organic-social.dir.warm-community`
   EN: Warm community: people, behind the scenes and replies.
   AR: مجتمع دافئ: وجوه الناس وكواليس العمل والردود.
@@ -3014,7 +3014,7 @@ then add the group to `org/client-arabic/gated.json`.
 - `intake-paid-search.q.goal`
   EN: What should a click on your ad become: a call, a form, a WhatsApp
   message or a sale, and what is one worth in AED?
-  AR: ماذا يجب أن تصبح النقرة على إعلانك: مكالمة، نموذجًا، رسالة واتساب أم
+  AR: ماذا يجب أن تصبح النقرة على إعلانك: مكالمة، نموذجًا، رسالة WhatsApp أم
   عملية بيع، وكم تساوي بالدرهم؟
 - `intake-paid-search.q.whyUs`
   EN: Why do your best customers choose you over your top two competitors?
@@ -3052,7 +3052,7 @@ then add the group to `org/client-arabic/gated.json`.
 - `intake-paid-search.q.services`
   EN: Which products or services should we advertise first, and which should
   we never advertise?
-  AR: ما المنتجات أو الخدمات التي نعلن عنها أولًا، وما التي لا نعلن عنها
+  AR: ما المنتجات أو الخدمات التي نعلن عنها أولًا، وما التي لن نعلن عنها
   أبدًا؟
 - `intake-paid-search.q.campaigns`
   EN: Which campaign types do you want: search, shopping, performance max,
@@ -3081,7 +3081,7 @@ then add the group to `org/client-arabic/gated.json`.
 - `intake-paid-search.q.tracking`
   EN: Do you have a Google Ads account, analytics and call or form tracking,
   and who owns them?
-  AR: هل لديك حساب إعلانات غوغل وتحليلات وتتبع للمكالمات أو النماذج، ومن
+  AR: هل لديك حساب إعلانات Google وتحليلات وتتبع للمكالمات أو النماذج، ومن
   يملكها؟
 - `intake-paid-search.q.launch`
   EN: By what date should the first ads run?
@@ -3161,8 +3161,8 @@ then add the group to `org/client-arabic/gated.json`.
 - `intake-paid-social.q.channels`
   EN: Which platforms should run ads: Instagram, Facebook, TikTok, Snapchat,
   LinkedIn?
-  AR: على أي المنصات تريد الإعلانات: إنستغرام، فيسبوك، تيك توك، سناب شات،
-  لينكدإن؟
+  AR: على أي المنصات تريد الإعلانات: Instagram، Facebook، TikTok، Snapchat،
+  LinkedIn؟
 - `intake-paid-social.q.budget`
   EN: What is your monthly ad budget in AED?
   AR: كم ميزانيتك الإعلانية الشهرية بالدرهم؟
@@ -3187,7 +3187,7 @@ then add the group to `org/client-arabic/gated.json`.
 - `intake-paid-social.q.destination`
   EN: Where do the ads send people: a page, a form, WhatsApp or a shop, and is
   tracking installed there?
-  AR: إلى أين تقود الإعلانات الناس: صفحة، نموذج، واتساب أم متجر، وهل التتبع
+  AR: إلى أين تقود الإعلانات الناس: صفحة، نموذج، WhatsApp أم متجر، وهل التتبع
   مثبّت هناك؟
 - `intake-paid-social.q.access`
   EN: Who owns your business manager and ad account, and who holds the payment
@@ -3298,8 +3298,8 @@ then add the group to `org/client-arabic/gated.json`.
 - `intake-paid.q.tracking`
   EN: Where should a result be counted: a form, calls, WhatsApp or a checkout,
   and is tracking already installed?
-  AR: أين يُحتسب النجاح: نموذج، مكالمات، واتساب أم صفحة دفع، وهل التتبع مثبّت
-  بالفعل؟
+  AR: أين يُحتسب النجاح: نموذج، مكالمات، WhatsApp أم صفحة دفع، وهل التتبع
+  مثبّت بالفعل؟
 - `intake-paid.q.access`
   EN: Who owns your ad accounts and the payment card, and can they add us as a
   partner?
@@ -3374,8 +3374,8 @@ then add the group to `org/client-arabic/gated.json`.
 - `intake-search-keywords.q.assets`
   EN: Do you already have a keyword list, service pages and a logo to use, or
   are we starting from scratch?
-  AR: هل لديك قائمة كلمات مفتاحية وصفحات خدمات وشعار للاستخدام، أم سنبدأ من
-  الصفر؟
+  AR: هل لديك قائمة بالكلمات المفتاحية وصفحات خدمات وشعار للاستخدام، أم سنبدأ
+  من الصفر؟
 - `intake-search-keywords.stage.scope`
   EN: Scope
   AR: النطاق
@@ -3403,7 +3403,7 @@ then add the group to `org/client-arabic/gated.json`.
 - `intake-search-keywords.q.site`
   EN: What is your website address, and do you have Search Console and
   analytics set up?
-  AR: ما عنوان موقعك، وهل لديك أداة سيرش كونسول والتحليلات مفعّلة؟
+  AR: ما عنوان موقعك، وهل لديك أداة Search Console والتحليلات مفعّلة؟
 - `intake-search-keywords.q.tools`
   EN: Which tools or reports do you already use for keywords?
   AR: ما الأدوات أو التقارير التي تستخدمها حاليًا للكلمات المفتاحية؟
@@ -3446,7 +3446,7 @@ then add the group to `org/client-arabic/gated.json`.
   EN: What should better search and smart-answer visibility bring you: calls,
   bookings, sales or trust, and how many per month today?
   AR: ما الذي تريد أن يحققه تحسين الظهور في البحث وفي الإجابات الذكية:
-  مكالمات، حجوزات، مبيعات أم ثقة، وكم عددها شهريًا اليوم؟
+  مكالمات، حجوزات، مبيعات أم ثقة، وما عددها شهريًا اليوم؟
 - `intake-search-optimisation.q.whyUs`
   EN: Why do your best customers choose you over your top two competitors?
   Name them if you can.
@@ -3491,8 +3491,8 @@ then add the group to `org/client-arabic/gated.json`.
 - `intake-search-optimisation.q.locations`
   EN: How many branches or areas do you serve, and do you have a Google
   Business Profile for each?
-  AR: كم عدد فروعك أو المناطق التي تخدمها، وهل لكل منها ملف نشاط تجاري على
-  غوغل؟
+  AR: ما عدد فروعك أو المناطق التي تخدمها، وهل لكل منها ملف نشاط تجاري على
+  Google؟
 - `intake-search-optimisation.q.language`
   EN: Which language should the work be in: English, Arabic or both? Arabic is
   written in Modern Standard Arabic.
@@ -3508,7 +3508,7 @@ then add the group to `org/client-arabic/gated.json`.
   AR: الجوانب التقنية والإطلاق
 - `intake-search-optimisation.q.access`
   EN: Who can give us Search Console, analytics and website editor access?
-  AR: من يستطيع منحنا صلاحية سيرش كونسول والتحليلات ومحرر الموقع؟
+  AR: من يستطيع منحنا صلاحية Search Console والتحليلات ومحرر الموقع؟
 - `intake-search-optimisation.q.developer`
   EN: Who changes your website (an agency, a developer or you), and are any
   redesigns or moves planned?
@@ -3560,7 +3560,7 @@ then add the group to `org/client-arabic/gated.json`.
   action you want them to take (book a call, buy, request a quote, WhatsApp
   you)?
   AR: عندما يصل أحدهم إلى موقعك، ما الإجراء الأهم الذي تريده أن يتخذه (حجز
-  مكالمة، الشراء، طلب عرض سعر، مراسلتك على واتساب)؟
+  مكالمة، الشراء، طلب عرض سعر، مراسلتك على WhatsApp)؟
 - `intake-website.q.whyUs`
   EN: Why do your best customers choose you over your top two competitors?
   AR: لماذا يختارك أفضل عملائك بدلًا من أقوى منافسَين لك؟
@@ -3602,7 +3602,7 @@ then add the group to `org/client-arabic/gated.json`.
 - `intake-website.q.tools`
   EN: Which tools must the site connect to: WhatsApp, booking, CRM, payment,
   email? Say none if none.
-  AR: بأي أدوات يجب أن يرتبط الموقع: واتساب، الحجز، إدارة العملاء، الدفع،
+  AR: بأي أدوات يجب أن يرتبط الموقع: WhatsApp، الحجز، إدارة العملاء، الدفع،
   البريد؟ اكتب لا شيء إن لم يكن هناك.
 - `intake-website.q.language`
   EN: Should the site be in English, Arabic or both? The Arabic will be Modern
@@ -3634,7 +3634,7 @@ then add the group to `org/client-arabic/gated.json`.
 - `intake-website.q.enquiries`
   EN: Where must form enquiries arrive (which email, WhatsApp number or
   system), and who answers them?
-  AR: إلى أين يجب أن تصل استفسارات النماذج (أي بريد أو رقم واتساب أو نظام)،
+  AR: إلى أين يجب أن تصل استفسارات النماذج (أي بريد أو رقم WhatsApp أو نظام)،
   ومن يردّ عليها؟
 - `intake-website.stage.local-details`
   EN: Local details
@@ -3644,7 +3644,7 @@ then add the group to `org/client-arabic/gated.json`.
   sector permit number (for example a RERA permit for property, a DHA licence
   for a clinic)? We only display what you give us.
   AR: هل يحتاج التذييل إلى عرض رقم الرخصة التجارية في الإمارات أو الرقم
-  الضريبي (TRN) أو رقم تصريح قطاعي (مثل تصريح ريرا للعقار أو رخصة هيئة الصحة
+  الضريبي (TRN) أو رقم تصريح قطاعي (مثل تصريح RERA للعقار أو رخصة هيئة الصحة
   بدبي للعيادة)؟ نعرض فقط ما تزوّدنا به.
 - `intake-website.dir.dark-editorial-luxury`
   EN: Dark editorial luxury: deep tones, large type, slow reveals.
@@ -3719,7 +3719,7 @@ then add the group to `org/client-arabic/gated.json`.
   AR: الموقع الإلكتروني
 - `service-chats.name.logo`
   EN: Logo and identity (business cards, email signatures, stamps)
-  AR: الشعار والهوية البصرية (بطاقات الأعمال وتواقيع البريد والأختام)
+  AR: الشعار والهوية البصرية (بطاقات الأعمال وتوقيعات البريد والأختام)
 - `service-chats.name.social-content`
   EN: Social media content creation
   AR: إنشاء محتوى وسائل التواصل الاجتماعي
@@ -3786,7 +3786,7 @@ then add the group to `org/client-arabic/gated.json`.
   AR: وجهة المهتمين
 - `setup-choices.leads.whatsapp`
   EN: My WhatsApp
-  AR: واتساب الخاص بي
+  AR: WhatsApp الخاص بي
 - `setup-choices.leads.platform`
   EN: Messages kept on the platform
   AR: الرسائل على المنصة نفسها
