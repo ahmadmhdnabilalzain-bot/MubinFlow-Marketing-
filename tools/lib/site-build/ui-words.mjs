@@ -14,12 +14,17 @@ const IDS = { skip: 'ui-words.skip', pages: 'ui-words.pages',
   send: 'site-forms.send', trap: 'site-forms.trap',
   consent: 'site-forms.consent' };
 
-/** { en: {...}, ar: {...} }; {business} is filled with `business`. */
+/** { en: {...}, ar: {...} }; {business} is filled with `business`.
+ * `ar.english`: the ids still shown in English because their group has
+ * not passed the Arabic gate (4wa); the page marks them as English and
+ * the build reports them. */
 export async function uiWords(business) {
   await schemaTools();
-  const { clientLine } = await import(path.join(ROOT,
+  const { clientLine, shownLang } = await import(path.join(ROOT,
     'org/client-arabic/lines.ts'));
-  const out = { en: { other: 'العربية' }, ar: { other: 'English' } };
+  const out = { en: { other: 'العربية' }, ar: { other: 'English',
+    english: Object.values(IDS).filter((id) => shownLang('ar', id)
+      === 'en') } };
   for (const [key, id] of Object.entries(IDS)) {
     const line = clientLine(id, { business });
     out.en[key] = line.en;

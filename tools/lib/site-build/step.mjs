@@ -101,6 +101,8 @@ async function filed(ctx, deps, gates, { r, out, concept, started }) {
     buildDir: path.relative(path.dirname(ctx.file), out),
     ...(r.ctx.origin ? { origin: r.ctx.origin } : {}),
     pages: files, fallbacks: r.fallbacks,
+    ...(r.englishOnArabic?.length ? { englishOnArabic:
+      r.englishOnArabic } : {}),
     files: files.map((f) => path.relative(process.cwd(), path.join(out, f))),
     findings: 0, points: [], returns: 0, decidedBy: null, done: true,
     started: uae(started), finished: uae(Date.now()), costUsd: r.cost,

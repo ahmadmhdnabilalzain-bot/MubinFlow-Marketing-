@@ -18,7 +18,7 @@ const F = SOURCE.ar.footer;
 function approvalAr() {
   const text = fs.readFileSync(path.join(ROOT,
     'docs/link/terms-silence.md'), 'utf8');
-  const p = text.split(/\n\s*\n/).find((x) => /^[^A-Za-z]*\*\*/.test(x
+  const p = text.split(/\n\s*\n/).find((x) => /^\*\*[\u0600-\u06FF]/.test(x
     .trim()) && x.includes('7'));
   const all = p.replace(/\*\*[^*]+\*\*\s*/, '').replace(/\s+/g, ' ').trim();
   // whole sentences up to the answer block's length
@@ -34,6 +34,7 @@ function approvalAr() {
 const branded = (t) => t.replace(/MubinFlow(?! - )/g,
   'MubinFlow - Marketing');
 const made = branded(F.made);
+const LIVE = `- ${A.insurance.name}\n- ${A.marketing.name}`;
 const P = {
   // the marketing line's last sentence: the rest names "AI" (4kl)
   mk: `${A.marketing.line.split(/\.\s+/).at(-1)}. ${F.tagline} ${made} `
@@ -59,9 +60,6 @@ const E = {
     + 'senior member of our team reads your answer before anything is done.',
 };
 
-const names = (s, keys) => keys.map((k) => `- ${s[k].name}`).join('\n');
-const SOON = ['projects', 'legal', 'fnb', 'events', 'facilities',
-  'factories'];
 
 const md = (h1, lead, sections, footer = '') => [`# ${h1}`, lead,
   ...sections.map(([h, ...rest]) => [`## ${h}`, ...rest].join('\n\n')),
@@ -89,10 +87,11 @@ export const copyFixture = () => ({ brief: {}, claimsList: [], selfCheck: {},
       english: md('Business systems built for the work you do', E.ib, [
         [S.insurance.name, E.ib],
         [S.marketing.name, E.mk],
-        ['Coming soon', E.mk, names(S, SOON)],
+        ['Systems you can use today', E.mk,
+          '- Insurance Brokers\n- Marketing'],
         ['You approve every piece of work', E.ok]], FOOT_EN),
       arabic: md(F.tagline, P.ib, [[A.insurance.name, P.ib],
-        [A.marketing.name, P.mk], [F.product, P.mk, names(A, SOON)],
+        [A.marketing.name, P.mk], [F.product, P.mk, LIVE],
         [F.about, P.ok]], FOOT_AR),
       seo: seo('Business systems for the UAE', F.tagline.slice(0, 40),
       E.ib, P.ib) }),
@@ -105,7 +104,7 @@ export const copyFixture = () => ({ brief: {}, claimsList: [], selfCheck: {},
         ['Claims and commissions', E.ib],
         ['See it working', E.ok]]),
       arabic: md(A.insurance.name, P.ib, [[F.tagline, P.ib],
-        [F.product, P.ib, names(A, SOON.slice(0, 4))],
+        [F.product, P.ib, LIVE],
         [F.company, P.ib], [F.about, P.ok]]),
       seo: seo('MubinFlow - Insurance Brokers', A.insurance.name, E.ib,
         P.ib) }),
@@ -117,7 +116,7 @@ export const copyFixture = () => ({ brief: {}, claimsList: [], selfCheck: {},
         ['How you stay in control', E.ok],
         ['Start a request', E.mk]]),
       arabic: md(A.marketing.name, P.mk, [
-        [F.product, P.mk, names(A, SOON.slice(0, 5))], [F.about, P.ok],
+        [F.product, P.mk, LIVE], [F.about, P.ok],
         [F.contact, P.mk]]),
       seo: seo('MubinFlow - Marketing', A.marketing.name,
         E.mk, P.mk) }),

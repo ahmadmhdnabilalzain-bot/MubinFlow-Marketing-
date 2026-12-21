@@ -9,7 +9,9 @@ const field = (lang, u, key, type, extra) => `<label>${esc(u[key])}`
 
 /** The form section; `n` is the section number, h the heading node. */
 export function formSection(lang, u, n, heading, paras) {
-  const inner = `<form id="contact">\n${[
+  const english = u.english?.some((id) => id.startsWith('site-forms.'));
+  const own = english ? ' lang="en" dir="ltr"' : '';
+  const inner = `<form id="contact"${own}>\n${[
     field(lang, u, 'name', 'text', 'autocomplete="name" required'),
     field(lang, u, 'email', 'email', 'autocomplete="email" required'),
     field(lang, u, 'phone', 'tel', 'autocomplete="tel"'),

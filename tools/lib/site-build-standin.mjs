@@ -3,6 +3,7 @@
 // call). The order given is never changed.
 import fs from 'node:fs';
 import path from 'node:path';
+import { pickedIdOf } from './concept-set.mjs';
 import { SCREENS, briefFixture, copyFixture } from './site-build-fixture.mjs';
 
 const ROOT = path.resolve(path.dirname(new URL(import.meta.url).pathname),
@@ -23,6 +24,9 @@ export function standInOrder(dir, job = path.join(ROOT,
   concept.body.landingConcepts[0].screenIds = SCREENS;
   const order = JSON.parse(fs.readFileSync(path.join(job, 'order.json'),
     'utf8'));
+  // the order's card pick (4yg) names the concept to build
+  const picked = pickedIdOf(order);
+  if (picked) concept.body.landingConcepts[0].id = picked;
   order.records.push(...[['website-concept', concept], ['website-brief',
     { body: briefFixture() }], ['website-copy', { body: copyFixture() }]]
     .map(([artifact, doc]) => ({ artifact, kind: 'make', done: true,

@@ -96,5 +96,7 @@ export async function buildSite(d) {
   const state = { cost, design, fallbacks, ctx: { ...base, theme,
     scene: sceneOf(design.systemJson, theme),
     systemCss: design.systemJson.css ?? '', plans } };
-  return gateRounds(state, plan, c, d, deps);
+  const result = await gateRounds(state, plan, c, d, deps);
+  return { ...result, englishOnArabic: plan.languages.includes('ar')
+    ? base.words.ar.english : [] };
 }
