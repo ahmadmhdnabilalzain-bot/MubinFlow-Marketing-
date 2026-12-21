@@ -103,3 +103,13 @@ tools/lib/owner-pick.mjs. Neither exists. The real path is below.
      LEAD ALERTS (triage records)
        demo/o1/website-build/slow: {"seat":"operations-manager","client":"demo
      CLIENT SAW A FAILURE LINE: false
+
+6. SUITE RESULT
+ node --test tools/*.test.mjs: 6459 tests, 6408 pass, 38 fail, 1 todo
+ (the Arabic row above). None of the 38 is in a file this unit touched.
+ Seen failing on the base branch too: the rules-register sweep (3),
+ video-paths 4ot, rules-u03 4t. The rest are media tests (ffmpeg,
+ real renders, captions, reframe, OTIO) that need tools this machine
+ lacks; not re-run one by one on the base.
+ vitest worker-service: 809 pass, 2 skipped. vitest apps/web job-clock
+ and job-progress: 34 pass. check-lines: ok.
