@@ -4,6 +4,8 @@
 set -eu
 cd "$(dirname "$0")/../../.."
 H=lab/w-cards-app/harness
+pkill -9 -f "harness/worker.ts" || true
+sleep 1
 psql -h 127.0.0.1 -p 5439 -U postgres -qc "drop database if exists cards" \
   -c "create database cards"
 npx tsx "$H/seed.ts" > /var/tmp/seed.out 2>&1
