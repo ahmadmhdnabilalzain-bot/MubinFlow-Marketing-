@@ -4421,3 +4421,14 @@ The owner's words are in
   sign-off of client brief v9 of order mubinflow-ae-site, recorded as
   an owner lift with these words; 4ua otherwise stands. The owner's
   typed sign-off of v9 (4yl) is recorded beside it.
+- **4yn** (2026-12-21) Owner: "the app should be really programmatic.
+  So in the client or the customer dashboard, it would show somewhere
+  in his main, like when he goes to his profile, it will show concept
+  approved later on. So every step we do should be documented for him
+  as well, not for us only." Rule, every client and service: each step
+  of an order that the flow records (brief signed, amendments,
+  concepts shown, concept picked or approved, pictures made, build
+  started and finished, reviews, approvals) appears in the client's
+  own dashboard as a dated timeline in their language, from the
+  order's records, never typed by hand; internal costs, seat names and
+  review notes stay internal.

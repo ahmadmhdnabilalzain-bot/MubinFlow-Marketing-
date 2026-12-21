@@ -688,5 +688,95 @@
    "tools/ledger-map.test.mjs"
   ],
   "why": "W-CONVERGE stopped at spec; Sonnet worker applies"
+ },
+ {
+  "id": "4ye",
+  "class": "fact",
+  "grade": "enforced",
+  "evidence": [
+   "tools/ledger-map.test.mjs"
+  ],
+  "why": "withdrawn by 4yf"
+ },
+ {
+  "id": "4yf",
+  "class": "fact",
+  "grade": "enforced",
+  "evidence": [
+   "tools/ledger-map.test.mjs"
+  ],
+  "why": "own site first; Fable advice pending"
+ },
+ {
+  "id": "4yg",
+  "class": "rule",
+  "grade": "partial",
+  "evidence": [
+   "docs/briefs/w-cards-1.md"
+  ],
+  "why": "card path stage 1 in build (W-CARDS-1)"
+ },
+ {
+  "id": "4yh",
+  "class": "rule",
+  "grade": "partial",
+  "evidence": [
+   "tools/lib/preview-run.mjs"
+  ],
+  "why": "card-path pictures by Nano Banana with a fact check: stage 2"
+ },
+ {
+  "id": "4yi",
+  "class": "rule",
+  "grade": "partial",
+  "evidence": [
+   "packages/runner/tests/tool-subsets.test.ts"
+  ],
+  "why": "tool-byte ceiling becomes a monitor (W-CONVERGE-APPLY)"
+ },
+ {
+  "id": "4yj",
+  "class": "rule",
+  "grade": "partial",
+  "evidence": [
+   "tools/lib/concept-sheet.mjs"
+  ],
+  "why": "card sheet rivals from order data (W-CARDS-1)"
+ },
+ {
+  "id": "4yk",
+  "class": "rule",
+  "grade": "partial",
+  "evidence": [
+   "tools/lib/concept-sheet.mjs"
+  ],
+  "why": "sheet line; library parity with horizonx open"
+ },
+ {
+  "id": "4yl",
+  "class": "fact",
+  "grade": "enforced",
+  "evidence": [
+   "tools/ledger-map.test.mjs"
+  ],
+  "why": "owner signed brief v9"
+ },
+ {
+  "id": "4ym",
+  "class": "fact",
+  "grade": "enforced",
+  "evidence": [
+   "tools/ledger-map.test.mjs"
+  ],
+  "why": "one-step owner lift of 4ua"
+ },
+ {
+  "id": "4yn",
+  "class": "rule",
+  "grade": "partial",
+  "evidence": [
+   "apps/web"
+  ],
+  "why": "client order timeline from records: to build"
  }
 ]

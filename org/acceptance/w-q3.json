@@ -27,5 +27,6 @@
     "Engine suite: website-engine test 2 fails on keen head",
     "Live run: Stripe test mode over a recorded HTTP seam, no live key"
   ],
-  "status": "not done"
+  "status": "not done",
+  "reason": "not done 2026-12-21: gaps open"
 }

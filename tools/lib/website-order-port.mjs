@@ -47,7 +47,10 @@ export function websiteOrderPort(client, files, flow, dry = false,
   const lockPick = async (c, id) => {
     if (!picks) return null;
     const rec = await picks.read(c, jobNumberOf(files[id], id));
-    const r = takeLockedPick(files[id], rec, picks.now());
+    // no order waits on a clock for its pick (LEDGER 4xm, 4yc): the
+    // pick counts at once, whatever lock time an older record carries
+    const at = rec ? rec.lockedAt : picks.now();
+    const r = takeLockedPick(files[id], rec, at);
     return r.status === 'waiting' ? r.until : null;
   };
   /** The client's agreed concept adjustments join the order through

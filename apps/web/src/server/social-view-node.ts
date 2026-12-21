@@ -2,7 +2,7 @@
 // service: loaded as Node loads it (never bundled), by social-view.ts.
 // It holds no seat and no host: the seat checks stay in social-view.ts.
 import path from "node:path";
-import { capacityCheck } from "./social-capacity";
+import { capacityCheck } from "./social-capacity-node";
 import {
   fileRecords, offerFirstDay, recordSocialAct, setFirstDay, setSplit,
   socialPieces,

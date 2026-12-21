@@ -22,7 +22,9 @@ beforeAll(async () => {
   const folder = makeRun();
   const root = fs.mkdtempSync(path.join(os.tmpdir(), "soe-"));
   const home = path.join(root, ID);
-  fs.cpSync(path.join(REPO, "jobs", ID), home, { recursive: true });
+  // a frozen copy of the order awaiting its brief, not the live order
+  fs.cpSync(path.join(REPO, "jobs/fixtures/site-order-awaiting-brief"), home,
+    { recursive: true });
   const f = path.join(home, "order.json");
   const o = JSON.parse(fs.readFileSync(f, "utf8"));
   o.awaiting = o.awaiting.map((a: { doc: string }) => ({ ...a,

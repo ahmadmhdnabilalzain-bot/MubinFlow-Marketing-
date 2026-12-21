@@ -1,0 +1,4 @@
+filed: 2026-12-21
+cmd: node tools/pool.mjs ingest-check
+pool ingests: every source is at the baseline or ingested
+exit: 0

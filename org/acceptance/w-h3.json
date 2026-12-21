@@ -20,5 +20,6 @@
     "Test uses fixed 2026-12 dates against the real clock",
     "Live run engine-run2.txt: W-H2, fake clock, stand-in agents, no paid call"
   ],
-  "status": "not done"
+  "status": "not done",
+  "reason": "not done 2026-12-21: gaps open"
 }

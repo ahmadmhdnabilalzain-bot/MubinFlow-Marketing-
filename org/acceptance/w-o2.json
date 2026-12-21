@@ -19,5 +19,6 @@
   "gaps": [
     "Live run does not name Postgres: shared store proved in memory only"
   ],
-  "status": "not done"
+  "status": "not done",
+  "reason": "not done 2026-12-21: gaps open"
 }

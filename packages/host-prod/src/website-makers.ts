@@ -22,7 +22,8 @@ Promise<{ makers: Makers; motion: boolean } | null> {
   const file = path.join(REPO, "tools/lib/website-makers.mjs");
   if (!env.MF_JOBS_ROOT || !fs.existsSync(file)) return null;
   const m = await import(pathToFileURL(file).href) as Mod;
-  const makers = m.makersFor({ live: true, jobsRoot: env.MF_JOBS_ROOT,
+  const makers = m.makersFor({ live: true, arabicLive: true,
+    jobsRoot: env.MF_JOBS_ROOT,
     ...(env.MARKETING_BRAND_DIR ? { brandDir: env.MARKETING_BRAND_DIR }
       : {}), ...extra });
   return { makers, motion: m.motionJoined(makers) };

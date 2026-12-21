@@ -601,6 +601,52 @@ study them; an aspect with no picture filed is studied from the live site or
 written as not seen. A reference not seen is never described from memory. Read
 your job's sector and, for video, the owner films.
 
+## automotive
+
+- @zigwheels_uae (category-rivals): https://www.zigwheels.ae; pictures filed
+  for copy, imagery, type, colour, layout, speed, phone; absent: motion (No
+  recording made: still pictures only, home page.); templates (One page kind
+  only: home.).
+- @lexusuae (category-rivals): https://www.lexus.ae; pictures filed for copy,
+  imagery, type, colour, layout, speed, phone; absent: motion (No recording
+  made: still pictures only, home page.); templates (One page kind only:
+  home.).
+- @dubicars (category-rivals): https://www.dubicars.com; pictures filed for
+  copy, imagery, type, colour, layout, speed, phone; absent: motion (No
+  recording made: still pictures only, home page.); templates (One page kind
+  only: home.).
+- @gocarswitch (category-rivals): https://www.carswitch.com; pictures filed
+  for copy, imagery, type, colour, layout, speed, phone; absent: motion (No
+  recording made: still pictures only, home page.); templates (One page kind
+  only: home.).
+- @alfuttaim (category-rivals): https://www.alfuttaim.com; pictures filed for
+  copy, imagery, type, colour, layout, speed, phone; absent: motion (No
+  recording made: still pictures only, home page.); templates (One page kind
+  only: home.).
+
+## beauty-salons
+
+- @tipsandtoesme (category-rivals): https://www.tipsandtoes.com; pictures
+  filed for copy, imagery, type, colour, layout, speed, phone; absent: motion
+  (No recording made: still pictures only, home page.); templates (One page
+  kind only: home.).
+- @pastelssalon (category-rivals): https://www.pastels-salon.com; pictures
+  filed for copy, imagery, type, colour, layout, speed, phone; absent: motion
+  (No recording made: still pictures only, home page.); templates (One page
+  kind only: home.).
+- @story92.dubai (category-rivals): https://story92.com; pictures filed for
+  copy, imagery, type, colour, layout, speed, phone; absent: motion (No
+  recording made: still pictures only, home page.); templates (One page kind
+  only: home.).
+- @sistersbl (category-rivals): https://sistersbeautylounge.com; pictures
+  filed for copy, imagery, type, colour, layout, speed, phone; absent: motion
+  (No recording made: still pictures only, home page.); templates (One page
+  kind only: home.).
+- @sephoramiddleeast (category-rivals): https://www.sephora.me; pictures filed
+  for copy, imagery, type, colour, layout, speed, phone; absent: motion (No
+  recording made: still pictures only, home page.); templates (One page kind
+  only: home.).
+
 ## consultancy
 
 - seosherpa (seo): https://seosherpa.com; pictures filed for copy, imagery,
@@ -633,6 +679,26 @@ your job's sector and, for video, the owner films.
   page language is en-US.).
 - vowels.ae (brand): https://vowels.ae; not seen: no picture is filed, so it
   is never described or scored as beaten.
+- @virtuzone (category-rivals): https://www.virtuzone.com; pictures filed for
+  copy, imagery, type, colour, layout, speed, phone; absent: motion (No
+  recording made: still pictures only, home page.); templates (One page kind
+  only: home.).
+- @meydanfreezone (category-rivals): https://www.meydanfz.ae; pictures filed
+  for copy, imagery, type, colour, layout, speed, phone; absent: motion (No
+  recording made: still pictures only, home page.); templates (One page kind
+  only: home.).
+- @shuraabusinesssetup (category-rivals): https://www.shuraa.com; pictures
+  filed for copy, imagery, type, colour, layout, speed, phone; absent: motion
+  (No recording made: still pictures only, home page.); templates (One page
+  kind only: home.).
+- @creativezonedxb (category-rivals): https://www.creativezone.ae; pictures
+  filed for copy, imagery, type, colour, layout, speed, phone; absent: motion
+  (No recording made: still pictures only, home page.); templates (One page
+  kind only: home.).
+- @kpmglowergulf (category-rivals): https://kpmg.com/ae; pictures filed for
+  copy, imagery, type, colour, layout, speed, phone; absent: motion (No
+  recording made: still pictures only, home page.); templates (One page kind
+  only: home.).
 
 ## consumer
 
@@ -679,6 +745,37 @@ your job's sector and, for video, the owner films.
   for copy, imagery, type, colour, layout, motion, icons, texture, templates,
   menus, interaction, forms, speed, phone; absent: arabic (No Arabic version
   offered; page language is en-US.).
+- @thedubaimall (category-rivals): https://www.thedubaimall.com; pictures
+  filed for copy, imagery, type, colour, layout, speed, phone; absent: motion
+  (No recording made: still pictures only, home page.); templates (One page
+  kind only: home.).
+- @ikeauae (category-rivals): https://www.ikea.com/ae; pictures filed for
+  copy, imagery, type, colour, layout, speed, phone; absent: motion (No
+  recording made: still pictures only, home page.); templates (One page kind
+  only: home.).
+
+## education
+
+- @gems_education (category-rivals): https://www.gemseducation.com; pictures
+  filed for copy, imagery, type, colour, layout, speed, phone; absent: motion
+  (No recording made: still pictures only, home page.); templates (One page
+  kind only: home.).
+- @taaleemuae (category-rivals): https://www.taaleem.ae; pictures filed for
+  copy, imagery, type, colour, layout, speed, phone; absent: motion (No
+  recording made: still pictures only, home page.); templates (One page kind
+  only: home.).
+- @jessdubaischool (category-rivals): https://www.jess.sch.ae; pictures filed
+  for copy, imagery, type, colour, layout, speed, phone; absent: motion (No
+  recording made: still pictures only, home page.); templates (One page kind
+  only: home.).
+- @audubai (category-rivals): https://www.aud.edu; pictures filed for copy,
+  imagery, type, colour, layout, speed, phone; absent: motion (No recording
+  made: still pictures only, home page.); templates (One page kind only:
+  home.).
+- @ausharjah (category-rivals): https://www.aus.edu; pictures filed for copy,
+  imagery, type, colour, layout, speed, phone; absent: motion (No recording
+  made: still pictures only, home page.); templates (One page kind only:
+  home.).
 
 ## events
 
@@ -699,6 +796,21 @@ your job's sector and, for video, the owner films.
   first screen to test a hover.); arabic (No Arabic version offered; page
   language is en.).
 
+## fashion-jewellery
+
+- @bambah (category-rivals): https://www.bambah.com; pictures filed for copy,
+  imagery, type, colour, layout, speed, phone; absent: motion (No recording
+  made: still pictures only, home page.); templates (One page kind only:
+  home.).
+- @bloomingdalesme (category-rivals): https://www.bloomingdales.ae; pictures
+  filed for copy, imagery, type, colour, layout, speed, phone; absent: motion
+  (No recording made: still pictures only, home page.); templates (One page
+  kind only: home.).
+- @ounass (category-rivals): https://www.ounass.ae; pictures filed for copy,
+  imagery, type, colour, layout, speed, phone; absent: motion (No recording
+  made: still pictures only, home page.); templates (One page kind only:
+  home.).
+
 ## finance
 
 - viralnation (social): https://viralnation.com; pictures filed for copy,
@@ -706,6 +818,29 @@ your job's sector and, for video, the owner films.
   interaction, speed, phone; absent: forms (No form on the home page; see the
   contact page picture.); arabic (No Arabic version offered; page language is
   en.).
+
+## fitness-wellness
+
+- @binousgym_ (category-rivals): https://www.binousgym.com; pictures filed for
+  copy, imagery, type, colour, layout, speed, phone; absent: motion (No
+  recording made: still pictures only, home page.); templates (One page kind
+  only: home.).
+- @1rebel_uae (category-rivals): https://www.1rebel.ae; pictures filed for
+  copy, imagery, type, colour, layout, speed, phone; absent: motion (No
+  recording made: still pictures only, home page.); templates (One page kind
+  only: home.).
+- @gymnation_me (category-rivals): https://www.gymnation.com; pictures filed
+  for copy, imagery, type, colour, layout, speed, phone; absent: motion (No
+  recording made: still pictures only, home page.); templates (One page kind
+  only: home.).
+- @reformathletica (category-rivals): https://www.reformathletica.com;
+  pictures filed for copy, imagery, type, colour, layout, speed, phone;
+  absent: motion (No recording made: still pictures only, home page.);
+  templates (One page kind only: home.).
+- @fitrepublikae (category-rivals): https://fitrepublik.com; pictures filed
+  for copy, imagery, type, colour, layout, speed, phone; absent: motion (No
+  recording made: still pictures only, home page.); templates (One page kind
+  only: home.).
 
 ## food-drink
 
@@ -736,6 +871,26 @@ your job's sector and, for video, the owner films.
   type, colour, layout, motion, icons, texture, templates, menus, interaction,
   forms, speed, phone; absent: arabic (No Arabic version offered; page
   language is en.).
+- @zumadubai (category-rivals): https://www.zumarestaurant.com/en/dubai;
+  pictures filed for copy, imagery, type, colour, layout, speed, phone;
+  absent: motion (No recording made: still pictures only, home page.);
+  templates (One page kind only: home.).
+- @arabianteahouse (category-rivals): https://www.arabianteahouse.com;
+  pictures filed for copy, imagery, type, colour, layout, speed, phone;
+  absent: motion (No recording made: still pictures only, home page.);
+  templates (One page kind only: home.).
+- @alfanarrestaurant (category-rivals): https://www.alfanarrestaurant.com;
+  pictures filed for copy, imagery, type, colour, layout, speed, phone;
+  absent: motion (No recording made: still pictures only, home page.);
+  templates (One page kind only: home.).
+- @alsafadirestaurants (category-rivals): https://alsafadi.ae; pictures filed
+  for copy, imagery, type, colour, layout, speed, phone; absent: motion (No
+  recording made: still pictures only, home page.); templates (One page kind
+  only: home.).
+- @pizzaexpressuae (category-rivals): https://www.pizzaexpress.ae; pictures
+  filed for copy, imagery, type, colour, layout, speed, phone; absent: motion
+  (No recording made: still pictures only, home page.); templates (One page
+  kind only: home.).
 
 ## hardware
 
@@ -785,6 +940,50 @@ your job's sector and, for video, the owner films.
   imagery, type, colour, layout, motion, icons, texture, templates, menus,
   forms, arabic, speed, phone; absent: interaction (No plain button on the
   first screen to test a hover.).
+- @mediclinicme (category-rivals): https://www.mediclinic.ae; pictures filed
+  for copy, imagery, type, colour, layout, speed, phone; absent: motion (No
+  recording made: still pictures only, home page.); templates (One page kind
+  only: home.).
+- @aster_hospital (category-rivals): https://www.asterhospitals.ae; pictures
+  filed for copy, imagery, type, colour, layout, speed, phone; absent: motion
+  (No recording made: still pictures only, home page.); templates (One page
+  kind only: home.).
+- @medcareae (category-rivals): https://www.medcare.ae; pictures filed for
+  copy, imagery, type, colour, layout, speed, phone; absent: motion (No
+  recording made: still pictures only, home page.); templates (One page kind
+  only: home.).
+- @cosmesurge (category-rivals): https://www.cosmesurge.com; pictures filed
+  for copy, imagery, type, colour, layout, speed, phone; absent: motion (No
+  recording made: still pictures only, home page.); templates (One page kind
+  only: home.).
+- @clevelandclinicabudhabi (category-rivals):
+  https://www.clevelandclinicabudhabi.ae; pictures filed for copy, imagery,
+  type, colour, layout, speed, phone; absent: motion (No recording made: still
+  pictures only, home page.); templates (One page kind only: home.).
+
+## hotels-hospitality
+
+- @jumeirah (category-rivals): https://www.jumeirah.com; pictures filed for
+  copy, imagery, type, colour, layout, speed, phone; absent: motion (No
+  recording made: still pictures only, home page.); templates (One page kind
+  only: home.).
+- @atlantisthepalm (category-rivals):
+  https://www.atlantis.com/atlantis-the-palm; pictures filed for copy,
+  imagery, type, colour, layout, speed, phone; absent: motion (No recording
+  made: still pictures only, home page.); templates (One page kind only:
+  home.).
+- @oothepalm (category-rivals): https://www.oneandonlyresorts.com/the-palm;
+  pictures filed for copy, imagery, type, colour, layout, speed, phone;
+  absent: motion (No recording made: still pictures only, home page.);
+  templates (One page kind only: home.).
+- @addresshotels (category-rivals): https://www.addresshotels.com; pictures
+  filed for copy, imagery, type, colour, layout, speed, phone; absent: motion
+  (No recording made: still pictures only, home page.); templates (One page
+  kind only: home.).
+- @armanihoteldxb (category-rivals): https://www.armanihotels.com; pictures
+  filed for copy, imagery, type, colour, layout, speed, phone; absent: motion
+  (No recording made: still pictures only, home page.); templates (One page
+  kind only: home.).
 
 ## law
 
@@ -801,6 +1000,42 @@ your job's sector and, for video, the owner films.
   speed, phone; absent: interaction (No plain button on the first screen to
   test a hover.); forms (No form on the pages captured; contact is by link.);
   arabic (No Arabic version offered; page language is en.).
+- @altamimicompany (category-rivals): https://www.tamimi.com; pictures filed
+  for copy, imagery, type, colour, layout, speed, phone; absent: motion (No
+  recording made: still pictures only, home page.); templates (One page kind
+  only: home.).
+- @galadarilaw (category-rivals): https://www.galadarilaw.com; pictures filed
+  for copy, imagery, type, colour, layout, speed, phone; absent: motion (No
+  recording made: still pictures only, home page.); templates (One page kind
+  only: home.).
+- @unitedadvocates (category-rivals): https://united-advocates.com; pictures
+  filed for copy, imagery, type, colour, layout, speed, phone; absent: motion
+  (No recording made: still pictures only, home page.); templates (One page
+  kind only: home.).
+- @askthelawdubaiuae (category-rivals): https://askthelaw.ae; pictures filed
+  for copy, imagery, type, colour, layout, speed, phone; absent: motion (No
+  recording made: still pictures only, home page.); templates (One page kind
+  only: home.).
+- @raalc_group (category-rivals): https://www.raalc.ae; pictures filed for
+  copy, imagery, type, colour, layout, speed, phone; absent: motion (No
+  recording made: still pictures only, home page.); templates (One page kind
+  only: home.).
+- @rakadvocates (category-rivals): https://rakadvocates.com; pictures filed
+  for copy, imagery, type, colour, layout, speed, phone; absent: motion (No
+  recording made: still pictures only, home page.); templates (One page kind
+  only: home.).
+- @dr.ahmedalmheiri.law (category-rivals): https://drahmedalmheiri.com;
+  pictures filed for copy, imagery, type, colour, layout, speed, phone;
+  absent: motion (No recording made: still pictures only, home page.);
+  templates (One page kind only: home.).
+- @lawyer.alzaabi (category-rivals): https://alzaabiadvocate.com; pictures
+  filed for copy, imagery, type, colour, layout, speed, phone; absent: motion
+  (No recording made: still pictures only, home page.); templates (One page
+  kind only: home.).
+- @whitehouseadvocates (category-rivals): https://whitehouseadvocates.com;
+  pictures filed for copy, imagery, type, colour, layout, speed, phone;
+  absent: motion (No recording made: still pictures only, home page.);
+  templates (One page kind only: home.).
 
 ## property
 
@@ -818,6 +1053,26 @@ your job's sector and, for video, the owner films.
   templates, menus, forms, speed, phone; absent: interaction (No plain button
   on the first screen to test a hover.); arabic (No Arabic version offered;
   page language is en.).
+- @emaar (category-rivals): https://www.emaar.com; pictures filed for copy,
+  imagery, type, colour, layout, speed, phone; absent: motion (No recording
+  made: still pictures only, home page.); templates (One page kind only:
+  home.).
+- @nakheelofficial (category-rivals): https://www.nakheel.com; pictures filed
+  for copy, imagery, type, colour, layout, speed, phone; absent: motion (No
+  recording made: still pictures only, home page.); templates (One page kind
+  only: home.).
+- @binghatti (category-rivals): https://www.binghatti.com; pictures filed for
+  copy, imagery, type, colour, layout, speed, phone; absent: motion (No
+  recording made: still pictures only, home page.); templates (One page kind
+  only: home.).
+- @propertyfinder (category-rivals): https://www.propertyfinder.ae; pictures
+  filed for copy, imagery, type, colour, layout, speed, phone; absent: motion
+  (No recording made: still pictures only, home page.); templates (One page
+  kind only: home.).
+- @allsoppandallsopp (category-rivals): https://www.allsoppandallsopp.com;
+  pictures filed for copy, imagery, type, colour, layout, speed, phone;
+  absent: motion (No recording made: still pictures only, home page.);
+  templates (One page kind only: home.).
 
 ## software
 

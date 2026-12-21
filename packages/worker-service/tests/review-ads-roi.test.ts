@@ -7,7 +7,7 @@ import { ROI_RECORDS, roiBlock, roiWords } from "../src/ads-roi";
 import { C, ORDER, rig } from "./ads-kit";
 
 const rows = (...p: string[]) => p.map((platform) => ({
-  platform: platform as never, now: { results: 1 } }));
+  platform: platform as never, now: { spendAed: 0, results: 1 } }));
 const base = (...p: string[]) => ({ client: C, order: ORDER,
   from: "2026-12-02", to: "2027-01-01", rows: rows(...p) });
 const path = (...p: string[]) => ({ path: p, converted: true });

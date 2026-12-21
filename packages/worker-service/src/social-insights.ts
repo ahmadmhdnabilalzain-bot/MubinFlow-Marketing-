@@ -6,6 +6,7 @@
 import {
   bestHours, type BestSlot,
 } from "@payroll/marketing-connect-zernio";
+import { localOf } from "./clock-time";
 import type { JobEnv, JobRan } from "./jobs";
 import type { JobRow } from "./jobs-table";
 import type { ServiceRecords } from "./records";
@@ -38,9 +39,9 @@ export async function bestHoursOf(r: ServiceRecords, client: string,
 /** Reads one order's hours once a day; a platform that fails keeps
  * the hours it had and the fault is recorded. */
 async function one(r: ServiceRecords, p: InsightsPorts, client: string,
-  order: string, at: string): Promise<JobRan | null> {
+  order: string, at: string, zone: string): Promise<JobRan | null> {
   const key = client;
-  const day = at.slice(0, 10);
+  const day = localOf(at, zone).date;
   const was = await r.get<Row>(INSIGHTS, key);
   const acct = await p.account(client, order);
   if (!acct) return null;
@@ -66,14 +67,15 @@ async function one(r: ServiceRecords, p: InsightsPorts, client: string,
     Object.keys(faults).length ? "retrying" : "done" };
 }
 
-/** The daily job: each social order's insights, once a day. */
+/** The daily job: each social order's insights, once a day (the
+ * client's own calendar day, in `zone`). */
 export async function insightsJobs(e: JobEnv, _row: JobRow, client: string,
-  at: string): Promise<JobRan[]> {
+  at: string, zone: string): Promise<JobRan[]> {
   const p = e.ports.insightsSync;
   if (!p) return [];
   const out: JobRan[] = [];
   for (const order of await p.orders(client)) {
-    const ran = await one(e.records, p, client, order, at);
+    const ran = await one(e.records, p, client, order, at, zone);
     if (ran) out.push(ran);
   }
   return out;
