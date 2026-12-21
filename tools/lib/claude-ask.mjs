@@ -19,20 +19,26 @@ import { claudeUnits } from "./prompt-cache.mjs";
 import { estimateSeatTokens, estimateSeatUsd } from
   "./seat-cost.mjs";
 
-/** What one call is held at against the cap, by model (the first runs:
- * Opus 0.065, Sonnet 0.03 a call, doubled; pictures add to it). */
+/** [major, minor] of a model id; a date suffix is not a minor. */
+const release = (m) => /^claude-[a-z]+-(\d+)(?:-(\d{1,2})(?!\d))?/.exec(m)
+  ?.slice(1).map((n) => Number(n ?? 0));
+const notOlder = (a, b) => !!a && !!b && (a[0] - b[0] || a[1] - b[1]) >= 0;
+
 /** The model that answered a call for `model`: the same id, or a newer
  * release of the same family (claude-sonnet-5-5 asked, claude-sonnet-5-6
- * served), which the provider may do without notice. Another family is
- * not accepted. The served id is what the usage line records. */
+ * served), which the provider may do without notice. An older release
+ * or another family is not accepted. The usage line records the id. */
 export function servedAs(model, served) {
   const want = String(model).replace(/\[.*$/, '');
   const exact = served.find((m) => m.startsWith(want));
   if (exact) return exact;
   const fam = /^(claude-[a-z]+)-/.exec(want)?.[1];
-  return fam ? served.find((m) => m.startsWith(`${fam}-`)) : undefined;
+  return fam ? served.find((m) => m.startsWith(`${fam}-`)
+    && notOlder(release(m), release(want))) : undefined;
 }
 
+/** What one call is held at against the cap, by model (the first runs:
+ * Opus 0.065, Sonnet 0.03 a call, doubled; pictures add to it). */
 export const ESTIMATE_USD = { opus: 0.3, sonnet: 0.12, haiku: 0.04 };
 export const aliasOf = (m) => /opus/.test(m) ? "opus"
   : /haiku/.test(m) ? "haiku" : "sonnet";

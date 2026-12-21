@@ -18,6 +18,14 @@ const RUNTIME = JSON.parse(fs.readFileSync(new URL(
 export const modelsOf = () => ({ cd: RUNTIME['creative-director'],
   sonnet: RUNTIME['marketing-strategist'] });
 
+/** Whether `out` holds a paid record, or one that cannot be read. */
+const holdsPaid = (out) => {
+  if (!out || !fs.existsSync(out)) return false;
+  try {
+    return JSON.parse(fs.readFileSync(out, 'utf8')).mode === 'paid';
+  } catch { return true; }
+};
+
 const file = (out, rec) => {
   if (!out) return;
   fs.mkdirSync(path.dirname(path.resolve(out)), { recursive: true });
@@ -33,6 +41,11 @@ const brief = (r) => `${r.status.toUpperCase()}: ${r.kept.length} cards `
 export async function cardsCommand(orderFile, opts, io) {
   const order = io.read(orderFile);
   const models = modelsOf();
+  if ((opts.preflight || opts.paid !== true) && holdsPaid(opts.out)) {
+    console.log('REFUSED: --out holds a paid record; name another file');
+    process.exitCode = 1;
+    return;
+  }
   if (opts.preflight) {
     const p = preflight(order, models);
     file(opts.out, p);

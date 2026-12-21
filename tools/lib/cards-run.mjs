@@ -103,7 +103,8 @@ function finish(order, rec, ch, cards) {
   return { ...rec, status: held ? 'held' : 'ready',
     reasons: held ? [`${kept.length} of ${cards.length} cards survived; `
       + `${SHOW} are needed; no set is shown`, ...why] : [],
-    kept: kept.slice(0, KEEP), shown: kept.slice(0, SHOW).map((k) => k.id),
+    kept: kept.slice(0, KEEP),
+    shown: held ? [] : kept.slice(0, SHOW).map((k) => k.id),
     spare: kept[SHOW]?.id ?? null, costUsd: Math.round(rec.costUsd * 1e4)
       / 1e4 };
 }

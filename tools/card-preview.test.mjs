@@ -22,7 +22,7 @@ const facts = { products: ['A - One', 'A - Two'], marks: ['Live'],
   actions: ['Start Two', 'Book a demo'], rivals: ['Salesforce'],
   footer: ['DET Licence No. 1633275', '\u00a9 2026 Q'] };
 const good = [card.headline, card.lead, ...facts.products,
-  ...facts.actions, ...facts.footer];
+  ...facts.actions, ...facts.marks, ...facts.footer];
 const faultsOf = (extra, lines = good) => readFaults({ faults: [],
   lines: [...lines, ...extra] }, card, facts);
 
