@@ -22040,7 +22040,7 @@
   },
   {
    "id": "packages/contract/src/marketing-tools-media.ts",
-   "rules": 4,
+   "rules": 5,
    "kinds": "all",
    "words": [
     "/** The most a model file may hold: the web must be able ",
@@ -24583,6 +24583,20 @@
    "reason": [
     "guidance to an agent: the door hands it over (tested), and ",
     "whether the work obeys it is judged by the reviewers"
+   ]
+  },
+  {
+   "id": "packages/engine/src/marketing/right-size-kinds.ts",
+   "rules": 2,
+   "kinds": "all",
+   "words": [
+    "// smallest size that serves every destination's stated ",
+    "ceiling, never ⏎ /** The smallest size that serves every ",
+    "destination, never above the"
+   ],
+   "check": "code",
+   "evidence": [
+    "packages/engine/tests/marketing/right-size-kinds.test.ts"
    ]
   },
   {
@@ -28238,7 +28252,7 @@
   },
   {
    "id": "packages/marketing/src/marketing/services/input.ts",
-   "rules": 2,
+   "rules": 3,
    "kinds": "all",
    "words": [
     "* passed to the port and never kept; it is not free text. ",
@@ -28823,11 +28837,12 @@
   },
   {
    "id": "packages/marketing/src/marketing/services/meter-size.ts",
-   "rules": 1,
+   "rules": 3,
    "kinds": "all",
    "words": [
     "/** Refuses a job whose right size is not the ",
-    "destinations', or whose"
+    "destinations', or whose ⏎ * size asked: what the job says ",
+    "it made must be that, and no more. */"
    ],
    "check": "review",
    "reasonKey": "guidance",
@@ -30086,6 +30101,24 @@
    "words": [
     "* its own, at attempt one, so 4k's attempts never count it ",
     "and the ⏎ * attempt number never reaches the third. */"
+   ],
+   "check": "review",
+   "reasonKey": "guidance",
+   "reason": [
+    "guidance to an agent: the door hands it over (tested), and ",
+    "whether the work obeys it is judged by the reviewers"
+   ]
+  },
+  {
+   "id": [
+    "packages/marketing/src/marketing/services/toolhost-rende",
+    "r-size.ts"
+   ],
+   "rules": 1,
+   "kinds": "all",
+   "words": [
+    "/** The size to make a render at, never above the size ",
+    "asked. A piece"
    ],
    "check": "review",
    "reasonKey": "guidance",
@@ -91047,6 +91080,22 @@
     "and plural. Search the results for each variant; do not ",
     "assume Google ⏎ mixed; (5) keep a variant only if it shows ",
     "impressions or a distinct"
+   ],
+   "check": "review",
+   "reasonKey": "guidance",
+   "reason": [
+    "guidance to an agent: the door hands it over (tested), and ",
+    "whether the work obeys it is judged by the reviewers"
+   ]
+  },
+  {
+   "id": "skills/social-design/SKILL.md",
+   "rules": 6,
+   "kinds": "all",
+   "words": [
+    "the reading direction. A layer never covers the headline. ",
+    "⏎ over the picture (caption format: the headline is the ",
+    "caption, at most 70,"
    ],
    "check": "review",
    "reasonKey": "guidance",
