@@ -97,3 +97,25 @@ Tests added (each fails on the code before the fix)
   tools/site-qa.test.mjs             the 44 px floor and the 8 px gap
   tools/web-b-adapters.test.mjs      no loader block on a page
 
+GPU measure of the fonts and the largest-paint time
+------------------------------------------------------------
+Not measurable: headless Chromium on the cloud GPU (an NVIDIA L4, driver
+595) fell back to SwiftShader on every flag set tried (the probe is in
+lab/gpu-lighthouse/probe-result.json), so Lighthouse was not run there.
+The software-GL figures above are the worst case: a page that draws
+WebGL holds the main thread for about five seconds, which delays the
+largest-paint time and the total blocking time and is not what a visitor
+with a GPU meets.
+
+What does not depend on GPU timing, and stays:
+  - the fonts are self-hosted WOFF2, Inter on every site and IBM Plex
+    Sans Arabic only on an Arabic page, three weights, font-display swap
+    (a requirement of the build, and smaller than before);
+  - only the 400 weight of the first-paint face is preloaded;
+  - best-practices 100 (no console error, no blocked icon, no 404);
+  - pictures as AVIF and WebP with srcset and sizes, lazy only below the
+    fold; hashed fonts and pictures cached a year;
+  - the stage runtime, 229 KB before the scene layers were made optional,
+    is 26 KB gzip now.
+The figures that do depend on GPU timing (largest paint, blocking time,
+the performance score of the pages that draw) are not claimed.
