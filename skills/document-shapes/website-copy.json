@@ -540,6 +540,7 @@
             ],
             "additionalProperties": false
           },
+          "englishOnly": {"type": "boolean", "const": true},
           "evidence": {
             "type": "array",
             "items": {"type": "string", "minLength": 1, "maxLength": 40}

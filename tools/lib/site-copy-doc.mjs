@@ -3,7 +3,9 @@
 // one fact sheet, so they agree; each answer is checked and kept.
 import { envelopeOf, fit, openItem, today } from './site-doc-frame.mjs';
 import { LEGAL, slugOf } from './site-facts.mjs';
-import { legalItem, legalRow, missingLegal } from './site-legal.mjs';
+import {
+  arabicItem, englishOnly, legalItem, legalRow, missingLegal,
+} from './site-legal.mjs';
 import { copyFaults, faultLines } from './site-copy-gates.mjs';
 import { gateOnce, splitPage } from './site-gate-lines.mjs';
 import { SHAPE, sectionsOf, shapeFaults } from './site-copy-shape.mjs';
@@ -168,5 +170,7 @@ export async function websiteCopy(order, given, ctx) {
   return { document: { envelope: envelopeOf('website-copy', order,
     [...cuts.map((c) => openItem(c, 'copywriter')), ...f.pages
       .filter((p) => missingLegal(f, p))
-      .map((p) => openItem(legalItem(p)))]), body } };
+      .map((p) => openItem(legalItem(p))), ...f.pages
+      .filter((p) => englishOnly(f, p))
+      .map((p) => openItem(arabicItem(p)))]), body } };
 }
