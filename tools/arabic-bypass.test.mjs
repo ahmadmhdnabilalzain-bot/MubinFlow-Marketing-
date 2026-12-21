@@ -55,6 +55,22 @@ test('4me: the places moved into the gated store hold no Arabic', () => {
     'apps/web/src/lib/outside-order.ts',
     'tools/lib/client-lines.mjs', 'tools/lib/preview-facts.mjs',
     'org/client-lines.json',
+    'packages/engine/src/marketing/gulf-calendar-data.ts',
+    'packages/business-kit/src/labels.ts',
+    'packages/business-kit/src/forms-labels.ts',
+    'packages/business-kit/src/forms-letter.ts',
+    'packages/business-kit/src/forms-commercial.ts',
+    'packages/brand-kit/src/guide-ar.ts',
+    'packages/signup/src/invoice.ts',
+    'packages/email-build/src/footer.ts',
+    'org/packages.json', 'tools/lib/logo-guide.mjs',
+    'apps/web/src/app/client/finish/[job]/page.tsx',
+    'apps/web/src/app/client/orders/page.tsx',
+    'apps/web/src/app/client/setup/page.tsx',
+    'apps/web/src/app/client/study/page.tsx',
+    'apps/web/src/app/start/ads/page.tsx',
+    'apps/web/src/app/start/social/page.tsx',
+    'apps/web/src/lib/pwa.ts',
   ]) {
     assert.ok(!found.includes(f), `${f} holds Arabic in code again`);
   }
@@ -84,3 +100,19 @@ test('FIX-GREEN-2: the generated block catalogue holds one sample word',
       'org/web-blocks.json may hold only the particle sample word');
     assert.equal(ruleOf('org/web-blocks.json').kind, 'sample');
   });
+
+test('4me: the pages with Arabic in code are not seen by a client', () => {
+  const read = (f) => fs.readFileSync(path.join(ROOT, f), 'utf8');
+  const gallery = read('apps/web/src/app/gallery/page.tsx');
+  assert.match(gallery, /NODE_ENV === "production"\) notFound\(\)/,
+    'the gallery is a 404 in a production build');
+  const owner = read('apps/web/src/app/owner/layout.tsx');
+  assert.match(owner, /await requireOwner\(\)/,
+    'every owner page sits behind requireOwner');
+  for (const f of found.filter((x) => x.startsWith('apps/web/src/app/'))) {
+    assert.ok(/^apps\/web\/src\/app\/(gallery|owner)\//.test(f),
+      `${f}: an app page holds Arabic in code`);
+  }
+  assert.equal(ruleOf('apps/web/src/components/lang-switch.tsx').kind,
+    'fixed');
+});

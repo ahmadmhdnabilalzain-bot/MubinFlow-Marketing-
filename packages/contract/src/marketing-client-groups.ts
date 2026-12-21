@@ -43,6 +43,39 @@ import gAdsOrder from
 import gScheduleOrder from
   "../../../org/client-arabic/groups/schedule-order.json";
 
+import gSectors from
+  "../../../org/client-arabic/groups/sectors.json";
+import gCities from
+  "../../../org/client-arabic/groups/cities.json";
+import gOccasions from
+  "../../../org/client-arabic/groups/occasions.json";
+import gPrintLabels from
+  "../../../org/client-arabic/groups/print-labels.json";
+import gInvoice from
+  "../../../org/client-arabic/groups/invoice.json";
+import gTermsPlain from
+  "../../../org/client-arabic/groups/terms-plain.json";
+import gEmailFooter from
+  "../../../org/client-arabic/groups/email-footer.json";
+import gServiceNames from
+  "../../../org/client-arabic/groups/service-names.json";
+import gBrandGuide from
+  "../../../org/client-arabic/groups/brand-guide.json";
+import gLogoGuide from
+  "../../../org/client-arabic/groups/logo-guide.json";
+import gAppStartAds from
+  "../../../org/client-arabic/groups/app-start-ads.json";
+import gAppStartSocial from
+  "../../../org/client-arabic/groups/app-start-social.json";
+import gAppStudy from
+  "../../../org/client-arabic/groups/app-study.json";
+import gAppSetup from
+  "../../../org/client-arabic/groups/app-setup.json";
+import gAppFinish from
+  "../../../org/client-arabic/groups/app-finish.json";
+import gAppOrders from
+  "../../../org/client-arabic/groups/app-orders.json";
+
 type Group = Readonly<Record<string, string | readonly string[]>>;
 type File = { readonly en: Group; readonly ar: Group };
 
@@ -66,6 +99,22 @@ const FILES: Readonly<Record<string, File>> = {
   social: gSocial,
   "ads-order": gAdsOrder,
   "schedule-order": gScheduleOrder,
+  sectors: gSectors,
+  cities: gCities,
+  occasions: gOccasions,
+  "print-labels": gPrintLabels,
+  "invoice": gInvoice,
+  "terms-plain": gTermsPlain,
+  "email-footer": gEmailFooter,
+  "service-names": gServiceNames,
+  "brand-guide": gBrandGuide,
+  "logo-guide": gLogoGuide,
+  "app-start-ads": gAppStartAds,
+  "app-start-social": gAppStartSocial,
+  "app-study": gAppStudy,
+  "app-setup": gAppSetup,
+  "app-finish": gAppFinish,
+  "app-orders": gAppOrders,
 };
 
 /** The groups held as files, in one language. */

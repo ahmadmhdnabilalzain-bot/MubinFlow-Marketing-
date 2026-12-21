@@ -1,5 +1,6 @@
 // The footer: brand, a line of address or reason, links, and the
 // unsubscribe link. On the paper colour, 13 px, readable in dark mode.
+import { marketingClientLine } from "@payroll/contract";
 import type { Block } from "./spec";
 import { cell, type Ctx, esc, table, type } from "./parts";
 
@@ -18,7 +19,8 @@ export function footer(c: Ctx, b: Foot): string {
     .join(" &nbsp;&middot;&nbsp; ");
   const row = (s: string, mt: number): string => s
     ? `<div style="margin-top:${mt}px">${s}</div>` : "";
-  const unsub = link(c.rtl ? "إلغاء الاشتراك" : "Unsubscribe",
+  const unsub = link(c.rtl ? marketingClientLine("email-footer.unsubscribe").ar
+    : "Unsubscribe",
     b.unsubscribe);
   const inner = `${brand}<div class="dm-muted" style="font-family:` +
     `${c.body};${type(c, 13, 1.5)}color:${t.muted}">${esc(b.text)}</div>` +

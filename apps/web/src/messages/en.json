@@ -1,6 +1,7 @@
 {
   "shell": {
     "brand": "MubinFlow - Marketing",
+    "brandShort": "MubinFlow",
     "language": "Change language",
     "signOut": "Sign out",
     "brandLine": "Everything your business needs to be found and chosen.",

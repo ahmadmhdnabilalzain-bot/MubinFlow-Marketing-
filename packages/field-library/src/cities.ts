@@ -1,4 +1,7 @@
+import { marketingClientLine } from "@payroll/contract";
 import type { City, CityId } from "./types";
+
+const name = (id: string) => marketingClientLine(`cities.${id}`).ar;
 
 type Emirate = City & { id: CityId };
 
@@ -6,28 +9,28 @@ const D = (en: string, source: string) => ({ en, source });
 const NF = "not found";
 
 export const CITIES: Emirate[] = [
-  { id: "abu-dhabi", en: "Abu Dhabi", ar: "أبوظبي", authority: "ADDED",
+  { id: "abu-dhabi", en: "Abu Dhabi", ar: name("abu-dhabi"), authority: "ADDED",
     districts: [
       D("Abu Dhabi Global Market (Al Maryah Island)", "own authority; " +
         "playbooks (real estate flags)"),
       D("Yas Island", NF), D("Saadiyat Island", NF) ] },
-  { id: "al-ain", en: "Al Ain", ar: "العين", authority: "ADDED",
+  { id: "al-ain", en: "Al Ain", ar: name("al-ain"), authority: "ADDED",
     districts: [] },
-  { id: "dubai", en: "Dubai", ar: "دبي", authority: "DET",
+  { id: "dubai", en: "Dubai", ar: name("dubai"), authority: "DET",
     districts: [
       D("Dubai International Financial Centre", "own authority; " +
         "playbooks (financial services)"),
       D("Dubai Marina", NF), D("Downtown Dubai", NF),
       D("Jumeirah", NF), D("Business Bay", NF) ] },
-  { id: "sharjah", en: "Sharjah", ar: "الشارقة", authority: "other",
+  { id: "sharjah", en: "Sharjah", ar: name("sharjah"), authority: "other",
     districts: [] },
-  { id: "ajman", en: "Ajman", ar: "عجمان", authority: "other",
+  { id: "ajman", en: "Ajman", ar: name("ajman"), authority: "other",
     districts: [] },
-  { id: "ras-al-khaimah", en: "Ras Al Khaimah", ar: "رأس الخيمة",
+  { id: "ras-al-khaimah", en: "Ras Al Khaimah", ar: name("ras-al-khaimah"),
     authority: "other", districts: [] },
-  { id: "fujairah", en: "Fujairah", ar: "الفجيرة", authority: "other",
+  { id: "fujairah", en: "Fujairah", ar: name("fujairah"), authority: "other",
     districts: [] },
-  { id: "umm-al-quwain", en: "Umm Al Quwain", ar: "أم القيوين",
+  { id: "umm-al-quwain", en: "Umm Al Quwain", ar: name("umm-al-quwain"),
     authority: "other", districts: [] },
 ];
 

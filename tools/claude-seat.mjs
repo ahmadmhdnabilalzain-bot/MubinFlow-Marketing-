@@ -170,11 +170,14 @@ export const inGateScope = (a) => a.job === ARABIC_GATE_JOB
 
 export async function main(argv, d = {}) {
   const a = parse(argv);
-  // the references the files name, before any call is made (4ny)
-  await ensureReferences({ files: [a.task, ...(a.system ? [a.system]
-    : [])] }, a.work ? { seatWork: true } : {});
-  return inGateScope(a)
-    ? withScope("arabic-gate", () => seat(a, d)) : seat(a, d);
+  // the references the files name, before any call is made (4ny); the
+  // gate's own call reaches them inside its scope too (4vr)
+  const run = async () => {
+    await ensureReferences({ files: [a.task, ...(a.system ? [a.system]
+      : [])] }, a.work ? { seatWork: true } : {});
+    return seat(a, d);
+  };
+  return inGateScope(a) ? withScope("arabic-gate", run) : run();
 }
 
 async function seat(a, d) {

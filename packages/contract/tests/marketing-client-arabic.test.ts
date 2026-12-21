@@ -40,7 +40,8 @@ describe("the client Arabic store", () => {
   it("holds Arabic in ar and none in en, with the same slots", () => {
     for (const g of marketingClientArabicGroups()) {
       for (const l of marketingClientArabicLines(g)) {
-        expect(LETTERS.test(l.ar), l.id).toBe(true);
+        // a name kept in Latin letters (a platform) reads the same
+        expect(LETTERS.test(l.ar) || l.ar === l.en, l.id).toBe(true);
         expect(LETTERS.test(l.en), l.id).toBe(false);
         expect(slots(l.ar), l.id).toEqual(slots(l.en));
       }

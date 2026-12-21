@@ -1,0 +1,108 @@
+{
+  "en": {
+    "instagram": "Instagram",
+    "facebook": "Facebook",
+    "tiktok": "TikTok",
+    "youtube": "YouTube",
+    "x": "X",
+    "linkedin": "LinkedIn",
+    "snapchat": "Snapchat",
+    "google-business-profile": "Google Business Profile",
+    "be-known-by-more-people": "Be known by more people",
+    "grow-my-followers": "Grow my followers",
+    "get-more-enquiries": "Get more enquiries",
+    "get-more-orders": "Get more orders",
+    "bring-people-to-my-shop": "Bring people to my shop",
+    "launch-something-new": "Launch something new",
+    "package-1": "Package 1",
+    "four-posts-a-week": "Four posts a week",
+    "package-2": "Package 2",
+    "seven-posts-a-week": "Seven posts a week",
+    "set-up-your-content": "Set up your content",
+    "tick-where-you-want-to-post": [
+      "Tick where you want to post and give each handle. ",
+      "Every post is also shared as a story."
+    ],
+    "platforms": "Platforms",
+    "handle": "Handle",
+    "your-goal": "Your goal",
+    "how-many-posts": "How many posts",
+    "save": "Save",
+    "your-price": "Your price",
+    "a-month-paid-in-advance": "a month, paid in advance",
+    "pay-now": "Pay now",
+    "you-can-pay-once-your-brief": [
+      "You can pay once your brief is confirmed."
+    ],
+    "saved": "Saved",
+    "we-have-your-choices-the-next": [
+      "We have your choices. The next step is a short ",
+      "chat about your photos, music and voice."
+    ],
+    "your-page-study-starts-once-payment": [
+      "Your page study starts once payment is received."
+    ],
+    "there-is-no-order-to-set": "There is no order to set up yet.",
+    "give-the-handle-for": "Give the handle for",
+    "give-the-handle-not-a-link": "Give the handle, not a link, for",
+    "tick-at-least-one-platform": "Tick at least one platform.",
+    "choose-a-goal": "Choose a goal.",
+    "choose-a-package": "Choose a package.",
+    "this-order-is-already-set-up": "This order is already set up.",
+    "too-many-tries-please-wait-a": "Too many tries. Please wait a little.",
+    "this-could-not-be-saved-please": [
+      "This could not be saved. Please try again."
+    ]
+  },
+  "ar": {
+    "instagram": "Instagram",
+    "facebook": "Facebook",
+    "tiktok": "TikTok",
+    "youtube": "YouTube",
+    "x": "X",
+    "linkedin": "LinkedIn",
+    "snapchat": "Snapchat",
+    "google-business-profile": "Google Business Profile",
+    "be-known-by-more-people": "التعريف بنشاطي لجمهور أوسع",
+    "grow-my-followers": "زيادة المتابعين",
+    "get-more-enquiries": "الحصول على استفسارات أكثر",
+    "get-more-orders": "الحصول على طلبات أكثر",
+    "bring-people-to-my-shop": "جذب الزوار إلى متجري",
+    "launch-something-new": "إطلاق منتج أو خدمة جديدة",
+    "package-1": "الباقة 1",
+    "four-posts-a-week": "أربعة منشورات في الأسبوع",
+    "package-2": "الباقة 2",
+    "seven-posts-a-week": "سبعة منشورات في الأسبوع",
+    "set-up-your-content": "إعداد المحتوى الخاص بك",
+    "tick-where-you-want-to-post": [
+      "حدّد المنصات التي تريد النشر عليها وأدخل اسم ",
+      "الحساب لكل منصة. ويُنشر كل منشور أيضًا قصةً."
+    ],
+    "platforms": "المنصات",
+    "handle": "اسم الحساب",
+    "your-goal": "هدفك",
+    "how-many-posts": "عدد المنشورات",
+    "save": "حفظ",
+    "your-price": "السعر",
+    "a-month-paid-in-advance": "شهريًا، يُدفع مقدّمًا",
+    "pay-now": "ادفع الآن",
+    "you-can-pay-once-your-brief": "يمكنك الدفع بعد تأكيد الملخص.",
+    "saved": "تم الحفظ",
+    "we-have-your-choices-the-next": [
+      "وصلتنا اختياراتك. الخطوة التالية محادثة قصيرة عن ",
+      "صورك وموسيقاك وصوتك."
+    ],
+    "your-page-study-starts-once-payment": [
+      "تبدأ دراسة صفحتك فور استلام الدفعة."
+    ],
+    "there-is-no-order-to-set": "لا يوجد طلب لإعداده بعد.",
+    "give-the-handle-for": "أدخل اسم الحساب لمنصة",
+    "give-the-handle-not-a-link": "أدخل اسم الحساب، لا الرابط، لمنصة",
+    "tick-at-least-one-platform": "حدّد منصة واحدة على الأقل.",
+    "choose-a-goal": "اختر هدفًا.",
+    "choose-a-package": "اختر باقة.",
+    "this-order-is-already-set-up": "تم إعداد هذا الطلب من قبل.",
+    "too-many-tries-please-wait-a": "محاولات كثيرة. يرجى الانتظار قليلًا.",
+    "this-could-not-be-saved-please": "تعذّر الحفظ. يرجى المحاولة مرة أخرى."
+  }
+}

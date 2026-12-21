@@ -1,0 +1,458 @@
+{
+ "version": 1,
+ "subject": "client:print-labels",
+ "textHash": [
+  "caa2f9920cf19e4a3f84dd0ec7c12a20281a71d87f9b58e62cbd",
+  "920f6268f22d"
+ ],
+ "lines": [
+  {
+   "id": "client.print-labels.profile",
+   "ar": "ملف الشركة",
+   "en": "Company profile"
+  },
+  {
+   "id": "client.print-labels.about",
+   "ar": "من نحن",
+   "en": "About us"
+  },
+  {
+   "id": "client.print-labels.services",
+   "ar": "خدماتنا",
+   "en": "Our services"
+  },
+  {
+   "id": "client.print-labels.team",
+   "ar": "فريقنا",
+   "en": "Our team"
+  },
+  {
+   "id": "client.print-labels.contact",
+   "ar": "تواصل معنا",
+   "en": "Contact"
+  },
+  {
+   "id": "client.print-labels.credentials",
+   "ar": "الشهادات والعضويات",
+   "en": "Certificates and memberships"
+  },
+  {
+   "id": "client.print-labels.licence",
+   "ar": "الرخصة",
+   "en": "Licence"
+  },
+  {
+   "id": "client.print-labels.trn",
+   "ar": "رقم التسجيل الضريبي",
+   "en": "Tax registration number"
+  },
+  {
+   "id": "client.print-labels.phone",
+   "ar": "الهاتف",
+   "en": "Phone"
+  },
+  {
+   "id": "client.print-labels.whatsapp",
+   "ar": "WhatsApp",
+   "en": "WhatsApp"
+  },
+  {
+   "id": "client.print-labels.email",
+   "ar": "البريد الإلكتروني",
+   "en": "Email"
+  },
+  {
+   "id": "client.print-labels.web",
+   "ar": "الموقع الإلكتروني",
+   "en": "Website"
+  },
+  {
+   "id": "client.print-labels.address",
+   "ar": "العنوان",
+   "en": "Address"
+  },
+  {
+   "id": "client.print-labels.hours",
+   "ar": "ساعات العمل",
+   "en": "Opening hours"
+  },
+  {
+   "id": "client.print-labels.saveContact",
+   "ar": "حفظ جهة الاتصال",
+   "en": "Save contact"
+  },
+  {
+   "id": "client.print-labels.scanToSave",
+   "ar": "امسح للحفظ",
+   "en": "Scan to save"
+  },
+  {
+   "id": "client.print-labels.share",
+   "ar": "مشاركة",
+   "en": "Share"
+  },
+  {
+   "id": "client.print-labels.map",
+   "ar": "الخريطة",
+   "en": "Map"
+  },
+  {
+   "id": "client.print-labels.quote",
+   "ar": "اطلب عرض سعر",
+   "en": "Request a quote"
+  },
+  {
+   "id": "client.print-labels.book",
+   "ar": "احجز موعدًا",
+   "en": "Book an appointment"
+  },
+  {
+   "id": "client.print-labels.menu",
+   "ar": "تصفّح القائمة",
+   "en": "See the menu"
+  },
+  {
+   "id": "client.print-labels.consult",
+   "ar": "احجز استشارة",
+   "en": "Book a consultation"
+  },
+  {
+   "id": "client.print-labels.ourServices",
+   "ar": "ما نقدمه",
+   "en": "What we do"
+  },
+  {
+   "id": "client.print-labels.ourWork",
+   "ar": "أعمالنا",
+   "en": "Our work"
+  },
+  {
+   "id": "client.print-labels.viaMail",
+   "ar": "عبر البريد",
+   "en": "By email"
+  },
+  {
+   "id": "client.print-labels.viaWeb",
+   "ar": "عبر الموقع",
+   "en": "Online"
+  },
+  {
+   "id": "client.print-labels.viaWhatsApp",
+   "ar": "عبر WhatsApp",
+   "en": "On WhatsApp"
+  },
+  {
+   "id": "client.print-labels.viaPhone",
+   "ar": "عبر الهاتف",
+   "en": "By phone"
+  },
+  {
+   "id": "client.print-labels.mailAct",
+   "ar": "البريد",
+   "en": "Email"
+  },
+  {
+   "id": "client.print-labels.webAct",
+   "ar": "الموقع",
+   "en": "Website"
+  },
+  {
+   "id": "client.print-labels.quotation",
+   "ar": "عرض سعر",
+   "en": "Quotation"
+  },
+  {
+   "id": "client.print-labels.invoice",
+   "ar": "فاتورة",
+   "en": "Invoice"
+  },
+  {
+   "id": "client.print-labels.certificate",
+   "ar": "شهادة",
+   "en": "Certificate"
+  },
+  {
+   "id": "client.print-labels.number",
+   "ar": "الرقم",
+   "en": "Number"
+  },
+  {
+   "id": "client.print-labels.date",
+   "ar": "التاريخ",
+   "en": "Date"
+  },
+  {
+   "id": "client.print-labels.validUntil",
+   "ar": "صالح حتى",
+   "en": "Valid until"
+  },
+  {
+   "id": "client.print-labels.dueDate",
+   "ar": "تاريخ الاستحقاق",
+   "en": "Due date"
+  },
+  {
+   "id": "client.print-labels.billTo",
+   "ar": "إلى",
+   "en": "To"
+  },
+  {
+   "id": "client.print-labels.description",
+   "ar": "الوصف",
+   "en": "Description"
+  },
+  {
+   "id": "client.print-labels.qty",
+   "ar": "الكمية",
+   "en": "Qty"
+  },
+  {
+   "id": "client.print-labels.unitPrice",
+   "ar": "سعر الوحدة",
+   "en": "Unit price"
+  },
+  {
+   "id": "client.print-labels.amount",
+   "ar": "المبلغ",
+   "en": "Amount"
+  },
+  {
+   "id": "client.print-labels.subtotal",
+   "ar": "المجموع الفرعي",
+   "en": "Subtotal"
+  },
+  {
+   "id": "client.print-labels.tax",
+   "ar": "الضريبة",
+   "en": "Tax"
+  },
+  {
+   "id": "client.print-labels.total",
+   "ar": "الإجمالي",
+   "en": "Total"
+  },
+  {
+   "id": "client.print-labels.notes",
+   "ar": "ملاحظات",
+   "en": "Notes"
+  },
+  {
+   "id": "client.print-labels.subject",
+   "ar": "الموضوع",
+   "en": "Subject"
+  },
+  {
+   "id": "client.print-labels.presentedTo",
+   "ar": "مقدَّم إلى",
+   "en": "Presented to"
+  },
+  {
+   "id": "client.print-labels.reason",
+   "ar": "عن",
+   "en": "For"
+  },
+  {
+   "id": "client.print-labels.signed",
+   "ar": "التوقيع",
+   "en": "Signature"
+  }
+ ],
+ "date": "2026-12-21T03:31:43.454Z",
+ "verdict": "approved",
+ "rounds": [
+  {
+   "n": 0,
+   "textHash": [
+    "caa2f9920cf19e4a3f84dd0ec7c12a20281a71d87f9b58e62cbd",
+    "920f6268f22d"
+   ],
+   "engineFaults": [],
+   "tools": [
+    {
+     "tool": "languagetool",
+     "ran": true,
+     "findings": [
+      {
+       "source": "languagetool",
+       "line": "client.print-labels.contact",
+       "excerpt": "تواصل معنا",
+       "message": [
+        "syntax_125_mobtadaa_nakira_1: لا يجوز الابتداء ",
+        "بنكرة، فيتقدم الخبر شبه الجملة مثلا \"كتابان عندك\" ",
+        "تصبح \"عندك كتابان\"\n\n: \"معنا تواصل\"\n\n      "
+       ],
+       "fix": "معنا تواصل",
+       "ref": "F1"
+      },
+      {
+       "source": "languagetool",
+       "line": "client.print-labels.trn",
+       "excerpt": "رقم",
+       "message": [
+        "AR_HOMOPHONES_REPLACE: لأن الرَّقَم هو جانب الوادي ",
+        "والروضة"
+       ],
+       "fix": "رَقَم",
+       "ref": "F2"
+      },
+      {
+       "source": "languagetool",
+       "line": "client.print-labels.invoice",
+       "excerpt": "فاتورة",
+       "message": [
+        "AR_DARJA_REPLACE: الكلمة عامية  أو أجنبية يفضل أن ",
+        "يقال \"وَرقة الحساب\" أو  \"بَيَانُ الحساب\""
+       ],
+       "fix": "وَرقة الحساب",
+       "ref": "F3"
+      },
+      {
+       "source": "languagetool",
+       "line": "client.print-labels.number",
+       "excerpt": "الرقم",
+       "message": [
+        "AR_HOMOPHONES_REPLACE: لأن الرَّقَم هو جانب الوادي ",
+        "والروضة"
+       ],
+       "fix": "الرَّقَم",
+       "ref": "F4"
+      },
+      {
+       "source": "languagetool",
+       "line": "client.print-labels.presentedTo",
+       "excerpt": "مقدَّم إلى",
+       "message": [
+        "syntax_125_mobtadaa_nakira_1: لا يجوز الابتداء ",
+        "بنكرة، فيتقدم الخبر شبه الجملة مثلا \"كتابان عندك\" ",
+        "تصبح \"عندك كتابان\"\n\n: \"إلى مقدَّم\"\n\n      "
+       ],
+       "fix": "إلى مقدَّم",
+       "ref": "F5"
+      }
+     ]
+    },
+    {
+     "tool": "camel",
+     "ran": true,
+     "findings": []
+    }
+   ],
+   "reviews": [
+    {
+     "role": "editor",
+     "seat": "arabic-editor",
+     "model": "claude-sonnet-5-5",
+     "verdict": "pass",
+     "faults": [],
+     "clears": [
+      {
+       "ref": "F1",
+       "because": [
+        "\"تواصل معنا\" is a standard imperative and button ",
+        "phrase. The tool misreads it as a nominal sentence ",
+        "that starts with an indefinite noun. It is a ",
+        "correct, idiomatic call to action in formal Modern ",
+        "Standard Arabic, so there is no fault."
+       ]
+      },
+      {
+       "ref": "F2",
+       "because": [
+        "\"رقم\" here means \"number\", as in \"رقم التسجيل ",
+        "الضريبي\". The homophone rule offers \"رَقَم\", which ",
+        "means the side of a valley, and does not apply. The ",
+        "standard term is correct, so there is no fault."
+       ]
+      },
+      {
+       "ref": "F3",
+       "because": [
+        "\"فاتورة\" is the standard word for an invoice in ",
+        "Modern Standard Arabic and in UAE business and ",
+        "government documents. The tool flags it as ",
+        "colloquial, but the suggested \"وَرقة الحساب\" is not ",
+        "the usual term and would read as odd. This is a ",
+        "style preference, not a fault."
+       ]
+      },
+      {
+       "ref": "F4",
+       "because": [
+        "\"الرقم\" means \"the number\" in this label. The ",
+        "homophone suggestion \"الرَّقَم\" is a different, ",
+        "rare word and does not fit the meaning. The label ",
+        "is correct."
+       ]
+      },
+      {
+       "ref": "F5",
+       "because": [
+        "\"مقدَّم إلى\" is a correct, standard cover-page ",
+        "formula (\"presented to\"). Here \"مقدَّم\" is a ",
+        "passive participle used as a label, not a sentence. ",
+        "The rule about starting with an indefinite noun ",
+        "does not apply, and reordering to \"إلى مقدَّم\" ",
+        "would be wrong."
+       ]
+      }
+     ],
+     "at": "2026-12-21T03:31:24.797Z"
+    },
+    {
+     "role": "second",
+     "seat": "arabic-second",
+     "model": "claude-opus-5-5",
+     "verdict": "pass",
+     "faults": [],
+     "clears": [
+      {
+       "ref": "F1",
+       "because": [
+        "\"تواصل\" here is an imperative verb, not an ",
+        "indefinite noun at the head of a nominal sentence, ",
+        "so the rule does not apply. \"تواصل معنا\" is the ",
+        "correct, standard contact label, and the suggested ",
+        "\"معنا تواصل\" would be wrong."
+       ]
+      },
+      {
+       "ref": "F2",
+       "because": [
+        "\"رقم\" (raqm, number) is the correct word. The ",
+        "homophone \"رَقَم\" (side of a valley) does not fit ",
+        "here, and \"رقم التسجيل الضريبي\" is the standard ",
+        "term."
+       ]
+      },
+      {
+       "ref": "F3",
+       "because": [
+        "\"فاتورة\" is the established Modern Standard Arabic ",
+        "word for an invoice. UAE official and commercial ",
+        "documents use it. \"ورقة الحساب\" would read oddly ",
+        "and mislead."
+       ]
+      },
+      {
+       "ref": "F4",
+       "because": [
+        "As with F2, \"الرقم\" means number, and the suggested ",
+        "\"الرَّقَم\" is the wrong word."
+       ]
+      },
+      {
+       "ref": "F5",
+       "because": [
+        "\"مقدَّم إلى\" is a fixed label phrase (passive ",
+        "participle with its preposition), not a nominal ",
+        "sentence that starts with an indefinite subject. ",
+        "The suggested \"إلى مقدَّم\" is ungrammatical."
+       ]
+      }
+     ],
+     "at": "2026-12-21T03:31:43.454Z"
+    }
+   ]
+  }
+ ]
+}

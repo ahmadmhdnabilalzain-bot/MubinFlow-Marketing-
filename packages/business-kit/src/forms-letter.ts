@@ -5,6 +5,7 @@ import { type Identity, deviceSvg, lockupSvg }
 import { lockupFor } from "./design";
 import { type Doc, H, M, W } from "./forms-doc";
 import { COL, footer, header } from "./forms-head";
+import { FORM_LABELS } from "./forms-labels";
 import { lab, labH } from "./forms-lab";
 import type { FormData, FormLang } from "./forms-types";
 import type { View } from "./gate";
@@ -67,7 +68,8 @@ export function certificatePage(d: Doc, id: Identity, f: Cert,
   if (lang === "both") {
     mid("Certificate", 78, 12, { head: true, size: 30,
       colour: d.t.primary });
-    mid("شهادة", 92, 10, { head: true, size: 24, colour: d.t.primary });
+    mid(FORM_LABELS.certificate.ar, 92, 10,
+      { head: true, size: 24, colour: d.t.primary });
   } else {
     lab(d, lang, "certificate", M, 82, COL,
       { ...c, head: true, size: 30, colour: d.t.primary });

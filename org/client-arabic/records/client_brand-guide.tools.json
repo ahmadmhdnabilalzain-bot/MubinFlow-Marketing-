@@ -1,0 +1,843 @@
+{
+ "version": 1,
+ "tier": "tools",
+ "subject": "client:brand-guide",
+ "textHash": [
+  "98e9653a20e6f235833d3a120236430d019fe45ace295746832c",
+  "adff24b035e4"
+ ],
+ "lines": [
+  {
+   "id": "client.brand-guide.t001",
+   "ar": "دليل الهوية البصرية",
+   "en": "Brand guidelines"
+  },
+  {
+   "id": "client.brand-guide.t002",
+   "ar": "الشعار على شبكته",
+   "en": "Mark on its grid"
+  },
+  {
+   "id": "client.brand-guide.t003",
+   "ar": "المساحة الآمنة",
+   "en": "Clear space"
+  },
+  {
+   "id": "client.brand-guide.t004",
+   "ar": "الإصدار 1",
+   "en": "Edition 1"
+  },
+  {
+   "id": "client.brand-guide.t005",
+   "ar": "الشعار والألوان والخطوط وقواعد استخدامها.",
+   "en": [
+    "The mark, the colour, the type and the rules for ",
+    "using them."
+   ]
+  },
+  {
+   "id": "client.brand-guide.t006",
+   "ar": "الغلاف",
+   "en": "Cover"
+  },
+  {
+   "id": "client.brand-guide.t007",
+   "ar": "الفكرة",
+   "en": "The idea"
+  },
+  {
+   "id": "client.brand-guide.t008",
+   "ar": "الشعار",
+   "en": "The logo"
+  },
+  {
+   "id": "client.brand-guide.t009",
+   "ar": "المساحة الآمنة والحجم",
+   "en": "Clear space and size"
+  },
+  {
+   "id": "client.brand-guide.t010",
+   "ar": "عائلة الشعار",
+   "en": "Logo family"
+  },
+  {
+   "id": "client.brand-guide.t011",
+   "ar": "الألوان",
+   "en": "Colour"
+  },
+  {
+   "id": "client.brand-guide.t012",
+   "ar": "أزواج الألوان",
+   "en": "Colour pairs"
+  },
+  {
+   "id": "client.brand-guide.t013",
+   "ar": "الخطوط",
+   "en": "Type"
+  },
+  {
+   "id": "client.brand-guide.t014",
+   "ar": "الصور",
+   "en": "Imagery"
+  },
+  {
+   "id": "client.brand-guide.t015",
+   "ar": "العنصر المميز",
+   "en": "Brand device"
+  },
+  {
+   "id": "client.brand-guide.t016",
+   "ar": "في الاستخدام",
+   "en": "In use"
+  },
+  {
+   "id": "client.brand-guide.t017",
+   "ar": "الاستخدام الخاطئ",
+   "en": "Misuse"
+  },
+  {
+   "id": "client.brand-guide.t018",
+   "ar": "قائمة التحقق",
+   "en": "Checklist"
+  },
+  {
+   "id": "client.brand-guide.t019",
+   "ar": "01 الفكرة",
+   "en": "01 The idea"
+  },
+  {
+   "id": "client.brand-guide.t020",
+   "ar": "02 الشعار",
+   "en": "02 The logo"
+  },
+  {
+   "id": "client.brand-guide.t021",
+   "ar": "03 المساحة والحجم",
+   "en": "03 Space and size"
+  },
+  {
+   "id": "client.brand-guide.t022",
+   "ar": "04 العائلة",
+   "en": "04 The family"
+  },
+  {
+   "id": "client.brand-guide.t023",
+   "ar": "05 الألوان",
+   "en": "05 Colour"
+  },
+  {
+   "id": "client.brand-guide.t024",
+   "ar": "06 الألوان في الاستخدام",
+   "en": "06 Colour in use"
+  },
+  {
+   "id": "client.brand-guide.t025",
+   "ar": "07 الخطوط",
+   "en": "07 Type"
+  },
+  {
+   "id": "client.brand-guide.t026",
+   "ar": "08 الصور",
+   "en": "08 Imagery"
+  },
+  {
+   "id": "client.brand-guide.t027",
+   "ar": "09 العنصر المميز",
+   "en": "09 The device"
+  },
+  {
+   "id": "client.brand-guide.t028",
+   "ar": "10 في الاستخدام",
+   "en": "10 In use"
+  },
+  {
+   "id": "client.brand-guide.t029",
+   "ar": "11 الاستخدام الخاطئ",
+   "en": "11 Misuse"
+  },
+  {
+   "id": "client.brand-guide.t030",
+   "ar": "توقيعنا البصري",
+   "en": "Our signature"
+  },
+  {
+   "id": "client.brand-guide.t031",
+   "ar": "معكوس على الخلفية الداكنة",
+   "en": "Reversed on ink"
+  },
+  {
+   "id": "client.brand-guide.t032",
+   "ar": "معكوس على اللون الرئيسي",
+   "en": "Reversed on the main colour"
+  },
+  {
+   "id": "client.brand-guide.t033",
+   "ar": "لون واحد",
+   "en": "One colour"
+  },
+  {
+   "id": "client.brand-guide.t034",
+   "ar": "مساحة للتنفس",
+   "en": "Room to breathe"
+  },
+  {
+   "id": "client.brand-guide.t035",
+   "ar": "شعار واحد بخمس صيغ",
+   "en": "One mark, five ways"
+  },
+  {
+   "id": "client.brand-guide.t036",
+   "ar": "لوحة الألوان",
+   "en": "The palette"
+  },
+  {
+   "id": "client.brand-guide.t037",
+   "ar": "أزواج مقروءة",
+   "en": "Pairs that read"
+  },
+  {
+   "id": "client.brand-guide.t038",
+   "ar": "يجتاز AA",
+   "en": "AA pass"
+  },
+  {
+   "id": "client.brand-guide.t039",
+   "ar": "دون AA",
+   "en": "below AA"
+  },
+  {
+   "id": "client.brand-guide.t040",
+   "ar": "شكل الصور",
+   "en": "How pictures look"
+  },
+  {
+   "id": "client.brand-guide.t041",
+   "ar": "الشعار نمطًا",
+   "en": "The mark as a pattern"
+  },
+  {
+   "id": "client.brand-guide.t042",
+   "ar": "تكرار",
+   "en": "Repeat"
+  },
+  {
+   "id": "client.brand-guide.t043",
+   "ar": "اقتطاع",
+   "en": "Crop"
+  },
+  {
+   "id": "client.brand-guide.t044",
+   "ar": "مدار",
+   "en": "Orbit"
+  },
+  {
+   "id": "client.brand-guide.t045",
+   "ar": "التغليف والورق الرقيق والخلفيات",
+   "en": "Wrapping, tissue, backgrounds"
+  },
+  {
+   "id": "client.brand-guide.t046",
+   "ar": "الأغلفة والأحجام الكبيرة؛ يتجاوز الشعار الحافة",
+   "en": [
+    "Covers and large-format; the mark bleeds off the ",
+    "edge"
+   ]
+  },
+  {
+   "id": "client.brand-guide.t047",
+   "ar": "اللافتات والعروض: يدور الشعار حول نقطة",
+   "en": "Banners and decks: the mark turns round a point"
+  },
+  {
+   "id": "client.brand-guide.t048",
+   "ar": "النظام في العمل",
+   "en": "The system at work"
+  },
+  {
+   "id": "client.brand-guide.t049",
+   "ar": "بطاقة العمل، وجه وظهر",
+   "en": "Business card, front and back"
+  },
+  {
+   "id": "client.brand-guide.t050",
+   "ar": "الصورة الشخصية وأيقونة التطبيق",
+   "en": "Avatar and app icon"
+  },
+  {
+   "id": "client.brand-guide.t051",
+   "ar": "صورة الغلاف",
+   "en": "Cover banner"
+  },
+  {
+   "id": "client.brand-guide.t052",
+   "ar": "الورق الرسمي",
+   "en": "Letterhead"
+  },
+  {
+   "id": "client.brand-guide.t053",
+   "ar": "ما لا يجوز فعله",
+   "en": "What not to do"
+  },
+  {
+   "id": "client.brand-guide.t054",
+   "ar": "قبل النشر",
+   "en": "Before it goes out"
+  },
+  {
+   "id": "client.brand-guide.t055",
+   "ar": "خمس نقاط للتحقق",
+   "en": "Five checks"
+  },
+  {
+   "id": "client.brand-guide.t056",
+   "ar": "الصيغة المناسبة للمساحة",
+   "en": "The right lockup for the space"
+  },
+  {
+   "id": "client.brand-guide.t057",
+   "ar": "المساحة الآمنة محفوظة من كل جانب",
+   "en": "Clear space kept on every side"
+  },
+  {
+   "id": "client.brand-guide.t058",
+   "ar": "ألوان اللوحة فقط",
+   "en": "Colours from the palette only"
+  },
+  {
+   "id": "client.brand-guide.t059",
+   "ar": "النص يجتاز أزواج التباين",
+   "en": "Text passes the contrast pairs"
+  },
+  {
+   "id": "client.brand-guide.t060",
+   "ar": "لا شيء ممدود أو مائل أو مظلل",
+   "en": "Nothing stretched, rotated or shadowed"
+  },
+  {
+   "id": "client.brand-guide.t061",
+   "ar": [
+    "قابلية تسجيل العلامة التجارية يتحقق منها العميل مع ",
+    "مختص."
+   ],
+   "en": [
+    "Trade mark registrability is for the client to ",
+    "check with a professional."
+   ]
+  },
+  {
+   "id": "client.brand-guide.t062",
+   "ar": "التدرج",
+   "en": "Hierarchy"
+  },
+  {
+   "id": "client.brand-guide.t063",
+   "ar": "عنوان رئيسي",
+   "en": "Heading one"
+  },
+  {
+   "id": "client.brand-guide.t064",
+   "ar": "عنوان فرعي يمهّد للنص",
+   "en": "Heading two, a line to lead in"
+  },
+  {
+   "id": "client.brand-guide.t065",
+   "ar": [
+    "يُضبط النص الأساسي بعرض سطر مريح ويترك حوله مساحة، ",
+    "ويبقى التباين فوق حدّ AA."
+   ],
+   "en": [
+    "Body text sets at a comfortable measure and leaves ",
+    "room around it. Contrast stays above the AA line."
+   ]
+  },
+  {
+   "id": "client.brand-guide.t066",
+   "ar": "التعليق والوسم",
+   "en": "Caption and label"
+  },
+  {
+   "id": "client.brand-guide.t067",
+   "ar": "الاسم الكامل",
+   "en": "Name Surname"
+  },
+  {
+   "id": "client.brand-guide.t068",
+   "ar": "المسمى الوظيفي",
+   "en": "Title"
+  },
+  {
+   "id": "client.brand-guide.t069",
+   "ar": "اجعل الموضوع واضحًا والخلفية بسيطة",
+   "en": "Keep the subject sharp and the ground simple"
+  },
+  {
+   "id": "client.brand-guide.t070",
+   "ar": "اترك مكانًا للشعار ضمن مساحته الآمنة",
+   "en": "Leave room for the lockup inside its clear space"
+  },
+  {
+   "id": "client.brand-guide.t071",
+   "ar": "دع الألوان تظهر لمسات، لا فلترًا",
+   "en": [
+    "Let the palette show up as accents, never as a ",
+    "filter"
+   ]
+  },
+  {
+   "id": "client.brand-guide.t072",
+   "ar": [
+    "الشعار على شبكته المؤلفة من 100 وحدة. الإطار ",
+    "المتقطع هو مساحته الآمنة."
+   ],
+   "en": [
+    "The mark on its 100-unit grid. The dashed frame is ",
+    "its clear space."
+   ]
+  },
+  {
+   "id": "client.brand-guide.t073",
+   "ar": [
+    "يبيّن الشريط نسبة كل لون في الصفحة. قيم CMYK نقطة ",
+    "انطلاق لبروفة المطبعة وليست دقيقة."
+   ],
+   "en": [
+    "The bar shows the proportion each colour carries on ",
+    "a page. CMYK values are a starting point for a ",
+    "printer's proof, not exact."
+   ]
+  },
+  {
+   "id": "client.brand-guide.t074",
+   "ar": "الشعار الكامل في الطباعة",
+   "en": "Full lockup, in print"
+  },
+  {
+   "id": "client.brand-guide.t075",
+   "ar": [
+    "الشعار الكامل على الشاشة، بحجمه الحقيقي عند 1280 ",
+    "بكسل"
+   ],
+   "en": "Full lockup on screen, true size at 1280 px"
+  },
+  {
+   "id": "client.brand-guide.t076",
+   "ar": "الرمز وحده، بحجمه الحقيقي عند 1280 بكسل",
+   "en": "The mark alone, true size at 1280 px"
+  },
+  {
+   "id": "client.brand-guide.t077",
+   "ar": [
+    "استخدم الصيغة الأفقية ما لم تكن المساحة مربعة أو ",
+    "كان السطر يُقرأ من اليمين إلى اليسار."
+   ],
+   "en": [
+    "Use the horizontal lockup unless the space is ",
+    "square, or the line must read right to left."
+   ]
+  },
+  {
+   "id": "client.brand-guide.t078",
+   "ar": "يتطلب AA نسبة 4.5:1 للنص و3:1 للنص الكبير والرسوم.",
+   "en": [
+    "AA needs 4.5:1 for text and 3:1 for large text and ",
+    "graphics."
+   ]
+  },
+  {
+   "id": "client.brand-guide.t079",
+   "ar": [
+    "الرمز: الصور الشخصية وأيقونات التطبيقات وأيقونات ",
+    "تبويب المتصفح"
+   ],
+   "en": "mark: Avatars, app icons, favicons"
+  },
+  {
+   "id": "client.brand-guide.t080",
+   "ar": "أفقي: الأساس في الترويسات والمستندات واللافتات",
+   "en": "horizontal: The default: headers, documents, signs"
+  },
+  {
+   "id": "client.brand-guide.t081",
+   "ar": "عمودي: المساحات المربعة والأختام والتغليف",
+   "en": "stacked: Square spaces, stamps, packaging"
+  },
+  {
+   "id": "client.brand-guide.t082",
+   "ar": "عربي: المستندات العربية من اليمين إلى اليسار",
+   "en": "arabic: Arabic documents, set right to left"
+  },
+  {
+   "id": "client.brand-guide.t083",
+   "ar": "ثنائي اللغة: اللافتات والأغلفة ثنائية اللغة",
+   "en": "bilingual: Bilingual signage and covers"
+  },
+  {
+   "id": "client.brand-guide.m-stretch-it",
+   "ar": "لا تمدّده",
+   "en": "Do not stretch it"
+  },
+  {
+   "id": "client.brand-guide.m-squash-it",
+   "ar": "لا تضغطه",
+   "en": "Do not squash it"
+  },
+  {
+   "id": "client.brand-guide.m-rotate-it",
+   "ar": "لا تُدِرْه",
+   "en": "Do not rotate it"
+  },
+  {
+   "id": "client.brand-guide.m-add-a-shadow",
+   "ar": "لا تضف ظلًا",
+   "en": "Do not add a shadow"
+  },
+  {
+   "id": "client.brand-guide.m-recolour-it-outside-the-palett",
+   "ar": "لا تغيّر ألوانه خارج اللوحة",
+   "en": "Do not recolour it outside the palette"
+  },
+  {
+   "id": "client.brand-guide.m-set-it-on-a-busy-ground",
+   "ar": "لا تضعه على خلفية مزدحمة",
+   "en": "Do not set it on a busy ground"
+  },
+  {
+   "id": "client.brand-guide.m-set-it-in-a-colour-that-fades",
+   "ar": "لا تضعه بلون يذوب في الخلفية",
+   "en": "Do not set it in a colour that fades into the ground"
+  },
+  {
+   "id": "client.brand-guide.m-crowd-it-keep-the-clear-space",
+   "ar": "لا تزاحمه: حافظ على المساحة الآمنة",
+   "en": "Do not crowd it: keep the clear space"
+  },
+  {
+   "id": "client.brand-guide.k-mark",
+   "ar": "الرمز",
+   "en": "mark"
+  },
+  {
+   "id": "client.brand-guide.k-horizontal",
+   "ar": "أفقي",
+   "en": "horizontal"
+  },
+  {
+   "id": "client.brand-guide.k-stacked",
+   "ar": "عمودي",
+   "en": "stacked"
+  },
+  {
+   "id": "client.brand-guide.k-arabic",
+   "ar": "عربي",
+   "en": "arabic"
+  },
+  {
+   "id": "client.brand-guide.k-bilingual",
+   "ar": "ثنائي اللغة",
+   "en": "bilingual"
+  },
+  {
+   "id": "client.brand-guide.v-colour",
+   "ar": "ملوّن",
+   "en": "colour"
+  },
+  {
+   "id": "client.brand-guide.v-reversed",
+   "ar": "معكوس",
+   "en": "reversed"
+  },
+  {
+   "id": "client.brand-guide.v-one-colour",
+   "ar": "لون واحد",
+   "en": "one-colour"
+  },
+  {
+   "id": "client.brand-guide.v-black",
+   "ar": "أسود",
+   "en": "black"
+  },
+  {
+   "id": "client.brand-guide.r-one-mark",
+   "ar": "‏{a}: شعار واحد ولوحة ألوان واحدة وصوت واحد",
+   "en": "{a}: one mark, one palette, one voice"
+  },
+  {
+   "id": "client.brand-guide.r-grid",
+   "ar": [
+    "بُني الشعار على شبكة من {a} وحدة، فيمكن إعادة رسمه ",
+    "بأي حجم دون أن تختل نسبه. وكل ما في هذه الصفحات ",
+    "يستمد منه."
+   ],
+   "en": [
+    "The mark is built on a {a}-unit grid, so it can be ",
+    "redrawn at any size without losing its proportions. ",
+    "Everything in these pages follows from it."
+   ]
+  },
+  {
+   "id": "client.brand-guide.r-keep",
+   "ar": [
+    "اترك مساحة {a}x خالية من كل جانب. x يساوي {b}% من ",
+    "ارتفاع الشعار ({c} وحدة على هذه اللوحة)."
+   ],
+   "en": [
+    "Keep {a}x clear on every side. x is {b}% of the ",
+    "mark's height ({c} units on this artboard)."
+   ]
+  },
+  {
+   "id": "client.brand-guide.r-mm",
+   "ar": "عرض {a} مم",
+   "en": "{a} mm wide"
+  },
+  {
+   "id": "client.brand-guide.r-px-wide",
+   "ar": "عرض {a} بكسل",
+   "en": "{a} px wide"
+  },
+  {
+   "id": "client.brand-guide.r-px",
+   "ar": "‏{a} بكسل",
+   "en": "{a} px"
+  },
+  {
+   "id": "client.brand-guide.r-contrast-text",
+   "ar": "نص؛ يتطلب {a}:1",
+   "en": "text; needs {a}:1"
+  },
+  {
+   "id": "client.brand-guide.r-contrast-large-text",
+   "ar": "نص كبير؛ يتطلب {a}:1",
+   "en": "large-text; needs {a}:1"
+  },
+  {
+   "id": "client.brand-guide.r-contrast-graphic",
+   "ar": "عنصر رسومي؛ يتطلب {a}:1",
+   "en": "graphic; needs {a}:1"
+  },
+  {
+   "id": "client.brand-guide.r-lockup",
+   "ar": "{a}، {k} ({v})",
+   "en": "{a} {k} ({v})"
+  },
+  {
+   "id": "client.brand-guide.r-device",
+   "ar": "‏{a}، العنصر المميز، {k}",
+   "en": "{a} brand device, {k}"
+  },
+  {
+   "id": "client.brand-guide.r-guide",
+   "ar": "‏{a}: دليل الهوية البصرية",
+   "en": "{a}: brand guide"
+  },
+  {
+   "id": "client.brand-guide.r-on",
+   "ar": "‏{a} على {b}",
+   "en": "{a} on {b}"
+  },
+  {
+   "id": "client.brand-guide.r-headings",
+   "ar": "للعناوين والنص. {a}",
+   "en": "Headings and body. {a}"
+  },
+  {
+   "id": "client.brand-guide.d-tile",
+   "ar": "تكرار",
+   "en": "tile"
+  },
+  {
+   "id": "client.brand-guide.d-crop",
+   "ar": "اقتطاع",
+   "en": "crop"
+  },
+  {
+   "id": "client.brand-guide.d-orbit",
+   "ar": "مدار",
+   "en": "orbit"
+  }
+ ],
+ "date": "2026-12-21",
+ "tools": [
+  {
+   "tool": "hunspell",
+   "version": "Hunspell 1.7.2, ar_AE dictionary 7aeb03467039",
+   "ran": true,
+   "findings": 0
+  },
+  {
+   "tool": "languagetool",
+   "version": "LanguageTool 6.6",
+   "ran": true,
+   "findings": 7
+  },
+  {
+   "tool": "camel",
+   "version": [
+    "camel-tools 1.6.0; morphology-db-msa-r13 0.4.0, ",
+    "disambig-mle-calima-msa-r13 0.2.5, ",
+    "dialectid-model26 1.1.2"
+   ],
+   "ran": true,
+   "findings": 9
+  }
+ ],
+ "findings": [
+  {
+   "tool": "languagetool",
+   "line": "client.brand-guide.t031",
+   "excerpt": "معكوس على الخلفية",
+   "message": [
+    "syntax_125_mobtadaa_nakira_2: لا يجوز الابتداء ",
+    "بنكرة، فيتقدم الخبر شبه الجملة مثلا \"كتاب في البيت\" ",
+    "تصبح \"في البيت كتاب\" : \"على الخلفية معكوس\""
+   ],
+   "fix": "على الخلفية معكوس",
+   "clearedBecause": "misfire: a caption, not a sentence"
+  },
+  {
+   "tool": "languagetool",
+   "line": "client.brand-guide.t032",
+   "excerpt": "معكوس على اللون",
+   "message": [
+    "syntax_125_mobtadaa_nakira_2: لا يجوز الابتداء ",
+    "بنكرة، فيتقدم الخبر شبه الجملة مثلا \"كتاب في البيت\" ",
+    "تصبح \"في البيت كتاب\" : \"على اللون معكوس\""
+   ],
+   "fix": "على اللون معكوس",
+   "clearedBecause": "misfire: a caption, not a sentence"
+  },
+  {
+   "tool": "languagetool",
+   "line": "client.brand-guide.t032",
+   "excerpt": "الرئيسي",
+   "message": [
+    "wrong_adj_use: لا تقل شيء رئيسي أو حاجة رئيسية بل ",
+    "قل شيء رئيس و حاجة رئيسة، أن كلمة \"رئيس\" أو \"رئيسة\" ",
+    "من الصفات وياء النسبة لا تُنسب للصفات فلا يصح مثلًا ",
+    "قول \"(رأيتُ الرجل العظيمي)\" أو \"(رأيتُ المرأة ",
+    "العظيمية)\" \"الرئيس\""
+   ],
+   "fix": "الرئيس",
+   "clearedBecause": "correct, current Arabic: the main colour"
+  },
+  {
+   "tool": "languagetool",
+   "line": "client.brand-guide.t034",
+   "excerpt": "مساحة للتنفس",
+   "message": [
+    "syntax_125_mobtadaa_nakira_3: لا يجوز الابتداء ",
+    "بنكرة، فيتقدم الخبر شبه الجملة مثلا \"كتاب بالبيت\" ",
+    "تصبح \"بالبيت كتاب\" : \"للتنفس مساحة\""
+   ],
+   "fix": "للتنفس مساحة",
+   "clearedBecause": "misfire: a caption, not a sentence"
+  },
+  {
+   "tool": "languagetool",
+   "line": "client.brand-guide.t040",
+   "excerpt": "شكل",
+   "message": [
+    "worduse_0042_yushakilu: (شَكَّل): صَوَّرَ، وألَّفَ، ",
+    "وقَيَّدَ \"\""
+   ],
+   "clearedBecause": "misfire: شكل is the noun, the look of pictures"
+  },
+  {
+   "tool": "languagetool",
+   "line": "client.brand-guide.t063",
+   "excerpt": "رئيسي",
+   "message": [
+    "wrong_adj_use: لا تقل شيء رئيسي أو حاجة رئيسية بل ",
+    "قل شيء رئيس و حاجة رئيسة، أن كلمة \"رئيس\" أو \"رئيسة\" ",
+    "من الصفات وياء النسبة لا تُنسب للصفات فلا يصح مثلًا ",
+    "قول \"(رأيتُ الرجل العظيمي)\" أو \"(رأيتُ المرأة ",
+    "العظيمية)\" \"رئيس\""
+   ],
+   "fix": "رئيس",
+   "clearedBecause": "correct: الرئيسية is standard (home page)"
+  },
+  {
+   "tool": "languagetool",
+   "line": "client.brand-guide.t080",
+   "excerpt": "الترويسات",
+   "message": "HUNSPELL_RULE_AR: وُجد خطأ إملائي محتمل",
+   "fix": "التوريسات",
+   "clearedBecause": "correct plural of ترويسة; not in the dictionary"
+  },
+  {
+   "tool": "camel",
+   "line": "client.brand-guide.t001",
+   "excerpt": "دليل الهوية البصرية",
+   "message": [
+    "dialect: reads as Levant Arabic, not Gulf or Modern ",
+    "Standard Arabic"
+   ],
+   "clearedBecause": "Modern Standard Arabic; a short title misread"
+  },
+  {
+   "tool": "camel",
+   "line": "client.brand-guide.t050",
+   "excerpt": "وأيقونة",
+   "message": "spelling: the lexicon writes this word as وإيقونة",
+   "fix": "وإيقونة",
+   "clearedBecause": "correct spelling in use; the lexicon is older"
+  },
+  {
+   "tool": "camel",
+   "line": "client.brand-guide.t061",
+   "excerpt": "العلامة التجارية",
+   "message": "agreement: gender does not agree",
+   "clearedBecause": "misread: التجارية agrees with العلامة"
+  },
+  {
+   "tool": "camel",
+   "line": "client.brand-guide.t079",
+   "excerpt": "وأيقونات",
+   "message": "spelling: the lexicon writes this word as وإيقونات",
+   "fix": "وإيقونات",
+   "clearedBecause": "correct spelling in use; the lexicon is older"
+  },
+  {
+   "tool": "camel",
+   "line": "client.brand-guide.t079",
+   "excerpt": "وأيقونات",
+   "message": "spelling: the lexicon writes this word as وإيقونات",
+   "fix": "وإيقونات",
+   "clearedBecause": "correct spelling in use; the lexicon is older"
+  },
+  {
+   "tool": "camel",
+   "line": "client.brand-guide.t079",
+   "excerpt": "المتصفح",
+   "message": "unknown to the lexicon of Modern Standard Arabic",
+   "clearedBecause": "correct form; not in the CAMeL lexicon"
+  },
+  {
+   "tool": "camel",
+   "line": "client.brand-guide.k-stacked",
+   "excerpt": "عمودي",
+   "message": [
+    "dialect: reads as Levant Arabic, not Gulf or Modern ",
+    "Standard Arabic"
+   ],
+   "clearedBecause": "Modern Standard Arabic word; a short word misread"
+  },
+  {
+   "tool": "camel",
+   "line": "client.brand-guide.v-reversed",
+   "excerpt": "معكوس",
+   "message": [
+    "dialect: reads as Levant Arabic, not Gulf or Modern ",
+    "Standard Arabic"
+   ],
+   "clearedBecause": "Modern Standard Arabic word; a short word misread"
+  },
+  {
+   "tool": "camel",
+   "line": "client.brand-guide.r-grid",
+   "excerpt": "هذه الصفحات",
+   "message": "agreement: number does not agree",
+   "clearedBecause": "correct: a non-human plural takes هذه"
+  }
+ ]
+}

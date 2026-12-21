@@ -1,0 +1,65 @@
+{
+ "version": 1,
+ "tier": "tools",
+ "subject": "client:app-finish",
+ "textHash": [
+  "213b650aef9c9f00151f5fb79bf732986e11283b0160ad49483a",
+  "251961843350"
+ ],
+ "lines": [
+  {
+   "id": "client.app-finish.title",
+   "ar": "لمسات أخيرة على صورك",
+   "en": "Finish your pictures"
+  },
+  {
+   "id": "client.app-finish.auto",
+   "ar": " ضبط المستويات تلقائيًا",
+   "en": " Auto level"
+  },
+  {
+   "id": "client.app-finish.show",
+   "ar": "عرض",
+   "en": "Show"
+  },
+  {
+   "id": "client.app-finish.export",
+   "ar": "تصدير بحجمين",
+   "en": "Export at two sizes"
+  }
+ ],
+ "date": "2026-12-21",
+ "tools": [
+  {
+   "tool": "hunspell",
+   "version": "Hunspell 1.7.2, ar_AE dictionary 7aeb03467039",
+   "ran": true,
+   "findings": 0
+  },
+  {
+   "tool": "languagetool",
+   "version": "LanguageTool 6.6",
+   "ran": true,
+   "findings": 0
+  },
+  {
+   "tool": "camel",
+   "version": [
+    "camel-tools 1.6.0; morphology-db-msa-r13 0.4.0, ",
+    "disambig-mle-calima-msa-r13 0.2.5, ",
+    "dialectid-model26 1.1.2"
+   ],
+   "ran": true,
+   "findings": 1
+  }
+ ],
+ "findings": [
+  {
+   "tool": "camel",
+   "line": "client.app-finish.export",
+   "excerpt": "بحجمين",
+   "message": "unknown to the lexicon of Modern Standard Arabic",
+   "clearedBecause": "correct: with two sizes; not in the lexicon"
+  }
+ ]
+}

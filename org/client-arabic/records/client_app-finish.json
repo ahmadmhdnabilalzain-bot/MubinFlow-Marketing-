@@ -1,0 +1,104 @@
+{
+ "version": 1,
+ "subject": "client:app-finish",
+ "textHash": [
+  "213b650aef9c9f00151f5fb79bf732986e11283b0160ad49483a",
+  "251961843350"
+ ],
+ "lines": [
+  {
+   "id": "client.app-finish.title",
+   "ar": "لمسات أخيرة على صورك",
+   "en": "Finish your pictures"
+  },
+  {
+   "id": "client.app-finish.auto",
+   "ar": " ضبط المستويات تلقائيًا",
+   "en": " Auto level"
+  },
+  {
+   "id": "client.app-finish.show",
+   "ar": "عرض",
+   "en": "Show"
+  },
+  {
+   "id": "client.app-finish.export",
+   "ar": "تصدير بحجمين",
+   "en": "Export at two sizes"
+  }
+ ],
+ "date": "2026-12-21T03:14:13.368Z",
+ "verdict": "approved",
+ "rounds": [
+  {
+   "n": 0,
+   "textHash": [
+    "213b650aef9c9f00151f5fb79bf732986e11283b0160ad49483a",
+    "251961843350"
+   ],
+   "engineFaults": [],
+   "tools": [
+    {
+     "tool": "languagetool",
+     "ran": true,
+     "findings": []
+    },
+    {
+     "tool": "camel",
+     "ran": true,
+     "findings": [
+      {
+       "source": "camel",
+       "line": "client.app-finish.export",
+       "excerpt": "بحجمين",
+       "message": "unknown to the lexicon of Modern Standard Arabic",
+       "ref": "F1"
+      }
+     ]
+    }
+   ],
+   "reviews": [
+    {
+     "role": "editor",
+     "seat": "arabic-editor",
+     "model": "claude-sonnet-5-5",
+     "verdict": "pass",
+     "faults": [],
+     "clears": [
+      {
+       "ref": "F1",
+       "because": [
+        "«بحجمين» is correct Modern Standard Arabic. It is ",
+        "the genitive dual of «حجم» (size) with the prefix ",
+        "«ب», so «تصدير بحجمين» means \"export at two sizes\". ",
+        "The lexicon flagged it only because it does not ",
+        "analyse a prefix on a dual form, so it is a false ",
+        "positive."
+       ]
+      }
+     ],
+     "at": "2026-12-21T03:13:58.932Z"
+    },
+    {
+     "role": "second",
+     "seat": "arabic-second",
+     "model": "claude-opus-5-5",
+     "verdict": "pass",
+     "faults": [],
+     "clears": [
+      {
+       "ref": "F1",
+       "because": [
+        "the preposition «بـ» joined to «حجمين», the ",
+        "genitive dual of «حجم» (size). The lexicon did not ",
+        "split off the attached preposition. «تصدير بحجمين» ",
+        "correctly renders \"Export at two sizes\"."
+       ]
+      }
+     ],
+     "at": "2026-12-21T03:14:13.368Z"
+    }
+   ]
+  }
+ ]
+}

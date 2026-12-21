@@ -5,6 +5,17 @@
 // together. The Arabic is shown only once its review record passes
 // (4me). A text that lacks any point, in either language, is refused.
 
+import { marketingClientArabicLines } from "@payroll/contract";
+
+/** The Arabic sentences of one point as filed in the client store
+ * (group `terms-plain`). They are the reference the terms are checked
+ * against; no client page reads them here (the page reads its own
+ * gated messages). */
+const sentences = (point: string): readonly string[] =>
+  marketingClientArabicLines("terms-plain")
+    .filter((l) => l.id.startsWith(`client.terms-plain.${point}_`))
+    .map((l) => l.ar);
+
 export type MarketingTermsPoint = {
   id: string; en: readonly string[]; ar: readonly string[];
   /** Phrases the English must hold, case and spacing aside. */
@@ -16,40 +27,36 @@ export type MarketingTermsPoint = {
 export const MARKETING_TERMS_POINTS: readonly MarketingTermsPoint[] = [
   { id: "chat",
     en: ["We do the work you selected and asked for in the order chat."],
-    ar: ["يُنفَّذ العمل وفق ما اخترتَه وطلبتَه في المحادثة."],
+    ar: sentences("chat"),
     enMarkers: ["do the work you selected", "order chat"],
     arMarkers: ["ينفذ العمل", "اخترت", "طلبت"] },
   { id: "record",
     en: ["The chat is kept as the record of what you selected.",
       "It cannot be changed after you pay.",
       "We check our delivery against it."],
-    ar: ["تُحفظ المحادثة سجلًّا لما اخترتَه وطلبتَه.",
-      "ولا يمكن تغييرها بعد الدفع.",
-      "ونتحقق من التسليم بالرجوع إليها."],
+    ar: sentences("record"),
     enMarkers: ["record of what you selected", "cannot be changed"],
     arMarkers: ["تحفظ", "بعد الدفع"] },
   { id: "revision",
     en: ["The price includes two revision rounds.",
       "Your feedback must be clear: name the points to change."],
-    ar: ["يشمل السعر جولتي تعديل.",
-      "يجب أن تكون ملاحظاتك واضحة: حدّد النقاط المطلوب تغييرها."],
+    ar: sentences("revision"),
     enMarkers: ["two revision rounds", "clear"],
     arMarkers: ["جولتي تعديل", "واضحة"] },
   { id: "change",
     en: ["Anything more is a paid new order.",
       "You pay for it before the work starts."],
-    ar: ["أي طلب إضافي هو أمر تغيير مدفوع.",
-      "تدفع قيمته قبل بدء العمل."],
+    ar: sentences("change"),
     enMarkers: ["paid new order"],
     arMarkers: ["أمر تغيير", "مدفوع"] },
   { id: "money",
     en: ["Payments are not refunded.", "We give no credits."],
-    ar: ["لا تُرَدّ المبالغ المدفوعة.", "ولا نمنح أرصدة."],
+    ar: sentences("money"),
     enMarkers: ["not refunded", "no credits"],
     arMarkers: ["لا ترد", "رصدة"] },
   { id: "law",
     en: ["Where a law gives you a right, the law applies."],
-    ar: ["وحيثما يمنحك القانون حقًّا، يسري القانون."],
+    ar: sentences("law"),
     enMarkers: ["where a law gives you a right", "the law applies"],
     arMarkers: ["القانون", "يسري"] },
 ];

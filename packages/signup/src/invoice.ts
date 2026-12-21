@@ -4,6 +4,7 @@
 // registration number if any). Nothing is added to the price and no
 // tax line shows (LEDGER 4ru). It is a record the product keeps, not
 // a claim that it meets any rule.
+import { marketingClientLine } from "@payroll/contract";
 import type { Book, Invoice, Order } from "./book";
 import { fromFils } from "./money";
 
@@ -55,6 +56,10 @@ export async function ensureInvoice(i: {
   return inv;
 }
 
+/** A printed Arabic label: gated Arabic, or the English before that. */
+const row = (id: string): string =>
+  marketingClientLine(`invoice.${id}`).ar;
+
 /** One printed row of an invoice, in English and in Arabic. */
 export type Row = { en: string; ar: string; value?: string;
   /** The English text takes the room of the value column too. */
@@ -65,39 +70,39 @@ export type Row = { en: string; ar: string; value?: string;
 export function invoiceRows(v: Invoice): Row[] {
   const s = v.supplier;
   const rows: Row[] = [
-    { en: v.title, ar: "فاتورة" },
-    { en: "Number", ar: "الرقم", value: v.number },
-    { en: "Date", ar: "التاريخ", value: v.issuedOn },
-    { en: "From", ar: "من", value: s.name },
-    ...(s.nameAr ? [{ en: "Trade name (Arabic)", ar: "الاسم التجاري",
+    { en: v.title, ar: row("invoice") },
+    { en: "Number", ar: row("number"), value: v.number },
+    { en: "Date", ar: row("date"), value: v.issuedOn },
+    { en: "From", ar: row("from"), value: s.name },
+    ...(s.nameAr ? [{ en: "Trade name (Arabic)", ar: row("trade-name-arabic"),
       value: s.nameAr }] : []),
-    ...(s.address ? [{ en: "Address", ar: "العنوان",
+    ...(s.address ? [{ en: "Address", ar: row("address"),
       value: s.address }] : []),
-    ...(s.contact ? [{ en: "Contact", ar: "التواصل",
+    ...(s.contact ? [{ en: "Contact", ar: row("contact"),
       value: s.contact }] : []),
-    ...(s.licence ? [{ en: "Licence number", ar: "رقم الرخصة",
+    ...(s.licence ? [{ en: "Licence number", ar: row("licence-number"),
       value: s.licence }] : []),
     ...(s.commercialRegistration ? [{ en: "Registration number",
-      ar: "رقم السجل", value: s.commercialRegistration }] : []),
-    { en: "To", ar: "إلى", value: v.customer.name }];
+      ar: row("registration-number"), value: s.commercialRegistration }] : []),
+    { en: "To", ar: row("to"), value: v.customer.name }];
   for (const l of v.lines) {
     rows.push({ en: l.description, ar: lineAr(l.kind),
       value: `${l.quantity} x ${fromFils(l.unitFils)} = `
         + fromFils(l.netFils) });
   }
   // LEDGER 4ru: no VAT line, rate or wording on an invoice
-  rows.push({ en: "Total (AED)", ar: "الإجمالي بالدرهم",
+  rows.push({ en: "Total (AED)", ar: row("total-aed"),
     value: fromFils(v.grossFils) });
   if (v.creditFils > 0) {
     rows.push({ en: "Credit for the study fee paid (AED)",
-      ar: "رصيد رسوم الدراسة المدفوعة بالدرهم",
+      ar: row("credit-for-the-study-fee-paid"),
       value: fromFils(v.creditFils) },
-    { en: "Amount due (AED)", ar: "المبلغ المستحق بالدرهم",
+    { en: "Amount due (AED)", ar: row("amount-due-aed"),
       value: fromFils(v.grossFils - v.creditFils) });
   }
   // the placeholder flag is a record; it prints no line (LEDGER 4vk)
   return rows;
 }
 
-const lineAr = (k: string) => k === "content" ? "محتوى"
-  : k === "boosting" ? "ترويج" : "خدمة";
+const lineAr = (k: string) => k === "content" ? row("line-content")
+  : k === "boosting" ? row("line-boosting") : row("line-service");
