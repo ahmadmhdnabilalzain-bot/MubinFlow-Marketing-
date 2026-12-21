@@ -24,6 +24,10 @@ Props (JSON):
   alpha
 - `mov` (string, default `/media/product.mov`): A HEVC file that carries
   alpha
+- `frames` (string, default ``): A folder of the order's PNG frames with
+  alpha; the build makes the WebM, the sequence and, where it can, the mov
+- `fps` (number, default `24`): Frames a second for the folder in frames.
+  values: 1 to 60
 
 ## ar-viewer
 

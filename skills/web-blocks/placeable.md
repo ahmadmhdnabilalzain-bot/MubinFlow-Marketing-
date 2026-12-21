@@ -108,7 +108,7 @@ address.
 ## Blocks you may place
 
 - alpha-loop: A cut-out product loop that keeps its transparency, with a still,
-an image sequence and a clean fall back. props: <4 props in
+an image sequence and a clean fall back. props: <6 props in
 skills/web-blocks/enums.md#alpha-loop>. Budget: 3.0 KB gzip. RTL: yes.
 - ar-viewer: A model viewer with a poster and an AR button only where the device
 has an AR path. props: <6 props in skills/web-blocks/enums.md#ar-viewer>
@@ -183,7 +183,7 @@ Budget: 3.0 KB gzip. RTL: yes.
 finish. props: <6 props in skills/web-blocks/enums.md#env-scene> behind the
 mount's text; keep the text light and short. Budget: 9.0 KB gzip. RTL: yes.
 - explode-product: A multi-part model whose named parts slide apart on scroll,
-each with a label and an optional outline. props: <6 props in
+each with a label and an optional outline. props: <7 props in
 skills/web-blocks/enums.md#explode-product>. Budget: 10.0 KB gzip. RTL: yes.
 - feature-story: A long scroll of features, each with its own picture beside its
 words; two to eight features, every picture a file of the order. props:
