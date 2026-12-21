@@ -33,8 +33,9 @@ export const recordFaults = (text, banned) => banned.filter((b) => text
 const edits = (m, fin) => [
   ...(fin?.grade?.some((g) => g.id === m.id && g.applied)
     ? ['colour matched to the first shot by measure'] : []),
-  ...(m.original ? ['dubbed into another language, mouth re-timed']
-    : [])];
+  ...(m.original ? [m.retimed === false
+    ? 'dubbed into another language, mouth not re-timed'
+    : 'dubbed into another language, mouth re-timed'] : [])];
 
 /** The input of one record of a made file. `prompt` only becomes a
  * hash. */

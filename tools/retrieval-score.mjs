@@ -6,10 +6,13 @@
 // --filter keeps only sections that pass the question's filters,
 // --rerank puts the top 30 of filter + label in the reranker's order
 // (needs the onnx runtime; says so, and scores BM25, when it is missing),
+// --hybrid fuses BM25 with the meaning search (needs the embedding
+// store: node tools/build-embeddings.mjs), then --rerank reranks that,
 // --label scores the free context label with the text, --misses lists
 // the questions whose section is not in the top 3.
-import { loadCorpus, loadQuestions, report, rerankedLists, score,
-  unknownIds } from './lib/retrieval-set.mjs';
+import { hybridLists, loadCorpus, loadQuestions, report, rerankedLists,
+  score, unknownIds } from './lib/retrieval-set.mjs';
+import { denseKit } from './lib/hybrid.mjs';
 import { rerankHits } from './lib/rerank-client.mjs';
 
 const args = new Set(process.argv.slice(2));
@@ -23,7 +26,16 @@ if (bad.length) {
 const opts = { filter: args.has('--filter'), label: args.has('--label') };
 let lists;
 let note = '';
-if (args.has('--rerank')) {
+if (args.has('--hybrid')) {
+  const t0 = Date.now();
+  const r = await hybridLists(questions, docs, { kit: denseKit(process
+    .cwd()), rerank: args.has('--rerank') ? rerankHits : undefined });
+  lists = r.lists;
+  const ms = ((Date.now() - t0) / questions.length).toFixed(0);
+  note = `, meaning on ${r.dense}, reranked ${r.reranked} of ${
+    questions.length} (${ms} ms a query)${r.warnings.length ? ` WARNING ${
+      r.warnings.join('; ')}` : ''}`;
+} else if (args.has('--rerank')) {
   const t0 = Date.now();
   const r = await rerankedLists(questions, docs, rerankHits);
   lists = r.lists;
@@ -34,12 +46,13 @@ if (args.has('--rerank')) {
 }
 const s = score(questions, docs, { ...opts, lists });
 const name = ['plain BM25', opts.filter && '+ filter',
-  opts.label && '+ label', lists && '+ rerank'].filter(Boolean).join(' ');
+  opts.label && '+ label', args.has('--hybrid') && '+ meaning',
+  args.has('--rerank') && '+ rerank'].filter(Boolean).join(' ');
 console.log(report(s, `retrieval score: ${name}${note}`));
 if (args.has('--misses')) {
   const by = new Map(questions.map((q) => [q.id, q]));
   for (const r of s.rows.filter((x) => x.r3 < 1 && (!args.has('--train')
-    || x.split === 'train'))) {
+    || x.split.endsWith('train')))) {
     if (args.has('--train')) console.log(`${r.id}: ${by.get(r.id).q}`);
     console.log(`miss ${r.id} (${r.service}) rank `
       + `${r.rr ? Math.round(1 / r.rr) : '>10'}`);

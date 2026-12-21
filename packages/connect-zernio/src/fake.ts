@@ -13,6 +13,8 @@ export type FakeZernio = { http: Http;
     spent: number; body: Record<string, unknown> }>;
   /** Totals the analytics answer gives for a range, by `from` date. */
   totals: Map<string, Totals>;
+  /** The slots `/analytics/best-time` answers, by platform. */
+  bestTime: Map<string, unknown[]>;
   /** What the insights answer gives for a campaign's day. */
   insights: Map<string, { clicks: number; impressions: number }>;
   /** The currency the metrics answer names. */
@@ -34,6 +36,7 @@ export function fakeZernio(accounts: LinkedAccount[]): FakeZernio {
   const totals = new Map<string, Totals>();
   const insights = new Map<string, { clicks: number;
     impressions: number }>();
+  const bestTime = new Map<string, unknown[]>();
   const jobs = new Map<string, Record<string, unknown> & { status: string }>();
   const currency = { v: "AED" as string | null };
   const adAccountList = new Map<string, Record<string, unknown>[]>();
@@ -106,6 +109,14 @@ export function fakeZernio(accounts: LinkedAccount[]): FakeZernio {
           engagement: t.engagements, clicks: t.clicks,
           followers: t.followers } }] : [] } };
     }
+    if (path === "/metrics/posts") return { status: 200, body: { data: (
+      bestTime.get(u.searchParams.get("platform") ?? "") ?? []).map((r) => {
+      const x = r as { day_of_week: number; hour: number; post_count: number;
+        avg_engagement: number };
+      return {
+      dayOfWeek: x.day_of_week + 1, hour: x.hour, postCount: x.post_count,
+      metrics: { engagement: x.avg_engagement * x.post_count } };
+    }) } };
     const boost = /^\/ad-accounts\/([^/]+)\/boosts$/.exec(path);
     if (boost) {
       const id = `camp-${campaigns.size + 1}`;
@@ -172,7 +183,7 @@ export function fakeZernio(accounts: LinkedAccount[]): FakeZernio {
     return { status: 404, body: null };
   };
   return { http, calls, posts, campaigns, totals, uploads, insights,
-    currency, accountRows, adAccountList,
+    bestTime, currency, accountRows, adAccountList,
     failNext: (p, s) => { fails.set(p, s); } };
 }
 

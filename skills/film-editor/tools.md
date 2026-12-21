@@ -29,8 +29,10 @@ not do as `not checked: <tool>`.
 ### `edit_try`
 - Use: apply one change and see before and after. One `op` a call:
   `trim`, `split`, `order`, `remove`, `beat-cut`, `takes`, `choose`,
-  `grade`, `expose`, `match`, `look`, `local`, `steady`, `denoise`, or
-  `refuse` for a need the suite cannot meet [S19].
+  `grade`, `expose`, `match`, `look`, `local`, `steady`, `denoise`,
+  `freeze`, `join`, `clean`, `key`, or `refuse` for a need the suite
+  cannot meet [S19]. The last four:
+  [edit bench steps](../video-editing/edit-bench-steps.md).
 - Gives: the timeline with the op applied; a before-above, after-below
   sheet; both sets of measures.
 - Pitfall: its grade, steady and denoise are for judging the edit; they

@@ -98,7 +98,7 @@ describe("LIVE: one social order, through the real machine", () => {
     expect(mid.pieces).toHaveLength(3);
 
     say("== retry: nothing is made twice");
-    clock.add(3 * H);
+    clock.add(25 * H); // past the 24 hours the month is made in (4wm)
     const r1 = await tick("retry");
     say(`makeSet calls=${d.n.make} (must be 1), seat calls=${d.n.senior}`);
     expect(d.n.make).toBe(1);

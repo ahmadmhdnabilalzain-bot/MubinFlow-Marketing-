@@ -14,6 +14,7 @@ import { machinesOf, orderStarter } from "./order-machines";
 import { connectPg } from "@payroll/marketing-host-pg";
 
 import { startupCheck } from "../../../tools/lib/rerank-client.mjs";
+import { denseStartupCheck } from "../../../tools/lib/hybrid.mjs";
 
 const [cmd, file] = process.argv.slice(2);
 const path = file ?? process.env.MARKETING_HOST_CONFIG;
@@ -27,7 +28,7 @@ if (!parsed.ok) { console.error(`configuration: ${parsed.message}`);
   process.exit(2); }
 const config = parsed.config;
 // say once, at start, whether the knowledge reranker is on (W-RETRIEVAL)
-if (cmd !== "migrate") await startupCheck();
+if (cmd !== "migrate") { await startupCheck(); denseStartupCheck(); }
 const stop = new AbortController();
 for (const sig of ["SIGINT", "SIGTERM"] as const) {
   process.on(sig, () => stop.abort());

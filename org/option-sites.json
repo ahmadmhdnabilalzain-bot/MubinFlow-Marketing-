@@ -452,6 +452,30 @@
    "file": "card-fidelity.mjs",
    "export": "repoDrops",
    "why": "finds rule clauses a card drops; shows no set to anyone"
+  },
+  {
+   "dir": "apps/web/src/server",
+   "file": "social-view.ts",
+   "export": "chooseFirstDay",
+   "why": "takes a day the client typed; no set of options is shown"
+  },
+  {
+   "dir": "apps/web/src/server",
+   "file": "social-view.ts",
+   "export": "chooseSplit",
+   "why": "takes two numbers the client typed; no set of options is shown"
+  },
+  {
+   "dir": "apps/web/src/server",
+   "file": "social-view-node.ts",
+   "export": "chooseFirstDay",
+   "why": "takes a day the client typed; no set of options is shown"
+  },
+  {
+   "dir": "apps/web/src/server",
+   "file": "social-view-node.ts",
+   "export": "chooseSplit",
+   "why": "takes two numbers the client typed; no set of options is shown"
   }
  ]
 }

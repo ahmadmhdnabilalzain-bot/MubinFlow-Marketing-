@@ -108,9 +108,8 @@ address.
 ## Blocks you may place
 
 - alpha-loop: A cut-out product loop that keeps its transparency, with a still,
-an image sequence and a clean fall back. props: alt:string="Product",
-poster:string="/media/product.png", webm:string="/media/product.webm",
-mov:string="/media/product.mov". Budget: 3.0 KB gzip. RTL: yes.
+an image sequence and a clean fall back. props: <4 props in
+skills/web-blocks/enums.md#alpha-loop>. Budget: 3.0 KB gzip. RTL: yes.
 - ar-viewer: A model viewer with a poster and an AR button only where the device
 has an AR path. props: <6 props in skills/web-blocks/enums.md#ar-viewer>
 props.src is a plain .glb of the order (no Draco, meshopt or KTX2), props.poster
@@ -136,37 +135,26 @@ dithered field that loops without a seam. props: kind:crt|radar|dither="crt",
 intensity:number=0.8, cell:integer=3 draws behind the words; give the mount a
 min-height. Budget: 5.5 KB gzip. RTL: yes.
 - blur-lens-effects: Nine blur, glow and lens effects a layer of the stack may
-carry. props: effect:gaussian-blur | fast-blur | bokeh-blur | progressive-blur |
-radial-blur | zoom-blur | bloom | halation |
-chromatic-aberration="gaussian-blur", params:object={} the mount holds <img
-src=(a file of the order) alt=...>: that is its picture. Budget: 6.0 KB gzip.
-RTL: yes.
-- clip-reveal: Each child of the mount is uncovered by a clip as it scrolls into
-view. props: kind:up|down|start|end|circle="up", duration:integer=800,
-stagger:integer=80 the mount's children are what is uncovered; write 2 or more.
-Budget: 1.5 KB gzip. RTL: yes.
+carry. props: <2 props in skills/web-blocks/enums.md#blur-lens-effects> the
+mount holds <img src=(a file of the order) alt=...>: that is its picture.
+Budget: 6.0 KB gzip. RTL: yes.
+- clip-reveal: Clip reveal. props: kind:up|start|circle="up". Budget: 1.5 KB
+gzip. RTL: yes.
 - clip-scrub: A glTF animation clip scrubbed by scroll or played by click.
-props: glbUrl:string="/models/product.glb", clip:string="",
-trigger:scroll|click="scroll", mode:pin|pass="pin", maxSeconds:number=10.
-Budget: 4.5 KB gzip. RTL: yes.
+props: <5 props in skills/web-blocks/enums.md#clip-scrub>. Budget: 4.5 KB gzip.
+RTL: yes.
 - cloth-layer: A banner, photo or video frame hung as cloth that falls, leans in
-the wind and folds under the pointer. props: cols:number=24, rows:number=16,
-pins:corners|top|sides|none="top", gravity:number=9, slack:number=0.1,
-damping:number=0.98 the mount holds <img src=(a file of the order) alt=...>:
-that is its picture. Budget: 6.0 KB gzip. RTL: yes.
+the wind and folds under the pointer. props: <6 props in
+skills/web-blocks/enums.md#cloth-layer> the mount holds <img src=(a file of the
+order) alt=...>: that is its picture. Budget: 6.0 KB gzip. RTL: yes.
 - cursor-image: The mount's own pictures follow the pointer as a trail, or one
-picture is burnt through to colour where the pointer passes. props:
-mode:trail|burn="trail", size:integer=150, life:integer=900, cap:integer=12,
-veil:halftone|dither="halftone", cell:integer=6, radius:integer=70 the mount's
-own <img> files are the pictures (trail: up to 12; burn: the first one only).
-Budget: 4.5 KB gzip. RTL: yes.
-- cursor-piece: One of 41 cursors (pointers, trails, physics, fields, lenses,
-text) drawn over the mount; the native cursor stays on touch screens and under
-reduced motion. props: cursor:<one of the 41 slugs in
-skills/web-blocks/enums.md#cursor-piece>="silky", tune:object={} the mount's own
-content stays as it is; tune: colour0 to colour2 (hex, never beige), size, speed
-and the cursor's own sliders (a refusal lists them). Budget: 42.0 KB gzip. RTL:
+picture is burnt through to colour where the pointer passes. props: <7 props in
+skills/web-blocks/enums.md#cursor-image> the mount's own <img> files are the
+pictures (trail: up to 12; burn: the first one only). Budget: 4.5 KB gzip. RTL:
 yes.
+- cursor-piece: A cursor. props: cursor:<one of the 41 slugs in
+skills/web-blocks/enums.md#cursor-piece>="silky", tune:object={}. Budget: 42.0
+KB gzip. RTL: yes.
 - depth-relight: Gives a flat photo depth: pointer depth shift, point, window or
 cone (tri) light and shadows cast from a depth map. props: <11 props in
 skills/web-blocks/enums.md#depth-relight> the mount holds <img src=(a file of
@@ -174,14 +162,11 @@ the order) alt=...>: that is its picture FALLBACK: the order's own picture as
 <img src="an order file" alt="client words">; "light" is point, window or tri (a
 cone); the build writes the depth file, do not write one. Budget: 5.0 KB gzip.
 RTL: yes.
-- distort-effects: Six distortions a layer of the stack may carry. props:
-effect:distort-liquify | distort-swirl | distort-polar | distort-stretch |
-distort-flow | distort-shatter="distort-liquify", params:object={} the mount
-holds <img src=(a file of the order) alt=...>: that is its picture. Budget: 5.0
-KB gzip. RTL: yes.
+- distort-effects: Six distortions a layer of the stack may carry. props: <2
+props in skills/web-blocks/enums.md#distort-effects> the mount holds <img src=(a
+file of the order) alt=...>: that is its picture. Budget: 5.0 KB gzip. RTL: yes.
 - distort-feedback: A feedback engine with a pointer brush and a light trail.
-props: decay:number=0.9, zoom:number=1.01, rotate:number=1.5,
-inject:number=0.35, colour:string="#ffffff", radius:number=0.05 the mount holds
+props: <6 props in skills/web-blocks/enums.md#distort-feedback> the mount holds
 <img src=(a file of the order) alt=...>: that is its picture. Budget: 7.5 KB
 gzip. RTL: yes.
 - electric: A hairline bolt of light that strikes now and then behind the words,
@@ -197,10 +182,8 @@ Budget: 3.0 KB gzip. RTL: yes.
 finish. props: <6 props in skills/web-blocks/enums.md#env-scene> behind the
 mount's text; keep the text light and short. Budget: 9.0 KB gzip. RTL: yes.
 - explode-product: A multi-part model whose named parts slide apart on scroll,
-each with a label and an optional outline. props:
-glbUrl:string="/models/product.glb", prefix:string="", outline:boolean=false,
-spread:number=1, stagger:number=0.5, mode:pin|pass="pin". Budget: 10.0 KB gzip.
-RTL: yes.
+each with a label and an optional outline. props: <6 props in
+skills/web-blocks/enums.md#explode-product>. Budget: 10.0 KB gzip. RTL: yes.
 - feature-story: A long scroll of features, each with its own picture beside its
 words; two to eight features, every picture a file of the order. props:
 reveal:scroll|none="scroll" children are <section data-feature=id> with <div
@@ -209,38 +192,31 @@ of the order; two to eight. Budget: 0.9 KB gzip. RTL: yes.
 - fluid-ink: A stable-fluids field the pointer stirs, shown as ink. props:
 sim:integer=192, dye:integer=768, ink:string="#7a5cff", base:string="#0b1020",
 force:number=1. Budget: 8.0 KB gzip. RTL: yes.
-- fx-piece: A live 3D piece behind the mount; tunnel, helix and tilt show the
-mount's own pictures as cards. props: name:tunnel | helix | tilt | blob | glass
-| sculpt | star | beams | orb="blob", colours:array=[] behind the mount's words;
-give it a height; colours: 2 to 6 hex, ground first; tunnel, helix, tilt need 1
-to 12 <img src alt> of the order in the mount; orb is refused (bans). Budget:
-20.0 KB gzip. RTL: yes.
+- fx-piece: A 3D piece. props: name:<one of the 9 slugs in
+skills/web-blocks/enums.md#fx-piece>="blob", colours:array=[]. Budget: 20.0 KB
+gzip. RTL: yes.
 - gallery-fx: A gallery from the mount's own children: a masonry that reflows,
-pictures that open large, or accordion panels. props:
-mode:masonry|expand|panels="masonry", gap:integer=12, minColumn:integer=220,
-maxColumns:integer=4, duration:integer=320, single:boolean=true masonry:
-children each hold <img width height alt>; expand: children each hold <img alt>
-and a <figcaption>; panels: children are <div class=fx-panel> with a <button>
-and a <div class=fx-body>. Budget: 3.5 KB gzip. RTL: yes.
+pictures that open large, or accordion panels. props: <6 props in
+skills/web-blocks/enums.md#gallery-fx> masonry: children each hold <img width
+height alt>; expand: children each hold <img alt> and a <figcaption>; panels:
+children are <div class=fx-panel> with a <button> and a <div class=fx-body>.
+Budget: 3.5 KB gzip. RTL: yes.
 - globe: A slow globe of the UAE with the seven emirates pinned and arcs drawn
-out of Dubai, behind a caption. props: lang:en="en", labels:boolean=true,
-zoom:number=1, tilt:number=14, sway:number=4, period:integer=24000 behind a
-caption; give the mount a min-height. Budget: 21.0 KB gzip. RTL: yes.
+out of Dubai, behind a caption. props: <6 props in
+skills/web-blocks/enums.md#globe> behind a caption; give the mount a min-height.
+Budget: 21.0 KB gzip. RTL: yes.
 - glow-surfaces: A soft spotlight or a glare band that follows the pointer over
-a card; its strength is capped so the text stays legible. props:
-mode:spotlight|glare="spotlight", radius:integer=220, text:string="#eef1f5",
-base:string="#14181f", glow:string="#c8a24a". Budget: 2.5 KB gzip. RTL: yes.
+a card; its strength is capped so the text stays legible. props: <5 props in
+skills/web-blocks/enums.md#glow-surfaces>. Budget: 2.5 KB gzip. RTL: yes.
 - hls-film: An adaptive muted looping film that pauses off screen and keeps its
-poster as the floor. props: base:string="/media/film/",
-master:string="master.m3u8", poster:string="poster.jpg", lang:en|ar="en",
-bufferSeconds:number=6. Budget: 3.0 KB gzip. RTL: yes.
+poster as the floor. props: <5 props in skills/web-blocks/enums.md#hls-film>.
+Budget: 3.0 KB gzip. RTL: yes.
 - image-look: Puts one of 84 texture looks (ASCII, dither, halftone, riso, CRT,
-stipple and more) on a picture of the order, as a baked picture. props:
-look:<one of the 84 slugs in
-skills/web-blocks/enums.md#image-look>="halftone-generator", strength:number=1
-FALLBACK: the order's own picture as <img src="an order file" alt="client
-words">; "look" is one of the 84 look slugs; the page gets the picture with that
-look, the original underneath. Budget: 64.5 KB gzip. RTL: yes.
+stipple and more) on a picture of the order, as a baked picture. props: <2 props
+in skills/web-blocks/enums.md#image-look> FALLBACK: the order's own picture as
+<img src="an order file" alt="client words">; "look" is one of the 84 look
+slugs; the page gets the picture with that look, the original underneath.
+Budget: 64.5 KB gzip. RTL: yes.
 - keys-scroll: Many elements with three or more stops each on one scroll
 timeline, sharing named anchors. props: range:cover|contain="cover",
 force:native|motion="native", tracks:array=[], anchors:object={} props.tracks:
@@ -256,16 +232,15 @@ watch it swing to rest. props: links:integer=6, length:number=1.2 the first
 three children are name, role and company; min-height 420px or more. Budget: 9.0
 KB gzip. RTL: yes.
 - layer-stack: Layers of picture, video, 3D scene, text or colour laid over one
-canvas with blend modes, masks and effect passes. props: width:number=1280,
-height:number=720, layers:array=[{"id":"base", "kind":"solid",
-"colour":"#10151c", "blend":"normal", "opacity":1}] FALLBACK: one <img src="an
-order file" alt="..."> per image layer, one <video src="an order clip"> per
-video layer, one <p> per text layer (the client's words), in layer order; a
-scene layer (scene sdf-solid or env-scene, with family, or shape and material)
-needs no markup but adds the 3D weight when env-scene; a layer may name an
-effect id (gaussian-blur, bloom...); a layer has only id, kind, colour, blend,
-opacity, scene, family, shape, material and effect: no src, its picture is the
-next <img> of the mount. Budget: 9.0 KB gzip. RTL: yes.
+canvas with blend modes, masks and effect passes. props: <3 props in
+skills/web-blocks/enums.md#layer-stack> FALLBACK: one <img src="an order file"
+alt="..."> per image layer, one <video src="an order clip"> per video layer, one
+<p> per text layer (the client's words), in layer order; a scene layer (scene
+sdf-solid or env-scene, with family, or shape and material) needs no markup but
+adds the 3D weight when env-scene; a layer may name an effect id (gaussian-blur,
+bloom...); a layer has only id, kind, colour, blend, opacity, scene, family,
+shape, material and effect: no src, its picture is the next <img> of the mount.
+Budget: 9.0 KB gzip. RTL: yes.
 - live-cursors: Visitors on the same page see each other's pointers as small
 rings that glide; no storage, off until the order turns it on. props:
 on:boolean=false, relay:string="/mf-presence", max:integer=8, lang:en="en" wrap
@@ -278,17 +253,12 @@ capMs:integer=6000, arabicDigits:boolean=false a strip at the foot counting the
 bytes of the order's files; the mount holds the page's lead words, nothing else.
 Budget: 4.0 KB gzip. RTL: yes.
 - mark-3d: Extrudes the client's own flat SVG mark into a 3D model, holes kept,
-and shows it turning on a light rig. props: svg:string="mark.svg",
-depth:number=0.05, pose:upright|flat="upright",
-stage:post-grade|atmos-hero="post-grade" FALLBACK: the client's mark as <img
-src="an SVG file of the order" alt="client words">; props.svg is that same file
-(filled shapes only: no text, gradients, masks or filters); the page gets the
-mark as a model turning on a stage. One per page. Budget: 40.0 KB gzip. RTL:
-yes.
-- marquee: The mount's children run as a looping strip; it pauses on hover and
-focus. props: speed:integer=60, reverse:boolean=false, gap:integer=32 the
-children are short items (words or logos); write enough for one screen width.
-Budget: 1.5 KB gzip. RTL: yes.
+and shows it turning on a light rig. props: <4 props in
+skills/web-blocks/enums.md#mark-3d> FALLBACK: the client's mark as <img src="an
+SVG file of the order" alt="client words">; props.svg is that same file (filled
+shapes only: no text, gradients, masks or filters); the page gets the mark as a
+model turning on a stage. One per page. Budget: 40.0 KB gzip. RTL: yes.
+- marquee: Looping strip. props: . Budget: 1.5 KB gzip. RTL: yes.
 - micro-tactile: A press-and-hold button or a slide-to-confirm track; the
 mount's text is the label, a confirmed press opens a page. props:
 mode:hold|slide="hold", ms:integer=1500, lang:en="en", href:string="" the
@@ -316,13 +286,11 @@ pointer, rows that flow, or a gooey pill. props: mode:dock|flowing|gooey="dock",
 max:number=1.7, radius:number=140, repeat:integer=4, blur:number=9 the mount is
 the <nav>; its <a> links are the items. Budget: 3.5 KB gzip. RTL: yes.
 - paper-fx: A card that flips between two faces, a card with a perforated stub
-that tears off, or a sticker whose corner peels. props:
-mode:flip|tear|corner="flip", ms:integer=600, perspective:integer=1200,
-perforation:number=0.25, seed:integer=7, flap:string="#e4e7eb" flip: two
-children, data-face=front and data-face=back; tear: the mount is the card with a
-stub on its start edge; corner: the mount is the sticker whose corner peels;
-props.flap is a grey or brand colour for its back, never beige. Budget: 3.5 KB
-gzip. RTL: yes.
+that tears off, or a sticker whose corner peels. props: <6 props in
+skills/web-blocks/enums.md#paper-fx> flip: two children, data-face=front and
+data-face=back; tear: the mount is the card with a stub on its start edge;
+corner: the mount is the sticker whose corner peels; props.flap is a grey or
+brand colour for its back, never beige. Budget: 3.5 KB gzip. RTL: yes.
 - particle-form: Particles that form a word or an SVG path (shaped at build
 time; a set path wins over the word), scatter from the pointer and flow home.
 props: <9 props in skills/web-blocks/enums.md#particle-form>. Budget: 2.5 KB
@@ -334,13 +302,11 @@ scrolls, with a marker carried along it. props: colour:string="#b8892e",
 weight:number=2 the children are the milestones, top to bottom; draw no <svg> of
 your own. Budget: 4.0 KB gzip. RTL: yes.
 - portal-scene: A stencil frame with one scene inside another, growing to fill
-the view as the page scrolls. props: innerColour:string="#0b1020",
-mode:pin|pass="pin", width:number=0.4, height:number=0.5, radius:number=0.05.
-Budget: 4.5 KB gzip. RTL: yes.
+the view as the page scrolls. props: <5 props in
+skills/web-blocks/enums.md#portal-scene>. Budget: 4.5 KB gzip. RTL: yes.
 - post-grade: Colour grade, dither, reflections, bloom and depth of field as one
-post chain on a scene. props: lut:boolean=true, dither:blue|ordered="blue",
-reflect:boolean=false, bloom:boolean=true, dof:boolean=false. Budget: 9.0 KB
-gzip. RTL: yes.
+post chain on a scene. props: <5 props in
+skills/web-blocks/enums.md#post-grade>. Budget: 9.0 KB gzip. RTL: yes.
 - scene-events: Binds appear, scroll, hover, mouse move, stages, breakpoints and
 a pointer-scrubbed sequence to a scene's parameters. props:
 specs:array=[{"kind":"appear", "param":"amount", "from":0, "to":1,
@@ -358,14 +324,9 @@ var(--mf-v-<name>,<value>). Budget: 1.0 KB gzip. RTL: yes.
 - screen-device: A video on the screen of a 3D device, with a poster where video
 or WebGL is missing. props: <6 props in
 skills/web-blocks/enums.md#screen-device>. Budget: 4.5 KB gzip. RTL: yes.
-- scroll-hscroll: The mount's children sit in a track that slides sideways as
-the page scrolls down. props: gap:integer=24 the children are cards of a set
-width (a min-width or width in px); 3 or more. Budget: 1.5 KB gzip. RTL: yes.
-- scroll-pin: The mount pins to the screen while the page scrolls; with steps
-its children appear one after another. props: length:number=3,
-steps:boolean=false the children are what stays on screen; style them with
-var(--pin) (0 to 1); with steps they appear in turn and must fit one screen.
-Budget: 1.5 KB gzip. RTL: yes.
+- scroll-hscroll: Sideways track. props: . Budget: 1.5 KB gzip. RTL: yes.
+- scroll-pin: Pinned section. props: steps:boolean=false. Budget: 1.5 KB gzip.
+RTL: yes.
 - sdf-solid: A raymarched 3D solid drawn in one WebGL2 shader over the page
 picture. props: <19 props in skills/web-blocks/enums.md#sdf-solid> the mount
 holds <img src=(a file of the order) alt=...>: that is its picture. Budget: 6.0
@@ -377,32 +338,24 @@ across desert dunes at dusk", colours:array=[]. Budget: 82.5 KB gzip. RTL: yes.
 - shader-extra: Full-frame WebGL2 shaders: metaballs, colour panels, dot orbits,
 a pulsing border and faceted smoke. props: <7 props in
 skills/web-blocks/enums.md#shader-extra>. Budget: 36.5 KB gzip. RTL: yes.
-- shader-fabric: A full-frame WebGL2 fabric shader. props: shader:satin-silk |
-folded-silk | shell-nacre | brushed-disc="satin-silk",
-pointer:off|follow|hold="off", +shader. Budget: 31.0 KB gzip. RTL: yes.
-- shader-light: A full-frame WebGL2 light shader. props:
-shader:searchlight-sweep | louver-laser | solar-flare |
-ember-plume="searchlight-sweep", pointer:off|follow|hold="off", +shader. Budget:
-31.0 KB gzip. RTL: yes.
+- shader-fabric: A full-frame WebGL2 fabric shader. props: <8 props in
+skills/web-blocks/enums.md#shader-fabric>. Budget: 31.0 KB gzip. RTL: yes.
+- shader-light: A full-frame WebGL2 light shader. props: <8 props in
+skills/web-blocks/enums.md#shader-light>. Budget: 31.0 KB gzip. RTL: yes.
 - shader-lines: A full-frame WebGL2 lines shader. props: <9 props in
 skills/web-blocks/enums.md#shader-lines>. Budget: 31.0 KB gzip. RTL: yes.
 - shader-particles: A full-frame WebGL2 particles shader. props: <9 props in
 skills/web-blocks/enums.md#shader-particles>. Budget: 31.0 KB gzip. RTL: yes.
-- shader-pattern: A full-frame WebGL2 pattern shader. props:
-shader:topo-contours | rosette-halftone | chladni-plate |
-lissajous-scope="topo-contours", pointer:off|follow|hold="off", +shader. Budget:
-31.0 KB gzip. RTL: yes.
+- shader-pattern: A full-frame WebGL2 pattern shader. props: <8 props in
+skills/web-blocks/enums.md#shader-pattern>. Budget: 31.0 KB gzip. RTL: yes.
 - shader-ripples: A full-frame WebGL2 ripples shader. props: <9 props in
 skills/web-blocks/enums.md#shader-ripples>. Budget: 31.0 KB gzip. RTL: yes.
-- shader-sky: A full-frame WebGL2 sky shader. props: shader:dawn-sky |
-stellar-sky | mist-horizon | arc-horizon="dawn-sky",
-pointer:off|follow|hold="off", +shader. Budget: 31.0 KB gzip. RTL: yes.
-- shader-solid: A full-frame WebGL2 solid shader. props: shader:crystal-hopper |
-origami-fold | fresnel-lens | frost-glaze="crystal-hopper",
-pointer:off|follow|hold="off", +shader. Budget: 31.0 KB gzip. RTL: yes.
-- shader-vortex: A full-frame WebGL2 vortex shader. props: shader:spiral-vortex
-| bloom-vortex | kelvin-shear | hyperdrive-tunnel="spiral-vortex",
-pointer:off|follow|hold="off", +shader. Budget: 31.0 KB gzip. RTL: yes.
+- shader-sky: A full-frame WebGL2 sky shader. props: <8 props in
+skills/web-blocks/enums.md#shader-sky>. Budget: 31.0 KB gzip. RTL: yes.
+- shader-solid: A full-frame WebGL2 solid shader. props: <8 props in
+skills/web-blocks/enums.md#shader-solid>. Budget: 31.0 KB gzip. RTL: yes.
+- shader-vortex: A full-frame WebGL2 vortex shader. props: <8 props in
+skills/web-blocks/enums.md#shader-vortex>. Budget: 31.0 KB gzip. RTL: yes.
 - shader-water: A full-frame WebGL2 water shader. props: <8 props in
 skills/web-blocks/enums.md#shader-water>. Budget: 31.0 KB gzip. RTL: yes.
 - shader-waves: A full-frame WebGL2 waves shader. props: <9 props in
@@ -412,21 +365,19 @@ glbUrl:string="/models/shards.glb", shards:integer=24, mode:pin|pass="pin".
 Budget: 9.0 KB gzip. RTL: yes.
 - site-utils: A small page utility on the mount: a reading progress bar, a
 header that hides on scroll down, a share button, squircle corners or single-key
-shortcuts that move down, up and to search. props:
-mode:progress|hide|share|squircle|keys="progress", colour:string="currentColor",
-height:integer=3, radius:integer=28 progress, squircle: the mount's text is the
-label; hide: the mount is the <header>; share: its text is the label; keys: its
-text names the shortcuts (J down, K up, / search). Budget: 2.5 KB gzip. RTL:
+shortcuts that move down, up and to search. props: <4 props in
+skills/web-blocks/enums.md#site-utils> progress, squircle: the mount's text is
+the label; hide: the mount is the <header>; share: its text is the label; keys:
+its text names the shortcuts (J down, K up, / search). Budget: 2.5 KB gzip. RTL:
 yes.
 - strands-hair: Hair or fur strands on a dome or plane that sway with wind and
-bend away from the pointer. props: count:integer=2000, points:integer=8,
-length:number=1, width:number=0.01, root:string="#3a2a20", tip:string="#c9a27a",
-seed:integer=1. Budget: 9.0 KB gzip. RTL: yes.
+bend away from the pointer. props: <7 props in
+skills/web-blocks/enums.md#strands-hair>. Budget: 9.0 KB gzip. RTL: yes.
 - style-system: A whole style for the site: type, colour, spacing, motion and
-icon stroke, 11 to pick from. props: <1 props in
-skills/web-blocks/enums.md#style-system> the mount wraps the page's words; its
-colours, fonts, spacing and motion reach everything inside as --mf-* variables.
-Budget: 1.2 KB gzip. RTL: yes.
+icon stroke, 11 to pick from. props: style:<one of the 11 slugs in
+skills/web-blocks/enums.md#style-system>="gulf-editorial" the mount wraps the
+page's words; its colours, fonts, spacing and motion reach everything inside as
+--mf-* variables. Budget: 1.2 KB gzip. RTL: yes.
 - stylise-picture: Turns a picture into a stylised picture (the effect prop) and
 an editable SVG. props: effect:guilloche | recursive-grid | mondrian | tracking
 | pixel-stretch="guilloche", options:object={} FALLBACK: the order's own picture
@@ -447,15 +398,13 @@ ghost copies jitter a few times then settle; outline: the words wipe on as a
 hairline outline then fill. The mount's own text lines are used as written.
 Budget: 2.5 KB gzip. RTL: yes.
 - text-marks: Marks phrases of the mount's own text as the page scrolls in, or
-moves a focus from word to word. props: mode:mark|focus="mark",
-kind:highlight|underline|strike="highlight", duration:integer=700,
-interval:integer=1400, blur:number=3 mark: wrap each phrase to mark in <em>;
+moves a focus from word to word. props: <5 props in
+skills/web-blocks/enums.md#text-marks> mark: wrap each phrase to mark in <em>;
 focus: no markup needed. Budget: 3.5 KB gzip. RTL: yes.
 - text-preset: Twenty named per-glyph headline presets, ten in and ten out,
-returned as page CSS and markup. props: text:string="Dubai", preset:<one of the
-20 slugs in skills/web-blocks/enums.md#text-preset>="rise-in", start:number=0.25
-FALLBACK: the same headline as the "text" prop, which you must write yourself.
-Budget: 1.0 KB gzip. RTL: yes.
+returned as page CSS and markup. props: <3 props in
+skills/web-blocks/enums.md#text-preset> FALLBACK: the same headline as the
+"text" prop, which you must write yourself. Budget: 1.0 KB gzip. RTL: yes.
 - text-swap: Phrases of the mount's own list take turns: each flips in place, or
 a split-flap board changes them letter by letter. props:
 mode:rotate|flap="rotate", dwell:integer=2400, cols:integer=12 the phrases are

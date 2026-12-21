@@ -9,6 +9,7 @@ import { dialogueRefusal } from './social-genfilm-plan.mjs';
 import { reframeRefusal } from './reframe.mjs';
 import { beatsRefusal } from './beat-cuts.mjs';
 import { RATIOS, captionsRefusal } from './captions-spec.mjs';
+import { craftRefusal, craftText } from './craft-lines.mjs';
 import fs from 'node:fs';
 import path from 'node:path';
 import { createHash } from 'node:crypto';
@@ -21,7 +22,7 @@ const repoDir = new URL('../../', import.meta.url).pathname;
 /** The steps a motion may carry, and the props the seam fills itself. */
 export const STEP_KEYS = ['finish', 'then', 'lottie', 'rive', 'alpha',
   'loop', 'batch', 'dialogue', 'reframe', 'beats', 'handoff',
-  'captions'];
+  'captions', 'craft'];
 /** Props of a component that the seam makes; the writer gives none. */
 export const SEAM_PROPS = { 'write-on': ['outline', 'outlineWidth',
   'outlineAscent', 'outlineDescent'] };
@@ -74,6 +75,7 @@ export const STEPS_TEXT = [
   + '(Arabic right to left), the sound set to -14 LUFS, and burned in '
   + 'inside the frame\'s safe zone. lang is en or ar; ratio 9:16 (the '
   + 'film\'s own), 4:5 or 1:1 with burn false.',
+  craftText(),
 ].join('\n');
 
 const obj = (v) => v && typeof v === 'object' && !Array.isArray(v);
@@ -125,6 +127,7 @@ export async function stepsRefusal(motion) {
   if (motion.dialogue && typeof motion.dialogue.line !== 'string') {
     bad('dialogue is { line, scene }: the line is the words spoken');
   } else if (motion.dialogue) out.push(...dialogueRefusal(motion.dialogue));
+  if (motion.craft !== undefined) out.push(...craftRefusal(motion.craft));
   if (motion.reframe) out.push(...reframeRefusal(motion.reframe));
   if (motion.beats) out.push(...beatsRefusal(motion.beats));
   if (motion.captions !== undefined) out.push(...captionsRefusal(

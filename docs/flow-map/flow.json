@@ -1432,6 +1432,7 @@
             "tools/visual-flow.mjs"
           ],
           "runners": [
+            "tools/client-memory-dry-run.mjs",
             "tools/concept-gates.mjs",
             "tools/create-pass.mjs",
             "tools/retrieval-live.mjs",
@@ -1456,6 +1457,7 @@
             "tools/visual-flow.mjs"
           ],
           "runners": [
+            "tools/client-memory-dry-run.mjs",
             "tools/concept-gates.mjs",
             "tools/create-pass.mjs",
             "tools/retrieval-live.mjs",
@@ -1478,6 +1480,7 @@
             "tools/visual-flow.mjs"
           ],
           "runners": [
+            "tools/client-memory-dry-run.mjs",
             "tools/concept-gates.mjs",
             "tools/create-pass.mjs",
             "tools/retrieval-live.mjs",
@@ -1500,6 +1503,7 @@
             "tools/visual-flow.mjs"
           ],
           "runners": [
+            "tools/client-memory-dry-run.mjs",
             "tools/concept-gates.mjs",
             "tools/create-pass.mjs",
             "tools/retrieval-live.mjs",
@@ -7904,12 +7908,13 @@
       "validation": "PASS",
       "rules": {
         "checklists": 7,
-        "frameworks": 35,
+        "frameworks": 38,
         "playbooks": 25,
         "named": {
-          "count": 1,
+          "count": 2,
           "files": [
-            "examples/fragrance-test-rule.md"
+            "examples/fragrance-test-rule.md",
+            "frameworks/hook-starter-bank.md"
           ]
         }
       }
@@ -7920,7 +7925,7 @@
       "exists": true,
       "validation": "PASS",
       "rules": {
-        "checklists": 7,
+        "checklists": 8,
         "frameworks": 50,
         "playbooks": 19,
         "named": {
@@ -8381,7 +8386,7 @@
       "validation": "PASS",
       "rules": {
         "checklists": 1,
-        "frameworks": 10,
+        "frameworks": 11,
         "playbooks": 14,
         "named": {
           "count": 0,

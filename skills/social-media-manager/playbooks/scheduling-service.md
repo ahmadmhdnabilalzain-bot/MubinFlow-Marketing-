@@ -3,9 +3,10 @@
 The agency schedules and publishes each signed-off piece through the
 client's connected accounts at the best UAE times (LEDGER 4ul, 4un).
 This is the second half of the content creation and scheduling
-service; it is not a separate purchase. Packages: 4 pieces a week (1
-static post, 1 carousel, 2 reels) or 7 a week (2 static posts, 2
-carousels, 3 reels). Every piece, posts included, is also shared as a
+service; it is not a separate purchase. Packages, per month: 16
+pieces (4 static posts, 4 carousels, 4 motion reels, 4 cinematic
+reels) or 30 (6 static posts, 8 carousels, 16 videos, 8 and 8 by
+default). Every piece, posts included, is also shared as a
 story. The ads management service is a different service (4un).
 
 ## Trigger
@@ -135,8 +136,8 @@ is posting only; the monthly note exists.
 
 Five accounts: Instagram, TikTok, Facebook, LinkedIn, YouTube. The
 agency makes 16 signed-off pieces for four weeks (Mon 4 to Sun 31
-Jan), four a week: the 4-a-week package (1 static, 1 carousel, 2
-reels). No account insights yet, so every slot is
+Jan), four a week: the 16-piece package (4 static, 4 carousels, 4
+motion reels, 4 cinematic reels). No account insights yet, so every slot is
 "starting hours" (weekday evenings for leisure, lunch for Facebook,
 afternoon for LinkedIn). Times are Gulf Standard Time.
 
@@ -153,7 +154,7 @@ Instagram Thursday 19:30 at 5.1% reach per follower against a median
 of 3.9% (31% above, on 4 posts, so not yet a move) and keeps the
 grid. Month note: 36 planned, 35 on time, 1 late by 20 minutes (a
 tool delay), 0 failed. Each of the 16 pieces also went out as a story.
-The month is the 4-a-week package: AED 5,000, paid in full in advance,
+The month is the 16-piece package: AED 5,000, paid in full in advance,
 no VAT charged.
 
 Effort: about two hours to set up a month, then 10 minutes a post.

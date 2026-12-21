@@ -4,6 +4,7 @@ The files of unit L8. The index with "which file for which brief" is
 [l8-index.md](../../l8-index.md).
 
 - [Whole-site copy](site-copy.md)
+- [Script shapes: explainer and launch](ad-script-shapes.md)
 - [Email craft](email-craft.md)
 - [Push, in-app and chatbot copy](push-and-chatbot-copy.md)
 - [App store copy](app-store-copy.md)

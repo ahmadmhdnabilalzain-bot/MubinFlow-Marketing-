@@ -1,0 +1,55 @@
+RESULT LESSONS DRY RUN: FIXTURE (invented, not clients)
+No model, no paid call, no real order. Three invented clients of the invented sector "dates", channel instagram. The period's own posts are read; ctr is the metric; the client's own median is the bar.
+
+== PERIOD 2026-10 ==
+after the period: fixture-dates-one (12 posts read)
+  proposed: Do not use the carousel-5 format on instagram. | Do use the reel-15s format on instagram.
+    figures kept as evidence: format:carousel-5 on instagram: 6 posts, 30000 impressions, median ctr 0.0120 against the client's own 0.0180 (lift 0.67)
+    figures kept as evidence: format:reel-15s on instagram: 6 posts, 30000 impressions, median ctr 0.0240 against the client's own 0.0180 (lift 1.33)
+  refreshed: none
+  decided by account-manager (lesson_decide rules): approved 2
+after the period: fixture-dates-two (12 posts read)
+  proposed: Do not use the carousel-5 format on instagram. | Do use the reel-15s format on instagram.
+    figures kept as evidence: format:carousel-5 on instagram: 6 posts, 30000 impressions, median ctr 0.0130 against the client's own 0.0195 (lift 0.67)
+    figures kept as evidence: format:reel-15s on instagram: 6 posts, 30000 impressions, median ctr 0.0260 against the client's own 0.0195 (lift 1.33)
+  refreshed: none
+  decided by account-manager (lesson_decide rules): approved 2
+after the period: fixture-dates-three (12 posts read)
+  proposed: Do not use the carousel-5 format on instagram. | Do use the reel-15s format on instagram.
+    figures kept as evidence: format:carousel-5 on instagram: 6 posts, 30000 impressions, median ctr 0.0150 against the client's own 0.0225 (lift 0.67)
+    figures kept as evidence: format:reel-15s on instagram: 6 posts, 30000 impressions, median ctr 0.0300 against the client's own 0.0225 (lift 1.33)
+  refreshed: none
+  decided by account-manager (lesson_decide rules): approved 2
+
+agency candidates after period 1 (three clients, no client data): 2 candidate(s)
+  {"kind":"result-trait","trait":"format:carousel-5","direction":"lose","sector":"dates","channel":"instagram","season":null,"clients":3,"liftBand":"0.65 to 0.8","packs":["skills/creative-director/","skills/social-media-manager/"],"note":"to be rewritten by the lead; seasonal ones stay seasonal"}
+  {"kind":"result-trait","trait":"format:reel-15s","direction":"win","sector":"dates","channel":"instagram","season":null,"clients":3,"liftBand":"1.25 to 1.5","packs":["skills/creative-director/","skills/social-media-manager/"],"note":"to be rewritten by the lead; seasonal ones stay seasonal"}
+
+== PERIOD 2026-11 ==
+after the period: fixture-dates-one (12 posts read)
+  proposed: none
+  refreshed: none
+  no longer holds: 3e4b2a14 (Do not use the carousel-5 format on instagram.): no longer a lose: lift 1
+  no longer holds: 45bf9ca5 (Do use the reel-15s format on instagram.): no longer a win: lift 1
+after the period: fixture-dates-two (15 posts read)
+  proposed: none
+  refreshed: none
+  too thin, refused: instagram format:story-9s: 3 post(s) behind it; at least 5 needed
+  no longer holds: 45a59ba7 (Do not use the carousel-5 format on instagram.): no longer a lose: lift 1
+after the period: fixture-dates-three (24 posts read)
+  proposed: Do use the gift-story format on instagram in the eid period only.
+    figures kept as evidence: format:gift-story on instagram: 6 posts, 30000 impressions, median ctr 0.0400 against the client's own 0.0210 (lift 1.9); eid period
+  refreshed: none
+
+fixture-dates-one: social-media-manager tries to retire: 0 retired; a client lesson is decided by the signer of its artifact or the account manager
+fixture-dates-one: account-manager retires 2
+fixture-dates-two: social-media-manager tries to retire: 0 retired; a client lesson is decided by the signer of its artifact or the account manager
+fixture-dates-two: account-manager retires 1
+
+agency candidates after period 2 (one client dropped the trait): 0 candidate(s)
+
+fixture-dates-two maker reads:    Do use the reel-15s format on instagram.
+fixture-dates-two reviewer reads: Do use the reel-15s format on instagram.
+a client with no lessons reads: 0 lesson(s)
+approved lessons of fixture-dates-three: Do not use the carousel-5 format on instagram. | Do use the reel-15s format on instagram.
+lessons held in total: 7

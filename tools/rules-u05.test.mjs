@@ -58,7 +58,8 @@ test('4bw: a worker branch, MF_ROLE or a detached head may edit', () => {
 });
 test('4bw: gu-, fix- and w- branches are workers, others lead', () => {
   const f = '/r/tools/a.mjs';
-  for (const b of ['claude/gu-ads-form', 'claude/fix-reach']) {
+  for (const b of ['claude/gu-ads-form', 'claude/fix-reach',
+    'claude/gs-web-b']) {
     assert.equal(lead(f, { branch: b }), null, b);
   }
   for (const b of ['claude/magical-wright-yhgtbn', 'claude/fixer']) {

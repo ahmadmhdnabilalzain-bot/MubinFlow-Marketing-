@@ -2060,3 +2060,21 @@ Every source used in this pack. Tags in the pack are source ids.
   og:url) and the optional og:image:width, og:image:height and
   og:image:alt. Verbatim: "If the page specifies an og:image it should
   specify og:image:alt."
+
+## S17630
+- title: The ultimate Nano Banana prompting guide (Nano Banana 3 edition)
+- publisher: Google Cloud blog
+- url: https://cloud.google.com/blog/products/ai-machine-learning/ultimate-prompting-guide-for-nano-banana
+- published: n.d.
+- retrieved: 2026-12-21
+- tier: P
+- supports: official: prompt order, HEX colours, sizes, layers
+
+## S17633
+- title: Nano Banana 3 prompt guide (nine tests)
+- publisher: Martini
+- url: https://www.martini.film/models/nano-banana-3/prompting-guide
+- published: n.d.
+- retrieved: 2026-12-21
+- tier: X
+- supports: reported: added text on packs, tested text and transparency

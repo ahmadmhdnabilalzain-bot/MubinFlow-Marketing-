@@ -54,11 +54,11 @@ host's reader.
 The bar is above both on hook, cover, pace and voice. Level with the
 best on every attribute would fail.
 
-## The plan, 24 pieces
+## The plan, 30 pieces
 
-4 posts, 4 carousels, 8 motion-graphics reels and 8 cinematic
-reels; each with a hook and a cover (see [the
-packages](../playbooks/monthly-calendar.md)). The 16-piece
+6 posts, 8 carousels, 8 motion-graphics reels and 8 cinematic
+reels (the default video split); each with a hook and a cover (see
+[the packages](../playbooks/monthly-calendar.md)). The 16-piece
 package is a list of these rows. Two carousels fill the
 safety-question gap; four reels are in Arabic first.
 

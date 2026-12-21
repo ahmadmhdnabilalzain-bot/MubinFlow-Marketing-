@@ -16,6 +16,7 @@
 // no door shows or stores our fee. All doors are plain async functions:
 // tests and recorded runs stand in for each one.
 import type { MarketingAdsForm } from "@payroll/contract";
+import type { AdScript } from "@payroll/engine/marketing";
 import type { AdsForecast } from "./ads-forecast";
 import type { NewUnit } from "@payroll/marketing-queue";
 
@@ -74,7 +75,12 @@ export type AdsPicture = { kind: "still"; file: string }
 /** One ad the client is shown. `picture` is what the campaign-build
  * seat looks at; a creative without it is refused by the seat. */
 export type AdsCreative = { id: string; platform: AdsPlatform;
-  text: { en: string; ar: string }; picture?: AdsPicture };
+  text: { en: string; ar: string }; picture?: AdsPicture;
+  /** A spoken or shown video creative carries its script; the order
+   * refuses one that fails the script check (`scriptReasons`). */
+  script?: AdScript;
+  /** A creative that names a shape MUST carry a script of that shape. */
+  shape?: string };
 export type AdsShown = { link: string; creatives: AdsCreative[] };
 
 /** What the client did in the app. The act source (signed-in) fills
@@ -142,7 +148,7 @@ export interface AdsRunPort {
    * rule. Absent: that rule has no figures and does not run. */
   insights?(client: string, order: string, platform: AdsPlatform,
     campaignId: string, day: string): Promise<{ clicks: number;
-      impressions: number }>;
+      impressions: number; plays3?: number; plays15?: number }>;
 }
 
 /** A comment or a direct message on the client's ads or pages. */

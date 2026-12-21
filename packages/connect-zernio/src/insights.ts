@@ -61,34 +61,40 @@ export function periodRange(start: string, days: number):
 export const periodBefore = (start: string, days: number): string =>
   dayOf(Date.parse(`${start}T00:00:00Z`) - days * DAY);
 
-/** One post of the account with its own results (4wm). */
-export type InsightPost = { platform: string; publishedAt: string;
-  engagements: number; reach: number };
+/** One slot of the account's best times (Zernio v2 `PostMetricSlot`):
+ * weekday 0 is Monday, the hour is in UTC, the engagement is the mean
+ * of the slot's posts. */
+export type BestSlot = { day_of_week: number; hour: number;
+  avg_engagement: number; post_count: number };
 
-/** The account's own posts, with their results, for a range. Docs:
- * https://docs.zernio.com/v2 (`GET /v2/metrics/posts`, `getPostMetrics`,
- * read 2026-12-21): `profileId`, `metrics`, `fromDate`, `toDate`; each
- * row has `platform`, `publishedAt` and `metrics`. One page (the first
- * `limit` rows). */
-export const analyticsPostsRequest = (key: string, i: { profileId: string;
-  from: string; to: string }): Req => ({ method: "GET",
-  headers: auth(key), url: `${ZERNIO_API}/metrics/posts?${
-    new URLSearchParams({ profileId: i.profileId, metrics:
-      "engagement,reach", fromDate: i.from, toDate: i.to,
-    limit: "100" })}` });
+/** The best times of a profile, for one platform. Docs: https://docs.
+ * zernio.com/v2 (`GET /v2/metrics/posts`, openapi-v2.yaml
+ * `getPostMetrics` and `PostMetricSlot`, read 2026-12-21): with
+ * `groupBy=dayOfWeek,hour` each row is a slot `{ dayOfWeek (UTC, 1 is
+ * Monday to 7), hour (UTC), postCount, metrics }`, the metrics summed
+ * over the slot's posts. (v1's `/analytics/best-time` is the older
+ * route, kept to 2027-03-07; its host is not the v2 base.) */
+export const bestTimeRequest = (key: string, i: { profileId: string;
+  platform: string }): Req => ({ method: "GET", headers: auth(key),
+  url: `${ZERNIO_API}/metrics/posts?${new URLSearchParams({
+    profileId: i.profileId, platform: i.platform,
+    groupBy: "dayOfWeek,hour", metrics: "engagement" })}` });
 
-/** The posts a reply holds that can be read; the rest are dropped. */
-export function readInsightPosts(body: unknown): InsightPost[] {
+/** The slots a reply holds that can be read; the rest are dropped. The
+ * weekday is moved to 0 (Monday) to 6, and the engagement summed over
+ * the slot is made the mean of its posts. */
+export function readBestSlots(body: unknown): BestSlot[] {
   const rows = (body as { data?: unknown[] } | null)?.data ?? [];
   return rows.flatMap((r) => {
     const x = r as Record<string, unknown>;
-    const m = (x["metrics"] ?? {}) as Record<string, unknown>;
-    const at = typeof x["publishedAt"] === "string"
-      ? Date.parse(x["publishedAt"]) : NaN;
-    if (typeof x["platform"] !== "string" || Number.isNaN(at)) return [];
-    return [{ platform: x["platform"], publishedAt:
-      new Date(at).toISOString(), engagements: num(m["engagement"]),
-    reach: num(m["reach"]) }];
+    const d = x["dayOfWeek"], h = x["hour"], n = x["postCount"];
+    if (typeof d !== "number" || typeof h !== "number"
+      || typeof n !== "number" || !Number.isInteger(d) || d < 1 || d > 7
+      || h < 0 || h > 23 || !Number.isInteger(h) || n <= 0) return [];
+    const e = num(((x["metrics"] ?? {}) as Record<string, unknown>)
+      ["engagement"]);
+    return [{ day_of_week: d - 1, hour: h, avg_engagement: e / n,
+      post_count: n }];
   });
 }
 
@@ -96,31 +102,22 @@ export function readInsightPosts(body: unknown): InsightPost[] {
  * rule is 20 of the account's own (best-time-to-post.md). */
 export const MIN_INSIGHT_POSTS = 20;
 
-/** The two best Gulf hours of each platform with enough posts: the
- * hours whose posts earned the highest mean engagement per reach, an
- * hour needing at least two posts. A platform with fewer posts has no
- * entry: its starting hours stay. */
-export function bestHours(posts: readonly InsightPost[]):
-  Record<string, string[]> {
-  const by: Record<string, InsightPost[]> = {};
-  for (const p of posts) (by[p.platform] ??= []).push(p);
-  const out: Record<string, string[]> = {};
-  for (const [platform, rows] of Object.entries(by)) {
-    if (rows.length < MIN_INSIGHT_POSTS) continue;
-    const hours: Record<number, number[]> = {};
-    for (const p of rows) {
-      if (p.reach <= 0) continue;
-      const h = new Date(Date.parse(p.publishedAt) + 4 * 3_600_000)
-        .getUTCHours();
-      (hours[h] ??= []).push(p.engagements / p.reach);
-    }
-    const ranked = Object.entries(hours).filter(([, v]) => v.length >= 2)
-      .map(([h, v]) => [Number(h), v.reduce((a, b) => a + b, 0)
-        / v.length] as const).sort((a, b) => b[1] - a[1] || a[0] - b[0]);
-    if (ranked.length >= 2) {
-      out[platform] = ranked.slice(0, 2).map(([h]) =>
-        `${String(h).padStart(2, "0")}:00`);
-    }
+/** The two best Gulf hours of a platform from its slots: the hours with
+ * the highest mean engagement across the week (weighted by posts), an
+ * hour needing at least two posts. Under 20 posts in all: none, and
+ * the starting hours stay. */
+export function bestHours(slots: readonly BestSlot[]): string[] {
+  const posts = slots.reduce((n, s) => n + s.post_count, 0);
+  if (posts < MIN_INSIGHT_POSTS) return [];
+  const by: Record<number, { e: number; n: number }> = {};
+  for (const s of slots) {
+    const g = (s.hour + 4) % 24; // UTC to Gulf, no daylight saving
+    const t = by[g] ??= { e: 0, n: 0 };
+    t.e += s.avg_engagement * s.post_count; t.n += s.post_count;
   }
-  return out;
+  const ranked = Object.entries(by).filter(([, t]) => t.n >= 2)
+    .map(([h, t]) => [Number(h), t.e / t.n] as const)
+    .sort((a, b) => b[1] - a[1] || a[0] - b[0]);
+  return ranked.length < 2 ? [] : ranked.slice(0, 2).map(([h]) =>
+    `${String(h).padStart(2, "0")}:00`);
 }

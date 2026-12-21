@@ -283,8 +283,12 @@
   "id": "4wl",
   "class": "rule",
   "grade": "partial",
-  "evidence": [],
-  "why": "W-RESULT-LESSONS builds results into the lessons loop"
+  "evidence": [
+   "packages/marketing/tests/marketing/services/result-lessons.test.ts",
+   "tools/result-lessons.test.mjs",
+   "docs/verification/result-lessons.txt"
+  ],
+  "why": "W-RESULT-LESSONS built; the lead grades after review"
  },
  {
   "id": "4wm",
@@ -354,5 +358,68 @@
    "tools/rules-4up.test.mjs"
   ],
   "why": "W-CRAFT slices cite craft in step plans with a test each"
+ },
+ {
+  "id": "4wv",
+  "class": "rule",
+  "grade": "enforced",
+  "evidence": [
+   "tools/check-lines.test.mjs"
+  ],
+  "why": "check-lines fails any line over 80 characters"
+ },
+ {
+  "id": "4ww",
+  "class": "rule",
+  "grade": "partial",
+  "evidence": [
+   "tools/rules-4up.test.mjs"
+  ],
+  "why": "W-STAGING deploys the free private staging service"
+ },
+ {
+  "id": "4wx",
+  "class": "rule",
+  "grade": "partial",
+  "evidence": [
+   "tools/rules-4up.test.mjs"
+  ],
+  "why": "app visuals order runs through the coded flow after the freeze"
+ },
+ {
+  "id": "4wy",
+  "class": "rule",
+  "grade": "partial",
+  "evidence": [
+   "tools/rival-gaps.test.mjs"
+  ],
+  "why": "logo-scope exception kind and its rows land in W-LOGO-SCOPE"
+ },
+ {
+  "id": "4wz",
+  "class": "rule",
+  "grade": "partial",
+  "evidence": [
+   "tools/rival-gaps.test.mjs"
+  ],
+  "why": "human-calls exception kind and ROI report land in W-ADS-ROI"
+ },
+ {
+  "id": "4xa",
+  "class": "rule",
+  "grade": "partial",
+  "evidence": [
+   "tools/rules-4up.test.mjs"
+  ],
+  "why": "script-first window built in W-SCRIPT-FIRST"
+ },
+ {
+  "id": "4xb",
+  "class": "rule",
+  "grade": "partial",
+  "evidence": [
+   "tools/rules-4up.test.mjs"
+  ],
+  "why": "5 working days first day built in W-SCRIPT-FIRST"
  }
 ]

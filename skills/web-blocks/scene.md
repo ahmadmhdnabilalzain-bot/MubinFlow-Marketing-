@@ -120,8 +120,7 @@ Props (JSON):
 
 ## fx-piece
 
-A live 3D piece behind the mount; tunnel, helix and tilt show the
-mount's own pictures as cards.
+A 3D piece.
 
 **Package:** `@payroll/marketing-site-shaders`, `mount` (mount)
 **Needs:** none

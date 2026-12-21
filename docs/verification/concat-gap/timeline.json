@@ -1,0 +1,114 @@
+{
+ "version": 1,
+ "canvas": {
+  "width": 540,
+  "height": 960,
+  "fps": 25
+ },
+ "sources": [
+  {
+   "id": "talk",
+   "path": "/tmp/claude-0/s/872189238454/scratchpad/live/talk40.mp4"
+  },
+  {
+   "id": "screen",
+   "path": "/tmp/claude-0/s/872189238454/scratchpad/live/screen40.mp4"
+  }
+ ],
+ "tracks": [
+  {
+   "id": "v",
+   "kind": "video",
+   "items": [
+    {
+     "id": "c-talk-a",
+     "kind": "clip",
+     "source": "talk",
+     "in": 4,
+     "out": 12,
+     "speed": 100,
+     "reverse": false,
+     "audio": {
+      "gainDb": 0,
+      "fadeIn": 0,
+      "fadeOut": 0,
+      "mute": false,
+      "clean": {
+       "strength": 7,
+       "floorDb": -39.734173
+      }
+     }
+    },
+    {
+     "id": "c-talk-freeze",
+     "kind": "clip",
+     "source": "talk",
+     "in": 12,
+     "out": 12.1,
+     "speed": 100,
+     "reverse": false,
+     "hold": 2,
+     "audio": {
+      "gainDb": 0,
+      "fadeIn": 0,
+      "fadeOut": 0,
+      "mute": true,
+      "clean": {
+       "strength": 7,
+       "floorDb": -39.734173
+      }
+     }
+    },
+    {
+     "id": "c-talk-b",
+     "kind": "clip",
+     "source": "talk",
+     "in": 12,
+     "out": 24,
+     "speed": 100,
+     "reverse": false,
+     "audio": {
+      "gainDb": 0,
+      "fadeIn": 0,
+      "fadeOut": 0,
+      "mute": false,
+      "clean": {
+       "strength": 7,
+       "floorDb": -39.734173
+      }
+     }
+    },
+    {
+     "id": "c-screen",
+     "kind": "clip",
+     "source": "screen",
+     "in": 0,
+     "out": 16,
+     "speed": 100,
+     "reverse": false,
+     "key": {
+      "colour": "#00b140",
+      "similarity": 0.18,
+      "blend": 0.06,
+      "despill": true,
+      "behind": "#10202c"
+     },
+     "audio": {
+      "gainDb": 0,
+      "fadeIn": 0,
+      "fadeOut": 0,
+      "mute": false
+     },
+     "join": {
+      "kind": "whip-blur-push",
+      "seconds": 0.48,
+      "props": {}
+     }
+    }
+   ]
+  }
+ ],
+ "layers": [],
+ "finish": [],
+ "decisions": []
+}

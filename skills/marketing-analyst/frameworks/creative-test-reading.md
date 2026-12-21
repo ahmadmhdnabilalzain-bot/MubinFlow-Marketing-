@@ -123,3 +123,41 @@ Choose by the decision's smallest useful gap and the sample the
 account can reach.
 
 Sources: [S212], [S14115].
+
+## Reading a script test: order, hook and hold, the turn-off rule
+
+Read 2026-12-21; `[G]` is the owner-supplied guide, 2026-12-21.
+
+**Reading order** [G]: spend, then cost per result, then cost per click,
+then click rate, then hook rate, then hold rate.
+
+- **Hook rate** is 3-second plays divided by impressions [G].
+- **Hold rate** is 15-second plays divided by 3-second plays [G].
+- Weak hook rate: the first frame or the hook line. Healthy hook, weak
+  hold: the body or the turn. Healthy hold, weak clicks: the ask or the
+  page after it [G][Z].
+- Attention and clicks are diagnostics; the result is the enquiry or
+  the sale, and its quality [N].
+
+**Fair shot** [G]: an ad has had a fair shot at **three times the target
+cost** of spend and **seven days**. Before that, read it and wait.
+
+**Turn an ad off (pause) only when all four hold** [G]:
+
+1. its ad set misses the target;
+2. the ad spent three times the target with no lead;
+3. its hook rate and hold rate trail the other ads in the set;
+4. it gets no credit (attribution gives it none).
+
+**Frequency above 2 on new people** means more ads, not more money [G].
+**Refresh** a tired ad with new hooks, a new format or small changes [G].
+
+**In the order.** The ads run keeps the days' plays when the platform
+gives them, and the weekly record carries an **advisory note** from
+these rules. It never pauses or deletes an ad on its own; the team
+decides, and an ad is paused, never deleted (4uo). With no target cost
+set, the note says the rule waits.
+
+Sources: `[G]` owner-supplied guide, 2026-12-21; `[Z]`
+https://zeely.ai/blog/how-to-write-ad-scripts-that-convert/; `[N]`
+https://anubhavbhatt.com/blog/how-to-write-an-ad-script/

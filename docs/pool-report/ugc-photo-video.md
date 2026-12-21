@@ -6,37 +6,37 @@ measured.
 
 ## What was upgraded (from git)
 
-146 commits touched the pool's map, scope, cards or door in the last day:
-- Regenerate after 4wu
-- Ledger 4wu: add the craft the owner did not send
-- Ingest the performance craft into social-content, social-campaigns,
-  ugc-photo-video; record ingests
-- Marquee: a visible, labelled pause button (held English lines, 4wa)
-- Regenerate after the review-logo, social-calendar and merge-film merges
-- Regenerate after the web chain-e merge
-- Build parity-scroll-block: pin, sideways track, clip reveal and marquee over
-  a mount's children
-- LEDGER 4wt: retrieval judged on paraphrase, held-out, 85 per cent floor
-- Block props and long enums to enums.md, exports question held in English,
-  Arabic scope, README setup
-- parity-fx-block: pool files regenerated after the base merge
-- Regenerate after W-RETRIEVAL merge and LEDGER 4wp-4ws
-- Build parity-fx-block: the live 3D pieces of the shader package placeable by
-  an order
+168 commits touched the pool's map, scope, cards or door in the last day:
+- Merge craft cgi-vfx; LEDGER 4wz, 4xa, 4xb; briefs W-ADS-ROI, W-SCRIPT-FIRST
+- W-AD-SCRIPTS: explainer and launch shapes, required check when a shape is
+  named
+- LEDGER 4wy logo scope; brief W-LOGO-SCOPE
+- Effects craft: ingests, index, dry run and retrieval file
+- Merge review-film r3, fix-suite-3, concat, motion craft; 4ww, 4wx
+- Review bar: reflow
+- W-AD-SCRIPTS: ad and video script craft, hook bank, script check, analyst
+  reading
+- Regenerate after chain-e web segment, video-acting follow-up and capacity r2
+- Fix review bar line length; retrieval prefix
+- Motion craft: short step text for the craft key; regenerate reel segment and
+  pool pages
+- Move more props to enums.md for the new blocks; list the first-day and split
+  inputs
+- Review bar: wording for floating products and hand-over checks
 
-Ingest journal: 38 ingests on 2026-12-20, 2026-12-21.
+Ingest journal: 97 ingests on 2026-12-20, 2026-12-21.
 
 ## What it includes
 
-2784 sources, 16893 KB.
+2800 sources, 17034 KB.
 
 | segment | sources | size |
 | --- | --- | --- |
 | rules | 26 | 188 KB |
-| craft | 1477 | 9768 KB |
+| craft | 1490 | 9885 KB |
 | taste | 40 | 125 KB |
-| studies | 983 | 5372 KB |
-| review-bar | 222 | 1205 KB |
+| studies | 984 | 5387 KB |
+| review-bar | 224 | 1214 KB |
 | order-steps | 36 | 237 KB |
 
 - rules: Ban lists, standards and owner rules binding every output
@@ -48,8 +48,8 @@ Ingest journal: 38 ingests on 2026-12-20, 2026-12-21.
 
 ## Common knowledge copied into it
 
-1776 sources (10531 KB) are common to every service and copied into this one;
-810 (5069 KB) are shared with some services; 198 (1307 KB) are this service's
+1779 sources (10555 KB) are common to every service and copied into this one;
+821 (5178 KB) are shared with some services; 200 (1315 KB) are this service's
 own.
 - docs/standards/judge-standards.md (146 KB)
 - skills/measurement/sources.md (124 KB)
@@ -69,10 +69,10 @@ cached prefix; a seat with a shell may open a segment or read a source.
 
 | step | size | tokens (about) |
 | --- | --- | --- |
-| make | 339 KB | 86842 |
-| review | 192 KB | 49066 |
+| make | 341 KB | 87231 |
+| review | 192 KB | 49127 |
 | plan | 161 KB | 41183 |
-| study | 285 KB | 73046 |
+| study | 285 KB | 73080 |
 | all | 156 KB | 40059 |
 
 - make opens: rules, craft, taste
@@ -104,7 +104,7 @@ Left out of the pool on purpose:
 
 | part | characters | tokens (about) |
 | --- | --- | --- |
-| stable door prefix (cached) | 320956 | 80239 |
+| stable door prefix (cached) | 321029 | 80257 |
 | pack list after it | 462 | 116 |
 
 By size, 92.1 per cent of a call is the stable prefix, which a warm call reads

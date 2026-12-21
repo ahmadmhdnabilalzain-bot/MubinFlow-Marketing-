@@ -22,21 +22,23 @@ export type SocialBrief = { business: string; sector: string;
 export type Motion = { family: string; component: string;
   props: Record<string, unknown> } & Partial<Record<"finish" | "then"
   | "lottie" | "rive" | "alpha" | "loop" | "batch" | "dialogue"
-  | "captions", unknown>>;
+  | "reframe" | "beats" | "handoff" | "captions", unknown>>;
 /** The generated film of a reel or a story (tools/lib/social-genfilm-
  * plan.mjs refuses what it cannot make, in words, before any call). */
+type Shot = { scene: string; seconds?: number | undefined;
+  line?: string | undefined;
+  with?: ("speaker" | "place" | "guest")[] | undefined;
+  endsOn?: "plate" | "speaker" | undefined;
+  extends?: boolean | undefined };
 export type FilmAsk = { speaker?: { look: string;
   voice: { id: string; language: "en" | "ar" };
   bible?: Record<string, string> | undefined } | undefined;
   place?: string | undefined;
   guest?: { look: string; bible?: Record<string, string> | undefined }
     | undefined;
-  shots: { scene: string; seconds?: number | undefined;
-    line?: string | undefined;
-    with?: ("speaker" | "place" | "guest")[] | undefined;
-    endsOn?: "plate" | "speaker" | undefined;
-    extends?: boolean | undefined }[];
-  dub?: "en" | "ar" | undefined;
+  shots?: Shot[] | undefined;
+  script?: (string | Shot)[] | undefined;
+  seconds?: number | undefined; dub?: "en" | "ar" | undefined;
   retry?: boolean | undefined;
   score?: { prompt: string } | undefined };
 export type WrittenPiece = { kind: "post" | "carousel" | "story" | "reel";
@@ -68,15 +70,19 @@ const MOTION = { type: "object", required: ["family", "component",
   "props"], description: "A reel or a story only: one component of the "
   + "studio catalogue you were given, with its props.",
 properties: { family: str, component: str, props: { type: "object" } } };
-const FILM = { type: "object", required: ["shots"], description: "A reel "
-  + "or a story only, instead of `motion`: a generated film of one to "
-  + "three shots, as the system text says.", properties: { shots: {
+const FILM = { type: "object", description: "A reel or a story only, "
+  + "instead of `motion`: a generated film of one to twelve `shots`, or "
+  + "a `script` of beats with the whole film's `seconds` (up to 60), as "
+  + "the system text says; never both.", properties: { shots: {
     type: "array", items: { type: "object", required: ["scene"],
       properties: { scene: str, seconds: { type: "number" },
         line: str, with: { type: "array", items: { enum: ["speaker",
           "place", "guest"] } }, endsOn: { enum: ["plate", "speaker"] },
         extends: { type: "boolean" } } } },
-  speaker: { type: "object", required: ["look",
+  script: { type: "array", items: { oneOf: [str,
+    { type: "object", required: ["scene"], properties: { scene: str,
+      seconds: { type: "number" }, line: str } }] } },
+  seconds: { type: "number" }, speaker: { type: "object", required: ["look",
     "voice"], properties: { look: str, bible: { type: "object" },
     voice: { type: "object", required: ["id", "language"],
       properties: { id: str, language: { enum: ["en", "ar"] } } } } },
@@ -121,14 +127,18 @@ const Step = z.unknown().optional();
 const Motion = z.object({ family: z.string().min(1),
   component: z.string().min(1), props: z.record(z.string(), z.unknown()),
   finish: Step, then: Step, lottie: Step, rive: Step, alpha: Step,
-  loop: Step, batch: Step, dialogue: Step, captions: Step });
+  loop: Step, batch: Step, dialogue: Step, reframe: Step, beats: Step,
+  handoff: Step, captions: Step });
 const Bible = z.record(z.string(), z.string());
-const Film = z.object({ shots: z.array(z.object({
-  scene: z.string().min(1), seconds: z.number().optional(),
-  line: z.string().min(1).optional(),
+const Beat = z.object({ scene: z.string().min(1),
+  seconds: z.number().optional(), line: z.string().min(1).optional() });
+const Take = Beat.extend({
   with: z.array(z.enum(["speaker", "place", "guest"])).optional(),
   endsOn: z.enum(["plate", "speaker"]).optional(),
-  extends: z.boolean().optional() })).min(1).max(3),
+  extends: z.boolean().optional() });
+const Film = z.object({ shots: z.array(Take).min(1).max(12).optional(),
+  script: z.array(z.union([z.string().min(1), Beat])).min(1).max(12)
+    .optional(), seconds: z.number().optional(),
 speaker: z.object({ look: z.string().min(1), voice: z.object({
   id: z.string().min(1), language: z.enum(["en", "ar"]) }),
 bible: Bible.optional() }).optional(),
@@ -136,7 +146,9 @@ place: z.string().min(1).optional(),
 guest: z.object({ look: z.string().min(1), bible: Bible.optional() })
   .optional(),
 dub: z.enum(["en", "ar"]).optional(), retry: z.boolean().optional(),
-score: z.object({ prompt: z.string().min(1) }).optional() });
+score: z.object({ prompt: z.string().min(1) }).optional() })
+  .refine((f) => (f.shots === undefined) !== (f.script === undefined),
+    { message: "`shots` or `script`, not both and not neither" });
 // a line given in one language or in both: the English one is drawn
 const Line = z.union([z.string().min(1), z.object({ en: z.string().min(1),
   ar: z.string().optional() })]);
@@ -219,7 +231,8 @@ const WRITER = [
   + "named with its family and its props; use only components and props "
   + "the catalogue lists, and keep the words in the props the client's "
   + "own. Or it carries `film` instead (never both): a generated film "
-  + "of one to three shots, with one invented speaker for a spoken "
+  + "of one to twelve shots, or a `script` and its `seconds` for up to 60 "
+  + "seconds, with one invented speaker for a spoken "
   + "line, as the system text \"Generated film for reels and stories\" "
   + "says. A post or a carousel carries neither. A post may carry "
   + "`design`: the picture laid out by a family, with its own words in "

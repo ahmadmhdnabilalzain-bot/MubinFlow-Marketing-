@@ -174,6 +174,47 @@ Check, input used, what it showed, verdict.
    good it sounds; and a file only too quiet passes the gate and is
    levelled in the edit.
 
+## Nano Banana 3 pictures: the review checks
+
+The maker and the reviewer read this list (4vc). Each check names its
+source; "reported" findings come from a third party's test, so the
+check is a look, not a proof. The requests they test are in
+still-requests.md. A failed check names the one change of attempt 2.
+
+1. Size and ratio: measure the file. Four of twelve poster takes came
+   back portrait with 16:9 set [S17633] (reported).
+2. Words: read every word at full zoom. Fail on any added text: a
+   made-up nutrition panel, credits block, stray print terms
+   [S17633] (reported). Fail on any Arabic or any word the request did
+   not ask for (4qg). Fail a changed typeface or colour treatment.
+3. Edit drift: compare with the original outside the edit; a keep
+   clause and a mask lower it but do not remove it [S17630] (official) [S17633]
+   (reported). Where pixels must not move, the original is
+   composited back.
+4. Chain length: more than two hops from the master fails unless the
+   likeness, wall colour and texture were re-checked [S17630] (official)
+   [S17633] (reported).
+5. Set check: lay frames side by side; one face, one product, one
+   palette. Reference detail: tick each reference's identifying detail (count
+   of parts, stripe, notch). Small details slip at 14 [S17633] (reported).
+6. Product and label: print, shape and finish against the client's
+   photograph; a redrawn pack may drift (4qf).
+7. Colour: sample the pixels against the HEX asked for; no tolerance
+   is published. The grade is the colour of record.
+8. Transparency: decode the alpha; view on a dark and a light backing;
+   look for halos, filled holes and opaque glass [S17632] (reported) [S17633]
+   (reported). A soft shadow is present only if it was asked.
+9. Layers and cutouts: each layer at the original position and size;
+   no enlarged, centred cutout [S17630] (official). Shadows may be lost
+   when layers are stacked again [S17632] (reported).
+10. People: plastic skin, pasted look, hands, extra people
+   [S17630] (official) [S17633] (reported). Dress and setting are for
+   the Gulf reader.
+11. Light: phantom light sources, a crisp hard-flash shadow that did
+   not arrive [S17630] (official) [S17633] (reported).
+12. Content credentials and watermark are kept, never stripped
+   [S17630] (official).
+
 ## Failure modes
 
 - Accepting because it "looks fine".

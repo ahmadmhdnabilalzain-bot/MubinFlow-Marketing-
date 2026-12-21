@@ -11476,8 +11476,16 @@
   },
   {
    "match": "skills/zernio/playbook-schedule-a-month.md",
-   "services": [],
-   "byName": true
+   "services": [
+    "social-content"
+   ],
+   "byName": true,
+   "in": {
+    "social-content": {
+     "segment": "studies",
+     "inline": false
+    }
+   }
   },
   {
    "match": "skills/zernio/scheduling-and-queues.md",
@@ -12180,25 +12188,6 @@
    }
   },
   {
-   "match": "skills/video-editing/SKILL.md",
-   "services": [
-    "ugc-photo-video",
-    "social-content",
-    "social-campaigns"
-   ],
-   "byName": true,
-   "in": {
-    "social-content": {
-     "segment": "studies",
-     "inline": false
-    },
-    "social-campaigns": {
-     "segment": "studies",
-     "inline": false
-    }
-   }
-  },
-  {
    "match": "docs/references/social-content/genfilm-retakes.md",
    "services": [
     "logo-and-identity",
@@ -12419,6 +12408,35 @@
    }
   },
   {
+   "match": "skills/video-editing/performance-failures.md",
+   "services": [
+    "ugc-photo-video",
+    "social-content",
+    "social-campaigns"
+   ],
+   "byName": true,
+   "in": {
+    "social-content": {
+     "segment": "studies",
+     "inline": false
+    },
+    "social-campaigns": {
+     "segment": "studies",
+     "inline": false
+    }
+   }
+  },
+  {
+   "match": [
+    "skills/film-producer/frameworks/short-film-concept",
+    "s.md"
+   ],
+   "services": [
+    "ugc-photo-video"
+   ],
+   "byName": true
+  },
+  {
    "match": "skills/video-editing/performance-prompts.md",
    "services": [
     "ugc-photo-video",
@@ -12438,7 +12456,21 @@
    }
   },
   {
-   "match": "skills/video-editing/performance-failures.md",
+   "match": "skills/video-editing/edit-bench-steps.md",
+   "services": [
+    "website",
+    "social-content",
+    "social-campaigns",
+    "ugc-photo-video"
+   ],
+   "in": {
+    "ugc-photo-video": {
+     "segment": "craft"
+    }
+   }
+  },
+  {
+   "match": "skills/video-editing/SKILL.md",
    "services": [
     "ugc-photo-video",
     "social-content",
@@ -12453,6 +12485,87 @@
     "social-campaigns": {
      "segment": "studies",
      "inline": false
+    }
+   }
+  },
+  {
+   "match": "skills/media-generation/SKILL.md",
+   "services": [
+    "website",
+    "social-content",
+    "social-campaigns",
+    "ugc-photo-video"
+   ],
+   "in": {
+    "social-content": {
+     "segment": "craft"
+    }
+   }
+  },
+  {
+   "match": "skills/media-generation/cgi-vfx-review-bar.md",
+   "services": [
+    "website",
+    "social-content",
+    "social-campaigns",
+    "ugc-photo-video"
+   ],
+   "in": {
+    "social-content": {
+     "segment": "review-bar"
+    },
+    "social-campaigns": {
+     "segment": "review-bar"
+    },
+    "ugc-photo-video": {
+     "segment": "review-bar"
+    },
+    "website": {
+     "segment": "review-bar"
+    }
+   }
+  },
+  {
+   "match": "skills/copywriter/frameworks/ad-script-craft.md",
+   "services": [
+    "social-campaigns",
+    "social-content"
+   ],
+   "byName": true,
+   "in": {
+    "social-content": {
+     "segment": "studies",
+     "inline": false
+    }
+   }
+  },
+  {
+   "match": "skills/copywriter/frameworks/ad-script-fields.md",
+   "services": [
+    "social-campaigns",
+    "social-content"
+   ],
+   "byName": true,
+   "in": {
+    "social-content": {
+     "segment": "studies",
+     "inline": false
+    }
+   }
+  },
+  {
+   "match": "skills/copywriter/library/l8/ad-script-shapes.md",
+   "services": [
+    "website",
+    "logo-and-identity",
+    "social-content",
+    "seo-geo",
+    "social-campaigns",
+    "ugc-photo-video"
+   ],
+   "in": {
+    "social-content": {
+     "segment": "craft"
     }
    }
   }

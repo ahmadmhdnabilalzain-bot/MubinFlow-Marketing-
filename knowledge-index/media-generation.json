@@ -2,10 +2,9 @@
  {"dir":"","files":[
   {"file":
    "SKILL.md",
-   "hash":"5a2582ec26",
+   "hash":"d497525e33",
    "tags":[
-   "read","request","generation","model","piece","voice","attempt",
-   "every"
+   "read","request","generation","shot","model","piece","never","voice"
   ],"sections":[
    [16,1,"Media generation"],
    [27,2,"The hard rule"],
@@ -35,8 +34,111 @@
    [133,2,"Choosing"]
   ]},
   {"file":
+   "cgi-compositing-and-plates.md",
+   "hash":"95020b1ed5",
+   "tags":[
+   "plate","elements","light","shadow","colour","same","reviewer","move"
+  ],"sections":[
+   [1,1,"Compositing, clean plates, set extension and tracking f…"],
+   [14,2,"The order of layers"],
+   [26,2,"Matching the pieces: the six matches"],
+   [48,2,"Shadows, reflections, contact"],
+   [62,2,"Clean plates"],
+   [94,2,"Set extension"],
+   [122,2,"Tracking and match moving, for what we can do"],
+   [146,2,"Keying, mattes and edges for generated plates"],
+   [158,2,"Handing a composite to the finish step"],
+   [170,2,"Common faults and the fix"],
+   [191,2,"Checks a reviewer applies"],
+   [204,2,"Sources"]
+  ]},
+  {"file":
+   "cgi-product-shots.md",
+   "hash":"0478b1bc42",
+   "tags":[
+   "product","soft","light","ground","label","surface","colour",
+   "reviewer"
+  ],"sections":[
+   [1,1,"Product CGI: hero shots, light, material, camera"],
+   [10,2,"Start from the client's own picture"],
+   [22,2,"The five looks of a hero shot"],
+   [45,2,"Light, in words a model reads"],
+   [68,2,"Material cues that make it real"],
+   [82,2,"Camera for a product"],
+   [98,2,"Prompt patterns"],
+   [129,2,"Common faults and the fix"],
+   [150,2,"Checks a reviewer applies"],
+   [169,2,"Sources"]
+  ]},
+  {"file":
+   "cgi-simulation-looks.md",
+   "hash":"262e7ac4c3",
+   "tags":[
+   "slow","cloth","thin","liquids","lights","particles","smoke","first"
+  ],"sections":[
+   [1,1,"Liquids, fabric, smoke and particles: how they read as …"],
+   [11,2,"The shared truth of simulations"],
+   [36,2,"Liquids"],
+   [58,2,"Smoke, steam and mist"],
+   [75,2,"Fabric and cloth"],
+   [95,2,"Particles and sparkle"],
+   [115,2,"Routes that fit"],
+   [129,2,"Prompt patterns"],
+   [156,2,"Common faults and the fix"],
+   [175,2,"Checks a reviewer applies"],
+   [190,2,"Sources"]
+  ]},
+  {"file":
+   "cgi-vfx-method.md",
+   "hash":"74100bcefb",
+   "tags":[
+   "effects","product","plate","element","shot","still","light","added"
+  ],"sections":[
+   [1,1,"CGI and visual effects: the method"],
+   [16,2,"What the craft is"],
+   [25,2,"The ladder: choose the cheapest route that reads as real"],
+   [47,2,"Five questions before a shot is written"],
+   [62,2,"Truth of the product"],
+   [79,2,"Camera and grain, the quiet half"],
+   [96,2,"Pacing"],
+   [106,2,"Per-model rules that follow from the above"],
+   [121,2,"Where each kind of effect is made"],
+   [135,2,"Evidence the agent cites"],
+   [143,2,"Sources"]
+  ]},
+  {"file":
+   "cgi-vfx-review-bar.md",
+   "hash":"7197949a69",
+   "tags":[
+   "change","shot","cause","effects","checks","plate","single","typical"
+  ],"sections":[
+   [1,1,"CGI and effects: the review bar, failures and gaps"],
+   [14,2,"The bar: ten checks, each pass or fail"],
+   [45,2,"Scoring in four bands"],
+   [58,2,"Failures and fixes, in one index"],
+   [82,2,"Routes when a model is the cause"],
+   [92,2,"The line plan: what a plan names"],
+   [107,2,"Gaps: tools and models we lack"],
+   [135,2,"Sources"]
+  ]},
+  {"file":
+   "cgi-vfx-uae-briefs.md",
+   "hash":"61501af14b",
+   "tags":[
+   "slow","briefs","light","soft","still","step","push-in","shot"
+  ],"sections":[
+   [1,1,"Effects for UAE businesses: worked decisions"],
+   [12,2,"Worked brief 1: a cafe in Dubai, a 12-second reel"],
+   [55,2,"Worked brief 2: a real-estate launch in Dubai, an 18-se…"],
+   [101,2,"Worked brief 3: a perfume brand, a retail piece, a 10-s…"],
+   [123,2,"Worked brief 4: a dental clinic, a set-extension and at…"],
+   [142,2,"Worked brief 5: an app, a 9-second hook"],
+   [160,2,"Patterns across the five"],
+   [170,2,"Sources"]
+  ]},
+  {"file":
    "choosing-models.md",
-   "hash":"60102a4e48",
+   "hash":"7da16d7062",
    "tags":[
    "model","video","still","route","shot","happy","real","step"
   ],"sections":[
@@ -44,10 +146,10 @@
    [11,2,"Step 1: choose the route, not the model"],
    [27,2,"Step 2: choose by shot type"],
    [49,2,"Step 3: what each family does badly"],
-   [76,2,"Step 4: mode inside a model"],
-   [89,2,"Decision rule when two models fit"],
-   [95,2,"Failure modes"],
-   [102,2,"Choosing"]
+   [78,2,"Step 4: mode inside a model"],
+   [97,2,"Decision rule when two models fit"],
+   [103,2,"Failure modes"],
+   [110,2,"Choosing"]
   ]},
   {"file":
    "fallbacks.md",
@@ -66,10 +168,10 @@
   ]},
   {"file":
    "judging.md",
-   "hash":"2303d60da6",
+   "hash":"bb6d9643b5",
    "tags":[
-   "sampled","frames","show","clipping","viewer","frame","panel",
-   "attempt"
+   "frames","sampled","report","show","clipping","check","failed",
+   "viewer"
   ],"sections":[
    [1,1,"Judging a result"],
    [9,2,"What the analysis supplies, and what it cannot show"],
@@ -82,9 +184,10 @@
    [141,2,"Step 3: the verdict"],
    [155,2,"Evidence format"],
    [159,2,"Worked judgments"],
-   [177,2,"Failure modes"],
-   [185,2,"Measures a script can run on a generated clip (run here…"],
-   [206,2,"Choosing"]
+   [177,2,"Nano Banana 3 pictures: the review checks"],
+   [218,2,"Failure modes"],
+   [226,2,"Measures a script can run on a generated clip (run here…"],
+   [247,2,"Choosing"]
   ]},
   {"file":
    "model-parameters.md",
@@ -100,6 +203,21 @@
    [70,2,"Account limits and retries"],
    [78,2,"ElevenLabs"],
    [110,2,"Choosing"]
+  ]},
+  {"file":
+   "muse-prompting.md",
+   "hash":"cf03dcef7b",
+   "tags":[
+   "official","clip","shots","take","keep","prompting","words","camera"
+  ],"sections":[
+   [1,1,"Muse Video 2.0: what the maker says and what is only re…"],
+   [12,2,"Writing the prompt"],
+   [33,2,"Length"],
+   [51,2,"Sound"],
+   [66,2,"People, props and continuity"],
+   [84,2,"Realism habits"],
+   [95,2,"Modes"],
+   [111,2,"Review"]
   ]},
   {"file":
    "never-in-a-request.md",
@@ -168,35 +286,37 @@
   ]},
   {"file":
    "references-consistency.md",
-   "hash":"78bf85dea6",
+   "hash":"2f0eaddcf2",
    "tags":[
-   "reference","shots","character","files","product","frame","references",
-   "accepted"
+   "reference","product","character","shot","frame","keeping","same",
+   "word"
   ],"sections":[
    [1,1,"References and consistency"],
    [11,2,"What a reference can do, by model"],
-   [20,2,"Counting"],
-   [29,2,"Rules"],
-   [53,2,"Quality of a reference (check before attaching)"],
-   [66,2,"Consistency across pieces"],
-   [84,2,"Continuity between shots: clothing, proportions, places…"],
-   [119,2,"Failure modes"],
-   [126,2,"Choosing"]
+   [21,3,"Nano Banana 3 reference roles"],
+   [36,3,"A set that keeps one product and one person"],
+   [56,2,"Counting"],
+   [65,2,"Rules"],
+   [89,2,"Quality of a reference (check before attaching)"],
+   [102,2,"Consistency across pieces"],
+   [120,2,"Continuity between shots: clothing, proportions, places…"],
+   [155,2,"Failure modes"],
+   [162,2,"Choosing"]
   ]},
   {"file":
    "request-sheet.md",
-   "hash":"0bcd1b2079",
+   "hash":"a3c55d9edb",
    "tags":[
-   "attempt","sheet","step","call","never","piece","plate","route"
+   "attempt","sheet","step","call","fields","never","piece","plate"
   ],"sections":[
    [1,1,"The request sheet"],
    [9,2,"Header (fixed before the first call)"],
    [33,2,"Each attempt"],
-   [71,2,"Worked example: attempt 1"],
-   [102,2,"Worked example: attempt 2, one change, new key"],
-   [115,2,"Worked example: no generation"],
-   [123,2,"Filling rules"],
-   [130,2,"Choosing"]
+   [77,2,"Worked example: attempt 1"],
+   [108,2,"Worked example: attempt 2, one change, new key"],
+   [121,2,"Worked example: no generation"],
+   [129,2,"Filling rules"],
+   [136,2,"Choosing"]
   ]},
   {"file":
    "route-decision.md",
@@ -311,10 +431,10 @@
   ]},
   {"file":
    "sources.md",
-   "hash":"aeed413357",
+   "hash":"c8a2c271c9",
    "tags":[
-   "elevenlabs","docs","https","published","publisher","retrieved",
-   "supports","tier"
+   "elevenlabs","https","published","publisher","retrieved","supports",
+   "tier","title"
   ],"sections":[
    [1,1,"Sources"],
    [5,2,"S1"],
@@ -339,45 +459,72 @@
    [183,2,"S17626"],
    [193,2,"S17627"],
    [204,2,"S17628"],
-   [214,2,"S17629"]
+   [214,2,"S17629"],
+   [224,2,"S17630"],
+   [234,2,"S17631"],
+   [243,2,"S17632"],
+   [252,2,"S17633"],
+   [262,2,"S17634"],
+   [271,2,"S17635"],
+   [280,2,"S17835"],
+   [290,2,"S17836"],
+   [300,2,"S17837"],
+   [309,2,"S17838"],
+   [317,2,"S18101"],
+   [326,2,"S18102"],
+   [335,2,"S18103"],
+   [344,2,"S18104"],
+   [353,2,"S18105"],
+   [362,2,"S18106"],
+   [371,2,"S18107"]
   ]},
   {"file":
    "still-requests.md",
-   "hash":"5595b71bc7",
+   "hash":"e23167cf15",
    "tags":[
-   "light","product","judgment","print","requests","field","model",
-   "plain"
+   "official","light","s17630","reported","colour","product","requests",
+   "s17631"
   ],"sections":[
    [1,1,"Requests for still pictures"],
    [10,2,"Choose the route first"],
    [26,2,"The anatomy"],
-   [38,2,"Exclusions, by family"],
-   [50,2,"Camera, lens and light words models respond to"],
-   [74,2,"By subject"],
-   [76,3,"Product on a clean background or in a scene"],
-   [86,3,"Food"],
-   [93,3,"Interior and property"],
-   [99,3,"People"],
-   [110,3,"Abstract backgrounds"],
-   [118,2,"Seeds"],
-   [123,2,"Worked piece: a plate for a vertical clip (fictional cl…"]
+   [40,2,"Exclusions, by family"],
+   [57,2,"Camera, lens and light words models respond to"],
+   [81,2,"By subject"],
+   [83,3,"Product on a clean background or in a scene"],
+   [93,3,"Food"],
+   [100,3,"Interior and property"],
+   [106,3,"People"],
+   [117,3,"Abstract backgrounds"],
+   [125,2,"Nano Banana 3 rules (read 21 Dec 2026)"],
+   [132,3,"Order and shape of the request"],
+   [148,3,"Words in pictures, and Arabic"],
+   [165,3,"Reference images"],
+   [180,3,"Editing and inpainting"],
+   [204,3,"Aspect, size and resolution"],
+   [218,3,"Camera, lens and light"],
+   [230,3,"Photoreal skin and materials"],
+   [242,3,"Brand colour"],
+   [250,3,"Transparent backgrounds"],
+   [258,2,"Seeds"],
+   [263,2,"Worked piece: a plate for a vertical clip (fictional cl…"]
   ]},
   {"file":
    "transformations.md",
-   "hash":"3cd5b3d993",
+   "hash":"466395ee5f",
    "tags":[
-   "steps","file","video","product","photograph","real","attempts",
-   "ceiling"
+   "steps","file","video","product","first","photograph","real",
+   "attempts"
   ],"sections":[
    [1,1,"Other paid steps: transformation, repair, upscale, tran…"],
    [14,2,"Rule for all of them"],
    [27,2,"Video to video"],
    [53,2,"Background removal"],
    [72,2,"Inpainting, outpainting, generative fill, object replac…"],
-   [93,2,"Upscaling"],
-   [115,2,"Transcription as a paid step"],
-   [135,2,"Failure modes"],
-   [144,2,"Choosing"]
+   [98,2,"Upscaling"],
+   [122,2,"Transcription as a paid step"],
+   [142,2,"Failure modes"],
+   [151,2,"Choosing"]
   ]},
   {"file":
    "video-from-image.md",

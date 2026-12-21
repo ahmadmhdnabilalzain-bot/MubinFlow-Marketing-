@@ -2,7 +2,7 @@
  {"dir":"","files":[
   {"file":
    "SKILL.md",
-   "hash":"09d4741983",
+   "hash":"c11160bda7",
    "tags":[
    "frameworks","reads","playbooks","briefs","review","client","creative",
    "signing"
@@ -41,7 +41,7 @@
   ]},
   {"file":
    "sources.md",
-   "hash":"8698812599",
+   "hash":"0edd5a3df5",
    "tags":[
    "supports","title","https","published","publisher","retrieved","tier",
    "help"
@@ -219,7 +219,8 @@
    [1528,2,"S41011"],
    [1539,2,"S41012"],
    [1549,2,"S41013"],
-   [1559,2,"S41014"]
+   [1559,2,"S41014"],
+   [1568,2,"S17630"]
   ]},
   {"file":
    "tools.md",
@@ -312,6 +313,16 @@
    [50,2,"Sign-off: must pass (a single failure is a decline)"],
    [101,2,"Sign-off: should pass"],
    [113,2,"Before hand-off: all artifacts"]
+  ]},
+  {"file":
+   "script-review.md",
+   "hash":"c26195d545",
+   "tags":[
+   "lines","script","seconds","every","words","lead","shape","body"
+  ],"sections":[
+   [1,1,"Checklist: script review"],
+   [11,2,"The check list"],
+   [44,2,"What the reviewer adds by eye"]
   ]},
   {"file":
    "sign-assessments.md",
@@ -599,28 +610,27 @@
   ]},
   {"file":
    "ai-asset-direction.md",
-   "hash":"2c89c52a21",
+   "hash":"2cbad9cb86",
    "tags":[
-   "shots","real","smart","attempts","content","tool","generated",
-   "arabic"
+   "shot","real","smart","attempts","content","tool","arabic","checks"
   ],"sections":[
    [1,1,"Directing and signing off smart-made assets"],
    [5,2,"When to use it"],
    [12,2,"Position"],
    [19,2,"Which generator for which job"],
-   [40,2,"Decide before generating"],
-   [57,2,"Ownership"],
-   [73,2,"Disclosure and labels"],
-   [101,2,"Quality control"],
-   [111,2,"The generated-footage fault gate"],
-   [147,2,"A rework policy"],
-   [163,3,"Class a shot from the team's own data"],
-   [187,2,"Directing smart video"],
-   [194,2,"When the standard move is wrong"],
-   [201,2,"Failure modes"],
-   [211,2,"Choosing"],
-   [229,2,"What the sources add, read 14 Dec 2026"],
-   [235,2,"More traps"]
+   [47,2,"Decide before generating"],
+   [64,2,"Ownership"],
+   [80,2,"Disclosure and labels"],
+   [108,2,"Quality control"],
+   [118,2,"The generated-footage fault gate"],
+   [154,2,"A rework policy"],
+   [170,3,"Class a shot from the team's own data"],
+   [194,2,"Directing smart video"],
+   [201,2,"When the standard move is wrong"],
+   [208,2,"Failure modes"],
+   [218,2,"Choosing"],
+   [236,2,"What the sources add, read 14 Dec 2026"],
+   [242,2,"More traps"]
   ]},
   {"file":
    "brand-architecture-naming.md",
@@ -1052,9 +1062,9 @@
   ]},
   {"file":
    "platform-native-creative.md",
-   "hash":"46f1eac9f3",
+   "hash":"519d27c94c",
    "tags":[
-   "platforms","second","first","hook","same","piece","read","sound"
+   "second","platforms","first","hook","piece","read","same","sound"
   ],"sections":[
    [1,1,"One piece, every ratio: platform-fit principles"],
    [5,2,"When to use it"],
@@ -1066,7 +1076,8 @@
    [135,2,"Failure modes"],
    [144,2,"Choosing"],
    [158,2,"What the sources add, read 14 Dec 2026"],
-   [167,2,"More traps"]
+   [167,2,"More traps"],
+   [173,2,"Pictures for a spoken script, read 2026-12-21"]
   ]},
   {"file":
    "pre-testing.md",
@@ -2095,17 +2106,16 @@
   ]},
   {"file":
    "index.md",
-   "hash":"3467005480",
+   "hash":"a355a6e5ed",
    "tags":[
-   "lines","tools","read","sources","assets","excalidraw","figma",
-   "nothing"
+   "lines","tools","read","review","script","sources","assets","check"
   ],"sections":[
    [1,1,"Index: unit M15, lines, tools, assets and the route for…"],
    [11,2,"Frameworks"],
-   [23,2,"Playbooks"],
-   [29,2,"Script, evals, sources"],
-   [36,2,"What was run here, 14 Dec 2026"],
-   [42,2,"What could not be read"]
+   [25,2,"Playbooks"],
+   [31,2,"Script, evals, sources"],
+   [38,2,"What was run here, 14 Dec 2026"],
+   [44,2,"What could not be read"]
   ]},
   {"file":
    "playbook-line-review.md",
@@ -2356,10 +2366,9 @@
   ]},
   {"file":
    "creative-testing.md",
-   "hash":"b76d32d8e0",
+   "hash":"3a48ec8ac6",
    "tags":[
-   "testing","brand","format","metric","plan","read","baseline",
-   "creative"
+   "testing","format","brand","read","metric","hook","plan","angle"
   ],"sections":[
    [1,1,"Playbook: plan creative testing and read the result"],
    [5,2,"Trigger"],
@@ -2376,7 +2385,8 @@
    [144,2,"Effort"],
    [148,2,"Choosing"],
    [164,2,"What the sources add, read 14 Dec 2026"],
-   [177,2,"More traps"]
+   [177,2,"More traps"],
+   [183,2,"Script tests: order, structure and names, read 2026-12-…"]
   ]},
   {"file":
    "meeting-creative-review.md",

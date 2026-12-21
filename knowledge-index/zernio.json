@@ -271,10 +271,10 @@
   ]},
   {"file":
    "playbook-schedule-a-month.md",
-   "hash":"55a3263178",
+   "hash":"b58984cc46",
    "tags":[
-   "posts","client","platforms","done","accounts","time","client's",
-   "first"
+   "posts","client","platforms","done","accounts","time","month",
+   "client's"
   ],"sections":[
    [1,1,"Playbook: from brief to hand-in, scheduling a client's …"],
    [5,2,"Trigger"],

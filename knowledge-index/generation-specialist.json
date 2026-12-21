@@ -27,7 +27,7 @@
   ]},
   {"file":
    "sources.md",
-   "hash":"f96eef6ec9",
+   "hash":"abf331714b",
    "tags":[
    "supports","https","published","publisher","retrieved","tier","title",
    "c2pa"
@@ -58,7 +58,10 @@
    [231,2,"S40209"],
    [244,2,"S40210"],
    [256,2,"S40211"],
-   [269,2,"S40212"]
+   [269,2,"S40212"],
+   [282,2,"S17630"],
+   [291,2,"S17631"],
+   [300,2,"S17633"]
   ]},
   {"file":
    "tools.md",
@@ -601,18 +604,19 @@
   ]},
   {"file":
    "makers-picture-nano-banana.md",
-   "hash":"38a13d19de",
+   "hash":"dffde35b8b",
    "tags":[
-   "edit","layer","high","image","picture","alpha","fields",
-   "makers-picture"
+   "image","layer","edit","default","prompting","upsample","high",
+   "output"
   ],"sections":[
    [1,1,"Nano Banana 3: facts for the plan"],
    [11,2,"Use it for / avoid it for"],
    [20,2,"The eight functions [S31]"],
    [34,2,"Fields that matter"],
    [45,2,"Edits and references"],
-   [55,2,"Settings by brief"],
-   [66,2,"Choosing"]
+   [57,2,"Settings by brief"],
+   [68,2,"fal parameters (read 21 Dec 2026)"],
+   [109,2,"Choosing"]
   ]},
   {"file":
    "makers-picture.md",

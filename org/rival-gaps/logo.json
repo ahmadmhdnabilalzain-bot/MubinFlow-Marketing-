@@ -78,7 +78,11 @@
     "the five routes is not yet measured and filed as a figure."
    ],
    "unit": "owner:4sm",
-   "status": "open"
+   "status": "open",
+   "needs": "judged",
+   "needsNote": [
+    "Timed run on a real order, held with the judging (4sm)."
+   ]
   },
   {
    "id": "logo.looka.com.experience",
@@ -229,7 +233,11 @@
    ],
    "gap": "We cannot compare until the price list is set by the owner.",
    "unit": "owner:4ro",
-   "status": "open"
+   "status": "open",
+   "needs": "owner",
+   "needsNote": [
+    "Price list not set (4ro); no price to compare."
+   ]
   },
   {
    "id": "logo.brandmark.io.work",
@@ -304,7 +312,11 @@
     "the five routes is not yet measured and filed as a figure."
    ],
    "unit": "owner:4sm",
-   "status": "open"
+   "status": "open",
+   "needs": "judged",
+   "needsNote": [
+    "Timed run on a real order, held with the judging (4sm)."
+   ]
   },
   {
    "id": "logo.brandmark.io.experience",
@@ -458,7 +470,11 @@
    ],
    "gap": "We cannot compare until the price list is set by the owner.",
    "unit": "owner:4ro",
-   "status": "open"
+   "status": "open",
+   "needs": "owner",
+   "needsNote": [
+    "Price list not set (4ro); no price to compare."
+   ]
   },
   {
    "id": "logo.brandcrowd.com.work",
@@ -533,7 +549,11 @@
     "the five routes is not yet measured and filed as a figure."
    ],
    "unit": "owner:4sm",
-   "status": "open"
+   "status": "open",
+   "needs": "judged",
+   "needsNote": [
+    "Timed run on a real order, held with the judging (4sm)."
+   ]
   },
   {
    "id": "logo.brandcrowd.com.experience",
@@ -688,7 +708,11 @@
    ],
    "gap": "We cannot compare until the price list is set by the owner.",
    "unit": "owner:4ro",
-   "status": "open"
+   "status": "open",
+   "needs": "owner",
+   "needsNote": [
+    "Price list not set (4ro); no price to compare."
+   ]
   },
   {
    "id": "logo.blinq.me.work",
@@ -721,8 +745,15 @@
     "platform, not a logo order; wallet passes and a team page",
     "are the nearest we could add."
    ],
-   "unit": "owner:4so",
-   "status": "open"
+   "unit": "owner:by-design",
+   "status": "exception",
+   "exception": {
+    "ledger": "4wy",
+    "kind": "logo-scope",
+    "why": [
+     "Card platforms are a separate service we do not offer (4wy)."
+    ]
+   }
   },
   {
    "id": "logo.blinq.me.speed",
@@ -742,8 +773,15 @@
    },
    "ours": "Made with the order, in the zip within minutes of the pick.",
    "gap": "They are self-serve and instant; ours arrives with the kit.",
-   "unit": "owner:4sm",
-   "status": "open"
+   "unit": "owner:by-design",
+   "status": "exception",
+   "exception": {
+    "ledger": "4wy",
+    "kind": "logo-scope",
+    "why": [
+     "Card platforms are a separate service we do not offer (4wy)."
+    ]
+   }
   },
   {
    "id": "logo.blinq.me.experience",
@@ -871,7 +909,11 @@
    "ours": "Prices not set yet (4qq).",
    "gap": "Not comparable until the owner sets prices.",
    "unit": "owner:4ro",
-   "status": "open"
+   "status": "open",
+   "needs": "owner",
+   "needsNote": [
+    "Price list not set (4ro); no price to compare."
+   ]
   },
   {
    "id": "logo.hihello.com.work",
@@ -904,8 +946,15 @@
     "platform, not a logo order; wallet passes and a team page",
     "are the nearest we could add."
    ],
-   "unit": "owner:4so",
-   "status": "open"
+   "unit": "owner:by-design",
+   "status": "exception",
+   "exception": {
+    "ledger": "4wy",
+    "kind": "logo-scope",
+    "why": [
+     "Card platforms are a separate service we do not offer (4wy)."
+    ]
+   }
   },
   {
    "id": "logo.hihello.com.speed",
@@ -925,8 +974,15 @@
    },
    "ours": "Made with the order, in the zip within minutes of the pick.",
    "gap": "They are self-serve and instant; ours arrives with the kit.",
-   "unit": "owner:4sm",
-   "status": "open"
+   "unit": "owner:by-design",
+   "status": "exception",
+   "exception": {
+    "ledger": "4wy",
+    "kind": "logo-scope",
+    "why": [
+     "Card platforms are a separate service we do not offer (4wy)."
+    ]
+   }
   },
   {
    "id": "logo.hihello.com.experience",
@@ -1053,7 +1109,11 @@
    "ours": "Prices not set yet (4qq).",
    "gap": "Not comparable until the owner sets prices.",
    "unit": "owner:4ro",
-   "status": "open"
+   "status": "open",
+   "needs": "owner",
+   "needsNote": [
+    "Price list not set (4ro); no price to compare."
+   ]
   },
   {
    "id": "logo.skyne.com.work",
@@ -1087,8 +1147,16 @@
     "we do none of these in the logo order. Ours is logo,",
     "identity kit, profile and stamps."
    ],
-   "unit": "owner:4so",
-   "status": "open"
+   "unit": "owner:by-design",
+   "status": "exception",
+   "exception": {
+    "ledger": "4wy",
+    "kind": "logo-scope",
+    "why": [
+     "Naming, strategy and packaging are separate services we do",
+     "not offer (4wy)."
+    ]
+   }
   },
   {
    "id": "logo.skyne.com.speed",
@@ -1239,7 +1307,11 @@
    "ours": "Prices not set yet (4qq).",
    "gap": "Not comparable until prices are set.",
    "unit": "owner:4ro",
-   "status": "open"
+   "status": "open",
+   "needs": "owner",
+   "needsNote": [
+    "Price list not set (4ro); no price to compare."
+   ]
   },
   {
    "id": "logo.marrow.red.work",
@@ -1275,8 +1347,16 @@
     "we do none of these in the logo order. Ours is logo,",
     "identity kit, profile and stamps."
    ],
-   "unit": "owner:4so",
-   "status": "open"
+   "unit": "owner:by-design",
+   "status": "exception",
+   "exception": {
+    "ledger": "4wy",
+    "kind": "logo-scope",
+    "why": [
+     "Naming, strategy and packaging are separate services we do",
+     "not offer (4wy)."
+    ]
+   }
   },
   {
    "id": "logo.marrow.red.speed",
@@ -1433,7 +1513,11 @@
    "ours": "Prices not set yet (4qq).",
    "gap": "Not comparable until prices are set.",
    "unit": "owner:4ro",
-   "status": "open"
+   "status": "open",
+   "needs": "owner",
+   "needsNote": [
+    "Price list not set (4ro); no price to compare."
+   ]
   },
   {
    "id": "logo.vowels.ae.work",
@@ -1468,8 +1552,16 @@
     "we do none of these in the logo order. Ours is logo,",
     "identity kit, profile and stamps."
    ],
-   "unit": "owner:4so",
-   "status": "open"
+   "unit": "owner:by-design",
+   "status": "exception",
+   "exception": {
+    "ledger": "4wy",
+    "kind": "logo-scope",
+    "why": [
+     "Naming, strategy and packaging are separate services we do",
+     "not offer (4wy)."
+    ]
+   }
   },
   {
    "id": "logo.vowels.ae.speed",
@@ -1626,7 +1718,11 @@
    "ours": "Prices not set yet (4qq).",
    "gap": "Not comparable until prices are set.",
    "unit": "owner:4ro",
-   "status": "open"
+   "status": "open",
+   "needs": "owner",
+   "needsNote": [
+    "Price list not set (4ro); no price to compare."
+   ]
   },
   {
    "id": "logo.aimstyle.com.work",
@@ -1658,8 +1754,16 @@
     "we do none of these in the logo order. Ours is logo,",
     "identity kit, profile and stamps."
    ],
-   "unit": "owner:4so",
-   "status": "open"
+   "unit": "owner:by-design",
+   "status": "exception",
+   "exception": {
+    "ledger": "4wy",
+    "kind": "logo-scope",
+    "why": [
+     "Naming, strategy and packaging are separate services we do",
+     "not offer (4wy)."
+    ]
+   }
   },
   {
    "id": "logo.aimstyle.com.speed",
@@ -1816,7 +1920,11 @@
    "ours": "Prices not set yet (4qq).",
    "gap": "Not comparable until prices are set.",
    "unit": "owner:4ro",
-   "status": "open"
+   "status": "open",
+   "needs": "owner",
+   "needsNote": [
+    "Price list not set (4ro); no price to compare."
+   ]
   },
   {
    "id": "logo.looka.com.cap-mockups",
@@ -1958,8 +2066,15 @@
     "Unit builds unsigned bundles through an empty signing",
     "port."
    ],
-   "unit": "parity-wallet-pass",
-   "status": "open"
+   "unit": "owner:by-design",
+   "status": "exception",
+   "exception": {
+    "ledger": "4wy",
+    "kind": "logo-scope",
+    "why": [
+     "Card platforms are a separate service we do not offer (4wy)."
+    ]
+   }
   }
  ]
 }

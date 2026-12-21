@@ -81,12 +81,16 @@ limits change; read the live page before relying on a limit.
 ## AI image models
 
 - Pictures: Nano Banana 3 through fal only (4ud, 4pc, 4qi): up to 14
-  reference images and a SynthID watermark on outputs [S59]; 1K, 2K or
-  4K output (4K only when the client's brief asks for it in writing).
-  No other picture maker is used or taught here.
+  reference images and a SynthID watermark on outputs [S59]; 1K, 2K,
+  4K or 8K output (4K or 8K only when the client's brief asks for it
+  in writing, upscaled from an approved 1K or 2K master [S17630] (official)).
+  It also gives transparent cutouts and a layer split
+  [S17630] (official). No other picture maker is used or taught here.
 - Pitfalls: model names and limits change monthly; record the model
   and date per asset. Text rendering and brand consistency remain weak
-  across tools [S58].
+  across tools [S58]; one test read exact Latin and Japanese text but
+  added unrequested text to packs [S17633] (reported). Words and Arabic
+  stay with the renderer (4qg); HEX colours are asked for and measured.
 
 ## Ad network specs (reference)
 

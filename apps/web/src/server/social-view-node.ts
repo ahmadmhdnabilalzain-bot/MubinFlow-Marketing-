@@ -2,6 +2,7 @@
 // service: loaded as Node loads it (never bundled), by social-view.ts.
 // It holds no seat and no host: the seat checks stay in social-view.ts.
 import path from "node:path";
+import { capacityCheck } from "./social-capacity";
 import {
   fileRecords, offerFirstDay, recordSocialAct, setFirstDay, setSplit,
   socialPieces,
@@ -76,14 +77,16 @@ export async function recordOf(client: string, order: string) {
 export async function firstDayOffer(client: string, order: string,
   now: string) {
   const r = serviceRecords();
-  return r ? offerFirstDay(r, client, order, now) : undefined;
+  return r ? offerFirstDay(r, client, order, now,
+    await capacityCheck(r, `${client}/${order}`)) : undefined;
 }
 
 /** Keeps the first day the client chose, or the words refusing it. */
 export async function chooseFirstDay(client: string, order: string,
   day: string, now: string) {
   const r = serviceRecords();
-  return r ? setFirstDay(r, client, order, day, now) : undefined;
+  return r ? setFirstDay(r, client, order, day, now,
+    await capacityCheck(r, `${client}/${order}`)) : undefined;
 }
 
 /** Keeps the client's split of the 16 videos, or the words refusing. */

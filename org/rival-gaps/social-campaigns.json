@@ -38,7 +38,11 @@
    ],
    "gap": "No blind comparison made: judging is held (4sm).",
    "unit": "owner:4sm",
-   "status": "building"
+   "status": "building",
+   "needs": "judged",
+   "needsNote": [
+    "Blind side by side or live asks, held (4sm)."
+   ]
   },
   {
    "id": "social-campaigns.feedbird.speed",
@@ -64,7 +68,11 @@
    ],
    "gap": "Not measured against their figure on a real account.",
    "unit": "owner:4uo",
-   "status": "building"
+   "status": "building",
+   "needs": "owner",
+   "needsNote": [
+    "Real platform accounts and live acceptance (4uo)."
+   ]
   },
   {
    "id": "social-campaigns.feedbird.experience",
@@ -159,7 +167,11 @@
    ],
    "gap": "Report has no ROI or attribution; no human call.",
    "unit": "owner:human-call",
-   "status": "building"
+   "status": "building",
+   "needs": "owner",
+   "needsNote": [
+    "Human call is an owner call; ROI report still to check."
+   ]
   },
   {
    "id": "social-campaigns.feedbird.delivery",
@@ -189,7 +201,11 @@
    ],
    "gap": "Proven on fakes; real accounts wait for the owner.",
    "unit": "owner:4uo",
-   "status": "building"
+   "status": "building",
+   "needs": "owner",
+   "needsNote": [
+    "Real platform accounts and live acceptance (4uo)."
+   ]
   },
   {
    "id": "social-campaigns.feedbird.price",
@@ -219,7 +235,11 @@
    ],
    "gap": "Price list not set (4ro): cannot compare.",
    "unit": "owner:4ro",
-   "status": "open"
+   "status": "open",
+   "needs": "owner",
+   "needsNote": [
+    "Price list not set (4ro); no price to compare."
+   ]
   },
   {
    "id": "social-campaigns.mixbloom.work",
@@ -250,7 +270,11 @@
    ],
    "gap": "No blind comparison made: judging is held (4sm).",
    "unit": "owner:4sm",
-   "status": "building"
+   "status": "building",
+   "needs": "judged",
+   "needsNote": [
+    "Blind side by side or live asks, held (4sm)."
+   ]
   },
   {
    "id": "social-campaigns.mixbloom.speed",
@@ -276,7 +300,11 @@
    ],
    "gap": "Not measured against their figure on a real account.",
    "unit": "owner:4uo",
-   "status": "building"
+   "status": "building",
+   "needs": "owner",
+   "needsNote": [
+    "Real platform accounts and live acceptance (4uo)."
+   ]
   },
   {
    "id": "social-campaigns.mixbloom.experience",
@@ -371,7 +399,11 @@
    ],
    "gap": "Report has no ROI or attribution; no human call.",
    "unit": "owner:human-call",
-   "status": "building"
+   "status": "building",
+   "needs": "owner",
+   "needsNote": [
+    "Human call is an owner call; ROI report still to check."
+   ]
   },
   {
    "id": "social-campaigns.mixbloom.delivery",
@@ -400,7 +432,11 @@
    ],
    "gap": "Proven on fakes; real accounts wait for the owner.",
    "unit": "owner:4uo",
-   "status": "building"
+   "status": "building",
+   "needs": "owner",
+   "needsNote": [
+    "Real platform accounts and live acceptance (4uo)."
+   ]
   },
   {
    "id": "social-campaigns.mixbloom.price",
@@ -428,7 +464,11 @@
    ],
    "gap": "Price list not set (4ro): cannot compare.",
    "unit": "owner:4ro",
-   "status": "open"
+   "status": "open",
+   "needs": "owner",
+   "needsNote": [
+    "Price list not set (4ro); no price to compare."
+   ]
   },
   {
    "id": "social-campaigns.lyfemarketing.work",
@@ -455,7 +495,11 @@
    ],
    "gap": "No blind comparison made: judging is held (4sm).",
    "unit": "owner:4sm",
-   "status": "building"
+   "status": "building",
+   "needs": "judged",
+   "needsNote": [
+    "Blind side by side or live asks, held (4sm)."
+   ]
   },
   {
    "id": "social-campaigns.lyfemarketing.speed",
@@ -480,7 +524,11 @@
    ],
    "gap": "Not measured against their figure on a real account.",
    "unit": "owner:4uo",
-   "status": "building"
+   "status": "building",
+   "needs": "owner",
+   "needsNote": [
+    "Real platform accounts and live acceptance (4uo)."
+   ]
   },
   {
    "id": "social-campaigns.lyfemarketing.experience",
@@ -570,7 +618,11 @@
    ],
    "gap": "Report has no ROI or attribution; no human call.",
    "unit": "owner:human-call",
-   "status": "building"
+   "status": "building",
+   "needs": "owner",
+   "needsNote": [
+    "Human call is an owner call; ROI report still to check."
+   ]
   },
   {
    "id": "social-campaigns.lyfemarketing.delivery",
@@ -596,7 +648,11 @@
    ],
    "gap": "Proven on fakes; real accounts wait for the owner.",
    "unit": "owner:4uo",
-   "status": "building"
+   "status": "building",
+   "needs": "owner",
+   "needsNote": [
+    "Real platform accounts and live acceptance (4uo)."
+   ]
   },
   {
    "id": "social-campaigns.lyfemarketing.price",
@@ -625,7 +681,11 @@
    ],
    "gap": "Price list not set (4ro): cannot compare.",
    "unit": "owner:4ro",
-   "status": "open"
+   "status": "open",
+   "needs": "owner",
+   "needsNote": [
+    "Price list not set (4ro); no price to compare."
+   ]
   },
   {
    "id": "social-campaigns.99dollarsocial.work",
@@ -657,7 +717,11 @@
    ],
    "gap": "No blind comparison made: judging is held (4sm).",
    "unit": "owner:4sm",
-   "status": "building"
+   "status": "building",
+   "needs": "judged",
+   "needsNote": [
+    "Blind side by side or live asks, held (4sm)."
+   ]
   },
   {
    "id": "social-campaigns.99dollarsocial.speed",
@@ -683,7 +747,11 @@
    ],
    "gap": "Not measured against their figure on a real account.",
    "unit": "owner:4uo",
-   "status": "building"
+   "status": "building",
+   "needs": "owner",
+   "needsNote": [
+    "Real platform accounts and live acceptance (4uo)."
+   ]
   },
   {
    "id": "social-campaigns.99dollarsocial.experience",
@@ -776,7 +844,11 @@
    ],
    "gap": "Report has no ROI or attribution; no human call.",
    "unit": "owner:human-call",
-   "status": "building"
+   "status": "building",
+   "needs": "owner",
+   "needsNote": [
+    "Human call is an owner call; ROI report still to check."
+   ]
   },
   {
    "id": "social-campaigns.99dollarsocial.delivery",
@@ -806,7 +878,11 @@
    ],
    "gap": "Proven on fakes; real accounts wait for the owner.",
    "unit": "owner:4uo",
-   "status": "building"
+   "status": "building",
+   "needs": "owner",
+   "needsNote": [
+    "Real platform accounts and live acceptance (4uo)."
+   ]
   },
   {
    "id": "social-campaigns.99dollarsocial.price",
@@ -835,7 +911,11 @@
    ],
    "gap": "Price list not set (4ro): cannot compare.",
    "unit": "owner:4ro",
-   "status": "open"
+   "status": "open",
+   "needs": "owner",
+   "needsNote": [
+    "Price list not set (4ro); no price to compare."
+   ]
   },
   {
    "id": "social-campaigns.superside.work",
@@ -865,7 +945,11 @@
    ],
    "gap": "No blind comparison made: judging is held (4sm).",
    "unit": "owner:4sm",
-   "status": "building"
+   "status": "building",
+   "needs": "judged",
+   "needsNote": [
+    "Blind side by side or live asks, held (4sm)."
+   ]
   },
   {
    "id": "social-campaigns.superside.speed",
@@ -893,7 +977,11 @@
    ],
    "gap": "Not measured against their figure on a real account.",
    "unit": "owner:4uo",
-   "status": "building"
+   "status": "building",
+   "needs": "owner",
+   "needsNote": [
+    "Real platform accounts and live acceptance (4uo)."
+   ]
   },
   {
    "id": "social-campaigns.superside.experience",
@@ -985,7 +1073,11 @@
    ],
    "gap": "Report has no ROI or attribution; no human call.",
    "unit": "owner:human-call",
-   "status": "building"
+   "status": "building",
+   "needs": "owner",
+   "needsNote": [
+    "Human call is an owner call; ROI report still to check."
+   ]
   },
   {
    "id": "social-campaigns.superside.delivery",
@@ -1013,7 +1105,11 @@
    ],
    "gap": "Proven on fakes; real accounts wait for the owner.",
    "unit": "owner:4uo",
-   "status": "building"
+   "status": "building",
+   "needs": "owner",
+   "needsNote": [
+    "Real platform accounts and live acceptance (4uo)."
+   ]
   },
   {
    "id": "social-campaigns.superside.price",
@@ -1042,7 +1138,11 @@
    ],
    "gap": "Price list not set (4ro): cannot compare.",
    "unit": "owner:4ro",
-   "status": "open"
+   "status": "open",
+   "needs": "owner",
+   "needsNote": [
+    "Price list not set (4ro); no price to compare."
+   ]
   },
   {
    "id": "social-campaigns.vaynermedia.work",
@@ -1072,7 +1172,11 @@
    ],
    "gap": "No blind comparison made: judging is held (4sm).",
    "unit": "owner:4sm",
-   "status": "building"
+   "status": "building",
+   "needs": "judged",
+   "needsNote": [
+    "Blind side by side or live asks, held (4sm)."
+   ]
   },
   {
    "id": "social-campaigns.vaynermedia.speed",
@@ -1097,7 +1201,11 @@
    ],
    "gap": "Not measured against their figure on a real account.",
    "unit": "owner:4uo",
-   "status": "building"
+   "status": "building",
+   "needs": "owner",
+   "needsNote": [
+    "Real platform accounts and live acceptance (4uo)."
+   ]
   },
   {
    "id": "social-campaigns.vaynermedia.experience",
@@ -1189,7 +1297,11 @@
    ],
    "gap": "Report has no ROI or attribution; no human call.",
    "unit": "owner:human-call",
-   "status": "building"
+   "status": "building",
+   "needs": "owner",
+   "needsNote": [
+    "Human call is an owner call; ROI report still to check."
+   ]
   },
   {
    "id": "social-campaigns.vaynermedia.delivery",
@@ -1214,7 +1326,11 @@
    ],
    "gap": "Proven on fakes; real accounts wait for the owner.",
    "unit": "owner:4uo",
-   "status": "building"
+   "status": "building",
+   "needs": "owner",
+   "needsNote": [
+    "Real platform accounts and live acceptance (4uo)."
+   ]
   },
   {
    "id": "social-campaigns.vaynermedia.price",
@@ -1241,7 +1357,11 @@
    ],
    "gap": "Price list not set (4ro): cannot compare.",
    "unit": "owner:4ro",
-   "status": "open"
+   "status": "open",
+   "needs": "owner",
+   "needsNote": [
+    "Price list not set (4ro); no price to compare."
+   ]
   },
   {
    "id": "social-campaigns.wearesocial.work",
@@ -1268,7 +1388,11 @@
    ],
    "gap": "No blind comparison made: judging is held (4sm).",
    "unit": "owner:4sm",
-   "status": "building"
+   "status": "building",
+   "needs": "judged",
+   "needsNote": [
+    "Blind side by side or live asks, held (4sm)."
+   ]
   },
   {
    "id": "social-campaigns.wearesocial.speed",
@@ -1293,7 +1417,11 @@
    ],
    "gap": "Not measured against their figure on a real account.",
    "unit": "owner:4uo",
-   "status": "building"
+   "status": "building",
+   "needs": "owner",
+   "needsNote": [
+    "Real platform accounts and live acceptance (4uo)."
+   ]
   },
   {
    "id": "social-campaigns.wearesocial.experience",
@@ -1382,7 +1510,11 @@
    ],
    "gap": "Report has no ROI or attribution; no human call.",
    "unit": "owner:human-call",
-   "status": "building"
+   "status": "building",
+   "needs": "owner",
+   "needsNote": [
+    "Human call is an owner call; ROI report still to check."
+   ]
   },
   {
    "id": "social-campaigns.wearesocial.delivery",
@@ -1407,7 +1539,11 @@
    ],
    "gap": "Proven on fakes; real accounts wait for the owner.",
    "unit": "owner:4uo",
-   "status": "building"
+   "status": "building",
+   "needs": "owner",
+   "needsNote": [
+    "Real platform accounts and live acceptance (4uo)."
+   ]
   },
   {
    "id": "social-campaigns.wearesocial.price",
@@ -1431,7 +1567,11 @@
    ],
    "gap": "Price list not set (4ro): cannot compare.",
    "unit": "owner:4ro",
-   "status": "open"
+   "status": "open",
+   "needs": "owner",
+   "needsNote": [
+    "Price list not set (4ro); no price to compare."
+   ]
   },
   {
    "id": "social-campaigns.jellyfish.work",
@@ -1461,7 +1601,11 @@
    ],
    "gap": "No blind comparison made: judging is held (4sm).",
    "unit": "owner:4sm",
-   "status": "building"
+   "status": "building",
+   "needs": "judged",
+   "needsNote": [
+    "Blind side by side or live asks, held (4sm)."
+   ]
   },
   {
    "id": "social-campaigns.jellyfish.speed",
@@ -1486,7 +1630,11 @@
    ],
    "gap": "Not measured against their figure on a real account.",
    "unit": "owner:4uo",
-   "status": "building"
+   "status": "building",
+   "needs": "owner",
+   "needsNote": [
+    "Real platform accounts and live acceptance (4uo)."
+   ]
   },
   {
    "id": "social-campaigns.jellyfish.experience",
@@ -1578,7 +1726,11 @@
    ],
    "gap": "Report has no ROI or attribution; no human call.",
    "unit": "owner:human-call",
-   "status": "building"
+   "status": "building",
+   "needs": "owner",
+   "needsNote": [
+    "Human call is an owner call; ROI report still to check."
+   ]
   },
   {
    "id": "social-campaigns.jellyfish.delivery",
@@ -1606,7 +1758,11 @@
    ],
    "gap": "Proven on fakes; real accounts wait for the owner.",
    "unit": "owner:4uo",
-   "status": "building"
+   "status": "building",
+   "needs": "owner",
+   "needsNote": [
+    "Real platform accounts and live acceptance (4uo)."
+   ]
   },
   {
    "id": "social-campaigns.jellyfish.price",
@@ -1630,7 +1786,11 @@
    ],
    "gap": "Price list not set (4ro): cannot compare.",
    "unit": "owner:4ro",
-   "status": "open"
+   "status": "open",
+   "needs": "owner",
+   "needsNote": [
+    "Price list not set (4ro); no price to compare."
+   ]
   },
   {
    "id": "social-campaigns.monks.work",
@@ -1657,7 +1817,11 @@
    ],
    "gap": "No blind comparison made: judging is held (4sm).",
    "unit": "owner:4sm",
-   "status": "building"
+   "status": "building",
+   "needs": "judged",
+   "needsNote": [
+    "Blind side by side or live asks, held (4sm)."
+   ]
   },
   {
    "id": "social-campaigns.monks.speed",
@@ -1682,7 +1846,11 @@
    ],
    "gap": "Not measured against their figure on a real account.",
    "unit": "owner:4uo",
-   "status": "building"
+   "status": "building",
+   "needs": "owner",
+   "needsNote": [
+    "Real platform accounts and live acceptance (4uo)."
+   ]
   },
   {
    "id": "social-campaigns.monks.experience",
@@ -1771,7 +1939,11 @@
    ],
    "gap": "Report has no ROI or attribution; no human call.",
    "unit": "owner:human-call",
-   "status": "building"
+   "status": "building",
+   "needs": "owner",
+   "needsNote": [
+    "Human call is an owner call; ROI report still to check."
+   ]
   },
   {
    "id": "social-campaigns.monks.delivery",
@@ -1796,7 +1968,11 @@
    ],
    "gap": "Proven on fakes; real accounts wait for the owner.",
    "unit": "owner:4uo",
-   "status": "building"
+   "status": "building",
+   "needs": "owner",
+   "needsNote": [
+    "Real platform accounts and live acceptance (4uo)."
+   ]
   },
   {
    "id": "social-campaigns.monks.price",
@@ -1820,7 +1996,11 @@
    ],
    "gap": "Price list not set (4ro): cannot compare.",
    "unit": "owner:4ro",
-   "status": "open"
+   "status": "open",
+   "needs": "owner",
+   "needsNote": [
+    "Price list not set (4ro); no price to compare."
+   ]
   },
   {
    "id": "social-campaigns.whalar.work",
@@ -1847,7 +2027,11 @@
    ],
    "gap": "No blind comparison made: judging is held (4sm).",
    "unit": "owner:4sm",
-   "status": "building"
+   "status": "building",
+   "needs": "judged",
+   "needsNote": [
+    "Blind side by side or live asks, held (4sm)."
+   ]
   },
   {
    "id": "social-campaigns.whalar.speed",
@@ -1872,7 +2056,11 @@
    ],
    "gap": "Not measured against their figure on a real account.",
    "unit": "owner:4uo",
-   "status": "building"
+   "status": "building",
+   "needs": "owner",
+   "needsNote": [
+    "Real platform accounts and live acceptance (4uo)."
+   ]
   },
   {
    "id": "social-campaigns.whalar.experience",
@@ -1964,7 +2152,11 @@
    ],
    "gap": "Report has no ROI or attribution; no human call.",
    "unit": "owner:human-call",
-   "status": "building"
+   "status": "building",
+   "needs": "owner",
+   "needsNote": [
+    "Human call is an owner call; ROI report still to check."
+   ]
   },
   {
    "id": "social-campaigns.whalar.delivery",
@@ -1989,7 +2181,11 @@
    ],
    "gap": "Proven on fakes; real accounts wait for the owner.",
    "unit": "owner:4uo",
-   "status": "building"
+   "status": "building",
+   "needs": "owner",
+   "needsNote": [
+    "Real platform accounts and live acceptance (4uo)."
+   ]
   },
   {
    "id": "social-campaigns.whalar.price",
@@ -2013,7 +2209,11 @@
    ],
    "gap": "Price list not set (4ro): cannot compare.",
    "unit": "owner:4ro",
-   "status": "open"
+   "status": "open",
+   "needs": "owner",
+   "needsNote": [
+    "Price list not set (4ro); no price to compare."
+   ]
   },
   {
    "id": "social-campaigns.viralnation.work",
@@ -2040,7 +2240,11 @@
    ],
    "gap": "No blind comparison made: judging is held (4sm).",
    "unit": "owner:4sm",
-   "status": "building"
+   "status": "building",
+   "needs": "judged",
+   "needsNote": [
+    "Blind side by side or live asks, held (4sm)."
+   ]
   },
   {
    "id": "social-campaigns.viralnation.speed",
@@ -2065,7 +2269,11 @@
    ],
    "gap": "Not measured against their figure on a real account.",
    "unit": "owner:4uo",
-   "status": "building"
+   "status": "building",
+   "needs": "owner",
+   "needsNote": [
+    "Real platform accounts and live acceptance (4uo)."
+   ]
   },
   {
    "id": "social-campaigns.viralnation.experience",
@@ -2157,7 +2365,11 @@
    ],
    "gap": "Report has no ROI or attribution; no human call.",
    "unit": "owner:human-call",
-   "status": "building"
+   "status": "building",
+   "needs": "owner",
+   "needsNote": [
+    "Human call is an owner call; ROI report still to check."
+   ]
   },
   {
    "id": "social-campaigns.viralnation.delivery",
@@ -2182,7 +2394,11 @@
    ],
    "gap": "Proven on fakes; real accounts wait for the owner.",
    "unit": "owner:4uo",
-   "status": "building"
+   "status": "building",
+   "needs": "owner",
+   "needsNote": [
+    "Real platform accounts and live acceptance (4uo)."
+   ]
   },
   {
    "id": "social-campaigns.viralnation.price",
@@ -2210,7 +2426,11 @@
    ],
    "gap": "Price list not set (4ro): cannot compare.",
    "unit": "owner:4ro",
-   "status": "open"
+   "status": "open",
+   "needs": "owner",
+   "needsNote": [
+    "Price list not set (4ro); no price to compare."
+   ]
   },
   {
    "id": "social-campaigns.ignitesocialmedia.work",
@@ -2238,7 +2458,11 @@
    ],
    "gap": "No blind comparison made: judging is held (4sm).",
    "unit": "owner:4sm",
-   "status": "building"
+   "status": "building",
+   "needs": "judged",
+   "needsNote": [
+    "Blind side by side or live asks, held (4sm)."
+   ]
   },
   {
    "id": "social-campaigns.ignitesocialmedia.speed",
@@ -2263,7 +2487,11 @@
    ],
    "gap": "Not measured against their figure on a real account.",
    "unit": "owner:4uo",
-   "status": "building"
+   "status": "building",
+   "needs": "owner",
+   "needsNote": [
+    "Real platform accounts and live acceptance (4uo)."
+   ]
   },
   {
    "id": "social-campaigns.ignitesocialmedia.experience",
@@ -2356,7 +2584,11 @@
    ],
    "gap": "Report has no ROI or attribution; no human call.",
    "unit": "owner:human-call",
-   "status": "building"
+   "status": "building",
+   "needs": "owner",
+   "needsNote": [
+    "Human call is an owner call; ROI report still to check."
+   ]
   },
   {
    "id": "social-campaigns.ignitesocialmedia.delivery",
@@ -2382,7 +2614,11 @@
    ],
    "gap": "Proven on fakes; real accounts wait for the owner.",
    "unit": "owner:4uo",
-   "status": "building"
+   "status": "building",
+   "needs": "owner",
+   "needsNote": [
+    "Real platform accounts and live acceptance (4uo)."
+   ]
   },
   {
    "id": "social-campaigns.ignitesocialmedia.price",
@@ -2409,7 +2645,11 @@
    ],
    "gap": "Price list not set (4ro): cannot compare.",
    "unit": "owner:4ro",
-   "status": "open"
+   "status": "open",
+   "needs": "owner",
+   "needsNote": [
+    "Price list not set (4ro); no price to compare."
+   ]
   },
   {
    "id": "social-campaigns.ogilvy.work",
@@ -2435,7 +2675,11 @@
    ],
    "gap": "No blind comparison made: judging is held (4sm).",
    "unit": "owner:4sm",
-   "status": "building"
+   "status": "building",
+   "needs": "judged",
+   "needsNote": [
+    "Blind side by side or live asks, held (4sm)."
+   ]
   },
   {
    "id": "social-campaigns.ogilvy.speed",
@@ -2459,7 +2703,11 @@
    ],
    "gap": "Not measured against their figure on a real account.",
    "unit": "owner:4uo",
-   "status": "building"
+   "status": "building",
+   "needs": "owner",
+   "needsNote": [
+    "Real platform accounts and live acceptance (4uo)."
+   ]
   },
   {
    "id": "social-campaigns.ogilvy.experience",
@@ -2545,7 +2793,11 @@
    ],
    "gap": "Report has no ROI or attribution; no human call.",
    "unit": "owner:human-call",
-   "status": "building"
+   "status": "building",
+   "needs": "owner",
+   "needsNote": [
+    "Human call is an owner call; ROI report still to check."
+   ]
   },
   {
    "id": "social-campaigns.ogilvy.delivery",
@@ -2569,7 +2821,11 @@
    ],
    "gap": "Proven on fakes; real accounts wait for the owner.",
    "unit": "owner:4uo",
-   "status": "building"
+   "status": "building",
+   "needs": "owner",
+   "needsNote": [
+    "Real platform accounts and live acceptance (4uo)."
+   ]
   },
   {
    "id": "social-campaigns.ogilvy.price",
@@ -2596,7 +2852,11 @@
    ],
    "gap": "Price list not set (4ro): cannot compare.",
    "unit": "owner:4ro",
-   "status": "open"
+   "status": "open",
+   "needs": "owner",
+   "needsNote": [
+    "Price list not set (4ro); no price to compare."
+   ]
   },
   {
    "id": "social-campaigns.edelman.work",
@@ -2623,7 +2883,11 @@
    ],
    "gap": "No blind comparison made: judging is held (4sm).",
    "unit": "owner:4sm",
-   "status": "building"
+   "status": "building",
+   "needs": "judged",
+   "needsNote": [
+    "Blind side by side or live asks, held (4sm)."
+   ]
   },
   {
    "id": "social-campaigns.edelman.speed",
@@ -2648,7 +2912,11 @@
    ],
    "gap": "Not measured against their figure on a real account.",
    "unit": "owner:4uo",
-   "status": "building"
+   "status": "building",
+   "needs": "owner",
+   "needsNote": [
+    "Real platform accounts and live acceptance (4uo)."
+   ]
   },
   {
    "id": "social-campaigns.edelman.experience",
@@ -2737,7 +3005,11 @@
    ],
    "gap": "Report has no ROI or attribution; no human call.",
    "unit": "owner:human-call",
-   "status": "building"
+   "status": "building",
+   "needs": "owner",
+   "needsNote": [
+    "Human call is an owner call; ROI report still to check."
+   ]
   },
   {
    "id": "social-campaigns.edelman.delivery",
@@ -2762,7 +3034,11 @@
    ],
    "gap": "Proven on fakes; real accounts wait for the owner.",
    "unit": "owner:4uo",
-   "status": "building"
+   "status": "building",
+   "needs": "owner",
+   "needsNote": [
+    "Real platform accounts and live acceptance (4uo)."
+   ]
   },
   {
    "id": "social-campaigns.edelman.price",
@@ -2786,7 +3062,11 @@
    ],
    "gap": "Price list not set (4ro): cannot compare.",
    "unit": "owner:4ro",
-   "status": "open"
+   "status": "open",
+   "needs": "owner",
+   "needsNote": [
+    "Price list not set (4ro); no price to compare."
+   ]
   },
   {
    "id": "social-campaigns.feedbird.cap-paid-campaigns",
@@ -2816,7 +3096,11 @@
     "service; the ad creative is the content unit's."
    ],
    "unit": "owner:4uo",
-   "status": "building"
+   "status": "building",
+   "needs": "owner",
+   "needsNote": [
+    "Real platform accounts and live acceptance (4uo)."
+   ]
   },
   {
    "id": "social-campaigns.lyfemarketing.cap-paid-campaigns",
@@ -2845,7 +3129,11 @@
     "service; the ad creative is the content unit's."
    ],
    "unit": "owner:4uo",
-   "status": "building"
+   "status": "building",
+   "needs": "owner",
+   "needsNote": [
+    "Real platform accounts and live acceptance (4uo)."
+   ]
   },
   {
    "id": "social-campaigns.99dollarsocial.cap-paid-campaigns",
@@ -2875,7 +3163,11 @@
     "service; the ad creative is the content unit's."
    ],
    "unit": "owner:4uo",
-   "status": "building"
+   "status": "building",
+   "needs": "owner",
+   "needsNote": [
+    "Real platform accounts and live acceptance (4uo)."
+   ]
   },
   {
    "id": "social-campaigns.superside.cap-paid-campaigns",
@@ -2904,7 +3196,11 @@
     "service; the ad creative is the content unit's."
    ],
    "unit": "owner:4uo",
-   "status": "building"
+   "status": "building",
+   "needs": "owner",
+   "needsNote": [
+    "Real platform accounts and live acceptance (4uo)."
+   ]
   },
   {
    "id": "social-campaigns.vaynermedia.cap-paid-campaigns",
@@ -2933,7 +3229,11 @@
     "service; the ad creative is the content unit's."
    ],
    "unit": "owner:4uo",
-   "status": "building"
+   "status": "building",
+   "needs": "owner",
+   "needsNote": [
+    "Real platform accounts and live acceptance (4uo)."
+   ]
   },
   {
    "id": "social-campaigns.jellyfish.cap-paid-campaigns",
@@ -2962,7 +3262,11 @@
     "service; the ad creative is the content unit's."
    ],
    "unit": "owner:4uo",
-   "status": "building"
+   "status": "building",
+   "needs": "owner",
+   "needsNote": [
+    "Real platform accounts and live acceptance (4uo)."
+   ]
   },
   {
    "id": "social-campaigns.monks.cap-paid-campaigns",
@@ -2991,7 +3295,11 @@
     "service; the ad creative is the content unit's."
    ],
    "unit": "owner:4uo",
-   "status": "building"
+   "status": "building",
+   "needs": "owner",
+   "needsNote": [
+    "Real platform accounts and live acceptance (4uo)."
+   ]
   },
   {
    "id": "social-campaigns.viralnation.cap-paid-campaigns",
@@ -3020,7 +3328,11 @@
     "service; the ad creative is the content unit's."
    ],
    "unit": "owner:4uo",
-   "status": "building"
+   "status": "building",
+   "needs": "owner",
+   "needsNote": [
+    "Real platform accounts and live acceptance (4uo)."
+   ]
   },
   {
    "id": "social-campaigns.ignitesocialmedia.cap-paid-campaigns",
@@ -3049,7 +3361,11 @@
     "service; the ad creative is the content unit's."
    ],
    "unit": "owner:4uo",
-   "status": "building"
+   "status": "building",
+   "needs": "owner",
+   "needsNote": [
+    "Real platform accounts and live acceptance (4uo)."
+   ]
   },
   {
    "id": "social-campaigns.ignitesocialmedia.cap-roi-attribution",
@@ -3693,7 +4009,11 @@
    "ours": "Not built; no follower-buying (never).",
    "gap": "Needs a lawful growth method, decided with the owner.",
    "unit": "owner:lawful-growth",
-   "status": "open"
+   "status": "open",
+   "needs": "owner",
+   "needsNote": [
+    "Needs a lawful growth method decided with the owner."
+   ]
   },
   {
    "id": "social-campaigns.jellyfish.cap-forecast",
@@ -3753,7 +4073,11 @@
     "enough."
    ],
    "unit": "parity-ads-live-shopping",
-   "status": "open"
+   "status": "open",
+   "needs": "owner",
+   "needsNote": [
+    "Scope call: run sheet or hosted show (lead)."
+   ]
   },
   {
    "id": "social-campaigns.ogilvy.cap-earned-pr",
@@ -3778,7 +4102,11 @@
     "scope and contact, no unit until then."
    ],
    "unit": "parity-earned-pr",
-   "status": "open"
+   "status": "open",
+   "needs": "owner",
+   "needsNote": [
+    "Contacts real press: owner call on scope."
+   ]
   }
  ]
 }

@@ -120,7 +120,7 @@ describe("the order on the host, end to end on fakes", () => {
       settings: h.queue.settings });
     expect(await round()).toBeGreaterThanOrEqual(1);
     expect(fake.posts.size).toBe(1);
-    const sent = fake.calls.find((c) => c.url.includes("/posts"))!
+    const sent = fake.calls.find((c) => c.url.endsWith("/posts"))!
       .body as { platforms: { accountId: string;
       platformOptions?: unknown }[] };
     expect(sent.platforms[0]!.accountId).toBe("ig1");

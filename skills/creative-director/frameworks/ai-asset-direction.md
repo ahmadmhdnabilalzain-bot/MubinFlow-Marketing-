@@ -25,7 +25,14 @@ request craft; a tool the app gives the agent is listed in `tools.md`).
 
 - **Nano Banana 3 through fal:** the only picture maker (4ud). Video
   makers are held (4pa, 4so). Ask for a rough or a mood frame; judge it
-  against the brief.
+  against the brief. Brief it like a photographer's job: subject,
+  setting, lens, light, HEX colours and a clean zone for words
+  [S17630] (official); approve one master, branch in one or two hops,
+  upscale last; words and Arabic are laid by the renderer (4qg).
+  Mockups: an evenly lit blank product shot plus the flat artwork,
+  wrapped with named surface physics [S17630] (official); the mark
+  stays the supplied file. Sets: see references-consistency.md.
+  The review checks are in `media-generation/judging.md`.
 - **Google (Gemini family):** picture and video generation and
   editing, and models that watch and listen to a finished film. Use
   the watching model to check a cut for picture and sound faults when

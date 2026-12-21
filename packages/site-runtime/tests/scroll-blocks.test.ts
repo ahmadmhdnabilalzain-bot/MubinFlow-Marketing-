@@ -24,6 +24,6 @@ describe("the scroll block descriptors", () => {
       expect(validateValue(d.props, { nope: 1 }), d.id).not.toEqual([]);
     }
     const marquee = SCROLL_BLOCKS.find((d) => d.id === "marquee")!;
-    expect(validateValue(marquee.props, { speed: 900 })).not.toEqual([]);
+    expect(validateValue(marquee.props, { speed: 90 })).not.toEqual([]);
   });
 });

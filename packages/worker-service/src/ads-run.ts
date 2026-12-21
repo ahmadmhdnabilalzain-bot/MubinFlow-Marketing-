@@ -34,7 +34,7 @@ export type RunState = {
   warned?: string; readAt?: string;
   /** Clicks and impressions by platform and Gulf day (the cost rule). */
   seen?: Partial<Record<AdsPlatform, Record<string, { clicks: number;
-    impressions: number }>>>;
+    impressions: number; plays3?: number; plays15?: number }>>>;
   paused: Partial<Record<AdsPlatform, { at: string; why: Why;
     spentAed: number; detail?: string }>>;
   /** Days a platform spent above its daily limit: noted, never raised. */
@@ -91,8 +91,12 @@ async function readInsights(c: Ctx, x: AdsPlatform, campaign: string,
     const v = await c.p.run.insights(c.client, c.order, x, campaign, d);
     if (!Number.isInteger(v.clicks) || v.clicks < 0
       || !Number.isInteger(v.impressions) || v.impressions < 0) return;
+    const plays = (n?: number) => Number.isInteger(n) && n! >= 0 ? n
+      : undefined;
     ((c.rs.seen ??= {})[x] ??= {})[d] = { clicks: v.clicks,
-      impressions: v.impressions };
+      impressions: v.impressions,
+      ...(plays(v.plays3) !== undefined ? { plays3: v.plays3! } : {}),
+      ...(plays(v.plays15) !== undefined ? { plays15: v.plays15! } : {}) };
   } catch { /* not read: the cost rule skips this day */ }
 }
 
