@@ -1,0 +1,101 @@
+FIX-COUNCIL-PAGES: does a council seat page what it already holds?
+
+FINDING: NO OVERLAP. The paging is the only way the seat gets the door's
+knowledge. Nothing was cut and no turn limit was changed.
+
+FROM THE CODE
+  floor-seats.ts marketingMeteredSeat: the door's knowledge is put into
+    the ask's `system` (knowledgeSystem = prefix + council system + tail).
+  council-member.ts ask: host(`${a.system}\n\n${data}`) serves exactly
+    that text through artifact_read, 20,000 characters a page.
+  runner.ts one(): the run's system is buildSystemPrompt(agent) only;
+    createRunner here gets sit() (sdkSession), not a doorSession, so the
+    door text is not added to the system prompt of the model call.
+  Real run, start event of the seat: system = 4,845 chars (the agent
+    file). The door text is in no system prompt of this path.
+
+FROM A REAL RUN (lab/w-council-pages/measure.mjs, website, strategist)
+  door prefix 407,684 chars, sha256 293bc9e95c407b72 (creative-director)
+  council system 1,406 chars; data 63,338 chars; packet 472,430 chars
+  -> 24 pages. The brainstorm prompt alone is 63,738 chars (4 pages).
+  Shared 200-char windows between packet-as-data and system prompt: 0.
+
+ONE WRONG SENTENCE (not changed: out of scope)
+  The seat's first message says the pool segments are "carried whole in
+  your system text, as the door packs it" (tools/lib/gen-loop-pool.mjs
+  openReal). On this path that is untrue: they are only in the pages.
+
+BEFORE (live, session seat, no API key, brainstorm, website, Sonnet;
+lab/w-council-pages/live.mjs; runner.ts one-line usage patch kept local,
+see FOUND below)
+  run  turns  outcome                 artifact_read  input tok  cost
+  1    12     ok                      6 of 24 pages  192,315    USD 0.28
+  2    30     limit: 30 turns         24             not filed  not filed
+  3    30     limit: 30 turns         24             not filed  not filed
+  run 1: cache read 130,816, write 61,489, first model event 6.0 s,
+  whole ask 24.2 s. Runs 2, 3: first event 6.0 s, 6.1 s; ended 29.1 s,
+  31.3 s; a failed run files no usage line.
+  So a seat that pages every page (24 calls + task_update + 4 reads of
+  the criteria files + the answer = 30 or more turns) stops on the limit.
+  Turns needed to read it all: about 32. The limit is 30. Not raised.
+
+TURN BUDGET NEEDED IF THE PAGING STAYS: 40 for brainstorm (30 now).
+
+AN OPTION, TRIED AND NOT KEPT (throwaway edit, reverted)
+  Put a.system (door text) in the model call's system prompt and serve
+  only `data` by artifact_read (4 pages). Prefix bytes identical, so the
+  per-seat sha256 is unchanged; maker, reviewer, judge still one hash.
+  run  turns  outcome  artifact_read  input tok  cache r / w   cost
+  1    9      ok       4 of 4         903,204    704,189/199,005 USD 0.88
+  2    9      ok       4 of 4         903,161    866,172/36,979  USD 0.25
+  first model event 6.4 s, 5.9 s; whole ask 21.1 s, 19.4 s.
+  Run 1 wrote the cache cold; run 2 read it. The seat fits its turn
+  limit, and the "carried in your system text" sentence becomes true.
+  Cost: more input tokens a turn (the 100k-token system is re-read each
+  turn), cheap only while the cache holds (4ut). It changes what the
+  model call receives, so it is the lead's decision, not a worker's.
+
+FOUND, NOT FIXED
+  packages/runner/src/runner.ts passes usage: end.usage (with
+  cacheWriteTokens) to the strict MarketingAgentRun: every real run is
+  refused. The live runs used a local one-line patch, not committed.
+
+SPEND: about USD 2.2 of the 5 allowed (five completed asks and two
+  stopped ones, the stopped ones estimated at USD 0.3 each).
+CHECKS: node tools/check-lines.mjs (run before the push).
+
+---------------------------------------------------------------------
+DECIDED BY THE LEAD: option taken (door text in the system prompt)
+
+CHANGE (packages/runner/src/council-member.ts)
+  seatSystem(held, agent): the ask's system (door text, council system,
+  pack list) goes first in the model call's system prompt, then the
+  agent file; the same bytes on every ask of the seat. host() serves
+  only the data. Every Claude seat path takes it (maker, reviewer, judge,
+  floor seats, refill rounds); bench and distinct are plain asks, unchanged.
+  Door prefix sha256 after the change: 293bc9e95c407b72, as before.
+  The "carried whole in your system text" sentence is now true.
+
+TESTS (packages/runner/tests/council-system-once.test.ts, 6)
+  Four fail before the change and pass after: door text in the system
+  prompt first; none of it through artifact_read; no byte span twice
+  (pages are exactly the data, once, in order; no 200-char window of
+  the door text in them); a website-sized ask (405,000 + 50,000 chars)
+  reads every page and ends within 30 turns (mocked model).
+  Two pass both ways: same system bytes every ask; one prefix sha256
+  for creative-director, marketing-strategist, web-developer (website).
+  runner vitest 273 pass, 1 skipped; tsc --noEmit clean; pool-cache
+  4 pass; check-lines ok.
+
+LIVE AFTER (brainstorm, website, Sonnet, session, no key). Both asks
+  found the cache warm (written by the experiment runs minutes before),
+  so no cold run was made again; the cold figure is experiment run 1.
+  ask   turns  in tok     cache read  cache write  USD    1st event  ask
+  warm  10     1,294,072  1,256,607   37,451       0.29   5.5 s      19.5 s
+  warm  10     1,102,567  1,065,208   37,347       0.27   6.1 s      20.9 s
+  cold (experiment run 1, same bytes): 9 turns, 903,204 in, cache
+    write 199,005, USD 0.88, 6.4 s, 21.1 s.
+  Both read all 4 pages of data. Before: 12 turns and USD 0.28 when the
+  seat skipped 18 of 24 pages; 30 turns and stopped when it read them.
+  Spend after the lead's go: about USD 0.6. Total of the unit: about
+  USD 2.8 of the 5 + 5 allowed.
