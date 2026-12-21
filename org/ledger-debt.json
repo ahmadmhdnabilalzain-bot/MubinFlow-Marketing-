@@ -879,9 +879,13 @@
   "id": "4sj",
   "grade": "missing",
   "unit": "acceptance",
-  "plan": "reports name the real-phone gap; WebKit and mobile Chromium runs",
+  "plan": [
+   "Profiles and gap line are tested. Still open: run the",
+   "browser checks under WebKit; it is not installed here."
+  ],
   "files": [
-   "org/ledger-map"
+   "org/device-profiles.json",
+   "tools/lib/device-profiles.mjs"
   ],
   "due": "2026-12-22",
   "added": "2026-12-20"

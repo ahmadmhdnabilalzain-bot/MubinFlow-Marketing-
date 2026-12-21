@@ -1748,9 +1748,12 @@
  {
   "id": "4sj",
   "class": "rule",
-  "grade": "missing",
-  "evidence": [],
-  "why": "owner: real-phone testing tool chosen later"
+  "grade": "partial",
+  "evidence": [
+   "tools/device-profiles.test.mjs: 4sj: the profiles are real",
+   "tools/device-profiles.test.mjs: planted 4sj: a report without the gap"
+  ],
+  "why": "profiles and gap line coded; a WebKit run needs the browser installed"
  },
  {
   "id": "4sk",
