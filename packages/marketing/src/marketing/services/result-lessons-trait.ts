@@ -41,6 +41,10 @@ export type TraitReading = {
   thin: string | null;
 };
 
+/** A rate (never money) to `d` places, as a number. */
+const roundTo = (x: number, d: number): number =>
+  Math.round(x * 10 ** d) / 10 ** d;
+
 export const medianOf = (xs: readonly number[]): number => {
   if (xs.length === 0) return 0;
   const s = [...xs].sort((a, b) => a - b);
@@ -88,7 +92,7 @@ function reading(channel: string, dimension: string, value: string,
     : lift > 0 && lift <= RESULT_LOSE_LIFT ? "lose" as const
       : "neutral" as const;
   return { channel, dimension, value, posts: g.length, impressions,
-    lift: Math.round(lift * 100) / 100, median, own, direction,
+    lift: roundTo(lift, 2), median, own, direction,
     season: seasonOfGroup(g), thin };
 }
 

@@ -69,7 +69,13 @@ export function attachResults(record, id, results) {
 
 const monthsBefore = (now, n) => {
   const d = new Date(`${now}T00:00:00Z`);
+  const day = d.getUTCDate();
+  d.setUTCDate(1);
   d.setUTCMonth(d.getUTCMonth() - n);
+  // a month-end stays in its month (31 March less a month is 28 February)
+  const last = new Date(Date.UTC(d.getUTCFullYear(), d.getUTCMonth() + 1, 0))
+    .getUTCDate();
+  d.setUTCDate(Math.min(day, last));
   return d.toISOString().slice(0, 10);
 };
 
