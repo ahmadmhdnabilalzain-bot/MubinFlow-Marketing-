@@ -45,6 +45,7 @@ export function factsOf(order) {
   return { client: order.names?.en ?? order.client,
     names: order.names, sector: order.sector,
     pages: pagesOf(intake), live: list(suite?.live),
+    stocked: list(brief?.offerAndSalesProcess?.heroStock).length > 0,
     notLive: [...list(suite?.next), ...list(suite?.coming)],
     offer: brief?.offerAndSalesProcess ?? null,
     offerWords: val(intake, 'offer'), action: val(intake, 'action'),
@@ -69,7 +70,7 @@ export function factsProblems(f) {
   const out = [];
   if (f.pages.length === 0) out.push('site-facts: no confirmed pages');
   if (!f.concept) out.push('site-facts: no picked concept');
-  if (f.live.length === 0) out.push('site-facts: no live product');
+  if (f.stocked && f.live.length === 0) out.push('site-facts: no live product');
   if (!f.action) out.push('site-facts: the brief holds no action');
   return out;
 }

@@ -52,7 +52,7 @@ export function websiteBrief(order, f) {
     role: 'Approves on the order page' };
   const body = { goals: goalsOf(f), pages: pageRows(f, cuts),
     audienceAndProof: { audiences: [{ who: fit(f.offer?.buyers
-      ?? 'Owners and managers of UAE businesses', 200),
+      ?? 'Not stated in the signed brief: the client says who', 200),
     need: fit(f.offerWords || f.sector, 300),
     device: 'Phone and desktop' }], proof: [] },
     languages: { languages: ['English', 'Modern Standard Arabic'],

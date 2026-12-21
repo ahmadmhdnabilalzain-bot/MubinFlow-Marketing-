@@ -120,7 +120,8 @@ test('facts and pages come from the signed intake', () => {
     'Home, About and Contact. Terms later.' } } }),
   ['Home', 'About', 'Contact']);
   assert.equal(slugOf('Insurance Brokers'), '/insurance-brokers');
-  assert.match(factsProblems({ ...FACTS, live: [] }).join(),
+  assert.match(factsProblems({ ...FACTS, live: [],
+    stocked: true }).join(),
     /no live product/);
 });
 

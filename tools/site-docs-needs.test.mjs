@@ -11,14 +11,15 @@ import path from 'node:path';
 import { MET_BY, agencySigned, metFromSources, recordMet,
   signedWithSources, unmetLines } from './lib/need-sources.mjs';
 
-const INTAKE = { floor: { domain: { value: 'example.test' },
+const INTAKE = { order: 'demo', signedBy: 'client-onboarding',
+  clientConfirmedAt: '2026-01-01', floor: { domain: { value: 'example.test' },
   enquiries: { value: 'A form' } }, deliverables: {
   confirmedAt: '2026-01-01', list: ['A website'] } };
 
 /** An order with every source standing, after `cut` removes one. */
 function orderWith(cut = () => {}) {
   const intake = structuredClone(INTAKE);
-  const order = { signed: ['client-brief'], businessRead:
+  const order = { orderId: 'demo', signed: ['client-brief'], businessRead:
     { file: 'read.md' }, ownerPick: { ids: ['card-1'] } };
   cut(order, intake);
   const file = path.join(fs.mkdtempSync(path.join(os.tmpdir(), 'met-')),

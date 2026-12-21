@@ -1,0 +1,146 @@
+// Independent review of W-SITE-DOCS: each test failed before its fix.
+// The Arabic gate stand-in answers as the real one does: one line per id.
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import fs from 'node:fs';
+import os from 'node:os';
+import path from 'node:path';
+import { websiteCopy } from './lib/site-copy-doc.mjs';
+import { websiteBrief } from './lib/site-brief-doc.mjs';
+import { arabicSheet } from './lib/site-sheet-doc.mjs';
+import { copyFaults } from './lib/site-copy-gates.mjs';
+import { factsProblems } from './lib/site-facts.mjs';
+import { metFromSources } from './lib/need-sources.mjs';
+
+const tmp = () => fs.mkdtempSync(path.join(os.tmpdir(), 'rsd-'));
+const many = (w, n = 45) => Array(n).fill(w).join(' ');
+const EN = (h) => `# ${h}\n\n${many('word')}\n\n## Part\n\n${many('word')}`;
+const AR = `# عنوان\n\n${many('كلمة')}\n\n## قسم\n\n${many('كلمة')}`;
+
+const FACTS = { client: 'Demo Clinic', sector: 'health',
+  pages: ['Home', 'Contact'], live: [], notLive: [], stocked: false,
+  offer: null, offerWords: 'A family clinic in Sharjah.',
+  action: 'Send the form', tools: 'One form.', launch: '', licence: '',
+  contact: 'A person', forbidden: [], lead: '', metric: '',
+  concept: { id: 'card-1', headline: { en: 'Care close to home',
+    ar: 'رعاية قريبة منكم' }, message: 'Care for families.',
+  centralIdea: 'Close.', layout: ['Hero'] } };
+const ORDER = { client: 'demo-clinic', payments: [], records: [] };
+
+const seat = ({ step, task }) => {
+  const home = task.startsWith('Page "Home"');
+  if (step.includes('-ar')) {
+    const ar = home ? AR.replace('عنوان', FACTS.concept.headline.ar) : AR;
+    return JSON.stringify({ arabic: ar, gloss: 'Gloss', ctaLabelAr: 'اسأل',
+      titleAr: 'عيادة', descriptionAr: 'وصف' });
+  }
+  const h = home ? FACTS.concept.headline.en : 'Contact';
+  const english = home ? EN(h).replace(/word/, FACTS.concept.message)
+    : EN(h);
+  return JSON.stringify({ heading: h, english, ctaLabel: 'Ask',
+    titleEn: 'Demo', descriptionEn: 'Demo page.' });
+};
+const ctxOf = (cacheDir, pageGate) => ({ cacheDir,
+  seat: async (s) => seat(s), pageGate });
+
+/** A gate that rewrites as the real writer does: one line for one id. */
+const rewriting = (seen) => async (lines) => {
+  seen.push(lines);
+  return { approved: true, lines: lines.map((l) => ({ ...l,
+    ar: l.ar.replaceAll('كلمة', 'لفظة').split('\n')[0] })) };
+};
+
+test('an Arabic gate rewrite keeps the page whole', async () => {
+  const seen = [];
+  const { document } = await websiteCopy(ORDER, FACTS,
+    ctxOf(tmp(), rewriting(seen)));
+  const ar = document.body.pages[1].arabic;
+  assert.ok(ar.startsWith('# عنوان\n\n'));
+  assert.match(ar, /\n\n## قسم\n\n/);
+  assert.match(ar, /لفظة/);
+  assert.ok(seen.flat().every((l) => !l.ar.includes('\n')));
+});
+
+test('a restart pays the Arabic gate nothing for passed pages', async () => {
+  const dir = tmp();
+  const pass = async (lines) => ({ approved: true, lines });
+  await assert.rejects(websiteCopy(ORDER, FACTS, ctxOf(dir,
+    async (lines, step) => (step === 'website-copy-contact'
+      ? { approved: false, heldBecause: 'held' } : pass(lines)))));
+  const steps = [];
+  await websiteCopy(ORDER, FACTS, ctxOf(dir, async (lines, step) => {
+    steps.push(step);
+    return pass(lines);
+  }));
+  assert.deepEqual(steps, ['website-copy-contact']);
+});
+
+test('the sheet and the copy share one paid headline check', async () => {
+  const facts = { ...FACTS, concept: { ...FACTS.concept,
+    headline: { en: FACTS.concept.headline.en, ar: '' } } };
+  const steps = [];
+  const ctx = { cacheDir: tmp(), seat: async (s) => (s.step === 'headline-ar'
+    ? JSON.stringify({ arabic: FACTS.concept.headline.ar }) : seat(s)),
+  pageGate: async (lines, step) => {
+    steps.push(step);
+    return { approved: true, lines };
+  } };
+  await arabicSheet(ORDER, facts, ctx);
+  await websiteCopy(ORDER, facts, ctx);
+  assert.equal(steps.filter((s) => s === 'headline-ar').length, 1);
+});
+
+test('invented claims and figures in Arabic are refused', () => {
+  for (const [text, fault] of [
+    ['نحن ممتثلون لكل اللوائح', /compliance/],
+    ['عيادة حاصلة على شهادة اعتماد', /compliance/],
+    ['السعر ٩٩ درهم', /price/],
+    ['خدمة ٥٠٠ عائلة', /figure 500/],
+    ['فروعنا في السعودية', /country/],
+    ['قريباً في عيادتنا', /later product/]]) {
+    const out = copyFaults({ arabic: text }, FACTS);
+    assert.match(out.map((f) => f.fault).join(' '), fault, text);
+  }
+  assert.deepEqual(copyFaults({ arabic: 'نعمل مع مصرف قريب منكم '
+    + 'ويعتمد الأهل على فريقنا' }, FACTS), []);
+});
+
+test('a page over the field size is refused, never cut', async () => {
+  const long = EN('Contact').replace(many('word'), many('wordier', 45))
+    + `\n\n## More\n\n${many('averyveryverylongword'.repeat(2), 45)}`;
+  const ctx = { ...ctxOf(tmp(), async (lines) => ({ approved: true,
+    lines })), seat: async (s) => (s.task.startsWith('Page "Contact"')
+    && s.step.includes('-en') ? JSON.stringify({ heading: 'Contact',
+      english: long, ctaLabel: 'Ask', titleEn: 'D', descriptionEn: 'D' })
+    : seat(s)) };
+  await assert.rejects(websiteCopy(ORDER, FACTS, ctx), /2000 characters/);
+});
+
+test('an order with no stocked products can still be written', () => {
+  assert.deepEqual(factsProblems(FACTS), []);
+  assert.match(factsProblems({ ...FACTS, stocked: true }).join(),
+    /no live product/);
+});
+
+test('the brief invents no audience and the sheet no suite', async () => {
+  const body = websiteBrief(ORDER, FACTS).document.body;
+  assert.doesNotMatch(body.audienceAndProof.audiences[0].who, /Owners/);
+  const sheet = await arabicSheet(ORDER, FACTS, ctxOf(tmp(),
+    async (lines) => ({ approved: true, lines })));
+  assert.doesNotMatch(JSON.stringify(sheet.document), /all-in-one/);
+});
+
+test("another order's or an unconfirmed intake meets no need", () => {
+  const good = { order: 'a', signedBy: 'x', clientConfirmedAt: '2026-01-01',
+    floor: { domain: { value: 'a.test' }, enquiries: { value: 'Form' } } };
+  const met = (intake) => {
+    const file = path.join(tmp(), 'intake.json');
+    fs.writeFileSync(file, JSON.stringify(intake));
+    return metFromSources({ orderId: 'a', intake: { file } },
+      ['access-checklist']).length;
+  };
+  assert.equal(met(good), 1);
+  assert.equal(met({ ...good, order: 'b' }), 0);
+  assert.equal(met({ ...good, clientConfirmedAt: '' }), 0);
+  assert.equal(met({ ...good, signedBy: undefined }), 0);
+});
