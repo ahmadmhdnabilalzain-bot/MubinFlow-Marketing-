@@ -116,12 +116,6 @@ import gSetupChoices from
   "../../../org/client-arabic/groups/setup-choices.json";
 import gExpectation from
   "../../../org/client-arabic/groups/expectation.json";
-import gOrderNotes from
-  "../../../org/client-arabic/groups/order-notes.json";
-import gLogoWatch from
-  "../../../org/client-arabic/groups/logo-watch.json";
-import gAdsRoi from
-  "../../../org/client-arabic/groups/ads-roi.json";
 import gSectors from
   "../../../org/client-arabic/groups/sectors.json";
 import gCities from
@@ -215,9 +209,6 @@ const FILES: Readonly<Record<string, File>> = {
   "services": gServices,
   "setup-choices": gSetupChoices,
   "expectation": gExpectation,
-  "order-notes": gOrderNotes,
-  "logo-watch": gLogoWatch,
-  "ads-roi": gAdsRoi,
   "sectors": gSectors,
   "cities": gCities,
   "occasions": gOccasions,
