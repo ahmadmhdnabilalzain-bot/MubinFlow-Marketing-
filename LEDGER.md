@@ -4168,3 +4168,12 @@ The owner's words are in
   This is the client's sign-off of the client brief for order
   mubinflow-ae-site; it is recorded in the order through the flow's
   typed sign-off, by the owner.
+- **4xp** (2026-12-21) Owner, on the website checklists: "yea motion
+  win. and yea only UAE. and tell me why no compliance? anything that
+  lowers the quality of website in terms of the visuals and its in the
+  checklist, always visuals win." Rule: where a checklist point would
+  lower a site's visual quality (motion, 3D, autoplay video, font or
+  DOM limits), the visuals win, built cheaply (late loading, a
+  reduced-motion version). Foreign-law points become UAE practice
+  (4fq). The no-compliance-claim rule stays: we build the practice but
+  never claim compliance; the lead explained why.

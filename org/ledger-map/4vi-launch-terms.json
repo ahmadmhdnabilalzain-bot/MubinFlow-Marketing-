@@ -542,5 +542,14 @@
    "tools/rules-4up.test.mjs"
   ],
   "why": "sign-off recorded in the order by W-OWN-SITE-3"
+ },
+ {
+  "id": "4xp",
+  "class": "rule",
+  "grade": "partial",
+  "evidence": [
+   "tools/rules-4up.test.mjs"
+  ],
+  "why": "visuals win over checklist points; W-WEB200 grades it"
  }
 ]
