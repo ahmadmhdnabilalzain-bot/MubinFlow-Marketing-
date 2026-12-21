@@ -4944,22 +4944,20 @@
     ]
    },
    "ours": [
-    "packages/shader-library/live/looks-video.ts (MP4 only, sizes",
-    "to 2160, 60 fps at most, 15 s at most)"
+    "Built as bake block scene-sequence (unit cap-scene-sequence)",
+    "and, for the client's own export, a choice in the order's intake",
+    "(format, width, frame rate) that the build bakes into",
+    "handoff/exports/ (MP4 or WebM, up to 3840 wide, up to 120 fps)."
    ],
    "gap": [
-    "Open, condition 3 of 4vy (the aspect is the technique):",
-    "scene-sequence is now placed by an order (w-cap-web-bake.txt,",
-    "order B) but as a page clip: MP4, 640 wide, 24 fps. The 4K,",
-    "WebM and 120 fps files of the package are not reachable from",
-    "an order, because a client page carries no clip of that",
-    "weight; a hand-off folder for them is not built."
+    "Closed 2026-12-21: a real order (bake-exports.txt) asked for",
+    "4K WebM at 120 fps; the build filed a 3840x2160, 120 fps, 204",
+    "frame VP9 file in its hand-off folder, ffprobe checked. The page",
+    "clip stays MP4, 640 wide, 24 fps. The look is not judged (4tr)."
    ],
    "unit": "cap-scene-sequence",
-   "status": "open",
-   "proof": [
-    "docs/plan/cap-map/web-a.md T05"
-   ]
+   "status": "closed-with-proof",
+   "proof": "docs/verification/bake-exports.txt"
   },
   {
    "id": "website.horizonx.capmap-t07",

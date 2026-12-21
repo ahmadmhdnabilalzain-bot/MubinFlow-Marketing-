@@ -10,6 +10,7 @@ import path from 'node:path';
 import { spawnSync } from 'node:child_process';
 import { register } from 'tsx/esm/api';
 import { plainOf } from './web-mounts.mjs';
+import { exportName, formatsOf } from './web-exports.mjs';
 
 const ROOT = path.resolve(path.dirname(new URL(import.meta.url).pathname),
   '..', '..');
@@ -32,8 +33,32 @@ export function clipOf(name, words, w, h) {
     + `mp4"><p>${esc(words)}</p></video>`;
 }
 
+/** The client's own export files of a sequence (the intake's `exports`
+ * choice): one per format, written to handoff/exports/ with the shots
+ * of the page clip. Every spec is checked before anything is drawn. */
+async function bakeExports({ e, spec, seq, src, source, dir, key }) {
+  const specs = formatsOf(e).map((format) => ({ ...spec, width: e.width,
+    fps: e.fps, format, crf: format === 'webm' ? 30 : 22 }));
+  const why = specs.flatMap((x) => seq.checkSpec(x, { hasLook: src.hasLook })
+    .reasons ?? []);
+  if (why.length) return { faults: [`scene-sequence: the export you asked `
+    + `for is refused: ${[...new Set(why)].join('; ')}`] };
+  fs.mkdirSync(path.join(dir, 'handoff/exports'), { recursive: true });
+  const out = [];
+  for (const x of specs) {
+    const rel = `handoff/exports/${exportName(key, e, x.format)}`;
+    const r = await seq.renderSequence(x, path.join(dir, rel), source,
+      { hasLook: src.hasLook });
+    const [w, h] = seq.sizeOf(x.width);
+    out.push({ file: rel, format: x.format, width: w, height: h,
+      fps: x.fps, frames: r.plan.totalFrames, seconds: r.plan.seconds,
+      bytes: fs.statSync(path.join(dir, rel)).size });
+  }
+  return { exports: out };
+}
+
 /** The scene-sequence bake: { html, video, files } or { faults }. */
-export async function bakeSequence({ props, m, dir }) {
+export async function bakeSequence({ props, m, dir, exports }) {
   const words = plainOf(m.inner);
   if (!words) return { faults: ['scene-sequence: the fallback needs the '
     + 'client\'s own caption'] };
@@ -59,8 +84,13 @@ export async function bakeSequence({ props, m, dir }) {
       source, { hasLook: src.hasLook });
     poster(path.join(dir, `${name}.mp4`), path.join(dir, `${name}.jpg`));
     const [w, h] = seq.sizeOf(props.width);
+    const more = exports ? await bakeExports({ e: exports, spec, seq, src,
+      source, dir, key: hash(JSON.stringify(spec)) }) : {};
+    if (more.faults) return more;
     return { html: clipOf(name, words, w, h), video: true,
-      files: [`${name}.mp4`, `${name}.jpg`], frames: r.plan.totalFrames };
+      files: [`${name}.mp4`, `${name}.jpg`,
+        ...(more.exports ?? []).map((x) => x.file)],
+      exports: more.exports, frames: r.plan.totalFrames };
   } finally { await close(); }
 }
 
