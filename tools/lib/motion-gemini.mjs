@@ -16,8 +16,8 @@ import { measureVideo } from './motion-measure.mjs';
 import { voiceOf } from './motion-voice.mjs';
 import { cutPart, mergeAnswers, planSegments } from './motion-segments.mjs';
 import {
-  hashOf, noteProblems, readNote, SECTIONS, SHEET, wordFloor, wordsOf,
-  writeNote,
+  hashOf, judgeText, MotionNoteGap, noteProblems, readNote, SECTIONS, SHEET,
+  wordFloor, wordsOf, writeNote,
 } from './motion-notes.mjs';
 
 export const MOTION_MODEL = 'gemini-3.8-flash';
@@ -264,4 +264,34 @@ export async function addVoice(file, { usage, root, voiceAsk }) {
   else delete note.arabicVoice;
   writeNote(note, root);
   return note;
+}
+
+/** The written description of a film a seat judges from (LEDGER 4or,
+ * 4os, 4vc): made by Gemini Flash once, kept beside the film as
+ * `<film>.description.txt` (the note itself under `root`, default the
+ * film's folder) and reused by every seat; a film that already has a
+ * valid note is never described again. Never frames: a film that falls
+ * short after its asks is a gap, thrown. Returns { text, note, made }. */
+export async function describeFilm(file, { usage, root, askFn, date,
+  withVoice = false } = {}) {
+  const dir = root ?? path.dirname(file);
+  const hash = hashOf(new Uint8Array(fs.readFileSync(file)));
+  let note = readNote(hash, dir);
+  const made = !note || note.sha256 !== hash
+    || noteProblems(note).length > 0;
+  if (made) {
+    const r = await describeVideo(file, { usage, root: dir, askFn,
+      withVoice, date: date ?? new Date().toISOString().slice(0, 10) });
+    if (!r.note) {
+      throw new MotionNoteGap(`${path.basename(file)}: the description `
+        + `fell short after ${r.asks} asks: ${(r.problems ?? []).join('; ')}`);
+    }
+    note = r.note;
+  }
+  const text = judgeText(path.basename(file), note);
+  const side = `${file}.description.txt`;
+  if (!fs.existsSync(side) || fs.readFileSync(side, 'utf8') !== text) {
+    fs.writeFileSync(side, text);
+  }
+  return { text, note, made, file: side };
 }

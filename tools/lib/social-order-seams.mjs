@@ -10,11 +10,12 @@ import { createHash } from 'node:crypto';
 import { approve } from './approval-run.mjs';
 import { loadApprovals } from './approvals.mjs';
 import { pictureOrStandIn, jobDir } from './social-pictures.mjs';
-import { REAL, factsOf, filesOf, isFilm, makeFilm, motionReasons,
-  sameMotion } from './social-film.mjs';
+import { REAL, filesOf, isFilm, makeFilm, motionReasons,
+  sameMotion, seatFacts } from './social-film.mjs';
 import { withUsage, writeCap } from './usage.mjs';
 import { gateClientText } from './owner-terms-gate.mjs';
 import { asImages, socialLook } from './seat-eyes.mjs';
+import { describeFilm, MOTION_ROLE } from './motion-gemini.mjs';
 import { contentZip } from '../../apps/web/src/server/content-zip.ts';
 // The job calls deliver only once the order is paid (never before).
 const afterPayment = true;
@@ -63,7 +64,7 @@ export function gateCopy(w) {
 
 export function socialSeams({ agents, briefOf, base, platform, job,
   jobsRoot, capUsd = 3, catalogue, motion = REAL,
-  pictures = pictureOrStandIn }) {
+  pictures = pictureOrStandIn, describe = describeFilm }) {
   const jobOf = typeof job === 'function' ? job : () => job;
   const door = async (step, role, c, o, fn) => {
     writeCap(jobDir(jobsRoot, jobOf(o)), capUsd);
@@ -138,11 +139,15 @@ export function socialSeams({ agents, briefOf, base, platform, job,
       const ask = async (i) => {
         if (i.kind === 'consult') return { stance: 'approve',
           reasons: [] };
-        // the seat sees the post's picture and, for a film, its contact
-        // sheet and three frames (fix-seat-sees)
-        const facts = factsOf(dir(c, o), film);
+        // the seat sees the post's picture; a film it judges from its
+        // written description (made once, reused) and the figures code
+        // measured, never frames (fix-seat-film, LEDGER 4or)
+        const facts = await seatFacts(dir(c, o), film, (file) => describe(
+          file, { usage: { job: jobOf(o), step: 'social-describe',
+            role: MOTION_ROLE, order: o, service: 'social-content',
+            root: jobsRoot } }));
         const pics = asImages(socialLook({ picture: path.join(dir(c, o),
-          `${p.id}.png`), film, facts, dir: dir(c, o) }));
+          `${p.id}.png`) }));
         const a = await door('social-seat', i.seat, c, o,
           () => agents.seat(b, cur, i.seat, facts, pics));
         if (!a.ok) reasons = a.reasons;
