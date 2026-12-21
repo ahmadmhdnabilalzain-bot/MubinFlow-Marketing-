@@ -16,7 +16,7 @@ patterns, checks and fixes are in the files named below.
   [camera moves by model](craft-camera-moves-by-model.md).
 - Lighting (CAM-LT-1 to 6): [light set-ups](craft-light-setups.md).
 - Continuity (CAM-CT-1 to 9):
-  [continuity across shots](craft-continuity-generated-shots.md).
+  [continuity across shots](craft-continuity.md).
 - Cutting rhythm (CAM-CR-1 to 10):
   [cutting rhythm](craft-cutting-rhythm.md).
 - Colour and looks (CAM-CL-1 to 8):

@@ -178,7 +178,7 @@ Frameworks:
   [shot size, lens](frameworks/craft-shot-size-and-lens.md),
   [camera moves](frameworks/craft-camera-moves-by-model.md),
   [light set-ups](frameworks/craft-light-setups.md),
-  [continuity](frameworks/craft-continuity-generated-shots.md),
+  [continuity](frameworks/craft-continuity.md),
   [cutting rhythm](frameworks/craft-cutting-rhythm.md),
   [colour, looks](frameworks/craft-colour-and-looks.md).
 - Recipes by model: [Happy Wan](frameworks/recipe-happy-wan.md),
