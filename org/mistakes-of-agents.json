@@ -773,6 +773,26 @@
     "file": "tools/browser-fn.test.mjs",
     "name": "am-38: a capture of a local page"
    }
+  },
+  {
+   "id": "am-39",
+   "seen": "2026-12-21",
+   "order": "mubinflow-ae-site",
+   "agent": "lead",
+   "what": [
+    "The website-concept gate checks the order's sector-pattern ",
+    "list, but the maker's task said only \"one of the order's list\" ",
+    "and never printed it, so the creative director invented a ",
+    "pattern name and five concepts were refused (4xt)."
+   ],
+   "fix": [
+    "tools/lib/order-context.mjs",
+    "tools/gate-lists-fed.test.mjs"
+   ],
+   "test": {
+    "file": "tools/gate-lists-fed.test.mjs",
+    "name": "am-39: the maker sees every sector pattern the gate checks"
+   }
   }
  ]
 }

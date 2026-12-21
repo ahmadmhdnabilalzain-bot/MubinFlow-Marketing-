@@ -37,8 +37,16 @@ export function repairNote(problem: string): string {
     ? " Read those files whole with `read` first." : "";
   const keys = /not the asked shape/.test(problem) ? " Keep every key of "
     + "every concept: none may be left out." : "";
+  const caps = [...problem.matchAll(/<=(\d+) characters/g)]
+    .map((m) => Number(m[1]));
+  const aim = caps.length > 0 ? ` Counting is hard: aim for about 70% of `
+    + `each limit (at most ${Math.floor(Math.min(...caps) * 0.7)} for the `
+    + "tightest) so it surely fits." : "";
+  const rule = /^rule breach by/.test(problem) ? " Restate that idea in "
+    + "your own words, positively; never copy the refused sentence." : "";
   return "REPAIR (the council's own note to you, an instruction): your "
-    + `last answer was refused: ${problem.slice(0, 400)}.${read}${keys} `
+    + `last answer was refused: ${problem.slice(0, 400)}.${read}${keys}`
+    + `${rule}${aim} `
     + "Fix exactly that and answer again with the whole JSON object.";
 }
 

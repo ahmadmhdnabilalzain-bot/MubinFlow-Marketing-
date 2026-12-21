@@ -170,8 +170,10 @@ const DISTINCT_ROUNDS = 3;
  * than five, a refill round asks for replacements (council-refill). */
 async function distinctFive(r: CouncilRun, i: MarketingCouncilInput,
   kept: MarketingBrandKept, ranked: ReturnType<typeof tally>, w: Work,
-  named?: string) {
+  named?: string, ownerJudged = false) {
   const kin = isFamily(i) ? i.family : undefined;
+  if (ownerJudged) return refilled({ r, i, kept, w, check: (x) =>
+    quorum(r, x) }, ranked, new Set<string>());
   const judge = judgeOf(r.members, named);
   if (!judge) stop("there is no member to judge distinctness");
   const banned = new Set<string>();
@@ -226,7 +228,8 @@ async function review(r: CouncilRun, i: MarketingCouncilInput,
   quorum(r, "round 3");
   const ranked = tally(w.drafts, w.reviews)
     .filter((x) => x.backers.length > 0);
-  const five = await distinctFive(r, i, kept, ranked, w, o.judge);
+  const five = await distinctFive(r, i, kept, ranked, w, o.judge,
+    o.ownerJudged === true);
   w.picks = five.map((f) => ({ draft: f.draft, backers: f.backers }));
   const bad = [...brandProblems(w.picks, kept),
     ...conceptProblems(councilConcepts(w.picks))];
@@ -258,14 +261,15 @@ function seatsOf(r: CouncilRun, w: Work) {
 }
 
 function record(r: CouncilRun, i: MarketingCouncilInput, w: Work,
-  why?: string) {
+  why?: string, ownerJudged = false) {
   const ms = Math.round(elapsed(r));
   const seats = seatsOf(r, w);
   const { refills, ...rest } = w;
   return MarketingCouncilRun.parse({ job: i.job, coreHash: i.core.hash,
     status: why === undefined ? "accepted" : "refused",
     ...(why === undefined ? {} : { refusedWhy: why.slice(0, 600) }),
-    seats, ...rest, ...(refills.length === 0 ? {} : { refills }),
+    seats, ...rest, ...(ownerJudged ? { ownerJudged } : {}),
+    ...(refills.length === 0 ? {} : { refills }),
     ...(r.repairs.length === 0 ? {} : { repairs: r.repairs }),
     ...(r.slips === 0 ? {} : { failureBudget: { limit:
       MARKETING_COUNCIL_FAILURES_MAX, used: r.slips,
@@ -296,8 +300,8 @@ export async function marketingRunCouncil(input: MarketingCouncilInput,
     await brainstorm(r, input, kept, w);
     await draft(r, input, kept, w);
     await review(r, input, kept, w, options);
-    await judge(r, input, w);
-    return record(r, input, w);
+    if (options.ownerJudged !== true) await judge(r, input, w);
+    return record(r, input, w, undefined, options.ownerJudged === true);
   } catch (e) {
     if (e instanceof Refused || e instanceof Hold) {
       return record(r, input, w, e.message);

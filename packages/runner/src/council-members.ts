@@ -40,6 +40,8 @@ function filed(m: MarketingCouncilMember, dir: string | undefined):
     ...(m.worstAskUsd === undefined ? {}
       : { worstAskUsd: (p: MarketingCouncilPhase, n: number) =>
           m.worstAskUsd!(p, n) }),
+    ...(m.renew === undefined ? {}
+      : { renew: () => filed(m.renew!(), dir) }),
     async ask(a) {
       const t0 = Date.now();
       try {

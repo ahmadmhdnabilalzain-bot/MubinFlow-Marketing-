@@ -11,6 +11,7 @@ import {
   citeProblems, conceptLoopProblems, conceptProblems,
   conceptReviewProblems, WRITTEN_MIN,
 } from './step-loop.mjs';
+import { ownerJudges } from './judge-by.mjs';
 import { benchProblems } from './concept-bench.mjs';
 import { readText } from './read-text.mjs';
 import { orderContext } from './order-context.mjs';
@@ -38,6 +39,11 @@ export function councilRunProblems(order, run, found) {
   if (!run) return [`${at}${found} is not a readable council run`];
   const out = [];
   if (run.status !== 'accepted') out.push(`${at}${found} is not accepted`);
+  if (run.ownerJudged === true && !ownerJudges(order)) {
+    out.push(`${at}${found} says the owner judged it, but this order is `
+      + 'not judged by its owner (4xe); the judge and the bench are '
+      + 'required');
+  }
   if (list(run.picks).length !== 5) {
     out.push(`${at}${found} does not hold five picks`);
   }
@@ -114,7 +120,8 @@ export function docProblems(body, order, suite) {
     ...conceptReviewProblems(body, order.job, true),
     ...signedProblems(body, order, suite), ...designProblems(approved),
     ...conceptCopyProblems(body, order.job),
-    ...benchProblems(body?.conceptReview?.bench, readText)];
+    ...(ownerJudges(order) ? []
+      : benchProblems(body?.conceptReview?.bench, readText))];
 }
 
 /** am-16: where exact product names and statuses come from. */
@@ -167,6 +174,28 @@ const KEEP_NOTE = 'Website concept task. The five landing concepts of '
   + 'idea. List every correction on the concept in `corrections`, each '
   + '{field, was, now, rule}; code returns the document if a changed '
   + 'field is not listed or an idea is not the concept\'s. '
+  + 'Whole offer (4xr): a home page presents every product the brief '
+  + 'lists. The headline, `centralIdea` and `message` speak for the '
+  + 'family, never for one product; a feature of one product (such as '
+  + 'reading documents) is never credited to all; each hero note and '
+  + 'proof line names the product it comes from; the first screen names '
+  + 'every coming-soon product or shows "+N coming soon". Every concept '
+  + 'carries every item the brief lists (4xs): a brief priority sets '
+  + 'emphasis, never scope; concepts differ by angle, look and '
+  + 'structure, never by leaving an item out. Each concept names its '
+  + '`angle` and the `sectorPattern` it builds on (one of the order\'s '
+  + 'list) and reads as the client\'s own business at first glance: a '
+  + 'metaphor that suggests another sector is refused (4xt). '
+  + 'Word check (4rb): code refuses copy that frames a thing as minor. '
+  + 'Do not use an adjective for little size, plainness or low price '
+  + 'straight after is, are, as, be or was, or straight before a noun '
+  + 'such as page, work, design, offer, suite or app; do not put just, '
+  + 'only, merely or simply before a or an; and write no line on what a '
+  + 'page or a client has no use for. Say compact, fine, restrained or a '
+  + 'plain positive statement, or give a size in px. Never say that '
+  + 'something "does" or "doesn\'t" "need" or "deserve" a thing: '
+  + 'for an absent feature (a preloader, a pop-up) write "no preloader; '
+  + 'the page opens at once", never a sentence about need. '
   + NAMES_NOTE + ' ' + SIGNED_NOTE + ' ' + DESIGN_NOTE + ' '
   + DISTINCT_NOTE;
 
@@ -199,7 +228,9 @@ export function conceptShared(kept, extra, review, brand, screens,
     + 'Write `theIdea` (what holds the five together and what the five '
     + 'are not), `business`, `lessonsShown` (empty if none) and nothing '
     + 'else: the site-wide sections come after the owner chooses. Our '
-    + 'own page copy never uses the word "AI".';
+    + 'own page copy leads with "smart"; the word "AI" appears only in a '
+    + 'sentence that says a product integrates with AI tools, and never '
+    + 'in a headline, `centralIdea`, `message` or `leadBelief` (4yb).';
 }
 
 const REVIEW_TASK = 'You are the creative director. Review the website '
@@ -216,7 +247,17 @@ const REVIEW_TASK = 'You are the creative director. Review the website '
   + 'maker can correct, and say which field to change. Judge every scope, '
   + 'action, page, footer and asset claim against the signed client '
   + 'brief, website study and business read in the order context below, '
-  + 'not from memory. Your reply starts with `VERDICT: approved` or '
+  + 'not from memory. Whole offer (4xr): send back any concept whose '
+  + 'headline, idea or message speaks for one product only, credits one '
+  + 'product\'s feature to the family, has hero notes or a proof line '
+  + 'from one product without naming it, or leaves a coming-soon product '
+  + 'off the first screen, leaves any brief item out (4xs), borrows a '
+  + 'metaphor from another sector or names no sector pattern (4xt). '
+  + 'Word check (4rb): your review is read by the '
+  + 'maker and screened by code like the concept; frame nothing as '
+  + 'minor, and never write that something "does" or "doesn\'t" '
+  + '"need" a thing: say "the council stands" or "no re-sit is asked". '
+  + 'Your reply starts with `VERDICT: approved` or '
   + '`VERDICT: changes-asked`, then your '
   + 'reasons.\n\n';
 
@@ -240,6 +281,7 @@ export function reviewTask(body, record, brand, tail = '', context = '',
 export function makerShared(shared, order, kept, extra, bench0, screens,
   distinct0, directions = '') {
   return `${shared}\n\n${orderContext(order)}\n\n${conceptShared(kept,
-    extra, reviewOf(bench0, distinct0), brandHeader(order), screens,
+    extra, ownerJudges(order) ? reviewOf() : reviewOf(bench0, distinct0),
+    brandHeader(order), screens,
     directions)}`;
 }

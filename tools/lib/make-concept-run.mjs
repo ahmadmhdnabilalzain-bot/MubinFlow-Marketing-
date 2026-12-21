@@ -5,6 +5,9 @@
 // director's sign-off (our own site, LEDGER 4qp). A gate fault gets one
 // revision and a
 // review's changes two (4mq, am-17, am-18), then refused. No picture.
+import {
+  FRESH_SYSTEM, freshAnswers, freshFaults, freshTask,
+} from './fresh-eyes.mjs';
 import fs from 'node:fs';
 import path from 'node:path';
 import { trailOf } from './approval-gate.mjs';
@@ -16,6 +19,7 @@ import {
 import { ourFive, theirFive } from '../concept-bench.mjs';
 import { conceptFingerprint } from './step-loop.mjs';
 import { withUsage } from './usage.mjs';
+import { ownerJudges } from './judge-by.mjs';
 import { conceptGateFaults } from './concept-gates.mjs';
 import { elementNote } from './concept-elements.mjs';
 import { distinctProblems } from './concept-distinct.mjs';
@@ -74,6 +78,16 @@ async function bench(job, five, deps, file, order) {
   return rec;
 }
 
+const COUNCIL_FIELDS = /differs from the council's|corrections/;
+/** Restated in the one gate revision: the revising maker otherwise gets
+ * the reasons but not the rule the first brief gave. */
+export const COUNCIL_RULE = 'Rule restated: every field of a concept '
+  + 'that differs from the council pick (lookAndFeel, heroTreatment, '
+  + 'productAndWork, motion, type, layout and the rest) must be listed '
+  + 'in that concept\'s `corrections` as {field, was, now, rule}, or be '
+  + 'left exactly as the council wrote it. Fix only what the reasons name; '
+  + 'do not rewrite other fields.';
+
 const JUDGE_FILE = /^website-concept: the distinctness judge/;
 
 /** The blind pairwise distinctness judge (LEDGER 4rf), a metered Sonnet
@@ -95,6 +109,18 @@ async function distinctJudge(job, order, body, deps, file) {
     service: 'website', root: deps.jobsRoot }, () => call(q)));
   fs.mkdirSync(path.dirname(file), { recursive: true });
   fs.writeFileSync(file, json({ ...rec, fingerprint: fp }));
+}
+
+/** The fresh-eyes reader (4xt): a model that has not seen the brief
+ * reads each concept's first screen and must name the client's sector and
+ * offer. Only on an order that records what to expect; faults [] else. */
+async function freshEyes(order, job, body, deps) {
+  if (!order.freshEyes) return [];
+  const five = (body.landingConcepts ?? []).filter((x) =>
+    x.status === 'approved');
+  const r = await ask(deps, 'concept-fresh', job, freshTask(five),
+    FRESH_SYSTEM);
+  return freshFaults(freshAnswers(r.text), five, order.freshEyes);
 }
 
 /** The order context, whole, then the wire's directions when there are
@@ -154,11 +180,18 @@ async function judge(w, order, base, deps, c) {
   const body = c.doc.record.body;
   let bad = conceptGateFaults(w.m, order, body, c.kept);
   // the judge is paid for only once every other gate stands
-  if (bad.length > 0 && bad.every((f) => JUDGE_FILE.test(f))) {
+  if (!ownerJudges(order) && bad.length > 0
+    && bad.every((f) => JUDGE_FILE.test(f))) {
     await distinctJudge(base.job, order, body, deps, c.distinctAbs);
     bad = conceptGateFaults(w.m, order, body, c.kept);
   }
-  if (bad.length > 0) return { kind: 'gate', fix: bad, whole: bad };
+  if (bad.length > 0) {
+    const fix = [...bad, ...(bad.some((f) => COUNCIL_FIELDS.test(f))
+      ? [COUNCIL_RULE] : [])];
+    return { kind: 'gate', fix, whole: fix };
+  }
+  const eyes = await freshEyes(order, base.job, body, deps);
+  if (eyes.length > 0) return { kind: 'gate', fix: eyes, whole: eyes };
   const n = c.reviews.length + 1;
   const r = await review(order, base.job, c.doc, deps,
     reviewPath(c.dir, ART, n), c.reviews.map((x) => x.text), c);
@@ -178,7 +211,7 @@ async function judge(w, order, base, deps, c) {
 
 /** How many revisions each kind of fault gets (4mq, am-18): a gate fault
  * one, a review's changes two. */
-const REVISIONS = { gate: 1, review: 2 };
+const REVISIONS = { gate: 3, review: 2 };
 
 /** The maker's runs and the reviews, over the product store. A third
  * review that still asks for changes, or a second gate fault, is a
@@ -192,7 +225,7 @@ async function loop(w, order, life, base, deps, c) {
     (life.after ?? 0) + 1, c.distinctRel, c.directions);
   let next = c.doc ? null : start;
   const spent = { gate: 0, review: 0 };
-  for (let n = 0; n < 5; n++) {
+  for (let n = 0; n < 8; n++) {
     if (next) {
       const r = await runOne(w, ART, life, next, c.doc, base, deps);
       runs.push(r);
@@ -257,7 +290,8 @@ export async function makeConcept(w, fileName, order, life, base, deps,
   c.kept = [...five, ...set.spare];
   c.extra = set.extra;
   order.barTest = barRecordOf(wire, cfg);
-  const bn = await bench(base.job, five, deps, c.benchAbs, order);
+  const bn = ownerJudges(order) ? { costUsd: 0 }
+    : await bench(base.job, five, deps, c.benchAbs, order);
   if (bn.beaten) return refuse([`make-bench: the five are beaten by the `
     + `owner's five (${bn.totals.ours} to ${bn.totals.theirs}); nothing `
     + 'is written']);

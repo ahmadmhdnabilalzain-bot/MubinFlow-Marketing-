@@ -50,8 +50,8 @@
   "client": "mubinflow-ae-site",
   "signed": [
     "assessment-website",
-    "council-record",
-    "client-brief"
+    "client-brief",
+    "council-record"
   ],
   "orderId": "mubinflow-ae-site",
   "payments": [],
@@ -169,23 +169,6 @@
       "verdict": "approved"
     },
     {
-      "artifact": "council-record",
-      "role": "creative-director",
-      "kind": "make",
-      "model": "claude-opus-5-5, claude-sonnet-5-5, claude-sonnet-5-5",
-      "round": 1,
-      "started": "2026-12-20T08:02:03.726+04:00",
-      "finished": "2026-12-20T08:03:46.622+04:00",
-      "files": [],
-      "findings": 0,
-      "points": [],
-      "returns": 0,
-      "decidedBy": null,
-      "done": true,
-      "costUsd": 1.3507233,
-      "orderFileVersion": 1
-    },
-    {
       "artifact": "client-brief",
       "role": "client-onboarding",
       "kind": "make",
@@ -241,6 +224,23 @@
       "returns": 0,
       "decidedBy": null,
       "costUsd": 0,
+      "orderFileVersion": 1
+    },
+    {
+      "artifact": "council-record",
+      "role": "creative-director",
+      "kind": "make",
+      "model": "claude-opus-5-5, claude-sonnet-5-5, claude-sonnet-5-5",
+      "round": 1,
+      "started": "2026-12-21T19:37:39.540+04:00",
+      "finished": "2026-12-21T19:39:31.873+04:00",
+      "files": [],
+      "findings": 0,
+      "points": [],
+      "returns": 0,
+      "decidedBy": null,
+      "done": true,
+      "costUsd": 3.702859,
       "orderFileVersion": 1
     }
   ],
@@ -337,6 +337,21 @@
       "version": 7,
       "doc": "jobs/mubinflow-ae-site/superseded/2026-12-20T07-23-13-076Z-client-brief.doc.json",
       "records": "jobs/mubinflow-ae-site/superseded/2026-12-20T07-23-13-076Z-client-brief.records.json"
+    },
+    {
+      "at": "2026-12-21T15:37:39.239Z",
+      "artifact": "council-record",
+      "why": "the council is run again after an amendment (4py)"
+    },
+    {
+      "at": "2026-12-21T15:37:39.239Z",
+      "artifact": "website-concept",
+      "why": "the council is run again after an amendment (4py)"
+    },
+    {
+      "at": "2026-12-21T15:37:39.239Z",
+      "artifact": "concept-preview",
+      "why": "the council is run again after an amendment (4py)"
     }
   ],
   "amendments": [
@@ -577,21 +592,103 @@
           "name": "The word AI: a product page may say AI (and its Arabic) only where it states that the product integrates with AI tools; everywhere else on the site the word is smart, and AI never describes our agency's own work to clients (LEDGER 4to, 4kl)"
         }
       ]
+    },
+    {
+      "date": "2026-12-21",
+      "by": "MubinFlow owner",
+      "said": "i have an idea. lets remove all coming soon products and keep only the live ones",
+      "changes": [
+        {
+          "kind": "product",
+          "action": "remove",
+          "name": "MubinFlow - Projects Management"
+        },
+        {
+          "kind": "product",
+          "action": "remove",
+          "name": "MubinFlow - Legal"
+        },
+        {
+          "kind": "product",
+          "action": "remove",
+          "name": "MubinFlow - F&B"
+        },
+        {
+          "kind": "product",
+          "action": "remove",
+          "name": "MubinFlow - Event Management"
+        },
+        {
+          "kind": "product",
+          "action": "remove",
+          "name": "MubinFlow - Facilities Management"
+        },
+        {
+          "kind": "product",
+          "action": "remove",
+          "name": "MubinFlow - Factories"
+        },
+        {
+          "kind": "brand",
+          "action": "change",
+          "name": "guidelines",
+          "to": "The site shows only the two live products, MubinFlow - Insurance Brokers and MubinFlow - Marketing. No roadmap, no coming-soon mark and no count of further products appears on any page, concept or picture (LEDGER 4ya)."
+        }
+      ]
+    },
+    {
+      "date": "2026-12-21",
+      "by": "MubinFlow owner",
+      "said": "think of it like how Odoo or other companies, they make modules for sales, for marketing ... For us, the difference is we actually expand it further ... It's an all-in-one solution for business sectors. This is basically what is MubinFlow. So when we say it's marketing, it basically covers everything related to marketing. When we say insurance brokers, it covers everything that any insurance broker would need. / we're aiming to be the strongest and most advanced software solution provider company in the region / AI ... we can avoid it with smart for the time being ... If it's mentioned in the right way, I don't mind ... But I don't want the emphasis to be just AI / they are not a rival ... Who would be a rival? Any big tech company that sells different solutions. (LEDGER 4yb)",
+      "changes": [
+        {
+          "kind": "service",
+          "action": "change",
+          "name": "What MubinFlow is (brand definition, sectorWords and competitive position)",
+          "to": "MubinFlow is an all-in-one business solution, built sector by sector. Where most business software sells separate modules (sales, marketing, accounts), each MubinFlow product is a complete system for one sector, covering everything a business in that sector needs. MubinFlow - Marketing covers everything a company's marketing needs; MubinFlow - Insurance Brokers covers everything an insurance brokerage needs."
+        },
+        {
+          "kind": "service",
+          "action": "change",
+          "name": "Actions: MubinFlow - Insurance Brokers goes to a contact form (demo or inquiry); MubinFlow - Marketing goes straight into the client app, where prices are seen; no prices appear anywhere on the site"
+        },
+        {
+          "kind": "page",
+          "action": "add",
+          "name": "Vision (a section of About): We aim to be the strongest and most advanced software solution provider in the region. It states an aim, never a claim of fact"
+        },
+        {
+          "kind": "service",
+          "action": "change",
+          "name": "Customers: UAE businesses of every company size; no wording that narrows MubinFlow to small businesses"
+        },
+        {
+          "kind": "service",
+          "action": "change",
+          "name": "The word AI (replaces Amendment 10): smart leads; AI appears only where it is accurate and in context, never in the headline idea or as the emphasis of a page or concept"
+        },
+        {
+          "kind": "service",
+          "action": "change",
+          "name": "Competitors for the creative director's sector study: horizonx.so is a benchmark for scrolling and UI only, not a rival; direct rivals are large multi-solution software companies: Odoo (named by the owner), and for the owner to confirm Zoho, Microsoft Dynamics 365 and Salesforce; rivals are never named on the site"
+        },
+        {
+          "kind": "service",
+          "action": "keep",
+          "name": "Look, tone, pages, Privacy, Terms and footer stay as they are"
+        }
+      ]
     }
   ],
   "spend": {
     "cap": "none",
     "until": "order-finished",
-    "by": "MubinFlow owner",
-    "said": "No cap. For anything till we finish.",
-    "date": "2026-12-19"
+    "by": "owner",
+    "said": "Remove the spending cap",
+    "date": "2026-12-21"
   },
   "ownerGo": false,
-  "councilAmendments": 2,
-  "councilRun": {
-    "file": "lab/w-site-mubinflow/redo/council/council-run.json",
-    "coreHash": "e58df725e85569b302e8c76a317663f77901481438fa120299eca185b9299f31"
-  },
+  "councilAmendments": 10,
   "readBack": {
     "status": "awaiting-client",
     "seat": "quality-reviewer",
@@ -791,11 +888,66 @@
       "decidedBy": "account-manager",
       "via": "make",
       "at": "2026-12-20T11:23:13.081+04:00"
+    },
+    {
+      "kind": "approval",
+      "artifact": "website-concept",
+      "seat": "creative-director",
+      "decidedBy": "creative-director",
+      "via": "make",
+      "at": "2026-12-21T18:09:11.239+04:00"
     }
   ],
   "standIn": {
     "file": "jobs/mubinflow-ae-site/docs/client-brief.json",
     "by": "lead"
   },
-  "judgeBy": "owner"
+  "judgeBy": "owner",
+  "barTest": {
+    "oursWins": null,
+    "rounds": 1,
+    "retried": false,
+    "path": "create-edit",
+    "reasons": [],
+    "narrow": [
+      4
+    ]
+  },
+  "productFeatures": {
+    "file": "jobs/mubinflow-ae-site/docs/product-features.json"
+  },
+  "sectorPatterns": {
+    "names": [
+      "suite-first",
+      "industry-led",
+      "product-catalogue",
+      "proof-wall",
+      "authority-badge",
+      "ai-front-door"
+    ],
+    "ledger": "4xt"
+  },
+  "freshEyes": {
+    "sector": [
+      "software",
+      "technology",
+      "tech",
+      "saas",
+      "it company",
+      "platform"
+    ],
+    "offer": [
+      "system",
+      "platform",
+      "software",
+      "products",
+      "apps",
+      "applications",
+      "suite"
+    ]
+  },
+  "councilRun": {
+    "file": "lab/w-site-mubinflow/council12/council-run.json",
+    "coreHash": "013ec4059d8c9ad1d6fba0ffb72508a5830d9663fd74339bc211ae3f15f628bf"
+  }
 }

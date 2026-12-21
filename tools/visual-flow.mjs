@@ -93,6 +93,7 @@
 //     client gets only the watermarked preview until the order is paid
 //     and approved; LEDGER 4mg: no picture is shown to the client or the
 //     owner before its concept passed the floor gate)
+import { withUsage } from './lib/usage.mjs';
 import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
@@ -116,6 +117,8 @@ import { holdProblems } from './lib/order-holds.mjs';
 import { payHolds } from './lib/pay-first.mjs';
 import { spendCommand } from './lib/spend-rule.mjs';
 import { standInCommand } from './lib/stand-in-command.mjs';
+import { ownerJudges } from './lib/judge-by.mjs';
+import { ownerPickCommand } from './lib/owner-pick.mjs';
 import { ownerAnswerCommand } from './lib/owner-answer-command.mjs';
 import {
   logo, motion, pick,
@@ -209,7 +212,7 @@ export function refusals(order, rec, doc, needs, producer, row) {
       suite: suiteRecordOf(order) }),
     ...citeProblems(doc?.body, order.signed),
     ...conceptReviewProblems(doc?.body, order.job));
-    if (order.job === 'agency-only') {
+    if (order.job === 'agency-only' && !ownerJudges(order)) {
       out.push(...benchProblems(doc?.body?.conceptReview?.bench, readText));
     }
   }
@@ -323,13 +326,18 @@ export async function main(argv) {
     && read(rec).kind === 'make';
   if (!makeRecord && !['init', 'paid', 'next', 'reintake', 'make',
     'signoff', 'amend', 'material', 'spend', 'stand-in', 'approve',
-    'owner-answer', ...CLIENT_TALK]
+    'owner-answer', 'owner-pick', ...CLIENT_TALK]
     .includes(cmd)) {
     // a hold is a refusal with its reason, never a throw: a job that
     // met it waits, it is not killed (WL-8)
     try {
-      await ensureReferences({ pack: ['creative-director'],
+      // the hold reads the order from the job's folder: name the job
+      const at = argv.indexOf('--job-number');
+      const job = at >= 0 ? argv[at + 1] : undefined;
+      const check = () => ensureReferences({ pack: ['creative-director'],
         guidelines: true, evidence: true });
+      await (job ? withUsage({ job, step: cmd, service: 'website',
+        root: process.env.MF_JOBS_ROOT }, check) : check());
     } catch (e) {
       console.log(`REFUSED held: ${cmd}: ${e.message}`);
       process.exitCode = 1;
@@ -361,6 +369,9 @@ export async function main(argv) {
   else if (cmd === 'spend') await spendCommand(file, opts, { read, write });
   else if (cmd === 'stand-in') {
     await standInCommand(file, opts, { read, write });
+  }
+  else if (cmd === 'owner-pick') {
+    await ownerPickCommand(file, rec, opts, { read, write });
   }
   else if (cmd === 'owner-answer') {
     await ownerAnswerCommand(file, { ...opts, answers: rec }, { read, write });

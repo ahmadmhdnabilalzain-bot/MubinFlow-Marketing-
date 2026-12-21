@@ -3,6 +3,7 @@
 // one product), UAE only, no compliance claim, no "AI" in page copy. These
 // are the only things checked on a concept's content before it is chosen;
 // build rules (a real screen, the swap test, stock looks) are not.
+import { aiFaults } from './ai-word.mjs';
 import { PRODUCTS } from '../../site-v2/src/content/products.js';
 import { SOURCE } from '../../site-v2/src/content/source.js';
 import { norm } from './concept-breadth.mjs';
@@ -174,7 +175,7 @@ const OUTSIDE = ['saudi', 'ksa', 'riyadh', 'jeddah', 'qatar', 'doha',
 const CLAIMS = new RegExp('\\b(certified|certification|compliant|'
   + 'compliance|accredited|approved by|regulator|regulated|guaranteed|'
   + 'iso \\d+|gdpr|best in|number one)\\b', 'i');
-const AI = /\bAI\b|artificial intelligence|machine learning/;
+const AI_PHRASE = /artificial intelligence|machine learning/;
 const COPY = ['headline', 'message', 'leadBelief', 'heroTreatment'];
 
 /** Why a concept's page copy breaks a fixed rule: another country, a
@@ -189,9 +190,10 @@ export function factProblems(c) {
     const claim = t.match(CLAIMS);
     if (claim) out.push(`concept ${c.id}: ${k} makes a claim `
       + `("${claim[0]}")`);
-    if (AI.test(t)) out.push(`concept ${c.id}: ${k} has "AI" in page copy`);
+    if (AI_PHRASE.test(t)) out.push(`concept ${c.id}: ${k} has "AI" in `
+      + 'page copy');
   }
-  return out;
+  return [...out, ...aiFaults(c, `concept ${c.id}`)];
 }
 
 /** Why a concept changes the client's brand (LEDGER 4lu): it carries

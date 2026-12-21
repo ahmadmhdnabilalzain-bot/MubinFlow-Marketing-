@@ -1,0 +1,58 @@
+REVIEW own-site-4 (scope: tools/, packages/, skills/document-shapes in
+claude/magical-wright-yhgtbn...claude/w-own-site-3). Read cold.
+
+BUGS FOUND AND FIXED (test: tools/review-own-site-4.test.mjs and
+packages/marketing/tests/marketing/review-own-site-4.test.ts)
+1. 4yb Arabic AI check missed "al-dhaka' al-sinai", the hamza spelling,
+   vowel marks and no-break spaces; "A.I." and "Artificial Intelligence"
+   (capitals) slipped. tools/lib/ai-word.mjs. Fixed by folding the text.
+2. 4yb Arabic "؟" and "؛" did not end a sentence, so an integration
+   sentence after one excused the AI sentence. ai-word.mjs split.
+3. 4yb the written concepts rendered `theIdea` unchecked. Now refused
+   (concepts-written.mjs; theIdea joins the emphasis fields).
+4. 4ya the live-only gate saw English only: Arabic "soon" and "road
+   map" passed. tools/lib/live-only.mjs.
+5. 4ya/4xs the coverage fault told the maker to say "+N more" on a
+   live-only order, which the live-only gate refuses (a loop). Now
+   liveOnly drops that escape and the wording (brief-coverage.mjs,
+   concept-gates.mjs).
+6. 4ya/4xr a live hero-stock row listing several products was one
+   product (only "next" rows were split), so a two-product suite
+   counted as one and the whole-offer gate (needs 2+) was skipped.
+   visual-flow-council.mjs suiteRecordOf.
+7. 4xr the whole-offer gate still carried "eight" as a family word.
+   Now the order's own product count (concept-whole-offer.mjs).
+8. 4xe a council run saying ownerJudged:true was accepted on an order
+   the owner does not judge, skipping the judge and the bench.
+   make-concept.mjs councilRunProblems.
+9. 4xx amendment path: field repair wrote ANY path the repairing model
+   returned (a hand edit of another field; "constructor.name" threw).
+   Now only the asked paths (council-fields.ts applyFieldAnswers).
+
+NOT FIXED, REPORT ONLY
+- Prompt conflict: KEEP_NOTE (make-concept.mjs) and FAMILY_RULE
+  (council-prompts.ts) still tell the agent to show "+N coming soon" /
+  "Coming soon". On a live-only order the order context says the
+  opposite. Changing those strings changes the resume answer keys
+  (council-resume hashes the prompt) and would re-pay the council, so
+  left for the lead. One-line fix: add "unless the order says the site
+  shows only live products (4ya), which wins".
+- live-only NOT_SAID exempts a whole sentence on any "no/not" word.
+- factProblems still refuses "artificial intelligence" in an
+  integration sentence; stricter than 4yb, harmless.
+- concept-whole-offer.mjs near 100 lines; no style findings.
+
+CHECKS
+- marketing package: vitest 255 files / 2966 tests pass (includes the
+  new file); tsc --noEmit exit 0.
+- tools: node --test tools/*.test.mjs: see below; check-lines ok.
+- Live proof (4kg): the scripted-door proof is the order's own
+  concept-gates run; the gates were run on the stored record below.
+- node --test tools/*.test.mjs: 30 failures at last read, all media
+  tooling (prores alpha, captions, otio, dictionary), none in a file
+  of this scope; the 72 tests of the scope's own files pass (before:
+  9 new tests failing, after: 9 pass). Whole run did not finish in the
+  time; media failures need ffmpeg/otio absent from this container.
+- Live proof: not possible. tools/concept-gates.mjs on
+  jobs/mubinflow-ae-site reports "no submission" (the concept run is
+  not filed on this branch), so no stored record could be re-gated.

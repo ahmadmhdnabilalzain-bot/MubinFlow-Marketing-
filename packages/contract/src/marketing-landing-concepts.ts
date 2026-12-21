@@ -119,6 +119,9 @@ export const MarketingWrittenConcept = MarketingLandingConcept.extend({
   fitBy: z.literal("creative-director"),
   /** Listed by the maker for each field it changed (am-14). */
   corrections: z.array(MarketingConceptCorrection).max(20).optional(),
+  /** The concept's angle, and the sector pattern it builds on (4xt). */
+  angle: marketingProse(300).optional(),
+  sectorPattern: marketingProse(120).optional(),
   /** How it differs from the other four (LEDGER 4rf). */
   distinct: MarketingConceptDistinct.optional(),
 });
