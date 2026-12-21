@@ -25,7 +25,7 @@ of `claude/keen-hawking-l3f8cw`). Older state is in
   FIX-STUDIO-RENDERED, w-arabic-move-1, 4, 5 (sectors held: clear
   word by word with reasons).
 - 03:50: accepted cap-web-adapt (loader-intro, keys-scroll closed).
-  W-CONCEPT-WIRE in (record: not done until its live run, after
+  W-CONCEPT-WIRE in the branch; open until its live run, after
   judging lifts). WebGL budget: detector misread fixed, stage pixel
   ratio capped at 2, lab/reach classed lab-capture (0 new bans).
   Under review on the integration branch (records follow their test

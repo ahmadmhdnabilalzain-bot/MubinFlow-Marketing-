@@ -23,3 +23,7 @@ confirmed request counts as one of the two rounds
 
 Close the row with proof only if all three hold. Branch
 `claude/cap-scene-chat`. Time limit 120 minutes.
+
+Report to the lead with send_message as the kickoff says: rows
+closed or open with the failing condition, proof files, checks run
+with results, and spend.
