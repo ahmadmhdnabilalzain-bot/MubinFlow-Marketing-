@@ -77,11 +77,14 @@ export async function openMakeHost(file, order) {
   const flagger = m.marketingFlagger({ ...ports,
     classifier: m.marketingScriptedClassifier(() => undefined) });
   // the gates `make` applies after a run, by artifact: the agent's
-  // `artifact_check` runs them on a draft (am-40); a step registers its own
+  // `artifact_check` runs them on a draft (am-40); a step registers its own.
+  // MAKE_TEST_UNCHECKED=1 (tests only) stands in a maker that never
+  // checks, to prove the host's own gates still judge what it files.
   const gates = new Map();
   const stepGates = (artifact, body) => gates.get(artifact)?.(body) ?? [];
   return { m, e, host, env, store: env.store, client, job, gates,
-    clock, tools: m.marketingToolHost(ports, flagger, { stepGates }),
+    clock, tools: m.marketingToolHost(ports, flagger, { stepGates,
+      checkFirst: process.env.MAKE_TEST_UNCHECKED !== '1' }),
     close: () => host.close() };
 }
 

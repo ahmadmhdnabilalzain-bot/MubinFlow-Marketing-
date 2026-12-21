@@ -7,7 +7,9 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
 import { register } from 'tsx/esm/api';
-import { replay } from './converge-replay.mjs';
+import {
+  FIXTURE, inFixture, replay, replayPatch,
+} from './converge-replay.mjs';
 import {
   gateBrief, gateFaults, gateLines, gatesOf, STEP_GATES,
 } from './lib/gate-rules.mjs';
@@ -98,3 +100,47 @@ test('am-40: the gates of a document tell all their faults in one pass',
     assert.ok(got.includes('an upload fault'));
     assert.ok(got.length >= 2, got.join(' | '));
   });
+
+test('4xx: attempt 12 is repaired by a two-field patch', async () => {
+  const r = await replayPatch();
+  assert.ok(r.before.length > 0, 'the whole check told its faults');
+  assert.deepEqual(r.patched, ['landingConcepts.3.headline',
+    'landingConcepts.4.headline']);
+  assert.ok(r.clean, r.faults.join(' | '));
+  assert.ok(r.patchBytes * 20 < r.wholeBytes, `${r.patchBytes} bytes`);
+});
+
+test('am-40: every list a gate checks is printed from the order',
+  async () => {
+    await inFixture(FIXTURE, ({ order: fixed }) => {
+      let seen = 0;
+      for (const [artifact, gates] of Object.entries(STEP_GATES)) {
+        for (const g of gates.filter((x) => x.lists)) {
+          for (const who of ['maker', 'reviewer']) {
+            const text = gateBrief(artifact, { order: fixed }, who);
+            for (const v of Object.values(g.lists({ order: fixed }))) {
+              for (const item of [v].flat().filter((x) => x !== undefined)) {
+                seen += 1;
+                assert.ok(text.includes(String(item)),
+                  `${g.id} ${who}: ${item}`);
+              }
+            }
+          }
+        }
+      }
+      assert.ok(seen > 0);
+    });
+  });
+
+test('the CLI keeps the five as make keeps them', async () => {
+  const { keptOf } = await import('./concept-gates.mjs');
+  const orderFile = 'jobs/mubinflow-ae-site/order.json';
+  await inFixture(FIXTURE, async ({ order, kept }) => {
+    const got = await keptOf(order, orderFile);
+    assert.deepEqual(got.kept.map((c) => c.headline),
+      kept.map((c) => c.headline));
+    const wire = JSON.parse(fs.readFileSync(
+      'jobs/mubinflow-ae-site/docs/website-concept-wire.json', 'utf8'));
+    assert.equal(got.kept[0].headline, wire.directions[0].headline);
+  });
+});

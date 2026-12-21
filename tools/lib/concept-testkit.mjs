@@ -224,7 +224,9 @@ export function scriptedAsk(verdicts = ['approved'], behind = false,
 /** A maker's session that submits `inputs` in turn, one for each run. */
 export function makerSession(call) {
   return session(async (r) => {
-    const out = (await r.dispatch('artifact_submit', call())).text;
+    const input = call();
+    await r.dispatch('artifact_check', input);
+    const out = (await r.dispatch('artifact_submit', input)).text;
     if (!/"ok":\s*true/.test(out)) throw new Error(`refused: ${out}`);
     r.emit({ kind: 'message', text: 'Submitted for review.' });
   });

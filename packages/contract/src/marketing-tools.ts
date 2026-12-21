@@ -169,6 +169,21 @@ export const MarketingArtifactCheckInput = z.strictObject({
 export type MarketingArtifactCheckInput =
   z.infer<typeof MarketingArtifactCheckInput>;
 
+/** A field-level repair of the draft last sent (4xx): only the faulted
+ * paths travel, and the host checks or submits the patched document. */
+export const MarketingArtifactPatchInput = z.strictObject({
+  client,
+  artifact: z.string().min(1).max(80),
+  patches: z.array(z.strictObject({
+    path: z.string().min(1).max(200),
+    value: z.unknown(),
+  })).min(1).max(60),
+  then: z.enum(["check", "submit"]),
+  as: SubmitAs,
+});
+export type MarketingArtifactPatchInput =
+  z.infer<typeof MarketingArtifactPatchInput>;
+
 /** The host records the calling agent's review of a version: points,
  * and the closing of its own earlier blocking points. The verdict
  * follows from them; one given must agree with them. */
@@ -341,6 +356,8 @@ export const MARKETING_TOOLS = {
   artifact_check: { input: MarketingArtifactCheckInput,
     description: "Dry run of `artifact_submit` (same input): all "
       + "faults; stores nothing." },
+  artifact_patch: { input: MarketingArtifactPatchInput,
+    description: "Repair fields of your last draft; then check or submit." },
   review_record: { input: MarketingReviewRecordInput,
     description: "Record your verdict on a version you review." },
   signoff_decide: { input: MarketingSignoffDecideInput,
