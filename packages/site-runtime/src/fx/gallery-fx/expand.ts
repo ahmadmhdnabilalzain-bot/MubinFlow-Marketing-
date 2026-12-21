@@ -68,7 +68,9 @@ export function mountExpand(root: HTMLElement, env: { reducedMotion: boolean },
     const fig = stage.querySelector("figure") as HTMLElement;
     const back = flipDelta(rectOf(source!), rectOf(fig));
     await play(fig, null, back);
-    stage.remove(); stage = null; busy = false;
+    busy = false;
+    if (!stage) return;   // disposed while it was closing
+    stage.remove(); stage = null;
     (root as HTMLElement & { inert: boolean }).inert = false;
     opener?.focus();
   };
@@ -84,13 +86,13 @@ export function mountExpand(root: HTMLElement, env: { reducedMotion: boolean },
       e.preventDefault(); stage.querySelector("button")!.focus();
     }
   };
-  reserve(root); markReady(root);
+  const unreserve = reserve(root); markReady(root);
   root.addEventListener("click", onClick);
   doc.addEventListener("keydown", onKey);
   return { open, close, isOpen: () => stage !== null, dispose() {
     root.removeEventListener("click", onClick);
     doc.removeEventListener("keydown", onKey);
-    stage?.remove(); stage = null; unmark(root);
+    stage?.remove(); stage = null; unmark(root); unreserve();
     (root as HTMLElement & { inert: boolean }).inert = false;
   } };
 }

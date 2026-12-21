@@ -1,7 +1,7 @@
 // Typewriter with a caret. Cadence is characters a second, with a
 // little jitter and a pause after punctuation. Cursive text is typed a
 // word at a time so a joined word never appears in a broken shape.
-import { cut, glyphCount, seeded } from "./units";
+import { cut, finiteOr, glyphCount, seeded } from "./units";
 import { run, type Clock, type Run, type RunEnv } from "./clock";
 
 export interface TypeOptions {
@@ -18,13 +18,14 @@ const STOPS = /[.,!?;:\u060c\u061b\u061f\u2026]$/;
 // End time in ms of each unit; entry k is when unit k is on screen.
 export function schedule(units: string[], o: TypeOptions = {}): number[] {
   const rng = seeded(o.seed ?? 1);
-  const per = 1000 / (o.cps ?? 18);
-  const jit = o.jitter ?? 0.35;
-  let t = o.delay ?? 0;
+  const cps = finiteOr(o.cps, 18);
+  const per = 1000 / (cps > 0 ? cps : 18);
+  const jit = Math.min(Math.max(finiteOr(o.jitter, 0.35), 0), 0.95);
+  let t = Math.max(finiteOr(o.delay, 0), 0);
   return units.map((u) => {
     const wobble = 1 + jit * (rng() * 2 - 1);
     t += glyphCount(u) * per * wobble;
-    if (STOPS.test(u)) t += o.pause ?? 220;
+    if (STOPS.test(u)) t += Math.max(finiteOr(o.pause, 220), 0);
     return t;
   });
 }
@@ -87,6 +88,7 @@ export function domTypeSink(el: HTMLElement, text: string): TypeSink {
   const caret = node(doc, "span", "tc-caret");
   const rest = node(doc, "span", "tc-rest");
   rest.style.visibility = "hidden";
+  const saved = Array.from(el.childNodes);
   el.textContent = "";
   el.append(typed, caret, rest);
   rest.textContent = text;
@@ -96,7 +98,7 @@ export function domTypeSink(el: HTMLElement, text: string): TypeSink {
       rest.textContent = r;
     },
     finish(final, hold) {
-      el.textContent = final;
+      el.replaceChildren(...saved);
       if (hold) el.append(node(doc, "span", "tc-caret"));
       if (had === null) el.removeAttribute("aria-label");
       else el.setAttribute("aria-label", had);

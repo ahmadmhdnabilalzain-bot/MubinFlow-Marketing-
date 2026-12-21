@@ -1,0 +1,55 @@
+Review of capc-text-glyph, capc-text-cycle, capc-text-marks,
+capc-text-swap, capc-text-gl, capc-site-utils (worker capc-text,
+branch claude/w-review-capc-text, 21 December 2026).
+Each fix below has a test that failed first, then passed.
+No paid call (no fal, no model): spend USD 0.00. Nothing judged (4tr).
+
+Fixed, with the test that proves it
+- text-glyph: a second glitch call on one line copied the first call's
+  layers into its own, so the words showed three times; draw-on revert
+  raised an unhandled rejection from its finished promise.
+- text-cycle: a NaN or infinite duration, a zero or NaN rate, or a
+  jitter above 1 made a run that never ended or a schedule that went
+  backwards; they now fall back to the defaults.
+- text-marks: mark boxes sat a border-width off on a bordered block
+  (measured against the border box, drawn in the padding box); word
+  focus on an empty block held a NaN position.
+- text-swap: the flap board took its direction from the page, so Latin
+  text on an Arabic page read backwards and Arabic words on a Latin page
+  read left to right; it now follows the phrase (an explicit rtl option
+  still wins). Showing an empty board threw.
+- text-gl: the plain text did not come back when the WebGL context was
+  lost or the box changed size (the words are clear while the picture
+  runs); a picture past the GPU texture limit drew nothing; a failed
+  warp build kept its context; a second mount on one line froze the
+  line's colour at clear; a bordered line was drawn at the border box
+  size, not the padding box; an empty or emoji ASCII ramp printed
+  "undefined" or half characters.
+- site-utils: the hide-on-scroll header never hid on a slow scroll and
+  overrode a header the stylesheet had fixed (and kept its inline
+  position after dispose); the progress bar did not fill from the right
+  on an Arabic page; the copy fallback took keyboard focus off the
+  share button; fast clicks opened several share sheets; shortcuts did
+  not fire on an Arabic keyboard layout, fired while typing inside a
+  shadow root or a custom search box or combobox; the squircle took its
+  size from a transformed box; zero steps or exponent made NaN points;
+  the exit prompt did not honour its own touch-screen rule.
+
+Live proofs re-run (all exit 0, filed outputs restored after):
+- text-glyph: layers, aria-hidden, fill and Arabic refusal identical;
+  dash offsets differ only by the animation time sampled.
+- text-cycle: 19 PASS, 0 FAIL (filed: 19).
+- text-marks: 4 marks, 0 page errors at 1440, 375 and reduced; widths
+  differ only by the sweep time sampled.
+- text-swap: 15 ok, 0 failed (filed: 15).
+- text-gl: mounted warp, assemble and ascii at 1440 and 375, none
+  under reduced motion, 0 errors; ink 54348 against 54331 filed
+  (assembled), warp rest 136490 same.
+- site-utils: run log identical to the filed one.
+
+Counts: the six units' folders 160 tests pass (11 files). Package
+packages/site-runtime: 1081 pass, 1 fail, 2 skipped; the one failure
+is tests/post-chain.test.ts, the known failure on the base. tsc
+--noEmit: tsconfig.json clean; tsconfig.node.json reports only
+tests/web-b-alpha-review.test.ts (51, 58), also on the base.
+check-lines ok. pool ingest-check ok.

@@ -19,7 +19,10 @@ export function squirclePoints(w: number, h: number,
   o: SquircleOptions = {}): [number, number][] {
   const r = Math.max(0, Math.min(o.radius ?? Math.min(w, h) * 0.28,
     w / 2, h / 2));
-  const c = corner(r, o.n ?? 4, o.steps ?? 12);
+  const n = Number.isFinite(o.n) ? Math.max(0.5, o.n!) : 4;
+  const steps = Number.isFinite(o.steps) ? Math.max(1, Math.floor(o.steps!))
+    : 12;
+  const c = corner(r, n, steps);
   const rev = [...c].reverse();
   return [
     ...c,
@@ -40,15 +43,16 @@ export interface Squircle { dispose: () => void }
 
 export function mountSquircle(el: HTMLElement,
   o: SquircleOptions = {}): Squircle {
+  const was = el.style.clipPath;
+  // The box's own layout size: a transform (an entrance scale, a hover
+  // lift) must not change the shape that is cut.
   const apply = (): void => {
-    const r = el.getBoundingClientRect();
-    if (r.width > 0 && r.height > 0) {
-      el.style.clipPath = squirclePath(r.width, r.height, o);
-    }
+    const w = el.offsetWidth, h = el.offsetHeight;
+    if (w > 0 && h > 0) el.style.clipPath = squirclePath(w, h, o);
   };
   apply();
   const ro = typeof ResizeObserver === "undefined" ? null :
     new ResizeObserver(apply);
   ro?.observe(el);
-  return { dispose: () => { ro?.disconnect(); el.style.clipPath = ""; } };
+  return { dispose: () => { ro?.disconnect(); el.style.clipPath = was; } };
 }

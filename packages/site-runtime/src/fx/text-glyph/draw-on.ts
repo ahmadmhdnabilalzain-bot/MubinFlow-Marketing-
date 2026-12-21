@@ -42,7 +42,8 @@ export function drawOn(path: SVGGeometryElement, o: DrawOnOptions = {}):
   const fillIn = path.animate([{ fill: "transparent" }, { fill }],
     { duration: (o.fillSeconds ?? 0.6) * 1000, fill: "forwards",
       delay: (o.seconds ?? 1.6) * 1000 });
-  const finished = fillIn.finished.then(() => undefined);
+  // A cancelled run (revert) settles quietly instead of rejecting.
+  const finished = fillIn.finished.then(() => undefined, () => undefined);
   return { length, animations: [draw, fillIn], finished,
     revert: () => { draw.cancel(); fillIn.cancel(); restore(path, saved); } };
 }

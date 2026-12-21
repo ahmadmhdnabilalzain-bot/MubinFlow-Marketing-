@@ -6,13 +6,11 @@
 // filed (see the verification file). Then the page is opened in
 // headless Chromium and measured. Run:
 //   node --import tsx tools/web-assemble-live.mjs <out-dir> [--stub]
-import './lib/gate-testkit.mjs';
 import fs from 'node:fs';
 import path from 'node:path';
 import { claudeAsk } from './lib/claude-ask.mjs';
 import { makersFor } from './lib/website-makers.mjs';
 import { websiteOrderPort } from './lib/website-order-port.mjs';
-import { poolBlocks } from './lib/web-pool-summary.mjs';
 import { config as loopOf, stepAsk } from './lib/gen-loop-testkit.mjs';
 import { seedOrder, standInPicture, STAND_IN }
   from './live/web-assemble/seed.mjs';
@@ -32,7 +30,7 @@ const draft = stub ? (await import('./live/web-assemble/stub.mjs')).draft
   : claudeAsk;
 const makers = makersFor({ live: true, ask: stepAsk(draft),
   loop: loopOf(false), jobsRoot: path.join(out, 'jobs'),
-  blocks: poolBlocks(), assets: [picture], origin: STAND_IN.origin,
+  assets: [picture], origin: STAND_IN.origin,
   now: '2026-12-21' });
 const port = websiteOrderPort(STAND_IN.client, { [STAND_IN.client]: file },
   flow, false, makers);

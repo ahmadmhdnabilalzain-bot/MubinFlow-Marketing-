@@ -27,7 +27,40 @@ Props (JSON):
 - `damping` (number, default `0.98`): Speed kept each step. values: 0.5 to
   1
 
+## cursor-image
+
+The mount's own pictures follow the pointer as a trail, or one picture
+is burnt through to colour where the pointer passes.
+
+**Package:** `@payroll/marketing-site-runtime`, `mountImageTrail`
+(mount)
+**Needs:** picture
+**Budget:** 4500 bytes gzip, 16 ms a frame
+**Reduced motion:** No trail; the burn-through shows the colour
+picture.
+**Right to left:** yes; No text; pointer effects are symmetric.
+**No-script fallback:** The mount's <img> files, shown as they are.
+
+Props (JSON):
+
+- `mode` (string, default `trail`): Trail or burn-through. values: trail,
+  burn
+- `size` (integer, default `150`): Trail picture edge in px. values: 60 to
+  300
+- `life` (integer, default `900`): How long a trail picture lives, ms.
+  values: 300 to 3000
+- `cap` (integer, default `12`): Most trail pictures alive at once.
+  values: 1 to 12
+- `veil` (string, default `halftone`): The burn-through's screen. values:
+  halftone, dither
+- `cell` (integer, default `6`): Burn screen cell in px. values: 2 to 24
+- `radius` (integer, default `70`): Burn radius in px. values: 20 to 200
+
 ## depth-relight
+
+**Not on client pages:** a parallax effect (parallax,
+docs/standards/ui-bans-2.md). The assembler refuses this block; do not
+place it.
 
 Gives a flat photo depth: pointer parallax, point and window light and
 shadows cast from a depth map.
@@ -55,6 +88,33 @@ Props (JSON):
   to 1
 - `soft` (number, default `0.5`): Softness of a shadow edge. values: 0 to
   1
+
+## gallery-fx
+
+A gallery from the mount's own children: a masonry that reflows,
+pictures that open large, or accordion panels.
+
+**Package:** `@payroll/marketing-site-runtime`, `mountGalleryFx`
+(mount)
+**Needs:** picture
+**Budget:** 3500 bytes gzip
+**Reduced motion:** Items sit in place; nothing slides or grows.
+**Right to left:** yes; The first column and arrows follow dir.
+**No-script fallback:** The children as a plain list; the pictures
+show.
+
+Props (JSON):
+
+- `mode` (string, default `masonry`): Which gallery. values: masonry,
+  expand, panels
+- `gap` (integer, default `12`): Space between items in px. values: 0 to
+  64
+- `minColumn` (integer, default `220`): Narrowest column in px. values:
+  120 to 600
+- `maxColumns` (integer, default `4`): Most columns. values: 1 to 6
+- `duration` (integer, default `320`): Open and close time, ms. values:
+  100 to 1200
+- `single` (boolean, default `true`): Panels: only one open at a time
 
 ## mockup-screen-clip
 

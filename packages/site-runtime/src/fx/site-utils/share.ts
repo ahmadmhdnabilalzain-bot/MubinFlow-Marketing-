@@ -25,12 +25,17 @@ export function shareEnvOf(win: Window): ShareEnv {
     writeText: n.clipboard?.writeText ? (t) => n.clipboard.writeText(t) :
       undefined,
     execCopy: (t) => {
+      // Selecting the copy takes the focus; give it back afterwards so
+      // a keyboard visitor stays on the button they pressed.
+      const prev = doc.activeElement as HTMLElement | null;
       const a = doc.createElement("textarea");
       a.value = t; a.setAttribute("readonly", "");
       a.style.cssText = "position:fixed;opacity:0;top:0";
       doc.body.append(a); a.select();
       try { return doc.execCommand("copy"); }
-      catch { return false; } finally { a.remove(); }
+      catch { return false; } finally {
+        a.remove(); prev?.focus?.({ preventScroll: true });
+      }
     },
   };
 }
@@ -56,10 +61,15 @@ export interface ShareButton { dispose: () => void }
 export function mountShare(button: HTMLElement, data: () => ShareData,
   onResult?: (r: ShareResult) => void): ShareButton {
   const win = button.ownerDocument.defaultView!;
+  // One sheet at a time: a second click while one is open would be
+  // refused by the browser and fall through to a surprise copy.
+  let busy = false;
   const run = (): void => {
+    if (busy) return;
+    busy = true;
     void shareLink(data(), shareEnvOf(win)).then((r) => {
       button.dataset["shareResult"] = r; onResult?.(r);
-    });
+    }).finally(() => { busy = false; });
   };
   button.addEventListener("click", run);
   return { dispose: () => button.removeEventListener("click", run) };

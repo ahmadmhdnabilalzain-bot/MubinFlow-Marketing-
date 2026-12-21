@@ -100,29 +100,39 @@ function run(el: HTMLElement, canvas: HTMLCanvasElement,
     canvas.width = s.w * dpr; canvas.height = s.h * dpr;
     canvas.style.cssText = "width:100%;height:100%;display:block";
     g.setTransform(dpr, 0, 0, dpr, 0, 0); };
+  const doc = el.ownerDocument;
+  const shown = () => st.visible && !doc.hidden;
+  // Off screen or in a hidden tab no frame is asked for at all; the
+  // observers and the tab's visibility call `kick` to start again.
   const tick = (now: number) => {
-    if (st.gone) return;
+    st.raf = 0;
+    if (st.gone || !shown()) return;
     if (!st.t0) st.t0 = now;
-    if (st.visible && !el.ownerDocument.hidden) {
-      const box = size();
-      const ms = now - st.t0;
-      st.view = viewAt(cameraOf(o), box, ms);
-      paint(g, box, st.view, paintOf(o), ms);
-      st.frames++;
-      el.dataset.frames = String(st.frames);
-    }
+    const box = size();
+    const ms = now - st.t0;
+    st.view = viewAt(cameraOf(o), box, ms);
+    paint(g, box, st.view, paintOf(o), ms);
+    st.frames++;
+    el.dataset.frames = String(st.frames);
     st.raf = requestAnimationFrame(tick);
+  };
+  const kick = () => {
+    if (!st.gone && !st.raf && shown()) st.raf = requestAnimationFrame(tick);
   };
   fit();
   el.replaceChildren(canvas);
-  const ro = new ResizeObserver(fit);
-  ro.observe(el);
-  const io = new IntersectionObserver((e) => {
-    st.visible = e.some((x) => x.isIntersecting); });
-  io.observe(el);
-  st.raf = requestAnimationFrame(tick);
+  const ro = typeof ResizeObserver === "undefined" ? null :
+    new ResizeObserver(fit);
+  ro?.observe(el);
+  const io = typeof IntersectionObserver === "undefined" ? null :
+    new IntersectionObserver((e) => {
+      st.visible = e.some((x) => x.isIntersecting); kick(); });
+  io?.observe(el);
+  doc.addEventListener("visibilitychange", kick);
+  kick();
   return { form: () => "globe", reason: () => choice.reason,
     frames: () => st.frames, view: () => st.view,
     dispose: () => { st.gone = true; cancelAnimationFrame(st.raf);
-      ro.disconnect(); io.disconnect(); } };
+      doc.removeEventListener("visibilitychange", kick);
+      ro?.disconnect(); io?.disconnect(); } };
 }

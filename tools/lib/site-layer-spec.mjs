@@ -42,7 +42,8 @@ export function specFromPage(order, html, deps = {}) {
     : decode(/\balt="([^"]*)"/i.exec(img)?.[1] ?? '');
   // a Q and A the page shows (a <details> list, as the accordion block
   // writes it) is also told to the search engines as FAQPage
-  const faq = faqOf(html).map((f) => [decode(f.q), decode(f.a)]);
+  const faq = faqOf(html).map((f) => [decode(f.q), decode(f.a)])
+    .filter(([q, a]) => q && a);
   const name = deps.name ?? order.brand?.name ?? order.client ?? title;
   const now = deps.now ?? new Date().toISOString().slice(0, 10);
   return { spec: { origin, now, name, brand: name,

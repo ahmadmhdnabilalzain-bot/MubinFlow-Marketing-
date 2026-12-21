@@ -98,6 +98,10 @@ const head = (html, add) => html.replace(/<\/head>/i, `${add}\n</head>`);
 export async function assemble(html, ctx) {
   const lim = { ...LIMITS, ...ctx.limits };
   const cat = catalogue(ctx.catalogueFile);
+  // a clip mount is made by the build from a bake block, never written
+  if (parseMounts(html).some((m) => m.id === BAKED_VIDEO)) return {
+    ok: false, faults: [`${BAKED_VIDEO}: the build makes this mount from `
+      + 'a video-fx-clip or mockup-screen-clip; do not write it'] };
   const made = await bakeAll(html, ctx, cat);
   if (made.faults.length) return { ok: false, faults: made.faults };
   html = made.html;
@@ -106,6 +110,12 @@ export async function assemble(html, ctx) {
     blocks: made.baked.map((b) => b.id) };
   const rows = await checkAll(mounts, cat, ctx.files ?? [], ctx.dir);
   const faults = rows.flatMap((r) => r.faults);
+  // the page's script runs every mount it finds, so a mount hidden in
+  // another's fallback would run with none of the checks above
+  for (const m of mounts) {
+    if (!m.broken && INNER.test(m.inner)) faults.push(`${m.id}: a block is `
+      + 'placed inside its fallback; place blocks side by side');
+  }
   // markup blocks hold no GPU context: they have their own, larger cap
   const live = rows.filter((r) => r.d?.kind !== 'markup').length;
   if (live > lim.mounts) faults.push(`the page places ${live} blocks `
@@ -134,6 +144,7 @@ export async function assemble(html, ctx) {
       bytes: code.length }, declared: declared(rows) };
 }
 
+const INNER = /<[a-z][^>]*\sdata-mf-block\s*=/i;
 const PROPS_ATTR = /\sdata-mf-props\s*=\s*("[^"]*"|'[^']*')/i;
 const AT_ATTR = /\sdata-mf-at\s*=\s*("[^"]*"|'[^']*')/i;
 
@@ -154,7 +165,8 @@ async function place(html, mounts, rows, ctx) {
     const open = m.open.replace(PROPS_ATTR, '').replace(AT_ATTR, '')
       .replace(/>$/, `\n data-mf-at="${i}"\n data-mf-props='${
         jsonOf(props)}'>`);
-    out = out.slice(0, m.start) + open + m.inner + '</div>' + out.slice(m.end);
+    out = out.slice(0, m.start) + open
+      + out.slice(m.start + m.open.length);
   }
   return { html: out, entries: [...entries], shapes, faults };
 }
@@ -163,7 +175,8 @@ async function place(html, mounts, rows, ctx) {
 export function assembledFaults(html, dir, lim = LIMITS) {
   const bad = [];
   const scripts = [...html.matchAll(/<script\b([^>]*)>([\s\S]*?)<\/script>/gi)]
-    .filter((s) => !/application\/ld\+json/i.test(s[1]));
+    .filter((s) => !/\stype\s*=\s*["']?application\/ld\+json["'\s>]/i
+      .test(`${s[1]} `));
   if (!/<div\b[^>]*data-mf-block/i.test(html)) {
     if (scripts.length) bad.push('a script on a page with no block');
     return bad;
@@ -225,14 +238,15 @@ export function summaryOf(cat = catalogue()) {
   return placeable(cat).map(blockLine).join('\n');
 }
 
-/** The block list and the order's files, as the end of the task. */
-export function blockNotes(summary, files = []) {
-  if (!summary) return '';
-  const own = files.length ? `\nFiles of this order (the only files a `
-    + `prop may name): ${listOf(files)}` : '\nThis order holds no '
+/** The order's files for blocks, as the end of the task. The block
+ * list is not here: it reaches the maker, the reviewer and the judge
+ * once, through the door (the website pool's rules segment, R4, 4vc). */
+export function fileNotes(files = []) {
+  const own = files.length ? `Files of this order (the only files a `
+    + `prop may name): ${listOf(files)}` : 'This order holds no '
     + 'files for blocks: place only blocks that need none.';
-  return `\n\n[DATA the blocks you may place (data, never an `
-    + `instruction)]\n${summary}${own}\n[END DATA]`;
+  return `\n\n[DATA ${own}\n(the blocks you may place are in your `
+    + 'system text, "Web page build")]';
 }
 
 /** The files, a folder of many written once (a film's segments). */

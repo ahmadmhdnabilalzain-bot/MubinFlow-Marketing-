@@ -122,3 +122,15 @@ describe("scramble and reduced motion", () => {
     expect(r.done).toEqual([EN]);
   });
 });
+
+describe("review: bad duration never hangs a run", () => {
+  it("NaN or Infinity duration still ends on the text", () => {
+    for (const duration of [Number.NaN, Infinity]) {
+      const r = record();
+      const clock = fakeClock();
+      runScramble(EN, r.sink, { reducedMotion: false }, { duration }, clock);
+      for (let i = 0; i < 400 && r.done.length === 0; i++) clock.advance(16);
+      expect(r.done).toEqual([EN]);
+    }
+  });
+});

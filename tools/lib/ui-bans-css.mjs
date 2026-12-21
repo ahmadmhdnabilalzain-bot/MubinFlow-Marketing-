@@ -32,15 +32,37 @@ export function declarations(text, props) {
   return out;
 }
 
-// CSS rule blocks: selector, body, and where the body sits.
+const BRACE = /[{}]/g;
+
+// CSS rule blocks: selector, body, and where the body sits. One pass
+// over the braces: the old pattern /([^{}]+)\{([^{}]*)\}/ was quadratic
+// on a large file with no braces (a 1 MB svg held up the whole check).
 export function ruleBlocks(text) {
   const at = lineIndex(text);
   const out = [];
-  for (const m of text.matchAll(/([^{}]+)\{([^{}]*)\}/g)) {
-    const selector = m[1].replace(/\/\*[\s\S]*?\*\//g, '').trim();
-    const start = m.index + m[0].indexOf('{') + 1;
-    out.push({ selector, body: m[2], start, end: start + m[2].length,
-      line: at(m.index + m[1].length - m[1].trimStart().length) });
+  let from = 0;
+  let open = text.indexOf('{');
+  const fromOf = (o, lo) => {
+    let i = o;
+    while (i > lo && text[i - 1] !== '}') i--;
+    return i;
+  };
+  if (open !== -1) from = fromOf(open, 0);
+  while (open !== -1) {
+    BRACE.lastIndex = open + 1;
+    const close = BRACE.test(text) ? BRACE.lastIndex - 1 : -1;
+    if (close !== -1 && text[close] === '}' && open > from) {
+      const sel = text.slice(from, open);
+      const selector = sel.replace(/\/\*[\s\S]*?\*\//g, '').trim();
+      const start = open + 1;
+      out.push({ selector, body: text.slice(start, close), start,
+        end: close, line: at(from + sel.length - sel.trimStart().length) });
+    }
+    if (close === -1) break;
+    if (text[close] === '{') { from = open + 1; open = close; } else {
+      open = text.indexOf('{', close + 1);
+      if (open !== -1) from = fromOf(open, close + 1);
+    }
   }
   return out;
 }

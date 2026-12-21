@@ -9,7 +9,7 @@ import fs from 'node:fs';
 import os from 'node:os';
 import path from 'node:path';
 import { register } from 'tsx/esm/api';
-import { assemble, summaryOf, assembledFaults, blockNotes }
+import { assemble, summaryOf, assembledFaults, fileNotes }
   from './lib/web-assemble.mjs';
 import { ADAPTERS } from './lib/web-runtime/registry.mjs';
 import { glbFacts, MODEL_MAX } from './lib/web-media-files.mjs';
@@ -194,7 +194,7 @@ test('a strands block mounts and needs no file', async () => {
 test('a folder of an order is listed once, not file by file', () => {
   const film = ['assets/film/master.m3u8', 'assets/film/poster.jpg',
     ...Array.from({ length: 20 }, (_, i) => `assets/film/seg${i}.ts`)];
-  const n = blockNotes('- x', [...film, 'assets/a.glb']);
+  const n = fileNotes([...film, 'assets/a.glb']);
   assert.match(n, /assets\/film\/ \(a folder of 22 files/);
   assert.match(n, /master\.m3u8/);
   assert.ok(!/seg7\.ts/.test(n));

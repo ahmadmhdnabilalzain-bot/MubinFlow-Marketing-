@@ -182,6 +182,40 @@ describe("split-flap board", () => {
   });
 });
 
+describe("review: flap board reads in the phrase's own direction", () => {
+  const AR = ["\u0645\u0631\u062d\u0628\u0627 \u062f\u0628\u064a"];
+  const lefts = (page: Page, ph: string[]) => page.evaluate((p) => {
+    const w = window as never as { __ts: any };
+    const clock = w.__ts.manualClock(), el = document.getElementById("a")!;
+    w.__ts.mountFlapBoard(el, p, w.__ts.env(true), { cols: 6, clock });
+    return [...el.querySelectorAll(".mf-cell")]
+      .map((c) => c.getBoundingClientRect().left);
+  }, ph);
+  it("Latin text on a right-to-left page reads left to right", async () => {
+    const page = await open("rtl");
+    const l = await lefts(page, ["DUBAI", "RAK 12"]);
+    expect(l[0]!).toBeLessThan(l[4]!);
+    await page.close();
+  });
+  it("Arabic words on a left-to-right page read right to left", async () => {
+    const page = await open("ltr");
+    const l = await lefts(page, AR);
+    expect(l[0]!).toBeGreaterThan(l[1]!);
+    await page.close();
+  });
+  it("an empty board can be asked to show without throwing", async () => {
+    const page = await open();
+    const r = await page.evaluate(() => {
+      const w = window as never as { __ts: any };
+      const el = document.getElementById("a")!;
+      const b = w.__ts.mountFlapBoard(el, [], w.__ts.env(true), {});
+      try { b.show(0); return "ok"; } catch (e) { return String(e); }
+    });
+    expect(r).toBe("ok");
+    await page.close();
+  });
+});
+
 describe("filing frames", () => {
   it("writes a frame when PROOF_DIR is set", async () => {
     if (!PROOF) return;

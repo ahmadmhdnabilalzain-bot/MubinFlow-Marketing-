@@ -7,5 +7,6 @@ export default defineConfig({
   test: {
     exclude: [...configDefaults.exclude, ".claude/**"],
     testTimeout: 30_000,
+    setupFiles: ["./tests/setup-spend.ts"],
   },
 });

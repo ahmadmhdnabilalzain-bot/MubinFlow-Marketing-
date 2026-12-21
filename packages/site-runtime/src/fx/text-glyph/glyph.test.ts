@@ -169,6 +169,41 @@ describe("sheen", () => {
   });
 });
 
+describe("review fixes", () => {
+  it("glitch twice on one line keeps one copy of the words", async () => {
+    const r = await page.evaluate(() => {
+      const el = document.getElementById("en")!;
+      const one = glyph.glitchText(el) as { layers: HTMLElement[];
+        revert: () => void };
+      const two = glyph.glitchText(el) as { layers: HTMLElement[];
+        revert: () => void };
+      const texts = [...one.layers, ...two.layers].map((l) => l.textContent);
+      one.revert(); two.revert();
+      return { texts, left: el.children.length, text: el.textContent };
+    });
+    expect(new Set(r.texts)).toEqual(new Set(["Dubai Marina launch"]));
+    expect(r.left).toBe(0);
+    expect(r.text).toBe("Dubai Marina launch");
+  });
+  it("reverting a draw-on mid-run raises no unhandled rejection", async () => {
+    const r = await page.evaluate(async () => {
+      const bad: string[] = [];
+      const on = (e: PromiseRejectionEvent): void => {
+        bad.push(String(e.reason)); e.preventDefault();
+      };
+      window.addEventListener("unhandledrejection", on);
+      const p = document.getElementById("p") as unknown as
+        SVGGeometryElement;
+      const d = glyph.drawOn(p, { seconds: 5, fillSeconds: 5 });
+      d.revert();
+      await new Promise((x) => setTimeout(x, 50));
+      window.removeEventListener("unhandledrejection", on);
+      return bad;
+    });
+    expect(r).toEqual([]);
+  });
+});
+
 import { planGlyph, type GlyphEffect } from "./plan";
 function glyphPlan(t: string, e: GlyphEffect): string {
   const p = planGlyph(t, e);

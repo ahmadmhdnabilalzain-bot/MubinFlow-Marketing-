@@ -15,17 +15,28 @@ export function listen(el: HTMLElement, h: Handlers): () => void {
   };
 }
 
-/** Focusable, named as a button, and told apart by aria-pressed. */
-export function asButton(el: HTMLElement, label?: string): void {
+const BUTTON_ATTRS = ["tabindex", "role", "aria-pressed", "aria-label"];
+
+/** Focusable, named as a button, and told apart by aria-pressed. The
+ * returned function puts the element's own attributes back. */
+export function asButton(el: HTMLElement, label?: string): () => void {
+  const before = BUTTON_ATTRS.map((a) => [a, el.getAttribute(a)] as const);
   el.setAttribute("tabindex", "0");
   el.setAttribute("role", "button");
   el.setAttribute("aria-pressed", "false");
   if (label) el.setAttribute("aria-label", label);
+  return () => {
+    for (const [a, v] of before) {
+      if (v === null) el.removeAttribute(a); else el.setAttribute(a, v);
+    }
+  };
 }
 
-/** Enter and Space activate; Escape puts the effect back. */
+/** Enter and Space activate; Escape puts the effect back. A key
+ * pressed in a link or button inside the card is that control's own. */
 export function keyHandler(on: () => void, off?: () => void) {
   return (e: KeyboardEvent): void => {
+    if (e.target !== e.currentTarget) return;
     if (e.key === "Enter" || e.key === " ") { e.preventDefault(); on(); }
     else if (e.key === "Escape" && off) off();
   };

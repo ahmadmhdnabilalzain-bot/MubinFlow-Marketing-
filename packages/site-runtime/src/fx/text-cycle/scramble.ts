@@ -2,7 +2,7 @@
 // until its turn, then settles on the true one. The last frame is the
 // exact final string. Cursive words never cycle letters: an unsettled
 // word is hidden whole and then shown whole.
-import { cut, seeded, type Cut } from "./units";
+import { cut, finiteOr, seeded, type Cut } from "./units";
 import { run, type Clock, type Run, type RunEnv } from "./clock";
 import { splitGraphemes } from "../../split-text";
 
@@ -47,7 +47,7 @@ export function planScramble(text: string, o: ScrambleOptions = {}): Plan {
     cut: c,
     settle,
     glyphs: splitGraphemes(o.charset ?? DEFAULT_CHARSET),
-    duration: settle.some((t) => t > 0) ? o.duration ?? 1200 : 0,
+    duration: settle.some((t) => t > 0) ? finiteOr(o.duration, 1200) : 0,
   };
 }
 
@@ -83,6 +83,7 @@ export function runScramble(text: string, sink: ScrambleSink,
 // word, hidden until its word settles so the layout never moves.
 export function domSink(el: HTMLElement, text: string): ScrambleSink {
   const had = el.getAttribute("aria-label");
+  const saved = Array.from(el.childNodes); // the client's own markup
   el.setAttribute("aria-label", text);
   let spans: HTMLElement[] = [];
   const build = (f: Frame): void => {
@@ -106,8 +107,8 @@ export function domSink(el: HTMLElement, text: string): ScrambleSink {
         spans[i]!.style.visibility = c.settled ? "" : "hidden";
       });
     },
-    finish(final) {
-      el.textContent = final;
+    finish() {
+      el.replaceChildren(...saved);
       if (had === null) el.removeAttribute("aria-label");
       else el.setAttribute("aria-label", had);
     },

@@ -2,6 +2,8 @@
 // split from combo-order.test.ts to keep each file short: both services'
 // real orders through the production door, then the combined layer.
 import fs from "node:fs";
+import os from "node:os";
+import path from "node:path";
 import { describe, expect, it } from "vitest";
 import { marketingIntakeChat } from "../../marketing/src/marketing";
 import { pgRecords } from "../../host-prod/src/kv";
@@ -77,6 +79,9 @@ async function logoForm(w: World, client: string, order: string) {
 
 describe("live run: one bakery orders its logo and its website", () => {
   it("one order, one concept, each service its own rounds", async () => {
+    // the kept logo zips go to a temporary folder, never the repository
+    process.env["MARKETING_ZIPS_DIR"] = fs.mkdtempSync(path.join(
+      os.tmpdir(), "combo-zips-"));
     const story: string[] = [];
     const tell = (s: string) => story.push(s);
     const { world, signUp, payAndStart, briefChat } = await journeys();

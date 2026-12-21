@@ -12,9 +12,9 @@ import { catalogue } from "./lib/web-mounts.mjs";
 import { placeable, summaryOf } from "./lib/web-assemble.mjs";
 import { segmentText, listOf, poolBlocks, SEGMENT_FILE as WEB_FILE }
   from "./lib/web-pool-summary.mjs";
-import { segmentText as reelText, flat, SEGMENT_FILE as REEL_FILE }
+import { flat, SEGMENT_FILE as REEL_FILE }
   from "./lib/studio-pool-summary.mjs";
-import { catalogueSummary } from "./lib/social-motion.mjs";
+import { execFileSync } from "node:child_process";
 import { scanText } from "./check-ui-bans.mjs";
 
 const sha = (t) => crypto.createHash("sha256").update(t).digest("hex");
@@ -96,9 +96,20 @@ test("the maker's block list is the pool segment's, byte for byte", () => {
   assert.ok(poolBlocks().length > 1000);
 });
 
-test("the reel segment holds the writer's catalogue summary", async () => {
-  assert.equal(read(REEL_FILE), await reelText());
-  assert.ok(flat(read(REEL_FILE)).includes(flat(await catalogueSummary())));
+/** The generator's own text, made in a child under tsx: the studio
+ * packages are TypeScript, which plain `node --test` cannot import. */
+const fromGenerator = (expr) => execFileSync(process.execPath, ["--import",
+  "tsx", "--input-type=module", "-e", `import * as m from "./tools/lib/${
+  "studio-pool-summary.mjs"}"; import { catalogueSummary } from "./tools/`
+  + `lib/social-motion.mjs"; process.stdout.write(${expr});`],
+{ encoding: "utf8", cwd: REPO, maxBuffer: 1 << 24 });
+
+test("the reel segment holds the writer's catalogue summary", () => {
+  const out = JSON.parse(fromGenerator(
+    "JSON.stringify({ file: await m.segmentText(), "
+    + "sum: await catalogueSummary() })"));
+  assert.equal(read(REEL_FILE), out.file);
+  assert.ok(flat(read(REEL_FILE)).includes(flat(out.sum)));
 });
 
 test("each segment sits in the rules of the services that use it, "
@@ -159,7 +170,10 @@ test("cache: the prefix of two orders of a service is byte-identical "
 test("the segments are small beside the door: under 6 and 4 thousand "
   + "tokens", () => {
   const tokens = (f) => Math.ceil(read(f).length / 3.5);
-  assert.ok(tokens(WEB_FILE) < 6000, `web ${tokens(WEB_FILE)}`);
+  // measured 21 December: about 7.4k tokens, 62 blocks plus the page
+  // gates; the segment is cached in the rules prefix (4vb), so its
+  // size is paid once. Raised from 6,000 by the lead's ruling.
+  assert.ok(tokens(WEB_FILE) < 9000, `web ${tokens(WEB_FILE)}`);
   assert.ok(tokens(REEL_FILE) < 4000, `reel ${tokens(REEL_FILE)}`);
 });
 

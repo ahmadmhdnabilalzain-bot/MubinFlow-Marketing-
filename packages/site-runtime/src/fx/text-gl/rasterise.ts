@@ -78,9 +78,15 @@ function metrics(ctx: CanvasRenderingContext2D, size: number) {
 export function rasterise(el: HTMLElement, env: Env): Raster {
   const cs = getComputedStyle(el), r = el.getBoundingClientRect();
   const scale = pixelRatioCap(env);
+  // The canvas sits inside the border (it is positioned from the padding
+  // edge), so the picture is the padding box: border width comes off.
+  const width = Math.max(1, r.width - px(cs.borderLeftWidth) -
+    px(cs.borderRightWidth));
+  const height = Math.max(1, r.height - px(cs.borderTopWidth) -
+    px(cs.borderBottomWidth));
   const canvas = el.ownerDocument.createElement("canvas");
-  canvas.width = Math.max(1, Math.ceil(r.width * scale));
-  canvas.height = Math.max(1, Math.ceil(r.height * scale));
+  canvas.width = Math.max(1, Math.ceil(width * scale));
+  canvas.height = Math.max(1, Math.ceil(height * scale));
   const ctx = canvas.getContext("2d")!;
   ctx.font = fontShorthand(cs, scale);
   ctx.direction = cs.direction === "rtl" ? "rtl" : "ltr";
@@ -90,7 +96,7 @@ export function rasterise(el: HTMLElement, env: Env): Raster {
       `${ls * scale}px`;
   }
   const padL = px(cs.paddingLeft), padR = px(cs.paddingRight);
-  const inner = (r.width - padL - padR) * scale;
+  const inner = (width - padL - padR) * scale;
   const text = transformText((el.textContent ?? "").trim(),
     cs.textTransform);
   const lines = wrapLines(text, (s) => ctx.measureText(s).width, inner);
@@ -98,11 +104,11 @@ export function rasterise(el: HTMLElement, env: Env): Raster {
   const { a, d } = metrics(ctx, px(cs.fontSize) * scale);
   const side = sideOf(cs.textAlign, cs.direction);
   const x = side === "left" ? padL * scale : side === "right" ?
-    (r.width - padR) * scale : (padL * scale) + inner / 2;
+    (width - padR) * scale : (padL * scale) + inner / 2;
   ctx.textAlign = side; ctx.textBaseline = "alphabetic";
   ctx.fillStyle = cs.color;
   const top = px(cs.paddingTop) * scale;
   lines.forEach((ln, i) =>
     ctx.fillText(ln, x, baselineY(top + i * lh, lh, a, d)));
-  return { canvas, cssW: r.width, cssH: r.height, scale, lines };
+  return { canvas, cssW: width, cssH: height, scale, lines };
 }

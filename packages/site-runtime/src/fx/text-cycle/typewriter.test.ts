@@ -87,3 +87,16 @@ describe("typewriter and reduced motion", () => {
     expect(r.frames).toEqual([]);
   });
 });
+
+describe("review: bad numbers never hang a run", () => {
+  it("cps 0, NaN or negative still ends on the text", () => {
+    for (const cps of [0, Number.NaN, -5, Infinity]) {
+      const r = play(EN, { cps });
+      expect(r.done.map((d) => d[0])).toEqual([EN]);
+    }
+  });
+  it("a jitter above 1 keeps the schedule rising", () => {
+    const ends = schedule([...EN], { jitter: 3 });
+    ends.forEach((e, i) => expect(e).toBeGreaterThanOrEqual(ends[i - 1] ?? 0));
+  });
+});

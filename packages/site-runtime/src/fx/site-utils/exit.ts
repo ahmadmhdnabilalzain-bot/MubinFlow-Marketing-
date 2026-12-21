@@ -22,6 +22,10 @@ export function mountExit(doc: Document, store: Pick<Store, "get">,
   o: ExitOptions): Exit {
   const edge = o.edge ?? 8;
   let done = false;
+  // A touch screen has no pointer to leave through the top.
+  if (doc.defaultView?.matchMedia?.("(hover: none)").matches) {
+    return { fired: () => false, dispose: () => undefined };
+  }
   const on = (e: MouseEvent): void => {
     if (done || !store.get().decided || !leavesTop(e, edge)) return;
     done = true; o.show(); doc.removeEventListener("mouseout", on);

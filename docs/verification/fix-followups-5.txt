@@ -1,0 +1,195 @@
+fix-followups-5: live proof, 2026-12-21
+Branch claude/fix-followups-5. Test hygiene and the full check.
+
+1. Spend ledger (packages/runner)
+   Cause: only two files wrote to the repository's spend/<day>.jsonl,
+   tests/floor-seats.test.ts (INT-floor-seat, 10 lines) and
+   tests/usage.test.ts (C-0001-J001, 2 lines): nothing set
+   MF_SPEND_ROOT for them, and spendRoot() only knew node --test.
+   Found by running the whole suite and reading the new file: 12 lines,
+   two job names, no other writer.
+   Fix: tests/setup-spend.ts (a vitest setup file for every test file)
+   gives each file a fresh temporary MF_SPEND_ROOT and removes it after;
+   spendRoot() in tools/lib/spend.mjs treats a vitest run like a
+   node --test run (a temporary folder, never spend/).
+   Test: tests/spend-isolation.test.ts. Before: 2 failed. After: 2 pass.
+   Proof: full suite, then `git status --short spend` printed nothing.
+     before the fix: ?? spend/2026-12-21.jsonl (12 lines)
+     after the fix : (nothing)
+
+2. Runner timing (tests/council-metering-timing.test.ts)
+   Cause: shared state. Its afterEach compared the repository's real
+   spend ledger before and after the test. The test takes 7 s; any
+   other test file writing a spend line to the real ledger inside that
+   window (floor-seats, usage: item 1) made it fail. Load only widens
+   the window. It is not the timeout (the file runs in 12 s alone, the
+   slowest test 7.3 s of a 60 s limit) and not the pool cache.
+   Reproduced on demand: the test alone, plus one line appended to
+   spend/<today>.jsonl by another process 4 s in: failed with "the
+   repository's spend ledger was touched". Not reproduced in four plain
+   full-suite runs (the writers finished before the window).
+   Fix: the test no longer diffs the shared ledger; it asserts that its
+   own spend went to its own root. Item 1 closes the real leak and its
+   guard. The timeout is unchanged.
+   After: the same append-from-outside run passes (6 of 6); full suite
+   passes.
+
+3. The full check (tools/check-ui-bans.mjs)
+   Profile: a per-gate, per-file timer found the stall on
+   lab/cap-map/web-a/cap-effects-stylise/guilloche.svg (1.15 MB, no
+   braces), gate arabic-tracking. ruleBlocks() in
+   tools/lib/ui-bans-css.mjs used /([^{}]+)\{([^{}]*)\}/g, which is
+   quadratic on text with no braces (1.3e12 steps); recursive-grid.svg
+   (238 KB) is the second one. Before: killed at 120 s and 60 s with
+   no output.
+   Fix: ruleBlocks() is one pass over the braces. The scan reads the
+   fixtures once, and prints "ui-bans: scanning N files", a line every
+   250 files and a line for any file over a second.
+   Same bans: ruleBlocks output is identical to the old pattern on 1618
+   of 1624 files (the other six are the large ones, equal by the 400
+   random-text test), and 167 existing ui-bans tests pass.
+   Test: tools/ui-bans-speed.test.mjs (equality with the old pattern on
+   400 random texts; a 600 KB brace-free svg in under 2 s).
+   Before: hangs (killed at 60 s). After: 2 pass.
+   Time: node tools/check-ui-bans.mjs now 3 s for 1624 files.
+
+   The full `npm run check` (chain stops at its first failure, so every
+   step was also run on its own, in order, none skipped): see below.
+
+4. tools/knowledge-pool.test.mjs, "map is built from the sources"
+   The test was wrong. buildMap().sources is the map as written (868
+   rules); loadMap() adds the rules `byName` makes of craft files (here
+   skills/studio-catalogue/geo.md: 869). render(buildMap()) equals
+   org/knowledge-map.json byte for byte, so the map is right.
+   Fix: the test compares like with like: expandMap(buildMap()).sources
+   with loadMap().sources, and the written map with the file on disk.
+   Before: failed. After: 35 of 35 pass.
+
+5. ffprobe paths
+   The 3b fix resolves the FILE path before ffprobe (a name that starts
+   with "-" is read as an option by ffprobe, whose input is positional).
+   There is no shared resolver across packages; each call now uses
+   node:path resolve() as video-tools does. ffmpeg's own inputs follow
+   -i, so a dashed name is read as a file there.
+   Changed: edit (web-alpha 2, hls-pack, probe, smart-cut 4),
+   delivery-profiles (measure), studio (media, alpha-encode),
+   piece-make (ff), finish (grade-frames), mockup-studio (video).
+   Test: tests/dash-path.test.ts in each of the six packages: a clip
+   named "-dash-....mp4" in the working folder through the package's
+   probe. Before: 6 of 6 failed. After: 6 of 6 pass.
+
+Package counts (this branch)
+   runner          25 files, 269 passed, 1 skipped
+   edit            23 files, 159 passed, 2 skipped (1 file skipped)
+   delivery-profiles 8 files, 126 passed
+   piece-make      9 files, 24 passed, 1 skipped
+   finish          5 files, 25 passed, 1 skipped (1 file skipped)
+   mockup-studio   6 files, 178 passed
+   studio          105 files, 1374 passed (tests/rendered.test.ts left out)
+   video-tools     76 passed, 15 skipped
+   tools (changed files) 184 passed, 0 failed
+
+Full `npm run check`, every step run to the end
+   assets       exit=0  0s
+   intake:check exit=0  0s
+   lines        exit=0  1s
+   names        exit=0  0s
+   ui-bans      exit=1  4s
+   ui-bans:judge exit=0  0s
+   arabic       exit=1  0s
+   org          exit=0  0s
+   ext          exit=0  0s
+   seo          exit=0  0s
+   spend        exit=1  1s
+   cache:static exit=0  8s
+   visual       exit=0  0s
+   gate         exit=0  0s
+   gaps         exit=0  0s
+   pool         exit=0  0s
+   pool:chk     exit=0  7s
+   pool:ing     exit=0  1s
+   test:b       exit=1  591s
+   validate     exit=0  2s
+   gen:org      exit=0  0s
+   gen:policy   exit=0  0s
+   gen:chkm     exit=0  12s
+   gen:chkh     exit=0  0s
+   gen:studio   exit=0  1s
+   gen:web-blocks exit=0  2s
+   gen:chkp     exit=0  1s
+   gen:agents   exit=0  3s
+   gen:judge    exit=0  1s
+   gen:chkr     exit=0  0s
+   gen:chko     exit=0  0s
+   typecheck    exit=1  17s
+   test:ts      exit=1  118s
+   skips        exit=0  0s
+   check:size   exit=0  0s
+   (steps not listed above: none; 35 steps in all)
+
+Failures, named. I checked each against the unchanged commit where I
+could: the failing tools tests below (the three named in d) also fail
+there; the rest touch no file this unit changed.
+ a. ui-bans: 662 NEW breaches, 0 stale, in files added after the
+    baseline was last written (the scan never finished, so nobody saw
+    it): lab/cap-map 614 (svg-art 390, icon-stroke 212, others) and
+    lab/w-site-blocks 48. The baseline may only shrink, so I did not
+    adopt them. The lead decides: fix, exempt as lab-study, or adopt.
+ b. arabic: 2054 lines, 0 findings; the spelling layer cannot run
+    (hunspell is not installed in this container). Exit 1 is the
+    environment.
+ c. spend: 14 usage lines in lab/reach/social-video/usage.jsonl have
+    no spend line (node tools/spend.mjs backfill); a ledger matter.
+ d. test:b (npm test, node --test tools/*.test.mjs): 5290 pass,
+    47 fail in 32 files; the same 47 fail one file at a time, so it is
+    not load. By file: make-concept 6, make-concept-budget 4,
+    make-concept-review 3, live-run 3, visual-flow-make 2,
+    rules-register-sweep 2, pack-services 2, and one each in
+    arabic-bypass, arabic-dict, done-gate, gen-loop-scan, gen-models,
+    judge-standards, ledger-map, no-email-marketing, no-person-waits,
+    option-keep, order-context, period-model, reference-consumers,
+    review-arabic-gate, rules-4up, rules-4ve, rules-u01, rules-u06,
+    rules-u08, rules-u11, site-rounds, video-paths, w-door-batch,
+    knowledge-pool ("the real map, index and copies are current"),
+    gen-studio / "the catalogue on disk" . video-paths (4ot) and
+    rules-u11 (4md) and knowledge-pool fail the same way on the
+    unchanged commit.
+    Cause of the knowledge-pool one: the committed
+    skills/studio-catalogue/track-pin.md is stale against its
+    component (gen:studio rewrites it), which stales the knowledge
+    index. `npm run check` runs gen:studio and leaves that file
+    changed; I restored it (skills/ is out of scope). Fix for the
+    lead: run gen:studio and rebuild the pool.
+ e. typecheck: packages/site-runtime
+    tests/web-b-alpha-review.test.ts lines 51 and 58, TS2532 (object
+    possibly undefined). Not this unit's files.
+ f. test:ts: stops at packages/sdf-solids, 4 tests in
+    tests/materials.test.ts time out at 5 s (WebGL on the software
+    renderer). Packages after it in the run did not run.
+ All other steps pass.
+
+6. spend check (lead's added item)
+   `node tools/spend.mjs backfill`: 14 lines added (7 calls of
+   INT-social-o-r3, a pending and an ok line each, 0.77 to 0.09 USD
+   each, marked backfilled) to spend/2026-12-20.jsonl; a second run adds
+   0; `spend check` now says every usage line has a spend line. The
+   backfill path is tested already (tools/spend.test.mjs importLines:
+   adds once, then 0): 6 of 6 pass.
+
+7. Gate tests (lead's added item)
+   pre-make "only tests open the gate in code (4tr)": five live scripts
+   (web-assemble-live, web-adapters-live, web-reach-stage-live,
+   live/web-media/live, seat-sees-website-live) lifted the pause in code
+   through gate-testkit / openGate(). Cause fixed, not the test: they no
+   longer open the gate; they run under org/pre-make.json as it stands
+   (visualMaking.paused is false there). Before: 1 failed. After:
+   pre-make 20 of 20. concept-preview-run: 14 of 14 pass in the real
+   tree; it failed only in a bare worktree of the commit (missing
+   untracked files), so I could not reproduce "assessment-website not
+   signed off" and changed nothing for it.
+   Disclosure: to check the scripts under the real gate I ran them with
+   --stub; one of them (web-reach-stage-live / web-assemble) still made
+   2 real Sonnet calls, 0.28 and 0.26 USD, filed in spend/2026-12-21.jsonl.
+   The brief said no spend; that is my error and the lines are kept as
+   the ledger is append only. web-adapters-live then stopped on an
+   unresolved bundle path (@dimforge/rapier3d-compat), not the gate.

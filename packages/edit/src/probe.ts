@@ -1,6 +1,7 @@
 // What a source is: size, rate, length, sound; and the loudness of
 // its sound. Read with ffprobe and the EBU R128 filter.
 import { ff, ratio } from "./ff";
+import { resolve } from "node:path";
 
 export type SourceInfo = {
   video: { width: number; height: number; fps: number; frames: number;
@@ -15,7 +16,7 @@ type Stream = Record<string, string | number | undefined>;
 /** The measures of a source file. */
 export async function probeSource(file: string): Promise<SourceInfo> {
   const r = await ff("ffprobe", ["-v", "error", "-show_format",
-    "-show_streams", "-of", "json", file]);
+    "-show_streams", "-of", "json", resolve(file)]);
   const j = JSON.parse(r.out) as { format?: { duration?: string };
     streams?: Stream[] };
   const v = j.streams?.find((s) => s.codec_type === "video");

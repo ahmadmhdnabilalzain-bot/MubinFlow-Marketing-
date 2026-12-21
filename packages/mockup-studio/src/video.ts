@@ -77,7 +77,7 @@ export function marketingClipPath(order: MarketingClipOrder,
 
 const probeRun = (file: string) => new Promise<string>((ok, bad) => {
   const p = spawn("ffprobe", ["-v", "error", "-print_format", "json",
-    "-show_streams", "-show_format", file]);
+    "-show_streams", "-show_format", path.resolve(file)]);
   let out = "";
   p.stdout.on("data", (d) => { out += d; });
   p.on("error", bad);

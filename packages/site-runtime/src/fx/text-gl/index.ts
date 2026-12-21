@@ -28,6 +28,10 @@ interface Painter {
   dispose: () => void;
 }
 
+// Lines that already carry a picture: a second one would capture the
+// first one's clear colour as the line's own.
+const MOUNTED = new WeakSet<HTMLElement>();
+
 export const textGlWanted = (env: Env): boolean =>
   !env.reducedMotion && env.webgl;
 
@@ -98,14 +102,45 @@ function build(r: Raster, canvas: HTMLCanvasElement, o: TextGlOptions,
 
 export function mountTextGl(el: HTMLElement, env: Env,
   o: TextGlOptions): TextGl | null {
+  const first = mountCore(el, env, o);
+  return first ? again(el, env, o, first) : null;
+}
+
+function mountCore(el: HTMLElement, env: Env,
+  o: TextGlOptions): TextGl | null {
   if (!textGlWanted(env) || !el.textContent?.trim()) return null;
+  if (MOUNTED.has(el)) return null;
   const colour = getComputedStyle(el).color;
   const r = rasterise(el, env);
   const canvas = el.ownerDocument.createElement("canvas");
   const painter = build(r, canvas, o, colour);
   if (!painter) return null;
   const restore = hideText(el, canvas);
+  MOUNTED.add(el);
   return run(el, canvas, painter, o.mode, restore);
+}
+
+// A webfont that loads later moves the letters: the raster is taken
+// again (the plain words return for an instant, then the picture).
+function again(el: HTMLElement, env: Env, o: TextGlOptions,
+  first: TextGl): TextGl {
+  const fonts = el.ownerDocument.fonts;
+  if (!fonts) return first;
+  let cur = first, off = false;
+  const redo = (): void => {
+    if (off || cur.slow()) return;
+    cur.dispose();
+    const n = mountCore(el, env, o);
+    if (n) cur = n; else off = true;
+  };
+  fonts.addEventListener("loadingdone", redo);
+  if (fonts.status === "loading") void fonts.ready.then(redo);
+  return { get mode() { return cur.mode; }, get canvas() { return cur.canvas; },
+    slow: () => cur.slow(),
+    dispose() {
+      off = true; fonts.removeEventListener("loadingdone", redo);
+      cur.dispose();
+    } };
 }
 
 // The words go clear, not away: they stay in the DOM and the tree.
@@ -144,11 +179,22 @@ function run(el: HTMLElement, canvas: HTMLCanvasElement, painter: Painter,
   const leave = () => { goal = 0; loop.wake(); };
   el.addEventListener("pointermove", move);
   el.addEventListener("pointerleave", leave);
+  // The picture is a fixed size and holds the only visible words: if
+  // the GPU drops it or the box changes size, the plain text returns.
+  canvas.addEventListener("webglcontextlost", stop);
+  const size = `${el.offsetWidth}x${el.offsetHeight}`;
+  const ro = typeof ResizeObserver === "function" ?
+    new ResizeObserver(() => {
+      if (`${el.offsetWidth}x${el.offsetHeight}` !== size) stop();
+    }) : null;
+  ro?.observe(el);
   function stop(): void {
     if (dead) return;
-    dead = true; loop();
+    dead = true; loop(); ro?.disconnect();
+    canvas.removeEventListener("webglcontextlost", stop);
     el.removeEventListener("pointermove", move);
     el.removeEventListener("pointerleave", leave);
+    MOUNTED.delete(el);
     painter.dispose(); restore();
   }
   return { mode, canvas, slow: () => slow, dispose: stop };

@@ -537,6 +537,7 @@
             "tools/w-makers-live.mjs",
             "tools/web-adapters-live.mjs",
             "tools/web-assemble-live.mjs",
+            "tools/web-capc-wire-live.mjs",
             "tools/web-reach-stage-live.mjs"
           ]
         },
@@ -747,6 +748,7 @@
             "tools/w-makers-live.mjs",
             "tools/web-adapters-live.mjs",
             "tools/web-assemble-live.mjs",
+            "tools/web-capc-wire-live.mjs",
             "tools/web-reach-stage-live.mjs"
           ]
         },
@@ -986,6 +988,7 @@
             "tools/w-makers-live.mjs",
             "tools/web-adapters-live.mjs",
             "tools/web-assemble-live.mjs",
+            "tools/web-capc-wire-live.mjs",
             "tools/web-reach-stage-live.mjs",
             "tools/website-tick.mjs"
           ]
@@ -1002,6 +1005,7 @@
             "tools/w-makers-live.mjs",
             "tools/web-adapters-live.mjs",
             "tools/web-assemble-live.mjs",
+            "tools/web-capc-wire-live.mjs",
             "tools/web-reach-stage-live.mjs"
           ]
         }
@@ -1254,6 +1258,7 @@
             "tools/w-makers-live.mjs",
             "tools/web-adapters-live.mjs",
             "tools/web-assemble-live.mjs",
+            "tools/web-capc-wire-live.mjs",
             "tools/web-reach-stage-live.mjs"
           ]
         }
@@ -1376,6 +1381,7 @@
             "tools/w-makers-live.mjs",
             "tools/web-adapters-live.mjs",
             "tools/web-assemble-live.mjs",
+            "tools/web-capc-wire-live.mjs",
             "tools/web-reach-stage-live.mjs"
           ]
         },
@@ -1394,6 +1400,7 @@
             "tools/w-makers-live.mjs",
             "tools/web-adapters-live.mjs",
             "tools/web-assemble-live.mjs",
+            "tools/web-capc-wire-live.mjs",
             "tools/web-reach-stage-live.mjs"
           ]
         },
@@ -1414,6 +1421,7 @@
             "tools/w-makers-live.mjs",
             "tools/web-adapters-live.mjs",
             "tools/web-assemble-live.mjs",
+            "tools/web-capc-wire-live.mjs",
             "tools/web-reach-stage-live.mjs"
           ]
         },
@@ -1432,6 +1440,7 @@
             "tools/w-makers-live.mjs",
             "tools/web-adapters-live.mjs",
             "tools/web-assemble-live.mjs",
+            "tools/web-capc-wire-live.mjs",
             "tools/web-reach-stage-live.mjs"
           ]
         },
@@ -1450,6 +1459,7 @@
             "tools/w-makers-live.mjs",
             "tools/web-adapters-live.mjs",
             "tools/web-assemble-live.mjs",
+            "tools/web-capc-wire-live.mjs",
             "tools/web-reach-stage-live.mjs"
           ]
         },
@@ -1610,8 +1620,7 @@
             "tools/lib/rules-prompt-words.mjs"
           ],
           "runners": [
-            "tools/asset-3d.mjs",
-            "tools/seat-sees-website-live.mjs"
+            "tools/asset-3d.mjs"
           ]
         },
         {
@@ -1626,6 +1635,7 @@
             "tools/w-makers-live.mjs",
             "tools/web-adapters-live.mjs",
             "tools/web-assemble-live.mjs",
+            "tools/web-capc-wire-live.mjs",
             "tools/web-reach-stage-live.mjs"
           ]
         },
@@ -1644,6 +1654,7 @@
             "tools/w-makers-live.mjs",
             "tools/web-adapters-live.mjs",
             "tools/web-assemble-live.mjs",
+            "tools/web-capc-wire-live.mjs",
             "tools/web-reach-stage-live.mjs"
           ]
         },
@@ -1809,6 +1820,7 @@
             "tools/w-makers-live.mjs",
             "tools/web-adapters-live.mjs",
             "tools/web-assemble-live.mjs",
+            "tools/web-capc-wire-live.mjs",
             "tools/web-reach-stage-live.mjs"
           ]
         },
@@ -1826,6 +1838,7 @@
             "tools/w-makers-live.mjs",
             "tools/web-adapters-live.mjs",
             "tools/web-assemble-live.mjs",
+            "tools/web-capc-wire-live.mjs",
             "tools/web-reach-stage-live.mjs"
           ]
         },
@@ -1841,6 +1854,7 @@
             "tools/w-makers-live.mjs",
             "tools/web-adapters-live.mjs",
             "tools/web-assemble-live.mjs",
+            "tools/web-capc-wire-live.mjs",
             "tools/web-reach-stage-live.mjs"
           ]
         },
@@ -1857,6 +1871,7 @@
             "tools/w-makers-live.mjs",
             "tools/web-adapters-live.mjs",
             "tools/web-assemble-live.mjs",
+            "tools/web-capc-wire-live.mjs",
             "tools/web-reach-stage-live.mjs"
           ]
         },
@@ -1872,6 +1887,7 @@
             "tools/w-makers-live.mjs",
             "tools/web-adapters-live.mjs",
             "tools/web-assemble-live.mjs",
+            "tools/web-capc-wire-live.mjs",
             "tools/web-reach-stage-live.mjs"
           ]
         },
@@ -1961,6 +1977,7 @@
             "tools/w-makers-live.mjs",
             "tools/web-adapters-live.mjs",
             "tools/web-assemble-live.mjs",
+            "tools/web-capc-wire-live.mjs",
             "tools/web-reach-stage-live.mjs"
           ]
         }
@@ -2211,6 +2228,7 @@
             "tools/w-makers-live.mjs",
             "tools/web-adapters-live.mjs",
             "tools/web-assemble-live.mjs",
+            "tools/web-capc-wire-live.mjs",
             "tools/web-reach-stage-live.mjs"
           ]
         },
@@ -2228,6 +2246,7 @@
             "tools/w-makers-live.mjs",
             "tools/web-adapters-live.mjs",
             "tools/web-assemble-live.mjs",
+            "tools/web-capc-wire-live.mjs",
             "tools/web-reach-stage-live.mjs"
           ]
         },
@@ -2243,6 +2262,7 @@
             "tools/w-makers-live.mjs",
             "tools/web-adapters-live.mjs",
             "tools/web-assemble-live.mjs",
+            "tools/web-capc-wire-live.mjs",
             "tools/web-reach-stage-live.mjs"
           ]
         },
@@ -2258,6 +2278,7 @@
             "tools/w-makers-live.mjs",
             "tools/web-adapters-live.mjs",
             "tools/web-assemble-live.mjs",
+            "tools/web-capc-wire-live.mjs",
             "tools/web-reach-stage-live.mjs"
           ]
         },
@@ -2372,6 +2393,7 @@
             "tools/w-makers-live.mjs",
             "tools/web-adapters-live.mjs",
             "tools/web-assemble-live.mjs",
+            "tools/web-capc-wire-live.mjs",
             "tools/web-reach-stage-live.mjs"
           ]
         },
@@ -2389,6 +2411,7 @@
             "tools/w-makers-live.mjs",
             "tools/web-adapters-live.mjs",
             "tools/web-assemble-live.mjs",
+            "tools/web-capc-wire-live.mjs",
             "tools/web-reach-stage-live.mjs"
           ]
         },
@@ -2404,6 +2427,7 @@
             "tools/w-makers-live.mjs",
             "tools/web-adapters-live.mjs",
             "tools/web-assemble-live.mjs",
+            "tools/web-capc-wire-live.mjs",
             "tools/web-reach-stage-live.mjs"
           ]
         }
@@ -2531,6 +2555,7 @@
             "tools/w-makers-live.mjs",
             "tools/web-adapters-live.mjs",
             "tools/web-assemble-live.mjs",
+            "tools/web-capc-wire-live.mjs",
             "tools/web-reach-stage-live.mjs"
           ]
         },
@@ -2547,6 +2572,7 @@
             "tools/w-makers-live.mjs",
             "tools/web-adapters-live.mjs",
             "tools/web-assemble-live.mjs",
+            "tools/web-capc-wire-live.mjs",
             "tools/web-reach-stage-live.mjs"
           ]
         },
@@ -3171,6 +3197,7 @@
             "tools/w-makers-live.mjs",
             "tools/web-adapters-live.mjs",
             "tools/web-assemble-live.mjs",
+            "tools/web-capc-wire-live.mjs",
             "tools/web-reach-stage-live.mjs"
           ]
         },
@@ -3187,6 +3214,7 @@
             "tools/w-makers-live.mjs",
             "tools/web-adapters-live.mjs",
             "tools/web-assemble-live.mjs",
+            "tools/web-capc-wire-live.mjs",
             "tools/web-reach-stage-live.mjs"
           ]
         },

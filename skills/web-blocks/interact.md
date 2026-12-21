@@ -23,6 +23,29 @@ Props (JSON):
 - `bed` (string, default ``): The id of the ambient bed in the manifest
 - `volume` (number, default `0.6`): Master volume. values: 0 to 1
 
+## glow-surfaces
+
+A soft spotlight or a glare band that follows the pointer over a card;
+its strength is capped so the text stays legible.
+
+**Package:** `@payroll/marketing-site-runtime`, `mountSpotlight`
+(mount)
+**Needs:** none
+**Budget:** 2500 bytes gzip
+**Reduced motion:** The light rests at one fixed point.
+**Right to left:** yes; No directional layout; text follows dir.
+**No-script fallback:** The card with its words on the base colour.
+
+Props (JSON):
+
+- `mode` (string, default `spotlight`): Which light. values: spotlight,
+  glare
+- `radius` (integer, default `220`): Spotlight radius in px. values: 80 to
+  500
+- `text` (string, default `#eef1f5`): Text colour of the card
+- `base` (string, default `#14181f`): Card colour under the light
+- `glow` (string, default `#c8a24a`): Colour of the light
+
 ## loader-intro
 
 An intro wait with real byte progress, a six second cap, a skip button
@@ -43,6 +66,50 @@ Props (JSON):
 - `capMs` (integer, default `6000`): Longest wait in milliseconds. values:
   500 to 6000
 - `arabicDigits` (boolean, default `false`): Show Arabic-Indic digits
+
+## micro-tactile
+
+A press-and-hold button or a slide-to-confirm track; the mount's text
+is the label, a confirmed press opens a page.
+
+**Package:** `@payroll/marketing-site-runtime`, `mountHold` (mount)
+**Needs:** none
+**Budget:** 4000 bytes gzip
+**Reduced motion:** Fills at once; no sliding or spring.
+**Right to left:** yes; The track and fill run from the end.
+**No-script fallback:** The mount's text, as a line or link.
+
+Props (JSON):
+
+- `mode` (string, default `hold`): Hold or slide. values: hold, slide
+- `ms` (integer, default `1500`): Hold time in ms. values: 600 to 4000
+- `lang` (string, default `en`): Language of the built-in words. values:
+  en
+- `href` (string, default ``): A page of this order to open when confirmed
+
+## paper-fx
+
+A card that flips between two faces, or a card with a perforated stub
+that tears off.
+
+**Package:** `@payroll/marketing-site-runtime`, `mountFlip` (mount)
+**Needs:** none
+**Budget:** 3500 bytes gzip
+**Reduced motion:** The faces swap at once; the stub is removed at
+once.
+**Right to left:** yes; The flip and the tear start from the end.
+**No-script fallback:** Both faces one under the other, in plain text.
+
+Props (JSON):
+
+- `mode` (string, default `flip`): Flip or tear. values: flip, tear
+- `ms` (integer, default `600`): Flip time in ms. values: 200 to 1500
+- `perspective` (integer, default `1200`): Flip depth in px. values: 400
+  to 2400
+- `perforation` (number, default `0.25`): Tear: stub share of the width.
+  values: 0.1 to 0.5
+- `seed` (integer, default `7`): Tear: shape of the torn edge. values: 1
+  to 99
 
 ## scene-events
 

@@ -4,6 +4,7 @@
 // parameters must be names a style sheet can read.
 import path from 'node:path';
 import { PICTURE_HOST } from '../registry.mjs';
+import { fxFaults } from '../fx/checks.mjs';
 
 const root = path.resolve(path.dirname(new URL(import.meta.url).pathname),
   '..', '..', '..', '..');
@@ -69,5 +70,6 @@ export async function stageFaults(d, props, inner, files) {
   if (d.id === 'scene-events') out.push(...events(d, props));
   if (d.id === 'scene-variables') out.push(...variables(d, props));
   if (FX[d.id]) out.push(...await effect(d, props));
+  out.push(...fxFaults(d, props, inner, files));
   return out;
 }

@@ -23,6 +23,10 @@ Props (JSON):
 
 ## shader-aurora
 
+**Not on client pages:** blob, mesh or aurora filler background
+(blob-bg, docs/standards/ui-bans-2.md). The assembler refuses this
+block; do not place it.
+
 A full-frame WebGL2 aurora shader: curtain-aurora, veil-aurora,
 dome-aurora, barcode-curtain.
 

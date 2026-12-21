@@ -13,7 +13,7 @@ description: >-
 Generated from the `WEB_BLOCKS` of each package by `npm run gen`. Do
 not edit by hand. The same list, as data, is `org/web-blocks.json`.
 
-54 blocks in 10 families.
+69 blocks in 15 families.
 
 ## How a block is placed
 
@@ -32,24 +32,32 @@ motion each block shows what its entry says.
 
 ## Families
 
+- [background](background.md): `bg-liquid`, `bg-retro`
+- [camera](camera.md): `webcam-grid`
 - [embed](embed.md): `embed-target`
-- [interact](interact.md): `audio-bed`, `loader-intro`, `scene-events`
+- [interact](interact.md): `audio-bed`, `glow-surfaces`, `loader-intro`,
+  `micro-tactile`, `paper-fx`, `scene-events`
 - [layers](layers.md): `blur-lens-effects`, `distort-effects`,
   `distort-feedback`, `layer-stack`
 - [media](media.md): `alpha-loop`, `ar-viewer`, `hls-film`,
   `screen-device`
-- [pictures](pictures.md): `cloth-layer`, `depth-relight`,
-  `mockup-screen-clip`, `stylise-picture`, `video-fx-clip`
+- [navigation](navigation.md): `nav-fx`
+- [pictures](pictures.md): `cloth-layer`, `cursor-image`, `depth-relight`
+  (not on client pages), `gallery-fx`, `mockup-screen-clip`,
+  `stylise-picture`, `video-fx-clip`
 - [scene](scene.md): `atmos-hero`, `clip-scrub`, `env-scene`,
-  `explode-product`, `fluid-ink`, `ktx2-model`, `msdf-text`, `portal-scene`,
-  `post-grade`, `sdf-solid`, `shatter-shards`, `strands-hair`
+  `explode-product`, `fluid-ink`, `globe`, `ktx2-model`, `msdf-text`,
+  `portal-scene`, `post-grade`, `sdf-solid`, `shatter-shards`,
+  `strands-hair`
 - [scroll](scroll.md): `keys-scroll`
-- [shaders](shaders.md): `scene-variables`, `shader-aurora`,
-  `shader-extra`, `shader-fabric`, `shader-light`, `shader-pattern`,
+- [shaders](shaders.md): `scene-variables`, `shader-aurora` (not on client
+  pages), `shader-extra`, `shader-fabric`, `shader-light`, `shader-pattern`,
   `shader-sky`, `shader-solid`, `shader-vortex`, `shader-water`
+- [text](text.md): `text-cycle`, `text-gl`, `text-marks`, `text-swap`
 - [type](type.md): `particle-form`, `text-preset`
 - [ui](ui.md): `ui-micro-accordion`, `ui-micro-breadcrumb`,
   `ui-micro-checkbox`, `ui-micro-input`, `ui-micro-modal`,
   `ui-micro-pagination`, `ui-micro-range`, `ui-micro-selector`,
   `ui-micro-stepper`, `ui-micro-switch`, `ui-micro-tooltip`,
   `ui-motion-piece`
+- [utility](utility.md): `site-utils`
