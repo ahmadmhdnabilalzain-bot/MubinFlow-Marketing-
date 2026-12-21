@@ -47,13 +47,18 @@ const take = (text, label) => [...String(text).matchAll(new RegExp(
   `^${label}: (.*)$`, 'gm'))].map((m) => m[1].trim());
 
 /** Where the revised plan does not say what the client's script says:
- * its voice lines and its length. [] when it does. */
+ * its voice lines, its on-screen text and its length. [] when it does. */
 export function scriptFaults(text, w) {
   const want = take(text, 'Voice').filter((x) => x !== 'none');
   const got = take(scriptOf(w).en, 'Voice').filter((x) => x !== 'none');
   const why = [];
   if (JSON.stringify(want) !== JSON.stringify(got)) why.push('the plan '
     + 'does not carry the voice lines of your script word for word');
+  const shown = (t) => take(t, 'On-screen text').filter((x) =>
+    x !== 'none');
+  if (JSON.stringify(shown(text)) !== JSON.stringify(shown(
+    scriptOf(w).en))) why.push('the plan does not carry the on-screen '
+    + 'text of your script word for word');
   const len = take(text, 'Length')[0], made = take(scriptOf(w).en,
     'Length')[0];
   if (len && made && len !== made && /^\d/.test(len)) why.push(

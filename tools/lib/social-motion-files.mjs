@@ -132,7 +132,15 @@ export async function checkFile({ name, bytes }) {
     `${name}: ${w}`) } : { ok: true, kind, facts: got.facts };
 }
 
-const dirOf = (base, c, o) => path.join(base, 'files', c, o);
+const SAFE = /^[A-Za-z0-9][A-Za-z0-9_.-]{0,79}$/;
+/** The folder of an order's files; the client and order ids are one
+ * path part each, never a path (no `..`, no separator). */
+const dirOf = (base, c, o) => {
+  if (!SAFE.test(String(c)) || !SAFE.test(String(o))
+    || /\.\./.test(`${c}${o}`)) throw new Error('the client or order is '
+    + 'not a plain id');
+  return path.join(base, 'files', c, o);
+};
 const EXT = { glb: 'glb', lottie: 'json', rive: 'riv', clip: 'mp4' };
 
 /** Keeps a client's file for an order (the order form's door): refused
@@ -144,12 +152,19 @@ export async function attachFile(base, c, o, { name, bytes }) {
   const id = idOf(name);
   if (!id) return { ok: false, reasons: [`${name}: the name holds no `
     + 'letters or digits'] };
-  const dir = dirOf(base, c, o);
+  let dir;
+  try { dir = dirOf(base, c, o); } catch (e) {
+    return { ok: false, reasons: [`${name}: ${e.message}`] };
+  }
   fs.mkdirSync(dir, { recursive: true });
   const b = Buffer.from(bytes);
   const stored = `${id}.${EXT[got.kind]}`;
   fs.writeFileSync(path.join(dir, stored), b);
   const index = readIndex(dir);
+  // a file of the same id kept under another extension is replaced
+  for (const x of index) if (x.id === id && x.stored !== stored) {
+    fs.rmSync(path.join(dir, x.stored), { force: true });
+  }
   const file = { id, kind: got.kind, name, stored, bytes: b.length,
     sha256: createHash('sha256').update(b).digest('hex'),
     facts: got.facts, rights: rightsLine() };
