@@ -4,7 +4,7 @@
 import {
   MARKETING_MODEL_LIMITS, MARKETING_RENDER_ARTIFACTS,
   MARKETING_RENDER_WEB_ROUTE, MarketingRenderOutput,
-  type MarketingMediaRenderInput,
+  type MarketingMediaRenderInput, type MarketingOutputProfile,
 } from "@payroll/contract";
 import { marketingCatalogueEntry } from "@payroll/engine/marketing";
 import { marketingOk } from "../ports";
@@ -80,7 +80,9 @@ async function framesHeld(env: MarketingToolEnv, refs: string[]) {
 
 type Job = { id: string; n: number };
 type Ctx = { env: MarketingToolEnv; i: MarketingMediaRenderInput;
-  job: Job; left: MarketingRenderLeft; ref: string };
+  job: Job; left: MarketingRenderLeft; ref: string;
+  /** The size the render is made at: the right size of its places. */
+  size?: Pick<MarketingOutputProfile, "width" | "height" | "frameRate"> };
 
 /** `media_render`: one render of the caller's own piece. */
 export async function marketingToolRender(env: MarketingToolEnv,
@@ -101,7 +103,8 @@ export async function marketingToolRender(env: MarketingToolEnv,
     return marketingToolNo("store-failed", put.message);
   }
   await marketingRenderAttach(env, got.job, put.ref);
-  return call({ env, i, job: got.job, left: got.left, ref: put.ref });
+  return call({ env, i, job: got.job, left: got.left, ref: put.ref,
+    ...(got.size ? { size: got.size } : {}) });
 }
 
 /** Ends a render that gave nothing: the job, and its source. */
@@ -116,6 +119,11 @@ async function call(c: Ctx): Promise<MarketingToolAnswer> {
   try {
     r = await env.ports.media.renderPiece(env.run.client, { piece: i.piece,
       route: i.route, source: c.ref, mode: i.mode,
+      ...(c.size && (c.size.width || c.size.height)
+        ? { size: { ...(c.size.width ? { width: c.size.width } : {}),
+          ...(c.size.height ? { height: c.size.height } : {}),
+          ...(c.size.frameRate ? { frameRate: c.size.frameRate } : {}) } }
+        : {}),
       ...(i.times ? { times: i.times } : {}) });
   } catch {
     await end(c, "failed");
@@ -146,6 +154,34 @@ export function marketingModelTooBig(out: MarketingRenderOutput):
     + `${L.maxBytes} (20 MB). Make it lighter and render it again.` : null;
 }
 
+/** The pixels of a PNG, read from its header, or null. */
+function pngPixels(b: Uint8Array): { w: number; h: number } | null {
+  const sig = [0x89, 0x50, 0x4e, 0x47];
+  if (b.length < 24 || sig.some((x, k) => b[k] !== x)) return null;
+  const v = new DataView(b.buffer, b.byteOffset, b.byteLength);
+  return { w: v.getUint32(16), h: v.getUint32(20) };
+}
+
+/** The words of a refusal when a still is above the right size the
+ * render was held to (4i), else null. The studio takes its canvas from
+ * the source, so the size is checked on what it made. */
+async function framesOver(c: Ctx, out: MarketingRenderOutput):
+  Promise<string | null> {
+  const { width: w, height: h } = c.size ?? {};
+  if (!w || !h || c.i.mode !== "stills") return null;
+  const [lo, hi] = [Math.min(w, h), Math.max(w, h)];
+  for (const f of out.frames) {
+    const got = await c.env.ports.files.read(c.env.run.client, f.ref);
+    const px = got.ok ? pngPixels(got.bytes) : null;
+    if (px && (Math.min(px.w, px.h) > lo || Math.max(px.w, px.h) > hi)) {
+      return `the frames are ${px.w} x ${px.h}, above the right size of `
+        + `${w} x ${h} that the places this piece shows in state (4i): `
+        + "set the canvas to at most that size and render again";
+    }
+  }
+  return null;
+}
+
 async function done(c: Ctx, raw: unknown): Promise<MarketingToolAnswer> {
   const { env, i } = c;
   const o = MarketingRenderOutput.safeParse(raw);
@@ -160,6 +196,11 @@ async function done(c: Ctx, raw: unknown): Promise<MarketingToolAnswer> {
       + "whole; nothing was kept", "unavailable");
   }
   const out = o.data;
+  const over = await framesOver(c, out);
+  if (over) {
+    await end(c, "refused");
+    return marketingToolNo("render-refused", over);
+  }
   const big = i.mode === "model" ? marketingModelTooBig(out) : null;
   if (big) {
     await end(c, "refused");

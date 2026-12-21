@@ -2,6 +2,7 @@
 import { z } from "zod";
 import { IsoDate, Timestamp, text } from "./primitives";
 import { MarketingId } from "./marketing-id";
+import { MarketingOutputKind } from "./marketing-output-ceilings";
 import {
   MarketingClientId,
   MarketingFileRef,
@@ -110,6 +111,27 @@ function checkState(j: Job, ctx: Ctx) {
   }
 }
 
+/** How a job's size was worked out (4i): where the piece will show,
+ * the ceiling each place stated or did not, and the size asked before
+ * it was held to them. The size made is the job's `rightSize`. */
+export const MarketingJobSizing = z.strictObject({
+  destinations: z.array(z.strictObject({
+    platform: z.string().min(1).max(40), kind: MarketingOutputKind,
+  })).min(1),
+  uses: z.array(z.strictObject({
+    platform: z.string().min(1).max(40), kind: MarketingOutputKind,
+    use: z.enum(["stated", "none"]), note: z.string().max(300),
+    source: z.httpUrl().optional(), read: IsoDate.optional(),
+  })),
+  requested: z.strictObject({
+    width: z.number().int().min(1).optional(),
+    height: z.number().int().min(1).optional(),
+    frameRate: z.number().positive().optional(),
+    bitRateKbps: z.number().int().min(1).optional(),
+  }),
+});
+export type MarketingJobSizing = z.infer<typeof MarketingJobSizing>;
+
 /** One paid call that produces or changes media, with its cost. */
 export const MarketingMediaJob = z.strictObject({
   id: MarketingId,
@@ -124,6 +146,7 @@ export const MarketingMediaJob = z.strictObject({
   requestSheet: MarketingFileRef,
   asked: MarketingOutputProfile,
   rightSize: MarketingOutputProfile,
+  sizing: MarketingJobSizing.optional(),
   attempt: z.number().int().min(1),
   task: MarketingId.optional(),
   via: MarketingJobVia.optional(),

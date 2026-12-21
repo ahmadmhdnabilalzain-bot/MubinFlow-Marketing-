@@ -196,6 +196,7 @@ export * from "./marketing-product-kept";
 export * from "./marketing-product-lettering";
 export * from "./marketing-product-media";
 export * from "./marketing-product-media-profile";
+export * from "./marketing-output-ceilings";
 export * from "./marketing-product-money";
 export * from "./marketing-product-names";
 export * from "./marketing-product-operator";

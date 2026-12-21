@@ -16,6 +16,8 @@ export * from "./cost-parts";
 export * from "./cost-spread";
 export * from "./attempts";
 export * from "./right-size";
+export * from "./right-size-kinds";
+export * from "./slot-destinations";
 export * from "./funding";
 export * from "./level";
 export * from "./scope";
