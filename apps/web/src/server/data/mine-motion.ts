@@ -49,8 +49,8 @@ const repo = (env: Env) => [env["MARKETING_REPO_ROOT"], process.cwd(),
   path.resolve(process.cwd(), ".."), path.resolve(process.cwd(), "../..")]
   .find((d) => d && fs.existsSync(path.join(d,
     "tools/lib/visual-flow-moves.mjs"))) ?? process.cwd();
-type Order = { client?: string; jobNumber?: string; picks?: unknown[];
-  motion?: { motion?: Motion }; signed?: string[] };
+type Order = { client?: string; job?: string; jobNumber?: string;
+  picks?: unknown[]; motion?: { motion?: Motion }; signed?: string[] };
 const fileOf = (env: Env, client: string) => env["MARKETING_ORDERS_DIR"]
   ? path.resolve(env["MARKETING_ORDERS_DIR"], client, "order.json") : null;
 
@@ -87,14 +87,15 @@ export async function chooseMotion(seat: Seat, client: string, job: string,
   motion: string, env: Env = process.env, extra: object = {}):
 Promise<Result<{ motion: Motion }>> {
   const s = await seatFor(seat, client, ["client-owner"]);
-  return s.ok ? writeMotion(client, job, motion, env, extra) : s;
+  return s.ok
+    ? writeMotion(client, job, motion, env, extra, seat.signer.name) : s;
 }
 
 /** The write itself, for a caller that has settled who the client is
  * (the page's action, the launch walk). */
 export async function writeMotion(client: string, job: string,
-  motion: string, env: Env = process.env, extra: object = {}):
-Promise<Result<{ motion: Motion }>> {
+  motion: string, env: Env = process.env, extra: object = {},
+  who?: string): Promise<Result<{ motion: Motion }>> {
   if (!(MOTIONS as readonly string[]).includes(motion)) {
     return no("invalid", "choose static, 3D or animated");
   }
@@ -113,8 +114,11 @@ Promise<Result<{ motion: Motion }>> {
   const lines: string[] = [];
   const log = console.log;
   try {
-    fs.writeFileSync(rec, JSON.stringify({ motion, by: { name: "client",
-      role: "client" }, at: new Date().toISOString() }));
+    // on our own site the owner is the customer (LEDGER 4xu), as at
+    // the pick: the flow reads the choice as the owner's
+    const role = got.o.job === "agency-only" ? "owner" : "client";
+    fs.writeFileSync(rec, JSON.stringify({ motion, by: {
+      name: who ?? role, role }, at: new Date().toISOString() }));
     process.exitCode = 0;
     console.log = (...a: unknown[]) => { lines.push(a.join(" ")); };
     mod.motion(got.f, rec);

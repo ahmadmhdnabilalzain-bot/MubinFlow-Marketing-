@@ -25,27 +25,38 @@ const here = new URL('../../', import.meta.url);
 const PNG = [0x89, 0x50, 0x4e, 0x47];
 export const isPng = (b) => PNG.every((x, i) => b[i] === x);
 
+const LOGO = /\.(svg|png|jpe?g|webp|gif|avif|ico)$/i;
+const isFile = (f) => fs.existsSync(f) && fs.statSync(f).isFile();
+const inside = (dir, f) => f.startsWith(`${dir}${path.sep}`);
+
+/** The logo files the order itself names: the client's kept ones, or
+ * the one made and approved for a client with none. */
+export const keptLogos = (order) => logoFiles(order?.brand?.kind
+  === 'existing' ? order.brand.logo?.file : order?.logoJob?.file);
+
 /** The wordmark file of a concept, or undefined. The concept's own
- * `logo` file name comes first; only a concept that names none falls
- * back to the order's kept logo files, then the supplied wordmark. A
- * named file that is not found is never swapped for another. The
- * folders: `--brand-dir`, then the screen folders. */
+ * `logo` names come first; only a concept that names none falls back to
+ * the order's kept logo files, and only an order that names none (never
+ * a client job) to the supplied wordmark. A named file that is not
+ * found is never swapped for another. The folders: `--brand-dir`, the
+ * order's `brandDir`, then the screen folders. A name is data: only a
+ * picture inside those folders is taken, plus the file the order's
+ * logo job recorded. */
 export function wordmarkFile(order, opts = {}, concept) {
-  const kept = [];
-  try {
-    const s = order?.brand;
-    kept.push(...logoFiles(s?.kind === 'existing' ? s.logo?.file
-      : order?.logoJob?.file));
-  } catch { /* none recorded */ }
-  const folders = [opts['brand-dir'], ...screenFolders(order, opts)]
-    .filter(Boolean).map((d) => path.resolve(d));
-  const names = concept?.logo ? [concept.logo] : [...kept, WORDMARK];
-  for (const name of names) {
+  const kept = keptLogos(order);
+  const own = order?.job === 'client' ? [] : [WORDMARK];
+  const folders = [opts['brand-dir'], order?.brandDir,
+    ...screenFolders(order, opts)].filter(Boolean).map((d) => path.resolve(d));
+  const recorded = order?.logoJob?.file && path.resolve(order.logoJob.file);
+  const names = concept?.logo ? logoFiles(concept.logo)
+    : kept.length ? kept : own;
+  for (const name of names.filter((n) => LOGO.test(n))) {
     const direct = path.resolve(name);
-    if (fs.existsSync(direct) && fs.statSync(direct).isFile()) return direct;
+    if ((direct === recorded || folders.some((d) => inside(d, direct)))
+      && isFile(direct)) return direct;
     for (const dir of folders) {
       const f = path.join(dir, path.basename(name));
-      if (fs.existsSync(f) && fs.statSync(f).isFile()) return f;
+      if (isFile(f)) return f;
     }
   }
   return undefined;
