@@ -4008,3 +4008,10 @@ The owner's words are in
   bills per connected account with the first two free and no plan tiers
   (zernio.com/pricing, read 2026-12-21), so the test starts on the free
   two accounts and grows by account.
+- **4wt** (2026-12-21) Owner, on knowledge search: "Questions will
+  never be worded exactly. Keep that in mind". Rule: retrieval is
+  judged on questions worded differently from the knowledge (paraphrase
+  and no shared words), on a held-out set never used to tune it; exact-
+  wording scores prove nothing alone. Target for launch: held-out
+  paraphrase top-3 recall of at least 85 per cent, by meaning-based
+  (embedding) search joined with keyword search and the reranker.

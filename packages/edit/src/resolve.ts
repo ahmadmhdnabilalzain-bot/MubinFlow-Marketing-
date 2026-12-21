@@ -11,6 +11,7 @@ import path from "node:path";
 import { DEFAULT_EXPORT, type ExportSettings } from "./blender-job";
 import { toCdl } from "./cdl";
 import type { FinishingEngine } from "./finishing";
+import { sha256File } from "./hash-file";
 import { layout, totalFrames } from "./layout";
 import { mixSound } from "./mix";
 import { toOtio } from "./otio";
@@ -180,7 +181,6 @@ async function finish(t: Timeline, ro: RenderOptions, file: string,
   if (!fs.existsSync(file)) return no("render", `no file at ${file}`);
   const fps = t.canvas.fps;
   const total = totalFrames(t);
-  const { createHash } = await import("node:crypto");
   const l = await loudnessOf(file).catch(() => null);
   return { ok: true, mode: ro.mode, engine: TIER, draft: false,
     report: { resolve: x.hello, notes: [...new Set(x.notes)] }, file,
@@ -189,6 +189,5 @@ async function finish(t: Timeline, ro: RenderOptions, file: string,
     measures: { frames: total, seconds: total / fps,
       width: t.canvas.width, height: t.canvas.height, fps,
       bytes: fs.statSync(file).size, loudnessLufs: l?.integrated ?? null,
-      sha256: createHash("sha256").update(fs.readFileSync(file))
-        .digest("hex") } };
+      sha256: sha256File(file) } };
 }

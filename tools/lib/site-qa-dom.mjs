@@ -52,8 +52,10 @@ export function readTraits() {
     const own = el.parentElement ? [...el.parentElement.childNodes]
       .some((n) => n.nodeType === 3 && n.textContent.trim()) : false;
     return { i: Number(el.dataset.qaI), href,
-      frag: link && /^#./.test(href) ? !!document.getElementById(
-        decodeURIComponent(href.slice(1))) : true,
+      frag: link && /^#./.test(href) ? !!(document.getElementById(
+        href.slice(1)) || document.getElementById(
+        (() => { try { return decodeURIComponent(href.slice(1)); }
+        catch { return ''; } })())) : true,
       inline: link && getComputedStyle(el).display === 'inline' && own,
       tab: !el.disabled && el.tabIndex >= 0 && stops(el) };
   });

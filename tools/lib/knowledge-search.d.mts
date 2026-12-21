@@ -14,8 +14,9 @@ export type FileEntry = { hash: string; tags: string[];
   sections: [number, number, string][] };
 export function fileEntry(text: string): FileEntry;
 export type Doc = { heading: string; tags: string[]; path: string;
-  text: string };
+  text: string; label?: string };
 export class Bm25<D extends Doc> {
   constructor(docs: D[]);
-  search(query: string, limit?: number): { doc: D; score: number }[];
+  search(query: string, limit?: number, keep?: (d: D) => boolean):
+    { doc: D; score: number }[];
 }

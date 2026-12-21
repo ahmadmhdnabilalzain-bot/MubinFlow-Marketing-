@@ -90,7 +90,7 @@ describe("a client's own model", () => {
     const big = await checkModel({ name: "x.glb",
       bytes: new Uint8Array(MAX_UPLOAD_BYTES + 1), ...own });
     expect(big.ok).toBe(false);
-    if (!big.ok) expect(big.why).toMatch(/the most we take is 25\.0 MB/);
+    if (!big.ok) expect(big.why).toMatch(/the most we take is 200\.0 MB/);
   });
   it("refuses a model with too many triangles as sent", async () => {
     const n = Math.ceil(Math.sqrt(MAX_SENT_TRIANGLES / 2)) + 10;

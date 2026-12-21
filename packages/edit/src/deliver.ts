@@ -2,12 +2,12 @@
 // profile, and the finished file is run through the profile's checker.
 // A file that fails it is not a deliverable and is refused with the
 // checker's words.
-import { createHash } from "node:crypto";
 import fs from "node:fs";
 import { checkFile, type CheckResult, type DeliveryProfile }
   from "@payroll/marketing-delivery-profiles";
 import { DEFAULT_EXPORT, type ExportSettings } from "./blender-job";
 import type { FinishingEngine } from "./finishing";
+import { sha256File } from "./hash-file";
 import type { Refused, Rendered, RenderOptions } from "./render";
 import { normaliseLoudness } from "./loudnorm";
 import type { Timeline } from "./timeline";
@@ -54,8 +54,7 @@ now?: string): Promise<Delivered | Refused> {
     : null;
   if (norm) {
     r.measures = { ...r.measures, loudnessLufs: norm.afterLufs,
-      bytes: fs.statSync(r.file).size, sha256: createHash("sha256")
-        .update(fs.readFileSync(r.file)).digest("hex") };
+      bytes: fs.statSync(r.file).size, sha256: sha256File(r.file) };
   }
   const delivery = await checkFile(r.file, p, now ? { now } : {});
   if (!delivery.ok) return { ok: false, refusals: delivery.differences

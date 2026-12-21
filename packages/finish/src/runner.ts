@@ -53,8 +53,9 @@ function deviceOf(r: Rendering): string {
 async function storeAll(o: FinishRunnerOptions, client: string,
   r: Extract<Rendering, { ok: true }>): Promise<FinishOutput | string> {
   const keep = async (file: string, extension: string) => {
-    const put = await o.files.put(client, { purpose: "media", extension,
-      bytes: new Uint8Array(fs.readFileSync(file)) });
+    // Read in pieces: a film is never held whole.
+    const put = await o.files.putFile(client, { purpose: "media",
+      extension, path: file });
     return put.ok ? put.ref : null;
   };
   const frames: FinishOutput["frames"] = [];
@@ -82,10 +83,10 @@ async function readIn(o: FinishRunnerOptions, q: FinishRequest,
     return no("refused", "the timeline is not JSON");
   }
   for (const s of raw.sources ?? []) {
-    const g = await o.files.read(q.client, s.path);
-    if (!g.ok) return no("refused", `source ${s.id}: ${g.message}`);
     const file = path.join(dir, `${s.id}${path.extname(s.path)}`);
-    fs.writeFileSync(file, g.bytes);
+    // Written to the folder in pieces: a film is never held whole.
+    const g = await o.files.readToFile(q.client, s.path, file);
+    if (!g.ok) return no("refused", `source ${s.id}: ${g.message}`);
     s.path = file;
   }
   const t = marketingEditRead(raw);
