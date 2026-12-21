@@ -30,20 +30,20 @@ store documents, the sign-in and pick pages in a browser, the flow's
 
 ## Done by hand by the harness
 
-- The brief read-back is confirmed by `harness/readback.ts`. The app has
+- The brief read-back is confirmed by `tests/readback.ts`. The app has
   no page for it on a website order.
 - The first tick meets that hold and backs off 15 minutes;
-  `harness/start.sh` drops that one job row (an operator's retry).
+  `tests/start.sh` drops that one job row (an operator's retry).
 
 ## Run it
 
 PostgreSQL on 127.0.0.1:5439, then from the repository root:
 
-    bash lab/w-cards-app/harness/start.sh
-    bash lab/w-cards-app/harness/kill-run.sh
-    bash lab/w-cards-app/harness/web.sh &
-    npx tsx lab/w-cards-app/harness/shots.ts before-pick --pick
-    npx tsx lab/w-cards-app/harness/shots.ts picked
+    bash lab/w-cards-app/tests/start.sh
+    bash lab/w-cards-app/tests/kill-run.sh
+    bash lab/w-cards-app/tests/web.sh &
+    npx tsx lab/w-cards-app/tests/shots.ts before-pick --pick
+    npx tsx lab/w-cards-app/tests/shots.ts picked
 
 The pick locks after 5 minutes; the running worker then starts the
 expansion.

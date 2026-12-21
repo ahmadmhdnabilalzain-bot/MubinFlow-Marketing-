@@ -1,7 +1,7 @@
 // The client's pick page in a browser: signs in by e-mail code, shoots
 // the page at 1440 and 390 px in English and Arabic, and (with `--pick`)
 // picks the second card through the page's own form.
-//   npx tsx lab/w-cards-app/harness/shots.ts <name> [--pick]
+//   npx tsx lab/w-cards-app/tests/shots.ts <name> [--pick]
 import { createRequire } from "node:module";
 import path from "node:path";
 

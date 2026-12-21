@@ -265,7 +265,8 @@ function recordOf(order, runs, c, cost) {
     model: runs.at(-1)?.model ?? 'unknown', round: runs.length,
     files: [rel(c.docFile)], findings: 0, points: [],
     returns: runs.filter((r) => r.kind === 'submit').length,
-    decidedBy: null, done: true, started: runTime(runs, 0), finished: runTime(runs, -1),
+    decidedBy: null, done: true, started: runTime(runs, 0),
+    finished: runTime(runs, -1),
     costUsd: cost, orderFileVersion: order.orderVersion ?? 1,
     reviewFile: rel(c.reviews.at(-1).abs),
     reviewFiles: c.reviews.map((x) => rel(x.abs)) };

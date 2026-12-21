@@ -5,24 +5,23 @@ token is counted as four characters unless a line says it was measured.
 
 ## What was upgraded (from git)
 
-184 commits touched the pool's map, scope, cards or door in the last day:
-- Regenerate after w-web-fix-site; lab rebuild re-run
-- Wrap pool-ingests lines
-- Form mount in the site runtime folder; regenerate pool; loader held back
-  tests (W-WEB-FIX-SITE)
-- Fix suite 3h: frozen owner order for sign tests, Zernio v2 body in tests,
-  gen-loop, option, month, frame and actor lists, Choosing section, Markov
-  wording, dvh
-- Regenerate after fix-suite-3 and w-web-fix-pool
-- Regenerate after fix-suite-3 s6 and w-web-fix-platform
-- Pool: align website knowledge with the lead's rulings 4xp, 4xq
-- Fix suite 3g: espeak-ng in CI, craft paragraph measure, true-peak claim
-  follows the measure, marketing prefix on 21 exports, Arabic scope for new
-  cases
-- Regenerate after LEDGER 4xq
-- Regenerate pool after fix-suite-3
-- Merge fix-suite-3 (perPeriod); LEDGER 4xq lead's web calls
-- Regenerate after merging review-memory, script-first r2, social-doors
+18 commits touched the pool's map, scope, cards or door in the last day:
+- LEDGER 4yq: owner allows the reviews of order mubinflow-ae-site
+- Owner's one-step lift of 4ua for the brief v9 review (4ym)
+- LEDGER 4yd: Fable writes the spec only; Sonnet or Haiku applies fixes
+  (owner)
+- LEDGER 4yc: no pick change window on website orders; select on the page
+  (owner)
+- LEDGER 4yb: brief v9 wording from the owner (brand, Vision, AI wording,
+  rivals)
+- LEDGER 4ya: mubinflow.ae shows only the live products (owner)
+- LEDGER 4xz: owner asks a Fable sub-session for W-CONVERGE; brief
+- Survey ten repositories; three ingests; scroll-kit address-bar fix
+- Handover for the owner's account switch; chat record of 20-21 December
+- Record 4xx: no spend cap stops a run; repair and resume, no blind reruns
+- Record 4xw: own-site cap USD 70, council repair pass
+- Merge FIX-SUITE-3 slice 8; click depth back to the owner's 2; HANDOVER
+  trimmed to current state
 
 Ingest journal: 447 ingests on 2026-12-20, 2026-12-21.
 
@@ -69,11 +68,11 @@ cached prefix; a seat with a shell may open a segment or read a source.
 
 | step | size | tokens (about) |
 | --- | --- | --- |
-| make | 458 KB | 117246 |
-| review | 279 KB | 71297 |
-| plan | 243 KB | 62247 |
-| study | 596 KB | 152569 |
-| all | 236 KB | 60330 |
+| make | 458 KB | 117316 |
+| review | 279 KB | 71367 |
+| plan | 243 KB | 62317 |
+| study | 596 KB | 152639 |
+| all | 236 KB | 60400 |
 
 - make opens: rules, craft, taste
 - review opens: rules, review-bar, taste
@@ -104,7 +103,7 @@ Left out of the pool on purpose:
 
 | part | characters | tokens (about) |
 | --- | --- | --- |
-| stable door prefix (cached) | 377502 | 94376 |
+| stable door prefix (cached) | 377783 | 94446 |
 | pack list after it | 462 | 116 |
 
 By size, 93.2 per cent of a call is the stable prefix, which a warm call reads
