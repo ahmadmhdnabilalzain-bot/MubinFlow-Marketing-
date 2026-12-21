@@ -479,7 +479,7 @@ takes. A value outside a list is refused.
 
 ## site-utils
 
-- mode:progress|hide|share|squircle|keys="progress"
+- mode:progress|hide|share|squircle|keys|exit="progress"
 - colour:string="currentColor"
 - height:integer=3
 - radius:integer=28

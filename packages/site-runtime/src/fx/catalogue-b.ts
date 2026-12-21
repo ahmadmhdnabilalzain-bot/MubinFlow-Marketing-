@@ -64,10 +64,11 @@ export const FX_B: WebBlockDescriptor[] = [
     mount: "mountProgress",
     what: "A small page utility on the mount: a reading progress bar, " +
       "a header that hides on scroll down, a share button, squircle " +
-      "corners or single-key shortcuts that move down, up and to search.",
+      "corners, single-key shortcuts or one calm exit prompt of the " +
+      "mount's words, shown once after cookie consent.",
     props: obj({
       mode: pick("progress",
-        ["progress", "hide", "share", "squircle", "keys"],
+        ["progress", "hide", "share", "squircle", "keys", "exit"],
         "Which utility"),
       colour: str("currentColor", "Progress bar colour",
         { pattern: "^(currentColor|#[0-9a-fA-F]{6})$", maxLength: 12 }),

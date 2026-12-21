@@ -144,8 +144,9 @@ Props (JSON):
 
 ## micro-tactile
 
-A press-and-hold button or a slide-to-confirm track; the mount's text
-is the label, a confirmed press opens a page.
+A press-and-hold button, a slide-to-confirm track, a squish switch
+over the mount's checkbox or a scrub control over its range; the
+mount's text is the label.
 
 **Package:** `@payroll/marketing-site-runtime`, `mountHold` (mount)
 **Needs:** none
@@ -156,7 +157,8 @@ is the label, a confirmed press opens a page.
 
 Props (JSON):
 
-- `mode` (string, default `hold`): Hold or slide. values: hold, slide
+- `mode` (string, default `hold`): Hold, slide, squish (a checkbox) or
+  scrub (a range). values: hold, slide, squish, scrub
 - `ms` (integer, default `1500`): Hold time in ms. values: 600 to 4000
 - `lang` (string, default `en`): Language of the built-in words. values:
   en
