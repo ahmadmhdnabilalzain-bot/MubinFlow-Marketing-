@@ -163,12 +163,14 @@ Playbooks ([site text we write](frameworks/site-text-we-write.md)):
 Frameworks:
 - [Opening situation](frameworks/opening-situation.md): read before the
   first word of any job: blank brief, real voice, or point edit.
+- [Ad scripts](frameworks/ad-script-craft.md): a spoken ad or reel.
+  [Fields](frameworks/ad-script-fields.md),
+  [starters](frameworks/hook-starter-bank.md).
 - [Customer voice](frameworks/voice-of-customer.md): read when mining
   wording. [Awareness](frameworks/awareness-stages.md): the opening.
 - [Structures](frameworks/copy-structures.md): read to choose PAS, AIDA,
   BAB. [Headlines](frameworks/headlines-hooks-ctas.md): a line or CTA.
-- [Claims](frameworks/specificity-proof-claims.md): read when a draft
-  claims, or quotes an average or median.
+- [Claims](frameworks/specificity-proof-claims.md): a draft claims or quotes.
   [Claim research](frameworks/claim-research.md): source one.
 - [Static ad copy](frameworks/static-ad-copy-formats.md): read to write
   statics, offers, review cards and founder notes.
@@ -176,10 +178,8 @@ Frameworks:
   for fake scarcity, fake reviews or invented reasons.
 - [Screen writing](frameworks/writing-for-screen.md): read for voice-over.
   [Kit patterns](frameworks/copy-patterns-at-scale.md): modular kits.
-- [Website kit](frameworks/website-copy-kit.md): read for a value line, first
-  screen, cards, CTA ladder.
-- [Website system copy](frameworks/website-system-copy.md): read for form
-  errors, a not-found page, cookie notice, titles, alt text.
+- [Website kit](frameworks/website-copy-kit.md): value line, first screen, CTAs.
+- [System copy](frameworks/website-system-copy.md): errors, 404, cookies, alt.
 - Website: [t](templates/website-copy.md) [e](examples/bayan-website-copy.md)
 - [Readability](frameworks/readability-scanning-microcopy.md): read for
   pages and forms. [Persuasion](frameworks/persuasion-and-manipulation.md):

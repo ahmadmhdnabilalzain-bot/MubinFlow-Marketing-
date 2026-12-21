@@ -8,7 +8,9 @@ import { MonthView } from "../../../../components/client/month-view";
 import { idParam } from "../../../../lib/params";
 import { monthOf } from "../../../../server/social-view";
 import { requireClientPerson } from "../../../../server/seat";
-import { approveMonthPiece, commentMonthPiece } from "./actions";
+import {
+  approveMonthPiece, approveScript, commentMonthPiece, editScript,
+} from "./actions";
 
 export default async function Month({ params, searchParams }: {
   params: Promise<{ order: string }>;
@@ -21,5 +23,6 @@ export default async function Month({ params, searchParams }: {
   if (!m.ok) return <Refusal code={m.code} message={m.message} />;
   return <MonthView order={order} month={m.value} lang={lang}
     note={q["e"] ? "e" : q["r"] ? "r" : ""} at={new Date().toISOString()}
-    approve={approveMonthPiece} comment={commentMonthPiece} />;
+    approve={approveMonthPiece} comment={commentMonthPiece}
+    approveScript={approveScript} editScript={editScript} />;
 }

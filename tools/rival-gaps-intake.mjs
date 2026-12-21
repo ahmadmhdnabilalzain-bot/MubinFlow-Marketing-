@@ -61,7 +61,8 @@ export function plan(name, data, have) {
   const known = new Set(rivalsOf(service).map((r) => r.id)), seen = new Set();
   for (const raw of data.rows) {
     const row = asCapability(raw);
-    out.problems.push(...rowProblems(row, known).map((m) => `${name}: ${m}`));
+    out.problems.push(...rowProblems(row, known, service)
+      .map((m) => `${name}: ${m}`));
     if (seen.has(row.id)) out.problems.push(`${name}: duplicate ${row.id}`);
     seen.add(row.id);
     if (!have(service).has(row.id)) out.rows.push(row);

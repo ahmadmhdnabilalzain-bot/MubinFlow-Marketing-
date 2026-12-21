@@ -286,7 +286,10 @@
   "evidence": [
    "packages/marketing/tests/marketing/services/result-lessons.test.ts",
    "tools/result-lessons.test.mjs",
-   "docs/verification/result-lessons.txt"
+   "packages/worker-service/tests/result-lessons-job.test.ts",
+   "packages/host-prod/tests/result-lessons-clock.test.ts",
+   "docs/verification/result-lessons.txt",
+   "docs/verification/result-lessons-clock.txt"
   ],
   "why": "W-RESULT-LESSONS built; the lead grades after review"
  },
@@ -385,5 +388,132 @@
    "tools/rules-4up.test.mjs"
   ],
   "why": "app visuals order runs through the coded flow after the freeze"
+ },
+ {
+  "id": "4wy",
+  "class": "rule",
+  "grade": "partial",
+  "evidence": [
+   "tools/rival-gaps.test.mjs"
+  ],
+  "why": "logo-scope exception kind and its rows land in W-LOGO-SCOPE"
+ },
+ {
+  "id": "4wz",
+  "class": "rule",
+  "grade": "partial",
+  "evidence": [
+   "tools/rival-gaps.test.mjs"
+  ],
+  "why": "human-calls exception kind and ROI report land in W-ADS-ROI"
+ },
+ {
+  "id": "4xa",
+  "class": "rule",
+  "grade": "partial",
+  "evidence": [
+   "tools/rules-4up.test.mjs"
+  ],
+  "why": "script-first window built in W-SCRIPT-FIRST"
+ },
+ {
+  "id": "4xb",
+  "class": "rule",
+  "grade": "partial",
+  "evidence": [
+   "tools/rules-4up.test.mjs"
+  ],
+  "why": "5 working days first day built in W-SCRIPT-FIRST"
+ },
+ {
+  "id": "4xc",
+  "class": "rule",
+  "grade": "partial",
+  "evidence": [
+   "tools/rules-4up.test.mjs"
+  ],
+  "why": "connect-button test planned in the staging run (W-STAGING follow-up)"
+ },
+ {
+  "id": "4xd",
+  "class": "rule",
+  "grade": "partial",
+  "evidence": [
+   "tools/rules-4up.test.mjs"
+  ],
+  "why": "own-site order runs after the green suite, before the Fable units"
+ },
+ {
+  "id": "4xe",
+  "class": "rule",
+  "grade": "partial",
+  "evidence": [
+   "tools/rules-4up.test.mjs"
+  ],
+  "why": "owner-judge test lands with W-OWN-SITE-3 (judgeBy owner)"
+ },
+ {
+  "id": "4xf",
+  "class": "rule",
+  "grade": "enforced",
+  "evidence": [
+   "tools/gemini-leak.test.mjs",
+   "tools/no-gemini-arabic.test.mjs"
+  ],
+  "why": "no key in code; Gemini calls go through the Arabic door"
+ },
+ {
+  "id": "4xg",
+  "class": "rule",
+  "grade": "partial",
+  "evidence": [
+   "tools/rules-4up.test.mjs"
+  ],
+  "why": "inbox only in the host setting, checked by the site run"
+ },
+ {
+  "id": "4xh",
+  "class": "rule",
+  "grade": "partial",
+  "evidence": [
+   "tools/rules-4up.test.mjs"
+  ],
+  "why": "Start reads SITE_APP_URL, checked by the site run"
+ },
+ {
+  "id": "4xi",
+  "class": "rule",
+  "grade": "partial",
+  "evidence": [
+   "tools/rules-4up.test.mjs"
+  ],
+  "why": "owner fact for the site footer"
+ },
+ {
+  "id": "4xj",
+  "class": "rule",
+  "grade": "partial",
+  "evidence": [
+   "tools/rules-4up.test.mjs"
+  ],
+  "why": "own-site review is live, owner-judged (4xe)"
+ },
+ {
+  "id": "4xk",
+  "class": "rule",
+  "grade": "partial",
+  "evidence": [
+   "tools/rules-4up.test.mjs"
+  ],
+  "why": "broker page copy from the summary, in the site run"
+ },
+ {
+  "id": "4xl",
+  "class": "rule",
+  "grade": "partial",
+  "evidence": [
+   "tools/rules-4up.test.mjs"
+  ],
+  "why": "own-site-owner-judge test: CD runs, judge off"
  }
 ]

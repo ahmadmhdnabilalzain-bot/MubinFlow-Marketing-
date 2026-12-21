@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
 import { queuedMessages } from "../src/client-messages";
-import { PLAN, piece, rig } from "./schedule-kit";
+import { ACCOUNTS, PLAN, piece, rig } from "./schedule-kit";
 
 const SIGNED = { how: "client-signed-in" as const,
   at: "2026-12-20T09:00:00Z", fingerprint: "f1" };
@@ -168,6 +168,38 @@ describe("a campaign is the client's money", () => {
       expect(c.paused).toBe(true);
       expect(PLAN.dailyAed * PLAN.days).toBe(OK.totalAed);
     });
+  const pausedOn = (r: ReturnType<typeof rig>) => r.fake.calls
+    .filter((c) => c.url.endsWith("/campaigns/status-changes"))
+    .map((c) => (c.body as { campaigns: { platform: string }[] })
+      .campaigns[0]!.platform);
+  for (const [slug, want] of [["tiktokads", "tiktok"],
+    ["googleads", "google"], ["metaads", "facebook"]] as const) {
+    it(`pauses a ${want} boost on ${want}, the platform kept at launch`,
+      async () => {
+        const accounts = [ACCOUNTS[0]!, { ...ACCOUNTS[1]!, platform: slug }];
+        const r = rig({ accounts, pieces: [piece({ approval: SIGNED })] });
+        await afterPost(r);
+        r.state.approval = OK;
+        await r.tick(NOW);
+        const k = (await r.records.list<{ campaign?: { platform?: string } }>(
+          "schedule-order"))[0]!.value;
+        expect(k.campaign?.platform).toBe(want);
+        r.fake.campaigns.get("camp-1")!.spent = 200;
+        await r.tick(NOW);
+        expect(pausedOn(r)).toEqual([want]);
+        expect(r.fake.campaigns.get("camp-1")!.paused).toBe(true);
+      });
+  }
+  it("a campaign on a platform the service cannot pause is not started",
+    async () => {
+      const accounts = [ACCOUNTS[0]!, { ...ACCOUNTS[1]!,
+        platform: "bluesky" }];
+      const r = rig({ accounts, pieces: [piece({ approval: SIGNED })] });
+      await afterPost(r);
+      r.state.approval = OK;
+      await r.tick(NOW);
+      expect(r.fake.campaigns.size).toBe(0);
+    });
   it("planted: nothing is spent when the spend rule says no", async () => {
     const r = base();
     await afterPost(r);
@@ -274,8 +306,8 @@ describe("every platform the rivals list, on the client's own accounts",
           NAMES.map(([m]) => m), campaign: false } });
         await r.tick(NOW);
         expect(await r.drain(NOW)).toEqual(NAMES.map(() => "posted"));
-        const sent = posts(r).filter((c) => !(c.body as { dryRun?: boolean })
-          .dryRun).map((c) => (c.body as { platforms: {
+        const sent = posts(r).filter((c) => !c.url.endsWith("/validations"))
+          .map((c) => (c.body as { platforms: {
           platform: string; accountId: string }[] }).platforms[0]!);
         expect(sent.map((s) => s.platform).sort()).toEqual(
           NAMES.map(([, z]) => z).sort());

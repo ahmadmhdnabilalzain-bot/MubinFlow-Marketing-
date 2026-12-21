@@ -12,7 +12,7 @@ import {
   vapidOf, webPushPort, type NotifyDeps, type PushPort,
 } from "@payroll/marketing-notify";
 import {
-  insightsFromSchedule, runJobs, serviceSettings, type JobPorts,
+  exportMonthly, insightsFromSchedule, runJobs, serviceSettings, type JobPorts,
   type SchedulePorts,
   type SocialOrderPorts,
 } from "@payroll/marketing-worker-service";
@@ -150,6 +150,18 @@ RunnerStep {
   } };
 }
 
+/** Once a month, the traits held by three clients of a sector and
+ * channel are written as agency candidates for the lead to review
+ * (LEDGER 4wl); nothing enters a pack from here, only `pool.mjs ingest`
+ * after the lead's review. The step is cheap and writes once a month. */
+function lessonsExportStep(h: ProdHost): RunnerStep {
+  return { id: "lessons-export", everyMs: 6 * 60 * MIN, run: async () => {
+    const got = await exportMonthly(pgRecords(h.db, h.time.iso),
+      await clientsOf(h)(), h.time.iso());
+    return got === null ? [] : [{ candidates: got }];
+  } };
+}
+
 /** A verified payment moves its order at once: the payment is put on the
  * order and that client's jobs are taken up in the same tick. */
 function paidStep(h: ProdHost, w: RunnerWiring, owner: string):
@@ -191,7 +203,8 @@ export function runnerSteps(h: ProdHost, w: RunnerWiring = {},
   owner = "runner"): RunnerStep[] {
   const nd = notifyDepsOf(h, w);
   return [schedulerStep(h, w, nd), paidStep(h, w, owner),
-    jobsStep(h, w, owner), siteBarStep(h, w), deliveryStep(h, w),
+    jobsStep(h, w, owner), lessonsExportStep(h), siteBarStep(h, w),
+    deliveryStep(h, w),
     mailStep(h, w),
     renewalStep(h),
     { id: "notify-watch", everyMs: 5 * MIN, run: () => runNotifyWatch({

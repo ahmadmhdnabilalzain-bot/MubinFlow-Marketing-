@@ -6,41 +6,38 @@ measured.
 
 ## What was upgraded (from git)
 
-160 commits touched the pool's map, scope, cards or door in the last day:
-- Regenerate after chain-e web segment, video-acting follow-up and capacity r2
-- Motion craft: short step text for the craft key; regenerate reel segment and
-  pool pages
-- Move more props to enums.md for the new blocks; list the first-day and split
-  inputs
-- Concat survey: freeze, join, clean and key edit steps
-- Motion craft: name a clean zone by position; retrieval check; fresh proof
-- Regenerate after pack-30 r2, result lessons, film review r2 and NB3 addendum
-- Record ingests of Muse prompting, short-film concepts and performance
-  prompts
-- Bring the web segment under its cap: shorter lines for the cursor, fx and
-  scroll blocks
-- Motion craft: richer openings for retrieval, counter props; proof script and
-  output
-- Ledger 4wv: keep the 80-character limit
-- Regenerate after the logo r2, calendar r3 and NB3 guide merges; ingest
-  merged judging.md
-- Route Nano Banana 3 techniques to every service; add layered web art and
-  carousel set rules
+179 commits touched the pool's map, scope, cards or door in the last day:
+- Merge gs-film-finish and camera-colour; LEDGER 4xg-4xj (site answers, start
+  now)
+- Brief w-own-site-3 for 4xe (owner judges); LEDGER 4xf Gemini key saved
+- LEDGER 4xe: the owner judges mubinflow.ae; brief w-own-site-3 rewritten
+- Merge fixes: separate CAM tests, declared craft key, regenerate, retrieval
+  wording
+- Merge w-ads-roi; LEDGER 4xd site first
+- Merge w-review-seo-ads r5; LEDGER 4xc
+- W-AD-SCRIPTS: shorten the reel text; one source of truth for plan shapes
+- Merge sfx-music, plan-trace, gs-lib-3d, gs-web-enums, gs-lib-ui,
+  gs-lib-charts, gs-web-b, result-lessons r2; regen; proof fields as paths
+- Merge w-logo-scope, w-ad-scripts r2; regen
+- gs-web-enums: glyph columns, metal paint, squish and scrub, exit prompt
+  reach an order
+- Merge craft cgi-vfx; LEDGER 4wz, 4xa, 4xb; briefs W-ADS-ROI, W-SCRIPT-FIRST
+- Grow the env-scene library: oasis, creek, fort, gallery sets (gs-lib-3d)
 
-Ingest journal: 59 ingests on 2026-12-20, 2026-12-21.
+Ingest journal: 102 ingests on 2026-12-20, 2026-12-21.
 
 ## What it includes
 
-4757 sources, 26255 KB.
+4783 sources, 26429 KB.
 
 | segment | sources | size |
 | --- | --- | --- |
-| rules | 28 | 210 KB |
-| craft | 1671 | 10751 KB |
+| rules | 28 | 211 KB |
+| craft | 1692 | 10894 KB |
 | taste | 76 | 224 KB |
-| studies | 2690 | 13511 KB |
-| review-bar | 247 | 1276 KB |
-| order-steps | 45 | 282 KB |
+| studies | 2691 | 13523 KB |
+| review-bar | 251 | 1293 KB |
+| order-steps | 45 | 284 KB |
 
 - rules: Ban lists, standards and owner rules binding every output
 - craft: How the work is made: playbooks, frameworks, matrices
@@ -51,8 +48,8 @@ Ingest journal: 59 ingests on 2026-12-20, 2026-12-21.
 
 ## Common knowledge copied into it
 
-1776 sources (10534 KB) are common to every service and copied into this one;
-2447 (12780 KB) are shared with some services; 534 (2946 KB) are this
+1779 sources (10555 KB) are common to every service and copied into this one;
+2467 (12909 KB) are shared with some services; 537 (2969 KB) are this
 service's own.
 - docs/standards/judge-standards.md (146 KB)
 - skills/measurement/sources.md (124 KB)
@@ -72,11 +69,11 @@ cached prefix; a seat with a shell may open a segment or read a source.
 
 | step | size | tokens (about) |
 | --- | --- | --- |
-| make | 391 KB | 100102 |
-| review | 222 KB | 56897 |
-| plan | 185 KB | 47367 |
-| study | 532 KB | 136285 |
-| all | 179 KB | 45916 |
+| make | 394 KB | 100793 |
+| review | 223 KB | 57064 |
+| plan | 185 KB | 47410 |
+| study | 533 KB | 136362 |
+| all | 180 KB | 45959 |
 
 - make opens: rules, craft, taste
 - review opens: rules, review-bar, taste
@@ -107,7 +104,7 @@ Left out of the pool on purpose:
 
 | part | characters | tokens (about) |
 | --- | --- | --- |
-| stable door prefix (cached) | 267646 | 66912 |
+| stable door prefix (cached) | 267818 | 66955 |
 | pack list after it | 462 | 116 |
 
 By size, 90.7 per cent of a call is the stable prefix, which a warm call reads

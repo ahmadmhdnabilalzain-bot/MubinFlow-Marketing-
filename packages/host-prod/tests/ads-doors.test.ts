@@ -173,9 +173,13 @@ describe("the Meta build's inputs", () => {
 describe("the return from the ads connect marks the account", () => {
   const FORM = { ...FIELDS, platforms: [{ platform: "pinterest",
     adAccount: null }] } as never;
-  // a platform Zernio lists by its plain name: only the return's mark
-  // makes it an ads account (TikTok's ads connect is its own `tiktokads`)
+  // v2 names each ads connection by its own platform (`pinterestads`,
+  // `tiktokads`...), so the account is an ads account from the start; a
+  // plain-named one (`pinterest`, a posting account) is one only once
+  // the return marks it
   const rows = [{ accountId: "tt1", platform: "pinterest", username: "bake",
+    profileId: "prof-1", ads: false },
+  { accountId: "pa1", platform: "pinterestads", username: "bake",
     profileId: "prof-1", ads: false }];
   const port = () => {
     const marks = new Map<string, string[]>();
@@ -187,22 +191,27 @@ describe("the return from the ads connect marks the account", () => {
       add: async (p, a) => { marks.set(p, [...(marks.get(p) ?? []), a]); } },
     ordersOf: async (c) => c === CLIENT ? [ORDER] : [] });
   };
-  it("is not an ads account until the client comes back from it",
+  it("a posting account is no ads account; the ads connection is one",
     async () => {
       const a = port();
-      expect(await a.linked(CLIENT, ORDER)).toEqual([]);
+      // the posting account is no ads account; the ads connection is
+      const only = [{ platform: "pinterest", accountId: "pa1",
+        username: "bake", owned: true }];
+      expect(await a.linked(CLIENT, ORDER)).toEqual(only);
       expect(await a.returned(CLIENT, { profileId: "prof-1",
         accountId: "tt1" })).toBe(true);
-      expect(await a.linked(CLIENT, ORDER)).toEqual([{ platform: "pinterest",
-        accountId: "tt1", username: "bake", owned: true }]);
+      // marked by the return, the plain-named one still names no ads
+      // platform of v2, so nothing is added
+      expect(await a.linked(CLIENT, ORDER)).toEqual(only);
     });
   it("is refused for a profile that is not the client's own", async () => {
     const a = port();
+    const before = await a.linked(CLIENT, ORDER);
     expect(await a.returned(CLIENT, { profileId: "prof-9",
       accountId: "tt1" })).toBe(false);
     expect(await a.returned("another", { profileId: "prof-1",
       accountId: "tt1" })).toBe(false);
-    expect(await a.linked(CLIENT, ORDER)).toEqual([]);
+    expect(await a.linked(CLIENT, ORDER)).toEqual(before);
   });
 });
 

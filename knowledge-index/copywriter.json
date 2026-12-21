@@ -2,7 +2,7 @@
  {"dir":"","files":[
   {"file":
    "SKILL.md",
-   "hash":"e367c27f01",
+   "hash":"902c8323e5",
    "tags":[
    "frameworks","playbooks","read","examples","copy","arabic","checks",
    "claims"
@@ -799,6 +799,41 @@
  ]},
  {"dir":"frameworks","files":[
   {"file":
+   "ad-script-craft.md",
+   "hash":"fb7b2e75e3",
+   "tags":[
+   "hook","script","words","line","never","every","first","person"
+  ],"sections":[
+   [1,1,"Ad and video script craft"],
+   [13,2,"1. One job, one person, one stage"],
+   [32,2,"2. Concept in order: person, angle, offer, format"],
+   [56,2,"3. Proof first"],
+   [78,2,"4. The hook (about 1.5 seconds)"],
+   [114,2,"5. The lead and the stakes"],
+   [123,2,"6. The body loop"],
+   [153,2,"7. The call to action"],
+   [165,2,"8. A picture for every line"],
+   [179,2,"9. Words for the ear"],
+   [196,2,"10. Delivery and length"],
+   [210,2,"11. Versions, not edits"],
+   [220,2,"12. After the tap: the booking call"],
+   [228,2,"13. UAE notes"],
+   [241,2,"Failure modes"],
+   [250,2,"Sources"]
+  ]},
+  {"file":
+   "ad-script-fields.md",
+   "hash":"e3ed40e57c",
+   "tags":[
+   "lines","seconds","proof","place","shape","launch","lead","onscreen"
+  ],"sections":[
+   [1,1,"Ad and video script fields"],
+   [10,2,"Fields"],
+   [42,2,"The check list"],
+   [79,2,"Skeleton"],
+   [101,2,"Before it leaves the writer"]
+  ]},
+  {"file":
    "arabic-address-gender.md",
    "hash":"8ef3d43aa3",
    "tags":[
@@ -989,6 +1024,20 @@
    [136,2,"Methods from the usability record (read 2026-12-14)"],
    [176,2,"Traps"],
    [188,2,"Choosing"]
+  ]},
+  {"file":
+   "hook-starter-bank.md",
+   "hash":"5f6a05ecac",
+   "tags":[
+   "here","words","hook","area","booking","same","date","know"
+  ],"sections":[
+   [1,1,"Hook starters for UAE trades"],
+   [16,2,"Cold reach (they do not know us yet)"],
+   [39,2,"Trust (why believe a stranger)"],
+   [60,2,"Proof (a fact, a result, a date)"],
+   [79,2,"Sell (they know the problem; ask for the next step)"],
+   [97,2,"Wrong-footers and no-word openers (any stage)"],
+   [108,2,"Using the bank"]
   ]},
   {"file":
    "localisation-transcreation.md",
@@ -1338,9 +1387,9 @@
   ]},
   {"file":
    "verbal-hooks-retention.md",
-   "hash":"2cea49929c",
+   "hash":"a4569314e5",
    "tags":[
-   "hooks","first","line","arabic","words","seconds","forms","tests"
+   "hooks","first","line","words","arabic","seconds","tests","three"
   ],"sections":[
    [1,1,"Hooks: words for the first seconds and the first line"],
    [16,2,"What the first seconds must do"],
@@ -1352,7 +1401,8 @@
    [178,2,"UAE and Arabic points"],
    [214,2,"Who does the in-person part"],
    [223,2,"Failure modes"],
-   [233,2,"Worked example (Daleel Home Care)"]
+   [233,2,"Worked example (Daleel Home Care)"],
+   [249,2,"What the ad-script reading adds, 2026-12-21"]
   ]},
   {"file":
    "voice-of-customer.md",
@@ -1839,6 +1889,19 @@
  ]},
  {"dir":"library/l8","files":[
   {"file":
+   "ad-script-shapes.md",
+   "hash":"12ed542322",
+   "tags":[
+   "seconds","https","script","launch","step","lines","product","date"
+  ],"sections":[
+   [1,1,"Script shapes: explainer and launch"],
+   [10,2,"The shapes"],
+   [17,2,"Explainer"],
+   [76,2,"Launch"],
+   [129,2,"Failure modes"],
+   [138,2,"Sources"]
+  ]},
+  {"file":
    "app-store-copy.md",
    "hash":"6ff1e2ffc9",
    "tags":[
@@ -2005,7 +2068,7 @@
   ]},
   {"file":
    "index.md",
-   "hash":"1bcc8f1db5",
+   "hash":"621fdf564a",
    "tags":[
    "copy","example","files","case","craft","ghostwriting","humour",
    "l8-index"
@@ -2235,9 +2298,9 @@
   ]},
   {"file":
    "creator-scripts.md",
-   "hash":"4825cfd07d",
+   "hash":"699db89310",
    "tags":[
-   "creator","hooks","scripts","line","claims","first","write","second"
+   "creator","hooks","scripts","words","first","line","claims","second"
   ],"sections":[
    [1,1,"Playbook: creator-led hooks and scripts"],
    [3,2,"Trigger"],
@@ -2252,7 +2315,8 @@
    [209,2,"Output"],
    [215,2,"Failure modes"],
    [226,2,"When results are bad"],
-   [238,2,"Effort"]
+   [238,2,"Effort"],
+   [250,2,"Paid creator scripts: what the 2026-12-21 reading adds"]
   ]},
   {"file":
    "crisis-and-recall-copy.md",
@@ -2617,9 +2681,9 @@
   ]},
   {"file":
    "video-and-reel-scripts.md",
-   "hash":"60eb9d7c2c",
+   "hash":"360cfc6ebd",
    "tags":[
-   "line","seconds","arabic","words","card","hook","read","scripts"
+   "line","seconds","arabic","hook","words","card","scripts","read"
   ],"sections":[
    [1,1,"Playbook: video and reel scripts"],
    [3,2,"Trigger"],
@@ -2635,7 +2699,8 @@
    [173,2,"Methods"],
    [188,2,"Traps"],
    [196,2,"Choosing"],
-   [211,3,"Arabic subtitle figures, read 2026-12-14"]
+   [211,3,"Arabic subtitle figures, read 2026-12-14"],
+   [220,2,"Ad and video script craft, read 2026-12-21"]
   ]},
   {"file":
    "website-order-copy-run.md",

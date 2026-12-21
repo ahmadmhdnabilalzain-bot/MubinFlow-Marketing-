@@ -25,8 +25,11 @@ export type Motion = { family: string; component: string;
   | "reframe" | "beats" | "handoff" | "captions", unknown>>;
 /** The generated film of a reel or a story (tools/lib/social-genfilm-
  * plan.mjs refuses what it cannot make, in words, before any call). */
+export type Applied = { id: string; how: string }[];
 type Shot = { scene: string; seconds?: number | undefined;
-  line?: string | undefined;
+  line?: string | undefined; applied?: Applied | undefined;
+  subject?: string | undefined; action?: string | undefined;
+  camera?: string | undefined; light?: string | undefined;
   with?: ("speaker" | "place" | "guest")[] | undefined;
   endsOn?: "plate" | "speaker" | undefined;
   extends?: boolean | undefined };
@@ -39,15 +42,24 @@ export type FilmAsk = { speaker?: { look: string;
   shots?: Shot[] | undefined;
   script?: (string | Shot)[] | undefined;
   seconds?: number | undefined; dub?: "en" | "ar" | undefined;
+  /** A named script shape, its stated length and its beats (W-PLAN-
+   * TRACE): each beat names its shots and the sections applied. */
+  shape?: string | undefined; length?: number | undefined;
+  beats?: { beat: string; shots: string[];
+    applied?: Applied | undefined }[] | undefined;
   retry?: boolean | undefined;
-  score?: { prompt: string } | undefined };
+  score?: { prompt: string } | undefined;
+  beat?: boolean | undefined; captions?: boolean | undefined };
 export type WrittenPiece = { kind: "post" | "carousel" | "story" | "reel";
   platform: string; day: string; picture: string;
   caption: { en: string; ar: string };
   /** Hashtags from the pack: UAE, sector and brand (LEDGER 4wm). */
   hashtags?: string[] | undefined;
   motion?: Motion | undefined; film?: FilmAsk | undefined;
-  design?: Design | undefined };
+  design?: Design | undefined; applied?: Applied | undefined;
+  /** The sections the writer's own step retrieved: attached by code,
+   * never written by the model (W-PLAN-TRACE). */
+  retrieved?: { id: string; sha: string }[] | undefined };
 /** The design of a post (cap map group social-static): laid by a
  * social-templates family instead of left a plain picture. Copy is the
  * text drawn in the picture, in both languages; the rest is optional.
@@ -70,6 +82,10 @@ const MOTION = { type: "object", required: ["family", "component",
   "props"], description: "A reel or a story only: one component of the "
   + "studio catalogue you were given, with its props.",
 properties: { family: str, component: str, props: { type: "object" } } };
+const APPLIED = { type: "array", items: { type: "object", required: ["id",
+  "how"], properties: { id: str, how: str } },
+description: "Ids of sections you were given and applied here, with one "
+  + "line on how." };
 const FILM = { type: "object", description: "A reel or a story only, "
   + "instead of `motion`: a generated film of one to twelve `shots`, or "
   + "a `script` of beats with the whole film's `seconds` (up to 60), as "
@@ -78,10 +94,15 @@ const FILM = { type: "object", description: "A reel or a story only, "
       properties: { scene: str, seconds: { type: "number" },
         line: str, with: { type: "array", items: { enum: ["speaker",
           "place", "guest"] } }, endsOn: { enum: ["plate", "speaker"] },
-        extends: { type: "boolean" } } } },
+        extends: { type: "boolean" }, applied: APPLIED, subject: str,
+        action: str, camera: str, light: str } } },
+  shape: str, length: { type: "number" }, beats: { type: "array",
+    items: { type: "object", required: ["beat", "shots"], properties: {
+      beat: str, shots: { type: "array", items: str },
+      applied: APPLIED } } },
   script: { type: "array", items: { oneOf: [str,
     { type: "object", required: ["scene"], properties: { scene: str,
-      seconds: { type: "number" }, line: str } }] } },
+      seconds: { type: "number" }, line: str, applied: APPLIED } }] } },
   seconds: { type: "number" }, speaker: { type: "object", required: ["look",
     "voice"], properties: { look: str, bible: { type: "object" },
     voice: { type: "object", required: ["id", "language"],
@@ -90,7 +111,8 @@ const FILM = { type: "object", description: "A reel or a story only, "
     properties: { look: str, bible: { type: "object" } } },
 dub: { enum: ["en", "ar"] }, retry: { type: "boolean" },
   score: { type: "object", required: ["prompt"],
-    properties: { prompt: str } } } };
+    properties: { prompt: str } },
+  beat: { type: "boolean" }, captions: { type: "boolean" } } };
 const DESIGN = { type: "object", required: ["copy"], description: "A "
   + "post only: the design laid over its picture, from the social "
   + "design options in your system text.", properties: { family: str,
@@ -103,7 +125,7 @@ const DESIGN = { type: "object", required: ["copy"], description: "A "
   seed: { type: "number" } } };
 const PIECE = { type: "object", required: ["kind", "platform", "day",
   "picture", "caption"], properties: { motion: MOTION, film: FILM,
-  design: DESIGN,
+  design: DESIGN, applied: APPLIED,
   kind: { enum: ["post", "carousel", "story", "reel"] }, platform: str,
   day: str, picture: str,
   hashtags: { type: "array", items: str },
@@ -130,15 +152,23 @@ const Motion = z.object({ family: z.string().min(1),
   loop: Step, batch: Step, dialogue: Step, reframe: Step, beats: Step,
   handoff: Step, captions: Step });
 const Bible = z.record(z.string(), z.string());
+const Applied = z.array(z.object({ id: z.string().min(1),
+  how: z.string().min(1) }));
 const Beat = z.object({ scene: z.string().min(1),
-  seconds: z.number().optional(), line: z.string().min(1).optional() });
+  seconds: z.number().optional(), line: z.string().min(1).optional(),
+  applied: Applied.optional() });
 const Take = Beat.extend({
+  subject: z.string().optional(), action: z.string().optional(),
+  camera: z.string().optional(), light: z.string().optional(),
   with: z.array(z.enum(["speaker", "place", "guest"])).optional(),
   endsOn: z.enum(["plate", "speaker"]).optional(),
   extends: z.boolean().optional() });
 const Film = z.object({ shots: z.array(Take).min(1).max(12).optional(),
   script: z.array(z.union([z.string().min(1), Beat])).min(1).max(12)
     .optional(), seconds: z.number().optional(),
+shape: z.string().optional(), length: z.number().optional(),
+beats: z.array(z.object({ beat: z.string(), shots: z.array(z.string()),
+  applied: Applied.optional() })).optional(),
 speaker: z.object({ look: z.string().min(1), voice: z.object({
   id: z.string().min(1), language: z.enum(["en", "ar"]) }),
 bible: Bible.optional() }).optional(),
@@ -146,7 +176,8 @@ place: z.string().min(1).optional(),
 guest: z.object({ look: z.string().min(1), bible: Bible.optional() })
   .optional(),
 dub: z.enum(["en", "ar"]).optional(), retry: z.boolean().optional(),
-score: z.object({ prompt: z.string().min(1) }).optional() })
+score: z.object({ prompt: z.string().min(1) }).optional(),
+beat: z.boolean().optional(), captions: z.boolean().optional() })
   .refine((f) => (f.shots === undefined) !== (f.script === undefined),
     { message: "`shots` or `script`, not both and not neither" });
 // a line given in one language or in both: the English one is drawn
@@ -179,7 +210,7 @@ const Piece = z.object({ kind: z.enum(["post", "carousel", "story",
 caption: z.object({ en: z.string().min(1), ar: z.string().min(1) }),
 hashtags: z.array(z.string().min(2)).max(10).optional(),
 motion: Motion.optional(), film: Film.optional(),
-design: Design.optional() })
+applied: Applied.optional(), design: Design.optional() })
   .superRefine((p, ctx) => {
     if (p.design && p.kind !== "post") ctx.addIssue({ code: "custom",
       path: ["design"], message: "only a post carries `design`" });

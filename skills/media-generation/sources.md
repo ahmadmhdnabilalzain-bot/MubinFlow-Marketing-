@@ -314,3 +314,65 @@ Every source below was opened on the retrieval date.
 - retrieved: 2026-12-21
 - tier: X
 - supports: timed sound cue and extend examples; a claim, not official
+## S18101
+- title: Visual effects
+- publisher: Wikipedia (CC BY-SA; facts only)
+- url: https://en.wikipedia.org/wiki/Visual_effects
+- published: n.d.
+- retrieved: 2026-12-21
+- tier: S
+- supports: effects read as real when light, camera, scale and plate agree
+
+## S18102
+- title: Match moving
+- publisher: Wikipedia (CC BY-SA; facts only)
+- url: https://en.wikipedia.org/wiki/Match_moving
+- published: n.d.
+- retrieved: 2026-12-21
+- tier: S
+- supports: feature tracking then camera solve; locked or planar plates
+
+## S18103
+- title: Motion blur
+- publisher: Wikipedia (CC BY-SA; facts only)
+- url: https://en.wikipedia.org/wiki/Motion_blur
+- published: n.d.
+- retrieved: 2026-12-21
+- tier: S
+- supports: shutter time and blur; a fast element with none looks pasted
+
+## S18104
+- title: Digital compositing
+- publisher: Wikipedia (CC BY-SA; facts only)
+- url: https://en.wikipedia.org/wiki/Digital_compositing
+- published: n.d.
+- retrieved: 2026-12-21
+- tier: S
+- supports: layer order, alpha, matching blacks, colour, grain, edges
+
+## S18105
+- title: Physically based rendering
+- publisher: Wikipedia (CC BY-SA; facts only)
+- url: https://en.wikipedia.org/wiki/Physically_based_rendering
+- published: n.d.
+- retrieved: 2026-12-21
+- tier: S
+- supports: surfaces read real by what they reflect
+
+## S18106
+- title: Fluid animation
+- publisher: Wikipedia (CC BY-SA; facts only)
+- url: https://en.wikipedia.org/wiki/Fluid_animation
+- published: n.d.
+- retrieved: 2026-12-21
+- tier: S
+- supports: liquid and smoke read by scale, speed and breakup
+
+## S18107
+- title: Cloth modeling
+- publisher: Wikipedia (CC BY-SA; facts only)
+- url: https://en.wikipedia.org/wiki/Cloth_modeling
+- published: n.d.
+- retrieved: 2026-12-21
+- tier: S
+- supports: cloth moves by weight, gravity and pinned points

@@ -275,9 +275,9 @@
   ]},
   {"file":
    "reel-summary.md",
-   "hash":"007e69453c",
+   "hash":"556a2c1a7f",
    "tags":[
-   "needs","line","word","text","frames","picture","read","marked"
+   "needs","line","word","text","frames","read","picture","marked"
   ],"sections":[
    [1,1,"Studio catalogue for reels and stories"],
    [16,3,"type-in-motion"],
@@ -296,7 +296,8 @@
    [161,3,"diagram"],
    [166,3,"track-pin"],
    [171,3,"made"],
-   [186,3,"Steps of a motion (optional keys of motion, beside the …"]
+   [186,3,"Steps of a motion (optional keys of motion, beside the …"],
+   [229,3,"The script of a spoken reel or story (optional key adSc…"]
   ]},
   {"file":
    "stylise.md",

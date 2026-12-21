@@ -10,7 +10,9 @@
 // fail to build. The seat checks stay here, in the bundle's own host.
 import { readFileSync } from "node:fs";
 import path from "node:path";
-import type { Making, PieceState } from "@payroll/marketing-worker-service";
+import type {
+  Making, PieceState, SocialRecord,
+} from "@payroll/marketing-worker-service";
 import { loadServer } from "./load";
 import type * as Node from "./social-view-node";
 import type { Seat } from "./seat";
@@ -71,7 +73,7 @@ export async function fileOf(seat: Seat, client: string, order: string,
 }
 
 export type Month = { pieces: PieceState[]; firstDay?: string;
-  making?: Making };
+  making?: Making; scripts?: SocialRecord["scripts"] };
 
 /** The month of an order of the seat's own client (4wm). */
 export async function monthOf(seat: Seat, client: string, order: string):
@@ -82,7 +84,8 @@ Promise<Result<Month>> {
   const r = await (await node()).recordOf(client, order);
   return r ? yes({ pieces: r.pieces, ...(r.firstDay
     ? { firstDay: r.firstDay } : {}), ...(r.making
-    ? { making: r.making } : {}) })
+    ? { making: r.making } : {}), ...(r.scripts
+    ? { scripts: r.scripts } : {}) })
     : no("not-found", "there is no such order");
 }
 
@@ -103,23 +106,29 @@ export async function chooseFirstDay(seat: Seat, client: string,
     new Date().toISOString());
 }
 
-/** The client's answer on a waiting piece: approve, or one comment. */
+type Act = { kind: "approve" } | { kind: "comment"; text: string }
+  | { kind: "script-approve" } | { kind: "script-edit"; text: string };
+
+/** The client's answer on a waiting piece: approve, or one comment;
+ * on a video's open script (4xa): approve it, or edit it. */
 export async function actOn(seat: Seat, client: string, order: string,
-  piece: string, a: { kind: "approve" } | { kind: "comment";
-    text: string }): Promise<Result<true>> {
+  piece: string, a: Act): Promise<Result<true>> {
   const s = await seatFor(seat, client, ["client-owner"]);
   if (!s.ok) return s;
   const p = await pieceOf(seat, client, order, piece);
   if (!p.ok) return p;
-  if (p.value.status !== "waiting") return no("not-waiting",
-    "this post is not waiting for you now");
-  if (a.kind === "comment" && a.text.trim().length === 0) {
+  const script = a.kind === "script-approve" || a.kind === "script-edit";
+  if (script ? p.value.scripting?.status !== "open"
+    : p.value.status !== "waiting") return no("not-waiting",
+    script ? "this script is no longer open"
+      : "this post is not waiting for you now");
+  if ("text" in a && a.text.trim().length === 0) {
     return no("empty", "say what to change");
   }
-  await (await node()).fileAct(client, order,
-    a.kind === "approve" ? { piece, kind: "approve" }
-      : { piece, kind: "comment", text: a.text.trim().slice(0, 600) },
-    new Date().toISOString());
+  const text = "text" in a ? a.text.trim().slice(0, 600) : "";
+  await (await node()).fileAct(client, order, "text" in a
+    ? { piece, kind: a.kind, text } : { piece, kind: a.kind },
+  new Date().toISOString());
   return yes(true);
 }
 

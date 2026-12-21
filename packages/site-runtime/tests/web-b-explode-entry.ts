@@ -22,7 +22,8 @@ sec.append(blk);
 document.body.append(sec);
 let ctl: ExplodeController | null = null;
 const block = mountExplode(blk, env, { glbUrl: q.get("glb") ?? "/burner.glb",
-  section: sec, mode: "pin", onController: (c) => { ctl = c; } });
+  section: sec, mode: "pin", hover: q.get("hover") === "1",
+  onController: (c) => { ctl = c; } });
 
 const pics: Uint8ClampedArray[] = [];
 const BG = [0x1b, 0x22, 0x30];
@@ -33,7 +34,8 @@ w["__wc"] = {
   state: () => ({ form: block.form(), reason: block.reason(),
     progress: blk.dataset["explodeProgress"] ?? null,
     outline: blk.dataset["outline"] ?? null,
-    frames: block.frames(), scrollY, why: blk.dataset["why"] ?? null }),
+    frames: block.frames(), scrollY, why: blk.dataset["why"] ?? null,
+    hover: blk.dataset["hover"] ?? null }),
   outline: (on?: boolean) => {
     if (!ctl) return null;
     if (on === undefined) ctl.outline.toggle(); else ctl.outline.set(on);

@@ -4,23 +4,43 @@
 import { auth, ZERNIO_API, type Req } from "./rules";
 
 export type Totals = { posts: number; reach: number; impressions: number;
-  engagements: number; clicks: number; followers: number };
+  engagements: number; clicks: number;
+  /** Absent when the answer holds none: Zernio gives `null` for the
+   * followers of a whole range (read live 2026-12-21), never a zero. */
+  followers?: number };
 
+/** The account figures of a profile for a range. Docs: https://docs.
+ * zernio.com/v2 (`GET /v2/metrics/accounts`, openapi-v2.yaml
+ * `getAccountMetrics`, read 2026-12-21): `profileId`, `metrics` (names
+ * from the catalog), `groupBy=none`, `granularity=total`, `fromDate`,
+ * `toDate`; each row has `metrics`. (v1's `/analytics/dashboard` is
+ * gone.) */
 export const analyticsRequest = (key: string, i: { profileId: string;
   from: string; to: string }): Req => ({ method: "GET",
-  headers: auth(key), url: `${ZERNIO_API}/analytics/dashboard?${
-    new URLSearchParams({ profileId: i.profileId, fromDate: i.from,
-      toDate: i.to })}` });
+  headers: auth(key), url: `${ZERNIO_API}/metrics/accounts?${
+    new URLSearchParams({ profileId: i.profileId, metrics:
+      "postCount,reach,impressions,engagement,clicks,followers",
+    groupBy: "none", granularity: "total", fromDate: i.from,
+    toDate: i.to })}` });
 
 const num = (v: unknown) => typeof v === "number" && Number.isFinite(v)
   && v >= 0 ? v : 0;
 
+const rows_have = (rows: unknown, k: string) => (Array.isArray(rows)
+  ? rows : []).some((r) => typeof ((r as { metrics?: Record<string,
+  unknown> }).metrics ?? {})[k] === "number");
+
+/** The rows' metrics, added up (a null metric is nothing, never a guess). */
 export function readTotals(body: unknown): Totals {
-  const t = (body as { totals?: Record<string, unknown> } | null)?.totals
-    ?? {};
-  return { posts: num(t.posts), reach: num(t.reach),
-    impressions: num(t.impressions), engagements: num(t.engagements),
-    clicks: num(t.clicks), followers: num(t.followers) };
+  const rows = ((body as { data?: unknown } | null)?.data);
+  const sum = (k: string) => (Array.isArray(rows) ? rows : []).reduce(
+    (t: number, r) => t + num(((r as { metrics?: Record<string, unknown> })
+      .metrics ?? {})[k]), 0);
+  return { posts: sum("postCount"), reach: sum("reach"),
+    impressions: sum("impressions"), engagements: sum("engagement"),
+    clicks: sum("clicks"),
+    ...(rows_have(rows, "followers") ? { followers: sum("followers") }
+      : {}) };
 }
 
 /** The change of each figure, in per cent; null when there was none
@@ -29,8 +49,10 @@ export function change(before: Totals, after: Totals):
   Record<keyof Totals, number | null> {
   const out = {} as Record<keyof Totals, number | null>;
   for (const k of Object.keys(before) as (keyof Totals)[]) {
-    out[k] = before[k] === 0 ? null
-      : Math.round((after[k] - before[k]) / before[k] * 1000) / 10;
+    const b = before[k], a = after[k];
+    // a figure that was not read on either side has no change
+    out[k] = b === undefined || a === undefined || b === 0 ? null
+      : Math.round((a - b) / b * 1000) / 10;
   }
   return out;
 }
@@ -50,36 +72,40 @@ export function periodRange(start: string, days: number):
 export const periodBefore = (start: string, days: number): string =>
   dayOf(Date.parse(`${start}T00:00:00Z`) - days * DAY);
 
-/** One slot of the account's best times (Zernio: `slots` of
- * `GET /v1/analytics/best-time`): weekday 0 is Monday, the hour is in
- * UTC, the engagement is the mean of likes, comments, shares and saves. */
+/** One slot of the account's best times (Zernio v2 `PostMetricSlot`):
+ * weekday 0 is Monday, the hour is in UTC, the engagement is the mean
+ * of the slot's posts. */
 export type BestSlot = { day_of_week: number; hour: number;
   avg_engagement: number; post_count: number };
 
-const V1 = "https://api.zernio.com/v1";
-
-/** The best times of a profile, for one platform. Read at
- * docs.zernio.com/analytics/get-best-time-to-post.md on 2026-12-21:
- * `GET /v1/analytics/best-time`, query `platform`, `profileId`,
- * `accountId`, `source`. v1 is supported to 2027-03-07; its v2 twin is
- * `GET /v2/metrics/posts` with `groupBy=dayOfWeek,hour`. The host
- * `api.zernio.com/v1` follows the v2 base we already use (the page
- * gives the path only). */
+/** The best times of a profile, for one platform. Docs: https://docs.
+ * zernio.com/v2 (`GET /v2/metrics/posts`, openapi-v2.yaml
+ * `getPostMetrics` and `PostMetricSlot`, read 2026-12-21): with
+ * `groupBy=dayOfWeek,hour` each row is a slot `{ dayOfWeek (UTC, 1 is
+ * Monday to 7), hour (UTC), postCount, metrics }`, the metrics summed
+ * over the slot's posts. (v1's `/analytics/best-time` is the older
+ * route, kept to 2027-03-07; its host is not the v2 base.) */
 export const bestTimeRequest = (key: string, i: { profileId: string;
   platform: string }): Req => ({ method: "GET", headers: auth(key),
-  url: `${V1}/analytics/best-time?${new URLSearchParams({
-    profileId: i.profileId, platform: i.platform })}` });
+  url: `${ZERNIO_API}/metrics/posts?${new URLSearchParams({
+    profileId: i.profileId, platform: i.platform,
+    groupBy: "dayOfWeek,hour", metrics: "engagement" })}` });
 
-/** The slots a reply holds that can be read; the rest are dropped. */
+/** The slots a reply holds that can be read; the rest are dropped. The
+ * weekday is moved to 0 (Monday) to 6, and the engagement summed over
+ * the slot is made the mean of its posts. */
 export function readBestSlots(body: unknown): BestSlot[] {
-  const rows = (body as { slots?: unknown[] } | null)?.slots ?? [];
+  const rows = (body as { data?: unknown[] } | null)?.data ?? [];
   return rows.flatMap((r) => {
     const x = r as Record<string, unknown>;
-    const d = x["day_of_week"], h = x["hour"];
-    if (typeof d !== "number" || typeof h !== "number" || d < 0 || d > 6
-      || h < 0 || h > 23 || !Number.isInteger(h)) return [];
-    return [{ day_of_week: d, hour: h, avg_engagement: num(
-      x["avg_engagement"]), post_count: num(x["post_count"]) }];
+    const d = x["dayOfWeek"], h = x["hour"], n = x["postCount"];
+    if (typeof d !== "number" || typeof h !== "number"
+      || typeof n !== "number" || !Number.isInteger(d) || d < 1 || d > 7
+      || h < 0 || h > 23 || !Number.isInteger(h) || n <= 0) return [];
+    const e = num(((x["metrics"] ?? {}) as Record<string, unknown>)
+      ["engagement"]);
+    return [{ day_of_week: d - 1, hour: h, avg_engagement: e / n,
+      post_count: n }];
   });
 }
 

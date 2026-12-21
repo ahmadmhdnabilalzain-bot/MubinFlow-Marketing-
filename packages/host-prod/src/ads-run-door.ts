@@ -23,7 +23,7 @@ export interface ZernioRun {
   Promise<{ spentAed: number; results: number }>;
   campaignInsights(id: string, day: string):
   Promise<{ clicks: number; impressions: number }>;
-  pauseCampaign(id: string, platform?: string): Promise<boolean>;
+  pauseCampaign(id: string, platform: string): Promise<boolean>;
   accountTotals(adAccountId: string, platform: string, from: string,
     to: string): Promise<{ spendAed: number; reach: number;
       clicks: number; results: number }>;
@@ -62,6 +62,8 @@ export function zernioRunDoor(z: ZernioRun, o: {
       const s = await o.state(client, order);
       const acc = s?.linked.find((a) => a.platform === x && a.owned);
       if (!acc) throw new Error(`${x}: no linked ad account for this order`);
-      return z.accountTotals(acc.accountId, ZERNIO_PLATFORM[x], from, to);
+      if (!acc.adAccountId) throw new Error(`${x}: the ad account is not `
+        + "known (none reached, or several and none chosen)");
+      return z.accountTotals(acc.adAccountId, ZERNIO_PLATFORM[x], from, to);
     } };
 }

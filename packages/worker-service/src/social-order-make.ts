@@ -10,6 +10,9 @@ import {
 } from "./social-order-ctx";
 import { socialLine } from "./social-order-lines";
 import { calendarize } from "./social-month";
+import {
+  announceScripts, planned, scripted, scriptWindow,
+} from "./social-script";
 import type { PicturePipe } from "./social-look";
 import type { PieceState, SocialPiece } from "./social-order-types";
 import type { JobResult } from "./types";
@@ -58,7 +61,7 @@ async function tellHold(c: Ctx, p: PieceState) {
 }
 
 /** One piece, as far as it goes; each step is kept before the next. */
-async function carry(c: Ctx, p: PieceState) {
+export async function carry(c: Ctx, p: PieceState) {
   if (p.check === "todo") {
     const v = await vetted(c, plain(p));
     if ("piece" in v) Object.assign(p, v.piece, { check: "passed" });
@@ -82,8 +85,13 @@ export async function makeFirstSet(c: Ctx, count: number):
     // the month's own message said it already (4wm)
     if (!c.rec.making) await tell(c, "making", "stage",
       socialLine("making", { count }));
-    const made = await c.p.makeSet(c.client, c.order, count, c.at,
-      c.rec.firstDay, c.rec.mix);
+    // script-first (4xa): the plan, with a script for every video and
+    // no video made; otherwise the whole set as before
+    const made = c.p.makePlan
+      ? await c.p.makePlan(c.client, c.order, count, c.at, c.rec.firstDay,
+        c.rec.mix)
+      : await c.p.makeSet(c.client, c.order, count, c.at, c.rec.firstDay,
+        c.rec.mix);
     if (!made.ok) return { ok: false, code: "failed",
       message: made.message };
     // the picture pipe (4vy): two ports, off unless the ports carry them
@@ -99,14 +107,17 @@ export async function makeFirstSet(c: Ctx, count: number):
     const best = await c.p.bestHours?.(c.client, c.order).catch(
       () => undefined);
     if (best) c.rec.best = best;
+    if (scripted(set).length > 0) c.rec.scripts = {
+      ...scriptWindow(c.at) };
     const cal = c.rec.firstDay ? calendarize(c, set) : [];
     c.rec.pieces = set.map((m, i): PieceState => ({ ...m,
       ...(cal[i] ? { day: cal[i].day, time: cal[i].time,
         publishAt: cal[i].publishAt, storyAt: cal[i].storyAt,
         timeSource: cal[i].timeSource } : {}),
       status: "held", stage: "first", reminded: false, revised: 0,
-      check: "todo" }));
+      ...planned(m, c.at, c.rec.scripts?.deadline ?? c.at) }));
     await save(c);
+    await announceScripts(c);
   }
   for (const p of c.rec.pieces) await carry(c, p);
   c.rec.made = true;
@@ -119,7 +130,7 @@ export async function makeFirstSet(c: Ctx, count: number):
 export async function releaseHeld(c: Ctx) {
   for (const p of c.rec.pieces) {
     const held = p.status === "held" && p.check !== "todo"
-      && p.check !== "passed";
+      && p.check !== "passed" && p.check !== "script";
     if (!held || (p.checkedAt !== undefined
       && hoursSince(p.checkedAt, c.at) < RECHECK_HOURS)) continue;
     const a = await c.p.senior(c.client, c.order, plain(p));

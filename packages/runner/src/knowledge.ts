@@ -11,10 +11,10 @@ import { INDEX_DIR, indexPath } from "../../../tools/lib/knowledge-index.mjs";
 import { passes, type Filter, type Meta }
   from "../../../tools/lib/knowledge-meta.mjs";
 import { corpusLookup } from "../../../tools/lib/retrieval-corpus.mjs";
-import { rerankHits, type RerankInfo }
-  from "../../../tools/lib/rerank-client.mjs";
-import { denseKit, hybridCandidates, type DenseInfo }
-  from "../../../tools/lib/hybrid.mjs";
+import type { RerankInfo } from "../../../tools/lib/rerank-client.mjs";
+import { denseKit, type DenseInfo } from "../../../tools/lib/hybrid.mjs";
+import { WEAK_LINE, agenticSearch, type StepContext }
+  from "../../../tools/lib/search-loop.mjs";
 import type { AgentPack } from "./definition";
 
 /** The pack that holds the agent's own role file. */
@@ -120,6 +120,7 @@ export class Knowledge {
   /** Whether the meaning search was fused in, and why not. */
   dense: DenseInfo | undefined;
   private readonly root: string;
+  private ctx: StepContext = {};
 
   constructor(root: string, packs: AgentPack[], roleBody: string,
     rerankCache: Map<string, number> = new Map()) {
@@ -142,6 +143,10 @@ export class Knowledge {
     this.docs = built.docs;
     this.bm = built.bm;
   }
+
+  /** What the step knows of itself (its artifact, name, step, sector),
+   * from which the agent's searches are rewritten. */
+  setStepContext(c: StepContext): void { this.ctx = c; }
 
   /** The files a search has put in front of the model. */
   filesHit(): string[] { return [...this.hits_].sort(); }
@@ -207,9 +212,11 @@ export class Knowledge {
       8)), query);
   }
 
-  /** The same, with the meaning search fused in and the best 30
-   * put in the reranker's order. A stage whose runtime or index is
-   * missing is skipped; `dense` and `rerank` say why. */
+  /** The agent's search: the ask and up to three rewrites from the
+   * synonym map and the step's own words, by words and by meaning,
+   * fused, the best 50 reranked against the ask. A stage whose runtime
+   * or index is missing is skipped; `dense` and `rerank` say why. A weak
+   * best match adds a line telling the agent to ask in other words. */
   async searchRanked(query: string, pack?: string, limit = 5):
     Promise<string> {
     const n = Math.min(Math.max(limit, 1), 8);
@@ -218,13 +225,13 @@ export class Knowledge {
     if (pack && where.length === 0) {
       throw new KnowledgeRefusal(`no such skill: ${pack}`);
     }
-    const h = await hybridCandidates(query, { docs: where,
+    const r = await agenticSearch(query, { docs: where,
       bm: pack ? new Bm25(where) : this.bm, keep: this.keep,
-      kit: denseKit(this.root), cache: this.cache });
-    this.dense = h.dense;
-    const r = await rerankHits(query, h.hits, { cache: this.cache });
+      kit: denseKit(this.root), cache: this.cache, ctx: this.ctx });
+    this.dense = r.dense;
     this.rerank = r.rerank;
-    return this.render(r.hits.slice(0, n), query);
+    const text = this.render(r.hits.slice(0, n), query);
+    return r.weak ? `${text}\n\n${WEAK_LINE}` : text;
   }
 }
 

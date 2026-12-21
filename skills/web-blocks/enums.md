@@ -10,6 +10,8 @@ takes. A value outside a list is refused.
 - poster:string="/media/product.png"
 - webm:string="/media/product.webm"
 - mov:string="/media/product.mov"
+- frames:string=""
+- fps:number=24
 
 ## ar-viewer
 
@@ -107,8 +109,8 @@ takes. A value outside a list is refused.
 
 ## env-scene
 
-- family:string="sky", one of (9): sky, coast, terrain, interior, abstract,
-  dunes, skyline, studio, arcade
+- family:string="sky", one of (13): sky, coast, terrain, interior, abstract,
+  dunes, skyline, studio, arcade, oasis, creek, fort, gallery
 - time:dawn|noon|dusk|night="noon"
 - accent:string="#2b3fff"
 - rig:daylight | golden | overcast | softbox | moonlit | lamplit="daylight"
@@ -120,6 +122,7 @@ takes. A value outside a list is refused.
 - glbUrl:string="/models/product.glb"
 - prefix:string=""
 - outline:boolean=false
+- hover:boolean=false
 - spread:number=1
 - stagger:number=0.5
 - mode:pin|pass="pin"
@@ -479,7 +482,7 @@ takes. A value outside a list is refused.
 
 ## site-utils
 
-- mode:progress|hide|share|squircle|keys="progress"
+- mode:progress|hide|share|squircle|keys|exit="progress"
 - colour:string="currentColor"
 - height:integer=3
 - radius:integer=28

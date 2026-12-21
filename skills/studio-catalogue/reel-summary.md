@@ -225,3 +225,9 @@ component takes are refused.
   numbers (MG-K1 to K7 type; MG-L1 to L5 marks; MG-T1 to T5 cards; MG-D1 to D5
   data; MG-U1 to U4 interface; MG-X1 to X5 joins; MG-E1 to E5 easing; MG-G1 to
   G5 grids; MG-P1 to P6 plates; MG-R1 to R4 review).
+
+### The script of a spoken reel or story (optional key `adScript`)
+A spoken reel or story carries `adScript`; a piece that names a `shape` (ad,
+explainer, launch, testimonial, short-film) MUST. It is checked and sent
+back with its faults. Read the pool file `ad-script-fields.md` for the
+fields and rules before writing it.

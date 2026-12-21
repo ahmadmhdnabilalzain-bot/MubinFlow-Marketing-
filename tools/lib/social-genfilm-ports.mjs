@@ -287,6 +287,10 @@ export async function genFilmPorts(o) {
     },
     async dubRelip({ film, seconds: secs, language, sourceLanguage }) {
       const c = () => ctx();
+      // a film the re-timing model cannot take is refused before the dub
+      // is paid for, not after (media-gen relipFilmCheck)
+      const bad = m.relipFilmCheck(secs);
+      if (bad) throw new Error(bad.message);
       let held;
       const r = await loop('film', m.RELIP_PROMPT, async () => {
         const dub = await metered('social-film-dub', () => m.dubAudio(c(),

@@ -184,9 +184,15 @@ Frameworks:
   read for IAMF profiles and fields, BW64, chna, ADM and the
   "cartesian" coordinate flag.
 - [Phone playback](frameworks/phone-playback.md): read for phone listening.
-- Open-weight Gulf voice candidate (Audar Flash): see
-  [the Gulf voice shortlist](frameworks/gulf-voice-shortlist.md); not
-  cleared until the owner's blind test (`lab/voice-ab`).
+- Short ads: [effects SFX](frameworks/sfx-whooshes-risers-impacts.md),
+  [spot kits, KIT](frameworks/foley-and-spot-kits-uae.md),
+  [music and beat, MUS](frameworks/music-bed-and-cut-to-beat.md),
+  [mix, MIX](frameworks/ad-mix-recipes-and-ducking.md),
+  [loudness, LUD](frameworks/platform-loudness-and-sound-off.md),
+  [prompts, PRM](frameworks/sound-prompt-patterns-by-model.md),
+  [review bar](checklists/sound-craft-review-bar.md); cite the ids.
+- Gulf voice candidate: see [the shortlist](frameworks/gulf-voice-shortlist.md);
+  not cleared until the owner's blind test (`lab/voice-ab`).
 - [Generated audio faults](frameworks/generated-audio-faults.md):
   read to name a fault and its cure.
   Before any generated voice, effect or music is used, run the
@@ -219,8 +225,7 @@ Templates, checklists, examples:
   read for a cinema cue sheet by frame.
 - [Live failure example](examples/live-failure-incident-example.md):
   read for an incident plan with gain arithmetic.
-- [Peak ledger example](examples/peak-ledger-showroom.md):
-  read for a client gain note worked on a table of three spots.
+- [Peak ledger example](examples/peak-ledger-showroom.md): a gain note.
 - [Worked decisions](examples/worked-decisions.md): read for judgement calls.
 
 Role files:
