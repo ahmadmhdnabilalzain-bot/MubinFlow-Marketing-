@@ -13,6 +13,8 @@ export type FakeZernio = { http: Http;
     spent: number; body: Record<string, unknown> }>;
   /** Totals the analytics answer gives for a range, by `from` date. */
   totals: Map<string, Totals>;
+  /** The slots `/analytics/best-time` answers, by platform. */
+  bestTime: Map<string, unknown[]>;
   /** What the insights answer gives for a campaign's day. */
   insights: Map<string, { clicks: number; impressions: number }>;
   /** The currency the metrics answer names. */
@@ -32,6 +34,7 @@ export function fakeZernio(accounts: LinkedAccount[]): FakeZernio {
   const totals = new Map<string, Totals>();
   const insights = new Map<string, { clicks: number;
     impressions: number }>();
+  const bestTime = new Map<string, unknown[]>();
   const jobs = new Map<string, Record<string, unknown> & { status: string }>();
   const currency = { v: "AED" as string | null };
   const accountRows = new Map<string, Record<string, unknown>[]>();
@@ -81,6 +84,8 @@ export function fakeZernio(accounts: LinkedAccount[]): FakeZernio {
       posts.set(key, { id, status: "scheduled" });
       return { status: 201, body: posts.get(key) };
     }
+    if (path === "/analytics/best-time") return { status: 200, body: {
+      slots: bestTime.get(u.searchParams.get("platform") ?? "") ?? [] } };
     if (path === "/analytics/dashboard") return { status: 200, body: {
       totals: totals.get(u.searchParams.get("fromDate") ?? "") ?? {} } };
     const boost = /^\/ad-accounts\/([^/]+)\/boosts$/.exec(path);
@@ -142,7 +147,7 @@ export function fakeZernio(accounts: LinkedAccount[]): FakeZernio {
     return { status: 404, body: null };
   };
   return { http, calls, posts, campaigns, totals, uploads, insights,
-    currency, accountRows,
+    bestTime, currency, accountRows,
     failNext: (p, s) => { fails.set(p, s); } };
 }
 

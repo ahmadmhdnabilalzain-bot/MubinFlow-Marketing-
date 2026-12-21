@@ -3,7 +3,9 @@
 import { createReadStream } from "node:fs";
 import { Readable } from "node:stream";
 import { accountsRequest, profileRequest, readAccounts } from "./accounts";
-import { analyticsRequest, readTotals } from "./insights";
+import {
+  analyticsRequest, bestTimeRequest, readBestSlots, readTotals,
+} from "./insights";
 import {
   accountMetricsRequest, boostedCampaign, campaignMetricsRequest,
   campaignRequest, campaignTotalRequest, jobRequest, pausedOk,
@@ -101,6 +103,12 @@ export function createZernio(o: { apiKey: string; http?: Http;
       const r = await http(analyticsRequest(o.apiKey, i));
       if (r.status !== 200) throw new Error(`analytics failed: ${r.status}`);
       return readTotals(r.body);
+    },
+    /** The slots of the profile's best times on one platform. */
+    async bestTime(i: { profileId: string; platform: string }) {
+      const r = await http(bestTimeRequest(o.apiKey, i));
+      if (r.status !== 200) throw new Error(`best time failed: ${r.status}`);
+      return readBestSlots(r.body);
     },
     /** Refuses before sending unless the client approved this plan. */
     async startCampaign(p: CampaignPlan, a: CampaignApproval | undefined,

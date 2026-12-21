@@ -1,43 +1,53 @@
-// The account's best hours from its own results (LEDGER 4wm): a
-// platform with fewer than 20 posts keeps its starting hours.
+// The account's best hours from Zernio's own best-time slots (LEDGER
+// 4wm): a platform with fewer than 20 posts keeps its starting hours.
+// The request and the reply follow docs.zernio.com/analytics/
+// get-best-time-to-post.md (read 2026-12-21); no live call is made.
 import { describe, expect, it } from "vitest";
 import {
-  analyticsPostsRequest, bestHours, MIN_INSIGHT_POSTS, readInsightPosts,
-  type InsightPost,
+  bestHours, bestTimeRequest, createZernio, fakeZernio, MIN_INSIGHT_POSTS,
+  readBestSlots, type BestSlot,
 } from "../src";
 
-const at = (day: number, gulfHour: number) => new Date(Date.UTC(2026, 10,
-  day, gulfHour - 4)).toISOString();
-const post = (platform: string, day: number, h: number, e: number):
-InsightPost => ({ platform, publishedAt: at(day, h), engagements: e,
-  reach: 100 });
+// weekday 0 is Monday; the hour is UTC (Gulf is four hours on)
+const slot = (hour: number, avg: number, n: number): BestSlot =>
+  ({ day_of_week: 1, hour, avg_engagement: avg, post_count: n });
+const SLOTS = [slot(16, 9, 8), slot(9, 5, 6), slot(5, 1, 6),
+  slot(2, 4, 1)];
 
 describe("best hours", () => {
-  const many = Array.from({ length: 24 }, (_x, i) => post("instagram",
-    1 + (i % 12), i % 2 === 0 ? 20 : i % 3 === 0 ? 13 : 9,
-    i % 2 === 0 ? 9 : i % 3 === 0 ? 5 : 1));
-  it("takes the two hours with the best results per reach", () => {
-    expect(bestHours(many)).toEqual({ instagram: ["20:00", "13:00"] });
+  it("takes the two best Gulf hours by mean engagement", () => {
+    // 16 UTC = 20:00 Gulf, 9 UTC = 13:00 Gulf
+    expect(bestHours(SLOTS)).toEqual(["20:00", "13:00"]);
   });
   it("planted: fewer than 20 posts gives no hours", () => {
     expect(MIN_INSIGHT_POSTS).toBe(20);
-    expect(bestHours(many.slice(0, 19))).toEqual({});
+    expect(bestHours([slot(16, 9, 8), slot(9, 5, 6)])).toEqual([]);
   });
   it("planted: an hour with one post is never a best hour", () => {
-    const rows = [...many, post("instagram", 20, 22, 99)];
-    expect(bestHours(rows).instagram).not.toContain("22:00");
+    expect(bestHours([...SLOTS, slot(22, 99, 1)])).not.toContain("02:00");
   });
-  it("a platform is judged on its own posts", () => {
-    const mixed = [...many, ...many.slice(0, 5).map((p) => ({ ...p,
-      platform: "tiktok" }))];
-    expect(Object.keys(bestHours(mixed))).toEqual(["instagram"]);
+  it("weights the same Gulf hour across weekdays by posts", () => {
+    const two = [...SLOTS, { ...slot(16, 1, 20), day_of_week: 3 }];
+    expect(bestHours(two)[0]).not.toBe("20:00");
   });
   it("reads a reply, dropping rows it cannot read", () => {
-    const rows = readInsightPosts({ posts: [{ platform: "instagram",
-      publishedAt: "2026-11-02T16:00:00Z", engagements: 5, reach: 50 },
-    { platform: 4 }, { platform: "x", publishedAt: "never" }] });
+    const rows = readBestSlots({ slots: [{ day_of_week: 0, hour: 7,
+      avg_engagement: 3, post_count: 2 }, { hour: 30 }, "x"] });
     expect(rows).toHaveLength(1);
-    expect(analyticsPostsRequest("k", { profileId: "p", from: "a",
-      to: "b" }).url).toContain("/analytics/posts?profileId=p");
+  });
+  it("asks the v1 best-time path with the profile and platform", () => {
+    const r = bestTimeRequest("k", { profileId: "p1", platform: "tiktok" });
+    expect(r.url).toBe("https://api.zernio.com/v1/analytics/best-time?"
+      + "profileId=p1&platform=tiktok");
+    expect(r.headers["authorization"] ?? r.headers["Authorization"])
+      .toMatch(/Bearer k/);
+  });
+  it("reads the stub's slots through the client", async () => {
+    const f = fakeZernio([]);
+    f.bestTime.set("instagram", SLOTS);
+    const z = createZernio({ apiKey: "k", http: f.http });
+    expect(await z.bestTime({ profileId: "p", platform: "instagram" }))
+      .toHaveLength(4);
+    expect(await z.bestTime({ profileId: "p", platform: "x" })).toEqual([]);
   });
 });
