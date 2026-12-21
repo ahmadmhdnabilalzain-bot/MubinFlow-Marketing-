@@ -8,6 +8,7 @@
 // overlay plan lays them on, 4na), and the shared faults.
 import type { Canon } from "./prompt-film-check";
 import type { FilmDialect } from "./prompt-dialect-types";
+import { performanceFaults } from "./prompt-performance";
 import { soundPlain } from "./prompt-grammar-sound";
 import type { FilmFamily, FilmSpec, Issue } from "./prompt-types";
 
@@ -61,6 +62,7 @@ export function sheetB(family: FilmFamily, head: (n: number) => string,
     extra: (s) => `${s.shots.length > 1 ? "Hard cuts between shots. "
       : ""}${REALISM}`,
     faults: (s, cs) => [...limbFault(s), ...speechFault(s),
+      ...performanceFaults(s),
       ...(faults ? faults(s, cs) : [])],
     fields: () => ({}),
   };
