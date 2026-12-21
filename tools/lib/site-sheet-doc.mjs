@@ -39,7 +39,7 @@ const HEADLINE = 'You write Modern Standard Arabic for a UAE business '
 export async function headlineAr(ctx, f) {
   if (ARABIC.test(f.concept.headline.ar)) return f.concept.headline.ar;
   const a = await seatRepaired(ctx, { role: 'copywriter',
-    step: 'headline-ar', system: HEADLINE, task: 'Headline: '
+    step: 'headline-ar', system: HEADLINE, facts: f, task: 'Headline: '
       + `"${f.concept.headline.en}"\nAnswer {"arabic"}.` },
   (x) => (ARABIC.test(x.arabic ?? '') ? []
     : [{ field: 'arabic', fault: 'holds no Arabic' }]));
