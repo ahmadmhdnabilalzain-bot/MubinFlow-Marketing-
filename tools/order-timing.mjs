@@ -26,7 +26,8 @@ export function firstDeliverable(events) {
 
 /** One job: its minutes, or the plain reason there are none. */
 export function timeJob(job, paid = {}) {
-  const service = job.kind ?? job.service ?? 'unknown';
+  const named = job.kind ?? job.service;
+  const service = named === undefined ? 'not named' : named;
   const paidAt = job.paidAt ?? paid[job.order] ?? null;
   const out = { job: job.job ?? job.number ?? '?', service, paidAt,
     standIn: job.standIn === true, minutes: null, status: 'ok' };

@@ -111,11 +111,26 @@ export const polyline = (pts: readonly Xy[]): string =>
   pts.map((p, i) => `${i ? 'L' : 'M'}${Math.round(p[0] * 100) / 100} `
     + `${Math.round(p[1] * 100) / 100}`).join(' ');
 
-/** A city name as a label above a point: the right language, right to
- * left for Arabic, kept inside the safe zone sideways. */
+/** Width of a city's label at this size. */
+export function labelWidth(
+  city: City, lang: Lang, px: number, ctx: Ctx,
+): number {
+  const font = pickFont(ctx.fonts, lang, 700);
+  return ctx.measure(city[lang], cssFamily(font), 700, px * font.scale);
+}
+
+/** True when a label belongs under its point: the paths that leave the
+ * point (toward `toward`) climb, so the name stays off them. */
+export const labelBelow = (at: Xy, toward: Xy[]): boolean =>
+  toward.length > 0
+  && toward.reduce((s, p) => s + p[1], 0) / toward.length < at[1];
+
+/** A city name as a label beside a point (above it, or below when
+ * `below`): the right language, right to left for Arabic, kept inside
+ * the safe zone sideways. */
 export function labelNode(
   key: string, city: City, lang: Lang, at: Xy, px: number, ctx: Ctx,
-  color = '#ffffff',
+  color = '#ffffff', below = false,
 ): StudioNode {
   const font = pickFont(ctx.fonts, lang, 700);
   const size = px * font.scale;
@@ -126,7 +141,8 @@ export function labelNode(
   const x = Math.min(hi, Math.max(lo, at[0]));
   return { key, tag: 'span', text, lang, dir: dirOf(lang), ink: true,
     style: { ...textStyle(ctx, lang, px, { color }), position: 'absolute',
-      left: x, top: at[1] - px * 1.9, transform: 'translateX(-50%)' } };
+      left: x, top: below ? at[1] + px * 0.6 : at[1] - px * 1.9,
+      transform: 'translateX(-50%)' } };
 }
 
 /** Refusals for a box that runs past the safe zone. */

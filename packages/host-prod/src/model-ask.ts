@@ -13,7 +13,7 @@ export const REPO = path.resolve(import.meta.dirname, "../../..");
 
 /** The job a door is metered under, the variable that sets its cap
  * in USD, and the service its generations are filed under. */
-export type AskOpts = { job?: string; capEnv?: string; service?: string };
+export type AskOpts = { service: string; job?: string; capEnv?: string };
 
 type Usage = { withUsage: Function;
   jobDir: (r: string, j: string) => string | null;
@@ -27,7 +27,7 @@ const load = <T>(file: string) => import(pathToFileURL(path.join(REPO,
 /** The metered job a door runs under: a folder of its own under the
  * jobs root with a cap in USD, refused past it; null where the jobs
  * root or the command line door is not there. */
-async function metered(env: Env, o: AskOpts) {
+async function metered(env: Env, o: Omit<AskOpts, "service">) {
   const root = env.MF_JOBS_ROOT;
   if (!root || !fs.existsSync(path.join(REPO, "tools/lib/claude-ask.mjs"))) {
     return null;
@@ -46,7 +46,7 @@ async function metered(env: Env, o: AskOpts) {
 /** One model call by a seat through the knowledge door and the usage
  * gateway (LEDGER 4sk, 4kg): a job of its own under the jobs root with
  * a cap in USD, refused past it. Model: Sonnet 5.5. */
-export async function askOf(env: Env, o: AskOpts = {}):
+export async function askOf(env: Env, o: AskOpts):
 Promise<Ask | null> {
   const m = await metered(env, o);
   if (!m) return null;
@@ -59,7 +59,7 @@ Promise<Ask | null> {
   // (4ts) it stops at the draft and throws, so nothing is final
   return async ({ role, system, task }) => {
     const r = await g.generateWith({ id: `${job}:${role}`, kind: "text",
-      service: o.service ?? "seo-geo", task: `${system}\n\n${task}` }, (q) =>
+      service: o.service, task: `${system}\n\n${task}` }, (q) =>
       u.withUsage({ job, step: `${role}-${q.step}`, role, root }, () =>
         c.claudeAsk({ ...q, model: q.model as string,
           system: q.system as string, task: q.task as string })));
@@ -70,7 +70,8 @@ Promise<Ask | null> {
 
 /** A reader's one metered call, no generation loop: it judges, it
  * writes nothing the client sees (a yes-or-no reading). */
-export async function readerOf(env: Env, o: AskOpts = {}):
+export async function readerOf(env: Env,
+  o: Omit<AskOpts, "service"> = {}):
 Promise<Ask | null> {
   const m = await metered(env, o);
   if (!m) return null;
