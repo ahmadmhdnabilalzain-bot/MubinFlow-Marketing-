@@ -61,16 +61,11 @@ export const FAMILY_RULE = [
   "count of sectors is a fact for the page, not a picture to build the",
   "hero on: a concept whose hero is an N-part object standing for the N",
   "sectors shares its idea with any other that does the same.",
-  "Whole offer (4xr): a statement is the angle of a concept, never its",
-  "scope. The headline, central idea and message speak for every product",
-  "the brief lists; a feature found in one product is never credited to",
-  "the family; each hero note and proof line names the product it comes",
-  "from; the first screen names every coming-soon product or shows",
-  '"+N coming soon". Concepts differ by idea, visual world, story.',
-  "Every concept carries every item the brief lists (4xs); a priority",
-  "sets emphasis only. A concept reads as the client's own business at",
-  "first glance: a metaphor that suggests another sector is refused",
-  "(4xt)."
+  "Whole offer (4xr, 4xs): a statement is a concept's angle, never its",
+  "scope. Headline, idea and message speak for every product the brief",
+  "lists; a feature of one product is never credited to the family; each",
+  "hero note names its product; the first screen names every coming-soon",
+  'product or shows "+N coming soon".'
 ].join(" ");
 
 const data = (name: string, text: string) =>
