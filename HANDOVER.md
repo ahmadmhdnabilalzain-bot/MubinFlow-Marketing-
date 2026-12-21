@@ -2,7 +2,7 @@
 
 ## START HERE (lead, 20 December 2026: new account)
 
-Updated: 2026-12-21T01:47Z
+Updated: 2026-12-21T02:17Z
 
 Rule 4uw: the lead pushes this file at least every 30 minutes while
 work runs. Live state is in "Running now" below. Rule 4ux: when load
@@ -13,6 +13,15 @@ Integration branch is now `claude/magical-wright-yhgtbn` (it holds all
 of `claude/keen-hawking-l3f8cw`). Older state is in
 `docs/history/handover-archive.md`.
 
+- 02:17: merged W-CAPC-WIRE (15 fx blocks placeable, 62 in all;
+  electric, path-scrub, text-glyph, lanyard held out with reasons;
+  nested mounts fixed), review capc-gl part 2, FIX-FOLLOWUPS-5
+  (spend isolation, ui-bans scan 9 min to 3 s, ffprobe paths).
+  Tools suite: 5484 pass, 38 fail (13 were stale local worktrees,
+  removed). Ledger debt: 134 rules without a test due by 22 Dec (20
+  overdue): W-DEBT-1..5 running. Also running: FIX-GREEN-2 (8, 10),
+  FIX-GREEN-3, FIX-GREEN-4, capc-wire follow-ups, FIX-STUDIO-RENDERED,
+  review reach-mm.
 - 01:47: merged R2B-markup (17 blocks), R2B-media (11), R4 pool
   (website segment lists 47 placeable blocks and the page gates; the
   block list and the reel catalogue reach makers only through the
