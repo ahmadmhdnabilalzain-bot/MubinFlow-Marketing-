@@ -1,0 +1,58 @@
+capc-globe: dotted globe and flat UAE map with arcs and pins (CP09)
+Run on 2026-12-21, Chromium (Playwright), real module through esbuild.
+
+What was built (packages/site-runtime/src/fx/globe/)
+- geo.ts is the one door to the video studio's geo family: ortho,
+  arcPoints, fitMercator, bowed, cityOf and the city data are imported
+  from packages/studio/src/families/geo/project.ts, not copied.
+- view.ts is the studio globe's camera (same fit, 0.62 of the box,
+  tilt as a southward lift); a test compares it with the studio's own
+  viewOf and fails if either changes.
+- dots.ts, arcs.ts, uae-map.ts, labels.ts, paint.ts, globe.ts, index.ts.
+- Dot data: Natural Earth (public domain), licence filed in
+  data/NATURAL-EARTH.txt; rebuilt by lab/cap-map/web-c/globe/make-data.mjs.
+- Still tier: the flat map (SVG), for reduced motion, data saver, low
+  memory and no canvas.
+
+Tests (packages/site-runtime/src/fx/globe/*.test.ts): 26 added, all new
+files, so all fail before (module missing) and pass after. A mutation
+check: changing the camera fit constant fails "fits the camera exactly
+as the studio globe does"; restored.
+
+Live proof: lab/cap-map/web-c/globe/proof.mjs (frames in frames/, log
+in run.log). Scenes: five pins and two arcs (Dubai to Abu Dhabi, Dubai
+to Fujairah), the default seven emirates in Arabic, the whole globe,
+each at 1440x900 and 375x667, plus reduced motion (still tier) at both.
+Page errors: 0.
+
+--- run.log ---
+globe-five-1440-250ms.png 1440x900 {"form":"globe","frames":"16","pins":0,"arcs":0,"canvas":true,"label":"Map of the UAE with pins and arcs between its emirates"} errors=0
+globe-five-1440-1200ms.png 1440x900 {"form":"globe","frames":"82","pins":0,"arcs":0,"canvas":true,"label":"Map of the UAE with pins and arcs between its emirates"} errors=0
+globe-five-1440-3500ms.png 1440x900 {"form":"globe","frames":"226","pins":0,"arcs":0,"canvas":true,"label":"Map of the UAE with pins and arcs between its emirates"} errors=0
+globe-far-1440-1500ms.png 1440x900 {"form":"globe","frames":"91","pins":0,"arcs":0,"canvas":true,"label":"Map of the UAE with pins and arcs between its emirates"} errors=0
+globe-ar-1440-3500ms.png 1440x900 {"form":"globe","frames":"211","pins":0,"arcs":0,"canvas":true,"label":"خريطة الإمارات مع دبابيس وأقواس بين إماراتها"} errors=0
+still-five-1440-300ms.png 1440x900 {"form":"still","frames":"0","pins":5,"arcs":2,"canvas":false,"label":"Map of the UAE with pins and arcs between its emirates"} errors=0
+still-ar-1440-300ms.png 1440x900 {"form":"still","frames":"0","pins":7,"arcs":2,"canvas":false,"label":"خريطة الإمارات مع دبابيس وأقواس بين إماراتها"} errors=0
+globe-five-375-250ms.png 375x667 {"form":"globe","frames":"16","pins":0,"arcs":0,"canvas":true,"label":"Map of the UAE with pins and arcs between its emirates"} errors=0
+globe-five-375-1200ms.png 375x667 {"form":"globe","frames":"79","pins":0,"arcs":0,"canvas":true,"label":"Map of the UAE with pins and arcs between its emirates"} errors=0
+globe-five-375-3500ms.png 375x667 {"form":"globe","frames":"222","pins":0,"arcs":0,"canvas":true,"label":"Map of the UAE with pins and arcs between its emirates"} errors=0
+globe-far-375-1500ms.png 375x667 {"form":"globe","frames":"91","pins":0,"arcs":0,"canvas":true,"label":"Map of the UAE with pins and arcs between its emirates"} errors=0
+globe-ar-375-3500ms.png 375x667 {"form":"globe","frames":"211","pins":0,"arcs":0,"canvas":true,"label":"خريطة الإمارات مع دبابيس وأقواس بين إماراتها"} errors=0
+still-five-375-300ms.png 375x667 {"form":"still","frames":"0","pins":5,"arcs":2,"canvas":false,"label":"Map of the UAE with pins and arcs between its emirates"} errors=0
+still-ar-375-300ms.png 375x667 {"form":"still","frames":"0","pins":7,"arcs":2,"canvas":false,"label":"خريطة الإمارات مع دبابيس وأقواس بين إماراتها"} errors=0
+page errors: 0
+--- checks ---
+site-runtime tests, all files: 644 passed, 1 failed, 2 skipped (61 files).
+  The one failure, tests/post-chain.test.ts, fails the same on the base
+  (TypeError reading 'value'); named, not fixed.
+site-runtime typecheck: 2 errors, both in tests/web-b-alpha-review.test.ts
+  (possibly undefined), the same 2 on the base; none in fx/globe.
+node tools/check-lines.mjs: ok. node tools/pool.mjs ingest-check: ok.
+
+--- spend ---
+USD 0.00. No fal call: no picture, video or voice step; no model step.
+
+--- closes ---
+Row CP09 (globe and dotted world map with arcs and pins). Registration
+in the block catalogue waits for capc-wire; one export line added at the
+end of packages/site-runtime/src/index.ts (fxGlobe).

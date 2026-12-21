@@ -149,3 +149,5 @@ export * as cursorImage from "./fx/cursor-image";
 export * as fxElectric from "./fx/electric";
 // capc-paper-fx: sticker peel, ticket tear, 3D card flip
 export * as paperFx from "./fx/paper-fx";
+// capc-globe: dotted globe and flat UAE map with arcs and pins
+export * as fxGlobe from "./fx/globe";
