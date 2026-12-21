@@ -25,8 +25,8 @@ export const QUESTIONS = [
     'make', /craft-continuity/],
   ['which side of the axis should the camera stay on between two people',
     'make', /craft-continuity|craft-camera-moves/],
-  ['how long should each shot be on screen and how much longer should '
-    + 'the clip be made',
+  ['how long should each shot stay on screen in a reel and how much '
+    + 'longer should I make the clip',
     'make', /craft-cutting-rhythm/],
   ['how do I ask models for footage that grades well across clips',
     'make', /craft-colour-and-looks/],

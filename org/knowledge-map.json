@@ -12565,9 +12565,11 @@
    ],
    "in": {
     "social-content": {
-     "segment": "craft"
+     "segment": "studies",
+     "inline": false
     }
-   }
+   },
+   "byName": true
   },
   {
    "match": [

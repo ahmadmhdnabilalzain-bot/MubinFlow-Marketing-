@@ -49,7 +49,7 @@ Rules of the lines (ids CAM-CR):
 - CAM-CR-10. Words on screen stay long enough to read; shorten the
   line before shortening the hold (reading time in the rhythm table).
 
-## From rhythm table to clip lengths
+## How long each shot is on screen, and how much longer to make the clip
 
 - Shot held 1.5 s: Muse Video 2.0 minimum is 4 s; ask for 4 s and
   keep the best 1.5 s [S31].
