@@ -134,7 +134,9 @@ async function seamOf(d, seen) {
 /** The context of a media-gen call: the gateway is the seam; the key is
  * a dummy, the proxy adds the real one. */
 async function contextOf(d, seen) {
+  const { guidelinesOf } = await import('./plan-guidelines.mjs');
   return { client: d.client ?? 'agency', key: 'x',
+    checklist: guidelinesOf().files,
     http: await seamOf(d, seen), timeoutMs: 600_000, filmDelivery: 'inline',
     sleep: (ms) => new Promise((r) => setTimeout(r, ms)), ceilings: {},
     references: [] };
