@@ -12373,20 +12373,6 @@
    }
   },
   {
-   "match": "skills/media-generation/cgi-vfx-review-bar.md",
-   "services": [
-    "website",
-    "social-content",
-    "social-campaigns",
-    "ugc-photo-video"
-   ],
-   "in": {
-    "social-content": {
-     "segment": "review-bar"
-    }
-   }
-  },
-  {
    "match": "skills/media-generation/SKILL.md",
    "services": [
     "website",
@@ -12397,6 +12383,29 @@
    "in": {
     "social-content": {
      "segment": "craft"
+    }
+   }
+  },
+  {
+   "match": "skills/media-generation/cgi-vfx-review-bar.md",
+   "services": [
+    "website",
+    "social-content",
+    "social-campaigns",
+    "ugc-photo-video"
+   ],
+   "in": {
+    "social-content": {
+     "segment": "review-bar"
+    },
+    "social-campaigns": {
+     "segment": "review-bar"
+    },
+    "ugc-photo-video": {
+     "segment": "review-bar"
+    },
+    "website": {
+     "segment": "review-bar"
     }
    }
   }

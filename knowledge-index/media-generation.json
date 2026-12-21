@@ -2,10 +2,9 @@
  {"dir":"","files":[
   {"file":
    "SKILL.md",
-   "hash":"5a2582ec26",
+   "hash":"7bdaa1df60",
    "tags":[
-   "read","request","generation","model","piece","voice","attempt",
-   "every"
+   "read","request","generation","shot","model","piece","never","voice"
   ],"sections":[
    [16,1,"Media generation"],
    [27,2,"The hard rule"],
@@ -33,6 +32,109 @@
    [120,2,"What the client is told"],
    [125,2,"Failure modes"],
    [133,2,"Choosing"]
+  ]},
+  {"file":
+   "cgi-compositing-and-plates.md",
+   "hash":"95020b1ed5",
+   "tags":[
+   "plate","elements","light","shadow","colour","same","reviewer","move"
+  ],"sections":[
+   [1,1,"Compositing, clean plates, set extension and tracking f…"],
+   [14,2,"The order of layers"],
+   [26,2,"Matching the pieces: the six matches"],
+   [48,2,"Shadows, reflections, contact"],
+   [62,2,"Clean plates"],
+   [94,2,"Set extension"],
+   [122,2,"Tracking and match moving, for what we can do"],
+   [146,2,"Keying, mattes and edges for generated plates"],
+   [158,2,"Handing a composite to the finish step"],
+   [170,2,"Common faults and the fix"],
+   [191,2,"Checks a reviewer applies"],
+   [204,2,"Sources"]
+  ]},
+  {"file":
+   "cgi-product-shots.md",
+   "hash":"0478b1bc42",
+   "tags":[
+   "product","soft","light","ground","label","surface","colour",
+   "reviewer"
+  ],"sections":[
+   [1,1,"Product CGI: hero shots, light, material, camera"],
+   [10,2,"Start from the client's own picture"],
+   [22,2,"The five looks of a hero shot"],
+   [45,2,"Light, in words a model reads"],
+   [68,2,"Material cues that make it real"],
+   [82,2,"Camera for a product"],
+   [98,2,"Prompt patterns"],
+   [129,2,"Common faults and the fix"],
+   [150,2,"Checks a reviewer applies"],
+   [169,2,"Sources"]
+  ]},
+  {"file":
+   "cgi-simulation-looks.md",
+   "hash":"262e7ac4c3",
+   "tags":[
+   "slow","cloth","thin","liquids","lights","particles","smoke","first"
+  ],"sections":[
+   [1,1,"Liquids, fabric, smoke and particles: how they read as …"],
+   [11,2,"The shared truth of simulations"],
+   [36,2,"Liquids"],
+   [58,2,"Smoke, steam and mist"],
+   [75,2,"Fabric and cloth"],
+   [95,2,"Particles and sparkle"],
+   [115,2,"Routes that fit"],
+   [129,2,"Prompt patterns"],
+   [156,2,"Common faults and the fix"],
+   [175,2,"Checks a reviewer applies"],
+   [190,2,"Sources"]
+  ]},
+  {"file":
+   "cgi-vfx-method.md",
+   "hash":"74100bcefb",
+   "tags":[
+   "effects","product","plate","element","shot","still","light","added"
+  ],"sections":[
+   [1,1,"CGI and visual effects: the method"],
+   [16,2,"What the craft is"],
+   [25,2,"The ladder: choose the cheapest route that reads as real"],
+   [47,2,"Five questions before a shot is written"],
+   [62,2,"Truth of the product"],
+   [79,2,"Camera and grain, the quiet half"],
+   [96,2,"Pacing"],
+   [106,2,"Per-model rules that follow from the above"],
+   [121,2,"Where each kind of effect is made"],
+   [135,2,"Evidence the agent cites"],
+   [143,2,"Sources"]
+  ]},
+  {"file":
+   "cgi-vfx-review-bar.md",
+   "hash":"7b7d1629e3",
+   "tags":[
+   "change","shot","cause","effects","plate","check","single","typical"
+  ],"sections":[
+   [1,1,"CGI and effects: the review bar, failures and gaps"],
+   [11,2,"The bar: ten checks, each pass or fail"],
+   [42,2,"Scoring in four bands"],
+   [55,2,"Failures and fixes, in one index"],
+   [79,2,"Routes when a model is the cause"],
+   [89,2,"The line plan: what a plan names"],
+   [104,2,"Gaps: tools and models we lack"],
+   [132,2,"Sources"]
+  ]},
+  {"file":
+   "cgi-vfx-uae-briefs.md",
+   "hash":"61501af14b",
+   "tags":[
+   "slow","briefs","light","soft","still","step","push-in","shot"
+  ],"sections":[
+   [1,1,"Effects for UAE businesses: worked decisions"],
+   [12,2,"Worked brief 1: a cafe in Dubai, a 12-second reel"],
+   [55,2,"Worked brief 2: a real-estate launch in Dubai, an 18-se…"],
+   [101,2,"Worked brief 3: a perfume brand, a retail piece, a 10-s…"],
+   [123,2,"Worked brief 4: a dental clinic, a set-extension and at…"],
+   [142,2,"Worked brief 5: an app, a 9-second hook"],
+   [160,2,"Patterns across the five"],
+   [170,2,"Sources"]
   ]},
   {"file":
    "choosing-models.md",
@@ -310,7 +412,7 @@
   ]},
   {"file":
    "sources.md",
-   "hash":"aeed413357",
+   "hash":"8be1ab2c79",
    "tags":[
    "elevenlabs","docs","https","published","publisher","retrieved",
    "supports","tier"
@@ -338,7 +440,14 @@
    [183,2,"S17626"],
    [193,2,"S17627"],
    [204,2,"S17628"],
-   [214,2,"S17629"]
+   [214,2,"S17629"],
+   [224,2,"S18101"],
+   [233,2,"S18102"],
+   [242,2,"S18103"],
+   [251,2,"S18104"],
+   [260,2,"S18105"],
+   [269,2,"S18106"],
+   [278,2,"S18107"]
   ]},
   {"file":
    "still-requests.md",

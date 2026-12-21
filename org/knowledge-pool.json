@@ -660,12 +660,12 @@
    "bytes": 10421059
   },
   "social-campaigns/craft": {
-   "files": 1672,
-   "bytes": 11001236
+   "files": 1671,
+   "bytes": 10994906
   },
   "website/craft": {
-   "files": 1712,
-   "bytes": 11143172
+   "files": 1711,
+   "bytes": 11136842
   },
   "logo-and-identity/craft": {
    "files": 904,
@@ -676,8 +676,8 @@
    "bytes": 6592296
   },
   "ugc-photo-video/craft": {
-   "files": 1479,
-   "bytes": 10029534
+   "files": 1478,
+   "bytes": 10023204
   },
   "ugc-photo-video/studies": {
    "files": 983,
@@ -704,8 +704,8 @@
    "bytes": 214977
   },
   "website/review-bar": {
-   "files": 238,
-   "bytes": 1272565
+   "files": 239,
+   "bytes": 1278895
   },
   "logo-and-identity/review-bar": {
    "files": 207,
@@ -720,12 +720,12 @@
    "bytes": 1218653
   },
   "social-campaigns/review-bar": {
-   "files": 247,
-   "bytes": 1306790
+   "files": 248,
+   "bytes": 1313120
   },
   "ugc-photo-video/review-bar": {
-   "files": 222,
-   "bytes": 1233456
+   "files": 223,
+   "bytes": 1239786
   },
   "logo-and-identity/rules": {
    "files": 28,
@@ -32450,7 +32450,7 @@
      "CGI and effects: the review bar, failures and gaps",
      "Verified: 2026-12-21",
      "05b0d187e74a14a1",
-     "craft",
+     "review-bar",
      6330
     ],
     "cgi-vfx-uae-briefs.md": [
