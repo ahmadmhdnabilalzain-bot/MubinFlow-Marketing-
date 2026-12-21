@@ -13,6 +13,7 @@ when it is missing).
   python3 tools/rerank.py --serve    one JSON line in, {"scores": [...]}
                                      out, the model loaded once
   python3 tools/rerank.py --prefetch download the model, then exit
+  python3 tools/rerank.py --check    load it, print ok: the start-up check
 
 Pinned: onnxruntime==1.29.0 tokenizers==0.21.4 numpy==2.5.3
 Model: cross-encoder/ms-marco-MiniLM-L-6-v2, revision below, the
@@ -80,6 +81,10 @@ def main():
         return serve()
     if "--prefetch" in sys.argv:
         load()
+        return None
+    if "--check" in sys.argv:
+        load()
+        print("ok")
         return None
     tok, sess = load()
     items = json.load(sys.stdin)
