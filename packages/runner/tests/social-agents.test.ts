@@ -27,6 +27,42 @@ function agentsOf(answer: (r: SessionRequest) => Promise<void>,
     limits: LIMITS }, newStats());
 }
 
+const DESIGN = { family: "poster", copy: { en: { headline: "Fresh **bread**" },
+  ar: { headline: "خبز طازج" } }, look: "halftone-generator",
+overlay: [{ layer: "circle", anchor: "middle-end" }], sizes: ["1.91:1"],
+loop: { line: "Order today", accentWords: ["today", 0] },
+trend: undefined, seed: 1 };
+
+describe("the design of a post", () => {
+  it("a post may carry a design; winners reach the writer as data",
+    async () => {
+      const seen: SessionRequest[] = [];
+      const a = agentsOf(async (r) => { await r.dispatch("pieces",
+        { pieces: [{ ...POST, design: DESIGN }] }); }, seen);
+      const got = await a.write(BRIEF, ["2026-12-28"], "instagram", "",
+        ["Seed 1: keep cta=visit; try a new hook (rank 1 of 3)."]);
+      expect(got[0]!.design?.family).toBe("poster");
+      expect(got[0]!.design?.loop?.accentWords).toEqual(["today", 0]);
+      expect(seen[0]!.first).toMatch(/Seed 1: keep cta=visit/);
+      expect(seen[0]!.system).toMatch(/Social design options/);
+    });
+  it("only a post carries a design: a reel with one is refused",
+    async () => {
+      const a = agentsOf(async (r) => { await r.dispatch("pieces", {
+        pieces: [{ ...POST, kind: "reel", design: DESIGN, motion: {
+          family: "f", component: "c", props: {} } }] }); });
+      await expect(a.write(BRIEF, ["2026-12-28"], "instagram"))
+        .rejects.toThrow(/only a post carries `design`/);
+    });
+  it("a trend gives its lines in both languages", async () => {
+    const a = agentsOf(async (r) => { await r.dispatch("pieces", {
+      pieces: [{ ...POST, design: { copy: DESIGN.copy, trend: {
+        format: "caption", reply: "one string" } } }] }); });
+    await expect(a.write(BRIEF, ["2026-12-28"], "instagram"))
+      .rejects.toThrow(/reply/);
+  });
+});
+
 describe("the social writer", () => {
   it("writes a post for each day, with both captions", async () => {
     const seen: SessionRequest[] = [];

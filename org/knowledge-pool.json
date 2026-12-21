@@ -692,8 +692,8 @@
    "bytes": 266324
   },
   "social-content/rules": {
-   "files": 29,
-   "bytes": 233835
+   "files": 30,
+   "bytes": 240689
   },
   "seo-geo/rules": {
    "files": 26,
@@ -764,9 +764,9 @@
   "LEDGER.md": [
    "Project Ledger",
    "The owner's decisions and standing instructions...",
-   "ac49895f44cb04b3",
+   "284f95ae496222e5",
    "rules",
-   205073
+   206002
   ],
   "docs": {
    "benchmarks": {
@@ -10784,7 +10784,7 @@
     "rules-in-force.md": [
      "Rules in force: the owner's ledger, one line each",
      "Generated from LEDGER.md by tools/build-pool.mj...",
-     "128ab5a956ed5b3d",
+     "8da9c67b1a824709",
      "order-steps",
      13162
     ]
@@ -38351,6 +38351,15 @@
      "0f9edcb2bef3b434",
      "craft",
      10936
+    ]
+   },
+   "social-design": {
+    "SKILL.md": [
+     "Social design options",
+     "How a social post is designed (the `design` of...",
+     "432b0d64491ebd55",
+     "rules",
+     6854
     ]
    },
    "social-listening": {

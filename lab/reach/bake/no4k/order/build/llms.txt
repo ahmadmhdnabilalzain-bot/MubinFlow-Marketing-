@@ -1,0 +1,13 @@
+# Marsa Roasters
+
+> Slow light over jade and ember, the colours of a Thursday roast at Marsa Roasters.
+
+Last updated: 2026-12-21
+
+## Core pages
+
+- [Marsa Roasters: coffee roasted every Thursday in Dubai](https://marsa-roasters.example/): Slow light over jade and ember, the colours of a Thursday roast at Marsa Roasters.
+
+## Full text
+
+- [llms-full.txt](https://marsa-roasters.example/llms-full.txt): the facts of the site in one plain file.

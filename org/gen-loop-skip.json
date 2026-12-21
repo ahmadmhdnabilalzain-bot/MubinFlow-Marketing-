@@ -395,6 +395,7 @@
    "why": "live prompt-cache cost proof, not a generation",
    "files": [
     "tools/fixtures/door-cache-live.mjs",
+    "tools/fixtures/pool-cache-paths-live.mjs",
     "tools/fixtures/w-cache-live.mjs"
    ]
   },
@@ -405,6 +406,7 @@
     "tools/seat-sees-social-live.mjs",
     "tools/seat-sees-website-live.mjs",
     "tools/social-video-live.mjs",
+    "tools/social-design-live.mjs",
     "tools/web-assemble-live.mjs",
     "tools/web-orders-live.mjs",
     "tools/web-adapters-live.mjs",

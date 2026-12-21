@@ -130,9 +130,12 @@
  {
   "id": "4lr",
   "class": "rule",
-  "grade": "text only",
-  "evidence": [],
-  "fix": "lead conduct: no owned file can log a branch delete"
+  "grade": "enforced",
+  "evidence": [
+   "tools/branch-delete.test.mjs",
+   "docs/verification/branch-delete.txt"
+  ],
+  "fix": "branch deletes go through tools/branch-delete.mjs"
  },
  {
   "id": "4ls",

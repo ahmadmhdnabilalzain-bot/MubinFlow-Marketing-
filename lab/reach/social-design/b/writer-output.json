@@ -1,0 +1,121 @@
+{
+ "repairs": [
+  {
+   "why": [
+    "The Arabic design stat reads \"1.95 مليون\" with no currency. The English side shows \"AED 1.95M\". The house rule is that every financial figure carries its currency (ui-bans-3, item 155; amounts always with AED). Rewrite the Arabic stat with the currency, for example \"1.95 مليون درهم\". If that is too long for the 12-character stat limit, shorten it another way. Do not drop the currency.",
+    "Everything else holds. Both captions are present and every figure matches the brief: 2 beds, 2 baths, 1,150 sq ft, 1 parking, AED 1,950,000, and the phone and web. The Arabic caption is formal Modern Standard Arabic, written natively, with no English sentence in it. There are no invented claims, offers or dates, and none of the banned filler words. The picture is described as abstract colour-field artwork, as the brief requires. The rendered English layout (for-sale pill, price, icon row, footer) is clean and reads as plain and trustworthy. Fix the Arabic stat and resubmit."
+   ]
+  },
+  {
+   "why": [
+    "The post is a property advert for a specific listing, and it carries no advertising permit number or QR code. The brief doesn't hold one either. Under the never-automatic rule `property-ad-without-permit`, it can't go forward as finished. Ask for the permit reference through the account manager and put it in both captions and the design footer. Until then, hold it for the client's own release and say so.",
+    "The Arabic design stat reads \"1.95M درهم\". It has a Latin \"M\" inside Arabic text. This is a calque and a mixed-script slip. Write \"1.95 مليون درهم\". The Arabic stat chip must follow the same rule as the Arabic caption, which correctly gives 1,950,000 درهم.",
+    "The picture description doesn't match the picture. The description says deep sea blue at the base rising to pale sand light at the top. The rendered artwork is a diagonal gradient, dark navy at the top left and pale blue at the lower right, with no sand tone. Rewrite the description to say what the artwork shows, as colour-field artwork and not a place.",
+    "The rest holds up. Both captions are native to their language, and the Arabic is formal Modern Standard Arabic with no English sentence in it. Every price, fact and contact detail matches the brief. The tone is plain and free of machine filler. After the three fixes, resubmit for approval."
+   ]
+  }
+ ],
+ "verdicts": [
+  {
+   "day": "2026-12-23",
+   "seat": "creative-director",
+   "answer": {
+    "ok": false,
+    "reasons": [
+     "The Arabic design stat reads \"1.95 مليون\" with no currency. The English side shows \"AED 1.95M\". The house rule is that every financial figure carries its currency (ui-bans-3, item 155; amounts always with AED). Rewrite the Arabic stat with the currency, for example \"1.95 مليون درهم\". If that is too long for the 12-character stat limit, shorten it another way. Do not drop the currency.",
+     "Everything else holds. Both captions are present and every figure matches the brief: 2 beds, 2 baths, 1,150 sq ft, 1 parking, AED 1,950,000, and the phone and web. The Arabic caption is formal Modern Standard Arabic, written natively, with no English sentence in it. There are no invented claims, offers or dates, and none of the banned filler words. The picture is described as abstract colour-field artwork, as the brief requires. The rendered English layout (for-sale pill, price, icon row, footer) is clean and reads as plain and trustworthy. Fix the Arabic stat and resubmit."
+    ]
+   }
+  },
+  {
+   "day": "2026-12-23",
+   "seat": "creative-director",
+   "answer": {
+    "ok": false,
+    "reasons": [
+     "The post is a property advert for a specific listing, and it carries no advertising permit number or QR code. The brief doesn't hold one either. Under the never-automatic rule `property-ad-without-permit`, it can't go forward as finished. Ask for the permit reference through the account manager and put it in both captions and the design footer. Until then, hold it for the client's own release and say so.",
+     "The Arabic design stat reads \"1.95M درهم\". It has a Latin \"M\" inside Arabic text. This is a calque and a mixed-script slip. Write \"1.95 مليون درهم\". The Arabic stat chip must follow the same rule as the Arabic caption, which correctly gives 1,950,000 درهم.",
+     "The picture description doesn't match the picture. The description says deep sea blue at the base rising to pale sand light at the top. The rendered artwork is a diagonal gradient, dark navy at the top left and pale blue at the lower right, with no sand tone. Rewrite the description to say what the artwork shows, as colour-field artwork and not a place.",
+     "The rest holds up. Both captions are native to their language, and the Arabic is formal Modern Standard Arabic with no English sentence in it. Every price, fact and contact detail matches the brief. The tone is plain and free of machine filler. After the three fixes, resubmit for approval."
+    ]
+   }
+  },
+  {
+   "day": "2026-12-23",
+   "seat": "managing-director",
+   "answer": {
+    "ok": true
+   }
+  },
+  {
+   "day": "2026-12-25",
+   "seat": "creative-director",
+   "answer": {
+    "ok": true
+   }
+  }
+ ],
+ "winners": [],
+ "writes": [
+  {
+   "kind": "post",
+   "platform": "instagram",
+   "day": "2026-12-23",
+   "picture": "Smooth abstract colour-field artwork, a soft gradient from deep sea blue at the base to pale sand light at the top, grainy-fine and even, no objects, no figures, no text, no logo.",
+   "caption": {
+    "en": "For sale in Dubai Marina: a two-bedroom flat with two bathrooms, 1,150 sq ft and one parking space. AED 1,950,000.\nCall +971 4 000 0000 or visit marinanest.example.",
+    "ar": "للبيع في دبي مارينا: شقة من غرفتي نوم وحمّامين، مساحتها 1,150 قدمًا مربعًا ومعها موقف سيارة واحد. السعر 1,950,000 درهم.\nاتصلوا على +971 4 000 0000 أو زوروا marinanest.example."
+   },
+   "design": {
+    "family": "listing",
+    "shape": "4:5",
+    "copy": {
+     "en": {
+      "headline": "Two bedrooms in Dubai Marina",
+      "kicker": "For sale",
+      "body": "2 beds | 2 baths | 1,150 sq ft | 1 parking",
+      "cta": "+971 4 000 0000",
+      "stat": "AED 1.95M"
+     },
+     "ar": {
+      "headline": "شقة بغرفتين في دبي مارينا",
+      "kicker": "للبيع",
+      "body": "غرفتا نوم | حمّامان | 1,150 قدم مربع | موقف واحد",
+      "cta": "+971 4 000 0000",
+      "stat": "1.95 مليون"
+     }
+    }
+   }
+  },
+  {
+   "kind": "post",
+   "platform": "instagram",
+   "day": "2026-12-25",
+   "picture": "Smooth abstract colour-field artwork, a calm gradient from warm coral at one edge into soft teal at the other, even and matte, no objects, no figures, no text, no logo.",
+   "caption": {
+    "en": "To rent in Dubai Marina: a one-bedroom flat with one bathroom, 780 sq ft and one parking space. AED 98,000 a year.\nCall +971 4 000 0000 or visit marinanest.example.",
+    "ar": "للإيجار في دبي مارينا: شقة من غرفة نوم واحدة وحمّام، مساحتها 780 قدمًا مربعًا ومعها موقف سيارة واحد. الإيجار 98,000 درهم في السنة.\nاتصلوا على +971 4 000 0000 أو زوروا marinanest.example."
+   },
+   "design": {
+    "family": "listing",
+    "shape": "4:5",
+    "copy": {
+     "en": {
+      "headline": "One bedroom to rent in Dubai Marina",
+      "kicker": "For rent",
+      "body": "1 bed | 1 bath | 780 sq ft | 1 parking",
+      "cta": "+971 4 000 0000",
+      "stat": "AED 98,000"
+     },
+     "ar": {
+      "headline": "شقة بغرفة نوم للإيجار في دبي مارينا",
+      "kicker": "للإيجار",
+      "body": "غرفة نوم | حمّام | 780 قدمًا مربعًا | موقف واحد",
+      "cta": "+971 4 000 0000",
+      "stat": "98,000 درهم"
+     }
+    }
+   }
+  }
+ ]
+}

@@ -1,0 +1,32 @@
+Live proof of the design step: order c, Souq Keepsakes
+payment: a signed Stripe test-mode event, verified; order paid
+first set: p1:post:waiting p2:post:held
+final: p1:post:approved p2:post:waiting done=undefined
+door: the writer's call carried the segments social-content/rules@a8249807, social-content/order-steps@b4467907; the rules segment holds "Social design options": true
+usage lines 38; metered USD 1.9529
+winners given to the writer: []
+--- the pieces
+p1 post 2026-12-23 standIn=false
+  EN: Brass that keeps your place. Our bookmarks wait for you at Souq Keepsakes in Al Karama, one for every reader you are buying for. @souqkeepsakes.ae
+  files: p1.png, p1-ar.png
+  design: {"family":"keepsake","shape":"4:5","look":"halftone-generator","overlay":[],"sizes":[],"variants":[],"loop":null}
+    p1.png 1368165 bytes
+    p1-ar.png 1257186 bytes
+p2 post 2026-12-25 standIn=false
+  EN: A tea tin earns its spot on the shelf. Come and choose yours at Souq Keepsakes in Al Karama. @souqkeepsakes.ae
+  files: p2.png, p2-ar.png
+  design: {"family":"keepsake","shape":"4:5","look":null,"overlay":[{"layer":"circle","asked":"headline-end","used":"middle-end","moved":true},{"layer":"scribble","asked":"headline-below","used":"bottom-start","moved":true}],"sizes":[],"variants":[],"loop":null}
+    p2.png 1266268 bytes
+    p2-ar.png 1189999 bytes
+repairs sent back to the writer: 8 (The Arabic names the district wrongly. The caption says «بحي كرامة», the body says «بحي كرامة» and the call to action says «زورونا في كرامة» || The doodle does not match the brief. The client asked for a scribble underline below the headline. In the rendered post the scribble sits at || The scribble underline is in the wrong place. The brief asks for it below the headline, and the design sets it at headline-below. In the ren || The doodles are not where the brief put them. The client asked for a scribble underline below the headline. In the rendered post the scribbl || The captions pass. Both are there. The Arabic is formal Modern Standard Arabic with only the brand name and handle in Latin. They claim no p || The doodles do not do what the brief asked. The client wanted a circle on the right and a scribble underline below the headline. In the rend || The doodles are not where the client asked for them. They wanted a circle on the right and a scribble underline below the headline. In the r || The brief asks for a scribble underline below the headline. In the rendered post the scribble sits at the top-left, above the 'TEA TINS' kic)
+seat creative-director 2026-12-23: {"ok":false,"reasons":["The Arabic names the district wrongly. The caption says «بحي كرامة», the body says «بحي كرامة» and the call to action says «زورونا في كرامة». The district is «الكرامة», with th
+seat creative-director 2026-12-23: {"ok":true}
+seat creative-director 2026-12-25: {"ok":false,"reasons":["The doodle does not match the brief. The client asked for a scribble underline below the headline. In the rendered post the scribble sits at the very top edge of the frame, far
+seat creative-director 2026-12-25: {"ok":false,"reasons":["The scribble underline is in the wrong place. The brief asks for it below the headline, and the design sets it at headline-below. In the render it sits in the bottom-left corne
+seat managing-director 2026-12-25: {"ok":false,"reasons":["The doodles are not where the brief put them. The client asked for a scribble underline below the headline. In the rendered post the scribble sits at the top left, above the 'T
+seat managing-director 2026-12-25: {"ok":false,"reasons":["The captions pass. Both are there. The Arabic is formal Modern Standard Arabic with only the brand name and handle in Latin. They claim no price, offer or date the brief lacks.
+seat creative-director 2026-12-25: {"ok":false,"reasons":["The doodles do not do what the brief asked. The client wanted a circle on the right and a scribble underline below the headline. In the render, the scribble sits on the bottom 
+seat creative-director 2026-12-25: {"ok":false,"reasons":["The doodles are not where the client asked for them. They wanted a circle on the right and a scribble underline below the headline. In the render the circle sits on the top-rig
+seat managing-director 2026-12-25: {"ok":false,"reasons":["The brief asks for a scribble underline below the headline. In the rendered post the scribble sits at the top-left, above the 'TEA TINS' kicker, and nothing is drawn under 'A p
+seat managing-director 2026-12-25: {"ok":true}
+delivery zip kept: none

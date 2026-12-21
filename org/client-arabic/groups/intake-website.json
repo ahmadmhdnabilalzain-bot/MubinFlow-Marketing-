@@ -95,11 +95,10 @@
   ],
   "q.exports": [
    "Would you like a video file of a moving scene to keep in your ",
-   "hand-off folder? Name the format (MP4 or WebM), the width (1280, ",
-   "1920 or 4K) and the frames a second (24, 30, 60 or 120). Big, fast ",
-   "files make the build much longer and heavier (4K at 120 is the ",
-   "most we make: 60 MB for each 2 seconds). Say none if you do not ",
-   "need one."
+   "hand-off folder? Name the format (MP4 or WebM), the width (1280 ",
+   "or 1920) and the frames a second (24, 30, 60 or 120). Big, fast ",
+   "files make the build much longer and heavier (1920 at 120 is the ",
+   "most we make). Say none if you do not need one."
   ]
  },
  "ar": {
@@ -195,13 +194,6 @@
   ],
   "dir.warm-minimalist": [
    "بساطة دافئة: ألوان فاتحة ناعمة ومساحات واسعة وصور حقيقية."
-  ],
-  "q.exports": [
-   "تودّ فيديو لمشهد متحرك بمجلد التسليم؟ حدّد ",
-   "الصيغة (MP4 أو WebM) والعرض (1280 أو 1920 أو ",
-   "4K) والإطارات (24 أو 30 أو 60 أو 120). الأكبر ",
-   "والأسرع يطيل البناء؛ وأقصاه نحو 60 ميغابايت ",
-   "لكل ثانيتين. أو «لا»."
   ]
  }
 }

@@ -1,0 +1,262 @@
+{
+ "repairs": [
+  {
+   "why": [
+    "The Arabic names the district wrongly. The caption says «بحي كرامة», the body says «بحي كرامة» and the call to action says «زورونا في كرامة». The district is «الكرامة», with the article. Fix it in the caption, the body and the call to action.",
+    "The Arabic address drifts. The caption opens with the singular «يحفظ لك», then moves to the plural «تجدونه» and «تحبونه». The design copy uses the plural throughout («قائمتكم», «زورونا»). Pick one form, the plural to match the design, and use it for the whole piece.",
+    "The Arabic caption renders the shop name as «سوق كيبسيكس». The picture and the English show the Latin wordmark «Souq Keepsakes». A brand name is left as supplied and not transliterated. Keep the name in Latin, or use only the handle.",
+    "The picture and the halftone look are what the brief asked for. The dots in the finished post are acceptable, and the English caption and headline read naturally. Once the Arabic is corrected as above, send it back for another read."
+   ]
+  },
+  {
+   "why": [
+    "The doodle does not match the brief. The client asked for a scribble underline below the headline. In the rendered post the scribble sits at the very top edge of the frame, far from the headline, which is at the bottom. The overlay is set to 'headline-below', so the render does not follow it. Re-render so the scribble sits under the headline text.",
+    "The circle on the right is placed so it runs over the edge of the artwork and the outer frame line, so it looks accidental. Put it fully inside the artwork or clearly on it.",
+    "The Arabic caption and headline spell the brand as 'سوق كيبسيكس', a made-up transliteration. Brand names should not be translated into Arabic. Keep 'Souq Keepsakes' in Latin script inside the Arabic line, or use the form the client gives.",
+    "Minor: the artwork renders as a mostly vertical gradient, not the diagonal ochre-to-terracotta one the brief describes. Check the render against the brief.",
+    "The wording is otherwise fine. There are no invented claims, prices or dates. The English and Arabic read natively, and the tone is warm and local."
+   ]
+  },
+  {
+   "why": [
+    "The scribble underline is in the wrong place. The brief asks for it below the headline, and the design sets it at headline-below. In the render it sits in the bottom-left corner under the @souqkeepsakes.ae handle, about 200px below the headline and level with the call to action. It reads as a stray mark under the handle, not an underline of 'Tea tins worth a place on the shelf'. Anchor it directly under the headline, or under the emphasised word 'shelf'.",
+    "The circle on the right is clipped by the card edge. It straddles the picture's right border and the page margin, and it rings an empty patch of gradient, so it looks like an accident. The brief wants a playful doodle, so place it where it clearly marks something, such as the headline word or the call to action. Keep it inside the card or the safe margin.",
+    "The copy passes. Both captions are native to their language. The Arabic is formal Modern Standard Arabic with only the brand name and handle in Latin. There are no unsupported claims, prices, offers or dates, and no machine-made filler. Once the doodle placement is fixed, I expect to approve this."
+   ]
+  },
+  {
+   "why": [
+    "The doodles are not where the brief put them. The client asked for a scribble underline below the headline. In the rendered post the scribble sits at the top left, above the 'TEA TINS' kicker, and the headline 'A place on the shelf' has no underline. Re-anchor the scribble so it really sits under the headline.",
+    "The circle is meant to be a circle on the right. It sits on the right edge of the picture and cuts across the picture's border at mid-height. It circles nothing and is nowhere near the headline, so it reads as a stray mark. Place it where it marks something on the right, such as the end of the headline, and keep it inside the frame.",
+    "The picture should be one smooth diagonal gradient from ochre (top-left) to terracotta (bottom-right). The render looks almost purely top-to-bottom. Make the artwork match the brief's description.",
+    "The captions pass. The English and Arabic each read natively. The Arabic is formal Modern Standard Arabic, and the Latin brand name and handle are acceptable. There is no invented claim, price or offer. Only the overlay placement and the gradient direction need fixing before this goes back for approval."
+   ]
+  },
+  {
+   "why": [
+    "The captions pass. Both are there. The Arabic is formal Modern Standard Arabic with only the brand name and handle in Latin. They claim no price, offer or date the brief lacks. The tone is warm and local. The problems are in the finished picture.",
+    "The picture does not match the artwork the client described. The brief asks for a smooth 45-degree diagonal gradient from warm ochre to deep terracotta, with nothing else on it. The render shows a vertical gradient that fades from ochre through brown to near-black. Terracotta barely appears. Re-render so the colour field reads as ochre to terracotta along the corner-to-corner line.",
+    "A tilted white-framed brown rectangle floats in the top right with nothing in it. It is not in the brief and reads as a stray object, or as a missing photo. The client said the picture holds nothing else, so remove it.",
+    "The doodles are not where the brief puts them. The client asked for a circle on the right and a scribble underline below the headline. The circle floats alone over empty gradient, so it circles nothing. The scribble sits on the bottom edge under the card. It is dark on a dark ground and almost invisible, and it is not beneath the headline. Anchor the circle on the right of the headline and put the scribble directly under the headline, in a colour that shows.",
+    "The three dots at the bottom right of the card signal a carousel, but this is a single post. Remove them, because they promise slides that do not exist."
+   ]
+  },
+  {
+   "why": [
+    "The doodles do not do what the brief asked. The client wanted a circle on the right and a scribble underline below the headline. In the render, the scribble sits on the bottom edge of the card, under the whole text panel and not under the headline. It is dark brown on a near-black ground, so it is almost invisible. Move it directly under 'A place on the shelf' and give it a colour that shows on the dark panel.",
+    "The circle sits alone in the empty gradient, mid-right, far from the headline. It circles nothing and reads as a stray mark. Anchor it so it frames or touches the headline end, or the word 'shelf', so it looks like a deliberate hand-drawn gesture.",
+    "The tilted white-framed rectangle at top right is an empty gradient box. It reads as a missing-picture placeholder. The brief says the picture is a plain colour-field artwork with nothing else on it. Remove the frame, or make sure nothing on the post suggests a product photo is missing.",
+    "The text itself is fine. The Arabic is formal and natural, with no English sentence in it, and the brand name in Latin is acceptable. There are no invented claims, prices or dates. The post is held back only by the overlay placement and the placeholder-like frame. Fix those and resubmit."
+   ]
+  },
+  {
+   "why": [
+    "The doodles are not where the client asked for them. They wanted a circle on the right and a scribble underline below the headline. In the render the circle sits on the top-right corner of the artwork and is far from the headline. The scribble sits at the bottom frame edge, under the body line, and not under 'A place on the shelf'. Place the scribble directly under the headline and the circle on the right beside it, and keep both off the frame line.",
+    "The picture does not match the brief or the picture description. The client asked for one smooth diagonal gradient from ochre to terracotta. The description says 45 degrees, with the top-right and bottom-left corners at the same middle tone. The render shows a nearly vertical gradient, ochre at the top and terracotta at the bottom. Re-render the artwork as a true corner-to-corner diagonal, or correct the description so it says exactly what the picture shows.",
+    "The Arabic spells the brand three ways. The caption uses an Arabic transliteration, 'سوق كيبسيكس'. The design copy uses Latin 'Souq Keepsakes' inside an Arabic sentence. The English side uses Latin throughout. Brand names stay in Latin, as with Nike (4pu). Use Latin 'Souq Keepsakes' in both Arabic fields so the name is consistent.",
+    "The Arabic caption and body are acceptable Modern Standard Arabic. After the fixes above, check again that no Latin sentence sits inside the Arabic and that the handle is placed the same way in both languages."
+   ]
+  },
+  {
+   "why": [
+    "The brief asks for a scribble underline below the headline. In the rendered post the scribble sits at the top-left, above the 'TEA TINS' kicker, and nothing is drawn under 'A place on the shelf'. The overlay is anchored 'headline-below' but does not land there. Fix the placement so the underline sits directly under the headline.",
+    "The circle is on the right, as asked, but it hangs off the picture's right edge at mid-height. It circles empty colour, not the headline or any word, so it reads as a stray mark rather than a deliberate doodle. Place it where it frames something, such as the headline end, as the anchor intends.",
+    "The picture is described as a diagonal gradient from the top-left corner to the bottom-right corner. The render shows a mostly vertical fade from ochre at the top to terracotta at the bottom. Make the artwork match the description, or correct the description.",
+    "The captions are fine. The English and Arabic each read natively, the Arabic is formal and not a word-for-word translation, and there are no invented claims, prices or dates. The post can pass once the doodle layers sit where the brief put them."
+   ]
+  }
+ ],
+ "verdicts": [
+  {
+   "day": "2026-12-23",
+   "seat": "creative-director",
+   "answer": {
+    "ok": false,
+    "reasons": [
+     "The Arabic names the district wrongly. The caption says «بحي كرامة», the body says «بحي كرامة» and the call to action says «زورونا في كرامة». The district is «الكرامة», with the article. Fix it in the caption, the body and the call to action.",
+     "The Arabic address drifts. The caption opens with the singular «يحفظ لك», then moves to the plural «تجدونه» and «تحبونه». The design copy uses the plural throughout («قائمتكم», «زورونا»). Pick one form, the plural to match the design, and use it for the whole piece.",
+     "The Arabic caption renders the shop name as «سوق كيبسيكس». The picture and the English show the Latin wordmark «Souq Keepsakes». A brand name is left as supplied and not transliterated. Keep the name in Latin, or use only the handle.",
+     "The picture and the halftone look are what the brief asked for. The dots in the finished post are acceptable, and the English caption and headline read naturally. Once the Arabic is corrected as above, send it back for another read."
+    ]
+   }
+  },
+  {
+   "day": "2026-12-23",
+   "seat": "creative-director",
+   "answer": {
+    "ok": true
+   }
+  },
+  {
+   "day": "2026-12-25",
+   "seat": "creative-director",
+   "answer": {
+    "ok": false,
+    "reasons": [
+     "The doodle does not match the brief. The client asked for a scribble underline below the headline. In the rendered post the scribble sits at the very top edge of the frame, far from the headline, which is at the bottom. The overlay is set to 'headline-below', so the render does not follow it. Re-render so the scribble sits under the headline text.",
+     "The circle on the right is placed so it runs over the edge of the artwork and the outer frame line, so it looks accidental. Put it fully inside the artwork or clearly on it.",
+     "The Arabic caption and headline spell the brand as 'سوق كيبسيكس', a made-up transliteration. Brand names should not be translated into Arabic. Keep 'Souq Keepsakes' in Latin script inside the Arabic line, or use the form the client gives.",
+     "Minor: the artwork renders as a mostly vertical gradient, not the diagonal ochre-to-terracotta one the brief describes. Check the render against the brief.",
+     "The wording is otherwise fine. There are no invented claims, prices or dates. The English and Arabic read natively, and the tone is warm and local."
+    ]
+   }
+  },
+  {
+   "day": "2026-12-25",
+   "seat": "creative-director",
+   "answer": {
+    "ok": false,
+    "reasons": [
+     "The scribble underline is in the wrong place. The brief asks for it below the headline, and the design sets it at headline-below. In the render it sits in the bottom-left corner under the @souqkeepsakes.ae handle, about 200px below the headline and level with the call to action. It reads as a stray mark under the handle, not an underline of 'Tea tins worth a place on the shelf'. Anchor it directly under the headline, or under the emphasised word 'shelf'.",
+     "The circle on the right is clipped by the card edge. It straddles the picture's right border and the page margin, and it rings an empty patch of gradient, so it looks like an accident. The brief wants a playful doodle, so place it where it clearly marks something, such as the headline word or the call to action. Keep it inside the card or the safe margin.",
+     "The copy passes. Both captions are native to their language. The Arabic is formal Modern Standard Arabic with only the brand name and handle in Latin. There are no unsupported claims, prices, offers or dates, and no machine-made filler. Once the doodle placement is fixed, I expect to approve this."
+    ]
+   }
+  },
+  {
+   "day": "2026-12-25",
+   "seat": "managing-director",
+   "answer": {
+    "ok": false,
+    "reasons": [
+     "The doodles are not where the brief put them. The client asked for a scribble underline below the headline. In the rendered post the scribble sits at the top left, above the 'TEA TINS' kicker, and the headline 'A place on the shelf' has no underline. Re-anchor the scribble so it really sits under the headline.",
+     "The circle is meant to be a circle on the right. It sits on the right edge of the picture and cuts across the picture's border at mid-height. It circles nothing and is nowhere near the headline, so it reads as a stray mark. Place it where it marks something on the right, such as the end of the headline, and keep it inside the frame.",
+     "The picture should be one smooth diagonal gradient from ochre (top-left) to terracotta (bottom-right). The render looks almost purely top-to-bottom. Make the artwork match the brief's description.",
+     "The captions pass. The English and Arabic each read natively. The Arabic is formal Modern Standard Arabic, and the Latin brand name and handle are acceptable. There is no invented claim, price or offer. Only the overlay placement and the gradient direction need fixing before this goes back for approval."
+    ]
+   }
+  },
+  {
+   "day": "2026-12-25",
+   "seat": "managing-director",
+   "answer": {
+    "ok": false,
+    "reasons": [
+     "The captions pass. Both are there. The Arabic is formal Modern Standard Arabic with only the brand name and handle in Latin. They claim no price, offer or date the brief lacks. The tone is warm and local. The problems are in the finished picture.",
+     "The picture does not match the artwork the client described. The brief asks for a smooth 45-degree diagonal gradient from warm ochre to deep terracotta, with nothing else on it. The render shows a vertical gradient that fades from ochre through brown to near-black. Terracotta barely appears. Re-render so the colour field reads as ochre to terracotta along the corner-to-corner line.",
+     "A tilted white-framed brown rectangle floats in the top right with nothing in it. It is not in the brief and reads as a stray object, or as a missing photo. The client said the picture holds nothing else, so remove it.",
+     "The doodles are not where the brief puts them. The client asked for a circle on the right and a scribble underline below the headline. The circle floats alone over empty gradient, so it circles nothing. The scribble sits on the bottom edge under the card. It is dark on a dark ground and almost invisible, and it is not beneath the headline. Anchor the circle on the right of the headline and put the scribble directly under the headline, in a colour that shows.",
+     "The three dots at the bottom right of the card signal a carousel, but this is a single post. Remove them, because they promise slides that do not exist."
+    ]
+   }
+  },
+  {
+   "day": "2026-12-25",
+   "seat": "creative-director",
+   "answer": {
+    "ok": false,
+    "reasons": [
+     "The doodles do not do what the brief asked. The client wanted a circle on the right and a scribble underline below the headline. In the render, the scribble sits on the bottom edge of the card, under the whole text panel and not under the headline. It is dark brown on a near-black ground, so it is almost invisible. Move it directly under 'A place on the shelf' and give it a colour that shows on the dark panel.",
+     "The circle sits alone in the empty gradient, mid-right, far from the headline. It circles nothing and reads as a stray mark. Anchor it so it frames or touches the headline end, or the word 'shelf', so it looks like a deliberate hand-drawn gesture.",
+     "The tilted white-framed rectangle at top right is an empty gradient box. It reads as a missing-picture placeholder. The brief says the picture is a plain colour-field artwork with nothing else on it. Remove the frame, or make sure nothing on the post suggests a product photo is missing.",
+     "The text itself is fine. The Arabic is formal and natural, with no English sentence in it, and the brand name in Latin is acceptable. There are no invented claims, prices or dates. The post is held back only by the overlay placement and the placeholder-like frame. Fix those and resubmit."
+    ]
+   }
+  },
+  {
+   "day": "2026-12-25",
+   "seat": "creative-director",
+   "answer": {
+    "ok": false,
+    "reasons": [
+     "The doodles are not where the client asked for them. They wanted a circle on the right and a scribble underline below the headline. In the render the circle sits on the top-right corner of the artwork and is far from the headline. The scribble sits at the bottom frame edge, under the body line, and not under 'A place on the shelf'. Place the scribble directly under the headline and the circle on the right beside it, and keep both off the frame line.",
+     "The picture does not match the brief or the picture description. The client asked for one smooth diagonal gradient from ochre to terracotta. The description says 45 degrees, with the top-right and bottom-left corners at the same middle tone. The render shows a nearly vertical gradient, ochre at the top and terracotta at the bottom. Re-render the artwork as a true corner-to-corner diagonal, or correct the description so it says exactly what the picture shows.",
+     "The Arabic spells the brand three ways. The caption uses an Arabic transliteration, 'سوق كيبسيكس'. The design copy uses Latin 'Souq Keepsakes' inside an Arabic sentence. The English side uses Latin throughout. Brand names stay in Latin, as with Nike (4pu). Use Latin 'Souq Keepsakes' in both Arabic fields so the name is consistent.",
+     "The Arabic caption and body are acceptable Modern Standard Arabic. After the fixes above, check again that no Latin sentence sits inside the Arabic and that the handle is placed the same way in both languages."
+    ]
+   }
+  },
+  {
+   "day": "2026-12-25",
+   "seat": "managing-director",
+   "answer": {
+    "ok": false,
+    "reasons": [
+     "The brief asks for a scribble underline below the headline. In the rendered post the scribble sits at the top-left, above the 'TEA TINS' kicker, and nothing is drawn under 'A place on the shelf'. The overlay is anchored 'headline-below' but does not land there. Fix the placement so the underline sits directly under the headline.",
+     "The circle is on the right, as asked, but it hangs off the picture's right edge at mid-height. It circles empty colour, not the headline or any word, so it reads as a stray mark rather than a deliberate doodle. Place it where it frames something, such as the headline end, as the anchor intends.",
+     "The picture is described as a diagonal gradient from the top-left corner to the bottom-right corner. The render shows a mostly vertical fade from ochre at the top to terracotta at the bottom. Make the artwork match the description, or correct the description.",
+     "The captions are fine. The English and Arabic each read natively, the Arabic is formal and not a word-for-word translation, and there are no invented claims, prices or dates. The post can pass once the doodle layers sit where the brief put them."
+    ]
+   }
+  },
+  {
+   "day": "2026-12-25",
+   "seat": "managing-director",
+   "answer": {
+    "ok": true
+   }
+  }
+ ],
+ "winners": [],
+ "writes": [
+  {
+   "kind": "post",
+   "platform": "instagram",
+   "day": "2026-12-23",
+   "picture": "A flat colour-field artwork, not a photograph: one smooth diagonal gradient running from warm ochre in one corner to deep terracotta in the opposite corner, nothing else on it, no objects, no texture, no text, no logo, no people.",
+   "caption": {
+    "en": "Brass that keeps your place. Our bookmarks wait for you at Souq Keepsakes in Al Karama, one for every reader you are buying for. @souqkeepsakes.ae",
+    "ar": "فاصل كتاب من النحاس يحفظ لك الصفحة التي وصلت إليها. تجدونه في سوق كيبسيكس بحي كرامة، ولكل قارئ تحبونه فاصل يناسبه. @souqkeepsakes.ae"
+   },
+   "design": {
+    "family": "keepsake",
+    "shape": "4:5",
+    "copy": {
+     "en": {
+      "headline": "Brass that keeps your *place*",
+      "kicker": "Brass bookmarks",
+      "body": "A bookmark for every reader on your list, found at our shop in Al Karama.",
+      "cta": "Visit us in Al Karama"
+     },
+     "ar": {
+      "headline": "نحاس يحفظ **مكانك** في الصفحة",
+      "kicker": "فواصل كتب نحاسية",
+      "body": "فاصل كتاب لكل قارئ على قائمتكم، في متجرنا بحي كرامة.",
+      "cta": "زورونا في كرامة"
+     }
+    },
+    "look": "halftone-generator"
+   }
+  },
+  {
+   "kind": "post",
+   "platform": "instagram",
+   "day": "2026-12-25",
+   "picture": "A flat colour-field artwork, not a photograph: one smooth diagonal gradient running from warm ochre in one corner to deep terracotta in the opposite corner, nothing else on it, no objects, no texture, no text, no logo, no people.",
+   "caption": {
+    "en": "A tea tin earns its spot on the shelf. Come and choose yours at Souq Keepsakes in Al Karama. @souqkeepsakes.ae",
+    "ar": "علبة الشاي الجميلة تستحق مكانًا ظاهرًا على الرف. اختاروا علبتكم من سوق كيبسيكس في كرامة. @souqkeepsakes.ae"
+   },
+   "design": {
+    "family": "atelier",
+    "shape": "4:5",
+    "copy": {
+     "en": {
+      "headline": "Tea tins worth a place on the *shelf*",
+      "kicker": "Tea tins",
+      "body": "Choose yours at Souq Keepsakes, Al Karama.",
+      "cta": "Come and choose"
+     },
+     "ar": {
+      "headline": "علب شاي تستحق **مكانًا** على الرف",
+      "kicker": "علب الشاي",
+      "body": "اختاروا علبتكم من سوق كيبسيكس في كرامة.",
+      "cta": "تعالوا واختاروا"
+     }
+    },
+    "overlay": [
+     {
+      "layer": "circle",
+      "anchor": "middle-end",
+      "size": 1
+     },
+     {
+      "layer": "scribble",
+      "anchor": "headline-below",
+      "size": 1
+     }
+    ]
+   }
+  }
+ ]
+}

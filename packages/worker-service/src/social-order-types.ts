@@ -12,6 +12,16 @@ export type PieceFilm = { file?: string; contactSheet?: string;
   lengthMs?: number; frames?: number; width?: number; height?: number;
   frameTimesMs?: number[]; error?: string };
 
+/** What the design step did to a post (cap map group social-static):
+ * the family and size, the look on the picture, the overlay layers as
+ * placed, the other sizes, the variants with their trait labels, the
+ * loop, the trend layout, the winners seed it followed, the character
+ * kept across the set; or why it stayed a plain picture. */
+export type PieceDesign = { family?: string; shape?: string;
+  look?: string | null; overlay?: unknown[]; sizes?: unknown[];
+  variants?: unknown[]; loop?: unknown; trend?: string; seed?: number;
+  people?: string | boolean; skipped?: string[] };
+
 /** One post as the order carries it: both languages, its pictures. */
 export type SocialPiece = {
   id: string; kind: "post" | "carousel" | "story" | "reel";
@@ -22,6 +32,8 @@ export type SocialPiece = {
   standIn: boolean;
   /** A reel or a story only: its film, or why it was not made. */
   film?: PieceFilm;
+  /** A post only: the design the step laid, or why it did not. */
+  design?: PieceDesign;
 };
 
 export type PieceStatus = "held" | "waiting" | "revising" | "approved";

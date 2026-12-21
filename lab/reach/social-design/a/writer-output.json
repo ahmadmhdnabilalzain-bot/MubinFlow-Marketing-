@@ -1,0 +1,262 @@
+{
+ "repairs": [
+  {
+   "why": [
+    "The Arabic caption reads as a word-for-word carry-over of the English and is wrong in two places. \"أشرطة نحاسية\" means brass ribbons or straps, not bookmarks. The design copy on the same post correctly says \"فواصل كتب نحاسية\", so the post contradicts itself. \"لتحفظوا الصفحة\" means \"so that you save the page\". The English means \"the page you will come back to\", so rewrite the line natively. Use \"فواصل كتب نحاسية\" and a phrase like \"للصفحة التي ستعودون إليها\".",
+    "The Arabic caption mirrors the English structure line for line, which is the translated-from-English pattern the Arabic rules refuse. Rewrite it in formal Modern Standard Arabic so it reads as written in Arabic first. Keep the facts the same: winter gifting, Al Karama, Dubai, and the handle.",
+    "The loop line (\"Brass bookmarks, found in Al Karama\") exists in English only. The post carries both languages, so give the loop an Arabic line too, or drop the loop. The Friday loop belongs to this slot, so confirm that is intended.",
+    "The English is on brief: no invented claims, prices or offers, and the picture is described as colour-field artwork. The headline \"Mark the page, keep the moment\" is a little stock. It would be stronger if it said something specific to the shop, such as hand-finished brass or the Al Karama souq. This is a suggestion, not a blocker."
+   ]
+  },
+  {
+   "why": [
+    "The words are sound. Both captions are there. The Arabic is formal Modern Standard Arabic with no English sentence in it, apart from the handle. The copy claims only what the brief holds: hand-bound journals, Al Karama and Dubai. There is no invented price, offer or date. The 1 January day suits the New Year line.",
+    "The hand-drawn scribble is wrong. The design asks for it at 'headline-below', but in the render it sits mid-right, about 350 px below the headline. It cuts across the picture's right edge and runs off the card border. It reads as a stray glitch or a strike-through, not as a deliberate doodle. Move it so it sits under the headline or on the picture, inside the frame. Otherwise drop it from this post: the brief names the doodle as a separate post's feature.",
+    "The call to action 'Come say hello' / 'تفضّلوا بزيارتنا' does not show on the render. Only an arrow in a circle appears. Either show the words or take the cta out of the design copy, so the image and the copy agree.",
+    "The line 'New year, new first page' / 'New year, new journal' is the stock 'new X, new Y' pattern, and it appears in both the caption and the kicker. It is the kind of line any shop could post. Give the caption one concrete detail from Souq Keepsakes, such as the brass bookmarks, the winter range or a local touch, and keep the kicker to a different line. That would make it more distinctly warm, local and a little playful."
+   ]
+  }
+ ],
+ "verdicts": [
+  {
+   "day": "2026-12-23",
+   "seat": "creative-director",
+   "answer": {
+    "ok": true
+   }
+  },
+  {
+   "day": "2026-12-25",
+   "seat": "creative-director",
+   "answer": {
+    "ok": false,
+    "reasons": [
+     "The Arabic caption reads as a word-for-word carry-over of the English and is wrong in two places. \"أشرطة نحاسية\" means brass ribbons or straps, not bookmarks. The design copy on the same post correctly says \"فواصل كتب نحاسية\", so the post contradicts itself. \"لتحفظوا الصفحة\" means \"so that you save the page\". The English means \"the page you will come back to\", so rewrite the line natively. Use \"فواصل كتب نحاسية\" and a phrase like \"للصفحة التي ستعودون إليها\".",
+     "The Arabic caption mirrors the English structure line for line, which is the translated-from-English pattern the Arabic rules refuse. Rewrite it in formal Modern Standard Arabic so it reads as written in Arabic first. Keep the facts the same: winter gifting, Al Karama, Dubai, and the handle.",
+     "The loop line (\"Brass bookmarks, found in Al Karama\") exists in English only. The post carries both languages, so give the loop an Arabic line too, or drop the loop. The Friday loop belongs to this slot, so confirm that is intended.",
+     "The English is on brief: no invented claims, prices or offers, and the picture is described as colour-field artwork. The headline \"Mark the page, keep the moment\" is a little stock. It would be stronger if it said something specific to the shop, such as hand-finished brass or the Al Karama souq. This is a suggestion, not a blocker."
+    ]
+   }
+  },
+  {
+   "day": "2026-12-25",
+   "seat": "creative-director",
+   "answer": {
+    "ok": true
+   }
+  },
+  {
+   "day": "2026-12-28",
+   "seat": "creative-director",
+   "answer": {
+    "ok": true
+   }
+  },
+  {
+   "day": "2026-12-30",
+   "seat": "creative-director",
+   "answer": {
+    "ok": true
+   }
+  },
+  {
+   "day": "2027-01-01",
+   "seat": "creative-director",
+   "answer": {
+    "ok": false,
+    "reasons": [
+     "The words are sound. Both captions are there. The Arabic is formal Modern Standard Arabic with no English sentence in it, apart from the handle. The copy claims only what the brief holds: hand-bound journals, Al Karama and Dubai. There is no invented price, offer or date. The 1 January day suits the New Year line.",
+     "The hand-drawn scribble is wrong. The design asks for it at 'headline-below', but in the render it sits mid-right, about 350 px below the headline. It cuts across the picture's right edge and runs off the card border. It reads as a stray glitch or a strike-through, not as a deliberate doodle. Move it so it sits under the headline or on the picture, inside the frame. Otherwise drop it from this post: the brief names the doodle as a separate post's feature.",
+     "The call to action 'Come say hello' / 'تفضّلوا بزيارتنا' does not show on the render. Only an arrow in a circle appears. Either show the words or take the cta out of the design copy, so the image and the copy agree.",
+     "The line 'New year, new first page' / 'New year, new journal' is the stock 'new X, new Y' pattern, and it appears in both the caption and the kicker. It is the kind of line any shop could post. Give the caption one concrete detail from Souq Keepsakes, such as the brass bookmarks, the winter range or a local touch, and keep the kicker to a different line. That would make it more distinctly warm, local and a little playful."
+    ]
+   }
+  },
+  {
+   "day": "2027-01-01",
+   "seat": "creative-director",
+   "answer": {
+    "ok": true
+   }
+  }
+ ],
+ "winners": [
+  "Seed 1: keep cta=visit, family=poster; try a new hook (rank 1 of 6).",
+  "Seed 2: keep hook=proof, family=poster; try a new cta (rank 2 of 6).",
+  "Seed 3: keep hook=proof, cta=visit; try a new family (rank 3 of 6)."
+ ],
+ "writes": [
+  {
+   "kind": "post",
+   "platform": "instagram",
+   "day": "2026-12-23",
+   "picture": "A smooth diagonal colour-field gradient from warm ochre to deep terracotta, nothing else on it. Flat artwork, not a photograph, no objects, no text, no people.",
+   "caption": {
+    "en": "Hand-bound, page by page. Our winter journals are on the shelves in Al Karama.\n\nPick one for someone who keeps everything, or for yourself.\n\n@souqkeepsakes.ae",
+    "ar": "دفاتر الشتاء عندنا مجلّدة باليد، صفحةً بعد صفحة، وهي على رفوفنا في الكرامة.\n\nاختاروا واحدًا لمن يحتفظ بكل شيء، أو لأنفسكم.\n\n@souqkeepsakes.ae"
+   },
+   "design": {
+    "family": "keepsake",
+    "shape": "4:5",
+    "copy": {
+     "en": {
+      "headline": "A journal that *keeps* the winter",
+      "kicker": "Hand-bound journals",
+      "body": "Bound by hand, page by page. Find yours in Al Karama.",
+      "cta": "Visit the shop"
+     },
+     "ar": {
+      "headline": "دفتر يحفظ لك **الشتاء**",
+      "kicker": "دفاتر مجلّدة يدويًا",
+      "body": "مجلّدة باليد صفحةً بعد صفحة. تجدونها في الكرامة.",
+      "cta": "زورونا في الكرامة"
+     }
+    }
+   }
+  },
+  {
+   "kind": "post",
+   "platform": "instagram",
+   "day": "2026-12-25",
+   "picture": "A smooth diagonal colour-field gradient from warm ochre to deep terracotta, nothing else on it. Flat artwork, not a photograph, no objects, no text, no people.",
+   "caption": {
+    "en": "Brass bookmarks for the page you will come back to.\n\nWinter gifting, Al Karama, Dubai.\n\n@souqkeepsakes.ae",
+    "ar": "أشرطة نحاسية لتحفظوا الصفحة التي ستعودون إليها.\n\nهدايا الشتاء في الكرامة، دبي.\n\n@souqkeepsakes.ae"
+   },
+   "design": {
+    "family": "atelier",
+    "shape": "4:5",
+    "copy": {
+     "en": {
+      "headline": "Mark the page, keep the *moment*",
+      "kicker": "Brass bookmarks",
+      "body": "A brass bookmark for the page you will return to.",
+      "cta": "Find us in Al Karama"
+     },
+     "ar": {
+      "headline": "علّموا الصفحة، واحفظوا **اللحظة**",
+      "kicker": "فواصل كتب نحاسية",
+      "body": "فاصل نحاسي للصفحة التي ستعودون إليها.",
+      "cta": "في الكرامة"
+     }
+    },
+    "loop": {
+     "line": "Brass bookmarks, found in Al Karama",
+     "accentWords": [
+      "Brass",
+      "Karama"
+     ]
+    }
+   }
+  },
+  {
+   "kind": "post",
+   "platform": "instagram",
+   "day": "2026-12-28",
+   "picture": "A smooth diagonal colour-field gradient from warm ochre to deep terracotta, nothing else on it. Flat artwork, not a photograph, no objects, no text, no people.",
+   "caption": {
+    "en": "A tea tin is a gift that stays on the shelf long after the tea is gone.\n\nSee the winter tins in Al Karama.\n\n@souqkeepsakes.ae",
+    "ar": "علبة الشاي هدية تبقى على الرف بعد أن ينتهي الشاي.\n\nتعرّفوا إلى علب الشتاء في الكرامة.\n\n@souqkeepsakes.ae"
+   },
+   "design": {
+    "family": "poster",
+    "shape": "4:5",
+    "copy": {
+     "en": {
+      "headline": "A tin worth *keeping* after the tea",
+      "kicker": "Winter tea tins",
+      "body": "Gift the tea, and the tin that holds it.",
+      "cta": "Visit the shop"
+     },
+     "ar": {
+      "headline": "علبة تستحق **الاحتفاظ** بها بعد الشاي",
+      "kicker": "علب شاي الشتاء",
+      "body": "أهدوا الشاي والعلبة التي تحفظه.",
+      "cta": "زورونا"
+     }
+    },
+    "variants": {
+     "hooks": [
+      "Tea tins that outlast the tea",
+      "A tin worth keeping after the tea"
+     ],
+     "ctas": [
+      "Visit the shop",
+      "See the tins"
+     ],
+     "families": [
+      "poster",
+      "collage"
+     ]
+    },
+    "seed": 1
+   }
+  },
+  {
+   "kind": "post",
+   "platform": "instagram",
+   "day": "2026-12-30",
+   "picture": "A smooth diagonal colour-field gradient from warm ochre to deep terracotta, nothing else on it. Flat artwork, not a photograph, no objects, no text, no people.",
+   "caption": {
+    "en": "Me: one gift only.\nAl Karama: tea tins, brass bookmarks, hand-bound journals.\n\n@souqkeepsakes.ae",
+    "ar": "أنا: هدية واحدة فقط.\nالكرامة: علب شاي، فواصل نحاسية، ودفاتر مجلّدة باليد.\n\n@souqkeepsakes.ae"
+   },
+   "design": {
+    "copy": {
+     "en": {
+      "headline": "Me: one gift only. The brass bookmarks:"
+     },
+     "ar": {
+      "headline": "أنا: هدية واحدة فقط. الفواصل النحاسية:"
+     }
+    },
+    "trend": {
+     "format": "caption",
+     "reply": {
+      "en": "and a journal too.",
+      "ar": "ومعها دفتر أيضًا."
+     }
+    }
+   }
+  },
+  {
+   "kind": "post",
+   "platform": "instagram",
+   "day": "2027-01-01",
+   "picture": "A smooth diagonal colour-field gradient from warm ochre to deep terracotta, nothing else on it. Flat artwork, not a photograph, no objects, no text, no people.",
+   "caption": {
+    "en": "New year, new first page. Our journals are bound by hand and waiting in Al Karama.\n\n@souqkeepsakes.ae",
+    "ar": "عام جديد وصفحة أولى جديدة. دفاترنا مجلّدة باليد وتنتظركم في الكرامة.\n\n@souqkeepsakes.ae"
+   },
+   "design": {
+    "family": "poster",
+    "shape": "4:5",
+    "copy": {
+     "en": {
+      "headline": "Hand-bound, *page by page*",
+      "kicker": "New year, new journal",
+      "body": "Start the year in a journal bound by hand. Al Karama, Dubai.",
+      "cta": "Come say hello"
+     },
+     "ar": {
+      "headline": "مجلّد باليد، **صفحةً بصفحة**",
+      "kicker": "عام جديد، دفتر جديد",
+      "body": "ابدؤوا العام بدفتر مجلّد باليد. الكرامة، دبي.",
+      "cta": "تفضّلوا بزيارتنا"
+     }
+    },
+    "overlay": [
+     {
+      "layer": "scribble",
+      "anchor": "headline-below",
+      "size": 1
+     }
+    ],
+    "sizes": [
+     "1.91:1"
+    ],
+    "seed": 2
+   }
+  }
+ ]
+}

@@ -8,8 +8,8 @@ import fs from 'node:fs';
 import os from 'node:os';
 import path from 'node:path';
 import { spawnSync } from 'node:child_process';
-import { exportName, exportsOf, formatsOf, parseExports }
-  from './lib/web-exports.mjs';
+import { CLIENT_MAX_WIDTH, exportName, exportsOf, formatsOf,
+  parseExports } from './lib/web-exports.mjs';
 import { assemble } from './lib/web-assemble.mjs';
 import { buildMaker } from './lib/website-build-maker.mjs';
 import { openGate } from './lib/pre-make.mjs';
@@ -23,8 +23,8 @@ const page = (props) => `<!doctype html><html lang="en" dir="ltr"><head>`
   + 'spice souk, Deira.</p></div></body></html>';
 
 test('the client\'s words read into format, width and frame rate', () => {
-  assert.deepEqual(parseExports('WebM, 4K, 120 fps'), { format: 'webm',
-    width: 3840, fps: 120, words: 'WebM, 4K, 120 fps' });
+  assert.deepEqual(parseExports('WebM, 1920, 120 fps'), { format: 'webm',
+    width: 1920, fps: 120, words: 'WebM, 1920, 120 fps' });
   const two = parseExports('mp4 and webm at full hd, 60 frames a second');
   assert.deepEqual([two.format, two.width, two.fps], ['both', 1920, 60]);
   assert.deepEqual(formatsOf(two), ['mp4', 'webm']);
@@ -42,7 +42,7 @@ test('an order holds its choice as the chat floor answer or a '
     fs.writeFileSync(p, JSON.stringify(v)); return p; };
   const chat = { intake: { kind: 'chat', file: f('c.json', { floor: {
     exports: { value: 'webm 4k 120 fps', at: 'x' } } }) } };
-  assert.equal(exportsOf(chat).width, 3840);
+  assert.equal(exportsOf(chat).width, 1920);
   const stand = { intake: { file: f('s.json', { exports: 'mp4 1280 24' }) } };
   assert.equal(exportsOf(stand).width, 1280);
   const none = { intake: { kind: 'chat', file: f('n.json', { floor: {} }) } };
@@ -52,7 +52,33 @@ test('an order holds its choice as the chat floor answer or a '
 
 test('the export file is named by its width and frame rate', () => {
   const e = parseExports('webm 4k 120 fps');
-  assert.equal(exportName('abc', e, 'webm'), 'scene-abc-3840w-120fps.webm');
+  assert.equal(exportName('abc', e, 'webm'), 'scene-abc-1920w-120fps.webm');
+});
+
+test('4K is not offered: any spelling is made at 1920, with the '
+  + 'reason (4wf); 1920 and 1280 are unchanged', () => {
+  assert.equal(CLIENT_MAX_WIDTH, 1920);
+  for (const w of ['4k', 'UHD', '2160p', '3840', 'mp4 4K 60 fps']) {
+    const e = parseExports(w);
+    assert.equal(e.width, 1920, w);
+    assert.equal(e.reason, '4K is not offered yet; made at 1920', w);
+  }
+  for (const [w, px] of [['1920', 1920], ['full hd', 1920],
+    ['1280', 1280], ['hd', 1280]]) {
+    const e = parseExports(w);
+    assert.equal(e.width, px, w);
+    assert.equal(e.reason, undefined, w);
+  }
+});
+
+test('the export question names 1280 and 1920 and no 4K', () => {
+  const j = JSON.parse(fs.readFileSync(path.join(path.dirname(
+    new URL(import.meta.url).pathname), '../org/intake/website.json'),
+  'utf8'));
+  const q = JSON.stringify(j).match(/"id": ?"exports"[\s\S]*?"id":/)[0];
+  assert.match(q, /1280/);
+  assert.match(q, /1920/);
+  assert.doesNotMatch(q, /4K|2160|3840/i);
 });
 
 const probe = (f) => JSON.parse(spawnSync('ffprobe', ['-v', 'error',
@@ -106,9 +132,9 @@ test('the build step tells the maker to place the scene clip when '
     'J', file: path.join(dir, 'order.json'), order: { records: [{
       artifact: 'website-concept', files: ['c.json'] }], picks: [{
       concept: 'c1' }], intake: { file: intake(v) } } });
-  const asked = await make({ exports: 'WebM, 4K, 120 fps' });
+  const asked = await make({ exports: 'WebM, 1920, 120 fps' });
   assert.match(asked.plan.task, /own video file of a shader scene/);
-  assert.match(asked.plan.task, /webm, 3840 px wide, 120 frames/);
+  assert.match(asked.plan.task, /webm, 1920 px wide, 120 frames/);
   assert.match(asked.plan.task, /place the block scene-sequence/);
   const none = await make({});
   assert.doesNotMatch(none.plan.task, /own video file/);

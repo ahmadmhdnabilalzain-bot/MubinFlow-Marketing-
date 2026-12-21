@@ -441,8 +441,10 @@
    "id": "4i",
    "title": "The right output for each platform",
    "class": "rule",
-   "grade": "partial",
+   "grade": "enforced",
    "evidence": [
+    "packages/host-prod/tests/live-meter-ceilings.test.ts",
+    "packages/contract/src/marketing-output-ceilings.ts",
     "packages/engine/src/marketing/right-size.ts",
     "packages/engine/tests/marketing/right-size.test.ts",
     "packages/contract/src/marketing-product-media.ts",
@@ -749,19 +751,13 @@
    "id": "4ae",
    "title": "The craft of the render itself",
    "class": "rule",
-   "grade": "partial",
+   "grade": "enforced",
    "evidence": [
-    "packages/studio/tests/core/settle.test.ts",
-    "packages/studio/tests/families/finish/optics.test.ts",
-    "packages/studio/tests/families/finish/grade.test.ts",
-    "packages/edit/tests/blender.test.ts"
+    "packages/studio/tests/finish-gaps.test.ts: 4ae (src gate)",
+    "packages/studio/tests/finish-gate-samples.test.ts",
+    "packages/studio/src/finish-gaps.ts"
    ],
-   "fix": [
-    "settle.test.ts holds a finish check (finishGaps) that fails",
-    "a piece without blurSamples 2+ or a camera focus and aperture.",
-    "It lives in the test only: no src gate runs it before a render,",
-    "and no shipped sample passes both. Needs a src file (lead)."
-   ]
+   "fix": []
   },
   {
    "id": "4af",
