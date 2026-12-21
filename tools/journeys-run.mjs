@@ -7,6 +7,7 @@ import { spawnSync } from 'node:child_process';
 import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
+import { gapLine } from './lib/device-profiles.mjs';
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)),
   '..');
@@ -70,7 +71,7 @@ const out = [`# W-Z journeys: live run of ${new Date().toISOString()}`,
   '# (LEDGER 4sy, 4kg). Each block: the command, its exit code, its output.',
   '# Stand-ins: the payment provider\'s HTTP, the mail port, the model\'s',
   '# answers. The journeys that fail do so by design, at their first',
-  '# missing step.', ''];
+  '# missing step.', `# ${gapLine()}`, ''];
 const tally = [];
 for (const s of STEPS) {
   const r = spawnSync(s.cmd[0], s.cmd.slice(1), { cwd: path.join(root,

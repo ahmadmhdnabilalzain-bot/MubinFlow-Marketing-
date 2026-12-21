@@ -61,9 +61,9 @@ void main(){
 vec2 p=(gl_FragCoord.xy-u_p*u_res)/min(u_res.x,u_res.y);
 float r=length(p),ang=at2(p.y,p.x);
 float rd=abs(fract(r/.1+.5)-.5)*.1;
-float ring=smoothstep(.0035,0.,rd);
+float ring=1.-smoothstep(0.,.0035,rd);
 float sd=abs(fract(ang/TAU*24.+.5)-.5)*r*TAU/24.;
-float spoke=smoothstep(.003,0.,sd)*step(.05,r);
+float spoke=(1.-smoothstep(0.,.003,sd))*step(.05,r);
 float d=mod(u_a-ang,TAU);
 float disc=1.-smoothstep(.6,1.1,r);
 float trail=exp(-d*1.8)*disc;
