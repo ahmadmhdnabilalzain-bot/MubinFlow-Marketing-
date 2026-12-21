@@ -1871,3 +1871,5 @@ LEDGER.md (`node tools/pool.mjs read LEDGER.md`).
   they select one when ready, within the day; there is no 5-minute change lock
   after the pick, and the build starts the moment they select (4xm). Replaces
   4rn's change window for website orders.
+- 4yd: a Fable session diagnoses and writes the specification only; a Sonnet or
+  Haiku worker applies every fix. Narrows 4xz.

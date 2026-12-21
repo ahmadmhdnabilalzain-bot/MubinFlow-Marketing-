@@ -679,5 +679,14 @@
    "tools/lib/website-order-port.mjs"
   ],
   "why": "pick lock removal pending (W-BUILD-REHEARSAL)"
+ },
+ {
+  "id": "4yd",
+  "class": "fact",
+  "grade": "enforced",
+  "evidence": [
+   "tools/ledger-map.test.mjs"
+  ],
+  "why": "W-CONVERGE stopped at spec; Sonnet worker applies"
  }
 ]

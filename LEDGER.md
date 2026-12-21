@@ -4311,3 +4311,8 @@ The owner's words are in
   5-minute change lock after the pick, and the build starts the
   moment they select (4xm). Replaces 4rn's change window for website
   orders.
+- **4yd** (2026-12-21) Owner: "Whatever Fable session will find,
+  don't let him apply the fixes himself. It will cost me a lot. Open
+  another subsession with either Haiku or Sonnet to do those fixes."
+  Rule: a Fable session diagnoses and writes the specification only;
+  a Sonnet or Haiku worker applies every fix. Narrows 4xz.
