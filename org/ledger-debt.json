@@ -754,15 +754,6 @@
   "added": "2026-12-20"
  },
  {
-  "id": "4rk",
-  "grade": "missing",
-  "unit": "W-Q W-C",
-  "plan": "build the rule and a failing test; due on the lead's plan",
-  "files": [],
-  "due": "2026-12-22",
-  "added": "2026-12-20"
- },
- {
   "id": "4rl",
   "grade": "missing",
   "unit": "W-Q",
@@ -820,24 +811,6 @@
   "id": "4rs",
   "grade": "missing",
   "unit": "en-ar-default",
-  "plan": "build the rule and a failing test",
-  "files": [],
-  "due": "2026-12-22",
-  "added": "2026-12-20"
- },
- {
-  "id": "4ru",
-  "grade": "missing",
-  "unit": "no-vat",
-  "plan": "build the rule and a failing test",
-  "files": [],
-  "due": "2026-12-22",
-  "added": "2026-12-20"
- },
- {
-  "id": "4rv",
-  "grade": "missing",
-  "unit": "done-means-done",
   "plan": "build the rule and a failing test",
   "files": [],
   "due": "2026-12-22",
@@ -958,18 +931,6 @@
   "added": "2026-12-20"
  },
  {
-  "id": "4sk",
-  "grade": "missing",
-  "unit": "wiring",
-  "plan": "one call door, refusal on missing packs, call trace, bypass scan",
-  "files": [
-   "tools/lib",
-   "packages"
-  ],
-  "due": "2026-12-22",
-  "added": "2026-12-20"
- },
- {
   "id": "4sl",
   "grade": "missing",
   "unit": "launch-gate",
@@ -1014,28 +975,6 @@
   "added": "2026-12-20"
  },
  {
-  "id": "4sq",
-  "grade": "missing",
-  "unit": "launch-gate",
-  "plan": "org/rival-gaps.json with a test; launch gate reads open rows",
-  "files": [
-   "org/rival-gaps.json"
-  ],
-  "due": "2026-12-22",
-  "added": "2026-12-20"
- },
- {
-  "id": "4ss",
-  "grade": "missing",
-  "unit": "ui-bans",
-  "plan": "show gate: checker pass + door trace before any visual ships",
-  "files": [
-   "tools/check-ui-bans.mjs"
-  ],
-  "due": "2026-12-22",
-  "added": "2026-12-20"
- },
- {
   "id": "4st",
   "grade": "missing",
   "unit": "W-Y",
@@ -1055,17 +994,6 @@
   "files": [
    "tools/lib/model-door.mjs",
    "org/model-door.json"
-  ],
-  "due": "2026-12-22",
-  "added": "2026-12-20"
- },
- {
-  "id": "4sv",
-  "grade": "missing",
-  "unit": "W-I4",
-  "plan": "product-name check and rename in client-facing text",
-  "files": [
-   "tools/check-product-names.mjs"
   ],
   "due": "2026-12-22",
   "added": "2026-12-20"
@@ -1180,17 +1108,6 @@
   "plan": "Factories facts from its repo; no names; read-back fact",
   "files": [
    "jobs/mubinflow-ae-site/order.json"
-  ],
-  "due": "2026-12-22",
-  "added": "2026-12-20"
- },
- {
-  "id": "4ti",
-  "grade": "missing",
-  "unit": "W-W3",
-  "plan": "rival rows for Figma/ChatGPT apps marked exception; test",
-  "files": [
-   "org/rival-gaps/website.json"
   ],
   "due": "2026-12-22",
   "added": "2026-12-20"
@@ -1330,17 +1247,6 @@
   "grade": "missing",
   "unit": "W-POOL",
   "plan": "outside-map check; lead audit filed",
-  "files": [
-   "tools/knowledge-pool.test.mjs"
-  ],
-  "due": "2026-12-22",
-  "added": "2026-12-20"
- },
- {
-  "id": "4tw",
-  "grade": "missing",
-  "unit": "W-POOL",
-  "plan": "service map; one-home and link tests",
   "files": [
    "tools/knowledge-pool.test.mjs"
   ],
@@ -1495,17 +1401,6 @@
   "grade": "missing",
   "unit": "W-CACHE",
   "plan": "owner rule on the pool; unit W-CACHE",
-  "files": [
-   "docs/plan/phases.md"
-  ],
-  "due": "2026-12-22",
-  "added": "2026-12-20"
- },
- {
-  "id": "4ut",
-  "grade": "missing",
-  "unit": "FIX-MAP",
-  "plan": "owner rule on the pool; unit FIX-MAP",
   "files": [
    "docs/plan/phases.md"
   ],

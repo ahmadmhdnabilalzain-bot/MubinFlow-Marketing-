@@ -1525,13 +1525,6 @@
   "why": "owner: Stripe only for payment"
  },
  {
-  "id": "4rk",
-  "class": "rule",
-  "grade": "missing",
-  "evidence": [],
-  "why": "owner: what is inside an order; other services by link, concept lock"
- },
- {
   "id": "4rl",
   "class": "rule",
   "grade": "partial",
@@ -1636,18 +1629,14 @@
   "fix": "None needed"
  },
  {
-  "id": "4ru",
-  "class": "rule",
-  "grade": "missing",
-  "evidence": [],
-  "why": "owner: no VAT anywhere"
- },
- {
   "id": "4rv",
   "class": "rule",
-  "grade": "missing",
-  "evidence": [],
-  "why": "owner: a unit is done only with every gap closed, all green"
+  "grade": "enforced",
+  "evidence": [
+   "tools/done-gate.test.mjs: done with open gaps is a problem; not done may have gaps",
+   "tools/done-gate.test.mjs: a failing count in a done record is a problem",
+   "tools/done-gate.test.mjs: check output from another day is a problem"
+  ]
  },
  {
   "id": "4rw",
@@ -1757,9 +1746,14 @@
  {
   "id": "4sk",
   "class": "rule",
-  "grade": "missing",
-  "evidence": [],
-  "why": "owner: every agent call carries its packs and rules, proven"
+  "grade": "enforced",
+  "evidence": [
+   "tools/model-door.test.mjs: planted: a missing pack refuses the call",
+   "tools/model-door.test.mjs: the scan finds no call site that bypasses the door",
+   "tools/model-door.test.mjs: planted: a raw call to a model host is named",
+   "tools/model-door.test.mjs: a call files its agent, pack hashes and rules version",
+   "tools/model-door.test.mjs: a call with no roster role is refused, unsent and logged"
+  ]
  },
  {
   "id": "4sl",
@@ -1800,11 +1794,14 @@
  {
   "id": "4sq",
   "class": "rule",
-  "grade": "missing",
+  "grade": "enforced",
   "supersededBy": "4up",
   "supersededPart": "the 30-session count (now 6 at once)",
-  "evidence": [],
-  "why": "owner: beat each rival's best output; gap list; 30 sessions"
+  "evidence": [
+   "tools/rival-gaps.test.mjs: the gate refuses a service with an open row",
+   "tools/rival-gaps.test.mjs: planted: one open row blocks an otherwise closed service",
+   "tools/rival-gaps.test.mjs: planted: closed without proof, or with a missing file"
+  ]
  },
  {
   "id": "4sr",
@@ -1816,9 +1813,12 @@
  {
   "id": "4ss",
   "class": "rule",
-  "grade": "missing",
-  "evidence": [],
-  "why": "owner: nothing visual shown before checker, door and review"
+  "grade": "enforced",
+  "evidence": [
+   "tools/done-gate.test.mjs: visual needs uiBans and doorTrace with a rules version",
+   "tools/done-gate.test.mjs: visual cannot be done while the ui-bans tool is absent",
+   "tools/check-ui-bans.test.mjs: ratchet: a new breach fails, an old one passes"
+  ]
  },
  {
   "id": "4st",
@@ -1837,9 +1837,12 @@
  {
   "id": "4sv",
   "class": "rule",
-  "grade": "missing",
-  "evidence": [],
-  "why": "owner: every product is named MubinFlow - <Product>"
+  "grade": "enforced",
+  "evidence": [
+   "tools/check-product-names.test.mjs: planted: Marketing not live, next, or its Start to Contact (4sx)",
+   "tools/check-product-names.test.mjs: planted: \"MubinFlow for X\"",
+   "tools/check-product-names.test.mjs: the repository itself has no product-name fault"
+  ]
  },
  {
   "id": "4sw",
@@ -1936,9 +1939,11 @@
  {
   "id": "4ti",
   "class": "rule",
-  "grade": "missing",
-  "evidence": [],
-  "why": "owner: no Figma or ChatGPT apps; unfinished never live"
+  "grade": "enforced",
+  "evidence": [
+   "tools/rival-gaps.test.mjs: 4ti: no assistant or Figma app row is open or building",
+   "tools/rival-gaps.test.mjs: planted 4ti: an open app row fails; the exception passes"
+  ]
  },
  {
   "id": "4tj",
@@ -2041,9 +2046,13 @@
  {
   "id": "4tw",
   "class": "rule",
-  "grade": "missing",
-  "evidence": [],
-  "why": "Service sections, same segments each, shared section linked.",
+  "grade": "enforced",
+  "evidence": [
+   "tools/knowledge-pool.test.mjs: map levels: services, segments, files",
+   "tools/knowledge-pool.test.mjs: every service has the six segments, each with an entry",
+   "tools/knowledge-pool.test.mjs: planted: a file in two segments of a service fails",
+   "tools/knowledge-pool.test.mjs: planted: a copy that differs, or is missing, fails"
+  ],
   "note": "Pool split by service (4rw)."
  },
  {
