@@ -9,6 +9,7 @@ import { header, loadMap, sha16, stripScoped } from "./pool-map.mjs";
 import { runFull } from "./pool-audit-full.mjs";
 import { copyPath } from "./pool-map.mjs";
 import { cardsDigest } from "./ledger-scope.mjs";
+import { tokensOf } from "./token-count.mjs";
 
 /** The digest text a door carried before the split: the whole digest
  * less the items the map scoped away from the service. */
@@ -43,9 +44,10 @@ export const splitSwap = (root, service) => ({
  * `doorTokens` is check 8's now; `active` says which side it is. */
 export function sizeRows(root, doorTokens, services, active = true) {
   return services.map((s) => {
-    const before = Buffer.byteLength(oldCopyText(root, s));
-    const after = Buffer.byteLength(newCopyText(root, s));
-    const gap = Math.round((before - after) / 4);
+    const [oldText, newText] = [oldCopyText(root, s), newCopyText(root, s)];
+    const before = Buffer.byteLength(oldText);
+    const after = Buffer.byteLength(newText);
+    const gap = tokensOf(oldText) - tokensOf(newText);
     return { service: s, digestBefore: before, digestAfter: after,
       tokensAfter: active ? doorTokens[s] : doorTokens[s] - gap,
       tokensBefore: active ? doorTokens[s] + gap : doorTokens[s] };

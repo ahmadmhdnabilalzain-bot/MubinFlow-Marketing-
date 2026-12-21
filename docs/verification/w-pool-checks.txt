@@ -1,0 +1,23 @@
+W-POOL-CHECKS: live scenario run (2026-12-21). No model call.
+Command: a script over the real ledger, the real supersedes map and the real repository; planted roots are temporary directories.
+Units 6, 7 and 8 of docs/plan/pool-knowledge-upgrade.md.
+
+-- planted: the 4K card as it once stood (real ledger, real map)
+FAIL website: the card of 4dc states what 4vz, 4wf replaced (4K is not offered or made now, and no client can choose it): "Make no 4K unless the client clearly asks."
+-- planted: 4ge (the lead alone runs Opus) cut to one short card
+FAIL 4ge: the card drops a clause [tacpmj]: "Every worker is Sonnet or Haiku."
+FAIL 4ge: the card drops a clause [v2b9ht]: "Only the lead uses Opus, as leader and reviewer who assigns the tasks."
+-- the real repository, checks 8, 11, 12
+check 8 door size: PASS 0 [website 99827 tokens; logo-and-identity 92493 tokens; social-content 105913 tokens; seo-geo 68726 tokens; social-campaigns 71200 tokens; ugc-photo-video 85123 tokens]
+check 11 card fidelity: PASS 0
+check 12 superseded rules: PASS 0
+website: about 385689 bytes, 99827 tokens
+logo-and-identity: about 364148 bytes, 92493 tokens
+social-content: about 414380 bytes, 105913 tokens; a live warm maker call read 157808 tokens, 1.49 x this door count (it holds the system text and the role's pack too)
+seo-geo: about 266468 bytes, 68726 tokens; a live warm maker call read 108891 tokens, 1.58 x this door count (it holds the system text and the role's pack too)
+social-campaigns: about 275818 bytes, 71200 tokens; a live warm maker call read 112407 tokens, 1.58 x this door count (it holds the system text and the role's pack too)
+ugc-photo-video: about 330474 bytes, 85123 tokens
+
+node tools/pool.mjs audit --full, checks 8, 11 and 12 above; the other checks are as the lead's branch has them.
+Check 8 counts tokens with gpt-tokenizer 4.1.2 (MIT, cl100k_base, ranks inside the package, offline) of the text each door carries.
+Ceilings are unchanged in number; the live prefix ratio is information only (it holds the system text and the role's pack).

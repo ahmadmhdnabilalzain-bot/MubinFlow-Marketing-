@@ -48,8 +48,8 @@ Ingest journal: 15 ingests on 2026-12-20, 2026-12-21.
 
 ## Common knowledge copied into it
 
-1782 sources (10573 KB) are common to every service and copied into this one;
-2351 (12357 KB) are shared with some services; 310 (1621 KB) are this
+1781 sources (10567 KB) are common to every service and copied into this one;
+2352 (12362 KB) are shared with some services; 310 (1621 KB) are this
 service's own.
 - docs/standards/judge-standards.md (146 KB)
 - skills/measurement/sources.md (124 KB)
@@ -59,7 +59,7 @@ service's own.
 
 ## How an agent uses it
 
-The door: every call of the service carries 46 rule and order-step files
+The door: every call of the service carries 45 rule and order-step files
 whole, then the map of the six segments, as one stable prefix before the cache
 boundary. Maker, reviewer, judge and chat seats carry the same prefix.
 Rule cards: 117 cards of 97 owner rules (10788 characters) bind this service;
@@ -69,11 +69,11 @@ cached prefix; a seat with a shell may open a segment or read a source.
 
 | step | size | tokens (about) |
 | --- | --- | --- |
-| make | 407 KB | 104251 |
-| review | 250 KB | 64073 |
-| plan | 215 KB | 55122 |
-| study | 534 KB | 136805 |
-| all | 209 KB | 53577 |
+| make | 402 KB | 102894 |
+| review | 245 KB | 62716 |
+| plan | 210 KB | 53766 |
+| study | 529 KB | 135448 |
+| all | 204 KB | 52220 |
 
 - make opens: rules, craft, taste
 - review opens: rules, review-bar, taste
@@ -85,7 +85,7 @@ cached prefix; a seat with a shell may open a segment or read a source.
 
 Empty segments: none.
 Left out of the pool on purpose:
-- a gate or hold of the checker, not guidance for making (16)
+- a gate or hold of the checker, not guidance for making (18)
 - selling prices: read by the engine, never by a maker (4)
 - service and pack scope: the map is built from it (4on, 4rw) (9)
 - the door's own registry: its documents are in the pool (5)
@@ -104,7 +104,7 @@ Left out of the pool on purpose:
 
 | part | characters | tokens (about) |
 | --- | --- | --- |
-| stable door prefix (cached) | 404235 | 101059 |
+| stable door prefix (cached) | 398699 | 99675 |
 | pack list after it | 462 | 116 |
 
 By size, 93.6 per cent of a call is the stable prefix, which a warm call reads

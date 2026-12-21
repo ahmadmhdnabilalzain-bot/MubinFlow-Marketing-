@@ -3244,6 +3244,14 @@
    "why": "a gate or hold of the checker, not guidance for making"
   },
   {
+   "match": "org/ledger-supersedes.json",
+   "why": "a gate or hold of the checker, not guidance for making"
+  },
+  {
+   "match": "org/card-fidelity-known.json",
+   "why": "a gate or hold of the checker, not guidance for making"
+  },
+  {
    "match": "org/pool-ingests.json",
    "why": "a gate or hold of the checker, not guidance for making"
   },
