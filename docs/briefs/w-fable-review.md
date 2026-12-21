@@ -64,6 +64,7 @@ and assumptions apart.
 
 Write it to `lab/private/fable-review.md` (git-ignored: the repository
 is public and weaknesses stay out of pushed files). Push nothing else.
+Branch: none (this unit writes no repository file).
 Then send the whole report to the lead by send_message to session id
 session_01MHFn2qZfGw49HcEZ9PSRiG, in parts of under 60 KB, numbered.
 
