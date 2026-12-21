@@ -83,6 +83,19 @@ report except W-REPO-SURVEY-2. Fresh Sonnet workers started:
   (d3b13cc6: Arabic headline gate, start on pick, bar, 4yc); parked:
   paid Arabic gate run for M6 and the old-window client copy.
   W-OWN-SITE-4 done (Amendments 11, 12; live-only and AI-word gates).
+- 19:12Z: W-BUILD-REHEARSAL merged and accepted (review fixed 4).
+  W-REVIEW own-site-4 fixed 9; claude/w-own-site-3 fast-forwarded to
+  44d748f3f. W-CONVERGE-APPLY done (0096db58+; patch 271 B vs 68 KB;
+  size ceilings are monitors per 4yi; agent-file cap being converted);
+  needs an independent review, then merge. W-CARDS-1 built
+  (2124a5272; rehearsal READY 6 of 12, preflight USD 0.33 a round);
+  HELD before the paid run: its sheet used brief v8 text (business
+  line, an agency line) and had no rivals; the worker is making
+  amendments override the brief body and adding a rivals section
+  (Odoo, Zoho, Dynamics 365, Salesforce, from live home pages). The
+  lead runs the paid round from /home/user/cards (worktree,
+  lead/cards-run) once the sheet is right. Workers now run narrow
+  tests only; the lead runs the full set at integration.
 - Keys: a card "Save the MubinFlow keys" was offered to the owner; a
   session the lead starts cannot ask for keys, one the owner starts can.
 - Own site: attempt 11 of website-concept was refused by the flow's
