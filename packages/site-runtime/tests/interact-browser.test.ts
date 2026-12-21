@@ -76,6 +76,21 @@ describe("desktop, full motion", () => {
     await p.mouse.move(100, 400);
     await c.close();
   });
+  it("stops the distortion once the picture is off screen", async () => {
+    const { c, p } = await open("/interact.en.html");
+    const img = p.locator("#pimg");
+    await img.scrollIntoViewIfNeeded();
+    const r = (await img.boundingBox())!;
+    await p.mouse.move(r.x + r.width / 2, r.y + r.height / 2);
+    const shown = () => img.evaluate((e) => (e.parentElement!
+      .querySelector("canvas") as HTMLElement).style.opacity);
+    await expect.poll(shown).toBe("1");
+    await img.evaluate((e) => {
+      e.parentElement!.style.transform = "translateY(20000px)";
+    });
+    await expect.poll(shown).toBe("0");
+    await c.close();
+  });
 });
 
 describe("reduced motion", () => {

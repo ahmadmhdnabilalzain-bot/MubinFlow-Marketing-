@@ -83,7 +83,7 @@ function run(host: HTMLElement, canvas: HTMLCanvasElement,
     "block-size:100%;pointer-events:none;opacity:0";
   host.append(canvas);
   const m = { x: .5, y: .5 };
-  let k = 0, goal = 0, slow = false;
+  let k = 0, goal = 0, slow = false, seen = true;
   const loop = frameLoop((_, dt) => {
     k = damp(k, goal, dt, 120);
     const q = pixelRatioCap(env);
@@ -96,10 +96,16 @@ function run(host: HTMLElement, canvas: HTMLCanvasElement,
     gl.uniform1f(u("k"), k);
     gl.drawArrays(gl.TRIANGLES, 0, 3);
     canvas.style.opacity = k > 0.01 || goal ? "1" : "0";
-    return goal > 0 || k > 0.01;
+    return seen && (goal > 0 || k > 0.01);
   }, makeBudget(5), () => { slow = true; goal = 0; });
+  const io = new IntersectionObserver((es) => {
+    seen = es[es.length - 1]!.isIntersecting;
+    if (seen) return loop.wake();
+    goal = 0; k = 0; canvas.style.opacity = "0";
+  });
+  io.observe(host);
   const move = (e: PointerEvent) => {
-    if (slow) return;
+    if (slow || !seen) return;
     const r = host.getBoundingClientRect();
     m.x = (e.clientX - r.left) / r.width;
     m.y = (e.clientY - r.top) / r.height;
@@ -112,6 +118,7 @@ function run(host: HTMLElement, canvas: HTMLCanvasElement,
     slow: () => slow,
     dispose() {
       loop();
+      io.disconnect();
       host.removeEventListener("pointermove", move);
       host.removeEventListener("pointerleave", leave);
       canvas.remove();

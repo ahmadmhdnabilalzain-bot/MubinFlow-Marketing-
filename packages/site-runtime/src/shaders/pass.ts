@@ -85,7 +85,9 @@ function texture(gl: GL, src: TexImageSource): void {
 export function canvasSize(cw: number, ch: number, env: Env,
   tier: ShaderTier): [number, number] {
   const t = TIERS[tier];
-  let k = pixelRatioCap(env) * t.scale;
+  // The tier scales the picture down, never past the ratio cap.
+  const cap = pixelRatioCap(env);
+  let k = Math.min(cap, cap * t.scale);
   const px = cw * ch * k * k;
   if (px > t.maxPixels) k *= Math.sqrt(t.maxPixels / px);
   return [Math.max(1, Math.round(cw * k)), Math.max(1, Math.round(ch * k))];
