@@ -1,0 +1,24 @@
+W-REVIEW calcap (2026-12-21): social calendar and capacity.
+Bugs found, each with a failing test in
+packages/worker-service/tests/review-calcap.test.ts, then fixed:
+1 social-calendar.ts firstDayFault: "2027-02-31" passed (Date.parse
+  rolls over); now round-trips the date.
+2 social-calendar.ts timeFor: quiet Friday 10:00-13:00 stayed when the
+  moved-to window (linkedin 12:15, or account hours) was also inside it;
+  now the first window outside it is used.
+3 social-insights.ts: only the first order of a client was read each
+  day; a second order on other platforms never was. Now read once a day
+  per platform (existing once-a-day test kept).
+4 settings.ts serviceSettings: an unknown key was stored; now dropped.
+5 disk-clean.ts: a month listed twice moved its files twice (second
+  remove throws); a month with an open row was treated as approved;
+  keepMonths NaN moved every approved month. Fixed: one row a month,
+  an open row keeps files, bad options fall back to defaults.
+  Dry run stays the default (unchanged, tested).
+Not bugs: night hours can win bestHours; two first-day pieces pushed
+by the floor share one instant; failed insight reads are not retried
+the same day (by design); a keep month moves under disk pressure
+(code says so, the header comment says otherwise).
+Results: worker-service vitest 752 -> 759 passed (2 skipped), tsc
+--noEmit clean, check-lines ok. host-prod, piece-make, connect-zernio
+untouched: no bug found there.
