@@ -1,0 +1,274 @@
+{
+  "ok": true,
+  "directions": [
+    {
+      "name": "The Core",
+      "differsFrom": "The only direction whose hero is the platform itself as one machined object, with the sector systems as its rings. The others show one function, one product, one document flow or one service.",
+      "headline": "One platform. A system for every sector.",
+      "lead": "MubinFlow builds an all-in-one system for each sector, running sales, service, finance and people for UAE companies of every size. Insurance Brokers and Marketing are live.",
+      "idea": "Every product is the same engine cut for a different industry, so the page shows the engine first and the sectors as its eight rings.",
+      "buttons": [
+        {
+          "label": "Book a demo",
+          "goesTo": "/en/contact with MubinFlow - Insurance Brokers preselected"
+        },
+        {
+          "label": "Explore the products",
+          "goesTo": "/en/products"
+        }
+      ],
+      "proof": "Eight sector systems under one name, with MubinFlow - Insurance Brokers and MubinFlow - Marketing running live today.",
+      "heroVisual": {
+        "centrepiece": "A photoreal 3D core in dark machined graphite with brushed edges and one seam of gold light, slowly turning on a studio rig with one key light from upper left. Eight thin rings orbit it, each engraved in relief with no baked text. Two rings, Insurance Brokers and Marketing, carry the gold seam and turn with the core. Six sit still in satin graphite. With reduced motion, the first frame is held still.",
+        "glassCards": [
+          "Card 1, beside the lit Insurance Brokers ring: 'MubinFlow - Insurance Brokers · Live', with the line 'Sales, service, claims, finance and payroll in one place'.",
+          "Card 2, beside the Marketing ring: 'MubinFlow - Marketing · Live', with the line 'Start in the client app'.",
+          "Card 3, low and quieter: the six sector names (Projects Management, Legal, F&B, Event Management, Facilities Management, Factories) in one column, set in the 30% metadata tone."
+        ],
+        "cardRule": "Cards are HTML text on dark obsidian glass with a 0.5 px top-edge specular hairline. They carry no figures, no charts and no text baked into the render."
+      },
+      "layout": [
+        "Header: the MubinFlow paper wordmark at the start edge, Products, About and Contact links, an EN/AR switch at the end edge, and a 0.5 px hairline below.",
+        "Eyebrow: 'All-in-one business systems, made in Dubai', at 50% paper.",
+        "Headline on two lines across the start half, set in Inter Display 96 px, tracked -0.03 em.",
+        "Lead: one sentence at 45 to 60 characters a line.",
+        "Primary button 'Book a demo' in the gold accent with an 8 px radius (not a pill). Secondary 'Explore the products' as a text button with a hairline underline.",
+        "Proof line at 50% paper, 16 px, with tabular figures.",
+        "The core fills the end half and bleeds off the frame, with the three glass cards placed off the rings at different depths.",
+        "Phone (390 px): headline, lead and buttons first, then the core cropped to the two lit rings, then the cards stacked in reading order."
+      ],
+      "palette": {
+        "ground": "#10151C, rising from a #08080A void at the frame edge",
+        "surface": "#232B36 for the glass cards at about 70% with backdrop blur",
+        "text": "#F4F6F8 at 95% for the headline, 50% for the lead, 30% for metadata",
+        "structure": "#434C59 and #5B6471 for the satin rings and hairlines",
+        "highlight": "#AEB7C4 for the specular edges",
+        "accent": "#F7C948 only on the core seam, the two live rings and the primary button, under 10% of the view"
+      },
+      "type": {
+        "english": "Inter Display 600 for the headline (-0.03 em), Inter 400 for body at 18 px with 1.55 line height and tabular numbers",
+        "arabic": "IBM Plex Sans Arabic 600 and 400, line height 1.75, no letter-spacing, at the same visual size as the English"
+      },
+      "narrow": false
+    },
+    {
+      "name": "Every Floor of the Company",
+      "differsFrom": "Architectural, not abstract. It shows the whole company as one cut-away building, with one floor for each business function, where The Core shows sectors as rings around an engine.",
+      "headline": "Every part of your company, one system.",
+      "lead": "From the first quote to the payslip, MubinFlow runs sales, service, finance and payroll as one live system, built sector by sector for UAE companies.",
+      "idea": "An all-in-one system is a building in which every floor shares one live core, so the hero cuts the building open and shows that core running through every function.",
+      "buttons": [
+        {
+          "label": "Book a demo",
+          "goesTo": "/en/contact with MubinFlow - Insurance Brokers preselected"
+        },
+        {
+          "label": "Start Marketing",
+          "goesTo": "The MubinFlow - Marketing client app (address supplied by the client)"
+        }
+      ],
+      "proof": "Live in MubinFlow - Insurance Brokers: renewals flagged at 45, 30 and 15 days, and insurer statements reconciled line by line.",
+      "heroVisual": {
+        "centrepiece": "A photoreal architectural model of a tall building cut in section, made in honed dark stone, smoked glass and brushed brass, under a low raking light that casts long architectural shadows. Each floor is an empty, finished room for one function, with no figures and no baked text. One vertical shaft of warm gold light runs through every floor. On scroll, the camera rises floor by floor.",
+        "glassCards": [
+          "Sales floor: 'Leads, pipeline and quotations from several insurers'.",
+          "Service floor: 'Renewals flagged at 45, 30 and 15 days'.",
+          "Finance floor: 'Insurer statements reconciled line by line'.",
+          "People floor: 'Payroll and salary file in one run'."
+        ],
+        "cardRule": "Each card sits on the hairline of its floor in dark glass, as HTML text with no numbers beyond the ones the product states."
+      },
+      "layout": [
+        "Header as in the house system, with the EN/AR switch at the end edge.",
+        "Eyebrow: 'MubinFlow · All-in-one systems by sector'.",
+        "Headline at the top start, set in Inter Display 88 px on three short lines.",
+        "Lead below it at 18 px, then the two buttons side by side: 'Book a demo' in gold, 'Start Marketing' in the paper outline style at 0.5 px.",
+        "Proof line under the buttons.",
+        "The cut-away building stands at the end two-thirds, full height. The four floor cards step down its section at the floor lines.",
+        "Below the fold, the camera pauses on each floor in turn. Each pause is one H2 with its 40 to 60 word answer block.",
+        "Phone: the building rotates to a narrow section. The floor cards become a vertical index under the buttons."
+      ],
+      "palette": {
+        "ground": "#10151C",
+        "stone": "#232B36 and #434C59 as the building's material tones",
+        "text": "#F4F6F8 at 95, 50 and 30%",
+        "lines": "#5B6471 for the floor hairlines at about 6% visual weight",
+        "glass": "#AEB7C4 for glass reflections",
+        "accent": "#F7C948 for the light shaft and the primary button only"
+      },
+      "type": {
+        "english": "Inter Display 500 for the headline (-0.025 em), with floor labels in Inter 500 at 14 px and positive tracking only where set in capitals",
+        "arabic": "IBM Plex Sans Arabic 500 for headings and 400 for body, line height 1.8"
+      },
+      "narrow": false
+    },
+    {
+      "name": "Three Sides, One Record",
+      "differsFrom": "Product-led on real screens. It is the only direction built on the live product's three audiences (customer, company, brokerage), with the client's actual screenshots as the subject.",
+      "headline": "Your clients, your team, one live system.",
+      "lead": "MubinFlow - Insurance Brokers gives customers a personal app, companies a portal for HR and fleet, and the brokerage one operating system, all on the same live data.",
+      "idea": "One beam of light, split by a prism into three faces, shows three parties seeing one truth. It turns the live flagship into a picture of what every MubinFlow system does.",
+      "buttons": [
+        {
+          "label": "Book a demo",
+          "goesTo": "/en/contact with MubinFlow - Insurance Brokers preselected"
+        },
+        {
+          "label": "See the product",
+          "goesTo": "/en/products/insurance-brokers"
+        }
+      ],
+      "proof": "Customer app, company portal and brokerage system share one live record in MubinFlow - Insurance Brokers.",
+      "heroVisual": {
+        "centrepiece": "A photoreal crystal prism with caustic refraction on a dark stone plinth. One thin gold beam enters from the start side and leaves as three planes of light. Each plane carries one of the client's real screenshots (client-home, company-overview, broker-home), shown as the exact files with demo data, mapped flat and legible, not redrawn.",
+        "glassCards": [
+          "Customer card: 'Pay premiums, follow claims, download documents'.",
+          "Company card: 'Group medical members, fleet certificates, property cover for every site'.",
+          "Brokerage card: 'Client 360: every policy, claim and message'."
+        ],
+        "cardRule": "Each card's words come from the product material. The screenshots are labelled 'Demo data' in the 30% tone."
+      },
+      "layout": [
+        "Header in the house system.",
+        "Eyebrow: 'MubinFlow - Insurance Brokers · Live'.",
+        "Headline centred above the prism on two lines in Inter Display 80 px. No body text is centred beyond the lead.",
+        "Lead at the start edge under the headline, at most 3 lines.",
+        "'Book a demo' in gold and 'See the product' as a hairline text button.",
+        "Proof line.",
+        "Prism and its three screen planes fill the lower two-thirds. The three cards sit at the end of each plane.",
+        "Directly below: one line naming the wider MubinFlow family, linking to Products.",
+        "Phone: the prism turns to show one plane at a time, by swipe, never by hover. All three cards stay visible as a list."
+      ],
+      "palette": {
+        "ground": "#08080A deepening to #10151C",
+        "plinth": "#232B36",
+        "text": "#F4F6F8 at 95, 50 and 30%",
+        "refraction": "#AEB7C4 and #5B6471 for caustics and edges",
+        "accent": "#F7C948 for the single entering beam and the primary button"
+      },
+      "type": {
+        "english": "Inter Display 600 for the headline (-0.035 em) and Inter 400 for body. Screen labels in Inter 500 at 14 px",
+        "arabic": "IBM Plex Sans Arabic, line height 1.75. Arabic headline set as live text, never inside the render"
+      },
+      "narrow": false
+    },
+    {
+      "name": "Paper Becomes Data",
+      "differsFrom": "Material and motion-led. The hero is a physical act, documents turning into records, rather than an object, a building, a product screen or a service promise.",
+      "headline": "Your documents read themselves.",
+      "lead": "Emirates IDs, trade licences, census files and title deeds are read on upload, so every request arrives ready, inside one all-in-one system built for your sector.",
+      "idea": "The moment paperwork stops is the clearest proof of a system that covers every part of the work, so the page opens on that moment.",
+      "buttons": [
+        {
+          "label": "Book a demo",
+          "goesTo": "/en/contact with MubinFlow - Insurance Brokers preselected"
+        },
+        {
+          "label": "Explore the products",
+          "goesTo": "/en/products"
+        }
+      ],
+      "proof": "An expired ID is flagged as a note and never blocks anyone. Live in MubinFlow - Insurance Brokers.",
+      "heroVisual": {
+        "centrepiece": "A photoreal 3D scene of tactile document stock (an ID card, a registration card, a folded licence, a bound deed) in heavy cotton paper and laminated card. They carry no emblem and no legible text, and drift down through a horizontal sheet of liquid glass. Where each one passes the glass, it re-forms below as a precise stack of thin light strips. Studio light from one side. The loop stops when off screen and stills under reduced motion.",
+        "glassCards": [
+          "'Emirates ID · read on upload'.",
+          "'Trade licence · read on upload'.",
+          "'Census file · read on upload'.",
+          "'Note: ID expired. Nothing blocked.'"
+        ],
+        "cardRule": "The cards appear one at a time as each document crosses the glass. They are HTML text only, and no document text is generated in the picture."
+      },
+      "layout": [
+        "Header in the house system.",
+        "Eyebrow: 'MubinFlow · All-in-one business systems'.",
+        "Headline across the full width above the glass plane, Inter Display 112 px, one line on desktop.",
+        "The glass plane runs edge to edge as the visual horizon. Documents fall above it and records form below it.",
+        "Lead, buttons and proof sit below the horizon at the start edge, on the dark ground, never over the picture.",
+        "The four cards rise on the end side, one per document.",
+        "Phone: the horizon sits at mid-screen, with the headline above it on two lines and the copy block below."
+      ],
+      "palette": {
+        "ground": "#10151C",
+        "paper": "#AEB7C4 and #5B6471 as the document stock tones. No beige, no pure white",
+        "glass": "#232B36 with specular #F4F6F8 edges",
+        "text": "#F4F6F8 at 95, 50 and 30%",
+        "accent": "#F7C948 on the formed record strips and the primary button only"
+      },
+      "type": {
+        "english": "Inter Display 700 for the headline (-0.04 em), Inter 400 for body. Card labels in Inter 500 with tabular numbers",
+        "arabic": "IBM Plex Sans Arabic 600 for the Arabic headline beside the English, line height 1.7, no tracking"
+      },
+      "narrow": true,
+      "narrowWhy": "The idea is one feature of one product: document reading in MubinFlow - Insurance Brokers. It is not a big idea about the whole multi-sector company, so the director's team may rewrite it."
+    },
+    {
+      "name": "Approved by You",
+      "differsFrom": "Service-led and self-serve. It is the only direction that leads with MubinFlow - Marketing and a start-now door into the client app, with the tailored sector systems as the family behind it.",
+      "headline": "Marketing you approve, piece by piece.",
+      "lead": "MubinFlow - Marketing brings your marketing and operations into one place: you approve every piece of work and see what was done and what it cost.",
+      "idea": "Control is the luxury, so the hero shows finished work arriving and waiting for the owner's own approval before anything goes out.",
+      "buttons": [
+        {
+          "label": "Start Marketing",
+          "goesTo": "The MubinFlow - Marketing client app (address supplied by the client)"
+        },
+        {
+          "label": "Explore the products",
+          "goesTo": "/en/products"
+        }
+      ],
+      "proof": "Part of MubinFlow: eight all-in-one sector systems made in Dubai by QuotesDone Technologies.",
+      "heroVisual": {
+        "centrepiece": "A photoreal 3D stack of finished work pieces in thick matt paper and smoked glass, square and portrait formats, their faces turned away so no text shows. They settle one by one onto a dark stone surface. As each settles, a thin gold edge lights along its rim to mark approval. The camera drifts slowly, and the motion stills under reduced motion.",
+        "glassCards": [
+          "'Waiting for your approval'.",
+          "'Approved by you', with the gold dot beside it.",
+          "'What was done and what it cost: in your record'."
+        ],
+        "cardRule": "The cards hold labels only, with no invented amounts, counts or prices."
+      },
+      "layout": [
+        "Header in the house system, with 'Start Marketing' repeated as a quiet header link.",
+        "Eyebrow: 'MubinFlow - Marketing · Live'.",
+        "Headline at the start edge on two lines, Inter Display 92 px.",
+        "Lead, then 'Start Marketing' in gold and 'Explore the products' as a hairline text button.",
+        "Proof line.",
+        "The settling stack sits at the end half on stone, with the three cards at the top edge of the stack.",
+        "Below the fold: one row naming MubinFlow - Insurance Brokers (Live, Book a demo) and the six sector systems (Coming soon), as type on the ground with no boxed cards.",
+        "Phone: the stack is cropped to the two top pieces with the cards beside them. The buttons sit full-width above the fold."
+      ],
+      "palette": {
+        "ground": "#10151C",
+        "stone": "#232B36",
+        "paper": "#434C59 and #AEB7C4 for the work pieces",
+        "text": "#F4F6F8 at 95, 50 and 30%",
+        "lines": "#5B6471 hairlines",
+        "accent": "#F7C948 for approval edges and the primary button, under 10% of the view"
+      },
+      "type": {
+        "english": "Inter Display 500 for the headline (-0.03 em), Inter 400 at 18 px for the lead",
+        "arabic": "IBM Plex Sans Arabic 500 and 400, line height 1.75, Arabic headline written natively by the Arabic editor"
+      },
+      "narrow": false
+    }
+  ],
+  "narrow": [
+    4
+  ],
+  "rounds": [
+    {
+      "round": 1,
+      "oursWins": null,
+      "setOrder": [],
+      "reasons": [],
+      "narrow": [
+        4
+      ]
+    }
+  ],
+  "oursWins": null,
+  "retried": false,
+  "costUsd": 0.7201728000000001,
+  "fingerprint": "afe8970566d8dc95148f038b1c53489b20ce454029c1f00bae65f7f5ce494aa0"
+}
