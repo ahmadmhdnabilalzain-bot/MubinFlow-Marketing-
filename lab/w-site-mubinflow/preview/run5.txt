@@ -1,0 +1,19 @@
+ESTIMATE concept-preview (USD, from tools/lib/usage-prices.json): a prompt 0.19, an image 0.08, a judgement 0.11; 5 concepts at worst (two rounds each, a prompt written twice a round): 5.67
+  [1/5] council-2: held (USD 0.7359)
+  [2/5] council-3: held (USD 0.603)
+  [3/5] council-5: held (USD 0.7547)
+  [4/5] council-1: held (USD 0.5912)
+  [5/5] council-4: held (USD 0.6017)
+SUMMARY concept-preview: 0 of 5 passed, 0 awaiting the owner; 5 prompt, 0 image, 0 judge calls; USD 3.2866 (estimate 1.8873, hard stop 5.6619)
+  HELD council-1 after 1 round(s): the call failed: image call failed: a neon look is banned (4sd); a pure black void is banned (4sd); the plan lists no answer for the guideline files: docs/standards/ui-bans.md, docs/standards/ui-bans-2.md, docs/standards/ui-bans-3.md
+  HELD council-2 after 1 round(s): the call failed: image call failed: a neon look is banned (4sd); the plan lists no answer for the guideline files: docs/standards/ui-bans.md, docs/standards/ui-bans-2.md, docs/standards/ui-bans-3.md
+  HELD council-3 after 1 round(s): the call failed: image call failed: a neon look is banned (4sd); a pure black void is banned (4sd); the plan lists no answer for the guideline files: docs/standards/ui-bans.md, docs/standards/ui-bans-2.md, docs/standards/ui-bans-3.md
+  HELD council-4 after 1 round(s): the call failed: image call failed: a neon look is banned (4sd); a pure black void is banned (4sd); the plan lists no answer for the guideline files: docs/standards/ui-bans.md, docs/standards/ui-bans-2.md, docs/standards/ui-bans-3.md
+  HELD council-5 after 1 round(s): the call failed: image call failed: a pure black void is banned (4sd); the plan lists no answer for the guideline files: docs/standards/ui-bans.md, docs/standards/ui-bans-2.md, docs/standards/ui-bans-3.md
+  NONE PASSED: the step is not signed; the next step decides; no image was made
+  council-1: held (the call failed: image call failed: a neon look is banned (4sd); a pure black void is banned (4sd); the plan lists no answer for the guideline files: docs/standards/ui-bans.md, docs/standards/ui-bans-)
+  council-2: held (the call failed: image call failed: a neon look is banned (4sd); the plan lists no answer for the guideline files: docs/standards/ui-bans.md, docs/standards/ui-bans-2.md, docs/standards/ui-bans-3.md)
+  council-3: held (the call failed: image call failed: a neon look is banned (4sd); a pure black void is banned (4sd); the plan lists no answer for the guideline files: docs/standards/ui-bans.md, docs/standards/ui-bans-)
+  council-4: held (the call failed: image call failed: a neon look is banned (4sd); a pure black void is banned (4sd); the plan lists no answer for the guideline files: docs/standards/ui-bans.md, docs/standards/ui-bans-)
+  council-5: held (the call failed: image call failed: a pure black void is banned (4sd); the plan lists no answer for the guideline files: docs/standards/ui-bans.md, docs/standards/ui-bans-2.md, docs/standards/ui-bans-)
+RECORDED concept-preview make by generation-specialist: 0 of 5 passed (USD 3.2866); jobs/mubinflow-ae-site/docs/concept-preview.json

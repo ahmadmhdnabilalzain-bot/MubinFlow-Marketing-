@@ -1,0 +1,56 @@
+{
+  "outcome": "none passed",
+  "passed": 0,
+  "awaitingOwner": 0,
+  "total": 5,
+  "calls": {
+    "writer": 5,
+    "image": 0,
+    "judge": 0
+  },
+  "costUsd": 3.2866,
+  "estimateUsd": 1.8873,
+  "hardStopUsd": 5.6619,
+  "held": [
+    {
+      "concept": "council-1",
+      "rounds": 1,
+      "costUsd": 0.5912,
+      "reasons": [
+        "the call failed: image call failed: a neon look is banned (4sd); a pure black void is banned (4sd); the plan lists no answer for the guideline files: docs/standards/ui-bans.md, docs/standards/ui-bans-2.md, docs/standards/ui-bans-3.md"
+      ]
+    },
+    {
+      "concept": "council-2",
+      "rounds": 1,
+      "costUsd": 0.7359,
+      "reasons": [
+        "the call failed: image call failed: a neon look is banned (4sd); the plan lists no answer for the guideline files: docs/standards/ui-bans.md, docs/standards/ui-bans-2.md, docs/standards/ui-bans-3.md"
+      ]
+    },
+    {
+      "concept": "council-3",
+      "rounds": 1,
+      "costUsd": 0.603,
+      "reasons": [
+        "the call failed: image call failed: a neon look is banned (4sd); a pure black void is banned (4sd); the plan lists no answer for the guideline files: docs/standards/ui-bans.md, docs/standards/ui-bans-2.md, docs/standards/ui-bans-3.md"
+      ]
+    },
+    {
+      "concept": "council-4",
+      "rounds": 1,
+      "costUsd": 0.6017,
+      "reasons": [
+        "the call failed: image call failed: a neon look is banned (4sd); a pure black void is banned (4sd); the plan lists no answer for the guideline files: docs/standards/ui-bans.md, docs/standards/ui-bans-2.md, docs/standards/ui-bans-3.md"
+      ]
+    },
+    {
+      "concept": "council-5",
+      "rounds": 1,
+      "costUsd": 0.7547,
+      "reasons": [
+        "the call failed: image call failed: a pure black void is banned (4sd); the plan lists no answer for the guideline files: docs/standards/ui-bans.md, docs/standards/ui-bans-2.md, docs/standards/ui-bans-3.md"
+      ]
+    }
+  ]
+}

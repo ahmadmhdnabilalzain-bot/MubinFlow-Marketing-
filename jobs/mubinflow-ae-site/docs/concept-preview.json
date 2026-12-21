@@ -1,59 +1,64 @@
 {
   "artifact": "concept-preview",
   "body": {
-    "fingerprint": "6ee556939b290",
+    "fingerprint": "6560bf9b30102",
     "previews": [
       {
         "concept": "council-1",
-        "headline": "Arabic first, English its equal / بالعربية أولاً، وبالإنجليزية على قدم المساواة",
+        "headline": "One platform. A system for every sector.",
+        "prompt": "docs/concept-preview/council-1/prompt.txt",
         "outcome": "held",
-        "rounds": 1,
         "reasons": [
-          "the call failed: floor judge: fewer than three floor sites could be captured; https://granola.ai was not captured and was replaced: capture of https://granola.ai: failed: page.evaluate: ReferenceError: __name22 is not defined; https://sierra.ai was not captured and was replaced: capture of https://sierra.ai: failed:"
+          "the call failed: image call failed: a neon look is banned (4sd); a pure black void is banned (4sd); the plan lists no answer for the guideline files: docs/standards/ui-bans.md, docs/standards/ui-bans-2.md, docs/standards/ui-bans-3.md"
         ],
-        "costUsd": 0
+        "rounds": 1,
+        "costUsd": 0.5912
       },
       {
         "concept": "council-2",
-        "headline": "Live means live",
+        "headline": "Every part of your company, one system.",
+        "prompt": "docs/concept-preview/council-2/prompt.txt",
         "outcome": "held",
-        "rounds": 1,
         "reasons": [
-          "the call failed: floor judge: fewer than three floor sites could be captured; https://relevanceai.com was not captured and was replaced: capture of https://relevanceai.com: failed: page.evaluate: ReferenceError: __name22 is not defined; https://granola.ai was not captured and was replaced: capture of https://granola"
+          "the call failed: image call failed: a neon look is banned (4sd); the plan lists no answer for the guideline files: docs/standards/ui-bans.md, docs/standards/ui-bans-2.md, docs/standards/ui-bans-3.md"
         ],
-        "costUsd": 0
+        "rounds": 1,
+        "costUsd": 0.7359
       },
       {
         "concept": "council-3",
-        "headline": "Approved.",
+        "headline": "Your clients, your team, one platform.",
+        "prompt": "docs/concept-preview/council-3/prompt.txt",
         "outcome": "held",
-        "rounds": 1,
         "reasons": [
-          "the call failed: floor judge: fewer than three floor sites could be captured; https://raycast.com was not captured and was replaced: capture of https://raycast.com: failed: page.evaluate: ReferenceError: __name22 is not defined; https://baseten.co was not captured and was replaced: capture of https://baseten.co: fai"
+          "the call failed: image call failed: a neon look is banned (4sd); a pure black void is banned (4sd); the plan lists no answer for the guideline files: docs/standards/ui-bans.md, docs/standards/ui-bans-2.md, docs/standards/ui-bans-3.md"
         ],
-        "costUsd": 0
+        "rounds": 1,
+        "costUsd": 0.603
       },
       {
         "concept": "council-4",
-        "headline": "Quiet by design.",
+        "headline": "All-in-one systems where work arrives ready.",
+        "prompt": "docs/concept-preview/council-4/prompt.txt",
         "outcome": "held",
-        "rounds": 1,
         "reasons": [
-          "the call failed: floor judge: fewer than three floor sites could be captured; https://granola.ai was not captured and was replaced: capture of https://granola.ai: failed: page.evaluate: ReferenceError: __name22 is not defined; https://langchain.com was not captured and was replaced: capture of https://langchain.com:"
+          "the call failed: image call failed: a neon look is banned (4sd); a pure black void is banned (4sd); the plan lists no answer for the guideline files: docs/standards/ui-bans.md, docs/standards/ui-bans-2.md, docs/standards/ui-bans-3.md"
         ],
-        "costUsd": 0
+        "rounds": 1,
+        "costUsd": 0.6017
       },
       {
         "concept": "council-5",
-        "headline": "Start where you stand",
+        "headline": "Marketing you approve, piece by piece.",
+        "prompt": "docs/concept-preview/council-5/prompt.txt",
         "outcome": "held",
-        "rounds": 1,
         "reasons": [
-          "the call failed: floor judge: fewer than three floor sites could be captured; https://sierra.ai was not captured and was replaced: capture of https://sierra.ai: failed: page.evaluate: ReferenceError: __name22 is not defined; https://raycast.com was not captured and was replaced: capture of https://raycast.com: faile"
+          "the call failed: image call failed: a pure black void is banned (4sd); the plan lists no answer for the guideline files: docs/standards/ui-bans.md, docs/standards/ui-bans-2.md, docs/standards/ui-bans-3.md"
         ],
-        "costUsd": 0
+        "rounds": 1,
+        "costUsd": 0.7547
       }
     ],
-    "costUsd": 2.4493
+    "costUsd": 3.2866
   }
 }
