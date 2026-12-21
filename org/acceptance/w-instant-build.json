@@ -1,22 +1,23 @@
 {
-  "unit": "W-INSTANT-BUILD",
-  "branch": "claude/w-instant-build",
-  "sha": "77fbf085",
-  "date": "2026-12-21",
-  "ledger": [
-    "4xm"
-  ],
-  "checks": [
-    {
-      "cmd": "worker-service vitest 800 pass; web tsc clean; web 19 pass",
-      "output": "org/acceptance/runs/batch-1215-tests.txt"
-    }
-  ],
-  "live": "docs/verification/w-instant-build.txt",
-  "visual": false,
-  "review": "lead 2026-12-21: read, re-ran checks, merged",
-  "gaps": [
-    "bar shows 0% during concept steps until the job writes its step"
-  ],
-  "status": "done"
+ "unit": "W-INSTANT-BUILD",
+ "branch": "claude/w-instant-build",
+ "sha": "e90dbecbc",
+ "date": "2026-12-21",
+ "ledger": [
+  "4xm",
+  "4wa"
+ ],
+ "checks": [
+  {
+   "cmd": "host-prod vitest 386/0; held-keys test",
+   "output": "org/acceptance/runs/batch-1215-tests.txt"
+  }
+ ],
+ "live": "docs/verification/w-instant-build.txt (ROUND 2)",
+ "visual": "n/a",
+ "review": "lead re-ran host-prod",
+ "gaps": [
+  "5 held English lines wait for the post-launch gate"
+ ],
+ "status": "done"
 }

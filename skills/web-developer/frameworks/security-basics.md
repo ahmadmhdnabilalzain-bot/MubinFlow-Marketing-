@@ -47,9 +47,10 @@ intent. [S20652] Which features to restrict is [judgment].
 - Prefer a strict CSP built on a per-response nonce, with
   `object-src 'none'` and `base-uri 'none'`, over host allowlists.
   Avoid `'unsafe-inline'` and `'unsafe-eval'`. [S123][S124]
-- Roll out with `Content-Security-Policy-Report-Only`, read the
-  reports for a week, then enforce; a new build of ours is enforced
-  before launch. [S123]
+- A build of ours is enforced from the first deploy, never report-only;
+  `Content-Security-Policy-Report-Only` is a debugging step, and the
+  roll-out path (read the reports for a week, then enforce) is for an
+  existing client site that already loads third-party tags. [S123]
 - Our own built sites send an enforced strict CSP, `X-Frame-Options:
   DENY` and `frame-ancestors 'none'` together (the old header covers
   browsers that ignore the new directive), unless the page must be
@@ -160,7 +161,8 @@ to the operations-manager.
 ## When the standard move is wrong
 
 - Enforcing CSP on day one on a site with six marketing scripts breaks
-  conversion tracking silently. Always report-only first.
+  conversion tracking silently. On such a retrofit, report-only first;
+  on a build of ours, enforced from the start.
 - Preloading HSTS on a client domain whose staging subdomain has no
   certificate locks you out of it.
 

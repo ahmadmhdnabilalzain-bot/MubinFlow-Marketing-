@@ -1824,3 +1824,14 @@ LEDGER.md (`node tools/pool.mjs read LEDGER.md`).
 - 4xq: "pick what you see better in such technical details. i am not an expert".
   Lead's calls under it: small metadata text rises from 30% to at least 55%
   (dark) and 60% (light) so text meets 4.5:1;...
+- 4xr: a home or company page concept carries the whole offer the brief lists
+  (every product or service line); a statement is a concept's angle, never its
+  scope; a feature of one product is never claimed for the family. Code refuses
+  a concept that rests on one product. Concepts 3 to 5 are remade under the
+  rule; 1 and 2 stand.
+- 4xs: "I understand the priority if it's gonna be about like some products are
+  popping more than the others ... but ignoring them totally, that's not
+  priority anymore. This has become a selection.
+- 4xt: the orbits and knob of "The Core" do not relate to the company, "it looks
+  a bit silly" and "not really practical"; "I don't know why the agent didn't
+  really think of the company as a tech company...

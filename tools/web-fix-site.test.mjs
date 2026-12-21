@@ -277,21 +277,30 @@ async () => {
 });
 
 // ---- item 10: fonts --------------------------------------------------------
-test('fonts: Inter and IBM Plex Sans Arabic as WOFF2, nothing else '
-  + 'shipped, SF only through the system stack', async () => {
+test('fonts: Inter (and Plex Arabic for an Arabic page) as WOFF2, '
+  + 'nothing else shipped, SF only through the system stack', async () => {
   const dir = site(SHELL('<p>Hello there.</p>', 'h1{font-family:"Roboto '
     + 'Slab",serif}'));
   await hardenSite(dir, { name: 'Test Co' });
   const files = fs.readdirSync(path.join(dir, 'fonts'));
-  assert.equal(files.filter((f) => /\.woff2$/.test(f)).length, 6);
+  // Latin only on an English site; one face preloaded, at weight 400
+  assert.equal(files.filter((f) => /\.woff2$/.test(f)).length, 3);
   assert.ok(files.some((f) => /^OFL-Inter/.test(f)));
-  assert.ok(files.some((f) => /^OFL-IBM/.test(f)));
+  assert.ok(!files.some((f) => /plex|OFL-IBM/i.test(f)));
   assert.ok(!files.some((f) => /sf|san-?francisco/i.test(f)));
   const html = fs.readFileSync(path.join(dir, 'index.html'), 'utf8');
   assert.doesNotMatch(html, /SF Pro|Roboto Slab/);
   assert.match(html, /-apple-system,\s*system-ui/);
   assert.match(html, /@font-face\{font-family:Inter;/);
   assert.deepEqual(fontFaults(dir, ['index.html']), []);
+  assert.equal((html.match(/rel="preload"/g) ?? []).length, 1);
+  assert.match(html, /preload" href="\/fonts\/inter-latin-400\./);
+  const ar = site(SHELL('<p>مرحبا بكم</p>').replace('lang="en"',
+    'lang="ar"'));
+  await hardenSite(ar, { name: 'Test Co' });
+  assert.equal(fs.readdirSync(path.join(ar, 'fonts')).filter((f) =>
+    /\.woff2$/.test(f)).length, 6);
+  assert.deepEqual(fontFaults(ar, ['index.html']), []);
 });
 
 test('fonts: the gate refuses an SF file, a third family, a fourth '

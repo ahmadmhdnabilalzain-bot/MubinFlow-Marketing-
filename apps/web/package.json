@@ -6,7 +6,7 @@
   "scripts": {
     "dev": "NODE_OPTIONS=--import=tsx next dev",
     "build": "next build",
-    "start": "NODE_OPTIONS=--import=tsx next start",
+    "start": "NODE_OPTIONS=\"$NODE_OPTIONS --import=tsx\" next start",
     "typecheck": "tsc --noEmit",
     "test": "vitest run --passWithNoTests",
     "demo": "tsx scripts/make-demo-run.ts"

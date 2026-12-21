@@ -1,0 +1,27 @@
+W-STAGING-2: staging sign-in and deploy, 2026-12-21 (UTC)
+
+Deploy: the staging web service now deploys the integration branch
+(claude/magical-wright-yhgtbn, commit 8ba28ad2b). The build on Render
+passed and the deploy went live at 13:49Z (about 23 minutes to build).
+
+1. Sign-in page   GET /marketing/sign-in -> 200
+   The text "Sign-in is not yet connected" is gone. The page shows
+   "Sign in by e-mail / We send a code to your address / E-mail
+   address / Send me a code". No e-mail was sent, no account made.
+
+2. Health         GET /marketing/health -> 200
+   {"ok":true,"maintenance":false}
+   Real path: /marketing/health (the app is served under the base path
+   /marketing). /health answers 307 to it. It was 404 before: the old
+   deployed commit had no health route.
+
+3. Memory, one request to each main page (Render metrics API,
+   1-minute samples, new instance, limit 2048 MiB):
+   13:50Z 399.8 MiB (just started)
+   13:51Z 540.8 MiB (after the requests below)
+   13:52Z 546.2 MiB
+   Requests (status, time): / 200 0.45s; /sign-in 200 0.41s;
+   /sign-up 200 2.9s; /start 200 0.83s; /support 200 0.29s;
+   /robots.txt 200; /health 200. /join and /gallery are 404 (no such
+   page at those paths). Signed-in pages were not requested.
+   The previous instance (old commit) idled at about 310 MiB.

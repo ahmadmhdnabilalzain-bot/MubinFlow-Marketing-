@@ -1,7 +1,7 @@
 // The back of a peeling sticker. The old flap was a beige gradient; a
 // flat beige card is on the ban list (4se E), so the back is one colour
 // the order names (a cool grey by default), and a beige one is refused.
-export const DEFAULT_FLAP = "#e4e7eb";
+export const DEFAULT_FLAP = "#e6e6e6";
 
 const HEX = /^#[0-9a-fA-F]{6}$/;
 

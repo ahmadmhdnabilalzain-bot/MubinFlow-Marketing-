@@ -2199,19 +2199,19 @@
   ]},
   {"file":
    "security-basics.md",
-   "hash":"02907c855c",
+   "hash":"7d2eb2acc3",
    "tags":[
-   "scripts","form","headers","judgment","site","code","data","every"
+   "scripts","form","headers","site","judgment","code","data","every"
   ],"sections":[
    [1,1,"Security basics"],
    [15,2,"Headers to send"],
-   [70,2,"Cookies"],
-   [79,2,"Third-party scripts"],
-   [88,2,"Forms and data"],
-   [105,2,"Front-end code"],
-   [132,2,"OWASP Top 10 as a floor"],
-   [150,2,"WordPress and shop hygiene"],
-   [160,2,"When the standard move is wrong"]
+   [71,2,"Cookies"],
+   [80,2,"Third-party scripts"],
+   [89,2,"Forms and data"],
+   [106,2,"Front-end code"],
+   [133,2,"OWASP Top 10 as a floor"],
+   [151,2,"WordPress and shop hygiene"],
+   [161,2,"When the standard move is wrong"]
   ]},
   {"file":
    "server-side-and-dedup.md",
@@ -4401,19 +4401,19 @@
   ]},
   {"file":
    "csp-and-hardening.md",
-   "hash":"3fdfec458e",
+   "hash":"5dd3b3a16c",
    "tags":[
-   "script","hosts","nonce","pages","policy","header","none","reporting"
+   "script","policy","header","hosts","nonce","none","pages","site"
   ],"sections":[
    [1,1,"CSP and security hardening"],
-   [17,2,"Build a strict policy"],
-   [49,2,"Report-only first"],
-   [65,2,"Third-party scripts"],
-   [78,2,"Other headers"],
-   [90,2,"Dependencies"],
-   [104,2,"Ran here"],
-   [114,2,"Choosing"],
-   [128,2,"Quality gate"]
+   [18,2,"Build a strict policy"],
+   [50,2,"Enforce, and report-only to debug"],
+   [75,2,"Third-party scripts"],
+   [88,2,"Other headers"],
+   [100,2,"Dependencies"],
+   [114,2,"Ran here"],
+   [124,2,"Choosing"],
+   [138,2,"Quality gate"]
   ]},
   {"file":
    "edge-caching.md",
