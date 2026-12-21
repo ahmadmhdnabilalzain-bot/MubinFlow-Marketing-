@@ -36,7 +36,8 @@ export type Ending =
 /** One shot inside a clip. Camera words are checked against the
  * vocabulary; an unknown word is refused, never passed on. */
 export type Shot = {
-  size: string; angle?: string; move?: string; speed?: string;
+  size: string; angle?: string; move?: string;
+  speed?: string | undefined;
   /** Who or what is in frame, with the stable tags to repeat. */
   subject: string; action: string; place?: string; light?: string;
   /** A reaction or insert counts half a beat in the load score. */

@@ -1,7 +1,7 @@
 import { afterEach, describe, expect, it } from "vitest";
 import { pixelRatio } from "../src/mount";
 
-const g = globalThis as { devicePixelRatio?: number };
+const g = globalThis as { devicePixelRatio?: number | undefined };
 const real = g.devicePixelRatio;
 afterEach(() => { g.devicePixelRatio = real; });
 

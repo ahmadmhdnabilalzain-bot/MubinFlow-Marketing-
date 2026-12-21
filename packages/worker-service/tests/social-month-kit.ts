@@ -7,8 +7,9 @@ import { memoryRecords } from "../src/records";
 import { queuedMessages } from "../src/client-messages";
 import type { JobPorts } from "../src/types";
 import type { Best, Mix } from "../src/social-calendar";
+import type { Kept } from "../src/social-order-ctx";
 import type {
-  ClientAct, SocialFacts, SocialOrderPorts, SocialPiece, SocialRecord,
+  ClientAct, SocialFacts, SocialOrderPorts, SocialPiece,
 } from "../src/social-order-types";
 
 export const T0 = Date.parse("2026-12-21T08:00:00Z");
@@ -117,5 +118,5 @@ export function monthRig(o: Kit) {
     msgs: () => queuedMessages(rec, "demo-bakery"),
     keys: async () => (await queuedMessages(rec, "demo-bakery")).map(
       (x) => x.key.replace("social/o1/", "")),
-    state: () => rec.get<SocialRecord>("social-order", "demo-bakery/o1") };
+    state: () => rec.get<Kept>("social-order", "demo-bakery/o1") };
 }

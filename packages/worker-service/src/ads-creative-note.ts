@@ -7,8 +7,9 @@
 /** What one ad (or one set of ads) has shown so far. Plays are 3-second
  * and 15-second plays; absent when the platform does not give them. */
 export type AdRow = { id: string; spendAed: number; results: number;
-  impressions: number; clicks: number; plays3?: number; plays15?: number;
-  targetCostAed?: number; days: number; credit: boolean;
+  impressions: number; clicks: number; plays3?: number | undefined;
+  plays15?: number | undefined; targetCostAed?: number | undefined;
+  days: number; credit: boolean;
   /** Whether the whole ad set reaches its target cost per result. */
   setMeetsTarget?: boolean; frequencyNew?: number };
 

@@ -3,7 +3,6 @@
 import { describe, expect, it } from "vitest";
 import type { AdScript } from "@payroll/engine/marketing";
 import { at, C, ORDER, own, rig, START } from "./ads-kit";
-// @ts-expect-error the fixtures are a plain .mjs module of the tools
 import { BAD, BAD_SHAPES, GOOD } from
   "../../../tools/lib/ad-script-fixtures.mjs";
 
