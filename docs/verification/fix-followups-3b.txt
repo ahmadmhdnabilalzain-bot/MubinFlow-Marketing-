@@ -1,0 +1,179 @@
+fix-followups-3b: live proof, 2026-12-21
+
+Unit: the open points from the shader and video reviews (brief
+docs/briefs/fix-followups-3b.md), nine items. Every fix has a test that
+failed before the fix and passes after (checked by setting the fixed
+source aside and running the test again). Renders ran in headless
+Chromium with software WebGL2 (SwiftShader, no GPU). No model call, no
+fal call, no spend. Nothing judged by eye (4tr): the checks are numbers.
+
+1. smoothstep with reversed edges
+   Fix: every call with edge0 above edge1 is now 1.-smoothstep(e1,e0,x):
+   158 calls whose edges are number literals, plus 28 calls reversed by
+   construction (r+aa over r-aa, w over w*.4, px over -px, and the
+   like), in 31 files (fx-blur-lens chromatic, shader-library shaders
+   and looks, site-shaders effects and presets).
+   Test: tools/smoothstep-edges.test.mjs (detector tested on its own;
+   then no reversed literal pair anywhere in packages/*/src). Before:
+   1 failed (the repository scan); after: 4 pass.
+   Live: packages/shader-library/live/snap-all.ts rendered, on the base
+   commit and on the change, 32 site-shaders frames (16 presets at 2
+   times, atlas pictures where the effect takes them), 72 library
+   shader frames (36 shaders at 2 times), 502 look frames (251 looks at
+   2 times) and 2 chromatic-aberration frames of fx-blur-lens.
+   live/snap-compare.ts: mean absolute RGB difference of every frame
+   under 0.0001 of 255 (limit 0.5): 608 frames, 0 over, 0 missing.
+   Same picture on SwiftShader; the change is a rewrite, not a look.
+
+2. shader-library live/browser.ts: pixels() and frame()
+   Fix: both draw through withGl(), which gives the WebGL context back
+   (WEBGL_lose_context) when the work is done and when it throws, and
+   dispose the renderer.
+   Test: tests/context.test.ts, "frame helpers give their context
+   back": 6 calls of each leave 0 of 12 contexts open; two calls with
+   an unknown shader throw and still leave 0 open.
+
+3. shader-library runtime: context loss and dispose
+   Fix: marketingMountShader listens for webglcontextlost: stops the
+   loop, shows the CSS gradient, reason "context-lost". The renderer
+   has dispose() (buffer, program, shaders); the mount has dispose()
+   (stop, listeners, GL objects); the React component calls it. The
+   exported look (HTML and React snippets, looks/export.ts) takes its
+   canvas away on loss so the box's own gradient shows, and its
+   clean-up frees the program and buffer.
+   Test, forced loss with WEBGL_lose_context in Chromium: mode
+   "gradient", reason "context-lost", gradient on the canvas, frames
+   stop; dispose() leaves 0 of 4 made objects alive (program, 2
+   shaders, buffer); the exported look's canvas count goes 1 to 0 and
+   the gradient shows. Before the fix 4 of these 5 tests failed (the
+   fifth, the error path, only needs the new dispose); after, 5 pass.
+   Not covered: looks/editor.ts (the editor page) has its own context
+   and was left as it was; it is a tool page, not a mount.
+
+4. ffprobe paths (video-tools)
+   Fix: frameRate, readThumbs (motion-checks.ts), mediaSeconds and
+   hasSound (animatic.ts) and the frame tools' lengthOf (frames.ts)
+   resolve the path to an absolute one before it reaches ffprobe or
+   ffmpeg. hasSound is now exported so it can be tested.
+   Test: tests/dash-path.test.ts, a file named "-dash-....mp4" in the
+   working folder through frameRate, motionChecks, mediaSeconds,
+   hasSound, firstFrame. Before: 5 failed; after: 5 pass.
+   Other packages also hand a path to ffprobe (edit, delivery-profiles,
+   studio, piece-make, finish, mockup-studio): outside this brief's
+   files, not changed; the lead may want the same one-line fix there.
+
+5. Sparks tail (studio particles)
+   Fix: the tail length is now one function (tailOf), and the spark's
+   clamp radius is the larger of 3 x size and the tail plus half the
+   width, so head, tail end and round cap stay inside the safe zone.
+   Drawn tail length is unchanged.
+   Test: tests/families/particles/emitter.test.ts, painted line points
+   (moveTo, lineTo, lineWidth) of every live spark over the loop, clamp
+   on, gravity 3, at size 1, 18 and 120 (120 is the largest). Before:
+   fails at 1 and 18 (the tail leaves the zone when the head is held at
+   the edge and the spark turns back); 120 passes, since its tail is
+   short beside its size. After: all three pass.
+
+6. 4K at 120 fps (scene-sequence)
+   Fix: LIMITS.maxMegapixelsPerSecond 500 to 1000 (3840x2160 at 120 fps
+   is 995). A ceiling stays: a square 3840 at 120 fps (1769) is still
+   refused, and the 3600-frame limit still refuses a 45 s clip.
+   Test: tests/limits.test.ts: 3840x2160 at 120 fps for 10 s accepted
+   (1200 frames); square 3840 refused; 45 s at 4K 120 refused for its
+   frames. Before: 2 failed; after: 21 pass.
+   Live: live/run-4k120.ts, 2 s, 2 shots with a 0.5 s fade, real look
+   renderer. ffprobe -count_frames: h264 3840x2160, 120/1, 240 frames,
+   2 s, 1779075 bytes, sha256
+   35d55b7ed812332bdd56d45c143d44855e92e0ec9a6a07c53667a6411173ec4b.
+   Render time (draw 240 frames in software WebGL, join, encode): 201 s
+   on this machine. A 10 s clip is 5 x that, about 17 minutes.
+   live/run.ts's refusal sample moved from 3840 at 120 fps (now
+   accepted) to a square 3840 at 120 fps.
+
+7. lottie-out against the official schema
+   Fix: packages/lottie-kit/vendor/lottie-spec holds the official
+   Lottie specification JSON schema, version 1.0, unchanged (sha256
+   533f9290fd64856ca65b19f14155c485e76aa0e04eea6d8bb3e69b3509ad4c1b,
+   from npm @lottie-animation-community/lottie-specs 0.3.2), with its
+   MIT notice (COPYING) and a README. It is named lottie.schema.jsonc
+   because its long text lines cannot be wrapped to 80 columns without
+   changing the file. src/spec.ts compiles it with Ajv (draft 2020-12;
+   ajv 8.20.0 added to the package and the lock file) and says each
+   problem in words ("w must be an integer", "layers[0] has no \"ks\"").
+   src/write.ts: writeLottie() runs our own validator and the schema
+   and, on any problem, throws LottieRefused with the reasons and
+   writes nothing. live/run.ts writes through it.
+   Test: tests/spec.test.ts, 9 tests: loader and tick pass; missing
+   field, wrong type, a layer missing its transform, and a fractional
+   width (passes our validator, fails the schema) are named in words;
+   a refused file is not written. Before: file did not load; after: 46
+   pass in the package.
+   Live: live/run.ts wrote loader (1813 bytes), tick (1637) and word
+   (14928) through writeLottie: all three pass our checks and the
+   official schema; same sizes as the earlier run (cm-vb-lottie-out).
+   Only the schema was vendored; the package's JS validator was not.
+
+8. mountAudio over 30 lines
+   Fix: 105 lines split into makeButton, makeDuck, makePlay, startBed,
+   makeNodes, openAudio, makeToggle, setupOf, handleOf and a 25-line
+   mountAudio, over one state object. Behaviour unchanged.
+   Test: tests/web-b-audio-size.test.ts (no top-level function in the
+   audio entry past 30 lines); before 2 failed, after 2 pass. The 28
+   existing audio tests stay green.
+
+9. sdf-solids budgetSize and hero3d basisPath
+   Read: docs/verification/cap-sdf-solids.txt ("pixels 600780 (cap
+   600000)": rounding up took the phone canvas over the budget; the
+   test allowed 1 % over) and cm-b-ktx2.txt ("hero3d.ts does not yet
+   pass basisPath to buildScene").
+   budgetSize fix: rounds to nearest, and rounds down when nearest
+   would pass PHONE_PIXELS. 390x844 at ratio 3 is now 526x1139 =
+   599114. Test: solids.test.ts, no 1 % allowance, 32 screen and ratio
+   pairs all at or under the cap, and a canvas inside the budget keeps
+   its old rounding. Before: 2 failed; after: 11 pass. Live (390x844 at
+   3, ratio cap 1.5, sphere, real renderer): canvas 526x1139, 599114
+   pixels, 96598 covered.
+   hero3d fix: HeroOptions takes basisPath and fallbackUrl and passes
+   them to buildScene. Test: tests/hero3d-ktx2.test.ts (given: reach
+   the scene; not given: {} as before). Before: 2 failed; after: 2 pass.
+   Not changed: packages/env-scenes has its own budgetSize with the
+   same shape (src/budget.ts); outside this brief's files.
+
+Package test counts (vitest run, whole package, after):
+  lottie-kit      5 files, 46 passed
+  sdf-solids      4 files, 42 passed
+  scene-sequence  5 files, 49 passed
+  video-tools     12 files, 61 passed, 15 skipped (the face, job, sync
+                  and track tests wait for Python and vision tools this
+                  runner lacks; none of them is from this work)
+  fx-blur-lens    3 files, 47 passed
+  site-shaders    9 files, 197 passed (see "Regenerated" below)
+  shader-library  8 files, 370 passed
+  studio          1152 passed, 632 skipped, 1 failed: tests/families.test.
+                  ts "are the twelve folders" expects 12 family folders
+                  and finds more. It fails the same way with this
+                  change set aside, so it is not from this work.
+  site-runtime    55 files, 601 passed, 2 skipped
+  tools           tools/smoothstep-edges.test.mjs, 4 passed
+  Dependants, run to see nothing pinned a hash: site-editor 57, shader-
+  extra 46, library-mcp 76, cursor-library 141, all passed.
+  tsc --noEmit (and the node config where there is one) is clean in all
+  nine packages touched. node tools/check-lines.mjs: ok.
+
+Regenerated (a consequence of item 1, not a change of picture): the
+demo pages of site-shaders embed the GLSL, and a test pins that they
+match the source; so `node --import tsx tools/effects-demos.mjs
+--no-stills` rewrote the 32 pages in packages/site-shaders/demo (the
+stills are the same pictures and were left). The same package pins a
+hash of each preset's exported HTML (export-frameworks.test.ts); 17
+pins moved, with a comment saying why. Before this, 17 tests of
+site-shaders failed on the changed GLSL; after, none.
+
+Not done, for the lead:
+ - The built editor and old lab outputs that embed copies of the
+   reversed form (for example lab/w-gap-shaders/editor.html, lab/
+   cap-layoutsys) are generated or past runs; not touched.
+ - Other ffprobe callers outside video-tools (item 4) and the same
+   budgetSize in env-scenes (item 9), named above.
+ - looks/editor.ts has no context-loss handler (item 3).
+Spend: USD 0.00.
