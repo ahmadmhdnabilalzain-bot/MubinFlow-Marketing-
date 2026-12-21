@@ -128,6 +128,8 @@ export type Send = {
   form?: Record<string, string | number | boolean>;
   /** Raw bytes and their content type, for an upload. */
   bytes?: { data: Uint8Array; type: string };
+  /** A file on disk sent as the body, in pieces, with its type. */
+  file?: { path: string; size: number; type: string };
   /** Another host (an upload host) and the word before the token. */
   host?: string; scheme?: "Bearer" | "OAuth";
   /** A whole address, for an upload host (its path is checked by the
@@ -155,14 +157,15 @@ export async function send(ctx: MetaCtx, w: Who, token: string, c: Send,
   const form = c.form ? new URLSearchParams(Object.entries(c.form)
     .map(([k, v]) => [k, String(v)])).toString() : undefined;
   const body = c.bytes?.data ?? (form ? enc(form) : undefined);
-  const type = c.bytes?.type ?? (form ? "application/x-www-form-urlencoded"
-    : undefined);
+  const type = c.bytes?.type ?? c.file?.type ?? (form
+    ? "application/x-www-form-urlencoded" : undefined);
   let res: HttpResponse;
   try {
     if (ctx.slow) await (ctx.o.sleep ?? sleep)(SLOW_GAP_MS);
     res = await ctx.http({ method: c.method, url,
       ...(c.timeoutMs ? { timeoutMs: c.timeoutMs } : {}), maxBytes:
       ctx.o.maxBytes ?? DEFAULT_MAX_BYTES, ...(body ? { body } : {}),
+    ...(c.file ? { file: { path: c.file.path, size: c.file.size } } : {}),
     headers: { ...(token ? { authorization:
       `${c.scheme ?? "Bearer"} ${token}` } : {}),
     accept: "application/json", ...(type ? { "content-type": type } : {}),

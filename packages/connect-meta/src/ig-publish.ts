@@ -9,7 +9,7 @@ import type { MetaCtx } from "./ctx";
 import { isId, send, type Ans, type Json, type Who } from "./graph";
 import { outcomeUnknown, sendOnce, type Steps } from "./ledger";
 import {
-  addressOf, bytesOf, isJpeg, kindOfFile, upTime,
+  addressOf, filmOf, isJpeg, kindOfFile, upTime,
 } from "./media";
 import type { Extra } from "./plan";
 import type { Session } from "./session";
@@ -63,34 +63,39 @@ async function container(c: Cx, name: string, file: string,
   if (kind === undefined) return bad(`the file ${file} is not a picture `
     + "or a film");
   const f = { ...form };
-  let bytes: Uint8Array | undefined;
+  let film: Film | undefined;
   if (kind === "image") {
     const a = await addressOf(c.ctx, c.client, "instagram", "image", file);
     if (!a.ok) return a;
     f.image_url = a.url;
   } else {
-    const b = await bytesOf(c.ctx, c.client, "instagram", "video", file);
+    const b = await filmOf(c.ctx, c.client, "instagram", file);
     if (!b.ok) return b;
-    bytes = b.bytes; f.upload_type = "resumable";
+    film = b; f.upload_type = "resumable";
   }
-  const r = await post(c, `${c.ig}/media`, f);
-  if (!r.ok) return r;
-  const id = idOf(r.json);
-  if (!id) return unsafe();
-  await c.steps.set(name, id);
-  if (bytes) {
-    const u = await upload(c, id, bytes);
-    if (!u.ok) return u;
-  }
-  return marketingOk({ id });
+  try {
+    const r = await post(c, `${c.ig}/media`, f);
+    if (!r.ok) return r;
+    const id = idOf(r.json);
+    if (!id) return unsafe();
+    await c.steps.set(name, id);
+    if (film) {
+      const u = await upload(c, id, film);
+      if (!u.ok) return u;
+    }
+    return marketingOk({ id });
+  } finally { film?.done(); }
 }
 
-async function upload(c: Cx, id: string, bytes: Uint8Array) {
+type Film = { path: string; size: number; done: () => void };
+
+async function upload(c: Cx, id: string, film: Film) {
   const r = await send(c.ctx, c.w, c.token, { method: "POST", path: id,
     url: `https://rupload.facebook.com/ig-api-upload/${c.ctx.version}/${id}`,
     scheme: "OAuth", timeoutMs: upTime(c.ctx), headers: { offset: "0",
-      file_size: String(bytes.length) },
-    bytes: { data: bytes, type: "application/octet-stream" } });
+      file_size: String(film.size) },
+    file: { path: film.path, size: film.size,
+      type: "application/octet-stream" } });
   return r.ok && r.json.success !== true ? marketingRefuse("platform-error",
     "Meta did not confirm the upload") : r;
 }

@@ -31,7 +31,9 @@ const CONNECT_PATH: Record<string, string> = { tiktokads: "tiktok/ads",
   instagramads: "instagram/ads" };
 
 export type Req = { method: "GET" | "POST" | "PUT"; url: string;
-  headers: Record<string, string>; body?: string; bytes?: Uint8Array };
+  headers: Record<string, string>; body?: string; bytes?: Uint8Array;
+  /** A file sent from disk in pieces, with its size. */
+  file?: { path: string; size: number } };
 
 export type ConnectIn = { platform: string; profileId: string;
   redirectUrl: string; areas?: readonly ZernioArea[];

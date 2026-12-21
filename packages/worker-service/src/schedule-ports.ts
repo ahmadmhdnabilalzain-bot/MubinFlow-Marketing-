@@ -6,7 +6,8 @@
 // host hands in. Tests stand in for each door.
 import { createHash } from "node:crypto";
 import {
-  canonPlatform, contentFingerprint, createZernio, fetchHttp, mediaFault,
+  canonPlatform, contentFingerprint, createZernio, diskFile, fetchHttp,
+  mediaFault,
   mediaNeedFault,
   sendsAiLabel, totalOf, zernioPlatform, type MediaFile,
   type CampaignApproval, type CampaignPlan, type Http, type Objective,
@@ -60,7 +61,11 @@ export interface ScheduleDoors {
   /** The bytes of a file of the content order, by its name; null when
    * it cannot be read. Absent: no piece with files can be sent. */
   files?: { read(client: string, order: string, name: string):
-    Promise<Uint8Array | null> };
+    Promise<Uint8Array | null>;
+    /** The local path of the file, so a film is sent from disk in
+     * pieces and never held whole; when given, it is used for a film. */
+    path?(client: string, order: string, name: string):
+    Promise<string | null> };
   http?: Http; now(): string;
 }
 
@@ -80,10 +85,14 @@ async function mediaOf(d: ScheduleDoors, client: string, order: string,
   const media: MediaFile[] = [];
   for (const name of names) {
     const type = TYPES[name.split(".").pop()?.toLowerCase() ?? ""];
-    const bytes = type ? await d.files?.read(client, order, name) : null;
-    if (!type || !bytes) return { media, fault: `${name}: the file is not `
-      + "there or its type is not known" };
-    media.push({ name, contentType: type, bytes });
+    const at = type?.startsWith("video/")
+      ? await d.files?.path?.(client, order, name) : null;
+    const bytes = type && !at ? await d.files?.read(client, order, name)
+      : null;
+    if (!type || !(bytes || at)) return { media, fault: `${name}: the file `
+      + "is not there or its type is not known" };
+    media.push(at ? await diskFile(at, name, type)
+      : { name, contentType: type, bytes: bytes! });
   }
   const f = media.map((m) => mediaFault(platform, m)).find(Boolean)
     ?? mediaNeedFault(platform, media);

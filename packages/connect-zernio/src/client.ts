@@ -1,5 +1,7 @@
 // The seam: one function sends a request. A test scripts it; a live
 // run uses `fetch`. No other place sends anything out of the package.
+import { createReadStream } from "node:fs";
+import { Readable } from "node:stream";
 import { accountsRequest, profileRequest, readAccounts } from "./accounts";
 import { analyticsRequest, readTotals } from "./insights";
 import {
@@ -9,7 +11,7 @@ import {
 } from "./campaign";
 import { setSlotsRequest, type QueueSlot } from "./calendar";
 import {
-  postMediaFault, presignRequest, readPresign, sha256, uploadRequest,
+  postMediaFault, presignRequest, readPresign, shaOf, uploadRequest,
   type MediaFile,
 } from "./media";
 import { creatorInfoRequest, readCreatorInfo } from "./tiktok";
@@ -23,9 +25,13 @@ export type Http = (r: Req) =>
   Promise<{ status: number; body: unknown }>;
 
 export const fetchHttp: Http = async (r) => {
-  const res = await fetch(r.url, { method: r.method, headers: r.headers,
+  const res = await fetch(r.url, { method: r.method,
+    headers: r.file ? { ...r.headers, "content-length": String(r.file.size) }
+      : r.headers,
     redirect: "error", ...(r.body ? { body: r.body } : r.bytes ? { body:
-      r.bytes as unknown as BodyInit } : {}) });
+      r.bytes as unknown as BodyInit } : r.file ? { body: Readable.toWeb(
+      createReadStream(r.file.path)) as unknown as BodyInit,
+    duplex: "half" } : {}) } as RequestInit);
   return { status: res.status, body: await res.json().catch(() => null) };
 };
 
@@ -101,7 +107,7 @@ export function createZernio(o: { apiKey: string; http?: Http }) {
       const u = await http(uploadRequest(pre.uploadUrl, f));
       if (u.status !== 200) throw new Error(`upload failed: ${u.status}`);
       return { publicUrl: pre.publicUrl, key: pre.key,
-        sha256: sha256(f.bytes) };
+        sha256: shaOf(f) };
     },
     async tiktokInfo(accountId: string) {
       const r = await http(creatorInfoRequest(o.apiKey, accountId));

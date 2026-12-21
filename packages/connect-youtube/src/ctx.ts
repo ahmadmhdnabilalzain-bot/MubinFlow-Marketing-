@@ -21,8 +21,13 @@ export type YtOptions = {
   /** What each idempotency key has done; see `ledger.ts`. Memory if
    * unset, which a restart forgets: a host must give a durable one. */
   ledger?: YtLedger;
-  /** Bytes of a file. A film goes up whole in memory. */
-  files?: Pick<MarketingFiles, "read">;
+  /** Bytes of a file; a film is made a local file (`readToFile`, else
+   * `read`) and goes up from disk in pieces. */
+  files?: Pick<MarketingFiles, "read"> & Partial<
+  Pick<MarketingFiles, "readToFile">>;
+  /** The size of one piece of a film, a multiple of 256 KiB; 8 MiB if
+   * unset. */
+  uploadChunkBytes?: number;
   /** Called before any upload; a file that fails is refused. The
    * delivery profiles' unit builds one. */
   check?: FileCheck;
@@ -52,7 +57,9 @@ export type YtOptions = {
  * `youtube.thumbnail`, `youtube.short-thumbnail`). */
 export type FileCheck = (i: {
   client: string; platform: "youtube"; kind: string; profile: string;
-  file: string; bytes: Uint8Array;
+  file: string; bytes?: Uint8Array;
+  /** A film is checked where it lies on disk, never held whole. */
+  path?: string;
 }) => Promise<{ ok: true } | { ok: false; differences: string[] }>;
 
 export type YtCtx = {
