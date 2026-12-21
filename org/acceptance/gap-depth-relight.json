@@ -16,8 +16,7 @@
   "visual": true,
   "review": "lead 2026-12-21: re-ran checks; merged; not judged (4tr)",
   "gaps": [
-    "no door trace (only a model run through the door files one)",
-    "webgl-budget ban: no off-screen pause or pixel-ratio cap"
+    "no door trace (only a model run through the door files one)"
   ],
   "status": "reopened",
   "reason": "reopened 2026-12-21: see gaps",
