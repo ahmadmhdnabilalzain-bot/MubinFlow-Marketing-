@@ -1,8 +1,11 @@
 // Each step is shown only the tools it needs (cost, LEDGER 4kg). The
 // table is `src/tool-rules.ts`; these tests fail when it drops a tool
-// a gate needs, when a schema or a step grows past its ceiling, or
+// a gate needs, when a schema grows past its ceiling (a step's bytes are
+// monitored, never a stop), or
 // when the compact form of a schema means something else.
-import { readFileSync, readdirSync } from "node:fs";
+import {
+  mkdirSync, readFileSync, readdirSync, writeFileSync,
+} from "node:fs";
 import path from "node:path";
 import { describe, expect, it } from "vitest";
 import { MARKETING_AGENTS, MARKETING_TOOLS } from "@payroll/contract";
@@ -26,6 +29,7 @@ const MAKER_CEILING = 56_000;
 // Every other step: a review, a sign-off, a release, a consult, a
 // meeting. The widest is a review by the web developer: 32 KB.
 const OTHER_CEILING = 33_000;
+const MONITOR = path.join(ROOT, "org", "monitor", "tool-bytes.json");
 
 type Art = { id: string; producer: string };
 const AGENT_IDS: string[] = MARKETING_AGENTS.map((a) => a.id);
@@ -172,19 +176,59 @@ describe("the ceilings", () => {
       expect(JSON.stringify(t).length, t.name).toBeLessThan(SINGLE_CEILING);
     }
   });
-  it("hold for every step of every real pair", { timeout: 120_000 }, () => {
-    for (const k of STEP_KINDS) {
-      let widest = 0;
-      for (const agent of AGENTS) for (const a of ARTS) {
-        const maker = k === "start" || k === "submit";
-        if (maker && a.producer !== agent) continue;
-        const n = bytes(agent, names(agent, a.id, k));
-        widest = Math.max(widest, n);
-        const cap = maker ? MAKER_CEILING : OTHER_CEILING;
-        expect(n, `${agent} ${a.id} ${k}`).toBeLessThan(cap);
+  // Owner rule: an internal size ceiling is measured and monitored, it
+  // never stops work midway. Every real pair's bytes are filed in
+  // org/monitor/tool-bytes.json; a pair over its ceiling is a warning.
+  it("are monitored for every step of every real pair",
+    { timeout: 120_000 }, () => {
+      // pairs that share a tool set share their bytes: one row each,
+      // with the count and the first artifact; a pair at 90% of its
+      // ceiling or more is also named in `near`
+      const groups = new Map<string, [string, string, number, number,
+        string]>();
+      const near: string[][] = [];
+      for (const k of STEP_KINDS) {
+        let widest = 0;
+        for (const agent of AGENTS) for (const a of ARTS) {
+          const maker = k === "start" || k === "submit";
+          if (maker && a.producer !== agent) continue;
+          const n = bytes(agent, names(agent, a.id, k));
+          widest = Math.max(widest, n);
+          const cap = maker ? MAKER_CEILING : OTHER_CEILING;
+          const key = `${agent}|${k}|${n}`;
+          const g = groups.get(key);
+          if (g) g[3] += 1;
+          else groups.set(key, [agent, k, n, 1, a.id]);
+          if (n >= cap * 0.9) near.push([agent, a.id, k, String(n)]);
+          if (n >= cap) {
+            console.warn(`WARNING tool bytes ${agent} ${a.id} ${k}: ${n} `
+              + `is over its ceiling ${cap}`);
+          }
+        }
+        expect(widest).toBeGreaterThan(0);
       }
-      expect(widest).toBeGreaterThan(0);
+      mkdirSync(path.dirname(MONITOR), { recursive: true });
+      writeFileSync(MONITOR, `{\n"date": "${new Date().toISOString()
+        .slice(0, 10)}",\n"makerCeiling": ${MAKER_CEILING},\n`
+        + `"otherCeiling": ${OTHER_CEILING},\n"columns": ["agent", `
+        + `"step", "bytes", "pairs", "first artifact"],\n"rows": [\n${
+          [...groups.values()].map((r) => JSON.stringify(r)).join(",\n")
+        }\n],\n"near": [\n${near.map((r) => JSON.stringify(r))
+          .join(",\n")}\n]\n}\n`);
+    });
+  it("files its measurements, well formed", () => {
+    const m = JSON.parse(readFileSync(MONITOR, "utf8"));
+    expect(m.date).toMatch(/^\d{4}-\d{2}-\d{2}$/);
+    expect(m.makerCeiling).toBe(MAKER_CEILING);
+    expect(m.rows.length).toBeGreaterThan(0);
+    for (const [agent, step, n, pairs, art] of m.rows) {
+      expect(AGENTS).toContain(agent);
+      expect(STEP_KINDS).toContain(step);
+      expect(typeof art).toBe("string");
+      expect(Number.isInteger(n) && n > 0).toBe(true);
+      expect(Number.isInteger(pairs) && pairs > 0).toBe(true);
     }
+    expect(Array.isArray(m.near)).toBe(true);
   });
   it("leave the whole list far above any step", () => {
     const all = bytes("creative-director", Object.keys(RULES));

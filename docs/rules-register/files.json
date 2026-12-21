@@ -30375,6 +30375,37 @@
    ]
   },
   {
+   "id": "packages/marketing/src/marketing/services/toolhost-doc-hash.ts",
+   "rules": 1,
+   "kinds": "all",
+   "words": [
+    "* for-review submit must follow is a check of this exact ",
+    "document). */"
+   ],
+   "check": "review",
+   "reasonKey": "guidance",
+   "reason": [
+    "guidance to an agent: the door hands it over (tested), and ",
+    "whether the work obeys it is judged by the reviewers"
+   ]
+  },
+  {
+   "id": [
+    "packages/marketing/src/marketing/services/toolhost-docs-",
+    "patch.ts"
+   ],
+   "rules": 1,
+   "kinds": "all",
+   "words": [
+    "/** Sets one path in a copy of `root`; the parent must ",
+    "exist. */"
+   ],
+   "check": "code",
+   "evidence": [
+    "packages/marketing/tests/marketing/services/doc-patch.test.ts"
+   ]
+  },
+  {
    "id": [
     "packages/marketing/src/marketing/services/toolhost-docs-",
     "read.ts"

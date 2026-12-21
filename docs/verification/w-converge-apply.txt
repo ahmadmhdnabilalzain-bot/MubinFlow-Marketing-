@@ -79,3 +79,15 @@ NOT DONE
 - The live paid run (the lead's).
 - The independent review worker (the lead assigns it).
 - MAKER_CEILING (see BLOCKER).
+
+OWNER OVERRIDE APPLIED (lead): size ceilings are monitored, not stops.
+tool-subsets.test.ts now records every real pair's tool bytes in
+org/monitor/tool-bytes.json (one row per agent, step and byte count,
+with the pair count; pairs at 90% of a ceiling or more are named in
+`near`), warns on any pair over its ceiling (seen with
+--reporter=verbose) and passes; a second test checks the file is
+well formed. Pairs over a ceiling now include web-developer
+landing-page-build submit (56739) and the review ceiling (33116).
+artifact_patch stays on submit steps; site_survey is unchanged.
+The 1320 agent-file cap is a hard assertion in build-agents.test.mjs
+(raised from 1310; account-manager is 1315).
