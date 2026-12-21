@@ -144,6 +144,22 @@ describe("the run", () => {
     expect(events.find((e) => e.kind === "end")).toMatchObject({
       cacheReadTokens: 900, cacheWriteTokens: 40 });
   });
+  it("finishes a run whose session usage carries cacheWriteTokens",
+    async () => {
+      const usage = { inputTokens: 10, outputTokens: 5, cachedTokens: 900,
+        cacheWriteTokens: 40 };
+      const { runner, events } = make(scripted(async () => ({ usage,
+        cacheWriteTokens: 40 })));
+      const r = await runner.run(TASK.client, { task: TASK,
+        tools: fakeHost().host });
+      expect(r.ok && r.run).toMatchObject({ state: "done",
+        usage: { inputTokens: 10, outputTokens: 5, cachedTokens: 900 } });
+      expect(r.ok && Object.keys(r.run.usage)).not.toContain(
+        "cacheWriteTokens");
+      // the figure is not lost: the end event still holds it
+      expect(events.find((e) => e.kind === "end")).toMatchObject({
+        cacheWriteTokens: 40, usage: { cacheWriteTokens: 40 } });
+    });
   it("sends the same system prompt and tool list on every run of a step",
     async () => {
       const s = scripted(async () => undefined);
