@@ -20,8 +20,9 @@
 //   node tools/visual-flow.mjs reintake <order.json> --intake <signed>
 //     (LEDGER 4pr: the client changed the list after confirming; only
 //     before any step is recorded; the old intake is kept superseded)
-//   node tools/visual-flow.mjs screens <order.json> --dir <folder>
-//     (files the folder's product screens as intake uploads; no call)
+//   node tools/visual-flow.mjs screens <order.json> --assets <assets.json>
+//     (records the product screens on the order as screenAssets; never
+//     writes the signed intake; no call)
 //   node tools/visual-flow.mjs ask <order.json> --question <q.json>
 //     (an agent's question for the client: {question, why, options?,
 //     blocking, needs, by}; one bilingual message is queued; a blocking

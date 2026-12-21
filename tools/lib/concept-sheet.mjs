@@ -12,6 +12,7 @@ import { CARD_ART, CARD_GATES } from './gate-rules-card.mjs';
 import { gateLines } from './gate-rules.mjs';
 import { slotLines, slotTable } from './concept-slots.mjs';
 import { intakeOf } from './order-context.mjs';
+import { screenAssetsOf } from './preview-screens.mjs';
 import { liveOnlyFaults } from './live-only.mjs';
 import { rivalsOf } from './concept-rivals.mjs';
 import { brandKept } from './brand-source.mjs';
@@ -108,9 +109,10 @@ export function assetLines(order) {
     String(u.name)))];
   const mark = /wordmark|logo|favicon|app-icon/i;
   const marks = names.filter((n) => mark.test(n));
-  const shots = names.filter((n) => /\.(png|jpe?g|webp)$/i.test(n)
-    && !mark.test(n)).map((n) => n.replace(/\.\w+$/, '')
-    .replace(/[-_]+/g, ' '));
+  const words = (n) => n.replace(/[-_]+/g, ' ');
+  const shots = [...new Set([...names.filter((n) => /\.(png|jpe?g|webp)$/i
+    .test(n) && !mark.test(n)).map((n) => words(n.replace(/\.\w+$/, ''))),
+  ...screenAssetsOf(order).map((a) => words(a.id))])];
   return [marks.length ? `Brand marks on file: ${marks.length} (wordmark `
     + 'in ink and paper, icons); code places them, never draw one.'
     : 'No logo on file.',

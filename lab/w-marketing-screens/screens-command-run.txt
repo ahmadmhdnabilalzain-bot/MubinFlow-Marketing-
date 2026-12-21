@@ -1,0 +1,28 @@
+Live run of 'screens' on a temporary copy of the site order.
+497045f053d03d7a
+-- first run
+SCREENS 8: marketing-content-calendar, marketing-concepts, marketing-dashboard, 
+marketing-dashboard-ar, marketing-order-timeline, marketing-order-timeline-ar, m
+arketing-approvals, marketing-results
+exit 0
+6eecd3ead7159c0f
+384
+-- second run
+SCREENS unchanged: all are already on the order
+exit 0
+6eecd3ead7159c0f
+384
+-- a product that is not live
+REFUSED screens: x: MubinFlow - HR is not a live product of the order (MubinFlow
+ - Insurance Brokers, MubinFlow - Marketing)
+exit 1
+-- card sheet, real assets
+Brand marks on file: 5 (wordmark in ink and paper, icons); code places them, nev
+er draw one.
+Real product screens on file (16): broker home; broker insurance; client claims;
+ client cover; client home; company fleet; company medical; company overview; ma
+rketing content calendar; marketing concepts; marketing dashboard; marketing das
+hboard ar; marketing order timeline; marketing order timeline ar; marketing appr
+ovals; marketing results. A first screen may show them; never draw a screen.
+-- signed intake after
+497045f053d03d7a

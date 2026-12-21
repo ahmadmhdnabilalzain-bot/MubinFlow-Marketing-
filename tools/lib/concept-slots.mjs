@@ -11,7 +11,7 @@ import { suiteRecordOf } from './visual-flow-council.mjs';
 const list = (v) => (Array.isArray(v) ? v : []);
 const esc = (s) => s.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
 const shortOf = (p) => String(p).replace(/^.*? - /, '').trim();
-const STATUS = { live: 'Live', next: 'Next', coming: 'Coming soon' };
+export const STATUS = { live: 'Live', next: 'Next', coming: 'Coming soon' };
 
 /** The labels of the brief's actions, from the order's own record
  * (`order.actions`), else from the amendments that name one; else the
