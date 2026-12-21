@@ -83,7 +83,8 @@ box-shadow:0 0 0 1px var(--mf-rule),var(--mf-shadow-2),var(--mf-hl);}
 .mfe-ask-box input{flex:1;min-inline-size:0;min-block-size:var(--mf-target);
 border:0;background:none;color:inherit;font:inherit;padding-inline:16px;
 outline:0;}
-.mfe-ask-box button{flex:none;max-inline-size:45%;min-block-size:var(--mf-target);border:0;
+.mfe-ask-box button{flex:none;max-inline-size:45%;
+min-block-size:var(--mf-target);border:0;
 border-radius:99px;padding-inline:20px;background:var(--mf-accent);
 color:var(--mf-on-accent);font:inherit;font-weight:700;cursor:pointer;}
 .mfe-ask-box button:focus-visible,.mfe-ask-chips button:focus-visible{
