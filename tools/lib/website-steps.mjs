@@ -22,6 +22,8 @@ import { passThrough } from './owner-through.mjs';
 import { ARABIC_GATE, approveHeadlines, arabicHeadlineProblems, pickOf }
   from './arabic-headlines.mjs';
 import { conceptOf } from './website-makers.mjs';
+import { onCardPath } from './card-path.mjs';
+import { fillCardPictures } from './card-concept-pictures.mjs';
 
 export const BOUND = ['floor-guidelines', 'website-concept-pictures',
   'website-visuals', 'website-design', 'website-motion', 'website-build'];
@@ -107,6 +109,10 @@ export async function runBound(step, ctx) {
   const at = stateOf(order).step;
   if (at !== step) return fail('failed',
     `${step} is out of sequence: the order stands at ${at}`);
+  // never a second paid picture: the card's own is filed (4yg)
+  if (step === 'website-concept-pictures' && onCardPath(order)) {
+    return fillCardPictures(file);
+  }
   const held = await arabicHold(step, file, makers[ARABIC_GATE],
     jobNumber);
   if (held) return held;

@@ -67,7 +67,6 @@ function aheadOf(order, step) {
   return order.motion?.motion === 'static'
     ? out.filter((s) => s !== 'website-motion') : out;
 }
-}
 const sequenceOf = (order) => (onCardPath(order) ? CARD_SEQUENCE
   : SEQUENCE);
 const PICTURES = ['website-concept-pictures', 'website-visuals',

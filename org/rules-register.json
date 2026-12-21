@@ -28570,6 +28570,25 @@
    "kinds": "all"
   },
   {
+   "id": "L-4yq",
+   "source": {
+    "ledger": "4yq",
+    "file": "LEDGER.md"
+   },
+   "words": [
+    "\"Allow this one review\""
+   ],
+   "applies": [
+    "flow"
+   ],
+   "check": "code",
+   "evidence": [
+    "tools/review-lift.test.mjs",
+    "tools/cards-expand.test.mjs"
+   ],
+   "kinds": "all"
+  },
+  {
    "id": "am-1",
    "source": {
     "ledger": "4pt",

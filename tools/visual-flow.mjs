@@ -101,7 +101,7 @@ import { trailProblems } from './lib/approval-gate.mjs';
 import { approveCommand } from './lib/approve-command.mjs';
 import { onCardPath } from './lib/card-path.mjs';
 import { countsOf } from './lib/concept-expand.mjs';
-import {
+import { benchOfFive,
   cardDesignFaults, conceptSetFaults, withCardPick,
 } from './lib/concept-set.mjs';
 import { cardsExpandCommand } from './lib/cards-expand-command.mjs';
@@ -185,7 +185,8 @@ export function refusals(order, rec, doc, needs, producer, row) {
     r.artifact !== rec.artifact);
   const out = [...gateProblems(rec, { orderVersion: order.orderVersion,
     businessRead: order.businessRead, agents,
-    businessVersion: order.businessRead?.version }),
+    businessVersion: order.businessRead?.version,
+    cardPicked: Boolean(order.ownerPick?.card) }),
   ...judgementProblems(approves(rec, doc) ? { ...rec, judgement: true } : rec,
     readText),
   ...sectorReadyProblems(order), ...payHolds(order, rec.artifact),
@@ -225,7 +226,7 @@ export function refusals(order, rec, doc, needs, producer, row) {
       suite: suiteRecordOf(order) }),
     ...citeProblems(doc?.body, order.signed),
     ...conceptReviewProblems(doc?.body, order.job));
-    if (order.job === 'agency-only' && !ownerJudges(order)) {
+    if (order.job === 'agency-only' && benchOfFive(order)) {
       out.push(...benchProblems(doc?.body?.conceptReview?.bench, readText));
     }
   }

@@ -4,6 +4,7 @@
 // card pick is the order's pick: it is recorded once, never asked again.
 // The contract's twin is `marketing-concept-set.ts`.
 import { keepShown } from './option-keep.mjs';
+import { ownerJudges } from './judge-by.mjs';
 
 export const CONCEPT_COUNT = 5;
 const PICTURES = 'website-concept-pictures';
@@ -11,7 +12,17 @@ const list = (v) => (Array.isArray(v) ? v : []);
 
 export const cardPickOf = (order) => order?.ownerPick?.card;
 
-export const pickedIdOf = (order) => cardPickOf(order)?.id ?? null;
+/** The one reader of the pick. A card order stores it as the card pick
+ * (`ownerPick.card`); an app order filed before that form holds only
+ * `picks`, read here as the older form. */
+export const pickedIdOf = (order) => cardPickOf(order)?.id
+  ?? (order?.conceptPath === 'cards'
+    ? list(order.picks).at(-1)?.pick ?? null : null);
+
+/** Whether a bench of five is judged: never on our own site's owner
+ * path, never for a picked card, which is one concept. */
+export const benchOfFive = (order) => !ownerJudges(order)
+  && !cardPickOf(order);
 
 /** How many approved concepts the order's documents hold. */
 export const approvedCount = (order) => (pickedIdOf(order)
@@ -29,7 +40,7 @@ function asPick(order) {
 /** The order with its card pick on file as `picks`; as it was when it
  * has no card or a pick is already there. */
 export function withCardPick(order) {
-  if (!pickedIdOf(order) || list(order.picks).length > 0) return order;
+  if (!cardPickOf(order) || list(order.picks).length > 0) return order;
   const p = asPick(order);
   return keepShown({ ...order, picks: [p] }, PICTURES, p.order, p.pick,
     p.at);

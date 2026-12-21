@@ -17,28 +17,11 @@ export async function packDoc() {
   return kit.joinParts((({ _from, ...d }) => d)(read(FIXTURE)));
 }
 
-/** The pictures document: the pack's five, or cut to `concept`. */
-export async function picturesDoc(concept) {
+/** The pictures document of five: the pack's own, nothing picked. */
+export async function picturesDoc() {
   const doc = await packDoc();
-  const b = doc.body;
-  if (!concept) {
-    delete b.clientPick;
-    delete b.shortlist;
-    return doc;
-  }
-  const from = b.concepts[0].id;
-  const mine = (rows) => rows.filter((r) => r.concept === from)
-    .map((r) => ({ ...r, concept: concept.id }));
-  b.concepts = [{ id: concept.id, centralIdea: concept.centralIdea,
-    headline: concept.headline, layout: concept.layout,
-    palette: concept.palette, ...(concept.logo
-      ? { logo: concept.logo } : {}) }];
-  for (const k of ['pictures', 'promptReview', 'ranking']) b[k] = mine(b[k]);
-  b.ranking[0] = { ...b.ranking[0], rank: 1, bar: 'premium' };
-  b.choice.winner = concept.id;
-  delete b.clientPick;
-  delete b.shortlist;
-  b.cardPick = { id: concept.id };
+  delete doc.body.clientPick;
+  delete doc.body.shortlist;
   return doc;
 }
 

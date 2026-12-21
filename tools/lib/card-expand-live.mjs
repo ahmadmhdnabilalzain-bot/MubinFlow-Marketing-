@@ -13,7 +13,12 @@ export async function expandViaFlow({ pick, file, jobNumber }, flow) {
   if (!flow) return { ok: false, code: 'not-connected',
     message: 'website-concept: no flow is joined to write the card out' };
   const order = readOrder(file);
-  if (order.ownerPick?.card?.id !== pick) {
+  const had = order.ownerPick?.card?.id;
+  if (had && had !== pick) {
+    return { ok: false, code: 'failed', message: `website-concept: ${had} `
+      + 'is already picked; no other concept is written' };
+  }
+  if (!had) {
     const ownerPick = cardPickRecord(file, { ids: [pick],
       words: CLIENT_WORDS, fixes: {} }, order.client,
     new Date().toISOString());
