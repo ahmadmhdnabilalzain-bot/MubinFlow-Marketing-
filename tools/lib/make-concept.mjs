@@ -11,6 +11,7 @@ import {
   citeProblems, conceptLoopProblems, conceptProblems,
   conceptReviewProblems, WRITTEN_MIN,
 } from './step-loop.mjs';
+import { ownerJudges } from './judge-by.mjs';
 import { benchProblems } from './concept-bench.mjs';
 import { readText } from './read-text.mjs';
 import { orderContext } from './order-context.mjs';
@@ -114,7 +115,8 @@ export function docProblems(body, order, suite) {
     ...conceptReviewProblems(body, order.job, true),
     ...signedProblems(body, order, suite), ...designProblems(approved),
     ...conceptCopyProblems(body, order.job),
-    ...benchProblems(body?.conceptReview?.bench, readText)];
+    ...(ownerJudges(order) ? []
+      : benchProblems(body?.conceptReview?.bench, readText))];
 }
 
 /** am-16: where exact product names and statuses come from. */
@@ -240,6 +242,7 @@ export function reviewTask(body, record, brand, tail = '', context = '',
 export function makerShared(shared, order, kept, extra, bench0, screens,
   distinct0, directions = '') {
   return `${shared}\n\n${orderContext(order)}\n\n${conceptShared(kept,
-    extra, reviewOf(bench0, distinct0), brandHeader(order), screens,
+    extra, ownerJudges(order) ? reviewOf() : reviewOf(bench0, distinct0),
+    brandHeader(order), screens,
     directions)}`;
 }

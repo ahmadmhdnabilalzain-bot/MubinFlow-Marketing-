@@ -116,6 +116,7 @@ import { holdProblems } from './lib/order-holds.mjs';
 import { payHolds } from './lib/pay-first.mjs';
 import { spendCommand } from './lib/spend-rule.mjs';
 import { standInCommand } from './lib/stand-in-command.mjs';
+import { ownerJudges } from './lib/judge-by.mjs';
 import { ownerAnswerCommand } from './lib/owner-answer-command.mjs';
 import {
   logo, motion, pick,
@@ -201,7 +202,7 @@ export function refusals(order, rec, doc, needs, producer, row) {
       suite: suiteRecordOf(order) }),
     ...citeProblems(doc?.body, order.signed),
     ...conceptReviewProblems(doc?.body, order.job));
-    if (order.job === 'agency-only') {
+    if (order.job === 'agency-only' && !ownerJudges(order)) {
       out.push(...benchProblems(doc?.body?.conceptReview?.bench, readText));
     }
   }

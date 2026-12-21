@@ -9,6 +9,7 @@ import { suiteRecordOf } from './visual-flow-council.mjs';
 import { changeListFaults, changeListProblems } from './change-list.mjs';
 import { intakeOf } from './order-context.mjs';
 import { conceptAmbitionFaults } from './ambition-gate.mjs';
+import { ownerJudges } from './judge-by.mjs';
 import { distinctProblems } from './concept-distinct.mjs';
 import { clientNoveltyFaults } from './client-novelty-gate.mjs';
 import { judgeProblems } from './concept-distinct-judge.mjs';
@@ -33,6 +34,7 @@ export function conceptDistinctFaults(order, body, read = readText) {
     ...clientNoveltyFaults(order, approved),
     ...moreSetDocProblems(order, body), ...adjustDocProblems(order, body)];
   // the judge rates the five only once their fields say they differ
+  if (ownerJudges(order)) return fields;
   return fields.length > 0 ? fields : judgeProblems(
     body?.conceptReview?.distinct, read, approved,
     adj.length > 0 ? undefined : conceptFingerprint(approved), adj);

@@ -16,6 +16,7 @@ import {
 import { ourFive, theirFive } from '../concept-bench.mjs';
 import { conceptFingerprint } from './step-loop.mjs';
 import { withUsage } from './usage.mjs';
+import { ownerJudges } from './judge-by.mjs';
 import { conceptGateFaults } from './concept-gates.mjs';
 import { elementNote } from './concept-elements.mjs';
 import { distinctProblems } from './concept-distinct.mjs';
@@ -154,7 +155,8 @@ async function judge(w, order, base, deps, c) {
   const body = c.doc.record.body;
   let bad = conceptGateFaults(w.m, order, body, c.kept);
   // the judge is paid for only once every other gate stands
-  if (bad.length > 0 && bad.every((f) => JUDGE_FILE.test(f))) {
+  if (!ownerJudges(order) && bad.length > 0
+    && bad.every((f) => JUDGE_FILE.test(f))) {
     await distinctJudge(base.job, order, body, deps, c.distinctAbs);
     bad = conceptGateFaults(w.m, order, body, c.kept);
   }
@@ -257,7 +259,8 @@ export async function makeConcept(w, fileName, order, life, base, deps,
   c.kept = [...five, ...set.spare];
   c.extra = set.extra;
   order.barTest = barRecordOf(wire, cfg);
-  const bn = await bench(base.job, five, deps, c.benchAbs, order);
+  const bn = ownerJudges(order) ? { costUsd: 0 }
+    : await bench(base.job, five, deps, c.benchAbs, order);
   if (bn.beaten) return refuse([`make-bench: the five are beaten by the `
     + `owner's five (${bn.totals.ours} to ${bn.totals.theirs}); nothing `
     + 'is written']);
