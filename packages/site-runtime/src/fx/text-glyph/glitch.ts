@@ -36,9 +36,16 @@ function layer(el: HTMLElement, text: string, colour: string, i: number) {
   return l;
 }
 
+// The words of the line, without the layers an earlier call added.
+function ownText(el: HTMLElement): string {
+  return [...el.childNodes].filter((n) =>
+    !(n instanceof Element && n.classList.contains("tg-layer")))
+    .map((n) => n.textContent ?? "").join("").trim();
+}
+
 export function glitchText(el: HTMLElement, o: GlitchOptions = {}):
   GlitchResult {
-  const text = (el.textContent ?? "").trim();
+  const text = ownText(el);
   const plan = planGlyph(text, "glitch");
   if (!plan.ok) return { reason: plan.reason };
   if (o.reducedMotion) {

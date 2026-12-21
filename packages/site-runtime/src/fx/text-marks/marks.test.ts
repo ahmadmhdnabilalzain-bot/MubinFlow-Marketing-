@@ -231,3 +231,39 @@ describe("contrast of the mark at four palettes", () => {
     expect(contrastRatio([0, 0, 0], [255, 255, 255])).toBeCloseTo(21, 3);
   });
 });
+
+describe("review: a bordered block", () => {
+  const BOXED = EN.replace('margin:0"', 'margin:0;border:12px solid #ccc;'
+    + 'padding:8px;box-sizing:content-box"');
+  it("puts each mark box over its own text, border and all", async () => {
+    const p = await openWith(b, js, BOXED, { width: 1440 });
+    const r = await p.evaluate(() => {
+      const el = document.getElementById("p")!;
+      const TM = (window as never as { TM: { markPhrase: Function;
+        findRange: Function } }).TM;
+      const ph = "launch plan";
+      const want = [...TM.findRange(el, ph).getClientRects()]
+        .map((q: DOMRect) => ({ l: q.left, t: q.top }));
+      const h = TM.markPhrase(el, ph, { animate: false, kind: "underline" });
+      return { want, got: h.boxes.map((x: HTMLElement) => {
+        const q = x.getBoundingClientRect(); return { l: q.left, t: q.top };
+      }) as { l: number; t: number }[] };
+    });
+    expect(r.got.length).toBe(r.want.length);
+    r.got.forEach((g: { l: number }, i: number) =>
+      expect(Math.abs(g.l - r.want[i]!.l))
+      .toBeLessThan(1.5));
+  });
+});
+
+describe("review: word focus on an empty block", () => {
+  it("does not make a NaN position", async () => {
+    const p = await openWith(b, js, '<p id="e"></p>');
+    const at = await p.evaluate(() => {
+      const TM = (window as never as { TM: { trueFocus: Function } }).TM;
+      const f = TM.trueFocus(document.getElementById("e"));
+      const out = f.active(); f.revert(); return out;
+    });
+    expect(at).toBe(0);
+  });
+});

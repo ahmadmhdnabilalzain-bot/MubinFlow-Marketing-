@@ -2,7 +2,7 @@
 // until its turn, then settles on the true one. The last frame is the
 // exact final string. Cursive words never cycle letters: an unsettled
 // word is hidden whole and then shown whole.
-import { cut, seeded, type Cut } from "./units";
+import { cut, finiteOr, seeded, type Cut } from "./units";
 import { run, type Clock, type Run, type RunEnv } from "./clock";
 import { splitGraphemes } from "../../split-text";
 
@@ -47,7 +47,7 @@ export function planScramble(text: string, o: ScrambleOptions = {}): Plan {
     cut: c,
     settle,
     glyphs: splitGraphemes(o.charset ?? DEFAULT_CHARSET),
-    duration: settle.some((t) => t > 0) ? o.duration ?? 1200 : 0,
+    duration: settle.some((t) => t > 0) ? finiteOr(o.duration, 1200) : 0,
   };
 }
 
