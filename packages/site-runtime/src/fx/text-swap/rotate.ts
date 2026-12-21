@@ -77,6 +77,7 @@ export function mountRotator(el: HTMLElement, phrases: string[], env: Env,
   if (phrases.length === 0) return { index: () => 0, next() {}, dispose() {} };
   const clock = o.clock ?? realClock, dwell = o.dwell ?? 2400;
   const flip = env.reducedMotion ? 0 : (o.flip ?? 600), half = flip / 2;
+  const saved = Array.from(el.childNodes);
   const { face, live } = build(el, phrases);
   const f = flipper(face, half, flipSign(o.rtl ?? isRtl(el)));
   let idx = 0, cancel = (): void => {}, dead = false;
@@ -98,6 +99,6 @@ export function mountRotator(el: HTMLElement, phrases: string[], env: Env,
   return {
     index: () => idx,
     next() { cancel(); run(); },
-    dispose() { dead = true; cancel(); el.replaceChildren(); },
+    dispose() { dead = true; cancel(); el.replaceChildren(...saved); },
   };
 }

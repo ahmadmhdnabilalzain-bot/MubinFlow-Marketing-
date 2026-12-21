@@ -88,6 +88,7 @@ export function domTypeSink(el: HTMLElement, text: string): TypeSink {
   const caret = node(doc, "span", "tc-caret");
   const rest = node(doc, "span", "tc-rest");
   rest.style.visibility = "hidden";
+  const saved = Array.from(el.childNodes);
   el.textContent = "";
   el.append(typed, caret, rest);
   rest.textContent = text;
@@ -97,7 +98,7 @@ export function domTypeSink(el: HTMLElement, text: string): TypeSink {
       rest.textContent = r;
     },
     finish(final, hold) {
-      el.textContent = final;
+      el.replaceChildren(...saved);
       if (hold) el.append(node(doc, "span", "tc-caret"));
       if (had === null) el.removeAttribute("aria-label");
       else el.setAttribute("aria-label", had);

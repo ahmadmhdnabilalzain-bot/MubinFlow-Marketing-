@@ -9,7 +9,8 @@ import path from 'node:path';
 import { spawnSync } from 'node:child_process';
 import { register } from 'tsx/esm/api';
 import { parseMounts, plainOf, schemaTools } from './web-mounts.mjs';
-import { bakeMockup } from './web-bake-clip.mjs';
+import { bakeMockup, digest } from './web-bake-clip.mjs';
+import { decodeEntities } from './html-entities.mjs';
 
 const ROOT = path.resolve(path.dirname(new URL(import.meta.url).pathname),
   '..', '..');
@@ -52,7 +53,8 @@ function raster(file, make) {
     'v:0', '-show_entries', 'stream=width,height', '-of', 'json', file]));
   const s = probe.streams[0];
   const k = Math.min(1, 720 / s.width);
-  const w = Math.max(2, Math.round(s.width * k)), h = Math.round(s.height * k);
+  const at = (n) => Math.max(2, Math.round(n * k));
+  const w = at(s.width), h = at(s.height);
   const px = run('ffmpeg', ['-v', 'error', '-i', file, '-vf',
     `scale=${w}:${h}`, '-f', 'rawvideo', '-pix_fmt', 'rgba', '-']);
   return make(w, h, px);
@@ -64,7 +66,7 @@ async function bakeStylise({ props, m, dir, files }) {
     + 'order\'s picture as <img src="..." alt="...">'] };
   const bad = own(img[1], files, 'stylise-picture', 'img src');
   if (bad) return { faults: [bad] };
-  const alt = /\balt="([^"]+)"/i.exec(img[0])?.[1];
+  const alt = decodeEntities(/\balt="([^"]+)"/i.exec(img[0])?.[1] ?? '');
   if (!alt) return { faults: ['stylise-picture: the <img> needs the '
     + 'client\'s own alt text'] };
   const ef = await pk('effects-stylise');
@@ -73,7 +75,7 @@ async function bakeStylise({ props, m, dir, files }) {
   const r = raster(src, fx.marketingFromRgba8);
   const out = ef.stylise(props.effect, r, props.options ?? {});
   const name = `baked/stylise-${sha(props.effect, JSON.stringify(
-    props.options), fs.readFileSync(src).length, r.width)}`;
+    props.options), digest(src), r.width)}`;
   fs.mkdirSync(path.join(dir, 'baked'), { recursive: true });
   fs.writeFileSync(path.join(dir, `${name}.png`), fx.marketingPng(
     out.raster));
@@ -102,7 +104,7 @@ async function bakeVideoFx({ props, m, dir, files }) {
   const fx = await pk('video-fx');
   const input = path.join(dir, props.input.replace(/^\//, ''));
   const name = `baked/videofx-${sha(props.preset, props.maxWidth,
-    fs.statSync(input).size)}`;
+    digest(input))}`;
   fs.mkdirSync(path.join(dir, 'baked'), { recursive: true });
   const r = await fx.runVideoFx({ input, output: path.join(dir,
     `${name}.mp4`), preset: props.preset, maxWidth: props.maxWidth,
@@ -141,7 +143,9 @@ export async function bakeAll(html, ctx, cat) {
     if (bad.length) { faults.push(...bad); continue; }
     const props = { ...t.defaultsOf(d.props), ...given };
     const r = await MAKERS[m.id]({ props, m, dir: ctx.dir,
-      files: ctx.files ?? [] });
+      files: ctx.files ?? [] }).catch((e) => ({ faults: [`${m.id}: it `
+      + `could not be baked from the order's file: ${String(e.message)
+        .slice(0, 160)}`] }));
     if (r.faults) { faults.push(...r.faults); continue; }
     const open = attrsOf(m.open).replace(/>$/, r.video
       ? ` data-mf-block="${BAKED_VIDEO}" data-mf-baked="${m.id}">`

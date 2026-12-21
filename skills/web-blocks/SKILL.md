@@ -42,15 +42,16 @@ motion each block shows what its entry says.
 - [media](media.md): `alpha-loop`, `ar-viewer`, `hls-film`,
   `screen-device`
 - [navigation](navigation.md): `nav-fx`
-- [pictures](pictures.md): `cloth-layer`, `cursor-image`, `depth-relight`,
-  `gallery-fx`, `mockup-screen-clip`, `stylise-picture`, `video-fx-clip`
+- [pictures](pictures.md): `cloth-layer`, `cursor-image`, `depth-relight`
+  (not on client pages), `gallery-fx`, `mockup-screen-clip`,
+  `stylise-picture`, `video-fx-clip`
 - [scene](scene.md): `atmos-hero`, `clip-scrub`, `env-scene`,
   `explode-product`, `fluid-ink`, `globe`, `ktx2-model`, `msdf-text`,
   `portal-scene`, `post-grade`, `sdf-solid`, `shatter-shards`,
   `strands-hair`
 - [scroll](scroll.md): `keys-scroll`
-- [shaders](shaders.md): `scene-variables`, `shader-aurora`,
-  `shader-extra`, `shader-fabric`, `shader-light`, `shader-pattern`,
+- [shaders](shaders.md): `scene-variables`, `shader-aurora` (not on client
+  pages), `shader-extra`, `shader-fabric`, `shader-light`, `shader-pattern`,
   `shader-sky`, `shader-solid`, `shader-vortex`, `shader-water`
 - [text](text.md): `text-cycle`, `text-gl`, `text-marks`, `text-swap`
 - [type](type.md): `particle-form`, `text-preset`

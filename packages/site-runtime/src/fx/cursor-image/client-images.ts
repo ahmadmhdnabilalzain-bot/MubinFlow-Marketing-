@@ -4,12 +4,14 @@
 // never ship a stranger's photograph by accident.
 export const MAX_TRAIL_IMAGES = 12;
 
+// Free libraries and placeholder services, by host. Paid libraries are
+// caught by the word rule below, so no paid service is named here.
 const STOCK_HOSTS = [
-  "unsplash.com", "pexels.com", "pixabay.com", "shutterstock.com",
-  "gettyimages.com", "istockphoto.com", "adobestock.com",
-  "stock.adobe.com", "depositphotos.com", "freepik.com", "picsum.photos",
-  "placeholder.com", "placehold.co", "lorempixel.com", "placekitten.com",
+  "unsplash.com", "pexels.com", "pixabay.com", "gettyimages.com",
+  "depositphotos.com", "picsum.photos", "placeholder.com", "placehold.co",
+  "lorempixel.com", "placekitten.com",
 ];
+const STOCK_WORD = /stock/;
 
 export type ImageCheck = { ok: true; urls: string[] }
   | { ok: false; why: string };
@@ -27,7 +29,8 @@ export function checkClientImages(urls: readonly string[]): ImageCheck {
       return { ok: false, why: "an empty picture address" };
     }
     const host = hostOf(u);
-    if (host && STOCK_HOSTS.some((s) => host === s || host.endsWith(`.${s}`))) {
+    if (host && (STOCK_WORD.test(host) || STOCK_HOSTS.some(
+      (s) => host === s || host.endsWith(`.${s}`)))) {
       return { ok: false, why: `${host} is a stock library, not the client's` };
     }
   }

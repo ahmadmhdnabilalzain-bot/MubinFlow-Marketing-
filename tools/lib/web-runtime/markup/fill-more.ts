@@ -70,8 +70,9 @@ function stack(id: string, n: Nodes, given: Record<string, any>): Fill {
     return no(`${id}: ${kinds("text")} text layer(s) need that many lines `
       + 'of the client\'s own words in the fallback');
   }
+  const alts = all(n, "img").map((i) => squash(i.attrs["alt"] ?? ""));
   return ok({ images: src.slice(0, kinds("image")),
-    words: words.slice(0, kinds("text")),
+    words: words.slice(0, kinds("text")), alts: alts.filter(Boolean),
     files: src.slice(0, kinds("image")) });
 }
 
