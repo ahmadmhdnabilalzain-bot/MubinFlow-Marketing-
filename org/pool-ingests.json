@@ -8071,6 +8071,159 @@
    "prefixChanged": [
     "website"
    ]
+  },
+  {
+   "file": "skills/video-editing/reframe-and-beat-cuts.md",
+   "sha": "9a22800e2b02fdb1",
+   "service": "social-content",
+   "segment": "craft",
+   "date": "2026-12-21",
+   "before": {
+    "1": 0,
+    "2": 0,
+    "3": 0,
+    "4": 0,
+    "5": 2,
+    "6": 0,
+    "7": 0,
+    "8": 0,
+    "9": 0,
+    "10": 0,
+    "11": 0,
+    "12": 0
+   },
+   "after": {
+    "1": 0,
+    "2": 0,
+    "3": 0,
+    "4": 0,
+    "5": 2,
+    "6": 0,
+    "7": 0,
+    "8": 0,
+    "9": 0,
+    "10": 0,
+    "11": 0,
+    "12": 0
+   },
+   "prefixChanged": [
+    "social-content",
+    "ugc-photo-video"
+   ]
+  },
+  {
+   "file": "skills/video-editing/SKILL.md",
+   "sha": "0973d90477d8e3aa",
+   "service": "social-content",
+   "segment": "craft",
+   "date": "2026-12-21",
+   "before": {
+    "1": 0,
+    "2": 0,
+    "3": 0,
+    "4": 0,
+    "5": 2,
+    "6": 0,
+    "7": 0,
+    "8": 0,
+    "9": 0,
+    "10": 0,
+    "11": 0,
+    "12": 0
+   },
+   "after": {
+    "1": 0,
+    "2": 0,
+    "3": 0,
+    "4": 0,
+    "5": 2,
+    "6": 0,
+    "7": 0,
+    "8": 0,
+    "9": 0,
+    "10": 0,
+    "11": 0,
+    "12": 0
+   },
+   "prefixChanged": [
+    "social-content"
+   ]
+  },
+  {
+   "file": "skills/video-editing/SKILL.md",
+   "sha": "0973d90477d8e3aa",
+   "service": "social-campaigns",
+   "segment": "craft",
+   "date": "2026-12-21",
+   "before": {
+    "1": 0,
+    "2": 0,
+    "3": 0,
+    "4": 0,
+    "5": 2,
+    "6": 0,
+    "7": 0,
+    "8": 0,
+    "9": 0,
+    "10": 0,
+    "11": 0,
+    "12": 0
+   },
+   "after": {
+    "1": 0,
+    "2": 0,
+    "3": 0,
+    "4": 0,
+    "5": 2,
+    "6": 0,
+    "7": 0,
+    "8": 0,
+    "9": 0,
+    "10": 0,
+    "11": 0,
+    "12": 0
+   },
+   "prefixChanged": [
+    "social-campaigns"
+   ]
+  },
+  {
+   "file": "skills/video-editing/reframe-and-beat-cuts.md",
+   "sha": "9a22800e2b02fdb1",
+   "service": "social-campaigns",
+   "segment": "craft",
+   "date": "2026-12-21",
+   "before": {
+    "1": 0,
+    "2": 0,
+    "3": 0,
+    "4": 0,
+    "5": 2,
+    "6": 0,
+    "7": 0,
+    "8": 0,
+    "9": 0,
+    "10": 0,
+    "11": 0,
+    "12": 0
+   },
+   "after": {
+    "1": 0,
+    "2": 0,
+    "3": 0,
+    "4": 0,
+    "5": 2,
+    "6": 0,
+    "7": 0,
+    "8": 0,
+    "9": 0,
+    "10": 0,
+    "11": 0,
+    "12": 0
+   },
+   "prefixChanged": [
+    "social-campaigns"
+   ]
   }
  ]
 }

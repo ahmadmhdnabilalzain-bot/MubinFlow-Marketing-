@@ -10846,9 +10846,21 @@
   {
    "match": "skills/video-editing/SKILL.md",
    "services": [
-    "ugc-photo-video"
+    "ugc-photo-video",
+    "social-content",
+    "social-campaigns"
    ],
-   "byName": true
+   "byName": true,
+   "in": {
+    "social-content": {
+     "segment": "studies",
+     "inline": false
+    },
+    "social-campaigns": {
+     "segment": "studies",
+     "inline": false
+    }
+   }
   },
   {
    "match": "skills/video-editing/arabic-titles.md",
@@ -12083,6 +12095,38 @@
    "byName": true,
    "in": {
     "social-content": {
+     "segment": "craft"
+    }
+   }
+  },
+  {
+   "match": "skills/external/cro/PROVENANCE.md",
+   "services": [
+    "website"
+   ],
+   "byName": true
+  },
+  {
+   "match": "skills/external/cro/SKILL.md",
+   "services": [
+    "website"
+   ],
+   "byName": true
+  },
+  {
+   "match": "skills/video-editing/reframe-and-beat-cuts.md",
+   "services": [
+    "ugc-photo-video",
+    "social-content",
+    "social-campaigns"
+   ],
+   "byName": true,
+   "in": {
+    "social-content": {
+     "segment": "studies",
+     "inline": false
+    },
+    "social-campaigns": {
      "segment": "craft"
     }
    }
