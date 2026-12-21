@@ -7,6 +7,7 @@
 // is refused in, and the plan of shots (which model, which start, how
 // long). Nothing here sends a call. No file is read.
 import { sceneFaults } from './social-people.mjs';
+import { craftOf } from './craft-lines.mjs';
 import { takesFaults } from './social-genfilm-takes.mjs';
 import { scoreFaults } from './social-genfilm-finish.mjs';
 import { lookRefusal } from './social-genfilm-look.mjs';
@@ -144,7 +145,7 @@ export function planShots(film) {
         : 'image-to-video' };
   });
   return { shots, total: shots.reduce((a, s) => a + s.seconds, 0),
-    guest: film.guest !== undefined };
+    guest: film.guest !== undefined, craft: craftOf(film) };
 }
 
 /** The film's cheapest honest price in USD millionths, from the table

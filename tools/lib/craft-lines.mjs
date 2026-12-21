@@ -1,0 +1,78 @@
+// The craft lines a film plan uses (camera, light, colour and cut
+// craft). The lines have ids (CAM-SZ-1 ...) defined in the index at
+// INDEX; a plan names the ids it used so a reviewer can cite them.
+// Pure: no file is read except the index, no call is made.
+import fs from 'node:fs';
+
+export const INDEX = 'skills/generation-specialist/frameworks/'
+  + 'craft-camera-colour-index.md';
+export const LINE_ID = /CAM-(?:SZ|LN|MV|LT|CT|CR|CL)-\d+/g;
+const ROOT = new URL('../../', import.meta.url);
+
+/** The ids the index defines, each with its one-sentence rule. */
+export function knownLines(root = ROOT) {
+  const text = fs.readFileSync(new URL(INDEX, root), 'utf8');
+  const out = new Map();
+  for (const m of text.matchAll(/^- (CAM-[A-Z]{2}-\d+): (.+)$/gm)) {
+    out.set(m[1], m[2]);
+  }
+  return out;
+}
+
+const SIZES = [['extreme close-up', /extreme close[- ]?up/i],
+  ['medium close-up', /medium close[- ]?up/i],
+  ['close-up', /close[- ]?up/i], ['extreme wide', /extreme wide/i],
+  ['medium', /\bmedium\b/i], ['full', /\bfull shot\b/i],
+  ['wide', /\bwide\b/i]];
+const MOVES = [['push', /push[- ]?in|dolly in/i],
+  ['pull', /pull[- ]?out|dolly out/i], ['pan', /\bpan\b/i],
+  ['tilt', /\btilt/i], ['track', /\btrack/i], ['orbit', /\borbit/i],
+  ['crane', /\bcrane\b|\bdrone\b/i], ['locked', /locked|fixed shot/i],
+  ['handheld', /hand-?held/i]];
+const LIGHT = new RegExp('window light|soft light|daylight|golden hour'
+  + '|sunlight|\\bsun\\b|lamp|key light|hard light|\\brim\\b|backlit'
+  + '|practical', 'i');
+const SIZE_OF = (s) => SIZES.find(([, re]) => re.test(s))?.[0] ?? null;
+const hits = (s, list) => list.filter(([, re]) => re.test(s))
+  .map(([n]) => n);
+
+/** { lines, notes } for a film ask: the ids it uses, and the places
+ * where a line is not met (named with its id). */
+export function craftOf(film) {
+  const shots = film.shots ?? [];
+  const lines = new Set(), notes = [];
+  const sizes = shots.map((s) => SIZE_OF(s.scene ?? ''));
+  shots.forEach((s, i) => {
+    const sc = s.scene ?? '', at = `shot ${i + 1}`;
+    if (sizes[i]) lines.add('CAM-SZ-1');
+    else notes.push(`${at} names no shot size (CAM-SZ-1)`);
+    if (/close/.test(sizes[i] ?? '')) lines.add('CAM-SZ-3');
+    const mv = hits(sc, MOVES);
+    if (mv.length === 1) { lines.add('CAM-MV-1'); lines.add('CAM-MV-2'); }
+    if (mv.length > 1) notes.push(`${at} holds ${mv.length} moves `
+      + '(CAM-MV-2)');
+    if (mv.includes('handheld')) lines.add('CAM-MV-6');
+    if (LIGHT.test(sc)) lines.add('CAM-LT-1');
+    if (/\brim\b|backlit/i.test(sc)) lines.add('CAM-LT-3');
+    if (/natural skin|natural colour|true white/i.test(sc)) {
+      lines.add('CAM-LT-6'); lines.add('CAM-CL-1');
+    }
+    if (/\bhold(s|ing)?\b/i.test(sc)) lines.add('CAM-MV-3');
+  });
+  const known = sizes.filter(Boolean);
+  if (new Set(known).size >= 2) lines.add('CAM-SZ-2');
+  for (let i = 2; i < sizes.length; i += 1) {
+    if (sizes[i] && sizes[i] === sizes[i - 1]
+      && sizes[i] === sizes[i - 2]) notes.push('three shots of one '
+      + `size in a row at shot ${i + 1} (CAM-SZ-2)`);
+  }
+  const secs = shots.map((s) => s.seconds).filter((x) => x > 0);
+  if (secs.length === shots.length && secs.length) lines.add('CAM-CR-1');
+  if (shots.length >= 3 && new Set(secs).size > 1) lines.add('CAM-CR-6');
+  if (secs.length && secs.reduce((a, b) => a + b, 0) / secs.length <= 3) {
+    lines.add('CAM-CR-3');
+  }
+  if (shots.length > 1) { lines.add('CAM-CT-3'); lines.add('CAM-CT-8'); }
+  if (film.speaker || shots.length > 1) lines.add('CAM-CT-1');
+  return { lines: [...lines].sort(), notes };
+}
