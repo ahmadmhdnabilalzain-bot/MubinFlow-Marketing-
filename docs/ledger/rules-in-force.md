@@ -1862,3 +1862,14 @@ LEDGER.md (`node tools/pool.mjs read LEDGER.md`).
   Brokers and MubinFlow - Marketing. The six coming-soon products are removed
   from every page, concept and picture; no roadmap or "coming soon" mark is
   shown.
+- 4yb: brief version 9 carries this brand definition, the Vision section (an
+  aim, never a claim of fact), the two actions, the AI wording (smart first, AI
+  only in context and never the emphasis; replaces Amendment 10) and the rival
+  set (large multi-solution software companies, Odoo named by the owner) for the
+  creative director's sector study; rivals are never...
+- 4yc: a website client's concepts stay on their page in the client app, where
+  they select one when ready, within the day; there is no 5-minute change lock
+  after the pick, and the build starts the moment they select (4xm). Replaces
+  4rn's change window for website orders.
+- 4yd: a Fable session diagnoses and writes the specification only; a Sonnet or
+  Haiku worker applies every fix. Narrows 4xz.

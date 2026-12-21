@@ -905,7 +905,10 @@
   "4xx": "lead",
   "4xy": "lead",
   "4xz": "lead",
-  "4ya": "lead"
+  "4ya": "lead",
+  "4yb": "lead",
+  "4yc": "lead",
+  "4yd": "lead"
  },
  "card": {
   "3g": [
