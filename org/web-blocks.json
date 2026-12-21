@@ -4,7 +4,7 @@
     "WEB_BLOCKS of each package. Do not edit. Text fields are",
     "lists of lines: join them with a space."
   ],
-  "count": 82,
+  "count": 83,
   "blocks": [
     {
       "id": "alpha-loop",
@@ -1596,6 +1596,139 @@
       ],
       "needs": [
         "video",
+        "picture"
+      ]
+    },
+    {
+      "id": "image-look",
+      "package": "@payroll/marketing-image-effects",
+      "family": "pictures",
+      "kind": "bake",
+      "mount": "image-look",
+      "what": [
+        "Puts one of 84 texture looks (ASCII, dither, halftone,",
+        "riso, CRT, stipple and more) on a picture of the order,",
+        "as a baked picture."
+      ],
+      "props": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "look": {
+            "type": "string",
+            "default": "halftone-generator",
+            "enum": [
+              "arena-glyph",
+              "ascii-art-generator",
+              "braille-gradient",
+              "code-mist",
+              "cross-stitch",
+              "grid-signal",
+              "halftone-generator",
+              "lantern-grid",
+              "nectar-scan",
+              "tulip-study",
+              "winged-reverie",
+              "zero-bloom",
+              "bit-plate",
+              "cyanotype-grain",
+              "film-grain-effect",
+              "flare-stipple",
+              "grain-gradient",
+              "graphite-plate",
+              "image-dithering",
+              "marquee",
+              "mezzotint",
+              "newsprint-type",
+              "numeral-field",
+              "press-screen",
+              "silt-grain",
+              "silver-hound",
+              "sky-lattice",
+              "stardust-rim",
+              "xerox",
+              "astral-dust",
+              "black-ice",
+              "gilded-weave",
+              "holo-default-look",
+              "liquid-code",
+              "luminous-surge",
+              "opaline-echo",
+              "prism-strands",
+              "prismatic-veil",
+              "silver-moire",
+              "fluted-glass",
+              "fluted-dusk",
+              "frosted-glass",
+              "glass-block-default-look",
+              "liquid-glass-strips",
+              "glass-drift-default-look",
+              "riso-offset",
+              "riso-glow-default-look",
+              "satin-dots",
+              "screen-print",
+              "echo-blur",
+              "fading-blur",
+              "engraving",
+              "linocut",
+              "wave-lines",
+              "anaglyph-3d",
+              "chroma-shift",
+              "light-leak",
+              "pixel-sort",
+              "slit-scan",
+              "vhs-tracking",
+              "thermal",
+              "infrared",
+              "solarize",
+              "emboss",
+              "crt-filter",
+              "ink-crosshatch",
+              "blueprint",
+              "letterpress",
+              "knit",
+              "amber-oil",
+              "stained-glass",
+              "jumbotron",
+              "retro-matrix-default-look",
+              "vignette-bloom",
+              "pixel-art-converter",
+              "contour-map-default-look",
+              "contour-type-default-look",
+              "drift-lines-default-look",
+              "ivory-melt",
+              "chrome-scales-default-look",
+              "pool-light-default-look",
+              "rain-reveal-default-look",
+              "spectral-split-default-look",
+              "trace-motion-default-look"
+            ]
+          },
+          "strength": {
+            "type": "number",
+            "default": 1,
+            "minimum": 0,
+            "maximum": 1
+          }
+        }
+      },
+      "budget": {
+        "gzipBytes": 64500
+      },
+      "reducedMotion": [
+        "The result is a still picture; nothing moves."
+      ],
+      "rtl": {
+        "supported": true,
+        "how": [
+          "A picture has no text direction."
+        ]
+      },
+      "fallback": [
+        "The order's own picture, with the client's alt text,",
+        "under the baked one."
+      ],
+      "needs": [
         "picture"
       ]
     },

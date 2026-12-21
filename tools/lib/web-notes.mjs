@@ -39,4 +39,7 @@ export const NOTES = {
     + 'be an order video file; the page gets a clip',
   'mockup-screen-clip': 'a <p> caption in the client\'s words; '
     + '"recording" must be an order video file; the page gets a clip',
+  'image-look': 'the order\'s own picture as <img src="an order file" '
+    + 'alt="client words">; "look" is one of the 84 look slugs; the page '
+    + 'gets the picture with that look, the original underneath',
 };
