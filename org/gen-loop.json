@@ -28,6 +28,16 @@
     "date": "2026-12-21",
     "ledger": "4ym",
     "words": "Okay, fine, but what's the point if the account manager"
+   },
+   {
+    "order": "mubinflow-ae-site",
+    "artifact": "website-concept",
+    "version": 31,
+    "agent": "creative-director",
+    "lifted_by": "owner",
+    "date": "2026-12-21",
+    "ledger": "4yq",
+    "words": "allow all"
    }
   ]
  },
