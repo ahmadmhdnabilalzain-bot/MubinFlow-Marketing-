@@ -38,7 +38,7 @@
         "point": "approver"
       },
       {
-        "item": "STILL OPEN: Insurance Brokers wording not answered; the general wording is used until the owner rules.",
+        "item": "ANSWERED (owner, 2026-12-21): the Insurance Brokers page is built from docs/briefs/site-v3-client/insurance-brokers.md (4xk); no overlay.",
         "owner": "account-manager",
         "due": "2026-12-23",
         "point": "overlay"
