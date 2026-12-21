@@ -7,6 +7,8 @@
 // is refused in, and the plan of shots (which model, which start, how
 // long). Nothing here sends a call. No file is read.
 import { sceneFaults } from './social-people.mjs';
+import { takesFaults } from './social-genfilm-takes.mjs';
+import { scoreFaults } from './social-genfilm-finish.mjs';
 
 // 4wi: up to 60 s (30 to 45 the standard), cut into shots of 2 to 8 s
 export const LIMITS = { shots: 12, totalSeconds: 60, minShot: 2,
@@ -77,6 +79,7 @@ export function filmRefusal(film) {
   const lang = film.speaker?.voice?.language;
   const out = [...speakerFaults(film.speaker, spoken),
     ...film.shots.flatMap((s, i) => shotFaults(s, i, lang))];
+  out.push(...takesFaults(film), ...scoreFaults(film));
   const set = film.dub !== undefined;
   if (set && !LANGS.includes(film.dub)) out.push('dub is "en" or "ar"');
   if (set && LANGS.includes(film.dub) && film.dub === lang) out.push(

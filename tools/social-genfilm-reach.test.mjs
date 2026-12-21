@@ -62,3 +62,24 @@ test('the catalogue row the film is made with can do what the flow '
     ['motion-transfer', true, true, true]]);
   assert.equal(c.lip, false);
 });
+test('a reel that asks for retry: a shot that fails its measure is '
+  + 'made again once by the ladder, both takes ride in the zip files and '
+  + 'the seat is told', () => {
+  const x = got.retry;
+  assert.equal(x.ok, true);
+  assert.equal(x.shots, 3);
+  assert.deepEqual(x.takes, [[1, false], [2, true]]);
+  assert.deepEqual(x.files, ['p1.mp4', 'p1-s1-take1.mp4',
+    'p1-s1-take2.mp4', 'p1.png']);
+  assert.match(x.seat, /Retakes: s1 made twice \(face\), take 2 kept/);
+});
+test('a reel that asks for a score: the order lays it, brings the shots '
+  + 'together in colour and the seat is told', () => {
+  const x = got.finish;
+  assert.equal(x.ok, true, x.message);
+  assert.equal(x.finish.score.verdict, 'laid');
+  assert.equal(x.finish.grade[0].applied, true);
+  assert.equal(x.finish.loudness.normalised, false);
+  assert.match(x.seat, /Finish: s2 brought to the first shot/);
+  assert.match(x.seat, /A music bed is laid/);
+});

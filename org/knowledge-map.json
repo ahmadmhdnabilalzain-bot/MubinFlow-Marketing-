@@ -12173,6 +12173,34 @@
      "inline": false
     }
    }
+  },
+  {
+   "match": "docs/references/social-content/genfilm-retakes.md",
+   "services": [
+    "logo-and-identity",
+    "website",
+    "social-content"
+   ],
+   "segment": "studies",
+   "in": {
+    "social-content": {
+     "segment": "craft"
+    }
+   }
+  },
+  {
+   "match": "docs/references/social-content/genfilm-finish.md",
+   "services": [
+    "logo-and-identity",
+    "website",
+    "social-content"
+   ],
+   "segment": "studies",
+   "in": {
+    "social-content": {
+     "segment": "craft"
+    }
+   }
   }
  ]
 }

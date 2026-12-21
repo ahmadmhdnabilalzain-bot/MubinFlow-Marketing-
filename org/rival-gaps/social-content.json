@@ -5110,11 +5110,17 @@
     "measures but never makes a failed shot again."
    ],
    "gap": [
-    "Parity audit 2026-12-21: BUILT-UNREACHED..",
-    "Read: docs/plan/parity/video-a.md"
+    "Closed 2026-12-21 (f-takes): `film.retry` makes a shot that fails",
+    "its length, mouth or face measure again once, by the media-gen",
+    "takes ladder, with one clause changed; both takes are kept in the",
+    "zip and the cost of both is counted; never a third take. Test:",
+    "tools/social-genfilm-takes.test.mjs and the retry case of",
+    "tools/social-genfilm-reach.test.mjs. Proof:",
+    "docs/verification/f-takes.txt."
    ],
    "unit": "parity-f-takes",
-   "status": "open"
+   "status": "closed-with-proof",
+   "proof": "docs/verification/f-takes.txt"
   },
   {
    "id": "video-a.promise.parity-t22-grade-match",
@@ -5136,11 +5142,17 @@
     "(joinShots in social-genfilm-ports.mjs)."
    ],
    "gap": [
-    "Parity audit 2026-12-21: BUILT-UNREACHED..",
-    "Read: docs/plan/parity/video-a.md"
+    "Closed 2026-12-21 (f-finish): each shot after the first is brought",
+    "to the colour and light of the first by the edit package's",
+    "matchGrade before the join, and the distance before and after is",
+    "recorded on the film. Test: tools/social-genfilm-finish.test.mjs",
+    "(real lavfi shots: colour distance 45.8 to 4.9, within the named",
+    "6 and 10) and the finish case of the reach test. Proof:",
+    "docs/verification/f-finish.txt."
    ],
    "unit": "parity-f-finish",
-   "status": "open"
+   "status": "closed-with-proof",
+   "proof": "docs/verification/f-finish.txt"
   },
   {
    "id": "video-a.promise.parity-t23-assembly",
@@ -5163,6 +5175,12 @@
    ],
    "gap": [
     "Parity audit 2026-12-21: BUILT-UNREACHED..",
+    "f-finish 2026-12-21: the loudness half is built: the joined film",
+    "is measured and set to the reel range (-22.9 to -14.1 LUFS, true",
+    "peak under -1 dBTP) by the edit package normaliser; test",
+    "tools/social-genfilm-finish.test.mjs, proof",
+    "docs/verification/f-finish.txt. Not closed: cuts on the beat and",
+    "captions are still not made (captions are W-CAPTIONS).",
     "Read: docs/plan/parity/video-a.md"
    ],
    "unit": "parity-f-finish",
@@ -5187,11 +5205,17 @@
     "eleven-music.ts is built; the film ask has no score."
    ],
    "gap": [
-    "Parity audit 2026-12-21: BUILT-UNREACHED..",
-    "Read: docs/plan/parity/video-a.md"
+    "Closed 2026-12-21 (f-finish): `film.score { prompt }` makes an",
+    "instrumental bed once (ElevenLabs Music door), lays it under the",
+    "film's sound and counts its cost. Test:",
+    "tools/social-genfilm-finish.test.mjs and the score case of",
+    "tools/social-genfilm-reach.test.mjs. Proof:",
+    "docs/verification/f-finish.txt (the music door there is a fake;",
+    "the real one was not called)."
    ],
    "unit": "parity-f-finish",
-   "status": "open"
+   "status": "closed-with-proof",
+   "proof": "docs/verification/f-finish.txt"
   },
   {
    "id": "video-a.ours.parity-t27-made-record",
@@ -5212,11 +5236,18 @@
     "provenance.ts is built; the film flow never writes it."
    ],
    "gap": [
-    "Parity audit 2026-12-21: BUILT-UNREACHED..",
-    "Read: docs/plan/parity/video-a.md"
+    "Closed 2026-12-21 (f-record): the film flow writes the media",
+    "package's made-content record (provenance.ts madeRecord) beside",
+    "each shot, each kept take and the joined film, and lists them in",
+    "the piece's files so the zip carries them; the text is checked",
+    "against the order's prompts, names and keys and a record that would",
+    "carry one is not written. Test: tools/social-genfilm-record.test.mjs",
+    "(and the record case of the reach cases). Proof:",
+    "docs/verification/f-record.txt."
    ],
    "unit": "parity-f-record",
-   "status": "open"
+   "status": "closed-with-proof",
+   "proof": "docs/verification/f-record.txt"
   },
   {
    "id": "video-b.remotion.parity-t20-client-glb",
