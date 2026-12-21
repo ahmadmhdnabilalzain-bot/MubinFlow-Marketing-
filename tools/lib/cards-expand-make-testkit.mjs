@@ -1,0 +1,59 @@
+// `cards-expand --rehearse`, run only as its own process: it opens the
+// test gate (4tr), so nothing that can pay may import it. It runs the
+// flow's own `make website-concept` on a throwaway copy of the job
+// folder with stand-ins at USD 0; the real order is not written.
+import fs from 'node:fs';
+import os from 'node:os';
+import path from 'node:path';
+import { fileURLToPath } from 'node:url';
+import { cardPickOf } from './card-pick.mjs';
+
+const ART = 'website-concept';
+const JOB_NUMBER = 'INT-rehearsal';
+
+/** A throwaway copy of the job folder and a jobs root. */
+function sandbox(file) {
+  const top = fs.mkdtempSync(path.join(os.tmpdir(), 'cards-expand-'));
+  const dir = path.join(top, 'order');
+  fs.cpSync(path.dirname(path.resolve(file)), dir, { recursive: true });
+  const jobs = path.join(top, 'jobs');
+  fs.mkdirSync(path.join(jobs, 'internal', JOB_NUMBER), { recursive: true });
+  process.env.MF_JOBS_ROOT = jobs;
+  // a rehearsal writes no line in the repository's spend record
+  process.env.MF_SPEND_ROOT = path.join(jobs, 'spend');
+  return { file: path.join(dir, path.basename(file)), jobs };
+}
+
+async function rehearse(file) {
+  await import('./gate-testkit.mjs');
+  const flow = await import('../visual-flow.mjs');
+  const { plantBrief } = await import('./brief-fixture.mjs');
+  const { cardConcept, pickedCard } = await import('./concept-expand.mjs');
+  const { brandHeader } = await import('./make-concept.mjs');
+  const { docOf } = await import('./make-host.mjs');
+  const { openMakeHost } = await import('./make-util.mjs');
+  const { makeDispatch } = await import('./visual-flow-make.mjs');
+  const stand = await import('./cards-expand-standin.mjs');
+  const rule = await import('../../packages/contract/src/index.ts');
+  const deps = flow.makeDeps();
+  const order = deps.read(file);
+  if (!cardPickOf(order)) throw new Error('no card is picked');
+  const s = sandbox(file);
+  plantBrief(s.jobs, order.orderId);
+  const brand = brandHeader(order);
+  const concept = cardConcept(order, pickedCard(order), brand, rule);
+  const w = await openMakeHost(s.file, order);
+  const had = await docOf(w, ART);
+  await w.close();
+  const next = (had?.record.envelope.version ?? 0) + 1;
+  await makeDispatch('make', s.file, ART, { 'job-number': JOB_NUMBER,
+    'jobs-root': s.jobs }, { ...deps, ask: stand.standInReview(concept.id),
+    captureProbe: async () => [], ensure: async () => {},
+    session: stand.standInSession(stand.submission(order, concept, brand,
+      next)) });
+  console.log(`REHEARSAL (USD 0) in ${path.dirname(s.file)}`);
+}
+
+if (process.argv[1] === fileURLToPath(import.meta.url)) {
+  await rehearse(process.argv[2]);
+}

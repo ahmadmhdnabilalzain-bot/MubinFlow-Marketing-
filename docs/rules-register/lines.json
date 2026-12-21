@@ -41024,9 +41024,22 @@
    ]
   },
   {
-   "id": "org/option-sites.json:100",
+   "id": "org/option-sites.json:150",
    "file": "org/option-sites.json",
-   "line": 100,
+   "line": 150,
+   "words": [
+    "\"why\": \"refuses a second pick; shows no set\""
+   ],
+   "kinds": "website",
+   "check": "code",
+   "evidence": [
+    "tools/option-keep.test.mjs"
+   ]
+  },
+  {
+   "id": "org/option-sites.json:189",
+   "file": "org/option-sites.json",
+   "line": 189,
    "words": [
     "\"why\": \"words library picks for a writer prompt; never ",
     "shown to a client\""
@@ -41038,9 +41051,9 @@
    ]
   },
   {
-   "id": "org/option-sites.json:112",
+   "id": "org/option-sites.json:201",
    "file": "org/option-sites.json",
-   "line": 112,
+   "line": 201,
    "words": [
     "\"why\": \"words the maker's picks for a writer prompt; never ",
     "shown to a client\""

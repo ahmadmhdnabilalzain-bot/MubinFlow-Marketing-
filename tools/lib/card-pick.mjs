@@ -9,6 +9,7 @@ import fs from 'node:fs';
 import path from 'node:path';
 import { cardPickOf, repickFaults } from './concept-set.mjs';
 import { ownerJudges } from './judge-by.mjs';
+import { keepShown } from './option-keep.mjs';
 import { logEvent, openMakeHost, refuse, rel } from './make-util.mjs';
 
 const list = (v) => (Array.isArray(v) ? v : []);
@@ -32,10 +33,12 @@ export function cardFiles(orderFile, id) {
     picture: path.join(docs, 'card-preview', String(id), 'preview.png') };
 }
 
-/** Why a card pick is refused; [] when it stands. */
-export function cardPickProblems(order, orderFile, pick, by) {
+/** Why a card pick is refused; [] when it stands. `role` is who picks:
+ * the client picks on their own order, the owner on an owner order. */
+export function cardPickProblems(order, orderFile, pick, by,
+  role = 'owner') {
   const out = [];
-  if (!ownerJudges(order)) {
+  if (!(role === 'client' && order.job === 'client') && !ownerJudges(order)) {
     out.push('owner-pick: this order is not judged by its owner');
   }
   const ids = list(pick?.ids);
@@ -81,19 +84,44 @@ export function cardPickRecord(orderFile, pick, by, at) {
       fixes: pick.fixes ?? {} } };
 }
 
+const CARD_PICK_STEP = 'concept-card-pick';
+
+/** 4nz: the order with the pick on it and every card shown kept beside
+ * it: ids in the order shown, each with its picture's fingerprint. */
+export function keepCardShown(order, orderFile, ownerPick, at) {
+  const ids = readJson(cardFiles(orderFile, ownerPick.card.id).cards)
+    .shown;
+  const shown = ids.map((id) => {
+    const f = cardFiles(orderFile, id).picture;
+    return { id, picture: fs.existsSync(f) ? pictureFingerprint(f) : null };
+  });
+  return keepShown({ ...order, ownerPick: { ...ownerPick, shown } },
+    CARD_PICK_STEP, ids, ownerPick.card.id, at);
+}
+
+/** The one seam that puts a card pick on an order, for the command line
+ * and the app alike: checked, then stored with the set shown. */
+export function takeCardPick(order, orderFile, pick, by, at,
+  role = 'owner') {
+  const problems = cardPickProblems(order, orderFile, pick, by, role);
+  if (problems.length > 0) return { problems, order };
+  const ownerPick = cardPickRecord(orderFile, pick, by, at);
+  return { problems, order: keepCardShown(order, orderFile, ownerPick, at) };
+}
+
 /** `owner-pick` of a card. `deps`: { read, write }. */
 export async function cardPickCommand(file, pick, opts, deps) {
   const order = deps.read(file);
   const bad = cardPickProblems(order, file, pick, opts.by);
   if (bad.length > 0) return refuse(bad);
-  const ownerPick = cardPickRecord(file, pick, opts.by,
-    new Date().toISOString());
+  const at = new Date().toISOString();
+  const ownerPick = cardPickRecord(file, pick, opts.by, at);
   const w = await openMakeHost(file, order);
   try {
     await logEvent(w, { kind: 'client', id: ownerPick.by }, 'order-file',
       undefined, 'owner-pick', `${ownerPick.by} picked card ${
         ownerPick.card.id} (${ownerPick.card.picture}): "${pick.words}"`);
-    deps.write(file, { ...order, ownerPick });
+    deps.write(file, keepCardShown(order, file, ownerPick, at));
   } finally { await w.close(); }
   console.log(`OWNER-PICK ${file}: ${ownerPick.card.id} "${pick.words}" `
     + ownerPick.card.picture);
