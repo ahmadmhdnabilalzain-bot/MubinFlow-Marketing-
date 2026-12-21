@@ -13,6 +13,8 @@ import { JobStaging } from "../../../../components/client/job-staging";
 import { JobHosting } from "../../../../components/client/job-hosting";
 import { JobApproval, JobChanges, JobMotion, JobPay } from
   "../../../../components/client/job-cards";
+import { JobScene } from "../../../../components/client/job-scene";
+import { sceneCard } from "../../../../server/data/mine-scene";
 import { pageTitle } from "../../../../lib/page-title";
 
 export const generateMetadata = pageTitle("clientJob");
@@ -42,6 +44,7 @@ export default async function JobPage({ params, searchParams }: {
     ? a("kind.website") : v.job.title;
   const p = { v, job, client: seat.client };
   const motion = await motionCard(seat, seat.client, job);
+  const scene = await sceneCard(seat, seat.client, job);
   return <div className="app-rise grid gap-5">
     <Button asChild variant="quiet" size="sm" className="-ms-3 w-fit">
       <Link href="/client/orders"><ArrowLeft size={16} aria-hidden
@@ -59,6 +62,7 @@ export default async function JobPage({ params, searchParams }: {
     <JobQuality checks={v.quality} />
     {pay ? <JobPay {...p} /> : null}
     <JobChanges {...p} />
+    {scene.ok ? <JobScene job={job} card={scene.value} lang={lang} /> : null}
     <JobApproval {...p} />
     <JobHosting v={v} job={job} />
   </div>;

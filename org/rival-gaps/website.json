@@ -3164,17 +3164,17 @@
    },
    "ours": "none",
    "gap": [
-    "Open, condition 2 of 4vy (an order reaches it), in part: the",
-    "host route is wired (act sceneSay on the job page act door,",
-    "server action, change guard first, store-kept turns, a",
-    "confirmed request is one of the two rounds;",
-    "apps/web/tests/scene-say.test.ts and w-cap-web-bake.txt).",
-    "Left: no form on the job page or entry in the client thread",
-    "calls it, and the agent is the recorded stand-in because no",
-    "model key is held (4us)."
+    "Closed 2026-12-21: the job page and the client chat page carry",
+    "the scene chat form (act sceneSay), its words from the",
+    "scene-chat-ui group (English until its gate record, 4me); the",
+    "seat is the real account manager through the door (live run in",
+    "docs/verification/cap-scene-chat.txt); walked on a 390 px phone",
+    "in English and Arabic: ask, confirm, rounds go down, signed-out",
+    "redirect (apps/web/tests/e2e/scene-chat.test.ts)."
    ],
    "unit": "rv-scene-chat",
-   "status": "open"
+   "status": "closed-with-proof",
+   "proof": "docs/verification/cap-scene-chat.txt"
   },
   {
    "id": "website.unicorn-studio.cap13",

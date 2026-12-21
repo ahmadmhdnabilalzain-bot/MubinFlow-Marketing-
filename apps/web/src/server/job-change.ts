@@ -12,6 +12,7 @@ import {
 } from "../../../../packages/site-editor/src/order-export";
 import { loadServer } from "./load";
 import type { HostKit } from "./kit";
+import { sceneStandIn } from "./scene-standin";
 import { guardChange } from "./change-guard";
 import type { Seat } from "./seat";
 import { serviceOfJob, withUsage } from "../../../../tools/lib/usage.mjs";
@@ -63,12 +64,18 @@ export const setSceneAgent = (a: SceneAgent) => {
 
 async function sceneAgentOf(): Promise<SceneAgent | null> {
   if (sceneSlot.__mubinScene) return sceneSlot.__mubinScene;
+  const stand = sceneStandIn();
+  if (stand) return (sceneSlot.__mubinScene = stand);
   const model = process.env["MARKETING_CHAT_MODEL"];
   if (!model) return null;
   const m = await loadServer<typeof import("./chat-people")>(
     "chat-people.ts");
   return (sceneSlot.__mubinScene = m.runnerSceneAgentOf(model));
 }
+
+/** Whether a seat can answer in the scene chat now: the host's own or
+ * the signed-in model. The job page shows the form only then. */
+export const sceneReady = async () => (await sceneAgentOf()) !== null;
 
 /** The client moves the delivered scene by words (LEDGER 4rl, 4lc). It
  * is a change to the order, so it takes the same first look as every

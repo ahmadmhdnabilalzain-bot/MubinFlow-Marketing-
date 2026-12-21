@@ -16,7 +16,8 @@ const hoisted = vi.hoisted(() => ({
 vi.mock("../../../org/client-arabic/gated.json", async (orig) => {
   const o = (await orig()) as { default: { gated: string[] } };
   return { default: { ...o.default, gated: [...o.default.gated,
-    "setup-choices", "services", "service-chats", "expectation"] } };
+    "setup-choices", "services", "service-chats", "expectation",
+    "scene-chat-ui"] } };
 });
 
 vi.mock("next-intl/server", async () => {
@@ -135,7 +136,8 @@ vi.mock("../src/app/auth-actions", () => ({ signOut: async () => {} }));
 vi.mock("../src/app/actions", () => ({ setLocale: async () => {} }));
 vi.mock("../src/app/client/job/[job]/actions", () => Object.fromEntries(
   ["saveHosting", "askChange", "checkConnected", "approveFinal",
-    "connectCloudflare", "adjustSay", "keepLogin", "startAssisted",
+    "connectCloudflare", "adjustSay", "sceneSay", "keepLogin",
+    "startAssisted",
     "sendCode", "chooseMotionAction"].map((n) => [n, async () => undefined])));
 const jobView = {
   job: { kind: "website", title: "Your website", number: "C-0042-J001" },
@@ -157,6 +159,12 @@ vi.mock("../src/server/data/mine-motion", () => ({
   motionCard: async () => ok({ open: true, chosen: null,
     offered: ["static", "3d", "animated"], motionOffered: false,
     canChoose: true }) }));
+// the scene chat is open, so its Arabic words are held to the test too
+vi.mock("../src/server/data/mine-scene", () => ({
+  sceneCard: async () => ok({ open: true, canSay: true, left: 2,
+    pending: "Scene: scrollRate to 0.4", turns: [
+      { from: "client", text: "أبطئ المشهد" },
+      { from: "agent", text: "سأضبط السرعة على 0.4." }] }) }));
 vi.mock("../src/components/shell", () => ({ Shell: () => null }));
 vi.mock("../src/server/signup", () => ({ signupWorld: async () => ({}) }));
 import ClientHome from "../src/app/client/page";

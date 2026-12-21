@@ -66,6 +66,8 @@ import gAdsRepliesDoor from
   "../../../org/client-arabic/groups/ads-replies-door.json";
 import gSceneChat from
   "../../../org/client-arabic/groups/scene-chat.json";
+import gSceneChatUi from
+  "../../../org/client-arabic/groups/scene-chat-ui.json";
 import gLogoReadme from
   "../../../org/client-arabic/groups/logo-readme.json";
 import gSocialReportRoi from
@@ -140,6 +142,7 @@ const FILES: Readonly<Record<string, File>> = {
   "schedule-order": gScheduleOrder,
   "ads-replies-door": gAdsRepliesDoor,
   "scene-chat": gSceneChat,
+  "scene-chat-ui": gSceneChatUi,
   "logo-readme": gLogoReadme,
   "social-report-roi": gSocialReportRoi,
   "client-questions": gClientQuestions,
