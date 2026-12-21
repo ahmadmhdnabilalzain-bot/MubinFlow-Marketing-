@@ -5250,6 +5250,146 @@
    "prefixChanged": [
     "website"
    ]
+  },
+  {
+   "file": "skills/web-blocks/SKILL.md",
+   "sha": "606d396b8effb000",
+   "service": "website",
+   "services": [
+    "website"
+   ],
+   "segment": "craft",
+   "date": "2026-12-21",
+   "before": {
+    "1": 0,
+    "2": 0,
+    "3": 0,
+    "4": 0,
+    "5": 1,
+    "6": 0,
+    "7": 0,
+    "8": 0,
+    "10": 0
+   },
+   "after": {
+    "1": 0,
+    "2": 0,
+    "3": 0,
+    "4": 0,
+    "5": 1,
+    "6": 0,
+    "7": 0,
+    "8": 0,
+    "10": 0
+   },
+   "prefixChanged": [
+    "website"
+   ]
+  },
+  {
+   "file": "skills/web-blocks/background.md",
+   "sha": "4a15ef6eb09b25e2",
+   "service": "website",
+   "services": [
+    "website"
+   ],
+   "segment": "craft",
+   "date": "2026-12-21",
+   "before": {
+    "1": 0,
+    "2": 0,
+    "3": 0,
+    "4": 0,
+    "5": 1,
+    "6": 0,
+    "7": 0,
+    "8": 0,
+    "10": 0
+   },
+   "after": {
+    "1": 0,
+    "2": 0,
+    "3": 0,
+    "4": 0,
+    "5": 1,
+    "6": 0,
+    "7": 0,
+    "8": 0,
+    "10": 0
+   },
+   "prefixChanged": [
+    "website"
+   ]
+  },
+  {
+   "file": "skills/web-blocks/placeable.md",
+   "sha": "c5ae340adbcdfc59",
+   "service": "website",
+   "services": [
+    "website"
+   ],
+   "segment": "rules",
+   "date": "2026-12-21",
+   "before": {
+    "1": 0,
+    "2": 0,
+    "3": 0,
+    "4": 0,
+    "5": 1,
+    "6": 0,
+    "7": 0,
+    "8": 0,
+    "10": 0
+   },
+   "after": {
+    "1": 0,
+    "2": 0,
+    "3": 0,
+    "4": 0,
+    "5": 1,
+    "6": 0,
+    "7": 0,
+    "8": 0,
+    "10": 0
+   },
+   "prefixChanged": [
+    "website"
+   ]
+  },
+  {
+   "file": "skills/web-blocks/text.md",
+   "sha": "b292cdb54a190634",
+   "service": "website",
+   "services": [
+    "website"
+   ],
+   "segment": "craft",
+   "date": "2026-12-21",
+   "before": {
+    "1": 0,
+    "2": 0,
+    "3": 0,
+    "4": 0,
+    "5": 1,
+    "6": 0,
+    "7": 0,
+    "8": 0,
+    "10": 0
+   },
+   "after": {
+    "1": 0,
+    "2": 0,
+    "3": 0,
+    "4": 0,
+    "5": 1,
+    "6": 0,
+    "7": 0,
+    "8": 0,
+    "10": 0
+   },
+   "prefixChanged": [
+    "website"
+   ]
   }
  ]
 }

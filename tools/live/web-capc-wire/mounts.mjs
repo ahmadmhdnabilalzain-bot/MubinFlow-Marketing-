@@ -30,6 +30,9 @@ export const MOUNTS = {
     inner: `${fig('media/shop.png', 'The roastery front')}${
       fig('media/roast.png', 'Beans in the cooling tray')}${
       fig('media/cup.png', 'A cupping bowl')}` },
+  'electric': { props: { kind: 'bolt' }, bad: { kind: 'plasma' },
+    style: `${TALL}color:#f4f6f8;background:#1a1612`,
+    inner: '<h2>Open all night</h2><p>Charging bays, Al Quoz.</p>' },
   'globe': { props: { lang: 'en' }, bad: { lang: 'fr' },
     style: `${TALL}color:#f0ece4;background:#1a1612`,
     inner: '<p>We ship across all seven emirates.</p>' },
@@ -57,6 +60,9 @@ export const MOUNTS = {
   'text-gl': { props: { mode: 'ascii' }, bad: { mode: 'matrix' },
     style: 'padding:1rem;font-size:48px',
     inner: '<h2>Marsa</h2>' },
+  'text-glyph': { props: { mode: 'outline' }, bad: { mode: 'glitch' },
+    style: 'padding:1rem;font-size:48px',
+    inner: '<h2>Roasted on Thursday</h2>' },
   'text-marks': { props: { mode: 'mark' }, bad: { kind: 'strike' },
     style: 'padding:1rem',
     inner: '<p>Every bag is <em>roasted on Thursday</em> and shipped '

@@ -28,12 +28,13 @@ export const ADAPTERS = {
   'env-scene': ['stage/env.ts', 'envScene'],
   'scene-events': ['stage/drive.ts', 'sceneEvents'],
   'scene-variables': ['stage/drive.ts', 'sceneVariables'],
-  // the fx group (W-CAPC-WIRE): one block a folder of site-runtime/fx;
-  // electric and text-glyph (ui-bans) are held out; see FX_HELD_OUT
+  // the fx group (W-CAPC-WIRE): one block a folder of site-runtime/fx; every
+  // folder is a block now (FX_HELD_OUT is empty)
   'bg-liquid': ['fx/backgrounds.ts', 'bgLiquid'],
   'bg-retro': ['fx/backgrounds.ts', 'bgRetro'],
   'cursor-image': ['fx/cursor.ts', 'cursorImage'],
   'gallery-fx': ['fx/gallery.ts', 'galleryFx'],
+  'electric': ['fx/electric.ts', 'electric'],
   'globe': ['fx/globe.ts', 'globe'],
   'glow-surfaces': ['fx/glow.ts', 'glowSurfaces'],
   'live-cursors': ['fx/presence.ts', 'liveCursors'],
@@ -45,6 +46,7 @@ export const ADAPTERS = {
   'site-utils': ['fx/utils.ts', 'siteUtils'],
   'text-cycle': ['fx/text.ts', 'textCycle'],
   'text-gl': ['fx/text.ts', 'textGl'],
+  'text-glyph': ['fx/glyph.ts', 'textGlyph'],
   'text-marks': ['fx/text.ts', 'textMarks'],
   'text-swap': ['fx/text.ts', 'textSwap'],
   'webcam-grid': ['fx/webcam.ts', 'webcamGrid'],
@@ -66,11 +68,7 @@ export const ADAPTERS = {
 };
 /** Folders of site-runtime/fx the bans keep out of the catalogue, and
  * why; a test fails if one reaches a catalogue, skill or pool segment. */
-export const FX_HELD_OUT = {
-  'electric': 'glowing neon border and lightning (ui-bans 4sd s2)',
-  'text-glyph': 'gradient sheen text and neon glitch (4se C); the '
-    + 'draw-on needs an outline SVG path (4sf)',
-};
+export const FX_HELD_OUT = {};
 /** Blocks whose picture is the mount's own <img>: that file must be
  * one of the order's files (checked by the assembler). */
 export const PICTURE_HOST = ['cloth-layer', 'depth-relight', 'sdf-solid',
@@ -95,6 +93,9 @@ export const HINTS = {
     + 'expand: children each hold <img alt> and a <figcaption>; panels: '
     + 'children are <div class=fx-panel> with a <button> and a '
     + '<div class=fx-body>',
+  'electric': 'a hairline bolt or border drawn behind the mount\'s '
+    + 'words, in the words\' own grey or paper colour; give the mount a '
+    + 'height (min-height)',
   'globe': 'draws the UAE globe behind a caption; give the mount a '
     + 'height (min-height)',
   'lanyard': 'the first three children are the badge\'s name, role and '
@@ -115,6 +116,9 @@ export const HINTS = {
   'text-cycle': 'the mount\'s own words settle from scrambled letters',
   'text-gl': 'the mount\'s own words are drawn through a shader; keep '
     + 'them short',
+  'text-glyph': 'split: the words\' ghost copies jitter a few times '
+    + 'then settle; outline: the words wipe on as a hairline outline '
+    + 'then fill. The mount\'s own text lines are used as written',
   'text-marks': 'mark: wrap each phrase to mark in <em>; focus: no '
     + 'markup needed',
   'text-swap': 'the phrases are the mount\'s <li> or <span> children, '

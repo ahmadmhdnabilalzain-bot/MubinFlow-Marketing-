@@ -5880,12 +5880,17 @@
     "No path a maker can call (cap-map web-c, probe.txt)."
    ],
    "gap": [
-    "Open, condition 2 of 4vy (an order reaches it): held out of the",
-    "catalogue by the ui bans (4se C, 4sf), so no order can place it.",
-    "Unit capc-text-glyph: docs/verification/capc-text-glyph.txt."
+    "Closed 2026-12-21: built as a mono split (two ghost copies of the",
+    "words in the text's own colour, no pink or cyan), entered as the block",
+    "text-glyph (mode split); a stand-in order's concept places it; free",
+    "build and capture. The colour (RGB) split is not built: neon, barred",
+    "by 4sd s2. Unit capc-text-glyph: docs/verification/capc-text-",
+    "glyph.txt; reach: docs/verification/gap-ban-fit-a.txt; tests:",
+    "tools/web-orders.test.mjs, tools/web-assemble-fx.test.mjs."
    ],
    "unit": "capc-text-glyph",
-   "status": "open"
+   "status": "closed-with-proof",
+   "proof": "docs/verification/gap-ban-fit-a.txt"
   },
   {
    "id": "website.reactbits.tx09",
@@ -5904,9 +5909,11 @@
     "No path a maker can call (cap-map web-c, probe.txt)."
    ],
    "gap": [
-    "Open, condition 2 of 4vy (an order reaches it): held out of the",
-    "catalogue by the ui bans (4se C, 4sf), so no order can place it.",
-    "Unit capc-text-glyph: docs/verification/capc-text-glyph.txt."
+    "Open: the draw-on then fill is built, with no SVG (CSS outline wipe",
+    "then fill) and entered as the block text-glyph (mode outline); proof:",
+    "docs/verification/gap-ban-fit-a.txt. The gradient sheen is not built:",
+    "gradient text is barred by 4se C (gate gradient-text). Unit capc-text-",
+    "glyph: docs/verification/capc-text-glyph.txt."
    ],
    "unit": "capc-text-glyph",
    "status": "open"
@@ -6159,12 +6166,16 @@
     "No path a maker can call (cap-map web-c, probe.txt)."
    ],
    "gap": [
-    "Open, condition 2 of 4vy (an order reaches it): held out of the",
-    "catalogue by the ui bans (4sd s2). Unit capc-electric:",
-    "docs/verification/capc-electric.txt."
+    "Closed 2026-12-21: reworked to the bans (hairline stroke, no glow,",
+    "neutral palette), entered as the block electric, and a stand-in",
+    "order's concept places it; free build and capture. Unit capc-electric:",
+    "docs/verification/capc-electric.txt; reach: docs/verification/gap-ban-",
+    "fit-a.txt; tests: tools/web-orders.test.mjs, tools/web-assemble-",
+    "fx.test.mjs."
    ],
    "unit": "capc-electric",
-   "status": "open"
+   "status": "closed-with-proof",
+   "proof": "docs/verification/gap-ban-fit-a.txt"
   },
   {
    "id": "website.aceternity.cp03",

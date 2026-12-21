@@ -35146,6 +35146,21 @@
    ]
   },
   {
+   "id": "packages/site-runtime/src/fx/electric/draw.ts",
+   "rules": 1,
+   "kinds": "website",
+   "words": [
+    "// neon. One hairline pass, never wider than HAIRLINE, no ",
+    "shadow at all;"
+   ],
+   "check": "review",
+   "reasonKey": "guidance",
+   "reason": [
+    "guidance to an agent: the door hands it over (tested), and ",
+    "whether the work obeys it is judged by the reviewers"
+   ]
+  },
+  {
    "id": "packages/site-runtime/src/fx/electric/flash.ts",
    "rules": 1,
    "kinds": "website",
@@ -35158,6 +35173,20 @@
    "reason": [
     "guidance to an agent: the door hands it over (tested), and ",
     "whether the work obeys it is judged by the reviewers"
+   ]
+  },
+  {
+   "id": "packages/site-runtime/src/fx/electric/index.ts",
+   "rules": 1,
+   "kinds": "website",
+   "words": [
+    "* (the neon the bans refuse), pure white and pure black ",
+    "fall to paper. */"
+   ],
+   "check": "code",
+   "evidence": [
+    "packages/site-runtime/tests/client-model.test.ts",
+    "packages/site-runtime/tests/consent.test.ts"
    ]
   },
   {
@@ -35569,42 +35598,42 @@
    ]
   },
   {
-   "id": "packages/site-runtime/src/fx/text-glyph/draw-on.ts",
+   "id": "packages/site-runtime/src/fx/text-glyph/index.ts",
    "rules": 1,
    "kinds": "website",
    "words": [
-    "// getTotalLength, never guessed from the font size. The ",
-    "stroke runs"
+    "// The gradient sheen is not built: gradient text is ",
+    "banned (4se C)."
    ],
-   "check": "review",
-   "reasonKey": "guidance",
-   "reason": [
-    "guidance to an agent: the door hands it over (tested), and ",
-    "whether the work obeys it is judged by the reviewers"
-   ]
-  },
-  {
-   "id": "packages/site-runtime/src/fx/text-glyph/glitch.ts",
-   "rules": 1,
-   "kinds": "website",
-   "words": [
-    "// two pseudo-layers (copies of the words, never of single ",
-    "letters) sit"
-   ],
-   "check": "review",
-   "reasonKey": "guidance",
-   "reason": [
-    "guidance to an agent: the door hands it over (tested), and ",
-    "whether the work obeys it is judged by the reviewers"
+   "check": "code",
+   "evidence": [
+    "packages/site-runtime/tests/client-model.test.ts",
+    "packages/site-runtime/tests/consent.test.ts"
    ]
   },
   {
    "id": "packages/site-runtime/src/fx/text-glyph/plan.ts",
-   "rules": 1,
+   "rules": 2,
    "kinds": "website",
    "words": [
     "// shape by their neighbours, so a joined script is never ",
-    "split into"
+    "split into ⏎ // There is no sheen: gradient text is banned ",
+    "(4se C)."
+   ],
+   "check": "review",
+   "reasonKey": "guidance",
+   "reason": [
+    "guidance to an agent: the door hands it over (tested), and ",
+    "whether the work obeys it is judged by the reviewers"
+   ]
+  },
+  {
+   "id": "packages/site-runtime/src/fx/text-glyph/split.ts",
+   "rules": 1,
+   "kinds": "website",
+   "words": [
+    "// revert() removes them. It plays a few times and stops, ",
+    "never loops"
    ],
    "check": "review",
    "reasonKey": "guidance",

@@ -104,6 +104,22 @@ export const FX_B: WebBlockDescriptor[] = [
     rtl: { supported: true, how: "The text keeps the page direction." },
     fallback: "The mount's own words, still selectable. " + GL,
     needs: ["none"] },
+  { id: "text-glyph", package: PKG, family: "text", kind: "mount",
+    mount: "mountTextGlyph",
+    what: "The mount's own words either jitter as two faint ghost " +
+      "copies a few times and settle, or wipe on as a hairline outline " +
+      "and then fill. No colour split, no gradient.",
+    props: obj({
+      mode: pick("split", ["split", "outline"], "Which effect"),
+      seconds: num(1, 0.4, 3, "Time of one pass in s"),
+      shift: num(3, 1, 6, "Split jitter in px", "integer"),
+    }),
+    budget: { gzipBytes: 2500 },
+    reducedMotion: "The words show at once, filled; no ghost is made.",
+    rtl: { supported: true, how: "The outline wipes in from the end " +
+      "edge; Arabic keeps the plain words." },
+    fallback: "The mount's own words.",
+    needs: ["none"] },
   { id: "text-marks", package: PKG, family: "text", kind: "mount",
     mount: "markPhrase",
     what: "Marks phrases of the mount's own text as the page scrolls " +
