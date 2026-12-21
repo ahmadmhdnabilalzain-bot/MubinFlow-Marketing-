@@ -383,13 +383,20 @@
     "tools/web-adapters-live.mjs",
     "tools/web-reach-stage-live.mjs",
     "tools/fixtures/w-reach-pool-live.mjs",
-    "tools/live/web-media/live.mjs"
+    "tools/live/web-media/live.mjs",
+    "tools/web-capc-wire-live.mjs"
    ]
   },
   {
    "why": "door A/B measurement on test answers; delivers nothing",
    "files": [
     "tools/lib/door-ab-run.mjs"
+   ]
+  },
+  {
+   "why": "a local spelling checker call on this machine; makes nothing",
+   "files": [
+    "tools/lib/arabic-tools-tier.mjs"
    ]
   }
  ]
