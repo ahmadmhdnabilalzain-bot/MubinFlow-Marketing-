@@ -355,11 +355,14 @@ first time.
   gooey="dock", max:number=1.7, radius:number=140, repeat:integer=4,
   blur:number=9 the mount is the <nav>; its <a> links are the items. Budget:
   3.5 KB gzip. RTL: yes.
-- paper-fx: A card that flips between two faces, or a card with a perforated
-  stub that tears off. props: mode:flip | tear="flip", ms:integer=600,
-  perspective:integer=1200, perforation:number=0.25, seed:integer=7 flip: two
+- paper-fx: A card that flips between two faces, a card with a perforated
+  stub that tears off, or a sticker whose corner peels. props: mode:flip |
+  tear | corner="flip", ms:integer=600, perspective:integer=1200,
+  perforation:number=0.25, seed:integer=7, flap:string="#e4e7eb" flip: two
   children, data-face=front and data-face=back; tear: the mount is the card
-  with a stub on its start edge. Budget: 3.5 KB gzip. RTL: yes.
+  with a stub on its start edge; corner: the mount is the sticker whose corner
+  peels; props.flap is a grey or brand colour for its back, never beige.
+  Budget: 3.5 KB gzip. RTL: yes.
 - particle-form: Particles that form a word or an SVG path (shaped at build
   time; a set path wins over the word), scatter from the pointer and flow
   home. props: word:string="دبي", path:string="", colour:string="#ffffff",
@@ -503,11 +506,13 @@ first time.
   props: glbUrl:string="/models/shards.glb", shards:integer=24, mode:pin |
   pass="pin". Budget: 9.0 KB gzip. RTL: yes.
 - site-utils: A small page utility on the mount: a reading progress bar, a
-  header that hides on scroll down, a share button or squircle corners. props:
-  mode:progress | hide | share | squircle="progress",
-  colour:string="currentColor", height:integer=3, radius:integer=28 progress,
-  squircle: the mount's text is the label; hide: the mount is the <header>;
-  share: its text is the label. Budget: 2.5 KB gzip. RTL: yes.
+  header that hides on scroll down, a share button, squircle corners or
+  single-key shortcuts that move down, up and to search. props: mode:progress
+  | hide | share | squircle | keys="progress", colour:string="currentColor",
+  height:integer=3, radius:integer=28 progress, squircle: the mount's text is
+  the label; hide: the mount is the <header>; share: its text is the label;
+  keys: its text names the shortcuts (J down, K up, / search). Budget: 2.5 KB
+  gzip. RTL: yes.
 - strands-hair: Hair or fur strands on a dome or plane that sway with wind
   and bend away from the pointer. props: count:integer=2000, points:integer=8,
   length:number=1, width:number=0.01, root:string="#3a2a20",
@@ -543,7 +548,7 @@ first time.
   RTL: yes.
 - text-marks: Marks phrases of the mount's own text as the page scrolls in,
   or moves a focus from word to word. props: mode:mark | focus="mark",
-  kind:highlight | underline="highlight", duration:integer=700,
+  kind:highlight | underline | strike="highlight", duration:integer=700,
   interval:integer=1400, blur:number=3 mark: wrap each phrase to mark in <em>;
   focus: no markup needed. Budget: 3.5 KB gzip. RTL: yes.
 - text-preset: Twenty named per-glyph headline presets, ten in and ten out,
