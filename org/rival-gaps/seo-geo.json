@@ -952,16 +952,20 @@
     ]
    },
    "ours": [
-    "packages/ai-visibility builds llms.txt, llms-full, the",
-    "audit sheet and the score; the search order pack writes",
-    "none."
+    "The search order's hand-over pack carries geo/llms.txt,",
+    "geo/llms-full.txt, a 40-question geo/ai-audit-sheet.csv with",
+    "five blank engine columns and geo/readiness-score.json, made",
+    "only from pages the geo audit read."
    ],
    "gap": [
-    "BUILT-UNREACHED (S04, S05, S13, S15). Unit adds the four",
-    "files to the order's hand-over pack."
+    "Closed (S04, S05, S13, S15): built and reached through the",
+    "order. No engine has been asked, so the sheet columns stay",
+    "blank."
    ],
    "unit": "parity-geo-files",
-   "status": "open"
+   "status": "closed-with-proof",
+   "proof": "docs/verification/parity-geo-files.txt",
+   "test": "packages/worker-service/tests/search-pack-geo.test.ts"
   },
   {
    "id": "seo-geo.seosherpa.cap-themes",

@@ -22,6 +22,7 @@ import { startWeekly, type WeeklyPorts, type WeeklyState }
 import {
   placementFiles, placementsStep, type PageRead, type PlacementList,
 } from "./search-placements";
+import { geoFilesOf, type GeoRead } from "./search-geo";
 import {
   changeSetOf, packFiles, setProblems, unwritten,
   type Approval, type ChangeSet, type FindingIn,
@@ -68,6 +69,8 @@ export type SearchOrder = {
   /** Keyword themes and content briefs, made after the audits. */
   themes?: ThemeSet;
   set?: ChangeSet; returns: number; pack?: Record<string, string>;
+  /** The AI-visibility files made from the pages the geo audit read. */
+  geo?: Record<string, string>;
   stuck?: string;
   /** What one month of this order includes (the AI-answer checks). */
   plan?: SearchPlan;
@@ -105,6 +108,8 @@ export type Rules = { seat: string; escalateTo: string;
 /** What the machine calls. Each audit gives its findings. */
 export interface SearchPorts {
   audit(step: string, site: string): Promise<FindingIn[]>;
+  /** The pages the AI reading saw; the geo files come only from them. */
+  geoRead?(site: string): Promise<GeoRead>;
   approve(set: ChangeSet, seat: string): Promise<Approval>;
   store(order: SearchOrder, files: Record<string, string>): Promise<void>;
   /** Keeps the delivery zip and its set-up guide. */
@@ -182,6 +187,10 @@ async function run(o: SearchOrder, s: Step, p: SearchPorts, at: string,
   if (s.id.startsWith("fix-")) return fixRun(o, p, s.id, at);
   if (s.id.startsWith("audit-")) {
     o.findings.push(...await p.audit(s.id, o.site));
+    if (s.id === "audit-geo" && p.geoRead) {
+      const geo = geoFilesOf(await p.geoRead(o.site), o.brief, at);
+      if (Object.keys(geo).length > 0) o.geo = geo;
+    }
   } else if (s.id === "themes") {
     o.themes = themesOf({ site: o.site, at, findings: o.findings,
       ...(o.brief ? { brief: o.brief } : {}) });
@@ -206,7 +215,7 @@ async function run(o: SearchOrder, s: Step, p: SearchPorts, at: string,
   } else if (s.id === "handover") {
     const places = await placementsStep(o, p, at);
     if (places) o.placements = places;
-    o.pack = { ...packFiles(o.set as ChangeSet),
+    o.pack = { ...packFiles(o.set as ChangeSet, o.geo),
       ...placementFiles(places), ...themeFiles(o.themes) };
     await p.store(o, o.pack);
     const z = deliveryZip(o.pack);
