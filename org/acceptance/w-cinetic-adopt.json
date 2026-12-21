@@ -7,8 +7,10 @@
  "checks": [
   {"cmd": "node --test tools/pace-review.test.mjs tools/export-review.test.mjs",
    "output": "pass 32, fail 0"},
-  {"cmd": "node tools/validate-pack.mjs skills/video-editing", "output": "PASS"},
-  {"cmd": "node tools/validate-pack.mjs skills/motion-design", "output": "PASS"},
+  {"cmd": "node tools/validate-pack.mjs skills/video-editing",
+   "output": "PASS"},
+  {"cmd": "node tools/validate-pack.mjs skills/motion-design",
+   "output": "PASS"},
   {"cmd": "node tools/pool.mjs ingest-check", "output": "ok"},
   {"cmd": "node tools/build-pool.mjs --check", "output": "current"}
  ],
