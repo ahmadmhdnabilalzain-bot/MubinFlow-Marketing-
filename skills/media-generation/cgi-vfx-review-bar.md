@@ -8,7 +8,8 @@ shot with an effect before hand-over. An added product that floats,
 with no shadow and a pasted-on look, fails R4.
 Rules carry ids (R1, R2 ...). The agent cannot watch: each check
 names its input (sampled frames, frame difference scores, measured
-motion checks, the viewer's report). With no input the answer is "cannot judge" (judging.md).
+motion checks, the viewer's report). With no input the answer is
+"cannot judge" (judging.md).
 
 ## The bar: ten checks, each pass or fail
 
