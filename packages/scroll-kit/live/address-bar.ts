@@ -6,6 +6,7 @@ import { execFileSync } from "node:child_process";
 import fs from "node:fs";
 import path from "node:path";
 import { createRequire } from "node:module";
+import { scriptBeforeRule } from "./baseline";
 import { extractFrames, simpleTimeline, writeSite } from "../src";
 
 const { chromium } = createRequire(import.meta.url)("playwright");
@@ -30,8 +31,7 @@ if (!site.ok) throw new Error(site.message);
 const dir = path.join(out, "site");
 const frameJs = fs.readFileSync(new URL("../src/runtime/frames.cjs",
   import.meta.url), "utf8");
-const was = execFileSync("git", ["show",
-  "HEAD:packages/scroll-kit/src/runtime/scrub.cjs"], { encoding: "utf8" });
+const was = scriptBeforeRule();
 const now = fs.readFileSync(new URL("../src/runtime/scrub.cjs",
   import.meta.url), "utf8");
 
