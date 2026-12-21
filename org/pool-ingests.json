@@ -12936,7 +12936,8 @@
    "prefixChanged": []
   },
   {
-   "file": "skills/managing-director/examples/positioning-and-catalogue-case.md",
+   "file":
+    "skills/managing-director/examples/positioning-and-catalogue-case.md",
    "sha": "aaf38819a9408da7",
    "service": "common",
    "segment": "studies",
@@ -13886,7 +13887,8 @@
    ]
   },
   {
-   "file": "skills/generation-specialist/frameworks/makers-picture-nano-banana.md",
+   "file":
+    "skills/generation-specialist/frameworks/makers-picture-nano-banana.md",
    "sha": "eae8a4b30a09e814",
    "service": "website",
    "segment": "craft",
@@ -14248,7 +14250,8 @@
    ]
   },
   {
-   "file": "skills/generation-specialist/frameworks/makers-picture-nano-banana.md",
+   "file":
+    "skills/generation-specialist/frameworks/makers-picture-nano-banana.md",
    "sha": "583f88d0d5629fa3",
    "service": "website",
    "segment": "craft",
@@ -14311,6 +14314,150 @@
    "after": {
     "1": 0,
     "2": 4,
+    "3": 0,
+    "4": 0,
+    "5": 0,
+    "6": 0,
+    "7": 0,
+    "8": 0,
+    "9": 0,
+    "10": 0,
+    "11": 0,
+    "12": 0
+   },
+   "prefixChanged": []
+  },
+  {
+   "file": "skills/media-generation/judging.md",
+   "sha": "dc2fff05c8be19bd",
+   "service": "website",
+   "segment": "craft",
+   "date": "2026-12-21",
+   "before": {
+    "1": 0,
+    "2": 0,
+    "3": 0,
+    "4": 0,
+    "5": 0,
+    "6": 0,
+    "7": 0,
+    "8": 0,
+    "9": 0,
+    "10": 0,
+    "11": 0,
+    "12": 0
+   },
+   "after": {
+    "1": 0,
+    "2": 0,
+    "3": 0,
+    "4": 0,
+    "5": 0,
+    "6": 0,
+    "7": 0,
+    "8": 0,
+    "9": 0,
+    "10": 0,
+    "11": 0,
+    "12": 0
+   },
+   "prefixChanged": []
+  },
+  {
+   "file": "skills/media-generation/judging.md",
+   "sha": "dc2fff05c8be19bd",
+   "service": "social-content",
+   "segment": "craft",
+   "date": "2026-12-21",
+   "before": {
+    "1": 0,
+    "2": 0,
+    "3": 0,
+    "4": 0,
+    "5": 0,
+    "6": 0,
+    "7": 0,
+    "8": 0,
+    "9": 0,
+    "10": 0,
+    "11": 0,
+    "12": 0
+   },
+   "after": {
+    "1": 0,
+    "2": 0,
+    "3": 0,
+    "4": 0,
+    "5": 0,
+    "6": 0,
+    "7": 0,
+    "8": 0,
+    "9": 0,
+    "10": 0,
+    "11": 0,
+    "12": 0
+   },
+   "prefixChanged": []
+  },
+  {
+   "file": "skills/media-generation/judging.md",
+   "sha": "dc2fff05c8be19bd",
+   "service": "social-campaigns",
+   "segment": "craft",
+   "date": "2026-12-21",
+   "before": {
+    "1": 0,
+    "2": 0,
+    "3": 0,
+    "4": 0,
+    "5": 0,
+    "6": 0,
+    "7": 0,
+    "8": 0,
+    "9": 0,
+    "10": 0,
+    "11": 0,
+    "12": 0
+   },
+   "after": {
+    "1": 0,
+    "2": 0,
+    "3": 0,
+    "4": 0,
+    "5": 0,
+    "6": 0,
+    "7": 0,
+    "8": 0,
+    "9": 0,
+    "10": 0,
+    "11": 0,
+    "12": 0
+   },
+   "prefixChanged": []
+  },
+  {
+   "file": "skills/media-generation/judging.md",
+   "sha": "dc2fff05c8be19bd",
+   "service": "ugc-photo-video",
+   "segment": "craft",
+   "date": "2026-12-21",
+   "before": {
+    "1": 0,
+    "2": 0,
+    "3": 0,
+    "4": 0,
+    "5": 0,
+    "6": 0,
+    "7": 0,
+    "8": 0,
+    "9": 0,
+    "10": 0,
+    "11": 0,
+    "12": 0
+   },
+   "after": {
+    "1": 0,
+    "2": 0,
     "3": 0,
     "4": 0,
     "5": 0,

@@ -5,7 +5,9 @@ token is counted as four characters unless a line says it was measured.
 
 ## What was upgraded (from git)
 
-147 commits touched the pool's map, scope, cards or door in the last day:
+149 commits touched the pool's map, scope, cards or door in the last day:
+- Wrap long ingest lines
+- Bring Nano Banana 3 prompting knowledge to current best practice
 - W-PACK-30: social packages 16 and 30 a month across the packs
 - Regenerate after 4wu
 - Ledger 4wu: add the craft the owner did not send
@@ -19,19 +21,17 @@ token is counted as four characters unless a line says it was measured.
 - LEDGER 4wt: retrieval judged on paraphrase, held-out, 85 per cent floor
 - Block props and long enums to enums.md, exports question held in English,
   Arabic scope, README setup
-- parity-fx-block: pool files regenerated after the base merge
-- Regenerate after W-RETRIEVAL merge and LEDGER 4wp-4ws
 
-Ingest journal: 13 ingests on 2026-12-20, 2026-12-21.
+Ingest journal: 17 ingests on 2026-12-20, 2026-12-21.
 
 ## What it includes
 
-2079 sources, 12529 KB.
+2079 sources, 12530 KB.
 
 | segment | sources | size |
 | --- | --- | --- |
 | rules | 25 | 190 KB |
-| craft | 950 | 6439 KB |
+| craft | 950 | 6440 KB |
 | taste | 40 | 125 KB |
 | studies | 829 | 4450 KB |
 | review-bar | 214 | 1190 KB |
@@ -46,7 +46,7 @@ Ingest journal: 13 ingests on 2026-12-20, 2026-12-21.
 
 ## Common knowledge copied into it
 
-1776 sources (10532 KB) are common to every service and copied into this one;
+1776 sources (10534 KB) are common to every service and copied into this one;
 208 (1298 KB) are shared with some services; 95 (704 KB) are this service's
 own.
 - docs/standards/judge-standards.md (146 KB)

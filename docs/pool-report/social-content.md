@@ -6,7 +6,9 @@ measured.
 
 ## What was upgraded (from git)
 
-147 commits touched the pool's map, scope, cards or door in the last day:
+149 commits touched the pool's map, scope, cards or door in the last day:
+- Wrap long ingest lines
+- Bring Nano Banana 3 prompting knowledge to current best practice
 - W-PACK-30: social packages 16 and 30 a month across the packs
 - Regenerate after 4wu
 - Ledger 4wu: add the craft the owner did not send
@@ -20,21 +22,19 @@ measured.
 - LEDGER 4wt: retrieval judged on paraphrase, held-out, 85 per cent floor
 - Block props and long enums to enums.md, exports question held in English,
   Arabic scope, README setup
-- parity-fx-block: pool files regenerated after the base merge
-- Regenerate after W-RETRIEVAL merge and LEDGER 4wp-4ws
 
-Ingest journal: 56 ingests on 2026-12-20, 2026-12-21.
+Ingest journal: 71 ingests on 2026-12-20, 2026-12-21.
 
 ## What it includes
 
-4491 sources, 24744 KB.
+4491 sources, 24762 KB.
 
 | segment | sources | size |
 | --- | --- | --- |
 | rules | 30 | 236 KB |
-| craft | 1584 | 10137 KB |
+| craft | 1584 | 10151 KB |
 | taste | 76 | 224 KB |
-| studies | 2520 | 12578 KB |
+| studies | 2520 | 12582 KB |
 | review-bar | 233 | 1231 KB |
 | order-steps | 48 | 338 KB |
 
@@ -47,8 +47,8 @@ Ingest journal: 56 ingests on 2026-12-20, 2026-12-21.
 
 ## Common knowledge copied into it
 
-1776 sources (10532 KB) are common to every service and copied into this one;
-2400 (12582 KB) are shared with some services; 315 (1641 KB) are this
+1776 sources (10534 KB) are common to every service and copied into this one;
+2400 (12598 KB) are shared with some services; 315 (1641 KB) are this
 service's own.
 - docs/standards/judge-standards.md (146 KB)
 - skills/measurement/sources.md (124 KB)

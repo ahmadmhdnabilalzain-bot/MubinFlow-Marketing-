@@ -20605,8 +20605,8 @@
    "rules": 1,
    "kinds": "all",
    "words": [
-    "* hour needing at least two posts. A platform with fewer ",
-    "posts has no"
+    "* hour needing at least two posts. Under 20 posts in all: ",
+    "none, and"
    ],
    "check": "review",
    "reasonKey": "guidance",
@@ -26438,6 +26438,20 @@
    ]
   },
   {
+   "id": "packages/host-prod/src/logo-wiring.ts",
+   "rules": 1,
+   "kinds": "logo-and-identity",
+   "words": [
+    "* labelled stand-in. `real` is the real kit maker, given ",
+    "only when"
+   ],
+   "check": "code",
+   "evidence": [
+    "packages/host-prod/tests/logo-naming-wire.test.ts",
+    "packages/host-prod/tests/order-machines.test.ts"
+   ]
+  },
+  {
    "id": "packages/host-prod/src/mail-transport.ts",
    "rules": 2,
    "kinds": "all",
@@ -31860,11 +31874,12 @@
   },
   {
    "id": "packages/media-gen/src/prompt-grammar-picture.ts",
-   "rules": 2,
+   "rules": 3,
    "kinds": "all",
    "words": [
     "// in the picture are never asked: a clean zone is left ",
-    "and described ⏎ /** What must not change, as one line. */"
+    "and described ⏎ /** Kinds whose request must say where the ",
+    "light comes from. */"
    ],
    "check": "review",
    "reasonKey": "guidance",
@@ -39766,7 +39781,7 @@
    "kinds": "logo-and-identity",
    "words": [
     "// a claim about a domain, a registration or a price: ",
-    "never in a name ⏎ * one with its reason and never throws ",
+    "never in a name. ⏎ * one with its reason and never throws ",
     "out of the order's run. */"
    ],
    "check": "code",
@@ -39803,11 +39818,12 @@
   },
   {
    "id": "packages/worker-service/src/logo-standin.ts",
-   "rules": 1,
+   "rules": 3,
    "kinds": "logo-and-identity",
    "words": [
-    "// no brief line, no step: the order never asks for it ",
-    "either"
+    "/** The real kit maker, joined only when visual making is ",
+    "open (4tr): ⏎ /** The folders the real kit must hold ",
+    "before its gates pass. */"
    ],
    "check": "code",
    "evidence": [
@@ -72055,8 +72071,8 @@
    "kinds": "all",
    "words": [
     "to have licences to edit; PDFs and images do not [S26]. ⏎ ",
-    "4K output (4K only when the client's brief asks for it in ",
-    "writing)."
+    "4K or 8K output (4K or 8K only when the client's brief ",
+    "asks for it"
    ],
    "check": "review",
    "reasonKey": "guidance",
@@ -80604,7 +80620,7 @@
   },
   {
    "id": "skills/media-generation/choosing-models.md",
-   "rules": 6,
+   "rules": 5,
    "kinds": "social-content ugc-photo-video",
    "words": [
     "take a field from there, never from memory. ElevenLabs ",
@@ -80636,7 +80652,7 @@
   },
   {
    "id": "skills/media-generation/judging.md",
-   "rules": 10,
+   "rules": 14,
    "kinds": "social-content ugc-photo-video",
    "words": [
     "gives, against the brief, with evidence, and cite it: ",
@@ -80859,12 +80875,12 @@
   },
   {
    "id": "skills/media-generation/still-requests.md",
-   "rules": 9,
+   "rules": 13,
    "kinds": "social-content ugc-photo-video",
    "words": [
     "2. **Edit from the client's photo.** Use when the product ",
-    "itself must ⏎ the thing that must not change (\"keep the ",
-    "pack exactly as in image"
+    "itself must ⏎ surface\"), and name what must not change ",
+    "(\"keep the pack exactly as"
    ],
    "check": "review",
    "reasonKey": "guidance",
