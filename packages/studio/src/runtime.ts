@@ -3,6 +3,7 @@
 import { sceneAt, type Prepared } from './scene';
 import { SVG_TAGS, type StudioNode, type StyleValue } from './node';
 import type { BoxEffect } from './box';
+import { whenStudioReady } from './ready';
 
 declare global {
   interface Window {
@@ -179,6 +180,7 @@ async function seek(frame: number) {
 }
 
 async function ready() {
+  await whenStudioReady();
   const faces = window.__DATA.composition.fonts;
   await Promise.all(faces.map((f) =>
     document.fonts.load(`${f.weight} 40px "studio-${f.id}"`, 'Aa مرحبا')));

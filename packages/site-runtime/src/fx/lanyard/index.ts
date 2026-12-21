@@ -1,6 +1,6 @@
 // A hanging badge on a physics rope for a hero or a team section. The
 // visitor can grab it, throw it and watch it swing to rest. A page that
-// must not move (reduced motion, data saver, low memory, no WebAssembly)
+// must not move (reduced motion, data saver, low memory)
 // gets one posed badge image and no loop. Arrow keys push the badge, so
 // the effect needs no pointer.
 import type { Env } from "../../capabilities";
@@ -10,7 +10,8 @@ import { wireBadge } from "./wire";
 import { DEFAULT_RIG, STEP, type Rig, type RigOptions }
   from "./rig-config";
 
-// The engine (a WebAssembly build) loads only for the live form.
+import { createRig } from "./rig";
+
 export * from "./rig";
 export * from "./badge";
 
@@ -21,8 +22,7 @@ export interface LanyardPlan { form: LanyardForm; reason: string;
   rig: RigOptions }
 
 /** Pure choice of how a page shows the badge. */
-export function planLanyard(env: Env, want: LanyardWant,
-  wasm = typeof WebAssembly === "object"): LanyardPlan {
+export function planLanyard(env: Env, want: LanyardWant): LanyardPlan {
   const rig: RigOptions = { ...DEFAULT_RIG,
     length: want.length ?? DEFAULT_RIG.length,
     links: want.links ?? (env.coarsePointer ? 4 : DEFAULT_RIG.links) };
@@ -31,7 +31,6 @@ export function planLanyard(env: Env, want: LanyardWant,
   if (env.reducedMotion) return still("reduced motion");
   if (env.saveData) return still("data saver");
   if (env.lowMemory) return still("low memory");
-  if (!wasm) return still("no WebAssembly");
   return { form: "live", reason: "full", rig };
 }
 
@@ -77,12 +76,6 @@ export async function mountLanyard(host: HTMLElement, want: LanyardWant,
     return { form: "still", reason, destroy: () => { host.innerHTML = ""; } };
   };
   if (plan.form === "still") return still(plan.reason);
-  let engine: typeof import("./rig");
-  try {
-    engine = await import("./rig");
-    await engine.engineReady();
-  } catch { return still("engine failed"); }
-  const { createRig } = engine;
   const view = fitView(w, h, plan.rig.length, plan.rig.badgeHalf);
   const rig = createRig({ ...plan.rig, bounds: w / 2 / view.scale });
   const dom = liveDom(host, want, view, plan.rig);

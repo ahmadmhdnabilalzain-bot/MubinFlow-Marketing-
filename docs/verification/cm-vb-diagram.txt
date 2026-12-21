@@ -59,3 +59,13 @@ Spend: USD 0. No fal call; no model step.
 Rows closed (for the lead): t27.
 Left open: registration of the family and the ninth folder name in
 tests/families.test.ts (lead).
+
+FIX-STUDIO-RENDERED live run, 2026-12-21 (family registered)
+- Through the real renderer (Chromium page, real fonts, the stand-in
+  backdrop assets/standin/scene.webm; real media was blocked, below).
+- Script: packages/studio/scripts/prove-families.ts, run with tsx from
+  packages/studio. Counts and bytes only; no visual judgement (4tr).
+- flow diagram en: 12 frames sampled, 11 distinct, drawn in 12/12; ink 10 (10 inside safe); rest frame twice identical
+- flow diagram ar: 12 frames sampled, 11 distinct, drawn in 12/12; ink 10 (10 inside safe); rest frame twice identical
+- flow diagram column: 12 frames sampled, 11 distinct, drawn in 12/12; ink 10 (10 inside safe); rest frame twice identical
+Spend: USD 0.
