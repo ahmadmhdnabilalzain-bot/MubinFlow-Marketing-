@@ -34,7 +34,8 @@ export function usesOf(m) {
     ...(m.rive ? { rive: m.rive.file } : {}),
     ...(m.alpha ? { alpha: true } : {}), ...(m.loop ? { loop: true } : {}),
     ...(m.batch ? { batchRows: m.batch.rows?.length } : {}),
-    ...(m.dialogue ? { dialogue: true } : {}) };
+    ...(m.dialogue ? { dialogue: true } : {}),
+    ...(m.captions ? { captions: m.captions.lang } : {}) };
 }
 
 /** The piece's film record: made, or `{ error }`. Not a film: none. A

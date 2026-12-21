@@ -11875,11 +11875,15 @@
    "services": [
     "logo-and-identity",
     "website",
-    "social-content"
+    "social-content",
+    "social-campaigns"
    ],
    "segment": "studies",
    "in": {
     "social-content": {
+     "segment": "craft"
+    },
+    "social-campaigns": {
      "segment": "craft"
     }
    }

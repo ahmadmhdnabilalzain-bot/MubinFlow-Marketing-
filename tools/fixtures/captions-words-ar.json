@@ -1,0 +1,21 @@
+{"version": 1, "language": "ar", "engine": "faster-whisper", "duration": 8.05,
+"words":[
+{"text":"مرحبا","start":0.0,"end":0.4,"score":0.9},
+{"text":"بكم","start":0.45,"end":0.85,"score":0.9},
+{"text":"في","start":0.9,"end":1.3,"score":0.9},
+{"text":"دبي.","start":1.35,"end":1.75,"score":0.9},
+{"text":"تخفيضات","start":1.8,"end":2.2,"score":0.9},
+{"text":"الصيف","start":2.25,"end":2.65,"score":0.9},
+{"text":"تبدأ","start":2.7,"end":3.1,"score":0.9},
+{"text":"اليوم.","start":3.15,"end":3.55,"score":0.9},
+{"text":"كل","start":3.6,"end":4.0,"score":0.9},
+{"text":"شيء","start":4.05,"end":4.45,"score":0.9},
+{"text":"بنصف","start":4.5,"end":4.9,"score":0.9},
+{"text":"السعر","start":4.95,"end":5.35,"score":0.9},
+{"text":"في","start":5.4,"end":5.8,"score":0.9},
+{"text":"متجرنا","start":5.85,"end":6.25,"score":0.9},
+{"text":"الجديد","start":6.3,"end":6.7,"score":0.9},
+{"text":"في","start":6.75,"end":7.15,"score":0.9},
+{"text":"مرسى","start":7.2,"end":7.6,"score":0.9},
+{"text":"دبي.","start":7.65,"end":8.05,"score":0.9}
+]}

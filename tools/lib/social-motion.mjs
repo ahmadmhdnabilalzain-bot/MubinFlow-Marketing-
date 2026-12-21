@@ -15,6 +15,7 @@ import { SEAM_PROPS, STEPS_TEXT, extraParts, makeOverlays, prepareMotion,
   stepsRefusal, thenClips } from './social-motion-steps.mjs';
 import { alphaOut, batchOf, batchRefusal, dialogueOf, fillProps,
   loopOf } from './social-motion-after.mjs';
+import { makeCaptions } from './captions-run.mjs';
 import { isMade, makeLayers, stubLayers } from './social-layers.mjs';
 
 const pkg = (f) => new URL(`../../packages/${f}`, import.meta.url).href;
@@ -229,7 +230,8 @@ export async function renderMotion({ motion, plate, id, dir, doors }) {
   }
 }
 
-/** The steps beside the film: alpha, loop, batch, dialogue. Each says
+/** The steps beside the film: alpha, loop, batch, dialogue, captions.
+ * Each says
  * what it made or why it could not; one failing does not stop the
  * film. */
 async function steps({ motion, rel, comp, id, dir, film, overlays }) {
@@ -245,5 +247,7 @@ async function steps({ motion, rel, comp, id, dir, film, overlays }) {
       overlays), id, dir }));
   if (motion.dialogue) put('dialogue', await dialogueOf({
     dialogue: motion.dialogue }));
+  if (motion.captions) put('captions', await makeCaptions({
+    captions: motion.captions, dir, id, film }));
   return out;
 }

@@ -6,6 +6,7 @@
 // refuses what the studio would refuse, in words, before any render,
 // and builds the composition pieces. Run under tsx.
 import { dialogueRefusal } from './social-genfilm-plan.mjs';
+import { RATIOS, captionsRefusal } from './captions-spec.mjs';
 import fs from 'node:fs';
 import path from 'node:path';
 import { createHash } from 'node:crypto';
@@ -17,7 +18,7 @@ const repoDir = new URL('../../', import.meta.url).pathname;
 
 /** The steps a motion may carry, and the props the seam fills itself. */
 export const STEP_KEYS = ['finish', 'then', 'lottie', 'rive', 'alpha',
-  'loop', 'batch', 'dialogue'];
+  'loop', 'batch', 'dialogue', 'captions'];
 /** Props of a component that the seam makes; the writer gives none. */
 export const SEAM_PROPS = { 'write-on': ['outline', 'outlineWidth',
   'outlineAscent', 'outlineDescent'] };
@@ -50,6 +51,12 @@ export const STEPS_TEXT = [
   '- dialogue: { line, scene }: plan one spoken take for the line '
   + '(its length is fitted before any spend); a call is planned only '
   + 'when the client\'s locked speaker and voice are on the order.',
+  '- captions: { lang, audio, ratio?, model?, burn? }: timed captions '
+  + 'for a voice-over file kept beside the film (`audio`, a file name): '
+  + 'heard locally, grouped to reading speed, written as SRT and ASS '
+  + '(Arabic right to left), the sound set to -14 LUFS, and burned in '
+  + 'inside the frame\'s safe zone. lang is en or ar; ratio 9:16 (the '
+  + 'film\'s own), 4:5 or 1:1 with burn false.',
 ].join('\n');
 
 const obj = (v) => v && typeof v === 'object' && !Array.isArray(v);
@@ -101,6 +108,8 @@ export async function stepsRefusal(motion) {
   if (motion.dialogue && typeof motion.dialogue.line !== 'string') {
     bad('dialogue is { line, scene }: the line is the words spoken');
   } else if (motion.dialogue) out.push(...dialogueRefusal(motion.dialogue));
+  if (motion.captions !== undefined) out.push(...captionsRefusal(
+    motion.captions, RATIOS['9:16']));
   for (const k of ['alpha', 'loop']) {
     if (motion[k] !== undefined && motion[k] !== true) {
       bad(`${k} is true or left out`);

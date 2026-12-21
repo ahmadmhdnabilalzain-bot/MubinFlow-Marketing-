@@ -659,6 +659,10 @@
    "files": 1559,
    "bytes": 10288203
   },
+  "social-campaigns/craft": {
+   "files": 1641,
+   "bytes": 10862266
+  },
   "website/craft": {
    "files": 1682,
    "bytes": 11006672
@@ -670,10 +674,6 @@
   "seo-geo/craft": {
    "files": 948,
    "bytes": 6588927
-  },
-  "social-campaigns/craft": {
-   "files": 1640,
-   "bytes": 10855971
   },
   "ugc-photo-video/craft": {
    "files": 1469,
@@ -10794,7 +10794,7 @@
      "captions-craft.md": [
       "Playbook: timed captions for a reel or a story",
       "Use when a UAE client's video carries speech an...",
-      "716f25c5092bb739",
+      "408b30333a0c5c37",
       "studies",
       6295
      ]

@@ -57,7 +57,7 @@ than the speech; never hold a caption into the next speaker's words.
 ## Arabic
 
 - The ASS style is Encoding 178 and the font is Noto Sans Arabic Bold,
-  shipped in the brand kit; the type is set about 12 percent larger
+  shipped in the brand kit; the type is set about 10 percent larger
   than the Latin so the two read as one size.
 - Write the words in logical order, as they are spoken. Do not reverse
   them and do not add direction marks: the player applies the
