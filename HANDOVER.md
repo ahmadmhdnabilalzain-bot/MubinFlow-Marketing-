@@ -2,7 +2,7 @@
 
 ## START HERE (lead, 20 December 2026: new account)
 
-Updated: 2026-12-21T13:40Z
+Updated: 2026-12-21T14:00Z
 
 Rule 4uw: the lead pushes this file at least every 30 minutes while
 work runs. Live state is in "Running now" below. Rule 4ux: when load
@@ -39,6 +39,12 @@ of `claude/keen-hawking-l3f8cw`). Older state is in
   in parallel (image-look, mockup-still, mark-3d, relight-order; they
   append to web-bake-blocks.mjs and web-notes.mjs, resolve at merge).
   Chain E (cursor, fx, scroll blocks) starts after D merges. 24 running.
+- 14:00: merged W-STAGING-2 (Render deploys the integration branch;
+  sign-in form and health 200 live, lead re-checked) and
+  W-WEB-FIX-SITE r2. RunPod key saved on the environment
+  (api.runpod.io works; 60 GB volume, no pods). Next: GPU font
+  measure (cap USD 2), ui-bans lab breaches, held-list guard,
+  FIX-SUITE-3 slice 8. Own site: concept attempt 9 running.
 - 13:40: merged FIX-SUITE-3 3h, W-INSTANT-BUILD r2 and W-WEB-FIX-SITE
   (accepted; lab rebuild 0 faults on six sites). Render web is on
   Standard (owner clicked); Supabase sign-in vars set; W-STAGING-2
