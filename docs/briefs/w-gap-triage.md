@@ -3,7 +3,7 @@ ROLE: WORKER
 # W-GAP-TRIAGE: re-mark rival gap rows by the owner's decisions (4sl)
 
 Read `docs/briefs/attachments/lean-rules.md` first and follow it.
-Standards: docs/standards/judge-standards.md.
+Standards: docs/standards/judge-standards.md
 
 Goal: every open or building row in `org/rival-gaps/*.json` carries
 the status that the owner's decisions give it, so the launch gate (no
