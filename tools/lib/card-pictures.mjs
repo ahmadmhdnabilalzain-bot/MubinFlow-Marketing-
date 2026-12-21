@@ -25,7 +25,12 @@ const triesOf = (out) => json(path.join(out, 'tries.json'), {});
 
 /** One card until it passes or its tries are spent. */
 async function oneCard(card, i, c) {
-  const row = () => json(path.join(i.out, card.id, 'check.json'), null);
+  // check.json also keeps the lines read; the record's row does not
+  const row = () => {
+    const { linesRead, ...r } = json(path.join(i.out, card.id,
+      'check.json'), {});
+    return r.card ? r : null;
+  };
   if (row()?.outcome === 'passed') return row();
   let last = row();
   while ((triesOf(i.out)[card.id] ?? 0) < PICTURE_TRIES) {
