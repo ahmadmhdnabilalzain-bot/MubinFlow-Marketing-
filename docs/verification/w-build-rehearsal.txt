@@ -113,3 +113,38 @@ tools/lib/owner-pick.mjs. Neither exists. The real path is below.
  lacks; not re-run one by one on the base.
  vitest worker-service: 809 pass, 2 skipped. vitest apps/web job-clock
  and job-progress: 34 pass. check-lines: ok.
+
+7. SECOND ROUND (the lead's M1, M2, M5, M6)
+ M1 DONE. tools/lib/arabic-headlines.mjs: the picked concept's headline
+    is "English / Arabic"; its Arabic part must be approved by the Arabic
+    editor before any step builds on the pick or the build. The approval
+    is filed on the order (arabicHeadlines: concept, hash of the lines,
+    models) and holds only for those exact lines and only when every model
+    is Claude (Gemini or a held review refuses). runBound asks the gate
+    once when the approval is missing and refuses while it is absent;
+    visual-flow `refusals` refuses the same records. The seat is a
+    seam: a recorded stand-in in tests (4sm), liveGate (paid) when
+    makersFor runs live. Tests: build-rehearsal.test.mjs (5 on the gate).
+    The TODO row is now a real test. No paid call was made.
+ M2 DONE. mine-concepts.ts startAtPick: a filed pick queues the same
+    `website-order-start` unit a payment queues (key pick:<order>); our
+    own site then takes the pick at once (B2), a client job still waits
+    for its lock (4rn). The app cannot see the flow's judgeBy, so the
+    decision stays with the order's port, not with the app. Queue down:
+    the pick stays filed. Test: apps/web/tests/concept-pick-start.test.ts.
+ M5 DONE. The flow's own `ahead` leaves out website-motion on a static
+    site (website-state.mjs); the order record keeps `ahead` and, in a
+    pick lock, `until`; order-clock.ts counts only those steps and
+    reports lockedUntil; the bar says the pick may be changed until the
+    time (the gated order.pick-locked line, both languages) instead of
+    "building", and the lock counts as designing. Tests: worker-service
+    order-clock and website-order, apps/web job-progress (en and ar),
+    build-rehearsal (static ahead).
+ M6 BLOCKED, not built. The Arabic of order.working-time and
+    order.needs-you-time is held in English (4wa) until the Arabic gate
+    (Claude writer and two reviewers, a paid call) approves it; writing
+    Arabic by hand would bypass 4me. Needed: run the gate on client:order
+    for those two lines plus an Arabic time phrase ("about N minutes"),
+    then move them out of org/client-arabic/held.json (no code change; a
+    time-phrase function of about 15 lines for the Arabic words). A TODO
+    test (4wa) fails until then.

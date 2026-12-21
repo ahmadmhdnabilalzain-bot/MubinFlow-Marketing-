@@ -19,7 +19,7 @@ import { config as premakeConfig, premake } from './pre-make.mjs';
 import { stateOf } from './website-state.mjs';
 import { guidelinesOf } from './plan-guidelines.mjs';
 import { passThrough } from './owner-through.mjs';
-import { approveHeadlines, arabicHeadlineProblems } from
+import { ARABIC_GATE, approveHeadlines, arabicHeadlineProblems } from
   './arabic-headlines.mjs';
 import { conceptOf } from './website-makers.mjs';
 
@@ -104,7 +104,7 @@ export async function runBound(step, ctx) {
   const at = stateOf(order).step;
   if (at !== step) return fail('failed',
     `${step} is out of sequence: the order stands at ${at}`);
-  const held = await arabicHold(step, file, makers['arabic-headlines']);
+  const held = await arabicHold(step, file, makers[ARABIC_GATE]);
   if (held) return held;
   const make = makers[step];
   if (!make) return fail('not-connected',

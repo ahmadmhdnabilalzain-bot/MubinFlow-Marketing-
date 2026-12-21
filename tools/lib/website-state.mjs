@@ -52,10 +52,18 @@ export function stateOf(order, floorReady = true) {
     && r.kind === 'make') && !signed.includes(step);
   if (made && PICTURES.includes(step)) {
     return { step: 'ready-to-judge', of: step,
-      ahead: SEQUENCE.slice(SEQUENCE.indexOf(step) + 1) };
+      ahead: aheadOf(order, SEQUENCE.indexOf(step)) };
   }
   const at = SEQUENCE.indexOf(step);
-  return { step, ahead: at < 0 ? [] : SEQUENCE.slice(at + 1) };
+  return { step, ahead: at < 0 ? [] : aheadOf(order, at) };
+}
+
+/** The steps after position `at`; a static site holds no film, so its
+ * time never counts the motion step (LEDGER 4lo, 4xm). */
+function aheadOf(order, at) {
+  const out = SEQUENCE.slice(at + 1);
+  return order.motion?.motion === 'static'
+    ? out.filter((s) => s !== 'website-motion') : out;
 }
 const PICTURES = ['website-concept-pictures', 'website-visuals',
   'website-design', 'website-motion'];

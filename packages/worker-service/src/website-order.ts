@@ -23,6 +23,11 @@ export type OrderRecord = {
   /** When the step really began (the run's own clock), for the build
    * bar's time left; `since` is the scheduler's tick time. */
   began?: string;
+  /** The automatic steps still to come, as the flow counted them
+   * (a static site has no motion step), for the build bar. */
+  ahead?: string[];
+  /** The instant a pick lock ends, while the order waits on it. */
+  until?: string;
   /** Closed by the scheduler after 30 silent days: no step runs. */
   closed?: boolean;
 };
@@ -123,7 +128,9 @@ async function one(e: JobEnv, row: JobRow, k: OrderKind, client: string,
     if (rec === undefined || rec.step !== st.step) {
       await announce(e, k, client, order, st, at);
       rec = { step: st.step, since: at,
-        began: new Date((k.now ?? Date.now)()).toISOString() };
+        began: new Date((k.now ?? Date.now)()).toISOString(),
+        ahead: [...(st.ahead ?? [])],
+        ...(st.until === undefined ? {} : { until: st.until }) };
     }
     if (st.until !== undefined) {
       await e.records.put(k.record, rk, rec);

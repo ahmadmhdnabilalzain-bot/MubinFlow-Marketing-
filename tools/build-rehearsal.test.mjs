@@ -12,6 +12,7 @@ import { storePicks } from './lib/pick-lock.mjs';
 import { websiteOrderPort } from './lib/website-order-port.mjs';
 import { runBound } from './lib/website-steps.mjs';
 import { stateOf } from './lib/website-state.mjs';
+import { ARABIC_GATE } from './lib/arabic-headlines.mjs';
 
 register();
 const { clockOf } = await import('../apps/web/src/lib/job-clock.ts');
@@ -195,7 +196,7 @@ test('4mn: the approval is asked once, filed with its hash and its '
   const gate = gateOf(log, { approved: true,
     models: ['claude-opus-5-5', 'claude-sonnet-5-5'] });
   const r = await visuals(f, { 'website-visuals': stub(log, 'v'),
-    'arabic-headlines': gate });
+    [ARABIC_GATE]: gate });
   assert.equal(r.ok, true, JSON.stringify(r));
   assert.deepEqual(log, ['بالعربية أولاً', 'v']);
   const a = read(f).arabicHeadlines;
@@ -212,7 +213,7 @@ test('4mn: a held review, or any model that is not Claude, refuses',
       const f = withConcept();
       const log = [];
       const out = await visuals(f, { 'website-visuals': stub(log, 'v'),
-        'arabic-headlines': gateOf([], r) });
+        [ARABIC_GATE]: gateOf([], r) });
       assert.equal(out.ok, false);
       assert.deepEqual(log, []);
     }
@@ -222,7 +223,7 @@ test('4mn: a headline changed after the approval is not approved, and '
   + 'a headline with no Arabic is refused', async () => {
   const f = withConcept();
   await visuals(f, { 'website-visuals': stub([], 'v'),
-    'arabic-headlines': gateOf([], { approved: true,
+    [ARABIC_GATE]: gateOf([], { approved: true,
       models: ['claude-opus-5-5'] }) });
   const o = read(f);
   const { arabicHeadlineProblems } = await import(
@@ -234,3 +235,39 @@ test('4mn: a headline changed after the approval is not approved, and '
     /no Arabic/);
   assert.deepEqual(arabicHeadlineProblems('website-concept', o, e), []);
 });
+
+test('4xm: a static site\'s steps ahead carry no motion step',
+  () => {
+    const base = fixture({ picks: [{ pick: 'i3', order: FIVE,
+      by: { role: 'owner' } }] });
+    const moving = stateOf({ ...base, motion: { motion: 'animated' } });
+    const still = stateOf({ ...base, motion: { motion: 'static' } });
+    assert.ok(moving.ahead.includes('website-motion'));
+    assert.ok(!still.ahead.includes('website-motion'));
+    assert.deepEqual(still.ahead, moving.ahead.filter((s) =>
+      s !== 'website-motion'));
+  });
+
+// LEDGER 4wa: the lines of `order.working-time` and
+// `order.needs-you-time` are held in English until the Arabic gate
+// (Claude seats, a paid call) has approved their Arabic. Open row.
+test('4wa: the working lines carry Arabic in the Arabic slot',
+  { todo: 'needs the Arabic gate run (paid): see the report' },
+  async () => {
+    const { marketingClientLine } = await import(
+      '../packages/contract/src/index.ts');
+    for (const id of ['order.working-time', 'order.needs-you-time']) {
+      const l = marketingClientLine(id, { what: 'w', time: 't',
+        step: 's' });
+      assert.notEqual(l.ar, l.en, `${id} is English in the Arabic slot`);
+    }
+  });
+
+test('4mn: the gate is no step maker: walking the makers never calls it',
+  async () => {
+    const { makersFor } = await import('./lib/website-makers.mjs');
+    const m = makersFor({ arabicGate: async () => ({ approved: true }) });
+    assert.equal(typeof m[ARABIC_GATE], 'function');
+    assert.ok(!Object.keys(m).some((k) => /arabic/.test(k)));
+    assert.ok(Object.values(m).every((f) => f !== m[ARABIC_GATE]));
+  });

@@ -12,6 +12,10 @@ import { BUILT_ON_PICK } from './order-wiring.mjs';
 const list = (v) => (Array.isArray(v) ? v : []);
 const ARABIC = /[\u0600-\u06FF]/;
 
+/** Where a makers map carries the gate: a symbol key, so code that
+ * walks the steps' makers never meets (and never calls) the gate. */
+export const ARABIC_GATE = Symbol.for('mubinflow.arabic-headlines');
+
 /** The steps that wait for the approval: everything built on the pick. */
 export const WAITS = [...BUILT_ON_PICK, 'website-build'];
 

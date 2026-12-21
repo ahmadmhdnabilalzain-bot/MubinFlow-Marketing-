@@ -22,7 +22,7 @@ import { dirOf, uae } from './make-util.mjs';
 import { floorMaker } from './floor-preflight.mjs';
 import { buildMaker } from './website-build-maker.mjs';
 import { loadPicker } from './pick-catalogues.mjs';
-import { liveGate } from './arabic-headlines.mjs';
+import { ARABIC_GATE, liveGate } from './arabic-headlines.mjs';
 
 const list = (v) => (Array.isArray(v) ? v : []);
 const repo = path.resolve(path.dirname(new URL(import.meta.url).pathname),
@@ -145,7 +145,7 @@ export function makersFor(deps = {}) {
   // stand-in in a test, the real seats when live
   const gate = deps.arabicGate ?? (deps.live ? liveGate({ root: repo,
     jobNumber: deps.jobNumber, jobsRoot: deps.jobsRoot }) : null);
-  if (gate) out['arabic-headlines'] = gate;
+  if (gate) out[ARABIC_GATE] = gate;
   out['floor-guidelines'] = floorMaker({ live: deps.live,
     capUsd: deps.floorCapUsd, extra: deps.floorArgs ?? [],
     ...(deps.floorRun ? { run: deps.floorRun }
