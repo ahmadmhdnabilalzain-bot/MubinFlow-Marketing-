@@ -328,6 +328,12 @@ function doorOf(c, dir) {
   }
 }
 
+/** A review's notes judge work, they are not client copy: the copy's
+ * size-word check (copyAmbitionFaults, 4rb) does not apply to them;
+ * every other check does. */
+export const reviewFaults = (c, faults) => c.stepKind !== 'review'
+  ? faults : faults.filter((f) => !f.startsWith('copyAmbitionFaults:'));
+
 /** Judges an answer's text against the rules the call carried; a
  * breach is filed and thrown, so it is sent back before anyone sees
  * it. */
@@ -335,7 +341,7 @@ async function judged(dir, c, r, e, k, a, callId, order) {
   const text = typeof a?.text === "string" ? a.text
     : typeof a?.answer?.text === "string" ? a.answer.text : null;
   if (text === null) return;
-  const faults = await checkOutput(k, text);
+  const faults = reviewFaults(c, await checkOutput(k, text));
   if (faults.length === 0) return;
   append(dir, toLine(c, r, e, { micros: Math.round(a.costUsd * 1e6),
     units: a.units, requestId: a.requestId, basis: "reported", order,

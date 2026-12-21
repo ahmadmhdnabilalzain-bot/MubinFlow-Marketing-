@@ -80,8 +80,11 @@ export function rankedOf(cards, scores) {
     .sort((a, b) => b.total - a.total);
 }
 
+// the reader and the ranking judge cards: their notes are review text,
+// never client copy (stepKind review)
 const call = (d, role, step, q) => withUsage({ job: d.job, step, role,
-  service: 'website', root: d.jobsRoot }, () => d.ask(q));
+  service: 'website', root: d.jobsRoot }, () => d.ask({ ...q,
+  step: 'review' }));
 
 /** The reader: the cards it could not read as the client's business
  * drop, with its words. Skipped when the order records no expectation
