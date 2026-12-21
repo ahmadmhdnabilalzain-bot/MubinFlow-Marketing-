@@ -1,0 +1,18 @@
+filed: 2026-12-21
+checks re-run for w-q3
+
+$ (.) node --import tsx --test tools/pay-first.test.mjs tools/scope-rules.test
+  .mjs
+exit 0
+# tests 12
+# pass 12
+# fail 0
+# skipped 0
+
+$ (.) node --import tsx --test tools/website-engine.test.mjs tools/website-ste
+  ps.test.mjs tools/website-flow.test.mjs
+exit 0
+# tests 53
+# pass 53
+# fail 0
+# skipped 0

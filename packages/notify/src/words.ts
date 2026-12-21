@@ -2,7 +2,9 @@
 // (LEDGER 4qu). Plain words about the client's own work: no
 // technology words, never "AI". Read by the server (to build a push)
 // and by the bell and the opt-in (to say the same things on screen).
-import { marketingOwnerTermProblem } from "@payroll/marketing/marketing";
+// the narrow path: this file is bundled for the browser, and the
+// package's barrel pulls server-only code in with it
+import { marketingOwnerTermProblem } from "@payroll/marketing/owner-terms";
 import { clientLine } from "../../../org/client-arabic/lines";
 
 export type NotifyLang = "en" | "ar";

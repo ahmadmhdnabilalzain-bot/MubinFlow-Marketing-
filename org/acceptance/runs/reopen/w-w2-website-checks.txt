@@ -1,0 +1,12 @@
+filed: 2026-12-21
+checks re-run for w-w2-website
+
+$ (.) node --test tools/rival-gaps.test.mjs
+exit 0
+# tests 31
+# pass 31
+# fail 0
+# skipped 0
+
+$ (.) node tools/rival-gaps-index.mjs
+exit 0

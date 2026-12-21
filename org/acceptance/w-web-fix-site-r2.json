@@ -9,24 +9,16 @@
   ],
   "checks": [
     {
-      "cmd": "node tools/check-ui-bans.mjs",
-      "output": "org/acceptance/runs/w-web-fix-site-r2-ui-bans.txt"
-    },
-    {
-      "cmd": "node --test tools/check-ui-bans.test.mjs tools/ui-bans-*",
-      "output": "org/acceptance/runs/w-web-fix-site-r2-ui-bans-tests.txt"
-    },
-    {
-      "cmd": "node tools/check-lines.mjs",
-      "output": "org/acceptance/runs/w-web-fix-site-r2-lines.txt"
+      "cmd": "(.) node tools/check-ui-bans.mjs; (.) node --test ...",
+      "output": "org/acceptance/runs/reopen/w-web-fix-site-r2-checks.txt"
     }
   ],
-  "live": "GPU pod probe: SwiftShader on L4; Lighthouse not run (filed)",
+  "live": "lab/gpu-lighthouse/probe-result.json",
   "visual": "owner judges own site (4xe)",
   "review": "lead read diff; probe allow-marked as a measuring tool",
   "gaps": [
-    "LCP on a real GPU not measured; software GL is the worst case"
+    "largest-paint time on a real GPU not measured (paid)"
   ],
-  "status": "reopened",
-  "reason": "reopened 2026-12-21: live proof is no file; none in git history"
+  "status": "not done",
+  "reason": "not done 2026-12-21: see gaps"
 }

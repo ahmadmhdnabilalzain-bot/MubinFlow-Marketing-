@@ -1,0 +1,12 @@
+filed: 2026-12-21
+ui-bans over the repo's lab/ and apps/ and this unit's built output
+$ node tools/check-ui-bans.mjs <live output of gap-ban-fit-b>
+exit 0
+ui-bans: scanning 0 files
+ui-bans: 0 files, 0 breaches, 0 new, 0 stale
+files under the unit's output: 22, of which pages/code: 0
+
+$ node tools/check-ui-bans.mjs packages/site-runtime/src/fx/lanyard packages
+/site-runtime/src/fx/path-scrub
+exit 0
+ui-bans: 12 files, 0 breaches, 0 new, 0 stale

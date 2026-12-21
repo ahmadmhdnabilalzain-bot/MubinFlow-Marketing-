@@ -37,7 +37,10 @@ async function main() {
     envelope: { ...fx.envelope, client: CLIENT, version: 1,
       artifact: "agency-recommendation", status: "signed-off" },
     body: fx.body } as never);
-  if (!d.ok) throw new Error(`recommendation: ${d.message}`);
+  // the demo run may hold the recommendation already: keep its one
+  if (!d.ok && d.code !== "exists") {
+    throw new Error(`recommendation: ${d.message}`);
+  }
   const w = await world(kit);
   const start = new Date().toISOString().slice(0, 10);
   const c = await w.flow.choose(CLIENT, "standard", { start, days: 45 },

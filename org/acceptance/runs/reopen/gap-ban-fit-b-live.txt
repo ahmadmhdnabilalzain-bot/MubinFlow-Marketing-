@@ -1,0 +1,16 @@
+filed: 2026-12-21
+live re-run for gap-ban-fit-b (free, no paid call)
+$ (.) node --import tsx tools/live/web-gap-ban-fit-b/proof.mjs /tmp/claude-0/s
+/592605004856/scratchpad/out/bfb
+exit 0
+
+ltr: runtime 11255 gzip bytes (cap 450000)
+1440-ltr: {"tag":"1440-ltr","errs":[],"states":["lanyard:mounted","path-scrub:
+1440-ltr-reduced: {"tag":"1440-ltr-reduced","errs":[],"states":["lanyard:mount
+375-ltr: {"tag":"375-ltr","errs":[],"states":["lanyard:mounted","path-scrub:mo
+375-ltr-reduced: {"tag":"375-ltr-reduced","errs":[],"states":["lanyard:mounted
+rtl: runtime 11255 gzip bytes (cap 450000)
+1440-rtl: {"tag":"1440-rtl","errs":[],"states":["lanyard:mounted","path-scrub:
+1440-rtl-reduced: {"tag":"1440-rtl-reduced","errs":[],"states":["lanyard:mount
+375-rtl: {"tag":"375-rtl","errs":[],"states":["lanyard:mounted","path-scrub:mo
+375-rtl-reduced: {"tag":"375-rtl-reduced","errs":[],"states":["lanyard:mounted

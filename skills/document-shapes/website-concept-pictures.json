@@ -11,7 +11,7 @@
     {"heading": "Client pick", "key": "clientPick"},
     {"heading": "Retired looks", "key": "retired"}
   ],
-  "headerKeys": [],
+  "headerKeys": ["cardPick"],
   "body": {
     "type": "object",
     "properties": {
@@ -116,6 +116,12 @@
             "additionalProperties": false
           }
         ]
+      },
+      "cardPick": {
+        "type": "object",
+        "properties": {"id": {"$ref": "#/$defs/__schema22"}},
+        "required": ["id"],
+        "additionalProperties": false
       }
     },
     "required": [

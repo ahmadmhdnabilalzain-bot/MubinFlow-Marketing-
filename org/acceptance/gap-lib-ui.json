@@ -8,16 +8,18 @@
   ],
   "checks": [
     {
-      "cmd": "vitest kit.test.ts; node --test rival-gaps, element-library",
-      "output": "org/acceptance/runs/gap-lib-ui-tests.txt"
+      "cmd": "(packages/ui-library) npx vitest run kit; (.) node --test ...",
+      "output": "org/acceptance/runs/reopen/gap-lib-ui-checks.txt"
     }
   ],
-  "live": "docs/verification/gap-lib-ui/README.md",
+  "live": "org/acceptance/runs/reopen/gap-lib-ui-live.txt",
   "visual": true,
   "review": "lead 2026-12-21: re-ran checks; merged; not judged (4tr)",
   "gaps": [
-    "16 new families; orders cannot pick them until LIB-11"
+    "no door trace (only a model run through the door files one)",
+    "ui-bans: 36 unjudged finding(s) on proof sheet pages"
   ],
   "status": "reopened",
-  "reason": "reopened 2026-12-21: no ui-bans output or door trace was filed"
+  "reason": "reopened 2026-12-21: see gaps",
+  "uiBans": "org/acceptance/runs/reopen/gap-lib-ui-uibans.txt"
 }

@@ -1,0 +1,12 @@
+filed: 2026-12-21
+checks re-run for w-launch-walk
+
+$ (apps/web) npx vitest run chat-standin
+exit 0
+ Test Files  1 passed (1)
+      Tests  3 passed (3)
+
+$ (packages/contract) npx vitest run marketing-client-arabic
+exit 0
+ Test Files  1 passed (1)
+      Tests  9 passed (9)

@@ -1,0 +1,14 @@
+filed: 2026-12-21
+checks re-run for gap-depth-relight
+
+$ (.) node --test tools/web-depth-relight.test.mjs tools/web-orders.test.mjs
+exit 0
+# tests 11
+# pass 11
+# fail 0
+# skipped 0
+
+$ (packages/depth-relight) npx vitest run 
+exit 0
+ Test Files  6 passed (6)
+      Tests  54 passed (54)

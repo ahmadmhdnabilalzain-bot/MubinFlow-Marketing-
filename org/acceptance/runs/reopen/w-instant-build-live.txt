@@ -1,0 +1,65 @@
+filed: 2026-12-21
+live re-run for w-instant-build (free, no paid call)
+$ (packages/worker-service) npx tsx scripts/w-instant-build-proof.ts
+exit 0
+
+  step done: concept-preview            BAR designing 1/6 left=49min 23% slowe
+  step done: website-concept-pictures   BAR designing 1/6 left=43min 33% slowe
+RAN [{"job":"website-order:o1","slot":"o1:council-record","state":"done"},{"jo
+
+-- client pays (stand-in time 09:24 UTC) --
+MSG order/o1/concept-preview
+    EN: We are now working on the concept previews. We expect it in about 9 mi
+    AR: We are now working on the concept previews. We expect it in about 9 mi
+MSG order/o1/council-record
+    EN: We are now working on the design direction. We expect it in about 21 m
+    AR: We are now working on the design direction. We expect it in about 21 m
+MSG order/o1/pick
+    EN: Your turn: please choose the website concept you like best. We carry o
+    AR: Your turn: please choose the website concept you like best. We carry o
+MSG order/o1/website-concept
+    EN: We are now working on your website concepts. We expect it in about 17 
+    AR: We are now working on your website concepts. We expect it in about 17 
+MSG order/o1/website-concept-pictures
+    EN: We are now working on the concept pictures. We expect it in about 6 mi
+    AR: We are now working on the concept pictures. We expect it in about 6 mi
+BAR designing 1/6 YOUR TURN (no time shown) 33% slower=false
+
+>> client picks a concept
+  step done: website-visuals            BAR building 2/6 left=35min 45% slower
+  step done: website-design             BAR building 2/6 left=24min 63% slower
+  step done: website-motion             BAR building 2/6 left=20min 69% slower
+  step done: website-build              BAR ready 4/6 left=0min 100% slower=fa
+RAN [{"job":"website-order:o1","slot":"o1:website-visuals","state":"done"},{"j
+
+-- client picks a concept (stand-in time 11:00 UTC) --
+MSG order/o1/approve
+    EN: Your turn: please check the site and give your final approval. We carr
+    AR: Your turn: please check the site and give your final approval. We carr
+MSG order/o1/website-build
+    EN: We are now working on your website. We expect it in about 15 minutes.
+    AR: We are now working on your website. We expect it in about 15 minutes.
+MSG order/o1/website-design
+    EN: We are now working on your site design. We expect it in about 30 minut
+    AR: We are now working on your site design. We expect it in about 30 minut
+MSG order/o1/website-motion
+    EN: We are now working on the movement on your site. We expect it in about
+    AR: We are now working on the movement on your site. We expect it in about
+MSG order/o1/website-visuals
+    EN: We are now working on your site visuals. We expect it in about 38 minu
+    AR: We are now working on your site visuals. We expect it in about 38 minu
+BAR ready 4/6 left=0min 100% slower=false
+
+>> client approves the site
+RAN []
+
+-- client approves the site (stand-in time 11:02 UTC) --
+MSG order/o1/done
+    EN: Your website is complete. Thank you for working with us.
+    AR: اكتمل موقعك. شكرًا لتعاونك معنا.
+BAR ready 4/6 left=0min 100% slower=false
+
+TABLE after the run {"floor-guidelines":3,"council-record":4,"website-concept"
+LEAD ALERTS (triage records)
+  demo/o1/website-build/slow: {"seat":"operations-manager","client":"demo","jo
+CLIENT SAW A FAILURE LINE: false

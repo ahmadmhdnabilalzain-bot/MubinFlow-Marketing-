@@ -1,0 +1,10 @@
+filed: 2026-12-21
+checks re-run for w-web-fix-site
+
+$ (.) node --test tools/web-fix-site.test.mjs tools/web-fix-site-form.test.mjs
+   tools/web-rebuild.test.mjs tools/site-qa.test.mjs
+exit 0
+# tests 33
+# pass 33
+# fail 0
+# skipped 0
