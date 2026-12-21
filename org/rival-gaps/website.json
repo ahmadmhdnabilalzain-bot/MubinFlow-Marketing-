@@ -3000,7 +3000,13 @@
     ]
    },
    "ours": "packages/scene-kit, site-runtime hero3d.",
-   "gap": "Scene breadth and a live demo per scene.",
+   "gap": [
+    "Scenes: another unit (gap-lib-3d) grew the families to 9;",
+    "this unit added no scene family, but each family has an order-",
+    "built page that opens in a browser (proof:",
+    "docs/verification/w-gap-lib-style.txt). Judging waits for green",
+    "(4vx)."
+   ],
    "unit": "owner:4tr",
    "status": "open"
   },
@@ -3440,7 +3446,13 @@
     ]
    },
    "ours": "packages/scroll-kit pacing, scroll-timeline.",
-   "gap": "Media at that level per feature.",
+   "gap": [
+    "Media per feature: 0 slots before; the feature-story block",
+    "gives 2 to 8 features a media slot each that the order fills,",
+    "checked for alt, size, shape and the order's own files. Proof:",
+    "docs/verification/w-gap-lib-style.txt. Judging waits for green",
+    "(4vx)."
+   ],
    "unit": "owner:4tr",
    "status": "open"
   },
@@ -4249,7 +4261,13 @@
     ]
    },
    "ours": "packages/ui-library icons.tsx, tools/texture-pack.mjs.",
-   "gap": "Few styles; add styles our makers can pick from per brief.",
+   "gap": [
+    "Styles: 5 before (the default theme and 4 sample looks), 16",
+    "after: 11 new style systems (type, colour, spacing, motion, icon",
+    "stroke, texture, backdrop) that a brief picks and an order wears",
+    "with the style-system block. Proof: docs/verification/",
+    "w-gap-lib-style.txt. Judging waits for green (4vx)."
+   ],
    "unit": "owner:4tr",
    "status": "open"
   },
@@ -4388,8 +4406,11 @@
    },
    "ours": "packages/shader-library: 10 shaders and 18 looks.",
    "gap": [
-    "Few families and looks; each needs to look as rich as",
-    "theirs."
+    "Shaders: 36 in 8 families before, 48 in 12 after (new families",
+    "particles, lines, ripples, waves; 3 shaders each), and 36 named",
+    "looks (251 before, 287 after), each placeable with a look prop.",
+    "Proof: docs/verification/w-gap-lib-style.txt. Richness against",
+    "theirs is a judgement: judging waits for green (4vx)."
    ],
    "unit": "owner:4tr",
    "status": "open"

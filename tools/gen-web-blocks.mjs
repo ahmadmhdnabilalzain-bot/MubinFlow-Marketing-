@@ -27,7 +27,8 @@ export async function collect() {
     if (p === 'site-runtime') continue;
     if (!fs.existsSync(`packages/${p}/src/web-blocks.ts`)) continue;
     const m = await import(`../packages/${p}/src/index.ts`);
-    blocks.push(...m.WEB_BLOCKS);
+    // a package whose exports all carry a prefix lists MARKETING_WEB_BLOCKS
+    blocks.push(...(m.WEB_BLOCKS ?? m.MARKETING_WEB_BLOCKS));
   }
   return blocks;
 }

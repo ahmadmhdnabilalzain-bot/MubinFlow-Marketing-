@@ -205,6 +205,12 @@ first time.
   glbUrl:string="/models/product.glb", prefix:string="",
   outline:boolean=false, spread:number=1, stagger:number=0.5, mode:pin |
   pass="pin". Budget: 10.0 KB gzip. RTL: yes.
+- feature-story: A long scroll of features, each with its own picture beside
+  its words; two to eight features, every picture a file of the order. props:
+  reveal:scroll | none="scroll" children are <section data-feature=id> with a
+  <div class=fs-words> and a <figure data-slot=id> holding one <img src alt
+  width height> of the order; two to eight features. Budget: 0.9 KB gzip. RTL:
+  yes.
 - fluid-ink: A stable-fluids field the pointer stirs, shown as ink. props:
   sim:integer=192, dye:integer=768, ink:string="#7a5cff",
   base:string="#0b1020", force:number=1. Budget: 8.0 KB gzip. RTL: yes.
@@ -373,12 +379,35 @@ first time.
   speed:number=1, scale:number=1, intensity:number=1, maxDpr:number=1.5,
   colour1:string="#3a2f6b", colour2:string="#d9822b". Budget: 31.0 KB gzip.
   RTL: yes.
+- shader-lines: A full-frame WebGL2 lines shader: contour-flow,
+  thread-field, hatch-drift. props: shader:contour-flow | thread-field |
+  hatch-drift="contour-flow", speed:number=1, scale:number=1,
+  intensity:number=1, maxDpr:number=1.5, colour1:string="#3a2f6b",
+  colour2:string="#d9822b", look: | contour-flow-lagoon | contour-flow-dune |
+  contour-flow-night | thread-field-cool | thread-field-rose |
+  thread-field-dune | hatch-drift-dune | hatch-drift-night |
+  hatch-drift-lagoon="". Budget: 31.0 KB gzip. RTL: yes.
+- shader-particles: A full-frame WebGL2 particles shader: ember-rise,
+  star-drift, dust-motes. props: shader:ember-rise | star-drift |
+  dust-motes="ember-rise", speed:number=1, scale:number=1, intensity:number=1,
+  maxDpr:number=1.5, colour1:string="#3a2f6b", colour2:string="#d9822b", look:
+  | ember-rise-dune | ember-rise-rose | ember-rise-night | star-drift-night |
+  star-drift-cool | star-drift-lagoon | dust-motes-rose | dust-motes-dune |
+  dust-motes-lagoon="". Budget: 31.0 KB gzip. RTL: yes.
 - shader-pattern: A full-frame WebGL2 pattern shader: topo-contours,
   rosette-halftone, chladni-plate, lissajous-scope. props:
   shader:topo-contours | rosette-halftone | chladni-plate |
   lissajous-scope="topo-contours", speed:number=1, scale:number=1,
   intensity:number=1, maxDpr:number=1.5, colour1:string="#3a2f6b",
   colour2:string="#d9822b". Budget: 31.0 KB gzip. RTL: yes.
+- shader-ripples: A full-frame WebGL2 ripples shader: pond-rings,
+  rain-glass, heat-shimmer. props: shader:pond-rings | rain-glass |
+  heat-shimmer="pond-rings", speed:number=1, scale:number=1,
+  intensity:number=1, maxDpr:number=1.5, colour1:string="#3a2f6b",
+  colour2:string="#d9822b", look: | pond-rings-lagoon | pond-rings-night |
+  pond-rings-rose | rain-glass-night | rain-glass-lagoon | rain-glass-warm |
+  heat-shimmer-dune | heat-shimmer-warm | heat-shimmer-rose="". Budget: 31.0
+  KB gzip. RTL: yes.
 - shader-sky: A full-frame WebGL2 sky shader: dawn-sky, stellar-sky,
   mist-horizon, arc-horizon. props: shader:dawn-sky | stellar-sky |
   mist-horizon | arc-horizon="dawn-sky", speed:number=1, scale:number=1,
@@ -403,6 +432,14 @@ first time.
   ink-marble="caustic-lagoon", speed:number=1, scale:number=1,
   intensity:number=1, maxDpr:number=1.5, colour1:string="#3a2f6b",
   colour2:string="#d9822b". Budget: 31.0 KB gzip. RTL: yes.
+- shader-waves: A full-frame WebGL2 waves shader: swell-layers, dune-bands,
+  cymatic-plate. props: shader:swell-layers | dune-bands |
+  cymatic-plate="swell-layers", speed:number=1, scale:number=1,
+  intensity:number=1, maxDpr:number=1.5, colour1:string="#3a2f6b",
+  colour2:string="#d9822b", look: | swell-layers-rose | swell-layers-lagoon |
+  swell-layers-dune | dune-bands-dune | dune-bands-rose | dune-bands-night |
+  cymatic-plate-cool | cymatic-plate-lagoon | cymatic-plate-dune="". Budget:
+  31.0 KB gzip. RTL: yes.
 - shatter-shards: A model that bursts into shards as the page scrolls.
   props: glbUrl:string="/models/shards.glb", shards:integer=24, mode:pin |
   pass="pin". Budget: 9.0 KB gzip. RTL: yes.
@@ -416,6 +453,13 @@ first time.
   and bend away from the pointer. props: count:integer=2000, points:integer=8,
   length:number=1, width:number=0.01, root:string="#3a2a20",
   tip:string="#c9a27a", seed:integer=1. Budget: 9.0 KB gzip. RTL: yes.
+- style-system: A whole style for the site: type, colour, spacing, motion
+  and icon stroke, 11 to pick from. props: style:gulf-editorial | dune-minimal
+  | lagoon-clinic | midnight-atelier | rose-salon | souk-ledger | atlas-bold |
+  quiet-gallery | harbour-navy | orchard-fresh | void-signal="gulf-editorial"
+  the mount wraps the page's words and wears the style: its colours, fonts,
+  spacing and motion reach everything inside it as --mf-* variables. Budget:
+  1.2 KB gzip. RTL: yes.
 - stylise-picture: Turns a picture into a guilloche, recursive grid,
   Mondrian, tracking-marker or pixel-stretch picture and an editable SVG.
   props: effect:guilloche | recursive-grid | mondrian | tracking |

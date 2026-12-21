@@ -18,6 +18,7 @@ const obj = (properties: Record<string, JsonSchema>): JsonSchema =>
   ({ type: "object", properties, additionalProperties: false });
 const HEX = "^#[0-9a-fA-F]{6}$";
 import { MARKETING_SHADERS } from "./shaders";
+import { MARKETING_SHADER_LOOKS } from "./named-looks";
 
 const PKG = "@payroll/marketing-shader-library";
 const FAMILIES = [...new Set(MARKETING_SHADERS.map((s) => s.family))];
@@ -25,6 +26,8 @@ const FAMILIES = [...new Set(MARKETING_SHADERS.map((s) => s.family))];
 const family = (f: string): WebBlockDescriptor => {
   const ids = MARKETING_SHADERS.filter((s) => s.family === f)
     .map((s) => s.id);
+  const looks = MARKETING_SHADER_LOOKS.filter((l) => ids.includes(l.shader))
+    .map((l) => l.id);
   return {
     id: `shader-${f}`, package: PKG, family: "shaders", kind: "mount",
     mount: "marketingMountShader",
@@ -37,6 +40,9 @@ const family = (f: string): WebBlockDescriptor => {
       maxDpr: num(1.5, 1, 3, "Ceiling on device pixels per CSS pixel"),
       colour1: str("#3a2f6b", "Second palette colour", { pattern: HEX }),
       colour2: str("#d9822b", "Third palette colour", { pattern: HEX }),
+      ...(looks.length ? { look: pick("", ["", ...looks], "A named look "
+        + "of the shader (its palette and slider); it wins over colours")
+      } : {}),
     }),
     budget: { gzipBytes: 31000, frameMs: 8 },
     reducedMotion: "One still frame (the shader's own still time).",

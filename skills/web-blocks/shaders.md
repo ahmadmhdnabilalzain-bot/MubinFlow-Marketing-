@@ -134,6 +134,69 @@ Props (JSON):
 - `colour1` (string, default `#3a2f6b`): Second palette colour
 - `colour2` (string, default `#d9822b`): Third palette colour
 
+## shader-lines
+
+A full-frame WebGL2 lines shader: contour-flow, thread-field,
+hatch-drift.
+
+**Package:** `@payroll/marketing-shader-library`,
+`marketingMountShader` (mount)
+**Needs:** none
+**Budget:** 31000 bytes gzip, 8 ms a frame
+**Reduced motion:** One still frame (the shader's own still time).
+**Right to left:** yes; No text; the picture is direction free.
+**No-script fallback:** A CSS gradient or SVG still of the same
+palette in the box.
+
+Props (JSON):
+
+- `shader` (string, default `contour-flow`): Which lines shader. values:
+  contour-flow, thread-field, hatch-drift
+- `speed` (number, default `1`): Animation speed. values: 0 to 4
+- `scale` (number, default `1`): Pattern scale. values: 0.25 to 4
+- `intensity` (number, default `1`): Brightness of the effect. values: 0
+  to 2
+- `maxDpr` (number, default `1.5`): Ceiling on device pixels per CSS
+  pixel. values: 1 to 3
+- `colour1` (string, default `#3a2f6b`): Second palette colour
+- `colour2` (string, default `#d9822b`): Third palette colour
+- `look` (string, default ``): A named look of the shader (its palette and
+  slider); it wins over colours. values: , contour-flow-lagoon,
+  contour-flow-dune, contour-flow-night, thread-field-cool,
+  thread-field-rose, thread-field-dune, hatch-drift-dune, hatch-drift-night,
+  hatch-drift-lagoon
+
+## shader-particles
+
+A full-frame WebGL2 particles shader: ember-rise, star-drift,
+dust-motes.
+
+**Package:** `@payroll/marketing-shader-library`,
+`marketingMountShader` (mount)
+**Needs:** none
+**Budget:** 31000 bytes gzip, 8 ms a frame
+**Reduced motion:** One still frame (the shader's own still time).
+**Right to left:** yes; No text; the picture is direction free.
+**No-script fallback:** A CSS gradient or SVG still of the same
+palette in the box.
+
+Props (JSON):
+
+- `shader` (string, default `ember-rise`): Which particles shader. values:
+  ember-rise, star-drift, dust-motes
+- `speed` (number, default `1`): Animation speed. values: 0 to 4
+- `scale` (number, default `1`): Pattern scale. values: 0.25 to 4
+- `intensity` (number, default `1`): Brightness of the effect. values: 0
+  to 2
+- `maxDpr` (number, default `1.5`): Ceiling on device pixels per CSS
+  pixel. values: 1 to 3
+- `colour1` (string, default `#3a2f6b`): Second palette colour
+- `colour2` (string, default `#d9822b`): Third palette colour
+- `look` (string, default ``): A named look of the shader (its palette and
+  slider); it wins over colours. values: , ember-rise-dune, ember-rise-rose,
+  ember-rise-night, star-drift-night, star-drift-cool, star-drift-lagoon,
+  dust-motes-rose, dust-motes-dune, dust-motes-lagoon
+
 ## shader-pattern
 
 A full-frame WebGL2 pattern shader: topo-contours, rosette-halftone,
@@ -160,6 +223,37 @@ Props (JSON):
   pixel. values: 1 to 3
 - `colour1` (string, default `#3a2f6b`): Second palette colour
 - `colour2` (string, default `#d9822b`): Third palette colour
+
+## shader-ripples
+
+A full-frame WebGL2 ripples shader: pond-rings, rain-glass,
+heat-shimmer.
+
+**Package:** `@payroll/marketing-shader-library`,
+`marketingMountShader` (mount)
+**Needs:** none
+**Budget:** 31000 bytes gzip, 8 ms a frame
+**Reduced motion:** One still frame (the shader's own still time).
+**Right to left:** yes; No text; the picture is direction free.
+**No-script fallback:** A CSS gradient or SVG still of the same
+palette in the box.
+
+Props (JSON):
+
+- `shader` (string, default `pond-rings`): Which ripples shader. values:
+  pond-rings, rain-glass, heat-shimmer
+- `speed` (number, default `1`): Animation speed. values: 0 to 4
+- `scale` (number, default `1`): Pattern scale. values: 0.25 to 4
+- `intensity` (number, default `1`): Brightness of the effect. values: 0
+  to 2
+- `maxDpr` (number, default `1.5`): Ceiling on device pixels per CSS
+  pixel. values: 1 to 3
+- `colour1` (string, default `#3a2f6b`): Second palette colour
+- `colour2` (string, default `#d9822b`): Third palette colour
+- `look` (string, default ``): A named look of the shader (its palette and
+  slider); it wins over colours. values: , pond-rings-lagoon,
+  pond-rings-night, pond-rings-rose, rain-glass-night, rain-glass-lagoon,
+  rain-glass-warm, heat-shimmer-dune, heat-shimmer-warm, heat-shimmer-rose
 
 ## shader-sky
 
@@ -269,3 +363,35 @@ Props (JSON):
   pixel. values: 1 to 3
 - `colour1` (string, default `#3a2f6b`): Second palette colour
 - `colour2` (string, default `#d9822b`): Third palette colour
+
+## shader-waves
+
+A full-frame WebGL2 waves shader: swell-layers, dune-bands,
+cymatic-plate.
+
+**Package:** `@payroll/marketing-shader-library`,
+`marketingMountShader` (mount)
+**Needs:** none
+**Budget:** 31000 bytes gzip, 8 ms a frame
+**Reduced motion:** One still frame (the shader's own still time).
+**Right to left:** yes; No text; the picture is direction free.
+**No-script fallback:** A CSS gradient or SVG still of the same
+palette in the box.
+
+Props (JSON):
+
+- `shader` (string, default `swell-layers`): Which waves shader. values:
+  swell-layers, dune-bands, cymatic-plate
+- `speed` (number, default `1`): Animation speed. values: 0 to 4
+- `scale` (number, default `1`): Pattern scale. values: 0.25 to 4
+- `intensity` (number, default `1`): Brightness of the effect. values: 0
+  to 2
+- `maxDpr` (number, default `1.5`): Ceiling on device pixels per CSS
+  pixel. values: 1 to 3
+- `colour1` (string, default `#3a2f6b`): Second palette colour
+- `colour2` (string, default `#d9822b`): Third palette colour
+- `look` (string, default ``): A named look of the shader (its palette and
+  slider); it wins over colours. values: , swell-layers-rose,
+  swell-layers-lagoon, swell-layers-dune, dune-bands-dune, dune-bands-rose,
+  dune-bands-night, cymatic-plate-cool, cymatic-plate-lagoon,
+  cymatic-plate-dune
