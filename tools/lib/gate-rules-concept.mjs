@@ -13,6 +13,8 @@ import {
 import { clientNoveltyFaults } from './client-novelty-gate.mjs';
 import { benchProblems } from './concept-bench.mjs';
 import { conceptCopyProblems } from './concept-copy.mjs';
+import { cardExpandFaults, countsOf } from './concept-expand.mjs';
+import { cardPickOf } from './card-pick.mjs';
 import { judgeProblems } from './concept-distinct-judge.mjs';
 import {
   DIFFERS_MIN_WORDS, DISTINCT_NOTE, distinctProblems, HERO_DEVICES,
@@ -39,9 +41,8 @@ import { producedFaults } from './make-facts.mjs';
 import { intakeOf } from './order-context.mjs';
 import { readText } from './read-text.mjs';
 import {
-  CITED, citeProblems, CONCEPT_COUNT, conceptFingerprint,
+  CITED, citeProblems, conceptFingerprint,
   conceptLoopProblems, conceptProblems, conceptReviewProblems,
-  WRITTEN_MIN,
 } from './step-loop.mjs';
 import { suiteRecordOf } from './visual-flow-council.mjs';
 
@@ -54,6 +55,8 @@ const approvedOf = (body) => list(body?.landingConcepts)
  * client asked for another, and a blind judge rates each pair at the
  * bar. `read`: the reader of the judge's file. */
 export function conceptDistinctFaults(order, body, read = readText) {
+  // the card path keeps one concept: nothing to compare it with
+  if (cardPickOf(order)) return [];
   const approved = approvedOf(body);
   const adj = adjustedIds(order);
   const fields = [...distinctProblems(approved, earlierOf(body), adj),
@@ -127,6 +130,12 @@ export const CONCEPT_GATES = [
     'concept <id>: corrections[i] has no <key>',
     'concept <id> is missing'],
     run: (c) => keptProblems(c.body, c.kept) },
+  { id: 'card-pick', ledger: '4yg, 4yo', by: 'code',
+    checks: 'Only on an order whose owner picked a card: the document '
+      + 'holds that one concept and names it in `cardPick`, writes none '
+      + 'of the pick\'s banned words, and puts no figure beside a product '
+      + 'with no screens on file.',
+    run: (c) => cardExpandFaults(c.order, c.body) },
   { id: 'change-list', ledger: '4py', by: 'code',
     checks: 'On an upgrade order: the order records a change list, and '
       + 'no item it marks removed appears anywhere in the document.',
@@ -139,8 +148,9 @@ export const CONCEPT_GATES = [
   { id: 'five', ledger: '4lk', by: 'code',
     checks: 'The approved concepts are exactly the count below, each '
       + 'its own.',
-    limits: { 'approved concepts': CONCEPT_COUNT },
-    run: (c) => conceptProblems(approvedOf(c.body)) },
+    lists: (c) => ({ 'approved concepts': countsOf(c.order).approved }),
+    run: (c) => conceptProblems(approvedOf(c.body),
+      countsOf(c.order).approved) },
   { id: 'concept-set', ledger: '4le, S2, S7', by: 'code',
     checks: 'The whole set holds: at least the count below of written '
       + 'concepts (approved and rejected), each with every field; each '
@@ -149,14 +159,14 @@ export const CONCEPT_GATES = [
       + 'mark said in `suite.how`, each coming one shown, the count of '
       + 'coming ones as signed), makes no claim of approval, and keeps '
       + 'the brand.',
-    limits: { 'written concepts, at least': WRITTEN_MIN },
     lists: (c) => {
       const suite = suiteRecordOf(c.order) ?? {};
-      return { 'live products': suite.live, 'next': suite.next,
+      return { 'written concepts, at least': countsOf(c.order).written,
+        'live products': suite.live, 'next': suite.next,
         'coming soon': suite.coming, 'coming count': suite.comingCount };
     },
     run: (c) => conceptLoopProblems(c.body, { whole: true,
-      job: c.order.job, brand: brandKept(c.order),
+      job: c.order.job, counts: countsOf(c.order), brand: brandKept(c.order),
       suite: suiteRecordOf(c.order) }) },
   { id: 'cites', ledger: '4lc', by: 'code',
     checks: '`sourcesRead` cites every signed input of the list below.',

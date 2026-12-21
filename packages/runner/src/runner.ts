@@ -61,6 +61,9 @@ export type RunnerConfig = {
   doorServices?: readonly string[];
   /** The generation loop's config (a test's own); else org/gen-loop.json. */
   loop?: unknown;
+  /** The order's job number and run folder of this step, by which an
+   * owner's one-step lift of the hold is matched (4ym). Unset, held. */
+  liftStep?: { jobNumber: string; runsDir: string };
   /** Text put before the first message of every run (the pool segments
    * of the job, LEDGER 4ty, 4tz): not in the cached system prefix. */
   preamble?: string;
@@ -156,7 +159,9 @@ export function createRunner(cfg: RunnerConfig): MarketingRunner {
       let lc: ReturnType<typeof lifecycleOf>;
       try {
         lc = lifecycleOf({ kind: t.step, artifact: t.artifact,
-          agent: t.agent, jobNumber: t.jobNumber ?? t.id },
+          agent: t.agent, version: t.version,
+          jobNumber: cfg.liftStep?.jobNumber ?? t.jobNumber ?? t.id,
+          runsDir: cfg.liftStep?.runsDir },
         { loop: cfg.loop }, [...services]);
       } catch (e) {
         // not "unavailable": the unit would be retried every minute for

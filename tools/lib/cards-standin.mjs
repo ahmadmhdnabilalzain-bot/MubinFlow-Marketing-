@@ -1,0 +1,168 @@
+// Recorded stand-ins for the card path's three kinds of call (the
+// rehearsal, USD 0; LEDGER 4sm: no paid call is made to prove a flow's
+// wiring). The replies are canned but real in form: twelve cards from
+// three writers, of which one breaks a fact gate, one a stock-look gate
+// and one repeats another card; a reader that misreads one card; and a
+// ranker that scores by letter. Facts are slots, so they fit any order.
+import { brandKept } from './brand-source.mjs';
+
+const C = (idea, firstScreen, headline, lead, look, motion, pattern) => ({
+  idea, firstScreen, headline, lead, look, motion, sectorPattern: pattern });
+const INK = (k) => `Ink ground #${k.ink}; headline #${k.paper} on #${k.ink}`
+  + `; lead #${k.mist} on #${k.ink}; action #${k.ink} on #${k.gold}`;
+
+/** The colour roles of the kept palette: darkest, lightest, a mid
+ * grey and the last (accent), whatever the order's colours are. */
+export function rolesOf(order) {
+  const cs = brandKept(order)?.colours ?? ['10151C', 'F4F6F8', 'AEB7C4',
+    'F7C948'];
+  const by = [...cs].sort((a, b) => parseInt(a, 16) - parseInt(b, 16));
+  return { ink: by[0], paper: by.at(-1), mist: by[Math.floor(by.length
+    * 0.6)], gold: cs.at(-1) };
+}
+
+const wordsOf = (o, n) => (o.sectorPatterns?.names ?? [])[n]
+  ?? 'suite-first';
+
+function product(o) {
+  const k = INK(rolesOf(o));
+  const p = (n) => `${wordsOf(o, n)}: a visitor expects it first`;
+  return [
+    C('Two live systems on one stage: {product:1} and {product:2}',
+      'The real broker home screen fills the left two thirds in a slim '
+      + 'frame; the real company overview screen overlaps from the right; '
+      + 'wordmark top left, {action:primary} top right.',
+      'One platform. Every system your company runs on.',
+      '{product:1} and {product:2} run sales, service and approvals in '
+      + 'one place, built for UAE businesses. {action:primary}.',
+      `${k}; fine grain.`, 'The two screens slide together and lock.',
+      p(0)),
+    C('The claims desk, live: {product:1} beside {product:2}',
+      'A tall client claims screen rises from the bottom edge, a '
+      + 'narrow approvals card to its right, the wordmark centred above.',
+      'Claims settled. Campaigns approved. One system.',
+      '{product:1} and {product:2} give owners one place to follow the '
+      + 'work and approve it. {action:secondary}.',
+      `${k}; matt paper edges.`, 'The claims screen scrolls itself.',
+      p(0)),
+    C('A fleet, a policy, a post: {product:1} and {product:2} at work',
+      'The real company fleet screen sits centre on a slate plinth; a '
+      + 'small marketing approvals card floats at its right edge.',
+      'Software that runs your whole company',
+      'Systems for UAE businesses of every size: {product:1} and '
+      + '{product:2}. {action:primary}.',
+      `${k}; soft shadow under the plinth.`,
+      'A cursor-less highlight steps along the fleet rows.', p(1)),
+    C('Straight to the work: {product:2} typed into the first screen',
+      'Types out the name MubinFlow - Marketing beside the broker '
+      + 'screen, wordmark above.',
+      'The platform for UAE business systems',
+      'Built for UAE businesses: {product:1} and {product:2}.',
+      `${k}.`, 'Slow fade.', p(0))];
+}
+
+function sector(o) {
+  const k = INK(rolesOf(o));
+  return [
+    C('Sector chapters: {product:1} first, {product:2} beside it',
+      'A single row of two large sector cards, each holding a real '
+      + 'screen and its own {action:primary} style action below.',
+      'A system for every sector you run',
+      'Pick your sector: {product:1} or {product:2}, built for UAE '
+      + 'owners and managers.',
+      `${k}; calm hairline rules.`, 'Each card lifts as the page lands.',
+      `${wordsOf(o, 1)}: sectors named before features`),
+    C('The product shelf: a catalogue of two systems',
+      'A shelf of two framed product cards on pale paper, a screen in '
+      + 'each, a status mark {status:1} and {status:2} in the corner.',
+      'Choose the system that fits your business',
+      'Every system comes with its own screens and workflow: '
+      + '{product:1}, {product:2}. {action:secondary}.',
+      `${k}; paper tone.`, 'Cards settle onto the shelf one by one.',
+      `${wordsOf(o, 2)}: a list of products with a screen each`),
+    C('Proof first: real screens, as shipped, for {product:1}',
+      'Three real screens in a staggered row: claims, cover, home; a '
+      + 'plain caption under each; {product:2} named at the right.',
+      'See the work before you read about it',
+      'Real screens of {product:1} and {product:2}, for UAE business '
+      + 'owners who want to see the system. {action:primary}.',
+      `${k}; thin captions.`, 'The row drifts a few pixels with scroll.',
+      `${wordsOf(o, 3)}: evidence first`),
+    C('A Dubai skyline at dusk behind both products',
+      'A glowing skyline fills the background; the screens float in '
+      + 'front.',
+      'Systems for UAE business, now',
+      'Run your company on {product:1} and {product:2}.',
+      `${k}.`, 'Gold glow pulses.', `${wordsOf(o, 0)}: expected`)];
+}
+
+function brand(o) {
+  const k = INK(rolesOf(o));
+  return [
+    C('Calm and clear: one screen, one line, two systems',
+      'The wordmark alone at top left; one real screen centred under '
+      + 'a single line; two small marks for {product:1} and '
+      + '{product:2} in the lower corners.',
+      'A calm system for the whole company',
+      'Clear in seconds: {product:1} and {product:2}, for UAE business '
+      + 'owners. {action:primary}.',
+      `${k}; generous space.`, 'One slow settle, nothing else moves.',
+      `${wordsOf(o, 4)}: standing said plainly`),
+    C('Quiet luxury: dark glass over a real screen',
+      'A smoked panel sits over the lower half of the broker screen; '
+      + 'the headline floats on the panel; {action:primary} at its '
+      + 'right edge.',
+      'Premium software for UAE company systems',
+      'Built for owners who value calm: {product:1} and {product:2}.',
+      `${k}; smoked glass.`, 'The panel rises with a slow ease.',
+      `${wordsOf(o, 0)}: the family at once`),
+    C('The offer in a breath: platform, sector, screen',
+      'The headline spans the width; under it two framed screens '
+      + 'side by side, one per product, each with its status {status:1} '
+      + 'and {status:2}.',
+      'The system for every sector, made clear',
+      'See {product:1} and {product:2} at work; built in the UAE for '
+      + 'UAE businesses. {action:secondary}.',
+      `${k}; fine hairlines.`, 'The frames draw themselves.',
+      `${wordsOf(o, 1)}: sectors named`),
+    C('Calm and clear again: one screen, one line, two systems',
+      'The wordmark alone at top left; one real screen centred under '
+      + 'a single line; two small marks for {product:1} and '
+      + '{product:2} in the lower corners.',
+      'A calm system for the whole company',
+      'Clear in seconds: {product:1} and {product:2}, for UAE business '
+      + 'owners. {action:primary}.',
+      `${k}; generous space.`, 'One slow settle, nothing else moves.',
+      `${wordsOf(o, 4)}: standing said plainly`)];
+}
+
+/** A first screen that does not yet name both products is labelled. */
+const fit = (cards) => cards.map((c) => (c.firstScreen.includes(
+  '{product:2}') && c.firstScreen.includes('{product:1}') ? c : {
+  ...c, firstScreen: `${c.firstScreen} Labelled {product:1} and `
+    + '{product:2}.' }));
+
+const SETS = { 'product-led': (o) => fit(product(o)),
+  'sector-led': (o) => fit(sector(o)), 'brand-led': (o) => fit(brand(o)) };
+
+/** The stand-in `ask`: answers by the kind of call it is given. */
+export const standInAsk = (order) => async (q) => {
+  const model = q.model;
+  const lens = /## Your lens: (\S+)/.exec(q.task)?.[1];
+  if (lens && SETS[lens]) {
+    return { text: JSON.stringify({ cards: SETS[lens](order) }),
+      costUsd: 0, model };
+  }
+  if (/never heard of the/.test(q.system ?? '')) {
+    const ids = [...q.task.matchAll(/^\[([^\]]+)\]$/gm)].map((m) => m[1]);
+    const out = Object.fromEntries(ids.map((id) => [id,
+      id === 'card-s-3' ? { sector: 'a restaurant', offer: 'meals' }
+        : { sector: 'software company', offer: 'a platform of systems' }]));
+    return { text: JSON.stringify(out), costUsd: 0, model };
+  }
+  const letters = [...q.task.matchAll(/^\[([A-Z])\]$/gm)].map((m) => m[1]);
+  const scores = Object.fromEntries(letters.map((l, i) => [l, {
+    reads: 5 - (i % 3), hero: 4, whole: 5 - (i % 2), differs: 3 + (i % 3),
+    builds: 4, why: `stand-in score ${l}` }]));
+  return { text: JSON.stringify({ scores }), costUsd: 0, model };
+};

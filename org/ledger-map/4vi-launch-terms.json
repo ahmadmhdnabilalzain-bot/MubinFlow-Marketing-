@@ -797,5 +797,16 @@
    "CLAUDE.md"
   ],
   "why": "worker model named in lead step 3; the test fails on 5.5"
+ },
+ {
+  "id": "4yq",
+  "class": "rule",
+  "grade": "enforced",
+  "evidence": [
+   "tools/review-lift.test.mjs",
+   "tools/cards-expand.test.mjs",
+   "org/gen-loop.json"
+  ],
+  "why": "each lift names one review of this order and quotes the owner"
  }
 ]

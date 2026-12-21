@@ -151,6 +151,12 @@ async function makeDoc(w, artifact, first, base, deps) {
     }
     const r = await runOne(w, artifact, life, next, doc, base, deps);
     runs.push(r);
+    // a lifted review is one review: a return is reported, not reworked
+    if (r.loop?.ownerLift && r.status === 'changes-requested') {
+      return { runs, why: `make-lift-spent: ${next.agent} returned `
+        + `${artifact}; the owner's lift (${r.loop.ownerLift.ledger}) `
+        + 'covers one review' };
+    }
     if (next.kind === 'sign-off' && r.status === 'changes-requested') {
       returns += 1;
     }
@@ -174,7 +180,8 @@ function recordsOf(order, artifact, runs, files) {
       started: uae(Date.parse(r.run?.startedAt ?? Date.now())),
       finished: uae(Date.parse(r.run?.endedAt ?? Date.now())),
       costUsd: r.costUsd ?? 0, orderFileVersion: order.orderVersion ?? 1,
-      ...(sign ? { verdict: back ? 'changes-asked' : 'approved' } : {}) };
+      ...(sign ? { verdict: back ? 'changes-asked' : 'approved' } : {}),
+      ...(r.loop?.ownerLift ? { ownerLift: r.loop.ownerLift } : {}) };
     if (back) returns += 1;
     return rec;
   });

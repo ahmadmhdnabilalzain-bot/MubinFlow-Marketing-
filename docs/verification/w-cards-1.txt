@@ -1,0 +1,103 @@
+W-CARDS-1: card concept path, stage 1 (text cards)
+Branch claude/w-cards-1, from origin/claude/w-converge, with
+origin/claude/w-own-site-3 merged once at the start.
+
+MERGE NOTE
+The merge conflicted in tools/lib/concept-gates.mjs, because w-converge
+moved the gates into gate-rules-concept.mjs. I kept w-converge's file and
+ported the live-only gate (4ya) into it as gate `live-only`. The register,
+pool and sweep files were regenerated.
+
+FILES
+  packages/contract/src/marketing-concept-card.ts (+ index export)
+  packages/contract/tests/marketing-concept-card.test.ts
+  tools/lib/card-facts.mjs        typed-fact rules, mirrors the contract
+  tools/lib/concept-slots.mjs     slot table, filler, typed-fact refusal
+  tools/lib/concept-sheet.mjs     the sheet (pure)
+  tools/lib/card-effects.mjs      stock looks, kept out of the sheet
+  tools/lib/gate-rules-card.mjs   card gates, step `concept-card`
+                                  (registered in gate-rules.mjs)
+  tools/lib/concept-cards.mjs     three writers, gating, registerCardGates
+  tools/lib/concept-select.mjs    reader (fresh-eyes.mjs) + blind ranking
+  tools/lib/cards-run.mjs         run, second round, hold, preflight
+  tools/lib/cards-standin.mjs     recorded stand-ins (USD 0)
+  tools/lib/cards-command.mjs     `cards` command, wired in visual-flow.mjs
+  tools/lib/cards-test-kit.mjs, tools/fixtures/cards-v30-five.mjs
+  org/gen-loop-skip.json and tools/lib/order-call-sites.mjs: the command
+  file is listed, with its reason (the idea step reads the sheet only)
+  Spend steps: concept-cards, concept-select.
+
+TESTS (narrow, all pass)
+  concept-slots 8, concept-sheet 6, gate-rules-card 10, concept-cards 7,
+  concept-select 6, cards-run 6. Vitest for the card contract: 8.
+  The v30 replay (gate-rules-card): five concepts cut to cards are refused
+  for typed names, a typed licence, length, orbits, coverage, whole offer
+  and live-only. A clean card of slots stands. The tools and the contract
+  are tested on the same samples.
+  Draft-call input is under 20,000 tokens by estimate; the sheet is under
+  8 KB (a test fails otherwise).
+
+FULL RUNS
+  node --test tools/*.test.mjs: 6557 tests, 6503 pass, 42 fail (run before
+  the last fixes). My failures were fixed and re-run narrowly: gen-loop
+  scan, 4px call sites, register sweep, option-keep (my part).
+  Still failing and not mine: owner-pick x2 in option-keep, rules-4rb "real
+  concept set ... is refused" (reads the stored website-concept.json; I did
+  not change it or the gate; not re-run on own-site-3, because the lead
+  stopped further runs), large file preview.png over 5 MB, unassessed packs,
+  address-bar.ts frame cut, and the ffmpeg, caption and reel-render tests
+  (this machine).
+  packages/contract vitest: 3807 of 3808 pass. The failure is
+  marketing-floor-all "@zumadubai is in no group"; org/visual-evidence.json
+  is the same as the base.
+  tsc --noEmit in packages/contract: clean. check-lines: ok.
+
+SHEET (own-site order): 5,679 bytes after the amendments and rivals (limit 8,192); text in w-cards-1-sheet.txt. Carries each brief item
+once as a slot (tested), the 6 sector patterns, 7 kept colours, taste, the
+real assets (marks, 8 screens), and 9 limits printed from the card gates.
+
+PREFLIGHT (no call): five calls; one round USD 0.3281, worst case (two
+rounds) USD 0.6561. Writer product-led 0.0945, sector-led 0.0443, brand-led
+0.0443, reader 0.0345, ranking 0.1105.
+
+REHEARSAL (stand-ins, USD 0): READY: 6 cards kept of 12 drafted in 1
+round; shown card-p-2, card-p-3, card-b-1, card-b-2, card-s-1; spare
+card-s-2. Dropped by the gates: card-p-4 (typed name, short lead),
+card-s-4 (skyline, gold glow, short lead), card-b-4 (twin of b-1).
+Dropped by the reader: card-s-3. Full record:
+docs/verification/w-cards-1-rehearsal.txt
+
+PAID COMMAND
+  MF_JOBS_ROOT=jobs node tools/visual-flow.mjs cards \
+    jobs/mubinflow-ae-site/order.json --paid \
+    --job-number INT-mubinflow-ae-site \
+    --out jobs/mubinflow-ae-site/docs/concept-cards.json
+
+NOTES FOR THE LEAD
+- Rule 4yg is not in the register, so no ledger-map row exists for it. That
+  is yours (LEDGER.md is out of scope).
+- The knowledge door may add pool passages by the call's role (creative-
+  director, marketing-strategist, copywriter). Check the real input units
+  against the 20,000-token bar and the fresh reader's blindness.
+- Actions are slots from order.actions, else from the amendments (here
+  "Start Marketing", "Book a demo"), else "Contact".
+- The 3 writers make one call each; a bad card is dropped, not patched. The
+  artifact_check registration (registerCardGates) exists but is not used by
+  the one-call writers.
+- The council and WRITTEN_MIN are untouched; the `conceptPath` switch is
+  stage 2.
+
+UPDATE (lead's sheet fixes)
+- Amendments now override the brief body (business line = Amendment 12's
+  brand definition; audience and actions from "Customers:" / "Actions:").
+  The v8 agency line and competitive position are gone.
+- Rivals (rule 4yj) are the order's data: lab/w-site-mubinflow/intake/
+  rivals.json, read 2026-12-21 with tools/web.mjs. Kept 6: Salesforce,
+  Microsoft Dynamics 365, SAP, HubSpot, Adobe, Vertafore. Dropped: Oracle
+  (403, then a "technical difficulties" notice) and Applied Systems (bot
+  check): both "not seen". Odoo and Zoho out. horizonx.so is a craft
+  benchmark under taste. Reads are text only: layout and menus come from
+  headings, not sight; no site was judged weak from text alone.
+- New gate card-rivals: a card never names a rival or the benchmark.
+- Rehearsal and preflight re-run: READY, one round USD 0.3413, worst
+  case 0.6825.

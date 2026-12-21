@@ -1,0 +1,126 @@
+// The card writers (LEDGER 4yg): three seats, one call each, in
+// parallel, four cards each. A writer reads the concept sheet and
+// nothing else: no packs, no lessons, no rival libraries, no ban lists,
+// no earlier versions, no other writer's work. The model, the network
+// (`ask`) and the spend context are passed in; nothing here reaches a
+// network itself. A card that fails a gate is dropped, never repaired.
+import { withUsage } from './usage.mjs';
+import { CARD_ART, distinctCardFaults } from './gate-rules-card.mjs';
+import { gateFindings } from './gate-rules.mjs';
+import { conceptSheet, SHEET_MAX_BYTES } from './concept-sheet.mjs';
+import { estimateSeatTokens } from './seat-cost.mjs';
+
+/** The spend step of the writers (its own line on the job's usage). */
+export const STEP_CARDS = 'concept-cards';
+/** A draft call's input may not pass this many tokens (a test fails). */
+export const DRAFT_TOKENS_MAX = 20_000;
+export const FIELDS = ['idea', 'firstScreen', 'headline', 'lead', 'look',
+  'motion', 'sectorPattern'];
+export const PER_WRITER = 4;
+
+/** The three seats: a lens each, a model each (`m.cd` the creative
+ * director's, `m.sonnet` the other two), a role for the spend line. */
+export const seatsOf = (m) => [
+  { lens: 'product-led', tag: 'p', model: m.cd, role: 'creative-director',
+    angle: 'The working product screen is the picture: start from the '
+      + 'real screens on file and what they let a visitor see at once.' },
+  { lens: 'sector-led', tag: 's', model: m.sonnet,
+    role: 'marketing-strategist',
+    angle: 'Start from one sector pattern of the list: what a visitor '
+      + 'of this sector expects to see first, done freshly.' },
+  { lens: 'brand-led', tag: 'b', model: m.sonnet, role: 'copywriter',
+    angle: 'Start from the client\'s own words and taste: the feeling '
+      + 'the brand asks for, carried by the first screen.' }];
+
+export const writerSystem = (seat) => 'You are a senior art director '
+  + 'drafting website concept cards. You read the sheet below and '
+  + `nothing else. Your lens: ${seat.lens}. Be specific and fresh, `
+  + 'never generic. Answer JSON only.';
+
+/** The task of one writer: the sheet, the lens and the answer shape. */
+export const writerTask = (sheet, seat) => `${sheet}\n\n## Your lens: `
+  + `${seat.lens}\n${seat.angle}\n\nAnswer JSON only: {"cards": [ ${
+    PER_WRITER} objects, each with exactly the keys ${FIELDS.join(', ')}, `
+  + 'every value a string ]}';
+
+/** The four cards out of a writer's text, or a thrown reason. */
+export function parseCards(text) {
+  const m = /\{[\s\S]*\}/.exec(String(text));
+  let o;
+  try { o = JSON.parse(m ? m[0] : text); } catch {
+    throw new Error('the writer did not answer in JSON');
+  }
+  const cards = Array.isArray(o?.cards) ? o.cards : [];
+  if (cards.length !== PER_WRITER) {
+    throw new Error(`the writer gave ${cards.length} cards, not ${
+      PER_WRITER}`);
+  }
+  return cards.map((c) => {
+    const bad = FIELDS.filter((f) => typeof c?.[f] !== 'string'
+      || !c[f].trim());
+    if (bad.length > 0) throw new Error(`a card lacks ${bad.join(', ')}`);
+    return Object.fromEntries(FIELDS.map((f) => [f, c[f].trim()]));
+  });
+}
+
+/** The input tokens one draft call carries (the command's own too). */
+export const draftTokens = (sheet, seat) => estimateSeatTokens(
+  writerSystem(seat), writerTask(sheet, seat));
+
+async function writeOne(seat, sheet, round, d) {
+  const call = () => d.ask({ model: seat.model, system: writerSystem(seat),
+    task: writerTask(sheet, seat) });
+  try {
+    const r = await withUsage({ job: d.job, step: STEP_CARDS,
+      role: seat.role, service: 'website', root: d.jobsRoot }, call);
+    const cards = parseCards(r.text).map((c, i) => ({
+      id: `card-${seat.tag}${round > 1 ? round : ''}-${i + 1}`,
+      lens: seat.lens, planCallId: r.callId, ...c }));
+    return { lens: seat.lens, model: r.model ?? seat.model, cards,
+      costUsd: r.costUsd ?? 0 };
+  } catch (e) {
+    return { lens: seat.lens, model: seat.model, cards: [], costUsd: 0,
+      error: e.message };
+  }
+}
+
+/** One round of drafting: the sheet (refused past 8 KB), the three
+ * writers at once. { sheet, seats: [{ lens, model, cards, costUsd,
+ * error? }], cards }. `d`: { ask, models, job, jobsRoot }. */
+export async function draftCards(order, d, round = 1) {
+  const sheet = conceptSheet(order);
+  if (sheet.bytes > SHEET_MAX_BYTES) {
+    throw new Error(`the concept sheet is ${sheet.bytes} bytes; ${
+      SHEET_MAX_BYTES} is the limit`);
+  }
+  const seats = await Promise.all(seatsOf(d.models).map((s) => writeOne(
+    s, sheet.text, round, d)));
+  return { sheet, seats, cards: seats.flatMap((s) => s.cards) };
+}
+
+/** The cards that stand the gates and the faults of those that do not:
+ * { kept, dropped: [{ id, faults }] }. Each card meets every gate by
+ * itself; then the later of two cards that say one thing is dropped. */
+export function gateCards(order, cards) {
+  const dropped = [];
+  const stands = cards.filter((c) => {
+    const faults = gateFindings(CARD_ART, { order, body: { cards: [c] } })
+      .filter((f) => f.gate !== 'card-distinct').map((f) => f.fault);
+    if (faults.length > 0) dropped.push({ id: c.id, faults });
+    return faults.length === 0;
+  });
+  const twins = new Set();
+  stands.forEach((b, j) => stands.slice(0, j).forEach((a) => {
+    if (!twins.has(a.id) && distinctCardFaults([a, b]).length > 0) {
+      twins.add(b.id);
+      dropped.push({ id: b.id, faults: distinctCardFaults([a, b]) });
+    }
+  }));
+  return { kept: stands.filter((c) => !twins.has(c.id)), dropped };
+}
+
+/** Gives the card gates to an agent's `artifact_check`, the way the
+ * concept gates are given (am-40): the host `w` runs them on a draft
+ * `{ cards }`. */
+export const registerCardGates = (w, order) => w.gates?.set(CARD_ART,
+  (body) => gateFindings(CARD_ART, { order, body }).map((f) => f.fault));

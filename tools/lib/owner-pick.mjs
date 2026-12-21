@@ -4,6 +4,7 @@
 // pick is { "ids": ["council-2", ...] }.
 import fs from 'node:fs';
 import { ownerJudges } from './judge-by.mjs';
+import { cardPickCommand } from './card-pick.mjs';
 import { logEvent, openMakeHost, refuse } from './make-util.mjs';
 
 const list = (v) => (Array.isArray(v) ? v : []);
@@ -33,6 +34,11 @@ export function ownerPickProblems(concepts, pick, by) {
 /** The command. `deps`: { read, write }. */
 export async function ownerPickCommand(file, pickFile, opts, deps) {
   const order = deps.read(file);
+  let asked = null;
+  try { asked = JSON.parse(fs.readFileSync(pickFile, 'utf8')); } catch { }
+  if (list(asked?.ids).some((id) => String(id).startsWith('card-'))) {
+    return cardPickCommand(file, asked, opts, deps);
+  }
   const bad = [];
   if (!ownerJudges(order)) bad.push('owner-pick: this order is not '
     + 'judged by its owner');

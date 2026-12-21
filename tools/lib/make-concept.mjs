@@ -17,6 +17,9 @@ import { readText } from './read-text.mjs';
 import { orderContext } from './order-context.mjs';
 import { gateBrief } from './gate-rules.mjs';
 import { keptProblems } from './make-concept-kept.mjs';
+import { groundFacts } from './concept-facts-ground.mjs';
+import { countsOf, expandShared } from './concept-expand.mjs';
+import { cardPickOf } from './card-pick.mjs';
 import { signedProblems, SIGNED_NOTE } from './concept-signed.mjs';
 import { designProblems } from './make-concept-design.mjs';
 import { conceptCopyProblems } from './concept-copy.mjs';
@@ -66,22 +69,6 @@ export function brandHeader(order) {
     colours: k.colours } : undefined;
 }
 
-const HEX6 = /^#?([0-9A-Fa-f]{6})$/;
-
-/** am-12: the palette is exactly the kept colours (the concept's own
- * order first) and the logo is the kept file for the concept's ground
- * (the contract's rule, `rule`). Without a kept brand: unchanged. */
-export function groundFacts(c, brand, rule) {
-  if (!brand || !rule) return c;
-  const hex = (x) => (HEX6.exec(String(x).trim()) ?? [])[1]?.toUpperCase();
-  const mine = list(c.palette).map(hex).filter(Boolean);
-  const must = [...new Set(brand.colours.map((x) => hex(x)))];
-  const own = [...new Set(mine)].filter((x) => must.includes(x));
-  const palette = [...own, ...must.filter((x) => !own.includes(x))];
-  const logo = rule.marketingLogoForGround(brand, mine[0], c.logo);
-  return { ...c, palette, logo };
-}
-
 /** The council's five as written concepts (the contract's own mapping,
  * with the kept logo), and its other drafts as rejected ones. `m`: the
  * marketing package. */
@@ -108,16 +95,17 @@ export function conceptsOf(m, run, brand, rule) {
 export const reviewOf = (bench, distinct) => ({ job: 'agency-only',
   bench, ...(distinct ? { distinct } : {}) });
 
-export { keptProblems };
+export { keptProblems, groundFacts };
 
 /** Every gate of the flow on a made document (awaiting the sign-off),
  * as `step` would apply them. [] when it stands. */
 export function docProblems(body, order, suite) {
   const approved = list(body?.landingConcepts).filter((c) =>
     c.status === 'approved');
-  return [...conceptProblems(approved),
+  const counts = countsOf(order);
+  return [...conceptProblems(approved, counts.approved),
     ...conceptLoopProblems(body, { whole: true, job: order.job,
-      brand: brandKept(order), suite }),
+      brand: brandKept(order), suite, counts }),
     ...citeProblems(body, order.signed),
     ...conceptReviewProblems(body, order.job, true),
     ...signedProblems(body, order, suite), ...designProblems(approved),
@@ -283,10 +271,14 @@ export function reviewTask(body, record, brand, tail = '', context = '',
  * the concept task. */
 export function makerShared(shared, order, kept, extra, bench0, screens,
   distinct0, directions = '') {
-  return `${shared}\n\n${orderContext(order)}\n\n${conceptShared(kept,
-    extra, ownerJudges(order) ? reviewOf() : reviewOf(bench0, distinct0),
-    brandHeader(order), screens,
-    directions)}\n\n${gateBrief(ART, { order }, 'maker')}`;
+  const review = ownerJudges(order) ? reviewOf()
+    : reviewOf(bench0, distinct0);
+  const task = cardPickOf(order)
+    ? expandShared(order, kept[0], brandHeader(order), review)
+    : conceptShared(kept, extra, review, brandHeader(order), screens,
+      directions);
+  return `${shared}\n\n${orderContext(order)}\n\n${task}\n\n${
+    gateBrief(ART, { order }, 'maker')}`;
 }
 
 /** What the review reads besides the document: the order context,
