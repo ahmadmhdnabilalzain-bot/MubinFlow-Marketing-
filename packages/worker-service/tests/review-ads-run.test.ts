@@ -50,7 +50,7 @@ describe("a pause that fails", () => {
   it("does not stop the other platforms being paused, and is kept to "
     + "be tried again at once", async () => {
     const r = await running();
-    r.t.spend = 1500;
+    r.t.spend = 6000;
     r.t.failPause.add("meta");
     const ran = await r.run(at(24));
     expect(r.calls).toContain("pause:tiktok:tiktok-c1");
@@ -77,7 +77,7 @@ describe("one order failing", () => {
         { paid: true, paidAt: START });
       r.ports.order.orders = async () => ["o1", "o2"];
       r.t.badConfig.add("o1");
-      r.t.spend = 1500;
+      r.t.spend = 6000;
       const ran = await r.run(at(24));
       expect(ran.map((x) => x.job)).toContain("ads-run:o2");
       expect(r.calls).toContain("pause:meta:meta-c1");
@@ -92,7 +92,7 @@ describe("an order started in part", () => {
     s.step = "launch";
     delete s.launched.tiktok;
     await r.records.put("ads-order", KEY, s);
-    r.t.spend = 1500;
+    r.t.spend = 6000;
     await r.run(at(24));
     expect(r.calls).toEqual(["pause:meta:meta-c1"]);
   });

@@ -6,7 +6,8 @@ import type { Seat } from "./seat";
 
 const TYPES: Record<string, string> = { png: "image/png",
   jpg: "image/jpeg", jpeg: "image/jpeg", webp: "image/webp",
-  gif: "image/gif", mp4: "video/mp4", webm: "video/webm" };
+  gif: "image/gif", mp4: "video/mp4", webm: "video/webm",
+  mov: "video/quicktime" };
 
 /** A client's person opens a file of their own client only when a
  * post of theirs names it, or it is one of their uploads. */
@@ -36,4 +37,15 @@ export async function readFile(client: string, ref: string) {
   if (!g.ok) return null;
   const ext = ref.split(".").pop()?.toLowerCase() ?? "";
   return { bytes: g.bytes, type: TYPES[ext] ?? "application/octet-stream" };
+}
+
+/** A kept file as a stream, with its size and type, for a download: a
+ * film is sent in pieces and never held whole. */
+export async function streamFile(client: string, ref: string) {
+  const k = await kit();
+  const g = await k.ports.files.readStream(client, ref);
+  if (!g.ok) return null;
+  const ext = ref.split(".").pop()?.toLowerCase() ?? "";
+  return { stream: g.stream, size: g.size,
+    type: TYPES[ext] ?? "application/octet-stream" };
 }

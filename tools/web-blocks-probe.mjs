@@ -62,6 +62,10 @@ for (const f of fxFolders) {
     problems.push(`fx/${f}: no descriptor and not held out`);
   }
 }
+// scroll: the scroll blocks' mounts are functions of src/scroll/index.ts.
+const sm = await exported(`${RT}/src/scroll/index.ts`);
+folderMounts.scroll = blocks.filter((d) => d.package.endsWith(
+  'site-runtime') && typeof sm[d.mount] === 'function').map((d) => d.id);
 for (const d of blocks.filter((b) => b.package.endsWith('site-runtime'))) {
   if (!Object.values(folderMounts).some((l) => l.includes(d.id))) {
     problems.push(`${d.id}: mount ${d.mount} is not exported by a folder`);

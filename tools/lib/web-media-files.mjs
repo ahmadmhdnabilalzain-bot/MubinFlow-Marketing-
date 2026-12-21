@@ -29,8 +29,12 @@ export function glbFacts(file) {
     meshes: names(json?.meshes), clips: names(json?.animations) };
 }
 
-const modelOf = (id, p, files) => GIVEN.has(id) ? files.find((f) =>
-  MODEL.test(f)) : p.glbUrl ?? p.url;
+/** A given-model block names its model by data-mf-model (the mark-3d
+ * bake writes it); with no name it takes the order's first model. The
+ * name must be a model file of the order. */
+const modelOf = (id, p, files, named) => GIVEN.has(id)
+  ? (named ? (files.includes(named) && MODEL.test(named) ? named : null)
+    : files.find((f) => MODEL.test(f))) : p.glbUrl ?? p.url;
 
 function modelFaults(id, p, facts) {
   const named = (re) => facts.nodes.filter((n) => re.test(n));
@@ -76,8 +80,10 @@ export function mediaChecks(d, props, ctx) {
   const id = d.id, files = ctx.files ?? [], extra = {};
   if (FILM[id]) return filmChecks(id, props, files);
   if (!d.needs?.includes('model')) return { faults: [], extra };
-  const url = modelOf(id, props, files);
+  const url = modelOf(id, props, files, ctx.model);
   if (GIVEN.has(id)) {
+    if (ctx.model && !url) return { faults: [`${id}: the model "${
+      ctx.model}" is not a model file of this order`], extra };
     if (!url) return { faults: [`${id}: it needs the order's model file `
       + 'and the order holds none'], extra };
     extra._files = { model: url };

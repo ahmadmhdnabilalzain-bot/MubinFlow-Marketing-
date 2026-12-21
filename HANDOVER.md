@@ -2,7 +2,7 @@
 
 ## START HERE (lead, 20 December 2026: new account)
 
-Updated: 2026-12-21T07:28Z
+Updated: 2026-12-21T09:22Z
 
 Rule 4uw: the lead pushes this file at least every 30 minutes while
 work runs. Live state is in "Running now" below. Rule 4ux: when load
@@ -39,6 +39,47 @@ of `claude/keen-hawking-l3f8cw`). Older state is in
   in parallel (image-look, mockup-still, mark-3d, relight-order; they
   append to web-bake-blocks.mjs and web-notes.mjs, resolve at merge).
   Chain E (cursor, fx, scroll blocks) starts after D merges. 24 running.
+- 09:22: merged W-RETRIEVAL r2+r3 (rerank on, Dockerfile in
+  packages/host-prod/deploy), fix-large-media (4wj enforced),
+  w-review-web, W-GAP-TRIAGE (after-launch status; 254 rows left).
+  LEDGER 4wt (retrieval judged on paraphrase, 85% held-out floor).
+  Started W-VIDEO-ACTING (face, emotion, action physics; owner's Muse
+  links passed on), W-PACK-30 (packs to 16/30). Round 2s: calendar
+  (host-prod opener, insights times), large-media (platform streams,
+  Range, upload UI), review-seo (ads refusal enforced, pause rule),
+  review-web (form handlers, QA after handover), retrieval (embeddings).
+- 09:02: owner rulings 4wp (no verdict before the lift counts), 4wq
+  (own site is the website judged run), 4wr (social judged run: one
+  package 1 order for MubinFlow Marketing itself, one piece at a time),
+  4ws (Zernio, first two accounts free). Started W-GAP-TRIAGE and
+  reviews W-REVIEW-LOGO, -SEO, -WEB. W-RETRIEVAL round 2 (reranker on,
+  synonyms), FIX-SUITE-3 round 3 (enums file for the web door),
+  W-CLIENT-MEMORY hookups. Running also: FIX-MERGE-FILM, W-CAPACITY,
+  W-SOCIAL-CALENDAR, fix-large-media, parity-web-chain-e.
+- 08:48: merged logo-naming-wire (ban words in a data file) and the
+  blender path fix. New owner rules 4wk (repeat clients beat the
+  previous period), 4wl (results feed the lessons loop), 4wm (month
+  made in 24 h, first day 72 h after payment, preview with caption,
+  hashtags, date, time), 4wn (package 2 is 30 pieces, client picks
+  the video split, default 8/8), 4wo (launch on one app server and
+  the 60 GB pod; scale after 2-3 clients). Running: FIX-SUITE-3,
+  FIX-MERGE-FILM (film a/b/long merge, captions Arabic literals),
+  W-RETRIEVAL, W-CLIENT-MEMORY (now wiring to real orders plus
+  dashboard, pacing, report), W-SOCIAL-CALENDAR, W-CAPACITY,
+  fix-large-media, parity-web-chain-e. Queued: W-RESULT-LESSONS after
+  W-CLIENT-MEMORY merges.
+- 08:27: integration at the head below. Merged 12 units (seo
+  placements/themes/geo/checks, ads-forecast, logo-mockups, mark-3d,
+  relight-order, stack-layers, web-bc, w-reframe, w-captions), then
+  web-chain-c, logo-kit-wire, w-card-fix (round 2; 36 website clauses
+  wait for door room), film-long, film-b, w-blender-adopt and
+  fix-site-qa (built pages are opened and used; dead links, errors,
+  covered controls refuse the build). New rulings 4wi (reels up to
+  60 s), 4wj (client media 500 MB; 5 MB limit is git only). Open:
+  FIX-MERGE-FILM (film-a/b/long merge and logo-kit tests), blender
+  path over 80 chars (worker fixing), FIX-SUITE-3, W-RETRIEVAL,
+  W-CLIENT-MEMORY. reframe and captions tests need OpenCV and the
+  captions Python packages in the deploy.
 - 07:30: parity-static audit merged (docs/plan/parity/social-static.md,
   other-services.md; 13 open rows). Social static: no build gap. Ten
   build workers started (branches claude/gap-parity-*): geo-files,

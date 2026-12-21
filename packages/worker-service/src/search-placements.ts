@@ -36,7 +36,9 @@ export type PlacementList = { site: string; client: string; at: string;
 export type PlacementBrief = { sector: string; areas: string[] };
 
 const MAX_TARGETS = 25;
-const DAY = /^\d{4}-\d{2}-\d{2}$/;
+const real = (d: string) => /^\d{4}-\d{2}-\d{2}$/.test(d)
+  && new Date(`${d}T00:00:00Z`).toISOString().slice(0, 10) === d;
+const DAY = { test: real };
 const GROUP = "search-placements";
 const KINDS: Kind[] = ["association", "directory", "roundup"];
 

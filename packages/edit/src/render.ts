@@ -9,6 +9,7 @@ import { marketingStudioRender, marketingStudioValidate }
 import { composition, lay } from "./compose";
 import { conformClip } from "./conform";
 import { ffmpeg } from "./ff";
+import { sha256File } from "./hash-file";
 import { layout, totalFrames } from "./layout";
 import { mixSound } from "./mix";
 import { gateRender } from "./render-gate";
@@ -91,8 +92,7 @@ async function halve(film: string, out: string) {
 }
 
 async function sha(file: string) {
-  const { createHash } = await import("node:crypto");
-  return createHash("sha256").update(fs.readFileSync(file)).digest("hex");
+  return sha256File(file);
 }
 
 export type RenderOptions = { base: string; work: string; mode: Mode;

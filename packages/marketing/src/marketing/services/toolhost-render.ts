@@ -7,7 +7,7 @@ import {
   type MarketingMediaRenderInput, type MarketingOutputProfile,
 } from "@payroll/contract";
 import { marketingCatalogueEntry } from "@payroll/engine/marketing";
-import { marketingOk } from "../ports";
+import { marketingFileThere, marketingOk } from "../ports";
 import { marketingAuditMove } from "./toolhost-moves";
 import {
   marketingRenderAttach, marketingRenderDrop, marketingRenderFinish,
@@ -72,8 +72,7 @@ async function framesHeld(env: MarketingToolEnv, refs: string[]) {
   for (const r of refs) {
     const [who, purpose] = r.split("/");
     if (who !== client || purpose !== RENDER_PURPOSE) return false;
-    const f = await env.ports.files.read(client, r);
-    if (!f.ok) return false;
+    if (!await marketingFileThere(env.ports.files, client, r)) return false;
   }
   return true;
 }

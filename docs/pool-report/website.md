@@ -5,35 +5,34 @@ token is counted as four characters unless a line says it was measured.
 
 ## What was upgraded (from git)
 
-112 commits touched the pool's map, scope, cards or door in the last day:
-- Merge signage, packaging, naming, seo-weekly, mockup-still, image-look,
-  card-fix; regenerate
-- Build parity-relight-order: tri light, light prop on the order, depth bake
-- Re-ingest the caption-craft note on the merged base
-- Build parity-stack-layers: video and 3D scene layers in a stack, with
-  effects
-- Build parity-mark-3d: a client's SVG mark extruded to a model on a turning
-  stage
-- Build parity-image-look: any of the 84 looks on a picture of the order
-- Build parity-mockup-still: the client's picture printed on a mockup recipe
-- Card fidelity: 65 clauses carried, 41 left under the website digest limit
-- Ingest the reframe note for social-campaigns
-- Add the reframe and beat-cuts craft note, ingested for social-content and
-  social-campaigns
-- Regenerate pool ingests after the merge
-- Parity audit web-b and web-c; strike marks, page keys and sticker corner
-  reach orders
+141 commits touched the pool's map, scope, cards or door in the last day:
+- Build parity-scroll-block: pin, sideways track, clip reveal and marquee over
+  a mount's children
+- LEDGER 4wt: retrieval judged on paraphrase, held-out, 85 per cent floor
+- Block props and long enums to enums.md, exports question held in English,
+  Arabic scope, README setup
+- parity-fx-block: pool files regenerated after the base merge
+- Regenerate after W-RETRIEVAL merge and LEDGER 4wp-4ws
+- Build parity-fx-block: the live 3D pieces of the shader package placeable by
+  an order
+- LEDGER 4ws: Zernio for the test; HANDOVER 09:02
+- Regenerate and re-ingest after merging the base
+- LEDGER 4wr: social judged run is a package 1 order on the owner's page, one
+  piece at a time
+- LEDGER 4wq: our own site is the website judged run
+- LEDGER 4wp: no verdict before the judging lift counts; judging starts fresh
+- Build parity-cursor-block: one of the 41 cursors placeable by an order
 
-Ingest journal: 250 ingests on 2026-12-20, 2026-12-21.
+Ingest journal: 279 ingests on 2026-12-20, 2026-12-21.
 
 ## What it includes
 
-4884 sources, 27335 KB.
+4885 sources, 27338 KB.
 
 | segment | sources | size |
 | --- | --- | --- |
-| rules | 30 | 272 KB |
-| craft | 1705 | 10823 KB |
+| rules | 30 | 265 KB |
+| craft | 1706 | 10834 KB |
 | taste | 93 | 292 KB |
 | studies | 2758 | 14310 KB |
 | review-bar | 238 | 1243 KB |
@@ -49,7 +48,7 @@ Ingest journal: 250 ingests on 2026-12-20, 2026-12-21.
 ## Common knowledge copied into it
 
 1776 sources (10531 KB) are common to every service and copied into this one;
-2356 (12258 KB) are shared with some services; 752 (4546 KB) are this
+2356 (12258 KB) are shared with some services; 753 (4550 KB) are this
 service's own.
 - docs/standards/judge-standards.md (146 KB)
 - skills/measurement/sources.md (124 KB)
@@ -69,11 +68,11 @@ cached prefix; a seat with a shell may open a segment or read a source.
 
 | step | size | tokens (about) |
 | --- | --- | --- |
-| make | 460 KB | 117857 |
-| review | 284 KB | 72614 |
-| plan | 249 KB | 63661 |
-| study | 601 KB | 153959 |
-| all | 241 KB | 61771 |
+| make | 453 KB | 115895 |
+| review | 276 KB | 70634 |
+| plan | 241 KB | 61681 |
+| study | 594 KB | 151966 |
+| all | 234 KB | 59791 |
 
 - make opens: rules, craft, taste
 - review opens: rules, review-bar, taste
@@ -104,10 +103,10 @@ Left out of the pool on purpose:
 
 | part | characters | tokens (about) |
 | --- | --- | --- |
-| stable door prefix (cached) | 382670 | 95668 |
+| stable door prefix (cached) | 374752 | 93688 |
 | pack list after it | 462 | 116 |
 
-By size, 93.3 per cent of a call is the stable prefix, which a warm call reads
+By size, 93.2 per cent of a call is the stable prefix, which a warm call reads
 from the cache; the rest is a 2,000 character message and about 25000
 characters of passages found for the task.
 

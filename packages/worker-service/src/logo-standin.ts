@@ -82,7 +82,8 @@ export async function kitFiles(r: ServiceRecords, c: string, o: string,
 export function deliveryZip(files: Record<string, string>): Delivery {
   const own = [...Object.entries(files).map(([path, t]) => ({ path,
     bytes: Buffer.from(t, "utf8") })),
-  { path: "README.txt", bytes: Buffer.from(logoKitReadme(), "utf8") }];
+  { path: "README.txt", bytes: Buffer.from(logoKitReadme(
+    Object.keys(files).some((p) => p.startsWith("strategy/"))), "utf8") }];
   const all = [...own, ...marketingGuideFiles()];
   const bytes = marketingZip(all);
   return { name: "logo-kit.zip", bytes: bytes.length,

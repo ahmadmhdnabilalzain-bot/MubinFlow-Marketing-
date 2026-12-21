@@ -6,7 +6,7 @@ import type { Env } from "../../capabilities";
 import { damp } from "../../interact/math";
 import { frameLoop, makeBudget } from "../../interact/budget";
 import {
-  asButton, ensurePositioned, keyHandler, listen, makeLayer,
+  asButton, dragged, ensurePositioned, keyHandler, listen, makeLayer,
 } from "./events";
 import {
   clamp, confine, isRtl, mirror, polygon, seeded, type Pose, type Pt,
@@ -136,10 +136,10 @@ export function mountTear(el: HTMLElement, env: Env,
 /** Pointer drag down the ticket; letting go finishes or knits back. */
 function dragDown(el: HTMLElement, env: Env, size: () => Size,
   now: () => number, go: (q: number, immediate: boolean) => void) {
-  let id = -1, y0 = 0;
+  let id = -1, x0 = 0, y0 = 0, held = false;
   const up = (e: PointerEvent) => {
     if (id !== e.pointerId) return;
-    id = -1;
+    id = -1; held = false;
     go(tearRest(now()), false);
     if (el.hasPointerCapture(e.pointerId)) {
       el.releasePointerCapture(e.pointerId);
@@ -148,11 +148,14 @@ function dragDown(el: HTMLElement, env: Env, size: () => Size,
   return {
     pointerdown(e: PointerEvent) {
       if (env.reducedMotion) return;
-      id = e.pointerId; y0 = e.clientY;
-      el.setPointerCapture(id);
+      id = e.pointerId; x0 = e.clientX; y0 = e.clientY;
     },
     pointermove(e: PointerEvent) {
-      if (id === e.pointerId) go(tearProgress(e.clientY - y0, size().h), true);
+      if (id !== e.pointerId) return;
+      if (!held && dragged(e, x0, y0)) {
+        held = true; el.setPointerCapture(id);
+      }
+      if (held) go(tearProgress(e.clientY - y0, size().h), true);
     },
     pointerup: up,
     pointercancel: up,

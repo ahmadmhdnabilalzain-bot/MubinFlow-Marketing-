@@ -69,6 +69,10 @@
       el.style.position = "relative";
     }
   }
+  var DRAG_PX = 4;
+  function dragged(e, x0, y0) {
+    return Math.hypot(e.clientX - x0, e.clientY - y0) > DRAG_PX;
+  }
 
   // src/interact/math.ts
   var clamp = (v, lo, hi) => Math.min(hi, Math.max(lo, v));
@@ -230,6 +234,27 @@
     }), { wake });
   }
 
+  // src/fx/paper-fx/flap.ts
+  var DEFAULT_FLAP = "#e4e7eb";
+  var HEX = /^#[0-9a-fA-F]{6}$/;
+  function hslOf(hex) {
+    const n = [1, 3, 5].map((i) => parseInt(hex.slice(i, i + 2), 16) / 255);
+    const [r, g, b] = n;
+    const hi = Math.max(r, g, b), lo = Math.min(r, g, b), d = hi - lo;
+    const l = (hi + lo) / 2;
+    if (d === 0) return { h: 0, s: 0, l };
+    const s = d / (1 - Math.abs(2 * l - 1));
+    const h = hi === r ? ((g - b) / d + (g < b ? 6 : 0)) * 60 : hi === g ? ((b - r) / d + 2) * 60 : ((r - g) / d + 4) * 60;
+    return { h, s, l };
+  }
+  function isBeige(hex) {
+    if (!HEX.test(hex)) return false;
+    const { h, s, l } = hslOf(hex);
+    return h >= 25 && h <= 60 && s >= 0.08 && s <= 0.6 && l >= 0.55 && l <= 0.97;
+  }
+  var flapColour = (c) => c && HEX.test(c) && !isBeige(c) ? c : DEFAULT_FLAP;
+  var flapCss = (colour) => `position:absolute;inset:0;background:linear-gradient(105deg,rgba(255,255,255,.25),rgba(255,255,255,0) 60%,rgba(0,0,0,.1)),${colour};filter:drop-shadow(0 2px 3px rgba(0,0,0,.25));`;
+
   // src/fx/paper-fx/peel.ts
   var PEEL_MAX = 180;
   var SNAP_BELOW = 2;
@@ -264,11 +289,10 @@
       angle
     };
   }
-  var FLAP_CSS = "position:absolute;inset:0;background:linear-gradient(105deg,#d9d4c7,#f4f1e8 60%,#c9c3b2);filter:drop-shadow(0 2px 3px rgba(0,0,0,.25));";
   function mountPeel(el, env2, o = {}) {
     const rtl = o.dir ? o.dir === "rtl" : isRtl(el);
     const size = () => ({ w: el.offsetWidth, h: el.offsetHeight });
-    const flap = makeLayer(FLAP_CSS, "peelFlap");
+    const flap = makeLayer(flapCss(flapColour(o.flap)), "peelFlap");
     ensurePositioned(el);
     el.appendChild(flap);
     const unbutton = asButton(el);
@@ -329,7 +353,7 @@
     };
   }
   function dragHandlers(el, env2, grab, rtl, size, go, rest) {
-    let id = -1;
+    let id = -1, x0 = 0, y0 = 0, held = false;
     const dist = (e) => {
       const b = el.getBoundingClientRect();
       return distFromStart(e.clientX, b.left, b.width, rtl);
@@ -337,7 +361,8 @@
     const up = (e) => {
       if (id !== e.pointerId) return;
       id = -1;
-      go(rest(), true);
+      if (held) go(rest(), true);
+      held = false;
       if (el.hasPointerCapture(e.pointerId)) {
         el.releasePointerCapture(e.pointerId);
       }
@@ -346,10 +371,16 @@
       pointerdown(e) {
         if (env2.reducedMotion || dist(e) > size().w * grab) return;
         id = e.pointerId;
-        el.setPointerCapture(id);
+        x0 = e.clientX;
+        y0 = e.clientY;
       },
       pointermove(e) {
-        if (id === e.pointerId) go(dist(e), true);
+        if (id !== e.pointerId) return;
+        if (!held && dragged(e, x0, y0)) {
+          held = true;
+          el.setPointerCapture(id);
+        }
+        if (held) go(dist(e), true);
       },
       pointerup: up,
       pointercancel: up
@@ -479,10 +510,11 @@
     };
   }
   function dragDown(el, env2, size, now, go) {
-    let id = -1, y0 = 0;
+    let id = -1, x0 = 0, y0 = 0, held = false;
     const up = (e) => {
       if (id !== e.pointerId) return;
       id = -1;
+      held = false;
       go(tearRest(now()), false);
       if (el.hasPointerCapture(e.pointerId)) {
         el.releasePointerCapture(e.pointerId);
@@ -492,11 +524,16 @@
       pointerdown(e) {
         if (env2.reducedMotion) return;
         id = e.pointerId;
+        x0 = e.clientX;
         y0 = e.clientY;
-        el.setPointerCapture(id);
       },
       pointermove(e) {
-        if (id === e.pointerId) go(tearProgress(e.clientY - y0, size().h), true);
+        if (id !== e.pointerId) return;
+        if (!held && dragged(e, x0, y0)) {
+          held = true;
+          el.setPointerCapture(id);
+        }
+        if (held) go(tearProgress(e.clientY - y0, size().h), true);
       },
       pointerup: up,
       pointercancel: up

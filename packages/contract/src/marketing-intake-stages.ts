@@ -55,7 +55,8 @@ export const MARKETING_INTAKE_FIELDS: Record<MarketingIntakeService, {
     required: ["contact", "offer", "goal", "whyUs",
               "feel", "names", "usages", "language", "approver",
               "files", "launch"],
-    optional: ["avoid", "licence"] },
+    optional: ["avoid", "naming", "oldmark",
+              "licence"] },
   "organic-social": {
     site: false, brandSource: false,
     required: ["contact", "offer", "goal", "audience",

@@ -18,6 +18,7 @@ import { orderContext } from './order-context.mjs';
 import { answerBlockFaults } from './answer-block-gate.mjs';
 import { clipFaults } from './page-clip.mjs';
 import { siteQaFaults } from './site-qa.mjs';
+import { bindForms, FORM_HANDLER } from './site-form-bind.mjs';
 import { scanText } from '../check-ui-bans.mjs';
 import { GATES } from './ui-bans.mjs';
 import { withUsage } from './usage.mjs';
@@ -206,6 +207,8 @@ export function buildMaker(deps = {}) {
       deps.shaderModel ?? 'claude-sonnet-5-5', task: req.prompt,
     system: 'You write GLSL ES 3.00 fragment shaders for a UAE web page.',
     }))).text;
+    const qa = (f) => (deps.qa ?? siteQaFaults)(f,
+      { handlers: deps.handlers ?? [FORM_HANDLER] });
     const gen = (t) => generateWith({ id: `${ctx.jobNumber}:website-build:`
       + `${n += 1}`, kind: 'website', service: 'website', task: t,
     visual: true }, asked, { config: deps.loop, look });
@@ -237,12 +240,13 @@ export function buildMaker(deps = {}) {
           + 'export: place the block scene-sequence on the page'];
       }
       if (bad.length === 0) {
+        // every form is bound to the site's own form endpoint
+        built.html = bindForms(built.html).html;
         fs.writeFileSync(file, `${built.html}\n`);
         bad = [...assembledFaults(built.html, out),
           ...await (deps.clip ?? clipFaults)(file),
           // fix-site-qa: the page is opened as a visitor would use it
-          ...await (deps.qa ?? siteQaFaults)(file,
-            { handlers: deps.handlers })];
+          ...await qa(file)];
       }
       if (bad.length === 0 || round === 1) break;
       const fix = `${full}\n\nYour page was refused: ${bad.slice(0, 6)
@@ -273,6 +277,13 @@ export function buildMaker(deps = {}) {
         heroAlt: `${name} hero picture` } : {}) });
     const layer = made.spec ? applyTechnicalLayer(out, made.spec) : null;
     if (!made.spec) applyPageBasics(out);
+    // the QA gate reads the final site: after the technical layer
+    const last = await qa(file);
+    if (last.length > 0) {
+      fs.rmSync(file, { force: true });
+      return { ok: false, code: 'failed', message: 'website-build: the '
+        + `final site is not kept: ${last.slice(0, 6).join('; ')}` };
+    }
     const doc = await buildDoc(ctx, out, deps);
     return { ...(doc ? { doc } : {}),
       records: [{ artifact: 'website-build', role: ROLE,

@@ -3,6 +3,7 @@
 // holds only the result: a picture, or a clip played by the one runtime
 // (a still poster under reduced motion). The source is always a file of
 // the order, never a sample. What cannot be baked for a page says why.
+import { withEnumRef } from './web-enums.mjs';
 import crypto from 'node:crypto';
 import fs from 'node:fs';
 import path from 'node:path';
@@ -169,6 +170,8 @@ const attrsOf = (open) => open.replace(GONE, '');
 export async function bakeAll(html, ctx, cat) {
   const depth = await bakeDepth(html, ctx);
   html = depth.html;
+  if (depth.faults.length) return { html, baked: depth.baked,
+    faults: depth.faults };
   const mounts = parseMounts(html).filter((x) => cat.get(x.id)?.kind
     === 'bake' && !x.broken);
   const faults = [], baked = [...depth.baked];
@@ -194,7 +197,8 @@ export async function bakeAll(html, ctx, cat) {
     try { given = m.propsText ? JSON.parse(m.propsText) : {}; } catch {
       faults.push(`${m.id}: data-mf-props is not valid JSON`); continue;
     }
-    const bad = t.validateValue(d.props, given, `${m.id}.props`);
+    const bad = withEnumRef(d, t.validateValue(d.props, given,
+      `${m.id}.props`));
     if (bad.length) { faults.push(...bad); continue; }
     const props = { ...t.defaultsOf(d.props), ...given };
     const r = await MAKERS[m.id]({ props, m, dir: ctx.dir,
@@ -204,10 +208,11 @@ export async function bakeAll(html, ctx, cat) {
         .slice(0, 160)}`] }));
     if (r.faults) { faults.push(...r.faults); continue; }
     // a bake may hand its file to a mount of another block (mark-3d)
-    if (r.modelFile) (ctx.files ??= []).unshift(r.modelFile);
+    if (r.modelFile) (ctx.files ??= []).push(r.modelFile);
     const open = attrsOf(m.open).replace(/>$/, r.video
       ? ` data-mf-block="${BAKED_VIDEO}" data-mf-baked="${m.id}">`
-      : r.block ? ` data-mf-block="${r.block}" data-mf-baked="${m.id}">`
+      : r.block ? ` data-mf-block="${r.block}" data-mf-baked="${m.id}"`
+        + `${r.modelFile ? ` data-mf-model="${r.modelFile}"` : ''}>`
         : ` data-mf-baked="${m.id}">`);
     out = out.slice(0, m.start) + open + r.html + '</div>'
       + out.slice(m.end);

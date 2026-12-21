@@ -1,4 +1,4 @@
-# Provenance: blender-export-pipelines
+# Provenance: blender-export
 
 - Source: EL4CTEO/blender-skills, folder skills/blender-export-pipelines
   (https://github.com/EL4CTEO/blender-skills)
@@ -10,6 +10,9 @@
 - Licence: MIT (file `LICENSE`, the repository file as published)
 - Fixed version: the SHA-256 of each file, in
   `org/external-skills.json`
+- Renamed here to blender-export; published as
+  blender-export-pipelines. A path under that name passed 80
+  characters. Nothing inside changed.
 - Line numbers below are those of the published file.
 
 ## Vetting

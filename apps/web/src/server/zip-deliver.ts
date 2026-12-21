@@ -8,6 +8,8 @@ import {
   type MarketingJobEnv,
 } from "@payroll/marketing/marketing";
 import { handoverSite } from "../../../../tools/lib/site-handover.mjs";
+import { bundleQaFaults }
+  from "../../../../tools/lib/site-bundle-qa.mjs";
 import type { HostKit } from "./kit";
 import { hostRights } from "./asset-rights";
 import { buildSiteReports } from "./site-reports";
@@ -47,13 +49,21 @@ async function addressed(env: MarketingJobEnv, client: string, job: string,
 export async function deliverSiteZip(k: HostKit, i: { client: string;
   job: string; version: number; name: string; files: Site;
   rights?: AssetRightsContext;
-  reports?: { scan: string; audit: string } }) {
+  reports?: { scan: string; audit: string };
+  /** Replaces the QA gate over the delivered bundle (tests). */
+  qa?: (file: string, d: { handlers: string[] }) => Promise<string[]> }) {
   const env: MarketingJobEnv = { store: k.ports.store,
     now: () => new Date().toISOString() };
   const site = await addressed(env, i.client, i.job, i.files);
   if (!site.ok) return site;
+  // the delivered bundle is opened once more, as the client's visitors
+  // will: a fault stops the delivery
+  const qa = await bundleQaFaults(site.files, i.qa ? { qa: i.qa } : {});
+  if (qa.length) return { ok: false as const, code: "qa-gate",
+    message: `the delivered site fails the QA gate: ${qa.slice(0, 6)
+      .join("; ")}` };
   const reports = i.reports ?? await buildSiteReports(i.name, site.files);
-  const { rights: given, reports: _r, files: _f, ...rest } = i;
+  const { rights: given, reports: _r, files: _f, qa: _q, ...rest } = i;
   return marketingDeliverZip(env, { kind: "system", id: "delivery" },
     { ...rest, files: site.files, reports, rights: given ?? hostRights(),
       keep: (_name, bytes) => keepZip(i.client, bytes) });

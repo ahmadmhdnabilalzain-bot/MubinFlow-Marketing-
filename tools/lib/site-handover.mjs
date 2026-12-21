@@ -14,6 +14,15 @@ import { TOUCH_ICON } from './touch-icon.mjs';
 import { checkSeoGeoDir, ORIGIN_GATES } from './seo-geo-gates.mjs';
 import { listFiles } from './seo-geo-site.mjs';
 
+/** The files a handover must leave in the bundle (site-layer-files). */
+export const HANDOVER_FILES = ['robots.txt', 'sitemap.xml', 'llms.txt',
+  'llms-full.txt', '404.html'];
+
+/** One problem for each handover file the site does not hold. */
+export const handoverMissing = (names) => HANDOVER_FILES
+  .filter((f) => !names.includes(f)).map((f) => `handover: ${f} is `
+    + 'missing from the delivered site');
+
 const LABEL = '[a-z0-9]([a-z0-9-]*[a-z0-9])?';
 const HOST = new RegExp(`^${LABEL}(\\.${LABEL})+$`);
 const SHOWN = 12;
@@ -80,7 +89,9 @@ export function handoverSite({ files, domain, hero, now }) {
       .filter((p) => ORIGIN_GATES.includes(p.gate));
     const problems = late.slice(0, SHOWN).map((p) => `${p.gate} `
       + `${p.where}: ${p.message}`);
-    return { ok: late.length === 0, did, problems,
+    // a handover that leaves a file out is not a handover
+    problems.push(...handoverMissing(listFiles(dir)));
+    return { ok: problems.length === 0, did, problems,
       files: listFiles(dir).map((f) => ({ path: f,
         bytes: new Uint8Array(fs.readFileSync(path.join(dir, f))) })) };
   } finally { fs.rmSync(dir, { recursive: true, force: true }); }

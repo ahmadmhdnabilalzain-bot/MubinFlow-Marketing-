@@ -6,7 +6,7 @@
 import { createHash } from "node:crypto";
 import {
   MARKETING_INTAKE_FIELDS, MarketingIntakeSet, marketingClientArabicShown,
-  marketingClientLine,
+  marketingClientLine, marketingClientLineHeld,
   type MarketingIntakeQuestion, type MarketingIntakeService,
 } from "@payroll/contract";
 import website from "../../../../../org/intake/website.json";
@@ -47,7 +47,9 @@ function withArabic(service: string, raw: unknown): unknown {
   const group = `intake-${service}`;
   const shown = marketingClientArabicShown(group);
   const one = (key: string) => marketingClientLine(`${group}.${key}`).ar;
-  const lines = (key: string, en: unknown) => shown ? [one(key)] : en;
+  // a held line (4wa) stays the English lines until its Arabic is written
+  const lines = (key: string, en: unknown) => shown
+    && !marketingClientLineHeld(`${group}.${key}`) ? [one(key)] : en;
   const r = raw as Row;
   const stages = (r.stages as Row[]).map((st) => ({ ...st,
     title: { ...(st.title as Row), ar: one(`stage.${String(st.id)}`) },

@@ -1147,7 +1147,7 @@
       ]
     },
     {
-      "name": "blender-export-pipelines",
+      "name": "blender-export",
       "source": {
         "repo": "EL4CTEO/blender-skills",
         "path": "skills/blender-export-pipelines",
@@ -1167,7 +1167,7 @@
         {
           "path": "PROVENANCE.md",
           "sha256":
-            "9f15b54f8e5a85f9e23ffe9092fe8cc883b9250797b8e1482593436993be996c"
+            "27c47d2e5b5993b77bf4a5c05fa1b67c03e9eb849d0e2c561a930328cd6456d4"
         },
         {
           "path": "SKILL.md",
@@ -1496,7 +1496,7 @@
         {
           "path": "SKILL.md",
           "sha256":
-            "53c1d67fd49561fa73b100cff0b273ba9e666669720519f0d84b2711be11c030"
+            "e8ef340f5aca7d9b86a5dcea42a9cfef4375d86f1531f5669170e7bb4e197a0b"
         }
       ],
       "agents": [

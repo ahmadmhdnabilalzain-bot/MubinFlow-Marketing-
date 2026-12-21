@@ -26398,7 +26398,8 @@
    "check": "code",
    "evidence": [
     "tools/judging-service.test.mjs",
-    "tools/pool-exam.test.mjs"
+    "tools/pool-exam.test.mjs",
+    "tools/retrieval.test.mjs"
    ],
    "kinds": "all"
   },
@@ -27105,12 +27106,9 @@
    "applies": [
     "arabic"
    ],
-   "check": "review",
-   "reasonKey": "open",
-   "reason": [
-    "no code check fails on a breach yet (ledger map: partial). ",
-    "Build the trained character, enlarge and new frames, and ",
-    "relight (first as a Muse regeneration) after the launch."
+   "check": "code",
+   "evidence": [
+    "tools/rival-gaps-after-launch.test.mjs"
    ],
    "kinds": "all"
   },
@@ -27151,12 +27149,252 @@
    "applies": [
     "process"
    ],
+   "check": "code",
+   "evidence": [
+    "packages/host-file/tests/large-media.test.ts",
+    "packages/host-pg/tests/object-stream.test.ts",
+    "packages/marketing/tests/marketing/contracts/small.ts",
+    "apps/web/tests/large-upload.test.ts"
+   ],
+   "kinds": "all"
+  },
+  {
+   "id": "L-4wk",
+   "source": {
+    "ledger": "4wk",
+    "file": "LEDGER.md"
+   },
+   "words": [
+    "\"imagine i am a client and i have used the social media ",
+    "package and i liked the results. Next month i did it ",
+    "again, so my expectations will be higher for sure. Also ",
+    "for the client there is a live dashboard for all social ",
+    "media accounts he uses with us. So we give him detailed ",
+    "insights. So imagine he looks at current month results and ",
+    "notices that previous month was actually doing better\""
+   ],
+   "applies": [
+    "flow"
+   ],
    "check": "review",
    "reasonKey": "open",
    "reason": [
     "no code check fails on a breach yet (ledger map: partial). ",
     "Client media files of 500 MB and more: streamed to ",
     "storage, a test with a generated file over 500 MB."
+   ],
+   "kinds": "all"
+  },
+  {
+   "id": "L-4wl",
+   "source": {
+    "ledger": "4wl",
+    "file": "LEDGER.md"
+   },
+   "words": [
+    "\"Also for out app learning loop. When they see the ",
+    "insights and results, it will be easy for them to ",
+    "understand what is doing well and what is not. Which will ",
+    "force them to develop\""
+   ],
+   "applies": [
+    "process"
+   ],
+   "check": "review",
+   "reasonKey": "open",
+   "reason": [
+    "no code check fails on a breach yet (ledger map: partial). ",
+    "Client media files of 500 MB and more: streamed to ",
+    "storage, a test with a generated file over 500 MB."
+   ],
+   "kinds": "all"
+  },
+  {
+   "id": "L-4wm",
+   "source": {
+    "ledger": "4wm",
+    "file": "LEDGER.md"
+   },
+   "words": [
+    "\"We always generate everything in advance. So for a client ",
+    "who pays the 8000 dhs package. We ask him about the first ",
+    "day to consider in scheduling. And it has to be 72 hours ",
+    "at least from the time he pays. For us we have to generate ",
+    "that whole month content in the first 24 hours and share ",
+    "it with him on the his profile on the app so the review ",
+    "timeline begins. The preview would include the content, ",
+    "caption, hashtags, date and time of scheduling.\""
+   ],
+   "applies": [
+    "flow"
+   ],
+   "check": "review",
+   "reasonKey": "open",
+   "reason": [
+    "no code check fails on a breach yet (ledger map: partial). ",
+    "Client media files of 500 MB and more: streamed to ",
+    "storage, a test with a generated file over 500 MB."
+   ],
+   "kinds": "all"
+  },
+  {
+   "id": "L-4wn",
+   "source": {
+    "ledger": "4wn",
+    "file": "LEDGER.md"
+   },
+   "words": [
+    "\"16 for 5000 and 30 for 8000\""
+   ],
+   "applies": [
+    "process"
+   ],
+   "check": "review",
+   "reasonKey": "open",
+   "reason": [
+    "no code check fails on a breach yet (ledger map: partial). ",
+    "Client media files of 500 MB and more: streamed to ",
+    "storage, a test with a generated file over 500 MB."
+   ],
+   "kinds": "all"
+  },
+  {
+   "id": "L-4wo",
+   "source": {
+    "ledger": "4wo",
+    "file": "LEDGER.md"
+   },
+   "words": [
+    "\"We wont get for now more than one client a day. Maybe 2. ",
+    "So for me after we get 2-3 clients, i dont mind upgrading ",
+    "to additional servers but for now we have a set up with ",
+    "runpod. I think 60 gb\""
+   ],
+   "applies": [
+    "process"
+   ],
+   "check": "review",
+   "reasonKey": "open",
+   "reason": [
+    "no code check fails on a breach yet (ledger map: partial). ",
+    "Client media files of 500 MB and more: streamed to ",
+    "storage, a test with a generated file over 500 MB."
+   ],
+   "kinds": "all"
+  },
+  {
+   "id": "L-4wp",
+   "source": {
+    "ledger": "4wp",
+    "file": "LEDGER.md"
+   },
+   "words": [
+    "\"We wont go back in time for previous judgement. At that ",
+    "time the agent generating content was already weak with ",
+    "many bugs\""
+   ],
+   "applies": [
+    "flow"
+   ],
+   "check": "review",
+   "reasonKey": "open",
+   "reason": [
+    "no code check fails on a breach yet (ledger map: partial). ",
+    "Judged runs read no verdict made before the 4vx lift; a ",
+    "test plants an old verdict and shows it is ignored."
+   ],
+   "kinds": "all"
+  },
+  {
+   "id": "L-4wq",
+   "source": {
+    "ledger": "4wq",
+    "file": "LEDGER.md"
+   },
+   "words": [
+    "\"And for me our website is enough to judge the whole ",
+    "website service\""
+   ],
+   "applies": [
+    "flow"
+   ],
+   "check": "review",
+   "reasonKey": "open",
+   "reason": [
+    "no code check fails on a breach yet (ledger map: partial). ",
+    "The website judged run is the own-site order (4lc); the ",
+    "judged-run list names no other website order."
+   ],
+   "kinds": "all"
+  },
+  {
+   "id": "L-4wr",
+   "source": {
+    "ledger": "4wr",
+    "file": "LEDGER.md"
+   },
+   "words": [
+    "\"for social media content test, we will generate the 5000 ",
+    "dhs package as a test and schedule it on my page. I have ",
+    "postiz account which we can use. But we dont generate them ",
+    "in bulk, i wanna see them one by one\""
+   ],
+   "applies": [
+    "flow"
+   ],
+   "check": "review",
+   "reasonKey": "open",
+   "reason": [
+    "no code check fails on a breach yet (ledger map: partial). ",
+    "A one-at-a-time mode for the owner's test order: a piece ",
+    "waits for approval or comments before the next."
+   ],
+   "kinds": "all"
+  },
+  {
+   "id": "L-4ws",
+   "source": {
+    "ledger": "4ws",
+    "file": "LEDGER.md"
+   },
+   "words": [
+    "\"Fine zernio it is then. But can i get the one client ",
+    "package first then upgrade?\""
+   ],
+   "applies": [
+    "process"
+   ],
+   "check": "review",
+   "reasonKey": "open",
+   "reason": [
+    "no code check fails on a breach yet (ledger map: partial). ",
+    "The 4wr test order publishes through connect-zernio; a ",
+    "test shows no other publisher is wired."
+   ],
+   "kinds": "all"
+  },
+  {
+   "id": "L-4wt",
+   "source": {
+    "ledger": "4wt",
+    "file": "LEDGER.md"
+   },
+   "words": [
+    "\"Questions will never be worded exactly. Keep that in ",
+    "mind\""
+   ],
+   "applies": [
+    "copy"
+   ],
+   "check": "review",
+   "reasonKey": "open",
+   "reason": [
+    "no code check fails on a breach yet (ledger map: partial). ",
+    "Hybrid keyword and embedding search with rerank; a test ",
+    "floors held-out paraphrase top-3 recall at 85 per cent."
+   ],
+   "also": [
+    "tools/retrieval.test.mjs"
    ],
    "kinds": "all"
   },

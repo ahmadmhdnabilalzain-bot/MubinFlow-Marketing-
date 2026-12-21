@@ -240,9 +240,11 @@
  {
   "id": "4wh",
   "class": "rule",
-  "grade": "partial",
-  "evidence": [],
-  "why": "rows stay open; built after the launch"
+  "grade": "enforced",
+  "evidence": [
+   "tools/rival-gaps-after-launch.test.mjs"
+  ],
+  "why": "rows marked after-launch 4wh, not excepted; gate holds them"
  },
  {
   "id": "4wi",
@@ -254,8 +256,88 @@
  {
   "id": "4wj",
   "class": "rule",
+  "grade": "enforced",
+  "evidence": [
+   "packages/host-file/tests/large-media.test.ts",
+   "packages/host-pg/tests/object-stream.test.ts",
+   "packages/marketing/tests/marketing/contracts/small.ts",
+   "apps/web/tests/large-upload.test.ts"
+  ],
+  "fix": "None needed",
+  "why": "client film of 500 MB and more is stored and delivered by streams"
+ },
+ {
+  "id": "4wk",
+  "class": "rule",
   "grade": "partial",
   "evidence": [],
-  "why": "fix-large-media builds 500 MB files; test lands with it"
+  "why": "W-CLIENT-MEMORY builds history, no-repeat, targets, pacing"
+ },
+ {
+  "id": "4wl",
+  "class": "rule",
+  "grade": "partial",
+  "evidence": [],
+  "why": "W-RESULT-LESSONS builds results into the lessons loop"
+ },
+ {
+  "id": "4wm",
+  "class": "rule",
+  "grade": "partial",
+  "evidence": [],
+  "why": "W-SOCIAL-CALENDAR builds 72 h floor, 24 h month, preview"
+ },
+ {
+  "id": "4wn",
+  "class": "rule",
+  "grade": "partial",
+  "evidence": [],
+  "why": "W-SOCIAL-CALENDAR moves package 2 to 30 with a chosen split"
+ },
+ {
+  "id": "4wo",
+  "class": "rule",
+  "grade": "partial",
+  "evidence": [],
+  "why": "W-CAPACITY sizes for 1-2 clients a day on today's set-up"
+ },
+ {
+  "id": "4wp",
+  "class": "rule",
+  "grade": "partial",
+  "evidence": [],
+  "why": "W-JUDGED-RUNS ignores every verdict made before the lift"
+ },
+ {
+  "id": "4wq",
+  "class": "rule",
+  "grade": "partial",
+  "evidence": [],
+  "why": "W-JUDGED-RUNS uses the own-site order as the website run"
+ },
+ {
+  "id": "4wr",
+  "class": "rule",
+  "grade": "partial",
+  "evidence": [],
+  "why": "W-JUDGED-RUNS adds one-at-a-time mode for the test order"
+ },
+ {
+  "id": "4ws",
+  "class": "rule",
+  "grade": "partial",
+  "evidence": [
+   "packages/connect-zernio/src/index.ts"
+  ],
+  "why": "publishing goes only through the Zernio port"
+ },
+ {
+  "id": "4wt",
+  "class": "rule",
+  "grade": "partial",
+  "evidence": [
+   "tools/retrieval.test.mjs"
+  ],
+  "why": "W-RETRIEVAL round 3 adds embeddings and the 85 per cent floor"
  }
 ]

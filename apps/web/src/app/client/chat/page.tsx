@@ -52,7 +52,7 @@ export default async function Messages({ searchParams }: {
   // a content order files its form (SOC-17) before its chat opens
   const form = sid === SOCIAL_SERVICE && website
     ? await filedForm(seat, website.id) : null;
-  const needsForm = !!website && form !== null
+  const needsForm = website !== undefined && form !== null
     && !(form.ok && form.value !== undefined);
   const svcField = <input type="hidden" name="service" value={sid} />;
   const labels = { kind: { ...(t.raw("kind") as Record<string, string>),

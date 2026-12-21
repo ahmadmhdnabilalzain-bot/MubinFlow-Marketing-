@@ -193,7 +193,8 @@ export function metaInputsOf(h: ProdHost): MetaAdsDeps["inputs"] {
 const noRun: AdsRunPort = {
   spend: async () => { throw new Error("no figures door is joined"); },
   pause: async () => { throw new Error("no figures door is joined"); },
-  totals: async () => { throw new Error("no figures door is joined"); } };
+  totals: async () => { throw new Error("no figures door is joined"); },
+  insights: async () => { throw new Error("no figures door is joined"); } };
 
 const offAccounts = (why: string): AdsPorts["accounts"] => ({
   linked: async () => [],

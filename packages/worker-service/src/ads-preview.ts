@@ -8,6 +8,7 @@
 // offered. The creative maker is a model step, so it is a stand-in (4sm).
 import { classifyByRules, decideRevision } from "@payroll/engine/marketing";
 import { queueClientMessage, quoted } from "./client-messages";
+import { forecastLines } from "./ads-forecast";
 import { adsLine, AR_SEMI } from "./ads-lines";
 import type {
   AdsAct, AdsCreative, AdsPlan, AdsPlatform, AdsPreviewPort, AdsShown,
@@ -72,10 +73,15 @@ function planWords(plan: AdsPlan, cs: AdsCreative[]) {
   const ads = (l: "en" | "ar") => cs.map((c) => `${NAMES[c.platform][l]}: `
     + quoted(c.text[l].replace(/[.!?\u061F]+$/, "")));
   const v = { total: plan.totalAed, start: plan.startDate };
-  return adsLine("ads-preview.plan",
+  const w = adsLine("ads-preview.plan",
     { ...v, platforms: line("en").join("; "), ads: ads("en").join(" | ") },
     { ...v, platforms: line("ar").join(AR_SEMI),
       ads: ads("ar").join(" | ") });
+  // the forecast table, estimates only, no source paths: in English in
+  // both languages until its Arabic is gated (4wa)
+  if (!plan.forecast) return w;
+  const f = forecastLines(plan.forecast, false).join("\n");
+  return { en: `${w.en}\n\n${f}`, ar: `${w.ar}\n\n${f}` };
 }
 
 /** What the client hears of a revision: taken, or no more free rounds. */

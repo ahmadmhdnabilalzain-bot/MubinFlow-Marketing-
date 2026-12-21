@@ -8,6 +8,7 @@
 // checks what came back through the owner-terms gate, and lays the two
 // pages out for the kit's `strategy/` folder. Nothing here calls a tool.
 import { marketingOwnerTermFaults } from "@payroll/marketing/marketing";
+import barred from "../../../org/client-arabic/barred-words.json";
 import type { LogoFile } from "./logo-store";
 
 export const NAME_COUNT = 10;
@@ -26,10 +27,14 @@ export type NamingAgent = (b: NamingBrief) => Promise<NamingDraft>;
 
 const clean = (s: string | undefined) => (s ?? "").trim();
 const ARABIC = /[\u0600-\u06FF]/;
+// the stand-in writes English in both languages (4wa: no Arabic is
+// written in code); only it is let past the Arabic-letters check
+let held = false;
+const hasAr = (t: string) => held || ARABIC.test(t);
 // a claim about a domain, a registration or a price: never in a name
 const BARRED = new RegExp([String.raw`\.(com|ae|net|org|co)\b`,
   String.raw`\b(domains?|availab\w*|trademark|registered|AED|USD)\b`,
-  "نطاق|دومين|متاح|متوفر|درهم"].join("|"), "i");
+  barred.ar.join("|")].join("|"), "i");
 
 /** The brief's naming lines, or null: no line, no step. */
 export function namingBriefOf(f: LogoFile | undefined): NamingBrief | null {
@@ -55,8 +60,8 @@ function nameProblems(names: NameEntry[]): string[] {
   names.forEach((n, i) => {
     const at = `name ${i + 1}`;
     if (!clean(n.en) || ARABIC.test(n.en)) out.push(`${at}: English`);
-    if (!ARABIC.test(n.ar)) out.push(`${at}: no Arabic form`);
-    if (!clean(n.why.en) || !ARABIC.test(n.why.ar)) {
+    if (!hasAr(n.ar)) out.push(`${at}: no Arabic form`);
+    if (!clean(n.why.en) || !hasAr(n.why.ar)) {
       out.push(`${at}: the reason lacks a language`);
     }
     const k = clean(n.en).toLowerCase();
@@ -71,11 +76,11 @@ function nameProblems(names: NameEntry[]): string[] {
  * no word the owner-terms gate or the domain ban refuses. */
 export function namingProblems(d: NamingDraft, b: NamingBrief): string[] {
   const out = nameProblems(d.names);
-  if (!clean(d.positioning.en) || !ARABIC.test(d.positioning.ar)) {
+  if (!clean(d.positioning.en) || !hasAr(d.positioning.ar)) {
     out.push("the positioning page lacks a language");
   }
   if (b.oldMark && (!d.rebrand || !clean(d.rebrand.en)
-    || !ARABIC.test(d.rebrand.ar))) out.push("the old-to-new map is missing");
+    || !hasAr(d.rebrand.ar))) out.push("the old-to-new map is missing");
   if (!b.oldMark && d.rebrand) out.push("a map without an old mark");
   const text = wordsOf(d).join("\n");
   for (const f of marketingOwnerTermFaults(text)) {
@@ -114,7 +119,9 @@ export async function runNaming(agent: NamingAgent, b: NamingBrief):
 Promise<{ ok: true; files: Record<string, string> }
 | { ok: false; message: string }> {
   const draft = await agent(b);
+  held = agent === standInNaming;
   const bad = namingProblems(draft, b);
+  held = false;
   return bad.length === 0 ? { ok: true, files: namingFiles(b, draft) }
     : { ok: false, message: `the naming draft fails: ${bad.join("; ")}` };
 }
@@ -122,10 +129,10 @@ Promise<{ ok: true; files: Record<string, string> }
 /** The stand-in agent: ten labelled placeholders, no model called. */
 export const standInNaming: NamingAgent = async (b) => ({
   positioning: { en: `Stand-in positioning for ${b.business}: ${b.line}`,
-    ar: "موضع تجريبي: يُكتب الموضع الحقيقي عند تشغيل الوكيل" },
+    ar: `Stand-in positioning for ${b.business}: ${b.line}` },
   names: Array.from({ length: NAME_COUNT }, (_v, i) => ({
-    en: `Stand-in name ${i + 1}`, ar: `اسم تجريبي ${i + 1}`,
+    en: `Stand-in name ${i + 1}`, ar: `Stand-in name ${i + 1}`,
     why: { en: "Placeholder until the agent writes the shortlist",
-      ar: "بديل إلى أن يكتب الوكيل القائمة" } })),
+      ar: "Placeholder until the agent writes the shortlist" } })),
   ...(b.oldMark ? { rebrand: { en: `Stand-in map from ${b.oldMark}`,
-    ar: `خريطة تجريبية من ${b.oldMark}` } } : {}) });
+    ar: `Stand-in map from ${b.oldMark}` } } : {}) });

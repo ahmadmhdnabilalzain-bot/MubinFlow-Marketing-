@@ -37,25 +37,35 @@ export function bindAudioToggle(host: HTMLElement, vars: SceneVariables,
   if (!btn) return () => undefined;
   btn.setAttribute("aria-pressed", "false");
   let stop: (() => void) | null = null;
+  let asking = false;
+  let gone = false;
   const off = () => { stop?.(); stop = null;
     btn.setAttribute("aria-pressed", "false"); };
   const start = async () => {
+    asking = true;
     try {
       const mic = await navigator.mediaDevices.getUserMedia({ audio: true });
       const ctx = new AudioContext();
+      // the page let go while the browser was asking: nothing is kept
+      const free = () => { mic.getTracks().forEach((t) => t.stop());
+        void ctx.close(); };
+      if (gone) { free(); return; }
       const an = ctx.createAnalyser();
       ctx.createMediaStreamSource(mic).connect(an);
-      const unbind = bindAudio(vars, name, an, schedule);
-      stop = () => { unbind(); mic.getTracks().forEach((t) => t.stop());
-        void ctx.close(); };
+      let unbind: () => void;
+      try { unbind = bindAudio(vars, name, an, schedule); } catch (e) {
+        free(); throw e; }
+      stop = () => { unbind(); free(); };
       btn.setAttribute("aria-pressed", "true");
     } catch { btn.setAttribute("data-mf-state", "audio-denied"); }
+    finally { asking = false; }
   };
   const click = () => {
-    if (reduced) return;
+    if (reduced || asking) return;
     if (stop) off(); else void start();
   };
   if (reduced) btn.setAttribute("disabled", "");
   btn.addEventListener("click", click);
-  return () => { off(); btn.removeEventListener("click", click); };
+  return () => { gone = true; off();
+    btn.removeEventListener("click", click); };
 }

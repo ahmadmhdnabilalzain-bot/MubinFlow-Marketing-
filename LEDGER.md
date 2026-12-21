@@ -3920,3 +3920,98 @@ The owner's words are in
   repository, not on client files: test and proof videos stay out of
   git (kept in storage or git-ignored, with a checksum), as GitHub
   refuses files over 100 MB and every clone carries them.
+- **4wk** (2026-12-21) Owner, on returning clients: "imagine i am a
+  client and i have used the social media package and i liked the
+  results. Next month i did it again, so my expectations will be
+  higher for sure. Also for the client there is a live dashboard for
+  all social media accounts he uses with us. So we give him detailed
+  insights. So imagine he looks at current month results and notices
+  that previous month was actually doing better". Rule: every repeat
+  order knows the client's earlier work and results; work never
+  repeats an earlier idea, hook or visual; each period states the
+  figures to beat; the live dashboard compares this period with the
+  previous one; while a period runs, pacing behind the previous one
+  raises a corrective step in the plan before the period ends, and
+  the report says plainly what fell and why. Unit W-CLIENT-MEMORY.
+- **4wl** (2026-12-21) Owner: "Also for out app learning loop. When
+  they see the insights and results, it will be easy for them to
+  understand what is doing well and what is not. Which will force them
+  to develop". Rule: results feed the existing lessons loop (4dt,
+  4lb), not a second one. A trait that wins or loses for a client
+  becomes a client-scope lesson once it holds over enough posts; one
+  that holds for several clients becomes an agency-scope candidate,
+  exported without client data, and reaches the packs only through
+  the lead and `pool.mjs ingest`. Unit W-RESULT-LESSONS, after
+  W-CLIENT-MEMORY.
+- **4wm** (2026-12-21) Owner: "We always generate everything in
+  advance. So for a client who pays the 8000 dhs package. We ask him
+  about the first day to consider in scheduling. And it has to be 72
+  hours at least from the time he pays. For us we have to generate
+  that whole month content in the first 24 hours and share it with him
+  on the his profile on the app so the review timeline begins. The
+  preview would include the content, caption, hashtags, date and time
+  of scheduling." Rule: the social order asks for the first
+  publishing day, no earlier than 72 hours after payment; the whole
+  month (every piece of the package) is made within 24 hours of
+  payment and shown on the client's profile, each with the piece,
+  caption, hashtags and publishing date and time; the review clock
+  (4ry: 48 hours of silence approves, two revision rounds) starts
+  when the month is shown. Unit W-SOCIAL-CALENDAR.
+- **4wn** (2026-12-21) Owner: "16 for 5000 and 30 for 8000"; on the
+  mix of the 30: "6 static, 8 carousel, 16 videos (depending on his
+  selection), default is 8 motion and 8 cinematic". Rule: package 1
+  (AED 5,000) is 16 pieces a month, mix unchanged; package 2 (AED
+  8,000) is 30 pieces a month: 6 static, 8 carousels and 16 videos,
+  the client choosing how the 16 split between motion and cinematic
+  reels, 8 and 8 when the client does not choose. Counted per month.
+  Unit W-SOCIAL-CALENDAR.
+- **4wo** (2026-12-21) Owner: "We wont get for now more than one
+  client a day. Maybe 2. So for me after we get 2-3 clients, i dont
+  mind upgrading to additional servers but for now we have a set up
+  with runpod. I think 60 gb". Rule: launch on the current set-up
+  (one app server, the RunPod pod with about 60 GB); size for one to
+  two new clients a day; capacity is raised (more servers, higher
+  vendor limits) only after the first two or three clients, on the
+  owner's approval. The capacity check refuses rather than overruns.
+- **4wp** (2026-12-21) Owner: "We wont go back in time for previous
+  judgement. At that time the agent generating content was already weak
+  with many bugs". Rule: no verdict, score or ranking made before the
+  judging hold lifts (4vx) counts for anything: not as a pass, a fail,
+  a baseline or a figure to beat. Judging after the lift starts from
+  fresh work made on the final code; older verdict files are not read
+  by any judged run.
+- **4wq** (2026-12-21) Owner: "And for me our website is enough to
+  judge the whole website service". Rule: the website service's judged
+  run after the lift (4vx) is our own site, ordered and made through
+  the coded flow (4lc) on the final code; no other website test order is
+  made for judging. The own-site work stays held until the builds are
+  merged and green.
+- **4wr** (2026-12-21) Owner: "for social media content test, we will
+  generate the 5000 dhs package as a test and schedule it on my page.
+  I have postiz account which we can use. But we dont generate them in
+  bulk, i wanna see them one by one". Rule: the social judged run after
+  the lift (4vx) is one package 1 order (16 pieces, 4wn) for the
+  owner's own page, made through the coded flow (4lc). In this test
+  order, pieces are made one at a time: each piece is shown on the
+  profile preview, and the next is not made until the owner approves
+  or comments, with the comments feeding the next piece. Client orders
+  keep the whole month within 24 hours (4wm). Nothing posts without
+  the owner's approval of that piece. Which publisher (Postiz or
+  Zernio) is pending with the owner.
+  Owner, same day: "It will be for mubinflow - marketing itself. So
+  the app will create content for itself." The client in this order is
+  MubinFlow Marketing, on its own social pages.
+- **4ws** (2026-12-21) Owner, after the Zernio and Postiz comparison:
+  "Fine zernio it is then. But can i get the one client package first
+  then upgrade?" Rule: the 4wr test publishes through Zernio, the same
+  publisher clients use; Postiz is not built into the product. Zernio
+  bills per connected account with the first two free and no plan tiers
+  (zernio.com/pricing, read 2026-12-21), so the test starts on the free
+  two accounts and grows by account.
+- **4wt** (2026-12-21) Owner, on knowledge search: "Questions will
+  never be worded exactly. Keep that in mind". Rule: retrieval is
+  judged on questions worded differently from the knowledge (paraphrase
+  and no shared words), on a held-out set never used to tune it; exact-
+  wording scores prove nothing alone. Target for launch: held-out
+  paraphrase top-3 recall of at least 85 per cent, by meaning-based
+  (embedding) search joined with keyword search and the reranker.

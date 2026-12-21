@@ -1,0 +1,44 @@
+W-REVIEW seo-ads (2026-12-21): placements, themes, geo files, seo checks,
+weekly notes, ads forecast.
+
+Bugs
+1. packages/worker-service/src/search-order.ts (audit step in run()):
+   audit-geo pushed its findings, then read the pages; a failed page
+   read made the retry push the same findings again. Test:
+   tests/review-seo-ads.test.ts "audit-geo whose page read failed
+   once adds its findings once". Fixed: both reads finish before the
+   order is changed.
+2. packages/worker-service/src/ads-order.ts build(), ads-forecast.ts
+   refusals(): a platform share under the platform's own minimum is
+   marked refused on the plan, but no step reads the mark; it is built,
+   put to the client as money and started. Test: same file, marked
+   it.fails until the lead rules (the shared ads fixture splits AED
+   3001 so TikTok gets AED 50 a day, under its 184 minimum; a hold in
+   build() fails 40 fixture-bound tests, 14 after the fixture is raised
+   to 12001). Fix is ready: hold the platform in build() on
+   forecast.refused.
+3. ads-forecast.ts pauseCheck() and forecastLines(): no order or run
+   calls them. The daily run reads spend only, so the pause rule (first
+   three days above the high end of the range) never fires. Needs a
+   door that gives clicks and impressions per day; not a one-line fix.
+
+Live proof: tests in the packages named in the report.
+
+Round 2 (lead rulings, same branch)
+- Bug 2 enforced: ads-order build() holds a platform whose share is under
+  its minimum and tells the client once (held line ads-order.belowMinimum:
+  raise the budget or drop the platform). plan() makes a new plan (new id)
+  when the form's budget or platforms change before any start; approved
+  creatives and unchanged built campaigns stay; money is asked again for
+  the new plan id only. Fixture FORM raised to AED 12001; 14 tests moved
+  by a factor of 4 (meaning kept). Forecast test: a refused platform is held.
+- Bug 3 wired: connect-zernio campaignInsights (+ fake, test); AdsRunPort
+  insights (optional); ads-run reads clicks and impressions per day and
+  pauses a campaign (pause only, never delete) after 3 days when cost is
+  above the forecast range; reason recorded; client words held lines
+  ads-run.costClick / costThousand (no figure of a price: owner term 4qq).
+  forecastLines (no source paths) is in the client's plan mail.
+- readAt must be a real day (2026-02-30 refused).
+- Stale fixture fixed: host-prod order-watch test lacked the "themes" step.
+- Results: worker-service 638 passed / 2 skipped; host-prod all passed after
+  the fixture fix; connect-zernio 48 passed; tsc clean in the three.

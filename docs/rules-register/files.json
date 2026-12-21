@@ -24,7 +24,7 @@
   },
   {
    "id": "HANDOVER.md",
-   "rules": 4,
+   "rules": 5,
    "kinds": "all",
    "words": [
     "Rule 4uw: the lead pushes this file at least every 30 ",
@@ -11746,6 +11746,22 @@
    ]
   },
   {
+   "id": "evals/retrieval/questions.json",
+   "rules": 10,
+   "kinds": "all",
+   "words": [
+    "\"What must be answered before the business cards are ",
+    "drafted\", ⏎ \"What must we never state about the client on ",
+    "the business\","
+   ],
+   "check": "review",
+   "reasonKey": "guidance",
+   "reason": [
+    "guidance to an agent: the door hands it over (tested), and ",
+    "whether the work obeys it is judged by the reviewers"
+   ]
+  },
+  {
    "id": "evals/scrapecreators/d27-questions-2.md",
    "rules": 2,
    "kinds": "all",
@@ -15075,6 +15091,22 @@
    ]
   },
   {
+   "id": "org/client-arabic/barred-words.json",
+   "rules": 2,
+   "kinds": "all",
+   "words": [
+    "\"Words the naming step refuses in a name (LEDGER 4rz, ",
+    "4ro): a\", ⏎ \"code looks for; never shown to a client. Read ",
+    "by\","
+   ],
+   "check": "review",
+   "reasonKey": "guidance",
+   "reason": [
+    "guidance to an agent: the door hands it over (tested), and ",
+    "whether the work obeys it is judged by the reviewers"
+   ]
+  },
+  {
    "id": "org/client-arabic/en.json",
    "rules": 6,
    "kinds": "all",
@@ -15449,7 +15481,7 @@
   },
   {
    "id": "org/client-arabic/groups/intake-website.json",
-   "rules": 3,
+   "rules": 2,
    "kinds": "website",
    "words": [
     "\"Which tools must the site connect to: WhatsApp, booking, ",
@@ -15518,6 +15550,19 @@
    "reason": [
     "guidance to an agent: the door hands it over (tested), and ",
     "whether the work obeys it is judged by the reviewers"
+   ]
+  },
+  {
+   "id": "org/client-arabic/held.json",
+   "rules": 4,
+   "kinds": "all",
+   "words": [
+    "\"store: group, then key. English only, never Arabic ",
+    "letters.\" ⏎ \"who the name is for and what it must say.\""
+   ],
+   "check": "code",
+   "evidence": [
+    "packages/contract/tests/marketing-client-arabic.test.ts"
    ]
   },
   {
@@ -16533,7 +16578,7 @@
   },
   {
    "id": "org/intake/logo-identity.json",
-   "rules": 3,
+   "rules": 4,
    "kinds": "logo-and-identity",
    "words": [
     "\"What must the mark do for the business: win trust, look\", ",
@@ -20490,11 +20535,9 @@
     "/** Refuses before sending unless the client approved this ",
     "plan. */"
    ],
-   "check": "review",
-   "reasonKey": "guidance",
-   "reason": [
-    "guidance to an agent: the door hands it over (tested), and ",
-    "whether the work obeys it is judged by the reviewers"
+   "check": "code",
+   "evidence": [
+    "packages/connect-zernio/tests/zernio.test.ts"
    ]
   },
   {
@@ -23027,6 +23070,21 @@
    "check": "code",
    "evidence": [
     "packages/edit/tests/blender-tpl.test.ts"
+   ]
+  },
+  {
+   "id": "packages/edit/src/hash-file.ts",
+   "rules": 1,
+   "kinds": "all",
+   "words": [
+    "// hundreds of megabytes and is never held whole to be ",
+    "hashed."
+   ],
+   "check": "review",
+   "reasonKey": "guidance",
+   "reason": [
+    "guidance to an agent: the door hands it over (tested), and ",
+    "whether the work obeys it is judged by the reviewers"
    ]
   },
   {
@@ -25662,12 +25720,11 @@
   },
   {
    "id": "packages/finish/src/runner.ts",
-   "rules": 2,
+   "rules": 4,
    "kinds": "all",
    "words": [
     "// through the delivery profile and its checker. It never ",
-    "throws. ⏎ * place. A layer that fails refuses the act with ",
-    "the reason; the"
+    "throws. ⏎ // Read in pieces: a film is never held whole."
    ],
    "check": "review",
    "reasonKey": "guidance",
@@ -25789,6 +25846,7 @@
    ],
    "check": "code",
    "evidence": [
+    "packages/host-file/tests/large-media.test.ts",
     "packages/host-file/tests/parallel.test.ts"
    ]
   },
@@ -25843,6 +25901,20 @@
    "words": [
     "// lock for each client's trail so that two appenders ",
     "never make two"
+   ],
+   "check": "review",
+   "reasonKey": "guidance",
+   "reason": [
+    "guidance to an agent: the door hands it over (tested), and ",
+    "whether the work obeys it is judged by the reviewers"
+   ]
+  },
+  {
+   "id": "packages/host-pg/src/blobs.ts",
+   "rules": 1,
+   "kinds": "all",
+   "words": [
+    "* never held whole. */"
    ],
    "check": "review",
    "reasonKey": "guidance",
@@ -26176,6 +26248,19 @@
    ]
   },
   {
+   "id": "packages/host-prod/src/logo-naming-agent.ts",
+   "rules": 1,
+   "kinds": "logo-and-identity",
+   "words": [
+    "// a map only when the brief names an old mark (the step ",
+    "checks it)"
+   ],
+   "check": "code",
+   "evidence": [
+    "packages/host-prod/tests/logo-naming-wire.test.ts"
+   ]
+  },
+  {
    "id": "packages/host-prod/src/mail-transport.ts",
    "rules": 2,
    "kinds": "all",
@@ -26360,11 +26445,9 @@
     "* production wiring never sets it. */ ⏎ * nothing. Never ",
     "set for a client who did not connect one. */"
    ],
-   "check": "review",
-   "reasonKey": "guidance",
-   "reason": [
-    "guidance to an agent: the door hands it over (tested), and ",
-    "whether the work obeys it is judged by the reviewers"
+   "check": "code",
+   "evidence": [
+    "packages/host-prod/tests/logo-naming-wire.test.ts"
    ]
   },
   {
@@ -27286,6 +27369,53 @@
    "evidence": [
     "packages/marketing/tests/marketing/connector.test.ts",
     "packages/marketing/tests/marketing/contracts/connector-more.ts"
+   ]
+  },
+  {
+   "id": "packages/marketing/src/marketing/ports/files-engine.ts",
+   "rules": 1,
+   "kinds": "all",
+   "words": [
+    "// passes, and moved to its own name only when it is whole ",
+    "and within"
+   ],
+   "check": "review",
+   "reasonKey": "guidance",
+   "reason": [
+    "guidance to an agent: the door hands it over (tested), and ",
+    "whether the work obeys it is judged by the reviewers"
+   ]
+  },
+  {
+   "id": "packages/marketing/src/marketing/ports/files-rules.ts",
+   "rules": 2,
+   "kinds": "all",
+   "words": [
+    "* the first bytes of the file must say. */ ⏎ /** A stream ",
+    "of the pieces of one block of bytes, 1 MiB at most each. ",
+    "*/"
+   ],
+   "check": "review",
+   "reasonKey": "guidance",
+   "reason": [
+    "guidance to an agent: the door hands it over (tested), and ",
+    "whether the work obeys it is judged by the reviewers"
+   ]
+  },
+  {
+   "id": "packages/marketing/src/marketing/ports/files.ts",
+   "rules": 3,
+   "kinds": "all",
+   "words": [
+    "* is larger than a logo (4wj: at least 500 MB is taken, ",
+    "with room, so ⏎ /** The bytes of a file in pieces, so a ",
+    "large file is never held"
+   ],
+   "check": "review",
+   "reasonKey": "guidance",
+   "reason": [
+    "guidance to an agent: the door hands it over (tested), and ",
+    "whether the work obeys it is judged by the reviewers"
    ]
   },
   {
@@ -30508,7 +30638,7 @@
     "packages/marketing/src/marketing/services/toolhost-works",
     "pace.ts"
    ],
-   "rules": 2,
+   "rules": 3,
    "kinds": "all",
    "words": [
     "// data, never an instruction. Nothing here reaches a ",
@@ -32099,6 +32229,21 @@
    ]
   },
   {
+   "id": "packages/media-studio/src/index.ts",
+   "rules": 1,
+   "kinds": "all",
+   "words": [
+    "// Written to the folder in pieces: a film is never held ",
+    "whole."
+   ],
+   "check": "review",
+   "reasonKey": "guidance",
+   "reason": [
+    "guidance to an agent: the door hands it over (tested), and ",
+    "whether the work obeys it is judged by the reviewers"
+   ]
+  },
+  {
    "id": "packages/media-studio/src/render.ts",
    "rules": 1,
    "kinds": "all",
@@ -32184,11 +32329,11 @@
   },
   {
    "id": "packages/media-studio/src/store.ts",
-   "rules": 2,
+   "rules": 3,
    "kinds": "all",
    "words": [
-    "// returned by reference, never as bytes. ⏎ * at most `n`. ",
-    "*/"
+    "// returned by reference, never as bytes. ⏎ // Read in ",
+    "pieces: a film is never held whole."
    ],
    "check": "review",
    "reasonKey": "guidance",
@@ -33642,11 +33787,12 @@
   },
   {
    "id": "packages/runner/src/knowledge.ts",
-   "rules": 1,
+   "rules": 2,
    "kinds": "all",
    "words": [
     "// of each is read from its file, whose hash must match ",
-    "the index."
+    "the index. ⏎ * not (kept on the step's record, never ",
+    "silent). */"
    ],
    "check": "code",
    "evidence": [
@@ -35738,6 +35884,21 @@
    ]
   },
   {
+   "id": "packages/site-runtime/src/fx/paper-fx/events.ts",
+   "rules": 1,
+   "kinds": "website",
+   "words": [
+    "/** Pixels a press must travel before it is a drag. ",
+    "Capturing the"
+   ],
+   "check": "review",
+   "reasonKey": "guidance",
+   "reason": [
+    "guidance to an agent: the door hands it over (tested), and ",
+    "whether the work obeys it is judged by the reviewers"
+   ]
+  },
+  {
    "id": "packages/site-runtime/src/fx/path-scrub/draw.ts",
    "rules": 1,
    "kinds": "website",
@@ -36118,6 +36279,20 @@
    "check": "code",
    "evidence": [
     "packages/site-runtime/tests/interact.test.ts"
+   ]
+  },
+  {
+   "id": "packages/site-runtime/src/scenes/client-model.ts",
+   "rules": 2,
+   "kinds": "website",
+   "words": [
+    "* (4wj), sent in pieces to storage, never as one form held ",
+    "whole. */ ⏎ * must hold whole to read; a larger one is ",
+    "sent in pieces. */"
+   ],
+   "check": "code",
+   "evidence": [
+    "packages/site-runtime/tests/client-model.test.ts"
    ]
   },
   {
@@ -36586,6 +36761,7 @@
    ],
    "check": "code",
    "evidence": [
+    "packages/site-runtime/tests/scroll-blocks.test.ts",
     "packages/site-runtime/tests/web-blocks.test.ts"
    ]
   },
@@ -36642,6 +36818,19 @@
    "check": "code",
    "evidence": [
     "packages/site-shaders/tests/shaders.test.ts"
+   ]
+  },
+  {
+   "id": "packages/site-shaders/src/web-blocks.ts",
+   "rules": 1,
+   "kinds": "website",
+   "words": [
+    "* refuse it in words (the owner's bans, ui-bans-2 part C). ",
+    "*/"
+   ],
+   "check": "code",
+   "evidence": [
+    "packages/site-shaders/tests/web-blocks.test.ts"
    ]
   },
   {
@@ -38502,6 +38691,20 @@
    ]
   },
   {
+   "id": "packages/viewer-av/src/local-files.ts",
+   "rules": 1,
+   "kinds": "all",
+   "words": [
+    "// and a film is read in pieces, never held whole."
+   ],
+   "check": "review",
+   "reasonKey": "guidance",
+   "reason": [
+    "guidance to an agent: the door hands it over (tested), and ",
+    "whether the work obeys it is judged by the reviewers"
+   ]
+  },
+  {
    "id": "packages/viewer-av/src/notes.ts",
    "rules": 2,
    "kinds": "all",
@@ -38574,11 +38777,11 @@
   },
   {
    "id": "packages/viewer-frames/src/viewer.ts",
-   "rules": 1,
+   "rules": 3,
    "kinds": "all",
    "words": [
-    "// 4ox: a model is never given frames cut from a film; a ",
-    "film is"
+    "* enough to refuse it), else the whole picture. */ ⏎ // is ",
+    "then read whole, a film (refused below) never is."
    ],
    "check": "review",
    "reasonKey": "guidance",
@@ -38973,8 +39176,8 @@
    ],
    "check": "code",
    "evidence": [
-    "packages/worker-service/tests/ads-order-proof.test.ts",
-    "packages/worker-service/tests/ads-order.test.ts"
+    "packages/worker-service/tests/ads-forecast.test.ts",
+    "packages/worker-service/tests/ads-order-proof.test.ts"
    ]
   },
   {
@@ -39119,7 +39322,7 @@
    "check": "code",
    "evidence": [
     "packages/worker-service/tests/ads-decisions-replies.test.ts",
-    "packages/worker-service/tests/ads-preflight.test.ts"
+    "packages/worker-service/tests/ads-forecast.test.ts"
    ]
   },
   {
@@ -39183,7 +39386,7 @@
   },
   {
    "id": "packages/worker-service/src/ads-run.ts",
-   "rules": 7,
+   "rules": 8,
    "kinds": "all",
    "words": [
     "// change it ever makes is a pause: it raises no limit, ",
@@ -39362,11 +39565,9 @@
     "// org/client-arabic, so a logo client never reads of ",
     "\"your website\"."
    ],
-   "check": "review",
-   "reasonKey": "guidance",
-   "reason": [
-    "guidance to an agent: the door hands it over (tested), and ",
-    "whether the work obeys it is judged by the reviewers"
+   "check": "code",
+   "evidence": [
+    "packages/worker-service/tests/logo-naming.test.ts"
    ]
   },
   {
@@ -39395,7 +39596,7 @@
    "check": "code",
    "evidence": [
     "packages/worker-service/tests/ads-decisions-replies.test.ts",
-    "packages/worker-service/tests/ads-kit.ts"
+    "packages/worker-service/tests/ads-forecast.test.ts"
    ]
   },
   {
@@ -39560,7 +39761,7 @@
   },
   {
    "id": "packages/worker-service/src/search-order.ts",
-   "rules": 4,
+   "rules": 5,
    "kinds": "all",
    "words": [
     "// approval, a hand-over pack with a guide (we guide, we ",
@@ -39569,8 +39770,8 @@
    ],
    "check": "code",
    "evidence": [
-    "packages/worker-service/tests/search-client.test.ts",
-    "packages/worker-service/tests/search-fix-step.test.ts"
+    "packages/worker-service/tests/review-seo-ads.test.ts",
+    "packages/worker-service/tests/search-client.test.ts"
    ]
   },
   {
@@ -39583,6 +39784,7 @@
    ],
    "check": "code",
    "evidence": [
+    "packages/worker-service/tests/review-seo-ads.test.ts",
     "packages/worker-service/tests/search-placements.test.ts"
    ]
   },
@@ -63281,7 +63483,7 @@
    ]
   },
   {
-   "id": "skills/external/blender-export-pipelines/PROVENANCE.md",
+   "id": "skills/external/blender-export/PROVENANCE.md",
    "rules": 1,
    "kinds": "all",
    "words": [
@@ -63295,7 +63497,7 @@
    ]
   },
   {
-   "id": "skills/external/blender-export-pipelines/references/roblox.md",
+   "id": "skills/external/blender-export/references/roblox.md",
    "rules": 2,
    "kinds": "all",
    "words": [
@@ -63313,7 +63515,7 @@
    ]
   },
   {
-   "id": "skills/external/blender-export-pipelines/references/unity.md",
+   "id": "skills/external/blender-export/references/unity.md",
    "rules": 1,
    "kinds": "all",
    "words": [
@@ -63329,10 +63531,7 @@
    ]
   },
   {
-   "id": [
-    "skills/external/blender-export-pipelines/references/veri",
-    "fy-delivery.md"
-   ],
+   "id": "skills/external/blender-export/references/verify-delivery.md",
    "rules": 4,
    "kinds": "all",
    "words": [
@@ -99733,6 +99932,21 @@
    ]
   },
   {
+   "id": "skills/web-blocks/enums.md",
+   "rules": 1,
+   "kinds": "website",
+   "words": [
+    "Generated by `npm run gen`. Do not edit by hand. Open a ",
+    "block's"
+   ],
+   "check": "review",
+   "reasonKey": "guidance",
+   "reason": [
+    "guidance to an agent: the door hands it over (tested), and ",
+    "whether the work obeys it is judged by the reviewers"
+   ]
+  },
+  {
    "id": "skills/web-blocks/interact.md",
    "rules": 2,
    "kinds": "website",
@@ -99810,7 +100024,7 @@
   },
   {
    "id": "skills/web-blocks/placeable.md",
-   "rules": 20,
+   "rules": 21,
    "kinds": "website",
    "words": [
     "Generated by `npm run gen` from the block catalogue. Do ",

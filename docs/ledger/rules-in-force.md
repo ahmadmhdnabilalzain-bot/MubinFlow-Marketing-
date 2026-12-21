@@ -1694,3 +1694,48 @@ LEDGER.md (`node tools/pool.mjs read LEDGER.md`).
   limit is on files committed to this public git repository, not on client
   files: test and proof videos stay out of git (kept in storage or git-ignored,
   with a checksum), as GitHub refuses files over 100 MB and...
+- 4wk: every repeat order knows the client's earlier work and results; work
+  never repeats an earlier idea, hook or visual; each period states the figures
+  to beat; the live dashboard compares this period with the previous one; while
+  a period runs, pacing behind the previous one raises a corrective step in the
+  plan before the period ends, and the report says...
+- 4wl: results feed the existing lessons loop (4dt, 4lb), not a second one. A
+  trait that wins or loses for a client becomes a client-scope lesson once it
+  holds over enough posts; one that holds for several clients becomes an
+  agency-scope candidate, exported without client data, and reaches the packs
+  only through the lead and `pool.mjs ingest`.
+- 4wm: the social order asks for the first publishing day, no earlier than 72
+  hours after payment; the whole month (every piece of the package) is made
+  within 24 hours of payment and shown on the client's profile, each with the
+  piece, caption, hashtags and publishing date and time; the review clock (4ry:
+  48 hours of silence approves, two revision rounds) starts...
+- 4wn: package 1 (AED 5,000) is 16 pieces a month, mix unchanged; package 2 (AED
+  8,000) is 30 pieces a month: 6 static, 8 carousels and 16 videos, the client
+  choosing how the 16 split between motion and cinematic reels, 8 and 8 when the
+  client does not choose. Counted per month. Unit W-SOCIAL-CALENDAR.
+- 4wo: launch on the current set-up (one app server, the RunPod pod with about
+  60 GB); size for one to two new clients a day; capacity is raised (more
+  servers, higher vendor limits) only after the first two or three clients, on
+  the owner's approval. The capacity check refuses rather than overruns.
+- 4wp: no verdict, score or ranking made before the judging hold lifts (4vx)
+  counts for anything: not as a pass, a fail, a baseline or a figure to beat.
+  Judging after the lift starts from fresh work made on the final code; older
+  verdict files are not read by any judged run.
+- 4wq: the website service's judged run after the lift (4vx) is our own site,
+  ordered and made through the coded flow (4lc) on the final code; no other
+  website test order is made for judging. The own-site work stays held until the
+  builds are merged and green.
+- 4wr: the social judged run after the lift (4vx) is one package 1 order (16
+  pieces, 4wn) for the owner's own page, made through the coded flow (4lc). In
+  this test order, pieces are made one at a time: each piece is shown on the
+  profile preview, and the next is not made until the owner approves or
+  comments, with the comments feeding the next piece.
+- 4ws: the 4wr test publishes through Zernio, the same publisher clients use;
+  Postiz is not built into the product. Zernio bills per connected account with
+  the first two free and no plan tiers (zernio.com/pricing, read 2026-12-21), so
+  the test starts on the free two accounts and grows by account.
+- 4wt: retrieval is judged on questions worded differently from the knowledge
+  (paraphrase and no shared words), on a held-out set never used to tune it;
+  exact- wording scores prove nothing alone. Target for launch: held-out
+  paraphrase top-3 recall of at least 85 per cent, by meaning-based (embedding)
+  search joined with keyword search and the reranker.

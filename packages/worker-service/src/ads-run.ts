@@ -16,6 +16,7 @@ import type {
 } from "./ads-ports";
 import type { Words } from "./ads-order-texts";
 import { adsLine } from "./ads-lines";
+import { pauseKind } from "./ads-forecast";
 import type { JobEnv, JobRan } from "./jobs";
 
 export const RUN = "ads-run";
@@ -26,13 +27,16 @@ export const NO_TOTAL: readonly AdsPlatform[] = ["pinterest", "google"];
 /** The spend is read at most this often within one Gulf day. */
 export const READ_EVERY_HOURS = 6;
 
-export type Why = "total" | "days" | "next-day" | "unreadable";
+export type Why = "total" | "days" | "next-day" | "unreadable" | "cost";
 export type RunState = {
   /** Whole dirhams spent, by platform and Gulf day. */
   days: Partial<Record<AdsPlatform, Record<string, number>>>;
   warned?: string; readAt?: string;
+  /** Clicks and impressions by platform and Gulf day (the cost rule). */
+  seen?: Partial<Record<AdsPlatform, Record<string, { clicks: number;
+    impressions: number }>>>;
   paused: Partial<Record<AdsPlatform, { at: string; why: Why;
-    spentAed: number }>>;
+    spentAed: number; detail?: string }>>;
   /** Days a platform spent above its daily limit: noted, never raised. */
   over: string[];
   failures: Partial<Record<AdsPlatform, number>>;
@@ -41,7 +45,10 @@ export type RunState = {
 };
 type Ctx = { e: JobEnv; p: AdsPorts; client: string; order: string;
   at: string; today: string; s: AdsState; plan: AdsPlan; cap: number;
-  rs: RunState };
+  rs: RunState;
+  /** Which cost was above its range, set by `reason` for `stop`. */
+  cost?: Partial<Record<AdsPlatform, { kind: "click" | "thousand";
+    high: number }>> };
 
 const sum = (m: Record<string, number> = {}) =>
   Object.values(m).reduce((a, b) => a + b, 0);
@@ -66,11 +73,42 @@ async function read(c: Ctx, x: AdsPlatform): Promise<void> {
       throw new Error(`${x}: the spend of ${d} could not be read`);
     }
     mine[d] = Math.ceil(v.spentAed);
+    await readInsights(c, x, built.campaignId, d);
     const note = `${x} ${d}`;
     if (mine[d]! > built.dailyAed && !c.rs.over.includes(note)) {
       c.rs.over.push(note);
     }
   }
+}
+
+/** One day's clicks and impressions, for the cost rule. A day that
+ * cannot be read is left out of the rule: the spend limits never wait
+ * on it. */
+async function readInsights(c: Ctx, x: AdsPlatform, campaign: string,
+  d: string): Promise<void> {
+  if (!c.p.run.insights) return;
+  try {
+    const v = await c.p.run.insights(c.client, c.order, x, campaign, d);
+    if (!Number.isInteger(v.clicks) || v.clicks < 0
+      || !Number.isInteger(v.impressions) || v.impressions < 0) return;
+    ((c.rs.seen ??= {})[x] ??= {})[d] = { clicks: v.clicks,
+      impressions: v.impressions };
+  } catch { /* not read: the cost rule skips this day */ }
+}
+
+/** The cost rule (the forecast's pause rule): after the first days,
+ * a cost above the high end of the range pauses the platform. */
+function costWhy(c: Ctx, x: AdsPlatform): boolean {
+  const f = c.plan.forecast, days = c.rs.seen?.[x];
+  if (!f || !days) return false;
+  const ds = Object.keys(days);
+  const k = pauseKind(f, x, { days: ds.length,
+    spendAed: ds.reduce((t, d) => t + (c.rs.days[x]?.[d] ?? 0), 0),
+    clicks: ds.reduce((t, d) => t + days[d]!.clicks, 0),
+    impressions: ds.reduce((t, d) => t + days[d]!.impressions, 0) });
+  if (!k) return false;
+  (c.cost ??= {})[x] = k;
+  return true;
 }
 
 /** Why a campaign must pause now, or null. The total of the plan is the
@@ -84,7 +122,7 @@ function reason(c: Ctx, x: AdsPlatform, pp: AdsPlatformPlan): Why | null {
   // One more day may spend as much as the biggest day so far.
   const day = Math.max(pp.dailyAed, ...Object.values(c.rs.days[x] ?? {}));
   if (NO_TOTAL.includes(x) && pp.totalAed - spent < day) return "next-day";
-  return null;
+  return costWhy(c, x) ? "cost" : null;
 }
 
 async function stop(c: Ctx, x: AdsPlatform, pp: AdsPlatformPlan,
@@ -93,8 +131,11 @@ async function stop(c: Ctx, x: AdsPlatform, pp: AdsPlatformPlan,
   const spentAed = spentOn(c.rs, x);
   // Recorded once the client is told: a failed message leaves the
   // pause to be made again (it is idempotent) and the message retried.
-  await tell(c, `paused/${x}`, pausedWords(x, why, spentAed, pp));
-  c.rs.paused[x] = { at: c.at, why, spentAed };
+  await tell(c, `paused/${x}`, pausedWords(x, why, spentAed, pp,
+    c.cost?.[x], c.rs.seen?.[x] ? Object.keys(c.rs.seen[x]!).length : 0));
+  const k = c.cost?.[x];
+  c.rs.paused[x] = { at: c.at, why, spentAed, ...(why === "cost" && k
+    ? { detail: `${k.kind} above AED ${k.high}` } : {}) };
 }
 
 /** Platforms the machine started and the run has not paused. */
@@ -225,8 +266,15 @@ export const warningWords = (spent: number, cap: number): Words =>
 
 /** Why a platform's ads paused, in plain words. */
 export function pausedWords(x: AdsPlatform, why: Why, spent: number,
-  pp: AdsPlatformPlan): Words {
+  pp: AdsPlatformPlan, cost?: { kind: "click" | "thousand"; high: number },
+  days = 0): Words {
   const n = NAMES[x], name = { name: n.en }, arName = { name: n.ar };
+  if (why === "cost" && cost) {
+    const v = { days, high: cost.high, spent };
+    const id = cost.kind === "click" ? "costClick" : "costThousand";
+    return adsLine(`ads-run.${id}`, { ...name, ...v },
+      { ...arName, ...v });
+  }
   if (why === "days") return adsLine("ads-run.days",
     { ...name, days: pp.days, spent, total: pp.totalAed },
     { ...arName, days: pp.days, spent, total: pp.totalAed });

@@ -32,10 +32,9 @@ refuse beginner tells: [reference first](../taste/reference-first.md).
 The eye comes from real pieces studied as pictures and scroll video
 in the taste pack: [social index](../taste/library/social/index.md) (thirty-five
 campaign and product pages of brands active in the UAE) and
-[websites index](../taste/library/websites/index.md)
-(forty-one sites). Open each
-group's `index.md` first. In this pack a file name in code, such as
-`websites/kvart-cafe.md`, means the study of that name there.
+[websites index](../taste/library/websites/index.md) (forty-one sites).
+Open each group's `index.md` first. In this pack a file name in code,
+such as `websites/kvart-cafe.md`, means the study of that name there.
 [Studied motion](studied-motion.md) gathers what they teach about
 movement. Read a study before leaning on it; learn why it works and
 never copy the piece.

@@ -33,6 +33,21 @@ export type ViewerConfig = {
 /** Why a film is refused (LEDGER 4ox). */
 export const FILM_REFUSED = "a film is never shown to a model as "
   + "frames (4ox); it is read through its motion note";
+const MAX_PICTURE_BYTES = 100 * 1024 * 1024;
+
+/** The first bytes of an opened file if it is not a picture (they are
+ * enough to refuse it), else the whole picture. */
+async function headOrWhole(files: MarketingFiles, client: string,
+  file: string, open: { stream: AsyncIterable<Uint8Array>; size: number }) {
+  const it = open.stream[Symbol.asyncIterator]();
+  const first = await it.next();
+  await it.return?.();
+  const head = first.done ? new Uint8Array() : first.value;
+  if (!isStill(head)) return { ok: true as const, bytes: head };
+  if (open.size > MAX_PICTURE_BYTES) return marketingRefuse("invalid-input",
+    "the picture is larger than a viewer takes");
+  return files.read(client, file);
+}
 const LIMITS: RunLimits = { maxTurns: 6, maxSeconds: 240,
   maxCostMicros: 1_000_000 };
 type Out = Awaited<ReturnType<MarketingViewer["watch"]>>;
@@ -54,7 +69,11 @@ export function createFrameViewer(c: ViewerConfig): MarketingViewer {
       || !MarketingFileRef.safeParse(file).success) {
       return marketingRefuse("invalid-input", "client or file not valid");
     }
-    const r = await c.files.read(client, file);
+    // Only the first bytes are read to see what the file is; a picture
+    // is then read whole, a film (refused below) never is.
+    const open = await c.files.readStream(client, file);
+    const r = open.ok ? await headOrWhole(c.files, client, file, open)
+      : open;
     if (r.ok) return r;
     return marketingRefuse(r.code === "not-found"
       || r.code === "client-mismatch" ? r.code : "invalid-input",

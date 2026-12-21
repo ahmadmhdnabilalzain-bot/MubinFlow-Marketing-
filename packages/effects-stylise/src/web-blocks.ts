@@ -23,8 +23,8 @@ const STYLISE_IDS = ["guilloche", "recursive-grid", "mondrian",
 export const WEB_BLOCKS: WebBlockDescriptor[] = [
   { id: "stylise-picture", package: "@payroll/marketing-effects-stylise",
     family: "pictures", kind: "bake", mount: "stylise",
-    what: "Turns a picture into a guilloche, recursive grid, Mondrian, " +
-      "tracking-marker or pixel-stretch picture and an editable SVG.",
+    what: "Turns a picture into a stylised picture (the effect prop) " +
+      "and an editable SVG.",
     props: obj({
       effect: pick("guilloche", STYLISE_IDS, "Which picture effect"),
       options: { type: "object", default: {}, additionalProperties: true,
