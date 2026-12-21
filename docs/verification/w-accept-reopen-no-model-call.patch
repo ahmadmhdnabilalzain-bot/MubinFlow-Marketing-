@@ -1,0 +1,112 @@
+diff --git a/tools/done-gate.test.mjs b/tools/done-gate.test.mjs
+index 7f5e114a4..e7f8c6651 100644
+--- a/tools/done-gate.test.mjs
++++ b/tools/done-gate.test.mjs
+@@ -85,6 +85,31 @@ test('a not-done visual record may lack the evidence', () => {
+   assert.deepEqual(recordProblems(r, mem()), []);
+ });
+ 
++const noCall = (files) => {
++  const r = { ...withVisual(), noModelCall: { files } };
++  delete r.doorTrace;
++  return r;
++};
++
++test('a unit with no model call needs no door trace', () => {
++  const f = { ...FILES, 'part.ts': 'export const a = 1;\n' };
++  assert.deepEqual(recordProblems(noCall(['part.ts']), mem(f)), []);
++});
++
++test('a false no-model-call claim fails', () => {
++  const f = { ...FILES, 'ask.mjs': 'await gatedFetch(url);\n' };
++  for (const status of ['done', 'not done', 'reopened']) {
++    const r = { ...noCall(['ask.mjs']), status, reason: 'x' };
++    assert.ok(has(recordProblems(r, mem(f)), /claim|is false/), status);
++  }
++});
++
++test('a no-model-call claim must name real code files', () => {
++  assert.ok(has(recordProblems(noCall([]), mem()), /names no files/));
++  assert.ok(has(recordProblems(noCall(['gone.ts']), mem()), /missing/));
++  assert.ok(has(recordProblems(noCall(['c.txt']), mem()), /not code/));
++});
++
+ test('a JSON door trace with a rules version is accepted', () => {
+   const j = '{"rules":{"version":"7efc047dd073"}}';
+   const f = { ...FILES, 'door.txt': `filed: 2026-12-20\n${j}\n` };
+diff --git a/tools/lib/done-gate.mjs b/tools/lib/done-gate.mjs
+index e42a7ed55..b920a1469 100644
+--- a/tools/lib/done-gate.mjs
++++ b/tools/lib/done-gate.mjs
+@@ -3,6 +3,7 @@
+ // exist, and a "done" record must be free of gaps and failing counts.
+ import nodeFs from 'node:fs';
+ import path from 'node:path';
++import { makesCall } from './gen-loop-scan.mjs';
+ 
+ const FIELDS = ['unit', 'branch', 'sha', 'date', 'ledger', 'checks',
+   'live', 'review', 'gaps', 'status'];
+@@ -77,8 +78,8 @@ function visualProblems(rec, fs) {
+   const out = [];
+   if (!has(rec.uiBans)) out.push('visual record has no uiBans');
+   else out.push(...fileProblems(rec.uiBans, fs, 'uiBans'));
+-  if (!has(rec.doorTrace)) out.push('visual record has no doorTrace');
+-  else out.push(...doorProblems(rec.doorTrace, fs));
++  if (has(rec.doorTrace)) out.push(...doorProblems(rec.doorTrace, fs));
++  else if (!has(rec.noModelCall)) out.push('visual record has no doorTrace');
+   if (!fs.existsSync(UI_BANS_TOOL)) {
+     out.push(`${UI_BANS_TOOL} is not on this branch: a visual record `
+       + 'cannot be done');
+@@ -96,9 +97,29 @@ function doorProblems(file, fs) {
+     : [`doorTrace carries no bound rules version (${file})`];
+ }
+ 
++// A unit that makes no model call needs no door trace. It says so with
++// "noModelCall": { "files": [its own code files] }, and every file named
++// is scanned: one that makes a call makes the claim false.
++function noCallProblems(rec, fs) {
++  if (rec.noModelCall === undefined) return [];
++  const files = rec.noModelCall && rec.noModelCall.files;
++  if (!Array.isArray(files) || !files.length) {
++    return ['noModelCall names no files'];
++  }
++  return files.flatMap((file) => {
++    if (!/\.(mjs|js|ts|tsx)$/.test(file)) {
++      return [`noModelCall file is not code: ${file}`];
++    }
++    if (!fs.existsSync(file)) return [`noModelCall file missing: ${file}`];
++    return makesCall(fs.readFileSync(file))
++      ? [`noModelCall is false: ${file} makes a model call`] : [];
++  });
++}
++
+ export function recordProblems(rec, fs = realFs()) {
+   if (!rec || typeof rec !== 'object') return ['record is not an object'];
+   const out = missingFields(rec);
++  out.push(...noCallProblems(rec, fs));
+   if (rec.status === 'reopened') {
+     if (!has(rec.reason)) out.push('reopened record has no reason');
+     return out;
+diff --git a/tools/lib/gen-loop-scan.mjs b/tools/lib/gen-loop-scan.mjs
+index 4bf32c2a8..0d25ed762 100644
+--- a/tools/lib/gen-loop-scan.mjs
++++ b/tools/lib/gen-loop-scan.mjs
+@@ -32,6 +32,9 @@ function walk(dir, out = []) {
+   return out;
+ }
+ 
++/** True when this source text makes a generation call itself. */
++export const makesCall = (text) => CALL.test(code(text));
++
+ /** The files that make a call, by repo-relative name. */
+ export function callSites(root) {
+   const out = [];
+@@ -39,7 +42,7 @@ export function callSites(root) {
+     for (const f of walk(path.join(root, d))) {
+       const rel = path.relative(root, f);
+       if (PATH_LISTS.test(rel)) continue;
+-      if (CALL.test(code(fs.readFileSync(f, "utf8")))) out.push(rel);
++      if (makesCall(fs.readFileSync(f, "utf8"))) out.push(rel);
+     }
+   }
+   return out.sort();
