@@ -1,0 +1,85 @@
+W-FABLE-POOL: live runs of 2026-12-21 (LEDGER 4ut, 4vc, 4vn, 4vo)
+Businesses are a site letter only; no brief text is quoted. All model
+calls are seat calls (the Claude command line), none through an API key.
+
+1. WHY THE SPLIT LOST (read from docs/verification/w-door-split.txt as
+   it stood, and from the ledger entries of the rules it named)
+   The split door carried one card of at most 160 characters a rule.
+   A ruling with several clauses kept only its first:
+   - 4ul kept "scheduling and publishing"; it dropped "every piece is
+     also shared as a story", the open briefing, music and voiceover.
+   - 4ry kept "silence approves after 48 hours"; it dropped the preview
+     email and that a piece publishes only once approved.
+   - 4uk, 4um, 4bq, 4bm, 4pj and the UGC, ads and logo rulings lost
+     clauses the same way; 4bm and 4bq pointed at "the two grounds" and
+     "the five questions" without stating them.
+   Two cards stated what a later entry replaced (4dc against 4vz, 4wf).
+   Fifteen rules scoped "lead" bind client work and reached no door.
+   Fix: `more` in org/ledger-scope.json gives an id further cards (20
+   ids, 29 further cards); 4 cards rewritten; 20 new cards; 21 scopes
+   changed (20 from "lead" to their services, 4uo widened to both
+   social services). No other service's knowledge was re-added.
+
+2. THE A/B, SIX BRIEFS (node tools/door-ab.mjs run --split --budget 25)
+   The first run's briefs were private to another machine; six new
+   invented UAE briefs of the same six services and roles were used.
+   Table and sizes: docs/verification/w-door-split.txt.
+   s01 website B; s02 logo B; s03 social content A; s04 SEO B;
+   s05 ads B; s06 UGC B. B won 5 of 6 (needed 4).
+   Gate faults: A 5, B 4, all on s01 and of the same two gates on both
+   arms (the ambition copy gate, the answer-block gate): B has no gate
+   fault that A lacks. Judge-seen faults: A 17, B 7.
+   Mean prefix: A 161,982 tokens, B 134,484 (17 per cent fewer).
+   s03: both arms carried the story, preview and 4K rules; the judge
+   preferred A's schedule and hooks. Spend USD 15.09.
+   Then: node tools/door-split.mjs switch; node tools/build-pool.mjs.
+
+3. CONFIRMATION ON THE SWITCHED DOORS (15 cards of rules moved out of
+   "lead" were added after the six-brief run, so s03 and s04 were run
+   again on the final doors, twice each)
+   node tools/door-ab.mjs run --split --only s03 (and s04), two passes.
+   s03 pass 1 B, pass 2 B; s04 pass 1 B, pass 2 B. Gate faults 0 on
+   both arms. Spend USD 5.93.
+
+4. AUDIT (node tools/pool.mjs audit --full, after the switch)
+   Checks 1 to 9: PASS 0 for every service and overall.
+   Door sizes (check 8, four characters a token): website 97,509;
+   logo-and-identity 92,728; social-content 103,573; seo-geo 68,308;
+   social-campaigns 70,646; ugc-photo-video 84,310.
+   node tools/pool.mjs ingest-check: every source is at the baseline
+   or ingested.
+
+5. CACHE, WARM CALLS, BY CALL PATH (tokens in, read from cache, share)
+   MF_JOBS_ROOT=<scratch> node tools/fixtures/pool-cache-paths-live.mjs
+   <service>; the judge's figures are the A/B's second-pass judge call.
+   social-campaigns  maker    112,407  101,791  90.6 %
+                     reviewer 112,145  102,131  91.1 %
+                     chat     111,693  101,788  91.1 %
+   social-content    maker    157,808  148,798  94.3 %
+                     reviewer 159,594  149,007  93.4 %
+                     chat     158,697  148,664  93.7 %
+                     judge    162,708  149,398  91.8 %
+   seo-geo           maker    108,891   98,450  90.4 %
+                     reviewer 107,617   98,775  91.8 %
+                     chat     108,361   98,432  90.8 %
+                     judge    118,218   99,147  83.9 %  (under target)
+   A/B makers, second pass: s03 157,379 of 158,279 (99.4 %); s04
+   108,436 of 109,335 (99.2 %).
+   Ten of eleven measurements are at 90 per cent or more. The SEO
+   judge call read its whole prefix from the cache; its message held
+   two long answers and the task passages (19,069 tokens) beside the
+   smallest door, so its share was 83.9 per cent. It is filed under
+   `below` in org/pool-cache-live.json, not left out.
+   What a warm call does not read is the twelve passages found for the
+   task (about 25,000 characters), the role's words and the message.
+   Makers and reviewers run Sonnet, chat and judge run Opus: each
+   model writes the prefix once an hour and reads it after.
+   Spend USD 2.54.
+
+6. SAME PREFIX (4vc): node --test tools/door-same-prefix.test.mjs
+   maker, reviewer, judge and chat of each of the six services carry
+   the same prefix bytes and the same usage-line prefix hash; planted
+   breaks fail. 8 tests pass.
+
+SPEND: USD 23.6 in all (A/B 15.09 and 5.93; cache runs 2.54; one
+USD 0.01 check that the command answers).

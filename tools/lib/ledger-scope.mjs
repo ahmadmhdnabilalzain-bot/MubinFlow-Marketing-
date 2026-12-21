@@ -43,6 +43,11 @@ export function cardOf(row, scope) {
   return row.ruleLine ? sentence(row.ruleLine) : null;
 }
 
+/** The further cards of a row: the sub-rules of a long entry that one
+ * card cannot hold (`more`: id -> [card, ...]); [] when it has none. */
+export const moreOf = (id, scope) => (scope?.more?.[id] ?? [])
+  .map((c) => join(c).trim());
+
 /** Whether a scope reaches a service. */
 export const reaches = (sc, service) => sc === "all"
   || (Array.isArray(sc) && sc.includes(service));
@@ -80,16 +85,21 @@ export function scopeFaults(scope, ledgerText, services) {
 
 function cardFaults(r, sc, scope, at) {
   if (sc === "lead") {
-    return scope.card?.[r.id] === undefined ? []
+    return scope.card?.[r.id] === undefined
+      && scope.more?.[r.id] === undefined ? []
       : [`${at}: a lead rule never gets a card`];
   }
   const card = cardOf(r, scope);
   if (!card) return [`${at}: no card and no short Rule: line`];
-  if (card.length > CARD_MAX) return [`${at}: card is ${card.length} `
-    + `characters, over ${CARD_MAX}`];
-  if (RECORD.test(card)) return [`${at}: card is a record (date or `
-    + "speaker), not a rule"];
-  return [];
+  const out = [];
+  for (const c of [card, ...moreOf(r.id, scope)]) {
+    if (!c) out.push(`${at}: an empty further card`);
+    else if (c.length > CARD_MAX) out.push(`${at}: card is ${c.length} `
+      + `characters, over ${CARD_MAX}`);
+    else if (RECORD.test(c)) out.push(`${at}: card is a record (date or `
+      + "speaker), not a rule");
+  }
+  return out;
 }
 
 /** [{id, text}] the cards of a service (or of the services of one
@@ -108,8 +118,8 @@ export function cardsFor(root, service) {
       && cardOf(r, scope);
   });
   const ord = (a) => rows.filter((r) => first.has(r.id) === a);
-  return [...ord(true), ...ord(false)].map((r) => ({ id: r.id,
-    text: cardOf(r, scope) }));
+  return [...ord(true), ...ord(false)].flatMap((r) => [cardOf(r, scope),
+    ...moreOf(r.id, scope)].map((text) => ({ id: r.id, text })));
 }
 
 /** The text of one service's digest, or null when the doors are not
