@@ -160,8 +160,8 @@ export async function wiringOf(h: ProdHost, env: Env = process.env,
       ? "joined" : "not joined (a named gap: the client is not offered it)"}`
       : "MF_JOBS_ROOT is not set: no website maker is connected");
   const social = await socialOf(h, env).catch(() => undefined);
-  const ask = env.MARKETING_SEARCH_OUT ? await askOf(env)
-    .catch(() => null) : null;
+  const ask = env.MARKETING_SEARCH_OUT
+    ? await askOf(env, { service: "seo-geo" }).catch(() => null) : null;
   const search = ask ? { ...searchWiring({ ask, rules: searchRules(),
     out: env.MARKETING_SEARCH_OUT!, now: h.time.iso, gsc: gscOf(h) }),
   open: openSearch(h) } : undefined;

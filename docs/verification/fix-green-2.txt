@@ -43,3 +43,22 @@ org/client-arabic/ (gated); not done here. Two new live scripts
 (web-adapters-live, web-reach-stage-live) and the digit and lab files
 (scrub.ts, page-entry.ts) are classified. arabic-bypass fails on the
 three until they move.
+
+Items 6 to 9 (lead's later messages)
+6. review-arabic-gate test 9: the test now copies the source file and
+   every relative import it makes, marks the copy as ES modules and
+   links the package's node_modules, so it follows the source's imports.
+   tools/review-arabic-gate.test.mjs: 11 pass, 0 fail (was 1 fail).
+7. option-keep (4nz): adsShownFor and adsShownOf answer yes or no, offer
+   no choice: two exemptions with reasons in org/option-sites.json.
+   reference-consumers (4ny): claude-seat main now calls
+   ensureReferences itself before it acts (the call had moved out into
+   seat); the list names seat as the act. The live proof
+   seat-sees-website-live is exempt as a proof run. The 4pa/4pc test is
+   item 3 and passes. option-keep, reference-consumers, gen-models: pass.
+8. apps/web tests/job-motion-card.test.tsx: typed the reduce through
+   unknown. npx tsc --noEmit in apps/web exits 0; vitest 2 pass.
+9. pool audit check 5: model-ask.ts askOf now requires its service
+   (runner-wiring passes "seo-geo"; ads passes "paid-social"; readerOf
+   takes none, being a read). order-timing.mjs reads the service
+   without a default operator (it makes no model call). pathItems: [].
