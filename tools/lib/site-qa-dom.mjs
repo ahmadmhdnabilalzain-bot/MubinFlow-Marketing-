@@ -7,9 +7,13 @@ export const CONTROLS = 'a[href],button,input:not([type=hidden]),select,'
   + 'textarea,summary';
 
 /** Every visible control: its size and whether something covers its
- * centre. Each gets data-qa-i, the key of readTraits. */
+ * centre. Each gets data-qa-i, the key of readTraits. A box or radio
+ * counts with its label (the label is what a thumb presses). `gap` is
+ * the least space to a neighbour that is not inside it or around it. */
 export function readControls(sel) {
   const out = [];
+  const els = [];
+  const boxes = [];
   const w = window.innerWidth;
   const h = window.innerHeight;
   const tag = (el) => `<${el.tagName.toLowerCase()}${el.id ? `#${el.id}`
@@ -31,9 +35,36 @@ export function readControls(sel) {
     const ok = off || (top && (top === el || el.contains(top)
       || [...(el.labels ?? [])].some((l) => l.contains(top))));
     el.dataset.qaI = String(out.length);
-    out.push({ i: out.length, what: tag(el), w: Math.round(r.width),
-      h: Math.round(r.height), covered: !ok,
+    let b = r;
+    if (/^(checkbox|radio)$/.test(el.type)) {
+      for (const l of el.labels ?? []) {
+        const q = l.getBoundingClientRect();
+        b = { left: Math.min(b.left, q.left), top: Math.min(b.top, q.top),
+          right: Math.max(b.right, q.right),
+          bottom: Math.max(b.bottom, q.bottom) };
+      }
+      b.width = b.right - b.left; b.height = b.bottom - b.top;
+    }
+    els.push(el);
+    boxes.push({ x: b.left + scrollX, y: b.top + scrollY, w: b.width,
+      h: b.height });
+    out.push({ i: out.length, what: tag(el), w: Math.round(b.width),
+      h: Math.round(b.height), covered: !ok, gap: 9999,
       coveredBy: top ? tag(top).replace(/ ".*$/, '') : 'nothing' });
+  }
+  for (let a = 0; a < els.length; a += 1) {
+    for (let c = a + 1; c < els.length; c += 1) {
+      if (els[a].contains(els[c]) || els[c].contains(els[a])) continue;
+      const p = boxes[a], q = boxes[c];
+      const dx = Math.max(p.x - (q.x + q.w), q.x - (p.x + p.w), 0);
+      const dy = Math.max(p.y - (q.y + q.h), q.y - (p.y + p.h), 0);
+      const d = Math.round(Math.hypot(dx, dy));
+      const lab = (e) => [...(e.labels ?? [])];
+      if (lab(els[a]).some((l) => l.contains(els[c]))
+        || lab(els[c]).some((l) => l.contains(els[a]))) continue;
+      out[a].gap = Math.min(out[a].gap, d);
+      out[c].gap = Math.min(out[c].gap, d);
+    }
   }
   return out;
 }

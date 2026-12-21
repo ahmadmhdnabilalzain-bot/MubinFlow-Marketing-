@@ -174,5 +174,9 @@ export const HINTS = {
 // Blocks of the web-b group that no page can place, and why. The
 // assembler says the reason in words; the maker is not offered them.
 // None is held now: msdf-text, ar-viewer and audio-bed are placed
-// through a build step (tools/lib/web-reach-b.mjs).
-export const UNPLACEABLE = {};
+// through a build step (tools/lib/web-reach-b.mjs). The owner's rule of
+// 21 December: a built site has no preloader or loading screen, so the
+// loader block is held back (the site QA gate also refuses any cover).
+export const UNPLACEABLE = {
+  'loader-intro': 'a built site has no preloader or loading screen',
+};

@@ -248,11 +248,6 @@ on:boolean=false, relay:string="/mf-presence", max:integer=8, lang:en="en" wrap
 the main content; props.on must be true and a relay must answer at props.relay
 on the site's own host (none is placed for you); only rings, no names. Budget:
 3.0 KB gzip. RTL: yes.
-- loader-intro: An intro wait with real byte progress, a six second cap, a skip
-button and nothing on a repeat visit. props: lang:en|ar="en",
-capMs:integer=6000, arabicDigits:boolean=false a strip at the foot counting the
-bytes of the order's files; the mount holds the page's lead words, nothing else.
-Budget: 4.0 KB gzip. RTL: yes.
 - mark-3d: Extrudes the client's own flat SVG mark into a 3D model, holes kept,
 and shows it turning on a light rig. props: <4 props in
 skills/web-blocks/enums.md#mark-3d> FALLBACK: the client's mark as <img src="an

@@ -45,7 +45,8 @@ export const cspOf = (hash, wasm = false) => ['default-src \'none\'',
   'style-src \'unsafe-inline\'',
   'img-src \'self\' data: blob:', 'media-src \'self\' blob:',
   'connect-src \'self\' blob: data:', 'font-src \'self\' data:',
-  'worker-src blob:', 'base-uri \'none\'', 'form-action \'self\''
+  'worker-src blob:', 'manifest-src \'self\'', 'base-uri \'none\'',
+  'form-action \'self\''
 ].join('; ');
 
 /** Props with a space written \u0020 so no later line wrap can cut a
@@ -237,7 +238,7 @@ export function placeable(cat = catalogue()) {
   const allowed = (d) => !scanText('index.html', `<div data-mf-block="${
     d.id}" data-x='${JSON.stringify(d.props)}'>`).length;
   return [...cat.values()].filter((d) => (ADAPTERS[d.id] || BAKES[d.id])
-    && allowed(d));
+    && !UNPLACEABLE[d.id] && allowed(d));
 }
 
 /** One block's line of the list: id, what it does, props, its hint

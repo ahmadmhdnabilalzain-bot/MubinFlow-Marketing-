@@ -133,8 +133,9 @@ test('the CSP hash is the hash of the file; a changed file is caught',
     const want = `sha256-${crypto.createHash('sha256').update(
       fs.readFileSync(path.join(dir, RUNTIME))).digest('base64')}`;
     const csp = /Content-Security-Policy"\s+content="([^"]*)"/.exec(r.html)[1];
-    assert.match(csp, new RegExp(`script-src '${want}'`));
-    assert.match(r.html, new RegExp(`integrity="${want}"`));
+    // a hash holds + and /, so it is compared as text, not as a pattern
+    assert.ok(csp.includes(`script-src '${want}'`), csp);
+    assert.ok(r.html.includes(`integrity="${want}"`));
     assert.deepEqual(assembledFaults(r.html, dir), []);
     fs.appendFileSync(path.join(dir, RUNTIME), ' ');
     assert.match(assembledFaults(r.html, dir).join(), /CSP hash/);

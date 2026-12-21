@@ -4,6 +4,7 @@
 // mount it, and leaves the no-script fallback in place when anything
 // fails. No request leaves the page except for the order's own files.
 import { detectEnv } from "@rt/capabilities";
+import { installPause, pauseControl } from "./pause";
 
 export interface Done { dispose?: () => void }
 export type Adapter = (host: HTMLElement, props: Record<string, any>,
@@ -43,8 +44,24 @@ export function layer(host: HTMLElement): HTMLCanvasElement {
   return cv;
 }
 
+/** What a visitor can act on stays above the canvases the blocks add
+ * to their hosts (W-WEB-FIX-SITE, item 4): a canvas a block draws is
+ * never laid over a link or a button. */
+const ABOVE = "[data-mf-block] :is(a[href],button,input,select,textarea,"
+  + "summary){position:relative;z-index:1}";
+
+function stack() {
+  if (document.querySelector("style[data-mf-stack]")) return;
+  const s = document.createElement("style");
+  s.setAttribute("data-mf-stack", "");
+  s.textContent = ABOVE;
+  document.head.append(s);
+}
+
 export function boot(adapters: Record<string, Adapter>,
   shapes: Record<string, unknown>) {
+  installPause();
+  stack();
   const query = matchMedia("(prefers-reduced-motion: reduce)");
   const w = (window as any).__mf = { reduced: query.matches, mounted: 0,
     total: 0, remounts: 0, done: false };
@@ -64,6 +81,9 @@ export function boot(adapters: Record<string, Adapter>,
       w.mounted = hosts.filter((h) =>
         h.getAttribute("data-mf-state") === "mounted").length;
       w.done = true;
+      // anything that draws moves: it gets the visitor's pause control
+      pauseControl(!reduced && hosts.some((h) => h.querySelector(
+        "canvas")));
     });
   };
   // a change made after mount (the visitor's own setting) is followed:
