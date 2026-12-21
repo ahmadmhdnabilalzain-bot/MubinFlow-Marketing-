@@ -57,3 +57,11 @@ test('a revision that still rewrites an unlisted council field is '
   assert.equal(read(w.file).records.filter((x) => x.artifact
     === 'website-concept').length, 0);
 });
+
+test('the maker brief names the words the ambition check refuses',
+async () => {
+  const { conceptShared } = await import('./lib/make-concept.mjs');
+  const text = conceptShared([], 0, {}, {}, [], '');
+  assert.match(text, /Word check \(4rb\)/);
+  assert.match(text, /sit as small labels/);
+});

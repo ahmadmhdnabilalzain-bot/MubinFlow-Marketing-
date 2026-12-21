@@ -169,6 +169,11 @@ const KEEP_NOTE = 'Website concept task. The five landing concepts of '
   + 'idea. List every correction on the concept in `corrections`, each '
   + '{field, was, now, rule}; code returns the document if a changed '
   + 'field is not listed or an idea is not the concept\'s. '
+  + 'Word check (4rb): code refuses the words small, tiny, little, '
+  + 'simple, basic, modest, humble or limited straight after is, are, as, '
+  + 'be, being or was, anywhere in the document, even for a label or a '
+  + 'type size ("sit as small labels" is refused); write "compact", '
+  + '"fine" or "set in 12 px" instead. '
   + NAMES_NOTE + ' ' + SIGNED_NOTE + ' ' + DESIGN_NOTE + ' '
   + DISTINCT_NOTE;
 
