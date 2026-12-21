@@ -1,6 +1,6 @@
-// The build starts only from a locked pick (LEDGER 4rn): for five
-// minutes after the first pick the client may change it in the app;
-// the order file takes the pick at its lock and not a moment before.
+// The client's pick reaches the order file (LEDGER 4yc): a website
+// order has no change window, so the build starts at the pick. The
+// lock time a record carries is read by lockedPick alone.
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import fs from 'node:fs';

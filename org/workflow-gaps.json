@@ -145,11 +145,11 @@
   {
    "id": "WEB-07",
    "journey": "website",
-   "step": "the 5-minute pick lock",
+   "step": "the pick, built on at once (4yc)",
    "code": "tools/lib/pick-lock.mjs:takeLockedPick",
    "test": [
-    "tools/pick-lock.test.mjs:the order waits for the ",
-    "lock; then the pick joins it"
+    "tools/pick-lock.test.mjs:the pick joins the order ",
+    "at once, whatever lock time a record "
    ],
    "live": "docs/verification/w-z-journeys.txt",
    "unit": "w-order-wiring",
