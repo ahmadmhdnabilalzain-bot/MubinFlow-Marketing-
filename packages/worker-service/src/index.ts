@@ -15,6 +15,9 @@ export { heartbeatLost, type Heartbeat } from "./status";
 export type { JobState } from "./jobs";
 export { unjoinedJobs } from "./unjoined";
 export { figuresJobs } from "./figures-jobs";
+export {
+  decideLesson, exportMonthly, lessonsNote, resultLessonsStep,
+} from "./result-lessons-job";
 export { answerAlarm, escalateAlarms, raiseAlarm } from "./figures-alarm";
 export { writeLearningNote, hourToPost } from "./figures-learn";
 export type { FigureDeps } from "./figures-deps";

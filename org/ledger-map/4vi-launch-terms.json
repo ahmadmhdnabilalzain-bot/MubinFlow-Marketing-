@@ -286,7 +286,10 @@
   "evidence": [
    "packages/marketing/tests/marketing/services/result-lessons.test.ts",
    "tools/result-lessons.test.mjs",
-   "docs/verification/result-lessons.txt"
+   "packages/worker-service/tests/result-lessons-job.test.ts",
+   "packages/host-prod/tests/result-lessons-clock.test.ts",
+   "docs/verification/result-lessons.txt",
+   "docs/verification/result-lessons-clock.txt"
   ],
   "why": "W-RESULT-LESSONS built; the lead grades after review"
  },
