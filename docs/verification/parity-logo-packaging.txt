@@ -1,0 +1,25 @@
+Made-up brand: Sidra Tea House. Carton 70 x 55 x 110 mm, label 90 x 60 mm.
+
+packaging/sidra-label.svg (5408 bytes)
+  pass svg-clean: packaging/sidra-label.svg: paths only, viewBox set
+  pass packaging-svg: packaging/sidra-label.svg: palette art, separate dieline
+
+packaging/sidra-label.pdf (9262 bytes)
+  pass packaging-dieline: packaging/sidra-label.pdf: trim 90 x 60 mm, bleed 3 mm
+  pass packaging-art: packaging/sidra-label.pdf: artwork inside the safe margin and over the minimum size
+  pass resolution: 0 image(s) at 300 ppi+
+  pass bleed: bleed 3 mm
+  pass print-vector: packaging/sidra-label.pdf: 1 pages, CMYK, outlines, no font
+
+packaging/sidra-carton-sleeve.svg (9214 bytes)
+  pass svg-clean: packaging/sidra-carton-sleeve.svg: paths only, viewBox set
+  pass packaging-svg: packaging/sidra-carton-sleeve.svg: palette art, separate dieline
+
+packaging/sidra-carton-sleeve.pdf (13712 bytes)
+  pass packaging-dieline: packaging/sidra-carton-sleeve.pdf: trim 262 x 110 mm, bleed 3 mm
+  pass packaging-art: packaging/sidra-carton-sleeve.pdf: artwork inside the safe margin and over the minimum size
+  pass resolution: 0 image(s) at 300 ppi+
+  pass bleed: bleed 3 mm
+  pass print-vector: packaging/sidra-carton-sleeve.pdf: 1 pages, CMYK, outlines, no font
+
+4 files, 0 failed checks.

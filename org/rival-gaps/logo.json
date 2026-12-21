@@ -1865,12 +1865,15 @@
     "packaging row, code 0)."
    ],
    "gap": [
-    "MISSING (L19). Not an exception under 4so. Unit writes a",
-    "label and a carton sleeve as vector flats with bleed and",
-    "fold lines."
+    "Closed (L19). packages/brand-kit/src/packaging.ts and",
+    "packaging-pdf.ts write a label and a carton sleeve as SVG",
+    "and PDF flats (3 mm bleed, cut and fold lines) into the kit",
+    "folder packaging/. Test: packages/brand-kit/tests/",
+    "packaging.test.ts."
    ],
    "unit": "parity-logo-packaging",
-   "status": "open"
+   "status": "closed-with-proof",
+   "proof": "docs/verification/parity-logo-packaging.txt"
   },
   {
    "id": "logo.skyne.com.cap-naming",
