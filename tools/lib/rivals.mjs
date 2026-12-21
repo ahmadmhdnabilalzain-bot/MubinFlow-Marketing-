@@ -15,7 +15,9 @@ const STUDY = ['whoLeads', 'whyTheyWin', 'engagement',
 export const EMIRATES = ['abu-dhabi', 'dubai', 'sharjah', 'ajman',
   'umm-al-quwain', 'ras-al-khaimah', 'fujairah'];
 
-const text = (v) => typeof v === 'string' && v.trim() !== '';
+// A text is a string, or a list of strings (lines kept under 80).
+const text = (v) => (Array.isArray(v) ? v.length > 0 && v.every(text)
+  : typeof v === 'string' && v.trim() !== '');
 
 function accountProblems(at, accounts) {
   const out = [];

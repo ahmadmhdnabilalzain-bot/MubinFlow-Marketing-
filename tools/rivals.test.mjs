@@ -114,3 +114,24 @@ test('4he: the quote flow reads the stored study, not a search', () => {
   assert.ok(onb.artifacts['cost-model'].feeds.includes('proposal'),
     'the costing feeds the proposal');
 });
+
+test('4hl: a study part may be a list of lines', () => {
+  const lines = { ...study, whyTheyWin: ['one line', 'and another'] };
+  assert.deepEqual(checkRivals(file(read({ study: lines })), NOW), []);
+  has(file(read({ study: { ...study, whyTheyWin: [] } })),
+    'study has no whyTheyWin');
+  has(file(read({ study: { ...study, whyTheyWin: ['ok', ' '] } })),
+    'study has no whyTheyWin');
+});
+
+test('4hl: every stored entry holds five accounts and a study', () => {
+  assert.equal(real.categories.length, 17);
+  for (const e of real.categories) {
+    const at = `${e.category}/${e.emirate ?? ''}`;
+    assert.equal(e.pending, undefined, `${at} is still pending`);
+    assert.equal(e.accounts.length, 5, `${at} has no five accounts`);
+    assert.ok(e.study, `${at} has no study`);
+    assert.ok(Array.isArray(e.source) && e.source.length,
+      `${at} does not say how it was read`);
+  }
+});
