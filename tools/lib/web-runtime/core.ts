@@ -23,9 +23,10 @@ async function one(host: HTMLElement, adapters: Record<string, Adapter>,
     const props = JSON.parse(host.getAttribute("data-mf-props") || "{}");
     host.style.position ||= "relative";
     host.style.isolation = "isolate";
-    await run(host, props, env, shapes[host.getAttribute("data-mf-at")
-      ?? ""]);
+    const done = await run(host, props, env,
+      shapes[host.getAttribute("data-mf-at") ?? ""]);
     note(host, "mounted");
+    return done;
   } catch (e: any) {
     console.warn(`[mf] ${id} kept its fallback: ${e?.message ?? e}`);
     note(host, "fallback", String(e?.message ?? e));
@@ -44,16 +45,37 @@ export function layer(host: HTMLElement): HTMLCanvasElement {
 
 export function boot(adapters: Record<string, Adapter>,
   shapes: Record<string, unknown>) {
-  const reduced = matchMedia("(prefers-reduced-motion: reduce)").matches;
-  const env = { ...detectEnv(), reducedMotion: reduced };
-  (window as any).__mf = { reduced, mounted: 0, total: 0 };
+  const query = matchMedia("(prefers-reduced-motion: reduce)");
+  const w = (window as any).__mf = { reduced: query.matches, mounted: 0,
+    total: 0, remounts: 0, done: false };
   const hosts = [...document.querySelectorAll<HTMLElement>(
     "[data-mf-block]")];
-  const w = (window as any).__mf;
   w.total = hosts.length;
-  Promise.all(hosts.map((h) => one(h, adapters, shapes, env))).then(() => {
-    w.mounted = hosts.filter((h) =>
-      h.getAttribute("data-mf-state") === "mounted").length;
-    w.done = true;
+  const live = new Map<HTMLElement, Done | void>();
+  // the words each host holds before any script: the page's own
+  const first = new Map(hosts.map((h) => [h, [...h.childNodes].map(
+    (n) => n.cloneNode(true))]));
+  const start = (reduced: boolean) => {
+    const env = { ...detectEnv(), reducedMotion: reduced };
+    w.reduced = reduced; w.done = false;
+    return Promise.all(hosts.map(async (h) => {
+      live.set(h, await one(h, adapters, shapes, env));
+    })).then(() => {
+      w.mounted = hosts.filter((h) =>
+        h.getAttribute("data-mf-state") === "mounted").length;
+      w.done = true;
+    });
+  };
+  // a change made after mount (the visitor's own setting) is followed:
+  // each block is put away and mounted again with the new setting
+  query.addEventListener?.("change", (e) => {
+    for (const h of hosts) {
+      try { live.get(h)?.dispose?.(); } catch { /* it is mounted again */ }
+      // what a block added (a canvas) goes with the old mount
+      h.replaceChildren(...first.get(h)!.map((n) => n.cloneNode(true)));
+    }
+    w.remounts += 1;
+    void start(e.matches);
   });
+  void start(query.matches);
 }

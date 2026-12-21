@@ -1500,12 +1500,14 @@
  {
   "id": "4rf",
   "class": "rule",
-  "grade": "partial",
+  "grade": "enforced",
   "evidence": [
+   "tools/rules-4rf.test.mjs",
+   "test: 4rf: a pair the judge rates under the bar is sent back",
+   "test: 4rf: planted violations are each caught",
    "packages/worker-service/tests/logo-order.test.ts",
    "tools/logo-routes.test.mjs"
   ],
-  "fix": "Logo order proved live: docs/verification/w-n2-logo-run.txt",
   "why": "owner: another five distinct concepts"
  },
  {
@@ -1529,19 +1531,24 @@
  {
   "id": "4rj",
   "class": "rule",
-  "grade": "missing",
-  "evidence": [],
+  "grade": "enforced",
+  "evidence": [
+   "apps/web/tests/stripe-only.test.ts",
+   "lab/w-q-pay-first/planted-faults.txt",
+   "docs/verification/pay-first-run.txt"
+  ],
   "why": "owner: Stripe only for payment"
  },
  {
   "id": "4rl",
   "class": "rule",
-  "grade": "partial",
+  "grade": "enforced",
   "evidence": [
+   "packages/marketing/tests/marketing/combo-chat.test.ts",
+   "test: 4rl: facts of the client's own never spend a round, in any order",
    "packages/worker-service/tests/logo-order.test.ts",
    "packages/worker-service/tests/logo-ports.test.ts"
   ],
-  "fix": "Logo order proved live: docs/verification/w-n2-logo-run.txt",
   "why": "owner: fact corrections outside the revision rounds"
  },
  {
@@ -1709,8 +1716,13 @@
  {
   "id": "4se",
   "class": "rule",
-  "grade": "partial",
-  "evidence": [],
+  "grade": "enforced",
+  "evidence": [
+   "tools/ui-bans-items.test.mjs",
+   "tools/model-door.test.mjs",
+   "test: judges carry every item code cannot see, and the question",
+   "test: prompt coverage: every agent carries every standard and item"
+  ],
   "why": "register: 17 of 41 items are code with a planted fault"
  },
  {
@@ -1799,15 +1811,24 @@
  {
   "id": "4so",
   "class": "rule",
-  "grade": "missing",
-  "evidence": [],
+  "grade": "enforced",
+  "evidence": [
+   "tools/rules-debt2-gaps.test.mjs",
+   "tools/rival-gaps.test.mjs",
+   "test: 4so: the 4so exception kinds are exactly the owner's three",
+   "test: planted: an exception must name 4so and a listed kind"
+  ],
   "why": "owner: the named exceptions to rival parity"
  },
  {
   "id": "4sp",
   "class": "rule",
-  "grade": "missing",
-  "evidence": [],
+  "grade": "enforced",
+  "evidence": [
+   "tools/rules-debt2-brand.test.mjs",
+   "test: 4sp: the text made for our own site never narrows the audience",
+   "test: 4sp: amendment 3 stands on the site order, in the owner's words"
+  ],
   "why": "owner: our audience is every size of UAE business"
  },
  {
@@ -1852,8 +1873,14 @@
  {
   "id": "4su",
   "class": "rule",
-  "grade": "missing",
-  "evidence": [],
+  "grade": "enforced",
+  "evidence": [
+   "tools/model-door.test.mjs",
+   "test: planted: an unsigned brief refuses the call",
+   "test: every agent carries the same rule set, not a slice",
+   "test: a call on an order carries the signed brief in full",
+   "test: planted: a brief older than its latest amendment is refused"
+  ],
   "why": "owner: every agent on an order carries the same rules and brief"
  },
  {
@@ -1922,11 +1949,14 @@
  {
   "id": "4tc",
   "class": "rule",
-  "grade": "partial",
+  "grade": "enforced",
   "evidence": [
+   "tools/rules-debt2-seo.test.mjs",
    "tools/seo-geo-gates.test.mjs",
+   "tools/seo-geo-standard.test.mjs",
    "tools/site-layer.test.mjs",
-   "tools/seo-geo-standard.test.mjs"
+   "test: 4tc: each of the 100 items has a gate or a rubric line",
+   "test: gate sitemap-clean fails on its planted fault"
   ],
   "why": "register: 68 of 100 items are code with a planted fault"
  },
@@ -1950,8 +1980,13 @@
  {
   "id": "4tf",
   "class": "rule",
-  "grade": "missing",
-  "evidence": [],
+  "grade": "enforced",
+  "evidence": [
+   "tools/rules-debt2-brand.test.mjs",
+   "tools/order-materials.test.mjs",
+   "tools/read-back-facts.test.mjs",
+   "test: a filed source adds the read-back fact; a page without it fails"
+  ],
   "why": "owner: Insurance Brokers live; facts from the MubinFlow repo"
  },
  {
@@ -2035,8 +2070,13 @@
  {
   "id": "4tp",
   "class": "rule",
-  "grade": "partial",
-  "evidence": [],
+  "grade": "enforced",
+  "evidence": [
+   "tools/rules-debt2-make.test.mjs",
+   "tools/pre-make.test.mjs",
+   "test: 4tp: no tool calls a maker host except through the door",
+   "test: 4tp: the door asks the pre-make gate before it sends a call"
+  ],
   "why": "register: 1 of 4 items are code with a planted fault"
  },
  {
@@ -2087,8 +2127,12 @@
  {
   "id": "4tv",
   "class": "rule",
-  "grade": "missing",
-  "evidence": [],
+  "grade": "enforced",
+  "evidence": [
+   "tools/knowledge-pool.test.mjs",
+   "test: planted: a knowledge file outside the map fails the check",
+   "tools/pool-audit-full.test.mjs"
+  ],
   "why": "New knowledge lands in a segment; audit before confirmation.",
   "note": "Pool is the one home; lead audit."
  },
@@ -2142,8 +2186,13 @@
  {
   "id": "4ua",
   "class": "rule",
-  "grade": "missing",
-  "evidence": [],
+  "grade": "enforced",
+  "evidence": [
+   "tools/gen-loop.test.mjs",
+   "tools/rules-debt2-pool.test.mjs",
+   "test: while the hold is on nothing becomes final (4ts)",
+   "test: the shipped config holds the review until the lead flips it"
+  ],
   "why": "gen-loop review switch held; nothing final while held.",
   "note": "Review step held until zero bugs."
  },
@@ -2166,8 +2215,12 @@
  {
   "id": "4ud",
   "class": "rule",
-  "grade": "missing",
-  "evidence": [],
+  "grade": "enforced",
+  "evidence": [
+   "tools/contra-pool.test.mjs",
+   "test: 4pc 4ud 4sg: no picture model but Nano Banana 3 is a route",
+   "test: 4pc: the picture check sees a planted picture route"
+  ],
   "why": "Pictures: Nano Banana 3 via fal; video watching: Gemini Flash.",
   "note": "Generation pack still teaches other models; pool fix unit."
  },
@@ -2274,8 +2327,14 @@
  {
   "id": "4uo",
   "class": "rule",
-  "grade": "missing",
-  "evidence": [],
+  "grade": "enforced",
+  "evidence": [
+   "tools/socpack-4un.test.mjs",
+   "packages/signup/tests/monthly.test.ts",
+   "packages/host-prod/tests/ads-form.test.ts",
+   "test: planted: the content service replies to comments or DMs",
+   "test: a month runs to the day before the same day next month"
+  ],
   "why": "replies with ads service; monthly, paid in advance",
   "note": "ads order form due; content service never replies"
  }

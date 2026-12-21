@@ -34,6 +34,9 @@ import { dirOf, docOf, json, refuse, rel, uae } from './make-util.mjs';
 import {
   pointerOf, reviewPath, reviewShared,
 } from './make-concept-reviews.mjs';
+import { applyDirections, directionsBlock, independentCheck }
+  from './concept-wire-ctx.mjs';
+import { barRecordOf, wired } from './concept-wire-run.mjs';
 
 const ART = 'website-concept';
 const OWNERS = 'docs/references/owner-concepts/gemini-five.md';
@@ -96,12 +99,12 @@ async function distinctJudge(job, order, body, deps, file) {
 /** The creative director's review of the document, filed under its own
  * name; its text and verdict, what it cost and where it is. `earlier`:
  * the texts of the reviews before it. */
-async function review(order, job, doc, deps, file, earlier) {
+async function review(order, job, doc, deps, file, earlier, c = {}) {
   const { text: system, sent } = buildSystem('creative-director', {
     business: order.businessRead?.file });
   const r = await ask(deps, ART, job, reviewTask(doc.record.body,
     suiteRecordOf(order), brandHeader(order), FORMAT_NOTE,
-    orderContext(order), earlier), system);
+    `${orderContext(order)}\n\n${c.directions ?? ''}`, earlier), system);
   fs.writeFileSync(file, reviewFile({ text: r.text, inputTokens:
     r.units?.tokensIn ?? 0, outputTokens: r.units?.tokensOut ?? 0,
   thoughtTokens: 0 }, r.model ?? MODEL, r.costUsd.toFixed(4), sent));
@@ -112,7 +115,7 @@ async function review(order, job, doc, deps, file, earlier) {
 /** The starting step for the maker: who runs, on what, with which
  * words; `from`: the signed documents the concept is built from. */
 async function startOf(w, order, base, kept, extra, bench0, version,
-  distinct0) {
+  distinct0, directions) {
   const from = [];
   for (const a of ['client-brief', 'assessment-website']) {
     const d = await docOf(w, a);
@@ -122,7 +125,7 @@ async function startOf(w, order, base, kept, extra, bench0, version,
   return { agent: 'creative-director', kind: 'start', version,
     builtFrom: from, extra: CONCEPT_TODO + makeTodo(ART).slice(1),
     shared: makerShared(base.shared, order, kept, extra, bench0,
-      screens || 'none named', distinct0) };
+      screens || 'none named', distinct0, directions) };
 }
 
 /** A refusal's whole reasons, written in full to the run folder; the
@@ -151,8 +154,16 @@ async function judge(w, order, base, deps, c) {
   if (bad.length > 0) return { kind: 'gate', fix: bad, whole: bad };
   const n = c.reviews.length + 1;
   const r = await review(order, base.job, c.doc, deps,
-    reviewPath(c.dir, ART, n), c.reviews.map((x) => x.text));
+    reviewPath(c.dir, ART, n), c.reviews.map((x) => x.text), c);
   c.reviews.push(r);
+  if (r.verdict === 'approved' && c.seat) {
+    const s = await independentCheck(deps, c.ctx, (body.landingConcepts
+      ?? []).filter((x) => x.status === 'approved'), c.seat);
+    if (!s.ok) r.text += `\n\nThe independent seat asks for changes: ${
+      s.text}`;
+    r.costUsd += s.costUsd;
+    if (!s.ok) r.verdict = 'changes-asked';
+  }
   if (r.verdict === 'approved') return { approved: true };
   return { kind: 'review', fix: [pointerOf(n)], whole: [
     `The creative director's review ${n} asks for changes: ${r.text}`] };
@@ -171,7 +182,7 @@ async function loop(w, order, life, base, deps, c) {
   c.doc = currentOf(await docOf(w, ART), life);
   // a document the store already holds (a run that stopped) is carried on
   const start = await startOf(w, order, base, c.kept, c.extra, c.benchRel,
-    (life.after ?? 0) + 1, c.distinctRel);
+    (life.after ?? 0) + 1, c.distinctRel, c.directions);
   let next = c.doc ? null : start;
   const spent = { gate: 0, review: 0 };
   for (let n = 0; n < 5; n++) {
@@ -229,10 +240,17 @@ export async function makeConcept(w, fileName, order, life, base, deps,
   c.distinctRel = rel(c.distinctAbs);
   const rule = await import('../../packages/contract/src/index.ts');
   const set = conceptsOf(w.m, council.run, brandHeader(order), rule);
-  c.kept = [...set.five, ...set.spare];
+  const { cfg, ctx, wire } = await wired(deps, order, council.run,
+    base.job, path.join(dir, `${ART}-wire.json`));
+  if (!wire.ok) return refuse([`make-wire: the five fail the code checks: ${
+    wire.faults.join(' | ')}`]);
+  const five = applyDirections(set.five, wire);
+  Object.assign(c, { ctx, directions: directionsBlock(wire,
+    cfg.directorLed), seat: cfg.directorLed ? cfg.independentSeat : '' });
+  c.kept = [...five, ...set.spare];
   c.extra = set.extra;
-  const bn = await bench(base.job, set.five, deps, c.benchAbs,
-    order);
+  order.barTest = barRecordOf(wire, cfg);
+  const bn = await bench(base.job, five, deps, c.benchAbs, order);
   if (bn.beaten) return refuse([`make-bench: the five are beaten by the `
     + `owner's five (${bn.totals.ours} to ${bn.totals.theirs}); nothing `
     + 'is written']);
@@ -240,8 +258,8 @@ export async function makeConcept(w, fileName, order, life, base, deps,
   if (!made.doc) return refuse([made.why]);
   const kept = { ...order, signed: council.signed };
   const cost = made.runs.reduce((a, r) => a + (r.costUsd ?? 0), 0)
-    + bn.costUsd + judgeCost(c.distinctAbs) + c.reviews.reduce((a, x) =>
-      a + x.costUsd, 0);
+    + bn.costUsd + (wire.costUsd ?? 0) + judgeCost(c.distinctAbs)
+    + c.reviews.reduce((a, x) => a + x.costUsd, 0);
   const rec = recordOf(order, made.runs, c, cost);
   const { envelope, body } = made.doc.record;
   const bad = [...recordProblems(kept, [rec], deps.agents),

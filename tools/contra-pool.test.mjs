@@ -178,7 +178,7 @@ test('4rb: each refusal the check makes is stated in the rule', () => {
     'A site that makes the bakery the name a district reaches for.'), []);
 });
 
-const CLIENT_TEXT = ['org/social-client-lines.json',
+const CLIENT_TEXT = ['org/client-arabic/groups/social.json',
   'org/client-arabic/en.json', 'org/workflow-gaps.json',
   'org/rival-gaps/social-content.json', 'apps/web/src/messages/en.json',
   'packages/signup/texts/terms.md'].map((f) => [f, read(f)]);

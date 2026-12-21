@@ -24,12 +24,12 @@
   },
   {
    "id": "HANDOVER.md",
-   "rules": 3,
+   "rules": 4,
    "kinds": "all",
    "words": [
     "Rule 4uw: the lead pushes this file at least every 30 ",
-    "minutes while ⏎ capc-wire follow-ups (banned-block marks, ",
-    "font re-layout, dispose"
+    "minutes while ⏎ 'unsafe-eval' stays banned; --stub blocks ",
+    "model calls; bake cap 3;"
    ],
    "check": "review",
    "reasonKey": "guidance",
@@ -14888,6 +14888,38 @@
    ]
   },
   {
+   "id": "org/acceptance/runs/w-capc-wire-tests.txt",
+   "rules": 12,
+   "kinds": "all",
+   "words": [
+    "# Subtest: particle-form carries its rule beside it: forms ",
+    "the brand's mark, never a field ⏎ ok 10 - particle-form ",
+    "carries its rule beside it: forms the brand's mark, never ",
+    "a field"
+   ],
+   "check": "review",
+   "reasonKey": "guidance",
+   "reason": [
+    "guidance to an agent: the door hands it over (tested), and ",
+    "whether the work obeys it is judged by the reviewers"
+   ]
+  },
+  {
+   "id": "org/acceptance/runs/w-debt-4-tests.txt",
+   "rules": 30,
+   "kinds": "all",
+   "words": [
+    "# Subtest: an unknown cost is listed, never priced as zero ",
+    "⏎ ok 36 - an unknown cost is listed, never priced as zero"
+   ],
+   "check": "review",
+   "reasonKey": "guidance",
+   "reason": [
+    "guidance to an agent: the door hands it over (tested), and ",
+    "whether the work obeys it is judged by the reviewers"
+   ]
+  },
+  {
    "id": "org/acceptance/runs/w2-rival-tests.txt",
    "rules": 4,
    "kinds": "all",
@@ -14928,7 +14960,7 @@
    "check": "code",
    "evidence": [
     "packages/contract/tests/marketing-client-arabic.test.ts",
-    "tools/contra-pool.test.mjs"
+    "tools/arabic-site-words.test.mjs"
    ]
   },
   {
@@ -14938,6 +14970,22 @@
    "words": [
     "\"{links}. We never ask for a password.\" ⏎ \"{daily} a day ",
     "at most per platform. It is your own \","
+   ],
+   "check": "review",
+   "reasonKey": "guidance",
+   "reason": [
+    "guidance to an agent: the door hands it over (tested), and ",
+    "whether the work obeys it is judged by the reviewers"
+   ]
+  },
+  {
+   "id": "org/client-arabic/groups/ads-roi.json",
+   "rules": 2,
+   "kinds": "all",
+   "words": [
+    "\"{counted}. They count differently, so we do not add ",
+    "them.\" ⏎ \"show {counted}. They count differently, so we do ",
+    "not add them.\""
    ],
    "check": "review",
    "reasonKey": "guidance",
@@ -15052,6 +15100,158 @@
    ]
   },
   {
+   "id": "org/client-arabic/groups/intake-conversion.json",
+   "rules": 2,
+   "kinds": "all",
+   "words": [
+    "\"and page copy we can use, or must they be written or ",
+    "made?\" ⏎ \"sector permit)? We only show what you give us ",
+    "and never \","
+   ],
+   "check": "review",
+   "reasonKey": "guidance",
+   "reason": [
+    "guidance to an agent: the door hands it over (tested), and ",
+    "whether the work obeys it is judged by the reviewers"
+   ]
+  },
+  {
+   "id": "org/client-arabic/groups/intake-email-and-messaging.json",
+   "rules": 1,
+   "kinds": "all",
+   "words": [
+    "\"sector permit)? We only show what you give us and never ",
+    "\","
+   ],
+   "check": "review",
+   "reasonKey": "guidance",
+   "reason": [
+    "guidance to an agent: the door hands it over (tested), and ",
+    "whether the work obeys it is judged by the reviewers"
+   ]
+  },
+  {
+   "id": "org/client-arabic/groups/intake-logo-identity.json",
+   "rules": 3,
+   "kinds": "logo-and-identity",
+   "words": [
+    "\"What must the mark do for the business: win trust, look ",
+    "\", ⏎ \"Is there anything we must avoid: colours, symbols or ",
+    "\","
+   ],
+   "check": "review",
+   "reasonKey": "guidance",
+   "reason": [
+    "guidance to an agent: the door hands it over (tested), and ",
+    "whether the work obeys it is judged by the reviewers"
+   ]
+  },
+  {
+   "id": "org/client-arabic/groups/intake-organic-social.json",
+   "rules": 1,
+   "kinds": "all",
+   "words": [
+    "\"sector permit)? We only show what you give us and never ",
+    "\","
+   ],
+   "check": "review",
+   "reasonKey": "guidance",
+   "reason": [
+    "guidance to an agent: the door hands it over (tested), and ",
+    "whether the work obeys it is judged by the reviewers"
+   ]
+  },
+  {
+   "id": "org/client-arabic/groups/intake-paid-search.json",
+   "rules": 4,
+   "kinds": "all",
+   "words": [
+    "\"that is ready, or must we write and build them?\" ⏎ \"which ",
+    "should we never advertise?\""
+   ],
+   "check": "review",
+   "reasonKey": "guidance",
+   "reason": [
+    "guidance to an agent: the door hands it over (tested), and ",
+    "whether the work obeys it is judged by the reviewers"
+   ]
+  },
+  {
+   "id": "org/client-arabic/groups/intake-paid-social.json",
+   "rules": 1,
+   "kinds": "all",
+   "words": [
+    "\"permit)? We only show what you give us and never claim \","
+   ],
+   "check": "review",
+   "reasonKey": "guidance",
+   "reason": [
+    "guidance to an agent: the door hands it over (tested), and ",
+    "whether the work obeys it is judged by the reviewers"
+   ]
+  },
+  {
+   "id": "org/client-arabic/groups/intake-paid.json",
+   "rules": 2,
+   "kinds": "all",
+   "words": [
+    "\"What result must paid media deliver: leads, sales, \", ⏎ ",
+    "\"permit)? We only show what you give us and never claim \","
+   ],
+   "check": "review",
+   "reasonKey": "guidance",
+   "reason": [
+    "guidance to an agent: the door hands it over (tested), and ",
+    "whether the work obeys it is judged by the reviewers"
+   ]
+  },
+  {
+   "id": "org/client-arabic/groups/intake-search-keywords.json",
+   "rules": 1,
+   "kinds": "all",
+   "words": [
+    "\"brands we must never target.\""
+   ],
+   "check": "review",
+   "reasonKey": "guidance",
+   "reason": [
+    "guidance to an agent: the door hands it over (tested), and ",
+    "whether the work obeys it is judged by the reviewers"
+   ]
+  },
+  {
+   "id": "org/client-arabic/groups/intake-search-optimisation.json",
+   "rules": 2,
+   "kinds": "all",
+   "words": [
+    "\"photos and a logo we can use, or must they be written or ",
+    "\", ⏎ \"sector permit)? We only show what you give us and ",
+    "never \","
+   ],
+   "check": "review",
+   "reasonKey": "guidance",
+   "reason": [
+    "guidance to an agent: the door hands it over (tested), and ",
+    "whether the work obeys it is judged by the reviewers"
+   ]
+  },
+  {
+   "id": "org/client-arabic/groups/intake-website.json",
+   "rules": 2,
+   "kinds": "website",
+   "words": [
+    "\"Which tools must the site connect to: WhatsApp, booking, ",
+    "\", ⏎ \"Where must form enquiries arrive (which email, ",
+    "WhatsApp \","
+   ],
+   "check": "review",
+   "reasonKey": "guidance",
+   "reason": [
+    "guidance to an agent: the door hands it over (tested), and ",
+    "whether the work obeys it is judged by the reviewers"
+   ]
+  },
+  {
    "id": "org/client-arabic/groups/social.json",
    "rules": 2,
    "kinds": "all",
@@ -15059,11 +15259,9 @@
     "\"We make your content; we do not post it.\" ⏎ \"We make your ",
     "content; we do not post it. Every post is \","
    ],
-   "check": "review",
-   "reasonKey": "guidance",
-   "reason": [
-    "guidance to an agent: the door hands it over (tested), and ",
-    "whether the work obeys it is judged by the reviewers"
+   "check": "code",
+   "evidence": [
+    "tools/contra-pool.test.mjs"
    ]
   },
   {
@@ -15372,6 +15570,167 @@
    ]
   },
   {
+   "id": "org/client-arabic/records/client_intake-conversion.tools.json",
+   "rules": 2,
+   "kinds": "all",
+   "words": [
+    "\"a logo and page copy we can use, or must they be \", ⏎ ",
+    "\"give us and never claim compliance.\""
+   ],
+   "check": "review",
+   "reasonKey": "guidance",
+   "reason": [
+    "guidance to an agent: the door hands it over (tested), and ",
+    "whether the work obeys it is judged by the reviewers"
+   ]
+  },
+  {
+   "id": [
+    "org/client-arabic/records/client_intake-email-and-messag",
+    "ing.tools.json"
+   ],
+   "rules": 1,
+   "kinds": "all",
+   "words": [
+    "\"give us and never claim compliance.\""
+   ],
+   "check": "review",
+   "reasonKey": "guidance",
+   "reason": [
+    "guidance to an agent: the door hands it over (tested), and ",
+    "whether the work obeys it is judged by the reviewers"
+   ]
+  },
+  {
+   "id": [
+    "org/client-arabic/records/client_intake-logo-identity.to",
+    "ols.json"
+   ],
+   "rules": 3,
+   "kinds": "logo-and-identity",
+   "words": [
+    "\"What must the mark do for the business: win trust, \", ⏎ ",
+    "\"Is there anything we must avoid: colours, symbols \","
+   ],
+   "check": "review",
+   "reasonKey": "guidance",
+   "reason": [
+    "guidance to an agent: the door hands it over (tested), and ",
+    "whether the work obeys it is judged by the reviewers"
+   ]
+  },
+  {
+   "id": [
+    "org/client-arabic/records/client_intake-organic-social.t",
+    "ools.json"
+   ],
+   "rules": 1,
+   "kinds": "all",
+   "words": [
+    "\"give us and never claim compliance.\""
+   ],
+   "check": "review",
+   "reasonKey": "guidance",
+   "reason": [
+    "guidance to an agent: the door hands it over (tested), and ",
+    "whether the work obeys it is judged by the reviewers"
+   ]
+  },
+  {
+   "id": "org/client-arabic/records/client_intake-paid-search.tools.json",
+   "rules": 4,
+   "kinds": "all",
+   "words": [
+    "\"page that is ready, or must we write and build them?\" ⏎ ",
+    "\"first, and which should we never advertise?\""
+   ],
+   "check": "review",
+   "reasonKey": "guidance",
+   "reason": [
+    "guidance to an agent: the door hands it over (tested), and ",
+    "whether the work obeys it is judged by the reviewers"
+   ]
+  },
+  {
+   "id": "org/client-arabic/records/client_intake-paid-social.tools.json",
+   "rules": 1,
+   "kinds": "all",
+   "words": [
+    "\"give us and never claim compliance.\""
+   ],
+   "check": "review",
+   "reasonKey": "guidance",
+   "reason": [
+    "guidance to an agent: the door hands it over (tested), and ",
+    "whether the work obeys it is judged by the reviewers"
+   ]
+  },
+  {
+   "id": "org/client-arabic/records/client_intake-paid.tools.json",
+   "rules": 2,
+   "kinds": "all",
+   "words": [
+    "\"What result must paid media deliver: leads, sales, \", ⏎ ",
+    "\"give us and never claim compliance.\""
+   ],
+   "check": "review",
+   "reasonKey": "guidance",
+   "reason": [
+    "guidance to an agent: the door hands it over (tested), and ",
+    "whether the work obeys it is judged by the reviewers"
+   ]
+  },
+  {
+   "id": [
+    "org/client-arabic/records/client_intake-search-keywords.",
+    "tools.json"
+   ],
+   "rules": 1,
+   "kinds": "all",
+   "words": [
+    "\"or brands we must never target.\""
+   ],
+   "check": "review",
+   "reasonKey": "guidance",
+   "reason": [
+    "guidance to an agent: the door hands it over (tested), and ",
+    "whether the work obeys it is judged by the reviewers"
+   ]
+  },
+  {
+   "id": [
+    "org/client-arabic/records/client_intake-search-optimisat",
+    "ion.tools.json"
+   ],
+   "rules": 2,
+   "kinds": "all",
+   "words": [
+    "\"reviews, photos and a logo we can use, or must they \", ⏎ ",
+    "\"give us and never claim compliance.\""
+   ],
+   "check": "review",
+   "reasonKey": "guidance",
+   "reason": [
+    "guidance to an agent: the door hands it over (tested), and ",
+    "whether the work obeys it is judged by the reviewers"
+   ]
+  },
+  {
+   "id": "org/client-arabic/records/client_intake-website.tools.json",
+   "rules": 2,
+   "kinds": "website",
+   "words": [
+    "\"Which tools must the site connect to: WhatsApp, \", ⏎ ",
+    "\"Where must form enquiries arrive (which email, \","
+   ],
+   "check": "review",
+   "reasonKey": "guidance",
+   "reason": [
+    "guidance to an agent: the door hands it over (tested), and ",
+    "whether the work obeys it is judged by the reviewers"
+   ]
+  },
+  {
    "id": "org/client-arabic/records/client_refusal.json",
    "rules": 1,
    "kinds": "all",
@@ -15451,7 +15810,7 @@
    "kinds": "all",
    "words": [
     "\"logo and page copy we can use, or must they be written\", ",
-    "⏎ \"never claim compliance.\"],"
+    "⏎ \"never claim compliance.\""
    ],
    "check": "review",
    "reasonKey": "guidance",
@@ -15465,7 +15824,7 @@
    "rules": 1,
    "kinds": "all",
    "words": [
-    "\"us and never claim compliance.\"],"
+    "\"us and never claim compliance.\""
    ],
    "check": "review",
    "reasonKey": "guidance",
@@ -15479,9 +15838,8 @@
    "rules": 3,
    "kinds": "logo-and-identity",
    "words": [
-    "\"en\": [\"What must the mark do for the business: win trust, ",
-    "look\", ⏎ \"en\": [\"Is there anything we must avoid: colours, ",
-    "symbols or\","
+    "\"What must the mark do for the business: win trust, look\", ",
+    "⏎ \"Is there anything we must avoid: colours, symbols or\","
    ],
    "check": "review",
    "reasonKey": "guidance",
@@ -15495,7 +15853,7 @@
    "rules": 1,
    "kinds": "all",
    "words": [
-    "\"never claim compliance.\"],"
+    "\"never claim compliance.\""
    ],
    "check": "review",
    "reasonKey": "guidance",
@@ -15509,8 +15867,8 @@
    "rules": 4,
    "kinds": "all",
    "words": [
-    "\"that is ready, or must we write and build them?\"], ⏎ \"and ",
-    "which should we never advertise?\"],"
+    "\"that is ready, or must we write and build them?\" ⏎ \"and ",
+    "which should we never advertise?\""
    ],
    "check": "review",
    "reasonKey": "guidance",
@@ -15524,7 +15882,7 @@
    "rules": 1,
    "kinds": "all",
    "words": [
-    "\"never claim compliance.\"],"
+    "\"never claim compliance.\""
    ],
    "check": "review",
    "reasonKey": "guidance",
@@ -15538,8 +15896,8 @@
    "rules": 2,
    "kinds": "all",
    "words": [
-    "\"en\": [\"What result must paid media deliver: leads, ",
-    "sales,\", ⏎ \"never claim compliance.\"],"
+    "\"What result must paid media deliver: leads, sales,\", ⏎ ",
+    "\"never claim compliance.\""
    ],
    "check": "review",
    "reasonKey": "guidance",
@@ -15553,7 +15911,7 @@
    "rules": 1,
    "kinds": "all",
    "words": [
-    "\"brands we must never target.\"],"
+    "\"brands we must never target.\""
    ],
    "check": "review",
    "reasonKey": "guidance",
@@ -15568,7 +15926,7 @@
    "kinds": "all",
    "words": [
     "\"photos and a logo we can use, or must they be written ",
-    "or\", ⏎ \"never claim compliance.\"],"
+    "or\", ⏎ \"never claim compliance.\""
    ],
    "check": "review",
    "reasonKey": "guidance",
@@ -15582,9 +15940,9 @@
    "rules": 2,
    "kinds": "website",
    "words": [
-    "\"en\": [\"Which tools must the site connect to: WhatsApp, ",
-    "booking,\", ⏎ \"en\": [\"Where must form enquiries arrive ",
-    "(which email, WhatsApp\","
+    "\"Which tools must the site connect to: WhatsApp, ",
+    "booking,\", ⏎ \"Where must form enquiries arrive (which ",
+    "email, WhatsApp\","
    ],
    "check": "review",
    "reasonKey": "guidance",
@@ -15698,7 +16056,7 @@
   },
   {
    "id": "org/rival-gaps/website.json",
-   "rules": 36,
+   "rules": 38,
    "kinds": "website",
    "words": [
     "\"First concepts must arrive in 2 to 3 minutes after\", ⏎ ",
@@ -16943,7 +17301,7 @@
    "kinds": "all",
    "words": [
     "// under reduced motion it is drawn once, settled, and ",
-    "never moves."
+    "never moves. It"
    ],
    "check": "review",
    "reasonKey": "guidance",
@@ -19958,6 +20316,7 @@
    ],
    "check": "code",
    "evidence": [
+    "packages/contract/tests/marketing-art-access-checklist.test.ts",
     "packages/contract/tests/marketing-client-arabic.test.ts"
    ]
   },
@@ -25221,11 +25580,12 @@
   },
   {
    "id": "packages/host-prod/src/search-doors.ts",
-   "rules": 1,
+   "rules": 2,
    "kinds": "all",
    "words": [
-    "* approved, applied and rolled back through it, never any ",
-    "other way. */"
+    "* production wiring never sets it. */ ⏎ * approved, ",
+    "applied and rolled back through it, never any other way. ",
+    "*/"
    ],
    "check": "review",
    "reasonKey": "guidance",
@@ -27356,10 +27716,11 @@
   },
   {
    "id": "packages/marketing/src/marketing/services/intake-chat-sets.ts",
-   "rules": 1,
+   "rules": 2,
    "kinds": "all",
    "words": [
-    "* or mark do not count. */"
+    "* (org/client-arabic/groups/intake-<service>.json), never ",
+    "from the set's ⏎ * or mark do not count. */"
    ],
    "check": "review",
    "reasonKey": "guidance",
@@ -31373,6 +31734,7 @@
    ],
    "check": "code",
    "evidence": [
+    "packages/notify/tests/arabic-store.test.ts",
     "packages/notify/tests/terms.test.ts"
    ]
   },
@@ -37870,11 +38232,9 @@
     "// jargon (the outbox refuses them). Dates are Gulf dates ",
     "(YYYY-MM-DD)."
    ],
-   "check": "review",
-   "reasonKey": "guidance",
-   "reason": [
-    "guidance to an agent: the door hands it over (tested), and ",
-    "whether the work obeys it is judged by the reviewers"
+   "check": "code",
+   "evidence": [
+    "packages/worker-service/tests/arabic-moved.test.ts"
    ]
   },
   {
@@ -97573,7 +97933,7 @@
   },
   {
    "id": "skills/web-blocks/placeable.md",
-   "rules": 12,
+   "rules": 14,
    "kinds": "website",
    "words": [
     "Generated by `npm run gen` from the block catalogue. Do ",

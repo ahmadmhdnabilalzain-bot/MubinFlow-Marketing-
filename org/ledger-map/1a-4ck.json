@@ -659,17 +659,12 @@
    "id": "4x",
    "title": "The media creator blueprint",
    "class": "rule",
-   "grade": "partial",
+   "grade": "enforced",
    "evidence": [
-    "packages/contract/src/marketing-art-review-decision-release.ts",
-    "packages/contract/tests/marketing-art-review-decision.test.ts",
-    "tools/lib/practical-tests.mjs",
+    "tools/rules-u03b.test.mjs",
     "tools/practical-tests.test.mjs",
-    "tools/lib/practical-tests.mjs: runFaults"
-   ],
-   "fix": [
-    "Gate now needs score 90+, no critical failure, a reviewer who",
-    "is not the maker. No run has been made; runs are paid."
+    "test: 4x: media is not called ready without six passing run files",
+    "test: 4x: a run under 90 or self-reviewed is not a pass"
    ]
   },
   {
@@ -1167,6 +1162,9 @@
    "class": "rule",
    "grade": "partial",
    "evidence": [
+    "tools/rules-u04.test.mjs",
+    "test: 4bd: every phase has a proof on the example client",
+    "test: 4bd, 4bj, 4bk: the phase check fails when the plan is cut",
     "HANDOVER.md"
    ],
    "fix": [
@@ -1422,16 +1420,12 @@
    "id": "4cc",
    "title": "The minimum bar is a senior capability list",
    "class": "rule",
-   "grade": "partial",
+   "grade": "enforced",
    "evidence": [
-    "docs/assessment/bars/",
+    "tools/rules-u03.test.mjs",
     "tools/skill-matrix.test.mjs",
-    "tools/rules-u03.test.mjs: 4cc"
-   ],
-   "fix": [
-    "No new agent without a bar. Three bars (film-producer, logo-",
-    "designer, business-kit-designer) are missing and",
-    "docs/assessment/bars is not in U03."
+    "test: 4cc: every agent has a bar in docs/assessment/bars",
+    "test: 4cc: every bar has 15 or more capabilities"
    ]
   },
   {

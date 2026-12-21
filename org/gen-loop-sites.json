@@ -124,7 +124,7 @@
     "tools/lib/social-genfilm-ports.mjs"
    ],
    "kind": "film",
-   "why": "generated film shots: the loop; the proof path (4tz) sends the shot's own prompt"
+   "why": "generated film shots: the loop, or the proof path"
   }
  ],
  "open": [

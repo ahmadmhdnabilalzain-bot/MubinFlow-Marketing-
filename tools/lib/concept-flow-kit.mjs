@@ -94,7 +94,7 @@ export const versioned = (input) => {
 
 export const make = async (w, opts, session, ask) => run('make', w.file,
   'website-concept', { ...w.o, model: 'claude-sonnet-5-5', ...opts },
-{ session, ask });
+{ session, ask, ensure: async () => {} });
 export const good = (w, kept, change) => () => conceptInput(read(w.file), kept,
   path.relative(process.cwd(), path.join(w.dir, 'docs',
     'website-concept-bench.json')), change);

@@ -58,6 +58,9 @@ export const ADAPTERS = {
   'post-grade': ['media/hero.ts', 'postGrade'],
   'atmos-hero': ['media/hero.ts', 'atmosHero'],
   'strands-hair': ['media/strands.ts', 'strands'],
+  // the web-b interact and scroll group (W-WEB-ADAPT)
+  'loader-intro': ['web-b/loader.ts', 'loaderIntro'],
+  'keys-scroll': ['web-b/keys.ts', 'keysScroll'],
 };
 /** Folders of site-runtime/fx the bans keep out of the catalogue, and
  * why; a test fails if one reaches a catalogue, skill or pool segment. */
@@ -111,6 +114,13 @@ export const HINTS = {
     + 'in order',
   'webcam-grid': 'a camera button the visitor must press; keep a line '
     + 'that says what the camera is for',
+  'loader-intro': 'a thin strip at the foot of the screen that counts '
+    + 'the bytes of the order\'s own files; it never covers the page. '
+    + 'The mount holds the page\'s own lead words (kept), nothing else',
+  'keys-scroll': 'props.tracks: [{target: a selector inside the mount, '
+    + 'stops: [{at: 0..1 or an anchor name, look: {opacity, translateY, '
+    + 'scale...}}]}], at least 2 tracks of 3 stops, stops rising; '
+    + 'props.anchors: {name: 0..1} shared by every track',
   'env-scene': 'draws a world behind the mount\'s text; keep the text '
     + 'light and short, on the mount',
 };
@@ -121,12 +131,8 @@ export const UNPLACEABLE = {
   'ar-viewer': 'it opens the device\'s own AR session, which asks the '
     + 'visitor for the camera, and its viewer is a separate vendor script '
     + 'that the page\'s one-script policy does not allow',
-  'loader-intro': 'an intro that covers the page while files load is the '
-    + 'preloader curtain the owner\'s ban 4sh-117 forbids',
   'msdf-text': 'it needs a signed-distance font atlas and a text shaper '
     + 'file, and an order holds neither',
-  'keys-scroll': 'its stops are written against the page\'s own elements '
-    + 'in code, and a JSON prop cannot carry them',
   'audio-bed': 'it needs a manifest of sound files and a visible toggle '
     + 'the order does not define; sound stays off the page',
 };

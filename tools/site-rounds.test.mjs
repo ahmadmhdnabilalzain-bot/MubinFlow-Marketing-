@@ -10,8 +10,13 @@ const rows = (f) => read(f).split("\n").filter((l) => / \| /.test(l))
 const CRAFT = "skills/web-developer/library/craft";
 const GUIDE = "skills/website-guide";
 
+// lab/cap-map is the capability-map study folder, not a capability demo,
+// so it has no reference pair. Exempt by exact name only.
+const STUDY = new Set(["cap-map"]);
+
 test("4iv/4iw: each lab/cap-* has a reference pair", () => {
-  const caps = readdirSync("lab").filter((d) => d.startsWith("cap-"));
+  const caps = readdirSync("lab")
+    .filter((d) => d.startsWith("cap-") && !STUDY.has(d));
   const table = new Map(rows("lab/premium-bar/reference-pairs.md")
     .filter((r) => r[0].startsWith("lab/cap-"))
     .map((r) => [r[0].slice(4), r]));

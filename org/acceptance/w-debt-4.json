@@ -1,0 +1,20 @@
+{
+  "unit": "W-DEBT-4",
+  "branch": "claude/w-debt-4",
+  "sha": "99a5d41d",
+  "date": "2026-12-21",
+  "ledger": [
+    "4mx"
+  ],
+  "checks": [
+    {
+      "cmd": "node --test (files listed in the output)",
+      "output": "org/acceptance/runs/w-debt-4-tests.txt"
+    }
+  ],
+  "live": "org/acceptance/runs/w-debt-4-tests.txt",
+  "visual": false,
+  "review": "lead 2026-12-21: re-ran the cited tests; merged",
+  "gaps": [],
+  "status": "done"
+}

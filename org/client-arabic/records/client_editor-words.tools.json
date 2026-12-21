@@ -1,0 +1,245 @@
+{
+ "version": 1,
+ "tier": "tools",
+ "subject": "client:editor-words",
+ "textHash": [
+  "4799cbe4617b4f199f33b4d5afcae9d7e3daa47400fbc6bba9f5",
+  "8f71c9f9b63a"
+ ],
+ "lines": [
+  {
+   "id": "client.editor-words.title",
+   "ar": "المحرر المباشر",
+   "en": "Live editor"
+  },
+  {
+   "id": "client.editor-words.preset",
+   "ar": "التأثير",
+   "en": "Effect"
+  },
+  {
+   "id": "client.editor-words.language",
+   "ar": "اللغة",
+   "en": "Language"
+  },
+  {
+   "id": "client.editor-words.section",
+   "ar": "التحرير كقسم في الصفحة",
+   "en": "Edit as a page section"
+  },
+  {
+   "id": "client.editor-words.panel",
+   "ar": "الإعدادات",
+   "en": "Settings"
+  },
+  {
+   "id": "client.editor-words.preview",
+   "ar": "معاينة مباشرة",
+   "en": "Live preview"
+  },
+  {
+   "id": "client.editor-words.exported",
+   "ar": "يدخل في التصدير",
+   "en": "Goes into the export"
+  },
+  {
+   "id": "client.editor-words.previewOnly",
+   "ar": "للمعاينة فقط",
+   "en": "Preview only"
+  },
+  {
+   "id": "client.editor-words.copy",
+   "ar": "نسخ التصدير",
+   "en": "Copy export"
+  },
+  {
+   "id": "client.editor-words.copied",
+   "ar": "تم النسخ",
+   "en": "Copied"
+  },
+  {
+   "id": "client.editor-words.export",
+   "ar": "تصدير",
+   "en": "Export"
+  },
+  {
+   "id": "client.editor-words.code",
+   "ar": "الشيفرة المصدّرة",
+   "en": "Exported code"
+  },
+  {
+   "id": "client.editor-words.reset",
+   "ar": "إعادة الضبط",
+   "en": "Reset"
+  },
+  {
+   "id": "client.editor-words.on",
+   "ar": "مفعّل",
+   "en": "On"
+  },
+  {
+   "id": "client.editor-words.off",
+   "ar": "معطّل",
+   "en": "Off"
+  },
+  {
+   "id": "client.editor-words.colour",
+   "ar": "اللون",
+   "en": "Colour"
+  },
+  {
+   "id": "client.editor-words.scrollRate",
+   "ar": "معدل التمرير",
+   "en": "Scroll rate"
+  },
+  {
+   "id": "client.editor-words.maxDpr",
+   "ar": "الحدّة",
+   "en": "Sharpness"
+  },
+  {
+   "id": "client.editor-words.budget",
+   "ar": "حماية الأجهزة البطيئة",
+   "en": "Slow-device guard"
+  },
+  {
+   "id": "client.editor-words.atlas",
+   "ar": "صور البطاقات",
+   "en": "Card pictures"
+  },
+  {
+   "id": "client.editor-words.titleText",
+   "ar": "العنوان",
+   "en": "Headline"
+  },
+  {
+   "id": "client.editor-words.lead",
+   "ar": "السطر التمهيدي",
+   "en": "Lead line"
+  },
+  {
+   "id": "client.editor-words.layout",
+   "ar": "التخطيط",
+   "en": "Layout"
+  },
+  {
+   "id": "client.editor-words.dark",
+   "ar": "صفحة داكنة",
+   "en": "Dark page"
+  },
+  {
+   "id": "client.editor-words.paused",
+   "ar": "إيقاف المعاينة مؤقتًا",
+   "en": "Pause preview"
+  },
+  {
+   "id": "client.editor-words.time",
+   "ar": "الزمن (بالثواني)",
+   "en": "Time (seconds)"
+  },
+  {
+   "id": "client.editor-words.pointerX",
+   "ar": "المؤشر، أفقيًا",
+   "en": "Pointer, across"
+  },
+  {
+   "id": "client.editor-words.pointerY",
+   "ar": "المؤشر، عموديًا",
+   "en": "Pointer, up"
+  },
+  {
+   "id": "client.editor-words.band",
+   "ar": "شريط",
+   "en": "Band"
+  },
+  {
+   "id": "client.editor-words.side",
+   "ar": "جانبي",
+   "en": "Side"
+  },
+  {
+   "id": "client.editor-words.full",
+   "ar": "كامل",
+   "en": "Full"
+  },
+  {
+   "id": "client.editor-words.size",
+   "ar": "الحجم",
+   "en": "Size"
+  },
+  {
+   "id": "client.editor-words.noWebgl",
+   "ar": "لا يستطيع هذا المتصفح رسم المعاينة.",
+   "en": "This browser cannot draw the preview."
+  },
+  {
+   "id": "client.editor-words.langArabic",
+   "ar": "العربية",
+   "en": "Arabic"
+  }
+ ],
+ "date": "2026-12-21",
+ "tools": [
+  {
+   "tool": "hunspell",
+   "version": "Hunspell 1.7.2, ar_AE dictionary 7aeb03467039",
+   "ran": true,
+   "findings": 0
+  },
+  {
+   "tool": "languagetool",
+   "version": "LanguageTool 6.6",
+   "ran": true,
+   "findings": 1
+  },
+  {
+   "tool": "camel",
+   "version": [
+    "camel-tools 1.6.0; morphology-db-msa-r13 0.4.0, ",
+    "disambig-mle-calima-msa-r13 0.2.5, ",
+    "dialectid-model26 1.1.2"
+   ],
+   "ran": true,
+   "findings": 3
+  }
+ ],
+ "findings": [
+  {
+   "tool": "languagetool",
+   "line": "client.editor-words.preview",
+   "excerpt": "مباشرة",
+   "message": [
+    "AR_SIMPLE_REPLACE: فاستعمال \"المباشرة\" بمعنى القصد ",
+    "من أسوأ ترجمات المترجمين الذين يفتخرون بإتقانهم ",
+    "اللغات الأعجمية، ولكنهم يجهلون اللغة العربية؛ ",
+    "تهاونًا بها"
+   ],
+   "fix": "قاصدًا",
+   "clearedBecause": "correct, current Arabic; a purist rule"
+  },
+  {
+   "tool": "camel",
+   "line": "client.editor-words.code",
+   "excerpt": "الشيفرة",
+   "message": "unknown to the lexicon of Modern Standard Arabic",
+   "clearedBecause": "correct: the usual word for code; not in lexicon"
+  },
+  {
+   "tool": "camel",
+   "line": "client.editor-words.noWebgl",
+   "excerpt": "المتصفح",
+   "message": "unknown to the lexicon of Modern Standard Arabic",
+   "clearedBecause": "correct form; not in the CAMeL lexicon"
+  },
+  {
+   "tool": "camel",
+   "line": "client.editor-words.langArabic",
+   "excerpt": "العربية",
+   "message": [
+    "dialect: reads as Nile Basin Arabic, not Gulf or ",
+    "Modern Standard Arabic"
+   ],
+   "clearedBecause": "a language's own name shows no dialect"
+  }
+ ]
+}
