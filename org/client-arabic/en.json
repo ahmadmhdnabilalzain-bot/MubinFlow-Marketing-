@@ -1334,5 +1334,44 @@
     "state.rolledBack": "Put back",
     "state.check": "Please check your site",
     "state.rollbackAsked": "Putting the changes back"
+  },
+  "search-weekly": {
+    "title": [
+      "Your search update: week {n} of {weeks}, {from} to {to}"
+    ],
+    "gsc.read": [
+      "Google Search Console, {from} to {to}: {clicks} clicks, ",
+      "{impressions} impressions, average position {position}."
+    ],
+    "gsc.readNoPosition": [
+      "Google Search Console, {from} to {to}: {clicks} clicks, ",
+      "{impressions} impressions. No average position was reported."
+    ],
+    "gsc.empty": [
+      "Google Search Console, {from} to {to}: your site has not ",
+      "shown in any search this week."
+    ],
+    "gsc.none": [
+      "No search figures were recorded this week, because Google ",
+      "Search Console is not connected. Connect it in your account and ",
+      "next week's update will include them."
+    ],
+    "gsc.failed": [
+      "Google Search Console is connected but could not be read ",
+      "this week, so no figures are shown. We will try again next week."
+    ],
+    "before.read": [
+      "The week before, Google Search Console, {from} to {to}: ",
+      "{clicks} clicks, {impressions} impressions, average position ",
+      "{position}."
+    ],
+    "before.readNoPosition": [
+      "The week before, Google Search Console, {from} to {to}: ",
+      "{clicks} clicks, {impressions} impressions."
+    ],
+    "source": [
+      "Every figure here is what Google Search Console reported. ",
+      "Nothing is estimated."
+    ]
   }
 }

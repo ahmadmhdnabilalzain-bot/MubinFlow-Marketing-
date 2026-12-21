@@ -15,7 +15,8 @@ import type {
   SearchOrder, SearchPorts, SearchRules,
 } from "@payroll/marketing-worker-service";
 import type { SearchWiring } from "./order-machines";
-import { reportFacts, type FactsOpts, type GscDoor } from "./search-facts";
+import { reportFacts, weekFacts, type FactsOpts, type GscDoor }
+  from "./search-facts";
 import {
   memoryFixLog, type FixDoor, type FixLog, type FixPorts,
 } from "../../worker-service/src/search-fixes";
@@ -163,6 +164,9 @@ export function searchDoors(o: DoorOpts): SearchPorts {
       ?? (() => new Date().toISOString()),
     ...(o.gsc ? { gsc: o.gsc } : {}),
     ...(o.names ? { names: o.names } : {}) }),
+    week: weekFacts({ ask: o.ask, now: o.now
+      ?? (() => new Date().toISOString()),
+    ...(o.gsc ? { gsc: o.gsc } : {}) }),
     report: async (order) => o.ask({ role: "marketing-analyst",
       system: "You write the monthly search and AI-visibility report for "
         + "a client in two short plain paragraphs, English then Arabic. "
