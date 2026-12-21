@@ -15,7 +15,7 @@ const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const EXT = path.join(ROOT, 'skills/external');
 const NAMES = ['blender-core', 'blender-animation', 'blender-camera-framing',
   'blender-lighting-lookdev', 'blender-rendering', 'blender-compositing',
-  'blender-export-pipelines', 'blender-asset-qa', 'blender-geometry-nodes',
+  'blender-export', 'blender-asset-qa', 'blender-geometry-nodes',
   'blender-simulation', 'blender-video-editing'];
 const TOOLS = ['camera_frame', 'turntable', 'render_batch', 'composite',
   'export_asset', 'check_export', 'qa_check', 'review_shots', 'gn_builder',
