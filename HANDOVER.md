@@ -2,7 +2,7 @@
 
 ## START HERE (lead, 20 December 2026: new account)
 
-Updated: 2026-12-21T00:51Z
+Updated: 2026-12-21T00:47Z
 
 Rule 4uw: the lead pushes this file at least every 30 minutes while
 work runs. Live state is in "Running now" below. Rule 4ux: when load
@@ -224,7 +224,7 @@ of `claude/keen-hawking-l3f8cw`). Older state is in
 - Not on GitHub from the old account: three pool-exam sessions
   (web, shared, logo) pushed nothing; they re-run at stage 5.
 
-Night state 2026-12-21T00:51Z. Merged since 00:27: FIX-COUNCIL-SPEED
+Night state 2026-12-21T00:47Z. Merged since 00:27: FIX-COUNCIL-SPEED
 (pool map cached per process: an ask's prep 7.6 s -> 45 ms, prefix
 bytes unchanged; runner run-record usage fix, so real runs finish),
 FIX-FOLLOWUPS-4 (Rive timelines and memory, HLS levels, track-pin
