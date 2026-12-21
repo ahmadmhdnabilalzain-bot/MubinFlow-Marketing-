@@ -220,3 +220,41 @@ Every source below was opened on the retrieval date.
 - tier: P
 - supports: keyterm prompting up to 1,000; diarisation up to 32 speakers
 
+
+## S17835
+- title: Video Generation Prompting: Best Practices (Muse Video 2)
+- publisher: Meta (dev.meta.ai)
+- url: https://dev.meta.ai/docs/skills/muse-video-2-guide.md
+- published: 2026-12-16
+- retrieved: 2026-12-21
+- tier: P
+- supports: Muse Video 2.0 prompt rules, length approach, sound, references,
+  edit, extend and troubleshooting; read in full
+
+## S17836
+- title: Introducing Muse Video 2 and Muse Image 2
+- publisher: Meta (research.meta.ai)
+- url: https://research.meta.ai/blog/muse-video2-and-image2
+- published: 2026-12-16
+- retrieved: 2026-12-21
+- tier: P
+- supports: up to 30 s from a prompt; image, video and audio references;
+  edit and previs modes; example prompts
+
+## S17837
+- title: Realistic AI video: 5 Muse Video 2 prompts
+- publisher: Vibelets
+- url: https://www.vibelets.ai/blogs/realistic-ai-video-prompts/
+- published: 2026-12
+- retrieved: 2026-12-21
+- tier: X
+- supports: realism habits and what still broke; a claim, not official
+
+## S17838
+- title: Meta Muse Video 2: examples, prompts and specs
+- publisher: VisionStory
+- url: https://www.visionstory.ai/models/muse-video
+- published: n.d.
+- retrieved: 2026-12-21
+- tier: X
+- supports: timed sound cue and extend examples; a claim, not official
