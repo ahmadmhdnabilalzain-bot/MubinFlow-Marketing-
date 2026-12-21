@@ -7,7 +7,8 @@ import { gateFaults } from './gate-rules.mjs';
 import { ownerJudges } from './judge-by.mjs';
 
 export {
-  conceptDistinctFaults, coverageGate, patternGate, wholeOfferGate,
+  conceptDistinctFaults, coverageGate, liveOnlyGate, patternGate,
+  wholeOfferGate,
 } from './gate-rules-concept.mjs';
 
 const ART = 'website-concept';

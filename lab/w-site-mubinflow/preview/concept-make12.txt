@@ -1,1 +1,28 @@
-REFUSED make-out-of-step: website-concept still fails after its gate revisions, so nothing is filed: concept council-4: headline is not the council's idea (shares 33% of its words, 60% is the floor); tighten the wording, keep the idea | concept council-5: headline is not the council's idea (shares 25% of its words, 60% is the floor); tighten the wording, keep the idea (every reason, in full: jobs/mubinflow-ae-site/runs/website-concept-refusal.txt)
+(node:13488) [UNDICI-EHPA] Warning: EnvHttpProxyAgent is experimental, expect them to change at any time.
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:13488) [UNDICI-EHPA] Warning: EnvHttpProxyAgent is experimental, expect them to change at any time.
+(Use `node --trace-warnings ...` to show where the warning was created)
+REFUSED make-out-of-step: website-concept still fails after its review revisions, so nothing is filed: The creative director's review 3 asks for changes: VERDICT: changes-asked
+
+Of the ten earlier points, nine stayed fixed in this revision. Point 4,
+the `statement` of council-2, is still not fixed. The council stands and no
+re-sit is asked. The open point is one field, and the maker can correct it.
+The revision brings in no new fault and breaks no signed fact.
+
+## Earlier points
+
+### council-1, The Mechanism
+
+1. `leadBelief`: fixed. It reads "present itself as one precision
+   mechanism" and carries the council's idea.
+2. `heroTreatment` and `lookAndFeel`: fixed. Both fields describe
+   brushed and polished graphite with engraved edges and no glass. The
+   page-picture prompt agrees: "all metal, no glass".
+
+### council-2, The Line
+
+3. `distinct.name`: fixed. The concept is "The Line" and carries no
+   textile word.
+4. Left over from a bilingual-axis concept: not fixed.
+   - `leadBelief`,  (every reason, in full: jobs/mubinflow-ae-site/runs/website-concept-refusal.txt)
+exit 1

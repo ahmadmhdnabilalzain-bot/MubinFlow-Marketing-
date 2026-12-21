@@ -1366,5 +1366,48 @@
   ],
   "due": "2026-12-22",
   "added": "2026-12-21"
+ },
+ {
+  "id": "4ya",
+  "grade": "partial",
+  "unit": "W-OWN-SITE-4",
+  "plan": [
+   "amend client brief v8 to v9 through the flow: live products only",
+   "remake council and concepts from v9; gates and tests follow"
+  ],
+  "files": [
+   "jobs/mubinflow-ae-site/docs/client-brief.json"
+  ],
+  "due": "2026-12-22",
+  "added": "2026-12-21"
+ },
+ {
+  "id": "4yb",
+  "grade": "partial",
+  "unit": "W-OWN-SITE-4",
+  "plan": [
+   "brief v9: brand definition, Vision section, actions, AI wording, rival set",
+   "creative director studies the rival set before concepts"
+  ],
+  "files": [
+   "jobs/mubinflow-ae-site/docs/client-brief.json"
+  ],
+  "due": "2026-12-22",
+  "added": "2026-12-21"
+ },
+ {
+  "id": "4yc",
+  "grade": "partial",
+  "unit": "W-BUILD-REHEARSAL",
+  "plan": [
+   "no pick change lock on website orders; build starts on selection",
+   "concepts selectable on the client's page within the day"
+  ],
+  "files": [
+   "tools/lib/website-order-port.mjs",
+   "tools/lib/pick-lock.mjs"
+  ],
+  "due": "2026-12-22",
+  "added": "2026-12-21"
  }
 ]

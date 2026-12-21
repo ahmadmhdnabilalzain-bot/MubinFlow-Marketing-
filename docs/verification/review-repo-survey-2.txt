@@ -1,0 +1,42 @@
+Review: repo-survey-2 (independent, read cold), run 2026-12-21
+Scope: git diff origin/claude/magical-wright-yhgtbn...
+       origin/claude/w-repo-survey-2 (18 files).
+
+Bugs
+  1. packages/scroll-kit/live/address-bar.ts (old line 36): the "before"
+     script was read with `git show HEAD:...scrub.cjs`. Once the fix is
+     committed HEAD holds the new script, so both runs used the new
+     script and the proof could not reproduce.
+     Seen: before 1/1/2, after 1/1/2 (was reported 1/2/3 vs 1/1/2).
+     Test: tests/review-address-bar-baseline.test.ts (fails: module
+     missing; the old line has no equivalent).
+     Fix: live/baseline.ts reads the script from the parent of the
+     commit that added "(hover: none)", from any working directory.
+  Rerun after the fix:
+     before: canvas resizes after load 1, bar moves 2, turning 3
+     after:  canvas resizes after load 1, bar moves 1, turning 2
+  The survey's reported 1/2/3 and 1/1/2 now reproduce.
+
+Counts
+  packages/scroll-kit vitest: before 6 files 55 tests; after 7 files
+  56 tests, all pass. tsc --noEmit (both configs) clean.
+  node tools/check-lines.mjs: line length ok.
+
+Checked, no fault
+  - scrub.cjs rule: stage is 100svh, so a height-only resize leaves
+    the canvas box unchanged; ignoring it is right on a phone.
+  - The four resize tests exercise the claim (frame 50 vs 52 old).
+  - Licences: scroll-world MIT; idea only, no source copied; NOTICE
+    keeps the copyright line. thesvg: no icon copied. MotionSites:
+    prompts and media not taken. No media added by the ingests (only
+    four phone screenshots of the kit's own test film).
+  - No pop-up added; ouibounce code refused. Marks and Arabic rules
+    are UAE-neutral; no compliance, approval or certification claim
+    (the works-with playbook says the opposite).
+Notes (not bugs)
+  - first-screen-craft section 5 allows "a client strip" without the
+    written-permission rule of works-with-marks section 5; add a
+    pointer.
+  - On a touch tablet in split screen a height-only resize is ignored
+    too; the canvas keeps its old pixel height until the width moves.
+  - The scrub page has no catalogue block (reported by the survey).

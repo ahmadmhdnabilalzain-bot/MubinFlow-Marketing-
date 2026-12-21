@@ -2,6 +2,8 @@
 // filed website-concept record, never by hand. Pure: text in, text out.
 // Per approved concept: name, idea, sector pattern, first screen, page
 // order, how every product appears, motion and 3D in words.
+import { aiFaults } from './ai-word.mjs';
+
 const list = (v) => (Array.isArray(v) ? v : []);
 const plain = (v) => String(v ?? '').replace(/\s+/g, ' ').trim();
 const bullets = (items) => items.map((i) => `- ${plain(i)}`).join('\n');
@@ -13,7 +15,8 @@ export function writtenProblems(body) {
   return five.flatMap((c) => [
     ...(c.sectorPattern ? [] : [`concept ${c.id}: no sector pattern`]),
     ...(c.suite ? [] : [`concept ${c.id}: no suite (products)`]),
-    ...(list(c.layout).length > 0 ? [] : [`concept ${c.id}: no layout`])]);
+    ...(list(c.layout).length > 0 ? [] : [`concept ${c.id}: no layout`]),
+    ...aiFaults(c, `concept ${c.id}`)]);
 }
 
 export const approvedOf = (body) => list(body?.landingConcepts)
@@ -55,8 +58,7 @@ function conceptText(c, n) {
       plain(c.heroTreatment)}`, ''].join('\n');
 }
 
-const BAD = [[/\bAI\b/, 'the word "AI"'],
-  [/certif|complian|regulator|accredit/i, 'a compliance claim']];
+const BAD = [[/certif|complian|regulator|accredit/i, 'a compliance claim']];
 
 /** The markdown of the written concepts, or throws with the reasons. */
 export function renderConceptsWritten(record, client = 'our site') {

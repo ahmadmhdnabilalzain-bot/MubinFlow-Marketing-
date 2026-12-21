@@ -225,7 +225,9 @@ export function conceptShared(kept, extra, review, brand, screens,
     + 'Write `theIdea` (what holds the five together and what the five '
     + 'are not), `business`, `lessonsShown` (empty if none) and nothing '
     + 'else: the site-wide sections come after the owner chooses. Our '
-    + 'own page copy never uses the word "AI".';
+    + 'own page copy leads with "smart"; the word "AI" appears only in a '
+    + 'sentence that says a product integrates with AI tools, and never '
+    + 'in a headline, `centralIdea`, `message` or `leadBelief` (4yb).';
 }
 
 const REVIEW_TASK = 'You are the creative director. Review the website '

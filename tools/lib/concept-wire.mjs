@@ -6,6 +6,7 @@
 // directions instead and there is no edit pass. Every model call goes
 // through `deps.ask` and the usage gateway; nothing here reads a file
 // but the flag.
+import { aiOffences } from './ai-word.mjs';
 import fs from 'node:fs';
 import { createTask, CREATE_SYSTEM } from './create-pass.mjs';
 import { editTask, EDIT_SYSTEM, ideaKept } from './edit-pass.mjs';
@@ -42,7 +43,8 @@ const CLAIM = new RegExp('\\b(certified|accredited|fully compliant|'
 const text = (v) => (typeof v === 'string' ? v : JSON.stringify(v ?? ''));
 
 /** The checks of the hard rules, after the making (code): every field
- * there, no word "AI", no claim of compliance, no two equal headlines. */
+ * there, no "AI" outside its context (4yb), no claim of compliance,
+ * no two equal headlines. */
 export function directionFaults(dirs, n = 5) {
   const out = [];
   if (list(dirs).length !== n) out.push(`${n} directions are needed, `
@@ -55,7 +57,9 @@ export function directionFaults(dirs, n = 5) {
       }
     }
     const all = JSON.stringify(d);
-    if (/\bAI\b/.test(all)) out.push(`direction ${i + 1}: uses "AI"`);
+    out.push(...aiOffences(d).map((o) => `direction ${i + 1}: uses "AI" `
+      + `in ${o.field} (${o.kind === 'emphasis' ? 'never the emphasis'
+        : 'only where a product integrates with AI tools'}, 4yb)`));
     if (CLAIM.test(all)) out.push(`direction ${i + 1}: claims compliance`);
     const h = text(d?.headline).toLowerCase().trim();
     if (seen.has(h)) out.push(`direction ${i + 1}: headline repeats`);

@@ -28,9 +28,9 @@ test('a concept with no sector pattern cannot be written up', () => {
   assert.throws(() => renderConceptsWritten(b), /cannot write up/);
 });
 
-test('the word AI and a compliance claim are refused', () => {
+test('AI in a headline and a compliance claim are refused', () => {
   const b = { landingConcepts: [concept('c1', { headline: 'AI first' })] };
-  assert.throws(() => renderConceptsWritten(b), /"AI"/);
+  assert.throws(() => renderConceptsWritten(b), /AI is never the headline/);
   const c = { landingConcepts: [concept('c1', { centralIdea:
     'Certified by a regulator.' })] };
   assert.throws(() => renderConceptsWritten(c), /compliance claim/);

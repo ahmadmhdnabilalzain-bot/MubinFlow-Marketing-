@@ -1850,3 +1850,26 @@ LEDGER.md (`node tools/pool.mjs read LEDGER.md`).
   retrying: a gate fault sends back only the faulty sentence or field for
   repair, and a refused run keeps every part that passed and reruns only the
   failed part. A blind rerun of a whole step is refused.
+- 4xy: "let's wrap up the work here. I want to switch to my other account, save
+  a checkpoint here, do a proper handover, full one, make sure even the chat is
+  included in the repo somewhere so that the...
+- 4xz: one Fable sub-session runs unit W-CONVERGE (docs/briefs/w-converge.md):
+  every gated step shows its agent the gates as data and offers a pre-submit
+  check on the same gate code, so a step passes in one submission. This is the
+  owner's own exception to 4ge for this unit; other workers stay Sonnet or
+  Haiku.
+- 4ya: the mubinflow.ae site shows only the live products, MubinFlow - Insurance
+  Brokers and MubinFlow - Marketing. The six coming-soon products are removed
+  from every page, concept and picture; no roadmap or "coming soon" mark is
+  shown.
+- 4yb: brief version 9 carries this brand definition, the Vision section (an
+  aim, never a claim of fact), the two actions, the AI wording (smart first, AI
+  only in context and never the emphasis; replaces Amendment 10) and the rival
+  set (large multi-solution software companies, Odoo named by the owner) for the
+  creative director's sector study; rivals are never...
+- 4yc: a website client's concepts stay on their page in the client app, where
+  they select one when ready, within the day; there is no 5-minute change lock
+  after the pick, and the build starts the moment they select (4xm). Replaces
+  4rn's change window for website orders.
+- 4yd: a Fable session diagnoses and writes the specification only; a Sonnet or
+  Haiku worker applies every fix. Narrows 4xz.

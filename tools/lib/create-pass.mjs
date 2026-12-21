@@ -13,7 +13,8 @@ export const CREATE_SYSTEM = 'You are a creative director of the first '
 /** The only hard rules of the creative task (LEDGER 4qo). */
 export const HARD_RULES = [
   'Every fact you state is true: use only what the brief and study give.',
-  'Never use the word "AI" in any copy.',
+  'Say "smart", not "AI"; "AI" only where a sentence says a product '
+    + 'integrates with AI tools, never in a headline or as the emphasis.',
   'Never claim compliance, certification or regulator acceptance.',
 ];
 

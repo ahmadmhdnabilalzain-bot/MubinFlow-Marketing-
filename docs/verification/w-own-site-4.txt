@@ -1,0 +1,68 @@
+W-OWN-SITE-4 report (worker, branch claude/w-own-site-3)
+
+PART 1: the concept step's missing list (am-39)
+- Root cause: the gate checks order.sectorPatterns.names (4xt), but the
+  maker's task said "one of the order's list" and never printed it.
+- Fix: tools/lib/order-context.mjs patternLine puts the list in the shared
+  order context (maker, reviewer, wire read the same text).
+- Tests: tools/gate-lists-fed.test.mjs (3 of 4 failed before, 4 pass).
+  Entry am-39 in org/mistakes-of-agents.json (registry test 9/9).
+- Also: concept-gates.test.mjs test 4 was a stale fixture (2 maker
+  sessions; a refused make now runs start + 3 gate revisions): fixed.
+- Reranker installed; retrieval-rerank 15/15.
+- No `--resume` flag exists for make; make already carries on the stored
+  document. MF_JOBS_ROOT must be `jobs` (jobDir adds /internal/<job>).
+- Renderer for the written concepts: tools/render-concepts-written.mjs
+  (+ lib, test 4/4); a pattern id shows in plain words.
+- Live run: not run by this worker (auto mode blocked it; the lead ran it).
+  Spend of the call I killed (one held "pending" line, 2026-12-21 20:36
+  +04:00 in spend/2026-12-21.jsonl) is not settled by this worker.
+
+PART 2: LEDGER 4ya (live products only)
+- Amendment 11 recorded through the flow: `visual-flow.mjs amend` with the
+  owner's words verbatim ("i have an idea. lets remove all coming soon
+  products and keep only the live ones"), by "MubinFlow owner", 7 changes:
+  six product removals + brand guidelines change. suiteRecordOf now gives
+  live [Insurance Brokers, Marketing], next [], coming [].
+- Gates: all read the suite record already (concept-facts, brief-coverage,
+  whole-offer), so a two-product brief passes with no change. New gate
+  tools/lib/live-only.mjs (liveOnlyGate in concept-gates): on a live-only
+  record no concept carries a roadmap, coming-soon, or "+N more" line. The
+  maker is told (orderContext LIVE_ONLY_LINE). Tests:
+  tools/suite-two-live.test.mjs 8 tests, both cases (8 products with 6
+  coming; 2 live only), plus a refusal of a coming product on a 2 brief.
+- Generated: skills/document-shapes/website-concept.json (npm run gen:
+  adds angle/sectorPattern from the contract; was out of date).
+- NOT DONE (paid): brief v9. The signed brief body still lists the six:
+  snapshot.serviceLines (6 x "coming soon"), offerAndSalesProcess.heroStock
+  [2], brandAndAssets.forbiddenClaims[6], strategicPriorities[4],
+  constraintsAndPermits.claimsRestrictions[3]. The brief is made by the
+  client-onboarding agent and signed by the account manager, both paid:
+    MF_JOBS_ROOT=jobs node --import tsx tools/visual-flow.mjs make \
+      jobs/mubinflow-ae-site/order.json client-brief \
+      --job-number INT-mubinflow-ae-site
+    then: ... signoff jobs/mubinflow-ae-site/order.json client-brief ...
+  (command shape from the flow; not run). The amendment already makes the
+  suite record, council and gates see two products; the brief remake
+  removes the contradicting text.
+- Remake prepared, FREE steps only: council --preflight (worst case USD
+  10.30: opus creative-director 5.39, sonnet 2.00, sonnet-web 2.00, slips
+  0.91 - note an Opus seat vs the no-Opus rule 4ge) and council --rehearse
+  (REHEARSAL PASSED, USD 0; stamp in lab/w-site-mubinflow/council13).
+  The amendment makes the council stale, so it runs again (councilAgain).
+  Paid command (not run):
+    MF_JOBS_ROOT=jobs node --import tsx tools/visual-flow.mjs council \
+      jobs/mubinflow-ae-site/order.json --job-number INT-mubinflow-ae-site \
+      --run-dir lab/w-site-mubinflow/council13 \
+      --out lab/w-site-mubinflow/council13/council-run.json
+  then website-concept make as in part 1.
+
+CHECKS
+- node --test tools/*.test.mjs: 6505 tests, 6447 pass, 46 fail. None is
+  mine: media tools (ffmpeg, Lottie, music, reel) missing here; the pool
+  and register checks (8) fail the same on the base commit; "4rb: the
+  real concept set of the mubinflow.ae order is refused" reads the stored
+  docs/website-concept.json (the lead's state).
+- node tools/check-lines.mjs: ok.
+OPEN: brief v9 (paid); council + concepts remake (paid, after W-CONVERGE);
+the held spend line; the 8 pool/register failures and 4rb on the base.

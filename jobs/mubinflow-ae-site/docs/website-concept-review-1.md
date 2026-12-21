@@ -1,178 +1,108 @@
 VERDICT: changes-asked
 
-The council stands, and no re-sit is asked. Every point below is a field
-the maker can correct while keeping the council's idea.
+The five approved concepts are whole page designs. Each has its own big idea,
+story, structure and visual world:
 
-## What holds in all five
+- council-1 is a machined mechanism in full-bleed sections.
+- council-2 is a line of light down a timeline on paper.
+- council-3 is a still-life grid index.
+- council-4 is a pinned product tour on glass panes.
+- council-5 is a split screen with a pinned globe.
 
-- Product names and statuses match the suite record. MubinFlow - Insurance
-  Brokers and MubinFlow - Marketing are marked Live, and the six others are
-  marked Coming soon with their exact names.
-- The actions are right. "Book a MubinFlow - Insurance Brokers demo" goes to
-  Contact with the product chosen. "Start MubinFlow - Marketing" opens the
-  client app, as Amendment 5 sets.
-- The footer lines are word for word, with no TRN.
-- No line says AI, CRM or ERP. No line narrows the audience, and there are
-  no prices or promised results.
-- Each text colour is named on its ground and meets AA. Yellow sits on the
-  action alone, and nothing is pure white or pure black.
-- Each concept uses a different real screen: client-claims,
-  company-overview, client-home, company-medical and client-cover.
+All five name the eight products with their true status, as the suite record
+gives them. All five place the six coming-soon products on the first screen,
+and in each one every card opens its own page. Both actions name their
+product. Start MubinFlow - Marketing opens the client app (Amendment 5). Book
+a MubinFlow - Insurance Brokers demo goes to Contact with the product chosen.
+Each footer holds the lines exactly as given.
 
-## Faults common to all five approved concepts
+The council stands. No re-sit is asked. The maker can correct every point
+below in the field named.
 
-1. **The six coming-soon products are a count on the first screen, not
-   names.** Field: `layout` proof row, `heroTreatment` note 3 and
-   `pagePicture` rows 6 and 7.
-   - Today the first screen shows "+6 coming soon" and "Six sector systems
-     on the way".
-   - That leaves each coming-soon product off the first screen (4xr; lesson
-     am-13).
-   - Correction: name all six with their exact suite names and Coming soon,
-     either in the proof row or as note 3.
+## council-1, The Mechanism
 
-2. **The coming-soon cards cannot be reached.** Field: `suite.how` and the
-   suite-row line in `layout`.
-   - Today each card reads "no link, button, description or hover". That
-     breaks Amendments 4 and 6. The Products page holds seven tailored
-     products, each with its own professionally written page, and each page
-     leads to Contact with the product preselected.
-   - Correction: each of the seven tailored cards links to its own product
-     page.
-   - The six keep their Coming soon mark on the card and on the page, so
-     none reads as live.
-   - The Marketing card keeps its own treatment.
+1. heroTreatment, motion and pagePicture rows 2 and 8 break 4xt. The
+   interlocking machined rings, with "ring drives ring", read as a gear
+   train. That borrows the factory floor, which is the world of one of the
+   eight products. Make the rings smooth with no teeth, joined on one shaft.
+   Show the drive as light passing along the shaft and rims, not as meshing
+   metal.
+2. The layout puts all eight names above the fold twice: once in the proof
+   rows ("Coming soon, 1" to "3") and again in the ring labels. That gives
+   more than three focal points and breaks editorial restraint (review
+   bar). Keep one of the two, for example the ring labels, and the six stay
+   on the first screen.
+3. The ring labels in the layout and type fields sit as live text on curved
+   rims. On the Arabic page, text set on a curve breaks the letter joins
+   (bilingual RTL rules). Set each label flat beside its ring, in both
+   languages.
 
-3. **Five first screens share one structure, against 4rf.** Field:
-   `layout`.
-   - All five run the same row order: eyebrow, headline, lead, two buttons,
-     proof, centrepiece, the Insurance Brokers screen chapter, the Marketing
-     chapter, the suite row, the closing band and the footer.
-   - All five carry the same three-note device, and notes 2 and 3 read the
-     same in every concept.
-   - Council-1, council-4 and council-5 all set the headline upper start
-     with the object on the end half.
-   - The `distinct.structure` labels promise five different structures, but
-     the layouts do not act them out. Each layout must carry its own:
-     - Council-1, full-bleed sections. Each chapter is a full-bleed section
-       that the arbor drives into the next.
-     - Council-2, timeline. The thread is the page's spine, and the
-       sections are stations on it.
-     - Council-3, grid-index. The eight objects form the index grid of the
-       page itself.
-     - Council-4, product tour. Pinned beats, one per party.
-     - Council-5, split screen. The globe stays pinned on one side while the
-       sector chapters scroll on the other.
-   - The notes must also differ in wording and placement per world.
+## council-2, The Line
 
-4. **The Marketing picture has no named subject.** Field:
-   `productAndWork` and `pagePicture` row 9.
-   - In four concepts it is "blank finished pieces", and in council-4 and
-     council-5 it is "finished work, no text". That breaks 4og: the picture
-     must show what MubinFlow - Marketing makes.
-   - The brief's own words give the subject: marketing and operations in
-     one place, with every piece approved by the client and what was done
-     shown.
-   - Name the subject in each concept's own visual world.
+4. The message breaks 4xr. "The quote, the payment, the payslip" are
+   features of MubinFlow - Insurance Brokers (quote links, payroll), here
+   credited to all eight. Replace them with stages every sector shares under
+   Amendment 9, for example "the first enquiry, every task and approval
+   between, and the report". Then recount the lead in the layout line.
+5. The layout and lookAndFeel set stations "in EN and AR, one size", which
+   puts Arabic on the English page. That breaks locale-paths and mixed-copy,
+   and 4qg in the picture. Set each station in the language of its own page.
+   S5 then rests on the Arabic page drawn right to left, as the motion field
+   already says.
+6. In palette and layout, the primary action is a dark fill on the first
+   screen but yellow in the closing band. One action then has two looks
+   (ui-bans-3 item 188). Give the primary one style everywhere: #10151C on
+   #F7C948 in both places, or dark in both.
+7. Layout, station 3, says "the six open their own product page". All eight
+   open their own page: Marketing has its own page (Amendment 6). Change the
+   line to say every name opens its page.
 
-## Council-1, The Movement
+## council-3, One Standard
 
-5. **The hero borrows a metaphor from watchmaking (4xt).** Fields:
-   `heroTreatment`, `lookAndFeel`, `motion` and `pagePicture` row 7.
-   - A watch movement with jewel bearings and complications reads as a
-     watch house.
-   - Keep the council's idea: one part turns and every part turns. Word the
-     `centralIdea` as "a precision mechanism".
-   - Render it as a machined graphite and sapphire core of eight
-     interlocking rings, each carrying its product name in live text.
-   - Remove the watch cues: no jewels, no balance wheel, no dial.
+8. heroTreatment and pagePicture row 7 light all eight objects with one key
+   light, at equal strength. The six coming-soon sectors then read as live
+   (business read, item 7). Bring back the direction's split: the policy
+   folio and the proof print lit warm for the two live systems, and the six
+   others in the slab's shade. The live-text status stays beside each one.
 
-## Council-2, The Thread
+## council-4, One Record
 
-6. **The hero borrows a metaphor from weaving (4xt).** Fields:
-   `heroTreatment` and `pagePicture` row 7.
-   - A glass loom with warp strands reads as textile.
-   - Keep the unbroken line. Render eight glass sector columns, each named
-     in live text, with one line of light through all eight. Drop the words
-     loom, warp and woven.
+9. heroTreatment, screenIds, productAndWork and pagePicture row 7 describe
+   three panes, but only the front pane carries a screen. The two back panes
+   are blank glass. They read as placeholders, which the brief refuses, and
+   they break the idea that each party sees its own view. Composite
+   client-home on the customer pane and broker-home on the brokerage pane.
+   Add both to screenIds and tag each "Example: demo with fictional data".
+10. lookAndFeel describes graphite and a header band, but not the hero's
+    material. The correction says it matches the hero. Write the sapphire
+    glass panes into it: a specular top edge, at most three elevations, and
+    one cool key light.
 
-7. **The lead repeats the headline.** Field: `message`.
-   - "From the first enquiry to the final report" restates the heading.
-     That is a slop tell, and it also drops who the system is for.
-   - Rewrite the lead to say what the all-in-one system covers. Name UAE
-     companies of every size.
+## council-5, Built in Dubai
 
-8. **The lead's word count is stale.** Field: `layout`, lead row. It says
-   28 words, but the corrected lead has 23. Match the count to the final
-   lead.
+11. heroTreatment, pagePicture row 2 and motion break 4xt and the Gulf
+    clichés list. Eight arcs flying out of Dubai read as an airline route
+    map. An arc that lands on an emirate also implies a presence there that
+    the brief does not state. Draw the arcs rising from Dubai to the label
+    ring, ending in open air above the relief, never on an emirate.
+12. leadBelief and Chapter 1 rest the idea on the licence and the maker.
+    Those are proof and honesty lines, which the ambition standard runs as
+    checks after writing, never as the creative brief. Rewrite leadBelief
+    from the ambition: a Dubai technology company building a complete system
+    for every sector of the country. Keep the licence as the proof line and
+    in the footer.
+13. The headline "Built in Dubai for UAE companies." states origin, not the
+    leader position the brief asks for (4rb, 4qn). Rewrite it to carry
+    scale, for example "Every UAE sector, built from Dubai." Keep it under
+    eight words, and keep the eyebrow from repeating it.
 
-## Council-3, One Standard
+## Across the five
 
-9. **The first screen shows no software, against S1 and field 6.** Field:
-   `heroTreatment` and `pagePicture` row 7.
-   - Every object on the slab is a craft object. A visitor reads "trades",
-     not "technology company", until the second chapter.
-   - Correction: bring the client-home screen onto the slab, composited
-     afterwards. Tag it "Live · MubinFlow - Insurance Brokers" and "Example:
-     demo with fictional data".
-   - Give each object its product name as live text beside it.
-
-10. **The lead's word count is stale.** Field: `layout`, lead row. It says
-    26 words, but the corrected lead has about 30. Match the count.
-
-## Council-4, One Record
-
-11. **One product's feature is credited to the whole family (4xr).**
-    Fields: `headline`, `message` and `centralIdea`.
-    - "Your team and clients on one record" and "Each MubinFlow system is
-      built this way" credit the three-party view to all eight. Customer
-      app plus corporate portal plus brokerage is a MubinFlow - Insurance
-      Brokers feature in the brochure. No source gives it to the other
-      seven.
-    - Correction: the headline speaks for the family, for example "Your
-      whole company on one record."
-    - The message names the three views as MubinFlow - Insurance Brokers'
-      proof.
-    - The family claim stays within Amendment 9: every part of a company's
-      work, with workflow and reporting on one record.
-
-12. **The header leaves out Marketing.** Field: `layout` row 1 and
-    `pagePicture` row 1.
-    - The header reads "Products, About, Contact". Amendment 6 gives
-      MubinFlow - Marketing its own page, and the other four headers carry
-      it.
-    - Add Marketing to the header.
-
-13. **The paper header band breaks the graphite page.** Field:
-    `lookAndFeel` and `layout` row 1.
-    - The light #F4F6F8 band at the top of a graphite page is a jarring
-      light-to-dark seam (ui-bans-3, item 187).
-    - Correction: either state how the band joins the page (a 0.5 px
-      hairline and a framed edge), or set the paper wordmark on the
-      graphite ground as the other dark concepts do.
-
-## Council-5, Built in Dubai
-
-14. **The headline states origin, not the vision (4rb, 4qn).** Field:
-    `headline`.
-    - "Built in Dubai for UAE companies." is a locator line. The
-      council's idea is a national platform with a system for each sector
-      of the economy.
-    - The headline must carry that, for example "A system for every sector
-      of the UAE."
-    - Keep Dubai in the eyebrow and in the proof.
-
-15. **The lead repeats itself.** Field: `message`.
-    - It names the UAE twice ("UAE economy ... across the UAE"), and the
-      headline already names it. Say it once.
-
-16. **The lead's word count is stale.** Field: `layout`, lead row. It says
-    29 words, but the corrected lead has 26. Match the count.
-
-## Rejected concepts
-
-Council-6, cd-register and cd-switchboard keep their reasons. No change is
-asked of them.
+14. None of the five carries the Amendment 9 line that each system connects
+    with smart tools. It is a strategic priority in the signed brief (4xs).
+    Add it to the chapter that states what an all-in-one system covers, in
+    each concept's layout, with the word "smart". A product page may say AI
+    where it states AI-tool integration (Amendment 10).
 
 ---
 
@@ -180,5 +110,5 @@ Files sent (2):
 - skills/creative-director/SKILL.md
 - jobs/mubinflow-ae-site/docs/business-read.md
 Model: claude-opus-5-5
-Tokens: 226954 in, 14347 out, 0 thinking
-Cost: USD 0.9961
+Tokens: 228927 in, 13576 out, 0 thinking
+Cost: USD 0.8147
