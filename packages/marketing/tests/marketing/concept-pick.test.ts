@@ -3,7 +3,8 @@
 // kind joins by registering, with no edit to the picker.
 import { afterEach, beforeEach, describe, expect, it } from "vitest";
 import {
-  askGuide, askOf, askProblems, clearCatalogues, pickForConcept, picksText, registerCatalogue,
+  askGuide, askOf, askProblems, clearCatalogues, pickForConcept,
+  picksText, registerCatalogue,
   registeredKinds,
 } from "../../src/marketing/services/concept-pick";
 import { families, pick } from "../../../env-scenes/src/catalogue";
