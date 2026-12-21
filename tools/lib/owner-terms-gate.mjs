@@ -87,9 +87,7 @@ const AI = alt(['\\bAI\\b', '\\bA\\.I\\.', 'الذكاء الاصطناعي'], '
 const AI_OK = alt(['integrat', 'connect', 'plug', 'تكامل|يتكامل|ربط']);
 
 const TRANSLIT = /م[ُ]?[بو]?[يو]ن[\s\u200c\u200d-]*ف?لو|موبين|ميوبن/;
-// The maker credit of a signed footer names the company, not a product:
-// "MubinFlow is made by ..." alone may carry the brand by itself.
-const BRAND = /mubin\s*flow(?![\w@/-]|\.[a-z]| is made by )/gi;
+const BRAND = /mubin\s*flow(?![\w@/-]|\.[a-z])/gi;
 
 /** Every pattern of the gate, as source and flags: the one source of the
  * TypeScript copy (tools/gen-owner-terms.mjs writes it). */
