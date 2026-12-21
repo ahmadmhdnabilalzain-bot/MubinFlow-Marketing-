@@ -48,8 +48,10 @@ test('a revision that still rewrites an unlisted council field is '
   + 'refused and nothing is filed', async () => {
   const w = await prepare('council-rule-2');
   const seen = [];
-  const input = versioned(w, await keptOf(), [rewrite, rewrite]);
-  const r = await make(w, {}, inOrder(spy(seen, input), spy(seen, input)),
+  const input = versioned(w, await keptOf(), [rewrite, rewrite, rewrite,
+    rewrite]);
+  const r = await make(w, {}, inOrder(spy(seen, input), spy(seen, input),
+    spy(seen, input), spy(seen, input)),
     scriptedAsk(['approved']).ask);
   assert.equal(r.code, 1);
   assert.match(r.out, /differs from the council's|gate revision/);

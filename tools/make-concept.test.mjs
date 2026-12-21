@@ -224,8 +224,8 @@ test('no council run, no concept', async () => {
   write(w.file, { ...read(w.file), councilRun: saved });
 });
 
-test('a document that changes a council concept is revised once, then '
-  + 'refused; nothing is filed', async () => {
+test('a document that changes a council concept is revised three times, '
+  + 'then refused; nothing is filed', async () => {
   const w = await prepare('twist');
   const kept = await keptOf();
   const twist = (b) => {
@@ -236,7 +236,7 @@ test('a document that changes a council concept is revised once, then '
   const { ask, seen } = scriptedAsk();
   const again = versioned(good(w, kept, twist));
   const r = await make(w, {}, inOrder(makerSession(again),
-    makerSession(again)), ask);
+    makerSession(again), makerSession(again), makerSession(again)), ask);
   assert.equal(r.code, 1, r.out);
   assert.match(r.out, /make-out-of-step: .*headline is not the council's/);
   assert.equal(read(w.file).records.filter((x) =>
