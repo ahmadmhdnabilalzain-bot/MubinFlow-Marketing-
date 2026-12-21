@@ -13,6 +13,7 @@ export const NOT_POOL_SERVICE = {
   "packages/media-gen/src/stt-scribe.ts": "the speech vendor's name",
   "packages/media-gen/src/stt-types.ts": "the speech vendor's name",
   "packages/media-gen/src/stt-gemini.ts": "the speech vendor's name",
+  "tools/lib/fal-scribe.mjs": "the speech vendor's name",
   "tools/cost-report.mjs": "a report row label",
   "packages/connect-google/src/ga4-report.ts": "a Google API name",
   "packages/connect-google/src/gsc-inspect.ts": "a Google API name",

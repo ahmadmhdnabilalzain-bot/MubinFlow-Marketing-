@@ -256,6 +256,14 @@
    ]
   },
   {
+   "why": "live-proof script, delivers nothing; its calls are the proof",
+   "files": [
+    "tools/social-3d-live.mjs",
+    "tools/social-film-live.mjs",
+    "tools/web-reach-bake-live.mjs"
+   ]
+  },
+  {
    "why": "proof script, delivers nothing",
    "files": [
     "packages/runner/scripts/proof.ts"

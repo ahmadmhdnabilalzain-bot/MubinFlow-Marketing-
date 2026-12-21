@@ -105,6 +105,10 @@ export const NOT_ON_AN_ORDER = [
   { file: 'tools/lib/social-people.mjs',
     why: 'the picture writer gets the prompt its caller built for one '
       + 'AI character; it is not given the order itself (4vy)' },
+  { file: 'tools/lib/social-genfilm-ports.mjs',
+    why: 'the film prompt writer is given the prompt its caller built '
+      + 'from the confirmed brief and the one character; the order is '
+      + 'only an id here, never the order itself (4vy)' },
   ...['cursors-beat', 'effects-beat', 'interface-beat', 'logo-beat',
     'mockup-beat', 'pack-beat', 'shaders-beat', 'templates-beat',
     'props-judge', 'scenes-judge', 'effects-imagery-judge'].map((n) => ({

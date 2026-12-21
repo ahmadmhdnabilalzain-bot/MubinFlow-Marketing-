@@ -31,6 +31,10 @@ const FONTS = [['plex', 'en', 400, 'IBMPlexSans-Regular', 1],
   ['plex-ar', 'ar', 700, 'IBMPlexSansArabic-Bold', 1.17]]
   .map(([id, lang, weight, f, scale]) => ({ id, lang, weight, scale,
     file: `../assets/fonts/${f}.woff2` }));
+/** The delivery gate (LEDGER 4ae) wants motion blur and a camera move
+ * with a focus and an aperture: a slow push, nothing the writer sets. */
+const DRIFT = { zoom: 1.05, dx: 0, dy: 0, travel: 0.9, ease: 'sineInOut',
+  focus: 1.8, aperture: 8 };
 /** The id the plate picture has among a composition's sources. */
 export const PLATE = 'plate';
 
@@ -58,7 +62,9 @@ export function buildComposition(motion, plateFile, frames = CANVAS.frames,
       component: motion.component, from: 0, to: last, layer: 3,
       props }]), ...x.clips] }], cues: [],
     ...(two ? { joins: [two.join] } : {}),
-    ...(x.finish.length ? { finish: x.finish } : {}) };
+    ...(x.finish.length ? { finish: x.finish } : {}),
+    camera: { moves: [{ id: 'drift', kind: 'push', from: 0, to: last,
+      props: DRIFT }] }, render: { blurSamples: 4, shutter: 0.5 } };
 }
 
 /** The reasons, in words, a motion cannot be rendered; [] when it can.

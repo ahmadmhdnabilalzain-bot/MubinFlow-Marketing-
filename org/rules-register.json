@@ -26916,6 +26916,171 @@
    "kinds": "social-content social-campaigns ugc-photo-video"
   },
   {
+   "id": "L-4vz",
+   "source": {
+    "ledger": "4vz",
+    "file": "LEDGER.md"
+   },
+   "words": [
+    "\"We dont do 4k at the moment. That might be done after a ",
+    "month or so.\""
+   ],
+   "applies": [
+    "process"
+   ],
+   "check": "review",
+   "reasonKey": "open",
+   "reason": [
+    "no code check fails on a breach yet (ledger map: partial). ",
+    "drop 4K from the export question and refuse 4K bakes"
+   ],
+   "also": [
+    "tools/ledger-map.test.mjs"
+   ],
+   "kinds": "all"
+  },
+  {
+   "id": "L-4wa",
+   "source": {
+    "ledger": "4wa",
+    "file": "LEDGER.md"
+   },
+   "words": [
+    "\"Dont spend more time on arabic. We will launch with the ",
+    "current existing level we reached and do upgrade on weekly ",
+    "basis. So it should hold the launch.\""
+   ],
+   "applies": [
+    "arabic"
+   ],
+   "check": "code",
+   "evidence": [
+    "tools/arabic-bypass.test.mjs"
+   ],
+   "kinds": "all"
+  },
+  {
+   "id": "L-4wb",
+   "source": {
+    "ledger": "4wb",
+    "file": "LEDGER.md"
+   },
+   "words": [
+    "\"The same applies for 4k. So its not a launch blocker and ",
+    "it stays for later.\""
+   ],
+   "applies": [
+    "logo"
+   ],
+   "check": "review",
+   "reasonKey": "open",
+   "reason": [
+    "no code check fails on a breach yet (ledger map: partial). ",
+    "a 4wb self-serve exception kind in rival-gaps, logo rows ",
+    "moved"
+   ],
+   "also": [
+    "tools/ledger-map.test.mjs"
+   ],
+   "kinds": "logo-and-identity"
+  },
+  {
+   "id": "L-4wc",
+   "source": {
+    "ledger": "4wc",
+    "file": "LEDGER.md"
+   },
+   "words": [
+    "\"For ugc and photo video sign up, we will have it in the ",
+    "launch. Its just a sign up, not a big deal. However ",
+    "clients cant use the service\""
+   ],
+   "applies": [
+    "picture",
+    "flow"
+   ],
+   "check": "review",
+   "reasonKey": "open",
+   "reason": [
+    "no code check fails on a breach yet (ledger map: partial). ",
+    "talent sign-up pages; client ordering of UGC and shoots ",
+    "off"
+   ],
+   "also": [
+    "tools/ledger-map.test.mjs"
+   ],
+   "kinds": "social-content social-campaigns ugc-photo-video"
+  },
+  {
+   "id": "L-4wd",
+   "source": {
+    "ledger": "4wd",
+    "file": "LEDGER.md"
+   },
+   "words": [
+    "\"There isnt edit any time in app feature. Note studio ",
+    "brief and meetings. Exclude them\""
+   ],
+   "applies": [
+    "logo",
+    "flow"
+   ],
+   "check": "review",
+   "reasonKey": "open",
+   "reason": [
+    "no code check fails on a breach yet (ledger map: partial). ",
+    "4wd exception kinds app-edits and studio-meetings; logo ",
+    "rows"
+   ],
+   "also": [
+    "tools/ledger-map.test.mjs"
+   ],
+   "kinds": "logo-and-identity"
+  },
+  {
+   "id": "L-4we",
+   "source": {
+    "ledger": "4we",
+    "file": "LEDGER.md"
+   },
+   "words": [
+    "\"Yes move the dates of 4k after launch\""
+   ],
+   "applies": [
+    "process"
+   ],
+   "check": "n/a",
+   "reasonKey": "fact",
+   "reason": [
+    "fact (ledger map): the 4vz debt date in ",
+    "org/ledger-debt.json"
+   ],
+   "kinds": "all"
+  },
+  {
+   "id": "L-4wf",
+   "source": {
+    "ledger": "4wf",
+    "file": "LEDGER.md"
+   },
+   "words": [
+    "\"Yea clients cant select 4k\""
+   ],
+   "applies": [
+    "process"
+   ],
+   "check": "review",
+   "reasonKey": "open",
+   "reason": [
+    "no code check fails on a breach yet (ledger map: partial). ",
+    "no 4K in the export question; a 4K ask is made at 1920"
+   ],
+   "also": [
+    "tools/ledger-map.test.mjs"
+   ],
+   "kinds": "all"
+  },
+  {
    "id": "am-1",
    "source": {
     "ledger": "4pt",

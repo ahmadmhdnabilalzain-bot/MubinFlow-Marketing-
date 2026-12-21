@@ -322,6 +322,16 @@
    "why": "ffmpeg poster still of a baked clip; no model call"
   },
   {
+   "path": "tools/lib/web-bake-gen.mjs",
+   "status": "not-claude",
+   "why": "cuts a poster frame for the page; no model is shown it"
+  },
+  {
+   "path": "tools/live/web-reach-bake/proof.mjs",
+   "status": "not-claude",
+   "why": "hashes frames to prove a clip moves; no model call"
+  },
+  {
    "path": "tools/props-3d.mjs",
    "status": "not-claude",
    "why": "ffmpeg or pixel work; no model call"
@@ -330,6 +340,11 @@
    "path": "tools/shaders-beat.mjs",
    "status": "notes",
    "why": "rival film goes to the judge as its note"
+  },
+  {
+   "path": "tools/social-3d-live.mjs",
+   "status": "not-claude",
+   "why": "makes a stand-in plate frame with ffmpeg; no model call"
   },
   {
    "path": "tools/social-video-live.mjs",

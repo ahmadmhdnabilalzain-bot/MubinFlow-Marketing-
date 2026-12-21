@@ -156,6 +156,8 @@ export const RULES = [
   // the night merges (FIX-INTEG-1): ads, site kits, the Arabic tools
   // FIX-GREEN-2: sample and test cases, and one generated catalogue
   S('tools/lib/social-film-cases.mjs', 'test cases for the film checks'),
+  S('tools/lib/social-motion-steps-cases.mjs',
+    'test cases for the motion steps; a word to write on'),
   S('tools/live/web-blocks/fixtures.mjs', 'fixtures of a live run'),
   S('tools/seat-sees-social-live.mjs', 'made-up client in a live run'),
   S('org/web-blocks.json',

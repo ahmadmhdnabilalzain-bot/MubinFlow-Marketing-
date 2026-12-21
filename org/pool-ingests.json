@@ -4702,6 +4702,38 @@
     "social-content",
     "social-campaigns"
    ]
+  },
+  {
+   "file": "skills/social-media-manager/SKILL.md",
+   "sha": "8d1dba93e4935e82",
+   "service": "social-content",
+   "segment": "order-steps",
+   "date": "2026-12-21",
+   "before": {
+    "1": 0,
+    "2": 0,
+    "3": 0,
+    "4": 0,
+    "5": 0,
+    "6": 0,
+    "7": 0,
+    "8": 0,
+    "10": 0
+   },
+   "after": {
+    "1": 0,
+    "2": 0,
+    "3": 0,
+    "4": 0,
+    "5": 0,
+    "6": 0,
+    "7": 0,
+    "8": 0,
+    "10": 0
+   },
+   "prefixChanged": [
+    "social-content"
+   ]
   }
  ]
 }

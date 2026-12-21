@@ -1660,3 +1660,22 @@ LEDGER.md (`node tools/pool.mjs read LEDGER.md`).
   and tools, build each one we lack, prove it with a built output and a test;
   judging comes only after all of that is merged and green. "Reels exist on both
   sides" closes nothing.
+- 4vz: no 4K output is offered or made now; video exports top out at 1920 wide.
+  The 4K export built overnight (cap-bake-exports) stays in code, switched off
+  for clients until the owner turns it on.
+- 4wa: no more gate runs before the launch beyond the batch already paid for;
+  groups that passed are gated, every other group shows English (the gate is
+  unchanged, so no unchecked Arabic reaches a client). Arabic upgrades run
+  weekly.
+- 4wb: 4K (4vz) does not block the launch. Self-serve logo generators (pick
+  styles, see many logos, edit in a browser editor, unlimited changes) are not a
+  service we sell: those rival rows are an exception, not a gap.
+- 4wc: the launch app has the talent sign-up for UGC creators (4ga, 4gb) and for
+  photographers and videographers (4gc); talent can register. Clients cannot
+  order UGC, influencer or shoot work until enough talent is registered (4so).
+- 4wd: we offer no edit-any-time-in-an-app feature and no studio brief or
+  meetings; those rival rows are an exception, not a gap.
+- 4we: the 4K debt (4vz) is due 2027-01-21, after the launch.
+- 4wf: from the launch no client can choose a 4K export; the export question
+  names no 4K and an answer asking for 4K gets 1920 wide, said so to the client.
+  Building 4K for clients stays after the launch (4we).

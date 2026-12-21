@@ -166,15 +166,11 @@ export async function genFilmPorts(o) {
      * the words read back by Scribe on fal. A measure, not a verdict
      * on how it sounds. */
     async voiceCheck({ bytes, text, language, seconds: secs }) {
-      const { scribeRun } = await import('./fal-scribe.mjs');
+      const { scribeRun, scribeTranscript } = await import(
+        './fal-scribe.mjs');
       const { readScribe } = await import('./motion-voice.mjs');
-      const transcribe = async (a) => {
-        const j = readScribe(await metered('social-film-takecheck',
-          () => scribeRun(a.bytes)));
-        return { ok: true, cost: 0, costBasis: 'usage', transcript: {
-          service: 'scribe', model: 'scribe-v2', language: j.language,
-          words: j.words, durationSeconds: j.seconds ?? 0 } };
-      };
+      const transcribe = async (a) => scribeTranscript(readScribe(
+        await metered('social-film-takecheck', () => scribeRun(a.bytes))));
       const words = text.split(/\s+/).length;
       const rep = await m.checkTake(bytes, { kind: 'voice',
         wantedSeconds: Math.max(1, words / 2.5), script: text,
