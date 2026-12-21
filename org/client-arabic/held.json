@@ -329,6 +329,86 @@
     "There is a short delay with {what}. We are on it and ",
     "expect to be back on track in {time}."
    ]
+  },
+  "timeline": {
+   "title": [
+    "Your order so far"
+   ],
+   "empty": [
+    "Each step of your order will appear here, with its date."
+   ],
+   "open": [
+    "Open"
+   ],
+   "order-placed": [
+    "Order placed"
+   ],
+   "paid": [
+    "Payment received"
+   ],
+   "brief-signed": [
+    "You approved your brief"
+   ],
+   "brief-amended": [
+    "Your brief was updated"
+   ],
+   "concepts-shown": [
+    "Your concepts are ready"
+   ],
+   "concepts-asked": [
+    "You asked for five new concepts"
+   ],
+   "concept-picked": [
+    "You picked your concept"
+   ],
+   "pictures-made": [
+    "Your pictures were made"
+   ],
+   "build-started": [
+    "We started building your website"
+   ],
+   "build-finished": [
+    "Your website was built"
+   ],
+   "ready-for-review": [
+    "Your website is ready for your review"
+   ],
+   "change-asked": [
+    "You asked for a change"
+   ],
+   "approved": [
+    "You approved your website"
+   ],
+   "delivered": [
+    "Your website files were delivered"
+   ],
+   "site-live": [
+    "Your website went live"
+   ],
+   "concepts-written": [
+    "Your concept ideas were written"
+   ],
+   "concept-chosen": [
+    "You chose {name}"
+   ],
+   "group-changes": [
+    "{n} changes, last on {date}"
+   ],
+   "group-times": [
+    "{n} times, last on {date}"
+   ],
+   "next": [
+    "Now and next"
+   ],
+   "now": [
+    "Now"
+   ],
+   "done": [
+    "Done"
+   ],
+   "show-all": [
+    "Show all"
+   ]
   }
  }
 }

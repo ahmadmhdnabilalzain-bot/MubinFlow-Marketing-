@@ -1,0 +1,4 @@
+filed: 2026-12-21
+cmd: node tools/build-pool.mjs --check
+knowledge pool is current
+exit: 0

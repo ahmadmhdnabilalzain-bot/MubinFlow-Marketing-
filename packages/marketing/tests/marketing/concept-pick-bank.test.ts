@@ -4,13 +4,19 @@
 import { afterEach, beforeEach, describe, expect, it } from "vitest";
 import {
   askGuide, clearCatalogues, pickForConcept, picksText, registerCatalogue,
+  type CatalogueSource, type PickQuery,
 } from "../../src/marketing/services/concept-pick";
 import {
   ELEMENT_CATALOGUE, elementFamilies, pickElements,
 } from "../../../ui-library/src/elements/catalogue";
+import type { KitMood } from "../../../ui-library/src/elements/kit";
 
-const ui = { kind: "ui-elements", families: elementFamilies,
-  pick: pickElements };
+const ui: CatalogueSource = { kind: "ui-elements",
+  families: elementFamilies,
+  pick: (q: PickQuery) => pickElements({
+    ...(q.family === undefined ? {} : { family: q.family }),
+    ...(q.mood === undefined ? {} : { mood: q.mood as KitMood }),
+  }) };
 const BANK = ["switches", "loader-looks", "word-motion", "card-looks",
   "button-looks", "surfaces", "fields", "timelines"];
 

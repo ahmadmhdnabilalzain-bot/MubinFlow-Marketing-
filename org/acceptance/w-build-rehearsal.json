@@ -1,0 +1,26 @@
+{
+  "unit": "W-BUILD-REHEARSAL",
+  "branch": "claude/w-build-rehearsal",
+  "sha": "38e4f144",
+  "date": "2026-12-21",
+  "ledger": [
+    "4xm",
+    "4xe",
+    "4yc",
+    "4mn",
+    "4qg"
+  ],
+  "checks": [
+    {
+      "cmd": "packages/worker-service: npx vitest run",
+      "output": "org/acceptance/runs/w-build-rehearsal-worker-service.txt"
+    }
+  ],
+  "live": "docs/verification/w-build-rehearsal.txt",
+  "visual": false,
+  "review": "W-REVIEW fixed 4 bugs; lead re-ran 24 tests and worker-service",
+  "gaps": [
+    "M6 and old-window client copy need a paid Arabic gate run"
+  ],
+  "status": "done"
+}

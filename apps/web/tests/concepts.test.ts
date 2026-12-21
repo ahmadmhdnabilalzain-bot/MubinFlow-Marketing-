@@ -136,43 +136,18 @@ describe("the pick", () => {
       x.step === "website-concept-pictures")).toMatchObject([
       { picked: "idea-3" }]);
   });
-  it("lets the client change it inside five minutes (LEDGER 4rn)",
+  it("has no change window: a second pick is refused at once (4yc)",
     async () => {
       const r = await pickConcept(w.owner, CLIENT, w.orderId,
         { concept: "idea-1", comments: "On second thought" });
-      expect(r.ok).toBe(true);
+      expect(r).toMatchObject({ ok: false, code: "locked" });
       const g = await w.kit.ports.store.get(CLIENT, "concept-pick", w.job);
       if (!g.ok) throw new Error("none");
-      expect(g.record).toMatchObject({ pick: "idea-1", changes: 1,
-        by: { role: "client" } });
-      expect(Date.parse(g.record.lockedAt)
-        - Date.parse(g.record.firstAt)).toBe(300_000);
+      expect(g.record).toMatchObject({ pick: "idea-3", changes: 0 });
+      expect(g.record.lockedAt).toBe(g.record.firstAt);
       const v = await conceptsOf(w.owner, CLIENT, w.orderId);
-      expect(v.ok && v.value.pick?.secondsLeft).toBeGreaterThan(290);
+      expect(v.ok && v.value.pick?.secondsLeft).toBe(0);
     });
-  it("accepts a change at 4:59 and refuses one at 5:01", async () => {
-    const back = async (ms: number) => {
-      const g = await w.kit.ports.store.get(CLIENT, "concept-pick", w.job);
-      if (!g.ok) throw new Error("none");
-      const first = new Date(Date.now() - ms).toISOString();
-      const r = await w.kit.ports.store.replace(CLIENT, "concept-pick",
-        { ...g.record, firstAt: first, lockedAt: new Date(Date.parse(
-          first) + 300_000).toISOString() }, g.version);
-      if (!r.ok) throw new Error(r.message);
-    };
-    await back(299_000);
-    expect((await pickConcept(w.owner, CLIENT, w.orderId,
-      { concept: "idea-4", comments: "" })).ok).toBe(true);
-    await back(301_000);
-    const late = await pickConcept(w.owner, CLIENT, w.orderId,
-      { concept: "idea-5", comments: "" });
-    expect(late).toMatchObject({ ok: false, code: "locked",
-      message: expect.stringContaining("locked") });
-    const g = await w.kit.ports.store.get(CLIENT, "concept-pick", w.job);
-    expect(g.ok && g.record.pick).toBe("idea-4");
-    const v = await conceptsOf(w.owner, CLIENT, w.orderId);
-    expect(v.ok && v.value.pick?.secondsLeft).toBe(0);
-  });
   it("is locked (LEDGER 4rk): no new set after the pick", async () => {
     expect(await moreConcepts(w.owner, CLIENT, w.orderId, "x"))
       .toMatchObject({ ok: false, message: expect.stringContaining(

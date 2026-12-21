@@ -1,0 +1,37 @@
+REVIEW build-rehearsal (read cold; base origin/claude/w-build-rehearsal)
+
+Bugs found and fixed (tests: tools/review-build-rehearsal.test.mjs)
+ 1. Arabic gate had no job number in production. liveGate was built once
+    with deps.jobNumber, which the host never sets; the seats were asked
+    with "--job undefined" (spawn TypeError, or an unmetered call). Now
+    runBound passes the order's jobNumber to the gate; a live gate with
+    no job refuses before any seat call.
+ 2. Gate failed OPEN. A pick with no readable concept let every step
+    through (the worker's own 4xe rehearsal tests passed that way, with
+    the gate never run). A pick not among the filed concepts made the
+    gate approve concepts[0] (conceptOf falls back) and spend seat calls
+    on it. Now both refuse, and the seats are asked only about the
+    picked concept.
+ 3. Headline form. The gate read "English / Arabic" only; the app and
+    the journey seed write "English | Arabic", and a concept filed
+    English-only is refused. Both separators are read now.
+ 4. Stale/broken tests: journeys website-launch still asserted the
+    five-minute hold (4yc); the production journey seams reached the
+    live gate (paid call) and had no Arabic headline; 4me check failed
+    on tools/live/web-assemble/seed.mjs (scope rule added).
+
+Paid-call check: PATH shim for `claude` logged any spawn: none during
+journeys website-launch/website-concepts and the tools suite.
+
+Not bugs / notes
+ - Pick double start: guarded (one concept-pick create; run lease per
+   client; doneSlot). A start unit skipped by a held lease waits one tick.
+ - A held Arabic review is asked again at every retry of the step (paid
+   each time, bounded by the retry/give-up backoff). Consider filing the
+   hash of a held outcome and not re-asking until the headline changes.
+ - Comments in mine-concepts.ts (startAtPick, pickRecord, changeProblem)
+   still say five minutes / "a client job still waits".
+ - Non-stub live scripts set no gate: their steps wait (not-connected).
+ - Failing before and after, unrelated: journeys website-concepts (ar)
+   line 88, website-launch at robots.txt; tools tests prores/webm
+   alpha, vendored dictionary, reel captions (ffmpeg/dictionary absent).

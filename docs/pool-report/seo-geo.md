@@ -5,38 +5,36 @@ token is counted as four characters unless a line says it was measured.
 
 ## What was upgraded (from git)
 
-184 commits touched the pool's map, scope, cards or door in the last day:
-- Regenerate after w-web-fix-site; lab rebuild re-run
-- Wrap pool-ingests lines
-- Form mount in the site runtime folder; regenerate pool; loader held back
-  tests (W-WEB-FIX-SITE)
-- Fix suite 3h: frozen owner order for sign tests, Zernio v2 body in tests,
-  gen-loop, option, month, frame and actor lists, Choosing section, Markov
-  wording, dvh
-- Regenerate after fix-suite-3 and w-web-fix-pool
-- Regenerate after fix-suite-3 s6 and w-web-fix-platform
-- Pool: align website knowledge with the lead's rulings 4xp, 4xq
-- Fix suite 3g: espeak-ng in CI, craft paragraph measure, true-peak claim
-  follows the measure, marketing prefix on 21 exports, Arabic scope for new
-  cases
-- Regenerate after LEDGER 4xq
-- Regenerate pool after fix-suite-3
-- Merge fix-suite-3 (perPeriod); LEDGER 4xq lead's web calls
-- Regenerate after merging review-memory, script-first r2, social-doors
+196 commits touched the pool's map, scope, cards or door in the last day:
+- Survey ten repositories; three ingests; scroll-kit address-bar fix
+- Handover for the owner's account switch; chat record of 20-21 December
+- Record 4xx: no spend cap stops a run; repair and resume, no blind reruns
+- Record 4xw: own-site cap USD 70, council repair pass
+- Merge FIX-SUITE-3 slice 8; click depth back to the owner's 2; HANDOVER
+  trimmed to current state
+- Record 4xv: Supabase URL set by the owner
+- Record 4xu: written concepts first on the owner's site
+- Record 4xt: concepts read as the client's real sector
+- Record 4xs: every concept carries the whole brief, all clients
+- LEDGER 4xr: a home-page concept carries the whole offer
+- Fix ui-bans breaches in the build steps: font-synthesis, 404 share tags,
+  peel default grey, scene layers only when asked
+- Round 2: wrapLines keeps CSS strings whole; ledger-map; packs; fonts preload
+  400 only; type errors
 
 Ingest journal: 32 ingests on 2026-12-20, 2026-12-21.
 
 ## What it includes
 
-2082 sources, 12553 KB.
+2082 sources, 12581 KB.
 
 | segment | sources | size |
 | --- | --- | --- |
-| rules | 25 | 191 KB |
+| rules | 25 | 190 KB |
 | craft | 951 | 6451 KB |
 | taste | 40 | 125 KB |
 | studies | 830 | 4458 KB |
-| review-bar | 215 | 1193 KB |
+| review-bar | 215 | 1222 KB |
 | order-steps | 21 | 136 KB |
 
 - rules: Ban lists, standards and owner rules binding every output
@@ -48,10 +46,10 @@ Ingest journal: 32 ingests on 2026-12-20, 2026-12-21.
 
 ## Common knowledge copied into it
 
-1779 sources (10557 KB) are common to every service and copied into this one;
+1779 sources (10584 KB) are common to every service and copied into this one;
 208 (1298 KB) are shared with some services; 95 (704 KB) are this service's
 own.
-- docs/standards/judge-standards.md (146 KB)
+- docs/standards/judge-standards.md (160 KB)
 - skills/measurement/sources.md (124 KB)
 - skills/compliance/sources.md (101 KB)
 - skills/copywriter/sources.md (73 KB)
@@ -104,7 +102,7 @@ Left out of the pool on purpose:
 
 | part | characters | tokens (about) |
 | --- | --- | --- |
-| stable door prefix (cached) | 255658 | 63915 |
+| stable door prefix (cached) | 255120 | 63780 |
 | pack list after it | 462 | 116 |
 
 By size, 90.3 per cent of a call is the stable prefix, which a warm call reads

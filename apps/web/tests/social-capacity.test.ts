@@ -6,7 +6,7 @@
 // simulation.
 import { describe, expect, it } from "vitest";
 import { memoryRecords } from "@payroll/marketing-worker-service";
-import { capacityCheck } from "../src/server/social-capacity";
+import { capacityCheck } from "../src/server/social-capacity-node";
 
 const NOW = "2026-12-21T08:00:00.000Z";
 const P2 = { static: 6, carousel: 8, motion: 8, cinematic: 8 };

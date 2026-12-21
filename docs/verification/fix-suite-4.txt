@@ -1,0 +1,62 @@
+FIX-SUITE-4 report (branch claude/fix-suite-3)
+
+Counts, before then after (this session, 21 December)
+- apps/web vitest: 1056/1059 (3 failed at the 5 s limit while typecheck
+  ran beside it; the same files pass alone, 31/31) then no code change.
+- tsc, all packages: 70 errors then 10, all in
+  packages/marketing/tests/marketing/concept-pick*.test.ts (see below).
+- tools tests: the 36 failures found in one run were fixed (below); the
+  last full re-run was still going at the time limit (see the end).
+- contract vitest: not re-run; FIX-SUITE-3 reported 3800/3800.
+
+Cause and fix of each failure
+- tsc shader-library, shader-extra dpr-cap tests: the global was typed
+  number, the test sets undefined. Typed number | undefined.
+- tsc worker-service, host-prod: tools/lib modules had no or partial
+  declarations (client-record, order-context, ad-script-fixtures). Added
+  the .d.mts files; removed an unused ts-expect-error.
+- tsc worker-service: insightsJobs took four arguments, the job runner
+  passes the client's zone as a fifth, and the daily read used the UTC
+  day. It now takes the zone and reads the client's calendar day.
+  AdRow plays3, plays15 and targetCostAed accept undefined (an unread
+  figure). Test kits typed: Kept (stories), JobEnv, roi row spend.
+- tsc host-prod ads-run-zernio: the test writer's plan type was narrower
+  than the port's; widened to string.
+- tsc media-gen: Shot.speed accepts undefined. brand-kit: byPath generic.
+- tsc marketing tests import ui-library .tsx: tsconfig.node.json gets
+  jsx react-jsx and the DOM lib.
+- pre-make 4tr gate scan read apps/web/.next build output: skips .next.
+- rules-register sweep: files.json stale; rebuilt.
+- video-paths 4ot: packages/scroll-kit/live/address-bar.ts cuts frames
+  for a browser test; listed in org/video-paths.json as not-claude.
+- check-lines read git-ignored fetched files in packages/studio/assets;
+  that folder joins SKIP_PATHS.
+- genfilm proof doors hid a missing tool behind a stderr read; the error
+  now names the spawn failure.
+- Merge of the integration branch: generated files regenerated, pool
+  ingests merged by union.
+
+Needs a prepared machine (not code faults)
+- pip install -r tools/py/requirements.txt (pysubs2, opencv): captions,
+  captions-wiring, reframe tests.
+- pnpm --filter @payroll/marketing-studio assets: studio fonts and
+  plates: alpha-prores, reframe, social-layers, social-motion tests.
+- apt: hunspell, hunspell-ar (arabic check spelling layer), espeak-ng
+  (social-genfilm-assemble). With these, those tests pass.
+
+Left, and why
+- packages/marketing concept-pick.test.ts and concept-pick-bank.test.ts:
+  10 type errors (source type CatalogueSource and PickQuery differ from
+  the test doubles, possibly-undefined reads). These are concept-* files,
+  owned by another worker; not touched.
+- tools/rules-u03.test.mjs 4t: 61 packs without a graded run against 60
+  allowed. A graded run needs a live grade; not faked. skills/web-blocks
+  is generated and has no author to grade; the lead may extend the 4ok
+  exemption (judge-standards) to it, or grade the pack.
+- check:a2 done-gate (tools/done-gate.mjs over org/acceptance): 104
+  problems in lead-written acceptance records (outputs without a
+  "filed: <date>" line, visual records without uiBans and doorTrace,
+  done records with open gaps, missing live files). Records are the
+  lead's to correct; not edited.
+- Web vitest under load: the 5 s limits of client-api and sign-orders
+  fail when the machine is busy; alone they pass.

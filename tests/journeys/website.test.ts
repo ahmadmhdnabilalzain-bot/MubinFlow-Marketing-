@@ -122,7 +122,7 @@ describe.each(LANGS)("website stretch after payment (%s)", (lang: Lang) => {
       expect(typeof m[lang]).toBe("string");
       expect(m[lang]!.length).toBeGreaterThan(0);
     });
-  it("the pick holds for five minutes, then joins the order", () => {
+  it("the pick joins the order at once: no change window (4yc)", () => {
     const o = paidOrder();
     const file = path.join(fs.mkdtempSync(path.join(os.tmpdir(), "pk-")),
       "order.json");
@@ -130,11 +130,9 @@ describe.each(LANGS)("website stretch after payment (%s)", (lang: Lang) => {
     const rec = { client: "c", jobNumber: "J1", pick: "i3",
       order: ["i3", "i1", "i2", "i4", "i5"], comments: "", by: {
         name: "Noor", role: "client" }, firstAt: "2026-12-21T08:00:00.000Z",
-      lockedAt: "2026-12-21T08:05:00.000Z", changes: 0,
+      lockedAt: "2026-12-21T08:00:00.000Z", changes: 0,
       at: "2026-12-21T08:00:00.000Z" };
-    const early = takeLockedPick(file, rec, "2026-12-21T08:04:00.000Z");
-    expect(early.status).toBe("waiting");
-    const late = takeLockedPick(file, rec, "2026-12-21T08:05:01.000Z");
-    expect(late.status).not.toBe("waiting");
+    const at = takeLockedPick(file, rec, "2026-12-21T08:00:00.000Z");
+    expect(at.status).not.toBe("waiting");
   });
 });

@@ -28,5 +28,6 @@
     "Runner suite has 1 skipped test, not examined",
     "Live run app-judge: brief screens carry 1 warn each"
   ],
-  "status": "not done"
+  "status": "not done",
+  "reason": "not done 2026-12-21: gaps open"
 }

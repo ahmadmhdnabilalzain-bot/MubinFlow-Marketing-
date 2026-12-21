@@ -95,10 +95,13 @@ describe("the client sees the order's posts", () => {
     const r = await threadOf(w.owner, CLIENT);
     const t = r.ok ? r.value : null!;
     const pieces = t.entries.filter((e) => e.kind === "piece");
-    expect(pieces).toHaveLength(2);
-    expect(pieces.every((e) => e.link?.startsWith("/client/chat?piece=o1/")
+    // 4wm: the whole month is one preview, with its link and unread
+    expect(pieces).toHaveLength(1);
+    expect(pieces[0]!.text.en).toMatch(/Your month is ready: 2 posts/);
+    expect(pieces.every((e) => e.link === "/client/month/o1"
       && e.unread)).toBe(true);
-    expect(pieces[0]!.text.ar).toMatch(/[\u0600-\u06FF]/);
+    // 4wa: a held line is English in both languages until the gate runs
+    expect(pieces[0]!.text.ar).toBe(pieces[0]!.text.en);
     expect(t.entries.some((e) => e.kind === "notice")).toBe(true);
   });
   it("only the order's own client can open a post or its picture",

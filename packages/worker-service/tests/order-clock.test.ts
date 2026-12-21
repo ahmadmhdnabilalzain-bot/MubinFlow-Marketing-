@@ -49,4 +49,15 @@ describe("the order clock behind the build bar", () => {
     expect(await orderClockOf(r, "c1", at(9))).toEqual({
       stage: "building", waiting: true, left: 0, slower: false });
   });
+  it("leaves out the motion step of a static site (LEDGER 4lo, 4xm)",
+    async () => {
+      const r = memoryRecords();
+      await put(r, "website-visuals", at(0), { ahead: ["website-design",
+        "website-motion-choice", "website-build", "approve"] });
+      const stat = await orderClockOf(r, "c1", at(0));
+      const r2 = memoryRecords();
+      await put(r2, "website-visuals", at(0));
+      const full = await orderClockOf(r2, "c1", at(0));
+      expect(full!.left - stat!.left).toBe(5);
+    });
 });

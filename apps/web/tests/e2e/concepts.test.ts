@@ -71,8 +71,9 @@ describe("the pick screen, through the page", () => {
       await p.waitForLoadState("networkidle");
       await p.waitForSelector("h1", { timeout: 60_000 });
       expect(await p.locator('input[name="concept"]').count()).toBe(5);
+      // LEDGER 4yc: no change window, so no note about one
       expect(await p.locator('[data-testid="lock-note"]').count())
-        .toBe(1);
+        .toBe(0);
       await p.fill('[data-testid="more-form"] textarea', "Too alike");
       await p.click('[data-testid="more"]');
       await p.waitForSelector("text=Five new ideas are on the way",

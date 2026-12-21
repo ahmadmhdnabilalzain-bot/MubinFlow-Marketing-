@@ -20,7 +20,9 @@ const file = () => path.join(root, ID, "order.json");
 beforeAll(() => {
   root = fs.mkdtempSync(path.join(os.tmpdir(), "sba-"));
   const home = path.join(root, ID);
-  fs.cpSync(path.join(REPO, "jobs", ID), home, { recursive: true });
+  // a frozen copy of the order awaiting its brief, not the live order
+  fs.cpSync(path.join(REPO, "jobs/fixtures/site-order-awaiting-brief"), home,
+    { recursive: true });
   const o = JSON.parse(fs.readFileSync(file(), "utf8"));
   o.awaiting = o.awaiting.map((a: { doc: string }) => ({ ...a,
     doc: a.doc.replace(/^jobs\/mubinflow-ae-site\//, `${home}/`) }));
