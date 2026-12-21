@@ -1,0 +1,22 @@
+{
+  "unit": "W-CAPC-WIRE",
+  "branch": "claude/w-capc-wire",
+  "sha": "9687e5db",
+  "date": "2026-12-21",
+  "ledger": [
+    "4vy",
+    "4se",
+    "4sf"
+  ],
+  "checks": [
+    {
+      "cmd": "node --test (files listed in the output)",
+      "output": "org/acceptance/runs/w-capc-wire-tests.txt"
+    }
+  ],
+  "live": "docs/verification/w-capc-wire.txt",
+  "visual": false,
+  "review": "lead 2026-12-21: re-ran checks, read report and diff; merged",
+  "gaps": [],
+  "status": "done"
+}
