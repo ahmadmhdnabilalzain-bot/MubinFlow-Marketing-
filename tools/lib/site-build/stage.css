@@ -1,0 +1,209 @@
+/* The first screen: two groups of real screens, the words between them.
+Cool light only; the accent stays on the main button and the live dot. */
+.hero.st::before {
+  display: none;
+}
+.st-grid {
+  display: grid;
+  gap: 2rem;
+  padding: 2rem 1.25rem 3rem;
+  min-block-size: calc(100dvh - 4.5rem);
+  align-content: center;
+  background:
+    radial-gradient(
+      40% 58% at 16% 66%,
+      rgb(91 100 113/0.42),
+      rgb(91 100 113/0.12) 55%,
+      transparent 78%
+    ),
+    radial-gradient(
+      40% 58% at 84% 66%,
+      rgb(91 100 113/0.42),
+      rgb(91 100 113/0.12) 55%,
+      transparent 78%
+    ),
+    radial-gradient(
+      70% 16% at 50% 100%,
+      rgb(174 183 196/0.16),
+      rgb(174 183 196/0.05) 60%,
+      transparent 80%
+    );
+}
+.st-words {
+  text-align: center;
+}
+.st-words h1 {
+  font-size: clamp(2.2rem, 3.6vw, 3.6rem);
+  margin-inline: auto;
+}
+html[lang="ar"] .st-words h1 {
+  font-size: clamp(2.1rem, 3.2vw, 3.2rem);
+}
+.st-words .lede {
+  font-size: 1.1rem;
+  margin-inline: auto;
+}
+.st-words .acts {
+  flex-direction: column;
+  align-items: center;
+  gap: 0.75rem;
+  margin-block-start: 1.25rem;
+}
+.st-name {
+  font-size: 1.05rem;
+  font-weight: 600;
+  color: var(--ink);
+  margin: 0 0 0.4rem;
+}
+.sec p.st-name,
+.st p.st-name {
+  color: var(--ink);
+}
+.st-live {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  font-weight: 500;
+  margin-inline-start: 0.5rem;
+}
+.st-live i {
+  inline-size: 8px;
+  block-size: 8px;
+  border-radius: 99px;
+  background: var(--accent);
+}
+.st p.st-note,
+.st-turn p.st-note {
+  display: inline-block;
+  background: var(--ink);
+  color: var(--bg);
+  font-size: 0.75rem;
+  padding: 0.15rem 0.6rem;
+  border-radius: 8px;
+  margin: 0 0 1rem;
+}
+.st-card {
+  margin: 0;
+  border: 1px solid var(--muted);
+  border-radius: 8px;
+  overflow: hidden;
+  background: var(--raised);
+  box-shadow:
+    6px 4px 0 var(--raised),
+    0 34px 60px -24px rgb(0 0 0/0.85);
+}
+.st-card img {
+  display: block;
+  inline-size: 100%;
+  block-size: 100%;
+  object-fit: cover;
+  object-position: top;
+}
+html[dir="rtl"] .st-card img {
+  object-position: top right;
+}
+@media(max-width:63.99rem){
+/* phone and tablet: one screen from each product, drawn large and cut
+to its readable top left part */
+.st-grid{gap:1.25rem}
+.st-stack .st-card{aspect-ratio:16/10;direction:ltr}
+.st-stack .st-card img{inline-size:175%;max-inline-size:none;block-size:auto;
+margin-inline-start:-4%}
+.st-stack .st-card:nth-child(n+2){display:none}
+.st-group + .st-group .st-card img{margin-inline-start:-36%}
+}
+@media(min-width:64rem){
+.st-grid{position:relative;grid-template-columns:1fr 1fr;
+align-content:stretch;column-gap:2.5rem;padding:1.25rem 2.5rem 2.5rem}
+.st-words{position:absolute;inset-block-start:1.5rem;inset-inline:0;
+margin-inline:auto;inline-size:min(46rem,56vw);z-index:6}
+.st-words h1{font-size:clamp(2rem,3vw,3rem)}
+html[lang=ar] .st-words h1{font-size:clamp(1.9rem,2.8vw,2.8rem)}
+.st-words .lede{font-size:1rem;line-height:1.55;margin-block-end:0}
+.st-words .acts{flex-direction:row;justify-content:center;
+margin-block-start:1rem}
+.st-words .btn{white-space:nowrap;min-height:48px;font-size:.95rem}
+.st-group{display:flex;flex-direction:column;perspective:1400px;
+padding-block-start:3.5rem}
+.st-group>p{align-self:flex-start}
+.st-b>p{align-self:flex-end}
+.st-group .st-name{font-size:.95rem}
+.st-stack{position:relative;inline-size:100%;aspect-ratio:1/.68;
+margin-block-start:auto;transform-style:preserve-3d}
+.st-stack .st-card{position:absolute;aspect-ratio:16/10;
+transform:rotateY(11deg)}
+.st-b .st-card,html[dir=rtl] .st-a .st-card{transform:rotateY(-11deg)}
+html[dir=rtl] .st-b .st-card{transform:rotateY(11deg)}
+.st-a .st-card{inline-size:52%}
+/* a staircase: each panel steps forward and down over the one before */
+.st-a .st-card:nth-child(1){inset-inline-start:0;inset-block-start:0;
+z-index:1}
+.st-a .st-card:nth-child(2){inset-inline-start:16%;inset-block-start:17%;
+z-index:2}
+.st-a .st-card:nth-child(3){inset-inline-start:32%;inset-block-start:34%;
+z-index:3}
+.st-a .st-card:nth-child(4){inset-inline-start:48%;inset-block-start:51%;
+z-index:4}
+.st-b .st-card{inline-size:76%}
+/* a faint floor reflection of the two front screens, real content only */
+.st-a .st-card:nth-child(4),.st-b .st-card:nth-child(1){
+-webkit-box-reflect:below 4px linear-gradient(transparent 72%,
+rgb(255 255 255/.04) 84%,rgb(255 255 255/.16))}
+.st-b .st-card:nth-child(1){inset-inline-start:6%;inset-block-start:26%;
+z-index:2}
+.st-b .st-card:nth-child(2){inset-inline-start:22%;inset-block-start:4%;
+z-index:1}
+}
+/* the turns: the words stay, the screens pass; no empty scroll */
+.st-turn {
+  display: grid;
+  gap: 2rem;
+  padding: 4rem 1.25rem;
+  border-block-start: 1px solid var(--line);
+}
+.st-turn .st-name {
+  font-size: clamp(1.6rem, 3vw, 2.4rem);
+}
+.st-run {
+  display: grid;
+  gap: 3rem;
+  perspective: 1600px;
+}
+.st-run .st-card {
+  aspect-ratio: 16/10;
+}
+@media (min-width: 64rem) {
+  .st-turn {
+    grid-template-columns: 1fr 2.2fr;
+    column-gap: 4rem;
+    padding-inline: 6vw;
+    align-items: start;
+  }
+  .st-turn.flip {
+    grid-template-columns: 2.2fr 1fr;
+  }
+  .st-turn.flip .st-say {
+    order: 2;
+  }
+  .st-say {
+    position: sticky;
+    inset-block-start: 30dvh;
+  }
+}
+@media (prefers-reduced-motion: no-preference) {
+  @supports (animation-timeline: view()) {
+    .st-run .st-card {
+      animation: forward linear both;
+      animation-timeline: view();
+      animation-range: entry 0% cover 40%;
+    }
+  }
+}
+@keyframes forward {
+  from {
+    transform: rotateY(14deg) scale(0.9);
+  }
+  to {
+    transform: none;
+  }
+}

@@ -6,12 +6,13 @@ import { esc, isolateLatin } from './html.mjs';
 import { hero, section } from './layouts.mjs';
 import { formSection } from './form.mjs';
 import { legalBody } from './legal.mjs';
-import { reelCss, reelHero } from './reel.mjs';
+import { stageHero, stageTurns } from './stage.mjs';
 import { vars } from './theme.mjs';
 import { keyOf, urlOf } from './inputs.mjs';
 
 const BASE = path.join(path.dirname(new URL(import.meta.url).pathname),
   'base.css');
+const STAGE = path.join(path.dirname(BASE), 'stage.css');
 const other = (lang) => (lang === 'en' ? 'ar' : 'en');
 
 /** The page the contact form sits on: the brief's contact page. */
@@ -57,7 +58,11 @@ const actionsOf = (page, lang, ctx) => {
  * once a phone stacks it under the words), so it is fetched first. */
 function header(page, lang, ctx) {
   const u = ctx.words[lang];
-  const nav = ctx.pages.filter((p) => p.key !== 'home' && !p.legal)
+  const own = ctx.first?.menu?.map((m) => `<a href="${
+    esc(linkOf(m.to.split('#')[0] || '/', lang, ctx) ?? '')}${
+    m.to.includes('#') ? `#${m.to.split('#')[1]}` : ''}">${esc(m[lang])}</a>`)
+    .join('\n');
+  const nav = own ?? ctx.pages.filter((p) => p.key !== 'home' && !p.legal)
     .map((p) => `<a href="${urlOf(p.files[lang])}"${p.key === page.key
       ? ' aria-current="page"' : ''}>${esc(navLabel(p, lang))}</a>`)
     .join('\n');
@@ -93,20 +98,20 @@ function body(page, lang, plan, ctx) {
   const acts = actionsOf(page, lang, ctx);
   // a screen is shown once on a page: repeated it reads as filler, and
   // the image step decides how a file loads once, by its name
-  const used = new Set(page.key === 'home' ? ctx.reel ?? [] : []);
+  const used = new Set();
   const screen = (id) => {
     if (!id || used.has(id)) return null;
     used.add(id);
     return ctx.screens[id];
   };
   const scene = page.key === 'home' ? ctx.scene : null;
-  const reel = page.key === 'home' && ctx.reel;
-  const list = doc.lead.filter((n) => n.k === 'li')
-    .map((n) => `<li>${esc(n.t)}</li>`).join('');
-  const parts = [reel ? reelHero(doc.lead, { ids: ctx.reel,
-    screens: ctx.screens, acts, list: list ? `<ul>${list}</ul>` : '' })
-    : hero(doc.lead, { layout: plan.hero, scene, acts,
-      screen: screen(plan.heroScreen) })];
+  if (page.key === 'home' && ctx.first) {
+    const p = { lang, first: ctx.first, screens: ctx.screens,
+      links: ctx.first.groups.map((g) => linkOf(g.to, lang, ctx) ?? '') };
+    return `${stageHero(doc.lead, p)}\n${stageTurns(p)}`;
+  }
+  const parts = [hero(doc.lead, { layout: plan.hero, scene, acts,
+    screen: screen(plan.heroScreen) })];
   let flip = false;
   doc.sections.forEach((nodes, i) => {
     const s = plan.sections[i];
@@ -138,7 +143,7 @@ export function renderPage(page, lang, plan, ctx) {
   const title = lang === 'ar' ? seo.titleAr : seo.titleEn;
   const desc = lang === 'ar' ? seo.descriptionAr : seo.descriptionEn;
   const css = [vars(ctx.theme), fs.readFileSync(BASE, 'utf8'),
-    page.key === 'home' && ctx.reel ? reelCss(ctx.reel.length) : '',
+    page.key === 'home' && ctx.first ? fs.readFileSync(STAGE, 'utf8') : '',
     ctx.systemCss, plan.css ? `.p-${page.key}{\n${plan.css}\n}` : '']
     .filter(Boolean).join('\n');
   const doc = `<!doctype html>\n<html lang="${lang}" dir="${lang === 'ar'

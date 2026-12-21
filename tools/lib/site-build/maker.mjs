@@ -14,7 +14,7 @@ import { SYSTEM } from './design.mjs';
 import { designOf, plansOf } from './design-stage.mjs';
 import { formPageKey, linkFaults } from './render.mjs';
 import { gateRounds } from './gate-rounds.mjs';
-import { reelScreens } from './reel.mjs';
+import { stageFaults } from './stage.mjs';
 
 export { SYSTEM };
 const sizeOf = (file) => {
@@ -28,7 +28,7 @@ const sizeOf = (file) => {
 };
 
 /** The screen files by id and the wordmark, as copied into assets/. */
-function media(files, concept) {
+export function media(files, concept) {
   const screens = {};
   let mark = null;
   for (const f of files) {
@@ -111,8 +111,11 @@ export async function buildSite(d) {
     formKey: formPageKey(plan.pages), brand, screens, mark, hero,
     legalName: d.order.legalName,
     origin: d.origin ?? originOf(d.order), files: d.files.map((f) => f.to),
-    words: await uiWords(d.order.legalName ?? brand) };
-  const bad = [...linkFaults(base), ...copyFaults(plan.pages, d.textCheck),
+    words: await uiWords(d.order.legalName ?? brand),
+    first: plan.pages[0].copy.firstScreen ?? null };
+  const bad = [...linkFaults(base),
+    ...(base.first ? stageFaults(base.first, plan.languages) : []),
+    ...copyFaults(plan.pages, d.textCheck),
     ...repeatFaults(plan.pages, plan.languages)];
   if (bad.length) return { ok: false, code: 'failed', faults: bad };
   const c = { concept: d.concept, pages: plan.pages, board: d.board,
@@ -128,10 +131,9 @@ export async function buildSite(d) {
   const { plans, fallbacks } = plansOf(design, plan.pages, c.screenIds,
     d.cache);
   const state = { cost, design, fallbacks, ctx: { ...base, theme,
-    reel: reelScreens(d.concept, screens),
-    // one signature scene per page: the reel replaces the WebGL one
-    scene: reelScreens(d.concept, screens) ? null
-      : sceneOf(design.systemJson, theme),
+    // one signature scene per page: the staged first screen, when the
+    // signed copy gives one, replaces the WebGL scene
+    scene: base.first ? null : sceneOf(design.systemJson, theme),
     systemCss: design.systemJson.css ?? '', plans } };
   const result = await gateRounds(state, plan, c, d, deps);
   return { ...result, englishOnArabic: plan.languages.includes('ar')
