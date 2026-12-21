@@ -60,6 +60,32 @@ run('a Rive file played to frames', () => {
     expect(fs.existsSync(out)).toBe(false);
   });
 
+  it('keeps the size asked for when it is not square', async () => {
+    const r = await renderRive({ ...base, outDir: tmp(), width: 160,
+      height: 64, frames: 2 });
+    for (const f of r.frames) {
+      const b = fs.readFileSync(f);
+      expect([b.readUInt32BE(16), b.readUInt32BE(20)]).toEqual([160, 64]);
+    }
+  });
+
+  it('leaves no frame of an earlier, longer run in the folder', async () => {
+    const outDir = tmp();
+    await renderRive({ ...base, outDir, frames: 5 });
+    fs.writeFileSync(path.join(outDir, 'notes.txt'), 'keep');
+    const r = await renderRive({ ...base, outDir, frames: 2 });
+    expect(fs.readdirSync(outDir).sort()).toEqual(
+      ['frame-0000.png', 'frame-0001.png', 'notes.txt']);
+    expect(r.frames).toHaveLength(2);
+  });
+
+  it('says a file that is not a Rive file in words', async () => {
+    const bad = path.join(tmp(), 'bad.riv');
+    fs.writeFileSync(bad, 'not a rive file');
+    await expect(renderRive({ ...base, file: bad, outDir: tmp() }))
+      .rejects.toThrow(/Rive/);
+  });
+
   it('plays a number input and fires a trigger', async () => {
     const rating = await renderRive({ ...base, outDir: tmp(), frames: 2,
       file: path.join(FIX, 'rating_animation.riv'), inputs: { rating: 3 } });

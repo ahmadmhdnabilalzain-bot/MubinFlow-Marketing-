@@ -1,7 +1,9 @@
 import { execFileSync } from "node:child_process";
+import { chmodSync, writeFileSync } from "node:fs";
 import { join } from "node:path";
 import { describe, expect, it } from "vitest";
 import { pinFile, trackClip, VideoToolsError } from "../src";
+import type { TrackSpec } from "../src";
 import { tmp } from "./media";
 
 const W = 320;
@@ -79,3 +81,36 @@ run("track", () => {
   });
 });
 
+
+function fake(body: string): string {
+  const f = join(tmp(), "python-ish");
+  writeFileSync(f, `#!/bin/sh\n${body}\n`);
+  chmodSync(f, 0o755);
+  return f;
+}
+
+describe("the job's answer is checked, never trusted", () => {
+  const spec: TrackSpec = { mode: "point", at: [10, 10] };
+
+  it("says a refusal with no words as an error, not a crash", async () => {
+    await expect(trackClip("x.mp4", spec, { python: fake("exit 2") }))
+      .rejects.toBeInstanceOf(VideoToolsError);
+  });
+
+  it("says an answer that is not JSON as an error", async () => {
+    await expect(trackClip("x.mp4", spec, { python: fake("echo oops") }))
+      .rejects.toBeInstanceOf(VideoToolsError);
+  });
+
+  it("refuses numbers the job could not take, before it runs", async () => {
+    const o = { python: fake("exit 0") };
+    for (const bad of [{ start: 1.5 }, { start: -1 }, { frames: 0 }]) {
+      await expect(trackClip("x.mp4", spec, { ...o, ...bad }))
+        .rejects.toBeInstanceOf(VideoToolsError);
+    }
+    await expect(trackClip("x.mp4", { mode: "point", at: [NaN, 1] }, o))
+      .rejects.toThrow(/finite/);
+    await expect(trackClip("x.mp4", { mode: "point", at: [1, 1],
+      radius: 0 }, o)).rejects.toThrow(/radius/);
+  });
+});
