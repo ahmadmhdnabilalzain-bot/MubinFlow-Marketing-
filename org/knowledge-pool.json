@@ -616,24 +616,24 @@
  },
  "segments": {
   "website/studies": {
-   "files": 2747,
-   "bytes": 14607165
+   "files": 2744,
+   "bytes": 14591742
   },
   "logo-and-identity/studies": {
-   "files": 2244,
-   "bytes": 11188917
+   "files": 2245,
+   "bytes": 11192240
   },
   "social-content/studies": {
-   "files": 2499,
-   "bytes": 12772500
+   "files": 2500,
+   "bytes": 12775823
   },
   "social-campaigns/studies": {
-   "files": 2672,
-   "bytes": 13738557
+   "files": 2673,
+   "bytes": 13741880
   },
   "website/order-steps": {
-   "files": 49,
-   "bytes": 341497
+   "files": 60,
+   "bytes": 404676
   },
   "logo-and-identity/order-steps": {
    "files": 34,
@@ -656,52 +656,52 @@
    "bytes": 238666
   },
   "website/craft": {
-   "files": 1688,
-   "bytes": 11027897
+   "files": 1682,
+   "bytes": 10985662
   },
   "logo-and-identity/craft": {
    "files": 886,
-   "bytes": 6085844
+   "bytes": 6085988
   },
   "social-content/craft": {
    "files": 1558,
-   "bytes": 10281908
+   "bytes": 10282052
   },
   "seo-geo/craft": {
    "files": 950,
-   "bytes": 6592217
+   "bytes": 6592361
   },
   "social-campaigns/craft": {
    "files": 1642,
-   "bytes": 10859261
+   "bytes": 10859405
   },
   "ugc-photo-video/craft": {
    "files": 1469,
-   "bytes": 9959605
+   "bytes": 9959749
   },
   "ugc-photo-video/studies": {
-   "files": 982,
-   "bytes": 5495407
+   "files": 983,
+   "bytes": 5498730
   },
   "seo-geo/studies": {
-   "files": 828,
-   "bytes": 4552250
+   "files": 829,
+   "bytes": 4555573
   },
   "website/rules": {
    "files": 30,
-   "bytes": 273462
+   "bytes": 273645
   },
   "social-content/rules": {
    "files": 30,
-   "bytes": 240689
+   "bytes": 240872
   },
   "seo-geo/rules": {
    "files": 25,
-   "bytes": 194065
+   "bytes": 194248
   },
   "social-campaigns/rules": {
    "files": 28,
-   "bytes": 213699
+   "bytes": 213882
   },
   "website/review-bar": {
    "files": 238,
@@ -729,11 +729,11 @@
   },
   "logo-and-identity/rules": {
    "files": 28,
-   "bytes": 227652
+   "bytes": 227835
   },
   "ugc-photo-video/rules": {
    "files": 26,
-   "bytes": 191860
+   "bytes": 192043
   },
   "website/taste": {
    "files": 93,
@@ -11509,23 +11509,23 @@
     "product-policy-5.md": [
      "The product policy map, part 5",
      "Contact a client or regulator",
-     "8ecef1d73cef77a1",
+     "e7c64b0e9ee52dc2",
      "rules",
-     8911
+     8927
     ],
     "product-policy-6.md": [
      "The product policy map, part 6",
      "Row: qa-report needs landing-page-spec (signed-...",
-     "708f539a56dde054",
+     "771fdcc0eaf856c9",
      "rules",
-     9930
+     9936
     ],
     "product-policy-7.md": [
      "The product policy map, part 7",
      "Row: video-brief needs arabic-brand-sheet (sign...",
-     "60e8018c72f322cb",
+     "4a211cc63f2c85f6",
      "rules",
-     8533
+     8551
     ],
     "product-policy-8.md": [
      "The product policy map, part 8",
@@ -11537,9 +11537,9 @@
     "product-policy-9.md": [
      "The product policy map, part 9",
      "Service: website. Cadence: once.",
-     "e1a05f6d93dc7c93",
+     "a2c35e3abc294674",
      "rules",
-     3306
+     3449
     ],
     "product-policy.md": [
      "The product policy map",
@@ -12036,9 +12036,9 @@
      "request-routing-tharwa.md": [
       "Where a request goes: scope and dates (`request...",
       "Sender: Hessa, managing partner. Date: 2026-10-...",
-      "c13b32b1a639f0a4",
-      "studies",
-      2305
+      "ea1bf7617c67bbc8",
+      "order-steps",
+      2311
      ],
      "roster-review-basma.md": [
       "Example: Basma Home, a new chief reviews the ro...",
@@ -12050,9 +12050,9 @@
      "work-request-rimal.md": [
       "Client request turned into an internal brief (`...",
       "Sender: Layla, founder. Date: 2026-10-21. Chann...",
-      "1f4b5d9e291d3745",
-      "studies",
-      2942
+      "a41a2a8862976d7f",
+      "order-steps",
+      2948
      ]
     },
     "frameworks": {
@@ -12678,9 +12678,9 @@
      "request-routing.md": [
       "Template: request-routing",
       "Where a client request goes, with no price (4qy...",
-      "b5ace92bc24ddba3",
-      "craft",
-      2846
+      "69c68dcceb2d538f",
+      "order-steps",
+      2852
      ],
      "website-brief.md": [
       "Template: website-brief",
@@ -12699,9 +12699,9 @@
      "work-request.md": [
       "Template: work-request",
       "A client request turned into an internal brief,...",
-      "c729360ae85c2518",
-      "craft",
-      2321
+      "f59c2f3abfcf9af5",
+      "order-steps",
+      2327
      ]
     },
     "tools.md": [
@@ -15311,10 +15311,10 @@
      ],
      "sahaab-client-brief.md": [
       "Client brief (`client-brief`)",
-      "answers; `proposal` v1, as the clinic came by one",
-      "f7588712880c1c2a",
-      "studies",
-      10176
+      "answers; `proposal-draft` v1, as the clinic cam...",
+      "140f1200d7072774",
+      "order-steps",
+      10182
      ],
      "takeover-worked.md": [
       "Example: takeover baseline for Rumman Pet Suppl...",
@@ -15833,9 +15833,9 @@
      "write-client-brief.md": [
       "Playbook: write the client brief",
       "Trigger: the intake is read and its questions l...",
-      "3b7b02ce991a15ca",
-      "craft",
-      8022
+      "54fb9f7abc3c11bb",
+      "order-steps",
+      8028
      ]
     },
     "sources.md": [
@@ -15856,9 +15856,9 @@
      "client-brief.md": [
       "Client brief (`client-brief`)",
       "Producer: client-onboarding. A line marked Opti...",
-      "b1d4cf17cfa6008b",
-      "craft",
-      9327
+      "7ae6dfc7c5123911",
+      "order-steps",
+      9333
      ],
      "onboarding-pack.md": [
       "Onboarding pack (`onboarding-pack`)",
@@ -28938,9 +28938,9 @@
     "SKILL.md": [
      "Managing Director",
      "You own the agency's direction, money and stand...",
-     "7ef0a9fa5b9a18d9",
-     "craft",
-     14673
+     "3429ce8800b8e290",
+     "order-steps",
+     14811
     ],
     "checklists": {
      "monthly-review-checks.md": [
@@ -29014,6 +29014,13 @@
       "1385c50b49d3c8f2",
       "studies",
       1850
+     ],
+     "draft-tharwa.md": [
+      "Proposal draft (`proposal-draft`)",
+      "Goal: 25 qualified leads a month (a company wit...",
+      "9ada50ef0068560e",
+      "order-steps",
+      3305
      ],
      "field-work-signoff-case.md": [
       "Example: sign-off of a plan with field work (in...",
@@ -29631,12 +29638,19 @@
       "craft",
       3273
      ],
+     "proposal-draft.md": [
+      "Template: proposal draft",
+      "Artifact `proposal-draft`. Producer: Managing D...",
+      "2217ba1779edfb5b",
+      "order-steps",
+      1890
+     ],
      "proposal.md": [
       "Template: proposal",
-      "Artifact `proposal`. Producer: Managing Directo...",
-      "6f14a674abb53631",
-      "craft",
-      5046
+      "Artifact `proposal`, the costed one that goes t...",
+      "017a43f449444bba",
+      "order-steps",
+      5192
      ]
     },
     "tools.md": [

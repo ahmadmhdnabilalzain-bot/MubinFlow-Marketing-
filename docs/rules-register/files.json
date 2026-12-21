@@ -73313,6 +73313,22 @@
    ]
   },
   {
+   "id": "skills/managing-director/examples/draft-tharwa.md",
+   "rules": 3,
+   "kinds": "all",
+   "words": [
+    "Goal: 25 qualified leads a month (a company with turnover ",
+    "of at least ⏎ 5,200 LinkedIn followers; company page 640; ",
+    "CRM of 1,900 contacts never"
+   ],
+   "check": "review",
+   "reasonKey": "guidance",
+   "reason": [
+    "guidance to an agent: the door hands it over (tested), and ",
+    "whether the work obeys it is judged by the reviewers"
+   ]
+  },
+  {
    "id": [
     "skills/managing-director/examples/positioning-and-catalo",
     "gue-case.md"
