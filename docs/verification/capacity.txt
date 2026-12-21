@@ -66,3 +66,18 @@ today open 50 ready in 53.9 h within 24 h: false first day after payment: 126 h
 fixed open  0 ready in 0.8 h within 24 h: true first day after payment: 72 h
 fixed open 20 ready in 7.9 h within 24 h: true first day after payment: 72 h
 fixed open 50 ready in 21.3 h within 24 h: true first day after payment: 72 h
+
+== launch load (LEDGER 4wo): node --import tsx tools/launch-run.mjs
+One app server (16 places), video 10 in flight, real queue.
+1 package 2 client(s), default 8+8 : month p50 0.8 h, max 0.8 h (all units done)
+1 package 2 client(s), 16 cinematic: month p50 1.3 h, max 1.3 h (all units done)
+2 package 2 client(s), default 8+8 : month p50 1.3 h, max 1.3 h (all units done)
+2 package 2 client(s), 16 cinematic: month p50 2.3 h, max 2.3 h (all units done)
+3 package 2 client(s), default 8+8 : month p50 1.7 h, max 1.8 h (all units done)
+3 package 2 client(s), 16 cinematic: month p50 3.2 h, max 3.3 h (all units done)
+what breaks next (default mix):
+5 package 2 client(s), default 8+8 : month p50 2.7 h, max 2.8 h (all units done)
+10 package 2 client(s), default 8+8 : month p50 5.6 h, max 5.7 h (all units done)
+pod disk, one package 2 month kept as made: 3.7 GB; peak while making 4.9 GB; worst mix 6.4 GB
+months that fit in 60 GB (peak): 12; kept as made: 16; with only finals kept: 68 (892 MB each)
+

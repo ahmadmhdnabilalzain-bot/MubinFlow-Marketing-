@@ -242,3 +242,32 @@ generation times in place of the assumed ones; PostgreSQL measured.
   each scenario (seed 7).
 - PGlite has one connection; PostgreSQL will be faster per query and
   parallel across workers.
+
+## Launch load (LEDGER 4wo): one app server, one pod
+
+Launch runs on one app server (16 places) with 1 or 2 new clients a
+day. `tools/launch-run.mjs`, real queue, package 2 clients paying the
+same day, video 10 in flight (input), month hours from payment:
+
+- 1 client: 0.8 h (16 cinematic reels: 1.3 h).
+- 2 clients: 1.3 h (16 cinematic: 2.3 h).
+- 3 clients: 1.7 h (16 cinematic: 3.3 h).
+- What breaks next: 5 clients 2.8 h, 10 clients 5.7 h. Nothing breaks
+  inside 24 hours up to 10 package 2 clients paying at once on one
+  server if the video vendor really gives 10 in flight. The first
+  limit past that is the video vendor, then the places.
+
+Disk of the pod for one package 2 month (`tools/lib/capacity-disk.mjs`;
+file sizes are inputs from the delivery bitrates, not a measured month:
+take 6 MB, reel 70 MB, 4K picture 14 MB, motion render 60 MB):
+
+- Kept as made (takes, joins, renders, finals): 3.7 GB.
+- Peak while making (failed takes still on disk): 4.9 GB; with 16
+  cinematic reels, 6.4 GB.
+- Finals only: 0.9 GB.
+- In 60 GB: 12 months at peak, 16 kept as made, 68 finals only.
+
+Rule of thumb: clear a month's takes, joins and renders to storage
+once the client approves it; keep 4 to 5 months of working files on
+the pod (about 25 GB) and the rest in storage. Measure one real month
+and replace the sizes.
