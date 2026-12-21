@@ -1,0 +1,27 @@
+w-review, scope web (2026-12-21): fix-site-qa, gap-parity-web-chain-c,
+web-bc, stack-layers, image-look, mockup-still, relight-order, mark-3d.
+
+Reach: every block of org/web-blocks.json (85) is offered to the
+website order, bar shader-aurora (owner ban 4se, left out on purpose);
+the pool segment skills/web-blocks/placeable.md is current; a bake
+block has a bake step, a mount block has an adapter. The QA gate
+(siteQaFaults) runs in website-build-maker after the clip check; a fault
+removes the file and fails the build.
+
+Bugs found and fixed (each has a test that failed first):
+1 tools/lib/site-qa-dom.mjs readTraits: href="#100%" threw URIError, so
+  the gate crashed instead of listing a dead link. Test:
+  tools/review-web-qa.test.mjs.
+2 tools/lib/web-bake-depth.mjs: a depth-relight picture ffmpeg could not
+  read threw "ffmpeg failed" out of assemble (the build crashed). It is
+  now a named fault. Test: tools/review-web-bake.test.mjs.
+3 tools/lib/web-runtime/stage/bind.ts bindAudioToggle: a second press
+  before the browser answered opened a second microphone, and a page
+  that let go while it was asking kept the microphone on. Test:
+  tools/review-web-audio.test.mjs.
+
+Results: node --test on the touched files: 96 pass, 0 fail (5 new).
+vitest per package, all pass: scene-events 50,
+shader-library 405, layer-stack 88, depth-relight 54, vectorise 24,
+image-effects 182, mockup-studio 184; site-runtime 1236 pass, 1 fail
+(bg-retro frame time 18.2 ms vs 16.7 on software GL; timing, not logic).
