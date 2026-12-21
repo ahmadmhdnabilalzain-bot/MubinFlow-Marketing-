@@ -1838,3 +1838,7 @@ LEDGER.md (`node tools/pool.mjs read LEDGER.md`).
 - 4xu: for the owner's own site the concepts go to the owner in writing first;
   no picture, preview or 3D is generated for a concept until the owner names
   which to make. The owner, acting as the customer, is the judge (4xe).
+- 4xv: "done for supabase": the staging address
+  https://mubinflow-marketing-staging.onrender.com/marketing is set in the
+  Supabase project's URL configuration (site URL or redirect list) for sign-in
+  links.
