@@ -4895,15 +4895,18 @@
     ]
    },
    "ours": [
-    "Built in media-gen fal-ops (end_image_url); no order key places",
-    "an end frame."
+    "A silent shot of a film ask may end on the order's plate or",
+    "the speaker's picture (shots[].endsOn), sent as end_image_url."
    ],
    "gap": [
-    "Parity audit 2026-12-21: BUILT-UNREACHED..",
-    "Read: docs/plan/parity/video-a.md"
+    "Closed 2026-12-21 (parity audit, unit f-refs): the plan",
+    "carries the start and the end frame and the real planner takes",
+    "both. Test tools/social-genfilm-refs.test.mjs and the reach",
+    "case; free proof, not judged (4tr)."
    ],
    "unit": "parity-f-refs",
-   "status": "open"
+   "status": "closed-with-proof",
+   "proof": "docs/verification/f-refs.txt"
   },
   {
    "id": "video-a.runway.parity-t04-place-reference",
@@ -4920,15 +4923,20 @@
     ]
    },
    "ours": [
-    "One invented speaker only (the film ask); no place reference.",
-    "media-gen prompt-refs.ts is built and not reached."
+    "The film ask holds a place (film.place, the order's plate) and",
+    "the speaker and a guest by tag (shots[].with), bound by image",
+    "number in the prompt."
    ],
    "gap": [
-    "Parity audit 2026-12-21: BUILT-UNREACHED..",
-    "Read: docs/plan/parity/video-a.md"
+    "Closed 2026-12-21 (parity audit, unit f-refs): a person and a",
+    "place are held across shots by tagged reference pictures; a",
+    "count over the model's is refused. Test tools/social-genfilm-",
+    "refs.test.mjs and the reach case; free proof, not judged",
+    "(4tr)."
    ],
    "unit": "parity-f-refs",
-   "status": "open"
+   "status": "closed-with-proof",
+   "proof": "docs/verification/f-refs.txt"
   },
   {
    "id": "video-a.utopai.parity-t05-character-bible",
@@ -4946,15 +4954,21 @@
     ]
    },
    "ours": [
-    "One speaker per film; the six-anchor character bible",
-    "(storyboard-bible.ts) is built and not reached by an order."
+    "The film ask carries a second invented character (film.guest)",
+    "and the six anchors (bible) for each person, written into",
+    "every prompt the person is in."
    ],
    "gap": [
-    "Parity audit 2026-12-21: BUILT-UNREACHED..",
-    "Read: docs/plan/parity/video-a.md"
+    "Closed 2026-12-21 (parity audit, unit f-refs): two characters",
+    "held by picture and by the six anchors; each picture held to",
+    "one face before spend. Not built: a script breakdown that",
+    "names characters itself; the writer names them. Test",
+    "tools/social-genfilm-refs.test.mjs; free proof, not judged",
+    "(4tr)."
    ],
    "unit": "parity-f-refs",
-   "status": "open"
+   "status": "closed-with-proof",
+   "proof": "docs/verification/f-refs.txt"
   },
   {
    "id": "video-a.kling.parity-t07-long-multishot",

@@ -22,11 +22,11 @@ measured.
   cost-model
 - Regenerate after gap-cursors and gap-ban-fit-a
 
-Ingest journal: 32 ingests on 2026-12-20, 2026-12-21.
+Ingest journal: 33 ingests on 2026-12-20, 2026-12-21.
 
 ## What it includes
 
-4448 sources, 24560 KB.
+4448 sources, 24561 KB.
 
 | segment | sources | size |
 | --- | --- | --- |
@@ -47,7 +47,7 @@ Ingest journal: 32 ingests on 2026-12-20, 2026-12-21.
 ## Common knowledge copied into it
 
 1776 sources (10530 KB) are common to every service and copied into this one;
-2360 (12411 KB) are shared with some services; 312 (1632 KB) are this
+2360 (12411 KB) are shared with some services; 312 (1633 KB) are this
 service's own.
 - docs/standards/judge-standards.md (146 KB)
 - skills/measurement/sources.md (124 KB)

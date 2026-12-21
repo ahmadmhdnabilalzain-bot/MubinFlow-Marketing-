@@ -129,4 +129,45 @@ const AT = '2026-12-21T08:00:00Z';
     lint: mg.lintFilm('A cinematic tray; the camera orbits and zooms in',
       { seconds: 4 }).faults.map((x) => x.code) };
 }
+{ // 7. f-refs: an order's three-shot ask reaches the doors with its
+  // tagged pictures and end frame; the real planner takes each shot
+  const src = (f) => import(new URL(`../../packages/media-gen/src/${f}`,
+    import.meta.url).href);
+  const R = await import('./social-genfilm-refs.mjs');
+  const { planShotOp } = await import('./social-genfilm-ports.mjs');
+  const mg = await src('index.ts');
+  const bible = await src('storyboard-bible.ts');
+  const lim = await src('prompt-limits.ts');
+  const film = { ...SPOKEN, place: 'the counter and its marble top',
+    guest: { look: 'A man in his forties in a plain kandura',
+      bible: { wardrobe: 'white kandura' } },
+    shots: [{ ...SPOKEN.shots[0] }, { scene: 'The guest at the counter, '
+      + 'locked-off, window light', seconds: 3, with: ['place', 'guest'] },
+    { scene: 'A tray in window light, locked-off', seconds: 3,
+      endsOn: 'speaker' }] };
+  const r = rig('refs', [reel('2026-12-25', film)]);
+  const set = await r.seams.makeSet('c1', 'o-refs', 1, AT);
+  const calls = r.log.calls.filter((c) => c.name === 'shot')
+    .map((c) => c.arg);
+  const CK = { check: { notes: [], sections: [] } };
+  const png = (n) => Buffer.concat([standInPng(), Buffer.from([n])]);
+  const plan = (a) => { const o = planShotOp(mg, CK.check, a);
+    return o.ok === false ? { refused: o.message } : { endpoint: o.endpoint,
+      fields: Object.keys(o.body).sort(), uploads: o.uploads.map((u) =>
+        u.field), cost: o.cost }; };
+  const base = { prompt: 'p', seconds: 3 };
+  out.refs = { ok: set.ok, record: set.pieces?.[0]?.film?.shots?.map((x) =>
+    [x.fn, x.start, x.with, x.end]), guest: set.pieces?.[0]?.film?.guest,
+  doors: calls.map((c) => [c.fn, !!c.start, c.refs?.length ?? 0, !!c.end]),
+  ops: { three: plan({ ...base, fn: 'reference-to-video', refs: [png(1),
+    png(2), png(3)], audio: Buffer.from('ID3') }),
+    ends: plan({ ...base, fn: 'image-to-video', start: png(1),
+      end: png(2) }),
+    over: plan({ ...base, fn: 'reference-to-video', refs: Array.from({
+      length: 51 }, (_x, i) => png(i)) }) },
+  drift: { max: R.MAX_REFS === lim.LIMITS['happy-wan'].refs.image,
+    anchors: JSON.stringify(R.ANCHORS) === JSON.stringify(bible.ANCHORS),
+    text: bible.anchorText('X', { face: 'f', wardrobe: 'w', hair: 'h' })
+      === `X (${R.anchorParts({ face: 'f', wardrobe: 'w', hair: 'h' })})` } };
+}
 console.log(JSON.stringify(out));

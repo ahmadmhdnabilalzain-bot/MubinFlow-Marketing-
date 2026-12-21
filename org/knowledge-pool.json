@@ -665,7 +665,7 @@
   },
   "social-content/craft": {
    "files": 1559,
-   "bytes": 10288776
+   "bytes": 10289642
   },
   "seo-geo/craft": {
    "files": 950,
@@ -39434,9 +39434,9 @@
      "generated-film-for-reels.md": [
       "Generated film for reels and stories (the `film...",
       "A reel or a story is a video and carries exactl...",
-      "0e84c795734d6ac8",
+      "1fd60cd3e7ac8f50",
       "craft",
-      3174
+      4040
      ],
      "inbox-and-dms.md": [
       "Playbook: direct messages: care and selling in...",

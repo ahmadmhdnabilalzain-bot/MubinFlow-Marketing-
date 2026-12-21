@@ -7,6 +7,7 @@
 // start, how long). Nothing here sends a call. No file is read.
 import { sceneFaults } from './social-people.mjs';
 import { lookRefusal } from './social-genfilm-look.mjs';
+import { heldBy, refsFaults } from './social-genfilm-refs.mjs';
 
 export const LIMITS = { shots: 3, totalSeconds: 14, minShot: 2,
   maxShot: 8, line: 160, scene: 400 };
@@ -76,7 +77,8 @@ export function filmRefusal(film) {
     + 'made once and fitted to one shot'];
   const lang = film.speaker?.voice?.language;
   const out = [...speakerFaults(film.speaker, spoken),
-    ...film.shots.flatMap((s, i) => shotFaults(s, i, lang))];
+    ...film.shots.flatMap((s, i) => shotFaults(s, i, lang)),
+    ...refsFaults(film)];
   const set = film.dub !== undefined;
   if (set && !LANGS.includes(film.dub)) out.push('dub is "en" or "ar"');
   if (set && LANGS.includes(film.dub) && film.dub === lang) out.push(
@@ -123,12 +125,16 @@ export const fitSeconds = (voiceSeconds, asked = 0) => Math.min(
 export function planShots(film) {
   const shots = film.shots.map((s, i) => {
     const spoken = s.line !== undefined;
-    const start = spoken ? 'speaker' : i === 0 ? 'plate' : 'last-frame';
+    const held = heldBy(film, s);
+    const start = spoken ? 'speaker' : held.length ? 'references'
+      : i === 0 ? 'plate' : 'last-frame';
     return { id: `s${i + 1}`, scene: s.scene.trim(), spoken,
-      line: s.line, seconds: s.seconds ?? 4, start,
-      fn: spoken ? 'reference-to-video' : 'image-to-video' };
+      line: s.line, seconds: s.seconds ?? 4, start, with: held,
+      ...(s.endsOn ? { end: s.endsOn } : {}),
+      fn: held.length ? 'reference-to-video' : 'image-to-video' };
   });
-  return { shots, total: shots.reduce((a, s) => a + s.seconds, 0) };
+  return { shots, total: shots.reduce((a, s) => a + s.seconds, 0),
+    guest: film.guest !== undefined };
 }
 
 /** The film's cheapest honest price in USD millionths, from the table
@@ -137,7 +143,8 @@ export function planShots(film) {
 export function priceOf(plan, { rate = 50_000, speech = 100,
   picture = 57_000, chars = 0 } = {}) {
   const speaker = plan.shots.some((s) => s.spoken) ? picture : 0;
-  return plan.total * rate + chars * speech + speaker;
+  return plan.total * rate + chars * speech + speaker
+    + (plan.guest ? picture : 0);
 }
 
 /** The prompt of a shot: the scene, in English words, with the speaker

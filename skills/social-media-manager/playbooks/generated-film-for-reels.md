@@ -34,6 +34,19 @@ picture.
 - The line is the client's own words and holds no price, offer, date or
   claim the brief does not hold.
 
+Hold a place and a second person across the shots. `film.place` says what
+to take from the reel's own picture (its layout and light: "the bakery
+counter and its marble top"); that picture is the place reference.
+`film.guest` is { look } for a second invented adult in modest dress, who
+does not speak. A shot's `with` lists the tagged pictures it holds, from
+"speaker", "place" and "guest": a spoken shot holds all of those the film
+declares; a silent shot holds none unless `with` names them, and then it is
+made from those pictures and not from the last frame. `endsOn` ("plate" or
+"speaker") makes a silent shot end on that picture; it is for a silent shot
+with no `with`. A speaker or a guest may carry `bible`: { face, hair, build,
+skin, wardrobe, signature }, each a few plain words, written into every
+prompt the person is in. Declare only what a shot uses.
+
 Name the camera in every scene: one move, a lens and the light, in plain
 words ("slow push-in, 85 mm lens, warm window light"). Code completes what
 a scene leaves out (locked-off for a speaker, a slow push-in for a silent

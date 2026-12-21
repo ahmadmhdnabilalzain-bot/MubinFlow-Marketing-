@@ -77,3 +77,30 @@ test('f-grammar: the shots an order sends carry a camera move, a '
     label: [] });
   assert.ok(x.lint.includes('film-filler'), x.lint.join());
 });
+test('f-refs: an order\'s three-shot ask reaches the doors with its '
+  + 'tagged pictures and its end frame', () => {
+  const x = got.refs;
+  assert.equal(x.ok, true);
+  assert.deepEqual(x.record, [
+    ['reference-to-video', 'speaker', ['speaker', 'place', 'guest'], null],
+    ['reference-to-video', 'references', ['place', 'guest'], null],
+    ['image-to-video', 'last-frame', [], 'speaker']]);
+  assert.deepEqual(x.guest, { file: 'p1-guest.png' });
+  assert.deepEqual(x.doors, [['reference-to-video', false, 3, false],
+    ['reference-to-video', false, 2, false],
+    ['image-to-video', true, 0, true]]);
+});
+test('f-refs: the real planner takes each shot, with its end frame, and '
+  + 'refuses a count over the model\'s', () => {
+  const o = got.refs.ops;
+  assert.equal(o.three.endpoint, 'alibaba/happy-wan/reference-to-video');
+  assert.deepEqual(o.three.uploads, ['reference_image_urls',
+    'reference_image_urls', 'reference_image_urls',
+    'reference_audio_urls']);
+  assert.equal(o.ends.endpoint, 'alibaba/happy-wan/image-to-video');
+  assert.deepEqual(o.ends.uploads, ['start_image_url', 'end_image_url']);
+  assert.ok(o.ends.fields.includes('end_image_url'));
+  assert.match(o.over.refused, /reference_image_urls takes at most 50/);
+  assert.deepEqual(got.refs.drift, { max: true, anchors: true,
+    text: true });
+});
