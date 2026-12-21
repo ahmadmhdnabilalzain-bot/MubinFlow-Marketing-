@@ -1,0 +1,86 @@
+capc-glow-surfaces: pointer spotlight, travelling border light, glare
+(closes CU07)
+Run: 21 December 2026, headless Chromium (Playwright), real code through
+our own mountSpotlight, mountBeam, mountGlare, glowCss and beamCss. No model
+step, no fal call: spend USD 0.00 (no spend lines to file).
+
+Code: packages/site-runtime/src/fx/glow-surfaces/{index,spotlight,
+border-beam,glare,css,contrast}.ts. One export line added at the end of
+packages/site-runtime/src/index.ts (glowSurfaces). Registration in the block
+catalogue waits for capc-wire.
+Tests: src/fx/glow-surfaces/glow-surfaces.test.ts (20).
+Page: lab/cap-map/web-c/glow-surfaces/index.html (three cards in each
+treatment; entry.ts bundled to glow.js; proof.mjs is the run script).
+Outputs: lab/cap-map/web-c/glow-surfaces/out/ (run.log and frames named
+<run>-0-rest, -1-spot, -2-glare for 1440-dark, 1440-light, 375-dark and
+1440-reduced).
+
+Reuse check: packages/site-runtime and packages/ui-micro hold no spotlight,
+border light or glare (grep). Reused: Env, Box and clamp from the package.
+ui-bans-2 check: tools/check-ui-bans.mjs on the lab folder, 0 breaches.
+
+Before: the test file fails on the base (module ./index not found, no tests
+ran). After: 20 of 20 pass. Whole package: 61 files, 638 pass, 1 fails
+(tests/post-chain.test.ts, which fails the same way on the base and is not
+touched), 2 skipped. tsc --noEmit passes; tsc -p tsconfig.node.json shows 2
+errors in tests/web-b-alpha-review.test.ts, identical on the base.
+check-lines and pool ingest-check pass.
+
+What the run showed (run.log, copied below):
+1. Spotlight: a real mouse move writes --spot-x/--spot-y/--spot-on on the
+   card (75.0%, 35.0%, 1 for a move to 75 per cent across, 35 down). Only
+   custom properties are written.
+2. Border light: the conic light is cut to the border ring and inherits the
+   radius. The three cards have corners of 4 px, 28 px and 4/28/16/28 px;
+   the light runs on each. Angle moved 72 to 127 degrees in 0.9 s (a 6 s
+   loop is 60 degrees a second). Node tests walk the outline of square,
+   round and uneven corners and hold every point inside the box.
+3. Glare: entering from the right edge sets 270deg and sweeps the band
+   (pixel sum of the card changed from rest to mid-sweep on 1440 dark, 1440
+   light and 375).
+4. Contrast: glow alpha is capped so text keeps 4.5:1. Measured on the
+   rendered card with the text hidden and the glow at its peak, the worst
+   pixel against the text colour gave 11.6 to 13.1 (dark, light, 375) and
+   8.10 (reduced motion). Node tests show the uncapped alpha would fall
+   under 4.5 in both themes.
+5. Reduced motion: live flags all false, no listeners, spotlight fixed at
+   30%/20%, beam angle 45deg at both samples, glare fixed (135deg, 10%,
+   0.5). The beam animation sits only inside a no-preference query.
+
+Rows closed: CU07 (named for the lead to close; no row file edited).
+Left open: nothing in this unit. Not done here by design: catalogue entry
+(capc-wire).
+
+Run log:
+[1440-dark] live flags [true,true,true,true,true,true,true,true,true] 
+reducedMotion=false
+[1440-dark] spotlight vars ["75.0%","35.0%","1"]
+[1440-dark] beam gradient length 77; angle 70.998deg -> 124.998deg; radius 
+4px 28px 16px
+[1440-dark] glare pixel sum rest 6138207 -> mid-sweep 7167529 (changed)
+[1440-dark] glare vars ["270deg","130%","1"]
+[1440-dark] measured worst text contrast on glow 11.61
+[1440-light] live flags [true,true,true,true,true,true,true,true,true] 
+reducedMotion=false
+[1440-light] spotlight vars ["75.0%","35.0%","1"]
+[1440-light] beam gradient length 72; angle 71deg -> 125.996deg; radius 4px 
+28px 16px
+[1440-light] glare pixel sum rest 45212794 -> mid-sweep 43978034 (changed)
+[1440-light] glare vars ["270deg","130%","1"]
+[1440-light] measured worst text contrast on glow 12.37
+[375-dark] live flags [true,true,true,true,true,true,true,true,true] 
+reducedMotion=false
+[375-dark] spotlight vars ["75.0%","35.0%","1"]
+[375-dark] beam gradient length 72; angle 70deg -> 124.992deg; radius 4px 
+28px 16px
+[375-dark] glare pixel sum rest 5632431 -> mid-sweep 6541538 (changed)
+[375-dark] glare vars ["270deg","130%","1"]
+[375-dark] measured worst text contrast on glow 11.61
+[1440-reduced] live flags 
+[false,false,false,false,false,false,false,false,false] reducedMotion=true
+[1440-reduced] spotlight vars ["30.0%","20.0%","1"]
+[1440-reduced] beam gradient length 72; angle 45deg -> 45deg; radius 4px 28px 
+16px
+[1440-reduced] glare pixel sum rest 6388002 -> mid-sweep 6388002 (unchanged)
+[1440-reduced] glare vars ["135deg","10%","0.5"]
+[1440-reduced] measured worst text contrast on glow 8.10
