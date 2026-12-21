@@ -12082,7 +12082,8 @@
    "byName": true,
    "in": {
     "social-content": {
-     "segment": "craft"
+     "segment": "studies",
+     "inline": false
     }
    }
   },
@@ -12095,6 +12096,39 @@
    "byName": true,
    "in": {
     "social-content": {
+     "segment": "studies",
+     "inline": false
+    }
+   }
+  },
+  {
+   "match": "skills/external/cro/PROVENANCE.md",
+   "services": [
+    "website"
+   ],
+   "byName": true
+  },
+  {
+   "match": "skills/external/cro/SKILL.md",
+   "services": [
+    "website"
+   ],
+   "byName": true
+  },
+  {
+   "match": "docs/references/ad-captions/captions-craft.md",
+   "services": [
+    "logo-and-identity",
+    "website",
+    "social-content",
+    "social-campaigns"
+   ],
+   "segment": "studies",
+   "in": {
+    "social-content": {
+     "segment": "craft"
+    },
+    "social-campaigns": {
      "segment": "craft"
     }
    }

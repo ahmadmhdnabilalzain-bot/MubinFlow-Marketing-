@@ -8,6 +8,7 @@
 import { dialogueRefusal } from './social-genfilm-plan.mjs';
 import { reframeRefusal } from './reframe.mjs';
 import { beatsRefusal } from './beat-cuts.mjs';
+import { RATIOS, captionsRefusal } from './captions-spec.mjs';
 import fs from 'node:fs';
 import path from 'node:path';
 import { createHash } from 'node:crypto';
@@ -19,7 +20,8 @@ const repoDir = new URL('../../', import.meta.url).pathname;
 
 /** The steps a motion may carry, and the props the seam fills itself. */
 export const STEP_KEYS = ['finish', 'then', 'lottie', 'rive', 'alpha',
-  'loop', 'batch', 'dialogue', 'reframe', 'beats', 'handoff'];
+  'loop', 'batch', 'dialogue', 'reframe', 'beats', 'handoff',
+  'captions'];
 /** Props of a component that the seam makes; the writer gives none. */
 export const SEAM_PROPS = { 'write-on': ['outline', 'outlineWidth',
   'outlineAscent', 'outlineDescent'] };
@@ -66,6 +68,12 @@ export const STEPS_TEXT = [
   + 'every `every` beats (4, a bar).',
   '- handoff: true: the edit also written as OpenTimelineIO (.otio) '
   + 'for a human editor: the master, and each crop, with beat markers.',
+  '- captions: { lang, audio, ratio?, model?, burn? }: timed captions '
+  + 'for a voice-over file kept beside the film (`audio`, a file name): '
+  + 'heard locally, grouped to reading speed, written as SRT and ASS '
+  + '(Arabic right to left), the sound set to -14 LUFS, and burned in '
+  + 'inside the frame\'s safe zone. lang is en or ar; ratio 9:16 (the '
+  + 'film\'s own), 4:5 or 1:1 with burn false.',
 ].join('\n');
 
 const obj = (v) => v && typeof v === 'object' && !Array.isArray(v);
@@ -119,6 +127,8 @@ export async function stepsRefusal(motion) {
   } else if (motion.dialogue) out.push(...dialogueRefusal(motion.dialogue));
   if (motion.reframe) out.push(...reframeRefusal(motion.reframe));
   if (motion.beats) out.push(...beatsRefusal(motion.beats));
+  if (motion.captions !== undefined) out.push(...captionsRefusal(
+    motion.captions, RATIOS['9:16']));
   if (motion.alpha !== undefined && !Object.hasOwn(ALPHA_KINDS, motion.alpha)) {
     bad('alpha is true (WebM with alpha), "prores" (ProRes 4444) or '
       + 'left out');
