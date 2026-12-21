@@ -2,7 +2,7 @@
 
 ## START HERE (lead on the owner's next account, from 21 December)
 
-Updated: 2026-12-21T16:35Z
+Updated: 2026-12-21T16:31Z (new lead)
 
 The owner is moving to another account again. Nothing is lost: all
 work is on GitHub, and this file, LEDGER.md and the chat record below
@@ -18,6 +18,27 @@ Read, in this order:
 4. docs/history/handover-archive.md for older state.
 
 Rule 4uw: push this file at least every 30 minutes while work runs.
+
+## New lead's state (21 December, 16:31Z, new account)
+
+Lead session `session_01VEtrwk35GCShxK7z6Jiygu` on the integration
+branch. The old account's workers had stopped; none filed a final
+report except W-REPO-SURVEY-2. Fresh Sonnet workers started:
+
+| Unit | Session | Branch | Brief |
+|---|---|---|---|
+| W-OWN-SITE-4 | session_01VEtrwjGJDiu9jEKeNUgsxd | claude/w-own-site-3 | docs/briefs/w-own-site-4.md |
+| FIX-SUITE-4 | session_01VEtrwkhmSLqc6khqX7iTHm | claude/fix-suite-3 | docs/briefs/fix-suite-4.md |
+| W-REVIEW repo-survey-2 | session_01VEtrwoMKhuvznH6HdQAZiK | claude/w-review-repo-survey-2 | docs/briefs/w-review.md |
+
+- Own site: attempt 11 of website-concept was refused by the flow's
+  gates; reasons 15-19 show the step never gave the creative director
+  the sector-pattern list its gate checks (wiring fault). W-OWN-SITE-4
+  fixes that at its cause, resumes (no rerun, 4xx), gets the coded
+  sign-off and renders concepts-written.md. No pictures (4xu).
+- The new account's environment has no network secrets yet (fal,
+  Gemini relay, RunPod, Zernio, ElevenLabs, Higgsfield, ScrapeCreators).
+  The concepts need none; pictures after the owner's pick need fal.
 
 ## Branches
 
