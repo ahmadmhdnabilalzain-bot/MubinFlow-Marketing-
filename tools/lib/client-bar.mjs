@@ -13,11 +13,11 @@ const better = (k, a, b) => (LOWER_BETTER.test(k) ? a < b : a > b);
 /** The latest period's figure of each metric, per channel: the mean of
  * the pieces' metrics for that period, weighted by impressions when
  * every piece gives them. { channel: { period, metrics } } */
-export function lastFigures(record) {
+export function lastFigures(record, keep = () => true) {
   const by = {};
   for (const p of record.pieces) {
     const r = p.results;
-    if (!r?.metrics) continue;
+    if (!r?.metrics || !keep(r)) continue;
     (by[p.channel] ??= []).push(r);
   }
   const out = {};
@@ -76,8 +76,8 @@ export function winningFormats(record) {
 
 /** The monthly report against the bar. `now`: { channel: { metric:
  * value } } for the month. One line per channel and metric. */
-export function reportAgainstBar(record, now) {
-  const bar = lastFigures(record);
+export function reportAgainstBar(record, now, before) {
+  const bar = lastFigures(record, before);
   const lines = [];
   for (const [ch, ms] of Object.entries(now)) {
     for (const [k, v] of Object.entries(ms)) {
@@ -94,4 +94,12 @@ export function reportAgainstBar(record, now) {
     }
   }
   return lines;
+}
+
+/** The month's report against the bar, from the record alone: the
+ * figures of `period` against the latest period before it. */
+export function reportForPeriod(record, period) {
+  const now = Object.fromEntries(Object.entries(lastFigures(record,
+    (r) => r.period === period)).map(([c, f]) => [c, f.metrics]));
+  return reportAgainstBar(record, now, (r) => r.period < period);
 }

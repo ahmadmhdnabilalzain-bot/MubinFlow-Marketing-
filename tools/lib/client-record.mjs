@@ -12,8 +12,7 @@ export const RECORD_FILE = 'client-record.json';
 export const SUMMARY_MONTHS = 12;
 export const SUMMARY_TOKENS = 1500;
 
-const FIELDS = ['id', 'date', 'channel', 'format', 'idea', 'hook',
-  'visualWorld', 'heroDevice', 'paletteFamily'];
+const FIELDS = ['id', 'date', 'channel', 'format', 'idea', 'hook'];
 const DAY = /^\d{4}-\d{2}-\d{2}$/;
 export const tokensOf = (s) => encode(s).length;
 
@@ -93,8 +92,9 @@ function resultsText(r) {
 /** One piece as a line of the history. */
 export function pieceLine(p) {
   return `${p.date} ${p.channel}/${p.format} [${p.id}] idea: ${p.idea}; `
-    + `hook: ${p.hook}; world: ${p.visualWorld}; hero: ${p.heroDevice}; `
-    + `palette: ${p.paletteFamily}; ${resultsText(p.results)}`;
+    + `hook: ${p.hook}; world: ${p.visualWorld ?? 'not set'}; hero: ${
+    p.heroDevice ?? 'not set'}; palette: ${p.paletteFamily ?? 'not set'}; `
+    + resultsText(p.results);
 }
 
 /** The listed history: the last 12 months newest first, cut from the
