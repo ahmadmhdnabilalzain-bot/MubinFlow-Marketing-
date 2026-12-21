@@ -98,4 +98,35 @@ const AT = '2026-12-21T08:00:00Z';
     .map((f) => [f, row.can.includes(f), !!row.proofs?.[f]?.source,
       !!row.proofs?.[f]?.proof]), lip: row.can.includes('lip-sync') };
 }
+{ // 6. f-grammar: the order's shots carry a completed camera, the
+  // word lists are the media-gen ones, the real lint reads the scene
+  const src = (f) => import(new URL(`../../packages/media-gen/src/${f}`,
+    import.meta.url).href);
+  const { WORDS } = await import('./social-genfilm-look.mjs');
+  const { FILLER } = await src('lint-film-vocab.ts');
+  const v = await src('prompt-vocab.ts');
+  const mg = await src('index.ts');
+  const r = rig('look', [reel('2026-12-25', SPOKEN)]);
+  r.seams = socialSeams({ agents: { write: async () => [reel('2026-12-25',
+    SPOKEN)], repair: async (_b, p) => p, seat: async () => ({ ok: true }),
+  revise: async (_b, p) => p }, pictures: async () => ({
+    bytes: standInPng(), standIn: true }), base, platform: 'instagram',
+  jobsRoot: path.join(base, 'jobs'), job: 'INT-social-look',
+  briefOf: brief, catalogue: 'CAT', describe: async () => ({
+    text: 'WRITTEN DESCRIPTION' }), genPorts: async () => ({
+    ...fakePorts(r.log.calls), look: async (scene, o) => {
+      const l = mg.lintFilm(scene, { seconds: o.seconds });
+      return { faults: l.faults.map((x) => x.code) }; } }) });
+  const set = await r.seams.makeSet('c1', 'o-look', 1, AT);
+  const shots = r.log.calls.filter((c) => c.name === 'shot');
+  out.look = { ok: set.ok, prompts: shots.map((c) => c.arg.prompt),
+    added: set.pieces?.[0]?.film?.shots?.map((x) => x.look?.added),
+    drift: {
+      filler: WORDS.filler.filter((w) => !Object.keys(FILLER).includes(w)),
+      booster: WORDS.booster.filter((w) => !v.BOOSTERS.includes(w)),
+      screen: WORDS.screen.filter((w) => !v.SCREEN_TEXT.includes(w)),
+      label: WORDS.label.filter((w) => !v.LABELS.includes(w)) },
+    lint: mg.lintFilm('A cinematic tray; the camera orbits and zooms in',
+      { seconds: 4 }).faults.map((x) => x.code) };
+}
 console.log(JSON.stringify(out));

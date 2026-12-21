@@ -200,6 +200,15 @@ export async function genFilmPorts(o) {
           bytes: Buffer.from(got.files[0]) };
       });
     },
+    /** The completed scene read through the media-gen film lint (free,
+     * local): a refusal stops the film before any call is paid for;
+     * the fault codes are recorded on the shot. */
+    look: async (scene, { seconds: secs }) => {
+      const r = m.lintFilm(scene, { seconds: secs });
+      if (r.refusals.length) throw new Error('the scene is refused: '
+        + r.refusals.map((x) => x.message).join('; '));
+      return { faults: r.faults.map((x) => x.code) };
+    },
     sync: async (f) => {
       const need = measureLibsProblem();
       if (need) throw new Error(need);

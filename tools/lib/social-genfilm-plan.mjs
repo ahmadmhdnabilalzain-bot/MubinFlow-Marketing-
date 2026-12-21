@@ -6,6 +6,7 @@
 // words it is refused in, and the plan of shots (which model, which
 // start, how long). Nothing here sends a call. No file is read.
 import { sceneFaults } from './social-people.mjs';
+import { lookRefusal } from './social-genfilm-look.mjs';
 
 export const LIMITS = { shots: 3, totalSeconds: 14, minShot: 2,
   maxShot: 8, line: 160, scene: 400 };
@@ -41,7 +42,8 @@ function shotFaults(s, i, lang) {
   const out = [];
   if (!str(s.scene) || s.scene.length > LIMITS.scene) out.push(`${at}: `
     + `scene is 1 to ${LIMITS.scene} characters`);
-  else out.push(...sceneFaults(s.scene).map((x) => `${at}: ${x}`));
+  else out.push(...sceneFaults(s.scene).map((x) => `${at}: ${x}`),
+    ...lookRefusal(s.scene).map((x) => `${at}: ${x}`));
   if (s.line !== undefined) {
     if (!str(s.line) || s.line.length > LIMITS.line) out.push(`${at}: `
       + `line is 1 to ${LIMITS.line} characters`);
@@ -141,8 +143,7 @@ export function priceOf(plan, { rate = 50_000, speech = 100,
 /** The prompt of a shot: the scene, in English words, with the speaker
  * named when the shot is spoken. The words spoken are in the voice. */
 export function shotPrompt(shot, speakerLook) {
-  const tail = ' Vertical film, natural light, steady camera, no text '
-    + 'on screen.';
+  const tail = ' Vertical film, no text on screen.';
   if (!shot.spoken) return `${shot.scene}${tail}`;
   return `${shot.scene} Image 1 is the speaker: ${speakerLook.trim()} `
     + 'Keep the face and clothes exactly. The speaker looks at the camera '

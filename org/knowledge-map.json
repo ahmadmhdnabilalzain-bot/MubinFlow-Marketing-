@@ -12070,7 +12070,8 @@
    "byName": true,
    "in": {
     "social-content": {
-     "segment": "craft"
+     "segment": "studies",
+     "inline": false
     }
    }
   },
@@ -12083,9 +12084,24 @@
    "byName": true,
    "in": {
     "social-content": {
-     "segment": "craft"
+     "segment": "studies",
+     "inline": false
     }
    }
+  },
+  {
+   "match": "skills/external/cro/PROVENANCE.md",
+   "services": [
+    "website"
+   ],
+   "byName": true
+  },
+  {
+   "match": "skills/external/cro/SKILL.md",
+   "services": [
+    "website"
+   ],
+   "byName": true
   }
  ]
 }

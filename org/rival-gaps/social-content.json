@@ -4865,16 +4865,20 @@
     ]
    },
    "ours": [
-    "The order's shot prompt is the scene plus a fixed tail",
-    "(tools/lib/social-genfilm-plan.mjs shotPrompt); the coded film",
-    "grammar (packages/media-gen prompt-grammar-film.ts) is unused."
+    "The film ask completes each scene with one camera move, a lens",
+    "and the light and refuses hollow words (tools/lib/social-",
+    "genfilm-look.mjs)."
    ],
    "gap": [
-    "Parity audit 2026-12-21: BUILT-UNREACHED..",
-    "Read: docs/plan/parity/video-a.md"
+    "Closed 2026-12-21 (parity audit, unit f-grammar): the order's",
+    "film shots are checked and completed before any call, through",
+    "the media-gen film lint. Test tools/social-genfilm-",
+    "look.test.mjs and the reach case; free proof, not judged",
+    "(4tr)."
    ],
    "unit": "parity-f-grammar",
-   "status": "open"
+   "status": "closed-with-proof",
+   "proof": "docs/verification/f-grammar.txt"
   },
   {
    "id": "video-a.fal.parity-t03-first-last-frame",

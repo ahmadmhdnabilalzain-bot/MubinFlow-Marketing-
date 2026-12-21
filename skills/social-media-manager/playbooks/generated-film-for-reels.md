@@ -34,6 +34,13 @@ picture.
 - The line is the client's own words and holds no price, offer, date or
   claim the brief does not hold.
 
+Name the camera in every scene: one move, a lens and the light, in plain
+words ("slow push-in, 85 mm lens, warm window light"). Code completes what
+a scene leaves out (locked-off for a speaker, a slow push-in for a silent
+shot, a lens by the framing, soft window light) and refuses hollow words:
+a genre or quality word (cinematic, epic, beautiful, 8k, stunning) and any
+request for words on screen. Say what is seen instead.
+
 Code measures every spoken film: the mouth against the sound, and the
 speaker's face across the shots. A film that fails a measure is reported
 to you with the figures, so keep a spoken line short and the speaker

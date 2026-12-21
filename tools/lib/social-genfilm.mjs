@@ -12,6 +12,7 @@ import fs from 'node:fs';
 import path from 'node:path';
 import { filmRefusal, fitSeconds, planShots, shotPrompt }
   from './social-genfilm-plan.mjs';
+import { looksOf } from './social-genfilm-look.mjs';
 
 /** `{ error }` when the order cannot be made; the film record else. */
 export async function makeGenFilm({ w, plate, id, dir, d }) {
@@ -95,7 +96,7 @@ async function shots({ plan, film, plate, speaker, voice, id, dir, d }) {
     await d.lastFrame(file, last);
     start = fs.readFileSync(last);
     made.push({ id: s.id, spoken: s.spoken, start: s.start, fn: s.fn,
-      seconds: secs, file, costUsd: got.costUsd ?? 0 });
+      look: s.look, seconds: secs, file, costUsd: got.costUsd ?? 0 });
   }
   return made;
 }
@@ -131,7 +132,7 @@ async function measures({ made, speaker, d }) {
 }
 
 async function run({ film, plate, id, dir, d }) {
-  const plan = planShots(film);
+  const plan = await looksOf({ plan: planShots(film), d });
   const animatic = await previs({ plan, plate, id, dir, d });
   const speaker = await speakerOf({ film, id, dir, d });
   const voice = await voiceOf({ film, id, dir, d });
@@ -147,7 +148,7 @@ async function run({ film, plate, id, dir, d }) {
     height: probe.height, animatic: animatic.file,
     shots: made.map((m) => ({ id: m.id, spoken: m.spoken,
       ...(m.spoken && voice ? { voice: voice.voice } : {}),
-      start: m.start, fn: m.fn, seconds: m.seconds,
+      start: m.start, fn: m.fn, look: m.look, seconds: m.seconds,
       file: path.basename(m.file), costUsd: m.costUsd })),
     ...(voice ? { voice: { id: voice.voice, language: voice.language,
       seconds: voice.seconds, file: `${id}-voice.mp3`,

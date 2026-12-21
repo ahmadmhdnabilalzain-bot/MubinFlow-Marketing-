@@ -62,3 +62,18 @@ test('the catalogue row the film is made with can do what the flow '
     ['motion-transfer', true, true, true]]);
   assert.equal(c.lip, false);
 });
+test('f-grammar: the shots an order sends carry a camera move, a '
+  + 'lens and the light, and the word lists are the media-gen ones', () => {
+  const x = got.look;
+  assert.equal(x.ok, true);
+  assert.equal(x.prompts.length, 2);
+  assert.match(x.prompts[0], /Camera: locked-off/);
+  assert.match(x.prompts[0], /Lens: 50 mm/);
+  assert.match(x.prompts[1], /Camera: slow push-in/);
+  assert.match(x.prompts[1], /Light: soft window light/);
+  assert.deepEqual(x.added, [['move', 'lens', 'light'],
+    ['move', 'lens', 'light']]);
+  assert.deepEqual(x.drift, { filler: [], booster: [], screen: [],
+    label: [] });
+  assert.ok(x.lint.includes('film-filler'), x.lint.join());
+});
