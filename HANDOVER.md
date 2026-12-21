@@ -8,7 +8,7 @@
 
 ## START HERE (lead on the owner's next account, from 21 December)
 
-Updated: 2026-12-21T23:10Z (new lead)
+Updated: 2026-12-21T23:38Z (new lead)
 
 The owner is moving to another account again. Nothing is lost: all
 work is on GitHub, and this file, LEDGER.md and the chat record below
@@ -25,7 +25,7 @@ Read, in this order:
 
 Rule 4uw: push this file at least every 30 minutes while work runs.
 
-## Current state (21 December, 23:10Z)
+## Current state (21 December, 23:38Z)
 
 Lead session `session_01VEtrwk35GCShxK7z6Jiygu` (new account). Owner
 decisions today: LEDGER 4xy to 4yt. Detailed log of the day:
@@ -46,6 +46,15 @@ docs/history/handover-archive.md (top).
   signed brief v9, so the Marketing page, the Vision and the footer were
   missing. W-SITE-DOCS is fixing the source for all four documents; do
   not run the other three before that is joined.
+- The source fix is written (claude/w-site-docs 2122e6851) and with its
+  reviewer (session_01VEtrwnSE6vSWh7WsFx9nwe, claude/w-review-site-docs).
+- Trial home page 1b548be61 was sent back at 23:24Z: it did not match
+  the picked picture, had an empty scroll band and printed order rules.
+- Two units sent back after review: w-accept-reopen (its WebGL check let
+  bad files through) and three of the lead's own fixes
+  (lead/fix-review-1, local worktree /home/user/fix-review).
+- Tests filled the disk with order copies in /tmp (29 GB, cleared); the
+  clean-up is in lead/fix-review-1. Run suites with their own TMPDIR.
 - NEXT after the fix: website-brief v2, measurement-plan,
   arabic-brand-sheet, website-copy (each `make`), the client's approval,
   the Arabic headline gate (it runs inside website-visuals), design and
