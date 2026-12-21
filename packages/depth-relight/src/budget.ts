@@ -8,7 +8,7 @@ export function backingSize(
   image: { width: number; height: number },
   css: { width: number; height: number },
 ): { width: number; height: number } {
-  const ratio = Math.min(globalThis.devicePixelRatio || 1, 2);
+  const ratio = Math.max(1, Math.min(globalThis.devicePixelRatio || 1, 2));
   if (!css.width || !css.height) {
     return { width: image.width, height: image.height };
   }

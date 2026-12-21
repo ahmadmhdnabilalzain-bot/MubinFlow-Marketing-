@@ -19,6 +19,7 @@ const pascal = (s: string): string => s.split(/[^a-z0-9]+/i)
   .map((w) => w.charAt(0).toUpperCase() + w.slice(1)).join("");
 
 const MOUNT = `function mfLook(box, cfg) {
+  if (typeof IntersectionObserver !== "function") return () => {};
   const rm = matchMedia("(prefers-reduced-motion: reduce)").matches;
   const nav = navigator, con = nav.connection || {};
   const low = con.saveData || (nav.deviceMemory && nav.deviceMemory <= 2)
@@ -90,6 +91,7 @@ type MfNav = Navigator & { deviceMemory?: number;
   connection?: { saveData?: boolean } };
 
 function mfLook(box: HTMLElement, cfg: MfCfg): () => void {
+  if (typeof IntersectionObserver !== "function") return () => {};
   const rm = matchMedia("(prefers-reduced-motion: reduce)").matches;
   const nav = navigator as MfNav, con = nav.connection ?? {};
   const low = con.saveData || (nav.deviceMemory && nav.deviceMemory <= 2)

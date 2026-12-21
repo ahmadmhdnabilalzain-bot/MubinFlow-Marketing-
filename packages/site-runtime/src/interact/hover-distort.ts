@@ -60,6 +60,8 @@ function texture(gl: WebGLRenderingContext, img: HTMLImageElement): void {
 export function mountHoverDistort(img: HTMLImageElement, env: Env):
   HoverDistort | null {
   if (!distortWanted(env) || !img.complete || !img.naturalWidth) return null;
+  // Without it the canvas could not pause off screen: keep the picture.
+  if (typeof IntersectionObserver !== "function") return null;
   const host = img.parentElement;
   const doc = img.ownerDocument;
   if (!host || !hasWebgl(doc)) return null;

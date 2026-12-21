@@ -132,6 +132,18 @@ describe("no WebGL", () => {
   });
 });
 
+describe("no IntersectionObserver", () => {
+  it("leaves the plain picture, no canvas over it and no error",
+    async () => {
+      const { c, p, errors } = await open("/interact.en.html", {},
+        "delete window.IntersectionObserver;");
+      expect(await has(p, "distort")).toBe(false);
+      expect(await p.locator("#pimg ~ canvas").count()).toBe(0);
+      expect(errors).toEqual([]);
+      await c.close();
+    });
+});
+
 describe("right to left", () => {
   it("places the sound toggle at the inline end (left in Arabic)",
     async () => {

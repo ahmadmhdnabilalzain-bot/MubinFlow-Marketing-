@@ -115,8 +115,10 @@ function boot(): void {
     $(`export-${f}`).onclick = () => exportCode(f);
   $("closedialog").onclick = () => { $("dialog").hidden = true; };
   select(row.id);
-  new IntersectionObserver((es) => {
-    seen = es[es.length - 1]!.isIntersecting; }).observe(canvas);
+  if (typeof IntersectionObserver === "function") {
+    new IntersectionObserver((es) => {
+      seen = es[es.length - 1]!.isIntersecting; }).observe(canvas);
+  }
   requestAnimationFrame(frame);
 }
 boot();

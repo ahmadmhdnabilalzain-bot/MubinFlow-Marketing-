@@ -2,6 +2,7 @@ import { useEffect, useId, useRef, useState, type ReactNode } from "react";
 import { MarketingIcon } from "../icons";
 import { useMarketing } from "../context";
 import { MarketingHeading } from "../primitives";
+import { lockScroll } from "./scroll-lock";
 
 export type MarketingDialogProps = { open: boolean; onClose: () => void;
   title: string; children: ReactNode };
@@ -20,11 +21,8 @@ export function MarketingDialog(p: MarketingDialogProps) {
   }, [p.open]);
   // Scroll lock: the page behind stays where it is while this is open.
   useEffect(() => {
-    if (!p.open) return;
-    const root = document.documentElement;
-    const before = root.style.overflow;
-    root.style.overflow = "hidden";
-    return () => { root.style.overflow = before; };
+    if (p.open) return lockScroll(document.documentElement);
+    return undefined;
   }, [p.open]);
   return (
     <dialog ref={ref} className="mf-dialog mf-root" lang={lang} dir={dir}

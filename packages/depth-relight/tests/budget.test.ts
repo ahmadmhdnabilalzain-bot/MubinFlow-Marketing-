@@ -13,6 +13,11 @@ describe("backingSize", () => {
     expect(backingSize(image, { width: 128, height: 96 }))
       .toEqual({ width: 256, height: 192 });
   });
+  it("holds a pixel ratio below 1 at 1", () => {
+    vi.stubGlobal("devicePixelRatio", 0.5);
+    expect(backingSize(image, { width: 128, height: 96 }))
+      .toEqual({ width: 128, height: 96 });
+  });
   it("never grows past the picture, and keeps it when unmeasured", () => {
     vi.stubGlobal("devicePixelRatio", 2);
     expect(backingSize(image, { width: 900, height: 900 }))
