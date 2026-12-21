@@ -4,6 +4,7 @@
 import fs from 'node:fs';
 import path from 'node:path';
 import { loopConfig, reviewHeld } from './gen-loop-config.mjs';
+import { verdictOf } from './make-rules.mjs';
 import { liftFor } from './review-lift.mjs';
 
 /** The sign-off step a lift must name, at its version. */
@@ -31,23 +32,30 @@ export function spendLift(order, runsDir, version, cfg = loopConfig(),
     ownerLift: lift, docVersion: version, reviews }, null, 1));
 }
 
-/** The reviews already paid for on this version of the document, as
- * [{ text, abs }], when the last of them asked for changes; [] when the
- * document was not reviewed or was approved. A run carries on from them
- * and never pays for the same review again. */
+/** The reviews already paid for up to this version of the document.
+ * `reviews`: [{ text, abs, costUsd }]; `of`: the version the last one
+ * read; `sentBack`: it asked for changes on this very version, so the
+ * maker is next; `approved`: it approved this very version. A run carries
+ * on from them and never pays for the same review again. */
 export function reviewsOf(runsDir, version, first) {
+  const none = { reviews: [], sentBack: false, approved: false };
   let rec;
   try {
     rec = JSON.parse(fs.readFileSync(path.join(runsDir, LOOP_FILE),
       'utf8'));
-  } catch { return []; }
-  if (rec.docVersion !== version) return [];
+  } catch { return none; }
+  if (!(rec.docVersion <= version)) return none;
   // a record of 21 December names no file: it was the first review
   const files = rec.reviews?.length ? rec.reviews : [first];
-  if (!files.every((f) => fs.existsSync(f))) return [];
-  const out = files.map((f) => ({ abs: f, costUsd: 0, text:
+  if (!files.every((f) => fs.existsSync(f))) return none;
+  const reviews = files.map((f) => ({ abs: f, costUsd: 0, text:
     fs.readFileSync(f, 'utf8').split('\n---\n\nFiles sent')[0].trim() }));
-  return /^VERDICT: changes-asked/.test(out.at(-1).text) ? out : [];
+  const verdict = verdictOf(reviews.at(-1).text);
+  const same = rec.docVersion === version;
+  const asked = verdict === 'changes-asked';
+  const approved = same && verdict === 'approved';
+  return asked || approved ? { reviews, of: rec.docVersion,
+    sentBack: same && asked, approved } : none;
 }
 
 /** Why a paid expansion may not run, or null. */

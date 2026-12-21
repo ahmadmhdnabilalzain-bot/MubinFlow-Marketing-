@@ -194,6 +194,8 @@ async function judge(w, order, base, deps, c) {
       ? [COUNCIL_RULE] : [])];
     return { kind: 'gate', fix, whole: fix };
   }
+  // this very document was approved and paid for by a stopped run
+  if (c.approved === c.doc.record.envelope.version) return { approved: true };
   const eyes = await freshEyes(order, base.job, body, deps);
   if (eyes.length > 0) return { kind: 'gate', fix: eyes, whole: eyes };
   const held = deps.ask ? null : cardHeld(order, base, deps, c);
@@ -232,14 +234,19 @@ const revision = (start, c, fix) => ({ agent: 'creative-director',
     .map((x) => x.text)), extra: start.extra, builtFrom: start.builtFrom,
   version: c.doc.record.envelope.version });
 
-/** Takes up the reviews a stopped run already paid for on this very
- * document: the maker corrects them first. */
-function carryOn(order, base, c) {
-  if (!c.doc || !cardPickOf(order)) return false;
-  c.reviews = reviewsOf(base.runsDir, c.doc.record.envelope.version,
+/** Takes up the reviews a stopped run already paid for: the maker
+ * answers the last one first, or, when it already has, the next review
+ * is a later one. */
+async function carryOn(w, order, base, c) {
+  const none = { reviews: [], sentBack: false };
+  if (!c.doc || !cardPickOf(order)) return none;
+  const had = reviewsOf(base.runsDir, c.doc.record.envelope.version,
     reviewPath(c.dir, ART, 1));
-  if (c.reviews.length > 0) c.before = c.doc.record.body;
-  return c.reviews.length > 0;
+  if (had.reviews.length === 0) return none;
+  Object.assign(c, { reviews: had.reviews,
+    approved: had.approved ? had.of : undefined,
+    before: (await docOf(w, ART, had.of))?.record.body });
+  return had;
 }
 
 /** The maker's runs and the reviews, over the product store. A third
@@ -254,10 +261,11 @@ async function loop(w, order, life, base, deps, c) {
     (life.after ?? 0) + 1, c.distinctRel, c.directions);
   let next = c.doc ? null : start;
   const spent = { gate: 0, review: 0 };
-  if (carryOn(order, base, c)) {
+  const had = await carryOn(w, order, base, c);
+  if (had.sentBack) {
     next = revision(start, c, [pointerOf(c.reviews.length)]);
-    spent.review = 1;
   }
+  spent.review = had.reviews.length;
   for (let n = 0; n < 8; n++) {
     if (next) {
       const r = await runOne(w, ART, life, next, c.doc, base, deps);
@@ -271,8 +279,7 @@ async function loop(w, order, life, base, deps, c) {
     if (j.approved) return { runs, doc: c.doc };
     const { kind, fix, whole } = j;
     // no maker is paid for a correction whose review is held
-    if (kind === 'held' || (kind === 'review'
-      && cardHeld(order, base, deps, c, 1))) {
+    if (kind === 'held' || cardHeld(order, base, deps, c, 1)) {
       return { runs, why: refusalOf(base, 'make-lift-spent: the next '
         + 'review of this document is held, so nothing is filed', whole) };
     }
@@ -291,10 +298,13 @@ const judgeCost = (file) => (fs.existsSync(file)
 
 /** The record of the made concept, awaiting the director's sign-off. */
 function recordOf(order, runs, c, cost) {
-  const at = (k) => uae(Date.parse(runs.at(k)?.run?.[k === 0 ? 'startedAt'
-    : 'endedAt'] ?? Date.now()));
+  const at = (k) => {
+    const t = runs.at(k)?.run?.[k === 0 ? 'startedAt' : 'endedAt'];
+    return uae(t ? Date.parse(t) : Date.now());
+  };
   return { artifact: ART, role: 'creative-director', kind: 'make',
-    model: runs.at(-1)?.model ?? 'unknown', round: runs.length,
+    model: runs.at(-1)?.model ?? 'unknown',
+    round: Math.max(1, runs.length),
     files: [rel(c.docFile)], findings: 0, points: [],
     returns: runs.filter((r) => r.kind === 'submit').length,
     decidedBy: null, done: true, started: at(0), finished: at(-1),
@@ -353,10 +363,11 @@ async function expandCard(w, fileName, order, life, base, deps, council,
     // the lift must name the version this run's review will judge: the
     // stored one, or the next when that one was already sent back
     const at = currentOf(had, from)?.record.envelope.version;
-    const sentBack = at !== undefined && reviewsOf(base.runsDir, at,
-      reviewPath(c.dir, ART, 1)).length > 0;
-    const held = reviewBlock(order, base.runsDir, deps.loopCfg,
-      at === undefined ? (from.after ?? 0) + 1 : at + (sentBack ? 1 : 0));
+    const paid = at === undefined ? {} : reviewsOf(base.runsDir, at,
+      reviewPath(c.dir, ART, 1));
+    const held = paid.approved ? null : reviewBlock(order, base.runsDir,
+      deps.loopCfg, at === undefined ? (from.after ?? 0) + 1
+        : at + (paid.sentBack ? 1 : 0));
     if (held) return refuse([held]);
   }
   c.kept = [cardConcept(order, pickedCard(order), brandHeader(order), rule)];
@@ -386,7 +397,8 @@ async function finishMake(w, fileName, order, life, base, deps, council, c,
   order.records.push(rec);
   order.approvals = [...(order.approvals ?? []), trailOf(ART,
     rec.role, rec.finished)];
-  await logRuns(w, ART, [rec], made.runs.slice(-1));
+  await logRuns(w, ART, [rec], made.runs.length > 0 ? made.runs.slice(-1)
+    : [{ version: envelope.version }]);
   deps.write(fileName, order);
   console.log(`RECORDED ${ART} make by ${rec.role} (USD `
     + `${cost.toFixed(4)})\nAWAITING the creative director's sign-off: `
