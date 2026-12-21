@@ -164,5 +164,14 @@
       "tools/rival-gaps.test.mjs: planted: both or neither of aspect and",
       "tools/rival-gaps.test.mjs: the gate refuses a service with an open row"
     ]
+  },
+  {
+    "id": "4vz",
+    "class": "rule",
+    "grade": "partial",
+    "evidence": [
+      "tools/ledger-map.test.mjs"
+    ],
+    "why": "4K export off for clients; the code switch is briefed"
   }
 ]

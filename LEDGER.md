@@ -3857,3 +3857,8 @@ The owner's words are in
   map each rival's techniques and tools, build each one we lack, prove
   it with a built output and a test; judging comes only after all of
   that is merged and green. "Reels exist on both sides" closes nothing.
+- **4vz** (2026-12-21) Owner: "We dont do 4k at the moment. That might
+  be done after a month or so." Rule: no 4K output is offered or made
+  now; video exports top out at 1920 wide. The 4K export built
+  overnight (cap-bake-exports) stays in code, switched off for clients
+  until the owner turns it on.
