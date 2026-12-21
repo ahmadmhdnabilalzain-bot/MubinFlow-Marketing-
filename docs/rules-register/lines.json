@@ -38122,8 +38122,8 @@
    "kinds": "all",
    "check": "code",
    "evidence": [
-    "tools/contra-pool.test.mjs",
-    "tools/judge-standards.test.mjs"
+    "tools/cd-perfection.test.mjs",
+    "tools/contra-pool.test.mjs"
    ]
   },
   {
@@ -38773,9 +38773,9 @@
    ]
   },
   {
-   "id": "org/gen-loop-skip.json:217",
+   "id": "org/gen-loop-skip.json:223",
    "file": "org/gen-loop-skip.json",
-   "line": 217,
+   "line": 223,
    "words": [
     "\"why\": \"a test baseline, never delivered\","
    ],
@@ -40249,9 +40249,9 @@
    ]
   },
   {
-   "id": "org/ledger-debt.json:488",
+   "id": "org/ledger-debt.json:466",
    "file": "org/ledger-debt.json",
-   "line": 488,
+   "line": 466,
    "words": [
     "\"scope.ts, not in U03, must call it.\""
    ],
@@ -40263,9 +40263,9 @@
    ]
   },
   {
-   "id": "org/ledger-debt.json:919",
+   "id": "org/ledger-debt.json:787",
    "file": "org/ledger-debt.json",
-   "line": 919,
+   "line": 787,
    "words": [
     "\"plan\": \"capability map marks only these exceptions; test ",
     "refuses others\","
@@ -40278,9 +40278,9 @@
    ]
   },
   {
-   "id": "org/ledger-debt.json:1091",
+   "id": "org/ledger-debt.json:892",
    "file": "org/ledger-debt.json",
-   "line": 1091,
+   "line": 892,
    "words": [
     "\"Built: catalogue, recount, never-sold test, verdicts ",
     "void.\","
@@ -40293,24 +40293,9 @@
    ]
   },
   {
-   "id": "org/ledger-debt.json:1110",
+   "id": "org/ledger-debt.json:933",
    "file": "org/ledger-debt.json",
-   "line": 1110,
-   "words": [
-    "\"plan\": \"brief v7 and a read-back fact: all-in-one, never ",
-    "only CRM/ERP\","
-   ],
-   "kinds": "all",
-   "check": "code",
-   "evidence": [
-    "tools/ledger-map.test.mjs",
-    "tools/video-paths.test.mjs"
-   ]
-  },
-  {
-   "id": "org/ledger-debt.json:1143",
-   "file": "org/ledger-debt.json",
-   "line": 1143,
+   "line": 933,
    "words": [
     "\"plan\": \"pre-make gate in every make tool; banned paths ",
     "removed\","
@@ -41992,6 +41977,38 @@
    ]
   },
   {
+   "id": "org/ui-bans-fixtures.json:148",
+   "file": "org/ui-bans-fixtures.json",
+   "line": 148,
+   "words": [
+    "\"reason\": \"rival site captures and proof pages, never ",
+    "client output\""
+   ],
+   "kinds": "all",
+   "check": "review",
+   "reasonKey": "guidance",
+   "reason": [
+    "guidance to an agent: the door hands it over (tested), and ",
+    "whether the work obeys it is judged by the reviewers"
+   ]
+  },
+  {
+   "id": "org/ui-bans-fixtures.json:153",
+   "file": "org/ui-bans-fixtures.json",
+   "line": 153,
+   "words": [
+    "\"reason\": \"proof pages of the web blocks: a study, never ",
+    "client output\""
+   ],
+   "kinds": "all",
+   "check": "review",
+   "reasonKey": "guidance",
+   "reason": [
+    "guidance to an agent: the door hands it over (tested), and ",
+    "whether the work obeys it is judged by the reviewers"
+   ]
+  },
+  {
    "id": "org/verdict-void.json:7",
    "file": "org/verdict-void.json",
    "line": 7,
@@ -42007,9 +42024,9 @@
    ]
   },
   {
-   "id": "org/video-paths.json:217",
+   "id": "org/video-paths.json:262",
    "file": "org/video-paths.json",
-   "line": 217,
+   "line": 262,
    "words": [
     "\"why\": \"used for a still; the viewer refuses a film (4ox)\""
    ],
@@ -42020,11 +42037,25 @@
    ]
   },
   {
-   "id": "org/video-paths.json:222",
+   "id": "org/video-paths.json:267",
    "file": "org/video-paths.json",
-   "line": 222,
+   "line": 267,
    "words": [
     "\"why\": \"exports only; the viewer refuses a film (4ox)\""
+   ],
+   "kinds": "all",
+   "check": "code",
+   "evidence": [
+    "tools/video-paths.test.mjs"
+   ]
+  },
+  {
+   "id": "org/video-paths.json:307",
+   "file": "org/video-paths.json",
+   "line": 307,
+   "words": [
+    "\"why\": \"the creative director reads paths and measures, ",
+    "never the bytes\""
    ],
    "kinds": "all",
    "check": "code",
