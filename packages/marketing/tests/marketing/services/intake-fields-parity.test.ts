@@ -8,6 +8,7 @@ import {
   MARKETING_INTAKE_SCENARIOS, MARKETING_INTAKE_SERVICES,
   MARKETING_INTAKE_STAGES, MARKETING_SIGNUP_COMING,
   MARKETING_SIGNUP_SERVICES, marketingClientArabicShown,
+  marketingClientLineHeld,
 } from "@payroll/contract";
 import {
   marketingIntakeFieldsOf, marketingIntakeSet, marketingIntakeSource,
@@ -70,8 +71,11 @@ describe.each([...MARKETING_INTAKE_SERVICES])("the set of %s", (service) => {
     for (const q of set.stages.flatMap((s) => s.questions)) {
       expect(ids.has(q.id)).toBe(false);
       ids.add(q.id);
-      expect(ARABIC.test(marketingIntakeText(q.ar))).toBe(arabicShown);
-      if (!arabicShown) expect(q.ar).toEqual(q.en);
+      // a held question (4wa) is English until its Arabic is written
+      const shown = arabicShown && !marketingClientLineHeld(
+        `intake-${service}.q.${q.id}`);
+      expect(ARABIC.test(marketingIntakeText(q.ar))).toBe(shown);
+      if (!shown) expect(q.ar).toEqual(q.en);
       expect(ARABIC.test(marketingIntakeText(q.en))).toBe(false);
       expect(existsSync(new URL(`skills/${marketingIntakeSource(q)}`,
         ROOT))).toBe(true);

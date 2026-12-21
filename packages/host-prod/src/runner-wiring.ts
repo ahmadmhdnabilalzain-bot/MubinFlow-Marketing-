@@ -11,6 +11,7 @@ import { searchWiring, type Ask } from "./search-doors";
 import { gscOf } from "./search-gsc";
 import type { RunnerWiring } from "./runner-steps";
 import { logoWiring } from "./logo-wiring";
+import { namingAgentOf } from "./logo-naming-agent";
 import { httpsMailTransport } from "./mail-transport";
 import { reportMail } from "./runner-mail";
 import { registerSchedule } from "./schedule-doors";
@@ -169,7 +170,8 @@ export async function wiringOf(h: ProdHost, env: Env = process.env,
   const mail = httpsMailTransport(env);
   await sayWhat(h, env, tools, mail);
   const self: { w?: RunnerWiring } = {};
-  const logo = logoWiring(h, () => self.w!, "runner");
+  const naming = await namingAgentOf(env);
+  const logo = logoWiring(h, () => self.w!, "runner", naming);
   // the ads order's doors, made once for the host (ads-doors.ts)
   const ads = await adsDoorsOf(h);
   const wired: RunnerWiring = { env, mail, ...(search ? { search } : {}),
