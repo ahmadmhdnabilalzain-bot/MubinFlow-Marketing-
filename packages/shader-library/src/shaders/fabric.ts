@@ -59,8 +59,8 @@ float sp=pow(.5+.5*cos(2.*(a-u_a)),5.);
 float sp2=pow(.5+.5*cos(2.*(a+u_a*2.)+1.),9.);
 vec3 c=ramp(.2+.25*gr+.55*sp*u_i);
 c+=u_c[4]*sp2*.35*(gr+.3)*u_i;
-float disc=smoothstep(.92,.9,r)*smoothstep(.12,.14,r);
-float rim=smoothstep(.02,.0,abs(r-.9));
+float disc=(1.-smoothstep(.9,.92,r))*smoothstep(.12,.14,r);
+float rim=(1.-smoothstep(.0,.02,abs(r-.9)));
 vec3 bg=u_c[0]*(1.-.5*r*.5);
 return mix(bg,c,disc)+u_c[4]*rim*.4;}` },
 ];

@@ -10,10 +10,10 @@ export const LIGHT_SHADERS: MarketingShaderDef[] = [
     body: `vec3 shade(vec2 p){vec3 c=ramp(.04+.06*(p.y*.5+.5));
 vec2 s=p-vec2(-1.3,-.9);float a=atan(s.y,s.x);float r=length(s);
 float aim=.55+.45*sin(u_a);
-float cone=smoothstep(u_x,0.,abs(a-aim))*exp(-r*.45);
+float cone=(1.-smoothstep(0.,u_x,abs(a-aim)))*exp(-r*.45);
 float haze=fbm(p*2.+lp(.5));
 c+=ramp(.55+.4*cone)*cone*(.4+.9*haze)*u_i;
-c+=u_c[4]*smoothstep(.03,.0,abs(a-aim))*exp(-r*.8)*.5*u_i;
+c+=u_c[4]*(1.-smoothstep(.0,.03,abs(a-aim)))*exp(-r*.8)*.5*u_i;
 c+=u_c[3]*exp(-r*6.)*.9*u_i;
 return c;}` },
   { id: "louver-laser", name: "Louver laser", family: "light",
@@ -23,7 +23,7 @@ return c;}` },
       default: 11 },
     body: `vec3 shade(vec2 p){float g=p.y*u_x*.5;float id=floor(g);
 float f=fract(g);
-float slat=smoothstep(.0,.15,f)*smoothstep(1.,.85,f);
+float slat=smoothstep(.0,.15,f)*(1.-smoothstep(.85,1.,f));
 float ph=hs(vec2(id,4.))*TAU;
 float beam=pow(.5+.5*sin(p.x*3.-u_a+ph),8.);
 vec3 c=mix(u_c[0],u_c[1],.3)*(.4+.6*slat);
@@ -41,7 +41,7 @@ float rays=pow(vp(vec2(a/TAU*P,0.)+lp(1.4)*vec2(0.,1.)+vec2(0.,5.),P),2.5);
 float cor=exp(-r*(2.4-rays*.8))*(1.+.15*sin(u_a*2.));
 vec3 c=ramp(.05+.9*cor*u_i);
 c+=u_c[3]*rays*exp(-r*1.4)*.5*u_i;
-float core=smoothstep(.34+.02*sin(u_a),.3,r);
+float core=(1.-smoothstep(.3,.34+.02*sin(u_a),r));
 return mix(c,u_c[4],core*.95);}` },
   { id: "ember-plume", name: "Ember plume", family: "light",
     about: "A plume of heat rising and curling into the dark.",

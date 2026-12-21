@@ -22,16 +22,16 @@ float P=2.7;
 float zi=floor(zw/P),zf=fract(zw/P);
 vec2 q=vec2((a-.5)*2.73,(zf-.5)*P);
 float m=rb(q,vec2(1.365,1.05),.2);
-float al=smoothstep(.012,-.012,m)*step(abs(ts),.65);
+float al=(1.-smoothstep(-.012,.012,m))*step(abs(ts),.65);
 float id=zi*2.+side;
 vec2 uv=vec2(clamp((q.y/2.1)+.5,0.,1.),clamp(side>.5?a:1.-a,0.,1.));
 vec3 c=face(uv,id);
 float edge=smoothstep(.0,.09,-m);
 c*=.9+.1*edge;
 c=mix(c*1.04,c,smoothstep(.2,.9,uv.y));
-c+=vec3(1.)*smoothstep(.02,.0,abs(m+.012))*.07;
+c+=vec3(1.)*(1.-smoothstep(.0,.02,abs(m+.012)))*.07;
 float sp=fract(u_time*.2+h1(id)*3.)*2.6-.8;
-c+=vec3(1.,.97,.9)*smoothstep(.16,.0,abs(uv.x*.9+uv.y*.5-sp))*.16*al;
+c+=vec3(1.,.97,.9)*(1.-smoothstep(.0,.16,abs(uv.x*.9+uv.y*.5-sp)))*.16*al;
 c=mix(vec3(lum(c)),c,1.14);
 c=(c-.5)*1.06+.5;
 return vec4(c,al);}
@@ -61,7 +61,7 @@ vec4 s2=card(th,zw+sm*.55);
 vec4 cd=vec4((s0.rgb*s0.a+s1.rgb*s1.a+s2.rgb*s2.a)
 /max(s0.a+s1.a+s2.a,.001),(s0.a+s1.a+s2.a)/3.);
 float mm=cm(th,zw);
-float shd=smoothstep(.55,.0,mm)*(1.-cd.a)*.2*clamp(far*1.4,0.,1.);
+float shd=(1.-smoothstep(.0,.55,mm))*(1.-cd.a)*.2*clamp(far*1.4,0.,1.);
 vec3 col=mix(gnd*(1.-shd*(.6+.4*dk)),cd.rgb,cd.a*clamp(far*1.25,0.,1.));
 vec3 haze=mix(gnd,vec3(1.),.55*(1.-dk)+.12*dk);
 col=mix(col,haze,exp(-rad*3.2)*.18*(1.-far*cd.a*.6));

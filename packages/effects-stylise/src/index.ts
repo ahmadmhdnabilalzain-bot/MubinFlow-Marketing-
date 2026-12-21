@@ -36,3 +36,4 @@ export function stylise(id: string, src: MarketingRaster,
     + STYLISE_IDS.join(', '));
   return run(src, options);
 }
+export { WEB_BLOCKS } from "./web-blocks";

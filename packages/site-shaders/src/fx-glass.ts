@@ -21,18 +21,19 @@ return smin(box(q,.6),box(rot(.7854)*q,.6),.09)-.02;}
 float bars(vec2 p,float k,float sp,float w,float ph){
 float x=p.x*k+u_time*sp+ph;
 float f=abs(fract(x)-.5);
-return smoothstep(w,w*.3,f);}
+return (1.-smoothstep(w*.3,w,f));}
 vec3 field(vec2 p){
 vec3 warm=mix(u_c[2],u_c[4],.12);
 float t=u_time*.12;
 vec3 s=u_c[0]*.2;
-s+=warm*.2*smoothstep(1.2,.0,length(p-vec2(-.7+.3*sin(t),.35)));
-s+=u_c[3]*.14*smoothstep(1.2,.0,length(p-vec2(.75,-.45+.2*cos(t*1.3))));
+s+=warm*.2*(1.-smoothstep(.0,1.2,length(p-vec2(-.7+.3*sin(t),.35))));
+s+=u_c[3]*.14*(1.-smoothstep(.0,1.2,length(p-vec2(.75,-.45+.2*cos(t*1.3)))));
 float sw=p.x*.9+p.y*.35-1.1*sin(t*.9);
-s+=mix(warm,u_c[3],clamp(.5+.5*p.x,0.,1.))*.22*smoothstep(1.1,.0,length(p));
-s+=mix(warm,u_c[4],.3)*smoothstep(.1,.02,abs(sw))*2.4;
-s+=u_c[3]*smoothstep(.03,.0,abs(sw+.3))*1.4;
-s+=u_c[4]*smoothstep(.012,.0,abs(sw-.22))*1.4;
+s+=mix(warm,u_c[3],clamp(.5+.5*p.x,0.,1.))*.22
+*(1.-smoothstep(.0,1.1,length(p)));
+s+=mix(warm,u_c[4],.3)*(1.-smoothstep(.02,.1,abs(sw)))*2.4;
+s+=u_c[3]*(1.-smoothstep(.0,.03,abs(sw+.3)))*1.4;
+s+=u_c[4]*(1.-smoothstep(.0,.012,abs(sw-.22)))*1.4;
 if(u_hasTex>.5)s+=backdrop(p)*.8;
 return s;}
 void main(){
@@ -44,7 +45,7 @@ vec2 e=vec2(.012,0.);
 vec2 g=normalize(vec2(star(p+e)-star(p-e),
 star(p+e.yx)-star(p-e.yx))+1e-5);
 float depth=-d;
-float inside=smoothstep(px,-px,d);
+float inside=(1.-smoothstep(-px,px,d));
 float b1=1.-smoothstep(.0,.1,depth);
 float b2=0.;
 float slope=b1*b1*1.4;
@@ -54,11 +55,11 @@ vec3 c=vec3(field(p+off*(1.-ca)).r,field(p+off).g,
 field(p+off*(1.+ca)).b);
 c*=mix(vec3(1.),u_c[3]*1.1,.3*inside)*mix(1.,.62,inside*(1.-b1));
 float gl=abs(p.x*.6+p.y-.15*sin(u_time*.3));
-c+=mix(u_c[3],u_c[4],.5)*smoothstep(.1,.0,gl)*.22*inside*(1.-b1);
+c+=mix(u_c[3],u_c[4],.5)*(1.-smoothstep(.0,.1,gl))*.22*inside*(1.-b1);
 vec3 wc=mix(u_c[2],u_c[4],.1)*.14;
 float gx=clamp(.5+.8*(p.x+p.y*.4),0.,1.);
 c+=mix(wc,u_c[3]*.1,gx)*inside*(1.-b1);
-float eng=smoothstep(px*1.6,0.,abs(depth-.24));
+float eng=(1.-smoothstep(0.,px*1.6,abs(depth-.24)));
 c+=u_c[4]*eng*.42*inside*smoothstep(.1,.18,depth);
 vec3 L=normalize(vec3(-.6,.7,.4));
 vec3 n3=normalize(vec3(g*slope*.8,1.));

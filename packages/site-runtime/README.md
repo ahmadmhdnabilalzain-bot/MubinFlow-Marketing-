@@ -91,3 +91,29 @@ no claim that a site meets any law or standard.
   Screen-reader and device checks are not done; automated checks only.
 
 Demo: `/consent.en.html` and `/consent.ar.html`.
+
+## Web-b blocks (`src/web-b/`, R1)
+
+Every block is exported from `src/index.ts` as a `webB*` namespace and
+listed in `src/web-b/catalogue.ts` (the web block catalogue,
+`org/web-blocks.json`).
+
+- `web-b/alpha`: `mountAlpha`, a cut-out product loop that keeps alpha.
+- `web-b/ar`: `mountAr`, a model viewer with an AR button where the
+  device has one.
+- `web-b/atmos`: `mountAtmos`, height fog, light shafts, smoke ribbons.
+- `web-b/audio`: `mountAudio`, sound cues and an ambient bed behind a
+  visible toggle.
+- `web-b/clip`: `mountClip`, a glTF clip scrubbed by scroll or click.
+- `web-b/explode`: `mountExplode`, named parts that slide apart on scroll.
+- `web-b/fluid`: `mountFluid`, a stable-fluids field under the pointer.
+- `web-b/hls`: `mountHls`, an adaptive muted film with a poster floor.
+- `web-b/keys`: `mountKeys`, multi-stop scroll keyframe groups.
+- `web-b/ktx2`: `loadModel`, glTF with KTX2 textures and a fallback.
+- `web-b/loader`: `mountLoader`, an intro wait with real byte progress.
+- `web-b/msdf`: `mountMsdfText`, sharp text and numbers inside a scene.
+- `web-b/portal`: `mountPortal`, a stencil frame with a scene in a scene.
+- `web-b/post`: `buildGradedPost`, grade, dither, reflections, bloom, DoF.
+- `web-b/screen`: `mountScreen`, a video on the screen of a 3D device.
+- `web-b/shatter`: `mountShatter`, a model that bursts into shards.
+- `web-b/strands`: `mountStrands`, hair or fur strands with wind.

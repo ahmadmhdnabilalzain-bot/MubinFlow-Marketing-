@@ -9,9 +9,9 @@ export const LIMITS = {
   maxShots: 12, minShotSeconds: 0.5, maxShotSeconds: 15,
   maxJoinSeconds: 3, minVisibleSeconds: 0.25,
   minCrf: 12, maxCrf: 40, maxTotalFrames: 3600,
-  // Megapixels drawn a second (width x height x fps): 4K at 60 fps
-  // is the most the software renderer is asked for.
-  maxMegapixelsPerSecond: 500,
+  // Megapixels drawn a second (width x height x fps): 3840x2160 at
+  // 120 fps (995) is the most a sequence may ask for.
+  maxMegapixelsPerSecond: 1000,
   // Longest side of one picture, still or frame.
   minSide: 2, maxSide: 8192,
 };
@@ -99,7 +99,7 @@ export function checkBudget(o: SequenceSpec, frames: number,
   if (mp > LIMITS.maxMegapixelsPerSecond)
     out.push(`${w}x${h} at ${o.fps} fps is over the pixel budget ` +
       `(${Math.round(mp)} of ${LIMITS.maxMegapixelsPerSecond} megapixels a ` +
-      `second); lower the width to 1920 for 120 fps`);
+      `second); lower the width or the fps`);
   if (frames > LIMITS.maxTotalFrames)
     out.push(`${frames} frames is over the ${LIMITS.maxTotalFrames} ` +
       `frame limit; shorten the sequence or lower the fps`);

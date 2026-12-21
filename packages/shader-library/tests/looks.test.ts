@@ -7,6 +7,7 @@ import { describe, expect, it } from "vitest";
 import { existsSync, readFileSync } from "node:fs";
 import path from "node:path";
 import { catalogueRows } from "../live/gen-looks";
+import { answersOf } from "../live/sources";
 import { parseRange, slugOf } from "../live/classify";
 import looksJson from "../src/looks/looks.json";
 import { MARKETING_TECHNIQUES, marketingTechniqueById }
@@ -29,14 +30,14 @@ const schemaOf = (r: MarketingLookRow) => marketingLookSchema(r,
 describe("the looks answer the catalogue", () => {
   it("has one look for every catalogue shader row, none extra", () => {
     const urls = cat.map((r) => r.url).sort();
-    const answered = LOOKS.flatMap((l) => l.answers).sort();
+    const answered = LOOKS.flatMap(answersOf).sort();
     expect(answered).toEqual(urls);
     expect(LOOKS.length).toBe(urls.length);
   });
   it("carries every range of its row, same bounds, step and default",
     () => {
     for (const c of cat) {
-      const l = LOOKS.find((x) => x.answers.includes(c.url))!;
+      const l = LOOKS.find((x) => answersOf(x).includes(c.url))!;
       const want = c.controls.ranges.map(parseRange).map((p) =>
         [p.min, p.max, p.step, p.def].join("/")).sort();
       const have = [...l.ranges.map((r) => [r.min, r.max, r.step, r.def]),

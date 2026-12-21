@@ -35,7 +35,8 @@ describe("the background picture's name is a safe URL", () => {
     return /url\('([^']*)'\)/.exec(html)![1]!;
   };
   it("keeps # and ? out of the URL's own syntax", () => {
-    expect(url("/w/tea #1?.png")).toBe("assets/tea%20%231%3F.png");
+    expect(url("/w/tea #1?.png")).toMatch(
+      /^assets\/tea%20%231%3F-[0-9a-f]{8}\.png$/);
   });
   it("a quote in the name cannot close the string", () => {
     expect(url("/w/it's.png")).not.toContain("'");

@@ -1,0 +1,72 @@
+fix-followups-3a live proofs, 2026-12-20/21 (spend: USD 0, no paid call)
+
+1. Picture URLs (motion-html). New tests/picture-urls.test.ts: lower
+   third, kinetic type, end card and logo reveal (scene plate) with a
+   picture named "it's #1?100%.png": 4 fail before, 4 pass after.
+   Fix: one helper urlName in templates/util.ts (encodeURIComponent,
+   quote as %27, then HTML-escaped) used by lower-third, scene,
+   screen-flow and post-loop.
+   Live: renderPiece (HyperFrames + Chromium) of kinetic type over
+   "/tmp/live/a/it's #1 50%.png" (red) and ".../b/..." (blue):
+   red   frame mean rgb 91,21,34   assets: it's #1 50%-debd97a4.png
+   blue  frame mean rgb 27,32,103  assets: it's #1 50%-ff95364a.png
+2. writeProject (motion-html render.ts, the only writeProject): each
+   asset is saved as <name>-<8 hex of its full path><ext>; the html
+   names the same file (assetFile in templates/util.ts). Test fails
+   before (one file left), passes after (two files, AAA and BBB kept).
+   Live: writeProject with the red and the blue picture of one name:
+   both pictures kept: it's #1 50%-debd97a4.png|it's #1 50%-ff95364a.png
+   Two older tests that expected the bare name were updated to the new
+   name form.
+3-4. ad-report join (tests/join.test.ts, 4 fail before, all pass after).
+   A campaign with spend in two currencies is two lines, one per
+   currency, never added; a sale joins the line of its own currency;
+   a sale in a third currency is held with both spends named; a repeated
+   sale id counts once and the repeat is listed in `duplicates`.
+   Live run, campaign c1: AED 1000 + USD 120, sales s1 (twice), s2, s3:
+   line AED spend 1000 revenue 4000 deals 1 ros 4
+   line USD spend 120 revenue 300 deals 1 ros 2.5
+   mismatched s3 sale in EUR, spend in AED, USD
+   duplicates s1 sale id already counted
+5. Listing cells (social-templates). tests/cells.test.ts (2 fail
+   before, 4 pass after) and a real Chromium case in
+   keepsake-listing.test.ts: a prose body split by a dot draws 0 cells
+   and keeps every word; "3 beds | 4 baths | 1,850 sq ft | 2 cars" still
+   draws 4 cells with their icons. A part has at most 4 words.
+6. Scroll sequence (site-runtime, src/scroll/sequence.ts; the brief
+   said sr/scroll). tests/sequence-ghost.browser.test.ts reads the
+   canvas in Chromium: frame 0 is a red block on the left (alpha 255);
+   after scrolling to frame 1 (a green block on the right, the rest
+   transparent) the pixel where frame 0 was reads alpha 255 before the
+   fix (ghost) and 0 after clearRect. Picture: sequence-last-frame.png
+   (PROOF_DIR, not committed).
+7. Language of a line (media-gen storyboard-voice.ts): Arabic letters
+   over all letters, more than half means ar. Live read of lineLanguage:
+   English with one Arabic word        en
+   Arabic with one English word        ar
+   Arabic only                         ar
+   English only                        en
+   Tests: tie is en, no letters is en, vowel marks do not tip a line.
+8. Rival names. packages/shader-library/src/looks/looks.json: `answers`
+   now holds the look's own id; the catalogue pages moved to
+   docs/references/shader-looks-sources.json (base + slug). gen-looks
+   writes both and `--check` covers both; tests and live scripts read
+   the pages through live/sources.ts. 251 rival URLs removed from
+   shipped data. packages/image-effects/src/looks.json holds no URL and
+   no `answers` field on this branch: nothing to move there.
+   tools/shipped-rivals.test.mjs: fails (before) on looks.json, passes
+   (after); it matches a `rival` that has a dot by domain and one
+   without by any label of the host.
+9. lt.mov: 7,732,897 bytes replaced by a 549,272 byte ProRes 4444 clip
+   (270x480, 24 frames); alpha kept (min 0, max 255); see
+   docs/verification/cm-vb-alpha-out.txt. tools/check-large-files.mjs
+   (npm run check:size, in check:rest) and its test fail on any tracked
+   file over 5 MB outside tools/large-files-allow.json. Seven files
+   were over the limit besides lt.mov and are allow-listed with a
+   reason; two are 63 MB and 16 MB python wheels at the repo root
+   (numpy, opencv): the lead should decide to take them out of git.
+
+PACKAGE TEST COUNTS (after): ad-report 32; social-templates 153;
+motion-html 137; media-gen 573 (1 skipped); shader-library 365;
+site-runtime 598 (2 skipped); image-effects 181; tools: new 8 pass.
+tsc --noEmit clean in the six packages touched. check-lines ok.

@@ -8,5 +8,8 @@
     "typecheck": "tsc --noEmit",
     "test": "vitest run --passWithNoTests",
     "live": "tsx live/run.ts"
+  },
+  "dependencies": {
+    "ajv": "8.20.0"
   }
 }
