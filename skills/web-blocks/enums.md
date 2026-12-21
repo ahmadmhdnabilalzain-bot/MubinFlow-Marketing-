@@ -13,6 +13,16 @@ takes. A value outside a list is refused.
 - scale:auto|fixed="auto"
 - placement:floor|wall="floor"
 
+## cursor-piece
+
+- cursor:string="silky", one of (41): aero-arrow, custom-pointer, y2k-arrow,
+  y2k-heart-arrow, bit-arrow, bit-pencil, bit-heart, y2k-star, y2k-bunny,
+  y2k-cherry, kitty, peepers, ghost, silky, swirl, stardust, pixel-trail,
+  dot-trail, text-flag, click-burst, shockwave, flashlight, particle-web, rope,
+  spring-chain, squish, cloth, fluid-smoke, ink-fluid, ascii-field,
+  magnet-lines, dot-grid-warp, crosshair, dot-ring, figma, magnetic,
+  liquid-glass, liquid-glass-trail, variable-type, butterfly, eyes
+
 ## depth-relight
 
 - light:point|window|tri="point"

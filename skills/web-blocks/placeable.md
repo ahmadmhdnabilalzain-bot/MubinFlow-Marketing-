@@ -141,6 +141,10 @@ radial-blur | zoom-blur | bloom | halation |
 chromatic-aberration="gaussian-blur", params:object={} the mount holds <img
 src=(a file of the order) alt=...>: that is its picture. Budget: 6.0 KB gzip.
 RTL: yes.
+- clip-reveal: Each child of the mount is uncovered by a clip as it scrolls into
+view. props: kind:up|down|start|end|circle="up", duration:integer=800,
+stagger:integer=80 the mount's children are what is uncovered; write 2 or more.
+Budget: 1.5 KB gzip. RTL: yes.
 - clip-scrub: A glTF animation clip scrubbed by scroll or played by click.
 props: glbUrl:string="/models/product.glb", clip:string="",
 trigger:scroll|click="scroll", mode:pin|pass="pin", maxSeconds:number=10.
@@ -156,6 +160,13 @@ mode:trail|burn="trail", size:integer=150, life:integer=900, cap:integer=12,
 veil:halftone|dither="halftone", cell:integer=6, radius:integer=70 the mount's
 own <img> files are the pictures (trail: up to 12; burn: the first one only).
 Budget: 4.5 KB gzip. RTL: yes.
+- cursor-piece: One of 41 cursors (pointers, trails, physics, fields, lenses,
+text) drawn over the mount; the native cursor stays on touch screens and under
+reduced motion. props: cursor:<one of the 41 slugs in
+skills/web-blocks/enums.md#cursor-piece>="silky", tune:object={} the mount's own
+content stays as it is; tune: colour0 to colour2 (hex, never beige), size, speed
+and the cursor's own sliders (a refusal lists them). Budget: 42.0 KB gzip. RTL:
+yes.
 - depth-relight: Gives a flat photo depth: pointer depth shift, point, window or
 cone (tri) light and shadows cast from a depth map. props: <11 props in
 skills/web-blocks/enums.md#depth-relight> the mount holds <img src=(a file of
@@ -198,6 +209,12 @@ of the order; two to eight. Budget: 0.9 KB gzip. RTL: yes.
 - fluid-ink: A stable-fluids field the pointer stirs, shown as ink. props:
 sim:integer=192, dye:integer=768, ink:string="#7a5cff", base:string="#0b1020",
 force:number=1. Budget: 8.0 KB gzip. RTL: yes.
+- fx-piece: A live 3D piece behind the mount; tunnel, helix and tilt show the
+mount's own pictures as cards. props: name:tunnel | helix | tilt | blob | glass
+| sculpt | star | beams | orb="blob", colours:array=[] behind the mount's words;
+give it a height; colours: 2 to 6 hex, ground first; tunnel, helix, tilt need 1
+to 12 <img src alt> of the order in the mount; orb is refused (bans). Budget:
+20.0 KB gzip. RTL: yes.
 - gallery-fx: A gallery from the mount's own children: a masonry that reflows,
 pictures that open large, or accordion panels. props:
 mode:masonry|expand|panels="masonry", gap:integer=12, minColumn:integer=220,
@@ -268,6 +285,10 @@ src="an SVG file of the order" alt="client words">; props.svg is that same file
 (filled shapes only: no text, gradients, masks or filters); the page gets the
 mark as a model turning on a stage. One per page. Budget: 40.0 KB gzip. RTL:
 yes.
+- marquee: The mount's children run as a looping strip; it pauses on hover and
+focus. props: speed:integer=60, reverse:boolean=false, gap:integer=32 the
+children are short items (words or logos); write enough for one screen width.
+Budget: 1.5 KB gzip. RTL: yes.
 - micro-tactile: A press-and-hold button or a slide-to-confirm track; the
 mount's text is the label, a confirmed press opens a page. props:
 mode:hold|slide="hold", ms:integer=1500, lang:en="en", href:string="" the
@@ -337,6 +358,14 @@ var(--mf-v-<name>,<value>). Budget: 1.0 KB gzip. RTL: yes.
 - screen-device: A video on the screen of a 3D device, with a poster where video
 or WebGL is missing. props: <6 props in
 skills/web-blocks/enums.md#screen-device>. Budget: 4.5 KB gzip. RTL: yes.
+- scroll-hscroll: The mount's children sit in a track that slides sideways as
+the page scrolls down. props: gap:integer=24 the children are cards of a set
+width (a min-width or width in px); 3 or more. Budget: 1.5 KB gzip. RTL: yes.
+- scroll-pin: The mount pins to the screen while the page scrolls; with steps
+its children appear one after another. props: length:number=3,
+steps:boolean=false the children are what stays on screen; style them with
+var(--pin) (0 to 1); with steps they appear in turn and must fit one screen.
+Budget: 1.5 KB gzip. RTL: yes.
 - sdf-solid: A raymarched 3D solid drawn in one WebGL2 shader over the page
 picture. props: <19 props in skills/web-blocks/enums.md#sdf-solid> the mount
 holds <img src=(a file of the order) alt=...>: that is its picture. Budget: 6.0
