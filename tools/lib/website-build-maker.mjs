@@ -27,8 +27,7 @@ import { applyPageBasics, applyTechnicalLayer }
   from './site-layer-apply.mjs';
 import { specFromPage } from './site-layer-spec.mjs';
 import { labOf } from './build-lab.mjs';
-import { poolBlocks } from './web-pool-summary.mjs';
-import { assemble, assembledFaults, blockNotes }
+import { assemble, assembledFaults, fileNotes }
   from './web-assemble.mjs';
 
 const ROLE = 'web-developer';
@@ -147,10 +146,9 @@ function takeAssets(out, list = []) {
   });
 }
 
-/** The maker; `deps`: { live, ask, jobsRoot, read, loop, blocks (the
- * block list text; by default the website pool's own block segment,
- * the list the reviewer and the judge read too, 4vc), assets (file
- * paths of the order) }. The model
+/** The maker; `deps`: { live, ask, jobsRoot, read, loop, assets (file
+ * paths of the order) }. The block list is not a dep: it is in the
+ * system text, once, for every seat (4vc). The model
  * is the loop's: Sonnet drafts and adjusts, Opus reviews. */
 export function buildMaker(deps = {}) {
   return async (ctx) => {
@@ -193,7 +191,7 @@ export function buildMaker(deps = {}) {
     fs.mkdirSync(out, { recursive: true });
     const file = path.join(out, 'index.html');
     const files = takeAssets(out, deps.assets);
-    const full = task + blockNotes(deps.blocks ?? poolBlocks(), files);
+    const full = task + fileNotes(files);
     let said = await gen(full);
     if (said.held) return held(said, file);
     let cost = said.costUsd;

@@ -133,13 +133,16 @@ const SEAT = [
 
 /** The copywriter and the creative director on the runner. `catalogue`
  * is the studio catalogue summary the writer may use for a reel or a
- * story (the knowledge pool carries it once unit R4 lands). */
+ * story. The pool carries the list in the system text (R4, 4vc), so a
+ * task names it and never repeats it: a given summary only says so. */
 export function runnerSocialAgents(cfg: IntakeAgentsConfig,
   stats: IntakeAgentStats = newStats()) {
   const brief = (b: SocialBrief) => asData("brief", JSON.stringify(b,
     null, 1));
   const studio = (note?: string) => note
-    ? [asData("studio-catalogue", note)] : [];
+    ? ["The studio catalogue for a reel or a story is in your system "
+      + "text (the heading \"Studio catalogue for reels and stories\")."]
+    : [];
   const write = async (b: SocialBrief, days: string[], platform: string,
     catalogue?: string): Promise<WrittenPiece[]> => {
     const r = await marketingRunnerOne(cfg, stats, "copywriter", WRITER,

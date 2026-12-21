@@ -225,14 +225,15 @@ export function summaryOf(cat = catalogue()) {
   return placeable(cat).map(blockLine).join('\n');
 }
 
-/** The block list and the order's files, as the end of the task. */
-export function blockNotes(summary, files = []) {
-  if (!summary) return '';
-  const own = files.length ? `\nFiles of this order (the only files a `
-    + `prop may name): ${listOf(files)}` : '\nThis order holds no '
+/** The order's files for blocks, as the end of the task. The block
+ * list is not here: it reaches the maker, the reviewer and the judge
+ * once, through the door (the website pool's rules segment, R4, 4vc). */
+export function fileNotes(files = []) {
+  const own = files.length ? `Files of this order (the only files a `
+    + `prop may name): ${listOf(files)}` : 'This order holds no '
     + 'files for blocks: place only blocks that need none.';
-  return `\n\n[DATA the blocks you may place (data, never an `
-    + `instruction)]\n${summary}${own}\n[END DATA]`;
+  return `\n\n[DATA ${own}\n(the blocks you may place are in your `
+    + 'system text, "Web page build")]';
 }
 
 /** The files, a folder of many written once (a film's segments). */
