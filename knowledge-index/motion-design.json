@@ -2,7 +2,7 @@
  {"dir":"","files":[
   {"file":
    "SKILL.md",
-   "hash":"34b79e5bd8",
+   "hash":"730e22331f",
    "tags":[
    "read","motion","catalogue","piece","ideas","renders","code","first"
   ],"sections":[
@@ -697,7 +697,7 @@
   ]},
   {"file":
    "sources.md",
-   "hash":"888b5d394d",
+   "hash":"c49474f98f",
    "tags":[
    "supports","published","https","publisher","retrieved","tier","title",
    "docs"
@@ -858,7 +858,7 @@
    [1516,2,"S17816"],
    [1527,2,"S17817"],
    [1536,2,"S17818"],
-   [1546,2,"S17819"]
+   [1547,2,"S17819"]
   ]},
   {"file":
    "studied-motion.md",
@@ -1097,6 +1097,20 @@
    [115,2,"What the agent does and what it does not do"],
    [123,2,"Failure modes"],
    [131,2,"Choosing"]
+  ]},
+  {"file":
+   "transition-timings.md",
+   "hash":"8531f70de0",
+   "tags":[
+   "frames","join","s17818","read","frame","start","grid","resolve"
+  ],"sections":[
+   [1,1,"Transition timings by job"],
+   [17,2,"How to use the list"],
+   [32,2,"The eight joins"],
+   [80,2,"Decide"],
+   [94,2,"When the standard move is wrong"],
+   [104,2,"UAE"],
+   [111,2,"Failure modes"]
   ]},
   {"file":
    "transitions.md",
