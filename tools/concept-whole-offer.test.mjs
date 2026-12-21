@@ -75,7 +75,8 @@ async () => {
   const d = JSON.parse(fs.readFileSync(new URL(
     '../jobs/mubinflow-ae-site/docs/website-concept.json',
     import.meta.url), 'utf8')).body;
-  const faults = wholeOfferGate(order, d).join(' ');
+  const faults = wholeOfferGate({ ...order, wholeOffer: { ids: [
+    'council-3', 'council-4', 'council-5'] } }, d).join(' ');
   assert.match(faults, /council-5/);
   assert.match(faults, /council-4/);
   assert.doesNotMatch(faults, /council-2/, 'kept concepts stay as they are');
