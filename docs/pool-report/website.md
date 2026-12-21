@@ -5,7 +5,10 @@ token is counted as four characters unless a line says it was measured.
 
 ## What was upgraded (from git)
 
-54 commits touched the pool's map, scope, cards or door in the last day:
+55 commits touched the pool's map, scope, cards or door in the last day:
+- f-finish, f-record: shots colour-matched, loudness set, optional score; a
+  made-content record beside each shot and the film; rows closed or narrowed
+  with proof
 - f-takes: a failing shot is made again once by the ladder; both takes kept;
   row closed with proof
 - Regenerate pool ingests after the merge
@@ -19,22 +22,21 @@ token is counted as four characters unless a line says it was measured.
 - Regenerate after merging six units
 - Split the proposal step: proposal-draft (scope) then costed proposal after
   cost-model
-- Regenerate after gap-cursors and gap-ban-fit-a
 
-Ingest journal: 197 ingests on 2026-12-20, 2026-12-21.
+Ingest journal: 221 ingests on 2026-12-20, 2026-12-21.
 
 ## What it includes
 
-4850 sources, 27183 KB.
+4851 sources, 27200 KB.
 
 | segment | sources | size |
 | --- | --- | --- |
-| rules | 30 | 267 KB |
-| craft | 1683 | 10735 KB |
+| rules | 30 | 272 KB |
+| craft | 1683 | 10740 KB |
 | taste | 93 | 292 KB |
-| studies | 2746 | 14251 KB |
+| studies | 2747 | 14257 KB |
 | review-bar | 238 | 1243 KB |
-| order-steps | 60 | 395 KB |
+| order-steps | 60 | 397 KB |
 
 - rules: Ban lists, standards and owner rules binding every output
 - craft: How the work is made: playbooks, frameworks, matrices
@@ -45,8 +47,8 @@ Ingest journal: 197 ingests on 2026-12-20, 2026-12-21.
 
 ## Common knowledge copied into it
 
-1776 sources (10530 KB) are common to every service and copied into this one;
-2322 (12121 KB) are shared with some services; 752 (4531 KB) are this
+1776 sources (10532 KB) are common to every service and copied into this one;
+2323 (12127 KB) are shared with some services; 752 (4541 KB) are this
 service's own.
 - docs/standards/judge-standards.md (146 KB)
 - skills/measurement/sources.md (124 KB)
@@ -69,7 +71,7 @@ cached prefix; a seat with a shell may open a segment or read a source.
 | make | 453 KB | 115892 |
 | review | 279 KB | 71324 |
 | plan | 244 KB | 62371 |
-| study | 595 KB | 152270 |
+| study | 595 KB | 152305 |
 | all | 236 KB | 60482 |
 
 - make opens: rules, craft, taste

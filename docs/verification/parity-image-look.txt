@@ -1,0 +1,50 @@
+parity-image-look: free local proof, 21 December 2026 (LEDGER 4kg)
+Branch claude/gap-parity-image-look. Closes technique T06 of
+docs/plan/parity/web-a.md (image texture filters on site pictures).
+No model call, no paid service, no real order (4wg). Nothing is judged
+(4tr): every line below is a number. The picture is a stand-in
+(4sm), made by ffmpeg, not a client photograph.
+
+WHAT WAS BUILT
+- packages/image-effects/src/web-blocks.ts: block image-look (kind bake,
+  family pictures). Props: look (one of the 84 preset slugs, listed from
+  MARKETING_PRESETS) and strength (0 to 1, default 1).
+- tools/lib/web-bake-blocks.mjs: bakeLook renders the look on the order's
+  picture, mixes it with the original by strength, writes baked/look-*.png
+  and returns <picture><source srcset=baked><img src=original alt>.
+  Refused in words: no <img>, an <img> that is not a file of the order,
+  no alt text, a look outside the 84, a strength outside 0 to 1.
+- tools/lib/web-notes.mjs: the maker is told what to write under it.
+- org/web-blocks.json and skills/web-blocks regenerated
+  (npm run gen:web-blocks) and ingested (node tools/pool.mjs
+  ingest-generated).
+
+TESTS (each fails without the change)
+- tools/web-image-look.test.mjs: 9 passed. With tools/lib/
+  web-bake-blocks.mjs stashed the same file gives 9 failed.
+- packages/image-effects: vitest run: 182 passed (one new test file).
+
+SWEEP: all 84 looks render a 320 x 240 picture to the same size, none
+over 1.5 s.
+
+PROOF RUN (node --import tsx tools/live/parity-image-look.mjs)
+source: assets/shop.png 1206539 bytes, 345600 pixels (720 x 480)
+halftone-generator: baked/look-bb2abd51dd.png 23003 bytes, 681 ms, differs from source in 345600 of 345600 pixels; fallback kept: true; script tags: 0
+image-dithering: baked/look-4db603d9a1.png 24407 bytes, 322 ms, differs from source in 345600 of 345600 pixels; fallback kept: true; script tags: 0
+riso-offset: baked/look-14284a77a9.png 387316 bytes, 769 ms, differs from source in 345600 of 345600 pixels; fallback kept: true; script tags: 0
+crt-filter: baked/look-85dd4be2d1.png 749215 bytes, 539 ms, differs from source in 345599 of 345600 pixels; fallback kept: true; script tags: 0
+ascii-art-generator: baked/look-a9ff1cbd4f.png 18312 bytes, 407 ms, differs from source in 345600 of 345600 pixels; fallback kept: true; script tags: 0
+halftone-generator vs image-dithering: differ in 345600 pixels
+halftone-generator vs riso-offset: differ in 345600 pixels
+halftone-generator vs crt-filter: differ in 345600 pixels
+halftone-generator vs ascii-art-generator: differ in 345600 pixels
+image-dithering vs riso-offset: differ in 345600 pixels
+image-dithering vs crt-filter: differ in 345600 pixels
+image-dithering vs ascii-art-generator: differ in 345600 pixels
+riso-offset vs crt-filter: differ in 345600 pixels
+riso-offset vs ascii-art-generator: differ in 345600 pixels
+crt-filter vs ascii-art-generator: differ in 345600 pixels
+look outside the 84: ok=false; image-look.props.look: not one of the listed values
+
+LEFT: the page-level rendering in a browser is the ordinary <img>; it is
+not run here. A look's quality is not judged here (4tr).
