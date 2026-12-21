@@ -296,7 +296,11 @@ export function socialSeams({ agents, briefOf, base, platform, job,
         keep(c, o, p.id, cur);
         now = await redesign(c, o, p.id, cur, was, now);
         if (isFilm(cur) && !sameMotion(cur, was)) {
-          film = await filmOf(c, o, p.id, cur);
+          // a render the studio refuses goes back to the writer, as in
+          // the first make (madeFilm), not onto the piece as an error
+          const m = await madeFilm(c, o, p.id, cur);
+          cur = m.w;
+          film = m.film;
         }
       };
       const r = await approve({ artifact: 'copy-deliverable', matrix,

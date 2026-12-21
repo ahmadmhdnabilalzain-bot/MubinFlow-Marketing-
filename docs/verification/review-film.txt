@@ -43,3 +43,21 @@ genfilm-proof-b finish: colour 45.8 -> 4.9, loudness -22.9 -> -14.1 LUFS,
   score laid.
 genfilm-proof-b record: no order words or secrets in any record.
 reframe-proof: crops, beats, hand-off and refusals as before.
+
+ROUND 2 (after merging origin/claude/magical-wright-yhgtbn, f67176013)
+Merge: Film takes up to 12 shots (with, endsOn, extends kept) or script plus
+seconds; speaker bible, place, guest kept; Motion keeps reframe, beats,
+handoff; the voice re-check sits in run() before the shots, the dub and
+record fixes sit in film-a's code (recordOf takes the fixed records).
+Lead's decisions done, each with a test:
+ 1. reframe crops carry the master's sound (tools/review-reframe.test.mjs)
+ 2. estimate counts retry (worst case twice) and film.score (150000 micros
+    a minute) (review-film.test.mjs)
+ 3. senior rework path uses madeFilm, as the first make
+    (tools/review-film-seat.test.mjs)
+ 4. proof clip/tone temp dirs removed (review-film.test.mjs)
+ 5. runbook 3b now says to install the three files one at a time; the
+    Dockerfile already does.
+Counts: runner vitest 296 passed + 1 skipped, tsc clean; tools node tests
+(review-*, social-genfilm*, reframe*, captions*, social-order-seams,
+social-motion*) 180 pass, 0 fail, 1 skipped; check-lines ok.

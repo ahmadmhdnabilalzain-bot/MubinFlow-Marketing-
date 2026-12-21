@@ -70,3 +70,21 @@ test('a second take refused (cap or fal) keeps the first take and the '
   assert.equal(s1.takes.length, 1);
   assert.match(s1.takes[0].stopped, /over the order cap/);
 });
+
+test('the pre-check counts retakes and the music bed in the estimate',
+  async () => {
+    const { estimate } = await import('./lib/social-genfilm-long.mjs');
+    const base = estimate(SPOKEN).micros;
+    assert.ok(estimate({ ...SPOKEN, retry: true }).micros >= base + 7 * 50_000);
+    assert.ok(estimate({ ...SPOKEN, score: { prompt: 'Calm oud' } })
+      .micros > base);
+  });
+
+test('the proof doors leave no temp folder behind', async () => {
+  const { clip, tone } = await import('./lib/genfilm-proof-doors.mjs');
+  const ours = () => fs.readdirSync(os.tmpdir()).filter((n) => /^(clip|tone)-/
+    .test(n)).length;
+  const before = ours();
+  clip({ secs: 1 }); tone(1);
+  assert.equal(ours(), before);
+});
