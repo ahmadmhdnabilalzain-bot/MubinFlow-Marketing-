@@ -8,7 +8,7 @@
   ],
   "checks": [
     {
-      "cmd": "worker-service vitest 800 pass, web tsc clean, job-clock and ar-latin 19 pass",
+      "cmd": "worker-service vitest 800 pass; web tsc clean; web 19 pass",
       "output": "org/acceptance/runs/batch-1215-tests.txt"
     }
   ],
