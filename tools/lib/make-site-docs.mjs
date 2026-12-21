@@ -79,7 +79,8 @@ async function carry(w, fileName, order, artifact, deps) {
 
 const makerRun = (artifact) => ({ role: PRODUCER[artifact], kind: 'make',
   model: artifact === 'website-copy' ? 'claude-sonnet-5-5' : 'code',
-  version: 1, costUsd: 0 });
+  version: 1, costUsd: 0, run: { startedAt: new Date().toISOString(),
+    endedAt: new Date().toISOString() } });
 
 /** `loop`: { makeDoc, file } of visual-flow-make, passed to keep one
  * copy of the signer's loop and of the filing gates. */
@@ -91,7 +92,13 @@ export async function makeSiteDoc(w, fileName, order, life, base, deps,
       'the client has not yet approved it on their page');
   }
   recordMet(order, artifact, life.needs, uae(Date.now()));
-  const got = await ensureBuilt(w, order, artifact, base, deps);
+  let got;
+  try {
+    got = await ensureBuilt(w, order, artifact, base, deps);
+  } catch (e) {
+    // a died or held seat: the answers kept so far are not paid again
+    return refuse([`make-run-failed: ${artifact}: ${e.message}`]);
+  }
   if (got.bad) return refuse(got.bad);
   const version = got.doc.record.envelope.version;
   const held = holdReason(order, artifact, version, base, deps);

@@ -1,0 +1,220 @@
+{
+  "envelope": {
+    "artifact": "website-copy",
+    "client": "mubinflow-ae-site",
+    "version": 1,
+    "date": "2026-12-22",
+    "author": "copywriter",
+    "status": "signed-off",
+    "builtFrom": [
+      {
+        "artifact": "website-concept",
+        "version": 1
+      },
+      {
+        "artifact": "arabic-brand-sheet",
+        "version": 1
+      }
+    ],
+    "reviews": [
+      {
+        "by": "arabic-editor",
+        "verdict": "agree",
+        "date": "2026-12-22"
+      },
+      {
+        "by": "gulf-reader",
+        "verdict": "agree",
+        "date": "2026-12-22"
+      }
+    ],
+    "signOff": {
+      "by": "creative-director",
+      "date": "2026-12-22"
+    },
+    "clientApproval": {
+      "name": "mubinflow-ae-site",
+      "role": "owner",
+      "date": "2026-12-22",
+      "proof": "typed \"yes\" at 2026-12-22T01:32:45.502+04:00 through the signoff command"
+    },
+    "openItems": [],
+    "handOff": [],
+    "ledger": []
+  },
+  "body": {
+    "brief": {
+      "arabic": {
+        "address": "Plural, to the business.",
+        "digits": "western",
+        "register": "msa"
+      },
+      "concept": "The Working Proof: the software itself is the architecture, shown at flagship scale before any promise is made.",
+      "reader": "Sector-specific business systems (CRM and ERP) for UAE companies; eight products, two live (Marketing, Insurance Brokers), six coming soon. Buyers: owners and managers of small and mid-sized UAE businesses.",
+      "singleAction": "Primary: Marketing card 'Start' opens Contact with Marketing preselected (links to the Marketing app once the client says it is live). Secondary: 'Book a demo' for Insurance Brokers to Contact with I…"
+    },
+    "claimsList": [
+      {
+        "approver": "client",
+        "checked": "2026-12-22",
+        "claim": "MubinFlow - Insurance Brokers brings every side of a brokerage into view. MubinFlow - Marketing covers your company's marketing needs from one place.",
+        "confidence": "confirmed",
+        "evidence": "The concept the client picked, built on the signed brief",
+        "id": "c1",
+        "status": "supported",
+        "type": "fact"
+      }
+    ],
+    "pages": [
+      {
+        "arabic": "حدّثنا عن نشاطك التجاري، وسنرد عليك خلال يوم عمل واحد.",
+        "callsToAction": [
+          {
+            "destination": "/contact",
+            "label": {
+              "ar": "حدّثنا عن نشاطك التجاري، وسنرد عليك خلال يوم عمل واحد.",
+              "en": "Book a demo"
+            }
+          }
+        ],
+        "english": "MubinFlow - Insurance Brokers brings every side of a brokerage into view. MubinFlow - Marketing covers your company's marketing needs from one place.",
+        "evidence": [
+          "c1"
+        ],
+        "gloss": "A fixture line standing in.",
+        "heading": "See complete business systems built for the work you do.",
+        "path": "/",
+        "purpose": "The Home page of the signed brief.",
+        "seo": {
+          "descriptionAr": "حدّثنا عن نشاطك التجاري، وسنرد عليك خلال يوم عمل واحد.",
+          "descriptionEn": "The Home page.",
+          "titleAr": "حدّثنا عن نشاطك التجاري، وسنرد عليك خلال يوم عمل واحد.",
+          "titleEn": "Home"
+        }
+      },
+      {
+        "arabic": "حدّثنا عن نشاطك التجاري، وسنرد عليك خلال يوم عمل واحد.",
+        "callsToAction": [
+          {
+            "destination": "/contact",
+            "label": {
+              "ar": "حدّثنا عن نشاطك التجاري، وسنرد عليك خلال يوم عمل واحد.",
+              "en": "Book a demo"
+            }
+          }
+        ],
+        "english": "Sample text of the Insurance Brokers page, to be written by the copy seat.",
+        "evidence": [],
+        "gloss": "A fixture line standing in.",
+        "heading": "Insurance Brokers",
+        "path": "/insurance-brokers",
+        "purpose": "The Insurance Brokers page of the signed brief.",
+        "seo": {
+          "descriptionAr": "حدّثنا عن نشاطك التجاري، وسنرد عليك خلال يوم عمل واحد.",
+          "descriptionEn": "The Insurance Brokers page.",
+          "titleAr": "حدّثنا عن نشاطك التجاري، وسنرد عليك خلال يوم عمل واحد.",
+          "titleEn": "Insurance Brokers"
+        }
+      },
+      {
+        "arabic": "حدّثنا عن نشاطك التجاري، وسنرد عليك خلال يوم عمل واحد.",
+        "callsToAction": [
+          {
+            "destination": "/contact",
+            "label": {
+              "ar": "حدّثنا عن نشاطك التجاري، وسنرد عليك خلال يوم عمل واحد.",
+              "en": "Book a demo"
+            }
+          }
+        ],
+        "english": "Sample text of the About page, to be written by the copy seat.",
+        "evidence": [],
+        "gloss": "A fixture line standing in.",
+        "heading": "About",
+        "path": "/about",
+        "purpose": "The About page of the signed brief.",
+        "seo": {
+          "descriptionAr": "حدّثنا عن نشاطك التجاري، وسنرد عليك خلال يوم عمل واحد.",
+          "descriptionEn": "The About page.",
+          "titleAr": "حدّثنا عن نشاطك التجاري، وسنرد عليك خلال يوم عمل واحد.",
+          "titleEn": "About"
+        }
+      },
+      {
+        "arabic": "حدّثنا عن نشاطك التجاري، وسنرد عليك خلال يوم عمل واحد.",
+        "callsToAction": [
+          {
+            "destination": "/contact#form",
+            "label": {
+              "ar": "حدّثنا عن نشاطك التجاري، وسنرد عليك خلال يوم عمل واحد.",
+              "en": "Book a demo"
+            }
+          }
+        ],
+        "english": "Sample text of the Contact page, to be written by the copy seat.",
+        "evidence": [],
+        "gloss": "A fixture line standing in.",
+        "heading": "Contact",
+        "path": "/contact",
+        "purpose": "The Contact page of the signed brief.",
+        "seo": {
+          "descriptionAr": "حدّثنا عن نشاطك التجاري، وسنرد عليك خلال يوم عمل واحد.",
+          "descriptionEn": "The Contact page.",
+          "titleAr": "حدّثنا عن نشاطك التجاري، وسنرد عليك خلال يوم عمل واحد.",
+          "titleEn": "Contact"
+        }
+      },
+      {
+        "arabic": "حدّثنا عن نشاطك التجاري، وسنرد عليك خلال يوم عمل واحد.",
+        "callsToAction": [
+          {
+            "destination": "/contact",
+            "label": {
+              "ar": "حدّثنا عن نشاطك التجاري، وسنرد عليك خلال يوم عمل واحد.",
+              "en": "Book a demo"
+            }
+          }
+        ],
+        "english": "Sample text of the Privacy page, to be written by the copy seat.",
+        "evidence": [],
+        "gloss": "A fixture line standing in.",
+        "heading": "Privacy",
+        "path": "/privacy",
+        "purpose": "The Privacy page of the signed brief.",
+        "seo": {
+          "descriptionAr": "حدّثنا عن نشاطك التجاري، وسنرد عليك خلال يوم عمل واحد.",
+          "descriptionEn": "The Privacy page.",
+          "titleAr": "حدّثنا عن نشاطك التجاري، وسنرد عليك خلال يوم عمل واحد.",
+          "titleEn": "Privacy"
+        }
+      },
+      {
+        "arabic": "حدّثنا عن نشاطك التجاري، وسنرد عليك خلال يوم عمل واحد.",
+        "callsToAction": [
+          {
+            "destination": "/contact",
+            "label": {
+              "ar": "حدّثنا عن نشاطك التجاري، وسنرد عليك خلال يوم عمل واحد.",
+              "en": "Book a demo"
+            }
+          }
+        ],
+        "english": "Sample text of the Terms page, to be written by the copy seat.",
+        "evidence": [],
+        "gloss": "A fixture line standing in.",
+        "heading": "Terms",
+        "path": "/terms",
+        "purpose": "The Terms page of the signed brief.",
+        "seo": {
+          "descriptionAr": "حدّثنا عن نشاطك التجاري، وسنرد عليك خلال يوم عمل واحد.",
+          "descriptionEn": "The Terms page.",
+          "titleAr": "حدّثنا عن نشاطك التجاري، وسنرد عليك خلال يوم عمل واحد.",
+          "titleEn": "Terms"
+        }
+      }
+    ],
+    "selfCheck": {
+      "preHandoffChecklistResult": "Code checked every page: facts, live products, prices, names, AI mention, claims, UAE; Arabic passed the Arabic gate."
+    }
+  }
+}

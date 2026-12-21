@@ -37,23 +37,28 @@ const PRE = {
 
 /** Makes each missing product once, by the flow's own `make`. A wait
  * (held review, client approval) stops the step cleanly; the others are
- * still made where their needs stand. */
-async function makePre(flow, file, step, jobNumber) {
-  const stops = [];
+ * still made where their needs stand, and a product that needs a waiting
+ * one waits with it. */
+export async function makePre(flow, file, step, jobNumber) {
+  const waiting = [];
+  const failed = [];
   for (const pre of PRE[step]?.(readJson(file)) ?? []) {
     process.exitCode = 0;
     await flow.main(['make', file, pre, '--job-number', jobNumber]);
-    const wait = readJson(file).waits?.[pre];
-    if (wait) stops.push({ code: 'not-connected', message:
-      `${pre}: ${wait}` });
-    else if (process.exitCode) stops.push({ code: 'failed',
-      message: `${pre} was refused by the flow` });
+    const order = readJson(file);
+    const wait = order.waits?.[pre]
+      ?? (order.awaiting?.some((a) => a.artifact === pre)
+        ? "waits for the client's approval on their page" : null);
+    if (wait) waiting.push(`${pre}: ${wait}`);
+    else if (process.exitCode) failed.push(`${pre} was refused by the flow`);
   }
   process.exitCode = 0;
-  if (stops.length === 0) return null;
-  const failed = stops.find((s) => s.code === 'failed');
-  return { ok: false, code: failed ? 'failed' : 'not-connected',
-    message: stops.map((s) => s.message).join(' | ') };
+  if (waiting.length > 0) {
+    return { ok: false, code: 'not-connected',
+      message: [...waiting, ...failed].join(' | ') };
+  }
+  return failed.length === 0 ? null
+    : { ok: false, code: 'failed', message: failed.join(' | ') };
 }
 
 const ARGV = {

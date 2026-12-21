@@ -1,0 +1,140 @@
+{
+  "envelope": {
+    "artifact": "website-brief",
+    "client": "mubinflow-ae-site",
+    "version": 1,
+    "date": "2026-12-22",
+    "author": "account-manager",
+    "status": "signed-off",
+    "builtFrom": [
+      {
+        "artifact": "assessment-website",
+        "version": 1
+      },
+      {
+        "artifact": "client-brief",
+        "version": 1
+      }
+    ],
+    "reviews": [
+      {
+        "by": "marketing-strategist",
+        "verdict": "agree",
+        "date": "2026-12-22"
+      }
+    ],
+    "signOff": {
+      "by": "operations-manager",
+      "date": "2026-12-22"
+    },
+    "clientApproval": {
+      "name": "mubinflow-ae-site",
+      "role": "owner",
+      "date": "2026-12-22",
+      "proof": "typed \"yes\" at 2026-12-22T01:32:25.340+04:00 through the signoff command"
+    },
+    "openItems": [],
+    "handOff": [],
+    "ledger": []
+  },
+  "body": {
+    "audienceAndProof": {
+      "audiences": [
+        {
+          "device": "Phone and desktop",
+          "need": "Sector-specific business systems (CRM and ERP) for UAE companies; eight products, two live (Marketing, Insurance Brokers), six coming soon. Buyers: owners and managers of small and mid-sized UAE businesses.",
+          "who": "Owners and managers of UAE businesses"
+        }
+      ],
+      "proof": []
+    },
+    "goals": [
+      {
+        "baseline": {
+          "notKnown": "Not known: no earlier figure is held; ask the client."
+        },
+        "goal": "Contact requests: A completed Contact form with a product chosen, sent to the team inbox.",
+        "measure": "Contact requests sent through the site form, by product",
+        "primary": true,
+        "target": {
+          "unit": "count",
+          "value": 6
+        }
+      }
+    ],
+    "languages": {
+      "bothOn": "Every page is published in English and in Arabic, right to left.",
+      "defaultLanguage": "English",
+      "languages": [
+        "English",
+        "Modern Standard Arabic"
+      ]
+    },
+    "launchAndApproval": {
+      "approver": {
+        "name": "The client's own team",
+        "role": "Approves on the order page"
+      },
+      "delegate": {
+        "name": "The client's own team",
+        "role": "Approves on the order page"
+      },
+      "launchDate": "2026-12-22"
+    },
+    "limits": {
+      "budget": "0.00",
+      "deliveryWeeks": 1,
+      "outOfScope": [
+        "Any price",
+        "Any compliance or certification claim",
+        "Any promise of a result, of higher efficiency or of fewer staff, and any figure for them (Amendment 9)",
+        "Describing any product as only a CRM or ERP (Amendments 9, 12)",
+        "Any coming-soon product, roadmap, coming-soon mark or count of further products, on any page, concept or picture (Amendment 11)",
+        "Marketing Start leading to Contact (Amendment 5: it opens the client app)",
+        "Any wording that narrows the company to small businesses (Amendments 3, 12)",
+        "Naming a rival on the site",
+        "Legal substance drafted or changed without the managing director",
+        "The Vision stated as a fact of leadership: it states an aim only"
+      ],
+      "tech": "Forms: Contact form only, sending requests by email to the team. No WhatsApp, booking, CRM or payment. Screens per page are listed on each page row."
+    },
+    "pages": [
+      {
+        "action": "Open the contact form",
+        "name": "Home",
+        "priority": "must",
+        "purpose": "Say what the business offers and lead to the main action. Address /. Screens: Header: wordmark, Home, Products, Marketing, About, Contact, language switch; First screen: the picked card's scene, headline and actions; Products: each live product by name with its action; Footer: maker, licence, copyr…"
+      },
+      {
+        "action": "Open the contact form",
+        "name": "Insurance Brokers",
+        "priority": "must",
+        "purpose": "The Insurance Brokers page, as confirmed in the signed brief. Address /insurance-brokers. Screens: Insurance Brokers: heading and text; Contact action."
+      },
+      {
+        "action": "Open the contact form",
+        "name": "About",
+        "priority": "must",
+        "purpose": "The About page, as confirmed in the signed brief. Address /about. Screens: About: heading and text; Contact action."
+      },
+      {
+        "action": "Send the contact form",
+        "name": "Contact",
+        "priority": "must",
+        "purpose": "The Contact page, as confirmed in the signed brief. Address /contact. Screens: Contact: heading and text; Contact action."
+      },
+      {
+        "action": "Read the text",
+        "name": "Privacy",
+        "priority": "must",
+        "purpose": "The Privacy page, as confirmed in the signed brief. Address /privacy. Screens: Privacy: heading and text; Contact action."
+      },
+      {
+        "action": "Read the text",
+        "name": "Terms",
+        "priority": "must",
+        "purpose": "The Terms page, as confirmed in the signed brief. Address /terms. Screens: Terms: heading and text; Contact action."
+      }
+    ]
+  }
+}

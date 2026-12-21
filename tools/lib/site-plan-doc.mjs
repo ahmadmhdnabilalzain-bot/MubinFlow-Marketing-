@@ -4,8 +4,7 @@
 // and no baseline is invented; the one baseline is a counted fact.
 import { envelopeOf, fit, openItem, today } from './site-doc-frame.mjs';
 
-const unknown = (what) => ({ askedOf: 'client',
-  notKnown: `Not known: ${what}` });
+const unknown = (what) => ({ notKnown: `Not known: ${what}` });
 
 const SUBMIT = { event: 'contact_request_sent', trigger:
   'The contact form is sent and accepted', parameters: ['product',

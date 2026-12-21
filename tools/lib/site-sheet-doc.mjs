@@ -1,13 +1,14 @@
 // arabic-brand-sheet, built by code (W-SITE-DOCS). The brand and product
 // names are kept in Latin letters as the brand writes them (LEDGER 4pu).
-// The only Arabic is the picked concept's headline, which the Arabic
-// editor's gate (Claude seats) has already approved; none is written here.
+// The only Arabic is the picked headline: the concept's own, or written
+// by a Claude seat and passed by the Arabic gate. Never Gemini.
 import { envelopeOf, fit, openItem } from './site-doc-frame.mjs';
+import { seatRepaired } from './site-seat.mjs';
 
 const name = (kind, latin) => ({ kind, latinForm: fit(latin, 120),
   arabicForm: fit(latin, 160), saidAs: fit(latin, 200),
   inAnArabicLine: 'Kept in Latin letters as written, never translated '
-    + 'or transliterated.', confirmation: { askedOf: 'client',
+    + 'or transliterated.', confirmation: {
     notKnown: 'Not known: you confirm it on your page.' } });
 
 const FORMATS = [
@@ -24,13 +25,36 @@ const avoided = [['CRM', 'customer records software'],
     + 'sector; it is never called by this name.',
   useInstead: 'The all-in-one system for the sector' }));
 
-export function arabicSheet(order, f) {
+const ARABIC = /[\u0600-\u06FF]/;
+const HEADLINE = 'You write Modern Standard Arabic for a UAE business '
+  + 'website, meaning for meaning, names kept in Latin letters. No '
+  + 'claim the English does not make. Answer one JSON object.';
+
+/** The Arabic of the picked headline: the concept's own, else written by
+ * a Claude seat and passed by the Arabic gate. One cached answer, so
+ * the sheet and the copy hold the same line. */
+export async function headlineAr(ctx, f) {
+  if (ARABIC.test(f.concept.headline.ar)) return f.concept.headline.ar;
+  const a = await seatRepaired(ctx, { role: 'copywriter',
+    step: 'headline-ar', system: HEADLINE, task: 'Headline: '
+      + `"${f.concept.headline.en}"\nAnswer {"arabic"}.` },
+  (x) => (ARABIC.test(x.arabic ?? '') ? []
+    : [{ field: 'arabic', fault: 'holds no Arabic' }]));
+  const lines = [{ id: 'arabic', ar: a.arabic,
+    en: f.concept.headline.en }];
+  const r = await ctx.pageGate(lines, 'headline-ar');
+  if (!r.approved) throw new Error(`headline-ar: held by the Arabic `
+    + `gate: ${r.heldBecause ?? 'not approved'}`);
+  return r.lines?.[0]?.ar ?? a.arabic;
+}
+
+export async function arabicSheet(order, f, ctx) {
   const names = [name('brand', f.client), ...f.live
     .filter((p) => p !== f.client).map((p) => name('product', p))];
   const body = { register: { channels: [{ channel: 'Website',
     register: 'msa', whereAndWhy: 'All pages: one register read by '
       + 'every Arabic reader in the UAE.',
-    sampleLine: fit(f.concept.headline.ar, 300) }],
+    sampleLine: fit(await headlineAr(ctx, f), 300) }],
   address: 'plural', addressRule: 'Speak to the business, plural.',
   greetingsAndOccasions: 'No greeting or occasion line on the site.' },
   namesAndTerms: names,
@@ -44,7 +68,7 @@ export function arabicSheet(order, f) {
     + 'the name falls in the sentence.', punctuation: 'Arabic '
     + 'punctuation around it, never inside the name.',
   handlesHashtagsAndAddresses: 'Addresses and handles left to right.' },
-  clientConfirmation: { reader: { askedOf: 'client', notKnown:
+  clientConfirmation: { reader: { notKnown:
     'Not known: who reads Arabic on your side.' }, method:
     'You confirm the names on your page.', onlyTheirReaderCanSettle:
     ['Whether any name should also have an Arabic form'] } };

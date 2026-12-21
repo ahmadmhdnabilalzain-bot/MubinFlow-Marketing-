@@ -6,7 +6,7 @@ import { envelopeOf, fit, openItem, today } from './site-doc-frame.mjs';
 import { slugOf } from './site-facts.mjs';
 
 const purposeOf = (name, f) => (name.toLowerCase() === 'home'
-  ? `Say what ${f.client} is and lead to the main action.`
+  ? 'Say what the business offers and lead to the main action.'
   : `The ${name} page, as confirmed in the signed brief.`);
 
 const actionOf = (name) => (/^contact/i.test(name)
@@ -27,7 +27,7 @@ const goalsOf = (f) => [{ goal: fit(f.lead ? `Contact requests: ${f.lead}`
   : 'Every confirmed page live in English and Arabic', 300),
 measure: fit(f.metric || 'Confirmed pages live in both languages', 200),
 target: { value: f.pages.length, unit: 'count' }, baseline: {
-  askedOf: 'client', notKnown: 'Not known: no earlier figure is held.' },
+  notKnown: 'Not known: no earlier figure is held; ask the client.' },
 primary: true }];
 
 const paidAed = (order) => (order.payments ?? [])
@@ -48,7 +48,8 @@ function unsigned(order, f) {
 export function websiteBrief(order, f) {
   const cuts = [];
   const newFacts = unsigned(order, f);
-  const person = { person: fit(f.contact || f.client, 120) };
+  const person = { name: 'The client\'s own team',
+    role: 'Approves on the order page' };
   const body = { goals: goalsOf(f), pages: pageRows(f, cuts),
     audienceAndProof: { audiences: [{ who: fit(f.offer?.buyers
       ?? 'Owners and managers of UAE businesses', 200),
