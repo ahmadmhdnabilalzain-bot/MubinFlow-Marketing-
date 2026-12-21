@@ -597,6 +597,15 @@
   "evidence": [
    "tools/lib/visual-flow-council.mjs"
   ],
-  "why": "sector-reference study and fresh-eyes sector check in the concept door (W-OWN-SITE-3)"
+  "why": "sector study and fresh-eyes check (W-OWN-SITE-3)"
+ },
+ {
+  "id": "4xu",
+  "class": "rule",
+  "grade": "partial",
+  "evidence": [
+   "tools/lib/visual-flow-council.mjs"
+  ],
+  "why": "written concepts first; no preview until owner picks"
  }
 ]

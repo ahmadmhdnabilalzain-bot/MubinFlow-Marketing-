@@ -4222,3 +4222,13 @@ The owner's words are in
   it builds on. A fresh-eyes check reads each first screen with no
   brief and must name the client's sector and offer, or the concept
   goes back. All five mubinflow.ae concepts are remade.
+- **4xu** (2026-12-21) Owner: "Let's not generate images until I see
+  the written concept first, because there's no point if we will
+  waste generation money ... Let me see the concept first. The next 5
+  concept that's gonna come up, and accordingly, I'll tell you ...
+  Generate them all, or generate something specific, and I will give
+  you my feedback ... I can tell better because I'm acting like a real
+  customer." Rule: for the owner's own site the concepts go to the
+  owner in writing first; no picture, preview or 3D is generated for
+  a concept until the owner names which to make. The owner, acting as
+  the customer, is the judge (4xe).
