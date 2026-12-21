@@ -616,20 +616,20 @@
  },
  "segments": {
   "website/studies": {
-   "files": 2750,
-   "bytes": 14626099
+   "files": 2755,
+   "bytes": 14645275
   },
   "logo-and-identity/studies": {
-   "files": 2245,
-   "bytes": 11192240
+   "files": 2249,
+   "bytes": 11220104
   },
   "social-content/studies": {
-   "files": 2509,
-   "bytes": 12822863
+   "files": 2511,
+   "bytes": 12829356
   },
   "social-campaigns/studies": {
-   "files": 2673,
-   "bytes": 13741880
+   "files": 2684,
+   "bytes": 13795413
   },
   "website/order-steps": {
    "files": 60,
@@ -656,12 +656,12 @@
    "bytes": 238666
   },
   "website/craft": {
-   "files": 1709,
-   "bytes": 11084879
+   "files": 1704,
+   "bytes": 11065703
   },
   "logo-and-identity/craft": {
-   "files": 908,
-   "bytes": 6179681
+   "files": 904,
+   "bytes": 6151817
   },
   "social-content/craft": {
    "files": 1580,
@@ -672,16 +672,16 @@
    "bytes": 6592361
   },
   "social-campaigns/craft": {
-   "files": 1642,
-   "bytes": 10859405
+   "files": 1664,
+   "bytes": 10939446
   },
   "ugc-photo-video/craft": {
-   "files": 1493,
-   "bytes": 10046283
+   "files": 1469,
+   "bytes": 9959749
   },
   "ugc-photo-video/studies": {
-   "files": 992,
-   "bytes": 5545770
+   "files": 983,
+   "bytes": 5498730
   },
   "seo-geo/studies": {
    "files": 829,
@@ -23808,14 +23808,14 @@
       "Provenance: blender-video-editing",
       "(https://github.com/EL4CTEO/blender-skills)",
       "d7cb15dbe9725321",
-      "craft",
+      "studies",
       2126
      ],
      "SKILL.md": [
       "Video editing and motion tracking",
       "Choose the execution mode by task. Blender's Vi...",
       "a1eb8ac9db06dd93",
-      "craft",
+      "studies",
       4367
      ]
     },
