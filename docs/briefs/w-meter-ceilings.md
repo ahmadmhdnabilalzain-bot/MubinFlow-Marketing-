@@ -48,6 +48,8 @@ ceiling": no invented cap, and no silent pass.
 
 ## Rules
 
+- Read docs/briefs/attachments/lean-rules.md first (token use).
+
 - Lines at most 80 characters; files under about 300 lines; functions
   under about 30. British spelling. UAE only. No compliance claims.
 - Never weaken a test, gate or ban. New knowledge text enters the pool
