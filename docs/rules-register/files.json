@@ -15554,7 +15554,7 @@
   },
   {
    "id": "org/client-arabic/held.json",
-   "rules": 6,
+   "rules": 7,
    "kinds": "all",
    "words": [
     "\"store: group, then key. English only, never Arabic ",
@@ -26763,9 +26763,9 @@
    "rules": 6,
    "kinds": "all",
    "words": [
-    "/** The first publishing day, a Gulf date, at least 72 ",
-    "hours after ⏎ * whole, so the period's days do not change ",
-    "the count. */"
+    "/** The first publishing day, a Gulf date, at least 5 UAE ",
+    "working ⏎ * whole, so the period's days do not change the ",
+    "count. */"
    ],
    "check": "code",
    "evidence": [
@@ -29968,7 +29968,7 @@
     "packages/marketing/src/marketing/services/result-lessons",
     "-trait.ts"
    ],
-   "rules": 3,
+   "rules": 4,
    "kinds": "all",
    "words": [
     "/** A win lifts at least a quarter over the client's ",
@@ -34225,12 +34225,12 @@
   },
   {
    "id": "packages/runner/src/social-agents.ts",
-   "rules": 4,
+   "rules": 5,
    "kinds": "all",
    "words": [
     "* plan.mjs refuses what it cannot make, in words, before ",
-    "any call). */ ⏎ * never written by the model ",
-    "(W-PLAN-TRACE). */"
+    "any call). */ ⏎ * checked by the order (ad-script.ts), so ",
+    "the schema must keep them. */"
    ],
    "check": "review",
    "reasonKey": "guidance",
@@ -39936,7 +39936,8 @@
    ],
    "check": "code",
    "evidence": [
-    "packages/worker-service/tests/disk-clean.test.ts"
+    "packages/worker-service/tests/disk-clean.test.ts",
+    "packages/worker-service/tests/review-calcap.test.ts"
    ]
   },
   {
@@ -40418,14 +40419,14 @@
    "rules": 3,
    "kinds": "all",
    "words": [
-    "// first publishing day, never earlier than 72 hours after ",
-    "payment; the ⏎ // the first piece never goes before the ",
+    "// the first publishing day, never earlier than 5 UAE ",
+    "working days ⏎ // the first piece never goes before the ",
     "floor: the next quarter hour"
    ],
    "check": "code",
    "evidence": [
-    "packages/worker-service/tests/social-calendar.test.ts",
-    "packages/worker-service/tests/social-month-kit.ts"
+    "packages/worker-service/tests/review-calcap.test.ts",
+    "packages/worker-service/tests/social-calendar.test.ts"
    ]
   },
   {
@@ -40543,12 +40544,12 @@
   },
   {
    "id": "packages/worker-service/src/social-order-types.ts",
-   "rules": 3,
+   "rules": 5,
    "kinds": "all",
    "words": [
     "* kept as it is made, so a crash and a retry never remake ",
-    "it. */ ⏎ /** The verified payment event came (never typed ",
-    "by a person). */"
+    "it. */ ⏎ * only once the script is approved, never before. ",
+    "*/"
    ],
    "check": "code",
    "evidence": [
@@ -40558,7 +40559,7 @@
   },
   {
    "id": "packages/worker-service/src/social-order.ts",
-   "rules": 2,
+   "rules": 3,
    "kinds": "all",
    "words": [
     "* so to the client, never dropped without a word. */ ⏎ * ",
@@ -40586,6 +40587,19 @@
    ]
   },
   {
+   "id": "packages/worker-service/src/social-script.ts",
+   "rules": 1,
+   "kinds": "all",
+   "words": [
+    "// script, never before. Statics and carousels have no ",
+    "script step."
+   ],
+   "check": "code",
+   "evidence": [
+    "packages/worker-service/tests/social-script.test.ts"
+   ]
+  },
+  {
    "id": "packages/worker-service/src/social-split.ts",
    "rules": 1,
    "kinds": "all",
@@ -40596,6 +40610,20 @@
    "check": "code",
    "evidence": [
     "packages/worker-service/tests/social-month.test.ts"
+   ]
+  },
+  {
+   "id": "packages/worker-service/src/social-work-days.ts",
+   "rules": 2,
+   "kinds": "all",
+   "words": [
+    "// Friday count; Saturday, Sunday and UAE public holidays ",
+    "do not. The ⏎ // deadline is never set on a day that may ",
+    "turn out to be a day off."
+   ],
+   "check": "code",
+   "evidence": [
+    "packages/worker-service/tests/social-calendar.test.ts"
    ]
   },
   {

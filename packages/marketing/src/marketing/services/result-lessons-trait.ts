@@ -17,20 +17,20 @@ export type ResultPost = {
   season?: string;
 };
 
-export const RESULT_MIN_POSTS = 5;
-export const RESULT_MIN_IMPRESSIONS = 20_000;
+export const MARKETING_RESULT_MIN_POSTS = 5;
+export const MARKETING_RESULT_MIN_IMPRESSIONS = 20_000;
 /** A post with fewer impressions says nothing and is not counted. */
-export const RESULT_POST_MIN_IMPRESSIONS = 1_000;
+export const MARKETING_RESULT_POST_MIN_IMPRESSIONS = 1_000;
 /** A win lifts at least a quarter over the client's median; a loss
  * sits at least a fifth under it (lift is always "better than the
  * median" above one, whatever the metric). */
-export const RESULT_WIN_LIFT = 1.25;
-export const RESULT_LOSE_LIFT = 0.8;
+export const MARKETING_RESULT_WIN_LIFT = 1.25;
+export const MARKETING_RESULT_LOSE_LIFT = 0.8;
 /** A trait is seasonal when this share of its posts fell in one. */
-export const RESULT_SEASON_SHARE = 0.5;
-export const RESULT_DIMENSIONS = ["format", "hookStyle", "length",
+export const MARKETING_RESULT_SEASON_SHARE = 0.5;
+export const MARKETING_RESULT_DIMENSIONS = ["format", "hookStyle", "length",
   "postTime", "topic"] as const;
-export const RESULT_SEASONS = ["ramadan", "eid", "summer",
+export const MARKETING_RESULT_SEASONS = ["ramadan", "eid", "summer",
   "national-day"] as const;
 
 export type TraitReading = {
@@ -45,7 +45,7 @@ export type TraitReading = {
 const roundTo = (x: number, d: number): number =>
   Math.round(x * 10 ** d) / 10 ** d;
 
-export const medianOf = (xs: readonly number[]): number => {
+export const marketingMedianOf = (xs: readonly number[]): number => {
   if (xs.length === 0) return 0;
   const s = [...xs].sort((a, b) => a - b);
   const m = s.length >> 1;
@@ -55,7 +55,7 @@ export const medianOf = (xs: readonly number[]): number => {
 /** The movable seasons are named by the order; summer (15 June to 15
  * September) and National Day (25 November to 5 December) fall on
  * fixed dates. */
-export function resultSeasonOf(p: Pick<ResultPost, "date" | "season">):
+export function marketingResultSeasonOf(p: Pick<ResultPost, "date" | "season">):
   string | null {
   if (p.season) return p.season.toLowerCase();
   const md = p.date.slice(5, 10);
@@ -68,28 +68,30 @@ export function resultSeasonOf(p: Pick<ResultPost, "date" | "season">):
 function seasonOfGroup(g: readonly ResultPost[]): string | null {
   const n = new Map<string, number>();
   for (const p of g) {
-    const s = resultSeasonOf(p);
+    const s = marketingResultSeasonOf(p);
     if (s) n.set(s, (n.get(s) ?? 0) + 1);
   }
   const top = [...n.entries()].sort((a, b) => b[1] - a[1]
     || a[0].localeCompare(b[0]))[0];
-  return top && top[1] / g.length >= RESULT_SEASON_SHARE ? top[0] : null;
+  return top && top[1] / g.length >= MARKETING_RESULT_SEASON_SHARE
+    ? top[0] : null;
 }
 
 function reading(channel: string, dimension: string, value: string,
   g: readonly ResultPost[], own: number, lowerBetter: boolean):
   TraitReading {
-  const median = medianOf(g.map((p) => p.value));
+  const median = marketingMedianOf(g.map((p) => p.value));
   const lift = own === 0 || median === 0 ? 0
     : lowerBetter ? own / median : median / own;
   const impressions = g.reduce((s, p) => s + p.impressions, 0);
-  const thin = g.length < RESULT_MIN_POSTS
-    ? `${g.length} post(s) behind it; at least ${RESULT_MIN_POSTS} needed`
-    : impressions < RESULT_MIN_IMPRESSIONS
+  const thin = g.length < MARKETING_RESULT_MIN_POSTS
+    ? `${g.length} post(s) behind it; at least ${
+      MARKETING_RESULT_MIN_POSTS} needed`
+    : impressions < MARKETING_RESULT_MIN_IMPRESSIONS
       ? `${impressions} impressions behind it; at least `
-        + `${RESULT_MIN_IMPRESSIONS} needed` : null;
-  const direction = lift >= RESULT_WIN_LIFT ? "win" as const
-    : lift > 0 && lift <= RESULT_LOSE_LIFT ? "lose" as const
+        + `${MARKETING_RESULT_MIN_IMPRESSIONS} needed` : null;
+  const direction = lift >= MARKETING_RESULT_WIN_LIFT ? "win" as const
+    : lift > 0 && lift <= MARKETING_RESULT_LOSE_LIFT ? "lose" as const
       : "neutral" as const;
   return { channel, dimension, value, posts: g.length, impressions,
     lift: roundTo(lift, 2), median, own, direction,
@@ -98,15 +100,15 @@ function reading(channel: string, dimension: string, value: string,
 
 /** Every trait of every channel, read against the client's own median
  * on that channel. Posts with too few impressions are left out. */
-export function resultTraitReadings(posts: readonly ResultPost[],
+export function marketingResultTraitReadings(posts: readonly ResultPost[],
   lowerBetter = false): TraitReading[] {
   const read = posts.filter((p) => p.impressions
-    >= RESULT_POST_MIN_IMPRESSIONS);
+    >= MARKETING_RESULT_POST_MIN_IMPRESSIONS);
   const out: TraitReading[] = [];
   for (const channel of [...new Set(read.map((p) => p.channel))].sort()) {
     const here = read.filter((p) => p.channel === channel);
-    const own = medianOf(here.map((p) => p.value));
-    for (const d of RESULT_DIMENSIONS) {
+    const own = marketingMedianOf(here.map((p) => p.value));
+    for (const d of MARKETING_RESULT_DIMENSIONS) {
       const by = new Map<string, ResultPost[]>();
       for (const p of here) {
         const v = p.traits[d];
@@ -123,7 +125,7 @@ export function resultTraitReadings(posts: readonly ResultPost[],
 
 /** The trait's identity inside a lesson: channel, trait, direction and
  * season; the figures are not part of it. */
-export const resultTraitKey = (r: Pick<TraitReading, "channel"
+export const marketingResultTraitKey = (r: Pick<TraitReading, "channel"
   | "dimension" | "value" | "direction" | "season">) =>
   `${r.channel}|${r.dimension}:${r.value}|${r.direction}|${
     r.season ?? "none"}`;

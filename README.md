@@ -49,14 +49,15 @@ and all rights are reserved.
 ## Checks
 
 A fresh machine needs these system packages and one fetch first (the
-same list as `.github/workflows/check.yml`): `ffmpeg`, `hunspell` and
-`hunspell-ar` (the Arabic spell check runs on the `hunspell` command),
+same list as `.github/workflows/check.yml`): `ffmpeg`, `hunspell`,
+`hunspell-ar` (the Arabic spell check runs on the `hunspell` command) and
+`espeak-ng` (the speech stand-in of the film tests),
 and the fonts and test media of the renderer
 (`node packages/studio/scripts/fetch-assets.mjs`).
 
 ```
 sudo apt-get install -y --no-install-recommends \
-  ffmpeg hunspell hunspell-ar
+  ffmpeg hunspell hunspell-ar espeak-ng
 pnpm install --frozen-lockfile
 node packages/studio/scripts/fetch-assets.mjs
 npm run check

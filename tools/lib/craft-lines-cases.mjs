@@ -13,10 +13,18 @@ const ids = craftLines().map((l) => l.id);
 const groups = [...new Set(ids.map((i) => i[3]))];
 const range = (g) => `MG-${g}1 to ${g}${Math.max(...ids.filter((i) =>
   i[3] === g).map((i) => Number(i.slice(4))))}`;
+/** The craft paragraph alone: from "- craft:" to the next list item or
+ * blank line, so text that follows it (other merges) is not counted. */
+const craftPart = (t) => {
+  const from = t.indexOf('- craft:');
+  const rest = t.slice(from + 1);
+  const end = rest.search(/\n- |\n\n/);
+  return end < 0 ? t.slice(from) : t.slice(from, from + 1 + end);
+};
 const out = {
   ids,
   told: groups.filter((g) => !cat.includes(range(g))),
-  stepsChars: cat.slice(cat.indexOf('- craft:')).length,
+  stepsChars: craftPart(cat).length,
   none: await motionRefusal(plan()),
   ok: await motionRefusal(plan(['MG-K1', 'MG-K6', 'MG-G2'])),
   unknown: await motionRefusal(plan(['MG-K1', 'MG-Z9'])),

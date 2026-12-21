@@ -6,23 +6,24 @@ measured.
 
 ## What was upgraded (from git)
 
-179 commits touched the pool's map, scope, cards or door in the last day:
+171 commits touched the pool's map, scope, cards or door in the last day:
+- Regenerate after merging review-memory, script-first r2, social-doors
+- Owner signs the mubinflow.ae brief (typed Confirmed); LEDGER 4xp visuals win
+- LEDGER 4xo: owner signs off the mubinflow.ae client brief
+- LEDGER 4xn: 200-point website checklist; brief w-web200
+- LEDGER 4xm: no days outside social, live build progress; brief
+  w-instant-build
+- gs-social-doors: a client's own files and clip enter the social order
+- LEDGER 4xl: regular flow with the creative director for our site; only the
+  judge is off
+- LEDGER 4xk: Insurance Brokers page from the owner's overview (own-words
+  summary)
 - Merge gs-film-finish and camera-colour; LEDGER 4xg-4xj (site answers, start
   now)
 - Brief w-own-site-3 for 4xe (owner judges); LEDGER 4xf Gemini key saved
 - LEDGER 4xe: the owner judges mubinflow.ae; brief w-own-site-3 rewritten
 - Merge fixes: separate CAM tests, declared craft key, regenerate, retrieval
   wording
-- Merge w-ads-roi; LEDGER 4xd site first
-- Merge w-review-seo-ads r5; LEDGER 4xc
-- W-AD-SCRIPTS: shorten the reel text; one source of truth for plan shapes
-- Merge sfx-music, plan-trace, gs-lib-3d, gs-web-enums, gs-lib-ui,
-  gs-lib-charts, gs-web-b, result-lessons r2; regen; proof fields as paths
-- Merge w-logo-scope, w-ad-scripts r2; regen
-- gs-web-enums: glyph columns, metal paint, squish and scrub, exit prompt
-  reach an order
-- Merge craft cgi-vfx; LEDGER 4wz, 4xa, 4xb; briefs W-ADS-ROI, W-SCRIPT-FIRST
-- Grow the env-scene library: oasis, creek, fort, gallery sets (gs-lib-3d)
 
 Ingest journal: 107 ingests on 2026-12-20, 2026-12-21.
 
@@ -104,7 +105,7 @@ Left out of the pool on purpose:
 
 | part | characters | tokens (about) |
 | --- | --- | --- |
-| stable door prefix (cached) | 321884 | 80471 |
+| stable door prefix (cached) | 321883 | 80471 |
 | pack list after it | 462 | 116 |
 
 By size, 92.1 per cent of a call is the stable prefix, which a warm call reads

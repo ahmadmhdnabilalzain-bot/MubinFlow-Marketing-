@@ -2,7 +2,7 @@
 // service's step, must not put a client's good lessons up for retirement.
 import { describe, expect, it } from "vitest";
 import {
-  marketingMemoryLessonStore, marketingResultLessons, RESULT_SCOPES,
+  marketingMemoryLessonStore, marketingResultLessons, MARKETING_RESULT_SCOPES,
   type ResultPost,
 } from "../../../src/marketing";
 
@@ -39,7 +39,7 @@ describe("a step that has nothing to judge retires nothing", () => {
   it("the ads step never puts a social lesson up for retirement", () => {
     const s = approvedSocial();
     const run = marketingResultLessons(s, { ...base, period: "2027-01",
-      scope: RESULT_SCOPES.ads, posts: mix("meta") });
+      scope: MARKETING_RESULT_SCOPES.ads, posts: mix("meta") });
     expect(run.retire).toEqual([]);
   });
   it("a social lesson whose trait stopped holding is still retired", () => {

@@ -17,7 +17,7 @@ export type ResultForbidden = { dimension?: string; pattern: RegExp;
 const COUNTRIES = "ksa|saudi|egypt|india|pakistan|qatar|kuwait|bahrain|"
   + "oman|uk|usa|us|thanksgiving|fourth-of-july";
 /** Owner rules in force that a trait label can break. */
-export const RESULT_OWNER_RULES: readonly ResultForbidden[] = [
+export const MARKETING_RESULT_OWNER_RULES: readonly ResultForbidden[] = [
   { pattern: new RegExp("(^|-)(compliant|compliance|certified|"
     + "certification|regulator|licensed)(-|$)"),
   why: "owner rule: no claim of compliance, certification or regulator "
@@ -31,13 +31,13 @@ const LABEL = /^[a-z0-9]+(-[a-z0-9]+)*$/;
 
 /** Why a trait may not be taught, or null. `rules` are the pack rules
  * the caller reads for the maker's role, added to the owner's. */
-export function resultTraitRefusal(r: TraitReading,
+export function marketingResultTraitRefusal(r: TraitReading,
   rules: readonly ResultForbidden[] = []): string | null {
   if (!LABEL.test(r.value) || r.value.length > 30) {
     return `the ${r.dimension} "${r.value.slice(0, 30)}" is not a plain `
       + "lower-case label; a trait names a kind, never copy";
   }
-  for (const f of [...RESULT_OWNER_RULES, ...rules]) {
+  for (const f of [...MARKETING_RESULT_OWNER_RULES, ...rules]) {
     if ((!f.dimension || f.dimension === r.dimension)
       && f.pattern.test(r.value)) {
       return `it contradicts a rule: ${f.why}`;
@@ -49,7 +49,7 @@ export function resultTraitRefusal(r: TraitReading,
 /** Why the rule text may not be filed, or null: the existing rule
  * refusal, then a contradiction with an approved lesson of the client
  * (one "Do", one "Do not", on the same words). */
-export function resultRuleRefusal(rule: string, client: string,
+export function marketingResultRuleRefusal(rule: string, client: string,
   own: readonly MarketingLesson[], candidate: MarketingLesson):
   string | null {
   const why = marketingRuleRefusal(rule, client);
