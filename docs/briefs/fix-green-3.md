@@ -12,7 +12,7 @@ never weaken a test. If a test is wrong, stop and report why.
    therefore allowed that model: docs/briefs/w-fable-pool.md and
    w-fable-audit.md.
    Make the test allow exactly the briefs that cite 4ve or 4vw, as a
-   listed set; any other brief that puts a worker on Fable still fails.
+   listed set; any other brief that grants Fable still fails.
 2. 4dd: zips/demo-bakery-*/...zip are tracked (added by FIX-INTEG-2,
    3b33f74b6). Find what writes them, make it write to a temporary
    folder or a git-ignored path, and git rm the tracked ones.
