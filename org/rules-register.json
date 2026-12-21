@@ -27154,7 +27154,13 @@
     "packages/host-file/tests/large-media.test.ts",
     "packages/host-pg/tests/object-stream.test.ts",
     "packages/marketing/tests/marketing/contracts/small.ts",
-    "apps/web/tests/large-upload.test.ts"
+    "apps/web/tests/large-upload.test.ts",
+    "apps/web/tests/film-upload.test.tsx",
+    "apps/web/tests/file-range.test.ts",
+    "packages/connect-zernio/tests/media.test.ts",
+    "packages/connect-tiktok/tests/large-film.test.ts",
+    "packages/connect-youtube/tests/large-film.test.ts",
+    "packages/connect-meta/tests/large-film.test.ts"
    ],
    "kinds": "all"
   },

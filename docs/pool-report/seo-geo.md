@@ -5,7 +5,8 @@ token is counted as four characters unless a line says it was measured.
 
 ## What was upgraded (from git)
 
-141 commits touched the pool's map, scope, cards or door in the last day:
+142 commits touched the pool's map, scope, cards or door in the last day:
+- Regenerate after the web chain-e merge
 - Build parity-scroll-block: pin, sideways track, clip reveal and marquee over
   a mount's children
 - LEDGER 4wt: retrieval judged on paraphrase, held-out, 85 per cent floor
@@ -21,7 +22,6 @@ token is counted as four characters unless a line says it was measured.
   piece at a time
 - LEDGER 4wq: our own site is the website judged run
 - LEDGER 4wp: no verdict before the judging lift counts; judging starts fresh
-- Build parity-cursor-block: one of the 41 cursors placeable by an order
 
 Ingest journal: 12 ingests on 2026-12-20, 2026-12-21.
 
