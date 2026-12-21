@@ -14904,6 +14904,22 @@
    ]
   },
   {
+   "id": "org/acceptance/runs/w-arabic-move-2-tests.txt",
+   "rules": 4,
+   "kinds": "all",
+   "words": [
+    "# Subtest: refuses a text that is not there, or is there ",
+    "twice ⏎ ok 3 - refuses a text that is not there, or is ",
+    "there twice"
+   ],
+   "check": "review",
+   "reasonKey": "guidance",
+   "reason": [
+    "guidance to an agent: the door hands it over (tested), and ",
+    "whether the work obeys it is judged by the reviewers"
+   ]
+  },
+  {
    "id": "org/acceptance/runs/w-capc-wire-tests.txt",
    "rules": 12,
    "kinds": "all",
@@ -14928,6 +14944,22 @@
     "# Subtest: planted: the flow's own checks refuse a bad ",
     "adjustment ⏎ ok 5 - planted: the flow's own checks refuse ",
     "a bad adjustment"
+   ],
+   "check": "review",
+   "reasonKey": "guidance",
+   "reason": [
+    "guidance to an agent: the door hands it over (tested), and ",
+    "whether the work obeys it is judged by the reviewers"
+   ]
+  },
+  {
+   "id": "org/acceptance/runs/w-debt-1-tests.txt",
+   "rules": 2,
+   "kinds": "all",
+   "words": [
+    "# Subtest: a pick the flow refuses leaves the order ",
+    "waiting for a pick ⏎ ok 34 - a pick the flow refuses ",
+    "leaves the order waiting for a pick"
    ],
    "check": "review",
    "reasonKey": "guidance",

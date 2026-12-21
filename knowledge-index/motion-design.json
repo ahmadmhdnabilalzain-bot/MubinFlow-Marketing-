@@ -972,24 +972,24 @@
   ]},
   {"file":
    "tool-hyperframes.md",
-   "hash":"940a573d19",
+   "hash":"47f0f96b45",
    "tags":[
-   "rendered","hyperframes","clip","frame","font","looks","frames","html"
+   "hyperframes","rendered","clip","frame","font","looks","frames","html"
   ],"sections":[
    [1,1,"HyperFrames: HTML rendered to video"],
-   [20,2,"What it is"],
-   [35,2,"Install and prerequisites"],
-   [48,2,"Project layout"],
-   [63,2,"The working skeleton (rendered, 42 s under load, frames…"],
-   [142,2,"Commands"],
-   [161,2,"A photograph or a clip under graphics"],
-   [174,2,"Rendering with alpha, for compositing"],
-   [189,2,"Fonts and Arabic"],
-   [203,2,"Sound"],
-   [210,2,"Failure modes met, and how each looks in frames"],
-   [228,2,"What makes the output look expensive or cheap in this t…"],
-   [271,2,"Checks on the output"],
-   [280,2,"Choosing"]
+   [14,2,"What it is"],
+   [29,2,"Install and prerequisites"],
+   [42,2,"Project layout"],
+   [57,2,"The working skeleton (rendered, 42 s under load, frames…"],
+   [136,2,"Commands"],
+   [155,2,"A photograph or a clip under graphics"],
+   [168,2,"Rendering with alpha, for compositing"],
+   [183,2,"Fonts and Arabic"],
+   [197,2,"Sound"],
+   [204,2,"Failure modes met, and how each looks in frames"],
+   [222,2,"What makes the output look expensive or cheap in this t…"],
+   [265,2,"Checks on the output"],
+   [274,2,"Choosing"]
   ]},
   {"file":
    "tool-lottie-rive.md",

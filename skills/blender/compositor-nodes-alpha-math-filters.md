@@ -3,18 +3,13 @@
 Verified: 2026-12-10 (Blender 5.3.1 module).
 
 Read for: alpha handling, shared maths nodes, blurs, glare, defocus, denoise.
-
 In 5.3 most node settings are input sockets, not properties: set
 `node.inputs['Threshold'].default_value`; menu choices are string sockets that
 accept the display name and list the valid choices in the error when wrong
 [S40]. Defaults below are the socket defaults of a new node; the list after
 `of` is the choice set [S40].
-
-Fits: alpha handling, shared maths nodes, blurs, glare, defocus and denoise
-nodes.
-
-Not for: colour nodes, input and output nodes, or keying and transform nodes,
-which have their own compositor-nodes files.
+Fits: alpha, shared maths, blur, glare, defocus and denoise nodes.
+Not for: colour, input, output, keying or transform nodes (own files).
 
 ## Notes
 

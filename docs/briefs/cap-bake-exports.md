@@ -18,3 +18,7 @@ and 120 fps outputs exist in the tool but no order field asks for them.
    docs/verification/bake-exports.txt.
 
 Branch `claude/cap-bake-exports`. Time limit 120 minutes.
+
+Report to the lead with send_message as the kickoff says: rows
+closed or open with the failing condition, proof files, checks run
+with results, and spend.
