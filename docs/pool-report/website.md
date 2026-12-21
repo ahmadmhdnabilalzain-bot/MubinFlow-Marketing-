@@ -5,10 +5,13 @@ token is counted as four characters unless a line says it was measured.
 
 ## What was upgraded (from git)
 
-135 commits touched the pool's map, scope, cards or door in the last day:
+137 commits touched the pool's map, scope, cards or door in the last day:
 - LEDGER 4wt: retrieval judged on paraphrase, held-out, 85 per cent floor
+- Block props and long enums to enums.md, exports question held in English,
+  Arabic scope, README setup
 - Regenerate after W-RETRIEVAL merge and LEDGER 4wp-4ws
 - LEDGER 4ws: Zernio for the test; HANDOVER 09:02
+- Regenerate and re-ingest after merging the base
 - LEDGER 4wr: social judged run is a package 1 order on the owner's page, one
   piece at a time
 - LEDGER 4wq: our own site is the website judged run
@@ -18,19 +21,17 @@ token is counted as four characters unless a line says it was measured.
 - LEDGER 4wm: whole month made in 24 h, first day 72 h after payment; brief
   W-SOCIAL-CALENDAR
 - Regenerate after blender path fix and logo naming merge
-- Shorten blender-export-pipelines to blender-export (paths under 80)
-- LEDGER 4wl: results feed the lessons loop; brief W-RESULT-LESSONS
 
-Ingest journal: 251 ingests on 2026-12-20, 2026-12-21.
+Ingest journal: 265 ingests on 2026-12-20, 2026-12-21.
 
 ## What it includes
 
-4884 sources, 27335 KB.
+4885 sources, 27332 KB.
 
 | segment | sources | size |
 | --- | --- | --- |
-| rules | 30 | 272 KB |
-| craft | 1705 | 10823 KB |
+| rules | 30 | 263 KB |
+| craft | 1706 | 10829 KB |
 | taste | 93 | 292 KB |
 | studies | 2758 | 14310 KB |
 | review-bar | 238 | 1243 KB |
@@ -46,7 +47,7 @@ Ingest journal: 251 ingests on 2026-12-20, 2026-12-21.
 ## Common knowledge copied into it
 
 1776 sources (10531 KB) are common to every service and copied into this one;
-2356 (12258 KB) are shared with some services; 752 (4546 KB) are this
+2356 (12258 KB) are shared with some services; 753 (4543 KB) are this
 service's own.
 - docs/standards/judge-standards.md (146 KB)
 - skills/measurement/sources.md (124 KB)
@@ -66,11 +67,11 @@ cached prefix; a seat with a shell may open a segment or read a source.
 
 | step | size | tokens (about) |
 | --- | --- | --- |
-| make | 460 KB | 117850 |
-| review | 284 KB | 72614 |
-| plan | 249 KB | 63661 |
-| study | 601 KB | 153946 |
-| all | 241 KB | 61771 |
+| make | 451 KB | 115405 |
+| review | 274 KB | 70144 |
+| plan | 239 KB | 61190 |
+| study | 592 KB | 151476 |
+| all | 232 KB | 59301 |
 
 - make opens: rules, craft, taste
 - review opens: rules, review-bar, taste
@@ -101,10 +102,10 @@ Left out of the pool on purpose:
 
 | part | characters | tokens (about) |
 | --- | --- | --- |
-| stable door prefix (cached) | 382670 | 95668 |
+| stable door prefix (cached) | 372791 | 93198 |
 | pack list after it | 462 | 116 |
 
-By size, 93.3 per cent of a call is the stable prefix, which a warm call reads
+By size, 93.1 per cent of a call is the stable prefix, which a warm call reads
 from the cache; the rest is a 2,000 character message and about 25000
 characters of passages found for the task.
 
