@@ -1,3 +1,4 @@
+filed: 2026-12-21
 TAP version 13
 # Subtest: 4me: no client-facing Arabic in code bypasses the gate
 ok 1 - 4me: no client-facing Arabic in code bypasses the gate

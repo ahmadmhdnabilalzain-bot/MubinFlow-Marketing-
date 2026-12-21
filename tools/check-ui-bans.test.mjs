@@ -136,6 +136,22 @@ test('WebGL needs pause, DPR cap 2 and a reduced-motion fallback', () => {
   assert.equal(why('const a = 1;'), '');
 });
 
+test('WebGL DPR cap may be a ternary; a probe is not a renderer', () => {
+  const why = (t) => scanText('a.js', t).filter(
+    (f) => f.rule === 'webgl-budget').map((f) => f.why).join('|');
+  const ter = GL + GOOD.replace('Math.min(window.devicePixelRatio, 2)',
+    'Math.min(env.dpr, phone ? 1.5 : 2)');
+  assert.equal(why(ter), '');
+  assert.match(why(GL + GOOD.replace('Math.min(window.devicePixelRatio, 2)',
+    'Math.min(env.dpr, phone ? 1.5 : 3)')), /pixel ratio/);
+  assert.match(why(GL + GOOD.replace('Math.min(window.devicePixelRatio, 2)',
+    'Math.min(env.dpr, phone ? 3 : 2)')), /pixel ratio/);
+  const probe = 'const g = !!(c.getContext("webgl2")||c.getContext("webgl"));';
+  assert.equal(why(probe), '');
+  assert.match(why(probe + GL), /paused/);
+  assert.match(why('const x = c.getContext("webgl2");'), /paused/);
+});
+
 test('direct image-model calls fail outside the gateway', () => {
   has('a.mjs', "fetch('https://queue.fal.run/fal-ai/flux')",
     'image-gateway');

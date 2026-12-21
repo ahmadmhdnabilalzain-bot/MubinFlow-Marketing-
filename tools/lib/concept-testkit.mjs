@@ -7,6 +7,7 @@ import path from 'node:path';
 import { session } from './make-testkit.mjs';
 import { MODEL } from './concept-bench.mjs';
 import { gatedCommand } from './usage.mjs';
+import './open-hold-for-tests.mjs';
 
 const SUITE = { live: ['Marketing', 'Insurance Brokers'],
   coming: ['Projects Management', 'Legal', 'F&B', 'Event Management',
@@ -122,16 +123,79 @@ export function conceptInput(order, kept, bench, change = (b) => b) {
         { artifact: 'assessment-website', version: 1 }], reviews: [] } } };
 }
 
+/** The wire's five directions, as a model would answer the create pass:
+ * the council run's own concepts, in the directions' shape. */
+export function wireFive(run = councilRun()) {
+  return run.picks.map((p) => ({ headline: p.draft.headline,
+    lead: p.draft.message, idea: p.draft.centralIdea,
+    buttons: ['Book a demo', 'See the suite'], proof: 'Two live products.',
+    heroVisual: p.draft.heroTreatment, layout: p.draft.layout,
+    differsFrom: 'Its own world.' }));
+}
+
+/** The bar test's answers for the wire: a fresh set of three, and a
+ * judge that ranks ours first unless `lost` rounds are still to lose. */
+function wireAnswer(task, o) {
+  if (task.startsWith('[THE CLIENT IN THEIR OWN WORDS')) {
+    o.created.push(task);
+    return JSON.stringify({ concepts: o.five() });
+  }
+  if (task.startsWith('Apply every rule')) {
+    o.edited.push(task);
+    const m = /\[CONCEPTS to edit\]\n([\s\S]*)\n\[END CONCEPTS\]/.exec(task);
+    return JSON.stringify({ concepts: JSON.parse(m[1]).map((c, i) => ({
+      ...c, changes: [], ...(o.narrow.includes(i + 1) ? { narrow: true,
+        narrowWhy: 'a sector list' } : {}) })) });
+  }
+  if (task.startsWith('My website is')) {
+    return [1, 2, 3].map((n) => `${n}. Operating system ${n}\nA plain `
+      + 'lead\nButtons\nProof\nHero').join('\n');
+  }
+  const sets = task.split('## Set ').slice(1).map((x) => ({ label: x[0],
+    ids: [...x.matchAll(/### ([A-Z]\d)/g)].map((m) => m[1]),
+    ours: /Proof: Two live products/.test(x) }));
+  const lose = o.lose > 0;
+  if (lose) o.lose -= 1;
+  const first = sets.find((x) => x.ours !== lose) ?? sets[0];
+  const rest = sets.filter((x) => x !== first);
+  const ids = [first, ...rest].flatMap((x) => x.ids);
+  o.judged.push(task);
+  return JSON.stringify({ setRanks: [first, ...rest].map((x) => x.label),
+    conceptRanks: ids, reasons: Object.fromEntries(sets.map((x) => [
+      x.label, x.ours ? 'ours reads narrow' : 'fresh reads big'])) });
+}
+
+const WIRE = new RegExp('^(\\[THE CLIENT IN THEIR OWN WORDS|Apply every '
+  + 'rule|My website is|The client\'s site:)');
+
 /** Scripted answers of the director's model: the bench scores (ours
- * ahead unless `behind`) and a review with the given verdicts in turn. */
-export function scriptedAsk(verdicts = ['approved'], behind = false) {
+ * ahead unless `behind`), a review with the given verdicts in turn, and
+ * the wire's passes (`wire.lose` bar rounds are lost, `wire.narrow` are
+ * the directions the editor marks narrow). */
+export function scriptedAsk(verdicts = ['approved'], behind = false,
+  wire = {}) {
   const left = [...verdicts];
   const seen = [];
   const judged = [];
-  const ask = async ({ task }) => gatedCommand({ provider: 'anthropic',
-    model: MODEL, estimateUsd: 0.3 }, async () => {
+  const o = { created: [], edited: [], judged: [], lose: wire.lose ?? 0,
+    narrow: wire.narrow ?? [], five: wire.five ?? (() => wireFive()) };
+  const ask = async ({ task, system }) => gatedCommand({ provider:
+    'anthropic', model: MODEL, estimateUsd: 0.3 }, async (k) => {
     const base = { model: MODEL, costUsd: 0.01, requestId: 'r-1',
       units: { tokensIn: 5, tokensOut: 5 } };
+    o.systems.push(system);
+    o.doors.push({ agent: k.agent, prefix: k.prefix, task });
+    o.calls.push(/^\[THE CLIENT/.test(task) ? 'create'
+      : /^Apply every/.test(task) ? 'edit' : /^My website/.test(task)
+        ? 'fresh' : /^The client's site/.test(task) ? 'judge'
+          : /^Ten/.test(task) ? 'bench' : /^Read the five/.test(task)
+            ? 'independent' : /^\[DATA concept/.test(task) ? 'distinct'
+              : 'review');
+    if (WIRE.test(task)) return { ...base, text: wireAnswer(task, o) };
+    if (task.startsWith('Read the five concepts below')) {
+      o.independent.push(task);
+      return { ...base, text: `VERDICT: ${wire.independent ?? 'approved'}` };
+    }
     if (task.startsWith('[DATA concept X]')) {
       judged.push(task);
       return { ...base, text: '{"difference": 9, "reason": "unlike"}' };
@@ -149,7 +213,11 @@ export function scriptedAsk(verdicts = ['approved'], behind = false) {
     }));
     return { ...base, text: JSON.stringify(s) };
   });
-  return { ask, seen, judged };
+  o.systems = [];
+  o.independent = [];
+  o.doors = [];
+  o.calls = [];
+  return { ask, seen, judged, wire: o };
 }
 
 /** A maker's session that submits `inputs` in turn, one for each run. */

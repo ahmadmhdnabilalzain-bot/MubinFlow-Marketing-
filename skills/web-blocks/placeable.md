@@ -195,6 +195,13 @@ first time.
   its poster as the floor. props: base:string="/media/film/",
   master:string="master.m3u8", poster:string="poster.jpg", lang:en | ar="en",
   bufferSeconds:number=6. Budget: 3.0 KB gzip. RTL: yes.
+- keys-scroll: Many elements with three or more stops each on one scroll
+  timeline, sharing named anchors. props: range:cover | contain="cover",
+  force:native | motion="native", tracks:array=[], anchors:object={}
+  props.tracks: [{target: a selector inside the mount, stops: [{at: 0..1 or an
+  anchor name, look: {opacity, translateY, scale...}}]}], at least 2 tracks of
+  3 stops, stops rising; props.anchors: {name: 0..1} shared by every track.
+  Budget: 4.0 KB gzip. RTL: yes.
 - ktx2-model: Loads a glTF with compressed KTX2 textures and falls back to a
   plain file where the GPU lacks the format. The page keeps the Meshopt path
   only and bans unsafe-eval, so KTX2 textures fall back to the plain copy.
@@ -207,6 +214,12 @@ first time.
   "colour":"#10151c", "blend":"normal", "opacity":1}] FALLBACK: one <img
   src="an order file"> per image layer, one <p> per text layer (the client's
   words), in layer order. Budget: 9.0 KB gzip. RTL: yes.
+- loader-intro: An intro wait with real byte progress, a six second cap, a
+  skip button and nothing on a repeat visit. props: lang:en | ar="en",
+  capMs:integer=6000, arabicDigits:boolean=false a thin strip at the foot of
+  the screen that counts the bytes of the order's own files; it never covers
+  the page. The mount holds the page's own lead words (kept), nothing else.
+  Budget: 4.0 KB gzip. RTL: yes.
 - micro-tactile: A press-and-hold button or a slide-to-confirm track; the
   mount's text is the label, a confirmed press opens a page. props: mode:hold
   | slide="hold", ms:integer=1500, lang:en="en", href:string="" the mount's

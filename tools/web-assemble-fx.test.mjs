@@ -192,9 +192,10 @@ test('a block offers Arabic only once the gate has attested its words',
       assert.ok(!offers || !open.length,
         `${id}: offers ar but ${open.join(', ')} is not gated (4me)`);
     }
-    // the words files of the effects are queued, not gated, so
-    // none of the blocks offers ar today
-    assert.ok(mine.some((f) => ruleOf(f)?.kind === 'queued'));
+    // every fx file that holds Arabic has a scope rule
+    const unruled = mine.filter((f) => !ruleOf(f));
+    assert.ok(mine.every((f) => ruleOf(f)),
+      `fx files with Arabic but no scope rule: ${unruled.join(', ')}`);
   });
 
 test('a mount may be any element', async () => {
