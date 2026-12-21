@@ -102,6 +102,12 @@ function build(r: Raster, canvas: HTMLCanvasElement, o: TextGlOptions,
 
 export function mountTextGl(el: HTMLElement, env: Env,
   o: TextGlOptions): TextGl | null {
+  const first = mountCore(el, env, o);
+  return first ? again(el, env, o, first) : null;
+}
+
+function mountCore(el: HTMLElement, env: Env,
+  o: TextGlOptions): TextGl | null {
   if (!textGlWanted(env) || !el.textContent?.trim()) return null;
   if (MOUNTED.has(el)) return null;
   const colour = getComputedStyle(el).color;
@@ -112,6 +118,29 @@ export function mountTextGl(el: HTMLElement, env: Env,
   const restore = hideText(el, canvas);
   MOUNTED.add(el);
   return run(el, canvas, painter, o.mode, restore);
+}
+
+// A webfont that loads later moves the letters: the raster is taken
+// again (the plain words return for an instant, then the picture).
+function again(el: HTMLElement, env: Env, o: TextGlOptions,
+  first: TextGl): TextGl {
+  const fonts = el.ownerDocument.fonts;
+  if (!fonts) return first;
+  let cur = first, off = false;
+  const redo = (): void => {
+    if (off || cur.slow()) return;
+    cur.dispose();
+    const n = mountCore(el, env, o);
+    if (n) cur = n; else off = true;
+  };
+  fonts.addEventListener("loadingdone", redo);
+  if (fonts.status === "loading") void fonts.ready.then(redo);
+  return { get mode() { return cur.mode; }, get canvas() { return cur.canvas; },
+    slow: () => cur.slow(),
+    dispose() {
+      off = true; fonts.removeEventListener("loadingdone", redo);
+      cur.dispose();
+    } };
 }
 
 // The words go clear, not away: they stay in the DOM and the tree.
