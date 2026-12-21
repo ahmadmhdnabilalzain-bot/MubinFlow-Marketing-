@@ -778,5 +778,14 @@
    "apps/web"
   ],
   "why": "client order timeline from records: to build"
+ },
+ {
+  "id": "4yo",
+  "class": "fact",
+  "grade": "enforced",
+  "evidence": [
+   "tools/ledger-map.test.mjs"
+  ],
+  "why": "owner picked card-s-3"
  }
 ]
