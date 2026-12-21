@@ -1,0 +1,25 @@
+W-REVIEW seo-ads (2026-12-21): placements, themes, geo files, seo checks,
+weekly notes, ads forecast.
+
+Bugs
+1. packages/worker-service/src/search-order.ts (audit step in run()):
+   audit-geo pushed its findings, then read the pages; a failed page
+   read made the retry push the same findings again. Test:
+   tests/review-seo-ads.test.ts "audit-geo whose page read failed
+   once adds its findings once". Fixed: both reads finish before the
+   order is changed.
+2. packages/worker-service/src/ads-order.ts build(), ads-forecast.ts
+   refusals(): a platform share under the platform's own minimum is
+   marked refused on the plan, but no step reads the mark; it is built,
+   put to the client as money and started. Test: same file, marked
+   it.fails until the lead rules (the shared ads fixture splits AED
+   3001 so TikTok gets AED 50 a day, under its 184 minimum; a hold in
+   build() fails 40 fixture-bound tests, 14 after the fixture is raised
+   to 12001). Fix is ready: hold the platform in build() on
+   forecast.refused.
+3. ads-forecast.ts pauseCheck() and forecastLines(): no order or run
+   calls them. The daily run reads spend only, so the pause rule (first
+   three days above the high end of the range) never fires. Needs a
+   door that gives clicks and impressions per day; not a one-line fix.
+
+Live proof: tests in the packages named in the report.
