@@ -15,7 +15,8 @@ import {
   resultRuleRefusal, resultTraitRefusal, type ResultForbidden,
 } from "./result-lessons-guards";
 import {
-  resultTraitKey, resultTraitReadings, type ResultPost, type TraitReading,
+  resultTraitKey, resultTraitReadings, type ResultPost,
+  type TraitReading,
 } from "./result-lessons-trait";
 
 /** Where a service's lessons apply: its artifact, and its maker and
@@ -79,10 +80,14 @@ const keyOfLesson = (l: MarketingLesson) => {
     : null;
 };
 
+// a rate with four places, written out (no money here)
+const fixed4 = (x: number) => x.toLocaleString("en", {
+  minimumFractionDigits: 4, maximumFractionDigits: 4, useGrouping: false });
+
 const quote = (r: TraitReading, metric: string) => `${r.dimension}:${
   r.value} on ${r.channel}: ${r.posts} posts, ${r.impressions} impressions, `
-  + `median ${metric} ${r.median.toFixed(4)} against the client's own `
-  + `${r.own.toFixed(4)} (lift ${r.lift})${r.season ? `; ${r.season} `
+  + `median ${metric} ${fixed4(r.median)} against the client's own `
+  + `${fixed4(r.own)} (lift ${r.lift})${r.season ? `; ${r.season} `
     + "period" : ""}`;
 
 export type ResultLessonInput = { client: string; sector: string;
@@ -127,8 +132,13 @@ export function marketingResultLessons(store: MarketingLessonStore,
   const now = new Map(all.filter((r) => r.direction !== "neutral")
     .map((r) => [resultTraitKey(r), r]));
   const own = store.list(i.client);
+  const sc = i.scope ?? RESULT_SCOPES.social;
+  // only this service's lessons, on channels read this period: a month
+  // with no results, or another service's step, judges nothing
+  const read = new Set(i.posts.map((p) => p.channel));
   const mine = own.filter((l) => l.status !== "retired"
-    && keyOfLesson(l) !== null);
+    && keyOfLesson(l) !== null && l.artifacts.includes(sc.artifact)
+    && read.has(parseResultEvidence(l.evidence)!.channel));
   const out: ResultLessonRun = { proposed: [], refreshed: [], refused: [],
     thin: [], retire: [] };
   for (const r of all.filter((x) => x.direction !== "neutral")) {

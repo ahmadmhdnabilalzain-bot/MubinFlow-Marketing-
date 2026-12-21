@@ -17,7 +17,9 @@ export interface ServiceRecords {
   Promise<{ key: string; value: T }[]>;
 }
 
-const safe = (s: string) => encodeURIComponent(s).replace(/%/g, "_");
+// one-to-one: "_" is escaped first, so "a/b_2Fc" and "a_2Fb/c" differ
+const safe = (s: string) => encodeURIComponent(s).replace(/_/g, "_5F")
+  .replace(/%/g, "_");
 
 /** Records in memory, for tests and for one process. */
 export function memoryRecords(): ServiceRecords {
