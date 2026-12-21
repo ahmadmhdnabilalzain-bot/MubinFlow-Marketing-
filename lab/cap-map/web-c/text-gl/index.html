@@ -1,0 +1,42 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Text through a shader</title>
+<link rel="icon" href="data:,">
+<style>
+@font-face{font-family:Inter;font-weight:700;src:url(./fonts/Inter-Bold.otf)}
+@font-face{font-family:NotoAr;font-weight:700;
+  src:url(./fonts/NotoSansArabic-Bold.ttf)}
+:root{--bg:#10151c;--ink:#f3ead8;--gold:#c9a24b}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:Inter,sans-serif}
+main{max-width:1200px;margin:0 auto;padding:32px 24px}
+h2{font:700 12px/1 Inter;letter-spacing:.14em;text-transform:uppercase;
+  color:var(--gold);margin:40px 0 12px}
+.big{font:700 clamp(36px,7vw,92px)/1.08 Inter;margin:0;padding:12px 0}
+.ar{font:700 clamp(36px,6vw,80px)/1.5 NotoAr;margin:0;padding:12px 0}
+p.plain{opacity:.7;max-width:60ch}
+</style>
+<main>
+  <h2>Warp under the pointer</h2>
+  <h1 class="big" id="warp">Dubai Marina Residences</h1>
+  <h2>Assembles from points</h2>
+  <h1 class="big" id="assemble">Palm Jumeirah Villas</h1>
+  <h2>ASCII, Arabic</h2>
+  <h1 class="ar" id="ascii" dir="rtl" lang="ar">فلل نخلة جميرا</h1>
+  <p class="plain">The words above stay in the page: select them, search
+    them, or have them read aloud. A canvas draws over them.</p>
+</main>
+<script src="./bundle.js"></script>
+<script>
+  window.__mounts = {};
+  function mount(id, mode) {
+    window.__mounts[id] = TG.mountTextGl(document.getElementById(id),
+      window.__env, { mode });
+  }
+  window.__mountAll = () => {
+    mount("warp", "warp"); mount("assemble", "assemble");
+    mount("ascii", "ascii");
+  };
+</script>
