@@ -2,9 +2,9 @@
  {"dir":"","files":[
   {"file":
    "SKILL.md",
-   "hash":"05b13739db",
+   "hash":"63ea2758bf",
    "tags":[
-   "read","check","editing","input","sheet","sound","files","report"
+   "read","check","editing","input","sheet","sound","cutting","files"
   ],"sections":[
    [14,1,"Video editing"],
    [27,2,"What the agent makes and what it cannot do"],
@@ -560,6 +560,18 @@
    [158,2,"When to say it must be re-shot"],
    [174,2,"Retime covers, measured here (2026-12-14)"],
    [183,2,"Choosing"]
+  ]},
+  {"file":
+   "reframe-and-beat-cuts.md",
+   "hash":"ac8a54a849",
+   "tags":[
+   "crops","beat","subject","order","read","cutting","frame","seconds"
+  ],"sections":[
+   [1,1,"Reframing a master edit and cutting on the beat"],
+   [9,2,"Reframe: the subject decides the crop"],
+   [31,2,"What fails and how to see it"],
+   [41,2,"Beats: cut where the music lands"],
+   [56,2,"Hand-off to a human editor"]
   ]},
   {"file":
    "rhythm-by-format.md",

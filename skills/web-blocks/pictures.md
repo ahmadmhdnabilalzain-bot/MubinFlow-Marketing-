@@ -160,6 +160,32 @@ Props (JSON):
 - `strength` (number, default `1`): 0 keeps the picture, 1 is the full
   look. values: 0 to 1
 
+## mark-3d
+
+Extrudes the client's own flat SVG mark into a 3D model, holes kept,
+and shows it turning on a light rig.
+
+**Package:** `@payroll/marketing-vectorise`, `extrudeSvg` (bake)
+**Needs:** picture, model
+**Budget:** 40000 bytes gzip
+**Reduced motion:** The model stays still; the no-script picture
+shows.
+**Right to left:** yes; The stage turns the other way in right-to-left
+pages; the mark itself is never mirrored.
+**No-script fallback:** An <img> of the same SVG with the client's own
+alt text.
+
+Props (JSON):
+
+- `svg` (string, default `mark.svg`): The client's mark: an SVG file of
+  the order made of filled shapes (no text, gradients, masks or filters)
+- `depth` (number, default `0.05`): Thickness of the mark in metres.
+  values: 0.01 to 0.2
+- `pose` (string, default `upright`): upright stands the mark on a plinth;
+  flat lies it on the ground. values: upright, flat
+- `stage` (string, default `post-grade`): The turning stage that shows the
+  model. values: post-grade, atmos-hero
+
 ## mockup-screen-clip
 
 A screen recording played on the screen of a posed, lit device and
