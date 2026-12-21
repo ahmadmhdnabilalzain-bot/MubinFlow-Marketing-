@@ -14,6 +14,7 @@ import { stateOf } from '../../tools/lib/website-state.mjs';
 import { conceptOf, makersFor } from '../../tools/lib/website-makers.mjs';
 import { config as loopOf, stepAsk } from
   '../../tools/lib/gen-loop-testkit.mjs';
+import { arabicPart } from '../../tools/lib/arabic-headlines.mjs';
 import * as fx from './fixtures.mjs';
 
 const REAL = 'jobs/mubinflow-ae-site';
@@ -61,7 +62,10 @@ const answer = (text) => stepAsk(async () => ({ text, costUsd: 0,
   model: 'claude-sonnet-5-5' }));
 const makers = (text) => makersFor({ live: true, wordmark,
   loop: loopOf(false), ask: answer(text), lab: async () => null,
-  harden: false, image: async () => ({ png, costUsd: 0 }) });
+  harden: false, image: async () => ({ png, costUsd: 0 }),
+  // the Arabic editor's stand-in (no seat is asked in a rehearsal)
+  arabicGate: async () => ({ approved: true,
+    models: ['claude-stand-in'] }) });
 
 async function bound(file, step, text = 'a picture prompt') {
   const r = await runBound(step, { file, flow: { main }, jobNumber:
@@ -97,9 +101,10 @@ async function later(file, card) {
   for (const step of ['website-visuals', 'website-design']) {
     await bound(file, step);
     const o = fx.read(file);
-    const brand = o.brand.logo.file;
+    // an owner-judged order passes its made steps on (4xe)
+    if (o.signed.includes(step)) continue;
     await sign(file, step, step === 'website-design' ? { body: { brand: {
-      logo: [brand].flat()[0],
+      logo: [o.brand.logo.file].flat()[0],
       colours: o.brand.colours.map((c) => c.hex) } } } : null,
     { design: picks.at(-1).pick });
   }
@@ -107,7 +112,12 @@ async function later(file, card) {
   const now = fx.read(file);
   const missing = needsOf('website-build', now).needs
     .filter((n) => !now.signed.includes(n));
-  fx.write(file, { ...now, signed: [...now.signed, ...missing] });
+  // the real order names neither folder: set on the copy only
+  const assets = path.resolve('docs/briefs/site-v3-client');
+  fx.write(file, { ...now, signed: [...now.signed, ...missing],
+    screensDir: path.join(assets, 'screens/insurance-brokers'),
+    brandDir: path.join(assets, 'brand') });
+  say('screensDir and brandDir: set on the copy');
   say(`marked signed by hand: ${missing.join(', ')}`);
   await bound(file, 'website-build', fx.PAGE);
   await reviewStands(file);
@@ -122,13 +132,13 @@ async function reviewStands(file) {
 }
 
 /** A copy of the real order with no card: five concepts, signed. */
-function fiveCopy(ids) {
+function fiveCopy(ids, arabic) {
   const dir = path.join(top, 'five');
   fs.cpSync(REAL, dir, { recursive: true });
   const file = path.join(dir, 'order.json');
   const { ownerPick, ...o } = fx.read(file);
   const doc = tmpFile({ body: { landingConcepts: ids.map((id) => ({ id,
-    centralIdea: id, headline: id, palette: ['112233'], layout: ['hero'],
+    centralIdea: id, headline: `${id} / ${arabic}`, palette: ['112233'], layout: ['hero'],
     heroTreatment: 'x', lookAndFeel: 'calm' })) } });
   fx.write(file, { ...o, signed: [...o.signed, 'website-concept',
     'concept-preview'], records: [...o.records, { artifact:
@@ -153,14 +163,17 @@ async function cardRun() {
   say(`concepts in the document: ${doc.body.landingConcepts.length}`);
   // makers read the concept from the newest record: it names the file
   await sign(file, 'website-concept', doc, { files: rec.files });
-  await later(file, conceptOf(fx.read(file)));
+  const concept = conceptOf(fx.read(file));
+  await later(file, concept);
+  // the stand-in's Arabic half, reused: none is written here
+  return arabicPart(concept.headline);
 }
 
 const before = print();
-await cardRun();
+const arabic = await cardRun();
 say('== five concepts: the same later steps ==');
 const five = (await fx.packDoc()).body.concepts.map((c) => c.id);
-const file = fiveCopy(five);
+const file = fiveCopy(five, arabic);
 at(file, 'five signed concepts');
 await later(file, null);
 say(`real order unchanged: ${before === print()}`);

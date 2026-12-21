@@ -57,8 +57,10 @@ makers get, does not include it. It changes nothing in the design.
 
 ## Proof (lab/w-cards-4/rehearsal.txt)
 
-Stand-ins only. Not proved: the `step` sign-off, `pick` and `motion`
-commands (held by 4oj; their gate and filing functions ran instead);
-website copy (no make step on any path); concept pictures made by the
-pictures maker (the document is the pack's example cut to the card);
-the owner's approval of the built page.
+Stand-ins only, on the merge of fix-suite-6 and w-build-precheck.
+`pick` and `motion` ran as commands. Not proved: the `step` sign-off (held
+by 4oj; its gate and filing functions ran instead); website copy (no
+make step on any path); concept pictures made by the pictures maker (the
+document is the pack's example cut to the card); the Arabic editor (a
+stand-in gate); the owner's approval of the built page. The real order
+names no `screensDir` or `brandDir`: the build refuses until both are set.
