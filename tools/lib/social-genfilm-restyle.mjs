@@ -66,11 +66,20 @@ export function promptOf({ mode, scene }) {
       + `the reference film, with the same timing and framing. ${s}`;
 }
 
-const spendOver = (budget, micros) => budget
-  && budget.capUsd - budget.spentUsd < micros / 1e6
-  ? [`the clip would cost up to ${(micros / 1e6).toFixed(2)} USD and the `
-    + `order has ${(budget.capUsd - budget.spentUsd).toFixed(2)} USD left`]
-  : [];
+/** Words when the clip's price passes what the order has left. The
+ * check fails closed: with no readable cap or spend it refuses, so a
+ * missing budget never lets a paid call through (as the long film). */
+const spendOver = (budget, micros) => {
+  const cap = budget?.capUsd, spent = budget?.spentUsd ?? 0;
+  if (typeof cap !== 'number' || !Number.isFinite(cap)
+    || typeof spent !== 'number' || !Number.isFinite(spent)) {
+    return ['the order holds no readable spend cap, so the clip\'s '
+      + 'price cannot be checked and nothing is made'];
+  }
+  return cap - spent < micros / 1e6 - 1e-9
+    ? [`the clip would cost up to ${(micros / 1e6).toFixed(2)} USD and `
+      + `the order has ${(cap - spent).toFixed(2)} USD left`] : [];
+};
 
 /** `{ error }` when the clip cannot be made again; the film record
  * else. `files` are the order's (filesOfOrder). */
