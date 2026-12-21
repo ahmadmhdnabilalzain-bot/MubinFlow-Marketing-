@@ -53,3 +53,56 @@ export function reviewShared(shared, texts) {
     + texts.map((t, i) => `Review ${i + 1}:\n${t}`).join('\n\n')
     + '\n[END DATA]';
 }
+
+/** Every leaf of a value, as [dotted path, JSON text] pairs. */
+function leaves(v, at, out) {
+  if (v !== null && typeof v === 'object') {
+    const keys = Object.keys(v);
+    if (keys.length === 0) out.set(at, Array.isArray(v) ? '[]' : '{}');
+    for (const k of keys) leaves(v[k], at ? `${at}.${k}` : k, out);
+  } else out.set(at, JSON.stringify(v));
+  return out;
+}
+
+/** The dotted paths of the leaves that differ under `landingConcepts`
+ * between the body the last review read and the body now, a concept
+ * named by its id, never its index (4xx). A concept that came or went
+ * is named whole. Pure. */
+export function changedPaths(before, after) {
+  const byId = (b) => new Map((b?.landingConcepts ?? []).map((c, i) =>
+    [String(c?.id ?? `#${i}`), c]));
+  const was = byId(before);
+  const now = byId(after);
+  const out = [];
+  // a field outside the concepts that changed is as much the review's
+  const rest = (b) => leaves(Object.fromEntries(Object.entries(b ?? {})
+    .filter(([k]) => k !== 'landingConcepts')), '', new Map());
+  const ra = rest(before);
+  const rb = rest(after);
+  for (const k of new Set([...ra.keys(), ...rb.keys()])) {
+    if (ra.get(k) !== rb.get(k)) out.push(k);
+  }
+  for (const id of new Set([...was.keys(), ...now.keys()])) {
+    if (!was.has(id) || !now.has(id)) {
+      out.push(`landingConcepts.${id}`);
+      continue;
+    }
+    const a = leaves(was.get(id), '', new Map());
+    const b = leaves(now.get(id), '', new Map());
+    for (const k of new Set([...a.keys(), ...b.keys()])) {
+      if (a.get(k) !== b.get(k)) out.push(`landingConcepts.${id}.${k}`);
+    }
+  }
+  return out.sort();
+}
+
+/** What a later review is told of the change: only these fields are
+ * its to judge; empty when this is the first review or nothing is
+ * known to have changed. */
+export function changedBlock(paths) {
+  if (paths.length === 0) return '';
+  return 'Only these fields changed since your last review: '
+    + `${paths.join(', ')}. Judge them, and whether each point you `
+    + 'raised is answered. Raise nothing new on a field that did not '
+    + 'change.\n\n';
+}

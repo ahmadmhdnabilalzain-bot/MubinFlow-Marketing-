@@ -1,0 +1,19 @@
+filed: 2026-12-21
+ui-bans over the repo's lab/ and apps/ and this unit's built output
+$ node tools/check-ui-bans.mjs <live output of fix-ui-bans-orders>
+exit 0
+ui-bans: scanning 0 files
+ui-bans: 0 files, 0 breaches, 0 new, 0 stale
+files under the unit's output: 22, of which pages/code: 0
+
+$ node tools/check-ui-bans.mjs packages/sdf-solids/src packages/shader-extra
+/src packages/shader-library/src packages/site-runtime/src
+exit 1
+NEW packages/site-runtime/src/scenes/mount.ts [webgl-budget] 0 -> 2  75: WebGL
+NEW packages/site-runtime/src/shader-bg.ts [webgl-budget] 0 -> 1  46: WebGL wi
+NEW packages/site-runtime/src/shaders/pass.ts [webgl-budget] 0 -> 1  106: WebG
+NEW packages/site-runtime/src/smooth-scroll.ts [scroll-hijack] 0 -> 10  1: the
+NEW packages/site-runtime/src/web-b/fluid/index.ts [webgl-budget] 0 -> 1  81: 
+NEW packages/site-runtime/src/web-b/portal/index.ts [webgl-budget] 0 -> 2  126
+NEW packages/site-runtime/src/web-b/strands/index.ts [webgl-budget] 0 -> 1  96
+ui-bans: 343 files, 58 breaches, 25 new, 0 stale

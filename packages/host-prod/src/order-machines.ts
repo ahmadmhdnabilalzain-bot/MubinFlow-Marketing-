@@ -77,7 +77,8 @@ function logoMachine(records: ServiceRecords, joined: boolean,
   return { id: "logo",
     owns: (_c, _o, service) => service === "logo-identity",
     async paid(p) {
-      await recordLogoPayment(records, p.client, p.order, p.event.id);
+      await recordLogoPayment(records, p.client, p.order, p.event.id,
+        p.at);
       if (!joined) return { ok: true, message: "logo: the order is paid; "
         + "making waits for the owner to open visual making (4tr)" };
       const ran = await run(p.client, p.at);

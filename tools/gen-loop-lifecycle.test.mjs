@@ -23,15 +23,15 @@ test("the maker's step carries the pool before its first message", () => {
 
 test("makers run on Sonnet, signers on Opus, a trial's model wins", () => {
   const c = { loop: config(true) };
-  assert.equal(lifecycleOf(spec("start"), c, SV).modelFor("claude-opus-5-5"),
-    "claude-sonnet-5-5");
+  assert.equal(lifecycleOf(spec("start"), c, SV).modelFor("claude-opus-5-6"),
+    "claude-sonnet-5-6");
   assert.equal(lifecycleOf(spec("submit"), c, SV).modelFor("x"),
-    "claude-sonnet-5-5");
+    "claude-sonnet-5-6");
   assert.equal(lifecycleOf(spec("sign-off"), c, SV).modelFor(
-    "claude-sonnet-5-5"), "claude-opus-5-5");
-  const trial = { loop: config(true), model: "claude-sonnet-5-5" };
+    "claude-sonnet-5-6"), "claude-opus-5-6");
+  const trial = { loop: config(true), model: "claude-sonnet-5-6" };
   assert.equal(lifecycleOf(spec("sign-off"), trial, SV).modelFor("z"),
-    "claude-sonnet-5-5");
+    "claude-sonnet-5-6");
 });
 
 test("while 4ua holds a sign-off is not run; a maker's step is", () => {
@@ -56,7 +56,7 @@ test("each step files a loop record beside its run", () => {
   const dir = fs.mkdtempSync(path.join(os.tmpdir(), "lc-"));
   const s = { ...spec("start"), runsDir: dir };
   const lc = lifecycleOf(s, { loop: config(true) }, SV);
-  const rec = lc.write(dir, { ok: true, model: "claude-sonnet-5-5" });
+  const rec = lc.write(dir, { ok: true, model: "claude-sonnet-5-6" });
   assert.equal(rec.stage, "draft");
   assert.equal(rec.status, "filed-for-review");
   const file = path.join(dir, "client-brief-x-start.loop.json");

@@ -1,0 +1,14 @@
+filed: 2026-12-21
+live re-run for gap-depth-relight (free, no paid call)
+$ (.) node --import tsx tools/live/web-depth-order/proof.mjs /tmp/claude-0/s/5
+92605004856/scratchpad/out/depth
+exit 0
+
+order set depth: blocks depth-relight
+assembled: depth-relight; runtime 14809 bytes, gzip 6311
+390 px normal: console errors 0; state mounted; canvases 1; plain <img> kept t
+390 px reduced: console errors 0; state mounted; canvases 1; plain <img> kept 
+390 px no-script: console errors 0; state null; canvases 0; plain <img> kept t
+1440 px normal: console errors 0; state mounted; canvases 1; plain <img> kept 
+1440 px reduced: console errors 0; state mounted; canvases 1; plain <img> kept
+1440 px no-script: console errors 0; state null; canvases 0; plain <img> kept 

@@ -116,6 +116,7 @@ export function assessInput(order) {
 
 /** What a maker's session does: submits `input` and says so. */
 export const submits = (input) => session(async (r) => {
+  await call(r, 'artifact_check', input);
   const out = await call(r, 'artifact_submit', input);
   if (out.ok !== true) throw new Error(`the host refused it: ${
     out.message ?? out.raw}`);

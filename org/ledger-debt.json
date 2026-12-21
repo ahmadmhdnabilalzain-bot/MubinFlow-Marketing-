@@ -1494,5 +1494,19 @@
   ],
   "due": "2026-12-23",
   "added": "2026-12-21"
+ },
+ {
+  "id": "4yr",
+  "grade": "partial",
+  "unit": "W-MODELS-56",
+  "plan": [
+   "every agent file and default on 5.6; price rows of 5.5 kept",
+   "a test that fails on a 5.5 Sonnet or Opus for a new run"
+  ],
+  "files": [
+   "org/runtime.json"
+  ],
+  "due": "2026-12-23",
+  "added": "2026-12-21"
  }
 ]

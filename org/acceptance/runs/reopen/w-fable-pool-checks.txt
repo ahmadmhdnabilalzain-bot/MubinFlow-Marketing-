@@ -1,0 +1,12 @@
+filed: 2026-12-21
+checks re-run for w-fable-pool
+
+$ (.) node --test tools/door-same-prefix.test.mjs tools/pool-page.test.mjs too
+  ls/lean-door.test.mjs tools/pool-audit-door.test.mjs
+exit 0
+ok 9 - 4vh: the order is, in sequence, rules, pack, playbook, brief
+ok 14 - 4vh: a missing playbook or pack is refused, not skipped
+# tests 24
+# pass 24
+# fail 0
+# skipped 0

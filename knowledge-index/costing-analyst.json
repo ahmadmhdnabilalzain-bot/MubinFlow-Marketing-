@@ -322,7 +322,7 @@
   ]},
   {"file":
    "average-agent-work.md",
-   "hash":"6f6b5dcfd7",
+   "hash":"9fbcc51965",
    "tags":[
    "plans","piece","carousels","costing","one-off","pieces","batch",
    "counted"
@@ -574,26 +574,26 @@
   ]},
   {"file":
    "rate-card.md",
-   "hash":"da724305e2",
+   "hash":"65fa78d5b7",
    "tags":[
    "read","page","free","rate","priced","month","second","never"
   ],"sections":[
    [1,1,"Rate card"],
    [15,2,"Claude (Anthropic API)"],
-   [34,2,"Video, pictures and music: costing rates (LEDGER 4hi, 4…"],
-   [51,2,"Gemini (Google AI Studio, paid tier)"],
-   [62,2,"ElevenLabs (API)"],
-   [76,2,"Search visibility data fees, read 2026-12-14"],
-   [90,2,"Rivals' films read once"],
-   [95,2,"ScrapeCreators (called directly)"],
-   [102,2,"RunPod GPU time (Blender and other renders)"],
-   [111,2,"Cloudflare relays and hosting"],
-   [119,2,"Google APIs"],
-   [130,2,"Scheduling API (posting a client's content)"],
-   [145,2,"WhatsApp messages (Meta, UAE numbers)"],
-   [183,2,"Lines with no rate read"],
-   [193,2,"Choosing"],
-   [199,2,"Readings of 2026-12-14"]
+   [35,2,"Video, pictures and music: costing rates (LEDGER 4hi, 4…"],
+   [52,2,"Gemini (Google AI Studio, paid tier)"],
+   [63,2,"ElevenLabs (API)"],
+   [77,2,"Search visibility data fees, read 2026-12-14"],
+   [91,2,"Rivals' films read once"],
+   [96,2,"ScrapeCreators (called directly)"],
+   [103,2,"RunPod GPU time (Blender and other renders)"],
+   [112,2,"Cloudflare relays and hosting"],
+   [120,2,"Google APIs"],
+   [131,2,"Scheduling API (posting a client's content)"],
+   [146,2,"WhatsApp messages (Meta, UAE numbers)"],
+   [184,2,"Lines with no rate read"],
+   [194,2,"Choosing"],
+   [200,2,"Readings of 2026-12-14"]
   ]},
   {"file":
    "resolution-and-resizes.md",
@@ -656,7 +656,7 @@
   ]},
   {"file":
    "service-costs.md",
-   "hash":"e840817d8c",
+   "hash":"326b9f1918",
    "tags":[
    "fable","month","logo","runs","card","one-off","count","estimate"
   ],"sections":[
@@ -732,24 +732,24 @@
   ]},
   {"file":
    "token-budgets.md",
-   "hash":"58a3c89612",
+   "hash":"7ca051cad9",
    "tags":[
    "steps","counts","token","film","turn","runs","model","designer"
   ],"sections":[
    [1,1,"Token counts"],
    [14,2,"Counting method"],
    [36,2,"Tool-use and server-tool overhead [S35490] [S35491] [S3…"],
-   [59,2,"Runs counted (sheet date 2026-12-10, USD at Fable 5.2, …"],
-   [84,2,"Posts and months built from the runs"],
-   [97,2,"Gemini film read (Gemini 4 Carbon, USD 4 in, 20 out per…"],
-   [102,2,"Failure modes"],
-   [110,2,"Which model, cache and batch, read 2026-12-14 [S1]"],
-   [124,2,"Rule, start, depart, trap"],
-   [130,2,"Choosing"]
+   [60,2,"Runs counted (sheet date 2026-12-10, USD at Fable 5.2, …"],
+   [85,2,"Posts and months built from the runs"],
+   [98,2,"Gemini film read (Gemini 4 Carbon, USD 4 in, 20 out per…"],
+   [103,2,"Failure modes"],
+   [111,2,"Which model, cache and batch, read 2026-12-14 [S1]"],
+   [125,2,"Rule, start, depart, trap"],
+   [131,2,"Choosing"]
   ]},
   {"file":
    "two-part-costing.md",
-   "hash":"1a6a378d5f",
+   "hash":"f7afc74756",
    "tags":[
    "costing","generation","rate","card","cinematic","sheet","seconds",
    "agents"

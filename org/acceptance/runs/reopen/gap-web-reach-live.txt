@@ -1,0 +1,68 @@
+filed: 2026-12-21
+live re-run for gap-web-reach (free, no paid call)
+$ (.) node --import tsx tools/live/web-b-reach/order.mjs /tmp/claude-0/s/59260
+5004856/scratchpad/out/r3 && node --import tsx tools/live/web-b-reach/prove.mj
+s /tmp/claude-0/s/592605004856/scratchpad/out/r3 /tmp/claude-0/s/592605004856/
+scratchpad/out/r3o
+exit 0
+
+   "starts": [
+    {
+     "loop": true,
+     "seconds": 4
+    },
+    {
+     "loop": false,
+     "seconds": 0.32
+    },
+    {
+     "loop": false,
+     "seconds": 0.38
+    },
+    {
+     "loop": false,
+     "seconds": 0.09
+    }
+   ],
+   "contexts": 1
+  },
+  "csp": [],
+  "errors": []
+ },
+ "reduced": {
+  "states": {
+   "msdf-text#0": {
+    "state": "mounted",
+    "why": ""
+   },
+   "msdf-text#1": {
+    "state": "mounted",
+    "why": ""
+   },
+   "ar-viewer#2": {
+    "state": "mounted",
+    "why": ""
+   },
+   "audio-bed#3": {
+    "state": "mounted",
+    "why": ""
+   }
+  },
+  "msdfCanvases": 0,
+  "msdfWordsKept": [
+   "Marsa Roasters 2026",
+   "محمصة مرسى ٢٠٢٦"
+  ],
+  "arForm": {
+   "form": "still",
+   "viewer": false,
+   "poster": true
+  },
+  "audio": {
+   "toggle": true,
+   "ctxs": 0
+  },
+  "wavBeforeToggle": 0,
+  "errors": []
+ }
+}

@@ -54,6 +54,15 @@ function told(answer) {
   return [answer.message];
 }
 
+/** The agent's tools for the run that made a recorded submission. */
+async function toolsFor(w, s) {
+  const step = { kind: 'submit', artifact: ART, by: AGENT,
+    version: s.input.document.envelope.version - 1 };
+  const task = await taskOf(w, { agent: AGENT, todo: 'replay',
+    period: `${s.at.slice(0, 10)}-31d` }, step);
+  return w.tools.forRun({ client: w.client, agent: AGENT, task, step });
+}
+
 /** One attempt: each recorded submission through `artifact_check`, and
  * each recorded reason against what the check told. */
 async function replayAttempt(w, n, dir) {
@@ -61,12 +70,7 @@ async function replayAttempt(w, n, dir) {
   const host = hostReasons(path.join(dir, `attempt-${n}-refusal.txt`));
   const rows = [];
   for (const [i, s] of subs.entries()) {
-    const step = { kind: 'submit', artifact: ART, by: AGENT,
-      version: s.input.document.envelope.version - 1 };
-    const task = await taskOf(w, { agent: AGENT, todo: 'replay',
-      period: `${s.at.slice(0, 10)}-31d` }, step);
-    const tools = w.tools.forRun({ client: w.client, agent: AGENT, task,
-      step });
+    const tools = await toolsFor(w, s);
     const before = (await w.store.list(w.client, 'document')).records.length;
     const answer = await tools.call('artifact_check', s.input);
     const after = (await w.store.list(w.client, 'document')).records.length;
@@ -79,9 +83,9 @@ async function replayAttempt(w, n, dir) {
   return rows;
 }
 
-/** Replays every attempt of the fixture; the rows, and whether every
- * recorded reason was told by the check tool with nothing stored. */
-export async function replay(fixture = FIXTURE) {
+/** Opens a copy of the fixture with the order's gates registered and
+ * runs `fn({ w, order })` on it; the copy is removed after. */
+export async function inFixture(fixture, fn) {
   const tmp = fs.mkdtempSync(path.join(os.tmpdir(), 'converge-'));
   fs.cpSync(fixture, tmp, { recursive: true });
   // the packages read their own fixtures and the roster from the
@@ -100,21 +104,62 @@ export async function replay(fixture = FIXTURE) {
     const set = conceptsOf(w.m, council.run, brandHeader(order), rule);
     const wire = JSON.parse(fs.readFileSync(path.join(path.dirname(ORDER),
       'docs', `${ART}-wire.json`), 'utf8'));
-    registerConceptGates(w, order, [...applyDirections(set.five, wire),
-      ...set.spare]);
-    const rows = [];
-    for (const n of [11, 12]) {
-      rows.push(...await replayAttempt(w, n, 'submissions'));
+    const kept = [...applyDirections(set.five, wire), ...set.spare];
+    registerConceptGates(w, order, kept);
+    try {
+      return await fn({ w, order, kept });
+    } finally {
+      await w.close();
     }
-    await w.close();
-    const all = rows.flatMap((r) => r.reasons);
-    return { rows, reasons: all.length,
-      caught: all.filter((r) => r.caught).length,
-      stored: rows.reduce((a, r) => a + r.stored, 0) };
   } finally {
     process.chdir(was);
     fs.rmSync(tmp, { recursive: true, force: true });
   }
+}
+
+/** Replays every attempt of the fixture; the rows, and whether every
+ * recorded reason was told by the check tool with nothing stored. */
+export async function replay(fixture = FIXTURE) {
+  return inFixture(fixture, async ({ w }) => {
+    const rows = [];
+    for (const n of [11, 12]) {
+      rows.push(...await replayAttempt(w, n, 'submissions'));
+    }
+    const all = rows.flatMap((r) => r.reasons);
+    return { rows, reasons: all.length,
+      caught: all.filter((r) => r.caught).length,
+      stored: rows.reduce((a, r) => a + r.stored, 0) };
+  });
+}
+
+/** Attempt 12's last submission, checked whole once, then repaired by
+ * a two-field patch (4xx): the two headlines of the concepts the
+ * council's words were lost in take the kept concepts' own. The bytes
+ * sent by the patch against the whole document, and whether the
+ * patched draft is clean. */
+export async function replayPatch(fixture = FIXTURE) {
+  return inFixture(fixture, async ({ w, kept }) => {
+    const subs = lines(path.join('submissions', 'attempt-12.jsonl'))
+      .map(JSON.parse);
+    const last = subs.at(-1);
+    const tools = await toolsFor(w, last);
+    const first = await tools.call('artifact_check', last.input);
+    const ids = ['council-4', 'council-5'];
+    const concepts = last.input.document.body.landingConcepts;
+    const patches = ids.map((id) => ({
+      path: `landingConcepts.${concepts.findIndex((c) => c.id === id)}`
+        + '.headline',
+      value: kept.find((c) => c.id === id).headline }));
+    const call = { client: w.client, artifact: ART, patches,
+      then: 'check', as: 'for-review' };
+    const answer = await tools.call('artifact_patch', call);
+    return { before: first.ok ? first.output.faults : [first.message],
+      clean: answer.ok && answer.output.clean === true,
+      faults: answer.ok ? answer.output.faults : [answer.message],
+      patched: answer.ok ? answer.output.patched : [],
+      patchBytes: JSON.stringify(call).length,
+      wholeBytes: JSON.stringify(last.input).length };
+  });
 }
 
 /** The replay as the text of its report. */
@@ -143,9 +188,18 @@ if (self) {
   const args = process.argv.slice(2);
   const at = args.indexOf('--out');
   const out = at < 0 ? undefined : args.splice(at, 2)[1];
-  const res = await replay(args[0] ? path.resolve(args[0]) : FIXTURE);
-  const text = replayText(res);
+  const fixture = args[0] ? path.resolve(args[0]) : FIXTURE;
+  const res = await replay(fixture);
+  const pa = await replayPatch(fixture);
+  const text = replayText(res) + `patch replay: attempt 12 told `
+    + `${pa.before.length} fault(s) on the whole check; a patch of ${
+      pa.patched.join(' and ')} sends ${pa.patchBytes} bytes against ${
+      pa.wholeBytes} for the whole document (${(100 * pa.patchBytes
+      / pa.wholeBytes).toFixed(1)}%); the patched draft is ${pa.clean
+      ? 'clean' : `NOT clean: ${pa.faults.join(' | ')}`}\n`;
   if (out) fs.writeFileSync(out, text);
   process.stdout.write(text);
-  if (res.caught !== res.reasons || res.stored !== 0) process.exitCode = 1;
+  if (res.caught !== res.reasons || res.stored !== 0 || !pa.clean) {
+    process.exitCode = 1;
+  }
 }

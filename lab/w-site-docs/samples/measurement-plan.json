@@ -1,0 +1,225 @@
+{
+  "envelope": {
+    "artifact": "measurement-plan",
+    "client": "mubinflow-ae-site",
+    "version": 1,
+    "date": "2026-12-22",
+    "author": "marketing-analyst",
+    "status": "signed-off",
+    "builtFrom": [
+      {
+        "artifact": "client-brief",
+        "version": 9
+      }
+    ],
+    "reviews": [],
+    "signOff": {
+      "by": "account-manager",
+      "date": "2026-12-22"
+    },
+    "openItems": [
+      {
+        "item": "Value of a contact request is not stated: 0.00 means no value is given to it.",
+        "owner": "client"
+      },
+      {
+        "item": "The inbox address for requests is set in the order account.",
+        "owner": "client"
+      }
+    ],
+    "handOff": []
+  },
+  "body": {
+    "attributionStance": {
+      "campaignQuestion": "Which link sent them?",
+      "channelQuestion": "Which source sent them?",
+      "outcomeQuestion": "How many contact requests?",
+      "tolerances": "No model: counts as they arrive."
+    },
+    "baselineAudit": {
+      "baseline": [
+        {
+          "figure": "Pages the signed brief confirms for the new site",
+          "source": "signed client brief",
+          "value": {
+            "unit": "count",
+            "value": 7
+          },
+          "window": {
+            "from": "2026-12-22",
+            "to": "2026-12-22"
+          }
+        }
+      ],
+      "faults": [
+        {
+          "fault": "No request count is held before this site.",
+          "severity": "biases-decisions"
+        }
+      ],
+      "measurableToday": [
+        "Contact requests that reach the team inbox"
+      ],
+      "reporting": {
+        "currency": "AED",
+        "timeZone": "Gulf Standard Time",
+        "weekStart": "monday"
+      }
+    },
+    "buildList": [
+      {
+        "due": "2026-12-22",
+        "howVerified": "A test request arrives",
+        "owner": "web-developer",
+        "task": "Set the contact form event and test it",
+        "verifiedBy": "marketing-analyst"
+      }
+    ],
+    "consentPrivacy": {
+      "banner": "This website sets no cookies and stores nothing in your browser.",
+      "contentReview": {
+        "notApplicable": "No regulated content in this order."
+      },
+      "modellingExpected": false,
+      "personalDataRule": "No personal data is put in events or links.",
+      "retentionMonths": 12
+    },
+    "dataSources": {
+      "currency": "AED",
+      "joinKeys": [
+        "product",
+        "language"
+      ],
+      "sources": [
+        {
+          "accountId": {
+            "notKnown": "Not known: the address is set in the order account."
+          },
+          "lag": {
+            "unit": "days",
+            "value": 0
+          },
+          "method": "Email of each request",
+          "owner": "client",
+          "refresh": "On arrival",
+          "route": "export",
+          "source": "Contact requests inbox"
+        }
+      ],
+      "timeZone": "Gulf Standard Time"
+    },
+    "decisions": [
+      {
+        "cadence": "monthly",
+        "decision": "Which product draws contact requests",
+        "owner": "client"
+      },
+      {
+        "cadence": "monthly",
+        "decision": "Which page the requests come from",
+        "owner": "marketing-analyst"
+      },
+      {
+        "cadence": "weekly",
+        "decision": "Whether the form is losing visitors",
+        "owner": "web-developer"
+      }
+    ],
+    "events": {
+      "expected": "Visits to these pages: Home, Insurance Brokers, Marketing, About, Contact, Privacy, Terms. Contact requests sent by the form, by product: MubinFlow - Insurance Brokers, MubinFlow - Marketing.",
+      "list": [
+        {
+          "builder": "web-developer",
+          "event": "contact_request_sent",
+          "keyEvent": true,
+          "parameters": [
+            "product",
+            "language"
+          ],
+          "test": "Send a test request and see it arrive",
+          "trigger": "The contact form is sent and accepted",
+          "valueAed": "0.00"
+        },
+        {
+          "builder": "web-developer",
+          "event": "marketing_start_clicked",
+          "keyEvent": true,
+          "parameters": [
+            "language"
+          ],
+          "test": "Press it and see the app open",
+          "trigger": "Start is pressed for MubinFlow - Marketing, opening the client app",
+          "valueAed": "0.00"
+        }
+      ],
+      "offline": {
+        "captureRoute": "None: the order holds no offline enquiry capture.",
+        "undercount": 0
+      }
+    },
+    "growthTargets": {
+      "noBasisYet": [],
+      "rows": [],
+      "tier": "standard"
+    },
+    "kpiMap": [
+      {
+        "basis": {
+          "kind": "client-goal",
+          "note": "A completed Contact form with a product chosen, sent to the team inbox."
+        },
+        "dataSource": "The contact requests in the team inbox",
+        "eventsOrSource": [
+          "contact_request_sent"
+        ],
+        "kind": "outcome",
+        "kpi": "Contact requests sent through the site form, by product",
+        "target": {
+          "notKnown": "Not known: no target given; none is promised."
+        }
+      },
+      {
+        "basis": {
+          "kind": "client-goal",
+          "note": "Never counted as a contact request."
+        },
+        "dataSource": "The site's own event count",
+        "eventsOrSource": [
+          "marketing_start_clicked"
+        ],
+        "kind": "outcome",
+        "kpi": "Start clicks into the client app (MubinFlow - Marketing)",
+        "target": {
+          "notKnown": "Not known: no target given; none is promised."
+        }
+      }
+    ],
+    "reportingRhythm": {
+      "alerts": [
+        "No contact request has arrived in the reporting week"
+      ],
+      "monthlyReportDay": 3,
+      "recipients": [
+        "marketing-analyst",
+        "account-manager"
+      ],
+      "weeklyReportDay": "monday"
+    },
+    "utmRules": {
+      "allowedValues": [
+        {
+          "parameter": "utm_medium",
+          "values": [
+            "referral",
+            "social",
+            "email",
+            "cpc"
+          ]
+        }
+      ],
+      "caseRule": "lower case",
+      "linksCreatedBy": "The team that shares the link",
+      "registerLocation": "The order record"
+    }
+  }
+}

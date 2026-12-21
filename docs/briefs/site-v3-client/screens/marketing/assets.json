@@ -1,0 +1,42 @@
+[
+ {"id": "marketing-content-calendar",
+  "product": "MubinFlow - Marketing",
+  "file":
+  "docs/briefs/site-v3-client/screens/marketing/marketing-content-calendar.png"
+ },
+ {"id": "marketing-concepts",
+  "product": "MubinFlow - Marketing",
+  "file":
+  "docs/briefs/site-v3-client/screens/marketing/marketing-concepts.png"
+ },
+ {"id": "marketing-dashboard",
+  "product": "MubinFlow - Marketing",
+  "file":
+  "docs/briefs/site-v3-client/screens/marketing/marketing-dashboard.png"
+ },
+ {"id": "marketing-dashboard-ar",
+  "product": "MubinFlow - Marketing",
+  "file":
+  "docs/briefs/site-v3-client/screens/marketing/marketing-dashboard-ar.png"
+ },
+ {"id": "marketing-order-timeline",
+  "product": "MubinFlow - Marketing",
+  "file":
+  "docs/briefs/site-v3-client/screens/marketing/marketing-order-timeline.png"
+ },
+ {"id": "marketing-order-timeline-ar",
+  "product": "MubinFlow - Marketing",
+  "file":
+  "docs/briefs/site-v3-client/screens/marketing/marketing-order-timeline-ar.png"
+ },
+ {"id": "marketing-approvals",
+  "product": "MubinFlow - Marketing",
+  "file":
+  "docs/briefs/site-v3-client/screens/marketing/marketing-approvals.png"
+ },
+ {"id": "marketing-results",
+  "product": "MubinFlow - Marketing",
+  "file":
+  "docs/briefs/site-v3-client/screens/marketing/marketing-results.png"
+ }
+]

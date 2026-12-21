@@ -1,97 +1,62 @@
-VERDICT: changes-asked
+VERDICT: approved
 
-Of the ten earlier points, nine stayed fixed in this revision. Point 4,
-the `statement` of council-2, is still not fixed. The council stands and no
-re-sit is asked. The open point is one field, and the maker can correct it.
-The revision brings in no new fault and breaks no signed fact.
+Both open changes are made, and the revision introduces no new fault. All
+eleven points from the first review are now closed on concept `card-s-3`.
 
-## Earlier points
+## The two points left open
 
-### council-1, The Mechanism
+**A. Marketing screens, origin and label (first review, point 6): fixed.**
 
-1. `leadBelief`: fixed. It reads "present itself as one precision
-   mechanism" and carries the council's idea.
-2. `heroTreatment` and `lookAndFeel`: fixed. Both fields describe
-   brushed and polished graphite with engraved edges and no glass. The
-   page-picture prompt agrees: "all metal, no glass".
+- `sourcesRead`, client-brief entry: it now says the Marketing screens were
+  recorded on the order after the brief. That agrees with the order's record.
+- `sourcesRead`, product-screen-inventory entry: the open item is gone. The
+  screens are stated as real screens of the live app, demo with fictional
+  data.
+- `productAndWork`: the condition is removed, and both products carry the same
+  label.
+- `layout`, line 4: the demo label covers both products' screens.
+- `heroTreatment`: each group has its Live mark and its label. The front
+  screens, equal height and reading order are kept.
+- `pagePicture.prompt`: the label sits beside each group on the first screen,
+  and again in the Marketing section.
 
-### council-2, The Line
+**B. The dash device in the picture (second review): fixed.**
 
-3. `distinct.name`: fixed. The concept is "The Line" and carries no
-   textile word.
-4. Left over from a bilingual-axis concept: not fixed.
-   - `leadBelief`, `angle` and `motion` are fixed. Each rests on the
-     unbroken line from enquiry to report.
-   - `statement` still reads S5. The maker's note restores it "as the
-     council gave it" and adds stations set in both scripts at one size.
-   - That addition does not settle the point. The headline, central idea,
-     angle and lead belief all perform one line of work from the first
-     enquiry to the final report. S5 is about English and Arabic carrying
-     equal weight, and every concept in the set carries that. S5 is
-     therefore not the statement this page acts out.
-   - Rule: 4qh, the concept holds one idea throughout.
-   - Change: set `statement` to S4. S4 is the platform engineered, with
-     motion guiding the eye, and the line that draws itself down the page
-     is exactly that. S1 is the second choice.
-   - The bilingual stations can stay as they are. Only the field changes.
-5. `heroTreatment`: fixed. The ribs are frosted, paper-toned planes of
-   light with no glass. The prompt says "no glass, no caustics".
+- `pagePicture.prompt` now asks for a #5B6471 hairline leading to each heading.
+  This matches the dash rule in `lookAndFeel`, so the picture carries the
+  device that makes the page ours.
 
-### council-3, One Standard
+## Points fixed earlier
 
-6. `motion` and `lookAndFeel`: fixed. The Arabic page has its own
-   description:
-   - the camera crosses the slab from right to left;
-   - the light comes from the upper right;
-   - the grid reads from the right;
-   - the pad sits at the front right.
-7. Lead count: fixed. The text counts 30 words on spaces, as stated.
+- Points 1 to 5 and 7 to 11 were fixed by the last review. This revision undoes
+  none of them.
+- The `corrections` entries for `heroTreatment` and `layout` match the new
+  wording.
 
-### council-4, One Record
+## Signed facts
 
-8. `headline`, `centralIdea`, `angle` and `message`: fixed.
-   - "Your whole team on one record." speaks for the whole company.
-   - The three views stay as the proof of MubinFlow - Insurance Brokers,
-     named in the lead and on the hero label.
-   - The lead counts 31 words, as stated.
+- Both product names and their Live status match the suite record.
+- MubinFlow - Insurance Brokers leads to Contact with the product chosen.
+  MubinFlow - Marketing opens the client app.
+- The changed fields add no price, figure, promise, rival or further product.
+- The kept palette and official logo files are respected. The paper wordmark is
+  placed afterwards and never redrawn.
 
-### council-5, Built in Dubai
+## Why it passes
 
-9. `centralIdea` and eyebrow: fixed.
-   - The idea reads "a platform for the whole country" and claims no
-     official status.
-   - The eyebrow reads "From Dubai, one system for each sector".
-10. `lookAndFeel` and `heroTreatment`: fixed. Both describe one graphite
-    relief globe under one raking light.
+The page opens on the working software of two complete sector systems, at equal
+scale, with one named action for each. It then tours both products, repeats
+their actions and closes on the maker and licence lines. The dash of the shared
+wordmark ties the sections together. This is a whole page design, true to the
+owner's picked card and to the scale of the company.
 
-## Checked against the signed facts
-
-- Product names and statuses match the suite record in all five concepts:
-  - the two live products each carry a Live mark that names them;
-  - all six coming-soon products are named, with Coming soon, on the first
-    screen;
-  - every card opens its own page.
-- Actions:
-  - "Start MubinFlow - Marketing" opens the client app.
-  - "Book a MubinFlow - Insurance Brokers demo" opens Contact with the
-    product chosen.
-- Footer: the three lines appear word for word, with Privacy and Terms and
-  no TRN.
-- Brand: all seven kept colours appear in each palette, and each wordmark
-  fits its ground.
-- Sector patterns: each concept names one pattern from the list.
-- Wording: there is no price, no promised result and no AI wording.
-- Council-2's lead counts 32 words, which matches its layout row.
-
-## What remains
-
-Once council-2's `statement` is set to S4, the set is ready to approve.
+I ask for no further change to this document.
 
 ---
 
 Files sent (2):
 - skills/creative-director/SKILL.md
 - jobs/mubinflow-ae-site/docs/business-read.md
-Model: claude-opus-5-5
-Tokens: 236940 in, 3029 out, 0 thinking
-Cost: USD 0.6679
+Model: claude-opus-5-6
+Tokens: 209329 in, 1990 out, 0 thinking
+Cost: USD 0.4049

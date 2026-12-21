@@ -12,7 +12,6 @@ import {
 } from "../src/order-inputs";
 // @ts-expect-error plain module of the flow's tools
 import { slotTable } from "../../../tools/lib/concept-slots.mjs";
-// @ts-expect-error plain module of the flow's tools
 import { intakeOf } from "../../../tools/lib/order-context.mjs";
 import { CLIENT, freshDb, host } from "./kit";
 
@@ -92,7 +91,9 @@ describe("an opened order keeps its signed records", () => {
       ),
     );
     expect(path.dirname(at)).toBe(dir);
-    expect(intakeOf({ intake: { file: at } }).brief.Business).toBe("A bakery.");
+    expect(intakeOf({ intake: { file: at } })).toMatchObject({
+      brief: { Business: "A bakery." },
+    });
   });
 
   it("puts the confirmed brief on the order's records once", async () => {

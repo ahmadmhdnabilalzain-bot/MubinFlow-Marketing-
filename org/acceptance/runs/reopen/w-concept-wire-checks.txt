@@ -1,0 +1,10 @@
+filed: 2026-12-21
+checks re-run for w-concept-wire
+
+$ (.) node --test tools/make-concept*.test.mjs tools/create-pass*.test.mjs too
+  ls/visual-flow*.test.mjs
+exit 0
+# tests 102
+# pass 102
+# fail 0
+# skipped 0

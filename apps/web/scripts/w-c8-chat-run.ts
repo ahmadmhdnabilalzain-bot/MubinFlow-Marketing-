@@ -29,7 +29,7 @@ writeCap(dir, 0.6);
 // before it starts when what is spent plus its estimate would cross it.
 process.env["MF_RUN_BUDGET_USD"] = "0.6";
 const w = await jobWorld();
-setChatPeople(runnerChatPeople("claude-sonnet-5-5"));
+setChatPeople(runnerChatPeople("claude-sonnet-5-6"));
 const r = await w.w.flow.choose(CLIENT, "lean",
   { start: "2027-02-01", days: 30 }, SERVICE);
 if (!r.ok) throw new Error(r.code);
@@ -93,12 +93,12 @@ if (v?.ready) {
   // the brief exists now: the order's signed brief goes in the jobs
   // root, and one small call on the order carries its hash
   plantBrief(root, r.order.id, { envelope: { client: CLIENT } });
-  const ses = doorSession(sdkSession(), { model: "claude-sonnet-5-5",
+  const ses = doorSession(sdkSession(), { model: "claude-sonnet-5-6",
     estimateUsd: 0.05 });
   await withUsage({ job: `INT-intake-${slug}`, step: "brief-check",
     role: "account-manager", order: r.order.id }, () => ses.run({
     system: "Answer in one word.", first: "Say OK.", tools: [],
-    model: "claude-sonnet-5-5", native: [], signal:
+    model: "claude-sonnet-5-6", native: [], signal:
       new AbortController().signal, limits: { maxTurns: 1,
         maxSeconds: 60, maxCostMicros: 50_000 },
     dispatch: async () => ({ text: "", images: [] }), emit: () => {} }));

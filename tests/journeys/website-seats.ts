@@ -166,7 +166,7 @@ export function websiteSeams() {
     arabicGate: standInGate,
     ask: stepAsk(async (r: { system: string }) => ({
       text: /Web Developer/.test(r.system) ? PAGE : "a prompt",
-      costUsd: 0, model: "claude-sonnet-5-5" })),
+      costUsd: 0, model: "claude-sonnet-5-6" })),
     clip: async () => [],
     image: async () => ({ png, costUsd: 0 }) };
 }

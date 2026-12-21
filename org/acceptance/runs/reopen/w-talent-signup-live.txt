@@ -1,0 +1,20 @@
+filed: 2026-12-21
+live re-run for w-talent-signup (free, no paid call)
+$ (apps/web) npx tsx scripts/shoot-talent-signup.ts /tmp/claude-0/s/5926050048
+56/scratchpad/out/talent
+exit 0
+
+[creator] e-mail code step reached; test mailer code read
+[creator] no permit: "We cannot sign you up without your UAE advertiser permit
+[creator] after the refusal the name field still holds: "Noor Example"; the IB
+[creator] end page: "Thank you, we will be in touch. Nothing more is needed fr
+[shooter] e-mail code step reached; test mailer code read
+[shooter] end page: "Thank you, we will be in touch. Nothing more is needed fr
+talent records saved: 2
+  kind=creator role=talent ibanLast4=3456 permit=kept samples=0 prices=6
+  kind=shooter role=talent ibanLast4=3456 permit=none samples=2 prices=1
+uploads kept (private to the agency, client operator-own):
+  host/files/operator-own/licence/73cc342feea29d8389e785d3.pdf
+  host/files/operator-own/media/a3320e11246074365865d2f3.mp4
+  host/files/operator-own/media/c46aa3aea971650b8531f0d2.jpg
+files holding the IBAN in the clear: 0

@@ -1,0 +1,102 @@
+// Free stand-ins for the proof run: the copy seat, the Arabic gate, and
+// the reviewer and signer sessions, which act through the real tool host.
+// Arabic comes only from text already in the repository (a contract
+// fixture's line); it is filler for the shape, not copy.
+import fs from 'node:fs';
+
+const json = (v) => JSON.stringify(v);
+const AR = JSON.parse(fs.readFileSync(new URL('../../../packages/contract/'
+  + 'tests/fixtures/marketing/website-copy.json', import.meta.url),
+'utf8').match(/"arabic": ("[^"]*")/)[1]);
+
+const SAMPLE = 'This is stand-in text that only shows the shape of the '
+  + 'page, so the page builder has real headings and paragraphs to place. '
+  + 'The copy seat writes the true words from the signed brief and the '
+  + 'picked concept when the order is paid and the run is live.';
+const AR_BLOCK = Array(5).fill(AR).join(' ');
+
+/** A page text in the shape the writer is told to keep. */
+export const pageText = (h1, first, block, part) =>
+  `# ${h1}\n\n${first ? `${first} ` : ''}${block}\n\n## ${part} one`
+  + `\n\n${block}\n\n## ${part} two\n\n${block}`;
+
+export function standInSeat(log, dieAt = null) {
+  return async ({ step, task, facts: sheet }) => {
+    const facts = /-ar(-|$)/.test(step) ? null : sheet;
+    if (step === dieAt) throw new Error(`the process died at ${step}`);
+    log.push(step);
+    if (step === 'headline-ar') return json({ arabic: AR });
+    if (step.startsWith('answers-')) return json(answersTo(task));
+    if (step.startsWith('restate-')) return json({ text: restated(task) });
+    const page = task.match(/^Page "([^"]+)"/)[1];
+    if (facts) {
+      const home = page === 'Home';
+      const heading = home ? facts.concept.headline.en : page;
+      const foot = home ? facts.footer?.lines ?? [] : [];
+      const [one, two] = buttonsOf(task);
+      return json({ heading, english: pageText(heading, '', SAMPLE,
+        'Section') + (foot.length ? `\n\n---\n${foot.join('\n')}` : ''),
+        ctaLabel: one ?? 'Send the form', ctaLabel2: two, titleEn: page,
+        descriptionEn: `The ${page} page.` });
+    }
+    const ar = AR;
+    const h1 = task.match(/picked Arabic headline "([^"]+)"/)?.[1]
+      ?? (page === 'Home' ? ar : AR.split('،')[0]);
+    return json({ arabic: pageText(h1, '', AR_BLOCK, 'القسم'),
+      gloss: 'A fixture line standing in.',
+      ctaLabelAr: ar, ctaLabel2Ar: ar, titleAr: ar.slice(0, 60), descriptionAr: ar });
+  };
+}
+
+const buttonsOf = (task) => [...task.matchAll(
+  /(?:is the button|, the button) "([^"]+)"/g)].map((m) => m[1]);
+
+/** A paid writer states what changed; the stand-in only says it would. */
+const answersTo = (task) => ({ answers: [...task.split('[NEW DOCUMENT]')[0]
+  .matchAll(/^([\w-]+): /gm)].map((m) => ({ point: m[1], done:
+  'Stand-in answer: rebuilt from the signed documents.' })) });
+
+/** Whole clauses of the given text up to the limit, closed by a stop. */
+function restated(task) {
+  const [, max, text] = task.match(/At most (\d+) characters\.\n([\s\S]*)/);
+  let out = '';
+  for (const p of text.trim().split(/(?<=[.;,:]) /)) {
+    if (`${out} ${p}`.trim().length < Number(max)) out = `${out} ${p}`.trim();
+  }
+  return out.replace(/[.;,:]?$/, '.');
+}
+
+const openIds = (now, by, kind) => (now.open?.(by, kind) ?? [])
+  .map((p) => p.id);
+
+const END = { reason: 'finished', turns: 1, costMicros: 0,
+  usage: { inputTokens: 0, outputTokens: 0, cachedTokens: 0 } };
+
+const call = async (r, name, input) =>
+  (await r.dispatch(name, input)).text;
+
+/** Reads the document, then records a review or passes it. */
+export function reviewingSession(client, now, log) {
+  return { async run(r) {
+    const names = r.tools.map((t) => t.name);
+    const { artifact, version } = now;
+    const ref = { artifact, version };
+    await call(r, 'artifact_read', { client, artifact });
+    if (names.includes('signoff_decide')) {
+      const { signs } = await import(
+        '../../../tools/lib/make-testkit.mjs');
+      log.push(`sign ${artifact}`);
+      // a reviewer's open notes are carried as open items
+      return signs(client, artifact, 'pass', version,
+        openIds(now, 'marketing-strategist', 'note')).run(r);
+    }
+    log.push(`review ${artifact}`);
+    const agent = artifact === 'website-brief' ? 'marketing-strategist' : '';
+    const closes = openIds(now, agent).map((point) =>
+      ({ point, how: 'fixed' }));
+    await call(r, 'review_record', { client, ref, verdict: 'agree',
+      ...(closes.length ? { closes } : {}) });
+    r.emit({ kind: 'message', text: 'Reviewed.' });
+    return END;
+  } };
+}

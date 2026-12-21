@@ -19,7 +19,7 @@ import { gatedFetch, UsageRefusal, withUsage, writeCap } from
   './lib/usage.mjs';
 
 const runtime = () => JSON.parse(fs.readFileSync('org/runtime.json'));
-const OPUS = 'claude-opus-5-5';
+const OPUS = 'claude-opus-5-6';
 
 test('org/runtime.json names only Claude models, the director on Opus',
   () => {

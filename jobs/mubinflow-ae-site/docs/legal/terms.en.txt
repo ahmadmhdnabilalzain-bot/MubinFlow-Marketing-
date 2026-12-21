@@ -1,0 +1,55 @@
+Last updated 3 December 2026
+
+## This website
+
+This website describes MubinFlow, a product of QuotesDone Technologies, a sole establishment licensed in Dubai, United Arab Emirates (DET Dubai Trader Licence No. 1633275). The site and its form are for businesses and for people aged 18 or over acting for one. By using it you accept these terms.
+
+## Information, not an offer
+
+The site gives general information about the product. It is not an offer and does not form a contract. MubinFlow is delivered fitted to each client, so the modules, features, integrations, dates and price a client receives are those written in that client's signed agreement, and nothing on this site promises them.
+
+The screens, payslip, salary file and other figures shown use fictional demo data: the company, the people and the amounts are not real.
+
+## Built for the UAE
+
+Where the site describes UAE rules, such as the Wage Protection System, end-of-service pay or e-invoicing, it describes what the software is built to do. It is not legal, tax or payroll advice and not a certification by any authority. Each company remains responsible for its own compliance.
+
+## Ownership
+
+The MubinFlow name and wordmark, the text, the icons and the design of this site belong to QuotesDone Technologies. You may not copy them for commercial use without our written permission.
+
+## The software
+
+A client receives a licence to use the system fitted for them. The software and its customisations remain the property of QuotesDone Technologies. The client's data belongs to the client; how it is returned or exported is set in the client's agreement, which holds the full terms.
+
+## Using this site
+
+Do not misuse the site: no attempts to break or overload it, no automated submissions of the form, no unlawful or misleading content in a message.
+
+## Liability
+
+We take care to keep this site accurate, but we provide it as it is and do not promise that it is free of errors or always available, and you should not rely on it alone when making a decision. Links to other websites are for convenience; we do not control them. Nothing in these terms limits a liability that the law does not allow to be limited.
+
+## Changes
+
+We may update these terms; the date at the top shows the current version.
+
+## Accessibility
+
+We aim for this site to meet the Web Content Accessibility Guidelines (WCAG) 2.2 at level AA. This is an aim, not a statement that the site conforms.
+
+How it is tested today: automated checks on every page in English and Arabic, and a walk through each page with the keyboard alone.
+
+Known limits: the site has not yet been audited with a screen reader.
+
+Last reviewed on 3 December 2026.
+
+To report a barrier, use the form on this site, choose 'Something else' as the subject and say what did not work; we will fix it.
+
+## Law and language
+
+These terms are governed by the federal laws of the United Arab Emirates as applied in the Emirate of Dubai, and the courts of the Emirate of Dubai have jurisdiction. These terms exist in Arabic and English; if they differ, the Arabic version prevails.
+
+## Contact
+
+To reach us about these terms, use the form on this site.

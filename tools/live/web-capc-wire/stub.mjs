@@ -7,7 +7,7 @@ const A = (t) => `<p>${t} We roast every Thursday in Al Quoz, Dubai, `
   + 'and nobody rushing you at all.</p>';
 const D = 'min-height:260px;padding:1.5rem;background:#1f1a17;'
   + 'color:#f2e8dc';
-export const draft = async () => ({ costUsd: 0, model: 'claude-sonnet-5-5',
+export const draft = async () => ({ costUsd: 0, model: 'claude-sonnet-5-6',
   text: `<!doctype html>
 <html lang="en" dir="ltr"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">

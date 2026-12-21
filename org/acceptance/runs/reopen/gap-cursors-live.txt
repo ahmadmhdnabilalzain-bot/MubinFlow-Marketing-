@@ -1,0 +1,58 @@
+filed: 2026-12-21
+live re-run for gap-cursors (free, no paid call)
+$ (.) node --import tsx tools/live/web-presence/run.mjs /tmp/claude-0/s/592605
+004856/scratchpad/out/cursors.txt; cat /tmp/claude-0/s/592605004856/scratchpad
+/out/cursors.txt
+exit 0
+
+PASS  the assembler places the block  [runtime 3925 gzip bytes]
+PASS  the page policy gains no host
+PASS  a page that leaves it off is refused in words  [live-cursors: it is off 
+PASS  both visitors are listening  [{"rooms":1,"listeners":2}]
+PASS  B sees one ring for A
+PASS  A sees none of its own
+PASS  the ring is where A pointed (share of the box)  [{"x":0.2458271503448486
+PASS  the ring follows A to a new place  [{"x":0.685170030593872,"y":0.2117037
+PASS  what A sent is an id and a position, nothing else  [5 posts]
+PASS  the page spoke only to its own address  [127.0.0.1:37397]
+PASS  no cookie, no local or session storage, no database
+PASS  reduced motion: no listener, no ring, no button
+PASS  a touch screen stays off
+PASS  a Do Not Track visitor stays off
+PASS  no script: the words stay, no ring and no button
+PASS  B hides: it leaves the relay  [{"rooms":1,"listeners":1}]
+PASS  while hidden B sees no ring
+PASS  B shows again and sees A
+PASS  A leaves: the ring goes
+PASS  no console error in any visitor 
+20 of 20 steps passed
+w-gap-cursors: live proof, 2026-12-21 (LEDGER 4vy, 4kg, 4uo)
+Branch claude/gap-cursors. Free run: headless Chromium, 127.0.0.1 only,
+no model call, no paid service. The order's own build (assemble) with
+live-cursors on is served by packages/site-runtime/relay/node-server.mjs
+with the relay on the same address; visitors A and B (and C to F) are
+separate browser contexts (no shared cookie or storage).
+No look is judged here (4tr); every line is a number or a count.
+
+PASS  the assembler places the block  [runtime 3925 gzip bytes]
+PASS  the page policy gains no host
+PASS  a page that leaves it off is refused in words  [live-cursors: it is off 
+PASS  both visitors are listening  [{"rooms":1,"listeners":2}]
+PASS  B sees one ring for A
+PASS  A sees none of its own
+PASS  the ring is where A pointed (share of the box)  [{"x":0.2458271503448486
+PASS  the ring follows A to a new place  [{"x":0.685170030593872,"y":0.2117037
+PASS  what A sent is an id and a position, nothing else  [5 posts]
+PASS  the page spoke only to its own address  [127.0.0.1:37397]
+PASS  no cookie, no local or session storage, no database
+PASS  reduced motion: no listener, no ring, no button
+PASS  a touch screen stays off
+PASS  a Do Not Track visitor stays off
+PASS  no script: the words stay, no ring and no button
+PASS  B hides: it leaves the relay  [{"rooms":1,"listeners":1}]
+PASS  while hidden B sees no ring
+PASS  B shows again and sees A
+PASS  A leaves: the ring goes
+PASS  no console error in any visitor
+
+20 of 20 steps passed

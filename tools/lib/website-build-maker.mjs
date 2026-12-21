@@ -1,5 +1,5 @@
 // The website-build maker (LEDGER 4lc, 4sm): the web-developer seat
-// (Sonnet 5.5) builds the chosen concept as one static page through
+// (Sonnet 5.6) builds the chosen concept as one static page through
 // the agent door, metered under the order's spend rule. Dry by
 // default. It files the MAKE record only; the page is judged by the
 // seats later, once the hold is lifted. The page is checked in code
@@ -24,7 +24,9 @@ import { scanText } from '../check-ui-bans.mjs';
 import { GATES } from './ui-bans.mjs';
 import { withUsage } from './usage.mjs';
 import { generateWith } from './gen-loop-ports.mjs';
-import { clientTextFaults } from './owner-terms-gate.mjs';
+import { clientTextFaults, visibleText } from './owner-terms-gate.mjs';
+import { creditsOfIntake, withoutCredits } from './maker-credit.mjs';
+import { intakeFile } from './need-sources.mjs';
 import { dirOf, uae } from './make-util.mjs';
 import { applyPageBasics, applyTechnicalLayer }
   from './site-layer-apply.mjs';
@@ -94,7 +96,8 @@ const SYSTEM = 'You are the Web Developer of a UAE marketing agency. '
 // a line over 2000 characters is skipped by the scanner (minified
 // code): the page is broken into lines first, so none can hide
 /** The owner terms a page's words must keep (the brand written right). */
-export const termFaults = (html) => clientTextFaults(html, 'page-text')
+export const termFaults = (html, credits) => clientTextFaults(
+  withoutCredits(visibleText(html), credits), 'page-text')
   .map((f) => `${f.id}: ${f.term}: "${f.line}"`);
 
 export const banFaults = (html) => scanText('index.html',
@@ -215,7 +218,7 @@ export function buildMaker(deps = {}) {
       ctx.jobNumber, step: 'website-build-shader-author', role: ROLE,
     service: 'website', root: deps.jobsRoot, spend: ctx.order.spend },
     () => (deps.shaderAsk ?? claudeAsk)({ step: 'draft', model:
-      deps.shaderModel ?? 'claude-sonnet-5-5', task: req.prompt,
+      deps.shaderModel ?? 'claude-sonnet-5-6', task: req.prompt,
     system: 'You write GLSL ES 3.00 fragment shaders for a UAE web page.',
     }))).text;
     const qa = (f) => (deps.qa ?? siteQaFaults)(f,
@@ -237,7 +240,7 @@ export function buildMaker(deps = {}) {
     for (let round = 0; round < 2; round += 1) {
       const html = promptOf(said.content);
       bad = [...pageFaults(html), ...banFaults(html),
-        ...termFaults(html)];
+        ...termFaults(html, creditsOfIntake(intakeFile(ctx.order)))];
       if (bad.length === 0) {
         // 4vy: the mounts become the vetted runtime, after the model's
         // own page is checked and before the technical layer

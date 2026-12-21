@@ -1,0 +1,25 @@
+filed: 2026-12-21
+checks re-run for w-c5
+
+$ (packages/runner) npx vitest run 
+exit 0
+ Test Files  30 passed (30)
+      Tests  304 passed | 1 skipped (305)
+
+$ (apps/web) npx vitest run chat.
+exit 0
+ Test Files  4 passed (4)
+      Tests  19 passed (19)
+
+$ (.) node --test tools/model-door.test.mjs
+exit 0
+ok 1 - every roster agent assembles its packs and rules
+ok 4 - planted: a missing pack refuses the call
+ok 5 - planted: an empty pack card refuses the call
+ok 11 - a call files its agent, pack hashes and rules version
+ok 36 - the brief is the order's block after the pool and the packs
+ok 38 - the system text puts the prefix first and the packs last
+# tests 41
+# pass 41
+# fail 0
+# skipped 0

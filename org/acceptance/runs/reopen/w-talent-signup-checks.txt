@@ -1,0 +1,17 @@
+filed: 2026-12-21
+checks re-run for w-talent-signup
+
+$ (apps/web) npx vitest run talent-rules talent-save talent-services-closed
+exit 0
+ Test Files  3 passed (3)
+      Tests  19 passed (19)
+
+$ (packages/contract) npx vitest run marketing-talent
+exit 0
+ Test Files  1 passed (1)
+      Tests  4 passed (4)
+
+$ (packages/signup) npx vitest run talent-not-orderable
+exit 0
+ Test Files  1 passed (1)
+      Tests  2 passed (2)

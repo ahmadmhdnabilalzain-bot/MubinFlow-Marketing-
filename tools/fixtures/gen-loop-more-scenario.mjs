@@ -40,7 +40,7 @@ async function talk(title, config) {
     claudeAsk(a)), { config, services: ["website"],
     usage: { job, role: "account-manager", service: "website" },
     onRecord: (r) => recs.push(r) });
-  const r = await ask({ model: "claude-sonnet-5-5", system: "Ask the "
+  const r = await ask({ model: "claude-sonnet-5-6", system: "Ask the "
     + "client one question.", task: "the business read is unclear" });
   say(`TALK ${title}: ${calls.slice(before).map((c) => `${c.step}@${
     c.model}`).join(" ")}; answer ${JSON.stringify(r.text.slice(0, 30))}`);
@@ -93,8 +93,8 @@ for (const [t, c] of [["held", loopConfig()], ["open", open]]) {
   say();
 }
 const rec = floorLoopRecord("INT-floor", { status: "accepted", files: [],
-  guidelines: { rounds: 1 } }, { writer: "claude-sonnet-5-5",
-  checker: "claude-opus-5-5" }, open);
+  guidelines: { rounds: 1 } }, { writer: "claude-sonnet-5-6",
+  checker: "claude-opus-5-6" }, open);
 say(`FLOOR record: ${rec.status}, steps ${rec.steps.map((s) =>
   `${s.name}:${s.status}`).join(" ")}, models ${rec.draftModel}/${
   rec.reviewModel}`);

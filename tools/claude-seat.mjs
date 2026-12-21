@@ -4,7 +4,7 @@
 // gateway (tools/lib/usage.mjs, `gatedCommand`): it needs a job number
 // and a step, is refused past the job's cap, and adds a line to the
 // job's usage.jsonl with the model and the cost the command reports.
-//   node tools/claude-seat.mjs --model claude-opus-5-5 --system s.md
+//   node tools/claude-seat.mjs --model claude-opus-5-6 --system s.md
 //     --task t.md --out answer.md --job INT-w-arabic --step gate-x
 import { LEAN, spawnClaude } from "./lib/claude-spawn.mjs";
 export { LEAN };
@@ -68,7 +68,8 @@ function claude(alias, system, task) {
 }
 
 /** The door's prefix and whether the API's cache holds it now. */
-const warmth = (k) => ({ prefix: k.prefix, warm: isWarm(k.prefix) });
+const warmth = (k, model) => ({ prefix: k.prefix,
+  warm: isWarm(k.prefix, Date.now(), model) });
 
 /** One metered call through the usage gateway. No cap holds it
  * (LEDGER 4ui): its expected and actual cost are logged, and a call
@@ -81,14 +82,14 @@ async function oneCall(a, { model, system, task, step }) {
     stepKind: step?.endsWith("-review") ? "review" : "make",
     // what the door packed decides it, so a run's budget is kept honest
     estimateUsd: (k) => estimateSeatUsd(alias, withKnowledge(system, k),
-      task, 0, warmth(k)),
+      task, 0, warmth(k, model)),
     expectTokensIn: (k) => estimateSeatTokens(withKnowledge(system, k),
       task) }, async (k) => {
     const full = withKnowledge(system, k);
     const j = JSON.parse(await claude(alias, full,
       withPassages(task, k)));
     if (j.is_error) throw new Error(`claude failed: ${j.result}`);
-    markWarm(k.prefix);
+    markWarm(k.prefix, Date.now(), model);
     const served = Object.keys(j.modelUsage ?? {});
     const at = served.find((m) => m.startsWith(model.replace(/\[.*$/, "")));
     if (!at) throw new Error(`asked for ${model}, served by ${served}`);

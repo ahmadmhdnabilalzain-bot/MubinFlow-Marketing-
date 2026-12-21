@@ -34,7 +34,7 @@ describe("MARKETING_TOOLS", () => {
   it("names the tools, each with an input and a description", () => {
     expect(Object.keys(MARKETING_TOOLS).sort()).toEqual([
       "ad_build", "ad_math", "alarm_answer", "artifact_check",
-      "artifact_read",
+      "artifact_patch", "artifact_read",
       "artifact_submit", "brand_kit", "comment_moderate", "consult",
       "consult_answer", "escalate", "film_finish", "hour_to_post",
       "intake_read", "learning_note", "lesson_decide", "lesson_list",

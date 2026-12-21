@@ -10,8 +10,8 @@
  ],
  "version": 1,
  "models": {
-  "draft": "claude-sonnet-5-5",
-  "review": "claude-opus-5-5"
+  "draft": "claude-sonnet-5-6",
+  "review": "claude-opus-5-6"
  },
  "reviewHold": {
   "held": true,
@@ -33,6 +33,86 @@
     "order": "mubinflow-ae-site",
     "artifact": "website-concept",
     "version": 31,
+    "agent": "creative-director",
+    "lifted_by": "owner",
+    "date": "2026-12-21",
+    "ledger": "4yq",
+    "words": "allow all"
+   },
+   {
+    "order": "mubinflow-ae-site",
+    "artifact": "website-concept",
+    "version": 32,
+    "agent": "creative-director",
+    "lifted_by": "owner",
+    "date": "2026-12-21",
+    "ledger": "4yq",
+    "words": "allow all"
+   },
+   {
+    "order": "mubinflow-ae-site",
+    "artifact": "website-concept",
+    "version": 33,
+    "agent": "creative-director",
+    "lifted_by": "owner",
+    "date": "2026-12-21",
+    "ledger": "4yq",
+    "words": "allow all"
+   },
+   {
+    "order": "mubinflow-ae-site",
+    "artifact": "website-concept",
+    "version": 34,
+    "agent": "creative-director",
+    "lifted_by": "owner",
+    "date": "2026-12-21",
+    "ledger": "4yq",
+    "words": "allow all"
+   },
+   {
+    "order": "mubinflow-ae-site",
+    "artifact": "website-brief",
+    "version": 1,
+    "agent": "operations-manager",
+    "lifted_by": "owner",
+    "date": "2026-12-21",
+    "ledger": "4yq",
+    "words": "allow all"
+   },
+   {
+    "order": "mubinflow-ae-site",
+    "artifact": "website-brief",
+    "version": 2,
+    "agent": "operations-manager",
+    "lifted_by": "owner",
+    "date": "2026-12-21",
+    "ledger": "4yq",
+    "words": "allow all"
+   },
+   {
+    "order": "mubinflow-ae-site",
+    "artifact": "measurement-plan",
+    "version": 1,
+    "agent": "account-manager",
+    "lifted_by": "owner",
+    "date": "2026-12-21",
+    "ledger": "4yq",
+    "words": "allow all"
+   },
+   {
+    "order": "mubinflow-ae-site",
+    "artifact": "arabic-brand-sheet",
+    "version": 1,
+    "agent": "creative-director",
+    "lifted_by": "owner",
+    "date": "2026-12-21",
+    "ledger": "4yq",
+    "words": "allow all"
+   },
+   {
+    "order": "mubinflow-ae-site",
+    "artifact": "website-copy",
+    "version": 1,
     "agent": "creative-director",
     "lifted_by": "owner",
     "date": "2026-12-21",

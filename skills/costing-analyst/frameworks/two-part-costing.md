@@ -12,7 +12,7 @@ Copy the stored month figure of the package from
 agents' talk from understanding the business to the proposal and its
 sign-off, down to the final generation prompts (LEDGER 4he), and the
 work after acceptance. Priced at the models of `org/runtime.json`:
-Sonnet 5.5 for every agent, Opus 5.5 for the Managing Director and
+Sonnet 5.6 for every agent, Opus 5.6 for the Managing Director and
 the three prompt writers ([token counts](token-budgets.md)). Do not
 recount playbook characters.
 - **Two packages, per month** (LEDGER 4hi, 4wn). P1: 4 static

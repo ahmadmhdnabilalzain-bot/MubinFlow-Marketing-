@@ -27,7 +27,8 @@ export function logoEventsOver(records: ServiceRecords): LogoEvents {
  * the client confirmed stand before it, then `paid`, once per event.
  * Answers whether this call paid the order. */
 export async function recordLogoPayment(records: ServiceRecords,
-  client: string, order: string, eventId: string): Promise<boolean> {
+  client: string, order: string, eventId: string,
+  at?: string): Promise<boolean> {
   const ev = logoEventsOver(records);
   const seen = await records.get<string[]>("logo-payments", client) ?? [];
   if (seen.includes(eventId)) return false;
@@ -36,7 +37,9 @@ export async function recordLogoPayment(records: ServiceRecords,
   if (!have.has("brief-confirmed")) {
     await ev.add(client, order, { kind: "brief-confirmed" });
   }
-  if (!have.has("paid")) await ev.add(client, order, { kind: "paid" });
+  // no confirmation time is held here: those two stay undated
+  if (!have.has("paid")) await ev.add(client, order,
+    { kind: "paid", ...(at ? { at } : {}) });
   await records.put("logo-payments", client, [...seen, eventId]);
   return true;
 }

@@ -1,0 +1,15 @@
+filed: 2026-12-21
+checks re-run for gap-cursors
+
+$ (.) node --test tools/web-live-cursors.test.mjs tools/presence-relay.test.mj
+  s tools/web-assemble-fx.test.mjs tools/web-presence-browser.test.mjs
+exit 0
+# tests 26
+# pass 26
+# fail 0
+# skipped 0
+
+$ (packages/site-runtime) npx vitest run live-cursors
+exit 0
+ Test Files  1 passed (1)
+      Tests  14 passed (14)

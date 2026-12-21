@@ -44,7 +44,7 @@ function textJob(name, config) {
   const t = path.join(dir, "t.md");
   fs.writeFileSync(t, '{"message":"where is my logo zip?"}');
   const out = path.join(dir, "o.md");
-  const argv = ["--model", "claude-sonnet-5-5", "--task", t, "--out", out,
+  const argv = ["--model", "claude-sonnet-5-6", "--task", t, "--out", out,
     "--job", `INT-${name}`, "--step", "support-managing-director-r1",
     "--role", "managing-director", "--work", "reply",
     "--service", "social-content"];

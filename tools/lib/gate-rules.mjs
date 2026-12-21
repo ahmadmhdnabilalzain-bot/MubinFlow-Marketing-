@@ -69,7 +69,10 @@ const HEAD = {
     + 'every fault at once, files nothing and counts no revision. '
     + 'Repair every fault it lists, change nothing it did not name, and '
     + 'check again until it answers `clean: true`; then submit that same '
-    + 'document.',
+    + 'document. When `artifact_patch` is among your tools, then after '
+    + 'the first whole check repair with it, naming only the faulted '
+    + 'paths (a path is in the body; `envelope.` starts one in the '
+    + 'envelope); otherwise check the whole document again.',
   reviewer: 'GATES code has already applied to this document (printed '
     + 'from the gate code itself, am-40). The maker cannot pass a change '
     + 'that breaks one: ask for nothing a gate below would refuse, and '

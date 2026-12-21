@@ -65,7 +65,7 @@ apply the tasks.
    the work: installed skills, then the Claude plugin library, then
    GitHub. Vet what you find, install what helps, name it in the brief.
 3. **Delegate.** Every task goes to a worker: a sub-session running
-   Sonnet 5.5 (a full session for a real unit of work, an in-session
+   Sonnet 5.6 (4yp; a full session for a real unit of work, an in-session
    subagent for a small one), as many at once as the work needs
    (`LEDGER.md` 4bd), up to 30 (4vd). No sub-session runs Opus: every
    worker, writer and candidate is Sonnet or Haiku; only the lead runs

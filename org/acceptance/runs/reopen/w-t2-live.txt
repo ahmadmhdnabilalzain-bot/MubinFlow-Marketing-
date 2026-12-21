@@ -1,0 +1,16 @@
+filed: 2026-12-21
+live re-run for w-t2 (free, no paid call)
+$ (.) mkdir -p /tmp/claude-0/s/592605004856/scratchpad/out/t2b && node --impor
+t tsx lab/w-t2-door/run.mjs /tmp/claude-0/s/592605004856/scratchpad/out/t2b &&
+ cat /tmp/claude-0/s/592605004856/scratchpad/out/t2b/trace.jsonl | cut -c1-200
+exit 0
+
+stopped: rule breach by copywriter: copyAmbitionFaults: ambition: the copy fra
+usage refused: job INT-door-trace: door refused: role "not-an-agent" is not a 
+refused: usage refused: job INT-door-trace: door refused: role "not-an-agent" 
+website-first-screen: creative-director ok 36 packs, rules be1a46e9b09b
+social-piece: copywriter ok 17 packs, rules a88b7b63ba2f
+planted-breach: copywriter breach 17 packs, rules be1a46e9b09b
+{"step":"website-first-screen","agent":"creative-director","outcome":"ok","rul
+{"step":"social-piece","agent":"copywriter","outcome":"ok","rules":{"version":
+{"step":"planted-breach","agent":"copywriter","outcome":"breach","rules":{"ver

@@ -1,0 +1,17 @@
+filed: 2026-12-21
+ui-bans over the repo's lab/ and apps/ and this unit's built output
+$ node tools/check-ui-bans.mjs <live output of gap-lib-3d>
+exit 0
+ui-bans: scanning 0 files
+ui-bans: 0 files, 0 breaches, 0 new, 0 stale
+files under the unit's output: 78, of which pages/code: 0
+
+$ node tools/check-ui-bans.mjs packages/env-scenes/src
+exit 1
+NEW packages/env-scenes/src/abstract.ts [decorative-3d] 0 -> 1  18: code-drawn
+NEW packages/env-scenes/src/base.ts [decorative-3d] 0 -> 1  83: code-drawn dec
+NEW packages/env-scenes/src/coast.ts [decorative-3d] 0 -> 1  23: code-drawn de
+NEW packages/env-scenes/src/interior.ts [decorative-3d] 0 -> 2  49: code-drawn
+NEW packages/env-scenes/src/sets.ts [decorative-3d] 0 -> 1  62: code-drawn dec
+NEW packages/env-scenes/src/sky.ts [decorative-3d] 0 -> 1  13: code-drawn deco
+ui-bans: 26 files, 7 breaches, 6 new, 0 stale

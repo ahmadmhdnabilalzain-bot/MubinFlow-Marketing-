@@ -7,6 +7,8 @@ import { readFileSync } from 'node:fs';
 
 const list = (v) => (Array.isArray(v) ? v : []);
 
+import { seatRecordHolds } from './past-seats.mjs';
+
 export const CRITERIA = ['idea', 'suite', 'distinct', 'premium'];
 // The judge's model: org/runtime.json is the one place it is set
 // (LEDGER 4mk), the creative director's seat.
@@ -108,7 +110,9 @@ export function benchProblems(file, read) {
   let b;
   try { b = JSON.parse(text); } catch { return [`${at}: ${file} is not JSON`]; }
   const out = [];
-  if (b.model !== MODEL) out.push(`${at} was not judged by ${MODEL}`);
+  if (!seatRecordHolds(b.model, 'creative-director', MODEL)) {
+    out.push(`${at} was not judged by ${MODEL}`);
+  }
   if (!(b.costUsd >= 0)) out.push(`${at} has no recorded cost`);
   const from = Object.values(b.mapping ?? {});
   if (from.filter((f) => f === 'ours').length !== 5

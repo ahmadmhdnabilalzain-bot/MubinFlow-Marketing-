@@ -1,0 +1,9 @@
+filed: 2026-12-21
+checks re-run for w-studies
+
+$ (.) node --test tools/rivals.test.mjs tools/visual-evidence.test.mjs
+exit 0
+# tests 37
+# pass 37
+# fail 0
+# skipped 0

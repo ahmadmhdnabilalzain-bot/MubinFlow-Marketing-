@@ -1,0 +1,17 @@
+filed: 2026-12-21
+checks re-run for w-web-fix-pool
+
+$ (.) node tools/pool.mjs ingest-check
+exit 0
+pool ingests: every source is at the baseline or ingested
+
+$ (.) node tools/check-lines.mjs
+exit 0
+line length ok (max 80)
+
+$ (.) node tools/validate-pack.mjs skills/web-developer
+exit 0
+  examples that are not artifacts: 2
+    skills/web-developer/examples/home-care-tracking-repair.md
+    skills/web-developer/examples/site-migration-cutover-marsa.md
+RESULT: PASS

@@ -16,6 +16,10 @@ import {
   submits, workdir, write, writesRead,
 } from './lib/make-testkit.mjs';
 
+// These tests stand in a maker that submits faults unchecked, to prove the
+// host's own gates still judge it (am-40: a real one checks first).
+process.env.MAKE_TEST_UNCHECKED = '1';
+
 register();
 const fakeM = await import('../packages/marketing/src/marketing/index.ts');
 const root = path.resolve(path.dirname(new URL(import.meta.url).pathname),

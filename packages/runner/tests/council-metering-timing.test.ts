@@ -75,9 +75,9 @@ describe("METERING: every council call is in the order's usage log", () => {
       && l.provider === "anthropic")).toBe(true);
     const roles = new Set(got.map((l) => `${l.role}/${l.model}`));
     expect([...roles].sort()).toEqual([
-      "creative-director/claude-opus-5-5",
-      "marketing-strategist/claude-sonnet-5-5",
-      "web-developer/claude-sonnet-5-5"]);
+      "creative-director/claude-opus-5-6",
+      "marketing-strategist/claude-sonnet-5-6",
+      "web-developer/claude-sonnet-5-6"]);
   }, 60_000);
   it("logs a failed ask too, never silently", async () => {
     const { marketingCouncilMembers } = await import(
@@ -111,7 +111,7 @@ describe("TIMING: a limit fits the phase and the model", () => {
   it("keeps every limit inside the council's own five minutes",
     async () => {
       const { askLimits } = await import("../src/council-member");
-      for (const model of ["claude-opus-5-5", "claude-sonnet-5-5"]) {
+      for (const model of ["claude-opus-5-6", "claude-sonnet-5-6"]) {
         for (const p of ["brainstorm", "draft", "review", "distinct",
           "bench"]) {
           const l = askLimits({ maxTurns: 1, maxSeconds: 1, model,

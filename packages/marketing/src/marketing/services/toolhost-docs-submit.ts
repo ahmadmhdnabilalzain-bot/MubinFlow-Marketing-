@@ -12,6 +12,7 @@ import {
   marketingOk, marketingRefuse, type MarketingStoreOps,
 } from "../ports";
 import { marketingReadView } from "./orchestrator-facts";
+import { marketingDocHash } from "./toolhost-doc-hash";
 import { marketingTermsCheck } from "./toolhost-terms";
 import { marketingCiteSweep } from "./toolhost-cite";
 import {
@@ -86,16 +87,35 @@ async function stepFaults(env: MarketingToolEnv, artifact: string,
   return said.map((message) => ({ code: "not-ready", message }));
 }
 
+/** am-40: a for-review submit under host gates must follow a clean
+ * `artifact_check` of this exact document; null when it does. */
+function uncheckedFault(env: MarketingToolEnv, i: Submit):
+  SubmitFault | null {
+  if (i.as !== "for-review" || !env.opts.stepGates
+    || env.opts.checkFirst === false) return null;
+  const kept = env.reads?.checked.get(i.document.envelope.artifact);
+  if (kept !== undefined && kept === marketingDocHash(i.document)) {
+    return null;
+  }
+  return { code: "not-ready", message: "run artifact_check on this exact "
+    + "document until it is clean, then submit it" };
+}
+
 /** Every fault of a submission, in one pass (am-40): the door, the
  * terms, each check and the move, as `artifact_submit` applies them,
  * then the step's own gates. `plan` is set when the tool host's own
  * checks stand. Nothing is written. */
 export async function marketingSubmitFaults(env: MarketingToolEnv,
-  tx: MarketingStoreOps, i: Submit): Promise<{ faults: SubmitFault[];
-    plan?: SubmitPlan }> {
-  const early = submitDoor(env, i) ?? marketingTermsCheck(i);
+  tx: MarketingStoreOps, i: Submit, checking = false): Promise<{
+    faults: SubmitFault[]; plan?: SubmitPlan }> {
+  const early = submitDoor(env, i) ?? marketingTermsCheck(i,
+    env.opts.signedCredits);
   if (early && !early.ok) return { faults: [marketingFaultOf(early)] };
   const faults = await marketingCheckFaults(env, tx, i);
+  if (!checking) {
+    const unchecked = uncheckedFault(env, i);
+    if (unchecked) faults.push(unchecked);
+  }
   const view = await marketingReadView(env.ports, tx, env.run.client,
     env.run.task.period);
   if (!view.ok) {
@@ -131,7 +151,10 @@ export async function marketingToolSubmit(env: MarketingToolEnv,
   const r = await ports.store.transaction(run.client,
     async (tx: MarketingStoreOps) => {
       const { faults, plan } = await marketingSubmitFaults(env, tx, i);
-      if (!plan) return marketingFaultsRefusal(faults);
+      if (!plan) {
+        env.reads?.draft.set(run.step.artifact, i.document);
+        return marketingFaultsRefusal(faults);
+      }
       const { doc, envelope } = plan;
       const w = await tx.create(run.client, "document", { ...doc,
         envelope });
@@ -167,10 +190,11 @@ export async function marketingToolDocCheck(env: MarketingToolEnv,
     message: marketingIssueText(x) }));
   const body = (raw.document as { body?: unknown } | null)?.body;
   const artifact = run.step.artifact;
+  env.reads?.draft.set(artifact, raw.document);
   const r = await ports.store.transaction(run.client,
     async (tx: MarketingStoreOps) => {
       const tool = p.success
-        ? (await marketingSubmitFaults(env, tx, p.data)).faults : shape;
+        ? (await marketingSubmitFaults(env, tx, p.data, true)).faults : shape;
       const gates = body !== null && typeof body === "object"
         && !Array.isArray(body) ? await stepFaults(env, artifact,
           body as Record<string, unknown>) : [];
@@ -179,6 +203,9 @@ export async function marketingToolDocCheck(env: MarketingToolEnv,
     });
   if (!r.ok) return refusal(r.code, r.message);
   const clean = r.faults.length === 0;
+  if (clean && p.success) {
+    env.reads?.checked.set(artifact, marketingDocHash(p.data.document));
+  }
   return marketingOk({ output: { clean, faults: r.faults, stored: false,
     next: clean ? "submit this same document with artifact_submit"
       : "fix every fault listed, keep every other part as it is, and "

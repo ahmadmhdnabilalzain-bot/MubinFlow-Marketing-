@@ -75,7 +75,7 @@ test('4ui: a judge call far over any old cap is still made', async () => {
   const { withUsage } = await import('./lib/usage.mjs');
   await withUsage({ job: 'INT-seat-cost', step: 'judge-x',
     role: 'managing-director' }, () => claudeAsk({
-    model: 'claude-sonnet-5-5', task: 'x'.repeat(1_000_000) }));
+    model: 'claude-sonnet-5-6', task: 'x'.repeat(1_000_000) }));
   assert.equal(fs.existsSync(log), true, 'the model was not called');
   assert.ok(dir);
 });
@@ -90,7 +90,7 @@ function world() {
     + 'JSON.stringify(process.argv.slice(2)));\n'
     + 'process.stdin.resume();process.stdin.on("end",()=>console.log('
     + 'JSON.stringify({type:"result",result:"ok",total_cost_usd:0.01,'
-    + 'session_id:"s",modelUsage:{"claude-sonnet-5-5":{}},'
+    + 'session_id:"s",modelUsage:{"claude-sonnet-5-6":{}},'
     + 'usage:{input_tokens:1,output_tokens:1}})));\n', { mode: 0o755 });
   process.env.PATH = `${bin}${path.delimiter}${process.env.PATH}`;
   process.env.MF_JOBS_ROOT = path.join(dir, 'jobs');
@@ -101,7 +101,7 @@ function world() {
   return { dir, log };
 }
 const call = (dir, task, extra = []) => main(['--model',
-  'claude-sonnet-5-5', '--task', task, '--out', path.join(dir, 'o.md'),
+  'claude-sonnet-5-6', '--task', task, '--out', path.join(dir, 'o.md'),
   '--job', 'INT-seat-cost', '--step', 'support-managing-director-r1',
   '--role', 'managing-director', '--work', 'reply', ...extra]);
 
