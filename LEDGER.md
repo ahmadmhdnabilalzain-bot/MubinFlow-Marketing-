@@ -4267,3 +4267,64 @@ The owner's words are in
   gate code, so a step passes in one submission. This is the owner's
   own exception to 4ge for this unit; other workers stay Sonnet or
   Haiku.
+- **4ya** (2026-12-21) Owner, after reading version 30 of the
+  concepts and the signed brief: "i have an idea. lets remove all
+  coming soon products and keep only the live ones". Rule: the
+  mubinflow.ae site shows only the live products, MubinFlow -
+  Insurance Brokers and MubinFlow - Marketing. The six coming-soon
+  products are removed from every page, concept and picture; no
+  roadmap or "coming soon" mark is shown. This amends the signed
+  client brief (version 8) through the flow's own amendment path,
+  and the concepts are made again from the amended brief. Changes
+  4xr/4xs for this order: the whole offer is now the two live
+  products.
+- **4yb** (2026-12-21) Owner, on the mubinflow.ae brief: "think of
+  it like how Odoo or other companies, they make modules for sales,
+  for marketing ... For us, the difference is we actually expand it
+  further ... It's an all-in-one solution for business sectors. This
+  is basically what is MubinFlow. So when we say it's marketing, it
+  basically covers everything related to marketing. When we say
+  insurance brokers, it covers everything that any insurance broker
+  would need." Also: an About section "Vision": "we're aiming to be
+  the strongest and most advanced software solution provider company
+  in the region"; Insurance Brokers goes to the contact form,
+  Marketing straight into the app; UAE, every company size, not for
+  small businesses only; no prices; "AI ... we can avoid it with
+  smart for the time being ... If it's mentioned in the right way, I
+  don't mind ... But I don't want the emphasis to be just AI"; look,
+  tone, pages, Privacy, Terms and footer unchanged; horizonx.so is a
+  benchmark for scrolling and UI only, "they are not a rival ... Who
+  would be a rival? Any big tech company that sells different
+  solutions." Rule: brief version 9 carries this brand definition,
+  the Vision section (an aim, never a claim of fact), the two
+  actions, the AI wording (smart first, AI only in context and never
+  the emphasis; replaces Amendment 10) and the rival set (large
+  multi-solution software companies, Odoo named by the owner) for the
+  creative director's sector study; rivals are never named on the
+  site.
+- **4yc** (2026-12-21) Owner, asked whether clients keep the
+  5-minute window to change their concept pick (4rn against 4xm):
+  "no time limit. they have a whole day. and the concepts will be
+  available in their page as well and they can select from there."
+  Rule: a website client's concepts stay on their page in the client
+  app, where they select one when ready, within the day; there is no
+  5-minute change lock after the pick, and the build starts the
+  moment they select (4xm). Replaces 4rn's change window for website
+  orders.
+- **4yd** (2026-12-21) Owner: "Whatever Fable session will find,
+  don't let him apply the fixes himself. It will cost me a lot. Open
+  another subsession with either Haiku or Sonnet to do those fixes."
+  Rule: a Fable session diagnoses and writes the specification only;
+  a Sonnet or Haiku worker applies every fix. Narrows 4xz.
+- **4ye** (2026-12-21) Owner, after testing a plain Gemini and a plain
+  ChatGPT chat with the pasted brief: "What happens when customers
+  are talking and I'm not gonna be there? The app is fully automated.
+  ... The main issue is like coming up with an idea and concept that
+  looks fine. And I didn't even use their top models. Both of those
+  are random chats, no history of chat ... generate me a concept for
+  this brief". Rule: the concept path is proved without the owner:
+  an automated benchmark of several fictional UAE clients across
+  sectors (plus mubinflow.ae) compares our set with a plain
+  fresh-chat baseline from the bare brief, judged blind; ours must
+  beat it on most clients (4lk), with time and cost per set measured,
+  and the benchmark runs again after launch as a regression check.
