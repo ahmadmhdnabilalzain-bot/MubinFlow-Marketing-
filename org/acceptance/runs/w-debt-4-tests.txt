@@ -1,3 +1,4 @@
+filed: 2026-12-21
 TAP version 13
 # Subtest: a clean card passes every gate
 ok 1 - a clean card passes every gate

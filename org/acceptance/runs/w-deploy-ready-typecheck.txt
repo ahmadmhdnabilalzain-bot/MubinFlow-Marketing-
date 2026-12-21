@@ -1,3 +1,4 @@
+filed: 2026-12-21
 Scope: 143 of 144 workspace projects
 packages/ai-visibility typecheck$ tsc --noEmit && tsc --noEmit -p tsconfig.node.json
 packages/arabic-nlp typecheck$ tsc --noEmit && tsc --noEmit -p tsconfig.node.json
