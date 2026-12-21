@@ -632,7 +632,7 @@
       "kind": "mount",
       "mount": "mountRelight",
       "what": [
-        "Gives a flat photo depth: pointer parallax, point and",
+        "Gives a flat photo depth: pointer depth shift, point and",
         "window light and shadows cast from a depth map."
       ],
       "props": {

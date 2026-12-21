@@ -143,7 +143,7 @@ first time.
   cap:integer=12, veil:halftone | dither="halftone", cell:integer=6,
   radius:integer=70 the mount's own <img> files are the pictures (trail: up to
   12; burn: the first one only). Budget: 4.5 KB gzip. RTL: yes.
-- depth-relight: Gives a flat photo depth: pointer parallax, point and
+- depth-relight: Gives a flat photo depth: pointer depth shift, point and
   window light and shadows cast from a depth map. props:
   heightScale:number=0.08, strength:number=0.03, focus:number=0.5,
   bump:number=1, reach:number=0.2, soft:number=0.5 the mount holds <img src=(a
