@@ -33,8 +33,9 @@ const run = (cmd, a, o = {}) => {
 const EN = 'Dubai summer sale starts today. Everything is half price at '
   + 'our new store in Dubai Marina, but only until Friday night. Visit '
   + 'us this week and bring a friend. Free parking is available all day.';
-const AR = 'مرحبا بكم في دبي. تخفيضات الصيف تبدأ اليوم. كل شيء بنصف '
-  + 'السعر في متجرنا الجديد في مرسى دبي.';
+const AR = JSON.parse(fs.readFileSync(new URL(
+  './fixtures/captions-live-sample-ar.json', import.meta.url),
+  'utf8')).text.join(' ');
 run('espeak-ng', ['-v', 'en-us', '-s', '145', '-w',
   path.join(work, 'voice-en.wav'), EN]);
 run('espeak-ng', ['-v', 'ar', '-s', '130', '-w',

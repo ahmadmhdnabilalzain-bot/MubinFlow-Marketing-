@@ -25,11 +25,11 @@ measured.
 - Parity audit web-b and web-c; strike marks, page keys and sticker corner
   reach orders
 
-Ingest journal: 19 ingests on 2026-12-20, 2026-12-21.
+Ingest journal: 31 ingests on 2026-12-20, 2026-12-21.
 
 ## What it includes
 
-2780 sources, 16869 KB.
+2780 sources, 16870 KB.
 
 | segment | sources | size |
 | --- | --- | --- |
@@ -38,7 +38,7 @@ Ingest journal: 19 ingests on 2026-12-20, 2026-12-21.
 | taste | 40 | 125 KB |
 | studies | 983 | 5370 KB |
 | review-bar | 222 | 1205 KB |
-| order-steps | 36 | 236 KB |
+| order-steps | 36 | 237 KB |
 
 - rules: Ban lists, standards and owner rules binding every output
 - craft: How the work is made: playbooks, frameworks, matrices
@@ -49,7 +49,7 @@ Ingest journal: 19 ingests on 2026-12-20, 2026-12-21.
 
 ## Common knowledge copied into it
 
-1776 sources (10532 KB) are common to every service and copied into this one;
+1776 sources (10531 KB) are common to every service and copied into this one;
 810 (5068 KB) are shared with some services; 194 (1286 KB) are this service's
 own.
 - docs/standards/judge-standards.md (146 KB)
@@ -63,7 +63,7 @@ own.
 The door: every call of the service carries 39 rule and order-step files
 whole, then the map of the six segments, as one stable prefix before the cache
 boundary. Maker, reviewer, judge and chat seats carry the same prefix.
-Rule cards: 133 cards of 94 owner rules (12342 characters) bind this service;
+Rule cards: 141 cards of 95 owner rules (13310 characters) bind this service;
 the doors carry the cards.
 Retrieval: the passages that match the task ride in the message, after the
 cached prefix; a seat with a shell may open a segment or read a source.
@@ -105,7 +105,7 @@ Left out of the pool on purpose:
 
 | part | characters | tokens (about) |
 | --- | --- | --- |
-| stable door prefix (cached) | 319924 | 79981 |
+| stable door prefix (cached) | 320956 | 80239 |
 | pack list after it | 462 | 116 |
 
 By size, 92.1 per cent of a call is the stable prefix, which a warm call reads
