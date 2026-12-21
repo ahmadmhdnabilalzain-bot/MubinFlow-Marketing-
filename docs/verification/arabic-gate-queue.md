@@ -2607,7 +2607,7 @@ then add the group to `org/client-arabic/gated.json`.
   AR: توقفت إعلانات {name}: صُرف مبلغ {spent} درهم من مبلغ {total} درهم وافقتم
   عليه. لن يُصرف شيء آخر.{early}
 
-### app-finish (4 lines, waiting)
+### app-finish (4 lines, gated)
 
 - `app-finish.title`
   EN: Finish your pictures
@@ -2622,13 +2622,13 @@ then add the group to `org/client-arabic/gated.json`.
   EN: Export at two sizes
   AR: تصدير بحجمين
 
-### app-orders (1 line, waiting)
+### app-orders (1 line, gated)
 
 - `app-orders.study`
   EN: Your page study
   AR: دراسة صفحتك
 
-### app-setup (4 lines, waiting)
+### app-setup (4 lines, gated)
 
 - `app-setup.choices`
   EN: Your choices
@@ -2643,7 +2643,7 @@ then add the group to `org/client-arabic/gated.json`.
   EN: What to expect
   AR: ما يمكن توقعه
 
-### app-start-ads (50 lines, waiting)
+### app-start-ads (50 lines, gated)
 
 - `app-start-ads.title`
   EN: Manage my paid ads
@@ -2800,7 +2800,7 @@ then add the group to `org/client-arabic/gated.json`.
   EN: Everywhere
   AR: في كل مكان
 
-### app-start-social (41 lines, waiting)
+### app-start-social (41 lines, gated)
 
 - `app-start-social.instagram`
   EN: Instagram
@@ -2929,7 +2929,7 @@ then add the group to `org/client-arabic/gated.json`.
   EN: This could not be saved. Please try again.
   AR: تعذّر الحفظ. يرجى المحاولة مرة أخرى.
 
-### app-study (25 lines, waiting)
+### app-study (25 lines, gated)
 
 - `app-study.studying-your-page`
   EN: Studying your page
@@ -3007,7 +3007,7 @@ then add the group to `org/client-arabic/gated.json`.
   EN: Sound is as heard by the reading model and is unverified.
   AR: الصوت كما سمعه النموذج القارئ ولم يُتحقق منه.
 
-### brand-guide (117 lines, waiting)
+### brand-guide (117 lines, gated)
 
 - `brand-guide.t001`
   EN: Brand guidelines
@@ -3372,7 +3372,7 @@ then add the group to `org/client-arabic/gated.json`.
   EN: orbit
   AR: مدار
 
-### cities (8 lines, waiting)
+### cities (8 lines, gated)
 
 - `cities.abu-dhabi`
   EN: Abu Dhabi
@@ -3420,7 +3420,7 @@ then add the group to `org/client-arabic/gated.json`.
   EN: Reply in your own words.
   AR: اكتبوا ردكم بكلماتكم.
 
-### email-footer (1 line, waiting)
+### email-footer (1 line, gated)
 
 - `email-footer.unsubscribe`
   EN: Unsubscribe
@@ -5502,7 +5502,7 @@ then add the group to `org/client-arabic/gated.json`.
   EN: Warm minimalist: soft light tones, space and real photography.
   AR: بساطة دافئة: ألوان فاتحة ناعمة ومساحات واسعة وصور حقيقية.
 
-### invoice (16 lines, waiting)
+### invoice (16 lines, gated)
 
 - `invoice.invoice`
   EN: Invoice
@@ -5553,7 +5553,7 @@ then add the group to `org/client-arabic/gated.json`.
   EN: Service
   AR: خدمة
 
-### logo-guide (41 lines, waiting)
+### logo-guide (41 lines, gated)
 
 - `logo-guide.title`
   EN: Your {name} logo and business kit: how to use it
@@ -5756,7 +5756,7 @@ then add the group to `org/client-arabic/gated.json`.
   EN: approve your logo kit or tell us what to change
   AR: اعتماد حقيبة شعارك أو إخبارنا بما نغيّره
 
-### occasions (12 lines, waiting)
+### occasions (12 lines, gated)
 
 - `occasions.new-year`
   EN: New Year
@@ -5821,7 +5821,7 @@ then add the group to `org/client-arabic/gated.json`.
   EN: reply to our last question
   AR: الرد على سؤالنا الأخير
 
-### print-labels (50 lines, waiting)
+### print-labels (50 lines, gated)
 
 - `print-labels.profile`
   EN: Company profile
@@ -6058,7 +6058,7 @@ then add the group to `org/client-arabic/gated.json`.
   AR: المنشور «{id}» بانتظاركم. إن لم نسمع منكم قبل {by} فسيُنشر كما هو.
   ادخلوا للموافقة أو لطلب تعديل.
 
-### sectors (151 lines, waiting)
+### sectors (151 lines, gated)
 
 - `sectors.cafe`
   EN: Café
@@ -6068,7 +6068,7 @@ then add the group to `org/client-arabic/gated.json`.
   AR: محمصة بن
 - `sectors.restaurant-arabic`
   EN: Restaurant: Arabic and Levantine
-  AR: مطعم عربي ولبناني
+  AR: مطعم عربي وشامي
 - `sectors.restaurant-indian`
   EN: Restaurant: Indian and Pakistani
   AR: مطعم هندي وباكستاني
@@ -6116,7 +6116,7 @@ then add the group to `org/client-arabic/gated.json`.
   AR: تموين وضيافة
 - `sectors.sweets-dates`
   EN: Dates, sweets and nuts
-  AR: تمور وحلويات
+  AR: تمور وحلويات ومكسرات
 - `sectors.clinic-general`
   EN: General practice clinic
   AR: عيادة عامة
@@ -6137,7 +6137,7 @@ then add the group to `org/client-arabic/gated.json`.
   AR: عيادة عيون
 - `sectors.fertility`
   EN: Fertility and women's health
-  AR: الخصوبة والنساء
+  AR: الخصوبة وصحة المرأة
 - `sectors.paediatric`
   EN: Paediatric clinic
   AR: عيادة أطفال
@@ -6179,7 +6179,7 @@ then add the group to `org/client-arabic/gated.json`.
   AR: حلاق رجالي
 - `sectors.nails-lashes`
   EN: Nails, lashes and brows
-  AR: أظافر ورموش
+  AR: أظافر ورموش وحواجب
 - `sectors.spa`
   EN: Spa and massage
   AR: سبا ومساج
@@ -6215,7 +6215,7 @@ then add the group to `org/client-arabic/gated.json`.
   AR: مطعم برجر
 - `sectors.shawarma`
   EN: Shawarma and grills
-  AR: شاورما ومشاوي
+  AR: شاورما ومشويات
 - `sectors.fried-chicken`
   EN: Fried chicken and sandwiches
   AR: دجاج مقلي وساندويتش
@@ -6245,7 +6245,7 @@ then add the group to `org/client-arabic/gated.json`.
   AR: مطبخ فرنسي وأوروبي
 - `sectors.brunch`
   EN: Breakfast and brunch
-  AR: إفطار وبرانش
+  AR: فطور وبرانش
 - `sectors.specialty-coffee`
   EN: Specialty coffee bar
   AR: قهوة مختصة
@@ -6254,13 +6254,13 @@ then add the group to `org/client-arabic/gated.json`.
   AR: ملهى ليلي
 - `sectors.legal-corporate`
   EN: Law: corporate and commercial
-  AR: محاماة: شركات وتجاري
+  AR: محاماة: شركات وتجارة
 - `sectors.legal-family`
   EN: Law: family and personal status
   AR: محاماة: أحوال شخصية
 - `sectors.legal-criminal`
   EN: Law: criminal and litigation
-  AR: محاماة: جنائي وقضايا
+  AR: محاماة: القضايا الجنائية والتقاضي
 - `sectors.legal-property`
   EN: Law: property and employment
   AR: محاماة: عقارات وعمل
@@ -6278,7 +6278,7 @@ then add the group to `org/client-arabic/gated.json`.
   AR: الأمراض الجلدية
 - `sectors.ent-cardio`
   EN: ENT, cardiology and internal medicine
-  AR: طب الأنف والأذن والحنجرة (ENT) والقلب والباطنية
+  AR: طب الأنف والأذن والحنجرة (ENT) وأمراض القلب والباطنة
 - `sectors.service-centre-brand`
   EN: Brand service centre
   AR: مركز خدمة الوكيل
@@ -6326,7 +6326,7 @@ then add the group to `org/client-arabic/gated.json`.
   AR: مغسلة
 - `sectors.maids`
   EN: Domestic helper agency
-  AR: مكتب خدم
+  AR: مكتب عمالة منزلية
 - `sectors.dealer-new`
   EN: New car dealer
   AR: وكيل سيارات
@@ -6347,7 +6347,7 @@ then add the group to `org/client-arabic/gated.json`.
   AR: قطع غيار وإطارات
 - `sectors.bikes-boats`
   EN: Motorbikes and marine
-  AR: دراجات ونقل بحري
+  AR: دراجات نارية وقوارب
 - `sectors.fashion-women`
   EN: Fashion: women and modest wear
   AR: أزياء نسائية وعبايات
@@ -6401,7 +6401,7 @@ then add the group to `org/client-arabic/gated.json`.
   AR: أدوات ومواد بناء
 - `sectors.art-craft`
   EN: Art, craft and photography supplies
-  AR: فنون وحرف
+  AR: مستلزمات الفنون والحرف والتصوير
 - `sectors.nursery`
   EN: Nursery and early years
   AR: حضانة
@@ -6431,7 +6431,7 @@ then add the group to `org/client-arabic/gated.json`.
   AR: مكتب محاماة
 - `sectors.audit-tax`
   EN: Audit, accounting and tax
-  AR: تدقيق ومحاسبة
+  AR: تدقيق ومحاسبة وضرائب
 - `sectors.consultancy`
   EN: Management consultancy
   AR: استشارات إدارية
@@ -6509,7 +6509,7 @@ then add the group to `org/client-arabic/gated.json`.
   AR: تصنيع وتجارة
 - `sectors.religious-charity`
   EN: Charity and community
-  AR: جمعية ومجتمع
+  AR: جمعيات خيرية ومجتمعية
 - `sectors.childcare-services`
   EN: Family and kids services
   AR: خدمات عائلية
@@ -6541,7 +6541,7 @@ then add the group to `org/client-arabic/gated.json`.
   EN: Videography
   AR: التصوير بالفيديو
 
-### service-names (1 line, waiting)
+### service-names (1 line, gated)
 
 - `service-names.social-content-scheduling`
   EN: Social media content and scheduling
@@ -6909,7 +6909,7 @@ then add the group to `org/client-arabic/gated.json`.
   EN: Support entry {id}: {body}
   AR: طلب دعم {id}: {body}
 
-### terms-plain (11 lines, waiting)
+### terms-plain (11 lines, gated)
 
 - `terms-plain.chat_1`
   EN: We do the work you selected and asked for in the order chat.

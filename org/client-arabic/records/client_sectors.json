@@ -2,8 +2,8 @@
  "version": 1,
  "subject": "client:sectors",
  "textHash": [
-  "7f85569a3944d62d9146d6d99b4f18cf0cd5a0a2ff061aa8d8bc",
-  "14f2caf31173"
+  "56bb16c5949881251b136fe32a1062e61e4310f31ae2b5539564",
+  "9aa4724ea90a"
  ],
  "lines": [
   {
@@ -18,7 +18,7 @@
   },
   {
    "id": "client.sectors.restaurant-arabic",
-   "ar": "مطعم عربي ولبناني",
+   "ar": "مطعم عربي وشامي",
    "en": "Restaurant: Arabic and Levantine"
   },
   {
@@ -98,7 +98,7 @@
   },
   {
    "id": "client.sectors.sweets-dates",
-   "ar": "تمور وحلويات",
+   "ar": "تمور وحلويات ومكسرات",
    "en": "Dates, sweets and nuts"
   },
   {
@@ -133,7 +133,7 @@
   },
   {
    "id": "client.sectors.fertility",
-   "ar": "الخصوبة والنساء",
+   "ar": "الخصوبة وصحة المرأة",
    "en": "Fertility and women's health"
   },
   {
@@ -203,7 +203,7 @@
   },
   {
    "id": "client.sectors.nails-lashes",
-   "ar": "أظافر ورموش",
+   "ar": "أظافر ورموش وحواجب",
    "en": "Nails, lashes and brows"
   },
   {
@@ -263,7 +263,7 @@
   },
   {
    "id": "client.sectors.shawarma",
-   "ar": "شاورما ومشاوي",
+   "ar": "شاورما ومشويات",
    "en": "Shawarma and grills"
   },
   {
@@ -283,7 +283,7 @@
   },
   {
    "id": "client.sectors.lebanese",
-   "ar": "مطعم لبناني",
+   "ar": "مطعم لبناني وشامي",
    "en": "Lebanese and Levantine"
   },
   {
@@ -313,7 +313,7 @@
   },
   {
    "id": "client.sectors.brunch",
-   "ar": "إفطار وبرانش",
+   "ar": "فطور وبرانش",
    "en": "Breakfast and brunch"
   },
   {
@@ -328,7 +328,7 @@
   },
   {
    "id": "client.sectors.legal-corporate",
-   "ar": "محاماة: شركات وتجاري",
+   "ar": "محاماة: شركات وتجارة",
    "en": "Law: corporate and commercial"
   },
   {
@@ -338,7 +338,7 @@
   },
   {
    "id": "client.sectors.legal-criminal",
-   "ar": "محاماة: جنائي وقضايا",
+   "ar": "محاماة: القضايا الجنائية والتقاضي",
    "en": "Law: criminal and litigation"
   },
   {
@@ -368,7 +368,7 @@
   },
   {
    "id": "client.sectors.ent-cardio",
-   "ar": "أنف وأذن وحنجرة وقلب وباطنية",
+   "ar": "طب الأنف والأذن والحنجرة (ENT) وأمراض القلب والباطنة",
    "en": "ENT, cardiology and internal medicine"
   },
   {
@@ -418,7 +418,7 @@
   },
   {
    "id": "client.sectors.ac-plumbing",
-   "ar": "تكييف وسباكة وكهرباء",
+   "ar": "تكييف (AC) وسباكة وكهرباء",
    "en": "AC, plumbing and electrical"
   },
   {
@@ -448,7 +448,7 @@
   },
   {
    "id": "client.sectors.maids",
-   "ar": "مكتب خدم",
+   "ar": "مكتب عمالة منزلية",
    "en": "Domestic helper agency"
   },
   {
@@ -483,7 +483,7 @@
   },
   {
    "id": "client.sectors.bikes-boats",
-   "ar": "دراجات ونقل بحري",
+   "ar": "دراجات نارية وقوارب",
    "en": "Motorbikes and marine"
   },
   {
@@ -573,7 +573,7 @@
   },
   {
    "id": "client.sectors.art-craft",
-   "ar": "فنون وحرف",
+   "ar": "مستلزمات الفنون والحرف والتصوير",
    "en": "Art, craft and photography supplies"
   },
   {
@@ -623,7 +623,7 @@
   },
   {
    "id": "client.sectors.audit-tax",
-   "ar": "تدقيق ومحاسبة",
+   "ar": "تدقيق ومحاسبة وضرائب",
    "en": "Audit, accounting and tax"
   },
   {
@@ -633,7 +633,7 @@
   },
   {
    "id": "client.sectors.business-setup",
-   "ar": "تأسيس شركات",
+   "ar": "تأسيس الشركات وخدمات PRO",
    "en": "Business set-up and PRO"
   },
   {
@@ -718,7 +718,7 @@
   },
   {
    "id": "client.sectors.it-support",
-   "ar": "دعم تقني",
+   "ar": "دعم تقنية المعلومات (IT) والخدمات المُدارة",
    "en": "IT support and managed services"
   },
   {
@@ -753,7 +753,7 @@
   },
   {
    "id": "client.sectors.religious-charity",
-   "ar": "جمعية ومجتمع",
+   "ar": "جمعيات خيرية ومجتمعية",
    "en": "Charity and community"
   },
   {
@@ -762,46 +762,16 @@
    "en": "Family and kids services"
   }
  ],
- "date": "2026-12-21T03:03:40.697Z",
- "verdict": "held",
- "heldBecause": "32 fault(s) stand after 2 rewrites",
+ "date": "2026-12-21T04:20:38.574Z",
+ "verdict": "approved",
  "rounds": [
   {
    "n": 0,
    "textHash": [
-    "818f1d15e7737b8ff7e3d2e7e081947d8a672da5d344f1adc2c8",
-    "b1db863aac94"
+    "56bb16c5949881251b136fe32a1062e61e4310f31ae2b5539564",
+    "9aa4724ea90a"
    ],
-   "engineFaults": [
-    {
-     "source": "bilingual",
-     "line": "client.sectors.ent-cardio",
-     "excerpt": "ENT",
-     "message": "\"ENT\" is in the English source and not in the Arabic",
-     "ref": "F1"
-    },
-    {
-     "source": "bilingual",
-     "line": "client.sectors.ac-plumbing",
-     "excerpt": "AC",
-     "message": "\"AC\" is in the English source and not in the Arabic",
-     "ref": "F2"
-    },
-    {
-     "source": "bilingual",
-     "line": "client.sectors.business-setup",
-     "excerpt": "PRO",
-     "message": "\"PRO\" is in the English source and not in the Arabic",
-     "ref": "F3"
-    },
-    {
-     "source": "bilingual",
-     "line": "client.sectors.it-support",
-     "excerpt": "IT",
-     "message": "\"IT\" is in the English source and not in the Arabic",
-     "ref": "F4"
-    }
-   ],
+   "engineFaults": [],
    "tools": [
     {
      "tool": "languagetool",
@@ -813,7 +783,7 @@
        "excerpt": "وستيك",
        "message": "HUNSPELL_RULE_AR: وُجد خطأ إملائي محتمل",
        "fix": "وتسيك",
-       "ref": "F5"
+       "ref": "F1"
       },
       {
        "source": "languagetool",
@@ -828,7 +798,7 @@
         "ريم\"\n\n      "
        ],
        "fix": "آيس ريم",
-       "ref": "F6"
+       "ref": "F2"
       },
       {
        "source": "languagetool",
@@ -836,7 +806,7 @@
        "excerpt": "عصائر",
        "message": "HUNSPELL_RULE_AR: وُجد خطأ إملائي محتمل",
        "fix": "غضائر",
-       "ref": "F7"
+       "ref": "F3"
       },
       {
        "source": "languagetool",
@@ -844,7 +814,7 @@
        "excerpt": "ولاونج",
        "message": "HUNSPELL_RULE_AR: وُجد خطأ إملائي محتمل",
        "fix": "ولنواج",
-       "ref": "F8"
+       "ref": "F4"
       },
       {
        "source": "languagetool",
@@ -852,297 +822,15 @@
        "excerpt": "صالون",
        "message": "AR_SIMPLE_REPLACE: قل \"بهو\" أو  \"ضيافة\"",
        "fix": "بهو",
-       "ref": "F9"
-      },
-      {
-       "source": "languagetool",
-       "line": "client.sectors.nails-lashes",
-       "excerpt": "أظافر",
-       "message": "AR_SIMPLE_REPLACE: قل \"أظفار\"",
-       "fix": "أظفار",
-       "ref": "F10"
-      },
-      {
-       "source": "languagetool",
-       "line": "client.sectors.boutique-fitness",
-       "excerpt": "استوديو",
-       "message": [
-        "AR_DARJA_REPLACE: الكلمة عامية  أو أجنبية يفضل أن ",
-        "يقال \"مَرْسَمْ\""
-       ],
-       "fix": "مَرْسَمْ",
-       "ref": "F11"
-      },
-      {
-       "source": "languagetool",
-       "line": "client.sectors.pizza",
-       "excerpt": "بيتزا",
-       "message": "HUNSPELL_RULE_AR: وُجد خطأ إملائي محتمل",
-       "fix": "يبتزا",
-       "ref": "F12"
-      },
-      {
-       "source": "languagetool",
-       "line": "client.sectors.burgers",
-       "excerpt": "برجر",
-       "message": "HUNSPELL_RULE_AR: وُجد خطأ إملائي محتمل",
-       "fix": "بزخر",
-       "ref": "F13"
-      },
-      {
-       "source": "languagetool",
-       "line": "client.sectors.shawarma",
-       "excerpt": "شاورما",
-       "message": "HUNSPELL_RULE_AR: وُجد خطأ إملائي محتمل",
-       "fix": "واشرما",
-       "ref": "F14"
-      },
-      {
-       "source": "languagetool",
-       "line": "client.sectors.sushi",
-       "excerpt": "وسوشي",
-       "message": "HUNSPELL_RULE_AR: وُجد خطأ إملائي محتمل",
-       "fix": "وشوسي",
-       "ref": "F15"
-      },
-      {
-       "source": "languagetool",
-       "line": "client.sectors.lebanese",
-       "excerpt": "مطعم لبناني",
-       "message": [
-        "syntax_125_mobtadaa_nakira_3: لا يجوز الابتداء ",
-        "بنكرة، فيتقدم الخبر شبه الجملة مثلا \"كتاب  بالبيت\" ",
-        "تصبح \"بالبيت كتاب\"\n\n: \"لبناني مطعم\"\n\n      "
-       ],
-       "fix": "لبناني مطعم",
-       "ref": "F16"
-      },
-      {
-       "source": "languagetool",
-       "line": "client.sectors.brunch",
-       "excerpt": "وبرانش",
-       "message": "HUNSPELL_RULE_AR: وُجد خطأ إملائي محتمل",
-       "fix": "وبرشنا",
-       "ref": "F17"
-      },
-      {
-       "source": "languagetool",
-       "line": "client.sectors.holiday-homes",
-       "excerpt": "العطلات",
-       "message": "HUNSPELL_RULE_AR: وُجد خطأ إملائي محتمل",
-       "fix": "الهطلات",
-       "ref": "F18"
-      },
-      {
-       "source": "languagetool",
-       "line": "client.sectors.ac-plumbing",
-       "excerpt": "وسباكة",
-       "message": "HUNSPELL_RULE_AR: وُجد خطأ إملائي محتمل",
-       "fix": "وبساكة",
-       "ref": "F19"
-      },
-      {
-       "source": "languagetool",
-       "line": "client.sectors.jewellery",
-       "excerpt": "مجوهرات",
-       "message": "AR_SIMPLE_REPLACE: جواهر جمع \"جوهر\"",
-       "fix": "جواهر",
-       "ref": "F20"
-      },
-      {
-       "source": "languagetool",
-       "line": "client.sectors.supermarket",
-       "excerpt": "سوبرماركت",
-       "message": "HUNSPELL_RULE_AR: وُجد خطأ إملائي محتمل",
-       "fix": "سوبرمان",
-       "ref": "F21"
-      },
-      {
-       "source": "languagetool",
-       "line": "client.sectors.sports-goods",
-       "excerpt": "معدات",
-       "message": [
-        "AR_HOMOPHONES_REPLACE: المُعِدّات بالكسر اسم فاعل، ",
-        "والمُعَدّات اسم مفعول"
-       ],
-       "fix": "مُعِدَّات",
-       "ref": "F22"
-      }
-     ]
-    },
-    {
-     "tool": "camel",
-     "ran": true,
-     "findings": [
-      {
-       "source": "camel",
-       "line": "client.sectors.ice-cream",
-       "excerpt": "آيس",
-       "message": "spelling: the lexicon writes this word as أيس",
-       "fix": "أيس",
-       "ref": "F23"
-      },
-      {
-       "source": "camel",
-       "line": "client.sectors.juice",
-       "excerpt": "عصائر",
-       "message": "unknown to the lexicon of Modern Standard Arabic",
-       "ref": "F24"
-      },
-      {
-       "source": "camel",
-       "line": "client.sectors.bar-lounge",
-       "excerpt": "ولاونج",
-       "message": "unknown to the lexicon of Modern Standard Arabic",
-       "ref": "F25"
-      },
-      {
-       "source": "camel",
-       "line": "client.sectors.spa",
-       "excerpt": "ومساج",
-       "message": "unknown to the lexicon of Modern Standard Arabic",
-       "ref": "F26"
-      },
-      {
-       "source": "camel",
-       "line": "client.sectors.boutique-fitness",
-       "excerpt": "استوديو",
-       "message": "spelling: the lexicon writes this word as إستوديو",
-       "fix": "إستوديو",
-       "ref": "F27"
-      },
-      {
-       "source": "camel",
-       "line": "client.sectors.burgers",
-       "excerpt": "برجر",
-       "message": "unknown to the lexicon of Modern Standard Arabic",
-       "ref": "F28"
-      },
-      {
-       "source": "camel",
-       "line": "client.sectors.sushi",
-       "excerpt": "وسوشي",
-       "message": "unknown to the lexicon of Modern Standard Arabic",
-       "ref": "F29"
-      },
-      {
-       "source": "camel",
-       "line": "client.sectors.brunch",
-       "excerpt": "وبرانش",
-       "message": "unknown to the lexicon of Modern Standard Arabic",
-       "ref": "F30"
-      },
-      {
-       "source": "camel",
-       "line": "client.sectors.supermarket",
-       "excerpt": "سوبرماركت",
-       "message": "unknown to the lexicon of Modern Standard Arabic",
-       "ref": "F31"
-      }
-     ]
-    }
-   ],
-   "reviews": [],
-   "rewrittenBy": {
-    "seat": "writer",
-    "model": "claude-sonnet-5-5"
-   }
-  },
-  {
-   "n": 1,
-   "textHash": [
-    "818f1d15e7737b8ff7e3d2e7e081947d8a672da5d344f1adc2c8",
-    "b1db863aac94"
-   ],
-   "engineFaults": [
-    {
-     "source": "bilingual",
-     "line": "client.sectors.ent-cardio",
-     "excerpt": "ENT",
-     "message": "\"ENT\" is in the English source and not in the Arabic",
-     "ref": "F1"
-    },
-    {
-     "source": "bilingual",
-     "line": "client.sectors.ac-plumbing",
-     "excerpt": "AC",
-     "message": "\"AC\" is in the English source and not in the Arabic",
-     "ref": "F2"
-    },
-    {
-     "source": "bilingual",
-     "line": "client.sectors.business-setup",
-     "excerpt": "PRO",
-     "message": "\"PRO\" is in the English source and not in the Arabic",
-     "ref": "F3"
-    },
-    {
-     "source": "bilingual",
-     "line": "client.sectors.it-support",
-     "excerpt": "IT",
-     "message": "\"IT\" is in the English source and not in the Arabic",
-     "ref": "F4"
-    }
-   ],
-   "tools": [
-    {
-     "tool": "languagetool",
-     "ran": true,
-     "findings": [
-      {
-       "source": "languagetool",
-       "line": "client.sectors.restaurant-steak",
-       "excerpt": "وستيك",
-       "message": "HUNSPELL_RULE_AR: وُجد خطأ إملائي محتمل",
-       "fix": "وتسيك",
        "ref": "F5"
       },
       {
        "source": "languagetool",
-       "line": "client.sectors.ice-cream",
-       "excerpt": "آيس كريم",
-       "message": [
-        "syntax_0002_as_ka_1: استخدام الكاف للصفة استخدام ",
-        "أجنبي أدخله المترجمون، إذ يستعملون\n            ",
-        "\"as\"\n            بمعنى الكاف، فالأَوْلَى النصب على ",
-        "الحالية مثل  \" أعمل مديرًا \" أو على الاختصاص في: ",
-        "\"نحن المسلمين\".\n        \"آيس ريم\"\n        \"آيس بصفة ",
-        "ريم\"\n\n      "
-       ],
-       "fix": "آيس ريم",
-       "ref": "F6"
-      },
-      {
-       "source": "languagetool",
-       "line": "client.sectors.juice",
-       "excerpt": "عصائر",
-       "message": "HUNSPELL_RULE_AR: وُجد خطأ إملائي محتمل",
-       "fix": "غضائر",
-       "ref": "F7"
-      },
-      {
-       "source": "languagetool",
-       "line": "client.sectors.bar-lounge",
-       "excerpt": "ولاونج",
-       "message": "HUNSPELL_RULE_AR: وُجد خطأ إملائي محتمل",
-       "fix": "ولنواج",
-       "ref": "F8"
-      },
-      {
-       "source": "languagetool",
-       "line": "client.sectors.salon-women",
-       "excerpt": "صالون",
-       "message": "AR_SIMPLE_REPLACE: قل \"بهو\" أو  \"ضيافة\"",
-       "fix": "بهو",
-       "ref": "F9"
-      },
-      {
-       "source": "languagetool",
        "line": "client.sectors.nails-lashes",
        "excerpt": "أظافر",
        "message": "AR_SIMPLE_REPLACE: قل \"أظفار\"",
        "fix": "أظفار",
-       "ref": "F10"
+       "ref": "F6"
       },
       {
        "source": "languagetool",
@@ -1153,7 +841,7 @@
         "يقال \"مَرْسَمْ\""
        ],
        "fix": "مَرْسَمْ",
-       "ref": "F11"
+       "ref": "F7"
       },
       {
        "source": "languagetool",
@@ -1161,7 +849,7 @@
        "excerpt": "بيتزا",
        "message": "HUNSPELL_RULE_AR: وُجد خطأ إملائي محتمل",
        "fix": "يبتزا",
-       "ref": "F12"
+       "ref": "F8"
       },
       {
        "source": "languagetool",
@@ -1169,7 +857,7 @@
        "excerpt": "برجر",
        "message": "HUNSPELL_RULE_AR: وُجد خطأ إملائي محتمل",
        "fix": "بزخر",
-       "ref": "F13"
+       "ref": "F9"
       },
       {
        "source": "languagetool",
@@ -1177,7 +865,7 @@
        "excerpt": "شاورما",
        "message": "HUNSPELL_RULE_AR: وُجد خطأ إملائي محتمل",
        "fix": "واشرما",
-       "ref": "F14"
+       "ref": "F10"
       },
       {
        "source": "languagetool",
@@ -1185,19 +873,20 @@
        "excerpt": "وسوشي",
        "message": "HUNSPELL_RULE_AR: وُجد خطأ إملائي محتمل",
        "fix": "وشوسي",
-       "ref": "F15"
+       "ref": "F11"
       },
       {
        "source": "languagetool",
        "line": "client.sectors.lebanese",
-       "excerpt": "مطعم لبناني",
+       "excerpt": "مطعم لبناني وشامي",
        "message": [
-        "syntax_125_mobtadaa_nakira_3: لا يجوز الابتداء ",
-        "بنكرة، فيتقدم الخبر شبه الجملة مثلا \"كتاب  بالبيت\" ",
-        "تصبح \"بالبيت كتاب\"\n\n: \"لبناني مطعم\"\n\n      "
+        "syntax_125_mobtadaa_nakira_4: لا يجوز الابتداء ",
+        "بنكرة، فيتقدم الخبر شبه الجملة مثلا \"كتاب ببيت ",
+        "العالم\" تصبح  \"ببيت  العالم كتاب\"\n\n: \"لبناني وشامي ",
+        "مطعم\"\n\n      "
        ],
-       "fix": "لبناني مطعم",
-       "ref": "F16"
+       "fix": "لبناني وشامي مطعم",
+       "ref": "F12"
       },
       {
        "source": "languagetool",
@@ -1205,7 +894,7 @@
        "excerpt": "وبرانش",
        "message": "HUNSPELL_RULE_AR: وُجد خطأ إملائي محتمل",
        "fix": "وبرشنا",
-       "ref": "F17"
+       "ref": "F13"
       },
       {
        "source": "languagetool",
@@ -1213,7 +902,7 @@
        "excerpt": "العطلات",
        "message": "HUNSPELL_RULE_AR: وُجد خطأ إملائي محتمل",
        "fix": "الهطلات",
-       "ref": "F18"
+       "ref": "F14"
       },
       {
        "source": "languagetool",
@@ -1221,7 +910,7 @@
        "excerpt": "وسباكة",
        "message": "HUNSPELL_RULE_AR: وُجد خطأ إملائي محتمل",
        "fix": "وبساكة",
-       "ref": "F19"
+       "ref": "F15"
       },
       {
        "source": "languagetool",
@@ -1229,7 +918,7 @@
        "excerpt": "مجوهرات",
        "message": "AR_SIMPLE_REPLACE: جواهر جمع \"جوهر\"",
        "fix": "جواهر",
-       "ref": "F20"
+       "ref": "F16"
       },
       {
        "source": "languagetool",
@@ -1237,7 +926,7 @@
        "excerpt": "سوبرماركت",
        "message": "HUNSPELL_RULE_AR: وُجد خطأ إملائي محتمل",
        "fix": "سوبرمان",
-       "ref": "F21"
+       "ref": "F17"
       },
       {
        "source": "languagetool",
@@ -1248,7 +937,7 @@
         "والمُعَدّات اسم مفعول"
        ],
        "fix": "مُعِدَّات",
-       "ref": "F22"
+       "ref": "F18"
       }
      ]
     },
@@ -1262,310 +951,28 @@
        "excerpt": "آيس",
        "message": "spelling: the lexicon writes this word as أيس",
        "fix": "أيس",
-       "ref": "F23"
-      },
-      {
-       "source": "camel",
-       "line": "client.sectors.juice",
-       "excerpt": "عصائر",
-       "message": "unknown to the lexicon of Modern Standard Arabic",
-       "ref": "F24"
-      },
-      {
-       "source": "camel",
-       "line": "client.sectors.bar-lounge",
-       "excerpt": "ولاونج",
-       "message": "unknown to the lexicon of Modern Standard Arabic",
-       "ref": "F25"
-      },
-      {
-       "source": "camel",
-       "line": "client.sectors.spa",
-       "excerpt": "ومساج",
-       "message": "unknown to the lexicon of Modern Standard Arabic",
-       "ref": "F26"
-      },
-      {
-       "source": "camel",
-       "line": "client.sectors.boutique-fitness",
-       "excerpt": "استوديو",
-       "message": "spelling: the lexicon writes this word as إستوديو",
-       "fix": "إستوديو",
-       "ref": "F27"
-      },
-      {
-       "source": "camel",
-       "line": "client.sectors.burgers",
-       "excerpt": "برجر",
-       "message": "unknown to the lexicon of Modern Standard Arabic",
-       "ref": "F28"
-      },
-      {
-       "source": "camel",
-       "line": "client.sectors.sushi",
-       "excerpt": "وسوشي",
-       "message": "unknown to the lexicon of Modern Standard Arabic",
-       "ref": "F29"
-      },
-      {
-       "source": "camel",
-       "line": "client.sectors.brunch",
-       "excerpt": "وبرانش",
-       "message": "unknown to the lexicon of Modern Standard Arabic",
-       "ref": "F30"
-      },
-      {
-       "source": "camel",
-       "line": "client.sectors.supermarket",
-       "excerpt": "سوبرماركت",
-       "message": "unknown to the lexicon of Modern Standard Arabic",
-       "ref": "F31"
-      }
-     ]
-    }
-   ],
-   "reviews": [],
-   "rewrittenBy": {
-    "seat": "writer",
-    "model": "claude-sonnet-5-5"
-   }
-  },
-  {
-   "n": 2,
-   "textHash": [
-    "7f85569a3944d62d9146d6d99b4f18cf0cd5a0a2ff061aa8d8bc",
-    "14f2caf31173"
-   ],
-   "engineFaults": [
-    {
-     "source": "bilingual",
-     "line": "client.sectors.ent-cardio",
-     "excerpt": "ENT",
-     "message": "\"ENT\" is in the English source and not in the Arabic",
-     "ref": "F1"
-    },
-    {
-     "source": "bilingual",
-     "line": "client.sectors.ac-plumbing",
-     "excerpt": "AC",
-     "message": "\"AC\" is in the English source and not in the Arabic",
-     "ref": "F2"
-    },
-    {
-     "source": "bilingual",
-     "line": "client.sectors.business-setup",
-     "excerpt": "PRO",
-     "message": "\"PRO\" is in the English source and not in the Arabic",
-     "ref": "F3"
-    },
-    {
-     "source": "bilingual",
-     "line": "client.sectors.it-support",
-     "excerpt": "IT",
-     "message": "\"IT\" is in the English source and not in the Arabic",
-     "ref": "F4"
-    }
-   ],
-   "tools": [
-    {
-     "tool": "languagetool",
-     "ran": true,
-     "findings": [
-      {
-       "source": "languagetool",
-       "line": "client.sectors.restaurant-steak",
-       "excerpt": "وستيك",
-       "message": "HUNSPELL_RULE_AR: وُجد خطأ إملائي محتمل",
-       "fix": "وتسيك",
-       "ref": "F5"
-      },
-      {
-       "source": "languagetool",
-       "line": "client.sectors.ice-cream",
-       "excerpt": "آيس كريم",
-       "message": [
-        "syntax_0002_as_ka_1: استخدام الكاف للصفة استخدام ",
-        "أجنبي أدخله المترجمون، إذ يستعملون\n            ",
-        "\"as\"\n            بمعنى الكاف، فالأَوْلَى النصب على ",
-        "الحالية مثل  \" أعمل مديرًا \" أو على الاختصاص في: ",
-        "\"نحن المسلمين\".\n        \"آيس ريم\"\n        \"آيس بصفة ",
-        "ريم\"\n\n      "
-       ],
-       "fix": "آيس ريم",
-       "ref": "F6"
-      },
-      {
-       "source": "languagetool",
-       "line": "client.sectors.juice",
-       "excerpt": "عصائر",
-       "message": "HUNSPELL_RULE_AR: وُجد خطأ إملائي محتمل",
-       "fix": "غضائر",
-       "ref": "F7"
-      },
-      {
-       "source": "languagetool",
-       "line": "client.sectors.bar-lounge",
-       "excerpt": "ولاونج",
-       "message": "HUNSPELL_RULE_AR: وُجد خطأ إملائي محتمل",
-       "fix": "ولنواج",
-       "ref": "F8"
-      },
-      {
-       "source": "languagetool",
-       "line": "client.sectors.salon-women",
-       "excerpt": "صالون",
-       "message": "AR_SIMPLE_REPLACE: قل \"بهو\" أو  \"ضيافة\"",
-       "fix": "بهو",
-       "ref": "F9"
-      },
-      {
-       "source": "languagetool",
-       "line": "client.sectors.nails-lashes",
-       "excerpt": "أظافر",
-       "message": "AR_SIMPLE_REPLACE: قل \"أظفار\"",
-       "fix": "أظفار",
-       "ref": "F10"
-      },
-      {
-       "source": "languagetool",
-       "line": "client.sectors.boutique-fitness",
-       "excerpt": "استوديو",
-       "message": [
-        "AR_DARJA_REPLACE: الكلمة عامية  أو أجنبية يفضل أن ",
-        "يقال \"مَرْسَمْ\""
-       ],
-       "fix": "مَرْسَمْ",
-       "ref": "F11"
-      },
-      {
-       "source": "languagetool",
-       "line": "client.sectors.pizza",
-       "excerpt": "بيتزا",
-       "message": "HUNSPELL_RULE_AR: وُجد خطأ إملائي محتمل",
-       "fix": "يبتزا",
-       "ref": "F12"
-      },
-      {
-       "source": "languagetool",
-       "line": "client.sectors.burgers",
-       "excerpt": "برجر",
-       "message": "HUNSPELL_RULE_AR: وُجد خطأ إملائي محتمل",
-       "fix": "بزخر",
-       "ref": "F13"
-      },
-      {
-       "source": "languagetool",
-       "line": "client.sectors.shawarma",
-       "excerpt": "شاورما",
-       "message": "HUNSPELL_RULE_AR: وُجد خطأ إملائي محتمل",
-       "fix": "واشرما",
-       "ref": "F14"
-      },
-      {
-       "source": "languagetool",
-       "line": "client.sectors.sushi",
-       "excerpt": "وسوشي",
-       "message": "HUNSPELL_RULE_AR: وُجد خطأ إملائي محتمل",
-       "fix": "وشوسي",
-       "ref": "F15"
-      },
-      {
-       "source": "languagetool",
-       "line": "client.sectors.lebanese",
-       "excerpt": "مطعم لبناني",
-       "message": [
-        "syntax_125_mobtadaa_nakira_3: لا يجوز الابتداء ",
-        "بنكرة، فيتقدم الخبر شبه الجملة مثلا \"كتاب  بالبيت\" ",
-        "تصبح \"بالبيت كتاب\"\n\n: \"لبناني مطعم\"\n\n      "
-       ],
-       "fix": "لبناني مطعم",
-       "ref": "F16"
-      },
-      {
-       "source": "languagetool",
-       "line": "client.sectors.brunch",
-       "excerpt": "وبرانش",
-       "message": "HUNSPELL_RULE_AR: وُجد خطأ إملائي محتمل",
-       "fix": "وبرشنا",
-       "ref": "F17"
-      },
-      {
-       "source": "languagetool",
-       "line": "client.sectors.holiday-homes",
-       "excerpt": "العطلات",
-       "message": "HUNSPELL_RULE_AR: وُجد خطأ إملائي محتمل",
-       "fix": "الهطلات",
-       "ref": "F18"
-      },
-      {
-       "source": "languagetool",
-       "line": "client.sectors.ac-plumbing",
-       "excerpt": "وسباكة",
-       "message": "HUNSPELL_RULE_AR: وُجد خطأ إملائي محتمل",
-       "fix": "وبساكة",
        "ref": "F19"
       },
       {
-       "source": "languagetool",
-       "line": "client.sectors.jewellery",
-       "excerpt": "مجوهرات",
-       "message": "AR_SIMPLE_REPLACE: جواهر جمع \"جوهر\"",
-       "fix": "جواهر",
-       "ref": "F20"
-      },
-      {
-       "source": "languagetool",
-       "line": "client.sectors.supermarket",
-       "excerpt": "سوبرماركت",
-       "message": "HUNSPELL_RULE_AR: وُجد خطأ إملائي محتمل",
-       "fix": "سوبرمان",
-       "ref": "F21"
-      },
-      {
-       "source": "languagetool",
-       "line": "client.sectors.sports-goods",
-       "excerpt": "معدات",
-       "message": [
-        "AR_HOMOPHONES_REPLACE: المُعِدّات بالكسر اسم فاعل، ",
-        "والمُعَدّات اسم مفعول"
-       ],
-       "fix": "مُعِدَّات",
-       "ref": "F22"
-      }
-     ]
-    },
-    {
-     "tool": "camel",
-     "ran": true,
-     "findings": [
-      {
-       "source": "camel",
-       "line": "client.sectors.ice-cream",
-       "excerpt": "آيس",
-       "message": "spelling: the lexicon writes this word as أيس",
-       "fix": "أيس",
-       "ref": "F23"
-      },
-      {
        "source": "camel",
        "line": "client.sectors.juice",
        "excerpt": "عصائر",
        "message": "unknown to the lexicon of Modern Standard Arabic",
-       "ref": "F24"
+       "ref": "F20"
       },
       {
        "source": "camel",
        "line": "client.sectors.bar-lounge",
        "excerpt": "ولاونج",
        "message": "unknown to the lexicon of Modern Standard Arabic",
-       "ref": "F25"
+       "ref": "F21"
       },
       {
        "source": "camel",
        "line": "client.sectors.spa",
        "excerpt": "ومساج",
        "message": "unknown to the lexicon of Modern Standard Arabic",
-       "ref": "F26"
+       "ref": "F22"
       },
       {
        "source": "camel",
@@ -1573,48 +980,447 @@
        "excerpt": "استوديو",
        "message": "spelling: the lexicon writes this word as إستوديو",
        "fix": "إستوديو",
-       "ref": "F27"
+       "ref": "F23"
       },
       {
        "source": "camel",
        "line": "client.sectors.burgers",
        "excerpt": "برجر",
        "message": "unknown to the lexicon of Modern Standard Arabic",
-       "ref": "F28"
+       "ref": "F24"
       },
       {
        "source": "camel",
        "line": "client.sectors.sushi",
        "excerpt": "وسوشي",
        "message": "unknown to the lexicon of Modern Standard Arabic",
-       "ref": "F29"
+       "ref": "F25"
       },
       {
        "source": "camel",
        "line": "client.sectors.brunch",
        "excerpt": "وبرانش",
        "message": "unknown to the lexicon of Modern Standard Arabic",
-       "ref": "F30"
+       "ref": "F26"
       },
       {
        "source": "camel",
        "line": "client.sectors.ent-cardio",
-       "excerpt": "وحنجرة",
-       "message": "spelling: the lexicon writes this word as وحنجره",
-       "fix": "وحنجره",
-       "ref": "F31"
+       "excerpt": "والحنجرة",
+       "message": "unknown to the lexicon of Modern Standard Arabic",
+       "ref": "F27"
       },
       {
        "source": "camel",
        "line": "client.sectors.supermarket",
        "excerpt": "سوبرماركت",
        "message": "unknown to the lexicon of Modern Standard Arabic",
-       "ref": "F32"
+       "ref": "F28"
       }
      ]
     }
    ],
-   "reviews": []
+   "reviews": [
+    {
+     "role": "editor",
+     "seat": "arabic-editor",
+     "model": "claude-sonnet-5-5",
+     "verdict": "pass",
+     "faults": [],
+     "clears": [
+      {
+       "ref": "F1",
+       "because": [
+        "\"ستيك\" is the usual UAE spelling of the loanword, ",
+        "and the checker's suggestion \"وتسيك\" is wrong. The ",
+        "\"و\" is a correct conjunction."
+       ]
+      },
+      {
+       "ref": "F2",
+       "because": [
+        "\"آيس كريم\" is the standard spelling, and the ",
+        "checker's grammar rule on \"as\" does not apply to ",
+        "this loanword."
+       ]
+      },
+      {
+       "ref": "F3",
+       "because": [
+        "\"عصائر\" is the correct plural of \"عصير\", and the ",
+        "dictionary simply lacks it."
+       ]
+      },
+      {
+       "ref": "F4",
+       "because": [
+        "\"لاونج\" is the usual spelling of \"lounge\", and the ",
+        "\"و\" is a correct conjunction."
+       ]
+      },
+      {
+       "ref": "F5",
+       "because": [
+        "\"صالون\" is the normal word for a salon, and the ",
+        "suggestion \"بهو\" would change the meaning."
+       ]
+      },
+      {
+       "ref": "F6",
+       "because": [
+        "\"أظافر\" is a correct, common plural of \"ظفر\", ",
+        "alongside \"أظفار\"."
+       ]
+      },
+      {
+       "ref": "F7",
+       "because": [
+        "\"استوديو\" is the standard spelling in current ",
+        "Arabic."
+       ]
+      },
+      {
+       "ref": "F8",
+       "because": "\"بيتزا\" is the standard spelling of the loanword."
+      },
+      {
+       "ref": "F9",
+       "because": [
+        "\"برجر\" is the common spelling of the loanword, and ",
+        "the suggestion is nonsense."
+       ]
+      },
+      {
+       "ref": "F10",
+       "because": "\"شاورما\" is the standard spelling."
+      },
+      {
+       "ref": "F11",
+       "because": [
+        "\"سوشي\" is the standard spelling, and the \"و\" is a ",
+        "correct conjunction."
+       ]
+      },
+      {
+       "ref": "F12",
+       "because": [
+        "This is a noun phrase used as a label, not a ",
+        "sentence, so the rule on starting with an ",
+        "indefinite noun does not apply."
+       ]
+      },
+      {
+       "ref": "F13",
+       "because": [
+        "\"برانش\" is the usual spelling of \"brunch\", and the ",
+        "\"و\" is a correct conjunction."
+       ]
+      },
+      {
+       "ref": "F14",
+       "because": [
+        "\"العطلات\" is the correct plural of \"عطلة\", and the ",
+        "dictionary simply lacks it."
+       ]
+      },
+      {
+       "ref": "F15",
+       "because": "\"سباكة\" is correct, meaning plumbing."
+      },
+      {
+       "ref": "F16",
+       "because": [
+        "\"مجوهرات\" is the standard commercial word for ",
+        "jewellery, and the suggestion would change the ",
+        "meaning."
+       ]
+      },
+      {
+       "ref": "F17",
+       "because": [
+        "\"سوبرماركت\" is the common spelling of the loanword, ",
+        "and the suggestion \"سوبرمان\" is wrong."
+       ]
+      },
+      {
+       "ref": "F18",
+       "because": [
+        "\"معدات\" is correct for equipment, and the checker's ",
+        "homophone rule is only a vowelling note."
+       ]
+      },
+      {
+       "ref": "F19",
+       "because": [
+        "\"آيس\" is the standard spelling, and \"أيس\" is not an ",
+        "improvement."
+       ]
+      },
+      {
+       "ref": "F20",
+       "because": "\"عصائر\" is correct, and the lexicon simply lacks it."
+      },
+      {
+       "ref": "F21",
+       "because": [
+        "\"ولاونج\" is \"و\" plus \"لاونج\", spelled correctly, ",
+        "and the lexicon simply lacks it."
+       ]
+      },
+      {
+       "ref": "F22",
+       "because": "\"ومساج\" is \"و\" plus \"مساج\", which is correct."
+      },
+      {
+       "ref": "F23",
+       "because": [
+        "\"استوديو\" is the accepted spelling, and \"إستوديو\" ",
+        "is not required."
+       ]
+      },
+      {
+       "ref": "F24",
+       "because": [
+        "\"برجر\" is correct, and the lexicon simply lacks the ",
+        "loanword."
+       ]
+      },
+      {
+       "ref": "F25",
+       "because": [
+        "\"وسوشي\" is correct, and the lexicon simply lacks ",
+        "the loanword."
+       ]
+      },
+      {
+       "ref": "F26",
+       "because": [
+        "\"وبرانش\" is correct, and the lexicon simply lacks ",
+        "the loanword."
+       ]
+      },
+      {
+       "ref": "F27",
+       "because": [
+        "\"والحنجرة\" is correct (the throat), and the lexicon ",
+        "simply lacks it."
+       ]
+      },
+      {
+       "ref": "F28",
+       "because": [
+        "\"سوبرماركت\" is correct, and the lexicon simply ",
+        "lacks the loanword."
+       ]
+      }
+     ],
+     "at": "2026-12-21T04:20:01.759Z"
+    },
+    {
+     "role": "second",
+     "seat": "arabic-second",
+     "model": "claude-opus-5-5",
+     "verdict": "pass",
+     "faults": [],
+     "clears": [
+      {
+       "ref": "F1",
+       "because": [
+        "\"ستيك\" is the usual Arabic spelling of the loanword ",
+        "for steak. The suggested \"وتسيك\" is not a word."
+       ]
+      },
+      {
+       "ref": "F2",
+       "because": [
+        "\"آيس كريم\" is the established name of the product, ",
+        "not the comparative kaf. The suggestion \"آيس ريم\" ",
+        "breaks the word."
+       ]
+      },
+      {
+       "ref": "F3",
+       "because": [
+        "\"عصائر\" is the correct Modern Standard plural of ",
+        "عصير. The lexicon is simply missing it."
+       ]
+      },
+      {
+       "ref": "F4",
+       "because": [
+        "\"لاونج\" is the loanword in use across UAE ",
+        "hospitality, and the label means what the English ",
+        "says. \"ولنواج\" is not a word."
+       ]
+      },
+      {
+       "ref": "F5",
+       "because": [
+        "\"صالون\" is the standard UAE term for a beauty ",
+        "salon. \"بهو\" means a lobby and would mislead."
+       ]
+      },
+      {
+       "ref": "F6",
+       "because": [
+        "\"أظافر\" is a correct, attested plural of ظفر and ",
+        "the common form in Modern Standard Arabic. \"أظفار\" ",
+        "is an alternative, a preference only."
+       ]
+      },
+      {
+       "ref": "F7",
+       "because": [
+        "\"استوديو\" is the accepted loanword for a fitness ",
+        "studio. \"مرسم\" means an artist's studio and would ",
+        "mislead."
+       ]
+      },
+      {
+       "ref": "F8",
+       "because": [
+        "\"بيتزا\" is the standard spelling. \"يبتزا\" is not a ",
+        "word."
+       ]
+      },
+      {
+       "ref": "F9",
+       "because": [
+        "\"برجر\" is a common, attested UAE spelling. The ",
+        "suggestion is not a word."
+       ]
+      },
+      {
+       "ref": "F10",
+       "because": "\"شاورما\" is the standard spelling."
+      },
+      {
+       "ref": "F11",
+       "because": "\"سوشي\" is the standard spelling of the loanword."
+      },
+      {
+       "ref": "F12",
+       "because": [
+        "this is a category label, not a sentence, so the ",
+        "rule against starting a sentence with an indefinite ",
+        "noun does not apply. The noun-adjective order is ",
+        "correct."
+       ]
+      },
+      {
+       "ref": "F13",
+       "because": [
+        "\"برانش\" is the loanword in use in UAE restaurant ",
+        "Arabic, and it matches \"brunch\"."
+       ]
+      },
+      {
+       "ref": "F14",
+       "because": [
+        "\"العطلات\" is the correct plural of عطلة. \"الهطلات\" ",
+        "is unrelated."
+       ]
+      },
+      {
+       "ref": "F15",
+       "because": [
+        "\"سباكة\" is the correct Modern Standard word for ",
+        "plumbing."
+       ]
+      },
+      {
+       "ref": "F16",
+       "because": [
+        "\"مجوهرات\" is the standard trade term for jewellery. ",
+        "\"جواهر\" means gems, which is narrower."
+       ]
+      },
+      {
+       "ref": "F17",
+       "because": [
+        "\"سوبرماركت\" is the established loanword. \"سوبرمان\" ",
+        "is unrelated."
+       ]
+      },
+      {
+       "ref": "F18",
+       "because": [
+        "\"معدات\" is unvowelled and read as equipment in this ",
+        "context. No marks are needed and no one would ",
+        "misread it."
+       ]
+      },
+      {
+       "ref": "F19",
+       "because": [
+        "\"آيس\" with madda is the common and attested ",
+        "spelling of this loanword. The lexicon's \"أيس\" is a ",
+        "variant, not a correction."
+       ]
+      },
+      {
+       "ref": "F20",
+       "because": [
+        "the lexicon has a gap. \"عصائر\" is correct Modern ",
+        "Standard Arabic."
+       ]
+      },
+      {
+       "ref": "F21",
+       "because": "this is a known loanword, already accepted as in F4."
+      },
+      {
+       "ref": "F22",
+       "because": [
+        "\"مساج\" is the established loanword for massage in ",
+        "UAE use."
+       ]
+      },
+      {
+       "ref": "F23",
+       "because": [
+        "\"استوديو\" without hamza is the more common spelling ",
+        "of the loanword. \"إستوديو\" is a variant, a ",
+        "preference only."
+       ]
+      },
+      {
+       "ref": "F24",
+       "because": "this is a known loanword, already accepted as in F9."
+      },
+      {
+       "ref": "F25",
+       "because": [
+        "this is a known loanword, already accepted as in ",
+        "F11."
+       ]
+      },
+      {
+       "ref": "F26",
+       "because": [
+        "this is a known loanword, already accepted as in ",
+        "F13."
+       ]
+      },
+      {
+       "ref": "F27",
+       "because": [
+        "\"الحنجرة\" (larynx) is correct Modern Standard ",
+        "Arabic. The lexicon has a gap with the prefixed ",
+        "form."
+       ]
+      },
+      {
+       "ref": "F28",
+       "because": [
+        "this is a known loanword, already accepted as in ",
+        "F17."
+       ]
+      }
+     ],
+     "at": "2026-12-21T04:20:38.574Z"
+    }
+   ]
   }
  ]
 }

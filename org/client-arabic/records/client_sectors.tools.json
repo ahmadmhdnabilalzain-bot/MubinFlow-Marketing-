@@ -1,0 +1,1252 @@
+{
+ "version": 1,
+ "tier": "tools",
+ "subject": "client:sectors",
+ "textHash": [
+  "56bb16c5949881251b136fe32a1062e61e4310f31ae2b5539564",
+  "9aa4724ea90a"
+ ],
+ "lines": [
+  {
+   "id": "client.sectors.cafe",
+   "ar": "مقهى",
+   "en": "Café"
+  },
+  {
+   "id": "client.sectors.roastery",
+   "ar": "محمصة بن",
+   "en": "Coffee roastery"
+  },
+  {
+   "id": "client.sectors.restaurant-arabic",
+   "ar": "مطعم عربي وشامي",
+   "en": "Restaurant: Arabic and Levantine"
+  },
+  {
+   "id": "client.sectors.restaurant-indian",
+   "ar": "مطعم هندي وباكستاني",
+   "en": "Restaurant: Indian and Pakistani"
+  },
+  {
+   "id": "client.sectors.restaurant-asian",
+   "ar": "مطعم آسيوي",
+   "en": "Restaurant: East Asian"
+  },
+  {
+   "id": "client.sectors.restaurant-italian",
+   "ar": "مطعم إيطالي وأوروبي",
+   "en": "Restaurant: Italian and European"
+  },
+  {
+   "id": "client.sectors.restaurant-steak",
+   "ar": "مطعم مشويات وستيك",
+   "en": "Restaurant: steak and grill"
+  },
+  {
+   "id": "client.sectors.restaurant-seafood",
+   "ar": "مطعم مأكولات بحرية",
+   "en": "Restaurant: seafood"
+  },
+  {
+   "id": "client.sectors.restaurant-vegan",
+   "ar": "مطعم صحي ونباتي",
+   "en": "Restaurant: healthy and plant-based"
+  },
+  {
+   "id": "client.sectors.fast-food",
+   "ar": "وجبات سريعة",
+   "en": "Fast food and burgers"
+  },
+  {
+   "id": "client.sectors.bakery",
+   "ar": "مخبز",
+   "en": "Bakery"
+  },
+  {
+   "id": "client.sectors.patisserie",
+   "ar": "حلويات وكعك",
+   "en": "Patisserie and cakes"
+  },
+  {
+   "id": "client.sectors.ice-cream",
+   "ar": "آيس كريم",
+   "en": "Ice cream and frozen desserts"
+  },
+  {
+   "id": "client.sectors.juice",
+   "ar": "عصائر",
+   "en": "Juice and smoothie bar"
+  },
+  {
+   "id": "client.sectors.cloud-kitchen",
+   "ar": "مطبخ سحابي",
+   "en": "Cloud kitchen"
+  },
+  {
+   "id": "client.sectors.bar-lounge",
+   "ar": "بار ولاونج",
+   "en": "Bar and lounge"
+  },
+  {
+   "id": "client.sectors.shisha",
+   "ar": "مقهى شيشة",
+   "en": "Shisha café"
+  },
+  {
+   "id": "client.sectors.catering",
+   "ar": "تموين وضيافة",
+   "en": "Catering"
+  },
+  {
+   "id": "client.sectors.sweets-dates",
+   "ar": "تمور وحلويات ومكسرات",
+   "en": "Dates, sweets and nuts"
+  },
+  {
+   "id": "client.sectors.clinic-general",
+   "ar": "عيادة عامة",
+   "en": "General practice clinic"
+  },
+  {
+   "id": "client.sectors.dental",
+   "ar": "عيادة أسنان",
+   "en": "Dental clinic"
+  },
+  {
+   "id": "client.sectors.aesthetic-clinic",
+   "ar": "عيادة جلدية وتجميل",
+   "en": "Aesthetic and dermatology clinic"
+  },
+  {
+   "id": "client.sectors.plastic-surgery",
+   "ar": "جراحة تجميلية",
+   "en": "Plastic surgery"
+  },
+  {
+   "id": "client.sectors.hair-transplant",
+   "ar": "زراعة الشعر",
+   "en": "Hair restoration clinic"
+  },
+  {
+   "id": "client.sectors.eye",
+   "ar": "عيادة عيون",
+   "en": "Eye clinic and optometry"
+  },
+  {
+   "id": "client.sectors.fertility",
+   "ar": "الخصوبة وصحة المرأة",
+   "en": "Fertility and women's health"
+  },
+  {
+   "id": "client.sectors.paediatric",
+   "ar": "عيادة أطفال",
+   "en": "Paediatric clinic"
+  },
+  {
+   "id": "client.sectors.orthopaedic",
+   "ar": "عظام وطب رياضي",
+   "en": "Orthopaedics and sports medicine"
+  },
+  {
+   "id": "client.sectors.mental-health",
+   "ar": "صحة نفسية",
+   "en": "Mental health and therapy"
+  },
+  {
+   "id": "client.sectors.physio",
+   "ar": "علاج طبيعي",
+   "en": "Physiotherapy and rehabilitation"
+  },
+  {
+   "id": "client.sectors.hospital",
+   "ar": "مستشفى",
+   "en": "Hospital"
+  },
+  {
+   "id": "client.sectors.pharmacy",
+   "ar": "صيدلية",
+   "en": "Pharmacy"
+  },
+  {
+   "id": "client.sectors.lab",
+   "ar": "مختبر وأشعة",
+   "en": "Diagnostic laboratory and imaging"
+  },
+  {
+   "id": "client.sectors.veterinary",
+   "ar": "عيادة بيطرية",
+   "en": "Veterinary clinic"
+  },
+  {
+   "id": "client.sectors.alt-medicine",
+   "ar": "طب بديل",
+   "en": "Alternative and traditional medicine"
+  },
+  {
+   "id": "client.sectors.nutrition",
+   "ar": "تغذية وإدارة الوزن",
+   "en": "Nutrition and weight management"
+  },
+  {
+   "id": "client.sectors.home-care",
+   "ar": "رعاية منزلية",
+   "en": "Home healthcare and nursing"
+  },
+  {
+   "id": "client.sectors.salon-women",
+   "ar": "صالون نسائي",
+   "en": "Women's salon"
+  },
+  {
+   "id": "client.sectors.barber",
+   "ar": "حلاق رجالي",
+   "en": "Barber and men's grooming"
+  },
+  {
+   "id": "client.sectors.nails-lashes",
+   "ar": "أظافر ورموش وحواجب",
+   "en": "Nails, lashes and brows"
+  },
+  {
+   "id": "client.sectors.spa",
+   "ar": "سبا ومساج",
+   "en": "Spa and massage"
+  },
+  {
+   "id": "client.sectors.hair-colour",
+   "ar": "تلوين وعناية بالشعر",
+   "en": "Hair specialist and colourist"
+  },
+  {
+   "id": "client.sectors.makeup",
+   "ar": "مكياج وعرائس",
+   "en": "Make-up artist and bridal"
+  },
+  {
+   "id": "client.sectors.cosmetics-brand",
+   "ar": "مستحضرات تجميل",
+   "en": "Cosmetics and skincare brand"
+  },
+  {
+   "id": "client.sectors.gym",
+   "ar": "نادي رياضي",
+   "en": "Gym and fitness club"
+  },
+  {
+   "id": "client.sectors.boutique-fitness",
+   "ar": "استوديو لياقة",
+   "en": "Boutique studio (pilates, yoga)"
+  },
+  {
+   "id": "client.sectors.martial-arts",
+   "ar": "فنون قتالية",
+   "en": "Martial arts and combat"
+  },
+  {
+   "id": "client.sectors.personal-training",
+   "ar": "تدريب شخصي",
+   "en": "Personal training and coaching"
+  },
+  {
+   "id": "client.sectors.sports-academy",
+   "ar": "أكاديمية رياضية",
+   "en": "Sports academy"
+  },
+  {
+   "id": "client.sectors.pizza",
+   "ar": "مطعم بيتزا",
+   "en": "Pizza restaurant"
+  },
+  {
+   "id": "client.sectors.burgers",
+   "ar": "مطعم برجر",
+   "en": "Burger restaurant"
+  },
+  {
+   "id": "client.sectors.shawarma",
+   "ar": "شاورما ومشويات",
+   "en": "Shawarma and grills"
+  },
+  {
+   "id": "client.sectors.fried-chicken",
+   "ar": "دجاج مقلي وساندويتش",
+   "en": "Fried chicken and sandwiches"
+  },
+  {
+   "id": "client.sectors.sushi",
+   "ar": "مطعم ياباني وسوشي",
+   "en": "Japanese and sushi"
+  },
+  {
+   "id": "client.sectors.emirati",
+   "ar": "المطبخ الإماراتي",
+   "en": "Emirati cuisine"
+  },
+  {
+   "id": "client.sectors.lebanese",
+   "ar": "مطعم لبناني وشامي",
+   "en": "Lebanese and Levantine"
+  },
+  {
+   "id": "client.sectors.chinese",
+   "ar": "مطعم صيني",
+   "en": "Chinese and dim sum"
+  },
+  {
+   "id": "client.sectors.thai-viet",
+   "ar": "مطعم تايلندي وفيتنامي",
+   "en": "Thai and Vietnamese"
+  },
+  {
+   "id": "client.sectors.mexican",
+   "ar": "مطعم مكسيكي",
+   "en": "Mexican and Latin"
+  },
+  {
+   "id": "client.sectors.turkish-persian",
+   "ar": "مطعم تركي وإيراني",
+   "en": "Turkish and Persian"
+  },
+  {
+   "id": "client.sectors.french-fine",
+   "ar": "مطبخ فرنسي وأوروبي",
+   "en": "French and European fine kitchen"
+  },
+  {
+   "id": "client.sectors.brunch",
+   "ar": "فطور وبرانش",
+   "en": "Breakfast and brunch"
+  },
+  {
+   "id": "client.sectors.specialty-coffee",
+   "ar": "قهوة مختصة",
+   "en": "Specialty coffee bar"
+  },
+  {
+   "id": "client.sectors.nightclub",
+   "ar": "ملهى ليلي",
+   "en": "Club and nightlife venue"
+  },
+  {
+   "id": "client.sectors.legal-corporate",
+   "ar": "محاماة: شركات وتجارة",
+   "en": "Law: corporate and commercial"
+  },
+  {
+   "id": "client.sectors.legal-family",
+   "ar": "محاماة: أحوال شخصية",
+   "en": "Law: family and personal status"
+  },
+  {
+   "id": "client.sectors.legal-criminal",
+   "ar": "محاماة: القضايا الجنائية والتقاضي",
+   "en": "Law: criminal and litigation"
+  },
+  {
+   "id": "client.sectors.legal-property",
+   "ar": "محاماة: عقارات وعمل",
+   "en": "Law: property and employment"
+  },
+  {
+   "id": "client.sectors.dental-ortho",
+   "ar": "تقويم الأسنان",
+   "en": "Dental: orthodontics and aligners"
+  },
+  {
+   "id": "client.sectors.dental-implants",
+   "ar": "زراعة وتجميل الأسنان",
+   "en": "Dental: implants and cosmetic"
+  },
+  {
+   "id": "client.sectors.dental-kids",
+   "ar": "أسنان الأطفال",
+   "en": "Dental: paediatric"
+  },
+  {
+   "id": "client.sectors.dermatology",
+   "ar": "الأمراض الجلدية",
+   "en": "Dermatology (medical skin)"
+  },
+  {
+   "id": "client.sectors.ent-cardio",
+   "ar": "طب الأنف والأذن والحنجرة (ENT) وأمراض القلب والباطنة",
+   "en": "ENT, cardiology and internal medicine"
+  },
+  {
+   "id": "client.sectors.service-centre-brand",
+   "ar": "مركز خدمة الوكيل",
+   "en": "Brand service centre"
+  },
+  {
+   "id": "client.sectors.rental-luxury-subscription",
+   "ar": "اشتراك سيارات",
+   "en": "Car subscription"
+  },
+  {
+   "id": "client.sectors.broker",
+   "ar": "وساطة عقارية",
+   "en": "Real estate brokerage"
+  },
+  {
+   "id": "client.sectors.developer",
+   "ar": "مطور عقاري",
+   "en": "Property developer"
+  },
+  {
+   "id": "client.sectors.holiday-homes",
+   "ar": "بيوت العطلات",
+   "en": "Holiday homes operator"
+  },
+  {
+   "id": "client.sectors.property-management",
+   "ar": "إدارة العقارات",
+   "en": "Property management"
+  },
+  {
+   "id": "client.sectors.interior-design",
+   "ar": "تصميم داخلي وتشطيب",
+   "en": "Interior design and fit-out"
+  },
+  {
+   "id": "client.sectors.cleaning",
+   "ar": "خدمات تنظيف",
+   "en": "Cleaning services"
+  },
+  {
+   "id": "client.sectors.maintenance",
+   "ar": "صيانة",
+   "en": "Maintenance and handyman"
+  },
+  {
+   "id": "client.sectors.ac-plumbing",
+   "ar": "تكييف (AC) وسباكة وكهرباء",
+   "en": "AC, plumbing and electrical"
+  },
+  {
+   "id": "client.sectors.pest",
+   "ar": "مكافحة حشرات",
+   "en": "Pest control"
+  },
+  {
+   "id": "client.sectors.landscaping",
+   "ar": "حدائق ومسابح",
+   "en": "Landscaping and pools"
+  },
+  {
+   "id": "client.sectors.moving",
+   "ar": "نقل وتخزين",
+   "en": "Moving and storage"
+  },
+  {
+   "id": "client.sectors.contracting",
+   "ar": "مقاولات",
+   "en": "Building contractor"
+  },
+  {
+   "id": "client.sectors.laundry",
+   "ar": "مغسلة",
+   "en": "Laundry and dry cleaning"
+  },
+  {
+   "id": "client.sectors.maids",
+   "ar": "مكتب عمالة منزلية",
+   "en": "Domestic helper agency"
+  },
+  {
+   "id": "client.sectors.dealer-new",
+   "ar": "وكيل سيارات",
+   "en": "New car dealer"
+  },
+  {
+   "id": "client.sectors.dealer-used",
+   "ar": "سيارات مستعملة",
+   "en": "Used car dealer"
+  },
+  {
+   "id": "client.sectors.rental",
+   "ar": "تأجير سيارات",
+   "en": "Car rental"
+  },
+  {
+   "id": "client.sectors.garage",
+   "ar": "ورشة سيارات",
+   "en": "Garage and servicing"
+  },
+  {
+   "id": "client.sectors.detailing",
+   "ar": "غسيل وتلميع سيارات",
+   "en": "Car wash and detailing"
+  },
+  {
+   "id": "client.sectors.spare-parts",
+   "ar": "قطع غيار وإطارات",
+   "en": "Spare parts and tyres"
+  },
+  {
+   "id": "client.sectors.bikes-boats",
+   "ar": "دراجات نارية وقوارب",
+   "en": "Motorbikes and marine"
+  },
+  {
+   "id": "client.sectors.fashion-women",
+   "ar": "أزياء نسائية وعبايات",
+   "en": "Fashion: women and modest wear"
+  },
+  {
+   "id": "client.sectors.fashion-men",
+   "ar": "أزياء رجالية وخياطة",
+   "en": "Fashion: men, kandura and tailoring"
+  },
+  {
+   "id": "client.sectors.fashion-kids",
+   "ar": "ملابس وألعاب أطفال",
+   "en": "Children's wear and toys"
+  },
+  {
+   "id": "client.sectors.jewellery",
+   "ar": "مجوهرات وساعات",
+   "en": "Jewellery and watches"
+  },
+  {
+   "id": "client.sectors.perfume",
+   "ar": "عطور وعود",
+   "en": "Perfumes and oud"
+  },
+  {
+   "id": "client.sectors.footwear-bags",
+   "ar": "أحذية وحقائب",
+   "en": "Footwear and bags"
+  },
+  {
+   "id": "client.sectors.furniture",
+   "ar": "أثاث وديكور",
+   "en": "Furniture and home decor"
+  },
+  {
+   "id": "client.sectors.electronics",
+   "ar": "إلكترونيات وهواتف",
+   "en": "Electronics and mobile phones"
+  },
+  {
+   "id": "client.sectors.supermarket",
+   "ar": "سوبرماركت وبقالة",
+   "en": "Supermarket and grocery"
+  },
+  {
+   "id": "client.sectors.specialty-food",
+   "ar": "متجر أغذية متخصصة",
+   "en": "Specialty food shop"
+  },
+  {
+   "id": "client.sectors.florist",
+   "ar": "زهور وهدايا",
+   "en": "Florist and gifts"
+  },
+  {
+   "id": "client.sectors.books-stationery",
+   "ar": "كتب وقرطاسية",
+   "en": "Books and stationery"
+  },
+  {
+   "id": "client.sectors.sports-goods",
+   "ar": "معدات رياضية",
+   "en": "Sports and outdoor goods"
+  },
+  {
+   "id": "client.sectors.pets",
+   "ar": "مستلزمات حيوانات",
+   "en": "Pet shop and supplies"
+  },
+  {
+   "id": "client.sectors.optical",
+   "ar": "نظارات",
+   "en": "Optical retail"
+  },
+  {
+   "id": "client.sectors.online-store",
+   "ar": "متجر إلكتروني",
+   "en": "Online-only store"
+  },
+  {
+   "id": "client.sectors.hardware",
+   "ar": "أدوات ومواد بناء",
+   "en": "Hardware and building materials"
+  },
+  {
+   "id": "client.sectors.art-craft",
+   "ar": "مستلزمات الفنون والحرف والتصوير",
+   "en": "Art, craft and photography supplies"
+  },
+  {
+   "id": "client.sectors.nursery",
+   "ar": "حضانة",
+   "en": "Nursery and early years"
+  },
+  {
+   "id": "client.sectors.school",
+   "ar": "مدرسة",
+   "en": "School"
+  },
+  {
+   "id": "client.sectors.tutoring",
+   "ar": "مركز تعليمي",
+   "en": "Tutoring and learning centre"
+  },
+  {
+   "id": "client.sectors.language",
+   "ar": "معهد لغات",
+   "en": "Language institute"
+  },
+  {
+   "id": "client.sectors.training",
+   "ar": "معهد تدريب",
+   "en": "Professional training institute"
+  },
+  {
+   "id": "client.sectors.university",
+   "ar": "جامعة وكلية",
+   "en": "College and university"
+  },
+  {
+   "id": "client.sectors.arts-classes",
+   "ar": "فنون وموسيقى",
+   "en": "Music, art and dance classes"
+  },
+  {
+   "id": "client.sectors.driving",
+   "ar": "مدرسة قيادة",
+   "en": "Driving school"
+  },
+  {
+   "id": "client.sectors.law",
+   "ar": "مكتب محاماة",
+   "en": "Law firm and legal consultancy"
+  },
+  {
+   "id": "client.sectors.audit-tax",
+   "ar": "تدقيق ومحاسبة وضرائب",
+   "en": "Audit, accounting and tax"
+  },
+  {
+   "id": "client.sectors.consultancy",
+   "ar": "استشارات إدارية",
+   "en": "Management consultancy"
+  },
+  {
+   "id": "client.sectors.business-setup",
+   "ar": "تأسيس الشركات وخدمات PRO",
+   "en": "Business set-up and PRO"
+  },
+  {
+   "id": "client.sectors.marketing-agency",
+   "ar": "وكالة تسويق",
+   "en": "Marketing and creative agency"
+  },
+  {
+   "id": "client.sectors.recruitment",
+   "ar": "توظيف",
+   "en": "Recruitment and staffing"
+  },
+  {
+   "id": "client.sectors.architecture",
+   "ar": "هندسة ومعمار",
+   "en": "Architecture and engineering"
+  },
+  {
+   "id": "client.sectors.insurance",
+   "ar": "وساطة تأمين",
+   "en": "Insurance broker or agency"
+  },
+  {
+   "id": "client.sectors.exchange",
+   "ar": "صرافة وتحويلات",
+   "en": "Money exchange and remittance"
+  },
+  {
+   "id": "client.sectors.wealth",
+   "ar": "إدارة ثروات",
+   "en": "Wealth, brokerage and funds"
+  },
+  {
+   "id": "client.sectors.hotel",
+   "ar": "فندق",
+   "en": "Hotel"
+  },
+  {
+   "id": "client.sectors.resort",
+   "ar": "منتجع",
+   "en": "Resort and beach club"
+  },
+  {
+   "id": "client.sectors.hotel-apartments",
+   "ar": "شقق فندقية",
+   "en": "Hotel apartments"
+  },
+  {
+   "id": "client.sectors.tour-operator",
+   "ar": "سياحة وسفر",
+   "en": "Tour operator and travel agency"
+  },
+  {
+   "id": "client.sectors.desert-marine",
+   "ar": "رحلات وأنشطة",
+   "en": "Desert, marine and activity tours"
+  },
+  {
+   "id": "client.sectors.wedding-venue",
+   "ar": "قاعة أفراح وفعاليات",
+   "en": "Wedding and event venue"
+  },
+  {
+   "id": "client.sectors.event-organiser",
+   "ar": "تنظيم فعاليات",
+   "en": "Event organiser and management"
+  },
+  {
+   "id": "client.sectors.photo-video",
+   "ar": "تصوير وإنتاج",
+   "en": "Photography and video production"
+  },
+  {
+   "id": "client.sectors.entertainment",
+   "ar": "ترفيه ومعالم",
+   "en": "Entertainment and attractions"
+  },
+  {
+   "id": "client.sectors.software",
+   "ar": "برمجيات وتطبيقات",
+   "en": "Software and app studio"
+  },
+  {
+   "id": "client.sectors.it-support",
+   "ar": "دعم تقنية المعلومات (IT) والخدمات المُدارة",
+   "en": "IT support and managed services"
+  },
+  {
+   "id": "client.sectors.telecom-iot",
+   "ar": "اتصالات وأنظمة ذكية",
+   "en": "Telecom, security and smart systems"
+  },
+  {
+   "id": "client.sectors.courier",
+   "ar": "توصيل وشحن",
+   "en": "Courier and delivery"
+  },
+  {
+   "id": "client.sectors.freight",
+   "ar": "شحن ونقل بضائع",
+   "en": "Freight and shipping"
+  },
+  {
+   "id": "client.sectors.warehousing",
+   "ar": "مستودعات",
+   "en": "Warehousing and fulfilment"
+  },
+  {
+   "id": "client.sectors.printing",
+   "ar": "طباعة ولوحات",
+   "en": "Printing and signage"
+  },
+  {
+   "id": "client.sectors.manufacturing",
+   "ar": "تصنيع وتجارة",
+   "en": "Light manufacturing and trading"
+  },
+  {
+   "id": "client.sectors.religious-charity",
+   "ar": "جمعيات خيرية ومجتمعية",
+   "en": "Charity and community"
+  },
+  {
+   "id": "client.sectors.childcare-services",
+   "ar": "خدمات عائلية",
+   "en": "Family and kids services"
+  }
+ ],
+ "date": "2026-12-21",
+ "tools": [
+  {
+   "tool": "hunspell",
+   "version": "Hunspell 1.7.2, ar_AE dictionary 7aeb03467039",
+   "ran": true,
+   "findings": 11
+  },
+  {
+   "tool": "languagetool",
+   "version": "LanguageTool 6.6",
+   "ran": true,
+   "findings": 18
+  },
+  {
+   "tool": "camel",
+   "version": [
+    "camel-tools 1.6.0; morphology-db-msa-r13 0.4.0, ",
+    "disambig-mle-calima-msa-r13 0.2.5, ",
+    "dialectid-model26 1.1.2"
+   ],
+   "ran": true,
+   "findings": 22
+  }
+ ],
+ "findings": [
+  {
+   "tool": "hunspell",
+   "line": "client.sectors.restaurant-steak",
+   "excerpt": "وستيك",
+   "message": "spelling: not in the Arabic spelling dictionary",
+   "fix": "وتسيك",
+   "clearedBecause": "ستيك (steak): UAE menu spelling, loanword"
+  },
+  {
+   "tool": "hunspell",
+   "line": "client.sectors.juice",
+   "excerpt": "عصائر",
+   "message": "spelling: not in the Arabic spelling dictionary",
+   "fix": "غضائر",
+   "clearedBecause": "عصائر: plural of عصير (juice); dictionary lacks it"
+  },
+  {
+   "tool": "hunspell",
+   "line": "client.sectors.bar-lounge",
+   "excerpt": "ولاونج",
+   "message": "spelling: not in the Arabic spelling dictionary",
+   "fix": "ولنواج",
+   "clearedBecause": "لاونج (lounge): UAE spelling, loanword"
+  },
+  {
+   "tool": "hunspell",
+   "line": "client.sectors.pizza",
+   "excerpt": "بيتزا",
+   "message": "spelling: not in the Arabic spelling dictionary",
+   "fix": "يبتزا",
+   "clearedBecause": "بيتزا (pizza): UAE menu spelling, loanword"
+  },
+  {
+   "tool": "hunspell",
+   "line": "client.sectors.burgers",
+   "excerpt": "برجر",
+   "message": "spelling: not in the Arabic spelling dictionary",
+   "fix": "بزخر",
+   "clearedBecause": "برجر (burger): UAE menu spelling, loanword"
+  },
+  {
+   "tool": "hunspell",
+   "line": "client.sectors.shawarma",
+   "excerpt": "شاورما",
+   "message": "spelling: not in the Arabic spelling dictionary",
+   "fix": "واشرما",
+   "clearedBecause": "شاورما (shawarma): UAE spelling of the dish"
+  },
+  {
+   "tool": "hunspell",
+   "line": "client.sectors.sushi",
+   "excerpt": "وسوشي",
+   "message": "spelling: not in the Arabic spelling dictionary",
+   "fix": "وشوسي",
+   "clearedBecause": "سوشي (sushi): UAE menu spelling, loanword"
+  },
+  {
+   "tool": "hunspell",
+   "line": "client.sectors.brunch",
+   "excerpt": "وبرانش",
+   "message": "spelling: not in the Arabic spelling dictionary",
+   "fix": "وبرشنا",
+   "clearedBecause": "برانش (brunch): UAE spelling, loanword"
+  },
+  {
+   "tool": "hunspell",
+   "line": "client.sectors.holiday-homes",
+   "excerpt": "العطلات",
+   "message": "spelling: not in the Arabic spelling dictionary",
+   "fix": "الهطلات",
+   "clearedBecause": [
+    "العطلات: plural of عطلة (holiday); dictionary lacks ",
+    "it"
+   ]
+  },
+  {
+   "tool": "hunspell",
+   "line": "client.sectors.ac-plumbing",
+   "excerpt": "وسباكة",
+   "message": "spelling: not in the Arabic spelling dictionary",
+   "fix": "وبساكة",
+   "clearedBecause": "سباكة (plumbing): correct word; dictionary lacks it"
+  },
+  {
+   "tool": "hunspell",
+   "line": "client.sectors.supermarket",
+   "excerpt": "سوبرماركت",
+   "message": "spelling: not in the Arabic spelling dictionary",
+   "fix": "سوبرمان",
+   "clearedBecause": "سوبرماركت (supermarket): UAE spelling, loanword"
+  },
+  {
+   "tool": "languagetool",
+   "line": "client.sectors.restaurant-steak",
+   "excerpt": "وستيك",
+   "message": "HUNSPELL_RULE_AR: وُجد خطأ إملائي محتمل",
+   "fix": "وتسيك",
+   "clearedBecause": "ستيك (steak): UAE menu spelling, loanword"
+  },
+  {
+   "tool": "languagetool",
+   "line": "client.sectors.ice-cream",
+   "excerpt": "آيس كريم",
+   "message": [
+    "syntax_0002_as_ka_1: استخدام الكاف للصفة استخدام ",
+    "أجنبي أدخله المترجمون، إذ يستعملون \"as\" بمعنى ",
+    "الكاف، فالأَوْلَى النصب على الحالية مثل \" أعمل ",
+    "مديرًا \" أو على الاختصاص في: \"نحن المسلمين\". \"آيس ",
+    "ريم\" \"آيس بصفة ريم\""
+   ],
+   "fix": "آيس ريم",
+   "clearedBecause": [
+    "آيس كريم (ice cream): loanword; كـ is part of the ",
+    "word"
+   ]
+  },
+  {
+   "tool": "languagetool",
+   "line": "client.sectors.juice",
+   "excerpt": "عصائر",
+   "message": "HUNSPELL_RULE_AR: وُجد خطأ إملائي محتمل",
+   "fix": "غضائر",
+   "clearedBecause": "عصائر: plural of عصير (juice); dictionary lacks it"
+  },
+  {
+   "tool": "languagetool",
+   "line": "client.sectors.bar-lounge",
+   "excerpt": "ولاونج",
+   "message": "HUNSPELL_RULE_AR: وُجد خطأ إملائي محتمل",
+   "fix": "ولنواج",
+   "clearedBecause": "لاونج (lounge): UAE spelling, loanword"
+  },
+  {
+   "tool": "languagetool",
+   "line": "client.sectors.salon-women",
+   "excerpt": "صالون",
+   "message": "AR_SIMPLE_REPLACE: قل \"بهو\" أو \"ضيافة\"",
+   "fix": "بهو",
+   "clearedBecause": "صالون (salon): the word in use; بهو is wrong here"
+  },
+  {
+   "tool": "languagetool",
+   "line": "client.sectors.nails-lashes",
+   "excerpt": "أظافر",
+   "message": "AR_SIMPLE_REPLACE: قل \"أظفار\"",
+   "fix": "أظفار",
+   "clearedBecause": "أظافر: plural of ظفر; both plurals are correct"
+  },
+  {
+   "tool": "languagetool",
+   "line": "client.sectors.boutique-fitness",
+   "excerpt": "استوديو",
+   "message": [
+    "AR_DARJA_REPLACE: الكلمة عامية أو أجنبية يفضل أن ",
+    "يقال \"مَرْسَمْ\""
+   ],
+   "fix": "مَرْسَمْ",
+   "clearedBecause": [
+    "استوديو (studio): standard UAE spelling for a ",
+    "fitness studio"
+   ]
+  },
+  {
+   "tool": "languagetool",
+   "line": "client.sectors.pizza",
+   "excerpt": "بيتزا",
+   "message": "HUNSPELL_RULE_AR: وُجد خطأ إملائي محتمل",
+   "fix": "يبتزا",
+   "clearedBecause": "بيتزا (pizza): UAE menu spelling, loanword"
+  },
+  {
+   "tool": "languagetool",
+   "line": "client.sectors.burgers",
+   "excerpt": "برجر",
+   "message": "HUNSPELL_RULE_AR: وُجد خطأ إملائي محتمل",
+   "fix": "بزخر",
+   "clearedBecause": "برجر (burger): UAE menu spelling, loanword"
+  },
+  {
+   "tool": "languagetool",
+   "line": "client.sectors.shawarma",
+   "excerpt": "شاورما",
+   "message": "HUNSPELL_RULE_AR: وُجد خطأ إملائي محتمل",
+   "fix": "واشرما",
+   "clearedBecause": "شاورما (shawarma): UAE spelling of the dish"
+  },
+  {
+   "tool": "languagetool",
+   "line": "client.sectors.sushi",
+   "excerpt": "وسوشي",
+   "message": "HUNSPELL_RULE_AR: وُجد خطأ إملائي محتمل",
+   "fix": "وشوسي",
+   "clearedBecause": "سوشي (sushi): UAE menu spelling, loanword"
+  },
+  {
+   "tool": "languagetool",
+   "line": "client.sectors.lebanese",
+   "excerpt": "مطعم لبناني وشامي",
+   "message": [
+    "syntax_125_mobtadaa_nakira_4: لا يجوز الابتداء ",
+    "بنكرة، فيتقدم الخبر شبه الجملة مثلا \"كتاب ببيت ",
+    "العالم\" تصبح \"ببيت العالم كتاب\" : \"لبناني وشامي ",
+    "مطعم\""
+   ],
+   "fix": "لبناني وشامي مطعم",
+   "clearedBecause": "short sector name, not a clause"
+  },
+  {
+   "tool": "languagetool",
+   "line": "client.sectors.brunch",
+   "excerpt": "وبرانش",
+   "message": "HUNSPELL_RULE_AR: وُجد خطأ إملائي محتمل",
+   "fix": "وبرشنا",
+   "clearedBecause": "برانش (brunch): UAE spelling, loanword"
+  },
+  {
+   "tool": "languagetool",
+   "line": "client.sectors.holiday-homes",
+   "excerpt": "العطلات",
+   "message": "HUNSPELL_RULE_AR: وُجد خطأ إملائي محتمل",
+   "fix": "الهطلات",
+   "clearedBecause": [
+    "العطلات: plural of عطلة (holiday); dictionary lacks ",
+    "it"
+   ]
+  },
+  {
+   "tool": "languagetool",
+   "line": "client.sectors.ac-plumbing",
+   "excerpt": "وسباكة",
+   "message": "HUNSPELL_RULE_AR: وُجد خطأ إملائي محتمل",
+   "fix": "وبساكة",
+   "clearedBecause": "سباكة (plumbing): correct word; dictionary lacks it"
+  },
+  {
+   "tool": "languagetool",
+   "line": "client.sectors.jewellery",
+   "excerpt": "مجوهرات",
+   "message": "AR_SIMPLE_REPLACE: جواهر جمع \"جوهر\"",
+   "fix": "جواهر",
+   "clearedBecause": [
+    "مجوهرات (jewellery): the word in use; جواهر is raw ",
+    "gems"
+   ]
+  },
+  {
+   "tool": "languagetool",
+   "line": "client.sectors.supermarket",
+   "excerpt": "سوبرماركت",
+   "message": "HUNSPELL_RULE_AR: وُجد خطأ إملائي محتمل",
+   "fix": "سوبرمان",
+   "clearedBecause": "سوبرماركت (supermarket): UAE spelling, loanword"
+  },
+  {
+   "tool": "languagetool",
+   "line": "client.sectors.sports-goods",
+   "excerpt": "معدات",
+   "message": [
+    "AR_HOMOPHONES_REPLACE: المُعِدّات بالكسر اسم فاعل، ",
+    "والمُعَدّات اسم مفعول"
+   ],
+   "fix": "مُعِدَّات",
+   "clearedBecause": "معدات رياضية (sports gear): passive reading meant"
+  },
+  {
+   "tool": "camel",
+   "line": "client.sectors.ice-cream",
+   "excerpt": "آيس",
+   "message": "spelling: the lexicon writes this word as أيس",
+   "fix": "أيس",
+   "clearedBecause": "آيس كريم (ice cream): common UAE spelling"
+  },
+  {
+   "tool": "camel",
+   "line": "client.sectors.juice",
+   "excerpt": "عصائر",
+   "message": "unknown to the lexicon of Modern Standard Arabic",
+   "clearedBecause": "عصائر: plural of عصير (juice); lexicon gap"
+  },
+  {
+   "tool": "camel",
+   "line": "client.sectors.bar-lounge",
+   "excerpt": "ولاونج",
+   "message": "unknown to the lexicon of Modern Standard Arabic",
+   "clearedBecause": "لاونج (lounge): UAE spelling, loanword"
+  },
+  {
+   "tool": "camel",
+   "line": "client.sectors.home-care",
+   "excerpt": "رعاية منزلية",
+   "message": [
+    "dialect: reads as Levant Arabic, not Gulf or Modern ",
+    "Standard Arabic"
+   ],
+   "clearedBecause": "short sector name; read as dialect"
+  },
+  {
+   "tool": "camel",
+   "line": "client.sectors.barber",
+   "excerpt": "حلاق رجالي",
+   "message": [
+    "dialect: reads as Levant Arabic, not Gulf or Modern ",
+    "Standard Arabic"
+   ],
+   "clearedBecause": "short sector name; read as dialect"
+  },
+  {
+   "tool": "camel",
+   "line": "client.sectors.spa",
+   "excerpt": "ومساج",
+   "message": "unknown to the lexicon of Modern Standard Arabic",
+   "clearedBecause": "مساج (massage): UAE spelling, loanword"
+  },
+  {
+   "tool": "camel",
+   "line": "client.sectors.boutique-fitness",
+   "excerpt": "استوديو",
+   "message": "spelling: the lexicon writes this word as إستوديو",
+   "fix": "إستوديو",
+   "clearedBecause": [
+    "استوديو (studio): standard UAE spelling for a ",
+    "fitness studio"
+   ]
+  },
+  {
+   "tool": "camel",
+   "line": "client.sectors.burgers",
+   "excerpt": "برجر",
+   "message": "unknown to the lexicon of Modern Standard Arabic",
+   "clearedBecause": "برجر (burger): UAE menu spelling, loanword"
+  },
+  {
+   "tool": "camel",
+   "line": "client.sectors.sushi",
+   "excerpt": "وسوشي",
+   "message": "unknown to the lexicon of Modern Standard Arabic",
+   "clearedBecause": "سوشي (sushi): UAE menu spelling, loanword"
+  },
+  {
+   "tool": "camel",
+   "line": "client.sectors.emirati",
+   "excerpt": "المطبخ الإماراتي",
+   "message": [
+    "dialect: reads as Levant Arabic, not Gulf or Modern ",
+    "Standard Arabic"
+   ],
+   "clearedBecause": "short sector name; read as dialect"
+  },
+  {
+   "tool": "camel",
+   "line": "client.sectors.turkish-persian",
+   "excerpt": "مطعم تركي وإيراني",
+   "message": [
+    "dialect: reads as Levant Arabic, not Gulf or Modern ",
+    "Standard Arabic"
+   ],
+   "clearedBecause": "short sector name; read as dialect"
+  },
+  {
+   "tool": "camel",
+   "line": "client.sectors.brunch",
+   "excerpt": "وبرانش",
+   "message": "unknown to the lexicon of Modern Standard Arabic",
+   "clearedBecause": "برانش (brunch): UAE spelling, loanword"
+  },
+  {
+   "tool": "camel",
+   "line": "client.sectors.nightclub",
+   "excerpt": "ملهى ليلي",
+   "message": [
+    "dialect: reads as Levant Arabic, not Gulf or Modern ",
+    "Standard Arabic"
+   ],
+   "clearedBecause": "short sector name; read as dialect"
+  },
+  {
+   "tool": "camel",
+   "line": "client.sectors.ent-cardio",
+   "excerpt": "والحنجرة",
+   "message": "unknown to the lexicon of Modern Standard Arabic",
+   "clearedBecause": "الحنجرة (the larynx): correct word; lexicon gap"
+  },
+  {
+   "tool": "camel",
+   "line": "client.sectors.maids",
+   "excerpt": "مكتب عمالة منزلية",
+   "message": [
+    "dialect: reads as Levant Arabic, not Gulf or Modern ",
+    "Standard Arabic"
+   ],
+   "clearedBecause": "short sector name; read as dialect"
+  },
+  {
+   "tool": "camel",
+   "line": "client.sectors.spare-parts",
+   "excerpt": "قطع غيار وإطارات",
+   "message": [
+    "dialect: reads as Nile Basin Arabic, not Gulf or ",
+    "Modern Standard Arabic"
+   ],
+   "clearedBecause": "short sector name; read as dialect"
+  },
+  {
+   "tool": "camel",
+   "line": "client.sectors.fashion-kids",
+   "excerpt": "ملابس وألعاب أطفال",
+   "message": [
+    "dialect: reads as Levant Arabic, not Gulf or Modern ",
+    "Standard Arabic"
+   ],
+   "clearedBecause": "short sector name; read as dialect"
+  },
+  {
+   "tool": "camel",
+   "line": "client.sectors.supermarket",
+   "excerpt": "سوبرماركت",
+   "message": "unknown to the lexicon of Modern Standard Arabic",
+   "clearedBecause": "سوبرماركت (supermarket): UAE spelling, loanword"
+  },
+  {
+   "tool": "camel",
+   "line": "client.sectors.pets",
+   "excerpt": "مستلزمات حيوانات",
+   "message": [
+    "dialect: reads as Maghreb Arabic, not Gulf or ",
+    "Modern Standard Arabic"
+   ],
+   "clearedBecause": "short sector name; read as dialect"
+  },
+  {
+   "tool": "camel",
+   "line": "client.sectors.hardware",
+   "excerpt": "أدوات ومواد بناء",
+   "message": [
+    "dialect: reads as Levant Arabic, not Gulf or Modern ",
+    "Standard Arabic"
+   ],
+   "clearedBecause": "short sector name; read as dialect"
+  },
+  {
+   "tool": "camel",
+   "line": "client.sectors.exchange",
+   "excerpt": "صرافة وتحويلات",
+   "message": [
+    "dialect: reads as Levant Arabic, not Gulf or Modern ",
+    "Standard Arabic"
+   ],
+   "clearedBecause": "short sector name; read as dialect"
+  },
+  {
+   "tool": "camel",
+   "line": "client.sectors.desert-marine",
+   "excerpt": "رحلات وأنشطة",
+   "message": [
+    "dialect: reads as Levant Arabic, not Gulf or Modern ",
+    "Standard Arabic"
+   ],
+   "clearedBecause": "short sector name; read as dialect"
+  }
+ ]
+}
