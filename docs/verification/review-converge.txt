@@ -1,0 +1,39 @@
+Review of converge (claude/w-converge-apply), read cold.
+
+BUGS (test: tools/review-converge.test.mjs; each failed before the fix)
+1. tools/lib/make-host.mjs: MAKE_TEST_UNCHECKED=1 left in a shell
+   turned the clean-check rule off in a real run. Now only a test run
+   (NODE_TEST_CONTEXT set by node --test) may lift it: checkFirstOf.
+2. tools/lib/visual-flow-make.mjs runOne: makers of made documents
+   (client-brief, assessment-website, any other) never saw their gates
+   (produced, brief-counts) and, where WORDS has no "Submit it", were
+   not told to check first, yet the host refuses an unchecked
+   for-review. Gates now printed into the shared material (not the
+   2000-char task text, which cuts the reviewers' words), check-first
+   rule added to the task: docTodo, gated.
+3. tools/lib/gate-rules.mjs HEAD.maker told every maker to use
+   artifact_patch; it is on submit steps only. Now conditional.
+4. tools/lib/make-concept-reviews.mjs changedPaths saw only
+   landingConcepts: a changed field elsewhere was hidden from a
+   review told to "raise nothing new on a field that did not change".
+
+CHECKED, NO BUG
+- artifact_check and artifact_submit share marketingSubmitFaults; the
+  one difference is the unchecked fault (checking flag). Host gates
+  run only in check; submit is bound to them by the document hash.
+- artifact_patch works on an in-run copy (structuredClone) of the
+  draft kept for the run; it writes no stored version, no other
+  artifact, refuses other client/artifact, proto keys, missing parents.
+- for-review without clean check: refused for any as=for-review when
+  stepGates is set (also via artifact_patch then submit).
+NON-BUG NOTES
+- artifact_patch is not limited to the fields a review named: any
+  path of the draft (a whole submit can change any too; no gate lost).
+- Host does not enforce the revise-only scoping; the runner subset does.
+
+RUNS
+node --test: converge, review-converge, review-scope, make-concept,
+make-counted-gate, visual-flow-make-am6/-facts, make-concept-review,
+-wire, -budget, -council-rule, own-site-owner-director, build-agents:
+140 pass, 0 fail (before: 3 fail only after my first draft of fix 2,
+fixed). Marketing vitest and tsc: no ts file touched. check-lines ok.

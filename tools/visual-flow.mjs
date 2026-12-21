@@ -119,6 +119,7 @@ import { init } from './lib/visual-flow-init.mjs';
 import { reintake } from './lib/visual-flow-reintake.mjs';
 import { amendCommand } from './lib/visual-flow-amend.mjs';
 import { materialCommand } from './lib/visual-flow-material.mjs';
+import { legalCommand } from './lib/visual-flow-legal.mjs';
 import { clientCommand } from './lib/client-flow-commands.mjs';
 import { holdProblems } from './lib/order-holds.mjs';
 import { payHolds } from './lib/pay-first.mjs';
@@ -249,6 +250,19 @@ export function needsOf(step, order) {
     producer: made?.producer };
 }
 
+/** The order with a record that passed its gates filed on it. */
+export function filed(order, rec, doc) {
+  order.records.push(rec);
+  if (rec.kind === 'sign-off') order.signed.push(rec.artifact);
+  if (rec.artifact !== 'website-concept-pictures') return order;
+  if (doc) {
+    order.pictures = doc.body?.pictures?.length ?? 0;
+    order.shortlist = shortlistOf(doc.body);
+  }
+  // the card pick is the pick among these pictures (4yg)
+  return withCardPick(order);
+}
+
 function step(file, recFile, opts) {
   const order = read(file);
   const rec = read(recFile);
@@ -269,15 +283,7 @@ function step(file, recFile, opts) {
     process.exitCode = 1;
     return;
   }
-  order.records.push(rec);
-  if (rec.artifact === 'website-concept-pictures' && doc) {
-    order.pictures = doc.body?.pictures?.length ?? 0;
-    order.shortlist = shortlistOf(doc.body);
-  }
-  if (rec.kind === 'sign-off') order.signed.push(rec.artifact);
-  // the card pick is the pick among these pictures (4yg)
-  write(file, rec.artifact === 'website-concept-pictures'
-    ? withCardPick(order) : order);
+  write(file, filed(order, rec, doc));
   console.log(`RECORDED ${rec.artifact} ${rec.kind} by ${rec.role}`);
 }
 
@@ -340,7 +346,8 @@ export async function main(argv) {
   const makeRecord = ['step', 'build'].includes(cmd)
     && read(rec).kind === 'make';
   if (!makeRecord && !['init', 'paid', 'next', 'reintake', 'make',
-    'signoff', 'amend', 'material', 'spend', 'stand-in', 'approve', 'cards',
+    'signoff', 'amend', 'material', 'legal', 'spend', 'stand-in', 'approve',
+    'cards',
     'cards-preview', 'cards-expand', 'owner-answer', 'owner-pick', 'pick',
     'motion', ...CLIENT_TALK]
     .includes(cmd)) {
@@ -362,7 +369,7 @@ export async function main(argv) {
   }
   const opts = {};
   const args = ['init', 'paid', 'next', 'reintake', 'council', 'cards',
-    'cards-preview', 'cards-expand', 'amend', 'material', 'spend',
+    'cards-preview', 'cards-expand', 'amend', 'material', 'legal', 'spend',
     'stand-in', ...CLIENT_TALK,
     ...NO_FILE]
     .includes(cmd) ? [rec, ...rest] : rest;
@@ -392,6 +399,7 @@ export async function main(argv) {
   else if (cmd === 'material') {
     await materialCommand(file, opts, { read, write });
   }
+  else if (cmd === 'legal') await legalCommand(file, opts, { read, write });
   else if (cmd === 'spend') await spendCommand(file, opts, { read, write });
   else if (cmd === 'stand-in') {
     await standInCommand(file, opts, { read, write });

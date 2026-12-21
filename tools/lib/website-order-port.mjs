@@ -3,6 +3,7 @@
 // from `nextStep` and the order file; a step is run by calling the
 // flow's `main` in this process (no shell, no copy of its logic). Paid
 // steps ask the order's spend rule. `dry: true` runs nothing at all.
+import { SITE_APPROVAL, siteApproval } from './site-approval.mjs';
 import fs from 'node:fs';
 import path from 'node:path';
 import { stateOf } from './website-state.mjs';
@@ -35,25 +36,48 @@ const PRE = {
   'website-build': missing,
 };
 
+/** What the client's page needs when documents wait for approval: one
+ * step for all that wait, never one each. */
+function approvalNeed(order) {
+  const { due, blocked } = siteApproval(order);
+  if (due.length === 0) return [];
+  const names = due.map((d) => `${d.artifact} v${d.version}`).join(', ');
+  if (blocked.length > 0) {
+    return [`the one approval opens when ${blocked.join(', ')} also wait; `
+      + `now waiting: ${names}`];
+  }
+  return [`one client approval is due: show ${names} on the client's page `
+    + 'with one Approve and typed word, which runs '
+    + `\`signoff <order> ${SITE_APPROVAL} --typed <word> `
+    + `--versions ${due.map((d) => `${d.artifact}=${d.version}`)
+      .join(',')}\``];
+}
+
 /** Makes each missing product once, by the flow's own `make`. A wait
  * (held review, client approval) stops the step cleanly; the others are
- * still made where their needs stand. */
-async function makePre(flow, file, step, jobNumber) {
-  const stops = [];
+ * still made where their needs stand, and a product that needs a waiting
+ * one waits with it. */
+export async function makePre(flow, file, step, jobNumber) {
+  const waiting = [];
+  const failed = [];
   for (const pre of PRE[step]?.(readJson(file)) ?? []) {
     process.exitCode = 0;
     await flow.main(['make', file, pre, '--job-number', jobNumber]);
-    const wait = readJson(file).waits?.[pre];
-    if (wait) stops.push({ code: 'not-connected', message:
-      `${pre}: ${wait}` });
-    else if (process.exitCode) stops.push({ code: 'failed',
-      message: `${pre} was refused by the flow` });
+    const order = readJson(file);
+    const wait = order.waits?.[pre]
+      ?? (order.awaiting?.some((a) => a.artifact === pre)
+        ? "waits for the client's approval on their page" : null);
+    if (wait) waiting.push(`${pre}: ${wait}`);
+    else if (process.exitCode) failed.push(`${pre} was refused by the flow`);
   }
   process.exitCode = 0;
-  if (stops.length === 0) return null;
-  const failed = stops.find((s) => s.code === 'failed');
-  return { ok: false, code: failed ? 'failed' : 'not-connected',
-    message: stops.map((s) => s.message).join(' | ') };
+  if (waiting.length > 0) {
+    return { ok: false, code: 'not-connected',
+      message: [...waiting, ...approvalNeed(readJson(file)),
+        ...failed].join(' | ') };
+  }
+  return failed.length === 0 ? null
+    : { ok: false, code: 'failed', message: failed.join(' | ') };
 }
 
 const ARGV = {

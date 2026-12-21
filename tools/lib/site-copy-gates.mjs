@@ -13,10 +13,24 @@ const RULES = [
   ['a country other than the UAE', new RegExp('\\b(?:Saudi|KSA|Qatar'
     + '|Oman|Kuwait|Bahrain|Egypt|Jordan|GCC|MENA|Middle East)\\b', 'i')],
   ['a testimonial', /\btestimonial|\b(?:clients?|customers?) (?:say|said)/i],
+  // the same rules in Arabic (MSA)
+  ['a price', new RegExp('\\d\\s*(?:درهم|دراهم)|(?:درهم|AED)\\s*\\d'
+    + '|سعر|أسعار')],
+  ['a later product', /قريبًا|قريباً|قريبا(?![\u0621-\u064A])/],
+  ['a compliance claim', new RegExp('امتثال|ممتثل|معتمد(?:ة|ون|ين)? من'
+    + '|شهادة (?:اعتماد|الأيزو|ISO)|حاصل(?:ة|ون)? على (?:شهادة|اعتماد)'
+    + '|(?:الجهات|الهيئة) التنظيمية|متوافق(?:ة)? مع (?:اللوائح|القوانين'
+    + '|الأنظمة)')],
+  ['a country other than the UAE', new RegExp('(?<![\\u0621-\\u064A])'
+    + '[وبل]?(?:السعودية|قطر|الكويت|البحرين|مصر|الأردن|الشرق الأوسط'
+    + '|دول الخليج)(?![\\u0621-\\u064A])')],
 ];
 const AI = /\bAI\b|artificial intelligence|الذكاء الاصطناعي/gi;
 
-const numbers = (t) => String(t).match(/\d+(?:[.,]\d+)*/g) ?? [];
+/** Arabic-Indic and Persian digits read as the western ones. */
+const western = (t) => String(t).replace(/[\u0660-\u0669\u06F0-\u06F9]/g,
+  (d) => String(d.charCodeAt(0) % 16));
+const numbers = (t) => western(t).match(/\d+(?:[.,]\d+)*/g) ?? [];
 
 /** `parts`: { field: text }. `facts`: the fact sheet. */
 export function copyFaults(parts, facts) {
@@ -24,7 +38,7 @@ export function copyFaults(parts, facts) {
   const out = [];
   let ai = 0;
   for (const [field, raw] of Object.entries(parts)) {
-    const text = String(raw ?? '').replace(facts.licence || '\u0000', '');
+    const text = western(raw ?? '').replace(facts.licence || '\u0000', '');
     for (const [what, re] of RULES) {
       const m = re.exec(text);
       if (m) out.push({ field, fault: `${what} ("${m[0]}")` });

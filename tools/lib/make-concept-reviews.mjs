@@ -74,6 +74,14 @@ export function changedPaths(before, after) {
   const was = byId(before);
   const now = byId(after);
   const out = [];
+  // a field outside the concepts that changed is as much the review's
+  const rest = (b) => leaves(Object.fromEntries(Object.entries(b ?? {})
+    .filter(([k]) => k !== 'landingConcepts')), '', new Map());
+  const ra = rest(before);
+  const rb = rest(after);
+  for (const k of new Set([...ra.keys(), ...rb.keys()])) {
+    if (ra.get(k) !== rb.get(k)) out.push(k);
+  }
   for (const id of new Set([...was.keys(), ...now.keys()])) {
     if (!was.has(id) || !now.has(id)) {
       out.push(`landingConcepts.${id}`);

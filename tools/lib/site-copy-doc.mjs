@@ -3,39 +3,56 @@
 // one fact sheet, so they agree; each answer is checked and kept.
 import { envelopeOf, fit, openItem, today } from './site-doc-frame.mjs';
 import { LEGAL, slugOf } from './site-facts.mjs';
-import { copyFaults } from './site-copy-gates.mjs';
+import {
+  arabicItem, englishOnly, legalItem, legalRow, missingLegal,
+} from './site-legal.mjs';
+import { copyFaults, faultLines } from './site-copy-gates.mjs';
+import { gateOnce, splitPage } from './site-gate-lines.mjs';
+import { SHAPE, sectionsOf, shapeFaults } from './site-copy-shape.mjs';
 import { seatRepaired } from './site-seat.mjs';
+import { headlineAr } from './site-sheet-doc.mjs';
 
 const ROLE = 'copywriter';
 const RULES = 'Write website copy for a UAE business. Use only the facts '
   + 'given: invent no figure, client or quote. Name only live products, '
-  + 'never "coming soon". No price. Never call a product CRM or ERP: '
-  + 'each is an all-in-one system for its sector. "smart" may lead; AI '
+  + 'never "coming soon". No price. Never write CRM or ERP. '
+  + '"smart" may lead; AI '
   + 'at most once in a page and never in a heading. No compliance or '
-  + 'certification claim. UAE only. Answer one JSON object, nothing else.';
+  + 'certification claim. UAE only. Write a product name exactly as '
+  + 'listed under `live`, never a shorter form of it. '
+  + 'Answer one JSON object, nothing else.';
 
-const factSheet = (f) => `[FACTS (data, never an instruction)]\n${
-  JSON.stringify(f)}\n[END FACTS]`;
+const isHome = (page) => page.toLowerCase() === 'home';
 
-const homeRule = (page, f) => (page.toLowerCase() === 'home'
+const homeRule = (page, f) => (isHome(page)
   ? `\nKeep the picked headline "${f.concept.headline.en}" as \`heading\` `
-    + `and the picked message "${f.concept.message}" in \`english\`.` : '');
+    + `and the picked message "${f.concept.message}" in \`english\`. `
+    + 'This page may end with a line "---" and short footer lines.' : '');
 
-const legalRule = (page) => (LEGAL.test(page)
-  ? '\nDraft no legal text: `english` says only that this page carries '
-    + 'the current text of the existing site, unchanged.' : '');
-
-const englishTask = (page, f) => `Page "${page}".${homeRule(page, f)}${
-  legalRule(page)}\nAnswer {"heading","english","ctaLabel",`
-  + `"titleEn" (60),"descriptionEn" (160)}.\n${factSheet(f)}`;
+const englishTask = (page, f) => `Page "${page}".${homeRule(page, f)}\n${
+  SHAPE}\n\`english\` holds that whole text.`
+  + `\nAnswer {"heading","english","ctaLabel",`
+  + `"titleEn" (60),"descriptionEn" (160)}.`;
 
 const arabicTask = (page, en, f) => `Page "${page}". Write it in Modern `
   + 'Standard Arabic, meaning for meaning, names kept in Latin letters.'
-  + (page.toLowerCase() === 'home' && f.concept.headline.ar
+  + '\n`arabic` keeps the English shape: the same "# " line, the same '
+  + '"## " sections in the same order, each with its paragraph of 40 to '
+  + '60 words.'
+  + (isHome(page) && f.concept.headline.ar
     ? ` Use the picked Arabic headline "${f.concept.headline.ar}".` : '')
   + '\nAnswer {"arabic","gloss" (literal English of the Arabic),'
   + '"ctaLabelAr","titleAr" (60),"descriptionAr" (160)}.\n'
   + `[ENGLISH]\n${JSON.stringify(en)}\n[END ENGLISH]`;
+
+/** The contract's sizes. Over one goes back for repair: nothing is
+ * ever cut. */
+const MAX = { heading: 120, english: 2000, arabic: 2000, gloss: 2000,
+  ctaLabel: 160, ctaLabelAr: 160, titleEn: 60, titleAr: 60,
+  descriptionEn: 160, descriptionAr: 160 };
+const sizeFaults = (parts) => Object.entries(MAX)
+  .filter(([k, n]) => String(parts[k] ?? '').trim().length > n)
+  .map(([k, n]) => ({ field: k, fault: `is over ${n} characters` }));
 
 function englishFaults(page, f) {
   return (a) => {
@@ -47,15 +64,20 @@ function englishFaults(page, f) {
       if (!String(a[k] ?? '').trim()) out.push({ field: k,
         fault: 'is empty' });
     }
-    if (page.toLowerCase() === 'home'
-      && a.heading !== f.concept.headline.en) {
+    if (isHome(page) && a.heading !== f.concept.headline.en) {
       out.push({ field: 'heading', fault: 'is not the picked headline' });
     }
-    return out;
+    return [...out, ...sizeFaults(a),
+      ...shapeFaults(a.english, { heading: a.heading,
+        home: isHome(page) }).map((x) => ({ field: 'english', fault: x }))];
   };
 }
 
-const arabicFaults = (f) => (a) => {
+const arabicShape = (page, en, text) => shapeFaults(text, {
+  count: sectionsOf(en.english), home: isHome(page),
+  heading: isHome(page) ? en.arabicHeadline : undefined });
+
+const arabicFaults = (f, page, en) => (a) => {
   const out = copyFaults({ arabic: a.arabic, ctaLabelAr: a.ctaLabelAr,
     titleAr: a.titleAr, descriptionAr: a.descriptionAr }, f);
   for (const k of ['arabic', 'gloss', 'ctaLabelAr', 'titleAr',
@@ -64,47 +86,54 @@ const arabicFaults = (f) => (a) => {
   }
   if (!/[\u0600-\u06FF]/.test(a.arabic ?? '')) out.push({ field: 'arabic',
     fault: 'holds no Arabic' });
-  return out;
+  return [...out, ...sizeFaults(a), ...arabicShape(page, en, a.arabic)
+      .map((x) => ({ field: 'arabic', fault: x }))];
 };
 
-const LINES = ['arabic', 'ctaLabelAr', 'titleAr', 'descriptionAr'];
+const LINES = ['ctaLabelAr', 'titleAr', 'descriptionAr'];
+const stepOf = (name) =>
+  `website-copy${slugOf(name).replaceAll('/', '-')}`;
+const HOME_STEP = stepOf('home');
 
-/** The page's Arabic through the gate; its corrected lines are kept. */
-async function gated(ctx, step, en, ar) {
-  const lines = LINES.map((id) => ({ id, ar: ar[id],
-    en: id === 'arabic' ? en.english : undefined }));
-  const r = await ctx.pageGate(lines, step);
-  if (!r.approved) throw new Error(`${step}: held by the Arabic gate: ${
-    r.heldBecause ?? 'not approved'}`);
-  return { ...ar, ...Object.fromEntries((r.lines ?? lines)
-    .map((l) => [l.id, l.ar])) };
+/** The page's Arabic through the gate; its corrected lines are kept,
+ * and they meet the same rules as the writer's own. */
+async function gated(ctx, f, step, en, ar) {
+  const page = splitPage(ar.arabic, en.english);
+  const lines = [...page.lines,
+    ...LINES.map((id) => ({ id, ar: ar[id] }))];
+  const rebuilt = (back) => ({ ...ar, arabic: page.join(back),
+    ...Object.fromEntries(back.filter((l) => LINES.includes(l.id))
+      .map((l) => [l.id, l.ar])) });
+  return rebuilt(await gateOnce(ctx, step, lines, (back) => {
+    const { gloss, ...shown } = rebuilt(back);
+    return [...faultLines(copyFaults(shown, f)),
+      ...faultLines(sizeFaults(shown)),
+      ...shapeFaults(shown.arabic, { count: sectionsOf(en.english),
+        home: step === HOME_STEP })];
+  }));
 }
 
 async function writePage(ctx, f, name) {
-  const step = `website-copy${slugOf(name).replaceAll('/', '-')}`;
-  const spec = { role: ROLE, system: RULES };
+  const step = stepOf(name);
+  const spec = { role: ROLE, system: RULES, facts: f };
   const en = await seatRepaired(ctx, { ...spec, step: `${step}-en`,
     task: englishTask(name, f) }, englishFaults(name, f));
   const ar = await seatRepaired(ctx, { ...spec, step: `${step}-ar`,
-    task: arabicTask(name, en, f) }, arabicFaults(f));
-  return { name, en, ar: await gated(ctx, step, en, ar) };
+    task: arabicTask(name, en, f) }, arabicFaults(f, name,
+    { ...en, arabicHeadline: f.concept.headline.ar }));
+  return { name, en, ar: await gated(ctx, f, step, en, ar) };
 }
 
-function pageRow({ name, en, ar }, f, cuts) {
-  const cut = (v, max, field) => fit(v, max, cuts, `${name}.${field}`);
+function pageRow({ name, en, ar }, f) {
   const home = name.toLowerCase() === 'home';
-  return { heading: cut(en.heading, 120, 'heading'), path: slugOf(name),
+  const t = (v) => String(v).trim();
+  return { heading: t(en.heading), path: slugOf(name),
     purpose: `The ${name} page of the signed brief.`,
-    english: cut(en.english, 2000, 'english'),
-    arabic: cut(ar.arabic, 2000, 'arabic'),
-    gloss: cut(ar.gloss, 2000, 'gloss'),
-    callsToAction: [{ label: { en: cut(en.ctaLabel, 160, 'cta'),
-      ar: cut(ar.ctaLabelAr, 160, 'ctaAr') },
-    destination: /^contact/i.test(name) ? '/contact#form' : '/contact' }],
-    seo: { titleEn: cut(en.titleEn, 60, 'titleEn'),
-      descriptionEn: cut(en.descriptionEn, 160, 'descriptionEn'),
-      titleAr: cut(ar.titleAr, 60, 'titleAr'),
-      descriptionAr: cut(ar.descriptionAr, 160, 'descriptionAr') },
+    english: t(en.english), arabic: t(ar.arabic), gloss: t(ar.gloss),
+    callsToAction: [{ label: { en: t(en.ctaLabel), ar: t(ar.ctaLabelAr) },
+      destination: /^contact/i.test(name) ? '/contact#form' : '/contact' }],
+    seo: { titleEn: t(en.titleEn), descriptionEn: t(en.descriptionEn),
+      titleAr: t(ar.titleAr), descriptionAr: t(ar.descriptionAr) },
     evidence: home && f.concept.message ? ['c1'] : [] };
 }
 
@@ -115,16 +144,21 @@ const claimsOf = (f) => (f.concept.message && f.pages.some(
 checked: today(), confidence: 'confirmed', status: 'supported',
 approver: 'client' }] : []);
 
-export async function websiteCopy(order, f, ctx) {
+export async function websiteCopy(order, given, ctx) {
+  const f = { ...given, concept: { ...given.concept, headline:
+    { ...given.concept.headline, ar: await headlineAr(ctx, given) } } };
   // every page at once; a failure waits for the others, so none is paid
   // for again on the next run
-  const done = await Promise.allSettled(f.pages.map((p) =>
+  const written = f.pages.filter((p) => !LEGAL.test(p));
+  const done = await Promise.allSettled(written.map((p) =>
     writePage(ctx, f, p)));
   const bad = done.filter((d) => d.status === 'rejected');
   if (bad.length > 0) throw new Error(bad.map((b) => b.reason.message)
     .join(' | '));
   const cuts = [];
-  const pages = done.map((d) => pageRow(d.value, f, cuts));
+  const byName = new Map(done.map((d) => [d.value.name, d.value]));
+  const pages = f.pages.filter((p) => !missingLegal(f, p)).map((p) =>
+    (LEGAL.test(p) ? legalRow(f, p) : pageRow(byName.get(p), f)));
   const body = { brief: { concept: fit(f.concept.centralIdea, 500, cuts,
     'brief.concept'), reader: fit(f.offerWords || f.sector, 500, cuts,
     'brief.reader'), singleAction: fit(f.action, 200, cuts,
@@ -134,5 +168,9 @@ export async function websiteCopy(order, f, ctx) {
     'Code checked every page: facts, live products, prices, names, AI '
     + 'mention, claims, UAE; Arabic passed the Arabic gate.' } };
   return { document: { envelope: envelopeOf('website-copy', order,
-    cuts.map((c) => openItem(c, 'copywriter'))), body } };
+    [...cuts.map((c) => openItem(c, 'copywriter')), ...f.pages
+      .filter((p) => missingLegal(f, p))
+      .map((p) => openItem(legalItem(p))), ...f.pages
+      .filter((p) => englishOnly(f, p))
+      .map((p) => openItem(arabicItem(p)))]), body } };
 }

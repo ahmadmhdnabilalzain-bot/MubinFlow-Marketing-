@@ -14,7 +14,10 @@ import { doneProblems } from './step-loop.mjs';
 import {
   READ, READ_SIGNER, READ_WRITER, arabicKept, filedVersion, makeProblems,
 } from './make-rules.mjs';
-import { makeTodo, returnedOf, sharedOf } from './make-text.mjs';
+import {
+  CHECK_FIRST, makeTodo, returnedOf, sharedOf,
+} from './make-text.mjs';
+import { gateBrief } from './gate-rules.mjs';
 import { makeRead } from './make-read.mjs';
 import { limitsOf } from './spend-rule.mjs';
 import { signoffCommand } from './make-signoff.mjs';
@@ -29,7 +32,7 @@ import { makePreview } from './make-preview.mjs';
 import { guidelinesOf } from './website-steps.mjs';
 import { escalation, heldWhy } from './make-escalate.mjs';
 import { makeSiteDoc, SITE_DOCS } from './make-site-docs.mjs';
-import { signedWithSources } from './need-sources.mjs';
+import { signedWithSources, unmetLines } from './need-sources.mjs';
 import { trailOf } from './approval-gate.mjs';
 
 /** The row, needs, producer and signer of an artifact (the roster and
@@ -59,6 +62,21 @@ function nextOf(doc, life) {
     kind: 'submit', version: e.version } : null;
 }
 
+/** A maker's task for a made document (am-40): its own words and the
+ * check-first rule, which every maker the host holds to a clean check
+ * is told. The gates themselves go in the shared material (`gated`):
+ * the task's words are cut at 2000 characters, and what is cut is the
+ * reviewers' words that the revision is for. */
+export const docTodo = (artifact) => {
+  const t = makeTodo(artifact);
+  return t.includes(CHECK_FIRST) ? t : t + CHECK_FIRST;
+};
+
+/** The shared material of a made document's step with the gates its
+ * maker meets, printed from the gate code (am-39). */
+export const gated = (shared, artifact, order) => `${shared}\n\n${
+  gateBrief(artifact, { order }, 'maker')}`;
+
 /** One run of the document's loop; the store's state after it. */
 export async function runOne(w, artifact, life, next, doc, base, deps) {
   const back = next.fix ? { openItems: [], back: { status:
@@ -70,9 +88,11 @@ export async function runOne(w, artifact, life, next, doc, base, deps) {
       ({ artifact: n, version: 1 })) : [{ artifact, version: next.version }]);
   const { fix: _fix, builtFrom: _b, extra: _x, shared: _s, ...step } = next;
   const r = await runStep(w, specOf(w, base, { ...step, artifact,
-    ...(next.shared ? { shared: next.shared } : {}),
+    shared: next.extra === undefined && next.kind !== 'sign-off'
+      ? gated(next.shared ?? base.shared, artifact, base.order)
+      : next.shared ?? base.shared,
     builtFrom: from, returned: back, extra: next.kind === 'sign-off'
-      ? undefined : next.extra ?? makeTodo(artifact) }), deps);
+      ? undefined : next.extra ?? docTodo(artifact) }), deps);
   const after = await docOf(w, artifact);
   return { role: next.agent, kind: next.kind, ...r,
     version: after?.record.envelope.version,
@@ -292,8 +312,10 @@ export async function makeCommand(fileName, artifact, opts, deps) {
     needs: life?.needs ?? [], jobNumber: opts['job-number'],
     jobFolder: folder, opts, file: fileName, signed: council?.signed
       ?? (SITE_DOCS.includes(artifact)
-        ? signedWithSources(order, life?.needs ?? []) : undefined),
-    extra: council?.problems });
+        ? signedWithSources(order, life?.needs ?? [], life?.row)
+        : undefined),
+    extra: council?.problems ?? (SITE_DOCS.includes(artifact)
+      ? unmetLines(order, artifact, life?.needs ?? []) : undefined) });
   if (bad.length > 0) return refuse(bad);
   order.names = { en: opts['name-en'] ?? order.names?.en ?? order.client,
     ar: opts['name-ar'] ?? order.names?.ar };

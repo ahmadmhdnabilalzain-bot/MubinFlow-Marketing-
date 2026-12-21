@@ -508,9 +508,9 @@
           "heading": {"type": "string", "minLength": 1, "maxLength": 120},
           "path": {"type": "string", "minLength": 1, "maxLength": 200},
           "purpose": {"type": "string", "minLength": 1, "maxLength": 300},
-          "english": {"type": "string", "minLength": 1, "maxLength": 2000},
-          "arabic": {"type": "string", "minLength": 1, "maxLength": 2000},
-          "gloss": {"type": "string", "minLength": 1, "maxLength": 2000},
+          "english": {"type": "string", "minLength": 1, "maxLength": 30000},
+          "arabic": {"type": "string", "minLength": 1, "maxLength": 30000},
+          "gloss": {"type": "string", "minLength": 1, "maxLength": 30000},
           "callsToAction": {
             "minItems": 1,
             "type": "array",
@@ -540,6 +540,7 @@
             ],
             "additionalProperties": false
           },
+          "englishOnly": {"type": "boolean", "const": true},
           "evidence": {
             "type": "array",
             "items": {"type": "string", "minLength": 1, "maxLength": 40}
