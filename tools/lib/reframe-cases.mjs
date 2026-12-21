@@ -77,7 +77,7 @@ out.order = { good: await motionRefusal(order),
     handoff: 'yes' }) };
 const d2 = path.join(tmp, 'order');
 fs.mkdirSync(d2);
-const g = await renderMotion({ motion: order, plate: standInPng(64),
+const g = await renderMotion({ motion: order, plate: standInPng(72),
   id: 'g', dir: d2 });
 out.rendered = { ok: g.ok, message: g.message, files: g.more?.files,
   keys: Object.keys(g.more?.record ?? {}),
