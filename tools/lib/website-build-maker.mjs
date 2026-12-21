@@ -24,6 +24,8 @@ import { dirOf, uae } from './make-util.mjs';
 import { applyTechnicalLayer } from './site-layer-apply.mjs';
 import { specFromPage } from './site-layer-spec.mjs';
 import { labOf } from './build-lab.mjs';
+import { assemble, assembledFaults, blockNotes }
+  from './web-assemble.mjs';
 
 const ROLE = 'web-developer';
 const root = path.resolve(path.dirname(new URL(import.meta.url).pathname),
@@ -33,14 +35,22 @@ const SYSTEM = 'You are the Web Developer of a UAE marketing agency. '
   + 'Build the landing page of the concept as ONE complete HTML file with '
   + 'its CSS inline and no external request: lowercase doctype, '
   + '<html lang="en" dir="ltr"> (an Arabic page is a second file, not '
-  + 'this one), a <title>, one <h1>, a header with the wordmark text, the '
+  + 'this one), a <title> of at most 60 characters, one <h1>, a header '
+  + 'with the wordmark text, the '
   + 'hero, three short sections, a footer; directly under the h1 and '
   + 'under every h2 ONE paragraph of 40 to 60 words that answers the '
   + 'heading outright (the answer block, LEDGER 4tc); semantic '
   + 'landmarks, a visible '
   + 'focus ring, responsive from 320 px to 1440 px, text contrast at '
-  + 'least 4.5:1, no script, no lorem ipsum, no placeholder text, no '
-  + 'claim of compliance, certification or regulator acceptance. Never '
+  + 'least 4.5:1, no script of your own (no <script>, no on-event '
+  + 'attribute, no javascript: link), no lorem ipsum, no placeholder '
+  + 'text, no claim of compliance, certification or regulator '
+  + 'acceptance. You may place blocks from the block list you are given '
+  + '(LEDGER 4vy): a block is a <div data-mf-block="<id>" '
+  + 'data-mf-props=\'<json>\'> holding its no-script fallback, real '
+  + 'readable HTML, so the page reads whole without script; props are '
+  + 'JSON that fits the block\'s schema, and a file prop names only a '
+  + 'file listed for the order. Never '
   + 'describe the products as CRM or ERP (LEDGER 4tm): each is an '
   + 'all-in-one system for its sector that covers every part of a '
   + 'company\'s work and smooths workflow and reporting. Answer with the '
@@ -60,6 +70,10 @@ export const banFaults = (html) => scanText('index.html',
 /** The bans, as the seat is told them before it builds. */
 const BANS = GATES.map((g) => `- ${g.text}`).join('\n');
 
+const HANDLER = new RegExp('\\son(click|load|error|mouse\\w*|key\\w*|focus|'
+  + 'blur|change|submit|input|touch\\w*|pointer\\w*|animation\\w*|toggle|'
+  + 'scroll|resize)\\s*=|javascript:', 'i');
+
 /** Why a page is not kept; [] when it stands. */
 export function pageFaults(html) {
   const out = [];
@@ -78,6 +92,9 @@ export function pageFaults(html) {
   if (/\b(?:CRM|ERP)\b/.test(html)) out.push('4tm: the products are '
     + 'all-in-one systems, never described as CRM or ERP');
   if (/<script/i.test(html)) out.push('a script');
+  if (HANDLER.test(html)) {
+    out.push('a script (an event attribute or javascript: link)');
+  }
   if (html.length < 2000) out.push('too short');
   out.push(...answerBlockFaults(html));
   return out;
@@ -90,7 +107,20 @@ const held = (r, file) => (fs.rmSync(file, { force: true }), {
   'website-build: review held (4ts): the draft is not final',
   plan: { draft: r.draft } });
 
-/** The maker; `deps`: { live, ask, jobsRoot, read, loop }. The model
+/** The order's own files copied beside the page (assets/<name>); the
+ * paths the page and its blocks may name. */
+function takeAssets(out, list = []) {
+  if (!list.length) return [];
+  fs.mkdirSync(path.join(out, 'assets'), { recursive: true });
+  return list.map((f) => {
+    const to = `assets/${path.basename(f)}`;
+    fs.copyFileSync(f, path.join(out, to));
+    return to;
+  });
+}
+
+/** The maker; `deps`: { live, ask, jobsRoot, read, loop, blocks (the
+ * block list text), assets (file paths of the order) }. The model
  * is the loop's: Sonnet drafts and adjusts, Opus reviews. */
 export function buildMaker(deps = {}) {
   return async (ctx) => {
@@ -126,21 +156,32 @@ export function buildMaker(deps = {}) {
     const out = path.join(dirOf(ctx.file), 'build');
     fs.mkdirSync(out, { recursive: true });
     const file = path.join(out, 'index.html');
-    let said = await gen(task);
+    const files = takeAssets(out, deps.assets);
+    const full = task + blockNotes(deps.blocks, files);
+    let said = await gen(full);
     if (said.held) return held(said, file);
     let cost = said.costUsd;
     let bad = [];
+    let built = null;
     // one repair round: the faults are told, the whole page again
     for (let round = 0; round < 2; round += 1) {
       const html = promptOf(said.content);
       bad = [...pageFaults(html), ...banFaults(html),
         ...termFaults(html)];
       if (bad.length === 0) {
-        fs.writeFileSync(file, `${html}\n`);
-        bad = await (deps.clip ?? clipFaults)(file);
+        // 4vy: the mounts become the vetted runtime, after the model's
+        // own page is checked and before the technical layer
+        built = await assemble(html, { dir: out, files,
+          catalogueFile: deps.catalogueFile, shape: deps.shape });
+        bad = built.ok ? [] : built.faults;
+      }
+      if (bad.length === 0) {
+        fs.writeFileSync(file, `${built.html}\n`);
+        bad = [...assembledFaults(built.html, out),
+          ...await (deps.clip ?? clipFaults)(file)];
       }
       if (bad.length === 0 || round === 1) break;
-      const fix = `${task}\n\nYour page was refused: ${bad.slice(0, 6)
+      const fix = `${full}\n\nYour page was refused: ${bad.slice(0, 6)
         .join('; ')}. Answer with the whole corrected page.`;
       said = await gen(fix);
       if (said.held) return held(said, file);
@@ -165,6 +206,8 @@ export function buildMaker(deps = {}) {
       ...(made.spec ? { origin: made.spec.origin } : {}),
       layer: layer ? { files: layer.files, pages: layer.pages.length,
         renamed: layer.renamed.length } : { skipped: made.why },
+      ...(built?.runtime ? { assembled: { blocks: built.blocks,
+        runtimeGzip: built.runtime.gzip, hash: built.runtime.hash } } : {}),
       files: [path.relative(process.cwd(), file)], findings: 0,
       points: [], returns: 0, decidedBy: null, done: true,
       started: uae(started), finished: uae(Date.now()),

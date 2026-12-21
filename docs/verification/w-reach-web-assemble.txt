@@ -1,0 +1,149 @@
+w-reach-web-assemble (R2): live proof, 21 December 2026 (LEDGER 4vy, 4kg)
+Branch claude/w-reach-web-assemble, from magical-wright-yhgtbn after R1.
+
+WHAT RAN. One website order for a stand-in UAE business (Marsa
+Roasters, a fictional coffee roastery, Al Quoz, Dubai), driven through
+the flow's own port (tools/lib/website-order-port.mjs: state, maySpend,
+run) at its build step, with the flow's own `build` command filing the
+record and the SEO and GEO gates over the folder. The draft is a real
+Sonnet 5.5 call on the session (the Claude command line, no API key,
+4us) through the usage gateway and the five-step loop's draft step.
+The review step is held (4ts): it answers "nothing to adjust", as the
+tests' kit does; no worker runs Opus (4ge). The model was told the
+block list (summaryOf) and the order's one file; the concept's hero
+treatment names three blocks to place. No fal call: spend on fal USD 0.
+
+Command:  MF_JOBS_ROOT=<scratch> node --import tsx \
+            tools/web-assemble-live.mjs lab/reach/web-assemble/run
+Files:    lab/reach/web-assemble/run/ (order folder, the build, the six
+          screenshots in shots/, the usage line in jobs/), output.txt.
+
+STOOD IN (said plainly, 4tr):
+- Earlier steps are filed records, not remade: council, concept,
+  preview, pictures, visuals, design, copy, motion choice (static).
+  Each is its own unit with its own proof; the seed is
+  tools/live/web-assemble/seed.mjs.
+- The picture steps did not run. The one picture is a drawn card made
+  in headless Chromium (marsa-roasters-copper-coffee-bean.png).
+- The lab vitals run of the flow's build command needs Lighthouse,
+  which is not on this machine: SEO_GEO_VITALS=off, the flow's own
+  documented dry-machine switch. Every other SEO and GEO gate ran.
+- The pre-make gate was opened in code, as the tool tests do (4tr).
+- The favicon request is answered empty by the test server: the build
+  holds no favicon (the technical layer's concern, not R2's).
+- No look is judged here (4tr). The screenshots are filed, unjudged.
+
+THE ORDER
+  state before: website-build   spend: ok
+  state after:  approve         (the flow filed the build)
+  blocks placed by the model: shader-sky, fluid-ink, particle-form
+  (three families: a shader field, a fluid simulation, a word formed by
+  particles shaped on the server at build time by vector-kit)
+  every block's kind in the catalogue is "mount" (see FINDINGS 2)
+  runtime: mf-runtime.js 660631 bytes, 179897 gzip, sha256-eVjzx...
+  CSP: script-src is that one hash; default-src 'none'; no CDN; the
+  one script tag carries the matching integrity attribute
+  assembledFaults on the filed (wrapped) page: []
+  record: costUsd 0.28 for the accepted run; the day's spend file lists
+  USD 2.38 over four live runs (three were refused by the flow's SEO
+  gates and rerun: an image file name, a 64-character title, a brand
+  name not shown; the maker's text now says "title at most 60").
+
+MEASURED, headless Chromium, software GL (a real GPU is faster), the
+page served over http (a file page cannot check an integrity hash):
+390 px, normal: console errors 0
+  frames: draws 116, frames that drew 99, in the last second 60; mounted 3/3, runtime says reduced=false
+  shader-sky: state mounted, canvases 1, text 446 chars, 390x896px, shown true
+  fluid-ink: state mounted, canvases 1, text 363 chars, 390x565px, shown true
+  particle-form: state mounted, canvases 1, text 5 chars, 390x240px, shown true
+
+390 px, reduced-motion: console errors 0
+  frames: draws 775, frames that drew 0, in the last second 0; mounted 3/3, runtime says reduced=true
+  shader-sky: state mounted, canvases 1, text 446 chars, 390x896px, shown true
+  fluid-ink: state mounted, canvases 1, text 363 chars, 390x565px, shown true
+  particle-form: state mounted, canvases 1, text 5 chars, 390x240px, shown true
+
+390 px, no-script: console errors 0
+  shader-sky: state null, canvases 0, text 446 chars, 390x896px, shown true
+  fluid-ink: state null, canvases 0, text 363 chars, 390x565px, shown true
+  particle-form: state null, canvases 0, text 5 chars, 390x240px, shown true
+
+1440 px, normal: console errors 0
+  frames: draws 86, frames that drew 36, in the last second 16; mounted 3/3, runtime says reduced=false
+  shader-sky: state mounted, canvases 1, text 446 chars, 1440x896px, shown true
+  fluid-ink: state mounted, canvases 1, text 363 chars, 1440x379px, shown true
+  particle-form: state mounted, canvases 1, text 5 chars, 1440x256px, shown true
+
+1440 px, reduced-motion: console errors 0
+  frames: draws 1159, frames that drew 0, in the last second 0; mounted 3/3, runtime says reduced=true
+  shader-sky: state mounted, canvases 1, text 446 chars, 1440x896px, shown true
+  fluid-ink: state mounted, canvases 1, text 363 chars, 1440x379px, shown true
+  particle-form: state mounted, canvases 1, text 5 chars, 1440x256px, shown true
+
+1440 px, no-script: console errors 0
+  shader-sky: state null, canvases 0, text 446 chars, 1440x896px, shown true
+  fluid-ink: state null, canvases 0, text 363 chars, 1440x379px, shown true
+  particle-form: state null, canvases 0, text 5 chars, 1440x256px, shown true
+
+weight (gzip, every file of the build): 269439 bytes (263 KiB) in 8 files
+  404.html: 401 bytes, gzip 265
+  index.html: 13344 bytes, gzip 3960
+  mf-runtime.js: 660631 bytes, gzip 179897
+
+Reading the numbers: "frames that drew" counts animation frames in
+which a draw call ran, as R1 counted. Under reduced motion the page
+draws once and holds still (last second 0). With script off no block
+mounts and the model's fallback text stays in the page (text chars
+above; the size of each mount is its fallback's).
+
+TESTS (before and after)
+  node --test tools/website*.test.mjs   before 86 pass, 0 fail
+  node --test tools/website*.test.mjs tools/web-assemble*.test.mjs
+                                        after 104 pass, 0 fail
+  (18 new: mount parsing and kept attributes, each refusal, the budget
+  and mount-count refusals, order files in place of placeholders, the
+  bundle holds only the used blocks, the CSP hash is the file's hash,
+  assembledFaults, the model's script still refused, same bytes twice,
+  the layer's line wrap keeps props and hash whole, the maker with
+  mounts, a refused mount told in words once, an aurora mount refused
+  by the UI bans, no mount means no runtime, an order file copied.)
+  site-runtime vitest: 612 pass, 2 fail. tests/post-chain.test.ts fails
+  the same way without my change (checked on the base); tests/browser
+  .test.ts passes alone and failed once under load. Neither is touched.
+  check-lines ok; pool ingest-check ok; gen-web-blocks --check up to
+  date.
+
+FINDINGS FOR THE LEAD
+1. The aurora shaders cannot be placed. shader-aurora (and its enum
+   names curtain-aurora ...) trips the owner's UI ban blob-bg (4se-C09:
+   "no blob, mesh or aurora filler"). The ban is right; the block list
+   given to the maker leaves the block out (summaryOf), and a page that
+   names it is refused in the ban's words. The catalogue holds a block
+   the owner's own rule forbids on a client page.
+2. Only mount blocks with an adapter are placeable: the eight shader
+   families, shader-extra, fluid-ink, particle-form (10 ids). The
+   other 44 are refused in words ("no adapter for it yet"): the web-b
+   media blocks need an order's model and video files (the file-prop
+   substitution is built and tested, the adapters are not), the web-a
+   stage blocks need a scene the page does not have, markup blocks
+   (ui-micro-*, text-preset, ui-motion-piece) are sample or motion-html
+   pieces, not client content; bake blocks run at build time. "Three
+   kinds" in the catalogue's sense (mount, markup, bake) was therefore
+   not reachable: the three blocks are three families, all kind mount.
+3. The model's page must show the brand (ld-visible gate) and a title
+   of at most 60 characters: the maker's text now says the second.
+4. A built page opened from a file (the lab and the clip check use
+   file://) cannot check the script's integrity hash, so the runtime
+   does not run there and the fallback shows; hosted over http it runs.
+5. particle-form is a particle effect and the owner's ban 4se-C13 is
+   against particle fields (the gate only matches particles.js and
+   the like). The block forms a word and is placed only when the
+   concept asks; the lead may want a ruling.
+
+WHAT R4 MUST ADD (org/knowledge-*.json was not edited): the block list
+for the website service's pool segment, from the same source as
+summaryOf() in tools/lib/web-assemble.mjs (id, what, props with
+defaults, the aurora exclusion); the rule "place a block as a div with
+data-mf-block and data-mf-props, its fallback inside, files only from
+the order's list"; and the maker's `deps.blocks` fed from that segment
+instead of summaryOf() when the door carries it.
