@@ -219,3 +219,29 @@ async function outside(p: Page, id: string): Promise<number> {
   await ctxPage.close();
   return n;
 }
+
+describe("taking an effect off (review: capc-gl)", () => {
+  it("leaves the card's faces and attributes as found", async () => {
+    const { c, p, errors } = await open(1440, 900);
+    const r = await p.evaluate(() => {
+      const w = window as never as { __pfx: { flip: { en: { set(f: string):
+        void; dispose(): void } } } };
+      const el = document.getElementById("flip-en")!;
+      const faces = [...el.querySelectorAll<HTMLElement>("[data-face]")];
+      const attrs = ["role", "tabindex", "aria-pressed"]
+        .map((a) => el.getAttribute(a));
+      w.__pfx.flip.en.set("back");
+      w.__pfx.flip.en.dispose();
+      return { faces: faces.map((f) => f.hasAttribute("inert") ||
+        f.hasAttribute("aria-hidden")), css: faces.map((f) => f.style.cssText),
+        attrs, after: ["role", "tabindex", "aria-pressed"]
+          .map((a) => el.getAttribute(a)), face: el.dataset["face"] };
+    });
+    expect(r.faces).toEqual([false, false]);
+    expect(r.css.join("")).not.toMatch(/backface|position:\s*absolute/);
+    expect(r.after).toEqual([null, null, null]);
+    expect(r.face).toBeUndefined();
+    expect(errors).toEqual([]);
+    await c.close();
+  });
+});
