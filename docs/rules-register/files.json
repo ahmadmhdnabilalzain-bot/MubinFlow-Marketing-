@@ -62675,6 +62675,70 @@
    ]
   },
   {
+   "id": "skills/external/cro/PROVENANCE.md",
+   "rules": 1,
+   "kinds": "all",
+   "words": [
+    "The licence and spelling rules of this repository do not ",
+    "apply to the text."
+   ],
+   "check": "review",
+   "reasonKey": "guidance",
+   "reason": [
+    "guidance to an agent: the door hands it over (tested), and ",
+    "whether the work obeys it is judged by the reviewers"
+   ]
+  },
+  {
+   "id": "skills/external/cro/SKILL.md",
+   "rules": 2,
+   "kinds": "all",
+   "words": [
+    "- **Phone-first first screen:** At phone width before ",
+    "scrolling, are the promise, at least one proof point, and ",
+    "the phone number or primary ⏎ **Placement:** Near CTAs, ",
+    "after benefit claims, and with at least one proof point ",
+    "visible on the first phone screen"
+   ],
+   "check": "review",
+   "reasonKey": "guidance",
+   "reason": [
+    "guidance to an agent: the door hands it over (tested), and ",
+    "whether the work obeys it is judged by the reviewers"
+   ]
+  },
+  {
+   "id": "skills/external/cro/references/form.md",
+   "rules": 8,
+   "kinds": "all",
+   "words": [
+    "### 2. Value Must Exceed Effort ⏎ - Split needed only if ",
+    "personalization requires it"
+   ],
+   "check": "review",
+   "reasonKey": "guidance",
+   "reason": [
+    "guidance to an agent: the door hands it over (tested), and ",
+    "whether the work obeys it is judged by the reviewers"
+   ]
+  },
+  {
+   "id": "skills/external/cro/references/screen-simplification.md",
+   "rules": 1,
+   "kinds": "all",
+   "words": [
+    "Quote the words on the screen that give each answer. A ",
+    "missing or vague answer is the first gap to fix, before ",
+    "any cutting. Run the test on"
+   ],
+   "check": "review",
+   "reasonKey": "guidance",
+   "reason": [
+    "guidance to an agent: the door hands it over (tested), and ",
+    "whether the work obeys it is judged by the reviewers"
+   ]
+  },
+  {
    "id": "skills/external/explainer-default/PROVENANCE.md",
    "rules": 1,
    "kinds": "all",
@@ -63034,6 +63098,21 @@
    ]
   },
   {
+   "id": "skills/external/risk-assessment/PROVENANCE.md",
+   "rules": 1,
+   "kinds": "all",
+   "words": [
+    "The licence and spelling rules of this repository do not ",
+    "apply to the text."
+   ],
+   "check": "review",
+   "reasonKey": "guidance",
+   "reason": [
+    "guidance to an agent: the door hands it over (tested), and ",
+    "whether the work obeys it is judged by the reviewers"
+   ]
+  },
+  {
    "id": "skills/external/sound-effects/PROVENANCE.md",
    "rules": 1,
    "kinds": "all",
@@ -63058,6 +63137,21 @@
     "timestamps to check with headph ⏎ - **Never synthesize ",
     "music or sound effects in code** (no oscillator or sine ",
     "beeps). Use real recorded files."
+   ],
+   "check": "review",
+   "reasonKey": "guidance",
+   "reason": [
+    "guidance to an agent: the door hands it over (tested), and ",
+    "whether the work obeys it is judged by the reviewers"
+   ]
+  },
+  {
+   "id": "skills/external/status-report/PROVENANCE.md",
+   "rules": 1,
+   "kinds": "all",
+   "words": [
+    "The licence and spelling rules of this repository do not ",
+    "apply to the text."
    ],
    "check": "review",
    "reasonKey": "guidance",

@@ -3775,6 +3775,26 @@
    ]
   },
   {
+   "match": "skills/external/cro",
+   "services": [
+    "social-campaigns",
+    "website"
+   ]
+  },
+  {
+   "match": "skills/external/risk-assessment",
+   "services": [
+    "website"
+   ]
+  },
+  {
+   "match": "skills/external/status-report",
+   "services": [
+    "social-campaigns",
+    "seo-geo"
+   ]
+  },
+  {
    "match": "skills/ffmpeg",
    "services": [
     "website",
@@ -11856,6 +11876,22 @@
     "social-content"
    ],
    "segment": "rules"
+  },
+  {
+   "match": [
+    "skills/external/cro/references/screen-simplificati",
+    "on.md"
+   ],
+   "services": [
+    "ugc-photo-video",
+    "website",
+    "social-content"
+   ],
+   "in": {
+    "website": {
+     "segment": "craft"
+    }
+   }
   }
  ]
 }
