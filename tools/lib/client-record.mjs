@@ -21,7 +21,10 @@ export function readRecord(dir) {
   const f = path.join(dir, RECORD_FILE);
   if (!fs.existsSync(f)) return { version: 1, pieces: [] };
   const r = JSON.parse(fs.readFileSync(f, 'utf8'));
-  return { version: 1, pieces: Array.isArray(r.pieces) ? r.pieces : [] };
+  return { version: 1, pieces: Array.isArray(r.pieces) ? r.pieces : [],
+    ...(Array.isArray(r.channels) ? { channels: r.channels } : {}),
+    ...(typeof r.lessonsText === 'string'
+      ? { lessonsText: r.lessonsText } : {}) };
 }
 
 export function writeRecord(dir, record) {
