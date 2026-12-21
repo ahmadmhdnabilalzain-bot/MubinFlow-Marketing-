@@ -240,9 +240,11 @@
  {
   "id": "4wh",
   "class": "rule",
-  "grade": "partial",
-  "evidence": [],
-  "why": "rows stay open; built after the launch"
+  "grade": "enforced",
+  "evidence": [
+   "tools/rival-gaps-after-launch.test.mjs"
+  ],
+  "why": "rows marked after-launch 4wh, not excepted; gate holds them"
  },
  {
   "id": "4wi",

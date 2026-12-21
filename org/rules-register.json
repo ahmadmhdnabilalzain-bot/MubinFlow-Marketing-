@@ -26398,7 +26398,8 @@
    "check": "code",
    "evidence": [
     "tools/judging-service.test.mjs",
-    "tools/pool-exam.test.mjs"
+    "tools/pool-exam.test.mjs",
+    "tools/retrieval.test.mjs"
    ],
    "kinds": "all"
   },
@@ -27105,12 +27106,9 @@
    "applies": [
     "arabic"
    ],
-   "check": "review",
-   "reasonKey": "open",
-   "reason": [
-    "no code check fails on a breach yet (ledger map: partial). ",
-    "Build the trained character, enlarge and new frames, and ",
-    "relight (first as a Muse regeneration) after the launch."
+   "check": "code",
+   "evidence": [
+    "tools/rival-gaps-after-launch.test.mjs"
    ],
    "kinds": "all"
   },
@@ -27151,12 +27149,12 @@
    "applies": [
     "process"
    ],
-   "check": "review",
-   "reasonKey": "open",
-   "reason": [
-    "no code check fails on a breach yet (ledger map: partial). ",
-    "Client media files of 500 MB and more: streamed to ",
-    "storage, a test with a generated file over 500 MB."
+   "check": "code",
+   "evidence": [
+    "packages/host-file/tests/large-media.test.ts",
+    "packages/host-pg/tests/object-stream.test.ts",
+    "packages/marketing/tests/marketing/contracts/small.ts",
+    "apps/web/tests/large-upload.test.ts"
    ],
    "kinds": "all"
   },
@@ -27372,6 +27370,31 @@
     "no code check fails on a breach yet (ledger map: partial). ",
     "The 4wr test order publishes through connect-zernio; a ",
     "test shows no other publisher is wired."
+   ],
+   "kinds": "all"
+  },
+  {
+   "id": "L-4wt",
+   "source": {
+    "ledger": "4wt",
+    "file": "LEDGER.md"
+   },
+   "words": [
+    "\"Questions will never be worded exactly. Keep that in ",
+    "mind\""
+   ],
+   "applies": [
+    "copy"
+   ],
+   "check": "review",
+   "reasonKey": "open",
+   "reason": [
+    "no code check fails on a breach yet (ledger map: partial). ",
+    "Hybrid keyword and embedding search with rerank; a test ",
+    "floors held-out paraphrase top-3 recall at 85 per cent."
+   ],
+   "also": [
+    "tools/retrieval.test.mjs"
    ],
    "kinds": "all"
   },
