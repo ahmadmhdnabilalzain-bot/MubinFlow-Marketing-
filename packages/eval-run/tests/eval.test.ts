@@ -58,14 +58,14 @@ describe("the run", () => {
     const j = judge(rule);
     await go(says(GOOD), j, { only: ["1"] });
     const q = j.seen[0]!;
-    expect(q.model).toBe("claude-opus-5-5");
+    expect(q.model).toBe("claude-opus-5-6");
     expect(q.tools.map((t) => t.name)).toEqual(["submit_scores"]);
     expect(q.first + q.system).not.toMatch(/sonnet|opus|agent|copywriter/i);
     expect(answerOf(q)).toBe(GOOD);
   });
   it("picks a judge that is not the agent's model", () => {
-    expect(judgeModelFor("claude-opus-5-5")).toBe("claude-sonnet-5-5");
-    expect(judgeModelFor("claude-sonnet-5-5")).toBe("claude-opus-5-5");
+    expect(judgeModelFor("claude-opus-5-6")).toBe("claude-sonnet-5-6");
+    expect(judgeModelFor("claude-sonnet-5-6")).toBe("claude-opus-5-6");
     expect(judgeModelFor("x", "y")).toBe("y");
   });
 });
