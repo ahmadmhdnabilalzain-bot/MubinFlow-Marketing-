@@ -15,8 +15,7 @@ const HEX = "^#[0-9a-fA-F]{6}$";
 export const WEB_BLOCKS: WebBlockDescriptor[] = [
   { id: "fx-piece", package: "@payroll/marketing-site-shaders",
     family: "scene", kind: "mount", mount: "mount",
-    what: "A live 3D piece behind the mount; tunnel, helix and tilt " +
-      "show the mount's own pictures as cards.",
+    what: "A 3D piece.",
     props: { type: "object", additionalProperties: false, properties: {
       name: { type: "string", default: "blob", enum: FX_PIECE_NAMES,
         description: "The piece" } as JsonSchema,

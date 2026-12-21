@@ -6,7 +6,12 @@ measured.
 
 ## What was upgraded (from git)
 
-151 commits touched the pool's map, scope, cards or door in the last day:
+154 commits touched the pool's map, scope, cards or door in the last day:
+- Regenerate after pack-30 r2, result lessons, film review r2 and NB3 addendum
+- Record ingests of Muse prompting, short-film concepts and performance
+  prompts
+- Bring the web segment under its cap: shorter lines for the cursor, fx and
+  scroll blocks
 - Ledger 4wv: keep the 80-character limit
 - Regenerate after the logo r2, calendar r3 and NB3 guide merges; ingest
   merged judging.md
@@ -18,23 +23,19 @@ measured.
 - W-PACK-30: social packages 16 and 30 a month across the packs
 - Regenerate after 4wu
 - Ledger 4wu: add the craft the owner did not send
-- Ingest the performance craft into social-content, social-campaigns,
-  ugc-photo-video; record ingests
-- Marquee: a visible, labelled pause button (held English lines, 4wa)
-- Regenerate after the review-logo, social-calendar and merge-film merges
 
-Ingest journal: 50 ingests on 2026-12-20, 2026-12-21.
+Ingest journal: 53 ingests on 2026-12-20, 2026-12-21.
 
 ## What it includes
 
-4751 sources, 26210 KB.
+4752 sources, 26218 KB.
 
 | segment | sources | size |
 | --- | --- | --- |
 | rules | 28 | 210 KB |
-| craft | 1666 | 10713 KB |
+| craft | 1667 | 10719 KB |
 | taste | 76 | 224 KB |
-| studies | 2690 | 13509 KB |
+| studies | 2690 | 13511 KB |
 | review-bar | 247 | 1276 KB |
 | order-steps | 44 | 278 KB |
 
@@ -48,7 +49,7 @@ Ingest journal: 50 ingests on 2026-12-20, 2026-12-21.
 ## Common knowledge copied into it
 
 1776 sources (10534 KB) are common to every service and copied into this one;
-2441 (12734 KB) are shared with some services; 534 (2946 KB) are this
+2442 (12743 KB) are shared with some services; 534 (2946 KB) are this
 service's own.
 - docs/standards/judge-standards.md (146 KB)
 - skills/measurement/sources.md (124 KB)
@@ -68,7 +69,7 @@ cached prefix; a seat with a shell may open a segment or read a source.
 
 | step | size | tokens (about) |
 | --- | --- | --- |
-| make | 390 KB | 99821 |
+| make | 390 KB | 99849 |
 | review | 222 KB | 56773 |
 | plan | 184 KB | 47216 |
 | study | 532 KB | 136162 |

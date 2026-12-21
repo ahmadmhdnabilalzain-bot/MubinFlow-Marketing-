@@ -81,3 +81,8 @@ what breaks next (default mix):
 pod disk, one package 2 month kept as made: 3.7 GB; peak while making 4.9 GB; worst mix 6.4 GB
 months that fit in 60 GB (peak): 12; kept as made: 16; with only finals kept: 68 (892 MB each)
 
+
+== round 2 tests (2026-12-21)
+worker-service: 81 files, 703 tests passed (month-runs, disk-clean)
+host-prod: vendor-gate, capacity, report, budget passed
+piece-make, host-prod, worker-service: tsc --noEmit clean

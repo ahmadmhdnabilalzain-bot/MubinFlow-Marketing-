@@ -6,7 +6,12 @@ measured.
 
 ## What was upgraded (from git)
 
-151 commits touched the pool's map, scope, cards or door in the last day:
+154 commits touched the pool's map, scope, cards or door in the last day:
+- Regenerate after pack-30 r2, result lessons, film review r2 and NB3 addendum
+- Record ingests of Muse prompting, short-film concepts and performance
+  prompts
+- Bring the web segment under its cap: shorter lines for the cursor, fx and
+  scroll blocks
 - Ledger 4wv: keep the 80-character limit
 - Regenerate after the logo r2, calendar r3 and NB3 guide merges; ingest
   merged judging.md
@@ -18,23 +23,19 @@ measured.
 - W-PACK-30: social packages 16 and 30 a month across the packs
 - Regenerate after 4wu
 - Ledger 4wu: add the craft the owner did not send
-- Ingest the performance craft into social-content, social-campaigns,
-  ugc-photo-video; record ingests
-- Marquee: a visible, labelled pause button (held English lines, 4wa)
-- Regenerate after the review-logo, social-calendar and merge-film merges
 
-Ingest journal: 54 ingests on 2026-12-20, 2026-12-21.
+Ingest journal: 58 ingests on 2026-12-20, 2026-12-21.
 
 ## What it includes
 
-2784 sources, 16913 KB.
+2786 sources, 16926 KB.
 
 | segment | sources | size |
 | --- | --- | --- |
 | rules | 26 | 188 KB |
-| craft | 1477 | 9785 KB |
+| craft | 1479 | 9795 KB |
 | taste | 40 | 125 KB |
-| studies | 983 | 5375 KB |
+| studies | 983 | 5377 KB |
 | review-bar | 222 | 1205 KB |
 | order-steps | 36 | 237 KB |
 
@@ -48,7 +49,7 @@ Ingest journal: 54 ingests on 2026-12-20, 2026-12-21.
 ## Common knowledge copied into it
 
 1776 sources (10534 KB) are common to every service and copied into this one;
-810 (5087 KB) are shared with some services; 198 (1307 KB) are this service's
+811 (5095 KB) are shared with some services; 199 (1311 KB) are this service's
 own.
 - docs/standards/judge-standards.md (146 KB)
 - skills/measurement/sources.md (124 KB)
@@ -68,7 +69,7 @@ cached prefix; a seat with a shell may open a segment or read a source.
 
 | step | size | tokens (about) |
 | --- | --- | --- |
-| make | 339 KB | 86842 |
+| make | 339 KB | 86901 |
 | review | 192 KB | 49066 |
 | plan | 161 KB | 41183 |
 | study | 285 KB | 73046 |
@@ -103,7 +104,7 @@ Left out of the pool on purpose:
 
 | part | characters | tokens (about) |
 | --- | --- | --- |
-| stable door prefix (cached) | 320956 | 80239 |
+| stable door prefix (cached) | 321029 | 80257 |
 | pack list after it | 462 | 116 |
 
 By size, 92.1 per cent of a call is the stable prefix, which a warm call reads

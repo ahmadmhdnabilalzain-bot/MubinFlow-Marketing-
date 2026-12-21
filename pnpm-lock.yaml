@@ -1316,6 +1316,9 @@ importers:
       '@payroll/marketing-pay-stripe':
         specifier: workspace:*
         version: link:../pay-stripe
+      '@payroll/marketing-piece-make':
+        specifier: workspace:*
+        version: link:../piece-make
       '@payroll/marketing-public-provider':
         specifier: workspace:*
         version: link:../public-provider

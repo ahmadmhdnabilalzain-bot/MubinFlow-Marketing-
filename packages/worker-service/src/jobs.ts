@@ -58,6 +58,11 @@ async function attempt(e: JobEnv, row: JobRow, client: string,
     if (row.id === "rival-study") {
       return await e.ports.refreshRivals(client, slot);
     }
+    if (row.id === "disk-clean") {
+      return e.ports.cleanDisk ? await e.ports.cleanDisk(client, slot)
+        : { ok: false, code: "not-connected", message: "the pod's disk "
+          + "has no storage connected" };
+    }
     return { ok: false, code: "failed", message: `no reader for ${row.id}` };
   } catch (x) {
     return { ok: false, code: "failed", message: String(

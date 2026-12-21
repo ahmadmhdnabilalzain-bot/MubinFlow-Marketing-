@@ -271,3 +271,34 @@ Rule of thumb: clear a month's takes, joins and renders to storage
 once the client approves it; keep 4 to 5 months of working files on
 the pod (about 25 GB) and the rest in storage. Measure one real month
 and replace the sizes.
+
+## Round 2: runs, vendor gate, disk clean-up
+
+- **Package 2** says 30 pieces in `org/packages.json` already (checked).
+- **Runs a month needs** (`packages/worker-service/src/month-runs.ts`).
+  Per piece the code can ask for 1 make, 3 senior checks, 2 repairs
+  and 2 revision rounds of 2 runs: 10 runs; a month adds about 10 for
+  set-up. Worst case for 30 pieces: 310 runs; with a retry for the 10%
+  that fail and 20% headroom, 450. Usually a month takes about 110
+  runs, so the old bound of 100 would have stopped a normal month. Set:
+  the orchestrator's `maxRuns` (host-prod `services.ts`) and the
+  service's `runsPerDay` are both 450; a test keeps them above the
+  worst month of every package in `org/packages.json`. The turn
+  pace (24 runs a turn) is unchanged. Whether every one of these
+  runs is counted by the orchestrator was read from the code, not
+  driven.
+- **Vendor gate** (`packages/host-prod/src/vendor-gate.ts`):
+  `hostTakes()` puts media-gen's takes behind one gate for the process,
+  sized by `MARKETING_VIDEO_INFLIGHT` (a whole number from 1 to 200;
+  anything else is 10). Set it to the console figure (20 for 50
+  clients). Nothing in the host makes takes yet; the gate is what
+  that wiring must use.
+- **Disk clean-up** (`packages/worker-service/src/disk-clean.ts`): the
+  clock job `disk-clean`, daily from 03:00 Gulf time. Takes, joins and
+  renders of an approved month go to storage; the newest 5 approved
+  months stay; past 48 GB of 60 the older ones go first until under
+  it. It never moves a final or any other file, never touches a month
+  not approved, and removes a file only after storage holds all of
+  it. It is a dry run until switched on (`dryRun: false`). The host
+  has no storage port yet, so the job says "not connected" until one
+  is joined with `cleanDisk` in `JobPorts`.

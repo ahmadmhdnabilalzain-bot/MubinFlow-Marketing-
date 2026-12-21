@@ -23,7 +23,7 @@ const clamp = (v: number): number => Math.min(1, Math.max(0, v));
 
 export const clipReveal: Adapter = (host, p, env) => {
   const b = mountClipReveal(host, env, { selector: ':scope > *',
-    kind: p.kind, duration: p.duration, stagger: p.stagger });
+    kind: p.kind });
   return { dispose: b.dispose };
 };
 
@@ -33,13 +33,13 @@ export const marquee: Adapter = (host, p, env) => {
     : 'display:flex;width:max-content');
   for (const k of kidsOf(strip)) {
     k.style.flex = '0 0 auto';
-    k.style.marginInlineEnd = `${p.gap}px`;
+    k.style.marginInlineEnd = `32px`;
   }
   const saved = host.style.overflow;
   if (!still) host.style.overflow = 'hidden';
   // moving content needs a way to stop it: a visible, labelled button
   let held = false;
-  const b = mountMarquee(strip, env, { speed: p.speed, reverse: p.reverse,
+  const b = mountMarquee(strip, env, { speed: 60,
     held: () => held });
   const btn = document.createElement('button');
   btn.type = 'button';
@@ -62,7 +62,7 @@ export const marquee: Adapter = (host, p, env) => {
 
 export const scrollHscroll: Adapter = (host, p, env) => {
   const view = wrap(host);
-  const track = wrap(view, `display:flex;gap:${p.gap}px`);
+  const track = wrap(view, 'display:flex;gap:24px');
   for (const k of kidsOf(track)) k.style.flex = '0 0 auto';
   const b = mountHScroll(host, track, env);
   return { dispose: () => { b.dispose(); unwrap(view, track);
@@ -101,7 +101,7 @@ export const scrollPin: Adapter = (host, p, env) => {
   const box = wrap(host);
   const off = p.steps === true && chooseForm(env) !== 'still'
     ? steps(host, box) : () => undefined;
-  const pin = mountPin(host, box, env, { length: p.length,
+  const pin = mountPin(host, box, env, { length: 3,
     onProgress: (v) => host.dispatchEvent(new CustomEvent('mf:pin',
       { detail: v })) });
   // content taller than the screen would be clipped by the pin: it is
