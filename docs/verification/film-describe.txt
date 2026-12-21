@@ -1,0 +1,70 @@
+FIX-FILM-DESCRIBE (2026-12-21): a film order and its written description
+
+CAUSE
+- The "16384 tokens out" in the two earlier runs is the meter's estimate
+  of the output limit (maxOutputTokens), written on the usage line before
+  the call. The calls themselves were refused: every describe line of
+  both orders reads outcome error, status 401 (cap-soc-film 4 lines,
+  cap-soc-3d 4 lines). No real output stop was ever observed.
+- "no key" is the relay's own answer: POST to mf-gemini-relay returns
+  HTTP 401 with the plain text `no key`. This session's proxy holds no
+  Google credential (injected hosts: api.render.com, queue.fal.run), and
+  Node's fetch only uses the proxy with NODE_USE_ENV_PROXY=1. An
+  environment gap, not a code fault. No key was added to the repository.
+- Why it looked like a JSON fault: ask() read res.json() before it
+  looked at the status, so the plain-text refusal threw a SyntaxError and
+  describePart asked the same question again 4 times as "not the JSON
+  asked for". That is what the slot state showed.
+
+FIX (tools/lib/motion-gemini.mjs)
+- The status is read first. 401 and 403 now say: the Gemini relay refused
+  the call, no Google key reaches it, the key is added for host
+  mf-gemini-relay.mubinflow.workers.dev, save a credential for it and run
+  with NODE_USE_ENV_PROXY=1. Thrown at once: 1 call, not 4.
+- A real stop at the output limit (finishReason MAX_TOKENS) is its own
+  error (OutputCut) with the tokens out and the thinking tokens; the
+  question is asked again "tighter" (not "fuller"). The limits are not
+  changed: with no key there is no measured reason to raise
+  maxOutputTokens or change thinkingLevel, and noteProblems and the 4mn
+  door are untouched.
+
+FILM STEP (tools/lib/social-genfilm*.mjs, genfilm-needs.mjs)
+- The speaker prompt ends with ONE_FACE (exactly one face, no one else,
+  no mirror, poster or photograph showing a face).
+- After the speaker picture is made and before the voice: a face count
+  (packages/video-tools py/face_hold.py count, countFaces). Not one face:
+  the film stops with "the speaker picture shows N faces", no voice made,
+  no shot paid for. Both earlier speaker pictures
+  (lab/reach/soc-film/real and dub-ar p1-speaker.png) count 2 faces.
+- Missing libegl1 / libgles2: sync now throws "the mouth-sync measure
+  cannot run: this host lacks libegl1 and libgles2; install them
+  (apt-get install -y ...)", which the order records as the reason of
+  "not run". Installed here with apt-get install libegl1 libgles2.
+
+LIVE (4kg), tools/social-film-live.mjs --writer real, 2026-12-21
+- Files: lab/reach/film-describe/real (records, pictures, usage.jsonl).
+- Speaker pictures: 3 made in the order's repair cycles, all passed the
+  one-face check (before: 2 faces in both earlier runs).
+- The real writer chose a motion piece in the first set, and the studio's
+  fonts are not fetched on this host (pnpm --filter
+  @payroll/marketing-studio assets), so the motion render stopped with
+  `font "plex": no file`; the seat saw that error. In later cycles a film
+  was made 3 times (voice, 2 shots each); each ended at the describe call.
+- The film's own measures, run by the step's own ports on that film
+  (libegl1 and libgles2 installed): face count 1; face hold pass (median
+  distance 0.1598, limit 0.637, 7 of 7 frames); mouth sync ran: face in
+  169 of 169 frames, best offset 486 ms, correlation 0.357 (limit 0.40).
+- describeFilm on that film, real relay: one call, thrown with the plain
+  message above (HTTP 401 "no key").
+- RESULT: the order did NOT reach review and finish. Remaining blockers,
+  both environment: (1) a Google credential for
+  mf-gemini-relay.mubinflow.workers.dev in the session's proxy, with
+  NODE_USE_ENV_PROXY=1; (2) the studio fonts for any motion piece. With
+  (1) the described film goes to the seat; nothing else stops it.
+- SPEND: fal USD 0.4917; session model steps USD 2.8669 (metered);
+  Gemini USD 0 (refused before any output).
+
+CHECKS
+- node --test tools/film-describe.test.mjs (7, new); the brief's test
+  files all pass; check-lines, build-pool --check, pool ingest-check pass.
+- The face job tests of packages/video-tools skip here (no models path).

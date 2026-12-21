@@ -6,9 +6,12 @@ hand. The writer, the reviewer and the judge read this list.
 The studio catalogue for a reel or a story. A reel or a story is a video:
 give it `motion` = { family, component, props } naming ONE component below
 (its family is the heading). The plate picture you describe is the source id
-"plate"; a component that takes a source takes that id. Text props are {
-text, lang } with lang "en" or "ar". Props outside what the component takes
-are refused.
+"plate"; a component that takes a source takes that id. The family `made` is
+made for the order before the film: liquid-flow, scene-3d and pinned-label
+are drawn, shot or tracked by the order from the props you give, and
+puppet-figure builds its own rig; never name their source or track. Text
+props are { text, lang } with lang "en" or "ar". Props outside what the
+component takes are refused.
 
 ### type-in-motion
 - headline: The hook or hero line of a beat, built by line, by word or
@@ -164,6 +167,21 @@ are refused.
 - track-pin: A label that rides a stored track over footage, such as a place
   name on a moving car or a price tag on a product in the hand. Needs: text,
   track.
+
+### made
+- liquid-flow: Moving liquid behind or over the picture: a pool of liquid
+  metal, a film of oil, a lava lamp or ink drifting in water. Needs: look.
+- scene-3d: A lit 3D object over the picture, filmed by a moving camera: a
+  model (bottle, sculpture or block) or a line of extruded type, with the
+  camera orbiting, pushing in or flying a curved path through keys. Needs:
+  subject.
+- pinned-label: A label pinned to a point of the picture while the camera
+  moves over it: the order makes a short clip of the plate with the camera
+  drifting, follows your point through that clip with the tracker, and the
+  label rides the track. Needs: text.
+- puppet-figure: A flat character built from five layers on joints (body,
+  head, arm, forearm and a cloth tail) painted in colours you choose: it
+  waves, nods, and the tail swings and settles.
 
 ### Steps of a motion (optional keys of `motion`, beside the one component)
 - finish: { kind, props }: a stylised look over the whole film: halftone,

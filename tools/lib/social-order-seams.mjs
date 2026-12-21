@@ -13,6 +13,7 @@ import { pictureOrStandIn, jobDir } from './social-pictures.mjs';
 import { REAL, filesOf, isFilm, makeFilm, motionReasons,
   sameMotion, seatFacts } from './social-film.mjs';
 import { withUsage, writeCap } from './usage.mjs';
+import { makeGenFilm } from './social-genfilm.mjs';
 import { gateClientText } from './owner-terms-gate.mjs';
 import { asImages, socialLook } from './seat-eyes.mjs';
 import { describeFilm, MOTION_ROLE } from './motion-gemini.mjs';
@@ -64,7 +65,7 @@ export function gateCopy(w) {
 
 export function socialSeams({ agents, briefOf, base, platform, job,
   jobsRoot, capUsd = 3, catalogue, motion = REAL,
-  pictures = pictureOrStandIn, describe = describeFilm }) {
+  pictures = pictureOrStandIn, describe = describeFilm, genPorts }) {
   const jobOf = typeof job === 'function' ? job : () => job;
   const door = async (step, role, c, o, fn) => {
     writeCap(jobDir(jobsRoot, jobOf(o)), capUsd);
@@ -111,8 +112,16 @@ export function socialSeams({ agents, briefOf, base, platform, job,
   };
   const platePng = (c, o, id) => fs.readFileSync(path.join(dir(c, o),
     `${id}.png`));
+  // a `film` ask is made by the generated film (soc-film): its doors
+  // are the real ones unless `genPorts(c, o, dir)` gives a test's own
+  const gen = (c, o) => async (a) => makeGenFilm({ ...a, d: genPorts
+    ? await genPorts(c, o, a.dir) : await realPorts(c, o, a.dir) });
+  const realPorts = async (c, o, d) => (await import(
+    './social-genfilm-ports.mjs')).genFilmPorts({ job: jobOf(o), jobsRoot,
+    dir: d, via: 'loop', brief: { ...await briefOf(c, o), order: o } });
   const filmOf = (c, o, id, w, plate) => makeFilm({ w, id, mp: motion,
-    plate: plate ?? platePng(c, o, id), dir: dir(c, o) });
+    plate: plate ?? platePng(c, o, id), dir: dir(c, o),
+    gen: gen(c, o) });
   // a render the studio refuses (a contrast the page cannot show) goes
   // back to the writer with the refusal in words, twice at most, like a
   // motion refused before the render: the writer changes the colours

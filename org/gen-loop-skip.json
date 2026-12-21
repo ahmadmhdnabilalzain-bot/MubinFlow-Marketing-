@@ -168,6 +168,12 @@
  ],
  "notGeneration": [
   {
+   "why": "cases of the generated film's reach test: fake doors, nothing sent",
+   "files": [
+    "tools/lib/social-genfilm-cases.mjs"
+   ]
+  },
+  {
    "why": "local open-source checkers; no model call, no work made",
    "files": [
     "tools/lib/arabic-tools-tier.mjs"
@@ -348,6 +354,12 @@
    ]
   },
   {
+   "why": "make-concept passes: metered; not yet via generate()",
+   "files": [
+    "tools/lib/concept-wire.mjs"
+   ]
+  },
+  {
    "why": "one-word brief check, not a generation",
    "files": [
     "apps/web/scripts/w-c8-chat-run.ts"
@@ -386,11 +398,13 @@
     "tools/seat-sees-website-live.mjs",
     "tools/social-video-live.mjs",
     "tools/web-assemble-live.mjs",
+    "tools/web-orders-live.mjs",
     "tools/web-adapters-live.mjs",
     "tools/web-reach-stage-live.mjs",
     "tools/web-capc-wire-live.mjs",
     "tools/fixtures/w-reach-pool-live.mjs",
-    "tools/live/web-media/live.mjs"
+    "tools/live/web-media/live.mjs",
+    "tools/live/web-b-adapt/live.mjs"
    ]
   },
   {

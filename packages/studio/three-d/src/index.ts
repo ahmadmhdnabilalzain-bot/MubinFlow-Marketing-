@@ -22,3 +22,4 @@ export * from "./panel";
 export * from "./model-glb";
 export * from "./model-type";
 export * from "./camera-path";
+export * from "./order-shot";

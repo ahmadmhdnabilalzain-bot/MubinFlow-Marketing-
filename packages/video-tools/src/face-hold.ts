@@ -88,6 +88,15 @@ export async function fetchFaceModels(o: FaceHoldOptions = {}) {
   return run(a, o);
 }
 
+/** How many faces one picture shows (the speaker's must show one). */
+export async function countFaces(image: string,
+  o: FaceHoldOptions = {}): Promise<number> {
+  const a = ["count", image];
+  if (o.models) a.push("--models", o.models);
+  return z.object({ faces: z.number().int() }).parse(await run(a, o))
+    .faces;
+}
+
 function median(xs: number[]): number {
   const s = [...xs].sort((a, b) => a - b);
   const m = s.length >> 1;

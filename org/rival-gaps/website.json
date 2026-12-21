@@ -4401,12 +4401,17 @@
     "docs/plan/cap-map/web-b.md row L03."
    ],
    "gap": [
-    "Open, condition 2 of 4vy (an order reaches it): an adapter places",
-    "it, but no real order has placed it yet (reach proofs list the",
-    "blocks placed). Unit cm-b-post: docs/verification/cm-b-post.txt."
+    "Closed 2026-12-21: a real website order through the coded flow",
+    "placed the block (W-CAP-WEB-ORDERS; the concept asked for it, the",
+    "maker wrote the mount, the build ran it with no console error at",
+    "390 and 1440 px, normal, reduced motion and no script).",
+    "Unit cm-b-post: its own proof;",
+    "reach: docs/verification/w-cap-web-orders.txt;",
+    "tests: tools/web-orders.test.mjs."
    ],
    "unit": "cm-b-post",
-   "status": "open"
+   "status": "closed-with-proof",
+   "proof": "docs/verification/w-cap-web-orders.txt"
   },
   {
    "id": "website.lusion.cap02",
@@ -4428,12 +4433,17 @@
     "docs/plan/cap-map/web-b.md row L06."
    ],
    "gap": [
-    "Open, condition 2 of 4vy (an order reaches it): an adapter places",
-    "it, but no real order has placed it yet (reach proofs list the",
-    "blocks placed). Unit cm-b-clip: docs/verification/cm-b-clip.txt."
+    "Closed 2026-12-21: a real website order through the coded flow",
+    "placed the block (W-CAP-WEB-ORDERS; the concept asked for it, the",
+    "maker wrote the mount, the build ran it with no console error at",
+    "390 and 1440 px, normal, reduced motion and no script).",
+    "Unit cm-b-clip: its own proof;",
+    "reach: docs/verification/w-cap-web-orders.txt;",
+    "tests: tools/web-orders.test.mjs."
    ],
    "unit": "cm-b-clip",
-   "status": "open"
+   "status": "closed-with-proof",
+   "proof": "docs/verification/w-cap-web-orders.txt"
   },
   {
    "id": "website.lusion.cap03",
@@ -4540,13 +4550,17 @@
     "docs/plan/cap-map/web-b.md row L17."
    ],
    "gap": [
-    "Open, condition 2 of 4vy (an order reaches it): an adapter places",
-    "it, but no real order has placed it yet (reach proofs list the",
-    "blocks placed). Unit cm-b-strands:",
-    "docs/verification/cm-b-strands.txt."
+    "Closed 2026-12-21: a real website order through the coded flow",
+    "placed the block (W-CAP-WEB-ORDERS; the concept asked for it, the",
+    "maker wrote the mount, the build ran it with no console error at",
+    "390 and 1440 px, normal, reduced motion and no script).",
+    "Unit cm-b-strands: its own proof;",
+    "reach: docs/verification/w-cap-web-orders.txt;",
+    "tests: tools/web-orders.test.mjs."
    ],
    "unit": "cm-b-strands",
-   "status": "open"
+   "status": "closed-with-proof",
+   "proof": "docs/verification/w-cap-web-orders.txt"
   },
   {
    "id": "website.lusion.cap07",
@@ -4596,12 +4610,17 @@
     "docs/plan/cap-map/web-b.md row I02."
    ],
    "gap": [
-    "Open, condition 2 of 4vy (an order reaches it): an adapter places",
-    "it, but no real order has placed it yet (reach proofs list the",
-    "blocks placed). Unit cm-b-ktx2: docs/verification/cm-b-ktx2.txt."
+    "Closed 2026-12-21: a real website order through the coded flow",
+    "placed the block (W-CAP-WEB-ORDERS; the concept asked for it, the",
+    "maker wrote the mount, the build ran it with no console error at",
+    "390 and 1440 px, normal, reduced motion and no script).",
+    "Unit cm-b-ktx2: its own proof;",
+    "reach: docs/verification/w-cap-web-orders.txt;",
+    "tests: tools/web-orders.test.mjs."
    ],
    "unit": "cm-b-ktx2",
-   "status": "open"
+   "status": "closed-with-proof",
+   "proof": "docs/verification/w-cap-web-orders.txt"
   },
   {
    "id": "website.igloo.cap02",
@@ -4650,12 +4669,17 @@
     "docs/plan/cap-map/web-b.md row I05."
    ],
    "gap": [
-    "Open, condition 2 of 4vy (an order reaches it): an adapter places",
-    "it, but no real order has placed it yet (reach proofs list the",
-    "blocks placed). Unit cm-b-atmos: docs/verification/cm-b-atmos.txt."
+    "Closed 2026-12-21: a real website order through the coded flow",
+    "placed the block (W-CAP-WEB-ORDERS; the concept asked for it, the",
+    "maker wrote the mount, the build ran it with no console error at",
+    "390 and 1440 px, normal, reduced motion and no script).",
+    "Unit cm-b-atmos: its own proof;",
+    "reach: docs/verification/w-cap-web-orders.txt;",
+    "tests: tools/web-orders.test.mjs."
    ],
    "unit": "cm-b-atmos",
-   "status": "open"
+   "status": "closed-with-proof",
+   "proof": "docs/verification/w-cap-web-orders.txt"
   },
   {
    "id": "website.igloo.cap04",
@@ -4677,13 +4701,17 @@
     "docs/plan/cap-map/web-b.md row I06."
    ],
    "gap": [
-    "Open, condition 2 of 4vy (an order reaches it): an adapter places",
-    "it, but no real order has placed it yet (reach proofs list the",
-    "blocks placed). Unit cm-b-portal:",
-    "docs/verification/cm-b-portal.txt."
+    "Closed 2026-12-21: a real website order through the coded flow",
+    "placed the block (W-CAP-WEB-ORDERS; the concept asked for it, the",
+    "maker wrote the mount, the build ran it with no console error at",
+    "390 and 1440 px, normal, reduced motion and no script).",
+    "Unit cm-b-portal: its own proof;",
+    "reach: docs/verification/w-cap-web-orders.txt;",
+    "tests: tools/web-orders.test.mjs."
    ],
    "unit": "cm-b-portal",
-   "status": "open"
+   "status": "closed-with-proof",
+   "proof": "docs/verification/w-cap-web-orders.txt"
   },
   {
    "id": "website.igloo.cap05",
@@ -4734,13 +4762,17 @@
     "docs/plan/cap-map/web-b.md row I08."
    ],
    "gap": [
-    "Open, condition 2 of 4vy (an order reaches it): an adapter places",
-    "it, but no real order has placed it yet (reach proofs list the",
-    "blocks placed). Unit cm-b-shatter:",
-    "docs/verification/cm-b-shatter.txt."
+    "Closed 2026-12-21: a real website order through the coded flow",
+    "placed the block (W-CAP-WEB-ORDERS; the concept asked for it, the",
+    "maker wrote the mount, the build ran it with no console error at",
+    "390 and 1440 px, normal, reduced motion and no script).",
+    "Unit cm-b-shatter: its own proof;",
+    "reach: docs/verification/w-cap-web-orders.txt;",
+    "tests: tools/web-orders.test.mjs."
    ],
    "unit": "cm-b-shatter",
-   "status": "open"
+   "status": "closed-with-proof",
+   "proof": "docs/verification/w-cap-web-orders.txt"
   },
   {
    "id": "website.igloo.cap07",
@@ -4818,12 +4850,17 @@
     "docs/plan/cap-map/web-b.md row A05."
    ],
    "gap": [
-    "Open, condition 2 of 4vy (an order reaches it): an adapter places",
-    "it, but no real order has placed it yet (reach proofs list the",
-    "blocks placed). Unit cm-b-alpha: docs/verification/cm-b-alpha.txt."
+    "Closed 2026-12-21: a real website order through the coded flow",
+    "placed the block (W-CAP-WEB-ORDERS; the concept asked for it, the",
+    "maker wrote the mount, the build ran it with no console error at",
+    "390 and 1440 px, normal, reduced motion and no script).",
+    "Unit cm-b-alpha: its own proof;",
+    "reach: docs/verification/w-cap-web-orders.txt;",
+    "tests: tools/web-orders.test.mjs."
    ],
    "unit": "cm-b-alpha",
-   "status": "open"
+   "status": "closed-with-proof",
+   "proof": "docs/verification/w-cap-web-orders.txt"
   },
   {
    "id": "website.apple.cap03",
@@ -5078,16 +5115,17 @@
     "ui-library)"
    ],
    "gap": [
-    "Open, condition 2 of 4vy (an order reaches it): an adapter places",
-    "it, but no real order has placed it yet (reach proofs list the",
-    "blocks placed). Unit cap-ui-motion:",
-    "docs/verification/cap-ui-motion.txt."
+    "Closed 2026-12-21: a real website order through the coded flow",
+    "placed the block (W-CAP-WEB-ORDERS; the concept asked for it, the",
+    "maker wrote the mount, the build ran it with no console error at",
+    "390 and 1440 px, normal, reduced motion and no script).",
+    "Unit cap-ui-motion: its own proof;",
+    "reach: docs/verification/w-cap-web-orders.txt;",
+    "tests: tools/web-orders.test.mjs."
    ],
    "unit": "cap-ui-motion",
-   "status": "open",
-   "proof": [
-    "docs/plan/cap-map/web-a.md T15"
-   ]
+   "status": "closed-with-proof",
+   "proof": "docs/verification/w-cap-web-orders.txt"
   },
   {
    "id": "website.horizonx.capmap-t19",
@@ -5151,16 +5189,17 @@
     "pass; no stack"
    ],
    "gap": [
-    "Open, condition 2 of 4vy (an order reaches it): an adapter places",
-    "it, but no real order has placed it yet (reach proofs list the",
-    "blocks placed). Unit cap-layer-stack:",
-    "docs/verification/cap-layer-stack.txt."
+    "Closed 2026-12-21: a real website order through the coded flow",
+    "placed the block (W-CAP-WEB-ORDERS; the concept asked for it, the",
+    "maker wrote the mount, the build ran it with no console error at",
+    "390 and 1440 px, normal, reduced motion and no script).",
+    "Unit cap-layer-stack: its own proof;",
+    "reach: docs/verification/w-cap-web-orders.txt;",
+    "tests: tools/web-orders.test.mjs."
    ],
    "unit": "cap-layer-stack",
-   "status": "open",
-   "proof": [
-    "docs/plan/cap-map/web-a.md T21"
-   ]
+   "status": "closed-with-proof",
+   "proof": "docs/verification/w-cap-web-orders.txt"
   },
   {
    "id": "website.unicorn-studio.capmap-t22",
@@ -5186,16 +5225,17 @@
     "and depth of field for three.js scenes only)"
    ],
    "gap": [
-    "Open, condition 2 of 4vy (an order reaches it): an adapter places",
-    "it, but no real order has placed it yet (reach proofs list the",
-    "blocks placed). Unit cap-fx-blur-lens:",
-    "docs/verification/cap-fx-blur-lens.txt."
+    "Closed 2026-12-21: a real website order through the coded flow",
+    "placed the block (W-CAP-WEB-ORDERS; the concept asked for it, the",
+    "maker wrote the mount, the build ran it with no console error at",
+    "390 and 1440 px, normal, reduced motion and no script).",
+    "Unit cap-fx-blur-lens: its own proof;",
+    "reach: docs/verification/w-cap-web-orders.txt;",
+    "tests: tools/web-orders.test.mjs."
    ],
    "unit": "cap-fx-blur-lens",
-   "status": "open",
-   "proof": [
-    "docs/plan/cap-map/web-a.md T22"
-   ]
+   "status": "closed-with-proof",
+   "proof": "docs/verification/w-cap-web-orders.txt"
   },
   {
    "id": "website.unicorn-studio.capmap-t23",
@@ -5222,16 +5262,17 @@
     "shatter"
    ],
    "gap": [
-    "Open, condition 2 of 4vy (an order reaches it): an adapter places",
-    "it, but no real order has placed it yet (reach proofs list the",
-    "blocks placed). Unit cap-fx-distort:",
-    "docs/verification/cap-fx-distort.txt."
+    "Closed 2026-12-21: a real website order through the coded flow",
+    "placed the block (W-CAP-WEB-ORDERS; the concept asked for it, the",
+    "maker wrote the mount, the build ran it with no console error at",
+    "390 and 1440 px, normal, reduced motion and no script).",
+    "Unit cap-fx-distort: its own proof;",
+    "reach: docs/verification/w-cap-web-orders.txt;",
+    "tests: tools/web-orders.test.mjs."
    ],
    "unit": "cap-fx-distort",
-   "status": "open",
-   "proof": [
-    "docs/plan/cap-map/web-a.md T23"
-   ]
+   "status": "closed-with-proof",
+   "proof": "docs/verification/w-cap-web-orders.txt"
   },
   {
    "id": "website.unicorn-studio.capmap-t24",
@@ -5389,16 +5430,17 @@
     "glass object), site-shaders fx-glass, fx-star, fx-sculpt"
    ],
    "gap": [
-    "Open, condition 2 of 4vy (an order reaches it): an adapter places",
-    "it, but no real order has placed it yet (reach proofs list the",
-    "blocks placed). Unit cap-sdf-solids:",
-    "docs/verification/cap-sdf-solids.txt."
+    "Closed 2026-12-21: a real website order through the coded flow",
+    "placed the block (W-CAP-WEB-ORDERS; the concept asked for it, the",
+    "maker wrote the mount, the build ran it with no console error at",
+    "390 and 1440 px, normal, reduced motion and no script).",
+    "Unit cap-sdf-solids: its own proof;",
+    "reach: docs/verification/w-cap-web-orders.txt;",
+    "tests: tools/web-orders.test.mjs."
    ],
    "unit": "cap-sdf-solids",
-   "status": "open",
-   "proof": [
-    "docs/plan/cap-map/web-a.md T29"
-   ]
+   "status": "closed-with-proof",
+   "proof": "docs/verification/w-cap-web-orders.txt"
   },
   {
    "id": "website.unicorn-studio.capmap-t30",
@@ -5488,16 +5530,17 @@
     "ui-library"
    ],
    "gap": [
-    "Open, condition 2 of 4vy (an order reaches it): an adapter places",
-    "it, but no real order has placed it yet (reach proofs list the",
-    "blocks placed). Unit cap-shader-extra:",
-    "docs/verification/cap-shader-extra.txt."
+    "Closed 2026-12-21: a real website order through the coded flow",
+    "placed the block (W-CAP-WEB-ORDERS; the concept asked for it, the",
+    "maker wrote the mount, the build ran it with no console error at",
+    "390 and 1440 px, normal, reduced motion and no script).",
+    "Unit cap-shader-extra: its own proof;",
+    "reach: docs/verification/w-cap-web-orders.txt;",
+    "tests: tools/web-orders.test.mjs."
    ],
    "unit": "cap-shader-extra",
-   "status": "open",
-   "proof": [
-    "docs/plan/cap-map/web-a.md T32"
-   ]
+   "status": "closed-with-proof",
+   "proof": "docs/verification/w-cap-web-orders.txt"
   },
   {
    "id": "website.unicorn-studio.capmap-t33",
@@ -5523,16 +5566,17 @@
     "partial: shader-library runtime.ts update(settings) only"
    ],
    "gap": [
-    "Open, condition 2 of 4vy (an order reaches it): an adapter places",
-    "it, but no real order has placed it yet (reach proofs list the",
-    "blocks placed). Unit cap-scene-variables:",
-    "docs/verification/cap-scene-variables.txt."
+    "Closed 2026-12-21: a real website order through the coded flow",
+    "placed the block (W-CAP-WEB-ORDERS; the concept asked for it, the",
+    "maker wrote the mount, the build ran it with no console error at",
+    "390 and 1440 px, normal, reduced motion and no script).",
+    "Unit cap-scene-variables: its own proof;",
+    "reach: docs/verification/w-cap-web-orders.txt;",
+    "tests: tools/web-orders.test.mjs."
    ],
    "unit": "cap-scene-variables",
-   "status": "open",
-   "proof": [
-    "docs/plan/cap-map/web-a.md T33"
-   ]
+   "status": "closed-with-proof",
+   "proof": "docs/verification/w-cap-web-orders.txt"
   },
   {
    "id": "website.unicorn-studio.capmap-t34",
@@ -5867,13 +5911,17 @@
     "No path a maker can call (cap-map web-c, probe.txt)."
    ],
    "gap": [
-    "Open, condition 2 of 4vy (an order reaches it): an adapter places",
-    "it, but no real order has placed it yet (reach proofs list the",
-    "blocks placed). Unit capc-text-gl:",
-    "docs/verification/capc-text-gl.txt."
+    "Closed 2026-12-21: a real website order through the coded flow",
+    "placed the block (W-CAP-WEB-ORDERS; the concept asked for it, the",
+    "maker wrote the mount, the build ran it with no console error at",
+    "390 and 1440 px, normal, reduced motion and no script).",
+    "Unit capc-text-gl: its own proof;",
+    "reach: docs/verification/w-cap-web-orders.txt;",
+    "tests: tools/web-orders.test.mjs."
    ],
    "unit": "capc-text-gl",
-   "status": "open"
+   "status": "closed-with-proof",
+   "proof": "docs/verification/w-cap-web-orders.txt"
   },
   {
    "id": "website.reactbits.cu04",
@@ -5892,13 +5940,17 @@
     "No path a maker can call (cap-map web-c, probe.txt)."
    ],
    "gap": [
-    "Open, condition 2 of 4vy (an order reaches it): an adapter places",
-    "it, but no real order has placed it yet (reach proofs list the",
-    "blocks placed). Unit capc-cursor-image:",
-    "docs/verification/capc-cursor-image.txt."
+    "Closed 2026-12-21: a real website order through the coded flow",
+    "placed the block (W-CAP-WEB-ORDERS; the concept asked for it, the",
+    "maker wrote the mount, the build ran it with no console error at",
+    "390 and 1440 px, normal, reduced motion and no script).",
+    "Unit capc-cursor-image: its own proof;",
+    "reach: docs/verification/w-cap-web-orders.txt;",
+    "tests: tools/web-orders.test.mjs."
    ],
    "unit": "capc-cursor-image",
-   "status": "open"
+   "status": "closed-with-proof",
+   "proof": "docs/verification/w-cap-web-orders.txt"
   },
   {
    "id": "website.overrrides.cu06",
@@ -5965,13 +6017,17 @@
     "No path a maker can call (cap-map web-c, probe.txt)."
    ],
    "gap": [
-    "Open, condition 2 of 4vy (an order reaches it): an adapter places",
-    "it, but no real order has placed it yet (reach proofs list the",
-    "blocks placed). Unit capc-cursor-image:",
-    "docs/verification/capc-cursor-image.txt."
+    "Closed 2026-12-21: a real website order through the coded flow",
+    "placed the block (W-CAP-WEB-ORDERS; the concept asked for it, the",
+    "maker wrote the mount, the build ran it with no console error at",
+    "390 and 1440 px, normal, reduced motion and no script).",
+    "Unit capc-cursor-image: its own proof;",
+    "reach: docs/verification/w-cap-web-orders.txt;",
+    "tests: tools/web-orders.test.mjs."
    ],
    "unit": "capc-cursor-image",
-   "status": "open"
+   "status": "closed-with-proof",
+   "proof": "docs/verification/w-cap-web-orders.txt"
   },
   {
    "id": "website.reactbits.bg07",
@@ -5990,13 +6046,17 @@
     "No path a maker can call (cap-map web-c, probe.txt)."
    ],
    "gap": [
-    "Open, condition 2 of 4vy (an order reaches it): an adapter places",
-    "it, but no real order has placed it yet (reach proofs list the",
-    "blocks placed). Unit capc-bg-retro:",
-    "docs/verification/capc-bg-retro.txt."
+    "Closed 2026-12-21: a real website order through the coded flow",
+    "placed the block (W-CAP-WEB-ORDERS; the concept asked for it, the",
+    "maker wrote the mount, the build ran it with no console error at",
+    "390 and 1440 px, normal, reduced motion and no script).",
+    "Unit capc-bg-retro: its own proof;",
+    "reach: docs/verification/w-cap-web-orders.txt;",
+    "tests: tools/web-orders.test.mjs."
    ],
    "unit": "capc-bg-retro",
-   "status": "open"
+   "status": "closed-with-proof",
+   "proof": "docs/verification/w-cap-web-orders.txt"
   },
   {
    "id": "website.reactbits.bg08",
@@ -6115,13 +6175,17 @@
     "No path a maker can call (cap-map web-c, probe.txt)."
    ],
    "gap": [
-    "Open, condition 2 of 4vy (an order reaches it): an adapter places",
-    "it, but no real order has placed it yet (reach proofs list the",
-    "blocks placed). Unit capc-gallery-fx:",
-    "docs/verification/capc-gallery-fx.txt."
+    "Closed 2026-12-21: a real website order through the coded flow",
+    "placed the block (W-CAP-WEB-ORDERS; the concept asked for it, the",
+    "maker wrote the mount, the build ran it with no console error at",
+    "390 and 1440 px, normal, reduced motion and no script).",
+    "Unit capc-gallery-fx: its own proof;",
+    "reach: docs/verification/w-cap-web-orders.txt;",
+    "tests: tools/web-orders.test.mjs."
    ],
    "unit": "capc-gallery-fx",
-   "status": "open"
+   "status": "closed-with-proof",
+   "proof": "docs/verification/w-cap-web-orders.txt"
   },
   {
    "id": "website.reactbits.cp06",
@@ -6140,13 +6204,17 @@
     "No path a maker can call (cap-map web-c, probe.txt)."
    ],
    "gap": [
-    "Open, condition 2 of 4vy (an order reaches it): an adapter places",
-    "it, but no real order has placed it yet (reach proofs list the",
-    "blocks placed). Unit capc-micro-tactile:",
-    "docs/verification/capc-micro-tactile.txt."
+    "Closed 2026-12-21: a real website order through the coded flow",
+    "placed the block (W-CAP-WEB-ORDERS; the concept asked for it, the",
+    "maker wrote the mount, the build ran it with no console error at",
+    "390 and 1440 px, normal, reduced motion and no script).",
+    "Unit capc-micro-tactile: its own proof;",
+    "reach: docs/verification/w-cap-web-orders.txt;",
+    "tests: tools/web-orders.test.mjs."
    ],
    "unit": "capc-micro-tactile",
-   "status": "open"
+   "status": "closed-with-proof",
+   "proof": "docs/verification/w-cap-web-orders.txt"
   },
   {
    "id": "website.aceternity.cp09",
@@ -6215,13 +6283,17 @@
     "No path a maker can call (cap-map web-c, probe.txt)."
    ],
    "gap": [
-    "Open, condition 2 of 4vy (an order reaches it): an adapter places",
-    "it, but no real order has placed it yet (reach proofs list the",
-    "blocks placed). Unit capc-paper-fx:",
-    "docs/verification/capc-paper-fx.txt."
+    "Closed 2026-12-21: a real website order through the coded flow",
+    "placed the block (W-CAP-WEB-ORDERS; the concept asked for it, the",
+    "maker wrote the mount, the build ran it with no console error at",
+    "390 and 1440 px, normal, reduced motion and no script).",
+    "Unit capc-paper-fx: its own proof;",
+    "reach: docs/verification/w-cap-web-orders.txt;",
+    "tests: tools/web-orders.test.mjs."
    ],
    "unit": "capc-paper-fx",
-   "status": "open"
+   "status": "closed-with-proof",
+   "proof": "docs/verification/w-cap-web-orders.txt"
   },
   {
    "id": "website.aceternity.cp12",
@@ -6240,13 +6312,17 @@
     "No path a maker can call (cap-map web-c, probe.txt)."
    ],
    "gap": [
-    "Open, condition 2 of 4vy (an order reaches it): an adapter places",
-    "it, but no real order has placed it yet (reach proofs list the",
-    "blocks placed). Unit capc-webcam-grid:",
-    "docs/verification/capc-webcam-grid.txt."
+    "Closed 2026-12-21: a real website order through the coded flow",
+    "placed the block (W-CAP-WEB-ORDERS; the concept asked for it, the",
+    "maker wrote the mount, the build ran it with no console error at",
+    "390 and 1440 px, normal, reduced motion and no script).",
+    "Unit capc-webcam-grid: its own proof;",
+    "reach: docs/verification/w-cap-web-orders.txt;",
+    "tests: tools/web-orders.test.mjs."
    ],
    "unit": "capc-webcam-grid",
-   "status": "open"
+   "status": "closed-with-proof",
+   "proof": "docs/verification/w-cap-web-orders.txt"
   },
   {
    "id": "website.overrrides.cp13",
@@ -6265,13 +6341,17 @@
     "No path a maker can call (cap-map web-c, probe.txt)."
    ],
    "gap": [
-    "Open, condition 2 of 4vy (an order reaches it): an adapter places",
-    "it, but no real order has placed it yet (reach proofs list the",
-    "blocks placed). Unit capc-site-utils:",
-    "docs/verification/capc-site-utils.txt."
+    "Closed 2026-12-21: a real website order through the coded flow",
+    "placed the block (W-CAP-WEB-ORDERS; the concept asked for it, the",
+    "maker wrote the mount, the build ran it with no console error at",
+    "390 and 1440 px, normal, reduced motion and no script).",
+    "Unit capc-site-utils: its own proof;",
+    "reach: docs/verification/w-cap-web-orders.txt;",
+    "tests: tools/web-orders.test.mjs."
    ],
    "unit": "capc-site-utils",
-   "status": "open"
+   "status": "closed-with-proof",
+   "proof": "docs/verification/w-cap-web-orders.txt"
   }
  ]
 }

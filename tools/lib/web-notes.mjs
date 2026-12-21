@@ -29,8 +29,10 @@ export const NOTES = {
     + 'orb, thinking, loader-dots and assistant-pill are refused (bans)',
   'text-preset': 'the same headline as the "text" prop, which you must '
     + 'write yourself',
-  'layer-stack': 'one <img src="an order file"> per image layer, one '
-    + '<p> per text layer (the client\'s words), in layer order',
+  'layer-stack': 'one <img src="an order file" alt="..."> per image '
+    + 'layer, one <p> per text layer (the client\'s words), in layer '
+    + 'order; a layer has only id, kind, colour, blend and opacity: no '
+    + 'src, its picture is the next <img> of the mount',
   'stylise-picture': 'the order\'s own picture as <img src="an order '
     + 'file" alt="client words">; the page gets the stylised picture',
   'video-fx-clip': 'a <p> caption in the client\'s words; "input" must '

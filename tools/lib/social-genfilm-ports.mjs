@@ -1,0 +1,234 @@
+// The real doors of the generated film (social-genfilm.mjs): Nano Banana
+// 3 for the speaker's picture, fal speech for the voice, Happy Wan for
+// the shots, ffmpeg for the join, video-tools for the animatic, the
+// last frame and the mouth and face measures, the dub route for `dub`.
+// Every paid call is metered by the usage gateway under the order's job
+// and names a plan call that carried the pool (the order's own writer
+// call, LEDGER 4tz). `via: 'loop'` runs each shot through the
+// generation loop (4ty; held while the review is held, 4ts); `'direct'`
+// is the sanctioned proof path (tools/fal-proof.mjs) and sends the
+// shot's own prompt. Run under tsx.
+import fs from 'node:fs';
+import path from 'node:path';
+import { spawnSync } from 'node:child_process';
+import { characterOf, peoplePrompt } from './social-people.mjs';
+import { ONE_FACE } from './social-genfilm-plan.mjs';
+import { measureLibsProblem } from './genfilm-needs.mjs';
+import { readUsage, jobDir, withUsage, gatedHttp, writeCap }
+  from './usage.mjs';
+
+const here = new URL('../../', import.meta.url);
+const mod = (rel) => import(new URL(rel, here).href);
+export const CHECKLIST = ['docs/standards/ui-bans.md',
+  'docs/standards/ui-bans-2.md', 'docs/standards/ui-bans-3.md'];
+const NB3 = 'google/nano-banana-3';
+
+/** The id of the order's latest answered plan call that carried the
+ * pool: what a render names (LEDGER 4tz). Undefined when none. */
+export function planIdOf(jobsRoot, job) {
+  const lines = readUsage(jobDir(jobsRoot, job));
+  const hit = lines.filter((l) => l.outcome === 'ok'
+    && l.delivered === true && l.pool?.segments?.length
+    && /^social-/.test(l.step ?? '')).pop();
+  return hit?.callId;
+}
+
+const ffmpeg = (args) => {
+  const r = spawnSync('ffmpeg', ['-y', '-v', 'error', ...args],
+    { encoding: 'utf8' });
+  if (r.status !== 0) throw new Error(`ffmpeg: ${r.stderr.slice(0, 300)}`);
+};
+const probe = (file) => {
+  const r = spawnSync('ffprobe', ['-v', 'error', '-count_frames',
+    '-select_streams', 'v:0', '-show_entries', 'stream=width,height,'
+    + 'nb_read_frames:format=duration', '-of', 'json', file],
+  { encoding: 'utf8' });
+  const j = JSON.parse(r.stdout);
+  const s = j.streams[0];
+  return { lengthMs: Math.round(Number(j.format.duration) * 1000),
+    width: s.width, height: s.height, frames: Number(s.nb_read_frames) };
+};
+
+/** The ffmpeg door: shots joined on the vertical canvas, a silent shot
+ * given a silent track, every shot scaled to 1080 x 1920 at 30 fps. */
+export function joinShots(files, out) {
+  const inputs = files.flatMap((f) => ['-i', f]);
+  const parts = files.map((_f, i) => `[${i}:v]scale=1080:1920:force_`
+    + `original_aspect_ratio=increase,crop=1080:1920,fps=30,setsar=1[v${i}]`
+    + `;[${i}:a]aresample=44100,aformat=channel_layouts=stereo[a${i}]`);
+  const cat = files.map((_f, i) => `[v${i}][a${i}]`).join('')
+    + `concat=n=${files.length}:v=1:a=1[v][a]`;
+  ffmpeg([...inputs, '-filter_complex', `${parts.join(';')};${cat}`,
+    '-map', '[v]', '-map', '[a]', '-c:v', 'libx264', '-pix_fmt',
+    'yuv420p', '-c:a', 'aac', out]);
+}
+
+/** A shot with no sound track is given a silent one, so a join holds
+ * a track from every shot. */
+export function withSound(file) {
+  const has = spawnSync('ffprobe', ['-v', 'error', '-select_streams',
+    'a:0', '-show_entries', 'stream=codec_type', '-of', 'csv=p=0',
+    file], { encoding: 'utf8' }).stdout.trim() === 'audio';
+  if (has) return file;
+  const out = file.replace(/\.mp4$/, '-snd.mp4');
+  ffmpeg(['-i', file, '-f', 'lavfi', '-i', 'anullsrc=r=44100:cl=stereo',
+    '-shortest', '-c:v', 'copy', '-c:a', 'aac', out]);
+  fs.renameSync(out, file);
+  return file;
+}
+
+const seconds = (file) => spawnSync('ffprobe', ['-v', 'error',
+  '-show_entries', 'format=duration', '-of', 'csv=p=0', file],
+{ encoding: 'utf8' }).stdout.trim() * 1;
+
+/** The real ports. `o`: { job, jobsRoot, dir, brief ({ business,
+ * order }), via ('direct' | 'loop'), ask (the loop's seat call),
+ * python / faceModel (the mouth and face measures), config (the
+ * loop's own) }. */
+export async function genFilmPorts(o) {
+  const m = await mod('packages/media-gen/src/index.ts');
+  const vt = await mod('packages/video-tools/src/index.ts');
+  const { motionNoteCheck } = await mod(
+    'packages/host-prod/src/note-source.ts');
+  const check = await motionNoteCheck()('agency');
+  if (!check) throw new Error('the reference notes are not on disk');
+  writeCap(jobDir(o.jobsRoot, o.job), o.capUsd ?? 6);
+  const ctx = () => ({ client: 'agency', key: 'x', http: gatedHttp,
+    timeoutMs: 900_000, filmDelivery: 'inline', ceilings: {},
+    checklist: CHECKLIST, references: [], planId: planIdOf(o.jobsRoot,
+      o.job), sleep: (ms) => new Promise((r) => setTimeout(r, ms)) });
+  const metered = (step, fn) => withUsage({ job: o.job, step,
+    role: 'media-generation', service: 'social-content',
+    root: o.jobsRoot, checklist: CHECKLIST, planId: ctx().planId }, fn);
+  const send = async (step, op, run = m.runFalOp) => {
+    const got = await metered(step, () => run(ctx(), op));
+    if (got.ok === false) throw new Error(got.message);
+    return got;
+  };
+  const planned = (op) => { if (op.ok === false) throw new Error(
+    `plan refused: ${op.message}`); return op; };
+  const loop = async (kind, prompt, build) => {
+    if (o.via !== 'loop') return build(prompt);
+    const { generateWith } = await import('./gen-loop-ports.mjs');
+    const { claudeAsk } = await import('./claude-ask.mjs');
+    const ask = o.ask ?? ((c) => withUsage({ job: o.job,
+      step: `social-film-${c.step}`, role: 'media-generation',
+      service: 'social-content', root: o.jobsRoot },
+    () => claudeAsk(c)));
+    const r = await generateWith({ id: `${o.job}:${kind}`, kind,
+      service: 'social', madeBy: 'gateway', task: 'Write the full prompt '
+        + `of one ${kind}. Answer with the prompt only.\n\n${prompt}` },
+    ask, { config: o.config, render: ({ plan }) => build(plan) });
+    if (r.held) throw new Error('review held (4ts): the film is not made');
+    return { bytes: r.content, costUsd: r.costUsd };
+  };
+  return {
+    animatic: (shots, out) => vt.animatic(shots, out,
+      { width: 540, height: 960 }),
+    seconds: async (f) => seconds(f),
+    lastFrame: (f, out) => vt.lastFrame(f, out),
+    join: async (files, out) => joinShots(files.map(withSound), out),
+    probe: async (f) => probe(f),
+    /** One picture of the order (a plate): the sanctioned proof path
+     * when the order's own picture step is held (4ts). */
+    async picture({ prompt, ratio = '9:16' }) {
+      const op = planned(m.planFalEndpoint(NB3, { prompt: `${prompt} `
+        + 'Editorial photograph, natural light, no text, no letters, no '
+        + 'logos, no people\'s faces.', aspect_ratio: ratio,
+      resolution: '1K', num_images: 1, output_format: 'png' },
+      { check, uploads: [] }));
+      const got = await send('social-film-plate', op);
+      return { bytes: Buffer.from(got.files[0]), standIn: false,
+        costUsd: got.cost / 1e6 };
+    },
+    async portrait({ look }) {
+      const c = characterOf({ business: o.brief?.business,
+        order: o.brief?.order });
+      const p = c.ok && peoplePrompt({ character: c.character,
+        scene: look });
+      if (!p?.ok) throw new Error(p?.why ?? c.why);
+      return loop('picture', `${p.prompt}${ONE_FACE}`, async (prompt) => {
+        const op = planned(m.planFalEndpoint(NB3, { prompt,
+          aspect_ratio: '9:16', resolution: '1K', num_images: 1,
+          output_format: 'png' }, { check, uploads: [] }));
+        const got = await send('social-film-speaker', op);
+        return { content: Buffer.from(got.files[0]), files: [],
+          note: 'the speaker', costUsd: got.cost / 1e6,
+          bytes: Buffer.from(got.files[0]) };
+      });
+    },
+    async speech({ text, voice, language }) {
+      const op = planned(m.planFalSpeech({ text, voice, language }));
+      const got = await send('social-film-voice', op, m.runFalSpeech);
+      return { bytes: Buffer.from(got.bytes), costUsd: got.cost / 1e6 };
+    },
+    /** take-check of the made voice: its length against the words and
+     * the words read back by Scribe on fal. A measure, not a verdict
+     * on how it sounds. */
+    async voiceCheck({ bytes, text, language, seconds: secs }) {
+      const { scribeRun } = await import('./fal-scribe.mjs');
+      const { readScribe } = await import('./motion-voice.mjs');
+      const transcribe = async (a) => {
+        const j = readScribe(await metered('social-film-takecheck',
+          () => scribeRun(a.bytes)));
+        return { ok: true, cost: 0, costBasis: 'usage', transcript: {
+          service: 'scribe', model: 'scribe-v2', language: j.language,
+          words: j.words, durationSeconds: j.seconds ?? 0 } };
+      };
+      const words = text.split(/\s+/).length;
+      const rep = await m.checkTake(bytes, { kind: 'voice',
+        wantedSeconds: Math.max(1, words / 2.5), script: text,
+        transcribe, language });
+      return { verdict: rep.pass ? 'pass' : 'fail', seconds: secs,
+        heard: rep.heard, reason: rep.measures.map((x) => `${x.name}=${
+          x.value} (${x.limit}) ${x.pass ? 'ok' : 'OUT'}`).join('; ') };
+    },
+    async shot({ fn, prompt, seconds: secs, start, refs, audio }) {
+      const ups = [];
+      const add = (field, label, bytes) => {
+        const u = m.makeUpload(field, label, bytes);
+        if (u.ok === false) throw new Error(u.message);
+        ups.push(u);
+      };
+      if (start) add('start_image_url', 'start', start);
+      for (const [i, r] of (refs ?? []).entries()) add(
+        'reference_image_urls', `speaker-${i + 1}`, r);
+      if (audio) add('reference_audio_urls', 'voice', audio);
+      return loop('film', prompt, async (text) => {
+        const op = planned(m.planFalOp('happy_wan', fn, { prompt: text,
+          duration: secs, resolution: '480p', aspect_ratio: '9:16',
+          audio: true }, { check, uploads: ups }));
+        const got = await send('social-film-shot', op);
+        return { content: Buffer.from(got.files[0]), files: [],
+          note: 'the shot', costUsd: got.cost / 1e6,
+          bytes: Buffer.from(got.files[0]) };
+      });
+    },
+    sync: async (f) => {
+      const need = measureLibsProblem();
+      if (need) throw new Error(need);
+      return vt.syncCheck(f, { python: o.python, model: o.faceModel });
+    },
+    faces: (file) => vt.countFaces(file, { python: o.python }),
+    face: async (ref, files) => {
+      const png = path.join(o.dir, 'speaker-ref.png');
+      fs.writeFileSync(png, ref);
+      return vt.faceHold(png, files, { python: o.python });
+    },
+    async dubRelip({ film, seconds: secs, language, sourceLanguage }) {
+      const c = () => ctx();
+      return loop('film', m.RELIP_PROMPT, async () => {
+        const dub = await metered('social-film-dub', () => m.dubAudio(c(),
+          { film, seconds: secs, language, sourceLanguage, via: 'fal' }));
+        if (dub.ok === false) throw new Error(dub.message);
+        const op = planned(m.planRelip({ film, seconds: secs,
+          dub: dub.audio, check }));
+        const got = await send('social-film-relip', op);
+        const cost = (got.cost + dub.estimate) / 1e6;
+        return { content: Buffer.from(got.files[0]), files: [],
+          note: 'the dubbed shot', costUsd: cost,
+          bytes: Buffer.from(got.files[0]) };
+      });
+    },
+  };
+}

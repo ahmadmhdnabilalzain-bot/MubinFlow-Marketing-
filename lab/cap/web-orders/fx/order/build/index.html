@@ -1,0 +1,313 @@
+<!doctype html>
+<html lang="en" dir="ltr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Noor Print Studio: risograph and letterpress in Sharjah</title>
+<meta name="description" content="Noor Print Studio is a risograph and
+letterpress studio in Industrial Area 4, Sharjah. Book a print run or join the
+poster club for hand-pulled prints.">
+<style>
+:root{
+  --ink:#211F1C;
+  --paper:#F3EDE2;
+  --accent:#B5472E;
+  --ink-soft:#4A443C;
+  --hair:rgba(33,31,28,.14);
+  --display:"Iowan Old Style","Palatino Linotype",Georgia,serif;
+  --body:"Inter","Inter Display",system-ui,-apple-system,"Segoe UI",sans-serif;
+  --r:4px;
+  --ease:cubic-bezier(.22,.8,.3,1);
+}
+*,*::before,*::after{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%;scroll-padding-block-start:88px}
+body{
+  margin:0;
+  background:var(--paper);
+  color:var(--ink);
+  font-family:var(--body);
+  font-size:1.0625rem;
+  line-height:1.6;
+  font-weight:400;
+}
+::selection{background:var(--accent);color:var(--paper)}
+img{display:block;max-inline-size:100%;block-size:auto}
+h1,h2{
+  font-family:var(--display);
+  font-weight:600;
+  letter-spacing:-.03em;
+  line-height:1.05;
+  margin:0;
+  text-wrap:balance;
+}
+h1{font-size:clamp(3rem,11vw,8.5rem)}
+h2{font-size:clamp(1.875rem,4.5vw,3rem);margin-block-end:24px}
+p{margin:0;max-inline-size:62ch}
+a{color:inherit}
+:focus-visible{outline:2px solid
+var(--accent);outline-offset:3px;border-radius:2px}
+.skip{
+  position:absolute;inset-inline-start:16px;inset-block-start:-80px;
+  background:var(--ink);color:var(--paper);padding:12px 16px;z-index:10;
+}
+.skip:focus{inset-block-start:16px}
+
+header.site{
+  display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;
+  gap:8px 32px;
+  padding-block:16px;padding-inline:clamp(16px,5vw,64px);
+  border-block-end:.5px solid var(--hair);
+  min-block-size:64px;
+}
+.wordmark{
+  font-family:var(--display);font-weight:600;font-size:1.375rem;
+  letter-spacing:-.02em;text-decoration:none;
+}
+header.site nav ul{list-style:none;margin:0;padding:0;display:flex;gap:8px
+8px;flex-wrap:wrap}
+header.site nav a{
+ 
+display:inline-flex;align-items:center;min-block-size:44px;padding-inline:12px;
+  text-decoration:none;font-size:.9375rem;font-weight:500;
+  transition:opacity .15s ease-out;
+}
+header.site nav a:hover{opacity:.62}
+
+.band{
+  position:relative;
+  min-block-size:176px;
+  background:var(--ink);
+  color:var(--paper);
+  display:flex;align-items:center;
+  padding-inline:clamp(16px,5vw,64px);
+  overflow:hidden;
+}
+.band p{
+  font-family:var(--display);
+  font-size:clamp(1.5rem,3.6vw,2.5rem);
+  letter-spacing:-.02em;line-height:1.15;
+  position:relative;
+}
+
+.wrap{padding-inline:clamp(16px,5vw,64px)}
+.hero{padding-block:64px 96px}
+.hero
+[data-mf-block="text-gl"]{margin-block-end:32px;min-block-size:clamp(96px,16vw,176px)}
+.hero .answer{font-size:1.1875rem;color:var(--ink)}
+.actions{display:flex;flex-wrap:wrap;gap:16px;margin-block-start:32px}
+.btn{
+  display:inline-flex;align-items:center;justify-content:center;
+  min-block-size:48px;padding-inline:24px;
+  font:inherit;font-weight:600;font-size:1rem;
+  text-decoration:none;border-radius:var(--r);
+  transition:transform .18s var(--ease),opacity .15s ease-out;
+}
+.btn:hover{opacity:.88}
+.btn:active{transform:scale(.985)}
+.btn.primary{background:var(--accent);color:var(--paper)}
+.btn.secondary{border:1.5px solid var(--ink);color:var(--ink)}
+.proof{
+  margin-block-start:32px;font-size:.9375rem;color:var(--ink-soft);
+  padding-block-start:16px;border-block-start:.5px solid var(--hair);
+}
+.strip{
+  margin-block-start:64px;
+  min-block-size:160px;
+}
+.strip .row{display:grid;grid-template-columns:repeat(4,1fr);gap:16px}
+.strip
+img{inline-size:100%;block-size:auto;aspect-ratio:4/5;object-fit:cover;border-radius:var(--r)}
+
+section.part{padding-block:96px;border-block-start:.5px solid var(--hair)}
+section.part .answer{margin-block-end:48px}
+.masonry{columns:4 200px;column-gap:16px}
+.masonry>*{break-inside:avoid;margin-block-end:16px}
+.masonry img{inline-size:100%;block-size:auto;border-radius:var(--r)}
+
+.club{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:48px
+64px;align-items:start}
+.join{padding-block:24px;border-block:.5px solid var(--hair)}
+.join .label{
+ 
+font-family:var(--display);font-size:1.75rem;font-weight:600;letter-spacing:-.02em;color:var(--accent);
+  display:block;min-block-size:48px;
+}
+.join
+small{display:block;margin-block-start:8px;color:var(--ink-soft);font-size:.9375rem}
+.flip{padding-inline-start:24px;border-inline-start:.5px solid var(--hair)}
+.flip
+.face+.face{margin-block-start:24px;padding-block-start:24px;border-block-start:.5px
+solid var(--hair)}
+.flip h3{
+ 
+font-family:var(--display);font-size:1.5rem;font-weight:600;letter-spacing:-.01em;
+  margin:0 0 8px;line-height:1.2;
+}
+.flip p{max-inline-size:44ch}
+
+footer.site{
+  padding-block:48px;padding-inline:clamp(16px,5vw,64px);
+  border-block-start:.5px solid var(--hair);
+  display:flex;flex-wrap:wrap;justify-content:space-between;gap:16px 48px;
+  font-size:.9375rem;color:var(--ink-soft);
+}
+footer.site .wordmark{color:var(--ink)}
+footer.site address{font-style:normal}
+
+@media (max-width:820px){
+  .strip .row{grid-template-columns:repeat(2,1fr)}
+  .club{grid-template-columns:1fr}
+  section.part{padding-block:64px}
+  .hero{padding-block:48px 64px}
+}
+@media (prefers-reduced-motion:reduce){
+ 
+*,*::before,*::after{transition-duration:.01ms!important;animation-duration:.01ms!important;scroll-behavior:auto!important}
+}
+</style>
+<meta http-equiv="Content-Security-Policy"
+ content="default-src 'none'; script-src
+'sha256-cLB+zQf3vJHj1/ptgeGamticyQkWhoXVZGUki3DeMxg='; style-src
+'unsafe-inline'; img-src 'self' data: blob:; media-src 'self' blob:; connect-src
+'self' blob: data:; font-src 'self' data:; worker-src blob:; base-uri 'none';
+form-action 'self'">
+<script src="mf-runtime.js" defer
+ integrity="sha256-cLB+zQf3vJHj1/ptgeGamticyQkWhoXVZGUki3DeMxg="></script>
+<link rel="canonical" href="https://noor-print.example/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Noor Print Studio">
+<meta property="og:locale" content="en_AE">
+<meta property="og:url" content="https://noor-print.example/">
+<meta property="og:title" content="Noor Print Studio: risograph and letterpress
+in Sharjah">
+<meta property="og:description" content="Every print is pulled by hand.">
+<meta property="og:image"
+content="https://noor-print.example/noor-print-studio-hero-picture.png">
+<meta property="og:image:alt" content="Noor Print Studio hero picture">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Noor Print Studio: risograph and letterpress
+in Sharjah">
+<meta name="twitter:description" content="Every print is pulled by hand.">
+<meta name="twitter:image"
+content="https://noor-print.example/noor-print-studio-hero-picture.png">
+<script
+type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Organization","@id":"https://noor-print.example/#organization","name":"Noor\u0020Print\u0020Studio","url":"https://noor-print.example","brand":{"@id":"https://noor-print.example/#brand"}},{"@type":"Brand","@id":"https://noor-print.example/#brand","name":"Noor\u0020Print\u0020Studio"},{"@type":"WebSite","@id":"https://noor-print.example/#website","name":"Noor\u0020Print\u0020Studio","url":"https://noor-print.example/","inLanguage":["en"],"publisher":{"@id":"https://noor-print.example/#organization"}},{"@type":"WebPage","@id":"https://noor-print.example/#webpage","url":"https://noor-print.example/","name":"Noor\u0020Print\u0020Studio:\u0020risograph\u0020and\u0020letterpress\u0020in\u0020Sharjah","description":"Every\u0020print\u0020is\u0020pulled\u0020by\u0020hand.","inLanguage":"en","isPartOf":{"@id":"https://noor-print.example/#website"},"publisher":{"@id":"https://noor-print.example/#organization"}}]}</script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+
+<header class="site">
+  <a class="wordmark" href="#main">Noor Print Studio</a>
+  <nav aria-label="Main">
+    <ul>
+      <li><a href="#prints">Prints</a></li>
+      <li><a href="#club">Poster club</a></li>
+      <li><a href="#book">Book a run</a></li>
+    </ul>
+  </nav>
+</header>
+
+<main id="main">
+  <div class="hero wrap">
+    <div class="band" data-mf-block="bg-retro"
+ data-mf-at="0"
+ data-mf-props='{"kind":"crt","intensity":0.8,"cell":3}'>
+      <p>Every print is pulled by hand.</p>
+    </div>
+
+    <div style="margin-block-start:48px" data-mf-block="text-gl"
+ data-mf-at="1"
+ data-mf-props='{"mode":"warp","cell":8,"maxPoints":3000}'>
+      <h1>Noor Print Studio</h1>
+    </div>
+    <p class="answer">Noor Print Studio is a risograph and letterpress print
+studio in Industrial Area 4, Sharjah. It prints posters, cards and zines by hand
+for local makers, takes print run bookings from residents and offices in Dubai,
+Sharjah and Abu Dhabi, and runs a monthly poster club.</p>
+    <div class="actions">
+      <a class="btn primary" href="#book">Book a print run</a>
+      <a class="btn secondary" href="#club">Join the poster club</a>
+    </div>
+    <p class="proof">Industrial Area 4, Sharjah / Risograph / Letterpress</p>
+
+    <div class="strip" data-mf-block="cursor-image"
+ data-mf-at="2"
+ data-mf-props='{"mode":"trail","size":150,"life":900,"cap":12,"veil":"halftone","cell":6,"radius":70}'>
+      <div class="row">
+        <img src="assets/noor-print-studio-card-1.png" width="800" height="1000"
+alt="First printed card from Noor Print Studio">
+        <img src="assets/noor-print-studio-card-2.png" width="800" height="1000"
+alt="Second printed card from Noor Print Studio">
+        <img src="assets/noor-print-studio-card-3.png" width="800" height="1000"
+alt="Third printed card from Noor Print Studio">
+        <img src="assets/noor-print-studio-card-4.png" width="800" height="1000"
+alt="Fourth printed card from Noor Print Studio">
+      </div>
+    </div>
+  </div>
+
+  <section class="part wrap" id="prints" aria-labelledby="h-prints">
+    <h2 id="h-prints">What does Noor Print Studio print?</h2>
+    <p class="answer">Noor Print Studio prints posters, cards and zines on
+risograph and letterpress presses in Sharjah. Every print is pulled by hand, so
+each sheet carries the weight of the ink and the paper it sits on. Local makers,
+residents and offices bring a design and book a run.</p>
+    <div class="masonry" data-mf-block="gallery-fx"
+ data-mf-at="3"
+ data-mf-props='{"mode":"masonry","gap":12,"minColumn":220,"maxColumns":4,"duration":320,"single":true}'>
+      <img src="assets/noor-print-studio-card-1.png" width="800" height="1000"
+alt="Printed card one, pulled by hand at Noor Print Studio">
+      <img src="assets/noor-print-studio-card-2.png" width="800" height="1000"
+alt="Printed card two, pulled by hand at Noor Print Studio">
+      <img src="assets/noor-print-studio-card-3.png" width="800" height="1000"
+alt="Printed card three, pulled by hand at Noor Print Studio">
+      <img src="assets/noor-print-studio-card-4.png" width="800" height="1000"
+alt="Printed card four, pulled by hand at Noor Print Studio">
+    </div>
+  </section>
+
+  <section class="part wrap" id="club" aria-labelledby="h-club">
+    <h2 id="h-club">What is the monthly poster club?</h2>
+    <p class="answer">The monthly poster club is Noor Print Studio's
+subscription for people who want a new hand-pulled poster each month. Members
+join by holding the button below. Each month the studio also shows a card of the
+month, flipped over to reveal how it was made and printed.</p>
+    <div class="club">
+      <div class="join">
+        <div data-mf-block="micro-tactile"
+ data-mf-at="4"
+ data-mf-props='{"mode":"hold","ms":1500,"lang":"en","href":""}'><span
+class="label">Hold to join</span></div>
+        <small>Press and hold to join the poster club.</small>
+      </div>
+      <div class="flip" data-mf-block="paper-fx"
+ data-mf-at="5"
+ data-mf-props='{"mode":"flip","ms":600,"perspective":1200,"perforation":0.25,"seed":7}'>
+        <div class="face" data-face="front">
+          <h3>Card of the month</h3>
+          <p>One card, chosen by the studio and printed for the poster club.</p>
+        </div>
+        <div class="face" data-face="back">
+          <h3>How it was made</h3>
+          <p>Pulled by hand on the press in Sharjah, one sheet at a time.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="part wrap" id="book" aria-labelledby="h-book">
+    <h2 id="h-book">How do I book a print run?</h2>
+    <p class="answer">Book a print run by telling Noor Print Studio what you
+want to print: a poster, cards or a zine. The studio is in Industrial Area 4,
+Sharjah, and serves residents and offices across Dubai, Sharjah and Abu Dhabi.
+Send your design and the studio will confirm the details with you.</p>
+  </section>
+</main>
+
+<footer class="site">
+  <a class="wordmark" href="#main">Noor Print Studio</a>
+  <address>Industrial Area 4, Sharjah, UAE</address>
+  <p>Risograph and letterpress prints, pulled by hand. 2026</p>
+</footer>
+</body>
+</html>

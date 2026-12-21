@@ -118,6 +118,13 @@
    ],
    "kind": "picture",
    "why": "people frames: the loop, Nano Banana 3 render"
+  },
+  {
+   "files": [
+    "tools/lib/social-genfilm-ports.mjs"
+   ],
+   "kind": "film",
+   "why": "generated film shots: the loop, or the proof path"
   }
  ],
  "open": [
