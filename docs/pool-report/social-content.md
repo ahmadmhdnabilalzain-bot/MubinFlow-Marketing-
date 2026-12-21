@@ -24,11 +24,11 @@ measured.
 - Merge craft cgi-vfx; LEDGER 4wz, 4xa, 4xb; briefs W-ADS-ROI, W-SCRIPT-FIRST
 - Grow the env-scene library: oasis, creek, fort, gallery sets (gs-lib-3d)
 
-Ingest journal: 171 ingests on 2026-12-20, 2026-12-21.
+Ingest journal: 176 ingests on 2026-12-20, 2026-12-21.
 
 ## What it includes
 
-4523 sources, 24986 KB.
+4523 sources, 24987 KB.
 
 | segment | sources | size |
 | --- | --- | --- |
@@ -36,7 +36,7 @@ Ingest journal: 171 ingests on 2026-12-20, 2026-12-21.
 | craft | 1606 | 10310 KB |
 | taste | 76 | 224 KB |
 | studies | 2524 | 12618 KB |
-| review-bar | 237 | 1247 KB |
+| review-bar | 237 | 1248 KB |
 | order-steps | 50 | 349 KB |
 
 - rules: Ban lists, standards and owner rules binding every output
@@ -49,7 +49,7 @@ Ingest journal: 171 ingests on 2026-12-20, 2026-12-21.
 ## Common knowledge copied into it
 
 1779 sources (10555 KB) are common to every service and copied into this one;
-2427 (12781 KB) are shared with some services; 317 (1661 KB) are this
+2427 (12782 KB) are shared with some services; 317 (1661 KB) are this
 service's own.
 - docs/standards/judge-standards.md (146 KB)
 - skills/measurement/sources.md (124 KB)
@@ -69,11 +69,11 @@ cached prefix; a seat with a shell may open a segment or read a source.
 
 | step | size | tokens (about) |
 | --- | --- | --- |
-| make | 410 KB | 104887 |
-| review | 248 KB | 63364 |
-| plan | 212 KB | 54359 |
-| study | 534 KB | 136774 |
-| all | 206 KB | 52745 |
+| make | 410 KB | 104946 |
+| review | 248 KB | 63423 |
+| plan | 213 KB | 54418 |
+| study | 535 KB | 136833 |
+| all | 206 KB | 52804 |
 
 - make opens: rules, craft, taste
 - review opens: rules, review-bar, taste
@@ -104,7 +104,7 @@ Left out of the pool on purpose:
 
 | part | characters | tokens (about) |
 | --- | --- | --- |
-| stable door prefix (cached) | 404774 | 101194 |
+| stable door prefix (cached) | 405010 | 101253 |
 | pack list after it | 462 | 116 |
 
 By size, 93.6 per cent of a call is the stable prefix, which a warm call reads

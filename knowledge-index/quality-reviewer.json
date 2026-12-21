@@ -1272,7 +1272,7 @@
   ]},
   {"file":
    "web-qa.md",
-   "hash":"3f430fa44c",
+   "hash":"93024815ba",
    "tags":[
    "page","here","judgment","test","site","blocking","field","pass"
   ],"sections":[
@@ -1283,8 +1283,8 @@
    [89,2,"3. Cross-browser and device matrix"],
    [124,2,"4. Visual regression and screenshot diff"],
    [162,2,"5. Accessibility, automated part"],
-   [180,2,"6. Links, redirects and structured data"],
-   [200,2,"7. The web QA hand-in"]
+   [181,2,"6. Links, redirects and structured data"],
+   [201,2,"7. The web QA hand-in"]
   ]}
  ]},
  {"dir":"library/review-method","files":[

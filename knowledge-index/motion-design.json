@@ -1325,18 +1325,18 @@
   ]},
   {"file":
    "choosing.md",
-   "hash":"f8fae0292f",
+   "hash":"a6c41e5297",
    "tags":[
    "reveal","line","move","page","motion","arabic","read","scroll"
   ],"sections":[
    [1,1,"Choosing and combining catalogue techniques"],
    [21,2,"The job a move does"],
-   [53,2,"How much motion one screen can carry"],
-   [82,2,"Invented UAE examples"],
-   [118,2,"What works together and what clashes"],
-   [146,2,"Arabic and right to left"],
-   [159,2,"No technique is a default"],
-   [167,2,"The review before a motion goes out"]
+   [54,2,"How much motion one screen can carry"],
+   [83,2,"Invented UAE examples"],
+   [119,2,"What works together and what clashes"],
+   [147,2,"Arabic and right to left"],
+   [160,2,"No technique is a default"],
+   [168,2,"The review before a motion goes out"]
   ]},
   {"file":
    "index.md",
@@ -1417,10 +1417,10 @@
   ]},
   {"file":
    "routes-and-lists-2.md",
-   "hash":"93c16503dd",
+   "hash":"733b7889b4",
    "tags":[
-   "judgment","const","number","cubic-bezier","reduced","page","reads",
-   "frame"
+   "judgment","const","number","cubic-bezier","reduced","reads","frame",
+   "lists"
   ],"sections":[
    [1,1,"Routes, shared elements and lists (2)"],
    [16,2,"22. Card expand to panel"],
