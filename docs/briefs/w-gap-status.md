@@ -5,6 +5,8 @@ Standards: docs/standards/judge-standards.md.
 
 # W-GAP-STATUS: bring every rival-gap row's status up to date
 
+Standards: docs/standards/judge-standards.md.
+
 org/rival-gaps/*.json hold 97 rows marked `building` and 149 `open`.
 Many building rows were built by units now merged on the base. Goal:
 every row's status tells the truth, and the lead gets a short list of
