@@ -70,6 +70,9 @@ export {
   logoEvents, logoFileOf, markLogoPaid, openLogoOrder, type LogoFile,
   type LogoIntake,
 } from "./logo-store";
+export { namingBriefOf, namingFiles, namingProblems, runNaming,
+  standInNaming, NAME_COUNT, type NamingAgent, type NamingBrief,
+  type NamingDraft } from "./logo-naming";
 export { standInMakers, workOf as logoWorkOf, STAND_IN } from "./logo-standin";
 export { logoAct, LOGO_PIECES, type ActAnswer, type LogoAct }
   from "./logo-acts";
