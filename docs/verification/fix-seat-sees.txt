@@ -1,0 +1,37 @@
+FIX-SEAT-SEES: every reviewer and judge of a visual sees its pixels
+(LEDGER 4vc, 4ut, 4kg, 4us, 4tr). Work of 21 December 2026.
+
+SEATS THAT REVIEW OR JUDGE A VISUAL, BEFORE AND AFTER
+
+order / seat                         pixels before          pixels now
+-----------------------------------  ---------------------  -----------------
+website: build maker's Opus review   NO: the draft HTML     YES: the page at 390
+  (tools/lib/gen-loop.mjs reviewStep   text only (a render     and 1440 px, above the
+  via website-build-maker.mjs)         exists only for        fold and full page
+                                       media kinds)           (ports.look, pageShots)
+website: picture makers' Opus        YES: the render's      unchanged
+  review (website-makers.mjs)          files (draft.render)
+website: approval seats of           NO: the filed doc as   YES: seatAsk needs
+  website-build, concept-preview,      text                   `look`; the order's
+  landing-page-build, website-launch   (approval-seats.mjs)   page shot (order-look.mjs)
+website: bar judge                   NO: concept text only  YES when `visual`: each
+  (tools/lib/bar-judge.mjs)                                   concept's pictures, blind
+                                                              names (A1-1.png)
+website/social: cd-judge rubric      YES: files to ask      unchanged
+  (cd-judge.mjs, floor-all/-social)
+logo: kit approval seat              NO: `${q}` text only   YES: the lockup and the
+  (logo-run.mjs approveKit)            (and the object        applications of the kit
+                                       was flattened to a     (logoLook); q kept whole
+                                       string)
+logo: floor / pair judges            YES: files to ask      unchanged
+  (logo-beat.mjs, logo-pair)
+social-content: creative director    NO: the post as JSON   YES: the post's picture;
+  (runner social-agents.ts seat,       and, for a film, the   for a reel or story also
+  seams `senior`)                      PATHS and measures     the contact sheet and
+                                       of the film            three frames
+social-content: approval seat of     NO (doc text)          YES (look required)
+  copy-deliverable (matrix)
+social campaigns (ads): seat of      NO (doc text)          YES (look required);
+  campaign-build (performance-lead)                           adLook gives each
+                                                              creative at its
+                                                              placement size

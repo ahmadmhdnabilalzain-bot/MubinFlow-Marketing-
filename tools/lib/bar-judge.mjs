@@ -8,6 +8,7 @@
 // gate: assertJudgingOpen, then ensureReferences.
 import fs from 'node:fs';
 import { shuffler } from './floor-run.mjs';
+import { assertSees } from './seat-eyes.mjs';
 
 const CRITERIA = ['clarity of what the company is',
   'ambition and level against the best companies in the world', 'originality',
@@ -40,6 +41,22 @@ export function stripMarks(text, strip = []) {
     '').replace(/\bINT-[\w-]+/g, '');
   for (const s of strip) t = t.split(s).join('');
   return t;
+}
+
+/** The concepts' pictures, blind: each file is renamed by its set's
+ * label and concept number, so no name tells its maker. `pictures` is
+ * { ours: [[file]], fresh: [[file]] } parallel to the sets. */
+export function blindPictures(blind, key, pictures, visual) {
+  const files = [];
+  for (const s of blind) {
+    s.concepts.forEach((_, i) => {
+      const got = pictures?.[key[s.label]]?.[i] ?? [];
+      if (visual) assertSees(got, `bar judge, concept ${s.label}${i + 1}`);
+      got.forEach((f, k) => files.push({ ...f,
+        name: `${s.label}${i + 1}-${k + 1}.png` }));
+    });
+  }
+  return files;
 }
 
 /** Blind sets: shuffled, labelled A.., concepts numbered 1... The
@@ -122,10 +139,13 @@ export async function barJudge(input, d = {}) {
     return claudeAsk(q);
   });
   const { withUsage } = await import('./usage.mjs');
+  // the judge sees the pixels of each concept (fix-seat-sees): blind
+  // names, in the message after the cached system text
+  const files = blindPictures(blind, key, input.pictures, input.visual);
   const r = await withUsage({ job: input.job, step: 'bar-judge',
     service: input.service,
     role: JUDGE_SEAT }, () => ask({ model,
-    system: JUDGE_SYSTEM, task }));
+    system: JUDGE_SYSTEM, task, ...(files.length ? { files } : {}) }));
   if (r.model && r.model !== model) {
     throw new Error(`the judge seat is ${model}; answered by ${r.model}`);
   }

@@ -34,7 +34,7 @@ process.env.MARKETING_ZIPS_DIR = path.join(work, 'zips');
 process.env.MF_JOBS_ROOT = path.join(work, 'jobs');
 const C = 'dune-bakery', O = 'o-r3', HOUR = 3_600_000;
 const brief = { business: 'Dune Bakery', sector: 'bakery, Al Quoz, Dubai',
-  goals: 'Two Instagram posts and two Instagram reels (videos) over the '
+  goals: 'Two Instagram posts and one Instagram reel (video) over the '
     + 'next week: more walk-in customers on weekday mornings',
   tone: 'warm, local, plain', days: [] };
 let now = Date.parse('2026-12-21T08:00:00Z');
@@ -53,9 +53,15 @@ const agents = { ...real,
     log.writes.push(r); return r; },
   repair: async (b, p, why, cat) => { log.repairs.push({ why });
     return real.repair(b, p, why, cat); },
-  seat: async (b, p, who, film) => { const r = await real.seat(b, p, who,
-    film); log.verdicts.push({ kind: p.kind, day: p.day, seat: who,
-    film, answer: r }); return r; } };
+  seat: async (b, p, who, film, pics) => { const r = await real.seat(b, p,
+    who, film, pics); log.verdicts.push({ kind: p.kind, day: p.day,
+    seat: who, film, pictures: (pics ?? []).map((x) => x.path),
+    answer: r });
+    // filed as they come: a long run can be stopped and still be read
+    fs.mkdirSync(out, { recursive: true });
+    fs.appendFileSync(path.join(out, 'verdicts.jsonl'), `${JSON.stringify(
+      log.verdicts.at(-1))}\n`);
+    return r; } };
 
 const records = memoryRecords();
 const wiring = await socialOrderWiring({ records, model, agents,
@@ -75,10 +81,10 @@ const tick = () => socialOrderJobs(env, row, C,
   new Date(now).toISOString(), 'Asia/Dubai');
 const state = () => records.get('social-order', `${C}/${O}`);
 
-say('R3 live proof: a social order with two posts and two reels');
+say('R3 live proof: a social order with two posts and one reel');
 say(`business ${brief.business}; start ${new Date(now).toISOString()}`);
 await openSocialOrder(records, { client: C, order: O,
-  business: brief.business, count: 4, regulated: false });
+  business: brief.business, count: 3, regulated: false });
 await tick();
 now += HOUR;
 await confirmSocialBrief(records, C, O, brief);

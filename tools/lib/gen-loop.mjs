@@ -70,8 +70,15 @@ async function draftStep(ctx, media) {
 async function reviewStep(ctx, draft) {
   const task = `${ctx.job.task}\n\n--- draft ---\n${draft.text}`
     + (draft.render ? `\n\n--- render ---\n${draft.render.note ?? ""}` : "");
-  const text = await ask(ctx, "review", ctx.models.review, task,
-    draft.render?.files ?? []);
+  // the reviewer sees the draft's pixels: the render's pictures, or,
+  // for text that is a page, the page shot by the port (fix-seat-sees)
+  const files = draft.render?.files
+    ?? (ctx.ports.look ? await ctx.ports.look({ text: draft.text,
+      job: ctx.job }) : []);
+  if (ctx.job.visual && files.length === 0) {
+    throw new LoopRefusal("the review of a visual job carries no picture");
+  }
+  const text = await ask(ctx, "review", ctx.models.review, task, files);
   mark(ctx.record, "review", "done");
   return parseReview(text, ctx.pool.segments);
 }
