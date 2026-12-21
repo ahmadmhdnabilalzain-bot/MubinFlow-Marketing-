@@ -101,7 +101,7 @@ import { trailProblems } from './lib/approval-gate.mjs';
 import { approveCommand } from './lib/approve-command.mjs';
 import { countsOf } from './lib/concept-expand.mjs';
 import {
-  cardDesignFaults, conceptSetFaults, withCardPick,
+  cardDesignFaults, conceptDocFaults, conceptSetFaults, withCardPick,
 } from './lib/concept-set.mjs';
 import { cardsExpandCommand } from './lib/cards-expand-command.mjs';
 import { cardsCommand } from './lib/cards-command.mjs';
@@ -211,6 +211,10 @@ export function refusals(order, rec, doc, needs, producer, row) {
       ? signoffPreviewProblems(order, doc?.body) : [])];
   if (rec.artifact === 'website-concept-pictures' && doc) {
     out.push(...conceptSetFaults(order, doc.body));
+  }
+  if (rec.artifact === 'website-concept' && rec.kind === 'sign-off'
+    && doc) {
+    out.push(...conceptDocFaults(order, doc.body));
   }
   out.push(...cardDesignFaults(order, rec));
   const whole = rec.artifact === 'website-concept'
