@@ -119,3 +119,6 @@ import { WEB_B_BLOCKS } from "./web-b/catalogue";
 export const WEB_BLOCKS = WEB_B_BLOCKS;
 // capc-text-glyph
 export * as textGlyph from "./fx/text-glyph";
+
+// capc-text-cycle: scramble and typewriter text
+export * as textCycle from "./fx/text-cycle";
