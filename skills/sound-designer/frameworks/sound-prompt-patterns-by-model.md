@@ -58,7 +58,8 @@ fails. Lines carry ids (`PRM1`). [judgment]
   and frame drum, 80 BPM, instrumental only, warm". Never name an
   artist, a song, a label or a film.
 - PRM15. Length: ask for the film's length plus 1 to 2 s so the end
-  can be cut on a bar; ask in whole bars at the tempo chosen (MUS4).
+  can be cut on a beat; count the film in whole beats at the tempo
+  chosen (MUS4).
 - PRM16. To change a good result: edit the plan, not the prompt; a
   new prompt gives a new piece. Keep the seed or the file for
   variants.

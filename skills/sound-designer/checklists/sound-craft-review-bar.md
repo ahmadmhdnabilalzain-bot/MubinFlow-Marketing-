@@ -15,7 +15,7 @@ that cannot hear writes "not heard", never "passed". [judgment]
 2. `measured` In the speech windows the bed sits 12 dB or more under
    the voice. (MIX1, MIX7)
 3. `measured` Tempo of the bed measured, the beat grid recorded, the
-   last bar ends within 1 frame of the film. (MUS4, MUS25, PRM11)
+   last beat falls within 1 frame of the film's end. (MUS4, MUS25, PRM11)
 4. `measured` The bed has no voice: the voice-free check passes
    when the piece asked for an instrumental. (MUS21, PRM10)
 5. `measured` No silence over 1 s inside the piece; a hole is a

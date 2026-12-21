@@ -20,10 +20,12 @@ Numbers assume 30 fps. [judgment]
   24. Then every cut lands on a frame with no rounding.
 - MUS3. A bar is 4 beats: 2 s at 120 bpm (60 frames), 2.4 s at 100
   bpm (72 frames), 2.67 s at 90 bpm (80 frames).
-- MUS4. Lengths: 15 s is 6 bars at 100 bpm (14.4 s) plus a tail; 30
-  s is 12 to 14 bars at 100 bpm; 6 s is 2 bars at 80 bpm. Choose the
-  bpm so the last bar ends on the last frame. Done when
-  `bars x 4 x 60 / bpm` is within 1 frame of the film.
+- MUS4. A film is a whole number of beats when `seconds x bpm / 60`
+  is whole: 15 s is 30 beats at 120 bpm, 25 beats at 100 bpm; 12 s is
+  18 beats at 90 bpm. It is rarely a whole number of bars, so plan
+  the last beat as the end with a clean stop (MUS9), not a bar line.
+  Done when the beat count is whole to within 1 frame; if not, change
+  the bpm, never the film.
 
 ## The shape of a short bed
 
@@ -114,7 +116,7 @@ Numbers assume 30 fps. [judgment]
   licence; keep their tempo and fit the cut to it.
 - Cut-to-beat: when the track is chosen first, plan cuts on bars.
   When the film is cut first, ask for a tempo whose beat is a whole
-  number of frames and the length in bars.
+  number of frames and the length in whole beats.
 
 ## Failure modes
 
