@@ -10,7 +10,8 @@ import { safeHeight, safeWidth } from '../../textkit';
 import { lengthOf, parsePath, pointAt } from '../graphics/pathkit';
 import { layer, strokeNodes } from '../graphics/strokekit';
 import {
-  bowed, boxFault, CITY_IDS, cityOf, fitMercator, labelNodes, type Xy,
+  bowed, boxFault, CITY_IDS, cityOf, fitMercator, labelBelow, labelNodes,
+  labelWidth, type Xy,
 } from './project';
 
 export interface Props {
@@ -20,15 +21,33 @@ export interface Props {
   delay: number; duration: number; ease: EaseName;
 }
 
-/** The route's path text for a frame size and box, canvas px. */
-export function routeOf(pr: Props, ctx: Ctx): string {
+function rawRoute(pr: Props, ctx: Ctx, dx: number): string {
   const [a, b] = [cityOf(pr.from), cityOf(pr.to)];
   const box = { x: ctx.safe.left + safeWidth(ctx) * pr.x,
     y: ctx.safe.top + safeHeight(ctx) * pr.y,
     w: safeWidth(ctx) * pr.w, h: safeHeight(ctx) * pr.h };
   const at = fitMercator([a, b], box);
-  return bowed(at(a), at(b), pr.bow);
+  const slide = (p: Xy): Xy => [p[0] + dx, p[1]];
+  return bowed(slide(at(a)), slide(at(b)), pr.bow);
 }
+
+/** How far to slide the route sideways so the two names, not the two
+ * points, sit centred on the box: the names differ in width. */
+function nudge(pr: Props, ctx: Ctx): number {
+  const [a, b] = [cityOf(pr.from), cityOf(pr.to)];
+  const cmds = parsePath(rawRoute(pr, ctx, 0));
+  const [pa, pb] = [pointAt(cmds, 0), pointAt(cmds, lengthOf(cmds))];
+  const px = 44 * ctx.canvas.width / 1080;
+  const half = (c: typeof a) => labelWidth(c, pr.lang, px, ctx) / 2;
+  const x0 = Math.min(pa[0] - half(a), pb[0] - half(b));
+  const x1 = Math.max(pa[0] + half(a), pb[0] + half(b));
+  const mid = ctx.safe.left + safeWidth(ctx) * (pr.x + pr.w / 2);
+  return mid - (x0 + x1) / 2;
+}
+
+/** The route's path text for a frame size and box, canvas px. */
+export const routeOf = (pr: Props, ctx: Ctx): string =>
+  rawRoute(pr, ctx, nudge(pr, ctx));
 
 const dot = (key: string, at: Xy, r: number, fill: string): StudioNode =>
   ({ key, tag: 'circle', attrs: { cx: at[0], cy: at[1], r, fill } });
@@ -45,8 +64,10 @@ function render(pr: Props, ctx: Ctx): StudioNode[] {
     dot('from', a, 9 * k, pr.color), dot('to', b, 9 * k, pr.color),
     dot('head', head, 14 * k, '#ffffff')];
   return [layer('art', ctx.canvas.width, ctx.canvas.height, art, true),
-    ...labelNodes('from', cityOf(pr.from), pr.lang, a, 44 * k, ctx),
-    ...labelNodes('to', cityOf(pr.to), pr.lang, b, 44 * k, ctx)];
+    ...labelNodes('from', cityOf(pr.from), pr.lang, a, 44 * k, ctx,
+      '#ffffff', labelBelow(a, [pointAt(cmds, 60 * k)])),
+    ...labelNodes('to', cityOf(pr.to), pr.lang, b, 44 * k, ctx,
+      '#ffffff', labelBelow(b, [pointAt(cmds, len - 60 * k)]))];
 }
 
 export const geoRoute = defineComponent<Props>({

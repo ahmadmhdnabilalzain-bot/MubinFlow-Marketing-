@@ -2,7 +2,7 @@
 
 ## START HERE (lead, 20 December 2026: new account)
 
-Updated: 2026-12-21T05:46Z
+Updated: 2026-12-21T06:05Z
 
 Rule 4uw: the lead pushes this file at least every 30 minutes while
 work runs. Live state is in "Running now" below. Rule 4ux: when load
@@ -13,6 +13,17 @@ Integration branch is now `claude/magical-wright-yhgtbn` (it holds all
 of `claude/keen-hawking-l3f8cw`). Older state is in
 `docs/history/handover-archive.md`.
 
+- 06:05: merged and accepted gap-video-voice (t36 closed), gap-video-
+  measure (lip sync and face drift closed; host needs libegl1 and
+  libgles2), gap-lib-ui (4 to 20 families; orders reach them only
+  after LIB-11, now gap-lib-pick). Merged fix-studio-rendered but not
+  accepted: studio rendered.test.ts fails 2, sent back. Edit guard now
+  treats claude/gap-* as workers (973efa724). 4lr enforced by
+  tools/branch-delete.mjs. 4wh: trained character, enlarge and new
+  frames, relight after launch (not excepted). Fixer subagent on the
+  27 suite failures and the media-studio type error (incl. the two
+  prompt-cache cost tests). FIX-UI-BANS-ORDERS: 13 of 16 fixed; three
+  vendored three.js hits ruled vendored-bundle.
 - 05:46: owner rulings 4vz-4wg in the ledger (4K after launch, Arabic
   does not hold the launch, self-serve and app-edit logo rows out,
   talent sign-up in, no real-order runs now). fix-no-4k and w-debt-6

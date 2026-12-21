@@ -112,7 +112,12 @@ async function dubbed({ made, film, id, dir, d }) {
   s.original = s.file;
   s.file = file;
   s.costUsd = usd(s.costUsd, r.costUsd);
+  // `retimed: false`: the paid dub was kept and laid under the shot,
+  // but the mouth was not re-timed to it (the re-timing call failed);
+  // nothing here says the mouth follows the new sound
   return { language: film.dub, shot: s.id, costUsd: r.costUsd ?? 0,
+    retimed: r.retimed !== false,
+    ...(r.reason ? { reason: r.reason } : {}),
     file: path.basename(file) };
 }
 
@@ -141,6 +146,7 @@ async function run({ film, plate, id, dir, d }) {
     lengthMs: probe.lengthMs, frames: probe.frames, width: probe.width,
     height: probe.height, animatic: animatic.file,
     shots: made.map((m) => ({ id: m.id, spoken: m.spoken,
+      ...(m.spoken && voice ? { voice: voice.voice } : {}),
       start: m.start, fn: m.fn, seconds: m.seconds,
       file: path.basename(m.file), costUsd: m.costUsd })),
     ...(voice ? { voice: { id: voice.voice, language: voice.language,

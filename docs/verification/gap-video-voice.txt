@@ -1,0 +1,42 @@
+gap-video-voice: voice and dub reach the order (2026-12-21)
+
+STAND-INS: every paid call in this proof is a recorded stand-in
+(tools/lib/genfilm-fakes.mjs). No money was spent, no voice made, no
+mouth measured, no film judged. Figures marked "pass" below are the
+stand-in's, not a measure of any real clip.
+
+BUILT
+  tools/lib/social-genfilm-plan.mjs: dialogueFilm, dialogueRefusal.
+  tools/lib/social-motion-steps.mjs: a reel's `dialogue` may name
+    `speaker: { look, voice: { id, language } }`; refused in words
+    before any call when the speaker or the line cannot be made.
+  tools/lib/social-film.mjs: with a speaker, the reel's dialogue take
+    is made by the generated film's doors (speaker picture with one
+    face, the voice, one shot from picture and voice, mouth and face
+    measures) and kept as <id>-dialogue.mp4, its record under
+    steps.dialogue.made. No speaker: the fitted plan, as before.
+  tools/lib/social-genfilm.mjs: every speaking shot's record carries
+    the voice id; a dub's record says `retimed` true or false.
+  tools/lib/social-genfilm-ports.mjs: when the mouth re-timing call
+    fails, the paid dub is kept and laid under the shot by ffmpeg
+    (layDub, free, local) and the record says the mouth was not
+    re-timed. Nothing claims the mouth follows the dub.
+
+TESTS tools/gap-video-voice.test.mjs: 6 pass; with the tools/lib
+  changes removed the file does not load (0 pass).
+
+SCRIPTED RUN lab/reach/gap-video-voice/run.mjs, output in run.out.json
+  (stand-ins): a reel with a dialogue and a speaker gives a made take
+  whose single spoken shot carries voice v-en-1; the film's spoken shot
+  carries it and the silent shot none; a dub whose re-timing failed is
+  recorded retimed:false with the reason.
+
+ROWS
+  video-b.giant-ant.t36: closed. The order has a place for the client's
+    speaker and voice and reaches the dialogue take.
+  video-a.kling.voice-bound-character: stays open. The order carries the
+    voice id to every speaking shot; the live take-check figures of a
+    made voice are still not filed (this run used stand-ins).
+  video-a.asteria.dub-relip: stays open. A failed re-timing no longer
+    loses the paid dub, but no live re-timing call has completed and no
+    mouth has been measured against a dub.

@@ -46,3 +46,12 @@ Live proof (real renderer, real component)
 
 Spend: USD 0. No fal call; no model step.
 Rows closed (for the lead): t25.
+
+FIX-STUDIO-RENDERED live run, 2026-12-21 (family registered)
+- Through the real renderer (Chromium page, real fonts, the stand-in
+  backdrop assets/standin/scene.webm; real media was blocked, below).
+- Script: packages/studio/scripts/prove-families.ts, run with tsx from
+  packages/studio. Counts and bytes only; no visual judgement (4tr).
+- figure waves and nods: 8 frames sampled, 8 distinct, drawn in 8/8; ink 0 (0 inside safe); rest frame twice identical
+- figure waves: 8 frames sampled, 7 distinct, drawn in 8/8; ink 0 (0 inside safe); rest frame twice identical
+Spend: USD 0.

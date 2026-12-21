@@ -43,3 +43,22 @@ Props (JSON):
   motion
 - `tracks` (array, default `[]`): Elements of the mount with their stops
 - `anchors` (object, default `{}`): Named stops 0..1 shared by every track
+
+## path-scrub
+
+A line drawn down the page, through the mount's children taken as
+milestones, as the visitor scrolls, with a marker carried along it.
+
+**Package:** `@payroll/marketing-site-runtime`, `mountPathScrub`
+(mount)
+**Needs:** none
+**Budget:** 4000 bytes gzip, 16 ms a frame
+**Reduced motion:** The whole line is drawn and the marker rests at
+the end.
+**Right to left:** yes; The line starts on the right and mirrors.
+**No-script fallback:** The children as a plain list.
+
+Props (JSON):
+
+- `colour` (string, default `#b8892e`): Colour of the line
+- `weight` (number, default `2`): Line width in px. values: 1 to 4

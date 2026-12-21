@@ -13,7 +13,7 @@ description: >-
 Generated from the `WEB_BLOCKS` of each package by `npm run gen`. Do
 not edit by hand. The same list, as data, is `org/web-blocks.json`.
 
-77 blocks in 16 families.
+79 blocks in 16 families.
 
 ## How a block is placed
 
@@ -35,8 +35,8 @@ motion each block shows what its entry says.
 - [background](background.md): `bg-liquid`, `bg-retro`
 - [camera](camera.md): `webcam-grid`
 - [embed](embed.md): `embed-target`
-- [interact](interact.md): `audio-bed`, `glow-surfaces`, `loader-intro`,
-  `micro-tactile`, `paper-fx`, `scene-events`
+- [interact](interact.md): `audio-bed`, `glow-surfaces`, `lanyard`,
+  `loader-intro`, `micro-tactile`, `paper-fx`, `scene-events`
 - [layers](layers.md): `blur-lens-effects`, `distort-effects`,
   `distort-feedback`, `layer-stack`
 - [media](media.md): `alpha-loop`, `ar-viewer`, `hls-film`,
@@ -49,7 +49,7 @@ motion each block shows what its entry says.
   `explode-product`, `fluid-ink`, `globe`, `ktx2-model`, `msdf-text`,
   `portal-scene`, `post-grade`, `sdf-solid`, `shatter-shards`,
   `strands-hair`
-- [scroll](scroll.md): `feature-story`, `keys-scroll`
+- [scroll](scroll.md): `feature-story`, `keys-scroll`, `path-scrub`
 - [shaders](shaders.md): `scene-variables`, `shader-aurora` (not on client
   pages), `shader-extra`, `shader-fabric`, `shader-light`, `shader-lines`,
   `shader-particles`, `shader-pattern`, `shader-ripples`, `shader-sky`,

@@ -16564,14 +16564,12 @@
    "kinds": "website",
    "words": [
     "\"Which tools must the site connect to: WhatsApp, ",
-    "booking,\", ⏎ \"most we make: 60 MB for each 2 seconds). Say ",
-    "none if you do not\","
+    "booking,\", ⏎ \"most we make). Say none if you do not need ",
+    "one.\""
    ],
-   "check": "review",
-   "reasonKey": "guidance",
-   "reason": [
-    "guidance to an agent: the door hands it over (tested), and ",
-    "whether the work obeys it is judged by the reviewers"
+   "check": "code",
+   "evidence": [
+    "tools/web-exports.test.mjs"
    ]
   },
   {

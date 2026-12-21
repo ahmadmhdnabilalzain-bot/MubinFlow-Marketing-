@@ -1,0 +1,23 @@
+{
+  "unit": "GAP-VIDEO-VOICE",
+  "branch": "claude/gap-video-voice",
+  "sha": "d8c1c689",
+  "date": "2026-12-21",
+  "ledger": [
+    "4vy"
+  ],
+  "checks": [
+    {
+      "cmd": "node --test gap-video-voice and rival-gaps tests",
+      "output": "org/acceptance/runs/gap-video-voice-tests.txt"
+    }
+  ],
+  "live": "docs/verification/gap-video-voice.txt",
+  "visual": false,
+  "review": "lead 2026-12-21: re-ran checks; merged; proof stand-ins",
+  "gaps": [
+    "video-a.kling.voice-bound-character: live take-check figures not filed",
+    "video-a.asteria.dub-relip: no live mouth re-timing yet"
+  ],
+  "status": "done"
+}
