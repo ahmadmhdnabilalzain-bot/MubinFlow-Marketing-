@@ -169,18 +169,24 @@ export function assembledFaults(html, dir, lim = LIMITS) {
 const propLine = ([k, v]) => `${k}:${v.enum ? v.enum.join('|') : v.type}`
   + `=${JSON.stringify(v.default)}`;
 
-/** The block list the maker is told: one line a placeable block, with
- * what it does and its props (name:type=default). R4 puts the same
- * list in the service pools; a test passes it in directly. */
-export function summaryOf(cat = catalogue()) {
+/** The blocks a page may place: those with an adapter that no owner
+ * ban refuses. The website pool's block segment (R4) is built from
+ * this list, so the maker, the reviewer and the judge read one list. */
+export function placeable(cat = catalogue()) {
   // a block the owner's UI bans would refuse on the page (the aurora
   // shaders: 4se-C09) is not offered, so no round is lost to it
   const allowed = (d) => !scanText('index.html', `<div data-mf-block="${
     d.id}" data-x='${JSON.stringify(d.props)}'>`).length;
-  return [...cat.values()].filter((d) => ADAPTERS[d.id] && allowed(d))
-    .map((d) =>
-    `- ${d.id}: ${d.what.join(' ')} props: ${Object.entries(
-      d.props.properties).map(propLine).join(', ')}`).join('\n');
+  return [...cat.values()].filter((d) => ADAPTERS[d.id] && allowed(d));
+}
+
+/** One block's line of the list: id, what it does, props. */
+export const blockLine = (d) => `- ${d.id}: ${d.what.join(' ')} props: `
+  + Object.entries(d.props.properties).map(propLine).join(', ');
+
+/** The block list as plain lines (name:type=default props). */
+export function summaryOf(cat = catalogue()) {
+  return placeable(cat).map(blockLine).join('\n');
 }
 
 /** The block list and the order's files, as the end of the task. */
