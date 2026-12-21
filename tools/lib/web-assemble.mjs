@@ -11,6 +11,7 @@ import path from 'node:path';
 import zlib from 'node:zlib';
 import { catalogue, parseMounts, placeFiles, plainOf, schemaTools }
   from './web-mounts.mjs';
+import { webBFaults } from './web-keys-check.mjs';
 import { ADAPTERS, HINTS, PICTURE_HOST, UNPLACEABLE }
   from './web-runtime/registry.mjs';
 import { mediaChecks } from './web-media-files.mjs';
@@ -76,7 +77,8 @@ async function check(m, cat, files, dir) {
   faults.push(...await stageFaults(d, full, m.inner, files));
   faults.push(...await fillFaults(d.id, m.inner, given, full, files));
   const media = faults.length ? { faults: [], extra: {} }
-    : mediaChecks(d, placed.props, { files, dir });
+    : await webBFaults(d, full, m.inner, { files, dir })
+      ?? mediaChecks(d, placed.props, { files, dir });
   faults.push(...media.faults);
   if (!plainOf(m.inner) && !/<img\b/i.test(m.inner)) {
     faults.push(`${m.id}: the mount holds no fallback content (the page `
