@@ -16,6 +16,7 @@ import {
 } from './concept-more.mjs';
 import { readText } from './read-text.mjs';
 import { conceptFingerprint } from './step-loop.mjs';
+import { elementAskFaults } from './concept-elements.mjs';
 
 const approvedOf = (body) => (Array.isArray(body?.landingConcepts)
   ? body.landingConcepts : []).filter((c) => c.status === 'approved');
@@ -46,5 +47,6 @@ export function conceptGateFaults(m, order, body, kept) {
       intakeOf(order)),
     ...docProblems(body, order, suiteRecordOf(order)),
     ...producedFaults(m, order, body), ...conceptAmbitionFaults(body),
+    ...elementAskFaults(approvedOf(body), order),
     ...conceptDistinctFaults(order, body)];
 }

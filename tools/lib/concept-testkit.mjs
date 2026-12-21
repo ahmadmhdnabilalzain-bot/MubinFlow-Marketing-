@@ -110,6 +110,7 @@ export function conceptInput(order, kept, bench, change = (b) => b) {
   brand: { logo: 'logo.svg', files: ['logo.svg'],
     colours: ['C9A227', '10151C'] },
   landingConcepts: [corrected(kept[0]), ...kept.slice(1), ...extra]
+    .map((c) => ({ ...c, elementFamily: 'buttons', elementMood: 'calm' }))
     .map((c, i) => (i < 5 ? { ...c, distinct: distinctOf(c, i) } : c)),
   conceptComments: [],
   conceptReview: { job: 'agency-only', bench,
