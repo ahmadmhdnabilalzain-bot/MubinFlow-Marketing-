@@ -38127,6 +38127,22 @@
    ]
   },
   {
+   "id": "org/card-fidelity-known.json:3",
+   "file": "org/card-fidelity-known.json",
+   "line": 3,
+   "words": [
+    "\"Clauses of ledger entries that their cards do not carry, ",
+    "as they\","
+   ],
+   "kinds": "logo-and-identity",
+   "check": "review",
+   "reasonKey": "guidance",
+   "reason": [
+    "guidance to an agent: the door hands it over (tested), and ",
+    "whether the work obeys it is judged by the reviewers"
+   ]
+  },
+  {
    "id": "org/category-rivals.json:821",
    "file": "org/category-rivals.json",
    "line": 821,
@@ -38931,36 +38947,6 @@
    ]
   },
   {
-   "id": "org/knowledge-map.json:3304",
-   "file": "org/knowledge-map.json",
-   "line": 3304,
-   "words": [
-    "\"why\": \"selling prices: read by the engine, never by a ",
-    "maker\""
-   ],
-   "kinds": "all",
-   "check": "code",
-   "evidence": [
-    "tools/gen-loop-services.test.mjs",
-    "tools/judging-service.test.mjs"
-   ]
-  },
-  {
-   "id": "org/knowledge-map.json:3308",
-   "file": "org/knowledge-map.json",
-   "line": 3308,
-   "words": [
-    "\"why\": \"selling prices: read by the engine, never by a ",
-    "maker\""
-   ],
-   "kinds": "all",
-   "check": "code",
-   "evidence": [
-    "tools/gen-loop-services.test.mjs",
-    "tools/judging-service.test.mjs"
-   ]
-  },
-  {
    "id": "org/knowledge-map.json:3312",
    "file": "org/knowledge-map.json",
    "line": 3312,
@@ -38979,6 +38965,36 @@
    "id": "org/knowledge-map.json:3316",
    "file": "org/knowledge-map.json",
    "line": 3316,
+   "words": [
+    "\"why\": \"selling prices: read by the engine, never by a ",
+    "maker\""
+   ],
+   "kinds": "all",
+   "check": "code",
+   "evidence": [
+    "tools/gen-loop-services.test.mjs",
+    "tools/judging-service.test.mjs"
+   ]
+  },
+  {
+   "id": "org/knowledge-map.json:3320",
+   "file": "org/knowledge-map.json",
+   "line": 3320,
+   "words": [
+    "\"why\": \"selling prices: read by the engine, never by a ",
+    "maker\""
+   ],
+   "kinds": "all",
+   "check": "code",
+   "evidence": [
+    "tools/gen-loop-services.test.mjs",
+    "tools/judging-service.test.mjs"
+   ]
+  },
+  {
+   "id": "org/knowledge-map.json:3324",
+   "file": "org/knowledge-map.json",
+   "line": 3324,
    "words": [
     "\"why\": \"selling prices: read by the engine, never by a ",
     "maker\""
@@ -41010,6 +41026,19 @@
    ]
   },
   {
+   "id": "org/ledger-supersedes.json:17",
+   "file": "org/ledger-supersedes.json",
+   "line": 17,
+   "words": [
+    "\"never (generate|make)[^.]*\\\\b4 ?k\\\\b[^.]*request\""
+   ],
+   "kinds": "all",
+   "check": "code",
+   "evidence": [
+    "tools/pool-audit-full.test.mjs"
+   ]
+  },
+  {
    "id": "org/master-plan-map.json:28",
    "file": "org/master-plan-map.json",
    "line": 28,
@@ -41219,6 +41248,34 @@
    "words": [
     "\"`keeps` is the call the export must make. exempt names an ",
     "export\","
+   ],
+   "kinds": "website",
+   "check": "code",
+   "evidence": [
+    "tools/option-keep.test.mjs"
+   ]
+  },
+  {
+   "id": "org/option-sites.json:85",
+   "file": "org/option-sites.json",
+   "line": 85,
+   "words": [
+    "\"why\": \"words library picks for a writer prompt; never ",
+    "shown to a client\""
+   ],
+   "kinds": "website",
+   "check": "code",
+   "evidence": [
+    "tools/option-keep.test.mjs"
+   ]
+  },
+  {
+   "id": "org/option-sites.json:97",
+   "file": "org/option-sites.json",
+   "line": 97,
+   "words": [
+    "\"why\": \"words the maker's picks for a writer prompt; never ",
+    "shown to a client\""
    ],
    "kinds": "website",
    "check": "code",

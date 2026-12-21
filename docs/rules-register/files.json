@@ -24,12 +24,12 @@
   },
   {
    "id": "HANDOVER.md",
-   "rules": 4,
+   "rules": 5,
    "kinds": "all",
    "words": [
     "Rule 4uw: the lead pushes this file at least every 30 ",
-    "minutes while ⏎ 'unsafe-eval' stays banned; --stub blocks ",
-    "model calls; bake cap 3;"
+    "minutes while ⏎ the banned three.js classes), ",
+    "FIX-STUDIO-RENDERED, gap-lib-pick part"
    ],
    "check": "review",
    "reasonKey": "guidance",
@@ -27598,6 +27598,20 @@
    ]
   },
   {
+   "id": "packages/marketing/src/marketing/services/concept-pick.ts",
+   "rules": 5,
+   "kinds": "all",
+   "words": [
+    "// a source (`registerCatalogue`); this file never names ",
+    "one. A source ⏎ // maker elements to design with, never a ",
+    "layout, a page or a download."
+   ],
+   "check": "code",
+   "evidence": [
+    "packages/marketing/tests/marketing/concept-pick.test.ts"
+   ]
+  },
+  {
    "id": "packages/marketing/src/marketing/services/council-arabic.ts",
    "rules": 2,
    "kinds": "all",
@@ -33893,6 +33907,19 @@
    ]
   },
   {
+   "id": "packages/shader-extra/src/mount.ts",
+   "rules": 1,
+   "kinds": "all",
+   "words": [
+    "/** Device pixels per CSS pixel: the block's ceiling, ",
+    "never above 2. */"
+   ],
+   "check": "code",
+   "evidence": [
+    "packages/shader-extra/tests/dpr-cap.test.ts"
+   ]
+  },
+  {
    "id": "packages/shader-library/src/looks/schema.ts",
    "rules": 1,
    "kinds": "all",
@@ -33904,6 +33931,19 @@
    "evidence": [
     "packages/shader-library/tests/context.test.ts",
     "packages/shader-library/tests/looks-browser.test.ts"
+   ]
+  },
+  {
+   "id": "packages/shader-library/src/runtime.ts",
+   "rules": 1,
+   "kinds": "all",
+   "words": [
+    "/** Device pixels per CSS pixel: the block's ceiling, ",
+    "never above 2. */"
+   ],
+   "check": "code",
+   "evidence": [
+    "packages/shader-library/tests/dpr-cap.test.ts"
    ]
   },
   {
@@ -35163,7 +35203,7 @@
   },
   {
    "id": "packages/site-runtime/src/fx/cursor-image/client-images.ts",
-   "rules": 2,
+   "rules": 3,
    "kinds": "website",
    "words": [
     "// bundles none and refuses the stock libraries by host, ",
@@ -35961,6 +36001,20 @@
    "check": "code",
    "evidence": [
     "packages/site-runtime/tests/shaders.test.ts"
+   ]
+  },
+  {
+   "id": "packages/site-runtime/src/three-kit.ts",
+   "rules": 1,
+   "kinds": "website",
+   "words": [
+    "// draw with, named one by one, never the whole library. A ",
+    "whole-library"
+   ],
+   "check": "code",
+   "evidence": [
+    "packages/site-runtime/tests/three-kit.test.ts",
+    "packages/site-runtime/tests/web-b-portal-entry.ts"
    ]
   },
   {

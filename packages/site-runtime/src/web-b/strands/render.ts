@@ -6,8 +6,9 @@
 import {
   BufferAttribute, BufferGeometry, Color, DoubleSide, Mesh,
   MeshBasicMaterial, PerspectiveCamera, PlaneGeometry, ShaderMaterial,
-  SphereGeometry, Vector3,
+  Vector3,
 } from "three";
+import { domeGeometry } from "./dome";
 import type { Strands, Surface } from "./verlet";
 
 export interface Look { root: string; tip: string; width: number }
@@ -122,8 +123,7 @@ export function surfaceMesh(s: Surface, colour: string): Mesh {
   const mat = new MeshBasicMaterial({
     color: new Color(colour).multiplyScalar(0.5) });
   if (s.kind === "dome") {
-    return new Mesh(new SphereGeometry(s.radius * 0.985, 48, 24, 0,
-      Math.PI * 2, 0, Math.PI / 2), mat);
+    return new Mesh(domeGeometry(s.radius * 0.985, 48, 12), mat);
   }
   const m = new Mesh(new PlaneGeometry(s.width, s.depth), mat);
   m.rotation.x = -Math.PI / 2; m.position.y = -0.002;

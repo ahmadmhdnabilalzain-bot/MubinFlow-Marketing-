@@ -102,7 +102,7 @@ export function drawGrid(ctx: Ctx, cells: Cells, spec: GridSpec, size: Size,
   const echo = o.reflect ? reflectRows(rows) : 0;
   const cw = size.w / cols, ch = size.h / (rows + echo);
   ctx.globalAlpha = 1;
-  ctx.fillStyle = "#05070d";
+  ctx.fillStyle = "#08080A";
   ctx.fillRect(0, 0, size.w, size.h);
   for (let r = 0; r < rows; r++) {
     for (let c = 0; c < cols; c++) {

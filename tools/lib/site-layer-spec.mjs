@@ -27,7 +27,8 @@ export function descriptionOf(html) {
 /** { spec } for one built page, or { why } when it cannot be made.
  * `deps.hero`: the order's hero picture, as a path from the site root
  * (copied beside index.html); it is the page's social image (og:image),
- * with the alt text `deps.heroAlt`. */
+ * with the alt text `deps.heroAlt`. `deps.icon`: the site-root path of
+ * the apple-touch-icon made from the client's own picture. */
 export function specFromPage(order, html, deps = {}) {
   const origin = originOf(order, deps);
   if (!origin) return { why: 'the order names no site address (origin)' };
@@ -50,6 +51,7 @@ export function specFromPage(order, html, deps = {}) {
     summary: description, facts: [], org: { name },
     pages: [{ path: '/', lang, title, description, core: true,
       ...(image ? { image, ...(imageAlt ? { imageAlt } : {}) } : {}),
+      ...(deps.icon ? { icon: deps.icon } : {}),
       ...(faq.length ? { faq } : {}),
       home: true, homeLabel: name }] } };
 }

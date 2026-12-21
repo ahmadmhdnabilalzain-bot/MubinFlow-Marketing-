@@ -2,7 +2,7 @@
 export const WEBCAM_GRID_CSS = `
 .wcg{display:grid;gap:.75rem;max-width:100%}
 .wcg__view{position:relative;width:100%;aspect-ratio:4/3;
-background:#05070d;border-radius:.5rem;overflow:hidden}
+background:#08080A;border-radius:.5rem;overflow:hidden}
 .wcg__canvas{display:block;width:100%;height:100%}
 .wcg__video{position:absolute;width:1px;height:1px;opacity:0;
 pointer-events:none}

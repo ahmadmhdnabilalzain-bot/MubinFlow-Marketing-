@@ -1,0 +1,27 @@
+{
+ "note": [
+  "Ledger entries replaced in part or whole by a later entry, for",
+  "check 12 of the pool audit (tools/lib/ledger-supersedes.mjs). Each",
+  "row: the old id, `by` (the later ids that replace it), `gone` (\"all\":",
+  "no card of the old id reaches a door; or regex sources that no card",
+  "text of it may match) and `why`. The check fails while a door still",
+  "carries what was replaced. A row whose old entry has left the ledger",
+  "is dropped. The lead reviews every row."
+ ],
+ "supersedes": {
+  "4dc": {
+   "by": ["4vz", "4wf"],
+   "gone": [
+    "unless[^.]*\\b4 ?k\\b",
+    "\\b4 ?k\\b[^.]*unless",
+    "never (generate|make)[^.]*\\b4 ?k\\b[^.]*request"
+   ],
+   "why": "4K is not offered or made now, and no client can choose it"
+  },
+  "4fz": {
+   "by": ["4gc"],
+   "gone": ["AED ?[24],?000"],
+   "why": "the shoot margin is a fixed 20 per cent of the shooter's price"
+  }
+ }
+}

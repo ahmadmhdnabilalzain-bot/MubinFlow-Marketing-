@@ -140,7 +140,7 @@
       "round": 1,
       "loop": {
         "version": 1,
-        "job": "INT-w-reach-web-assemble:website-build:2",
+        "job": "INT-w-reach-web-assemble:website-build:1",
         "kind": "website",
         "service": "website",
         "pool": {
@@ -193,7 +193,7 @@
         ],
         "adjustments": [],
         "status": "final",
-        "finalHash": "e71a7c962a8cc6865ca266b7a72fa3e4c6c5970e3833bc7b5fdcac8c6b1ca7f9"
+        "finalHash": "347a449c64bcfc0098dcd37aa509bf0e2715a3e44e0504a76194185aa901cc40"
       },
       "buildDir": "build",
       "origin": "https://sidr-salon.example",
@@ -216,8 +216,8 @@
           "atmos-hero",
           "portal-scene"
         ],
-        "runtimeGzip": 229967,
-        "hash": "sha256-Zi3OnNECYPIxjYrOXhqxEOeWer7euiVpL7Kg8tRiXgo="
+        "runtimeGzip": 183316,
+        "hash": "sha256-QEmxQgK1Xxcdz3Rv4MF3PCtnNXc4XvzqYyvMwQU1UvE="
       },
       "files": [
         "lab/cap/web-orders/hero/order/build/index.html"
@@ -227,9 +227,9 @@
       "returns": 0,
       "decidedBy": null,
       "done": true,
-      "started": "2026-12-21T07:28:37.822+04:00",
-      "finished": "2026-12-21T07:31:11.686+04:00",
-      "costUsd": 0.39164580000000004,
+      "started": "2026-12-21T10:47:51.878+04:00",
+      "finished": "2026-12-21T10:49:18.574+04:00",
+      "costUsd": 0.1362833,
       "orderFileVersion": 1
     }
   ]

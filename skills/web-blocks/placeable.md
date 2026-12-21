@@ -349,7 +349,7 @@ first time.
 - sdf-solid: A raymarched 3D solid in clay, lacquer, metal, glass or matcap,
   drawn in one WebGL2 shader over the page picture. props: shape:sphere |
   torus | gem | blob | star | link | ribbon="sphere", material:clay | lacquer
-  | metal | glass | matcap="clay", colour0:string="#10151c",
+  | metal | glass | matcap="clay", colour0:string="#111111",
   colour1:string="#2b3fff", colour2:string="#7d8cff",
   colour3:string="#f7c948", colour4:string="#f4f6f8", size:number=1,
   spin:number=0.4, tilt:number=0.3, twist:number=0, bend:number=0,
