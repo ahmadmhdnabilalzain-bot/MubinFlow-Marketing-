@@ -1,0 +1,17 @@
+{"pack":"external/_blender-bridge","dirs":[
+ {"dir":"","files":[
+  {"file":
+   "SKILL.md",
+   "hash":"89a2eb2e36",
+   "tags":[
+   "skills","blender","tools","report","checks","never","cost","files"
+  ],"sections":[
+   [12,1,"Bridge to the brought-in Blender skills"],
+   [17,2,"What you are and are not"],
+   [33,2,"Command to job"],
+   [51,2,"Where our pack wins"],
+   [85,2,"Not used"],
+   [97,2,"Where it serves"]
+  ]}
+ ]}
+]}

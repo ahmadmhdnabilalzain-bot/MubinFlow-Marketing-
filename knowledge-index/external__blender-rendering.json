@@ -1,0 +1,31 @@
+{"pack":"external/blender-rendering","dirs":[
+ {"dir":"","files":[
+  {"file":
+   "PROVENANCE.md",
+   "hash":"f87dbead82",
+   "tags":[
+   "skills","file","scripts","blender","line","nothing","read",
+   "repository"
+  ],"sections":[
+   [1,1,"Provenance: blender-rendering"],
+   [15,2,"Vetting"],
+   [30,2,"What was changed, and why"],
+   [34,2,"Where our pack wins"],
+   [41,2,"What was left out"]
+  ]},
+  {"file":
+   "SKILL.md",
+   "hash":"cc466cba22",
+   "tags":[
+   "render","frames","frame","previews","blend","cycles","blender",
+   "engine"
+  ],"sections":[
+   [10,1,"Render stills, frames and previews"],
+   [14,2,"Render an inexpensive proof"],
+   [28,2,"Without a usable GPU"],
+   [37,2,"Inspect a detail at delivery scale"],
+   [47,2,"Choose settings from the image"],
+   [54,2,"Deliver the requested files"]
+  ]}
+ ]}
+]}

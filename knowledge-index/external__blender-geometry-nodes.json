@@ -1,0 +1,43 @@
+{"pack":"external/blender-geometry-nodes","dirs":[
+ {"dir":"","files":[
+  {"file":
+   "PROVENANCE.md",
+   "hash":"2e3d4f5081",
+   "tags":[
+   "skills","file","scripts","blender","line","nothing","read",
+   "repository"
+  ],"sections":[
+   [1,1,"Provenance: blender-geometry-nodes"],
+   [15,2,"Vetting"],
+   [31,2,"What was changed, and why"],
+   [35,2,"Where our pack wins"],
+   [41,2,"What was left out"]
+  ]},
+  {"file":
+   "SKILL.md",
+   "hash":"1871319e2a",
+   "tags":[
+   "geometry","nodes","name","sockets","inputs","mesh","repeat","build"
+  ],"sections":[
+   [10,1,"Geometry Nodes"],
+   [14,2,"Inspect and build"],
+   [38,2,"Author a specification"],
+   [46,2,"Diagnose the data flow"]
+  ]}
+ ]},
+ {"dir":"references","files":[
+  {"file":
+   "recipes.md",
+   "hash":"0f9e4d3866",
+   "tags":[
+   "geometry","node","curve","float","names","dist","inst","json"
+  ],"sections":[
+   [1,1,"gnbuilder recipes (specs verified on 5.2)"],
+   [5,2,"Scatter instances on a surface"],
+   [25,2,"Pipe / cable along a curve"],
+   [39,2,"Repeat zone (iterative subdivide)"],
+   [50,2,"Store a mask attribute for shaders/export"],
+   [60,2,"Shader tree with the same builder"]
+  ]}
+ ]}
+]}

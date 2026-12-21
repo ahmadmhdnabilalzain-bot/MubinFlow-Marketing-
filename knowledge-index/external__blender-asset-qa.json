@@ -1,0 +1,28 @@
+{"pack":"external/blender-asset-qa","dirs":[
+ {"dir":"","files":[
+  {"file":
+   "PROVENANCE.md",
+   "hash":"bf76b3eff8",
+   "tags":[
+   "skills","file","scripts","blender","line","nothing","read",
+   "repository"
+  ],"sections":[
+   [1,1,"Provenance: blender-asset-qa"],
+   [15,2,"Vetting"],
+   [31,2,"What was changed, and why"],
+   [35,2,"Where our pack wins"],
+   [43,2,"What was left out"]
+  ]},
+  {"file":
+   "SKILL.md",
+   "hash":"907bb41bb0",
+   "tags":[
+   "checks","inspect","review","asset","material","parts","blend","wire"
+  ],"sections":[
+   [10,1,"Mesh and asset review"],
+   [14,2,"Get measurements and images"],
+   [33,2,"Prioritize defects"],
+   [48,2,"State coverage precisely"]
+  ]}
+ ]}
+]}

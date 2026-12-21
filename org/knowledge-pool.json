@@ -616,16 +616,16 @@
  },
  "segments": {
   "website/studies": {
-   "files": 2746,
-   "bytes": 14596142
+   "files": 2752,
+   "bytes": 14630499
   },
   "logo-and-identity/studies": {
    "files": 2244,
    "bytes": 11188917
   },
   "social-content/studies": {
-   "files": 2498,
-   "bytes": 12770352
+   "files": 2507,
+   "bytes": 12817392
   },
   "social-campaigns/studies": {
    "files": 2671,
@@ -656,16 +656,16 @@
    "bytes": 308906
   },
   "website/craft": {
-   "files": 1682,
-   "bytes": 11003786
+   "files": 1709,
+   "bytes": 11103003
   },
   "logo-and-identity/craft": {
-   "files": 886,
-   "bytes": 6085844
+   "files": 908,
+   "bytes": 6179537
   },
   "social-content/craft": {
-   "files": 1558,
-   "bytes": 10281908
+   "files": 1580,
+   "bytes": 10361949
   },
   "seo-geo/craft": {
    "files": 948,
@@ -676,12 +676,12 @@
    "bytes": 10855971
   },
   "ugc-photo-video/craft": {
-   "files": 1469,
-   "bytes": 9959605
+   "files": 1493,
+   "bytes": 10046139
   },
   "ugc-photo-video/studies": {
-   "files": 981,
-   "bytes": 5493259
+   "files": 990,
+   "bytes": 5540299
   },
   "seo-geo/studies": {
    "files": 828,
@@ -23547,6 +23547,15 @@
     ]
    },
    "external": {
+    "_blender-bridge": {
+     "SKILL.md": [
+      "Bridge to the brought-in Blender skills",
+      "Our own text. Held with those skills and listed...",
+      "53c1d67fd49561fa",
+      "craft",
+      5659
+     ]
+    },
     "_bridge": {
      "SKILL.md": [
       "Bridge to the brought-in motion skills",
@@ -23554,6 +23563,260 @@
       "3ab463354c69f972",
       "craft",
       4988
+     ]
+    },
+    "blender-animation": {
+     "PROVENANCE.md": [
+      "Provenance: blender-animation",
+      "(https://github.com/EL4CTEO/blender-skills)",
+      "f5bbf27a1f69ab5b",
+      "craft",
+      2022
+     ],
+     "SKILL.md": [
+      "Animation, retargeting and clip delivery",
+      "Decide which ID owns the keys, the intended act...",
+      "1db9d286127ee2f9",
+      "craft",
+      5607
+     ]
+    },
+    "blender-asset-qa": {
+     "PROVENANCE.md": [
+      "Provenance: blender-asset-qa",
+      "(https://github.com/EL4CTEO/blender-skills)",
+      "3c7470381dbf8508",
+      "craft",
+      2073
+     ],
+     "SKILL.md": [
+      "Mesh and asset review",
+      "Inspect one coherent asset at a time. Include p...",
+      "9cb0a903481c7012",
+      "craft",
+      5140
+     ]
+    },
+    "blender-camera-framing": {
+     "PROVENANCE.md": [
+      "Provenance: blender-camera-framing",
+      "(https://github.com/EL4CTEO/blender-skills)",
+      "d20d8b6f55cf2fa1",
+      "craft",
+      1962
+     ],
+     "SKILL.md": [
+      "Camera framing",
+      "Decide which edges of the subject are meant to...",
+      "67525faafe6c16f0",
+      "craft",
+      4621
+     ]
+    },
+    "blender-compositing": {
+     "PROVENANCE.md": [
+      "Provenance: blender-compositing",
+      "(https://github.com/EL4CTEO/blender-skills)",
+      "d91e95b10ef4324c",
+      "craft",
+      1950
+     ],
+     "SKILL.md": [
+      "Compositing and finishing",
+      "Start with the intended deliverable. A graded s...",
+      "442b7fc0cf51f4f3",
+      "craft",
+      3939
+     ]
+    },
+    "blender-core": {
+     "PROVENANCE.md": [
+      "Provenance: blender-core",
+      "(https://github.com/EL4CTEO/blender-skills)",
+      "6abd2da852a2874e",
+      "craft",
+      2724
+     ],
+     "SKILL.md": [
+      "Blender for agents",
+      "Supports Blender 5.2 LTS and 5.3. Prefer 5.3.1...",
+      "e4e0b1a2f5a65da6",
+      "craft",
+      8272
+     ],
+     "references": {
+      "api-changes-5x.md": [
+       "bpy migration from 4.x to 5.3",
+       "The [corrective release](https://developer.blen...",
+       "c66bb03897a49b71",
+       "studies",
+       11225
+      ],
+      "bpy-patterns.md": [
+       "Standalone bpy patterns for Blender 5.2 LTS and...",
+       "verts = [(0, 0, 0), (1, 0, 0), (1, 1, 0), (0, 1...",
+       "db076119575c5910",
+       "studies",
+       7762
+      ],
+      "workflows.md": [
+       "Plan multi-stage Blender work",
+       "Use this skill when the deliverable crosses sev...",
+       "a710ca48cfdd0399",
+       "studies",
+       4939
+      ]
+     },
+     "scripts": {
+      "skill_aliases.txt": [
+       "skill_aliases.txt",
+       "blender-workflow-recipes blender-core",
+       "8eb684272aed2a1a",
+       "craft",
+       165
+      ]
+     }
+    },
+    "blender-export-pipelines": {
+     "PROVENANCE.md": [
+      "Provenance: blender-export-pipelines",
+      "(https://github.com/EL4CTEO/blender-skills)",
+      "9f15b54f8e5a85f9",
+      "craft",
+      2259
+     ],
+     "SKILL.md": [
+      "Export and verify a delivery",
+      "Identify the receiving application, importer, f...",
+      "a751f2aaba780bd7",
+      "craft",
+      5410
+     ],
+     "references": {
+      "godot-web.md": [
+       "Godot 4.x and Web (glTF 2.0)",
+       "Godot 4.x and Web (glTF 2.0)",
+       "c9efd058d90279a6",
+       "studies",
+       3031
+      ],
+      "roblox.md": [
+       "Roblox asset handoff",
+       "Choose the target category before setting limit...",
+       "6f0f207c484d7f18",
+       "studies",
+       4407
+      ],
+      "unity.md": [
+       "Unity (2022 LTS / Unity 6)",
+       "Unity (2022 LTS / Unity 6)",
+       "6ed7fbaa57f6d8d0",
+       "studies",
+       2354
+      ],
+      "unreal.md": [
+       "Unreal Engine 5.x",
+       "Unreal Engine 5.x",
+       "426ee74fd6ea4b17",
+       "studies",
+       3483
+      ],
+      "verify-delivery.md": [
+       "Verify the delivered file",
+       "Use `check_export` to inspect the delivered fil...",
+       "a7ce665d311bc722",
+       "studies",
+       5901
+      ]
+     }
+    },
+    "blender-geometry-nodes": {
+     "PROVENANCE.md": [
+      "Provenance: blender-geometry-nodes",
+      "(https://github.com/EL4CTEO/blender-skills)",
+      "d154cff2c265f3da",
+      "craft",
+      1984
+     ],
+     "SKILL.md": [
+      "Geometry Nodes",
+      "Choose the representation first. Keep repeated...",
+      "c49a76ba0cb1606f",
+      "craft",
+      4620
+     ],
+     "references": {
+      "recipes.md": [
+       "gn_builder recipes (specs verified on 5.2)",
+       "Pass these as `spec=` (MCP) or save them as JSO...",
+       "9c2438db79ca4bca",
+       "studies",
+       3938
+      ]
+     }
+    },
+    "blender-lighting-lookdev": {
+     "PROVENANCE.md": [
+      "Provenance: blender-lighting-lookdev",
+      "(https://github.com/EL4CTEO/blender-skills)",
+      "cb2997ffcaf1fc03",
+      "craft",
+      2020
+     ],
+     "SKILL.md": [
+      "Lighting and look development",
+      "Use a repeatable lighting setup for material co...",
+      "a02c94462ffa08ca",
+      "craft",
+      4931
+     ]
+    },
+    "blender-rendering": {
+     "PROVENANCE.md": [
+      "Provenance: blender-rendering",
+      "(https://github.com/EL4CTEO/blender-skills)",
+      "bfd792dfea2c9b98",
+      "craft",
+      2008
+     ],
+     "SKILL.md": [
+      "Render stills, frames and previews",
+      "Confirm the active camera, resolution, pixel as...",
+      "799bf39d443c2691",
+      "craft",
+      6132
+     ]
+    },
+    "blender-simulation": {
+     "PROVENANCE.md": [
+      "Provenance: blender-simulation",
+      "(https://github.com/EL4CTEO/blender-skills)",
+      "667fb3067d33ad76",
+      "craft",
+      2036
+     ],
+     "SKILL.md": [
+      "Simulation and cached motion",
+      "Establish the frame rate, scale, gravity direct...",
+      "17b9ec2b1a4461e3",
+      "craft",
+      4507
+     ]
+    },
+    "blender-video-editing": {
+     "PROVENANCE.md": [
+      "Provenance: blender-video-editing",
+      "(https://github.com/EL4CTEO/blender-skills)",
+      "d7cb15dbe9725321",
+      "craft",
+      2126
+     ],
+     "SKILL.md": [
+      "Video editing and motion tracking",
+      "Choose the execution mode by task. Blender's Vi...",
+      "a1eb8ac9db06dd93",
+      "craft",
+      4367
      ]
     },
     "explainer-default": {

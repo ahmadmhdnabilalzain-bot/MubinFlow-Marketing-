@@ -11856,6 +11856,449 @@
     "social-content"
    ],
    "segment": "rules"
+  },
+  {
+   "match": "skills/external/_blender-bridge/SKILL.md",
+   "services": [
+    "ugc-photo-video",
+    "website",
+    "social-content",
+    "logo-and-identity"
+   ],
+   "in": {
+    "logo-and-identity": {
+     "segment": "craft"
+    }
+   }
+  },
+  {
+   "match": "skills/external/blender-core/PROVENANCE.md",
+   "services": [
+    "ugc-photo-video",
+    "website",
+    "social-content",
+    "logo-and-identity"
+   ],
+   "in": {
+    "logo-and-identity": {
+     "segment": "craft"
+    }
+   }
+  },
+  {
+   "match": "skills/external/blender-core/SKILL.md",
+   "services": [
+    "ugc-photo-video",
+    "website",
+    "social-content",
+    "logo-and-identity"
+   ],
+   "in": {
+    "logo-and-identity": {
+     "segment": "craft"
+    }
+   }
+  },
+  {
+   "match": [
+    "skills/external/blender-core/references/api-change",
+    "s-5x.md"
+   ],
+   "services": [
+    "ugc-photo-video",
+    "website",
+    "social-content",
+    "logo-and-identity"
+   ],
+   "in": {
+    "logo-and-identity": {
+     "segment": "craft"
+    }
+   }
+  },
+  {
+   "match": [
+    "skills/external/blender-core/references/bpy-patter",
+    "ns.md"
+   ],
+   "services": [
+    "ugc-photo-video",
+    "website",
+    "social-content",
+    "logo-and-identity"
+   ],
+   "in": {
+    "logo-and-identity": {
+     "segment": "craft"
+    }
+   }
+  },
+  {
+   "match": [
+    "skills/external/blender-core/references/workflows.",
+    "md"
+   ],
+   "services": [
+    "ugc-photo-video",
+    "website",
+    "social-content",
+    "logo-and-identity"
+   ],
+   "in": {
+    "logo-and-identity": {
+     "segment": "craft"
+    }
+   }
+  },
+  {
+   "match": [
+    "skills/external/blender-core/scripts/skill_aliases",
+    ".txt"
+   ],
+   "services": [
+    "ugc-photo-video",
+    "website",
+    "social-content",
+    "logo-and-identity"
+   ],
+   "in": {
+    "logo-and-identity": {
+     "segment": "craft"
+    }
+   }
+  },
+  {
+   "match": "skills/external/blender-animation/PROVENANCE.md",
+   "services": [
+    "ugc-photo-video",
+    "website",
+    "social-content",
+    "logo-and-identity"
+   ],
+   "in": {
+    "logo-and-identity": {
+     "segment": "craft"
+    }
+   }
+  },
+  {
+   "match": "skills/external/blender-animation/SKILL.md",
+   "services": [
+    "ugc-photo-video",
+    "website",
+    "social-content",
+    "logo-and-identity"
+   ],
+   "in": {
+    "logo-and-identity": {
+     "segment": "craft"
+    }
+   }
+  },
+  {
+   "match": [
+    "skills/external/blender-camera-framing/PROVENANCE.",
+    "md"
+   ],
+   "services": [
+    "ugc-photo-video",
+    "website",
+    "social-content",
+    "logo-and-identity"
+   ],
+   "in": {
+    "logo-and-identity": {
+     "segment": "craft"
+    }
+   }
+  },
+  {
+   "match": "skills/external/blender-camera-framing/SKILL.md",
+   "services": [
+    "ugc-photo-video",
+    "website",
+    "social-content",
+    "logo-and-identity"
+   ],
+   "in": {
+    "logo-and-identity": {
+     "segment": "craft"
+    }
+   }
+  },
+  {
+   "match": [
+    "skills/external/blender-lighting-lookdev/PROVENANC",
+    "E.md"
+   ],
+   "services": [
+    "ugc-photo-video",
+    "website",
+    "social-content",
+    "logo-and-identity"
+   ],
+   "in": {
+    "logo-and-identity": {
+     "segment": "craft"
+    }
+   }
+  },
+  {
+   "match": "skills/external/blender-lighting-lookdev/SKILL.md",
+   "services": [
+    "ugc-photo-video",
+    "website",
+    "social-content",
+    "logo-and-identity"
+   ],
+   "in": {
+    "logo-and-identity": {
+     "segment": "craft"
+    }
+   }
+  },
+  {
+   "match": "skills/external/blender-rendering/PROVENANCE.md",
+   "services": [
+    "ugc-photo-video",
+    "website",
+    "social-content",
+    "logo-and-identity"
+   ],
+   "in": {
+    "logo-and-identity": {
+     "segment": "craft"
+    }
+   }
+  },
+  {
+   "match": "skills/external/blender-rendering/SKILL.md",
+   "services": [
+    "ugc-photo-video",
+    "website",
+    "social-content",
+    "logo-and-identity"
+   ],
+   "in": {
+    "logo-and-identity": {
+     "segment": "craft"
+    }
+   }
+  },
+  {
+   "match": "skills/external/blender-compositing/PROVENANCE.md",
+   "services": [
+    "ugc-photo-video",
+    "website",
+    "social-content",
+    "logo-and-identity"
+   ],
+   "in": {
+    "logo-and-identity": {
+     "segment": "craft"
+    }
+   }
+  },
+  {
+   "match": "skills/external/blender-compositing/SKILL.md",
+   "services": [
+    "ugc-photo-video",
+    "website",
+    "social-content",
+    "logo-and-identity"
+   ],
+   "in": {
+    "logo-and-identity": {
+     "segment": "craft"
+    }
+   }
+  },
+  {
+   "match": [
+    "skills/external/blender-export-pipelines/reference",
+    "s/godot-web.md"
+   ],
+   "services": [
+    "ugc-photo-video",
+    "website",
+    "social-content"
+   ],
+   "in": {
+    "website": {
+     "segment": "craft"
+    }
+   }
+  },
+  {
+   "match": [
+    "skills/external/blender-export-pipelines/reference",
+    "s/roblox.md"
+   ],
+   "services": [
+    "ugc-photo-video",
+    "website",
+    "social-content"
+   ],
+   "in": {
+    "website": {
+     "segment": "craft"
+    }
+   }
+  },
+  {
+   "match": [
+    "skills/external/blender-export-pipelines/reference",
+    "s/unity.md"
+   ],
+   "services": [
+    "ugc-photo-video",
+    "website",
+    "social-content"
+   ],
+   "in": {
+    "website": {
+     "segment": "craft"
+    }
+   }
+  },
+  {
+   "match": [
+    "skills/external/blender-export-pipelines/reference",
+    "s/unreal.md"
+   ],
+   "services": [
+    "ugc-photo-video",
+    "website",
+    "social-content"
+   ],
+   "in": {
+    "website": {
+     "segment": "craft"
+    }
+   }
+  },
+  {
+   "match": [
+    "skills/external/blender-export-pipelines/reference",
+    "s/verify-delivery.md"
+   ],
+   "services": [
+    "ugc-photo-video",
+    "website",
+    "social-content"
+   ],
+   "in": {
+    "website": {
+     "segment": "craft"
+    }
+   }
+  },
+  {
+   "match": "skills/external/blender-asset-qa/PROVENANCE.md",
+   "services": [
+    "ugc-photo-video",
+    "website",
+    "social-content",
+    "logo-and-identity"
+   ],
+   "in": {
+    "logo-and-identity": {
+     "segment": "craft"
+    }
+   }
+  },
+  {
+   "match": "skills/external/blender-asset-qa/SKILL.md",
+   "services": [
+    "ugc-photo-video",
+    "website",
+    "social-content",
+    "logo-and-identity"
+   ],
+   "in": {
+    "logo-and-identity": {
+     "segment": "craft"
+    }
+   }
+  },
+  {
+   "match": [
+    "skills/external/blender-geometry-nodes/PROVENANCE.",
+    "md"
+   ],
+   "services": [
+    "ugc-photo-video",
+    "website",
+    "social-content",
+    "logo-and-identity"
+   ],
+   "in": {
+    "logo-and-identity": {
+     "segment": "craft"
+    }
+   }
+  },
+  {
+   "match": "skills/external/blender-geometry-nodes/SKILL.md",
+   "services": [
+    "ugc-photo-video",
+    "website",
+    "social-content",
+    "logo-and-identity"
+   ],
+   "in": {
+    "logo-and-identity": {
+     "segment": "craft"
+    }
+   }
+  },
+  {
+   "match": [
+    "skills/external/blender-geometry-nodes/references/",
+    "recipes.md"
+   ],
+   "services": [
+    "ugc-photo-video",
+    "website",
+    "social-content",
+    "logo-and-identity"
+   ],
+   "in": {
+    "logo-and-identity": {
+     "segment": "craft"
+    }
+   }
+  },
+  {
+   "match": "skills/external/blender-video-editing/SKILL.md",
+   "services": [
+    "ugc-photo-video",
+    "website"
+   ],
+   "byName": true,
+   "in": {
+    "website": {
+     "segment": "studies",
+     "inline": false
+    }
+   }
+  },
+  {
+   "match": [
+    "skills/external/blender-video-editing/PROVENANCE.m",
+    "d"
+   ],
+   "services": [
+    "ugc-photo-video",
+    "website"
+   ],
+   "byName": true,
+   "in": {
+    "website": {
+     "segment": "craft",
+     "inline": false
+    }
+   }
   }
  ]
 }
