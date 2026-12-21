@@ -6135,15 +6135,17 @@
     ]
    },
    "ours": [
-    "No path a maker can call (cap-map web-c, probe.txt)."
+    "Block path-scrub: a line drawn through the mount's",
+    "children as the visitor scrolls; an order places it."
    ],
    "gap": [
-    "Open, condition 2 of 4vy (an order reaches it): held out of the",
-    "catalogue by the ui bans (4sf). Unit capc-path-scrub:",
-    "docs/verification/capc-path-scrub.txt."
+    "Closed 2026-12-21: the line is built at run time, no",
+    "authored <svg>; passes the bans as they stand; in the",
+    "catalogue; test tools/web-gap-ban-fit-b.test.mjs."
    ],
    "unit": "capc-path-scrub",
-   "status": "open"
+   "status": "closed-with-proof",
+   "proof": "docs/verification/gap-ban-fit-b.txt"
   },
   {
    "id": "website.reactbits.cp04",
@@ -6269,15 +6271,17 @@
     ]
    },
    "ours": [
-    "No path a maker can call (cap-map web-c, probe.txt)."
+    "Block lanyard: a badge on a rope to grab and throw;",
+    "an order places it."
    ],
    "gap": [
-    "Open, condition 2 of 4vy (an order reaches it): held out of the",
-    "catalogue by size (1.6 MB gzip over the 450 KB page runtime). Unit",
-    "capc-lanyard: docs/verification/capc-lanyard.txt."
+    "Closed 2026-12-21: own rope solver replaces the physics",
+    "engine; page runtime 10 KB gzip under the 450 KB cap; in",
+    "the catalogue; test tools/web-gap-ban-fit-b.test.mjs."
    ],
    "unit": "capc-lanyard",
-   "status": "open"
+   "status": "closed-with-proof",
+   "proof": "docs/verification/gap-ban-fit-b.txt"
   },
   {
    "id": "website.reactbits.cp11",
