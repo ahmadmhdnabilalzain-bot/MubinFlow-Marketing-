@@ -17,7 +17,9 @@ function seen(nodeOptions?: string): string {
   const bin = path.join(dir, "next");
   writeFileSync(bin, "#!/bin/sh\necho \"$NODE_OPTIONS\"\n");
   chmodSync(bin, 0o755);
-  const env: NodeJS.ProcessEnv = { PATH: `${dir}:${process.env.PATH}` };
+  const env: NodeJS.ProcessEnv = { ...process.env,
+    PATH: `${dir}:${process.env.PATH}` };
+  delete env.NODE_OPTIONS;
   if (nodeOptions !== undefined) env.NODE_OPTIONS = nodeOptions;
   return execFileSync("sh", ["-c", pkg.scripts.start],
     { env, encoding: "utf8" }).trim();
