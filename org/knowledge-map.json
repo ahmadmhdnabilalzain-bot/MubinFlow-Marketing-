@@ -12188,25 +12188,6 @@
    }
   },
   {
-   "match": "skills/video-editing/SKILL.md",
-   "services": [
-    "ugc-photo-video",
-    "social-content",
-    "social-campaigns"
-   ],
-   "byName": true,
-   "in": {
-    "social-content": {
-     "segment": "studies",
-     "inline": false
-    },
-    "social-campaigns": {
-     "segment": "studies",
-     "inline": false
-    }
-   }
-  },
-  {
    "match": "docs/references/social-content/genfilm-retakes.md",
    "services": [
     "logo-and-identity",
@@ -12485,6 +12466,25 @@
    "in": {
     "ugc-photo-video": {
      "segment": "craft"
+    }
+   }
+  },
+  {
+   "match": "skills/video-editing/SKILL.md",
+   "services": [
+    "ugc-photo-video",
+    "social-content",
+    "social-campaigns"
+   ],
+   "byName": true,
+   "in": {
+    "social-content": {
+     "segment": "studies",
+     "inline": false
+    },
+    "social-campaigns": {
+     "segment": "studies",
+     "inline": false
     }
    }
   }

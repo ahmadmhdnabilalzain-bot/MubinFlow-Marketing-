@@ -1029,5 +1029,33 @@
   ],
   "due": "2026-12-22",
   "added": "2026-12-21"
+ },
+ {
+  "id": "4ww",
+  "grade": "partial",
+  "unit": "w-staging",
+  "plan": [
+   "Free private Render staging service built from the repo",
+   "image; health check passes; nothing public."
+  ],
+  "files": [
+   "docs/briefs/w-staging.md"
+  ],
+  "due": "2026-12-22",
+  "added": "2026-12-21"
+ },
+ {
+  "id": "4wx",
+  "grade": "partial",
+  "unit": "w-app-visuals",
+  "plan": [
+   "App screens made by our agents through the website",
+   "order flow from the library, judged to 4sb and 4sd."
+  ],
+  "files": [
+   "docs/briefs/w-staging.md"
+  ],
+  "due": "2026-12-23",
+  "added": "2026-12-21"
  }
 ]

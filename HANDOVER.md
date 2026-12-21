@@ -2,7 +2,7 @@
 
 ## START HERE (lead, 20 December 2026: new account)
 
-Updated: 2026-12-21T10:26Z
+Updated: 2026-12-21T10:39Z
 
 Rule 4uw: the lead pushes this file at least every 30 minutes while
 work runs. Live state is in "Running now" below. Rule 4ux: when load
@@ -39,6 +39,11 @@ of `claude/keen-hawking-l3f8cw`). Older state is in
   in parallel (image-look, mockup-still, mark-3d, relight-order; they
   append to web-bake-blocks.mjs and web-notes.mjs, resolve at merge).
   Chain E (cursor, fx, scroll blocks) starts after D merges. 24 running.
+- 10:39: merged w-review-film r3, fix-suite-3, w-concat-survey,
+  w-craft-motion-graphics; regen and ingest clean. LEDGER 4ww (free
+  private Render staging, unit W-STAGING) and 4wx (app visuals made by
+  our agents through the coded flow, after the freeze). HANDOVER
+  trimmed under 250 lines.
 - 10:26: merged w-review-seo-ads r3 (Zernio v2 ads, run door),
   w-capacity r1+r2 (16 places, maxRuns 450, vendor gate, disk-clean),
   w-video-acting (+Muse official guide), w-retrieval r3 (hybrid,
@@ -100,87 +105,7 @@ of `claude/keen-hawking-l3f8cw`). Older state is in
   path over 80 chars (worker fixing), FIX-SUITE-3, W-RETRIEVAL,
   W-CLIENT-MEMORY. reframe and captions tests need OpenCV and the
   captions Python packages in the deploy.
-- 07:30: parity-static audit merged (docs/plan/parity/social-static.md,
-  other-services.md; 13 open rows). Social static: no build gap. Ten
-  build workers started (branches claude/gap-parity-*): geo-files,
-  logo-mockups, logo-packaging, logo-signage, logo-naming, seo-themes,
-  seo-weekly, seo-placements, ads-forecast, seo-checks (S19-S21).
-  Logo units each add one line to brand-kit kit-extra.ts: resolve at
-  merge. Not started (owner calls): wallet pass, live shopping, PR,
-  follower growth, live AI-engine asks, interiors scope. 19 running.
-- 07:28: integration at ca2e00eca. Merged and accepted 13 more
-  (records in org/acceptance): fix-studio-rendered (554 rendered tests
-  pass with MARKETING_STUDIO_CHROMIUM set and `pnpm --filter
-  @payroll/marketing-studio assets`), fix-ui-bans-orders (0 breaches,
-  no exemptions; runtimes ship no three.js shape classes),
-  gap-lib-pick (concept names element, style and look families),
-  w-pool-checks (audit checks 11 card fidelity, 12 superseded rules,
-  token-true check 8). Pool audit --full: all PASS but check 5 (2
-  items, FIX-SUITE-3). Lead merge fix: duplicate client-group keys.
-  Running (12): FIX-SUITE-3, W-CARD-FIX (71 cards drop 111 clauses),
-  parity-web-a, parity-web-bc, parity-video, parity-static (brief
-  docs/briefs/w-parity-audit.md: re-verify the cap maps, track and
-  build what is truly missing), W-CAPTIONS, W-REFRAME,
-  W-CINETIC-ADOPT, W-BLENDER-ADOPT. Merge tree: worktree
-  scratchpad/wt-int; scripts m1.sh, mres.py, jmerge.py (3-way JSON).
-- 07:02: integration at 603ea768c. Merged and accepted gap-lib-3d,
-  gap-depth-relight, gap-cursors, gap-ban-fit-a (org/acceptance).
-  Merged (checks re-run, acceptance records to follow): gap-web-reach,
-  gap-lib-style, w-talent-signup, w-skills-adopt, w-launch-walk,
-  w-blender-survey, w-fable-pool (per-service doors switched; split
-  won 5/6 A/B; warm cache >= 90% on 10/11), fix-proposal-cost,
-  w-studies, and the 27-failure fixer (prompt-cache cost tests pass
-  again; gen-models carried by pointer). Full tools suite before the
-  last merges: 5720 pass, 23 fail; 19 left, all given to FIX-SUITE-3.
-  Running: FIX-SUITE-3, FIX-UI-BANS-ORDERS (told: no exemptions, remove
-  the banned three.js classes), FIX-STUDIO-RENDERED, gap-lib-pick part
-  c (style and look kinds), W-BLENDER-ADOPT (proofs run on RunPod:
-  owner says Blender lives there), W-CINETIC-ADOPT, W-POOL-CHECKS
-  (Fable plan items 6-8), W-CAPTIONS, W-REFRAME. Talent sign-up needs a
-  real e-mail provider before launch. 4t needs a paid graded run of
-  skills/social-design after green.
-- 06:05: merged and accepted gap-video-voice (t36 closed), gap-video-
-  measure (lip sync and face drift closed; host needs libegl1 and
-  libgles2), gap-lib-ui (4 to 20 families; orders reach them only
-  after LIB-11, now gap-lib-pick). Merged fix-studio-rendered but not
-  accepted: studio rendered.test.ts fails 2, sent back. Edit guard now
-  treats claude/gap-* as workers (973efa724). 4lr enforced by
-  tools/branch-delete.mjs. 4wh: trained character, enlarge and new
-  frames, relight after launch (not excepted). Fixer subagent on the
-  27 suite failures and the media-studio type error (incl. the two
-  prompt-cache cost tests). FIX-UI-BANS-ORDERS: 13 of 16 fixed; three
-  vendored three.js hits ruled vendored-bundle.
-- 05:46: owner rulings 4vz-4wg in the ledger (4K after launch, Arabic
-  does not hold the launch, self-serve and app-edit logo rows out,
-  talent sign-up in, no real-order runs now). fix-no-4k and w-debt-6
-  merged. 17 overdue debts re-dated with a next unit each; 4i
-  enforced. 18 workers running: W-FABLE-POOL, W-TALENT-SIGNUP,
-  FIX-UI-BANS-ORDERS, FIX-STUDIO-RENDERED, gap-ban-fit-a and b,
-  gap-depth-relight, gap-web-reach, gap-video-measure and voice,
-  gap-lib-ui, 3d and style, gap-cursors, W-LAUNCH-WALK,
-  W-SKILLS-ADOPT, W-STUDIES, FIX-PROPOSAL-COST (brief
-  docs/briefs/w-gap-unit.md, slice in each kickoff). Open rows left
-  after these: judged work (after green, 4vx), speed (after 4wg),
-  price (owner at launch), and 4pa/4pc model limits.
-- 05:10: workers done, branches in or to merge: cap-soc-static (10 of
-  11 rows; t15 people waits on the review hold), FIX-STUDIO-RENDERED
-  (studio 1898 pass; new CI job studio-tests fetches real media),
-  w-arabic-move-1 and 4 (seat tier refused by their auto mode; the lead
-  runs it). Seat-tier gate running from the lead for 33 groups after a
-  LanguageTool restart (first pass held: checker down). Fixer for the
-  last suite failures still running. W-METER-CEILINGS running.
-- 04:50: into the branch: cap-web-orders (24 rows), cap-soc-film (4),
-  cap-soc-3d (6), fix-film-describe, cap-web-bake (5), cap-scene-chat
-  (1), fix-followups-7 (5 of 6), w-arabic-move-3 and 5. No client
-  Arabic is left queued in code: every file is gated, sample,
-  matching, internal or fixed (58 groups gated). Suite fixes in:
-  over-length packs, Arabic apply after the move, call-site lists.
-  Records and full suite re-run follow. cap-soc-motion is re-merging
-  with the film code. Reported, to merge: cap-bake-exports (t05).
-  New: W-METER-CEILINGS (4i, sourced ceilings only). Owner items:
-  Gemini relay key and NODE_USE_ENV_PROXY=1 for judged social video;
-  charge for 4K exports or not; free-text Arabic chat replies.
-- 01:22 to 04:20 (21 December): merge and acceptance notes are in
+- 04:20 to 07:30 (21 December): merge and acceptance notes are in
   git history (git log -- HANDOVER.md) and org/acceptance/.
 - 19:10 owner terms (LEDGER 4vi): launch every service but
   ugc-photo-video; prices and the Opus review set by the owner at

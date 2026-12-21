@@ -5,38 +5,41 @@ token is counted as four characters unless a line says it was measured.
 
 ## What was upgraded (from git)
 
-154 commits touched the pool's map, scope, cards or door in the last day:
+160 commits touched the pool's map, scope, cards or door in the last day:
+- Regenerate after chain-e web segment, video-acting follow-up and capacity r2
+- Motion craft: short step text for the craft key; regenerate reel segment and
+  pool pages
+- Move more props to enums.md for the new blocks; list the first-day and split
+  inputs
+- Concat survey: freeze, join, clean and key edit steps
+- Motion craft: name a clean zone by position; retrieval check; fresh proof
 - Regenerate after pack-30 r2, result lessons, film review r2 and NB3 addendum
 - Record ingests of Muse prompting, short-film concepts and performance
   prompts
 - Bring the web segment under its cap: shorter lines for the cursor, fx and
   scroll blocks
+- Motion craft: richer openings for retrieval, counter props; proof script and
+  output
 - Ledger 4wv: keep the 80-character limit
 - Regenerate after the logo r2, calendar r3 and NB3 guide merges; ingest
   merged judging.md
 - Route Nano Banana 3 techniques to every service; add layered web art and
   carousel set rules
-- Cinematic reel film at the card rate (0.20 a second), with a rate test
-- Wrap long ingest lines
-- Bring Nano Banana 3 prompting knowledge to current best practice
-- W-PACK-30: social packages 16 and 30 a month across the packs
-- Regenerate after 4wu
-- Ledger 4wu: add the craft the owner did not send
 
-Ingest journal: 335 ingests on 2026-12-20, 2026-12-21.
+Ingest journal: 341 ingests on 2026-12-20, 2026-12-21.
 
 ## What it includes
 
-4886 sources, 27369 KB.
+4891 sources, 27408 KB.
 
 | segment | sources | size |
 | --- | --- | --- |
-| rules | 30 | 263 KB |
-| craft | 1707 | 10856 KB |
+| rules | 30 | 261 KB |
+| craft | 1711 | 10894 KB |
 | taste | 93 | 292 KB |
 | studies | 2758 | 14319 KB |
 | review-bar | 238 | 1243 KB |
-| order-steps | 60 | 396 KB |
+| order-steps | 61 | 399 KB |
 
 - rules: Ban lists, standards and owner rules binding every output
 - craft: How the work is made: playbooks, frameworks, matrices
@@ -48,7 +51,7 @@ Ingest journal: 335 ingests on 2026-12-20, 2026-12-21.
 ## Common knowledge copied into it
 
 1776 sources (10534 KB) are common to every service and copied into this one;
-2357 (12285 KB) are shared with some services; 753 (4550 KB) are this
+2362 (12321 KB) are shared with some services; 753 (4553 KB) are this
 service's own.
 - docs/standards/judge-standards.md (146 KB)
 - skills/measurement/sources.md (124 KB)
@@ -68,11 +71,11 @@ cached prefix; a seat with a shell may open a segment or read a source.
 
 | step | size | tokens (about) |
 | --- | --- | --- |
-| make | 452 KB | 115594 |
-| review | 275 KB | 70305 |
-| plan | 240 KB | 61352 |
-| study | 592 KB | 151637 |
-| all | 232 KB | 59462 |
+| make | 450 KB | 115220 |
+| review | 273 KB | 69802 |
+| plan | 238 KB | 60875 |
+| study | 590 KB | 151134 |
+| all | 230 KB | 58959 |
 
 - make opens: rules, craft, taste
 - review opens: rules, review-bar, taste
@@ -103,7 +106,7 @@ Left out of the pool on purpose:
 
 | part | characters | tokens (about) |
 | --- | --- | --- |
-| stable door prefix (cached) | 373436 | 93359 |
+| stable door prefix (cached) | 371423 | 92856 |
 | pack list after it | 462 | 116 |
 
 By size, 93.1 per cent of a call is the stable prefix, which a warm call reads

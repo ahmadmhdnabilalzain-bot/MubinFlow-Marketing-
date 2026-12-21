@@ -5,23 +5,26 @@ token is counted as four characters unless a line says it was measured.
 
 ## What was upgraded (from git)
 
-154 commits touched the pool's map, scope, cards or door in the last day:
+160 commits touched the pool's map, scope, cards or door in the last day:
+- Regenerate after chain-e web segment, video-acting follow-up and capacity r2
+- Motion craft: short step text for the craft key; regenerate reel segment and
+  pool pages
+- Move more props to enums.md for the new blocks; list the first-day and split
+  inputs
+- Concat survey: freeze, join, clean and key edit steps
+- Motion craft: name a clean zone by position; retrieval check; fresh proof
 - Regenerate after pack-30 r2, result lessons, film review r2 and NB3 addendum
 - Record ingests of Muse prompting, short-film concepts and performance
   prompts
 - Bring the web segment under its cap: shorter lines for the cursor, fx and
   scroll blocks
+- Motion craft: richer openings for retrieval, counter props; proof script and
+  output
 - Ledger 4wv: keep the 80-character limit
 - Regenerate after the logo r2, calendar r3 and NB3 guide merges; ingest
   merged judging.md
 - Route Nano Banana 3 techniques to every service; add layered web art and
   carousel set rules
-- Cinematic reel film at the card rate (0.20 a second), with a rate test
-- Wrap long ingest lines
-- Bring Nano Banana 3 prompting knowledge to current best practice
-- W-PACK-30: social packages 16 and 30 a month across the packs
-- Regenerate after 4wu
-- Ledger 4wu: add the craft the owner did not send
 
 Ingest journal: 18 ingests on 2026-12-20, 2026-12-21.
 

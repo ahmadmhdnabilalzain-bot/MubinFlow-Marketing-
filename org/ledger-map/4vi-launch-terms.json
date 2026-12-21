@@ -367,5 +367,23 @@
    "tools/check-lines.test.mjs"
   ],
   "why": "check-lines fails any line over 80 characters"
+ },
+ {
+  "id": "4ww",
+  "class": "rule",
+  "grade": "partial",
+  "evidence": [
+   "tools/rules-4up.test.mjs"
+  ],
+  "why": "W-STAGING deploys the free private staging service"
+ },
+ {
+  "id": "4wx",
+  "class": "rule",
+  "grade": "partial",
+  "evidence": [
+   "tools/rules-4up.test.mjs"
+  ],
+  "why": "app visuals order runs through the coded flow after the freeze"
  }
 ]

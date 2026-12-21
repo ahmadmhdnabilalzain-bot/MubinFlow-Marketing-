@@ -24,7 +24,7 @@
   },
   {
    "id": "HANDOVER.md",
-   "rules": 5,
+   "rules": 4,
    "kinds": "all",
    "words": [
     "Rule 4uw: the lead pushes this file at least every 30 ",
@@ -23187,6 +23187,19 @@
    "check": "code",
    "evidence": [
     "packages/edit/tests/interchange.test.ts"
+   ]
+  },
+  {
+   "id": "packages/edit/src/key.ts",
+   "rules": 1,
+   "kinds": "all",
+   "words": [
+    "// a subject from any background (that needs a model, see ",
+    "refuse.ts)."
+   ],
+   "check": "code",
+   "evidence": [
+    "packages/edit/tests/concat-gap.test.ts"
    ]
   },
   {
@@ -81420,6 +81433,69 @@
    ]
   },
   {
+   "id": "skills/motion-design/craft-faults-and-fixes.md",
+   "rules": 7,
+   "kinds": "ugc-photo-video",
+   "words": [
+    "measure the reviewer does not have is `not checked`, never ",
+    "`pass`. ⏎ last frame, at least 4.5 to 1; hold in frames ",
+    "against the reading time;"
+   ],
+   "check": "review",
+   "reasonKey": "guidance",
+   "reason": [
+    "guidance to an agent: the door hands it over (tested), and ",
+    "whether the work obeys it is judged by the reviewers"
+   ]
+  },
+  {
+   "id": "skills/motion-design/craft-grid-and-timing.md",
+   "rules": 8,
+   "kinds": "ugc-photo-video",
+   "words": [
+    "that set a 936 px text box sit inside it; the studio ",
+    "refuses text ⏎ caption never share a moment ",
+    "([MG-T3](craft-lines.md))."
+   ],
+   "check": "review",
+   "reasonKey": "guidance",
+   "reason": [
+    "guidance to an agent: the door hands it over (tested), and ",
+    "whether the work obeys it is judged by the reviewers"
+   ]
+  },
+  {
+   "id": "skills/motion-design/craft-lines.md",
+   "rules": 20,
+   "kinds": "ugc-photo-video",
+   "words": [
+    "An id that is not in this file is refused. A line cited ",
+    "must be ⏎ character, 12 frames at most. Arabic moves as a ",
+    "word or a line, never"
+   ],
+   "check": "review",
+   "reasonKey": "guidance",
+   "reason": [
+    "guidance to an agent: the door hands it over (tested), and ",
+    "whether the work obeys it is judged by the reviewers"
+   ]
+  },
+  {
+   "id": "skills/motion-design/craft-plates-by-model.md",
+   "rules": 9,
+   "kinds": "ugc-photo-video",
+   "words": [
+    "- **Words, numbers, marks**: Muse Video 2.0: never; Happy ",
+    "Wan: never; nano ⏎ banana 3: never."
+   ],
+   "check": "review",
+   "reasonKey": "guidance",
+   "reason": [
+    "guidance to an agent: the door hands it over (tested), and ",
+    "whether the work obeys it is judged by the reviewers"
+   ]
+  },
+  {
    "id": "skills/motion-design/depth-and-richness.md",
    "rules": 10,
    "kinds": "ugc-photo-video",
@@ -99210,6 +99286,22 @@
     "Noise reduction last in the chain, never on the loud music ",
     "bed. ⏎ - **Reverb**: do not remove heavy room echo by ",
     "processing; cover it"
+   ],
+   "check": "review",
+   "reasonKey": "guidance",
+   "reason": [
+    "guidance to an agent: the door hands it over (tested), and ",
+    "whether the work obeys it is judged by the reviewers"
+   ]
+  },
+  {
+   "id": "skills/video-editing/edit-bench-steps.md",
+   "rules": 3,
+   "kinds": "ugc-photo-video",
+   "words": [
+    "`at` must sit inside the clip, 0.05 s from either end. ⏎ ",
+    "refuses under 8 percent: a key on an ordinary background ",
+    "eats the"
    ],
    "check": "review",
    "reasonKey": "guidance",

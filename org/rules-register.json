@@ -27453,6 +27453,58 @@
    "kinds": "all"
   },
   {
+   "id": "L-4ww",
+   "source": {
+    "ledger": "4ww",
+    "file": "LEDGER.md"
+   },
+   "words": [
+    "Owner: \"Fine\" to a private staging deploy on the existing ",
+    "Render account at the free size, no domain, nothing ",
+    "public; the paid size (Standard, about USD 25 a month) ",
+    "comes back to the owner before launch. Unit: W-STAGING."
+   ],
+   "applies": [
+    "picture"
+   ],
+   "check": "review",
+   "reasonKey": "open",
+   "reason": [
+    "no code check fails on a breach yet (ledger map: partial). ",
+    "Free private Render staging service built from the repo ",
+    "image; health check passes; nothing public."
+   ],
+   "also": [
+    "tools/rules-4up.test.mjs"
+   ],
+   "kinds": "social-content social-campaigns ugc-photo-video"
+  },
+  {
+   "id": "L-4wx",
+   "source": {
+    "ledger": "4wx",
+    "file": "LEDGER.md"
+   },
+   "words": [
+    "\"But the app visuals I need them done from our agents\""
+   ],
+   "applies": [
+    "picture",
+    "flow"
+   ],
+   "check": "review",
+   "reasonKey": "open",
+   "reason": [
+    "no code check fails on a breach yet (ledger map: partial). ",
+    "App screens made by our agents through the website order ",
+    "flow from the library, judged to 4sb and 4sd."
+   ],
+   "also": [
+    "tools/rules-4up.test.mjs"
+   ],
+   "kinds": "social-content social-campaigns ugc-photo-video"
+  },
+  {
    "id": "am-1",
    "source": {
     "ledger": "4pt",

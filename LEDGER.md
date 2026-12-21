@@ -4024,3 +4024,15 @@ The owner's words are in
   W-CRAFT-PACK slices, W-CONCAT-SURVEY.
 - **4wv** (2026-12-21) Owner: "Keep the 80 characters limit". The
   80-character line rule (2026-11-25 engineering standard) stands.
+- **4ww** (2026-12-21) Owner: "Fine" to a private staging deploy on
+  the existing Render account at the free size, no domain, nothing
+  public; the paid size (Standard, about USD 25 a month) comes back to
+  the owner before launch. Unit: W-STAGING.
+- **4wx** (2026-12-21) Owner: "But the app visuals I need them done from
+  our agents"; "Since we have a massive library and knowledge there, it
+  would be smart to use them". Rule: the client app's visuals (screens,
+  pictures, motion) are made by our own agents through the coded order
+  flow (4lc), from our block library and knowledge pool, to the 4sb
+  pass mark and the 4sd bans, like our own site (4wq). Never drawn by
+  hand or by a side brief. Runs after the builds freeze, beside the
+  own-site order.
