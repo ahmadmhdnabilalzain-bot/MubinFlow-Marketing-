@@ -37,9 +37,19 @@ docs/history/handover-archive.md (top).
   USD 0.62 (jobs/mubinflow-ae-site/docs/concept-cards.json on
   claude/w-cards-1). Shown to the owner; pick or steer pending.
   Gap: no MubinFlow - Marketing app screens on file (asked the owner).
-- Running: W-CARDS-2 (session_01VEtrwn29WnGPFkcAYR3QLb, branch
-  claude/w-cards-2): Nano Banana pictures for the cards (4yh); the lead
-  runs the paid command (all five in parallel, about 2 minutes).
+- Owner picked card-s-3 "The Working Proof" (4yo). Card pictures: 5
+  Nano Banana first screens in 100 s, USD 1.48 (claude/w-cards-2,
+  jobs/mubinflow-ae-site/docs/card-preview).
+- Running (20:41Z): W-CARDS-3 (session_01VEtrwkAff6vGhy3vxDPPjG,
+  record pick, cards-expand), W-CLIENT-TIMELINE
+  (session_01VEtrwivSP8uQ5JyRZ61SzF, 4yn), FIX-SUITE-6
+  (session_01VEtrwjwHkxcdMSak6ZqXNj), W-BUILD-PRECHECK
+  (session_01VEtrwkCxL21iZy29T3QDXw), W-REVIEW cards
+  (session_01VEtrwjMiQ4kH9L3ziAW2Yn), W-ACCEPT-REOPEN
+  (session_01VEtrwmKpMjbHX2iESh68qY, the 36 records),
+  W-MARKETING-SCREENS (session_01VEtrwkwtVeHqNkm3aaExkx). The lead
+  runs every paid step. Next: expansion, Arabic headline gate, the
+  real build, owner review; app visuals (4wx) after builds freeze.
 - Reviewed; merge into integration still to do: W-CONVERGE-APPLY with
   its review (claude/w-review-converge, replay 57/57, patch 271 B);
   W-CARDS-1 stage 1 (claude/w-cards-1; needs its independent review).
