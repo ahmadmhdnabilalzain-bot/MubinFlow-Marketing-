@@ -61,6 +61,10 @@ export const ADAPTERS = {
   // the web-b interact and scroll group (W-WEB-ADAPT)
   'loader-intro': ['web-b/loader.ts', 'loaderIntro'],
   'keys-scroll': ['web-b/keys.ts', 'keysScroll'],
+  // the web-b blocks that need a build step first (W-GAP-WEB-REACH)
+  'msdf-text': ['web-b/msdf.ts', 'msdfText'],
+  'ar-viewer': ['web-b/ar.ts', 'arViewer'],
+  'audio-bed': ['web-b/audio.ts', 'audioBed'],
 };
 /** Folders of site-runtime/fx the bans keep out of the catalogue, and
  * why; a test fails if one reaches a catalogue, skill or pool segment. */
@@ -121,18 +125,27 @@ export const HINTS = {
     + 'stops: [{at: 0..1 or an anchor name, look: {opacity, translateY, '
     + 'scale...}}]}], at least 2 tracks of 3 stops, stops rising; '
     + 'props.anchors: {name: 0..1} shared by every track',
+  'msdf-text': 'the mount\'s own words, as real HTML, are drawn from a '
+    + 'font atlas the build makes from the brand font; props.text must '
+    + 'equal those words (at most 120 letters); props.font is an optional '
+    + '.ttf or .otf file of the order. Give the mount a height',
+  'ar-viewer': 'props.src is a plain .glb of the order (no Draco, '
+    + 'meshopt or KTX2) and props.poster a picture; the viewer is inside '
+    + 'the page script and adds about 200 KB gzip, so place few other '
+    + '3D blocks on the page. The mount\'s words must not speak of AR: '
+    + 'the block shows its own button only where the device has AR',
+  'audio-bed': 'sound that waits for a visible toggle; the build makes '
+    + 'the files. props.cues: [{id, voice: tick|chime|low|rise (or src: '
+    + 'a sound file of the order), on: click|hover with selector (#id, '
+    + '.class or tag of an element in the mount), or enter|leave with '
+    + 'chapter}], props.chapters: [{id, from, to}] as 0..1 of the '
+    + 'scroll, props.bed: "pad" for an ambient bed',
   'env-scene': 'draws a world behind the mount\'s text; keep the text '
     + 'light and short, on the mount',
 };
 
 // Blocks of the web-b group that no page can place, and why. The
 // assembler says the reason in words; the maker is not offered them.
-export const UNPLACEABLE = {
-  'ar-viewer': 'it opens the device\'s own AR session, which asks the '
-    + 'visitor for the camera, and its viewer is a separate vendor script '
-    + 'that the page\'s one-script policy does not allow',
-  'msdf-text': 'it needs a signed-distance font atlas and a text shaper '
-    + 'file, and an order holds neither',
-  'audio-bed': 'it needs a manifest of sound files and a visible toggle '
-    + 'the order does not define; sound stays off the page',
-};
+// None is held now: msdf-text, ar-viewer and audio-bed are placed
+// through a build step (tools/lib/web-reach-b.mjs).
+export const UNPLACEABLE = {};

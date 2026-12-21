@@ -11,7 +11,7 @@ import path from 'node:path';
 import { register } from 'tsx/esm/api';
 import { assemble, summaryOf, assembledFaults, fileNotes }
   from './lib/web-assemble.mjs';
-import { ADAPTERS } from './lib/web-runtime/registry.mjs';
+import { ADAPTERS, UNPLACEABLE } from './lib/web-runtime/registry.mjs';
 import { glbFacts, MODEL_MAX } from './lib/web-media-files.mjs';
 import { catalogue } from './lib/web-mounts.mjs';
 
@@ -61,7 +61,7 @@ test('the media blocks all have an adapter and a one-line registry row',
       assert.ok(ADAPTERS[id], `${id} has no adapter`);
     }
     assert.match(summaryOf(), /explode-product: .*glbUrl:string/);
-    assert.equal(ADAPTERS['ar-viewer'], undefined);
+    assert.ok(ADAPTERS['ar-viewer']);
   });
 
 test('video blocks mount from their mounts and bundle with one hash',
@@ -174,13 +174,16 @@ test('an order with no model refuses the blocks that need one', async () => {
   }
 });
 
-test('blocks no page can place are refused with the reason', async () => {
+test('no web-b block is held out of a page now; the three that '
+  + 'need a build step are placed through it', async () => {
+  assert.deepEqual(UNPLACEABLE, {});
   const o = await dirWith();
   const say = (id) => refuse(o, id, {});
-  assert.match(await say('ar-viewer'), /camera/);
-  assert.match(await say('msdf-text'), /font atlas/);
-  assert.match(await say('audio-bed'), /sound/);
-  assert.ok(!/- ar-viewer:/.test(summaryOf()));
+  assert.match(await say('msdf-text'), /must hold the same text/);
+  assert.match(await say('audio-bed'), /at least one cue or a bed/);
+  for (const id of ['ar-viewer', 'msdf-text', 'audio-bed']) {
+    assert.match(summaryOf(), new RegExp(`- ${id}:`));
+  }
 });
 
 test('a strands block mounts and needs no file', async () => {
