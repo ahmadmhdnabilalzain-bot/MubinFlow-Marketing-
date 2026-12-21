@@ -38,3 +38,15 @@ export function otherOrder() {
     freshEyes: { sector: ['clinic', 'health'], offer: ['booking',
       'software'] } };
 }
+
+/** The own-site order as it stood before its concept was written: a test
+ * of the card path starts there, however far the live order has gone. */
+export function beforeConcept(order) {
+  const early = (a) => ['assessment-website', 'council-record',
+    'client-brief'].includes(a);
+  const keep = (rows) => (rows ?? []).filter((r) => early(r.artifact));
+  const { waits, arabicHeadlines, ownerPick, ...rest } = order;
+  return { ...rest, signed: (order.signed ?? []).filter(early),
+    records: keep(order.records), approvals: keep(order.approvals),
+    awaiting: keep(order.awaiting) };
+}
