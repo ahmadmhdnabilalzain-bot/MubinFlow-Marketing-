@@ -1,4 +1,5 @@
-import { describe, expect, it } from "vitest";
+import { describe, expect, it, vi } from "vitest";
+import { clientGroupShown } from "../../../org/client-arabic/lines";
 import * as editor from "../src/index";
 import {
   FINISH_CONTROLS, finishAdjust, finishValues,
@@ -23,12 +24,25 @@ describe("the finishing controls", () => {
         .not.toEqual(Array.from(src.data));
     }
   });
-  it("names every control in English and Arabic", () => {
+  it("names every control in English and Arabic once gated", () => {
+    // 4me: the Arabic shows only when its group has a passing record;
+    // until then the Arabic place holds the English.
+    const shown = clientGroupShown("finish-controls.exposure");
     for (const c of FINISH_CONTROLS) {
       expect(c.en.length).toBeGreaterThan(0);
-      expect(c.ar).toMatch(/[\u0600-\u06ff]/);
+      if (shown) expect(c.ar).toMatch(/[\u0600-\u06ff]/);
+      else expect(c.ar).toBe(c.en);
     }
   });
+  it("shows the English in the Arabic place before the gate passes",
+    async () => {
+      vi.resetModules();
+      vi.doMock("../../../org/client-arabic/gated.json", () => ({
+        default: { gated: [] } }));
+      const m = await import("../src/controls");
+      for (const c of m.FINISH_CONTROLS) expect(c.ar).toBe(c.en);
+      vi.doUnmock("../../../org/client-arabic/gated.json");
+    });
   it("offers no look and no pack (4tj)", () => {
     expect(Object.keys(editor).join(" ")).not.toMatch(/pack|look|zip/i);
     expect(FINISH_CONTROLS.map((c) => c.key).join(" "))

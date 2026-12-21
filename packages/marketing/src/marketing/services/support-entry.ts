@@ -3,7 +3,8 @@
 // the client record's outbox. Nothing is sent from here and no person
 // is told: the seat reads its entries.
 import {
-  MarketingSupportEntry as Entry, type MarketingSupportTopic,
+  marketingClientLine, MarketingSupportEntry as Entry,
+  type MarketingSupportTopic,
 } from "@payroll/contract";
 import type { MarketingSupportEntry } from "@payroll/contract";
 import { marketingOk, marketingRefuse, type MarketingAnswer }
@@ -24,8 +25,7 @@ export type MarketingSupportInput = {
   order?: string | undefined; message: string; lang: "en" | "ar" };
 
 const one = (s: string) => s.replace(/\s+/g, " ").trim();
-const ACK = { en: "We have your message and will reply by e-mail.",
-  ar: "استلمنا رسالتك وسنرد عليك عبر البريد الإلكتروني." };
+const ACK = marketingClientLine("support-entry.ack");
 
 /** Files the entry and queues its acknowledgement. */
 export async function marketingFileSupport(env: MarketingSupportEnv,
@@ -75,6 +75,5 @@ function forwardText(e: MarketingSupportEntry) {
     + `${e.signedIn ? "client " + e.client : "visitor"}`
     + `${e.order ? " | order " + e.order : ""} | seat ${e.seat} | `
     + e.message.slice(0, 700);
-  return { en: `Support entry ${e.id}: ${body}`,
-    ar: `طلب دعم ${e.id}: ${body}` };
+  return marketingClientLine("support-entry.forward", { id: e.id, body });
 }

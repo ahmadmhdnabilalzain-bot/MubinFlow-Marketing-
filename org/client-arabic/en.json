@@ -1018,5 +1018,11 @@
       "(for example yourname.ae). Please correct it on your order ",
       "page and we will hand the site over straight after."
     ]
+  },
+  "finish-controls": {
+    "exposure": "Brightness",
+    "contrast": "Contrast",
+    "saturation": "Colour strength",
+    "warmth": "Warmth"
   }
 }

@@ -1,0 +1,68 @@
+{
+  "en": {
+    "alert": [
+      "Comments on {name} have risen sharply, and ",
+      "many are unhappy or make serious claims. ",
+      "Nothing new is spent and no automatic reply ",
+      "goes out. Our plan now: one calm voice and ",
+      "one clear line; honest criticism is never ",
+      "hidden (only abuse, spam and personal ",
+      "details); the evidence is saved with its ",
+      "times. Please read the comments and tell us ",
+      "the line you want. Nothing restarts by ",
+      "itself: when it is calm, tell us in the app ",
+      "and your ads and replies start again. Silence ",
+      "never restarts them."
+    ],
+    "major": " This is a major rise, so please answer today.",
+    "sensitive": [
+      " The subject is sensitive: please speak to us ",
+      "before anything is said in public."
+    ],
+    "notPaused": [
+      "We could not pause {names} yet and are trying ",
+      "again. We will tell you when it is done."
+    ],
+    "liftedAll": [
+      "Thank you: you lifted the hold. Your ads ",
+      "start again within the amount you approved, ",
+      "and automatic replies resume."
+    ],
+    "liftedOne": [
+      "Thank you: that hold is lifted. Another one ",
+      "is still open, so nothing restarts yet."
+    ]
+  },
+  "ar": {
+    "alert": [
+      "ارتفعت التعليقات على {name} ارتفاعًا حادًا، ",
+      "وكثير منها غاضب أو يتضمن ادعاءات جدية. لا ",
+      "يُصرف شيء جديد ولا يخرج أي رد تلقائي. خطتنا ",
+      "الآن: صوت هادئ واحد وعبارة واضحة واحدة؛ لا ",
+      "نخفي النقد الصادق (نخفي فقط الإساءة والرسائل ",
+      "المزعجة والبيانات الشخصية)؛ ونحفظ الأدلة مع ",
+      "أوقاتها. نرجو قراءة التعليقات وإخبارنا ",
+      "بالعبارة المناسبة لكم. لا يعود شيء من تلقاء ",
+      "نفسه: حين يهدأ الوضع أخبرونا من التطبيق فتعود ",
+      "إعلاناتكم وردودكم. الصمت لا يعيدها أبدًا."
+    ],
+    "major": " الارتفاع كبير، فنرجو أن تردوا علينا اليوم.",
+    "sensitive": [
+      " الموضوع حساس: نرجو أن تتواصلوا معنا قبل أن ",
+      "يُقال شيء علنًا."
+    ],
+    "notPaused": [
+      "لم نتمكن بعد من إيقاف {names} ونعيد المحاولة. ",
+      "سنخبركم عند الانتهاء."
+    ],
+    "liftedAll": [
+      "شكرًا لكم: رفعتم الإيقاف. تعود إعلاناتكم ضمن ",
+      "المبلغ الذي وافقتم عليه وتُستأنف الردود ",
+      "التلقائية."
+    ],
+    "liftedOne": [
+      "شكرًا لكم: رُفع ذلك الإيقاف. ما زال آخر ",
+      "مفتوحًا، فلا يعود شيء بعد."
+    ]
+  }
+}

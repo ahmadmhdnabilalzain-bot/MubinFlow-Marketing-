@@ -3,7 +3,9 @@
 // answer once (the log) and queues the client's answer in both
 // languages. It moves no money: a refund the owner approves is carried
 // out by the payment side, which this does not touch.
-import type { MarketingOwnerAnswer } from "@payroll/contract";
+import {
+  marketingClientLine, type MarketingOwnerAnswer,
+} from "@payroll/contract";
 import { marketingOk, marketingRefuse, type MarketingAnswer }
   from "../ports/common";
 import type { MarketingStore } from "../ports/store";
@@ -13,13 +15,8 @@ export type MarketingDecision =
   | { kind: "reply"; en: string; ar: string };
 
 const WORDS = {
-  approve: { en: "Management has approved your request. We will carry "
-    + "it out and write to you with the details.",
-  ar: "وافقت الإدارة على طلبك. سنقوم بتنفيذه ونراسلك بالتفاصيل." },
-  decline: { en: "Management has looked at your request and cannot "
-    + "approve it. Everything agreed in your order stays as it is.",
-  ar: "نظرت الإدارة في طلبك وتعذّرت الموافقة عليه. ويبقى كل ما اتُّفق "
-    + "عليه في طلبك كما هو." } };
+  approve: marketingClientLine("support-decide.approve"),
+  decline: marketingClientLine("support-decide.decline") };
 const one = (s: string) => s.replace(/\s+/g, " ").trim().slice(0, 1200);
 
 type Env = { store: MarketingStore; now: () => string };

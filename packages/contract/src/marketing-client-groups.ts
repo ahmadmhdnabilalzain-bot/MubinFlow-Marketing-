@@ -42,6 +42,44 @@ import gAdsOrder from
   "../../../org/client-arabic/groups/ads-order.json";
 import gScheduleOrder from
   "../../../org/client-arabic/groups/schedule-order.json";
+import gAdsClose from
+  "../../../org/client-arabic/groups/ads-close.json";
+import gAdsCommerce from
+  "../../../org/client-arabic/groups/ads-commerce.json";
+import gAdsCore from
+  "../../../org/client-arabic/groups/ads-core.json";
+import gAdsCrisis from
+  "../../../org/client-arabic/groups/ads-crisis.json";
+import gAdsListen from
+  "../../../org/client-arabic/groups/ads-listen.json";
+import gAdsPreflight from
+  "../../../org/client-arabic/groups/ads-preflight.json";
+import gAdsPreview from
+  "../../../org/client-arabic/groups/ads-preview.json";
+import gAdsReplies from
+  "../../../org/client-arabic/groups/ads-replies.json";
+import gAdsReport from
+  "../../../org/client-arabic/groups/ads-report.json";
+import gAdsRun from
+  "../../../org/client-arabic/groups/ads-run.json";
+import gAdsRepliesDoor from
+  "../../../org/client-arabic/groups/ads-replies-door.json";
+import gSceneChat from
+  "../../../org/client-arabic/groups/scene-chat.json";
+import gLogoReadme from
+  "../../../org/client-arabic/groups/logo-readme.json";
+import gSocialReportRoi from
+  "../../../org/client-arabic/groups/social-report-roi.json";
+import gClientQuestions from
+  "../../../org/client-arabic/groups/client-questions.json";
+import gWatermark from
+  "../../../org/client-arabic/groups/watermark.json";
+import gSupportAnswer from
+  "../../../org/client-arabic/groups/support-answer.json";
+import gSupportDecide from
+  "../../../org/client-arabic/groups/support-decide.json";
+import gSupportEntry from
+  "../../../org/client-arabic/groups/support-entry.json";
 
 type Group = Readonly<Record<string, string | readonly string[]>>;
 type File = { readonly en: Group; readonly ar: Group };
@@ -66,6 +104,25 @@ const FILES: Readonly<Record<string, File>> = {
   social: gSocial,
   "ads-order": gAdsOrder,
   "schedule-order": gScheduleOrder,
+  "ads-replies-door": gAdsRepliesDoor,
+  "scene-chat": gSceneChat,
+  "logo-readme": gLogoReadme,
+  "social-report-roi": gSocialReportRoi,
+  "client-questions": gClientQuestions,
+  "watermark": gWatermark,
+  "support-answer": gSupportAnswer,
+  "support-decide": gSupportDecide,
+  "support-entry": gSupportEntry,
+  "ads-close": gAdsClose,
+  "ads-commerce": gAdsCommerce,
+  "ads-core": gAdsCore,
+  "ads-crisis": gAdsCrisis,
+  "ads-listen": gAdsListen,
+  "ads-preflight": gAdsPreflight,
+  "ads-preview": gAdsPreview,
+  "ads-replies": gAdsReplies,
+  "ads-report": gAdsReport,
+  "ads-run": gAdsRun,
 };
 
 /** The groups held as files, in one language. */

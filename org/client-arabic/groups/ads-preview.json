@@ -1,0 +1,48 @@
+{
+  "en": {
+    "standIn": "Fresh and made for you. Order today.",
+    "platformLine": [
+      "{name} up to AED {daily} a day for {days} ",
+      "days (AED {total})"
+    ],
+    "plan": [
+      "Your ads plan is ready to see. Budget: AED ",
+      "{total} in all, from {start}: {platforms}. ",
+      "Your ads: {ads}. Sign in and open the link to ",
+      "approve an ad or tell us what to change. It ",
+      "is your own budget, paid to the platforms; ",
+      "nothing is spent until you approve it."
+    ],
+    "roundOk": [
+      "We are changing this ad as you asked (change ",
+      "{n} of 2)."
+    ],
+    "roundOut": [
+      "This ad has had its two changes. We would be ",
+      "glad to make you a new ad instead."
+    ]
+  },
+  "ar": {
+    "standIn": "طازج ومصنوع لكم. قدّموا طلبكم اليوم.",
+    "platformLine": [
+      "‏{name}: بحد أقصى {daily} درهم في اليوم، وعدد ",
+      "الأيام: {days} (الإجمالي {total} درهم)"
+    ],
+    "plan": [
+      "خِطَّة إعلاناتكم جاهزة للمعاينة. الميزانية {total} ",
+      "درهم إجمالًا ابتداءً من {start}: {platforms}. ",
+      "إعلاناتكم: {ads}. سجّلوا الدخول وافتحوا الوصلة ",
+      "للموافقة على إعلان أو إخبارنا بما نغيّره. الميزانية ",
+      "ميزانيتكم الخاصة وتُدفع للمنصات، ولن يُصرف شيء قبل ",
+      "موافقتكم."
+    ],
+    "roundOk": [
+      "نعدّل هذا الإعلان كما طلبتم (التعديل {n} من ",
+      "2)."
+    ],
+    "roundOut": [
+      "استُخدم تعديلا هذا الإعلان. يسعدنا أن نصنع ",
+      "لكم إعلانًا جديدًا بدلًا منه."
+    ]
+  }
+}

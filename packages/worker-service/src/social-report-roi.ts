@@ -8,6 +8,7 @@
 import type { Totals } from "@payroll/marketing-connect-zernio";
 import type { ServiceRecords } from "./records";
 import type { Words } from "./schedule-order-texts";
+import { adsLine } from "./ads-lines";
 
 export const REPORTED = "period-reported";
 export type Reported = { enquiries?: number; at?: string };
@@ -37,51 +38,33 @@ export async function recordEnquiries(records: ServiceRecords,
   return true;
 }
 
+const L = (k: string, v: Record<string, string | number> = {}): Words =>
+  adsLine(`social-report-roi.${k}`, v);
+
 function reach(t: Totals, c: Change): Words {
-  if (t.reach === 0) return {
-    en: "reach: not measurable yet, the platforms have sent no count",
-    ar: "الوصول: لا يمكن قياسه بعد، فلم ترسل المنصات أي رقم" };
-  return c.reach === null ? {
-    en: `reach ${t.reach}, there is no earlier period to compare with`,
-    ar: `الوصول ${t.reach}، لا توجد فترة سابقة للمقارنة` } : {
-    en: `reach changed by ${c.reach} per cent against the period before `
-      + `we started, to ${t.reach}`,
-    ar: `تغيّر الوصول بنسبة ${c.reach} بالمئة مقارنة بالفترة التي سبقت `
-      + `بدايتنا، ليبلغ ${t.reach}` };
+  if (t.reach === 0) return L("reachNone");
+  return c.reach === null ? L("reachAlone", { reach: t.reach })
+    : L("reachChanged", { change: c.reach, reach: t.reach });
 }
 
-const clicks = (t: Totals): Words => t.posts === 0 ? {
-  en: "link clicks: not measurable yet, nothing was posted in the period",
-  ar: "نقرات الروابط: لا يمكن قياسها بعد، فلم يُنشر شيء في الفترة" }
-  : t.clicks === 0 ? {
-    en: "link clicks: the platforms recorded none",
-    ar: "نقرات الروابط: لم تسجّل المنصات أي نقرة" }
-    : { en: `${t.clicks} link ${t.clicks === 1 ? "click" : "clicks"}`,
-      ar: `عدد النقرات على الروابط: ${t.clicks}` };
+const clicks = (t: Totals): Words => t.posts === 0 ? L("clicksNoPosts")
+  : t.clicks === 0 ? L("clicksNone") : t.clicks === 1 ? L("clickOne")
+    : L("clicksMany", { n: t.clicks });
 
-const enquiries = (r: Reported): Words => r.enquiries === undefined ? {
-  en: "Enquiries: not measurable yet. We only know the enquiries you tell "
-    + "us about; send us the number you counted and we will add it.",
-  ar: "الاستفسارات: لا يمكن قياسها بعد، فنحن لا نعرف إلا ما تخبروننا به؛ "
-    + "أرسلوا لنا العدد الذي سجلتموه ونضيفه." } : {
-  en: `What you told us: ${r.enquiries} `
-    + `${r.enquiries === 1 ? "enquiry" : "enquiries"}.`,
-  ar: `ما أخبرتمونا به: عدد الاستفسارات ${r.enquiries}.` };
+const enquiries = (r: Reported): Words => r.enquiries === undefined
+  ? L("enquiriesNone") : r.enquiries === 1 ? L("enquiriesOne")
+    : L("enquiriesMany", { n: r.enquiries });
 
 /** The report: posted, recorded by the platforms, told by the client. */
 export function roiReport(g: Range, t: Totals, c: Change,
   rep: Reported): Words {
   const r = reach(t, c), k = clicks(t), q = enquiries(rep);
-  return {
-    en: `Your report for ${g.from} to ${g.to}. What we posted: ${t.posts} `
-      + `${t.posts === 1 ? "post" : "posts"}. What the platforms `
-      + `recorded: ${r.en}; ${t.engagements} `
-      + `${t.engagements === 1 ? "engagement" : "engagements"}; `
-      + `${k.en}. ${q.en} These are counts of activity, not money `
-      + "earned, and they cannot show that a post caused an enquiry.",
-    ar: `تقريركم عن الفترة من ${g.from} إلى ${g.to}. `
-      + `ما نشرناه: عدد المنشورات ${t.posts}. ما سجّلته المنصات: `
-      + `${r.ar}؛ عدد التفاعلات: ${t.engagements}؛ ${k.ar}. ${q.ar} `
-      + "هذه أعداد للنشاط وليست مبالغ محصّلة، ولا تثبت أن منشوراً بعينه "
-      + "جلب استفساراً." };
+  const base = { from: g.from, to: g.to };
+  const eng = `${t.engagements} ${t.engagements === 1 ? "engagement"
+    : "engagements"}`;
+  return adsLine("social-report-roi.report",
+    { ...base, posts: `${t.posts} ${t.posts === 1 ? "post" : "posts"}`,
+      reach: r.en, eng, clicks: k.en, enq: q.en },
+    { ...base, posts: t.posts, reach: r.ar, eng: t.engagements,
+      clicks: k.ar, enq: q.ar });
 }
