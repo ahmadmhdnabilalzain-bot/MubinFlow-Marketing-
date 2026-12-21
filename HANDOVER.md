@@ -2,7 +2,7 @@
 
 ## START HERE (lead on the owner's next account, from 21 December)
 
-Updated: 2026-12-21T16:05Z
+Updated: 2026-12-21T16:35Z
 
 The owner is moving to another account again. Nothing is lost: all
 work is on GitHub, and this file, LEDGER.md and the chat record below
@@ -87,6 +87,18 @@ re-run its checks, merge, accept (org/acceptance/<branch>.json).
    Ten repositories the owner sent (geo-seo-claude, scroll-world,
    thesvg, Motionsites claude-skill and six more). Then tell the
    owner in a few lines what was added and what was refused, and why.
+
+4. If any of the three stops before its report is on its branch (the
+   old account is near its weekly limit), start a fresh worker on the
+   new account from that branch with the same brief and the note
+   above. Workers report to the old lead session by message, so the
+   new lead reads results from the branch, never from a message.
+5. Unmerged leftovers found at handover, check before deleting:
+   claude/w-m-arabic (7 commits, 4me Arabic gating, 20 Dec),
+   claude/w-g-ledger (1 commit, W-G2 approvals map, 20 Dec): merge if
+   still wanted, else ask the owner to delete. claude/gs-wallet-pass
+   is held on purpose (wallet passes wait for signing keys).
+   claude/gap-lib-ui holds only a merge commit: nothing to take.
 
 ## Services and keys (they do not move with the account)
 
