@@ -2,7 +2,7 @@
 
 ## START HERE (lead, 20 December 2026: new account)
 
-Updated: 2026-12-21T03:50Z
+Updated: 2026-12-21T04:20Z
 
 Rule 4uw: the lead pushes this file at least every 30 minutes while
 work runs. Live state is in "Running now" below. Rule 4ux: when load
@@ -13,6 +13,17 @@ Integration branch is now `claude/magical-wright-yhgtbn` (it holds all
 of `claude/keen-hawking-l3f8cw`). Older state is in
 `docs/history/handover-archive.md`.
 
+- 04:20: accepted cap-ads-walk, w-arabic-move-2, W-DEBT-1. pnpm
+  typecheck green (tc=0). Tools suite 5574 pass, 10 fail (new files
+  missing from call-site lists, flow map, 4ol judge context, one
+  Arabic apply test, validate-pack, and 4mx owner redate): an
+  in-session fix worker is on 9 of them. Waiting to merge after it:
+  cap-web-orders (24 rows), cap-soc-film (4), cap-web-bake (5),
+  cap-soc-3d (6), w-arabic-move-3, FIX-FOLLOWUPS-7 (5 of 6; meter
+  ceilings need a sourced brief). Running: FIX-FILM-DESCRIBE,
+  cap-scene-chat, cap-bake-exports, cap-soc-static, cap-soc-motion,
+  FIX-STUDIO-RENDERED, w-arabic-move-1, 4, 5 (sectors held: clear
+  word by word with reasons).
 - 03:50: accepted cap-web-adapt (loader-intro, keys-scroll closed).
   W-CONCEPT-WIRE in (record: not done until its live run, after
   judging lifts). WebGL budget: detector misread fixed, stage pixel
