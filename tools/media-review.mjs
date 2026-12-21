@@ -32,6 +32,7 @@ import { ensureReferences } from "./lib/ensure-references.mjs";
 import { readHeld } from "./lib/references.mjs";
 import { lastRefusal, withUsage } from "./lib/usage.mjs";
 import { MODEL as REVIEW_MODEL } from "./lib/concept-bench.mjs";
+import { seatRecordHolds } from "./lib/past-seats.mjs";
 
 const ROOT = path.join(path.dirname(fileURLToPath(import.meta.url)), "..");
 
@@ -230,9 +231,10 @@ export function judgementProblems(rec, read) {
   if (!rec.reviewFile) return [`${at} has no media-review file`];
   const text = read(rec.reviewFile);
   if (text === null) return [`${at}: ${rec.reviewFile} does not exist`];
-  const model = new RegExp(`^Model: ${REVIEW_MODEL}\\s*$`, 'm');
-  return model.test(text) && /^Cost: USD /m
-    .test(text) ? [] : [`${at}: ${rec.reviewFile} is not a `
+  const by = /^Model: (\S+)\s*$/m.exec(text)?.[1] ?? '';
+  const holds = by !== '' && seatRecordHolds(by, 'creative-director',
+    REVIEW_MODEL);
+  return holds && /^Cost: USD /m.test(text) ? [] : [`${at}: ${rec.reviewFile} is not a `
     + `${REVIEW_MODEL} review with its cost`];
 }
 

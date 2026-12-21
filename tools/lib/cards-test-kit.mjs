@@ -8,7 +8,7 @@ import { fileURLToPath } from 'node:url';
 
 export const ROOT = path.resolve(path.dirname(fileURLToPath(
   import.meta.url)), '..', '..');
-export const MODELS = { cd: 'claude-opus-5-5', sonnet: 'claude-sonnet-5-5' };
+export const MODELS = { cd: 'claude-opus-5-6', sonnet: 'claude-sonnet-5-6' };
 
 /** The stored own-site order, read from the repository root. */
 export function ownOrder() {

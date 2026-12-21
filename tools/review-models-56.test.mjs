@@ -6,6 +6,7 @@ import fs from 'node:fs';
 import { benchProblems, MODEL } from './lib/concept-bench.mjs';
 import { judgeProblems, JUDGE_MODEL }
   from './lib/concept-distinct-judge.mjs';
+import { judgementProblems } from './media-review.mjs';
 import { estimateSeatUsd, estimateSeatTokens, EXPECTED_OUT_TOKENS }
   from './lib/seat-cost.mjs';
 
@@ -49,5 +50,18 @@ test('the expected cost of a call is at the 5.6 list prices', () => {
       { prefix: text, warm });
     assert.equal(got(false), want(at('cache-write-1h')), `${alias} cold`);
     assert.equal(got(true), want(at('cache-read')), `${alias} warm`);
+  }
+});
+
+test('a review the provider served by a newer release still counts', () => {
+  const file = (m) => () => `Model: ${m}\nCost: USD 0.4\n`;
+  const rec = { artifact: 'website-concept', role: 'creative-director',
+    kind: 'sign-off', reviewFile: 'r.md' };
+  for (const m of ['claude-opus-5-6', 'claude-opus-5-5',
+    'claude-opus-5-7']) {
+    assert.deepEqual(judgementProblems(rec, file(m)), [], m);
+  }
+  for (const m of ['claude-opus-5-4', 'claude-sonnet-5-6', 'other']) {
+    assert.equal(judgementProblems(rec, file(m)).length, 1, m);
   }
 });

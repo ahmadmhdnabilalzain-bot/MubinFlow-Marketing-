@@ -616,20 +616,20 @@
  },
  "segments": {
   "website/studies": {
-   "files": 2762,
-   "bytes": 14682992
+   "files": 2763,
+   "bytes": 14695430
   },
   "logo-and-identity/studies": {
    "files": 2257,
    "bytes": 11259071
   },
   "social-content/studies": {
-   "files": 2526,
-   "bytes": 12922957
+   "files": 2527,
+   "bytes": 12935395
   },
   "social-campaigns/studies": {
-   "files": 2693,
-   "bytes": 13849551
+   "files": 2694,
+   "bytes": 13861989
   },
   "website/order-steps": {
    "files": 61,
@@ -657,39 +657,39 @@
   },
   "social-content/craft": {
    "files": 1606,
-   "bytes": 10557889
+   "bytes": 10557913
   },
   "social-campaigns/craft": {
    "files": 1692,
-   "bytes": 11156158
+   "bytes": 11156182
   },
   "website/craft": {
    "files": 1734,
-   "bytes": 11301818
+   "bytes": 11301842
   },
   "logo-and-identity/craft": {
    "files": 906,
-   "bytes": 6166333
+   "bytes": 6166427
   },
   "seo-geo/craft": {
    "files": 951,
-   "bytes": 6605535
+   "bytes": 6605559
   },
   "ugc-photo-video/craft": {
    "files": 1502,
-   "bytes": 10192523
+   "bytes": 10192547
   },
   "website/rules": {
    "files": 31,
    "bytes": 274899
   },
   "ugc-photo-video/studies": {
-   "files": 987,
-   "bytes": 5525771
+   "files": 988,
+   "bytes": 5538209
   },
   "seo-geo/studies": {
-   "files": 831,
-   "bytes": 4565361
+   "files": 832,
+   "bytes": 4577799
   },
   "social-content/rules": {
    "files": 30,
@@ -13654,7 +13654,7 @@
      "run-the-arabic-gate.md": [
       "Run the Arabic gate (no native reviewer)",
       "Verified: 2026-12-14",
-      "9dfeaf827c2ae1c3",
+      "344b42c0b91257cd",
       "craft",
       6779
      ],
@@ -19649,7 +19649,7 @@
      "average-agent-work.md": [
       "Agent work, stored figures",
       "Read 2026-12-14. Use for part one of a quote",
-      "48149929ed5a284e",
+      "a7d7e62d2fa7b1b5",
       "craft",
       4548
      ],
@@ -19768,9 +19768,9 @@
      "rate-card.md": [
       "Rate card",
       "Rates read: 2026-12-14 (earlier readings kept a...",
-      "30c7af670bcb1e32",
-      "craft",
-      12368
+      "6ab323e7f1352248",
+      "studies",
+      12438
      ],
      "resolution-and-resizes.md": [
       "Resolution, 4K and resizes",
@@ -19803,7 +19803,7 @@
      "service-costs.md": [
       "Service costs, full scope, dearest model",
       "Use when a service other than the two social pa...",
-      "7d9fecd03136c21a",
+      "8bfde246d460ba45",
       "craft",
       13436
      ],
@@ -19838,14 +19838,14 @@
      "token-budgets.md": [
       "Token counts",
       "Use to size Claude cost for each agent run. Tok...",
-      "8978aa053476a25b",
+      "dd332f590b824781",
       "craft",
-      7560
+      7584
      ],
      "two-part-costing.md": [
       "Two-part costing",
       "Use on every sheet (owner, LEDGER 4hg). The cos...",
-      "e69b3bb9eae78ab6",
+      "e85ae1e267efbf69",
       "craft",
       6788
      ],
@@ -21198,7 +21198,7 @@
      "review-decision.md": [
       "Playbook: review creative and sign off or decline",
       "Verified: 2026-12-14",
-      "c9293f49cef443d3",
+      "0dd2ce5e4a6da2e3",
       "craft",
       8276
      ],

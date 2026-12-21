@@ -25,7 +25,7 @@ const release = (m) => /^claude-[a-z]+-(\d+)(?:-(\d{1,2})(?!\d))?/.exec(m)
 const notOlder = (a, b) => !!a && !!b && (a[0] - b[0] || a[1] - b[1]) >= 0;
 
 /** The model that answered a call for `model`: the same id, or a newer
- * release of the same family (claude-sonnet-5-5 asked, claude-sonnet-5-6
+ * release of the same family (a 5.6 asked, a 5.7 of that family
  * served), which the provider may do without notice. An older release
  * or another family is not accepted. The usage line records the id. */
 export function servedAs(model, served) {

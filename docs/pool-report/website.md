@@ -22,18 +22,18 @@ token is counted as four characters unless a line says it was measured.
 - Round 2: wrapLines keeps CSS strings whole; ledger-map; packs; fonts preload
   400 only; type errors
 
-Ingest journal: 449 ingests on 2026-12-20, 2026-12-21.
+Ingest journal: 450 ingests on 2026-12-20, 2026-12-21.
 
 ## What it includes
 
-4923 sources, 27625 KB.
+4924 sources, 27637 KB.
 
 | segment | sources | size |
 | --- | --- | --- |
 | rules | 31 | 268 KB |
 | craft | 1734 | 11037 KB |
 | taste | 93 | 292 KB |
-| studies | 2762 | 14339 KB |
+| studies | 2763 | 14351 KB |
 | review-bar | 242 | 1288 KB |
 | order-steps | 61 | 400 KB |
 
@@ -47,7 +47,7 @@ Ingest journal: 449 ingests on 2026-12-20, 2026-12-21.
 ## Common knowledge copied into it
 
 1780 sources (10587 KB) are common to every service and copied into this one;
-2385 (12459 KB) are shared with some services; 758 (4579 KB) are this
+2386 (12471 KB) are shared with some services; 758 (4579 KB) are this
 service's own.
 - docs/standards/judge-standards.md (160 KB)
 - skills/measurement/sources.md (124 KB)
@@ -70,7 +70,7 @@ cached prefix; a seat with a shell may open a segment or read a source.
 | make | 459 KB | 117379 |
 | review | 279 KB | 71367 |
 | plan | 243 KB | 62317 |
-| study | 597 KB | 152709 |
+| study | 597 KB | 152736 |
 | all | 236 KB | 60400 |
 
 - make opens: rules, craft, taste
