@@ -1873,3 +1873,40 @@ LEDGER.md (`node tools/pool.mjs read LEDGER.md`).
   4rn's change window for website orders.
 - 4yd: a Fable session diagnoses and writes the specification only; a Sonnet or
   Haiku worker applies every fix. Narrows 4xz.
+- 4ye: the concept path is proved without the owner: an automated benchmark of
+  several fictional UAE clients across sectors (plus mubinflow.ae) compares our
+  set with a plain fresh-chat baseline from the bare brief, judged blind; ours
+  must beat it on most clients (4lk), with time and cost per set measured, and
+  the benchmark runs again after launch as a...
+- 4yf: withdraws 4ye's fictional-client benchmark. The proof is our own site
+  (mubinflow.ae) first; the Fable advisor answers the owner's question for this
+  order, designed to serve clients later.
+- 4yg: the website concept path becomes the card path, built in stages and
+  proved on mubinflow-ae-site first. Code builds a one-page concept sheet; three
+  writers read only the sheet and draft twelve short cards; code gates, a blind
+  ranking and the fresh reader keep five; facts (names, licence, footer,
+  actions) are slots filled by code; pictures come with the...
+- 4yh: every concept preview is made by Nano Banana as one designed first screen
+  (scene, layout and text), with the client's real logo file and real screens
+  passed as references. Code never composes the preview; it supplies the exact
+  facts and checks the picture: a reader compares names, licence, year, actions
+  and Arabic with the order's records, one remake...
+- 4yi: internal technical size ceilings (tool-definition bytes, agent-file lines
+  and the like) do not stop a unit or a run: they are measured and logged with a
+  warning when passed, and a firm value is set later from the measured averages.
+  Quality gates and owner rules on client work are not size ceilings and stay as
+  they are.
+- 4yj: "a rival is a company that does a similar service ... for us, rivals are
+  the top biggest companies, let's say worldwide, that will do a similar
+  service. So even if we are ...
+- 4yk: rivals give a visual look at the general outlook only (what is shown
+  first, how offers are found); they are never followed, and our work is held to
+  a higher standard (3D, motion graphics, advanced design). horizonx.so is a
+  rival of our website service, not of MubinFlow's own business; our website
+  block library must equal or beat its template library.
+- 4yl: Owner, asked to sign off brief version 9 of mubinflow.ae (Amendments 11
+  and 12 with the rivals of 4yj and 4yk): "appoved".
+- 4ym: a narrow owner lift of 4ua for one step only: the account-manager review
+  and sign-off of client brief v9 of order mubinflow-ae-site, recorded as an
+  owner lift with these words; 4ua otherwise stands. The owner's typed sign-off
+  of v9 (4yl) is recorded beside it.

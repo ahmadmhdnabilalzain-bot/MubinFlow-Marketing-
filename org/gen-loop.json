@@ -17,7 +17,19 @@
   "held": true,
   "rule": "4ts",
   "flippedBy": "the lead, on the owner's word",
-  "since": "2026-12-20"
+  "since": "2026-12-20",
+  "lifts": [
+   {
+    "order": "mubinflow-ae-site",
+    "artifact": "client-brief",
+    "version": 9,
+    "agent": "account-manager",
+    "lifted_by": "owner",
+    "date": "2026-12-21",
+    "ledger": "4ym",
+    "words": "Okay, fine, but what's the point if the account manager"
+   }
+  ]
  },
  "kinds": [
   "text", "picture", "film", "voice", "sound", "3d", "website", "logo",
