@@ -824,17 +824,6 @@
   "added": "2026-12-20"
  },
  {
-  "id": "4sd",
-  "grade": "missing",
-  "unit": "ui-bans",
-  "plan": "pack rule for every visual agent, a code checker, judge criteria",
-  "files": [
-   "docs/standards/ui-bans.md"
-  ],
-  "due": "2026-12-21",
-  "added": "2026-12-20"
- },
- {
   "id": "4se",
   "grade": "missing",
   "unit": "ui-bans",
@@ -1159,17 +1148,6 @@
   "added": "2026-12-20"
  },
  {
-  "id": "4tn",
-  "grade": "missing",
-  "unit": "W-LIB",
-  "plan": "made-by path refused per kind, ground contact test, brief checklist",
-  "files": [
-   "tools/lib/element-library.mjs"
-  ],
-  "due": "2026-12-21",
-  "added": "2026-12-20"
- },
- {
   "id": "4tp",
   "grade": "missing",
   "unit": "W-LIB",
@@ -1324,17 +1302,6 @@
   "added": "2026-12-20"
  },
  {
-  "id": "4um",
-  "grade": "missing",
-  "unit": "W-STUDY",
-  "plan": "profile study model bake-off, access probe, scenario bank",
-  "files": [
-   "docs/verification/social-study-bakeoff.md"
-  ],
-  "due": "2026-12-22",
-  "added": "2026-12-20"
- },
- {
   "id": "4uo",
   "grade": "missing",
   "unit": "lead",
@@ -1423,34 +1390,12 @@
   "added": "2026-12-20"
  },
  {
-  "id": "4vl",
-  "grade": "partial",
-  "unit": "FIX-ISSUER and deploy set-up",
-  "plan": "Arabic trade name on invoices; contact env set on the host",
-  "files": [
-   "apps/web/src/server/signup-world.ts"
-  ],
-  "due": "2026-12-22",
-  "added": "2026-12-20"
- },
- {
   "id": "4vn",
   "grade": "partial",
   "unit": "W-DOOR-SPLIT",
   "plan": "per-service rule cards, a check, live A/B; then Fable audit",
   "files": [
    "org/ledger-scope.json"
-  ],
-  "due": "2026-12-22",
-  "added": "2026-12-20"
- },
- {
-  "id": "4vo",
-  "grade": "partial",
-  "unit": "W-DOOR-SPLIT",
-  "plan": "pool.mjs report per service with a shape test",
-  "files": [
-   "docs/verification/pool-report.md"
   ],
   "due": "2026-12-22",
   "added": "2026-12-20"

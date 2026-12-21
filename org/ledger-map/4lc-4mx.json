@@ -1719,8 +1719,15 @@
  {
   "id": "4sd",
   "class": "rule",
-  "grade": "partial",
-  "evidence": [],
+  "grade": "enforced",
+  "evidence": [
+   "tools/check-ui-bans-more.test.mjs",
+   "test: every gate from the 200 has a planted-fault case",
+   "tools/check-ui-bans.test.mjs",
+   "test: ratchet: a new breach fails, an old one passes",
+   "tools/model-door.test.mjs",
+   "test: planted: no ui-bans module in the set is refused"
+  ],
   "why": "register: 16 of 21 items are code with a planted fault"
  },
  {
@@ -1997,8 +2004,15 @@
  {
   "id": "4tn",
   "class": "rule",
-  "grade": "partial",
-  "evidence": [],
+  "grade": "enforced",
+  "evidence": [
+   "tools/element-guidelines.test.mjs",
+   "test: planted path: code-drawn, wrong order, missing, partial;",
+   "test: the first 3D batch: all ten are refused; planted ground",
+   "test: contact: a lifted object floats, a sunk one sinks; every",
+   "test: library brief carries the 4tn checklist",
+   "tools/element-library.test.mjs"
+  ],
   "why": "register: 0 of 4 items are code with a planted fault"
  },
  {
@@ -2229,13 +2243,15 @@
  {
   "id": "4um",
   "class": "rule",
-  "grade": "partial",
+  "grade": "enforced",
   "evidence": [
-   "tools/social-briefing.test.mjs: dialect kept in the brief, bank of 50",
+   "tools/debt-w1.test.mjs",
+   "test: 4um: the study follows the measured split and our own",
+   "test: read; planted 4um: each wrong wiring is named",
+   "tools/social-briefing.test.mjs",
    "tools/briefing-gate.test.mjs"
   ],
-  "why": "any dialect; ready briefing; measured profile study",
-  "note": "briefing proven live; profile study bake-off and probe due"
+  "why": "any dialect; ready briefing; measured profile study"
  },
  {
   "id": "4un",
