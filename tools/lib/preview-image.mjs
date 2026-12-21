@@ -29,7 +29,8 @@ export const isPng = (b) => PNG.every((x, i) => b[i] === x);
  * `logo` file name comes first; only a concept that names none falls
  * back to the order's kept logo files, then the supplied wordmark. A
  * named file that is not found is never swapped for another. The
- * folders: `--brand-dir`, then the screen folders. */
+ * folders: `--brand-dir`, the order's `brandDir`, then the screen
+ * folders. */
 export function wordmarkFile(order, opts = {}, concept) {
   const kept = [];
   try {
@@ -37,8 +38,8 @@ export function wordmarkFile(order, opts = {}, concept) {
     kept.push(...logoFiles(s?.kind === 'existing' ? s.logo?.file
       : order?.logoJob?.file));
   } catch { /* none recorded */ }
-  const folders = [opts['brand-dir'], ...screenFolders(order, opts)]
-    .filter(Boolean).map((d) => path.resolve(d));
+  const folders = [opts['brand-dir'], order?.brandDir,
+    ...screenFolders(order, opts)].filter(Boolean).map((d) => path.resolve(d));
   const names = concept?.logo ? [concept.logo] : [...kept, WORDMARK];
   for (const name of names) {
     const direct = path.resolve(name);
