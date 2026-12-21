@@ -13,6 +13,7 @@ import {
 import { loadServer } from "../load";
 import type * as Node from "../service-timeline-node";
 import { paymentsOn } from "../flags";
+import { siteDocsOf } from "../client-docs";
 import type { Seat } from "../seat";
 import { seatFor, yes, type Result } from "./common";
 import { chosenMotion } from "./mine-motion";
@@ -175,8 +176,8 @@ function motionOf(client: string, job: Job): string[] {
 }
 
 /** The timeline of one order and its job, if it has one. */
-async function timelineOf(s: Store, client: string, job: Job,
-  order: Order, first: boolean): Promise<ClientTimeline> {
+async function timelineOf(seat: Seat, s: Store, client: string,
+  job: Job, order: Order, first: boolean): Promise<ClientTimeline> {
   const kind = job ? await siteJobs(s, client, job.number)
     : { website: false, onlySite: false };
   const service = SERVICE[order?.service ?? ""]
@@ -188,8 +189,10 @@ async function timelineOf(s: Store, client: string, job: Job,
   const own = await serviceView(service, client, order?.id)
     ?? (service === "website" ? { ...siteView(site), facts: [] }
       : undefined);
-  const all = orderTimeline({ ...site, extra: own?.facts ?? [] },
-    job?.number ?? null);
+  const docs = service === "website" ? await siteDocsOf(seat, client) : null;
+  const all = orderTimeline({ ...site,
+    extra: [...own?.facts ?? [], ...docs?.facts ?? []] },
+  job?.number ?? null);
   return { entries: forPayments(all, paymentsOn()),
     website: service === "website", service,
     pay: paymentsOn() && order !== undefined,
@@ -209,8 +212,9 @@ async function sharedBrief(s: Store, client: string,
 }
 
 /** The other half of a combined logo and website order. */
-async function halves(s: Store, client: string, jobs: readonly JobRow[],
-  one: ClientTimeline, order: Order): Promise<ClientTimeline> {
+async function halves(seat: Seat, s: Store, client: string,
+  jobs: readonly JobRow[], one: ClientTimeline,
+  order: Order): Promise<ClientTimeline> {
   if (!order) return one;
   const node = await loadServer<typeof Node>("service-timeline-node.ts");
   const combo = await node.comboOf(client, order.id);
@@ -220,7 +224,7 @@ async function halves(s: Store, client: string, jobs: readonly JobRow[],
   const l = await s.get(client, "signup-order", combo[rest]!);
   if (!l.ok) return one;
   const job = jobs.find((j) => j.order === l.record.id);
-  const also = await timelineOf(s, client, job, l.record,
+  const also = await timelineOf(seat, s, client, job, l.record,
     job?.number === jobs[0]?.number);
   return { ...await sharedBrief(s, client, one), half,
     also: { ...await sharedBrief(s, client, also), half: rest } };
@@ -235,7 +239,7 @@ Promise<Result<ClientTimeline>> {
   if (!jobs.ok) return jobs;
   const s = k.value.ports.store;
   const { job, order } = await subjectOf(s, client, jobs.value);
-  const one = await timelineOf(s, client, job, order,
+  const one = await timelineOf(seat, s, client, job, order,
     jobs.value.length < 2);
-  return yes(await halves(s, client, jobs.value, one, order));
+  return yes(await halves(seat, s, client, jobs.value, one, order));
 }

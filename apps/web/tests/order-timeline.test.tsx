@@ -56,6 +56,9 @@ const ALL: TimelineRecords = {
   deliveries: [{ ...SECRET, at: at(14) }],
   liveChecks: [{ at: at(15), passed: false },
     { at: at(16), passed: true }, { at: at(17), passed: true }],
+  extra: [{ step: "documents-ready", at: at(3, 1) },
+    { step: "documents-changed", at: at(3, 2) },
+    { step: "documents-approved", at: at(3, 3) }],
 };
 
 const html = (r: TimelineRecords, locale: "en" | "ar" = "en") =>
@@ -85,6 +88,7 @@ describe("the order timeline", () => {
   it("links to the item where there is one", () => {
     const href = (s: string) => out.find((e) => e.step === s)?.href;
     expect(href("brief-signed")).toBe("/client/brief");
+    expect(href("documents-ready")).toBe("/client/documents");
     expect(href("concept-picked")).toBe("/client/job/C-0001-J001/concepts");
     expect(href("build-finished")).toBe("/client/job/C-0001-J001");
     expect(orderTimeline(ALL, null).find((e) =>

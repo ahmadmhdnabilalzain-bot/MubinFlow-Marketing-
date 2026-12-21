@@ -1,0 +1,83 @@
+// The client's one approval of their website documents (LEDGER 4te,
+// 4yn): the order file of the seat's own client, read and written only
+// through the flow's functions (tools/lib/site-client.mjs).
+import fs from "node:fs";
+import path from "node:path";
+import { pathToFileURL } from "node:url";
+import { seatFor } from "./data/common";
+import type { Seat } from "./seat";
+
+export type DocState = "waiting" | "approved" | "change-asked"
+  | "preparing";
+export type SiteDoc = { artifact: "website-brief"
+  | "arabic-brand-sheet" | "website-copy"; state: DocState;
+  token?: string; text?: string;
+  pages?: { path: string; heading: string; english: string;
+    arabic: string }[] };
+export type SiteDocs = { docs: SiteDoc[]; canApprove: boolean;
+  facts: { step: "documents-ready" | "documents-changed"
+    | "documents-approved"; at: string }[] };
+type Out = { ok: boolean; code?: string };
+type Tools = {
+  siteDocsView(file: string): SiteDocs;
+  approveSiteDocs(file: string, a: { typed: string; by: string;
+    shown: Record<string, string> }): Promise<Out>;
+  askDocChange(file: string, artifact: string, a: { note: string;
+    by: string; shown: Record<string, string> }): Promise<Out>;
+};
+
+const repo = () => process.env["MARKETING_REPO_ROOT"]
+  ?? path.resolve(process.cwd(), "../..");
+let tools: Promise<Tools> | undefined;
+const load = () => (tools ??= import(/* webpackIgnore: true */
+  /* turbopackIgnore: true */
+  pathToFileURL(path.join(repo(), "tools/lib/site-client.mjs")).href)
+  .then((m) => m as unknown as Tools));
+
+/** The client's own order file, and no other. */
+function fileOf(client: string): string | null {
+  const dir = process.env["MARKETING_ORDERS_DIR"];
+  if (!dir) return null;
+  const f = path.resolve(dir, client, "order.json");
+  return fs.existsSync(f) ? f : null;
+}
+
+/** The three documents, or null when the order has none to speak of. */
+export async function siteDocsOf(seat: Seat, client: string):
+Promise<SiteDocs | null> {
+  const file = fileOf(client);
+  if (!file) return null;
+  const k = await seatFor(seat, client, ["client-owner", "client-member"]);
+  if (!k.ok) return null;
+  const v = (await load()).siteDocsView(file);
+  const some = v.facts.length > 0
+    || v.docs.some((d) => d.state === "waiting");
+  return some ? v : null;
+}
+
+/** Only the account owner writes. */
+async function owned(seat: Seat, client: string) {
+  const k = await seatFor(seat, client, ["client-owner"]);
+  return k.ok ? fileOf(client) : null;
+}
+
+export const mayApprove = async (seat: Seat, client: string) =>
+  (await seatFor(seat, client, ["client-owner"])).ok;
+
+export async function approveDocs(seat: Seat, client: string,
+  typed: string, shown: Record<string, string>): Promise<Out> {
+  const file = await owned(seat, client);
+  if (!file) return { ok: false, code: "not-ready" };
+  if (!typed.trim()) return { ok: false, code: "wrong-word" };
+  return (await load()).approveSiteDocs(file,
+    { typed, by: seat.signer.name, shown });
+}
+
+export async function askChange(seat: Seat, client: string,
+  artifact: string, note: string, shown: Record<string, string>):
+Promise<Out> {
+  const file = await owned(seat, client);
+  if (!file) return { ok: false, code: "not-ready" };
+  return (await load()).askDocChange(file, artifact,
+    { note, by: seat.signer.name, shown });
+}

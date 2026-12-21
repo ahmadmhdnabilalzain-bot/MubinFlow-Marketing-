@@ -18,6 +18,8 @@ import { paymentsOn } from "../../server/flags";
 import { count } from "../../lib/format";
 import { isLocale } from "../../i18n/config";
 import { adsShownFor } from "../../server/ads-figures";
+import { siteDocsOf } from "../../server/client-docs";
+import { docLine } from "../../components/client/doc-words";
 
 const TONE: Record<string, Tone> = { ahead: "ok", "on-the-path": "ok",
   behind: "warn", "not-read": "neutral" };
@@ -37,6 +39,11 @@ export default async function ClientHome() {
   const done = r.value.setup.done;
   const n = (x: number) => count(locale, x);
   const first = r.value.firstName;
+<<<<<<< HEAD
+=======
+  const docs = (await siteDocsOf(seat, seat.client))?.canApprove === true;
+  const needs = docs || waiting + open > 0;
+>>>>>>> origin/claude/w-client-approve-docs
   const adsShown = await adsShownFor(seat, seat.client);
   const timeline = await timelineOfClient(seat, seat.client);
   const os = await readApi<Orders>(ordersRoute, seat);
@@ -54,7 +61,35 @@ export default async function ClientHome() {
       title: t("title"), lead: a("heroLead"), orderTitle: a("orderTitle"),
       stages, open: ao("openJob"), emptyTitle: a("noOrderTitle"),
       emptyLead: a("noOrderLead"), emptyAction: tOrders("seePlan") }} />
+<<<<<<< HEAD
     <HomeStatus waiting={waiting} openQuestions={open} />
+=======
+    <Card className="mt-5 flex flex-col gap-4 sm:flex-row sm:items-center
+      sm:justify-between" data-testid="home-status"
+    data-state={needs ? "needs" : "clear"}>
+      <div className="flex min-w-0 items-start gap-3.5">
+        <span aria-hidden className={"grid size-10 shrink-0 place-items-center "
+          + "rounded-full " + (needs ? "bg-app-warn-wash text-app-warn"
+            : "bg-app-ok-wash text-app-ok")}>
+          {needs ? <Bell size={20} strokeWidth={1.75} />
+            : <CheckCircle2 size={20} strokeWidth={1.75} />}</span>
+        <div className="min-w-0">
+          <h2 className="app-t-h3">{docs
+            ? docLine("banner", locale === "ar" ? "ar" : "en").text
+            : needs ? a("needsTitle") : a("clearTitle")}</h2>
+          <p className="app-t-small mt-0.5">{needs ? a("needsLead")
+            : a("clearLead")}</p>
+        </div>
+      </div>
+      {needs ? <Button asChild className="w-full shrink-0 sm:w-auto">
+        <Link href={docs ? "/client/documents"
+          : waiting > 0 ? "/client/waiting" : "/client/setup"}>
+          {docs ? docLine("banner-action",
+            locale === "ar" ? "ar" : "en").text : a("needsAction")}
+          <ArrowRight size={16} aria-hidden className="app-dir" /></Link>
+      </Button> : null}
+    </Card>
+>>>>>>> origin/claude/w-client-approve-docs
     <h2 className="app-t-h2 mb-3 mt-8">{a("places")}</h2>
     <div className="grid items-start gap-3 md:grid-cols-2">
       <Tile href="/client/waiting" Icon={Bell} title={t("waiting")}
