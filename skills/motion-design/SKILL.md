@@ -171,12 +171,13 @@ Craft, once an idea is chosen:
 - [Templates and systems](templates-and-systems.md): read for
   tokens and reusable motion.
 - [Shot recipes](recipes.md): read to pick a worked recipe by job.
-- [Hook and product recipes](recipes-hook-product.md): read for the
-  first seconds and a product shown.
-- [Proof, list and offer recipes](recipes-proof-list-offer.md): read
-  for a figure, a list, a price or an offer.
-- [Join, end and Arabic recipes](recipes-transition-end-arabic.md):
-  read for a transition, the last card or Arabic type.
+- Recipes by job: [hook and product](recipes-hook-product.md),
+  [proof, list, offer](recipes-proof-list-offer.md),
+  [join, end, Arabic](recipes-transition-end-arabic.md).
+- [Craft lines](craft-lines.md): read to plan or review motion by cited
+  line; [plates by model](craft-plates-by-model.md),
+  [grid and timing](craft-grid-and-timing.md),
+  [faults and fixes](craft-faults-and-fixes.md).
 - [Code or generation](code-or-generation.md): read when a shot
   could be drawn in code or generated.
 - [Reduced motion and Lottie weight](reduced-motion-and-lottie-weight.md):

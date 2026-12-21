@@ -1,0 +1,23 @@
+Motion graphics craft: dry run through the order seam (2026-12-21)
+Command: node --import tsx tools/craft-motion-proof.mjs
+No model call, no render, no spend.
+
+what the writer is told of the craft lines:
+- craft: ["MG-K1", ...] up to 8: the craft lines of skills/motion-design/craft-lines.md this plan used, each one visible in its numbers (MG-K1 to K7 type; MG-L1 to L5 marks; MG-T1 to T5 cards; MG-D1 to D5 data; MG-U1 to U4 interface; MG-X1 to X5 joins; MG-E1 to E5 easing; MG-G1 to G5 grids; MG-P1 to P6 plates; MG-R1 to R4 review).
+
+--- Dubai skin clinic, 15 s reel, English and Arabic
+craft: MG-T1 Two lines, eight words; MG-T2 First speech, 3 to 4 s; MG-T3 Inside the zone, clear of captions; MG-T5 No decoration in a regulated sector; MG-G1 Zone first; MG-L4 Quiet is allowed; MG-P2 Plate with a clean zone
+seam: accepted
+composition: picture over lower-third, 1080x1920, 150 frames
+plate prompt (nano-banana): Create a vertical advertisement plate for a Dubai skin clinic: a calm treatment room with a pale oak shelf and one white towel, soft morning light, warm neutral tones. Framed as wide, eye level, camera still. the bottom band of the frame is plain warm cream and empty. Natural photographic detail on clean, unmarked surfaces.
+plate flags: none
+
+--- Dubai Marina off-plan, 30 s reel, one figure
+craft: MG-D1 The numbers come from the approved copy; MG-D3 Counter from a real start; MG-D4 One figure, one beat; MG-D5 Price and offer are still; MG-E2 Entrance 9 to 12 frames, exit 70 to 80 per cent of that; MG-G2 Three bands; MG-P3 Locked-off under type
+seam: accepted
+composition: picture over counter, 1080x1920, 150 frames
+plate prompt (muse): Wide shot. Camera: slow push-in. A tower at blue hour above a marina the light on its glass warms floor by floor. Light: blue hour. Ends on: the sky above is calm and empty. The peak of the action lands on the final frame. Realism: no morphing fingers, extra limbs, warping labels or floating objects; no waxy skin, over-saturated glow, floaty slow motion or background warping. No subtitles, captions, signs or on-screen text of any kind; any words are laid on afterwards.
+plate flags: family-unverified
+
+--- a plan that cites a line the pack does not have
+seam: craft line "MG-Z9" is not in skills/motion-design/craft-lines.md

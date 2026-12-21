@@ -218,3 +218,8 @@ component takes are refused.
   grouped to reading speed, written as SRT and ASS (Arabic right to left), the
   sound set to -14 LUFS, and burned in inside the frame's safe zone. lang is
   en or ar; ratio 9:16 (the film's own), 4:5 or 1:1 with burn false.
+- craft: ["MG-K1", ...] up to 8: the craft lines of
+  skills/motion-design/craft-lines.md this plan used, each one visible in its
+  numbers (MG-K1 to K7 type; MG-L1 to L5 marks; MG-T1 to T5 cards; MG-D1 to D5
+  data; MG-U1 to U4 interface; MG-X1 to X5 joins; MG-E1 to E5 easing; MG-G1 to
+  G5 grids; MG-P1 to P6 plates; MG-R1 to R4 review).
