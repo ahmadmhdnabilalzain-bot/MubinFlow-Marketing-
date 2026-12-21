@@ -2,7 +2,7 @@ import type { Piece } from "../compose";
 import { anim } from "../runtime";
 import { esc, type BrandTokens } from "../tokens";
 import { markAnims, markSvg } from "./scene";
-import { clampDuration, dirFor, type Common } from "./util";
+import { clampDuration, dirFor, urlName, type Common } from "./util";
 
 export type LowerThirdInput = { title: string; subtitle?: string } & Common;
 
@@ -34,7 +34,7 @@ export function lowerThird(t: BrandTokens, i: LowerThirdInput): Piece {
   const dir = dirFor(i, i.title, i.subtitle ?? "");
   const rtl = dir === "rtl";
   const img = i.image ? `<div class="bg" style="background-image:url(` +
-    `'assets/${esc(i.image.split("/").pop()!)}')"></div>` : "";
+    `'assets/${urlName(i.image)}')"></div>` : "";
   const sub = i.subtitle
     ? `<div class="clip"><div class="sub" id="sub">${esc(i.subtitle)}` +
       `</div></div>` : "";

@@ -9,3 +9,4 @@ export { FeedbackSim, FEEDBACK, LIGHT_TRAIL, MAX_SEGMENTS, checkFeedback,
 export type { FeedbackParams, Segment } from "./feedback";
 export { mountFeedback, MAX_SIDE } from "./mount";
 export type { Feedback, FeedbackOptions } from "./mount";
+export { WEB_BLOCKS } from "./web-blocks";

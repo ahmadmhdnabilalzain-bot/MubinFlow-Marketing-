@@ -102,6 +102,20 @@ describe("a voice bound to a character", () => {
     expect(lineLanguage("\uFDFA")).toBe("ar");
   });
 
+  it("decides by the share of Arabic letters (follow-ups 3a)", () => {
+    const street = "\u0627\u0644\u0634\u0627\u0631\u0639";
+    const hello = "\u0645\u0631\u062D\u0628\u0627 \u0628\u0643\u0645";
+    expect(lineLanguage(`Welcome to the new shop on ${street}`))
+      .toBe("en");
+    expect(lineLanguage(`${hello} \u0641\u064A shop`)).toBe("ar");
+    expect(lineLanguage("\u0645\u0631\u062D\u0628\u0627 hi")).toBe("ar");
+    expect(lineLanguage("\u0627\u0628 ab")).toBe("en");     // a tie
+    expect(lineLanguage("12:30 !?")).toBe("en");              // no letters
+    // vowel marks are not letters: they do not tip a line
+    expect(lineLanguage("Open \u0645\u064E\u0631\u064E\u062D\u0628 now"))
+      .toBe("en");
+  });
+
   it("refuses a speaker with no name and a line with no words", () => {
     const blank = planVoices(cast(), [shot("s1-1", "  ", "Hello")]);
     expect(blank.ok).toBe(false);

@@ -14,3 +14,4 @@ export { parseColour } from "./colour";
 export { BLEND_MODES } from "./types";
 export type { BlendMode, Fit, Sizing, SourceSpec, MaskSpec, EffectUse,
   LayerSpec, StackSpec, Bitmap, ParamValue } from "./types";
+export { WEB_BLOCKS } from "./web-blocks";

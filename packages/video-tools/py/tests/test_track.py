@@ -69,3 +69,44 @@ def test_bad_numbers_are_refused_in_words(tmp_path):
                         "--quad", "1,2,3"], capture_output=True, text=True)
     assert r.returncode == 2
     assert "8 numbers" in json.loads(r.stdout)["error"]
+
+
+def refused(args, word):
+    r = subprocess.run([sys.executable, str(PY), *args],
+                       capture_output=True, text=True)
+    assert r.returncode == 2, (args, r.stderr[-300:])
+    assert word in json.loads(r.stdout.strip().splitlines()[-1])["error"]
+
+
+def test_numbers_that_are_not_numbers_are_refused_in_words(tmp_path):
+    vid = tm.write(str(tmp_path / "n.mp4"))
+    at = ["--at", "70,120"]
+    refused(["point", vid, "--at", "nan,nan"], "finite")
+    refused(["point", vid, "--at", "inf,5"], "finite")
+    refused(["point", vid, *at, "--radius", "-5"], "radius")
+    refused(["point", vid, *at, "--radius", "nan"], "radius")
+    refused(["point", vid, *at, "--start", "-3"], "start")
+    refused(["point", vid, *at, "--frames", "0"], "frames")
+    refused(["point", vid, *at, "--start", "abc"], "--start")
+    refused(["plane", vid, "--quad", "nan,1,2,3,4,5,6,7"], "finite")
+
+
+def test_a_plane_start_quad_must_be_a_real_quad(tmp_path):
+    vid = tm.write(str(tmp_path / "q.mp4"))
+    cx, cy = tm.centre(0)
+    h = tm.SIDE / 2
+    bowtie = [cx - h, cy - h, cx + h, cy - h, cx - h, cy + h, cx + h, cy + h]
+    refused(["plane", vid, "--quad", ",".join(map(str, bowtie))], "order")
+    flat = [cx, cy] * 4
+    refused(["plane", vid, "--quad", ",".join(map(str, flat))], "order")
+
+
+def test_the_clip_is_read_a_frame_at_a_time(tmp_path):
+    import tracemalloc
+    vid = tm.write(str(tmp_path / "m.mp4"))
+    tracemalloc.start()
+    out = point(vid)
+    peak = tracemalloc.get_traced_memory()[1]
+    tracemalloc.stop()
+    assert len(out["frames"]) == tm.N
+    assert peak < tm.N * tm.W * tm.H / 4, peak

@@ -15,6 +15,11 @@ import type { MarketingLookRow } from "../src/looks/types";
 const here = path.dirname(fileURLToPath(import.meta.url));
 const root = path.resolve(here, "../../..");
 export const OUT = path.join(here, "../src/looks/looks.json");
+/** Team-only notes: which catalogue page each shipped look answers. A
+ * client never sees a rival's name or site, so looks.json holds only
+ * the look's own id and this file (docs/references) holds the page. */
+export const SOURCES = path.join(root,
+  "docs/references/shader-looks-sources.json");
 const UNIT = "shader-editor";
 
 export function catalogueRows(): CatRow[] {
@@ -108,15 +113,34 @@ export function wrapJson(j: string, max = 78): string {
   return out;
 }
 
+/** The shipped form: `answers` is the look's own neutral id. */
+const shipped = (r: MarketingLookRow): MarketingLookRow =>
+  ({ ...r, answers: [r.id] });
 export const toText = (rows: MarketingLookRow[]): string => "[\n"
-  + rows.map((r) => wrapJson(JSON.stringify(r))).join(",\n") + "\n]\n";
+  + rows.map((r) => wrapJson(JSON.stringify(shipped(r)))).join(",\n")
+  + "\n]\n";
+/** A page url is the shared base plus its slug, so no line is long. */
+export const toSources = (rows: MarketingLookRow[]): string => {
+  const base = "https://horizonx.so/shaders/";
+  const pages = Object.fromEntries(rows.map((r) => {
+    if (!r.answers[0]!.startsWith(base)) throw new Error(r.answers[0]);
+    return [r.id, r.answers[0]!.slice(base.length)];
+  }));
+  return `${JSON.stringify({ note: "Team notes, never shipped.", base, pages },
+  null, 1)}\n`;
+};
 
 if (process.argv[1] === fileURLToPath(import.meta.url)) {
-  const text = toText(generate());
+  const rows = generate();
+  const text = toText(rows), src = toSources(rows);
   if (process.argv.includes("--check")) {
-    if (!existsSync(OUT) || readFileSync(OUT, "utf8") !== text) {
+    if (!existsSync(OUT) || readFileSync(OUT, "utf8") !== text
+      || !existsSync(SOURCES) || readFileSync(SOURCES, "utf8") !== src) {
       console.error("looks.json is stale: npx tsx live/gen-looks.ts");
       process.exitCode = 1;
     }
-  } else { writeFileSync(OUT, text); console.log("wrote", OUT); }
+  } else {
+    writeFileSync(OUT, text); writeFileSync(SOURCES, src);
+    console.log("wrote", OUT, SOURCES);
+  }
 }

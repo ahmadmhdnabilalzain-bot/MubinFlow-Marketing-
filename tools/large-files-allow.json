@@ -1,0 +1,19 @@
+{
+  "note": [
+    "Tracked files over 5 MB that stay for now, each with its reason.",
+    "A new large file is not added here: make the proof smaller."
+  ],
+  "limitBytes": 5000000,
+  "allow": {
+    "jobs/mubinflow-ae-site/docs/concept-preview/council-1/preview.png":
+      "concept preview picture of a job record",
+    "jobs/mubinflow-ae-site/docs/concept-preview/council-3/preview.png":
+      "concept preview picture of a job record",
+    "jobs/mubinflow-ae-site/docs/concept-preview/council-4/preview.png":
+      "concept preview picture of a job record",
+    "lab/cap-map/video-b/cm-vb-dialogue-shot/dialogue.mp4":
+      "filed live proof, owner to decide if it is trimmed",
+    "org/horizonx-catalogue/a.json":
+      "catalogue data, read by the shader editor unit"
+  }
+}

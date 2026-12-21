@@ -23,3 +23,4 @@ export type { Env, EventSpec, PointerKind, Binding, AppearSpec,
   ScrollInViewSpec, WhileScrollingSpec, HoverSpec, MouseMoveSpec,
   AxisRange, Stage, StagesSpec, BreakpointRule, BreakpointsSpec,
   ScrubSpec } from "./types";
+export { WEB_BLOCKS } from "./web-blocks";

@@ -3212,6 +3212,10 @@
  ],
  "leftOut": [
   {
+   "match": "org/web-blocks.json",
+   "why": "source data of the generated skills/web-blocks pages"
+  },
+  {
    "match": "org/pool-scope-allow.json",
    "why": "a gate or hold of the checker, not guidance for making"
   },
@@ -3977,6 +3981,12 @@
     "website",
     "social-content",
     "social-campaigns"
+   ]
+  },
+  {
+   "match": "skills/web-blocks",
+   "services": [
+    "website"
    ]
   },
   {

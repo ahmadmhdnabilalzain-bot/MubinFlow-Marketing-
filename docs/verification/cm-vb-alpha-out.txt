@@ -17,5 +17,13 @@ TAG:encoder=Lavc60.31.102 prores_ks
 --- composite over plate (skyline stand-in), frame 45
 webm corner (0,5,14) vs plate (0,6,11); mov same: plate shows through empty areas
 files: lab/cap-map/video-b/cm-vb-alpha-out/{lt.webm,lt.mov,over-plate-*.mp4,*.png}
+--- lt.mov re-encoded smaller (follow-ups 3a, item 9): the first proof
+    file was 7.7 MB, too big for a public repository. Now ProRes 4444,
+    270x480, 24 frames (0.8 s), 549272 bytes (under 1 MB). The alpha is
+    kept: frame 15 reads alpha min 0, max 255; 94.3% of pixels fully
+    transparent, 4.8% fully opaque (the 1080x1920 original: 94.8% and
+    5.2%). The over-plate-mov.* pictures were made from the 7.7 MB file
+    before it was replaced; ffprobe of the file now:
+    codec_name=prores pix_fmt=yuva444p12le width=270 height=480 nb_frames=24
 PSNR over-plate frame vs plain plate: webm 21.5 dB, mov 21.5 dB (the card covers part of the frame)
 --- tests: tests/alpha-encode.test.ts 6 pass; without renderer change 2 fail (corner alpha, edge alpha)
