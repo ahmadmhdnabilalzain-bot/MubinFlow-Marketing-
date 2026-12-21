@@ -60,13 +60,14 @@ docs/history/handover-archive.md (top).
   client approval of three documents, client timeline, marketing
   screens, the app's agents on 5.6 (4yr) with its finished review.
 - Running, none may do a paid run or open a PR: W-SITE-BUILD
-  (session_01VEtrwm2YnYEWDq7cRQXT7w, the whole site: 5 pages, two
+  (session_01VEtrwm2YnYEWDq7cRQXT7w, the whole site: 7 pages, two
   languages, 3D and motion), W-CARDS-APP
   (session_01VEtrwmCHBJoFaEo3iihADS, the card path in the live app)
   with reviewer session_01VEtrwjGDkccmKPW8V2eB6k, W-CARDS-4
   (session_01VEtrwmJfufpDQ6ZGNan3Rf, last rule gaps),
-  W-SITE-DOCS (session_01VEtrwmQAnx3XvMYC2sBxoC, the source fix), W-CLIENT-TIMELINE's approval
-  page with reviewer session_01VEtrwo3DXTegmR16E3xFYb.
+  W-SITE-DOCS (session_01VEtrwmQAnx3XvMYC2sBxoC, the source fix).
+- Joined after its review: the client's approval page. Owed: one live
+  run of a client's change request reaching the maker (4kg).
 - Known red checks, each with an owner: option-keep (the shown set of
   cards is not kept with the pick, W-CARDS-4), pre-make 4tr (the
   rehearsal's test kit sits in the paid command, W-CARDS-4).
