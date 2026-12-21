@@ -6,8 +6,12 @@ measured.
 
 ## What was upgraded (from git)
 
-143 commits touched the pool's map, scope, cards or door in the last day:
+146 commits touched the pool's map, scope, cards or door in the last day:
+- Regenerate after 4wu
 - Ledger 4wu: add the craft the owner did not send
+- Ingest the performance craft into social-content, social-campaigns,
+  ugc-photo-video; record ingests
+- Marquee: a visible, labelled pause button (held English lines, 4wa)
 - Regenerate after the review-logo, social-calendar and merge-film merges
 - Regenerate after the web chain-e merge
 - Build parity-scroll-block: pin, sideways track, clip reveal and marquee over
@@ -19,23 +23,19 @@ measured.
 - Regenerate after W-RETRIEVAL merge and LEDGER 4wp-4ws
 - Build parity-fx-block: the live 3D pieces of the shader package placeable by
   an order
-- LEDGER 4ws: Zernio for the test; HANDOVER 09:02
-- Regenerate and re-ingest after merging the base
-- LEDGER 4wr: social judged run is a package 1 order on the owner's page, one
-  piece at a time
 
-Ingest journal: 44 ingests on 2026-12-20, 2026-12-21.
+Ingest journal: 49 ingests on 2026-12-20, 2026-12-21.
 
 ## What it includes
 
-4486 sources, 24715 KB.
+4490 sources, 24737 KB.
 
 | segment | sources | size |
 | --- | --- | --- |
 | rules | 30 | 236 KB |
-| craft | 1584 | 10135 KB |
+| craft | 1584 | 10136 KB |
 | taste | 76 | 224 KB |
-| studies | 2515 | 12551 KB |
+| studies | 2519 | 12573 KB |
 | review-bar | 233 | 1231 KB |
 | order-steps | 48 | 338 KB |
 
@@ -49,7 +49,7 @@ Ingest journal: 44 ingests on 2026-12-20, 2026-12-21.
 ## Common knowledge copied into it
 
 1776 sources (10531 KB) are common to every service and copied into this one;
-2396 (12561 KB) are shared with some services; 314 (1635 KB) are this
+2400 (12582 KB) are shared with some services; 314 (1635 KB) are this
 service's own.
 - docs/standards/judge-standards.md (146 KB)
 - skills/measurement/sources.md (124 KB)
@@ -72,7 +72,7 @@ cached prefix; a seat with a shell may open a segment or read a source.
 | make | 406 KB | 104011 |
 | review | 246 KB | 63035 |
 | plan | 211 KB | 54085 |
-| study | 532 KB | 136301 |
+| study | 533 KB | 136415 |
 | all | 205 KB | 52540 |
 
 - make opens: rules, craft, taste

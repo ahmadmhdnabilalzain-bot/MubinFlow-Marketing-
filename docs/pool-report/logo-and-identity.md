@@ -6,8 +6,12 @@ measured.
 
 ## What was upgraded (from git)
 
-143 commits touched the pool's map, scope, cards or door in the last day:
+146 commits touched the pool's map, scope, cards or door in the last day:
+- Regenerate after 4wu
 - Ledger 4wu: add the craft the owner did not send
+- Ingest the performance craft into social-content, social-campaigns,
+  ugc-photo-video; record ingests
+- Marquee: a visible, labelled pause button (held English lines, 4wa)
 - Regenerate after the review-logo, social-calendar and merge-film merges
 - Regenerate after the web chain-e merge
 - Build parity-scroll-block: pin, sideways track, clip reveal and marquee over
@@ -19,10 +23,6 @@ measured.
 - Regenerate after W-RETRIEVAL merge and LEDGER 4wp-4ws
 - Build parity-fx-block: the live 3D pieces of the shader package placeable by
   an order
-- LEDGER 4ws: Zernio for the test; HANDOVER 09:02
-- Regenerate and re-ingest after merging the base
-- LEDGER 4wr: social judged run is a package 1 order on the owner's page, one
-  piece at a time
 
 Ingest journal: 48 ingests on 2026-12-20, 2026-12-21.
 
