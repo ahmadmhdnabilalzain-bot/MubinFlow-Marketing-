@@ -54,6 +54,11 @@ function dust(
     colour: colourOf(u[5] as number), dx: b.ux, dy: b.uy, age: t };
 }
 
+/** How long a spark's tail is drawn: longer when it flies faster, but
+ * never more than 7.5 times its width. */
+export const tailOf = (size: number, speed: number): number =>
+  Math.min(size * 7.5, Math.max(size, speed * 0.04));
+
 function sparks(
   pr: Props, u: readonly number[], t: number, env: Env, slot: number,
 ): Particle {
@@ -62,8 +67,10 @@ function sparks(
   const v0 = pr.speed * w * (0.4 + 0.6 * (u[2] as number));
   const b = ballistic(v0, headingOf(pr, u), pr.gravity * w, pr.drag, t);
   const size = pr.size * s * (0.6 + 0.8 * (u[3] as number));
+  const tail = tailOf(size, Math.hypot(b.ux, b.uy) || 1);
+  // What clamp keeps inside is the head and its whole tail.
   return { slot, x: pr.x * w + b.dx, y: pr.y * env.canvas.height + b.dy,
-    r: size * 3, size, rot: 0, flip: 1,
+    r: Math.max(size * 3, tail + size / 2), size, rot: 0, flip: 1,
     alpha: clamp01(1 - t * env.fps / pr.life) * pr.opacity,
     colour: colourOf(u[5] as number), dx: b.ux, dy: b.uy, age: t };
 }
@@ -95,7 +102,7 @@ const paintDust: Painter = (c, q, col) => {
 
 const paintSparks: Painter = (c, q, col) => {
   const n = Math.hypot(q.dx, q.dy) || 1;
-  const len = Math.min(q.r * 2.5, Math.max(q.size, n * 0.04));
+  const len = tailOf(q.size, n);
   c.strokeStyle = `rgba(${col},${q.alpha})`;
   c.lineWidth = q.size;
   c.lineCap = 'round';

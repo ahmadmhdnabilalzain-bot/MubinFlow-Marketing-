@@ -9,7 +9,7 @@ import { ART } from "./fx-art";
 export const FILM = `${ART}
 float on(float m,float i){return mod(floor(m/exp2(i)),2.);}
 float bx(vec2 q,vec2 c,vec2 e){vec2 d=abs(q-c)-e;
-return smoothstep(.06,-.06,max(d.x,d.y));}
+return (1.-smoothstep(-.06,.06,max(d.x,d.y)));}
 float seg(vec2 q,float m){
 float s=on(m,0.)*bx(q,vec2(0.,.86),vec2(.34,.09))
 +on(m,1.)*bx(q,vec2(.42,.43),vec2(.09,.36))
@@ -38,14 +38,14 @@ vec3 still(vec2 uv,float id){
 vec3 sky=mix(pal(id+1.)*1.1,pal(id)*.9,smoothstep(.15,1.,uv.y));
 vec2 sp=vec2(.25+.5*h1(id),.55+.16*h1(id+4.));
 float d=length((uv-sp)*vec2(1.5,1.));
-sky=mix(sky,vec3(1.),smoothstep(.15,.135,d)*.95);
+sky=mix(sky,vec3(1.),(1.-smoothstep(.135,.15,d))*.95);
 sky+=pal(id+2.)*.5*exp(-d*3.);
 vec3 col=sky;
 for(int i=0;i<3;i++){float k=float(i);
 float y=hill(uv,id,k);
 vec3 hc=mix(pal(id+2.+k)*.9,u_c[0],.2+.22*k);
 hc=mix(hc,sky,.28*(2.-k)*smoothstep(.0,.6,uv.y));
-col=mix(col,hc,smoothstep(.012,.0,uv.y-y));}
+col=mix(col,hc,(1.-smoothstep(.0,.012,uv.y-y)));}
 return col;}
 vec4 strip(vec2 p,float yc,float speed,float seed,float a,float sc){
 float w=1.05,e=exp(-p.x*p.x/(w*w));
@@ -53,7 +53,7 @@ float u=p.x*(1.-a*e)/sc;
 float dd=1.-a*e*(1.-2.*p.x*p.x/(w*w));
 vec2 q=vec2(u,(p.y-yc)*dd/sc);
 float sh=.9;
-float body=smoothstep(.012,-.012,abs(q.y)-sh*.5);
+float body=(1.-smoothstep(-.012,.012,abs(q.y)-sh*.5));
 float fw=.92,sp=1.02;
 float stp=u_time/2.4+u_scroll;
 float hop=sp*(floor(stp)+smoothstep(.4,1.,fract(stp)))+sp*.5;
@@ -62,11 +62,11 @@ float id=floor(x/sp);float fx=fract(x/sp)*sp;
 vec2 fq=vec2(fx-sp*.5,q.y);
 vec2 half2=vec2(fw*.5,.3);
 vec2 mp=(u_mouse*2.-1.)*vec2(u_res.x/u_res.y,1.);
-float near=smoothstep(.7,.0,length(vec2(p.x-mp.x,p.y-mp.y)*vec2(.5,1.)));
-near*=smoothstep(.6,.0,abs(mp.y-yc))*step(.01,a);
+float near=(1.-smoothstep(.0,.7,length(vec2(p.x-mp.x,p.y-mp.y)*vec2(.5,1.))));
+near*=(1.-smoothstep(.0,.6,abs(mp.y-yc)))*step(.01,a);
 vec2 d=abs(fq)-half2*(1.+.07*near)+.03;
 float sdf=length(max(d,0.))-.03+min(max(d.x,d.y),0.);
-float fm=smoothstep(.006,-.006,sdf);
+float fm=(1.-smoothstep(-.006,.006,sdf));
 float rim=exp(-abs(sdf)*110.);
 vec2 uv=(fq/(half2*2.*(1.+.07*near)))+.5;
 uv=(uv-.5)/(1.+.07*step(.01,a)*(.5+.5*sin(u_time*.8+id)))+.5;
@@ -77,23 +77,23 @@ col=mix(col,st,fm);
 col+=mix(pal(2.),vec3(1.),.4)*rim*(.3+.55*near);
 float vig=1.-.4*length(uv-.5);col=mix(col,col*vig,fm);
 vec2 hq=vec2(fract(x/.17)-.5,q.y-sh*.5+.075);
-float hole=smoothstep(.012,.0,length(max(abs(hq)-vec2(.04,.022),0.))
--.012);
+float hole=(1.-smoothstep(.0,.012,length(max(abs(hq)-vec2(.04,.022),0.))
+-.012));
 col=mix(col,u_c[0]*.9+vec3(.04),hole*step(abs(hq.y),.05));
 float nm=num(vec2(fq.x+.28,fq.y+sh*.5-.085),mod(id,100.)+1.,.04)*step(.01,a);
 col=mix(col,pal(2.)*1.1,nm*.9);
 float hero=step(.01,a)*exp(-p.x*p.x*16.);
 float wt=max(near,hero);
 vec2 bq=fq-vec2(-.3,-.17);
-float disc=smoothstep(.058,.052,length(bq));
+float disc=(1.-smoothstep(.052,.058,length(bq)));
 float tri=step(abs(bq.y),.03-(bq.x+.014)*.55)*step(-.014,bq.x)
 *step(bq.x,.028);
 col=mix(col,mix(col,vec3(1.),.9),disc*wt*fm);
 col=mix(col,u_c[0],tri*wt*fm);
 vec2 sq=vec2(fq.x-.22,fq.y+sh*.5-.075);
-float bar=smoothstep(.004,.0015,abs(sq.y))*step(abs(sq.x),.22);
+float bar=(1.-smoothstep(.0015,.004,abs(sq.y)))*step(abs(sq.x),.22);
 float pr=fract(u_time*.08)*.44-.22;
-float knob=smoothstep(.016,.01,length(vec2(sq.x-pr,sq.y)));
+float knob=(1.-smoothstep(.01,.016,length(vec2(sq.x-pr,sq.y))));
 col=mix(col,pal(3.)*1.2,bar*hero*.8);
 col=mix(col,pal(2.)*1.3,knob*hero);
 col*=1.+.06*smoothstep(.0,.5,abs(q.y)-.3);

@@ -2,7 +2,7 @@
 // chain the next shot, the first to check a start, any one by time.
 import { execFile } from "node:child_process";
 import { existsSync, mkdirSync, rmSync, statSync } from "node:fs";
-import { dirname } from "node:path";
+import { dirname, resolve } from "node:path";
 import { VideoToolsError } from "./run";
 
 export type FrameOptions = {
@@ -45,7 +45,7 @@ function need(video: string): void {
 async function lengthOf(video: string, o: FrameOptions): Promise<number> {
   const r = await run(o.ffprobe ?? "ffprobe", ["-v", "error",
     "-select_streams", "v:0", "-show_entries",
-    "stream=codec_type:format=duration", "-of", "json", video],
+    "stream=codec_type:format=duration", "-of", "json", resolve(video)],
   o.timeoutMs ?? 60_000);
   if (r.code !== 0) {
     throw new VideoToolsError(`the file "${video}" is not a clip FFmpeg `

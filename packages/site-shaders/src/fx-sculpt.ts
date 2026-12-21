@@ -24,10 +24,10 @@ vec3 envS(vec3 d){
 float y=d.y;float az=atan(d.x,d.z);
 vec3 s=mix(u_c[3]*.35,vec3(.01),smoothstep(-.9,.1,y));
 s=mix(s,u_c[3]*.12,smoothstep(.1,.9,y));
-float b1=smoothstep(.3,.0,abs(sin(az*1.5+u_time*.25)))
+float b1=(1.-smoothstep(.0,.3,abs(sin(az*1.5+u_time*.25))))
 *smoothstep(-.05,.25,y)*(1.-smoothstep(.5,.85,y));
 s+=mix(vec3(1.),u_c[2],.35)*b1*2.4;
-s+=vec3(1.)*smoothstep(.12,.0,abs(y+.45))*.9;
+s+=vec3(1.)*(1.-smoothstep(.0,.12,abs(y+.45)))*.9;
 s+=mix(u_c[2],vec3(1.),.5)*smoothstep(.78,.95,y)*3.;
 return s;}
 vec3 px(vec2 fc){
@@ -40,7 +40,7 @@ ro.xz=ry*ro.xz;rd.xz=ry*rd.xz;ro.yz=rx*ro.yz;rd.yz=rx*rd.yz;
 float tt=0.,md=9.,hit=0.;vec3 q=ro,qm=ro;
 for(int i=0;i<96;i++){q=ro+rd*tt;float d=sd(q);if(d<md){md=d;qm=q;}
 if(d<.0015){hit=1.;break;}tt+=d;if(tt>9.)break;}
-float cov=hit>.5?1.:smoothstep(.012,.0,md);
+float cov=hit>.5?1.:(1.-smoothstep(.0,.012,md));
 if(cov>.0&&hit<.5)q=qm;
 hit=cov>.01?1.:0.;
 vec3 g0=u_c[0];

@@ -16,9 +16,14 @@ export function budgetDpr(cssWidth: number, cssHeight: number,
 
 export type CanvasSize = { width: number; height: number; dpr: number };
 
+/** The canvas to render at. Rounded to whole pixels, then rounded down
+ * if rounding up took it over the pixel budget (527 x 1140 is 600 780). */
 export function budgetSize(cssWidth: number, cssHeight: number,
   deviceDpr: number, maxDpr: number): CanvasSize {
   const dpr = budgetDpr(cssWidth, cssHeight, deviceDpr, maxDpr);
-  return { width: Math.max(1, Math.round(cssWidth * dpr)),
-    height: Math.max(1, Math.round(cssHeight * dpr)), dpr };
+  const round = Math.max(1, Math.round(cssWidth * dpr))
+    * Math.max(1, Math.round(cssHeight * dpr)) <= PHONE_PIXELS
+    ? Math.round : Math.floor;
+  return { width: Math.max(1, round(cssWidth * dpr)),
+    height: Math.max(1, round(cssHeight * dpr)), dpr };
 }

@@ -14,20 +14,23 @@ import { PRESET_NAMES, type PresetName } from "../src/presets";
 const BRAND = ["#101820", "#ff2d2d", "#2dff5a", "#2d6bff", "#ffee2d"];
 const ALL = [...PRESET_NAMES, ...MARKETING_EFFECT_NAMES] as PresetName[];
 /** sha256 (16 hex) of the HTML before this unit, with and without a
- * poster and atlas, joined by a NUL (see the report for how). */
+ * poster and atlas, joined by a NUL (see the report for how). The pins
+ * of 17 presets moved in follow-ups 3B: every smoothstep with reversed
+ * edges was rewritten as 1.-smoothstep(e1,e0,x), same picture (mean
+ * pixel difference under 0.0001 of 255), new text. */
 const HTML_BEFORE: Record<string, string> = {
-  grain: "e8717a4c92d23531", mesh: "fb72ad11fc0fd971",
-  noise: "fcd65f3ba3b4a4ad", orb: "51a967475504d4ea",
-  blob: "a1471208e217bc1d", glass: "0437ffdd63516d72",
-  gallery: "591392c670f37c10", tunnel: "2a54d07127d82d6a",
-  chroma: "5976923214244c8e", film: "3bd3574838c3b28d",
-  tilt: "d41f1de18a4a88c5", beams: "f57ac890860b292a",
-  marquee: "9c877d5d67a273d3", wobble: "d4cb2b86b5928944",
-  carousel: "c32c4a3cae428b81",
+  grain: "e8717a4c92d23531", mesh: "8eced50f4108ba8e",
+  noise: "fcd65f3ba3b4a4ad", orb: "d156e26ca6670003",
+  blob: "56e8e43f5c1cc549", glass: "bb3a54944b37b5fd",
+  gallery: "e0487751ff7d9ee6", tunnel: "dc62344575a11a14",
+  chroma: "6d7fc426d16bcc05", film: "f235742229480572",
+  tilt: "efe18e9e9f6e038f", beams: "1157b7ef207fbda0",
+  marquee: "33b5ea88c63e2270", wobble: "28954fa2a2cae15d",
+  carousel: "fa879920dca02fdb",
   // Added with the effects lift: new presets, and film rebuilt. Glass
   // and glow rebuilt again in w-effects-fix-3 (their pins moved).
-  helix: "33747de0002905c4", sculpt: "758e414e253cf203",
-  glow: "becc7ef5e325b893", star: "deb8874aecdce9a3",
+  helix: "c93d6d2f6f0b242c", sculpt: "0c4a69322b3bb0f4",
+  glow: "fbefca74ab6a7381", star: "aed8baebefb6dfc1",
 };
 const make = (n: PresetName, format: MarketingExportFormat) =>
   marketingExportEffect(n, BRAND, { format });

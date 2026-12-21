@@ -13,7 +13,7 @@ float wedge(vec2 p,vec2 o,float a,float hw,float fall){
 vec2 v=p-o;vec2 d=vec2(cos(a),sin(a));
 float al=dot(v,d),ac=dot(v,vec2(-d.y,d.x));
 float k=abs(ac)/max(al,.001);
-return smoothstep(hw+.012,hw-.012,k)*smoothstep(.0,.25,al)
+return (1.-smoothstep(hw-.012,hw+.012,k))*smoothstep(.0,.25,al)
 *exp(-al*fall);}
 vec3 beams(vec2 p,float T,float sw){
 vec2 o=vec2(-1.9,1.5);
@@ -46,7 +46,7 @@ float wo=W[i],wi=wo-bw;
 vec2 po=p-dl*float(i);
 float dO=arch(po,wo),dI=arch(po,wi);
 float band=max(dO,-dI);
-float inside=smoothstep(px,-px,band);
+float inside=(1.-smoothstep(-px,px,band));
 float depth=clamp(-dO/bw,0.,1.);
 vec2 g=vec2(arch(po+vec2(.004,0.),wo)-arch(po-vec2(.004,0.),wo),
 arch(po+vec2(0.,.004),wo)-arch(po-vec2(0.,.004),wo));
@@ -74,12 +74,12 @@ col+=lit*exp(-max(dO,0.)*9.)*(1.-inside)*.28;
 vec2 pc=p-dl*3.;
 vec2 gp=p*15.+vec2(T*.3,T*.14);vec2 gc=floor(gp);
 float hh=h(gc);
-float mote=smoothstep(.07,.0,length(fract(gp)-.5+(vec2(h(gc+7.),
-h(gc+3.))-.5)*.6))*step(.7,hh)*(.5+.5*sin(T*2.+hh*40.));
+float mote=(1.-smoothstep(.0,.07,length(fract(gp)-.5+(vec2(h(gc+7.),
+h(gc+3.))-.5)*.6)))*step(.7,hh)*(.5+.5*sin(T*2.+hh*40.));
 col+=mix(u_c[2],u_c[4],.5)*mote*lum(lit)*1.6;
 float dC=arch(pc,.085);
-float core=smoothstep(px,-px,dC);
-float cg=.3+.7*smoothstep(.45,-.5,pc.y);
+float core=(1.-smoothstep(-px,px,dC));
+float cg=.3+.7*(1.-smoothstep(-.5,.45,pc.y));
 col=mix(col,mix(u_c[2],u_c[4],.5*cg)*cg*(1.+.4*pulse)+lit*.5,core);
 col+=mix(u_c[2],u_c[4],.3)*exp(-max(dC,0.)*10.)*(.22+.12*pulse);
 return col;}
@@ -94,9 +94,9 @@ vec2 r=vec2(p.x,-2.*HB-p.y);
 float f=exp((p.y+HB)*4.2);
 col=scene(r,T,sw)*f*.42;
 col+=mix(u_c[2],u_c[3],.5)*exp(-abs(p.y+HB)*90.)*.06
-*(.3+lum(col)*3.)*smoothstep(1.1,.2,abs(p.x));}
+*(.3+lum(col)*3.)*(1.-smoothstep(.2,1.1,abs(p.x)));}
 else{col+=mix(u_c[3],u_c[2],.5)*exp(-abs(p.y+HB)*120.)*.07
-*smoothstep(.7,.0,abs(p.x));}
+*(1.-smoothstep(.0,.7,abs(p.x)));}
 col+=u_c[0]*.3;
 col+=u_c[2]*.07*exp(-length(p-vec2(.55,.25))*1.4)
 +u_c[3]*.07*exp(-length(p-vec2(-.6,-.2))*1.4);

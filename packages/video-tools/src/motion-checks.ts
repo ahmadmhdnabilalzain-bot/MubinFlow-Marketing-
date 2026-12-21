@@ -5,6 +5,7 @@
 // pack's sources.md (S-cinetic).
 import { execFileSync, spawn } from "node:child_process";
 import { existsSync } from "node:fs";
+import { resolve as resolvePath } from "node:path";
 import { distance, findJumps } from "../../studio/src/scenes/jumps";
 
 /** Thumbnail size the checks read, grey. */
@@ -58,11 +59,14 @@ export type MotionReport = {
 
 export class MotionCheckError extends Error {}
 
+const abs = (file: string): string => resolvePath(file);
+
 export function frameRate(file: string): number {
   if (!existsSync(file)) throw new MotionCheckError(`no such file: ${file}`);
+  // Absolute, so a name that starts with "-" is not read as an option.
   const out = execFileSync("ffprobe", ["-v", "error", "-select_streams",
     "v:0", "-show_entries", "stream=r_frame_rate", "-of",
-    "default=nw=1:nk=1", file]).toString().trim();
+    "default=nw=1:nk=1", abs(file)]).toString().trim();
   const [a, b] = out.split("/").map(Number);
   if (!a || !b) throw new MotionCheckError(`no frame rate in ${file}`);
   return a / b;
@@ -71,7 +75,7 @@ export function frameRate(file: string): number {
 /** Grey thumbnails of every frame as stored, none repeated or dropped. */
 export function readThumbs(file: string): Promise<Uint8Array[]> {
   return new Promise((resolve, reject) => {
-    const p = spawn("ffmpeg", ["-v", "error", "-i", file, "-fps_mode",
+    const p = spawn("ffmpeg", ["-v", "error", "-i", abs(file), "-fps_mode",
       "passthrough", "-vf",
       `scale=${THUMB_W}:${THUMB_H}:flags=area,format=gray`,
       "-f", "rawvideo", "-"]);
