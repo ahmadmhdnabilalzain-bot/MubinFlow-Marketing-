@@ -1,0 +1,111 @@
+{
+ "note": [
+  "Warm-call cache figures by service and call path, written",
+  "by tools/fixtures/pool-cache-paths-live.mjs from real seat calls",
+  "(LEDGER 4ut). Tokens in count what was read from and written to",
+  "the cache. The report pages and a test read this file.",
+  "`below` lists measured warm calls under 90 per cent, each with",
+  "its cause; none is left out."
+ ],
+ "services": {
+  "social-campaigns": {
+   "maker": {
+    "role": "ppc-specialist",
+    "model": "claude-sonnet-5-5",
+    "tokensIn": 112407,
+    "cacheRead": 101791,
+    "cacheWrite": 10614,
+    "day": "2026-12-21"
+   },
+   "reviewer": {
+    "role": "quality-reviewer",
+    "model": "claude-sonnet-5-5",
+    "tokensIn": 112145,
+    "cacheRead": 102131,
+    "cacheWrite": 10012,
+    "day": "2026-12-21"
+   },
+   "chat": {
+    "role": "account-manager",
+    "model": "claude-opus-5-5",
+    "tokensIn": 111693,
+    "cacheRead": 101788,
+    "cacheWrite": 9903,
+    "day": "2026-12-21"
+   }
+  },
+  "social-content": {
+   "maker": {
+    "role": "social-media-manager",
+    "model": "claude-sonnet-5-5",
+    "tokensIn": 157808,
+    "cacheRead": 148798,
+    "cacheWrite": 9008,
+    "day": "2026-12-21"
+   },
+   "reviewer": {
+    "role": "quality-reviewer",
+    "model": "claude-sonnet-5-5",
+    "tokensIn": 159594,
+    "cacheRead": 149007,
+    "cacheWrite": 10585,
+    "day": "2026-12-21"
+   },
+   "chat": {
+    "role": "account-manager",
+    "model": "claude-opus-5-5",
+    "tokensIn": 158697,
+    "cacheRead": 148664,
+    "cacheWrite": 10031,
+    "day": "2026-12-21"
+   },
+   "judge": {
+    "role": "creative-director",
+    "model": "claude-opus-5-5",
+    "tokensIn": 162708,
+    "cacheRead": 149398,
+    "cacheWrite": 13308,
+    "day": "2026-12-21"
+   }
+  },
+  "seo-geo": {
+   "maker": {
+    "role": "seo-specialist",
+    "model": "claude-sonnet-5-5",
+    "tokensIn": 108891,
+    "cacheRead": 98450,
+    "cacheWrite": 10439,
+    "day": "2026-12-21"
+   },
+   "reviewer": {
+    "role": "quality-reviewer",
+    "model": "claude-sonnet-5-5",
+    "tokensIn": 107617,
+    "cacheRead": 98775,
+    "cacheWrite": 8840,
+    "day": "2026-12-21"
+   },
+   "chat": {
+    "role": "account-manager",
+    "model": "claude-opus-5-5",
+    "tokensIn": 108361,
+    "cacheRead": 98432,
+    "cacheWrite": 9927,
+    "day": "2026-12-21"
+   }
+  }
+ },
+ "below": [
+  {
+   "service": "seo-geo",
+   "path": "judge",
+   "role": "creative-director",
+   "model": "claude-opus-5-5",
+   "tokensIn": 118218,
+   "cacheRead": 99147,
+   "cacheWrite": 19069,
+   "day": "2026-12-21",
+   "why": "The whole prefix was read; the message held two long answers."
+  }
+ ]
+}

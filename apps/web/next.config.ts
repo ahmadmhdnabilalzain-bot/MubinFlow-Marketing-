@@ -15,6 +15,8 @@ const config: NextConfig = {
     "@napi-rs/canvas", "paper", "harfbuzzjs", "fontkit", "opentype.js",
     "playwright-core", "esbuild",
   ],
+  // talent sign-up uploads: a permit and a few sample photos or videos
+  experimental: { serverActions: { bodySizeLimit: "100mb" } },
   agentRules: false,
   distDir: process.env.NEXT_DIST_DIR ?? ".next",
   async headers() {

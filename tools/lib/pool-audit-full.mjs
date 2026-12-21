@@ -1,10 +1,13 @@
-// The full pool audit (LEDGER 4uo, W-PAUDIT): ten checks, each a
+// The full pool audit (LEDGER 4uo, W-PAUDIT): twelve checks, each a
 // PASS or FAIL with a count, and the items the fix units work from.
 // Check 8 (door size) holds each service to a ceiling in
 // org/door-size.json; check 9 (door scope) fails on a door that holds
 // an owner rule scoped to another service or to the lead (4vn);
 // check 10 (revision rounds) fails when two sources in one service
-// give different round counts.
+// give different round counts; check 11 (card fidelity) fails on a
+// card that drops a rule clause of its ledger entry and is not on the
+// known list; check 12 (superseded rules) fails when a door card still
+// states what a later ledger entry replaced.
 // Nothing here fixes the pool and no check makes a model call.
 import fs from "node:fs";
 import path from "node:path";
@@ -22,6 +25,8 @@ import { doorSizes } from "./pool-audit-size.mjs";
 import { doorScopeItems } from "./pool-audit-door.mjs";
 import { isActive, loadScope } from "./ledger-scope.mjs";
 import { roundItems } from "./pool-audit-rounds.mjs";
+import { fidelityFaults } from "./card-fidelity.mjs";
+import { supersededFaults } from "./ledger-supersedes.mjs";
 
 export const OUT_DIR = "lab/private/pool-audit";
 const LEDGERS = ["LEDGER.md", "docs/ledger/rules-in-force.md"];
@@ -131,7 +136,10 @@ const CHECKS = [
   [4, "contradictions", contradictions], [5, "model call paths",
     null, pathItems], [6, "staleness", null, staleness],
   [7, "owner rules", ruleItems], [9, "door scope", doorScopeItems],
-  [10, "revision rounds", roundItems]];
+  [10, "revision rounds", roundItems],
+  [11, "card fidelity", null, (ctx) => fidelityFaults(ctx.root)],
+  [12, "superseded rules", null,
+    (ctx) => supersededFaults(ctx.root, ctx.all)]];
 
 /** The ctx of one service: only what that service's pool carries. */
 const narrow = (ctx, s) => ({ ...ctx, services: [s], entries: ctx.entries

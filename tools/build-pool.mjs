@@ -82,7 +82,7 @@ function settle(root) {
   throw new PoolRefusal("the map, the digest and the index do not settle");
 }
 
-function main() {
+async function main() {
   const check = process.argv.includes("--check");
   const ifMissing = process.argv.includes("--if-missing");
   if (ifMissing && fs.existsSync(path.join(REPO, "pool"))) return;
@@ -125,7 +125,9 @@ function main() {
     return console.log("knowledge pool is current");
   }
   writeCopies(REPO, p.entries);
+  // the report pages follow the pool; a stored git block is kept (4vo)
+  (await import("./lib/pool-page.mjs")).writePages(undefined, REPO, false);
   console.log(`wrote the map, the index and ${p.entries.reduce((n, e) =>
     n + e.copies.length, 0)} copies`);
 }
-if (import.meta.url === `file://${process.argv[1]}`) main();
+if (import.meta.url === `file://${process.argv[1]}`) await main();

@@ -6,6 +6,11 @@
 import type * as T from "three";
 import { mountPortal, type PortalLayer } from "../src/web-b/portal";
 import type { Env } from "../src/capabilities";
+import { setThree } from "../src/three-kit";
+import * as FULL from "three";
+
+// this fixture draws a knot and spheres: it hands in the whole library
+setThree(FULL);
 
 const q = new URLSearchParams(location.search);
 if (q.get("dir")) document.documentElement.dir = q.get("dir")!;

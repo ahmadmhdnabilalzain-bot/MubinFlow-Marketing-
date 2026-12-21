@@ -6,144 +6,195 @@
 viewport-fit=cover">
 <title>Sidr Salon | Hair colour on Al Maryah Island, Abu Dhabi</title>
 <meta name="description" content="Sidr Salon on Al Maryah Island, Abu Dhabi:
-hair colour, cuts and treatments, plus our own care range. Book a colour
-appointment with a colourist today.">
+colour, cuts and treatments for hair, plus its own care range. Book a colour
+appointment. Warm, exact craft.">
+<meta name="color-scheme" content="dark light">
 <style>
 :root{
   --ink:#231C1E;
   --paper:#F6EFEA;
   --accent:#B3567A;
-  --muted:#5A4A4F;
-  --hair:rgba(35,28,30,.08);
-  --radius:8px;
-  --display:"Inter Display","Inter",system-ui,-apple-system,"Segoe
-UI",sans-serif;
+  --ink-soft:#4E4246;
+  --paper-soft:#E3D8D2;
+  --hair-dark:rgba(246,239,234,.14);
+  --hair-light:rgba(35,28,30,.14);
+  --font:"Inter Display","Inter","SF Pro Display",-apple-system,"Helvetica
+Neue",sans-serif;
+  --ease:cubic-bezier(.2,.7,.2,1);
 }
 *,*::before,*::after{box-sizing:border-box}
-html{-webkit-text-size-adjust:100%}
+html{-webkit-text-size-adjust:100%;scroll-padding-block-start:96px}
 body{
   margin:0;
-  background:var(--paper);
-  color:var(--ink);
-  font-family:var(--display);
+  background:var(--ink);
+  color:var(--paper);
+  font-family:var(--font);
   font-size:1.0625rem;
-  line-height:1.65;
   font-weight:400;
+  line-height:1.6;
   font-variant-numeric:tabular-nums;
+  padding-inline:env(safe-area-inset-left) env(safe-area-inset-right);
 }
+body{padding-inline:0}
 ::selection{background:var(--accent);color:var(--paper)}
+img{max-width:100%;height:auto}
 a{color:inherit}
 :focus-visible{outline:2px solid
 var(--accent);outline-offset:4px;border-radius:4px}
 .skip{
   position:absolute;inset-inline-start:16px;inset-block-start:-80px;
-  background:var(--ink);color:var(--paper);padding:8px
-16px;border-radius:var(--radius);z-index:10;
+  background:var(--paper);color:var(--ink);padding:12px
+16px;border-radius:8px;z-index:10;
 }
 .skip:focus{inset-block-start:16px}
-.wrap{width:min(100% - 48px,72rem);margin-inline:auto}
-header.site{
-  padding-block:24px;
-  border-block-end:.5px solid var(--hair);
-  padding-inline:max(0px,env(safe-area-inset-left))
-max(0px,env(safe-area-inset-right));
+.wrap{
+  width:100%;
+  max-width:1200px;
+  margin-inline:auto;
+  padding-inline:max(24px,env(safe-area-inset-left));
 }
-header.site
-.wrap{display:flex;align-items:center;justify-content:space-between;gap:24px;flex-wrap:wrap}
-.wordmark{font-size:1.5rem;font-weight:500;letter-spacing:-.02em;text-decoration:none}
-nav ul{list-style:none;margin:0;padding:0;display:flex;gap:24px;flex-wrap:wrap}
+header.top{
+  background:var(--ink);
+  border-block-end:.5px solid var(--hair-dark);
+}
+header.top .wrap{
+  display:flex;align-items:center;justify-content:space-between;gap:24px;
+  min-height:72px;
+}
+.wordmark{
+  font-size:1.25rem;font-weight:600;text-decoration:none;
+  letter-spacing:-.01em;
+  min-height:44px;display:inline-flex;align-items:center;
+}
+nav ul{list-style:none;margin:0;padding:0;display:flex;gap:8px;flex-wrap:wrap}
+nav a{
+  display:inline-flex;align-items:center;min-height:44px;padding-inline:12px;
+  text-decoration:none;color:var(--paper-soft);
+  transition:opacity 150ms ease-out;
+}
 nav
-a{display:inline-flex;align-items:center;min-block-size:44px;text-decoration:none;color:var(--muted)}
-nav a:hover{color:var(--ink)}
-h1,h2{font-weight:500;text-wrap:balance;margin:0}
+a:hover{color:var(--paper);text-decoration:underline;text-decoration-color:var(--accent);text-underline-offset:8px;text-decoration-thickness:2px}
+
+/* hero */
+.hero-mount{
+  position:relative;
+  min-height:calc(100dvh - 72px);
+  background:var(--ink);
+  display:flex;align-items:center;
+  padding-block:96px;
+  overflow:hidden;
+}
+.hero-mount .wrap{position:relative}
+h1,h2{
+  font-family:var(--font);
+  text-wrap:balance;
+  margin:0;
+  font-weight:600;
+}
 h1{
-  font-size:clamp(2.75rem,8vw,6rem);
+  font-size:clamp(2.75rem,8vw,5.75rem);
   line-height:1.02;
   letter-spacing:-.035em;
-  max-inline-size:14ch;
+  max-width:14ch;
 }
-h2{
-  font-size:clamp(1.75rem,4vw,2.75rem);
-  line-height:1.12;
-  letter-spacing:-.025em;
-  max-inline-size:20ch;
+.answer{
+  margin:24px 0 0;
+  max-width:62ch;
+  font-size:1.125rem;
+  line-height:1.65;
+  color:var(--paper-soft);
+  text-align:start;
 }
-p{margin:0;max-inline-size:62ch;text-align:start}
-.answer{margin-block-start:24px;font-size:1.1875rem}
-.hero{min-block-size:min(88dvh,56rem);display:flex}
-.hero [data-mf-block]{
-  position:relative;
-  inline-size:100%;
-  min-block-size:inherit;
-  display:flex;flex-direction:column;justify-content:center;
-  padding-block:96px;
-  padding-inline:max(24px,env(safe-area-inset-left))
-max(24px,env(safe-area-inset-right));
-  background:var(--paper);
-}
-.hero .inner{width:min(100%,72rem);margin-inline:auto}
-.actions{display:flex;gap:16px;flex-wrap:wrap;margin-block-start:40px}
+.actions{display:flex;flex-wrap:wrap;gap:16px;margin-block-start:40px}
 .btn{
   display:inline-flex;align-items:center;justify-content:center;
-  min-block-size:48px;padding-inline:24px;
-  border-radius:var(--radius);
-  font:inherit;font-weight:500;text-decoration:none;
-  background:var(--ink);color:var(--paper);
+  min-height:48px;padding-inline:24px;
+  border-radius:8px;
+  font-weight:500;text-decoration:none;
   transition:transform 150ms ease-out,opacity 150ms ease-out;
 }
-.btn:hover{opacity:.88}
+.btn:hover{opacity:.9}
 .btn:active{transform:scale(.985)}
-.btn.quiet{background:transparent;color:var(--ink);box-shadow:inset 0 0 0 1.5px
-rgba(35,28,30,.4)}
-.proof{margin-block-start:32px;color:var(--muted);font-size:1rem}
-section.block{border-block-start:.5px solid var(--hair)}
-section.block [data-mf-block]{
-  position:relative;
-  padding-block:96px;
-  padding-inline:max(24px,env(safe-area-inset-left))
-max(24px,env(safe-area-inset-right));
-  background:var(--paper);
+.btn-primary{background:var(--paper);color:var(--ink)}
+.btn-quiet{color:var(--paper);box-shadow:inset 0 0 0 1px
+rgba(246,239,234,.38);background:transparent}
+.proof{
+  margin:40px 0 0;
+  font-size:.9375rem;
+  color:var(--paper-soft);
 }
-section.block .inner{width:min(100%,72rem);margin-inline:auto}
-section.block .inner::before{
- 
-content:"";display:block;inline-size:48px;block-size:2px;background:var(--accent);margin-block-end:24px;
+
+/* sections */
+.sec{padding-block:112px}
+.sec .grid{
+  display:grid;
+  grid-template-columns:minmax(0,5fr) minmax(0,6fr);
+  gap:48px 80px;
+  align-items:start;
 }
-section.booking [data-mf-block]{background:var(--ink);color:var(--paper)}
-section.booking .btn{background:var(--paper);color:var(--ink)}
-section.booking :focus-visible{outline-color:var(--paper)}
-footer.site{
-  padding-block:48px;
-  border-block-start:.5px solid var(--hair);
-  color:var(--muted);
-  padding-inline:max(0px,env(safe-area-inset-left))
-max(0px,env(safe-area-inset-right));
-  padding-block-end:max(48px,env(safe-area-inset-bottom));
+h2{
+  font-size:clamp(1.875rem,4.4vw,3rem);
+  line-height:1.1;
+  letter-spacing:-.025em;
+  max-width:16ch;
 }
-footer.site
-.wrap{display:flex;justify-content:space-between;gap:24px;flex-wrap:wrap;font-size:1rem}
-footer.site
-ul{list-style:none;margin:0;padding:0;display:flex;gap:24px;flex-wrap:wrap}
-footer.site a{display:inline-flex;align-items:center;min-block-size:44px}
-@media (max-width:480px){
-  .wrap{width:min(100% - 32px,72rem)}
-  h1{max-inline-size:100%}
-  .btn{inline-size:100%}
+.sec .answer{margin:0}
+.light{background:var(--paper);color:var(--ink)}
+.light .answer{color:var(--ink-soft)}
+.light :focus-visible{outline-color:var(--accent)}
+.dark{background:var(--ink);color:var(--paper);border-block-start:.5px solid
+var(--hair-dark)}
+.band .wrap{display:grid;gap:24px}
+.note{margin:0;font-size:.9375rem;color:var(--paper-soft);max-width:62ch}
+
+[data-mf-block]{position:relative}
+.sec [data-mf-block]{min-height:360px}
+
+footer{
+  background:var(--ink);
+  border-block-start:.5px solid var(--hair-dark);
+  padding-block:48px calc(48px + env(safe-area-inset-bottom));
+  font-size:.9375rem;
+  color:var(--paper-soft);
+}
+footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:24px
+48px;align-items:start}
+footer .brand{font-weight:600;color:var(--paper);font-size:1.125rem;margin:0 0
+8px}
+footer p{margin:0;max-width:40ch}
+footer
+ul{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;gap:8px}
+footer
+a{display:inline-flex;align-items:center;min-height:44px;padding-inline:12px;text-decoration:none}
+footer
+a:hover{color:var(--paper);text-decoration:underline;text-decoration-color:var(--accent);text-underline-offset:8px}
+
+@media (max-width:820px){
+  .sec{padding-block:80px}
+  .sec .grid{grid-template-columns:minmax(0,1fr);gap:24px}
+  header.top .wrap{flex-wrap:wrap;padding-block:8px}
+  .hero-mount{padding-block:64px}
+}
+@media (max-width:420px){
+  .btn{width:100%}
+  nav a{padding-inline:8px}
 }
 @media (prefers-reduced-motion:reduce){
-  .btn{transition:none}
-  .btn:active{transform:none}
+ 
+*,*::before,*::after{transition:none!important;animation:none!important;scroll-behavior:auto!important}
 }
 </style>
 <meta http-equiv="Content-Security-Policy"
  content="default-src 'none'; script-src
-'sha256-Zi3OnNECYPIxjYrOXhqxEOeWer7euiVpL7Kg8tRiXgo='; style-src
+'sha256-QEmxQgK1Xxcdz3Rv4MF3PCtnNXc4XvzqYyvMwQU1UvE='; style-src
 'unsafe-inline'; img-src 'self' data: blob:; media-src 'self' blob:; connect-src
 'self' blob: data:; font-src 'self' data:; worker-src blob:; base-uri 'none';
 form-action 'self'">
 <script src="mf-runtime.js" defer
- integrity="sha256-Zi3OnNECYPIxjYrOXhqxEOeWer7euiVpL7Kg8tRiXgo="></script>
+ integrity="sha256-QEmxQgK1Xxcdz3Rv4MF3PCtnNXc4XvzqYyvMwQU1UvE="></script>
 <link rel="canonical" href="https://sidr-salon.example/">
+<link rel="apple-touch-icon"
+href="https://sidr-salon.example/apple-touch-icon.png">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Sidr Salon">
 <meta property="og:locale" content="en_AE">
@@ -151,8 +202,8 @@ form-action 'self'">
 <meta property="og:title" content="Sidr Salon | Hair colour on Al Maryah Island,
 Abu Dhabi">
 <meta property="og:description" content="Sidr Salon is a hair salon on Al Maryah
-Island in Abu Dhabi. We colour, cut and treat hair, and we sell our own care
-range. Colour appointments are the">
+Island in Abu Dhabi. Our stylists colour, cut and treat hair with quiet, exact
+craft. Our own care range looks">
 <meta property="og:image"
 content="https://sidr-salon.example/sidr-salon-hero-picture.png">
 <meta property="og:image:alt" content="Sidr Salon hero picture">
@@ -160,22 +211,24 @@ content="https://sidr-salon.example/sidr-salon-hero-picture.png">
 <meta name="twitter:title" content="Sidr Salon | Hair colour on Al Maryah
 Island, Abu Dhabi">
 <meta name="twitter:description" content="Sidr Salon is a hair salon on Al
-Maryah Island in Abu Dhabi. We colour, cut and treat hair, and we sell our own
-care range. Colour appointments are the">
+Maryah Island in Abu Dhabi. Our stylists colour, cut and treat hair with quiet,
+exact craft. Our own care range looks">
 <meta name="twitter:image"
 content="https://sidr-salon.example/sidr-salon-hero-picture.png">
 <script
-type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Organization","@id":"https://sidr-salon.example/#organization","name":"Sidr\u0020Salon","url":"https://sidr-salon.example","brand":{"@id":"https://sidr-salon.example/#brand"}},{"@type":"Brand","@id":"https://sidr-salon.example/#brand","name":"Sidr\u0020Salon"},{"@type":"WebSite","@id":"https://sidr-salon.example/#website","name":"Sidr\u0020Salon","url":"https://sidr-salon.example/","inLanguage":["en"],"publisher":{"@id":"https://sidr-salon.example/#organization"}},{"@type":"WebPage","@id":"https://sidr-salon.example/#webpage","url":"https://sidr-salon.example/","name":"Sidr\u0020Salon\u0020|\u0020Hair\u0020colour\u0020on\u0020Al\u0020Maryah\u0020Island,\u0020Abu\u0020Dhabi","description":"Sidr\u0020Salon\u0020is\u0020a\u0020hair\u0020salon\u0020on\u0020Al\u0020Maryah\u0020Island\u0020in\u0020Abu\u0020Dhabi.\u0020We\u0020colour,\u0020cut\u0020and\u0020treat\u0020hair,\u0020and\u0020we\u0020sell\u0020our\u0020own\u0020care\u0020range.\u0020Colour\u0020appointments\u0020are\u0020the","inLanguage":"en","isPartOf":{"@id":"https://sidr-salon.example/#website"},"publisher":{"@id":"https://sidr-salon.example/#organization"}}]}</script>
+type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Organization","@id":"https://sidr-salon.example/#organization","name":"Sidr\u0020Salon","url":"https://sidr-salon.example","brand":{"@id":"https://sidr-salon.example/#brand"}},{"@type":"Brand","@id":"https://sidr-salon.example/#brand","name":"Sidr\u0020Salon"},{"@type":"WebSite","@id":"https://sidr-salon.example/#website","name":"Sidr\u0020Salon","url":"https://sidr-salon.example/","inLanguage":["en"],"publisher":{"@id":"https://sidr-salon.example/#organization"}},{"@type":"WebPage","@id":"https://sidr-salon.example/#webpage","url":"https://sidr-salon.example/","name":"Sidr\u0020Salon\u0020|\u0020Hair\u0020colour\u0020on\u0020Al\u0020Maryah\u0020Island,\u0020Abu\u0020Dhabi","description":"Sidr\u0020Salon\u0020is\u0020a\u0020hair\u0020salon\u0020on\u0020Al\u0020Maryah\u0020Island\u0020in\u0020Abu\u0020Dhabi.\u0020Our\u0020stylists\u0020colour,\u0020cut\u0020and\u0020treat\u0020hair\u0020with\u0020quiet,\u0020exact\u0020craft.\u0020Our\u0020own\u0020care\u0020range\u0020looks","inLanguage":"en","isPartOf":{"@id":"https://sidr-salon.example/#website"},"publisher":{"@id":"https://sidr-salon.example/#organization"}}]}</script>
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
-<header class="site">
+
+<header class="top">
   <div class="wrap">
-    <a class="wordmark" href="#main">Sidr Salon</a>
+    <a class="wordmark" href="#main" aria-label="Sidr Salon, home">Sidr
+Salon</a>
     <nav aria-label="Main">
       <ul>
         <li><a href="#colour">Colour</a></li>
-        <li><a href="#care">Treatments</a></li>
+        <li><a href="#treatment">Treatments</a></li>
         <li><a href="#book">Booking</a></li>
       </ul>
     </nav>
@@ -183,80 +236,87 @@ type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"
 </header>
 
 <main id="main">
-  <section class="hero" aria-label="Introduction">
-    <div data-mf-block="strands-hair"
+  <section aria-labelledby="hero-title">
+    <div class="hero-mount" data-mf-block="strands-hair"
  data-mf-at="0"
- data-mf-props='{"count":1200,"points":8,"length":1,"width":0.01,"root":"#231C1E","tip":"#B3567A","seed":3}'>
-      <div class="inner">
-        <h1>Colour is light on strands.</h1>
+ data-mf-props='{"count":1600,"points":8,"length":1,"width":0.01,"root":"#4a2a38","tip":"#B3567A","seed":3}'>
+      <div class="wrap">
+        <h1 id="hero-title">Colour is light on strands.</h1>
         <p class="answer">Sidr Salon is a hair salon on Al Maryah Island in Abu
-Dhabi. We colour, cut and treat hair, and we sell our own care range. Colour
-appointments are the heart of the salon, booked for residents and offices across
-Dubai, Sharjah and Abu Dhabi.</p>
+Dhabi. Our stylists colour, cut and treat hair with quiet, exact craft. Our own
+care range looks after the result at home. Residents and offices across Dubai,
+Sharjah and Abu Dhabi book colour with us.</p>
         <div class="actions">
-          <a class="btn" href="#book">Book a colour appointment</a>
-          <a class="btn quiet" href="#care">Browse the care range</a>
+          <a class="btn btn-primary" href="#book">Book a colour appointment</a>
+          <a class="btn btn-quiet" href="#treatment">Explore the care range</a>
         </div>
-        <p class="proof">Al Maryah Island, Abu Dhabi. Serving Dubai, Sharjah and
-Abu Dhabi.</p>
+        <p class="proof">Colour, cuts and treatments on Al Maryah Island, Abu
+Dhabi.</p>
       </div>
     </div>
   </section>
 
-  <section class="block" id="colour" aria-labelledby="colour-h">
+  <section id="colour" class="sec light" aria-labelledby="colour-title">
     <div data-mf-block="post-grade"
  data-mf-at="1"
  data-mf-props='{"lut":true,"dither":"blue","reflect":false,"bloom":true,"dof":false,"_files":{"model":"assets/box-model.glb"}}'>
-      <div class="inner">
-        <h2 id="colour-h">What does colour mean at Sidr Salon?</h2>
-        <p class="answer">Colour is the craft of Sidr Salon on Al Maryah Island.
-Our colourists work on the hair in front of them, strand by strand, choosing
-tone and depth to suit it. Book a colour appointment and bring the shade you
-imagine; we will talk it through first.</p>
+      <div class="wrap grid">
+        <h2 id="colour-title">How does colour work at Sidr Salon?</h2>
+        <p class="answer">Colour at Sidr Salon is planned around your hair and
+the light you live in, then applied with patience, strand by strand. The aim is
+a shade that reads as light moving through hair, never a flat block of pigment,
+and a colourist who explains each choice.</p>
       </div>
     </div>
   </section>
 
-  <section class="block" id="care" aria-labelledby="care-h">
+  <section id="treatment" class="sec dark" aria-labelledby="treatment-title">
     <div data-mf-block="atmos-hero"
  data-mf-at="2"
- data-mf-props='{"fog":true,"rays":true,"ribbons":true,"_files":{"model":"assets/box-model.glb"}}'>
-      <div class="inner">
-        <h2 id="care-h">What do treatments and the care range offer?</h2>
-        <p class="answer">Treatments at Sidr Salon care for hair between colour
-appointments, and our own care range carries that work home. Ask your stylist
-which treatment and which products suit your hair, then take the range with you
-from the salon on Al Maryah Island.</p>
+ data-mf-props='{"fog":true,"rays":true,"ribbons":false,"_files":{"model":"assets/box-model.glb"}}'>
+      <div class="wrap grid">
+        <h2 id="treatment-title">What treatments and care does Sidr Salon
+offer?</h2>
+        <p class="answer">Sidr Salon cuts and treats hair on Al Maryah Island,
+and sells its own care range so the work continues at home. Each treatment is
+chosen for the condition of your hair, and the range is there to carry that work
+into daily care at home.</p>
       </div>
     </div>
   </section>
 
-  <section class="block booking" id="book" aria-labelledby="book-h">
+  <section id="book" class="sec dark band" aria-labelledby="book-title">
     <div data-mf-block="portal-scene"
  data-mf-at="3"
  data-mf-props='{"innerColour":"#231C1E","mode":"pass","width":0.4,"height":0.5,"radius":0.05,"_files":{"model":"assets/box-model.glb"}}'>
-      <div class="inner">
-        <h2 id="book-h">How do I book a colour appointment?</h2>
-        <p class="answer">Choose a time for your colour appointment at Sidr
-Salon on Al Maryah Island, Abu Dhabi. Tell us the shade you have in mind and the
-hair you have today. Residents and offices across Dubai, Sharjah and Abu Dhabi
-are welcome to book.</p>
-        <div class="actions">
-          <a class="btn" href="#book">Request a colour appointment</a>
-        </div>
+      <div class="wrap">
+        <h2 id="book-title">How do I book a colour appointment?</h2>
+        <p class="answer">Book a colour appointment at Sidr Salon on Al Maryah
+Island, Abu Dhabi, and begin with a consultation about the shade you want.
+Residents and offices in Dubai, Sharjah and Abu Dhabi are all welcome, and the
+salon will confirm your time directly with you.</p>
+        <p class="note">Ask for a colour consultation at Sidr Salon, Al Maryah
+Island.</p>
       </div>
     </div>
   </section>
 </main>
 
-<footer class="site">
+<footer>
   <div class="wrap">
-    <p>Sidr Salon, Al Maryah Island, Abu Dhabi.</p>
-    <ul>
-      <li><a href="#colour">Colour</a></li>
-      <li><a href="#care">Treatments</a></li>
-      <li><a href="#book">Booking</a></li>
-    </ul>
+    <div>
+      <p class="brand">Sidr Salon</p>
+      <p>Hair colour, cuts and treatments, and our own care range. Al Maryah
+Island, Abu Dhabi.</p>
+    </div>
+    <nav aria-label="Footer">
+      <ul>
+        <li><a href="#colour">Colour</a></li>
+        <li><a href="#treatment">Treatments</a></li>
+        <li><a href="#book">Booking</a></li>
+      </ul>
+    </nav>
+    <p>&copy; 2026 Sidr Salon</p>
   </div>
 </footer>
 </body>

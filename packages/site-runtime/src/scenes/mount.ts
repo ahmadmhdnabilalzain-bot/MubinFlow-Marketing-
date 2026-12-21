@@ -3,6 +3,7 @@
 // a block only says what to build and how to draw one frame.
 import type * as T from "three";
 import { isRtl, type Env } from "../capabilities";
+
 import { chooseForm, FrameMeter, nextStep, qualityFor, type Form, type Quality }
   from "./form";
 
@@ -63,7 +64,8 @@ interface St { form: Form; reason: string; frames: number; gone: boolean;
 async function boot<O>(el: HTMLElement, env: Env, o: O, build: Builder<O>,
   st: St, q: Quality, meter: FrameMeter,
   slow: () => void): Promise<() => void> {
-  const THREE = await import("three");
+  const { threeOf } = await import("../three-kit");
+  const THREE = threeOf<typeof T>();
   const canvas = el.ownerDocument.createElement("canvas");
   canvas.dataset.block = "canvas";
   canvas.setAttribute("aria-hidden", "true");

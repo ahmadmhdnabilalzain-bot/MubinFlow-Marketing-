@@ -3,6 +3,11 @@ import {
   detectEnv, mountCameraPath, mountGlass, mountGrid, mountParticles,
   mountTurntable, type Block,
 } from "../src/index";
+import { setThree } from "../src/three-kit";
+import * as FULL from "three";
+
+// the demo draws a glass knot and a ring: it hands in the whole library
+setThree(FULL);
 
 const env = detectEnv();
 const q = new URLSearchParams(location.search);

@@ -124,3 +124,6 @@ lab/private/
 # Logo zips kept by runs (the tests write to a temporary folder)
 zips/
 lab/reach/bake/exports/order/build/handoff/exports/*.webm
+
+# Site captures of category rivals (4hl); sha256 list: lab/w-studies/shots.sha256.
+lab/w-studies/s/

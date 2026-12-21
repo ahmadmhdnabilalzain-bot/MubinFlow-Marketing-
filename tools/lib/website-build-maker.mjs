@@ -26,6 +26,7 @@ import { dirOf, uae } from './make-util.mjs';
 import { applyPageBasics, applyTechnicalLayer }
   from './site-layer-apply.mjs';
 import { specFromPage } from './site-layer-spec.mjs';
+import { makeTouchIcon } from './touch-icon.mjs';
 import { labOf } from './build-lab.mjs';
 import { assemble, assembledFaults, fileNotes }
   from './web-assemble.mjs';
@@ -258,8 +259,12 @@ export function buildMaker(deps = {}) {
     const name = deps.name ?? ctx.order.brand?.name ?? ctx.order.client
       ?? 'site';
     const hero = copyHero(ctx.order, out, name);
-    const made = specFromPage(ctx.order, fs.readFileSync(file, 'utf8'),
-      { ...deps, ...(hero ? { hero: `/${hero}`,
+    const page = fs.readFileSync(file, 'utf8');
+    // share-meta (4sh-93): the touch icon is cut from the client's own
+    // picture, so the head can name it
+    const icon = await makeTouchIcon(out, page, hero && `/${hero}`);
+    const made = specFromPage(ctx.order, page,
+      { ...deps, ...(icon ? { icon } : {}), ...(hero ? { hero: `/${hero}`,
         heroAlt: `${name} hero picture` } : {}) });
     const layer = made.spec ? applyTechnicalLayer(out, made.spec) : null;
     if (!made.spec) applyPageBasics(out);

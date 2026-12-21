@@ -79,7 +79,7 @@ export function ledgerRows(text) {
     const body = flat(r.lines).replace(/^\(\d{4}-\d{2}-\d{2}\)\s*/, "");
     const title = r.title || cut(body.replace(/\bRule:.*$/, "").trim()
       || body, 90);
-    return { id: r.id, title, derived: !r.title,
+    return { id: r.id, title, derived: !r.title, body,
       rule: body ? rulingOf(body) : title, ruleLine: ruleLineOf(body) };
   });
 }
