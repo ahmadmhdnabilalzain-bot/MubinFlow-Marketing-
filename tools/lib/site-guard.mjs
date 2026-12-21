@@ -44,11 +44,10 @@ const cuts = (body) => strings(body).filter((s) => /…\s*$/.test(s))
 
 /** A ban is held when a row keeps most of its words. */
 const held = (ban, rows) => {
-  const whole = flat(ban.replace(/\bheadline\b/gi, 'lead'));
-  if (whole.length <= 200) {
-    return rows.some((r) => flat(r.replace(/\bheadline\b/gi, 'lead'))
-      .includes(whole));
-  }
+  const own = (t) => flat(t.replace(/\bheadline\b/gi, 'lead'))
+    .replace(/[.\s]+$/, '');
+  // a ban that fits a row stands there whole: no word put before it
+  if (ban.length <= 200) return rows.some((r) => own(r) === own(ban));
   const want = [...words(ban.replace(/\bheadline\b/gi, 'lead'))];
   return rows.some((r) => {
     const has = words(r);

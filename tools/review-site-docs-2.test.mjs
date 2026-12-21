@@ -1,5 +1,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
+import fs from 'node:fs';
+import { guardFaults } from './lib/site-guard.mjs';
 import { ownerTermsFaults } from './lib/owner-terms-gate.mjs';
 import { makerCredits } from './lib/maker-credit.mjs';
 import { copyFaults } from './lib/site-copy-gates.mjs';
@@ -8,6 +10,7 @@ import { pageRows } from './lib/site-rows.mjs';
 import { envelopeOf } from './lib/site-doc-frame.mjs';
 import { termFaults } from './lib/website-build-maker.mjs';
 
+const ORDER = 'jobs/mubinflow-ae-site/order.json';
 const LINE = 'MubinFlow is made by QuotesDone Technologies, Dubai, United '
   + 'Arab Emirates.';
 const facts = { footer: { lines: ['DET Licence', LINE] } };
@@ -68,4 +71,14 @@ test('a concept line that names the brand bare is reworded', async () => {
     concept: { layout: ['What Acme is: a complete system'] } };
   const [row] = await pageRows(f, { seat: null });
   assert.deepEqual(row.sections, ['What the company is: a complete system']);
+});
+
+test('a reworded ban is refused', () => {
+  if (!fs.existsSync(ORDER)) return;
+  const order = JSON.parse(fs.readFileSync(ORDER, 'utf8'));
+  const doc = JSON.parse(fs.readFileSync(
+    'lab/w-site-docs/samples/website-brief.json', 'utf8'));
+  doc.body.limits.outOfScope = doc.body.limits.outOfScope
+    .map((s) => s.replace(/^Any /, 'Allow any '));
+  assert.match(guardFaults(order, 'website-brief', doc).join(), /ban "Any/);
 });
