@@ -1,0 +1,19 @@
+{
+ "ok": true,
+ "pages": [
+  "en/index.html",
+  "ar/index.html",
+  "en/insurance-brokers.html",
+  "ar/insurance-brokers.html",
+  "en/marketing.html",
+  "ar/marketing.html",
+  "en/about.html",
+  "ar/about.html",
+  "en/contact.html",
+  "ar/contact.html"
+ ],
+ "fallbacks": [],
+ "calls": 6,
+ "seconds": 74,
+ "build": "(scratch folder)"
+}

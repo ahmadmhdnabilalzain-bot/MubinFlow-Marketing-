@@ -31,21 +31,23 @@ Arabic site is the same design filled with the Arabic copy.
    grid, both scripts, header, footer, navigation, language switch.
 2. Page plan (1 call per page, in parallel): for each copy section a
    layout from the library, a screen, a block, and page CSS.
-3. Render (code): `index.html`, `<page>.html`, `ar.html`,
-   `ar-<page>.html`. Logical properties mirror Arabic. Screens are
+3. Render (code): `en/` and `ar/` (`index.html`, `<page>.html`); the
+   root sends to `/en/`. Logical properties mirror Arabic. Screens are
    never mirrored. Contact page: the brief's form, bound to the handler.
 4. Assemble per page, technical layer over all pages (titles,
-   descriptions, hreflang pairs, structured data), harden once.
-5. Gates on every page in both languages; repair.
+   descriptions, hreflang pairs, structured data), harden once. WebP
+   screens go in as PNG so phones get sized AVIF and WebP.
+5. Gates on every page in both languages, the flow's SEO and GEO page
+   gates included, so a refusal is met here; repair.
 
 ## Repair and restart
-- Every seat answer is cached in `build/.work/` under the hash of what
-  was asked. A rerun, a crash or a held review pays nothing twice.
+- Every seat answer is cached in `site-work/` beside the order, under
+  the hash of what was asked; each round's faults are written there. A rerun, a crash or a held review pays nothing twice.
 - Faults are grouped by page (or system). Only those units are asked
   again, once, with all their faults. Good pages are not re-asked.
-- Copy faults (answer block, banned words, claims) are not sent to the
-  builder: it cannot change words. They stop the build and name
-  `website-copy`.
+- Copy faults (answer block, banned words, claims, a title,
+  description or paragraph repeated on two pages) stop the build before
+  any seat is paid and name `website-copy`: the builder changes no word.
 - 4ua hold: all drafts are made and cached, then the step reports
   held. Nothing final is written; the hold is not touched.
 
@@ -76,7 +78,21 @@ Arabic site is the same design filled with the Arabic copy.
   5 minutes; Chromium gates about 1 minute a page). Target 30 minutes.
   These are estimates until the lead's paid run measures them.
 
+## What website-copy must hold
+- In both languages: `## ` section headings, the same number in each; a
+  40 to 60 word paragraph under the first heading and each `## `.
+- Arabic opens with its own `# ` line. Home may end `---` then footer.
+- Plain prose is read (heading taken from the copy), but the answer
+  block gate still applies.
+
+## Open
+- Home pages miss the lab blocking-time budget on a machine with no
+  graphics processor: the WebGL scene is drawn in software.
+- The `site-forms` Arabic lines have not passed the Arabic gate, so the
+  form shows English, marked as English (`englishOnArabic`).
+
 ## Files
-`tools/lib/site-build/`: inputs, copy-parse, pages, ui-words, theme,
-layouts, render, seats, work-cache, checks, assemble-site, seo-pages,
-maker. `website-build-maker.mjs` hands the step to it.
+`tools/lib/site-build/`: inputs, copy-parse, ui-words, theme, design,
+design-stage, seat-run, work-cache, css-guard, html, layouts, form,
+render, compose, gates, gate-rounds, maker, step. Proof:
+`lab/w-site-build/`. `website-build-maker.mjs` hands the step to it.

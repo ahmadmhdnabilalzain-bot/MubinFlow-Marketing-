@@ -3,6 +3,7 @@
 // the build document. The design and the gates are in maker.mjs.
 import fs from 'node:fs';
 import path from 'node:path';
+import { createRequire } from 'node:module';
 import { claudeAsk } from '../claude-ask.mjs';
 import { withUsage } from '../usage.mjs';
 import { generateWith } from '../gen-loop-ports.mjs';
@@ -30,14 +31,25 @@ export function siteFiles(order, concept, deps) {
     ...pictures(order, 'website-visuals')];
 }
 
-/** Copies the files into out/assets; [{ file, to }]. */
-function copyAssets(out, files) {
+const sharp = createRequire(new URL('../../../packages/asset-pipe/'
+  + 'package.json', import.meta.url))('sharp');
+const PICTURE_WIDTH = 2000;
+
+/** Copies the files into out/assets; [{ file, to }]. A WebP screen is
+ * written as PNG: the hardening step makes the phone-sized AVIF and WebP
+ * variants from PNG and JPEG only (site-images.mjs). */
+export async function copyAssets(out, files) {
   fs.mkdirSync(path.join(out, 'assets'), { recursive: true });
-  return files.filter((f) => fs.statSync(f).isFile()).map((f) => {
-    const to = `assets/${path.basename(f)}`;
-    fs.copyFileSync(f, path.join(out, to));
-    return { file: f, to };
-  });
+  const real = files.filter((f) => fs.statSync(f).isFile());
+  return Promise.all(real.map(async (f) => {
+    const webp = /\.webp$/i.test(f);
+    const name = path.basename(f).replace(/\.webp$/i, '.png');
+    const to = `assets/${name}`;
+    if (webp) await sharp(f).resize({ width: PICTURE_WIDTH,
+      withoutEnlargement: true }).png().toFile(path.join(out, to));
+    else fs.copyFileSync(f, path.join(out, to));
+    return { file: path.join(out, to), to };
+  }));
 }
 
 /** One seat call through the five-step loop; a cached draft is replayed
@@ -75,7 +87,7 @@ export async function siteStep(ctx, concept, deps, gates) {
     ?? ctx.order.client ?? 'site';
   const started = Date.now();
   const r = await buildSite({ order: ctx.order, concept, read: deps.read,
-    out, files: copyAssets(out, siteFiles(ctx.order, concept, deps)),
+    out, files: await copyAssets(out, siteFiles(ctx.order, concept, deps)),
     cache: workCache(path.join(dirOf(ctx.file), 'site-work')),
     ask: loopAsk(ctx, deps), check: gates.check, textCheck: gates.textCheck,
     origin: deps.origin, brand, hero: gates.hero(out, brand),
