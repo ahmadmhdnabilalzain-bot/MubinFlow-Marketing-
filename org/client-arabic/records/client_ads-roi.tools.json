@@ -3,8 +3,8 @@
  "tier": "tools",
  "subject": "client:ads-roi",
  "textHash": [
-  "3b9871e1135d3c8f665a17bb95574d3381453c1641522c8e7d79",
-  "4031c7aa0cd9"
+  "d1c7d84e8aee80af16262eb8ea9f4ddc59f5587aaf196da1233e",
+  "cc3255c95c48"
  ],
  "lines": [
   {
@@ -14,7 +14,7 @@
   },
   {
    "id": "client.ads-roi.purchaseOne",
-   "ar": "عملية شراء واحدة",
+   "ar": "عملية شراء ({n})",
    "en": "{n} purchase"
   },
   {
@@ -24,7 +24,7 @@
   },
   {
    "id": "client.ads-roi.enquiryOne",
-   "ar": "استفسار واحد",
+   "ar": "استفسار ({n})",
    "en": "{n} enquiry"
   },
   {
@@ -49,12 +49,18 @@
   },
   {
    "id": "client.ads-roi.valueLine",
-   "ar": "سجّلتم عمليات شراء قيمتها {value} درهمًا في المجموع.",
+   "ar": [
+    "القيمة الإجمالية للمشتريات المسجلة بالدرهم ",
+    "الإماراتي: {value}."
+   ],
    "en": "The purchases are recorded at AED {value} in all."
   },
   {
    "id": "client.ads-roi.otherCurrency",
-   "ar": "{count} بعملة أخرى لا تدخل في هذا المبلغ.",
+   "ar": [
+    "لا تدخل في هذا المبلغ عمليات الشراء بعملة أخرى، ",
+    "وعددها {count}."
+   ],
    "en": "{count} in another currency are left out of that."
   },
   {
@@ -108,7 +114,7 @@
    "id": "client.ads-roi.shareList",
    "ar": [
     "هذا تقديرنا لأماكن لقاء عملائكم بكم في الطريق إلى ",
-    "الشراء أو الاستفسار. حُسب بستة طرق شائعة وعُرض في ",
+    "الشراء أو الاستفسار. حُسب وفق 6 طرق شائعة وعُرض في ",
     "صورة نطاق: {list}. وهو يبيّن الأماكن في الطريق، لا ",
     "ما تسبب في الشراء أو الاستفسار."
    ],
@@ -138,7 +144,7 @@
   },
   {
    "id": "client.ads-roi.leftOne",
-   "ar": "تُرك سجل واحد: غير صالح أو خارج هذا الشهر أو مكرر.",
+   "ar": "تُرك سجل ({n}): غير صالح أو خارج هذا الشهر أو مكرر.",
    "en": [
     "{n} record was left out: not valid, outside this ",
     "month or repeated."

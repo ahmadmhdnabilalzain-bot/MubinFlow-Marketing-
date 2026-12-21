@@ -2115,14 +2115,14 @@ then add the group to `org/client-arabic/gated.json`.
   EN: Grid
   AR: شبكة
 
-### notices (28 lines, waiting)
+### notices (28 lines, gated)
 
 - `notices.conceptsReadyTitle`
   EN: Your concepts are ready
   AR: تصاميمك جاهزة
 - `notices.conceptsReadyBody`
   EN: Have a look and pick the one you like.
-  AR: اطّلع على التصاميم واختر ما يعجبك.
+  AR: اطّلع على التصاميم واختر التصميم الذي يعجبك.
 - `notices.questionWaitingTitle`
   EN: We need one answer from you
   AR: نحتاج إجابة واحدة منك
@@ -2146,16 +2146,16 @@ then add the group to `org/client-arabic/gated.json`.
   AR: موقعك جاهز للتحميل
 - `notices.siteDeliveredBody`
   EN: It comes as a zip with simple steps to put it online.
-  AR: يصلك ملفًا مضغوطًا مع خطوات بسيطة لنشره.
+  AR: يصلك الموقع في ملف مضغوط مع خطوات واضحة لنشره.
 - `notices.siteLiveTitle`
   EN: Your website is live
-  AR: موقعك أصبح مباشرًا
+  AR: موقعك أصبح متاحًا على الإنترنت
 - `notices.siteLiveBody`
   EN: It is now public. Take a look.
   AR: الموقع متاح الآن للجميع. يمكنك زيارته الآن.
 - `notices.reminderTitle`
   EN: A small reminder
-  AR: تذكير بسيط
+  AR: تذكير ودّي
 - `notices.reminderBody`
   EN: Something is still waiting for you.
   AR: ما زال هناك أمر ينتظرك.
@@ -2201,7 +2201,7 @@ then add the group to `org/client-arabic/gated.json`.
   AR: تعليم الكل كمقروء
 - `notices.uiUnread`
   EN: {n} unread
-  AR: {n} غير مقروء
+  AR: ‏{n} غير مقروءة
 
 ### ads-order (9 lines, gated)
 
@@ -2253,20 +2253,20 @@ then add the group to `org/client-arabic/gated.json`.
   AR: إعلاناتكم بانتظاركم. إن لم نسمع منكم قبل {by} نعتمد الصياغة كما عُرضت.
   أما المبلغ فلا يُعتمد بهذه الطريقة أبدًا: أنتم من توافقون عليه.
 
-### ads-roi (21 lines, waiting)
+### ads-roi (21 lines, gated)
 
 - `ads-roi.placeOther`
   EN: other places
   AR: أماكن أخرى
 - `ads-roi.purchaseOne`
   EN: {n} purchase
-  AR: عملية شراء واحدة
+  AR: عملية شراء ({n})
 - `ads-roi.purchaseMany`
   EN: {n} purchases
   AR: عمليات شراء عددها {n}
 - `ads-roi.enquiryOne`
   EN: {n} enquiry
-  AR: استفسار واحد
+  AR: استفسار ({n})
 - `ads-roi.enquiryMany`
   EN: {n} enquiries
   AR: استفسارات عددها {n}
@@ -2281,10 +2281,10 @@ then add the group to `org/client-arabic/gated.json`.
   AR: تُظهر سجلاتكم {a} و{b} {dates}.
 - `ads-roi.valueLine`
   EN: The purchases are recorded at AED {value} in all.
-  AR: سجّلتم عمليات شراء قيمتها {value} درهمًا في المجموع.
+  AR: القيمة الإجمالية للمشتريات المسجلة بالدرهم الإماراتي: {value}.
 - `ads-roi.otherCurrency`
   EN: {count} in another currency are left out of that.
-  AR: {count} بعملة أخرى لا تدخل في هذا المبلغ.
+  AR: لا تدخل في هذا المبلغ عمليات الشراء بعملة أخرى، وعددها {count}.
 - `ads-roi.sourcesOne`
   EN: The platforms showed {shown} result; your records show {counted}. They
   count differently, so we do not add them.
@@ -2310,8 +2310,8 @@ then add the group to `org/client-arabic/gated.json`.
   enquiry, shared by six common methods and shown as a range: {list}. This
   shows the places along the way, not what caused the sale or enquiry.
   AR: هذا تقديرنا لأماكن لقاء عملائكم بكم في الطريق إلى الشراء أو الاستفسار.
-  حُسب بستة طرق شائعة وعُرض في صورة نطاق: {list}. وهو يبيّن الأماكن في الطريق،
-  لا ما تسبب في الشراء أو الاستفسار.
+  حُسب وفق 6 طرق شائعة وعُرض في صورة نطاق: {list}. وهو يبيّن الأماكن في
+  الطريق، لا ما تسبب في الشراء أو الاستفسار.
 - `ads-roi.fewResults`
   EN: There are too few results to tell from chance. We will look again after
   next month's figures.
@@ -2322,7 +2322,7 @@ then add the group to `org/client-arabic/gated.json`.
   AR: لا نستطيع القول كم جاء من هذا من الإعلانات.
 - `ads-roi.leftOne`
   EN: {n} record was left out: not valid, outside this month or repeated.
-  AR: تُرك سجل واحد: غير صالح أو خارج هذا الشهر أو مكرر.
+  AR: تُرك سجل ({n}): غير صالح أو خارج هذا الشهر أو مكرر.
 - `ads-roi.leftMany`
   EN: {n} records were left out: not valid, outside this month or repeated.
   AR: تُركت سجلات عددها {n}: غير صالحة أو خارج هذا الشهر أو مكررة.
@@ -4411,7 +4411,7 @@ then add the group to `org/client-arabic/gated.json`.
   EN: Warm minimalist: soft light tones, space and real photography.
   AR: بساطة دافئة: ألوان فاتحة ناعمة ومساحات واسعة وصور حقيقية.
 
-### logo-watch (5 lines, waiting)
+### logo-watch (5 lines, gated)
 
 - `logo-watch.brief-confirm`
   EN: confirm your brief
@@ -4429,7 +4429,7 @@ then add the group to `org/client-arabic/gated.json`.
   EN: approve your logo kit or tell us what to change
   AR: اعتماد حقيبة شعارك أو إخبارنا بما نغيّره
 
-### order-notes (5 lines, waiting)
+### order-notes (5 lines, gated)
 
 - `order-notes.closed`
   EN: Your order is now closed: we have not heard from you for 30 days since
@@ -4455,7 +4455,7 @@ then add the group to `org/client-arabic/gated.json`.
   EN: reply to our last question
   AR: الرد على سؤالنا الأخير
 
-### schedule-order (14 lines, waiting)
+### schedule-order (14 lines, gated)
 
 - `schedule-order.calendarReady`
   EN: Your posting calendar is ready: {n} posts, the first on {first}. Each

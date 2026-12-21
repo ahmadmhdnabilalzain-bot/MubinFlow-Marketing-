@@ -14964,34 +14964,6 @@
    ]
   },
   {
-   "id": "org/client-arabic/en.json",
-   "rules": 6,
-   "kinds": "all",
-   "words": [
-    "\"Break the loop: each old address must end at \", ⏎ \"Each ",
-    "version must list itself and all others, \","
-   ],
-   "check": "code",
-   "evidence": [
-    "packages/contract/tests/marketing-client-arabic.test.ts",
-    "tools/arabic-site-words.test.mjs"
-   ]
-  },
-  {
-   "id": "org/client-arabic/en.json",
-   "rules": 6,
-   "kinds": "all",
-   "words": [
-    "\"Break the loop: each old address must end at \", ⏎ \"Each ",
-    "version must list itself and all others, \","
-   ],
-   "check": "code",
-   "evidence": [
-    "packages/contract/tests/marketing-client-arabic.test.ts",
-    "tools/arabic-site-words.test.mjs"
-   ]
-  },
-  {
    "id": "org/client-arabic/groups/ads-order.json",
    "rules": 3,
    "kinds": "all",

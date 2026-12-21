@@ -1,0 +1,313 @@
+{
+ "version": 1,
+ "subject": "client:notices",
+ "textHash": [
+  "9c30d1ecc8895d5083a89b5d6ccc20ea35052d476ce71ea6e512",
+  "f58110ca272e"
+ ],
+ "lines": [
+  {
+   "id": "client.notices.conceptsReadyTitle",
+   "ar": "تصاميمك جاهزة",
+   "en": "Your concepts are ready"
+  },
+  {
+   "id": "client.notices.conceptsReadyBody",
+   "ar": "اطّلع على التصاميم واختر التصميم الذي يعجبك.",
+   "en": "Have a look and pick the one you like."
+  },
+  {
+   "id": "client.notices.questionWaitingTitle",
+   "ar": "نحتاج إجابة واحدة منك",
+   "en": "We need one answer from you"
+  },
+  {
+   "id": "client.notices.questionWaitingBody",
+   "ar": "هناك سؤال ينتظرك حتى يستمر العمل.",
+   "en": "A question is waiting so your work can go on."
+  },
+  {
+   "id": "client.notices.briefToApproveTitle",
+   "ar": "ملخص مشروعك جاهز للاعتماد",
+   "en": "Your brief is ready to approve"
+  },
+  {
+   "id": "client.notices.briefToApproveBody",
+   "ar": "اقرأه وأكّد، ثم نبدأ العمل.",
+   "en": "Read it and confirm, and we will begin."
+  },
+  {
+   "id": "client.notices.roundDoneTitle",
+   "ar": "اكتملت جولة التعديلات",
+   "en": "Your round of changes is done"
+  },
+  {
+   "id": "client.notices.roundDoneBody",
+   "ar": "اطّلع على ما تغيّر وأخبرنا إن كان مناسبًا.",
+   "en": "See what changed and tell us if it is right."
+  },
+  {
+   "id": "client.notices.siteDeliveredTitle",
+   "ar": "موقعك جاهز للتحميل",
+   "en": "Your website is ready to download"
+  },
+  {
+   "id": "client.notices.siteDeliveredBody",
+   "ar": "يصلك الموقع في ملف مضغوط مع خطوات واضحة لنشره.",
+   "en": [
+    "It comes as a zip with simple steps to put it ",
+    "online."
+   ]
+  },
+  {
+   "id": "client.notices.siteLiveTitle",
+   "ar": "موقعك أصبح متاحًا على الإنترنت",
+   "en": "Your website is live"
+  },
+  {
+   "id": "client.notices.siteLiveBody",
+   "ar": "الموقع متاح الآن للجميع. يمكنك زيارته الآن.",
+   "en": "It is now public. Take a look."
+  },
+  {
+   "id": "client.notices.reminderTitle",
+   "ar": "تذكير ودّي",
+   "en": "A small reminder"
+  },
+  {
+   "id": "client.notices.reminderBody",
+   "ar": "ما زال هناك أمر ينتظرك.",
+   "en": "Something is still waiting for you."
+  },
+  {
+   "id": "client.notices.issueAskedTitle",
+   "ar": "أخبرنا ما الذي لا يرضيك",
+   "en": "Tell us what is not right"
+  },
+  {
+   "id": "client.notices.issueAskedBody",
+   "ar": "نودّ أن نعرف بالضبط ما هي المشكلة.",
+   "en": "We would like to hear exactly what the issue is."
+  },
+  {
+   "id": "client.notices.newMessageTitle",
+   "ar": "لديك رسالة جديدة",
+   "en": "You have a new message"
+  },
+  {
+   "id": "client.notices.newMessageBody",
+   "ar": "وصلتك رسالة من فريقك.",
+   "en": "Your team has written to you."
+  },
+  {
+   "id": "client.notices.uiAsk",
+   "ar": "أخبرني عندما يحتاج أمر إلى انتباهي",
+   "en": "Tell me when something needs me"
+  },
+  {
+   "id": "client.notices.uiOn",
+   "ar": "الإشعارات مفعّلة",
+   "en": "Notifications are on"
+  },
+  {
+   "id": "client.notices.uiOff",
+   "ar": "تفعيل الإشعارات",
+   "en": "Turn on notifications"
+  },
+  {
+   "id": "client.notices.uiWait",
+   "ar": "جارٍ التفعيل...",
+   "en": "Turning on..."
+  },
+  {
+   "id": "client.notices.uiDenied",
+   "ar": [
+    "الإشعارات محظورة في هذا المتصفح. اسمح بها من ",
+    "إعدادات الموقع."
+   ],
+   "en": [
+    "Notifications are blocked in this browser. Allow ",
+    "them in the site settings."
+   ]
+  },
+  {
+   "id": "client.notices.uiUnsupported",
+   "ar": "لا يدعم هذا المتصفح عرض الإشعارات.",
+   "en": "This browser cannot show notifications."
+  },
+  {
+   "id": "client.notices.uiBell",
+   "ar": "الإشعارات",
+   "en": "Notifications"
+  },
+  {
+   "id": "client.notices.uiNone",
+   "ar": "لا جديد.",
+   "en": "Nothing new."
+  },
+  {
+   "id": "client.notices.uiRead",
+   "ar": "تعليم الكل كمقروء",
+   "en": "Mark all read"
+  },
+  {
+   "id": "client.notices.uiUnread",
+   "ar": "‏{n} غير مقروءة",
+   "en": "{n} unread"
+  }
+ ],
+ "date": "2026-12-21T03:34:56.319Z",
+ "verdict": "approved",
+ "rounds": [
+  {
+   "n": 0,
+   "textHash": [
+    "9c30d1ecc8895d5083a89b5d6ccc20ea35052d476ce71ea6e512",
+    "f58110ca272e"
+   ],
+   "engineFaults": [],
+   "tools": [
+    {
+     "tool": "languagetool",
+     "ran": true,
+     "findings": [
+      {
+       "source": "languagetool",
+       "line": "client.notices.briefToApproveTitle",
+       "excerpt": "جاهز",
+       "message": [
+        "AR_SIMPLE_REPLACE: لأن \"جاهز\" إذا عُدّ مشتقًّا من ",
+        "الفعل \"جهز\" كان معناه إسراع القتل، وقد يكون له وجه ",
+        "لغويّ إذا استعمل بمعنى \"ذو جهاز\"، فيقال: مدفع جاهز، ",
+        "أي ذو جهاز"
+       ],
+       "fix": "مُعدّ",
+       "ref": "F1"
+      },
+      {
+       "source": "languagetool",
+       "line": "client.notices.siteDeliveredTitle",
+       "excerpt": "جاهز",
+       "message": [
+        "AR_SIMPLE_REPLACE: لأن \"جاهز\" إذا عُدّ مشتقًّا من ",
+        "الفعل \"جهز\" كان معناه إسراع القتل، وقد يكون له وجه ",
+        "لغويّ إذا استعمل بمعنى \"ذو جهاز\"، فيقال: مدفع جاهز، ",
+        "أي ذو جهاز"
+       ],
+       "fix": "مُعدّ",
+       "ref": "F2"
+      }
+     ]
+    },
+    {
+     "tool": "camel",
+     "ran": true,
+     "findings": [
+      {
+       "source": "camel",
+       "line": "client.notices.uiDenied",
+       "excerpt": "المتصفح",
+       "message": "unknown to the lexicon of Modern Standard Arabic",
+       "ref": "F3"
+      },
+      {
+       "source": "camel",
+       "line": "client.notices.uiUnsupported",
+       "excerpt": "المتصفح",
+       "message": "unknown to the lexicon of Modern Standard Arabic",
+       "ref": "F4"
+      }
+     ]
+    }
+   ],
+   "reviews": [
+    {
+     "role": "editor",
+     "seat": "arabic-editor",
+     "model": "claude-sonnet-5-5",
+     "verdict": "pass",
+     "faults": [],
+     "clears": [
+      {
+       "ref": "F1",
+       "because": [
+        "«جاهز» is standard, widely used Modern Standard ",
+        "Arabic for \"ready\". The checker's replacement rule ",
+        "is purist, and the line is correct and clear for a ",
+        "UAE reader."
+       ]
+      },
+      {
+       "ref": "F2",
+       "because": [
+        "the same finding as F1. «جاهز» is acceptable, so ",
+        "there is no fault."
+       ]
+      },
+      {
+       "ref": "F3",
+       "because": [
+        "«المتصفح» (the browser) is the normal Modern ",
+        "Standard Arabic word. The lexicon simply lacks it, ",
+        "and the spelling and meaning are correct."
+       ]
+      },
+      {
+       "ref": "F4",
+       "because": [
+        "the same finding as F3. «المتصفح» is correct, so ",
+        "there is no fault."
+       ]
+      }
+     ],
+     "at": "2026-12-21T03:34:25.228Z"
+    },
+    {
+     "role": "second",
+     "seat": "arabic-second",
+     "model": "claude-opus-5-5",
+     "verdict": "pass",
+     "faults": [],
+     "clears": [
+      {
+       "ref": "F1",
+       "because": [
+        "\"جاهز\" meaning \"ready\" is standard in modern ",
+        "written Arabic and in UAE official and interface ",
+        "usage. The checker's objection is an old purist ",
+        "rule, not an error a reader would notice. \"مُعدّ\" ",
+        "is only a different phrasing."
+       ]
+      },
+      {
+       "ref": "F2",
+       "because": [
+        "This is the same rule as F1. \"موقعك جاهز للتحميل\" ",
+        "is correct Modern Standard Arabic and reads ",
+        "naturally."
+       ]
+      },
+      {
+       "ref": "F3",
+       "because": [
+        "\"المتصفح\" is the settled Arabic term for a web ",
+        "browser in UAE and other published Arabic ",
+        "technology terms. The lexicon simply lacks this ",
+        "modern term, so it is not a spelling or usage fault."
+       ]
+      },
+      {
+       "ref": "F4",
+       "because": [
+        "This is the same term as F3 and is correct. The ",
+        "sentence \"لا يدعم هذا المتصفح عرض الإشعارات\" is ",
+        "correct Arabic and matches the English."
+       ]
+      }
+     ],
+     "at": "2026-12-21T03:34:56.318Z"
+    }
+   ]
+  }
+ ]
+}

@@ -1131,7 +1131,7 @@
   },
   "notices": {
     "conceptsReadyTitle": "تصاميمك جاهزة",
-    "conceptsReadyBody": "اطّلع على التصاميم واختر ما يعجبك.",
+    "conceptsReadyBody": "اطّلع على التصاميم واختر التصميم الذي يعجبك.",
     "questionWaitingTitle": "نحتاج إجابة واحدة منك",
     "questionWaitingBody": "هناك سؤال ينتظرك حتى يستمر العمل.",
     "briefToApproveTitle": "ملخص مشروعك جاهز للاعتماد",
@@ -1139,10 +1139,10 @@
     "roundDoneTitle": "اكتملت جولة التعديلات",
     "roundDoneBody": "اطّلع على ما تغيّر وأخبرنا إن كان مناسبًا.",
     "siteDeliveredTitle": "موقعك جاهز للتحميل",
-    "siteDeliveredBody": "يصلك ملفًا مضغوطًا مع خطوات بسيطة لنشره.",
-    "siteLiveTitle": "موقعك أصبح مباشرًا",
+    "siteDeliveredBody": "يصلك الموقع في ملف مضغوط مع خطوات واضحة لنشره.",
+    "siteLiveTitle": "موقعك أصبح متاحًا على الإنترنت",
     "siteLiveBody": "الموقع متاح الآن للجميع. يمكنك زيارته الآن.",
-    "reminderTitle": "تذكير بسيط",
+    "reminderTitle": "تذكير ودّي",
     "reminderBody": "ما زال هناك أمر ينتظرك.",
     "issueAskedTitle": "أخبرنا ما الذي لا يرضيك",
     "issueAskedBody": "نودّ أن نعرف بالضبط ما هي المشكلة.",
@@ -1160,6 +1160,6 @@
     "uiBell": "الإشعارات",
     "uiNone": "لا جديد.",
     "uiRead": "تعليم الكل كمقروء",
-    "uiUnread": "{n} غير مقروء"
+    "uiUnread": "‏{n} غير مقروءة"
   }
 }
