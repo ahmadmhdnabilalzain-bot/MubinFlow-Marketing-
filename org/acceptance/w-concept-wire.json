@@ -15,11 +15,11 @@
       "output": "org/acceptance/runs/w-concept-wire-tests.txt"
     }
   ],
-  "live": "pending: lead runs website-concept once judging lifts (4vx)",
+  "live": "docs/website-concept-wire.json",
   "visual": false,
   "review": "lead 2026-12-21: re-ran checks, read report and diff; merged",
   "gaps": [
     "live run and director-led A/B pending; directorLed stays off"
   ],
-  "status": "done"
+  "status": "not done"
 }
