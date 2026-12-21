@@ -153,6 +153,18 @@ describe("a step that is not a lifecycle step", () => {
   });
 });
 
+describe("artifact_patch (4xx)", () => {
+  it("is on no start step and on every revise step of a maker", () => {
+    for (const agent of AGENTS) for (const a of ARTS) {
+      if (a.producer !== agent) continue;
+      expect(names(agent, a.id, "start"), `${agent} ${a.id}`)
+        .not.toContain("artifact_patch");
+      expect(names(agent, a.id, "submit"), `${agent} ${a.id}`)
+        .toContain("artifact_patch");
+    }
+  });
+});
+
 describe("the ceilings", () => {
   it("hold for every tool's own schema", () => {
     const a = FILES.get("creative-director")!;

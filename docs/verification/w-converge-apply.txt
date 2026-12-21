@@ -52,6 +52,12 @@ Fixes forced by the clean-check rule (B):
 - build-agents.test.mjs line cap 1310 to 1320 (artifact_patch adds
   five lines to every agent file; account-manager is at 1315).
 
+LEAD'S CALL (c) APPLIED: artifact_patch is on submit steps only, never
+start (RULES kinds ["submit"]); test in tool-subsets.test.ts. Result: the
+start step is back at 55995, but the web-developer landing-page-build
+SUBMIT step (same tool set) is 56739, so the ceiling test is still red
+on that step.
+
 BLOCKER (needs the lead's call)
 The maker tool ceiling is 56000 bytes (tool-subsets.test.ts). It had
 5 bytes of room, not about 300: web-developer / landing-page-build /

@@ -52,8 +52,8 @@ describe("the prompt and tools", () => {
         "knowledge_search"]);
       expect(got.slice(4)).toEqual(custom.filter((n) => [
         "artifact_read", "artifact_submit", "artifact_check",
-        "artifact_patch", "release_request", "task_update", "escalate",
-        "consult", "platform_read", "intake_read", "web_read",
+        "release_request", "task_update", "escalate", "consult",
+        "platform_read", "intake_read", "web_read",
         "site_look", "site_survey", "lesson_propose", "lesson_list",
       ].includes(n!)));
       expect(got).not.toContain("ad_build");
