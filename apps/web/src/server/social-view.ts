@@ -17,6 +17,7 @@ import { loadServer } from "./load";
 import type * as Node from "./social-view-node";
 import type { Seat } from "./seat";
 import { no, seatFor, yes, type Result } from "./data/common";
+import { SCRIPT_TEXT_MAX } from "../lib/script-limits";
 
 export type { DeliveryRow, ServiceMessage } from "./social-view-node";
 
@@ -125,7 +126,13 @@ export async function actOn(seat: Seat, client: string, order: string,
   if ("text" in a && a.text.trim().length === 0) {
     return no("empty", "say what to change");
   }
-  const text = "text" in a ? a.text.trim().slice(0, 600) : "";
+  if (a.kind === "script-edit" && a.text.trim().length > SCRIPT_TEXT_MAX) {
+    return no("too-long", "the script is too long: shorten it and send it "
+      + "again");
+  }
+  const text = !("text" in a) ? ""
+    : a.kind === "script-edit" ? a.text.trim()
+      : a.text.trim().slice(0, 600);
   await (await node()).fileAct(client, order, "text" in a
     ? { piece, kind: a.kind, text } : { piece, kind: a.kind },
   new Date().toISOString());

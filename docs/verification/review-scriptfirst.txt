@@ -1,0 +1,64 @@
+W-REVIEW-SCRIPTFIRST: independent review of the script-first social
+flow and the client file door (LEDGER 4xa, 4xb, 4vy). Recorded
+stand-ins only; no paid call was made.
+
+Date maths probed with real inputs (packages/worker-service
+social-work-days.ts, social-script.ts, social-calendar.ts): all held.
+  Thu 24 Dec 2026 13:00 Gulf + 2 UAE working days -> Mon 28 Dec 13:00
+  Fri 25 Dec + 2 -> Tue 29 Dec; Wed 30 Dec + 2 -> Mon 4 Jan 2027
+  (Fri 1 Jan is a holiday); 2026-11-30 + 5 working days -> 2026-12-09
+  (2 and 3 Dec are holidays); 2026-12-25 + 5 -> 2027-01-04.
+  Year ends and 2027 to 2035 answered by the engine's table.
+No bug found in the window, the first-day floor, the silence close
+(once, every open script, at the deadline), or the 18-hour alert (once).
+
+BUGS FOUND AND FIXED (each with a test that failed first)
+1. tools/lib/social-genfilm-restyle.mjs spendOver failed OPEN: with no
+   budget, a cap that is not a number, or spend that is not a number,
+   the cap check passed and a paid Muse/Happy Wan call was sent.
+   Fixed: fails closed, as the long film's spendRefusal does.
+   Tests: tools/review-scriptfirst.test.mjs (4 cases).
+2. tools/lib/social-motion-files.mjs attachFile joined the client and
+   order ids into a path unchecked: `..` or a separator wrote outside
+   the base folder. Fixed: one plain id per part, else refused in
+   words. Test: tools/review-scriptfirst.test.mjs (traversal).
+3. social-motion-files.mjs: a file given again under the same id but
+   another kind (logo.riv then logo.mp4) left the old copy on disk,
+   unlisted. Fixed: the old copy is removed. Test: orphan case.
+4. apps/web/src/server/social-view.ts actOn cut an edited video script
+   at 600 letters (a script of several shots is longer), silently
+   dropping the later shots' voice lines. Fixed: limit 4000
+   (src/lib/script-limits.ts), over it refused in words, never cut;
+   the textarea limit follows. Test: apps/web/tests/
+   review-script-act.test.ts (2 cases).
+5. tools/lib/social-order-script.mjs scriptFaults held the plan to the
+   client's voice lines and length but not the on-screen text: an edit
+   of the on-screen text could be approved while the plan kept the old
+   words. Fixed: on-screen text is held word for word as the voice
+   lines are. Test: tools/review-scriptfirst-faults.test.mjs.
+
+NOT BUGS (notes)
+- A made video the seat returns still raises the 18-hour video-late
+  alert (same as statics via month-late); the alert's wording says
+  "not made" where "not ready" is meant. Existing test asserts it.
+- A client act stamped after the deadline but read in the same tick is
+  taken before the silence close; silence approval is stamped at the
+  tick, not the deadline, so the 18 hours run from the tick.
+- announceScripts runs only on the first make; a crash between the
+  save and the announcement leaves the window message to a retry that
+  skips it (messages are keyed, so moving the call out of the branch
+  is safe). Not changed.
+- No cap on the number or total size of files per order, only per
+  file; no test here because no owner rule sets one.
+- tools/social-motion-files.test.mjs "render for real" fails in this
+  container before and after (font IBMPlexSans-Regular.woff2 missing).
+
+RUNS AFTER THE FIXES
+- worker-service vitest (all files): 785 passed, 2 skipped; tsc clean.
+- apps/web: review-script-act + month-plan 4 passed; tsc clean.
+  The rest of the web suite was not re-run (the change is one file
+  and one constant).
+- tools: review-scriptfirst 7 + faults 3 new passed; social-script-
+  seams, social-order-seams and social-motion-files 24 run, 23 passed,
+  1 failed (font missing in this container, same before the fixes).
+- node tools/check-lines.mjs: ok.

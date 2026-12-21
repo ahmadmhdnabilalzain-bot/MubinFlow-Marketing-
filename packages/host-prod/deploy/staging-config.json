@@ -1,0 +1,10 @@
+{
+  "name": "staging",
+  "database": { "urlEnv": "DATABASE_URL", "isolation": false,
+    "poolMax": 4 },
+  "objects": { "kind": "database" },
+  "secrets": {},
+  "queue": { "dailyBudgetMicros": 0, "slots": 2 },
+  "notifier": { "kind": "off" },
+  "health": { "appPort": 3001, "workerPort": 3002 }
+}
