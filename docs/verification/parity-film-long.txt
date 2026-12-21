@@ -1,0 +1,19 @@
+parity-film-long: a 60 s generated film, planned and joined from stand-in shots (fake doors, ffmpeg lavfi clips; no fal call)
+date: 2026-12-21
+
+ask: 6 beats, seconds 60 -> planned
+ask: 6 beats, seconds 61 -> REFUSED: the film is 61 s; 60 s is the limit (standard is 30 to 45 s)
+ask: no length named -> 45 s (the 45 s default)
+
+60 s film: 12 shots, each 2 to 8 s: 5 5 5 5 5 5 5 5 5 5 5 5
+cut: beat 1 (10 s) -> s1+s2; beat 2 (10 s) -> s3+s4; beat 3 (10 s) -> s5+s6; beat 4 (10 s) -> s7+s8; beat 5 (10 s) -> s9+s10; beat 6 (10 s) -> s11+s12
+job waves (13 jobs): 1:[frame-s1] 2:[video-s1] 3:[video-s2] 4:[video-s3] 5:[video-s4] 6:[video-s5] 7:[video-s6] 8:[video-s7] 9:[video-s8] 10:[video-s9] 11:[video-s10] 12:[video-s11] 13:[video-s12]
+estimated spend before making: $3.00 for 60 s (long)
+cap $2.50: REFUSED: the film (60 s) is estimated at $3.00; with $0.00 already spent it passes the order's cap of $2.50, so nothing was made. Make it shorter (30 to 45 seconds is the standard) or ask for a higher cap
+cap $3.00: inside the cap, may be made
+
+made (stand-in shots, order cap $3.00): long.mp4
+  shots made: 12 (image-to-video 5 s, image-to-video 5 s, image-to-video 5 s, image-to-video 5 s, image-to-video 5 s, image-to-video 5 s, image-to-video 5 s, image-to-video 5 s, image-to-video 5 s, image-to-video 5 s, image-to-video 5 s, image-to-video 5 s)
+  joined film: 60.0 s, 1080 x 1920, 1800 frames
+  record: class long, 60 s, estimate $3.00, spend $3.00, 6 beats, 13 waves
+This run measures that the plan, the checks and the join hold; it does not say how a real film looks.

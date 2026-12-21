@@ -7,7 +7,8 @@
 import path from 'node:path';
 import { filmFacts } from './seat-eyes.mjs';
 import { CANVAS, motionRefusal, renderMotion } from './social-motion.mjs';
-import { dialogueFilm, filmRefusal } from './social-genfilm-plan.mjs';
+import { dialogueFilm } from './social-genfilm-plan.mjs';
+import { filmFaults } from './social-genfilm-long.mjs';
 
 export const REAL = { refusal: motionRefusal, render: renderMotion };
 
@@ -18,7 +19,7 @@ export const isFilm = (w) => w.kind === 'reel' || w.kind === 'story';
 export async function motionReasons(w, mp = REAL) {
   if (isFilm(w) && w.film !== undefined) return w.motion !== undefined
     ? ['a reel or a story carries `motion` or `film`, not both']
-    : filmRefusal(w.film);
+    : await filmFaults(w.film);
   if (isFilm(w)) return mp.refusal(w.motion);
   return w.motion || w.film ? [`a ${w.kind} is a picture and carries `
     + 'no motion or film; only a reel or a story does'] : [];

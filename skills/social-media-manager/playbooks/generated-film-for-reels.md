@@ -13,9 +13,9 @@ picture.
 
 `film` = { speaker?, shots, dub? }.
 
-- `shots`: one to three shots, each { scene, seconds, line? }. A scene is a
+- `shots`: one to twelve shots, each { scene, seconds, line? }. A scene is a
   place, a subject and the light, in English words, with no text on screen.
-  `seconds` is 2 to 8. The whole film is at most 14 seconds. A shot with
+  `seconds` is 2 to 8. The whole film is at most 60 seconds. A shot with
   `line` is a spoken shot; a shot without it is silent. At most one shot
   carries a line, in the speaker's language, at most 160 characters.
 - `speaker`: needed only when a shot has a `line`. { look, voice: { id,
@@ -33,6 +33,16 @@ picture.
   only when the client wants the same spoken reel in the other language.
 - The line is the client's own words and holds no price, offer, date or
   claim the brief does not hold.
+
+Length: the standard reel is 30 to 45 seconds and a film may reach 60 in
+the few cases that need it; with no length named, aim at 45. For a film
+past one take, write `script` and `seconds` instead of `shots`: `script` is
+the beats in order (a scene in words, or { scene, line?, seconds? }), and
+`seconds` is the whole film (at most 60, whole numbers). Code cuts each beat
+into shots of 2 to 8 seconds, chained so the film moves on from where each
+shot stopped. A film over 60 seconds is refused; so is one whose estimated
+spend, with what the order has spent, passes the order's cap, and nothing
+is made then. A `script` carries no `shots`; one beat may carry the line.
 
 Code measures every spoken film: the mouth against the sound, and the
 speaker's face across the shots. A film that fails a measure is reported

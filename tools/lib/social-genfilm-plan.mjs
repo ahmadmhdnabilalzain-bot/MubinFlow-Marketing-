@@ -1,13 +1,15 @@
 // The generated film of a reel or a story (LEDGER 4vy, capability reach
-// soc-film): a reel may ask for `film` instead of `motion`: one to three
-// shots made by Happy Wan on fal, one invented speaker whose voice is
-// bound to them, each silent shot starting from the last frame of the
-// shot before. This file is the free part: what the ask must hold, the
-// words it is refused in, and the plan of shots (which model, which
-// start, how long). Nothing here sends a call. No file is read.
+// soc-film): a reel may ask for `film` instead of `motion`: one to
+// twelve shots (up to 60 s, 4wi) made by Happy Wan on fal, one invented
+// speaker whose voice is bound to them, each silent shot starting from
+// the last frame of the shot before (a long film: social-genfilm-long
+// .mjs). This is the free part: what the ask must hold, the words it
+// is refused in, and the plan of shots (which model, which start, how
+// long). Nothing here sends a call. No file is read.
 import { sceneFaults } from './social-people.mjs';
 
-export const LIMITS = { shots: 3, totalSeconds: 14, minShot: 2,
+// 4wi: up to 60 s (30 to 45 the standard), cut into shots of 2 to 8 s
+export const LIMITS = { shots: 12, totalSeconds: 60, minShot: 2,
   maxShot: 8, line: 160, scene: 400 };
 const LANGS = ['en', 'ar'];
 
