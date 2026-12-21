@@ -31,7 +31,7 @@
       "name": "mubinflow-ae-site",
       "role": "owner",
       "date": "2026-12-22",
-      "proof": "typed \"yes\" at 2026-12-22T01:51:08.889+04:00 through the signoff command"
+      "proof": "typed \"yes\" at 2026-12-22T01:56:50.813+04:00 through the signoff command"
     },
     "openItems": [],
     "handOff": [],
@@ -51,14 +51,13 @@
     "goals": [
       {
         "baseline": {
-          "notKnown": "Not known: no earlier figure is held; ask the client."
+          "notKnown": "Not known: no earlier figure is held."
         },
         "goal": "Contact requests: A completed Contact form with a product chosen, sent to the team inbox.",
         "measure": "Contact requests sent through the site form, by product",
         "primary": true,
         "target": {
-          "unit": "count",
-          "value": 6
+          "notGiven": "Not given: no signed document states a target."
         }
       }
     ],
@@ -79,11 +78,17 @@
         "name": "The client's own team",
         "role": "Approves on the order page"
       },
-      "launchDate": "2026-12-22"
+      "launchDate": {
+        "notGiven": "Not given: no signed document states a launch date."
+      }
     },
     "limits": {
-      "budget": "0.00",
-      "deliveryWeeks": 1,
+      "budget": {
+        "notGiven": "Not given: no signed document states a website budget."
+      },
+      "deliveryWeeks": {
+        "notGiven": "Not given: no signed document states a delivery time."
+      },
       "outOfScope": [
         "Any price",
         "Any compliance or certification claim",

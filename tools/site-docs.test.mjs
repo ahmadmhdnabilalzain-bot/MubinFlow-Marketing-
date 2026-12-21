@@ -71,10 +71,21 @@ test('the four documents pass the contract schema', async () => {
   assert.equal(copy.body.pages[0].heading, FACTS.concept.headline.en);
 });
 
-test('the brief lists what is not signed as open items', () => {
-  const items = websiteBrief(ORDER, FACTS).document.envelope.openItems;
-  assert.match(items.map((i) => i.item).join(' '),
-    /count of confirmed pages/);
+test('no figure appears in the brief unless it was signed', () => {
+  const { body, envelope } = websiteBrief(ORDER, FACTS).document;
+  for (const v of [body.goals[0].target, body.limits.budget,
+    body.limits.deliveryWeeks, body.launchAndApproval.launchDate]) {
+    assert.match(v.notGiven, /no signed document states/);
+  }
+  assert.deepEqual(envelope.openItems, []);
+  const paid = { ...ORDER, payments: [{ amount: '900.00' }] };
+  assert.ok(websiteBrief(paid, FACTS).document.body.limits.budget.notGiven);
+  const signed = websiteBrief(ORDER, { ...FACTS, targetValue: 40,
+    launch: 'Launch on 2027-02-01.' }).document;
+  assert.deepEqual(signed.body.goals[0].target,
+    { value: 40, unit: 'count' });
+  assert.equal(signed.body.launchAndApproval.launchDate, '2027-02-01');
+  valid('website-brief', signed);
 });
 
 test('no baseline or target is invented in the plan', () => {

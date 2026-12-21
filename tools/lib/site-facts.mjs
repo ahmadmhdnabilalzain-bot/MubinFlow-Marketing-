@@ -56,7 +56,7 @@ export function factsOf(order) {
     deliverables: list(intake?.deliverables?.list),
     forbidden: list(brief?.brandAndAssets?.forbiddenClaims),
     lead: goal.leadDefinition?.counts ?? '',
-    metric: goal.metric ?? '',
+    metric: goal.metric ?? '', targetValue: goal.targetValue ?? null,
     amendments: list(order.amendments).map((a) => a.said),
     concept: concept ? { id: concept.id, headline: headlineOf(concept),
       message: concept.message, leadBelief: concept.leadBelief,
