@@ -76,6 +76,105 @@ warnings: none
 Why: one change, then what stays; one hop from the master; a mask when the
 pixels around must stay (still-requests.md).
 
+## B4: Carousel of 5 frames, one product and one person
+
+Each frame is made from the two masters (image 1 the tin, image 2
+the woman), never from the previous frame. Same keep clause, same
+lens and light words; one change a frame.
+
+Frame 1:
+```text
+request_text:
+  image 1 defines the appearance of the tin's shape, lid, finish and printed
+  label. Ignore the background and the pose from it. image 2 defines the
+  appearance of the woman's face, hair and build. Ignore the background and
+  the pose from it. Create frame 1 of 5 of a carousel post from the
+  references: the woman in image 2, at a cafe table, the tin beside her cup, a
+  bright street in the old quarter, plain walls. Framed as a 50 mm eye-level
+  view, shallow depth of field. Lit by warm morning sun from the left, shadow
+  falling right. The top fifth is plain soft sand and empty. Keep unchanged:
+  the tin's shape, lid, finish and label; the woman's face, hair, plain linen
+  clothing and build. Natural photographic detail on clean, unmarked surfaces.
+fields: aspect_ratio=4:5
+model: Nano Banana 3 through fal; resolution 2K; thinking medium
+warnings: none
+```
+
+Frame 2:
+```text
+request_text:
+  image 1 defines the appearance of the tin's shape, lid, finish and printed
+  label. Ignore the background and the pose from it. image 2 defines the
+  appearance of the woman's face, hair and build. Ignore the background and
+  the pose from it. Create frame 2 of 5 of a carousel post from the
+  references: the woman in image 2, holding the tin in both hands, looking at
+  it, a bright street in the old quarter, plain walls. Framed as a 50 mm
+  eye-level view, shallow depth of field. Lit by warm morning sun from the
+  left, shadow falling right. The top fifth is plain soft sand and empty. Keep
+  unchanged: the tin's shape, lid, finish and label; the woman's face, hair,
+  plain linen clothing and build. Natural photographic detail on clean,
+  unmarked surfaces.
+fields: aspect_ratio=4:5
+model: Nano Banana 3 through fal; resolution 2K; thinking medium
+warnings: none
+```
+
+Frame 3:
+```text
+request_text:
+  image 1 defines the appearance of the tin's shape, lid, finish and printed
+  label. Ignore the background and the pose from it. image 2 defines the
+  appearance of the woman's face, hair and build. Ignore the background and
+  the pose from it. Create frame 3 of 5 of a carousel post from the
+  references: the woman in image 2, at a market stall, the tin on the counter
+  in front of her, a bright street in the old quarter, plain walls. Framed as
+  a 50 mm eye-level view, shallow depth of field. Lit by warm morning sun from
+  the left, shadow falling right. The top fifth is plain soft sand and empty.
+  Keep unchanged: the tin's shape, lid, finish and label; the woman's face,
+  hair, plain linen clothing and build. Natural photographic detail on clean,
+  unmarked surfaces.
+fields: aspect_ratio=4:5
+model: Nano Banana 3 through fal; resolution 2K; thinking medium
+warnings: none
+```
+
+Frame 4:
+```text
+request_text:
+  image 1 defines the appearance of the tin's shape, lid, finish and printed
+  label. Ignore the background and the pose from it. image 2 defines the
+  appearance of the woman's face, hair and build. Ignore the background and
+  the pose from it. Create frame 4 of 5 of a carousel post from the
+  references: the woman in image 2, by a sunlit window, the tin on the sill, a
+  bright street in the old quarter, plain walls. Framed as a 50 mm eye-level
+  view, shallow depth of field. Lit by warm morning sun from the left, shadow
+  falling right. The top fifth is plain soft sand and empty. Keep unchanged:
+  the tin's shape, lid, finish and label; the woman's face, hair, plain linen
+  clothing and build. Natural photographic detail on clean, unmarked surfaces.
+fields: aspect_ratio=4:5
+model: Nano Banana 3 through fal; resolution 2K; thinking medium
+warnings: none
+```
+
+Frame 5:
+```text
+request_text:
+  image 1 defines the appearance of the tin's shape, lid, finish and printed
+  label. Ignore the background and the pose from it. image 2 defines the
+  appearance of the woman's face, hair and build. Ignore the background and
+  the pose from it. Create frame 5 of 5 of a carousel post from the
+  references: the woman in image 2, walking out of the shop, the tin in her
+  bag, a bright street in the old quarter, plain walls. Framed as a 50 mm
+  eye-level view, shallow depth of field. Lit by warm morning sun from the
+  left, shadow falling right. The top fifth is plain soft sand and empty. Keep
+  unchanged: the tin's shape, lid, finish and label; the woman's face, hair,
+  plain linen clothing and build. Natural photographic detail on clean,
+  unmarked surfaces.
+fields: aspect_ratio=4:5
+model: Nano Banana 3 through fal; resolution 2K; thinking medium
+warnings: none
+```
+
 ## Required elements: a request missing one is flagged
 
 Missing aspect:

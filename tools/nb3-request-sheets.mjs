@@ -54,6 +54,24 @@ export const BRIEFS = [
       + 'when the pixels around must stay (still-requests.md)' },
 ];
 
+const PERSON = { tag: 'image 2', kind: 'image', role: 'appearance',
+  use: "the woman's face, hair and build" };
+const SCENES = ['at a cafe table, the tin beside her cup',
+  'holding the tin in both hands, looking at it',
+  'at a market stall, the tin on the counter in front of her',
+  'by a sunlit window, the tin on the sill',
+  'walking out of the shop, the tin in her bag'];
+const frame = (n) => ({ ...base, kind: 'person', aspect: '4:5',
+  use: `frame ${n} of 5 of a carousel post`,
+  refs: [TIN, PERSON], clean: { where: 'The top fifth',
+    colour: 'soft sand' },
+  keep: ["the tin's shape, lid, finish and label",
+    "the woman's face, hair, plain linen clothing and build"],
+  subject: `the woman in image 2, ${SCENES[n - 1]}`,
+  scene: 'a bright street in the old quarter, plain walls',
+  light: 'warm morning sun from the left, shadow falling right',
+  framing: 'a 50 mm eye-level view, shallow depth of field' });
+
 const wrap = (t, ind = '  ', w = 78) => {
   const out = []; let l = ind;
   for (const x of String(t).split(' ')) {
@@ -85,6 +103,13 @@ export function sheets() {
       fenced(show(b.asked)), '');
     o.push('Route taken:', fenced(show(b.route)), '',
       wrap(`Why: ${b.why}.`, ''), '');
+  }
+  o.push('## B4: Carousel of 5 frames, one product and one person', '',
+    'Each frame is made from the two masters (image 1 the tin, image 2',
+    'the woman), never from the previous frame. Same keep clause, same',
+    'lens and light words; one change a frame.', '');
+  for (let n = 1; n <= 5; n += 1) {
+    o.push(`Frame ${n}:`, fenced(show(frame(n))), '');
   }
   o.push('## Required elements: a request missing one is flagged', '');
   const miss = [['aspect', { aspect: '' }], ['light', { light: '' }],

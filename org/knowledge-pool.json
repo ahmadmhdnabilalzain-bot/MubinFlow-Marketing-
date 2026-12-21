@@ -617,7 +617,7 @@
  "segments": {
   "website/studies": {
    "files": 2758,
-   "bytes": 14656285
+   "bytes": 14659070
   },
   "logo-and-identity/studies": {
    "files": 2252,
@@ -625,11 +625,11 @@
   },
   "social-content/studies": {
    "files": 2515,
-   "bytes": 12855844
+   "bytes": 12856117
   },
   "social-campaigns/studies": {
    "files": 2686,
-   "bytes": 13810988
+   "bytes": 13811261
   },
   "website/order-steps": {
    "files": 60,
@@ -657,31 +657,31 @@
   },
   "social-content/craft": {
    "files": 1584,
-   "bytes": 10391412
+   "bytes": 10392739
   },
   "social-campaigns/craft": {
    "files": 1666,
-   "bytes": 10966994
+   "bytes": 10968321
   },
   "website/craft": {
    "files": 1705,
-   "bytes": 11097342
+   "bytes": 11098669
   },
   "logo-and-identity/craft": {
    "files": 904,
-   "bytes": 6152539
+   "bytes": 6152737
   },
   "seo-geo/craft": {
    "files": 950,
-   "bytes": 6593004
+   "bytes": 6593202
   },
   "ugc-photo-video/craft": {
    "files": 1473,
-   "bytes": 9995292
+   "bytes": 9996619
   },
   "ugc-photo-video/studies": {
    "files": 983,
-   "bytes": 5502346
+   "bytes": 5502619
   },
   "seo-geo/studies": {
    "files": 829,
@@ -20388,9 +20388,9 @@
      "ai-asset-direction.md": [
       "Directing and signing off smart-made assets",
       "Verified: 2026-12-06",
-      "a7c7f180d8f8e4a8",
+      "349a9bbbe71acb4d",
       "craft",
-      11340
+      11538
      ],
      "brand-architecture-naming.md": [
       "Brand architecture and naming",
@@ -32435,9 +32435,9 @@
     "judging.md": [
      "Judging a result",
      "You cannot watch or hear. Judge from what the p...",
-     "c33e219c732b3382",
+     "3a47ef5b78b87ba4",
      "craft",
-     12388
+     12463
     ],
     "model-parameters.md": [
      "Model parameters, dated",
@@ -32477,9 +32477,9 @@
     "references-consistency.md": [
      "References and consistency",
      "Verified: 2026-12-14",
-     "842de62314466d26",
+     "12c94e35237bbd66",
      "craft",
-     7296
+     8350
     ],
     "request-sheet.md": [
      "The request sheet",
@@ -32540,9 +32540,9 @@
     "sources.md": [
      "Sources",
      "Every source below was opened on the retrieval...",
-     "79ea0a2cc80424a4",
+     "7e1a1fb0daa21260",
      "studies",
-     8015
+     8288
     ],
     "still-requests.md": [
      "Requests for still pictures",
@@ -44771,9 +44771,9 @@
       "art-ordering.md": [
        "Art ordering: how the page gets real art",
        "Verified: 2026-12-15",
-       "777f9b760784690d",
+       "a7dbdd7b7e85a197",
        "studies",
-       8379
+       9828
       ],
       "cap-a11y.md": [
        "Accessible, light foundations under rich visuals",
@@ -46496,9 +46496,9 @@
     "sources.md": [
      "Sources",
      "Pages opened and read on the retrieval date; n....",
-     "910ff412a19a7a42",
+     "09b731d0630624ce",
      "studies",
-     325074
+     326137
     ],
     "templates": {
      "assessment-website.md": [

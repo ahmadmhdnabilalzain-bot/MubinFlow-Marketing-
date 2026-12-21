@@ -179,3 +179,28 @@ Order the phone crop as its own asset, 3:4 or 9:16, lit and composed
 for it. A loop gets a poster and is not loaded at all under reduced
 motion or on a coarse pointer with a low tier ([performance
 tier](3d-performance-tier.md)).
+
+## Layered art from one picture (read 21 Dec 2026)
+
+For a page with depth (parallax, text tucked behind a subject), split
+one approved picture instead of ordering four. fal's Nano Banana 3
+layer split returns 3 to 6 transparent layers on the full canvas, the
+inpainted background first, in stacking order [S17631] (official);
+Google names it layer decomposition, to be rearranged or animated
+[S17630] (official). A reported walkthrough stacks such layers on
+depth planes that scroll at different rates, with text placed behind
+a subject, and says no hand masking is needed [S17635] (reported).
+
+- Name every layer to be separated; an unnamed object stays in the
+  background plate. Ask for hidden parts to be rebuilt, keep the
+  source ratio, use `high` thinking [S17630] (official; S17631 same).
+- Feed the layers to the layer-stack block (`web-blocks/layers.md`) at
+  the same canvas size, one layer each, bottom to top. Words are never
+  in a layer (4qg); the page sets them, between two layers if wanted.
+- Concept pictures after payment (4rp) stay flat and fast. Split only
+  the concept the client picks, at build time: it is one more call.
+- Check: stack the layers and compare with the source; shadows may be
+  lost on restacking [S17632] (reported), and a shifted or enlarged
+  cutout is a fail [S17630] (official).
+- The real product must stay the real product: relight, upscale and
+  re-angle, never misrepresent it [S17635] (reported).

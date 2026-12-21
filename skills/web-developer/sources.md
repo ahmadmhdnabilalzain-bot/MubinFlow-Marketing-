@@ -9980,3 +9980,39 @@ Pages opened and read on the retrieval date; n.d. = no date shown.
 - retrieved: 2026-12-17
 - tier: P
 - supports: the study in library/floor/home-services.md
+
+## S17630
+- title: The ultimate Nano Banana prompting guide (Nano Banana 3 edition)
+- publisher: Google Cloud blog
+- url: https://cloud.google.com/blog/products/ai-machine-learning/ultimate-prompting-guide-for-nano-banana
+- published: n.d.
+- retrieved: 2026-12-21
+- tier: P
+- supports: official: layer decomposition
+
+## S17631
+- title: How to use Nano Banana 3: prompts and workflows
+- publisher: fal
+- url: https://fal.ai/learn/tools/how-to-use-nano-banana-3
+- published: n.d.
+- retrieved: 2026-12-21
+- tier: P
+- supports: official: layer split endpoint
+
+## S17632
+- title: Nano Banana 3 cheat guide
+- publisher: The Ai Impact
+- url: https://www.theaiimpact.co/guides/nano-banana-3
+- published: n.d.
+- retrieved: 2026-12-21
+- tier: X
+- supports: reported: shadows lost on restack
+
+## S17635
+- title: How to build layered AI websites with Nano Banana 3
+- publisher: MindStudio
+- url: https://www.mindstudio.ai/blog/nano-banana-3-layered-web-design
+- published: n.d.
+- retrieved: 2026-12-21
+- tier: X
+- supports: reported: layers on depth planes, set consistency

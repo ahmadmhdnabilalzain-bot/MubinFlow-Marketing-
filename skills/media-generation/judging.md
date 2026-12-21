@@ -183,7 +183,8 @@ still-requests.md. A failed check names the one change of attempt 2.
 4. Chain length: more than two hops from the master fails unless the
    likeness, wall colour and texture were re-checked [S17630] (official)
    [S17633] (reported).
-5. Reference detail: tick each reference's identifying detail (count
+5. Set check: lay frames side by side; one face, one product, one
+   palette. Reference detail: tick each reference's identifying detail (count
    of parts, stripe, notch). Small details slip at 14 [S17633] (reported).
 6. Product and label: print, shape and finish against the client's
    photograph; a redrawn pack may drift (4qf).
