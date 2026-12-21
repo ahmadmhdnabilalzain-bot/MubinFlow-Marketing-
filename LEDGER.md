@@ -3957,3 +3957,19 @@ The owner's words are in
   caption, hashtags and publishing date and time; the review clock
   (4ry: 48 hours of silence approves, two revision rounds) starts
   when the month is shown. Unit W-SOCIAL-CALENDAR.
+- **4wn** (2026-12-21) Owner: "16 for 5000 and 30 for 8000"; on the
+  mix of the 30: "6 static, 8 carousel, 16 videos (depending on his
+  selection), default is 8 motion and 8 cinematic". Rule: package 1
+  (AED 5,000) is 16 pieces a month, mix unchanged; package 2 (AED
+  8,000) is 30 pieces a month: 6 static, 8 carousels and 16 videos,
+  the client choosing how the 16 split between motion and cinematic
+  reels, 8 and 8 when the client does not choose. Counted per month.
+  Unit W-SOCIAL-CALENDAR.
+- **4wo** (2026-12-21) Owner: "We wont get for now more than one
+  client a day. Maybe 2. So for me after we get 2-3 clients, i dont
+  mind upgrading to additional servers but for now we have a set up
+  with runpod. I think 60 gb". Rule: launch on the current set-up
+  (one app server, the RunPod pod with about 60 GB); size for one to
+  two new clients a day; capacity is raised (more servers, higher
+  vendor limits) only after the first two or three clients, on the
+  owner's approval. The capacity check refuses rather than overruns.

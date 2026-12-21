@@ -68,3 +68,15 @@ tools/check-lines.mjs`.
 
 Branch `claude/w-social-calendar`; push there only; no pull request.
 Time limit 150 minutes. Report: files, tests, the dry run.
+
+## Addition: package counts (LEDGER 4wn)
+
+Package 1 (AED 5,000) stays at 16 pieces a month with today's mix.
+Package 2 (AED 8,000) becomes 30 pieces a month: 6 static, 8
+carousels and 16 videos. The client chooses the video split between
+motion and cinematic reels in the intake (any split summing to 16),
+with a default of 8 and 8. Hold the counts per month in
+org/packages.json (keep `perWeek` only if something still reads it,
+or replace its readers), update spec-cost and every reader and test
+that pins 24, and make the cost estimate follow the chosen split. The
+capacity check and the 24-hour window use the chosen split.
