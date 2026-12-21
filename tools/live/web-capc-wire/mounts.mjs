@@ -69,6 +69,16 @@ export const MOUNTS = {
     style: 'padding:1rem',
     inner: '<p>See yourself as a grid of squares. Your camera starts '
       + 'only when you press the button.</p>' },
+  'lanyard': { props: { links: 4 }, bad: { links: 40 },
+    style: 'min-height:480px;padding:1rem',
+    inner: '<p>Layla Al Mansoori</p><p>Events Lead</p>'
+      + '<p>Marsa Roasters, Dubai</p>' },
+  'path-scrub': { props: { weight: 2 }, bad: { colour: 'gold' },
+    style: 'padding:1rem',
+    inner: '<section style="min-height:180px"><h3>Roast</h3><p>Thursday'
+      + '.</p></section><section style="min-height:180px"><h3>Ship</h3>'
+      + '<p>Friday.</p></section><section style="min-height:180px">'
+      + '<h3>Brew</h3><p>Saturday.</p></section>' },
 };
 export const IDS = Object.keys(MOUNTS);
 

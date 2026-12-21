@@ -169,11 +169,14 @@ first time.
   fragment:string="scene.frag", fallback:string="#e9d3a6", loop:number=8.
   Budget: 3.0 KB gzip. RTL: yes.
 - env-scene: A real-time three.js world behind text: sky, coast, desert
-  terrain, interior or abstract shapes. props: family:sky | coast | terrain |
-  interior | abstract="sky", time:dawn | noon | dusk | night="noon",
-  accent:string="#2b3fff", seed:number=1 draws a world behind the mount's
-  text; keep the text light and short, on the mount. Budget: 9.0 KB gzip. RTL:
-  yes.
+  terrain, interior, abstract shapes, dunes, a skyline, a product studio or an
+  arcade of arches, lit by a chosen rig and finish. props: family:sky | coast
+  | terrain | interior | abstract | dunes | skyline | studio | arcade="sky",
+  time:dawn | noon | dusk | night="noon", accent:string="#2b3fff",
+  rig:daylight | golden | overcast | softbox | moonlit | lamplit="daylight",
+  finish:matte | satin | gloss | chrome | frosted | brushed="satin",
+  seed:number=1 draws a world behind the mount's text; keep the text light and
+  short, on the mount. Budget: 9.0 KB gzip. RTL: yes.
 - explode-product: A multi-part model whose named parts slide apart on
   scroll, each with a label and an optional outline. props:
   glbUrl:string="/models/product.glb", prefix:string="",
@@ -216,6 +219,11 @@ first time.
   props: url:string="/models/product.glb",
   fallbackUrl:string="/models/product-plain.glb". Budget: 1.0 KB gzip. RTL:
   yes.
+- lanyard: A name badge hanging on a rope; the visitor can grab it, throw it
+  and watch it swing to rest. The first three lines of the mount are its name,
+  role and company. props: links:integer=6, length:number=1.2 the first three
+  children are the badge's name, role and company; give the mount a height
+  (min-height 420px or more). Budget: 9.0 KB gzip. RTL: yes.
 - layer-stack: Layers of picture, video, text or colour laid over one canvas
   with blend modes, masks and effect passes. props: width:number=1280,
   height:number=720, layers:array=[{"id":"base", "kind":"solid",
@@ -257,6 +265,11 @@ first time.
   Budget: 2.5 KB gzip. RTL: yes. Rule: Place it only when the concept asks for
   it, and only to form the brand's own word or mark (the `word` prop) or the
   content; particles never fill a section as a field (owner ban 4se).
+- path-scrub: A line drawn down the page, through the mount's children taken
+  as milestones, as the visitor scrolls, with a marker carried along it.
+  props: colour:string="#b8892e", weight:number=2 the mount's children are the
+  milestones, top to bottom; a line is drawn through them as the visitor
+  scrolls; draw no <svg> of your own. Budget: 4.0 KB gzip. RTL: yes.
 - portal-scene: A stencil frame with one scene inside another, growing to
   fill the view as the page scrolls. props: innerColour:string="#0b1020",
   mode:pin | pass="pin", width:number=0.4, height:number=0.5,

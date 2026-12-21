@@ -1,0 +1,52 @@
+gap-ban-fit-b: path scrub (CP03) and lanyard (CP10) reach an order
+Run: 21 December 2026, headless Chromium (Playwright), Linux. The real
+assembler on a real order page; no model step, no fal call: spend USD
+0.00 (no spend lines). Proof script: tools/live/web-gap-ban-fit-b/
+proof.mjs. Frames, numbers.json and run.log: lab/gap-ban-fit-b/.
+
+CP03 path-scrub: held by the ui bans (4sf), a maker had to author an
+<svg> over 28 px. Now the block (fx/path-scrub/block.ts) builds its line
+at run time from where the mount's own children sit (a path through
+measured points, as a progress rail runs); the order authors no <svg>.
+The bans and their checker are untouched. The assembled page and its
+runtime pass scanText with no breach; a maker-drawn 600 px <svg> in the
+block is still a breach.
+
+CP10 lanyard: held by size (1.6 MB gzip over the 450 KB cap), all of it
+the Rapier physics engine and its WebAssembly. Now fx/lanyard/rig.ts is
+a small position-based rope solver of our own (anchor, six links held
+at a fixed length, a badge hung as a rigid rod, wall box, twist spring).
+The cap, LIMITS.runtime = 450000, is unchanged. Same Rig interface;
+rig, badge and index tests unchanged in what they assert (the rope stays
+within 2 per cent, a throw settles in under 6 s, the box holds, the
+still tier). The WebAssembly gate on the still tier and the engine load
+test went with the engine; @dimforge/rapier3d-compat left site-runtime
+package.json and the lockfile (3 lines).
+
+Catalogue: both are now blocks of the order maker: catalogue-b entries,
+adapters (tools/lib/web-runtime/fx/lanyard.ts, pathscrub.ts), registry
+and hints, mount fixtures, org/web-blocks.json and skills/web-blocks
+regenerated and ingested (node tools/pool.mjs ingest-generated). Both
+left FX_HELD_OUT. The stand-in order "badge" (tools/live/web-orders/
+sets.mjs) asks for both.
+
+Tests (fail on the base, pass now): tools/web-gap-ban-fit-b.test.mjs,
+5 tests (base: 0 pass, 5 fail). tools/web-orders.test.mjs (6), tools/
+web-assemble-fx.test.mjs and tools/web-fx-browser.test.mjs (every fx
+block mounts in Chromium at 390 and 1440, with no console error).
+site-runtime fx/lanyard: 3 files, 24 tests.
+
+Live numbers (lab/gap-ban-fit-b/numbers.json, run.log):
+ - Page runtime with both blocks: 10405 gzip bytes (cap 450000); the
+   lanyard alone was 1.6 MB gzip before.
+ - Mount states: lanyard mounted, path-scrub mounted, at 1440 and 375,
+   left to right and right to left, normal and reduced motion; browser
+   errors: none in all eight runs.
+ - Lanyard (1440): thrown badge moved +246 px, settled 4.6 s after
+   release and ended 24 px from rest; (375): +75 px, 3.9 s.
+ - Beam drawn share at five scrolls: 0.273, 0.44, 0.733, 0.984, 0.984;
+   reduced motion: 1 at every scroll. Line starts at x 14.4 (left to
+   right) and 33.6 (right to left) of a 48 px gutter, mirrored.
+ - Not claimed: the drag frame shows the badge still near rest (the
+   pointer spring has not pulled yet); the pictures are for the lead's
+   judgement (4tr).

@@ -1,0 +1,73 @@
+gap-lib-3d: live proof (rows website.horizonx.cap48, cap51, cap52)
+run 2026-12-21T06:07:36.721Z
+Tool: packages/env-scenes (envRenderer over three.js 0.187), headless
+Chromium with software WebGL2 (SwiftShader, CPU), real renderer.
+Spend: USD 0 (no model, picture or voice call).
+Files: lab/gap-lib-3d/ (frames, clips, presets, run.json)
+Command: ENV_SCENES_OUT=../../../lab/gap-lib-3d \
+  pnpm --filter @payroll/marketing-env-scenes live
+
+Counts before and after
+  scene families   5 -> 9  (added dunes, skyline, studio, arcade)
+  lighting rigs    0 -> 6  (daylight golden overcast softbox
+                            moonlit lamplit)
+  finishes         0 -> 6  (matte satin gloss chrome frosted brushed)
+  times of day     4 -> 4  (unchanged; a rig replaces the hour's light)
+  presets in all   4 -> 16 (times + rigs + finishes)
+  untouched: 20 three.js scenes (tools/lib/scenes), 310 props
+
+Phone form: 390x844 css at ratio 3, canvas 526x1139 (cap 600000 px).
+
+family    frame(960x540)        tris(desk)  colours  tris(phone)  frame_ms
+sky       sky-dusk.png               9600      451        5280        17
+coast     coast-noon.png            35704      220        6584        19
+terrain   terrain-dusk.png          33728      412        5568        19
+interior  interior-night.png         1505      161        1505        31
+abstract  abstract-noon.png          1280      983         320         3
+dunes     dunes-dusk.png            33728      349        5568        23
+skyline   skyline-dawn.png           4802      296        1922        21
+studio    studio-noon.png            1608      285         584        22
+arcade    arcade-noon.png            3984      135        2112         8
+
+Times of day, mean luminance 0..255:
+  sky      dawn 84.1  noon 156.2  dusk 65.4  night 5
+  coast    dawn 53.6  noon 88.7  dusk 42.9  night 5.5
+  terrain  dawn 63.2  noon 155.6  dusk 51.5  night 5.1
+  interior dawn 96.6  noon 118.5  dusk 92.2  night 79.5
+  abstract dawn 67.4  noon 83.8  dusk 54.4  night 14
+  dunes    dawn 60.5  noon 127.8  dusk 46.8  night 4.6
+  skyline  dawn 62.2  noon 96.2  dusk 44.3  night 2.1
+  studio   dawn 72.4  noon 173.7  dusk 53.5  night 9.6
+  arcade   dawn 105.1  noon 185.5  dusk 89.8  night 17.7
+
+Studio under each rig (540x540, finish gloss) and each finish (rig softbox):
+  studio-rig-daylight.png      mean  202.6  colours  176  cbd8d6210f02
+  studio-rig-golden.png        mean  164.4  colours  195  f571ac8e8fc0
+  studio-rig-overcast.png      mean  199.2  colours   96  01cb9b421a0a
+  studio-rig-softbox.png       mean  233.3  colours   67  6e231392d37f
+  studio-rig-moonlit.png       mean     24  colours  205  d54292b8a190
+  studio-rig-lamplit.png       mean   30.4  colours  234  fdbdd3f5591b
+  studio-finish-matte.png      mean  216.5  colours  119  16fcaae12344
+  studio-finish-satin.png      mean  215.8  colours  162  6757e5cc8caa
+  studio-finish-gloss.png      mean  233.3  colours   67  6e231392d37f
+  studio-finish-chrome.png     mean  230.2  colours   97  e3fa2c327421
+  studio-finish-frosted.png    mean  232.7  colours   57  a7b1fc83284e
+  studio-finish-brushed.png    mean  231.2  colours   84  0a21a3ae0e15
+
+Checks run the same day (summaries)
+  packages/env-scenes: vitest 142 passed (7 files, browser tests ran in
+    Chromium), tsc --noEmit clean
+  packages/site-runtime: tsc clean; vitest 1211 passed, 2 failed:
+    post-chain.test.ts fails the same on the base; browser.test.ts
+    "no WebGL" passed alone (18 of 18) after one failure under load
+  node --test tools/env-scene-library.test.mjs (new, 5 tests) plus
+    tools/web-*, pool-*, rival-gaps, scenes-3d tests: 430 passed, 0 failed
+  new tests fail on the base: tools/env-scene-library.test.mjs 4 of 5
+    fail, tests/library.test.ts cannot import src/rigs
+  node tools/gen-web-blocks.mjs --check: clean; check-lines: ok
+  gzip of the renderer without three.js: 5448 -> 7820 bytes; the block
+    declares 9000 (tested in tools/env-scene-library.test.mjs)
+  ingest-check: skills/web-blocks pages ingested (ingest-generated);
+    left: LEDGER.md has no scope for 4wg (fails the same on the base)
+  check-ui-bans: no new finding from these files; src/abstract.ts keeps
+    its older OctahedronGeometry line (fails the same on the base)

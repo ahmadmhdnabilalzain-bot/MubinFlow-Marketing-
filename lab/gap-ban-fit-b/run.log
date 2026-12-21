@@ -1,0 +1,10 @@
+ltr: runtime 10405 gzip bytes (cap 450000)
+1440-ltr: {"tag":"1440-ltr","errs":[],"states":["lanyard:mounted","path-scrub:mounted"],"lanyard":{"restX":677.8837890625,"draggedDx":-3.9578857421875,"thrownDx":245.81201171875,"settledAfterMs":4600,"endDx":-24.44805908203125},"beam":[{"drawn":0.273,"x0":14.4},{"drawn":0.44,"x0":14.4},{"drawn":0.733,"x0":14.4},{"drawn":0.984,"x0":14.4},{"drawn":0.984,"x0":14.4}]}
+1440-ltr-reduced: {"tag":"1440-ltr-reduced","errs":[],"states":["lanyard:mounted","path-scrub:mounted"],"beam":[{"drawn":1,"x0":14.4},{"drawn":1,"x0":14.4},{"drawn":1,"x0":14.4},{"drawn":1,"x0":14.4},{"drawn":1,"x0":14.4}]}
+375-ltr: {"tag":"375-ltr","errs":[],"states":["lanyard:mounted","path-scrub:mounted"],"lanyard":{"restX":157.1202392578125,"draggedDx":-1.287200927734375,"thrownDx":74.67166137695312,"settledAfterMs":3900,"endDx":-22.934982299804688},"beam":[{"drawn":0.273,"x0":14.4},{"drawn":0.44,"x0":14.4},{"drawn":0.733,"x0":14.4},{"drawn":0.984,"x0":14.4},{"drawn":0.984,"x0":14.4}]}
+375-ltr-reduced: {"tag":"375-ltr-reduced","errs":[],"states":["lanyard:mounted","path-scrub:mounted"],"beam":[{"drawn":1,"x0":14.4},{"drawn":1,"x0":14.4},{"drawn":1,"x0":14.4},{"drawn":1,"x0":14.4},{"drawn":1,"x0":14.4}]}
+rtl: runtime 10405 gzip bytes (cap 450000)
+1440-rtl: {"tag":"1440-rtl","errs":[],"states":["lanyard:mounted","path-scrub:mounted"],"beam":[{"drawn":0.273,"x0":33.6},{"drawn":0.44,"x0":33.6},{"drawn":0.733,"x0":33.6},{"drawn":0.984,"x0":33.6},{"drawn":0.984,"x0":33.6}]}
+1440-rtl-reduced: {"tag":"1440-rtl-reduced","errs":[],"states":["lanyard:mounted","path-scrub:mounted"],"beam":[{"drawn":1,"x0":33.6},{"drawn":1,"x0":33.6},{"drawn":1,"x0":33.6},{"drawn":1,"x0":33.6},{"drawn":1,"x0":33.6}]}
+375-rtl: {"tag":"375-rtl","errs":[],"states":["lanyard:mounted","path-scrub:mounted"],"beam":[{"drawn":0.273,"x0":33.6},{"drawn":0.44,"x0":33.6},{"drawn":0.733,"x0":33.6},{"drawn":0.984,"x0":33.6},{"drawn":0.984,"x0":33.6}]}
+375-rtl-reduced: {"tag":"375-rtl-reduced","errs":[],"states":["lanyard:mounted","path-scrub:mounted"],"beam":[{"drawn":1,"x0":33.6},{"drawn":1,"x0":33.6},{"drawn":1,"x0":33.6},{"drawn":1,"x0":33.6},{"drawn":1,"x0":33.6}]}

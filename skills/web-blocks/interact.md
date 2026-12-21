@@ -46,6 +46,26 @@ Props (JSON):
 - `base` (string, default `#14181f`): Card colour under the light
 - `glow` (string, default `#c8a24a`): Colour of the light
 
+## lanyard
+
+A name badge hanging on a rope; the visitor can grab it, throw it and
+watch it swing to rest. The first three lines of the mount are its
+name, role and company.
+
+**Package:** `@payroll/marketing-site-runtime`, `mountLanyard` (mount)
+**Needs:** none
+**Budget:** 9000 bytes gzip, 16 ms a frame
+**Reduced motion:** One posed badge on its rope; nothing moves.
+**Right to left:** yes; The badge hangs centred; its words follow the
+page direction.
+**No-script fallback:** The three lines as plain text.
+
+Props (JSON):
+
+- `links` (integer, default `6`): Joints in the rope. values: 3 to 10
+- `length` (number, default `1.2`): Rope length in metres. values: 0.6 to
+  2
+
 ## loader-intro
 
 An intro wait with real byte progress, a six second cap, a skip button
