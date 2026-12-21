@@ -13,3 +13,5 @@ export { duneHeight } from "./dunes";
 export { envRenderer, type EnvRenderer } from "./render";
 export { stillFallbackSvg } from "./fallback";
 export { WEB_BLOCKS } from "./web-blocks";
+export { CATALOGUE, families as catalogueFamilies, pick as pickScenes,
+  type CatalogueEntry } from "./catalogue";
