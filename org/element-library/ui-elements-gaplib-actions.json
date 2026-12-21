@@ -1,0 +1,152 @@
+{
+ "kind": "ui-elements",
+ "records": [
+  {
+   "id": "actions.press-button",
+   "kind": "ui-elements",
+   "family": "buttons",
+   "madeBy": "code: packages/ui-library/src/elements/actions",
+   "path": [
+    "code:ui-library"
+   ],
+   "madeAt": "2026-12-21",
+   "costUsd": 0,
+   "inputs": [],
+   "licence": "ours-never-sold",
+   "checks": {
+    "ui-bans": "pass",
+    "record": "pass",
+    "not-copied": "pass",
+    "responsive": "pass",
+    "arabic": "pass",
+    "quality": "held"
+   }
+  },
+  {
+   "id": "actions.arrow-button",
+   "kind": "ui-elements",
+   "family": "buttons",
+   "madeBy": "code: packages/ui-library/src/elements/actions",
+   "path": [
+    "code:ui-library"
+   ],
+   "madeAt": "2026-12-21",
+   "costUsd": 0,
+   "inputs": [],
+   "licence": "ours-never-sold",
+   "checks": {
+    "ui-bans": "pass",
+    "record": "pass",
+    "not-copied": "pass",
+    "responsive": "pass",
+    "arabic": "pass",
+    "quality": "held"
+   }
+  },
+  {
+   "id": "actions.word-reveal",
+   "kind": "ui-elements",
+   "family": "text-effects",
+   "madeBy": "code: packages/ui-library/src/elements/actions",
+   "path": [
+    "code:ui-library"
+   ],
+   "madeAt": "2026-12-21",
+   "costUsd": 0,
+   "inputs": [],
+   "licence": "ours-never-sold",
+   "checks": {
+    "ui-bans": "pass",
+    "record": "pass",
+    "not-copied": "pass",
+    "responsive": "pass",
+    "arabic": "pass",
+    "quality": "held"
+   }
+  },
+  {
+   "id": "actions.word-ticker",
+   "kind": "ui-elements",
+   "family": "text-effects",
+   "madeBy": "code: packages/ui-library/src/elements/actions",
+   "path": [
+    "code:ui-library"
+   ],
+   "madeAt": "2026-12-21",
+   "costUsd": 0,
+   "inputs": [],
+   "licence": "ours-never-sold",
+   "checks": {
+    "ui-bans": "pass",
+    "record": "pass",
+    "not-copied": "pass",
+    "responsive": "pass",
+    "arabic": "pass",
+    "quality": "held"
+   }
+  },
+  {
+   "id": "actions.curtain-divider",
+   "kind": "ui-elements",
+   "family": "section-transitions",
+   "madeBy": "code: packages/ui-library/src/elements/actions",
+   "path": [
+    "code:ui-library"
+   ],
+   "madeAt": "2026-12-21",
+   "costUsd": 0,
+   "inputs": [],
+   "licence": "ours-never-sold",
+   "checks": {
+    "ui-bans": "pass",
+    "record": "pass",
+    "not-copied": "pass",
+    "responsive": "pass",
+    "arabic": "pass",
+    "quality": "held"
+   }
+  },
+  {
+   "id": "actions.shutter-reveal",
+   "kind": "ui-elements",
+   "family": "section-transitions",
+   "madeBy": "code: packages/ui-library/src/elements/actions",
+   "path": [
+    "code:ui-library"
+   ],
+   "madeAt": "2026-12-21",
+   "costUsd": 0,
+   "inputs": [],
+   "licence": "ours-never-sold",
+   "checks": {
+    "ui-bans": "pass",
+    "record": "pass",
+    "not-copied": "pass",
+    "responsive": "pass",
+    "arabic": "pass",
+    "quality": "held"
+   }
+  },
+  {
+   "id": "actions.progress-steps",
+   "kind": "ui-elements",
+   "family": "steppers",
+   "madeBy": "code: packages/ui-library/src/elements/actions",
+   "path": [
+    "code:ui-library"
+   ],
+   "madeAt": "2026-12-21",
+   "costUsd": 0,
+   "inputs": [],
+   "licence": "ours-never-sold",
+   "checks": {
+    "ui-bans": "pass",
+    "record": "pass",
+    "not-copied": "pass",
+    "responsive": "pass",
+    "arabic": "pass",
+    "quality": "held"
+   }
+  }
+ ]
+}
