@@ -1,17 +1,17 @@
-{"pack":"external/blender-export-pipelines","dirs":[
+{"pack":"external/blender-export","dirs":[
  {"dir":"","files":[
   {"file":
    "PROVENANCE.md",
-   "hash":"b958bb636f",
+   "hash":"8d0c9debfc",
    "tags":[
-   "skills","file","read","scripts","references","agents","blender",
-   "export"
+   "skills","file","read","scripts","name","references","agents",
+   "blender"
   ],"sections":[
-   [1,1,"Provenance: blender-export-pipelines"],
-   [15,2,"Vetting"],
-   [36,2,"What was changed, and why"],
-   [40,2,"Where our pack wins"],
-   [48,2,"What was left out"]
+   [1,1,"Provenance: blender-export"],
+   [18,2,"Vetting"],
+   [39,2,"What was changed, and why"],
+   [43,2,"Where our pack wins"],
+   [51,2,"What was left out"]
   ]},
   {"file":
    "SKILL.md",

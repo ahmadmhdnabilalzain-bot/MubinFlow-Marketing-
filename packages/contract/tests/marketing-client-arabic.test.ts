@@ -7,8 +7,9 @@ import ar from "../../../org/client-arabic/ar.json";
 import en from "../../../org/client-arabic/en.json";
 import {
   marketingClientArabicGroups, marketingClientArabicLines,
-  marketingClientBoth, marketingClientLine,
+  marketingClientBoth, marketingClientLine, marketingClientLineHeld,
 } from "../src/marketing-client-arabic";
+import held from "../../../org/client-arabic/held.json";
 
 const GROUPS = new URL("../../../org/client-arabic/groups",
   import.meta.url).pathname;
@@ -104,3 +105,32 @@ describe("every group file is mapped", () => {
     }
   });
 });
+
+describe("lines held in English (LEDGER 4wa)", () => {
+  const rows = Object.entries(held.lines).flatMap(([g, ks]) =>
+    Object.entries(ks).map(([k, v]) => ({ id: `${g}.${k}`, g, k,
+      text: v.join("") })));
+  it("holds English only, in no store group, and shows English in both "
+    + "languages even where the group is gated", () => {
+    expect(rows.length).toBeGreaterThan(0);
+    for (const r of rows) {
+      expect(LETTERS.test(r.text), r.id).toBe(false);
+      const store = en as unknown as Record<string, Record<string,
+        unknown>>;
+      expect(store[r.g]?.[r.k] ?? groupHas(r.g, r.k), r.id).toBeUndefined();
+      expect(marketingClientLineHeld(r.id), r.id).toBe(true);
+      const line = marketingClientLine(r.id);
+      expect(line.ar, r.id).toBe(line.en);
+    }
+  });
+  it("leaves a stored line alone", () => {
+    expect(marketingClientLineHeld("logo.auto.kit")).toBe(false);
+  });
+});
+
+function groupHas(g: string, k: string): unknown {
+  try {
+    const f = JSON.parse(readFileSync(`${GROUPS}/${g}.json`, "utf8"));
+    return f.en[k];
+  } catch { return undefined; }
+}

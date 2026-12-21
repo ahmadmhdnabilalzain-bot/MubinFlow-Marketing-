@@ -2694,6 +2694,14 @@
    "why": "the lead's conduct or the repository (4ut)"
   },
   {
+   "file": "docs/ledger/rules-in-force.md",
+   "item": "- 4wl:",
+   "services": [
+    "lead"
+   ],
+   "why": "the lead's conduct or the repository (4ut)"
+  },
+  {
    "file": "docs/standards/product-policy-2.md",
    "item": "#### `pause-own-social-schedule-and-replies`",
    "services": [
@@ -12266,7 +12274,7 @@
    ]
   },
   {
-   "match": "skills/external/blender-export-pipelines",
+   "match": "skills/external/blender-export",
    "services": [
     "website",
     "social-content",
@@ -12306,6 +12314,55 @@
     "social-content",
     "social-campaigns"
    ]
+  },
+  {
+   "match": [
+    "skills/external/blender-video-editing/PROVENANCE.m",
+    "d"
+   ],
+   "services": [
+    "website",
+    "social-content",
+    "social-campaigns"
+   ],
+   "byName": true,
+   "in": {
+    "website": {
+     "segment": "studies",
+     "inline": false
+    },
+    "social-content": {
+     "segment": "studies",
+     "inline": false
+    },
+    "social-campaigns": {
+     "segment": "studies",
+     "inline": false
+    }
+   }
+  },
+  {
+   "match": "skills/external/blender-video-editing/SKILL.md",
+   "services": [
+    "website",
+    "social-content",
+    "social-campaigns"
+   ],
+   "byName": true,
+   "in": {
+    "website": {
+     "segment": "studies",
+     "inline": false
+    },
+    "social-content": {
+     "segment": "studies",
+     "inline": false
+    },
+    "social-campaigns": {
+     "segment": "studies",
+     "inline": false
+    }
+   }
   }
  ]
 }

@@ -3920,3 +3920,40 @@ The owner's words are in
   repository, not on client files: test and proof videos stay out of
   git (kept in storage or git-ignored, with a checksum), as GitHub
   refuses files over 100 MB and every clone carries them.
+- **4wk** (2026-12-21) Owner, on returning clients: "imagine i am a
+  client and i have used the social media package and i liked the
+  results. Next month i did it again, so my expectations will be
+  higher for sure. Also for the client there is a live dashboard for
+  all social media accounts he uses with us. So we give him detailed
+  insights. So imagine he looks at current month results and notices
+  that previous month was actually doing better". Rule: every repeat
+  order knows the client's earlier work and results; work never
+  repeats an earlier idea, hook or visual; each period states the
+  figures to beat; the live dashboard compares this period with the
+  previous one; while a period runs, pacing behind the previous one
+  raises a corrective step in the plan before the period ends, and
+  the report says plainly what fell and why. Unit W-CLIENT-MEMORY.
+- **4wl** (2026-12-21) Owner: "Also for out app learning loop. When
+  they see the insights and results, it will be easy for them to
+  understand what is doing well and what is not. Which will force them
+  to develop". Rule: results feed the existing lessons loop (4dt,
+  4lb), not a second one. A trait that wins or loses for a client
+  becomes a client-scope lesson once it holds over enough posts; one
+  that holds for several clients becomes an agency-scope candidate,
+  exported without client data, and reaches the packs only through
+  the lead and `pool.mjs ingest`. Unit W-RESULT-LESSONS, after
+  W-CLIENT-MEMORY.
+- **4wm** (2026-12-21) Owner: "We always generate everything in
+  advance. So for a client who pays the 8000 dhs package. We ask him
+  about the first day to consider in scheduling. And it has to be 72
+  hours at least from the time he pays. For us we have to generate
+  that whole month content in the first 24 hours and share it with him
+  on the his profile on the app so the review timeline begins. The
+  preview would include the content, caption, hashtags, date and time
+  of scheduling." Rule: the social order asks for the first
+  publishing day, no earlier than 72 hours after payment; the whole
+  month (every piece of the package) is made within 24 hours of
+  payment and shown on the client's profile, each with the piece,
+  caption, hashtags and publishing date and time; the review clock
+  (4ry: 48 hours of silence approves, two revision rounds) starts
+  when the month is shown. Unit W-SOCIAL-CALENDAR.

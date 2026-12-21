@@ -3,6 +3,7 @@
 // and is the English until the group has a passing gate record.
 import { readFileSync } from "node:fs";
 import { describe, expect, it, vi } from "vitest";
+import { marketingClientLineHeld } from "@payroll/contract";
 
 const LETTERS = /[\u0600-\u06FF]/;
 const ROOT = new URL("../../../../../", import.meta.url);
@@ -16,13 +17,15 @@ const load = async (gated: string[]) => {
     default: { gated } }));
   return import("../../../src/marketing");
 };
-const texts = (set: { name: { ar: string };
-  stages: { title: { ar: string }; questions: { ar: string[];
+// a held question (4wa) reads English until its Arabic is written
+const texts = (set: { service: string; name: { ar: string };
+  stages: { title: { ar: string }; questions: { id: string; ar: string[];
     choices?: { ar: string }[] }[] }[];
   guardrails: { directions: { ar: string[] }[] } }) => [
   set.name.ar,
-  ...set.stages.flatMap((s) => [s.title.ar, ...s.questions.flatMap((q) =>
-    [q.ar.join(" "), ...(q.choices ?? []).map((c) => c.ar)])]),
+  ...set.stages.flatMap((s) => [s.title.ar, ...s.questions.filter((q) =>
+    !marketingClientLineHeld(`intake-${set.service}.q.${q.id}`)).flatMap(
+    (q) => [q.ar.join(" "), ...(q.choices ?? []).map((c) => c.ar)])]),
   ...set.guardrails.directions.map((d) => d.ar.join(" "))];
 
 describe("the intake sets read their Arabic from the gated store", () => {
