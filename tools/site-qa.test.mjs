@@ -20,7 +20,7 @@ const page = (body = BODY, head = '', name = 'index.html') => {
   fs.writeFileSync(path.join(d, name), '<!doctype html><html lang="en" '
     + `dir="ltr"><head><meta charset="utf-8"><title>t</title><style>`
     + 'body{margin:0;font:18px sans-serif}.b{display:inline-block;'
-    + 'padding:12px 20px;margin:8px}</style>'
+    + 'padding:14px 20px;margin:8px}</style>'
     + `${head}</head><body>${body}</body></html>`);
   return path.join(d, name);
 };
@@ -98,8 +98,15 @@ test('the pure readers name each fault', () => {
   const c = { i: 0, what: '<a> "x"', w: 10, h: 10, covered: false,
     href: '', frag: true, inline: false };
   assert.equal(controlFaults([c]).length, 2);
-  assert.equal(controlFaults([{ ...c, w: 40, h: 40, href: '/a' }]).length,
+  // the floor is 44 by 44 px (W-WEB-FIX-SITE, item 5), 8 px apart
+  assert.equal(controlFaults([{ ...c, w: 44, h: 44, href: '/a' }]).length,
     0);
+  assert.equal(controlFaults([{ ...c, w: 40, h: 44, href: '/a' }]).length,
+    1);
+  assert.equal(controlFaults([{ ...c, w: 44, h: 44, href: '/a', gap: 7 }])
+    .length, 1);
+  assert.equal(controlFaults([{ ...c, w: 44, h: 44, href: '/a', gap: 8 }])
+    .length, 0);
   assert.equal(controlFaults([{ ...c, inline: true, href: '/a' }]).length,
     0);
   assert.equal(formFaults([{ what: '<form>', action: '', handler: '' }])

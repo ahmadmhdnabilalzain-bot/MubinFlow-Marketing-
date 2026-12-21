@@ -57,7 +57,8 @@ export function contrastFaults(read) {
     const want = META_SHARE[dark ? 'dark' : 'light'];
     if (share < want) out.push(`contrast: small text ${t.what} holds `
       + `${Math.round(share * 100)}% of the text colour's brightness `
-      + `(least ${want * 100}% on a ${dark ? 'dark' : 'light'} ground)`);
+      + `(least ${Math.round(want * 100)}% on a ${dark ? 'dark' : 'light'} `
+      + 'ground)');
   }
   return out;
 }
@@ -80,8 +81,8 @@ export function motionFaults(m) {
       const loops = m.liveFrames > 2;
       if (loops && m.heldFrames > 2) out.push('motion: the page kept drawing '
         + `(${m.heldFrames} frames) after the pause control was pressed`);
-      if (loops && m.resumedFrames < 1) out.push('motion: the page did not draw '
-        + 'again after the pause control was pressed a second time');
+      if (loops && m.resumedFrames < 1) out.push('motion: the page did '
+        + 'not draw again after the pause control was pressed twice');
     }
   }
   if (m.reduced) {

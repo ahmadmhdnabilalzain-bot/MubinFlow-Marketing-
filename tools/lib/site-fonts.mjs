@@ -57,12 +57,17 @@ export function installFonts(dir) {
 }
 
 const LIST = /serif|sans|system|-apple|["']/i;
+/** `font: <size>[/<line>] <families>`: the part after the size. */
+const UNIT = '[\\d.]+(?:px|rem|em|%|pt)';
+export const SHORT = new RegExp(`(\\bfont\\s*:\\s*(?:[a-z-]+\\s+)*${UNIT}`
+  + `(?:\\s*\\/\\s*${UNIT}?)?\\s+)([^;{}]+)`, 'gi');
 /** The page's font stacks, every one the site stack (a monospace stack
  * stays). Custom properties named for a font are read the same way. */
 export function rewriteFamilies(html) {
   const stack = (v) => (/mono/i.test(v) || !LIST.test(v) ? v
     : ` ${STACK}`);
   return html
+    .replace(SHORT, (m, k, v) => k + stack(v).trim())
     .replace(/(font-family\s*:)([^;{}]+)/gi, (m, k, v) => k + stack(v))
     .replace(/(--[\w-]*font[\w-]*\s*:)([^;{}]+)/gi, (m, k, v) => k
       + stack(v));

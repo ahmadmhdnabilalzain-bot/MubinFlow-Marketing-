@@ -38,11 +38,12 @@ export function readText() {
     }
     return `html > ${out.join(' > ')}`;
   };
-  const META = /(^|[-_ ])(meta|note|caption|eyebrow|legal|fine|small|date|tag|kicker)([-_ ]|$)/i;
+  const META = new RegExp('(^|[-_ ])(meta|note|caption|eyebrow|legal|fine|'
+    + 'small|date|tag|kicker)([-_ ]|$)', 'i');
   const out = [];
   for (const el of document.body.querySelectorAll('*')) {
-    if (!el.checkVisibility({ visibilityProperty: true, opacityProperty: true }))
-      continue;
+    if (!el.checkVisibility({ visibilityProperty: true,
+      opacityProperty: true })) continue;
     const own = [...el.childNodes].some((n) => n.nodeType === 3
       && n.textContent.trim().length > 1);
     if (!own || /^(SCRIPT|STYLE|NOSCRIPT|OPTION)$/.test(el.tagName)) continue;
@@ -123,9 +124,13 @@ export function readFixes(want) {
   };
   const sel = 'a[href],button,input:not([type=hidden]),select,textarea,summary';
   const els = [...document.querySelectorAll(sel)].filter((e) => e
-    .checkVisibility({ visibilityProperty: true }) && !e.closest('[data-mf-pause]'));
-  const box = (e) => { const r = e.getBoundingClientRect();
-    return { x: r.left + scrollX, y: r.top + scrollY, w: r.width, h: r.height }; };
+    .checkVisibility({ visibilityProperty: true })
+    && !e.closest('[data-mf-pause]'));
+  const box = (e) => {
+    const r = e.getBoundingClientRect();
+    return { x: r.left + scrollX, y: r.top + scrollY, w: r.width,
+      h: r.height };
+  };
   const inline = (e) => e.tagName === 'A' && getComputedStyle(e).display
     === 'inline' && [...(e.parentElement?.childNodes ?? [])].some((n) =>
     n.nodeType === 3 && n.textContent.trim());
@@ -142,16 +147,19 @@ export function readFixes(want) {
       if (els[a].contains(els[c]) || els[c].contains(els[a])
         || inline(els[a]) || inline(els[c])) continue;
       const p = bx[a], q = bx[c];
-      const dx = Math.max(p.x - (q.x + q.w), q.x - (p.x + p.w), 0);
-      const dy = Math.max(p.y - (q.y + q.h), q.y - (p.y + p.h), 0);
-      if (Math.hypot(dx, dy) >= 8 || (dx === 0 && dy === 0)) continue;
+      const gx = Math.max(p.x - (q.x + q.w), q.x - (p.x + p.w));
+      const gy = Math.max(p.y - (q.y + q.h), q.y - (p.y + p.h));
+      // boxes that overlap are covering, not neighbours
+      if (gx < 0 && gy < 0) continue;
+      const dx = Math.max(gx, 0), dy = Math.max(gy, 0);
+      if (Math.hypot(dx, dy) >= 8) continue;
       const lab = (e) => [...(e.labels ?? [])];
       if (lab(els[a]).some((l) => l.contains(els[c]))
         || lab(els[c]).some((l) => l.contains(els[a]))) continue;
       const ms = getComputedStyle(els[a]);
       close.push({ a: path(els[a]), b: path(els[c]),
-        axis: dx > 0 || dy === 0 ? 'x' : 'y', d: Math.hypot(dx, dy),
-        end: parseFloat(dx > 0 || dy === 0 ? ms.marginInlineEnd
+        axis: gy < 0 ? 'x' : 'y', d: Math.hypot(dx, dy),
+        end: parseFloat(gy < 0 ? ms.marginInlineEnd
           : ms.marginBlockEnd) || 0 });
     }
   }

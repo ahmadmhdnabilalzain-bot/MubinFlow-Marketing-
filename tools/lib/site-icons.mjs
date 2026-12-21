@@ -51,8 +51,10 @@ export async function makeIcons(dir, { name, from, look, lang = 'en' }) {
   const bg = hex(look.bg), fg = hex(look.fg);
   const src = from && fs.existsSync(from) && !fs.statSync(from)
     .isDirectory() ? from : null;
-  const base = src ? await sharp(src).resize(512, 512, { fit: 'cover' })
-    .png().toBuffer() : await monogram(name, bg, fg);
+  // a picture that cannot be read gives the monogram, not a failed build
+  const base = await (src ? sharp(src).resize(512, 512, { fit: 'cover' })
+    .png().toBuffer() : Promise.reject(new Error('no picture')))
+    .catch(() => monogram(name, bg, fg));
   const at = (n, b) => fs.writeFileSync(path.join(dir, n), b);
   const px = (n) => sharp(base).resize(n, n).png().toBuffer();
   at('icon-512.png', base);

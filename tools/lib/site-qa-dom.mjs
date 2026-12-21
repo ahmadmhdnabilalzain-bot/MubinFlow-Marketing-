@@ -56,9 +56,11 @@ export function readControls(sel) {
     for (let c = a + 1; c < els.length; c += 1) {
       if (els[a].contains(els[c]) || els[c].contains(els[a])) continue;
       const p = boxes[a], q = boxes[c];
-      const dx = Math.max(p.x - (q.x + q.w), q.x - (p.x + p.w), 0);
-      const dy = Math.max(p.y - (q.y + q.h), q.y - (p.y + p.h), 0);
-      const d = Math.round(Math.hypot(dx, dy));
+      const gx = Math.max(p.x - (q.x + q.w), q.x - (p.x + p.w));
+      const gy = Math.max(p.y - (q.y + q.h), q.y - (p.y + p.h));
+      // boxes that overlap are covering, not neighbours
+      if (gx < 0 && gy < 0) continue;
+      const d = Math.round(Math.hypot(Math.max(gx, 0), Math.max(gy, 0)));
       const lab = (e) => [...(e.labels ?? [])];
       if (lab(els[a]).some((l) => l.contains(els[c]))
         || lab(els[c]).some((l) => l.contains(els[a]))) continue;

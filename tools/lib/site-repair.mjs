@@ -48,21 +48,31 @@ const px = (n) => `${Math.round(n * 100) / 100}px`;
 /** The repair rules for a measure; one rule a line, none past 80. */
 export function repairRules(m) {
   const rules = new Map();
-  const add = (sel, css) => rules.set(sel, `${rules.get(sel) ?? ''}${css}`);
+  const add = (sel, prop, val) => {
+    const decls = rules.get(sel) ?? new Map();
+    const was = parseFloat(decls.get(prop));
+    // a margin asked for twice keeps the larger
+    if (!(was >= parseFloat(val))) decls.set(prop, val);
+    rules.set(sel, decls);
+  };
   for (const f of m.fixes) {
     for (const s of f.small) {
-      add(s.sel, 'min-block-size:44px;min-inline-size:44px;'
-        + (s.display === 'inline' ? 'display:inline-flex;'
-          + 'align-items:center;' : ''));
+      add(s.sel, 'min-block-size', '44px');
+      add(s.sel, 'min-inline-size', '44px');
+      if (s.display === 'inline') {
+        add(s.sel, 'display', 'inline-flex');
+        add(s.sel, 'align-items', 'center');
+      }
     }
     for (const c of f.close) {
-      add(c.a, `${c.axis === 'x' ? 'margin-inline-end'
-        : 'margin-block-end'}:${px(c.end + 8 - c.d)};`);
+      add(c.a, c.axis === 'x' ? 'margin-inline-end' : 'margin-block-end',
+        px(c.end + 8 - c.d));
     }
   }
   for (const t of m.text) {
-    for (const x of contrastMends(t)) add(x.sel, `color:${x.color}`
-      + ' !important;');
+    for (const x of contrastMends(t)) add(x.sel, 'color',
+      `${x.color} !important`);
   }
-  return [...rules].map(([sel, css]) => `${sel}{${css}}`);
+  return [...rules].map(([sel, d]) => `${sel}{${[...d].map(([k, v]) =>
+    `${k}:${v}`).join(';')}}`);
 }

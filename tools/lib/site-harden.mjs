@@ -31,14 +31,15 @@ const block = (fonts, tags, rules) => [START, ...tags,
 
 /** A CSP meta that names the manifest (a manifest is blocked by a
  * policy that forbids everything else). */
-const withManifest = (html) => html.replace(/(http-equiv="Content-Security-Policy"\s+content=")([^"]*)"/i,
-  (m, a, v) => (/manifest-src/.test(v) ? m : `${a}${v.replace(/;?\s*$/,
-    '')}; manifest-src 'self'"`));
+const CSP = /(http-equiv="Content-Security-Policy"\s+content=")([^"]*)"/i;
+const withManifest = (html) => html.replace(CSP, (m, a, v) => (
+  /manifest-src/.test(v) ? m : `${a}${v.replace(/;?\s*$/, '')}; `
+    + 'manifest-src \'self\'"'));
 
 /** Apple's icon link on the site's address is made a root path, so no
  * policy of a host that is not the site blocks it. */
-const touchRoot = (html) => html.replace(/(rel="apple-touch-icon"\s+href=")https?:\/\/[^/"]+(\/[^"]*)"/i,
-  '$1$2"');
+const TOUCH = /(rel="apple-touch-icon"\s+href=")https?:\/\/[^/"]+(\/[^"]*)"/i;
+const touchRoot = (html) => html.replace(TOUCH, '$1$2"');
 
 const wrapRule = (r) => {
   const out = [];
@@ -54,7 +55,10 @@ const wrapRule = (r) => {
 
 async function one(dir, f, fonts, state) {
   const file = path.join(dir, f);
-  let html = fs.readFileSync(file, 'utf8').replace(BLOCK, '');
+  // one icon set, ours: a link the page brought is taken off
+  let html = fs.readFileSync(file, 'utf8').replace(BLOCK, '')
+    .replace(/<link\b[^>]*\brel="(shortcut )?(icon|manifest)"[^>]*>\n?/gi,
+      '');
   html = touchRoot(withManifest(rewriteFamilies(html)));
   const put = (tags, rules) => fs.writeFileSync(file, wrapLines(html
     .replace('</head>', `${block(fonts, tags, rules)}</head>`)));
@@ -63,7 +67,8 @@ async function one(dir, f, fonts, state) {
   if (!/data-mf-block|<main|<h1/.test(html) || /(^|\/)404\.html$/.test(f)) {
     return { file: f, csp: metaCsp(html), rules: 0 };
   }
-  const m = await measurePage(dir, f);
+  const m = await measurePage(dir, f).catch(() => null);
+  if (!m) return { file: f, csp: metaCsp(html), rules: 0 };
   state.look ??= m.look;
   state.color = hexOf(m.look.bg);
   html = await optimisePictures(dir, html, m.pictures);
