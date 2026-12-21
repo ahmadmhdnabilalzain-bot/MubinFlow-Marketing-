@@ -36,6 +36,9 @@ export const SHAPES = {
   'short film': [{ id: 'setup', start: [0, 0] }, { id: 'turn',
     start: [0.25, 0.8] }, { id: 'payoff', start: [0.6, 1] }],
 };
+// the writer is told `short-film` (ad-script.ts SHAPES): both spellings
+// name the one shape
+SHAPES['short-film'] = SHAPES['short film'];
 
 /** Replace or add shapes by name (the form above). */
 export function registerShapes(more) {
@@ -52,6 +55,8 @@ const secondsOf = (s) => (s?.seconds ?? 4);
 /** The window of every beat in seconds: [{ beat, from, to }], or the
  * reasons the beat list does not tile the shots. */
 function windowsOf(film, beats) {
+  if (!Array.isArray(film.shots)) return { why: 'a named shape is planned '
+    + 'on `shots` (beats name their shots s1, s2...), not on a `script`' };
   const n = film.shots.length;
   const out = [];
   let next = 1;
@@ -108,7 +113,9 @@ export function shapeFaults(film) {
   const w = windowsOf(film, beats);
   if (w.why) return [w.why];
   const total = w.out.at(-1).to;
-  const over = total > film.length ? [`the plan runs ${total} s; the `
-    + `stated length is ${film.length} s`] : [];
+  // the engine's explainer rule too: within 3 s of the stated length
+  const over = total > film.length || total < film.length - 3 ? [`the `
+    + `plan runs ${total} s; the stated length is ${film.length} s (the `
+    + 'plan fills it, within 3 s)'] : [];
   return [...over, ...timingFaults(spec, w.out, film.length)];
 }
