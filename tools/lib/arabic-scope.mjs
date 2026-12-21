@@ -198,6 +198,13 @@ export const RULES = [
     'packages/worker-service/src/ads-run.ts',
     'packages/worker-service/src/social-report-roi.ts'],
   'notices and reminders to clients'),
+  // FIX-GREEN-2: sample and test cases, and one generated catalogue
+  S('tools/lib/social-film-cases.mjs', 'test cases for the film checks'),
+  S('tools/live/web-blocks/fixtures.mjs', 'fixtures of a live run'),
+  S('tools/seat-sees-social-live.mjs', 'made-up client in a live run'),
+  S('org/web-blocks.json',
+    'generated catalogue; its one Arabic is the particle block sample '
+    + 'word (a test holds it to that)'),
 ];
 
 /** The rule that covers a repository path, or undefined. */
