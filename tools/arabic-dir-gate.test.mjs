@@ -20,7 +20,10 @@ const SKIP = [/\/tests?\//, /\.test\./, /\/node_modules\//,
   /^packages\/site-runtime\/src\/fx\/globe\/uae-map\.ts$/,
   // the blog post page takes the direction of the post's own text
   /^packages\/site-blog\/src\/(render|plan)\.ts$/,
-  /^packages\/site-blog\/scripts\//];
+  /^packages\/site-blog\/scripts\//,
+  // the gallery harness of the controls' own layout tests: it sets the
+  // page direction the controls are proved to mirror in
+  /^packages\/ui-micro\/src\/strings\.ts$/];
 const DIRECT = /(?:lang|l)\s*===\s*"ar"\s*\?\s*"rtl"|dirOf\(/;
 
 const files = execSync('git ls-files "*.ts" "*.tsx" "*.mjs"',
