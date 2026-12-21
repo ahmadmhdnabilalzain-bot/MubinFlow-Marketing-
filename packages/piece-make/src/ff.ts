@@ -1,5 +1,6 @@
 // FFmpeg and ffprobe, run as separate programs (free local tools).
 import { execFile } from "node:child_process";
+import { resolve } from "node:path";
 import { promisify } from "node:util";
 
 const exec = promisify(execFile);
@@ -18,7 +19,7 @@ export interface Probed {
 export async function probe(file: string): Promise<Probed> {
   const r = await exec("ffprobe", ["-v", "error", "-select_streams",
     "v:0", "-show_entries", "stream=width,height,r_frame_rate:"
-    + "format=duration", "-of", "json", file], { maxBuffer: BUF });
+    + "format=duration", "-of", "json", resolve(file)], { maxBuffer: BUF });
   const j = JSON.parse(String(r.stdout)) as {
     streams: { width: number; height: number; r_frame_rate: string }[];
     format: { duration?: string } };

@@ -96,7 +96,7 @@ async function needAlpha(o: WebAlphaOptions, f: Frames) {
   if (o.source.matteDir) return;
   const first = path.join(o.source.dir, nameOf(f.pattern, f.start));
   const r = await ff("ffprobe", ["-v", "error", "-select_streams", "v:0",
-    "-show_entries", "stream=pix_fmt", "-of", "csv=p=0", first]);
+    "-show_entries", "stream=pix_fmt", "-of", "csv=p=0", path.resolve(first)]);
   if (!ALPHA.test(r.out.trim())) {
     refuse(`${first} is ${r.out.trim()}, with no alpha and no matte`);
   }
@@ -136,7 +136,8 @@ async function encodeSequence(o: WebAlphaOptions, f: Frames, dir: string,
 
 async function size(file: string) {
   const r = await ff("ffprobe", ["-v", "error", "-select_streams", "v:0",
-    "-show_entries", "stream=width,height", "-of", "csv=p=0", file]);
+    "-show_entries", "stream=width,height", "-of", "csv=p=0",
+    path.resolve(file)]);
   const [w, h] = r.out.trim().split(",").map(Number) as [number, number];
   return { w, h };
 }

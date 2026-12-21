@@ -206,7 +206,7 @@ async function probeFilm(file: string): Promise<Film | null> {
   let r;
   try {
     r = await ff("ffprobe", ["-v", "error", "-show_format",
-      "-show_streams", "-of", "json", file]);
+      "-show_streams", "-of", "json", path.resolve(file)]);
   } catch { return null; }
   const j = JSON.parse(r.out) as { format?: { duration?: string };
     streams?: Stream[] };
