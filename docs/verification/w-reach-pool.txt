@@ -1,0 +1,160 @@
+w-reach-pool (R4): live proof, 21 December 2026 (LEDGER 4vc, 4vb, 4vy, 4kg)
+Branch claude/w-reach-pool, from magical-wright-yhgtbn after R1, R2, R3.
+
+WHAT WAS DONE
+1. The website pool carries one generated segment, in the rules segment
+   (carried whole by every call of the service):
+   skills/web-blocks/placeable.md, written by `npm run gen`
+   (tools/gen-web-blocks.mjs, tools/lib/web-pool-summary.mjs).
+   Source: placeable() of tools/lib/web-assemble.mjs, the list that
+   summaryOf() always came from: the blocks with an adapter that no owner
+   ban refuses. 10 blocks. Per block: id, what it does, props with their
+   defaults, budget (KB gzip), right to left. Beside the segment's list:
+   the placing rule ("a div with data-mf-block and data-mf-props, its
+   fallback inside, files only from the order's list") and, in
+   particle-form's own entry, the rule that it forms the brand's word or
+   mark and never fills a section as a field (ban 4se).
+   shader-aurora is left out (4se); a test fails if a banned block id is
+   named in the rules of website, social-content or social-campaigns.
+2. The social pools carry one generated segment, also in rules:
+   skills/studio-catalogue/reel-summary.md, written by `npm run gen`
+   (tools/gen-studio.mjs, tools/lib/studio-pool-summary.mjs) from
+   catalogueSummary() of tools/lib/social-motion.mjs, the text the reel
+   writer was given in R3, re-wrapped to 80 columns only. Seats:
+   social-content and social-campaigns.
+3. Both generated files entered through the lane: the map got one source
+   rule each (org/knowledge-map.json), `node tools/pool.mjs
+   ingest-generated --dry-run` (no refusal), then live: 3 files recorded
+   in org/pool-ingests.json (the two segments and the regenerated
+   skills/studio-catalogue/track-pin.md, which the base held stale).
+   `node tools/pool.mjs ingest-check`: every source is at the baseline
+   or ingested. `npm run gen:studio -- --check` and
+   `node tools/gen-web-blocks.mjs --check`: up to date. A new block
+   (an adapter in the registry) or a new family changes the pool through
+   the same step: `npm run gen`, then ingest-generated.
+4. tools/lib/website-build-maker.mjs: `deps.blocks` is now the pool
+   segment's list by default (poolBlocks(), the same bytes the door
+   carries), not summaryOf(); `blocks: ''` turns it off.
+   tools/web-assemble-live.mjs uses it too.
+5. cm-b-know recipes 2.16 (alpha) and 2.17 (hls) rewritten against the
+   merged code (mountAlpha, pickAlpha, packWebAlpha; mountHls, planHls,
+   packHls) and through the lane (ingest, website/craft). The table rows
+   no longer say "(map)". tools/lib/recipe-check.mjs and
+   tools/pool-reach-recipes.test.mjs check every recipe's mount against
+   org/web-blocks.json and every option against the block's props or the
+   mount's own code, and every made-by function against code. All 17
+   recipes pass; a made-up mount, option or function fails.
+
+SEGMENTS CHANGED (tokens are chars / 3.5, an estimate; the API counts
+below are the live calls' own input tokens)
+  skills/web-blocks/placeable.md          4,729 chars  ~1,350 tokens
+    sha256 3764f7475994d6ae...  website / rules
+  skills/studio-catalogue/reel-summary.md 8,911 chars  ~2,550 tokens
+    sha256 e2ec6a43b0a01c81...  social-content, social-campaigns / rules
+  skills/studio-catalogue/track-pin.md    regenerated, craft (3 lines)
+  docs/references/website/cm-b-know.md    16,689 chars, website / craft
+    sha256 df7f0120f13fc845...
+Door prefix, characters (before -> after): website 408,639 -> 413,405;
+social-content 449,148 -> 458,105; social-campaigns 320,357 -> 329,314.
+Other services' prefixes did not change (logo-and-identity, seo-geo,
+ugc-photo-video: "cache kept").
+
+SAME BYTES FOR MAKER, REVIEWER, JUDGE, COUNCIL SEAT
+tools/pool-reach-segments.test.mjs, through assemble() and
+withKnowledge() of tools/lib/model-door.mjs: for website the roles
+web-developer, creative-director, account-manager, marketing-strategist;
+for social-content and social-campaigns copywriter, social-media-manager,
+creative-director: the segment text sits in each system text after
+"### <path>", and its sha256 is the file's, the same for every role.
+The council seat's system prompt is the door text (FIX-COUNCIL-PAGES), so
+the marketing-strategist case is that path. The prefix of two orders of
+a service is byte-identical and holds the segment (preBrief orders o-a,
+o-b); the prompt cache checks are unchanged (tools/door-cache.test.mjs,
+tools/cache-check.test.mjs pass).
+
+LIVE (one website and one social maker call, on the session, no API key,
+model claude-sonnet-5-5, through the door and the usage gateway;
+tools/fixtures/w-reach-pool-live.mjs; no fal call, fal spend USD 0)
+each call asked what its system text says about the list:
+website-maker     web-developer     in 167884 read      0 write 167882
+  hit 0.0%  USD 0.6735  (cold: the new prefix is written once)
+website-reviewer  creative-director in 168073 read 156973 write  11098
+  hit 93.4% USD 0.0621
+social-maker      copywriter        in 183172 read      0 write 183170
+  hit 0.0%  USD 0.7338
+social-reviewer   creative-director in 183269 read 171302 write  11965
+  hit 93.5% USD 0.0661
+total 328275 of 702398 input tokens read from the cache. Spend on the
+session USD 1.5355 (reported by the command; the day's spend file lists
+the four lines). Both seats of a service read the same prefix from the
+cache, which is the proof that maker and reviewer carry the same bytes.
+The website maker answered with the ten ids, the placing rule and the
+particle-form rule; the social writer named the 15 family headings,
+"headline needs text", "counter needs to" and the plate id "plate".
+
+AUDIT `node tools/pool.mjs audit --full` (before the work = after)
+  checks 1, 2, 3, 4, 6, 7, 10: 0.  Check 5 (model call paths): 2, on the
+  base as well: tools/order-timing.mjs and
+  packages/host-prod/src/model-ask.ts default a call's service (4tz).
+  Neither file is in this unit; they are named for the lead.
+
+ADDENDUM (lead, after R2B-markup): merged origin/claude/magical-wright-yhgtbn
+(17 more placeable blocks, their hints and fallback notes). Conflicts
+only in tools/lib/web-assemble.mjs (placeable() now takes adapters and
+bakes; blockLine() carries hint and FALLBACK note, the same source as
+summaryOf) and the spend file (both sides kept).
+- skills/web-blocks/placeable.md regenerated: 36 placeable blocks, with
+  their notes; recorded by ingest-generated (website prefix 413,405 ->
+  426,612 chars; other services kept). About 17.9 KB, ~5,100 tokens.
+- New section "What the build checks on your page", before the block
+  list: one line for every page-level SEO and GEO gate the build runs
+  (60), from gatesAt('page') of tools/lib/seo-geo-gates.mjs; the meta
+  lengths and the share tags are written from the gates' own constants
+  (MAX_TITLE 60, MAX_DESC 155, SOCIAL og:title, og:description,
+  og:image, og:url, twitter:card; og:image must answer 200).
+  tools/lib/web-gate-rules.mjs; SOCIAL is now exported from
+  seo-geo-g-schema2.mjs. Test: tools/pool-reach-segments.test.mjs fails
+  if any gate of gatesAt('page') is missing from the segment, if the
+  constants are not in the text, or if the door lacks the lines.
+- Live (website only, session): maker in 173,491 read 0 write 173,489
+  USD 0.6975; reviewer read 162,580 (93.6%) USD 0.0640; second pair
+  read 93.7% and 93.9%, USD 0.0677 and 0.0675. Both seats answered
+  "title at most 60, description at most 155" and the five share tags,
+  og:image answering 200. Spend USD 0.8967, fal 0.
+- Test changes: the default block list now carries the word "refused"
+  (a hint), so website-makers.test.mjs's clipped-page test passes
+  blocks: '' to keep its repair marker clean.
+- Suites: pool*, knowledge*, model-door*, web-assemble*, website-*,
+  door-cache, cache-check, seo-geo*: 562 of 563; the one failure was the
+  test above, fixed (17 of 17). Audit unchanged: check 8 door size 0,
+  check 5 still 2 (base).
+
+ADDENDUM 2 (lead, 01:30): the lists reach a maker only through the door.
+- Merged origin/claude/magical-wright-yhgtbn again (FIX-GREEN-2); the
+  base already held R2B-stage and R2B-markup: 36 blocks, with hints and
+  notes, in skills/web-blocks/placeable.md (regenerated, nothing new to
+  record), gate rules from the gates' own constants (see ADDENDUM).
+- The website maker's task no longer carries the block list:
+  fileNotes(files) names the order's files and points to the system
+  text ("Web page build"). `deps.blocks` is gone. The reel writer's task
+  carried the studio catalogue twice over (tools/lib/social-loop.mjs and
+  packages/runner/src/social-agents.ts); both now only point to it.
+- Tests that fail if a list is in a task: web-assemble-maker.test.mjs
+  (no pool list, no block line, no FALLBACK: text in the website task),
+  social-loop.test.mjs and packages/runner/tests/social-agents.test.ts
+  (no catalogue text, no <studio-catalogue> block in the writer's or
+  repair's task). The door-side sha test is unchanged and passes.
+- npm run gen:agents regenerated knowledge-index/studio-catalogue.json
+  (the runner refused a stale index after track-pin.md changed).
+- Live re-run (tools/fixtures/w-reach-pool-live.mjs, all four calls, the
+  prefix still warm from the earlier run, same bytes): website maker in
+  173,834 read 172,934 write 898 (99.5%); reviewer read 172,953 (99.5%);
+  social maker in 183,171 read 182,272 (99.5%); reviewer read 182,368.
+  Answers: 36-block ids, meta 60/155, share tags, family headings,
+  plate. Spend about USD 0.10 (the four lines), fal 0.
+- Suites: pool*, knowledge*, model-door*, web-assemble*, website-*,
+  social*, door-cache, cache-check, seo-geo*: 640 of 640; runner
+  social-agents and council-system-once: 23 of 23.
+- Found on the base after the merge: node tools/pool.mjs ingest-check
+  says org/gen-models.json changed outside an ingest (FIX-GREEN-2,
+  2adffbe4). Not ingested here: not this unit's file.

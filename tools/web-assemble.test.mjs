@@ -7,7 +7,7 @@ import crypto from 'node:crypto';
 import fs from 'node:fs';
 import os from 'node:os';
 import path from 'node:path';
-import { assemble, assembledFaults, blockNotes, summaryOf, RUNTIME }
+import { assemble, assembledFaults, fileNotes, summaryOf, RUNTIME }
   from './lib/web-assemble.mjs';
 import { catalogue, parseMounts, placeFiles } from './lib/web-mounts.mjs';
 import { pageFaults } from './lib/website-build-maker.mjs';
@@ -71,8 +71,10 @@ test('refuses in words: unknown id, schema, fallback, bake, no adapter',
       /not valid JSON/);
     assert.match(await say(mount('shader-aurora', '', '  <i></i> ')),
       /no fallback content/);
-    assert.match(await say(mount('video-fx-clip')), /bake block/);
-    assert.match(await say(mount('alpha-loop')), /no adapter/);
+    assert.match(await say(mount('video-fx-clip')), /must be a file of/);
+    assert.match(await say(mount('embed-target')), /another platform/);
+    assert.match(await say(mount('ar-viewer')), /cannot be placed/);
+    assert.match(await say(mount('msdf-text')), /cannot be placed/);
     assert.match(await say('<div data-mf-block="fluid-ink"><p>x'),
       /never closed/);
   });
@@ -83,7 +85,7 @@ test('refuses a page over the total budget and too many blocks', async () => {
   assert.match(r.faults.join(), /declare \d+ gzip bytes/);
   const many = page(...Array(3).fill(mount('fluid-ink')));
   const m = await run(many, { limits: { mounts: 2 } });
-  assert.match(m.faults.join(), /3 blocks; 2 is the most/);
+  assert.match(m.faults.join(), /3 blocks that draw; 2 is the most/);
 });
 
 test('an order file replaces a placeholder path; none is refused', () => {
@@ -195,14 +197,14 @@ test('the same page gives the same bytes; the layer\'s wrap keeps it whole',
     assert.deepEqual(assembledFaults(wrapped, a), []);
   });
 
-test('the block list reaches the maker as data, with the order\'s files',
-  () => {
-    const s = summaryOf();
-    assert.match(s, /- fluid-ink: .*props: sim:integer=192/);
-    assert.ok(!/alpha-loop/.test(s));
-    assert.equal(blockNotes('', ['a']), '');
-    const n = blockNotes(s, ['assets/a.glb']);
-    assert.match(n, /\[DATA the blocks you may place/);
-    assert.match(n, /assets\/a\.glb/);
-    assert.match(blockNotes(s, []), /holds no files/);
-  });
+test('the order\'s files reach the maker as data; the block list does '
+  + 'not (it is in the system text)', () => {
+  const s = summaryOf();
+  assert.match(s, /- fluid-ink: .*props: sim:integer=192/);
+  assert.ok(!/ar-viewer/.test(s));
+  assert.ok(/alpha-loop/.test(s));
+  const n = fileNotes(['assets/a.glb']);
+  assert.match(n, /assets\/a\.glb/);
+  assert.ok(!n.includes('fluid-ink'));
+  assert.match(fileNotes([]), /holds no files/);
+});

@@ -87,6 +87,7 @@ function makeBolt(seed, from, to, opts = {}) {
 // packages/site-runtime/src/fx/electric/outline.ts
 function resample(poly, step) {
   const n = poly.length;
+  if (n < 2) return [];
   const lens = poly.map((p, i) => {
     const q = poly[(i + 1) % n];
     return Math.hypot(q.x - p.x, q.y - p.y);
@@ -277,6 +278,7 @@ var Runner = class {
   strikes = 0;
   running;
   strikeLog = [];
+  paused = false;
   segs = [];
   born = -1e9;
   id = 0;
@@ -288,7 +290,9 @@ var Runner = class {
   t0;
   seed;
   strike() {
-    if (!this.running || this.o.kind !== "bolt") return false;
+    if (!this.running || this.paused || this.o.kind !== "bolt") {
+      return false;
+    }
     const now = this.deps.now();
     if (!this.gov.allow(now)) return false;
     this.segs = makeBolt(this.seed + this.strikes * 7919, this.from, this.to);
@@ -300,6 +304,16 @@ var Runner = class {
   stop() {
     this.running = false;
     this.deps.caf(this.id);
+  }
+  pause() {
+    if (!this.running || this.paused) return;
+    this.paused = true;
+    this.deps.caf(this.id);
+  }
+  resume() {
+    if (!this.running || !this.paused) return;
+    this.paused = false;
+    this.id = this.deps.raf(this.loop);
   }
   still() {
     this.frames = 1;
@@ -322,7 +336,7 @@ var Runner = class {
     if (a > 0.03) drawSegs(this.ctx, this.segs, look(this.o, a));
   }
   loop = (now) => {
-    if (!this.running) return;
+    if (!this.running || this.paused) return;
     this.frames++;
     if (this.o.kind === "bolt") this.bolt(now);
     else paintLoop(this.ctx, this.size, this.o, (now - this.t0) / 1e3);
@@ -340,7 +354,21 @@ function mountElectric(canvas, opts, env2 = detectEnv()) {
   canvas.height = Math.round(height * dpr);
   const ctx = canvas.getContext("2d");
   ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
-  return createElectric(ctx, { width, height }, opts, env2);
+  const e = createElectric(ctx, { width, height }, opts, env2);
+  if (e.tier === "still" || typeof IntersectionObserver === "undefined") {
+    return e;
+  }
+  const io = new IntersectionObserver((es) => {
+    if (es.some((x) => x.isIntersecting)) e.resume();
+    else e.pause();
+  });
+  io.observe(canvas);
+  const stop = e.stop.bind(e);
+  e.stop = () => {
+    io.disconnect();
+    stop();
+  };
+  return e;
 }
 
 // lab/cap-map/web-c/electric/entry.ts

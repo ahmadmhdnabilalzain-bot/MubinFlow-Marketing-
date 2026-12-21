@@ -21,7 +21,12 @@ export function mountHide(header: HTMLElement, env: Env,
   o: HideOptions = {}): Hide {
   const doc = header.ownerDocument, win = doc.defaultView!;
   const s = header.style;
-  s.position ||= "sticky"; s.top ||= "0";
+  // Only a header the page leaves in the flow is made sticky; one the
+  // stylesheet already fixed or stuck keeps its own rules.
+  const sticky = doc.defaultView!.getComputedStyle(header).position ===
+    "static";
+  const was = { position: s.position, top: s.top };
+  if (sticky) { s.position = "sticky"; s.top ||= "0"; }
   s.transition = env.reducedMotion ? "none" : "transform 220ms ease";
   let last = win.scrollY, hidden = false, raf = 0;
   const apply = (h: boolean): void => {
@@ -34,7 +39,10 @@ export function mountHide(header: HTMLElement, env: Env,
     const y = win.scrollY;
     const keep = header.contains(doc.activeElement);
     apply(keep ? false : nextHidden(last, y, hidden, o));
-    last = y;
+    // The reference moves only once a scroll has passed the dead zone,
+    // so a slow, steady scroll adds up instead of never counting.
+    if (keep || y <= (o.revealAt ?? 80) ||
+      Math.abs(y - last) >= (o.threshold ?? 6)) last = y;
   };
   const on = (): void => { if (!raf) raf = win.requestAnimationFrame(tick); };
   const focus = (): void => apply(false);
@@ -45,5 +53,6 @@ export function mountHide(header: HTMLElement, env: Env,
     header.removeEventListener("focusin", focus);
     win.cancelAnimationFrame(raf);
     s.transform = ""; s.transition = ""; header.removeAttribute("data-hidden");
+    if (sticky) { s.position = was.position; s.top = was.top; }
   } };
 }

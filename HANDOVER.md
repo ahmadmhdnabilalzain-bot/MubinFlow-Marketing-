@@ -2,7 +2,7 @@
 
 ## START HERE (lead, 20 December 2026: new account)
 
-Updated: 2026-12-21T01:22Z
+Updated: 2026-12-21T01:47Z
 
 Rule 4uw: the lead pushes this file at least every 30 minutes while
 work runs. Live state is in "Running now" below. Rule 4ux: when load
@@ -13,6 +13,16 @@ Integration branch is now `claude/magical-wright-yhgtbn` (it holds all
 of `claude/keen-hawking-l3f8cw`). Older state is in
 `docs/history/handover-archive.md`.
 
+- 01:47: merged R2B-markup (17 blocks), R2B-media (11), R4 pool
+  (website segment lists 47 placeable blocks and the page gates; the
+  block list and the reel catalogue reach makers only through the
+  door, not the task; reviewer cache reads 93-99%), FIX-GREEN-2 items
+  1-5, reviews capc-ui (8 bugs), capc-text (29 tests), capc-gl (15).
+  Running: W-CAPC-WIRE (19 fx placeable, fx Arabic into the gate,
+  font re-layout, dispose keeps markup), FIX-GREEN-2 items 6-10,
+  FIX-FOLLOWUPS-5 (items 1-7), FIX-STUDIO-RENDERED, review reach-mm,
+  review capc-gl (bg-retro, gallery-fx). Queued: scoped
+  wasm-unsafe-eval for ktx2-model; cloth-layer offscreen pause; R6.
 - 01:22: 20 branches merged at d8c0ae655 (17 capc web effects,
   Arabic held-2 with 30 groups gated, seat-film: films judged by the
   written description, R2B-stage: 19 of 54 web blocks placeable).

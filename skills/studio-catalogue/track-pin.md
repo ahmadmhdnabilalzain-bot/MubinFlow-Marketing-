@@ -26,7 +26,8 @@ Properties:
   point, px at 1080 wide.
 - `dy` (number, -1920 to 1920, default -90): Label centre below the tracked
   point, px at 1080 wide (negative is above).
-- `size` (number, 20 to 160, default 44): Text size in px at 1080 wide.
+- `size` (number, 20 to 160, default 44): Text size in px at 1080 wide; a
+  label wider than the safe zone is shrunk to fit it.
 - `color` (colour #rrggbb, default "#ffffff"): Text and dot colour.
 - `dot` (true or false, default true): Draw a dot on the tracked point.
 

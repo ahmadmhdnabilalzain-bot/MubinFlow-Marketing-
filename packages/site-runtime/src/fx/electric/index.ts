@@ -36,6 +36,8 @@ export interface Electric {
   readonly strikes: number;  // bolts struck (the frozen one counts)
   readonly strikeLog: readonly number[]; // time of each live strike, ms
   strike(): boolean;         // ask for a bolt; refused if too soon
+  pause(): void;             // no frames while off screen; live tier only
+  resume(): void;
   stop(): void;
 }
 export interface Size { width: number; height: number }
@@ -81,6 +83,7 @@ function ends(s: Size, o: ElectricOpts): [Pt, Pt] {
 
 class Runner implements Electric {
   frames = 0; strikes = 0; running: boolean; strikeLog: number[] = [];
+  private paused = false;
   private segs: Seg[] = []; private born = -1e9; private id = 0;
   private gov = new FlashGovernor(); private r: () => number;
   private from: Pt; private to: Pt; private next: number;
@@ -95,7 +98,9 @@ class Runner implements Electric {
     if (tier === "still") this.still(); else this.id = deps.raf(this.loop);
   }
   strike(): boolean {
-    if (!this.running || this.o.kind !== "bolt") return false;
+    if (!this.running || this.paused || this.o.kind !== "bolt") {
+      return false;
+    }
     const now = this.deps.now();
     if (!this.gov.allow(now)) return false;
     this.segs = makeBolt(this.seed + this.strikes * 7919, this.from, this.to);
@@ -103,6 +108,14 @@ class Runner implements Electric {
     return true;
   }
   stop() { this.running = false; this.deps.caf(this.id); }
+  pause() {
+    if (!this.running || this.paused) return;
+    this.paused = true; this.deps.caf(this.id);
+  }
+  resume() {
+    if (!this.running || !this.paused) return;
+    this.paused = false; this.id = this.deps.raf(this.loop);
+  }
   private still() {
     this.frames = 1;
     if (this.o.kind !== "bolt") {
@@ -122,7 +135,7 @@ class Runner implements Electric {
     if (a > 0.03) drawSegs(this.ctx, this.segs, look(this.o, a));
   }
   private loop = (now: number) => {
-    if (!this.running) return;
+    if (!this.running || this.paused) return;
     this.frames++;
     if (this.o.kind === "bolt") this.bolt(now);
     else paintLoop(this.ctx, this.size, this.o, (now - this.t0) / 1000);
@@ -145,5 +158,16 @@ export function mountElectric(canvas: HTMLCanvasElement, opts: ElectricOpts,
   canvas.height = Math.round(height * dpr);
   const ctx = canvas.getContext("2d")!;
   ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
-  return createElectric(ctx, { width, height }, opts, env);
+  const e = createElectric(ctx, { width, height }, opts, env);
+  if (e.tier === "still" || typeof IntersectionObserver === "undefined") {
+    return e;
+  }
+  // Nothing is drawn, and no timer runs, while the canvas is off screen.
+  const io = new IntersectionObserver((es) => {
+    if (es.some((x) => x.isIntersecting)) e.resume(); else e.pause();
+  });
+  io.observe(canvas);
+  const stop = e.stop.bind(e);
+  e.stop = () => { io.disconnect(); stop(); };
+  return e;
 }

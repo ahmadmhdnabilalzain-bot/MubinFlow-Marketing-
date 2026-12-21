@@ -28,6 +28,7 @@ export function trueFocus(el: HTMLElement,
   const px = o.blur ?? 4;
   let at = 0, timer: ReturnType<typeof setInterval> | undefined;
   const setActive = (i: number): void => {
+    if (words.length === 0) return;
     at = ((i % words.length) + words.length) % words.length;
     words.forEach((w, k) => {
       w.style.display = "inline-block";

@@ -52,8 +52,6 @@ export const RULES = [
   Q('packages/site-runtime/src/consent/', 'site templates and samples'),
   Q(['packages/site-runtime/src/fx/globe/uae-map.ts',
     'packages/site-runtime/src/fx/micro-tactile/copy.ts',
-    'packages/site-runtime/src/fx/micro-tactile/scrub.ts',
-    'packages/site-runtime/src/fx/webcam-grid/page-entry.ts',
     'packages/site-runtime/src/fx/webcam-grid/texts.ts'],
   'site effect words'),
   Q(['packages/business-kit/src/labels.ts',
@@ -204,6 +202,17 @@ export const RULES = [
     'packages/worker-service/src/ads-run.ts',
     'packages/worker-service/src/social-report-roi.ts'],
   'notices and reminders to clients'),
+  // FIX-GREEN-2: sample and test cases, and one generated catalogue
+  S('tools/lib/social-film-cases.mjs', 'test cases for the film checks'),
+  S('tools/live/web-blocks/fixtures.mjs', 'fixtures of a live run'),
+  S('tools/seat-sees-social-live.mjs', 'made-up client in a live run'),
+  S('org/web-blocks.json',
+    'generated catalogue; its one Arabic is the particle block sample '
+    + 'word (a test holds it to that)'),
+  M('packages/site-runtime/src/fx/micro-tactile/scrub.ts',
+    'Arabic-Indic digits the number scrub reads and writes; no words'),
+  S('packages/site-runtime/src/fx/webcam-grid/page-entry.ts',
+    'lab page for our own browser test; never sent to a client'),
 ];
 
 /** The rule that covers a repository path, or undefined. */

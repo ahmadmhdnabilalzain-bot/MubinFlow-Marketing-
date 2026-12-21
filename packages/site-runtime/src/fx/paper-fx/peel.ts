@@ -21,7 +21,7 @@ export const foldOf = (dist: number, s: Size): number =>
 
 /** Peel angle in degrees: 0 flat, 180 folded flat onto the sticker. */
 export const peelAngle = (fold: number, s: Size): number =>
-  PEEL_MAX * clamp(fold / (s.w / 2), 0, 1);
+  s.w > 0 ? PEEL_MAX * clamp(fold / (s.w / 2), 0, 1) : 0;
 
 /** How far the pointer is from the start edge, left or right. */
 export function distFromStart(x: number, left: number, w: number,
@@ -71,7 +71,7 @@ export function mountPeel(el: HTMLElement, env: Env,
   const flap = makeLayer(FLAP_CSS, "peelFlap");
   ensurePositioned(el);
   el.appendChild(flap);
-  asButton(el);
+  const unbutton = asButton(el);
   let fold = 0, goal = 0;
   const draw = () => {
     const sh = peelShapes(fold, size(), rtl);
@@ -104,7 +104,10 @@ export function mountPeel(el: HTMLElement, env: Env,
     angle: () => peelShapes(fold, size(), rtl).angle,
     set: (f) => go(f, true),
     toggle,
-    dispose() { loop(); off(); flap.remove(); el.style.clipPath = ""; },
+    dispose() {
+      loop(); off(); flap.remove(); el.style.clipPath = ""; unbutton();
+      delete el.dataset.peelAngle;
+    },
   };
 }
 

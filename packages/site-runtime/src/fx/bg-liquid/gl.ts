@@ -7,6 +7,17 @@ in vec2 p;void main(){gl_Position=vec4(p,0.,1.);}`;
 export interface Program {
   gl: WebGL2RenderingContext; prog: WebGLProgram;
   u: (name: string) => WebGLUniformLocation | null;
+  /** Free the program and give the context back to the browser. */
+  dispose: () => void;
+}
+
+export const GL_OPTIONS: WebGLContextAttributes = { alpha: true,
+  premultipliedAlpha: true,
+  antialias: false };
+
+/** Browsers keep about sixteen contexts; give one back when done. */
+export function releaseContext(gl: WebGL2RenderingContext | null): void {
+  gl?.getExtension("WEBGL_lose_context")?.loseContext();
 }
 
 function compile(gl: WebGL2RenderingContext, type: number,
@@ -22,15 +33,16 @@ function compile(gl: WebGL2RenderingContext, type: number,
 
 export function buildProgram(canvas: HTMLCanvasElement,
   fragment: string): Program | null {
-  const gl = canvas.getContext("webgl2", { alpha: true,
-    premultipliedAlpha: true, antialias: false });
+  const gl = canvas.getContext("webgl2", GL_OPTIONS);
   if (!gl) return null;
   try {
     const prog = gl.createProgram()!;
     gl.attachShader(prog, compile(gl, gl.VERTEX_SHADER, VERTEX));
     gl.attachShader(prog, compile(gl, gl.FRAGMENT_SHADER, fragment));
     gl.linkProgram(prog);
-    if (!gl.getProgramParameter(prog, gl.LINK_STATUS)) return null;
+    if (!gl.getProgramParameter(prog, gl.LINK_STATUS)) {
+      releaseContext(gl); return null;
+    }
     gl.useProgram(prog);
     gl.bindBuffer(gl.ARRAY_BUFFER, gl.createBuffer());
     gl.bufferData(gl.ARRAY_BUFFER, new Float32Array([-1, -1, 3, -1, -1, 3]),
@@ -38,8 +50,9 @@ export function buildProgram(canvas: HTMLCanvasElement,
     const loc = gl.getAttribLocation(prog, "p");
     gl.enableVertexAttribArray(loc);
     gl.vertexAttribPointer(loc, 2, gl.FLOAT, false, 0, 0);
-    return { gl, prog, u: (n) => gl.getUniformLocation(prog, n) };
-  } catch { return null; }
+    return { gl, prog, u: (n) => gl.getUniformLocation(prog, n),
+      dispose: () => { gl.deleteProgram(prog); releaseContext(gl); } };
+  } catch { releaseContext(gl); return null; }
 }
 
 /** Upload a mask as a one-channel-in-red texture on unit 0. */

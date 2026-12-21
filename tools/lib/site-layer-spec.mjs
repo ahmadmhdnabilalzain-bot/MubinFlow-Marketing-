@@ -2,7 +2,7 @@
 // built (LEDGER 4tc): read from the page itself and the order, never
 // invented. The address (origin) comes from the order or the caller; a
 // build with none is filed without the layer and the gate refuses it.
-import { decode, textOf } from './seo-geo-page.mjs';
+import { decode, faqOf, textOf } from './seo-geo-page.mjs';
 
 const clip = (s, max) => {
   if (s.length <= max) return s;
@@ -40,11 +40,15 @@ export function specFromPage(order, html, deps = {}) {
   const image = deps.hero ?? /\bsrc="([^"]+)"/i.exec(img)?.[1];
   const imageAlt = deps.hero ? (deps.heroAlt ?? '')
     : decode(/\balt="([^"]*)"/i.exec(img)?.[1] ?? '');
+  // a Q and A the page shows (a <details> list, as the accordion block
+  // writes it) is also told to the search engines as FAQPage
+  const faq = faqOf(html).map((f) => [decode(f.q), decode(f.a)]);
   const name = deps.name ?? order.brand?.name ?? order.client ?? title;
   const now = deps.now ?? new Date().toISOString().slice(0, 10);
   return { spec: { origin, now, name, brand: name,
     summary: description, facts: [], org: { name },
     pages: [{ path: '/', lang, title, description, core: true,
       ...(image ? { image, ...(imageAlt ? { imageAlt } : {}) } : {}),
+      ...(faq.length ? { faq } : {}),
       home: true, homeLabel: name }] } };
 }

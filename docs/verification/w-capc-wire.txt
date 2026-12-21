@@ -32,15 +32,13 @@ reaches the catalogue, the skill, a pool segment or the maker's list)
   Bans clash listed, bans not changed: the ban text is untouched.
 
 ARABIC (4me)
-  Five fx files hold Arabic words that the gate has not attested (the
-  UAE map names, the hold and scrub words, the camera words). They are
-  now rules in tools/lib/arabic-scope.mjs (queued) and in
+  Three fx files hold Arabic words that the gate has not attested (the
+  UAE map names, the hold words, the camera words). They are now a rule
+  in tools/lib/arabic-scope.mjs (queued) and in
   docs/verification/arabic-gate-queue.md. No block offers lang ar: the
   lang prop is en only, and a test fails if a block offers ar while a
   file of its folder is not gated. The paid gate run is the lead's.
-  tools/arabic-bypass.test.mjs still fails for four files that are not
-  fx and not mine (org/web-blocks.json holds an Arabic default of an
-  earlier block; two social tools; one fixture).
+  tools/arabic-bypass.test.mjs passes, with the base branch merged in.
 
 ASSEMBLER FIX FOUND BY THE LIVE ORDER
   The first live page put one mount on <nav> and one inside another
@@ -58,12 +56,11 @@ TESTS
   tools/web-assemble-fx.test.mjs      10 tests, all pass
   tools/web-fx-browser.test.mjs        1 test (Chromium, 390 and 1440,
                                        normal, reduced, no script), pass
-  node --test web-assemble*, website*, arabic-bypass, pool-ingest*,
-  arabic-gate-scope, fx tests: 158 tests, 156 pass, 2 fail: the
-  arabic-bypass test above (4 files not mine) and its twin that
-  compares the queue with the document, which passes once
-  node tools/arabic-queue.mjs has run (it has).
-  site-runtime vitest: 1127 pass, 1 fail (post-chain, known, not mine).
+  node --test web-assemble*, website*, arabic-bypass, arabic-gate-scope,
+  arabic-queue*, pool-ingest*, web-fx-browser (after merging the base
+  branch again, with the reviewers' fixes): 173 tests, 173 pass.
+  site-runtime vitest before the last merge: 1127 pass, 1 fail
+  (post-chain, known, not mine); rerun below.
   tsc --noEmit (src): clean. tsconfig.node: two errors in
   tests/web-b-alpha-review.test.ts, a file this unit did not touch.
   node tools/check-lines.mjs: ok. gen-web-blocks --check: up to date.

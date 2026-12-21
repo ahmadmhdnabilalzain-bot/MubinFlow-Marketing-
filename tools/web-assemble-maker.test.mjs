@@ -9,7 +9,8 @@ import fs from 'node:fs';
 import os from 'node:os';
 import path from 'node:path';
 import { makersFor } from './lib/website-makers.mjs';
-import { assembledFaults, summaryOf, RUNTIME }
+import { poolBlocks } from './lib/web-pool-summary.mjs';
+import { assembledFaults, RUNTIME }
   from './lib/web-assemble.mjs';
 import { config as loopOf, stepAsk } from './lib/gen-loop-testkit.mjs';
 
@@ -46,22 +47,22 @@ const build = async (pages, extra = {}) => {
     return { text: pages[Math.min(asks.length, pages.length) - 1],
       costUsd: 0.1, model: 'claude-sonnet-5-5' }; };
   const m = makersFor({ live: true, ask: stepAsk(ask), loop: loopOf(false),
-    clip: async () => [], blocks: summaryOf(), ...extra })['website-build'];
+    clip: async () => [], ...extra })['website-build'];
   const r = await m({ order: JSON.parse(fs.readFileSync(f, 'utf8')),
     file: f, jobNumber: 'j' });
   return { r, asks, build: path.join(path.dirname(f), 'build') };
 };
 
-test('the task carries the block list and the system text allows mounts',
-  async () => {
-    const { asks } = await build([page(mount('fluid-ink'))]);
-    assert.match(asks[0], /\[DATA the blocks you may place/);
-    assert.match(asks[0], /- shader-sky: /);
-    assert.ok(!/shader-aurora/.test(asks[0]), 'banned: aurora (4se-C09)');
-    assert.match(asks[0], /holds no files/);
-    const none = await build([page()], { blocks: undefined });
-    assert.ok(!/blocks you may place/.test(none.asks[0]));
-  });
+test('the task names the order\'s files and carries no block list: '
+  + 'the list is in the system text (R4, 4vc)', async () => {
+  const { asks } = await build([page(mount('fluid-ink'))]);
+  assert.match(asks[0], /holds no files/);
+  assert.match(asks[0], /system text, "Web page build"/);
+  assert.ok(!asks[0].includes(poolBlocks()), 'no pool list in the task');
+  assert.ok(!/- shader-sky: /.test(asks[0]), 'no block line in the task');
+  assert.ok(!/blocks you may place \(data/.test(asks[0]));
+  assert.ok(!/FALLBACK:/.test(asks[0]));
+});
 
 test('a page with mounts is filed assembled, before the layer',
   async () => {

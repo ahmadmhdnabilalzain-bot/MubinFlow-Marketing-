@@ -41,14 +41,16 @@ export function asciiRows(dens: Float32Array, cols: number, rows: number,
   ramp: string = RAMP, m: Pointer | null = null, k = 0,
   t = 0): string[] {
   const out: string[] = [];
+  // By character, not by UTF-16 unit; an empty ramp is the default one.
+  const chars = [...(ramp || RAMP)];
   const tick = Math.floor(t * 9);
   for (let j = 0; j < rows; j++) {
     let row = "";
     for (let i = 0; i < cols; i++) {
       let v = dens[j * cols + i]!;
       if (m && k > 0) v = boil(v, i / cols, j / rows, m, k, i, j, tick);
-      row += ramp[Math.min(ramp.length - 1,
-        Math.round(v * (ramp.length - 1)))];
+      row += chars[Math.min(chars.length - 1,
+        Math.round(v * (chars.length - 1)))];
     }
     out.push(row);
   }

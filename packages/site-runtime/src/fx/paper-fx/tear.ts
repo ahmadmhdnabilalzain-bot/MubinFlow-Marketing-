@@ -25,7 +25,7 @@ export function tearEdge(steps: number, amp: number, seed: number): number[] {
 
 /** How a drag of `dy` pixels down the ticket maps to a tear fraction. */
 export const tearProgress = (dy: number, h: number): number =>
-  clamp(dy / h, 0, 1);
+  h > 0 ? clamp(dy / h, 0, 1) : 0;
 
 /** Where a release leaves the tear: finished past the mark, else open. */
 export const tearRest = (p: number): number => p >= TEAR_FINISH ? 1 : 0;
@@ -90,7 +90,7 @@ export function mountTear(el: HTMLElement, env: Env,
   if (!host) throw new Error("tear: the ticket needs a parent element");
   ensurePositioned(host);
   host.insertBefore(layer, el.nextSibling);
-  asButton(el);
+  const unbutton = asButton(el);
   let p = 0, goal = 0;
   const draw = () => {
     const s = size(), sh = tearShapes(s, perfAt(), p, edge, rtl);
@@ -128,6 +128,7 @@ export function mountTear(el: HTMLElement, env: Env,
     progress: () => p, set: (q) => go(q, true), toggle,
     dispose() {
       loop(); off(); offStub(); layer.remove(); el.style.clipPath = "";
+      unbutton(); delete el.dataset.tear;
     },
   };
 }

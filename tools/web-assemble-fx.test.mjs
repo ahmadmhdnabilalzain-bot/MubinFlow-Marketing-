@@ -22,8 +22,7 @@ const one = (id, over, inner) => {
   return pageOf([], inner ? m.replace(MOUNTS[id].inner, inner) : m);
 };
 const FOLDERS = fs.readdirSync('packages/site-runtime/src/fx')
-  .filter((f) => fs.statSync(`packages/site-runtime/src/fx/${f}`)
-    .isDirectory());
+  .filter((f) => fs.existsSync(`packages/site-runtime/src/fx/${f}/index.ts`));
 const SERVED = new Set(['bg-liquid', 'bg-retro', 'cursor-image', 'gallery-fx',
   'globe', 'glow-surfaces', 'micro-tactile', 'nav-fx', 'paper-fx',
   'site-utils', 'text-cycle', 'text-gl', 'text-marks', 'text-swap',
@@ -193,7 +192,7 @@ test('a block offers Arabic only once the gate has attested its words',
       assert.ok(!offers || !open.length,
         `${id}: offers ar but ${open.join(', ')} is not gated (4me)`);
     }
-    // the five words files of the effects are queued, not gated, so
+    // the words files of the effects are queued, not gated, so
     // none of the blocks offers ar today
     assert.ok(mine.some((f) => ruleOf(f)?.kind === 'queued'));
   });

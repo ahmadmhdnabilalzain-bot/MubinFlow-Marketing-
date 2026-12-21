@@ -1,0 +1,396 @@
+
+===== alpha-loop =====
+runtime 7051 bytes, gzip 3114, sha256-hJVl+5EUj6+Hz9+...; files placed: 2
+
+390 px, normal: console errors 0
+  frames: draws 0, frames that drew 0, in the last second 0; mounted 1/1, runtime says reduced=false
+  in view: alpha-loop: draws 0, frames in the last second 0, video 4/playing/1.34s
+  alpha-loop: state mounted, canvases 0, text 0 chars, 390x420px, shown true, data {"mfBlock":"alpha-loop","mfAt":"0","mfProps":"{\"alt\":\"A\\u0020bag\\u0020of\\u0020Marsa\\u0020beans\",\"poster\":\"media/poster.svg\",\"webm\":\"media/loop.webm\",\"mov\":\"\"}","alphaRung":"webm","alphaChoice":"plays VP9 alpha","mfState":"mounted","video":"4/playing/1.34s"}
+
+390 px, reduced-motion: console errors 0
+  frames: draws 0, frames that drew 0, in the last second 0; mounted 1/1, runtime says reduced=true
+  in view: alpha-loop: draws 0, frames in the last second 0
+  alpha-loop: state mounted, canvases 0, text 0 chars, 390x420px, shown true, data {"mfBlock":"alpha-loop","mfAt":"0","mfProps":"{\"alt\":\"A\\u0020bag\\u0020of\\u0020Marsa\\u0020beans\",\"poster\":\"media/poster.svg\",\"webm\":\"media/loop.webm\",\"mov\":\"\"}","alphaRung":"still","alphaChoice":"reduced motion","mfState":"mounted","video":null}
+
+390 px, no-script: console errors 0
+  alpha-loop: state null, canvases 0, text 0 chars, 390x420px, shown true
+
+1440 px, normal: console errors 0
+  frames: draws 0, frames that drew 0, in the last second 0; mounted 1/1, runtime says reduced=false
+  in view: alpha-loop: draws 0, frames in the last second 0, video 4/playing/1.33s
+  alpha-loop: state mounted, canvases 0, text 0 chars, 1440x810px, shown true, data {"mfBlock":"alpha-loop","mfAt":"0","mfProps":"{\"alt\":\"A\\u0020bag\\u0020of\\u0020Marsa\\u0020beans\",\"poster\":\"media/poster.svg\",\"webm\":\"media/loop.webm\",\"mov\":\"\"}","alphaRung":"webm","alphaChoice":"plays VP9 alpha","mfState":"mounted","video":"4/playing/1.33s"}
+
+1440 px, reduced-motion: console errors 0
+  frames: draws 0, frames that drew 0, in the last second 0; mounted 1/1, runtime says reduced=true
+  in view: alpha-loop: draws 0, frames in the last second 0
+  alpha-loop: state mounted, canvases 0, text 0 chars, 1440x960px, shown true, data {"mfBlock":"alpha-loop","mfAt":"0","mfProps":"{\"alt\":\"A\\u0020bag\\u0020of\\u0020Marsa\\u0020beans\",\"poster\":\"media/poster.svg\",\"webm\":\"media/loop.webm\",\"mov\":\"\"}","alphaRung":"still","alphaChoice":"reduced motion","mfState":"mounted","video":null}
+
+1440 px, no-script: console errors 0
+  alpha-loop: state null, canvases 0, text 0 chars, 1440x420px, shown true
+
+weight (gzip, every file of the build): 321435 bytes (314 KiB) in 10 files
+  index.html: 1004 bytes, gzip 585
+  mf-runtime.js: 7051 bytes, gzip 3114
+
+===== hls-film =====
+runtime 598257 bytes, gzip 190094, sha256-sNx0FdpD/ZFNYTP...; files placed: 19
+
+390 px, normal: console errors 0
+  frames: draws 0, frames that drew 0, in the last second 0; mounted 1/1, runtime says reduced=false
+  in view: hls-film: draws 0, frames in the last second 0, video 4/playing/3.22s, film playing
+  hls-film: state mounted, canvases 0, text 0 chars, 390x543px, shown true, data {"mfBlock":"hls-film","mfAt":"0","mfProps":"{\"base\":\"media/film/\",\"master\":\"media/film/master.m3u8\",\"poster\":\"media/film/poster.jpg\",\"lang\":\"en\",\"bufferSeconds\":6}","film":"native","mfState":"mounted","hls":"playing","video":"4/playing/3.22s"}
+
+390 px, reduced-motion: console errors 0
+  frames: draws 0, frames that drew 0, in the last second 0; mounted 1/1, runtime says reduced=true
+  in view: hls-film: draws 0, frames in the last second 0, video 0/paused/0.00s
+  hls-film: state mounted, canvases 0, text 9 chars, 390x543px, shown true, data {"mfBlock":"hls-film","mfAt":"0","mfProps":"{\"base\":\"media/film/\",\"master\":\"media/film/master.m3u8\",\"poster\":\"media/film/poster.jpg\",\"lang\":\"en\",\"bufferSeconds\":6}","film":"native","mfState":"mounted","video":"0/paused/0.00s"}
+
+390 px, no-script: console errors 0
+  hls-film: state null, canvases 0, text 0 chars, 390x420px, shown true
+
+1440 px, normal: console errors 0
+  frames: draws 0, frames that drew 0, in the last second 0; mounted 1/1, runtime says reduced=false
+  in view: hls-film: draws 0, frames in the last second 0, video 4/playing/3.25s, film playing
+  hls-film: state mounted, canvases 0, text 0 chars, 1440x1134px, shown true, data {"mfBlock":"hls-film","mfAt":"0","mfProps":"{\"base\":\"media/film/\",\"master\":\"media/film/master.m3u8\",\"poster\":\"media/film/poster.jpg\",\"lang\":\"en\",\"bufferSeconds\":6}","film":"native","mfState":"mounted","hls":"playing","video":"4/playing/3.25s"}
+
+1440 px, reduced-motion: console errors 0
+  frames: draws 0, frames that drew 0, in the last second 0; mounted 1/1, runtime says reduced=true
+  in view: hls-film: draws 0, frames in the last second 0, video 0/paused/0.00s
+  hls-film: state mounted, canvases 0, text 9 chars, 1440x1134px, shown true, data {"mfBlock":"hls-film","mfAt":"0","mfProps":"{\"base\":\"media/film/\",\"master\":\"media/film/master.m3u8\",\"poster\":\"media/film/poster.jpg\",\"lang\":\"en\",\"bufferSeconds\":6}","film":"native","mfState":"mounted","video":"0/paused/0.00s"}
+
+1440 px, no-script: console errors 0
+  hls-film: state null, canvases 0, text 0 chars, 1440x420px, shown true
+
+weight (gzip, every file of the build): 3623982 bytes (3539 KiB) in 27 files
+  index.html: 1009 bytes, gzip 588
+  mf-runtime.js: 598257 bytes, gzip 190094
+
+===== explode-product =====
+runtime 819124 bytes, gzip 215505, sha256-bgvnd5MNPHgjl9k...; files placed: 2
+
+390 px, normal: console errors 0
+  frames: draws 1530, frames that drew 306, in the last second 60; mounted 1/1, runtime says reduced=false
+  in view: explode-product: draws 1085, frames in the last second 60, explode progress 0.621, at 0, 900, 1800 px down: 0.621 / 0.621 / 0.621
+  explode-product: state mounted, canvases 1, text 108 chars, 390x420px, shown true, data {"mfBlock":"explode-product","mfAt":"0","mfProps":"{\"glbUrl\":\"models/explode.glb\",\"prefix\":\"\",\"outline\":false,\"spread\":1,\"stagger\":0.5,\"mode\":\"pass\"}","block":"explode","form":"phone","ready":"true","mfState":"mounted","explodeProgress":"0.621","outline":"false","video":null}
+
+390 px, reduced-motion: console errors 0
+  frames: draws 10, frames that drew 0, in the last second 0; mounted 1/1, runtime says reduced=true
+  in view: explode-product: draws 0, frames in the last second 0, explode progress 0.000, at 0, 900, 1800 px down: 0.000 / 0.000 / 0.000
+  explode-product: state mounted, canvases 1, text 108 chars, 390x420px, shown true, data {"mfBlock":"explode-product","mfAt":"0","mfProps":"{\"glbUrl\":\"models/explode.glb\",\"prefix\":\"\",\"outline\":false,\"spread\":1,\"stagger\":0.5,\"mode\":\"pass\"}","block":"explode","form":"still","explodeProgress":"0.000","outline":"false","ready":"true","mfState":"mounted","video":null}
+
+390 px, no-script: console errors 0
+  explode-product: state null, canvases 0, text 87 chars, 390x420px, shown true
+
+1440 px, normal: console errors 0
+  frames: draws 1525, frames that drew 305, in the last second 60; mounted 1/1, runtime says reduced=false
+  in view: explode-product: draws 1090, frames in the last second 60, explode progress 0.621, at 0, 900, 1800 px down: 0.621 / 0.621 / 0.621
+  explode-product: state mounted, canvases 1, text 108 chars, 1440x420px, shown true, data {"mfBlock":"explode-product","mfAt":"0","mfProps":"{\"glbUrl\":\"models/explode.glb\",\"prefix\":\"\",\"outline\":false,\"spread\":1,\"stagger\":0.5,\"mode\":\"pass\"}","block":"explode","form":"full","ready":"true","mfState":"mounted","explodeProgress":"0.621","outline":"false","video":null}
+
+1440 px, reduced-motion: console errors 0
+  frames: draws 10, frames that drew 0, in the last second 0; mounted 1/1, runtime says reduced=true
+  in view: explode-product: draws 0, frames in the last second 0, explode progress 0.000, at 0, 900, 1800 px down: 0.000 / 0.000 / 0.000
+  explode-product: state mounted, canvases 1, text 108 chars, 1440x420px, shown true, data {"mfBlock":"explode-product","mfAt":"0","mfProps":"{\"glbUrl\":\"models/explode.glb\",\"prefix\":\"\",\"outline\":false,\"spread\":1,\"stagger\":0.5,\"mode\":\"pass\"}","block":"explode","form":"still","explodeProgress":"0.000","outline":"false","ready":"true","mfState":"mounted","video":null}
+
+1440 px, no-script: console errors 0
+  explode-product: state null, canvases 0, text 87 chars, 1440x420px, shown true
+
+weight (gzip, every file of the build): 282792 bytes (276 KiB) in 10 files
+  index.html: 999 bytes, gzip 604
+  mf-runtime.js: 819124 bytes, gzip 215505
+
+===== clip-scrub =====
+runtime 815343 bytes, gzip 214034, sha256-AQxCg2pE32eFTse...; files placed: 2
+
+390 px, normal: console errors 0
+  frames: draws 196, frames that drew 196, in the last second 60; mounted 1/1, runtime says reduced=false
+  in view: clip-scrub: draws 108, frames in the last second 60
+  clip-scrub: state mounted, canvases 1, text 87 chars, 390x420px, shown true, data {"mfBlock":"clip-scrub","mfAt":"0","mfProps":"{\"glbUrl\":\"models/clip.glb\",\"clip\":\"\",\"trigger\":\"scroll\",\"mode\":\"pass\",\"maxSeconds\":10}","block":"clip","form":"phone","ready":"true","mfState":"mounted","clipProgress":"0.621","video":null}
+
+390 px, reduced-motion: console errors 0
+  frames: draws 2, frames that drew 0, in the last second 0; mounted 1/1, runtime says reduced=true
+  in view: clip-scrub: draws 0, frames in the last second 0
+  clip-scrub: state mounted, canvases 1, text 87 chars, 390x420px, shown true, data {"mfBlock":"clip-scrub","mfAt":"0","mfProps":"{\"glbUrl\":\"models/clip.glb\",\"clip\":\"\",\"trigger\":\"scroll\",\"mode\":\"pass\",\"maxSeconds\":10}","block":"clip","form":"still","clipProgress":"0.000","ready":"true","mfState":"mounted","video":null}
+
+390 px, no-script: console errors 0
+  clip-scrub: state null, canvases 0, text 87 chars, 390x420px, shown true
+
+1440 px, normal: console errors 0
+  frames: draws 196, frames that drew 196, in the last second 60; mounted 1/1, runtime says reduced=false
+  in view: clip-scrub: draws 108, frames in the last second 60
+  clip-scrub: state mounted, canvases 1, text 87 chars, 1440x420px, shown true, data {"mfBlock":"clip-scrub","mfAt":"0","mfProps":"{\"glbUrl\":\"models/clip.glb\",\"clip\":\"\",\"trigger\":\"scroll\",\"mode\":\"pass\",\"maxSeconds\":10}","block":"clip","form":"full","ready":"true","mfState":"mounted","clipProgress":"0.621","video":null}
+
+1440 px, reduced-motion: console errors 0
+  frames: draws 2, frames that drew 0, in the last second 0; mounted 1/1, runtime says reduced=true
+  in view: clip-scrub: draws 0, frames in the last second 0
+  clip-scrub: state mounted, canvases 1, text 87 chars, 1440x420px, shown true, data {"mfBlock":"clip-scrub","mfAt":"0","mfProps":"{\"glbUrl\":\"models/clip.glb\",\"clip\":\"\",\"trigger\":\"scroll\",\"mode\":\"pass\",\"maxSeconds\":10}","block":"clip","form":"still","clipProgress":"0.000","ready":"true","mfState":"mounted","video":null}
+
+1440 px, no-script: console errors 0
+  clip-scrub: state null, canvases 0, text 87 chars, 1440x420px, shown true
+
+weight (gzip, every file of the build): 291027 bytes (284 KiB) in 10 files
+  index.html: 983 bytes, gzip 595
+  mf-runtime.js: 815343 bytes, gzip 214034
+
+===== shatter-shards =====
+runtime 809497 bytes, gzip 212215, sha256-9mrm/T3tO4YhBju...; files placed: 2
+
+390 px, normal: console errors 0
+  frames: draws 198, frames that drew 198, in the last second 60; mounted 1/1, runtime says reduced=false
+  in view: shatter-shards: draws 108, frames in the last second 60
+  shatter-shards: state mounted, canvases 1, text 87 chars, 390x420px, shown true, data {"mfBlock":"shatter-shards","mfAt":"0","mfProps":"{\"glbUrl\":\"models/shatter.glb\",\"shards\":24,\"mode\":\"pass\"}","block":"shatter","form":"phone","shatterGroups":"16","ready":"true","mfState":"mounted","shatterProgress":"0.621","video":null}
+
+390 px, reduced-motion: console errors 0
+  frames: draws 2, frames that drew 0, in the last second 0; mounted 1/1, runtime says reduced=true
+  in view: shatter-shards: draws 0, frames in the last second 0
+  shatter-shards: state mounted, canvases 1, text 87 chars, 390x420px, shown true, data {"mfBlock":"shatter-shards","mfAt":"0","mfProps":"{\"glbUrl\":\"models/shatter.glb\",\"shards\":24,\"mode\":\"pass\"}","block":"shatter","form":"still","shatterGroups":"24","shatterProgress":"0.000","ready":"true","mfState":"mounted","video":null}
+
+390 px, no-script: console errors 0
+  shatter-shards: state null, canvases 0, text 87 chars, 390x420px, shown true
+
+1440 px, normal: console errors 0
+  frames: draws 197, frames that drew 197, in the last second 60; mounted 1/1, runtime says reduced=false
+  in view: shatter-shards: draws 108, frames in the last second 60
+  shatter-shards: state mounted, canvases 1, text 87 chars, 1440x420px, shown true, data {"mfBlock":"shatter-shards","mfAt":"0","mfProps":"{\"glbUrl\":\"models/shatter.glb\",\"shards\":24,\"mode\":\"pass\"}","block":"shatter","form":"full","shatterGroups":"24","ready":"true","mfState":"mounted","shatterProgress":"0.621","video":null}
+
+1440 px, reduced-motion: console errors 0
+  frames: draws 2, frames that drew 0, in the last second 0; mounted 1/1, runtime says reduced=true
+  in view: shatter-shards: draws 0, frames in the last second 0
+  shatter-shards: state mounted, canvases 1, text 87 chars, 1440x420px, shown true, data {"mfBlock":"shatter-shards","mfAt":"0","mfProps":"{\"glbUrl\":\"models/shatter.glb\",\"shards\":24,\"mode\":\"pass\"}","block":"shatter","form":"still","shatterGroups":"24","shatterProgress":"0.000","ready":"true","mfState":"mounted","video":null}
+
+1440 px, no-script: console errors 0
+  shatter-shards: state null, canvases 0, text 87 chars, 1440x420px, shown true
+
+weight (gzip, every file of the build): 408755 bytes (399 KiB) in 10 files
+  index.html: 957 bytes, gzip 577
+  mf-runtime.js: 809497 bytes, gzip 212215
+
+===== screen-device =====
+runtime 815871 bytes, gzip 214093, sha256-c+xdTUqvaU/BLFT...; files placed: 3
+
+390 px, normal: console errors 0
+  frames: draws 402, frames that drew 201, in the last second 60; mounted 1/1, runtime says reduced=false
+  in view: screen-device: draws 216, frames in the last second 60, video 4/playing/1.30s
+  screen-device: state mounted, canvases 1, text 0 chars, 390x420px, shown true, data {"mfBlock":"screen-device","mfAt":"0","mfProps":"{\"glbUrl\":\"models/phone.glb\",\"screen\":\"Screen\",\"video\":\"media/loop.mp4\",\"videoPhone\":\"media/loop.mp4\",\"poster\":\"media/poster.svg\",\"sway\":0}","block":"screen","form":"phone","ready":"true","mfState":"mounted","video":"4/playing/1.30s"}
+
+390 px, reduced-motion: console errors 0
+  frames: draws 4, frames that drew 0, in the last second 0; mounted 1/1, runtime says reduced=true
+  in view: screen-device: draws 0, frames in the last second 0
+  screen-device: state mounted, canvases 1, text 0 chars, 390x420px, shown true, data {"mfBlock":"screen-device","mfAt":"0","mfProps":"{\"glbUrl\":\"models/phone.glb\",\"screen\":\"Screen\",\"video\":\"media/loop.mp4\",\"videoPhone\":\"media/loop.mp4\",\"poster\":\"media/poster.svg\",\"sway\":0}","block":"screen","form":"still","ready":"true","mfState":"mounted","video":null}
+
+390 px, no-script: console errors 0
+  screen-device: state null, canvases 0, text 0 chars, 390x420px, shown true
+
+1440 px, normal: console errors 0
+  frames: draws 388, frames that drew 194, in the last second 60; mounted 1/1, runtime says reduced=false
+  in view: screen-device: draws 218, frames in the last second 60, video 4/playing/1.31s
+  screen-device: state mounted, canvases 1, text 0 chars, 1440x420px, shown true, data {"mfBlock":"screen-device","mfAt":"0","mfProps":"{\"glbUrl\":\"models/phone.glb\",\"screen\":\"Screen\",\"video\":\"media/loop.mp4\",\"videoPhone\":\"media/loop.mp4\",\"poster\":\"media/poster.svg\",\"sway\":0}","block":"screen","form":"full","ready":"true","mfState":"mounted","video":"4/playing/1.31s"}
+
+1440 px, reduced-motion: console errors 0
+  frames: draws 4, frames that drew 0, in the last second 0; mounted 1/1, runtime says reduced=true
+  in view: screen-device: draws 0, frames in the last second 0
+  screen-device: state mounted, canvases 1, text 0 chars, 1440x420px, shown true, data {"mfBlock":"screen-device","mfAt":"0","mfProps":"{\"glbUrl\":\"models/phone.glb\",\"screen\":\"Screen\",\"video\":\"media/loop.mp4\",\"videoPhone\":\"media/loop.mp4\",\"poster\":\"media/poster.svg\",\"sway\":0}","block":"screen","form":"still","ready":"true","mfState":"mounted","video":null}
+
+1440 px, no-script: console errors 0
+  screen-device: state null, canvases 0, text 0 chars, 1440x420px, shown true
+
+weight (gzip, every file of the build): 356477 bytes (348 KiB) in 11 files
+  index.html: 1034 bytes, gzip 595
+  mf-runtime.js: 815871 bytes, gzip 214093
+
+===== ktx2-model =====
+runtime 805062 bytes, gzip 210284, sha256-7xKY9hz7no99Yop...; files placed: 2
+
+390 px, normal: console errors 0
+  frames: draws 196, frames that drew 196, in the last second 60; mounted 1/1, runtime says reduced=false
+  in view: ktx2-model: draws 108, frames in the last second 60
+  ktx2-model: state mounted, canvases 1, text 87 chars, 390x420px, shown true, data {"mfBlock":"ktx2-model","mfAt":"0","mfProps":"{\"url\":\"models/box.glb\",\"fallbackUrl\":\"models/box.glb\"}","block":"model","form":"phone","ready":"true","mfState":"mounted","video":null}
+
+390 px, reduced-motion: console errors 0
+  frames: draws 2, frames that drew 0, in the last second 0; mounted 1/1, runtime says reduced=true
+  in view: ktx2-model: draws 0, frames in the last second 0
+  ktx2-model: state mounted, canvases 1, text 87 chars, 390x420px, shown true, data {"mfBlock":"ktx2-model","mfAt":"0","mfProps":"{\"url\":\"models/box.glb\",\"fallbackUrl\":\"models/box.glb\"}","block":"model","form":"still","ready":"true","mfState":"mounted","video":null}
+
+390 px, no-script: console errors 0
+  ktx2-model: state null, canvases 0, text 87 chars, 390x420px, shown true
+
+1440 px, normal: console errors 0
+  frames: draws 196, frames that drew 196, in the last second 60; mounted 1/1, runtime says reduced=false
+  in view: ktx2-model: draws 108, frames in the last second 60
+  ktx2-model: state mounted, canvases 1, text 87 chars, 1440x420px, shown true, data {"mfBlock":"ktx2-model","mfAt":"0","mfProps":"{\"url\":\"models/box.glb\",\"fallbackUrl\":\"models/box.glb\"}","block":"model","form":"full","ready":"true","mfState":"mounted","video":null}
+
+1440 px, reduced-motion: console errors 0
+  frames: draws 2, frames that drew 0, in the last second 0; mounted 1/1, runtime says reduced=true
+  in view: ktx2-model: draws 0, frames in the last second 0
+  ktx2-model: state mounted, canvases 1, text 87 chars, 1440x420px, shown true, data {"mfBlock":"ktx2-model","mfAt":"0","mfProps":"{\"url\":\"models/box.glb\",\"fallbackUrl\":\"models/box.glb\"}","block":"model","form":"still","ready":"true","mfState":"mounted","video":null}
+
+1440 px, no-script: console errors 0
+  ktx2-model: state null, canvases 0, text 87 chars, 1440x420px, shown true
+
+weight (gzip, every file of the build): 264245 bytes (258 KiB) in 10 files
+  index.html: 951 bytes, gzip 567
+  mf-runtime.js: 805062 bytes, gzip 210284
+
+===== portal-scene =====
+runtime 810540 bytes, gzip 212364, sha256-JVN/i7zgLrkBcGZ...; files placed: 2
+
+390 px, normal: console errors 0
+  frames: draws 579, frames that drew 193, in the last second 60; mounted 1/1, runtime says reduced=false
+  in view: portal-scene: draws 327, frames in the last second 60
+  portal-scene: state mounted, canvases 1, text 87 chars, 390x420px, shown true, data {"mfBlock":"portal-scene","mfAt":"0","mfProps":"{\"innerColour\":\"#0b1020\",\"mode\":\"pass\",\"width\":0.4,\"height\":0.5,\"radius\":0.05,\"_files\":{\"model\":\"models/box.glb\"}}","block":"portal","form":"phone","ready":"true","mfState":"mounted","portal":"0.621","video":null}
+
+390 px, reduced-motion: console errors 0
+  frames: draws 6, frames that drew 0, in the last second 0; mounted 1/1, runtime says reduced=true
+  in view: portal-scene: draws 0, frames in the last second 0
+  portal-scene: state mounted, canvases 1, text 87 chars, 390x420px, shown true, data {"mfBlock":"portal-scene","mfAt":"0","mfProps":"{\"innerColour\":\"#0b1020\",\"mode\":\"pass\",\"width\":0.4,\"height\":0.5,\"radius\":0.05,\"_files\":{\"model\":\"models/box.glb\"}}","block":"portal","form":"still","portal":"0.000","ready":"true","mfState":"mounted","video":null}
+
+390 px, no-script: console errors 0
+  portal-scene: state null, canvases 0, text 87 chars, 390x420px, shown true
+
+1440 px, normal: console errors 0
+  frames: draws 582, frames that drew 194, in the last second 60; mounted 1/1, runtime says reduced=false
+  in view: portal-scene: draws 327, frames in the last second 60
+  portal-scene: state mounted, canvases 1, text 87 chars, 1440x420px, shown true, data {"mfBlock":"portal-scene","mfAt":"0","mfProps":"{\"innerColour\":\"#0b1020\",\"mode\":\"pass\",\"width\":0.4,\"height\":0.5,\"radius\":0.05,\"_files\":{\"model\":\"models/box.glb\"}}","block":"portal","form":"full","ready":"true","mfState":"mounted","portal":"0.621","video":null}
+
+1440 px, reduced-motion: console errors 0
+  frames: draws 6, frames that drew 0, in the last second 0; mounted 1/1, runtime says reduced=true
+  in view: portal-scene: draws 0, frames in the last second 0
+  portal-scene: state mounted, canvases 1, text 87 chars, 1440x420px, shown true, data {"mfBlock":"portal-scene","mfAt":"0","mfProps":"{\"innerColour\":\"#0b1020\",\"mode\":\"pass\",\"width\":0.4,\"height\":0.5,\"radius\":0.05,\"_files\":{\"model\":\"models/box.glb\"}}","block":"portal","form":"still","portal":"0.000","ready":"true","mfState":"mounted","video":null}
+
+1440 px, no-script: console errors 0
+  portal-scene: state null, canvases 0, text 87 chars, 1440x420px, shown true
+
+weight (gzip, every file of the build): 263757 bytes (258 KiB) in 10 files
+  index.html: 1012 bytes, gzip 612
+  mf-runtime.js: 810540 bytes, gzip 212364
+
+===== post-grade =====
+runtime 841893 bytes, gzip 219949, sha256-KDIXc/fpvVtJgCs...; files placed: 2
+
+390 px, normal: console errors 0
+  frames: draws 3078, frames that drew 162, in the last second 52; mounted 1/1, runtime says reduced=false
+  in view: post-grade: draws 1881, frames in the last second 52
+  post-grade: state mounted, canvases 1, text 87 chars, 390x420px, shown true, data {"mfBlock":"post-grade","mfAt":"0","mfProps":"{\"lut\":true,\"dither\":\"blue\",\"reflect\":true,\"bloom\":true,\"dof\":true,\"_files\":{\"model\":\"models/box.glb\"}}","block":"post-grade","form":"phone","ready":"true","mfState":"mounted","video":null}
+
+390 px, reduced-motion: console errors 0
+  frames: draws 38, frames that drew 0, in the last second 0; mounted 1/1, runtime says reduced=true
+  in view: post-grade: draws 0, frames in the last second 0
+  post-grade: state mounted, canvases 1, text 87 chars, 390x420px, shown true, data {"mfBlock":"post-grade","mfAt":"0","mfProps":"{\"lut\":true,\"dither\":\"blue\",\"reflect\":true,\"bloom\":true,\"dof\":true,\"_files\":{\"model\":\"models/box.glb\"}}","block":"post-grade","form":"still","ready":"true","mfState":"mounted","video":null}
+
+390 px, no-script: console errors 0
+  post-grade: state null, canvases 0, text 87 chars, 390x420px, shown true
+
+1440 px, normal: console errors 0
+  frames: draws 484, frames that drew 22, in the last second 5; mounted 1/1, runtime says reduced=false
+  in view: post-grade: draws 264, frames in the last second 5
+  post-grade: state mounted, canvases 1, text 87 chars, 1440x420px, shown true, data {"mfBlock":"post-grade","mfAt":"0","mfProps":"{\"lut\":true,\"dither\":\"blue\",\"reflect\":true,\"bloom\":true,\"dof\":true,\"_files\":{\"model\":\"models/box.glb\"}}","block":"post-grade","form":"full","ready":"true","mfState":"mounted","video":null}
+
+1440 px, reduced-motion: console errors 0
+  frames: draws 44, frames that drew 0, in the last second 0; mounted 1/1, runtime says reduced=true
+  in view: post-grade: draws 0, frames in the last second 0
+  post-grade: state mounted, canvases 1, text 87 chars, 1440x420px, shown true, data {"mfBlock":"post-grade","mfAt":"0","mfProps":"{\"lut\":true,\"dither\":\"blue\",\"reflect\":true,\"bloom\":true,\"dof\":true,\"_files\":{\"model\":\"models/box.glb\"}}","block":"post-grade","form":"still","ready":"true","mfState":"mounted","video":null}
+
+1440 px, no-script: console errors 0
+  post-grade: state null, canvases 0, text 87 chars, 1440x420px, shown true
+
+weight (gzip, every file of the build): 325285 bytes (318 KiB) in 10 files
+  index.html: 999 bytes, gzip 598
+  mf-runtime.js: 841893 bytes, gzip 219949
+
+===== atmos-hero =====
+runtime 815413 bytes, gzip 214353, sha256-52p3AUmFVZwvocP...; files placed: 2
+
+390 px, normal: console errors 0
+  frames: draws 573, frames that drew 191, in the last second 60; mounted 1/1, runtime says reduced=false
+  in view: atmos-hero: draws 324, frames in the last second 60
+  atmos-hero: state mounted, canvases 1, text 87 chars, 390x420px, shown true, data {"mfBlock":"atmos-hero","mfAt":"0","mfProps":"{\"fog\":true,\"rays\":true,\"ribbons\":true,\"_files\":{\"model\":\"models/box.glb\"}}","block":"atmos-hero","form":"phone","ready":"true","mfState":"mounted","video":null}
+
+390 px, reduced-motion: console errors 0
+  frames: draws 6, frames that drew 0, in the last second 0; mounted 1/1, runtime says reduced=true
+  in view: atmos-hero: draws 0, frames in the last second 0
+  atmos-hero: state mounted, canvases 1, text 87 chars, 390x420px, shown true, data {"mfBlock":"atmos-hero","mfAt":"0","mfProps":"{\"fog\":true,\"rays\":true,\"ribbons\":true,\"_files\":{\"model\":\"models/box.glb\"}}","block":"atmos-hero","form":"still","ready":"true","mfState":"mounted","video":null}
+
+390 px, no-script: console errors 0
+  atmos-hero: state null, canvases 0, text 87 chars, 390x420px, shown true
+
+1440 px, normal: console errors 0
+  frames: draws 356, frames that drew 89, in the last second 26; mounted 1/1, runtime says reduced=false
+  in view: atmos-hero: draws 196, frames in the last second 27
+  atmos-hero: state mounted, canvases 1, text 87 chars, 1440x420px, shown true, data {"mfBlock":"atmos-hero","mfAt":"0","mfProps":"{\"fog\":true,\"rays\":true,\"ribbons\":true,\"_files\":{\"model\":\"models/box.glb\"}}","block":"atmos-hero","form":"full","ready":"true","mfState":"mounted","video":null}
+
+1440 px, reduced-motion: console errors 0
+  frames: draws 8, frames that drew 0, in the last second 0; mounted 1/1, runtime says reduced=true
+  in view: atmos-hero: draws 0, frames in the last second 0
+  atmos-hero: state mounted, canvases 1, text 87 chars, 1440x420px, shown true, data {"mfBlock":"atmos-hero","mfAt":"0","mfProps":"{\"fog\":true,\"rays\":true,\"ribbons\":true,\"_files\":{\"model\":\"models/box.glb\"}}","block":"atmos-hero","form":"still","ready":"true","mfState":"mounted","video":null}
+
+1440 px, no-script: console errors 0
+  atmos-hero: state null, canvases 0, text 87 chars, 1440x420px, shown true
+
+weight (gzip, every file of the build): 517615 bytes (505 KiB) in 10 files
+  index.html: 971 bytes, gzip 583
+  mf-runtime.js: 815413 bytes, gzip 214353
+
+===== strands-hair =====
+runtime 544466 bytes, gzip 138483, sha256-04ilfTvx/g8V/8J...; files placed: 1
+
+390 px, normal: console errors 0
+  frames: draws 410, frames that drew 205, in the last second 60; mounted 1/1, runtime says reduced=false
+  in view: strands-hair: draws 218, frames in the last second 60
+  strands-hair: state mounted, canvases 1, text 87 chars, 390x420px, shown true, data {"mfBlock":"strands-hair","mfAt":"0","mfProps":"{\"count\":2000,\"points\":8,\"length\":1,\"width\":0.01,\"root\":\"#3a2a20\",\"tip\":\"#c9a27a\",\"seed\":1}","strands":"phone","strandsCount":"800","mfState":"mounted","video":null}
+
+390 px, reduced-motion: console errors 0
+  frames: draws 2, frames that drew 0, in the last second 0; mounted 1/1, runtime says reduced=true
+  in view: strands-hair: draws 0, frames in the last second 0
+  strands-hair: state mounted, canvases 1, text 87 chars, 390x420px, shown true, data {"mfBlock":"strands-hair","mfAt":"0","mfProps":"{\"count\":2000,\"points\":8,\"length\":1,\"width\":0.01,\"root\":\"#3a2a20\",\"tip\":\"#c9a27a\",\"seed\":1}","strands":"still","strandsCount":"800","mfState":"mounted","video":null}
+
+390 px, no-script: console errors 0
+  strands-hair: state null, canvases 0, text 87 chars, 390x420px, shown true
+
+1440 px, normal: console errors 0
+  frames: draws 156, frames that drew 78, in the last second 19; mounted 1/1, runtime says reduced=false
+  in view: strands-hair: draws 74, frames in the last second 20
+  strands-hair: state mounted, canvases 1, text 87 chars, 1440x420px, shown true, data {"mfBlock":"strands-hair","mfAt":"0","mfProps":"{\"count\":2000,\"points\":8,\"length\":1,\"width\":0.01,\"root\":\"#3a2a20\",\"tip\":\"#c9a27a\",\"seed\":1}","strands":"full","strandsCount":"2000","mfState":"mounted","video":null}
+
+1440 px, reduced-motion: console errors 0
+  frames: draws 2, frames that drew 0, in the last second 0; mounted 1/1, runtime says reduced=true
+  in view: strands-hair: draws 0, frames in the last second 0
+  strands-hair: state mounted, canvases 1, text 87 chars, 1440x420px, shown true, data {"mfBlock":"strands-hair","mfAt":"0","mfProps":"{\"count\":2000,\"points\":8,\"length\":1,\"width\":0.01,\"root\":\"#3a2a20\",\"tip\":\"#c9a27a\",\"seed\":1}","strands":"still","strandsCount":"2000","mfState":"mounted","video":null}
+
+1440 px, no-script: console errors 0
+  strands-hair: state null, canvases 0, text 87 chars, 1440x420px, shown true
+
+weight (gzip, every file of the build): 1373006 bytes (1341 KiB) in 9 files
+  index.html: 989 bytes, gzip 602
+  mf-runtime.js: 544466 bytes, gzip 138483
+
+===== hls-film =====
+runtime 598384 bytes, gzip 190166, sha256-ENpmyHCDpqMtLRB...; files placed: 19
+
+390 px, normal: console errors 0
+  frames: draws 0, frames that drew 0, in the last second 0; mounted 1/1, runtime says reduced=false
+  in view: hls-film: draws 0, frames in the last second 0, video 4/playing/3.19s, film playing
+  hls-film: state mounted, canvases 0, text 0 chars, 390x420px, shown true, data {"mfBlock":"hls-film","mfAt":"0","mfProps":"{\"base\":\"media/film/\",\"master\":\"media/film/master.m3u8\",\"poster\":\"media/film/poster.jpg\",\"lang\":\"en\",\"bufferSeconds\":6}","film":"native","mfState":"mounted","hls":"playing","video":"4/playing/3.19s"}
+
+390 px, reduced-motion: console errors 0
+  frames: draws 0, frames that drew 0, in the last second 0; mounted 1/1, runtime says reduced=true
+  in view: hls-film: draws 0, frames in the last second 0, video 0/paused/0.00s
+  hls-film: state mounted, canvases 0, text 9 chars, 390x420px, shown true, data {"mfBlock":"hls-film","mfAt":"0","mfProps":"{\"base\":\"media/film/\",\"master\":\"media/film/master.m3u8\",\"poster\":\"media/film/poster.jpg\",\"lang\":\"en\",\"bufferSeconds\":6}","film":"native","mfState":"mounted","video":"0/paused/0.00s"}
+
+390 px, no-script: console errors 0
+  hls-film: state null, canvases 0, text 0 chars, 390x420px, shown true
+
+1440 px, normal: console errors 0
+  frames: draws 0, frames that drew 0, in the last second 0; mounted 1/1, runtime says reduced=false
+  in view: hls-film: draws 0, frames in the last second 0, video 4/playing/3.24s, film playing
+  hls-film: state mounted, canvases 0, text 0 chars, 1440x810px, shown true, data {"mfBlock":"hls-film","mfAt":"0","mfProps":"{\"base\":\"media/film/\",\"master\":\"media/film/master.m3u8\",\"poster\":\"media/film/poster.jpg\",\"lang\":\"en\",\"bufferSeconds\":6}","film":"native","mfState":"mounted","hls":"playing","video":"4/playing/3.24s"}
+
+1440 px, reduced-motion: console errors 0
+  frames: draws 0, frames that drew 0, in the last second 0; mounted 1/1, runtime says reduced=true
+  in view: hls-film: draws 0, frames in the last second 0, video 0/paused/0.00s
+  hls-film: state mounted, canvases 0, text 9 chars, 1440x810px, shown true, data {"mfBlock":"hls-film","mfAt":"0","mfProps":"{\"base\":\"media/film/\",\"master\":\"media/film/master.m3u8\",\"poster\":\"media/film/poster.jpg\",\"lang\":\"en\",\"bufferSeconds\":6}","film":"native","mfState":"mounted","video":"0/paused/0.00s"}
+
+1440 px, no-script: console errors 0
+  hls-film: state null, canvases 0, text 0 chars, 1440x420px, shown true
+
+weight (gzip, every file of the build): 3617135 bytes (3532 KiB) in 27 files
+  index.html: 1009 bytes, gzip 583
+  mf-runtime.js: 598384 bytes, gzip 190166

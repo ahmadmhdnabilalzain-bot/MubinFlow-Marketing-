@@ -212,3 +212,19 @@ describe("squircle clip", () => {
     expect(pts.every(([x]) => x >= 0 && x <= 40)).toBe(true);
   });
 });
+
+describe("review: exit intent on a touch screen", () => {
+  it("never mounts where the primary input cannot hover", () => {
+    const doc = Object.assign(new FakeDoc(), { defaultView: {
+      matchMedia: () => ({ matches: true }) } });
+    const s = createStore(Object.assign(new FakeDoc(), {
+      location: { protocol: "https:" }, cookie: "" }) as unknown as Document);
+    s.set(decide({}));
+    let shown = 0;
+    const ex = mountExit(doc as unknown as Document, s,
+      { show: () => shown++ });
+    doc.dispatchEvent(out(0));
+    expect(shown).toBe(0);
+    expect(ex.fired()).toBe(false);
+  });
+});

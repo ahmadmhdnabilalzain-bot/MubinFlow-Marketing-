@@ -5,7 +5,7 @@ export {
   type Beat, type RotateOptions, type Rotator,
 } from "./rotate";
 export {
-  boardText, cellsOf, DEFAULT_CHARSET, flapPlan, flapSteps,
+  boardDir, boardText, cellsOf, DEFAULT_CHARSET, flapPlan, flapSteps,
   mountFlapBoard, settleTime,
   type ColumnPlan, type FlapBoard, type FlapOptions,
 } from "./flap";

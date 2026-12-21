@@ -6,7 +6,7 @@ const CSS = `
 .mf-rot>*{grid-area:1/1}
 .mf-rot-size{visibility:hidden;pointer-events:none}
 .mf-rot-face{backface-visibility:hidden;transform-origin:50% 50%}
-.mf-flap{display:inline-flex;gap:.1em;direction:inherit}
+.mf-flap{display:inline-flex;gap:.1em}
 .mf-cell{position:relative;display:inline-block;width:.72em;
 height:1.2em;font-variant-numeric:tabular-nums;perspective:.9em}
 .mf-cell[data-wide]{width:var(--mf-wide,4.6em)}

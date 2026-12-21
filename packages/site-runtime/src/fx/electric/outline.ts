@@ -6,6 +6,7 @@ import type { Pt } from "./bolt";
 // Even samples along a closed polygon, about `step` apart.
 export function resample(poly: readonly Pt[], step: number): Pt[] {
   const n = poly.length;
+  if (n < 2) return [];   // nothing to trace
   const lens = poly.map((p, i) => {
     const q = poly[(i + 1) % n]!;
     return Math.hypot(q.x - p.x, q.y - p.y);

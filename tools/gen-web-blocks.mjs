@@ -9,6 +9,7 @@ import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { buildJson, buildPages } from './lib/web-blocks-gen.mjs';
+import { segmentText } from './lib/web-pool-summary.mjs';
 
 const DIR = 'skills/web-blocks';
 const JSON_FILE = 'org/web-blocks.json';
@@ -47,6 +48,10 @@ if (import.meta.url === `file://${process.argv[1]}`) {
   for (const [name, text] of Object.entries(buildPages(blocks))) {
     files[path.join(DIR, name)] = text;
   }
+  // the website pool's block segment, from the catalogue just built
+  const cat = new Map(JSON.parse(files[JSON_FILE]).blocks.map((b) =>
+    [b.id, b]));
+  files[path.join(DIR, 'placeable.md')] = segmentText(cat);
   const stale = [];
   for (const [file, text] of Object.entries(files)) {
     const have = fs.existsSync(file) ? fs.readFileSync(file, 'utf8') : null;

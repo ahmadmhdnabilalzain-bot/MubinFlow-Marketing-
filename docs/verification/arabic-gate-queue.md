@@ -1462,7 +1462,7 @@ then add the group to `org/client-arabic/gated.json`.
   EN: Your logo and your website share one idea. Choose the concept you like:
   it is used for both.
   AR: شعاركم وموقعكم يشتركان في فكرة واحدة. اختاروا المفهوم الذي يعجبكم:
-  سنعتمده للاثنين.
+  سنعتمده للإثنين.
 - `combo.fixed`
   EN: Your concept is set: {headline}. Your logo and your website both follow
   it.
@@ -1521,7 +1521,7 @@ then add the group to `org/client-arabic/gated.json`.
   into the files that search engines read. Please add it on your order page
   and we will hand the site over straight after.
   AR: موقعك الإلكتروني جاهز. قبل أن نسلّمه نحتاج إلى عنوانه على الإنترنت (اسم
-  النطاق)، مثل اسمك.ae، لأنه يُكتب في الملفات التي تقرؤها محركات البحث. يُرجى
+  النطاق)، مثل اسمك.ae، لأنه يُكتب في الملفات التي تقرأها محركات البحث. يُرجى
   إضافته في صفحة طلبك وسنسلّم الموقع بعد ذلك مباشرة.
 - `handover.originInvalid`
   EN: The address "{domain}" does not look like a domain name (for example
@@ -3513,7 +3513,7 @@ Large site sets are gated per site, not per string.
     (none) | رأس الخيمة
     (none) | الفجيرة
 
-### site effect words (24 strings in 5 files)
+### site effect words (21 strings in 3 files)
 
 - `packages/site-runtime/src/fx/globe/uae-map.ts`: 1 strings
     Map of the UAE with pins and arcs between its emirates | خريطة الإمارات مع
@@ -3529,11 +3529,6 @@ Large site sets are gated per site, not per string.
     Drag, use the arrow keys, or type a number | متوقف
     Drag, use the arrow keys, or type a number | اسحب أو استخدم مفاتيح الأسهم
     أو اكتب رقماً
-- `packages/site-runtime/src/fx/micro-tactile/scrub.ts`: 2 strings
-    (none) | ٠١٢٣٤٥٦٧٨٩
-    (none) | ۰۱۲۳۴۵۶۷۸۹
-- `packages/site-runtime/src/fx/webcam-grid/page-entry.ts`: 1 strings
-    (none) | شبكة الكاميرا
 - `packages/site-runtime/src/fx/webcam-grid/texts.ts`: 12 strings
     No camera is available. Showing a sample picture. | تشغيل الكاميرا
     No camera is available. Showing a sample picture. | إيقاف الكاميرا

@@ -34,14 +34,23 @@
       }
     };
   }
+  var BUTTON_ATTRS = ["tabindex", "role", "aria-pressed", "aria-label"];
   function asButton(el, label) {
+    const before = BUTTON_ATTRS.map((a) => [a, el.getAttribute(a)]);
     el.setAttribute("tabindex", "0");
     el.setAttribute("role", "button");
     el.setAttribute("aria-pressed", "false");
     if (label) el.setAttribute("aria-label", label);
+    return () => {
+      for (const [a, v] of before) {
+        if (v === null) el.removeAttribute(a);
+        else el.setAttribute(a, v);
+      }
+    };
   }
   function keyHandler(on, off) {
     return (e) => {
+      if (e.target !== e.currentTarget) return;
       if (e.key === "Enter" || e.key === " ") {
         e.preventDefault();
         on();
@@ -119,8 +128,15 @@
     const front = el.querySelector("[data-face=front]");
     const back = el.querySelector("[data-face=back]");
     if (!front || !back) throw new Error("flip: needs data-face front and back");
+    const saved = [front, back].map((n) => ({
+      n,
+      css: n.style.cssText,
+      hidden: n.getAttribute("aria-hidden"),
+      inert: n.hasAttribute("inert")
+    }));
+    const perspective = el.style.perspective;
     const inner = buildInner(el, front, back, env2, rtl, o);
-    asButton(el, o.label);
+    const unbutton = asButton(el, o.label);
     let face = o.start ?? "front";
     const show = (f) => {
       face = f;
@@ -146,8 +162,16 @@
       toggle,
       dispose() {
         off();
-        el.style.perspective = "";
         inner.replaceWith(front, back);
+        for (const s of saved) {
+          s.n.style.cssText = s.css;
+          if (s.hidden === null) s.n.removeAttribute("aria-hidden");
+          else s.n.setAttribute("aria-hidden", s.hidden);
+          s.n.toggleAttribute("inert", s.inert);
+        }
+        el.style.perspective = perspective;
+        unbutton();
+        delete el.dataset.face;
       }
     };
   }
@@ -210,7 +234,7 @@
   var PEEL_MAX = 180;
   var SNAP_BELOW = 2;
   var foldOf = (dist, s) => clamp(dist, 0, s.w / 2);
-  var peelAngle = (fold, s) => PEEL_MAX * clamp(fold / (s.w / 2), 0, 1);
+  var peelAngle = (fold, s) => s.w > 0 ? PEEL_MAX * clamp(fold / (s.w / 2), 0, 1) : 0;
   function distFromStart(x, left, w, rtl) {
     return rtl ? left + w - x : x - left;
   }
@@ -247,7 +271,7 @@
     const flap = makeLayer(FLAP_CSS, "peelFlap");
     ensurePositioned(el);
     el.appendChild(flap);
-    asButton(el);
+    const unbutton = asButton(el);
     let fold = 0, goal = 0;
     const draw = () => {
       const sh = peelShapes(fold, size(), rtl);
@@ -299,6 +323,8 @@
         off();
         flap.remove();
         el.style.clipPath = "";
+        unbutton();
+        delete el.dataset.peelAngle;
       }
     };
   }
@@ -337,7 +363,7 @@
     const rnd = seeded(seed);
     return Array.from({ length: steps + 1 }, (_, i) => i === 0 ? 0 : (rnd() * 2 - 1) * amp);
   }
-  var tearProgress = (dy, h) => clamp(dy / h, 0, 1);
+  var tearProgress = (dy, h) => h > 0 ? clamp(dy / h, 0, 1) : 0;
   var tearRest = (p) => p >= TEAR_FINISH ? 1 : 0;
   function tearShapes(s, perf, p, edge, rtl) {
     const yEnd = clamp(p, 0, 1) * s.h;
@@ -388,7 +414,7 @@
     if (!host) throw new Error("tear: the ticket needs a parent element");
     ensurePositioned(host);
     host.insertBefore(layer, el.nextSibling);
-    asButton(el);
+    const unbutton = asButton(el);
     let p = 0, goal = 0;
     const draw = () => {
       const s = size(), sh = tearShapes(s, perfAt(), p, edge, rtl);
@@ -447,6 +473,8 @@
         offStub();
         layer.remove();
         el.style.clipPath = "";
+        unbutton();
+        delete el.dataset.tear;
       }
     };
   }

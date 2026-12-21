@@ -56,9 +56,18 @@ function overlay(row: HTMLElement, mode: FlowMode, repeat: number) {
   return over;
 }
 
+// One pending hide per overlay: a pointer that comes straight back
+// must cancel it, or the highlight vanishes under the pointer.
+const hides = new WeakMap<HTMLElement, ReturnType<typeof setTimeout>>();
+function cancelHide(over: HTMLElement): void {
+  clearTimeout(hides.get(over));
+  hides.delete(over);
+}
+
 function slide(over: HTMLElement, mode: FlowMode, from: number, to: number,
   show: boolean): void {
   const moves = mode === "flow";
+  cancelHide(over);
   over.style.transition = "none";
   if (show && moves) {
     over.style.transform = `translateY(${from}%)`;
@@ -71,7 +80,7 @@ function slide(over: HTMLElement, mode: FlowMode, from: number, to: number,
   over.style.visibility = show || moves ? "visible" : "hidden";
   if (!show) {
     const hide = () => { over.style.visibility = "hidden"; };
-    if (moves) setTimeout(hide, 400); else hide();
+    if (moves) hides.set(over, setTimeout(hide, 400)); else hide();
   }
 }
 
@@ -109,7 +118,7 @@ export function mountFlowing(root: HTMLElement, env: Env,
     mode,
     dispose() {
       off.forEach((f) => f());
-      parts.forEach((p) => p.remove());
+      parts.forEach((p) => { cancelHide(p); p.remove(); });
       rows.forEach((r) => {
         r.classList.remove("nf-flow-row");
         r.removeAttribute("data-flow-edge");

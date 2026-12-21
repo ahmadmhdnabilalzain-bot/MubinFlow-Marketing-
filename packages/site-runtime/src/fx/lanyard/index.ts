@@ -7,9 +7,10 @@ import type { Env } from "../../capabilities";
 import { badgeFace, badgeTransform, fitView, ropePath, stillImage,
   type BadgeText, type View } from "./badge";
 import { wireBadge } from "./wire";
-import { createRig, DEFAULT_RIG, engineReady, STEP, type Rig,
-  type RigOptions } from "./rig";
+import { DEFAULT_RIG, STEP, type Rig, type RigOptions }
+  from "./rig-config";
 
+// The engine (a WebAssembly build) loads only for the live form.
 export * from "./rig";
 export * from "./badge";
 
@@ -35,7 +36,7 @@ export function planLanyard(env: Env, want: LanyardWant,
 }
 
 export interface Mounted { form: LanyardForm; destroy: () => void;
-  rig?: Rig }
+  rig?: Rig; reason?: string }
 
 const NS = "http://www.w3.org/2000/svg";
 
@@ -70,12 +71,18 @@ export async function mountLanyard(host: HTMLElement, want: LanyardWant,
   const plan = planLanyard(env, want);
   const w = host.clientWidth || 600, h = host.clientHeight || 700;
   host.style.position ||= "relative";
-  if (plan.form === "still") {
+  const still = (reason: string): Mounted => {
     host.innerHTML = stillImage(want.text, w, h, plan.rig.length,
       plan.rig.badgeHalf);
-    return { form: "still", destroy: () => { host.innerHTML = ""; } };
-  }
-  await engineReady();
+    return { form: "still", reason, destroy: () => { host.innerHTML = ""; } };
+  };
+  if (plan.form === "still") return still(plan.reason);
+  let engine: typeof import("./rig");
+  try {
+    engine = await import("./rig");
+    await engine.engineReady();
+  } catch { return still("engine failed"); }
+  const { createRig } = engine;
   const view = fitView(w, h, plan.rig.length, plan.rig.badgeHalf);
   const rig = createRig({ ...plan.rig, bounds: w / 2 / view.scale });
   const dom = liveDom(host, want, view, plan.rig);

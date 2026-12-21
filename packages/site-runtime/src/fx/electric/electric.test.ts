@@ -99,3 +99,60 @@ describe("live tier", () => {
     e.stop();
   });
 });
+
+describe("unusual input (review: capc-gl)", () => {
+  it("an empty or one-point outline draws nothing, no throw", () => {
+    for (const shape of [[], [{ x: 4, y: 4 }]]) {
+      const { ctx } = fakeCtx(); const k = clock();
+      const e = createElectric(ctx, box, { kind: "outline", shape },
+        { reducedMotion: false, saveData: false }, k.deps);
+      expect(() => { for (let i = 0; i < 5; i++) k.tick(16); }).not.toThrow();
+      e.stop();
+    }
+  });
+  it("a zero-size box paints only finite numbers", () => {
+    const seen: number[] = [];
+    const { ctx } = fakeCtx();
+    (ctx as unknown as { lineTo: (x: number, y: number) => void }).lineTo =
+      (x, y) => { seen.push(x, y); };
+    (ctx as unknown as { moveTo: (x: number, y: number) => void }).moveTo =
+      (x, y) => { seen.push(x, y); };
+    const k = clock();
+    createElectric(ctx, { width: 0, height: 0 }, { kind: "border" },
+      { reducedMotion: false, saveData: false }, k.deps);
+    k.tick(16);
+    expect(seen.every(Number.isFinite)).toBe(true);
+  });
+});
+
+describe("pausing", () => {
+  it("pause stops the frame loop, resume starts it and stop wins", () => {
+    const { ctx } = fakeCtx(); const k = clock();
+    const e = createElectric(ctx, box, { kind: "border", seed: 3 },
+      { reducedMotion: false, saveData: false }, k.deps);
+    k.tick(16);
+    e.pause();
+    expect(k.scheduled()).toBe(false);
+    const n = e.frames;
+    k.tick(16);
+    expect(e.frames).toBe(n);
+    e.resume();
+    expect(k.scheduled()).toBe(true);
+    e.resume();                       // twice is still one loop
+    k.tick(16);
+    expect(e.frames).toBe(n + 1);
+    e.stop(); e.resume();
+    expect(k.scheduled()).toBe(false);
+  });
+  it("a paused bolt takes no strikes, and the still tier ignores pause", () => {
+    const { ctx } = fakeCtx(); const k = clock();
+    const e = createElectric(ctx, box, { kind: "bolt", seed: 1 },
+      { reducedMotion: false, saveData: false }, k.deps);
+    e.pause();
+    expect(e.strike()).toBe(false);
+    const s = createElectric(fakeCtx().ctx, box, { kind: "bolt" },
+      { reducedMotion: true, saveData: false }, k.deps);
+    s.pause(); s.resume();
+    expect(s.frames).toBe(1);
+  });
+});
