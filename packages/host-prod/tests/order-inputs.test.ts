@@ -7,7 +7,9 @@ import os from "node:os";
 import path from "node:path";
 import { describe, expect, it } from "vitest";
 import { loadFixture } from "../../contract/tests/marketing-fixture";
-import { briefOnOrder, keepSignedIntake } from "../src/order-inputs";
+import {
+  briefOnOrder, keepSignedIntake, namesOnOrder,
+} from "../src/order-inputs";
 // @ts-expect-error plain module of the flow's tools
 import { slotTable } from "../../../tools/lib/concept-slots.mjs";
 // @ts-expect-error plain module of the flow's tools
@@ -112,5 +114,16 @@ describe("an opened order keeps its signed records", () => {
     const { file } = order();
     await briefOnOrder(h, CLIENT, JOB, file);
     expect(read(file).records).toEqual([]);
+  });
+
+  it("names the order as the client wrote their business", async () => {
+    const h = await held();
+    await h.ports.store.create(CLIENT, "signup-account", { client: CLIENT,
+      business: "Demo Software", email: "noor@demo-software.example",
+      mobile: "+971500000001", createdAt: h.time.iso() } as never);
+    const { file } = order();
+    await namesOnOrder(h, CLIENT, file);
+    expect(read(file).names).toEqual({ en: "Demo Software",
+      ar: "Demo Software" });
   });
 });

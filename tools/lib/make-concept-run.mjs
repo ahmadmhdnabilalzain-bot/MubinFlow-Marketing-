@@ -309,18 +309,23 @@ async function loop(w, order, life, base, deps, c) {
 const judgeCost = (file) => (fs.existsSync(file)
   ? JSON.parse(fs.readFileSync(file, 'utf8')).costUsd ?? 0 : 0);
 
+/** When the first run started (k = 0) or the last ended (k = -1); now,
+ * when a resumed make had no run of its own. */
+export function runTime(runs, k) {
+  const run = runs.at(k)?.run;
+  const at = k === 0 ? run?.startedAt : run?.endedAt;
+  return uae(at ? Date.parse(at) : Date.now());
+}
+
 /** The record of the made concept, awaiting the director's sign-off. */
 function recordOf(order, runs, c, cost) {
-  const at = (k) => {
-    const t = runs.at(k)?.run?.[k === 0 ? 'startedAt' : 'endedAt'];
-    return uae(t ? Date.parse(t) : Date.now());
-  };
   return { artifact: ART, role: 'creative-director', kind: 'make',
     model: runs.at(-1)?.model ?? 'unknown',
     round: Math.max(1, runs.length),
     files: [rel(c.docFile)], findings: 0, points: [],
     returns: runs.filter((r) => r.kind === 'submit').length,
-    decidedBy: null, done: true, started: at(0), finished: at(-1),
+    decidedBy: null, done: true, started: runTime(runs, 0),
+    finished: runTime(runs, -1),
     costUsd: cost, orderFileVersion: order.orderVersion ?? 1,
     reviewFile: rel(c.reviews.at(-1).abs),
     reviewFiles: c.reviews.map((x) => rel(x.abs)) };

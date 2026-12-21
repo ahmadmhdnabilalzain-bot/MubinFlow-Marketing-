@@ -3,7 +3,9 @@
 # read-back. Then start the worker: `npx tsx .../worker.ts`.
 set -eu
 cd "$(dirname "$0")/../../.."
-H=lab/w-cards-app/harness
+H=lab/w-cards-app/tests
+pkill -9 -f "tests/worker.ts" || true
+sleep 1
 psql -h 127.0.0.1 -p 5439 -U postgres -qc "drop database if exists cards" \
   -c "create database cards"
 npx tsx "$H/seed.ts" > /var/tmp/seed.out 2>&1

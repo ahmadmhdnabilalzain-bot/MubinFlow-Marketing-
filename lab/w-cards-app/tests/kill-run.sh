@@ -3,15 +3,15 @@
 # then started again; it stops at the client's turn, the pick.
 set -eu
 cd "$(dirname "$0")/../../.."
-H=lab/w-cards-app/harness
+H=lab/w-cards-app/tests
 R="${PROOF_RUN:-/var/tmp/cards-proof}"
 db() { psql -h 127.0.0.1 -p 5439 -U postgres -d cards -tAc "$1"; }
 (npx tsx "$H/worker.ts" >"$R/worker-1.log" 2>&1 &)
 for _ in $(seq 90); do
   sleep 1
-  [ "$(grep -c 'done image' "$R/calls.log" 2>/dev/null)" -ge 2 ] && break
+  [ -f "$R/calls.log" ] && [ "$(grep -c "done image" "$R/calls.log")" -ge 2 ] && break
 done
-pkill -9 -f "harness/worker.ts"
+pkill -9 -f "tests/worker.ts"
 date -u +"KILLED %FT%TZ" | tee "$R/killed.txt"
 cp "$R/calls.log" "$R/calls-at-kill.log"
 sleep 3

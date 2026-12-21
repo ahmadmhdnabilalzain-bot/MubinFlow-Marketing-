@@ -3,7 +3,7 @@ import { tmpdir } from "node:os";
 import path from "node:path";
 import { describe, expect, it } from "vitest";
 import { marketingOk } from "@payroll/marketing/marketing";
-import { withJobCap } from "../src/job-usage";
+import { ensureJobFolder, withJobCap } from "../src/job-usage";
 
 const JOB = "C-0001-J001";
 const store = (orders: object[]) => ({
@@ -49,5 +49,16 @@ describe("the cap of a job reaches its folder before a step runs", () => {
     await withJobCap(runner as never, store([{ id: "o1" }]), root)
       .run("c", ask(JOB));
     expect(existsSync(path.join(root, "clients"))).toBe(false);
+  });
+});
+
+describe("a job has its folder before a card step runs", () => {
+  it("makes the folder even when the order holds no cap", async () => {
+    const root = mkdtempSync(path.join(tmpdir(), "jobs-"));
+    const r = await ensureJobFolder(store([{ id: "o1" }]), root, "c", JOB);
+    expect(r.ok).toBe(true);
+    const at = path.join(root, "clients/C-0001/jobs", `${JOB}-website`);
+    expect(existsSync(path.join(at, "order-file"))).toBe(true);
+    expect(existsSync(path.join(at, "order-file/cap.json"))).toBe(false);
   });
 });
