@@ -4371,3 +4371,22 @@ The owner's words are in
   with a warning when passed, and a firm value is set later from the
   measured averages. Quality gates and owner rules on client work are
   not size ceilings and stay as they are.
+- **4yj** (2026-12-21) Owner, on rivals: "a rival is a company that
+  does a similar service ... for us, rivals are the top biggest
+  companies, let's say worldwide, that will do a similar service. So
+  even if we are ... comparing a very small jewelry shop, yet for
+  website, we will consider the standard of the biggest jewelry
+  brand. ... a small law firm in Dubai ... his rival will be the
+  biggest legal firms in the world ... the big guys will always do the
+  right thing ... they are international, we're in UAE, that doesn't
+  make a difference in terms of the layout, the menus, their website
+  setup, their standards. And maybe some of those rivals, they have a
+  trash website and it's very basic. And we ignore that as a rival."
+  Rule, every client: the rival study takes the biggest companies
+  worldwide in the client's own kind of service, whatever the client's
+  size, and learns their website standard (layout, menus, page set-up,
+  how the offer is presented); a rival whose site is weak or basic is
+  dropped. Rivals are study material, never copied or named on the
+  client's site. For mubinflow.ae this replaces the rival set of
+  Amendment 12 (Odoo, Zoho out): the global business-software,
+  marketing-software and broker-software leaders.

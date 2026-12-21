@@ -733,5 +733,14 @@
    "packages/runner/tests/tool-subsets.test.ts"
   ],
   "why": "tool-byte ceiling becomes a monitor (W-CONVERGE-APPLY)"
+ },
+ {
+  "id": "4yj",
+  "class": "rule",
+  "grade": "partial",
+  "evidence": [
+   "tools/lib/concept-sheet.mjs"
+  ],
+  "why": "rivals in the card sheet from order data (W-CARDS-1); rival scan rule for every client pending"
  }
 ]

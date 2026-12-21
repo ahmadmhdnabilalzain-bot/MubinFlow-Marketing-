@@ -1452,5 +1452,19 @@
   ],
   "due": "2026-12-23",
   "added": "2026-12-21"
+ },
+ {
+  "id": "4yj",
+  "grade": "partial",
+  "unit": "W-CARDS-1",
+  "plan": [
+   "sheet rivals read from order data; global leaders; weak sites dropped",
+   "intake rival scan follows the same rule for every client"
+  ],
+  "files": [
+   "tools/lib/concept-sheet.mjs"
+  ],
+  "due": "2026-12-23",
+  "added": "2026-12-21"
  }
 ]

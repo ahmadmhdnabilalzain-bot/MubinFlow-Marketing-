@@ -1896,3 +1896,6 @@ LEDGER.md (`node tools/pool.mjs read LEDGER.md`).
   warning when passed, and a firm value is set later from the measured averages.
   Quality gates and owner rules on client work are not size ceilings and stay as
   they are.
+- 4yj: "a rival is a company that does a similar service ... for us, rivals are
+  the top biggest companies, let's say worldwide, that will do a similar
+  service. So even if we are ...
