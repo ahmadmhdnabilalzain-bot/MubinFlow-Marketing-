@@ -86,6 +86,55 @@ export function pickMachine(
   return { artboard: ab, machine: sm };
 }
 
+export interface RivePlay {
+  artboard: RiveArtboard;
+  /** The state machine to play, or null when an animation plays. */
+  machine: RiveMachine | null;
+  /** The timeline animation to play, or null for a state machine. */
+  animation: string | null;
+}
+
+function pickArtboard(c: RiveContents, artboard?: string): RiveArtboard {
+  if (!c.artboards.length) {
+    throw new RiveInputError('The file has no artboard.');
+  }
+  const ab = artboard === undefined ? c.artboards[0]
+    : c.artboards.find((a) => a.name === artboard);
+  if (ab) return ab;
+  throw new RiveInputError(`The file has no artboard named "${artboard}". `
+    + `Its artboards are: ${c.artboards.map((a) => a.name).join(', ')}.`);
+}
+
+/** What to play: a named state machine, a named timeline animation,
+ * or with neither named the artboard's first state machine, and when
+ * it has none its first animation. Refusals say what the file has. */
+export function pickPlay(
+  c: RiveContents, artboard?: string, machine?: string, animation?: string,
+): RivePlay {
+  const ab = pickArtboard(c, artboard);
+  if (machine !== undefined && animation !== undefined) {
+    throw new RiveInputError('Ask for either a state machine or an '
+      + 'animation, not both.');
+  }
+  if (animation !== undefined) {
+    if (ab.animations.includes(animation)) {
+      return { artboard: ab, machine: null, animation };
+    }
+    throw new RiveInputError(`Artboard "${ab.name}" has no animation named `
+      + `"${animation}". Its animations are: `
+      + `${ab.animations.join(', ') || 'none'}.`);
+  }
+  if (machine !== undefined || ab.machines.length) {
+    return { artboard: ab, machine: pickMachine(c, ab.name, machine).machine,
+      animation: null };
+  }
+  if (!ab.animations.length) {
+    throw new RiveInputError(`Artboard "${ab.name}" has no state machine `
+      + 'and no animation to play.');
+  }
+  return { artboard: ab, machine: null, animation: ab.animations[0] ?? null };
+}
+
 function unknownInput(m: RiveMachine, name: string): RiveInputError {
   const low = name.toLowerCase();
   const close = m.inputs.find((i) => i.name.toLowerCase() === low);

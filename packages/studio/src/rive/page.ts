@@ -39,27 +39,36 @@ export const OPEN_SCRIPT = `(async function (a) {
   });
 })`;
 
-/** Plays the chosen machine, sets the inputs, then steps and reads. */
-export const PLAY_SCRIPT = `(async function (a) {
+/** Loads the artboard with a state machine or a timeline animation
+ * and sets the inputs. It writes nothing: frames are read in batches. */
+export const SETUP_SCRIPT = `(async function (a) {
   var R = window.rive;
   window.__r.cleanup();
   var cv = document.getElementById('c');
+  var o = { buffer: window.__bin, canvas: cv, artboard: a.artboard,
+    autoplay: true };
+  if (a.machine) o.stateMachines = [a.machine];
+  else o.animations = [a.animation];
   var r = await new Promise(function (res, rej) {
-    var x = new R.Rive({ buffer: window.__bin, canvas: cv,
-      artboard: a.artboard, stateMachines: [a.machine], autoplay: true,
+    var x = new R.Rive(Object.assign(o, {
       onLoad: function () { res(x); },
-      onLoadError: function (e) { rej(new Error(String(e))); } });
+      onLoadError: function (e) { rej(new Error(String(e))); } }));
   });
-  var ins = r.stateMachineInputs(a.machine) || [];
+  var ins = a.machine ? r.stateMachineInputs(a.machine) || [] : [];
   a.inputs.forEach(function (s) {
     var i = ins.find(function (n) { return n.name === s.name; });
     if (s.kind === 'trigger') i.fire(); else i.value = s.value;
   });
-  var ctx = cv.getContext('2d');
-  var out = [];
-  for (var f = 0; f < a.frames; f++) {
-    window.__tick(f * 1000 / a.fps);
-    var px = ctx.getImageData(0, 0, cv.width, cv.height).data;
+  window.__play = { cv: cv, ctx: cv.getContext('2d'), fps: a.fps, next: 0 };
+})`;
+
+/** Steps the clock and reads the next `count` frames, one PNG each. */
+export const BATCH_SCRIPT = `(function (a) {
+  var P = window.__play, cv = P.cv, out = [];
+  for (var k = 0; k < a.count; k++) {
+    window.__tick(P.next * 1000 / P.fps);
+    P.next++;
+    var px = P.ctx.getImageData(0, 0, cv.width, cv.height).data;
     var seen = 0;
     for (var p = 3; p < px.length; p += 4) if (px[p] > 0) seen++;
     out.push({ png: cv.toDataURL('image/png').split(',')[1], seen: seen });

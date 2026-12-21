@@ -1,7 +1,8 @@
 // Two faults of the paid council run of order mubinflow-ae-site: its
 // seats' calls never reached the order's usage log (LEDGER 4la), and
 // its Opus draft was stopped by a limit that did not fit the work.
-import { mkdirSync, mkdtempSync, readFileSync } from "node:fs";
+import { existsSync, mkdirSync, mkdtempSync, readdirSync, readFileSync }
+  from "node:fs";
 import { tmpdir } from "node:os";
 import path from "node:path";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
@@ -31,6 +32,12 @@ vi.mock("@anthropic-ai/claude-agent-sdk", () => ({
 
 const JOB = "INT-meter-test";
 let jobs: string, saved: Record<string, string | undefined>;
+// the repository's own spend ledger: a test run must leave it alone
+const REPO_SPEND = path.join(ROOT, "spend");
+const ledger = () => existsSync(REPO_SPEND) ? readdirSync(REPO_SPEND)
+  .sort().map((n) => `${n}:${readFileSync(path.join(REPO_SPEND, n),
+    "utf8")}`).join("\n") : "";
+let ledgerBefore = "";
 const lines = () => readFileSync(path.join(jobs, "internal", JOB,
   "usage.jsonl"), "utf8").trim().split("\n").map((l) => JSON.parse(l));
 const ask = (phase: string) => ({ phase, system: "s",
@@ -40,17 +47,23 @@ const ask = (phase: string) => ({ phase, system: "s",
 beforeEach(() => {
   jobs = mkdtempSync(path.join(tmpdir(), "council-jobs-"));
   mkdirSync(path.join(jobs, "internal", JOB), { recursive: true });
-  saved = { r: process.env["MF_JOBS_ROOT"], j: process.env["MF_USAGE_JOB"] };
+  saved = { r: process.env["MF_JOBS_ROOT"], j: process.env["MF_USAGE_JOB"],
+    s: process.env["MF_SPEND_ROOT"] };
   process.env["MF_JOBS_ROOT"] = jobs;
+  process.env["MF_SPEND_ROOT"] = path.join(jobs, "spend");
+  ledgerBefore = ledger();
   delete process.env["MF_USAGE_JOB"];
   seen.length = 0; hangs = false;
 });
 afterEach(() => {
   vi.useRealTimers();
   for (const [k, v] of [["MF_JOBS_ROOT", saved["r"]],
-    ["MF_USAGE_JOB", saved["j"]]] as const) {
+    ["MF_USAGE_JOB", saved["j"]],
+    ["MF_SPEND_ROOT", saved["s"]]] as const) {
     if (v === undefined) delete process.env[k]; else process.env[k] = v;
   }
+  expect(ledger(), "the repository's spend ledger was touched")
+    .toBe(ledgerBefore);
 });
 
 describe("METERING: every council call is in the order's usage log", () => {

@@ -33,12 +33,30 @@ function labelBox(pr: Props, ctx: Ctx, k: number) {
   return { w, h: px * lh + pad, pad };
 }
 
-function render(pr: Props, ctx: Ctx): StudioNode[] {
-  const read = readPin(pr.track);
+/** The text size at which the label fits the safe zone: the size
+ * asked for, or smaller when the label is wider or taller than the
+ * zone. */
+function fitSize(pr: Props, ctx: Ctx, k: number): number {
+  const s = ctx.safe;
+  const room = [ctx.canvas.width - s.left - s.right,
+    ctx.canvas.height - s.top - s.bottom];
+  let size = pr.size;
+  for (let i = 0; i < 3; i += 1) {
+    const b = labelBox({ ...pr, size }, ctx, k);
+    const f = Math.min(1, room[0]! / b.w, room[1]! / (b.h * INK_SLACK));
+    if (f >= 1) break;
+    size *= f;
+  }
+  return size;
+}
+
+function render(pr0: Props, ctx: Ctx): StudioNode[] {
+  const read = readPin(pr0.track);
   if ('fault' in read) return [];
-  const at = pointAt(read.pin, pr.trackFrom, ctx.frame);
+  const at = pointAt(read.pin, pr0.trackFrom, ctx.frame);
   if (!at) return [];
   const k = ctx.canvas.width / 1080;
+  const pr = { ...pr0, size: fitSize(pr0, ctx, k) };
   const [x, y] = toCanvas(read.pin, at, ctx.canvas.width);
   const b = labelBox(pr, ctx, k);
   const s = ctx.safe;
@@ -87,7 +105,8 @@ export const trackPin = defineComponent<Props>({
       + 'wide.', { def: 0, min: -1080, max: 1080 }),
     p.num('dy', 'Label centre below the tracked point, px at 1080 wide '
       + '(negative is above).', { def: -90, min: -1920, max: 1920 }),
-    p.num('size', 'Text size in px at 1080 wide.',
+    p.num('size', 'Text size in px at 1080 wide; a label wider than the '
+      + 'safe zone is shrunk to fit it.',
       { def: 44, min: 20, max: 160 }),
     p.color('color', 'Text and dot colour.', { def: '#ffffff' }),
     p.bool('dot', 'Draw a dot on the tracked point.', { def: true }),
