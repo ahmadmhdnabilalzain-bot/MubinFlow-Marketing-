@@ -51,6 +51,9 @@ re-run its checks, merge, accept (org/acceptance/<branch>.json).
 1. W-OWN-SITE-3, branch `claude/w-own-site-3`, report
    docs/verification/w-own-site-3.txt. The mubinflow.ae site (our own
    website, order jobs/mubinflow-ae-site, judgeBy owner).
+   - Spend cap lifted at 16:25Z (commit 3f1e68f54 on its branch,
+     order spend cap "none", owner 4xx). Check that it is still "none"
+     after the worker's next push.
    - Built today: whole-brief coverage gate (4xs,
      tools/lib/brief-coverage.mjs, concept-whole-offer.mjs), fresh-eyes
      sector check and sector study (4xt, tools/lib/fresh-eyes.mjs;
