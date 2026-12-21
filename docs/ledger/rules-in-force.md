@@ -1850,3 +1850,6 @@ LEDGER.md (`node tools/pool.mjs read LEDGER.md`).
   retrying: a gate fault sends back only the faulty sentence or field for
   repair, and a refused run keeps every part that passed and reruns only the
   failed part. A blind rerun of a whole step is refused.
+- 4xy: "let's wrap up the work here. I want to switch to my other account, save
+  a checkpoint here, do a proper handover, full one, make sure even the chat is
+  included in the repo somewhere so that the...

@@ -634,5 +634,14 @@
    "tools/lib/visual-flow-council.mjs"
   ],
   "why": "repair in place and resume per part (W-OWN-SITE-3)"
+ },
+ {
+  "id": "4xy",
+  "class": "fact",
+  "grade": "enforced",
+  "evidence": [
+   "tools/ledger-map.test.mjs"
+  ],
+  "why": "handover and chat record filed"
  }
 ]
