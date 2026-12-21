@@ -261,7 +261,13 @@
    "packages/host-file/tests/large-media.test.ts",
    "packages/host-pg/tests/object-stream.test.ts",
    "packages/marketing/tests/marketing/contracts/small.ts",
-   "apps/web/tests/large-upload.test.ts"
+   "apps/web/tests/large-upload.test.ts",
+   "apps/web/tests/film-upload.test.tsx",
+   "apps/web/tests/file-range.test.ts",
+   "packages/connect-zernio/tests/media.test.ts",
+   "packages/connect-tiktok/tests/large-film.test.ts",
+   "packages/connect-youtube/tests/large-film.test.ts",
+   "packages/connect-meta/tests/large-film.test.ts"
   ],
   "fix": "None needed",
   "why": "client film of 500 MB and more is stored and delivered by streams"
@@ -339,5 +345,14 @@
    "tools/retrieval.test.mjs"
   ],
   "why": "W-RETRIEVAL round 3 adds embeddings and the 85 per cent floor"
+ },
+ {
+  "id": "4wu",
+  "class": "rule",
+  "grade": "partial",
+  "evidence": [
+   "tools/rules-4up.test.mjs"
+  ],
+  "why": "W-CRAFT slices cite craft in step plans with a test each"
  }
 ]

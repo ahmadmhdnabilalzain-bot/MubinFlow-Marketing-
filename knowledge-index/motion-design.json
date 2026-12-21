@@ -2,18 +2,18 @@
  {"dir":"","files":[
   {"file":
    "SKILL.md",
-   "hash":"730e22331f",
+   "hash":"a336b3587b",
    "tags":[
    "read","motion","catalogue","piece","ideas","renders","code","first"
   ],"sections":[
    [18,1,"Motion design"],
    [20,2,"What this pack is for"],
    [30,2,"The studied library"],
-   [43,2,"The order of work"],
-   [57,2,"Operating principles"],
-   [96,2,"Definition of done"],
-   [107,2,"Acting alone"],
-   [120,2,"Router"]
+   [42,2,"The order of work"],
+   [56,2,"Operating principles"],
+   [95,2,"Definition of done"],
+   [106,2,"Acting alone"],
+   [119,2,"Router"]
   ]},
   {"file":
    "animated-data.md",

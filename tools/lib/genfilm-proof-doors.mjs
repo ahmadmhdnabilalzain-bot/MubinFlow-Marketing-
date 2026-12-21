@@ -53,10 +53,14 @@ const seconds = (f) => Number(run('ffprobe', ['-v', 'error',
 
 /** Fake doors with real local files. `shot(a, n)` returns the clip of
  * the n-th shot call (default: a clip of the seconds asked). */
-export function proofPorts(log, { shot, voiceSeconds = 3.2, face } = {}) {
+export function proofPorts(log, { shot, voiceSeconds = 3.2, face,
+  cap = 6 } = {}) {
   let n = 0;
   const note = (name, arg) => log.push({ name, arg });
   return { log,
+    // the order's spend cap and what it has spent (not a logged call)
+    budget: async () => ({ capUsd: cap, spentUsd: 0,
+      dubMicros: () => 1_400_000 }),
     animatic: async (shots, out) => { note('animatic'); fs.writeFileSync(
       out, 'animatic'); return { seconds: shots.length }; },
     portrait: async () => { note('portrait'); return { bytes:

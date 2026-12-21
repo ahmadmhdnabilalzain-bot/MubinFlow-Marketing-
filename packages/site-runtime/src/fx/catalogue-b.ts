@@ -13,8 +13,7 @@ export const FX_B: WebBlockDescriptor[] = [
   { id: "lanyard", package: PKG, family: "interact", kind: "mount",
     mount: "mountLanyard",
     what: "A name badge hanging on a rope; the visitor can grab it, " +
-      "throw it and watch it swing to rest. The first three lines of " +
-      "the mount are its name, role and company.",
+      "throw it and watch it swing to rest.",
     props: obj({
       links: num(6, 3, 10, "Joints in the rope", "integer"),
       length: num(1.2, 0.6, 2, "Rope length in metres"),
@@ -27,9 +26,8 @@ export const FX_B: WebBlockDescriptor[] = [
     needs: ["none"] },
   { id: "path-scrub", package: PKG, family: "scroll", kind: "mount",
     mount: "mountPathScrub",
-    what: "A line drawn down the page, through the mount's children " +
-      "taken as milestones, as the visitor scrolls, with a marker " +
-      "carried along it.",
+    what: "A line drawn down the page through its milestones as the " +
+      "visitor scrolls, with a marker carried along it.",
     props: obj({
       colour: str("#b8892e", "Colour of the line",
         { pattern: "^#[0-9a-fA-F]{6}$", minLength: 7, maxLength: 7 }),
@@ -111,9 +109,9 @@ export const FX_B: WebBlockDescriptor[] = [
     needs: ["none"] },
   { id: "text-glyph", package: PKG, family: "text", kind: "mount",
     mount: "mountTextGlyph",
-    what: "The mount's own words either jitter as two faint ghost " +
-      "copies a few times and settle, or wipe on as a hairline outline " +
-      "and then fill. No colour split, no gradient.",
+    what: "The mount's own words jitter as faint ghost copies and " +
+      "settle, or wipe on as a hairline outline and fill. No colour " +
+      "split, no gradient.",
     props: obj({
       mode: pick("split", ["split", "outline"], "Which effect"),
       seconds: num(1, 0.4, 3, "Time of one pass in s"),
@@ -159,8 +157,7 @@ export const FX_B: WebBlockDescriptor[] = [
   { id: "live-cursors", package: PKG, family: "interact", kind: "mount",
     mount: "mountLiveCursors",
     what: "Visitors on the same page see each other's pointers as small " +
-      "rings that glide; no names, no storage, off until the order " +
-      "turns it on and the site's own host runs the relay.",
+      "rings that glide; no storage, off until the order turns it on.",
     props: obj({
       on: bool(false, "Off by default; true turns the cursors on"),
       relay: str("/mf-presence", "Path of the relay on the site's own " +

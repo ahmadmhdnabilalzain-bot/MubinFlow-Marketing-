@@ -11,7 +11,7 @@ import { bleedCheck, resolutionCheck } from "./print-preflight";
 import { MM } from "./print-page";
 import { vectorCheck } from "./print-vector-files";
 import { inkOf } from "./print-vector";
-import { BLEED, DASH, DEFAULT_SPEC, type Flat, type PackSpec, flatSvg,
+import { BLEED, DASH, type Flat, type PackSpec, fitSpec, flatSvg,
   itemColour, labelFlat, packagingSvgCheck, sleeveFlat, slug }
   from "./packaging";
 import { svgClean } from "./checks";
@@ -98,6 +98,7 @@ export async function packagingPreflight(id: Identity, fl: Flat,
   const art = fl.panels.flatMap((p) => {
     const w = p.box.x1 - p.box.x0, h = p.box.y1 - p.box.y0, m: string[] = [];
     const a = p.art;
+    if (!p.items.length) return m; // a plain ground carries no artwork
     if (a.x0 < p.box.x0 + 4 || a.x1 > p.box.x1 - 4 ||
       a.y0 < p.box.y0 + 4 || a.y1 > p.box.y1 - 4) {
       m.push(`${file}: ${p.name} artwork is inside 4 mm of its panel edge` +
@@ -118,8 +119,8 @@ export async function packagingPreflight(id: Identity, fl: Flat,
 
 /** The label and the carton sleeve, each as SVG and PDF, checked. */
 export async function packagingFiles(id: Identity,
-  spec: PackSpec = DEFAULT_SPEC): Promise<Made[]> {
-  const out: Made[] = [];
+  stated?: PackSpec): Promise<Made[]> {
+  const out: Made[] = [], spec = stated ?? fitSpec(id);
   for (const fl of [labelFlat(id, spec.label), sleeveFlat(id,
     spec.carton)]) {
     const base = `packaging/${id.slug}-${fl.id}`;

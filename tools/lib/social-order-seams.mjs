@@ -14,8 +14,7 @@ import { REAL, filesOf, isFilm, makeFilm, motionReasons,
   sameMotion, seatFacts } from './social-film.mjs';
 import { withUsage, writeCap } from './usage.mjs';
 import { makeGenFilm } from './social-genfilm.mjs';
-import { gateClientText } from './owner-terms-gate.mjs';
-import { designReasons, finishPost, gateDesign, peopleFrames }
+import { designReasons, finishPost, peopleFrames }
   from './social-order-design.mjs';
 import { makeDesign } from './social-design.mjs';
 import { defaultBrand, normaliseDesign } from './social-design-spec.mjs';
@@ -31,6 +30,11 @@ import { contentZip } from '../../apps/web/src/server/content-zip.ts';
 // The job calls deliver only once the order is paid (never before).
 const afterPayment = true;
 import { keepZip } from '../../apps/web/src/server/zip-store.ts';
+import { formWords, mixOf, slotsOf } from
+  '../../packages/worker-service/src/social-calendar.ts';
+import { inParallel } from './parallel.mjs';
+import { formOfWritten, makeTagged, PARALLEL }
+  from './social-order-form.mjs';
 
 const root = new URL('../../', import.meta.url).pathname;
 /** The social order's seams. Every model call goes through the door:
@@ -43,7 +47,7 @@ export function socialSeams({ agents, briefOf: plainBrief, base, platform,
   job, jobsRoot, capUsd = 3, catalogue, motion = REAL,
   pictures = pictureOrStandIn, describe = describeFilm, genPorts,
   proof = false, brandOf, performanceOf, draw = makeDesign, trial,
-  peopleDoor, metric, memory = false }) {
+  peopleDoor, metric, hashtags = false, memory = false }) {
   const jobOf = typeof job === 'function' ? job : () => job;
   const door = async (step, role, c, o, fn) => {
     writeCap(jobDir(jobsRoot, jobOf(o)), capUsd);
@@ -64,6 +68,8 @@ export function socialSeams({ agents, briefOf: plainBrief, base, platform,
   const briefOf = mem.briefWith(plainBrief);
   const brandFor = async (c, o) => (await brandOf?.(c, o))
     ?? defaultBrand((await briefOf(c, o)).business);
+  const tagged = makeTagged({ hashtags, agents, door, briefOf,
+    catalogue });
   // the picture, then its layout: `pre` is a picture already in hand
   const picture = async (c, o, id, w, pre) => {
     const r = pre ?? await pictures({ prompt: w.picture,
@@ -93,6 +99,8 @@ export function socialSeams({ agents, briefOf: plainBrief, base, platform,
   };
   const asPiece = (id, w, r, film) => ({ id, kind: w.kind,
     platform: w.platform, day: w.day, caption: w.caption,
+    form: formOfWritten(w),
+    ...(w.hashtags ? { hashtags: w.hashtags } : {}),
     files: film ? filesOf(id, film) : r.files ?? filesOf(id),
     standIn: r.standIn,
     ...(designOf(w, r) ? { design: designOf(w, r) } : {}),
@@ -159,27 +167,10 @@ export function socialSeams({ agents, briefOf: plainBrief, base, platform,
       keep(c, o, id, w);
     }
   };
-  // a post that repeats the client's earlier idea, hook or copy goes back
-  // to the writer with the earlier piece named, twice at most
-  const fresh = async (c, o, w0, id) => {
-    let cur = w0;
-    for (let tries = 0; ; tries++) {
-      const why = mem.textProblems(c, o, cur, id);
-      if (!why.length) return cur;
-      if (tries === 2) throw new Error(`the post ${id} repeats the `
-        + `client's earlier work: ${why.join('; ')}`);
-      cur = gateCopy(await door('social-repair', 'copywriter', c, o,
-        async () => agents.repair(await briefOf(c, o), cur,
-          why.map((x) => `client memory: ${x}`), catalogue)));
-    }
-  };
-  // a picture within the named distance of an earlier one is refused
-  const samePicture = async (c, o, id) => {
-    const why = await mem.pictureProblems(c, o, id);
-    if (why.length) throw new Error(why.join('; '));
-  };
+  const { fresh, samePicture } = mem.guards({ agents, door, briefOf,
+    catalogue });
   return {
-    async makeSet(c, o, n, at) {
+    async makeSet(c, o, n, at, firstDay, mix) {
       try {
         // the winners step: what the client's earlier posts earned
         // seeds the writer's brief (traits only)
@@ -187,28 +178,29 @@ export function socialSeams({ agents, briefOf: plainBrief, base, platform,
         if (win) keep(c, o, 'winners', win);
         // results read for earlier posts join the client's record
         mem.results(c, await performanceOf?.(c, o), at.slice(0, 7));
+        // the month's days and forms from the client's first day
+        const plan = firstDay ? slotsOf(firstDay, mixOf(n, mix), n) : null;
+        const days = plan ? plan.map((x) => x.day) : postingDays(at, n);
         const ws = await door('social-write', 'copywriter', c, o,
-          async () => agents.write(await briefOf(c, o), postingDays(at,
-            n), platform, catalogue, seedLines(win)));
-        const made = [];
-        for (const [i, w0] of ws.entries()) {
-          made.push(await designed(c, o, await vetted(c, o,
-            await fresh(c, o, gateCopy(w0), `p${i + 1}`))));
-        }
+          async () => agents.write(await briefOf(c, o), days, platform,
+            catalogue, seedLines(win), plan?.map((x) => formWords(x.form))));
+        const made = await inParallel(ws, PARALLEL, async (w0, i) => tagged(
+          c, o, await designed(c, o, await vetted(c, o,
+            await fresh(c, o, gateCopy(w0), `p${i + 1}`)))));
         const b = await briefOf(c, o);
         // one invented character across the posts that show a person
         const people = await peopleFrames({ ws: made, business: b.business,
           order: o, job: jobOf(o), dir: jobDir(jobsRoot, jobOf(o)),
           door: peopleDoor });
-        const pieces = [];
-        for (const [i, w] of made.entries()) {
+        // every piece of the month is made at once, up to the limit
+        const pieces = await inParallel(made, PARALLEL, async (w, i) => {
           const id = `p${i + 1}`;
           keep(c, o, id, gateCopy(w));
           const r = await picture(c, o, id, w, people[i]);
           await samePicture(c, o, id);
           const m = await madeFilm(c, o, id, w, r.bytes);
-          pieces.push(asPiece(id, m.w, r, m.film));
-        }
+          return asPiece(id, m.w, r, m.film);
+        });
         return { ok: true, pieces, ...(win ? { winners: win } : {}) };
       } catch (e) { return { ok: false, message: String(e.message) }; }
     },
@@ -264,10 +256,10 @@ export function socialSeams({ agents, briefOf: plainBrief, base, platform,
     },
     async repair(c, o, p, reasons) {
       const old = written(c, o, p.id);
-      const w = await designed(c, o, await vetted(c, o, gateCopy(
-        await door('social-repair', 'copywriter', c, o, async () =>
+      const w = await tagged(c, o, await designed(c, o, await vetted(c, o,
+        gateCopy(await door('social-repair', 'copywriter', c, o, async () =>
           agents.repair(await briefOf(c, o), { ...old, caption: p.caption },
-            reasons, catalogue)))));
+            reasons, catalogue))))));
       keep(c, o, p.id, w);
       const film = isFilm(w) && !sameMotion(w, old)
         ? await filmOf(c, o, p.id, w) : p.film;
@@ -277,10 +269,10 @@ export function socialSeams({ agents, briefOf: plainBrief, base, platform,
     },
     async revise(c, o, p, request) {
       const old = written(c, o, p.id);
-      const w = await designed(c, o, await vetted(c, o, gateCopy(
-        await door('social-revise', 'copywriter', c, o, async () =>
+      const w = await tagged(c, o, await designed(c, o, await vetted(c, o,
+        gateCopy(await door('social-revise', 'copywriter', c, o, async () =>
           agents.revise(await briefOf(c, o), { ...old, caption: p.caption },
-            request, catalogue)))));
+            request, catalogue))))));
       keep(c, o, p.id, w);
       const fresh = w.picture !== old.picture;
       const again = fresh ? await picture(c, o, p.id, w)

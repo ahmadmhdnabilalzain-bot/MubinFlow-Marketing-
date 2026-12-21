@@ -5,11 +5,13 @@ import { Plug } from "lucide-react";
 import {
   saveBusiness, saveFiles, savePlatforms,
 } from "../../app/client/actions";
+import { BASE_PATH } from "../../lib/base-path";
 import { POSTING } from "../../lib/platforms";
 import type { SetupView } from "../../server/data/mine-types";
 import { Button } from "../ui/button";
 import { Badge } from "../ui/badge";
 import { Area, Field, Input, Tick } from "./form";
+import { FilmUpload } from "./film-upload";
 
 export async function Business({ v }: { v: SetupView }) {
   const t = await getTranslations("me.setup");
@@ -36,7 +38,7 @@ export async function Business({ v }: { v: SetupView }) {
 export async function Files({ v }: { v: SetupView }) {
   const t = await getTranslations("me.setup");
   const have = (p: string) => v.files.filter((f) => f.purpose === p).length;
-  return <form action={saveFiles} className="grid gap-4">
+  return <><form action={saveFiles} className="grid gap-4">
     <Field label={t("website")}><Input name="website" type="url"
       inputMode="url" defaultValue={v.website}
       placeholder="https://" /></Field>
@@ -50,7 +52,13 @@ export async function Files({ v }: { v: SetupView }) {
       <Area name="notes" defaultValue={v.notes} maxLength={4000} /></Field>
     <p className="text-xs text-ink-2">{t("fileTypes")}</p>
     <Button type="submit">{t("save")}</Button>
-  </form>;
+  </form>
+  <section aria-labelledby="film-title" className="mt-6 grid gap-2">
+    <h3 id="film-title" className="text-sm font-medium">{t("film.title")}</h3>
+    <FilmUpload base={BASE_PATH} words={{ choose: t("film.choose"),
+      hint: t("film.hint"), sending: t("film.sending"),
+      done: t("film.done") }} />
+  </section></>;
 }
 
 export async function Platforms({ v }: { v: SetupView }) {

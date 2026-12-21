@@ -44,6 +44,33 @@ shot stopped. A film over 60 seconds is refused; so is one whose estimated
 spend, with what the order has spent, passes the order's cap, and nothing
 is made then. A `script` carries no `shots`; one beat may carry the line.
 
+Hold a place and a second person across the shots. `film.place` says what
+to take from the reel's own picture (its layout and light: "the bakery
+counter and its marble top"); that picture is the place reference.
+`film.guest` is { look } for a second invented adult in modest dress, who
+does not speak. A shot's `with` lists the tagged pictures it holds, from
+"speaker", "place" and "guest": a spoken shot holds all of those the film
+declares; a silent shot holds none unless `with` names them, and then it is
+made from those pictures and not from the last frame. `endsOn` ("plate" or
+"speaker") makes a silent shot end on that picture; it is for a silent shot
+with no `with`. A speaker or a guest may carry `bible`: { face, hair, build,
+skin, wardrobe, signature }, each a few plain words, written into every
+prompt the person is in. Declare only what a shot uses.
+
+`extends`: true on a silent shot after the first makes it continue the shot
+before, in the same picture and motion, instead of starting from that
+shot's last frame. Use it when one move should run on without a cut. Its
+`seconds` are the new seconds and count toward the 60; it takes no `with`
+and no `endsOn`, and a spoken shot cannot extend. The shot before is written
+to end still moving; the model bills the earlier film's seconds again.
+
+Name the camera in every scene: one move, a lens and the light, in plain
+words ("slow push-in, 85 mm lens, warm window light"). Code completes what
+a scene leaves out (locked-off for a speaker, a slow push-in for a silent
+shot, a lens by the framing, soft window light) and refuses hollow words:
+a genre or quality word (cinematic, epic, beautiful, 8k, stunning) and any
+request for words on screen. Say what is seen instead.
+
 Code measures every spoken film: the mouth against the sound, and the
 speaker's face across the shots. A film that fails a measure is reported
 to you with the figures, so keep a spoken line short and the speaker

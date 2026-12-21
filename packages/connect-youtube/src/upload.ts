@@ -4,17 +4,23 @@
 // 500, 502, 503 or 504 comes back, ask how far it got (an empty PUT
 // with `Content-Range: bytes */N`) and send the rest. A session that
 // has expired (404) is started again from the beginning.
-import { marketingOk, marketingRefuse } from "@payroll/marketing/marketing";
+import {
+  marketingOk, marketingReadRange, marketingRefuse,
+} from "@payroll/marketing/marketing";
 import { send, isId, type Ans, type Got, type Json } from "./call";
 import { HOST, PLATFORM, type YtCtx } from "./ctx";
 import type { Steps } from "./ledger";
 
 const RETRY = [500, 502, 503, 504];
+/** The piece sent at a time: 8 MiB, a multiple of 256 KiB. */
+const CHUNK = 8 * 1024 * 1024;
 const sleep = (ms: number) => new Promise<void>((r) => setTimeout(r, ms));
 const who = (client: string) => ({ client, platform: PLATFORM });
 
 /** What one upload is made of. */
-export type Film = { client: string; token: string; bytes: Uint8Array;
+export type Film = { client: string; token: string;
+  /** The film on disk and its size: it is sent in pieces, never held. */
+  file: { path: string; size: number };
   type: string; body: unknown; notify?: boolean; steps: Steps };
 
 /** The session address, accepted only if it is the platform's upload
@@ -34,7 +40,7 @@ async function start(ctx: YtCtx, f: Film): Ans<{ uri: string }> {
     url: `${HOST.upload}/videos`, query: { uploadType: "resumable",
       part: "snippet,status", ...(f.notify === undefined ? {}
         : { notifySubscribers: f.notify }) }, json: f.body,
-    headers: { "x-upload-content-length": String(f.bytes.length),
+    headers: { "x-upload-content-length": String(f.file.size),
       "x-upload-content-type": f.type } });
   if (!r.ok) return r;
   const uri = sessionOk(r.headers.location);
@@ -62,12 +68,33 @@ const finished = (r: Got): Ans<{ id: string }> => {
     "platform-error", "YouTube's answer carried no usable video id"));
 };
 
+/** One pass over the film from byte `from`: pieces of `chunk` bytes
+ * (a multiple of 256 KiB, the guide's rule) are sent until the video
+ * answers, or until something says to ask again or to start again. */
+async function pass(ctx: YtCtx, f: Film, uri: string, from: number):
+  Promise<{ done: Ans<{ id: string }> } | "again" | "restart"> {
+  const n = f.file.size, chunk = ctx.o.uploadChunkBytes ?? CHUNK;
+  for (;;) {
+    const to = Math.min(n, from + chunk);
+    const data = await marketingReadRange(f.file.path, from, to);
+    const r = await put(ctx, f, uri, data, from === 0 && to === n
+      ? undefined : `bytes ${from}-${to - 1}/${n}`);
+    if (!r.ok) return isGap(r.message) ? "again" : { done: Promise
+      .resolve(r) };
+    if (r.status === 200 || r.status === 201) return { done: seal(f, r) };
+    if (r.status === 404) return "restart";
+    if (r.status !== 308) return "again";
+    from = nextByte(r.headers.range);
+    if (from >= n) return "again";
+  }
+}
+
 /** Sends the film, resuming as the guide says; notes the session and
  * the video id in `steps`, so a repeat of the call goes on from there. */
 export async function upload(ctx: YtCtx, f: Film): Ans<{ id: string }> {
   const have = f.steps.get("video");
   if (have) return marketingOk({ id: have });
-  const tries = ctx.o.uploadTries ?? 3, n = f.bytes.length;
+  const tries = ctx.o.uploadTries ?? 3, n = f.file.size;
   let resume = Boolean(f.steps.get("session"));
   for (let k = 0; k <= tries; k++) {
     if (k > 0) await (ctx.o.sleep ?? sleep)(1000 * 2 ** (k - 1));
@@ -87,14 +114,10 @@ export async function upload(ctx: YtCtx, f: Film): Ans<{ id: string }> {
       if (RETRY.includes(q.status)) continue;
       from = nextByte(q.headers.range);
     }
-    const r = await put(ctx, f, uri, f.bytes.subarray(from), from > 0
-      ? `bytes ${from}-${n - 1}/${n}` : undefined);
-    if (!r.ok) { if (isGap(r.message)) { resume = true; continue; }
-      return r; }
-    if (r.status === 200 || r.status === 201) return seal(f, r);
-    if (r.status === 404) { await f.steps.set("session", "");
-      resume = false; continue; }
-    resume = true;
+    const r = await pass(ctx, f, uri, from);
+    if (typeof r === "object") return r.done;
+    if (r === "restart") { await f.steps.set("session", ""); resume = false; }
+    else resume = true;
   }
   return marketingRefuse("platform-error", "the upload did not finish; "
     + "repeat the call with its key and it goes on from where it "

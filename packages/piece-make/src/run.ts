@@ -9,6 +9,7 @@ import type { GateResult, PieceMeasures } from "@payroll/marketing-beat-gate";
 import type { PieceCost, PieceSpec } from "@payroll/marketing-spec-cost";
 import { Ledger, SpendStop } from "./ledger";
 import { Log } from "./log";
+import { PIECE_PARALLEL, Pool } from "./par";
 import type { Canvas } from "./overlay";
 import type { PieceMade, PieceStopped, Refs, Seams, Stage }
   from "./types";
@@ -17,6 +18,8 @@ export interface Ctx {
   spec: PieceSpec; sheet: PieceCost; refs: Refs; seams: Seams;
   profile: DeliveryProfile; canvas: Canvas; dir: string;
   ledger: Ledger; log: Log;
+  /** The calls of this piece in flight, at most `refs.parallel`. */
+  pool: Pool;
   /** The beat gate's fixes of the make before, for the next make. */
   fixes: string[];
 }
@@ -45,7 +48,8 @@ export function context(spec: PieceSpec, sheet: PieceCost, refs: Refs,
   fs.mkdirSync(dir, { recursive: true });
   return { spec, sheet, refs, seams, profile, dir, log: new Log(),
     canvas: { width: d.w, height: d.h, fps: profile.frameRate?.deliver ?? 30 },
-    ledger: new Ledger(sheet.lines), fixes: [] };
+    ledger: new Ledger(sheet.lines), fixes: [],
+    pool: new Pool(refs.parallel ?? PIECE_PARALLEL) };
 }
 
 export const sha256 = (f: string) => createHash("sha256")

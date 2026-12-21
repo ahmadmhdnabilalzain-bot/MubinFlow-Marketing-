@@ -10,12 +10,15 @@
 // the order waits. Nothing here posts: the content package never posts.
 import { storeBriefConfirmed } from "@payroll/marketing-signup";
 import {
-  fileRecords, recordsPorts, type ServiceRecords, type SocialFacts,
+  fileRecords, FIRST_DAY, recordsPorts, SPLIT, type ServiceRecords,
+  type SocialFacts,
   type SocialOrderPorts, type SocialSeams,
 } from "@payroll/marketing-worker-service";
 import type { ProdHost } from "./build";
 import { pgRecords } from "./kv";
-import { piecesForPackage, readSocialForm } from "./social-form";
+import {
+  mixForForm, piecesForPackage, readSocialForm,
+} from "./social-form";
 import path from "node:path";
 
 /** The service id of the content package at sign-up. */
@@ -104,6 +107,7 @@ export function socialBookPorts(h: ProdHost, base?: Wiring,
   return { makeSet: seams.makeSet, senior: seams.senior,
     repair: seams.repair, revise: seams.revise, deliver: seams.deliver,
     acts: acts.acts, settle: acts.settle,
+    bestHours: acts.bestHours!,
     orders: async (c) => {
       const r = await store.list(c, "signup-order",
         (x) => x.service === SOCIAL_SERVICE);
@@ -124,14 +128,29 @@ export function socialBookPorts(h: ProdHost, base?: Wiring,
       const acct = await store.get(c, "signup-account", c);
       const prof = await store.get(c, "profile", c);
       const form = await readSocialForm(pgRecords(h.db, h.time.iso), c, o);
+      // the first day and the video split: the form's, or a later
+      // change the client made on the app (4wm, 4wn)
+      const ar = socialActRecords(h, env);
+      const day = await ar.get<{ day: string }>(FIRST_DAY, `${c}/${o}`);
+      const sp = await ar.get<{ motion: number; cinematic: number }>(SPLIT,
+        `${c}/${o}`);
+      const at = pays.ok ? pays.records.map((x) => x.record.at).sort()[0]
+        : undefined;
+      const split = sp ?? form?.videoSplit;
+      const mix = form ? mixForForm({ package: form.package,
+        ...(split ? { videoSplit: split } : {}) }) : undefined;
       return { briefConfirmed: hand?.briefConfirmed === true
           || await confirmed(c, { id: o }),
         paid: hand?.paid === true || (pays.ok && pays.records.length > 0
           && order.state === "paid"),
         regulated: hand?.regulated ?? regulatedIn(prof.ok
           ? prof.record as never : undefined),
-        count: hand?.count ?? (form ? piecesForPackage(form.package,
-          order.period.days) : piecesOf(order)),
+        count: hand?.count ?? (form ? piecesForPackage(form.package)
+          : piecesOf(order)),
+        ...(at && order.state === "paid" ? { paidAt: at } : {}),
+        ...(day?.day ?? form?.firstDay ? { firstDay: day?.day
+          ?? form!.firstDay! } : {}),
+        ...(mix ? { perMonth: mix } : {}),
         business: hand?.business ?? (acct.ok ? acct.record.business
           : c) };
     } };

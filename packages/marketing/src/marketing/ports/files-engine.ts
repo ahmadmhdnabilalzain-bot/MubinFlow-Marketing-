@@ -32,6 +32,11 @@ export type FileBackend = {
   /** The bytes under a name as a stream, with their size; null if none. */
   open(client: string, ref: string):
   Promise<{ stream: MarketingByteStream; size: number } | null>;
+  /** The same as `open`, for bytes `start` to `end` (both included)
+   * only; absent when the store cannot read a part, and the engine then
+   * reads from the start and drops what is not asked for. */
+  openRange?(client: string, ref: string, start: number, end: number):
+  Promise<{ stream: MarketingByteStream; size: number } | null>;
   /** Renames a file; the name it is moved to is replaced. */
   move(client: string, from: string, to: string, size: number):
   Promise<void>;
@@ -107,10 +112,11 @@ export function marketingStreamFiles(b: FileBackend, clock: MarketingClock,
     return putStream(client, { purpose: i.purpose, extension: ext,
       stream: marketingFileStream(i.path) });
   };
-  const readStream: Stream["readStream"] = async (client, ref) => {
+  const readStream: Stream["readStream"] = async (client, ref, range) => {
     if (!own(client, ref)) return marketingRefuse(
       typeof ref === "string" && MarketingFileRef.safeParse(ref).success
         ? "client-mismatch" : "not-found", "no file of this client");
+    if (range) return ranged(client, ref, range);
     const o = await b.open(client, ref);
     if (!o) return marketingRefuse("not-found", "no such file");
     const m = marketingFileMeter(o.stream, Number.MAX_SAFE_INTEGER);
@@ -122,6 +128,30 @@ export function marketingStreamFiles(b: FileBackend, clock: MarketingClock,
       }
     }
     return marketingOk({ stream: checked(), size: o.size });
+  };
+  /** A part of a file: the store's own part-read if it has one, else
+   * the pieces before it are dropped as they pass. */
+  const ranged = async (client: string, ref: string,
+    r: { start: number; end: number }) => {
+    const ok = Number.isInteger(r.start) && Number.isInteger(r.end)
+      && r.start >= 0 && r.end >= r.start;
+    const o = ok ? (b.openRange ? await b.openRange(client, ref, r.start,
+      r.end) : await b.open(client, ref)) : null;
+    if (!ok || (o && r.end >= o.size)) return no("that part is outside "
+      + "the file");
+    if (!o) return marketingRefuse("not-found", "no such file");
+    if (b.openRange) return marketingOk({ stream: o.stream, size: o.size });
+    async function* part() {
+      let at = 0;
+      for await (const p of o!.stream) {
+        const from = Math.max(0, r.start - at);
+        const to = Math.min(p.length, r.end + 1 - at);
+        if (to > from) yield p.subarray(from, to);
+        at += p.length;
+        if (at > r.end) return;
+      }
+    }
+    return marketingOk({ stream: part(), size: o.size });
   };
   const readToFile: Stream["readToFile"] = async (client, ref, path) => {
     const r = await readStream(client, ref);

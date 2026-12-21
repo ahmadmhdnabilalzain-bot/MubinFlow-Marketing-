@@ -6,21 +6,23 @@ measured.
 
 ## What was upgraded (from git)
 
-135 commits touched the pool's map, scope, cards or door in the last day:
+146 commits touched the pool's map, scope, cards or door in the last day:
+- Regenerate after 4wu
+- Ledger 4wu: add the craft the owner did not send
+- Ingest the performance craft into social-content, social-campaigns,
+  ugc-photo-video; record ingests
+- Marquee: a visible, labelled pause button (held English lines, 4wa)
+- Regenerate after the review-logo, social-calendar and merge-film merges
+- Regenerate after the web chain-e merge
+- Build parity-scroll-block: pin, sideways track, clip reveal and marquee over
+  a mount's children
 - LEDGER 4wt: retrieval judged on paraphrase, held-out, 85 per cent floor
+- Block props and long enums to enums.md, exports question held in English,
+  Arabic scope, README setup
+- parity-fx-block: pool files regenerated after the base merge
 - Regenerate after W-RETRIEVAL merge and LEDGER 4wp-4ws
-- LEDGER 4ws: Zernio for the test; HANDOVER 09:02
-- LEDGER 4wr: social judged run is a package 1 order on the owner's page, one
-  piece at a time
-- LEDGER 4wq: our own site is the website judged run
-- LEDGER 4wp: no verdict before the judging lift counts; judging starts fresh
-- LEDGER 4wo: launch on today's set-up, scale after first clients
-- LEDGER 4wn: package 2 is 30 pieces with a chosen video split
-- LEDGER 4wm: whole month made in 24 h, first day 72 h after payment; brief
-  W-SOCIAL-CALENDAR
-- Regenerate after blender path fix and logo naming merge
-- Shorten blender-export-pipelines to blender-export (paths under 80)
-- LEDGER 4wl: results feed the lessons loop; brief W-RESULT-LESSONS
+- Build parity-fx-block: the live 3D pieces of the shader package placeable by
+  an order
 
 Ingest journal: 48 ingests on 2026-12-20, 2026-12-21.
 

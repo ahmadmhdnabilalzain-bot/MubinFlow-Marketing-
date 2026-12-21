@@ -8,7 +8,9 @@ import type { MarketingPost } from "@payroll/contract";
 import type { MetaCtx } from "./ctx";
 import { send, type Ans, type Json, type Who } from "./graph";
 import { outcomeUnknown, sendOnce, type Steps } from "./ledger";
-import { addressOf, bytesOf, kindOfFile, multipart } from "./media";
+import {
+  addressOf, bytesOf, filmOf, kindOfFile, multipart,
+} from "./media";
 import { upTime } from "./media";
 import type { Extra } from "./plan";
 import type { Session } from "./session";
@@ -103,23 +105,25 @@ async function film(c: Cx): Ans<Done> {
 async function reel(c: Cx): Ans<Done> {
   let id = c.steps.get("reel");
   if (!id) {
-    const b = await bytesOf(c.ctx, c.client, "facebook", "video",
-      c.p.media[0]!);
+    const b = await filmOf(c.ctx, c.client, "facebook", c.p.media[0]!);
     if (!b.ok) return b;
-    const s = await post(c, `${c.page}/video_reels`,
-      { upload_phase: "start" });
-    if (!s.ok) return s;
-    id = String(s.json.video_id ?? "");
-    if (!ID.test(id)) return unsafe();
-    await c.steps.set("reel", id);
-    const u = await send(c.ctx, c.w, c.token, { method: "POST", path: id,
-      url: `https://rupload.facebook.com/video-upload/${c.ctx.version}/${id}`,
-      scheme: "OAuth", timeoutMs: upTime(c.ctx), headers: { offset: "0",
-        file_size: String(b.bytes.length) },
-      bytes: { data: b.bytes, type: "application/octet-stream" } });
-    if (!u.ok) return u;
-    if (u.json.success !== true) return marketingRefuse("platform-error",
-      "Meta did not confirm the upload");
+    try {
+      const s = await post(c, `${c.page}/video_reels`,
+        { upload_phase: "start" });
+      if (!s.ok) return s;
+      id = String(s.json.video_id ?? "");
+      if (!ID.test(id)) return unsafe();
+      await c.steps.set("reel", id);
+      const u = await send(c.ctx, c.w, c.token, { method: "POST", path: id,
+        url: "https://rupload.facebook.com/video-upload/"
+          + `${c.ctx.version}/${id}`, scheme: "OAuth",
+        timeoutMs: upTime(c.ctx), headers: { offset: "0",
+          file_size: String(b.size) }, file: { path: b.path, size: b.size,
+          type: "application/octet-stream" } });
+      if (!u.ok) return u;
+      if (u.json.success !== true) return marketingRefuse("platform-error",
+        "Meta did not confirm the upload");
+    } finally { b.done(); }
   }
   const f = await sendOnce(c.steps, "finish", () => post(c,
     `${c.page}/video_reels`, opt({ video_id: id, upload_phase: "finish",

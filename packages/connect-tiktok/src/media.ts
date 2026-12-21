@@ -2,12 +2,35 @@
 // any request), its bytes, or a short-lived public address for a file
 // TikTok pulls itself (the address must lie under a domain or prefix
 // the app has verified: an owner's step), and the chunks of an upload.
-import { marketingOk, marketingRefuse } from "@payroll/marketing/marketing";
+import {
+  marketingLocalFile, marketingOk, marketingReadRange, marketingRefuse,
+} from "@payroll/marketing/marketing";
 import type { Ans } from "./api";
 import type { TtCtx } from "./ctx";
 
 export type Kind = "video" | "image";
 const PROFILE = { video: "tiktok.short-film", image: "tiktok.photo" };
+
+/** A film made a local file and passed by the checker (which is given
+ * the path): it is never held whole. The caller calls `done` after. */
+export async function filmOf(ctx: TtCtx, client: string, ref: string):
+  Ans<{ path: string; size: number; done: () => void }> {
+  if (!ctx.o.files || !ctx.o.check) {
+    return marketingRefuse("operation-not-offered", "no file store or "
+      + "checker was given, so no file can be sent");
+  }
+  const f = await marketingLocalFile(ctx.o.files, client, ref);
+  if (!f.ok) return marketingRefuse("invalid-input",
+    `the file ${ref} could not be read: ${f.message}`);
+  const c = await ctx.o.check({ client, platform: "tiktok", kind: "video",
+    profile: PROFILE.video, file: ref, path: f.path });
+  if (!c.ok) {
+    f.done();
+    return marketingRefuse("invalid-input", `the file ${ref} `
+      + `fails its profile: ${c.differences.join("; ")}`);
+  }
+  return marketingOk(f);
+}
 
 /** The bytes of a file, after the checker has passed it. */
 export async function bytesOf(ctx: TtCtx, client: string, kind: Kind,
@@ -64,13 +87,14 @@ export function chunkPlan(size: number, chunk: number):
   return { chunk, count };
 }
 
-/** The bytes of chunk `i` and its range header. */
-export function chunkOf(bytes: Uint8Array, p: { chunk: number;
-  count: number }, i: number) {
+/** The bytes of chunk `i` and its range header, read from the file on
+ * disk: one chunk is held at a time, never the film. */
+export async function chunkOf(film: { path: string; size: number },
+  p: { chunk: number; count: number }, i: number) {
   const from = i * p.chunk;
-  const to = i === p.count - 1 ? bytes.length : from + p.chunk;
-  return { data: bytes.subarray(from, to), range:
-    `bytes ${from}-${to - 1}/${bytes.length}` };
+  const to = i === p.count - 1 ? film.size : from + p.chunk;
+  return { data: await marketingReadRange(film.path, from, to), range:
+    `bytes ${from}-${to - 1}/${film.size}` };
 }
 
 export const mimeOf = (ref: string) => /\.mov$/i.test(ref)

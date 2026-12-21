@@ -1,0 +1,21 @@
+A. with the performance cues
+--- testimonial (muse)
+Close-up shot. Camera: locked-off, the frame does not move. Layla, a woman in her forties in a cream headscarf and a long sleeved linen top looks at the tin in her hands, her eyes widen a little then crinkle as a small smile starts at one lip corner, one slow breath out, a slow blink, then she nods; she never looks at the camera, because the scent of cardamom reaches her. Setting: a bright home kitchen. Light: window light. Ends on: her smile settled, tin at chest height, eyes lifted. The action completes and the motion settles; the result is readable in the last frame. Realism: no morphing fingers, extra limbs, warping labels or floating objects; no waxy skin, over-saturated glow, floaty slow motion or background warping. No subtitles, captions, signs or on-screen text of any kind; any words are laid on afterwards.
+flags: family-unverified
+--- sport (happy-wan)
+Wide shot. Camera: locked-off, the frame does not move. A young man in a tracksuit on a gym mat crouches and swings his arms back, springs off the mat, the ball leaves his boot, his leg follows through, he lands on both feet and steadies at real speed, because the whistle. Setting: a school sports hall. Light: window light. Ends on: balanced, facing the net. The action completes and the motion settles; the result is readable in the last frame. Realism: no morphing fingers, extra limbs, warping labels or floating objects; no waxy skin, over-saturated glow, floaty slow motion or background warping. No subtitles, captions, signs or on-screen text of any kind; any words are laid on afterwards.
+flags: family-unverified
+--- dance (happy-wan)
+Wide shot. Camera: locked-off, the frame does not move. Three dancers in long sleeved tunics, left, centre and right gather on beat one with a small step back, sweep both arms out on beats two and three, the sleeves trail and settle, they hold balanced on beat four, one beat apart in a wave, because the music's downbeat. Setting: a bright studio with a wooden floor. Light: soft daylight. Ends on: all three held still. The action completes and the motion settles; the result is readable in the last frame. Realism: no morphing fingers, extra limbs, warping labels or floating objects; no waxy skin, over-saturated glow, floaty slow motion or background warping. No subtitles, captions, signs or on-screen text of any kind; any words are laid on afterwards.
+flags: family-unverified
+
+B. the same shots with the cues taken out
+--- testimonial (muse)
+Close-up shot. Camera: locked-off, the frame does not move. Layla, a woman in her forties in a cream headscarf and a long sleeved linen top is very happy and proud of the tin. Setting: a bright home kitchen. Light: window light. The action completes and the motion settles; the result is readable in the last frame. Realism: no morphing fingers, extra limbs, warping labels or floating objects; no waxy skin, over-saturated glow, floaty slow motion or background warping. No subtitles, captions, signs or on-screen text of any kind; any words are laid on afterwards.
+flags: family-unverified, fault-performance-cues
+--- sport (happy-wan)
+Wide shot. Camera: locked-off, the frame does not move. A young man in a tracksuit on a gym mat jumps and kicks the ball. Setting: a school sports hall. Light: window light. The action completes and the motion settles; the result is readable in the last frame. Realism: no morphing fingers, extra limbs, warping labels or floating objects; no waxy skin, over-saturated glow, floaty slow motion or background warping. No subtitles, captions, signs or on-screen text of any kind; any words are laid on afterwards.
+flags: family-unverified, fault-action-beats
+--- dance (happy-wan)
+Wide shot. Camera: locked-off, the frame does not move. Three dancers in long sleeved tunics, left, centre and right dance together. Setting: a bright studio with a wooden floor. Light: soft daylight. The action completes and the motion settles; the result is readable in the last frame. Realism: no morphing fingers, extra limbs, warping labels or floating objects; no waxy skin, over-saturated glow, floaty slow motion or background warping. No subtitles, captions, signs or on-screen text of any kind; any words are laid on afterwards.
+flags: family-unverified, fault-action-beats

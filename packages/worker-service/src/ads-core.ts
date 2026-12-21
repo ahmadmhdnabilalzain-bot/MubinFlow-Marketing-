@@ -34,6 +34,9 @@ export type CreativeState = { creative: AdsCreative; shownAt: string;
   status: "shown" | "approved"; how?: "client-signed-in" | "silence";
   rounds: number };
 
+export type AdsRetired = { platform: AdsPlatform; campaignId: string;
+  plan: string; replacedBy: string; at: string };
+
 export type AdsState = { step: AdsStep; since: string;
   /** The client's last act, for the scheduler's rules. */
   lastClientAt?: string; lastRoundAt?: string;
@@ -41,11 +44,14 @@ export type AdsState = { step: AdsStep; since: string;
   baseline?: Partial<Record<AdsPlatform, AdsTotals>>;
   /** The days the baseline was read over (inclusive). */
   baselineRange?: { from: string; to: string };
-  plan?: AdsPlan; link?: string;
+  plan?: AdsPlan; planNo?: number; link?: string;
   creatives: Record<string, CreativeState>; reminded: string[];
   built: Partial<Record<AdsPlatform, AdsBuilt>>;
   /** When the money was asked; only an act after it counts. */
   moneyAsked?: string; money?: AdsMoneyApproval;
+  /** Paused campaigns of an earlier plan, kept (never deleted): the
+   * client's view shows them as stopped, replaced by the new plan. */
+  retired?: AdsRetired[];
   launched: Partial<Record<AdsPlatform, { at: string }>>;
   seenActs: string[]; failures: Record<string, number>;
   held: Record<string, string[]> };
@@ -74,7 +80,8 @@ export const addDays = (day: string, n: number) => new Date(Date.parse(
  * no fee: the client's budget is paid to the platforms alone. It
  * carries the forecast: sourced estimate ranges, never promises. */
 export function makePlan(order: string, form: MarketingAdsForm,
-  linked: AdsLinked[], startDate: string, at = startDate): AdsPlan {
+  linked: AdsLinked[], startDate: string, at = startDate,
+  no = 1): AdsPlan {
   const n = form.platforms.length;
   const share = Math.floor(form.adBudget.monthlyAed / n);
   const shares = form.platforms.map((t, i) => ({ t, mine: share
@@ -88,7 +95,7 @@ export function makePlan(order: string, form: MarketingAdsForm,
     return { platform: t.platform, adAccountId: acc?.accountId ?? "",
       dailyAed, days, totalAed: Math.min(dailyAed * days, mine) };
   });
-  const plan = { id: `${order}-plan1`, monthlyAed: form.adBudget.monthlyAed,
+  const plan = { id: `${order}-plan${no}`, monthlyAed: form.adBudget.monthlyAed,
     totalAed: platforms.reduce((t, x) => t + x.totalAed, 0),
     startDate, platforms };
   return { ...plan, forecast: forecastPlan(plan, at) };

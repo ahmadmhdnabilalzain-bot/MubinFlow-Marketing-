@@ -1,0 +1,58 @@
+f-grammar: the scenes of a generated film name their camera
+(row video-a.fal.parity-t01-shot-grammar, plan unit f-grammar)
+Run: 21 December 2026. Free: fake doors, no fal call, no model call,
+no real order, spend USD 0.00. Nothing here calls a result good (4tr).
+
+Before: the prompt of a shot was the scene as the writer gave it plus
+a fixed tail ("natural light, steady camera"). A scene with no move, no
+lens and no light went to the model as it was, and a hollow word
+("cinematic", "8k", "subtitle") went with it.
+
+Change: tools/lib/social-genfilm-look.mjs.
+- lookRefusal: a scene holding a genre word, a booster, a request for
+  words on screen or a planning label is refused in words by the
+  film's own refusal (social-genfilm-plan.mjs, shotFaults), so the
+  writer is sent back before any call (the media-gen lists, checked
+  for drift in tools/lib/social-genfilm-cases.mjs, case 6).
+- looksOf: each planned shot's scene is completed, in place and
+  before the first paid call, with what the grammar asks of a shot and
+  the scene lacks: one camera move (locked-off for a face, a slow
+  push-in with its distance, time and stop for a silent shot), a lens
+  and the light. What the writer named is kept.
+- the port `look` (social-genfilm-ports.mjs) reads the completed
+  scene through the media-gen film lint (lintFilm): a refusal stops the
+  film before anything is paid for; the fault codes are recorded on
+  the shot (`shots[].look`). The fixed tail lost "natural light, steady
+  camera", which now clashed with a named move and light.
+
+Tests (each fails without the change: 4 of 9 fail on the base files):
+  tools/social-genfilm-look.test.mjs   9 cases
+  tools/social-genfilm-reach.test.mjs  case "f-grammar" (an order's
+    shots carry the completed camera; word lists equal media-gen's)
+Run: node --import tsx lab/parity/video-a/f-grammar/proof.mts
+
+=== planned prompts of the playbook example ===
+
+shot 1 (reference-to-video, 5 s):
+She stands at the counter in morning light and greets the camera. Camera: locked-off, the frame does not move. Lens: 50 mm lens, natural depth. Image 1 is the speaker: A woman in her thirties in a plain abaya and headscarf, at a bakery counter Keep the face and clothes exactly. The speaker looks at the camera and speaks, and the mouth follows the words of the voice. Vertical film, no text on screen.
+  asked:  She stands at the counter in morning light and greets the camera
+  added:  move, lens
+  lint faults: film-no-end-state
+
+shot 2 (image-to-video, 3 s):
+The tray of loaves slides onto the counter. Camera: slow push-in, about 1 metre over 3 seconds, until the subject fills the frame. Lens: 35 mm lens, natural depth. Light: soft window light. Vertical film, no text on screen.
+  asked:  The tray of loaves slides onto the counter
+  added:  move, lens, light
+  lint faults: none
+
+=== refusals (free, before any call) ===
+"A cinematic tray of loaves":
+  shot 1: the scene holds "cinematic": a genre word stands in for a field: name the lens, the light or the one move instead
+"Loaves with a subtitle below":
+  shot 1: the scene holds "subtitle": words on screen are laid by the renderer, never asked of the model
+"A masterpiece, 8k, stunning bakery":
+  shot 1: the scene holds "8k": a keyword, not a fact: say what is seen instead
+  shot 1: the scene holds "masterpiece": a keyword, not a fact: say what is seen instead
+  shot 1: the scene holds "stunning": a keyword, not a fact: say what is seen instead
+
+fal calls made: 0. doors called: animatic portrait faces speech seconds shot lastFrame shot lastFrame join probe sync face

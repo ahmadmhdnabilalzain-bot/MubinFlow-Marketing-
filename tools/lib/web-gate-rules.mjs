@@ -22,7 +22,7 @@ export const FROM_CONSTANTS = {
 export function gateLines() {
   return gatesAt('page').map((g) => `- ${g.id} (item ${g.items.join(', ')}`
     + `): ${FROM_CONSTANTS[g.id]?.() ?? g.title}${ORIGIN_GATES.includes(
-      g.id) ? ' [runs once the site has an address]' : ''}`);
+      g.id) ? ' [needs address]' : ''}`);
 }
 
 /** The ids of the gates a build runs at page level. */

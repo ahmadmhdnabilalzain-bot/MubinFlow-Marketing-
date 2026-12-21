@@ -74,6 +74,16 @@ export function labelFlat(id: Identity, s: LabelSize): Flat {
     panels: [panel(id, "label", whole, "paper", wideName(id))] };
 }
 
+/** A side panel holds the mark only where it reaches the declared
+ * minimum print size; a narrow carton side stays a plain ground. */
+function sidePanel(id: Identity, name: string, box: Box): Panel {
+  const p = panel(id, name, box, "ink", "mark");
+  if (p.widthMm >= id.minSize.printMm) return p;
+  const cx = (box.x0 + box.x1) / 2, cy = (box.y0 + box.y1) / 2;
+  return { ...p, items: [], widthMm: 0,
+    art: { x0: cx, y0: cy, x1: cx, y1: cy } };
+}
+
 /** Flap, front, side, back, side: the carton's four sides in a strip. */
 export function sleeveFlat(id: Identity, c: Carton): Flat {
   const xs = [FLAP, FLAP + c.w, FLAP + c.w + c.d, FLAP + 2 * c.w + c.d,
@@ -87,9 +97,27 @@ export function sleeveFlat(id: Identity, c: Carton): Flat {
   return { id: "carton-sleeve", trimW: W, trimH: c.h, cut, folds,
     title: `${id.name} carton sleeve for ${c.w} x ${c.d} x ${c.h} mm`,
     panels: [panel(id, "front", b(0), "paper", "stacked"),
-      panel(id, "side-left", b(1), "ink", "mark"),
+      sidePanel(id, "side-left", b(1)),
       panel(id, "back", b(2), "paper", wideName(id)),
-      panel(id, "side-right", b(3), "ink", "mark")] };
+      sidePanel(id, "side-right", b(3))] };
+}
+
+/** The default sizes, grown whole in quarter steps (up to four times)
+ * until every panel holds its lockup at the brand's minimum print
+ * size: a large minimum or clear space must not refuse the kit. A size
+ * the caller states is never grown; the preflight refuses it instead. */
+export function fitSpec(id: Identity, base: PackSpec = DEFAULT_SPEC):
+  PackSpec {
+  const up = (v: number, f: number) => Math.ceil(v * f);
+  for (let f = 1; f <= 4; f += 0.25) {
+    const s: PackSpec = { carton: { w: up(base.carton.w, f),
+      d: up(base.carton.d, f), h: up(base.carton.h, f) },
+    label: { w: up(base.label.w, f), h: up(base.label.h, f) } };
+    const flats = [labelFlat(id, s.label), sleeveFlat(id, s.carton)];
+    if (flats.every((fl) => fl.panels.every((p) =>
+      p.widthMm >= id.minSize.printMm))) return s;
+  }
+  return base;
 }
 
 /** The colour a panel prints an item in: paper on an ink ground. */

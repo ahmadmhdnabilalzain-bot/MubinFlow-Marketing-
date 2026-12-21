@@ -66,7 +66,8 @@ describe("the search order is watched", () => {
     const paid = newSearchOrder("q2", CLIENT, "https://x.example/", false);
     paid.paid = true;
     paid.done.push("brief", "readback", "payment", "audit-technical",
-      "audit-onpage", "audit-local", "audit-geo", "change-set", "approval",
+      "audit-onpage", "audit-local", "audit-geo", "themes", "change-set",
+      "approval",
       "preview", "client-approval", "handover", // the steps of 4sy
       "fix-proposal"); // and the fixes lane (4vy), none offered
     await x.records.put("search-order", `${CLIENT}/q2`, paid);

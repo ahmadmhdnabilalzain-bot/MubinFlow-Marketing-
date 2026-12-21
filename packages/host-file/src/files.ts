@@ -46,6 +46,11 @@ function backendOver(dir: string): FileBackend {
       return st?.isFile() ? { stream: createReadStream(where(ref)),
         size: st.size } : null;
     },
+    openRange: async (_c, ref, start, end) => {
+      const st = await stat(where(ref)).catch(() => null);
+      return st?.isFile() ? { size: st.size, stream: createReadStream(
+        where(ref), { start, end: Math.min(end, st.size - 1) }) } : null;
+    },
     move: async (_c, from, to) => {
       const made = await mkdir(dirname(where(to)), { recursive: true });
       await rename(where(from), where(to));

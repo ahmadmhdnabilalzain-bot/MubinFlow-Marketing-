@@ -1,0 +1,105 @@
+Review of the logo work merged on 2026-12-21 (scope id: logo)
+Branches: logo-naming, logo-naming-wire, logo-kit-wire, logo-mockups,
+logo-signage, logo-packaging, mark-3d. Branch claude/w-review-logo.
+
+Bugs found and fixed (each with a test that failed before the fix):
+1. packaging: a brand with a minimum print size over about 27 mm, or a
+   wide clear space, had its WHOLE kit refused, because the carton
+   flats were fixed at 70 x 55 x 110 mm. The logo order's own fitting
+   (tools/lib/logo-kit.mjs) declares 30, 38 and 46 mm for fine marks,
+   so those orders could not make a kit. Fix: fitSpec() grows the
+   default sizes whole until every panel holds its lockup; a size the
+   caller states is never grown. Test:
+   packages/brand-kit/tests/review-packaging.test.ts
+2. naming: a model draft with a missing reason, a non-text name, an
+   empty entry or non-text positioning threw a TypeError out of the
+   order's run instead of holding the step. Fix: shapeProblems() in
+   logo-naming.ts. Test:
+   packages/worker-service/tests/review-logo-naming.test.ts
+3. kit part: a store failure part way through the many files of the
+   full kit left the key claimed with no kept list, so every retry
+   answered "in use by another call" for ever. Fix: a claim with no
+   list is resumed (files are named by their bytes, so it is safe).
+   Test: packages/host-prod/tests/review-logo-kit-part.test.ts
+4. kit part: a repeat of a made key built the whole kit again before
+   it found it was a replay (about a minute). Fix: answer from the
+   kept list first. Same test file.
+
+Test counts (all files of each package):
+  brand-kit      before 170 run, after 181 incl. 11 new; suite green
+                 (a parallel run timed out 4 slow tests; each passed
+                 alone: bk2, drawn-masters, review-packaging 35 passed)
+  worker-service before 633 passed, after 633 + 4 new, green
+  host-prod      331 passed + 2 failed (order-watch: fails the same on
+                 the base, search order, not logo; parts.test.ts timed
+                 out under parallel load); after, parts and review
+                 files 8 passed alone
+  tsc --noEmit: brand-kit, host-prod, worker-service all clean.
+  tools/check-lines.mjs: ok (max 80).
+
+Live proofs re-run after the fixes (scripts, no paid call):
+## packaging-proof
+Made-up brand: Sidra Tea House. Carton 70 x 55 x 110 mm, label 90 x 60 mm.
+
+packaging/sidra-label.svg (5408 bytes)
+  pass svg-clean: packaging/sidra-label.svg: paths only, viewBox set
+  pass packaging-svg: packaging/sidra-label.svg: palette art, separate dieline
+
+packaging/sidra-label.pdf (9262 bytes)
+  pass packaging-dieline: packaging/sidra-label.pdf: trim 90 x 60 mm, bleed 3 mm
+  pass packaging-art: packaging/sidra-label.pdf: artwork inside the safe margin and over the minimum size
+  pass resolution: 0 image(s) at 300 ppi+
+  pass bleed: bleed 3 mm
+  pass print-vector: packaging/sidra-label.pdf: 1 pages, CMYK, outlines, no font
+
+packaging/sidra-carton-sleeve.svg (9214 bytes)
+  pass svg-clean: packaging/sidra-carton-sleeve.svg: paths only, viewBox set
+  pass packaging-svg: packaging/sidra-carton-sleeve.svg: palette art, separate dieline
+
+packaging/sidra-carton-sleeve.pdf (13712 bytes)
+  pass packaging-dieline: packaging/sidra-carton-sleeve.pdf: trim 262 x 110 mm, bleed 3 mm
+  pass packaging-art: packaging/sidra-carton-sleeve.pdf: artwork inside the safe margin and over the minimum size
+  pass resolution: 0 image(s) at 300 ppi+
+  pass bleed: bleed 3 mm
+  pass print-vector: packaging/sidra-carton-sleeve.pdf: 1 pages, CMYK, outlines, no font
+
+4 files, 0 failed checks.
+## signage-proof
+Signage proof, Sidra Tea House (made-up brand), 9 files
+- Fascia sign: real size 3000 x 600 mm, drawn at 1:10 (300 x 60 mm in the file). Logo 1081.97 x 388.73 mm at real size, clear space 105.63 mm on every side.
+- A-frame board: real size 600 x 900 mm, drawn at 1:5 (120 x 180 mm in the file). Logo 420 x 475.64 mm at real size, clear space 74.96 mm on every side.
+- Door vinyl: real size 600 x 300 mm, drawn at 1:4 (150 x 75 mm in the file). Logo 420 x 150.9 mm at real size, clear space 41.01 mm on every side.
+- Van side: real size 3200 x 1200 mm, drawn at 1:20 (160 x 60 mm in the file). Logo 1440 x 517.37 mm at real size, clear space 140.59 mm on every side.
+
+Preflight report
+PASS svg-clean signage/sidra-fascia.svg: paths only, viewBox set
+PASS palette signage/sidra-fascia.svg: every colour is in the palette
+PASS signage-svg signage/sidra-fascia.svg: 3000 x 600 mm at 1:10, clear space 105.63 mm kept
+PASS signage-pdf signage/sidra-fascia.pdf: CMYK, outlines, page 300 x 60 mm
+PASS svg-clean signage/sidra-a-frame.svg: paths only, viewBox set
+PASS palette signage/sidra-a-frame.svg: every colour is in the palette
+PASS signage-svg signage/sidra-a-frame.svg: 600 x 900 mm at 1:5, clear space 74.96 mm kept
+PASS signage-pdf signage/sidra-a-frame.pdf: CMYK, outlines, page 120 x 180 mm
+PASS svg-clean signage/sidra-door-vinyl.svg: paths only, viewBox set
+PASS palette signage/sidra-door-vinyl.svg: every colour is in the palette
+PASS signage-svg signage/sidra-door-vinyl.svg: 600 x 300 mm at 1:4, clear space 41.01 mm kept
+PASS signage-pdf signage/sidra-door-vinyl.pdf: CMYK, outlines, page 150 x 75 mm
+PASS svg-clean signage/sidra-van-side.svg: paths only, viewBox set
+PASS palette signage/sidra-van-side.svg: every colour is in the palette
+PASS signage-svg signage/sidra-van-side.svg: 3200 x 1200 mm at 1:20, clear space 140.59 mm kept
+PASS signage-pdf signage/sidra-van-side.pdf: CMYK, outlines, page 160 x 60 mm
+
+9 files, 0 failing checks
+## mockups-proof
+mockups/sidra-card.png 58317 bytes sha256 9d27d262d9204607
+  ok   palette: mockups/sidra-card.png: 1600x1000, in the palette
+  ok   mockup-logo: mockups/sidra-card.png: logo shown, Arabic right to left
+mockups/sidra-bag.png 31740 bytes sha256 241f7f7923eddeb6
+  ok   palette: mockups/sidra-bag.png: 1600x1000, in the palette
+  ok   mockup-logo: mockups/sidra-bag.png: logo shown, Arabic right to left
+mockups/sidra-shirt.png 24961 bytes sha256 d2a90e11c27d9800
+  ok   palette: mockups/sidra-shirt.png: 1600x1000, in the palette
+  ok   mockup-logo: mockups/sidra-shirt.png: logo shown, Arabic right to left
+mockups/sidra-box.png 38770 bytes sha256 8dc47e2ed284c53c
+  ok   palette: mockups/sidra-box.png: 1600x1000, in the palette
+  ok   mockup-logo: mockups/sidra-box.png: logo shown, Arabic right to left

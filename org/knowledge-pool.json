@@ -617,23 +617,23 @@
  "segments": {
   "website/studies": {
    "files": 2758,
-   "bytes": 14653090
+   "bytes": 14654472
   },
   "logo-and-identity/studies": {
    "files": 2252,
    "bytes": 11227498
   },
   "social-content/studies": {
-   "files": 2515,
-   "bytes": 12852649
+   "files": 2519,
+   "bytes": 12874318
   },
   "social-campaigns/studies": {
-   "files": 2686,
-   "bytes": 13807793
+   "files": 2690,
+   "bytes": 13829462
   },
   "website/order-steps": {
    "files": 60,
-   "bytes": 405193
+   "bytes": 405128
   },
   "logo-and-identity/order-steps": {
    "files": 34,
@@ -657,31 +657,31 @@
   },
   "social-content/craft": {
    "files": 1584,
-   "bytes": 10376671
+   "bytes": 10378827
   },
   "social-campaigns/craft": {
    "files": 1666,
-   "bytes": 10952253
+   "bytes": 10952674
   },
   "website/craft": {
-   "files": 1705,
-   "bytes": 11082601
+   "files": 1706,
+   "bytes": 11094610
   },
   "logo-and-identity/craft": {
    "files": 904,
-   "bytes": 6151896
+   "bytes": 6151831
   },
   "seo-geo/craft": {
    "files": 950,
-   "bytes": 6592361
+   "bytes": 6592296
   },
   "ugc-photo-video/craft": {
-   "files": 1473,
-   "bytes": 9980551
+   "files": 1477,
+   "bytes": 10002095
   },
   "ugc-photo-video/studies": {
    "files": 983,
-   "bytes": 5499151
+   "bytes": 5500533
   },
   "seo-geo/studies": {
    "files": 829,
@@ -689,7 +689,7 @@
   },
   "website/rules": {
    "files": 30,
-   "bytes": 278893
+   "bytes": 270972
   },
   "social-content/rules": {
    "files": 30,
@@ -764,9 +764,9 @@
   "LEDGER.md": [
    "Project Ledger",
    "The owner's decisions and standing instructions...",
-   "1b6d5248052b3b75",
+   "6712c64808b8fdb3",
    "rules",
-   213145
+   213585
   ],
   "docs": {
    "benchmarks": {
@@ -10784,7 +10784,7 @@
     "rules-in-force.md": [
      "Rules in force: the owner's ledger, one line each",
      "Generated from LEDGER.md by tools/build-pool.mj...",
-     "2e1f45eaf3d17c20",
+     "dd2a6484a5be7801",
      "order-steps",
      13679
     ]
@@ -29224,9 +29224,9 @@
     "SKILL.md": [
      "Managing Director",
      "You own the agency's direction, money and stand...",
-     "3429ce8800b8e290",
+     "88596bb8164498c7",
      "order-steps",
-     14811
+     14746
     ],
     "checklists": {
      "monthly-review-checks.md": [
@@ -32435,9 +32435,9 @@
     "judging.md": [
      "Judging a result",
      "You cannot watch or hear. Judge from what the p...",
-     "a72118aa5d89a106",
+     "71dd3ab8b20ded54",
      "craft",
-     10151
+     10637
     ],
     "model-parameters.md": [
      "Model parameters, dated",
@@ -32561,16 +32561,16 @@
     "video-from-image.md": [
      "Video from a still, or between frames",
      "Verified: 2026-12-20",
-     "1ccfbb4c3e05d3ae",
+     "4f24a6c983bc0182",
      "craft",
-     7359
+     7777
     ],
     "video-from-text.md": [
      "Requests for video from text",
      "Verified: 2026-12-20",
-     "d041295e758a8ab6",
+     "f5a4918ee5706c0c",
      "craft",
-     4689
+     5107
     ],
     "voice-arabic.md": [
      "Arabic and Gulf voice, names, numbers and dates",
@@ -32598,7 +32598,7 @@
     "SKILL.md": [
      "Motion design",
      "Used by the motion designer, the graphic design...",
-     "c668d46631cf1c32",
+     "3c8784e509250309",
      "craft",
      12576
     ],
@@ -39720,9 +39720,9 @@
      "generated-film-for-reels.md": [
       "Generated film for reels and stories (the `film...",
       "A reel or a story is a video and carries exactl...",
-      "b07442d264927458",
+      "ee2a7f74c0d1a52f",
       "craft",
-      3419
+      5154
      ],
      "inbox-and-dms.md": [
       "Playbook: direct messages: care and selling in...",
@@ -43351,9 +43351,9 @@
     "SKILL.md": [
      "Video editing",
      "Used by the social media manager, graphic desig...",
-     "f397f20beb19ef70",
+     "4b99c2379715f6c1",
      "craft",
-     8674
+     9116
     ],
     "arabic-titles.md": [
      "Arabic and bilingual titles",
@@ -43618,6 +43618,34 @@
      "craft",
      6082
     ],
+    "performance-action.md": [
+     "Action beats and body physics for generated mov...",
+     "Verified: 2026-12-21",
+     "f3f3097fba0aaf55",
+     "craft",
+     5581
+    ],
+    "performance-faces.md": [
+     "Face, gaze, blink and breath for generated people",
+     "Verified: 2026-12-21",
+     "99e0202791b9ea83",
+     "craft",
+     6532
+    ],
+    "performance-failures.md": [
+     "Performance failure signs: the review checks fo...",
+     "Verified: 2026-12-21",
+     "08dddd4073ee3d45",
+     "craft",
+     4181
+    ],
+    "performance-prompts.md": [
+     "Saying performance in a prompt: Muse Video 2.0...",
+     "Verified: 2026-12-21",
+     "7be9dc29f083c9c3",
+     "craft",
+     3551
+    ],
     "problem-solving.md": [
      "Problem-solving",
      "Read when footage is limited, audio is flawed,...",
@@ -43663,9 +43691,9 @@
     "sources.md": [
      "Sources",
      "audio signals",
-     "a159f6e4a42360a5",
+     "aa50a09f5d155591",
      "studies",
-     19635
+     21017
     ],
     "storytelling.md": [
      "Storytelling judgement",
@@ -44003,16 +44031,16 @@
     "SKILL.md": [
      "Web blocks",
      "Generated from the `WEB_BLOCKS` of each package...",
-     "9c9a60cfc9630df7",
+     "93ff91701e0694f3",
      "craft",
-     2969
+     3057
     ],
     "background.md": [
      "Web blocks: background",
      "Generated by `npm run gen`. Do not edit by hand.",
-     "4a15ef6eb09b25e2",
+     "6d6218f4826a7b1d",
      "craft",
-     2326
+     2294
     ],
     "camera.md": [
      "Web blocks: camera",
@@ -44024,23 +44052,30 @@
     "embed.md": [
      "Web blocks: embed",
      "Generated by `npm run gen`. Do not edit by hand.",
-     "7c63f8ac22ec31e6",
+     "383d6ac937c4a23e",
      "craft",
-     1377
+     1315
+    ],
+    "enums.md": [
+     "Web block props and enums",
+     "Generated by `npm run gen`. Do not edit by hand...",
+     "3f819be3cb5bebfa",
+     "craft",
+     8640
     ],
     "interact.md": [
      "Web blocks: interact",
      "Generated by `npm run gen`. Do not edit by hand.",
-     "0b3d0ac8f48be865",
+     "960f81d75aff0dc0",
      "craft",
-     6322
+     7364
     ],
     "layers.md": [
      "Web blocks: layers",
      "Generated by `npm run gen`. Do not edit by hand.",
-     "51924388839b77ed",
+     "61865417f3b3f403",
      "craft",
-     3273
+     3131
     ],
     "media.md": [
      "Web blocks: media",
@@ -44059,37 +44094,37 @@
     "pictures.md": [
      "Web blocks: pictures",
      "Generated by `npm run gen`. Do not edit by hand.",
-     "6706084a4d8dea3e",
+     "066ed5a07a825938",
      "craft",
-     13190
+     13121
     ],
     "placeable.md": [
      "Web page build: the gates and the blocks",
      "Generated by `npm run gen` from the block catal...",
-     "876c2d1d5aac5ff3",
+     "9c95657d5a5fd81e",
      "rules",
-     40721
+     32800
     ],
     "scene.md": [
      "Web blocks: scene",
      "Generated by `npm run gen`. Do not edit by hand.",
-     "f6c646259bcaf3ef",
+     "4ec35440b8cfca07",
      "craft",
-     12368
+     12840
     ],
     "scroll.md": [
      "Web blocks: scroll",
      "Generated by `npm run gen`. Do not edit by hand.",
-     "8cc5072a31b364ae",
+     "ea7b47bb0c4e8f92",
      "craft",
-     2146
+     4472
     ],
     "shaders.md": [
      "Web blocks: shaders",
      "Generated by `npm run gen`. Do not edit by hand.",
-     "318ee31e05b681cb",
+     "d35a88ee2c44e878",
      "craft",
-     20138
+     19477
     ],
     "style.md": [
      "Web blocks: style",
@@ -44101,9 +44136,9 @@
     "text.md": [
      "Web blocks: text",
      "Generated by `npm run gen`. Do not edit by hand.",
-     "7319d8bea5146bea",
+     "74f8859fb0dff636",
      "craft",
-     3657
+     3629
     ],
     "type.md": [
      "Web blocks: type",
@@ -44115,9 +44150,9 @@
     "ui.md": [
      "Web blocks: ui",
      "Generated by `npm run gen`. Do not edit by hand.",
-     "da7afc780847e678",
+     "8b13d7346f914138",
      "craft",
-     7043
+     6992
     ],
     "utility.md": [
      "Web blocks: utility",

@@ -10,7 +10,7 @@
 import fs from 'node:fs';
 import os from 'node:os';
 import path from 'node:path';
-import { createHash } from 'node:crypto';
+import { createHash, randomUUID } from 'node:crypto';
 import { ALPHA_KINDS, SEAM_PROPS, STEPS_TEXT, extraParts, makeOverlays,
   prepareMotion, stepsRefusal, thenClips } from './social-motion-steps.mjs';
 import { alphaOut, batchOf, batchRefusal, dialogueOf, fillProps,
@@ -194,7 +194,11 @@ export async function renderMotion({ motion, plate, id, dir, doors }) {
   const hash = createHash('sha256').update(plate).digest('hex')
     .slice(0, 16);
   const plates = path.join(studioDir, 'assets', 'plates');
-  const plateFile = path.join(plates, `${hash}.png`);
+  // the name is this render's own: two renders of one plate at once
+  // (two orders, two test runs) must not meet the file the other is
+  // using, nor remove it when they finish
+  const own = `${hash}-${process.pid}-${randomUUID().slice(0, 8)}`;
+  const plateFile = path.join(plates, `${own}.png`);
   // made frames must sit inside the studio's folders to be read
   const madeRoot = path.join(studioDir, 'assets', 'made');
   fs.mkdirSync(madeRoot, { recursive: true });
@@ -207,7 +211,7 @@ export async function renderMotion({ motion, plate, id, dir, doors }) {
     const prep = await prepareMotion(row ? { ...motion, props:
       await fillProps(motion.props, row) } : motion);
     ov = await makeOverlays(prep);
-    const rel = `../assets/plates/${hash}.png`;
+    const rel = `../assets/plates/${own}.png`;
     let made;
     if (isMade(prep)) {
       const m = await makeLayers({ motion: prep, work, doors, ctx: {

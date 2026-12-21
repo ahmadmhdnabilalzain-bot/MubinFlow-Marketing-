@@ -22,7 +22,8 @@ export type TikTokOptions = {
    * unset, which a restart forgets: a host must give a durable one. */
   ledger?: TtLedger;
   /** Bytes of a file, and a short-lived public address for it. */
-  files?: Pick<MarketingFiles, "read" | "publicAddress">;
+  files?: Pick<MarketingFiles, "read" | "publicAddress"> & Partial<
+  Pick<MarketingFiles, "readToFile">>;
   /** Seconds a file's public address lasts; 1 hour if unset (the
    * page gives the pull one hour to finish). */
   addressTtlSeconds?: number;
@@ -47,7 +48,9 @@ export type TikTokOptions = {
  * profile's id for the file. */
 export type FileCheck = (i: {
   client: string; platform: "tiktok"; kind: string; profile: string;
-  file: string; bytes: Uint8Array;
+  file: string; bytes?: Uint8Array;
+  /** A film is checked where it lies on disk, never held whole. */
+  path?: string;
 }) => Promise<{ ok: true } | { ok: false; differences: string[] }>;
 
 export type TtCtx = {

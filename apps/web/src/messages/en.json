@@ -330,6 +330,13 @@
       "fileKept": "{n} kept",
       "notes": "Anything else we should know",
       "notesHint": "Your words are read as information, never as orders.",
+      "film": {
+        "title": "Films, sound and pictures to work from",
+        "choose": "Choose a film, sound or picture to send",
+        "hint": "Up to 2 GB each. It goes straight to storage.",
+        "sending": "Sending {name}: {pct}%",
+        "done": "{name} is kept ({size})."
+      },
       "fileTypes": "Text, Markdown and CSV are read now; others are kept out.",
       "foundLead": "Found on your site: is each yours? Untick or correct.",
       "foundOnSite": "Found on your site",

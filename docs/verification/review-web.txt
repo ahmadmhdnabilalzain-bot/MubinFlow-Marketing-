@@ -57,3 +57,34 @@ Round 2 (lead's list):
   median, p90 >= median).
 Results: node --test on the touched files, see report; site-runtime vitest
 1237 pass, 0 fail.
+
+Round 3: delivery of a paid website order.
+CORRECTION of round 2: site-handover.mjs HAS a caller. The host's
+apps/web/src/server/zip-deliver.ts calls handoverSite (host-prod
+runner-wiring -> deliverSiteZip -> handoverSite -> marketingDeliverZip).
+My round-2 note searched tools/ only and was wrong.
+Changes: handoverSite now names any missing handover file (robots.txt,
+sitemap.xml, llms.txt, llms-full.txt, 404.html) and fails; deliverSiteZip
+runs the QA gate over every page of the delivered bundle
+(tools/lib/site-bundle-qa.mjs) and refuses with code qa-gate on a fault.
+Tests: tools/review-web-handover.test.mjs (4),
+apps/web/tests/review-zip-deliver.test.ts (3: files in the zip, QA fault
+stops delivery and keeps no zip, real gate passes).
+Free scripted proof, re-run today: the stood-in website journey (no paid
+call), npx vitest run --config vitest.journeys.config.ts
+tests/journeys/website-launch.test.ts, with GU_PROOF_FILE; 2 passed (en, ar).
+Lines of its story (en; the ar walk is the same):
+[en] no domain: the hand-over waits (delivered 0, zip files 0); the client was told: "Your website is built and ready. Before we hand it over we need the web address (domain na"
+[en] domain named: the layer was written at hand-over; robots, sitemap, llms, the 404 page, the canonical and og:image (the hero picture, beside index.html) are in the zip
+[en] hand-over: zip delivered for C-0001-J001; zip holds 43 files: 404.html, demo-bakery-hero-picture.png, index.html, llms-full.txt, llms.txt, robots.txt, sitemap.xml, guide/index.html, guide/godaddy.html, guide/namecheap.html, g
+Not re-run: apps/web/scripts/w-k-zip-reports-run.ts refuses origin-unknown
+(its fixture names no domain and has no -hero-picture file); it did so
+before this round and is a stale script, not a delivery fault.
+
+Round 3b: apps/web/scripts/w-k-zip-reports-run.ts repaired (it was stale:
+no domain, no -hero-picture file, its own JSON-LD in the page so the layer
+added no tags, a logo link of 21 px, and a generic logo name that the
+handover renames, which orphaned its asset record). It now names
+rimal-cafe.ae, holds the hero picture, and runs through the handover and
+the QA gate: "delivered C-0042-J001-v1.zip ... 110371 bytes", zip tested
+clean, font licence text beside the font. USD 0.

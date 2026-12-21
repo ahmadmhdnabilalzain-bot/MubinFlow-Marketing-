@@ -25,6 +25,21 @@ WORKDIR /app
 COPY . .
 RUN pnpm install --frozen-lockfile
 
+# The reframe, caption and video tools (runbook section 3b): one venv
+# with the three pinned requirement files, the three python variables,
+# and the studio fonts, fetched now so a start never downloads them.
+RUN python3 -m venv /opt/marketing-py \
+    && /opt/marketing-py/bin/pip install --no-cache-dir \
+         -r tools/py/requirements.txt \
+    && /opt/marketing-py/bin/pip install --no-cache-dir \
+         -r packages/captions/py/requirements.txt \
+    && /opt/marketing-py/bin/pip install --no-cache-dir \
+         -r packages/video-tools/py/requirements.txt \
+    && pnpm --filter @payroll/marketing-studio assets
+ENV REFRAME_PYTHON=/opt/marketing-py/bin/python \
+    CAPTIONS_PYTHON=/opt/marketing-py/bin/python \
+    VIDEO_TOOLS_PYTHON=/opt/marketing-py/bin/python
+
 # One image, three commands: app, worker, runner (and migrate once).
 # The configuration file is given by MARKETING_HOST_CONFIG.
 CMD ["pnpm", "--filter", "@payroll/marketing-host-prod", "app"]

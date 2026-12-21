@@ -2,6 +2,7 @@
 // it answers the way the pack says the service does and records every
 // call, so a test can see that nothing went to an account of ours.
 // Nothing here leaves the process.
+import { createReadStream } from "node:fs";
 import type { Http } from "./client";
 import type { LinkedAccount } from "./accounts";
 import type { Totals } from "./insights";
@@ -12,6 +13,12 @@ export type FakeZernio = { http: Http;
     spent: number; body: Record<string, unknown> }>;
   /** Totals the analytics answer gives for a range, by `from` date. */
   totals: Map<string, Totals>;
+  /** What the insights answer gives for a campaign's day. */
+  insights: Map<string, { clicks: number; impressions: number }>;
+  /** The currency the metrics answer names. */
+  currency: { v: string | null };
+  /** Daily rows the account metrics give, by ad account id. */
+  accountRows: Map<string, Record<string, unknown>[]>;
   /** What was PUT to the upload address: type, size, and any auth. */
   uploads: Map<string, { type: string; bytes: number;
     auth: string | undefined }>;
@@ -23,6 +30,11 @@ export function fakeZernio(accounts: LinkedAccount[]): FakeZernio {
   const posts = new Map<string, unknown>();
   const campaigns: FakeZernio["campaigns"] = new Map();
   const totals = new Map<string, Totals>();
+  const insights = new Map<string, { clicks: number;
+    impressions: number }>();
+  const jobs = new Map<string, Record<string, unknown> & { status: string }>();
+  const currency = { v: "AED" as string | null };
+  const accountRows = new Map<string, Record<string, unknown>[]>();
   const profiles = new Map<string, string>();
   const uploads: FakeZernio["uploads"] = new Map();
   const tiktokInfo = { privacyLevels: ["PUBLIC_TO_EVERYONE"],
@@ -48,7 +60,8 @@ export function fakeZernio(accounts: LinkedAccount[]): FakeZernio {
     }
     if (u.hostname === "upload.fake" && r.method === "PUT") {
       uploads.set(u.pathname, { type: r.headers["content-type"] ?? "",
-        bytes: r.bytes?.length ?? 0, auth: r.headers.authorization });
+        bytes: r.file ? await counted(r.file.path) : r.bytes?.length ?? 0,
+        auth: r.headers.authorization });
       return { status: 200, body: null };
     }
     if (/\/accounts\/[^/]+\/tiktok\/creator-info$/.test(path)) {
@@ -70,20 +83,72 @@ export function fakeZernio(accounts: LinkedAccount[]): FakeZernio {
     }
     if (path === "/analytics/dashboard") return { status: 200, body: {
       totals: totals.get(u.searchParams.get("fromDate") ?? "") ?? {} } };
-    if (path === "/ads/campaigns") {
+    const boost = /^\/ad-accounts\/([^/]+)\/boosts$/.exec(path);
+    if (boost) {
       const id = `camp-${campaigns.size + 1}`;
       campaigns.set(id, { paused: false, spent: 0, body: body ?? {} });
-      return { status: 201, body: { id } };
+      const job = { id: `job-${jobs.size + 1}`, type: "ad_boost",
+        status: "queued", progress: { done: 0, total: 1 }, result: {
+          platformCampaignId: id, campaignId: null, ads: [] }, errors: [] };
+      jobs.set(job.id, job);
+      return { status: 202, body: { ...job, result: null } };
     }
-    const m = /^\/ads\/campaigns\/([^/]+)\/(pause|spend)$/.exec(path);
-    const c = m ? campaigns.get(decodeURIComponent(m[1]!)) : undefined;
-    if (m && c) {
-      if (m[2] === "pause") c.paused = true;
-      return { status: 200, body: { spent: c.spent, results: 0,
-        paused: c.paused } };
+    if (path === "/campaigns/status-changes") {
+      const rows = ((body?.campaigns ?? []) as { platformCampaignId:
+        string }[]).map((x) => {
+        const c = campaigns.get(x.platformCampaignId);
+        if (!c) return { platformCampaignId: x.platformCampaignId,
+          updated: 0, skipped: 0, error: "no campaign",
+          errorCode: "invalid_resource_state" };
+        const was = c.paused;
+        c.paused = body?.status === "paused";
+        return { platformCampaignId: x.platformCampaignId,
+          updated: was === c.paused ? 0 : 1, skipped: was === c.paused ? 1
+            : 0, platformCampaignStatus: c.paused ? "PAUSED" : "ACTIVE" };
+      });
+      const job = { id: `job-${jobs.size + 1}`, type:
+        "campaign_bulk_status", status: "queued", progress: { done: 0,
+          total: rows.length }, errors: [], result: { totals: { updated:
+            rows.filter((x) => x.updated).length, skipped: rows.filter((
+              x) => x.skipped).length, failed: rows.filter((x) =>
+              "error" in x).length }, results: rows } };
+      jobs.set(job.id, job);
+      return { status: 202, body: { ...job, result: null } };
     }
+    const jm = /^\/jobs\/([^/]+)$/.exec(path);
+    if (jm) {
+      const j = jobs.get(decodeURIComponent(jm[1]!));
+      if (!j) return { status: 404, body: null };
+      j.status = j.status === "queued" ? "running" : "succeeded";
+      return { status: 200, body: j.status === "succeeded" ? j
+        : { ...j, result: null } };
+    }
+    if (path === "/metrics/campaigns") {
+      const ids = (u.searchParams.get("campaignId") ?? "").split(",");
+      const day = u.searchParams.get("fromDate") ?? "";
+      if (!u.searchParams.has("granularity")) return { status: 200, body: {
+        data: ids.filter((i) => campaigns.has(i)).map((i) => ({ platform:
+          "facebook", campaignId: i, currency: currency.v, metrics: {
+            spend: campaigns.get(i)!.spent, conversions: 0 } })) } };
+      return { status: 200, body: { data: ids.filter((i) => campaigns.has(
+        i)).map((i) => ({ platform: "facebook", campaignId: i, currency:
+        currency.v, daily: [{ date: day, spend: campaigns.get(i)!.spent,
+          ...(insights.get(i) ?? { clicks: 0, impressions: 0 }),
+          conversions: 0 }] })) } };
+    }
+    if (path === "/metrics/ad-accounts") return { status: 200, body: {
+      daily: accountRows.get(u.searchParams.get("adAccountId") ?? "")
+        ?? [] } };
     return { status: 404, body: null };
   };
-  return { http, calls, posts, campaigns, totals, uploads,
+  return { http, calls, posts, campaigns, totals, uploads, insights,
+    currency, accountRows,
     failNext: (p, s) => { fails.set(p, s); } };
+}
+
+/** The bytes of a file, counted as they are read in pieces. */
+async function counted(path: string): Promise<number> {
+  let n = 0;
+  for await (const p of createReadStream(path)) n += p.length;
+  return n;
 }

@@ -53,6 +53,7 @@ export async function socialOrderWiring({ records, model, base, jobsRoot,
       goals: f.brief.goals, tone: f.brief.tone };
   });
   const seams = socialSeams({ agents, briefOf, base, platform, jobsRoot,
+    hashtags: true,
     // client memory is on for every real order (rule 4vy)
     memory: memory !== false,
     catalogue: catalogue ?? await catalogueSummary(),

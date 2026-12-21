@@ -32,8 +32,10 @@ const TABLE: Record<string, string> = {
   "google-business-profile:video": "gbp.video",
 };
 
+/** A file to check: its bytes (small), or the path where it lies on
+ * disk (a film, which is never held whole). */
 export type CheckInput = { client: string; platform: string; kind: string;
-  file: string; bytes: Uint8Array; profile?: string };
+  file: string; bytes?: Uint8Array; path?: string; profile?: string };
 export type CheckAnswer = { ok: true }
   | { ok: false; differences: string[] };
 
@@ -47,9 +49,10 @@ export function profileCheck(today: () => string):
       `no delivery profile for ${i.platform} ${i.kind}`] };
     const dir = fs.mkdtempSync(path.join(os.tmpdir(), "profile-"));
     try {
-      const file = path.join(dir, `file.${i.file.split(".").pop()
-        ?? "bin"}`);
-      fs.writeFileSync(file, i.bytes, { mode: 0o600 });
+      const file = i.path ?? path.join(dir, `file.${i.file.split(".")
+        .pop() ?? "bin"}`);
+      if (!i.path) fs.writeFileSync(file, i.bytes ?? new Uint8Array(),
+        { mode: 0o600 });
       const r = await checkFile(file, p, { now: today() });
       const stale = r.stale ? [r.stale.message] : [];
       const all = [...r.differences, ...stale];

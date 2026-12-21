@@ -2,7 +2,7 @@
 
 ## START HERE (lead, 20 December 2026: new account)
 
-Updated: 2026-12-21T09:22Z
+Updated: 2026-12-21T09:50Z
 
 Rule 4uw: the lead pushes this file at least every 30 minutes while
 work runs. Live state is in "Running now" below. Rule 4ux: when load
@@ -39,6 +39,17 @@ of `claude/keen-hawking-l3f8cw`). Older state is in
   in parallel (image-look, mockup-still, mark-3d, relight-order; they
   append to web-bake-blocks.mjs and web-notes.mjs, resolve at merge).
   Chain E (cursor, fx, scroll blocks) starts after D merges. 24 running.
+- 09:50: merged chain-e, fix-large-media r2, w-review-logo (4 kit
+  bugs), w-social-calendar r2 (16/30 in host-prod form, insights
+  hours), fix-merge-film (film-a, Arabic to fixtures); regen green,
+  audit 0, check 8 pass. Started W-CONCAT-SURVEY (own-code editor
+  gaps, AGPL tool not run). Owner sources routed: explainer and
+  launch video shapes to W-AD-SCRIPTS; short-film toolkit points to
+  W-VIDEO-ACTING. Owner: add craft we lack (CGI, VFX, SFX, motion
+  graphics): brief w-craft-pack.md, four slices started. Round 2/3
+  sent: logo (Arabic in logo-naming, BARRED false holds, kit full),
+  calendar (insights sync, capacity source), suite-3 (order-watch,
+  live-fix-social, arabic word, capc stub).
 - 09:22: merged W-RETRIEVAL r2+r3 (rerank on, Dockerfile in
   packages/host-prod/deploy), fix-large-media (4wj enforced),
   w-review-web, W-GAP-TRIAGE (after-launch status; 254 rows left).

@@ -101,9 +101,9 @@ export function forecastPlan(plan: Pick<AdsPlan, "platforms">,
 /** What the first days showed on one platform. */
 export type Seen = { days: number; spendAed: number; clicks: number;
   impressions: number };
-/** The pause rule applied: why the platform must pause, or null. */
-export function pauseCheck(f: AdsForecast, platform: AdsPlatform,
-  seen: Seen): string | null {
+/** The pause rule applied: which cost is above the range, or null. */
+export function pauseKind(f: AdsForecast, platform: AdsPlatform,
+  seen: Seen): { kind: "click" | "thousand"; high: number } | null {
   const p = f.platforms.find((x) => x.platform === platform);
   const row = FORECAST_ROWS[platform];
   if (!p || !row || seen.days < f.pause.afterDays || seen.spendAed <= 0) {
@@ -111,15 +111,24 @@ export function pauseCheck(f: AdsForecast, platform: AdsPlatform,
   }
   if (row.cpc) {
     const per = seen.clicks > 0 ? seen.spendAed / seen.clicks : Infinity;
-    if (per > row.cpc.high) return `cost per click is above the range `
-      + `(an estimate of up to AED ${row.cpc.high})`;
+    if (per > row.cpc.high) return { kind: "click", high: row.cpc.high };
   }
   if (row.cpm && seen.impressions > 0) {
     const per = seen.spendAed / seen.impressions * 1000;
-    if (per > row.cpm.high) return `cost per thousand is above the range `
-      + `(an estimate of up to AED ${row.cpm.high})`;
+    if (per > row.cpm.high) return { kind: "thousand", high: row.cpm.high };
   }
   return null;
+}
+
+/** The pause rule applied: why the platform must pause, or null. */
+export function pauseCheck(f: AdsForecast, platform: AdsPlatform,
+  seen: Seen): string | null {
+  const k = pauseKind(f, platform, seen);
+  if (!k) return null;
+  return k.kind === "click" ? `cost per click is above the range `
+    + `(an estimate of up to AED ${k.high})`
+    : `cost per thousand is above the range `
+    + `(an estimate of up to AED ${k.high})`;
 }
 
 /** The platforms the forecast refuses, with the reason. */
@@ -128,15 +137,17 @@ export const refusals = (f: AdsForecast): string[] => f.platforms
 
 const n = (x: number) => x.toLocaleString("en-GB");
 /** The forecast table as plain lines, each with its source. */
-export function forecastLines(f: AdsForecast): string[] {
+export function forecastLines(f: AdsForecast, withSources = true):
+string[] {
+  const src = (x: string[]) => withSources
+    ? `; source ${x.join(", ")}` : "";
   const out = [`Forecast (all figures are estimates, made ${f.made})`];
   for (const p of f.platforms) {
     for (const r of [p.impressions, p.clicks]) if (r) out.push(`${p.platform} `
       + `${r.unit}: ${n(r.low)} to ${n(r.high)}, planning ${n(r.planning)} `
-      + `(estimate; source ${r.sources.join(", ")})`);
+      + `(estimate${src(r.sources)})`);
     if (p.minimum) out.push(`${p.platform} daily minimum: AED `
-      + `${p.minimum.dailyAed} (estimate; source ${p.minimum.sources
-        .join(", ")})`);
+      + `${p.minimum.dailyAed} (estimate${src(p.minimum.sources)})`);
     if (p.refused) out.push(`${p.platform} refused: ${p.refused}`);
     for (const t of p.notes) out.push(`${p.platform}: ${t}`);
   }

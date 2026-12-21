@@ -191,8 +191,7 @@ Props (JSON):
 
 ## ui-motion-piece
 
-Loaders, an AI thinking state, an assistant pill, an orb, a glow card
-and chart bars as plain HTML and CSS.
+Small motion pieces (the id prop) as plain HTML and CSS.
 
 **Package:** `@payroll/marketing-ui-motion`, `uiMotionPiece` (markup)
 **Needs:** none

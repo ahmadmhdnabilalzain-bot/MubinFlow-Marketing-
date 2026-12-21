@@ -3,6 +3,7 @@
 // holds only the result: a picture, or a clip played by the one runtime
 // (a still poster under reduced motion). The source is always a file of
 // the order, never a sample. What cannot be baked for a page says why.
+import { withEnumRef } from './web-enums.mjs';
 import crypto from 'node:crypto';
 import fs from 'node:fs';
 import path from 'node:path';
@@ -196,7 +197,8 @@ export async function bakeAll(html, ctx, cat) {
     try { given = m.propsText ? JSON.parse(m.propsText) : {}; } catch {
       faults.push(`${m.id}: data-mf-props is not valid JSON`); continue;
     }
-    const bad = t.validateValue(d.props, given, `${m.id}.props`);
+    const bad = withEnumRef(d, t.validateValue(d.props, given,
+      `${m.id}.props`));
     if (bad.length) { faults.push(...bad); continue; }
     const props = { ...t.defaultsOf(d.props), ...given };
     const r = await MAKERS[m.id]({ props, m, dir: ctx.dir,

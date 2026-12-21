@@ -8,6 +8,7 @@ import { socialSeams } from './social-order-seams.mjs';
 const base = fs.mkdtempSync(path.join(os.tmpdir(), 'seams-'));
 const AR = /[\u0600-\u06FF]/;
 const post = { kind: 'post', platform: 'instagram', day: '2026-12-28',
+  hashtags: ['#bakery', '#Dubai', '#KestrelBakery'],
   picture: 'Loaves on marble in morning light',
   caption: { en: 'We bring freshly baked goodness your way.',
     ar: 'نخبز لكم كل صباح.' } };
@@ -67,4 +68,22 @@ for (const [name, agents] of [['write', { write: async () => [bad] }],
     (e) => /4sv/.test(e.message));
 }
 out.gated = gated;
+// hashtags (on in the production wiring): a banned tag goes back to the
+// writer; a writer that never fixes it stops the order
+{
+  const tags = { ...post, hashtags: ['#followforfollow', '#bakery'] };
+  let fixed = 0;
+  const mk = (repair) => socialSeams({ agents: { write: async () => [tags],
+    seat: async () => ({ ok: true }), repair }, base, hashtags: true,
+  platform: 'instagram', jobsRoot: path.join(base, 'jobs'),
+  job: 'INT-social-h', briefOf: async () => ({ business: 'K',
+    sector: 'bakery', goals: 'orders', tone: 'warm' }) });
+  const good = await mk(async (_b, p, why) => { fixed++;
+    return { ...p, hashtags: ['#bakery', '#UAE'] }; })
+    .makeSet('c', 'o-h1', 1, '2026-12-21T08:00:00Z');
+  const bad = await mk(async (_b, p) => p)
+    .makeSet('c', 'o-h2', 1, '2026-12-21T08:00:00Z');
+  out.hashtags = { fixed, ok: good.ok, tags: good.pieces?.[0]?.hashtags,
+    refused: bad.ok === false && /hashtags/.test(bad.message) };
+}
 console.log(JSON.stringify(out));

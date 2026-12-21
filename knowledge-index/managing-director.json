@@ -2,25 +2,25 @@
  {"dir":"","files":[
   {"file":
    "SKILL.md",
-   "hash":"215c24b472",
+   "hash":"fee5331d5b",
    "tags":[
    "frameworks","playbook","agency","read","proposals","checklist",
-   "pricing","client"
+   "client","price"
   ],"sections":[
    [14,1,"Managing Director"],
    [16,2,"Role in brief"],
    [25,2,"Task words, then file"],
-   [90,2,"Operating principles"],
-   [114,2,"Definition of done"],
-   [122,2,"Acting alone"],
-   [146,2,"Escalation"],
-   [156,2,"Router"],
-   [157,3,"Playbooks"],
-   [177,3,"Frameworks"],
-   [201,3,"Templates"],
-   [206,3,"Examples"],
-   [215,3,"Checklists"],
-   [227,3,"Reference"]
+   [89,2,"Operating principles"],
+   [113,2,"Definition of done"],
+   [121,2,"Acting alone"],
+   [145,2,"Escalation"],
+   [155,2,"Router"],
+   [156,3,"Playbooks"],
+   [176,3,"Frameworks"],
+   [200,3,"Templates"],
+   [205,3,"Examples"],
+   [214,3,"Checklists"],
+   [226,3,"Reference"]
   ]},
   {"file":
    "g12-index.md",

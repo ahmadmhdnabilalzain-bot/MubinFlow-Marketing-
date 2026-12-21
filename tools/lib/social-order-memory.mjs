@@ -8,6 +8,7 @@ import {
 import { historyOf } from './client-history.mjs';
 import { noveltyProblems } from './client-novelty.mjs';
 import { readRecord } from './client-record.mjs';
+import { gateCopy } from './social-order-text.mjs';
 
 const day = () => new Date().toISOString().slice(0, 10);
 
@@ -15,7 +16,7 @@ const day = () => new Date().toISOString().slice(0, 10);
  * writer's piece as kept. */
 export function socialMemory({ on, base, dir, written }) {
   const memDir = (c) => clientDirIn(base, c);
-  return {
+  const self = {
     /** The brief the agents read, with the history; the signed brief
      * (written to disk) stays the plain one. */
     briefWith: (plain) => (!on ? plain : async (c, o) => ({
@@ -39,6 +40,32 @@ export function socialMemory({ on, base, dir, written }) {
           day: p.day, platform: p.platform, kind: p.kind }, p.id),
         pictures: await hashesOf(dir(c, o), [`${p.id}.png`]) })));
       fileDelivered(memDir(c), prints);
+    },
+  };
+  return { ...self, guards: (d) => guardsOf(self, d) };
+}
+
+/** The two refusals of a repeat (rules 4vc, 4vy). A post that repeats
+ * the client's earlier idea, hook or copy goes back to the writer with
+ * the earlier piece named, twice at most; a picture within the named
+ * distance of an earlier one refuses the set. */
+function guardsOf(mem, { agents, door, briefOf, catalogue }) {
+  return {
+    async fresh(c, o, w0, id) {
+      let cur = w0;
+      for (let tries = 0; ; tries++) {
+        const why = mem.textProblems(c, o, cur, id);
+        if (!why.length) return cur;
+        if (tries === 2) throw new Error(`the post ${id} repeats the `
+          + `client's earlier work: ${why.join('; ')}`);
+        cur = gateCopy(await door('social-repair', 'copywriter', c, o,
+          async () => agents.repair(await briefOf(c, o), cur,
+            why.map((x) => `client memory: ${x}`), catalogue)));
+      }
+    },
+    async samePicture(c, o, id) {
+      const why = await mem.pictureProblems(c, o, id);
+      if (why.length) throw new Error(why.join('; '));
     },
   };
 }

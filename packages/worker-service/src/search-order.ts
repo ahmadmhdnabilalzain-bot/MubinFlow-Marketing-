@@ -191,11 +191,13 @@ async function run(o: SearchOrder, s: Step, p: SearchPorts, at: string,
   if (why) throw new Error(why);
   if (s.id.startsWith("fix-")) return fixRun(o, p, s.id, at);
   if (s.id.startsWith("audit-")) {
-    o.findings.push(...await p.audit(s.id, o.site));
-    if (s.id === "audit-geo" && p.geoRead) {
-      const geo = geoFilesOf(await p.geoRead(o.site), o.brief, at);
-      if (Object.keys(geo).length > 0) o.geo = geo;
-    }
+    // everything is read before the order is changed: a retried step
+    // after a failed page read never adds its findings twice
+    const got = await p.audit(s.id, o.site);
+    const geo = s.id === "audit-geo" && p.geoRead
+      ? geoFilesOf(await p.geoRead(o.site), o.brief, at) : {};
+    o.findings.push(...got);
+    if (Object.keys(geo).length > 0) o.geo = geo;
   } else if (s.id === "themes") {
     o.themes = themesOf({ site: o.site, at, findings: o.findings,
       ...(o.brief ? { brief: o.brief } : {}) });

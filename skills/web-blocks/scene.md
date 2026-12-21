@@ -46,9 +46,8 @@ Props (JSON):
 
 ## env-scene
 
-A real-time three.js world behind text: sky, coast, desert terrain,
-interior, abstract shapes, dunes, a skyline, a product studio or an
-arcade of arches, lit by a chosen rig and finish.
+A real-time three.js world behind text, lit by a chosen rig and
+finish.
 
 **Package:** `@payroll/marketing-env-scenes`, `envRenderer` (mount)
 **Needs:** none
@@ -119,6 +118,27 @@ Props (JSON):
 - `force` (number, default `1`): How hard the pointer pushes. values: 0 to
   4
 
+## fx-piece
+
+A live 3D piece behind the mount; tunnel, helix and tilt show the
+mount's own pictures as cards.
+
+**Package:** `@payroll/marketing-site-shaders`, `mount` (mount)
+**Needs:** none
+**Budget:** 20000 bytes gzip, 24 ms a frame
+**Reduced motion:** A flat ground in the first colour; the content
+stays.
+**Right to left:** yes; It is drawn behind the content.
+**No-script fallback:** The mount's own words and pictures on a flat
+ground.
+
+Props (JSON):
+
+- `name` (string, default `blob`): The piece. values: tunnel, helix, tilt,
+  blob, glass, sculpt, star, beams, orb
+- `colours` (array, default `[]`): 2 to 6 brand colours, the ground first;
+  no beige or purple
+
 ## globe
 
 A slow globe of the UAE with the seven emirates pinned and arcs drawn
@@ -145,10 +165,9 @@ Props (JSON):
 
 ## ktx2-model
 
-Loads a glTF with compressed KTX2 textures and falls back to a plain
-file where the GPU lacks the format. The page keeps the Meshopt path
-only and bans unsafe-eval, so KTX2 textures fall back to the plain
-copy.
+Loads a glTF with compressed KTX2 textures; falls back to a plain file
+where the GPU lacks the format (the page bans unsafe-eval, so KTX2
+falls back to the plain copy).
 
 **Package:** `@payroll/marketing-site-runtime`, `loadModel` (mount)
 **Needs:** model
@@ -243,8 +262,8 @@ Props (JSON):
 
 ## sdf-solid
 
-A raymarched 3D solid in clay, lacquer, metal, glass or matcap, drawn
-in one WebGL2 shader over the page picture.
+A raymarched 3D solid drawn in one WebGL2 shader over the page
+picture.
 
 **Package:** `@payroll/marketing-sdf-solids`, `solidRenderer` (mount)
 **Needs:** picture

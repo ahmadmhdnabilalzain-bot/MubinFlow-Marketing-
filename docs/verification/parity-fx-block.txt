@@ -1,0 +1,85 @@
+parity-fx-block: free local proof, 21 December 2026 (LEDGER 4kg)
+Branch claude/gap-parity-web-chain-e. Closes technique T16 of
+docs/plan/parity/web-a.md (the live 3D and perspective pieces of
+packages/site-shaders, placeable by an order). No model call, no paid
+service, no real order (4wg). Nothing is judged (4tr): every line below
+is a number.
+
+WHAT WAS BUILT
+- packages/site-shaders/src/web-blocks.ts: block fx-piece, props name
+  (tunnel, helix, tilt, blob, glass, sculpt, star, beams, orb) and
+  colours (2 to 6 hex, the ground first). Exported from the package index.
+- tools/lib/web-runtime/fx/fx-piece.ts: the adapter, its own frame loop
+  over the library's drawer: pointer and page scroll reach the shader,
+  the loop runs only while the mount is on screen, the library's
+  FrameBudget gives the piece up after a run of slow frames. Reduced
+  motion, no WebGL and a low-power hint (fallback.ts choose()) draw a
+  flat ground in the first colour, never a gradient. tunnel, helix and
+  tilt show the mount's own <img> files as cards (one atlas, 4 by 3
+  cells, cycled); the pictures stay in the page for readers.
+- tools/lib/web-runtime/fx/fx-check.mjs (called from stage/checks.mjs):
+  orb is refused with the rule (ui-bans-2 part C: orbs used to mean
+  "smart"); beige and saturated purple colours are refused; fewer than 2
+  or more than 6 colours refused; a card piece with no picture, a
+  picture that is not a file of the order or has no alt text is refused.
+- tools/lib/web-runtime/registry.mjs: adapter and a short hint.
+- org/web-blocks.json and skills/web-blocks regenerated (npm run
+  gen:web-blocks) and ingested (node tools/pool.mjs ingest-generated).
+
+NAMES
+The plan names ten files. fx-sphere.ts holds the studio light that blob
+and glass share; it is not an effect of its own, so the name for it is
+blob. fx-orb is listed and refused. Nine names in the enum, eight placed.
+
+TESTS (each fails without the change)
+- tools/web-fx-piece.test.mjs: 6 passed. With the registry entry
+  removed: 0 passed, 6 failed. With the check call removed: 3 passed,
+  3 failed (orb, colours, missing pictures).
+  The budget test makes every frame report 50 ms: the canvas is removed
+  and the flat ground returns. The browser test: reduced motion mounts
+  no canvas and shows the first colour; words and pictures are in the
+  page without script; no "gradient" in the script-free page.
+- packages/site-shaders/tests/web-blocks.test.ts: descriptor listable,
+  names are effects the library draws, stray props and bad colours
+  refused.
+- packages/site-shaders: vitest run 200 passed; tsc --noEmit clean.
+
+ORDER PATH
+An fx-piece mount goes through assemble() (tools/lib/web-assemble.mjs):
+props validated against the catalogue, the check above, then the adapter
+is bundled (page runtime gzip 22146 bytes; declared 20000 for the block).
+
+LIVE RUN (node --import tsx tools/live/parity-fx-block.mjs)
+Built through assemble() with three stand-in card pictures, opened in
+headless Chromium (software GL), mount 300 px high. Counts are of 1152
+sampled pixels of the mount: differsFromStill against the reduced-motion
+page, liveFramesDiffer between two live frames after the pointer moved.
+The software renderer is slower than a phone's GPU, so this run fixes the
+page's frame clock at 16 ms a frame; the budget is proven in the test.
+
+  390px tunnel: {"sampled":1152,"differsFromStill":791,"liveFramesDiffer":676,"state":"mounted 1","consoleErrors":0, reducedCanvases 0}
+  1440px tunnel: {"sampled":1152,"differsFromStill":988,"liveFramesDiffer":1025,"state":"mounted 1","consoleErrors":0, reducedCanvases 0}
+  390px helix: {"sampled":1152,"differsFromStill":626,"liveFramesDiffer":505,"state":"mounted 1","consoleErrors":0, reducedCanvases 0}
+  1440px helix: {"sampled":1152,"differsFromStill":942,"liveFramesDiffer":145,"state":"mounted 1","consoleErrors":0, reducedCanvases 0}
+  390px tilt: {"sampled":1152,"differsFromStill":851,"liveFramesDiffer":408,"state":"mounted 1","consoleErrors":0, reducedCanvases 0}
+  1440px tilt: {"sampled":1152,"differsFromStill":1048,"liveFramesDiffer":103,"state":"mounted 1","consoleErrors":0, reducedCanvases 0}
+  390px blob: {"sampled":1152,"differsFromStill":962,"liveFramesDiffer":413,"state":"mounted 1","consoleErrors":0, reducedCanvases 0}
+  1440px blob: {"sampled":1152,"differsFromStill":933,"liveFramesDiffer":119,"state":"mounted 1","consoleErrors":0, reducedCanvases 0}
+  390px glass: {"sampled":1152,"differsFromStill":1036,"liveFramesDiffer":268,"state":"mounted 1","consoleErrors":0, reducedCanvases 0}
+  1440px glass: {"sampled":1152,"differsFromStill":1122,"liveFramesDiffer":87,"state":"mounted 1","consoleErrors":0, reducedCanvases 0}
+  390px sculpt: {"sampled":1152,"differsFromStill":1037,"liveFramesDiffer":305,"state":"mounted 1","consoleErrors":0, reducedCanvases 0}
+  1440px sculpt: {"sampled":1152,"differsFromStill":1122,"liveFramesDiffer":80,"state":"mounted 1","consoleErrors":0, reducedCanvases 0}
+  390px star: {"sampled":1152,"differsFromStill":1037,"liveFramesDiffer":279,"state":"mounted 1","consoleErrors":0, reducedCanvases 0}
+  1440px star: {"sampled":1152,"differsFromStill":1073,"liveFramesDiffer":85,"state":"mounted 1","consoleErrors":0, reducedCanvases 0}
+  390px beams: {"sampled":1152,"differsFromStill":957,"liveFramesDiffer":393,"state":"mounted 1","consoleErrors":0, reducedCanvases 0}
+  1440px beams: {"sampled":1152,"differsFromStill":1078,"liveFramesDiffer":222,"state":"mounted 1","consoleErrors":0, reducedCanvases 0}
+
+Reading the numbers: state "mounted 1" is one canvas drawn. Every name at
+both widths drew, differed from the still and moved with the pointer, with
+0 console errors. The reduced-motion pages mounted no canvas and painted
+rgb(16, 21, 28), the first colour.
+
+RULES HELD
+No rival look or name. No price. UAE only. The bans (4sd to 4sh) are not
+weakened: the orb is refused, beige and purple grounds are refused, the
+still is a flat colour. The door ceiling is untouched.

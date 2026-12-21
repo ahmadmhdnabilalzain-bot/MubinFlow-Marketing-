@@ -23,8 +23,7 @@ const PKG = "@payroll/marketing-fx-distort";
 export const WEB_BLOCKS: WebBlockDescriptor[] = [
   { id: "distort-effects", package: PKG, family: "layers", kind: "mount",
     mount: "registerDistort",
-    what: "Six distortions a layer of the stack may carry: liquify, " +
-      "swirl, polar, stretch, flow and shatter.",
+    what: "Six distortions a layer of the stack may carry.",
     props: obj({
       effect: pick(DISTORT[0]?.id ?? "", DISTORT.map((d) => d.id),
         "Which distortion"),

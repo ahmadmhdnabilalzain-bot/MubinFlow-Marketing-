@@ -52,7 +52,7 @@ function cardScene(id: Identity, ground: string): Scene {
 
 function bagScene(id: Identity, ground: string): Scene {
   const ink = hexOf(id, id.ink), x = 480, y = 250, w = 640, h = 640;
-  const handle = (dx: number): Layer => ({ hex: mixHex(ink, BLACK, 0.2),
+  const handle = (dx: number): Layer => ({ hex: BLACK,
     cmds: poly([[x + w * dx - 70, y + 20], [x + w * dx - 40, y - 150],
       [x + w * dx + 40, y - 150], [x + w * dx + 70, y + 20],
       [x + w * dx + 46, y + 20], [x + w * dx + 22, y - 110],
@@ -64,7 +64,7 @@ function bagScene(id: Identity, ground: string): Scene {
       60, 30) }, handle(0.3), handle(0.7),
     { hex: ink, cmds: rrect(x, y, w, h, 10) },
     { hex: mixHex(ink, WHITE, 0.14), cmds: rrect(x, y, w, 56, 10) },
-    { hex: mixHex(ink, BLACK, 0.25), cmds: poly([[x + w, y + 20],
+    { hex: BLACK, cmds: poly([[x + w, y + 20],
       [x + w + 90, y + 70], [x + w + 90, y + h - 20], [x + w, y + h]]) },
     ...logo.layers] };
 }
@@ -80,7 +80,7 @@ function shirtScene(id: Identity, ground: string): Scene {
   return { name: "shirt", ground, logos: [logo], layers: [
     { ...shade(ground, ink, 0.18), cmds: rrect(cx - 280, 872, 560, 36, 18) },
     { hex: ink, cmds: body },
-    { hex: mixHex(ink, WHITE, 0.2), cmds: rrect(cx - 78, 140, 156, 52, 26) },
+    { hex: WHITE, cmds: rrect(cx - 78, 140, 156, 52, 26) },
     { hex: ground, cmds: rrect(cx - 62, 128, 124, 52, 26) }, ...logo.layers] };
 }
 

@@ -67,8 +67,11 @@ export interface MarketingFiles {
   putFile(client: string, input: {
     purpose: MarketingFilePurposeId; path: string; extension?: string;
   }): R<{ ref: string; size: number }>;
-  /** Reads a file as a stream, with its size. */
-  readStream(client: string, ref: string):
+  /** Reads a file as a stream, with its whole size. With `range` (both
+   * ends included, as in an HTTP `Range`) the stream holds those bytes
+   * only; a range outside the file is refused. */
+  readStream(client: string, ref: string,
+    range?: { start: number; end: number }):
   R<{ stream: MarketingByteStream; size: number }>;
   /** Writes a file to a local path, in pieces. */
   readToFile(client: string, ref: string, path: string):
