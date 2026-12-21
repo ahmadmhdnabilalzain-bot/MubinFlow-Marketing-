@@ -1530,6 +1530,94 @@ then add the group to `org/client-arabic/gated.json`.
   AR: العنوان "{domain}" لا يبدو اسم نطاق (مثل اسمك.ae). يُرجى تصحيحه في صفحة
   طلبك وسنسلّم الموقع بعد ذلك مباشرة.
 
+### notices (28 lines, waiting)
+
+- `notices.conceptsReadyTitle`
+  EN: Your concepts are ready
+  AR: تصاميمك جاهزة
+- `notices.conceptsReadyBody`
+  EN: Have a look and pick the one you like.
+  AR: ألقِ نظرة واختر التصميم الذي يعجبك.
+- `notices.questionWaitingTitle`
+  EN: We need one answer from you
+  AR: نحتاج إجابة واحدة منك
+- `notices.questionWaitingBody`
+  EN: A question is waiting so your work can go on.
+  AR: هناك سؤال ينتظرك حتى يستمر العمل.
+- `notices.briefToApproveTitle`
+  EN: Your brief is ready to approve
+  AR: ملخص مشروعك جاهز للاعتماد
+- `notices.briefToApproveBody`
+  EN: Read it and confirm, and we will begin.
+  AR: اقرأه وأكّد، ثم نبدأ العمل.
+- `notices.roundDoneTitle`
+  EN: Your round of changes is done
+  AR: اكتملت جولة التعديلات
+- `notices.roundDoneBody`
+  EN: See what changed and tell us if it is right.
+  AR: اطّلع على ما تغيّر وأخبرنا إن كان مناسباً.
+- `notices.siteDeliveredTitle`
+  EN: Your website is ready to download
+  AR: موقعك جاهز للتحميل
+- `notices.siteDeliveredBody`
+  EN: It comes as a zip with simple steps to put it online.
+  AR: يصلك ملفاً مضغوطاً مع خطوات بسيطة لنشره.
+- `notices.siteLiveTitle`
+  EN: Your website is live
+  AR: موقعك أصبح مباشراً
+- `notices.siteLiveBody`
+  EN: It is now public. Take a look.
+  AR: الموقع متاح الآن للجميع. تفضّل بزيارته.
+- `notices.reminderTitle`
+  EN: A small reminder
+  AR: تذكير بسيط
+- `notices.reminderBody`
+  EN: Something is still waiting for you.
+  AR: ما زال هناك أمر ينتظرك.
+- `notices.issueAskedTitle`
+  EN: Tell us what is not right
+  AR: أخبرنا ما الذي لا يناسبك
+- `notices.issueAskedBody`
+  EN: We would like to hear exactly what the issue is.
+  AR: نودّ أن نعرف بالضبط ما هي المشكلة.
+- `notices.newMessageTitle`
+  EN: You have a new message
+  AR: لديك رسالة جديدة
+- `notices.newMessageBody`
+  EN: Your team has written to you.
+  AR: فريقك كتب إليك.
+- `notices.uiAsk`
+  EN: Tell me when something needs me
+  AR: أخبرني عندما يحتاج أمر إلى انتباهي
+- `notices.uiOn`
+  EN: Notifications are on
+  AR: الإشعارات مفعّلة
+- `notices.uiOff`
+  EN: Turn on notifications
+  AR: تفعيل الإشعارات
+- `notices.uiWait`
+  EN: Turning on...
+  AR: جارٍ التفعيل...
+- `notices.uiDenied`
+  EN: Notifications are blocked in this browser. Allow them in the site
+  settings.
+  AR: الإشعارات محظورة في هذا المتصفح. اسمح بها من إعدادات الموقع.
+- `notices.uiUnsupported`
+  EN: This browser cannot show notifications.
+  AR: هذا المتصفح لا يعرض الإشعارات.
+- `notices.uiBell`
+  EN: Notifications
+  AR: الإشعارات
+- `notices.uiNone`
+  EN: Nothing new.
+  AR: لا جديد.
+- `notices.uiRead`
+  EN: Mark all read
+  AR: تعليم الكل كمقروء
+- `notices.uiUnread`
+  EN: {n} unread
+  AR: {n} غير مقروء
+
 ### ads-order (9 lines, gated)
 
 - `ads-order.held`
@@ -1579,6 +1667,88 @@ then add the group to `org/client-arabic/gated.json`.
   as shown. The money is never approved this way: you approve it yourself.
   AR: إعلاناتكم بانتظاركم. إن لم نسمع منكم قبل {by} نعتمد الصياغة كما عُرضت.
   أما المبلغ فلا يُعتمد بهذه الطريقة أبدًا: أنتم من توافقون عليه.
+
+### ads-roi (21 lines, waiting)
+
+- `ads-roi.placeOther`
+  EN: other places
+  AR: أماكن أخرى
+- `ads-roi.purchaseOne`
+  EN: {n} purchase
+  AR: عملية شراء واحدة
+- `ads-roi.purchaseMany`
+  EN: {n} purchases
+  AR: {n} عمليات شراء
+- `ads-roi.enquiryOne`
+  EN: {n} enquiry
+  AR: استفسار واحد
+- `ads-roi.enquiryMany`
+  EN: {n} enquiries
+  AR: {n} استفسارات
+- `ads-roi.datesBetween`
+  EN: between {from} and {to}
+  AR: بين {from} و{to}
+- `ads-roi.recordedOne`
+  EN: Your records show {a} {dates}.
+  AR: تُظهر سجلاتكم {a} {dates}.
+- `ads-roi.recordedTwo`
+  EN: Your records show {a} and {b} {dates}.
+  AR: تُظهر سجلاتكم {a} و{b} {dates}.
+- `ads-roi.valueLine`
+  EN: The purchases are recorded at AED {value} in all.
+  AR: قيمة عمليات الشراء المسجلة {value} درهماً في المجموع.
+- `ads-roi.otherCurrency`
+  EN: {count} in another currency are left out of that.
+  AR: {count} بعملة أخرى لا تدخل في هذا المبلغ.
+- `ads-roi.sourcesOne`
+  EN: The platforms showed {shown} result; your records show {counted}. They
+  count differently, so we do not add them.
+  AR: أظهرت المنصات {shown} نتيجة، وتُظهر سجلاتكم {counted}. تحتسب كل جهة
+  بطريقتها، لذلك لا نجمع بينهما.
+- `ads-roi.sourcesMany`
+  EN: The platforms showed {shown} results; your records show {counted}. They
+  count differently, so we do not add them.
+  AR: أظهرت المنصات {shown} نتيجة، وتُظهر سجلاتكم {counted}. تحتسب كل جهة
+  بطريقتها، لذلك لا نجمع بينهما.
+- `ads-roi.shareFew`
+  EN: There are too few recorded customer paths to share the credit between
+  places.
+  AR: عدد مسارات العملاء المسجلة قليل جداً لتوزيع الفضل بين الأماكن.
+- `ads-roi.shareMore`
+  EN: {place}: about {low}% to {high}%;
+  AR: {place}: نحو {low}% إلى {high}%؛
+- `ads-roi.shareLast`
+  EN: {place}: about {low}% to {high}%
+  AR: {place}: نحو {low}% إلى {high}%
+- `ads-roi.shareList`
+  EN: Our estimate of where your customers met you on the way to a sale or
+  enquiry, shared by six common methods and shown as a range: {list}. This
+  shows the places along the way, not what caused the sale or enquiry.
+  AR: تقديرنا لأماكن لقاء عملائكم بكم في الطريق إلى الشراء أو الاستفسار،
+  موزعاً بست طرق شائعة ومعروضاً كنطاق: {list}. يبيّن هذا الأماكن في الطريق، لا
+  ما تسبب في الشراء أو الاستفسار.
+- `ads-roi.fewResults`
+  EN: There are too few results to tell from chance. We will look again after
+  next month's figures.
+  AR: النتائج قليلة جداً فلا نستطيع تمييزها عن الصدفة. سننظر فيها مجدداً بعد
+  أرقام الشهر القادم.
+- `ads-roi.cannotSay`
+  EN: We cannot say how much of this came from the ads.
+  AR: لا نستطيع القول كم جاء من هذا من الإعلانات.
+- `ads-roi.leftOne`
+  EN: {n} record was left out: not valid, outside this month or repeated.
+  AR: تُرك سجل واحد: غير صالح أو خارج هذا الشهر أو مكرر.
+- `ads-roi.leftMany`
+  EN: {n} records were left out: not valid, outside this month or repeated.
+  AR: تُركت {n} سجلات: غير صالحة أو خارج هذا الشهر أو مكررة.
+- `ads-roi.none`
+  EN: Sales and enquiries are not measurable yet: no valid record of them was
+  found for this month. To make it measurable, you will record each sale and
+  enquiry, and how each customer heard of you, from {from}; we will read it
+  after four weeks.
+  AR: المبيعات والاستفسارات غير قابلة للقياس بعد: لم نجد سجلاً صالحاً لها لهذا
+  الشهر. لجعلها قابلة للقياس، ستسجلون كل عملية بيع واستفسار وكيف عرفكم كل
+  عميل، ابتداءً من {from}؛ وسنقرأ ذلك بعد أربعة أسابيع.
 
 ### guide-ae (10 lines, gated)
 
@@ -2548,7 +2718,51 @@ then add the group to `org/client-arabic/gated.json`.
   added and have spread.
   AR: لا تستطيع Vercel إصدار الشهادة إلا بعد إضافة سجلات DNS وانتشارها.
 
-### schedule-order (12 lines, gated)
+### logo-watch (5 lines, waiting)
+
+- `logo-watch.brief-confirm`
+  EN: confirm your brief
+  AR: تأكيد ملخص طلبك
+- `logo-watch.intake`
+  EN: answer our questions about your business
+  AR: الإجابة عن أسئلتنا حول نشاطك
+- `logo-watch.payment`
+  EN: complete your payment
+  AR: إتمام الدفع
+- `logo-watch.pick`
+  EN: pick your logo
+  AR: اختيار شعارك
+- `logo-watch.review`
+  EN: approve your logo kit or tell us what to change
+  AR: اعتماد حقيبة شعارك أو إخبارنا بما نغيّره
+
+### order-notes (5 lines, waiting)
+
+- `order-notes.closed`
+  EN: Your order is now closed: we have not heard from you for 30 days since
+  you paid. As the terms say, there is no refund. To go ahead, please place a
+  new order.
+  AR: تم إغلاق طلبك: لم نتلقَّ ردًّا منك منذ 30 يومًا من تاريخ الدفع. وكما تنص
+  الشروط، لا يوجد استرداد للمبلغ. للمتابعة، يرجى تقديم طلب جديد.
+- `order-notes.issue`
+  EN: You have used both rounds of changes and we have not received your
+  approval. What exactly is the issue? Please reply and tell us. A senior
+  member of our team will read your answer.
+  AR: لقد استخدمتَ جولتَي التعديل ولم يصلنا اعتمادك. ما المشكلة بالتحديد؟ نرجو
+  أن تردّ علينا وتخبرنا بها. سيقرأ ردَّك أحد كبار العاملين في فريقنا.
+- `order-notes.issueLink`
+  EN: You can also write to us here: {link}
+  AR: ويمكنك أيضًا مراسلتنا من هنا: {link}
+- `order-notes.nudge`
+  EN: A reminder from us: to carry on with your order we need you to {owes}.
+  We will remind you once a day until you do.
+  AR: تذكير منا: لنواصل العمل على طلبك نحتاج منك {owes}. سنذكّرك مرة كل يوم
+  إلى أن يتم ذلك.
+- `order-notes.owes`
+  EN: reply to our last question
+  AR: الرد على سؤالنا الأخير
+
+### schedule-order (14 lines, gated)
 
 - `schedule-order.calendarReady`
   EN: Your posting calendar is ready: {n} posts, the first on {first}. Each
@@ -2576,6 +2790,9 @@ then add the group to `org/client-arabic/gated.json`.
   for the right to post.
   AR: للبدء، اربطوا حساباتكم الخاصة بنقرة واحدة لكل حساب: {links}. نطلب فقط
   صلاحية النشر.
+- `schedule-order.listJoin`
+  EN: {a}, {b}
+  AR: {a}، {b}
 - `schedule-order.paidAndStarting`
   EN: Your payment is received. We are setting up your posting calendar now
   and will ask you to link your accounts.
@@ -2598,6 +2815,11 @@ then add the group to `org/client-arabic/gated.json`.
   AR: تقريركم عن الفترة من {from} إلى {to}: {posts} منشورات، الوصول {reach}،
   {engagements} تفاعلًا؛ تغيّر الوصول بنسبة {reachChange} بالمئة مقارنة
   بالفترة التي سبقت بدايتنا.
+- `schedule-order.reportNoBase`
+  EN: Your report for {from} to {to}: {posts} posts, reach {reach},
+  {engagements} engagements; there is no earlier period to compare with.
+  AR: تقريركم عن الفترة من {from} إلى {to}: {posts} منشورات، الوصول {reach}،
+  {engagements} تفاعلًا؛ لا توجد فترة سابقة للمقارنة.
 - `schedule-order.silenceReminder`
   EN: The post "{id}" waits for you. If we hear nothing by {by} it goes out as
   approved. Sign in to approve it or ask for a change.
@@ -3318,98 +3540,6 @@ Large site sets are gated per site, not per string.
 - `tools/lib/watermark.mjs`: 1 strings
     (none) | مبين فلو · معاينة
 
-### notices and reminders to clients (65 strings in 5 files)
-
-- `packages/notify/src/words.ts`: 28 strings
-    Your team has written to you. | تصاميمك جاهزة
-    Your team has written to you. | ألقِ نظرة واختر التصميم الذي يعجبك.
-    Your team has written to you. | نحتاج إجابة واحدة منك
-    Your team has written to you. | هناك سؤال ينتظرك حتى يستمر العمل.
-    (none) | ملخص مشروعك جاهز للاعتماد
-    (none) | اقرأه وأكّد، ثم نبدأ العمل.
-    (none) | اكتملت جولة التعديلات
-    (none) | اطّلع على ما تغيّر وأخبرنا إن كان مناسباً.
-    (none) | موقعك جاهز للتحميل
-    (none) | يصلك ملفاً مضغوطاً مع خطوات بسيطة لنشره.
-    (none) | موقعك أصبح مباشراً
-    (none) | الموقع متاح الآن للجميع. تفضّل بزيارته.
-    (none) | تذكير بسيط
-    (none) | ما زال هناك أمر ينتظرك.
-    (none) | أخبرنا ما الذي لا يناسبك
-    (none) | نودّ أن نعرف بالضبط ما هي المشكلة.
-    (none) | لديك رسالة جديدة
-    (none) | فريقك كتب إليك.
-    Mark all read | أخبرني عندما يحتاج أمر إلى انتباهي
-    Mark all read | الإشعارات مفعّلة
-    Mark all read | تفعيل الإشعارات
-    Mark all read | جارٍ التفعيل...
-    Mark all read | الإشعارات محظورة في هذا المتصفح. 
-    Mark all read | اسمح بها من إعدادات الموقع.
-    Mark all read | هذا المتصفح لا يعرض الإشعارات.
-    Mark all read | الإشعارات
-    Mark all read | لا جديد.
-    Mark all read | تعليم الكل كمقروء
-- `packages/site-deploy/src/scheduler-words.ts`: 8 strings
-    reply to our last question | الرد على سؤالنا الأخير
-    reply to our last question | مرة كل يوم إلى أن يتم ذلك.
-    To go ahead, please place a new order. | تم إغلاق طلبك: لم نتلقَّ ردًّا
-    منك منذ 30 يومًا من تاريخ الدفع. 
-    To go ahead, please place a new order. | وكما تنص الشروط، لا يوجد استرداد
-    للمبلغ. للمتابعة، يرجى تقديم 
-    To go ahead, please place a new order. | طلب جديد.
-    us. A senior member of our team will read your answer. | لقد استخدمتَ
-    جولتَي التعديل ولم يصلنا اعتمادك. ما المشكلة 
-    us. A senior member of our team will read your answer. | بالتحديد؟ نرجو أن
-    تردّ علينا وتخبرنا بها. سيقرأ ردَّك أحد كبار 
-    us. A senior member of our team will read your answer. | العاملين في
-    فريقنا.
-- `packages/worker-service/src/ads-roi.ts`: 12 strings
-    other places | أماكن أخرى
-    (none) | عملية شراء واحدة
-    (none) | استفسار واحد
-    recorded customer paths to share the credit between places. | عدد مسارات
-    العملاء المسجلة قليل جداً لتوزيع الفضل بين الأماكن.
-    caused the sale or enquiry. | الطريق، لا ما تسبب في الشراء أو الاستفسار.
-    we will read it after four weeks. | المبيعات والاستفسارات غير قابلة للقياس
-    بعد: لم نجد سجلاً صالحاً 
-    we will read it after four weeks. | لها لهذا الشهر. لجعلها قابلة للقياس،
-    ستسجلون كل عملية بيع 
-    we will read it after four weeks. | واستفسار وكيف عرفكم كل عميل، ابتداءً
-    من 
-    after next month's figures. | النتائج قليلة جداً فلا نستطيع تمييزها عن
-    الصدفة. سننظر فيها 
-    after next month's figures. | مجدداً بعد أرقام الشهر القادم.
-    from the ads. | لا نستطيع القول كم جاء من هذا من الإعلانات.
-    left out: not valid, outside this month or repeated. | تُرك سجل واحد: غير
-    صالح أو خارج هذا الشهر أو مكرر.
-- `packages/worker-service/src/logo-watch.ts`: 5 strings
-    answer our questions about your business | الإجابة عن أسئلتنا حول نشاطك
-    confirm your brief | تأكيد ملخص طلبك
-    complete your payment | إتمام الدفع
-    pick your logo | اختيار شعارك
-    approve your logo kit or tell us what to change | اعتماد حقيبة شعارك أو
-    إخبارنا بما نغيّره
-- `packages/worker-service/src/schedule-order-texts.ts`: 12 strings
-    To start, link your own accounts with one tap each: | للبدء، اربطوا
-    حساباتكم الخاصة بنقرة واحدة لكل حساب: 
-    is posted before then. | تبدأ خدمة الجدولة بعد إتمام الدفع. لن يُنشر شيء
-    قبل ذلك.
-    Each one goes out only after you approve it. | لا يُنشر أي منها إلا بعد
-    موافقتكم.
-    goes out as approved. Sign in to approve it or ask for a change. | فسيُنشر
-    كما هو. ادخلوا للموافقة أو لطلب تعديل.
-    from your own ad account. Nothing is spent until you approve it. | يوميًا
-    من حسابكم الإعلاني. لن يُصرف شيء قبل موافقتكم.
-    approved. It stops at the full amount. | ستتوقف عند المبلغ كاملًا.
-    approved. It stops at the full amount. | وأُوقفت.
-    before we started | لا توجد فترة سابقة للمقارنة
-    before we started | سبقت بدايتنا
-    now and will ask you to link your accounts. | وصلنا دفعكم. نجهّز الآن جدول
-    النشر وسنطلب منكم ربط حساباتكم.
-    as the connection to your accounts is ready; we will tell you. | وصلنا
-    دفعكم. تبدأ خدمة الجدولة فور جاهزية الاتصال بحساباتكم، 
-    as the connection to your accounts is ready; we will tell you. | وسنخبركم.
-
 ### printed deliverables (265 strings in 10 files)
 
 - `org/packages.json`: 1 strings
@@ -3580,100 +3710,6 @@ Large site sets are gated per site, not per string.
 - `packages/ui-library/src/samples-ar.ts`: 296 strings
 - `packages/ui-library/src/samples.ts`: 1 strings
 - `packages/ui-library/src/strings.ts`: 31 strings
-
-### social order lines and guide (60 strings in 1 files)
-
-- `org/social-client-lines.json`: 60 strings
-    brief is read back to you before anything is made. | أخبرنا عن نشاطك
-    التجاري وما تريد نشره. نعرض عليك ملخص طلبك قبل 
-    brief is read back to you before anything is made. | البدء بأي عمل.
-    your first posts are ready minutes after payment. | تم تأكيد طلبك. ادفع
-    ثمن باقة المحتوى لنبدأ: تصلك أولى منشوراتك 
-    your first posts are ready minutes after payment. | بعد دقائق من الدفع.
-    {count} posts now, in English and Arabic. | وصلنا الدفع. نكتب ونصمم الآن
-    أولى منشوراتك وعددها {count}، 
-    {count} posts now, in English and Arabic. | بالإنجليزية والعربية.
-    hours are approved for you. | منشورك ليوم {day} على {platform} جاهز. سجّل
-    الدخول لاعتماده أو 
-    hours are approved for you. | لإخبارنا بما تريد تغييره. المنشور الذي لا
-    يصلنا ردٌّ عليه خلال 
-    hours are approved for you. | {hours} ساعة نعتمده نيابةً عنك.
-    you. With no answer it is approved for you in {left} hours. | تذكير:
-    منشورك ليوم {day} على {platform} بانتظارك. إن لم يصلنا 
-    you. With no answer it is approved for you in {left} hours. | ردّ فسنعتمده
-    نيابةً عنك بعد {left} ساعة.
-    {platform} was approved as agreed. | لم يصلنا ردّ خلال {hours} ساعة،
-    فاعتمدنا منشورك ليوم {day} على 
-    {platform} was approved as agreed. | {platform} كما هو متفق عليه.
-    you asked. This is one of your two revision rounds for it. | شكرًا لك.
-    نعدّل الآن منشورك ليوم {day} على {platform} كما طلبت. 
-    you asked. This is one of your two revision rounds for it. | هذه إحدى
-    جولتَي التعديل المشمولتين لهذا المنشور.
-    approve it. With no answer it is approved for you in {hours} | منشورك
-    المعدَّل ليوم {day} على {platform} جاهز. سجّل الدخول 
-    approve it. With no answer it is approved for you in {hours} | لاعتماده.
-    إن لم يصلنا ردّ فسنعتمده نيابةً عنك بعد {hours} ساعة.
-    you a new post instead. | استُخدمت جولتا التعديل المشمولتان على هذا
-    المنشور. يسعدنا أن نصنع 
-    you a new post instead. | لك منشورًا جديدًا بدلًا منه.
-    post it. | اعتُمدت جميع منشوراتك. حمّل باقة المحتوى من صفحة طلبك. تضم كل 
-    post it. | منشور وصوره وجدولًا ودليلًا قصيرًا لاستخدامها. نحن نصنع المحتوى
-    post it. | ولا ننشره.
-    Your content order is complete. Thank you. | اكتمل طلب المحتوى الخاص بك.
-    شكرًا لك.
-    see it. It will reach you shortly. | نصقل منشورك ليوم {day} على {platform}
-    قبل أن تراه. سيصلك قريبًا.
-    version reaches you, you can approve it or tell us what else to | نعدّل
-    بالفعل منشورك ليوم {day} على {platform}، ووصلتنا رسالتك 
-    version reaches you, you can approve it or tell us what else to | الثانية
-    بعد بدء التعديل. حين تصلك النسخة الجديدة يمكنك اعتمادها 
-    version reaches you, you can approve it or tell us what else to | أو
-    إخبارنا بما تريد تغييره أيضًا.
-    more is needed from you on it. | تم اعتماد منشورك ليوم {day} على
-    {platform} بالفعل. 
-    more is needed from you on it. | لا يلزمك أي شيء آخر بشأنه.
-    How to use your content package | كيف تستخدم باقة المحتوى
-    What is inside | محتويات الباقة
-    (caption-ar.txt), and the pictures. | مجلد لكل منشور باسم يومه وشبكته. يضم
-    كل مجلد النص بالإنجليزية 
-    (caption-ar.txt), and the pictures. | (caption-en.txt) وبالعربية
-    (caption-ar.txt) والصور.
-    captions, to load into any scheduling tool you use. | ‏schedule.csv: كل
-    منشور مع يومه وشبكته ومجلده والنصّين، لتحميله 
-    captions, to load into any scheduling tool you use. | في أي أداة جدولة
-    تستخدمها.
-    To use a post | لاستخدام منشور
-    you want to post. | 1. افتح مجلد المنشور وانسخ النص باللغة التي تريد النشر
-    بها.
-    their names. | 2. ارفع الصور من المجلد نفسه بحسب ترتيب أسمائها.
-    3. Post it on its day, or schedule it in your tool for that day. | 3. انشر
-    المنشور في يومه، أو جدوله في أداتك لذلك اليوم.
-    use as you wish. | نحن نصنع المحتوى ولا ننشره. كل منشور ملك لك تستخدمه كما
-    تشاء.
-    for you. | تريد منشورًا آخر؟ اطلبه من صفحة الرسائل وسنصنعه لك.
-    a finished picture; ask us to make it again. | الملفات التي ينتهي اسمها
-    بالرمز ‎-standin‎ تحمل صورة مؤقتة 
-    a finished picture; ask us to make it again. | معلَّمة لا صورة نهائية؛
-    اطلب منا صنعها من جديد.
-    Your post for {day} | منشورك ليوم {day}
-    Caption in English | النص بالإنجليزية
-    Caption in Arabic | النص بالعربية
-    Approve this post | اعتمد هذا المنشور
-    Ask for a change | اطلب تغييرًا
-    Tell us what to change. Each post has two revision rounds. | أخبرنا بما
-    تريد تغييره. لكل منشور جولتا تعديل.
-    Send the change | أرسل التعديل
-    This picture is a placeholder; the final one is made for you. | هذه الصورة
-    مؤقتة؛ تُصنع لك الصورة النهائية.
-    Waiting for you | بانتظارك
-    Waiting for you | معتمد
-    Being changed | قيد التعديل
-    Being polished | قيد الصقل
-    Open the post | افتح المنشور
-    Thank you. We have it. | شكرًا لك. وصلنا ردّك.
-    Thank you. We have it. | الصورة
-    Your post | منشورك
-    Your order | طلبك
 
 ### support replies to clients (6 strings in 3 files)
 

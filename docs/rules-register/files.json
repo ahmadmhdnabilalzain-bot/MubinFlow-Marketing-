@@ -14947,6 +14947,22 @@
    ]
   },
   {
+   "id": "org/client-arabic/groups/ads-roi.json",
+   "rules": 2,
+   "kinds": "all",
+   "words": [
+    "\"{counted}. They count differently, so we do not add ",
+    "them.\" ⏎ \"show {counted}. They count differently, so we do ",
+    "not add them.\""
+   ],
+   "check": "review",
+   "reasonKey": "guidance",
+   "reason": [
+    "guidance to an agent: the door hands it over (tested), and ",
+    "whether the work obeys it is judged by the reviewers"
+   ]
+  },
+  {
    "id": "org/client-arabic/groups/guide-check.json",
    "rules": 1,
    "kinds": "all",
@@ -15059,11 +15075,9 @@
     "\"We make your content; we do not post it.\" ⏎ \"We make your ",
     "content; we do not post it. Every post is \","
    ],
-   "check": "review",
-   "reasonKey": "guidance",
-   "reason": [
-    "guidance to an agent: the door hands it over (tested), and ",
-    "whether the work obeys it is judged by the reviewers"
+   "check": "code",
+   "evidence": [
+    "tools/contra-pool.test.mjs"
    ]
   },
   {
@@ -31373,6 +31387,7 @@
    ],
    "check": "code",
    "evidence": [
+    "packages/notify/tests/arabic-store.test.ts",
     "packages/notify/tests/terms.test.ts"
    ]
   },
@@ -37870,11 +37885,9 @@
     "// jargon (the outbox refuses them). Dates are Gulf dates ",
     "(YYYY-MM-DD)."
    ],
-   "check": "review",
-   "reasonKey": "guidance",
-   "reason": [
-    "guidance to an agent: the door hands it over (tested), and ",
-    "whether the work obeys it is judged by the reviewers"
+   "check": "code",
+   "evidence": [
+    "packages/worker-service/tests/arabic-moved.test.ts"
    ]
   },
   {

@@ -42,6 +42,12 @@ import gAdsOrder from
   "../../../org/client-arabic/groups/ads-order.json";
 import gScheduleOrder from
   "../../../org/client-arabic/groups/schedule-order.json";
+import gOrderNotes from
+  "../../../org/client-arabic/groups/order-notes.json";
+import gLogoWatch from
+  "../../../org/client-arabic/groups/logo-watch.json";
+import gAdsRoi from
+  "../../../org/client-arabic/groups/ads-roi.json";
 
 type Group = Readonly<Record<string, string | readonly string[]>>;
 type File = { readonly en: Group; readonly ar: Group };
@@ -66,6 +72,9 @@ const FILES: Readonly<Record<string, File>> = {
   social: gSocial,
   "ads-order": gAdsOrder,
   "schedule-order": gScheduleOrder,
+  "order-notes": gOrderNotes,
+  "logo-watch": gLogoWatch,
+  "ads-roi": gAdsRoi,
 };
 
 /** The groups held as files, in one language. */

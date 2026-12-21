@@ -1,7 +1,7 @@
 // One post waiting for the client: its picture, its caption in both
 // languages, and the two things they may do: approve it, or ask a
 // revision round (two). Phone first; every word comes from the page, in the
-// reader's language (org/social-client-lines.json).
+// reader's language (the `social` group of org/client-arabic/).
 import { Badge, Button, Card, Textarea } from "../app";
 import type { PieceState } from "@payroll/marketing-worker-service";
 

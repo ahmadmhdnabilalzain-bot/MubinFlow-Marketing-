@@ -3,8 +3,8 @@
  "tier": "tools",
  "subject": "client:schedule-order",
  "textHash": [
-  "d250302f3ca3d5ae26ff86f75e1e1a45dad0893c8ba358960193",
-  "e9e4371e83b4"
+  "85a3fc39560126f56e8a9081b32de7aa0df187a62b3f4fce67ba",
+  "cd5b28078c98"
  ],
  "lines": [
   {
@@ -74,6 +74,11 @@
    ]
   },
   {
+   "id": "client.schedule-order.listJoin",
+   "ar": "{a}، {b}",
+   "en": "{a}, {b}"
+  },
+  {
    "id": "client.schedule-order.paidAndStarting",
    "ar": [
     "وصلنا دفعكم. نجهّز الآن جدول النشر وسنطلب منكم ربط ",
@@ -135,6 +140,19 @@
    ]
   },
   {
+   "id": "client.schedule-order.reportNoBase",
+   "ar": [
+    "تقريركم عن الفترة من {from} إلى {to}: {posts} ",
+    "منشورات، الوصول {reach}، {engagements} تفاعلًا؛ لا ",
+    "توجد مدة سابقة للمقارنة."
+   ],
+   "en": [
+    "Your report for {from} to {to}: {posts} posts, ",
+    "reach {reach}, {engagements} engagements; there is ",
+    "no earlier period to compare with."
+   ]
+  },
+  {
    "id": "client.schedule-order.silenceReminder",
    "ar": [
     "المنشور «{id}» بانتظاركم. إن لم نسمع منكم قبل {by} ",
@@ -159,7 +177,7 @@
    "tool": "languagetool",
    "version": "LanguageTool 6.6",
    "ran": true,
-   "findings": 3
+   "findings": 4
   },
   {
    "tool": "camel",
@@ -201,6 +219,18 @@
   {
    "tool": "languagetool",
    "line": "client.schedule-order.report",
+   "excerpt": "الفترة",
+   "message": [
+    "AR_SIMPLE_REPLACE: الفترة في اللغة العربية الضعف ",
+    "والسكون وانكسار الحدة والنشاط، وتطلق على ما بين ",
+    "نبيين"
+   ],
+   "fix": "المدّة",
+   "clearedBecause": "correct, current Arabic; a purist rule"
+  },
+  {
+   "tool": "languagetool",
+   "line": "client.schedule-order.reportNoBase",
    "excerpt": "الفترة",
    "message": [
     "AR_SIMPLE_REPLACE: الفترة في اللغة العربية الضعف ",

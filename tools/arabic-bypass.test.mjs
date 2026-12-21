@@ -53,6 +53,12 @@ test('4me: the places moved into the gated store hold no Arabic', () => {
     'packages/worker-service/src/order-texts.ts',
     'packages/worker-service/src/triage.ts',
     'apps/web/src/lib/outside-order.ts',
+    'packages/notify/src/words.ts',
+    'packages/site-deploy/src/scheduler-words.ts',
+    'packages/worker-service/src/ads-roi.ts',
+    'packages/worker-service/src/logo-watch.ts',
+    'packages/worker-service/src/schedule-order-texts.ts',
+    'org/social-client-lines.json',
     'tools/lib/client-lines.mjs', 'tools/lib/preview-facts.mjs',
     'org/client-lines.json',
   ]) {

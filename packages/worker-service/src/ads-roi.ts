@@ -12,7 +12,7 @@ import { check, ConversionEvent } from "@payroll/marketing-conversions";
 import { addDays, gulfDate } from "./ads-core";
 import type { Words } from "./ads-order-texts";
 import type { AdsPlatform } from "./ads-ports";
-import { PLATFORM_NAMES } from "./platform-names";
+import { roiWords } from "./ads-roi-words";
 import type { JobEnv } from "./jobs";
 
 /** The client's recorded conversions and customer paths of one order. */
@@ -48,16 +48,6 @@ export type RoiBlock = {
 
 const METHODS: Method[] = ["first", "last", "linear", "timeDecay",
   "markov", "shapley"];
-const PLATFORMS: AdsPlatform[] = ["meta", "tiktok", "google", "snapchat",
-  "linkedin", "x", "pinterest"];
-const NAMES = PLATFORM_NAMES;
-const OTHER: Words = { en: "other places", ar: "أماكن أخرى" };
-
-const n = (v: number) => String(Math.round(v)).replace(
-  /\B(?=(\d{3})+(?!\d))/g, ",");
-const isPlatform = (s: string): s is AdsPlatform =>
-  (PLATFORMS as string[]).includes(s);
-
 /** The valid events of the month, each once (by id; a purchase also by
  * its transaction), and how many records were left out. */
 function readEvents(raw: unknown[], from: string, to: string) {
@@ -144,85 +134,4 @@ Promise<R & { roi: RoiBlock }> {
   return { ...rep, roi: await roiBlock(e, rep, at) };
 }
 
-const place = (p: string, l: "en" | "ar") =>
-  isPlatform(p) ? NAMES[p][l] : OTHER[l];
-
-function recorded(b: Omit<RoiBlock, "words">, l: "en" | "ar"): string {
-  const bits: string[] = [];
-  const dates = l === "en" ? `between ${b.from} and ${b.to}`
-    : `بين ${b.from} و${b.to}`;
-  const one = (k: number, a: string, b2: string) => k === 1 ? a : b2;
-  if (b.purchases) bits.push(l === "en" ? `${n(b.purchases)} `
-    + one(b.purchases, "purchase", "purchases")
-    : b.purchases === 1 ? "عملية شراء واحدة"
-      : `${n(b.purchases)} عمليات شراء`);
-  if (b.enquiries) bits.push(l === "en" ? `${n(b.enquiries)} `
-    + one(b.enquiries, "enquiry", "enquiries")
-    : b.enquiries === 1 ? "استفسار واحد"
-      : `${n(b.enquiries)} استفسارات`);
-  const value = b.valueAed === null ? "" : l === "en"
-    ? ` The purchases are recorded at AED ${n(b.valueAed)} in all.`
-    : ` قيمة عمليات الشراء المسجلة ${n(b.valueAed)} درهماً في المجموع.`;
-  const other = b.otherCurrency === 0 ? "" : l === "en"
-    ? ` ${n(b.otherCurrency)} in another currency are left out of that.`
-    : ` ${n(b.otherCurrency)} بعملة أخرى لا تدخل في هذا المبلغ.`;
-  return (l === "en" ? ` Your records show ${bits.join(" and ")} ${dates}.`
-    : ` تُظهر سجلاتكم ${bits.join(" و")} ${dates}.`) + value + other;
-}
-
-function sources(b: Omit<RoiBlock, "words">, l: "en" | "ar"): string {
-  const counted = b.purchases + b.enquiries;
-  return l === "en" ? ` The platforms showed ${n(b.platformResults)} `
-    + `${b.platformResults === 1 ? "result" : "results"}; your records `
-    + `show ${n(counted)}. They count differently, so we do not add them.`
-    : ` أظهرت المنصات ${n(b.platformResults)} نتيجة، وتُظهر سجلاتكم `
-    + `${n(counted)}. تحتسب كل جهة بطريقتها، لذلك لا نجمع بينهما.`;
-}
-
-function shareWords(b: Omit<RoiBlock, "words">, l: "en" | "ar"): string {
-  if (b.paths < SHARE_FROM) return l === "en" ? " There are too few "
-    + "recorded customer paths to share the credit between places."
-    : " عدد مسارات العملاء المسجلة قليل جداً لتوزيع الفضل بين الأماكن.";
-  const sep = l === "en" ? "; " : "؛ ";
-  const list = b.share.map((s) => l === "en"
-    ? `${place(s.place, l)}: about ${s.low}% to ${s.high}%`
-    : `${place(s.place, l)}: نحو ${s.low}% إلى ${s.high}%`).join(sep);
-  return l === "en" ? ` Our estimate of where your customers met you on `
-    + `the way to a sale or enquiry, shared by six common methods and shown `
-    + `as a range: ${list}. This shows the places along the way, not what `
-    + "caused the sale or enquiry."
-    : ` تقديرنا لأماكن لقاء عملائكم بكم في الطريق إلى الشراء أو الاستفسار، `
-    + `موزعاً بست طرق شائعة ومعروضاً كنطاق: ${list}. يبيّن هذا الأماكن في `
-    + "الطريق، لا ما تسبب في الشراء أو الاستفسار.";
-}
-
-/** The sentences, from the common results wording, in both languages. */
-export function roiWords(b: Omit<RoiBlock, "words">): Words {
-  const make = (l: "en" | "ar"): string => {
-    if (b.state === "none") return l === "en" ? " Sales and enquiries "
-      + "are not measurable yet: no valid record of them was found for "
-      + `this month. To make it measurable, you will record each sale and `
-      + `enquiry, and how each customer heard of you, from ${b.recordFrom}; `
-      + "we will read it after four weeks."
-      : " المبيعات والاستفسارات غير قابلة للقياس بعد: لم نجد سجلاً صالحاً "
-      + "لها لهذا الشهر. لجعلها قابلة للقياس، ستسجلون كل عملية بيع "
-      + "واستفسار وكيف عرفكم كل عميل، ابتداءً من "
-      + `${b.recordFrom}؛ وسنقرأ ذلك بعد أربعة أسابيع.`;
-    const few = b.state === "few" ? l === "en"
-      ? ` There are too few results to tell from chance. We will look again `
-        + "after next month's figures."
-      : " النتائج قليلة جداً فلا نستطيع تمييزها عن الصدفة. سننظر فيها "
-        + "مجدداً بعد أرقام الشهر القادم." : "";
-    const cannot = l === "en" ? " We cannot say how much of this came "
-      + "from the ads."
-      : " لا نستطيع القول كم جاء من هذا من الإعلانات.";
-    const left = b.left === 0 ? "" : l === "en"
-      ? ` ${n(b.left)} ${b.left === 1 ? "record was" : "records were"} `
-        + "left out: not valid, outside this month or repeated."
-      : b.left === 1 ? " تُرك سجل واحد: غير صالح أو خارج هذا الشهر أو مكرر."
-        : ` تُركت ${n(b.left)} سجلات: غير صالحة أو خارج هذا الشهر أو مكررة.`;
-    return recorded(b, l) + sources(b, l) + shareWords(b, l) + few + cannot
-      + left;
-  };
-  return { en: make("en"), ar: make("ar") };
-}
+export { roiWords };
