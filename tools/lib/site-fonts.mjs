@@ -30,13 +30,16 @@ const hashOf = (b) => crypto.createHash('sha256').update(b).digest('hex')
   .slice(0, 8);
 
 /** Copies the fonts into dir/fonts under hashed names; returns the
- * @font-face CSS (one rule a line) and the files to preload. */
-export function installFonts(dir) {
+ * @font-face CSS (one rule a line) and the files to preload. Latin
+ * only, unless `arabic` (a page of the site is Arabic). Only the 400
+ * weight of the face the first paint uses is preloaded; the others
+ * load when the text needs them, with font-display swap. */
+export function installFonts(dir, arabic = false) {
   const to = path.join(dir, FONT_DIR);
   fs.mkdirSync(to, { recursive: true });
   const css = [];
   const preload = [];
-  for (const f of FACES) {
+  for (const f of FACES.filter((x) => arabic || x.family === 'Inter')) {
     for (const w of WEIGHTS) {
       const buf = fs.readFileSync(path.join(SRC, `${f.file}-${w}.woff2`));
       const name = `${f.file}-${w}.${hashOf(buf)}.woff2`;
@@ -45,11 +48,12 @@ export function installFonts(dir) {
         + `font-weight:${w};font-display:swap;`
         + `src:url(/${FONT_DIR}/${name}) format("woff2");`
         + `unicode-range:${f.range}}`);
-      if (f.family === 'Inter' && w !== 500) preload.push(
-        `/${FONT_DIR}/${name}`);
+      const first = arabic ? f.family !== 'Inter' : f.family === 'Inter';
+      if (first && w === 400) preload.push(`/${FONT_DIR}/${name}`);
     }
   }
-  for (const l of ['Inter', 'IBM-Plex-Sans-Arabic']) {
+  for (const l of arabic ? ['Inter', 'IBM-Plex-Sans-Arabic']
+    : ['Inter']) {
     fs.copyFileSync(path.join(SRC, `OFL-${l}.txt`),
       path.join(to, `OFL-${l}.txt`));
   }

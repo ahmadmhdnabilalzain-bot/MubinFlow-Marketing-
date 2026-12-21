@@ -14,20 +14,52 @@ const esc = (s) => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;')
   .replace(/>/g, '&gt;').replace(/"/g, '&quot;');
 const abs = (spec, p) => (/^https?:/.test(p) ? p : `${spec.origin}${p}`);
 
-/** Breaks long lines at spaces (the repo's 80-column rule for built
- * files). A JSON-LD block is never cut: see ldScript. */
-export function wrapLines(html, max = 80) {
-  return html.split('\n').map((line) => {
-    const out = [];
-    let rest = line;
-    while (rest.length > max) {
-      let at = rest.lastIndexOf(' ', max);
-      if (at < 1) at = rest.indexOf(' ', max);
-      if (at < 1) break;
-      out.push(rest.slice(0, at));
-      rest = rest.slice(at + 1);
+/** The spaces of a line where it may be broken. Inside a <style> a
+ * space in a quoted string or in url(...) is never one (a newline there
+ * ends the string and drops the rule); `css` says whether the line
+ * begins inside a style. Returns { ok: Set of indexes, css }. */
+function breaks(line, css) {
+  const ok = new Set();
+  let quote = '', paren = 0, inCss = css;
+  for (let i = 0; i < line.length; i += 1) {
+    const c = line[i];
+    if (!inCss && /^<style\b/i.test(line.slice(i, i + 7))) inCss = true;
+    if (inCss && /^<\/style/i.test(line.slice(i, i + 8))) {
+      inCss = false; quote = ''; paren = 0;
     }
-    out.push(rest);
+    if (inCss) {
+      if (quote) { if (c === quote) quote = ''; }
+      else if (c === '"' || c === '\'') quote = c;
+      else if (c === '(' && /url$/i.test(line.slice(0, i))) paren = 1;
+      else if (c === ')') paren = 0;
+    } else if (c === '(' && /url$/i.test(line.slice(0, i))) paren = 1;
+    else if (c === ')') paren = 0;
+    if (c === ' ' && !quote && !paren) ok.add(i);
+  }
+  return { ok, css: inCss };
+}
+
+/** Breaks long lines at spaces (the repo's 80-column rule for built
+ * files). A JSON-LD block is never cut: see ldScript. A space inside a
+ * quoted CSS string or a url() is never a break. */
+export function wrapLines(html, max = 80) {
+  let css = false;
+  return html.split('\n').map((line) => {
+    const { ok, css: after } = breaks(line, css);
+    const cuts = [...ok].sort((x, y) => x - y);
+    const out = [];
+    let from = 0;
+    while (line.length - from > max) {
+      // the last space within the width, else the first one past it
+      const fit = cuts.filter((i) => i > from && i <= from + max);
+      const at = fit.length ? fit[fit.length - 1]
+        : cuts.find((i) => i > from + max);
+      if (at === undefined) break;
+      out.push(line.slice(from, at));
+      from = at + 1;
+    }
+    out.push(line.slice(from));
+    css = after;
     return out.join('\n');
   }).join('\n');
 }
