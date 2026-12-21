@@ -4163,3 +4163,8 @@ The owner's words are in
   build units with tests; the website service gains a check that
   fails when a built site misses a point it can meet.
   Checklist: docs/briefs/attachments/web-200.md.
+- **4xo** (2026-12-21) Owner, after reading the mubinflow.ae client
+  brief (version 8 with the answers of 4xg to 4xk): "brief is fine".
+  This is the client's sign-off of the client brief for order
+  mubinflow-ae-site; it is recorded in the order through the flow's
+  typed sign-off, by the owner.
