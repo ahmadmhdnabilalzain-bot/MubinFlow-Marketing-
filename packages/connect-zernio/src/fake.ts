@@ -19,6 +19,8 @@ export type FakeZernio = { http: Http;
   currency: { v: string | null };
   /** Daily rows the account metrics give, by ad account id. */
   accountRows: Map<string, Record<string, unknown>[]>;
+  /** The ad accounts a profile's ads connections reach. */
+  adAccountList: Map<string, Record<string, unknown>[]>;
   /** What was PUT to the upload address: type, size, and any auth. */
   uploads: Map<string, { type: string; bytes: number;
     auth: string | undefined }>;
@@ -34,6 +36,7 @@ export function fakeZernio(accounts: LinkedAccount[]): FakeZernio {
     impressions: number }>();
   const jobs = new Map<string, Record<string, unknown> & { status: string }>();
   const currency = { v: "AED" as string | null };
+  const adAccountList = new Map<string, Record<string, unknown>[]>();
   const accountRows = new Map<string, Record<string, unknown>[]>();
   const profiles = new Map<string, string>();
   const uploads: FakeZernio["uploads"] = new Map();
@@ -49,14 +52,15 @@ export function fakeZernio(accounts: LinkedAccount[]): FakeZernio {
     const queued = fails.get(path);
     if (queued?.length) return { status: queued.shift()!, body: {
       error: { retryable: true } } };
-    if (path === "/accounts") return { status: 200, body: { accounts:
+    // v2: `{ data: [...] }`, each row's id is `id`
+    if (path === "/accounts") return { status: 200, body: { data:
       accounts.filter((a) => a.profileId === u.searchParams.get(
-        "profileId")) } };
-    if (path === "/media/presign") {
+        "profileId")).map((a) => ({ ...a, id: a.accountId })) } };
+    if (path === "/media/uploads") {
       const n = uploads.size + 1;
-      return { status: 200, body: { uploadUrl: `https://upload.fake/u${n}`,
-        publicUrl: `https://cdn.fake/m${n}`, key: `temp/m${n}`,
-        expiresIn: 3600 } };
+      return { status: 201, body: { id: `temp/m${n}`, uploadUrl:
+        `https://upload.fake/u${n}`, url: `https://cdn.fake/m${n}`,
+      expiresIn: 3600 } };
     }
     if (u.hostname === "upload.fake" && r.method === "PUT") {
       uploads.set(u.pathname, { type: r.headers["content-type"] ?? "",
@@ -72,17 +76,36 @@ export function fakeZernio(accounts: LinkedAccount[]): FakeZernio {
       if (!profiles.has(key)) profiles.set(key, `prof-${profiles.size + 1}`);
       return { status: 201, body: { id: profiles.get(key) } };
     }
+    if (path === "/posts/validations") return { status: 200, body: {
+      valid: true, issues: [], destinations: ((body?.platforms ?? []) as {
+        platform: string; accountId?: string }[]).map((d) => ({
+        platform: d.platform, accountId: d.accountId ?? null,
+        characters: null, tiktokDirectPost: d.platform === "tiktok"
+          ? { canPublish: true, alreadyPostedToday: false, reason: "" }
+          : null })) } };
     if (path === "/posts") {
       const key = r.headers["idempotency-key"] ?? "";
       const id = `post-${posts.size + 1}`;
-      if (body?.dryRun === true) return { status: 200, body: {
-        canPublish: true } };
+      for (const d of (body?.platforms ?? []) as Record<string,
+        unknown>[]) {
+        const bad = Object.keys(d).filter((k) => !["platform", "accountId",
+          "customContent", "customMedia", "scheduledFor",
+          "platformOptions"].includes(k));
+        if (bad.length > 0) return { status: 400, body: { error: { code:
+          "unknown_field", message: bad.join(), retryable: false } } };
+      }
       if (posts.has(key)) return { status: 200, body: posts.get(key) };
       posts.set(key, { id, status: "scheduled" });
       return { status: 201, body: posts.get(key) };
     }
-    if (path === "/analytics/dashboard") return { status: 200, body: {
-      totals: totals.get(u.searchParams.get("fromDate") ?? "") ?? {} } };
+    if (path === "/metrics/accounts") {
+      const t = totals.get(u.searchParams.get("fromDate") ?? "");
+      return { status: 200, body: { data: t ? [{ date: "", accountId: null,
+        platform: null, profileId: null, username: null, metrics: {
+          postCount: t.posts, reach: t.reach, impressions: t.impressions,
+          engagement: t.engagements, clicks: t.clicks,
+          followers: t.followers } }] : [] } };
+    }
     const boost = /^\/ad-accounts\/([^/]+)\/boosts$/.exec(path);
     if (boost) {
       const id = `camp-${campaigns.size + 1}`;
@@ -136,13 +159,20 @@ export function fakeZernio(accounts: LinkedAccount[]): FakeZernio {
           ...(insights.get(i) ?? { clicks: 0, impressions: 0 }),
           conversions: 0 }] })) } };
     }
+    if (path === "/ad-accounts") {
+      const pf = u.searchParams.get("platform");
+      return { status: 200, body: { data: (adAccountList.get(
+        u.searchParams.get("profileId") ?? "") ?? []).filter((x) =>
+        !pf || x.platform === pf), pagination: { nextCursor: null,
+        hasMore: false } } };
+    }
     if (path === "/metrics/ad-accounts") return { status: 200, body: {
       daily: accountRows.get(u.searchParams.get("adAccountId") ?? "")
         ?? [] } };
     return { status: 404, body: null };
   };
   return { http, calls, posts, campaigns, totals, uploads, insights,
-    currency, accountRows,
+    currency, accountRows, adAccountList,
     failNext: (p, s) => { fails.set(p, s); } };
 }
 

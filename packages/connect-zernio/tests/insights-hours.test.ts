@@ -33,11 +33,17 @@ describe("best hours", () => {
     expect(Object.keys(bestHours(mixed))).toEqual(["instagram"]);
   });
   it("reads a reply, dropping rows it cannot read", () => {
-    const rows = readInsightPosts({ posts: [{ platform: "instagram",
-      publishedAt: "2026-11-02T16:00:00Z", engagements: 5, reach: 50 },
+    // the shape of docs.zernio.com/v2 `GET /v2/metrics/posts` (example
+    // row of openapi-v2.yaml, read 2026-12-21): `data[]`, `metrics`
+    const rows = readInsightPosts({ data: [{ postId: "65f1c0a9e2b5af0012ab34cd",
+      platform: "instagram", publishedAt: "2026-11-02T16:00:00Z",
+      metrics: { engagement: 5, reach: 50 } },
     { platform: 4 }, { platform: "x", publishedAt: "never" }] });
-    expect(rows).toHaveLength(1);
-    expect(analyticsPostsRequest("k", { profileId: "p", from: "a",
-      to: "b" }).url).toContain("/analytics/posts?profileId=p");
+    expect(rows).toEqual([{ platform: "instagram", publishedAt:
+      "2026-11-02T16:00:00.000Z", engagements: 5, reach: 50 }]);
+    const u = new URL(analyticsPostsRequest("k", { profileId: "p",
+      from: "a", to: "b" }).url);
+    expect(u.pathname).toBe("/v2/metrics/posts");
+    expect(u.searchParams.get("profileId")).toBe("p");
   });
 });

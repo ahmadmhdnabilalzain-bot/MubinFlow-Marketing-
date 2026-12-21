@@ -31,11 +31,40 @@ export const accountsRequest = (key: string, profileId: string): Req =>
   ({ method: "GET", headers: auth(key),
     url: `${ZERNIO_API}/accounts?${new URLSearchParams({ profileId })}` });
 
+/** The ad accounts the client's ads connections reach. Docs: https://
+ * docs.zernio.com/v2 (`GET /v2/ad-accounts`, openapi-v2.yaml
+ * `listAdAccounts`, read 2026-12-21): filter by `profileId` and
+ * `platform` (Meta is `facebook`); each row's `id` is the Zernio ad
+ * account id that `/ad-accounts/{id}/...` and `/metrics/ad-accounts`
+ * take, and `platformAdAccountId` is the platform's own (`act_...`). */
+export const adAccountsRequest = (key: string, i: { profileId: string;
+  platform: string }): Req => ({ method: "GET", headers: auth(key),
+  url: `${ZERNIO_API}/ad-accounts?${new URLSearchParams({
+    profileId: i.profileId, platform: i.platform, limit: "100" })}` });
+
+export type AdAccount = { id: string; platform: string;
+  platformAdAccountId: string; currency: string | null };
+
+/** The ad accounts an answer lists; a row with no ids is dropped. */
+export function readAdAccounts(body: unknown): AdAccount[] {
+  const rows = (body as { data?: unknown } | null)?.data;
+  if (!Array.isArray(rows)) return [];
+  return rows.flatMap((r: Record<string, unknown>) => {
+    const id = str(r?.id), platformAdAccountId = str(r?.platformAdAccountId);
+    if (!id || !platformAdAccountId) return [];
+    return [{ id, platform: str(r.platform), platformAdAccountId,
+      currency: typeof r.currency === "string" ? r.currency : null }];
+  });
+}
+
 const str = (v: unknown) => typeof v === "string" ? v : "";
 
 /** The accounts an answer lists; a row with no id is dropped. */
 export function readAccounts(body: unknown): LinkedAccount[] {
-  const rows = (body as { accounts?: unknown } | null)?.accounts;
+  // v2 answers `{ data: [...] }` (docs.zernio.com/v2, `GET /v2/
+  // accounts`, read 2026-12-21); `accounts` is the older shape
+  const b = body as { data?: unknown; accounts?: unknown } | null;
+  const rows = b?.data ?? b?.accounts;
   if (!Array.isArray(rows)) return [];
   return rows.flatMap((r: Record<string, unknown>) => {
     const accountId = str(r?.accountId ?? r?.id);
@@ -77,15 +106,13 @@ export function targetFault(targets: readonly Target[],
 export const ADS_AREAS: readonly ZernioArea[] =
   ["ads", "comments", "messaging"];
 
-/** Zernio's connect name for each platform of the ads form, and the
- * path each is called at (`CONNECT_PATH` in rules.ts, docs read
- * 2026-12-20): `metaads` (path facebook/ads), `tiktokads` (tiktok/
- * ads, never the `tiktok` posting account) and `googleads` (googleads/
- * ads). The others are the platform's own name and wait for a live
- * read (4uo). */
+/** Zernio's connect name for each platform of the ads form: the ads
+ * connections of `POST /v2/connections` (docs.zernio.com/v2, read
+ * 2026-12-21): `metaads`, `tiktokads`, `googleads`, `snapchatads`,
+ * `linkedinads`, `xads`, `pinterestads`. */
 const ADS_CONNECT: Record<string, string> = { meta: "metaads",
-  tiktok: "tiktokads", google: "googleads", snapchat: "snapchat",
-  linkedin: "linkedin", x: "twitter", pinterest: "pinterest" };
+  tiktok: "tiktokads", google: "googleads", snapchat: "snapchatads",
+  linkedin: "linkedinads", x: "xads", pinterest: "pinterestads" };
 const ADS_BACK: Record<string, string> = Object.fromEntries(
   Object.entries(ADS_CONNECT).map(([a, z]) => [z, a]));
 

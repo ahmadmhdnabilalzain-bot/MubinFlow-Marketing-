@@ -24,12 +24,12 @@ describe("the media route", () => {
       const put = [...f.uploads.values()][0]!;
       expect(put).toMatchObject({ type: "image/jpeg", bytes: 10 });
       expect(put.auth).toBeUndefined(); // storage is never sent the key
-      expect(f.calls[0]!.url).toContain("/media/presign");
+      expect(f.calls[0]!.url).toContain("/media/uploads");
     });
   it("planted: a failed presign or upload is an error, not a post",
     async () => {
       const f = fakeZernio([]);
-      f.failNext("/media/presign", [500]);
+      f.failNext("/media/uploads", [500]);
       const z = createZernio({ apiKey: "k", http: f.http });
       await expect(z.upload(img())).rejects.toThrow(/presign failed/);
     });
@@ -113,7 +113,8 @@ describe("TikTok's required settings", () => {
       true, mediaItems: [{ type: "video", url: "https://cdn.fake/m1" }],
     platforms: [{ platform: "tiktok", accountId: "tt1" }],
     publishNow: true });
-    expect(r.body).toEqual({ canPublish: true });
+    expect(r.body).toMatchObject({ valid: true }); // POST /posts/validations
+    expect(f.calls.at(-1)!.url).toContain("/posts/validations");
     expect(f.posts.size).toBe(0); // a dry run saves nothing
   });
 });

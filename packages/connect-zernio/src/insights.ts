@@ -6,21 +6,32 @@ import { auth, ZERNIO_API, type Req } from "./rules";
 export type Totals = { posts: number; reach: number; impressions: number;
   engagements: number; clicks: number; followers: number };
 
+/** The account figures of a profile for a range. Docs: https://docs.
+ * zernio.com/v2 (`GET /v2/metrics/accounts`, openapi-v2.yaml
+ * `getAccountMetrics`, read 2026-12-21): `profileId`, `metrics` (names
+ * from the catalog), `groupBy=none`, `granularity=total`, `fromDate`,
+ * `toDate`; each row has `metrics`. (v1's `/analytics/dashboard` is
+ * gone.) */
 export const analyticsRequest = (key: string, i: { profileId: string;
   from: string; to: string }): Req => ({ method: "GET",
-  headers: auth(key), url: `${ZERNIO_API}/analytics/dashboard?${
-    new URLSearchParams({ profileId: i.profileId, fromDate: i.from,
-      toDate: i.to })}` });
+  headers: auth(key), url: `${ZERNIO_API}/metrics/accounts?${
+    new URLSearchParams({ profileId: i.profileId, metrics:
+      "postCount,reach,impressions,engagement,clicks,followers",
+    groupBy: "none", granularity: "total", fromDate: i.from,
+    toDate: i.to })}` });
 
 const num = (v: unknown) => typeof v === "number" && Number.isFinite(v)
   && v >= 0 ? v : 0;
 
+/** The rows' metrics, added up (a null metric is nothing, never a guess). */
 export function readTotals(body: unknown): Totals {
-  const t = (body as { totals?: Record<string, unknown> } | null)?.totals
-    ?? {};
-  return { posts: num(t.posts), reach: num(t.reach),
-    impressions: num(t.impressions), engagements: num(t.engagements),
-    clicks: num(t.clicks), followers: num(t.followers) };
+  const rows = ((body as { data?: unknown } | null)?.data);
+  const sum = (k: string) => (Array.isArray(rows) ? rows : []).reduce(
+    (t: number, r) => t + num(((r as { metrics?: Record<string, unknown> })
+      .metrics ?? {})[k]), 0);
+  return { posts: sum("postCount"), reach: sum("reach"),
+    impressions: sum("impressions"), engagements: sum("engagement"),
+    clicks: sum("clicks"), followers: sum("followers") };
 }
 
 /** The change of each figure, in per cent; null when there was none
@@ -54,26 +65,30 @@ export const periodBefore = (start: string, days: number): string =>
 export type InsightPost = { platform: string; publishedAt: string;
   engagements: number; reach: number };
 
-/** The account's own posts, with their results, for a range. The
- * path is Zernio's analytics list of posts [unverified: confirm the
- * endpoint on Zernio's own reference before a live call]. */
+/** The account's own posts, with their results, for a range. Docs:
+ * https://docs.zernio.com/v2 (`GET /v2/metrics/posts`, `getPostMetrics`,
+ * read 2026-12-21): `profileId`, `metrics`, `fromDate`, `toDate`; each
+ * row has `platform`, `publishedAt` and `metrics`. One page (the first
+ * `limit` rows). */
 export const analyticsPostsRequest = (key: string, i: { profileId: string;
   from: string; to: string }): Req => ({ method: "GET",
-  headers: auth(key), url: `${ZERNIO_API}/analytics/posts?${
-    new URLSearchParams({ profileId: i.profileId, fromDate: i.from,
-      toDate: i.to })}` });
+  headers: auth(key), url: `${ZERNIO_API}/metrics/posts?${
+    new URLSearchParams({ profileId: i.profileId, metrics:
+      "engagement,reach", fromDate: i.from, toDate: i.to,
+    limit: "100" })}` });
 
 /** The posts a reply holds that can be read; the rest are dropped. */
 export function readInsightPosts(body: unknown): InsightPost[] {
-  const rows = (body as { posts?: unknown[] } | null)?.posts ?? [];
+  const rows = (body as { data?: unknown[] } | null)?.data ?? [];
   return rows.flatMap((r) => {
     const x = r as Record<string, unknown>;
+    const m = (x["metrics"] ?? {}) as Record<string, unknown>;
     const at = typeof x["publishedAt"] === "string"
       ? Date.parse(x["publishedAt"]) : NaN;
     if (typeof x["platform"] !== "string" || Number.isNaN(at)) return [];
     return [{ platform: x["platform"], publishedAt:
-      new Date(at).toISOString(), engagements: num(x["engagements"]),
-    reach: num(x["reach"]) }];
+      new Date(at).toISOString(), engagements: num(m["engagement"]),
+    reach: num(m["reach"]) }];
   });
 }
 
