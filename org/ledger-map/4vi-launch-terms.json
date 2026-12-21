@@ -299,5 +299,12 @@
   "grade": "partial",
   "evidence": [],
   "why": "W-JUDGED-RUNS ignores every verdict made before the lift"
+ },
+ {
+  "id": "4wq",
+  "class": "rule",
+  "grade": "partial",
+  "evidence": [],
+  "why": "W-JUDGED-RUNS uses the own-site order as the website run"
  }
 ]

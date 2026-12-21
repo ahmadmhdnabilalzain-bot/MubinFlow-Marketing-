@@ -3980,3 +3980,9 @@ The owner's words are in
   a baseline or a figure to beat. Judging after the lift starts from
   fresh work made on the final code; older verdict files are not read
   by any judged run.
+- **4wq** (2026-12-21) Owner: "And for me our website is enough to
+  judge the whole website service". Rule: the website service's judged
+  run after the lift (4vx) is our own site, ordered and made through
+  the coded flow (4lc) on the final code; no other website test order is
+  made for judging. The own-site work stays held until the builds are
+  merged and green.
