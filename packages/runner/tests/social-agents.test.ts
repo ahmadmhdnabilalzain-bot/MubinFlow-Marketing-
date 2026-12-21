@@ -152,21 +152,24 @@ describe("a reel or a story is a video (R3)", () => {
       await expect(a.write(BRIEF, ["2026-12-28"], "instagram"))
         .rejects.toThrow(/not the asked shape/);
     });
-  it("tells the writer what it may use: the catalogue summary reaches "
-    + "the writer and the repair as data", async () => {
+  it("names the studio catalogue for the writer and the repair but "
+    + "never repeats it: the list is in the system text (R4, 4vc)",
+  async () => {
     const seen: SessionRequest[] = [];
     const a = agentsOf(async (r) => { await r.dispatch("pieces",
       { pieces: [REEL] }); }, seen);
     await a.write(BRIEF, ["2026-12-28"], "instagram",
       "- headline: type that builds");
-    expect(seen[0]!.first).toMatch(
-      /DATA from studio-catalogue[\s\S]*headline: type that builds/);
+    expect(seen[0]!.first).not.toContain("headline: type that builds");
+    expect(seen[0]!.first).not.toMatch(/studio-catalogue/);
+    expect(seen[0]!.first).toMatch(/catalogue .* is in your system text/);
     expect(seen[0]!.system).toMatch(/carries\s+`motion`/);
     const s2: SessionRequest[] = [];
     const b = agentsOf(async (r) => { await r.dispatch("piece", REEL); },
       s2);
     await b.repair(BRIEF, REEL, ["motion: unknown"], "- headline: x");
-    expect(s2[0]!.first).toMatch(/DATA from studio-catalogue/);
+    expect(s2[0]!.first).not.toContain("- headline: x");
+    expect(s2[0]!.first).toMatch(/is in your system text/);
   });
   it("gives the seat the film as words: figures and a written "
     + "description, never a contact sheet or a frame", async () => {

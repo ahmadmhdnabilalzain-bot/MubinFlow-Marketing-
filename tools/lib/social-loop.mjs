@@ -19,7 +19,8 @@ export const RULES = 'You write social posts for a business in the United '
   + '"day","picture","caption":{"en","ar"}}. A reel or a story '
   + '(kind "reel" or "story") is a video and carries `motion`: '
   + '{"family","component","props"}, one component of the studio '
-  + 'catalogue given in <studio-catalogue>, with only the props it '
+  + 'catalogue in your system text ("Studio catalogue for reels and '
+  + 'stories"), with only the props it '
   + 'lists; a post carries none.';
 
 /** The loop's draft text as the posts it holds. */
@@ -41,15 +42,14 @@ export class ReviewHeld extends Error {
 }
 
 /** `write(brief, days, platform, catalogue)` of the social agents, on
- * the loop; `catalogue` is the studio catalogue summary for a reel.
+ * the loop; `catalogue` is no longer sent: the list is in the system text.
  * `onRecord(record)` files each loop record. */
 export function loopWriter(ask, { config, onRecord, id = 'social' } = {}) {
-  return async (brief, days, platform, catalogue) => {
+  return async (brief, days, platform, _catalogue) => {
     const r = await generateWith({ id: `${id}:write`, kind: 'social',
       service: 'social', task: `${RULES}\n\nPlatform: ${platform}\n`
         + `Days: ${days.join(', ')}\n<brief>${JSON.stringify(brief)}`
-        + `</brief>${catalogue ? `\n<studio-catalogue>${catalogue}`
-          + '</studio-catalogue>' : ''}` }, ask, { config });
+        + '</brief>' }, ask, { config });
     onRecord?.(r.record, r);
     if (r.held) throw new ReviewHeld(r.record);
     // the exit of the writer: owner terms on every caption (post-copy)

@@ -7,7 +7,7 @@ import crypto from 'node:crypto';
 import fs from 'node:fs';
 import os from 'node:os';
 import path from 'node:path';
-import { assemble, assembledFaults, blockNotes, summaryOf, RUNTIME }
+import { assemble, assembledFaults, fileNotes, summaryOf, RUNTIME }
   from './lib/web-assemble.mjs';
 import { catalogue, parseMounts, placeFiles } from './lib/web-mounts.mjs';
 import { pageFaults } from './lib/website-build-maker.mjs';
@@ -196,14 +196,13 @@ test('the same page gives the same bytes; the layer\'s wrap keeps it whole',
     assert.deepEqual(assembledFaults(wrapped, a), []);
   });
 
-test('the block list reaches the maker as data, with the order\'s files',
-  () => {
-    const s = summaryOf();
-    assert.match(s, /- fluid-ink: .*props: sim:integer=192/);
-    assert.ok(!/alpha-loop/.test(s));
-    assert.equal(blockNotes('', ['a']), '');
-    const n = blockNotes(s, ['assets/a.glb']);
-    assert.match(n, /\[DATA the blocks you may place/);
-    assert.match(n, /assets\/a\.glb/);
-    assert.match(blockNotes(s, []), /holds no files/);
-  });
+test('the order\'s files reach the maker as data; the block list does '
+  + 'not (it is in the system text)', () => {
+  const s = summaryOf();
+  assert.match(s, /- fluid-ink: .*props: sim:integer=192/);
+  assert.ok(!/alpha-loop/.test(s));
+  const n = fileNotes(['assets/a.glb']);
+  assert.match(n, /assets\/a\.glb/);
+  assert.ok(!n.includes('fluid-ink'));
+  assert.match(fileNotes([]), /holds no files/);
+});
