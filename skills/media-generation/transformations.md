@@ -76,11 +76,16 @@ be widened, and the client's own photograph cannot be re-taken.
 Cheaper routes: crop; extend the background by the renderer's fill
 colour or plate; composite the real product over a new plate.
 
-Providers: image editing takes reference images and a prompt.
-Nano Banana 3 through fal takes reference images and a prompt; no mask
-field is documented here, so the region is described in
-words and the model may change more than asked. [judgment] Outpainting
-has no named endpoint: a new aspect ratio on an edit is a re-draw.
+Providers: Nano Banana 3 through fal takes reference images and a
+prompt, and an optional `mask_url`: a lossless black-and-white PNG
+the size of the first image, white changes and black stays
+[S17631] (official). Describe the region in words too; with or without
+a mask the whole frame is re-rendered and the model may change more
+than asked [S17633] (reported). Mask the old object with its shadow
+and reflection, and keep mask edits at 2K or under [S17630] (official).
+Outpainting has no named endpoint: a new aspect ratio on
+an edit is a re-draw; reframing keeps the subject's size and
+position by stating them [S17631] (official).
 For video, object replacement is a video edit with a stated scope. For
 music, inpainting of one section exists in the product [S4].
 
@@ -103,8 +108,10 @@ pass the ceiling is not made.
 Providers: ElevenCreative's guide names Topaz as an app tool [S48];
 it is dropped (LEDGER 4do). Use the fal upscale routes (read
 2026-12-11, see `docs/benchmarks/makers/finish-upscale.md`). Happy
-Wan reaches 1080p at generation and Nano Banana 3 reaches 8K;
-unused beyond the master unless the client's brief asks for 4K in
+Wan reaches 1080p at generation and Nano Banana 3 reaches 8K, its
+upsample taking 1 to 14 pictures and, for 8K, a 2K-class source
+[S17631] (official); it
+is unused beyond the master unless the client's brief asks for 4K in
 writing.
 
 Sheet fields: `source_file` and its measured size, `target_size` from

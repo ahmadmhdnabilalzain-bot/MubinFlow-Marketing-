@@ -27,7 +27,22 @@ export type Concept = { id: string; name: string; standIn: true;
 export type Work = { sets: { set: number; concepts: Concept[] }[];
   kit?: Record<string, string>; adjusted: number; zip?: Delivery;
   /** The naming step's pages, kept for the kit's strategy/ folder. */
-  naming?: Record<string, string> };
+  naming?: Record<string, string>;
+  /** The real kit's files (base64), when the real maker is on. */
+  kitBin?: Record<string, string> };
+/** The real kit maker, joined only when visual making is open (4tr):
+ * the picked concept's identity and the builder that makes the full
+ * kit from it (the brand kit's `buildKitFull`: files, mock-ups,
+ * signage, packaging and the rest). Without it the stand-in stays. */
+export type RealKit = {
+  identityOf(c: string, o: string, pick: string): Promise<unknown>;
+  build(identity: unknown): Promise<{ files: { path: string;
+    bytes: Uint8Array }[] }>;
+};
+/** The folders the real kit must hold before its gates pass. */
+export const REAL_KIT_FOLDERS = ["logo/mockups/", "logo/signage/",
+  "logo/packaging/"];
+
 export type Delivery = { name: string; sha256: string; bytes: number;
   base64: string; paths: string[] };
 
@@ -79,9 +94,12 @@ export async function kitFiles(r: ServiceRecords, c: string, o: string,
 
 /** The delivery zip: the kit, what each part is for, and the
  * registrar and host guides. */
-export function deliveryZip(files: Record<string, string>): Delivery {
+export function deliveryZip(files: Record<string, string>,
+  bin: Record<string, string> = {}): Delivery {
   const own = [...Object.entries(files).map(([path, t]) => ({ path,
     bytes: Buffer.from(t, "utf8") })),
+  ...Object.entries(bin).map(([path, b]) => ({ path,
+    bytes: Buffer.from(b, "base64") })),
   { path: "README.txt", bytes: Buffer.from(logoKitReadme(
     Object.keys(files).some((p) => p.startsWith("strategy/"))), "utf8") }];
   const all = [...own, ...marketingGuideFiles()];
@@ -103,7 +121,9 @@ export function standInMakers(r: ServiceRecords,
   /** Where the host keeps a delivered zip: answers its reference. */
   keepZipFile?: (client: string, bytes: Buffer) => string,
   /** The naming agent; the labelled stand-in until a host gives one. */
-  naming: NamingAgent = standInNaming): LogoMakers {
+  naming: NamingAgent = standInNaming,
+  /** The real kit maker; the stand-in kit until a host gives one. */
+  real?: RealKit): LogoMakers {
   const picked = async (c: string, o: string) => (await events(c, o))
     .filter((e): e is Extract<LogoEvent, { kind: "picked" }> =>
       e.kind === "picked").at(-1)?.concept;
@@ -141,17 +161,35 @@ export function standInMakers(r: ServiceRecords,
       const p = await picked(c, o);
       if (!p) return fail("no concept is picked");
       const w = await workOf(r, c, o);
+      const { kitBin: _was, ...rest } = w;
+      const text = await kitFiles(r, c, o, p);
+      let bin: Record<string, string> | undefined;
+      if (real) {
+        const id = await real.identityOf(c, o, p);
+        if (!id) return fail("the picked concept has no identity to "
+          + "build the kit from");
+        try {
+          const k = await real.build(id);
+          bin = Object.fromEntries(k.files.map((f) => [`logo/${f.path}`,
+            Buffer.from(f.bytes).toString("base64")]));
+        } catch (e) { return fail(`the kit was refused: ${
+          (e as Error).message.slice(0, 600)}`); }
+        delete text["logo/logo.txt"];
+      }
       // the naming pages, when the brief asked for them, ride in strategy/
-      await keepWork(r, c, o, { ...w, kit: { ...await kitFiles(r, c, o, p),
-        ...w.naming } });
+      await keepWork(r, c, o, { ...rest, kit: { ...text, ...w.naming },
+        ...(bin ? { kitBin: bin } : {}) });
       return { ok: true, languages: ["en", "ar"] };
     },
     async gates(c, o) {
       const w = await workOf(r, c, o);
-      const want = ["logo/logo.txt", "signature/signature.txt",
+      const want = [...(w.kitBin ? [] : ["logo/logo.txt"]),
+        "signature/signature.txt",
         ...cardDraftIds().map((id) => `business-cards/${id}.txt`)];
       if (w.naming) want.push(POSITIONING_PATH);
-      const gone = want.filter((p) => !w.kit?.[p]);
+      const gone = [...want.filter((p) => !w.kit?.[p]),
+        ...(w.kitBin ? REAL_KIT_FOLDERS.filter((d) => !Object.keys(
+          w.kitBin!).some((p) => p.startsWith(d))) : [])];
       const stamps = Object.keys(w.kit ?? {}).filter((p) =>
         p.startsWith("stamp/")).length;
       return gone.length === 0 && stamps === 4 ? ok
@@ -162,7 +200,7 @@ export function standInMakers(r: ServiceRecords,
     async deliver(c, o) {
       const w = await workOf(r, c, o);
       if (!w.kit) return fail("no kit is made");
-      const z = deliveryZip(w.kit);
+      const z = deliveryZip(w.kit, w.kitBin);
       await keepWork(r, c, o, { ...w, zip: z });
       // the client's download reads this row of the logo-delivery area
       // (the zip kept as a file when the host keeps files, 4tr)

@@ -21,7 +21,8 @@ export const run = (cmd, args) => {
  * (0: none), `vol` its level. Returns the mp4's bytes. */
 export function clip({ secs, source = 'testsrc2', tone = 440, vol = 0.3,
   filter = '' }) {
-  const out = path.join(tmpdir('clip-'), 'c.mp4');
+  const work = tmpdir('clip-');
+  const out = path.join(work, 'c.mp4');
   const v = ['-f', 'lavfi', '-i', `${source}=duration=${secs}:size=540x`
     + '960:rate=30'];
   const a = tone ? ['-f', 'lavfi', '-i', `sine=frequency=${tone}:`
@@ -29,15 +30,20 @@ export function clip({ secs, source = 'testsrc2', tone = 440, vol = 0.3,
   run('ffmpeg', ['-y', '-v', 'error', ...v, ...a,
     ...(filter ? ['-vf', filter] : []), '-pix_fmt', 'yuv420p', '-c:v',
     'libx264', ...(tone ? ['-c:a', 'aac'] : []), '-shortest', out]);
-  return fs.readFileSync(out);
+  const bytes = fs.readFileSync(out);
+  fs.rmSync(work, { recursive: true, force: true });
+  return bytes;
 }
 
 /** A real audio file (mp3): a sine tone of `secs` seconds. */
 export function tone(secs, hz = 220) {
-  const out = path.join(tmpdir('tone-'), 't.mp3');
+  const work = tmpdir('tone-');
+  const out = path.join(work, 't.mp3');
   run('ffmpeg', ['-y', '-v', 'error', '-f', 'lavfi', '-i', `sine=`
     + `frequency=${hz}:duration=${secs}`, out]);
-  return fs.readFileSync(out);
+  const bytes = fs.readFileSync(out);
+  fs.rmSync(work, { recursive: true, force: true });
+  return bytes;
 }
 
 export const probeOf = (file) => {

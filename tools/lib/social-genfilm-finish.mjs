@@ -47,8 +47,8 @@ const near = (d) => d.mean <= MATCH_WITHIN.mean
  * after the first: the distance before and after, and whether it was
  * brought; [] when there is one shot or no door. */
 export async function matchLook({ made, id, dir, d }) {
-  if (made.length < 2 || !d.look) return [];
-  const ref = await tried(() => d.look(made[0].file, made[0].seconds));
+  if (made.length < 2 || !d.shotLook) return [];
+  const ref = await tried(() => d.shotLook(made[0].file, made[0].seconds));
   if (ref.verdict) return made.slice(1).map((m) => ({ id: m.id, ...ref }));
   const rows = [];
   for (const m of made.slice(1)) {
@@ -59,14 +59,14 @@ export async function matchLook({ made, id, dir, d }) {
 }
 
 async function oneShot({ m, ref, id, dir, d }) {
-  const from = await d.look(m.file, m.seconds);
+  const from = await d.shotLook(m.file, m.seconds);
   const before = d.distance(from, ref);
   if (near(before)) return { id: m.id, applied: false,
     before: rounded(before), after: rounded(before) };
   const raw = path.join(dir, `${id}-${m.id}-raw.mp4`);
   const graded = path.join(dir, `${id}-${m.id}-graded.mp4`);
   await d.applyGrade(m.file, d.matchGrade(from, ref), graded);
-  const after = d.distance(await d.look(graded, m.seconds), ref);
+  const after = d.distance(await d.shotLook(graded, m.seconds), ref);
   fs.copyFileSync(m.file, raw);
   fs.copyFileSync(graded, m.file);
   return { id: m.id, applied: true, before: rounded(before),
@@ -80,15 +80,21 @@ export async function laidScore({ film, out, seconds, d }) {
   if (!film.score) return undefined;
   if (!d.music || !d.mix) return { verdict: 'not run',
     reason: 'no music door on this host' };
-  return tried(async () => {
+  let paid = 0;
+  const got = await tried(async () => {
     const m = await d.music({ prompt: film.score.prompt, seconds });
+    paid = m.costUsd ?? 0;
     const bed = `${out}.bed.mp3`;
     fs.writeFileSync(bed, m.bytes);
-    await d.mix(out, bed, seconds);
-    fs.rmSync(bed, { force: true });
-    return { verdict: 'laid', costUsd: m.costUsd ?? 0,
+    try { await d.mix(out, bed, seconds); } finally {
+      fs.rmSync(bed, { force: true });
+    }
+    return { verdict: 'laid', costUsd: paid,
       prompt: film.score.prompt };
   });
+  // the bed was paid for even when it could not be laid: the spend says so
+  return got.verdict === 'not run' && paid ? { ...got, costUsd: paid }
+    : got;
 }
 
 /** The loudness of the joined film measured, and set to the reel's

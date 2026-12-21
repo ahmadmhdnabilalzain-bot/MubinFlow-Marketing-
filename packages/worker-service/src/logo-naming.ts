@@ -31,10 +31,26 @@ const ARABIC = /[\u0600-\u06FF]/;
 // written in code); only it is let past the Arabic-letters check
 let held = false;
 const hasAr = (t: string) => held || ARABIC.test(t);
-// a claim about a domain, a registration or a price: never in a name
-const BARRED = new RegExp([String.raw`\.(com|ae|net|org|co)\b`,
-  String.raw`\b(domains?|availab\w*|trademark|registered|AED|USD)\b`,
-  barred.ar.join("|")].join("|"), "i");
+// a claim about a domain, a registration or a price: never in a name.
+// Ordinary words ("registered nurse", "available in", "domain
+// expertise", "trademark law") are not claims and are let through; the
+// bar is on a statement of status: a domain extension, a domain said to
+// be free, taken or held, a name said to be registered, trademarked or
+// available, a currency code. The Arabic words come from the data file.
+const NEAR = String.raw`[^.\n]{0,25}`;
+const CLAIMS = [String.raw`\.(com|ae|net|org|co)\b`,
+  String.raw`\bdot\s+(com|ae|net|org|co)\b`,
+  String.raw`\bdomains?\b${NEAR}\b(availab\w*|free|taken|registered|`
+    + String.raw`secured|reserved|held|bought)\b`,
+  String.raw`\b(availab\w*|free|taken|registered|secured|reserved)\b`
+    + String.raw`${NEAR}\bdomains?\b`,
+  String.raw`\b(registered|reserved|protected)\s+(trade\s?marks?|names?|`
+    + String.raw`brands?|domains?)\b`,
+  String.raw`\b(is|are|was|been|now|already)\s+(trade\s?marked|`
+    + String.raw`registered)\b`,
+  String.raw`\b(availab\w*|free|unregistered)\s+(names?|trade\s?marks?)\b`,
+  String.raw`\b(AED|USD|dirhams?)\b`];
+const BARRED = new RegExp([...CLAIMS, ...barred.ar].join("|"), "i");
 
 /** The brief's naming lines, or null: no line, no step. */
 export function namingBriefOf(f: LogoFile | undefined): NamingBrief | null {
@@ -71,10 +87,38 @@ function nameProblems(names: NameEntry[]): string[] {
   return out;
 }
 
+const isWords = (w: unknown): boolean => typeof w === "object" && w !== null
+  && typeof (w as Words).en === "string"
+  && typeof (w as Words).ar === "string";
+
+/** A model's draft is data of any shape: the step holds on a wrong
+ * one with its reason and never throws out of the order's run. */
+function shapeProblems(d: NamingDraft): string[] {
+  if (typeof d !== "object" || d === null) return ["the draft is not an "
+    + "object"];
+  const out: string[] = [];
+  if (!isWords(d.positioning)) out.push("the positioning page is not "
+    + "text in both languages");
+  if (d.rebrand != null && !isWords(d.rebrand)) out.push("the old-to-new "
+    + "map is not text in both languages");
+  if (!Array.isArray(d.names)) return [...out, "the shortlist is not a "
+    + "list"];
+  d.names.forEach((n, i) => {
+    const ok = typeof n === "object" && n !== null
+      && typeof n.en === "string" && typeof n.ar === "string"
+      && isWords(n.why);
+    if (!ok) out.push(`name ${i + 1}: not an English form, an Arabic form `
+      + "and a reason in each language");
+  });
+  return out;
+}
+
 /** What is wrong with a draft, so the step can hold: both languages
  * on every page, ten different names, a map only for an old mark, and
  * no word the owner-terms gate or the domain ban refuses. */
 export function namingProblems(d: NamingDraft, b: NamingBrief): string[] {
+  const shape = shapeProblems(d);
+  if (shape.length) return shape;
   const out = nameProblems(d.names);
   if (!clean(d.positioning.en) || !hasAr(d.positioning.ar)) {
     out.push("the positioning page lacks a language");

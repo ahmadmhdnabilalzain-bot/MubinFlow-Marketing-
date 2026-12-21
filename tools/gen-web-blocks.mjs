@@ -24,6 +24,8 @@ export async function collect() {
   blocks.push(...mod.WEB_B_BLOCKS);
   const fx = await import('../packages/site-runtime/src/fx/catalogue.ts');
   blocks.push(...fx.FX_BLOCKS);
+  const sc = await import('../packages/site-runtime/src/scroll/catalogue.ts');
+  blocks.push(...sc.SCROLL_BLOCKS);
   for (const p of fs.readdirSync('packages').sort()) {
     if (p === 'site-runtime') continue;
     if (!fs.existsSync(`packages/${p}/src/web-blocks.ts`)) continue;

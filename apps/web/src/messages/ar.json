@@ -330,6 +330,13 @@
       "fileKept": "محفوظ: {n}",
       "notes": "أي شيء آخر يجب أن نعرفه",
       "notesHint": "تُقرأ كلماتك معلومات، ولا تُعامل أوامر أبداً.",
+      "film": {
+        "title": "أفلام وأصوات وصور نعمل عليها",
+        "choose": "اختر فيلماً أو صوتاً أو صورة لإرسالها",
+        "hint": "حتى ٢ جيجابايت لكل ملف. يذهب مباشرة إلى التخزين.",
+        "sending": "جارٍ إرسال {name}: {pct}%",
+        "done": "تم حفظ {name} ({size})."
+      },
       "fileTypes": "تُقرأ ملفات النص وMarkdown وCSV الآن؛ والبقية تُستبعد.",
       "foundLead": "وجدناها في موقعك: هل كل منها لك؟ ألغِ التحديد أو صحّح.",
       "foundOnSite": "وُجد في موقعك",
@@ -553,6 +560,20 @@
         "comments": "التعليقات",
         "shares": "المشاركات",
         "saves": "الحفظ"
+      },
+      "compare": {
+        "title": "This period against the one before",
+        "lead": "Each figure beside the period before, per 30 days.",
+        "none": "No figures to compare yet.",
+        "before": "against {before} before",
+        "rose": "Up {change} ({pct}%)",
+        "fell": "Down {change} ({pct}%)",
+        "level": "About level",
+        "not-compared": "Not compared",
+        "tooFew": "Not compared: {now} and {before} days read; {min} needed."
+      },
+      "pacing": {
+        "title": "Behind the previous period: what we added"
       },
       "lowLine": "الحد الأدنى للمسار",
       "highLine": "الحد الأعلى للمسار",

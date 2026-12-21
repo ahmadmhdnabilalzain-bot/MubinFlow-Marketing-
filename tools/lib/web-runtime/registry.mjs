@@ -35,6 +35,8 @@ export const ADAPTERS = {
   'bg-liquid': ['fx/backgrounds.ts', 'bgLiquid'],
   'bg-retro': ['fx/backgrounds.ts', 'bgRetro'],
   'cursor-image': ['fx/cursor.ts', 'cursorImage'],
+  'cursor-piece': ['fx/cursor-piece.ts', 'cursorPiece'],
+  'fx-piece': ['fx/fx-piece.ts', 'fxPiece'],
   'gallery-fx': ['fx/gallery.ts', 'galleryFx'],
   'electric': ['fx/electric.ts', 'electric'],
   'globe': ['fx/globe.ts', 'globe'],
@@ -64,6 +66,11 @@ export const ADAPTERS = {
   'post-grade': ['media/hero.ts', 'postGrade'],
   'atmos-hero': ['media/hero.ts', 'atmosHero'],
   'strands-hair': ['media/strands.ts', 'strands'],
+  // the scroll group (parity-scroll-block): the mount's own children
+  'clip-reveal': ['scroll.ts', 'clipReveal'],
+  'marquee': ['scroll.ts', 'marquee'],
+  'scroll-hscroll': ['scroll.ts', 'scrollHscroll'],
+  'scroll-pin': ['scroll.ts', 'scrollPin'],
   // the web-b interact and scroll group (W-WEB-ADAPT)
   'loader-intro': ['web-b/loader.ts', 'loaderIntro'],
   'keys-scroll': ['web-b/keys.ts', 'keysScroll'],

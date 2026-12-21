@@ -10,7 +10,9 @@ export type Words = { en: string; ar: string };
 
 const IDS = ["intake", "payment", "making", "preview", "reminder",
   "silence", "revising", "revised", "revision-used", "delivery", "done",
-  "hold", "busy-revising", "busy-approved"] as const;
+  "hold", "busy-revising", "busy-approved", "month-making", "month-ready",
+  "month-reminder", "month-silence", "month-late", "slot-moved",
+  "first-day-moved"] as const;
 
 const NAMES: Record<string, string> = { instagram: "Instagram",
   tiktok: "TikTok", facebook: "Facebook", linkedin: "LinkedIn",
@@ -27,7 +29,7 @@ function dayIn(iso: string, lang: "en" | "ar"): string {
 }
 
 const word = (n: string, v: string | number, lang: "en" | "ar") =>
-  n === "day" ? dayIn(String(v), lang)
+  ["day", "first", "to"].includes(n) ? dayIn(String(v), lang)
     : n === "platform" ? NAMES[String(v)] ?? String(v) : String(v);
 
 type Vars = Readonly<Record<string, string | number>>;

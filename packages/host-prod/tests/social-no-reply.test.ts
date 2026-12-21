@@ -25,9 +25,10 @@ const PLANT = process.env["SOC_GUARD_PLANT"] === "1";
 /** Every door the content order may have: the order book, its own
  * facts, the maker and its seats, the client's own acts on a piece
  * (approve or comment on a piece, never a platform comment) and the
- * delivery of the package. Nothing else. */
-const ALLOWED_DOORS = ["acts", "deliver", "facts", "makeSet", "orders",
-  "repair", "revise", "senior", "settle"];
+ * delivery of the package, and the account's own best hours from its
+ * results (4wm; it reads no public text). Nothing else. */
+const ALLOWED_DOORS = ["acts", "bestHours", "deliver", "facts", "makeSet",
+  "orders", "repair", "revise", "senior", "settle"];
 /** A door name that reads or answers what the public wrote. */
 const REPLY_DOOR = new RegExp("reply|replies|respond|moderat|inbox|"
   + "conversation|directmessage|mention|comment", "i");

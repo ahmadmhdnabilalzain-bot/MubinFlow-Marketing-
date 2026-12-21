@@ -27,6 +27,32 @@ Props (JSON):
   the scroll
 - `chapters` (array, default `[]`): Slices of the page's scroll distance
 
+## cursor-piece
+
+A cursor.
+
+**Package:** `@payroll/marketing-cursor-library`,
+`marketingMountCursor` (mount)
+**Needs:** none
+**Budget:** 42000 bytes gzip, 6 ms a frame
+**Reduced motion:** Nothing is drawn; the native pointer stays.
+**Right to left:** yes; It follows the pointer, not the text.
+**No-script fallback:** The mount's own content with the native
+pointer.
+
+Props (JSON):
+
+- `cursor` (string, default `silky`): The cursor. values: aero-arrow,
+  custom-pointer, y2k-arrow, y2k-heart-arrow, bit-arrow, bit-pencil,
+  bit-heart, y2k-star, y2k-bunny, y2k-cherry, kitty, peepers, ghost, silky,
+  swirl, stardust, pixel-trail, dot-trail, text-flag, click-burst,
+  shockwave, flashlight, particle-web, rope, spring-chain, squish, cloth,
+  fluid-smoke, ink-fluid, ascii-field, magnet-lines, dot-grid-warp,
+  crosshair, dot-ring, figma, magnetic, liquid-glass, liquid-glass-trail,
+  variable-type, butterfly, eyes
+- `tune` (object, default `{}`): colour0 to colour2, size, speed and the
+  cursor's own sliders
+
 ## glow-surfaces
 
 A soft spotlight or a glare band that follows the pointer over a card;

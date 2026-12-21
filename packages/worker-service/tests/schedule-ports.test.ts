@@ -1,3 +1,6 @@
+import { mkdtempSync, writeFileSync } from "node:fs";
+import { tmpdir } from "node:os";
+import { join } from "node:path";
 import { describe, expect, it } from "vitest";
 import {
   fakeZernio, type Http, type LinkedAccount,
@@ -356,6 +359,21 @@ describe("the files of a post (the media route)", () => {
     expect(posts[1]!.mediaItems[0]!.type).toBe("video");
     expect(t.fake.posts.size).toBe(1); // the dry run saved nothing
   });
+  it("a film is sent from its path on disk, never read whole (4wj)",
+    async () => {
+      const dir = mkdtempSync(join(tmpdir(), "sched-"));
+      const file = join(dir, "a.mp4");
+      writeFileSync(file, new Uint8Array(4096).fill(5));
+      const t = setup({ ...TT, files: { read: async () => {
+        throw new Error("read whole"); },
+      path: async (_c, _o, name) => name === "a.mp4" ? file : null },
+      pieces: [approved("a", { platform: "tiktok", files: ["a.mp4"] })] });
+      await t.seed();
+      await run(t, await schedulePorts(t.d));
+      const put = [...t.fake.uploads.values()][0]!;
+      expect(put).toMatchObject({ type: "video/mp4", bytes: 4096 });
+      expect(t.fake.posts.size).toBe(1);
+    });
   it("planted: no public level, no TikTok post", async () => {
     const t = setup({ ...TT, pieces: [approved("a", { platform: "tiktok",
       files: ["a.mp4"] })] });

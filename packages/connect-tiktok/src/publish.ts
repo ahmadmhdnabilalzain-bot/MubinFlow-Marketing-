@@ -8,7 +8,7 @@ import { marketingOk, marketingRefuse } from "@payroll/marketing/marketing";
 import { send, isPublishId, type Ans, type Json } from "./api";
 import type { TtCtx } from "./ctx";
 import type { Steps } from "./ledger";
-import { addressOf, bytesOf, chunkPlan } from "./media";
+import { addressOf, chunkPlan, filmOf } from "./media";
 import type { Plan } from "./plan";
 import type { Session } from "./session";
 import { isUploadUrl, keepAddress, sendFilm } from "./upload";
@@ -81,31 +81,42 @@ function photoInit(p: Plan, urls: string[]) {
 
 type Started = { publishId: string };
 
-/** Starts the post (once) and sends a film's bytes where needed. */
+type Film = { path: string; size: number; done: () => void };
+
+/** Starts the post (once) and sends a film from disk, chunk by chunk,
+ * where needed; the film's local copy is removed after. */
 async function start(ctx: TtCtx, client: string, s: Session, p: Plan,
   steps: Steps): Ans<Started> {
   const known = steps.get("publishId");
   const video = p.media === "video";
-  const kind = video ? "video" : "image";
-  let urls: string[] = [], bytes: Uint8Array | undefined;
+  const urls: string[] = [];
+  let film: Film | undefined;
   if (video && p.transfer === "upload") {
-    const b = await bytesOf(ctx, client, kind, p.files[0]!);
+    const b = await filmOf(ctx, client, p.files[0]!);
     if (!b.ok) return b;
-    bytes = b.bytes;
+    film = b;
   } else if (!known) {
     for (const f of p.files) {
-      const a = await addressOf(ctx, client, kind, f);
+      const a = await addressOf(ctx, client, video ? "video" : "image", f);
       if (!a.ok) return a;
       urls.push(a.url);
     }
   }
-  const plan = bytes ? chunkPlan(bytes.length, ctx.o.chunkBytes
+  try { return await begin(ctx, client, s, p, steps, urls, film); }
+  finally { film?.done(); }
+}
+
+async function begin(ctx: TtCtx, client: string, s: Session, p: Plan,
+  steps: Steps, urls: string[], film: Film | undefined): Ans<Started> {
+  const known = steps.get("publishId");
+  const video = p.media === "video";
+  const plan = film ? chunkPlan(film.size, ctx.o.chunkBytes
     ?? 32_000_000) : undefined;
   if (typeof plan === "string") return marketingRefuse("invalid-input",
     plan);
   if (!known) {
-    const source = bytes && plan ? { source: "FILE_UPLOAD",
-      video_size: bytes.length, chunk_size: plan.chunk,
+    const source = film && plan ? { source: "FILE_UPLOAD",
+      video_size: film.size, chunk_size: plan.chunk,
       total_chunk_count: plan.count } : { source: "PULL_FROM_URL",
       video_url: urls[0] };
     const init = video ? filmInit(p, source) : photoInit(p, urls);
@@ -116,7 +127,7 @@ async function start(ctx: TtCtx, client: string, s: Session, p: Plan,
     if (!isPublishId(id)) return marketingRefuse("platform-error",
       "TikTok gave no usable publish id");
     await steps.set("publishId", id);
-    if (bytes) {
+    if (film) {
       const url = r.json.data?.upload_url;
       if (!isUploadUrl(url)) return marketingRefuse("platform-error",
         "TikTok gave no usable upload address");
@@ -124,9 +135,8 @@ async function start(ctx: TtCtx, client: string, s: Session, p: Plan,
       if (!kept.ok) return kept;
     }
   }
-  if (bytes && plan) {
-    const up = await sendFilm(ctx, client, bytes, p.files[0]!, plan,
-      steps);
+  if (film && plan) {
+    const up = await sendFilm(ctx, client, film, p.files[0]!, plan, steps);
     if (!up.ok) return up;
   }
   return marketingOk({ publishId: steps.get("publishId")! });

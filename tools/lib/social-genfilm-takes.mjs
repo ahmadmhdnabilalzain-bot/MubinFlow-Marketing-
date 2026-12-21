@@ -92,7 +92,15 @@ export async function retake({ s, got, file, id, make, speaker, d }) {
   const one = file.replace(/\.mp4$/, '-take1.mp4');
   const two = file.replace(/\.mp4$/, '-take2.mp4');
   fs.copyFileSync(file, one);
-  const again = await make(FIXES[m1.flaws[0]]);
+  let again;
+  try { again = await make(FIXES[m1.flaws[0]]); } catch (e) {
+    fs.rmSync(one, { force: true });
+    // the second take was refused (the order's cap, fal): the first take
+    // is paid for and kept; the film goes on, the refusal is recorded
+    return { got, takes: [{ ...view(1, file, m1, c1, true), stopped:
+      `second take refused: ${String(e?.message ?? e).slice(0, 200)}` }],
+    files: [] };
+  }
   fs.writeFileSync(two, again.bytes);
   const m2 = await measured({ file: two, s, speaker, d });
   const c2 = again.costUsd ?? 0;

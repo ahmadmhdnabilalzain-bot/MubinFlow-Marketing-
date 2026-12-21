@@ -6,36 +6,37 @@ measured.
 
 ## What was upgraded (from git)
 
-137 commits touched the pool's map, scope, cards or door in the last day:
-- LEDGER 4wt: retrieval judged on paraphrase, held-out, 85 per cent floor
-- Block props and long enums to enums.md, exports question held in English,
-  Arabic scope, README setup
-- Regenerate after W-RETRIEVAL merge and LEDGER 4wp-4ws
-- LEDGER 4ws: Zernio for the test; HANDOVER 09:02
-- Regenerate and re-ingest after merging the base
-- LEDGER 4wr: social judged run is a package 1 order on the owner's page, one
-  piece at a time
-- LEDGER 4wq: our own site is the website judged run
-- LEDGER 4wp: no verdict before the judging lift counts; judging starts fresh
-- LEDGER 4wo: launch on today's set-up, scale after first clients
-- LEDGER 4wn: package 2 is 30 pieces with a chosen video split
-- LEDGER 4wm: whole month made in 24 h, first day 72 h after payment; brief
-  W-SOCIAL-CALENDAR
-- Regenerate after blender path fix and logo naming merge
+154 commits touched the pool's map, scope, cards or door in the last day:
+- Regenerate after pack-30 r2, result lessons, film review r2 and NB3 addendum
+- Record ingests of Muse prompting, short-film concepts and performance
+  prompts
+- Bring the web segment under its cap: shorter lines for the cursor, fx and
+  scroll blocks
+- Ledger 4wv: keep the 80-character limit
+- Regenerate after the logo r2, calendar r3 and NB3 guide merges; ingest
+  merged judging.md
+- Route Nano Banana 3 techniques to every service; add layered web art and
+  carousel set rules
+- Cinematic reel film at the card rate (0.20 a second), with a rate test
+- Wrap long ingest lines
+- Bring Nano Banana 3 prompting knowledge to current best practice
+- W-PACK-30: social packages 16 and 30 a month across the packs
+- Regenerate after 4wu
+- Ledger 4wu: add the craft the owner did not send
 
-Ingest journal: 41 ingests on 2026-12-20, 2026-12-21.
+Ingest journal: 69 ingests on 2026-12-20, 2026-12-21.
 
 ## What it includes
 
-2781 sources, 16883 KB.
+2788 sources, 16940 KB.
 
 | segment | sources | size |
 | --- | --- | --- |
 | rules | 26 | 188 KB |
-| craft | 1474 | 9759 KB |
+| craft | 1480 | 9807 KB |
 | taste | 40 | 125 KB |
-| studies | 983 | 5370 KB |
-| review-bar | 222 | 1205 KB |
+| studies | 983 | 5377 KB |
+| review-bar | 223 | 1207 KB |
 | order-steps | 36 | 237 KB |
 
 - rules: Ban lists, standards and owner rules binding every output
@@ -47,8 +48,8 @@ Ingest journal: 41 ingests on 2026-12-20, 2026-12-21.
 
 ## Common knowledge copied into it
 
-1777 sources (10542 KB) are common to every service and copied into this one;
-810 (5069 KB) are shared with some services; 194 (1286 KB) are this service's
+1778 sources (10547 KB) are common to every service and copied into this one;
+811 (5096 KB) are shared with some services; 199 (1311 KB) are this service's
 own.
 - docs/standards/judge-standards.md (146 KB)
 - skills/measurement/sources.md (124 KB)
@@ -68,8 +69,8 @@ cached prefix; a seat with a shell may open a segment or read a source.
 
 | step | size | tokens (about) |
 | --- | --- | --- |
-| make | 339 KB | 86760 |
-| review | 192 KB | 49066 |
+| make | 340 KB | 86934 |
+| review | 192 KB | 49098 |
 | plan | 161 KB | 41183 |
 | study | 285 KB | 73046 |
 | all | 156 KB | 40059 |
@@ -103,7 +104,7 @@ Left out of the pool on purpose:
 
 | part | characters | tokens (about) |
 | --- | --- | --- |
-| stable door prefix (cached) | 320956 | 80239 |
+| stable door prefix (cached) | 321029 | 80257 |
 | pack list after it | 462 | 116 |
 
 By size, 92.1 per cent of a call is the stable prefix, which a warm call reads

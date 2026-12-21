@@ -28,6 +28,7 @@ export type RunEvent =
     knowledgeSections?: { id: string; sha: string }[];
     /** Whether the searches were reranked; the warning when not. */
     knowledgeRerank?: { used: boolean; warning?: string };
+    knowledgeDense?: { used: boolean; warning?: string };
     seconds: number };
 
 /** Where a run is recorded. The runner writes no file itself. */

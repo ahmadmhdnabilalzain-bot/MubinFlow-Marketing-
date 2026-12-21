@@ -42,7 +42,7 @@
   ]},
   {"file":
    "sources.md",
-   "hash":"0d82b03185",
+   "hash":"ed08383c6b",
    "tags":[
    "title","supports","https","published","publisher","retrieved","tier",
    "developers"
@@ -1189,7 +1189,11 @@
    [9948,2,"S47368"],
    [9957,2,"S47369"],
    [9966,2,"S47370"],
-   [9975,2,"S47371"]
+   [9975,2,"S47371"],
+   [9984,2,"S17630"],
+   [9993,2,"S17631"],
+   [10002,2,"S17632"],
+   [10011,2,"S17635"]
   ]},
   {"file":
    "tools.md",
@@ -2708,9 +2712,9 @@
   ]},
   {"file":
    "art-ordering.md",
-   "hash":"f18af9cbca",
+   "hash":"764250e9c3",
    "tags":[
-   "plan","file","make","picture","sound","model","needs","page"
+   "plan","picture","file","make","page","sound","layered","needs"
   ],"sections":[
    [1,1,"Art ordering: how the page gets real art"],
    [11,2,"The rule"],
@@ -2721,7 +2725,8 @@
    [132,2,"Bring each file into the site: siteworkspace act import"],
    [156,2,"Check list before the art counts"],
    [167,2,"Failure it prevents"],
-   [176,2,"Phone version"]
+   [176,2,"Phone version"],
+   [183,2,"Layered art from one picture (read 21 Dec 2026)"]
   ]},
   {"file":
    "cap-a11y.md",

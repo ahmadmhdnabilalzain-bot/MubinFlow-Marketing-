@@ -77,7 +77,9 @@ describe("a held piece is released, or its hold is told (4)", () => {
       r.hours(25); await r.tick();
       expect((await r.state()).pieces[1].status).toBe("waiting");
       expect(await r.keys()).toContain("p2/preview/first");
-      act(s, { kind: "approve", piece: "p2" });
+      for (const id of ["p1", "p2", "p3"]) {
+        act(s, { kind: "approve", piece: id });
+      }
       await r.tick();
       expect(s.calls.deliver).toBe(1);
       expect((await r.state()).done).toBe(true);
@@ -103,8 +105,8 @@ describe("a crash midway through the first set makes nothing twice (5)",
         expect(s.seen["p1"]).toBe(1);
         const previews = (await r.keys()).filter((k) =>
           /preview/.test(k));
-        expect(previews.sort()).toEqual(["p1/preview/first",
-          "p2/preview/first", "p3/preview/first"]);
+        // the month is shown whole, with one email (4wm)
+        expect(previews).toEqual(["month/preview"]);
       });
     it("does not remake when the mail fails after a piece was shown",
       async () => {

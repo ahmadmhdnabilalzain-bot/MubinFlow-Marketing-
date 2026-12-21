@@ -550,3 +550,34 @@ the files of the units that cite them.
 - retrieved: 2026-12-14
 - tier: P
 - supports: ntsc 30000/1001, pal 25/1, film 24/1, ntsc-film 24000/1001
+
+## S17839
+- title: 100+ Short Film Ideas You Can Actually Produce
+- publisher: StudioBinder
+- url: https://www.studiobinder.com/blog/short-film-ideas-you-can-actually-produce/
+- published: n.d.
+- retrieved: 2026-12-21
+- tier: X
+- supports: single location, small cast, one turn; idea source only
+
+## S17840
+- title: Short Film Toolkit (2022), PDF supplied by the owner
+- publisher: British Council
+- url: https://www.britishcouncil.org
+- published: 2022
+- retrieved: 2026-12-21
+- tier: X
+- supports: character and theme before genre, genre expectations used
+  lightly, small scope, a teaser or proof cut; read by the lead, who
+  passed the points on; idea source only
+
+## S17841
+- title: AI Cinematic Short Film (agent skill)
+- publisher: 0xsline, OpenChatCut (repository under the AGPL-3.0 licence)
+- url: https://www.skillsdirectory.com/skills/0xsline-ai-cinematic-short-film
+- published: 2026-08-31
+- retrieved: 2026-12-21
+- tier: X
+- supports: hook, setup, escalation, payoff and final beat; a shared
+  style bible; story clarity over novelty; idea source only, nothing
+  copied (licence not permissive); its reference file was not read

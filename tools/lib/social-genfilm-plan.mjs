@@ -9,6 +9,10 @@
 import { sceneFaults } from './social-people.mjs';
 import { takesFaults } from './social-genfilm-takes.mjs';
 import { scoreFaults } from './social-genfilm-finish.mjs';
+import { lookRefusal } from './social-genfilm-look.mjs';
+import { heldBy, refsFaults } from './social-genfilm-refs.mjs';
+import { extendFaults, sourceSeconds }
+  from './social-genfilm-extend.mjs';
 
 // 4wi: up to 60 s (30 to 45 the standard), cut into shots of 2 to 8 s
 export const LIMITS = { shots: 12, totalSeconds: 60, minShot: 2,
@@ -45,7 +49,8 @@ function shotFaults(s, i, lang) {
   const out = [];
   if (!str(s.scene) || s.scene.length > LIMITS.scene) out.push(`${at}: `
     + `scene is 1 to ${LIMITS.scene} characters`);
-  else out.push(...sceneFaults(s.scene).map((x) => `${at}: ${x}`));
+  else out.push(...sceneFaults(s.scene).map((x) => `${at}: ${x}`),
+    ...lookRefusal(s.scene).map((x) => `${at}: ${x}`));
   if (s.line !== undefined) {
     if (!str(s.line) || s.line.length > LIMITS.line) out.push(`${at}: `
       + `line is 1 to ${LIMITS.line} characters`);
@@ -78,7 +83,8 @@ export function filmRefusal(film) {
     + 'made once and fitted to one shot'];
   const lang = film.speaker?.voice?.language;
   const out = [...speakerFaults(film.speaker, spoken),
-    ...film.shots.flatMap((s, i) => shotFaults(s, i, lang))];
+    ...film.shots.flatMap((s, i) => shotFaults(s, i, lang)),
+    ...refsFaults(film), ...extendFaults(film)];
   out.push(...takesFaults(film), ...scoreFaults(film));
   const set = film.dub !== undefined;
   if (set && !LANGS.includes(film.dub)) out.push('dub is "en" or "ar"');
@@ -126,28 +132,38 @@ export const fitSeconds = (voiceSeconds, asked = 0) => Math.min(
 export function planShots(film) {
   const shots = film.shots.map((s, i) => {
     const spoken = s.line !== undefined;
-    const start = spoken ? 'speaker' : i === 0 ? 'plate' : 'last-frame';
+    const held = heldBy(film, s);
+    const ext = s.extends === true;
+    const start = spoken ? 'speaker' : ext ? 'extend' : held.length
+      ? 'references' : i === 0 ? 'plate' : 'last-frame';
     return { id: `s${i + 1}`, scene: s.scene.trim(), spoken,
-      line: s.line, seconds: s.seconds ?? 4, start,
-      fn: spoken ? 'reference-to-video' : 'image-to-video' };
+      line: s.line, seconds: s.seconds ?? 4, start, with: held,
+      ...(s.endsOn ? { end: s.endsOn } : {}),
+      ...(ext ? { extends: true } : {}),
+      fn: ext ? 'extend-video' : held.length ? 'reference-to-video'
+        : 'image-to-video' };
   });
-  return { shots, total: shots.reduce((a, s) => a + s.seconds, 0) };
+  return { shots, total: shots.reduce((a, s) => a + s.seconds, 0),
+    guest: film.guest !== undefined };
 }
 
 /** The film's cheapest honest price in USD millionths, from the table
  * `rate` (millionths a second at 480p) and the speech and picture
  * prices; shown to the order's cap check, never charged by this. */
-export function priceOf(plan, { rate = 50_000, speech = 100,
+export const RATE = 50_000;
+/** ElevenLabs music, micros a minute (media-gen prices-eleven). */
+export const MUSIC_MICROS = 150_000;
+export function priceOf(plan, { rate = RATE, speech = 100,
   picture = 57_000, chars = 0 } = {}) {
   const speaker = plan.shots.some((s) => s.spoken) ? picture : 0;
-  return plan.total * rate + chars * speech + speaker;
+  return (plan.total + sourceSeconds(plan)) * rate + chars * speech
+    + speaker + (plan.guest ? picture : 0);
 }
 
 /** The prompt of a shot: the scene, in English words, with the speaker
  * named when the shot is spoken. The words spoken are in the voice. */
 export function shotPrompt(shot, speakerLook) {
-  const tail = ' Vertical film, natural light, steady camera, no text '
-    + 'on screen.';
+  const tail = ' Vertical film, no text on screen.';
   if (!shot.spoken) return `${shot.scene}${tail}`;
   return `${shot.scene} Image 1 is the speaker: ${speakerLook.trim()} `
     + 'Keep the face and clothes exactly. The speaker looks at the camera '

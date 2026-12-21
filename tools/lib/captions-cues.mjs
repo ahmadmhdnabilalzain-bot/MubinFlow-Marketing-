@@ -4,10 +4,16 @@
 // characters a second (READING in captions-spec.mjs). Nothing here
 // invents timing: a caption starts at its first word and ends with its
 // last, held a little longer only when the next caption allows it.
+import fs from 'node:fs';
 import { READING } from './captions-spec.mjs';
 
-const SENTENCE_END = /[.!?؟…]$/u;
-const CLAUSE_END = /[,;:،؛]$/u;
+// the end marks live in a data file, not in this code
+const MARKS = JSON.parse(fs.readFileSync(new URL(
+  '../fixtures/caption-punctuation.json', import.meta.url), 'utf8'));
+const endRe = (marks) => new RegExp(`[${marks.replace(/[\\\]^-]/g,
+  '\\$&')}]$`, 'u');
+const SENTENCE_END = endRe(MARKS.sentenceEnd);
+const CLAUSE_END = endRe(MARKS.clauseEnd);
 
 const len = (ws) => ws.map((w) => w.text).join(' ').length;
 

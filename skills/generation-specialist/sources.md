@@ -278,3 +278,30 @@ in code (S31) was read on 2026-12-18 and re-read on 2026-12-20.
   aligned left in a right-to-left page. Verbatim: "Add dir=\"rtl\" to
   the html tag any time the overall document direction is
   right-to-left (RTL)."
+
+## S17630
+- title: The ultimate Nano Banana prompting guide (Nano Banana 3 edition)
+- publisher: Google Cloud blog
+- url: https://cloud.google.com/blog/products/ai-machine-learning/ultimate-prompting-guide-for-nano-banana
+- published: n.d.
+- retrieved: 2026-12-21
+- tier: P
+- supports: official: references, masks, sizes
+
+## S17631
+- title: How to use Nano Banana 3: prompts and workflows
+- publisher: fal
+- url: https://fal.ai/learn/tools/how-to-use-nano-banana-3
+- published: n.d.
+- retrieved: 2026-12-21
+- tier: P
+- supports: official: fal endpoints and fields
+
+## S17633
+- title: Nano Banana 3 prompt guide (nine tests)
+- publisher: Martini
+- url: https://www.martini.film/models/nano-banana-3/prompting-guide
+- published: n.d.
+- retrieved: 2026-12-21
+- tier: X
+- supports: reported: reference detail at 14, ratio drift

@@ -134,6 +134,12 @@ describe("campaigns start paused; the client approves the money first",
       expect(ran[0]).toMatchObject({ slot: "running", state: "done" });
       expect((await r.tick(at(5)))[0]!.slot).toBe("running");
       expect(starts(r)).toHaveLength(2);
+      // client memory: the approved creatives are filed once, at the start
+      const filed = (await r.records.get<{ pieces: { id: string;
+        channel: string }[] }>("client-record", C))!.pieces;
+      expect(filed.map((p) => p.id)).toEqual([`${ORDER}/cr-meta`,
+        `${ORDER}/cr-tiktok`]);
+      expect(filed.map((p) => p.channel)).toEqual(["meta", "tiktok"]);
     });
     it("counts no approval of another amount, plan, client or hour",
       async () => {

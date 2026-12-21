@@ -141,6 +141,8 @@ radial-blur | zoom-blur | bloom | halation |
 chromatic-aberration="gaussian-blur", params:object={} the mount holds <img
 src=(a file of the order) alt=...>: that is its picture. Budget: 6.0 KB gzip.
 RTL: yes.
+- clip-reveal: Clip reveal. props: kind:up|start|circle="up". Budget: 1.5 KB
+gzip. RTL: yes.
 - clip-scrub: A glTF animation clip scrubbed by scroll or played by click.
 props: glbUrl:string="/models/product.glb", clip:string="",
 trigger:scroll|click="scroll", mode:pin|pass="pin", maxSeconds:number=10.
@@ -156,6 +158,9 @@ mode:trail|burn="trail", size:integer=150, life:integer=900, cap:integer=12,
 veil:halftone|dither="halftone", cell:integer=6, radius:integer=70 the mount's
 own <img> files are the pictures (trail: up to 12; burn: the first one only).
 Budget: 4.5 KB gzip. RTL: yes.
+- cursor-piece: A cursor. props: cursor:<one of the 41 slugs in
+skills/web-blocks/enums.md#cursor-piece>="silky", tune:object={}. Budget: 42.0
+KB gzip. RTL: yes.
 - depth-relight: Gives a flat photo depth: pointer depth shift, point, window or
 cone (tri) light and shadows cast from a depth map. props: <11 props in
 skills/web-blocks/enums.md#depth-relight> the mount holds <img src=(a file of
@@ -198,6 +203,9 @@ of the order; two to eight. Budget: 0.9 KB gzip. RTL: yes.
 - fluid-ink: A stable-fluids field the pointer stirs, shown as ink. props:
 sim:integer=192, dye:integer=768, ink:string="#7a5cff", base:string="#0b1020",
 force:number=1. Budget: 8.0 KB gzip. RTL: yes.
+- fx-piece: A 3D piece. props: name:tunnel | helix | tilt | blob | glass |
+sculpt | star | beams | orb="blob", colours:array=[]. Budget: 20.0 KB gzip. RTL:
+yes.
 - gallery-fx: A gallery from the mount's own children: a masonry that reflows,
 pictures that open large, or accordion panels. props:
 mode:masonry|expand|panels="masonry", gap:integer=12, minColumn:integer=220,
@@ -268,6 +276,7 @@ src="an SVG file of the order" alt="client words">; props.svg is that same file
 (filled shapes only: no text, gradients, masks or filters); the page gets the
 mark as a model turning on a stage. One per page. Budget: 40.0 KB gzip. RTL:
 yes.
+- marquee: Looping strip. props: . Budget: 1.5 KB gzip. RTL: yes.
 - micro-tactile: A press-and-hold button or a slide-to-confirm track; the
 mount's text is the label, a confirmed press opens a page. props:
 mode:hold|slide="hold", ms:integer=1500, lang:en="en", href:string="" the
@@ -337,6 +346,9 @@ var(--mf-v-<name>,<value>). Budget: 1.0 KB gzip. RTL: yes.
 - screen-device: A video on the screen of a 3D device, with a poster where video
 or WebGL is missing. props: <6 props in
 skills/web-blocks/enums.md#screen-device>. Budget: 4.5 KB gzip. RTL: yes.
+- scroll-hscroll: Sideways track. props: . Budget: 1.5 KB gzip. RTL: yes.
+- scroll-pin: Pinned section. props: steps:boolean=false. Budget: 1.5 KB gzip.
+RTL: yes.
 - sdf-solid: A raymarched 3D solid drawn in one WebGL2 shader over the page
 picture. props: <19 props in skills/web-blocks/enums.md#sdf-solid> the mount
 holds <img src=(a file of the order) alt=...>: that is its picture. Budget: 6.0

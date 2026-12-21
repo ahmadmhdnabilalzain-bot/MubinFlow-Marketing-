@@ -15,6 +15,10 @@ import { expandFilm, jobWaves, suggestion, lengthClass }
 import { makeGenFilm } from './social-genfilm.mjs';
 import { filmRefusal } from './social-genfilm-plan.mjs';
 
+const CAPTION_AR = JSON.parse(fs.readFileSync(new URL(
+  '../fixtures/genfilm-long-caption-ar.json', import.meta.url),
+  'utf8')).caption;
+
 const base = fs.mkdtempSync(path.join(os.tmpdir(), 'gflong-'));
 process.env.MARKETING_ZIPS_DIR = path.join(base, 'zips');
 const BEATS = ['The oven door opens on a tray of dates, steam rising',
@@ -72,7 +76,7 @@ const out = {};
   const AT = '2026-12-21T08:00:00Z';
   const reel = (film) => ({ kind: 'reel', platform: 'instagram',
     day: '2026-12-25', picture: 'Loaves on marble in morning light',
-    caption: { en: 'Bread, ready by 3 pm.', ar: 'نخبز لكم كل صباح.' },
+    caption: { en: 'Bread, ready by 3 pm.', ar: CAPTION_AR },
     film });
   const rig = (name, film, fix) => {
     const log = { calls: [], repairs: [] };

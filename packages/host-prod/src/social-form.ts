@@ -8,8 +8,11 @@
 // reader (SOC-17): the form is filed once per order, and holds no
 // price (4ro).
 import path from "node:path";
-import { fileRecords, type ServiceRecords }
-  from "@payroll/marketing-worker-service";
+import {
+  fileRecords, firstDayFault, floorOf, splitFault, VIDEOS,
+  type ServiceRecords,
+} from "@payroll/marketing-worker-service";
+import packages from "../../../org/packages.json";
 import type { ProdHost } from "./build";
 import { pgRecords } from "./kv";
 
@@ -20,8 +23,13 @@ export type SocialForm = {
   platforms: { platform: string; handle: string }[];
   /** The preset goal the client chose. */
   goal: string;
-  /** 1 = four pieces a week, 2 = seven (4uk). */
+  /** 1 = 16 pieces a month, 2 = 30 (4wn). */
   package: 1 | 2;
+  /** The first publishing day, a Gulf date, at least 72 hours after
+   * payment (4wm). */
+  firstDay?: string;
+  /** Package 2 only: how the 16 videos split (4wn). */
+  videoSplit?: { motion: number; cinematic: number };
   /** What the open briefing conversation collected. */
   answers: {
     /** The client's own photos and material, by name. */
@@ -33,7 +41,18 @@ export type SocialForm = {
     notes?: string };
 };
 
-const PER_WEEK = { 1: 4, 2: 7 } as const;
+type Month = { static: number; carousel: number; motion: number;
+  cinematic: number };
+const PKG = (n: 1 | 2) => packages.packages.find(
+  (p) => p.id === `social-package-${n}`)!;
+
+/** The pieces of a package month and its mix, from org/packages.json,
+ * the client's video split in place of the default (4wn). */
+export function mixForForm(f: Pick<SocialForm, "package"
+  | "videoSplit">): Month {
+  const m = { ...PKG(f.package).perMonth };
+  return f.package === 2 && f.videoSplit ? { ...m, ...f.videoSplit } : m;
+}
 
 /** The form of an order, or undefined while the front has not filed
  * one. */
@@ -42,10 +61,10 @@ export async function readSocialForm(r: ServiceRecords, client: string,
   return r.get<SocialForm>(FORM_COLLECTION, `${client}/${order}`);
 }
 
-/** The pieces of a period for a package: its pieces a week times the
- * days over seven, floored, and at least one. */
-export const piecesForPackage = (pkg: 1 | 2, days: number) =>
-  Math.max(1, Math.floor((PER_WEEK[pkg] * days) / 7));
+/** The pieces of a package's month (4wn): 16 or 30. A month is made
+ * whole, so the period's days do not change the count. */
+export const piecesForPackage = (pkg: 1 | 2, _days?: number) =>
+  PKG(pkg).piecesPerMonth;
 
 /** The platforms a client may tick, as the content service posts to
  * them. */
@@ -61,12 +80,17 @@ export const SOCIAL_GOALS = ["awareness", "followers", "enquiries",
  * handles, one goal, one package. */
 export type SocialFormInput = {
   platforms: { platform: string; handle: string }[];
-  goal: string; package: number };
+  goal: string; package: number;
+  /** The first publishing day the client chose (4wm). */
+  firstDay?: string;
+  /** Package 2: motion and cinematic reels of the 16 videos (4wn). */
+  videoSplit?: { motion: number; cinematic: number } };
 
 export type FormCheck =
   | { ok: true; form: SocialForm }
   | { ok: false; code: "no-platform" | "bad-platform" | "missing-handle"
-    | "bad-handle" | "bad-goal" | "bad-package" | "already-filed"
+    | "bad-handle" | "bad-goal" | "bad-package" | "bad-first-day"
+    | "bad-split" | "already-filed"
     | "not-connected"; field?: string; message: string };
 
 const HANDLE = /^[\p{L}\p{N}._ -]{2,60}$/u;
@@ -82,7 +106,8 @@ export const cleanHandle = (h: string) => h.trim().replace(/^@+/, "")
 /** The checks of a form: at least one known platform, each with a
  * handle (not a link), a preset goal, package 1 or 2. Returns the
  * record to file, which carries no price and no free text. */
-export function checkSocialForm(i: SocialFormInput): FormCheck {
+export function checkSocialForm(i: SocialFormInput,
+  now: string = new Date().toISOString()): FormCheck {
   if (i.platforms.length === 0) {
     return bad("no-platform", "tick at least one platform");
   }
@@ -117,8 +142,22 @@ export function checkSocialForm(i: SocialFormInput): FormCheck {
   if (i.package !== 1 && i.package !== 2) {
     return bad("bad-package", "choose a package", "package");
   }
+  if (i.firstDay !== undefined) {
+    // before payment: 72 hours after now is the earliest it can be
+    const why = firstDayFault(i.firstDay, floorOf(now), false);
+    if (why) return bad("bad-first-day", why, "firstDay");
+  }
+  if (i.videoSplit !== undefined) {
+    if (i.package !== 2) return bad("bad-split", "only package 2 has a "
+      + "choice of reels", "videoSplit");
+    const why = splitFault(i.videoSplit.motion, i.videoSplit.cinematic,
+      VIDEOS);
+    if (why) return bad("bad-split", why, "videoSplit");
+  }
   return { ok: true, form: { platforms, goal: i.goal,
-    package: i.package, answers: {} } };
+    package: i.package, ...(i.firstDay ? { firstDay: i.firstDay } : {}),
+    ...(i.videoSplit ? { videoSplit: { ...i.videoSplit } } : {}),
+    answers: {} } };
 }
 
 /** Records that can file a key only when it is absent, in one step

@@ -182,9 +182,10 @@ describe("a reel may ask for a generated film instead (soc-film)", () => {
     expect(got[0]!.film?.score).toEqual({ prompt: "Calm oud, warm morning" });
   });
   it("planted: film and motion together, film on a post, a film of "
-    + "four shots, and a film with an unknown voice language are not "
+    + "thirteen shots, and a film with an unknown voice language are not "
     + "accepted", async () => {
-    const four = { shots: [1, 2, 3, 4].map((n) => ({ scene: `s${n}`,
+    const four = { shots: Array.from({ length: 13 }, (_x, i) => i + 1)
+      .map((n) => ({ scene: `s${n}`,
       seconds: 2 })) };
     const odd = { ...FILM, speaker: { ...FILM.speaker, voice: {
       id: "v", language: "fr" } } };

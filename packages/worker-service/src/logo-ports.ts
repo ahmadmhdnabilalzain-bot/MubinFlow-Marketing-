@@ -4,6 +4,7 @@
 // gates, approval, delivery) and recorded as one event. The makers
 // are tools made over the real agents and files (tools/lib/logo-*.mjs);
 // tests stand in. A maker's refusal holds the step and says why.
+import { fileHandOver, openClientRecord } from "./client-memory";
 import {
   logoState, setsMade, revisionsPending, CLIENT_STEPS, PAID_STEPS,
   MAX_ROUNDS, type LogoEvent,
@@ -110,7 +111,22 @@ export async function logoJobs(e: JobEnv, row: JobRow, client: string,
       isClient: (s) => (CLIENT_STEPS as readonly string[]).includes(s),
       paid: PAID_STEPS, words: logoWords } : null, client, at, zone);
   if (c) await logoClientSteps(e, c.events, client, at);
+  await logoMemory(e, client, at);
   return out;
+}
+
+/** Client memory: each logo order has the client's record, and a
+ * delivered one is filed in it (once; a filed piece is left as it is). */
+async function logoMemory(e: JobEnv, client: string, at: string) {
+  const p = e.ports.logoOrders;
+  if (!p) return;
+  for (const o of await p.orders(client)) {
+    await openClientRecord(e.records, client);
+    if (!(await p.state(client, o)).done) continue;
+    await fileHandOver(e.records, client, [{ id: `${o}/logo`,
+      date: at.slice(0, 10), channel: "logo", format: "logo-kit",
+      idea: `the logo identity of order ${o}`, hook: "the logo kit" }]);
+  }
 }
 
 export { MAX_ROUNDS };

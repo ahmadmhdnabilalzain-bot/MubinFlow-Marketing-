@@ -1,0 +1,16 @@
+PACING STORE DRY RUN: FIXTURE client (invented days), memory store
+previous 30-day cycle: 100 reach a day; this cycle so far (day 15): 60 a day
+
+== 1. The pacing watch reads the days (1 step record(s) due) ==
+written to the plan records (pacing-step): 1 new; the same day again: 0 new
+  demo-bakery/2026-10-01/instagram/reach: steps review-plan; held 0
+
+== 2. The client is told, once, then in the weekly message ==
+  [pacing/2026-10-01/instagram/reach] Your reach on instagram is 40% behind the previous period at the same day. We have added: Review this month's plan for reach. This is done before the period ends.
+weekly message (queued): Your reach on instagram is 40% behind the previous period at the same day. We have added: Review this month's plan for reach. This is done before the period ends.
+
+== 3. The same days feed the client record ==
+  instagram 2026-09: {"reach":3000,"views":0,"profileVisits":0,"followers":0,"likes":0,"comments":0,"shares":0,"saves":0,"interactions":0,"linkTaps":0}
+  instagram 2026-10: {"reach":1800,"views":0,"profileVisits":0,"followers":0,"likes":0,"comments":0,"shares":0,"saves":0,"interactions":0,"linkTaps":0}
+the record's bar for 2026-10: instagram reach: 1800 against 3000: not beaten | instagram views: 0 against 0: level, not beaten | instagram profileVisits: 0 against 0: level, not beaten | instagram followers: 0 against 0: level, not beaten | instagram likes: 0 against 0: level, not beaten | instagram comments: 0 against 0: level, not beaten | instagram shares: 0 against 0: level, not beaten | instagram saves: 0 against 0: level, not beaten | instagram interactions: 0 against 0: level, not beaten | instagram linkTaps: 0 against 0: level, not beaten
+pieces in the record: 0; channel figures: 2

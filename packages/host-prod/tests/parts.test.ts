@@ -51,7 +51,8 @@ describe("the brand kit part", () => {
       const part = brandKitPart(h.ports.store, h.ports.files, at);
       const r: any = await part.build(CLIENT, { key: "kit-2",
         identity: faded });
-      if (!r.ok) expect(r.code).toBe("kit-refused");
+      expect(r).toMatchObject({ ok: false, code: "kit-refused" });
+      expect(String(r.message)).toMatch(/contrast|legible|palette/i);
       const bad: any = await part.build(CLIENT, { key: "kit-3",
         identity: { nope: true } });
       expect(bad).toMatchObject({ ok: false, code: "kit-refused" });

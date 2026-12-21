@@ -103,6 +103,8 @@ piece, with its steps, worst case, route table and evidence.
 
 - [The attempt budget](attempt-budget.md): read first, always; pieces,
   steps, what counts, the ceiling, keys and retention.
+- [Muse Video 2.0 prompting](muse-prompting.md): read before writing or
+  judging a Muse request; official and reported facts marked.
 - [Model parameters, dated](model-parameters.md): read when filling
   any field of a request, and to see defaults, limits and seeds.
 - [The route decision](route-decision.md): read before anything is

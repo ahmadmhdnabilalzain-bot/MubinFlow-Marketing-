@@ -82,6 +82,33 @@ const seconds = (file) => spawnSync('ffprobe', ['-v', 'error',
   '-show_entries', 'format=duration', '-of', 'csv=p=0', file],
 { encoding: 'utf8' }).stdout.trim() * 1;
 
+/** The fal operation of one shot, planned and priced, nothing sent:
+ * the start frame, the end frame, the tagged pictures and the voice go
+ * in as uploads and are checked against the endpoint's schema (`m` is
+ * the media-gen module, `check` the reference-note check). */
+export function planShotOp(m, check, { fn, prompt, seconds: secs, start,
+  end, refs, audio, source, sourceSeconds }) {
+  const ups = [];
+  const add = (field, label, bytes) => {
+    const u = m.makeUpload(field, label, bytes);
+    if (u.ok === false) throw new Error(u.message);
+    ups.push(u);
+  };
+  if (start) add('start_image_url', 'start', start);
+  if (end) add('end_image_url', 'end', end);
+  for (const [i, r] of (refs ?? []).entries()) add(
+    'reference_image_urls', `reference-${i + 1}`, r);
+  if (audio) add('reference_audio_urls', 'voice', audio);
+  if (source) add('video_url', 'source', source);
+  // an extension takes the source film and the new seconds; fal bills
+  // the source's seconds too and takes no ratio (it keeps the source's)
+  const ext = fn === 'extend-video';
+  return m.planFalOp('happy_wan', fn, { prompt, duration: secs,
+    resolution: '480p', ...(ext ? {} : { aspect_ratio: '9:16' }),
+    audio: true }, { check, uploads: ups,
+    ...(ext ? { facts: { inputSeconds: sourceSeconds ?? 0 } } : {}) });
+}
+
 /** The real ports. `o`: { job, jobsRoot, dir, brief ({ business,
  * order }), via ('direct' | 'loop'), ask (the loop's seat call),
  * python / faceModel (the mouth and face measures), config (the
@@ -185,21 +212,9 @@ export async function genFilmPorts(o) {
         heard: rep.heard, reason: rep.measures.map((x) => `${x.name}=${
           x.value} (${x.limit}) ${x.pass ? 'ok' : 'OUT'}`).join('; ') };
     },
-    async shot({ fn, prompt, seconds: secs, start, refs, audio }) {
-      const ups = [];
-      const add = (field, label, bytes) => {
-        const u = m.makeUpload(field, label, bytes);
-        if (u.ok === false) throw new Error(u.message);
-        ups.push(u);
-      };
-      if (start) add('start_image_url', 'start', start);
-      for (const [i, r] of (refs ?? []).entries()) add(
-        'reference_image_urls', `speaker-${i + 1}`, r);
-      if (audio) add('reference_audio_urls', 'voice', audio);
-      return loop('film', prompt, async (text) => {
-        const op = planned(m.planFalOp('happy_wan', fn, { prompt: text,
-          duration: secs, resolution: '480p', aspect_ratio: '9:16',
-          audio: true }, { check, uploads: ups }));
+    async shot(a) {
+      return loop('film', a.prompt, async (text) => {
+        const op = planned(planShotOp(m, check, { ...a, prompt: text }));
         const got = await send('social-film-shot', op);
         return { content: Buffer.from(got.files[0]), files: [],
           note: 'the shot', costUsd: got.cost / 1e6,
@@ -233,6 +248,15 @@ export async function genFilmPorts(o) {
       return { bytes: Buffer.from(got.made.bytes),
         costUsd: got.made.cost / 1e6 };
     } })),
+    /** The completed scene read through the media-gen film lint (free,
+     * local): a refusal stops the film before any call is paid for;
+     * the fault codes are recorded on the shot. */
+    look: async (scene, { seconds: secs }) => {
+      const r = m.lintFilm(scene, { seconds: secs });
+      if (r.refusals.length) throw new Error('the scene is refused: '
+        + r.refusals.map((x) => x.message).join('; '));
+      return { faults: r.faults.map((x) => x.code) };
+    },
     sync: async (f) => {
       const need = measureLibsProblem();
       if (need) throw new Error(need);

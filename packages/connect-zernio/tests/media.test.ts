@@ -2,12 +2,15 @@ import { describe, expect, it } from "vitest";
 import {
   contentFingerprint, createZernio, creatorInfoRequest, fakeZernio,
   mediaFault, postMediaFault, readCreatorInfo, tiktokSettingsFor,
-  type MediaFile,
+  diskFile, type ByteFile, type MediaFile,
 } from "../src";
+import {
+  FILM, growth, sparseFilm,
+} from "../../marketing/tests/marketing/film-kit";
 
-const img = (n = 10, type = "image/jpeg"): MediaFile => ({ name: "a.jpg",
+const img = (n = 10, type = "image/jpeg"): ByteFile => ({ name: "a.jpg",
   contentType: type, bytes: new Uint8Array(n).fill(7) });
-const vid = (n = 10): MediaFile => ({ name: "a.mp4", contentType:
+const vid = (n = 10): ByteFile => ({ name: "a.mp4", contentType:
   "video/mp4", bytes: new Uint8Array(n).fill(9) });
 
 describe("the media route", () => {
@@ -113,4 +116,24 @@ describe("TikTok's required settings", () => {
     expect(r.body).toEqual({ canPublish: true });
     expect(f.posts.size).toBe(0); // a dry run saves nothing
   });
+});
+
+describe("a film of 600 MiB goes up from disk, in pieces", () => {
+  it("is hashed and sent without being held whole", async () => {
+    const film = await sparseFilm();
+    let up: Awaited<ReturnType<ReturnType<typeof createZernio>["upload"]>>;
+    const f = fakeZernio([]);
+    const z = createZernio({ apiKey: "sekret", http: f.http });
+    const grew = await growth(async () => {
+      const d: MediaFile = await diskFile(film.path, "film.mp4",
+        "video/mp4");
+      expect(mediaFault("tiktok", d)).toBeNull();
+      up = await z.upload(d);
+    });
+    expect(up!.sha256).toMatch(/^[0-9a-f]{64}$/);
+    const put = [...f.uploads.values()][0]!;
+    expect(put).toMatchObject({ type: "video/mp4", bytes: FILM });
+    expect(put.auth).toBeUndefined();
+    expect(grew).toBeLessThan(FILM / 4);
+  }, 120_000);
 });

@@ -9,6 +9,7 @@ import {
   keepStory, save, show, slots, tell, type Ctx,
 } from "./social-order-ctx";
 import { socialLine } from "./social-order-lines";
+import { calendarize } from "./social-month";
 import type { PicturePipe } from "./social-look";
 import type { PieceState, SocialPiece } from "./social-order-types";
 import type { JobResult } from "./types";
@@ -23,7 +24,9 @@ const plain = (p: SocialPiece): SocialPiece => ({ id: p.id, kind: p.kind,
   platform: p.platform, day: p.day, caption: { ...p.caption },
   files: [...p.files], standIn: p.standIn,
   ...(p.film ? { film: { ...p.film } } : {}),
-  ...(p.design ? { design: { ...p.design } } : {}) });
+  ...(p.design ? { design: { ...p.design } } : {}),
+  ...(p.hashtags ? { hashtags: [...p.hashtags] } : {}),
+  ...(p.form ? { form: p.form } : {}) });
 
 type Verdict = { piece: SocialPiece } | { reasons: string[] };
 
@@ -65,7 +68,9 @@ async function carry(c: Ctx, p: PieceState) {
   }
   if (p.check === "passed" && p.status === "held") {
     keepStory(c.rec, p);
-    await show(c, p, "preview");
+    // the month is shown whole (4wm); a piece passing after that is
+    // shown by itself
+    if (c.rec.making?.shownAt) await show(c, p, "preview");
     await save(c);
   } else if (p.check === "returned") await tellHold(c, p);
 }
@@ -74,8 +79,11 @@ export async function makeFirstSet(c: Ctx, count: number):
   Promise<JobResult> {
   // pieces kept by an earlier try are not made again
   if (c.rec.pieces.length === 0) {
-    await tell(c, "making", "stage", socialLine("making", { count }));
-    const made = await c.p.makeSet(c.client, c.order, count, c.at);
+    // the month's own message said it already (4wm)
+    if (!c.rec.making) await tell(c, "making", "stage",
+      socialLine("making", { count }));
+    const made = await c.p.makeSet(c.client, c.order, count, c.at,
+      c.rec.firstDay, c.rec.mix);
     if (!made.ok) return { ok: false, code: "failed",
       message: made.message };
     // the picture pipe (4vy): two ports, off unless the ports carry them
@@ -87,7 +95,15 @@ export async function makeFirstSet(c: Ctx, count: number):
       if (!port) continue;
       try { set = await port(set); } catch { /* the set stays as made */ }
     }
-    c.rec.pieces = set.map((m): PieceState => ({ ...m,
+    // the whole month's days and times, from the chosen first day
+    const best = await c.p.bestHours?.(c.client, c.order).catch(
+      () => undefined);
+    if (best) c.rec.best = best;
+    const cal = c.rec.firstDay ? calendarize(c, set) : [];
+    c.rec.pieces = set.map((m, i): PieceState => ({ ...m,
+      ...(cal[i] ? { day: cal[i].day, time: cal[i].time,
+        publishAt: cal[i].publishAt, storyAt: cal[i].storyAt,
+        timeSource: cal[i].timeSource } : {}),
       status: "held", stage: "first", reminded: false, revised: 0,
       check: "todo" }));
     await save(c);
@@ -112,7 +128,7 @@ export async function releaseHeld(c: Ctx) {
     else {
       Object.assign(p, a.piece ?? {}, { check: "passed" });
       keepStory(c.rec, p);
-      await show(c, p, "preview");
+      if (c.rec.making?.shownAt) await show(c, p, "preview");
       const q = await c.e.records.get<object>(QUEUE, queueKey(c, p));
       if (q) await c.e.records.put(QUEUE, queueKey(c, p), { ...q,
         status: "released", releasedAt: c.at });

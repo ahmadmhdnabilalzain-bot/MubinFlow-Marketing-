@@ -13,7 +13,7 @@ description: >-
 Generated from the `WEB_BLOCKS` of each package by `npm run gen`. Do
 not edit by hand. The same list, as data, is `org/web-blocks.json`.
 
-85 blocks in 16 families.
+91 blocks in 16 families.
 
 ## How a block is placed
 
@@ -35,8 +35,8 @@ motion each block shows what its entry says.
 - [background](background.md): `bg-liquid`, `bg-retro`, `electric`
 - [camera](camera.md): `webcam-grid`
 - [embed](embed.md): `embed-target`
-- [interact](interact.md): `audio-bed`, `glow-surfaces`, `lanyard`,
-  `live-cursors`, `loader-intro`, `micro-tactile`, `paper-fx`,
+- [interact](interact.md): `audio-bed`, `cursor-piece`, `glow-surfaces`,
+  `lanyard`, `live-cursors`, `loader-intro`, `micro-tactile`, `paper-fx`,
   `scene-events`
 - [layers](layers.md): `blur-lens-effects`, `distort-effects`,
   `distort-feedback`, `layer-stack`
@@ -48,10 +48,11 @@ motion each block shows what its entry says.
   `mockup-still`, `scene-sequence`, `shader-author-loop`, `stylise-picture`,
   `video-fx-clip`
 - [scene](scene.md): `atmos-hero`, `clip-scrub`, `env-scene`,
-  `explode-product`, `fluid-ink`, `globe`, `ktx2-model`, `msdf-text`,
-  `portal-scene`, `post-grade`, `sdf-solid`, `shatter-shards`,
+  `explode-product`, `fluid-ink`, `fx-piece`, `globe`, `ktx2-model`,
+  `msdf-text`, `portal-scene`, `post-grade`, `sdf-solid`, `shatter-shards`,
   `strands-hair`
-- [scroll](scroll.md): `feature-story`, `keys-scroll`, `path-scrub`
+- [scroll](scroll.md): `clip-reveal`, `feature-story`, `keys-scroll`,
+  `marquee`, `path-scrub`, `scroll-hscroll`, `scroll-pin`
 - [shaders](shaders.md): `scene-variables` (not on client pages),
   `shader-aurora` (not on client pages), `shader-extra`, `shader-fabric`,
   `shader-light`, `shader-lines`, `shader-particles`, `shader-pattern`,

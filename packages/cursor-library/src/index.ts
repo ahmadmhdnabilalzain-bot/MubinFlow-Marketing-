@@ -11,3 +11,4 @@ export { marketingMountCursorDef,
 export { marketingCursorCatalogue, type MarketingCursorRow }
   from "./catalogue";
 export { MarketingCursor, type MarketingCursorProps } from "./react";
+export { WEB_BLOCKS } from "./web-blocks";

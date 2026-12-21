@@ -4,6 +4,7 @@
 // checked before anything is sent. Pure: the requests and the reading of
 // the answers; `client.ts` sends them.
 import { createHash } from "node:crypto";
+import { createReadStream } from "node:fs";
 import { auth, ZERNIO_API, type Req } from "./rules";
 
 const MB = 1024 * 1024;
@@ -33,11 +34,23 @@ export const NEEDS_MEDIA: Readonly<Record<string, "image" | "video"
   | "any">> = { instagram: "any", tiktok: "any", youtube: "video",
   pinterest: "any" };
 
-export type MediaFile = { name: string; contentType: string;
+/** A file held in memory (a picture, a small film). */
+export type ByteFile = { name: string; contentType: string;
   bytes: Uint8Array };
+/** A file left on disk, with its size and hash taken in pieces: a film
+ * is never held whole (4wj). */
+export type DiskFile = { name: string; contentType: string; path: string;
+  size: number; sha256: string };
+export type MediaFile = ByteFile | DiskFile;
 
 export const sha256 = (b: Uint8Array) => createHash("sha256").update(b)
   .digest("hex");
+/** The size of a file in bytes. */
+export const sizeOf = (f: MediaFile) => "path" in f ? f.size
+  : f.bytes.length;
+/** The SHA-256 of a file's bytes. */
+export const shaOf = (f: MediaFile) => "path" in f ? f.sha256
+  : sha256(f.bytes);
 
 /** The fingerprint of what the client saw: the caption and every file's
  * bytes, in order (never the names alone). */
@@ -45,7 +58,7 @@ export function contentFingerprint(caption: string,
   files: readonly MediaFile[]): string {
   const h = createHash("sha256").update(caption);
   for (const f of files) h.update("\0").update(f.contentType).update("\0")
-    .update(sha256(f.bytes));
+    .update(shaOf(f));
   return h.digest("hex").slice(0, 32);
 }
 
@@ -58,9 +71,9 @@ export function mediaFault(platform: string, f: MediaFile): string | null {
   if (!ok.includes(f.contentType)) {
     return `${f.name}: ${f.contentType} is not taken by ${platform}`;
   }
-  if (f.bytes.length === 0) return `${f.name} is empty`;
+  if (sizeOf(f) === 0) return `${f.name} is empty`;
   const cap = (video ? l.videoMb : l.imageMb) * MB;
-  return f.bytes.length > cap ? `${f.name} is over the ${platform} limit`
+  return sizeOf(f) > cap ? `${f.name} is over the ${platform} limit`
     : null;
 }
 
@@ -89,11 +102,23 @@ export function postMediaFault(i: { platforms: readonly { platform:
   return null;
 }
 
+/** A file on disk, its size and hash taken in pieces. */
+export async function diskFile(path: string, name: string,
+  contentType: string): Promise<DiskFile> {
+  const h = createHash("sha256");
+  let size = 0;
+  for await (const p of createReadStream(path)) {
+    h.update(p);
+    size += p.length;
+  }
+  return { name, contentType, path, size, sha256: h.digest("hex") };
+}
+
 export const presignRequest = (key: string, f: MediaFile): Req =>
   ({ method: "POST", url: `${ZERNIO_API}/media/presign`, headers: {
     ...auth(key), "content-type": "application/json" },
   body: JSON.stringify({ filename: f.name, contentType: f.contentType,
-    size: f.bytes.length }) });
+    size: sizeOf(f) }) });
 
 export type Presigned = { uploadUrl: string; publicUrl: string;
   key: string };
@@ -110,7 +135,8 @@ export function readPresign(body: unknown): Presigned | null {
 /** The PUT of the bytes: the same content type, no Authorization. */
 export const uploadRequest = (uploadUrl: string, f: MediaFile): Req =>
   ({ method: "PUT", url: uploadUrl, headers: { "content-type":
-    f.contentType }, bytes: f.bytes });
+    f.contentType }, ...("path" in f ? { file: { path: f.path,
+    size: f.size } } : { bytes: f.bytes }) });
 
 /** One `mediaItems` entry for an uploaded file. */
 export const mediaItem = (publicUrl: string, f: MediaFile, altText?: string) =>

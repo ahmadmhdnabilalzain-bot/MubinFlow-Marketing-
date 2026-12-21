@@ -1,5 +1,6 @@
 // Shared by the writing tests: a file store of made-up bytes, a
 // scripted Meta that takes writes, and a post built by hand.
+import { readFileSync } from "node:fs";
 import {
   healthy, json, link, on, rig, scripted, CLIENT,
 } from "./kit";
@@ -52,7 +53,11 @@ export function igMeta(o: { statuses?: string[]; used?: number } = {}) {
       seen.containers.push(f);
       return json(200, { id: String(7000 + seen.containers.length) });
     }),
-    at("POST", /^\/ig-api-upload\//, () => json(200, { success: true })),
+    at("POST", /^\/ig-api-upload\//, (_u, r) => {
+      // A film comes as a path; a small one is read here for the test.
+      if (r.file) r.body = new Uint8Array(readFileSync(r.file.path));
+      return json(200, { success: true });
+    }),
     on(/^\d+$/, (u, r) => r.method !== "GET" ? undefined : json(200, {
       status_code: (o.statuses ?? ["FINISHED"])[Math.min(looks++,
         (o.statuses ?? ["FINISHED"]).length - 1)] })),

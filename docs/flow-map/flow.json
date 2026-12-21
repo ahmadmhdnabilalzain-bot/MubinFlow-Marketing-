@@ -1432,6 +1432,7 @@
             "tools/visual-flow.mjs"
           ],
           "runners": [
+            "tools/client-memory-dry-run.mjs",
             "tools/concept-gates.mjs",
             "tools/create-pass.mjs",
             "tools/retrieval-live.mjs",
@@ -1456,6 +1457,7 @@
             "tools/visual-flow.mjs"
           ],
           "runners": [
+            "tools/client-memory-dry-run.mjs",
             "tools/concept-gates.mjs",
             "tools/create-pass.mjs",
             "tools/retrieval-live.mjs",
@@ -1478,6 +1480,7 @@
             "tools/visual-flow.mjs"
           ],
           "runners": [
+            "tools/client-memory-dry-run.mjs",
             "tools/concept-gates.mjs",
             "tools/create-pass.mjs",
             "tools/retrieval-live.mjs",
@@ -1500,6 +1503,7 @@
             "tools/visual-flow.mjs"
           ],
           "runners": [
+            "tools/client-memory-dry-run.mjs",
             "tools/concept-gates.mjs",
             "tools/create-pass.mjs",
             "tools/retrieval-live.mjs",
@@ -8382,7 +8386,7 @@
       "validation": "PASS",
       "rules": {
         "checklists": 1,
-        "frameworks": 10,
+        "frameworks": 11,
         "playbooks": 14,
         "named": {
           "count": 0,

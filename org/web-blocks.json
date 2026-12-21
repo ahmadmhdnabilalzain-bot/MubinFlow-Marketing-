@@ -4,7 +4,7 @@
     "WEB_BLOCKS of each package. Do not edit. Text fields are",
     "lists of lines: join them with a space."
   ],
-  "count": 85,
+  "count": 91,
   "blocks": [
     {
       "id": "alpha-loop",
@@ -466,6 +466,49 @@
       ]
     },
     {
+      "id": "clip-reveal",
+      "package": "@payroll/marketing-site-runtime",
+      "family": "scroll",
+      "kind": "mount",
+      "mount": "mountClipReveal",
+      "what": [
+        "Clip reveal."
+      ],
+      "props": {
+        "type": "object",
+        "properties": {
+          "kind": {
+            "type": "string",
+            "default": "up",
+            "enum": [
+              "up",
+              "start",
+              "circle"
+            ]
+          }
+        },
+        "additionalProperties": false
+      },
+      "budget": {
+        "gzipBytes": 1500
+      },
+      "reducedMotion": [
+        "Every child is shown at once, uncovered."
+      ],
+      "rtl": {
+        "supported": true,
+        "how": [
+          "Start and end follow the page direction."
+        ]
+      },
+      "fallback": [
+        "The children, visible, in order."
+      ],
+      "needs": [
+        "none"
+      ]
+    },
+    {
       "id": "clip-scrub",
       "package": "@payroll/marketing-site-runtime",
       "family": "scene",
@@ -690,6 +733,93 @@
       ],
       "needs": [
         "picture"
+      ]
+    },
+    {
+      "id": "cursor-piece",
+      "package": "@payroll/marketing-cursor-library",
+      "family": "interact",
+      "kind": "mount",
+      "mount": "marketingMountCursor",
+      "what": [
+        "A cursor."
+      ],
+      "props": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "cursor": {
+            "type": "string",
+            "default": "silky",
+            "enum": [
+              "aero-arrow",
+              "custom-pointer",
+              "y2k-arrow",
+              "y2k-heart-arrow",
+              "bit-arrow",
+              "bit-pencil",
+              "bit-heart",
+              "y2k-star",
+              "y2k-bunny",
+              "y2k-cherry",
+              "kitty",
+              "peepers",
+              "ghost",
+              "silky",
+              "swirl",
+              "stardust",
+              "pixel-trail",
+              "dot-trail",
+              "text-flag",
+              "click-burst",
+              "shockwave",
+              "flashlight",
+              "particle-web",
+              "rope",
+              "spring-chain",
+              "squish",
+              "cloth",
+              "fluid-smoke",
+              "ink-fluid",
+              "ascii-field",
+              "magnet-lines",
+              "dot-grid-warp",
+              "crosshair",
+              "dot-ring",
+              "figma",
+              "magnetic",
+              "liquid-glass",
+              "liquid-glass-trail",
+              "variable-type",
+              "butterfly",
+              "eyes"
+            ]
+          },
+          "tune": {
+            "type": "object",
+            "default": {},
+            "additionalProperties": true
+          }
+        }
+      },
+      "budget": {
+        "gzipBytes": 42000,
+        "frameMs": 6
+      },
+      "reducedMotion": [
+        "Nothing is drawn; the native pointer stays."
+      ],
+      "rtl": {
+        "supported": true,
+        "how": [
+          "It follows the pointer, not the text."
+        ]
+      },
+      "fallback": [
+        "The mount's own content with the native pointer."
+      ],
+      "needs": [
+        "none"
       ]
     },
     {
@@ -1345,6 +1475,66 @@
       "fallback": [
         "A CSS gradient in the section; shader gradient if no",
         "half float target."
+      ],
+      "needs": [
+        "none"
+      ]
+    },
+    {
+      "id": "fx-piece",
+      "package": "@payroll/marketing-site-shaders",
+      "family": "scene",
+      "kind": "mount",
+      "mount": "mount",
+      "what": [
+        "A 3D piece."
+      ],
+      "props": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "name": {
+            "type": "string",
+            "default": "blob",
+            "enum": [
+              "tunnel",
+              "helix",
+              "tilt",
+              "blob",
+              "glass",
+              "sculpt",
+              "star",
+              "beams",
+              "orb"
+            ]
+          },
+          "colours": {
+            "type": "array",
+            "default": [],
+            "minItems": 0,
+            "maxItems": 6,
+            "items": {
+              "type": "string",
+              "pattern": "^#[0-9a-fA-F]{6}$"
+            }
+          }
+        }
+      },
+      "budget": {
+        "gzipBytes": 20000,
+        "frameMs": 24
+      },
+      "reducedMotion": [
+        "A flat ground in the first colour; the content stays."
+      ],
+      "rtl": {
+        "supported": true,
+        "how": [
+          "It is drawn behind the content."
+        ]
+      },
+      "fallback": [
+        "The mount's own words and pictures on a flat ground."
       ],
       "needs": [
         "none"
@@ -2254,6 +2444,39 @@
       "needs": [
         "picture",
         "model"
+      ]
+    },
+    {
+      "id": "marquee",
+      "package": "@payroll/marketing-site-runtime",
+      "family": "scroll",
+      "kind": "mount",
+      "mount": "mountMarquee",
+      "what": [
+        "Looping strip."
+      ],
+      "props": {
+        "type": "object",
+        "properties": {},
+        "additionalProperties": false
+      },
+      "budget": {
+        "gzipBytes": 1500
+      },
+      "reducedMotion": [
+        "The strip stops and scrolls by hand as a row."
+      ],
+      "rtl": {
+        "supported": true,
+        "how": [
+          "The strip runs the other way."
+        ]
+      },
+      "fallback": [
+        "The children as a wrapping row."
+      ],
+      "needs": [
+        "none"
       ]
     },
     {
@@ -3548,6 +3771,77 @@
         "model",
         "video",
         "picture"
+      ]
+    },
+    {
+      "id": "scroll-hscroll",
+      "package": "@payroll/marketing-site-runtime",
+      "family": "scroll",
+      "kind": "mount",
+      "mount": "mountHScroll",
+      "what": [
+        "Sideways track."
+      ],
+      "props": {
+        "type": "object",
+        "properties": {},
+        "additionalProperties": false
+      },
+      "budget": {
+        "gzipBytes": 1500
+      },
+      "reducedMotion": [
+        "A native swipe row with snap points; also on phones."
+      ],
+      "rtl": {
+        "supported": true,
+        "how": [
+          "The track slides the other way."
+        ]
+      },
+      "fallback": [
+        "The children stacked, in order."
+      ],
+      "needs": [
+        "none"
+      ]
+    },
+    {
+      "id": "scroll-pin",
+      "package": "@payroll/marketing-site-runtime",
+      "family": "scroll",
+      "kind": "mount",
+      "mount": "mountPin",
+      "what": [
+        "Pinned section."
+      ],
+      "props": {
+        "type": "object",
+        "properties": {
+          "steps": {
+            "type": "boolean",
+            "default": false
+          }
+        },
+        "additionalProperties": false
+      },
+      "budget": {
+        "gzipBytes": 1500
+      },
+      "reducedMotion": [
+        "Nothing moves; the content shows as written."
+      ],
+      "rtl": {
+        "supported": true,
+        "how": [
+          "Nothing depends on direction."
+        ]
+      },
+      "fallback": [
+        "The children, visible, in order."
+      ],
+      "needs": [
+        "none"
       ]
     },
     {

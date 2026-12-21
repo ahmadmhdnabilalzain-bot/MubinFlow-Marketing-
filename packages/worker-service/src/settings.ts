@@ -1,14 +1,16 @@
 // What the operator may change without a new build: the limits, the
 // pace, and how a failing job is tried again. Every figure is a
 // setting with its basis written beside it.
+import { MONTH_MAX_RUNS } from "./month-runs";
+
 export type ServiceSettings = {
   /** Steps at once for one client: the pilot's own side-by-side bound
    * (six), each step a model session of its own. */
   perClient: number;
   /** Steps at once in all: two clients' worth. */
   inAll: number;
-  /** Agent runs a day for one client, by the Gulf date: the
-   * orchestrator's own bound for one walk, taken for a day. */
+  /** Agent runs a day for one client, by the Gulf date: a whole
+   * package 2 month is made in the first day (month-runs.ts). */
   runsPerDay: number;
   /** Agent runs in one turn of one client: four batches of six, so one
    * client cannot hold the process while others wait. */
@@ -25,7 +27,7 @@ export type ServiceSettings = {
 };
 
 export const SERVICE_DEFAULTS: Readonly<ServiceSettings> = {
-  perClient: 6, inAll: 12, runsPerDay: 100, runsPerTurn: 24,
+  perClient: 6, inAll: 12, runsPerDay: MONTH_MAX_RUNS, runsPerTurn: 24,
   idleSeconds: 30, leaseSeconds: 60, retryMinutes: [15, 60, 240],
   heartbeatSeconds: 120,
 };

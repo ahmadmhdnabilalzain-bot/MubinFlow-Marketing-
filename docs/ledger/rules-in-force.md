@@ -1739,3 +1739,9 @@ LEDGER.md (`node tools/pool.mjs read LEDGER.md`).
   exact- wording scores prove nothing alone. Target for launch: held-out
   paraphrase top-3 recall of at least 85 per cent, by meaning-based (embedding)
   search joined with keyword search and the reranker.
+- 4wu: the lead adds senior craft knowledge the owner did not send, wherever it
+  helps the makers, reviewers and judges (CGI, VFX, sound, music, motion
+  graphics, camera, colour and more), through ingest only, used by the order
+  steps. Units: W-CRAFT-PACK slices, W-CONCAT-SURVEY.
+- 4wv: "Keep the 80 characters limit". The 80-character line rule (2026-11-25
+  engineering standard) stands.

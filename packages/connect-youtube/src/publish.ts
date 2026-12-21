@@ -8,7 +8,7 @@ import type { MarketingPost } from "@payroll/contract";
 import { send, type Ans } from "./call";
 import { HOST, PLATFORM, type YtCtx } from "./ctx";
 import type { Steps } from "./ledger";
-import { bytesOf, kindOfFile, typeOf } from "./media";
+import { bytesOf, filmOf, kindOfFile, typeOf } from "./media";
 import { extrasOf, videoBody, type Extra } from "./plan";
 import { authed } from "./session";
 import { upload } from "./upload";
@@ -77,14 +77,21 @@ export async function ytPublish(ctx: YtCtx, client: string,
   if (typeof x === "string") return marketingRefuse("invalid-input",
     `platform field ${x}`);
   // Files are read and checked before the first request is sent.
-  const film = await bytesOf(ctx, client, PROFILE[kind], "video", file);
+  const film = await filmOf(ctx, client, PROFILE[kind], file);
   if (!film.ok) return film;
+  try { return await publishFilm(ctx, client, kind, file, x, film, steps); }
+  finally { film.done(); }
+}
+
+async function publishFilm(ctx: YtCtx, client: string,
+  kind: "short-video" | "long-video", file: string, x: Extra,
+  film: { path: string; size: number }, steps: Steps): Ans<Done> {
   if (x.cover) {
     const c = await bytesOf(ctx, client, COVER[kind], "image", x.cover);
     if (!c.ok) return c;
   }
   return authed(ctx, client, async (token) => {
-    const up = await upload(ctx, { client, token, bytes: film.bytes,
+    const up = await upload(ctx, { client, token, file: film,
       type: typeOf(file), body: videoBody(x), steps,
       ...(x.notify === undefined ? {} : { notify: x.notify }) });
     if (!up.ok) return up;
