@@ -234,8 +234,11 @@
    "words": [
     "NO Generic System/Default Fonts: never fall back to ",
     "`Arial`, `Roboto`, or unstyled `sans-serif`. Always ",
-    "enforce `Inter Display` / `SF Pro Display` for English and ",
-    "`IBM Plex Sans Arabic` / `SF Arabic` for Arabic."
+    "enforce `Inter` (its display optical size for headings) ",
+    "for English and `IBM Plex Sans Arabic` for Arabic, both ",
+    "self-hosted as WOFF2. `SF Pro` and `SF Arabic` are reached ",
+    "only through the system stack (`-apple-system`, ",
+    "`system-ui`), never shipped as files."
    ],
    "applies": [
     "page",
@@ -258,8 +261,9 @@
    "words": [
     "NO Equal-Weight Text Walls: never render titles, labels, ",
     "and values in the same font weight or opacity. Enforce ",
-    "strict contrast: `95%` white for primary display, `50%` ",
-    "for labels, `30%` for metadata."
+    "strict contrast: `95%` white for primary display, `70%` ",
+    "for labels, and at least `55%` for metadata on dark (`60%` ",
+    "of ink on light). All body text is at least 4.5:1."
    ],
    "applies": [
     "page",
@@ -737,7 +741,7 @@
    },
    "words": [
     "Display headings tracked tight (about -1 to -2 per cent); ",
-    "never letter-spaced lowercase. Body lines 45 to 75 ",
+    "never letter-spaced lowercase. Body lines 60 to 75 ",
     "characters. No centred body text longer than three lines."
    ],
    "applies": [

@@ -1441,5 +1441,15 @@
       "Every figure here is what Google Search Console reported. ",
       "Nothing is estimated."
     ]
+  },
+  "app-pages": {
+    "problemTitle": "This page did not load",
+    "problemBody": [
+      "Nothing is lost. Try again soon, or tell your manager."
+    ],
+    "maintenanceBody": [
+      "The service will be back in a few minutes. Your work ",
+      "is safe."
+    ]
   }
 }

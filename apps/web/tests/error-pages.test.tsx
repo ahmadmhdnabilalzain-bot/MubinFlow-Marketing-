@@ -5,6 +5,8 @@ import { describe, expect, it } from "vitest";
 import GlobalError from "../src/app/global-error";
 import { logRequestError } from "../src/server/request-error";
 import { readFileSync } from "node:fs";
+import { clientGroupShown }
+  from "../../../org/client-arabic/lines";
 
 const secret = new Error("db password=hunter2 at /srv/app/x.ts:10");
 Object.assign(secret, { digest: "4455667788" });
@@ -18,7 +20,10 @@ describe("global error page", () => {
     expect(h).toContain("This page did not load");
     expect(h).toContain("Try again");
     expect(h).toContain("4455667788");
-    expect(h).toContain('lang="ar"');
+    // the Arabic is on the page exactly when its group is shown in
+    // Arabic (gated, LEDGER 4me); until then the client reads English
+    expect(h.includes('lang="ar"')).toBe(
+      clientGroupShown("app-pages.problemTitle"));
   });
   it("never shows the message or the stack", () => {
     const h = html();

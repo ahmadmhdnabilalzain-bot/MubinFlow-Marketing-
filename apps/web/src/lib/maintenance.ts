@@ -2,6 +2,9 @@
 // address answers 503 with Retry-After, except /health (so the host can
 // still see the process is up). The page is plain: no script, no
 // outside file, and nothing about the app inside.
+import { clientGroupShown, clientLine }
+  from "../../../../org/client-arabic/lines";
+
 export const MAINTENANCE_FLAG = "MARKETING_MAINTENANCE";
 type Env = Record<string, string | undefined>;
 
@@ -18,6 +21,11 @@ export function retryAfter(env: Env = process.env): number {
 export const staysUp = (pathname: string): boolean =>
   pathname === "/health" || pathname === "/health/";
 
+const BODY = clientLine("app-pages.maintenanceBody");
+// the Arabic paragraph is on the page once its group is shown in Arabic
+const ARABIC = clientGroupShown("app-pages.maintenanceBody")
+  ? `\n<p dir="rtl" lang="ar" style="margin:0">${BODY.ar}</p>` : "";
+
 const PAGE = `<!doctype html><html lang="en"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="robots" content="noindex"><title>Back soon</title></head>
@@ -25,10 +33,7 @@ const PAGE = `<!doctype html><html lang="en"><head><meta charset="utf-8">
 background:#fbfaf7;color:#1b1d20;font:16px/1.6 system-ui,sans-serif">
 <main style="max-width:26rem;padding:2rem;text-align:center">
 <h1 style="font-size:1.4rem;margin:0 0 .5rem">We are making an update</h1>
-<p style="margin:0 0 1rem">The service will be back in a few minutes.
-Your work is safe.</p>
-<p dir="rtl" lang="ar" style="margin:0">نقوم بتحديث الخدمة وسنعود بعد
-دقائق قليلة. عملك محفوظ.</p></main></body></html>`;
+<p style="margin:0 0 1rem">${BODY.en}</p>${ARABIC}</main></body></html>`;
 
 /** The 503 for a switched-off address (JSON for the API, a page for
  * the rest), or null when the address stays up or the switch is off. */
