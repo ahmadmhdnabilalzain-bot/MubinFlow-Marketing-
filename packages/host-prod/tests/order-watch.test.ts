@@ -67,7 +67,8 @@ describe("the search order is watched", () => {
     paid.paid = true;
     paid.done.push("brief", "readback", "payment", "audit-technical",
       "audit-onpage", "audit-local", "audit-geo", "change-set", "approval",
-      "preview", "client-approval", "handover"); // the steps of 4sy
+      "preview", "client-approval", "handover", // the steps of 4sy
+      "fix-proposal"); // and the fixes lane (4vy), none offered
     await x.records.put("search-order", `${CLIENT}/q2`, paid);
     const f = await x.watch()!.facts(CLIENT);
     expect(f.find((o) => o.order === "q1")).toMatchObject({ waiting: true,

@@ -3,7 +3,7 @@
 // are lines of the gated store (group `consent`, LEDGER 4me): the
 // Arabic shows only once that group has a passing gate record; until
 // then the visitor reads the English.
-import { clientLine } from "../../../../org/client-arabic/lines";
+import { clientLine, shownDir } from "../../../../org/client-arabic/lines";
 
 export interface Row { title: string; description: string }
 export interface Texts {
@@ -21,7 +21,7 @@ const row = (r: string, l: L): Row => ({
   title: t(`${r}.title`, l), description: t(`${r}.description`, l) });
 
 const build = (l: L): Texts => ({
-  dir: l === "ar" ? "rtl" : "ltr",
+  dir: shownDir(l, "consent.title"),
   title: t("title", l), description: t("description", l),
   acceptAll: t("acceptAll", l), rejectAll: t("rejectAll", l),
   manage: t("manage", l), prefsTitle: t("prefsTitle", l),

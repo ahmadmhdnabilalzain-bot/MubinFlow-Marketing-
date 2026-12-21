@@ -13,6 +13,8 @@ import {
   ANSWER_CHECKS_PER_MONTH, figuresOf, noFacts, type ReportFacts,
   type SearchPlan,
 } from "./search-report";
+import { fixApplies, fixRun, type FixDoors, type FixState }
+  from "./search-fix-step";
 import {
   changeSetOf, packFiles, setProblems, unwritten,
   type Approval, type ChangeSet, type FindingIn,
@@ -37,6 +39,11 @@ export const SEARCH_STEPS: readonly Step[] = [
   { id: "client-approval", who: "client" },
   { id: "handover", who: "agent", seat: "account-manager" },
   { id: "monthly-report", who: "agent", seat: "marketing-analyst" },
+  // 4vy: the fixes the client's own WordPress can make, after their yes
+  { id: "fix-proposal", who: "agent", seat: "seo-specialist" },
+  { id: "fix-approval", who: "client" },
+  { id: "fix-apply", who: "agent", seat: "seo-specialist" },
+  { id: "fix-rollback", who: "agent", seat: "seo-specialist" },
 ];
 
 const AFTER_PAYMENT = SEARCH_STEPS.filter((s) => s.who === "agent")
@@ -62,6 +69,8 @@ export type SearchOrder = {
   shownAt?: string; reminded: boolean; stage: "first" | "final";
   revised: number; request?: string; approvedBy?: "client" | "silence";
   zip?: { name: string; paths: string[] };
+  /** The fixes of the client's own WordPress, and where they stand. */
+  fix?: FixState;
   /** Closed by the scheduler after 30 silent days (4rg). */
   closed?: boolean; attempts: Record<string, number>; log: string[];
 };
@@ -99,12 +108,15 @@ export interface SearchPorts {
    * client has connected it, and the AI-answer check, capped by the
    * plan. Absent: the report shows no figure and says so. */
   facts?(order: SearchOrder): Promise<ReportFacts>;
+  /** The client's connected WordPress, or null when there is none. */
+  fixes?: FixDoors;
 }
 
 /** The step that runs next, or null when the order is whole. */
 export function nextStep(o: SearchOrder): Step | null {
   return SEARCH_STEPS.find((s) => !o.done.includes(s.id)
-    && (s.id !== "monthly-report" || o.monthly)) ?? null;
+    && (s.id !== "monthly-report" || o.monthly)
+    && fixApplies(o, s.id)) ?? null;
 }
 
 /** The client takes a step of theirs. Payment comes only from the
@@ -115,6 +127,8 @@ export function clientStep(o: SearchOrder, id: string, proof?: string) {
     why: `${id} is not a step of the client` };
   if (id === "client-approval") return { ok: false as const,
     why: "the client approves or comments on the preview" };
+  if (id === "fix-approval") return { ok: false as const,
+    why: "the client answers the fixes in the app" };
   const i = SEARCH_STEPS.indexOf(s);
   const before = SEARCH_STEPS.slice(0, i).find((x) => !o.done.includes(
     x.id));
@@ -133,6 +147,9 @@ const need = (o: SearchOrder, id: string): string | null => {
   if (id === "handover" && o.set?.approval?.verdict !== "approved") {
     return "no hand-over before the change set is approved";
   }
+  if (id.startsWith("fix-") && !o.done.includes("handover")) {
+    return "no fixes before the hand-over";
+  }
   if (id === "handover" && !o.approvedBy) {
     return "no hand-over before the client approves (or silence does)";
   }
@@ -143,6 +160,7 @@ async function run(o: SearchOrder, s: Step, p: SearchPorts, at: string,
   r: Rules) {
   const why = need(o, s.id);
   if (why) throw new Error(why);
+  if (s.id.startsWith("fix-")) return fixRun(o, p, s.id, at);
   if (s.id.startsWith("audit-")) {
     o.findings.push(...await p.audit(s.id, o.site));
   } else if (s.id === "change-set") {

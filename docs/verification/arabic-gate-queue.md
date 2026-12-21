@@ -2130,14 +2130,14 @@ then add the group to `org/client-arabic/gated.json`.
   EN: Grid
   AR: شبكة
 
-### notices (28 lines, gated)
+### notices (28 lines, waiting)
 
 - `notices.conceptsReadyTitle`
   EN: Your concepts are ready
   AR: تصاميمك جاهزة
 - `notices.conceptsReadyBody`
   EN: Have a look and pick the one you like.
-  AR: اطّلع على التصاميم واختر التصميم الذي يعجبك.
+  AR: اطّلع على التصاميم واختر ما يعجبك.
 - `notices.questionWaitingTitle`
   EN: We need one answer from you
   AR: نحتاج إجابة واحدة منك
@@ -2161,16 +2161,16 @@ then add the group to `org/client-arabic/gated.json`.
   AR: موقعك جاهز للتحميل
 - `notices.siteDeliveredBody`
   EN: It comes as a zip with simple steps to put it online.
-  AR: يصلك الموقع في ملف مضغوط مع خطوات واضحة لنشره.
+  AR: يصلك ملفًا مضغوطًا مع خطوات بسيطة لنشره.
 - `notices.siteLiveTitle`
   EN: Your website is live
-  AR: موقعك أصبح متاحًا على الإنترنت
+  AR: موقعك أصبح مباشرًا
 - `notices.siteLiveBody`
   EN: It is now public. Take a look.
   AR: الموقع متاح الآن للجميع. يمكنك زيارته الآن.
 - `notices.reminderTitle`
   EN: A small reminder
-  AR: تذكير ودّي
+  AR: تذكير بسيط
 - `notices.reminderBody`
   EN: Something is still waiting for you.
   AR: ما زال هناك أمر ينتظرك.
@@ -2216,7 +2216,86 @@ then add the group to `org/client-arabic/gated.json`.
   AR: تعليم الكل كمقروء
 - `notices.uiUnread`
   EN: {n} unread
-  AR: ‏{n} غير مقروءة
+  AR: {n} غير مقروء
+
+### search-fix (21 lines, waiting)
+
+- `search-fix.offer`
+  EN: We can make {count} small changes to your WordPress site for you: page
+  titles and descriptions. Sign in to see each one as it is now and as it will
+  be, then say yes or no. Nothing is changed until you say yes.
+  AR: يمكننا إجراء {count} من التعديلات البسيطة على موقعك في WordPress نيابةً
+  عنك، وهي عناوين الصفحات وأوصافها. سجّل الدخول لترى كل تعديل كما هو الآن وكما
+  سيصبح، ثم أجب بنعم أو لا. لا يتغيّر شيء قبل أن تقول نعم.
+- `search-fix.applied`
+  EN: Your changes are made on your site. You can put them back from the same
+  page whenever you like.
+  AR: تم إجراء تعديلاتك على موقعك. يمكنك إعادتها كما كانت من الصفحة نفسها في
+  أي وقت.
+- `search-fix.rolledBack`
+  EN: One change did not go through, so we put back what we had changed. Your
+  site is as it was. The changes stay in your pack for your developer.
+  AR: لم يتم أحد التعديلات، فأعدنا ما غيّرناه كما كان. موقعك كما كان، وتبقى
+  التعديلات في حزمتك لمطوّرك.
+- `search-fix.check`
+  EN: A change did not go through and we could not put everything back. Please
+  check your site; the page lists what was written.
+  AR: لم يتم أحد التعديلات ولم نتمكن من إعادة كل شيء كما كان. يُرجى مراجعة
+  موقعك؛ تعرض الصفحة ما تمت كتابته.
+- `search-fix.declined`
+  EN: You said no, so nothing on your site was changed. The changes stay in
+  your pack for your developer.
+  AR: أجبتَ بلا، فلم يتغيّر شيء في موقعك. وتبقى التعديلات في حزمتك لمطوّرك.
+- `search-fix.undone`
+  EN: The changes are put back. Your site is as it was before.
+  AR: أُعيدت التعديلات كما كانت. موقعك كما كان قبلها.
+- `search-fix.title`
+  EN: Changes we can make on your site
+  AR: تعديلات يمكننا إجراؤها على موقعك
+- `search-fix.intro`
+  EN: Each change is shown as it is now and as it will be. We write nothing to
+  your site before you say yes.
+  AR: يظهر كل تعديل كما هو الآن وكما سيصبح. لا نكتب شيئاً في موقعك قبل أن تقول
+  نعم.
+- `search-fix.now`
+  EN: Now
+  AR: الآن
+- `search-fix.will`
+  EN: Will be
+  AR: سيصبح
+- `search-fix.yes`
+  EN: Yes, make these changes
+  AR: نعم، أجرِ هذه التعديلات
+- `search-fix.no`
+  EN: No, leave my site as it is
+  AR: لا، اترك موقعي كما هو
+- `search-fix.undo`
+  EN: Put the changes back
+  AR: أعد التعديلات كما كانت
+- `search-fix.left`
+  EN: {count} more items stay in your pack for your developer.
+  AR: يبقى {count} من البنود الأخرى في حزمتك لمطوّرك.
+- `search-fix.state.offered`
+  EN: Waiting for your answer
+  AR: بانتظار جوابك
+- `search-fix.state.yes`
+  EN: Making your changes
+  AR: جارٍ إجراء تعديلاتك
+- `search-fix.state.applied`
+  EN: Made on your site
+  AR: تم إجراؤها على موقعك
+- `search-fix.state.declined`
+  EN: Not made
+  AR: لم تُجرَ
+- `search-fix.state.rolledBack`
+  EN: Put back
+  AR: أُعيدت كما كانت
+- `search-fix.state.check`
+  EN: Please check your site
+  AR: يُرجى مراجعة موقعك
+- `search-fix.state.rollbackAsked`
+  EN: Putting the changes back
+  AR: جارٍ إعادة التعديلات
 
 ### ads-close (1 line, gated)
 
@@ -5974,6 +6053,38 @@ then add the group to `org/client-arabic/gated.json`.
   EN: Signature
   AR: التوقيع
 
+### scene-chat-ui (9 lines, waiting)
+
+- `scene-chat-ui.title`
+  EN: Move the scene
+  AR: حرّك المشهد
+- `scene-chat-ui.hint`
+  EN: Say what you would like changed in the moving scene: its colour, speed
+  or density. We say it back and change nothing until you agree.
+  AR: اكتب ما تريد تغييره في المشهد المتحرك: لونه أو سرعته أو كثافته. سنعيد
+  صياغته لك، ولن نغيّر شيئاً حتى توافق.
+- `scene-chat-ui.label`
+  EN: What would you like to change?
+  AR: ما الذي تريد تغييره؟
+- `scene-chat-ui.send`
+  EN: Send
+  AR: إرسال
+- `scene-chat-ui.you`
+  EN: You
+  AR: أنت
+- `scene-chat-ui.us`
+  EN: Us
+  AR: نحن
+- `scene-chat-ui.none`
+  EN: Nothing said yet.
+  AR: لا رسائل بعد.
+- `scene-chat-ui.waiting`
+  EN: Waiting for your answer. Reply yes to go ahead, or say what to change.
+  AR: بانتظار ردّك. اكتب نعم للمتابعة، أو قل ما تريد تغييره.
+- `scene-chat-ui.round`
+  EN: Each request you confirm uses one of your included rounds.
+  AR: كل طلب تؤكده يستهلك واحدة من الجولات المشمولة في طلبك.
+
 ### scene-chat (5 lines, gated)
 
 - `scene-chat.colour`
@@ -7264,32 +7375,3 @@ Each group is moved into org/client-arabic/ and then gated.
 Queued by tools/lib/arabic-scope.mjs. The English is the nearest
 English text in the same file (a reading aid, not a guarantee).
 Large site sets are gated per site, not per string.
-
-### site templates and samples (1234 strings in 26 files)
-
-- `packages/page-templates/src/blocks-site.ts`: 11 strings
-- `packages/page-templates/src/copy-ai.ts`: 90 strings
-- `packages/page-templates/src/copy-clinic.ts`: 97 strings
-- `packages/page-templates/src/copy-heads.ts`: 28 strings
-- `packages/page-templates/src/copy-shop.ts`: 89 strings
-- `packages/page-templates/src/copy-trade.ts`: 80 strings
-- `packages/proof-cafe/src/content.ts`: 120 strings
-- `packages/proof-clinic/src/content-core.ts`: 20 strings
-- `packages/proof-clinic/src/content-data.ts`: 32 strings
-- `packages/proof-clinic/src/content-form.ts`: 30 strings
-- `packages/proof-clinic/src/content-home.ts`: 23 strings
-- `packages/proof-clinic/src/content-pages.ts`: 17 strings
-- `packages/proof-clinic/src/layout.ts`: 0 strings
-- `packages/proof-clinic/src/validate.ts`: 2 strings
-- `packages/proof-gpu/src/content.ts`: 68 strings
-- `packages/proof-gpu/src/page.ts`: 0 strings
-- `packages/proof-law/src/content-article.ts`: 52 strings
-- `packages/proof-law/src/content-common.ts`: 20 strings
-- `packages/proof-law/src/content-expertise.ts`: 8 strings
-- `packages/proof-law/src/content-home.ts`: 69 strings
-- `packages/proof-law/src/content-redline.ts`: 12 strings
-- `packages/proof-scroll/src/copy.ts`: 31 strings
-- `packages/ui-library/src/elements/forms/words.ts`: 26 strings
-- `packages/ui-library/src/elements/index-views/sample.ts`: 12 strings
-- `packages/ui-library/src/samples-ar.ts`: 296 strings
-- `packages/ui-library/src/samples.ts`: 1 strings

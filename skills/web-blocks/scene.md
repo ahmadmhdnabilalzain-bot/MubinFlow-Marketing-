@@ -139,7 +139,9 @@ Props (JSON):
 ## ktx2-model
 
 Loads a glTF with compressed KTX2 textures and falls back to a plain
-file where the GPU lacks the format.
+file where the GPU lacks the format. The page keeps the Meshopt path
+only and bans unsafe-eval, so KTX2 textures fall back to the plain
+copy.
 
 **Package:** `@payroll/marketing-site-runtime`, `loadModel` (mount)
 **Needs:** model

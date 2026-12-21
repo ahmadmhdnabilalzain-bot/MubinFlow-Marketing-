@@ -1,7 +1,8 @@
 // Every piece: markup and styles, motion limited to transform and
 // opacity, both languages, hostile input kept out.
 import { describe, expect, it } from "vitest";
-import { clientLine, filedArabic } from "../../../org/client-arabic/lines";
+import { clientGroupShown, clientLine, filedArabic }
+  from "../../../org/client-arabic/lines";
 import { UI_MOTION_IDS, animatedProperties, uiMotionPage, uiMotionPiece }
   from "../src/index";
 
@@ -30,8 +31,9 @@ describe.each(UI_MOTION_IDS)("piece %s", (id) => {
   it("sets direction and language, left to right and right to left", () => {
     expect(uiMotionPiece(id, { lang: "en" }).html).toContain('dir="ltr"');
     const ar = uiMotionPiece(id, { lang: "ar" });
-    expect(ar.html).toContain('dir="rtl"');
-    expect(ar.html).toContain('lang="ar"');
+    const shown = clientGroupShown("motion.loading");
+    expect(ar.html).toContain(shown ? 'dir="rtl"' : 'dir="ltr"');
+    expect(ar.html).toContain(shown ? 'lang="ar"' : 'lang="en"');
   });
   it("has one root with the mfu class and no script", () => {
     const h = uiMotionPiece(id).html;

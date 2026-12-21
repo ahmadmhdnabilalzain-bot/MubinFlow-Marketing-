@@ -55,6 +55,7 @@ export {
 export { queuedMessages } from "./client-messages";
 export { searchPreviewLink } from "./search-client";
 export type { SearchJobPorts } from "./search-jobs";
+export type { FixDoors, FixState, FixTools } from "./search-fix-step";
 export {
   folderStore, gateApprover, searchJobPorts, searchRules, siteAuditPort,
 } from "./search-adapters";

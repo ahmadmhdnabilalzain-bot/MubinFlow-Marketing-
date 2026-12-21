@@ -22,7 +22,9 @@ describe("confirmation and links", () => {
     const { svc } = rig();
     const r = await svc.book({ start: MON, ...who, lang: "ar" });
     if (!r.ok) throw new Error("setup");
-    expect(r.message.dir).toBe("rtl");
+    const shown = clientGroupShown("site-booking.mon");
+    expect(r.message.dir).toBe(shown ? "rtl" : "ltr");
+    expect(r.message.lang).toBe(shown ? "ar" : "en");
     expect(r.message.subject).toBe(
       clientLine("site-booking.confirmedSubject").ar);
     expect(r.message.body).toContain(`${clientLine("site-booking.mon").ar} 21 `

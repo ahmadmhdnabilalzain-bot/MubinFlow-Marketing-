@@ -13,22 +13,22 @@ import os from "node:os";
 import path from "node:path";
 import { createServer } from "node:http";
 import { describe, expect, it } from "vitest";
-import { runJobs, recordSearchAct }
+import { runJobs, recordSearchAct, queuedMessages }
   from "../../packages/worker-service/src";
+import { searchViewOf } from "../../apps/web/src/server/search-doors-node";
 import type { SearchOrder }
   from "../../packages/worker-service/src/search-order";
+import { fixLog } from "../../packages/worker-service/src/search-fixes";
 import {
-  applyFix, approveFix, fixLog, rollbackFix,
-} from "../../packages/worker-service/src/search-fixes";
-import {
-  fixDoor, machinesOf, orderStarter, proposeForOrder, searchWiring,
-  shownLines, type Ask,
+  machinesOf, orderStarter, searchWiring, type Ask,
 } from "../../packages/host-prod/src";
 import { jobsEnv } from "../../packages/host-prod/src/runner-steps";
 import { pgRecords } from "../../packages/host-prod/src/kv";
 import { fileSearchOrder } from "../../packages/host-prod/src/search-form";
-import { memoryFixLog } from "../../packages/worker-service/src/search-fixes";
-import { rec as wpRec, rig } from "../../packages/connect-wordpress/tests/kit";
+import { memoryFixLog }
+  from "../../packages/worker-service/src/search-fixes";
+import { CLIENT as CLIENT_WP, rec as wpRec, rig }
+  from "../../packages/connect-wordpress/tests/kit";
 import { LANGS, type Lang } from "./kit";
 import { payAndStart, signUp, world } from "./world";
 
@@ -72,8 +72,23 @@ const walk = (lang: Lang) => async () => {
       : JSON.stringify({ verdict: "approved", notes: ["grounded"] });
   };
   const out = fs.mkdtempSync(path.join(os.tmpdir(), "seo-reach-"));
+  const wp = await rig();
+  wp.fake.db.set("page:1", wpRec(1, { link: `${site.url}about`,
+    title: { raw: "About us" } }));
+  wp.fake.db.set("page:2", wpRec(2, { link: site.url,
+    title: { raw: "Demo Bakery" },
+    meta: { _yoast_wpseo_metadesc: "Bakery" } }));
+  wp.fake.db.delete("post:7"); wp.fake.db.delete("media:5");
+  // the client's own connected WordPress, whatever the client's id is
+  const asClient = new Proxy(wp.wp as never as Record<string, unknown>, {
+    get: (t, k) => (_c: string, ...a: unknown[]) =>
+      (t[k as string] as (...x: unknown[]) => unknown)(CLIENT_WP, ...a) });
+  const fixLogKept = memoryFixLog();
   const wiring = { env: {}, search: searchWiring({ ask, out,
-    rules: RULES, maxPages: 4, gapMs: 0, allowLocal: true }) };
+    rules: RULES, maxPages: 4, gapMs: 0, allowLocal: true,
+    now: () => "2026-12-21T08:00:00.000Z",
+    wordpress: async () => ({ wp: asClient as never,
+      log: fixLogKept }) }) };
   w.h.useStartOrder(orderStarter(w.h, await machinesOf(w.h, wiring,
     "journey")));
   const env = jobsEnv(w.h, wiring as never, "journey");
@@ -97,39 +112,47 @@ const walk = (lang: Lang) => async () => {
   expect(o.done).toContain("handover");
   say(`steps: ${o.done.join(" > ")}; approved by ${o.approvedBy}`);
   say(`set: ${o.set!.items.map((i) => i.id).join(", ")}`);
-  const wp = await rig();
-  wp.fake.db.set("page:1", wpRec(1, { link: `${site.url}about`,
-    title: { raw: "About us" } }));
-  wp.fake.db.set("page:2", wpRec(2, { link: site.url,
-    title: { raw: "Demo Bakery" },
-    meta: { _yoast_wpseo_metadesc: "Bakery" } }));
-  wp.fake.db.delete("post:7"); wp.fake.db.delete("media:5");
-  const fp = fixDoor({ wp: wp.wp as never, log: memoryFixLog(),
-    now: () => "2026-12-21T08:00:00.000Z", id: () => "fix-1" });
   const posts = () => wp.fake.log.filter((l) => l.method === "POST").length;
-  const p = await proposeForOrder({ fix: fp, read: wp.wp as never, ask,
-    order: { ...o, client: "demo-bakery" } });
-  if (!p.ok) throw new Error(`${p.code}: ${p.message}`);
-  const lines = shownLines(p.shown, lang);
-  say(`shown to the client (${lang}):\n  ${lines.join("\n  ")}`);
-  say(`left for the developer (page not in WordPress): ${
-    p.left.length}; writes before the yes: ${posts()}`);
-  const bad = await applyFix(fp, "demo-bakery", p.fix);
-  expect(bad).toMatchObject({ ok: false, code: "not-approved" });
-  const yes = await approveFix(fp, "demo-bakery", p.fix, "Client owner");
-  if (!yes.ok) throw new Error(yes.message);
-  const done = await applyFix(fp, "demo-bakery", yes.fix);
-  expect(done).toMatchObject({ ok: true, done: true });
+  expect(o.fix?.status).toBe("offered");
+  const seen = await searchViewOf(rec as never, client, order.id, lang);
+  if (!seen.found || !seen.fix) throw new Error("no fix shown");
+  const lines = seen.fix.changes.map((c) => `${c.title} [${c.field}] ${
+    JSON.stringify(c.before)} -> ${JSON.stringify(c.after)}`);
+  say(`shown to the client (${lang}): ${lines.join(" | ")}`);
+  say(`left for the developer: ${seen.fix.left}; writes before the yes: `
+    + `${posts()}`);
+  expect(posts()).toBe(0);
+  await runJobs(env as never, client, w.h.time.iso());
+  expect(posts()).toBe(0);                  // asking again writes nothing
+  const offered = (await queuedMessages(rec as never, client))
+    .find((m) => m.key.endsWith("/fix-offer"));
+  expect(offered?.link).toBeTruthy();
+  say(`offer sent: ${offered![lang]}`);
+  const act = (answer: "yes" | "no" | "rollback") => recordSearchAct(
+    env as never, client, order.id, w.h.time.iso(),
+    { kind: "fix", answer, by: "Client owner" });
+  expect(await act("rollback")).toMatchObject({ ok: false });
+  expect(await act("yes")).toEqual({ ok: true });
+  expect(posts()).toBe(0);                  // the yes alone writes nothing
+  await runJobs(env as never, client, w.h.time.iso());
   const pg = (n: number) => wp.fake.db.get(`page:${n}`)!;
   say(`files changed on the site: page:1 (${site.url}about) title `
     + `"${pg(1).title.raw}", description "${
       pg(1).meta._yoast_wpseo_metadesc}"; page:2 (${site.url}) `
     + `description "${pg(2).meta._yoast_wpseo_metadesc}"`);
+  expect(posts()).toBeGreaterThan(0);
   expect(pg(1).title.raw).toMatch(/^Demo Bakery \| /);
-  const back = await rollbackFix(fp, "demo-bakery", yes.fix);
-  expect(back).toMatchObject({ ok: true, done: true });
+  expect((await get())!.fix?.status).toBe("applied");
+  expect(await act("yes")).toMatchObject({ ok: false });
+  expect(await act("rollback")).toEqual({ ok: true });
+  await runJobs(env as never, client, w.h.time.iso());
+  expect((await get())!.fix?.status).toBe("rolled-back");
+  expect(pg(1).title.raw).toBe("About us");
   say(`rolled back: page:1 title "${pg(1).title.raw}"`);
-  for (const l of await fixLog(fp, "demo-bakery", yes.fix)) {
+  const kept = (await get())!.fix!.fix!;
+  for (const l of await fixLog(await ((await ((wiring.search.ports as
+    { fixes: (c: string) => Promise<{ ports: never }> }).fixes(client)))!)
+    .ports, client, kept)) {
     say(`log ${l.event}${l.change ? ` ${l.change}` : ""} ${l.detail}`);
   }
   site.close();

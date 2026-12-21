@@ -3,6 +3,7 @@
 // to left.
 import { afterAll, beforeAll, describe, expect, it } from "vitest";
 import type { Browser } from "playwright-core";
+import { clientGroupShown } from "../../../org/client-arabic/lines";
 import { UI_MOTION_IDS, uiMotionPage, uiMotionPiece } from "../src/index";
 import { chromiumFound, launch } from "../live/browser";
 
@@ -56,7 +57,9 @@ describe.skipIf(!chromiumFound())("in Chromium", () => {
     await page.setContent(uiMotionPage(["loader-bar"], { lang: "ar" }));
     const d = await page.evaluate(`getComputedStyle(
       document.querySelector(".mfu")).getPropertyValue("--mfu-dir")`);
-    expect(String(d).trim()).toBe("-1");
+    // the slide follows the shown direction: Arabic only once gated
+    expect(String(d).trim()).toBe(
+      clientGroupShown("motion.loading") ? "-1" : "1");
     await page.close();
   });
   it("changes pixels over time for a moving piece", async () => {

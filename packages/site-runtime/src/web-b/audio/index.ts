@@ -5,7 +5,8 @@
 // sounds. A file that will not load or decode leaves that sound
 // silent; it never breaks the page. Every sound is listed in a
 // manifest, and only manifest entries are ever fetched or played.
-import { clientLine } from "../../../../../org/client-arabic/lines";
+import { clientLine, shownDir }
+  from "../../../../../org/client-arabic/lines";
 import type { Env } from "../../capabilities";
 import { tierFor } from "../../shaders/fallback";
 import {
@@ -107,7 +108,7 @@ function makeButton(s: Setup, st: Live) {
   const { o, doc } = s;
   const btn = doc.createElement("button");
   btn.type = "button"; btn.className = "mf-audio"; btn.style.cssText = STYLE;
-  btn.dir = o.lang === "ar" ? "rtl" : "ltr";
+  btn.dir = shownDir(o.lang, "site-words.sound-on");
   const sync = (): void => {
     btn.setAttribute("aria-pressed", String(st.on));
     btn.textContent = st.on ? words(o.lang).on : words(o.lang).off;

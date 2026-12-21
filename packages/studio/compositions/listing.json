@@ -6,6 +6,10 @@
     "fps": 30,
     "frames": 300
   },
+  "render": {
+    "blurSamples": 4,
+    "shutter": 0.5
+  },
   "safe": {
     "top": 269,
     "bottom": 672,
@@ -171,5 +175,24 @@
         }
       ]
     }
-  ]
+  ],
+  "camera": {
+    "moves": [
+      {
+        "id": "drift",
+        "kind": "push",
+        "from": 0,
+        "to": 299,
+        "props": {
+          "zoom": 1.05,
+          "dx": 0,
+          "dy": 0,
+          "travel": 0.9,
+          "ease": "sineInOut",
+          "focus": 1.8,
+          "aperture": 8
+        }
+      }
+    ]
+  }
 }

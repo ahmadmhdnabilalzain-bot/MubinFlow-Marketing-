@@ -45,9 +45,19 @@ export const RULES = [
   S('tools/lib/readback-testkit.mjs', 'fixture builder'),
   I('org/knowledge-pool.json', 'index of the pool files; no client sees it'),
   S('packages/site-runtime/scripts/', 'demo pages for our own checks'),
-  Q(/^packages\/(page-templates|ui-library)\//,
-    'site templates and samples'),
-  Q(/^packages\/proof-[a-z]+\/src\//, 'site templates and samples'),
+  // FIX-FOLLOWUPS-7: invented demo sites no client page reads (the
+  // sample list is SAMPLE_FILES in tools/arabic-site-samples.test.mjs)
+  M('packages/proof-clinic/src/validate.ts',
+    'Arabic-Indic and Persian digits read as 0-9; no words'),
+  S(/^packages\/(page-templates|proof-[a-z]+\/src)\//,
+    'invented demo sites; no client page reads them (4me, '
+    + 'tools/arabic-site-samples.test.mjs)'),
+  S(['packages/ui-library/src/samples-ar.ts',
+    'packages/ui-library/src/samples.ts',
+    'packages/ui-library/src/elements/index-views/sample.ts',
+    'packages/ui-library/src/elements/forms/words.ts'],
+  'ui-library sample files: invented demo text no client page reads '
+    + '(tools/arabic-site-samples.test.mjs)'),
   M('packages/signup/src/terms-plain.ts',
     'marker words the terms are checked for; never shown'),
   M('packages/field-library/src/',

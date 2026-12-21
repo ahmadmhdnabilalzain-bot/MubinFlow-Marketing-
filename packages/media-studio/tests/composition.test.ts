@@ -1,7 +1,9 @@
 // The composition route: the studio's own components, rendered.
 import { describe, expect, it } from "vitest";
 import { expectRendered } from "./shape";
-import { CLIENT, COMPOSITION, rig, skipReason, store } from "./kit";
+import {
+  CLIENT, COMPOSITION, rig, skipReason, store, UNFINISHED,
+} from "./kit";
 
 const d = describe.skipIf(skipReason() !== null);
 
@@ -23,6 +25,23 @@ d("a composition on the studio", () => {
     expect(fo.measures.sizeBytes).toBeGreaterThan(0);
     expect(dr.measures.sizeBytes).toBeGreaterThan(0);
   }, 300_000);
+
+  it("delivers only a finished piece: blur and depth of field", async () => {
+    const { media, files } = rig();
+    const source = await store(files, "composition", UNFINISHED);
+    const r = await media.renderPiece(CLIENT, { piece: "c1",
+      route: "composition", source, mode: "final" });
+    expect(r.ok).toBe(false);
+    if (!r.ok) {
+      expect(r.code).toBe("render-refused");
+      expect(r.message).toMatch(/no motion blur/);
+      expect(r.message).toMatch(/no depth of field/);
+    }
+    // a draft and stills of the same piece are not delivery
+    const draft = await media.renderPiece(CLIENT, { piece: "c1",
+      route: "composition", source, mode: "draft" });
+    expect(draft.ok).toBe(true);
+  }, 120_000);
 
   it("refuses a composition in the studio's words", async () => {
     const { media, files } = rig();
