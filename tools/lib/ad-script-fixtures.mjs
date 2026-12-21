@@ -147,7 +147,7 @@ export const UGC = {
     after: 'You pick a colour and pay on the next screen.' },
   versions: { name: 'ugc-mug-V1-H2-C1' } };
 
-export const GOOD = { CAFE, CLINIC, UGC };
+
 
 const clone = (x) => JSON.parse(JSON.stringify(x));
 const with_ = (f) => { const s = clone(CAFE); f(s); return s; };
@@ -171,3 +171,106 @@ export const BAD = [
   ['bad-picture-source', with_((s) => { s.body[0].from = 'celebrity'; })],
   ['onscreen-length', with_((s) => { s.onScreen = 'Get your coffee '
     + 'before your nine o\'clock stand-up now'; })]];
+
+const shell = (more) => ({ job: 'revenue', lang: 'en', ...more,
+  proofRefs: [proof('P1', 'proof/records-2026-12-14.csv')],
+  concept: { persona: 'p', angle: 'a', offer: 'one', format: 'f' },
+  person: { trade: 'villa owner', place: 'Sharjah', thisWeek: 'ran the AC '
+    + 'all night', feel: 'hot and tired', want: 'cold air by June',
+  whyNow: 'summer starts' },
+  bigQuestion: 'Is your AC ready for June?', guess: 'Think of your '
+    + 'last service date.', turn: 'The report shows each unit.',
+  firstFrame: 'A thermostat reading 29 degrees', versions: { name: 'x-V1' },
+  hooks: { H1: { say: 'Is your AC running all night?', visual: 'Fan at '
+    + 'night', onScreen: 'AC on all night?' },
+  H2: { say: 'Same villa, same June, every year.', visual: 'Calendar',
+    onScreen: 'Every June, the same' },
+  H3: { say: 'Check it before the heat does.', visual: 'Gauge',
+    onScreen: 'Check before the heat' } } });
+const ln = (id, t0, t1, say, beat, scene, more = {}) => ({ id, t0, t1,
+  say, beat, scene, picture: 'Shot of ' + id, from: 'own', ...more });
+
+export const EXPLAINER = shell({ shape: 'explainer', stage: 'solution',
+  onScreen: 'How the yearly plan works',
+  explainer: { type: 'service', seconds: 45, scenes: [
+    { id: 'sc1', idea: 'the cold-air problem' },
+    { id: 'sc2', idea: 'a yearly plan' }, { id: 'sc3', idea: 'book' },
+    { id: 'sc4', idea: 'check' }, { id: 'sc5', idea: 'report' },
+    { id: 'sc6', idea: 'proof' }, { id: 'sc7', idea: 'the ask' }] },
+  lead: [
+    ln('e1', 0, 4, 'Is your AC running all night and still not cold?',
+      'problem', 'sc1', { open: true }),
+    ln('e2', 4, 8, 'Villa owners in Sharjah say this every June.',
+      'problem', 'sc1')],
+  body: [
+    ln('e3', 8, 14, 'A yearly plan checks the units before summer.',
+      'solution', 'sc2'),
+    ln('e4', 14, 20, 'Step one: what time suits you? Book it on WhatsApp.',
+      'step', 'sc3', { open: true }),
+    ln('e5', 20, 26, 'Step two. A technician checks each unit and shows '
+      + 'you the readings.', 'step', 'sc4'),
+    ln('e6', 26, 32, 'Step three: what happens next? You get a written '
+      + 'report and the date.', 'step', 'sc5', { open: true }),
+    ln('e7', 32, 38, 'Last quarter we serviced one hundred and twelve '
+      + 'villas.', 'proof', 'sc6', { claim: true, proof: 'P1' }),
+    ln('e8', 38, 45, 'Book your first visit on WhatsApp today.', 'cta',
+      'sc7')],
+  cta: { say: 'Book your first visit on WhatsApp today.',
+    place: 'WhatsApp, the number on screen',
+    after: 'You get the visit time in the reply.' } });
+
+export const LAUNCH = shell({ shape: 'launch', stage: 'product',
+  onScreen: 'Meet Cold Line, cold brew',
+  launch: { master: 30, bpm: 120,
+    pieces: [{ kind: 'teaser', seconds: 10 }, { kind: 'reveal',
+      seconds: 30 }, { kind: 'launch-day', seconds: 30 }],
+    reveal: { t: 4, heroShots: ['can on marble at 45 degrees',
+      'condensation close-up on the can'] },
+    cutdowns: [{ seconds: 6, from: ['l2'] },
+      { seconds: 15, from: ['l1', 'l2', 'b4'] },
+      { seconds: 30, from: ['l1', 'l2', 'b1', 'b2', 'b3', 'b4'] }],
+    calendar: { teaser: '2026-12-28', reveal: '2026-12-31',
+      launch: '2027-01-02', preroll: '2026-12-29' },
+    availableFrom: '2027-01-02', where: 'our Al Quoz cafe and the website' },
+  lead: [
+    ln('l1', 0, 4, 'Your coffee goes warm in the car. Every single day?',
+      undefined, undefined, { open: true }),
+    ln('l2', 4, 8, 'Meet Cold Line: cold brew in a can.')],
+  body: [
+    ln('b1', 8, 14, 'Brewed for twelve hours, then sealed cold.',
+      undefined, undefined, { claim: true, proof: 'P1' }),
+    ln('b2', 14, 20, 'Pop it open anywhere. Who needs ice?',
+      undefined, undefined, { open: true }),
+    ln('b3', 20, 26, 'Which one is yours? Original or oat.',
+      undefined, undefined, { open: true }),
+    ln('b4', 26, 30, 'Find it at our Al Quoz cafe from 2 January.')],
+  cta: { say: 'Find it at our Al Quoz cafe from 2 January.',
+    place: 'Our Al Quoz cafe and the website',
+    after: 'You can pick it up the same day.' } });
+
+export const GOOD = { CAFE, CLINIC, UGC, EXPLAINER, LAUNCH };
+
+const mut = (base, f) => { const s = clone(base); f(s); return s; };
+
+/** One planted bad script for each rule of the shapes. */
+export const BAD_SHAPES = [
+  ['missing-field', mut(EXPLAINER, (s) => { delete s.explainer; })],
+  ['beat-order', mut(EXPLAINER, (s) => { s.body[3].beat = 'proof';
+    s.body[4].beat = 'step'; })],
+  ['beat-order', mut(EXPLAINER, (s) => { s.body[2].scene = 'sc3'; })],
+  ['explainer-length', mut(EXPLAINER, (s) => { s.explainer.seconds = 50; })],
+  ['words-per-second', mut(EXPLAINER, (s) => { s.body[1].t1 = 15;
+    s.body[1].say = 'Step one: what time suits you? Book it now.'; })],
+  ['scene-idea', mut(EXPLAINER, (s) => { s.explainer.scenes[0].idea = 'the '
+    + 'problem; and the plan'; })],
+  ['scene-idea', mut(EXPLAINER, (s) => { s.body[0].scene = 'sc9'; })],
+  ['launch-sequence', mut(LAUNCH, (s) => { s.launch.pieces.reverse(); })],
+  ['reveal-beat', mut(LAUNCH, (s) => { s.launch.reveal.t = 12; })],
+  ['reveal-beat', mut(LAUNCH, (s) => { s.launch.reveal.heroShots = ['x']; })],
+  ['off-beat', mut(LAUNCH, (s) => { s.lead[1].t0 = 4.3; })],
+  ['launch-cta', mut(LAUNCH, (s) => { s.launch.where = ''; })],
+  ['calendar-order', mut(LAUNCH, (s) => { s.launch.calendar.teaser =
+    '2027-01-05'; })],
+  ['cutdown', mut(LAUNCH, (s) => { s.launch.cutdowns.pop(); })],
+  ['cutdown', mut(LAUNCH, (s) => { s.launch.cutdowns[0].from = ['l1',
+    'l2']; })]];

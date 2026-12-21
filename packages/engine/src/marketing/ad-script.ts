@@ -1,22 +1,51 @@
 // The ad and video script check (W-AD-SCRIPTS). The script step's output
 // carries the fields of `skills/copywriter/frameworks/ad-script-fields.md`;
-// this checks them. It flags a script that misses a field, a claim with
-// no proof ref (or a proof that is not quotable), a spoken sentence of
-// more than 18 words, a stretch of more than 20 seconds with no open
-// question, more than one ask, a line with no picture, a picture that
-// is a celebrity photo or a film still, and an on-screen line that is
-// not 4 to 6 words. The reviewer reads the same list. Pure: no calls.
+// this checks them. Pure: no calls.
+//
+// EXPORTED INTERFACE (stable; W-PLAN-TRACE reads it):
+//   type AdScript, ScriptLine, ProofRef, ScriptFault, ScriptRule,
+//     ScriptShape, ExplainerSpec, LaunchSpec;
+//   SHAPES: "ad" | "explainer" | "launch" | "testimonial" | "short-film";
+//   checkScript(s): ScriptFault[]       every fault, base rules plus the
+//     rules of `s.shape` (ad-script-shapes.ts); [] when it passes;
+//   scriptReasons(s): string[]          the faults as sentences;
+//   requiredScriptReasons(shape, s?)    when a piece NAMES a shape the
+//     check is REQUIRED: a missing or mismatched script is a fault; with
+//     no shape the check stays optional (a script is checked if present).
+// Base rules: missing-field, no-proof, long-sentence, no-open-question,
+//   many-asks, no-picture, bad-picture-source, onscreen-length.
+// Explainer rules: beat-order, explainer-length, words-per-second,
+//   scene-idea. Launch rules: launch-sequence, reveal-beat, off-beat,
+//   launch-cta, calendar-order, cutdown. Shapes `ad`, `testimonial`
+//   and `short-film` take the base rules only for now.
+import { shapeFaults } from "./ad-script-shapes";
+
+export const SHAPES = ["ad", "explainer", "launch", "testimonial",
+  "short-film"] as const;
+export type ScriptShape = typeof SHAPES[number];
+export type Beat = "problem" | "solution" | "step" | "proof" | "cta";
+export type ExplainerSpec = { type: string; seconds: number;
+  scenes: { id: string; idea: string }[] };
+export type LaunchSpec = { master: number; bpm: number;
+  pieces: { kind: string; seconds: number }[];
+  reveal: { t: number; heroShots: string[] };
+  cutdowns: { seconds: number; from: string[] }[];
+  calendar: { teaser: string; reveal: string; launch: string;
+    preroll: string };
+  availableFrom: string; where: string };
 
 export type ProofRef = { id: string; file: string;
   status: "quotable" | "not-yet" | "never" };
 export type Pic = "own" | "licensed" | "built";
-export type ScriptLine = { t0: number; t1: number; say: string;
+export type ScriptLine = { id?: string; t0: number; t1: number; say: string;
+  beat?: Beat; scene?: string;
   picture?: string; from?: string; claim?: boolean; proof?: string;
   open?: boolean; ask?: boolean };
 export type Hook = { say: string; visual: string; onScreen: string };
 export type AdScript = {
   job?: string; person?: { trade?: string; place?: string;
     thisWeek?: string; feel?: string; want?: string; whyNow?: string };
+  shape?: ScriptShape; explainer?: ExplainerSpec; launch?: LaunchSpec;
   stage?: string; concept?: { persona?: string; angle?: string;
     offer?: string; format?: string };
   proofRefs?: ProofRef[]; bigQuestion?: string; guess?: string;
@@ -29,7 +58,9 @@ export type AdScript = {
 export type ScriptFault = { rule: ScriptRule; where: string; why: string };
 export type ScriptRule = "missing-field" | "no-proof" | "long-sentence"
   | "no-open-question" | "many-asks" | "no-picture" | "bad-picture-source"
-  | "onscreen-length";
+  | "onscreen-length" | "beat-order" | "explainer-length"
+  | "words-per-second" | "scene-idea" | "launch-sequence" | "reveal-beat"
+  | "off-beat" | "launch-cta" | "calendar-order" | "cutdown";
 
 export const JOBS = ["reach", "revenue"];
 export const STAGES = ["unaware", "problem", "solution", "product",
@@ -202,7 +233,20 @@ function screen(s: AdScript): ScriptFault[] {
 /** Every fault of a script, in the order the rules are listed above. */
 export function checkScript(s: AdScript): ScriptFault[] {
   return [...missing(s), ...proofs(s), ...long(s), ...gaps(s),
-    ...asks(s), ...pictures(s), ...screen(s)];
+    ...asks(s), ...pictures(s), ...screen(s), ...shapeFaults(s)];
+}
+
+/** What a piece that names a shape must pass; with no shape, a script
+ * is checked only if it is there (optional for now). */
+export function requiredScriptReasons(shape: string | undefined,
+  s?: AdScript): string[] {
+  if (shape === undefined) return s ? scriptReasons(s) : [];
+  if (!(SHAPES as readonly string[]).includes(shape)) return [
+    `missing-field at shape: "${shape}" is not one of ${SHAPES.join(", ")}`];
+  if (!s) return [`missing-field at adScript: a ${shape} carries its script`];
+  const bad = s.shape !== shape ? [`missing-field at shape: the script is `
+    + `${s.shape ?? "unnamed"}, the piece is ${shape}`] : [];
+  return [...bad, ...scriptReasons(s)];
 }
 
 /** The faults as sentences, for the writer's repair loop. */

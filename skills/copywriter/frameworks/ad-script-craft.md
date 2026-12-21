@@ -1,6 +1,7 @@
 # Ad and video script craft
 
-Use when a reel, ad, UGC video or film needs a spoken script. The
+Use when a reel, ad, UGC video or film needs a spoken script. Explainer
+and launch shapes: [script shapes](../library/l8/ad-script-shapes.md). The
 fields the script step must return are in the
 [script fields](ad-script-fields.md); the hook bank is
 [hook starters](hook-starter-bank.md); the hook forms and the count rule

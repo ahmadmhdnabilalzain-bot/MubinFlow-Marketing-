@@ -3,7 +3,7 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
-import { BAD } from './lib/ad-script-fixtures.mjs';
+import { BAD, BAD_SHAPES } from './lib/ad-script-fixtures.mjs';
 
 const WRITER = 'skills/copywriter/frameworks/ad-script-fields.md';
 const REVIEWER = 'skills/creative-director/checklists/script-review.md';
@@ -17,14 +17,16 @@ test('the writer and the reviewer read the same list', () => {
 });
 
 test('the list names every rule the checker flags', () => {
-  const rules = [...new Set(BAD.map(([r]) => r))];
-  for (const r of rules) {
-    assert.ok(block(WRITER).includes(`**${r}**`), r);
-  }
+  const base = [...new Set(BAD.map(([r]) => r))];
+  for (const r of base) assert.ok(block(WRITER).includes(`**${r}**`), r);
+  const shaped = [...new Set(BAD_SHAPES.map(([r]) => r))]
+    .filter((r) => r !== 'missing-field');
+  for (const r of shaped) assert.ok(block(WRITER).includes(`\`${r}\``), r);
 });
 
 test('the checker rules and the planted scripts agree', () => {
   assert.equal(new Set(BAD.map(([r]) => r)).size, 8);
+  assert.equal(new Set(BAD_SHAPES.map(([r]) => r)).size, 11);
 });
 
 test('the craft files carry a source line for the owner guide', () => {

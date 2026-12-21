@@ -800,38 +800,38 @@
  {"dir":"frameworks","files":[
   {"file":
    "ad-script-craft.md",
-   "hash":"3e13887d5e",
+   "hash":"fb7b2e75e3",
    "tags":[
-   "hook","words","script","line","never","every","first","person"
+   "hook","script","words","line","never","every","first","person"
   ],"sections":[
    [1,1,"Ad and video script craft"],
-   [12,2,"1. One job, one person, one stage"],
-   [31,2,"2. Concept in order: person, angle, offer, format"],
-   [55,2,"3. Proof first"],
-   [77,2,"4. The hook (about 1.5 seconds)"],
-   [113,2,"5. The lead and the stakes"],
-   [122,2,"6. The body loop"],
-   [152,2,"7. The call to action"],
-   [164,2,"8. A picture for every line"],
-   [178,2,"9. Words for the ear"],
-   [195,2,"10. Delivery and length"],
-   [209,2,"11. Versions, not edits"],
-   [219,2,"12. After the tap: the booking call"],
-   [227,2,"13. UAE notes"],
-   [240,2,"Failure modes"],
-   [249,2,"Sources"]
+   [13,2,"1. One job, one person, one stage"],
+   [32,2,"2. Concept in order: person, angle, offer, format"],
+   [56,2,"3. Proof first"],
+   [78,2,"4. The hook (about 1.5 seconds)"],
+   [114,2,"5. The lead and the stakes"],
+   [123,2,"6. The body loop"],
+   [153,2,"7. The call to action"],
+   [165,2,"8. A picture for every line"],
+   [179,2,"9. Words for the ear"],
+   [196,2,"10. Delivery and length"],
+   [210,2,"11. Versions, not edits"],
+   [220,2,"12. After the tap: the booking call"],
+   [228,2,"13. UAE notes"],
+   [241,2,"Failure modes"],
+   [250,2,"Sources"]
   ]},
   {"file":
    "ad-script-fields.md",
-   "hash":"2eefbb2c03",
+   "hash":"e3ed40e57c",
    "tags":[
-   "lines","lead","onscreen","opened","place","proof","body","claim"
+   "lines","seconds","proof","place","shape","launch","lead","onscreen"
   ],"sections":[
    [1,1,"Ad and video script fields"],
    [10,2,"Fields"],
-   [33,2,"The check list"],
-   [58,2,"Skeleton"],
-   [80,2,"Before it leaves the writer"]
+   [42,2,"The check list"],
+   [79,2,"Skeleton"],
+   [101,2,"Before it leaves the writer"]
   ]},
   {"file":
    "arabic-address-gender.md",
@@ -1889,6 +1889,19 @@
  ]},
  {"dir":"library/l8","files":[
   {"file":
+   "ad-script-shapes.md",
+   "hash":"12ed542322",
+   "tags":[
+   "seconds","https","script","launch","step","lines","product","date"
+  ],"sections":[
+   [1,1,"Script shapes: explainer and launch"],
+   [10,2,"The shapes"],
+   [17,2,"Explainer"],
+   [76,2,"Launch"],
+   [129,2,"Failure modes"],
+   [138,2,"Sources"]
+  ]},
+  {"file":
    "app-store-copy.md",
    "hash":"6ff1e2ffc9",
    "tags":[
@@ -2055,7 +2068,7 @@
   ]},
   {"file":
    "index.md",
-   "hash":"1bcc8f1db5",
+   "hash":"621fdf564a",
    "tags":[
    "copy","example","files","case","craft","ghostwriting","humour",
    "l8-index"

@@ -316,13 +316,13 @@
   ]},
   {"file":
    "script-review.md",
-   "hash":"21ce74d363",
+   "hash":"c26195d545",
    "tags":[
-   "lines","every","script","words","lead","body","file","first"
+   "lines","script","seconds","every","words","lead","shape","body"
   ],"sections":[
    [1,1,"Checklist: script review"],
    [11,2,"The check list"],
-   [32,2,"What the reviewer adds by eye"]
+   [44,2,"What the reviewer adds by eye"]
   ]},
   {"file":
    "sign-assessments.md",

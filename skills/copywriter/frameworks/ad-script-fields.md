@@ -25,6 +25,15 @@ Fictional examples: `tools/lib/ad-script-fixtures.mjs`.
 - `body`: lines `{ t0, t1, say, picture, from, open?, claim?, proof? }`.
 - `cta`: `{ say, place, after }`: one ask, one place, what comes next.
 - `versions`: `{ name }`, for example `cafe-reel-V1-H2-C1`.
+- `shape`: `ad`, `explainer`, `launch`, `testimonial` or `short-film`;
+  a piece that names one MUST carry this script.
+- `explainer` (shape explainer): `type` product, service or how-to;
+  `seconds` 30, 45 or 60; `scenes` `[{ id, idea }]`. Each line has
+  `beat` (problem, solution, step, proof, cta) and `scene`.
+- `launch` (shape launch): `master`, `bpm`, `pieces`, `reveal`
+  `{ t, heroShots }`, `cutdowns` `[{ seconds, from }]` by line `id`,
+  `calendar` `{ teaser, reveal, launch, preroll }`, `availableFrom`,
+  `where`. Craft: `library/l8/ad-script-shapes.md`.
 
 `from` is `own`, `licensed` or `built`. `open: true` marks a line that
 keeps a question open (a line with `?` counts too). `claim: true` marks a
@@ -53,6 +62,18 @@ The checker flags these, and the reviewer reads the same list
 7. **bad-picture-source**: every picture is own, licensed or built; no
    celebrity photo, no film still.
 8. **onscreen-length**: every on-screen line is 4 to 6 words.
+9. **shape**: a piece that names a shape (ad, explainer, launch,
+   testimonial, short-film) carries a script of that shape; the check is
+   required for it. With no shape it is optional for now.
+10. **explainer** (`beat-order`, `explainer-length`, `words-per-second`,
+    `scene-idea`): problem, solution, exactly 3 steps, proof, call to
+    action in that order; 30, 45 or 60 seconds, the call in the last 8;
+    at most 2.5 words a second (3 in one line); one idea a scene.
+11. **launch** (`launch-sequence`, `reveal-beat`, `off-beat`,
+    `launch-cta`, `calendar-order`, `cutdown`): teaser, reveal,
+    launch-day; the reveal by second 8 with 2 hero shots; lines on the
+    beat; one ask with a date and a place; calendar dates in order with
+    a pre-roll; cutdowns of 6, 15 and 30 seconds from the master.
 <!-- script-rules:end -->
 
 ## Skeleton

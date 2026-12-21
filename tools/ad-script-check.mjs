@@ -6,10 +6,10 @@ import './lib/ts-load.mjs';
 import fs from 'node:fs';
 import { fileURLToPath } from 'node:url';
 
-const { checkScript } = await import(
+const { checkScript, requiredScriptReasons } = await import(
   '../packages/engine/src/marketing/ad-script.ts');
 
-export { checkScript };
+export { checkScript, requiredScriptReasons };
 
 /** Check script files; returns `{ file, faults }` for each. */
 export function checkFiles(files) {

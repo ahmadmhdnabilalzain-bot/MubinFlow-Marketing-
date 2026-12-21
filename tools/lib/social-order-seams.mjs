@@ -14,7 +14,7 @@ import { REAL, filesOf, isFilm, makeFilm, motionReasons,
   sameMotion, seatFacts } from './social-film.mjs';
 import { withUsage, writeCap } from './usage.mjs';
 import { makeGenFilm } from './social-genfilm.mjs';
-import { scriptReasons }
+import { requiredScriptReasons }
   from '../../packages/engine/src/marketing/ad-script.ts';
 import { designReasons, finishPost, peopleFrames }
   from './social-order-design.mjs';
@@ -133,11 +133,12 @@ export function socialSeams({ agents, briefOf: plainBrief, base, platform,
     let cur = w;
     for (let tries = 0; ; tries++) {
       // a reel or story that carries `adScript` is checked on the script
-      // rules (W-AD-SCRIPTS) with the motion's; both go back together
+      // rules (W-AD-SCRIPTS) with the motion's; one that names a `shape`
+      // MUST carry it; both go back together
       const why = [...(await motionReasons(cur, motion)).map((x) =>
         `motion: ${x}`),
-        ...(cur.adScript ? scriptReasons(cur.adScript).map((x) =>
-          `script: ${x}`) : [])];
+        ...requiredScriptReasons(cur.shape, cur.adScript).map((x) =>
+          `script: ${x}`)];
       if (!why.length) return cur;
       if (tries === 2) throw new Error(`the ${cur.kind} for ${cur.day} `
         + `cannot be made as a video: ${why.join('; ')}`);

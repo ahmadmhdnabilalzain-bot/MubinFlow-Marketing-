@@ -74,7 +74,9 @@ export type AdsCreative = { id: string; platform: AdsPlatform;
   text: { en: string; ar: string }; picture?: AdsPicture;
   /** A spoken or shown video creative carries its script; the order
    * refuses one that fails the script check (`scriptReasons`). */
-  script?: AdScript };
+  script?: AdScript;
+  /** A creative that names a shape MUST carry a script of that shape. */
+  shape?: string };
 export type AdsShown = { link: string; creatives: AdsCreative[] };
 
 /** What the client did in the app. The act source (signed-in) fills

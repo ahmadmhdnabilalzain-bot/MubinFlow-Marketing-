@@ -12501,6 +12501,22 @@
      "inline": false
     }
    }
+  },
+  {
+   "match": "skills/copywriter/library/l8/ad-script-shapes.md",
+   "services": [
+    "website",
+    "logo-and-identity",
+    "social-content",
+    "seo-geo",
+    "social-campaigns",
+    "ugc-photo-video"
+   ],
+   "in": {
+    "social-content": {
+     "segment": "craft"
+    }
+   }
   }
  ]
 }

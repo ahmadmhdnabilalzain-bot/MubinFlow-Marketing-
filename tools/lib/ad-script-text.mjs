@@ -14,6 +14,15 @@ export const SCRIPT_TEXT = [
   '- hooks H1, H2, H3, each { say, visual, onScreen }; lead (2 or more '
   + 'lines) and body lines { t0, t1, say, picture, from: own | licensed '
   + '| built, open?, claim?, proof? }; cta { say, place, after }',
+  '`shape` of the piece (and of its script): ad, explainer, launch, '
+  + 'testimonial or short-film. A piece that names a shape MUST carry '
+  + 'its `adScript`. Explainer: `explainer` { type, seconds 30|45|60, '
+  + 'scenes [{ id, idea }] }; each line has `beat` (problem, solution, '
+  + 'step x3, proof, cta) and `scene`; at most 2.5 words a second. Launch: '
+  + '`launch` { master, bpm, pieces teaser/reveal/launch-day, reveal '
+  + '{ t, heroShots }, cutdowns 6/15/30 { seconds, from line ids }, '
+  + 'calendar { teaser, reveal, launch, preroll }, availableFrom, where }; '
+  + 'lines carry `id`, and start on the beat.',
   'Rules: a sentence is 18 words or fewer; no 20 seconds without an '
   + 'open question; a line that claims names a quotable proof ref; one '
   + 'ask, one place; every line has a picture you can source; no '

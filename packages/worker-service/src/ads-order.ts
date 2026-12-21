@@ -6,7 +6,7 @@
 // order as far as it goes; every outside door is a port (`ads-ports`).
 import {
   marketingSilenceVerdict, marketingWindowFloor, MARKETING_REMINDER_HOURS,
-  scriptReasons,
+  requiredScriptReasons,
 } from "@payroll/engine/marketing";
 import { queueClientMessage } from "./client-messages";
 import { fileHandOver, openClientRecord } from "./client-memory";
@@ -181,11 +181,12 @@ async function creatives(r: AdsRun): Promise<Go> {
       .some((c) => c.platform === x.platform));
     if (bare.length > 0) throw new Error("no creatives were made for "
       + bare.map((x) => x.platform).join(", "));
-    const bent = shown.creatives.filter((c) => c.script
-      && scriptReasons(c.script).length > 0);
+    const bent = shown.creatives.filter((c) =>
+      requiredScriptReasons(c.shape, c.script).length > 0);
     if (bent.length > 0) throw new Error("a creative's script fails the "
       + "script check, so the client is not shown it: " + bent.map((c) =>
-      `${c.id}: ${scriptReasons(c.script!).join("; ")}`).join(" | "));
+      `${c.id}: ${requiredScriptReasons(c.shape, c.script)
+        .join("; ")}`).join(" | "));
     r.s.link = shown.link;
     for (const c of shown.creatives) r.s.creatives[c.id] ??= { creative: c,
       shownAt: r.at, status: "shown", rounds: 0 };
