@@ -52,10 +52,11 @@ motion each block shows what its entry says.
   `portal-scene`, `post-grade`, `sdf-solid`, `shatter-shards`,
   `strands-hair`
 - [scroll](scroll.md): `feature-story`, `keys-scroll`, `path-scrub`
-- [shaders](shaders.md): `scene-variables`, `shader-aurora` (not on client
-  pages), `shader-extra`, `shader-fabric`, `shader-light`, `shader-lines`,
-  `shader-particles`, `shader-pattern`, `shader-ripples`, `shader-sky`,
-  `shader-solid`, `shader-vortex`, `shader-water`, `shader-waves`
+- [shaders](shaders.md): `scene-variables` (not on client pages),
+  `shader-aurora` (not on client pages), `shader-extra`, `shader-fabric`,
+  `shader-light`, `shader-lines`, `shader-particles`, `shader-pattern`,
+  `shader-ripples`, `shader-sky`, `shader-solid`, `shader-vortex`,
+  `shader-water`, `shader-waves`
 - [style](style.md): `style-system`
 - [text](text.md): `text-cycle`, `text-gl`, `text-glyph`, `text-marks`,
   `text-swap`

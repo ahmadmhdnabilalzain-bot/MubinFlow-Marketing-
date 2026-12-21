@@ -384,12 +384,12 @@ first time.
   one post chain on a scene. props: lut:boolean=true, dither:blue |
   ordered="blue", reflect:boolean=false, bloom:boolean=true,
   dof:boolean=false. Budget: 9.0 KB gzip. RTL: yes.
-- scene-events: Binds appear, scroll, hover, mouse move, stages and
-  breakpoints to a scene's parameters. props: specs:array=[{"kind":"appear",
-  "param":"amount", "from":0, "to":1, "duration":400}] writes the CSS variable
-  --mf-<param> on the mount (a number from "from" to "to"); style the mount's
-  own children with it, e.g. style="opacity:var(--mf-amount,1)". Budget: 4.0
-  KB gzip. RTL: yes.
+- scene-events: Binds appear, scroll, hover, mouse move, stages, breakpoints
+  and a pointer-scrubbed sequence to a scene's parameters. props:
+  specs:array=[{"kind":"appear", "param":"amount", "from":0, "to":1,
+  "duration":400}] writes the CSS variable --mf-<param> on the mount (a number
+  from "from" to "to"); style the mount's own children with it, e.g.
+  style="opacity:var(--mf-amount,1)". Budget: 4.0 KB gzip. RTL: yes.
 - scene-sequence: Two to four shader looks joined by a transition, their
   speed eased, baked into one H.264 MP4 clip the page plays. props:
   looks:array=["jade-flute-glass-001", "ember-rays-011"],
@@ -398,10 +398,12 @@ first time.
   inOut | outCubic | outBack="inOut", width:number=640. Budget: 82.5 KB gzip.
   RTL: yes.
 - scene-variables: Named number, colour and switch variables with variants
-  that drive any shader from a page control, a clock or audio. props:
-  variant:string="", variables:array=[{"name":"glow", "kind":"number",
-  "min":0, "max":1.5, "default":0.8}] writes --mf-v-<name> on the mount; an
-  <input type=range data-mf-set=<name>> inside the mount drives it; style with
+  that drive a shader block from a page control, a clock or the microphone.
+  props: variant:string="", variants:array=[], drives:string="", map:array=[],
+  source:none | clock | audio="none", sourceVariable:string="",
+  period:number=8, variables:array=[{"name":"glow", "kind":"number", "min":0,
+  "max":1.5, "default":0.8}] writes --mf-v-<name> on the mount; an <input
+  type=range data-mf-set=<name>> inside the mount drives it; style with
   var(--mf-v-<name>,<value>). Budget: 1.0 KB gzip. RTL: yes.
 - screen-device: A video on the screen of a 3D device, with a poster where
   video or WebGL is missing. props: glbUrl:string="/models/phone.glb",
@@ -433,75 +435,81 @@ first time.
 - shader-fabric: A full-frame WebGL2 fabric shader: satin-silk, folded-silk,
   shell-nacre, brushed-disc. props: shader:satin-silk | folded-silk |
   shell-nacre | brushed-disc="satin-silk", speed:number=1, scale:number=1,
-  intensity:number=1, maxDpr:number=1.5, colour1:string="#3a2f6b",
-  colour2:string="#d9822b". Budget: 31.0 KB gzip. RTL: yes.
+  intensity:number=1, maxDpr:number=1.5, pointer:off | follow | hold="off",
+  colour1:string="#3a2f6b", colour2:string="#d9822b". Budget: 31.0 KB gzip.
+  RTL: yes.
 - shader-light: A full-frame WebGL2 light shader: searchlight-sweep,
   louver-laser, solar-flare, ember-plume. props: shader:searchlight-sweep |
   louver-laser | solar-flare | ember-plume="searchlight-sweep",
   speed:number=1, scale:number=1, intensity:number=1, maxDpr:number=1.5,
-  colour1:string="#3a2f6b", colour2:string="#d9822b". Budget: 31.0 KB gzip.
-  RTL: yes.
+  pointer:off | follow | hold="off", colour1:string="#3a2f6b",
+  colour2:string="#d9822b". Budget: 31.0 KB gzip. RTL: yes.
 - shader-lines: A full-frame WebGL2 lines shader: contour-flow,
   thread-field, hatch-drift. props: shader:contour-flow | thread-field |
   hatch-drift="contour-flow", speed:number=1, scale:number=1,
-  intensity:number=1, maxDpr:number=1.5, colour1:string="#3a2f6b",
-  colour2:string="#d9822b", look: | contour-flow-lagoon | contour-flow-dune |
-  contour-flow-night | thread-field-cool | thread-field-rose |
-  thread-field-dune | hatch-drift-dune | hatch-drift-night |
-  hatch-drift-lagoon="". Budget: 31.0 KB gzip. RTL: yes.
+  intensity:number=1, maxDpr:number=1.5, pointer:off | follow | hold="off",
+  colour1:string="#3a2f6b", colour2:string="#d9822b", look: |
+  contour-flow-lagoon | contour-flow-dune | contour-flow-night |
+  thread-field-cool | thread-field-rose | thread-field-dune | hatch-drift-dune
+  | hatch-drift-night | hatch-drift-lagoon="". Budget: 31.0 KB gzip. RTL: yes.
 - shader-particles: A full-frame WebGL2 particles shader: ember-rise,
   star-drift, dust-motes. props: shader:ember-rise | star-drift |
   dust-motes="ember-rise", speed:number=1, scale:number=1, intensity:number=1,
-  maxDpr:number=1.5, colour1:string="#3a2f6b", colour2:string="#d9822b", look:
-  | ember-rise-dune | ember-rise-rose | ember-rise-night | star-drift-night |
-  star-drift-cool | star-drift-lagoon | dust-motes-rose | dust-motes-dune |
+  maxDpr:number=1.5, pointer:off | follow | hold="off",
+  colour1:string="#3a2f6b", colour2:string="#d9822b", look: | ember-rise-dune
+  | ember-rise-rose | ember-rise-night | star-drift-night | star-drift-cool |
+  star-drift-lagoon | dust-motes-rose | dust-motes-dune |
   dust-motes-lagoon="". Budget: 31.0 KB gzip. RTL: yes.
 - shader-pattern: A full-frame WebGL2 pattern shader: topo-contours,
   rosette-halftone, chladni-plate, lissajous-scope. props:
   shader:topo-contours | rosette-halftone | chladni-plate |
   lissajous-scope="topo-contours", speed:number=1, scale:number=1,
-  intensity:number=1, maxDpr:number=1.5, colour1:string="#3a2f6b",
-  colour2:string="#d9822b". Budget: 31.0 KB gzip. RTL: yes.
+  intensity:number=1, maxDpr:number=1.5, pointer:off | follow | hold="off",
+  colour1:string="#3a2f6b", colour2:string="#d9822b". Budget: 31.0 KB gzip.
+  RTL: yes.
 - shader-ripples: A full-frame WebGL2 ripples shader: pond-rings,
   rain-glass, heat-shimmer. props: shader:pond-rings | rain-glass |
   heat-shimmer="pond-rings", speed:number=1, scale:number=1,
-  intensity:number=1, maxDpr:number=1.5, colour1:string="#3a2f6b",
-  colour2:string="#d9822b", look: | pond-rings-lagoon | pond-rings-night |
-  pond-rings-rose | rain-glass-night | rain-glass-lagoon | rain-glass-warm |
-  heat-shimmer-dune | heat-shimmer-warm | heat-shimmer-rose="". Budget: 31.0
-  KB gzip. RTL: yes.
+  intensity:number=1, maxDpr:number=1.5, pointer:off | follow | hold="off",
+  colour1:string="#3a2f6b", colour2:string="#d9822b", look: |
+  pond-rings-lagoon | pond-rings-night | pond-rings-rose | rain-glass-night |
+  rain-glass-lagoon | rain-glass-warm | heat-shimmer-dune | heat-shimmer-warm
+  | heat-shimmer-rose="". Budget: 31.0 KB gzip. RTL: yes.
 - shader-sky: A full-frame WebGL2 sky shader: dawn-sky, stellar-sky,
   mist-horizon, arc-horizon. props: shader:dawn-sky | stellar-sky |
   mist-horizon | arc-horizon="dawn-sky", speed:number=1, scale:number=1,
-  intensity:number=1, maxDpr:number=1.5, colour1:string="#3a2f6b",
-  colour2:string="#d9822b". Budget: 31.0 KB gzip. RTL: yes.
+  intensity:number=1, maxDpr:number=1.5, pointer:off | follow | hold="off",
+  colour1:string="#3a2f6b", colour2:string="#d9822b". Budget: 31.0 KB gzip.
+  RTL: yes.
 - shader-solid: A full-frame WebGL2 solid shader: crystal-hopper,
   origami-fold, fresnel-lens, frost-glaze. props: shader:crystal-hopper |
   origami-fold | fresnel-lens | frost-glaze="crystal-hopper", speed:number=1,
-  scale:number=1, intensity:number=1, maxDpr:number=1.5,
-  colour1:string="#3a2f6b", colour2:string="#d9822b". Budget: 31.0 KB gzip.
-  RTL: yes.
+  scale:number=1, intensity:number=1, maxDpr:number=1.5, pointer:off | follow
+  | hold="off", colour1:string="#3a2f6b", colour2:string="#d9822b". Budget:
+  31.0 KB gzip. RTL: yes.
 - shader-vortex: A full-frame WebGL2 vortex shader: spiral-vortex,
   bloom-vortex, kelvin-shear, hyperdrive-tunnel. props: shader:spiral-vortex |
   bloom-vortex | kelvin-shear | hyperdrive-tunnel="spiral-vortex",
   speed:number=1, scale:number=1, intensity:number=1, maxDpr:number=1.5,
-  colour1:string="#3a2f6b", colour2:string="#d9822b". Budget: 31.0 KB gzip.
-  RTL: yes.
+  pointer:off | follow | hold="off", colour1:string="#3a2f6b",
+  colour2:string="#d9822b". Budget: 31.0 KB gzip. RTL: yes.
 - shader-water: A full-frame WebGL2 water shader: caustic-lagoon,
   depth-lagoon, wave-tank, ribbon-wave, mercury-pool, oil-film, lava-lamp,
   ink-marble. props: shader:caustic-lagoon | depth-lagoon | wave-tank |
   ribbon-wave | mercury-pool | oil-film | lava-lamp |
   ink-marble="caustic-lagoon", speed:number=1, scale:number=1,
-  intensity:number=1, maxDpr:number=1.5, colour1:string="#3a2f6b",
-  colour2:string="#d9822b". Budget: 31.0 KB gzip. RTL: yes.
+  intensity:number=1, maxDpr:number=1.5, pointer:off | follow | hold="off",
+  colour1:string="#3a2f6b", colour2:string="#d9822b". Budget: 31.0 KB gzip.
+  RTL: yes.
 - shader-waves: A full-frame WebGL2 waves shader: swell-layers, dune-bands,
   cymatic-plate. props: shader:swell-layers | dune-bands |
   cymatic-plate="swell-layers", speed:number=1, scale:number=1,
-  intensity:number=1, maxDpr:number=1.5, colour1:string="#3a2f6b",
-  colour2:string="#d9822b", look: | swell-layers-rose | swell-layers-lagoon |
-  swell-layers-dune | dune-bands-dune | dune-bands-rose | dune-bands-night |
-  cymatic-plate-cool | cymatic-plate-lagoon | cymatic-plate-dune="". Budget:
-  31.0 KB gzip. RTL: yes.
+  intensity:number=1, maxDpr:number=1.5, pointer:off | follow | hold="off",
+  colour1:string="#3a2f6b", colour2:string="#d9822b", look: |
+  swell-layers-rose | swell-layers-lagoon | swell-layers-dune |
+  dune-bands-dune | dune-bands-rose | dune-bands-night | cymatic-plate-cool |
+  cymatic-plate-lagoon | cymatic-plate-dune="". Budget: 31.0 KB gzip. RTL:
+  yes.
 - shatter-shards: A model that bursts into shards as the page scrolls.
   props: glbUrl:string="/models/shards.glb", shards:integer=24, mode:pin |
   pass="pin". Budget: 9.0 KB gzip. RTL: yes.

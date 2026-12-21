@@ -166,8 +166,8 @@ Props (JSON):
 
 ## scene-events
 
-Binds appear, scroll, hover, mouse move, stages and breakpoints to a
-scene's parameters.
+Binds appear, scroll, hover, mouse move, stages, breakpoints and a
+pointer-scrubbed sequence to a scene's parameters.
 
 **Package:** `@payroll/marketing-scene-events`, `mountEvents` (mount)
 **Needs:** none

@@ -27,26 +27,36 @@ const names = (list, what, id) => list.filter((n) => !NAME.test(n))
   .map((n) => `${id}: "${n}" is not a usable ${what} name (a letter, `
     + 'then letters, digits or _, at most 40)');
 
-function events(d, props) {
+async function events(d, props) {
+  const mod = await import(path.join(root,
+    'packages/scene-events/src/block-spec.ts'));
   const bad = names(props.specs.map((s) => s.param), 'parameter', d.id);
   const hover = props.specs.filter((s) => s.kind === 'hover' && !s.duration);
-  return [...bad, ...hover.map(() => `${d.id}: a hover needs a duration`)];
+  const own = props.specs.flatMap((s, i) => mod.blockFaults(s)
+    .map((f) => `${d.id}: spec ${i + 1} (${s.kind}): ${f}`));
+  return [...bad, ...hover.map(() => `${d.id}: a hover needs a duration`),
+    ...own];
 }
 
-function variables(d, props) {
+const AUDIO = /<button\b[^>]*\sdata-mf-audio\b[^>]*>\s*[^<\s][^<]*<\/button>/i;
+
+async function variables(d, props, inner) {
   const vs = props.variables;
   const out = names(vs.map((v) => v.name), 'variable', d.id);
   if (new Set(vs.map((v) => v.name)).size !== vs.length) {
     out.push(`${d.id}: two variables share a name`);
   }
   for (const v of vs) {
-    if (v.kind === 'colour') out.push(`${d.id}: "${v.name}" is a colour; `
-      + 'the block takes number and boolean variables only');
-    else if (v.kind === 'number' && !(v.min < v.max)) out.push(`${d.id}: `
+    if (v.kind === 'number' && !(v.min < v.max)) out.push(`${d.id}: `
       + `"${v.name}" needs min below max`);
   }
-  if (props.variant) out.push(`${d.id}: no variants are defined; leave `
-    + '"variant" empty');
+  const mod = await import(path.join(root,
+    'packages/shader-library/src/variables-block.ts'));
+  out.push(...mod.bindFaults(props).map((f) => `${d.id}: ${f}`));
+  if (props.source === 'audio' && !AUDIO.test(inner)) out.push(`${d.id}: `
+    + 'source audio needs a visible toggle in the mount, a <button '
+    + 'data-mf-audio>Sound</button> with words on it; the microphone '
+    + 'is asked for only when the visitor presses it');
   return out;
 }
 
@@ -86,8 +96,10 @@ async function stackEffects(d, props) {
 export async function stageFaults(d, props, inner, files) {
   const out = [];
   if (PICTURE_HOST.includes(d.id)) out.push(...pictures(d, inner, files));
-  if (d.id === 'scene-events') out.push(...events(d, props));
-  if (d.id === 'scene-variables') out.push(...variables(d, props));
+  if (d.id === 'scene-events') out.push(...await events(d, props));
+  if (d.id === 'scene-variables') {
+    out.push(...await variables(d, props, inner));
+  }
   if (FX[d.id]) out.push(...await effect(d, props));
   if (d.id === 'layer-stack') out.push(...await stackEffects(d, props));
   out.push(...fxFaults(d, props, inner, files));
