@@ -1,0 +1,28 @@
+{
+ "step": "paid",
+ "since": "2026-12-21T10:00:00.000Z",
+ "pieces": [
+  {
+   "id": "p1",
+   "kind": "reel",
+   "platform": "instagram",
+   "day": "2026-12-23",
+   "caption": {
+    "en": "Before the doors open, the baker tells you how the morning bake goes. Then the oven opens and the loaves come out. Weekday mornings, come by Dune Bakery in Al Quoz and take one home.",
+    "ar": "قبل أن نفتح الأبواب، يحدّثك الخباز عن خبز الصباح. ثم يُفتح الفرن وتخرج الأرغفة. في صباحات أيام الأسبوع، مرّوا على مخبز الكثيب في القوز، وخذوا رغيفًا معكم."
+   },
+   "files": [
+    "p1.png"
+   ],
+   "standIn": false,
+   "film": {
+    "error": "font \"plex\": no file /tmp/media-studio-0UXdDO/assets/fonts/IBMPlexSans-Regular.woff2"
+   },
+   "status": "held",
+   "stage": "first",
+   "reminded": false,
+   "revised": 0,
+   "check": "todo"
+  }
+ ]
+}

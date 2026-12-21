@@ -47,7 +47,14 @@ async function previs({ plan, plate, id, dir, d }) {
 async function speakerOf({ film, id, dir, d }) {
   if (!film.speaker) return undefined;
   const p = await d.portrait({ look: film.speaker.look });
-  fs.writeFileSync(at(dir, `${id}-speaker.png`), p.bytes);
+  const file = at(dir, `${id}-speaker.png`);
+  fs.writeFileSync(file, p.bytes);
+  // before the voice is made or bound: a picture that is not one face
+  // cannot hold a face from shot to shot (the face measure refuses it)
+  const faces = await d.faces(file);
+  if (faces !== 1) throw new Error(`the speaker picture shows ${faces} `
+    + `face${faces === 1 ? '' : 's'}; exactly one is needed, so no voice `
+    + 'was made and no shot was paid for');
   return { bytes: p.bytes, costUsd: p.costUsd ?? 0 };
 }
 

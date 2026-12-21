@@ -72,9 +72,9 @@ test('the film is made in order: previs, speaker, voice, shots, '
   const r = await makeGenFilm({ w: { film: SPOKEN }, plate: Buffer.from(
     'plate'), id: 'p2', dir, d: fakePorts(log) });
   assert.equal(r.error, undefined);
-  assert.deepEqual(names(log), ['animatic', 'portrait', 'speech',
-    'seconds', 'shot', 'lastFrame', 'shot', 'lastFrame', 'join', 'probe',
-    'sync', 'face']);
+  assert.deepEqual(names(log), ['animatic', 'portrait', 'faces',
+    'speech', 'seconds', 'shot', 'lastFrame', 'shot', 'lastFrame', 'join',
+    'probe', 'sync', 'face']);
   assert.equal(r.file, 'p2.mp4');
   assert.equal(r.route, 'generated');
   assert.equal(r.animatic, 'p2-animatic.mp4');
