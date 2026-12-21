@@ -115,7 +115,12 @@ re-run its checks, merge, accept (org/acceptance/<branch>.json).
    x2, sign-orders x6, sign-brief-arabic, social-view); also the tsc
    import '@payroll/marketing-piece-make' in
    packages/host-prod/src/vendor-gate.ts and the contract test
-   marketing-floor-all "@zumadubai is in no group". Tests that read
+   marketing-floor-all "@zumadubai is in no group". DONE at 16:59:
+   tip cf3394388, web vitest 1059/1059, tsc clean, contract 3800/3800,
+   tools 6441/6451 (4t, and one test fixed after the run). Re-run,
+   review, merge, then merge PR #66. Also align the seo-geo-standard
+   list.md click-depth line to item 12 (2 clicks, owner list). Tests
+   that read
    the live order must move onto a fixture copy; no assertion is
    weakened.
 3. W-REPO-SURVEY-2, branch `claude/w-repo-survey-2`, brief
