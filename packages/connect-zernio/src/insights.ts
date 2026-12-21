@@ -4,7 +4,10 @@
 import { auth, ZERNIO_API, type Req } from "./rules";
 
 export type Totals = { posts: number; reach: number; impressions: number;
-  engagements: number; clicks: number; followers: number };
+  engagements: number; clicks: number;
+  /** Absent when the answer holds none: Zernio gives `null` for the
+   * followers of a whole range (read live 2026-12-21), never a zero. */
+  followers?: number };
 
 /** The account figures of a profile for a range. Docs: https://docs.
  * zernio.com/v2 (`GET /v2/metrics/accounts`, openapi-v2.yaml
@@ -23,6 +26,10 @@ export const analyticsRequest = (key: string, i: { profileId: string;
 const num = (v: unknown) => typeof v === "number" && Number.isFinite(v)
   && v >= 0 ? v : 0;
 
+const rows_have = (rows: unknown, k: string) => (Array.isArray(rows)
+  ? rows : []).some((r) => typeof ((r as { metrics?: Record<string,
+  unknown> }).metrics ?? {})[k] === "number");
+
 /** The rows' metrics, added up (a null metric is nothing, never a guess). */
 export function readTotals(body: unknown): Totals {
   const rows = ((body as { data?: unknown } | null)?.data);
@@ -31,7 +38,9 @@ export function readTotals(body: unknown): Totals {
       .metrics ?? {})[k]), 0);
   return { posts: sum("postCount"), reach: sum("reach"),
     impressions: sum("impressions"), engagements: sum("engagement"),
-    clicks: sum("clicks"), followers: sum("followers") };
+    clicks: sum("clicks"),
+    ...(rows_have(rows, "followers") ? { followers: sum("followers") }
+      : {}) };
 }
 
 /** The change of each figure, in per cent; null when there was none
@@ -40,8 +49,10 @@ export function change(before: Totals, after: Totals):
   Record<keyof Totals, number | null> {
   const out = {} as Record<keyof Totals, number | null>;
   for (const k of Object.keys(before) as (keyof Totals)[]) {
-    out[k] = before[k] === 0 ? null
-      : Math.round((after[k] - before[k]) / before[k] * 1000) / 10;
+    const b = before[k], a = after[k];
+    // a figure that was not read on either side has no change
+    out[k] = b === undefined || a === undefined || b === 0 ? null
+      : Math.round((a - b) / b * 1000) / 10;
   }
   return out;
 }

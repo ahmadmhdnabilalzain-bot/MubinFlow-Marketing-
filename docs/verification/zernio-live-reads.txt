@@ -1,0 +1,44 @@
+Zernio live reads (read-only GETs), 2026-12-21
+Profile: <redacted> (Instagram, LinkedIn, YouTube connected). Key: the
+placeholder "proxy-injected", replaced by the network proxy. Only GET was
+sent; nothing was posted, connected, changed or deleted. Account ids,
+names and figures are <redacted>; only keys and types are recorded.
+
+Route                                   Status  Matches our reader/fake
+GET /v2/accounts?profileId              200     yes: data[] with id,
+    platform, profileId, username, status; no `ads` field (our reader
+    takes ads=false and names ads accounts by their platform name).
+GET /v2/account-health?profileId        200     not used by our code;
+    data[] with status, canPost, tokenValid, needsReconnect, issues[].
+GET /v2/accounts/{id}/health            200     same keys as one row.
+GET /v2/metrics/accounts (groupBy=none, 200     yes, with ONE MISMATCH:
+    granularity=total)                  metrics.followers is null for a
+    whole range. We summed it to 0 and so showed "0 followers". Fixed:
+    followers is absent when no row holds a number (Totals.followers is
+    optional; change() gives null for it).
+GET /v2/metrics/posts (groupBy=         200     yes: data[] of
+    dayOfWeek,hour, metrics=engagement) {dayOfWeek 1..7 (1,2,3,5,6,7
+    seen), hour (6, 8 seen), postCount, metrics.engagement}; confirms
+    the converter in readBestSlots (Monday = 1).
+GET /v2/metrics/posts (per post)        200     rows carry accountId,
+    externalPostId, isAd, isOwner, lastSyncedAt, platform,
+    metrics.{engagement, reach}.
+GET /v2/ad-accounts (profileId,         200     data: [] (this profile
+    with and without platform)          has no ads connection): the
+    empty list reads as "none reached"; the row shape stays that of the
+    docs (not seen live).
+GET /v2/metrics/campaigns               200     unknown campaign id:
+    data: [], meta.missingIds: [id]. Our reads treat a campaign that is
+    not in data as "no figure" (an error), so a campaign Zernio has not
+    synced yet is never read as zero spend. Row shape (daily, currency)
+    not seen live: no campaign exists on this profile.
+GET /v2/metrics/ad-accounts             400     our totals request sends
+    one adAccountId; this probe sent none with granularity=day, which
+    the service refuses in words (single adAccountId or connectionId).
+    Not a mismatch.
+
+Fixed with a test: connect-zernio/tests/zernio-live-shapes.test.ts (live
+keys and types, made-up values): accounts, totals (followers null), best
+times, empty ad accounts, a campaign not yet synced.
+Not proved live (needs an ads connection): ad-account rows, campaign
+metrics rows, boosts, status changes, jobs.
