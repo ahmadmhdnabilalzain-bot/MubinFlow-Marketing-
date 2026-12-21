@@ -2,7 +2,7 @@
 
 ## START HERE (lead, 20 December 2026: new account)
 
-Updated: 2026-12-21T04:20Z
+Updated: 2026-12-21T04:50Z
 
 Rule 4uw: the lead pushes this file at least every 30 minutes while
 work runs. Live state is in "Running now" below. Rule 4ux: when load
@@ -13,6 +13,17 @@ Integration branch is now `claude/magical-wright-yhgtbn` (it holds all
 of `claude/keen-hawking-l3f8cw`). Older state is in
 `docs/history/handover-archive.md`.
 
+- 04:50: into the branch: cap-web-orders (24 rows), cap-soc-film (4),
+  cap-soc-3d (6), fix-film-describe, cap-web-bake (5), cap-scene-chat
+  (1), fix-followups-7 (5 of 6), w-arabic-move-3 and 5. No client
+  Arabic is left queued in code: every file is gated, sample,
+  matching, internal or fixed (58 groups gated). Suite fixes in:
+  over-length packs, Arabic apply after the move, call-site lists.
+  Records and full suite re-run follow. cap-soc-motion is re-merging
+  with the film code. Reported, to merge: cap-bake-exports (t05).
+  New: W-METER-CEILINGS (4i, sourced ceilings only). Owner items:
+  Gemini relay key and NODE_USE_ENV_PROXY=1 for judged social video;
+  charge for 4K exports or not; free-text Arabic chat replies.
 - 04:20: accepted cap-ads-walk, w-arabic-move-2, W-DEBT-1. pnpm
   typecheck green (tc=0). Tools suite 5574 pass, 10 fail (new files
   missing from call-site lists, flow map, 4ol judge context, one
