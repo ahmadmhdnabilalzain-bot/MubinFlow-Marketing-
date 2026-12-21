@@ -14,8 +14,8 @@ import { spawnSync } from 'node:child_process';
 import { characterOf, peoplePrompt } from './social-people.mjs';
 import { ONE_FACE } from './social-genfilm-plan.mjs';
 import { measureLibsProblem } from './genfilm-needs.mjs';
-import { readUsage, jobDir, withUsage, gatedHttp, writeCap }
-  from './usage.mjs';
+import { readUsage, readCap, spentUsd, jobDir, withUsage, gatedHttp,
+  writeCap } from './usage.mjs';
 
 const here = new URL('../../', import.meta.url);
 const mod = (rel) => import(new URL(rel, here).href);
@@ -123,6 +123,11 @@ export async function genFilmPorts(o) {
     return { bytes: r.content, costUsd: r.costUsd };
   };
   return {
+    /** The order's cap and what it has spent, for the film's spend
+     * check before anything is made (4wi); a dub's price by seconds. */
+    budget: async () => ({ capUsd: readCap(jobDir(o.jobsRoot, o.job)),
+      spentUsd: spentUsd(readUsage(jobDir(o.jobsRoot, o.job))),
+      dubMicros: (secs) => m.dubEstimate('dubbing_v2', secs, 1) }),
     animatic: (shots, out) => vt.animatic(shots, out,
       { width: 540, height: 960 }),
     seconds: async (f) => seconds(f),

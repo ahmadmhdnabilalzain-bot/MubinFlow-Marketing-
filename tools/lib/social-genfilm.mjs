@@ -10,16 +10,18 @@
 // ports.mjs holds the real ones). Nothing here judges how a film looks.
 import fs from 'node:fs';
 import path from 'node:path';
-import { filmRefusal, fitSeconds, planShots, shotPrompt }
+import { fitSeconds, planShots, shotPrompt }
   from './social-genfilm-plan.mjs';
+import { expandFilm, longRecord, spendRefusal }
+  from './social-genfilm-long.mjs';
 
 /** `{ error }` when the order cannot be made; the film record else. */
 export async function makeGenFilm({ w, plate, id, dir, d }) {
-  const bad = filmRefusal(w.film);
-  if (bad.length) return { error: bad.join('; ') };
+  const ex = await expandFilm(w.film);
+  if (ex.faults.length) return { error: ex.faults.join('; ') };
   try {
     fs.mkdirSync(dir, { recursive: true });
-    return await run({ film: w.film, plate, id, dir, d });
+    return await run({ film: ex.film, cut: ex.cut, plate, id, dir, d });
   } catch (e) {
     return { error: String(e?.message ?? e).slice(0, 500) };
   }
@@ -130,8 +132,13 @@ async function measures({ made, speaker, d }) {
   return { sync, face };
 }
 
-async function run({ film, plate, id, dir, d }) {
+async function run({ film, cut, plate, id, dir, d }) {
   const plan = planShots(film);
+  // the spend is estimated and counted against the order's cap before
+  // anything is made (4wi); a film that would pass it is refused
+  const budget = await d.budget?.();
+  const over = spendRefusal(film, budget);
+  if (over.length) throw new Error(over.join('; '));
   const animatic = await previs({ plan, plate, id, dir, d });
   const speaker = await speakerOf({ film, id, dir, d });
   const voice = await voiceOf({ film, id, dir, d });
@@ -152,7 +159,7 @@ async function run({ film, plate, id, dir, d }) {
     ...(voice ? { voice: { id: voice.voice, language: voice.language,
       seconds: voice.seconds, file: `${id}-voice.mp3`,
       ...(voice.check ? { check: voice.check } : {}) } } : {}),
-    ...(dub ? { dub } : {}), checks,
+    ...(dub ? { dub } : {}), ...await longRecord(film, cut, budget), checks,
     spendUsd: usd(speaker?.costUsd, voice?.costUsd,
       ...made.map((m) => m.costUsd)) };
 }
