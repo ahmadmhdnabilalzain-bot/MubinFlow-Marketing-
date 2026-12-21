@@ -38846,21 +38846,6 @@
    ]
   },
   {
-   "id": "org/knowledge-map.json:3280",
-   "file": "org/knowledge-map.json",
-   "line": 3280,
-   "words": [
-    "\"why\": \"selling prices: read by the engine, never by a ",
-    "maker\""
-   ],
-   "kinds": "all",
-   "check": "code",
-   "evidence": [
-    "tools/gen-loop-services.test.mjs",
-    "tools/judging-service.test.mjs"
-   ]
-  },
-  {
    "id": "org/knowledge-map.json:3284",
    "file": "org/knowledge-map.json",
    "line": 3284,
@@ -38894,6 +38879,21 @@
    "id": "org/knowledge-map.json:3292",
    "file": "org/knowledge-map.json",
    "line": 3292,
+   "words": [
+    "\"why\": \"selling prices: read by the engine, never by a ",
+    "maker\""
+   ],
+   "kinds": "all",
+   "check": "code",
+   "evidence": [
+    "tools/gen-loop-services.test.mjs",
+    "tools/judging-service.test.mjs"
+   ]
+  },
+  {
+   "id": "org/knowledge-map.json:3296",
+   "file": "org/knowledge-map.json",
+   "line": 3296,
    "words": [
     "\"why\": \"selling prices: read by the engine, never by a ",
     "maker\""
@@ -40234,23 +40234,9 @@
    ]
   },
   {
-   "id": "org/ledger-debt.json:466",
+   "id": "org/ledger-debt.json:653",
    "file": "org/ledger-debt.json",
-   "line": 466,
-   "words": [
-    "\"scope.ts, not in U03, must call it.\""
-   ],
-   "kinds": "all",
-   "check": "code",
-   "evidence": [
-    "tools/ledger-map.test.mjs",
-    "tools/video-paths.test.mjs"
-   ]
-  },
-  {
-   "id": "org/ledger-debt.json:758",
-   "file": "org/ledger-debt.json",
-   "line": 758,
+   "line": 653,
    "words": [
     "\"Built: catalogue, recount, never-sold test, verdicts ",
     "void.\","
@@ -41890,9 +41876,9 @@
    ]
   },
   {
-   "id": "org/ui-bans-fixtures.json:148",
+   "id": "org/ui-bans-fixtures.json:153",
    "file": "org/ui-bans-fixtures.json",
-   "line": 148,
+   "line": 153,
    "words": [
     "\"reason\": \"rival site captures and proof pages, never ",
     "client output\""
@@ -41906,9 +41892,9 @@
    ]
   },
   {
-   "id": "org/ui-bans-fixtures.json:153",
+   "id": "org/ui-bans-fixtures.json:158",
    "file": "org/ui-bans-fixtures.json",
-   "line": 153,
+   "line": 158,
    "words": [
     "\"reason\": \"proof pages of the web blocks: a study, never ",
     "client output\""

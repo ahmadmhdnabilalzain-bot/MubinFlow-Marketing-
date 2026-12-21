@@ -14824,6 +14824,22 @@
    ]
   },
   {
+   "id": "org/acceptance/runs/cap-web-adapt-tests.txt",
+   "rules": 4,
+   "kinds": "website",
+   "words": [
+    "# Subtest: an order with no model refuses the blocks that ",
+    "need one ⏎ ok 10 - an order with no model refuses the ",
+    "blocks that need one"
+   ],
+   "check": "review",
+   "reasonKey": "guidance",
+   "reason": [
+    "guidance to an agent: the door hands it over (tested), and ",
+    "whether the work obeys it is judged by the reviewers"
+   ]
+  },
+  {
    "id": "org/acceptance/runs/door-tests.txt",
    "rules": 10,
    "kinds": "all",
@@ -14905,6 +14921,22 @@
    ]
   },
   {
+   "id": "org/acceptance/runs/w-concept-wire-tests.txt",
+   "rules": 32,
+   "kinds": "all",
+   "words": [
+    "# Subtest: planted: the flow's own checks refuse a bad ",
+    "adjustment ⏎ ok 5 - planted: the flow's own checks refuse ",
+    "a bad adjustment"
+   ],
+   "check": "review",
+   "reasonKey": "guidance",
+   "reason": [
+    "guidance to an agent: the door hands it over (tested), and ",
+    "whether the work obeys it is judged by the reviewers"
+   ]
+  },
+  {
    "id": "org/acceptance/runs/w-debt-4-tests.txt",
    "rules": 30,
    "kinds": "all",
@@ -14961,6 +14993,49 @@
    "evidence": [
     "packages/contract/tests/marketing-client-arabic.test.ts",
     "tools/arabic-site-words.test.mjs"
+   ]
+  },
+  {
+   "id": "org/client-arabic/groups/ads-commerce.json",
+   "rules": 1,
+   "kinds": "all",
+   "words": [
+    "\"{all} you approved, never more, and it stays \","
+   ],
+   "check": "review",
+   "reasonKey": "guidance",
+   "reason": [
+    "guidance to an agent: the door hands it over (tested), and ",
+    "whether the work obeys it is judged by the reviewers"
+   ]
+  },
+  {
+   "id": "org/client-arabic/groups/ads-crisis.json",
+   "rules": 2,
+   "kinds": "all",
+   "words": [
+    "\"one clear line; honest criticism is never \", ⏎ \"never ",
+    "restarts them.\""
+   ],
+   "check": "review",
+   "reasonKey": "guidance",
+   "reason": [
+    "guidance to an agent: the door hands it over (tested), and ",
+    "whether the work obeys it is judged by the reviewers"
+   ]
+  },
+  {
+   "id": "org/client-arabic/groups/ads-listen.json",
+   "rules": 1,
+   "kinds": "all",
+   "words": [
+    "\"No share of voice yet: name at least one \","
+   ],
+   "check": "review",
+   "reasonKey": "guidance",
+   "reason": [
+    "guidance to an agent: the door hands it over (tested), and ",
+    "whether the work obeys it is judged by the reviewers"
    ]
   },
   {
@@ -15280,6 +15355,93 @@
    ]
   },
   {
+   "id": "org/client-arabic/records/client_ads-commerce.json",
+   "rules": 1,
+   "kinds": "all",
+   "words": [
+    "\"never more, and it stays paused until you ask us to \","
+   ],
+   "check": "review",
+   "reasonKey": "guidance",
+   "reason": [
+    "guidance to an agent: the door hands it over (tested), and ",
+    "whether the work obeys it is judged by the reviewers"
+   ]
+  },
+  {
+   "id": "org/client-arabic/records/client_ads-commerce.tools.json",
+   "rules": 1,
+   "kinds": "all",
+   "words": [
+    "\"never more, and it stays paused until you ask us to \","
+   ],
+   "check": "review",
+   "reasonKey": "guidance",
+   "reason": [
+    "guidance to an agent: the door hands it over (tested), and ",
+    "whether the work obeys it is judged by the reviewers"
+   ]
+  },
+  {
+   "id": "org/client-arabic/records/client_ads-crisis.json",
+   "rules": 2,
+   "kinds": "all",
+   "words": [
+    "\"criticism is never hidden (only abuse, spam and \", ⏎ ",
+    "\"replies start again. Silence never restarts them.\""
+   ],
+   "check": "review",
+   "reasonKey": "guidance",
+   "reason": [
+    "guidance to an agent: the door hands it over (tested), and ",
+    "whether the work obeys it is judged by the reviewers"
+   ]
+  },
+  {
+   "id": "org/client-arabic/records/client_ads-crisis.tools.json",
+   "rules": 2,
+   "kinds": "all",
+   "words": [
+    "\"criticism is never hidden (only abuse, spam and \", ⏎ ",
+    "\"replies start again. Silence never restarts them.\""
+   ],
+   "check": "review",
+   "reasonKey": "guidance",
+   "reason": [
+    "guidance to an agent: the door hands it over (tested), and ",
+    "whether the work obeys it is judged by the reviewers"
+   ]
+  },
+  {
+   "id": "org/client-arabic/records/client_ads-listen.json",
+   "rules": 2,
+   "kinds": "all",
+   "words": [
+    "\"en\": \"No share of voice yet: name at least one rival.\" ⏎ ",
+    "\"form for \\\"at least\\\". The suggested «في الأقل» is a \","
+   ],
+   "check": "review",
+   "reasonKey": "guidance",
+   "reason": [
+    "guidance to an agent: the door hands it over (tested), and ",
+    "whether the work obeys it is judged by the reviewers"
+   ]
+  },
+  {
+   "id": "org/client-arabic/records/client_ads-listen.tools.json",
+   "rules": 1,
+   "kinds": "all",
+   "words": [
+    "\"en\": \"No share of voice yet: name at least one rival.\""
+   ],
+   "check": "review",
+   "reasonKey": "guidance",
+   "reason": [
+    "guidance to an agent: the door hands it over (tested), and ",
+    "whether the work obeys it is judged by the reviewers"
+   ]
+  },
+  {
    "id": "org/client-arabic/records/client_ads-order.json",
    "rules": 3,
    "kinds": "all",
@@ -15301,6 +15463,20 @@
    "words": [
     "\"each: {links}. We never ask for a password.\" ⏎ \"{daily} a ",
     "day at most per platform. It is your own \","
+   ],
+   "check": "review",
+   "reasonKey": "guidance",
+   "reason": [
+    "guidance to an agent: the door hands it over (tested), and ",
+    "whether the work obeys it is judged by the reviewers"
+   ]
+  },
+  {
+   "id": "org/client-arabic/records/client_ads-preflight.json",
+   "rules": 1,
+   "kinds": "all",
+   "words": [
+    "\"hamzat al-wasl, which is never written as a hamza \","
    ],
    "check": "review",
    "reasonKey": "guidance",
@@ -15796,6 +15972,20 @@
    "words": [
     "\"them. We make your content; we do not post it.\" ⏎ \"We ",
     "make your content; we do not post it. Every post \","
+   ],
+   "check": "review",
+   "reasonKey": "guidance",
+   "reason": [
+    "guidance to an agent: the door hands it over (tested), and ",
+    "whether the work obeys it is judged by the reviewers"
+   ]
+  },
+  {
+   "id": "org/client-arabic/records/client_watermark.json",
+   "rules": 1,
+   "kinds": "all",
+   "words": [
+    "\"the English names \\\"MubinFlow\\\"; the Arabic must hold \","
    ],
    "check": "review",
    "reasonKey": "guidance",
@@ -25231,11 +25421,9 @@
     "clicks, never for conversions that no pixel is there to ",
     "count. */"
    ],
-   "check": "review",
-   "reasonKey": "guidance",
-   "reason": [
-    "guidance to an agent: the door hands it over (tested), and ",
-    "whether the work obeys it is judged by the reviewers"
+   "check": "code",
+   "evidence": [
+    "packages/host-prod/tests/ads-doors.test.ts"
    ]
   },
   {
@@ -37802,7 +37990,7 @@
    "check": "code",
    "evidence": [
     "packages/worker-service/tests/ads-decisions-run.test.ts",
-    "packages/worker-service/tests/proof-fix-ads-decisions.test.ts"
+    "packages/worker-service/tests/ads-store-english.test.ts"
    ]
   },
   {
@@ -37816,7 +38004,8 @@
    ],
    "check": "code",
    "evidence": [
-    "packages/worker-service/tests/ads-commerce.test.ts"
+    "packages/worker-service/tests/ads-commerce.test.ts",
+    "packages/worker-service/tests/ads-store-english.test.ts"
    ]
   },
   {
@@ -37845,7 +38034,7 @@
    "check": "code",
    "evidence": [
     "packages/worker-service/tests/ads-crisis.test.ts",
-    "packages/worker-service/tests/platform-names.test.ts"
+    "packages/worker-service/tests/ads-store-english.test.ts"
    ]
   },
   {
@@ -37859,6 +38048,22 @@
    "check": "code",
    "evidence": [
     "packages/worker-service/tests/wire-ads.test.ts"
+   ]
+  },
+  {
+   "id": "packages/worker-service/src/ads-lines.ts",
+   "rules": 2,
+   "kinds": "all",
+   "words": [
+    "// store (org/client-arabic/groups/ads-*.json), never ",
+    "written here. A ⏎ * its slots differ (a name, a list): the ",
+    "English then never carries"
+   ],
+   "check": "review",
+   "reasonKey": "guidance",
+   "reason": [
+    "guidance to an agent: the door hands it over (tested), and ",
+    "whether the work obeys it is judged by the reviewers"
    ]
   },
   {
@@ -37882,10 +38087,11 @@
    "words": [
     "// outbox refuses them). The money is always the client's ",
     "own, paid to ⏎ // the platforms; our fee is never named ",
-    "here (prices are held)."
+    "here (prices are held). The"
    ],
    "check": "code",
    "evidence": [
+    "packages/worker-service/tests/ads-store-english.test.ts",
     "packages/worker-service/tests/platform-names.test.ts"
    ]
   },
@@ -37930,7 +38136,8 @@
    ],
    "check": "code",
    "evidence": [
-    "packages/worker-service/tests/ads-preflight.test.ts"
+    "packages/worker-service/tests/ads-preflight.test.ts",
+    "packages/worker-service/tests/ads-store-english.test.ts"
    ]
   },
   {
@@ -37964,7 +38171,7 @@
   },
   {
    "id": "packages/worker-service/src/ads-reply-rules.ts",
-   "rules": 5,
+   "rules": 6,
    "kinds": "all",
    "words": [
     "/** Words or topics the client never wants answered. */ ⏎ ",
@@ -42443,12 +42650,12 @@
   },
   {
    "id": "skills/blender/judging-a-finish.md",
-   "rules": 6,
+   "rules": 7,
    "kinds": "ugc-photo-video",
    "words": [
     "release; the recorded score is the Quality Reviewer ",
-    "agent's, never the maker's. ⏎ - The agent never writes \"I ",
-    "watched\" or \"I listened\". It cites the"
+    "agent's, never the maker's. ⏎ score is the Quality ",
+    "Reviewer's, never the maker's."
    ],
    "check": "review",
    "reasonKey": "guidance",
@@ -43125,7 +43332,7 @@
   },
   {
    "id": "skills/blender/sound-in-blender.md",
-   "rules": 5,
+   "rules": 6,
    "kinds": "ugc-photo-video",
    "words": [
     "Read for: what the sequencer does with sound and what must ",
@@ -43189,12 +43396,12 @@
   },
   {
    "id": "skills/blender/three-d-compositor-handoffs.md",
-   "rules": 6,
+   "rules": 7,
    "kinds": "ugc-photo-video",
    "words": [
     "Read for: what a 3D render must hand to the compositor and ",
-    "the ⏎ or its solve, and a known point must project to its ",
-    "pixel within"
+    "the ⏎ Fits: what a 3D render must hand to the compositor ",
+    "and the grader: passes, a"
    ],
    "check": "review",
    "reasonKey": "guidance",
@@ -43378,12 +43585,12 @@
   },
   {
    "id": "skills/blender/vse-versus-resolve-premiere.md",
-   "rules": 3,
+   "rules": 4,
    "kinds": "ugc-photo-video",
    "words": [
     "Read for: deciding whether a film can be finished in ",
-    "Blender or must ⏎ engine refuses local grades ",
-    "(engine-support.md)."
+    "Blender or must ⏎ Fits: deciding whether a film can be ",
+    "finished in Blender or must go to another"
    ],
    "check": "review",
    "reasonKey": "guidance",
@@ -43394,12 +43601,12 @@
   },
   {
    "id": "skills/blender/website-product-hero-scene.md",
-   "rules": 4,
+   "rules": 5,
    "kinds": "ugc-photo-video",
    "words": [
-    "A website order must show a real object whose exact shape ",
-    "has to hold: ⏎ clay layout is never copied into the ",
-    "picture model. This file is the"
+    "Fits: a website order that must show a real object whose ",
+    "exact shape has to ⏎ A website order must show a real ",
+    "object whose exact shape has to hold:"
    ],
    "check": "review",
    "reasonKey": "guidance",
@@ -79341,7 +79548,7 @@
   },
   {
    "id": "skills/motion-design/product-and-hook-frame.md",
-   "rules": 13,
+   "rules": 14,
    "kinds": "ugc-photo-video",
    "words": [
     "must show a product or a mark that is not available as a ",
@@ -79689,7 +79896,7 @@
   },
   {
    "id": "skills/motion-design/tracking-and-repair.md",
-   "rules": 11,
+   "rules": 12,
    "kinds": "ugc-photo-video",
    "words": [
     "Read when something must stay attached to a moving ",
@@ -79720,12 +79927,12 @@
   },
   {
    "id": "skills/motion-design/transparency-and-delivery.md",
-   "rules": 4,
+   "rules": 5,
    "kinds": "ugc-photo-video",
    "words": [
     "Read when a motion element must carry alpha (a lower ",
-    "third, a sticker, ⏎ for browsers on Apple platforms. ",
-    "Browser support must be tested in"
+    "third, a sticker, ⏎ Fits: a motion element that must carry ",
+    "alpha (a lower third, a sticker, a logo"
    ],
    "check": "review",
    "reasonKey": "guidance",

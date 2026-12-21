@@ -15165,18 +15165,10 @@
    "applies": [
     "copy"
    ],
-   "check": "review",
-   "reasonKey": "open",
-   "reason": [
-    "no code check fails on a breach yet (ledger map: partial). ",
-    "The rule and its test stand ",
-    "(marketingKindsWithoutCatalogue). scope.ts, not in U03, ",
-    "must call it."
-   ],
-   "also": [
+   "check": "code",
+   "evidence": [
     "packages/engine/tests/marketing/scope.test.ts",
-    "packages/contract/tests/marketing-product-media.test.ts",
-    "packages/connect-linkedin/tests/publish.test.ts"
+    "packages/contract/tests/marketing-product-media.test.ts"
    ],
    "kinds": "all"
   },
@@ -18214,15 +18206,12 @@
    "applies": [
     "process"
    ],
-   "check": "review",
-   "reasonKey": "open",
-   "reason": [
-    "no code check fails on a breach yet (ledger map: partial). ",
-    "wire chain into host (packages/marketing, not U07's)"
-   ],
-   "also": [
+   "check": "code",
+   "evidence": [
+    "packages/social-chain/tests/chain.test.ts",
+    "packages/social-chain/tests/stops.test.ts",
     "packages/social-chain/tests/ez.test.ts",
-    "packages/engine/tests/marketing/ez-gate-revisions.test.ts",
+    "packages/e2e-agency/tests/agency.test.ts",
     "tools/rules-u07-b.test.mjs"
    ],
    "kinds": "all"
@@ -19272,12 +19261,9 @@
    "applies": [
     "flow"
    ],
-   "check": "review",
-   "reasonKey": "open",
-   "reason": [
-    "no code check fails on a breach yet (ledger map: partial). ",
-    "Fit and misfit lines: motion catalogue 17 and Blender 46 ",
-    "files still lack them; the numbers may only fall."
+   "check": "code",
+   "evidence": [
+    "tools/rules-u03.test.mjs"
    ],
    "kinds": "all"
   },
@@ -24807,15 +24793,10 @@
    "applies": [
     "process"
    ],
-   "check": "review",
-   "reasonKey": "open",
-   "reason": [
-    "no code check fails on a breach yet (ledger map: partial). ",
-    "build the rule and a failing test; due on the lead's plan"
-   ],
-   "also": [
-    "packages/worker-service/tests/logo-order.test.ts",
-    "packages/worker-service/tests/logo-ports.test.ts"
+   "check": "code",
+   "evidence": [
+    "tools/pick-lock.test.mjs",
+    "packages/worker-service/tests/logo-order.test.ts"
    ],
    "kinds": "all"
   },
@@ -24899,11 +24880,9 @@
    "applies": [
     "flow"
    ],
-   "check": "review",
-   "reasonKey": "open",
-   "reason": [
-    "no code check fails on a breach yet (ledger map: missing). ",
-    "build the rule and a failing test"
+   "check": "code",
+   "evidence": [
+    "tools/packs-match-rules.test.mjs"
    ],
    "kinds": "all"
   },
@@ -25250,11 +25229,9 @@
    "applies": [
     "process"
    ],
-   "check": "review",
-   "reasonKey": "open",
-   "reason": [
-    "no code check fails on a breach yet (ledger map: missing). ",
-    "capability map per rival per service; launch gate on gaps"
+   "check": "code",
+   "evidence": [
+    "tools/rival-gaps.test.mjs"
    ],
    "kinds": "all"
   },
@@ -25480,12 +25457,10 @@
    "applies": [
     "flow"
    ],
-   "check": "review",
-   "reasonKey": "open",
-   "reason": [
-    "no code check fails on a breach yet (ledger map: missing). ",
-    "amend order, new brief version, read-back test for ",
-    "products pages"
+   "check": "code",
+   "evidence": [
+    "tools/read-back-facts.test.mjs",
+    "tools/owner-sign.test.mjs"
    ],
    "kinds": "all"
   },
@@ -25667,11 +25642,10 @@
     "logo",
     "flow"
    ],
-   "check": "review",
-   "reasonKey": "open",
-   "reason": [
-    "no code check fails on a breach yet (ledger map: missing). ",
-    "segment map; orphan and entry tests"
+   "check": "code",
+   "evidence": [
+    "tools/knowledge-pool.test.mjs",
+    "tools/knowledge-pool.test.mjs"
    ],
    "kinds": "logo-and-identity"
   },
@@ -25758,13 +25732,8 @@
    "applies": [
     "flow"
    ],
-   "check": "review",
-   "reasonKey": "open",
-   "reason": [
-    "no code check fails on a breach yet (ledger map: partial). ",
-    "one loop in code; skip refused"
-   ],
-   "also": [
+   "check": "code",
+   "evidence": [
     "tools/gen-loop.test.mjs",
     "tools/gen-loop-scan.test.mjs",
     "tools/gen-loop-live.test.mjs"
@@ -25843,12 +25812,9 @@
    "applies": [
     "process"
    ],
-   "check": "review",
-   "reasonKey": "open",
-   "reason": [
-    "no code check fails on a breach yet (ledger map: missing). ",
-    "Pass marks to 90 in cd-rubric, quality-bar, ",
-    "judge-standards; test."
+   "check": "code",
+   "evidence": [
+    "tools/contra-pool.test.mjs"
    ],
    "kinds": "all"
   },
@@ -26087,13 +26053,9 @@
     "arabic",
     "flow"
    ],
-   "check": "review",
-   "reasonKey": "open",
-   "reason": [
-    "no code check fails on a breach yet (ledger map: partial). ",
-    "profile study model bake-off, access probe, scenario bank"
-   ],
-   "also": [
+   "check": "code",
+   "evidence": [
+    "tools/debt-w1.test.mjs",
     "tools/social-briefing.test.mjs",
     "tools/briefing-gate.test.mjs"
    ],
@@ -26119,12 +26081,11 @@
    "applies": [
     "process"
    ],
-   "check": "review",
-   "reasonKey": "open",
-   "reason": [
-    "no code check fails on a breach yet (ledger map: missing). ",
-    "move scheduling out of the campaign service; ads on all ",
-    "platforms"
+   "check": "code",
+   "evidence": [
+    "tools/socpack-4un.test.mjs",
+    "tools/landed-scheduling-bundles.test.mjs",
+    "packages/contract/tests/marketing-product-platforms.test.ts"
    ],
    "kinds": "all"
   },
@@ -26632,14 +26593,10 @@
    "applies": [
     "process"
    ],
-   "check": "review",
-   "reasonKey": "open",
-   "reason": [
-    "no code check fails on a breach yet (ledger map: partial). ",
-    "Arabic trade name on invoices; contact env set on the host"
-   ],
-   "also": [
-    "tools/ledger-map.test.mjs"
+   "check": "code",
+   "evidence": [
+    "tools/debt-w1.test.mjs",
+    "apps/web/tests/invoice-issuer.test.ts"
    ],
    "kinds": "all"
   },
@@ -26703,14 +26660,9 @@
    "applies": [
     "flow"
    ],
-   "check": "review",
-   "reasonKey": "open",
-   "reason": [
-    "no code check fails on a breach yet (ledger map: partial). ",
-    "pool.mjs report per service with a shape test"
-   ],
-   "also": [
-    "tools/ledger-map.test.mjs"
+   "check": "code",
+   "evidence": [
+    "tools/pool-report.test.mjs"
    ],
    "kinds": "all"
   },
