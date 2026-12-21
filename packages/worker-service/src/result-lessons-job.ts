@@ -13,7 +13,7 @@ import type { MarketingLesson } from "@payroll/contract";
 import {
   marketingLessonBlock, marketingLessonMatch, marketingMayDecide,
   marketingMemoryLessonStore, marketingResultLessons, marketingRuleRefusal,
-  RESULT_SCOPES, type MarketingLessonStore, type ResultLessonRun,
+  MARKETING_RESULT_SCOPES, type MarketingLessonStore, type ResultLessonRun,
 } from "@payroll/marketing/marketing";
 import { lastFigures } from "../../../tools/lib/client-bar.mjs";
 import { postsOf } from "../../../tools/lib/result-posts.mjs";
@@ -25,7 +25,7 @@ import type { ServiceRecords } from "./records";
 export const LESSONS = "lesson";
 export const RETIRE_DUE = "lesson-retire-due";
 export const CANDIDATES = "lesson-candidates";
-export type Service = keyof typeof RESULT_SCOPES;
+export type Service = keyof typeof MARKETING_RESULT_SCOPES;
 
 /** A client's lessons, loaded from the service's records. */
 export async function lessonStoreOf(r: ServiceRecords, client: string):
@@ -48,7 +48,7 @@ async function keep(r: ServiceRecords, client: string,
  * the reviewer's list is the same by construction of the scope. */
 export function lessonsBlock(s: MarketingLessonStore, client: string):
 string {
-  const parts = Object.values(RESULT_SCOPES).map((sc) => {
+  const parts = Object.values(MARKETING_RESULT_SCOPES).map((sc) => {
     const maker = marketingLessonMatch(s.list(client), [], sc.roles[0],
       sc.artifact);
     const judge = marketingLessonMatch(s.list(client), [], sc.roles[1],
@@ -93,7 +93,8 @@ export async function resultLessonsStep(e: JobEnv, client: string,
     channels.includes(p.channel));
   const s = await lessonStoreOf(e.records, client);
   const run = marketingResultLessons(s, { client, period, at, posts,
-    sector: await sectorOf(e, client), scope: RESULT_SCOPES[service] });
+    sector: await sectorOf(e, client),
+    scope: MARKETING_RESULT_SCOPES[service] });
   await keep(e.records, client, s);
   for (const d of run.retire) {
     await e.records.put(RETIRE_DUE, `${client}/${d.id}`, { ...d, at });

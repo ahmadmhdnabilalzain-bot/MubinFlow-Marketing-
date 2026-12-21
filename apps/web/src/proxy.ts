@@ -5,6 +5,9 @@ import { LOCALE_COOKIE } from "./i18n/config";
 import { cookiePath } from "./lib/base-path";
 import { switchedOff } from "./server/flags";
 import { langOf, withLocaleCookie } from "./lib/lang-param";
+import { maintenanceReply } from "./lib/maintenance";
+import { correlationOf }
+  from "@payroll/marketing-worker-service/error-log";
 
 const HOST = /^(\*\.)?[a-z0-9]([a-z0-9.-]*[a-z0-9])?$/;
 
@@ -44,22 +47,32 @@ export function policy(nonce: string, dev: boolean,
   ].join("; ");
 }
 
+/** A short answer made here, never reaching a page: it still carries
+ * the policy that forbids every frame, script and outside file. */
+const plain = (status: number, body: string, id: string) =>
+  new NextResponse(body, { status, headers: {
+    "Content-Security-Policy": "default-src 'none'; frame-ancestors 'none'",
+    "Cache-Control": "private, no-store", "x-request-id": id } });
+
 export function proxy(req: NextRequest) {
-  if (switchedOff(req.nextUrl.pathname)) {
-    return new NextResponse("Not found", { status: 404 });
-  }
+  const id = correlationOf(req.headers.get("x-request-id"));
+  const down = maintenanceReply(req.nextUrl.pathname);
+  if (down) { down.headers.set("x-request-id", id); return down; }
+  if (switchedOff(req.nextUrl.pathname)) return plain(404, "Not found", id);
   const nonce = btoa(crypto.randomUUID());
   const csp = policy(nonce, process.env.NODE_ENV !== "production",
     /^\/client\/job\/[^/]+\/?$/.test(req.nextUrl.pathname),
     stagingHosts());
   const headers = new Headers(req.headers);
   headers.set("x-nonce", nonce);
+  headers.set("x-request-id", id);
   const lang = langOf(req.nextUrl);
   if (lang) headers.set("cookie",
     withLocaleCookie(req.headers.get("cookie"), lang));
   headers.set("Content-Security-Policy", csp);
   const res = NextResponse.next({ request: { headers } });
   res.headers.set("Content-Security-Policy", csp);
+  res.headers.set("x-request-id", id);
   if (lang) res.cookies.set(LOCALE_COOKIE, lang, { path: cookiePath(),
     sameSite: "lax", maxAge: 60 * 60 * 24 * 365 });
   return res;

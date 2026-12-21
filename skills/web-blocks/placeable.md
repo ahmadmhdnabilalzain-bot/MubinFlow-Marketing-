@@ -248,11 +248,6 @@ on:boolean=false, relay:string="/mf-presence", max:integer=8, lang:en="en" wrap
 the main content; props.on must be true and a relay must answer at props.relay
 on the site's own host (none is placed for you); only rings, no names. Budget:
 3.0 KB gzip. RTL: yes.
-- loader-intro: An intro wait with real byte progress, a six second cap, a skip
-button and nothing on a repeat visit. props: lang:en|ar="en",
-capMs:integer=6000, arabicDigits:boolean=false a strip at the foot counting the
-bytes of the order's files; the mount holds the page's lead words, nothing else.
-Budget: 4.0 KB gzip. RTL: yes.
 - mark-3d: Extrudes the client's own flat SVG mark into a 3D model, holes kept,
 and shows it turning on a light rig. props: <4 props in
 skills/web-blocks/enums.md#mark-3d> FALLBACK: the client's mark as <img src="an
@@ -364,6 +359,9 @@ skills/web-blocks/enums.md#shader-waves>. Budget: 31.0 KB gzip. RTL: yes.
 - shatter-shards: A model that bursts into shards as the page scrolls. props:
 glbUrl:string="/models/shards.glb", shards:integer=24, mode:pin|pass="pin".
 Budget: 9.0 KB gzip. RTL: yes.
+- site-form: Makes the enquiry <form> inside it work: the runtime adds its
+submission id, open time and consent time. No script on the page. props:
+lang:en|ar="en". Budget: 0.5 KB gzip. RTL: yes.
 - site-utils: A small page utility on the mount: a reading progress bar, a
 header that hides on scroll down, a share button, squircle corners, single-key
 shortcuts or one calm exit prompt of the mount's words, shown once after cookie

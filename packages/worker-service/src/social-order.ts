@@ -8,7 +8,7 @@ import {
 } from "./social-order-ctx";
 import { carry, makeFirstSet, releaseHeld } from "./social-order-make";
 import {
-  makeApproved, takeScriptAct, watchScripts,
+  makeApproved, takeScriptAct, watchScripts, watchVideos,
 } from "./social-script";
 import { freeChange, hoursSince, reminderDue, silenceApproves }
   from "./social-order-rules";
@@ -155,6 +155,7 @@ async function one(c: Ctx) {
   // video is made from its approved script, never before (4xa)
   await watchScripts(c);
   await makeApproved(c, carry);
+  await watchVideos(c);
   await showMonth(c);
   await reviseDue(c);
   await watchSilence(c);

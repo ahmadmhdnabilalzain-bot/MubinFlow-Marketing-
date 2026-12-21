@@ -237,7 +237,6 @@ length or a version from the numbers.
 
 When a voice changes between clips or parts, open `media-generation`
 (`voice.md`) before the plan changes the script.
-
 Role files: [UAE angle](uae.md) (the UAE's effect on a plan),
 [Tools](tools.md) (driving a tool), [Sources](sources.md).
 

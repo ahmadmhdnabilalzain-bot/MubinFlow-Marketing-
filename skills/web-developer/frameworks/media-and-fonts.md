@@ -114,17 +114,19 @@ agent environment), 2026-12-06.
 
 - Arabic font files are larger than Latin ones because of shaping
   tables and many glyph forms. The font budget is the one in the
-  [performance budget](performance-budget.md): 60 KB on a landing
-  page and 100 KB on a store page, for the whole Arabic and Latin pair
-  at two weights, as WOFF2. Measure the real files against it.
+  [performance budget](performance-budget.md): 150 KB of WOFF2 in
+  total on any page, for the whole Arabic and Latin pair, two
+  families and up to three weights. Measure the real files.
 - Candidates on Google Fonts include Cairo (Arabic with Latin, variable
   axes), Noto Naskh Arabic, Tajawal and IBM Plex Sans Arabic. [S42]
   Their file sizes were not confirmed; download and measure. For a
   verse with full vowel marks, test Amiri, Scheherazade New and Noto
   Naskh Arabic first [unverified]; see the
   [RTL playbook](../playbooks/bilingual-rtl-pages.md).
-- Limit to two weights: regular (400) and bold (600 or 700). Every
-  extra weight spends budget you do not have.
+- Two families and up to three weights: regular (400), medium (500)
+  and bold (600 or 700). Every extra weight spends the 150 KB cap.
+- Self-host Inter and IBM Plex Sans Arabic. SF Pro and SF Arabic are
+  reached only through the system stack, never shipped as files.
 - Self-host the font files (fewer origins) with long `Cache-Control`
   on hashed filenames: `public, max-age=31536000, immutable`; HTML
   gets `no-cache`. [S40] Self-hosting alone is not faster; pair it

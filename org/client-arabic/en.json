@@ -1336,11 +1336,6 @@
     "briefToApproveBody": "Read it and confirm, and we will begin.",
     "roundDoneTitle": "Your round of changes is done",
     "roundDoneBody": "See what changed and tell us if it is right.",
-    "siteDeliveredTitle": "Your website is ready to download",
-    "siteDeliveredBody": [
-      "It comes as a zip with simple steps to put it ",
-      "online."
-    ],
     "siteLiveTitle": "Your website is live",
     "siteLiveBody": "It is now public. Take a look.",
     "reminderTitle": "A small reminder",
@@ -1445,6 +1440,16 @@
     "source": [
       "Every figure here is what Google Search Console reported. ",
       "Nothing is estimated."
+    ]
+  },
+  "app-pages": {
+    "problemTitle": "This page did not load",
+    "problemBody": [
+      "Nothing is lost. Try again soon, or tell your manager."
+    ],
+    "maintenanceBody": [
+      "The service will be back in a few minutes. Your work ",
+      "is safe."
     ]
   }
 }

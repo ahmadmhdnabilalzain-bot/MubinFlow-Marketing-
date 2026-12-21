@@ -10,7 +10,13 @@ const read = (p) => fs.readFileSync(p, 'utf8');
 const Z = await import('../packages/connect-zernio/src/rules.ts');
 const IN = { platform: 'instagram', profileId: 'p1',
   redirectUrl: 'https://app.example.test/done' };
-const scopes = (r) => new URL(r.url).searchParams.get('scopes');
+// the v2 connect call (POST /v2/connections, e30ccb067) carries its
+// scopes and welcome flag in the JSON body, not in the address
+const bodyOf = (r) => JSON.parse(r.body);
+const scopes = (r) => {
+  const b = bodyOf(r).scopes;
+  return Array.isArray(b) ? b.join(',') : null;
+};
 
 // ---- 4gn / 4go: Zernio first, posting rights only ----------------------
 test('4go: the Zernio connect asks for posting rights only by default',
@@ -42,8 +48,8 @@ test('4gn: every connect call carries scopes, bar the platforms that '
 });
 
 test('4go: the client sees the agency welcome screen by default', () => {
-  const q = new URL(Z.connectRequest('k', IN).url).searchParams;
-  assert.equal(q.get('welcome'), 'true');
+  const q = bodyOf(Z.connectRequest('k', IN));
+  assert.equal(q.welcome, true);
   assert.throws(() => Z.connectRequest('k',
     { ...IN, handoff: true, welcome: false }), /handoff/);
 });
@@ -78,7 +84,11 @@ test('4go: the Zernio package sends only to the agreed API address', () => {
   assert.equal(Z.ZERNIO_API, 'https://api.zernio.com/v2');
   const src = read('packages/connect-zernio/src/client.ts')
     + read('packages/connect-zernio/src/rules.ts');
-  const hosts = [...src.matchAll(/https?:\/\/[^\s"'`/]+/g)].map((m) => m[0]);
+  // the code only: a link in a comment is not an address it sends to
+  const code = src.split('\n').filter((l) => !/^\s*(\/\/|\*|\/\*)/
+    .test(l)).join('\n');
+  const hosts = [...code.matchAll(/https?:\/\/[^\s"'`/]+/g)]
+    .map((m) => m[0]);
   assert.deepEqual([...new Set(hosts)], ['https://api.zernio.com']);
 });
 

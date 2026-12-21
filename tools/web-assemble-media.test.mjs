@@ -60,7 +60,16 @@ test('the media blocks all have an adapter and a one-line registry row',
       assert.ok(cat.has(id), id);
       assert.ok(ADAPTERS[id], `${id} has no adapter`);
     }
-    assert.match(summaryOf(), /explode-product: .*glbUrl:string/);
+    // a long prop list is in the block's section of enums.md (4vb)
+    const sum = summaryOf();
+    const line = sum.slice(sum.indexOf('explode-product:'));
+    const doc = fs.readFileSync('skills/web-blocks/enums.md', 'utf8');
+    const sec = doc.split('\n## ').find((x) => x.startsWith(
+      'explode-product\n')) ?? '';
+    assert.ok(/glbUrl:string/.test(line.split('\n')[0])
+      || (/props: <\d+ props in skills\/web-blocks\/enums\.md#explode-p/
+        .test(line) && /glbUrl:string/.test(sec)),
+    'glbUrl is written where the maker reads it');
     assert.ok(ADAPTERS['ar-viewer']);
   });
 
@@ -176,7 +185,8 @@ test('an order with no model refuses the blocks that need one', async () => {
 
 test('no web-b block is held out of a page now; the three that '
   + 'need a build step are placed through it', async () => {
-  assert.deepEqual(UNPLACEABLE, {});
+  // only the loader is held (the owner's rule: no preloader on a site)
+  assert.deepEqual(Object.keys(UNPLACEABLE), ['loader-intro']);
   const o = await dirWith();
   const say = (id) => refuse(o, id, {});
   assert.match(await say('msdf-text'), /must hold the same text/);

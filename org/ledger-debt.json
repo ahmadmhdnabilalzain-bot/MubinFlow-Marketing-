@@ -1242,20 +1242,6 @@
   "added": "2026-12-21"
  },
  {
-  "id": "4xm",
-  "grade": "partial",
-  "unit": "w-instant-build",
-  "plan": [
-   "Step times in minutes, no days outside social;",
-   "live build progress bar in the client app."
-  ],
-  "files": [
-   "docs/briefs/w-instant-build.md"
-  ],
-  "due": "2026-12-22",
-  "added": "2026-12-21"
- },
- {
   "id": "4xn",
   "grade": "partial",
   "unit": "w-web200",
@@ -1295,6 +1281,76 @@
    "docs/verification/web200-pool.md"
   ],
   "due": "2026-12-23",
+  "added": "2026-12-21"
+ },
+ {
+  "id": "4xq",
+  "grade": "partial",
+  "unit": "W-WEB-FIX",
+  "plan": [
+   "contrast, 44 px, font and no-loader checks in the site QA gate",
+   "pool text changed to match"
+  ],
+  "files": [
+   "tools/lib/site-qa.mjs"
+  ],
+  "due": "2026-12-23",
+  "added": "2026-12-21"
+ },
+ {
+  "id": "4xr",
+  "grade": "partial",
+  "unit": "W-OWN-SITE-3",
+  "plan": [
+   "whole-offer check refuses a one-product concept",
+   "family-feature check on the message"
+  ],
+  "files": [
+   "tools/lib/visual-flow-council.mjs"
+  ],
+  "due": "2026-12-22",
+  "added": "2026-12-21"
+ },
+ {
+  "id": "4xs",
+  "grade": "partial",
+  "unit": "W-OWN-SITE-3",
+  "plan": [
+   "brief-coverage check in the concept door for every service",
+   "statements set emphasis only; tests fail first"
+  ],
+  "files": [
+   "tools/lib/visual-flow-council.mjs"
+  ],
+  "due": "2026-12-22",
+  "added": "2026-12-21"
+ },
+ {
+  "id": "4xt",
+  "grade": "partial",
+  "unit": "W-OWN-SITE-3",
+  "plan": [
+   "sector-leader study filed before concepts; each concept names its pattern",
+   "fresh-eyes first-screen check names sector and offer, else refused"
+  ],
+  "files": [
+   "tools/lib/visual-flow-council.mjs"
+  ],
+  "due": "2026-12-22",
+  "added": "2026-12-21"
+ },
+ {
+  "id": "4xu",
+  "grade": "partial",
+  "unit": "W-OWN-SITE-3",
+  "plan": [
+   "preview step refused for a judgeBy owner order until the owner picks",
+   "owner pick recorded through owner-answer"
+  ],
+  "files": [
+   "tools/lib/visual-flow-council.mjs"
+  ],
+  "due": "2026-12-22",
   "added": "2026-12-21"
  }
 ]

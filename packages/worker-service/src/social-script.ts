@@ -6,6 +6,7 @@
 // the writer's own checks before it is approved, and no unchecked
 // client text reaches a prompt. A video is made only from its approved
 // script, never before. Statics and carousels have no script step.
+import { plainProblems } from "./client-messages";
 import { runSlot } from "./jobs";
 import { formOf, gulfDay, gulfInstant, HOUR } from "./social-calendar";
 import {
@@ -15,7 +16,7 @@ import { socialLine } from "./social-order-lines";
 import type {
   ClientAct, PieceState, SocialPiece,
 } from "./social-order-types";
-import { MAKE_HOURS } from "./social-window";
+import { ALERT_HOURS, MAKE_HOURS } from "./social-window";
 import { addWorkingDays } from "./social-work-days";
 
 /** The client's window on a script, in UAE working days. */
@@ -111,10 +112,19 @@ export async function takeScriptAct(c: Ctx, a: ClientAct) {
       await tell(c, `${p.id}/script-approved`, "stage",
         socialLine("script-approved", slots(p)));
     } else {
-      s.returned = r.reasons;
-      await tell(c, `${p.id}/script-returned/${a.id}`, "stage",
-        socialLine("script-returned", { ...slots(p),
-          why: r.reasons.join("; ") }));
+      // the checks' own words may name a rule or a tool: only plain
+      // words reach the client, in the record and in the message
+      const generic = "it did not pass our checks on wording and on "
+        + "the plan";
+      s.returned = [...new Set(r.reasons.map((x) =>
+        plainProblems(x).length > 0 ? generic : x))];
+      const say = (why: string) => tell(c,
+        `${p.id}/script-returned/${a.id}`, "stage",
+        socialLine("script-returned", { ...slots(p), why }));
+      await say(s.returned.join("; ")).catch(() => {
+        s.returned = [generic];
+        return say(generic);
+      });
     }
   }
   await save(c);
@@ -133,6 +143,27 @@ export async function watchScripts(c: Ctx) {
   if (left.length > 0) await tell(c, "scripts/closed", "stage",
     socialLine("scripts-closed", { count: left.length }));
   await save(c);
+}
+
+/** The owner is alerted once, by the same path as for statics (the
+ * senior queue), when a video whose script was approved is still not
+ * made 18 hours after the approval. */
+export async function watchVideos(c: Ctx) {
+  for (const p of c.rec.pieces) {
+    const s = p.scripting;
+    if (!s || s.status !== "approved" || s.alerted || p.check === "passed"
+      || !s.approvedAt || (Date.parse(c.at) - Date.parse(s.approvedAt))
+        / HOUR < ALERT_HOURS) continue;
+    s.alerted = c.at;
+    await c.e.records.put("senior-queue",
+      `${c.client}/${c.order}/${p.id}/video-late`, { client: c.client,
+        order: c.order, piece: p.id, seat: "account-manager",
+        kind: "video-late", status: "open", at: c.at,
+        reasons: [`the video ${p.id} is not made ${ALERT_HOURS} hours `
+          + `after its script was approved (${s.approvedAt})`],
+        by: { kind: "system", id: "social-order" } });
+    await save(c);
+  }
 }
 
 type Made = (c: Ctx, p: PieceState) => Promise<void>;

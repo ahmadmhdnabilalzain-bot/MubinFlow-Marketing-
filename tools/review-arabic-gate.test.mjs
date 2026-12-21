@@ -51,6 +51,7 @@ const { isCodeGroup, TS_SOURCES } = await import(
 function storeCopy() {
   const d = copyOf();
   fs.copyFileSync(path.join(REAL, 'ar.json'), path.join(d, 'ar.json'));
+  fs.copyFileSync(path.join(REAL, 'held.json'), path.join(d, 'held.json'));
   fs.cpSync(path.join(REAL, 'groups'), path.join(d, 'groups'),
     { recursive: true });
   return d;

@@ -10,6 +10,7 @@ import { reframeRefusal } from './reframe.mjs';
 import { beatsRefusal } from './beat-cuts.mjs';
 import { RATIOS, captionsRefusal } from './captions-spec.mjs';
 import { craftRefusal, craftText } from './craft-lines.mjs';
+import { pickFile } from './social-motion-files.mjs';
 import fs from 'node:fs';
 import path from 'node:path';
 import { createHash } from 'node:crypto';
@@ -44,9 +45,11 @@ export const STEPS_TEXT = [
   + 'a second component after the first, joined by ripple, liquid, '
   + 'slices, iris or checker (no text on screen through the join).',
   '- lottie: { make: loader | tick | word, text, lang }: a light '
-  + 'animation written from code and laid over the plate.',
+  + 'animation written from code and laid over the plate; or { file: '
+  + '<id> }: a Lottie the client attached to the order, played as it is.',
   '- rive: { file: birb, inputs: { dance: true } }: a Rive character '
-  + 'file played over the plate; inputs by name.',
+  + 'file played over the plate; inputs by name; `file` may be the id '
+  + 'of a Rive file the client attached to the order.',
   '- alpha: true or "prores": also deliver the motion alone on a clear '
   + 'background to lay over the client\'s own footage: true gives WebM '
   + 'with alpha, "prores" gives a ProRes 4444 MOV for an editor.',
@@ -107,7 +110,7 @@ async function kindReasons(def, label, kind, props) {
 }
 
 /** The reasons a step asked for cannot be made; [] when it can. */
-export async function stepsRefusal(motion) {
+export async function stepsRefusal(motion, files) {
   const reg = await import(pkg('studio/src/registry.ts'));
   const out = [];
   const bad = (m) => out.push(m);
@@ -121,8 +124,11 @@ export async function stepsRefusal(motion) {
     'finish look', f.kind, f.props) : ['finish is { kind, props }']));
   const t = motion.then;
   if (t) out.push(...await thenReasons(reg, t));
-  if (motion.lottie && !LOTTIES.includes(motion.lottie.make)) {
-    bad(`lottie.make is one of ${LOTTIES.join(', ')}`);
+  if (motion.lottie) out.push(...lottieReasons(motion.lottie, files));
+  const pr = motion.props;
+  if (motion.component === 'scene-3d' && pr?.subject === 'file') {
+    const g = pickFile(files, pr.file, 'glb', 'scene-3d.file');
+    if (g.why) bad(g.why);
   }
   if (motion.dialogue && typeof motion.dialogue.line !== 'string') {
     bad('dialogue is { line, scene }: the line is the words spoken');
@@ -143,9 +149,24 @@ export async function stepsRefusal(motion) {
   }
   const rv = motion.rive;
   if (rv && !RIVE_FILES[rv.file]) {
-    bad(`rive.file is one of ${Object.keys(RIVE_FILES).join(', ')}`);
+    const g = files?.[rv.file] ? pickFile(files, rv.file, 'rive',
+      'rive.file') : { why: `rive.file is one of ${Object.keys(RIVE_FILES)
+      .join(', ')}${files ? ', or a Rive file of the order' : ''}` };
+    if (g.why) bad(g.why);
   }
   return out;
+}
+
+function lottieReasons(lt, files) {
+  const both = lt.file !== undefined && lt.make !== undefined;
+  if (both) return ['lottie is { make } or { file }, not both'];
+  if (lt.file !== undefined) {
+    const g = pickFile(files, lt.file, 'lottie', 'lottie.file');
+    return g.why ? [g.why] : [];
+  }
+  return LOTTIES.includes(lt.make) ? []
+    : [`lottie.make is one of ${LOTTIES.join(', ')}, or lottie.file is `
+      + 'a Lottie the client attached'];
 }
 
 async function thenReasons(reg, t) {
@@ -193,15 +214,19 @@ const seqDir = (key) => path.join(studioDir, 'assets', 'plates',
 const place = { x: 0.5, y: 0.5, width: 0.5 };
 
 /** Writes a light Lottie from code and plays it to alpha frames. */
-export async function lottieFrames(spec) {
+export async function lottieFrames(spec, files) {
   const lk = await import(pkg('lottie-kit/src/index.ts'));
   const { renderLottie } = await import(pkg('studio/src/lottie/index.ts'));
-  const file = lk.loader && spec.make === 'loader' ? lk.loader()
-    : spec.make === 'tick' ? lk.successTick() : await wordLottie(lk, spec);
-  const dir = seqDir(`lottie-${JSON.stringify(spec)}`);
+  const own = spec.file !== undefined ? files?.[spec.file] : undefined;
+  if (spec.file !== undefined && !own) throw new Error('lottie.file '
+    + `"${spec.file}" is not a file of this order`);
+  const dir = seqDir(`lottie-${JSON.stringify(spec)}-${own?.sha256 ?? ''}`);
   fs.mkdirSync(dir, { recursive: true });
   const json = path.join(dir, 'anim.json');
-  lk.writeLottie(json, file);
+  if (own) fs.copyFileSync(own.path, json);
+  else lk.writeLottie(json, lk.loader && spec.make === 'loader'
+    ? lk.loader() : spec.make === 'tick' ? lk.successTick()
+      : await wordLottie(lk, spec));
   const frames = path.join(dir, 'frames');
   const r = await renderLottie({ file: json, outDir: frames, width: 540 });
   return { source: r.source('lottie'), place: { ...place, ...(spec.at
@@ -228,10 +253,13 @@ async function wordLottie(lk, spec) {
 }
 
 /** Plays a Rive file to alpha frames (inputs by name). */
-export async function riveFrames(spec) {
+export async function riveFrames(spec, files) {
   const { renderRive } = await import(pkg('studio/src/rive/index.ts'));
-  const dir = seqDir(`rive-${JSON.stringify(spec)}`);
-  const r = await renderRive({ file: path.join(repoDir,
+  const own = RIVE_FILES[spec.file] ? undefined : files?.[spec.file];
+  if (!RIVE_FILES[spec.file] && !own) throw new Error('rive.file '
+    + `"${spec.file}" is neither a sample nor a file of this order`);
+  const dir = seqDir(`rive-${JSON.stringify(spec)}-${own?.sha256 ?? ''}`);
+  const r = await renderRive({ file: own ? own.path : path.join(repoDir,
     RIVE_FILES[spec.file]), outDir: dir, width: 384, height: 384,
   frames: 60, fps: 30, prefix: 'f',
   ...(spec.stateMachine ? { stateMachine: spec.stateMachine } : {}),
@@ -247,10 +275,10 @@ export async function riveFrames(spec) {
 
 /** The overlays a motion asks for, made; `cleanup` removes their
  * frames. */
-export async function makeOverlays(motion) {
+export async function makeOverlays(motion, files) {
   const made = [];
-  if (motion.lottie) made.push(await lottieFrames(motion.lottie));
-  if (motion.rive) made.push(await riveFrames(motion.rive));
+  if (motion.lottie) made.push(await lottieFrames(motion.lottie, files));
+  if (motion.rive) made.push(await riveFrames(motion.rive, files));
   return { overlays: made, cleanup: () => made.forEach((m) =>
     fs.rmSync(m.dir, { recursive: true, force: true })) };
 }

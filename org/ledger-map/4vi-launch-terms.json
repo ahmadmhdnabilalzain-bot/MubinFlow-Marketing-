@@ -519,20 +519,25 @@
  {
   "id": "4xm",
   "class": "rule",
-  "grade": "partial",
+  "grade": "enforced",
   "evidence": [
-   "tools/rules-4up.test.mjs"
+   "packages/worker-service/tests/no-days-promised.test.ts"
   ],
-  "why": "no-days test and live progress land with W-INSTANT-BUILD"
+  "why": "no days or dates outside social; step minutes"
  },
  {
   "id": "4xn",
   "class": "rule",
-  "grade": "partial",
+  "grade": "enforced",
   "evidence": [
-   "tools/rules-4up.test.mjs"
+   "tools/web-fix-site.test.mjs: headers: both files",
+   "tools/web-fix-site.test.mjs: icons: a favicon set",
+   "tools/web-fix-site.test.mjs: pictures: AVIF and WebP",
+   "tools/web-fix-site.test.mjs: motion: a canvas gets a pause",
+   "tools/web-fix-site-form.test.mjs",
+   "tools/web-rebuild.test.mjs"
   ],
-  "why": "200-point audit first, then build units and a site check"
+  "why": "site QA gate: headers, icons, pictures, pause"
  },
  {
   "id": "4xo",
@@ -548,8 +553,59 @@
   "class": "rule",
   "grade": "partial",
   "evidence": [
-   "tools/rules-4up.test.mjs"
+   "tools/rules-4up.test.mjs",
+   "tools/web-fix-site.test.mjs: motion: a canvas gets a pause",
+   "tools/web-rebuild.test.mjs"
   ],
-  "why": "visuals win over checklist points; W-WEB200 grades it"
+  "why": "visuals win: motion made controllable, never removed"
+ },
+ {
+  "id": "4xq",
+  "class": "rule",
+  "grade": "enforced",
+  "evidence": [
+   "tools/web-fix-site.test.mjs: contrast: body 4.5:1",
+   "tools/web-fix-site.test.mjs: no loader: the rule",
+   "tools/web-fix-site.test.mjs: fonts: Inter and IBM Plex",
+   "tools/site-qa.test.mjs: the pure readers",
+   "tools/web-b-adapters.test.mjs: an order that places the loader"
+  ],
+  "why": "gate: contrast, 44 px targets, no preloader, fonts"
+ },
+ {
+  "id": "4xr",
+  "class": "rule",
+  "grade": "partial",
+  "evidence": [
+   "tools/lib/visual-flow-council.mjs"
+  ],
+  "why": "whole-offer check in the concept door (W-OWN-SITE-3)"
+ },
+ {
+  "id": "4xs",
+  "class": "rule",
+  "grade": "partial",
+  "evidence": [
+   "tools/lib/visual-flow-council.mjs"
+  ],
+  "why": "brief-coverage check for every concept, all services (W-OWN-SITE-3)"
+ },
+ {
+  "id": "4xt",
+  "class": "rule",
+  "grade": "partial",
+  "evidence": [
+   "tools/lib/visual-flow-council.mjs"
+  ],
+  "why": "sector study and fresh-eyes check (W-OWN-SITE-3)"
+ },
+ {
+  "id": "4xu",
+  "class": "rule",
+  "grade": "partial",
+  "evidence": [
+   "tools/lib/visual-flow-council.mjs"
+  ],
+  "why": "written concepts first; no preview until owner picks"
  }
 ]

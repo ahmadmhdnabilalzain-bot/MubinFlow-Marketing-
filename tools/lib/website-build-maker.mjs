@@ -29,6 +29,8 @@ import { applyPageBasics, applyTechnicalLayer }
   from './site-layer-apply.mjs';
 import { specFromPage } from './site-layer-spec.mjs';
 import { makeTouchIcon } from './touch-icon.mjs';
+import { hardenSite } from './site-harden.mjs';
+import { siteFileFaults } from './site-qa-files.mjs';
 import { labOf } from './build-lab.mjs';
 import { assemble, assembledFaults, fileNotes }
   from './web-assemble.mjs';
@@ -277,8 +279,14 @@ export function buildMaker(deps = {}) {
         heroAlt: `${name} hero picture` } : {}) });
     const layer = made.spec ? applyTechnicalLayer(out, made.spec) : null;
     if (!made.spec) applyPageBasics(out);
+    // W-WEB-FIX-SITE: fonts, icons, pictures, repairs, headers
+    // (deps.harden: false or a stand-in, for a test that has no browser)
+    const harden = deps.harden === false ? null : deps.harden
+      ?? hardenSite;
+    if (harden) await harden(out, { name, origin: made.spec?.origin });
     // the QA gate reads the final site: after the technical layer
-    const last = await qa(file);
+    const last = [...await qa(file), ...(harden === hardenSite
+      ? siteFileFaults(out) : [])];
     if (last.length > 0) {
       fs.rmSync(file, { force: true });
       return { ok: false, code: 'failed', message: 'website-build: the '

@@ -2,20 +2,28 @@
 // right. The page folder is served on this machine and opened in
 // headless Chromium at 390 and 1440 px, as a visitor would. Faults:
 // an uncaught or console error; a same-site request that fails or
-// answers 4xx/5xx; a control that is under 24 by 24 px, covered, a dead
-// link or throws when clicked; a form with no action and no handler
-// the order supplies (d.handlers); Tab missing a control, out of
-// reading order, or with no visible focus; and a small accessibility
-// read (alt text, names, unique ids, lang). Free: no model is called.
+// answers 4xx/5xx; a control that is under 44 by 44 px, within 8 px of
+// another, covered, a dead link or throws when clicked; a form with no
+// action and no handler the order supplies (d.handlers); Tab missing a
+// control, out of reading order, or with no visible focus; a small
+// accessibility read (alt text, names, unique ids, lang); text that
+// fails its contrast; a loading screen; moving canvas content with no
+// pause control or that ignores reduced motion; and pictures that are
+// not the right kind or load at the wrong time (site-qa-more.mjs).
+// Free: no model is called.
 import fs from 'node:fs';
 import { createRequire } from 'node:module';
 import path from 'node:path';
 import { CONTROLS, a11yRead, clickAll, focusProbe, readControls,
   readForms, readTraits } from './site-qa-dom.mjs';
 import { serve } from './site-qa-serve.mjs';
+import { readLoader, readPictures, readText } from './site-qa-read.mjs';
+import { contrastFaults, gapFaults, loaderFaults, motionFaults,
+  pictureFaults } from './site-qa-more.mjs';
+import { motionRead } from './site-qa-motion.mjs';
 
 export const QA_WIDTHS = [390, 1440];
-export const MIN_TARGET = 24;
+export const MIN_TARGET = 44;
 const CHROMIUM = '/opt/pw-browsers/chromium-1243/chrome-linux64/chrome';
 
 /** Faults of the controls read: size, covering and dead links. */
@@ -33,7 +41,7 @@ export function controlFaults(controls) {
     if (!c.frag) out.push(`dead link: ${c.what} points at ${c.href}, `
       + 'which is not on the page');
   }
-  return out;
+  return [...out, ...gapFaults(controls)];
 }
 
 /** Faults of the forms: each needs an action or a supplied handler. */
@@ -123,7 +131,10 @@ async function checkWidth(browser, base, file, width, d, hrefs) {
   try {
     const page = await ctx.newPage();
     const out = watch(page, base, ownIcons(fs.readFileSync(file, 'utf8')));
-    await page.goto(`${base}/${path.basename(file)}`);
+    await page.goto(`${base}/${path.basename(file)}`,
+      { waitUntil: 'domcontentloaded' });
+    const early = await page.evaluate(readLoader);
+    await page.waitForLoadState('load');
     await page.evaluate(() => document.getAnimations().forEach((a) => {
       try { a.finish(); } catch { /* an endless animation stays */ } }));
     await page.waitForTimeout(150);
@@ -135,20 +146,32 @@ async function checkWidth(browser, base, file, width, d, hrefs) {
       ...await linkFaults(ctx, base, controls, hrefs),
       ...await tabFaults(page, controls),
       ...(await page.evaluate(a11yRead)).map((x) => `accessibility: ${x}`)];
+    const more = [...loaderFaults([...new Set([...early,
+      ...await page.evaluate(readLoader)])]),
+    ...contrastFaults(await page.evaluate(readText)),
+    ...pictureFaults(await page.evaluate(readPictures))];
     await page.evaluate(clickAll);
     await page.waitForTimeout(100);
-    return [...out, ...rest].map((f) => `${width} px: ${f}`);
+    const m = await motionRead(browser, base, file, width);
+    more.push(...motionFaults(m.normal),
+      ...(m.reduced ? motionFaults(m.reduced) : []));
+    return [...out, ...rest, ...more].map((f) => `${width} px: ${f}`);
   } finally { await ctx.close(); }
+}
+
+/** Headless Chromium for the gate and the build's own measuring. */
+export function launchQa() {
+  const { chromium } = createRequire(import.meta.url)('playwright');
+  const exe = process.env.MARKETING_SITE_CHROMIUM
+    || (fs.existsSync(CHROMIUM) ? CHROMIUM : undefined);
+  return chromium.launch({ ...(exe ? { executablePath: exe } : {}),
+    args: ['--no-sandbox'] });
 }
 
 /** The faults of one page file; [] when the page works. */
 export async function siteQaFaults(file, d = {}) {
-  const { chromium } = createRequire(import.meta.url)('playwright');
-  const exe = process.env.MARKETING_SITE_CHROMIUM
-    || (fs.existsSync(CHROMIUM) ? CHROMIUM : undefined);
   const site = await serve(path.dirname(path.resolve(file)));
-  const browser = await chromium.launch({ ...(exe ? { executablePath: exe }
-    : {}), args: ['--no-sandbox'] });
+  const browser = await launchQa();
   const faults = [];
   const hrefs = new Map();
   try {

@@ -155,7 +155,7 @@ export function socialBookPorts(h: ProdHost, base?: Wiring,
         ...(at && order.state === "paid" ? { paidAt: at } : {}),
         ...(day?.day ?? form?.firstDay ? { firstDay: day?.day
           ?? form!.firstDay! } : {}),
-        ...(mix ? { perMonth: mix } : {}),
+        ...(mix ? { perPeriod: mix } : {}),
         business: hand?.business ?? (acct.ok ? acct.record.business
           : c) };
     } };

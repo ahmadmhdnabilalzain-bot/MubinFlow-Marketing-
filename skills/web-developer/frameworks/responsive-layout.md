@@ -26,8 +26,8 @@ failure modes.
 4. **Use container queries for components.** A card or a form block
    that lives in a sidebar and a main column responds to its own
    container, set with `container-type: inline-size`. [S206]
-5. **Design touch, not hover.** Targets at least 24 by 24 CSS px at AA,
-   44 px for the main action; 8 px between neighbours [S10][judgment].
+5. **Design touch, not hover.** Targets 44 by 44 CSS px at least,
+   8 px between neighbours; the AA floor is 24 by 24 [S10][judgment].
    Nothing essential waits behind hover.
 6. **Plan the thumb zone.** Primary action in the lower half of a
    phone screen, as a fixed bar only if it never covers the form or

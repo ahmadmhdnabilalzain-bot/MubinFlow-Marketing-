@@ -33,7 +33,9 @@ export const materialSchema = z.object({
 }).strict();
 
 /** Licences a supplied model may carry (the ones asset-pipe records). */
-export const GLB_LICENCES = ["CC0-1.0", "MIT"] as const;
+/** "client-supplied" is a model the client gave us with their order
+ * (org/asset-rights.json clientSupplied); its holder is the client. */
+export const GLB_LICENCES = ["CC0-1.0", "MIT", "client-supplied"] as const;
 const licenceWords = "a supplied model needs its licence stated as one of "
   + GLB_LICENCES.join(", ") + "; no other licence is accepted";
 

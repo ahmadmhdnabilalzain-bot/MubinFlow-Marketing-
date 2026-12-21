@@ -3,18 +3,10 @@
 // here deploys anything.
 import { spawn } from "node:child_process";
 import { readFileSync } from "node:fs";
-import { buildHost } from "./build";
+import { fileURLToPath } from "node:url";
 import { parseConfig } from "./config";
-import { migrateAll } from "./migrate";
-import { startHealth } from "./serve";
-import { serveWorker } from "./worker";
-import { serveRunner } from "./runner";
-import { wiringOf } from "./runner-wiring";
-import { machinesOf, orderStarter } from "./order-machines";
-import { connectPg } from "@payroll/marketing-host-pg";
-
-import { startupCheck } from "../../../tools/lib/rerank-client.mjs";
-import { denseStartupCheck } from "../../../tools/lib/hybrid.mjs";
+// The rest of the host is loaded only by the commands that run it, so
+// `migrate` stays small enough for a 512 MB machine (W-STAGING).
 
 const [cmd, file] = process.argv.slice(2);
 const path = file ?? process.env.MARKETING_HOST_CONFIG;
@@ -28,13 +20,23 @@ if (!parsed.ok) { console.error(`configuration: ${parsed.message}`);
   process.exit(2); }
 const config = parsed.config;
 // say once, at start, whether the knowledge reranker is on (W-RETRIEVAL)
-if (cmd !== "migrate") { await startupCheck(); denseStartupCheck(); }
+if (cmd !== "migrate") {
+  const { startupCheck } = await import(
+    "../../../tools/lib/rerank-client.mjs");
+  const { denseStartupCheck } = await import(
+    "../../../tools/lib/hybrid.mjs");
+  // the index is at the repository root, not where pnpm runs us
+  const root = fileURLToPath(new URL("../../../", import.meta.url));
+  await startupCheck(); denseStartupCheck({ root });
+}
 const stop = new AbortController();
 for (const sig of ["SIGINT", "SIGTERM"] as const) {
   process.on(sig, () => stop.abort());
 }
 
 if (cmd === "migrate") {
+  const { migrateAll } = await import("./migrate");
+  const { connectPg } = await import("@payroll/marketing-host-pg");
   const url = process.env[config.database.urlEnv];
   if (!url) { console.error(`${config.database.urlEnv} is not set`);
     process.exit(2); }
@@ -45,6 +47,12 @@ if (cmd === "migrate") {
   process.exit(0);
 }
 
+const { buildHost } = await import("./build");
+const { startHealth } = await import("./serve");
+const { serveWorker } = await import("./worker");
+const { serveRunner } = await import("./runner");
+const { wiringOf } = await import("./runner-wiring");
+const { machinesOf, orderStarter } = await import("./order-machines");
 const built = await buildHost(config, { migrate: false });
 if (!built.ok) { console.error(built.message); process.exit(1); }
 const host = built.host;

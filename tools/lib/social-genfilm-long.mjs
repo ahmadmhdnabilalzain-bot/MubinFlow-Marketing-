@@ -9,6 +9,7 @@
 // is made, counted with what the order has spent against its cap, and a
 // film that would pass the cap is refused in words. Nothing here calls
 // fal; the media-gen code is loaded on demand under tsx (as the ports).
+import { isRestyle, restyleFaults } from './social-genfilm-restyle.mjs';
 import { LIMITS, MUSIC_MICROS, RATE, filmRefusal, fitSeconds, planShots,
   priceOf }
   from './social-genfilm-plan.mjs';
@@ -184,7 +185,8 @@ export async function jobWaves(film, parallel = 4) {
 
 /** Why a film ask cannot be made, in words, before any call: the ask's
  * own refusals (a `script` is cut first). Free. */
-export async function filmFaults(film) {
+export async function filmFaults(film, files) {
+  if (isRestyle(film)) return restyleFaults(film, files);
   return (await expandFilm(film)).faults;
 }
 

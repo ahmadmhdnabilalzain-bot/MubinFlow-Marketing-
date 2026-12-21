@@ -12,10 +12,11 @@ import { marketingKeyedId } from "./common";
 import { marketingMayDecide, marketingMayPropose } from "./lesson-match";
 import type { MarketingLessonStore } from "./lesson-store";
 import {
-  resultRuleRefusal, resultTraitRefusal, type ResultForbidden,
+  marketingResultRuleRefusal, marketingResultTraitRefusal, type ResultForbidden,
 } from "./result-lessons-guards";
 import {
-  resultTraitKey, resultTraitReadings, type ResultPost, type TraitReading,
+  marketingResultTraitKey, marketingResultTraitReadings, type ResultPost,
+  type TraitReading,
 } from "./result-lessons-trait";
 
 /** Where a service's lessons apply: its artifact, and its maker and
@@ -23,7 +24,7 @@ import {
 export type ResultScope = { artifact: MarketingLesson["artifacts"][number];
   roles: MarketingLesson["roles"] };
 /** The scope of each service whose month report teaches (4wl). */
-export const RESULT_SCOPES = {
+export const MARKETING_RESULT_SCOPES = {
   social: { artifact: "content-calendar", roles: ["social-media-manager",
     "creative-director"] },
   ads: { artifact: "campaign-build", roles: ["ppc-specialist",
@@ -44,7 +45,7 @@ const seasonWords = (s: string) => s.replace(/-/g, " ");
 
 /** The fixed rule of a trait: the kind of trait and the channel, never
  * the client's words or figures. */
-export function resultRule(r: TraitReading): string {
+export function marketingResultRule(r: TraitReading): string {
   const what = (PHRASE[r.dimension] ?? ((v) => v))(r.value);
   const when = r.season ? ` in the ${seasonWords(r.season)} period only`
     : "";
@@ -53,14 +54,14 @@ export function resultRule(r: TraitReading): string {
 }
 
 /** The evidence line: the trait's identity and the figures, parseable. */
-export const resultEvidence = (r: TraitReading, sector: string) =>
+export const marketingResultEvidence = (r: TraitReading, sector: string) =>
   `${TAG} ch=${r.channel} trait=${r.dimension}:${r.value} dir=${
     r.direction} n=${r.posts} imp=${r.impressions} lift=${r.lift} sector=${
     sector.replace(/\s+/g, "-").toLowerCase()} season=${r.season ?? "none"}`
   .slice(0, 160);
 
 /** What a lesson's evidence line says; null when it is not a result's. */
-export function parseResultEvidence(e: string): { channel: string;
+export function marketingParseResultEvidence(e: string): { channel: string;
   trait: string; direction: string; posts: number; impressions: number;
   lift: number; sector: string; season: string | null } | null {
   if (!e.startsWith(`${TAG} `)) return null;
@@ -74,15 +75,19 @@ export function parseResultEvidence(e: string): { channel: string;
 }
 
 const keyOfLesson = (l: MarketingLesson) => {
-  const e = parseResultEvidence(l.evidence);
+  const e = marketingParseResultEvidence(l.evidence);
   return e ? `${e.channel}|${e.trait}|${e.direction}|${e.season ?? "none"}`
     : null;
 };
 
+// a rate with four places, written out (no money here)
+const fixed4 = (x: number) => x.toLocaleString("en", {
+  minimumFractionDigits: 4, maximumFractionDigits: 4, useGrouping: false });
+
 const quote = (r: TraitReading, metric: string) => `${r.dimension}:${
   r.value} on ${r.channel}: ${r.posts} posts, ${r.impressions} impressions, `
-  + `median ${metric} ${r.median.toFixed(4)} against the client's own `
-  + `${r.own.toFixed(4)} (lift ${r.lift})${r.season ? `; ${r.season} `
+  + `median ${metric} ${fixed4(r.median)} against the client's own `
+  + `${fixed4(r.own)} (lift ${r.lift})${r.season ? `; ${r.season} `
     + "period" : ""}`;
 
 export type ResultLessonInput = { client: string; sector: string;
@@ -100,7 +105,7 @@ export type ResultLessonRun = { proposed: MarketingLesson[];
 const name = (r: TraitReading) => `${r.channel} ${r.dimension}:${r.value}`;
 
 function holds(l: MarketingLesson, now: Map<string, TraitReading>) {
-  const e = parseResultEvidence(l.evidence);
+  const e = marketingParseResultEvidence(l.evidence);
   const k = keyOfLesson(l);
   if (!e || !k) return true;
   const r = now.get(k);
@@ -109,7 +114,7 @@ function holds(l: MarketingLesson, now: Map<string, TraitReading>) {
 }
 
 function why(l: MarketingLesson, all: readonly TraitReading[]): string {
-  const e = parseResultEvidence(l.evidence)!;
+  const e = marketingParseResultEvidence(l.evidence)!;
   const [dim, val] = e.trait.split(":");
   const r = all.find((x) => x.channel === e.channel && x.dimension === dim
     && x.value === val);
@@ -123,19 +128,24 @@ function why(l: MarketingLesson, all: readonly TraitReading[]): string {
 export function marketingResultLessons(store: MarketingLessonStore,
   i: ResultLessonInput): ResultLessonRun {
   const metric = i.metric ?? "ctr";
-  const all = resultTraitReadings(i.posts, i.lowerBetter ?? false);
+  const all = marketingResultTraitReadings(i.posts, i.lowerBetter ?? false);
   const now = new Map(all.filter((r) => r.direction !== "neutral")
-    .map((r) => [resultTraitKey(r), r]));
+    .map((r) => [marketingResultTraitKey(r), r]));
   const own = store.list(i.client);
+  const sc = i.scope ?? MARKETING_RESULT_SCOPES.social;
+  // only this service's lessons, on channels read this period: a month
+  // with no results, or another service's step, judges nothing
+  const read = new Set(i.posts.map((p) => p.channel));
   const mine = own.filter((l) => l.status !== "retired"
-    && keyOfLesson(l) !== null);
+    && keyOfLesson(l) !== null && l.artifacts.includes(sc.artifact)
+    && read.has(marketingParseResultEvidence(l.evidence)!.channel));
   const out: ResultLessonRun = { proposed: [], refreshed: [], refused: [],
     thin: [], retire: [] };
   for (const r of all.filter((x) => x.direction !== "neutral")) {
     if (r.thin) { out.thin.push({ trait: name(r), why: r.thin }); continue; }
-    const k = resultTraitKey(r);
+    const k = marketingResultTraitKey(r);
     const have = mine.find((l) => keyOfLesson(l) === k);
-    const bad = resultTraitRefusal(r, i.rules);
+    const bad = marketingResultTraitRefusal(r, i.rules);
     if (bad) { out.refused.push({ trait: name(r), why: bad }); continue; }
     if (have) { refresh(store, have, r, i, metric, out); continue; }
     file(store, r, i, metric, own, out);
@@ -149,18 +159,18 @@ export function marketingResultLessons(store: MarketingLessonStore,
 function file(store: MarketingLessonStore, r: TraitReading,
   i: ResultLessonInput, metric: string, own: readonly MarketingLesson[],
   out: ResultLessonRun): void {
-  const sc = i.scope ?? RESULT_SCOPES.social;
-  const rule = resultRule(r);
-  const evidence = resultEvidence(r, i.sector);
+  const sc = i.scope ?? MARKETING_RESULT_SCOPES.social;
+  const rule = marketingResultRule(r);
+  const evidence = marketingResultEvidence(r, i.sector);
   const lesson: MarketingLesson = { id: marketingKeyedId("lesson",
-    i.client, "retro", `${resultTraitKey(r)}@${i.period}`, rule),
+    i.client, "retro", `${marketingResultTraitKey(r)}@${i.period}`, rule),
   client: i.client, scope: "client", roles: [...sc.roles],
   artifacts: [sc.artifact],
   trigger: "retro", ground: "brief", rule, evidence, quotes: [quote(r,
     metric)], status: "proposed", proposedBy: PROPOSER, createdAt: i.at,
   hits: 0, repeats: 0, held: 0 };
   const bad = marketingMayPropose(PROPOSER, lesson)
-    ?? resultRuleRefusal(rule, i.client, own, lesson);
+    ?? marketingResultRuleRefusal(rule, i.client, own, lesson);
   if (bad) { out.refused.push({ trait: name(r), why: bad }); return; }
   const w = store.put(lesson);
   if (w.ok) out.proposed.push(w.lesson);
@@ -170,7 +180,8 @@ function refresh(store: MarketingLessonStore, have: MarketingLesson,
   r: TraitReading, i: ResultLessonInput, metric: string,
   out: ResultLessonRun): void {
   if (have.status !== "proposed") return;
-  const w = store.replace({ ...have, evidence: resultEvidence(r, i.sector),
+  const w = store.replace({ ...have,
+    evidence: marketingResultEvidence(r, i.sector),
     quotes: [...(have.quotes ?? []), quote(r, metric)].slice(-10) });
   if (w.ok) out.refreshed.push(w.lesson);
 }

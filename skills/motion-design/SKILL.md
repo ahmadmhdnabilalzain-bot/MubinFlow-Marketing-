@@ -168,8 +168,8 @@ Craft, once an idea is chosen:
 - [End cards](end-cards.md): read to design the last card.
 - [Transitions](transitions.md): read when joining scenes;
   [timings](transition-timings.md) for eight joins by job.
-- [Templates and systems](templates-and-systems.md): read for
-  tokens and reusable motion.
+- [Templates and systems](templates-and-systems.md): read for tokens
+  and reusable motion.
 - [Shot recipes](recipes.md): read to pick a worked recipe by job.
 - Recipes by job: [hook and product](recipes-hook-product.md),
   [proof, list, offer](recipes-proof-list-offer.md),
@@ -178,11 +178,10 @@ Craft, once an idea is chosen:
   line; [plates by model](craft-plates-by-model.md),
   [grid and timing](craft-grid-and-timing.md),
   [faults and fixes](craft-faults-and-fixes.md).
-- [Code or generation](code-or-generation.md): read when a shot
-  could be drawn in code or generated.
+- [Code or generation](code-or-generation.md): read when a shot could
+  be drawn in code or generated.
 - [Reduced motion and Lottie weight](reduced-motion-and-lottie-weight.md):
-  read when motion ships on a page or app; the single rule other
-  packs point to.
+  read when motion ships on a page or app; the one rule other packs use.
 
 Compositing and three dimensions:
 - [Compositing basics](compositing-basics.md): read for alpha,

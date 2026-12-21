@@ -237,7 +237,7 @@ takes. A value outside a list is refused.
 - perspective:integer=1200
 - perforation:number=0.25
 - seed:integer=7
-- flap:string="#e4e7eb"
+- flap:string="#e6e6e6"
 
 ## particle-form
 
@@ -318,18 +318,6 @@ takes. A value outside a list is refused.
 - steps:number=48
 - maxDpr:number=1.5
 - transparent:boolean=false
-
-## shader-aurora
-
-- shader:curtain-aurora | veil-aurora | dome-aurora |
-  barcode-curtain="curtain-aurora"
-- speed:number=1
-- scale:number=1
-- intensity:number=1
-- maxDpr:number=1.5
-- pointer:off|follow|hold="off"
-- colour1:string="#3a2f6b"
-- colour2:string="#d9822b"
 
 ## shader-extra
 

@@ -1,3 +1,5 @@
+import { marketingClientLine, marketingClientLineHeld }
+  from "@payroll/contract";
 import { afterAll, beforeAll, describe, expect, it } from "vitest";
 import { marketingMemoryChannel, marketingSendQueued }
   from "@payroll/marketing/marketing";
@@ -62,7 +64,12 @@ describe("the scheduler's channel tells the devices", () => {
       .map((s) => s.payload.kind);
     expect(kinds).toEqual(reasons.map((r) => r[1]));
     const ar = x.port.sent.find((s) => s.to.endsWith("/2"))!.payload;
-    expect(ar.title).toMatch(/[\u0600-\u06FF]/);
+    // the title is Arabic, unless its line is held in English until its
+    // Arabic passes the gate (4wa): then both languages read the English
+    const held = marketingClientLineHeld("notices.siteDeliveredTitle");
+    if (held) expect(ar.title).toBe(marketingClientLine(
+      "notices.siteDeliveredTitle").en);
+    else expect(ar.title).toMatch(/[\u0600-\u06FF]/);
     expect(x.port.sent.some((s) => s.to.endsWith("/3"))).toBe(false);
     // a second run hands nothing on and tells nothing twice
     const n = x.port.sent.length;

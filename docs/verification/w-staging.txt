@@ -1,0 +1,19 @@
+W-STAGING live run, 2026-12-21 (worker report, lead re-checked tests)
+
+Free Render staging (private; no domain): web app live, health 200
+in 0.27 s. All 8 migration files applied to a real Postgres on first
+start (host 001-005, queue 001, own 101-102).
+
+Measured: cold build about 19 min (embeddings about 10 min), warm
+about 14 min. Web app alone 193 MB at start, 365 MB steady. Whole
+host (app + runner + web) peaked at 537 MB: over the free 512 MB.
+Smoke: /sign-in 200, /support 200, /sign-up 200 (23 s first hit),
+/start 307, / 308.
+
+Fixed in code: base image with Python 3.13; curl, ffmpeg in the
+image; next build in the image; start.sh runs migrate then app;
+cli.ts imports per command (migrate no longer runs out of heap);
+embedding-index check reads the repo root.
+
+Lead re-run: host-prod vitest 75 files, 372 passed, 2 skipped; tsc
+clean.

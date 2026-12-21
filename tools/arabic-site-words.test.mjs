@@ -47,7 +47,7 @@ test('4me: both languages hold the same keys, with the same slots', () => {
 
 async function lines(gated) {
   const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'site-words-'));
-  for (const f of ['lines.ts', 'ar.json', 'en.json']) {
+  for (const f of ['lines.ts', 'ar.json', 'en.json', 'held.json']) {
     fs.copyFileSync(path.join(STORE, f), path.join(dir, f));
   }
   fs.writeFileSync(path.join(dir, 'gated.json'), JSON.stringify({ gated }));

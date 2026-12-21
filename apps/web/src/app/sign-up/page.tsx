@@ -11,6 +11,7 @@ import { signupWorld } from "../../server/signup";
 import { checkCode, finish, sendCode } from "./actions";
 import { pageTitle } from "../../lib/page-title";
 import { signUpLanding } from "../../lib/start-route";
+import { Honeypot } from "../../components/signup/honeypot";
 
 export const generateMetadata = pageTitle("signUp");
 type Q = Record<string, string | undefined>;
@@ -45,6 +46,7 @@ export default async function SignUp({ searchParams }:
     {q.error ? <Problem code={q.error} /> : null}
     {step === "email" ? <Card>
       <form action={sendCode} className="flex flex-col gap-4">
+        <Honeypot />
         {keepNext}
         <Field id="email" label={t("email.field")} type="email" required
           autoComplete="email" dir="ltr" />
@@ -56,6 +58,7 @@ export default async function SignUp({ searchParams }:
           {a("goSignIn")}</Link></p></Card> : null}
     {step === "code" ? <Card>
       <form action={checkCode} className="flex flex-col gap-4">
+        <Honeypot />
         {keepNext}
         <input type="hidden" name="proof" value={q.proof} />
         <Field id="code" label={t("code.field")} inputMode="numeric"
@@ -71,6 +74,7 @@ export default async function SignUp({ searchParams }:
           {a("otherEmail")}</Link></p></Card> : null}
     {step === "business" ? <Card>
       <form action={finish} className="flex flex-col gap-4">
+        <Honeypot />
         {keepNext}
         <input type="hidden" name="email" value={q.email} />
         <input type="hidden" name="proof" value={q.proof} />

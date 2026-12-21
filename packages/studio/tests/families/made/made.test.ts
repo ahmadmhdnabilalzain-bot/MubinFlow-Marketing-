@@ -81,6 +81,14 @@ describe('scene-3d', () => {
     expect(refusals('scene-3d', { subject: 'bottle', flight: 'spline',
       source: 'layer' }, layer)).toEqual([]);
   });
+  it('takes the client\'s own model as subject file, by its id', () => {
+    expect(refusals('scene-3d', { subject: 'file', file: 'my-bottle',
+      source: 'layer' }, layer)).toEqual([]);
+    expect(refusals('scene-3d', { subject: 'file', source: 'layer' },
+      layer).join(' ')).toMatch(/subject "file" needs the id/);
+    expect(refusals('scene-3d', { subject: 'bottle', file: 'x',
+      source: 'layer' }, layer).join(' ')).toMatch(/only subject "file"/);
+  });
   it('plays its sequence', () => {
     const n = scene3d.render(props(scene3d, { subject: 'bottle' }),
       ctxAt(10));

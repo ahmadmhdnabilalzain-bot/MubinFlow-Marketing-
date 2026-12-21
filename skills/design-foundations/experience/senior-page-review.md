@@ -21,9 +21,9 @@ Record each as pass or fail with the evidence (screenshot or value).
 
 - Sizes all on the pack scale (12 to 72 px list) [S63][S56]; 4 to 6
   sizes on the page.
-- Body at least 16 px on a phone [S65]; measure 45 to 90 characters
+- Body at least 16 px on a phone [S65]; measure 60 to 75 characters
   [S34]; leading 1.4 to 1.6, Arabic 1.7 to 1.9 [S35].
-- At most 2 families and 4 weights; the fonts' licences are recorded
+- At most 2 families and 3 weights, 150 KB WOFF2; licences are recorded
   ([licences](../fonts/licences-in-practice.md)).
 - Heading levels in order (one h1); no skipped levels.
 - Figures tabular where aligned [S25].

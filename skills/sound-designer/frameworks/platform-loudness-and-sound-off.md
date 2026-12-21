@@ -100,6 +100,17 @@ figure here is the product's own and is labelled so. [judgment]
   is not louder; the phone copy holds. If no viewer, write "not
   heard", never "passed".
 
+## Choosing
+
+- Reel, story, short or feed video: take LUD1 (-14 LUFS, -1 dBTP); the
+  delivery profile holds it.
+- An audio spot: take LUD2; a broadcast or cinema spot: hold it for the
+  buyer's delivery sheet (LUD3), never a made-up UAE rule.
+- One film for several placements: mix for the quietest and most
+  dynamic one and derive the rest (LUD4).
+- A piece that will start muted: check it with the sound off first
+  (LUD11 to LUD14), then set the level.
+
 ## Failure modes
 
 - The file is -9 LUFS "to stand out": turned down on playback, with

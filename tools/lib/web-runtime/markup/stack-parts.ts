@@ -22,28 +22,11 @@ export function clipOf(src: string): Promise<HTMLVideoElement> {
 
 export type Scene = { source: SourceSpec; dispose: () => void };
 
-/** The scene a layer names, drawn on its own canvas that the stack
- * reads each frame. env-scene is three.js; sdf-solid is one shader. */
+/** The scene a layer names; the code for it is in the page only when
+ * a layer asks for one (stack-scenes.ts, added by the build). */
 export async function sceneOf(l: any, width: number, height: number,
   still: boolean): Promise<Scene> {
-  const canvas = document.createElement("canvas");
-  canvas.width = width; canvas.height = height;
-  if (l.scene === "env-scene") {
-    const T = await import("three");
-    const { envRenderer } = await import("@src/env-scenes/src/render");
-    const r = envRenderer(T as any, canvas, l.family ?? "sky", {
-      time: "noon", form: still ? "still" : "desktop" });
-    r.resize(width, height, 1);
-    return { dispose: () => r.dispose(), source: { kind: "canvas", canvas,
-      paint: (t) => r.frame(t, 0) } };
-  }
-  const { solidRenderer } = await import("@src/sdf-solids/src/render");
-  const gl = canvas.getContext("webgl2", { premultipliedAlpha: false,
-    preserveDrawingBuffer: true });
-  if (!gl) throw new Error("WebGL2 is not available for the scene layer");
-  const r = solidRenderer(gl);
-  const set = { shape: l.shape ?? "gem", material: l.material ?? "glass" };
-  r.draw(0, set);
-  return { dispose: () => r.dispose(), source: { kind: "canvas", canvas,
-    paint: (t) => r.draw(t, set) } };
+  const f = (globalThis as any).__mfScenes;
+  if (!f) throw new Error("this page carries no scene layers");
+  return f(l, width, height, still);
 }

@@ -1,0 +1,20 @@
+{
+  "unit": "W-CONCAT-SURVEY",
+  "branch": "claude/w-concat-survey",
+  "sha": "c189851b",
+  "date": "2026-12-21",
+  "ledger": [
+    "4vy"
+  ],
+  "checks": [
+    {
+      "cmd": "targeted tests, tsc, check-lines, ingest-check",
+      "output": "org/acceptance/runs/batch-1215-tests.txt"
+    }
+  ],
+  "live": "docs/verification/concat-gap.txt",
+  "visual": false,
+  "review": "lead 2026-12-21: read, re-ran checks, merged",
+  "gaps": [],
+  "status": "done"
+}

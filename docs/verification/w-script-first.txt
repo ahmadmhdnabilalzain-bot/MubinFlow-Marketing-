@@ -116,3 +116,28 @@ first publishing day: 2026-12-28 (5 UAE working days after payment)
   [scripts/open] Your month plan is ready. It shows every post with its day, time, hook, caption and hashtags. 16 video scripts wait for you: approve or edit each one by Wednesday 23 Dec at 12:00. A script with no answer by then is approved as written. No video is made before its script is approved.
   posting days used: 28; first 2026-12-28, last 2027-01-24
 
+
+=== ROUND 2: the same flow through the REAL seams (socialSeams) ===
+Command: PROOF=1 node --import tsx tools/lib/social-script-seams-cases.mjs
+Real writer gates, vetting, picture step, generated-film path and the
+real job; recorded stand-ins for the model, the pictures and the film
+doors. Package 1 (16 pieces). makeSet is replaced by a trap.
+
+payment verified Mon 21 Dec 12:00 (Asia/Dubai)
+plan made: 16 pieces, 8 video scripts, film calls so far 0, makeSet calls 0
+first script:
+Length: 7 seconds
+Shot 1 (4 seconds): She greets the camera at the counter
+Voice: Fresh from the oven at seven, come by.
+On-screen text: none
+Shot 2 (3 seconds): A tray of loaves slides onto the counter
+Voice: none
+On-screen text: none
+client answers Mon 21 Dec 15:00: p2 approved, p7 edited (voice now: Warm bread, ready at seven.), p3 edit returned: it did not pass our checks on wording and on the plan
+before the window closes (Wed 23 Dec 11:54): videos made 2, scripts open 6
+review screen Wed 23 Dec 13:00: every piece waiting true, shown together true, videos made 8 of 8, makeSet calls 0
+  [p2/script-approved] Your script for 18 Jan 2027 on Facebook is approved. The video is being made now.
+  [p3/script-returned/1797850800000-0003] Your edit to the script for 11 Jan 2027 on TikTok did not pass our checks, so it was not used: it did not pass our checks on wording and on the plan. The script stays as it was. You can edit it again or approve it.
+  [p7/script-approved] Your script for 29 Dec 2026 on Facebook is approved. The video is being made now.
+  [scripts/closed] The time for your video scripts has closed. 6 scripts with no answer were approved as written, and those videos are now being made.
+  [scripts/open] Your month plan is ready. It shows every post with its day, time, hook, caption and hashtags. 8 video scripts wait for you: approve or edit each one by Wednesday 23 Dec at 12:00. A script with no answer by then is approved as written. No video is made before its script is approved.

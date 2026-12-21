@@ -11,7 +11,8 @@ import {
   ownerSign, ownerView, readBackCurrent,
 } from './lib/owner-sign.mjs';
 
-const REAL = new URL('../jobs/mubinflow-ae-site/', import.meta.url)
+const REAL = new URL('../jobs/fixtures/site-order-awaiting-brief/',
+  import.meta.url)
   .pathname;
 
 function copyOrder() {

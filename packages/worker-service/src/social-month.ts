@@ -29,7 +29,7 @@ export const monthLink = (c: Ctx) => `/client/month/${c.order}`;
 export async function startMaking(c: Ctx, f: SocialFacts) {
   if (c.rec.making) return;
   const paidAt = f.paidAt ?? c.at;
-  const mix = mixOf(f.count, f.perMonth);
+  const mix = mixOf(f.count, f.perPeriod);
   c.rec.making = queueMonth(paidAt, f.count);
   const d = settleFirstDay(f.firstDay, paidAt);
   c.rec.firstDay = d.day;

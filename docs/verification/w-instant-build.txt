@@ -1,0 +1,155 @@
+# W-INSTANT-BUILD live proof (LEDGER 4xm, 4kg), 2026-12-21
+# Real order job (ordersOf) on recorded stand-ins: no paid call, nothing sent.
+# Run: npx tsx scripts/w-instant-build-proof.ts (from packages/worker-service)
+
+
+-- before the first tick (stand-in time 09:00 UTC) --
+BAR paid 0/6 left=64min 0% slower=false
+RAN [{"job":"website-order:o1","slot":"payment","state":"waiting-client"}]
+
+-- tick 1 (stand-in time 09:00 UTC) --
+MSG order/o1/payment
+    EN: Your turn: please pay in full, so the design work can start. We carry on at once when you reply, and expect to finish in about 21 minutes.
+    AR: Your turn: please pay in full, so the design work can start. We carry on at once when you reply, and expect to finish in about 21 minutes.
+BAR paid 0/6 left=64min 0% slower=false
+
+>> client pays
+  step done: council-record             BAR designing 1/6 left=64min 0% slower=false
+  step done: website-concept            BAR designing 1/6 left=64min 0% slower=false
+  step done: concept-preview            BAR designing 1/6 left=64min 0% slower=false
+  step done: website-concept-pictures   BAR designing 1/6 left=64min 0% slower=false
+RAN [{"job":"website-order:o1","slot":"o1:council-record","state":"done"},{"job":"website-order:o1","slot":"o1:website-concept","state":"done"},{"job":"website-order:o1","slot":"o1:concept-preview","state":"done"},{"job":"website-order:o1","slot":"o1:website-concept-pictures","state":"done"},{"job":"website-order:o1","slot":"pick","state":"waiting-client"}]
+
+-- client pays (stand-in time 09:24 UTC) --
+MSG order/o1/concept-preview
+    EN: We are now working on the concept previews. We expect it in about 9 minutes.
+    AR: We are now working on the concept previews. We expect it in about 9 minutes.
+MSG order/o1/council-record
+    EN: We are now working on the design direction. We expect it in about 21 minutes.
+    AR: We are now working on the design direction. We expect it in about 21 minutes.
+MSG order/o1/pick
+    EN: Your turn: please choose the website concept you like best. We carry on at once when you reply, and expect to finish in about 38 minutes.
+    AR: Your turn: please choose the website concept you like best. We carry on at once when you reply, and expect to finish in about 38 minutes.
+MSG order/o1/website-concept
+    EN: We are now working on your website concepts. We expect it in about 17 minutes.
+    AR: We are now working on your website concepts. We expect it in about 17 minutes.
+MSG order/o1/website-concept-pictures
+    EN: We are now working on the concept pictures. We expect it in about 6 minutes.
+    AR: We are now working on the concept pictures. We expect it in about 6 minutes.
+BAR designing 1/6 left=64min 0% slower=false
+
+>> client picks a concept
+  step done: website-visuals            BAR designing 1/6 left=64min 0% slower=false
+  step done: website-design             BAR building 2/6 left=20min 69% slower=false
+  step done: website-motion             BAR building 2/6 left=20min 69% slower=false
+  step done: website-build              BAR ready 4/6 left=0min 100% slower=false
+RAN [{"job":"website-order:o1","slot":"o1:website-visuals","state":"done"},{"job":"website-order:o1","slot":"o1:website-design","state":"done"},{"job":"website-order:o1","slot":"o1:website-motion","state":"done"},{"job":"website-order:o1","slot":"o1:website-build","state":"done"},{"job":"website-order:o1","slot":"approve","state":"waiting-client"}]
+
+-- client picks a concept (stand-in time 11:00 UTC) --
+MSG order/o1/approve
+    EN: Your turn: please check the site and give your final approval. We carry on at once when you reply, and expect to finish in a few minutes.
+    AR: Your turn: please check the site and give your final approval. We carry on at once when you reply, and expect to finish in a few minutes.
+MSG order/o1/website-build
+    EN: We are now working on your website. We expect it in about 15 minutes.
+    AR: We are now working on your website. We expect it in about 15 minutes.
+MSG order/o1/website-design
+    EN: We are now working on your site design. We expect it in about 30 minutes.
+    AR: We are now working on your site design. We expect it in about 30 minutes.
+MSG order/o1/website-motion
+    EN: We are now working on the movement on your site. We expect it in about 20 minutes.
+    AR: We are now working on the movement on your site. We expect it in about 20 minutes.
+MSG order/o1/website-visuals
+    EN: We are now working on your site visuals. We expect it in about 38 minutes.
+    AR: We are now working on your site visuals. We expect it in about 38 minutes.
+BAR ready 4/6 left=0min 100% slower=false
+
+>> client approves the site
+RAN []
+
+-- client approves the site (stand-in time 11:02 UTC) --
+MSG order/o1/done
+    EN: Your website is complete. Thank you for working with us.
+    AR: اكتمل موقعك. شكرًا لتعاونك معنا.
+BAR ready 4/6 left=0min 100% slower=false
+
+TABLE after the run {"floor-guidelines":3,"council-record":4,"website-concept":8,"concept-preview":3,"website-concept-pictures":6,"website-visuals":8,"website-design":10,"website-motion":5,"website-build":15,"naming":5,"routes":8,"routes-more":8,"adjust":5,"revise":5,"kit":10,"delivery":2}
+LEAD ALERTS (triage records)
+  demo/o1/website-build/slow: {"seat":"operations-manager","client":"demo","job":"order:o1","slot":"website-build","at":"2026-12-21T09:26:00.000Z","alternative":"none","error":"slow: website-build took 70 minutes, 15 expected","expectedMinutes":15}
+CLIENT SAW A FAILURE LINE: false
+
+=== ROUND 2 (order job's own step clock feeds the bar; client's turn shows no time) ===
+# Same script, rerun after round 2: BAR lines now read orderClockOf (step + began) through the app's clockOf
+
+-- before the first tick (stand-in time 09:00 UTC) --
+BAR paid 0/6 left=64min 0% slower=false
+RAN [{"job":"website-order:o1","slot":"payment","state":"waiting-client"}]
+
+-- tick 1 (stand-in time 09:00 UTC) --
+MSG order/o1/payment
+    EN: Your turn: please pay in full, so the design work can start. We carry on at once when you reply, and expect to finish in about 21 minutes.
+    AR: Your turn: please pay in full, so the design work can start. We carry on at once when you reply, and expect to finish in about 21 minutes.
+BAR paid 0/6 YOUR TURN (no time shown) 0% slower=false
+
+>> client pays
+  step done: council-record             BAR designing 1/6 left=60min 6% slower=false
+  step done: website-concept            BAR designing 1/6 left=51min 20% slower=false
+  step done: concept-preview            BAR designing 1/6 left=49min 23% slower=false
+  step done: website-concept-pictures   BAR designing 1/6 left=43min 33% slower=false
+RAN [{"job":"website-order:o1","slot":"o1:council-record","state":"done"},{"job":"website-order:o1","slot":"o1:website-concept","state":"done"},{"job":"website-order:o1","slot":"o1:concept-preview","state":"done"},{"job":"website-order:o1","slot":"o1:website-concept-pictures","state":"done"},{"job":"website-order:o1","slot":"pick","state":"waiting-client"}]
+
+-- client pays (stand-in time 09:24 UTC) --
+MSG order/o1/concept-preview
+    EN: We are now working on the concept previews. We expect it in about 9 minutes.
+    AR: We are now working on the concept previews. We expect it in about 9 minutes.
+MSG order/o1/council-record
+    EN: We are now working on the design direction. We expect it in about 21 minutes.
+    AR: We are now working on the design direction. We expect it in about 21 minutes.
+MSG order/o1/pick
+    EN: Your turn: please choose the website concept you like best. We carry on at once when you reply, and expect to finish in about 38 minutes.
+    AR: Your turn: please choose the website concept you like best. We carry on at once when you reply, and expect to finish in about 38 minutes.
+MSG order/o1/website-concept
+    EN: We are now working on your website concepts. We expect it in about 17 minutes.
+    AR: We are now working on your website concepts. We expect it in about 17 minutes.
+MSG order/o1/website-concept-pictures
+    EN: We are now working on the concept pictures. We expect it in about 6 minutes.
+    AR: We are now working on the concept pictures. We expect it in about 6 minutes.
+BAR designing 1/6 YOUR TURN (no time shown) 33% slower=false
+
+>> client picks a concept
+  step done: website-visuals            BAR building 2/6 left=35min 45% slower=false
+  step done: website-design             BAR building 2/6 left=24min 63% slower=false
+  step done: website-motion             BAR building 2/6 left=20min 69% slower=false
+  step done: website-build              BAR ready 4/6 left=0min 100% slower=false
+RAN [{"job":"website-order:o1","slot":"o1:website-visuals","state":"done"},{"job":"website-order:o1","slot":"o1:website-design","state":"done"},{"job":"website-order:o1","slot":"o1:website-motion","state":"done"},{"job":"website-order:o1","slot":"o1:website-build","state":"done"},{"job":"website-order:o1","slot":"approve","state":"waiting-client"}]
+
+-- client picks a concept (stand-in time 11:00 UTC) --
+MSG order/o1/approve
+    EN: Your turn: please check the site and give your final approval. We carry on at once when you reply, and expect to finish in a few minutes.
+    AR: Your turn: please check the site and give your final approval. We carry on at once when you reply, and expect to finish in a few minutes.
+MSG order/o1/website-build
+    EN: We are now working on your website. We expect it in about 15 minutes.
+    AR: We are now working on your website. We expect it in about 15 minutes.
+MSG order/o1/website-design
+    EN: We are now working on your site design. We expect it in about 30 minutes.
+    AR: We are now working on your site design. We expect it in about 30 minutes.
+MSG order/o1/website-motion
+    EN: We are now working on the movement on your site. We expect it in about 20 minutes.
+    AR: We are now working on the movement on your site. We expect it in about 20 minutes.
+MSG order/o1/website-visuals
+    EN: We are now working on your site visuals. We expect it in about 38 minutes.
+    AR: We are now working on your site visuals. We expect it in about 38 minutes.
+BAR ready 4/6 left=0min 100% slower=false
+
+>> client approves the site
+RAN []
+
+-- client approves the site (stand-in time 11:02 UTC) --
+MSG order/o1/done
+    EN: Your website is complete. Thank you for working with us.
+    AR: اكتمل موقعك. شكرًا لتعاونك معنا.
+BAR ready 4/6 left=0min 100% slower=false
+
+TABLE after the run {"floor-guidelines":3,"council-record":4,"website-concept":8,"concept-preview":3,"website-concept-pictures":6,"website-visuals":8,"website-design":10,"website-motion":5,"website-build":15,"naming":5,"routes":8,"routes-more":8,"adjust":5,"revise":5,"kit":10,"delivery":2}
+LEAD ALERTS (triage records)
+  demo/o1/website-build/slow: {"seat":"operations-manager","client":"demo","job":"order:o1","slot":"website-build","at":"2026-12-21T09:26:00.000Z","alternative":"none","error":"slow: website-build took 70 minutes, 15 expected","expectedMinutes":15}
+CLIENT SAW A FAILURE LINE: false

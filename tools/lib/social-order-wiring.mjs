@@ -9,6 +9,7 @@ import { socialSeams } from './social-order-seams.mjs';
 import { claudeAsk } from './claude-ask.mjs';
 import { loopWriter } from './social-loop.mjs';
 import { catalogueSummary } from './social-motion.mjs';
+import { filesOfOrder } from './social-motion-files.mjs';
 
 const root = path.resolve(import.meta.dirname, '../..');
 
@@ -29,7 +30,7 @@ const root = path.resolve(import.meta.dirname, '../..');
 export async function socialOrderWiring({ records, model, base, jobsRoot,
   platform = 'instagram', agents: given, briefOf: bookBrief, catalogue,
   motion, pictures, describe, genPorts, capUsd, proof, draw, trial,
-  peopleDoor, brandOf, performanceOf, memory }) {
+  peopleDoor, brandOf, performanceOf, memory, filesOf }) {
   const runner = path.join(root, 'packages/runner/src/index.ts');
   const store = path.join(root,
     'packages/worker-service/src/social-order-store.ts');
@@ -68,6 +69,8 @@ export async function socialOrderWiring({ records, model, base, jobsRoot,
     // client or the maker
     proof: proof === true, ...(draw ? { draw } : {}),
     ...(trial ? { trial } : {}), ...(peopleDoor ? { peopleDoor } : {}),
+    // the client's own files, kept on the order form (pu-file-door)
+    filesOf: filesOf ?? (async (c, o) => filesOfOrder(base, c, o)),
     brandOf: brandOf ?? (async (c, o) => await records.get(
       'social-brand', `${c}/${o}`) ?? undefined),
     performanceOf: performanceOf ?? (async (c, o) => (await records.get(

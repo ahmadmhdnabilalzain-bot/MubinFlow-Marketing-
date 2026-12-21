@@ -67,7 +67,7 @@ All journeys: 22 open, 104 proven.
 - **WEB-10** previews and messages by email: proven, unit w-concept-preview
   - code: packages/worker-service/src/client-messages.ts:queueClientMessage
   - test: packages/worker-service/tests/website-order.test.ts:queues one
-    message per stage change, with the date to expect
+    message per stage change, with the minutes to expect
   - live: docs/verification/w-z-journeys.txt
 - **WEB-11** silence never approves a website: proven, unit w-site-mubinflow
   - code: packages/worker-service/src/silence.ts:approveBySilence

@@ -4,7 +4,7 @@
     "WEB_BLOCKS of each package. Do not edit. Text fields are",
     "lists of lines: join them with a space."
   ],
-  "count": 91,
+  "count": 92,
   "blocks": [
     {
       "id": "alpha-loop",
@@ -2956,7 +2956,7 @@
           },
           "flap": {
             "type": "string",
-            "default": "#e4e7eb",
+            "default": "#e6e6e6",
             "pattern": "^#[0-9a-fA-F]{6}$",
             "maxLength": 7
           }
@@ -5355,6 +5355,50 @@
       "needs": [
         "model",
         "picture"
+      ]
+    },
+    {
+      "id": "site-form",
+      "package": "@payroll/marketing-site-runtime",
+      "family": "form",
+      "kind": "mount",
+      "mount": "siteForm",
+      "what": [
+        "Makes the enquiry <form> inside it work: the runtime",
+        "adds its submission id, open time and consent time. No",
+        "script on the page."
+      ],
+      "props": {
+        "type": "object",
+        "properties": {
+          "lang": {
+            "type": "string",
+            "default": "en",
+            "enum": [
+              "en",
+              "ar"
+            ]
+          }
+        },
+        "additionalProperties": false
+      },
+      "budget": {
+        "gzipBytes": 500
+      },
+      "reducedMotion": [
+        "It adds no motion."
+      ],
+      "rtl": {
+        "supported": true,
+        "how": [
+          "The form's own lang and dir apply."
+        ]
+      },
+      "fallback": [
+        "A real <form method=post> with labelled fields."
+      ],
+      "needs": [
+        "none"
       ]
     },
     {

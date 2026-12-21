@@ -205,7 +205,7 @@
    "test": [
     "packages/worker-service/tests/website-order.test.ts:",
     "queues one message per stage change, with the ",
-    "date to expect"
+    "minutes to expect"
    ],
    "live": "docs/verification/w-z-journeys.txt",
    "unit": "w-concept-preview",

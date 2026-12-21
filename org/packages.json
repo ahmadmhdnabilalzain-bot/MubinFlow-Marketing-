@@ -16,14 +16,14 @@
   "packages": [
     {
       "id": "social-package-1",
-      "perMonth": { "static": 4, "carousel": 4, "motion": 4,
+      "perPeriod": { "static": 4, "carousel": 4, "motion": 4,
         "cinematic": 4 },
       "piecesPerMonth": 16,
       "ledger": ["4hi", "4hj", "4wn"]
     },
     {
       "id": "social-package-2",
-      "perMonth": { "static": 6, "carousel": 8, "motion": 8,
+      "perPeriod": { "static": 6, "carousel": 8, "motion": 8,
         "cinematic": 8 },
       "videoChoice": { "total": 16, "default": { "motion": 8,
         "cinematic": 8 } },

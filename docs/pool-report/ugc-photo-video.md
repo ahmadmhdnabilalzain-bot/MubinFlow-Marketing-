@@ -6,34 +6,35 @@ measured.
 
 ## What was upgraded (from git)
 
-179 commits touched the pool's map, scope, cards or door in the last day:
-- Merge gs-film-finish and camera-colour; LEDGER 4xg-4xj (site answers, start
-  now)
-- Brief w-own-site-3 for 4xe (owner judges); LEDGER 4xf Gemini key saved
-- LEDGER 4xe: the owner judges mubinflow.ae; brief w-own-site-3 rewritten
-- Merge fixes: separate CAM tests, declared craft key, regenerate, retrieval
-  wording
-- Merge w-ads-roi; LEDGER 4xd site first
-- Merge w-review-seo-ads r5; LEDGER 4xc
-- W-AD-SCRIPTS: shorten the reel text; one source of truth for plan shapes
-- Merge sfx-music, plan-trace, gs-lib-3d, gs-web-enums, gs-lib-ui,
-  gs-lib-charts, gs-web-b, result-lessons r2; regen; proof fields as paths
-- Merge w-logo-scope, w-ad-scripts r2; regen
-- gs-web-enums: glyph columns, metal paint, squish and scrub, exit prompt
-  reach an order
-- Merge craft cgi-vfx; LEDGER 4wz, 4xa, 4xb; briefs W-ADS-ROI, W-SCRIPT-FIRST
-- Grow the env-scene library: oasis, creek, fort, gallery sets (gs-lib-3d)
+184 commits touched the pool's map, scope, cards or door in the last day:
+- Regenerate after w-web-fix-site; lab rebuild re-run
+- Wrap pool-ingests lines
+- Form mount in the site runtime folder; regenerate pool; loader held back
+  tests (W-WEB-FIX-SITE)
+- Fix suite 3h: frozen owner order for sign tests, Zernio v2 body in tests,
+  gen-loop, option, month, frame and actor lists, Choosing section, Markov
+  wording, dvh
+- Regenerate after fix-suite-3 and w-web-fix-pool
+- Regenerate after fix-suite-3 s6 and w-web-fix-platform
+- Pool: align website knowledge with the lead's rulings 4xp, 4xq
+- Fix suite 3g: espeak-ng in CI, craft paragraph measure, true-peak claim
+  follows the measure, marketing prefix on 21 exports, Arabic scope for new
+  cases
+- Regenerate after LEDGER 4xq
+- Regenerate pool after fix-suite-3
+- Merge fix-suite-3 (perPeriod); LEDGER 4xq lead's web calls
+- Regenerate after merging review-memory, script-first r2, social-doors
 
-Ingest journal: 107 ingests on 2026-12-20, 2026-12-21.
+Ingest journal: 114 ingests on 2026-12-20, 2026-12-21.
 
 ## What it includes
 
-2815 sources, 17119 KB.
+2815 sources, 17120 KB.
 
 | segment | sources | size |
 | --- | --- | --- |
 | rules | 26 | 188 KB |
-| craft | 1502 | 9953 KB |
+| craft | 1502 | 9954 KB |
 | taste | 40 | 125 KB |
 | studies | 985 | 5395 KB |
 | review-bar | 226 | 1221 KB |
@@ -49,7 +50,7 @@ Ingest journal: 107 ingests on 2026-12-20, 2026-12-21.
 ## Common knowledge copied into it
 
 1779 sources (10555 KB) are common to every service and copied into this one;
-836 (5262 KB) are shared with some services; 200 (1316 KB) are this service's
+836 (5263 KB) are shared with some services; 200 (1316 KB) are this service's
 own.
 - docs/standards/judge-standards.md (146 KB)
 - skills/measurement/sources.md (124 KB)
@@ -69,11 +70,11 @@ cached prefix; a seat with a shell may open a segment or read a source.
 
 | step | size | tokens (about) |
 | --- | --- | --- |
-| make | 342 KB | 87613 |
-| review | 192 KB | 49190 |
-| plan | 161 KB | 41183 |
-| study | 286 KB | 73110 |
-| all | 156 KB | 40059 |
+| make | 342 KB | 87672 |
+| review | 192 KB | 49249 |
+| plan | 161 KB | 41242 |
+| study | 286 KB | 73169 |
+| all | 157 KB | 40118 |
 
 - make opens: rules, craft, taste
 - review opens: rules, review-bar, taste
@@ -104,7 +105,7 @@ Left out of the pool on purpose:
 
 | part | characters | tokens (about) |
 | --- | --- | --- |
-| stable door prefix (cached) | 321884 | 80471 |
+| stable door prefix (cached) | 322119 | 80530 |
 | pack list after it | 462 | 116 |
 
 By size, 92.1 per cent of a call is the stable prefix, which a warm call reads

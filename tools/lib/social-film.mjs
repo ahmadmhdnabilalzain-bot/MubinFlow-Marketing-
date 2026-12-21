@@ -19,11 +19,11 @@ export const REAL = { refusal: motionRefusal, render: renderMotion };
 export const isFilm = (w) => w.kind === 'reel' || w.kind === 'story';
 
 /** Why the piece's motion cannot be rendered, in words; [] if it can. */
-export async function motionReasons(w, mp = REAL) {
+export async function motionReasons(w, mp = REAL, files) {
   if (isFilm(w) && w.film !== undefined) return w.motion !== undefined
     ? ['a reel or a story carries `motion` or `film`, not both']
-    : [...await filmFaults(w.film), ...planFaults(w)];
-  if (isFilm(w)) return mp.refusal(w.motion);
+    : [...await filmFaults(w.film, files), ...planFaults(w)];
+  if (isFilm(w)) return mp.refusal(w.motion, files);
   return w.motion || w.film ? [`a ${w.kind} is a picture and carries `
     + 'no motion or film; only a reel or a story does'] : [];
 }
@@ -34,7 +34,8 @@ export function usesOf(m) {
   return { component: m.component,
     ...(m.finish ? { finish: m.finish.kind } : {}),
     ...(m.then ? { then: m.then.component, join: m.then.join?.kind } : {}),
-    ...(m.lottie ? { lottie: m.lottie.make } : {}),
+    ...(m.lottie ? { lottie: m.lottie.make ?? `file:${m.lottie.file}` }
+      : {}),
     ...(m.rive ? { rive: m.rive.file } : {}),
     ...(m.alpha ? { alpha: true } : {}), ...(m.loop ? { loop: true } : {}),
     ...(m.batch ? { batchRows: m.batch.rows?.length } : {}),
@@ -45,11 +46,12 @@ export function usesOf(m) {
 /** The piece's film record: made, or `{ error }`. Not a film: none. A
  * `film` ask goes to `gen` (the generated film, social-genfilm.mjs);
  * a `motion` ask to the studio's composition route. */
-export async function makeFilm({ w, plate, id, dir, mp = REAL, gen }) {
+export async function makeFilm({ w, plate, id, dir, mp = REAL, gen,
+  files }) {
   if (!isFilm(w)) return undefined;
-  if (w.film !== undefined) return gen ? gen({ w, plate, id, dir })
+  if (w.film !== undefined) return gen ? gen({ w, plate, id, dir, files })
     : { error: 'the generated film has no door on this host' };
-  const r = await mp.render({ motion: w.motion, plate, id, dir });
+  const r = await mp.render({ motion: w.motion, plate, id, dir, files });
   if (!r.ok) return { error: r.message };
   const say = await spokenTake({ w, plate, id, dir, gen,
     record: r.more?.record?.dialogue });

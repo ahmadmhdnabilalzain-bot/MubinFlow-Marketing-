@@ -7,6 +7,8 @@ import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 
+// the prompt builder's picture kind for a person in the frame
+const PHOTO_OF_PERSON = 'person';
 const HERE = path.dirname(fileURLToPath(import.meta.url));
 const OUT = path.join(HERE, '..', 'docs', 'proof',
   'nb3-request-sheets.md');
@@ -31,7 +33,7 @@ export const BRIEFS = [
       + 'shadow' }, why: 'words are laid by the renderer in the clean '
       + 'zone (4qg); the tin keeps its real print from the reference' },
   { id: 'B2', title: 'Lifestyle photo with a person',
-    asked: null, route: { ...base, kind: 'person', aspect: '4:5',
+    asked: null, route: { ...base, kind: PHOTO_OF_PERSON, aspect: '4:5',
       use: 'a lifestyle photograph for a vertical post', refs: [],
       keep: [], clean: { where: 'The right third', colour: 'soft sand' },
       subject: 'a woman in a plain long linen shirt and trousers '
@@ -61,7 +63,7 @@ const SCENES = ['at a cafe table, the tin beside her cup',
   'at a market stall, the tin on the counter in front of her',
   'by a sunlit window, the tin on the sill',
   'walking out of the shop, the tin in her bag'];
-const frame = (n) => ({ ...base, kind: 'person', aspect: '4:5',
+const frame = (n) => ({ ...base, kind: PHOTO_OF_PERSON, aspect: '4:5',
   use: `frame ${n} of 5 of a carousel post`,
   refs: [TIN, PERSON], clean: { where: 'The top fifth',
     colour: 'soft sand' },

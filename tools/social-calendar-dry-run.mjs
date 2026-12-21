@@ -54,12 +54,12 @@ const { fileRecords, openSocialOrder, confirmSocialBrief, markSocialPaid,
   offerFirstDay, setFirstDay, setSplit } = ws;
 const recs = fileRecords(path.join(folder, 'service'));
 
-out('package', { id: pkg.id, perMonth: pkg.perMonth,
+out('package', { id: pkg.id, perPeriod: pkg.perPeriod,
   videoChoice: pkg.videoChoice,
   piecesPerMonth: pkg.piecesPerMonth });
 await openSocialOrder(recs, { client: CLIENT, order, business:
   'Kestrel Bakery', count: pkg.piecesPerMonth, regulated: false,
-perMonth: pkg.perMonth });
+perPeriod: pkg.perPeriod });
 await confirmSocialBrief(recs, CLIENT, order, { business: 'Kestrel Bakery',
   sector: 'bakery', goals: 'sourdough orders', tone: 'warm', days: [] });
 
@@ -79,8 +79,8 @@ const slow = await offerFirstDay(recs, CLIENT, order, now0,
   { ahead: 140, perHour: 3 });
 out('intake.capacity', { moved: slow.moved, earliest: slow.earliest,
   why: (await recs.get('social-capacity', `${CLIENT}/${order}`))?.why });
-out('intake.capacity-ok', capacityOf(now0, two ? { ...pkg.perMonth, motion: 6,
-  cinematic: 10 } : pkg.perMonth, { ahead: 0, perHour: 12 }));
+out('intake.capacity-ok', capacityOf(now0, two ? { ...pkg.perPeriod, motion: 6,
+  cinematic: 10 } : pkg.perPeriod, { ahead: 0, perHour: 12 }));
 const chosen = await setFirstDay(recs, CLIENT, order, '2026-12-28', now0);
 out('intake.chosen', chosen);
 

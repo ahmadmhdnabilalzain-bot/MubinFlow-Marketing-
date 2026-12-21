@@ -332,6 +332,11 @@
    "why": "code pixel check; judge gets the film note"
   },
   {
+   "path": "tools/lib/social-calendar-dry-agents.mjs",
+   "status": "not-claude",
+   "why": "makes a test frame for a dry run; no model call"
+  },
+  {
    "path": "tools/lib/social-design-cases.mjs",
    "status": "not-claude",
    "why": "makes one test image with ffmpeg; no video, no model call"
@@ -340,6 +345,16 @@
    "path": "tools/lib/social-film.mjs",
    "status": "notes",
    "why": "the creative director reads paths and measures, never the bytes"
+  },
+  {
+   "path": "tools/lib/social-genfilm-assemble-cases.mjs",
+   "status": "not-claude",
+   "why": "frames for the cases or ports; no model call"
+  },
+  {
+   "path": "tools/lib/social-genfilm-assemble-ports.mjs",
+   "status": "not-claude",
+   "why": "frames for the cases or ports; no model call"
   },
   {
    "path": "tools/lib/social-motion.mjs",

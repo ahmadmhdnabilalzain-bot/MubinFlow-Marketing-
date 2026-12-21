@@ -30,12 +30,12 @@ export type Offer = { earliest: string; floor: string; paid: boolean;
 /** The floor of an order now: payment plus 5 UAE working days (or,
  * before payment, now plus 5), later when the queue is too long. */
 export function floorFor(f: { payment?: { at: string }; count: number;
-  perMonth?: Partial<Mix> },
+  perPeriod?: Partial<Mix> },
   now: string, load?: Cap): { floor: string; why?: string;
     firstDay?: string } {
   const paidAt = f.payment?.at;
   if (paidAt || !load) return { floor: floorOf(paidAt ?? now) };
-  const mix = mixOf(f.count, f.perMonth);
+  const mix = mixOf(f.count, f.perPeriod);
   const c = typeof load === "function" ? load(mix, now)
     : capacityOf(now, mix, load);
   return c.ok ? { floor: floorOf(now) }
@@ -46,9 +46,9 @@ export function floorFor(f: { payment?: { at: string }; count: number;
 export async function offerFirstDay(r: ServiceRecords, client: string,
   order: string, now: string, load?: Cap): Promise<Offer> {
   const f = await r.get<FactsRecord>("social-facts", key(client, order));
-  const mix = f ? withSplit(f.perMonth, await splitOf(r, client, order))
+  const mix = f ? withSplit(f.perPeriod, await splitOf(r, client, order))
     : undefined;
-  const x = floorFor(f ? { ...f, ...(mix ? { perMonth: mix } : {}) }
+  const x = floorFor(f ? { ...f, ...(mix ? { perPeriod: mix } : {}) }
     : { count: 0 }, now, load);
   if (x.why) await r.put(CAPACITY, key(client, order),
     { at: now, why: x.why, firstDay: x.firstDay });

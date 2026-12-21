@@ -4177,3 +4177,58 @@ The owner's words are in
   reduced-motion version). Foreign-law points become UAE practice
   (4fq). The no-compliance-claim rule stays: we build the practice but
   never claim compliance; the lead explained why.
+- **4xq** (2026-12-21) Owner: "pick what you see better in such
+  technical details. i am not an expert". Lead's calls under it: small
+  metadata text rises from 30% to at least 55% (dark) and 60% (light)
+  so text meets 4.5:1; fonts self-host Inter and IBM Plex Sans Arabic,
+  SF only through the system stack; touch targets 44 px with an 8 px
+  gap; no preloader. The checklist audits are kept private until their
+  gaps are fixed.
+- **4xr** (2026-12-21) Owner, judging the mubinflow.ae concepts:
+  "concept 5 is purely about marketing and it ignored the rest of the
+  products. why? concept 4 is wrong because its not all in one system.
+  each product server a separate purpose. why? concept 3 also is just
+  about the insurance broker app and it ignored the rest. why? concept
+  1 & 2 could work but lets see. this is not acceptable." Rule: a home
+  or company page concept carries the whole offer the brief lists
+  (every product or service line); a statement is a concept's angle,
+  never its scope; a feature of one product is never claimed for the
+  family. Code refuses a concept that rests on one product. Concepts
+  3 to 5 are remade under the rule; 1 and 2 stand.
+- **4xs** (2026-12-21) Owner, widening 4xr: "I understand the priority
+  if it's gonna be about like some products are popping more than the
+  others ... but ignoring them totally, that's not priority anymore.
+  This has become a selection. And the brief, everything in the brief
+  has to be included, whether it's me or any other client. This is
+  logically wrong and it should change." Rule, for every client and
+  every service: each concept carries every item the signed brief
+  lists. A brief priority sets emphasis (size, order, space), never
+  scope; a concept that leaves out a brief item is refused in code
+  before review. Distinctness comes from angle, look and structure,
+  never from dropping brief items. Supersedes the one-statement-per-
+  concept split in the concept council.
+- **4xt** (2026-12-21) Owner on concepts 1 and 2: the orbits and knob
+  of "The Core" do not relate to the company, "it looks a bit silly"
+  and "not really practical"; "I don't know why the agent didn't
+  really think of the company as a tech company ... how would a tech
+  company show their list of products and softwares?"; the building
+  of concept 2 is "a nice idea" (lit floors, one per app) but "a
+  regular customer ... would assume the company is purely related to
+  construction". Rule, all clients: a concept must read as the
+  client's real business at first glance. A metaphor that suggests
+  another sector is refused. Before concepts are made, the creative
+  director studies how the leaders of the client's own sector present
+  that kind of offer, and each concept names which of those patterns
+  it builds on. A fresh-eyes check reads each first screen with no
+  brief and must name the client's sector and offer, or the concept
+  goes back. All five mubinflow.ae concepts are remade.
+- **4xu** (2026-12-21) Owner: "Let's not generate images until I see
+  the written concept first, because there's no point if we will
+  waste generation money ... Let me see the concept first. The next 5
+  concept that's gonna come up, and accordingly, I'll tell you ...
+  Generate them all, or generate something specific, and I will give
+  you my feedback ... I can tell better because I'm acting like a real
+  customer." Rule: for the owner's own site the concepts go to the
+  owner in writing first; no picture, preview or 3D is generated for
+  a concept until the owner names which to make. The owner, acting as
+  the customer, is the judge (4xe).

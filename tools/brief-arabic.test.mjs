@@ -14,7 +14,8 @@ import {
 } from './lib/brief-arabic.mjs';
 import { clientCommand } from './lib/client-flow-commands.mjs';
 
-const REAL = new URL('../jobs/mubinflow-ae-site/', import.meta.url)
+const REAL = new URL('../jobs/fixtures/site-order-awaiting-brief/',
+  import.meta.url)
   .pathname;
 const NAMES = JSON.parse(fs.readFileSync(new URL(
   '../org/product-names.json', import.meta.url), 'utf8'));

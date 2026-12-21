@@ -29,6 +29,9 @@ import { screensOf } from './preview-screens.mjs';
 export const REVISIONS = { gate: 1, floor: 2 };
 /** What each row cost to learn: its calls and its best image. */
 export const DETAIL = new WeakMap();
+// what the run returns when the owner judges the picture (a result, not
+// an actor of an order record)
+const JUDGED_BY_OWNER = 'owner';
 const REF_WORDMARK = 'wordmark of the brand (first image; place it exactly '
   + 'as supplied, never redraw it)';
 
@@ -223,7 +226,7 @@ async function oneRound(c, i, d, k) {
   if (early) return { kind: 'stop', plain: [early], early: true };
   const m = await make(c, i, d, k);
   if (!m.png) return m;
-  if (ownerJudges(i.order)) return { kind: 'owner' };
+  if (ownerJudges(i.order)) return { kind: JUDGED_BY_OWNER };
   const j = await judge(c, i, d, k, m.png);
   spend(i, k, j.cost);
   fs.writeFileSync(path.join(k.dir, 'verdict.json'), `${JSON.stringify(

@@ -117,8 +117,13 @@ export async function loudened({ out, d }) {
   const done = await tried(() => d.normalise(out));
   if (done?.verdict) return { ...done, before: figs(before) };
   const after = await tried(() => d.loudness(out));
-  return { normalised: true, before: figs(before),
-    after: after.verdict ? after : figs(after), target: LOUD };
+  // the claim follows the measure: a true peak over the limit after the
+  // pass means the film is not normalised, whatever the pass reported
+  const held = !after.verdict && after.truePeakDb <= LOUD.maxTruePeakDb;
+  return { normalised: held, before: figs(before),
+    after: after.verdict ? after : figs(after), target: LOUD,
+    ...(held || after.verdict ? {} : { reason: `true peak ${round(
+      after.truePeakDb)} dBTP is over the ${LOUD.maxTruePeakDb} limit` }) };
 }
 const figs = (l) => ({ lufs: round(l.integratedLufs),
   truePeakDb: round(l.truePeakDb) });

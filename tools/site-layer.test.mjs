@@ -102,3 +102,18 @@ test('nothing is invented: missing facts stay missing', () => {
   const r = check(dir);
   assert.ok(r.problems.some((p) => p.gate === 'org-complete'));
 });
+
+test('wrapLines never breaks a quoted CSS string or a url() (W-WEB-FIX-SITE)',
+  () => {
+    const pad = 'a'.repeat(60);
+    const css = `<style>.x{font-family:${pad},"Helvetica Neue",sans-serif;`
+      + `background:url(data:image/svg+xml;utf8,<svg xmlns='http://x' `
+      + `width='1'></svg>) no-repeat;content:"two words here"}</style>`;
+    const out = wrapLines(`<p>${pad} ${pad}</p>\n${css}`);
+    assert.ok(out.includes('"Helvetica Neue"'), out);
+    assert.ok(out.includes('content:"two words here"'));
+    assert.ok(out.includes('<svg xmlns=\'http://x\' width=\'1\'></svg>'));
+    // prose outside a style still wraps at spaces
+    assert.match(out, /^<p>a{60}\na{60}<\/p>/);
+    assert.equal(out.replace(/\n/g, ' '), `<p>${pad} ${pad}</p> ${css}`);
+  });

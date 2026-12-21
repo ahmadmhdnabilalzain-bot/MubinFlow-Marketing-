@@ -12,14 +12,17 @@ const RT = path.join(ROOT, 'packages/site-runtime');
 const DIR = path.join(ROOT, 'tools/lib/web-runtime');
 
 /** The entry: only the adapters of `ids`, and the shapes as data. */
-export function runtimeSource(ids, shapes = {}) {
+export function runtimeSource(ids, shapes = {}, words = {}, scenes = false) {
   const used = [...new Set(ids.map((i) => ADAPTERS[i]))]
     .filter(Boolean).sort((a, b) => a.join().localeCompare(b.join()));
   const imp = used.map(([f, n]) => `import { ${n} } from "${DIR}/${f}";`);
   const map = ids.filter((i) => ADAPTERS[i]).sort()
     .map((i) => `  "${i}": ${ADAPTERS[i][1]},`);
+  // the stack's scene layers (three.js shapes) only for a page that asks
+  if (scenes) imp.push(`import "${DIR}/markup/stack-scenes.ts";`);
   return [`import { boot } from "${DIR}/core.ts";`, ...imp,
-    `boot({\n${map.join('\n')}\n}, ${JSON.stringify(shapes)});`, ''].join('\n');
+    `boot({\n${map.join('\n')}\n}, ${JSON.stringify(shapes)},\n`
+    + `  ${JSON.stringify(words)});`, ''].join('\n');
 }
 
 const stubs = { name: 'stubs', setup(b) {

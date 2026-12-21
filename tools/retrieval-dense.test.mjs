@@ -120,8 +120,14 @@ test('the image builds the store and the host checks it at start', () => {
   const d = fs.readFileSync('packages/host-prod/deploy/Dockerfile', 'utf8');
   assert.match(d, /embed\.py --prefetch/);
   assert.match(d, /build-embeddings\.mjs/);
-  assert.match(fs.readFileSync('packages/host-prod/src/cli.ts', 'utf8'),
-    /denseStartupCheck\(\)/);
+  // the call is on the start path of every command but `migrate`, with
+  // the repository root (the index is not where pnpm runs the host), and
+  // start.sh runs the `app` command
+  const cli = fs.readFileSync('packages/host-prod/src/cli.ts', 'utf8');
+  assert.match(cli,
+    /cmd !== "migrate"[\s\S]*denseStartupCheck\(\{ root \}\)/);
+  assert.match(fs.readFileSync('packages/host-prod/deploy/start.sh', 'utf8'),
+    /marketing-host-prod app/);
   const w = console.warn;
   console.warn = () => {};
   try {

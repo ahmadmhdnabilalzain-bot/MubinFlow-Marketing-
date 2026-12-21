@@ -1,0 +1,55 @@
+// The production image carries Chromium and Lighthouse, pinned, where
+// the tools look for them: without them the website build's vitals gate
+// and the QA gate cannot run in production. The test reads the file; the
+// image is not built here.
+import { readdirSync, readFileSync } from "node:fs";
+import { describe, expect, it } from "vitest";
+// @ts-expect-error plain module of the tools
+import { CHROMES } from "../../../tools/lib/build-machine.mjs";
+
+const docker = readFileSync(new URL("../deploy/Dockerfile", import.meta.url),
+  "utf8").replace(/\\\n\s*/g, " ");
+const lines = docker.split("\n").filter((l) => !l.startsWith("#"));
+const body = lines.join("\n");
+
+describe("production Dockerfile", () => {
+  it("installs Chromium through the pinned Playwright, system libraries "
+    + "included", () => {
+    expect(body).toMatch(/^RUN .*playwright install --with-deps chromium/m);
+  });
+  it("puts the browsers where the tools expect them", () => {
+    expect(body).toMatch(
+      /^ENV PLAYWRIGHT_BROWSERS_PATH=\/opt\/pw-browsers$/m);
+    const arg = body.match(/^ARG CHROMIUM=(\S+)$/m)?.[1];
+    expect(arg).toBe(CHROMES[0]);
+    expect(body).toMatch(/CHROME_PATH=\$CHROMIUM/);
+    expect(body).toMatch(/MARKETING_SITE_CHROMIUM=\$CHROMIUM/);
+    expect(body).toMatch(/MARKETING_STUDIO_CHROMIUM=\$CHROMIUM/);
+  });
+  it("names the Chromium build of the Playwright the lockfile pins", () => {
+    const store = new URL("../../../node_modules/.pnpm/", import.meta.url);
+    const dir = readdirSync(store).find((d) =>
+      d.startsWith("playwright-core@1.63.0"))!;
+    const file = new URL(
+      `${dir}/node_modules/playwright-core/browsers.json`, store);
+    const list = JSON.parse(readFileSync(file, "utf8")).browsers as
+      { name: string; revision: string }[];
+    const rev = list.find((b) => b.name === "chromium")!.revision;
+    expect(CHROMES[0]).toContain(`chromium-${rev}`);
+  });
+  it("installs Lighthouse at one exact version", () => {
+    const m = body.match(/npm install -g lighthouse@(\S+)/);
+    expect(m, "Lighthouse is not installed").not.toBeNull();
+    expect(m![1]).toMatch(/^\d+\.\d+\.\d+$/);
+    expect(body).toMatch(/LIGHTHOUSE_BIN=\/usr\/local\/bin\/lighthouse/);
+  });
+  it("fails the image build when either tool is missing", () => {
+    expect(body).toMatch(
+      /^RUN test -x "\$CHROME_PATH".*"\$LIGHTHOUSE_BIN" --version/m);
+    expect(body).toContain("node tools/build-machine-ready.mjs");
+  });
+  it("installs them after the dependencies, so Playwright is there", () => {
+    expect(body.indexOf("pnpm install --frozen-lockfile"))
+      .toBeLessThan(body.indexOf("playwright install"));
+  });
+});

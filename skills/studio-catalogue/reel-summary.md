@@ -190,9 +190,11 @@ component takes are refused.
   second component after the first, joined by ripple, liquid, slices, iris or
   checker (no text on screen through the join).
 - lottie: { make: loader | tick | word, text, lang }: a light animation
-  written from code and laid over the plate.
+  written from code and laid over the plate; or { file: <id> }: a Lottie the
+  client attached to the order, played as it is.
 - rive: { file: birb, inputs: { dance: true } }: a Rive character file
-  played over the plate; inputs by name.
+  played over the plate; inputs by name; `file` may be the id of a Rive file
+  the client attached to the order.
 - alpha: true or "prores": also deliver the motion alone on a clear
   background to lay over the client's own footage: true gives WebM with alpha,
   "prores" gives a ProRes 4444 MOV for an editor.

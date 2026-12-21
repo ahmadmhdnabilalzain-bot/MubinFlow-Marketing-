@@ -35,8 +35,9 @@ Name the job first, then take the technique from that row.
 - Explain in order: sticky pin with steps (30), text fill scrub (31),
   horizontal scroll (33), GSAP pin and scrub (41), image sequence (34).
   Scroll-linked; there is no duration to set.
-- Wait honestly: skeleton shimmer (12), progress ring (13), preloader
-  counter (26). Tie progress to real work, never to a timer.
+- Wait honestly: skeleton shimmer (12), progress ring (13). Tie
+  progress to real work, never to a timer. No preloader (26) on our
+  sites.
 - Make one moment memorable: clip-path image reveal (35), shader hover warp
   (68), turntable orbit (71), logo wipe reveal (76). Once per page.
 - Add a quiet atmosphere: noise gradient (70), marquee (40), particle field
@@ -173,7 +174,7 @@ reason is a habit, not a decision.
 3. The page was read with `dir=rtl` and showed no horizontal overflow.
 4. A frame-rate trace on a mid phone profile shows no frame over 50 ms during
    the entrance; interaction responds inside 100 ms [S917].
-5. The first paint has content, not a loader, unless the loader is real.
+5. The first paint has content, never a preloader.
 6. Keyboard focus reaches everything a hover reveals.
 7. No move repeats forever beside text unless a pause control exists
    ([reduced motion and Lottie weight](../reduced-motion-and-lottie-weight.md)).

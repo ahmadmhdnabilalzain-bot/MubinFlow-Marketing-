@@ -30,7 +30,7 @@ export async function openSocialOrder(r: ServiceRecords, o: {
   client: string; order: string; business: string; count: number;
   regulated: boolean;
   /** The package's per-month mix (org/packages.json, 4wm). */
-  perMonth?: NonNullable<SocialFacts["perMonth"]> }) {
+  perPeriod?: NonNullable<SocialFacts["perPeriod"]> }) {
   const was = await r.get<FactsRecord>("social-facts", key(o.client,
     o.order));
   if (was) return was;
@@ -116,7 +116,7 @@ export { ordersOf as socialOrdersOf };
 /** What the order needs of the product beyond its records. */
 export type SocialSeams = Pick<SocialOrderPorts, "makeSet" | "senior"
   | "repair" | "revise" | "deliver" | "makePlan" | "makeVideo"
-  | "checkScript">;
+  | "checkScript" | "attachFile">;
 
 /** The ports of the job, over records, with the seams injected. */
 export function recordsPorts(r: ServiceRecords, s: SocialSeams):
@@ -127,10 +127,10 @@ export function recordsPorts(r: ServiceRecords, s: SocialSeams):
     facts: async (c, o) => { const f = await facts(r, c, o);
       const d = await r.get<{ day: string }>("social-first-day",
         key(c, o));
-      const mix = withSplit(f.perMonth, await splitOf(r, c, o));
+      const mix = withSplit(f.perPeriod, await splitOf(r, c, o));
       return { ...f, ...(f.payment ? { paidAt: f.payment.at } : {}),
         ...(d ? { firstDay: d.day } : {}),
-        ...(mix ? { perMonth: mix } : {}) }; },
+        ...(mix ? { perPeriod: mix } : {}) }; },
     acts: async (c, o) => (await r.list<ActRow>("social-acts"))
       .filter((x) => x.key.startsWith(`${key(c, o)}/`)
         && !x.value.settled).map((x) => x.value as ClientAct),

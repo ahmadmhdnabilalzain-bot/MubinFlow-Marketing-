@@ -56,9 +56,11 @@ up 96% of detected errors. [S11] Fix them first.
 6. **Keyboard**: tab through the whole page. Focus visible, logical
    order, no trap, and focused items not hidden under a sticky header
    or cookie banner (2.4.11). [S10]
-7. **Target size**: pointer targets at least 24 by 24 CSS px, or spaced
-   so a 24 px circle on each does not meet another. [S10] On mobile
-   aim for 44 px for the main button [judgment].
+7. **Target size**: every pointer target is 44 by 44 CSS px at least,
+   with 8 px between neighbours [judgment]. The WCAG 2.2 AA floor
+   (2.5.8) is 24 by 24 CSS px, or spaced so a 24 px circle on each
+   does not meet another [S10]; our sites build to the higher house
+   size everywhere, phone and desktop.
 8. **Forms**: errors named in text next to the field and linked with
    `aria-describedby`; do not make people retype data already given
    (3.3.7). [S10]

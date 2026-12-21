@@ -1,7 +1,8 @@
 // The form block: plain HTML for a built site, one block per language.
 // Arabic is right to left. A trap field hidden from people, a form id,
-// a submission id and the times are filled by the small script at the
-// foot of the block. Nothing here is styled or judged: classes only.
+// a submission id and the times are filled by the site runtime's
+// `site-form` block: the form carries no script of its own, so the
+// page's one-script rule and its CSP hold. Classes only.
 import { clientLine, shownLang } from "../../../org/client-arabic/lines";
 import { consentLine } from "./consent";
 import type { FormSpec, Lang } from "./spec";
@@ -16,16 +17,6 @@ const WORDS = Object.fromEntries((["en", "ar"] as const).map((l) =>
 export const esc = (s: string): string => s.replace(/[&<>"']/g,
   (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;",
     "'": "&#39;" })[c] as string);
-
-/** Fills the ids and times; the consent time is set when it is ticked. */
-export const FORM_SCRIPT = "(function(f){"
-  + "var r=function(){return window.crypto&&crypto.randomUUID"
-  + "?crypto.randomUUID():'f'+Date.now().toString(16)+Math.random()"
-  + ".toString(16).slice(2,10)};"
-  + "f.submissionId.value=r();f.openedAt.value=Date.now();"
-  + "f.consent.addEventListener('change',function(){"
-  + "f.consentAt.value=f.consent.checked?Date.now():''})"
-  + "})(document.currentScript.parentNode)";
 
 type Row = { name: string; type: string; auto: string; ask: string };
 
@@ -72,7 +63,7 @@ export function renderBlock(spec: FormSpec, lang: Lang): string {
     + `<input id="${id}-consent" type="checkbox" name="consent" `
     + `value="yes" required> <span>${esc(consentLine(spec, lang))}`
     + `</span></label><button type="submit">${esc(w.send)}</button>`
-    + `<script>${FORM_SCRIPT}</script></form>`;
+    + "</form>";
 }
 
 /** One block for each language the form speaks. */

@@ -13,7 +13,7 @@ description: >-
 Generated from the `WEB_BLOCKS` of each package by `npm run gen`. Do
 not edit by hand. The same list, as data, is `org/web-blocks.json`.
 
-91 blocks in 16 families.
+92 blocks in 17 families.
 
 ## How a block is placed
 
@@ -27,14 +27,18 @@ A block of kind `mount` runs in the browser on an element. Kind
 `markup` is HTML and CSS pasted in. Kind `bake` runs at build time and
 its picture, video or file is what the page shows.
 
-Keep to the budget: a block that is over it is refused. Under reduced
-motion each block shows what its entry says.
+Keep to the budget: a block that is over it is refused. Page-level sum
+[judgment]: the blocks on one page together stay inside 100 KB of
+script before first paint and 250 KB in all, not each inside its own
+budget alone. Under reduced motion each block shows what its entry
+says.
 
 ## Families
 
 - [background](background.md): `bg-liquid`, `bg-retro`, `electric`
 - [camera](camera.md): `webcam-grid`
 - [embed](embed.md): `embed-target`
+- [form](form.md): `site-form`
 - [interact](interact.md): `audio-bed`, `cursor-piece`, `glow-surfaces`,
   `lanyard`, `live-cursors`, `loader-intro`, `micro-tactile`, `paper-fx`,
   `scene-events`

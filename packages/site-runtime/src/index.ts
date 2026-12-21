@@ -84,6 +84,8 @@ export * as webBClip from "./web-b/clip";
 export * as webBKtx2 from "./web-b/ktx2";
 // web-b atmos
 export * as webBAtmos from "./web-b/atmos";
+// web-b form
+export * as webBForm from "./web-b/form";
 // web-b loader
 export * as webBLoader from "./web-b/loader";
 // web-b msdf

@@ -15,6 +15,9 @@ export type StageFacts = {
   checked: boolean;
   /** The live check of the connected site passed. */
   live: boolean;
+  /** The order job has begun the build steps (after the client's
+   * approval of a concept), before any build round exists. */
+  buildStarted?: boolean;
 };
 
 export type StageRow = { stage: Stage; state: "done" | "current"
@@ -26,7 +29,7 @@ export function stageOf(f: StageFacts): Stage {
   if (f.live) return "live";
   if (f.built && f.checked) return "ready";
   if (f.built) return "checking";
-  return f.documentsIn ? "building" : "designing";
+  return f.documentsIn || f.buildStarted ? "building" : "designing";
 }
 
 /** The six rows, each done, current or next. */
@@ -35,13 +38,6 @@ export function timelineOf(f: StageFacts): StageRow[] {
   return STAGES.map((stage, i) => ({ stage, state: i < at
     || (stage === "paid" && f.paid) || (stage === "live" && f.live
       && i === at) ? "done" : i === at ? "current" : "next" }));
-}
-
-/** The day the order's period ends, when the order has one. */
-export function expectedOn(period: { end: string } | null | undefined,
-  f: StageFacts): string | null {
-  return period && !f.live && /^\d{4}-\d{2}-\d{2}$/.test(period.end)
-    ? period.end : null;
 }
 
 export type Staging = { url: string; pages: { path: string;

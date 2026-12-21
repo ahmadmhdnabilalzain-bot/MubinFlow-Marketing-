@@ -2,7 +2,7 @@
 
 ## START HERE (lead, 20 December 2026: new account)
 
-Updated: 2026-12-21T12:05Z
+Updated: 2026-12-21T14:40Z
 
 Rule 4uw: the lead pushes this file at least every 30 minutes while
 work runs. Live state is in "Running now" below. Rule 4ux: when load
@@ -39,6 +39,52 @@ of `claude/keen-hawking-l3f8cw`). Older state is in
   in parallel (image-look, mockup-still, mark-3d, relight-order; they
   append to web-bake-blocks.mjs and web-notes.mjs, resolve at merge).
   Chain E (cursor, fx, scroll blocks) starts after D merges. 24 running.
+- 14:40Z Owner rejected all five mubinflow.ae concepts; rules 4xr,
+  4xs (every concept carries the whole brief, all clients), 4xt (reads
+  as the client's sector; sector-leader study; fresh-eyes check), 4xu
+  (owner's site: written concepts first, no pictures until the owner
+  picks). W-OWN-SITE-3 remakes five written concepts. Merged
+  W-STAGING-2 r2 (start keeps NODE_OPTIONS) and FIX-SUITE-3 slice 8
+  (dense start check, WEB-10). GPU pod 2 boot-looped; terminated, no
+  pods; W-WEB-FIX-SITE finds the boot fault. Web vitest running.
+- 14:17: merged W-INSTANT-BUILD r3 (held-keys guard, 75 pinned;
+  host-prod 386/0) and W-WEB-FIX-SITE ui-bans (0 breaches). GPU
+  measure: pod 1 ran and was terminated (about USD 0.12); pod 2
+  approved within the USD 2 cap. Own site: the concept passed;
+  concept-preview (pictures) is running.
+- 14:00: merged W-STAGING-2 (Render deploys the integration branch;
+  sign-in form and health 200 live, lead re-checked) and
+  W-WEB-FIX-SITE r2. RunPod key saved on the environment
+  (api.runpod.io works; 60 GB volume, no pods). Next: GPU font
+  measure (cap USD 2), ui-bans lab breaches, held-list guard,
+  FIX-SUITE-3 slice 8. Own site: concept attempt 9 running.
+- 13:40: merged FIX-SUITE-3 3h, W-INSTANT-BUILD r2 and W-WEB-FIX-SITE
+  (accepted; lab rebuild 0 faults on six sites). Render web is on
+  Standard (owner clicked); Supabase sign-in vars set; W-STAGING-2
+  deploys from integration and proves sign-in. Open: host-prod
+  order-machines (held English lines, ruled: held list + guard),
+  W-WEB-FIX-SITE r2 (wrapLines, ledger-map, font LCP). Own site:
+  concept attempt 8 running.
+- 13:10: merged FIX-SUITE-3 (Arabic tests) and W-WEB-FIX-POOL, both
+  accepted. Owner approved the Render upgrade: the database is now
+  paid basic_256mb (no expiry); the web service cannot move from free
+  to paid by API, so the owner upgrades it in the dashboard. Platform
+  error pages hold Arabic in code (sent to FIX-SUITE-3); loader-intro
+  block sent to W-WEB-FIX-SITE. Own site: concept attempt 7 running.
+- 12:35: merged W-STAGING (web app live on free Render; full host
+  needs about 1 GB, owner asked for the paid size) and
+  W-REVIEW-SCRIPTFIRST (5 bugs). Own site: two concept runs refused by
+  the flow's gates; maker's revision prompt being fixed (gates kept).
+  Running: W-OWN-SITE-3, W-INSTANT-BUILD, W-WEB-FIX-SITE, -PLATFORM,
+  -POOL, FIX-SUITE-3.
+- 12:20: LEDGER 4xq (owner delegates technical web calls; lead set
+  contrast, 44 px, fonts, no loader). Merged review-memory,
+  script-first r2, social-doors, fix-suite-3 (perPeriod). Acceptance
+  records filed for 14 units. Checklist audits kept in lab/private;
+  their three branches wait for deletion once the fixes merge.
+  Started W-WEB-FIX-SITE, -PLATFORM, -POOL and W-REVIEW-SCRIPTFIRST.
+  Open: 4t ratchet (61 packs without a graded run against 60; graded
+  runs need the API, after go-live).
 - 12:05: LEDGER 4xe-4xp: owner judges own site (CD loop stays, judge
   off), Gemini relay key saved, form inbox kept private, Start opens the
   app, instant builds outside social with a progress bar, both website
@@ -60,7 +106,7 @@ of `claude/keen-hawking-l3f8cw`). Older state is in
   2 working days), 4xb (first day 5 working days). Merged craft cgi-vfx,
   sfx-music, plan-trace, ad-scripts r2, logo-scope, gs-lib-3d, gs-web-enums,
   gs-lib-ui, gs-lib-charts, gs-web-b, gs-static-people, result-lessons r2.
-  NOT merged: gs-wallet-pass (excluded by 4wy). Running: W-STAGING,
+  Left out: gs-wallet-pass (excluded by 4wy). Still running: staging,
   W-SCRIPT-FIRST, W-ADS-ROI, gs-social-doors, gs-film-finish, FIX-SUITE-3,
   W-RETRIEVAL r4, W-REVIEW-SEO r5 (zernio conflict), W-AD-SCRIPTS r3
   (reel segment 4060>4000, shapes into plan-trace).

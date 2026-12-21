@@ -101,6 +101,19 @@ async function paidOther(service: string, wiring: RunnerWiring,
   return { h, round };
 }
 
+/** Whether a line's text is one of the held lines of the client store
+ * (org/client-arabic/held.json), its {slots} filled with anything. */
+function heldText(text: string): boolean {
+  const held = JSON.parse(fs.readFileSync(path.resolve(__dirname,
+    "../../../org/client-arabic/held.json"), "utf8")).lines as Record<
+    string, Record<string, string | string[]>>;
+  const esc = (t: string) => t.replace(/[.*+?^$()|[\]\\]/g, "\\$&")
+    .replace(/\{\w+\}/g, "\u0000").split("\u0000").join(".+");
+  return Object.values(held).flatMap((g) => Object.values(g)).some((v) =>
+    new RegExp(`^${esc(Array.isArray(v) ? v.join("") : v)}$`)
+      .test(text));
+}
+
 describe("a signed paid event reaches each order machine", () => {
   it("website: the payment reaches order.json and the build step runs",
     async () => {
@@ -174,7 +187,12 @@ describe("a signed paid event reaches each order machine", () => {
     for (const m of said) {
       expect(m.en.length).toBeGreaterThan(5);
       if (marketingClientArabicShown("order")) {
-        expect(m.ar).toMatch(/[\u0600-\u06FF]/);
+        // Arabic letters, or a line the held store carries (4wa): its
+        // text is English in both fields, exactly
+        if (!/[\u0600-\u06FF]/.test(m.ar)) {
+          expect(heldText(m.en), m.en).toBe(true);
+          expect(m.ar).toBe(m.en);
+        }
       } else expect(m.ar).toBe(m.en);
     }
     await w.h.close();

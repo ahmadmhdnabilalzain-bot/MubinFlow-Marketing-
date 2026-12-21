@@ -1,0 +1,78 @@
+// Fonts of a built site (W-WEB-FIX-SITE, item 10): Inter and IBM Plex
+// Sans Arabic, both under the SIL Open Font License, self-hosted as
+// WOFF2 in /fonts with the licence beside them. Two families, three
+// weights (400, 500, 600). SF Pro and SF Arabic are never shipped: they
+// are reached only through the system stack (-apple-system, system-ui),
+// so every font-family of the page is rewritten to this one stack.
+import crypto from 'node:crypto';
+import fs from 'node:fs';
+import path from 'node:path';
+
+const SRC = path.join(path.dirname(new URL(import.meta.url).pathname),
+  'site-fonts');
+export const FONT_DIR = 'fonts';
+export const WEIGHTS = [400, 500, 600];
+export const FAMILIES = ['Inter', 'IBM Plex Sans Arabic'];
+// names written bare: a long line may be broken at a space, and a
+// newline inside a quoted name would drop the whole declaration
+export const STACK = 'Inter,IBM Plex Sans Arabic,-apple-system,'
+  + 'system-ui,Segoe UI,sans-serif';
+const FACES = [
+  { family: 'Inter', file: 'inter-latin', range: 'U+0000-00FF,U+0131,'
+    + 'U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+2000-206F,U+20AC,'
+    + 'U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD' },
+  { family: 'IBM Plex Sans Arabic', file: 'ibm-plex-sans-arabic-arabic',
+    range: 'U+0600-06FF,U+0750-077F,U+0870-088E,U+0890-0891,U+0897-08E1,'
+    + 'U+08E3-08FF,U+200C-200E,U+2010-2011,U+204F,U+2E41,U+FB50-FDFF,'
+    + 'U+FE70-FE74,U+FE76-FEFC' }];
+
+const hashOf = (b) => crypto.createHash('sha256').update(b).digest('hex')
+  .slice(0, 8);
+
+/** Copies the fonts into dir/fonts under hashed names; returns the
+ * @font-face CSS (one rule a line) and the files to preload. Latin
+ * only, unless `arabic` (a page of the site is Arabic). Only the 400
+ * weight of the face the first paint uses is preloaded; the others
+ * load when the text needs them, with font-display swap. */
+export function installFonts(dir, arabic = false) {
+  const to = path.join(dir, FONT_DIR);
+  fs.mkdirSync(to, { recursive: true });
+  const css = [];
+  const preload = [];
+  for (const f of FACES.filter((x) => arabic || x.family === 'Inter')) {
+    for (const w of WEIGHTS) {
+      const buf = fs.readFileSync(path.join(SRC, `${f.file}-${w}.woff2`));
+      const name = `${f.file}-${w}.${hashOf(buf)}.woff2`;
+      fs.writeFileSync(path.join(to, name), buf);
+      css.push(`@font-face{font-family:${f.family};font-style:normal;`
+        + `font-weight:${w};font-display:swap;font-synthesis:none;`
+        + `src:url(/${FONT_DIR}/${name}) format("woff2");`
+        + `unicode-range:${f.range}}`);
+      const first = arabic ? f.family !== 'Inter' : f.family === 'Inter';
+      if (first && w === 400) preload.push(`/${FONT_DIR}/${name}`);
+    }
+  }
+  for (const l of arabic ? ['Inter', 'IBM-Plex-Sans-Arabic']
+    : ['Inter']) {
+    fs.copyFileSync(path.join(SRC, `OFL-${l}.txt`),
+      path.join(to, `OFL-${l}.txt`));
+  }
+  return { css, preload };
+}
+
+const LIST = /serif|sans|system|-apple|["']/i;
+/** `font: <size>[/<line>] <families>`: the part after the size. */
+const UNIT = '[\\d.]+(?:px|rem|em|%|pt)';
+export const SHORT = new RegExp(`(\\bfont\\s*:\\s*(?:[a-z-]+\\s+)*${UNIT}`
+  + `(?:\\s*\\/\\s*${UNIT}?)?\\s+)([^;{}]+)`, 'gi');
+/** The page's font stacks, every one the site stack (a monospace stack
+ * stays). Custom properties named for a font are read the same way. */
+export function rewriteFamilies(html) {
+  const stack = (v) => (/mono/i.test(v) || !LIST.test(v) ? v
+    : ` ${STACK}`);
+  return html
+    .replace(SHORT, (m, k, v) => k + stack(v).trim())
+    .replace(/(font-family\s*:)([^;{}]+)/gi, (m, k, v) => k + stack(v))
+    .replace(/(--[\w-]*font[\w-]*\s*:)([^;{}]+)/gi, (m, k, v) => k
+      + stack(v));
+}
