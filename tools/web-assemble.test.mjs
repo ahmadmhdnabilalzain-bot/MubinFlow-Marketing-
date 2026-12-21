@@ -72,7 +72,8 @@ test('refuses in words: unknown id, schema, fallback, bake, no adapter',
     assert.match(await say(mount('shader-aurora', '', '  <i></i> ')),
       /no fallback content/);
     assert.match(await say(mount('video-fx-clip')), /bake block/);
-    assert.match(await say(mount('alpha-loop')), /no adapter/);
+    assert.match(await say(mount('ar-viewer')), /cannot be placed/);
+    assert.match(await say(mount('msdf-text')), /cannot be placed/);
     assert.match(await say('<div data-mf-block="fluid-ink"><p>x'),
       /never closed/);
   });
@@ -199,7 +200,8 @@ test('the block list reaches the maker as data, with the order\'s files',
   () => {
     const s = summaryOf();
     assert.match(s, /- fluid-ink: .*props: sim:integer=192/);
-    assert.ok(!/alpha-loop/.test(s));
+    assert.ok(!/ar-viewer/.test(s));
+    assert.ok(/alpha-loop/.test(s));
     assert.equal(blockNotes('', ['a']), '');
     const n = blockNotes(s, ['assets/a.glb']);
     assert.match(n, /\[DATA the blocks you may place/);

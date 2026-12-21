@@ -1,0 +1,579 @@
+w-reach-adapters (R2B-media): live proof, 21 December 2026 (LEDGER 4vy, 4kg)
+Branch claude/w-reach-adapters-media, from magical-wright-yhgtbn (089f3301).
+
+WHAT WAS MADE. Eleven web-b blocks are now placeable on a built page
+(each has one line in tools/lib/web-runtime/registry.mjs and an
+adapter in tools/lib/web-runtime/media/):
+  alpha-loop, hls-film                       (film.ts)
+  explode-product, clip-scrub, shatter-shards, screen-device,
+  ktx2-model, portal-scene                   (scene.ts, layer.ts)
+  post-grade, atmos-hero                     (hero.ts, stage.ts)
+  strands-hair                               (strands.ts; no file)
+With R2's ten, 21 of the 54 catalogue blocks can be placed.
+
+HOW THEY WORK. The page runtime is the same one bundle with its sha256
+in script-src; no CDN. Each adapter calls the block's own mount
+function with the props the assembler checked. The block keeps the
+model's no-script fallback in the page: with script off it shows; with
+script on it is kept for readers (opacity 0, not removed) and the
+canvas draws over it, so the host is as tall as without script. A
+block that cannot run (no WebGL, data saver, a file over budget) keeps
+its fallback and the host says data-mf-state="fallback" with the
+reason. Reduced motion: scene blocks draw one still frame, the film
+and the loop stay on their poster. The film and the screen clip are
+muted and pause when off screen (the blocks' own behaviour).
+
+WHAT THE ASSEMBLER NOW CHECKS (tools/lib/web-media-files.mjs), in words:
+  - every file prop is a file of this order (R2's rule, kept);
+  - a model is at most 1500000 bytes and a readable glTF;
+  - explode-product: at least two parts named part_ (or the prefix);
+  - clip-scrub: the model holds an animation clip (and the named one);
+  - shatter-shards: at least two nodes named shard_N;
+  - screen-device: the model has the named screen mesh;
+  - hls-film: the playlist and the poster are files of the order's
+    folder (written as page paths, so the site layer's picture rename
+    reaches them: found in the first live run, see FINDINGS 3);
+  - post-grade, atmos-hero, portal-scene have no file prop: they are
+    given the order's first model by name (props._files) or refused
+    "the order holds none".
+A bad prop, a file not on the order's list and a model with no parts
+are each refused in a sentence (tools/web-assemble-media.test.mjs).
+
+BLOCKS LEFT OUT (the assembler refuses each with its reason; the maker
+is not offered them):
+  ar-viewer: it opens the device's own AR session (camera permission)
+    and its viewer is a separate vendor script (model-viewer, a large
+    bundle of its own) that the one-script policy does not allow. Not
+    faked.
+  loader-intro: a full-screen intro over the page while files load is
+    the preloader curtain ban (ui-bans-3 item 117, 4sh-117).
+  msdf-text: needs a signed-distance font atlas and a shaper file; no
+    order holds either.
+  keys-scroll: its stops are written against the page's own elements in
+    code; a JSON prop cannot carry them (the markup group's call).
+  audio-bed: needs a manifest of sound files and a visible toggle the
+    order does not define.
+Not in this group: the web-a stage blocks and the markup and bake
+blocks (the other two groups).
+
+KTX2 (partial, said plainly). ktx2-model is placeable and draws the
+order's plain-texture model. KTX2 and Meshopt need WebAssembly; the
+page's script-src has no 'wasm-unsafe-eval', and a first run showed
+the CompileError in the console. So the block draws its fallbackUrl
+(the plain copy) and a KTX2-only model is not supported. Adding
+'wasm-unsafe-eval' to script-src would allow it; that is the lead's
+call (it loosens the CSP a little: wasm only, still no eval of text).
+
+BANS (docs/standards/ui-bans.md, -2, -3; checked with the code's
+scanText over every media block's mount text and props): no clash for
+any block placed. Cautions, not code bans: atmos-hero's fog and smoke
+ribbons can read as "dreamy haze" (ui-bans-2, the generator look);
+post-grade's bloom (on by default) and depth of field (off by default)
+sit near "bokeh on everything"; the mild warm grade in the adapter is
+not teal-and-orange; the hero rig has no rim light on purpose (the
+"every subject rim-lit" ban). Outside this group: depth-relight trips
+the parallax ban (scanText rule "parallax"), a stage-group block.
+
+WHAT RAN
+1. Each block alone on its own built page, through the assembler, at
+   390 and 1440 px in headless Chromium (software GL), normal, reduced
+   motion and no script:  node --import tsx tools/live/web-media/
+   prove.mjs <dir>.  The stand-in files are made by code
+   (tools/live/web-blocks/fixtures.mjs): models, a still, two clips and
+   a film packed to HLS. Each block was brought into view and read
+   there (blocks draw only while seen).
+2. One stand-in UAE order through the flow's own build step
+   (tools/live/web-media/live.mjs, the same path as
+   tools/web-assemble-live.mjs), a fictional oud house, Dar Al Oud,
+   Deira. The draft is a real Sonnet 5.5 call on the session
+   (claudeAsk, no API key); the review is held (4ts). No fal call.
+   The maker was told the block list and the order's files (a burner
+   model with named parts, a phone model, a screen clip, a film folder
+   and one picture); the concept's hero treatment names three blocks.
+Stood in (4tr): earlier steps are filed records (the seed); the one
+picture is drawn in Chromium; no look is judged here. Lighthouse is
+not on this machine (SEO_GEO_VITALS=off, the flow's own switch).
+
+THE ORDER
+  state before: website-build   after: approve   spend: ok
+  blocks placed by the model: explode-product, screen-device, hls-film
+  runtime: 1421328 bytes, gzip 406224 (budget 450000), script-src holds
+  its one hash. Cost of the accepted run: USD 0.25.
+
+MEASURED, per block (each on its own page; numbers only):
+"draws" are WebGL or canvas draw calls; "frames in the last second" is
+read while the block is in view; a film and a loop draw no canvas, so
+their proof is the video state (readyState/playing/seconds).
+
+alpha-loop
+  runtime alone: 7051 bytes, gzip 3114
+  390 px normal: console errors 0
+    page frames: draws 0, frames that drew 0, last second 0; mounted 1/1;
+        reduced=false
+    in view: alpha-loop: draws 0, frames in the last second 0, video
+        4/playing/1.34s
+    alpha-loop: state mounted, canvases 0, text 0 chars, 390x420 px, shown
+        true
+  390 px reduced-motion: console errors 0
+    page frames: draws 0, frames that drew 0, last second 0; mounted 1/1;
+        reduced=true
+    in view: alpha-loop: draws 0, frames in the last second 0
+    alpha-loop: state mounted, canvases 0, text 0 chars, 390x420 px, shown
+        true
+  390 px no-script: console errors 0
+    alpha-loop: state null, canvases 0, text 0 chars, 390x420 px, shown true
+  1440 px normal: console errors 0
+    page frames: draws 0, frames that drew 0, last second 0; mounted 1/1;
+        reduced=false
+    in view: alpha-loop: draws 0, frames in the last second 0, video
+        4/playing/1.33s
+    alpha-loop: state mounted, canvases 0, text 0 chars, 1440x810 px, shown
+        true
+  1440 px reduced-motion: console errors 0
+    page frames: draws 0, frames that drew 0, last second 0; mounted 1/1;
+        reduced=true
+    in view: alpha-loop: draws 0, frames in the last second 0
+    alpha-loop: state mounted, canvases 0, text 0 chars, 1440x960 px, shown
+        true
+  1440 px no-script: console errors 0
+    alpha-loop: state null, canvases 0, text 0 chars, 1440x420 px, shown true
+
+hls-film
+  runtime alone: 598384 bytes, gzip 190166
+  390 px normal: console errors 0
+    page frames: draws 0, frames that drew 0, last second 0; mounted 1/1;
+        reduced=false
+    in view: hls-film: draws 0, frames in the last second 0, video
+        4/playing/3.19s, film playing
+    hls-film: state mounted, canvases 0, text 0 chars, 390x420 px, shown true
+  390 px reduced-motion: console errors 0
+    page frames: draws 0, frames that drew 0, last second 0; mounted 1/1;
+        reduced=true
+    in view: hls-film: draws 0, frames in the last second 0, video
+        0/paused/0.00s
+    hls-film: state mounted, canvases 0, text 9 chars, 390x420 px, shown true
+  390 px no-script: console errors 0
+    hls-film: state null, canvases 0, text 0 chars, 390x420 px, shown true
+  1440 px normal: console errors 0
+    page frames: draws 0, frames that drew 0, last second 0; mounted 1/1;
+        reduced=false
+    in view: hls-film: draws 0, frames in the last second 0, video
+        4/playing/3.24s, film playing
+    hls-film: state mounted, canvases 0, text 0 chars, 1440x810 px, shown true
+  1440 px reduced-motion: console errors 0
+    page frames: draws 0, frames that drew 0, last second 0; mounted 1/1;
+        reduced=true
+    in view: hls-film: draws 0, frames in the last second 0, video
+        0/paused/0.00s
+    hls-film: state mounted, canvases 0, text 9 chars, 1440x810 px, shown true
+  1440 px no-script: console errors 0
+    hls-film: state null, canvases 0, text 0 chars, 1440x420 px, shown true
+
+explode-product
+  runtime alone: 819124 bytes, gzip 215505
+  390 px normal: console errors 0
+    page frames: draws 1530, frames that drew 306, last second 60; mounted
+        1/1; reduced=false
+    in view: explode-product: draws 1085, frames in the last second 60,
+        explode progress 0.621, at 0, 900, 1800 px down: 0.621 / 0.621 / 0.621
+    explode-product: state mounted, canvases 1, text 108 chars, 390x420 px,
+        shown true
+  390 px reduced-motion: console errors 0
+    page frames: draws 10, frames that drew 0, last second 0; mounted 1/1;
+        reduced=true
+    in view: explode-product: draws 0, frames in the last second 0, explode
+        progress 0.000, at 0, 900, 1800 px down: 0.000 / 0.000 / 0.000
+    explode-product: state mounted, canvases 1, text 108 chars, 390x420 px,
+        shown true
+  390 px no-script: console errors 0
+    explode-product: state null, canvases 0, text 87 chars, 390x420 px, shown
+        true
+  1440 px normal: console errors 0
+    page frames: draws 1525, frames that drew 305, last second 60; mounted
+        1/1; reduced=false
+    in view: explode-product: draws 1090, frames in the last second 60,
+        explode progress 0.621, at 0, 900, 1800 px down: 0.621 / 0.621 / 0.621
+    explode-product: state mounted, canvases 1, text 108 chars, 1440x420 px,
+        shown true
+  1440 px reduced-motion: console errors 0
+    page frames: draws 10, frames that drew 0, last second 0; mounted 1/1;
+        reduced=true
+    in view: explode-product: draws 0, frames in the last second 0, explode
+        progress 0.000, at 0, 900, 1800 px down: 0.000 / 0.000 / 0.000
+    explode-product: state mounted, canvases 1, text 108 chars, 1440x420 px,
+        shown true
+  1440 px no-script: console errors 0
+    explode-product: state null, canvases 0, text 87 chars, 1440x420 px, shown
+        true
+
+clip-scrub
+  runtime alone: 815343 bytes, gzip 214034
+  390 px normal: console errors 0
+    page frames: draws 196, frames that drew 196, last second 60; mounted 1/1;
+        reduced=false
+    in view: clip-scrub: draws 108, frames in the last second 60
+    clip-scrub: state mounted, canvases 1, text 87 chars, 390x420 px, shown
+        true
+  390 px reduced-motion: console errors 0
+    page frames: draws 2, frames that drew 0, last second 0; mounted 1/1;
+        reduced=true
+    in view: clip-scrub: draws 0, frames in the last second 0
+    clip-scrub: state mounted, canvases 1, text 87 chars, 390x420 px, shown
+        true
+  390 px no-script: console errors 0
+    clip-scrub: state null, canvases 0, text 87 chars, 390x420 px, shown true
+  1440 px normal: console errors 0
+    page frames: draws 196, frames that drew 196, last second 60; mounted 1/1;
+        reduced=false
+    in view: clip-scrub: draws 108, frames in the last second 60
+    clip-scrub: state mounted, canvases 1, text 87 chars, 1440x420 px, shown
+        true
+  1440 px reduced-motion: console errors 0
+    page frames: draws 2, frames that drew 0, last second 0; mounted 1/1;
+        reduced=true
+    in view: clip-scrub: draws 0, frames in the last second 0
+    clip-scrub: state mounted, canvases 1, text 87 chars, 1440x420 px, shown
+        true
+  1440 px no-script: console errors 0
+    clip-scrub: state null, canvases 0, text 87 chars, 1440x420 px, shown true
+
+shatter-shards
+  runtime alone: 809497 bytes, gzip 212215
+  390 px normal: console errors 0
+    page frames: draws 198, frames that drew 198, last second 60; mounted 1/1;
+        reduced=false
+    in view: shatter-shards: draws 108, frames in the last second 60
+    shatter-shards: state mounted, canvases 1, text 87 chars, 390x420 px,
+        shown true
+  390 px reduced-motion: console errors 0
+    page frames: draws 2, frames that drew 0, last second 0; mounted 1/1;
+        reduced=true
+    in view: shatter-shards: draws 0, frames in the last second 0
+    shatter-shards: state mounted, canvases 1, text 87 chars, 390x420 px,
+        shown true
+  390 px no-script: console errors 0
+    shatter-shards: state null, canvases 0, text 87 chars, 390x420 px, shown
+        true
+  1440 px normal: console errors 0
+    page frames: draws 197, frames that drew 197, last second 60; mounted 1/1;
+        reduced=false
+    in view: shatter-shards: draws 108, frames in the last second 60
+    shatter-shards: state mounted, canvases 1, text 87 chars, 1440x420 px,
+        shown true
+  1440 px reduced-motion: console errors 0
+    page frames: draws 2, frames that drew 0, last second 0; mounted 1/1;
+        reduced=true
+    in view: shatter-shards: draws 0, frames in the last second 0
+    shatter-shards: state mounted, canvases 1, text 87 chars, 1440x420 px,
+        shown true
+  1440 px no-script: console errors 0
+    shatter-shards: state null, canvases 0, text 87 chars, 1440x420 px, shown
+        true
+
+screen-device
+  runtime alone: 815871 bytes, gzip 214093
+  390 px normal: console errors 0
+    page frames: draws 402, frames that drew 201, last second 60; mounted 1/1;
+        reduced=false
+    in view: screen-device: draws 216, frames in the last second 60, video
+        4/playing/1.30s
+    screen-device: state mounted, canvases 1, text 0 chars, 390x420 px, shown
+        true
+  390 px reduced-motion: console errors 0
+    page frames: draws 4, frames that drew 0, last second 0; mounted 1/1;
+        reduced=true
+    in view: screen-device: draws 0, frames in the last second 0
+    screen-device: state mounted, canvases 1, text 0 chars, 390x420 px, shown
+        true
+  390 px no-script: console errors 0
+    screen-device: state null, canvases 0, text 0 chars, 390x420 px, shown
+        true
+  1440 px normal: console errors 0
+    page frames: draws 388, frames that drew 194, last second 60; mounted 1/1;
+        reduced=false
+    in view: screen-device: draws 218, frames in the last second 60, video
+        4/playing/1.31s
+    screen-device: state mounted, canvases 1, text 0 chars, 1440x420 px, shown
+        true
+  1440 px reduced-motion: console errors 0
+    page frames: draws 4, frames that drew 0, last second 0; mounted 1/1;
+        reduced=true
+    in view: screen-device: draws 0, frames in the last second 0
+    screen-device: state mounted, canvases 1, text 0 chars, 1440x420 px, shown
+        true
+  1440 px no-script: console errors 0
+    screen-device: state null, canvases 0, text 0 chars, 1440x420 px, shown
+        true
+
+ktx2-model
+  runtime alone: 805062 bytes, gzip 210284
+  390 px normal: console errors 0
+    page frames: draws 196, frames that drew 196, last second 60; mounted 1/1;
+        reduced=false
+    in view: ktx2-model: draws 108, frames in the last second 60
+    ktx2-model: state mounted, canvases 1, text 87 chars, 390x420 px, shown
+        true
+  390 px reduced-motion: console errors 0
+    page frames: draws 2, frames that drew 0, last second 0; mounted 1/1;
+        reduced=true
+    in view: ktx2-model: draws 0, frames in the last second 0
+    ktx2-model: state mounted, canvases 1, text 87 chars, 390x420 px, shown
+        true
+  390 px no-script: console errors 0
+    ktx2-model: state null, canvases 0, text 87 chars, 390x420 px, shown true
+  1440 px normal: console errors 0
+    page frames: draws 196, frames that drew 196, last second 60; mounted 1/1;
+        reduced=false
+    in view: ktx2-model: draws 108, frames in the last second 60
+    ktx2-model: state mounted, canvases 1, text 87 chars, 1440x420 px, shown
+        true
+  1440 px reduced-motion: console errors 0
+    page frames: draws 2, frames that drew 0, last second 0; mounted 1/1;
+        reduced=true
+    in view: ktx2-model: draws 0, frames in the last second 0
+    ktx2-model: state mounted, canvases 1, text 87 chars, 1440x420 px, shown
+        true
+  1440 px no-script: console errors 0
+    ktx2-model: state null, canvases 0, text 87 chars, 1440x420 px, shown true
+
+portal-scene
+  runtime alone: 810540 bytes, gzip 212364
+  390 px normal: console errors 0
+    page frames: draws 579, frames that drew 193, last second 60; mounted 1/1;
+        reduced=false
+    in view: portal-scene: draws 327, frames in the last second 60
+    portal-scene: state mounted, canvases 1, text 87 chars, 390x420 px, shown
+        true
+  390 px reduced-motion: console errors 0
+    page frames: draws 6, frames that drew 0, last second 0; mounted 1/1;
+        reduced=true
+    in view: portal-scene: draws 0, frames in the last second 0
+    portal-scene: state mounted, canvases 1, text 87 chars, 390x420 px, shown
+        true
+  390 px no-script: console errors 0
+    portal-scene: state null, canvases 0, text 87 chars, 390x420 px, shown
+        true
+  1440 px normal: console errors 0
+    page frames: draws 582, frames that drew 194, last second 60; mounted 1/1;
+        reduced=false
+    in view: portal-scene: draws 327, frames in the last second 60
+    portal-scene: state mounted, canvases 1, text 87 chars, 1440x420 px, shown
+        true
+  1440 px reduced-motion: console errors 0
+    page frames: draws 6, frames that drew 0, last second 0; mounted 1/1;
+        reduced=true
+    in view: portal-scene: draws 0, frames in the last second 0
+    portal-scene: state mounted, canvases 1, text 87 chars, 1440x420 px, shown
+        true
+  1440 px no-script: console errors 0
+    portal-scene: state null, canvases 0, text 87 chars, 1440x420 px, shown
+        true
+
+post-grade
+  runtime alone: 841893 bytes, gzip 219949
+  390 px normal: console errors 0
+    page frames: draws 3078, frames that drew 162, last second 52; mounted
+        1/1; reduced=false
+    in view: post-grade: draws 1881, frames in the last second 52
+    post-grade: state mounted, canvases 1, text 87 chars, 390x420 px, shown
+        true
+  390 px reduced-motion: console errors 0
+    page frames: draws 38, frames that drew 0, last second 0; mounted 1/1;
+        reduced=true
+    in view: post-grade: draws 0, frames in the last second 0
+    post-grade: state mounted, canvases 1, text 87 chars, 390x420 px, shown
+        true
+  390 px no-script: console errors 0
+    post-grade: state null, canvases 0, text 87 chars, 390x420 px, shown true
+  1440 px normal: console errors 0
+    page frames: draws 484, frames that drew 22, last second 5; mounted 1/1;
+        reduced=false
+    in view: post-grade: draws 264, frames in the last second 5
+    post-grade: state mounted, canvases 1, text 87 chars, 1440x420 px, shown
+        true
+  1440 px reduced-motion: console errors 0
+    page frames: draws 44, frames that drew 0, last second 0; mounted 1/1;
+        reduced=true
+    in view: post-grade: draws 0, frames in the last second 0
+    post-grade: state mounted, canvases 1, text 87 chars, 1440x420 px, shown
+        true
+  1440 px no-script: console errors 0
+    post-grade: state null, canvases 0, text 87 chars, 1440x420 px, shown true
+
+atmos-hero
+  runtime alone: 815413 bytes, gzip 214353
+  390 px normal: console errors 0
+    page frames: draws 573, frames that drew 191, last second 60; mounted 1/1;
+        reduced=false
+    in view: atmos-hero: draws 324, frames in the last second 60
+    atmos-hero: state mounted, canvases 1, text 87 chars, 390x420 px, shown
+        true
+  390 px reduced-motion: console errors 0
+    page frames: draws 6, frames that drew 0, last second 0; mounted 1/1;
+        reduced=true
+    in view: atmos-hero: draws 0, frames in the last second 0
+    atmos-hero: state mounted, canvases 1, text 87 chars, 390x420 px, shown
+        true
+  390 px no-script: console errors 0
+    atmos-hero: state null, canvases 0, text 87 chars, 390x420 px, shown true
+  1440 px normal: console errors 0
+    page frames: draws 356, frames that drew 89, last second 26; mounted 1/1;
+        reduced=false
+    in view: atmos-hero: draws 196, frames in the last second 27
+    atmos-hero: state mounted, canvases 1, text 87 chars, 1440x420 px, shown
+        true
+  1440 px reduced-motion: console errors 0
+    page frames: draws 8, frames that drew 0, last second 0; mounted 1/1;
+        reduced=true
+    in view: atmos-hero: draws 0, frames in the last second 0
+    atmos-hero: state mounted, canvases 1, text 87 chars, 1440x420 px, shown
+        true
+  1440 px no-script: console errors 0
+    atmos-hero: state null, canvases 0, text 87 chars, 1440x420 px, shown true
+
+strands-hair
+  runtime alone: 544466 bytes, gzip 138483
+  390 px normal: console errors 0
+    page frames: draws 410, frames that drew 205, last second 60; mounted 1/1;
+        reduced=false
+    in view: strands-hair: draws 218, frames in the last second 60
+    strands-hair: state mounted, canvases 1, text 87 chars, 390x420 px, shown
+        true
+  390 px reduced-motion: console errors 0
+    page frames: draws 2, frames that drew 0, last second 0; mounted 1/1;
+        reduced=true
+    in view: strands-hair: draws 0, frames in the last second 0
+    strands-hair: state mounted, canvases 1, text 87 chars, 390x420 px, shown
+        true
+  390 px no-script: console errors 0
+    strands-hair: state null, canvases 0, text 87 chars, 390x420 px, shown
+        true
+  1440 px normal: console errors 0
+    page frames: draws 156, frames that drew 78, last second 19; mounted 1/1;
+        reduced=false
+    in view: strands-hair: draws 74, frames in the last second 20
+    strands-hair: state mounted, canvases 1, text 87 chars, 1440x420 px, shown
+        true
+  1440 px reduced-motion: console errors 0
+    page frames: draws 2, frames that drew 0, last second 0; mounted 1/1;
+        reduced=true
+    in view: strands-hair: draws 0, frames in the last second 0
+    strands-hair: state mounted, canvases 1, text 87 chars, 1440x420 px, shown
+        true
+  1440 px no-script: console errors 0
+    strands-hair: state null, canvases 0, text 87 chars, 1440x420 px, shown
+        true
+
+ORDER PAGE (three blocks, the model's own page; the flow's build):
+390 px normal: console errors 0
+  page frames (nothing in view yet): draws 1288, drew 320, last second 0;
+      mounted 3/3; reduced=false
+  in view: explode-product: draws 1075, frames in the last second 60, explode
+      progress 1.000, at 0, 900, 1800 px down: 0.000 / 0.500 / 1.000
+  in view: screen-device: draws 211, frames in the last second 60, video
+      4/playing/1.79s
+  in view: hls-film: draws 2, frames in the last second 0, video
+      4/playing/1.70s, film playing
+  explode-product: state mounted, canvases 1, text 118 chars, 294x900 px,
+      shown true
+  screen-device: state mounted, canvases 1, text 67 chars, 294x228 px, shown
+      true
+  hls-film: state mounted, canvases 0, text 46 chars, 294x165 px, shown true
+390 px reduced-motion: console errors 0
+  page frames (nothing in view yet): draws 14, drew 0, last second 0; mounted
+      3/3; reduced=true
+  in view: explode-product: draws 0, frames in the last second 0, explode
+      progress 0.000, at 0, 900, 1800 px down: 0.000 / 0.000 / 0.000
+  in view: screen-device: draws 0, frames in the last second 0
+  in view: hls-film: draws 0, frames in the last second 0, video
+      0/paused/0.00s
+  explode-product: state mounted, canvases 1, text 118 chars, 294x900 px,
+      shown true
+  screen-device: state mounted, canvases 1, text 67 chars, 294x228 px, shown
+      true
+  hls-film: state mounted, canvases 0, text 56 chars, 294x165 px, shown true
+390 px no-script: console errors 0
+  explode-product: state null, canvases 0, text 98 chars, 294x253 px, shown
+      true
+  screen-device: state null, canvases 0, text 67 chars, 294x228 px, shown true
+  hls-film: state null, canvases 0, text 46 chars, 294x239 px, shown true
+1440 px normal: console errors 0
+  page frames (nothing in view yet): draws 1288, drew 320, last second 0;
+      mounted 3/3; reduced=false
+  in view: explode-product: draws 1075, frames in the last second 60, explode
+      progress 1.000, at 0, 900, 1800 px down: 0.000 / 0.500 / 1.000
+  in view: screen-device: draws 211, frames in the last second 60, video
+      4/playing/1.80s
+  in view: hls-film: draws 2, frames in the last second 0, video
+      4/playing/1.72s, film playing
+  explode-product: state mounted, canvases 1, text 118 chars, 1008x900 px,
+      shown true
+  screen-device: state mounted, canvases 1, text 67 chars, 1008x301 px, shown
+      true
+  hls-film: state mounted, canvases 0, text 46 chars, 1008x567 px, shown true
+1440 px reduced-motion: console errors 0
+  page frames (nothing in view yet): draws 14, drew 0, last second 0; mounted
+      3/3; reduced=true
+  in view: explode-product: draws 0, frames in the last second 0, explode
+      progress 0.000, at 0, 900, 1800 px down: 0.000 / 0.000 / 0.000
+  in view: screen-device: draws 0, frames in the last second 0
+  in view: hls-film: draws 0, frames in the last second 0, video
+      0/paused/0.00s
+  explode-product: state mounted, canvases 1, text 118 chars, 1008x900 px,
+      shown true
+  screen-device: state mounted, canvases 1, text 67 chars, 1008x301 px, shown
+      true
+  hls-film: state mounted, canvases 0, text 56 chars, 1008x567 px, shown true
+1440 px no-script: console errors 0
+  explode-product: state null, canvases 0, text 98 chars, 1008x326 px, shown
+      true
+  screen-device: state null, canvases 0, text 67 chars, 1008x301 px, shown
+      true
+  hls-film: state null, canvases 0, text 46 chars, 1008x319 px, shown true
+
+TESTS
+  node --test tools/web-assemble*.test.mjs tools/website*.test.mjs
+    118 pass, 0 fail (R2 left 104; 14 new in tools/web-assemble-media
+    .test.mjs; 3 of R2's lines changed on purpose: alpha-loop is now
+    placeable, so the "no adapter" case uses ar-viewer and msdf-text
+    and the block list holds alpha-loop).
+  New tests: all ten media blocks have an adapter; video blocks and
+  model blocks mount and bundle with one matching hash; blocks with no
+  file prop get the order's model; the KTX2 block mounts with its plain
+  copy; a bad prop is refused in words; a file not on the order's list
+  is refused (a CDN address, a path out of the folder, a missing film
+  file); parts, clip, shards and screen mesh are checked; a model too
+  large or not a model is refused; an order with no model refuses the
+  three that need one; each unplaceable block is refused with its
+  reason; strands mounts with no file; a folder is listed once.
+  node tools/check-lines.mjs ok; node tools/pool.mjs ingest-check ok;
+  node tools/gen-web-blocks.mjs --check up to date. No file of
+  packages/site-runtime was touched, so its vitest is unchanged.
+
+FINDINGS FOR THE LEAD
+1. One copy of three.js. A model drawn by a second copy of three (the
+   adapters import it from tools/, the blocks from the runtime package)
+   fails at the first draw ("intersectsFrustum is not a function").
+   tools/lib/web-bundle.mjs now resolves every three import from the
+   runtime's own install.
+2. Runtime weight. A scene block brings three.js: one alone is 190 to
+   215 KB gzip, the film 190 KB (hls.js), strands 138 KB. The budget of
+   450000 gzip holds about two scene blocks plus a film (the order
+   above: 406224). Four scene blocks on one page are refused in words
+   ("the runtime is N gzip bytes"), as R2 built it. The lead may want
+   a per-page rule in the maker's text; I did not change the budget.
+3. The site layer renames pictures to SEO names and rewrites their
+   paths in the HTML. A film's poster written as "poster.jpg" (relative
+   to its folder) was not rewritten and returned 404 in the first live
+   run. The assembler now writes the film's paths in full.
+4. A second order file kind: the maker was offered a film FOLDER, which
+   the build now copies whole (takeAssets keeps a folder's shape) and
+   lists once in the block notes.
+5. The adapters are not type-checked by the repo (esbuild builds them).
+   They were checked once with tsc against the runtime's config: no
+   error in the media files.
+6. Phone: models over 800000 bytes fall to the fallback on a phone (the
+   runtime's own budget); the assembler refuses only over 1500000.
+7. post-grade at 1440 px on software GL draws about 5 frames a second
+   (bloom plus reflection plus depth of field). A real GPU is faster;
+   dof is off and reflect is off by default.
