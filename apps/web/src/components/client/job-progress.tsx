@@ -56,13 +56,13 @@ type T = (k: string, v?: Record<string, string | number>) => string;
  * the client reads that it takes a little longer. */
 function Bar({ p, t }: { p: Progress; t: T }) {
   const w = minutesWords(p.left);
-  const left = p.current === "live" || p.current === "ready" ? null
-    : p.slower || p.left === 0 ? t("slower")
+  const left = p.current === "live" || p.current === "ready"
+    || p.waiting ? null : p.slower || p.left === 0 ? t("slower")
       : w.hours === 0 ? t("leftMinutes", { n: w.minutes })
         : t("leftHours", { h: w.hours, m: w.minutes });
   return <div data-testid="bar" className="mb-4 grid gap-1.5">
     <p className="app-t-label m-0" data-testid="bar-step">
-      {t(`doing.${p.current}`)}</p>
+      {p.waiting ? t("yourTurn") : t(`doing.${p.current}`)}</p>
     <div role="progressbar" aria-valuemin={0} aria-valuemax={100}
       aria-valuenow={p.percent} aria-label={t("title")}
       className="h-2 overflow-hidden rounded-full bg-app-line-strong">

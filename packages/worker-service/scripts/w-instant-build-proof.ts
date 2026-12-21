@@ -13,6 +13,7 @@ import { SERVICE_DEFAULTS } from "../src/settings";
 import { JOBS } from "../src/jobs-table";
 import { PAID_STEPS, isClientStep } from "../src/order-steps";
 import { loadTable } from "../src/step-times";
+import { orderClockOf } from "../src/order-clock";
 import { clockOf } from "../../../apps/web/src/lib/job-clock";
 import type { StageFacts } from "../../../apps/web/src/lib/job-stage";
 import type { JobEnv } from "../src/jobs";
@@ -37,6 +38,7 @@ const ports: WebsiteOrderPorts = {
   maySpend: async () => ({ ok: true }),
   run: async (_c, _o, step) => {
     clock += (TOOK[step] ?? 0) * 60_000; i++;
+    order = await orderClockOf(records, "demo", iso());
     console.log(`  step done: ${step.padEnd(26)} ${bar()}`);
     return { ok: true };
   },
@@ -52,15 +54,19 @@ const row = JOBS.find((j) => j.id === "website-order")!;
 const kind = { record: "website-order", ports, isClient: isClientStep,
   paid: PAID_STEPS, now: () => clock };
 
-const facts = (): StageFacts => ({ paid: i > 0, documentsIn: i > 7,
-  built: i > 9, checked: i > 9, live: false });
+let order: Awaited<ReturnType<typeof orderClockOf>> = null;
+const facts = (): StageFacts => ({ paid: i > 0, documentsIn: false,
+  built: i > 9, checked: i > 9, live: false,
+  buildStarted: order?.stage === "building" });
 const bar = () => {
-  const p = clockOf(facts(), { now: iso() });
-  return `BAR ${p.current} ${p.done}/${p.total} left=${p.left}min `
+  const p = clockOf(facts(), { now: iso(), order });
+  return `BAR ${p.current} ${p.done}/${p.total} `
+    + (p.waiting ? "YOUR TURN (no time shown) " : `left=${p.left}min `)
     + `${p.percent}% slower=${p.slower}`;
 };
 const seen = new Set<string>();
 async function show(label: string) {
+  order = await orderClockOf(records, "demo", iso());
   console.log(`\n-- ${label} (stand-in time ${iso().slice(11, 16)} UTC) --`);
   for (const m of await queuedMessages(records, "demo")) {
     if (seen.has(m.key)) continue;

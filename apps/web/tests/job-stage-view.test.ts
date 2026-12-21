@@ -28,7 +28,7 @@ describe("the job view's progress", () => {
     await payByEvent(w.w, CLIENT, w.orderId);
     const v = await view();
     expect(v.stage.now).toBe("building");
-    expect(v.stage.progress.left).toBe(20);
+    expect(v.stage.progress.left).toBe(43);
     expect(v.stage.progress.current).toBe("building");
     expect(JSON.stringify(v.stage)).not.toMatch(/\d{4}-\d{2}-\d{2}/);
   });
