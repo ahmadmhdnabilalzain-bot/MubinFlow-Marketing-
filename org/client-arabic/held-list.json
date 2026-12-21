@@ -83,6 +83,24 @@
   "social.start.split.cinematic",
   "social.start.split.hint",
   "social.start.split.motion",
-  "social.start.split.save"
+  "social.start.split.save",
+  "timeline.approved",
+  "timeline.brief-amended",
+  "timeline.brief-signed",
+  "timeline.build-finished",
+  "timeline.build-started",
+  "timeline.change-asked",
+  "timeline.concept-picked",
+  "timeline.concepts-asked",
+  "timeline.concepts-shown",
+  "timeline.delivered",
+  "timeline.empty",
+  "timeline.open",
+  "timeline.order-placed",
+  "timeline.paid",
+  "timeline.pictures-made",
+  "timeline.ready-for-review",
+  "timeline.site-live",
+  "timeline.title"
  ]
 }

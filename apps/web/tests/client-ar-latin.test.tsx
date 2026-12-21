@@ -6,6 +6,12 @@
 // line fails here, with the route and the words.
 import { prerender } from "react-dom/static";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
+import held from "../../../org/client-arabic/held.json";
+
+// LEDGER 4wa: the timeline's lines (4yn) are held in English until their
+// Arabic passes the gate. Only those pinned lines are let through here.
+const HELD = Object.values(held.lines.timeline).map((v) => v.join(""))
+  .sort((a, b) => b.length - a.length);
 
 const hoisted = vi.hoisted(() => ({
   lang: { value: "en" as "en" | "ar" },
@@ -76,6 +82,10 @@ const tier = { tier: "standard", lines: [line("reel on tiktok, 15 seconds"),
 grossFils: 96_000 };
 const ok = <T,>(value: T) => ({ ok: true as const, value });
 
+vi.mock("../src/server/data/mine-timeline", () => ({
+  timelineOfClient: async () => ok([{ step: "paid",
+    at: "2026-12-01T09:00:00.000Z", href: "/client/orders" }]),
+}));
 vi.mock("../src/server/data/mine-money", () => ({
   moneyOf: async () => ok({ orders: [order],
     invoices: [{ number: "INV-2026-0001", issuedOn: "2026-12-01",
@@ -200,7 +210,7 @@ const strip = (html: string) => {
   let t = html.replace(/<(script|style)[\s\S]*?<\/\1>/g, " ")
     .replace(/<[^>]*>/g, " ").replace(/&#x27;|&#39;/g, "'")
     .replace(/&amp;/g, "&").replace(/&quot;/g, '"');
-  for (const d of DATA) t = t.split(d).join(" ");
+  for (const d of [...HELD, ...DATA]) t = t.split(d).join(" ");
   return t.replace(/\s+/g, " ");
 };
 const ENGLISH = /[A-Za-z][A-Za-z'-]+(?:[\s,.;:!?-]+[A-Za-z][A-Za-z'-]+)+/g;
