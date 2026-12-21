@@ -54,9 +54,9 @@ export const liveOrders = {
       + 'the right and a scribble underline below the headline. '
       + ART('from warm ochre to deep terracotta')
       + ' The studio applies the print look over that artwork, so the '
-      + 'finished first post shows print dots in warm tones, not a smooth '
-      + 'gradient: that is what we asked for. Our Instagram handle is '
-      + '@souqkeepsakes.ae.',
+      + 'finished first post shows print dots, in whatever colours the '
+      + 'look gives, not a smooth gradient: that is what we asked for. '
+      + 'Our Instagram handle is @souqkeepsakes.ae.',
     tone: 'warm, local, a little playful' },
   performance: [] },
   b: { client: 'marina-nest', count: 2, art: ['#9ec3d9', '#274b63'],

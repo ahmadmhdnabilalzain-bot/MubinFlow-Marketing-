@@ -385,6 +385,7 @@
     "tools/seat-sees-social-live.mjs",
     "tools/seat-sees-website-live.mjs",
     "tools/social-video-live.mjs",
+    "tools/social-design-live.mjs",
     "tools/web-assemble-live.mjs",
     "tools/web-adapters-live.mjs",
     "tools/web-reach-stage-live.mjs",
