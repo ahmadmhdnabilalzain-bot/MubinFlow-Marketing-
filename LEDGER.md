@@ -4036,3 +4036,12 @@ The owner's words are in
   pass mark and the 4sd bans, like our own site (4wq). Never drawn by
   hand or by a side brief. Runs after the builds freeze, beside the
   own-site order.
+- **4wy** (2026-12-21) Owner, on rival rows for naming, brand strategy,
+  packaging design and digital business-card platforms: "exclude all
+  four from the logo service at launch, because they are separate
+  services and we don't offer them". Rule: the logo service makes no
+  names, strategy, packaging or digital cards (wallet passes included).
+  Rival rows for those are exceptions of kind `logo-scope`: every row
+  of the card platforms, and the work rows of the naming, strategy and
+  packaging studios (their price rows stay under 4ro). Unit
+  W-LOGO-SCOPE.
