@@ -5,6 +5,9 @@
 // step, starts work, or is whole. No step waits on a person of ours.
 import { marketingClientLine } from "@payroll/contract";
 import { queueClientMessage } from "./client-messages";
+import {
+  barLinesFor, fileChannelFigures, fileHandOver, openClientRecord,
+} from "./client-memory";
 import type { JobEnv, JobRan } from "./jobs";
 import type { JobRow } from "./jobs-table";
 import type { ServiceRecords } from "./records";
@@ -33,6 +36,7 @@ export async function startSearchOrder(records: ServiceRecords,
   if (had) return had;
   const o = newOrder(id, client, site, monthly, brief);
   await records.put(COLLECTION, keyOf(client, id), o);
+  await openClientRecord(records, client);
   return o;
 }
 
@@ -53,6 +57,31 @@ const outbox = (e: JobEnv): NonNullable<SearchPorts["tell"]> => async (
   await queueClientMessage(e, { client: o.client, key, kind, at, ...line,
     ...(link ? { link } : {}) });
 };
+
+/** Client memory for a search order: the hand-over joins the record, and
+ * the month's report states the bar (its figures come from the
+ * order's own Search Console read, filed first; English only, the
+ * Arabic being held). */
+const memory = (e: JobEnv): Pick<SearchPorts, "handedOver"
+  | "barLine"> => ({
+  handedOver: async (o, at) => {
+    await fileHandOver(e.records, o.client, [{ id: `${o.id}/handover`,
+      date: at.slice(0, 10), channel: "search", format: "change-set",
+      idea: `search changes for ${o.site}`, hook: "the search pack" }]);
+  },
+  barLine: async (o, at) => {
+    const c = o.facts?.searchConsole as Record<string, unknown> | undefined;
+    const m: Record<string, number> = {};
+    for (const k of ["clicks", "impressions"]) {
+      if (typeof c?.[k] === "number") m[k] = c[k] as number;
+    }
+    if (Object.keys(m).length > 0) {
+      await fileChannelFigures(e.records, o.client, at.slice(0, 7),
+        "search", m);
+    }
+    const lines = await barLinesFor(e.records, o.client, at.slice(0, 7));
+    return lines.length ? `Against last period: ${lines.join("; ")}.` : "";
+  } });
 
 /** The client's act on the preview: approve it, or send comments (the
  * client app calls this; two rounds, then a new set is offered). */
@@ -85,7 +114,8 @@ async function say(e: JobEnv, o: SearchOrder, id: string, at: string) {
 async function one(e: JobEnv, p: SearchJobPorts, o: SearchOrder,
   at: string, out: JobRan[]) {
   const was = o.done.length;
-  const r = await tick(o, { ...p, tell: outbox(e) }, at, p.rules);
+  const r = await tick(o, { ...p, tell: outbox(e), ...memory(e) }, at,
+    p.rules);
   const rec = (state: JobRan["state"], slot: string) =>
     out.push({ job: `search-order:${o.id}`, slot, state });
   // the preview mail already tells the client what to do

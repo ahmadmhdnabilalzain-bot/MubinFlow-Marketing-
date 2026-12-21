@@ -1,0 +1,46 @@
+FULL SUITES, branch claude/w-client-memory, 2026-12-21T09:09Z
+
+== packages/engine: tsc ==
+tsc exit 0
+== packages/engine: vitest ==
+ Test Files  147 passed (147)
+      Tests  2817 passed (2817)
+
+== packages/worker-service: tsc ==
+tsc exit 0
+== packages/worker-service: vitest ==
+ Test Files  76 passed | 1 skipped (77)
+      Tests  634 passed | 2 skipped (636)
+
+== packages/host-prod: tsc ==
+tsc exit 0
+== packages/host-prod: vitest ==
+     × lists an open order with no record yet as waiting, and a paid whole one as not 99ms
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+ FAIL  tests/order-watch.test.ts > the search order is watched > lists an open order with no record yet as waiting, and a paid whole one as not
+ Test Files  1 failed | 63 passed | 4 skipped (68)
+      Tests  1 failed | 331 passed | 4 skipped (336)
+
+== apps/web: tsc ==
+tsc exit 0
+== apps/web: vitest ==
+     × each queued message, once, in each device's language 20ms
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+ FAIL  tests/notify-hooks.test.ts > the scheduler's channel tells the devices > each queued message, once, in each device's language
+ Test Files  1 failed | 122 passed (123)
+      Tests  1 failed | 980 passed (981)
+
+== tools: node --test (named groups) ==
+# tests 147
+# pass 147
+# fail 0
+line length ok (max 80)
+DONE
+
+NOTES (worker): the two failures are not in this unit's files and fail on
+the lead's branch too. host-prod tests/order-watch.test.ts: the search
+machine of that branch has a "themes" step the test's done list lacks, so
+nextStep is "themes", not null. apps/web tests/notify-hooks.test.ts: the
+queued website message has English in its Arabic field. All else passes:
+engine 2817, worker-service 634 (2 skipped), host-prod 331 (4 skipped),
+web 980. tsc exit 0 in all four packages.

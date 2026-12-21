@@ -4,6 +4,7 @@
 // themselves, through the package runner against a product store kept
 // beside the order file, and filed on the order the way `step` files a
 // record. The client's approval is only ever a typed confirming word.
+import { reportBarFaults } from './client-memory-hooks.mjs';
 import fs from 'node:fs';
 import path from 'node:path';
 import { jobDir, writeOrderId } from './usage.mjs';
@@ -221,12 +222,19 @@ export async function supersede(w, fileName, order, artifact, docFile) {
     + rel(`${stem}.doc.json`));
 }
 
+/** The monthly report states the bar to beat (client memory). */
+export const reportBarProblems = (order, artifact, body) => artifact
+  === 'client-report' ? reportBarFaults(order, JSON.stringify(body ?? ''),
+    order.clientRecord?.reportPeriod ?? new Date().toISOString()
+      .slice(0, 7)) : [];
+
 /** Files the made document and its records on the order (the same
  * gates `step` applies), the history, and says what is next. */
 async function file(w, fileName, order, artifact, made, life, deps) {
   const docFile = path.join(dirOf(fileName), 'docs', `${artifact}.json`);
   const recs = recordsOf(order, artifact, made.runs, [rel(docFile)]);
-  const bad = recordProblems(order, recs, deps.agents);
+  const bad = [...recordProblems(order, recs, deps.agents),
+    ...reportBarProblems(order, artifact, made.doc.record.body)];
   if (bad.length > 0) return refuse(bad.map((b) => `make-gate: ${b}`));
   fs.mkdirSync(path.dirname(docFile), { recursive: true });
   await supersede(w, fileName, order, artifact, docFile);

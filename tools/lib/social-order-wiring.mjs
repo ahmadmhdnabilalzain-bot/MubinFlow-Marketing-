@@ -29,7 +29,7 @@ const root = path.resolve(import.meta.dirname, '../..');
 export async function socialOrderWiring({ records, model, base, jobsRoot,
   platform = 'instagram', agents: given, briefOf: bookBrief, catalogue,
   motion, pictures, describe, genPorts, capUsd, proof, draw, trial,
-  peopleDoor, brandOf, performanceOf }) {
+  peopleDoor, brandOf, performanceOf, memory }) {
   const runner = path.join(root, 'packages/runner/src/index.ts');
   const store = path.join(root,
     'packages/worker-service/src/social-order-store.ts');
@@ -54,6 +54,8 @@ export async function socialOrderWiring({ records, model, base, jobsRoot,
   });
   const seams = socialSeams({ agents, briefOf, base, platform, jobsRoot,
     hashtags: true,
+    // client memory is on for every real order (rule 4vy)
+    memory: memory !== false,
     catalogue: catalogue ?? await catalogueSummary(),
     ...(motion ? { motion } : {}),
     ...(pictures ? { pictures } : {}),

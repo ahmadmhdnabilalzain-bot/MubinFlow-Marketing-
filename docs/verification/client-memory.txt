@@ -1,0 +1,38 @@
+CLIENT MEMORY DRY RUN: FIXTURE (invented, not a client)
+No model, no paid call, no real order. Client: "Fixture Dates Co" (invented).
+
+== ORDER 1 (a new client, 2026-09-10) ==
+context history: Earlier work for this client: none (a new client).
+Bar to beat (last period, per channel):
+- No results are recorded for this client yet: there is no bar to beat, no target is set and none is invented.
+Fresh angle: a new client; every route is open.
+Rule: the idea, hook, visuals and copy never repeat; a winning format may.
+
+novelty gate on the first set: [] (nothing to repeat)
+delivered and filed: a1 (reel-15s), a2 (carousel-5)
+results read for the month (labelled fixture figures): a1 ctr 2.1%, a2 ctr 1.2%
+
+== ORDER 2 (the same client, 2026-10-05) ==
+maker context carries the history: true
+reviewer task carries the same history: true
+history block:
+Earlier work for this client: 2 piece(s); 2 listed below, newest first.
+2026-09-12 instagram/carousel-5 [a2] idea: a gift box built one date at a time; hook: Build a gift box in five dates; world: product-macro; hero: photograph; palette: warm; results (2026-09): ctr 1.20%, cpc 2.1
+2026-09-10 instagram/reel-15s [a1] idea: a countdown to the first date harvest; hook: Forty days until the first date drops; world: film; hero: video; palette: warm; results (2026-09): ctr 2.10%, cpc 1.4
+Bar to beat (last period, per channel):
+- instagram ctr: 1.71% in 2026-09; target: above 1.71%
+- instagram cpc: 1.7 in 2026-09; target: below 1.7
+Formats that won (may be used again): instagram: reel-15s
+Fresh angle (never had; use at least one): visual world "type-led" or hero device "3d-object"
+Rule: the idea, hook, visuals and copy never repeat; a winning format may.
+
+
+attempt 1: a repeated idea, a repeated hook and a re-lit copy of an earlier picture:
+  REFUSED concept b1: the same big idea as the earlier piece a1 (2026-09-10, instagram: "a countdown to the first date harvest"): the idea, hook, visuals and copy never repeat for a returning client (a winning format may)
+  REFUSED concept b2: the same hook as the earlier piece a1 (2026-09-10, instagram: "a countdown to the first date harvest"): the idea, hook, visuals and copy never repeat for a returning client (a winning format may)
+  REFUSED concept b3: picture rampLit is near-identical to ramp (0 of 64 hash bits differ, at most 10 is the same picture) as the earlier piece a1 (2026-09-10, instagram: "a countdown to the first date harvest"): the idea, hook, visuals and copy never repeat for a returning client (a winning format may)
+attempt 2: a new idea, hook, visuals and picture; the winning format reel-15s is not compared, so it may be used again: ALLOWED
+
+monthly report against the bar (fixture figures for 2026-10):
+  instagram ctr: 2.50% against 1.71%: beaten
+  instagram cpc: 1.9 against 1.7: not beaten
