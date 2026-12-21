@@ -26,6 +26,7 @@ export function mountBeam(path: SVGGeometryElement, env: Env,
   o: BeamOptions = {}): Beam {
   const rtl = o.rtl ?? isRtl(path.ownerSVGElement ?? path);
   const d0 = path.getAttribute("d");
+  const markerStyle = o.marker?.getAttribute("style") ?? null;
   placePath(path, rtl);
   const targets = [drawTarget(path)];
   if (o.marker) targets.push(followTarget(o.marker, path));
@@ -38,6 +39,7 @@ export function mountBeam(path: SVGGeometryElement, env: Env,
     path.style.removeProperty("stroke-dashoffset");
     if (d0 !== null) path.setAttribute("d", d0);
     path.removeAttribute("data-beam-d");
-    o.marker?.removeAttribute("style");
+    if (markerStyle === null) o.marker?.removeAttribute("style");
+    else o.marker?.setAttribute("style", markerStyle);
   } };
 }

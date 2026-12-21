@@ -106,6 +106,7 @@ export function mountHold(host: HTMLElement, o: HoldOpts): Control {
     a === "press" ? press() : release();
   };
   const down = (e: PointerEvent) => {
+    if (e.button !== 0) return; // a right or middle press is not a hold
     btn.setPointerCapture?.(e.pointerId); press();
   };
   const kd = key("keydown"), ku = key("keyup");
