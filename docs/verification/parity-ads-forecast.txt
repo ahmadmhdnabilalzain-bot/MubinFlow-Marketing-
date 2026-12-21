@@ -1,0 +1,30 @@
+parity-ads-forecast: free proof, run 2026-12-21
+Made-up cafe (demo-bakery), AED 9,000 a month, three platforms,
+the order run through the coded flow on recorded doors
+(tests/ads-kit.ts rig): no network, no ad account, no spend.
+
+order tick result: [{"job":"ads-order:o1","slot":"creatives","state":"waiting-client"}]
+plan o1-plan1: total AED 9000, start 2026-12-02
+  meta: AED 100 a day for 30 days, total AED 3000
+  snapchat: AED 100 a day for 30 days, total AED 3000
+  tiktok: AED 100 a day for 30 days, total AED 3000
+
+Forecast table carried on the plan:
+  Forecast (all figures are estimates, made 2026-12-01)
+  meta impressions: 46,948 to 121,901, planning 77,800 (estimate; source skills/costing-analyst/sources.md#S15, skills/costing-analyst/sources.md#S7)
+  meta clicks: 833 to 1,570, planning 1,149 (estimate; source skills/costing-analyst/sources.md#S16, skills/costing-analyst/sources.md#S7)
+  snapchat daily minimum: AED 5 (estimate; source skills/ppc-specialist/sources.md#S4230, skills/costing-analyst/sources.md#S7)
+  snapchat: the pack holds no sourced rate for this platform, so no reach or click figure is shown
+  tiktok daily minimum: AED 183.63 (estimate; source skills/ppc-specialist/sources.md#S9136, skills/costing-analyst/sources.md#S7)
+  tiktok refused: AED 100 a day is under the platform's own minimum of AED 183.63 a day (an estimate: skills/ppc-specialist/sources.md#S9136)
+  tiktok: the pack holds no sourced rate for this platform, so no reach or click figure is shown
+  Pause rule (our own setting, not a rate): after 3 days, if the first days cost more per click or per thousand than the high end of the range, the platform is paused and the client is asked
+  every figure is an estimate from a published median, not a promise of results
+  no sector was given: the market-wide median is used
+
+Refused on the plan record: ["tiktok"]
+
+Rates read from the pack: Meta UAE median CPM and CPC (tier X, a
+vendor's model; place-setting estimates only); platform minimums from
+the platforms' own help pages. USD converted at the 3.6725 peg.
+No sector rate exists in the pack; the market-wide median is used.

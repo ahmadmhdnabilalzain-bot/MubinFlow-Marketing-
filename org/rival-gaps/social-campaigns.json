@@ -3683,15 +3683,21 @@
     ]
    },
    "ours": [
-    "ads-core makePlan plans the client's own budget; no",
-    "forecast or bid logic in any ads-*.ts."
+    "ads-forecast.ts: the plan carries a forecast (sourced",
+    "estimate ranges from the pack's rates; a share under a",
+    "platform's own minimum is refused and named; a pause rule)."
    ],
    "gap": [
-    "MISSING (C05). Unit adds a sourced estimate range to the",
-    "plan; every figure labelled an estimate."
+    "Closed 2026-12-21: makePlan adds the forecast to every",
+    "plan the ads order shows; every figure an estimate with its",
+    "source line; test packages/worker-service/tests/",
+    "ads-forecast.test.ts. The daily run does not yet apply the",
+    "pause rule (pauseCheck): left to the lead."
    ],
    "unit": "parity-ads-forecast",
-   "status": "open"
+   "status": "closed-with-proof",
+   "proof": "docs/verification/parity-ads-forecast.txt",
+   "test": "packages/worker-service/tests/ads-forecast.test.ts"
   },
   {
    "id": "social-campaigns.vaynermedia.cap-live-shopping",
