@@ -193,27 +193,33 @@
         ],
         "adjustments": [],
         "status": "final",
-        "finalHash": "74183d861a9caae2b92f8f2cc480cc6e78d156d596a113c1dc03efbfd963c77a"
+        "finalHash": "6104b0092e9cffcbcfee1f3480f5ada0333ac0ac79a1ab51d668f17944cdca81"
       },
       "buildDir": "build",
       "origin": "https://noor-print.example",
       "hero": "noor-print-studio-hero-picture.png",
       "layer": {
-        "files": [],
+        "files": [
+          "robots.txt",
+          "sitemap.xml",
+          "llms.txt",
+          "llms-full.txt",
+          "404.html"
+        ],
         "pages": 1,
         "renamed": 0
       },
       "assembled": {
         "blocks": [
-          "bg-retro",
           "text-gl",
+          "bg-retro",
           "cursor-image",
           "gallery-fx",
           "micro-tactile",
           "paper-fx"
         ],
-        "runtimeGzip": 20326,
-        "hash": "sha256-cLB+zQf3vJHj1/ptgeGamticyQkWhoXVZGUki3DeMxg="
+        "runtimeGzip": 21284,
+        "hash": "sha256-X5k8KoMLDt8OXaMlMcj49v2rA/ZRKIVUZ3UD0pWD83E="
       },
       "files": [
         "lab/cap/web-orders/fx/order/build/index.html"
@@ -223,9 +229,9 @@
       "returns": 0,
       "decidedBy": null,
       "done": true,
-      "started": "2026-12-21T07:42:21.792+04:00",
-      "finished": "2026-12-21T07:43:32.494+04:00",
-      "costUsd": 0.12387039999999999,
+      "started": "2026-12-21T09:44:53.922+04:00",
+      "finished": "2026-12-21T09:46:28.718+04:00",
+      "costUsd": 0.2852653,
       "orderFileVersion": 1
     }
   ]

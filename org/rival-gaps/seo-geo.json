@@ -933,6 +933,140 @@
    "gap": "Compared once the price list is set (4sl).",
    "unit": "owner:4ro",
    "status": "building"
+  },
+  {
+   "id": "seo-geo.ayrank.cap-geo-files",
+   "rival": "ayrank",
+   "aspect": "capability",
+   "theirBest": {
+    "url": "https://ayrank.com",
+    "what": [
+     "llms.txt, an AI-visibility audit sheet and a readiness",
+     "score."
+    ],
+    "evidence": [
+     "Study data read 2026-12-17, re-audited 2026-12-21 in",
+     "docs/plan/parity/other-services.md. org/seo-rivals.json",
+     "ayrank; org/seo-matrix.json rows llms-txt, ai-audit-sheet,",
+     "readiness-score."
+    ]
+   },
+   "ours": [
+    "packages/ai-visibility builds llms.txt, llms-full, the",
+    "audit sheet and the score; the search order pack writes",
+    "none."
+   ],
+   "gap": [
+    "BUILT-UNREACHED (S04, S05, S13, S15). Unit adds the four",
+    "files to the order's hand-over pack."
+   ],
+   "unit": "parity-geo-files",
+   "status": "open"
+  },
+  {
+   "id": "seo-geo.seosherpa.cap-themes",
+   "rival": "seosherpa",
+   "aspect": "capability",
+   "theirBest": {
+    "url": "https://seosherpa.com",
+    "what": [
+     "Keyword themes of ten or more keywords and a content plan."
+    ],
+    "evidence": [
+     "Study data read 2026-12-17, re-audited 2026-12-21 in",
+     "docs/plan/parity/other-services.md. org/seo-rivals.json",
+     "seosherpa method."
+    ]
+   },
+   "ours": [
+    "Packs keyword-research.md and content-gap-brief.md only;",
+    "no code and no order step makes themes or briefs."
+   ],
+   "gap": [
+    "MISSING (S10, S11). Unit writes themes and briefs from the",
+    "client's pages and the audit, no volume figures."
+   ],
+   "unit": "parity-seo-themes",
+   "status": "open"
+  },
+  {
+   "id": "seo-geo.seosherpa.cap-weekly",
+   "rival": "seosherpa",
+   "aspect": "capability",
+   "theirBest": {
+    "url": "https://seosherpa.com",
+    "what": [
+     "Weekly activity updates and a daily dashboard."
+    ],
+    "evidence": [
+     "Study data read 2026-12-17, re-audited 2026-12-21 in",
+     "docs/plan/parity/other-services.md. org/seo-rivals.json",
+     "seosherpa method."
+    ]
+   },
+   "ours": [
+    "search-report.ts writes a monthly report only."
+   ],
+   "gap": [
+    "MISSING (S18). Unit adds a one-page weekly update from",
+    "recorded facts."
+   ],
+   "unit": "parity-seo-weekly",
+   "status": "open"
+  },
+  {
+   "id": "seo-geo.ayrank.cap-placements",
+   "rival": "ayrank",
+   "aspect": "capability",
+   "theirBest": {
+    "url": "https://ayrank.com",
+    "what": [
+     "Placements in roundups, comparisons and directories."
+    ],
+    "evidence": [
+     "Study data read 2026-12-17, re-audited 2026-12-21 in",
+     "docs/plan/parity/other-services.md. org/seo-rivals.json",
+     "ayrank services."
+    ]
+   },
+   "ours": [
+    "Packs link-building.md and third-party-citations.md; no",
+    "target list or pitch is made."
+   ],
+   "gap": [
+    "MISSING (S12). Unit writes a target list and drafted",
+    "pitches, nothing sent; sending is the client's and the",
+    "owner's."
+   ],
+   "unit": "parity-seo-placements",
+   "status": "open"
+  },
+  {
+   "id": "seo-geo.seosherpa.cap-checks",
+   "rival": "seosherpa",
+   "aspect": "capability",
+   "theirBest": {
+    "url": "https://seosherpa.com",
+    "what": [
+     "Conversion work and search beyond Google (video, forums)."
+    ],
+    "evidence": [
+     "Study data read 2026-12-17, re-audited 2026-12-21 in",
+     "docs/plan/parity/other-services.md. org/seo-rivals.json",
+     "seosherpa services."
+    ]
+   },
+   "ours": [
+    "Packs cro-specialist, other-engines.md and store-seo.md;",
+    "no checks in packages/site-audit."
+   ],
+   "gap": [
+    "MISSING (S19, S20, S21). Left as specs in the parity file;",
+    "they all touch site-audit page checks, so they run in",
+    "sequence."
+   ],
+   "unit": "parity-seo-checks",
+   "status": "open"
   }
  ]
 }

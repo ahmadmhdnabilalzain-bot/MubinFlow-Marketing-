@@ -20,10 +20,11 @@ const HEX = "^#[0-9a-fA-F]{6}$";
 export const WEB_BLOCKS: WebBlockDescriptor[] = [
   { id: "video-fx-clip", package: "@payroll/marketing-video-fx",
     family: "pictures", kind: "bake", mount: "runVideoFx",
-    what: "Bakes a clip with a slit-scan, motion-trace or VHS move " +
-      "into an H.264 MP4 the page plays.",
+    what: "Bakes a clip with a slit-scan, motion-trace, VHS, " +
+      "motion-blur or CRT move into an H.264 MP4 the page plays.",
     props: obj({
-      preset: pick("vhs", ["slit-scan", "trace", "vhs"], "Which move"),
+      preset: pick("vhs", ["slit-scan", "trace", "vhs", "motion-blur",
+        "crt"], "Which move"),
       maxWidth: num(480, 160, 1920, "Widest frame in pixels"),
       input: str("source.mp4", "The clip to read"),
     }),

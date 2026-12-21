@@ -1,11 +1,15 @@
 {
-  "note": "Door prefix ceiling, tokens a service. Lead reviews a raise.",
+  "note": [
+    "Door prefix ceiling, tokens a service, counted offline by",
+    "tools/lib/token-count.mjs (cl100k_base, gpt-tokenizer, MIT).",
+    "Lead reviews a raise."
+  ],
   "ceilings": {
-    "website": 116000,
-    "logo-and-identity": 120000,
-    "social-content": 128000,
-    "seo-geo": 93000,
-    "social-campaigns": 92000,
-    "ugc-photo-video": 110000
+    "website": 102385,
+    "logo-and-identity": 97118,
+    "social-content": 108752,
+    "seo-geo": 71724,
+    "social-campaigns": 74179,
+    "ugc-photo-video": 88526
   }
 }

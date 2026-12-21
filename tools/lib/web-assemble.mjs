@@ -84,7 +84,7 @@ async function check(m, cat, files, dir) {
   faults.push(...await stageFaults(d, full, m.inner, files));
   faults.push(...await fillFaults(d.id, m.inner, given, full, files));
   const media = faults.length ? { faults: [], extra: {} }
-    : await webBFaults(d, full, m.inner, { files, dir })
+    : await webBFaults(d, placed.props, m.inner, { files, dir })
       ?? mediaChecks(d, placed.props, { files, dir });
   faults.push(...media.faults);
   if (!plainOf(m.inner) && !/<img\b/i.test(m.inner)) {
@@ -169,7 +169,7 @@ async function place(html, mounts, rows, ctx) {
     entries.add(d.id);
     if (d.id === 'particle-form') {
       try { shapes[i] = await shapeOf(props, ctx.shape); } catch (e) {
-        faults.push(`${d.id}: the word cannot be shaped: ${e.message}`);
+        faults.push(`${d.id}: the word or path cannot be shaped: ${e.message}`);
       }
     }
     const open = m.open.replace(PROPS_ATTR, '').replace(AT_ATTR, '')

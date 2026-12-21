@@ -1,0 +1,127 @@
+{"pack":"external/cro","dirs":[
+ {"dir":"","files":[
+  {"file":
+   "PROVENANCE.md",
+   "hash":"7fe88b20e8",
+   "tags":[
+   "taken","line","reworded","because","bracketed","needed","note",
+   "passage"
+  ],"sections":[
+   [1,1,"Provenance: cro"],
+   [9,2,"What was changed, and why"],
+   [20,2,"What was left out"],
+   [24,2,"The rest"]
+  ]},
+  {"file":
+   "SKILL.md",
+   "hash":"861a26a602",
+   "tags":[
+   "page","form","conversions","point","primary","experiments","proof",
+   "test"
+  ],"sections":[
+   [8,1,"Conversion Rate Optimization (CRO)"],
+   [12,2,"Reference Routing"],
+   [22,2,"Initial Assessment"],
+   [35,2,"CRO Analysis Framework"],
+   [39,3,"1. Value Proposition Clarity (Highest Impact)"],
+   [53,3,"2. Headline Effectiveness"],
+   [65,3,"3. CTA Placement, Copy, and Hierarchy"],
+   [78,3,"4. Visual Hierarchy and Scannability"],
+   [87,3,"5. Trust Signals and Social Proof"],
+   [98,3,"6. Objection Handling"],
+   [108,3,"7. Friction Points"],
+   [120,2,"Output Format"],
+   [124,3,"Quick Wins (Implement Now)"],
+   [127,3,"High-Impact Changes (Prioritize)"],
+   [130,3,"Test Ideas"],
+   [133,3,"Copy Alternatives"],
+   [138,2,"Page-Specific Frameworks"],
+   [140,3,"Homepage CRO"],
+   [146,3,"Landing Page CRO"],
+   [152,3,"Pricing Page CRO"],
+   [157,3,"Feature Page CRO"],
+   [162,3,"Blog Post CRO"],
+   [168,2,"Experiment Ideas"],
+   [181,2,"Task-Specific Questions"],
+   [191,2,"Related Skills"],
+   [200,2,"Form Optimization"]
+  ]}
+ ]},
+ {"dir":"references","files":[
+  {"file":
+   "form.md",
+   "hash":"b4bd962b5d",
+   "tags":[
+   "fields","form","button","email","test","name","clear","error"
+  ],"sections":[
+   [1,1,"Form CRO"],
+   [5,2,"Contents"],
+   [22,2,"Initial Assessment"],
+   [51,2,"Core Principles"],
+   [53,3,"1. Every Field Has a Cost"],
+   [64,3,"2. Value Must Exceed Effort"],
+   [69,3,"3. Reduce Cognitive Load"],
+   [77,2,"Field-by-Field Optimization"],
+   [79,3,"Email Field"],
+   [85,3,"Name Fields"],
+   [90,3,"Phone Number"],
+   [96,3,"Company/Organization"],
+   [101,3,"Job Title/Role"],
+   [106,3,"Message/Comments (Free Text)"],
+   [111,3,"Dropdown Selects"],
+   [117,3,"Checkboxes (Multi-select)"],
+   [124,2,"Form Layout Optimization"],
+   [126,3,"Field Order"],
+   [132,3,"Labels and Placeholders"],
+   [148,3,"Visual Design"],
+   [154,3,"Single Column vs. Multi-Column"],
+   [161,2,"Multi-Step Forms"],
+   [163,3,"When to Use Multi-Step"],
+   [169,3,"Multi-Step Best Practices"],
+   [177,3,"Progressive Commitment Pattern"],
+   [185,2,"Error Handling"],
+   [187,3,"Inline Validation"],
+   [192,3,"Error Messages"],
+   [201,3,"On Submit"],
+   [209,2,"Submit Button Optimization"],
+   [211,3,"Button Copy"],
+   [222,3,"Button Placement"],
+   [228,3,"Post-Submit States"],
+   [235,2,"Trust and Friction Reduction"],
+   [237,3,"Near the Form"],
+   [243,3,"Reducing Perceived Effort"],
+   [249,3,"Addressing Objections"],
+   [256,2,"Form Types: Specific Guidance"],
+   [258,3,"Lead Capture (Gated Content)"],
+   [264,3,"Contact Form"],
+   [270,3,"Demo Request"],
+   [276,3,"Quote/Estimate Request"],
+   [282,3,"Survey Forms"],
+   [290,2,"Mobile Optimization"],
+   [301,2,"Measurement"],
+   [303,3,"Key Metrics"],
+   [311,3,"What to Track"],
+   [321,2,"Output Format"],
+   [323,3,"Form Audit"],
+   [330,3,"Recommended Form Design"],
+   [338,3,"Test Hypotheses"],
+   [343,2,"Experiment Ideas"],
+   [345,3,"Form Structure Experiments"],
+   [370,3,"Copy & Design Experiments"],
+   [391,3,"Form Type-Specific Experiments"],
+   [413,3,"Mobile & UX Experiments"],
+   [423,2,"Task-Specific Questions"],
+   [434,2,"Related Skills"]
+  ]},
+  {"file":
+   "screen-simplification.md",
+   "hash":"7729e70a21",
+   "tags":[
+   "words","counts","screen","answers","button","rewrite","steps","test"
+  ],"sections":[
+   [1,1,"Screen Simplification"],
+   [5,2,"Three Answers Test"],
+   [15,2,"Count Before and After"]
+  ]}
+ ]}
+]}

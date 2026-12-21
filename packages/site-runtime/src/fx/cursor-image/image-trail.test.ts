@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
 import type { Env } from "../../capabilities";
-import { checkClientImages } from "./client-images";
+import { checkClientImages, hostHash } from "./client-images";
 import { makeTrail, mountImageTrail, trailMode } from "./image-trail";
 import { makePool } from "./pool";
 
@@ -91,6 +91,25 @@ describe("the pictures are the client's own", () => {
       "https://media.istockphoto.com/x.jpg"]) {
       expect(checkClientImages([u]).ok).toBe(false);
     }
+  });
+  it("refuses every listed free library, bare or in a sub-domain", () => {
+    const hosts = ["unsplash.com", "pexels.com", "pixabay.com",
+      "gettyimages.com", "depositphotos.com", "picsum.photos",
+      "placeholder.com", "placehold.co", "lorempixel.com",
+      "placekitten.com"];
+    for (const h of hosts) {
+      expect(checkClientImages([`https://${h}/a.jpg`]).ok, h).toBe(false);
+      expect(checkClientImages([`https://cdn.${h}/a.jpg`]).ok, h)
+        .toBe(false);
+    }
+    expect(hostHash("unsplash.com")).toBe(0xc4c1acb6);
+  });
+  it("ships no stock host name in its source (4sg)", async () => {
+    const fs = await import("node:fs");
+    const dir = new URL(".", import.meta.url).pathname;
+    const text = fs.readFileSync(`${dir}client-images.ts`, "utf8");
+    expect(text).not.toMatch(
+      /unsplash|pexels|pixabay|gettyimages|picsum|placehold|lorempixel/);
   });
   it("accepts the client's own addresses", () => {
     const r = checkClientImages(["/media/ring-1.png",

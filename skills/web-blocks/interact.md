@@ -20,8 +20,12 @@ Props (JSON):
 
 - `lang` (string, default `en`): Language of the built-in words. values:
   en, ar
-- `bed` (string, default ``): The id of the ambient bed in the manifest
+- `bed` (string, default ``): Empty, "pad" (a made ambient pad) or a sound
+  file
 - `volume` (number, default `0.6`): Master volume. values: 0 to 1
+- `cues` (array, default `[]`): Sounds bound to the mount's elements or
+  the scroll
+- `chapters` (array, default `[]`): Slices of the page's scroll distance
 
 ## glow-surfaces
 

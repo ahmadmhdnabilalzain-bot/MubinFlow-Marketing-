@@ -383,6 +383,7 @@
       "__schema1": {
         "type": "string",
         "enum": [
+          "proposal-draft",
           "proposal",
           "security-questionnaire-answers",
           "client-brief",

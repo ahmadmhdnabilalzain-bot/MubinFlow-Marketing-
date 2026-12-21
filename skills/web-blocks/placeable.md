@@ -110,9 +110,26 @@ first time.
   still, an image sequence and a clean fall back. props: alt:string="Product",
   poster:string="/media/product.png", webm:string="/media/product.webm",
   mov:string="/media/product.mov". Budget: 3.0 KB gzip. RTL: yes.
+- ar-viewer: A model viewer with a poster and an AR button only where the
+  device has an AR path. props: src:string="/models/product.glb",
+  poster:string="/media/product.png", alt:string="Product", lang:en | ar="en",
+  scale:auto | fixed="auto", placement:floor | wall="floor" props.src is a
+  plain .glb of the order (no Draco, meshopt or KTX2) and props.poster a
+  picture; the viewer is inside the page script and adds about 200 KB gzip, so
+  place few other 3D blocks on the page. The mount's words must not speak of
+  AR: the block shows its own button only where the device has AR. Budget: 5.0
+  KB gzip. RTL: yes.
 - atmos-hero: Height fog, light shafts and smoke ribbons over a 3D hero.
   props: fog:boolean=true, rays:boolean=true, ribbons:boolean=true. Budget:
   9.0 KB gzip. RTL: yes.
+- audio-bed: Sound that waits for a visible toggle: cues on scroll, hover
+  and click over an ambient bed. props: lang:en | ar="en", bed:string="",
+  volume:number=0.6, cues:array=[], chapters:array=[] sound that waits for a
+  visible toggle; the build makes the files. props.cues: [{id, voice: tick |
+  chime | low | rise (or src: a sound file of the order), on: click | hover
+  with selector (#id, .class or tag of an element in the mount), or enter |
+  leave with chapter}], props.chapters: [{id, from, to}] as 0..1 of the
+  scroll, props.bed: "pad" for an ambient bed. Budget: 6.0 KB gzip. RTL: yes.
 - bg-liquid: A slow liquid background behind the words: metaballs or a
   ferrofluid, in the brand brass. props: kind:metaballs | ferro="metaballs",
   seed:integer=7 draws behind the mount's words; give the mount a height
@@ -188,6 +205,12 @@ first time.
   glbUrl:string="/models/product.glb", prefix:string="",
   outline:boolean=false, spread:number=1, stagger:number=0.5, mode:pin |
   pass="pin". Budget: 10.0 KB gzip. RTL: yes.
+- feature-story: A long scroll of features, each with its own picture beside
+  its words; two to eight features, every picture a file of the order. props:
+  reveal:scroll | none="scroll" children are <section data-feature=id> with a
+  <div class=fs-words> and a <figure data-slot=id> holding one <img src alt
+  width height> of the order; two to eight features. Budget: 0.9 KB gzip. RTL:
+  yes.
 - fluid-ink: A stable-fluids field the pointer stirs, shown as ink. props:
   sim:integer=192, dye:integer=768, ink:string="#7a5cff",
   base:string="#0b1020", force:number=1. Budget: 8.0 KB gzip. RTL: yes.
@@ -261,6 +284,14 @@ first time.
   recording:string="recording.mp4", longEdge:number=1280 FALLBACK: a <p>
   caption in the client's words; "recording" must be an order video file; the
   page gets a clip. Budget: 1.0 KB gzip. RTL: yes.
+- msdf-text: Sharp text and numbers drawn inside a 3D scene from a
+  signed-distance atlas. props: text:string="Dubai", size:number=1,
+  maxWidth:number=8, dir:auto | ltr | rtl="auto", align:start | center |
+  end="start", colour:string="#ffffff", font:string="" the mount's own words,
+  as real HTML, are drawn from a font atlas the build makes from the brand
+  font; props.text must equal those words (at most 120 letters); props.font is
+  an optional .ttf or .otf file of the order. Give the mount a height. Budget:
+  5.0 KB gzip. RTL: yes.
 - nav-fx: A menu effect on the mount's own <nav>: a dock that swells under
   the pointer, rows that flow, or a gooey pill. props: mode:dock | flowing |
   gooey="dock", max:number=1.7, radius:number=140, repeat:integer=4,
@@ -272,12 +303,13 @@ first time.
   children, data-face=front and data-face=back; tear: the mount is the card
   with a stub on its start edge. Budget: 3.5 KB gzip. RTL: yes.
 - particle-form: Particles that form a word or an SVG path (shaped at build
-  time), scatter from the pointer and flow home. props: word:string="دبي",
-  colour:string="#ffffff", size:number=1.5, radius:number=60, push:number=1,
-  start:scattered | formed="scattered", seed:number=1, label:string="Dubai".
-  Budget: 2.5 KB gzip. RTL: yes. Rule: Place it only when the concept asks for
-  it, and only to form the brand's own word or mark (the `word` prop) or the
-  content; particles never fill a section as a field (owner ban 4se).
+  time; a set path wins over the word), scatter from the pointer and flow
+  home. props: word:string="دبي", path:string="", colour:string="#ffffff",
+  size:number=1.5, radius:number=60, push:number=1, start:scattered |
+  formed="scattered", seed:number=1, label:string="Dubai". Budget: 2.5 KB
+  gzip. RTL: yes. Rule: Place it only when the concept asks for it, and only
+  to form the brand's own word or mark (the `word` prop) or the content;
+  particles never fill a section as a field (owner ban 4se).
 - path-scrub: A line drawn down the page, through the mount's children taken
   as milestones, as the visitor scrolls, with a marker carried along it.
   props: colour:string="#b8892e", weight:number=2 the mount's children are the
@@ -318,7 +350,7 @@ first time.
 - sdf-solid: A raymarched 3D solid in clay, lacquer, metal, glass or matcap,
   drawn in one WebGL2 shader over the page picture. props: shape:sphere |
   torus | gem | blob | star | link | ribbon="sphere", material:clay | lacquer
-  | metal | glass | matcap="clay", colour0:string="#10151c",
+  | metal | glass | matcap="clay", colour0:string="#111111",
   colour1:string="#2b3fff", colour2:string="#7d8cff",
   colour3:string="#f7c948", colour4:string="#f4f6f8", size:number=1,
   spin:number=0.4, tilt:number=0.3, twist:number=0, bend:number=0,
@@ -348,12 +380,35 @@ first time.
   speed:number=1, scale:number=1, intensity:number=1, maxDpr:number=1.5,
   colour1:string="#3a2f6b", colour2:string="#d9822b". Budget: 31.0 KB gzip.
   RTL: yes.
+- shader-lines: A full-frame WebGL2 lines shader: contour-flow,
+  thread-field, hatch-drift. props: shader:contour-flow | thread-field |
+  hatch-drift="contour-flow", speed:number=1, scale:number=1,
+  intensity:number=1, maxDpr:number=1.5, colour1:string="#3a2f6b",
+  colour2:string="#d9822b", look: | contour-flow-lagoon | contour-flow-dune |
+  contour-flow-night | thread-field-cool | thread-field-rose |
+  thread-field-dune | hatch-drift-dune | hatch-drift-night |
+  hatch-drift-lagoon="". Budget: 31.0 KB gzip. RTL: yes.
+- shader-particles: A full-frame WebGL2 particles shader: ember-rise,
+  star-drift, dust-motes. props: shader:ember-rise | star-drift |
+  dust-motes="ember-rise", speed:number=1, scale:number=1, intensity:number=1,
+  maxDpr:number=1.5, colour1:string="#3a2f6b", colour2:string="#d9822b", look:
+  | ember-rise-dune | ember-rise-rose | ember-rise-night | star-drift-night |
+  star-drift-cool | star-drift-lagoon | dust-motes-rose | dust-motes-dune |
+  dust-motes-lagoon="". Budget: 31.0 KB gzip. RTL: yes.
 - shader-pattern: A full-frame WebGL2 pattern shader: topo-contours,
   rosette-halftone, chladni-plate, lissajous-scope. props:
   shader:topo-contours | rosette-halftone | chladni-plate |
   lissajous-scope="topo-contours", speed:number=1, scale:number=1,
   intensity:number=1, maxDpr:number=1.5, colour1:string="#3a2f6b",
   colour2:string="#d9822b". Budget: 31.0 KB gzip. RTL: yes.
+- shader-ripples: A full-frame WebGL2 ripples shader: pond-rings,
+  rain-glass, heat-shimmer. props: shader:pond-rings | rain-glass |
+  heat-shimmer="pond-rings", speed:number=1, scale:number=1,
+  intensity:number=1, maxDpr:number=1.5, colour1:string="#3a2f6b",
+  colour2:string="#d9822b", look: | pond-rings-lagoon | pond-rings-night |
+  pond-rings-rose | rain-glass-night | rain-glass-lagoon | rain-glass-warm |
+  heat-shimmer-dune | heat-shimmer-warm | heat-shimmer-rose="". Budget: 31.0
+  KB gzip. RTL: yes.
 - shader-sky: A full-frame WebGL2 sky shader: dawn-sky, stellar-sky,
   mist-horizon, arc-horizon. props: shader:dawn-sky | stellar-sky |
   mist-horizon | arc-horizon="dawn-sky", speed:number=1, scale:number=1,
@@ -378,6 +433,14 @@ first time.
   ink-marble="caustic-lagoon", speed:number=1, scale:number=1,
   intensity:number=1, maxDpr:number=1.5, colour1:string="#3a2f6b",
   colour2:string="#d9822b". Budget: 31.0 KB gzip. RTL: yes.
+- shader-waves: A full-frame WebGL2 waves shader: swell-layers, dune-bands,
+  cymatic-plate. props: shader:swell-layers | dune-bands |
+  cymatic-plate="swell-layers", speed:number=1, scale:number=1,
+  intensity:number=1, maxDpr:number=1.5, colour1:string="#3a2f6b",
+  colour2:string="#d9822b", look: | swell-layers-rose | swell-layers-lagoon |
+  swell-layers-dune | dune-bands-dune | dune-bands-rose | dune-bands-night |
+  cymatic-plate-cool | cymatic-plate-lagoon | cymatic-plate-dune="". Budget:
+  31.0 KB gzip. RTL: yes.
 - shatter-shards: A model that bursts into shards as the page scrolls.
   props: glbUrl:string="/models/shards.glb", shards:integer=24, mode:pin |
   pass="pin". Budget: 9.0 KB gzip. RTL: yes.
@@ -391,6 +454,13 @@ first time.
   and bend away from the pointer. props: count:integer=2000, points:integer=8,
   length:number=1, width:number=0.01, root:string="#3a2a20",
   tip:string="#c9a27a", seed:integer=1. Budget: 9.0 KB gzip. RTL: yes.
+- style-system: A whole style for the site: type, colour, spacing, motion
+  and icon stroke, 11 to pick from. props: style:gulf-editorial | dune-minimal
+  | lagoon-clinic | midnight-atelier | rose-salon | souk-ledger | atlas-bold |
+  quiet-gallery | harbour-navy | orchard-fresh | void-signal="gulf-editorial"
+  the mount wraps the page's words and wears the style: its colours, fonts,
+  spacing and motion reach everything inside it as --mf-* variables. Budget:
+  1.2 KB gzip. RTL: yes.
 - stylise-picture: Turns a picture into a guilloche, recursive grid,
   Mondrian, tracking-marker or pixel-stretch picture and an editable SVG.
   props: effect:guilloche | recursive-grid | mondrian | tracking |
@@ -478,11 +548,12 @@ first time.
   glow-card: two lines; chart-bars: <ul><li data-value="0-100">client
   name</li></ul>; orb, thinking, loader-dots and assistant-pill are refused
   (bans). Budget: 1.0 KB gzip. RTL: yes.
-- video-fx-clip: Bakes a clip with a slit-scan, motion-trace or VHS move
-  into an H.264 MP4 the page plays. props: preset:slit-scan | trace |
-  vhs="vhs", maxWidth:number=480, input:string="source.mp4" FALLBACK: a <p>
-  caption in the client's words; "input" must be an order video file; the page
-  gets a clip. Budget: 82.5 KB gzip. RTL: yes.
+- video-fx-clip: Bakes a clip with a slit-scan, motion-trace, VHS,
+  motion-blur or CRT move into an H.264 MP4 the page plays. props:
+  preset:slit-scan | trace | vhs | motion-blur | crt="vhs",
+  maxWidth:number=480, input:string="source.mp4" FALLBACK: a <p> caption in
+  the client's words; "input" must be an order video file; the page gets a
+  clip. Budget: 82.5 KB gzip. RTL: yes.
 - webcam-grid: The visitor's camera drawn as a grid of squares, started only
   by their own press of a button; no frame is kept or sent. props:
   lang:en="en" a camera button the visitor must press; keep a line that says

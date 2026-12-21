@@ -108,7 +108,8 @@ test('4vh: the lean rules are smaller than the rules and order steps '
     const door = ['rules', 'order-steps'].flatMap((g) => open(s, g,
       { root, text: true, scope: [s] }).files.filter((f) => f.inline))
       .reduce((a, f) => a + f.text.length, 0);
-    assert.ok(lean < door * 0.8, `${s}: ${lean} against ${door}`);
+    // the door itself is smaller since it carries the rule cards (4vn)
+    assert.ok(lean < door * 0.85, `${s}: ${lean} against ${door}`);
   }
 });
 

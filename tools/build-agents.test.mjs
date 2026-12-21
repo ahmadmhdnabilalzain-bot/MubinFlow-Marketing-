@@ -789,12 +789,14 @@ test('flow style: input schemas are wrapped and indented under the key', () => {
 
 // Every agent carries every platform tool's schema in its front matter,
 // so each new tool adds its block to all files; the cap keeps that
-// growth visible rather than fixed.
-test('an agent file is at most 1300 lines', () => {
+// growth visible rather than fixed. Raised to 1310 when the proposal
+// draft joined the artifact list (the account manager's file is the
+// longest and each artifact adds a line to every file's tool schema).
+test('an agent file is at most 1310 lines', () => {
   for (const id of fs.readdirSync(path.join(ROOT, 'agents'))) {
     const n = fs.readFileSync(path.join(ROOT, `agents/${id}/agent.md`),
       'utf8').split('\n').length;
-    assert.ok(n <= 1300, `${id} has ${n} lines`);
+    assert.ok(n <= 1310, `${id} has ${n} lines`);
   }
 });
 

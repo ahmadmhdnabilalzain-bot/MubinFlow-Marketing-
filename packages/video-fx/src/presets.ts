@@ -1,8 +1,9 @@
-// The three presets: each runs an image-effects preset on every frame,
+// The presets: each runs an image-effects preset on every frame,
 // then a move that reads the previous-frame buffer.
 import type { MarketingRaster } from '@payroll/marketing-image-effects';
 import type { FrameHistory } from './history';
-import { motionTrace, slitScanTime, tapeGhost } from './temporal';
+import { motionTrace, shutterBlur, slitScanTime, tapeGhost }
+  from './temporal';
 
 export interface StepContext {
   /** The frame after its image-effects pass; history holds it at 0. */
@@ -17,8 +18,9 @@ export interface StepContext {
 export interface VideoFxPreset {
   id: string;
   label: string;
-  /** The image-effects preset run on each frame first. */
-  imageSlug: string;
+  /** The image-effects preset run on each frame first; none keeps the
+   * frame as it came. */
+  imageSlug?: string;
   /** How many frames the history must hold. */
   depth: number;
   step: (c: StepContext) => MarketingRaster;
@@ -44,6 +46,14 @@ export const VIDEO_FX_PRESETS: Record<string, VideoFxPreset> = {
     id: 'vhs', label: 'VHS tracking',
     imageSlug: 'vhs-tracking', depth: 2,
     step: (c) => (c.last ? tapeGhost(c.frame, c.last, 0.3, 3) : c.frame),
+  },
+  'motion-blur': {
+    id: 'motion-blur', label: 'Shutter motion blur', depth: 6,
+    step: (c) => shutterBlur(c.history, 6),
+  },
+  crt: {
+    id: 'crt', label: 'CRT screen', imageSlug: 'crt-filter', depth: 1,
+    step: (c) => c.frame,
   },
 };
 

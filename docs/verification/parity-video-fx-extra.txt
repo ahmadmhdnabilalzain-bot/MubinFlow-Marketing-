@@ -1,0 +1,51 @@
+parity-video-fx-extra: free local proof, 21 December 2026 (LEDGER 4kg)
+Branch claude/gap-parity-web-a. Closes technique T07b of
+docs/plan/parity/web-a.md (motion blur and a CRT screen on a clip).
+No model call, no paid service, no real order (4wg). Nothing is judged
+(4tr): every line below is a number.
+
+WHAT WAS BUILT
+- packages/video-fx/src/temporal.ts: shutterBlur (the frame blended with
+  the last N, newest heaviest; a still picture is unchanged).
+- packages/video-fx/src/presets.ts: preset motion-blur (no picture
+  effect first) and preset crt (image-effects crt-filter); imageSlug is
+  now optional. run.ts skips the picture pass when there is none.
+- packages/video-fx/src/web-blocks.ts: the video-fx-clip block offers
+  both presets; org/web-blocks.json and skills/web-blocks regenerated
+  (npm run gen:web-blocks) and ingested (node tools/pool.mjs
+  ingest-generated).
+
+TESTS (each fails without the change)
+- packages/video-fx: pnpm exec vitest run: 24 passed. With the five
+  source files stashed the same tests give 9 failed, 13 passed.
+- tools/web-bake-video-fx.test.mjs: 3 passed. Before the catalogue was
+  regenerated it failed with "video-fx-clip.props.preset: not one of the
+  listed values", so the block could not place the preset.
+- tsc --noEmit on packages/video-fx: no output.
+
+ORDER PATH
+A video-fx-clip block with preset motion-blur or crt, a file of the
+order as input and the client's own caption, goes through assemble()
+(tools/lib/web-assemble.mjs, the maker in tools/lib/web-bake-blocks.mjs)
+and bakes an H.264 clip with a poster and a <video> fallback.
+
+LIVE RUN (node --import tsx tools/live/parity-video-fx-extra.mjs)
+Stand-in recording made with ffmpeg: a 40 x 40 box crossing a dark
+frame, 320 x 180, 12 fps, 2 s. Each preset went through the order's
+own build step and the output was probed and compared frame by frame.
+  source: 320x180, 12 fps, 2 s; bright pixels in frame 12: 1600
+  motion-blur: ok=true h264 yuv420p 320x180 frames=24 mean diff from
+      source=0.0161 bright pixels in frame 12=2080
+  crt: ok=true h264 yuv420p 320x180 frames=24 mean diff from source=0.0703
+      bright pixels in frame 12=1565
+  vhs: ok=true h264 yuv420p 320x180 frames=24 mean diff from source=0.0463
+      bright pixels in frame 12=1892
+
+READING THE NUMBERS
+- The source box is 1600 bright pixels in frame 12. Motion blur gives
+  2080: the mover is smeared wider than itself (a trail).
+- CRT changes the picture most (mean difference 0.0703).
+- All three outputs are h264, yuv420p, 24 frames, 320 x 180, the same
+  length as the source.
+- The clip is a synthetic stand-in; a UAE shop recording, and anyone
+  looking at it, wait for the lead's pass.

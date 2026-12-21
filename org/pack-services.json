@@ -55,6 +55,11 @@
   "crm-email-specialist": [
    "email-and-messaging"
   ],
+  "cro": [
+   "conversion",
+   "paid",
+   "website"
+  ],
   "cro-specialist": [
    "conversion",
    "website"
@@ -170,6 +175,10 @@
   ],
   "project-manager": "all",
   "quality-reviewer": "all",
+  "risk-assessment": [
+   "agency-only",
+   "website"
+  ],
   "scrapecreators": [
    "organic-social",
    "paid"
@@ -197,6 +206,11 @@
    "organic-social",
    "paid",
    "website"
+  ],
+  "status-report": [
+   "agency-only",
+   "paid",
+   "search-optimisation"
   ],
   "studio-catalogue": [
    "organic-social",

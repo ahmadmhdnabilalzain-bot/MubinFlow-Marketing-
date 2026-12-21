@@ -103,9 +103,9 @@ test('a file that is not on the order\'s list is refused', async () => {
     kind: 'video' }] }, '<p>x</p>')), /video layer/);
 });
 
-test('a block that cannot sit on a client page says why', async () => {
+test('a viewer with no model of the order is refused in words', async () => {
   assert.match(await said(mount('ar-viewer', {}, '<p>x</p>')),
-    /cannot be placed.*camera/);
+    /must be a file of this order/);
 });
 
 test('the maker is told what to write under each markup block', () => {

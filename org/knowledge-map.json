@@ -3244,7 +3244,19 @@
    "why": "a gate or hold of the checker, not guidance for making"
   },
   {
+   "match": "org/ledger-supersedes.json",
+   "why": "a gate or hold of the checker, not guidance for making"
+  },
+  {
+   "match": "org/card-fidelity-known.json",
+   "why": "a gate or hold of the checker, not guidance for making"
+  },
+  {
    "match": "org/pool-ingests.json",
+   "why": "a gate or hold of the checker, not guidance for making"
+  },
+  {
+   "match": "org/pool-cache-live.json",
    "why": "a gate or hold of the checker, not guidance for making"
   },
   {
@@ -3772,6 +3784,26 @@
     "social-content",
     "social-campaigns",
     "ugc-photo-video"
+   ]
+  },
+  {
+   "match": "skills/external/cro",
+   "services": [
+    "social-campaigns",
+    "website"
+   ]
+  },
+  {
+   "match": "skills/external/risk-assessment",
+   "services": [
+    "website"
+   ]
+  },
+  {
+   "match": "skills/external/status-report",
+   "services": [
+    "social-campaigns",
+    "seo-geo"
    ]
   },
   {
@@ -5463,7 +5495,12 @@
    "services": [
     "website"
    ],
-   "byName": true
+   "byName": true,
+   "in": {
+    "website": {
+     "segment": "order-steps"
+    }
+   }
   },
   {
    "match": "skills/account-manager/templates/website-brief.md",
@@ -5487,7 +5524,12 @@
    "services": [
     "website"
    ],
-   "byName": true
+   "byName": true,
+   "in": {
+    "website": {
+     "segment": "order-steps"
+    }
+   }
   },
   {
    "match": "skills/ai-search/access-decision.md",
@@ -5906,7 +5948,12 @@
    "services": [
     "website"
    ],
-   "byName": true
+   "byName": true,
+   "in": {
+    "website": {
+     "segment": "order-steps"
+    }
+   }
   },
   {
    "match": [
@@ -8591,7 +8638,12 @@
    "services": [
     "website"
    ],
-   "byName": true
+   "byName": true,
+   "in": {
+    "website": {
+     "segment": "order-steps"
+    }
+   }
   },
   {
    "match": [
@@ -11865,10 +11917,149 @@
    "segment": "rules"
   },
   {
+   "match": [
+    "skills/external/cro/references/screen-simplificati",
+    "on.md"
+   ],
+   "services": [
+    "ugc-photo-video",
+    "website",
+    "social-content"
+   ],
+   "in": {
+    "website": {
+     "segment": "craft"
+    }
+   }
+  },
+  {
    "match": "skills/social-design",
    "services": [
     "social-content"
    ]
+  },
+  {
+   "match": "skills/managing-director/examples/draft-tharwa.md",
+   "services": [
+    "website",
+    "logo-and-identity",
+    "social-content",
+    "seo-geo",
+    "social-campaigns",
+    "ugc-photo-video"
+   ],
+   "in": {
+    "website": {
+     "segment": "order-steps"
+    }
+   }
+  },
+  {
+   "match": [
+    "skills/client-onboarding/examples/sahaab-client-br",
+    "ief.md"
+   ],
+   "services": [
+    "website",
+    "logo-and-identity",
+    "social-content",
+    "seo-geo",
+    "social-campaigns",
+    "ugc-photo-video"
+   ],
+   "in": {
+    "website": {
+     "segment": "order-steps"
+    }
+   }
+  },
+  {
+   "match": [
+    "skills/client-onboarding/playbooks/write-client-br",
+    "ief.md"
+   ],
+   "services": [
+    "website",
+    "logo-and-identity",
+    "social-content",
+    "seo-geo",
+    "social-campaigns",
+    "ugc-photo-video"
+   ],
+   "in": {
+    "website": {
+     "segment": "order-steps"
+    }
+   }
+  },
+  {
+   "match": [
+    "skills/account-manager/examples/work-request-rimal",
+    ".md"
+   ],
+   "services": [
+    "website",
+    "logo-and-identity",
+    "social-content",
+    "seo-geo",
+    "social-campaigns",
+    "ugc-photo-video"
+   ],
+   "in": {
+    "website": {
+     "segment": "order-steps"
+    }
+   }
+  },
+  {
+   "match": [
+    "skills/account-manager/examples/request-routing-th",
+    "arwa.md"
+   ],
+   "services": [
+    "website",
+    "logo-and-identity",
+    "social-content",
+    "seo-geo",
+    "social-campaigns",
+    "ugc-photo-video"
+   ],
+   "in": {
+    "website": {
+     "segment": "order-steps"
+    }
+   }
+  },
+  {
+   "match": [
+    "skills/managing-director/templates/proposal-draft.",
+    "md"
+   ],
+   "services": [
+    "website"
+   ],
+   "byName": true,
+   "in": {
+    "website": {
+     "segment": "order-steps"
+    }
+   }
+  },
+  {
+   "match": "skills/managing-director/SKILL.md",
+   "services": [
+    "website",
+    "logo-and-identity",
+    "social-content",
+    "seo-geo",
+    "social-campaigns",
+    "ugc-photo-video"
+   ],
+   "in": {
+    "website": {
+     "segment": "order-steps"
+    }
+   }
   },
   {
    "match": "skills/video-editing/pace-review.md",
@@ -11879,8 +12070,7 @@
    "byName": true,
    "in": {
     "social-content": {
-     "segment": "studies",
-     "inline": false
+     "segment": "craft"
     }
    }
   },

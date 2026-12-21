@@ -3666,6 +3666,85 @@
    "gap": "Needs a lawful growth method, decided with the owner.",
    "unit": "owner:lawful-growth",
    "status": "open"
+  },
+  {
+   "id": "social-campaigns.jellyfish.cap-forecast",
+   "rival": "jellyfish",
+   "aspect": "capability",
+   "theirBest": {
+    "url": "https://jellyfish.com",
+    "what": [
+     "Media with predictive plans and bidding."
+    ],
+    "evidence": [
+     "Study data read 2026-12-17, re-audited 2026-12-21 in",
+     "docs/plan/parity/other-services.md.",
+     "org/social-rivals.json, field paid."
+    ]
+   },
+   "ours": [
+    "ads-core makePlan plans the client's own budget; no",
+    "forecast or bid logic in any ads-*.ts."
+   ],
+   "gap": [
+    "MISSING (C05). Unit adds a sourced estimate range to the",
+    "plan; every figure labelled an estimate."
+   ],
+   "unit": "parity-ads-forecast",
+   "status": "open"
+  },
+  {
+   "id": "social-campaigns.vaynermedia.cap-live-shopping",
+   "rival": "vaynermedia",
+   "aspect": "capability",
+   "theirBest": {
+    "url": "https://vaynermedia.com",
+    "what": [
+     "Commerce including live shopping shows."
+    ],
+    "evidence": [
+     "Study data read 2026-12-17, re-audited 2026-12-21 in",
+     "docs/plan/parity/other-services.md. org/social-matrix.json",
+     "row social-commerce."
+    ]
+   },
+   "ours": [
+    "Shop feed built (rv-ads-commerce); playbook",
+    "live-selling-show.md is advice only; no code hosts a",
+    "stream."
+   ],
+   "gap": [
+    "MISSING (C13). Scope decision for the lead: a show is run",
+    "on the platform by the client; a run sheet file may be",
+    "enough."
+   ],
+   "unit": "parity-ads-live-shopping",
+   "status": "open"
+  },
+  {
+   "id": "social-campaigns.ogilvy.cap-earned-pr",
+   "rival": "ogilvy",
+   "aspect": "capability",
+   "theirBest": {
+    "url": "https://ogilvy.com",
+    "what": [
+     "Earned media and public relations."
+    ],
+    "evidence": [
+     "Study data read 2026-12-17, re-audited 2026-12-21 in",
+     "docs/plan/parity/other-services.md. org/social-matrix.json",
+     "row earned-media-pr."
+    ]
+   },
+   "ours": [
+    "No public relations agent among the 31."
+   ],
+   "gap": [
+    "MISSING (C16). Contacts real press: OWNER decision on",
+    "scope and contact, no unit until then."
+   ],
+   "unit": "parity-earned-pr",
+   "status": "open"
   }
  ]
 }

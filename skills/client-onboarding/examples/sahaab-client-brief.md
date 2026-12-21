@@ -5,7 +5,7 @@
 - Author: `client-onboarding`
 - Status: released
 - Built from: the intake record and the set-up, with the client's
-  answers; `proposal` v1, as the clinic came by one
+  answers; `proposal-draft` v1, as the clinic came by one
 - Sign-off: `account-manager`, 2026-12-07
 - Client approval: Faisal, operations manager, 2026-12-08, email
   thread "Brief v1: facts"

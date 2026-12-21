@@ -74,6 +74,30 @@
  "exempt": [
   {
    "dir": "tools/lib",
+   "file": "pick-catalogues.mjs",
+   "export": "loadPicker",
+   "why": "registers the library catalogues for makers; no client sees them"
+  },
+  {
+   "dir": "tools/lib",
+   "file": "website-makers.mjs",
+   "export": "pickLines",
+   "why": "words library picks for a writer prompt; never shown to a client"
+  },
+  {
+   "dir": "packages/marketing/src/marketing/services",
+   "file": "concept-pick.ts",
+   "export": "pickForConcept",
+   "why": "hands a maker library elements to design with; no client sees them"
+  },
+  {
+   "dir": "packages/marketing/src/marketing/services",
+   "file": "concept-pick.ts",
+   "export": "picksText",
+   "why": "words the maker's picks for a writer prompt; never shown to a client"
+  },
+  {
+   "dir": "tools/lib",
    "file": "social-design-spec.mjs",
    "export": "VARIANT_MAX",
    "why": "a cap on how many variants one post may make; shows no choice"

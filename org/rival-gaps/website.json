@@ -835,16 +835,17 @@
    },
    "ours": [
     "Client app under apps/web: sign-up, chat intake, brief",
-    "read-back, picks, messages. Only the website service is",
-    "open."
+    "read-back, checkout, picks, messages, build progress. The",
+    "five launch services are each walked from sign-up to the",
+    "signed brief (docs/verification/launch-walk/)."
    ],
    "gap": [
-    "Ordering and chat experience cover one service of five; no",
-    "live edit by chat after delivery; no preview of the site",
-    "while it builds."
+    "Live edit by chat after delivery is not built (4wd). The",
+    "private preview of the site shows once a build round",
+    "exists; the stub host builds none, so it was not walked."
    ],
    "unit": "rv-front-walk",
-   "status": "open"
+   "status": "building"
   },
   {
    "id": "website.unicorn-studio.experience",
@@ -867,16 +868,17 @@
    },
    "ours": [
     "Client app under apps/web: sign-up, chat intake, brief",
-    "read-back, picks, messages. Only the website service is",
-    "open."
+    "read-back, checkout, picks, messages, build progress. The",
+    "five launch services are each walked from sign-up to the",
+    "signed brief (docs/verification/launch-walk/)."
    ],
    "gap": [
-    "Ordering and chat experience cover one service of five; no",
-    "live edit by chat after delivery; no preview of the site",
-    "while it builds."
+    "Live edit by chat after delivery is not built (4wd). The",
+    "private preview of the site shows once a build round",
+    "exists; the stub host builds none, so it was not walked."
    ],
    "unit": "rv-front-walk",
-   "status": "open"
+   "status": "building"
   },
   {
    "id": "website.lusion.experience",
@@ -898,16 +900,17 @@
    },
    "ours": [
     "Client app under apps/web: sign-up, chat intake, brief",
-    "read-back, picks, messages. Only the website service is",
-    "open."
+    "read-back, checkout, picks, messages, build progress. The",
+    "five launch services are each walked from sign-up to the",
+    "signed brief (docs/verification/launch-walk/)."
    ],
    "gap": [
-    "Ordering and chat experience cover one service of five; no",
-    "live edit by chat after delivery; no preview of the site",
-    "while it builds."
+    "Live edit by chat after delivery is not built (4wd). The",
+    "private preview of the site shows once a build round",
+    "exists; the stub host builds none, so it was not walked."
    ],
    "unit": "rv-front-walk",
-   "status": "open"
+   "status": "building"
   },
   {
    "id": "website.igloo.experience",
@@ -928,16 +931,17 @@
    },
    "ours": [
     "Client app under apps/web: sign-up, chat intake, brief",
-    "read-back, picks, messages. Only the website service is",
-    "open."
+    "read-back, checkout, picks, messages, build progress. The",
+    "five launch services are each walked from sign-up to the",
+    "signed brief (docs/verification/launch-walk/)."
    ],
    "gap": [
-    "Ordering and chat experience cover one service of five; no",
-    "live edit by chat after delivery; no preview of the site",
-    "while it builds."
+    "Live edit by chat after delivery is not built (4wd). The",
+    "private preview of the site shows once a build round",
+    "exists; the stub host builds none, so it was not walked."
    ],
    "unit": "rv-front-walk",
-   "status": "open"
+   "status": "building"
   },
   {
    "id": "website.paper-shaders.experience",
@@ -959,16 +963,17 @@
    },
    "ours": [
     "Client app under apps/web: sign-up, chat intake, brief",
-    "read-back, picks, messages. Only the website service is",
-    "open."
+    "read-back, checkout, picks, messages, build progress. The",
+    "five launch services are each walked from sign-up to the",
+    "signed brief (docs/verification/launch-walk/)."
    ],
    "gap": [
-    "Ordering and chat experience cover one service of five; no",
-    "live edit by chat after delivery; no preview of the site",
-    "while it builds."
+    "Live edit by chat after delivery is not built (4wd). The",
+    "private preview of the site shows once a build round",
+    "exists; the stub host builds none, so it was not walked."
    ],
    "unit": "rv-front-walk",
-   "status": "open"
+   "status": "building"
   },
   {
    "id": "website.react-bits.experience",
@@ -989,16 +994,17 @@
    },
    "ours": [
     "Client app under apps/web: sign-up, chat intake, brief",
-    "read-back, picks, messages. Only the website service is",
-    "open."
+    "read-back, checkout, picks, messages, build progress. The",
+    "five launch services are each walked from sign-up to the",
+    "signed brief (docs/verification/launch-walk/)."
    ],
    "gap": [
-    "Ordering and chat experience cover one service of five; no",
-    "live edit by chat after delivery; no preview of the site",
-    "while it builds."
+    "Live edit by chat after delivery is not built (4wd). The",
+    "private preview of the site shows once a build round",
+    "exists; the stub host builds none, so it was not walked."
    ],
    "unit": "rv-front-walk",
-   "status": "open"
+   "status": "building"
   },
   {
    "id": "website.aceternity.experience",
@@ -1020,16 +1026,17 @@
    },
    "ours": [
     "Client app under apps/web: sign-up, chat intake, brief",
-    "read-back, picks, messages. Only the website service is",
-    "open."
+    "read-back, checkout, picks, messages, build progress. The",
+    "five launch services are each walked from sign-up to the",
+    "signed brief (docs/verification/launch-walk/)."
    ],
    "gap": [
-    "Ordering and chat experience cover one service of five; no",
-    "live edit by chat after delivery; no preview of the site",
-    "while it builds."
+    "Live edit by chat after delivery is not built (4wd). The",
+    "private preview of the site shows once a build round",
+    "exists; the stub host builds none, so it was not walked."
    ],
    "unit": "rv-front-walk",
-   "status": "open"
+   "status": "building"
   },
   {
    "id": "website.obys-agency.experience",
@@ -1051,16 +1058,17 @@
    },
    "ours": [
     "Client app under apps/web: sign-up, chat intake, brief",
-    "read-back, picks, messages. Only the website service is",
-    "open."
+    "read-back, checkout, picks, messages, build progress. The",
+    "five launch services are each walked from sign-up to the",
+    "signed brief (docs/verification/launch-walk/)."
    ],
    "gap": [
-    "Ordering and chat experience cover one service of five; no",
-    "live edit by chat after delivery; no preview of the site",
-    "while it builds."
+    "Live edit by chat after delivery is not built (4wd). The",
+    "private preview of the site shows once a build round",
+    "exists; the stub host builds none, so it was not walked."
    ],
    "unit": "rv-front-walk",
-   "status": "open"
+   "status": "building"
   },
   {
    "id": "website.apple-siri.experience",
@@ -1082,16 +1090,17 @@
    },
    "ours": [
     "Client app under apps/web: sign-up, chat intake, brief",
-    "read-back, picks, messages. Only the website service is",
-    "open."
+    "read-back, checkout, picks, messages, build progress. The",
+    "five launch services are each walked from sign-up to the",
+    "signed brief (docs/verification/launch-walk/)."
    ],
    "gap": [
-    "Ordering and chat experience cover one service of five; no",
-    "live edit by chat after delivery; no preview of the site",
-    "while it builds."
+    "Live edit by chat after delivery is not built (4wd). The",
+    "private preview of the site shows once a build round",
+    "exists; the stub host builds none, so it was not walked."
    ],
    "unit": "rv-front-walk",
-   "status": "open"
+   "status": "building"
   },
   {
    "id": "website.overrrides.experience",
@@ -1112,16 +1121,17 @@
    },
    "ours": [
     "Client app under apps/web: sign-up, chat intake, brief",
-    "read-back, picks, messages. Only the website service is",
-    "open."
+    "read-back, checkout, picks, messages, build progress. The",
+    "five launch services are each walked from sign-up to the",
+    "signed brief (docs/verification/launch-walk/)."
    ],
    "gap": [
-    "Ordering and chat experience cover one service of five; no",
-    "live edit by chat after delivery; no preview of the site",
-    "while it builds."
+    "Live edit by chat after delivery is not built (4wd). The",
+    "private preview of the site shows once a build round",
+    "exists; the stub host builds none, so it was not walked."
    ],
    "unit": "rv-front-walk",
-   "status": "open"
+   "status": "building"
   },
   {
    "id": "website.lovable.experience",
@@ -1144,16 +1154,17 @@
    },
    "ours": [
     "Client app under apps/web: sign-up, chat intake, brief",
-    "read-back, picks, messages. Only the website service is",
-    "open."
+    "read-back, checkout, picks, messages, build progress. The",
+    "five launch services are each walked from sign-up to the",
+    "signed brief (docs/verification/launch-walk/)."
    ],
    "gap": [
-    "Ordering and chat experience cover one service of five; no",
-    "live edit by chat after delivery; no preview of the site",
-    "while it builds."
+    "Live edit by chat after delivery is not built (4wd). The",
+    "private preview of the site shows once a build round",
+    "exists; the stub host builds none, so it was not walked."
    ],
    "unit": "rv-front-walk",
-   "status": "open"
+   "status": "building"
   },
   {
    "id": "website.figma.experience",
@@ -1176,16 +1187,17 @@
    },
    "ours": [
     "Client app under apps/web: sign-up, chat intake, brief",
-    "read-back, picks, messages. Only the website service is",
-    "open."
+    "read-back, checkout, picks, messages, build progress. The",
+    "five launch services are each walked from sign-up to the",
+    "signed brief (docs/verification/launch-walk/)."
    ],
    "gap": [
-    "Ordering and chat experience cover one service of five; no",
-    "live edit by chat after delivery; no preview of the site",
-    "while it builds."
+    "Live edit by chat after delivery is not built (4wd). The",
+    "private preview of the site shows once a build round",
+    "exists; the stub host builds none, so it was not walked."
    ],
    "unit": "rv-front-walk",
-   "status": "open"
+   "status": "building"
   },
   {
    "id": "website.wix.experience",
@@ -1210,16 +1222,17 @@
    },
    "ours": [
     "Client app under apps/web: sign-up, chat intake, brief",
-    "read-back, picks, messages. Only the website service is",
-    "open."
+    "read-back, checkout, picks, messages, build progress. The",
+    "five launch services are each walked from sign-up to the",
+    "signed brief (docs/verification/launch-walk/)."
    ],
    "gap": [
-    "Ordering and chat experience cover one service of five; no",
-    "live edit by chat after delivery; no preview of the site",
-    "while it builds."
+    "Live edit by chat after delivery is not built (4wd). The",
+    "private preview of the site shows once a build round",
+    "exists; the stub host builds none, so it was not walked."
    ],
    "unit": "rv-front-walk",
-   "status": "open"
+   "status": "building"
   },
   {
    "id": "website.horizonx.arabic",
@@ -2987,7 +3000,13 @@
     ]
    },
    "ours": "packages/scene-kit, site-runtime hero3d.",
-   "gap": "Scene breadth and a live demo per scene.",
+   "gap": [
+    "Scenes: another unit (gap-lib-3d) grew the families to 9;",
+    "this unit added no scene family, but each family has an order-",
+    "built page that opens in a browser (proof:",
+    "docs/verification/w-gap-lib-style.txt). Judging waits for green",
+    "(4vx)."
+   ],
    "unit": "owner:4tr",
    "status": "open"
   },
@@ -3427,7 +3446,13 @@
     ]
    },
    "ours": "packages/scroll-kit pacing, scroll-timeline.",
-   "gap": "Media at that level per feature.",
+   "gap": [
+    "Media per feature: 0 slots before; the feature-story block",
+    "gives 2 to 8 features a media slot each that the order fills,",
+    "checked for alt, size, shape and the order's own files. Proof:",
+    "docs/verification/w-gap-lib-style.txt. Judging waits for green",
+    "(4vx)."
+   ],
    "unit": "owner:4tr",
    "status": "open"
   },
@@ -4173,10 +4198,11 @@
     "galleries, carousels, accordions, buttons, text-effects,",
     "section-transitions, steppers, status, tooltips, toasts,",
     "meters, assistants, skeletons, chips) now stand at 32 in 20,",
-    "asked by family and mood through pickElements (the maker's",
-    "picker, LIB-11, is not built yet). Proof: docs/verification/",
-    "gap-lib-ui. Still far below their 354; judging waits for green",
-    "(4vx)."
+    "asked by family and mood through pickElements; the maker's",
+    "picker is built (concept-pick.ts, kind-generic; the website",
+    "pictures maker passes the picks in its input). Proof:",
+    "docs/verification/gap-lib-ui, gap-lib-pick. Still far below",
+    "their 354; judging waits for green (4vx)."
    ],
    "unit": "owner:4tr",
    "status": "open"
@@ -4236,7 +4262,13 @@
     ]
    },
    "ours": "packages/ui-library icons.tsx, tools/texture-pack.mjs.",
-   "gap": "Few styles; add styles our makers can pick from per brief.",
+   "gap": [
+    "Styles: 5 before (the default theme and 4 sample looks), 16",
+    "after: 11 new style systems (type, colour, spacing, motion, icon",
+    "stroke, texture, backdrop) that a brief picks and an order wears",
+    "with the style-system block. Proof: docs/verification/",
+    "w-gap-lib-style.txt. Judging waits for green (4vx)."
+   ],
    "unit": "owner:4tr",
    "status": "open"
   },
@@ -4375,8 +4407,11 @@
    },
    "ours": "packages/shader-library: 10 shaders and 18 looks.",
    "gap": [
-    "Few families and looks; each needs to look as rich as",
-    "theirs."
+    "Shaders: 36 in 8 families before, 48 in 12 after (new families",
+    "particles, lines, ripples, waves; 3 shaders each), and 36 named",
+    "looks (251 before, 287 after), each placeable with a look prop.",
+    "Proof: docs/verification/w-gap-lib-style.txt. Richness against",
+    "theirs is a judgement: judging waits for green (4vx)."
    ],
    "unit": "owner:4tr",
    "status": "open"
@@ -4410,8 +4445,9 @@
     "Element families: 4 before, 20 now (16 new, 23 elements),",
     "each checked in Chromium (bans, Arabic, 390 and 1440, reduced",
     "motion), with a test and a capture in docs/verification/",
-    "gap-lib-ui. Charts beyond meters and 3D orbs are not built",
-    "(orbs are banned code-drawn). Judging waits for green (4vx)."
+    "gap-lib-ui; the maker's picker is built (gap-lib-pick).",
+    "Charts beyond meters and 3D orbs are not built (orbs are",
+    "banned code-drawn). Judging waits for green (4vx)."
    ],
    "unit": "owner:4tr",
    "status": "open"
@@ -4617,13 +4653,15 @@
     "docs/plan/cap-map/web-b.md row L18."
    ],
    "gap": [
-    "Open, condition 2 of 4vy: the AR viewer is a separate vendor",
-    "script (model-viewer) that the page's one-script policy and the",
-    "450 KB runtime cap do not allow, and an order holds no usdz file;",
-    "see docs/verification/web-adapt.txt."
+    "Closed 2026-12-21: ar-viewer has a page-runtime adapter; the",
+    "viewer is bundled into the page's one script and started on demand,",
+    "so no second script is added and no usdz is needed; a real order",
+    "places it and the viewer loads in Chromium. Device AR is not testable",
+    "here; proof: docs/verification/gap-web-reach.txt."
    ],
    "unit": "cm-b-ar",
-   "status": "open"
+   "status": "closed-with-proof",
+   "proof": "docs/verification/gap-web-reach.txt"
   },
   {
    "id": "website.igloo.cap01",
@@ -4677,12 +4715,15 @@
     "docs/plan/cap-map/web-b.md row I04."
    ],
    "gap": [
-    "Open, condition 2 of 4vy: MSDF text needs a signed-distance",
-    "font atlas and a text shaper file; an order holds neither, and no",
-    "coded step makes them; see docs/verification/web-adapt.txt."
+    "Closed 2026-12-21: msdf-text has a page-runtime adapter and a",
+    "build step that makes the font atlas and the shaping table from the",
+    "brand font (or a font of the order); a real order places it and it",
+    "draws English and Arabic in Chromium; proof:",
+    "docs/verification/gap-web-reach.txt."
    ],
    "unit": "cm-b-msdf",
-   "status": "open"
+   "status": "closed-with-proof",
+   "proof": "docs/verification/gap-web-reach.txt"
   },
   {
    "id": "website.igloo.cap03",
@@ -4829,12 +4870,15 @@
     "docs/plan/cap-map/web-b.md row I10."
    ],
    "gap": [
-    "Open, condition 2 of 4vy: the audio bed needs a manifest of",
-    "sound files and a visible toggle; an order holds no sound file and",
-    "no coded step makes one; see docs/verification/web-adapt.txt."
+    "Closed 2026-12-21: audio-bed has a page-runtime adapter and a",
+    "build step that makes the sound files and the manifest; a real order",
+    "places it, nothing loads or plays until the visible toggle is pressed,",
+    "and cues and the bed play in Chromium; proof:",
+    "docs/verification/gap-web-reach.txt."
    ],
    "unit": "cm-b-audio",
-   "status": "open"
+   "status": "closed-with-proof",
+   "proof": "docs/verification/gap-web-reach.txt"
   },
   {
    "id": "website.apple.cap01",
@@ -4945,13 +4989,15 @@
     "docs/plan/cap-map/web-b.md row A07."
    ],
    "gap": [
-    "Open, condition 2 of 4vy: the AR viewer is a separate vendor",
-    "script (model-viewer) that the page's one-script policy and the",
-    "450 KB runtime cap do not allow, and an order holds no usdz file;",
-    "see docs/verification/web-adapt.txt."
+    "Closed 2026-12-21: ar-viewer has a page-runtime adapter; the",
+    "viewer is bundled into the page's one script and started on demand,",
+    "so no second script is added and no usdz is needed; a real order",
+    "places it and the viewer loads in Chromium. Device AR is not testable",
+    "here; proof: docs/verification/gap-web-reach.txt."
    ],
    "unit": "cm-b-ar",
-   "status": "open"
+   "status": "closed-with-proof",
+   "proof": "docs/verification/gap-web-reach.txt"
   },
   {
    "id": "website.horizonx.capmap-t05",
@@ -6425,6 +6471,415 @@
    "unit": "capc-site-utils",
    "status": "closed-with-proof",
    "proof": "docs/verification/w-cap-web-orders.txt"
+  },
+  {
+   "id": "website.horizonx.parity-t02",
+   "rival": "horizonx",
+   "aspect": "capability",
+   "theirBest": {
+    "url": "https://horizonx.so",
+    "what": [
+     "Pointer-reactive shader: the cursor lifts the picture, a",
+     "tap holds it."
+    ],
+    "evidence": [
+     "Read 2026-12-20, group web-a:",
+     "docs/plan/cap-map/web-a.md T02."
+    ]
+   },
+   "ours": [
+    "Looks take a pointer (looks/render.ts); the page adapter",
+    "feeds none."
+   ],
+   "gap": [
+    "Built, unreached: shader blocks have no pointer option.",
+    "Parity audit 2026-12-21: docs/plan/parity/web-a.md T02."
+   ],
+   "unit": "parity-shader-pointer",
+   "status": "open"
+  },
+  {
+   "id": "website.horizonx.parity-t06",
+   "rival": "horizonx",
+   "aspect": "capability",
+   "theirBest": {
+    "url": "https://horizonx.so",
+    "what": [
+     "Image texture filters (ASCII, dither, halftone, riso,",
+     "CRT, stipple) on any picture."
+    ],
+    "evidence": [
+     "Read 2026-12-20, group web-a:",
+     "docs/plan/cap-map/web-a.md T06."
+    ]
+   },
+   "ours": [
+    "image-effects has 84 presets; the website bake places 5",
+    "of them."
+   ],
+   "gap": [
+    "Built, unreached: no block takes a preset slug. Parity",
+    "audit 2026-12-21: docs/plan/parity/web-a.md T06."
+   ],
+   "unit": "parity-image-look",
+   "status": "open"
+  },
+  {
+   "id": "website.unicorn-studio.parity-t07b",
+   "rival": "unicorn-studio",
+   "aspect": "capability",
+   "theirBest": {
+    "url": "https://www.unicorn.studio",
+    "what": [
+     "Motion blur and a CRT filter on a clip."
+    ],
+    "evidence": [
+     "Read 2026-12-20, group web-a:",
+     "docs/plan/cap-map/web-a.md T07b."
+    ]
+   },
+   "ours": [
+    "video-fx has slit scan, trace, VHS, motion blur and a",
+    "CRT screen (parity-video-fx-extra)."
+   ],
+   "gap": [
+    "Closed 2026-12-21: motion-blur and crt presets built and",
+    "placed through the order's build step; tests: packages/",
+    "video-fx/tests, tools/web-bake-video-fx.test.mjs.",
+    "Parity audit: docs/plan/parity/web-a.md T07b."
+   ],
+   "unit": "parity-video-fx-extra",
+   "status": "closed-with-proof",
+   "proof": "docs/verification/parity-video-fx-extra.txt"
+  },
+  {
+   "id": "website.horizonx.parity-t08",
+   "rival": "horizonx",
+   "aspect": "capability",
+   "theirBest": {
+    "url": "https://horizonx.so",
+    "what": [
+     "Tuned cursors: 41 in 4 groups, tuned live."
+    ],
+    "evidence": [
+     "Read 2026-12-20, group web-a:",
+     "docs/plan/cap-map/web-a.md T08."
+    ]
+   },
+   "ours": [
+    "packages/cursor-library has 41; no catalogue block",
+    "places one."
+   ],
+   "gap": [
+    "Built, unreached: no block. Parity audit 2026-12-21:",
+    "docs/plan/parity/web-a.md T08."
+   ],
+   "unit": "parity-cursor-block",
+   "status": "open"
+  },
+  {
+   "id": "website.horizonx.parity-t09",
+   "rival": "horizonx",
+   "aspect": "capability",
+   "theirBest": {
+    "url": "https://horizonx.so",
+    "what": [
+     "3D print, packaging and apparel mockups with pose,",
+     "light, backdrop."
+    ],
+    "evidence": [
+     "Read 2026-12-20, group web-a:",
+     "docs/plan/cap-map/web-a.md T09."
+    ]
+   },
+   "ours": [
+    "mockup-studio has 46 recipes; blocks place screens only."
+   ],
+   "gap": [
+    "Built, unreached: no still-mockup block. Parity audit",
+    "2026-12-21: docs/plan/parity/web-a.md T09."
+   ],
+   "unit": "parity-mockup-still",
+   "status": "open"
+  },
+  {
+   "id": "website.horizonx.parity-t13",
+   "rival": "horizonx",
+   "aspect": "capability",
+   "theirBest": {
+    "url": "https://horizonx.so",
+    "what": [
+     "SVG or logo to an extruded 3D object."
+    ],
+    "evidence": [
+     "Read 2026-12-20, group web-a:",
+     "docs/plan/cap-map/web-a.md T13."
+    ]
+   },
+   "ours": [
+    "tools/svg-to-3d.mjs and vectorise extrude; no block",
+    "takes a mark."
+   ],
+   "gap": [
+    "Built, unreached: no order can place an extruded mark.",
+    "Parity audit 2026-12-21: docs/plan/parity/web-a.md T13."
+   ],
+   "unit": "parity-mark-3d",
+   "status": "open"
+  },
+  {
+   "id": "website.horizonx.parity-t16",
+   "rival": "horizonx",
+   "aspect": "capability",
+   "theirBest": {
+    "url": "https://horizonx.so",
+    "what": [
+     "3D and perspective components: tunnel, sphere, helix,",
+     "tilt."
+    ],
+    "evidence": [
+     "Read 2026-12-20, group web-a:",
+     "docs/plan/cap-map/web-a.md T16."
+    ]
+   },
+   "ours": [
+    "site-shaders fx-* pieces; only a capture tool calls",
+    "them."
+   ],
+   "gap": [
+    "Built, unreached: no catalogue block. Parity audit",
+    "2026-12-21: docs/plan/parity/web-a.md T16."
+   ],
+   "unit": "parity-fx-block",
+   "status": "open"
+  },
+  {
+   "id": "website.horizonx.parity-t17b",
+   "rival": "horizonx",
+   "aspect": "capability",
+   "theirBest": {
+    "url": "https://horizonx.so",
+    "what": [
+     "Pinned sections, horizontal scroll, marquee, image",
+     "reveal."
+    ],
+    "evidence": [
+     "Read 2026-12-20, group web-a:",
+     "docs/plan/cap-map/web-a.md T17b."
+    ]
+   },
+   "ours": [
+    "site-runtime/src/scroll has them; no block names them."
+   ],
+   "gap": [
+    "Built, unreached: no block. Parity audit 2026-12-21:",
+    "docs/plan/parity/web-a.md T17b."
+   ],
+   "unit": "parity-scroll-block",
+   "status": "open"
+  },
+  {
+   "id": "website.unicorn-studio.parity-t21b",
+   "rival": "unicorn-studio",
+   "aspect": "capability",
+   "theirBest": {
+    "url": "https://www.unicorn.studio",
+    "what": [
+     "Effects stack over a video layer."
+    ],
+    "evidence": [
+     "Read 2026-12-20, group web-a:",
+     "docs/plan/cap-map/web-a.md T21b."
+    ]
+   },
+   "ours": [
+    "layer-stack supports a video source; the order refuses",
+    "it."
+   ],
+   "gap": [
+    "Built, unreached: fill-more.ts refuses a video layer.",
+    "Parity audit 2026-12-21: docs/plan/parity/web-a.md T21b."
+   ],
+   "unit": "parity-stack-layers",
+   "status": "open"
+  },
+  {
+   "id": "website.unicorn-studio.parity-t21c",
+   "rival": "unicorn-studio",
+   "aspect": "capability",
+   "theirBest": {
+    "url": "https://www.unicorn.studio",
+    "what": [
+     "Effects stack over a 3D layer."
+    ],
+    "evidence": [
+     "Read 2026-12-20, group web-a:",
+     "docs/plan/cap-map/web-a.md T21c."
+    ]
+   },
+   "ours": [
+    "layer-stack sources are image, video, solid and text."
+   ],
+   "gap": [
+    "Missing: a canvas source for a 3D scene. Parity audit",
+    "2026-12-21: docs/plan/parity/web-a.md T21c."
+   ],
+   "unit": "parity-stack-layers",
+   "status": "open"
+  },
+  {
+   "id": "website.unicorn-studio.parity-t26",
+   "rival": "unicorn-studio",
+   "aspect": "capability",
+   "theirBest": {
+    "url": "https://www.unicorn.studio",
+    "what": [
+     "Lighting passes: 2D, point, window and normal-map light."
+    ],
+    "evidence": [
+     "Read 2026-12-20, group web-a:",
+     "docs/plan/cap-map/web-a.md T26."
+    ]
+   },
+   "ours": [
+    "depth-relight has point, window and flat; the order has",
+    "one point light."
+   ],
+   "gap": [
+    "Built, unreached: window light and extra lights are not",
+    "offered. Parity audit 2026-12-21:",
+    "docs/plan/parity/web-a.md T26."
+   ],
+   "unit": "parity-relight-order",
+   "status": "open"
+  },
+  {
+   "id": "website.unicorn-studio.parity-t26b",
+   "rival": "unicorn-studio",
+   "aspect": "capability",
+   "theirBest": {
+    "url": "https://www.unicorn.studio",
+    "what": [
+     "Tri light (a cone of light)."
+    ],
+    "evidence": [
+     "Read 2026-12-20, group web-a:",
+     "docs/plan/cap-map/web-a.md T26b."
+    ]
+   },
+   "ours": [
+    "depth-relight lights are point or window."
+   ],
+   "gap": [
+    "Missing: a tri light kind. Parity audit 2026-12-21:",
+    "docs/plan/parity/web-a.md T26b."
+   ],
+   "unit": "parity-relight-order",
+   "status": "open"
+  },
+  {
+   "id": "website.unicorn-studio.parity-t28",
+   "rival": "unicorn-studio",
+   "aspect": "capability",
+   "theirBest": {
+    "url": "https://www.unicorn.studio",
+    "what": [
+     "Image depth map with relight and cast shadows."
+    ],
+    "evidence": [
+     "Read 2026-12-20, group web-a:",
+     "docs/plan/cap-map/web-a.md T28."
+    ]
+   },
+   "ours": [
+    "depth-relight is built; the order uses a stand-in depth."
+   ],
+   "gap": [
+    "Built, unreached: no depth bake step. Parity audit",
+    "2026-12-21: docs/plan/parity/web-a.md T28."
+   ],
+   "unit": "parity-relight-order",
+   "status": "open"
+  },
+  {
+   "id": "website.unicorn-studio.parity-t31b",
+   "rival": "unicorn-studio",
+   "aspect": "capability",
+   "theirBest": {
+    "url": "https://www.unicorn.studio",
+    "what": [
+     "Particles that form an SVG silhouette."
+    ],
+    "evidence": [
+     "Read 2026-12-20, group web-a:",
+     "docs/plan/cap-map/web-a.md T31b."
+    ]
+   },
+   "ours": [
+    "particle-form forms a word or an SVG path of the",
+    "client's own mark (parity-particle-path)."
+   ],
+   "gap": [
+    "Closed 2026-12-21: the block takes a path; built through",
+    "the order's assemble step and run in Chromium; tests:",
+    "tools/web-particle-path.test.mjs.",
+    "Parity audit: docs/plan/parity/web-a.md T31b."
+   ],
+   "unit": "parity-particle-path",
+   "status": "closed-with-proof",
+   "proof": "docs/verification/parity-particle-path.txt"
+  },
+  {
+   "id": "website.unicorn-studio.parity-t33b",
+   "rival": "unicorn-studio",
+   "aspect": "capability",
+   "theirBest": {
+    "url": "https://www.unicorn.studio",
+    "what": [
+     "Colour variables, variants, clock and audio bound to a",
+     "shader."
+    ],
+    "evidence": [
+     "Read 2026-12-20, group web-a:",
+     "docs/plan/cap-map/web-a.md T33b."
+    ]
+   },
+   "ours": [
+    "shader-library variables exist; the order takes numbers",
+    "and switches."
+   ],
+   "gap": [
+    "Built, unreached: checks.mjs refuses colour and",
+    "variants. Parity audit 2026-12-21:",
+    "docs/plan/parity/web-a.md T33b."
+   ],
+   "unit": "parity-scene-bind",
+   "status": "open"
+  },
+  {
+   "id": "website.unicorn-studio.parity-t34b",
+   "rival": "unicorn-studio",
+   "aspect": "capability",
+   "theirBest": {
+    "url": "https://www.unicorn.studio",
+    "what": [
+     "Mouse move, stages, breakpoints and pointer-scrubbed",
+     "sequences."
+    ],
+    "evidence": [
+     "Read 2026-12-20, group web-a:",
+     "docs/plan/cap-map/web-a.md T34b."
+    ]
+   },
+   "ours": [
+    "scene-events has them; the block enum has four kinds."
+   ],
+   "gap": [
+    "Built, unreached: four of eight kinds are offered.",
+    "Parity audit 2026-12-21: docs/plan/parity/web-a.md T34b."
+   ],
+   "unit": "parity-scene-bind",
+   "status": "open"
   }
  ]
 }

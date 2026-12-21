@@ -1,12 +1,12 @@
 # Dunes Cycles
 
-> Dunes Cycles is a bicycle workshop in Al Quoz, Dubai. We service and build bikes by hand, and every Friday we lead a desert ride. Book a service slot or
+> Bicycle workshop, Al Quoz
 
 Last updated: 2026-12-21
 
 ## Core pages
 
-- [Dunes Cycles | Bike Workshop and Friday Desert Rides, Dubai](https://dunes-cycles.example/): Dunes Cycles is a bicycle workshop in Al Quoz, Dubai. We service and build bikes by hand, and every Friday we lead a desert ride. Book a service slot or
+- [Dunes Cycles | Bike service and Friday desert rides, Dubai](https://dunes-cycles.example/): Bicycle workshop, Al Quoz
 
 ## Full text
 

@@ -1,5 +1,7 @@
 ROLE: WORKER
 
+Standards: docs/standards/judge-standards.md
+
 # W-GAP-UNIT: build one slice of the open gaps (LEDGER 4vy)
 
 Read `docs/briefs/attachments/lean-rules.md` first and follow it.
