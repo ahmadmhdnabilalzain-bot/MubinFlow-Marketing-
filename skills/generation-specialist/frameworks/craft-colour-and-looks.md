@@ -20,9 +20,10 @@ the colourist's job is the look [judgment].
 
 Rules of the lines (ids CAM-CL):
 
-- CAM-CL-1. Ask the model for a neutral, gradable base: "natural
-  colour, true white balance, soft contrast, detail kept in highlights
-  and shadows", not a finished look baked into the pixels.
+- CAM-CL-1. Ask for footage that grades well and matches across
+  clips: a neutral, gradable base ("natural colour, true white
+  balance, soft contrast, detail kept in highlights and shadows"),
+  not a finished look baked into the pixels.
 - CAM-CL-2. Name the look in the plan as numbers the colourist can
   use (white point, contrast, saturation, tone push), then use words
   in the prompt that point the same way, but lightly.

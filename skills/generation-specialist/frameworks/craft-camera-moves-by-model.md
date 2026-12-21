@@ -32,6 +32,13 @@ Rules of the lines (ids CAM-MV):
 - CAM-MV-6. For a hand-held feel, say what causes it ("a creator
   walking, phone in hand"), not just "shaky" [judgment].
 
+## Asking for a slow push-in: speed, distance and where the move ends
+
+To ask a model for a slow push-in, write the move, its speed, how far
+it goes and where it ends: "slow push-in from a medium shot to a close-up
+on the lid, ending centred, half a second hold". The end of the move is
+the frame the editor cuts on.
+
 ## The moves and what each is for
 
 - Locked frame: calm, trust, product on a plinth; give the subject

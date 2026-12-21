@@ -24,19 +24,19 @@ measured.
 - LEDGER 4wq: our own site is the website judged run
 - LEDGER 4wp: no verdict before the judging lift counts; judging starts fresh
 
-Ingest journal: 44 ingests on 2026-12-20, 2026-12-21.
+Ingest journal: 56 ingests on 2026-12-20, 2026-12-21.
 
 ## What it includes
 
-4486 sources, 24715 KB.
+4494 sources, 24758 KB.
 
 | segment | sources | size |
 | --- | --- | --- |
 | rules | 30 | 236 KB |
-| craft | 1584 | 10135 KB |
+| craft | 1591 | 10172 KB |
 | taste | 76 | 224 KB |
-| studies | 2515 | 12551 KB |
-| review-bar | 233 | 1231 KB |
+| studies | 2515 | 12554 KB |
+| review-bar | 234 | 1234 KB |
 | order-steps | 48 | 338 KB |
 
 - rules: Ban lists, standards and owner rules binding every output
@@ -49,7 +49,7 @@ Ingest journal: 44 ingests on 2026-12-20, 2026-12-21.
 ## Common knowledge copied into it
 
 1776 sources (10531 KB) are common to every service and copied into this one;
-2396 (12561 KB) are shared with some services; 314 (1635 KB) are this
+2404 (12604 KB) are shared with some services; 314 (1635 KB) are this
 service's own.
 - docs/standards/judge-standards.md (146 KB)
 - skills/measurement/sources.md (124 KB)
@@ -69,8 +69,8 @@ cached prefix; a seat with a shell may open a segment or read a source.
 
 | step | size | tokens (about) |
 | --- | --- | --- |
-| make | 406 KB | 104011 |
-| review | 246 KB | 63035 |
+| make | 407 KB | 104242 |
+| review | 246 KB | 63069 |
 | plan | 211 KB | 54085 |
 | study | 532 KB | 136301 |
 | all | 205 KB | 52540 |

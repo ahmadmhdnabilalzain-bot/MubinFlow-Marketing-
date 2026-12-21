@@ -72,7 +72,16 @@ export function craftOf(film) {
   if (secs.length && secs.reduce((a, b) => a + b, 0) / secs.length <= 3) {
     lines.add('CAM-CR-3');
   }
-  if (shots.length > 1) { lines.add('CAM-CT-3'); lines.add('CAM-CT-8'); }
-  if (film.speaker || shots.length > 1) lines.add('CAM-CT-1');
+  const act = new RegExp('\\b(lifts?|pours?|tamps?|turns?|opens?|closes?'
+    + '|slides?|reaches|steps?|walks?|greets?)\\b', 'i');
+  if (shots.length > 1 && shots.some((s) => act.test(s.scene ?? ''))) {
+    lines.add('CAM-CT-3');
+  }
+  const stepped = sizes.length > 1 && sizes.every((z, i) => z
+    && (i === 0 || z !== sizes[i - 1]));
+  if (stepped) lines.add('CAM-CT-8');
+  const who = /\b(barista|receptionist|woman|man|doctor|chef|host|agent)\b/i;
+  const people = shots.filter((s) => who.test(s.scene ?? '')).length;
+  if (film.speaker || people >= 2) lines.add('CAM-CT-1');
   return { lines: [...lines].sort(), notes };
 }

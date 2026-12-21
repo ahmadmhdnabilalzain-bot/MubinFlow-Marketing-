@@ -61,7 +61,7 @@ Rules of the lines (ids CAM-CR):
 - One long take is not a plan: more than 8 s in one clip invites
   drift; use a chain with end states instead.
 
-## A 15-second reel, planned (fictional client)
+## A fifteen-second reel: how long each shot runs (fictional client)
 
 Rimal Roastery, 15 s, 9:16, one idea: the first cup of the day.
 
@@ -75,6 +75,19 @@ Rimal Roastery, 15 s, 9:16, one idea: the first cup of the day.
   half a second before the end.
 - Six shots, ASL 2.5 s, a size change every shot, three actions cut
   on movement. Clips made at 4 s each, trimmed in the edit.
+
+## Cut to the beat, and where to hold the end frame
+
+Cut to the beat of the music bed (CAM-CR-8): the `beats` step moves each
+cut to the nearest beat of the bed within a small window.
+
+## Where to hold the end frame so the call to action can be read
+
+Hold the end frame on the last shot of the reel: the final 1 to 1.5
+seconds are a still, composed end frame, held, with the call to action
+on screen and readable, and nothing moving under it. Ask the last clip
+for a half-second hold, then extend the hold in the edit. The logo may
+arrive half a second before the end of the reel.
 
 ## Prompt patterns per model
 
