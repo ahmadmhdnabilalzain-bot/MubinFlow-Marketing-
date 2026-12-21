@@ -5,7 +5,14 @@ changed by this unit. A Sonnet worker builds it after the owner reads it.
 
 The owner's question: "what's the most practical way that wouldn't
 compromise on the output? ... Maybe for another case, it will start
-giving random stuff."
+giving random stuff." And, later the same day: "How can we actually
+generate good concepts that are really high standard and benchmark and
+everything quickly without wasting this much of tokens and hours
+looping in the same errors."
+
+Scope, as the owner set it: our own site (order mubinflow-ae-site) must
+pass first. The path is designed so the same steps serve clients later;
+no other client is run or invented now.
 
 ## 0. The answer in short
 
@@ -26,6 +33,10 @@ facts, slow and weak on ideas. So split the work by who is good at it:
 - **Pictures come with the cards,** not after 25 gates.
 - **The long document and every gate stay,** but run once, on the one
   concept the client picks, before the build.
+
+Why the loop repeats the same errors: it repairs a long document one
+field at a time and never replaces the idea. The new path never repairs
+an idea. A weak card is dropped and another takes its place.
 
 Expected: a set in about 10 minutes for about USD 6, against 25 to 40
 minutes an attempt and USD 169 with no approved set. Both figures for
@@ -74,7 +85,46 @@ concept-preview 54 calls, USD 16.12.
    all ten are field wording (`leadBelief`, `distinct.name`,
    `statement`). The reviewer shares the maker's context and family.
 
-### 1b. Why it is slow and dear
+6. **The second test agrees.** A plain ChatGPT chat made three picture
+   sheets in about 30 seconds. Its strongest first screen is a hero
+   plus two large product cards, each with an app screen and its own
+   action: the pattern the brief asks for, reached with no council.
+   Its faults are of two kinds. Missing assets (an invented logo
+   mark, made-up figures on screens) are expected from a chat given
+   only pasted text. Defaults (Dubai skyline, gold glow, orbits,
+   "intelligent", "UAE and beyond", a Watch Video button with no
+   video) are what a model reaches for unprompted; our checks must
+   catch these for every client.
+
+### 1b. Why heavy context makes the ideas worse
+
+A plain chat reads about one page and spends all of its attention on
+one question: what should this company's first screen be? Our maker
+reads 180 KB before that question and most of it is about something
+else.
+
+- **Attention is shared out.** Packs, lessons, rival libraries, ban
+  lists and earlier versions all compete with the brief. The brief is
+  a small part of what the model reads, so it is a small part of what
+  shapes the idea.
+- **Examples anchor.** Earlier versions and rejected concepts are in
+  the context as text. A model shown thirty near-misses writes the
+  thirty-first; it does not start again.
+- **A ban names the thing.** "No rings, no globes, no still life"
+  keeps those objects in view. The model moves to the nearest
+  neighbour (ribs, a shaft, a relief), which is the pattern in the
+  version history.
+- **The task becomes "avoid refusal".** With 18 gates and three
+  reviews described in the prompt, the safest output is a cautious
+  one. Risk and freshness are what the rules punish.
+- **Two jobs in one call.** Having the idea and filling 27 exact
+  fields are different work. Done together, the exact fields win,
+  because they are what gets refused.
+
+The lesson is not "use less knowledge". It is: give the idea step one
+page, and give the knowledge to the steps that need it (section 2).
+
+### 1c. Why it is slow and dear
 
 1. **Context mass times turns.** One maker session of version 30: 15
    turns, 3.1M cached input tokens, 561 seconds, on a 180 KB system
@@ -213,6 +263,37 @@ concept gates and the Arabic headline gate. Now the full records are
 read, because now they are needed. The build consumes exactly what it
 consumes today.
 
+### Where assets, facts and rules live, so the idea step stays light
+
+Nothing we know is thrown away. Each kind of knowledge is used by the
+step that needs it and kept out of the step it harms.
+
+| Knowledge | Idea step (2) sees | Used in full by |
+|-----------|--------------------|-----------------|
+| Logo files | "wordmark on file" | fact layer, step 5 |
+| Real screens | a list: name, what it shows | fact layer, step 5 |
+| Names, status | slots | slot filler, by code |
+| Licence, year, domain | nothing | fact layer, footer |
+| Actions allowed | slots, from the brief | fact layer; card gate |
+| Wording rules | ten lines at most | card gates, step 3 |
+| Banned effects | ten lines at most | card gates, step 3 |
+| Sector study | 3 to 5 patterns | judge's rubric, step 4 |
+| Packs, lessons | nothing | step 8, the pick |
+| Rival libraries | nothing | judge's rubric, step 4 |
+| Earlier versions | nothing | nobody; kept on file |
+
+Against the faults of the two plain chats:
+
+| Fault seen | What stops it |
+|------------|---------------|
+| Invented logo mark | kept logo file set by code |
+| Made-up figures on screens | real screen files placed, none drawn |
+| Misspelt names, wrong licence, year, domain | slots from records |
+| Watch Video with no video | actions are slots from the brief |
+| Broken Arabic | typeset text, approved by the editor |
+| "intelligent", "UAE and beyond" | word gates on every card |
+| Skyline, gold glow, orbits, cursor effects | effects gate; rubric |
+
 ### What is removed or moved, and why quality holds
 
 | Today | New path | Why the output does not drop |
@@ -248,13 +329,16 @@ the picture, and a floor: if fewer than five cards survive, step 2 runs
 once more; if still fewer, the set is held and the lead is told, with
 the reasons. No short or weak set is shown.
 
-To make "holds for every client" a measurement, keep and extend the
-blind bench (`concept-bench.mjs`, rule 4lk: concepts must beat a plain
-chat). For each of a fixed set of stored orders in different UAE
-sectors, a blind judge compares our five against one plain call given
-the same brief. The path is released only while it wins on most of
-them, and the same bench runs on any later change to the sheet, the
-card form or the rubric.
+The proof, on our own order first (rule 4lk: concepts must beat a
+plain chat). The baseline is already on file and cost nothing: Gemini's
+five and the ChatGPT sheets in the brief's attachment. The existing
+blind bench (`concept-bench.mjs`) shuffles our five with the plain
+chat's, labels removed, and a judge who has not seen the brief scores
+each on: reads as this business at first glance, idea strength, and
+fidelity to the brief. Our set is shown only when it is not beaten.
+The same bench, unchanged, is what a later client's set would run
+against a fresh plain-chat call from that client's brief; that is for
+after this order passes, and nothing is built for it now.
 
 One more guard, against the path growing back: a test fails when a
 draft call's input passes 20,000 tokens or the sheet passes 8 KB. A new
@@ -270,7 +354,7 @@ lesson must become a gate or one sheet line.
 | Input a draft call | 20,000 tokens | row `units`; a test |
 | Fact faults in what is shown | 0 | slots diffed with records |
 | Reads as the right business | 5 of 5 pictures | fresh reader's answers |
-| Beats a plain chat | most bench orders | blind bench record |
+| Beats a plain chat | not beaten, this order | blind bench record |
 | Cards clean at first check | 8 of 12 | gate faults in the run log |
 | Sets until a pick or a steer | at most 2 | order record |
 
@@ -286,7 +370,7 @@ Each step is proved before the next. No gate is loosened or removed.
 1. **Sheet.** `tools/lib/concept-sheet.mjs` (pure) and its test: build
    the sheet from an order; reuse `order-context.mjs`,
    `brief-coverage.mjs`, `sector-notes.mjs`, `gateBrief`. Prove on the
-   stored own-site order and two other stored orders. USD 0.
+   stored own-site order. USD 0.
 2. **Card contract.** `packages/contract/src/marketing-concept-card.ts`
    (seven fields, slot syntax) and a slot filler in
    `tools/lib/concept-slots.mjs` that reads the suite record and the
@@ -315,14 +399,16 @@ Each step is proved before the next. No gate is loosened or removed.
 8. **Flow.** A `cards` command in `tools/visual-flow.mjs` and one
    switch on the order (`conceptPath`), so running orders finish on
    the old path. Remove the switch and the old path once the bench
-   and two live orders pass; do not keep two paths.
+   and the own-site order pass; do not keep two paths.
 9. **Build compatibility.** Run `tools/build-rehearsal.test.mjs` from
    `claude/w-build-rehearsal` on an order that came through the cards
    path: pick lock, start on pick, Arabic headline approval, the
    client's concept list (`mine-concepts.ts`, `shown-options.ts`).
-10. **Bench and rule map.** Extend `concept-bench.mjs` to the stored
-    sector orders; add the checks of sections 3 and 4 to
-    `org/ledger-map/`. Second live run with pictures; file both runs.
+10. **Bench and rule map.** Point `concept-bench.mjs` at the cards
+    and the plain-chat baseline on file, with the three criteria of
+    section 3; add the checks of sections 3 and 4 to
+    `org/ledger-map/`. Second live run with pictures on
+    mubinflow-ae-site; file both runs. No other order is run.
 
 Compatible with the converge fix: it is a precondition. Cards use
 `artifact_check` and the gate list as data; step 8 is the gated step
