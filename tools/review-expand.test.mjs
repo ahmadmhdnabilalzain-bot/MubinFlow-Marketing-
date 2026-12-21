@@ -10,7 +10,11 @@ import { cardPickRecord } from './lib/card-pick.mjs';
 import { cardExpandFaults, expandShared }
   from './lib/concept-expand.mjs';
 import { reviewBlock } from './lib/expand-hold.mjs';
-import { brandHeader, reviewTask } from './lib/make-concept.mjs';
+import { brandHeader, reviewContext, reviewTask }
+  from './lib/make-concept.mjs';
+import { docOf } from './lib/make-host.mjs';
+import { openMakeHost } from './lib/make-util.mjs';
+import { suiteRecordOf } from './lib/visual-flow-council.mjs';
 import { ROOT } from './lib/cards-test-kit.mjs';
 import { plantBrief } from './lib/brief-fixture.mjs';
 import { pickedCard, cardConcept } from './lib/concept-expand.mjs';
@@ -77,39 +81,106 @@ test('the maker is told to show only the screens the concept names',
 
 test('a lift of another version does not open this one', () => {
   const { dir, order } = picked();
-  const runs = path.join(dir, 'runs');
-  assert.equal(reviewBlock(order, runs, undefined, 31), null);
-  assert.match(reviewBlock(order, runs, undefined, 32), /4ua/);
+  const runs = path.join(dir, 'no-review-yet');
+  assert.equal(reviewBlock(order, runs, liftsOf(31), 31), null);
+  assert.match(reviewBlock(order, runs, liftsOf(31), 32), /4ua/);
 });
 
-test('the lift covers one review: no second one, and it is spent',
+/** The hold with one lift of the owner for each version named. */
+const liftsOf = (...versions) => ({ reviewHold: { held: true, lifts:
+  versions.map((version) => ({ order: 'mubinflow-ae-site',
+    artifact: 'website-concept', version, agent: 'creative-director',
+    lifted_by: 'owner', date: '2026-12-21', ledger: '4yq',
+    words: 'allow all' })) } });
+
+/** The real `make` on a copy with stand-ins; `verdicts`: what each review
+ * answers. Returns the maker's runs and the reviews asked for. */
+async function made(p, cfg, verdicts) {
+  const jobs = path.join(p.top, 'jobs');
+  fs.mkdirSync(path.join(jobs, 'internal/INT-t'), { recursive: true });
+  plantBrief(jobs, p.order.orderId);
+  process.env.MF_JOBS_ROOT = jobs;
+  process.env.MF_SPEND_ROOT = path.join(jobs, 'spend');
+  const rule = await import('../packages/contract/src/index.ts');
+  const brand = brandHeader(p.order);
+  const concept = cardConcept(p.order, pickedCard(p.order), brand, rule);
+  const fine = standInReview(concept.id);
+  const seen = { reviews: [], makers: [] };
+  const ask = async (q) => {
+    const r = await fine(q);
+    if (!r.text.startsWith('VERDICT')) return r;
+    seen.reviews.push(q);
+    return { ...r, text: `VERDICT: ${verdicts[seen.reviews.length - 1]}`
+      + '\nStand-in point.' };
+  };
+  const first = (await versionIn(p)) + 1;
+  const session = { run: (q) => standInSession(submission(p.order, concept,
+    brand, first + seen.makers.push(q) - 1)).run(q) };
+  const code = process.exitCode;
+  await makeDispatch('make', p.file, 'website-concept', {
+    'job-number': 'INT-t', 'jobs-root': jobs }, { needsOf, refusals,
+    root: ROOT, ask, read, write: (f, v) => fs.writeFileSync(f,
+      JSON.stringify(v)), agents: read(path.join(ROOT, 'org/org.json'))
+      .agents.map((a) => a.id), captureProbe: async () => [],
+    ensure: async () => {}, loopCfg: cfg, session });
+  process.exitCode = code;
+  return seen;
+}
+
+/** The version of the concept document the copy's store holds. */
+async function versionIn(p) {
+  const w = await openMakeHost(p.file, p.order);
+  try {
+    return (await docOf(w, 'website-concept')).record.envelope.version;
+  } finally { await w.close(); }
+}
+
+test('one lift: one review, then the run stops and keeps the draft',
   async () => {
-    const { top, dir, file, order } = picked();
-    const jobs = path.join(top, 'jobs');
-    fs.mkdirSync(path.join(jobs, 'internal/INT-t'), { recursive: true });
-    plantBrief(jobs, order.orderId);
-    process.env.MF_JOBS_ROOT = jobs;
-    process.env.MF_SPEND_ROOT = path.join(jobs, 'spend');
-    const rule = await import('../packages/contract/src/index.ts');
-    const brand = brandHeader(order);
-    const concept = cardConcept(order, pickedCard(order), brand, rule);
-    const fine = standInReview(concept.id);
-    let reviews = 0;
-    const ask = async (q) => {
-      const r = await fine(q);
-      if (!r.text.startsWith('VERDICT')) return r;
-      reviews += 1;
-      return { ...r, text: 'VERDICT: changes-asked\nStand-in.' };
-    };
-    const code = process.exitCode;
-    await makeDispatch('make', file, 'website-concept', {
-      'job-number': 'INT-t', 'jobs-root': jobs }, { needsOf, refusals,
-      root: ROOT, ask, read, write: (f, v) => fs.writeFileSync(f,
-        JSON.stringify(v)), agents: read(path.join(ROOT, 'org/org.json'))
-        .agents.map((a) => a.id), captureProbe: async () => [],
-      ensure: async () => {},
-      session: standInSession(submission(order, concept, brand, 31)) });
-    process.exitCode = code;
-    assert.equal(reviews, 1);
-    assert.match(reviewBlock(order, path.join(dir, 'runs')), /4ua/);
+    const p = picked();
+    const v = await versionIn(p);
+    fs.rmSync(path.join(p.dir, 'runs/website-concept-creative-director-'
+      + 'sign-off.loop.json'), { force: true });
+    const seen = await made(p, liftsOf(v), ['changes-asked', 'approved']);
+    assert.equal(seen.reviews.length, 1);
+    assert.equal(seen.makers.length, 0);
+    assert.match(reviewBlock(p.order, path.join(p.dir, 'runs'),
+      liftsOf(v), v), /4ua/);
+  });
+
+test('a stopped run carries on: the maker corrects, no review twice',
+  async () => {
+    const p = picked();
+    const v = await versionIn(p);
+    const seen = await made(p, liftsOf(v, v + 1), ['approved']);
+    assert.equal(seen.makers.length, 1);
+    assert.equal(seen.reviews.length, 1);
+    assert.match(JSON.stringify(seen.makers[0]), /changes-asked/);
+    assert.match(JSON.stringify(seen.reviews[0]), /This is a later review/);
+  });
+
+test('with every review lifted, a run corrects and is reviewed again',
+  async () => {
+    const p = picked();
+    const v = await versionIn(p);
+    const seen = await made(p, liftsOf(v, v + 1, v + 2),
+      ['changes-asked', 'approved']);
+    assert.equal(seen.makers.length, 2);
+    assert.equal(seen.reviews.length, 2);
+  });
+
+test('the maker starts from a whole page, the review knows the limits',
+  () => {
+    const { order } = picked();
+    const c = cardConcept(order, pickedCard(order));
+    const l = c.layout.join('\n');
+    for (const p of suiteRecordOf(order).live) {
+      assert.match(l, new RegExp(`${p}: a tour`));
+    }
+    assert.match(l, /What we are[^]*Closing[^]*Footer[^]*Arabic[^]*Phone/);
+    assert.ok(c.layout.every((x) => x.length <= 80));
+    assert.match(expandShared(order, c, {}, {}), /whole page in order/);
+    const task = reviewTask({ cardPick: { id: 'card-s-3' } }, null, null);
+    assert.match(task, /hold 400 characters/);
+    assert.match(reviewContext(order, ''), /marketing-concepts: MubinFlow/);
   });

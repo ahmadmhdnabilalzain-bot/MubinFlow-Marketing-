@@ -36,7 +36,7 @@ import {
 } from './make-concept.mjs';
 import { cardPickOf } from './card-pick.mjs';
 import { cardConcept, pickedCard } from './concept-expand.mjs';
-import { reviewBlock, spendLift } from './expand-hold.mjs';
+import { reviewBlock, reviewsOf, spendLift } from './expand-hold.mjs';
 import {
   currentOf, logRuns, recordProblems, runOne, supersede,
 } from './visual-flow-make.mjs';
@@ -172,6 +172,11 @@ function refusalOf(base, code, fix) {
     + `full: ${rel(file)})`;
 }
 
+/** Card path: why the review of this version may not run, or null. */
+const cardHeld = (order, base, deps, c, ahead = 0) => (cardPickOf(order)
+  ? reviewBlock(order, base.runsDir, deps.loopCfg,
+    c.doc.record.envelope.version + ahead) : null);
+
 /** The gates on the stored document, then (if they stand) the creative
  * director's review: approved, or the kind of fault, the words to send
  * back and every reason in full. The review reaches the maker whole,
@@ -191,6 +196,8 @@ async function judge(w, order, base, deps, c) {
   }
   const eyes = await freshEyes(order, base.job, body, deps);
   if (eyes.length > 0) return { kind: 'gate', fix: eyes, whole: eyes };
+  const held = deps.ask ? null : cardHeld(order, base, deps, c);
+  if (held) return { kind: 'held', fix: [held], whole: [held] };
   const n = c.reviews.length + 1;
   const r = await review(order, base.job, c.doc, deps,
     reviewPath(c.dir, ART, n), c.reviews.map((x) => x.text), c);
@@ -198,7 +205,8 @@ async function judge(w, order, base, deps, c) {
   c.before = body;
   // the card path: the owner's lift covers this review and no other
   if (cardPickOf(order)) {
-    spendLift(order, base.runsDir, c.doc.record.envelope.version);
+    spendLift(order, base.runsDir, c.doc.record.envelope.version,
+      deps.loopCfg, c.reviews.map((x) => rel(x.abs)));
   }
   if (r.verdict === 'approved' && c.seat) {
     const s = await independentCheck(deps, c.ctx, (body.landingConcepts
@@ -217,6 +225,23 @@ async function judge(w, order, base, deps, c) {
  * one, a review's changes two. */
 const REVISIONS = { gate: 3, review: 2 };
 
+/** The maker's next run: the points to correct, with every review so
+ * far whole in the shared material. */
+const revision = (start, c, fix) => ({ agent: 'creative-director',
+  kind: 'submit', fix, shared: reviewShared(start.shared, c.reviews
+    .map((x) => x.text)), extra: start.extra, builtFrom: start.builtFrom,
+  version: c.doc.record.envelope.version });
+
+/** Takes up the reviews a stopped run already paid for on this very
+ * document: the maker corrects them first. */
+function carryOn(order, base, c) {
+  if (!c.doc || !cardPickOf(order)) return false;
+  c.reviews = reviewsOf(base.runsDir, c.doc.record.envelope.version,
+    reviewPath(c.dir, ART, 1));
+  if (c.reviews.length > 0) c.before = c.doc.record.body;
+  return c.reviews.length > 0;
+}
+
 /** The maker's runs and the reviews, over the product store. A third
  * review that still asks for changes, or a second gate fault, is a
  * refusal: the maker runs four times at most (start, one gate revision,
@@ -229,6 +254,10 @@ async function loop(w, order, life, base, deps, c) {
     (life.after ?? 0) + 1, c.distinctRel, c.directions);
   let next = c.doc ? null : start;
   const spent = { gate: 0, review: 0 };
+  if (carryOn(order, base, c)) {
+    next = revision(start, c, [pointerOf(c.reviews.length)]);
+    spent.review = 1;
+  }
   for (let n = 0; n < 8; n++) {
     if (next) {
       const r = await runOne(w, ART, life, next, c.doc, base, deps);
@@ -241,19 +270,17 @@ async function loop(w, order, life, base, deps, c) {
     const j = await judge(w, order, base, deps, c);
     if (j.approved) return { runs, doc: c.doc };
     const { kind, fix, whole } = j;
-    if (kind === 'review' && cardPickOf(order)) {
-      return { runs, why: refusalOf(base, 'make-lift-spent: the review '
-        + 'asks for changes and the owner\'s lift covers one review, so '
-        + 'nothing is filed', whole) };
+    // no maker is paid for a correction whose review is held
+    if (kind === 'held' || (kind === 'review'
+      && cardHeld(order, base, deps, c, 1))) {
+      return { runs, why: refusalOf(base, 'make-lift-spent: the next '
+        + 'review of this document is held, so nothing is filed', whole) };
     }
     if (spent[kind] >= REVISIONS[kind]) return { runs, why: refusalOf(base,
       `make-out-of-step: ${ART} still fails after its ${kind} revision`
       + `${REVISIONS[kind] > 1 ? 's' : ''}, so nothing is filed`, whole) };
     spent[kind] += 1;
-    next = { agent: 'creative-director', kind: 'submit', fix,
-      shared: reviewShared(start.shared, c.reviews.map((x) => x.text)),
-      extra: start.extra, builtFrom: start.builtFrom,
-      version: c.doc.record.envelope.version };
+    next = revision(start, c, fix);
   }
   return { runs, why: 'make-out-of-step: too many runs' };
 }
@@ -323,10 +350,13 @@ async function expandCard(w, fileName, order, life, base, deps, council,
   const from = had && !own ? { ...life,
     after: had.record.envelope.version } : life;
   if (!deps.ask) {
-    // the lift must name the version this run's review will judge
-    const held = reviewBlock(order, base.runsDir, undefined,
-      currentOf(had, from)?.record.envelope.version
-        ?? (from.after ?? 0) + 1);
+    // the lift must name the version this run's review will judge: the
+    // stored one, or the next when that one was already sent back
+    const at = currentOf(had, from)?.record.envelope.version;
+    const sentBack = at !== undefined && reviewsOf(base.runsDir, at,
+      reviewPath(c.dir, ART, 1)).length > 0;
+    const held = reviewBlock(order, base.runsDir, deps.loopCfg,
+      at === undefined ? (from.after ?? 0) + 1 : at + (sentBack ? 1 : 0));
     if (held) return refuse([held]);
   }
   c.kept = [cardConcept(order, pickedCard(order), brandHeader(order), rule)];

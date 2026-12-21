@@ -11,6 +11,8 @@ export const signStep = (order, runsDir, version) => ({ kind: 'sign-off',
   jobNumber: `INT-${order.orderId}`, artifact: 'website-concept',
   version, agent: 'creative-director', runsDir });
 
+const LOOP_FILE = 'website-concept-creative-director-sign-off.loop.json';
+
 /** The unspent lift for this order, or null; `version`: only one that
  * names that version. */
 const lifted = (cfg, order, runsDir, version) => (cfg.reviewHold?.lifts
@@ -20,13 +22,32 @@ const lifted = (cfg, order, runsDir, version) => (cfg.reviewHold?.lifts
   .find(Boolean) ?? null;
 
 /** Marks the lift for `version` spent: one lift, one review. */
-export function spendLift(order, runsDir, version, cfg = loopConfig()) {
+export function spendLift(order, runsDir, version, cfg = loopConfig(),
+  reviews = []) {
   const lift = lifted(cfg, order, runsDir, version);
   if (!lift) return;
   fs.mkdirSync(runsDir, { recursive: true });
-  fs.writeFileSync(path.join(runsDir,
-    'website-concept-creative-director-sign-off.loop.json'),
-  JSON.stringify({ ownerLift: lift, docVersion: version }, null, 1));
+  fs.writeFileSync(path.join(runsDir, LOOP_FILE), JSON.stringify({
+    ownerLift: lift, docVersion: version, reviews }, null, 1));
+}
+
+/** The reviews already paid for on this version of the document, as
+ * [{ text, abs }], when the last of them asked for changes; [] when the
+ * document was not reviewed or was approved. A run carries on from them
+ * and never pays for the same review again. */
+export function reviewsOf(runsDir, version, first) {
+  let rec;
+  try {
+    rec = JSON.parse(fs.readFileSync(path.join(runsDir, LOOP_FILE),
+      'utf8'));
+  } catch { return []; }
+  if (rec.docVersion !== version) return [];
+  // a record of 21 December names no file: it was the first review
+  const files = rec.reviews?.length ? rec.reviews : [first];
+  if (!files.every((f) => fs.existsSync(f))) return [];
+  const out = files.map((f) => ({ abs: f, costUsd: 0, text:
+    fs.readFileSync(f, 'utf8').split('\n---\n\nFiles sent')[0].trim() }));
+  return /^VERDICT: changes-asked/.test(out.at(-1).text) ? out : [];
 }
 
 /** Why a paid expansion may not run, or null. */

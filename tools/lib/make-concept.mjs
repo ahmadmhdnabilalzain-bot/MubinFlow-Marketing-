@@ -3,6 +3,7 @@
 // as written concepts; the creative director's team writes the rest of
 // the document around them and may not change them. Pure: nothing here
 // runs a model or writes a file.
+import { screenAssetsOf } from './preview-screens.mjs';
 import fs from 'node:fs';
 import { AMBITION_NOTE } from './ambition-gate.mjs';
 import { DISTINCT_NOTE } from './concept-distinct.mjs';
@@ -266,8 +267,14 @@ const CARD_REVIEW_TASK = 'You are the creative director. Review the '
   + 'against the signed client brief, website study and business read in '
   + 'the order context below; the owner\'s latest word there wins. Frame '
   + 'nothing as minor, and never write that something "does" or '
-  + '"doesn\'t" "need" a thing. Your reply starts with `VERDICT: approved` or '
-  + '`VERDICT: changes-asked`, then your reasons.\n\n';
+  + '"doesn\'t" "need" a thing. The fields are short: `heroTreatment`, '
+  + '`lookAndFeel`, `motion` and `productAndWork` hold 400 characters, '
+  + 'the two of `type` 200, `pagePicture.prompt` 2000, and `layout` 20 '
+  + 'lines of 80. Ask only for what fits there. Exact widths, spacing, '
+  + 'breakpoints, section copy and per-screen states belong to the site '
+  + 'copy and the page design, made and reviewed after this concept: '
+  + 'never ask for them here. Your reply starts with `VERDICT: approved` '
+  + 'or `VERDICT: changes-asked`, then your reasons.\n\n';
 
 /** The review's whole task: its instruction, the signed facts (the
  * order's suite record and kept brand), the order context and the
@@ -284,6 +291,16 @@ export function reviewTask(body, record, brand, tail = '', context = '',
   return `${ask}${round}${facts}${earlierBlock(earlier, body)}${
     JSON.stringify(body).slice(0, 80_000)}${tail}`;
 }
+
+/** The product screens recorded on the order since the signed brief, so
+ * a review never calls a filed screen unknown; '' when there is none. */
+const screenLines = (order) => {
+  const rows = screenAssetsOf(order);
+  return rows.length === 0 ? '' : '[DATA product screens recorded on the '
+    + 'order after the brief: real screens of the live app, demo with '
+    + `fictional data]\n${rows.map((a) => `${a.id}: ${a.product}`)
+      .join('\n')}\n[END DATA]`;
+};
 
 /** What the maker's start carries: the order's shared material, the
  * order context (brief, deliverables, website study, business read) and
@@ -305,5 +322,6 @@ export function makerShared(shared, order, kept, extra, bench0, screens,
  * what the maker reads, LEDGER 4ol), and the gates code has applied
  * (am-40), so that it asks for no change a gate refuses. */
 export const reviewContext = (order, directions) => [orderContext(order),
+  screenLines(order),
   directions, gateBrief(ART, { order }, 'reviewer')].filter(Boolean)
   .join('\n\n');
