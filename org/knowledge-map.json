@@ -12371,6 +12371,49 @@
      "inline": false
     }
    }
+  },
+  {
+   "match": "skills/copywriter/templates/ad-script-template.md",
+   "services": [
+    "website",
+    "social-campaigns",
+    "social-content"
+   ],
+   "byName": true,
+   "in": {
+    "social-content": {
+     "segment": "studies",
+     "inline": false
+    }
+   }
+  },
+  {
+   "match": "skills/copywriter/frameworks/ad-script-craft.md",
+   "services": [
+    "social-campaigns",
+    "social-content"
+   ],
+   "byName": true,
+   "in": {
+    "social-content": {
+     "segment": "studies",
+     "inline": false
+    }
+   }
+  },
+  {
+   "match": "skills/copywriter/frameworks/ad-script-fields.md",
+   "services": [
+    "social-campaigns",
+    "social-content"
+   ],
+   "byName": true,
+   "in": {
+    "social-content": {
+     "segment": "studies",
+     "inline": false
+    }
+   }
   }
  ]
 }

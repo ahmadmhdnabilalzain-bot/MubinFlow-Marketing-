@@ -7904,12 +7904,13 @@
       "validation": "PASS",
       "rules": {
         "checklists": 7,
-        "frameworks": 35,
+        "frameworks": 38,
         "playbooks": 25,
         "named": {
-          "count": 1,
+          "count": 2,
           "files": [
-            "examples/fragrance-test-rule.md"
+            "examples/fragrance-test-rule.md",
+            "frameworks/hook-starter-bank.md"
           ]
         }
       }
@@ -7920,7 +7921,7 @@
       "exists": true,
       "validation": "PASS",
       "rules": {
-        "checklists": 7,
+        "checklists": 8,
         "frameworks": 50,
         "playbooks": 19,
         "named": {

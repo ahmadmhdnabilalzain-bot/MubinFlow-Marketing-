@@ -22,16 +22,16 @@ token is counted as four characters unless a line says it was measured.
   W-SOCIAL-CALENDAR
 - Regenerate after blender path fix and logo naming merge
 
-Ingest journal: 265 ingests on 2026-12-20, 2026-12-21.
+Ingest journal: 273 ingests on 2026-12-20, 2026-12-21.
 
 ## What it includes
 
-4885 sources, 27332 KB.
+4886 sources, 27343 KB.
 
 | segment | sources | size |
 | --- | --- | --- |
 | rules | 30 | 263 KB |
-| craft | 1706 | 10829 KB |
+| craft | 1707 | 10840 KB |
 | taste | 93 | 292 KB |
 | studies | 2758 | 14310 KB |
 | review-bar | 238 | 1243 KB |
@@ -46,7 +46,7 @@ Ingest journal: 265 ingests on 2026-12-20, 2026-12-21.
 
 ## Common knowledge copied into it
 
-1776 sources (10531 KB) are common to every service and copied into this one;
+1777 sources (10542 KB) are common to every service and copied into this one;
 2356 (12258 KB) are shared with some services; 753 (4543 KB) are this
 service's own.
 - docs/standards/judge-standards.md (146 KB)
@@ -67,7 +67,7 @@ cached prefix; a seat with a shell may open a segment or read a source.
 
 | step | size | tokens (about) |
 | --- | --- | --- |
-| make | 451 KB | 115405 |
+| make | 451 KB | 115437 |
 | review | 274 KB | 70144 |
 | plan | 239 KB | 61190 |
 | study | 592 KB | 151476 |

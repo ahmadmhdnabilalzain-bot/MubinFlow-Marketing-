@@ -617,19 +617,19 @@
  "segments": {
   "website/studies": {
    "files": 2758,
-   "bytes": 14653090
+   "bytes": 14653215
   },
   "logo-and-identity/studies": {
    "files": 2252,
-   "bytes": 11227498
+   "bytes": 11227623
   },
   "social-content/studies": {
-   "files": 2515,
-   "bytes": 12852649
+   "files": 2517,
+   "bytes": 12868275
   },
   "social-campaigns/studies": {
    "files": 2686,
-   "bytes": 13807793
+   "bytes": 13807918
   },
   "website/order-steps": {
    "files": 60,
@@ -656,36 +656,36 @@
    "bytes": 242344
   },
   "social-content/craft": {
-   "files": 1584,
-   "bytes": 10376606
+   "files": 1585,
+   "bytes": 10390721
   },
   "social-campaigns/craft": {
-   "files": 1666,
-   "bytes": 10952188
+   "files": 1669,
+   "bytes": 10978594
   },
   "website/craft": {
-   "files": 1706,
-   "bytes": 11089327
+   "files": 1707,
+   "bytes": 11100232
   },
   "logo-and-identity/craft": {
-   "files": 904,
-   "bytes": 6151831
+   "files": 905,
+   "bytes": 6162736
   },
   "seo-geo/craft": {
-   "files": 950,
-   "bytes": 6592296
+   "files": 951,
+   "bytes": 6603201
   },
   "ugc-photo-video/craft": {
-   "files": 1473,
-   "bytes": 9980486
+   "files": 1474,
+   "bytes": 9992857
   },
   "ugc-photo-video/studies": {
    "files": 983,
-   "bytes": 5499151
+   "bytes": 5499276
   },
   "seo-geo/studies": {
    "files": 829,
-   "bytes": 4555573
+   "bytes": 4555698
   },
   "website/rules": {
    "files": 30,
@@ -693,7 +693,7 @@
   },
   "social-content/rules": {
    "files": 30,
-   "bytes": 241967
+   "bytes": 242915
   },
   "seo-geo/rules": {
    "files": 25,
@@ -701,31 +701,31 @@
   },
   "social-campaigns/rules": {
    "files": 28,
-   "bytes": 214977
+   "bytes": 215925
   },
   "website/review-bar": {
-   "files": 238,
-   "bytes": 1272565
+   "files": 239,
+   "bytes": 1274649
   },
   "logo-and-identity/review-bar": {
-   "files": 207,
-   "bytes": 1172551
+   "files": 208,
+   "bytes": 1174635
   },
   "social-content/review-bar": {
-   "files": 233,
-   "bytes": 1260116
+   "files": 234,
+   "bytes": 1262200
   },
   "seo-geo/review-bar": {
-   "files": 214,
-   "bytes": 1218653
+   "files": 215,
+   "bytes": 1220737
   },
   "social-campaigns/review-bar": {
-   "files": 247,
-   "bytes": 1306790
+   "files": 248,
+   "bytes": 1308874
   },
   "ugc-photo-video/review-bar": {
-   "files": 222,
-   "bytes": 1233456
+   "files": 223,
+   "bytes": 1235540
   },
   "logo-and-identity/rules": {
    "files": 28,
@@ -18446,9 +18446,9 @@
     "SKILL.md": [
      "Copywriter",
      "then the [copy run](playbooks/website-order-cop...",
-     "17ccf1aa326ebe89",
+     "de18d76a549807cc",
      "craft",
-     15313
+     15356
     ],
     "ambition-index.md": [
      "Ambition first: how the best write",
@@ -18651,6 +18651,20 @@
      ]
     },
     "frameworks": {
+     "ad-script-craft.md": [
+      "Ad and video script craft",
+      "Use when a reel, ad, UGC video or film needs a...",
+      "dbeb77574a5f7aaa",
+      "craft",
+      11661
+     ],
+     "ad-script-fields.md": [
+      "Ad and video script fields",
+      "The script step returns this, as one JSON objec...",
+      "27c1eb606e2d1654",
+      "craft",
+      3840
+     ],
      "arabic-address-gender.md": [
       "Arabic address and gender",
       "Verified: 2026-12-10",
@@ -18720,6 +18734,13 @@
       "fe0c1405bf106623",
       "craft",
       10633
+     ],
+     "hook-starter-bank.md": [
+      "Hook starters for UAE trades",
+      "Use to start a hook list for a concept, then cu...",
+      "e6299b7c7ba7c8db",
+      "craft",
+      5392
      ],
      "localisation-transcreation.md": [
       "Localisation, translation and transcreation",
@@ -18857,9 +18878,9 @@
      "verbal-hooks-retention.md": [
       "Hooks: words for the first seconds and the firs...",
       "Verified: 2026-12-11",
-      "5d35c96802accef2",
+      "963e1891b6d345a7",
       "craft",
-      12592
+      13894
      ],
      "voice-of-customer.md": [
       "Voice of customer",
@@ -19296,9 +19317,9 @@
      "creator-scripts.md": [
       "Playbook: creator-led hooks and scripts",
       "A creator brief from the creative director (the...",
-      "62142ed0792f2a4b",
+      "69bcb50f37d1459c",
       "craft",
-      12918
+      14662
      ],
      "crisis-and-recall-copy.md": [
       "Playbook: recall and crisis notices",
@@ -19429,9 +19450,9 @@
      "video-and-reel-scripts.md": [
       "Playbook: video and reel scripts",
       "A `video-brief`, `content-calendar` row or ad p...",
-      "40b6d8276577dcaa",
+      "0d6d2f9ca7aec75a",
       "craft",
-      11088
+      12554
      ],
      "website-order-copy-run.md": [
       "Playbook: the copy run on a website order",
@@ -20229,9 +20250,9 @@
     "SKILL.md": [
      "Creative Director",
      "Rival bar: above every named reference (4mw, 4n...",
-     "4bb083dbebc44b0c",
+     "3fe45343a96f2188",
      "craft",
-     15485
+     15548
     ],
     "ambition-index.md": [
      "Ambition first: direction that aims at the best",
@@ -20268,6 +20289,13 @@
       "847062f0ba76b710",
       "review-bar",
       6733
+     ],
+     "script-review.md": [
+      "Checklist: script review",
+      "For the creative director (and any reviewer) re...",
+      "03b7ca6543669d6a",
+      "review-bar",
+      2084
      ],
      "sign-assessments.md": [
       "Checklist: sign an assessment of a new client",
@@ -20549,9 +20577,9 @@
      "platform-native-creative.md": [
       "One piece, every ratio: platform-fit principles",
       "Verified: 2026-12-10",
-      "7e1e1827a8ea3cca",
+      "0d70933e61e7abfc",
       "craft",
-      8134
+      9059
      ],
      "pre-testing.md": [
       "Framework: pre-testing creative",
@@ -20992,9 +21020,9 @@
       "index.md": [
        "Index: unit M15, lines, tools, assets and the r...",
        "Verified: 2026-12-14",
-       "fb82a9db89946950",
+       "5b4767f1b874ed9e",
        "studies",
-       1983
+       2108
       ],
       "playbook-line-review.md": [
        "Playbook: review a set of lines, brief to hand-in",
@@ -21093,9 +21121,9 @@
      "creative-testing.md": [
       "Playbook: plan creative testing and read the re...",
       "Verified: 2026-12-06",
-      "b09285ebaa47b155",
+      "6563e4e532938785",
       "craft",
-      8006
+      9496
      ],
      "meeting-creative-review.md": [
       "Playbook: chair a creative review",
@@ -30180,9 +30208,9 @@
      "creative-test-reading.md": [
       "Reading a creative test and the test record",
       "Verified: 2026-12-06 (definitions and platform...",
-      "cebe4a2e0cf70d0c",
+      "080d34530b101280",
       "craft",
-      6331
+      8021
      ],
      "dashboard-tool.md": [
       "Framework: the dashboard tool (Looker Studio)",
@@ -40779,9 +40807,9 @@
     "reel-summary.md": [
      "Studio catalogue for reels and stories",
      "Generated by `npm run gen` from the studio cata...",
-     "3cdd904f0a826faa",
+     "c13e28d86c7e43e7",
      "rules",
-     12351
+     13299
     ],
     "stylise.md": [
      "Studio catalogue: Stylise",

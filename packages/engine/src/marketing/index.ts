@@ -156,3 +156,4 @@ export * from "./kpi-tree";
 export * from "./service-rules";
 export * from "./pay-gate";
 export * from "./revisions";
+export * from "./ad-script";

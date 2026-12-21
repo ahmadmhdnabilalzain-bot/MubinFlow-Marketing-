@@ -1,0 +1,75 @@
+// Runs the script-step cases of tools/ad-script-step.test.mjs under tsx
+// and prints what happened as JSON (W-AD-SCRIPTS, free proof). The real
+// social script step (socialSeams, its vetting loop and the studio's own
+// refusal) runs; the writer, repair, seat, picture and render are fakes
+// that write small files. No paid call.
+import fs from 'node:fs';
+import os from 'node:os';
+import path from 'node:path';
+import { socialSeams } from './social-order-seams.mjs';
+import { standInPng } from './social-pictures.mjs';
+import { REAL } from './social-film.mjs';
+import { BAD, GOOD } from './ad-script-fixtures.mjs';
+
+const base = fs.mkdtempSync(path.join(os.tmpdir(), 'script-'));
+process.env.MARKETING_ZIPS_DIR = path.join(base, 'zips');
+const AT = '2026-12-21T08:00:00Z';
+const MOTION = { family: 'type-in-motion', component: 'headline', props: {
+  text: { text: 'Coffee by nine.', lang: 'en' }, size: 150,
+  build: 'word', y: 0.4 } };
+const reel = (day, adScript) => ({ kind: 'reel', platform: 'instagram',
+  day, picture: 'A counter in soft morning light',
+  caption: { en: 'Coffee, ready by nine.', ar: 'قهوتك جاهزة.' },
+  motion: MOTION, adScript });
+const render = async ({ id, dir }) => {
+  fs.mkdirSync(dir, { recursive: true });
+  fs.writeFileSync(path.join(dir, `${id}.mp4`), 'film');
+  fs.writeFileSync(path.join(dir, `${id}-sheet.png`), standInPng());
+  return { ok: true, film: path.join(dir, `${id}.mp4`),
+    sheet: path.join(dir, `${id}-sheet.png`),
+    measures: { lengthMs: 5000, framesWritten: 150 }, frames: [0, 1000] };
+};
+
+function rig(name, writes, fix) {
+  const log = { repairs: [] };
+  const agents = { write: async () => writes,
+    repair: async (_b, p, reasons) => { log.repairs.push(reasons);
+      return fix ? fix(p) : p; },
+    seat: async () => ({ ok: true }), revise: async (_b, p) => p };
+  const seams = socialSeams({ agents, base, platform: 'instagram',
+    pictures: async () => ({ bytes: standInPng(), standIn: true }),
+    motion: { refusal: REAL.refusal, render }, catalogue: 'CATALOGUE',
+    describe: async (f) => ({ text: `WRITTEN ${path.basename(f)}` }),
+    jobsRoot: path.join(base, 'jobs'), job: `INT-script-${name}`,
+    briefOf: async () => ({ business: 'K', sector: 'cafe',
+      goals: 'reach', tone: 'warm' }) });
+  return { seams, log };
+}
+
+const out = {};
+{ // 1. the three good scripts pass the step with no repair
+  const days = ['2026-12-23', '2026-12-25', '2026-12-29'];
+  const r = rig('good', Object.values(GOOD).map((s, i) =>
+    reel(days[i], s)));
+  const set = await r.seams.makeSet('c', 'o-good', 3, AT);
+  out.good = { ok: set.ok, pieces: set.pieces?.length,
+    repairs: r.log.repairs.length };
+}
+{ // 2. a planted bad script goes back to the writer with the reasons
+  out.planted = [];
+  for (const [rule, bad] of BAD) {
+    const r = rig(`bad-${rule}`, [reel('2026-12-23', bad)],
+      (p) => ({ ...p, adScript: GOOD.CAFE }));
+    const set = await r.seams.makeSet('c', `o-${rule}`, 1, AT);
+    out.planted.push({ rule, ok: set.ok, repairs: r.log.repairs.length,
+      named: r.log.repairs[0]?.some((x) => x.startsWith('script: '
+        + rule)) });
+  }
+}
+{ // 3. a writer that never fixes the script ends the piece, not the order
+  const r = rig('stuck', [reel('2026-12-23', BAD[0][1])]);
+  const set = await r.seams.makeSet('c', 'o-stuck', 1, AT);
+  out.stuck = { ok: set.ok, repairs: r.log.repairs.length,
+    message: set.message ?? null };
+}
+console.log(JSON.stringify(out));

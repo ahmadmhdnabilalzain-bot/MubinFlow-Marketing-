@@ -216,3 +216,30 @@ the page for which applies) [S14112]. It sets numerals above 10 and
 MSA only for subtitles. This replaces the "unverified" note above for
 broadcast-style subtitles; on a 9:16 phone frame still proof the
 lines through the Arabic gate (4me).
+
+## Ad and video script craft, read 2026-12-21
+
+The craft is in [ad script craft](../frameworks/ad-script-craft.md); the
+fields are in the [script fields](../frameworks/ad-script-fields.md);
+hook seeds are in the [bank](../frameworks/hook-starter-bank.md). Do not
+repeat them here. What changes in the steps above:
+
+- **Pin the job** also writes `job` (reach or revenue, one), one
+  `person` by trade and place, and one awareness `stage` [G].
+- **Write the hook** writes three, H1 to H3, each with a spoken line, a
+  different visual and a 4 to 6 word on-screen line; the lead's second
+  line confirms the hook and the third is proof [G].
+- **Body**: one open question in the first four lines; one loop in 15
+  seconds, two past 45; never 20 seconds without an open question; the
+  turn's clue is planted before it is paid [G].
+- **Every line has a picture** from own, licensed or built footage; no
+  celebrity photo, no film still [G].
+- **One ask, one place**, said once, and the page after the tap matches
+  the ad [G][N].
+- **Name the version** (V new cut, H hook change, C body change) [G].
+- **Run the check** `node tools/ad-script-check.mjs <script.json>`
+  before the script leaves you; the social and ads orders run the same
+  check, and the Creative Director reads the same list in
+  `skills/creative-director/checklists/script-review.md`.
+- Sources: `[G]` owner-supplied guide, 2026-12-21; `[N]`
+  https://anubhavbhatt.com/blog/how-to-write-an-ad-script/
