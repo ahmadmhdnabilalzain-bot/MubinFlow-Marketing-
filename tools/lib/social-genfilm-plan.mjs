@@ -7,6 +7,7 @@
 // is refused in, and the plan of shots (which model, which start, how
 // long). Nothing here sends a call. No file is read.
 import { sceneFaults } from './social-people.mjs';
+import { craftOf, camRefusal } from './craft-lines.mjs';
 import { takesFaults } from './social-genfilm-takes.mjs';
 import { scoreFaults } from './social-genfilm-finish.mjs';
 import { assemblyFaults } from './social-genfilm-assemble.mjs';
@@ -87,6 +88,7 @@ export function filmRefusal(film) {
     + 'made once and fitted to one shot'];
   const lang = film.speaker?.voice?.language;
   const out = [...speakerFaults(film.speaker, spoken),
+    ...camRefusal(film.craft),
     ...film.shots.flatMap((s, i) => shotFaults(s, i, lang)),
     ...refsFaults(film), ...extendFaults(film)];
   out.push(...takesFaults(film), ...scoreFaults(film),
@@ -149,7 +151,7 @@ export function planShots(film) {
         : 'image-to-video' };
   });
   return { shots, total: shots.reduce((a, s) => a + s.seconds, 0),
-    guest: film.guest !== undefined };
+    guest: film.guest !== undefined, craft: craftOf(film) };
 }
 
 /** The film's cheapest honest price in USD millionths, from the table

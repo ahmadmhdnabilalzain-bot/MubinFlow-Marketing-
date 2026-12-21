@@ -2980,22 +2980,22 @@
   ]},
   {"file":
    "video-brief.md",
-   "hash":"54c660601b",
+   "hash":"80b71ab072",
    "tags":[
-   "brief","length","platform","reel","claims","minutes","plan","beats"
+   "brief","length","list","platform","reel","sound","claims","craft"
   ],"sections":[
    [1,1,"Playbook: brief a short-form video or reel"],
    [3,2,"Trigger"],
    [11,2,"Inputs"],
    [17,2,"Steps"],
-   [74,2,"Decision points"],
-   [86,2,"Quality gate"],
-   [91,2,"Failure modes"],
-   [98,2,"Effort"],
-   [102,2,"Platform facts to put in the spec (read 2026-12-14)"],
-   [113,2,"Advanced method: the brief test"],
-   [121,2,"Traps"],
-   [129,2,"Choosing (additional)"]
+   [82,2,"Decision points"],
+   [94,2,"Quality gate"],
+   [99,2,"Failure modes"],
+   [106,2,"Effort"],
+   [110,2,"Platform facts to put in the spec (read 2026-12-14)"],
+   [121,2,"Advanced method: the brief test"],
+   [129,2,"Traps"],
+   [137,2,"Choosing (additional)"]
   ]},
   {"file":
    "weekly-report.md",

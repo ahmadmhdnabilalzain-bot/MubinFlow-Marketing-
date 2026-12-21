@@ -617,7 +617,7 @@
  "segments": {
   "website/studies": {
    "files": 2760,
-   "bytes": 14678131
+   "bytes": 14680594
   },
   "logo-and-identity/studies": {
    "files": 2253,
@@ -625,15 +625,15 @@
   },
   "social-content/studies": {
    "files": 2524,
-   "bytes": 12918866
+   "bytes": 12921329
   },
   "social-campaigns/studies": {
    "files": 2691,
-   "bytes": 13845460
+   "bytes": 13847923
   },
   "website/order-steps": {
    "files": 61,
-   "bytes": 409006
+   "bytes": 409861
   },
   "logo-and-identity/order-steps": {
    "files": 34,
@@ -641,7 +641,7 @@
   },
   "social-content/order-steps": {
    "files": 50,
-   "bytes": 356423
+   "bytes": 357758
   },
   "seo-geo/order-steps": {
    "files": 21,
@@ -649,23 +649,23 @@
   },
   "social-campaigns/order-steps": {
    "files": 45,
-   "bytes": 289187
+   "bytes": 290522
   },
   "ugc-photo-video/order-steps": {
    "files": 36,
-   "bytes": 242417
+   "bytes": 243272
   },
   "social-content/craft": {
-   "files": 1599,
-   "bytes": 10518022
+   "files": 1606,
+   "bytes": 10557110
   },
   "social-campaigns/craft": {
-   "files": 1685,
-   "bytes": 11116274
+   "files": 1692,
+   "bytes": 11155362
   },
   "website/craft": {
-   "files": 1722,
-   "bytes": 11240435
+   "files": 1729,
+   "bytes": 11279523
   },
   "logo-and-identity/craft": {
    "files": 905,
@@ -676,12 +676,12 @@
    "bytes": 6605418
   },
   "ugc-photo-video/craft": {
-   "files": 1495,
-   "bytes": 10152814
+   "files": 1502,
+   "bytes": 10191902
   },
   "ugc-photo-video/studies": {
    "files": 985,
-   "bytes": 5521680
+   "bytes": 5524143
   },
   "seo-geo/studies": {
    "files": 830,
@@ -704,28 +704,28 @@
    "bytes": 215643
   },
   "website/review-bar": {
-   "files": 241,
-   "bytes": 1286246
+   "files": 242,
+   "bytes": 1289875
   },
   "logo-and-identity/review-bar": {
    "files": 208,
    "bytes": 1175549
   },
   "social-content/review-bar": {
-   "files": 236,
-   "bytes": 1273797
+   "files": 237,
+   "bytes": 1277426
   },
   "seo-geo/review-bar": {
    "files": 215,
    "bytes": 1221651
   },
   "social-campaigns/review-bar": {
-   "files": 250,
-   "bytes": 1320471
+   "files": 251,
+   "bytes": 1324100
   },
   "ugc-photo-video/review-bar": {
-   "files": 225,
-   "bytes": 1247137
+   "files": 226,
+   "bytes": 1250766
   },
   "logo-and-identity/rules": {
    "files": 28,
@@ -25294,9 +25294,9 @@
      "write-a-film-brief.md": [
       "Playbook: write or return a film brief",
       "Verified: 2026-12-14",
-      "e6d2a04ebae77ac2",
+      "fc3315febfdda77e",
       "order-steps",
-      3964
+      4252
      ]
     },
     "sources.md": [
@@ -25711,9 +25711,9 @@
      "plan-a-hero-film.md": [
       "Playbook: plan a hero film",
       "Verified: 2026-12-14",
-      "779106e9a2097a4d",
+      "031bbd606030e454",
       "order-steps",
-      7057
+      7304
      ],
      "plan-a-multi-shot-action-film.md": [
       "Playbook: plan a multi-shot action film",
@@ -25767,9 +25767,9 @@
      "write-the-production-plan.md": [
       "Playbook: write the production plan",
       "Verified: 2026-12-14",
-      "282c7426ee4a1819",
+      "d8fbd4ec52522077",
       "order-steps",
-      7920
+      8240
      ]
     },
     "sources.md": [
@@ -25921,9 +25921,9 @@
     "SKILL.md": [
      "Generation Specialist",
      "You turn a signed `production-plan` into a `gen...",
-     "6a7c69611502f12d",
+     "8bdcf00b206db16f",
      "craft",
-     12969
+     13496
     ],
     "checklists": {
      "before-submit.md": [
@@ -25932,6 +25932,13 @@
       "1d9adf82776f1cd5",
       "review-bar",
       2572
+     ],
+     "camera-colour-review.md": [
+      "Review: camera, light and colour of generated film",
+      "Verified: 2026-12-21",
+      "06be4601150a126e",
+      "review-bar",
+      3629
      ],
      "plan-review.md": [
       "Checklist: the plan before it goes to review",
@@ -26076,6 +26083,55 @@
       "1bb6da2d0b960a31",
       "craft",
       5035
+     ],
+     "craft-camera-colour-index.md": [
+      "Index: camera, light, colour and cut lines",
+      "Verified: 2026-12-21",
+      "b894fe24b9b19659",
+      "craft",
+      3899
+     ],
+     "craft-camera-moves-by-model.md": [
+      "Craft: camera moves, by model, with a reason fo...",
+      "Verified: 2026-12-21",
+      "d1793a05356b9684",
+      "craft",
+      5835
+     ],
+     "craft-colour-and-looks.md": [
+      "Craft: colour words for makers, and looks for t...",
+      "Verified: 2026-12-21",
+      "966b829d6a3dc0e6",
+      "craft",
+      5427
+     ],
+     "craft-continuity.md": [
+      "Craft: continuity across generated shots",
+      "Verified: 2026-12-21",
+      "b08178ac9372506b",
+      "craft",
+      5248
+     ],
+     "craft-cutting-rhythm.md": [
+      "Craft: cutting rhythm for generated shots",
+      "Verified: 2026-12-21",
+      "55901a053ba2d2f3",
+      "craft",
+      6387
+     ],
+     "craft-light-setups.md": [
+      "Craft: lighting set-ups to ask for, and how to...",
+      "Verified: 2026-12-21",
+      "9b212345f6366c87",
+      "craft",
+      5379
+     ],
+     "craft-shot-size-and-lens.md": [
+      "Craft: shot size and lens, for plans and prompts",
+      "Verified: 2026-12-21",
+      "200601fda08327ba",
+      "craft",
+      6386
      ],
      "cut-cues-and-carry-over.md": [
       "Cut cues and carry-over elements in a multi-sho...",
@@ -26600,9 +26656,9 @@
     "sources.md": [
      "Sources",
      "Every source below was opened and read on the d...",
-     "ee1c6451e4c05665",
+     "86539429f6b5e52e",
      "studies",
-     10224
+     12687
     ],
     "templates": {
      "concept-preview.md": [
@@ -40070,9 +40126,9 @@
      "video-brief.md": [
       "Playbook: brief a short-form video or reel",
       "A calendar slot needs a reel, TikTok or Short....",
-      "488bf423e7815ba0",
+      "a19603567658b9e6",
       "order-steps",
-      6182
+      6662
      ],
      "weekly-report.md": [
       "Playbook: write the weekly performance report a...",

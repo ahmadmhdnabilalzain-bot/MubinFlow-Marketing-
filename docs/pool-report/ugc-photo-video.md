@@ -6,38 +6,38 @@ measured.
 
 ## What was upgraded (from git)
 
-168 commits touched the pool's map, scope, cards or door in the last day:
+132 commits touched the pool's map, scope, cards or door in the last day:
+- Merge sfx-music, plan-trace, gs-lib-3d, gs-web-enums, gs-lib-ui,
+  gs-lib-charts, gs-web-b, result-lessons r2; regen; proof fields as paths
+- Merge w-logo-scope, w-ad-scripts r2; regen
+- gs-web-enums: glyph columns, metal paint, squish and scrub, exit prompt
+  reach an order
 - Merge craft cgi-vfx; LEDGER 4wz, 4xa, 4xb; briefs W-ADS-ROI, W-SCRIPT-FIRST
+- Grow the env-scene library: oasis, creek, fort, gallery sets (gs-lib-3d)
+- W-PLAN-TRACE: applied rules, script shapes, prompt to plan, media to plan
+- Sound craft set ingested for the video services; sound plan test, dry run,
+  retrieval check
 - W-AD-SCRIPTS: explainer and launch shapes, required check when a shape is
   named
 - LEDGER 4wy logo scope; brief W-LOGO-SCOPE
 - Effects craft: ingests, index, dry run and retrieval file
 - Merge review-film r3, fix-suite-3, concat, motion craft; 4ww, 4wx
 - Review bar: reflow
-- W-AD-SCRIPTS: ad and video script craft, hook bank, script check, analyst
-  reading
-- Regenerate after chain-e web segment, video-acting follow-up and capacity r2
-- Fix review bar line length; retrieval prefix
-- Motion craft: short step text for the craft key; regenerate reel segment and
-  pool pages
-- Move more props to enums.md for the new blocks; list the first-day and split
-  inputs
-- Review bar: wording for floating products and hand-over checks
 
 Ingest journal: 107 ingests on 2026-12-20, 2026-12-21.
 
 ## What it includes
 
-2807 sources, 17074 KB.
+2815 sources, 17119 KB.
 
 | segment | sources | size |
 | --- | --- | --- |
 | rules | 26 | 188 KB |
-| craft | 1495 | 9915 KB |
+| craft | 1502 | 9953 KB |
 | taste | 40 | 125 KB |
-| studies | 985 | 5392 KB |
-| review-bar | 225 | 1218 KB |
-| order-steps | 36 | 237 KB |
+| studies | 985 | 5395 KB |
+| review-bar | 226 | 1221 KB |
+| order-steps | 36 | 238 KB |
 
 - rules: Ban lists, standards and owner rules binding every output
 - craft: How the work is made: playbooks, frameworks, matrices
@@ -49,7 +49,7 @@ Ingest journal: 107 ingests on 2026-12-20, 2026-12-21.
 ## Common knowledge copied into it
 
 1779 sources (10555 KB) are common to every service and copied into this one;
-828 (5218 KB) are shared with some services; 200 (1315 KB) are this service's
+836 (5262 KB) are shared with some services; 200 (1316 KB) are this service's
 own.
 - docs/standards/judge-standards.md (146 KB)
 - skills/measurement/sources.md (124 KB)
@@ -69,8 +69,8 @@ cached prefix; a seat with a shell may open a segment or read a source.
 
 | step | size | tokens (about) |
 | --- | --- | --- |
-| make | 341 KB | 87382 |
-| review | 192 KB | 49156 |
+| make | 342 KB | 87613 |
+| review | 192 KB | 49190 |
 | plan | 161 KB | 41183 |
 | study | 286 KB | 73110 |
 | all | 156 KB | 40059 |
@@ -104,7 +104,7 @@ Left out of the pool on purpose:
 
 | part | characters | tokens (about) |
 | --- | --- | --- |
-| stable door prefix (cached) | 321029 | 80257 |
+| stable door prefix (cached) | 321884 | 80471 |
 | pack list after it | 462 | 116 |
 
 By size, 92.1 per cent of a call is the stable prefix, which a warm call reads

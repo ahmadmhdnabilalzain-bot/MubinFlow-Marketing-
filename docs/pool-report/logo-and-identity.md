@@ -6,23 +6,23 @@ measured.
 
 ## What was upgraded (from git)
 
-168 commits touched the pool's map, scope, cards or door in the last day:
+132 commits touched the pool's map, scope, cards or door in the last day:
+- Merge sfx-music, plan-trace, gs-lib-3d, gs-web-enums, gs-lib-ui,
+  gs-lib-charts, gs-web-b, result-lessons r2; regen; proof fields as paths
+- Merge w-logo-scope, w-ad-scripts r2; regen
+- gs-web-enums: glyph columns, metal paint, squish and scrub, exit prompt
+  reach an order
 - Merge craft cgi-vfx; LEDGER 4wz, 4xa, 4xb; briefs W-ADS-ROI, W-SCRIPT-FIRST
+- Grow the env-scene library: oasis, creek, fort, gallery sets (gs-lib-3d)
+- W-PLAN-TRACE: applied rules, script shapes, prompt to plan, media to plan
+- Sound craft set ingested for the video services; sound plan test, dry run,
+  retrieval check
 - W-AD-SCRIPTS: explainer and launch shapes, required check when a shape is
   named
 - LEDGER 4wy logo scope; brief W-LOGO-SCOPE
 - Effects craft: ingests, index, dry run and retrieval file
 - Merge review-film r3, fix-suite-3, concat, motion craft; 4ww, 4wx
 - Review bar: reflow
-- W-AD-SCRIPTS: ad and video script craft, hook bank, script check, analyst
-  reading
-- Regenerate after chain-e web segment, video-acting follow-up and capacity r2
-- Fix review bar line length; retrieval prefix
-- Motion craft: short step text for the craft key; regenerate reel segment and
-  pool pages
-- Move more props to enums.md for the new blocks; list the first-day and split
-  inputs
-- Review bar: wording for floating products and hand-over checks
 
 Ingest journal: 62 ingests on 2026-12-20, 2026-12-21.
 
