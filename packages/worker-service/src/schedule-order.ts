@@ -79,7 +79,11 @@ async function calendar(r: Run): Promise<"next" | "wait"> {
       .replace(/^@/, "").toLowerCase() === want) ?? mine[0];
     const from = x.approval ? Date.parse(r.at) : Math.max(Date.parse(r.at),
       Date.parse(x.shownAt) + windowHours(r) * HOUR);
-    const [t] = freeInstants(STARTING_SLOTS, new Date(from), 1, taken);
+    // the month's own calendar decides the slot while it is ahead (4wm)
+    const own = x.publishAt && Date.parse(x.publishAt) > Date.parse(r.at)
+      ? new Date(x.publishAt) : undefined;
+    const [t] = own ? [own]
+      : freeInstants(STARTING_SLOTS, new Date(from), 1, taken);
     if (!acc || !t) continue;
     taken.push(t);
     r.s.planned[x.id] = { accountId: acc.accountId,

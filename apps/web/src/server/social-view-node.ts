@@ -3,8 +3,8 @@
 // It holds no seat and no host: the seat checks stay in social-view.ts.
 import path from "node:path";
 import {
-  fileRecords, recordSocialAct, socialPieces, type PieceState,
-  type ServiceRecords,
+  fileRecords, offerFirstDay, recordSocialAct, setFirstDay, socialPieces,
+  type PieceState, type ServiceRecords, type SocialRecord,
 } from "@payroll/marketing-worker-service";
 
 /** The folder the job keeps its records in, or null when there is none. */
@@ -63,4 +63,24 @@ Promise<PieceState[]> {
 export async function fileAct(client: string, order: string,
   act: Parameters<typeof recordSocialAct>[3], at: string) {
   await recordSocialAct(serviceRecords()!, client, order, act, at);
+}
+
+/** The order's record: pieces, the making window, the first day. */
+export async function recordOf(client: string, order: string) {
+  return serviceRecords()?.get<SocialRecord>("social-order",
+    `${client}/${order}`);
+}
+
+/** The earliest first day the picker offers, and its note (4wm). */
+export async function firstDayOffer(client: string, order: string,
+  now: string) {
+  const r = serviceRecords();
+  return r ? offerFirstDay(r, client, order, now) : undefined;
+}
+
+/** Keeps the first day the client chose, or the words refusing it. */
+export async function chooseFirstDay(client: string, order: string,
+  day: string, now: string) {
+  const r = serviceRecords();
+  return r ? setFirstDay(r, client, order, day, now) : undefined;
 }

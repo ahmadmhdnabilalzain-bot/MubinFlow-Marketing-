@@ -161,11 +161,13 @@ async function content(d: ScheduleDoors, rec: ScheduleOrderRecord,
       || p.shownAt === undefined || !PLATFORMS.has(p.platform)) continue;
     const { media, fault } = await mediaOf(d, client, rec.contentOrder,
       p.platform, p.files);
-    const caption = `${p.caption.en}\n\n${p.caption.ar}`;
+    const tags = p.hashtags?.length ? `\n\n${p.hashtags.join(" ")}` : "";
+    const caption = `${p.caption.en}\n\n${p.caption.ar}${tags}`;
     const fingerprint = fault && media.length < p.files.length
       ? sha([p.caption, p.files]) : contentFingerprint(caption, media);
     out.push({ id: p.id, platform: p.platform as ContentPiece["platform"],
       caption, fingerprint, shownAt: p.shownAt, regulated, aiMade: true,
+      ...(p.publishAt ? { publishAt: p.publishAt } : {}),
       aiLabelSet: sendsAiLabel(p.platform), media,
       ...(fault ? { mediaFault: fault } : {}),
       approval: p.approvedBy === "client"

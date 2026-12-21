@@ -46,6 +46,11 @@ export {
 export type {
   ClientAct, PieceState, SocialFacts, SocialPiece,
 } from "./social-order-types";
+export {
+  offerFirstDay, setFirstDay, type Chosen, type Offer,
+} from "./social-first-day";
+export { BEFORE_PAYMENT, GULF, timeLabel } from "./social-calendar";
+export { progressOf, type Making, type Progress } from "./social-window";
 export { supportHook, type SupportHookOptions } from "./support-hook";
 export { claudeSeatDrafter } from "./support-draft";
 export {

@@ -9,6 +9,7 @@ import { allow } from "../../../server/api-tokens";
 import { fileSocialForm } from "../../../server/data/social-form-write";
 import { requireSeat } from "../../../server/seat";
 import { POSTING } from "../../../lib/platforms";
+import { chooseFirstDay } from "../../../server/social-view";
 
 const text = (f: FormData, k: string) => String(f.get(k) ?? "").trim();
 const MIN = 60_000;
@@ -37,4 +38,18 @@ export async function sendSocialForm(f: FormData) {
   if (r.field) keep.set("p", r.field);
   for (const p of input.platforms) keep.set(`h-${p.platform}`, p.handle);
   redirect(`${here}&${keep}`);
+}
+
+/** The first publishing day (LEDGER 4wm): kept when it is at least 72
+ * hours after payment; an earlier day is refused in words. */
+export async function sendFirstDay(f: FormData) {
+  const seat = await requireSeat();
+  const order = text(f, "order");
+  const here = `/start/social?order=${encodeURIComponent(order)}`;
+  if (!seat.client || !allow(`first-day:${seat.signer.userId}`, 20,
+    10 * MIN)) redirect(`${here}&e=too-many`);
+  const r = await chooseFirstDay(seat, seat.client, order, text(f, "day"));
+  if (r?.ok) redirect(`${here}&fd=${encodeURIComponent(r.day)}`);
+  const why = r && !r.ok ? r.message : "";
+  redirect(`${here}&e=first-day&m=${encodeURIComponent(why)}`);
 }

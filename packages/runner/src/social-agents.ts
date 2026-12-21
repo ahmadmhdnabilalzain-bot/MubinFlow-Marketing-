@@ -34,6 +34,8 @@ export type FilmAsk = { speaker?: { look: string;
 export type WrittenPiece = { kind: "post" | "carousel" | "story" | "reel";
   platform: string; day: string; picture: string;
   caption: { en: string; ar: string };
+  /** Hashtags from the pack: UAE, sector and brand (LEDGER 4wm). */
+  hashtags?: string[] | undefined;
   motion?: Motion | undefined; film?: FilmAsk | undefined;
   design?: Design | undefined };
 /** The design of a post (cap map group social-static): laid by a
@@ -85,6 +87,7 @@ const PIECE = { type: "object", required: ["kind", "platform", "day",
   design: DESIGN,
   kind: { enum: ["post", "carousel", "story", "reel"] }, platform: str,
   day: str, picture: str,
+  hashtags: { type: "array", items: str },
   caption: { type: "object", required: ["en", "ar"],
     properties: { en: str, ar: str } } } };
 const PIECES: SessionTool = { name: "pieces", description: "The posts "
@@ -141,6 +144,7 @@ const Piece = z.object({ kind: z.enum(["post", "carousel", "story",
   "reel"]), platform: z.string().min(1), day: z.string().regex(
   /^\d{4}-\d{2}-\d{2}$/), picture: z.string().min(5),
 caption: z.object({ en: z.string().min(1), ar: z.string().min(1) }),
+hashtags: z.array(z.string().min(2)).max(10).optional(),
 motion: Motion.optional(), film: Film.optional(),
 design: Design.optional() })
   .superRefine((p, ctx) => {
@@ -182,7 +186,11 @@ const WRITER = [
   + "sentence; the voice is the client's own, warm and local, with "
   + "something only this business could say. The picture is a scene in English "
   + "words for a photographer: a place, a subject, the light; no text, "
-  + "no logo, no face, nothing generic or stock-looking. Days run "
+  + "no logo, no face, nothing generic or stock-looking. Each post "
+  + "carries `hashtags` from the hashtag method in your pack: one for "
+  + "the UAE, one or two for the sector, one for the brand, within the "
+  + "platform's limit (Instagram 5, Pinterest 10, Threads 1, LinkedIn "
+  + "and X 3); never a banned, follow-for-follow or unrelated tag. Days run "
   + "Monday to Friday except Friday afternoons; the UAE weekend is "
   + "Saturday and Sunday. A reel or a story is a video: besides its "
   + "captions and its picture (the plate the video may use) it carries "
@@ -235,10 +243,13 @@ export function runnerSocialAgents(cfg: IntakeAgentsConfig,
       + "text (the heading \"Studio catalogue for reels and stories\")."]
     : [];
   const write = async (b: SocialBrief, days: string[], platform: string,
-    catalogue?: string, winners: string[] = []): Promise<WrittenPiece[]> => {
+    catalogue?: string, winners: string[] = [], forms?: string[]):
+    Promise<WrittenPiece[]> => {
+    const asked = forms ? days.map((d, i) => `${d}: ${forms[i]}`)
+      : days;
     const r = await marketingRunnerOne(cfg, stats, "copywriter", WRITER,
       PIECES, Pieces, [`Write ${days.length} posts for ${platform}, one `
-        + `for each day: ${days.join(", ")}.`, brief(b),
+        + `for each day: ${asked.join(", ")}.`, brief(b),
       ...studio(catalogue), ...(winners.length ? ["Winners of the "
         + "client's earlier posts (traits only):\n" + winners.join("\n")]
         : [])].join("\n\n"));

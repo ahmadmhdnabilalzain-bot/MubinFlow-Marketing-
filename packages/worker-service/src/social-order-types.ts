@@ -3,6 +3,8 @@
 // of the product. The real doors are made over the flow's own
 // functions (the maker, the senior approvals, the zip); tests stand in.
 import type { Words } from "./social-order-lines";
+import type { Mix } from "./social-calendar";
+import type { Making } from "./social-window";
 
 export type { Words };
 
@@ -34,6 +36,14 @@ export type SocialPiece = {
   film?: PieceFilm;
   /** A post only: the design the step laid, or why it did not. */
   design?: PieceDesign;
+  /** The package form the writer made it as (4wm): the film record
+   * of a reel does not say whether it was a motion or a cinematic. */
+  form?: "static" | "carousel" | "motion" | "cinematic";
+  /** Hashtags the copywriter wrote from the pack (4wm). */
+  hashtags?: string[];
+  /** Gulf clock time `HH:MM`, and the instants of the post and of
+   * its story (4wm, 4sa). `day` is the Gulf date of the post. */
+  time?: string; publishAt?: string; storyAt?: string;
 };
 
 export type PieceStatus = "held" | "waiting" | "revising" | "approved";
@@ -42,6 +52,8 @@ export type PieceStatus = "held" | "waiting" | "revising" | "approved";
 export type PieceState = SocialPiece & { status: PieceStatus;
   shownAt?: string; stage: "first" | "final"; reminded: boolean;
   approvedBy?: "client" | "silence"; revised: number;
+  /** Times the slot moved because it was not approved in time. */
+  moved?: number;
   request?: string;
   /** Where the first set's check stands: not yet judged, passed, or
    * returned by the senior seat (held, with its reasons). A piece is
@@ -51,6 +63,8 @@ export type PieceState = SocialPiece & { status: PieceStatus;
 
 /** What the job remembers of an order. */
 export type SocialRecord = { step: string; since: string;
+  /** The month's making window, and the first day it runs from. */
+  making?: Making; firstDay?: string; mix?: Mix;
   closed?: boolean; made?: boolean; delivered?: boolean; done?: boolean;
   pieces: PieceState[] };
 
@@ -64,6 +78,12 @@ export type SocialFacts = {
   regulated: boolean;
   /** Pieces in the package. */
   count: number; business: string;
+  /** The first publishing day the client chose (4wm), Gulf date. */
+  firstDay?: string;
+  /** When the verified payment arrived. */
+  paidAt?: string;
+  /** The package's per-week mix; an even share when not given. */
+  perWeek?: Partial<Mix>;
 };
 
 /** An act of the client on a piece, written by the app. */
@@ -79,7 +99,8 @@ export interface SocialOrderPorts {
   orders(client: string): Promise<string[]>;
   facts(client: string, order: string): Promise<SocialFacts>;
   /** Writes the first set: all text in both languages, the pictures. */
-  makeSet(client: string, order: string, count: number, at: string):
+  makeSet(client: string, order: string, count: number, at: string,
+    firstDay?: string, mix?: Mix):
   Promise<{ ok: true; pieces: SocialPiece[] }
   | { ok: false; message: string }>;
   /** The senior seat's decision on a piece before the client sees it. */

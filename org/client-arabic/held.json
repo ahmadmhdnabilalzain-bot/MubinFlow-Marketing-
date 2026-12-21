@@ -30,6 +30,128 @@
     "or held for any name. With an old mark, a page maps old to\n",
     "new."
    ]
+  },
+  "social": {
+   "lines.month-making": [
+    "Payment received. We are making your whole month, ",
+    "{count} posts, now. It will be ready within 24 hours, by ",
+    "{by}, and your first post is planned for {first}."
+   ],
+   "lines.month-ready": [
+    "Your month is ready: {count} posts, each with its ",
+    "caption, hashtags, date and time. Sign in to approve them or ",
+    "tell us what to change. Posts with no answer in {hours} hours ",
+    "are approved for you."
+   ],
+   "lines.month-reminder": [
+    "A reminder: {count} of your posts are still ",
+    "waiting for you. With no answer they are approved for you in ",
+    "{left} hours."
+   ],
+   "lines.month-silence": [
+    "You did not answer in {hours} hours, so ",
+    "{count} of your posts were approved as agreed."
+   ],
+   "lines.month-late": [
+    "Your month is taking longer than the 24 hours we ",
+    "promised: {made} of {total} posts are ready. We are sorry. The ",
+    "rest will follow as soon as they are made."
+   ],
+   "lines.slot-moved": [
+    "Your post for {day} on {platform} was not ",
+    "approved in time, so it was not published. It moves to {to} at ",
+    "{time}."
+   ],
+   "lines.first-day-moved": [
+    "Your first publishing day is now {first}, so ",
+    "that it stays 72 hours after your payment."
+   ],
+   "month.title": [
+    "Your month"
+   ],
+   "month.lead": [
+    "Every post of your month is made and has its date and ",
+    "time. Approve a post or tell us what to change. A post with no ",
+    "answer in 48 hours is approved for you."
+   ],
+   "month.calendar": [
+    "Calendar"
+   ],
+   "month.list": [
+    "Posts"
+   ],
+   "month.approve": [
+    "Approve"
+   ],
+   "month.change": [
+    "What should change?"
+   ],
+   "month.send": [
+    "Send your change"
+   ],
+   "month.hashtags": [
+    "Hashtags"
+   ],
+   "month.story": [
+    "Also shared as a story"
+   ],
+   "month.film": [
+    "Video"
+   ],
+   "month.at": [
+    "{day} at {time}"
+   ],
+   "month.status.waiting": [
+    "Waiting for you"
+   ],
+   "month.status.approved": [
+    "Approved"
+   ],
+   "month.status.revising": [
+    "Being changed"
+   ],
+   "month.status.held": [
+    "Still being made"
+   ],
+   "month.progress": [
+    "{made} of {total} posts are made."
+   ],
+   "month.deadline": [
+    "Your month is due by {by}."
+   ],
+   "month.empty": [
+    "Your month is not ready yet. It is made within 24 ",
+    "hours of payment."
+   ],
+   "month.moved": [
+    "Moved to a new slot because it was not approved in ",
+    "time."
+   ],
+   "month.first": [
+    "First post"
+   ],
+   "month.review": [
+    "Review closes {by}"
+   ],
+   "month.help": [
+    "Tap a day to jump to its post."
+   ],
+   "month.standin": [
+    "A placeholder picture stands in for this post."
+   ],
+   "start.firstday": [
+    "First publishing day"
+   ],
+   "start.firstday.after": [
+    "72 hours after you pay"
+   ],
+   "start.firstday.hint": [
+    "Choose the day your first post goes out, in ",
+    "Dubai time. It cannot be sooner than 72 hours after you pay."
+   ],
+   "start.firstday.save": [
+    "Save the day"
+   ]
   }
  }
 }

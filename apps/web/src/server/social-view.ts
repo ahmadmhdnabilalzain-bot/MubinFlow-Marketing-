@@ -10,7 +10,7 @@
 // fail to build. The seat checks stay here, in the bundle's own host.
 import { readFileSync } from "node:fs";
 import path from "node:path";
-import type { PieceState } from "@payroll/marketing-worker-service";
+import type { Making, PieceState } from "@payroll/marketing-worker-service";
 import { loadServer } from "./load";
 import type * as Node from "./social-view-node";
 import type { Seat } from "./seat";
@@ -41,19 +41,66 @@ export async function pieceOf(seat: Seat, client: string, order: string,
   return p ? yes(p) : no("not-found", "there is no such post");
 }
 
+const TYPES: Record<string, string> = { png: "image/png",
+  jpg: "image/jpeg", jpeg: "image/jpeg", webp: "image/webp",
+  mp4: "video/mp4", webm: "video/webm" };
+
 /** The picture of a piece, for the client it was made for. */
-export async function pictureOf(seat: Seat, client: string, order: string,
-  piece: string): Promise<Result<Uint8Array>> {
+export const pictureOf = async (seat: Seat, client: string, order: string,
+  piece: string, n = 0): Promise<Result<Uint8Array>> => {
+  const r = await fileOf(seat, client, order, piece, n);
+  return r.ok ? yes(r.value.bytes) : r;
+};
+
+/** One file of a piece (picture `n`, or its film), with its type. */
+export async function fileOf(seat: Seat, client: string, order: string,
+  piece: string, n = 0): Promise<Result<{ bytes: Uint8Array;
+    type: string }>> {
   const p = await pieceOf(seat, client, order, piece);
   if (!p.ok) return p;
-  const f = p.value.files[0];
+  const f = p.value.files[n];
   if (!f || !FILE.test(f) || !FILE.test(order) || !FILE.test(client)) {
     return no("not-found", "there is no picture");
   }
   try {
-    return yes(new Uint8Array(readFileSync(path.join(
-      (await node()).serviceFolder()!, "pieces", client, order, f))));
+    return yes({ type: TYPES[f.split(".").pop()!.toLowerCase()]
+      ?? "application/octet-stream", bytes: new Uint8Array(readFileSync(
+      path.join((await node()).serviceFolder()!, "pieces", client, order,
+        f))) });
   } catch { return no("not-found", "there is no picture"); }
+}
+
+export type Month = { pieces: PieceState[]; firstDay?: string;
+  making?: Making };
+
+/** The month of an order of the seat's own client (4wm). */
+export async function monthOf(seat: Seat, client: string, order: string):
+Promise<Result<Month>> {
+  const s = await seatFor(seat, client, OWN);
+  if (!s.ok) return s;
+  if (!FILE.test(order)) return no("not-found", "there is no such order");
+  const r = await (await node()).recordOf(client, order);
+  return r ? yes({ pieces: r.pieces, ...(r.firstDay
+    ? { firstDay: r.firstDay } : {}), ...(r.making
+    ? { making: r.making } : {}) })
+    : no("not-found", "there is no such order");
+}
+
+/** The first day the picker offers, for the seat's own order. */
+export async function firstDayOffer(seat: Seat, client: string,
+  order: string) {
+  const s = await seatFor(seat, client, OWN);
+  return s.ok ? (await node()).firstDayOffer(client, order,
+    new Date().toISOString()) : undefined;
+}
+
+/** The first day the client chose; refused in words when too soon. */
+export async function chooseFirstDay(seat: Seat, client: string,
+  order: string, day: string) {
+  const s = await seatFor(seat, client, ["client-owner"]);
+  if (!s.ok || !FILE.test(order)) return undefined;
+  return (await node()).chooseFirstDay(client, order, day,
+    new Date().toISOString());
 }
 
 /** The client's answer on a waiting piece: approve, or one comment. */
