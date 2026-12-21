@@ -3986,3 +3986,15 @@ The owner's words are in
   the coded flow (4lc) on the final code; no other website test order is
   made for judging. The own-site work stays held until the builds are
   merged and green.
+- **4wr** (2026-12-21) Owner: "for social media content test, we will
+  generate the 5000 dhs package as a test and schedule it on my page.
+  I have postiz account which we can use. But we dont generate them in
+  bulk, i wanna see them one by one". Rule: the social judged run after
+  the lift (4vx) is one package 1 order (16 pieces, 4wn) for the
+  owner's own page, made through the coded flow (4lc). In this test
+  order, pieces are made one at a time: each piece is shown on the
+  profile preview, and the next is not made until the owner approves
+  or comments, with the comments feeding the next piece. Client orders
+  keep the whole month within 24 hours (4wm). Nothing posts without
+  the owner's approval of that piece. Which publisher (Postiz or
+  Zernio) is pending with the owner.
