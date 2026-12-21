@@ -715,5 +715,14 @@
    "docs/briefs/w-cards-1.md"
   ],
   "why": "card path stage 1 in build (W-CARDS-1)"
+ },
+ {
+  "id": "4yh",
+  "class": "rule",
+  "grade": "partial",
+  "evidence": [
+   "tools/lib/preview-run.mjs"
+  ],
+  "why": "card-path pictures by Nano Banana with a fact check: stage 2"
  }
 ]

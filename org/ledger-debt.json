@@ -1424,5 +1424,19 @@
   ],
   "due": "2026-12-23",
   "added": "2026-12-21"
+ },
+ {
+  "id": "4yh",
+  "grade": "partial",
+  "unit": "W-CARDS-2",
+  "plan": [
+   "Nano Banana preview per card with logo and screens as references",
+   "reader checks facts; one remake; else held"
+  ],
+  "files": [
+   "tools/lib/preview-run.mjs"
+  ],
+  "due": "2026-12-23",
+  "added": "2026-12-21"
  }
 ]

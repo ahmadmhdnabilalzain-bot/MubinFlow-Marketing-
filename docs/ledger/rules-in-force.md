@@ -1886,3 +1886,8 @@ LEDGER.md (`node tools/pool.mjs read LEDGER.md`).
   writers read only the sheet and draft twelve short cards; code gates, a blind
   ranking and the fresh reader keep five; facts (names, licence, footer,
   actions) are slots filled by code; pictures come with the...
+- 4yh: every concept preview is made by Nano Banana as one designed first screen
+  (scene, layout and text), with the client's real logo file and real screens
+  passed as references. Code never composes the preview; it supplies the exact
+  facts and checks the picture: a reader compares names, licence, year, actions
+  and Arabic with the order's records, one remake...
