@@ -162,16 +162,26 @@
    "ours": [
     "A report of the chosen period with the change against",
     "the period before the start; the client is warned at 80",
-    "per cent of a campaign and it stops at the total. No",
-    "call or chat in this unit."
+    "per cent of a campaign and it stops at the total. The",
+    "monthly report shows, per platform, the cost of each",
+    "result, each platform's credit by Markov and Shapley and",
+    "the value credited for each dirham spent, or \"not",
+    "recorded\"; it claims no cause. No call or chat."
    ],
-   "gap": "Report has no ROI or attribution; no human call.",
+   "gap": [
+    "No monthly review call (4wz). The report had no cost per",
+    "result, credit or value for each dirham; it now shows them."
+   ],
    "unit": "owner:human-call",
-   "status": "building",
-   "needs": "owner",
-   "needsNote": [
-    "Human call is an owner call; ROI report still to check."
-   ]
+   "status": "exception",
+   "exception": {
+    "ledger": "4wz",
+    "kind": "human-calls",
+    "why": [
+     "No human call by the owner's rule (4wz); the report shows",
+     "cost, credit and value (docs/verification/w-ads-roi.txt)."
+    ]
+   }
   },
   {
    "id": "social-campaigns.feedbird.delivery",
@@ -394,16 +404,26 @@
    "ours": [
     "A report of the chosen period with the change against",
     "the period before the start; the client is warned at 80",
-    "per cent of a campaign and it stops at the total. No",
-    "call or chat in this unit."
+    "per cent of a campaign and it stops at the total. The",
+    "monthly report shows, per platform, the cost of each",
+    "result, each platform's credit by Markov and Shapley and",
+    "the value credited for each dirham spent, or \"not",
+    "recorded\"; it claims no cause. No call or chat."
    ],
-   "gap": "Report has no ROI or attribution; no human call.",
+   "gap": [
+    "No monthly review call (4wz). The report had no cost per",
+    "result, credit or value for each dirham; it now shows them."
+   ],
    "unit": "owner:human-call",
-   "status": "building",
-   "needs": "owner",
-   "needsNote": [
-    "Human call is an owner call; ROI report still to check."
-   ]
+   "status": "exception",
+   "exception": {
+    "ledger": "4wz",
+    "kind": "human-calls",
+    "why": [
+     "No human call by the owner's rule (4wz); the report shows",
+     "cost, credit and value (docs/verification/w-ads-roi.txt)."
+    ]
+   }
   },
   {
    "id": "social-campaigns.mixbloom.delivery",
@@ -613,16 +633,26 @@
    "ours": [
     "A report of the chosen period with the change against",
     "the period before the start; the client is warned at 80",
-    "per cent of a campaign and it stops at the total. No",
-    "call or chat in this unit."
+    "per cent of a campaign and it stops at the total. The",
+    "monthly report shows, per platform, the cost of each",
+    "result, each platform's credit by Markov and Shapley and",
+    "the value credited for each dirham spent, or \"not",
+    "recorded\"; it claims no cause. No call or chat."
    ],
-   "gap": "Report has no ROI or attribution; no human call.",
+   "gap": [
+    "No monthly review call (4wz). The report had no cost per",
+    "result, credit or value for each dirham; it now shows them."
+   ],
    "unit": "owner:human-call",
-   "status": "building",
-   "needs": "owner",
-   "needsNote": [
-    "Human call is an owner call; ROI report still to check."
-   ]
+   "status": "exception",
+   "exception": {
+    "ledger": "4wz",
+    "kind": "human-calls",
+    "why": [
+     "No human call by the owner's rule (4wz); the report shows",
+     "cost, credit and value (docs/verification/w-ads-roi.txt)."
+    ]
+   }
   },
   {
    "id": "social-campaigns.lyfemarketing.delivery",
@@ -839,16 +869,26 @@
    "ours": [
     "A report of the chosen period with the change against",
     "the period before the start; the client is warned at 80",
-    "per cent of a campaign and it stops at the total. No",
-    "call or chat in this unit."
+    "per cent of a campaign and it stops at the total. The",
+    "monthly report shows, per platform, the cost of each",
+    "result, each platform's credit by Markov and Shapley and",
+    "the value credited for each dirham spent, or \"not",
+    "recorded\"; it claims no cause. No call or chat."
    ],
-   "gap": "Report has no ROI or attribution; no human call.",
+   "gap": [
+    "No monthly review call (4wz). The report had no cost per",
+    "result, credit or value for each dirham; it now shows them."
+   ],
    "unit": "owner:human-call",
-   "status": "building",
-   "needs": "owner",
-   "needsNote": [
-    "Human call is an owner call; ROI report still to check."
-   ]
+   "status": "exception",
+   "exception": {
+    "ledger": "4wz",
+    "kind": "human-calls",
+    "why": [
+     "No human call by the owner's rule (4wz); the report shows",
+     "cost, credit and value (docs/verification/w-ads-roi.txt)."
+    ]
+   }
   },
   {
    "id": "social-campaigns.99dollarsocial.delivery",
@@ -1068,16 +1108,26 @@
    "ours": [
     "A report of the chosen period with the change against",
     "the period before the start; the client is warned at 80",
-    "per cent of a campaign and it stops at the total. No",
-    "call or chat in this unit."
+    "per cent of a campaign and it stops at the total. The",
+    "monthly report shows, per platform, the cost of each",
+    "result, each platform's credit by Markov and Shapley and",
+    "the value credited for each dirham spent, or \"not",
+    "recorded\"; it claims no cause. No call or chat."
    ],
-   "gap": "Report has no ROI or attribution; no human call.",
+   "gap": [
+    "No monthly review call (4wz). The report had no cost per",
+    "result, credit or value for each dirham; it now shows them."
+   ],
    "unit": "owner:human-call",
-   "status": "building",
-   "needs": "owner",
-   "needsNote": [
-    "Human call is an owner call; ROI report still to check."
-   ]
+   "status": "exception",
+   "exception": {
+    "ledger": "4wz",
+    "kind": "human-calls",
+    "why": [
+     "No human call by the owner's rule (4wz); the report shows",
+     "cost, credit and value (docs/verification/w-ads-roi.txt)."
+    ]
+   }
   },
   {
    "id": "social-campaigns.superside.delivery",
@@ -1292,16 +1342,26 @@
    "ours": [
     "A report of the chosen period with the change against",
     "the period before the start; the client is warned at 80",
-    "per cent of a campaign and it stops at the total. No",
-    "call or chat in this unit."
+    "per cent of a campaign and it stops at the total. The",
+    "monthly report shows, per platform, the cost of each",
+    "result, each platform's credit by Markov and Shapley and",
+    "the value credited for each dirham spent, or \"not",
+    "recorded\"; it claims no cause. No call or chat."
    ],
-   "gap": "Report has no ROI or attribution; no human call.",
+   "gap": [
+    "No monthly review call (4wz). The report had no cost per",
+    "result, credit or value for each dirham; it now shows them."
+   ],
    "unit": "owner:human-call",
-   "status": "building",
-   "needs": "owner",
-   "needsNote": [
-    "Human call is an owner call; ROI report still to check."
-   ]
+   "status": "exception",
+   "exception": {
+    "ledger": "4wz",
+    "kind": "human-calls",
+    "why": [
+     "No human call by the owner's rule (4wz); the report shows",
+     "cost, credit and value (docs/verification/w-ads-roi.txt)."
+    ]
+   }
   },
   {
    "id": "social-campaigns.vaynermedia.delivery",
@@ -1505,16 +1565,26 @@
    "ours": [
     "A report of the chosen period with the change against",
     "the period before the start; the client is warned at 80",
-    "per cent of a campaign and it stops at the total. No",
-    "call or chat in this unit."
+    "per cent of a campaign and it stops at the total. The",
+    "monthly report shows, per platform, the cost of each",
+    "result, each platform's credit by Markov and Shapley and",
+    "the value credited for each dirham spent, or \"not",
+    "recorded\"; it claims no cause. No call or chat."
    ],
-   "gap": "Report has no ROI or attribution; no human call.",
+   "gap": [
+    "No monthly review call (4wz). The report had no cost per",
+    "result, credit or value for each dirham; it now shows them."
+   ],
    "unit": "owner:human-call",
-   "status": "building",
-   "needs": "owner",
-   "needsNote": [
-    "Human call is an owner call; ROI report still to check."
-   ]
+   "status": "exception",
+   "exception": {
+    "ledger": "4wz",
+    "kind": "human-calls",
+    "why": [
+     "No human call by the owner's rule (4wz); the report shows",
+     "cost, credit and value (docs/verification/w-ads-roi.txt)."
+    ]
+   }
   },
   {
    "id": "social-campaigns.wearesocial.delivery",
@@ -1721,16 +1791,26 @@
    "ours": [
     "A report of the chosen period with the change against",
     "the period before the start; the client is warned at 80",
-    "per cent of a campaign and it stops at the total. No",
-    "call or chat in this unit."
+    "per cent of a campaign and it stops at the total. The",
+    "monthly report shows, per platform, the cost of each",
+    "result, each platform's credit by Markov and Shapley and",
+    "the value credited for each dirham spent, or \"not",
+    "recorded\"; it claims no cause. No call or chat."
    ],
-   "gap": "Report has no ROI or attribution; no human call.",
+   "gap": [
+    "No monthly review call (4wz). The report had no cost per",
+    "result, credit or value for each dirham; it now shows them."
+   ],
    "unit": "owner:human-call",
-   "status": "building",
-   "needs": "owner",
-   "needsNote": [
-    "Human call is an owner call; ROI report still to check."
-   ]
+   "status": "exception",
+   "exception": {
+    "ledger": "4wz",
+    "kind": "human-calls",
+    "why": [
+     "No human call by the owner's rule (4wz); the report shows",
+     "cost, credit and value (docs/verification/w-ads-roi.txt)."
+    ]
+   }
   },
   {
    "id": "social-campaigns.jellyfish.delivery",
@@ -1934,16 +2014,26 @@
    "ours": [
     "A report of the chosen period with the change against",
     "the period before the start; the client is warned at 80",
-    "per cent of a campaign and it stops at the total. No",
-    "call or chat in this unit."
+    "per cent of a campaign and it stops at the total. The",
+    "monthly report shows, per platform, the cost of each",
+    "result, each platform's credit by Markov and Shapley and",
+    "the value credited for each dirham spent, or \"not",
+    "recorded\"; it claims no cause. No call or chat."
    ],
-   "gap": "Report has no ROI or attribution; no human call.",
+   "gap": [
+    "No monthly review call (4wz). The report had no cost per",
+    "result, credit or value for each dirham; it now shows them."
+   ],
    "unit": "owner:human-call",
-   "status": "building",
-   "needs": "owner",
-   "needsNote": [
-    "Human call is an owner call; ROI report still to check."
-   ]
+   "status": "exception",
+   "exception": {
+    "ledger": "4wz",
+    "kind": "human-calls",
+    "why": [
+     "No human call by the owner's rule (4wz); the report shows",
+     "cost, credit and value (docs/verification/w-ads-roi.txt)."
+    ]
+   }
   },
   {
    "id": "social-campaigns.monks.delivery",
@@ -2147,16 +2237,26 @@
    "ours": [
     "A report of the chosen period with the change against",
     "the period before the start; the client is warned at 80",
-    "per cent of a campaign and it stops at the total. No",
-    "call or chat in this unit."
+    "per cent of a campaign and it stops at the total. The",
+    "monthly report shows, per platform, the cost of each",
+    "result, each platform's credit by Markov and Shapley and",
+    "the value credited for each dirham spent, or \"not",
+    "recorded\"; it claims no cause. No call or chat."
    ],
-   "gap": "Report has no ROI or attribution; no human call.",
+   "gap": [
+    "No monthly review call (4wz). The report had no cost per",
+    "result, credit or value for each dirham; it now shows them."
+   ],
    "unit": "owner:human-call",
-   "status": "building",
-   "needs": "owner",
-   "needsNote": [
-    "Human call is an owner call; ROI report still to check."
-   ]
+   "status": "exception",
+   "exception": {
+    "ledger": "4wz",
+    "kind": "human-calls",
+    "why": [
+     "No human call by the owner's rule (4wz); the report shows",
+     "cost, credit and value (docs/verification/w-ads-roi.txt)."
+    ]
+   }
   },
   {
    "id": "social-campaigns.whalar.delivery",
@@ -2360,16 +2460,26 @@
    "ours": [
     "A report of the chosen period with the change against",
     "the period before the start; the client is warned at 80",
-    "per cent of a campaign and it stops at the total. No",
-    "call or chat in this unit."
+    "per cent of a campaign and it stops at the total. The",
+    "monthly report shows, per platform, the cost of each",
+    "result, each platform's credit by Markov and Shapley and",
+    "the value credited for each dirham spent, or \"not",
+    "recorded\"; it claims no cause. No call or chat."
    ],
-   "gap": "Report has no ROI or attribution; no human call.",
+   "gap": [
+    "No monthly review call (4wz). The report had no cost per",
+    "result, credit or value for each dirham; it now shows them."
+   ],
    "unit": "owner:human-call",
-   "status": "building",
-   "needs": "owner",
-   "needsNote": [
-    "Human call is an owner call; ROI report still to check."
-   ]
+   "status": "exception",
+   "exception": {
+    "ledger": "4wz",
+    "kind": "human-calls",
+    "why": [
+     "No human call by the owner's rule (4wz); the report shows",
+     "cost, credit and value (docs/verification/w-ads-roi.txt)."
+    ]
+   }
   },
   {
    "id": "social-campaigns.viralnation.delivery",
@@ -2579,16 +2689,26 @@
    "ours": [
     "A report of the chosen period with the change against",
     "the period before the start; the client is warned at 80",
-    "per cent of a campaign and it stops at the total. No",
-    "call or chat in this unit."
+    "per cent of a campaign and it stops at the total. The",
+    "monthly report shows, per platform, the cost of each",
+    "result, each platform's credit by Markov and Shapley and",
+    "the value credited for each dirham spent, or \"not",
+    "recorded\"; it claims no cause. No call or chat."
    ],
-   "gap": "Report has no ROI or attribution; no human call.",
+   "gap": [
+    "No monthly review call (4wz). The report had no cost per",
+    "result, credit or value for each dirham; it now shows them."
+   ],
    "unit": "owner:human-call",
-   "status": "building",
-   "needs": "owner",
-   "needsNote": [
-    "Human call is an owner call; ROI report still to check."
-   ]
+   "status": "exception",
+   "exception": {
+    "ledger": "4wz",
+    "kind": "human-calls",
+    "why": [
+     "No human call by the owner's rule (4wz); the report shows",
+     "cost, credit and value (docs/verification/w-ads-roi.txt)."
+    ]
+   }
   },
   {
    "id": "social-campaigns.ignitesocialmedia.delivery",
@@ -2788,16 +2908,26 @@
    "ours": [
     "A report of the chosen period with the change against",
     "the period before the start; the client is warned at 80",
-    "per cent of a campaign and it stops at the total. No",
-    "call or chat in this unit."
+    "per cent of a campaign and it stops at the total. The",
+    "monthly report shows, per platform, the cost of each",
+    "result, each platform's credit by Markov and Shapley and",
+    "the value credited for each dirham spent, or \"not",
+    "recorded\"; it claims no cause. No call or chat."
    ],
-   "gap": "Report has no ROI or attribution; no human call.",
+   "gap": [
+    "No monthly review call (4wz). The report had no cost per",
+    "result, credit or value for each dirham; it now shows them."
+   ],
    "unit": "owner:human-call",
-   "status": "building",
-   "needs": "owner",
-   "needsNote": [
-    "Human call is an owner call; ROI report still to check."
-   ]
+   "status": "exception",
+   "exception": {
+    "ledger": "4wz",
+    "kind": "human-calls",
+    "why": [
+     "No human call by the owner's rule (4wz); the report shows",
+     "cost, credit and value (docs/verification/w-ads-roi.txt)."
+    ]
+   }
   },
   {
    "id": "social-campaigns.ogilvy.delivery",
@@ -3000,16 +3130,26 @@
    "ours": [
     "A report of the chosen period with the change against",
     "the period before the start; the client is warned at 80",
-    "per cent of a campaign and it stops at the total. No",
-    "call or chat in this unit."
+    "per cent of a campaign and it stops at the total. The",
+    "monthly report shows, per platform, the cost of each",
+    "result, each platform's credit by Markov and Shapley and",
+    "the value credited for each dirham spent, or \"not",
+    "recorded\"; it claims no cause. No call or chat."
    ],
-   "gap": "Report has no ROI or attribution; no human call.",
+   "gap": [
+    "No monthly review call (4wz). The report had no cost per",
+    "result, credit or value for each dirham; it now shows them."
+   ],
    "unit": "owner:human-call",
-   "status": "building",
-   "needs": "owner",
-   "needsNote": [
-    "Human call is an owner call; ROI report still to check."
-   ]
+   "status": "exception",
+   "exception": {
+    "ledger": "4wz",
+    "kind": "human-calls",
+    "why": [
+     "No human call by the owner's rule (4wz); the report shows",
+     "cost, credit and value (docs/verification/w-ads-roi.txt)."
+    ]
+   }
   },
   {
    "id": "social-campaigns.edelman.delivery",
