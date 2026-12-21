@@ -79,6 +79,23 @@ export const FX_A: WebBlockDescriptor[] = [
     rtl: { supported: true, how: "The first column and arrows follow dir." },
     fallback: "The children as a plain list; the pictures show.",
     needs: ["picture"] },
+  { id: "electric", package: PKG, family: "background", kind: "mount",
+    mount: "mountElectric",
+    what: "A hairline bolt of light that strikes now and then behind " +
+      "the words, or a hairline border that ripples round the mount. " +
+      "One thin stroke in the words' own grey or paper, no glow.",
+    props: obj({
+      kind: pick("bolt", ["bolt", "border"], "A bolt or a border"),
+      seed: num(7, 1, 99, "Changes the shape of the bolt or ripple",
+        "integer"),
+      amp: num(3, 1, 4, "Border ripple in px", "integer"),
+      radius: num(16, 0, 40, "Border corner in px", "integer"),
+    }),
+    budget: { gzipBytes: 3500, frameMs: 8 },
+    reducedMotion: "One frozen frame; no timer runs and nothing flashes.",
+    rtl: { supported: true, how: "No text; the picture is symmetric." },
+    fallback: "The mount's own words on its own colour.",
+    needs: ["none"] },
   { id: "globe", package: PKG, family: "scene", kind: "mount",
     mount: "mountGlobe",
     what: "A slow globe of the UAE with the seven emirates pinned and " +

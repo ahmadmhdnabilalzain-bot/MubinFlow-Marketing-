@@ -1,20 +1,23 @@
-// Glitch and RGB-split text in the DOM. The real text stays in place;
-// two pseudo-layers (copies of the words, never of single letters) sit
-// over it in red and cyan and jitter in steps. The layers are hidden
-// from screen readers and search, and revert() removes them. Under
-// reduced motion no layer is made: the plain text shows.
+// A mono split: two ghost copies of the words, in the text's own colour
+// at half and a third strength, jitter a few pixels and settle. No hue
+// (the pink and cyan of an RGB split are neon, 4sd s2). The real text
+// stays in place; the ghosts are aria-hidden whole-word copies, and
+// revert() removes them. It plays a few times and stops, never loops
+// for ever. Reduced motion makes no ghost at all.
 import { planGlyph } from "./plan";
 
-export interface GlitchOptions {
+export interface SplitOptions {
   reducedMotion?: boolean; shiftPx?: number; seconds?: number;
-  colours?: [string, string];
+  times?: number;
 }
-export interface Glitch {
+export interface Split {
   layers: HTMLElement[]; animations: Animation[]; revert: () => void;
 }
-export type GlitchResult = Glitch | { reason: string };
+export type SplitResult = Split | { reason: string };
 
-export function glitchSteps(shift: number): Keyframe[] {
+export const GHOST_OPACITY = [0.5, 0.3] as const;
+
+export function splitSteps(shift: number): Keyframe[] {
   const at = (i: number, x: number, y: number, clip: string): Keyframe =>
     ({ offset: i, transform: `translate(${x}px, ${y}px)`, clipPath: clip });
   const full = "inset(0)";
@@ -26,13 +29,13 @@ export function glitchSteps(shift: number): Keyframe[] {
   ];
 }
 
-function layer(el: HTMLElement, text: string, colour: string, i: number) {
+function layer(el: HTMLElement, text: string, i: number) {
   const l = el.ownerDocument.createElement("span");
   l.className = `tg-layer tg-layer-${i}`;
   l.textContent = text;
   l.setAttribute("aria-hidden", "true");
   l.style.cssText = "position:absolute;inset:0;pointer-events:none;" +
-    `color:${colour};mix-blend-mode:screen;white-space:inherit`;
+    `color:inherit;opacity:${GHOST_OPACITY[i]};white-space:inherit`;
   return l;
 }
 
@@ -43,24 +46,23 @@ function ownText(el: HTMLElement): string {
     .map((n) => n.textContent ?? "").join("").trim();
 }
 
-export function glitchText(el: HTMLElement, o: GlitchOptions = {}):
-  GlitchResult {
+export function splitText(el: HTMLElement, o: SplitOptions = {}):
+  SplitResult {
   const text = ownText(el);
-  const plan = planGlyph(text, "glitch");
+  const plan = planGlyph(text, "split");
   if (!plan.ok) return { reason: plan.reason };
   if (o.reducedMotion) {
     return { layers: [], animations: [], revert: () => undefined };
   }
   const before = el.style.position;
   if (!before) el.style.position = "relative";
-  const [a, b] = o.colours ?? ["#ff2a55", "#18e0ff"];
-  const layers = [layer(el, text, a, 0), layer(el, text, b, 1)];
+  const layers = [layer(el, text, 0), layer(el, text, 1)];
   el.append(...layers);
-  const shift = o.shiftPx ?? 4;
-  const dur = (o.seconds ?? 0.6) * 1000;
-  const animations = layers.map((l, i) => l.animate(glitchSteps(
-    i === 0 ? shift : -shift), { duration: dur, iterations: Infinity,
-    easing: "steps(6, end)" }));
+  const shift = Math.min(o.shiftPx ?? 3, 6);
+  const dur = (o.seconds ?? 0.8) * 1000;
+  const animations = layers.map((l, i) => l.animate(splitSteps(
+    i === 0 ? shift : -shift), { duration: dur,
+    iterations: Math.min(o.times ?? 2, 3), easing: "steps(6, end)" }));
   return { layers, animations, revert: () => {
     animations.forEach((x) => x.cancel());
     layers.forEach((l) => l.remove());

@@ -41,6 +41,19 @@ export const SETS = {
       ['211F1C', 'F3EDE2', 'B5472E']),
     blocks: ['text-gl', 'bg-retro', 'cursor-image', 'gallery-fx',
       'micro-tactile', 'paper-fx'], pictures: 4 },
+  fit: { standIn: ME('volt-bay', 'Volt Bay Charging'),
+    intake: intake('Volt Bay Charging', 'Dubai, Al Quoz',
+      'A fast-charging hub for electric cars in Al Quoz with a lounge '
+      + 'and bays open all night.',
+      'Bring drivers to the hub and sell lounge memberships.'),
+    concept: concept('Open all night', 'The bays never close.',
+      'Place these blocks, each once. The hero is the block electric '
+      + '(kind bolt) behind the headline Open all night, in a band with '
+      + 'a min-height. The strap line under the headline is the block '
+      + 'text-glyph (mode outline) holding the words Charging bays, '
+      + 'Al Quoz.',
+      ['0F1316', 'F4F6F8', '8A8F98']),
+    blocks: ['electric', 'text-glyph'], pictures: 1 },
   ui: { standIn: ME('dunes-cycles', 'Dunes Cycles'),
     intake: intake('Dunes Cycles', 'Dubai, Al Quoz',
       'A bicycle workshop in Al Quoz that services and builds bikes and '

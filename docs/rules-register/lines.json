@@ -38846,36 +38846,6 @@
    ]
   },
   {
-   "id": "org/knowledge-map.json:3292",
-   "file": "org/knowledge-map.json",
-   "line": 3292,
-   "words": [
-    "\"why\": \"selling prices: read by the engine, never by a ",
-    "maker\""
-   ],
-   "kinds": "all",
-   "check": "code",
-   "evidence": [
-    "tools/gen-loop-services.test.mjs",
-    "tools/judging-service.test.mjs"
-   ]
-  },
-  {
-   "id": "org/knowledge-map.json:3296",
-   "file": "org/knowledge-map.json",
-   "line": 3296,
-   "words": [
-    "\"why\": \"selling prices: read by the engine, never by a ",
-    "maker\""
-   ],
-   "kinds": "all",
-   "check": "code",
-   "evidence": [
-    "tools/gen-loop-services.test.mjs",
-    "tools/judging-service.test.mjs"
-   ]
-  },
-  {
    "id": "org/knowledge-map.json:3300",
    "file": "org/knowledge-map.json",
    "line": 3300,
@@ -38894,6 +38864,36 @@
    "id": "org/knowledge-map.json:3304",
    "file": "org/knowledge-map.json",
    "line": 3304,
+   "words": [
+    "\"why\": \"selling prices: read by the engine, never by a ",
+    "maker\""
+   ],
+   "kinds": "all",
+   "check": "code",
+   "evidence": [
+    "tools/gen-loop-services.test.mjs",
+    "tools/judging-service.test.mjs"
+   ]
+  },
+  {
+   "id": "org/knowledge-map.json:3308",
+   "file": "org/knowledge-map.json",
+   "line": 3308,
+   "words": [
+    "\"why\": \"selling prices: read by the engine, never by a ",
+    "maker\""
+   ],
+   "kinds": "all",
+   "check": "code",
+   "evidence": [
+    "tools/gen-loop-services.test.mjs",
+    "tools/judging-service.test.mjs"
+   ]
+  },
+  {
+   "id": "org/knowledge-map.json:3312",
+   "file": "org/knowledge-map.json",
+   "line": 3312,
    "words": [
     "\"why\": \"selling prices: read by the engine, never by a ",
     "maker\""
@@ -40219,24 +40219,9 @@
    ]
   },
   {
-   "id": "org/ledger-debt.json:20",
+   "id": "org/ledger-debt.json:635",
    "file": "org/ledger-debt.json",
-   "line": 20,
-   "words": [
-    "\"packages/marketing toolhost-render must use it; not in ",
-    "U03.\","
-   ],
-   "kinds": "all",
-   "check": "code",
-   "evidence": [
-    "tools/ledger-map.test.mjs",
-    "tools/video-paths.test.mjs"
-   ]
-  },
-  {
-   "id": "org/ledger-debt.json:653",
-   "file": "org/ledger-debt.json",
-   "line": 653,
+   "line": 635,
    "words": [
     "\"Built: catalogue, recount, never-sold test, verdicts ",
     "void.\","
@@ -40249,9 +40234,9 @@
    ]
   },
   {
-   "id": "org/ledger-debt.json:826",
+   "id": "org/ledger-debt.json:808",
    "file": "org/ledger-debt.json",
-   "line": 826,
+   "line": 808,
    "words": [
     "\"plan\": \"drop 4K from the export question and refuse 4K ",
     "bakes\","
@@ -42021,9 +42006,9 @@
    ]
   },
   {
-   "id": "org/web-blocks.json:1378",
+   "id": "org/web-blocks.json:1442",
    "file": "org/web-blocks.json",
-   "line": 1378,
+   "line": 1442,
    "words": [
     "\"The poster stays; the film never plays.\""
    ],
@@ -42035,9 +42020,9 @@
    ]
   },
   {
-   "id": "org/web-blocks.json:1686",
+   "id": "org/web-blocks.json:1750",
    "file": "org/web-blocks.json",
-   "line": 1686,
+   "line": 1750,
    "words": [
     "\"never hides it.\""
    ],
@@ -42049,9 +42034,9 @@
    ]
   },
   {
-   "id": "org/web-blocks.json:1864",
+   "id": "org/web-blocks.json:1928",
    "file": "org/web-blocks.json",
-   "line": 1864,
+   "line": 1928,
    "words": [
     "\"The text is drawn still; it never moves on its own.\""
    ],
@@ -42063,9 +42048,9 @@
    ]
   },
   {
-   "id": "org/web-blocks.json:2392",
+   "id": "org/web-blocks.json:2456",
    "file": "org/web-blocks.json",
-   "line": 2392,
+   "line": 2456,
    "words": [
     "\"The poster frame stays; the clip never autoplays.\""
    ],
@@ -42077,9 +42062,9 @@
    ]
   },
   {
-   "id": "org/web-blocks.json:2839",
+   "id": "org/web-blocks.json:2903",
    "file": "org/web-blocks.json",
-   "line": 2839,
+   "line": 2903,
    "words": [
     "\"The poster frame stays; the clip never autoplays.\""
    ],
@@ -42091,9 +42076,9 @@
    ]
   },
   {
-   "id": "org/web-blocks.json:4686",
+   "id": "org/web-blocks.json:4807",
    "file": "org/web-blocks.json",
-   "line": 4686,
+   "line": 4807,
    "words": [
     "\"The poster frame stays; the clip never autoplays.\""
    ],

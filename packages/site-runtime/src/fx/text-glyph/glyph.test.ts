@@ -13,9 +13,7 @@ let js = "";
 
 const HTML = `<!doctype html><meta charset=utf-8><body>
 <h1 id=en>Dubai Marina launch</h1>
-<h1 id=ar lang=ar dir=rtl>إطلاق دبي مارينا</h1>
-<svg width=400 height=400><path id=p fill=none
- d="M0 0 L300 0 L300 400"/><path id=z d="M5 5"/></svg></body>`;
+<h1 id=ar lang=ar dir=rtl>إطلاق دبي مارينا</h1></body>`;
 
 beforeAll(async () => {
   const out = await build({ entryPoints: [new URL("./glyph-entry.ts",
@@ -36,165 +34,131 @@ beforeAll(async () => {
 });
 afterAll(async () => { await browser?.close(); server?.close(); });
 
-describe("glitch layers", () => {
-  it("carry aria-hidden and revert cleanly", async () => {
+describe("split layers", () => {
+  it("carry aria-hidden, copy whole words, revert cleanly", async () => {
     const r = await page.evaluate(() => {
       const el = document.getElementById("en")!;
       const before = el.innerHTML;
-      const g = glyph.glitchText(el) as ReturnType<G["glitchText"]> & {
-        layers: HTMLElement[]; revert: () => void };
-      const hidden = g.layers.map((l) => l.getAttribute("aria-hidden"));
-      const kids = el.children.length;
+      const g = glyph.splitText(el) as { layers: HTMLElement[];
+        revert: () => void };
+      const out = { hidden: g.layers.map((l) => l.getAttribute("aria-hidden")),
+        texts: g.layers.map((l) => l.textContent),
+        ops: g.layers.map((l) => l.style.opacity),
+        hues: g.layers.map((l) => getComputedStyle(l).color),
+        own: getComputedStyle(el).color };
       g.revert();
-      return { hidden, kids, restored: el.innerHTML === before };
+      return { ...out, restored: el.innerHTML === before };
     });
     expect(r.hidden).toEqual(["true", "true"]);
-    expect(r.kids).toBe(2);
+    expect(r.texts).toEqual(["Dubai Marina launch", "Dubai Marina launch"]);
+    expect(r.ops).toEqual(["0.5", "0.3"]);
+    expect(r.hues).toEqual([r.own, r.own]);
     expect(r.restored).toBe(true);
+  });
+  it("plays a few times and stops, never for ever", async () => {
+    const r = await page.evaluate(() => {
+      const el = document.getElementById("en")!;
+      const g = glyph.splitText(el, { times: 99 }) as { animations:
+        Animation[]; revert: () => void };
+      const it = g.animations.map((a) => a.effect!.getComputedTiming()
+        .iterations);
+      g.revert();
+      return it;
+    });
+    expect(r).toEqual([3, 3]);
   });
   it("makes no layer under reduced motion", async () => {
     const n = await page.evaluate(() => {
       const el = document.getElementById("en")!;
-      const g = glyph.glitchText(el, { reducedMotion: true }) as
+      const g = glyph.splitText(el, { reducedMotion: true }) as
         { layers: HTMLElement[] };
       return g.layers.length + el.children.length;
     });
     expect(n).toBe(0);
   });
-});
-
-describe("draw-on", () => {
-  it("takes its length from SVG getTotalLength", async () => {
-    const r = await page.evaluate(() => {
-      const p = document.getElementById("p") as unknown as
-        SVGGeometryElement;
-      const d = glyph.drawOn(p);
-      const out = { len: d.length, total: p.getTotalLength(),
-        dash: p.style.strokeDasharray, off: p.style.strokeDashoffset,
-        fill: p.style.fill };
-      d.revert();
-      return out;
-    });
-    expect(r.len).toBe(700);
-    expect(r.len).toBe(r.total);
-    expect(r.dash).toBe("700");
-    expect(r.off).toBe("700");
-    expect(r.fill).toBe("transparent");
-  });
-  it("refuses a path with no length", async () => {
-    const msg = await page.evaluate(() => {
-      try {
-        glyph.drawOn(document.getElementById("z") as unknown as
-          SVGGeometryElement);
-        return "ran";
-      } catch (e) { return (e as Error).message; }
-    });
-    expect(msg).toContain("needs a path with a length");
-  });
-  it("draws, then fills, then reverts", async () => {
-    const r = await page.evaluate(async () => {
-      const p = document.getElementById("p") as unknown as
-        SVGGeometryElement;
-      const d = glyph.drawOn(p, { seconds: 0.1, fillSeconds: 0.1,
-        fill: "rgb(10, 20, 30)" });
-      await d.finished;
-      const done = getComputedStyle(p);
-      const out = { off: done.strokeDashoffset, fill: done.fill };
-      d.revert();
-      return out;
-    });
-    expect(r.off).toBe("0px");
-    expect(r.fill).toBe("rgb(10, 20, 30)");
-  });
-  it("lands filled under reduced motion", async () => {
-    const r = await page.evaluate(() => {
-      const p = document.getElementById("p") as unknown as
-        SVGGeometryElement;
-      const d = glyph.drawOn(p, { reducedMotion: true, fill: "red" });
-      const out = { n: d.animations.length, fill: p.style.fill };
-      d.revert();
-      return out;
-    });
-    expect(r).toEqual({ n: 0, fill: "red" });
-  });
-});
-
-describe("Arabic", () => {
-  it("allows sheen and fill only, never glyph splitting", () => {
-    const ar = "إطلاق دبي مارينا";
-    expect(glyphPlan(ar, "glitch")).toMatch(/Arabic takes sheen and fill/);
-    expect(glyphPlan(ar, "draw-on")).toMatch(/Arabic takes sheen and fill/);
-    expect(glyphPlan(ar, "sheen")).toBe("ok");
-    expect(glyphPlan(ar, "fill")).toBe("ok");
-    expect(glyphPlan("Dubai", "draw-on")).toBe("ok");
-  });
-  it("leaves an Arabic line untouched when glitch is asked", async () => {
-    const r = await page.evaluate(() => {
-      const el = document.getElementById("ar")!;
-      const g = glyph.glitchText(el) as { reason?: string };
-      return { reason: g.reason ?? "", kids: el.children.length };
-    });
-    expect(r.reason).toMatch(/joined letters/);
-    expect(r.kids).toBe(0);
-  });
-  it("sheens an Arabic run as one whole, text unchanged", async () => {
-    const r = await page.evaluate(() => {
-      const el = document.getElementById("ar")!;
-      const before = el.innerHTML;
-      const s = glyph.sheenText(el, { base: "#222", light: "#fff",
-        rtl: true, reducedMotion: true });
-      const out = { clip: el.style.backgroundClip, kids: el.children.length,
-        same: el.innerHTML === before };
-      s.revert();
-      return out;
-    });
-    expect(r).toEqual({ clip: "text", kids: 0, same: true });
-  });
-});
-
-describe("sheen", () => {
-  it("slides a band and reverts", async () => {
+  it("twice on one line keeps one copy of the words", async () => {
     const r = await page.evaluate(() => {
       const el = document.getElementById("en")!;
-      const was = el.getAttribute("style");
-      const s = glyph.sheenText(el, { base: "#111", light: "#fff" });
-      const out = { running: s.animation?.playState,
-        img: el.style.backgroundImage.includes("linear-gradient") };
-      s.revert();
-      return { ...out, same: el.getAttribute("style") === was };
-    });
-    expect(r.running).toBe("running");
-    expect(r.img).toBe(true);
-    expect(r.same).toBe(true);
-  });
-});
-
-describe("review fixes", () => {
-  it("glitch twice on one line keeps one copy of the words", async () => {
-    const r = await page.evaluate(() => {
-      const el = document.getElementById("en")!;
-      const one = glyph.glitchText(el) as { layers: HTMLElement[];
+      const a = glyph.splitText(el) as { layers: HTMLElement[];
         revert: () => void };
-      const two = glyph.glitchText(el) as { layers: HTMLElement[];
+      const b = glyph.splitText(el) as { layers: HTMLElement[];
         revert: () => void };
-      const texts = [...one.layers, ...two.layers].map((l) => l.textContent);
-      one.revert(); two.revert();
-      return { texts, left: el.children.length, text: el.textContent };
+      const t = [...a.layers, ...b.layers].map((l) => l.textContent);
+      a.revert(); b.revert();
+      return { t, left: el.children.length, text: el.textContent };
     });
-    expect(new Set(r.texts)).toEqual(new Set(["Dubai Marina launch"]));
+    expect(new Set(r.t)).toEqual(new Set(["Dubai Marina launch"]));
     expect(r.left).toBe(0);
     expect(r.text).toBe("Dubai Marina launch");
   });
-  it("reverting a draw-on mid-run raises no unhandled rejection", async () => {
+});
+
+describe("outline then fill", () => {
+  it("starts as a hairline outline with no SVG and no gradient", async () => {
+    const r = await page.evaluate(() => {
+      const el = document.getElementById("en")!;
+      const was = el.getAttribute("style");
+      const d = glyph.outlineFill(el, { seconds: 5 }) as { revert:
+        () => void };
+      const cs = getComputedStyle(el);
+      const out = { stroke: cs.webkitTextStrokeWidth,
+        colour: cs.color, svg: el.querySelectorAll("svg,path").length,
+        img: cs.backgroundImage };
+      d.revert();
+      return { ...out, same: el.getAttribute("style") === was };
+    });
+    expect(r.stroke).toBe("1px");
+    expect(r.colour).toBe("rgba(0, 0, 0, 0)");
+    expect(r.svg).toBe(0);
+    expect(r.img).toBe("none");
+    expect(r.same).toBe(true);
+  });
+  it("wipes on, then fills, then reverts", async () => {
+    const r = await page.evaluate(async () => {
+      const el = document.getElementById("en")!;
+      const real = getComputedStyle(el).color;
+      const d = glyph.outlineFill(el, { seconds: 0.1, fillSeconds: 0.1 }) as
+        { finished: Promise<void>; revert: () => void };
+      await d.finished;
+      const out = { clip: getComputedStyle(el).clipPath,
+        colour: getComputedStyle(el).color, real };
+      d.revert();
+      return out;
+    });
+    expect(r.colour).toBe(r.real);
+    expect(r.clip).toMatch(/^inset\(0px 0(%|px) 0px 0px\)$/);
+  });
+  it("wipes from the end edge in a right-to-left line", async () => {
+    const r = await page.evaluate(() => {
+      const el = document.getElementById("en")!;
+      el.dir = "rtl";
+      const d = glyph.outlineFill(el, { seconds: 5 }) as { animations:
+        Animation[]; revert: () => void };
+      const k = (d.animations[0]!.effect as KeyframeEffect).getKeyframes();
+      d.revert(); el.removeAttribute("dir");
+      return String(k[0]!.clipPath);
+    });
+    expect(r).toBe("inset(0px 0px 0px 100%)");
+  });
+  it("lands filled under reduced motion", async () => {
+    const r = await page.evaluate(() => {
+      const el = document.getElementById("en")!;
+      const d = glyph.outlineFill(el, { reducedMotion: true }) as
+        { animations: Animation[] };
+      return { n: d.animations.length, style: el.getAttribute("style") };
+    });
+    expect(r.n).toBe(0);
+    expect(r.style).toBeFalsy();
+  });
+  it("reverting mid-run raises no unhandled rejection", async () => {
     const r = await page.evaluate(async () => {
       const bad: string[] = [];
       const on = (e: PromiseRejectionEvent): void => {
         bad.push(String(e.reason)); e.preventDefault();
       };
       window.addEventListener("unhandledrejection", on);
-      const p = document.getElementById("p") as unknown as
-        SVGGeometryElement;
-      const d = glyph.drawOn(p, { seconds: 5, fillSeconds: 5 });
+      const d = glyph.outlineFill(document.getElementById("en")!,
+        { seconds: 5 }) as { revert: () => void };
       d.revert();
       await new Promise((x) => setTimeout(x, 50));
       window.removeEventListener("unhandledrejection", on);
@@ -202,9 +166,39 @@ describe("review fixes", () => {
     });
     expect(r).toEqual([]);
   });
+  it("has a spring easing that settles at one", () => {
+    const e = springEasing();
+    const v = e.slice(7, -1).split(", ").map(Number);
+    expect(v[0]).toBe(0);
+    expect(Math.abs(v.at(-1)! - 1)).toBeLessThan(0.02);
+  });
+});
+
+describe("Arabic", () => {
+  it("takes the plain fill only, never splitting", () => {
+    const ar = "إطلاق دبي مارينا";
+    expect(glyphPlan(ar, "split")).toMatch(/Arabic takes the plain fill/);
+    expect(glyphPlan(ar, "outline-fill")).toMatch(/plain fill/);
+    expect(glyphPlan(ar, "fill")).toBe("ok");
+    expect(glyphPlan("Dubai", "outline-fill")).toBe("ok");
+  });
+  it("leaves an Arabic line untouched", async () => {
+    const r = await page.evaluate(() => {
+      const el = document.getElementById("ar")!;
+      const before = el.outerHTML;
+      const a = glyph.splitText(el) as { reason?: string };
+      const b = glyph.outlineFill(el) as { reason?: string };
+      return { a: a.reason ?? "", b: b.reason ?? "",
+        same: el.outerHTML === before };
+    });
+    expect(r.a).toMatch(/joined letters/);
+    expect(r.b).toMatch(/joined letters/);
+    expect(r.same).toBe(true);
+  });
 });
 
 import { planGlyph, type GlyphEffect } from "./plan";
+import { springEasing } from "./outline-fill";
 function glyphPlan(t: string, e: GlyphEffect): string {
   const p = planGlyph(t, e);
   return p.ok ? "ok" : p.reason;

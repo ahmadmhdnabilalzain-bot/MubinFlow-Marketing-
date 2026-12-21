@@ -12,7 +12,8 @@ try {
   chromium = await (await import('../packages/site-look/src/chromium.ts'))
     .findChromium();
 } catch { chromium = null; }
-const CANVAS = ['bg-liquid', 'bg-retro', 'text-gl', 'webcam-grid'];
+const CANVAS = ['bg-liquid', 'bg-retro', 'electric', 'text-gl',
+  'webcam-grid'];
 
 test('every fx block mounts in Chromium at 390 and 1440', {
   skip: chromium ? false : 'no Chromium here', timeout: 280000 },
@@ -30,7 +31,10 @@ async () => {
         assert.ok(m.canvases > 0, `${at}: ${m.id} drew no canvas`);
       }
     }
-    if (r.mode === 'normal') assert.ok(r.draws > 0, `${at}: nothing drawn`);
+    const draws = r.mounts.some((m) => CANVAS.includes(m.id));
+    if (r.mode === 'normal' && draws) {
+      assert.ok(r.draws > 0, `${at}: nothing drawn`);
+    }
   }
   const cam = rows.filter((r) => r.cam);
   assert.ok(cam.length >= 2, 'the camera test ran');

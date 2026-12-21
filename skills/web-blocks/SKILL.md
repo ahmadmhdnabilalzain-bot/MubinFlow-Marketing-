@@ -13,7 +13,7 @@ description: >-
 Generated from the `WEB_BLOCKS` of each package by `npm run gen`. Do
 not edit by hand. The same list, as data, is `org/web-blocks.json`.
 
-71 blocks in 15 families.
+73 blocks in 15 families.
 
 ## How a block is placed
 
@@ -32,7 +32,7 @@ motion each block shows what its entry says.
 
 ## Families
 
-- [background](background.md): `bg-liquid`, `bg-retro`
+- [background](background.md): `bg-liquid`, `bg-retro`, `electric`
 - [camera](camera.md): `webcam-grid`
 - [embed](embed.md): `embed-target`
 - [interact](interact.md): `audio-bed`, `glow-surfaces`, `loader-intro`,
@@ -53,7 +53,8 @@ motion each block shows what its entry says.
 - [shaders](shaders.md): `scene-variables`, `shader-aurora` (not on client
   pages), `shader-extra`, `shader-fabric`, `shader-light`, `shader-pattern`,
   `shader-sky`, `shader-solid`, `shader-vortex`, `shader-water`
-- [text](text.md): `text-cycle`, `text-gl`, `text-marks`, `text-swap`
+- [text](text.md): `text-cycle`, `text-gl`, `text-glyph`, `text-marks`,
+  `text-swap`
 - [type](type.md): `particle-form`, `text-preset`
 - [ui](ui.md): `ui-micro-accordion`, `ui-micro-breadcrumb`,
   `ui-micro-checkbox`, `ui-micro-input`, `ui-micro-modal`,

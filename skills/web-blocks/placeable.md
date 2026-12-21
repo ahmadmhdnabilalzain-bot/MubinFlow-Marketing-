@@ -160,6 +160,12 @@ first time.
   inject:number=0.35, colour:string="#ffffff", radius:number=0.05 the mount
   holds <img src=(a file of the order) alt=...>: that is its picture. Budget:
   7.5 KB gzip. RTL: yes.
+- electric: A hairline bolt of light that strikes now and then behind the
+  words, or a hairline border that ripples round the mount. One thin stroke in
+  the words' own grey or paper, no glow. props: kind:bolt | border="bolt",
+  seed:integer=7, amp:integer=3, radius:integer=16 a hairline bolt or border
+  drawn behind the mount's words, in the words' own grey or paper colour; give
+  the mount a height (min-height). Budget: 3.5 KB gzip. RTL: yes.
 - embed-target: One shader file of the order written as the files for html,
   react, next, vue, svelte, framer, webflow or json, each with its own
   runtime, kept in the build's handoff folder for the client's developer; the
@@ -380,6 +386,13 @@ first time.
   | assemble="warp", cell:integer=8, maxPoints:integer=3000 the mount's own
   words are drawn through a shader; keep them short. Budget: 5.0 KB gzip. RTL:
   yes.
+- text-glyph: The mount's own words either jitter as two faint ghost copies
+  a few times and settle, or wipe on as a hairline outline and then fill. No
+  colour split, no gradient. props: mode:split | outline="split",
+  seconds:number=1, shift:integer=3 split: the words' ghost copies jitter a
+  few times then settle; outline: the words wipe on as a hairline outline then
+  fill. The mount's own text lines are used as written. Budget: 2.5 KB gzip.
+  RTL: yes.
 - text-marks: Marks phrases of the mount's own text as the page scrolls in,
   or moves a focus from word to word. props: mode:mark | focus="mark",
   kind:highlight | underline="highlight", duration:integer=700,
