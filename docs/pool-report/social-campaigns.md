@@ -23,7 +23,7 @@ measured.
 - Marquee: a visible, labelled pause button (held English lines, 4wa)
 - Regenerate after the review-logo, social-calendar and merge-film merges
 
-Ingest journal: 49 ingests on 2026-12-20, 2026-12-21.
+Ingest journal: 50 ingests on 2026-12-20, 2026-12-21.
 
 ## What it includes
 
