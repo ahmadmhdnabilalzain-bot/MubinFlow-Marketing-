@@ -175,15 +175,15 @@
   ]},
   {"file":
    "made.md",
-   "hash":"1aa265c8a6",
+   "hash":"66a8c9321b",
    "tags":[
-   "default","text","colour","number","picture","order","point","example"
+   "default","text","colour","number","order","picture","point","example"
   ],"sections":[
    [1,1,"Studio catalogue: Layers made for the order"],
    [6,2,"liquid-flow"],
    [43,2,"scene-3d"],
-   [89,2,"pinned-label"],
-   [141,2,"puppet-figure"]
+   [92,2,"pinned-label"],
+   [144,2,"puppet-figure"]
   ]},
   {"file":
    "particles.md",
@@ -275,7 +275,7 @@
   ]},
   {"file":
    "reel-summary.md",
-   "hash":"8aff35d51c",
+   "hash":"007e69453c",
    "tags":[
    "needs","line","word","text","frames","picture","read","marked"
   ],"sections":[

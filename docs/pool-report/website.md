@@ -51,7 +51,7 @@ Ingest journal: 341 ingests on 2026-12-20, 2026-12-21.
 ## Common knowledge copied into it
 
 1776 sources (10534 KB) are common to every service and copied into this one;
-2362 (12321 KB) are shared with some services; 753 (4553 KB) are this
+2362 (12322 KB) are shared with some services; 753 (4553 KB) are this
 service's own.
 - docs/standards/judge-standards.md (146 KB)
 - skills/measurement/sources.md (124 KB)

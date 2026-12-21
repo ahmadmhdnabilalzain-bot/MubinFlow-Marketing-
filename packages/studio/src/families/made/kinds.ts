@@ -3,8 +3,10 @@
 // the frames each component then plays; nothing here needs a browser.
 export const LIQUID_LOOKS = ['mercury-pool', 'oil-film', 'lava-lamp',
   'ink-marble'] as const;
-/** Models made in code (packages/asset-pipe) plus extruded type. */
-export const SUBJECTS_3D = ['bottle', 'sculpture', 'block', 'text'] as const;
+/** Models made in code (packages/asset-pipe), extruded type, or the
+ * client's own GLB (`file`, kept with the order). */
+export const SUBJECTS_3D = ['bottle', 'sculpture', 'block', 'text',
+  'file'] as const;
 export const FLIGHTS_3D = ['orbit', 'push', 'spline', 'still'] as const;
 export const DRIFTS = ['left', 'right', 'up', 'down', 'push'] as const;
 export const BLENDS = ['normal', 'screen', 'soft-light', 'multiply'] as const;

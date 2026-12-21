@@ -14,6 +14,7 @@ import { REAL, filesOf, isFilm, makeFilm, motionReasons,
   sameMotion, seatFacts } from './social-film.mjs';
 import { withUsage, writeCap } from './usage.mjs';
 import { makeGenFilm } from './social-genfilm.mjs';
+import { attachFile, filesText } from './social-motion-files.mjs';
 import { designReasons, finishPost, peopleFrames }
   from './social-order-design.mjs';
 import { makeDesign } from './social-design.mjs';
@@ -47,8 +48,17 @@ export function socialSeams({ agents, briefOf: plainBrief, base, platform,
   job, jobsRoot, capUsd = 3, catalogue, motion = REAL,
   pictures = pictureOrStandIn, describe = describeFilm, genPorts,
   proof = false, brandOf, performanceOf, draw = makeDesign, trial,
-  peopleDoor, metric, hashtags = false, memory = false }) {
+  peopleDoor, metric, hashtags = false, memory = false,
+  filesOf: filesGiven }) {
   const jobOf = typeof job === 'function' ? job : () => job;
+  // the client's own files (a 3D model, a Lottie, a Rive file, a clip),
+  // attached on the order form: the writer is told their ids, the
+  // steps that use them read them (pu-file-door, f-restyle)
+  const clientFiles = async (c, o) => (await filesGiven?.(c, o)) ?? {};
+  const catFor = async (c, o) => {
+    const more = filesText(await clientFiles(c, o));
+    return more ? `${catalogue ?? ''}${more}` : catalogue;
+  };
   const door = async (step, role, c, o, fn) => {
     writeCap(jobDir(jobsRoot, jobOf(o)), capUsd);
     writeBrief(jobsRoot, o, await plainBrief(c, o),
@@ -130,13 +140,13 @@ export function socialSeams({ agents, briefOf: plainBrief, base, platform,
   const vetted = async (c, o, w) => {
     let cur = w;
     for (let tries = 0; ; tries++) {
-      const why = await motionReasons(cur, motion);
+      const why = await motionReasons(cur, motion, await clientFiles(c, o));
       if (!why.length) return cur;
       if (tries === 2) throw new Error(`the ${cur.kind} for ${cur.day} `
         + `cannot be made as a video: ${why.join('; ')}`);
       cur = gateCopy(await door('social-repair', 'copywriter', c, o,
         async () => agents.repair(await briefOf(c, o), cur,
-          why.map((x) => `motion: ${x}`), catalogue)));
+          why.map((x) => `motion: ${x}`), await catFor(c, o))));
     }
   };
   const platePng = (c, o, id) => fs.readFileSync(path.join(dir(c, o),
@@ -149,9 +159,9 @@ export function socialSeams({ agents, briefOf: plainBrief, base, platform,
     './social-genfilm-ports.mjs')).genFilmPorts({ job: jobOf(o), jobsRoot,
     dir: d, via: 'loop', capUsd,
     brief: { ...await briefOf(c, o), order: o } });
-  const filmOf = (c, o, id, w, plate) => makeFilm({ w, id, mp: motion,
-    plate: plate ?? platePng(c, o, id), dir: dir(c, o),
-    gen: gen(c, o) });
+  const filmOf = async (c, o, id, w, plate) => makeFilm({ w, id,
+    mp: motion, plate: plate ?? platePng(c, o, id), dir: dir(c, o),
+    gen: gen(c, o), files: await clientFiles(c, o) });
   // a render the studio refuses (a contrast the page cannot show) goes
   // back to the writer with the refusal in words, twice at most, like a
   // motion refused before the render: the writer changes the colours
@@ -163,13 +173,15 @@ export function socialSeams({ agents, briefOf: plainBrief, base, platform,
       w = await vetted(c, o, gateCopy(await door('social-repair',
         'copywriter', c, o, async () => agents.repair(await briefOf(c, o),
           w, [`motion: the studio refused the render: ${film.error}`],
-          catalogue))));
+          await catFor(c, o)))));
       keep(c, o, id, w);
     }
   };
   const { fresh, samePicture } = mem.guards({ agents, door, briefOf,
     catalogue });
   return {
+    // the order form's door for a client's own file (pu-file-door)
+    attachFile: (c, o, file) => attachFile(base, c, o, file),
     async makeSet(c, o, n, at, firstDay, mix) {
       try {
         // the winners step: what the client's earlier posts earned
@@ -183,7 +195,8 @@ export function socialSeams({ agents, briefOf: plainBrief, base, platform,
         const days = plan ? plan.map((x) => x.day) : postingDays(at, n);
         const ws = await door('social-write', 'copywriter', c, o,
           async () => agents.write(await briefOf(c, o), days, platform,
-            catalogue, seedLines(win), plan?.map((x) => formWords(x.form))));
+            await catFor(c, o), seedLines(win),
+            plan?.map((x) => formWords(x.form))));
         const made = await inParallel(ws, PARALLEL, async (w0, i) => tagged(
           c, o, await designed(c, o, await vetted(c, o,
             await fresh(c, o, gateCopy(w0), `p${i + 1}`)))));
