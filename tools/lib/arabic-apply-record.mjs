@@ -28,6 +28,13 @@ export const wrap = (s, key = "") => {
   out.push(cur); return out;
 };
 
+/** The keys of a group held in English (org/client-arabic/held.json). */
+const heldKeys = (dir, g) => {
+  const f = path.join(dir, "held.json");
+  return fs.existsSync(f) ? Object.keys(JSON.parse(fs.readFileSync(f,
+    "utf8")).lines[g] ?? {}) : [];
+};
+
 /** Sets the changed lines of one group's record into its store. A group
  * held in code (social, ads-order, schedule-order) is set in its source,
  * and its group file is then regenerated (`writeGroup`). A line
@@ -53,6 +60,8 @@ export function applyRecord(g, dir = DIR, root = ROOT) {
       throw new Error(`line ${l.id} is not of group ${g}`);
     }
     const key = l.id.slice(prefix.length);
+    // a line held in English (4wa) is not in the store: nothing to set
+    if (heldKeys(dir, g).includes(key)) continue;
     if (!Object.hasOwn(store, key)) {
       throw new Error(`line ${l.id} has no key ${key} in the store`);
     }

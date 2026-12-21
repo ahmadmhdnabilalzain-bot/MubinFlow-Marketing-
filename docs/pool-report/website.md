@@ -23,7 +23,7 @@ token is counted as four characters unless a line says it was measured.
 - Bring Nano Banana 3 prompting knowledge to current best practice
 - W-PACK-30: social packages 16 and 30 a month across the packs
 
-Ingest journal: 338 ingests on 2026-12-20, 2026-12-21.
+Ingest journal: 340 ingests on 2026-12-20, 2026-12-21.
 
 ## What it includes
 

@@ -24,7 +24,7 @@ measured.
 - Bring Nano Banana 3 prompting knowledge to current best practice
 - W-PACK-30: social packages 16 and 30 a month across the packs
 
-Ingest journal: 58 ingests on 2026-12-20, 2026-12-21.
+Ingest journal: 61 ingests on 2026-12-20, 2026-12-21.
 
 ## What it includes
 
@@ -104,7 +104,7 @@ Left out of the pool on purpose:
 
 | part | characters | tokens (about) |
 | --- | --- | --- |
-| stable door prefix (cached) | 321029 | 80257 |
+| stable door prefix (cached) | 321028 | 80257 |
 | pack list after it | 462 | 116 |
 
 By size, 92.1 per cent of a call is the stable prefix, which a warm call reads

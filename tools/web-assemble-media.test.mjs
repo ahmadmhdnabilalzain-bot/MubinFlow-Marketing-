@@ -60,7 +60,16 @@ test('the media blocks all have an adapter and a one-line registry row',
       assert.ok(cat.has(id), id);
       assert.ok(ADAPTERS[id], `${id} has no adapter`);
     }
-    assert.match(summaryOf(), /explode-product: .*glbUrl:string/);
+    // a long prop list is in the block's section of enums.md (4vb)
+    const sum = summaryOf();
+    const line = sum.slice(sum.indexOf('explode-product:'));
+    const doc = fs.readFileSync('skills/web-blocks/enums.md', 'utf8');
+    const sec = doc.split('\n## ').find((x) => x.startsWith(
+      'explode-product\n')) ?? '';
+    assert.ok(/glbUrl:string/.test(line.split('\n')[0])
+      || (/props: <\d+ props in skills\/web-blocks\/enums\.md#explode-p/
+        .test(line) && /glbUrl:string/.test(sec)),
+    'glbUrl is written where the maker reads it');
     assert.ok(ADAPTERS['ar-viewer']);
   });
 

@@ -15,7 +15,7 @@ const blocks = placeable(cat);
 const read = (f) => fs.readFileSync(f, 'utf8');
 
 test('the enums file is what the generator writes, and current', () => {
-  assert.equal(read(ENUMS_FILE), enumsText([...cat.values()]));
+  assert.equal(read(ENUMS_FILE), enumsText(placeable(cat)));
 });
 
 test('every long enum slug and every moved prop is in its section', () => {
