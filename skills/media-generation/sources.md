@@ -267,3 +267,12 @@ Every source below was opened on the retrieval date.
 - retrieved: 2026-12-21
 - tier: X
 - supports: reported: HEX colours, transparent kit, edit wording
+
+## S17635
+- title: How to build layered AI websites with Nano Banana 3
+- publisher: MindStudio
+- url: https://www.mindstudio.ai/blog/nano-banana-3-layered-web-design
+- published: n.d.
+- retrieved: 2026-12-21
+- tier: X
+- supports: reported: set consistency across variants

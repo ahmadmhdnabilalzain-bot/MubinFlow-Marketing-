@@ -33,6 +33,26 @@ for files it stores; the agent never uploads a client's file itself
   chained test, and a distinctive mark (an ear notch) survived in 2 of
   15 takes [S17633] (reported): check likeness every time.
 
+### A set that keeps one product and one person
+
+For a carousel, a story run or an ad set in many sizes:
+
+- Make two masters first and have them accepted: a clean product shot
+  and a person (headshot plus full body). Every frame is made from
+  those two, never from the previous frame; at most two hops
+  [S17630] (official).
+- Label them in every frame: image 1 the product, image 2 the person,
+  with what not to copy; repeat the same keep clause word for word.
+- Fix the camera, lens and light words across the set and change one
+  thing a frame (scene, pose or crop) [S17630] (official).
+- One ratio per placement: recompose a finished post into a 9:16 story
+  by editing, keeping the product whole and space above and below for
+  app overlays [S17632] (reported); upscale last.
+- A walkthrough reports a face and a product held across many
+  variants [S17635] (reported); a test saw a character change by
+  round 3 [S17633] (reported). Lay the frames side by side and check.
+- Words on frames are laid by the renderer (4qg), the same type on all.
+
 ## Counting
 
 A reference set is a piece whose header states how many images it
