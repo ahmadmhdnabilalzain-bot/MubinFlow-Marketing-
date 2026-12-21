@@ -15,7 +15,7 @@ const input = (source: string, mode: "final" | "draft") => ({
   files: [], mode, times: [], opts: { files: {} as never,
     clock: {} as never },
   limits: { maxSeconds: MARKETING_RENDER_LIMITS.maxSeconds,
-    maxFrames: MARKETING_RENDER_LIMITS.maxFrames, jobMs: 60_000,
+    maxFrames: 36_000, jobMs: 60_000,
     maxFileBytes: 1e9 } });
 
 describe("the delivery route and the finished gate", () => {
