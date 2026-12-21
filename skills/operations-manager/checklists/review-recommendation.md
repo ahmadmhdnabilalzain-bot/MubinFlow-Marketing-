@@ -21,7 +21,7 @@ package and accepts. You do not rewrite another discipline's content.
        does now; `after-connection` names the connection;
        `not-yet` is said plainly. Check each against the product's
        services, not against what the actions' makers expect.
-3. [!] Each tier is a plan: by platform, the pieces a week with a
+3. [!] Each tier is a plan: by platform, the pieces a month with a
        reason, inside the product's sizing as its ceiling and inside
        what an account keeps. A tier that states the ceiling as its
        plan is returned.
@@ -40,7 +40,7 @@ package and accepts. You do not rewrite another discipline's content.
        repeat what an assessment says as if newly found.
 9. [!] No result is guaranteed; no claim of compliance.
 10. [!] For a social-media client: two packages, 16 pieces at AED 5,000
-       and 24 at AED 8,000 per period, no VAT charged (package 1 listed as piece
+       and 30 at AED 8,000 per period, no VAT charged (package 1 listed as piece
        ids of package 2); the prices are fixed, not worked out per
        client, and the signed `cost-model` shows the margin (a plan
        whose cost passes half its price is flagged to the MD).

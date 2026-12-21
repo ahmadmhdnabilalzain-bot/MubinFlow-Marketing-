@@ -59,12 +59,14 @@ A wrong-looking request that is clear still wins; say the risk once.
 The packages are not offered at intake. For a social-media client the
 two packages are shown in the quote, after the study (the account
 manager's recommendation). If the client asks at intake, name them in
-plain words: package 1, 4 pieces a week (a static post, a carousel
-and two reels), AED 5,000; package 2, 7 pieces a week (two static
-posts, two carousels and three reels), AED 8,000; both billed monthly
-and paid in full in advance, no VAT is charged. Every piece is also
-shared as a story. The ads management service is a separate service
-with its own form; its price is quoted, never given at intake.
+plain words: package 1, 16 pieces a month (4 static posts, 4
+carousels, 4 motion reels and 4 cinematic reels), AED 5,000; package
+2, 30 pieces a month (6 static posts, 8 carousels and 16 videos, 8
+motion and 8 cinematic unless he picks otherwise), AED 8,000; both
+billed monthly and paid in full in advance, no VAT is charged. Every
+piece is also shared as a story. The ads management service is a
+separate service with its own form; its price is quoted, never given
+at intake.
 Then say the quote follows the study. Do not send a menu of formats or
 a price table beyond those two lines, and do not recommend one before
 the study. Say in one line what the client gets: "Each piece is made

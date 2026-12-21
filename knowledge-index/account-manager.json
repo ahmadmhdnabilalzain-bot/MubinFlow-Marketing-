@@ -274,9 +274,9 @@
   ]},
   {"file":
    "recommendation-checks.md",
-   "hash":"48dbe2ccdc",
+   "hash":"a11761290b",
    "tags":[
-   "client","prices","tier","action","lines","names","claim","piece"
+   "client","prices","tier","action","lines","names","claim","month"
   ],"sections":[
    [1,1,"Checklist: agency-recommendation before it goes to the …"]
   ]},
@@ -1584,7 +1584,7 @@
   ]},
   {"file":
    "recommend-after-assessment.md",
-   "hash":"5e9b06f795",
+   "hash":"3287df1317",
    "tags":[
    "client","tiers","assessments","never","price","line","month","done"
   ],"sections":[
@@ -1732,7 +1732,7 @@
   ]},
   {"file":
    "agency-recommendation.md",
-   "hash":"ddbcd53c70",
+   "hash":"569aeb73d5",
    "tags":[
    "client","line","tier","period","choice","name","reads","saying"
   ],"sections":[

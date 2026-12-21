@@ -24512,6 +24512,22 @@
    ]
   },
   {
+   "id": "packages/engine/src/marketing/pacing-watch.ts",
+   "rules": 2,
+   "kinds": "all",
+   "words": [
+    "* not behind or the period has already ended (a step must ",
+    "come before ⏎ * read is left out, never zero. The period ",
+    "is the cycle's first month. */"
+   ],
+   "check": "review",
+   "reasonKey": "guidance",
+   "reason": [
+    "guidance to an agent: the door hands it over (tested), and ",
+    "whether the work obeys it is judged by the reviewers"
+   ]
+  },
+  {
    "id": "packages/engine/src/marketing/pay-gate.ts",
    "rules": 3,
    "kinds": "all",
@@ -24524,6 +24540,53 @@
    "evidence": [
     "packages/engine/tests/marketing/gates-website-order.test.ts",
     "packages/engine/tests/marketing/pay-order.test.ts"
+   ]
+  },
+  {
+   "id": "packages/engine/src/marketing/period-compare.ts",
+   "rules": 2,
+   "kinds": "all",
+   "words": [
+    "// is never shown in a colour that hides it, and no ",
+    "comparison is drawn ⏎ * words and the arrow carry it too, ",
+    "so colour is never the only sign. */"
+   ],
+   "check": "review",
+   "reasonKey": "guidance",
+   "reason": [
+    "guidance to an agent: the door hands it over (tested), and ",
+    "whether the work obeys it is judged by the reviewers"
+   ]
+  },
+  {
+   "id": "packages/engine/src/marketing/period-report.ts",
+   "rules": 1,
+   "kinds": "all",
+   "words": [
+    "// taken). Where there is none, it says the cause is not ",
+    "known; it never"
+   ],
+   "check": "review",
+   "reasonKey": "guidance",
+   "reason": [
+    "guidance to an agent: the door hands it over (tested), and ",
+    "whether the work obeys it is judged by the reviewers"
+   ]
+  },
+  {
+   "id": "packages/engine/src/marketing/period-season.ts",
+   "rules": 2,
+   "kinds": "all",
+   "words": [
+    "// only when the dates really touch it (Ramadan only on ",
+    "days surely in ⏎ // it); a report never names one that ",
+    "does not apply. Summer is taken as"
+   ],
+   "check": "review",
+   "reasonKey": "guidance",
+   "reason": [
+    "guidance to an agent: the door hands it over (tested), and ",
+    "whether the work obeys it is judged by the reviewers"
    ]
   },
   {
@@ -39597,6 +39660,19 @@
    ]
   },
   {
+   "id": "packages/worker-service/src/client-memory.ts",
+   "rules": 1,
+   "kinds": "all",
+   "words": [
+    "// tools/lib (never copied) applied to it at the four ",
+    "moments of an"
+   ],
+   "check": "code",
+   "evidence": [
+    "packages/worker-service/tests/client-memory.test.ts"
+   ]
+  },
+  {
    "id": "packages/worker-service/src/client-messages.ts",
    "rules": 1,
    "kinds": "all",
@@ -40065,7 +40141,7 @@
    "check": "code",
    "evidence": [
     "packages/worker-service/tests/ads-kit.ts",
-    "packages/worker-service/tests/figures-proof.test.ts"
+    "packages/worker-service/tests/client-memory.test.ts"
    ]
   },
   {
@@ -40291,8 +40367,8 @@
    ],
    "check": "code",
    "evidence": [
-    "packages/worker-service/tests/combo-order.test.ts",
-    "packages/worker-service/tests/figures-joined.test.ts"
+    "packages/worker-service/tests/client-memory.test.ts",
+    "packages/worker-service/tests/combo-order.test.ts"
    ]
   },
   {
@@ -41504,7 +41580,7 @@
    "words": [
     "> held data, never quoted to a client; the amount is set ",
     "later by the ⏎ The calendar was planned once, for the ",
-    "24-piece month. You do not"
+    "30-piece month. You do not"
    ],
    "check": "review",
    "reasonKey": "guidance",
@@ -55375,11 +55451,12 @@
   },
   {
    "id": "skills/costing-analyst/frameworks/average-agent-work.md",
-   "rules": 1,
+   "rules": 2,
    "kinds": "all",
    "words": [
     "([two-part costing](two-part-costing.md)). Copy the ",
-    "figures; never"
+    "figures; never ⏎ effort of two plans; they do not replace ",
+    "the counted figures above."
    ],
    "check": "review",
    "reasonKey": "guidance",
@@ -94390,8 +94467,8 @@
    "rules": 5,
    "kinds": "social-content",
    "words": [
-    "connection: a platform that refuses one (a WhatsApp ",
-    "Channel, a ⏎ never seen the zip can post from it."
+    "cannot go through a connection: a platform that refuses ",
+    "one (a WhatsApp ⏎ never seen the zip can post from it."
    ],
    "check": "review",
    "reasonKey": "guidance",
