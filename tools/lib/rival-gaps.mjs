@@ -36,6 +36,9 @@ export const EXCEPTIONS_4UE = ['owner-exception'];
 /** The owner's rule (4wb): we sell no self-serve generators or
  * editors; the work is a designed service with set change rounds. */
 export const EXCEPTIONS_4WB = ['self-serve'];
+/** The owner's rule (4wd): no edit-any-time app feature, and no
+ * studio brief or meetings; the brief is the order chat. */
+export const EXCEPTIONS_4WD = ['app-edits', 'studio-meetings'];
 export const IDS_4UE = ['website.wix.cap43', 'website.lovable.cap23',
   'website.wix.cap46', 'website.figma.cap31'];
 const SKIPPED = new RegExp('game assets?|weapons|sprites|courses?|\\blabs?\\b'
@@ -132,10 +135,11 @@ export function rowProblems(row, known) {
   }
   const kinds = { '4so': EXCEPTIONS, '4ti': EXCEPTIONS_4TI,
     '4tj': EXCEPTIONS_4TJ, '4tk': EXCEPTIONS_4TK,
-    '4ue': EXCEPTIONS_4UE, '4wb': EXCEPTIONS_4WB }[x?.ledger];
+    '4ue': EXCEPTIONS_4UE, '4wb': EXCEPTIONS_4WB,
+    '4wd': EXCEPTIONS_4WD }[x?.ledger];
   if (x !== undefined && (!kinds || !kinds.includes(x.kind)
     || !str(x.why))) {
-    p.push(`${at}: an exception names 4so, 4ti, 4tj, 4tk, 4ue or 4wb,`
+    p.push(`${at}: an exception names 4so, 4ti, 4tj, 4tk, 4ue, 4wb or 4wd,`
       + ' a kind and why');
   }
   if (x?.ledger === '4ue' && !IDS_4UE.includes(row.id)) {

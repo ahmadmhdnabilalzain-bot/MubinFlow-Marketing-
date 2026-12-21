@@ -145,7 +145,7 @@ test('planted 4ti: an open app row fails; the exception passes', () => {
   const bad = clone(d);
   const b = bad.rows.find((r) => r.id === row.id);
   b.exception.kind = 'ugc-shoots';
-  assert.match(fileProblems('website', bad).join('\n'), /4tk, 4ue or 4wb/);
+  assert.match(fileProblems('website', bad).join('\n'), /4tk, 4ue, 4wb or 4wd/);
 });
 
 test('4tj: no template row is open or building', () => {
@@ -169,7 +169,7 @@ test('planted 4tj: an open template row, or a wrong ledger, fails', () => {
   x.exception = { ledger: '4so', kind: 'ugc-shoots', why: 'x' };
   assert.match(fileProblems('website', a).join('\n'), /4tj exc/);
   x.exception = { ledger: '4tj', kind: 'outside-uae', why: 'x' };
-  assert.match(fileProblems('website', a).join('\n'), /4tk, 4ue or 4wb/);
+  assert.match(fileProblems('website', a).join('\n'), /4tk, 4ue, 4wb or 4wd/);
   assert.equal(isTemplateRow({ capability: 'ready-made sector sites' }),
     true);
   assert.equal(isTemplateRow({ capability: 'scene editor' }), false);
@@ -248,5 +248,23 @@ test('4wb: a self-serve exception passes, another kind is refused', () => {
   assert.equal(row.exception.kind, 'self-serve');
   assert.deepEqual(fileProblems('logo', d), []);
   row.exception.kind = 'templates';
-  assert.match(fileProblems('logo', d).join('\n'), /4tk, 4ue or 4wb/);
+  assert.match(fileProblems('logo', d).join('\n'), /4tk, 4ue, 4wb or 4wd/);
+});
+
+test('4wd: app-edits and studio-meetings pass, others are refused', () => {
+  const d = clone(readGaps('logo'));
+  const kinds = { 'logo.blinq.me.after-sale': 'app-edits',
+    'logo.hihello.com.after-sale': 'app-edits',
+    'logo.skyne.com.experience': 'studio-meetings',
+    'logo.aimstyle.com.after-sale': 'studio-meetings' };
+  for (const [id, kind] of Object.entries(kinds)) {
+    const r = d.rows.find((x) => x.id === id);
+    assert.equal(r.exception.ledger, '4wd', id);
+    assert.equal(r.exception.kind, kind, id);
+  }
+  assert.deepEqual(fileProblems('logo', d), []);
+  d.rows.find((x) => x.id === 'logo.blinq.me.after-sale')
+    .exception.kind = 'self-serve';
+  assert.match(fileProblems('logo', d).join('\n'),
+    /4tk, 4ue, 4wb or 4wd/);
 });
