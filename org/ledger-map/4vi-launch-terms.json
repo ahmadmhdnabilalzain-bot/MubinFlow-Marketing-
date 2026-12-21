@@ -173,5 +173,23 @@
       "tools/ledger-map.test.mjs"
     ],
     "why": "4K export off for clients; the code switch is briefed"
+  },
+  {
+    "id": "4wa",
+    "class": "rule",
+    "grade": "enforced",
+    "evidence": [
+      "tools/arabic-bypass.test.mjs"
+    ],
+    "why": "the gate stays; no unchecked Arabic is shown, English is"
+  },
+  {
+    "id": "4wb",
+    "class": "rule",
+    "grade": "partial",
+    "evidence": [
+      "tools/ledger-map.test.mjs"
+    ],
+    "why": "the self-serve exception kind is briefed"
   }
 ]

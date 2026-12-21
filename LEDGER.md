@@ -3862,3 +3862,16 @@ The owner's words are in
   now; video exports top out at 1920 wide. The 4K export built
   overnight (cap-bake-exports) stays in code, switched off for clients
   until the owner turns it on.
+- **4wa** (2026-12-21) Owner: "Dont spend more time on arabic. We will
+  launch with the current existing level we reached and do upgrade on
+  weekly basis. So it should hold the launch." Read by the lead as:
+  Arabic does not hold the launch. Rule: no more gate runs before the
+  launch beyond the batch already paid for; groups that passed are
+  gated, every other group shows English (the gate is unchanged, so no
+  unchecked Arabic reaches a client). Arabic upgrades run weekly.
+- **4wb** (2026-12-21) Owner: "The same applies for 4k. So its not a
+  launch blocker and it stays for later." and "We dont do self service
+  generators so exclude". Rule: 4K (4vz) does not block the launch.
+  Self-serve logo generators (pick styles, see many logos, edit in a
+  browser editor, unlimited changes) are not a service we sell: those
+  rival rows are an exception, not a gap.
