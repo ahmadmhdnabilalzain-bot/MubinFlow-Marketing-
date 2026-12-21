@@ -30,36 +30,20 @@ const INNER = '<h2 id="a">Thursday roast</h2><p class="b">Ships Saturday</p>';
 const said = async (m, ctx) => (await assemble(page([m]), ctx)).faults
   ?.join(' | ');
 
-test('both blocks have an adapter and are no longer unplaceable', () => {
-  for (const id of ['loader-intro', 'keys-scroll']) {
-    assert.ok(ADAPTERS[id], `${id} has no adapter`);
-    assert.equal(UNPLACEABLE[id], undefined, `${id} still unplaceable`);
-    assert.match(summaryOf(), new RegExp(`- ${id}:`));
-  }
+test('keys-scroll has an adapter; the loader is held back (no '
+  + 'preloader on a built site)', () => {
+  assert.ok(ADAPTERS['keys-scroll'], 'keys-scroll has no adapter');
+  assert.equal(UNPLACEABLE['keys-scroll'], undefined);
+  assert.match(summaryOf(), /- keys-scroll:/);
+  // the owner's rule of 21 December: no preloader or loading screen
+  assert.match(UNPLACEABLE['loader-intro'], /no preloader/);
+  assert.doesNotMatch(summaryOf(), /- loader-intro:/);
 });
 
-test('an order with a picture places the loader; its manifest is the '
-  + 'order\'s own file with its real size', async () => {
-  const dir = tmp();
-  const r = await assemble(page([mount('loader-intro', { lang: 'en' },
-    '<p>Roasted every Thursday</p>')]), { dir, files: [PIC] });
-  assert.equal(r.ok, true, String(r.faults));
-  const script = fs.readFileSync(path.join(dir, 'mf-runtime.js'), 'utf8');
-  assert.match(script, /mf-loader/);
-  assert.match(r.html, new RegExp(`${PIC}[^>]*40000|40000[^>]*${PIC}`));
-  assert.deepEqual(manifestOf([PIC, 'a.txt'], dir),
-    [{ url: PIC, bytes: 40000 }]);
-});
-
-test('an order with no file to count is refused in words', async () => {
-  const f = await said(mount('loader-intro', {}, '<p>Words</p>'),
-    { dir: tmp(false), files: [] });
-  assert.match(f, /no picture, model or film file/);
-});
-
-test('a loader with no words in its mount is refused', async () => {
-  assert.match(await said(mount('loader-intro', {}, ''),
-    { dir: tmp(), files: [PIC] }), /fallback content/);
+test('an order that places the loader is refused in words', async () => {
+  const f = await said(mount('loader-intro', { lang: 'en' },
+    '<p>Roasted every Thursday</p>'), { dir: tmp(), files: [PIC] });
+  assert.match(f, /loader-intro: it cannot be placed.*no preloader/);
 });
 
 test('keys-scroll is placed with tracks that hit the mount\'s elements',

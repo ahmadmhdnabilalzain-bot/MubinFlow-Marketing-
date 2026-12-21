@@ -30,8 +30,7 @@ describe("nothing kept", () => {
       /\bappendFile/, /localStorage|sessionStorage|indexedDB/,
       /\bconsole\./, /\bfs\b.*from|from "node:fs"/, /\blet \w+\s*=\s*\[/];
     for (const f of readdirSync(SRC)) {
-      const t = readFileSync(new URL(f, SRC), "utf8")
-        .replace(/FORM_SCRIPT[\s\S]*?\)\(document/, "");
+      const t = readFileSync(new URL(f, SRC), "utf8");
       for (const b of banned) {
         expect(`${f}: ${b.test(t)}`).toBe(`${f}: false`);
       }

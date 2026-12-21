@@ -12,14 +12,15 @@ const RT = path.join(ROOT, 'packages/site-runtime');
 const DIR = path.join(ROOT, 'tools/lib/web-runtime');
 
 /** The entry: only the adapters of `ids`, and the shapes as data. */
-export function runtimeSource(ids, shapes = {}) {
+export function runtimeSource(ids, shapes = {}, words = {}) {
   const used = [...new Set(ids.map((i) => ADAPTERS[i]))]
     .filter(Boolean).sort((a, b) => a.join().localeCompare(b.join()));
   const imp = used.map(([f, n]) => `import { ${n} } from "${DIR}/${f}";`);
   const map = ids.filter((i) => ADAPTERS[i]).sort()
     .map((i) => `  "${i}": ${ADAPTERS[i][1]},`);
   return [`import { boot } from "${DIR}/core.ts";`, ...imp,
-    `boot({\n${map.join('\n')}\n}, ${JSON.stringify(shapes)});`, ''].join('\n');
+    `boot({\n${map.join('\n')}\n}, ${JSON.stringify(shapes)},\n`
+    + `  ${JSON.stringify(words)});`, ''].join('\n');
 }
 
 const stubs = { name: 'stubs', setup(b) {

@@ -13,7 +13,7 @@ description: >-
 Generated from the `WEB_BLOCKS` of each package by `npm run gen`. Do
 not edit by hand. The same list, as data, is `org/web-blocks.json`.
 
-91 blocks in 16 families.
+92 blocks in 17 families.
 
 ## How a block is placed
 
@@ -38,6 +38,7 @@ says.
 - [background](background.md): `bg-liquid`, `bg-retro`, `electric`
 - [camera](camera.md): `webcam-grid`
 - [embed](embed.md): `embed-target`
+- [form](form.md): `site-form`
 - [interact](interact.md): `audio-bed`, `cursor-piece`, `glow-surfaces`,
   `lanyard`, `live-cursors`, `loader-intro`, `micro-tactile`, `paper-fx`,
   `scene-events`

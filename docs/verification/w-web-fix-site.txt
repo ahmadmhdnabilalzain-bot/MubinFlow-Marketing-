@@ -1,0 +1,97 @@
+W-WEB-FIX-SITE: verification
+============================================================
+
+What was run, on 21 December 2026, with no model call and no spend.
+
+1. The six builds of lab/cap/web-orders (fx, hero, ktx2, media, stage,
+   ui) were rebuilt in place with the build's own steps and no model:
+     node --import tsx tools/web-rebuild-lab.mjs
+   Each page the seat drafted is recovered from its built page (the
+   recorded plans hold no draft), then the assembler, the form binding,
+   the technical layer and the new site hardening run on it. A second
+   run changes nothing (tools/web-rebuild.test.mjs).
+2. The site QA gate (tools/lib/site-qa.mjs, with its file checks in
+   tools/lib/site-qa-files.mjs) read every built page at 390 and
+   1440 px. The gate is the new one: 44 px targets 8 px apart,
+   contrast, no loading screen, a pause control, pictures, fonts,
+   icons and headers.
+3. Lighthouse 12 (installed outside the repository) read each site
+   three times, mobile profile, headless Chromium with a software
+   GL. The folder is served with its own _headers file applied. The
+   median of three is filed. The software GL makes timing figures on
+   pages that draw WebGL noisy: the largest-paint time of one page
+   moves between about one and five seconds from run to run on the
+   same files, so each run is listed.
+
+Site QA gate, faults per site (both widths counted)
+------------------------------------------------------------
+site    old gate (24 px) before  new gate: before -> after
+fx      0                        10 -> 0
+hero    4                        6 -> 0
+ktx2    0                        12 -> 0
+media   4                        10 -> 0
+stage   0                        12 -> 0
+ui      0                        2 -> 0
+
+Faults the new gate found in the committed builds, by kind:
+  fx     motion 2, picture 8
+  hero   control covered 4, motion 2
+  ktx2   control too small 6, motion 2, picture 4
+  media  control too small 6, motion 2, picture 2
+  stage  motion 2, picture 4, targets too close 6
+  ui     motion 2
+
+Lighthouse, median of three runs (before -> after)
+------------------------------------------------------------
+site   perf      a11y      best-practices seo            console err  CLS       
+fx     99 -> 88  100 -> 100 93 -> 100      100 -> 100     2 -> 0       0 -> 0    
+hero   70 -> 50  100 -> 100 93 -> 100      100 -> 100     2 -> 0       0 -> 0    
+ktx2   75 -> 56  100 -> 100 93 -> 100      100 -> 100     2 -> 0       0 -> 0    
+media  83 -> 77  99 -> 99  93 -> 100      100 -> 100     2 -> 0       0 -> 0    
+stage  70 -> 49  100 -> 100 93 -> 100      100 -> 100     2 -> 0       0 -> 0    
+ui     86 -> 70  100 -> 100 93 -> 100      100 -> 100     2 -> 0       0 -> 0    
+
+site   FCP ms           LCP ms (median; runs)      TBT ms              
+fx     800 -> 770       1846 -> 2041  [1846, 1746, 1857] -> [1984, 2309, 2041] 105 -> 405          
+hero   614 -> 902       641 -> 5234  [641, 4530, 609] -> [5234, 5217, 5547] 13871 -> 6425       
+ktx2   620 -> 762       1202 -> 5278  [1202, 5138, 1201] -> [5335, 5278, 5266] 1128 -> 1210        
+media  630 -> 761       4585 -> 4968  [4585, 4621, 4537] -> [4915, 4968, 5934] 114 -> 117          
+stage  612 -> 776       1575 -> 5694  [1615, 1566, 1575] -> [5732, 5694, 1353] 165986 -> 164951    
+ui     793 -> 905       1599 -> 2520  [1624, 1599, 1594] -> [2520, 2719, 2496] 553 -> 1776         
+
+The pause control and the 44 px targets are read by the gate, not by
+Lighthouse; its accessibility scores did not move (100, media 99).
+Best-practices rose from 93 to 100 on every site: the favicon request
+that answered 404 and the touch icon the page policy blocked are gone.
+
+What each site carries now
+------------------------------------------------------------
+fx     runtime 27592 gzip bytes (the page may carry 450000); 6 WOFF2 fonts;
+       40 <picture> elements, 24 AVIF and WebP files
+hero   runtime 182565 gzip bytes (the page may carry 450000); 6 WOFF2 fonts;
+       0 <picture> elements, 0 AVIF and WebP files
+ktx2   runtime 196311 gzip bytes (the page may carry 450000); 6 WOFF2 fonts;
+       4 <picture> elements, 6 AVIF and WebP files
+media  runtime 173139 gzip bytes (the page may carry 450000); 6 WOFF2 fonts;
+       8 <picture> elements, 12 AVIF and WebP files
+stage  runtime 226913 gzip bytes (the page may carry 450000); 6 WOFF2 fonts;
+       20 <picture> elements, 6 AVIF and WebP files
+ui     runtime 61317 gzip bytes (the page may carry 450000); 6 WOFF2 fonts;
+       0 <picture> elements, 0 AVIF and WebP files
+
+Every site folder also holds: _headers and .htaccess (HSTS, nosniff,
+Referrer-Policy, Permissions-Policy, X-Frame-Options DENY, the enforced
+page policy with frame-ancestors 'none'; hashed fonts and pictures
+cached a year as immutable, HTML five minutes); favicon.ico, icon-192,
+icon-512, a maskable icon, the apple-touch-icon and site.webmanifest;
+Inter and IBM Plex Sans Arabic (SIL OFL licence beside them), three
+weights; the one script is still the hashed runtime.
+
+Tests added (each fails on the code before the fix)
+------------------------------------------------------------
+  tools/web-fix-site-form.test.mjs   item 1: form, one script, runtime
+  tools/web-fix-site.test.mjs        items 2 to 10
+  tools/web-rebuild.test.mjs         the rebuild is repeatable
+  tools/site-qa.test.mjs             the 44 px floor and the 8 px gap
+  tools/web-b-adapters.test.mjs      no loader block on a page
+
