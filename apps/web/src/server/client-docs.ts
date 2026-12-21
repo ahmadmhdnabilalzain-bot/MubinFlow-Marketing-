@@ -45,9 +45,10 @@ function fileOf(client: string): string | null {
 /** The three documents, or null when the order has none to speak of. */
 export async function siteDocsOf(seat: Seat, client: string):
 Promise<SiteDocs | null> {
-  const k = await seatFor(seat, client, ["client-owner", "client-member"]);
-  const file = k.ok ? fileOf(client) : null;
+  const file = fileOf(client);
   if (!file) return null;
+  const k = await seatFor(seat, client, ["client-owner", "client-member"]);
+  if (!k.ok) return null;
   const v = (await load()).siteDocsView(file);
   const some = v.facts.length > 0
     || v.docs.some((d) => d.state === "waiting");
