@@ -636,3 +636,14 @@
 - retrieved: 2026-12-14
 - tier: P
 - supports: masking between clashing instruments and how to reduce it
+
+## S17818
+- title: cinetic
+- publisher: Leonxlnx (GitHub, MIT licence)
+- url: https://github.com/Leonxlnx/cinetic
+- published: n.d.
+- retrieved: 2026-12-21
+- tier: X
+- supports: the ideas of a pace review of a rough cut, a review of a
+  delivered file, and the timing trials of the pace note; idea source
+  only, no code or wording copied
