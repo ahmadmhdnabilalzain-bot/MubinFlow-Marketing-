@@ -51,3 +51,25 @@ Branch: claude/w-reach-pool, from origin/claude/magical-wright-yhgtbn
 (after R1, R2 and R3 merged). Push there only; no pull request. Time
 limit 120 minutes. Report: segments changed with sizes in tokens,
 shas, audit result, cache numbers, spend.
+
+## Lead addendum (00:55Z, after R2's report)
+
+- The website segment lists only placeable blocks. It comes from the
+  same source as `summaryOf()` in tools/lib/web-assemble.mjs: id, what,
+  props with defaults. Generate it in `npm run gen`, so a block that
+  gains an adapter later (units R2B-*) appears through the lane with no
+  hand edit.
+- Leave shader-aurora out. Owner ban 4se (docs/standards/ui-bans-2.md
+  line 103, "aurora backgrounds as filler") forbids it. Add a test
+  that fails if any banned block id reaches a pool segment.
+  particle-form is allowed only with a shape prop, so the particles
+  form the brand's mark or the content, never a field (ban at line
+  112). Put that rule in the segment beside the block.
+- Put the placing rule in the segment: "place a block as a div with
+  data-mf-block and data-mf-props, its fallback inside, files only
+  from the order's list".
+- In scope now: tools/lib/website-build-maker.mjs `deps.blocks` is
+  fed from the pool segment, not from `summaryOf()` directly, so the
+  maker, the reviewer and the judge read one list (4vc).
+- Council seats now carry the door text in their system prompt
+  (FIX-COUNCIL-PAGES). Your sha proof covers that path too.
