@@ -8,6 +8,7 @@ import { loadApprovals, matterOf } from './approvals.mjs';
 import { startProblems } from './step-loop.mjs';
 import { seatAsk } from './approval-seats.mjs';
 import { refuse } from './make-util.mjs';
+import { orderLook } from './order-look.mjs';
 
 const root = new URL('../../', import.meta.url).pathname;
 
@@ -52,7 +53,8 @@ export async function approveCommand(file, subject, opts, deps) {
   const bad = problems(order, subject, opts, matrix, deps);
   if (bad.length > 0) return refuse(bad);
   const ask = deps.ask ?? seatAsk({ root, order: file,
-    docOf: () => docText(order, subject, opts) });
+    docOf: () => docText(order, subject, opts),
+    look: (artifact) => orderLook(order, artifact) });
   const r = await decideOnOrder(order, subject, { root, matrix, ask,
     stopOnReturn: true, prior: priorOf(order, subject),
     now: () => new Date().toISOString() });

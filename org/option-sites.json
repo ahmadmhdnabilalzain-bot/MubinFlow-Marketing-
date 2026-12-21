@@ -63,9 +63,13 @@
    "keeps": "keepShown",
    "shows": "static, 3d or animated, and the choice"
   },
-    { "dir": "tools/lib", "file": "pick-lock.mjs",
-      "export": "takeLockedPick", "keeps": "keepShown",
-      "shows": "the client's pick, put on the order at its lock (4rn)" }
+  {
+   "dir": "tools/lib",
+   "file": "pick-lock.mjs",
+   "export": "takeLockedPick",
+   "keeps": "keepShown",
+   "shows": "the client's pick, put on the order at its lock (4rn)"
+  }
  ],
  "exempt": [
   {
@@ -365,9 +369,35 @@
    "export": "VARIANTS",
    "why": "the colour variants of a drawn mark; not options shown"
   },
-    { "dir": "tools/lib", "file": "pick-lock.mjs", "export": "lockedPick",
-      "why": "makes the order's pick from a locked record; shows nothing" },
-    { "dir": "tools/lib", "file": "pick-lock.mjs", "export": "storePicks",
-      "why": "reads the filed pick record; shows nothing" }
+  {
+   "dir": "tools/lib",
+   "file": "pick-lock.mjs",
+   "export": "lockedPick",
+   "why": "makes the order's pick from a locked record; shows nothing"
+  },
+  {
+   "dir": "tools/lib",
+   "file": "pick-lock.mjs",
+   "export": "storePicks",
+   "why": "reads the filed pick record; shows nothing"
+  },
+  {
+   "dir": "apps/web/src/server",
+   "file": "ads-figures.ts",
+   "export": "adsShownFor",
+   "why": "a yes or no: whether the ads service shows; offers no choice"
+  },
+  {
+   "dir": "apps/web/src/server",
+   "file": "ads-figures-node.ts",
+   "export": "adsShownOf",
+   "why": "a yes or no: whether the ads service shows; offers no choice"
+  },
+  {
+   "dir": "tools/lib",
+   "file": "recipe-check.mjs",
+   "export": "optionsOf",
+   "why": "reads option names from a recipe call; no client choice"
+  }
  ]
 }

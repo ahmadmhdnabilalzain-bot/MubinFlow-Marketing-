@@ -1,0 +1,32 @@
+capc-text-gl: text through a shader: warp, ASCII, particle assemble
+(closes TX15)
+Run: 21 December 2026, headless Chromium (software GL), real module
+through mountTextGl, real detectEnv. No model step, no fal call:
+spend USD 0.00 (no spend lines to file).
+
+Code: packages/site-runtime/src/fx/text-gl/{index,rasterise,warp,ascii,
+assemble}.ts. One export line added to packages/site-runtime/src/index.ts.
+Reuse checked first: site-runtime, shader-library, text-presets and
+vector-kit hold no text-to-texture, ASCII or text-particle code. Reused:
+frameLoop, makeBudget, damp, pixelRatioCap, rng, Env.
+Tests: src/fx/text-gl/text-gl.test.ts (15, node) and
+text-gl.browser.test.ts (8, Chromium). Before the change the files import
+modules that do not exist (all fail); after: 23 pass.
+Proof script: scripts/proof-capc-text-gl.ts. Page:
+lab/cap-map/web-c/text-gl/index.html. Frames and numbers.json:
+lab/cap-map/web-c/text-gl/proof/ (1440, 375 and reduced motion).
+
+Scenario: English headline warped by the pointer, English headline
+assembled from points, Arabic line as ASCII (UAE property wording).
+Results:
+- 1440 wide: mounted={'warp': True, 'assemble': True, 'ascii': True} errors=[] dom text kept=['Dubai Marina Residences', 'Palm Jumeirah Villas', 'فلل نخلة جميرا'] ink warp rest/bent=136490/140470 assembled ink=54331 slow={'warp': False, 'assemble': False, 'ascii': False}
+- 375 wide: mounted={'warp': True, 'assemble': True, 'ascii': True} errors=[] dom text kept=['Dubai Marina Residences', 'Palm Jumeirah Villas', 'فلل نخلة جميرا'] ink warp rest/bent=13040/14345 assembled ink=10602 slow={'warp': False, 'assemble': False, 'ascii': False}
+- 1440 wide reduced motion: mounted={'warp': False, 'assemble': False, 'ascii': False} errors=[] dom text kept=['Dubai Marina Residences', 'Palm Jumeirah Villas', 'فلل نخلة جميرا']
+
+Checks: tsc --noEmit clean; node tools/check-lines.mjs ok; node
+tools/pool.mjs ingest-check ok; site-runtime full run 641 pass, 1 fail:
+tests/post-chain.test.ts (web-b post, TypeError in addGrade) fails
+identically on the base, named not fixed.
+Notes: all three modes are gated on WebGL and motion (ASCII and particles
+draw in 2D but follow the same ladder). Pointer proof uses a mouse at both
+widths; touch was not exercised.

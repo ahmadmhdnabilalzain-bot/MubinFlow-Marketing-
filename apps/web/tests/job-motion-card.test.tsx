@@ -8,8 +8,9 @@ import en from "../src/messages/en.json";
 let lang: "en" | "ar" = "en";
 vi.mock("next-intl/server", () => ({
   getTranslations: async (ns: string) => {
-    const m = ns.split(".").reduce((o, k) => (o as Record<string,
-      unknown>)[k], lang === "en" ? en : ar) as Record<string, string>;
+    const root: unknown = lang === "en" ? en : ar;
+    const m = ns.split(".").reduce<unknown>((o, k) => (o as Record<string,
+      unknown>)[k], root) as Record<string, string>;
     const t = (k: string) => m[k]!;
     t.has = (k: string) => k in m;
     return t;

@@ -157,6 +157,13 @@
    "files": [
     "packages/runner/src/floor-seats.ts"
    ]
+  },
+  {
+   "why": "typed fal operations: the loop's render port (a test guards)",
+   "files": [
+    "packages/media-gen/src/dialogue-shot.ts",
+    "packages/media-gen/src/dub-relip.ts"
+   ]
   }
  ],
  "notGeneration": [
@@ -170,8 +177,10 @@
   },
   {
    "why": "a profile study: reads a public page, writes a report",
-   "files": ["tools/social-study-read.mjs",
-    "tools/lib/study-claude.mjs"]
+   "files": [
+    "tools/social-study-read.mjs",
+    "tools/lib/study-claude.mjs"
+   ]
   },
   {
    "why": "a judge or beat check: it scores a made piece, makes none",
@@ -361,6 +370,26 @@
    "files": [
     "tools/fixtures/door-cache-live.mjs",
     "tools/fixtures/w-cache-live.mjs"
+   ]
+  },
+  {
+   "why": "a live proof run: delivers nothing; metered by the gateway",
+   "files": [
+    "packages/depth-relight/live/run.ts",
+    "tools/seat-sees-social-live.mjs",
+    "tools/seat-sees-website-live.mjs",
+    "tools/social-video-live.mjs",
+    "tools/web-assemble-live.mjs",
+    "tools/web-adapters-live.mjs",
+    "tools/web-reach-stage-live.mjs",
+    "tools/fixtures/w-reach-pool-live.mjs",
+    "tools/live/web-media/live.mjs"
+   ]
+  },
+  {
+   "why": "door A/B measurement on test answers; delivers nothing",
+   "files": [
+    "tools/lib/door-ab-run.mjs"
    ]
   }
  ]

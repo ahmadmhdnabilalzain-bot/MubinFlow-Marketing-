@@ -92,14 +92,16 @@ export async function claudeAsk({ model, system = "", task, files = [],
     const full = withKnowledge(system, k);
     // no cap holds a call (LEDGER 4ui): its cost is logged against the
     // estimate and a call over it is flagged
-    const j = await run(alias, full, contentOf(withPassages(task, k),
-      files));
+    const content = contentOf(withPassages(task, k), files);
+    const j = await run(alias, full, content);
     if (j.is_error) throw new Error(`claude failed: ${j.result}`);
     markWarm(k.prefix);
     const served = Object.keys(j.modelUsage ?? {});
     const at = served.find((m) => m.startsWith(model.replace(/\[.*$/, "")));
     if (!at) throw new Error(`asked for ${model}, served by ${served}`);
     return { text: j.result, costUsd: j.total_cost_usd ?? 0, model: at,
-      requestId: j.session_id, units: claudeUnits(j.usage) };
+      requestId: j.session_id, units: { ...claudeUnits(j.usage),
+        // the pictures the call carried, for the usage line (fix-seat-sees)
+        images: content.filter((b) => b.type === 'image').length } };
   });
 }

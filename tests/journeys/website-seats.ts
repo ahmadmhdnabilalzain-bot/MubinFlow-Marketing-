@@ -134,8 +134,6 @@ const SECTIONS: [string, string][] = [
 const PAGE = [`<!doctype html>`,
   `<html lang="en" dir="ltr"><head><title>Demo Bakery</title></head>`,
   `<body><header>Demo Bakery</header><main><h1>Cakes made for you</h1>`,
-  `<img src="/demo-bakery-cake.png" width="640" height="480" `
-    + `alt="A birthday cake from Demo Bakery">`,
   `<p>${ANSWER}</p>`,
   ...SECTIONS.map(([h, t]) => `<h2>${h}</h2>\n<p>${t}</p>\n<p>${MORE}</p>`),
   `</main><footer>Demo Bakery, Dubai</footer></body></html>`].join("\n");
@@ -156,19 +154,14 @@ export function websiteSeams() {
   const wm = path.join(dir, "wm.png");
   const png = Buffer.from([0x89, 0x50, 0x4e, 0x47, 0, 0]);
   fs.writeFileSync(wm, png);
-  // the site's address is given by the caller (the order names none:
-  // the client's domain is "Not yet"), so the build gets its layer
-  return { wordmark: wm, loop: loopOf(false),
-    origin: "https://demo-bakery.example", name: "Demo Bakery",
+  // the client's domain is "Not yet": no address is given, so the build
+  // is the page and its description only; the address-bound files are
+  // written at handover, when the client names the domain (item 4)
+  return { wordmark: wm, loop: loopOf(false), name: "Demo Bakery",
     ask: stepAsk(async (r: { system: string }) => ({
       text: /Web Developer/.test(r.system) ? PAGE : "a prompt",
       costUsd: 0, model: "claude-sonnet-5-5" })),
-    // the picture the page names sits in the build folder with the page
-    clip: async (f: string) => {
-      fs.writeFileSync(path.join(path.dirname(f), "demo-bakery-cake.png"),
-        png);
-      return [];
-    },
+    clip: async () => [],
     image: async () => ({ png, costUsd: 0 }) };
 }
 

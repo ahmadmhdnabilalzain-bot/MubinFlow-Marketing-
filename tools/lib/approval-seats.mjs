@@ -5,6 +5,7 @@ import fs from 'node:fs';
 import path from 'node:path';
 import { claudeAsk } from './claude-ask.mjs';
 import { orderAsk } from './order-context.mjs';
+import { assertSees, isVisual } from './seat-eyes.mjs';
 
 const REVIEW = 'Reply with JSON only: {"verdict":"approve"|"return"|'
   + '"doubt"|"consult","reasons":["..."],"consult":{"seat":"<id>",'
@@ -41,12 +42,17 @@ export function parseAnswer(text) {
 
 /** An `ask` for `approve()`: `docOf(artifact)` gives the text shown.
  * `order` (an order file) puts the shared order context first (4px). */
-export function seatAsk({ root, docOf, call = claudeAsk, order }) {
+export function seatAsk({ root, docOf, call = claudeAsk, order, look }) {
   const ask = orderAsk(call, order);
   return async (i) => {
     const model = seatModelOf(root, i.seat);
+    // a seat of a visual artifact sees its pixels (fix-seat-sees): the
+    // pictures ride in the message, after the cached system text
+    const files = isVisual(i.artifact) ? await look?.(i.artifact, i) : [];
+    if (isVisual(i.artifact)) assertSees(files, `${i.seat} on ${i.artifact}`);
     const r = await ask({ model, system: `You are the ${i.seat} of a `
-      + 'UAE marketing agency.', task: taskOf(i, docOf(i.artifact)) });
+      + 'UAE marketing agency.', task: taskOf(i, docOf(i.artifact)),
+    ...(files.length ? { files } : {}) });
     if (!r.model.startsWith(model.replace(/\[.*$/, ''))) {
       throw new Error(`the ${i.seat} seat is ${model}; answered by `
         + r.model);

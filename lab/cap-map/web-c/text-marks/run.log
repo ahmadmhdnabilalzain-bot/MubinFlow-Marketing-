@@ -1,0 +1,19 @@
+run 2026-12-21T01:02:55.460Z
+desktop-1440: 1440px reduced=false marks=4
+  mark 0: 2 line box(es) mf-mark mf-mark-highlight origin=left center animations=2 widths=18,0
+  mark 1: 1 line box(es) mf-mark mf-mark-underline origin=left center animations=1 widths=27
+  mark 2: 1 line box(es) mf-mark mf-mark-highlight origin=right center animations=1 widths=26
+  mark 3: 1 line box(es) mf-mark mf-mark-strike origin=left center animations=1 widths=11
+  page errors: 0
+phone-375: 375px reduced=false marks=4
+  mark 0: 2 line box(es) mf-mark mf-mark-highlight origin=left center animations=2 widths=0,0
+  mark 1: 2 line box(es) mf-mark mf-mark-underline origin=left center animations=2 widths=0,0
+  mark 2: 1 line box(es) mf-mark mf-mark-highlight origin=right center animations=1 widths=0
+  mark 3: 1 line box(es) mf-mark mf-mark-strike origin=left center animations=1 widths=0
+  page errors: 0
+reduced-1440: 1440px reduced=true marks=4
+  mark 0: 2 line box(es) mf-mark mf-mark-highlight origin=left center animations=0 widths=172,112
+  mark 1: 1 line box(es) mf-mark mf-mark-underline origin=left center animations=0 widths=265
+  mark 2: 1 line box(es) mf-mark mf-mark-highlight origin=right center animations=0 widths=254
+  mark 3: 1 line box(es) mf-mark mf-mark-strike origin=left center animations=0 widths=109
+  page errors: 0

@@ -177,6 +177,14 @@
   {
    "path": "org/knowledge-pool.json",
    "reason": "the pool's index of file names and titles, not a path"
+  },
+  {
+   "path": "org/pool-baseline.json",
+   "reason": "file names and hashes of the pool sources; calls nothing"
+  },
+  {
+   "path": "org/rival-gaps/",
+   "reason": "findings about rival tools; makes no picture or film"
   }
  ],
  "recorded": [

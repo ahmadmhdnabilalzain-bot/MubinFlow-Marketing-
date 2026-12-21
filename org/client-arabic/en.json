@@ -885,5 +885,138 @@
       "They pause by themselves at that amount; nothing goes beyond it. ",
       "These are the figures the platforms report."
     ]
+  },
+  "micro": {
+    "style": "Style",
+    "maximumLength": "Maximum length",
+    "showCounter": "Show counter",
+    "layout": "Layout",
+    "speedMs": "Speed (ms)",
+    "placement": "Placement",
+    "delayMs": "Delay (ms)",
+    "pagesBesideCurrent": "Pages beside current",
+    "showFirstAndLast": "Show first and last",
+    "separator": "Separator",
+    "itemsBeforeCollapsing": "Items before collapsing",
+    "allowSeveralOpen": "Allow several open",
+    "firstItemOpen": "First item open",
+    "width": "Width",
+    "closeOnBackdropClick": "Close on backdrop click",
+    "size": "Size",
+    "showOnOff": "Show On / Off",
+    "cornerRadius": "Corner radius",
+    "mixedState": "Mixed state",
+    "minimum": "Minimum",
+    "maximum": "Maximum",
+    "step": "Step",
+    "handleSize": "Handle size",
+    "showValue": "Show value",
+    "switch": "Switch",
+    "checkbox": "Checkbox",
+    "range": "Range",
+    "stepper": "Stepper",
+    "tooltip": "Tooltip",
+    "input": "Input",
+    "selector": "Selector",
+    "pagination": "Pagination",
+    "breadcrumb": "Breadcrumb",
+    "accordion": "Accordion",
+    "modal": "Modal"
+  },
+  "motion": {
+    "dotsLoader": "Dots loader",
+    "barLoader": "Bar loader",
+    "ringLoader": "Ring loader",
+    "thinkingState": "Thinking state",
+    "assistantPill": "Assistant pill",
+    "orb": "Orb",
+    "glowCard": "Glow card",
+    "animatedChartBars": "Animated chart bars",
+    "loading": "Loading",
+    "thinking": "Thinking",
+    "askTheAssistant": "Ask the assistant",
+    "weeklyReport": "Weekly report",
+    "campaignsLive": "3 campaigns live",
+    "enquiries": "Enquiries",
+    "day.sat": "Sat",
+    "day.sun": "Sun",
+    "day.mon": "Mon",
+    "day.tue": "Tue",
+    "day.wed": "Wed"
+  },
+  "micro-words": {
+    "on": "On",
+    "off": "Off",
+    "close": "Close",
+    "previous": "Previous page",
+    "next": "Next page",
+    "page": "Page",
+    "increase": "Increase",
+    "decrease": "Decrease",
+    "pagination": "Pagination",
+    "breadcrumb": "Breadcrumb",
+    "showPath": "Show full path",
+    "cancel": "Cancel",
+    "confirm": "Confirm"
+  },
+  "site-words": {
+    "ar-button": "View in your space",
+    "ar-hint": "Drag to turn the model",
+    "ar-loading": "Loading the 3D view",
+    "ar-failed": "The 3D view could not load",
+    "sound-on": "Sound on",
+    "sound-off": "Sound off",
+    "play-film": "Play film",
+    "loader-busy": "Loading",
+    "loader-skip": "Skip",
+    "loader-done": "Loaded",
+    "percent-arabic": "%"
+  },
+  "combo": {
+    "concept": [
+      "Your logo and your website share one idea. Choose the ",
+      "concept you like: it is used for both."
+    ],
+    "fixed": [
+      "Your concept is set: {headline}. Your logo and your website ",
+      "both follow it."
+    ],
+    "roundsUsedLogo": [
+      "The changes for your logo are used. Your website keeps its ",
+      "own changes."
+    ],
+    "roundsUsedSite": [
+      "The changes for your website are used. Your logo keeps its ",
+      "own changes."
+    ]
+  },
+  "platforms": {
+    "meta": "Facebook and Instagram",
+    "tiktok": "TikTok",
+    "google": "Google",
+    "snapchat": "Snapchat",
+    "linkedin": "LinkedIn",
+    "x": "X",
+    "pinterest": "Pinterest",
+    "ads": "your {name} ads",
+    "adsAll": "your ads and pages"
+  },
+  "site-empty": {
+    "blogNone": "There are no posts yet. New posts will appear here.",
+    "cartNone": "Your cart is empty."
+  },
+  "handover": {
+    "originNeeded": [
+      "Your website is built and ready. Before we hand it over we ",
+      "need the web address (domain name) it will use, for example ",
+      "yourname.ae: it is written into the files that search ",
+      "engines read. Please add it on your order page and we will ",
+      "hand the site over straight after."
+    ],
+    "originInvalid": [
+      "The address \"{domain}\" does not look like a domain name ",
+      "(for example yourname.ae). Please correct it on your order ",
+      "page and we will hand the site over straight after."
+    ]
   }
 }

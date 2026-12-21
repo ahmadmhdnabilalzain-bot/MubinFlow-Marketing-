@@ -4,6 +4,7 @@ import {
   type ArEnv, type ViewerSpec,
 } from "../src/web-b/ar/button";
 import type { Env } from "../src/capabilities";
+import { clientLine, filedArabic } from "../../../org/client-arabic/lines";
 
 const NONE: ArEnv = { ios: false, android: false, quickLook: false,
   webxr: false };
@@ -85,8 +86,11 @@ describe("words in English and Arabic, and no claim without AR", () => {
       for (const t of [w.button, w.hint, w.loading, w.failed])
         expect(t.length).toBeGreaterThan(3);
     }
-    expect(words("ar").button).toMatch(/[\u0600-\u06FF]/);
-    expect(words("en").button).not.toBe(words("ar").button);
+    expect(words("ar").button)
+      .toBe(clientLine("site-words.ar-button").ar);
+    expect(filedArabic("site-words.ar-button")).toMatch(/[\u0600-\u06FF]/);
+    // until the gate passes the group, the Arabic place holds the English
+    expect(words("en").button).not.toBe(filedArabic("site-words.ar-button"));
   });
   it("speaks of AR only on the button", () => {
     for (const l of ["en", "ar"] as const) {

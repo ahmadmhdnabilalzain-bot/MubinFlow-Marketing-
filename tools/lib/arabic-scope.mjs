@@ -168,6 +168,20 @@ export const RULES = [
     'packages/marketing/src/marketing/services/survey-map.ts',
     'apps/web/src/client/figures.ts', 'apps/web/src/lib/change-rules.ts',
     'apps/web/src/server/data/mine-brief.ts'], 'detectors and word lists'),
+  // FIX-INTEG-2: the files left over from the first scan, one reason each
+  M('packages/asset-pipe/src/msdf-atlas.ts',
+    'the Arabic letters the glyph atlas is cut for; never shown'),
+  M('packages/marketing/src/marketing/services/combo-chat.ts',
+    'price and ask words the combo chat looks for; never shown'),
+  M('packages/social-templates/src/trend.ts',
+    'honorific titles the trend check looks for; never shown'),
+  M('packages/site-runtime/src/web-b/ar/claims.ts',
+    'words the AR notes must not contain; matched, never shown'),
+  S(['packages/layer-stack/live/run.ts', 'packages/lottie-kit/live/run.ts',
+    'packages/text-presets/scripts/prove.ts'],
+  'proof runs with made-up sample words'),
+  S('packages/ui-micro/src/specs-demo.ts',
+    'gallery demo content of our own; the control words are gated'),
   // the night merges (FIX-INTEG-1): ads, site kits, the Arabic tools
   Q(['packages/host-prod/src/ads-replies-door.ts',
     'packages/worker-service/src/ads-close.ts',
@@ -184,6 +198,17 @@ export const RULES = [
     'packages/worker-service/src/ads-run.ts',
     'packages/worker-service/src/social-report-roi.ts'],
   'notices and reminders to clients'),
+  // FIX-GREEN-2: sample and test cases, and one generated catalogue
+  S('tools/lib/social-film-cases.mjs', 'test cases for the film checks'),
+  S('tools/live/web-blocks/fixtures.mjs', 'fixtures of a live run'),
+  S('tools/seat-sees-social-live.mjs', 'made-up client in a live run'),
+  S('org/web-blocks.json',
+    'generated catalogue; its one Arabic is the particle block sample '
+    + 'word (a test holds it to that)'),
+  M('packages/site-runtime/src/fx/micro-tactile/scrub.ts',
+    'Arabic-Indic digits the number scrub reads and writes; no words'),
+  S('packages/site-runtime/src/fx/webcam-grid/page-entry.ts',
+    'lab page for our own browser test; never sent to a client'),
 ];
 
 /** The rule that covers a repository path, or undefined. */

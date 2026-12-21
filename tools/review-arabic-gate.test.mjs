@@ -45,6 +45,7 @@ test('both tiers: a seat record in the tools file is not a tools record',
   });
 
 const { applyRecord } = await import('./lib/arabic-apply-record.mjs');
+const { isCodeGroup } = await import('./lib/arabic-apply-source.mjs');
 
 function storeCopy() {
   const d = copyOf();
@@ -59,8 +60,10 @@ const seatGroups = () => fs.readdirSync(path.join(REAL, 'records'))
 
 test('apply: every real record lands on keys the store holds', () => {
   const d = storeCopy();
-  for (const g of seatGroups()) assert.doesNotThrow(() => applyRecord(g, d),
-    g);
+  // a code-held group is set in its source: see its own test below
+  for (const g of seatGroups().filter((x) => !isCodeGroup(x))) {
+    assert.doesNotThrow(() => applyRecord(g, d), g);
+  }
 });
 
 function planted(mutate) {
@@ -94,6 +97,68 @@ test('apply: a changed line is set on its own key', () => {
   const j = JSON.parse(fs.readFileSync(path.join(d, 'ar.json'), 'utf8'));
   assert.equal(j.rounds[id.slice('client.rounds.'.length)], 'نص جديد.');
 });
+
+test('apply: a group with its own file is written there', () => {
+  const d = storeCopy();
+  const f = path.join(d, 'records/client_guide-dns.json');
+  const rec = JSON.parse(fs.readFileSync(f, 'utf8'));
+  const id = rec.lines[0].id;
+  rec.lines[0].ar = 'نص جديد.';
+  fs.writeFileSync(f, JSON.stringify(rec));
+  const before = fs.readFileSync(path.join(d, 'ar.json'), 'utf8');
+  assert.ok(applyRecord('guide-dns', d) >= 1);
+  assert.equal(applyRecord('guide-dns', d), 0);
+  const j = JSON.parse(fs.readFileSync(path.join(d,
+    'groups/guide-dns.json'), 'utf8'));
+  assert.equal(j.ar[id.slice('client.guide-dns.'.length)], 'نص جديد.');
+  assert.equal(fs.readFileSync(path.join(d, 'ar.json'), 'utf8'), before);
+});
+
+/** Copies a source file and every relative import it makes (and
+ * theirs), so the copy stays whole as the source's imports change. */
+function copyWithImports(rel, root, seen = new Set()) {
+  if (seen.has(rel)) return;
+  seen.add(rel);
+  fs.mkdirSync(path.dirname(path.join(root, rel)), { recursive: true });
+  fs.copyFileSync(rel, path.join(root, rel));
+  const text = fs.readFileSync(rel, 'utf8');
+  for (const m of text.matchAll(/from\s+["'](\.{1,2}\/[^"']+)["']/g)) {
+    const base = path.posix.join(path.posix.dirname(rel), m[1]);
+    const hit = ['', '.ts', '/index.ts'].map((e) => base + e)
+      .find((c) => fs.existsSync(c) && fs.statSync(c).isFile());
+    if (hit) copyWithImports(hit, root, seen);
+  }
+}
+
+test('apply: a code-held group is set in its source, slots kept',
+  async () => {
+    const { register } = await import('tsx/esm/api');
+    register();
+    const d = storeCopy();
+    const root = fs.mkdtempSync(path.join(os.tmpdir(), 'src-'));
+    const rel = 'packages/worker-service/src/ads-order-texts.ts';
+    copyWithImports(rel, root);
+    // the package's own dependencies, so its imports resolve
+    fs.symlinkSync(path.resolve('packages/worker-service/node_modules'),
+      path.join(root, 'packages/worker-service/node_modules'), 'dir');
+    // as ES modules, so the copy's extensionless imports resolve
+    fs.writeFileSync(path.join(root, 'package.json'),
+      '{"type":"module"}');
+    const f = path.join(d, 'records/client_ads-order.json');
+    const rec = JSON.parse(fs.readFileSync(f, 'utf8'));
+    const l = rec.lines.find((x) => x.id.endsWith('.launched'));
+    l.ar = 'بدأت حملاتكم. المبلغ المعتمد {total} درهم، ولن يزيد.';
+    fs.writeFileSync(f, JSON.stringify(rec));
+    assert.ok(applyRecord('ads-order', d, root) >= 1);
+    const src = fs.readFileSync(path.join(root, rel), 'utf8');
+    assert.ok(src.includes('${total} درهم، ولن يزيد.'));
+    const mod = await import(`${path.join(root, rel)}?v=${Date.now()}`);
+    assert.equal(mod.launched(7).ar,
+      'بدأت حملاتكم. المبلغ المعتمد 7 درهم، ولن يزيد.');
+    l.ar = 'مبلغ {nothere} درهم.';
+    fs.writeFileSync(f, JSON.stringify(rec));
+    assert.throws(() => applyRecord('ads-order', d, root), /no slot/);
+  });
 
 const { inGateScope, ARABIC_GATE_JOB } = await import('./claude-seat.mjs');
 

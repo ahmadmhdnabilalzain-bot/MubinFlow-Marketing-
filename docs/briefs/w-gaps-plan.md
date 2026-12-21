@@ -1,5 +1,7 @@
 ROLE: WORKER
 
+Standards: docs/standards/judge-standards.md
+
 # W-GAPS-PLAN: bring the gaps list up to the owner's rulings, then plan
 
 Read `docs/briefs/attachments/lean-rules.md` first and follow it.

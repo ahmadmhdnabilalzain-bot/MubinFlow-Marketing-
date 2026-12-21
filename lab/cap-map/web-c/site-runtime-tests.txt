@@ -1,0 +1,13 @@
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[9/9]⎯
+
+
+ Test Files  9 failed | 51 passed (60)
+      Tests  1 failed | 554 passed | 54 skipped (609)
+   Start at  00:49:57
+   Duration  88.89s (tests 94%, import 5%, transform 1%)
+
+
+Note: the 9 failed files are browser tests (*.browser.test.ts) that
+need a launched browser; here "Cannot read properties of undefined
+(reading close)" means no browser started. 554 unit tests passed. Not
+chased: outside this unit.

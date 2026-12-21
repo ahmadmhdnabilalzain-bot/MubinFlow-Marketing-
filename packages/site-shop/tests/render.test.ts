@@ -5,10 +5,22 @@ import {
   addToCart, emptyCart, money, renderCart, renderCheckout, renderProduct,
 } from "../src";
 import { fresh } from "./kit";
+import { clientLine, filedArabic }
+  from "../../../org/client-arabic/lines";
 
 describe("pages", () => {
   const f = fresh();
   const p = f.catalog.products.get("dates-ajwa")!;
+  it("an empty cart says so in both languages, with no total", () => {
+    for (const lang of ["en", "ar"] as const) {
+      const page = renderCart(emptyCart(), f.catalog, lang);
+      expect(page).toContain(`<p>${clientLine("site-empty.cartNone")[lang]}`
+        + "</p>");
+      expect(page).not.toContain("<ul>");
+      expect(page).not.toContain("0.00");
+    }
+    expect(filedArabic("site-empty.cartNone")).toMatch(/[\u0600-\u06FF]/);
+  });
   it("runs Arabic right to left and English left to right", () => {
     expect(renderProduct(p, "ar")).toContain('lang="ar" dir="rtl"');
     expect(renderProduct(p, "en")).toContain('lang="en" dir="ltr"');

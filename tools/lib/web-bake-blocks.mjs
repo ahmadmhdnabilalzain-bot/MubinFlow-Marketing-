@@ -1,0 +1,154 @@
+// The bake blocks on a client page (R2B). A bake block runs at build
+// time in Node and writes files into the build folder; the page then
+// holds only the result: a picture, or a clip played by the one runtime
+// (a still poster under reduced motion). The source is always a file of
+// the order, never a sample. What cannot be baked for a page says why.
+import crypto from 'node:crypto';
+import fs from 'node:fs';
+import path from 'node:path';
+import { spawnSync } from 'node:child_process';
+import { register } from 'tsx/esm/api';
+import { parseMounts, plainOf, schemaTools } from './web-mounts.mjs';
+import { bakeMockup } from './web-bake-clip.mjs';
+
+const ROOT = path.resolve(path.dirname(new URL(import.meta.url).pathname),
+  '..', '..');
+const pk = async (n) => {
+  register();
+  return import(path.join(ROOT, `packages/${n}/src/index.ts`));
+};
+const esc = (s) => String(s).replace(/&/g, '&amp;').replace(/"/g, '&quot;')
+  .replace(/</g, '&lt;');
+const sha = (...p) => crypto.createHash('sha256').update(p.join('|'))
+  .digest('hex').slice(0, 10);
+const run = (cmd, args, opt) => {
+  const r = spawnSync(cmd, args, { maxBuffer: 1 << 28, ...opt });
+  if (r.status !== 0) throw new Error(`${cmd} failed: ${String(r.stderr)
+    .slice(-200)}`);
+  return r.stdout;
+};
+
+/** Blocks the catalogue lists that cannot be placed on this page. */
+export const UNPLACEABLE = {
+  'embed-target': 'its output is source code for another platform '
+    + '(React, Vue, Framer, Webflow) and the html target needs an inline '
+    + 'script, which the page\'s Content-Security-Policy refuses; it is a '
+    + 'hand-off for a client\'s developer, not a block of this page',
+};
+/** The bake blocks this module makes: id -> what the page gets. */
+export const BAKES = { 'stylise-picture': 'a picture and an SVG',
+  'video-fx-clip': 'a clip', 'mockup-screen-clip': 'a clip' };
+export const BAKED_VIDEO = 'baked-video';
+
+const own = (file, files, id, key) => {
+  const f = String(file ?? '').replace(/^\//, '');
+  return files.includes(f) ? null : `${id}: "${key}" must be a file of `
+    + `this order; "${file}" is not one`;
+};
+
+/** A picture file as the effects' float raster (via ffmpeg). */
+function raster(file, make) {
+  const probe = JSON.parse(run('ffprobe', ['-v', 'error', '-select_streams',
+    'v:0', '-show_entries', 'stream=width,height', '-of', 'json', file]));
+  const s = probe.streams[0];
+  const k = Math.min(1, 720 / s.width);
+  const w = Math.max(2, Math.round(s.width * k)), h = Math.round(s.height * k);
+  const px = run('ffmpeg', ['-v', 'error', '-i', file, '-vf',
+    `scale=${w}:${h}`, '-f', 'rawvideo', '-pix_fmt', 'rgba', '-']);
+  return make(w, h, px);
+}
+
+async function bakeStylise({ props, m, dir, files }) {
+  const img = /<img\b[^>]*\bsrc="([^"]+)"[^>]*>/i.exec(m.inner);
+  if (!img) return { faults: ['stylise-picture: the fallback must hold the '
+    + 'order\'s picture as <img src="..." alt="...">'] };
+  const bad = own(img[1], files, 'stylise-picture', 'img src');
+  if (bad) return { faults: [bad] };
+  const alt = /\balt="([^"]+)"/i.exec(img[0])?.[1];
+  if (!alt) return { faults: ['stylise-picture: the <img> needs the '
+    + 'client\'s own alt text'] };
+  const ef = await pk('effects-stylise');
+  const fx = await pk('image-effects');
+  const src = path.join(dir, img[1].replace(/^\//, ''));
+  const r = raster(src, fx.marketingFromRgba8);
+  const out = ef.stylise(props.effect, r, props.options ?? {});
+  const name = `baked/stylise-${sha(props.effect, JSON.stringify(
+    props.options), fs.readFileSync(src).length, r.width)}`;
+  fs.mkdirSync(path.join(dir, 'baked'), { recursive: true });
+  fs.writeFileSync(path.join(dir, `${name}.png`), fx.marketingPng(
+    out.raster));
+  return { html: `<img src="${name}.png" alt="${esc(alt)}" width="${
+    out.raster.width}" height="${out.raster.height}" style="max-width:100%;`
+    + 'height:auto">', files: [`${name}.png`] };
+}
+
+/** The first frame of a clip as a still, so a page that never plays it
+ * (reduced motion, no script) still shows the picture. */
+const poster = (mp4, jpg) => run('ffmpeg', ['-v', 'error', '-y', '-i', mp4,
+  '-frames:v', '1', jpg]);
+
+function clipHtml(name, caption, w, h) {
+  return `<video poster="${name}.jpg" muted loop playsinline preload="none"`
+    + ` aria-label="${esc(caption)}" width="${w}" height="${h}" style="`
+    + `max-width:100%;height:auto"><source src="${name}.mp4" type="video/`
+    + `mp4"><p>${esc(caption)}</p></video>`;
+}
+
+async function bakeVideoFx({ props, m, dir, files }) {
+  const bad = own(props.input, files, 'video-fx-clip', 'input');
+  const words = plainOf(m.inner);
+  if (bad || !words) return { faults: [bad ?? 'video-fx-clip: the fallback '
+    + 'needs the client\'s own caption'] };
+  const fx = await pk('video-fx');
+  const input = path.join(dir, props.input.replace(/^\//, ''));
+  const name = `baked/videofx-${sha(props.preset, props.maxWidth,
+    fs.statSync(input).size)}`;
+  fs.mkdirSync(path.join(dir, 'baked'), { recursive: true });
+  const r = await fx.runVideoFx({ input, output: path.join(dir,
+    `${name}.mp4`), preset: props.preset, maxWidth: props.maxWidth,
+  limit: 96 });
+  poster(path.join(dir, `${name}.mp4`), path.join(dir, `${name}.jpg`));
+  return { html: clipHtml(name, words, r.width, r.height), video: true,
+    files: [`${name}.mp4`, `${name}.jpg`] };
+}
+
+const MAKERS = { 'stylise-picture': bakeStylise,
+  'video-fx-clip': bakeVideoFx,
+  'mockup-screen-clip': (a) => bakeMockup({ ...a,
+    words: plainOf(a.m.inner) }) };
+const GONE = /\sdata-mf-(block|props)\s*=\s*("[^"]*"|'[^']*')/gi;
+const attrsOf = (open) => open.replace(GONE, '');
+
+/** Bakes every bake mount of the page. Returns { html, faults, baked }.
+ * A mount becomes the result (a picture) or a `baked-video` mount that
+ * the runtime plays; nothing the model wrote stays as a script. */
+export async function bakeAll(html, ctx, cat) {
+  const mounts = parseMounts(html).filter((x) => cat.get(x.id)?.kind
+    === 'bake' && !x.broken);
+  const faults = [], baked = [];
+  let out = html;
+  const t = await schemaTools();
+  for (const m of mounts.reverse()) {
+    const d = cat.get(m.id);
+    const why = UNPLACEABLE[m.id] ?? (MAKERS[m.id] ? null
+      : 'it has no bake step for a page yet');
+    if (why) { faults.push(`${m.id}: ${why}`); continue; }
+    let given = {};
+    try { given = m.propsText ? JSON.parse(m.propsText) : {}; } catch {
+      faults.push(`${m.id}: data-mf-props is not valid JSON`); continue;
+    }
+    const bad = t.validateValue(d.props, given, `${m.id}.props`);
+    if (bad.length) { faults.push(...bad); continue; }
+    const props = { ...t.defaultsOf(d.props), ...given };
+    const r = await MAKERS[m.id]({ props, m, dir: ctx.dir,
+      files: ctx.files ?? [] });
+    if (r.faults) { faults.push(...r.faults); continue; }
+    const open = attrsOf(m.open).replace(/>$/, r.video
+      ? ` data-mf-block="${BAKED_VIDEO}" data-mf-baked="${m.id}">`
+      : ` data-mf-baked="${m.id}">`);
+    out = out.slice(0, m.start) + open + r.html + '</div>'
+      + out.slice(m.end);
+    baked.push({ id: m.id, files: r.files });
+  }
+  return { html: out, faults, baked };
+}

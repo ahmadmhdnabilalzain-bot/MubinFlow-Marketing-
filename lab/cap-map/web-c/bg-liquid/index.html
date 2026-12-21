@@ -1,0 +1,39 @@
+<!doctype html>
+<html lang="en" dir="ltr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Liquid backgrounds lab</title>
+<style>
+:root{--ink:#16130f;--paper:#f1ede4;--hair:rgba(22,19,15,.06);color-scheme:light}
+*{box-sizing:border-box}
+body{margin:0;background:var(--paper);color:var(--ink);
+font:16px/1.5 Inter,system-ui,sans-serif}
+main{max-width:1200px;margin:0 auto;padding:96px 16px}
+h1{font:600 clamp(28px,5vw,44px)/1.1 "Inter Display",Inter,sans-serif;
+letter-spacing:-.02em;margin:0 0 8px}
+p.lede{margin:0 0 96px;max-width:56ch;opacity:.7}
+section{margin:0 0 96px}
+h2{font:500 14px/1.4 Inter,sans-serif;margin:0 0 16px;opacity:.7}
+.host{position:relative;overflow:hidden;border-radius:12px;
+background:var(--ink);height:56vh;min-height:260px}
+.host.paint{background:#d9d3c6}
+@media (min-width:900px){.pair{display:grid;grid-template-columns:1fr 1fr;
+gap:16px}}
+.pair .host{height:36vh}
+</style>
+</head>
+<body>
+<main>
+<h1>Liquid backgrounds</h1>
+<p class="lede">Metaballs, ferrofluid and metal paint masked to a logo.
+Move the pointer over each.</p>
+<section><h2>Metaballs</h2><div class="host" id="metaballs"></div></section>
+<section><h2>Ferrofluid</h2><div class="host" id="ferro"></div></section>
+<section><h2>Metal paint on a wordmark, English and Arabic</h2>
+<div class="pair"><div class="host paint" id="metal-en"></div>
+<div class="host paint" id="metal-ar"></div></div></section>
+</main>
+<script type="module" src="./bg-liquid.js"></script>
+</body>
+</html>

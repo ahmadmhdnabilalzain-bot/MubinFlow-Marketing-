@@ -5,7 +5,9 @@
 import { mkdtempSync, readFileSync, rmSync } from "node:fs";
 import { tmpdir } from "node:os";
 import path from "node:path";
-import { query, type Options } from "@anthropic-ai/claude-agent-sdk";
+import {
+  query, type Options, type SDKUserMessage,
+} from "@anthropic-ai/claude-agent-sdk";
 import { McpServer } from "@modelcontextprotocol/sdk/server/mcp.js";
 import {
   CallToolRequestSchema, ListToolsRequestSchema,
@@ -29,6 +31,24 @@ function content(r: ToolReply) {
     } catch { /* the record keeps the path; the model gets the text */ }
   }
   return out;
+}
+
+/** The first message: text alone, or text and the pictures the seat
+ * must see (image blocks after the text, so the system text is kept
+ * stable for the cache). A picture that cannot be read fails the run. */
+export function promptOf(r: SessionRequest):
+  string | AsyncIterable<SDKUserMessage> {
+  if (!r.firstImages?.length) return r.first;
+  const blocks: Msg[] = [{ type: "text", text: r.first }];
+  for (const i of r.firstImages) {
+    blocks.push({ type: "text", text: `[${path.basename(i.path)}]` },
+      { type: "image", source: { type: "base64", media_type: i.mediaType,
+        data: readFileSync(i.path).toString("base64") } });
+  }
+  const msg = { type: "user", parent_tool_use_id: null,
+    session_id: "", message: { role: "user", content: blocks } } as
+    unknown as SDKUserMessage;
+  return (async function* () { yield msg; })();
 }
 
 function usageOf(u: Record<string, number> | undefined): RunUsage {
@@ -187,7 +207,7 @@ export function sdkSession(exe?: string,
     const home = mkdtempSync(path.join(tmpdir(), "runner-home-"));
     const env = cleanEnv(process.env, { HOME: home,
       CLAUDE_CONFIG_DIR: home, ...CACHE_ENV, ...extraEnv });
-    const q = query({ prompt: r.first, options: {
+    const q = query({ prompt: promptOf(r), options: {
       ...options(r, seen), env,
       ...(exe ? { pathToClaudeCodeExecutable: exe } : {}) } });
     try {

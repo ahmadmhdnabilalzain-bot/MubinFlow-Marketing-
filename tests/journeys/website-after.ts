@@ -10,7 +10,7 @@ import { vi } from "vitest";
 import {
   marketingAdjustChat, marketingAdjustmentMade,
   marketingAdjustmentReviewed, marketingFinalApproval,
-  marketingRecordHosting,
+  marketingHostingAnswered, marketingRecordHosting,
   type MarketingAdjustAgentTurn,
 } from "../../packages/marketing/src/marketing";
 import { runOrderRules } from "../../packages/site-deploy/src";
@@ -113,6 +113,15 @@ export function after(w: World, c: Ctx, file: () => string) {
           id: "owner" } } as never);
       return r.ok;
     },
+    /** The client names the domain the site will use (hosting stays
+     * "no host yet"): the same answer the job page files. */
+    async nameDomain(job: string, domain: string) {
+      const r = await marketingHostingAnswered({ store: w.h.ports.store,
+        now: w.h.time.iso } as never, c.client, job, { kind: "client",
+        id: "owner" }, { host: "none-yet", registrar: "", domain,
+        dnsHolder: "unknown" });
+      return r.ok;
+    },
     /** The delivery step of the runner: the built site as a zip with
      * its set-up guides, kept as a file (nothing is published). */
     async handOver() {
@@ -144,9 +153,10 @@ export function after(w: World, c: Ctx, file: () => string) {
       const zips = fs.readdirSync(process.env["MARKETING_ZIPS_DIR"]!, {
         recursive: true, encoding: "utf8" }).filter((f) =>
         f.endsWith(".zip"));
-      const entries = zips[0] ? [...readZip(fs.readFileSync(path.join(
-        process.env["MARKETING_ZIPS_DIR"]!, zips[0]))).keys()] : [];
-      return { delivered, msgs, entries };
+      const zip = zips[0] ? readZip(fs.readFileSync(path.join(
+        process.env["MARKETING_ZIPS_DIR"]!, zips[0]))) : new Map<
+        string, string>();
+      return { delivered, msgs, entries: [...zip.keys()], zip };
     },
     /** The order rules `hours` on: what they did, and the reminders
      * the store holds for the client. */

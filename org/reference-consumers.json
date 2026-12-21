@@ -143,7 +143,7 @@
    ],
    "call": "ensureReferences",
    "before": [
-    "oneCall"
+    "seat"
    ]
   },
   {
@@ -423,6 +423,11 @@
    "path": "tools/motion-notes.mjs",
    "export": "main",
    "why": "describes video for judges; judges nothing, makes no piece (4or)"
+  },
+  {
+   "path": "tools/seat-sees-website-live.mjs",
+   "export": "(script)",
+   "why": "a live proof run: delivers nothing (4ny)"
   }
  ]
 }

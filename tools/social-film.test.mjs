@@ -32,11 +32,12 @@ test('a reel and a story go to the render, a post to the picture', () => {
 test('the writer is given the catalogue summary', () => {
   assert.equal(got.routes.catalogue, 'THE CATALOGUE SUMMARY');
 });
-test('the creative director is given the film: its path, its '
-  + 'contact sheet and its measures', () => {
-  assert.deepEqual(got.routes.seatFilm[0], ['contactSheet', 'file',
-    'frameTimesMs', 'frames', 'height', 'lengthMs', 'width']);
-  assert.deepEqual(got.routes.seatPaths, [true, true, true]);
+test('the creative director is given the film as words: its path, '
+  + 'its measures and its written description, no contact sheet', () => {
+  assert.deepEqual(got.routes.seatFilm[0], ['description', 'file',
+    'frames', 'height', 'lengthMs', 'width']);
+  assert.deepEqual(got.routes.seatPaths, [true, true]);
+  assert.equal(got.routes.seatWords, 'WRITTEN DESCRIPTION of p2.mp4');
   assert.equal(got.routes.approved, true);
 });
 for (const [k, words] of [['unknown', /not in the studio catalogue/],

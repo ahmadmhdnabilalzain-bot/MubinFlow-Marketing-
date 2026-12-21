@@ -7,10 +7,13 @@
 import fs from 'node:fs';
 import path from 'node:path';
 import { buildCatalogue } from '../packages/studio/src/catalogue.ts';
+import { segmentText } from './lib/studio-pool-summary.mjs';
 
 const DIR = 'skills/studio-catalogue';
 const check = process.argv.includes('--check');
 const files = buildCatalogue();
+// the reel and story list the social pools carry (R4)
+files['reel-summary.md'] = await segmentText();
 
 const stale = [];
 if (!check) fs.mkdirSync(DIR, { recursive: true });

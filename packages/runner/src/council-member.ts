@@ -80,9 +80,17 @@ export const askLimits = (c: { maxTurns: number; maxSeconds: number;
 
 /** A session that runs the member's model whatever the agent file
  * names: the file is the agent's, the model is the council's seat. */
-const sit = (model: string, signal: AbortSignal, exe?: string):
-  ModelSession => ({ run: (r) => sdkSession(exe).run({ ...r, model,
+const sit = (model: string, signal: AbortSignal, exe?: string,
+  held = ""): ModelSession => ({ run: (r) => sdkSession(exe).run({ ...r,
+  model, system: seatSystem(held, r.system),
   signal: AbortSignal.any([r.signal, signal]) }) });
+
+/** The seat's system prompt: the council's own system text with the
+ * door's knowledge (`held`), first, the same bytes on every ask of the
+ * seat so the cache holds (LEDGER 4ut, 4vb), then the agent's file.
+ * What is here is not served again by `host`. */
+export const seatSystem = (held: string, agent: string): string =>
+  held === "" ? agent : `${held}\n\n${agent}`;
 
 /** The agent's answer: the last of its messages that holds a JSON
  * object (it may say more after the object, in a later message), else
@@ -106,8 +114,9 @@ export function pages(packet: string): string[] {
   return out.length === 0 ? [""] : out;
 }
 
-/** A host that answers `artifact_read` with the council's packet, a
- * page at a time by `cursor`, and a `task_update` with a bare yes.
+/** A host that answers `artifact_read` with the council's data (the
+ * system text is in the seat's system prompt, not here), a page at a
+ * time by `cursor`, and a `task_update` with a bare yes.
  * Nothing else is given to a council member. */
 export function host(packet: string): MarketingToolHost {
   const all = pages(packet);
@@ -209,7 +218,7 @@ export function marketingClaudeCouncilMember(
       const { data, todo } = split(a.prompt);
       // The seat's one session answers for every model an agent file
       // names: the file is the agent's, the model is the seat's.
-      const seat = sit(c.model, a.signal, c.exe);
+      const seat = sit(c.model, a.signal, c.exe, a.system);
       // a sitting is the agency's own work, in no job: every service
       const runner = createRunner({ root: c.root, clock: c.clock,
         services: serviceIds(c.root),
@@ -222,7 +231,7 @@ export function marketingClaudeCouncilMember(
       if (!now.ok) throw new Error(`${c.id}: no clock`);
       // a council sitting is in no plan's period: it is filed under its day
       const period = marketingDayPeriodKey(now.instant);
-      const tools = host(`${a.system}\n\n${data}`);
+      const tools = host(data);
       const r = await runner.run(c.client, { tools,
         task: council(c, todo, a, period, now.instant) });
       if (!r.ok) throw new Error(r.message);

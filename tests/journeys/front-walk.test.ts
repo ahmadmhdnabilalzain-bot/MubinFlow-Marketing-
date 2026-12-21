@@ -26,9 +26,9 @@ const SHOTS = process.env["SHOTS"];
 const CLIENT = "demo-bakery", JOB = "WEB-0001";
 const id = (n: string) => `00000000-0000-4000-8000-000000b00${n}`;
 const GATE = ["scheduled", "publishing", "public"];
-const TILE_FINDING = "the concept preview viewer never draws: every tile "
-  + "request answers 500 (the tile route reads PREVIEW_TOKEN_HEADER from "
-  + "a 'use client' module, so it is a client reference on the server)";
+const TILE_ASKED = "the concept preview viewer draws: every tile request "
+  + "answers 200 (the route once read PREVIEW_TOKEN_HEADER from a 'use "
+  + "client' module and answered 500)";
 let browser: Awaited<ReturnType<typeof chromium.launch>>;
 let app: Server | undefined;
 
@@ -217,7 +217,7 @@ describe("the client's front on the real screens (made-up bakery)", () => {
   }, 120_000);
 
   it("opens the concept preview viewer behind a signed link, both "
-    + "languages; its tiles fail (reported)", async () => {
+    + "languages; its tiles load", async () => {
     const { p, ctx } = await as("owner");
     const tiles: number[] = [];
     p.on("response", (r) => { if (r.url().includes("/tile?")) {
@@ -240,9 +240,7 @@ describe("the client's front on the real screens (made-up bakery)", () => {
     expect([302, 303, 307, 308]).toContain(anon.status);
     process.stdout.write(`tile answers: ${tiles.join(",")}\n`);
     expect(tiles.length).toBeGreaterThan(0);
-    // FINDING (reported, not fixed here): TILE_FINDING. When the route is
-    // fixed this line fails: file the pass, then expect 200 instead.
-    expect([...new Set(tiles)], TILE_FINDING).toEqual([500]);
+    expect([...new Set(tiles)], TILE_ASKED).toEqual([200]);
     await ctx.close();
   }, 120_000);
 

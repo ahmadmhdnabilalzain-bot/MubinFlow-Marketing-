@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Electric proof</title>
+<style>
+  :root { color-scheme: dark; }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: #070b14; color: #e8eef8;
+    font: 16px/1.5 system-ui, sans-serif; }
+  .hero { position: relative; min-height: 560px; padding: 72px 6vw 48px;
+    overflow: hidden; }
+  .hero canvas { position: absolute; inset: 0; width: 100%; height: 100%;
+    pointer-events: none; }
+  .hero h1 { position: relative; font-size: clamp(32px, 6vw, 72px);
+    line-height: 1.05; max-width: 14em; margin: 0 0 16px; }
+  .hero p { position: relative; max-width: 32em; color: #a9b8d2; }
+  .row { display: flex; flex-wrap: wrap; gap: 32px; padding: 24px 6vw 72px;
+    align-items: center; }
+  .card { position: relative; width: 340px; max-width: 100%;
+    height: 220px; padding: 28px; }
+  .card canvas, .badge canvas { position: absolute; inset: 0;
+    width: 100%; height: 100%; pointer-events: none; }
+  .card h2 { margin: 0 0 8px; font-size: 22px; position: relative; }
+  .card p { margin: 0; color: #a9b8d2; position: relative; }
+  .badge { position: relative; width: 150px; height: 150px; display: grid;
+    place-items: center; text-align: center; font-weight: 700; }
+  .badge span { position: relative; }
+</style>
+</head>
+<body>
+<section class="hero">
+  <canvas id="bolt"></canvas>
+  <h1>Fast charging for every trip between Dubai and Abu Dhabi</h1>
+  <p>Forty-two bays along the E11, open all night and ready in minutes.</p>
+</section>
+<div class="row">
+  <div class="card">
+    <canvas id="border"></canvas>
+    <h2>Sheikh Zayed Road hub</h2>
+    <p>Twelve ultra-fast bays, shaded parking and a cool waiting room.</p>
+  </div>
+  <div class="badge">
+    <canvas id="outline"></canvas>
+    <span>Open<br>24 hours</span>
+  </div>
+</div>
+<script type="module" src="electric.js"></script>
+</body>
+</html>

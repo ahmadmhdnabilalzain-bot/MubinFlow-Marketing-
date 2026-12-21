@@ -18,13 +18,16 @@ function fake(body: string): string {
   return p;
 }
 
+const within = (timeoutMs?: number) =>
+  timeoutMs === undefined ? {} : { timeoutMs };
+
 const jobs = {
   shotList: (python: string, timeoutMs?: number) =>
-    shotList("a.mp4", { python, timeoutMs }),
+    shotList("a.mp4", { python, ...within(timeoutMs) }),
   beatGrid: (python: string, timeoutMs?: number) =>
-    beatGrid("a.wav", { python, timeoutMs }),
+    beatGrid("a.wav", { python, ...within(timeoutMs) }),
   loudnessReport: (python: string, timeoutMs?: number) =>
-    loudnessReport("a.wav", ["youtube"], { python, timeoutMs }),
+    loudnessReport("a.wav", ["youtube"], { python, ...within(timeoutMs) }),
 };
 
 for (const [name, call] of Object.entries(jobs)) {
