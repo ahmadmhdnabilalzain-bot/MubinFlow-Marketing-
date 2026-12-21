@@ -16,7 +16,14 @@ export const ASPECTS = ['work', 'speed', 'experience', 'arabic',
  * its rival may be a tool outside the service's rival list. */
 export const CAPABILITY_ASPECT = 'capability';
 export const STATUSES = ['open', 'building', 'closed-with-proof',
-  'exception'];
+  'exception', 'after-launch'];
+/** The owner's deferrals (4wa Arabic, 4we 4K, 4wh three video rows): an
+ * after-launch row names one of these in `deferredBy` and a `due` date;
+ * it does not hold the launch gate. */
+export const DEFERRALS = ['4wa', '4we', '4wh'];
+const ISO_DATE = /^\d{4}-\d{2}-\d{2}$/;
+const isIsoDate = (v) => typeof v === 'string' && ISO_DATE.test(v)
+  && new Date(`${v}T00:00:00Z`).toISOString().startsWith(v);
 /** The only exceptions to 4sn (4so). */
 export const EXCEPTIONS = ['domains-hosting', 'outside-uae',
   'ugc-shoots'];
@@ -129,6 +136,17 @@ export function rowProblems(row, known) {
     && !fs.existsSync(`${root}${row.proof}`)) {
     p.push(`${at}: proof ${row.proof} is not a file`);
   }
+  const late = row.status === 'after-launch';
+  if (late && !DEFERRALS.includes(row.deferredBy)) {
+    p.push(`${at}: after-launch needs deferredBy, one of `
+      + DEFERRALS.join(', '));
+  }
+  if (late && !isIsoDate(row.due)) {
+    p.push(`${at}: after-launch needs a due date (YYYY-MM-DD)`);
+  }
+  if (!late && (row.deferredBy !== undefined || row.due !== undefined)) {
+    p.push(`${at}: deferredBy and due belong to after-launch rows only`);
+  }
   const x = row.exception;
   if ((row.status === 'exception') !== (x !== undefined)) {
     p.push(`${at}: status exception and an exception go together`);
@@ -177,17 +195,21 @@ export function fileProblems(service, data) {
   return p;
 }
 
-/** The launch gate: refuses a service with any open or building row. */
+/** The launch gate: refuses a service with any open or building row.
+ * An after-launch row (4wa, 4we, 4wh) does not hold it; it is listed. */
 export function launchGate(service, data) {
   const problems = fileProblems(service, data);
   const open = data.rows.filter((r) =>
     r.status === 'open' || r.status === 'building').map((r) => r.id);
+  const deferred = data.rows.filter((r) => r.status === 'after-launch')
+    .map((r) => r.id);
   return { ok: problems.length === 0 && open.length === 0,
-    open, problems };
+    open, deferred, problems };
 }
 
 export function counts(data) {
-  const n = { open: 0, building: 0, 'closed-with-proof': 0, exception: 0 };
+  const n = { open: 0, building: 0, 'closed-with-proof': 0, exception: 0,
+    'after-launch': 0 };
   for (const r of data.rows) n[r.status] = (n[r.status] ?? 0) + 1;
   return n;
 }
