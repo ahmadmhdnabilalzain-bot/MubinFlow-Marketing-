@@ -6,7 +6,8 @@ measured.
 
 ## What was upgraded (from git)
 
-141 commits touched the pool's map, scope, cards or door in the last day:
+93 commits touched the pool's map, scope, cards or door in the last day:
+- Regenerate after the web chain-e merge
 - Build parity-scroll-block: pin, sideways track, clip reveal and marquee over
   a mount's children
 - LEDGER 4wt: retrieval judged on paraphrase, held-out, 85 per cent floor
@@ -22,13 +23,12 @@ measured.
   piece at a time
 - LEDGER 4wq: our own site is the website judged run
 - LEDGER 4wp: no verdict before the judging lift counts; judging starts fresh
-- Build parity-cursor-block: one of the 41 cursors placeable by an order
 
-Ingest journal: 29 ingests on 2026-12-20, 2026-12-21.
+Ingest journal: 30 ingests on 2026-12-20, 2026-12-21.
 
 ## What it includes
 
-4747 sources, 26168 KB.
+4748 sources, 26172 KB.
 
 | segment | sources | size |
 | --- | --- | --- |
@@ -37,7 +37,7 @@ Ingest journal: 29 ingests on 2026-12-20, 2026-12-21.
 | taste | 76 | 224 KB |
 | studies | 2686 | 13484 KB |
 | review-bar | 247 | 1276 KB |
-| order-steps | 44 | 278 KB |
+| order-steps | 45 | 282 KB |
 
 - rules: Ban lists, standards and owner rules binding every output
 - craft: How the work is made: playbooks, frameworks, matrices
@@ -49,7 +49,7 @@ Ingest journal: 29 ingests on 2026-12-20, 2026-12-21.
 ## Common knowledge copied into it
 
 1776 sources (10531 KB) are common to every service and copied into this one;
-2437 (12695 KB) are shared with some services; 534 (2946 KB) are this
+2438 (12699 KB) are shared with some services; 534 (2946 KB) are this
 service's own.
 - docs/standards/judge-standards.md (146 KB)
 - skills/measurement/sources.md (124 KB)
@@ -71,7 +71,7 @@ cached prefix; a seat with a shell may open a segment or read a source.
 | --- | --- | --- |
 | make | 390 KB | 99821 |
 | review | 222 KB | 56773 |
-| plan | 184 KB | 47216 |
+| plan | 185 KB | 47243 |
 | study | 531 KB | 136048 |
 | all | 179 KB | 45792 |
 

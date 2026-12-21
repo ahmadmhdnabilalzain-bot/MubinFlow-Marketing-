@@ -5,7 +5,8 @@ token is counted as four characters unless a line says it was measured.
 
 ## What was upgraded (from git)
 
-141 commits touched the pool's map, scope, cards or door in the last day:
+93 commits touched the pool's map, scope, cards or door in the last day:
+- Regenerate after the web chain-e merge
 - Build parity-scroll-block: pin, sideways track, clip reveal and marquee over
   a mount's children
 - LEDGER 4wt: retrieval judged on paraphrase, held-out, 85 per cent floor
@@ -21,13 +22,12 @@ token is counted as four characters unless a line says it was measured.
   piece at a time
 - LEDGER 4wq: our own site is the website judged run
 - LEDGER 4wp: no verdict before the judging lift counts; judging starts fresh
-- Build parity-cursor-block: one of the 41 cursors placeable by an order
 
-Ingest journal: 279 ingests on 2026-12-20, 2026-12-21.
+Ingest journal: 280 ingests on 2026-12-20, 2026-12-21.
 
 ## What it includes
 
-4885 sources, 27338 KB.
+4886 sources, 27342 KB.
 
 | segment | sources | size |
 | --- | --- | --- |
@@ -36,7 +36,7 @@ Ingest journal: 279 ingests on 2026-12-20, 2026-12-21.
 | taste | 93 | 292 KB |
 | studies | 2758 | 14310 KB |
 | review-bar | 238 | 1243 KB |
-| order-steps | 60 | 396 KB |
+| order-steps | 61 | 399 KB |
 
 - rules: Ban lists, standards and owner rules binding every output
 - craft: How the work is made: playbooks, frameworks, matrices
@@ -48,7 +48,7 @@ Ingest journal: 279 ingests on 2026-12-20, 2026-12-21.
 ## Common knowledge copied into it
 
 1776 sources (10531 KB) are common to every service and copied into this one;
-2356 (12258 KB) are shared with some services; 753 (4550 KB) are this
+2357 (12262 KB) are shared with some services; 753 (4550 KB) are this
 service's own.
 - docs/standards/judge-standards.md (146 KB)
 - skills/measurement/sources.md (124 KB)
@@ -70,7 +70,7 @@ cached prefix; a seat with a shell may open a segment or read a source.
 | --- | --- | --- |
 | make | 453 KB | 115895 |
 | review | 276 KB | 70634 |
-| plan | 241 KB | 61681 |
+| plan | 241 KB | 61708 |
 | study | 594 KB | 151966 |
 | all | 234 KB | 59791 |
 

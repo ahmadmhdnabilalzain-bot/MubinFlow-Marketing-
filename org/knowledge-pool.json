@@ -625,31 +625,31 @@
   },
   "social-content/studies": {
    "files": 2515,
-   "bytes": 12852649
+   "bytes": 12852764
   },
   "social-campaigns/studies": {
    "files": 2686,
-   "bytes": 13807793
+   "bytes": 13807908
   },
   "website/order-steps": {
-   "files": 60,
-   "bytes": 405128
+   "files": 61,
+   "bytes": 408933
   },
   "logo-and-identity/order-steps": {
    "files": 34,
    "bytes": 222592
   },
   "social-content/order-steps": {
-   "files": 48,
-   "bytes": 345695
+   "files": 49,
+   "bytes": 349500
   },
   "seo-geo/order-steps": {
    "files": 21,
    "bytes": 139479
   },
   "social-campaigns/order-steps": {
-   "files": 44,
-   "bytes": 284743
+   "files": 45,
+   "bytes": 288548
   },
   "ugc-photo-video/order-steps": {
    "files": 36,
@@ -676,8 +676,8 @@
    "bytes": 6592296
   },
   "ugc-photo-video/craft": {
-   "files": 1473,
-   "bytes": 9980486
+   "files": 1474,
+   "bytes": 9984517
   },
   "ugc-photo-video/studies": {
    "files": 983,
@@ -25290,9 +25290,9 @@
     "tools.md": [
      "Tools",
      "Verified: 2026-12-14",
-     "06eadd4d7c85f184",
+     "179cb3476c3a28a3",
      "craft",
-     7965
+     8076
     ],
     "uae.md": [
      "The UAE angle for a film editor",
@@ -43351,9 +43351,9 @@
     "SKILL.md": [
      "Video editing",
      "Used by the social media manager, graphic desig...",
-     "f397f20beb19ef70",
+     "9fc018a86181bc3a",
      "craft",
-     8674
+     8789
     ],
     "arabic-titles.md": [
      "Arabic and bilingual titles",
@@ -43473,6 +43473,13 @@
      "08a5936680657397",
      "craft",
      10094
+    ],
+    "edit-bench-steps.md": [
+     "Edit bench steps",
+     "Read when the edit runs on our own bench (`edit...",
+     "d3499cfa6ba94941",
+     "order-steps",
+     3805
     ],
     "export-and-delivery.md": [
      "Export and delivery",

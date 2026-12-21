@@ -12371,6 +12371,20 @@
      "inline": false
     }
    }
+  },
+  {
+   "match": "skills/video-editing/edit-bench-steps.md",
+   "services": [
+    "website",
+    "social-content",
+    "social-campaigns",
+    "ugc-photo-video"
+   ],
+   "in": {
+    "ugc-photo-video": {
+     "segment": "craft"
+    }
+   }
   }
  ]
 }
