@@ -271,5 +271,12 @@
   "grade": "partial",
   "evidence": [],
   "why": "W-RESULT-LESSONS builds results into the lessons loop"
+ },
+ {
+  "id": "4wm",
+  "class": "rule",
+  "grade": "partial",
+  "evidence": [],
+  "why": "W-SOCIAL-CALENDAR builds 72 h floor, 24 h month, preview"
  }
 ]

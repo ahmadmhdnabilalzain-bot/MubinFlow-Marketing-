@@ -3943,3 +3943,17 @@ The owner's words are in
   exported without client data, and reaches the packs only through
   the lead and `pool.mjs ingest`. Unit W-RESULT-LESSONS, after
   W-CLIENT-MEMORY.
+- **4wm** (2026-12-21) Owner: "We always generate everything in
+  advance. So for a client who pays the 8000 dhs package. We ask him
+  about the first day to consider in scheduling. And it has to be 72
+  hours at least from the time he pays. For us we have to generate
+  that whole month content in the first 24 hours and share it with him
+  on the his profile on the app so the review timeline begins. The
+  preview would include the content, caption, hashtags, date and time
+  of scheduling." Rule: the social order asks for the first
+  publishing day, no earlier than 72 hours after payment; the whole
+  month (every piece of the package) is made within 24 hours of
+  payment and shown on the client's profile, each with the piece,
+  caption, hashtags and publishing date and time; the review clock
+  (4ry: 48 hours of silence approves, two revision rounds) starts
+  when the month is shown. Unit W-SOCIAL-CALENDAR.
