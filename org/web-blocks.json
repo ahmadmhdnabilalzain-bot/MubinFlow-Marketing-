@@ -2976,7 +2976,7 @@
           },
           "colour0": {
             "type": "string",
-            "default": "#10151c",
+            "default": "#111111",
             "pattern": "^#[0-9a-fA-F]{6}$"
           },
           "colour1": {
