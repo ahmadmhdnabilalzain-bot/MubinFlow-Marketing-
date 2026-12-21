@@ -57,6 +57,20 @@ report except W-REPO-SURVEY-2. Fresh Sonnet workers started:
   W-CONVERGE, session_01VEtrwneEv2jtJ2cRwEMVMz, branch
   claude/w-converge from claude/w-own-site-3, brief
   docs/briefs/w-converge.md (gates as data, pre-submit check tool).
+- 18:14Z: keys saved on the MubinFlow-Marketing environment (fal,
+  Gemini relay, Google relay, RunPod x3, ElevenLabs, Higgsfield;
+  ScrapeCreators not); its setup script restored (plugins, pnpm,
+  reranker). Owner decisions 4ya (live products only), 4yb (brief v9
+  wording), 4yc (no pick window), 4yd (Fable specs, Sonnet builds).
+  Fable W-CONVERGE stopped at spec (USD 13.93, 773f2f8c,
+  docs/plan/w-converge-spec.md); W-CONVERGE-APPLY (Sonnet,
+  session_01VEtrwo86i78w8S3fZpsEwJ) builds it; artifact_patch only on
+  revise steps. Own-site spend so far USD 156.83, no concept approved.
+  Diagnosis to the owner: concept calls read ~1.3M tokens each, a
+  council plus 27-field documents; Gemini did it in one minute from
+  the brief. Proposed: a short concept path (brief v9 + one-page rival
+  note -> 4-5 concepts with first-screen pictures, visible-fact checks,
+  owner pick). All paid concept runs HELD for the owner's answer.
 - Keys: a card "Save the MubinFlow keys" was offered to the owner; a
   session the lead starts cannot ask for keys, one the owner starts can.
 - Own site: attempt 11 of website-concept was refused by the flow's
