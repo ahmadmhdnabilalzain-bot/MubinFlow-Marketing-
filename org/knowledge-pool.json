@@ -657,7 +657,7 @@
   },
   "website/craft": {
    "files": 1681,
-   "bytes": 10992842
+   "bytes": 10993051
   },
   "logo-and-identity/craft": {
    "files": 886,
@@ -665,7 +665,7 @@
   },
   "social-content/craft": {
    "files": 1556,
-   "bytes": 10271988
+   "bytes": 10272197
   },
   "seo-geo/craft": {
    "files": 948,
@@ -673,11 +673,11 @@
   },
   "social-campaigns/craft": {
    "files": 1639,
-   "bytes": 10848798
+   "bytes": 10849007
   },
   "ugc-photo-video/craft": {
    "files": 1469,
-   "bytes": 9959615
+   "bytes": 9959824
   },
   "ugc-photo-video/studies": {
    "files": 981,
@@ -32558,9 +32558,9 @@
     "recipes-hook-product.md": [
      "Recipes: hooks and product shots",
      "Verified: 2026-12-16",
-     "e8342f2187a74b6d",
+     "086b1d0670da0ac8",
      "craft",
-     6215
+     6424
     ],
     "recipes-proof-list-offer.md": [
      "Recipes: proof, lists, prices and offers",
