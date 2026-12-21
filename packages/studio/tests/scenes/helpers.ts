@@ -7,7 +7,17 @@ import { findChromium } from '../../src/browser';
 
 export const SAMPLE = path.resolve(__dirname, 'sample');
 
+/** Under CI a missing browser or medium is a failure, never a skip. */
+function loud(why: string | null): string | null {
+  if (why && process.env.CI) throw new Error(`CI cannot skip: ${why}`);
+  return why;
+}
+
 export function skipReason(): string | null {
+  return loud(skipWhy());
+}
+
+function skipWhy(): string | null {
   if (!findChromium()) return 'no Chromium found (MARKETING_STUDIO_CHROMIUM)';
   const f = path.resolve(__dirname,
     '../../assets/fonts/IBMPlexSans-Bold.woff2');

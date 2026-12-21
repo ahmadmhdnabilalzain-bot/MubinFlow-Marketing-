@@ -5,7 +5,8 @@ import { describe, expect, it, vi } from "vitest";
 // after that, and only those.
 const made: string[] = [];
 const klass = (name: string) => class {
-  uniforms = { focus: { value: 0 } };
+  uniforms = { focus: { value: 0 },
+    tDither: { value: { dispose() {} } } };
   enabled = true;
   constructor() { made.push(name); }
 };

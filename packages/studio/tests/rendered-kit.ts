@@ -14,7 +14,17 @@ export const ROOT = path.resolve(import.meta.dirname, '..');
 export const ASSETS = path.join(ROOT, 'assets');
 
 /** Why rendered tests cannot run here, or null when they can. */
+/** Under CI a missing browser or medium is a failure, never a skip. */
+function loud(why: string | null): string | null {
+  if (why && process.env.CI) throw new Error(`CI cannot skip: ${why}`);
+  return why;
+}
+
 export function skipReason(): string | null {
+  return loud(skipWhy());
+}
+
+function skipWhy(): string | null {
   if (!findChromium()) return 'no Chromium found (MARKETING_STUDIO_CHROMIUM)';
   for (const f of ['fonts/IBMPlexSans-Bold.woff2', 'standin/scene.webm']) {
     if (!fs.existsSync(path.join(ASSETS, f))) {
