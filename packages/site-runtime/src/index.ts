@@ -107,6 +107,8 @@ export * as webBAr from "./web-b/ar";
 export * as webBAlpha from "./web-b/alpha";
 // web-b hls
 export * as webBHls from "./web-b/hls";
+// fx lanyard
+export * as fxLanyard from "./fx/lanyard";
 // R1: the web block catalogue
 export {
   checkDescriptor, checkSchema, defaultsOf, validateValue,
