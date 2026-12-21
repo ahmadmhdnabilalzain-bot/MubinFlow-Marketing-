@@ -617,7 +617,7 @@
  "segments": {
   "website/studies": {
    "files": 2746,
-   "bytes": 14596142
+   "bytes": 14596563
   },
   "logo-and-identity/studies": {
    "files": 2244,
@@ -625,11 +625,11 @@
   },
   "social-content/studies": {
    "files": 2498,
-   "bytes": 12770352
+   "bytes": 12770773
   },
   "social-campaigns/studies": {
    "files": 2671,
-   "bytes": 13727534
+   "bytes": 13727955
   },
   "website/order-steps": {
    "files": 49,
@@ -656,32 +656,32 @@
    "bytes": 308906
   },
   "website/craft": {
-   "files": 1682,
-   "bytes": 11006672
+   "files": 1683,
+   "bytes": 11012969
   },
   "logo-and-identity/craft": {
    "files": 886,
    "bytes": 6085844
   },
   "social-content/craft": {
-   "files": 1558,
-   "bytes": 10281908
+   "files": 1559,
+   "bytes": 10288205
   },
   "seo-geo/craft": {
    "files": 948,
    "bytes": 6588927
   },
   "social-campaigns/craft": {
-   "files": 1640,
-   "bytes": 10855971
+   "files": 1641,
+   "bytes": 10862268
   },
   "ugc-photo-video/craft": {
-   "files": 1469,
-   "bytes": 9959605
+   "files": 1472,
+   "bytes": 9976994
   },
   "ugc-photo-video/studies": {
    "files": 981,
-   "bytes": 5493259
+   "bytes": 5493680
   },
   "seo-geo/studies": {
    "files": 828,
@@ -32234,9 +32234,9 @@
     "SKILL.md": [
      "Motion design",
      "Used by the motion designer, the graphic design...",
-     "32ed517a01f65197",
+     "c668d46631cf1c32",
      "craft",
-     12517
+     12576
     ],
     "animated-data.md": [
      "Animated data",
@@ -32621,9 +32621,9 @@
     "sources.md": [
      "Sources",
      "Every source below was opened on the retrieval...",
-     "eeba6f5710760b3b",
+     "661570082d7f04b9",
      "studies",
-     48532
+     48613
     ],
     "studied-motion.md": [
      "What the studied pieces that move teach",
@@ -32708,6 +32708,13 @@
      "de0c5318e719ed4c",
      "craft",
      6965
+    ],
+    "transition-timings.md": [
+     "Transition timings by job",
+     "Verified: 2026-12-21 (timings adopted from the...",
+     "f4205a7a58c6603f",
+     "craft",
+     6238
     ],
     "transitions.md": [
      "Transitions between scenes",
@@ -42980,9 +42987,9 @@
     "SKILL.md": [
      "Video editing",
      "Used by the social media manager, graphic desig...",
-     "b11967f98b74d2c4",
+     "a5f963fdcb0a5f37",
      "craft",
-     8367
+     8546
     ],
     "arabic-titles.md": [
      "Arabic and bilingual titles",
@@ -43110,6 +43117,13 @@
      "craft",
      11365
     ],
+    "export-review.md": [
+     "Reviewing a delivered file",
+     "Verified: 2026-12-21 (tool run on rendered test...",
+     "b51249019ff16fff",
+     "craft",
+     4831
+    ],
     "feedback-notes.md": [
      "Feedback notes",
      "Read when reviewing a cut and returning notes t...",
@@ -43233,6 +43247,13 @@
      "craft",
      5700
     ],
+    "pace-review.md": [
+     "Pace review of a rough cut",
+     "Verified: 2026-12-21 (tool run on rendered test...",
+     "3dd68c290365588d",
+     "craft",
+     6082
+    ],
     "problem-solving.md": [
      "Problem-solving",
      "Read when footage is limited, audio is flawed,...",
@@ -43271,9 +43292,9 @@
     "sources.md": [
      "Sources",
      "audio signals",
-     "26478b1c2630e0d6",
+     "a159f6e4a42360a5",
      "studies",
-     19295
+     19635
     ],
     "storytelling.md": [
      "Storytelling judgement",
