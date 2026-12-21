@@ -217,6 +217,7 @@ export * from "./marketing-product-sitebar";
 export * from "./marketing-product-stored";
 export * from "./marketing-product-switch";
 export * from "./marketing-product-ugc";
+export * from "./marketing-talent";
 export * from "./marketing-promises";
 export * from "./marketing-public-figures";
 export * from "./marketing-reference-index";

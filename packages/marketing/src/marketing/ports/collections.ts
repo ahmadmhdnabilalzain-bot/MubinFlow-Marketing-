@@ -69,6 +69,7 @@ import {
   MarketingJobRequestRouting, marketingRequestRoutingKey, MarketingHelpTicket,
   MarketingJobDelivery, marketingDeliveryKey, MarketingClientMessage,
   MarketingFollowUp, MarketingAssetRecord, marketingAssetKey,
+  MarketingTalent,
 } from "@payroll/contract";
 import { MarketingGateRecord } from "../services/gate-record";
 import { MarketingPlanShown } from "../services/plan-shown";
@@ -190,6 +191,9 @@ export const MARKETING_COLLECTIONS = {
   "service-order": def(MarketingServiceOrder, (r) => r.id),
   "paid-request": def(MarketingPaidRequest, (r) => r.order, true),
   "ugc-request": def(MarketingUgcRequest, (r) => r.id),
+  // Outside talent who signed up (LEDGER 4wc); held under the
+  // operator's own client, never orderable by a client.
+  talent: def(MarketingTalent, (r) => r.id, true),
   "ugc-strike": def(MarketingUgcStrike, (r) => `${r.creator}/${r.request}`,
     true),
   "service-price": def(MarketingServicePrice,
