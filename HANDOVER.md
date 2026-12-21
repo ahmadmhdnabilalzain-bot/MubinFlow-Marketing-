@@ -2,7 +2,7 @@
 
 ## START HERE (lead, 20 December 2026: new account)
 
-Updated: 2026-12-21T02:30Z
+Updated: 2026-12-21T02:50Z
 
 Rule 4uw: the lead pushes this file at least every 30 minutes while
 work runs. Live state is in "Running now" below. Rule 4ux: when load
@@ -13,6 +13,17 @@ Integration branch is now `claude/magical-wright-yhgtbn` (it holds all
 of `claude/keen-hawking-l3f8cw`). Older state is in
 `docs/history/handover-archive.md`.
 
+- 02:50: merged W-DEBT-4 (13 rules now enforced by tests),
+  FIX-GREEN-2 items 6-10 (pnpm typecheck green except runner
+  spend.d.mts, being fixed), rows-reach logo and seo-geo (no rows
+  closable yet: logo's 16 by-design rows need an owner ruling; SEO
+  lacks an order reach proof). Found: about 2,900 client Arabic
+  strings still in code; W-ARABIC-MOVE-1..6 move and gate them.
+  Found: create pass, edit pass and blind bar test not in the live
+  concept flow; W-CONCEPT-WIRE wires them (director-led five behind
+  a flag, 4vu). W-REACH-SEO proves an SEO order reaches the fixes.
+  Arabic gate spend so far USD 35.14 (4vx: no cap). Only red rules
+  test: ledger-map 4mx (debts due 20 Dec; W-DEBT-1,2,3,5 running).
 - 02:30: merged review reach-mm (11 bugs fixed: entity decoding,
   double escaping, bake file keys, two side doors into the page),
   capc-wire follow-ups (banned-block marks, font re-layout, dispose
