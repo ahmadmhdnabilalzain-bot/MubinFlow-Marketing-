@@ -60,7 +60,7 @@ export function mountMasonry(root: HTMLElement, env: { reducedMotion: boolean },
   const gap = o.gap ?? 16, min = o.minColumn ?? 220, extra = o.extra ?? 0;
   const items = Array.from(root.children) as HTMLElement[];
   const ratios = items.map(ratioOf);
-  reserve(root);
+  const unreserve = reserve(root);
   root.style.position = "relative";
   let last: MasonryLayout = { placements: [], height: 0, columns: 0 };
   let first = true;
@@ -88,7 +88,7 @@ export function mountMasonry(root: HTMLElement, env: { reducedMotion: boolean },
       for (const k of APPLIED) el.style.removeProperty(k);
     }
     root.style.removeProperty("height");
-    unmark(root);
+    unmark(root); unreserve();
   } };
 }
 
