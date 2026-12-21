@@ -73,8 +73,8 @@ const slow = await offerFirstDay(recs, CLIENT, order, now0,
   { ahead: 140, perHour: 3 });
 out('intake.capacity', { moved: slow.moved, earliest: slow.earliest,
   why: (await recs.get('social-capacity', `${CLIENT}/${order}`))?.why });
-out('intake.capacity-ok', capacityOf(now0, { ...pkg.perMonth, motion: 6, cinematic: 10 },
-  { ahead: 0, perHour: 12 }));
+out('intake.capacity-ok', capacityOf(now0, { ...pkg.perMonth,
+  motion: 6, cinematic: 10 }, { ahead: 0, perHour: 12 }));
 const chosen = await setFirstDay(recs, CLIENT, order, '2026-12-28', now0);
 out('intake.chosen', chosen);
 
