@@ -1,5 +1,11 @@
 # Handover
 
+> STOP NOTICE (owner, 21 Dec 17:03Z): every session of the owner's OLD
+> account (lead session_01MHFn2q..., W-OWN-SITE-3, FIX-SUITE-3,
+> W-REPO-SURVEY-2) must stop now: run no paid step, no
+> website-concept, and push nothing more. The new lead
+> (session_01VEtrwk35GCShxK7z6Jiygu) owns every unit.
+
 ## START HERE (lead on the owner's next account, from 21 December)
 
 Updated: 2026-12-21T16:31Z (new lead)
