@@ -1,0 +1,27 @@
+{"pack":"external/blender-compositing","dirs":[
+ {"dir":"","files":[
+  {"file":
+   "PROVENANCE.md",
+   "hash":"d87b7ba1a8",
+   "tags":[
+   "skills","file","read","scripts","agents","blender","folder","line"
+  ],"sections":[
+   [1,1,"Provenance: blender-compositing"],
+   [15,2,"Vetting"],
+   [30,2,"What was changed, and why"],
+   [34,2,"Where our pack wins"],
+   [40,2,"What was left out"]
+  ]},
+  {"file":
+   "SKILL.md",
+   "hash":"3a6e5f0f0d",
+   "tags":[
+   "render","effects","blend","exposure","group","plate","check","grade"
+  ],"sections":[
+   [10,1,"Compositing and finishing"],
+   [14,2,"Inspect first"],
+   [26,2,"Build a reversible effect"],
+   [41,2,"Verify the handoff"]
+  ]}
+ ]}
+]}

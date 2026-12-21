@@ -1,0 +1,27 @@
+{"pack":"external/blender-camera-framing","dirs":[
+ {"dir":"","files":[
+  {"file":
+   "PROVENANCE.md",
+   "hash":"dbb238040d",
+   "tags":[
+   "skills","file","read","scripts","agents","blender","folder","line"
+  ],"sections":[
+   [1,1,"Provenance: blender-camera-framing"],
+   [15,2,"Vetting"],
+   [30,2,"What was changed, and why"],
+   [34,2,"Where our pack wins"],
+   [40,2,"What was left out"]
+  ]},
+  {"file":
+   "SKILL.md",
+   "hash":"ade90c1bcd",
+   "tags":[
+   "camera","framing","blend","frame","shot","check","safe","product"
+  ],"sections":[
+   [10,1,"Camera framing"],
+   [14,2,"Check the shot before moving anything"],
+   [27,2,"Fit a separate camera"],
+   [50,2,"Read the evidence"]
+  ]}
+ ]}
+]}

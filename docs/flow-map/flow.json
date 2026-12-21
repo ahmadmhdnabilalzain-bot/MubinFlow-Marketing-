@@ -7389,7 +7389,19 @@
         "web-developer",
         "web-library",
         "website-guide",
+        "external/_blender-bridge",
         "external/_bridge",
+        "external/blender-animation",
+        "external/blender-asset-qa",
+        "external/blender-camera-framing",
+        "external/blender-compositing",
+        "external/blender-core",
+        "external/blender-export-pipelines",
+        "external/blender-geometry-nodes",
+        "external/blender-lighting-lookdev",
+        "external/blender-rendering",
+        "external/blender-simulation",
+        "external/blender-video-editing",
         "external/explainer-default",
         "external/explainer-engaging",
         "external/explainer-high-energy",
@@ -7447,7 +7459,19 @@
         "uae-market",
         "video-production",
         "website-guide",
+        "external/_blender-bridge",
         "external/_bridge",
+        "external/blender-animation",
+        "external/blender-asset-qa",
+        "external/blender-camera-framing",
+        "external/blender-compositing",
+        "external/blender-core",
+        "external/blender-export-pipelines",
+        "external/blender-geometry-nodes",
+        "external/blender-lighting-lookdev",
+        "external/blender-rendering",
+        "external/blender-simulation",
+        "external/blender-video-editing",
         "external/explainer-default",
         "external/explainer-engaging",
         "external/explainer-high-energy",
@@ -7608,6 +7632,18 @@
         "web-developer",
         "web-library",
         "website-guide",
+        "external/_blender-bridge",
+        "external/blender-animation",
+        "external/blender-asset-qa",
+        "external/blender-camera-framing",
+        "external/blender-compositing",
+        "external/blender-core",
+        "external/blender-export-pipelines",
+        "external/blender-geometry-nodes",
+        "external/blender-lighting-lookdev",
+        "external/blender-rendering",
+        "external/blender-simulation",
+        "external/blender-video-editing",
         "external/risk-assessment"
       ],
       "websiteGuide": true
@@ -7652,7 +7688,19 @@
         "taste",
         "uae-market",
         "web-library",
-        "website-guide"
+        "website-guide",
+        "external/_blender-bridge",
+        "external/blender-animation",
+        "external/blender-asset-qa",
+        "external/blender-camera-framing",
+        "external/blender-compositing",
+        "external/blender-core",
+        "external/blender-export-pipelines",
+        "external/blender-geometry-nodes",
+        "external/blender-lighting-lookdev",
+        "external/blender-rendering",
+        "external/blender-simulation",
+        "external/blender-video-editing"
       ],
       "websiteGuide": true
     }
@@ -7937,9 +7985,189 @@
         }
       }
     },
+    "external/_blender-bridge": {
+      "id": "external/_blender-bridge",
+      "path": "skills/external/_blender-bridge",
+      "exists": true,
+      "validation": "not-in-packs-json",
+      "rules": {
+        "checklists": 0,
+        "frameworks": 0,
+        "playbooks": 0,
+        "named": {
+          "count": 0,
+          "files": []
+        }
+      }
+    },
     "external/_bridge": {
       "id": "external/_bridge",
       "path": "skills/external/_bridge",
+      "exists": true,
+      "validation": "not-in-packs-json",
+      "rules": {
+        "checklists": 0,
+        "frameworks": 0,
+        "playbooks": 0,
+        "named": {
+          "count": 0,
+          "files": []
+        }
+      }
+    },
+    "external/blender-animation": {
+      "id": "external/blender-animation",
+      "path": "skills/external/blender-animation",
+      "exists": true,
+      "validation": "not-in-packs-json",
+      "rules": {
+        "checklists": 0,
+        "frameworks": 0,
+        "playbooks": 0,
+        "named": {
+          "count": 0,
+          "files": []
+        }
+      }
+    },
+    "external/blender-asset-qa": {
+      "id": "external/blender-asset-qa",
+      "path": "skills/external/blender-asset-qa",
+      "exists": true,
+      "validation": "not-in-packs-json",
+      "rules": {
+        "checklists": 0,
+        "frameworks": 0,
+        "playbooks": 0,
+        "named": {
+          "count": 0,
+          "files": []
+        }
+      }
+    },
+    "external/blender-camera-framing": {
+      "id": "external/blender-camera-framing",
+      "path": "skills/external/blender-camera-framing",
+      "exists": true,
+      "validation": "not-in-packs-json",
+      "rules": {
+        "checklists": 0,
+        "frameworks": 0,
+        "playbooks": 0,
+        "named": {
+          "count": 0,
+          "files": []
+        }
+      }
+    },
+    "external/blender-compositing": {
+      "id": "external/blender-compositing",
+      "path": "skills/external/blender-compositing",
+      "exists": true,
+      "validation": "not-in-packs-json",
+      "rules": {
+        "checklists": 0,
+        "frameworks": 0,
+        "playbooks": 0,
+        "named": {
+          "count": 0,
+          "files": []
+        }
+      }
+    },
+    "external/blender-core": {
+      "id": "external/blender-core",
+      "path": "skills/external/blender-core",
+      "exists": true,
+      "validation": "not-in-packs-json",
+      "rules": {
+        "checklists": 0,
+        "frameworks": 0,
+        "playbooks": 0,
+        "named": {
+          "count": 0,
+          "files": []
+        }
+      }
+    },
+    "external/blender-export-pipelines": {
+      "id": "external/blender-export-pipelines",
+      "path": "skills/external/blender-export-pipelines",
+      "exists": true,
+      "validation": "not-in-packs-json",
+      "rules": {
+        "checklists": 0,
+        "frameworks": 0,
+        "playbooks": 0,
+        "named": {
+          "count": 0,
+          "files": []
+        }
+      }
+    },
+    "external/blender-geometry-nodes": {
+      "id": "external/blender-geometry-nodes",
+      "path": "skills/external/blender-geometry-nodes",
+      "exists": true,
+      "validation": "not-in-packs-json",
+      "rules": {
+        "checklists": 0,
+        "frameworks": 0,
+        "playbooks": 0,
+        "named": {
+          "count": 0,
+          "files": []
+        }
+      }
+    },
+    "external/blender-lighting-lookdev": {
+      "id": "external/blender-lighting-lookdev",
+      "path": "skills/external/blender-lighting-lookdev",
+      "exists": true,
+      "validation": "not-in-packs-json",
+      "rules": {
+        "checklists": 0,
+        "frameworks": 0,
+        "playbooks": 0,
+        "named": {
+          "count": 0,
+          "files": []
+        }
+      }
+    },
+    "external/blender-rendering": {
+      "id": "external/blender-rendering",
+      "path": "skills/external/blender-rendering",
+      "exists": true,
+      "validation": "not-in-packs-json",
+      "rules": {
+        "checklists": 0,
+        "frameworks": 0,
+        "playbooks": 0,
+        "named": {
+          "count": 0,
+          "files": []
+        }
+      }
+    },
+    "external/blender-simulation": {
+      "id": "external/blender-simulation",
+      "path": "skills/external/blender-simulation",
+      "exists": true,
+      "validation": "not-in-packs-json",
+      "rules": {
+        "checklists": 0,
+        "frameworks": 0,
+        "playbooks": 0,
+        "named": {
+          "count": 0,
+          "files": []
+        }
+      }
+    },
+    "external/blender-video-editing": {
+      "id": "external/blender-video-editing",
+      "path": "skills/external/blender-video-editing",
       "exists": true,
       "validation": "not-in-packs-json",
       "rules": {
@@ -8682,9 +8910,104 @@
       ]
     },
     {
+      "pack": "external/_blender-bridge",
+      "gap": [
+        "a role loads skills/external/_blender-bridge,",
+        "which org/packs.json does not list: not",
+        "validated"
+      ]
+    },
+    {
       "pack": "external/_bridge",
       "gap": [
         "a role loads skills/external/_bridge, which",
+        "org/packs.json does not list: not validated"
+      ]
+    },
+    {
+      "pack": "external/blender-animation",
+      "gap": [
+        "a role loads skills/external/blender-animation,",
+        "which org/packs.json does not list: not",
+        "validated"
+      ]
+    },
+    {
+      "pack": "external/blender-asset-qa",
+      "gap": [
+        "a role loads skills/external/blender-asset-qa,",
+        "which org/packs.json does not list: not",
+        "validated"
+      ]
+    },
+    {
+      "pack": "external/blender-camera-framing",
+      "gap": [
+        "a role loads",
+        "skills/external/blender-camera-framing, which",
+        "org/packs.json does not list: not validated"
+      ]
+    },
+    {
+      "pack": "external/blender-compositing",
+      "gap": [
+        "a role loads",
+        "skills/external/blender-compositing, which",
+        "org/packs.json does not list: not validated"
+      ]
+    },
+    {
+      "pack": "external/blender-core",
+      "gap": [
+        "a role loads skills/external/blender-core, which",
+        "org/packs.json does not list: not validated"
+      ]
+    },
+    {
+      "pack": "external/blender-export-pipelines",
+      "gap": [
+        "a role loads skills/external/",
+        "blender-export-pipelines, which org/packs.json",
+        "does not list: not validated"
+      ]
+    },
+    {
+      "pack": "external/blender-geometry-nodes",
+      "gap": [
+        "a role loads",
+        "skills/external/blender-geometry-nodes, which",
+        "org/packs.json does not list: not validated"
+      ]
+    },
+    {
+      "pack": "external/blender-lighting-lookdev",
+      "gap": [
+        "a role loads skills/external/",
+        "blender-lighting-lookdev, which org/packs.json",
+        "does not list: not validated"
+      ]
+    },
+    {
+      "pack": "external/blender-rendering",
+      "gap": [
+        "a role loads skills/external/blender-rendering,",
+        "which org/packs.json does not list: not",
+        "validated"
+      ]
+    },
+    {
+      "pack": "external/blender-simulation",
+      "gap": [
+        "a role loads skills/external/blender-simulation,",
+        "which org/packs.json does not list: not",
+        "validated"
+      ]
+    },
+    {
+      "pack": "external/blender-video-editing",
+      "gap": [
+        "a role loads",
+        "skills/external/blender-video-editing, which",
         "org/packs.json does not list: not validated"
       ]
     },

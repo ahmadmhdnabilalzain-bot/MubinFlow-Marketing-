@@ -1,0 +1,27 @@
+{"pack":"external/blender-video-editing","dirs":[
+ {"dir":"","files":[
+  {"file":
+   "PROVENANCE.md",
+   "hash":"5eeb5ab6d5",
+   "tags":[
+   "skills","file","read","scripts","blender","agents","edit","folder"
+  ],"sections":[
+   [1,1,"Provenance: blender-video-editing"],
+   [15,2,"Vetting"],
+   [31,2,"What was changed, and why"],
+   [35,2,"Where our pack wins"],
+   [43,2,"What was left out"]
+  ]},
+  {"file":
+   "SKILL.md",
+   "hash":"c9764abf84",
+   "tags":[
+   "track","clip","edit","shots","camera","strips","scene","solve"
+  ],"sections":[
+   [10,1,"Video editing and motion tracking"],
+   [14,2,"Assemble an edit"],
+   [36,2,"Solve a camera in a live window"],
+   [53,2,"Blender 5.x details"]
+  ]}
+ ]}
+]}

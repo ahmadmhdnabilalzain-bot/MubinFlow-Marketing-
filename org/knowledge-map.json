@@ -12201,6 +12201,111 @@
      "segment": "craft"
     }
    }
+  },
+  {
+   "match": "skills/external/_blender-bridge",
+   "services": [
+    "website",
+    "social-content",
+    "social-campaigns",
+    "logo-and-identity"
+   ]
+  },
+  {
+   "match": "skills/external/blender-core",
+   "services": [
+    "website",
+    "social-content",
+    "social-campaigns",
+    "logo-and-identity"
+   ]
+  },
+  {
+   "match": "skills/external/blender-animation",
+   "services": [
+    "website",
+    "social-content",
+    "social-campaigns",
+    "logo-and-identity"
+   ]
+  },
+  {
+   "match": "skills/external/blender-camera-framing",
+   "services": [
+    "website",
+    "social-content",
+    "social-campaigns",
+    "logo-and-identity"
+   ]
+  },
+  {
+   "match": "skills/external/blender-lighting-lookdev",
+   "services": [
+    "website",
+    "social-content",
+    "social-campaigns",
+    "logo-and-identity"
+   ]
+  },
+  {
+   "match": "skills/external/blender-rendering",
+   "services": [
+    "website",
+    "social-content",
+    "social-campaigns",
+    "logo-and-identity"
+   ]
+  },
+  {
+   "match": "skills/external/blender-compositing",
+   "services": [
+    "website",
+    "social-content",
+    "social-campaigns",
+    "logo-and-identity"
+   ]
+  },
+  {
+   "match": "skills/external/blender-export-pipelines",
+   "services": [
+    "website",
+    "social-content",
+    "social-campaigns"
+   ]
+  },
+  {
+   "match": "skills/external/blender-asset-qa",
+   "services": [
+    "website",
+    "social-content",
+    "social-campaigns",
+    "logo-and-identity"
+   ]
+  },
+  {
+   "match": "skills/external/blender-geometry-nodes",
+   "services": [
+    "website",
+    "social-content",
+    "social-campaigns",
+    "logo-and-identity"
+   ]
+  },
+  {
+   "match": "skills/external/blender-simulation",
+   "services": [
+    "website",
+    "social-content",
+    "social-campaigns"
+   ]
+  },
+  {
+   "match": "skills/external/blender-video-editing",
+   "services": [
+    "website",
+    "social-content",
+    "social-campaigns"
+   ]
   }
  ]
 }
