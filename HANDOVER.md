@@ -2,7 +2,7 @@
 
 ## START HERE (lead, 20 December 2026: new account)
 
-Updated: 2026-12-21T04:50Z
+Updated: 2026-12-21T05:10Z
 
 Rule 4uw: the lead pushes this file at least every 30 minutes while
 work runs. Live state is in "Running now" below. Rule 4ux: when load
@@ -13,6 +13,13 @@ Integration branch is now `claude/magical-wright-yhgtbn` (it holds all
 of `claude/keen-hawking-l3f8cw`). Older state is in
 `docs/history/handover-archive.md`.
 
+- 05:10: workers done, branches in or to merge: cap-soc-static (10 of
+  11 rows; t15 people waits on the review hold), FIX-STUDIO-RENDERED
+  (studio 1898 pass; new CI job studio-tests fetches real media),
+  w-arabic-move-1 and 4 (seat tier refused by their auto mode; the lead
+  runs it). Seat-tier gate running from the lead for 33 groups after a
+  LanguageTool restart (first pass held: checker down). Fixer for the
+  last suite failures still running. W-METER-CEILINGS running.
 - 04:50: into the branch: cap-web-orders (24 rows), cap-soc-film (4),
   cap-soc-3d (6), fix-film-describe, cap-web-bake (5), cap-scene-chat
   (1), fix-followups-7 (5 of 6), w-arabic-move-3 and 5. No client
