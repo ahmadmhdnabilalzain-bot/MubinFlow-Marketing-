@@ -284,6 +284,23 @@ first time.
   recording:string="recording.mp4", longEdge:number=1280 FALLBACK: a <p>
   caption in the client's words; "recording" must be an order video file; the
   page gets a clip. Budget: 1.0 KB gzip. RTL: yes.
+- mockup-still: The client's own picture printed on a posed, lit mockup (a
+  box, a bag, a phone, a shirt and 42 more) and written as a PNG. props:
+  recipe:device | phone-duo | rock-phone | hand | fold | wide-fold | laptop |
+  night-laptop | slim-laptop | rock-laptop | tablet | rock-tablet |
+  slate-tablet | daylight | desktop | home-display | smart-display | watch |
+  credit-card | card | dune-card | id-badge | lanyard | glass-tile | cube-box
+  | ajar-box | open-box | gable-box | matchbox | shipping-box | carrier |
+  mailer | chips-bag | coffee-bag | coffee-pouch | coffee-bean-bed | tote-bag
+  | t-shirt | cap | billboard | signboard | banner | stage | vial | lighter |
+  chopsticks="device", design:string="design.png", pose:hero | front | angled
+  | side | back | top | overhead | high | low | standing | leaning | tilt |
+  table | tabletop | flat | studio | turned | held | cover | lifted | corner |
+  above | close-up | wide | photo | full | cap | patch="standing", frame:4:5 |
+  1:1 | 9:16 | 16:9="4:5", longEdge:number=1000 FALLBACK: a <p> in the
+  client's own words, used as the alt text; "design" must be an order picture
+  (png, jpg or webp), "recipe" one of the 46 and "pose" one that recipe
+  offers; the page gets a PNG of the mockup. Budget: 1.0 KB gzip. RTL: yes.
 - msdf-text: Sharp text and numbers drawn inside a 3D scene from a
   signed-distance atlas. props: text:string="Dubai", size:number=1,
   maxWidth:number=8, dir:auto | ltr | rtl="auto", align:start | center |

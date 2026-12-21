@@ -12,6 +12,7 @@ import { parseMounts, plainOf, schemaTools } from './web-mounts.mjs';
 import { bakeMockup, digest } from './web-bake-clip.mjs';
 import { decodeEntities } from './html-entities.mjs';
 import { bakeEmbed, bakeSequence, bakeShaderLoop } from './web-bake-gen.mjs';
+import { bakeMockupStill, MOCKUP_STILLS_MAX } from './web-bake-still.mjs';
 
 const ROOT = path.resolve(path.dirname(new URL(import.meta.url).pathname),
   '..', '..');
@@ -34,7 +35,8 @@ const run = (cmd, args, opt) => {
 export const BAKES = { 'stylise-picture': 'a picture and an SVG',
   'video-fx-clip': 'a clip', 'mockup-screen-clip': 'a clip',
   'scene-sequence': 'a clip', 'shader-author-loop': 'a clip',
-  'embed-target': 'the files of one target, linked' };
+  'embed-target': 'the files of one target, linked',
+  'mockup-still': 'a picture' };
 export const BAKED_VIDEO = 'baked-video';
 /** Each mockup bake starts its own Chromium (software WebGL) and plays
  * the recording on a device: measured here at about 6.2 s a bake, one
@@ -121,7 +123,7 @@ const MAKERS = { 'stylise-picture': bakeStylise,
   'mockup-screen-clip': (a) => bakeMockup({ ...a,
     words: plainOf(a.m.inner) }),
   'scene-sequence': bakeSequence, 'shader-author-loop': bakeShaderLoop,
-  'embed-target': bakeEmbed };
+  'embed-target': bakeEmbed, 'mockup-still': bakeMockupStill };
 const GONE = /\sdata-mf-(block|props)\s*=\s*("[^"]*"|'[^']*')/gi;
 const attrsOf = (open) => open.replace(GONE, '');
 
@@ -136,6 +138,10 @@ export async function bakeAll(html, ctx, cat) {
   if (clips > MOCKUP_BAKES_MAX) return { html, baked, faults: [`the page `
     + `places ${clips} mockup-screen-clip blocks; ${MOCKUP_BAKES_MAX} is `
     + 'the most (each one is baked in its own browser, about 6 seconds)'] };
+  const stills = mounts.filter((x) => x.id === 'mockup-still').length;
+  if (stills > MOCKUP_STILLS_MAX) return { html, baked, faults: [`the page `
+    + `places ${stills} mockup-still blocks; ${MOCKUP_STILLS_MAX} is the `
+    + 'most (each one is baked in its own browser, about 6 seconds)'] };
   let out = html;
   const t = await schemaTools();
   for (const m of mounts.reverse()) {
