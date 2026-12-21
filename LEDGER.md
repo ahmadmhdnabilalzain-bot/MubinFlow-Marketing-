@@ -3886,3 +3886,5 @@ The owner's words are in
   meetings. Exclude them" (read as "No studio brief and meetings").
   Rule: we offer no edit-any-time-in-an-app feature and no studio
   brief or meetings; those rival rows are an exception, not a gap.
+- **4we** (2026-12-21) Owner: "Yes move the dates of 4k after launch".
+  Rule: the 4K debt (4vz) is due 2027-01-21, after the launch.

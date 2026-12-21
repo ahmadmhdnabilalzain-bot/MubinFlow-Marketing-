@@ -209,5 +209,14 @@
       "tools/ledger-map.test.mjs"
     ],
     "why": "the app-edit and studio-meeting exception kinds are briefed"
+  },
+  {
+    "id": "4we",
+    "class": "fact",
+    "grade": "enforced",
+    "evidence": [
+      "tools/ledger-map.test.mjs"
+    ],
+    "why": "the 4vz debt date in org/ledger-debt.json"
   }
 ]
