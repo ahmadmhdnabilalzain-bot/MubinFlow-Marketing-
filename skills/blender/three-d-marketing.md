@@ -13,6 +13,11 @@ three-d-geometry-nodes.md, three-d-simulations.md,
 three-d-grease-pencil.md, three-d-arabic-text.md and
 three-d-compositor-handoffs.md.
 
+Fits: product shots, 3D type, packshots and turntables built in Blender.
+
+Not for: engine choice and cost (render-engines-and-cost.md) or brand colour
+handling (colour-ocio-aces.md); a client's own product is shown as it is.
+
 ## Product shot, step by step
 
 1. **Get the truth**: dimensions, finish, colour values from the

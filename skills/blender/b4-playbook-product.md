@@ -9,6 +9,11 @@ Read for: a hero product film from brief to FFmpeg finish. Methods:
 `b4-product-films.md`. Older general product rules:
 `playbook-product.md` and `playbook-3d-routes.md`.
 
+Fits: a hero product film from brief to FFmpeg finish.
+
+Not for: the older general product rules, which are in playbook-product.md and
+playbook-3d-routes.md.
+
 ## Trigger
 
 A product (dimensions, finish, label artwork, brand colours), a hero

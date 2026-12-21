@@ -11,6 +11,12 @@ and card prices are in
 [render-engines-and-cost.md](../../render-engines-and-cost.md); cloth
 and particles in [three-d-simulations.md](../../three-d-simulations.md).
 
+Fits: baking fire, smoke and rigid bodies from a script, sizing the disk and
+pricing a physics shot before promising it.
+
+Not for: procedural motion without physics, which is three-d-geometry-
+nodes.md.
+
 ## Choosing
 
 Kind of brief: what fits, what does not, and why. Say in the job note

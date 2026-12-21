@@ -14,6 +14,12 @@ before relying on an option.
 
 Verified: 2026-12-06
 
+Fits: a piece a code renderer draws frame by frame: a frame number in, a
+picture out, FFmpeg encodes.
+
+Not for: choosing the tool (toolbox.md) or one tool's skeleton and commands,
+which are in that tool's own file.
+
 ## The idea
 
 A video is a function of the frame number: the renderer gives a

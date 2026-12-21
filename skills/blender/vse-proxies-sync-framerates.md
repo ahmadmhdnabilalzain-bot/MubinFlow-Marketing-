@@ -4,6 +4,10 @@ Verified: 2026-12-10 (Blender 5.3).
 
 Read for: heavy footage, mixed frame rates, and audio drift.
 
+Fits: heavy footage, mixed frame rates and audio drift.
+
+Not for: cutting a timeline, which is vse-cutting.md.
+
 ## Proxies
 
 - A proxy is a lower-quality or lower-resolution copy used for

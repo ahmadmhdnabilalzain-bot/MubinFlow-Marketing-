@@ -1574,12 +1574,13 @@
  {
   "id": "4rn",
   "class": "rule",
-  "grade": "partial",
+  "grade": "enforced",
   "evidence": [
-   "packages/worker-service/tests/logo-order.test.ts",
-   "packages/worker-service/tests/logo-ports.test.ts"
+   "tools/pick-lock.test.mjs",
+   "test: a pick inside its five minutes is not on the order; the",
+   "test: order waits for the lock; then the pick joins it",
+   "packages/worker-service/tests/logo-order.test.ts"
   ],
-  "fix": "Logo order proved live: docs/verification/w-n2-logo-run.txt",
   "why": "owner: concept pick can change for 5 minutes, then locks"
  },
  {
@@ -1623,8 +1624,12 @@
  {
   "id": "4rr",
   "class": "rule",
-  "grade": "missing",
-  "evidence": [],
+  "grade": "enforced",
+  "evidence": [
+   "tools/packs-match-rules.test.mjs",
+   "test: 4rk 4rn 4rq 4rr 4rs: the packs teach the order rules; 4rk",
+   "test: 4rn 4rq 4rr 4rs: a framework missing a rule is caught"
+  ],
   "why": "owner: we write and rework all site text; skills in code"
  },
  {
@@ -1671,8 +1676,14 @@
  {
   "id": "4ry",
   "class": "rule",
-  "grade": "missing",
-  "evidence": [],
+  "grade": "enforced",
+  "evidence": [
+   "packages/worker-service/tests/silence.test.ts",
+   "packages/engine/tests/marketing/silence.test.ts",
+   "packages/engine/tests/marketing/revisions.test.ts",
+   "packages/marketing/tests/marketing/services/pay-and-revisions.test.ts",
+   "lab/w-site-mubinflow/4ry-run.txt"
+  ],
   "why": "owner: content preview email, 48 h, one free revision"
  },
  {
@@ -1709,8 +1720,15 @@
  {
   "id": "4sd",
   "class": "rule",
-  "grade": "partial",
-  "evidence": [],
+  "grade": "enforced",
+  "evidence": [
+   "tools/check-ui-bans-more.test.mjs",
+   "test: every gate from the 200 has a planted-fault case",
+   "tools/check-ui-bans.test.mjs",
+   "test: ratchet: a new breach fails, an old one passes",
+   "tools/model-door.test.mjs",
+   "test: planted: no ui-bans module in the set is refused"
+  ],
   "why": "register: 16 of 21 items are code with a planted fault"
  },
  {
@@ -1804,8 +1822,13 @@
  {
   "id": "4sn",
   "class": "rule",
-  "grade": "missing",
-  "evidence": [],
+  "grade": "enforced",
+  "evidence": [
+   "tools/rival-gaps.test.mjs",
+   "test: the gate refuses a service with an open row; planted: one",
+   "test: open row blocks an otherwise closed service; planted: a",
+   "test: missing aspect for a rival is named"
+  ],
   "why": "owner: nothing a rival can do that we cannot"
  },
  {
@@ -1973,8 +1996,14 @@
  {
   "id": "4te",
   "class": "rule",
-  "grade": "missing",
-  "evidence": [],
+  "grade": "enforced",
+  "evidence": [
+   "tools/read-back-facts.test.mjs",
+   "test: amendments 6 and 7 add the products, pages and upgrade",
+   "test: facts; planted: the products list, pages and upgrade rule",
+   "test: each missing",
+   "tools/owner-sign.test.mjs"
+  ],
   "why": "owner: products section and pages; upgraded copy"
  },
  {
@@ -2056,15 +2085,27 @@
  {
   "id": "4tn",
   "class": "rule",
-  "grade": "partial",
-  "evidence": [],
+  "grade": "enforced",
+  "evidence": [
+   "tools/element-guidelines.test.mjs",
+   "test: planted path: code-drawn, wrong order, missing, partial;",
+   "test: the first 3D batch: all ten are refused; planted ground",
+   "test: contact: a lifted object floats, a sunk one sinks; every",
+   "test: library brief carries the 4tn checklist",
+   "tools/element-library.test.mjs"
+  ],
   "why": "register: 0 of 4 items are code with a planted fault"
  },
  {
   "id": "4to",
   "class": "rule",
-  "grade": "missing",
-  "evidence": [],
+  "grade": "enforced",
+  "evidence": [
+   "tools/read-back-facts.test.mjs",
+   "test: planted: the word AI outside an integration is refused",
+   "test: (4to)",
+   "tools/client-ai-word.test.mjs"
+  ],
   "why": "owner: AI allowed for product integration only"
  },
  {
@@ -2119,10 +2160,17 @@
  {
   "id": "4tu",
   "class": "rule",
-  "grade": "missing",
-  "evidence": [],
-  "why": "Sections and segments; seats open only what they need.",
-  "note": "Pool as a map (W-POOL)."
+  "grade": "enforced",
+  "evidence": [
+   "tools/knowledge-pool.test.mjs",
+   "test: every service has the six segments, each with an entry;",
+   "test: planted: a knowledge file outside the map fails the check;",
+   "test: planted: a segment with no entry fails",
+   "tools/knowledge-pool.test.mjs",
+   "test: planted: a standard no rule names is an orphan, no",
+   "test: catch-all"
+  ],
+  "why": "Sections and segments; seats open only what they need."
  },
  {
   "id": "4tv",
@@ -2162,15 +2210,17 @@
  {
   "id": "4ty",
   "class": "rule",
-  "grade": "partial",
+  "grade": "enforced",
   "evidence": [
    "tools/gen-loop.test.mjs",
+   "test: a draft on a non-Sonnet model is refused; an unapplied",
+   "test: adjustment blocks the final",
    "tools/gen-loop-scan.test.mjs",
+   "test: every call site of the repository is in a list; planted: a",
+   "test: model call outside generate() is found",
    "tools/gen-loop-live.test.mjs"
   ],
-  "why": "Pool, Sonnet draft, Opus review, adjust, final; no skip.",
-  "note": "Loop built; the seat command and social pictures routed.",
-  "fix": "Route the sites in org/gen-loop-sites.json open; real pool."
+  "why": "Pool, Sonnet draft, Opus review, adjust, final; no skip."
  },
  {
   "id": "4tz",
@@ -2207,10 +2257,12 @@
  {
   "id": "4uc",
   "class": "rule",
-  "grade": "missing",
-  "evidence": [],
-  "why": "One pass mark 90 for every judged piece; one source.",
-  "note": "Pack and standard values 80/85 to be collapsed by the pool fix unit."
+  "grade": "enforced",
+  "evidence": [
+   "tools/contra-pool.test.mjs",
+   "test: 4uc: no pack or standard names a pass mark of 80 or 85"
+  ],
+  "why": "One pass mark 90 for every judged piece; one source."
  },
  {
   "id": "4ud",
@@ -2308,21 +2360,32 @@
  {
   "id": "4um",
   "class": "rule",
-  "grade": "partial",
+  "grade": "enforced",
   "evidence": [
-   "tools/social-briefing.test.mjs: dialect kept in the brief, bank of 50",
+   "tools/debt-w1.test.mjs",
+   "test: 4um: the study follows the measured split and our own",
+   "test: read; planted 4um: each wrong wiring is named",
+   "tools/social-briefing.test.mjs",
    "tools/briefing-gate.test.mjs"
   ],
-  "why": "any dialect; ready briefing; measured profile study",
-  "note": "briefing proven live; profile study bake-off and probe due"
+  "why": "any dialect; ready briefing; measured profile study"
  },
  {
   "id": "4un",
   "class": "rule",
-  "grade": "missing",
-  "evidence": [],
-  "why": "social: content+scheduling apart from ads management",
-  "note": "ads service on every platform; scheduling leaves campaigns"
+  "grade": "enforced",
+  "evidence": [
+   "tools/socpack-4un.test.mjs",
+   "test: planted: the content service does not post or publish;",
+   "test: planted: the ads service is priced or makes organic posts",
+   "tools/landed-scheduling-bundles.test.mjs",
+   "test: the content service schedules and publishes (4ul, 4un);",
+   "test: campaigns are the fixed ads service, not x 20 (4gr, 4hq)",
+   "packages/contract/tests/marketing-product-platforms.test.ts",
+   "test: names every advertising platform exactly once, and no",
+   "test: other"
+  ],
+  "why": "social: content+scheduling apart from ads management"
  },
  {
   "id": "4uo",

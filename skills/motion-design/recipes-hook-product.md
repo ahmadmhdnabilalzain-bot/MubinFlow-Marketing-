@@ -11,6 +11,11 @@ When you need X, read from the line of Y:
 - a hook that says something: `## Hooks`
 - a product that must be seen: `## Product`
 
+Fits: a shot that is the first second or two (a hook), or a product shown.
+
+Not for: the shared method and rules (recipes.md), the curves (easing-and-
+springs.md) or Arabic rules (method-arabic-and-gulf.md).
+
 ## Hooks
 
 ### H1 Line rise (`recipe-hook-rise`)

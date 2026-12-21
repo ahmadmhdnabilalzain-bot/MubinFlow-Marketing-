@@ -7,6 +7,12 @@ them, and driving a procedural motion graphic from scene time, all
 built from a script. Animation by keyframes is in
 three-d-animation-rigging.md; physics in three-d-simulations.md.
 
+Fits: scattering objects over a surface, repeating and offsetting them, and
+driving a procedural motion graphic from scene time.
+
+Not for: animation by keyframes (three-d-animation-rigging.md) or physics
+(three-d-simulations.md).
+
 ## Build a node group from a script
 
 - Create the tree with `bpy.data.node_groups.new(name,

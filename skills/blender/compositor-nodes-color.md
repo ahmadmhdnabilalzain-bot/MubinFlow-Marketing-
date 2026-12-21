@@ -10,6 +10,11 @@ accept the display name and list the valid choices in the error when wrong
 [S40]. Defaults below are the socket defaults of a new node; the list after
 `of` is the choice set [S40].
 
+Fits: colour-adjust nodes and their parameters, defaults and choices.
+
+Not for: alpha, maths and filter nodes, input and output nodes, or keying and
+transform nodes, which have their own compositor-nodes files.
+
 ## Order of a grade
 
 - Convert the plate into the working space first (Convert Colorspace names

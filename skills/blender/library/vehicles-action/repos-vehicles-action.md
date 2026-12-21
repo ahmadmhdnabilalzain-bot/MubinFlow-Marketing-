@@ -21,6 +21,12 @@ licence; the render you make is the client's work. Guidance for
 marketers, not legal advice; confirm with the licence text or counsel
 before acting.
 
+Fits: choosing open add-ons and free assets for vehicles and action work whose
+licence allows client use.
+
+Not for: an add-on whose licence forbids commercial use; study its method and
+copy no code instead.
+
 ## Verdicts in short
 
 - Use (commercial use allowed): Cell Fracture, Camera Shakify, Wheel-O-

@@ -9,6 +9,12 @@ map import, scatter and sky, which free asset libraries are safe for
 client work, and which to leave alone. Method is in the city-*.md
 files; this file is the register.
 
+Fits: choosing open tools for cities, buildings, map import, scatter and sky,
+and free asset libraries that are safe for client work.
+
+Not for: a library or add-on this file says to leave alone; nothing here is
+vendored into this repository.
+
 ## How to read a verdict
 
 - **Use**: the licence allows commercial use, so the tool may run in a
