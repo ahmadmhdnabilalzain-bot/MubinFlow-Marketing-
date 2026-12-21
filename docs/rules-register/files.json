@@ -36955,12 +36955,11 @@
   },
   {
    "id": "packages/site-runtime/src/shaders/pass.ts",
-   "rules": 2,
+   "rules": 1,
    "kinds": "website",
    "words": [
     "// Three forms, chosen from the environment and never by ",
-    "the caller: ⏎ // The tier scales the picture down, never ",
-    "past the ratio cap."
+    "the caller:"
    ],
    "check": "code",
    "evidence": [
