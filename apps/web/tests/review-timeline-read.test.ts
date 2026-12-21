@@ -1,5 +1,9 @@
 // Review of the timeline's reads (LEDGER 4yn): the client's own records
 // only, the right order for the job, no other job's work.
+import { mkdtempSync } from "node:fs";
+import { tmpdir } from "node:os";
+import path from "node:path";
+import { fileRecords } from "@payroll/marketing-worker-service";
 import { beforeEach, describe, expect, it, vi } from "vitest";
 
 type Row = Record<string, unknown>;
@@ -29,9 +33,13 @@ const store = {
     );
     return record ? { ok: true, record } : { ok: false };
   },
-  range: async (client: string, c: string) => ({
+  range: async (client: string, c: string,
+    q: { from: string; limit: number }) => ({
     ok: true,
-    records: rowsOf(client, c).map((record) => ({ record })),
+    records: rowsOf(client, c)
+      .filter((r) => !r["seq"] || `${r["jobNumber"]}/${String(r["seq"])
+        .padStart(6, "0")}` >= q.from)
+      .slice(0, q.limit).map((record) => ({ record })),
   }),
 };
 vi.mock("../src/server/host", () => ({
@@ -139,5 +147,49 @@ describe("the hosting answer", () => {
       "job-hosting": [{ client: C, jobNumber: "J1" }],
     };
     expect((await read()).passed).toEqual(["hosting"]);
+  });
+});
+
+describe("a second job", () => {
+  const brief = { client: C, envelope: { artifact: "client-brief",
+    version: 1, status: "signed-off", date: "2026-12-01",
+    clientApproval: { date: "2026-12-01" } } };
+  it("shows no brief approval of an earlier job", async () => {
+    hoisted.data = { job: [job(1, "website"), job(2, "website")],
+      document: [brief] };
+    expect(at(await read(), "brief-signed")).toBeUndefined();
+  });
+  it("leaves the only job its approval", async () => {
+    hoisted.data = { job: [job(1, "website")], document: [brief] };
+    expect(at(await read(), "brief-signed")).toBe("2026-12-01");
+  });
+});
+
+describe("a long job history", () => {
+  it("is read past the first thousand events", async () => {
+    hoisted.data = { job: [job(1, "website")],
+      "job-history": Array.from({ length: 1500 }, (_, i) => ({
+        client: C, jobNumber: "J1", seq: i + 1, at: day(3),
+        kind: "order-file",
+        ref: i === 1499 ? "amendment-1" : "other" })) };
+    expect(at(await read(), "brief-amended")).toBe(day(3));
+  });
+});
+
+describe("a combined logo and website order", () => {
+  it("shows both halves, each with its own order's steps", async () => {
+    const folder = mkdtempSync(path.join(tmpdir(), "web-combo-"));
+    vi.stubEnv("MARKETING_SERVICE_FOLDER", folder);
+    await fileRecords(path.join(folder, "service")).put("combo-order",
+      `${C}/k-1`, { orders: { logo: "o-1", website: "o-2" } });
+    hoisted.data = { "signup-order": [
+      { ...order("o-1", 1), service: "logo-identity" },
+      { ...order("o-2", 2), service: "website" }] };
+    const v = await read();
+    expect([v.half, v.service]).toEqual(["website", "website"]);
+    expect([v.also?.half, v.also?.service]).toEqual(["logo", "logo"]);
+    expect(v.also?.entries.map((e) => e.step))
+      .toEqual(["paid", "order-placed"]);
+    vi.unstubAllEnvs();
   });
 });

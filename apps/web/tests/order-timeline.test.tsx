@@ -67,7 +67,8 @@ describe("the order timeline", () => {
 
   it("makes one entry for each record kind", () => {
     expect(out.map((e) => e.step).sort())
-      .toEqual(Object.keys(TIMELINE_STEPS).sort());
+      .toEqual(Object.keys(TIMELINE_STEPS)
+        .filter((s) => !/^(social|logo|ads)-/.test(s)).sort());
   });
   it("is newest first", () => {
     const times = out.map((e) => e.at);
@@ -125,6 +126,7 @@ describe("the order timeline", () => {
 
 describe("the timeline's words", () => {
   const ids = ["title", "empty", "open", ...Object.keys(TIMELINE_STEPS)];
+  const site = (i: string) => !/^(social|logo|ads)-/.test(i);
 
   it("has a client line for every step", () => {
     for (const id of ids) {
@@ -142,7 +144,7 @@ describe("the timeline's words", () => {
     () => {
       const h = html(ALL, "ar");
       for (const id of ids.filter((i) => i !== "empty"
-        && i !== "concept-picked")) {
+        && i !== "concept-picked" && site(i))) {
         const l = marketingClientLine(`timeline.${id}`);
         if (l.ar === l.en) {
           expect(h).toContain(`lang="en" dir="ltr" class="inline-block `
