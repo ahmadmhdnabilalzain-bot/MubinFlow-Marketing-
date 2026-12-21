@@ -10,25 +10,29 @@ import { adsDoor, type AdsAct } from "./door";
 
 const text = (f: FormData, k: string) => String(f.get(k) ?? "").trim();
 
-async function act(f: FormData, a: (plan: string) => AdsAct | null) {
+async function act(f: FormData, said: string,
+  a: (plan: string) => AdsAct | null) {
   const order = text(f, "order"), plan = text(f, "plan");
   const seat = await requireClientPerson();
+  const here = withoutBase(`/ads-preview/${encodeURIComponent(order)}/`
+    + encodeURIComponent(plan));
+  // the ads and the money are the account owner's to answer, as the
+  // posts are: a member is told so and nothing is written
+  if (seat.signer.role !== "client-owner") redirect(`${here}?e=role`);
   const door = await adsDoor();
   const made = a(plan);
   const r = door && made ? await door.act({ client: seat.client,
     name: seat.signer.name }, order, made) : { ok: false as const };
-  const here = `/ads-preview/${encodeURIComponent(order)}/`
-    + encodeURIComponent(plan);
-  redirect(withoutBase(here) + (r.ok ? "?r=ok" : "?e=other"));
+  redirect(here + (r.ok ? `?r=${said}` : "?e=other"));
 }
 
 export async function approveAd(f: FormData) {
-  return act(f, () => ({ kind: "approve-creative",
+  return act(f, "ad", () => ({ kind: "approve-creative",
     creative: text(f, "creative") }));
 }
 
 export async function changeAd(f: FormData) {
-  return act(f, () => {
+  return act(f, "change", () => {
     const note = text(f, "note").slice(0, 1500);
     return note ? { kind: "revise", creative: text(f, "creative"), note }
       : null;
@@ -36,6 +40,6 @@ export async function changeAd(f: FormData) {
 }
 
 export async function approveBudget(f: FormData) {
-  return act(f, (plan) => ({ kind: "approve-money", plan,
+  return act(f, "money", (plan) => ({ kind: "approve-money", plan,
     totalAed: Number(text(f, "total")) }));
 }
