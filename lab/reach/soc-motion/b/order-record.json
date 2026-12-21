@@ -1,0 +1,311 @@
+{
+ "step": "done",
+ "since": "2026-12-21T10:00:00.000Z",
+ "pieces": [
+  {
+   "id": "p1",
+   "kind": "reel",
+   "platform": "instagram",
+   "day": "2026-12-23",
+   "caption": {
+    "en": "Loaves down, trays stacked, counter full. That's a weekday morning at Dune Bakery in Al Quoz. Come in before the day gets going.",
+    "ar": "أرغفة تُرصّ وصواني تتكدّس حتى يمتلئ الطاولة. هكذا يبدأ صباح أيام الأسبوع عندنا في مخبز ديون بالقوز. مرّوا علينا قبل أن يبدأ اليوم."
+   },
+   "files": [
+    "p1.mp4",
+    "p1.png"
+   ],
+   "standIn": true,
+   "film": {
+    "file": "p1.mp4",
+    "contactSheet": "p1-sheet.png",
+    "lengthMs": 5000,
+    "frames": 150,
+    "width": 1080,
+    "height": 1920,
+    "frameTimesMs": [
+     0,
+     990,
+     1980,
+     2970,
+     3960,
+     4950
+    ],
+    "uses": {
+     "component": "physics2d"
+    }
+   },
+   "status": "approved",
+   "stage": "first",
+   "reminded": false,
+   "revised": 0,
+   "check": "passed",
+   "shownAt": "2026-12-21T10:00:00.000Z",
+   "approvedBy": "client"
+  },
+  {
+   "id": "p2",
+   "kind": "reel",
+   "platform": "instagram",
+   "day": "2026-12-25",
+   "caption": {
+    "en": "Knead. Prove. Bake. Three steps, every loaf. Fresh out of the oven for your weekday morning.",
+    "ar": "عجن، ثم تخمير، ثم خَبز. ثلاث خطوات لكل رغيف، ويخرج طازجًا من الفرن إلى صباحكم في أيام الأسبوع."
+   },
+   "files": [
+    "p2.mp4",
+    "p2.png"
+   ],
+   "standIn": true,
+   "film": {
+    "file": "p2.mp4",
+    "contactSheet": "p2-sheet.png",
+    "lengthMs": 5000,
+    "frames": 150,
+    "width": 1080,
+    "height": 1920,
+    "frameTimesMs": [
+     0,
+     990,
+     1980,
+     2970,
+     3960,
+     4950
+    ],
+    "uses": {
+     "component": "flow-diagram"
+    }
+   },
+   "status": "approved",
+   "stage": "first",
+   "reminded": false,
+   "revised": 0,
+   "check": "passed",
+   "shownAt": "2026-12-21T10:00:00.000Z",
+   "approvedBy": "client"
+  },
+  {
+   "id": "p3",
+   "kind": "reel",
+   "platform": "instagram",
+   "day": "2026-12-28",
+   "caption": {
+    "en": "Our name, written the way we say it at the door: مخبز ديون. Dune Bakery, Al Quoz. See you on a weekday morning.",
+    "ar": "اسمنا يُكتب كما ننطقه عند الباب: مخبز ديون. في القوز، دبي. نلقاكم صباح أيام الأسبوع."
+   },
+   "files": [
+    "p3.mp4",
+    "p3.png"
+   ],
+   "standIn": true,
+   "film": {
+    "file": "p3.mp4",
+    "contactSheet": "p3-sheet.png",
+    "lengthMs": 5000,
+    "frames": 150,
+    "width": 1080,
+    "height": 1920,
+    "frameTimesMs": [
+     0,
+     990,
+     1980,
+     2970,
+     3960,
+     4950
+    ],
+    "uses": {
+     "component": "write-on"
+    }
+   },
+   "status": "approved",
+   "stage": "first",
+   "reminded": false,
+   "revised": 0,
+   "check": "passed",
+   "shownAt": "2026-12-21T10:00:00.000Z",
+   "approvedBy": "client"
+  },
+  {
+   "id": "p4",
+   "kind": "reel",
+   "platform": "instagram",
+   "day": "2026-12-30",
+   "caption": {
+    "en": "Dubai to Abu Dhabi is a road we know. The drive to our shop in Al Quoz is shorter. Weekday mornings, bread is waiting.",
+    "ar": "الطريق من دبي إلى أبوظبي نعرفه جيدًا، أما الطريق إلى مخبزنا في القوز فأقصر. في صباح أيام الأسبوع الخبز بانتظاركم."
+   },
+   "files": [
+    "p4.mp4",
+    "p4.png"
+   ],
+   "standIn": true,
+   "film": {
+    "file": "p4.mp4",
+    "contactSheet": "p4-sheet.png",
+    "lengthMs": 5000,
+    "frames": 150,
+    "width": 1080,
+    "height": 1920,
+    "frameTimesMs": [
+     0,
+     990,
+     1980,
+     2970,
+     3960,
+     4950
+    ],
+    "uses": {
+     "component": "geo-route"
+    }
+   },
+   "status": "approved",
+   "stage": "first",
+   "reminded": false,
+   "revised": 0,
+   "check": "passed",
+   "shownAt": "2026-12-21T10:00:00.000Z",
+   "approvedBy": "client"
+  }
+ ],
+ "stories": [
+  {
+   "id": "p1-story",
+   "kind": "story",
+   "platform": "instagram",
+   "day": "2026-12-23",
+   "caption": {
+    "en": "Loaves down, trays stacked, counter full. That's a weekday morning at Dune Bakery in Al Quoz. Come in before the day gets going.",
+    "ar": "أرغفة تُرصّ وصواني تتكدّس حتى يمتلئ الطاولة. هكذا يبدأ صباح أيام الأسبوع عندنا في مخبز ديون بالقوز. مرّوا علينا قبل أن يبدأ اليوم."
+   },
+   "files": [
+    "p1.mp4",
+    "p1.png"
+   ],
+   "standIn": true,
+   "film": {
+    "file": "p1.mp4",
+    "contactSheet": "p1-sheet.png",
+    "lengthMs": 5000,
+    "frames": 150,
+    "width": 1080,
+    "height": 1920,
+    "frameTimesMs": [
+     0,
+     990,
+     1980,
+     2970,
+     3960,
+     4950
+    ],
+    "uses": {
+     "component": "physics2d"
+    }
+   }
+  },
+  {
+   "id": "p2-story",
+   "kind": "story",
+   "platform": "instagram",
+   "day": "2026-12-25",
+   "caption": {
+    "en": "Knead. Prove. Bake. Three steps, every loaf. Fresh out of the oven for your weekday morning.",
+    "ar": "عجن، ثم تخمير، ثم خَبز. ثلاث خطوات لكل رغيف، ويخرج طازجًا من الفرن إلى صباحكم في أيام الأسبوع."
+   },
+   "files": [
+    "p2.mp4",
+    "p2.png"
+   ],
+   "standIn": true,
+   "film": {
+    "file": "p2.mp4",
+    "contactSheet": "p2-sheet.png",
+    "lengthMs": 5000,
+    "frames": 150,
+    "width": 1080,
+    "height": 1920,
+    "frameTimesMs": [
+     0,
+     990,
+     1980,
+     2970,
+     3960,
+     4950
+    ],
+    "uses": {
+     "component": "flow-diagram"
+    }
+   }
+  },
+  {
+   "id": "p3-story",
+   "kind": "story",
+   "platform": "instagram",
+   "day": "2026-12-28",
+   "caption": {
+    "en": "Our name, written the way we say it at the door: مخبز ديون. Dune Bakery, Al Quoz. See you on a weekday morning.",
+    "ar": "اسمنا يُكتب كما ننطقه عند الباب: مخبز ديون. في القوز، دبي. نلقاكم صباح أيام الأسبوع."
+   },
+   "files": [
+    "p3.mp4",
+    "p3.png"
+   ],
+   "standIn": true,
+   "film": {
+    "file": "p3.mp4",
+    "contactSheet": "p3-sheet.png",
+    "lengthMs": 5000,
+    "frames": 150,
+    "width": 1080,
+    "height": 1920,
+    "frameTimesMs": [
+     0,
+     990,
+     1980,
+     2970,
+     3960,
+     4950
+    ],
+    "uses": {
+     "component": "write-on"
+    }
+   }
+  },
+  {
+   "id": "p4-story",
+   "kind": "story",
+   "platform": "instagram",
+   "day": "2026-12-30",
+   "caption": {
+    "en": "Dubai to Abu Dhabi is a road we know. The drive to our shop in Al Quoz is shorter. Weekday mornings, bread is waiting.",
+    "ar": "الطريق من دبي إلى أبوظبي نعرفه جيدًا، أما الطريق إلى مخبزنا في القوز فأقصر. في صباح أيام الأسبوع الخبز بانتظاركم."
+   },
+   "files": [
+    "p4.mp4",
+    "p4.png"
+   ],
+   "standIn": true,
+   "film": {
+    "file": "p4.mp4",
+    "contactSheet": "p4-sheet.png",
+    "lengthMs": 5000,
+    "frames": 150,
+    "width": 1080,
+    "height": 1920,
+    "frameTimesMs": [
+     0,
+     990,
+     1980,
+     2970,
+     3960,
+     4950
+    ],
+    "uses": {
+     "component": "geo-route"
+    }
+   }
+  }
+ ],
+ "made": true,
+ "delivered": true,
+ "done": true
+}

@@ -2225,6 +2225,43 @@
     "10": 0
    },
    "prefixChanged": []
+  },
+  {
+   "file": "skills/studio-catalogue/reel-summary.md",
+   "sha": "9fba4e7372e24c49",
+   "service": "social-content",
+   "services": [
+    "social-content",
+    "social-campaigns"
+   ],
+   "segment": "rules",
+   "date": "2026-12-21",
+   "before": {
+    "1": 0,
+    "2": 17966,
+    "3": 0,
+    "4": 0,
+    "5": 0,
+    "6": 0,
+    "7": 0,
+    "8": 0,
+    "10": 0
+   },
+   "after": {
+    "1": 0,
+    "2": 0,
+    "3": 0,
+    "4": 0,
+    "5": 0,
+    "6": 0,
+    "7": 0,
+    "8": 0,
+    "10": 0
+   },
+   "prefixChanged": [
+    "social-content",
+    "social-campaigns"
+   ]
   }
  ]
 }

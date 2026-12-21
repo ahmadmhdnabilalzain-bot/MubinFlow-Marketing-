@@ -113,6 +113,21 @@ export function socialSeams({ agents, briefOf, base, platform, job,
     `${id}.png`));
   const filmOf = (c, o, id, w, plate) => makeFilm({ w, id, mp: motion,
     plate: plate ?? platePng(c, o, id), dir: dir(c, o) });
+  // a render the studio refuses (a contrast the page cannot show) goes
+  // back to the writer with the refusal in words, twice at most, like a
+  // motion refused before the render: the writer changes the colours
+  const madeFilm = async (c, o, id, w0, plate) => {
+    let w = w0;
+    for (let tries = 0; ; tries++) {
+      const film = await filmOf(c, o, id, w, plate);
+      if (!film?.error || tries === 2) return { w, film };
+      w = await vetted(c, o, gateCopy(await door('social-repair',
+        'copywriter', c, o, async () => agents.repair(await briefOf(c, o),
+          w, [`motion: the studio refused the render: ${film.error}`],
+          catalogue))));
+      keep(c, o, id, w);
+    }
+  };
   return {
     async makeSet(c, o, n, at) {
       try {
@@ -125,8 +140,8 @@ export function socialSeams({ agents, briefOf, base, platform, job,
           const w = await vetted(c, o, gateCopy(w0));
           keep(c, o, id, gateCopy(w));
           const r = await picture(c, o, id, w);
-          pieces.push(asPiece(id, w, r, await filmOf(c, o, id, w,
-            r.bytes)));
+          const m = await madeFilm(c, o, id, w, r.bytes);
+          pieces.push(asPiece(id, m.w, r, m.film));
         }
         return { ok: true, pieces };
       } catch (e) { return { ok: false, message: String(e.message) }; }

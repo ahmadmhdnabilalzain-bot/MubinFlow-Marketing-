@@ -6,7 +6,9 @@
 // creative director) run on the session: the Agent SDK on the logged-in
 // Claude Code, no API key. The picture step is a stand-in plate (the
 // code's own labelled stand-in), so nothing is spent on fal.
-//   node --import tsx tools/social-video-live.mjs [out-dir]
+//   node --import tsx tools/social-video-live.mjs [out-dir] [brief.json]
+// A brief file ({ order, count, brief }) replaces the default brief, so
+// one run can ask for the techniques a client would name (soc-motion).
 // Writes the order record, the films, the contact sheets, the verdicts
 // and ffprobe of each film to the out dir (default lab/reach/social-video).
 import fs from 'node:fs';
@@ -32,11 +34,17 @@ const out = path.resolve(process.argv[2] ?? `${repo}/lab/reach/social-video`);
 const work = fs.mkdtempSync(path.join(os.tmpdir(), 'r3-live-'));
 process.env.MARKETING_ZIPS_DIR = path.join(work, 'zips');
 process.env.MF_JOBS_ROOT = path.join(work, 'jobs');
-const C = 'dune-bakery', O = 'o-r3', HOUR = 3_600_000;
-const brief = { business: 'Dune Bakery', sector: 'bakery, Al Quoz, Dubai',
+const C = 'dune-bakery', HOUR = 3_600_000;
+const given = process.argv[3]
+  ? JSON.parse(fs.readFileSync(path.resolve(process.argv[3]), 'utf8'))
+  : null;
+const O = given?.order ?? 'o-r3';
+const brief = given?.brief ?? { business: 'Dune Bakery',
+  sector: 'bakery, Al Quoz, Dubai',
   goals: 'Two Instagram posts and one Instagram reel (video) over the '
     + 'next week: more walk-in customers on weekday mornings',
   tone: 'warm, local, plain', days: [] };
+if (Array.isArray(brief.goals)) brief.goals = brief.goals.join('');
 let now = Date.parse('2026-12-21T08:00:00Z');
 const log = { writes: [], repairs: [], verdicts: [], notes: [] };
 const lines = [];
@@ -49,11 +57,18 @@ const real = runnerSocialAgents({ root: repo, model,
   session: doorSession(sdkSession(), { model, estimateUsd: 0.12 }),
   limits: { maxTurns: 12, maxSeconds: 300, maxCostMicros: 600_000 } });
 const agents = { ...real,
-  write: async (...a) => { const r = await real.write(...a);
+  write: async (...a) => { let r;
+    try { r = await real.write(...a); } catch (e) {
+      say(`writer failed: ${String(e.message).slice(0, 600)}`); throw e; }
     log.writes.push(r); return r; },
   repair: async (b, p, why, cat) => { log.repairs.push({ why });
     return real.repair(b, p, why, cat); },
-  seat: async (b, p, who, film, pics) => { const r = await real.seat(b, p,
+  // SOC_NO_SEAT: the order's reach is the unit; no seat scores the look
+  seat: async (b, p, who, film, pics) => { if (process.env.SOC_NO_SEAT) {
+    log.verdicts.push({ kind: p.kind, day: p.day, seat: who,
+      skipped: 'not asked: a judged run is not part of this unit' });
+    return { ok: true }; }
+    const r = await real.seat(b, p,
     who, film, pics); log.verdicts.push({ kind: p.kind, day: p.day,
     seat: who, film, pictures: (pics ?? []).map((x) => x.path),
     answer: r });
@@ -68,6 +83,12 @@ const wiring = await socialOrderWiring({ records, model, agents,
   base: path.join(work, 'base'), jobsRoot: process.env.MF_JOBS_ROOT,
   catalogue: await catalogueSummary(),
   briefOf: async () => brief,
+  // the film-description model (Gemini) is not reachable from this
+  // container: the seat is given the measured figures and says so
+  describe: process.env.SOC_STANDIN_DESCRIBE ? async () => ({ text:
+    'No written description: the film-description model is not '
+    + 'reachable in this run. Judge the copy from the measured figures.',
+  }) : undefined,
   pictures: async () => ({ bytes: standInPng(64), standIn: true,
     why: 'live proof: stand-in plate, no fal spend' }) });
 const env = { records, settings: SERVICE_DEFAULTS, owner: 'r3-live',
@@ -81,10 +102,11 @@ const tick = () => socialOrderJobs(env, row, C,
   new Date(now).toISOString(), 'Asia/Dubai');
 const state = () => records.get('social-order', `${C}/${O}`);
 
-say('R3 live proof: a social order with two posts and one reel');
+say(`R3 live proof: a social order of ${given?.count ?? 3} pieces `
+  + `(order ${O})`);
 say(`business ${brief.business}; start ${new Date(now).toISOString()}`);
 await openSocialOrder(records, { client: C, order: O,
-  business: brief.business, count: 3, regulated: false });
+  business: brief.business, count: given?.count ?? 3, regulated: false });
 await tick();
 now += HOUR;
 await confirmSocialBrief(records, C, O, brief);
@@ -95,8 +117,12 @@ await markSocialPaid(records, C, O, testPayment({ client: C, order: O,
 say('payment: a signed Stripe test-mode event, verified; order paid');
 await tick();
 let rec = await state();
-say(`first set: ${rec.pieces.map((p) => `${p.id}:${p.kind}:${p.status}`)
-  .join(' ')}`);
+if (!rec.pieces?.length) {
+  say(`no pieces: ${JSON.stringify(rec)}`);
+  say(`repairs: ${JSON.stringify(log.repairs).slice(0, 2500)}`);
+}
+say(`first set: ${(rec.pieces ?? []).map((p) =>
+  `${p.id}:${p.kind}:${p.status}`).join(' ')}`);
 now += HOUR;
 for (const p of await socialPieces(records, C, O)) {
   if (p.status === 'waiting') await recordSocialAct(records, C, O,

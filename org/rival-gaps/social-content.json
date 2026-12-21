@@ -4090,7 +4090,10 @@
     "proof). Reach 2026-12-21: listed in the catalogue the writer reads",
     "and rendered through the order seam (tools/lib/social-motion.mjs",
     "renderMotion, 1080x1920) with props a writer can give; the path is",
-    "docs/verification/w-reach-social-video.txt items 1 and 2."
+    "docs/verification/w-reach-social-video.txt items 1 and 2.",
+    "Order run 2026-12-21: a brief that names it was written into a",
+    "real reel by the writer and rendered through the seam (order o-a",
+    "piece p1); see docs/verification/soc-motion.txt."
    ],
    "unit": "cm-vb-bar-race",
    "status": "closed-with-proof",
@@ -4122,7 +4125,10 @@
     "reads and rendered through the order seam",
     "(tools/lib/social-motion.mjs renderMotion, 1080x1920) with props a",
     "writer can give; the path is",
-    "docs/verification/w-reach-social-video.txt items 1 and 2."
+    "docs/verification/w-reach-social-video.txt items 1 and 2.",
+    "Order run 2026-12-21: a brief that names it was written into a",
+    "real reel by the writer and rendered through the seam (order o-a",
+    "piece p2); see docs/verification/soc-motion.txt."
    ],
    "unit": "cm-vb-path-morph",
    "status": "closed-with-proof",
@@ -4154,7 +4160,10 @@
     "reads and rendered through the order seam",
     "(tools/lib/social-motion.mjs renderMotion, 1080x1920) with props a",
     "writer can give; the path is",
-    "docs/verification/w-reach-social-video.txt items 1 and 2."
+    "docs/verification/w-reach-social-video.txt items 1 and 2.",
+    "Order run 2026-12-21: a brief that names it was written into a",
+    "real reel by the writer and rendered through the seam (order o-a",
+    "piece p3); see docs/verification/soc-motion.txt."
    ],
    "unit": "cm-vb-text-warp",
    "status": "closed-with-proof",
@@ -4176,19 +4185,22 @@
     ]
    },
    "ours": [
-    "MISSING: text-range refuses Arabic by letter; no outline write-",
-    "on."
+    "Write-on text (write-on) is built and in the studio catalogue. A",
+    "client order can reach it: the seam shapes the word with vector-",
+    "kit and fills outline, outlineWidth and outlineAscent itself, so",
+    "the writer gives only the text."
    ],
    "gap": [
-    "No path a maker can call from an order. Closed by build unit cm-",
-    "vb-writeon: Write-on text, Latin and Arabic.",
-    "Open 2026-12-21, condition 2 (an order cannot reach it): built and",
-    "proven, but the component needs the word's shaped outline (outline,",
-    "outlineWidth, outlineAscent), which the writer cannot give and no",
-    "order step makes."
+    "Closed 2026-12-21: built and merged (docs/verification/cm-vb-",
+    "writeon.txt shows passing tests and a live proof). Reach",
+    "2026-12-21: listed in the catalogue the writer reads, or asked for",
+    "as a step of its motion, and made by a real order (order o-b piece",
+    "p3 (Arabic word written on)); the path is docs/verification/soc-",
+    "motion.txt."
    ],
    "unit": "cm-vb-writeon",
-   "status": "open"
+   "status": "closed-with-proof",
+   "proof": "docs/verification/soc-motion.txt"
   },
   {
    "id": "video-b.remotion.t13",
@@ -4206,16 +4218,20 @@
     ]
    },
    "ours": [
-    "MISSING: our 8 joins stop at wipe, whip, dissolve, zoom, leak."
+    "Filter-built joins (ripple, liquid, slices, iris, checker) are",
+    "built. A client order can reach them: a reel may carry `then`, a",
+    "second component joined to the first by one of them."
    ],
    "gap": [
-    "No path a maker can call from an order. Closed by build unit cm-",
-    "vb-fx-joins: Filter-built transitions.",
-    "Open 2026-12-21, condition 2 (an order cannot reach it): the joins",
-    "are not a component of the catalogue the writer reads."
+    "Closed 2026-12-21: built and merged (docs/verification/cm-vb-fx-",
+    "joins.txt shows passing tests and a live proof). Reach 2026-12-21:",
+    "listed in the catalogue the writer reads, or asked for as a step",
+    "of its motion, and made by a real order (order o-c piece p2); the",
+    "path is docs/verification/soc-motion.txt."
    ],
    "unit": "cm-vb-fx-joins",
-   "status": "open"
+   "status": "closed-with-proof",
+   "proof": "docs/verification/soc-motion.txt"
   },
   {
    "id": "video-b.giant-ant.t15",
@@ -4233,16 +4249,20 @@
     ]
    },
    "ours": [
-    "packages/image-effects does stills only; no finish step uses it."
+    "Stylised looks (halftone, dither, posterise, ink-edge) are built.",
+    "A client order can reach them: a reel may carry `finish`, a look",
+    "over the whole film."
    ],
    "gap": [
-    "No path a maker can call from an order. Closed by build unit cm-",
-    "vb-stylise: Stylised video looks.",
-    "Open 2026-12-21, condition 2 (an order cannot reach it): the stylise",
-    "looks are not a component of the catalogue the writer reads."
+    "Closed 2026-12-21: built and merged (docs/verification/cm-vb-",
+    "stylise.txt shows passing tests and a live proof). Reach",
+    "2026-12-21: listed in the catalogue the writer reads, or asked for",
+    "as a step of its motion, and made by a real order (order o-c piece",
+    "p1); the path is docs/verification/soc-motion.txt."
    ],
    "unit": "cm-vb-stylise",
-   "status": "open"
+   "status": "closed-with-proof",
+   "proof": "docs/verification/soc-motion.txt"
   },
   {
    "id": "video-b.buck.t17",
@@ -4298,7 +4318,10 @@
     "reads and rendered through the order seam",
     "(tools/lib/social-motion.mjs renderMotion, 1080x1920) with props a",
     "writer can give; the path is",
-    "docs/verification/w-reach-social-video.txt items 1 and 2."
+    "docs/verification/w-reach-social-video.txt items 1 and 2.",
+    "Order run 2026-12-21: a brief that names it was written into a",
+    "real reel by the writer and rendered through the seam (order o-a",
+    "piece p4); see docs/verification/soc-motion.txt."
    ],
    "unit": "cm-vb-particles",
    "status": "closed-with-proof",
@@ -4401,18 +4424,21 @@
     ]
    },
    "ours": [
-    "MISSING: no map or globe component."
+    "Map route and globe arcs (geo-route, geo-globe) are built and in",
+    "the studio catalogue. A client order can reach them: each city",
+    "name now sits on its own dark ground (4.5 to 1 floor kept)."
    ],
    "gap": [
-    "No path a maker can call from an order. Closed by build unit cm-",
-    "vb-geo-motion: Map route and globe arcs.",
-    "Open 2026-12-21, condition 2 (an order cannot reach it): in the",
-    "catalogue, but the seam refuses geo-route and geo-globe over the",
-    "order's plate: the label reaches 1.79 to 1 against the 4.5 to 1",
-    "floor. A build fix is needed."
+    "Closed 2026-12-21: built and merged (docs/verification/cm-vb-geo-",
+    "motion.txt shows passing tests and a live proof). Reach",
+    "2026-12-21: listed in the catalogue the writer reads, or asked for",
+    "as a step of its motion, and made by a real order (order o-b piece",
+    "p4 (route) and order o-c piece p1); the path is",
+    "docs/verification/soc-motion.txt."
    ],
    "unit": "cm-vb-geo-motion",
-   "status": "open"
+   "status": "closed-with-proof",
+   "proof": "docs/verification/soc-motion.txt"
   },
   {
    "id": "video-b.remotion.t24",
@@ -4430,16 +4456,20 @@
     ]
    },
    "ours": [
-    "MISSING: a composition is rendered one at a time."
+    "One template filled from data rows is built. A client order can",
+    "reach it: a reel may carry `batch`, rows that fill {{key}} holes,",
+    "one film a row."
    ],
    "gap": [
-    "No path a maker can call from an order. Closed by build unit cm-",
-    "vb-data-batch: Template with data rows.",
-    "Open 2026-12-21, condition 2 (an order cannot reach it): no order",
-    "step fills a template from data rows."
+    "Closed 2026-12-21: built and merged (docs/verification/cm-vb-data-",
+    "batch.txt shows passing tests and a live proof). Reach 2026-12-21:",
+    "listed in the catalogue the writer reads, or asked for as a step",
+    "of its motion, and made by a real order (order o-c piece p4); the",
+    "path is docs/verification/soc-motion.txt."
    ],
    "unit": "cm-vb-data-batch",
-   "status": "open"
+   "status": "closed-with-proof",
+   "proof": "docs/verification/soc-motion.txt"
   },
   {
    "id": "video-b.giant-ant.t25",
@@ -4496,7 +4526,10 @@
     "reads and rendered through the order seam",
     "(tools/lib/social-motion.mjs renderMotion, 1080x1920) with props a",
     "writer can give; the path is",
-    "docs/verification/w-reach-social-video.txt items 1 and 2."
+    "docs/verification/w-reach-social-video.txt items 1 and 2.",
+    "Order run 2026-12-21: a brief that names it was written into a",
+    "real reel by the writer and rendered through the seam (order o-b",
+    "piece p1); see docs/verification/soc-motion.txt."
    ],
    "unit": "cm-vb-physics2d",
    "status": "closed-with-proof",
@@ -4527,7 +4560,10 @@
     "proof). Reach 2026-12-21: listed in the catalogue the writer reads",
     "and rendered through the order seam (tools/lib/social-motion.mjs",
     "renderMotion, 1080x1920) with props a writer can give; the path is",
-    "docs/verification/w-reach-social-video.txt items 1 and 2."
+    "docs/verification/w-reach-social-video.txt items 1 and 2.",
+    "Order run 2026-12-21: a brief that names it was written into a",
+    "real reel by the writer and rendered through the seam (order o-b",
+    "piece p2); see docs/verification/soc-motion.txt."
    ],
    "unit": "cm-vb-diagram",
    "status": "closed-with-proof",
@@ -4577,16 +4613,20 @@
     ]
    },
    "ours": [
-    "MISSING: studio reads alpha, encodes none (render.ts)."
+    "Alpha delivery is built. A client order can reach it: a reel may",
+    "carry `alpha`, and the clear WebM of the motion is kept with the",
+    "piece and in the zip."
    ],
    "gap": [
-    "No path a maker can call from an order. Closed by build unit cm-",
-    "vb-alpha-out: Alpha delivery.",
-    "Open 2026-12-21, condition 2 (an order cannot reach it): no order",
-    "step asks for an alpha delivery."
+    "Closed 2026-12-21: built and merged (docs/verification/cm-vb-",
+    "alpha-out.txt shows passing tests and a live proof). Reach",
+    "2026-12-21: listed in the catalogue the writer reads, or asked for",
+    "as a step of its motion, and made by a real order (order o-c piece",
+    "p1); the path is docs/verification/soc-motion.txt."
    ],
    "unit": "cm-vb-alpha-out",
-   "status": "open"
+   "status": "closed-with-proof",
+   "proof": "docs/verification/soc-motion.txt"
   },
   {
    "id": "video-b.lottie.t30",
@@ -4604,16 +4644,20 @@
     ]
    },
    "ours": [
-    "shader-library loops 12 s; MISSING a check for any clip."
+    "The loop check is built. A client order can reach it: a reel may",
+    "carry `loop`, and the seam and direction figures are kept on the",
+    "film record."
    ],
    "gap": [
-    "No path a maker can call from an order. Closed by build unit cm-",
-    "vb-loop-check: Loop check.",
-    "Open 2026-12-21, condition 2 (an order cannot reach it): no order",
-    "step runs the loop check."
+    "Closed 2026-12-21: built and merged (docs/verification/cm-vb-loop-",
+    "check.txt shows passing tests and a live proof). Reach 2026-12-21:",
+    "listed in the catalogue the writer reads, or asked for as a step",
+    "of its motion, and made by a real order (order o-c piece p1); the",
+    "path is docs/verification/soc-motion.txt."
    ],
    "unit": "cm-vb-loop-check",
-   "status": "open"
+   "status": "closed-with-proof",
+   "proof": "docs/verification/soc-motion.txt"
   },
   {
    "id": "video-b.lottie.t31",
@@ -4631,16 +4675,19 @@
     ]
    },
    "ours": [
-    "MISSING: skills only; no package renders a Lottie."
+    "Lottie to frames is built. A client order can reach it: a reel may",
+    "carry `lottie`, an animation played over the plate."
    ],
    "gap": [
-    "No path a maker can call from an order. Closed by build unit cm-",
-    "vb-lottie-in: Lottie to frames.",
-    "Open 2026-12-21, condition 2 (an order cannot reach it): no order",
-    "step reads a Lottie file."
+    "Closed 2026-12-21: built and merged (docs/verification/cm-vb-",
+    "lottie-in.txt shows passing tests and a live proof). Reach",
+    "2026-12-21: listed in the catalogue the writer reads, or asked for",
+    "as a step of its motion, and made by a real order (order o-c piece",
+    "p2); the path is docs/verification/soc-motion.txt."
    ],
    "unit": "cm-vb-lottie-in",
-   "status": "open"
+   "status": "closed-with-proof",
+   "proof": "docs/verification/soc-motion.txt"
   },
   {
    "id": "video-b.lottie.t32",
@@ -4658,16 +4705,20 @@
     ]
    },
    "ours": [
-    "MISSING: no Lottie writer."
+    "The Lottie writer is built. A client order can reach it: a reel",
+    "may carry `lottie`, written from code (loader, tick or an outlined",
+    "word) and then played."
    ],
    "gap": [
-    "No path a maker can call from an order. Closed by build unit cm-",
-    "vb-lottie-out: Lottie writer.",
-    "Open 2026-12-21, condition 2 (an order cannot reach it): no order",
-    "step writes a Lottie file."
+    "Closed 2026-12-21: built and merged (docs/verification/cm-vb-",
+    "lottie-out.txt shows passing tests and a live proof). Reach",
+    "2026-12-21: listed in the catalogue the writer reads, or asked for",
+    "as a step of its motion, and made by a real order (order o-c piece",
+    "p2); the path is docs/verification/soc-motion.txt."
    ],
    "unit": "cm-vb-lottie-out",
-   "status": "open"
+   "status": "closed-with-proof",
+   "proof": "docs/verification/soc-motion.txt"
   },
   {
    "id": "video-b.rive.t33",
@@ -4685,16 +4736,20 @@
     ]
    },
    "ours": [
-    "MISSING: no Rive runtime in any package."
+    "Rive file to frames is built. A client order can reach it: a reel",
+    "may carry `rive`, a character file played over the plate with",
+    "inputs by name."
    ],
    "gap": [
-    "No path a maker can call from an order. Closed by build unit cm-",
-    "vb-rive-play: Rive file to frames.",
-    "Open 2026-12-21, condition 2 (an order cannot reach it): no order",
-    "step plays a Rive file."
+    "Closed 2026-12-21: built and merged (docs/verification/cm-vb-rive-",
+    "play.txt shows passing tests and a live proof). Reach 2026-12-21:",
+    "listed in the catalogue the writer reads, or asked for as a step",
+    "of its motion, and made by a real order (order o-c piece p3); the",
+    "path is docs/verification/soc-motion.txt."
    ],
    "unit": "cm-vb-rive-play",
-   "status": "open"
+   "status": "closed-with-proof",
+   "proof": "docs/verification/soc-motion.txt"
   },
   {
    "id": "video-b.giant-ant.t36",
@@ -4716,10 +4771,12 @@
     "planner or sync check."
    ],
    "gap": [
-    "No path a maker can call from an order. Closed by build unit cm-",
-    "vb-dialogue-shot: Dialogue shot with own voice.",
-    "Open 2026-12-21, condition 2 (an order cannot reach it): no order",
-    "step plans a dialogue shot."
+    "Open 2026-12-21, condition 2 (an order cannot fully reach it): a",
+    "reel may carry `dialogue`; the order fits the take to the line",
+    "before any spend and records it (docs/verification/soc-motion.txt,",
+    "order o-c piece p3), but plans no call, because a client order",
+    "holds no locked speaker pictures and no voice file. Needs: a place",
+    "on the order for the client's locked speaker and voice."
    ],
    "unit": "cm-vb-dialogue-shot",
    "status": "open"

@@ -121,8 +121,8 @@ are refused.
 ### write-on
 - write-on: One word or short line is written on: its edge is drawn shape
   after shape from the side it is read from (left for English, right for
-  Arabic), then filled; the last frame is the plain word. Needs: text,
-  outline, outlineWidth, outlineAscent, outlineDescent.
+  Arabic), then filled; the last frame is the plain word. Needs: text. The
+  seam shapes the outline from your text; give no outline props.
 
 ### path-morph
 - path-morph: One closed outline turns into another, such as a logo mark
@@ -164,3 +164,24 @@ are refused.
 - track-pin: A label that rides a stored track over footage, such as a place
   name on a moving car or a price tag on a product in the hand. Needs: text,
   track.
+
+### Steps of a motion (optional keys of `motion`, beside the one component)
+- finish: { kind, props }: a stylised look over the whole film: halftone,
+  dither, posterise or ink-edge (props: strength 0 to 1, and the look's own).
+- then: { family, component, props, join: { kind, props, frames } }: a
+  second component after the first, joined by ripple, liquid, slices, iris or
+  checker (no text on screen through the join).
+- lottie: { make: loader | tick | word, text, lang }: a light animation
+  written from code and laid over the plate.
+- rive: { file: birb, inputs: { dance: true } }: a Rive character file
+  played over the plate; inputs by name.
+- alpha: true: also deliver the motion alone on a clear background (WebM
+  with alpha) to lay over the client's own footage.
+- loop: true: check that the film loops without a jump at its seam; the
+  figures are kept with the film.
+- batch: { rows: [{ id, key: value }] } up to 5 rows: the motion props hold
+  {{key}} holes; one film is made for each row (a wrapped film for each person
+  or product).
+- dialogue: { line, scene }: plan one spoken take for the line (its length
+  is fitted before any spend); a call is planned only when the client's locked
+  speaker and voice are on the order.

@@ -1,0 +1,37 @@
+R3 live proof: a social order of 4 pieces (order o-c)
+business Dune Bakery; start 2026-12-21T08:00:00.000Z
+payment: a signed Stripe test-mode event, verified; order paid
+first set: p1:reel:waiting p2:reel:waiting p3:reel:waiting p4:reel:waiting
+final: p1:reel:approved p2:reel:approved p3:reel:approved p4:reel:approved done=true
+
+--- the pieces
+p1 reel 2026-12-23 standIn=true files=p1.mp4,p1-alpha.webm,p1.png
+  EN: Some people cross the city for good bread. Yours is in Al Quoz. Come by on a weekday morning, Dune Bakery is waiting.
+  AR: يقطع بعضهم المدينة بحثاً عن خبز طيب، وخبزك في القوز. مرّ علينا صباح يوم عمل، ومخبز الكثبان بانتظارك.
+  film: {"file":"p1.mp4","contactSheet":"p1-sheet.png","lengthMs":5000,"frames":150,"width":1080,"height":1920,"frameTimesMs":[0,990,1980,2970,3960,4950],"uses":{"component":"geo-route","finish":"halftone","alpha":true,"loop":true},"more":["p1-alpha.webm"],"steps":{"alpha":{"file":"p1-alpha.webm","kind":"webm-vp9","bytes":68005},"loop":{"seam":"pass","direction":"pass","seamStep":0.001,"usualStep":0,"findings":[]}}}
+p2 reel 2026-12-25 standIn=true files=p2.mp4,p2.png
+  EN: One line, then the road. Fresh bread at six, and a weekday morning stop in Al Quoz.
+  AR: سطر واحد ثم الطريق. خبز طازج عند السادسة، ومحطة صباحية في القوز في أيام العمل.
+  film: {"file":"p2.mp4","contactSheet":"p2-sheet.png","lengthMs":5000,"frames":150,"width":1080,"height":1920,"frameTimesMs":[0,990,1980,2970,3960,4950],"uses":{"component":"headline","then":"geo-route","join":"ripple","lottie":"tick"}}
+p3 reel 2026-12-28 standIn=true files=p3.mp4,p3.png
+  EN: Fresh bread at six, come in and say hello. Monday mornings suit us fine.
+  AR: خبز طازج عند السادسة، تفضّل وألقِ علينا التحية. صباح الاثنين يناسبنا تماماً.
+  film: {"file":"p3.mp4","contactSheet":"p3-sheet.png","lengthMs":5000,"frames":150,"width":1080,"height":1920,"frameTimesMs":[0,990,1980,2970,3960,4950],"uses":{"component":"picture","rive":"birb","dialogue":true},"steps":{"dialogue":{"fit":{"seconds":5,"voiceSeconds":3.6},"planned":false,"needs":"the client's locked speaker (pictures) and the line's voice file; none is on this order, so no call is planned"}}}
+p4 reel 2026-12-30 standIn=true files=p4.mp4,p4-noor.mp4,p4-omar.mp4,p4.png
+  EN: Noor, Omar, this one is for you: fresh bread at six, and a weekday morning visit to Dune Bakery.
+  AR: نور، عمر، هذا لكما: خبز طازج عند السادسة، وزيارة صباحية إلى مخبز الكثبان في أيام العمل.
+  film: {"file":"p4.mp4","contactSheet":"p4-sheet.png","lengthMs":5000,"frames":150,"width":1080,"height":1920,"frameTimesMs":[0,990,1980,2970,3960,4950],"uses":{"component":"headline","batchRows":2},"more":["p4-noor.mp4","p4-omar.mp4"],"steps":{"batch":{"rows":[{"id":"noor","status":"done"},{"id":"omar","status":"done"}]}}}
+--- ffprobe of each film
+p1.mp4: h264 1080x1920 150 frames @ 30/1, 5.00 s
+p2.mp4: h264 1080x1920 150 frames @ 30/1, 5.00 s
+p3.mp4: h264 1080x1920 150 frames @ 30/1, 5.00 s
+p4.mp4: h264 1080x1920 150 frames @ 30/1, 5.00 s
+--- the creative director's verdicts (the film it was given)
+reel 2026-12-23 by creative-director: undefined; film: undefined; sheet: -
+reel 2026-12-25 by creative-director: undefined; film: undefined; sheet: -
+reel 2026-12-28 by creative-director: undefined; film: undefined; sheet: -
+reel 2026-12-30 by creative-director: undefined; film: undefined; sheet: -
+repairs sent back to the writer: 0
+model steps on the session; usage lines 2; metered cost reported USD 0.0838 (session, no API key)
+pictures: stand-in plates (no fal spend)
+delivery zip kept: fad0ccbe05ccd2cac99df9a34ce9055571aa9e68f59f74cd096fa3c1bb5af9ea.zip

@@ -1,0 +1,176 @@
+{
+ "writes": [
+  [
+   {
+    "kind": "reel",
+    "platform": "instagram",
+    "day": "2026-12-23",
+    "picture": "A wooden bakery counter in early morning window light, four loaves in a row: a dark sourdough, a croissant, a zaatar manoushe folded on parchment and a sliced date loaf, flour on the wood, no people, no text",
+    "caption": {
+     "en": "Which one leaves the oven first on a weekday morning? Sourdough, croissant, zaatar manoushe or date loaf: watch them race. Come by Dune Bakery in Al Quoz and pick your favourite while it is still warm.",
+     "ar": "أيّ رغيف يخرج من الفرن أولاً صباح يوم عمل؟ العجين المخمّر، الكرواسون، مناقيش الزعتر أم كعك التمر؟ تابعوا السباق، ثم مرّوا علينا في مخبز الكثيب بالقوز واختاروا ما يعجبكم وهو دافئ."
+    },
+    "motion": {
+     "family": "data-race",
+     "component": "data-bar-race",
+     "props": {
+      "values": "6, 5, 4, 3; 7, 6, 5, 4; 8, 9, 6, 5",
+      "labels": [
+       {
+        "text": "Sourdough",
+        "lang": "en"
+       },
+       {
+        "text": "Croissant",
+        "lang": "en"
+       },
+       {
+        "text": "Zaatar manoushe",
+        "lang": "en"
+       },
+       {
+        "text": "Date loaf",
+        "lang": "en"
+       }
+      ],
+      "stepLabels": [
+       {
+        "text": "Bake 1",
+        "lang": "en"
+       },
+       {
+        "text": "Bake 2",
+        "lang": "en"
+       },
+       {
+        "text": "Bake 3",
+        "lang": "en"
+       }
+      ],
+      "highlight": 1
+     }
+    }
+   },
+   {
+    "kind": "reel",
+    "platform": "instagram",
+    "day": "2026-12-25",
+    "picture": "Soft morning light across a floury baker's bench, a single golden loaf and a single croissant side by side on linen, steam rising, no people, no text",
+    "caption": {
+     "en": "One shape, then the next: from our loaf to our croissant. Both are baked at Dune Bakery in Al Quoz. Stop in on a weekday morning and see which one you leave with.",
+     "ar": "شكلٌ يتحوّل إلى شكل: من رغيفنا إلى الكرواسون. كلاهما يُخبز في مخبز الكثيب بالقوز. زورونا صباح يوم عمل وانظروا أيّهما ستحملونه معكم."
+    },
+    "motion": {
+     "family": "path-morph",
+     "component": "path-morph",
+     "props": {
+      "fromShape": "path",
+      "fromPath": "M10 60 Q10 15 50 15 Q90 15 90 60 L90 80 L10 80 Z",
+      "toShape": "path",
+      "toPath": "M5 70 Q20 15 50 10 Q80 15 95 70 Q75 45 50 45 Q25 45 5 70 Z",
+      "x": 0.2,
+      "y": 0.3,
+      "w": 0.6,
+      "h": 0.4,
+      "fill": "#e8b04b",
+      "duration": 36,
+      "back": true
+     }
+    }
+   },
+   {
+    "kind": "reel",
+    "platform": "instagram",
+    "day": "2026-12-28",
+    "picture": "A dark wooden bread shelf in Al Quoz morning light with rows of fresh loaves and a linen cloth hanging loose, gentle folds like a flag, no people, no text",
+    "caption": {
+     "en": "Out of the oven in Al Quoz. Dune Bakery opens for the weekday morning walk-in: come by on your way to work.",
+     "ar": "طازج من الفرن في القوز. مخبز الكثيب يستقبلكم صباح أيام العمل: مرّوا علينا في طريقكم إلى العمل."
+    },
+    "motion": {
+     "family": "text-warp",
+     "component": "text-warp",
+     "props": {
+      "text": {
+       "text": "Out of the oven, Al Quoz",
+       "lang": "en"
+      },
+      "size": 130,
+      "y": 0.45,
+      "kind": "flag",
+      "amount": 0.6,
+      "cycles": 1.5,
+      "period": 60,
+      "color": "#ffffff"
+     }
+    }
+   },
+   {
+    "kind": "reel",
+    "platform": "instagram",
+    "day": "2026-12-30",
+    "picture": "Flour hanging in a shaft of warm light above an empty bakery counter, a wooden peel and a baking tray in the background, no people, no text",
+    "caption": {
+     "en": "Flour in the air, warmth at the counter. That is a Dune Bakery morning in Al Quoz. Walk in on a weekday and take something home still warm.",
+     "ar": "طحين يتطاير في الهواء ودفء عند الطاولة. هذا صباحٌ في مخبز الكثيب بالقوز. ادخلوا في أي يوم عمل وخذوا معكم شيئاً ما زال دافئاً."
+    },
+    "motion": {
+     "family": "particles",
+     "component": "particles",
+     "props": {
+      "kind": "dust",
+      "seed": 12,
+      "count": 160,
+      "cap": 240,
+      "x": 0.5,
+      "y": 0.5,
+      "area": 1,
+      "gravity": -0.1,
+      "size": 14,
+      "life": 90,
+      "loop": true,
+      "clamp": true,
+      "opacity": 0.8,
+      "color": "#f5e6c8",
+      "accent": "#f2b84b",
+      "tint": "#ffffff"
+     }
+    }
+   }
+  ]
+ ],
+ "repairs": [
+  {
+   "why": [
+    "motion: the studio refused the render: text refused before render:\n  clip \"motion\" text \"Zaatar manoushe\" (box 101,841 282x47) at frame 75: the ground behind the text reaches only 2.96 to 1 against its colour rgb(255, 255, 255) at its rest frame; it needs 4.5 to 1"
+   ]
+  }
+ ],
+ "verdicts": [
+  {
+   "kind": "reel",
+   "day": "2026-12-23",
+   "seat": "creative-director",
+   "skipped": "not asked: a judged run is not part of this unit"
+  },
+  {
+   "kind": "reel",
+   "day": "2026-12-25",
+   "seat": "creative-director",
+   "skipped": "not asked: a judged run is not part of this unit"
+  },
+  {
+   "kind": "reel",
+   "day": "2026-12-28",
+   "seat": "creative-director",
+   "skipped": "not asked: a judged run is not part of this unit"
+  },
+  {
+   "kind": "reel",
+   "day": "2026-12-30",
+   "seat": "creative-director",
+   "skipped": "not asked: a judged run is not part of this unit"
+  }
+ ],
+ "notes": []
+}

@@ -26,7 +26,7 @@ const root = path.resolve(import.meta.dirname, '../..');
  * must not spend). */
 export async function socialOrderWiring({ records, model, base, jobsRoot,
   platform = 'instagram', agents: given, briefOf: bookBrief, catalogue,
-  motion, pictures }) {
+  motion, pictures, describe }) {
   const runner = path.join(root, 'packages/runner/src/index.ts');
   const store = path.join(root,
     'packages/worker-service/src/social-order-store.ts');
@@ -53,6 +53,7 @@ export async function socialOrderWiring({ records, model, base, jobsRoot,
     catalogue: catalogue ?? await catalogueSummary(),
     ...(motion ? { motion } : {}),
     ...(pictures ? { pictures } : {}),
+    ...(describe ? { describe } : {}),
     job: (o) => `INT-social-${String(o).toLowerCase()
       .replace(/[^a-z0-9]+/g, '-')}` });
   return { ports: recordsPorts(records, seams), agents };

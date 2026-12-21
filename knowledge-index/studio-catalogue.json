@@ -262,7 +262,7 @@
   ]},
   {"file":
    "reel-summary.md",
-   "hash":"bc1ed11e2d",
+   "hash":"4249411643",
    "tags":[
    "needs","line","word","text","frames","read","marked","picture"
   ],"sections":[
@@ -281,7 +281,8 @@
    [150,3,"puppet"],
    [154,3,"physics2d"],
    [158,3,"diagram"],
-   [163,3,"track-pin"]
+   [163,3,"track-pin"],
+   [168,3,"Steps of a motion (optional keys of motion, beside the …"]
   ]},
   {"file":
    "stylise.md",

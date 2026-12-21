@@ -200,3 +200,18 @@ describe('refusals and the family', () => {
     expect(family.cases).toHaveLength(4);
   });
 });
+
+describe('label ground', () => {
+  it('puts a solid dark plate under every label (4.5 to 1 floor)', () => {
+    const grounds = (nodes: ReturnType<typeof geoRoute.render>) =>
+      all(nodes).filter((n) => n.key.startsWith('g-'));
+    const r = grounds(geoRoute.render(route({}), ctxAt(85)));
+    expect(r).toHaveLength(2);
+    const g = grounds(geoGlobe.render(globe({}), ctxAt(85)));
+    expect(g).toHaveLength(4);
+    for (const n of [...r, ...g]) {
+      expect(n.style?.background).toBe('#101114');
+      expect(Number(n.style?.width)).toBeGreaterThan(0);
+    }
+  });
+});

@@ -1,0 +1,425 @@
+{
+ "step": "done",
+ "since": "2026-12-21T10:00:00.000Z",
+ "pieces": [
+  {
+   "id": "p1",
+   "kind": "reel",
+   "platform": "instagram",
+   "day": "2026-12-23",
+   "caption": {
+    "en": "Some people cross the city for good bread. Yours is in Al Quoz. Come by on a weekday morning, Dune Bakery is waiting.",
+    "ar": "يقطع بعضهم المدينة بحثاً عن خبز طيب، وخبزك في القوز. مرّ علينا صباح يوم عمل، ومخبز الكثبان بانتظارك."
+   },
+   "files": [
+    "p1.mp4",
+    "p1-alpha.webm",
+    "p1.png"
+   ],
+   "standIn": true,
+   "film": {
+    "file": "p1.mp4",
+    "contactSheet": "p1-sheet.png",
+    "lengthMs": 5000,
+    "frames": 150,
+    "width": 1080,
+    "height": 1920,
+    "frameTimesMs": [
+     0,
+     990,
+     1980,
+     2970,
+     3960,
+     4950
+    ],
+    "uses": {
+     "component": "geo-route",
+     "finish": "halftone",
+     "alpha": true,
+     "loop": true
+    },
+    "more": [
+     "p1-alpha.webm"
+    ],
+    "steps": {
+     "alpha": {
+      "file": "p1-alpha.webm",
+      "kind": "webm-vp9",
+      "bytes": 68005
+     },
+     "loop": {
+      "seam": "pass",
+      "direction": "pass",
+      "seamStep": 0.001,
+      "usualStep": 0,
+      "findings": []
+     }
+    }
+   },
+   "status": "approved",
+   "stage": "first",
+   "reminded": false,
+   "revised": 0,
+   "check": "passed",
+   "shownAt": "2026-12-21T10:00:00.000Z",
+   "approvedBy": "client"
+  },
+  {
+   "id": "p2",
+   "kind": "reel",
+   "platform": "instagram",
+   "day": "2026-12-25",
+   "caption": {
+    "en": "One line, then the road. Fresh bread at six, and a weekday morning stop in Al Quoz.",
+    "ar": "سطر واحد ثم الطريق. خبز طازج عند السادسة، ومحطة صباحية في القوز في أيام العمل."
+   },
+   "files": [
+    "p2.mp4",
+    "p2.png"
+   ],
+   "standIn": true,
+   "film": {
+    "file": "p2.mp4",
+    "contactSheet": "p2-sheet.png",
+    "lengthMs": 5000,
+    "frames": 150,
+    "width": 1080,
+    "height": 1920,
+    "frameTimesMs": [
+     0,
+     990,
+     1980,
+     2970,
+     3960,
+     4950
+    ],
+    "uses": {
+     "component": "headline",
+     "then": "geo-route",
+     "join": "ripple",
+     "lottie": "tick"
+    }
+   },
+   "status": "approved",
+   "stage": "first",
+   "reminded": false,
+   "revised": 0,
+   "check": "passed",
+   "shownAt": "2026-12-21T10:00:00.000Z",
+   "approvedBy": "client"
+  },
+  {
+   "id": "p3",
+   "kind": "reel",
+   "platform": "instagram",
+   "day": "2026-12-28",
+   "caption": {
+    "en": "Fresh bread at six, come in and say hello. Monday mornings suit us fine.",
+    "ar": "خبز طازج عند السادسة، تفضّل وألقِ علينا التحية. صباح الاثنين يناسبنا تماماً."
+   },
+   "files": [
+    "p3.mp4",
+    "p3.png"
+   ],
+   "standIn": true,
+   "film": {
+    "file": "p3.mp4",
+    "contactSheet": "p3-sheet.png",
+    "lengthMs": 5000,
+    "frames": 150,
+    "width": 1080,
+    "height": 1920,
+    "frameTimesMs": [
+     0,
+     990,
+     1980,
+     2970,
+     3960,
+     4950
+    ],
+    "uses": {
+     "component": "picture",
+     "rive": "birb",
+     "dialogue": true
+    },
+    "steps": {
+     "dialogue": {
+      "fit": {
+       "seconds": 5,
+       "voiceSeconds": 3.6
+      },
+      "planned": false,
+      "needs": "the client's locked speaker (pictures) and the line's voice file; none is on this order, so no call is planned"
+     }
+    }
+   },
+   "status": "approved",
+   "stage": "first",
+   "reminded": false,
+   "revised": 0,
+   "check": "passed",
+   "shownAt": "2026-12-21T10:00:00.000Z",
+   "approvedBy": "client"
+  },
+  {
+   "id": "p4",
+   "kind": "reel",
+   "platform": "instagram",
+   "day": "2026-12-30",
+   "caption": {
+    "en": "Noor, Omar, this one is for you: fresh bread at six, and a weekday morning visit to Dune Bakery.",
+    "ar": "نور، عمر، هذا لكما: خبز طازج عند السادسة، وزيارة صباحية إلى مخبز الكثبان في أيام العمل."
+   },
+   "files": [
+    "p4.mp4",
+    "p4-noor.mp4",
+    "p4-omar.mp4",
+    "p4.png"
+   ],
+   "standIn": true,
+   "film": {
+    "file": "p4.mp4",
+    "contactSheet": "p4-sheet.png",
+    "lengthMs": 5000,
+    "frames": 150,
+    "width": 1080,
+    "height": 1920,
+    "frameTimesMs": [
+     0,
+     990,
+     1980,
+     2970,
+     3960,
+     4950
+    ],
+    "uses": {
+     "component": "headline",
+     "batchRows": 2
+    },
+    "more": [
+     "p4-noor.mp4",
+     "p4-omar.mp4"
+    ],
+    "steps": {
+     "batch": {
+      "rows": [
+       {
+        "id": "noor",
+        "status": "done"
+       },
+       {
+        "id": "omar",
+        "status": "done"
+       }
+      ]
+     }
+    }
+   },
+   "status": "approved",
+   "stage": "first",
+   "reminded": false,
+   "revised": 0,
+   "check": "passed",
+   "shownAt": "2026-12-21T10:00:00.000Z",
+   "approvedBy": "client"
+  }
+ ],
+ "stories": [
+  {
+   "id": "p1-story",
+   "kind": "story",
+   "platform": "instagram",
+   "day": "2026-12-23",
+   "caption": {
+    "en": "Some people cross the city for good bread. Yours is in Al Quoz. Come by on a weekday morning, Dune Bakery is waiting.",
+    "ar": "يقطع بعضهم المدينة بحثاً عن خبز طيب، وخبزك في القوز. مرّ علينا صباح يوم عمل، ومخبز الكثبان بانتظارك."
+   },
+   "files": [
+    "p1.mp4",
+    "p1-alpha.webm",
+    "p1.png"
+   ],
+   "standIn": true,
+   "film": {
+    "file": "p1.mp4",
+    "contactSheet": "p1-sheet.png",
+    "lengthMs": 5000,
+    "frames": 150,
+    "width": 1080,
+    "height": 1920,
+    "frameTimesMs": [
+     0,
+     990,
+     1980,
+     2970,
+     3960,
+     4950
+    ],
+    "uses": {
+     "component": "geo-route",
+     "finish": "halftone",
+     "alpha": true,
+     "loop": true
+    },
+    "more": [
+     "p1-alpha.webm"
+    ],
+    "steps": {
+     "alpha": {
+      "file": "p1-alpha.webm",
+      "kind": "webm-vp9",
+      "bytes": 68005
+     },
+     "loop": {
+      "seam": "pass",
+      "direction": "pass",
+      "seamStep": 0.001,
+      "usualStep": 0,
+      "findings": []
+     }
+    }
+   }
+  },
+  {
+   "id": "p2-story",
+   "kind": "story",
+   "platform": "instagram",
+   "day": "2026-12-25",
+   "caption": {
+    "en": "One line, then the road. Fresh bread at six, and a weekday morning stop in Al Quoz.",
+    "ar": "سطر واحد ثم الطريق. خبز طازج عند السادسة، ومحطة صباحية في القوز في أيام العمل."
+   },
+   "files": [
+    "p2.mp4",
+    "p2.png"
+   ],
+   "standIn": true,
+   "film": {
+    "file": "p2.mp4",
+    "contactSheet": "p2-sheet.png",
+    "lengthMs": 5000,
+    "frames": 150,
+    "width": 1080,
+    "height": 1920,
+    "frameTimesMs": [
+     0,
+     990,
+     1980,
+     2970,
+     3960,
+     4950
+    ],
+    "uses": {
+     "component": "headline",
+     "then": "geo-route",
+     "join": "ripple",
+     "lottie": "tick"
+    }
+   }
+  },
+  {
+   "id": "p3-story",
+   "kind": "story",
+   "platform": "instagram",
+   "day": "2026-12-28",
+   "caption": {
+    "en": "Fresh bread at six, come in and say hello. Monday mornings suit us fine.",
+    "ar": "خبز طازج عند السادسة، تفضّل وألقِ علينا التحية. صباح الاثنين يناسبنا تماماً."
+   },
+   "files": [
+    "p3.mp4",
+    "p3.png"
+   ],
+   "standIn": true,
+   "film": {
+    "file": "p3.mp4",
+    "contactSheet": "p3-sheet.png",
+    "lengthMs": 5000,
+    "frames": 150,
+    "width": 1080,
+    "height": 1920,
+    "frameTimesMs": [
+     0,
+     990,
+     1980,
+     2970,
+     3960,
+     4950
+    ],
+    "uses": {
+     "component": "picture",
+     "rive": "birb",
+     "dialogue": true
+    },
+    "steps": {
+     "dialogue": {
+      "fit": {
+       "seconds": 5,
+       "voiceSeconds": 3.6
+      },
+      "planned": false,
+      "needs": "the client's locked speaker (pictures) and the line's voice file; none is on this order, so no call is planned"
+     }
+    }
+   }
+  },
+  {
+   "id": "p4-story",
+   "kind": "story",
+   "platform": "instagram",
+   "day": "2026-12-30",
+   "caption": {
+    "en": "Noor, Omar, this one is for you: fresh bread at six, and a weekday morning visit to Dune Bakery.",
+    "ar": "نور، عمر، هذا لكما: خبز طازج عند السادسة، وزيارة صباحية إلى مخبز الكثبان في أيام العمل."
+   },
+   "files": [
+    "p4.mp4",
+    "p4-noor.mp4",
+    "p4-omar.mp4",
+    "p4.png"
+   ],
+   "standIn": true,
+   "film": {
+    "file": "p4.mp4",
+    "contactSheet": "p4-sheet.png",
+    "lengthMs": 5000,
+    "frames": 150,
+    "width": 1080,
+    "height": 1920,
+    "frameTimesMs": [
+     0,
+     990,
+     1980,
+     2970,
+     3960,
+     4950
+    ],
+    "uses": {
+     "component": "headline",
+     "batchRows": 2
+    },
+    "more": [
+     "p4-noor.mp4",
+     "p4-omar.mp4"
+    ],
+    "steps": {
+     "batch": {
+      "rows": [
+       {
+        "id": "noor",
+        "status": "done"
+       },
+       {
+        "id": "omar",
+        "status": "done"
+       }
+      ]
+     }
+    }
+   }
+  }
+ ],
+ "made": true,
+ "delivered": true,
+ "done": true
+}
