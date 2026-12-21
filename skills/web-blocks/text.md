@@ -44,9 +44,8 @@ Props (JSON):
 
 ## text-glyph
 
-The mount's own words either jitter as two faint ghost copies a few
-times and settle, or wipe on as a hairline outline and then fill. No
-colour split, no gradient.
+The mount's own words jitter as faint ghost copies and settle, or wipe
+on as a hairline outline and fill. No colour split, no gradient.
 
 **Package:** `@payroll/marketing-site-runtime`, `mountTextGlyph`
 (mount)

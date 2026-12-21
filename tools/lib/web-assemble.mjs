@@ -243,8 +243,30 @@ export function placeable(cat = catalogue()) {
 /** One block's line of the list: id, what it does, props, its hint
  * and what its fallback holds. */
 export const blockLine = (d) => `- ${d.id}: ${d.what.join(' ')} props: ${
-  Object.entries(d.props.properties).map(propLine).join(', ')}${
-  hintOf(d)}${NOTES[d.id] ? ` FALLBACK: ${NOTES[d.id]}` : ''}`;
+  propsOf(d)}${hintOf(d)}${NOTES[d.id] ? ` FALLBACK: ${NOTES[d.id]}` : ''}`;
+
+/** Prop sets many blocks carry whole: a block that has every prop of a
+ * set with these defaults lists the set's name for them (`+shader`,
+ * `+micro`); the segment says what each name stands for (the segment
+ * is cached whole, so a set written once is paid once). */
+export const PROP_SETS = {
+  '+shader': ['speed:number=1', 'scale:number=1', 'intensity:number=1',
+    'maxDpr:number=1.5', 'colour1:string="#3a2f6b"',
+    'colour2:string="#d9822b"'],
+  '+micro': ['lang:en|ar="en"', 'tune:object={}'] };
+
+function propsOf(d) {
+  const lines = Object.entries(d.props.properties).map(propLine);
+  const out = [];
+  const used = [];
+  for (const [name, set] of Object.entries(PROP_SETS)) {
+    if (set.every((l) => lines.includes(l))) used.push([name, set]);
+  }
+  for (const l of lines) {
+    if (!used.some(([, set]) => set.includes(l))) out.push(l);
+  }
+  return [...out, ...used.map(([n]) => n)].join(', ');
+}
 
 /** The block list as plain lines (name:type=default props). */
 export function summaryOf(cat = catalogue()) {

@@ -43,22 +43,28 @@
   ]},
   {"file":
    "reference-notes.md",
-   "hash":"8eadddb9c8",
+   "hash":"7210fd207f",
    "tags":[
-   "arabic","page","forms","filed","https","pictures","type","colour"
+   "page","pictures","filed","home","https","colour","copy","imagery"
   ],"sections":[
    [1,1,"Reference notes"],
-   [9,2,"consultancy"],
-   [42,2,"consumer"],
-   [88,2,"events"],
-   [107,2,"finance"],
-   [115,2,"food-drink"],
-   [145,2,"hardware"],
-   [165,2,"health"],
-   [194,2,"law"],
-   [210,2,"property"],
-   [227,2,"software"],
-   [370,2,"Owner films: video floor for every order"]
+   [9,2,"automotive"],
+   [32,2,"beauty-salons"],
+   [55,2,"consultancy"],
+   [108,2,"consumer"],
+   [162,2,"education"],
+   [185,2,"events"],
+   [204,2,"fashion-jewellery"],
+   [219,2,"finance"],
+   [227,2,"fitness-wellness"],
+   [250,2,"food-drink"],
+   [300,2,"hardware"],
+   [320,2,"health"],
+   [369,2,"hotels-hospitality"],
+   [393,2,"law"],
+   [445,2,"property"],
+   [482,2,"software"],
+   [625,2,"Owner films: video floor for every order"]
   ]},
   {"file":
    "standards-ad.md",
@@ -136,13 +142,13 @@
   ]},
   {"file":
    "standards-page.md",
-   "hash":"cb984cd67b",
+   "hash":"fb8f56b8be",
    "tags":[
    "every","page","phone","buttons","first","picture","text","action"
   ],"sections":[
    [1,1,"Standards for a page"],
-   [122,2,"The creative director's rubric"],
-   [154,2,"Reference sites"]
+   [135,2,"The creative director's rubric"],
+   [167,2,"Reference sites"]
   ]},
   {"file":
    "standards-post.md",

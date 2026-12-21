@@ -21,9 +21,8 @@ import { FAMILY_IDS, FINISH_IDS, RIG_IDS, TIME_IDS } from "./types";
 export const WEB_BLOCKS: WebBlockDescriptor[] = [
   { id: "env-scene", package: "@payroll/marketing-env-scenes",
     family: "scene", kind: "mount", mount: "envRenderer",
-    what: "A real-time three.js world behind text: sky, coast, desert " +
-      "terrain, interior, abstract shapes, dunes, a skyline, a product " +
-      "studio or an arcade of arches, lit by a chosen rig and finish.",
+    what: "A real-time three.js world behind text, lit by a chosen rig " +
+      "and finish.",
     props: obj({
       family: pick("sky", FAMILY_IDS, "Which world"),
       time: pick("noon", TIME_IDS, "Time of day"),
