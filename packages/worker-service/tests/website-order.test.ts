@@ -127,6 +127,19 @@ describe("the website order job", () => {
       await p.close();
     });
 
+  it("a read-back or question hold never asks a paid client to pay",
+    async () => {
+      const o = stubOrder(["concept-cards"]);
+      o.ports.maySpend = async () => ({ ok: false, reason:
+        "held-by-read-back: no read-back of the signed brief is made" });
+      const { s, p, rec } = rig(o);
+      await s.tick();
+      const m = await queuedMessages(rec, "demo-bakery");
+      expect(o.ran).toEqual([]);
+      expect(m.some((x) => x.key.includes("/payment/"))).toBe(false);
+      await p.close();
+    });
+
   it("queues one message per stage change, with the minutes to expect",
     async () => {
       const o = stubOrder(LADDER.slice(0, 4));

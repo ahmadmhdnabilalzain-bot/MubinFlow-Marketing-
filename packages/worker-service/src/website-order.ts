@@ -29,6 +29,8 @@ export type OrderRecord = {
 
 const MAX_STEPS = 12;
 
+const NOT_A_PAYMENT = /^(premake|held-by-read-back|held-by-question)/;
+
 /** What differs between one kind of order and another: where its
  * record is kept, its door, and which steps are the client's or paid. */
 export type OrderKind = { record: string; ports: WebsiteOrderPorts;
@@ -84,9 +86,10 @@ async function guarded(e: JobEnv, k: OrderKind, client: string,
   const p = k.ports;
   if (k.paid.includes(step)) {
     const m = await p.maySpend(client, order, step);
-    // a pre-make refusal (4tr, the pause) is ours to lift, never a
-    // payment the client owes: the client is told nothing
-    if (!m.ok && m.reason.startsWith("premake:")) {
+    // a pre-make refusal (4tr, the pause) or a hold on the signed brief
+    // (read-back, open questions) is no payment the client owes: the
+    // client is told nothing here
+    if (!m.ok && NOT_A_PAYMENT.test(m.reason)) {
       return { ok: false, code: "not-connected", message: m.reason };
     }
     if (!m.ok) {
