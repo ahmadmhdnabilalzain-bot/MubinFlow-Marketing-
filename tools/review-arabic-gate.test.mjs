@@ -114,6 +114,22 @@ test('apply: a group with its own file is written there', () => {
   assert.equal(fs.readFileSync(path.join(d, 'ar.json'), 'utf8'), before);
 });
 
+/** Copies a source file and every relative import it makes (and
+ * theirs), so the copy stays whole as the source's imports change. */
+function copyWithImports(rel, root, seen = new Set()) {
+  if (seen.has(rel)) return;
+  seen.add(rel);
+  fs.mkdirSync(path.dirname(path.join(root, rel)), { recursive: true });
+  fs.copyFileSync(rel, path.join(root, rel));
+  const text = fs.readFileSync(rel, 'utf8');
+  for (const m of text.matchAll(/from\s+["'](\.{1,2}\/[^"']+)["']/g)) {
+    const base = path.posix.join(path.posix.dirname(rel), m[1]);
+    const hit = ['', '.ts', '/index.ts'].map((e) => base + e)
+      .find((c) => fs.existsSync(c) && fs.statSync(c).isFile());
+    if (hit) copyWithImports(hit, root, seen);
+  }
+}
+
 test('apply: a code-held group is set in its source, slots kept',
   async () => {
     const { register } = await import('tsx/esm/api');
@@ -121,8 +137,13 @@ test('apply: a code-held group is set in its source, slots kept',
     const d = storeCopy();
     const root = fs.mkdtempSync(path.join(os.tmpdir(), 'src-'));
     const rel = 'packages/worker-service/src/ads-order-texts.ts';
-    fs.mkdirSync(path.dirname(path.join(root, rel)), { recursive: true });
-    fs.copyFileSync(rel, path.join(root, rel));
+    copyWithImports(rel, root);
+    // the package's own dependencies, so its imports resolve
+    fs.symlinkSync(path.resolve('packages/worker-service/node_modules'),
+      path.join(root, 'packages/worker-service/node_modules'), 'dir');
+    // as ES modules, so the copy's extensionless imports resolve
+    fs.writeFileSync(path.join(root, 'package.json'),
+      '{"type":"module"}');
     const f = path.join(d, 'records/client_ads-order.json');
     const rec = JSON.parse(fs.readFileSync(f, 'utf8'));
     const l = rec.lines.find((x) => x.id.endsWith('.launched'));
