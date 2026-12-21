@@ -30,3 +30,17 @@ test('a percent-encoded # that names an id is not a dead link',
       + '</a><h2 id="café">Café</h2>'), { widths: [390] });
     assert.deepEqual(f.filter((x) => /dead link/.test(x)), []);
   });
+
+test('a bound form passes the real gate; an unbound one fails it',
+  async () => {
+    const { bindForms } = await import('./lib/site-form-bind.mjs');
+    const form = '<form id="c" action="#"><label>Name <input name="n" '
+      + 'style="display:block;width:200px;height:30px"></label>'
+      + '<button class="b">Send</button></form>';
+    const handlers = ['site-forms'];
+    const bound = await siteQaFaults(page(bindForms(form).html),
+      { widths: [390], handlers });
+    assert.deepEqual(bound.filter((x) => /form/.test(x)), []);
+    const bare = await siteQaFaults(page(form), { widths: [390], handlers });
+    assert.ok(bare.some((x) => /form without action/.test(x)), bare.join());
+  });
