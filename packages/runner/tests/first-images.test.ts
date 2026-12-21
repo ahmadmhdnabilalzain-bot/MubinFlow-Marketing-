@@ -21,7 +21,9 @@ describe("the first message of a seat", () => {
     const p = promptOf(req({ firstImages: [{ path: PNG,
       mediaType: "image/png" }] }));
     expect(typeof p).not.toBe("string");
-    const [m] = await Array.fromAsync(p as AsyncIterable<any>);
+    const all: any[] = [];
+    for await (const x of p as AsyncIterable<any>) all.push(x);
+    const [m] = all;
     const kinds = m.message.content.map((b: any) => b.type);
     expect(kinds).toEqual(["text", "text", "image"]);
     expect(m.message.content[2].source.data.length).toBeGreaterThan(50);

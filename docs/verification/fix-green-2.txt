@@ -62,3 +62,32 @@ Items 6 to 9 (lead's later messages)
    (runner-wiring passes "seo-geo"; ads passes "paid-social"; readerOf
    takes none, being a read). order-timing.mjs reads the service
    without a default operator (it makes no model call). pathItems: [].
+
+Items 8 and 10 (lead's last message)
+8. pnpm -r --no-bail typecheck: exit 0. Fixed: shader-extra mount.ts
+   (dispose on both returns), runner tests (a types file for
+   tools/lib/model-door.mjs; a loop in place of Array.fromAsync),
+   worker-service combo-order-live (a duplicate type removed), apps/web
+   job-motion-card. The new rapier dependency needed pnpm install.
+10. The tools failures on the base:
+   - gen-studio: SKILL.md of the catalogue never linked reel-summary.md
+     (the generator added the file and no link); the generator now adds
+     the link; the catalogue, knowledge-index, pool map and ingest
+     record were regenerated with npm run gen.
+   - the test that wrote into the repository was gen-studio.test.mjs:
+     two of its tests changed skills/studio-catalogue (SKILL.md, a stray
+     file) while other test files read it, which also left stray.md in
+     pool/ and failed knowledge-pool. They now work in a temporary copy
+     (MF_STUDIO_DIR); a stray.md left in pool/ was removed.
+   - flow-map x3: pass after the merge; nothing to fix.
+   - knowledge-pool: failed on the stray copy; passes.
+   - ledger-map (4mx): fails only because 20 ledger debts fell due on
+     2026-12-20 and today is 2026-12-21. A due date is a lead decision;
+     not moved here.
+   tools/gen-studio.test.mjs 4 pass; knowledge-pool 35 pass;
+   build-agents and concept-preview-flow pass.
+   Red on the base without my changes: 12 tests in no-email-marketing,
+   no-person-waits, order-context, pack-services, period-model,
+   pool-reach-segments, pre-make, rules-4ve, rules-register-sweep and
+   rules-u01, plus the HANDOVER done-gate and arabic-bypass (the three
+   fx files owned by W-CAPC-WIRE).
