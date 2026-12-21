@@ -3,7 +3,8 @@
 import { detectEnv } from "../../capabilities";
 import { makeBolt, type Pt, type Seg } from "./bolt";
 import { borderPoints } from "./border";
-import { drawLoop, drawSegs, type Ctx2, type Look } from "./draw";
+import { drawLoop, drawSegs, HAIRLINE, type Ctx2, type Look }
+  from "./draw";
 import { FlashGovernor } from "./flash";
 import { outlinePoints } from "./outline";
 import { rng } from "../../scenes/math";
@@ -20,7 +21,8 @@ export type ElectricTier = "live" | "still";
 export interface ElectricOpts {
   kind: ElectricKind;
   seed?: number;
-  colour?: string; core?: string; width?: number;
+  colour?: string;       // a neutral hex only; anything else is paper
+  width?: number;        // px, never over one and a quarter
   amp?: number;          // border and outline ripple, in pixels
   radius?: number;       // border corner radius
   shape?: readonly Pt[]; // outline: any closed shape, in canvas pixels
@@ -50,9 +52,23 @@ export function electricTier(env: Env): ElectricTier {
 const browserDeps = (): Deps => ({ now: () => performance.now(),
   raf: (f) => requestAnimationFrame(f), caf: (i) => cancelAnimationFrame(i) });
 
+/** The brand's paper, the only light the strokes take by default. */
+export const PAPER = "#F4F6F8";
+
+/** A grey or the paper: a colour with no hue passes; a saturated one
+ * (the neon the bans refuse), pure white and pure black fall to paper. */
+export function neutralColour(c: string | undefined): string {
+  const m = /^#([0-9a-fA-F]{6})$/.exec(c ?? "");
+  if (!m) return PAPER;
+  const v = [0, 2, 4].map((i) => parseInt(m[1]!.slice(i, i + 2), 16));
+  const spread = Math.max(...v) - Math.min(...v);
+  const pure = v.every((x) => x === 255) || v.every((x) => x === 0);
+  return spread <= 24 && !pure ? `#${m[1]}` : PAPER;
+}
+
 function look(o: ElectricOpts, alpha: number): Look {
-  return { colour: o.colour ?? "#6fc8ff", core: o.core ?? "#ffffff",
-    width: o.width ?? 1.4, alpha };
+  return { colour: neutralColour(o.colour),
+    width: Math.min(HAIRLINE, o.width ?? HAIRLINE), alpha };
 }
 
 function ellipse(s: Size, pad: number): Pt[] {

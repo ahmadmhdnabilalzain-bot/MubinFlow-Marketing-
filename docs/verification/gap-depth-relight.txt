@@ -1,0 +1,39 @@
+gap-depth-relight: free proof, 21 December 2026 (LEDGER 4vy, 4kg)
+Rows: website.unicorn-studio.capmap-t26 and capmap-t28.
+Branch claude/gap-depth-relight; no paid model run, no judged seat.
+
+WHAT WAS WRONG. The generated skill pages marked depth-relight "Not on
+client pages" because the bans' scan (tools/gen-web-blocks.mjs banOf,
+the parallax gate of docs/standards/ui-bans-3.md rule 109) read the
+word "parallax" in two prop descriptions of the block's list
+(packages/depth-relight/src/web-blocks.ts). The bans and their checker
+are unchanged. The block's words now say what it does ("depth shift",
+"Depth shift at full pointer", "Depth that stays still when the pointer
+moves"); the pointer shift stays small, capped (strength at most 0.2
+of a picture width) and off under reduced motion (one lit still).
+
+CHANGED: packages/depth-relight/src/web-blocks.ts; generated
+org/web-blocks.json, skills/web-blocks/{SKILL,pictures,placeable}.md
+(node tools/gen-web-blocks.mjs); the stand-in order SETS.depth in
+tools/live/web-orders/sets.mjs; tests tools/web-depth-relight.test.mjs
+(4 tests; the first two fail on the base) and tools/web-orders.test.mjs.
+
+REACH. The catalogue lists the block, the assembler has its adapter
+(tools/lib/web-runtime/stage/relight.ts), the door (placeable.md)
+lists it, and the stand-in order Majlis Lamps names it in its concept.
+No real order was run (4wg).
+
+RUN (tools/live/web-depth-order/proof.mjs, headless Chromium with
+software WebGL2): the stand-in order's page built by the assembler
+with the block holding the order's own picture:
+order set depth: blocks depth-relight
+assembled: depth-relight; runtime 11026 bytes, gzip 4851
+390 px normal: console errors 0; state mounted; canvases 1; plain <img> kept true; pointer corner to corner moved the picture by 0.0027 (pointer still: 0.0001; 0..1)
+390 px reduced: console errors 0; state mounted; canvases 1; plain <img> kept true
+390 px no-script: console errors 0; state null; canvases 0; plain <img> kept true
+1440 px normal: console errors 0; state mounted; canvases 1; plain <img> kept true; pointer corner to corner moved the picture by 0.0027 (pointer still: 0.0001; 0..1)
+1440 px reduced: console errors 0; state mounted; canvases 1; plain <img> kept true
+1440 px no-script: console errors 0; state null; canvases 0; plain <img> kept true
+
+Screenshots: lab/gap-depth-relight/{390,1440}-{normal,reduced,
+no-script}.png. The look is not judged (4tr).

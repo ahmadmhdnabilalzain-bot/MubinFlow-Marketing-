@@ -5,11 +5,21 @@ import type * as ThreeNs from "three";
 export type Three = typeof ThreeNs;
 
 export const FAMILY_IDS = ["sky", "coast", "terrain", "interior",
-  "abstract"] as const;
+  "abstract", "dunes", "skyline", "studio", "arcade"] as const;
 export type FamilyId = (typeof FAMILY_IDS)[number];
 
 export const TIME_IDS = ["dawn", "noon", "dusk", "night"] as const;
 export type TimeId = (typeof TIME_IDS)[number];
+
+/** Lighting rigs: how the same world is lit (rigs.ts). */
+export const RIG_IDS = ["daylight", "golden", "overcast", "softbox",
+  "moonlit", "lamplit"] as const;
+export type RigId = (typeof RIG_IDS)[number];
+
+/** Material finishes for the hero pieces (finishes.ts). */
+export const FINISH_IDS = ["matte", "satin", "gloss", "chrome", "frosted",
+  "brushed"] as const;
+export type FinishId = (typeof FINISH_IDS)[number];
 
 /** phone: lighter geometry; still: first view, no motion. */
 export type Form = "desktop" | "phone" | "still";
@@ -24,6 +34,10 @@ export interface EnvOptions {
   rtl?: boolean;
   /** The same seed always builds the same world. */
   seed?: number;
+  /** How the world is lit; the time of day still sets the sky. */
+  rig?: RigId;
+  /** The finish of the hero pieces: shapes, towers, plinth, columns. */
+  finish?: FinishId;
 }
 
 export interface Lighting {
@@ -39,6 +53,9 @@ export interface Lighting {
   fog: string;
   /** 0 by day, 1 at night: how many stars show. */
   stars: number;
+  /** A back light that rims the pieces; 0 when the rig has none. */
+  rim: number;
+  rimColour: string;
 }
 
 export interface EnvScene {

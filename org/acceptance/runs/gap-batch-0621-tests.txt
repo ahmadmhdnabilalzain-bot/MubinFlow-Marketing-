@@ -1,0 +1,452 @@
+TAP version 13
+# Subtest: 4mx: the real ledger, map and debt list agree
+ok 1 - 4mx: the real ledger, map and debt list agree
+  ---
+  duration_ms: 18.575281
+  type: 'test'
+  ...
+# Subtest: 4mx: a clean fixture passes
+ok 2 - 4mx: a clean fixture passes
+  ---
+  duration_ms: 0.207213
+  type: 'test'
+  ...
+# Subtest: 4mx: an entry with no record fails
+ok 3 - 4mx: an entry with no record fails
+  ---
+  duration_ms: 0.286974
+  type: 'test'
+  ...
+# Subtest: 4mx: a range record must list every id
+ok 4 - 4mx: a range record must list every id
+  ---
+  duration_ms: 0.107322
+  type: 'test'
+  ...
+# Subtest: 4mx: a rule not enforced and not in debt fails
+ok 5 - 4mx: a rule not enforced and not in debt fails
+  ---
+  duration_ms: 0.091491
+  type: 'test'
+  ...
+# Subtest: 4mx: enforced needs existing evidence with a test file
+ok 6 - 4mx: enforced needs existing evidence with a test file
+  ---
+  duration_ms: 0.162814
+  type: 'test'
+  ...
+# Subtest: 4mx: a fact or superseded record needs a why
+ok 7 - 4mx: a fact or superseded record needs a why
+  ---
+  duration_ms: 0.073752
+  type: 'test'
+  ...
+# Subtest: 4mx: a record with no class or grade fails
+ok 8 - 4mx: a record with no class or grade fails
+  ---
+  duration_ms: 0.096009
+  type: 'test'
+  ...
+# Subtest: 4mx: debt cannot grow, name a stranger or pass its date
+ok 9 - 4mx: debt cannot grow, name a stranger or pass its date
+  ---
+  duration_ms: 0.253593
+  type: 'test'
+  ...
+# Subtest: 4mx: both id forms and hyphen ids are read
+ok 10 - 4mx: both id forms and hyphen ids are read
+  ---
+  duration_ms: 0.428136
+  type: 'test'
+  ...
+# Subtest: 4mx: a rule added after the freeze waits two days at most
+ok 11 - 4mx: a rule added after the freeze waits two days at most
+  ---
+  duration_ms: 0.289112
+  type: 'test'
+  ...
+# Subtest: 4ql: only an owner entry in the ledger may move a new rule's date
+ok 12 - 4ql: only an owner entry in the ledger may move a new rule's date
+  ---
+  duration_ms: 0.124812
+  type: 'test'
+  ...
+# Subtest: website: the file is valid and covers every rival and aspect
+ok 13 - website: the file is valid and covers every rival and aspect
+  ---
+  duration_ms: 12.497088
+  type: 'test'
+  ...
+# Subtest: logo: the file is valid and covers every rival and aspect
+ok 14 - logo: the file is valid and covers every rival and aspect
+  ---
+  duration_ms: 2.256155
+  type: 'test'
+  ...
+# Subtest: social-content: the file is valid and covers every rival and aspect
+ok 15 - social-content: the file is valid and covers every rival and aspect
+  ---
+  duration_ms: 2.9536
+  type: 'test'
+  ...
+# Subtest: seo-geo: the file is valid and covers every rival and aspect
+ok 16 - seo-geo: the file is valid and covers every rival and aspect
+  ---
+  duration_ms: 0.576933
+  type: 'test'
+  ...
+# Subtest: social-campaigns: the file is valid and covers every rival and aspect
+ok 17 - social-campaigns: the file is valid and covers every rival and aspect
+  ---
+  duration_ms: 1.757884
+  type: 'test'
+  ...
+# Subtest: the rivals include the filed sources and the 4iq and 4ip picks
+ok 18 - the rivals include the filed sources and the 4iq and 4ip picks
+  ---
+  duration_ms: 0.629035
+  type: 'test'
+  ...
+# Subtest: the gate refuses a service with an open row
+ok 19 - the gate refuses a service with an open row
+  ---
+  duration_ms: 6.534604
+  type: 'test'
+  ...
+# Subtest: the gate opens when every row is closed with proof
+ok 20 - the gate opens when every row is closed with proof
+  ---
+  duration_ms: 3.713795
+  type: 'test'
+  ...
+# Subtest: planted: one open row blocks an otherwise closed service
+ok 21 - planted: one open row blocks an otherwise closed service
+  ---
+  duration_ms: 1.019898
+  type: 'test'
+  ...
+# Subtest: planted: a missing aspect for a rival is named
+ok 22 - planted: a missing aspect for a rival is named
+  ---
+  duration_ms: 0.870134
+  type: 'test'
+  ...
+# Subtest: planted: closed without proof, or with a missing file
+ok 23 - planted: closed without proof, or with a missing file
+  ---
+  duration_ms: 2.669333
+  type: 'test'
+  ...
+# Subtest: planted: an exception must name 4so and a listed kind
+ok 24 - planted: an exception must name 4so and a listed kind
+  ---
+  duration_ms: 12.410675
+  type: 'test'
+  ...
+# Subtest: planted: an exception status without an exception, and back
+ok 25 - planted: an exception status without an exception, and back
+  ---
+  duration_ms: 12.252525
+  type: 'test'
+  ...
+# Subtest: planted: unknown rival, bad aspect, duplicate id, empty gap
+ok 26 - planted: unknown rival, bad aspect, duplicate id, empty gap
+  ---
+  duration_ms: 6.972403
+  type: 'test'
+  ...
+# Subtest: planted: both or neither of aspect and capability
+ok 27 - planted: both or neither of aspect and capability
+  ---
+  duration_ms: 0.998855
+  type: 'test'
+  ...
+# Subtest: text may be a list of lines; a list of non-text is refused
+ok 28 - text may be a list of lines; a list of non-text is refused
+  ---
+  duration_ms: 1.135586
+  type: 'test'
+  ...
+# Subtest: 4ti: no assistant or Figma app row is open or building
+ok 29 - 4ti: no assistant or Figma app row is open or building
+  ---
+  duration_ms: 3.885731
+  type: 'test'
+  ...
+# Subtest: planted 4ti: an open app row fails; the exception passes
+ok 30 - planted 4ti: an open app row fails; the exception passes
+  ---
+  duration_ms: 8.4356
+  type: 'test'
+  ...
+# Subtest: 4tj: no template row is open or building
+ok 31 - 4tj: no template row is open or building
+  ---
+  duration_ms: 1.622833
+  type: 'test'
+  ...
+# Subtest: planted 4tj: an open template row, or a wrong ledger, fails
+ok 32 - planted 4tj: an open template row, or a wrong ledger, fails
+  ---
+  duration_ms: 10.497324
+  type: 'test'
+  ...
+# Subtest: 4tk: no skipped row is open or building
+ok 33 - 4tk: no skipped row is open or building
+  ---
+  duration_ms: 1.447659
+  type: 'test'
+  ...
+# Subtest: planted 4tk: each skipped kind, and a client newsletter
+ok 34 - planted 4tk: each skipped kind, and a client newsletter
+  ---
+  duration_ms: 3.755723
+  type: 'test'
+  ...
+# Subtest: planted 4ti: other rows are not taken for apps
+ok 35 - planted 4ti: other rows are not taken for apps
+  ---
+  duration_ms: 0.095276
+  type: 'test'
+  ...
+# Subtest: docs/plan/rival-gaps.md is the generated index
+ok 36 - docs/plan/rival-gaps.md is the generated index
+  ---
+  duration_ms: 7.744558
+  type: 'test'
+  ...
+# Subtest: 4ue: the four owner exceptions pass, on those ids only
+ok 37 - 4ue: the four owner exceptions pass, on those ids only
+  ---
+  duration_ms: 1.671643
+  type: 'test'
+  ...
+# Subtest: planted 4ue: the ground on any other row is refused
+ok 38 - planted 4ue: the ground on any other row is refused
+  ---
+  duration_ms: 6.300338
+  type: 'test'
+  ...
+# Subtest: planted 4ue: a wrong kind on a listed id is refused
+ok 39 - planted 4ue: a wrong kind on a listed id is refused
+  ---
+  duration_ms: 9.542299
+  type: 'test'
+  ...
+# Subtest: 4wb: a self-serve exception passes, another kind is refused
+ok 40 - 4wb: a self-serve exception passes, another kind is refused
+  ---
+  duration_ms: 1.053811
+  type: 'test'
+  ...
+# Subtest: 4wd: app-edits and studio-meetings pass, others are refused
+ok 41 - 4wd: app-edits and studio-meetings pass, others are refused
+  ---
+  duration_ms: 1.142024
+  type: 'test'
+  ...
+# Subtest: the sweep files are current
+ok 42 - the sweep files are current
+  ---
+  duration_ms: 4748.058868
+  type: 'test'
+  ...
+# Subtest: every file with a rule line has a row, and every row is true
+ok 43 - every file with a rule line has a row, and every row is true
+  ---
+  duration_ms: 967.363537
+  type: 'test'
+  ...
+# Subtest: every row has kinds from the six services and a reason or proof
+ok 44 - every row has kinds from the six services and a reason or proof
+  ---
+  duration_ms: 4.143155
+  type: 'test'
+  ...
+# Subtest: planted: a rule line in markdown and in a code comment is found
+ok 45 - planted: a rule line in markdown and in a code comment is found
+  ---
+  duration_ms: 0.143088
+  type: 'test'
+  ...
+# Subtest: planted: a file with a rule line and no row fails
+ok 46 - planted: a file with a rule line and no row fails
+  ---
+  duration_ms: 340.7603
+  type: 'test'
+  ...
+# Subtest: planted: a row whose line changed fails
+ok 47 - planted: a row whose line changed fails
+  ---
+  duration_ms: 329.351857
+  type: 'test'
+  ...
+# Subtest: every folder of fx is a block or is held out, with a reason
+ok 48 - every folder of fx is a block or is held out, with a reason
+  ---
+  duration_ms: 6.835282
+  type: 'test'
+  ...
+# Subtest: each block is listed, valid and has an adapter and a mount
+ok 49 - each block is listed, valid and has an adapter and a mount
+  ---
+  duration_ms: 9.709919
+  type: 'test'
+  ...
+# Subtest: every block mounts from its placed data and keeps its words
+ok 50 - every block mounts from its placed data and keeps its words
+  ---
+  duration_ms: 1434.583856
+  type: 'test'
+  ...
+# Subtest: a bad prop is refused in words, for every block
+ok 51 - a bad prop is refused in words, for every block
+  ---
+  duration_ms: 37.566298
+  type: 'test'
+  ...
+# Subtest: a picture that is not a file of the order is refused
+ok 52 - a picture that is not a file of the order is refused
+  ---
+  duration_ms: 6.819832
+  type: 'test'
+  ...
+# Subtest: the block rules that need markup say what is missing
+ok 53 - the block rules that need markup say what is missing
+  ---
+  duration_ms: 14.945279
+  type: 'test'
+  ...
+# Subtest: no block carries words of its own: text props are never free
+ok 54 - no block carries words of its own: text props are never free
+  ---
+  duration_ms: 5.069725
+  type: 'test'
+  ...
+# Subtest: what the bans and the size cap keep out never reaches a block list
+ok 55 - what the bans and the size cap keep out never reaches a block list
+  ---
+  duration_ms: 484.861235
+  type: 'test'
+  ...
+# Subtest: a block offers Arabic only once the gate has attested its words
+ok 56 - a block offers Arabic only once the gate has attested its words
+  ---
+  duration_ms: 178.112093
+  type: 'test'
+  ...
+# Subtest: a mount may be any element
+ok 57 - a mount may be any element
+  ---
+  duration_ms: 422.477897
+  type: 'test'
+  ...
+# Subtest: a mount inside another mount fallback is refused in words
+ok 58 - a mount inside another mount fallback is refused in words
+  ---
+  duration_ms: 2.873363
+  type: 'test'
+  ...
+# Subtest: a picture with no alt text is refused in words, not by the gate
+ok 59 - a picture with no alt text is refused in words, not by the gate
+  ---
+  duration_ms: 332.319265
+  type: 'test'
+  ...
+# Subtest: every fx block mounts in Chromium at 390 and 1440
+ok 60 - every fx block mounts in Chromium at 390 and 1440
+  ---
+  duration_ms: 23113.941612
+  type: 'test'
+  ...
+# Subtest: an order can pick each: placeable, in the door, in the list
+ok 61 - an order can pick each: placeable, in the door, in the list
+  ---
+  duration_ms: 153.778702
+  type: 'test'
+  ...
+# Subtest: a page placing both assembles and each mount is kept
+ok 62 - a page placing both assembles and each mount is kept
+  ---
+  duration_ms: 439.455228
+  type: 'test'
+  ...
+# Subtest: the page and its runtime pass the design bans as they stand
+ok 63 - the page and its runtime pass the design bans as they stand
+  ---
+  duration_ms: 358.539178
+  type: 'test'
+  ...
+# Subtest: an <svg> the maker draws inside the block is still a breach
+ok 64 - an <svg> the maker draws inside the block is still a breach
+  ---
+  duration_ms: 384.373245
+  type: 'test'
+  ...
+# Subtest: the lanyard page carries no physics engine and fits the cap
+ok 65 - the lanyard page carries no physics engine and fits the cap
+  ---
+  duration_ms: 152.490252
+  type: 'test'
+  ...
+# Subtest: the orders ask for every block of the rows, each once
+ok 66 - the orders ask for every block of the rows, each once
+  ---
+  duration_ms: 1.155937
+  type: 'test'
+  ...
+# Subtest: every block an order asks for is placeable and in the door
+ok 67 - every block an order asks for is placeable and in the door
+  ---
+  duration_ms: 92.326752
+  type: 'test'
+  ...
+# Subtest: each concept names its blocks and no other block
+ok 68 - each concept names its blocks and no other block
+  ---
+  duration_ms: 2.562161
+  type: 'test'
+  ...
+# Subtest: an order stays inside the runtime caps
+ok 69 - an order stays inside the runtime caps
+  ---
+  duration_ms: 0.673847
+  type: 'test'
+  ...
+# Subtest: the stand-ins are fictional UAE businesses with their own files
+ok 70 - the stand-ins are fictional UAE businesses with their own files
+  ---
+  duration_ms: 0.320318
+  type: 'test'
+  ...
+# Subtest: the door tells the maker a layer holds no src, and no share tags
+ok 71 - the door tells the maker a layer holds no src, and no share tags
+  ---
+  duration_ms: 0.510301
+  type: 'test'
+  ...
+# Subtest: an order picks electric and text-glyph and the page assembles
+ok 72 - an order picks electric and text-glyph and the page assembles
+  ---
+  duration_ms: 182.542228
+  type: 'test'
+  ...
+1..72
+# tests 72
+# suites 0
+# pass 72
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 23670.329813
+
+ RUN  v5.1.2 /tmp/claude-0/s/010914413934/scratchpad/wt-int/packages/site-runtime
+
+
+ Test Files  121 passed | 1 skipped (122)
+      Tests  1226 passed | 2 skipped (1228)
+   Start at  06:33:02
+   Duration  188.22s (tests 95%, import 5%)
+
+tsc exit 0

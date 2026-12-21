@@ -43,3 +43,27 @@ Props (JSON):
   to 1
 - `cell` (integer, default `3`): Size of one dither cell or scan line.
   values: 2 to 48
+
+## electric
+
+A hairline bolt of light that strikes now and then behind the words,
+or a hairline border that ripples round the mount. One thin stroke in
+the words' own grey or paper, no glow.
+
+**Package:** `@payroll/marketing-site-runtime`, `mountElectric`
+(mount)
+**Needs:** none
+**Budget:** 3500 bytes gzip, 8 ms a frame
+**Reduced motion:** One frozen frame; no timer runs and nothing
+flashes.
+**Right to left:** yes; No text; the picture is symmetric.
+**No-script fallback:** The mount's own words on its own colour.
+
+Props (JSON):
+
+- `kind` (string, default `bolt`): A bolt or a border. values: bolt,
+  border
+- `seed` (integer, default `7`): Changes the shape of the bolt or ripple.
+  values: 1 to 99
+- `amp` (integer, default `3`): Border ripple in px. values: 1 to 4
+- `radius` (integer, default `16`): Border corner in px. values: 0 to 40

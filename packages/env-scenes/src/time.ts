@@ -21,7 +21,7 @@ function key(sunElevation: number, sunColour: string, sunIntensity: number,
   ambient: number, zenith: string, horizon: string, fog: string,
   stars: number): Key {
   return { sunElevation, sunAzimuth: 0, sunColour, sunIntensity, ambient,
-    zenith, horizon, fog, stars };
+    zenith, horizon, fog, stars, rim: 0, rimColour: "#ffffff" };
 }
 
 const hex = (c: string): number[] => [1, 3, 5].map(
@@ -54,7 +54,8 @@ export function lightingAt(time: TimeId | number | undefined): Lighting {
     sunIntensity: lerp(a.sunIntensity, b.sunIntensity, t),
     ambient: lerp(a.ambient, b.ambient, t),
     zenith: mix(a.zenith, b.zenith, t), horizon: mix(a.horizon, b.horizon, t),
-    fog: mix(a.fog, b.fog, t), stars: lerp(a.stars, b.stars, t) };
+    fog: mix(a.fog, b.fog, t), stars: lerp(a.stars, b.stars, t),
+    rim: 0, rimColour: "#ffffff" };
 }
 
 export const isNight = (l: Lighting): boolean => l.sunElevation < 0;
