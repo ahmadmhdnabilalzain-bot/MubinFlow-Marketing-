@@ -4258,3 +4258,12 @@ The owner's words are in
   the chat of 20 and 21 December is in
   docs/history/chat-2026-12-20-21.md (emails, ids and keys removed, the
   repository being public). The next lead reads it before acting.
+
+- **4xz** (2026-12-21) Owner: "run a fable sub session to fix this
+  matter once and for all. it has been 4 hours for me almost and the
+  concepts didnt work out". Rule: one Fable sub-session runs unit
+  W-CONVERGE (docs/briefs/w-converge.md): every gated step shows its
+  agent the gates as data and offers a pre-submit check on the same
+  gate code, so a step passes in one submission. This is the owner's
+  own exception to 4ge for this unit; other workers stay Sonnet or
+  Haiku.

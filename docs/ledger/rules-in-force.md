@@ -1853,3 +1853,8 @@ LEDGER.md (`node tools/pool.mjs read LEDGER.md`).
 - 4xy: "let's wrap up the work here. I want to switch to my other account, save
   a checkpoint here, do a proper handover, full one, make sure even the chat is
   included in the repo somewhere so that the...
+- 4xz: one Fable sub-session runs unit W-CONVERGE (docs/briefs/w-converge.md):
+  every gated step shows its agent the gates as data and offers a pre-submit
+  check on the same gate code, so a step passes in one submission. This is the
+  owner's own exception to 4ge for this unit; other workers stay Sonnet or
+  Haiku.

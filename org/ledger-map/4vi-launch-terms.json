@@ -643,5 +643,14 @@
    "tools/ledger-map.test.mjs"
   ],
   "why": "handover and chat record filed"
+ },
+ {
+  "id": "4xz",
+  "class": "fact",
+  "grade": "enforced",
+  "evidence": [
+   "tools/ledger-map.test.mjs"
+  ],
+  "why": "Fable unit W-CONVERGE started"
  }
 ]
