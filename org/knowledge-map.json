@@ -2678,6 +2678,14 @@
    "why": "a fact entry, not a rule: for the lead (4ut)"
   },
   {
+   "file": "docs/ledger/rules-in-force.md",
+   "item": "- 4wg:",
+   "services": [
+    "lead"
+   ],
+   "why": "a fact entry, not a rule: for the lead (4ut)"
+  },
+  {
    "file": "docs/standards/product-policy-2.md",
    "item": "#### `pause-own-social-schedule-and-replies`",
    "services": [
@@ -3764,6 +3772,26 @@
     "social-content",
     "social-campaigns",
     "ugc-photo-video"
+   ]
+  },
+  {
+   "match": "skills/external/cro",
+   "services": [
+    "social-campaigns",
+    "website"
+   ]
+  },
+  {
+   "match": "skills/external/risk-assessment",
+   "services": [
+    "website"
+   ]
+  },
+  {
+   "match": "skills/external/status-report",
+   "services": [
+    "social-campaigns",
+    "seo-geo"
    ]
   },
   {
@@ -11848,6 +11876,22 @@
     "social-content"
    ],
    "segment": "rules"
+  },
+  {
+   "match": [
+    "skills/external/cro/references/screen-simplificati",
+    "on.md"
+   ],
+   "services": [
+    "ugc-photo-video",
+    "website",
+    "social-content"
+   ],
+   "in": {
+    "website": {
+     "segment": "craft"
+    }
+   }
   }
  ]
 }
