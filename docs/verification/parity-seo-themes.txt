@@ -1,0 +1,91 @@
+parity-seo-themes: free proof, run 2026-12-21 (rows S10, S11)
+Made-up bakery (bakery.example), the real search order machine on
+fake ports: no real order, no model, no network, no paid run.
+Script: the order from payment to the hand-over; audits return a
+recorded finding set; the pack is what the hand-over stored.
+Test file: packages/worker-service/tests/search-themes.test.ts
+
+----- run output -----
+RAN to preview: audit-technical > audit-onpage > audit-local > audit-geo > themes > change-set > approval > preview | waiting for: client-approval
+RAN after approval: handover > fix-proposal
+THEMES: theme-bakery (15 terms, pages)
+PACK FILES: change-set.en.md, guide.en.md, change-set.ar.md, guide.ar.md, change-set.json, README.md, themes/themes.en.md, themes/themes.ar.md, themes/themes.json
+ZIP PATHS with themes: themes/themes.en.md, themes/themes.ar.md, themes/themes.json
+
+===== themes/themes.en.md =====
+# Keyword themes and content briefs
+
+https://bakery.example/ · 2026-12-21
+
+No volume data: these are words people may type, read from your pages, your areas and the sector. No search volume, rank or difficulty was measured, and none is claimed.
+
+## Bakery
+
+Basis: pages
+
+| EN | AR |
+| --- | --- |
+| bakery | مخبز |
+| bakery in dubai | مخبز في دبي |
+| bakery in dubai marina | مخبز في مرسى دبي |
+| bakery in abu dhabi | مخبز في أبوظبي |
+| bakery in al ain | مخبز في العين |
+| bakery in sharjah | مخبز في الشارقة |
+| bakery in ajman | مخبز في عجمان |
+| bakery in ras al khaimah | مخبز في رأس الخيمة |
+| bakery in fujairah | مخبز في الفجيرة |
+| bakery in umm al quwain | مخبز في أم القيوين |
+| café | مقهى |
+| patisserie and cakes | حلويات وكعك |
+| specialty coffee bar | قهوة مختصة |
+| our bakery | - |
+| - | مخبز دبي |
+
+### Brief
+
+- Page: https://bakery.example/our-bakery
+- Head term: bakery
+- Pages to write: bakery in dubai; bakery in dubai marina
+- A page that takes orders: Show what can be ordered, its price, your delivery areas and times, with one clear button to order.
+- A questions and answers page: Answer the ten questions customers ask most. Start each answer with a plain sentence that a smart assistant can quote, and name your business in it.
+- Audit: Pages with no title
+
+
+===== themes/themes.ar.md =====
+# Keyword themes and content briefs
+
+https://bakery.example/ · 2026-12-21
+
+No volume data: these are words people may type, read from your pages, your areas and the sector. No search volume, rank or difficulty was measured, and none is claimed.
+
+## مخبز
+
+Basis: pages
+
+| EN | AR |
+| --- | --- |
+| bakery | مخبز |
+| bakery in dubai | مخبز في دبي |
+| bakery in dubai marina | مخبز في مرسى دبي |
+| bakery in abu dhabi | مخبز في أبوظبي |
+| bakery in al ain | مخبز في العين |
+| bakery in sharjah | مخبز في الشارقة |
+| bakery in ajman | مخبز في عجمان |
+| bakery in ras al khaimah | مخبز في رأس الخيمة |
+| bakery in fujairah | مخبز في الفجيرة |
+| bakery in umm al quwain | مخبز في أم القيوين |
+| café | مقهى |
+| patisserie and cakes | حلويات وكعك |
+| specialty coffee bar | قهوة مختصة |
+| our bakery | - |
+| - | مخبز دبي |
+
+### Brief
+
+- Page: https://bakery.example/our-bakery
+- Head term: مخبز
+- صفحات للكتابة: مخبز في دبي; مخبز في مرسى دبي
+- صفحة تستقبل الطلبات: اعرض ما يمكن طلبه وسعره ومناطق التوصيل وأوقاته، مع زر واضح واحد للطلب.
+- صفحة أسئلة وأجوبة: أجب عن الأسئلة العشرة التي يطرحها العملاء أكثر من غيرها. ابدأ كل جواب بجملة واضحة يستطيع المساعد الذكي اقتباسها، واذكر اسم نشاطك فيها.
+- Audit: صفحات بلا عنوان
+

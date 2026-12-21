@@ -13,6 +13,8 @@ import {
   ANSWER_CHECKS_PER_MONTH, figuresOf, noFacts, type ReportFacts,
   type SearchPlan,
 } from "./search-report";
+import { themeFiles } from "./search-theme-files";
+import { themeProblems, themesOf, type ThemeSet } from "./search-themes";
 import { fixApplies, fixRun, type FixDoors, type FixState }
   from "./search-fix-step";
 import { startWeekly, type WeeklyPorts, type WeeklyState }
@@ -37,6 +39,7 @@ export const SEARCH_STEPS: readonly Step[] = [
   { id: "audit-onpage", who: "agent", seat: "seo-specialist" },
   { id: "audit-local", who: "agent", seat: "arabic-editor" },
   { id: "audit-geo", who: "agent", seat: "seo-specialist" },
+  { id: "themes", who: "agent", seat: "seo-specialist" },
   { id: "change-set", who: "agent", seat: "seo-specialist" },
   { id: "approval", who: "agent", seat: "performance-lead" },
   // 4sy: the same client steps as every other service
@@ -62,6 +65,8 @@ export type SearchOrder = {
   id: string; client: string; site: string; monthly: boolean;
   brief?: SearchBrief;
   done: string[]; paid: boolean; findings: FindingIn[];
+  /** Keyword themes and content briefs, made after the audits. */
+  themes?: ThemeSet;
   set?: ChangeSet; returns: number; pack?: Record<string, string>;
   stuck?: string;
   /** What one month of this order includes (the AI-answer checks). */
@@ -177,6 +182,11 @@ async function run(o: SearchOrder, s: Step, p: SearchPorts, at: string,
   if (s.id.startsWith("fix-")) return fixRun(o, p, s.id, at);
   if (s.id.startsWith("audit-")) {
     o.findings.push(...await p.audit(s.id, o.site));
+  } else if (s.id === "themes") {
+    o.themes = themesOf({ site: o.site, at, findings: o.findings,
+      ...(o.brief ? { brief: o.brief } : {}) });
+    const bad = themeProblems(o.themes);
+    if (bad.length > 0) throw new Error(bad.join("; "));
   } else if (s.id === "change-set") {
     const lost = unwritten(o.findings);
     if (lost.length > 0) throw new Error(`no words for ${lost.join(", ")}`);
@@ -197,7 +207,7 @@ async function run(o: SearchOrder, s: Step, p: SearchPorts, at: string,
     const places = await placementsStep(o, p, at);
     if (places) o.placements = places;
     o.pack = { ...packFiles(o.set as ChangeSet),
-      ...placementFiles(places) };
+      ...placementFiles(places), ...themeFiles(o.themes) };
     await p.store(o, o.pack);
     const z = deliveryZip(o.pack);
     await p.storeZip?.(o, z.name, z.bytes);

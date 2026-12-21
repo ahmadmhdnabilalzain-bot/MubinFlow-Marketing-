@@ -983,11 +983,13 @@
     "no code and no order step makes themes or briefs."
    ],
    "gap": [
-    "MISSING (S10, S11). Unit writes themes and briefs from the",
-    "client's pages and the audit, no volume figures."
+    "None: S10 and S11 built. search-themes.ts makes themes of ten or",
+    "more terms and a brief each; the themes step feeds the pack.",
+    "Test: packages/worker-service/tests/search-themes.test.ts."
    ],
    "unit": "parity-seo-themes",
-   "status": "open"
+   "status": "closed-with-proof",
+   "proof": "docs/verification/parity-seo-themes.txt"
   },
   {
    "id": "seo-geo.seosherpa.cap-weekly",
