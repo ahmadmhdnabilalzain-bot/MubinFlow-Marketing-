@@ -30,6 +30,8 @@ RUN pnpm install --frozen-lockfile
 # The meaning index, built once for every section (about 10 minutes on
 # four cores, 19 MB): lab/private/embeddings/ is generated, not committed.
 RUN node tools/build-embeddings.mjs
+# The web app, built once; the base path is fixed here and at start.
+RUN pnpm --filter @payroll/marketing-web build
 
 # The reframe, caption and video tools (runbook section 3b): one venv
 # with the three pinned requirement files, the three python variables,
@@ -47,5 +49,7 @@ ENV REFRAME_PYTHON=/opt/marketing-py/bin/python \
     VIDEO_TOOLS_PYTHON=/opt/marketing-py/bin/python
 
 # One image, three commands: app, worker, runner (and migrate once).
-# The configuration file is given by MARKETING_HOST_CONFIG.
-CMD ["pnpm", "--filter", "@payroll/marketing-host-prod", "app"]
+# The configuration file is given by MARKETING_HOST_CONFIG, and the web
+# app by MARKETING_APP_COMMAND. The default start migrates, then runs
+# the app.
+CMD ["sh", "packages/host-prod/deploy/start.sh"]
