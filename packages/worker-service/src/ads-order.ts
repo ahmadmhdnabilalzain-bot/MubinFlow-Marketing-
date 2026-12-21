@@ -106,7 +106,12 @@ async function plan(r: AdsRun): Promise<Go> {
       && a.dailyAed === b.dailyAed && a.days === b.days;
   };
   for (const x of Object.keys(r.s.built) as AdsPlatform[]) {
-    if (!same(x)) delete r.s.built[x];
+    if (same(x)) continue;
+    // never deleted: the old paused campaign is kept on the record
+    (r.s.retired ??= []).push({ platform: x, campaignId:
+      r.s.built[x]!.campaignId, plan: old.id, replacedBy: next.id,
+    at: r.at });
+    delete r.s.built[x];
   }
   const kept = next.platforms.map((p) => p.platform);
   for (const [id, c] of Object.entries(r.s.creatives)) {
