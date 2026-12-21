@@ -24,7 +24,7 @@ measured.
 - Merge craft cgi-vfx; LEDGER 4wz, 4xa, 4xb; briefs W-ADS-ROI, W-SCRIPT-FIRST
 - Grow the env-scene library: oasis, creek, fort, gallery sets (gs-lib-3d)
 
-Ingest journal: 107 ingests on 2026-12-20, 2026-12-21.
+Ingest journal: 110 ingests on 2026-12-20, 2026-12-21.
 
 ## What it includes
 
@@ -104,7 +104,7 @@ Left out of the pool on purpose:
 
 | part | characters | tokens (about) |
 | --- | --- | --- |
-| stable door prefix (cached) | 321884 | 80471 |
+| stable door prefix (cached) | 321883 | 80471 |
 | pack list after it | 462 | 116 |
 
 By size, 92.1 per cent of a call is the stable prefix, which a warm call reads
