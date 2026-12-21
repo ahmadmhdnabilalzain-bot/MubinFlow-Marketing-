@@ -23,7 +23,7 @@ token is counted as four characters unless a line says it was measured.
 - Merge craft cgi-vfx; LEDGER 4wz, 4xa, 4xb; briefs W-ADS-ROI, W-SCRIPT-FIRST
 - Grow the env-scene library: oasis, creek, fort, gallery sets (gs-lib-3d)
 
-Ingest journal: 432 ingests on 2026-12-20, 2026-12-21.
+Ingest journal: 434 ingests on 2026-12-20, 2026-12-21.
 
 ## What it includes
 
@@ -48,7 +48,7 @@ Ingest journal: 432 ingests on 2026-12-20, 2026-12-21.
 ## Common knowledge copied into it
 
 1779 sources (10555 KB) are common to every service and copied into this one;
-2383 (12456 KB) are shared with some services; 753 (4556 KB) are this
+2383 (12457 KB) are shared with some services; 753 (4556 KB) are this
 service's own.
 - docs/standards/judge-standards.md (146 KB)
 - skills/measurement/sources.md (124 KB)

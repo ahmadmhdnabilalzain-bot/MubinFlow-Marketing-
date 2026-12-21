@@ -24,16 +24,16 @@ measured.
 - LEDGER 4xk: Insurance Brokers page from the owner's overview (own-words
   summary)
 
-Ingest journal: 113 ingests on 2026-12-20, 2026-12-21.
+Ingest journal: 114 ingests on 2026-12-20, 2026-12-21.
 
 ## What it includes
 
-2815 sources, 17119 KB.
+2815 sources, 17120 KB.
 
 | segment | sources | size |
 | --- | --- | --- |
 | rules | 26 | 188 KB |
-| craft | 1502 | 9953 KB |
+| craft | 1502 | 9954 KB |
 | taste | 40 | 125 KB |
 | studies | 985 | 5395 KB |
 | review-bar | 226 | 1221 KB |
@@ -49,7 +49,7 @@ Ingest journal: 113 ingests on 2026-12-20, 2026-12-21.
 ## Common knowledge copied into it
 
 1779 sources (10555 KB) are common to every service and copied into this one;
-836 (5262 KB) are shared with some services; 200 (1316 KB) are this service's
+836 (5263 KB) are shared with some services; 200 (1316 KB) are this service's
 own.
 - docs/standards/judge-standards.md (146 KB)
 - skills/measurement/sources.md (124 KB)
