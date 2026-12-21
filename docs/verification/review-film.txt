@@ -1,0 +1,45 @@
+W-REVIEW film: bug list and live proof (scope id: film)
+Scope: gap-parity-film-a/b/long, fix-merge-film, w-reframe, w-captions,
+w-blender-adopt. No keys, no paid calls; fake doors and local ffmpeg.
+
+BUGS (each has a failing test first, then the fix)
+1. packages/runner/src/social-agents.ts (Film schema): the writer's tool
+   and its zod schema asked for `shots` only, at most 3, and stripped
+   `script` and `seconds`. The long film (4wi, up to 60 s) could not be
+   asked by any social order. Test: packages/runner/tests/review-film.test.ts
+   (script kept, 12 shots ok, 13 refused, tool names script and seconds).
+2. same file (Motion schema): `reframe`, `beats` and `handoff` were not in
+   the writer's Motion, so zod stripped them: those steps never reached
+   the order. Test: review-film.test.ts (steps kept).
+3. tools/lib/social-genfilm-record.mjs: the record of a dubbed shot said
+   "mouth re-timed" when the re-timing call had failed (retimed false).
+   Test: tools/review-film.test.mjs.
+4. tools/lib/social-genfilm-long.mjs + social-genfilm.mjs (4wi, spend): the
+   spend and 60 s check used words/2.5 for the voice; a longer voice made
+   the spoken shot longer and dearer than checked. Now checked again with
+   the measured voice, before any shot is paid for. Test: review-film.test.mjs.
+5. tools/lib/social-genfilm-finish.mjs: a music bed paid for but not laid
+   (mix failed) was left out of the film's spend. Now counted. Test:
+   review-film.test.mjs.
+6. tools/lib/social-genfilm-takes.mjs: a second take refused (order cap or
+   fal) threw away the whole film and the paid first take. Now the first
+   take is kept and the refusal is recorded on the shot. Test:
+   review-film.test.mjs.
+7. tools/lib/captions-run.mjs (burn): `-shortest` with a voice-over shorter
+   than the film cut the captioned film to the voice's length (6 s film,
+   2 s voice gave 2 s). Audio is padded; the picture sets the length.
+   Test: tools/review-captions.test.mjs (real ffmpeg).
+
+COUNTS
+runner vitest: 291 passed + 1 skipped before; 296 passed + 1 skipped after
+  (28 files); tsc --noEmit clean; check-lines ok.
+tools (node --test, Python env per runbook 3b): review-film 4, review-captions
+  1 new; social-genfilm*, captions, reframe, social-motion* 81 pass 0 fail.
+
+LIVE PROOF re-run after the fixes (node --import tsx)
+film-long-proof: 12 shots, 60 s joined, cap $2.50 refused, $3.00 allowed.
+genfilm-proof-b takes: both takes kept, spend 0.55.
+genfilm-proof-b finish: colour 45.8 -> 4.9, loudness -22.9 -> -14.1 LUFS,
+  score laid.
+genfilm-proof-b record: no order words or secrets in any record.
+reframe-proof: crops, beats, hand-off and refusals as before.

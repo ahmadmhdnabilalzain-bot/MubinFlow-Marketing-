@@ -80,15 +80,21 @@ export async function laidScore({ film, out, seconds, d }) {
   if (!film.score) return undefined;
   if (!d.music || !d.mix) return { verdict: 'not run',
     reason: 'no music door on this host' };
-  return tried(async () => {
+  let paid = 0;
+  const got = await tried(async () => {
     const m = await d.music({ prompt: film.score.prompt, seconds });
+    paid = m.costUsd ?? 0;
     const bed = `${out}.bed.mp3`;
     fs.writeFileSync(bed, m.bytes);
-    await d.mix(out, bed, seconds);
-    fs.rmSync(bed, { force: true });
-    return { verdict: 'laid', costUsd: m.costUsd ?? 0,
+    try { await d.mix(out, bed, seconds); } finally {
+      fs.rmSync(bed, { force: true });
+    }
+    return { verdict: 'laid', costUsd: paid,
       prompt: film.score.prompt };
   });
+  // the bed was paid for even when it could not be laid: the spend says so
+  return got.verdict === 'not run' && paid ? { ...got, costUsd: paid }
+    : got;
 }
 
 /** The loudness of the joined film measured, and set to the reel's

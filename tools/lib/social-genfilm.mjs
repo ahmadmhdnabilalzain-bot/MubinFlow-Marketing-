@@ -123,6 +123,7 @@ async function dubbed({ made, film, id, dir, d }) {
   s.original = s.file;
   s.file = file;
   s.costUsd = usd(s.costUsd, r.costUsd);
+  s.retimed = r.retimed !== false;
   // `retimed: false`: the paid dub was kept and laid under the shot,
   // but the mouth was not re-timed to it (the re-timing call failed);
   // nothing here says the mouth follows the new sound
@@ -162,6 +163,10 @@ async function run({ film, cut, plate, id, dir, d }) {
   const animatic = await previs({ plan, plate, id, dir, d });
   const speaker = await speakerOf({ film, id, dir, d });
   const voice = await voiceOf({ film, id, dir, d });
+  // the voice as made may run longer than the words promised: check the
+  // spend and the length again before any shot is paid for (4wi)
+  const again = voice ? spendRefusal(film, budget, voice.seconds) : [];
+  if (again.length) throw new Error(again.join('; '));
   const made = await shots({ plan, film, plate, speaker, voice, id, dir,
     d });
   const dub = await dubbed({ made, film, id, dir, d });
