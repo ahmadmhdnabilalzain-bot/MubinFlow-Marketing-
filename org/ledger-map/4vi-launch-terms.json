@@ -724,5 +724,14 @@
    "tools/lib/preview-run.mjs"
   ],
   "why": "card-path pictures by Nano Banana with a fact check: stage 2"
+ },
+ {
+  "id": "4yi",
+  "class": "rule",
+  "grade": "partial",
+  "evidence": [
+   "packages/runner/tests/tool-subsets.test.ts"
+  ],
+  "why": "tool-byte ceiling becomes a monitor (W-CONVERGE-APPLY)"
  }
 ]

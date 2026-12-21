@@ -1891,3 +1891,8 @@ LEDGER.md (`node tools/pool.mjs read LEDGER.md`).
   passed as references. Code never composes the preview; it supplies the exact
   facts and checks the picture: a reader compares names, licence, year, actions
   and Arabic with the order's records, one remake...
+- 4yi: internal technical size ceilings (tool-definition bytes, agent-file lines
+  and the like) do not stop a unit or a run: they are measured and logged with a
+  warning when passed, and a firm value is set later from the measured averages.
+  Quality gates and owner rules on client work are not size ceilings and stay as
+  they are.

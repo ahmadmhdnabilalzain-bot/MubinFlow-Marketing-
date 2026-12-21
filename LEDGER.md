@@ -4360,3 +4360,14 @@ The owner's words are in
   checks the picture: a reader compares names, licence, year, actions
   and Arabic with the order's records, one remake with the
   corrections spelled out, then held if still wrong. Refines 4yg.
+- **4yi** (2026-12-21) Owner, on a tool-size ceiling that stopped a
+  unit: "the limit shouldn't be really sharp because I can notice that
+  many things are being repeated over and over again because in the
+  middle of the work a limit got hit and then we repeat it. So how
+  about we actually do the testing and see the average limit and then
+  accordingly we decide, and for now we just monitor." Rule: internal
+  technical size ceilings (tool-definition bytes, agent-file lines and
+  the like) do not stop a unit or a run: they are measured and logged
+  with a warning when passed, and a firm value is set later from the
+  measured averages. Quality gates and owner rules on client work are
+  not size ceilings and stay as they are.
