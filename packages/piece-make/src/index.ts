@@ -18,6 +18,7 @@ export { recordedPictures, recordedSound, recordedVoice }
 export { recordedJudge, recordedRefs } from "./recorded-gate";
 export { soundCosts, takeCost } from "./recorded-costs";
 export { liveTakes } from "./live-takes";
+export { Pool, PIECE_PARALLEL } from "./par";
 
 /** Most makes of one piece when the refs say none (LEDGER 4oi): the
  * first, and one more with the beat gate's fixes. */

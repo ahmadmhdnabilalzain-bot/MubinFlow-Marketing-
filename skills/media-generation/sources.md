@@ -220,3 +220,59 @@ Every source below was opened on the retrieval date.
 - tier: P
 - supports: keyterm prompting up to 1,000; diarisation up to 32 speakers
 
+
+## S17630
+- title: The ultimate Nano Banana prompting guide (Nano Banana 3 edition)
+- publisher: Google Cloud blog
+- url: https://cloud.google.com/blog/products/ai-machine-learning/ultimate-prompting-guide-for-nano-banana
+- published: n.d.
+- retrieved: 2026-12-21
+- tier: P
+- supports: official: prompt order, keep clause, references, masks,
+  HEX, sizes, thinking levels
+
+## S17631
+- title: How to use Nano Banana 3: prompts and workflows
+- publisher: fal
+- url: https://fal.ai/learn/tools/how-to-use-nano-banana-3
+- published: n.d.
+- retrieved: 2026-12-21
+- tier: P
+- supports: official: fal endpoints, fields, limits, queue
+
+## S17632
+- title: Nano Banana 3 cheat guide
+- publisher: The Ai Impact
+- url: https://www.theaiimpact.co/guides/nano-banana-3
+- published: n.d.
+- retrieved: 2026-12-21
+- tier: X
+- supports: reported: edit prompts, transparent PNG checks, fake layers
+
+## S17633
+- title: Nano Banana 3 prompt guide (nine tests)
+- publisher: Martini
+- url: https://www.martini.film/models/nano-banana-3/prompting-guide
+- published: n.d.
+- retrieved: 2026-12-21
+- tier: X
+- supports: reported: tested resolution, masks, chained edits,
+  references, text, transparency
+
+## S17634
+- title: Nano Banana 3 guide
+- publisher: Morphic
+- url: https://morphic.com/resources/how-to/nano-banana-3-guide
+- published: n.d.
+- retrieved: 2026-12-21
+- tier: X
+- supports: reported: HEX colours, transparent kit, edit wording
+
+## S17635
+- title: How to build layered AI websites with Nano Banana 3
+- publisher: MindStudio
+- url: https://www.mindstudio.ai/blog/nano-banana-3-layered-web-design
+- published: n.d.
+- retrieved: 2026-12-21
+- tier: X
+- supports: reported: set consistency across variants

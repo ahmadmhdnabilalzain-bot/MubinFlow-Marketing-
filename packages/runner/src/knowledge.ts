@@ -11,8 +11,10 @@ import { INDEX_DIR, indexPath } from "../../../tools/lib/knowledge-index.mjs";
 import { passes, type Filter, type Meta }
   from "../../../tools/lib/knowledge-meta.mjs";
 import { corpusLookup } from "../../../tools/lib/retrieval-corpus.mjs";
-import { CANDIDATES, rerankHits, type RerankInfo }
+import { rerankHits, type RerankInfo }
   from "../../../tools/lib/rerank-client.mjs";
+import { denseKit, hybridCandidates, type DenseInfo }
+  from "../../../tools/lib/hybrid.mjs";
 import type { AgentPack } from "./definition";
 
 /** The pack that holds the agent's own role file. */
@@ -27,7 +29,7 @@ export type Section = {
   path: string; heading: string; tags: string[]; text: string;
   start: number; end: number;
   /** The section's id, metadata and free label (W-RETRIEVAL). */
-  id?: string; meta?: Meta; label?: string;
+  id?: string; meta?: Meta; label?: string; esha?: string;
 };
 
 type IndexFile = { file: string; hash: string; tags: string[];
@@ -92,7 +94,8 @@ function labelled(root: string, secs: Section[]): Section[] {
   const by = corpusLookup(root);
   return secs.map((s) => {
     const d = by.get(`${s.path}:${s.start}`);
-    return d ? { ...s, id: d.id, meta: d.meta, label: d.label } : s;
+    return d ? { ...s, id: d.id, meta: d.meta, label: d.label,
+      esha: d.esha } : s;
   });
 }
 
@@ -114,10 +117,14 @@ export class Knowledge {
   /** Whether the searches were reranked, and why not when they were
    * not (kept on the step's record, never silent). */
   rerank: RerankInfo | undefined;
+  /** Whether the meaning search was fused in, and why not. */
+  dense: DenseInfo | undefined;
+  private readonly root: string;
 
   constructor(root: string, packs: AgentPack[], roleBody: string,
     rerankCache: Map<string, number> = new Map()) {
     this.cache = rerankCache;
+    this.root = root;
     const docs = packs.flatMap((p) => {
       const k = `${root}\u0000${p.dir}`;
       const got = CACHE.get(k) ?? labelled(root, packSections(root, p));
@@ -200,14 +207,22 @@ export class Knowledge {
       8)), query);
   }
 
-  /** The same, with the best 30 put in the reranker's order when its
-   * runtime is present; where it is not, or it fails, the filtered BM25
-   * order stands and `rerank` says why. */
+  /** The same, with the meaning search fused in and the best 30
+   * put in the reranker's order. A stage whose runtime or index is
+   * missing is skipped; `dense` and `rerank` say why. */
   async searchRanked(query: string, pack?: string, limit = 5):
     Promise<string> {
     const n = Math.min(Math.max(limit, 1), 8);
-    const top = this.pick(query, pack, CANDIDATES);
-    const r = await rerankHits(query, top, { cache: this.cache });
+    const where = pack ? this.docs.filter((d) => d.path
+      .startsWith(`${pack}/`)) : this.docs;
+    if (pack && where.length === 0) {
+      throw new KnowledgeRefusal(`no such skill: ${pack}`);
+    }
+    const h = await hybridCandidates(query, { docs: where,
+      bm: pack ? new Bm25(where) : this.bm, keep: this.keep,
+      kit: denseKit(this.root), cache: this.cache });
+    this.dense = h.dense;
+    const r = await rerankHits(query, h.hits, { cache: this.cache });
     this.rerank = r.rerank;
     return this.render(r.hits.slice(0, n), query);
   }

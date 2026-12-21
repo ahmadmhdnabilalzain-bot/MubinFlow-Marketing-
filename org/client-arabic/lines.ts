@@ -6,6 +6,7 @@
 import ar from "./ar.json";
 import en from "./en.json";
 import status from "./gated.json";
+import held from "./held.json";
 
 type Store = Readonly<Record<string, Readonly<Record<string,
   string | readonly string[]>>>>;
@@ -25,8 +26,11 @@ const text = (s: Store, id: string, v: ClientVars): string => {
 /** `group.key` in both languages, with `{name}` slots filled. */
 export function clientLine(id: string, vars: ClientVars = {}):
   ClientLine {
-  const e = text(en as Store, id, vars);
-  const shown = status.gated.includes(id.slice(0, id.indexOf(".")));
+  const at = id.indexOf("."), g = id.slice(0, at), k = id.slice(at + 1);
+  // a held line (LEDGER 4wa) is English in both languages
+  const isHeld = (held.lines as Store)[g]?.[k] !== undefined;
+  const e = text(isHeld ? held.lines as Store : en as Store, id, vars);
+  const shown = !isHeld && status.gated.includes(g);
   return { en: e, ar: shown ? text(ar as Store, id, vars) : e };
 }
 

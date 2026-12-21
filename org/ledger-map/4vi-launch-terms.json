@@ -283,8 +283,12 @@
   "id": "4wl",
   "class": "rule",
   "grade": "partial",
-  "evidence": [],
-  "why": "W-RESULT-LESSONS builds results into the lessons loop"
+  "evidence": [
+   "packages/marketing/tests/marketing/services/result-lessons.test.ts",
+   "tools/result-lessons.test.mjs",
+   "docs/verification/result-lessons.txt"
+  ],
+  "why": "W-RESULT-LESSONS built; the lead grades after review"
  },
  {
   "id": "4wm",
@@ -345,5 +349,23 @@
    "tools/retrieval.test.mjs"
   ],
   "why": "W-RETRIEVAL round 3 adds embeddings and the 85 per cent floor"
+ },
+ {
+  "id": "4wu",
+  "class": "rule",
+  "grade": "partial",
+  "evidence": [
+   "tools/rules-4up.test.mjs"
+  ],
+  "why": "W-CRAFT slices cite craft in step plans with a test each"
+ },
+ {
+  "id": "4wv",
+  "class": "rule",
+  "grade": "enforced",
+  "evidence": [
+   "tools/check-lines.test.mjs"
+  ],
+  "why": "check-lines fails any line over 80 characters"
  }
 ]

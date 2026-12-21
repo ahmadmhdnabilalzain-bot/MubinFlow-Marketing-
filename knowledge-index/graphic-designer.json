@@ -25,7 +25,7 @@
   ]},
   {"file":
    "sources.md",
-   "hash":"35a3317a4a",
+   "hash":"b0cba6318a",
    "tags":[
    "supports","title","https","published","publisher","tier","retrieved",
    "developer"
@@ -250,13 +250,15 @@
    [2016,2,"S33605"],
    [2028,2,"S33606"],
    [2040,2,"S33607"],
-   [2052,2,"S33608"]
+   [2052,2,"S33608"],
+   [2064,2,"S17630"],
+   [2073,2,"S17633"]
   ]},
   {"file":
    "tools.md",
-   "hash":"5c996f426a",
+   "hash":"41cd5622af",
    "tags":[
-   "read","brand","colours","tools","export","limits","file","look"
+   "read","brand","colours","tools","export","text","limits","file"
   ],"sections":[
    [1,1,"Tools"],
    [9,2,"Canva"],
@@ -264,19 +266,19 @@
    [39,2,"Adobe Creative Cloud"],
    [59,2,"Image tools on the command line"],
    [81,2,"AI image models"],
-   [91,2,"Ad network specs (reference)"],
-   [97,2,"Script pattern for batch export"],
-   [105,2,"sitelook (the agency's own tool)"],
-   [122,2,"brandkit (the agency's own tool)"],
-   [140,2,"filmfinish, act export-picture (the host's finishing to…"],
-   [162,2,"Round-53 tools: when to use each and how to read it"],
-   [170,3,"Colour ramps and pairs (packages/brand-kit)"],
-   [195,3,"Token capture from a client's site (packages/brand-kit)"],
-   [209,3,"Raster to vector (packages/vectorise)"],
-   [226,3,"Shaped Arabic and kashida in print (packages/business-k…"],
-   [248,3,"Motion templates (packages/motion-html)"],
-   [257,2,"Choosing"],
-   [273,2,"Traps"]
+   [95,2,"Ad network specs (reference)"],
+   [101,2,"Script pattern for batch export"],
+   [109,2,"sitelook (the agency's own tool)"],
+   [126,2,"brandkit (the agency's own tool)"],
+   [144,2,"filmfinish, act export-picture (the host's finishing to…"],
+   [166,2,"Round-53 tools: when to use each and how to read it"],
+   [174,3,"Colour ramps and pairs (packages/brand-kit)"],
+   [199,3,"Token capture from a client's site (packages/brand-kit)"],
+   [213,3,"Raster to vector (packages/vectorise)"],
+   [230,3,"Shaped Arabic and kashida in print (packages/business-k…"],
+   [252,3,"Motion templates (packages/motion-html)"],
+   [261,2,"Choosing"],
+   [277,2,"Traps"]
   ]},
   {"file":
    "uae.md",

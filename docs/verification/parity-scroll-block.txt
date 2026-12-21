@@ -111,10 +111,17 @@ and releases at the end. The track slides by the scroll distance on
 desktop and does not move on a phone (a swipe row). consoleErrors is 0 in
 all eight runs and sidewaysOverflow is false everywhere.
 
-LEFT OUT, SAID PLAINLY
-The marquee pauses on hover and focus, as the package does; it has no
-visible pause button of its own (a button would need the client's words in
-both languages).
+MARQUEE PAUSE BUTTON (lead's fix, same day)
+A live marquee carries a visible button, the first thing in the mount,
+reachable by Tab and labelled "Pause moving text" (then "Play moving
+text"); the two lines are held English lines (4wa) in
+org/client-arabic/held.json, group fx-marquee, read by
+org/client-arabic/lines.ts. Pressing it stops the animation and neither
+the pointer leaving nor focus moving on starts it again (MarqueeOptions.
+held). Under reduced motion nothing moves and no button is drawn. Test:
+tools/web-scroll-block.test.mjs (marquee): button visible and labelled,
+Tab reaches it, Enter pauses, pointer in and out keeps it paused, Enter
+plays; 7 passed. Without the button the test hangs on it and fails.
 
 RULES HELD
 No rival look or name. No price. UAE only. The door ceiling is untouched.

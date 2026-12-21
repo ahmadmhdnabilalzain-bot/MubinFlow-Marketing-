@@ -47,7 +47,10 @@ export async function monitor(r: Run): Promise<"next" | "wait"> {
   const { spentAed } = await r.p.zernio.campaignSpend(c.id);
   const act = monitorAction(spentAed, a);
   if (act === "pause") {
-    await r.p.zernio.pauseCampaign(c.id);
+    // a pause that did not happen is never recorded as one
+    if (!await r.p.zernio.pauseCampaign(c.id)) {
+      throw new Error("the campaign could not be paused");
+    }
     c.stopped = true;
     await tell(r, `campaign-stop/${c.plan.id}`,
       say.campaignStopped(totalOf(c.plan)));

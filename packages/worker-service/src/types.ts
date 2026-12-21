@@ -64,6 +64,12 @@ export interface JobPorts {
    * none is named), each ready that many hours after it went out. */
   readPost(client: string, post: string, mark?: "1h" | "24h" | "72h"
     | "7d"): Promise<JobResult>;
+  /** The corrective steps due for a client on a Gulf day (the pacing
+   * watch); absent: none is watched. */
+  pacing?(client: string, today: string):
+  Promise<{ records: import("@payroll/engine/marketing")
+    .PeriodPacingRecord[]; channels: import("@payroll/engine/marketing")
+    .ChannelFigures[] }>;
   /** Starts the weekly trend watch of a client. */
   startTrendWatch(client: string, week: string): Promise<JobResult>;
   /** Refreshes the study of the rivals for a quarter. */
@@ -86,6 +92,9 @@ export interface JobPorts {
   /** The scheduling and campaigns orders of a client (LEDGER 4rw);
    * absent: none are run. */
   scheduleOrders?: import("./schedule-order").SchedulePorts;
+  /** The account's best hours, read daily from Zernio (LEDGER 4wm);
+   * absent: the calendar keeps its starting hours. */
+  insightsSync?: import("./social-insights").InsightsPorts;
   /** The ads management orders (LEDGER 4un): the machine, the daily
    * run and the month's report read these doors; absent: none run. */
   adsOrders?: import("./ads-ports").AdsPorts;

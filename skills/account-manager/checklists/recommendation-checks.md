@@ -5,8 +5,10 @@ Run it yourself first. Each item passes or fails on evidence.
 - [ ] `builtFrom` lists the `client-brief`, the `research-dossier`,
       the signed `cost-model` and all the assessments chosen for this
       client, each signed, with versions.
-- [ ] A social-media client has two packages (16 and 24 pieces) at
-      the fixed prices, package 1 listed as piece ids of package 2.
+- [ ] A social-media client has two packages (16 and 30 pieces a
+      month) at the fixed prices, package 1 listed as piece ids of
+      package 2; package 2's videos are the client's pick, 8 motion
+      and 8 cinematic by default.
 - [ ] `whatWeSaw` has one row for each assessment chosen for this client,
       each with the maker and the version.
 - [ ] Each of the three things points to at least two finding ids, one
@@ -19,7 +21,7 @@ Run it yourself first. Each item passes or fails on evidence.
 - [ ] A `productToday` of `after-connection` names the connection;
       `not-yet` is written out.
 - [ ] Each tier with a publishing action states a plan by platform:
-      kind, pieces a week, a one-line reason. It stays inside the
+      kind, pieces a month, a one-line reason. It stays inside the
       `sizing` answer for its sum, dated, and inside what an account
       keeps. A tier with no publishing action names no piece and says
       what its sum buys.

@@ -31,17 +31,24 @@ clean space, exclusions, then size and aspect set as parameters.
 Reorder to the wording the chosen model's own page or guide uses;
 the sheet records which guide. For the one picture model the operator calls:
 
-- Pictures are Nano Banana 3 through fal (4pc, 4ud, 4sg). Google's
-  guide for its image models gives type of shot, subject, setting,
-  light, angle and lens [S27]: use that order.
+- Pictures are Nano Banana 3 through fal (4pc, 4ud, 4sg). Order, as
+  both Google [S27] and fal give it: a narrative scene, not keywords:
+  subject, action, setting, composition, style and specs [S17630] (official);
+  the product and its finish before the setting and the
+  light [S17631] (official). Rules and review checks follow below.
 
 ## Exclusions, by family
 
-- No exclusion field is documented here for pictures [S27]. State the
-  wanted scene positively ("a clear, empty terracotta surface") rather
-  than naming unwanted objects in the request, which invites them. Name
-  the thing that must not change ("keep the pack exactly as in image
-  1"), not a list of things to avoid. [judgment]
+- Say the wanted scene positively ("a clear, empty terracotta
+  surface"), and name what must not change ("keep the pack exactly as
+  in image 1"), before any list of things to avoid. [judgment]
+- Google's own guide allows negatives in three places only: clean
+  exclusions ("no logos, no watermarks", "no extra text"), removals
+  ("remove the mug", "no cast shadow") and a short "Avoid:" line
+  inside a photographer's brief [S17630] (official). Use those and no
+  more. The builder writes positive wording only.
+- Name every light source ("lit only by the amber lamp; no ceiling
+  lights") when stray light appears [S17630] (official).
 - If the host's list shows a negative field for a model, use it for
   the unwanted objects and use that model's own wording.
 - Text: do not name text at all in a picture request except to ask
@@ -114,6 +121,139 @@ fields; test on the first request only through judging. [judgment]
   reaches the master.
 - Brand colour: describe the mood and match the exact colour in the
   renderer.
+
+## Nano Banana 3 rules (read 21 Dec 2026)
+
+Each fact carries its source. "Official" means Google's or fal's own
+page states it; "reported" means a third party's test or advice, so
+test it on the first request. The review checks are in judging.md,
+"Nano Banana 3 pictures"; write the request to pass them.
+
+### Order and shape of the request
+
+- Write the product's exact colour and finish from the spec sheet:
+  in a text-only run the model has nothing else [S17631] (official).
+- Say which part of the frame stays empty and in what colour, so no
+  later edit is needed [S17631] (official).
+- Leave quality tags ("8K", "award-winning") out: size is a field
+  [S17631] (official). Ratio and size are never prompt words.
+- An image count written in the prompt is ignored while the field
+  `limit_generations` is on, its default; one image a round
+  [S17631] (official).
+- Sources differ on thinking: Google and fal advise `high` for dense
+  layouts and aligned layers [S17630] (official); one test saw no
+  visible difference on a counting prompt [S17633] (reported). Start
+  at `medium`; raise it for dense layouts and layers only.
+
+### Words in pictures, and Arabic
+
+- Official: quote every copy block with its role and name a font or
+  give a specimen [S17630] (official); fal puts on-image text in
+  double quotes [S17631] (official).
+- Reported: 72 of 72 asked strings came out exactly in English,
+  Spanish and Japanese, yet 8 of 9 cereal boxes gained invented
+  text, 4 of 9 posters gained a credits block or stray print terms,
+  "red serif" came out sans-serif on all six signs, and a blue brand
+  name came out white with a blue outline on 5 of 9 boxes
+  [S17633] (reported).
+- No source, official or reported, states how Arabic renders; the
+  tests used English, Spanish and Japanese. Our rule stands (4qg): no
+  words, Arabic or English, go into a picture prompt; the renderer
+  lays them in the clean zone (`generation-specialist`,
+  `frameworks/arabic-in-images.md`).
+
+### Reference images
+
+- Up to 14 references [S17630] (official). Label each by role and by
+  what not to copy: talent, palette, props, location, so a wrong
+  background or light does not bleed in [S17630] (official). One job
+  each: the first for shape, the second for light, the third for
+  layout [S17632] (reported).
+- Name each as "image 1", "image 2" in the request. At 14, props kept
+  their place in 3 of 3 takes but small details slipped (a beanie's
+  three pompoms came out as one or two); at 4 and 8 all details held
+  [S17633] (reported). Fewer references did not mean better detail.
+- The older split of 10 objects and 4 characters is not in Google's
+  new guide: unconfirmed. The product's keep clause names shape,
+  colour, finish and print; the client's photograph is the reference.
+
+### Editing and inpainting
+
+- End every edit with a keep clause: "Keep the architecture, light,
+  rug and camera angle unchanged. Change nothing else." Point at one
+  element by position, image number or coloured mark [S17630] (official). fal
+  orders it the same way: the change first, then what
+  stays [S17631] (official).
+- Three controls: the prompt for colour, material and finish; a
+  marked-up image where each mark's meaning is stated and the marks
+  removed; a mask where surrounding pixels must stay [S17630] (official). Mask
+  the old object with its shadow and reflection, and
+  keep mask edits at 2K or under, upscaling afterwards [S17630] (official).
+  Mask format is in `makers-picture-nano-banana.md`.
+- One change a turn; branch from one approved master in one or two
+  hops; upscale last [S17630] (official).
+- Sources differ on drift: Google says long sessions keep faces,
+  products and rooms steady [S17630] (official); a test of 20 chained
+  edits saw the character change from round 3, a plain wall shift
+  colour and streak by round 7, and fine texture soften early
+  [S17633] (reported). Plan for two hops, not twenty.
+- Even with a mask the whole frame is re-rendered; about 3 pixels in
+  100 outside the edit stayed identical [S17633] (reported). Where
+  pixels must not move, composite the approved edit onto the original.
+
+### Aspect, size and resolution
+
+- Native sizes are 1K and 2K; 4K and 8K come from upscaling an
+  approved master [S17630] (official). fal exposes `resolution` up to
+  8K and advises drafting at 1K [S17631] (official).
+- Ratios: 14 presets (1:1, 4:5, 16:9, 9:16, 21:9, wide and tall
+  banners) and custom ones such as 2:1 [S17630] (official); fal lists
+  `auto` and 14 fixed ratios from 8:1 to 1:8 [S17631] (official).
+- Reported: 4K showed finer detail than 2K; 8K showed none finer and
+  was softer pixel for pixel in 3 of 3 runs; a fixed seed gave four
+  framings across sizes, so upscale a master, never regenerate
+  [S17633] (reported). 8:1 and 1:8 followed the layout; at 2K the short
+  side is 704 pixels [S17633] (reported).
+
+### Camera, lens and light
+
+- A photographer's brief: camera, lens, film stock, light and one
+  imperfect texture, with a short avoid line [S17630] (official).
+- Optics and style are separate controls: from one approved 50 mm
+  anchor shift to 24 mm low-angle or 85 mm shallow depth, keeping
+  likeness and wardrobe [S17630] (official). Change only light,
+  surface and film words to change the mood [S17630] (official).
+- Name a light's direction and source [S17631] (official).
+- Reported weakness: a hard flash with a crisp backdrop shadow came
+  in 0 of 5 takes [S17633] (reported); plan another light or check it.
+
+### Photoreal skin and materials
+
+- Ask for texture, not "perfect": visible pores, fabric weave, creases;
+  avoid airbrushed skin, HDR and CGI sheen [S17630] (official).
+- Plastic or pasted people: name fine lines, pores, freckles, film
+  grain; vary pose and head angle across turns; say how the scene's
+  light falls on skin, hair and eyes [S17630] (official).
+- Packaging: describe the surface physics: cylindrical or creased
+  perspective, ink finish, exposed metal rims, condensation
+  [S17630] (official).
+  Empty glass came out opaque in 3 of 3 takes [S17633] (reported).
+
+### Brand colour
+
+- Replace "brand red" with a HEX value, a named font or an uploaded
+  specimen [S17630] (official); fal gives the HEX beside the colour
+  name [S17631] (official).
+- No source gives a tolerance. Put the HEX in the request, measure
+  the result, and keep the renderer's grade as the colour of record.
+
+### Transparent backgrounds
+
+- Set `background` transparent with PNG and say "isolated on a
+  transparent background"; leave floors and plinths out; add "no cast
+  shadow" or ask for a "soft, semi-transparent contact shadow"
+  [S17630] (official) [S17631] (official). Test on a dark and a light
+  backing [S17632] (reported).
 
 ## Seeds
 

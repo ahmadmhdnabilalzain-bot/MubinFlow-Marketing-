@@ -1,5 +1,7 @@
 ROLE: WORKER
 
+Lean rules: `docs/briefs/attachments/lean-rules.md`; read it first.
+
 # W-SOCIAL-CALENDAR: the whole month, made in advance (LEDGER 4wm)
 
 Owner rule 4wm: the social order asks the client for the first

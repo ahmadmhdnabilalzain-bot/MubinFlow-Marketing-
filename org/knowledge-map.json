@@ -2710,6 +2710,14 @@
    "why": "the lead's conduct or the repository (4ut)"
   },
   {
+   "file": "docs/ledger/rules-in-force.md",
+   "item": "- 4wu:",
+   "services": [
+    "lead"
+   ],
+   "why": "the lead's conduct or the repository (4ut)"
+  },
+  {
    "file": "docs/standards/product-policy-2.md",
    "item": "#### `pause-own-social-schedule-and-replies`",
    "services": [
@@ -11468,8 +11476,16 @@
   },
   {
    "match": "skills/zernio/playbook-schedule-a-month.md",
-   "services": [],
-   "byName": true
+   "services": [
+    "social-content"
+   ],
+   "byName": true,
+   "in": {
+    "social-content": {
+     "segment": "studies",
+     "inline": false
+    }
+   }
   },
   {
    "match": "skills/zernio/scheduling-and-queues.md",
@@ -12362,6 +12378,82 @@
      "segment": "studies",
      "inline": false
     },
+    "social-content": {
+     "segment": "studies",
+     "inline": false
+    },
+    "social-campaigns": {
+     "segment": "studies",
+     "inline": false
+    }
+   }
+  },
+  {
+   "match": "skills/video-editing/performance-faces.md",
+   "services": [
+    "ugc-photo-video",
+    "social-content",
+    "social-campaigns"
+   ],
+   "byName": true,
+   "in": {
+    "social-content": {
+     "segment": "studies",
+     "inline": false
+    },
+    "social-campaigns": {
+     "segment": "studies",
+     "inline": false
+    }
+   }
+  },
+  {
+   "match": "skills/video-editing/performance-action.md",
+   "services": [
+    "ugc-photo-video",
+    "social-content",
+    "social-campaigns"
+   ],
+   "byName": true,
+   "in": {
+    "social-content": {
+     "segment": "studies",
+     "inline": false
+    },
+    "social-campaigns": {
+     "segment": "studies",
+     "inline": false
+    }
+   }
+  },
+  {
+   "match": "skills/video-editing/performance-prompts.md",
+   "services": [
+    "ugc-photo-video",
+    "social-content",
+    "social-campaigns"
+   ],
+   "byName": true,
+   "in": {
+    "social-content": {
+     "segment": "studies",
+     "inline": false
+    },
+    "social-campaigns": {
+     "segment": "studies",
+     "inline": false
+    }
+   }
+  },
+  {
+   "match": "skills/video-editing/performance-failures.md",
+   "services": [
+    "ugc-photo-video",
+    "social-content",
+    "social-campaigns"
+   ],
+   "byName": true,
+   "in": {
     "social-content": {
      "segment": "studies",
      "inline": false

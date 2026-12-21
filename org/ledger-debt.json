@@ -1015,5 +1015,19 @@
   ],
   "due": "2026-12-22",
   "added": "2026-12-21"
+ },
+ {
+  "id": "4wu",
+  "grade": "partial",
+  "unit": "w-craft-pack",
+  "plan": [
+   "Craft files for CGI/VFX, sound, motion graphics and camera",
+   "ingested; step plans cite them; a test per slice."
+  ],
+  "files": [
+   "docs/briefs/w-craft-pack.md"
+  ],
+  "due": "2026-12-22",
+  "added": "2026-12-21"
  }
 ]

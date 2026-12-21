@@ -9,6 +9,7 @@ import { isDeepStrictEqual } from 'node:util';
 import { sourceShapeProblems } from './brand-source.mjs';
 import { intakeFields } from './client-benchmarks.mjs';
 import { intakeProblems, intakeRecord } from './intake-gate.mjs';
+import { withClientRecord } from './client-memory-hooks.mjs';
 import {
   addSector, sectorProblem,
 } from './reference-index.mjs';
@@ -156,7 +157,7 @@ export function init(file, opts) {
     }
     kept = keepSuperseded(file);
   }
-  write(file, r.order);
+  write(file, withClientRecord(r.order, file));
   if (kept) console.log(`old order kept as superseded: ${kept}`);
   console.log(`order opened: ${file}`);
 }

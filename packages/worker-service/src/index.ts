@@ -56,7 +56,10 @@ export {
   BEFORE_PAYMENT, earliestFirstDay, firstDayFault, floorOf, GULF, mixOf,
   timeLabel, type Mix,
 } from "./social-calendar";
-export { bestHoursOf, INSIGHTS } from "./social-insights";
+export {
+  bestHoursOf, insightsFromSchedule, insightsJobs, INSIGHTS,
+  type InsightsPorts,
+} from "./social-insights";
 export { FIRST_DAY } from "./social-first-day";
 export { SPLIT, splitOf, withSplit } from "./social-split";
 export { progressOf, type Making, type Progress } from "./social-window";
@@ -92,7 +95,8 @@ export {
 export { namingBriefOf, namingFiles, namingProblems, runNaming,
   standInNaming, NAME_COUNT, type NamingAgent, type NamingBrief,
   type NamingDraft } from "./logo-naming";
-export { standInMakers, workOf as logoWorkOf, STAND_IN } from "./logo-standin";
+export { standInMakers, workOf as logoWorkOf, STAND_IN, REAL_KIT_FOLDERS,
+  type RealKit } from "./logo-standin";
 export { logoAct, LOGO_PIECES, type ActAnswer, type LogoAct }
   from "./logo-acts";
 export { stampFiles, type Licence } from "./logo-stamp";
@@ -143,3 +147,8 @@ export {
 export type * from "./ads-ports";
 export { applyLook, isLook, lookOnPng, lookPort } from "./social-look";
 export type { PicturePipe } from "./social-look";
+export {
+  DEFAULT_PER_HOUR, openMonths, queueLoad, type OpenMonth,
+} from "./social-load";
+export type { Cap } from "./social-first-day";
+export type { Capacity } from "./social-window";

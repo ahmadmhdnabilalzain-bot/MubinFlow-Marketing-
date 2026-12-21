@@ -13,6 +13,9 @@ export class Ledger {
   private caps = new Map<string, Micros>();
   private total = 0;
   private cap = 0;
+  /** What calls in flight may still cost: counted by `allow`. */
+  private held = new Map<string, Micros>();
+  private heldTotal = 0;
 
   constructor(lines: Line[]) {
     for (const l of lines) {
@@ -26,15 +29,31 @@ export class Ledger {
   allow(key: string, estimate: Micros): void {
     const cap = this.caps.get(key);
     if (cap === undefined) throw new SpendStop(`the sheet has no line ${key}`);
-    const have = this.spent.get(key) ?? 0;
+    const have = (this.spent.get(key) ?? 0) + (this.held.get(key) ?? 0);
     if (have + estimate > cap) {
       throw new SpendStop(`${key}: ${have + estimate} AED micros would go `
         + `over the sheet's ${cap}`);
     }
-    if (this.total + estimate > this.cap) {
+    if (this.total + this.heldTotal + estimate > this.cap) {
       throw new SpendStop(`the piece would go over the sheet total `
         + `${this.cap}`);
     }
+  }
+
+  /** `allow`, and the estimate is held while the call is in flight, so
+   * calls side by side cannot together pass the line; the answer gives
+   * the hold back (call it once the call ends, whatever came of it). */
+  reserve(key: string, estimate: Micros): () => void {
+    this.allow(key, estimate);
+    this.held.set(key, (this.held.get(key) ?? 0) + estimate);
+    this.heldTotal += estimate;
+    let given = false;
+    return () => {
+      if (given) return;
+      given = true;
+      this.held.set(key, (this.held.get(key) ?? 0) - estimate);
+      this.heldTotal -= estimate;
+    };
   }
 
   /** Books what a call really cost; over a cap, it stops the piece. */

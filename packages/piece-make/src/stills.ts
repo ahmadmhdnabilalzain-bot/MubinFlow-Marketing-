@@ -14,6 +14,7 @@ import { renderText, TEXT_BAND } from "./overlay";
 import { frameAt } from "./readback";
 import { made, Stop, type Ctx } from "./run";
 import { laidSocial } from "./social";
+import { together } from "./par";
 import type { PieceMade } from "./types";
 
 const TEXT_S = 3;
@@ -22,9 +23,9 @@ async function slide(c: Ctx, i: number): Promise<string> {
   const { width: w, height: h } = c.canvas;
   const beat = c.spec.beats[Math.min(i, c.spec.beats.length - 1)]!;
   c.ledger.allow("pictures", 0);
-  const p = await c.seams.pictures.picture({ prompt: beat.picture,
-    index: i, width: w, height: h,
-    ...(c.fixes.length > 0 ? { fixes: c.fixes } : {}) }, c.dir);
+  const p = await c.pool.run(() => c.seams.pictures.picture({
+    prompt: beat.picture, index: i, width: w, height: h,
+    ...(c.fixes.length > 0 ? { fixes: c.fixes } : {}) }, c.dir));
   c.ledger.charge("pictures", p.costAedMicros);
   const got = await probe(p.file);
   c.log.add("pictures", `slide ${i + 1}: ${got.width}x${got.height} from `
@@ -66,8 +67,8 @@ async function laid(c: Ctx, src: string, text: string, i: number) {
 export async function makeStills(c: Ctx): Promise<PieceMade> {
   const n = pictureCount(c.spec);
   let files: string[] = [];
-  const raws: string[] = [];
-  for (let i = 0; i < n; i++) raws.push(await slide(c, i));
+  const raws = await together(Array.from({ length: n }, (_, i) =>
+    () => slide(c, i)));
   if (c.refs.social) files = await laidSocial(c, raws);
   else {
     for (const [i, raw] of raws.entries()) {

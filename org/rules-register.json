@@ -27213,6 +27213,10 @@
     "Client media files of 500 MB and more: streamed to ",
     "storage, a test with a generated file over 500 MB."
    ],
+   "also": [
+    "packages/marketing/tests/marketing/services/result-lessons.test.ts",
+    "tools/result-lessons.test.mjs"
+   ],
    "kinds": "all"
   },
   {
@@ -27401,6 +27405,50 @@
    ],
    "also": [
     "tools/retrieval.test.mjs"
+   ],
+   "kinds": "all"
+  },
+  {
+   "id": "L-4wu",
+   "source": {
+    "ledger": "4wu",
+    "file": "LEDGER.md"
+   },
+   "words": [
+    "\"For any matter that i didnt share, feel free to add what ",
+    "will help our agents. Cgin, vfx , sfx, motion ",
+    "graphics,,,etc\""
+   ],
+   "applies": [
+    "flow"
+   ],
+   "check": "review",
+   "reasonKey": "open",
+   "reason": [
+    "no code check fails on a breach yet (ledger map: partial). ",
+    "Craft files for CGI/VFX, sound, motion graphics and camera ",
+    "ingested; step plans cite them; a test per slice."
+   ],
+   "also": [
+    "tools/rules-4up.test.mjs"
+   ],
+   "kinds": "all"
+  },
+  {
+   "id": "L-4wv",
+   "source": {
+    "ledger": "4wv",
+    "file": "LEDGER.md"
+   },
+   "words": [
+    "\"Keep the 80 characters limit\""
+   ],
+   "applies": [
+    "process"
+   ],
+   "check": "code",
+   "evidence": [
+    "tools/check-lines.test.mjs"
    ],
    "kinds": "all"
   },

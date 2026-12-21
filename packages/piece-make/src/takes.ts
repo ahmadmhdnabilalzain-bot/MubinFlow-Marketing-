@@ -9,6 +9,7 @@ import { bestOf, judgeTakes, type Verdict } from "./choose";
 import { ffmpeg } from "./ff";
 import type { Ledger } from "./ledger";
 import { Stop } from "./run";
+import { together, type Pool } from "./par";
 import type { Log } from "./log";
 import { measureTake } from "./measure";
 import type { TakeMaker, TakeRequest } from "./types";
@@ -24,13 +25,22 @@ export interface ShotCtx {
   fixes?: readonly string[];
   /** Most takes for one clip; TAKES_MAX when unset. */
   maxTakes?: number;
+  /** The calls of the piece in flight; none: no limit. */
+  pool?: Pool;
+}
+
+async function takeCall(c: ShotCtx, r: TakeRequest) {
+  const key = `video:${r.shot.id}`;
+  const free = c.ledger.reserve(key, await c.maker.estimate(r));
+  let made;
+  try { made = await c.maker.generate(r, c.dir); } finally { free(); }
+  c.ledger.charge(key, made.costAedMicros);
+  return made;
 }
 
 async function oneTake(c: ShotCtx, r: TakeRequest) {
-  const key = `video:${r.shot.id}`;
-  c.ledger.allow(key, await c.maker.estimate(r));
-  const made = await c.maker.generate(r, c.dir);
-  c.ledger.charge(key, made.costAedMicros);
+  const made = await (c.pool ? c.pool.run(() => takeCall(c, r))
+    : takeCall(c, r));
   const measure = await measureTake(made.file);
   return { take: r.take, file: made.file, measure };
 }
@@ -51,9 +61,8 @@ async function bestClip(c: ShotCtx, shot: ShotLine, cover: Coverage,
     seconds: cover.clipS, fps: c.fps,
     ...(c.fixes?.length ? { fixes: c.fixes } : {}) };
   const most = Math.max(cover.takes, c.maxTakes ?? TAKES_MAX);
-  for (let n = 1; n <= cover.takes; n++) {
-    made.push(await oneTake(c, { ...base, take: n }));
-  }
+  made.push(...await together(Array.from({ length: cover.takes },
+    (_, i) => () => oneTake(c, { ...base, take: i + 1 }))));
   let verdicts = judgeTakes(made, want);
   while (!bestOf(verdicts)) {
     if (made.length >= most) {
@@ -87,10 +96,8 @@ async function join(files: string[], seconds: number, out: string) {
 export async function makeShot(c: ShotCtx, shot: ShotLine):
 Promise<string> {
   const cover = coverShot(shot, c.rate);
-  const clips: string[] = [];
-  for (let i = 0; i < cover.clips; i++) {
-    clips.push(await bestClip(c, shot, cover, i));
-  }
+  const clips = await together(Array.from({ length: cover.clips },
+    (_, i) => () => bestClip(c, shot, cover, i)));
   const out = path.join(c.dir, `${shot.id}.mp4`);
   await join(clips, shot.seconds, out);
   return out;

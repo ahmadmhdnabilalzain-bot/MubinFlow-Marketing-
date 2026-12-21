@@ -1,20 +1,84 @@
-// The account's own best hours for the month's calendar (LEDGER 4wm):
-// read from the posts and results kept for the order's account
-// (`social-insights`, filled from Zernio's analytics); with fewer than
-// 20 posts on a platform, its starting hours stay and are labelled so.
+// The account's own best hours for the month's calendar (LEDGER 4wm).
+// A daily job reads Zernio's best times for each linked platform of a
+// social order and keeps the two best Gulf hours of each platform that
+// has 20 posts or more (`social-insights`); the order's calendar reads
+// them. With fewer, the starting hours stay, labelled as such.
 import {
-  bestHours, type InsightPost,
+  bestHours, type BestSlot,
 } from "@payroll/marketing-connect-zernio";
+import type { JobEnv, JobRan } from "./jobs";
+import type { JobRow } from "./jobs-table";
 import type { ServiceRecords } from "./records";
 import type { Best } from "./social-calendar";
+import type { SchedulePorts } from "./schedule-core";
 
 export const INSIGHTS = "social-insights";
+type Row = { syncedOn: string; hours: Best; faults: Record<string, string> };
 
-/** The best hours the account's results give, or none. */
+/** What the sync needs: the orders, where each posts, Zernio's slots. */
+export interface InsightsPorts {
+  orders(client: string): Promise<string[]>;
+  /** The client's Zernio profile and the platforms linked on it. */
+  account(client: string, order: string):
+  Promise<{ profileId: string; platforms: string[] } | undefined>;
+  bestTime(profileId: string, platform: string): Promise<BestSlot[]>;
+}
+
+/** The best hours the client's account results give, or none. The
+ * hours belong to the client's account, not to one order. */
 export async function bestHoursOf(r: ServiceRecords, client: string,
-  order: string): Promise<Best | undefined> {
-  const row = await r.get<{ posts: InsightPost[] }>(INSIGHTS,
-    `${client}/${order}`);
-  const best = row ? bestHours(row.posts) : {};
-  return Object.keys(best).length ? best : undefined;
+  _order?: string): Promise<Best | undefined> {
+  const row = await r.get<Row>(INSIGHTS, client);
+  return row && Object.keys(row.hours).length ? row.hours : undefined;
+}
+
+/** Reads one order's hours once a day; a platform that fails keeps
+ * the hours it had and the fault is recorded. */
+async function one(r: ServiceRecords, p: InsightsPorts, client: string,
+  order: string, at: string): Promise<JobRan | null> {
+  const key = client;
+  const day = at.slice(0, 10);
+  const was = await r.get<Row>(INSIGHTS, key);
+  if (was?.syncedOn === day) return null;
+  const acct = await p.account(client, order);
+  if (!acct) return null;
+  const hours: Best = { ...was?.hours };
+  const faults: Record<string, string> = {};
+  for (const platform of acct.platforms) {
+    try {
+      const h = bestHours(await p.bestTime(acct.profileId, platform));
+      if (h.length) hours[platform] = h; else delete hours[platform];
+    } catch (x) {
+      faults[platform] = String((x as Error).message).slice(0, 120);
+    }
+  }
+  await r.put(INSIGHTS, key, { syncedOn: day, hours, faults });
+  return { job: `social-insights:${order}`, slot: day, state:
+    Object.keys(faults).length ? "retrying" : "done" };
+}
+
+/** The daily job: each social order's insights, once a day. */
+export async function insightsJobs(e: JobEnv, _row: JobRow, client: string,
+  at: string): Promise<JobRan[]> {
+  const p = e.ports.insightsSync;
+  if (!p) return [];
+  const out: JobRan[] = [];
+  for (const order of await p.orders(client)) {
+    const ran = await one(e.records, p, client, order, at);
+    if (ran) out.push(ran);
+  }
+  return out;
+}
+
+/** The sync's doors over the scheduling order's own: its orders, the
+ * profile and platforms of each, and Zernio's best times. */
+export function insightsFromSchedule(p: SchedulePorts): InsightsPorts {
+  return { orders: (c) => p.orders(c),
+    account: async (c, o) => {
+      const cfg = await p.config(c, o);
+      return cfg.closed || cfg.noForm ? undefined
+        : { profileId: cfg.profileId, platforms: cfg.platforms };
+    },
+    bestTime: (profileId, platform) => p.zernio.bestTime({ profileId,
+      platform }) };
 }

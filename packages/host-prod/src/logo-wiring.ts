@@ -7,7 +7,7 @@
 // model call, USD 0. The order's records are the host's own.
 import {
   logoEvents, logoOrderPorts, markLogoPaid, openLogoOrder, standInMakers,
-  runJobs, type JobPorts, type LogoIntake, type NamingAgent,
+  runJobs, type JobPorts, type LogoIntake, type NamingAgent, type RealKit,
 } from "@payroll/marketing-worker-service";
 import { marketingChatKey } from "@payroll/contract";
 import { paymentRecord } from "@payroll/marketing-signup";
@@ -47,12 +47,15 @@ export type LogoWiring = { machine: OrderMachine;
 
 /** The logo order's machine and its jobs' ports. `naming` is the real
  * naming agent (logo-naming-agent.ts); without one the step keeps the
- * labelled stand-in. */
+ * labelled stand-in. `real` is the real kit maker, given only when
+ * visual making is open (4tr): the kit step then builds the full kit
+ * (`buildKitFull`: mock-ups, signage, packaging and the rest). */
 export function logoWiring(h: ProdHost, w: () => RunnerWiring,
-  owner: string, naming?: NamingAgent): LogoWiring {
+  owner: string, naming?: NamingAgent, real?: RealKit): LogoWiring {
   const records = pgRecords(h.db, h.time.iso);
   const ev = logoEvents(records);
-  const makers = standInMakers(records, ev.list, keepLogoZip, naming);
+  const makers = standInMakers(records, ev.list, keepLogoZip, naming,
+    real);
   const run = async (client: string, at: string) => (await runJobs(
     jobsEnv(h, w(), owner), client, at)).map((x) => x.slot);
   const machine: OrderMachine = { id: "logo",

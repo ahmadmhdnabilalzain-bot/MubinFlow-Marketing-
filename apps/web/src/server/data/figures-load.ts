@@ -66,7 +66,7 @@ export async function loadFigures(k: HostKit, client: string,
   const platforms = [...new Set(t.rows.map((r) => r.platform))];
   const days = new Map<string, MarketingDailyReading[]>();
   for (const p of platforms) {
-    days.set(p, await daysOf(k, client, p, today, back + 28));
+    days.set(p, await daysOf(k, client, p, today, back * 2 + 28));
   }
   const list = async <C extends "standing" | "post-reading"
     | "post-judgement" | "learning-note" | "alarm">(c: C) => {

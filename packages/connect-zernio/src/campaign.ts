@@ -46,49 +46,174 @@ export function campaignFault(p: CampaignPlan, a: CampaignApproval | undefined,
   return null;
 }
 
+const GOAL: Record<Objective, string> = { engagement: "engagement",
+  traffic: "traffic", leads: "lead_generation", awareness: "awareness" };
+const addDays = (day: string, n: number) => new Date(Date.parse(
+  `${day}T00:00:00Z`) + n * 864e5).toISOString().slice(0, 10);
+
+/** Boosts the client's post as an ad, in the client's own ad account.
+ * Docs: https://docs.zernio.com/v2/ads/create-ad-account-boost (read
+ * 2026-12-21): `POST /v2/ad-accounts/{adAccountId}/boosts`; body needs
+ * `name` and `goal`; `budget` is `{ amount, type: daily|lifetime }`;
+ * `Idempotency-Key` is required; the answer is `202` with an `ad_boost`
+ * job (`GET /v2/jobs/{id}`) whose result holds `platformCampaignId`. */
 export function campaignRequest(key: string, p: CampaignPlan,
   a: CampaignApproval | undefined, linked: readonly LinkedAccount[],
   agency: readonly string[] = []): Req {
   const bad = campaignFault(p, a, linked, agency);
   if (bad) throw new Error(`campaign refused: ${bad}`);
-  return { method: "POST", url: `${ZERNIO_API}/ads/campaigns`,
-    headers: { ...auth(key), "content-type": "application/json",
-      "idempotency-key": `campaign:${p.id}` },
-    body: JSON.stringify({ adAccountId: p.adAccountId, objective:
-      p.objective, postId: p.postId, dailyBudget: p.dailyAed,
-    currency: "AED", days: p.days, startDate: p.startDate,
-    destination: p.sendsTo }) };
+  return { method: "POST", url: `${ZERNIO_API}/ad-accounts/${
+    encodeURIComponent(p.adAccountId)}/boosts`,
+  headers: { ...auth(key), "content-type": "application/json",
+    "idempotency-key": `campaign:${p.id}` },
+  body: JSON.stringify({ name: `Campaign ${p.id}`, goal: GOAL[p.objective],
+    postId: p.postId, budget: { amount: p.dailyAed, type: "daily" },
+    currency: "AED", status: "ACTIVE", schedule: { startDate: p.startDate,
+      endDate: addDays(p.startDate.slice(0, 10), p.days - 1) } }) };
 }
 
-export const pauseRequest = (key: string, campaignId: string): Req =>
-  ({ method: "POST", headers: auth(key), url:
-    `${ZERNIO_API}/ads/campaigns/${encodeURIComponent(campaignId)}/pause` });
+/** A job of the service. Docs: https://docs.zernio.com/v2 (`GET
+ * /v2/jobs/{jobId}`, openapi-v2.yaml `Job`): `status` is queued,
+ * running, succeeded or failed; `result` is set when it succeeded. */
+export type Job = { id: string; status: "queued" | "running" | "succeeded"
+  | "failed"; result: unknown; errors: unknown[] };
 
-export const spendRequest = (key: string, campaignId: string): Req =>
-  ({ method: "GET", headers: auth(key), url:
-    `${ZERNIO_API}/ads/campaigns/${encodeURIComponent(campaignId)}/spend` });
+export const jobRequest = (key: string, id: string): Req => ({
+  method: "GET", headers: auth(key),
+  url: `${ZERNIO_API}/jobs/${encodeURIComponent(id)}` });
 
-export function readSpend(body: unknown): { spentAed: number;
-  results: number } {
+export function readJob(body: unknown): Job | null {
   const b = (body ?? {}) as Record<string, unknown>;
-  const n = (v: unknown) => typeof v === "number" && v >= 0 ? v : 0;
-  return { spentAed: n(b.spent), results: n(b.results) };
+  const ok = ["queued", "running", "succeeded", "failed"];
+  if (typeof b.id !== "string" || typeof b.status !== "string"
+    || !ok.includes(b.status)) return null;
+  return { id: b.id, status: b.status as Job["status"],
+    result: b.result ?? null,
+    errors: Array.isArray(b.errors) ? b.errors : [] };
 }
 
-/** One day's clicks and impressions of a campaign (the daily run). */
-export const insightsRequest = (key: string, campaignId: string,
-  day: string): Req => ({ method: "GET", headers: auth(key), url:
-  `${ZERNIO_API}/ads/campaigns/${encodeURIComponent(campaignId)}/insights`
-  + `?${new URLSearchParams({ fromDate: day, toDate: day })}` });
+/** The campaign id the boost job made, or null. */
+export const boostedCampaign = (j: Job): string | null => {
+  const id = (j.result as { platformCampaignId?: unknown } | null)
+    ?.platformCampaignId;
+  return typeof id === "string" && id !== "" ? id : null;
+};
 
-/** Whole, non-negative figures only; anything else is not read. */
-export function readInsights(body: unknown): { clicks: number;
-  impressions: number } | null {
-  const b = (body ?? {}) as Record<string, unknown>;
+/** Pauses a campaign (its own switch only; nothing is deleted). Docs:
+ * https://docs.zernio.com/v2/ads/create-campaign-status-change (read
+ * 2026-12-21): `POST /v2/campaigns/status-changes`, body `{ status:
+ * active|paused, campaigns: [{ platformCampaignId, platform }] }`, an
+ * idempotency key, and a `202` job whose result has one row each. */
+export const pauseRequest = (key: string, campaignId: string,
+  platform = "facebook"): Req => ({ method: "POST", url:
+  `${ZERNIO_API}/campaigns/status-changes`,
+headers: { ...auth(key), "content-type": "application/json",
+  "idempotency-key": `pause:${campaignId}` },
+body: JSON.stringify({ status: "paused", campaigns: [{
+  platformCampaignId: campaignId, platform }] }) });
+
+/** The pause answered well: the row updated or was already paused. */
+export function pausedOk(j: Job): boolean {
+  const r = (j.result as { results?: { updated?: number; skipped?: number;
+    error?: string }[] } | null)?.results?.[0];
+  return j.status === "succeeded" && !!r && !r.error
+    && ((r.updated ?? 0) > 0 || (r.skipped ?? 0) > 0);
+}
+
+/** A campaign's delivery for a range, one point a day. Docs: https://
+ * docs.zernio.com/v2/metrics/get-campaign-metrics (read 2026-12-21):
+ * `GET /v2/metrics/campaigns?campaignId=<platform id>&metrics=spend,
+ * impressions,clicks,conversions&granularity=day&fromDate&toDate`; each
+ * row has `currency`, `metrics` and `daily[]` (with `date`). */
+export const campaignMetricsRequest = (key: string, campaignId: string,
+  from: string, to: string): Req => ({ method: "GET", headers: auth(key),
+  url: `${ZERNIO_API}/metrics/campaigns?${new URLSearchParams({
+    campaignId, metrics: "spend,impressions,clicks,conversions",
+    granularity: "day", fromDate: from, toDate: to })}` });
+
+/** A campaign's whole-range total (no `granularity`): `data[].metrics`.
+ * Same docs page as above. */
+export const campaignTotalRequest = (key: string, campaignId: string):
+Req => ({ method: "GET", headers: auth(key), url:
+  `${ZERNIO_API}/metrics/campaigns?${new URLSearchParams({ campaignId,
+    metrics: "spend,conversions" })}` });
+
+/** The spend so far in dirhams, or null (not AED, not a number). */
+export function readCampaignTotal(body: unknown, campaignId: string):
+{ spentAed: number; results: number } | null {
+  const rows = ((body ?? {}) as { data?: unknown }).data;
+  const row = (Array.isArray(rows) ? rows : []).find((r) =>
+    (r as { campaignId?: unknown }).campaignId === campaignId) as
+    { currency?: unknown; metrics?: Record<string, unknown> } | undefined;
+  if (!row || (row.currency !== "AED" && row.currency !== null)) {
+    return null;
+  }
+  const spent = row.metrics?.spend ?? 0, res = row.metrics?.conversions ?? 0;
   const ok = (v: unknown): v is number => typeof v === "number"
-    && Number.isInteger(v) && v >= 0;
-  return ok(b.clicks) && ok(b.impressions)
-    ? { clicks: b.clicks, impressions: b.impressions } : null;
+    && Number.isFinite(v) && v >= 0;
+  return ok(spent) && ok(res) ? { spentAed: spent, results: res } : null;
+}
+
+export type DayFigures = { spentAed: number; results: number;
+  clicks: number; impressions: number };
+
+/** One day's figures in dirhams, or null when they are not read: a
+ * currency other than AED, or a figure that is not a whole number
+ * (clicks, impressions) or is negative, is never converted or guessed.
+ * A day with no row is a day of no delivery. */
+export function readCampaignDay(body: unknown, campaignId: string,
+  day: string): DayFigures | null {
+  const rows = ((body ?? {}) as { data?: unknown }).data;
+  const row = (Array.isArray(rows) ? rows : []).find((r) =>
+    (r as { campaignId?: unknown }).campaignId === campaignId) as
+    { currency?: unknown; daily?: unknown } | undefined;
+  if (!row) return null;
+  if (row.currency !== "AED" && row.currency !== null) return null;
+  const pt = (Array.isArray(row.daily) ? row.daily : []).find((d) =>
+    (d as { date?: unknown }).date === day) as
+    Record<string, unknown> | undefined;
+  if (!pt) return { spentAed: 0, results: 0, clicks: 0, impressions: 0 };
+  const num = (v: unknown) => v === undefined ? 0 : v;
+  const f = { spentAed: num(pt.spend), results: num(pt.conversions),
+    clicks: num(pt.clicks), impressions: num(pt.impressions) };
+  const ok = (v: unknown): v is number => typeof v === "number"
+    && Number.isFinite(v) && v >= 0;
+  const whole = (v: unknown): v is number => ok(v) && Number.isInteger(v);
+  return ok(f.spentAed) && ok(f.results) && whole(f.clicks)
+    && whole(f.impressions) ? f as DayFigures : null;
+}
+
+/** The account's totals over a range (the baseline and the report).
+ * Docs: https://docs.zernio.com/v2/metrics/get-ad-account-metrics (read
+ * 2026-12-21, openapi-v2.yaml `/metrics/ad-accounts`): `GET /v2/metrics/
+ * ad-accounts?adAccountId=<Zernio ad account id>&granularity=day&
+ * platform&fromDate&toDate`: `daily[]` rows of `date`, `currency`,
+ * `spend`, `reach`, `clicks`, `conversions`. */
+export const accountMetricsRequest = (key: string, adAccountId: string,
+  platform: string, from: string, to: string): Req => ({ method: "GET",
+  headers: auth(key), url: `${ZERNIO_API}/metrics/ad-accounts?${
+    new URLSearchParams({ adAccountId, granularity: "day", platform,
+      fromDate: from, toDate: to })}` });
+
+/** The sum of the rows, or null when any row is not in AED. */
+export function readAccountTotals(body: unknown): { spendAed: number;
+  reach: number; clicks: number; results: number } | null {
+  const rows = ((body ?? {}) as { daily?: unknown }).daily;
+  const t = { spendAed: 0, reach: 0, clicks: 0, results: 0 };
+  for (const r of Array.isArray(rows) ? rows : []) {
+    const x = r as Record<string, unknown>;
+    if (x.currency !== "AED") return null;
+    const add = (k: keyof typeof t, v: unknown) => {
+      if (v === undefined) return;
+      if (typeof v !== "number" || !Number.isFinite(v) || v < 0) {
+        throw new Error("a figure that is not a number");
+      }
+      t[k] += v;
+    };
+    add("spendAed", x.spend); add("reach", x.reach);
+    add("clicks", x.clicks); add("results", x.conversions);
+  }
+  return t;
 }
 
 /** What monitoring does with a reading: pause at the approved total,

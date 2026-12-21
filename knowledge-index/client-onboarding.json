@@ -611,7 +611,7 @@
   ]},
   {"file":
    "plain-word-intake.md",
-   "hash":"6bc4f41470",
+   "hash":"f9089a0375",
    "tags":[
    "clients","know","never","line","don't","questions","answer","plain"
   ],"sections":[
@@ -622,11 +622,11 @@
    [40,2,"\"I don't know\" and wrong answers"],
    [51,2,"A clear request wins"],
    [58,2,"The package offer (LEDGER 4hi, 4hj)"],
-   [75,2,"The plan is what is costed"],
-   [80,2,"Worked"],
-   [87,2,"Failure modes"],
-   [93,2,"Choosing"],
-   [100,2,"Traps"]
+   [77,2,"The plan is what is costed"],
+   [82,2,"Worked"],
+   [89,2,"Failure modes"],
+   [95,2,"Choosing"],
+   [102,2,"Traps"]
   ]},
   {"file":
    "platform-access-models.md",

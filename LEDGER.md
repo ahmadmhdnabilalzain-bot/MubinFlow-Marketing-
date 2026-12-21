@@ -4015,3 +4015,12 @@ The owner's words are in
   wording scores prove nothing alone. Target for launch: held-out
   paraphrase top-3 recall of at least 85 per cent, by meaning-based
   (embedding) search joined with keyword search and the reranker.
+- **4wu** (2026-12-21) Owner: "For any matter that i didnt share,
+  feel free to add what will help our agents. Cgin, vfx , sfx, motion
+  graphics,,,etc". Rule: the lead adds senior craft knowledge the
+  owner did not send, wherever it helps the makers, reviewers and
+  judges (CGI, VFX, sound, music, motion graphics, camera, colour and
+  more), through ingest only, used by the order steps. Units:
+  W-CRAFT-PACK slices, W-CONCAT-SURVEY.
+- **4wv** (2026-12-21) Owner: "Keep the 80 characters limit". The
+  80-character line rule (2026-11-25 engineering standard) stands.

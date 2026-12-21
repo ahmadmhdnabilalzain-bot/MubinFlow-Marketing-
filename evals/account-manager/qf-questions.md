@@ -10,9 +10,11 @@ and the managing-director signs. File:
 `playbooks/recommend-after-assessment.md`.
 
 ### Q2
-What are the two packages and their prices? 16 pieces at AED 5,000 and 24 at
-AED 8,000 a month, no VAT charged; package 1 is a list of piece ids from the one
-calendar planned for 24, never planned again; the price is fixed, not worked
+What are the two packages and their prices? 16 pieces at AED 5,000 and 30 at
+AED 8,000 a month, no VAT charged (package 1: 4 static, 4 carousels, 4 motion,
+4 cinematic; package 2: 6 static, 8 carousels, 16 videos the client picks,
+8 motion and 8 cinematic by default); package 1 is a list of piece ids from the
+one calendar planned for 30, never planned again; the price is fixed, not worked
 out per client. File:
 `playbooks/recommend-after-assessment.md`.
 

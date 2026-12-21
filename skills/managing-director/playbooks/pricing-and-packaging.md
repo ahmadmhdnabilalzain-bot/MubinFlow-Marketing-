@@ -47,8 +47,9 @@ your own. Models and failure modes:
    ../frameworks/pricing-models.md); default to a package with a
    three-period minimum.
 7. **Offer the two social-media packages** at their fixed prices
-   (LEDGER 4hi, 4hj): package 1, 16 pieces in the period, AED 5,000; package
-   2, 24 pieces, AED 8,000; no VAT charged. You do not work out a price
+   (LEDGER 4hi, 4hj, 4wn): package 1, 16 pieces in the period, AED
+   5,000; package 2, 30 pieces (the client picks the videos), AED
+   8,000; no VAT charged. You do not work out a price
    per client for these; a discount or a change to the fixed price is
    the owner's. Done when the
    client sees pieces and counts only, never a model, provider or

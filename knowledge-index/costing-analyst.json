@@ -228,12 +228,11 @@
   ]},
   {"file":
    "scheduling-four-times-a-week.md",
-   "hash":"f8a6d0a910",
+   "hash":"f9a534c9e6",
    "tags":[
-   "accounts","cost","band","claude","none","pieces","posted",
-   "scheduling"
+   "accounts","cost","band","claude","month","none","pieces","posted"
   ],"sections":[
-   [1,1,"Cost sheet: scheduling inside the 4-a-week package, fiv…"],
+   [1,1,"Cost sheet: scheduling inside the 16-piece package, fiv…"],
    [6,2,"Assumed mix (change here only)"],
    [14,2,"Lines (USD, one period)"],
    [28,2,"Where the cost comes from"],
@@ -323,18 +322,19 @@
   ]},
   {"file":
    "average-agent-work.md",
-   "hash":"dfef1174f9",
+   "hash":"6f6b5dcfd7",
    "tags":[
-   "plans","piece","batch","carousels","costing","kind","one-off",
-   "pieces"
+   "plans","piece","carousels","costing","one-off","pieces","batch",
+   "counted"
   ],"sections":[
    [1,1,"Agent work, stored figures"],
    [7,2,"The figures (USD, a month of four weeks)"],
-   [21,2,"Where the numbers come from"],
-   [37,2,"Batching, assumed [estimate, to be replaced by the first"],
-   [48,2,"Spreading rule"],
-   [58,2,"Not counted"],
-   [64,2,"Refresh from run logs"]
+   [23,2,"Where the numbers come from"],
+   [39,2,"Batching, assumed [estimate, to be replaced by the first"],
+   [51,2,"Spreading rule"],
+   [63,2,"Work weights (owner, LEDGER 4wn)"],
+   [71,2,"Not counted"],
+   [77,2,"Refresh from run logs"]
   ]},
   {"file":
    "client-price-and-vat.md",
@@ -643,7 +643,7 @@
   ]},
   {"file":
    "service-costs-2.md",
-   "hash":"67e8327ff4",
+   "hash":"566da0f90b",
    "tags":[
    "fable","month","one-off","runs","task","rework","arabic","estimate"
   ],"sections":[
@@ -672,7 +672,7 @@
   ]},
   {"file":
    "service-route-lines.md",
-   "hash":"632d287cc8",
+   "hash":"187de642f7",
    "tags":[
    "lines","costed","route","round","counted","month","apart","arabic"
   ],"sections":[
@@ -749,19 +749,20 @@
   ]},
   {"file":
    "two-part-costing.md",
-   "hash":"4ebd651f29",
+   "hash":"1a6a378d5f",
    "tags":[
-   "costing","generation","rate","card","sheet","reel","seconds","agents"
+   "costing","generation","rate","card","cinematic","sheet","seconds",
+   "agents"
   ],"sections":[
    [1,1,"Two-part costing"],
    [9,2,"Part one, the agents' work"],
    [27,2,"Part two, generation, per piece by its kind"],
    [63,2,"Standard piece costs"],
-   [103,3,"Packages, per week, then a month of four weeks"],
-   [109,3,"No price, no margin, no flag (LEDGER 4qq, 4qy)"],
-   [117,3,"Not on the card; read before use"],
-   [122,2,"Arithmetic, by a calculator tool"],
-   [133,2,"Checks before the sheet leaves"]
+   [103,3,"Packages, a month"],
+   [113,3,"No price, no margin, no flag (LEDGER 4qq, 4qy)"],
+   [122,3,"Not on the card; read before use"],
+   [127,2,"Arithmetic, by a calculator tool"],
+   [138,2,"Checks before the sheet leaves"]
   ]},
   {"file":
    "uae-benchmarks.md",

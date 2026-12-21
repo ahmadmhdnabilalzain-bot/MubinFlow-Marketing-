@@ -6,36 +6,35 @@ measured.
 
 ## What was upgraded (from git)
 
-142 commits touched the pool's map, scope, cards or door in the last day:
-- Regenerate after the web chain-e merge
-- Build parity-scroll-block: pin, sideways track, clip reveal and marquee over
-  a mount's children
-- LEDGER 4wt: retrieval judged on paraphrase, held-out, 85 per cent floor
-- Block props and long enums to enums.md, exports question held in English,
-  Arabic scope, README setup
-- parity-fx-block: pool files regenerated after the base merge
-- Regenerate after W-RETRIEVAL merge and LEDGER 4wp-4ws
-- Build parity-fx-block: the live 3D pieces of the shader package placeable by
-  an order
-- LEDGER 4ws: Zernio for the test; HANDOVER 09:02
-- Regenerate and re-ingest after merging the base
-- LEDGER 4wr: social judged run is a package 1 order on the owner's page, one
-  piece at a time
-- LEDGER 4wq: our own site is the website judged run
-- LEDGER 4wp: no verdict before the judging lift counts; judging starts fresh
+151 commits touched the pool's map, scope, cards or door in the last day:
+- Ledger 4wv: keep the 80-character limit
+- Regenerate after the logo r2, calendar r3 and NB3 guide merges; ingest
+  merged judging.md
+- Route Nano Banana 3 techniques to every service; add layered web art and
+  carousel set rules
+- Cinematic reel film at the card rate (0.20 a second), with a rate test
+- Wrap long ingest lines
+- Bring Nano Banana 3 prompting knowledge to current best practice
+- W-PACK-30: social packages 16 and 30 a month across the packs
+- Regenerate after 4wu
+- Ledger 4wu: add the craft the owner did not send
+- Ingest the performance craft into social-content, social-campaigns,
+  ugc-photo-video; record ingests
+- Marquee: a visible, labelled pause button (held English lines, 4wa)
+- Regenerate after the review-logo, social-calendar and merge-film merges
 
-Ingest journal: 44 ingests on 2026-12-20, 2026-12-21.
+Ingest journal: 73 ingests on 2026-12-20, 2026-12-21.
 
 ## What it includes
 
-4486 sources, 24715 KB.
+4491 sources, 24763 KB.
 
 | segment | sources | size |
 | --- | --- | --- |
 | rules | 30 | 236 KB |
-| craft | 1584 | 10135 KB |
+| craft | 1584 | 10153 KB |
 | taste | 76 | 224 KB |
-| studies | 2515 | 12551 KB |
+| studies | 2520 | 12582 KB |
 | review-bar | 233 | 1231 KB |
 | order-steps | 48 | 338 KB |
 
@@ -48,8 +47,8 @@ Ingest journal: 44 ingests on 2026-12-20, 2026-12-21.
 
 ## Common knowledge copied into it
 
-1776 sources (10531 KB) are common to every service and copied into this one;
-2396 (12561 KB) are shared with some services; 314 (1635 KB) are this
+1776 sources (10534 KB) are common to every service and copied into this one;
+2400 (12600 KB) are shared with some services; 315 (1641 KB) are this
 service's own.
 - docs/standards/judge-standards.md (146 KB)
 - skills/measurement/sources.md (124 KB)
@@ -72,7 +71,7 @@ cached prefix; a seat with a shell may open a segment or read a source.
 | make | 406 KB | 104011 |
 | review | 246 KB | 63035 |
 | plan | 211 KB | 54085 |
-| study | 532 KB | 136301 |
+| study | 533 KB | 136443 |
 | all | 205 KB | 52540 |
 
 - make opens: rules, craft, taste
@@ -104,7 +103,7 @@ Left out of the pool on purpose:
 
 | part | characters | tokens (about) |
 | --- | --- | --- |
-| stable door prefix (cached) | 402847 | 100712 |
+| stable door prefix (cached) | 402909 | 100727 |
 | pack list after it | 462 | 116 |
 
 By size, 93.6 per cent of a call is the stable prefix, which a warm call reads

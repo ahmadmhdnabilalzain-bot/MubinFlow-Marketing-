@@ -7,6 +7,9 @@
 // ad platform: a platform with no writer is a named hold (4uo, 4lh).
 // An ads order without a form record is a named hold too.
 import { createHash } from "node:crypto";
+import { createZernio } from "@payroll/marketing-connect-zernio";
+import { zernioRunDoor } from "./ads-run-door";
+import { adsLine } from "../../worker-service/src/ads-lines";
 import { ADS_GOAL_DESTINATION, type MarketingAdsForm }
   from "@payroll/contract";
 import type { OrderWatch } from "@payroll/marketing-site-deploy";
@@ -190,6 +193,21 @@ export function metaInputsOf(h: ProdHost): MetaAdsDeps["inputs"] {
   };
 }
 
+/** The run door: Zernio's, with the host's own key, when the connector
+ * is on; else the throwing one (nothing is read or paused by guess). */
+async function runOver(h: ProdHost, s: AdsSeams,
+  rec: ReturnType<typeof records>): Promise<AdsRunPort> {
+  const z = h.config.vendors.zernio;
+  if (!z.on || !z.keySecret) return noRun;
+  const key = await h.vault.open(z.keySecret);
+  if (!key) return noRun;
+  const client = createZernio({ apiKey: key,
+    ...(s.http ? { http: s.http } : {}) });
+  return zernioRunDoor(client, { state: (c, o) =>
+    rec.get<AdsState>(ADS_ORDER_STATE, `${c}/${o}`).then((x) => x
+      ?? undefined) });
+}
+
 const noRun: AdsRunPort = {
   spend: async () => { throw new Error("no figures door is joined"); },
   pause: async () => { throw new Error("no figures door is joined"); },
@@ -266,7 +284,7 @@ async function build(h: ProdHost, s: AdsSeams): Promise<AdsDoors> {
     preview: adsPreviewOver(env(), await makerOf(h, s, env()),
       h.time.iso),
     writers: { ...(s.meta ? { meta: metaCampaignPort(s.meta) } : {}),
-      ...s.writers }, run: s.run ?? noRun, replies,
+      ...s.writers }, run: s.run ?? await runOver(h, s, rec), replies,
     // no new spend while a comment alarm is open (the crisis hold)
     maySpend: guardSpend(s.maySpend ?? (async (client) => {
       const r = await gate({ client });
@@ -350,5 +368,9 @@ export async function viewOver(rec: AdsRecords, client: string,
     id: c.creative.id, platform: c.creative.platform,
     text: c.creative.text, status: c.status,
     left: Math.max(0, 2 - c.rounds) })),
+  // the paused campaigns an earlier plan left: kept, never deleted
+  retired: (s.retired ?? []).map((x) => ({ platform: x.platform,
+    status: "stopped" as const, replacedBy: x.replacedBy,
+    words: adsLine("ads-order.retired") })),
   moneyAsked: s.moneyAsked !== undefined, moneyApproved: !!s.money };
 }

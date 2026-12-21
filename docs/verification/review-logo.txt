@@ -103,3 +103,26 @@ mockups/sidra-shirt.png 24961 bytes sha256 d2a90e11c27d9800
 mockups/sidra-box.png 38770 bytes sha256 8dc47e2ed284c53c
   ok   palette: mockups/sidra-box.png: 1600x1000, in the palette
   ok   mockup-logo: mockups/sidra-box.png: logo shown, Arabic right to left
+
+Round 2 (same branch, after merging the base):
+ a. logo-naming.ts holds no Arabic letters: the bar list is read from
+    org/client-arabic/barred-words.json and the stand-in text is English
+    (commits 1c364442a, b78459a17). tools/arabic-bypass.test.mjs: 6 pass,
+    1 fails ("every rule covers a file": stale rules for
+    tools/captions-live.mjs, tools/lib/captions-cues.mjs and
+    tools/lib/social-genfilm-long-cases.mjs); same failure on the base.
+ b. The claim bar names claims (a domain extension, a domain said to be
+    free or held, a name said to be registered or trademarked, a
+    currency code) and lets ordinary words through. Tests both sides:
+    worker-service/tests/review-logo-naming.test.ts (23 pass with the
+    naming and stand-in files).
+ c. host-prod/tests/parts.test.ts: the faded brand must be refused with
+    code kit-refused and a reason; no conditional.
+ d. standInMakers takes an optional RealKit (identityOf, build); the host
+    joins it only when visual making is open. With it the kit step builds
+    the full kit, the gates need mockups, signage and packaging, and the
+    zip carries them. Without it the stand-in stays. Test:
+    host-prod/tests/review-logo-real-kit.test.ts (4 pass).
+ tsc clean in worker-service, host-prod, brand-kit; check-lines ok.
+ Full runs: worker-service 691 pass; host-prod 342 pass, 1 fail
+ (live-fix-social-order, fails the same on the base).
