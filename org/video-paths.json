@@ -287,9 +287,24 @@
    "why": "names a contact sheet file; a model reads the note"
   },
   {
+   "path": "tools/film-long-proof.mjs",
+   "status": "not-claude",
+   "why": "grabs the last frame for a proof; no model call"
+  },
+  {
+   "path": "tools/lib/captions-run.mjs",
+   "status": "not-claude",
+   "why": "grabs one frame for a proof; no model call"
+  },
+  {
    "path": "tools/lib/export-probe.mjs",
    "status": "not-claude",
    "why": "reads a frame header of an export; no model call"
+  },
+  {
+   "path": "tools/lib/genfilm-proof-doors.mjs",
+   "status": "not-claude",
+   "why": "grabs the last frame for a proof; no model call"
   },
   {
    "path": "tools/lib/live-ours.mjs",
@@ -305,6 +320,11 @@
    "path": "tools/lib/pace-review.mjs",
    "status": "not-claude",
    "why": "measures frame change in code; no model call"
+  },
+  {
+   "path": "tools/lib/reframe.mjs",
+   "status": "not-claude",
+   "why": "makes a test frame; no model call"
   },
   {
    "path": "tools/lib/shaders-beat.mjs",
@@ -340,6 +360,16 @@
    "path": "tools/lib/web-bake-gen.mjs",
    "status": "not-claude",
    "why": "cuts a poster frame for the page; no model is shown it"
+  },
+  {
+   "path": "tools/live/parity-image-look.mjs",
+   "status": "not-claude",
+   "why": "makes a test picture; no model call"
+  },
+  {
+   "path": "tools/live/parity-mockup-still.mjs",
+   "status": "not-claude",
+   "why": "makes a test picture; no model call"
   },
   {
    "path": "tools/live/web-reach-bake/proof.mjs",
