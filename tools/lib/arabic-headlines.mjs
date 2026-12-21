@@ -11,6 +11,9 @@ import { BUILT_ON_PICK } from './order-wiring.mjs';
 
 const list = (v) => (Array.isArray(v) ? v : []);
 const ARABIC = /[\u0600-\u06FF]/;
+/** The two ways a bilingual headline is written in the app and the
+ * flow: "English / Arabic" and "English | Arabic". */
+const SEPARATOR = /\s[/|]\s/;
 
 /** Where a makers map carries the gate: a symbol key, so code that
  * walks the steps' makers never meets (and never calls) the gate. */
@@ -21,7 +24,7 @@ export const WAITS = [...BUILT_ON_PICK, 'website-build'];
 
 /** The Arabic part of a "English / Arabic" headline; '' when none. */
 export function arabicPart(headline) {
-  const parts = String(headline ?? '').split(' / ');
+  const parts = String(headline ?? '').split(SEPARATOR);
   const ar = parts.filter((p) => ARABIC.test(p)).join(' / ').trim();
   return ar;
 }
@@ -29,12 +32,12 @@ export function arabicPart(headline) {
 /** The lines the gate reads for a concept. */
 export const headlineLines = (c) => [{ id: `${c.id}.headline`,
   ar: arabicPart(c.headline), en: String(c.headline ?? '')
-    .split(' / ')[0]?.trim() }];
+    .split(SEPARATOR)[0]?.trim() }];
 
 export const hashOf = (lines) => crypto.createHash('sha256')
   .update(JSON.stringify(lines.map((l) => [l.id, l.ar]))).digest('hex');
 
-const pickOf = (order) => {
+export const pickOf = (order) => {
   const last = list(order?.picks).at(-1);
   return last?.pick ?? last?.concept ?? last;
 };
@@ -44,7 +47,13 @@ const pickOf = (order) => {
  * the picked concept, or undefined when none is filed (other gates
  * refuse that). */
 export function arabicHeadlineProblems(step, order, concept) {
-  if (!WAITS.includes(step) || !pickOf(order) || !concept) return [];
+  const pick = pickOf(order);
+  if (!WAITS.includes(step) || !pick) return [];
+  // fail closed: the gate reads the picked concept itself, never the
+  // first one a lookup fell back to, and never none at all
+  if (!concept || concept.id !== pick) return [`${step}: the picked `
+    + `concept ${pick} is not in the filed concepts: its Arabic headline `
+    + 'cannot be read, so it is not approved'];
   const lines = headlineLines(concept);
   if (lines.some((l) => l.ar === '')) return [`${step}: the headline of `
     + `${concept.id} has no Arabic: the Arabic editor must approve it first`];
@@ -62,10 +71,10 @@ export function arabicHeadlineProblems(step, order, concept) {
  * outcome on the order. `gate(lines, concept)` answers
  * { approved, models, heldBecause? }; a test passes a recorded stand-in
  * (4sm), a live run passes `liveGate`. */
-export async function approveHeadlines(file, concept, gate) {
+export async function approveHeadlines(file, concept, gate, ctx = {}) {
   const lines = headlineLines(concept);
   if (lines.some((l) => l.ar === '')) return { ok: false, why: 'no Arabic' };
-  const r = await gate(lines, concept);
+  const r = await gate(lines, concept, ctx);
   const order = JSON.parse(fs.readFileSync(file, 'utf8'));
   order.arabicHeadlines = { concept: concept.id, hash: hashOf(lines),
     approved: r.approved === true, models: list(r.models),
@@ -83,11 +92,15 @@ export const standInGate = async () => ({ approved: true,
 /** The real gate: the Arabic editor and a second reviewer, both Claude
  * (a paid call; run under `--import tsx`). */
 export function liveGate({ root, jobNumber, jobsRoot }) {
-  return async (lines) => {
+  return async (lines, _concept, ctx = {}) => {
+    const job = ctx.jobNumber ?? jobNumber;
+    // no job, no metering: refuse before any seat is called
+    if (!job) return { approved: false, models: [], heldBecause:
+      'no job number to meter the Arabic seats under' };
     const g = await import('../../packages/arabic-gate/src/index.ts');
     const rt = g.marketingRuntimeSeats(JSON.parse(fs.readFileSync(
       `${root}/org/runtime.json`, 'utf8')));
-    const o = { repo: root, role: 'arabic-editor', job: jobNumber,
+    const o = { repo: root, role: 'arabic-editor', job,
       jobsRoot, step: 'arabic-headlines' };
     const seat = (n, role, m) => g.marketingClaudeSeat(n, { ...o, role }, m);
     const r = await g.marketingArabicApproved({ subject: 'headlines',

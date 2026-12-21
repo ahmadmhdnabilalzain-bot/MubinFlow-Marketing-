@@ -12,6 +12,8 @@ import { loadFixture }
 import { pictureOf } from "../../apps/web/tests/concept-seed";
 import "../../tools/lib/gate-testkit.mjs";
 // @ts-expect-error plain module of the flow's tools
+import { standInGate } from "../../tools/lib/arabic-headlines.mjs";
+// @ts-expect-error plain module of the flow's tools
 import { confirmedReadBack } from "../../tools/lib/readback-testkit.mjs";
 // @ts-expect-error plain module of the flow's tools
 import { conceptFingerprint } from "../../tools/lib/step-loop.mjs";
@@ -46,7 +48,8 @@ const stamp = (o: object) => ({ role: "creative-director", kind: "make",
   started: "2026-12-20T09:00:00+04:00",
   finished: "2026-12-20T09:01:00+04:00", orderFileVersion: 1, ...o });
 const concepts = () => IDS.map((id, i) => ({ id, status: "approved",
-  headline: HEADS[i], centralIdea: `idea ${i}`, message: `message ${i}`,
+  headline: `${HEADS[i]} | عنوان ${i}`, centralIdea: `idea ${i}`,
+  message: `message ${i}`,
   leadBelief: `belief ${i}`, statement: `S${i}`, lookAndFeel: `look ${i}`,
   layout: ["hero", "shop"], palette: ["C9A227"], heroTreatment: `h${i}` }));
 const docIn = (f: string, name: string, body: object) => {
@@ -157,7 +160,10 @@ export function websiteSeams() {
   // the client's domain is "Not yet": no address is given, so the build
   // is the page and its description only; the address-bound files are
   // written at handover, when the client names the domain (item 4)
+  // the Arabic editor's gate is a recorded stand-in here (4sm, 4mn):
+  // the host wires the real seats, which a test must never reach
   return { wordmark: wm, loop: loopOf(false), name: "Demo Bakery",
+    arabicGate: standInGate,
     ask: stepAsk(async (r: { system: string }) => ({
       text: /Web Developer/.test(r.system) ? PAGE : "a prompt",
       costUsd: 0, model: "claude-sonnet-5-5" })),

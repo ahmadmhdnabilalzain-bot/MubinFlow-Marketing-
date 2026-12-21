@@ -19,8 +19,8 @@ import { config as premakeConfig, premake } from './pre-make.mjs';
 import { stateOf } from './website-state.mjs';
 import { guidelinesOf } from './plan-guidelines.mjs';
 import { passThrough } from './owner-through.mjs';
-import { ARABIC_GATE, approveHeadlines, arabicHeadlineProblems } from
-  './arabic-headlines.mjs';
+import { ARABIC_GATE, approveHeadlines, arabicHeadlineProblems, pickOf }
+  from './arabic-headlines.mjs';
 import { conceptOf } from './website-makers.mjs';
 
 export const BOUND = ['floor-guidelines', 'website-concept-pictures',
@@ -81,11 +81,13 @@ async function fileThrough(flow, argv) {
  * (LEDGER 4qg, 4mn): asked once through the gate when it is missing,
  * and refused when it still is. `gate` is absent where no seat is
  * connected: the step then waits, never passes. */
-async function arabicHold(step, file, gate) {
+async function arabicHold(step, file, gate, jobNumber) {
   const concept = () => conceptOf(readJson(file));
   let bad = arabicHeadlineProblems(step, readJson(file), concept());
-  if (bad.length > 0 && gate) {
-    await approveHeadlines(file, concept(), gate);
+  // the seats are asked only about the picked concept itself
+  const c = concept();
+  if (bad.length > 0 && gate && c && c.id === pickOf(readJson(file))) {
+    await approveHeadlines(file, c, gate, { jobNumber });
     bad = arabicHeadlineProblems(step, readJson(file), concept());
   }
   return bad.length > 0 ? fail('not-connected', bad.join('; ')) : null;
@@ -104,7 +106,8 @@ export async function runBound(step, ctx) {
   const at = stateOf(order).step;
   if (at !== step) return fail('failed',
     `${step} is out of sequence: the order stands at ${at}`);
-  const held = await arabicHold(step, file, makers[ARABIC_GATE]);
+  const held = await arabicHold(step, file, makers[ARABIC_GATE],
+    jobNumber);
   if (held) return held;
   const make = makers[step];
   if (!make) return fail('not-connected',

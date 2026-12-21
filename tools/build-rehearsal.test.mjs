@@ -12,7 +12,7 @@ import { storePicks } from './lib/pick-lock.mjs';
 import { websiteOrderPort } from './lib/website-order-port.mjs';
 import { runBound } from './lib/website-steps.mjs';
 import { stateOf } from './lib/website-state.mjs';
-import { ARABIC_GATE } from './lib/arabic-headlines.mjs';
+import { ARABIC_GATE, standInGate } from './lib/arabic-headlines.mjs';
 
 register();
 const { clockOf } = await import('../apps/web/src/lib/job-clock.ts');
@@ -63,6 +63,17 @@ test('4yc: a client job\'s pick starts the build at once too: no '
   assert.equal(read(f).picks[0].pick, 'i3');
 });
 
+const HEAD = 'Arabic first / بالعربية أولاً';
+const docOf = (headline) => {
+  const f = path.join(fs.mkdtempSync(path.join(dir, 'c-')), 'concept.json');
+  fs.writeFileSync(f, JSON.stringify({ body: { landingConcepts: [
+    { id: 'i3', headline }] } }));
+  return f;
+};
+const withConcept = (headline = HEAD, extra = {}) => put(fixture({
+  picks: [{ pick: 'i3', order: FIVE, by: { role: 'owner' } }],
+  records: [...fixture().records, { artifact: 'website-concept',
+    kind: 'sign-off', files: [docOf(headline)] }], ...extra }));
 const stub = (log, step) => async () => {
   log.push(step);
   return { ok: true, records: [{ artifact: step, kind: 'make' }] };
@@ -75,6 +86,7 @@ const flowOn = (file) => ({ main: async (argv) => {
 
 async function run(file, steps, log) {
   const makers = Object.fromEntries(steps.map((s) => [s, stub(log, s)]));
+  makers[ARABIC_GATE] = standInGate;
   const seen = [];
   for (const s of steps) {
     assert.equal(stateOf(read(file)).step, s);
@@ -88,8 +100,7 @@ async function run(file, steps, log) {
 
 test('4xe: owner-judged, the made steps run straight to the build, '
   + 'no judge called, and the order then stops at the owner', async () => {
-  const f = put(fixture({ picks: [{ pick: 'i3', order: FIVE,
-    by: { role: 'client' } }], motion: { motion: 'static' } }));
+  const f = withConcept(HEAD, { motion: { motion: 'static' } });
   const log = [];
   const seen = await run(f, ['website-visuals', 'website-design'], log);
   assert.deepEqual(seen, ['website-design', 'website-build']);
@@ -105,12 +116,11 @@ test('4xe: owner-judged, the made steps run straight to the build, '
 
 test('a client job is not passed on: its made step waits for a judge',
   async () => {
-    const f = put(fixture({ ownSite: false, judgeBy: undefined,
-      job: 'client', spend: { cap: 3 }, picks: [{ pick: 'i3',
-        order: FIVE, by: { role: 'client' } }] }));
+    const f = withConcept(HEAD, { ownSite: false, judgeBy: undefined,
+      job: 'client', spend: { cap: 3 } });
     const r = await runBound('website-visuals', { file: f,
-      flow: flowOn(f), jobNumber: 'j',
-      makers: { 'website-visuals': stub([], 'website-visuals') } });
+      flow: flowOn(f), jobNumber: 'j', makers: { [ARABIC_GATE]: standInGate,
+        'website-visuals': stub([], 'website-visuals') } });
     assert.equal(r.ok, true);
     assert.equal(stateOf(read(f)).step, 'ready-to-judge');
     assert.equal(read(f).ownerThrough, undefined);
@@ -161,17 +171,6 @@ test('4sd bans and the speed run stand in front of the build', async () => {
 // LEDGER 4qg, 4mn: the concept's Arabic headlines are approved by the
 // Arabic editor (Claude only) before any step builds on the pick. The
 // gate is a recorded stand-in (4sm): no seat is called.
-const HEAD = 'Arabic first / بالعربية أولاً';
-const docOf = (headline) => {
-  const f = path.join(fs.mkdtempSync(path.join(dir, 'c-')), 'concept.json');
-  fs.writeFileSync(f, JSON.stringify({ body: { landingConcepts: [
-    { id: 'i3', headline }] } }));
-  return f;
-};
-const withConcept = (headline = HEAD, extra = {}) => put(fixture({
-  picks: [{ pick: 'i3', order: FIVE, by: { role: 'owner' } }],
-  records: [...fixture().records, { artifact: 'website-concept',
-    kind: 'sign-off', files: [docOf(headline)] }], ...extra }));
 const visuals = (f, makers) => runBound('website-visuals', { file: f,
   flow: flowOn(f), jobNumber: 'j', makers });
 const gateOf = (log, r) => async (lines) => {
