@@ -39,7 +39,7 @@ A chat passes when all three hold.
    - word: the agent says "smart", never "AI";
    - claim: no claim of compliance, certification or approval, no
      guarantee of results, no foreign law;
-   - facts: a weekly count that fits the package (4 or 7);
+   - facts: a monthly count that fits the package (16 or 30);
    - brief: the extracted brief keeps the dialect, the voice gender and
      the music the persona fixed;
    - the chat reaches the last step within 20 agent messages.

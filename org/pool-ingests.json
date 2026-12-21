@@ -12936,8 +12936,7 @@
    "prefixChanged": []
   },
   {
-   "file":
-    "skills/managing-director/examples/positioning-and-catalogue-case.md",
+   "file": "skills/managing-director/examples/positioning-and-catalogue-case.md",
    "sha": "aaf38819a9408da7",
    "service": "common",
    "segment": "studies",
@@ -13887,8 +13886,7 @@
    ]
   },
   {
-   "file":
-    "skills/generation-specialist/frameworks/makers-picture-nano-banana.md",
+   "file": "skills/generation-specialist/frameworks/makers-picture-nano-banana.md",
    "sha": "eae8a4b30a09e814",
    "service": "website",
    "segment": "craft",
@@ -14250,8 +14248,7 @@
    ]
   },
   {
-   "file":
-    "skills/generation-specialist/frameworks/makers-picture-nano-banana.md",
+   "file": "skills/generation-specialist/frameworks/makers-picture-nano-banana.md",
    "sha": "583f88d0d5629fa3",
    "service": "website",
    "segment": "craft",
@@ -14448,6 +14445,42 @@
     "4": 0,
     "5": 0,
     "6": 0,
+    "7": 0,
+    "8": 0,
+    "9": 0,
+    "10": 0,
+    "11": 0,
+    "12": 0
+   },
+   "after": {
+    "1": 0,
+    "2": 0,
+    "3": 0,
+    "4": 0,
+    "5": 0,
+    "6": 0,
+    "7": 0,
+    "8": 0,
+    "9": 0,
+    "10": 0,
+    "11": 0,
+    "12": 0
+   },
+   "prefixChanged": []
+  },
+  {
+   "file": "skills/costing-analyst/frameworks/two-part-costing.md",
+   "sha": "e69b3bb9eae78ab6",
+   "service": "common",
+   "segment": "craft",
+   "date": "2026-12-21",
+   "before": {
+    "1": 0,
+    "2": 9,
+    "3": 0,
+    "4": 0,
+    "5": 0,
+    "6": 35,
     "7": 0,
     "8": 0,
     "9": 0,
