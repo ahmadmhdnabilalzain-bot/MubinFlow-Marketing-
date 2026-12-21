@@ -162,3 +162,23 @@ tools/lib/owner-pick.mjs. Neither exists. The real path is below.
  register tests as in section 6. typecheck: worker-service, apps/web and
  host-prod clean; the repo-wide typecheck stops earlier on
  packages/shader-library (dpr-cap.test.ts, not touched here).
+
+8. M3 DECIDED (LEDGER 4yc): no change window for a website pick
+ - apps/web concept-rules.ts CHANGE_WINDOW_MS = 0: a pick locks the
+   moment it is made (lockedAt = firstAt); a second pick is refused as
+   locked; the concept chat reads it as locked at once.
+ - tools/lib/website-order-port.mjs takes the pick at once for every
+   order, whatever lock time an older record carries; no pick-lock wait.
+ - The concepts page no longer shows the "change for 5 minutes" note.
+ - Tests: tools/pick-lock.test.mjs and build-rehearsal.test.mjs (client
+   job picks and starts at once), apps/web concepts, change-guard and
+   concept-pick-start, journeys/website, e2e concepts (note count 0).
+ - The client's page already lists the five concepts, with a pick form;
+   nothing expires, so they have the whole day.
+ GAPS (client text, both languages, gated Arabic, so a paid gate run):
+   en.json me.job concepts "changeLeft" and "locked" wording and the FAQ
+   answer support "locked" a1-a3 ("within five minutes of picking")
+   still describe the old window; the unused order.pick-locked line and
+   the bar's lock path stay for the logo job. Size: 2 to 4 lines of
+   copy and their Arabic through the gate; no code.
+ Logo and social orders are unchanged (own locks).

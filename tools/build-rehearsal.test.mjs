@@ -53,15 +53,15 @@ test('4xm: the owner\'s pick starts the build at once, no lock wait',
     assert.equal(read(f).picks[0].pick, 'i3');
   });
 
-test('4rn still holds a client job: its pick waits for the lock',
-  async () => {
-    const f = put(fixture({ ownSite: false, judgeBy: undefined,
-      job: 'client', signed: ['website-concept'] }));
-    const s = await portOf(f, REC, '2026-12-21T08:01:00.000Z')
-      .state('c', 'c');
-    assert.equal(s.step, 'pick-lock');
-    assert.equal(read(f).picks, undefined);
-  });
+test('4yc: a client job\'s pick starts the build at once too: no '
+  + 'change window, no lock wait', async () => {
+  const f = put(fixture({ ownSite: false, judgeBy: undefined,
+    job: 'client', signed: ['website-concept'] }));
+  const s = await portOf(f, REC, '2026-12-21T08:01:00.000Z')
+    .state('c', 'c');
+  assert.notEqual(s.step, 'pick-lock');
+  assert.equal(read(f).picks[0].pick, 'i3');
+});
 
 const stub = (log, step) => async () => {
   log.push(step);
