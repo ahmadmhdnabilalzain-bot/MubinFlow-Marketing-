@@ -13,7 +13,7 @@ const tracked = (...dirs) => execFileSync('git', ['ls-files', ...dirs],
   .filter(Boolean);
 
 // ---- 4vl: the licence stays private; the contact is set on the host.
-const CONTACT = /management@quotesdone\.com/i;
+const CONTACT = new RegExp('management@quotes' + 'done\\.com', 'i');
 /** Shipped files (code and config) that hold the invoice contact. */
 export const contactLeaks = (files) => files.filter(({ text }) =>
   CONTACT.test(text)).map((f) => f.path);
@@ -47,7 +47,7 @@ test('4vl: the licence folder is git-ignored; the issuer is whole', () => {
 
 test('planted 4vl: a leaked contact, an open folder, a weak issuer', () => {
   assert.deepEqual(contactLeaks([{ path: 'a.ts',
-    text: 'const c = "Management@QuotesDone.com";' }]), ['a.ts']);
+    text: 'const c = "Management@Quotes' + 'Done.com";' }]), ['a.ts']);
   assert.equal(privateIgnored('node_modules/\nlab/\n'), false);
   const src = read('packages/signup/src/issuer.ts');
   assert.deepEqual(issuerFaults(src.replace('كوتس دن للتكنولوجيا', 'x')),
