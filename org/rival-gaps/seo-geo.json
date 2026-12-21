@@ -116,11 +116,11 @@
     "reading."
    ],
    "gap": [
-    "Fixes are applied through client-granted access and logged",
-    "(rv-seo-fixes). Brand-mention tracking needs live asks to the",
-    "answer engines, which stay held (4sm)."
+    "Fix applier is built (rv-seo-fixes, live proof",
+    "docs/verification/rv-seo-fixes.txt) but no order reach proof",
+    "exists; brand-mention tracking needs live asks (held 4sm)."
    ],
-   "unit": "rv-seo-fixes",
+   "unit": "owner:4sm",
    "status": "building"
   },
   {
@@ -438,10 +438,12 @@
     "the client store; both languages in the pack."
    ],
    "gap": [
-    "Arabic shows English until the store group has a gate record",
-    "(4me); Gulf reader not run."
+    "Search words have a gate record (seat tier, approved",
+    "21 Dec 2026, org/client-arabic/records/client_search.json).",
+    "No order-level proof shows the Arabic in a delivered set, and",
+    "the Gulf reader panel and native review are judged runs (4sm)."
    ],
-   "unit": "owner:4me",
+   "unit": "owner:4sm",
    "status": "building"
   },
   {
@@ -463,8 +465,13 @@
     "English and Arabic words for 62 audit rules and 12 AI findings in",
     "the client store; both languages in the pack."
    ],
-   "gap": "Same Arabic gate (4me).",
-   "unit": "owner:4me",
+   "gap": [
+    "Search words have a gate record (seat tier, approved",
+    "21 Dec 2026, org/client-arabic/records/client_search.json).",
+    "No order-level proof shows the Arabic in a delivered set, and",
+    "the Gulf reader panel and native review are judged runs (4sm)."
+   ],
+   "unit": "owner:4sm",
    "status": "building"
   },
   {
@@ -510,8 +517,13 @@
     "English and Arabic words for 62 audit rules and 12 AI findings in",
     "the client store; both languages in the pack."
    ],
-   "gap": "Arabic gate (4me) and the Gulf reader panel are not run.",
-   "unit": "owner:4me",
+   "gap": [
+    "Search words have a gate record (seat tier, approved",
+    "21 Dec 2026, org/client-arabic/records/client_search.json).",
+    "No order-level proof shows the Arabic in a delivered set, and",
+    "the Gulf reader panel and native review are judged runs (4sm)."
+   ],
+   "unit": "owner:4sm",
    "status": "building"
   },
   {
@@ -535,8 +547,13 @@
     "English and Arabic words for 62 audit rules and 12 AI findings in",
     "the client store; both languages in the pack."
    ],
-   "gap": "Arabic gate (4me); native-reader review not run.",
-   "unit": "owner:4me",
+   "gap": [
+    "Search words have a gate record (seat tier, approved",
+    "21 Dec 2026, org/client-arabic/records/client_search.json).",
+    "No order-level proof shows the Arabic in a delivered set, and",
+    "the Gulf reader panel and native review are judged runs (4sm)."
+   ],
+   "unit": "owner:4sm",
    "status": "building"
   },
   {

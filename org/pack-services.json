@@ -220,6 +220,9 @@
    "paid",
    "website"
   ],
+  "web-blocks": [
+   "website"
+  ],
   "web-developer": [
    "website"
   ],

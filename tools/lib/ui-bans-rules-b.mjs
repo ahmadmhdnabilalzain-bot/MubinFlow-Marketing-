@@ -133,6 +133,15 @@ const flatLightCard = ({ text }) => [
     (m) => /\bborder-gray-200\b/.test(m[1]) && /\bbg-(white|gray-50)\b/
       .test(m[1]))];
 
+// 4sf self-audit: an empty, hidden div filled with one flat colour is a
+// solid decorative shape. (Gradients, blur and content are not.)
+const HIDDEN = /aria-hidden\s*=\s*["']true["']|role=["']presentation["']/;
+const SOLID = /\bbg-(?!transparent|gradient|none|clip)[a-z]+(-\d{2,3})?\b/;
+const solidDecorDiv = ({ text }) => matches(text,
+  /<div\b([^>]*)>\s*<\/div>/gi, 'solid decorative div (4sf)', (m) =>
+    HIDDEN.test(m[1]) && SOLID.test(m[1])
+    && !/blur|backdrop|gradient|mask/.test(m[1]));
+
 const gradientText = ({ text }) => matches(text,
   /(?:-webkit-)?background-clip\s*:\s*text|\bbg-clip-text\b/g,
   'gradient text on a headline word');
@@ -239,6 +248,11 @@ export const RULES_B = [
   gate('blob-bg', '4se-C09', STYLE,
     'No blob, mesh or aurora filler.', blobBg,
     `<div ${CLS}aurora blur-3xl"></div>`, `<div ${CLS}hero"></div>`),
+  gate('decorative-div', '4sf-S1', STYLE,
+    'No solid decorative divs.', solidDecorDiv,
+    `<div aria-hidden="true" ${CLS}absolute bg-zinc-800 h-4"></div>`,
+    `<div aria-hidden="true" ${CLS}absolute backdrop-blur bg-zinc-900/40"`
+      + '></div>'),
   gate('gimmick-libs', '4se-C13', ['.html', '.tsx', '.js', '.ts'],
     'No particle fields or typewriter headlines.', gimmicks,
     '<script src="typed.js"></script>', '<script src="app.js"></script>'),
