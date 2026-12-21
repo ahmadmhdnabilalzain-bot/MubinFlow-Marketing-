@@ -1,0 +1,26 @@
+{
+ "unit": "W-WEB-FIX-SITE",
+ "branch": "claude/w-web-fix-site",
+ "sha": "a22ddf8fa",
+ "date": "2026-12-21",
+ "ledger": [
+  "4xn",
+  "4xp",
+  "4xq"
+ ],
+ "checks": [
+  {
+   "cmd": "node --test web-fix-site-form, web-rebuild, web-b-*, web-assemble*, site-qa*, ui-bans*",
+   "output": "org/acceptance/runs/batch-1215-tests.txt"
+  }
+ ],
+ "live": "web-rebuild-lab: six lab builds, 0 gate faults each (lead re-run)",
+ "visual": "n/a",
+ "review": "lead read",
+ "gaps": [
+  "font LCP on WebGL pages measured only on software GL",
+  "wrapLines splits quoted CSS strings",
+  "ledger-map entries for the new gate checks"
+ ],
+ "status": "done"
+}
