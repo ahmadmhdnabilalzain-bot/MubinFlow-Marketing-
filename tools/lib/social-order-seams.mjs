@@ -317,10 +317,12 @@ export function socialSeams({ agents, briefOf, base, platform, job,
           agents.repair(await briefOf(c, o), { ...old, caption: p.caption },
             reasons, catalogue))))));
       keep(c, o, p.id, w);
-      const film = isFilm(w) && !sameMotion(w, old)
-        ? await filmOf(c, o, p.id, w) : p.film;
-      const now = await redesign(c, o, p.id, w, old, p);
-      return { ...now, caption: w.caption, files: film
+      // a render the studio refuses goes back to the writer (madeFilm)
+      const made = isFilm(w) && !sameMotion(w, old)
+        ? await madeFilm(c, o, p.id, w) : { w, film: p.film };
+      const { film } = made;
+      const now = await redesign(c, o, p.id, made.w, old, p);
+      return { ...now, caption: made.w.caption, files: film
         ? filesOf(p.id, film) : now.files, ...(film ? { film } : {}) };
     },
     async revise(c, o, p, request) {
@@ -338,9 +340,9 @@ export function socialSeams({ agents, briefOf, base, platform, job,
           return { files: q.files, design: q.design };
         })()) };
       const remake = isFilm(w) && (again.bytes || !sameMotion(w, old));
-      const film = remake ? await filmOf(c, o, p.id, w, again.bytes)
-        : isFilm(w) ? p.film : undefined;
-      return { ...asPiece(p.id, w, again, film), day: p.day };
+      const made = remake ? await madeFilm(c, o, p.id, w, again.bytes)
+        : { w, film: isFilm(w) ? p.film : undefined };
+      return { ...asPiece(p.id, made.w, again, made.film), day: p.day };
     },
     async deliver(c, o, pieces) {
       const z = contentZip({ paid: afterPayment, pieces: pieces.map((p) => ({

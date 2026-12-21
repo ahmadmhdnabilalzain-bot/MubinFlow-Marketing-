@@ -24,7 +24,7 @@ const agents = { write: async () => [reel(SPOKEN)],
     return reel(next()); },
   seat: async () => (seats += 1) === 1 ? { ok: false,
     reasons: ['the film opens too slowly'] } : { ok: true },
-  revise: async (_b, p) => p };
+  revise: async () => reel(next()) };
 const ports = () => { const p = fakePorts(log.calls);
   return { ...p, shot: async (a) => { if (phase === 'rework' && !failed) {
     failed += 1; throw new Error('fal refused the shot'); }
@@ -37,6 +37,17 @@ const seams = socialSeams({ agents, base, platform: 'instagram',
   describe: async () => ({ text: 'WRITTEN DESCRIPTION' }),
   genPorts: async () => ports() });
 const set = await seams.makeSet('c1', 'o-seat', 1, '2026-12-21T08:00:00Z');
+const view = (f) => ({ error: f?.error, file: f?.file,
+  repairs: log.repairs.length, failed });
+const arm = () => { phase = 'rework'; failed = 0; log.repairs = []; };
+const out = {};
 const sen = await seams.senior('c1', 'o-seat', set.pieces[0]);
-console.log(JSON.stringify({ ok: sen.ok, error: sen.piece?.film?.error,
-  file: sen.piece?.film?.file, repairs: log.repairs, failed }));
+out.senior = { ok: sen.ok, ...view(sen.piece?.film), repairs:
+  log.repairs };
+arm();
+const rep = await seams.repair('c1', 'o-seat', sen.piece, ['slow open']);
+out.repair = view(rep.film);
+arm();
+const rev = await seams.revise('c1', 'o-seat', rep, 'make it warmer');
+out.revise = view(rev.film);
+console.log(JSON.stringify(out));
