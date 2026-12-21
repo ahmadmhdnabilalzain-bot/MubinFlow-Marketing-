@@ -8,6 +8,7 @@ FROM node:22-trixie-slim
 
 RUN apt-get update \
     && apt-get install -y --no-install-recommends python3 python3-venv \
+         curl ca-certificates ffmpeg \
     && rm -rf /var/lib/apt/lists/*
 
 # The reranker's pinned runtime in its own venv, and the model fetched
