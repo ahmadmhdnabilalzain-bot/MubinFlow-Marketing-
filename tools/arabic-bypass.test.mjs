@@ -121,9 +121,15 @@ test('4me: the queued list is the one the queue document names', () => {
   const doc = fs.readFileSync(path.join(ROOT,
     'docs/verification/arabic-gate-queue.md'), 'utf8');
   const queued = found.filter((f) => ruleOf(f)?.kind === 'queued');
-  assert.ok(queued.length > 0);
   for (const f of queued) {
     assert.ok(doc.includes(`\`${f}\``), `${f} is not in the queue document`);
+  }
+  if (queued.length === 0) {
+    const at = doc.indexOf('## C. Still written in code');
+    assert.ok(at >= 0, 'the queue document has no section C');
+    const rest = doc.slice(at).split('\n').slice(1).join('\n');
+    assert.ok(!/^###? |`[^`]+\/[^`]+`/m.test(rest),
+      'nothing is queued, so section C must list no group or file');
   }
 });
 
