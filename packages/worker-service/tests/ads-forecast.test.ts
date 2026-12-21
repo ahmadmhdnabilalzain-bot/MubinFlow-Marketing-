@@ -7,7 +7,11 @@ import {
   FORECAST_ROWS, forecastLines, forecastPlan, pauseCheck, refusals,
 } from "../src/ads-forecast";
 import type { AdsPlatformPlan } from "../src/ads-ports";
-import { C, FORM, ORDER, own, rig, START } from "./ads-kit";
+import { memoryRecords } from "../src/records";
+import { adsPreviewOver, standInCreatives } from "../src/ads-preview";
+import { queuedMessages } from "../src/client-messages";
+import { makePlan } from "../src/ads-core";
+import { at as hrs, C, FORM, ORDER, own, rig, START } from "./ads-kit";
 
 const pp = (platform: AdsPlatformPlan["platform"], dailyAed: number,
   days = 30): AdsPlatformPlan => ({ platform, adAccountId: "a", dailyAed,
@@ -149,16 +153,36 @@ describe("the order carries the forecast on the plan", () => {
     expect(m.clicks!.sources.length).toBeGreaterThan(0);
     expect(m.clicks!.high).toBeGreaterThan(m.clicks!.low);
   });
-  it("a TikTok share under its minimum is marked refused on the plan",
+  it("a TikTok share under its minimum is refused: the platform is held",
     async () => {
       const r = rig({ form: ticked("tiktok", 1500) });
       await r.pay(); r.st.linked = [own("tiktok")];
       await r.tick(START);
-      const s = (await r.records.get<{ held: object;
+      r.act({ kind: "approve-creative", creative: "cr-tiktok" });
+      await r.tick(hrs(1));
+      const s = (await r.records.get<{ held: Record<string, string[]>;
         plan: { forecast: ReturnType<typeof forecastPlan> } }>(
         "ads-order", `${C}/${ORDER}`))!;
       expect(s.plan.forecast.platforms[0]!.refused).toContain("minimum");
       expect(refusals(s.plan.forecast)).toHaveLength(1);
-      expect(s.held).toEqual({});
+      expect(s.held.tiktok![0]).toContain("minimum");
+      expect(r.log.filter((l) => l.startsWith("build"))).toEqual([]);
     });
+});
+
+describe("the client's plan mail carries the forecast", () => {
+  it("estimates only, and no source path", async () => {
+    const records = memoryRecords();
+    const e = { records, host: { ports: { notify: { put: async () =>
+      ({ ok: true }) }, store: { get: async () => ({ ok: false }) } } } };
+    const preview = adsPreviewOver(e as never, standInCreatives,
+      () => START);
+    const plan = makePlan(ORDER, { ...FORM, platforms: [{ platform:
+      "meta", adAccount: "a" }] }, [own("meta")], "2026-12-02", START);
+    await preview.show(C, ORDER, plan);
+    const m = (await queuedMessages(records, C))[0]!;
+    expect(m.en).toContain("Forecast (all figures are estimates");
+    expect(m.en).toContain("clicks");
+    expect(m.en).not.toMatch(/skills\/|sources\.md|S15/);
+  });
 });

@@ -12,3 +12,5 @@ export function originOfDomain(domain: unknown): string | null;
 export function addressOf(rel: string): string;
 export function handoverSite(i: { files: readonly SiteFile[];
   domain: string; hero?: string; now?: string }): Handover;
+export const HANDOVER_FILES: readonly string[];
+export function handoverMissing(names: readonly string[]): string[];

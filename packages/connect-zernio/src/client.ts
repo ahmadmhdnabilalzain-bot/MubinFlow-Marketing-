@@ -3,7 +3,8 @@
 import { accountsRequest, profileRequest, readAccounts } from "./accounts";
 import { analyticsRequest, readTotals } from "./insights";
 import {
-  campaignRequest, pauseRequest, readSpend, spendRequest,
+  campaignRequest, insightsRequest, pauseRequest, readInsights,
+  readSpend, spendRequest,
   type CampaignApproval, type CampaignPlan,
 } from "./campaign";
 import { setSlotsRequest, type QueueSlot } from "./calendar";
@@ -85,6 +86,12 @@ export function createZernio(o: { apiKey: string; http?: Http }) {
       const r = await http(spendRequest(o.apiKey, id));
       if (r.status !== 200) throw new Error(`spend failed: ${r.status}`);
       return readSpend(r.body);
+    },
+    async campaignInsights(id: string, day: string) {
+      const r = await http(insightsRequest(o.apiKey, id, day));
+      const x = r.status === 200 ? readInsights(r.body) : null;
+      if (!x) throw new Error(`insights failed: ${r.status}`);
+      return x;
     },
     /** One upload per asset: presign, then the bytes with no key sent. */
     async upload(f: MediaFile) {

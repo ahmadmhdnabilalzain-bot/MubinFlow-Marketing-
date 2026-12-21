@@ -85,7 +85,8 @@ async function check(m, cat, files, dir) {
   faults.push(...await fillFaults(d.id, m.inner, given, full, files));
   const media = faults.length ? { faults: [], extra: {} }
     : await webBFaults(d, placed.props, m.inner, { files, dir })
-      ?? mediaChecks(d, placed.props, { files, dir });
+      ?? mediaChecks(d, placed.props, { files, dir, model:
+        /\sdata-mf-model\s*=\s*"([^"]*)"/i.exec(m.open)?.[1] });
   faults.push(...media.faults);
   if (!plainOf(m.inner) && !/<img\b/i.test(m.inner)) {
     faults.push(`${m.id}: the mount holds no fallback content (the page `

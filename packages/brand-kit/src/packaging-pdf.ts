@@ -98,6 +98,7 @@ export async function packagingPreflight(id: Identity, fl: Flat,
   const art = fl.panels.flatMap((p) => {
     const w = p.box.x1 - p.box.x0, h = p.box.y1 - p.box.y0, m: string[] = [];
     const a = p.art;
+    if (!p.items.length) return m; // a plain ground carries no artwork
     if (a.x0 < p.box.x0 + 4 || a.x1 > p.box.x1 - 4 ||
       a.y0 < p.box.y0 + 4 || a.y1 > p.box.y1 - 4) {
       m.push(`${file}: ${p.name} artwork is inside 4 mm of its panel edge` +

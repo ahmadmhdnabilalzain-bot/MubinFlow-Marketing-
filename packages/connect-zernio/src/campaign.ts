@@ -75,6 +75,22 @@ export function readSpend(body: unknown): { spentAed: number;
   return { spentAed: n(b.spent), results: n(b.results) };
 }
 
+/** One day's clicks and impressions of a campaign (the daily run). */
+export const insightsRequest = (key: string, campaignId: string,
+  day: string): Req => ({ method: "GET", headers: auth(key), url:
+  `${ZERNIO_API}/ads/campaigns/${encodeURIComponent(campaignId)}/insights`
+  + `?${new URLSearchParams({ fromDate: day, toDate: day })}` });
+
+/** Whole, non-negative figures only; anything else is not read. */
+export function readInsights(body: unknown): { clicks: number;
+  impressions: number } | null {
+  const b = (body ?? {}) as Record<string, unknown>;
+  const ok = (v: unknown): v is number => typeof v === "number"
+    && Number.isInteger(v) && v >= 0;
+  return ok(b.clicks) && ok(b.impressions)
+    ? { clicks: b.clicks, impressions: b.impressions } : null;
+}
+
 /** What monitoring does with a reading: pause at the approved total,
  * warn at 80 per cent, else carry on. */
 export function monitorAction(spentAed: number, a: CampaignApproval):

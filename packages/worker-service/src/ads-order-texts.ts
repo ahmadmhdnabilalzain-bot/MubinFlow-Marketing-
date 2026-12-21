@@ -27,6 +27,14 @@ export const moneyAsk = (total: number, daily: number): Words =>
 
 export const launched = (total: number): Words => L("launched", { total });
 
+/** A platform whose share is under its own daily minimum: asked once. */
+export const belowMinimum = (platform: string, daily: number,
+  minimum: number): Words => {
+  const n = NAME[platform] ?? { en: platform, ar: platform };
+  return adsLine("ads-order.belowMinimum", { name: n.en, daily, minimum },
+    { name: n.ar, daily, minimum });
+};
+
 export const held = (): Words => L("held");
 
 /** A paid order with no form: asked once, so the hold is not silent. */
