@@ -12,6 +12,10 @@ let held = new Map<number, FrameRequestCallback>();
 let next = 2_000_000_000;
 let installed = false;
 const films = new Set<HTMLMediaElement>();
+// the time spent paused is taken off every frame time a block is told,
+// so a block's own frame budget does not read the pause as a slow frame
+let offset = 0;
+let since = 0;
 
 /** Puts the frame hold in place; safe to call twice. */
 export function installPause(): void {
@@ -20,7 +24,7 @@ export function installPause(): void {
   const raf = window.requestAnimationFrame.bind(window);
   const caf = window.cancelAnimationFrame.bind(window);
   window.requestAnimationFrame = (cb) => {
-    if (!paused) return raf(cb);
+    if (!paused) return raf((t) => cb(t - offset));
     held.set(next += 1, cb);
     return next;
   };
@@ -28,17 +32,22 @@ export function installPause(): void {
     if (!held.delete(id)) caf(id);
   };
   (window as any).__mfRaf = raf;
+  (window as any).__mfHeld = () => held.size;
 }
 
 function hold(on: boolean): void {
   paused = on;
   const raf = (window as any).__mfRaf as typeof requestAnimationFrame;
-  if (!on) {
+  if (on) since = performance.now();
+  else {
+    offset += performance.now() - since;
     const todo = held;
     held = new Map();
-    todo.forEach((cb) => raf(cb));
+    todo.forEach((cb) => raf((t) => cb(t - offset)));
   }
+  // the page's own CSS animations; a script's animations are its own
   for (const a of document.getAnimations()) {
+    if (!(a instanceof CSSAnimation)) continue;
     try { if (on) a.pause(); else a.play(); } catch { /* it ended */ }
   }
   for (const v of document.querySelectorAll("video")) {

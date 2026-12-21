@@ -81,8 +81,8 @@ export function motionFaults(m) {
       const loops = m.liveFrames > 2;
       if (loops && m.heldFrames > 2) out.push('motion: the page kept drawing '
         + `(${m.heldFrames} frames) after the pause control was pressed`);
-      if (loops && m.resumedFrames < 1) out.push('motion: the page did '
-        + 'not draw again after the pause control was pressed twice');
+      if (m.resumed === false) out.push('motion: the pause control did '
+        + 'not let the held frames go when pressed a second time');
     }
   }
   if (m.reduced) {

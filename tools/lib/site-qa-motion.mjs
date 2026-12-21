@@ -44,7 +44,11 @@ export async function motionRead(browser, base, file, width) {
       await btn.click();
       normal.heldFrames = await frames(n.page, 400);
       await btn.click();
-      normal.resumedFrames = await frames(n.page, 400);
+      // a block may stop itself for a slow frame (its own budget); what
+      // the control owes is to let every held frame go again
+      normal.resumed = await n.page.evaluate(() => !document
+        .documentElement.hasAttribute('data-mf-paused')
+        && window.__mfHeld?.() === 0);
     }
   } finally { await n.ctx.close(); }
   if (width < 1000) return { normal };

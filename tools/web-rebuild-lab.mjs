@@ -13,7 +13,7 @@ import { siteFileFaults } from './lib/site-qa-files.mjs';
 
 const ROOT = 'lab/cap/web-orders';
 const names = process.argv.slice(2).length ? process.argv.slice(2)
-  : Object.keys(SETS);
+  : fs.readdirSync(ROOT).filter((n) => SETS[n]).sort();
 let bad = 0;
 for (const n of names) {
   const dir = path.resolve(ROOT, n, 'order', 'build');

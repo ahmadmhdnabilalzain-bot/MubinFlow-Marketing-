@@ -27,8 +27,12 @@ const owned = (s) => s.replace(/&#39;/g, '\'');
 export function draftOf(built) {
   let h = built;
   for (const re of ADDED) h = h.replace(re, '');
+  // a mount's tag is one line again: the assembler's own breaks go
+  h = h.replace(/<[a-z][^>]*\sdata-mf-block\s*=[^>]*>/gi,
+    (t) => t.replace(/\s+/g, ' '));
   h = h.replace(AT, '');
   // props the build wrote itself (_files and the like) are not the seat's
+  h = h.trim();
   return h.replace(/data-mf-props='([^']*)'/g, (all, j) => {
     try {
       const o = JSON.parse(owned(j));

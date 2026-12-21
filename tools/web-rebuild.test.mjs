@@ -1,0 +1,44 @@
+// The no-model rebuild (W-WEB-FIX-SITE): a committed build is rebuilt
+// from its own page with the build's steps; a second run changes
+// nothing, and the folder passes the site QA gate and its file checks.
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import fs from 'node:fs';
+import os from 'node:os';
+import path from 'node:path';
+import { draftOf, rebuild } from './lib/web-rebuild.mjs';
+import { siteQaFaults } from './lib/site-qa.mjs';
+import { siteFileFaults } from './lib/site-qa-files.mjs';
+
+const SRC = 'lab/cap/web-orders/ui/order/build';
+let chromium = null;
+try { chromium = await (await import(
+  '../packages/site-look/src/chromium.ts')).findChromium(); } catch { }
+const skip = chromium && fs.existsSync(SRC) ? false : 'no Chromium here';
+
+test('the draft is the page less what the build added', () => {
+  const built = fs.readFileSync(path.join(SRC, 'index.html'), 'utf8');
+  const d = draftOf(built);
+  for (const re of [/Content-Security-Policy/, /mf-runtime\.js/,
+    /ld\+json/, /rel="canonical"/, /og:title/, /rel="manifest"/,
+    /mf-harden/, /data-mf-at/]) assert.doesNotMatch(d, re);
+  assert.match(d, /data-mf-block="site-utils"/);
+});
+
+test('a rebuild twice gives the same folder, and it passes the gate',
+  { skip, timeout: 280000 }, async () => {
+    const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'rebuild-'));
+    fs.cpSync(SRC, dir, { recursive: true });
+    const at = { origin: 'https://dunes-cycles.example', name: 'Dunes',
+      now: '2026-12-21' };
+    await rebuild(dir, at);
+    const first = fs.readFileSync(path.join(dir, 'index.html'), 'utf8');
+    const heads = fs.readFileSync(path.join(dir, '_headers'), 'utf8');
+    await rebuild(dir, at);
+    assert.equal(fs.readFileSync(path.join(dir, 'index.html'), 'utf8'),
+      first);
+    assert.equal(fs.readFileSync(path.join(dir, '_headers'), 'utf8'), heads);
+    assert.deepEqual(siteFileFaults(dir), []);
+    assert.deepEqual(await siteQaFaults(path.join(dir, 'index.html'),
+      { handlers: ['site-forms'] }), []);
+  });

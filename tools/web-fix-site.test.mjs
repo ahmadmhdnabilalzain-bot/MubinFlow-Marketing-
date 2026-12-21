@@ -194,7 +194,7 @@ test('pictures: the rules', () => {
 // ---- item 7: pause control, reduced motion ------------------------------
 test('motion: the rules', () => {
   const base = { reduced: false, canvases: 1, pause: { w: 80, h: 44 },
-    liveFrames: 20, heldFrames: 0, resumedFrames: 20 };
+    liveFrames: 20, heldFrames: 0, resumed: true };
   assert.deepEqual(motionFaults(base), []);
   assert.match(motionFaults({ ...base, pause: null }).join(),
     /no visible pause control/);
@@ -202,6 +202,8 @@ test('motion: the rules', () => {
     /least 44/);
   assert.match(motionFaults({ ...base, heldFrames: 30 }).join(),
     /kept drawing/);
+  assert.match(motionFaults({ ...base, resumed: false }).join(),
+    /let the held frames go/);
   assert.match(motionFaults({ reduced: true, frames: 30,
     pause: false }).join(), /reduced motion/);
   assert.deepEqual(motionFaults({ reduced: true, frames: 0,
