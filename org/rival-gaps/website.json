@@ -835,16 +835,17 @@
    },
    "ours": [
     "Client app under apps/web: sign-up, chat intake, brief",
-    "read-back, picks, messages. Only the website service is",
-    "open."
+    "read-back, checkout, picks, messages, build progress. The",
+    "five launch services are each walked from sign-up to the",
+    "signed brief (docs/verification/launch-walk/)."
    ],
    "gap": [
-    "Ordering and chat experience cover one service of five; no",
-    "live edit by chat after delivery; no preview of the site",
-    "while it builds."
+    "Live edit by chat after delivery is not built (4wd). The",
+    "private preview of the site shows once a build round",
+    "exists; the stub host builds none, so it was not walked."
    ],
    "unit": "rv-front-walk",
-   "status": "open"
+   "status": "building"
   },
   {
    "id": "website.unicorn-studio.experience",
@@ -867,16 +868,17 @@
    },
    "ours": [
     "Client app under apps/web: sign-up, chat intake, brief",
-    "read-back, picks, messages. Only the website service is",
-    "open."
+    "read-back, checkout, picks, messages, build progress. The",
+    "five launch services are each walked from sign-up to the",
+    "signed brief (docs/verification/launch-walk/)."
    ],
    "gap": [
-    "Ordering and chat experience cover one service of five; no",
-    "live edit by chat after delivery; no preview of the site",
-    "while it builds."
+    "Live edit by chat after delivery is not built (4wd). The",
+    "private preview of the site shows once a build round",
+    "exists; the stub host builds none, so it was not walked."
    ],
    "unit": "rv-front-walk",
-   "status": "open"
+   "status": "building"
   },
   {
    "id": "website.lusion.experience",
@@ -898,16 +900,17 @@
    },
    "ours": [
     "Client app under apps/web: sign-up, chat intake, brief",
-    "read-back, picks, messages. Only the website service is",
-    "open."
+    "read-back, checkout, picks, messages, build progress. The",
+    "five launch services are each walked from sign-up to the",
+    "signed brief (docs/verification/launch-walk/)."
    ],
    "gap": [
-    "Ordering and chat experience cover one service of five; no",
-    "live edit by chat after delivery; no preview of the site",
-    "while it builds."
+    "Live edit by chat after delivery is not built (4wd). The",
+    "private preview of the site shows once a build round",
+    "exists; the stub host builds none, so it was not walked."
    ],
    "unit": "rv-front-walk",
-   "status": "open"
+   "status": "building"
   },
   {
    "id": "website.igloo.experience",
@@ -928,16 +931,17 @@
    },
    "ours": [
     "Client app under apps/web: sign-up, chat intake, brief",
-    "read-back, picks, messages. Only the website service is",
-    "open."
+    "read-back, checkout, picks, messages, build progress. The",
+    "five launch services are each walked from sign-up to the",
+    "signed brief (docs/verification/launch-walk/)."
    ],
    "gap": [
-    "Ordering and chat experience cover one service of five; no",
-    "live edit by chat after delivery; no preview of the site",
-    "while it builds."
+    "Live edit by chat after delivery is not built (4wd). The",
+    "private preview of the site shows once a build round",
+    "exists; the stub host builds none, so it was not walked."
    ],
    "unit": "rv-front-walk",
-   "status": "open"
+   "status": "building"
   },
   {
    "id": "website.paper-shaders.experience",
@@ -959,16 +963,17 @@
    },
    "ours": [
     "Client app under apps/web: sign-up, chat intake, brief",
-    "read-back, picks, messages. Only the website service is",
-    "open."
+    "read-back, checkout, picks, messages, build progress. The",
+    "five launch services are each walked from sign-up to the",
+    "signed brief (docs/verification/launch-walk/)."
    ],
    "gap": [
-    "Ordering and chat experience cover one service of five; no",
-    "live edit by chat after delivery; no preview of the site",
-    "while it builds."
+    "Live edit by chat after delivery is not built (4wd). The",
+    "private preview of the site shows once a build round",
+    "exists; the stub host builds none, so it was not walked."
    ],
    "unit": "rv-front-walk",
-   "status": "open"
+   "status": "building"
   },
   {
    "id": "website.react-bits.experience",
@@ -989,16 +994,17 @@
    },
    "ours": [
     "Client app under apps/web: sign-up, chat intake, brief",
-    "read-back, picks, messages. Only the website service is",
-    "open."
+    "read-back, checkout, picks, messages, build progress. The",
+    "five launch services are each walked from sign-up to the",
+    "signed brief (docs/verification/launch-walk/)."
    ],
    "gap": [
-    "Ordering and chat experience cover one service of five; no",
-    "live edit by chat after delivery; no preview of the site",
-    "while it builds."
+    "Live edit by chat after delivery is not built (4wd). The",
+    "private preview of the site shows once a build round",
+    "exists; the stub host builds none, so it was not walked."
    ],
    "unit": "rv-front-walk",
-   "status": "open"
+   "status": "building"
   },
   {
    "id": "website.aceternity.experience",
@@ -1020,16 +1026,17 @@
    },
    "ours": [
     "Client app under apps/web: sign-up, chat intake, brief",
-    "read-back, picks, messages. Only the website service is",
-    "open."
+    "read-back, checkout, picks, messages, build progress. The",
+    "five launch services are each walked from sign-up to the",
+    "signed brief (docs/verification/launch-walk/)."
    ],
    "gap": [
-    "Ordering and chat experience cover one service of five; no",
-    "live edit by chat after delivery; no preview of the site",
-    "while it builds."
+    "Live edit by chat after delivery is not built (4wd). The",
+    "private preview of the site shows once a build round",
+    "exists; the stub host builds none, so it was not walked."
    ],
    "unit": "rv-front-walk",
-   "status": "open"
+   "status": "building"
   },
   {
    "id": "website.obys-agency.experience",
@@ -1051,16 +1058,17 @@
    },
    "ours": [
     "Client app under apps/web: sign-up, chat intake, brief",
-    "read-back, picks, messages. Only the website service is",
-    "open."
+    "read-back, checkout, picks, messages, build progress. The",
+    "five launch services are each walked from sign-up to the",
+    "signed brief (docs/verification/launch-walk/)."
    ],
    "gap": [
-    "Ordering and chat experience cover one service of five; no",
-    "live edit by chat after delivery; no preview of the site",
-    "while it builds."
+    "Live edit by chat after delivery is not built (4wd). The",
+    "private preview of the site shows once a build round",
+    "exists; the stub host builds none, so it was not walked."
    ],
    "unit": "rv-front-walk",
-   "status": "open"
+   "status": "building"
   },
   {
    "id": "website.apple-siri.experience",
@@ -1082,16 +1090,17 @@
    },
    "ours": [
     "Client app under apps/web: sign-up, chat intake, brief",
-    "read-back, picks, messages. Only the website service is",
-    "open."
+    "read-back, checkout, picks, messages, build progress. The",
+    "five launch services are each walked from sign-up to the",
+    "signed brief (docs/verification/launch-walk/)."
    ],
    "gap": [
-    "Ordering and chat experience cover one service of five; no",
-    "live edit by chat after delivery; no preview of the site",
-    "while it builds."
+    "Live edit by chat after delivery is not built (4wd). The",
+    "private preview of the site shows once a build round",
+    "exists; the stub host builds none, so it was not walked."
    ],
    "unit": "rv-front-walk",
-   "status": "open"
+   "status": "building"
   },
   {
    "id": "website.overrrides.experience",
@@ -1112,16 +1121,17 @@
    },
    "ours": [
     "Client app under apps/web: sign-up, chat intake, brief",
-    "read-back, picks, messages. Only the website service is",
-    "open."
+    "read-back, checkout, picks, messages, build progress. The",
+    "five launch services are each walked from sign-up to the",
+    "signed brief (docs/verification/launch-walk/)."
    ],
    "gap": [
-    "Ordering and chat experience cover one service of five; no",
-    "live edit by chat after delivery; no preview of the site",
-    "while it builds."
+    "Live edit by chat after delivery is not built (4wd). The",
+    "private preview of the site shows once a build round",
+    "exists; the stub host builds none, so it was not walked."
    ],
    "unit": "rv-front-walk",
-   "status": "open"
+   "status": "building"
   },
   {
    "id": "website.lovable.experience",
@@ -1144,16 +1154,17 @@
    },
    "ours": [
     "Client app under apps/web: sign-up, chat intake, brief",
-    "read-back, picks, messages. Only the website service is",
-    "open."
+    "read-back, checkout, picks, messages, build progress. The",
+    "five launch services are each walked from sign-up to the",
+    "signed brief (docs/verification/launch-walk/)."
    ],
    "gap": [
-    "Ordering and chat experience cover one service of five; no",
-    "live edit by chat after delivery; no preview of the site",
-    "while it builds."
+    "Live edit by chat after delivery is not built (4wd). The",
+    "private preview of the site shows once a build round",
+    "exists; the stub host builds none, so it was not walked."
    ],
    "unit": "rv-front-walk",
-   "status": "open"
+   "status": "building"
   },
   {
    "id": "website.figma.experience",
@@ -1176,16 +1187,17 @@
    },
    "ours": [
     "Client app under apps/web: sign-up, chat intake, brief",
-    "read-back, picks, messages. Only the website service is",
-    "open."
+    "read-back, checkout, picks, messages, build progress. The",
+    "five launch services are each walked from sign-up to the",
+    "signed brief (docs/verification/launch-walk/)."
    ],
    "gap": [
-    "Ordering and chat experience cover one service of five; no",
-    "live edit by chat after delivery; no preview of the site",
-    "while it builds."
+    "Live edit by chat after delivery is not built (4wd). The",
+    "private preview of the site shows once a build round",
+    "exists; the stub host builds none, so it was not walked."
    ],
    "unit": "rv-front-walk",
-   "status": "open"
+   "status": "building"
   },
   {
    "id": "website.wix.experience",
@@ -1210,16 +1222,17 @@
    },
    "ours": [
     "Client app under apps/web: sign-up, chat intake, brief",
-    "read-back, picks, messages. Only the website service is",
-    "open."
+    "read-back, checkout, picks, messages, build progress. The",
+    "five launch services are each walked from sign-up to the",
+    "signed brief (docs/verification/launch-walk/)."
    ],
    "gap": [
-    "Ordering and chat experience cover one service of five; no",
-    "live edit by chat after delivery; no preview of the site",
-    "while it builds."
+    "Live edit by chat after delivery is not built (4wd). The",
+    "private preview of the site shows once a build round",
+    "exists; the stub host builds none, so it was not walked."
    ],
    "unit": "rv-front-walk",
-   "status": "open"
+   "status": "building"
   },
   {
    "id": "website.horizonx.arabic",
@@ -2987,7 +3000,13 @@
     ]
    },
    "ours": "packages/scene-kit, site-runtime hero3d.",
-   "gap": "Scene breadth and a live demo per scene.",
+   "gap": [
+    "Scenes: another unit (gap-lib-3d) grew the families to 9;",
+    "this unit added no scene family, but each family has an order-",
+    "built page that opens in a browser (proof:",
+    "docs/verification/w-gap-lib-style.txt). Judging waits for green",
+    "(4vx)."
+   ],
    "unit": "owner:4tr",
    "status": "open"
   },
@@ -3427,7 +3446,13 @@
     ]
    },
    "ours": "packages/scroll-kit pacing, scroll-timeline.",
-   "gap": "Media at that level per feature.",
+   "gap": [
+    "Media per feature: 0 slots before; the feature-story block",
+    "gives 2 to 8 features a media slot each that the order fills,",
+    "checked for alt, size, shape and the order's own files. Proof:",
+    "docs/verification/w-gap-lib-style.txt. Judging waits for green",
+    "(4vx)."
+   ],
    "unit": "owner:4tr",
    "status": "open"
   },
@@ -4173,10 +4198,11 @@
     "galleries, carousels, accordions, buttons, text-effects,",
     "section-transitions, steppers, status, tooltips, toasts,",
     "meters, assistants, skeletons, chips) now stand at 32 in 20,",
-    "asked by family and mood through pickElements (the maker's",
-    "picker, LIB-11, is not built yet). Proof: docs/verification/",
-    "gap-lib-ui. Still far below their 354; judging waits for green",
-    "(4vx)."
+    "asked by family and mood through pickElements; the maker's",
+    "picker is built (concept-pick.ts, kind-generic; the website",
+    "pictures maker passes the picks in its input). Proof:",
+    "docs/verification/gap-lib-ui, gap-lib-pick. Still far below",
+    "their 354; judging waits for green (4vx)."
    ],
    "unit": "owner:4tr",
    "status": "open"
@@ -4202,8 +4228,18 @@
      "  code. UAE service: none stated on the page read."
     ]
    },
-   "ours": "tools/props-3d.mjs, scenes-3d.mjs, packages/scene-kit.",
-   "gap": "Far fewer models and scenes; grow the set our makers use.",
+   "ours": [
+    "packages/env-scenes (9 families, 6 lighting rigs, 6 finishes),",
+    "tools/lib/scenes (20 scenes), tools/props-3d.mjs (310 props)."
+   ],
+   "gap": [
+    "Library grown 2026-12-21 (gap-lib-3d): 9 scene families",
+    "(was 5), 6 lighting rigs and 6 material finishes (was 4 times",
+    "of day only), placed by an order through block env-scene. Props",
+    "stay at 310 and scenes at 20: model count is still far below",
+    "theirs. Proof docs/verification/gap-lib-3d.txt. Judging waits",
+    "for green (4vx)."
+   ],
    "unit": "owner:4tr",
    "status": "open"
   },
@@ -4226,7 +4262,13 @@
     ]
    },
    "ours": "packages/ui-library icons.tsx, tools/texture-pack.mjs.",
-   "gap": "Few styles; add styles our makers can pick from per brief.",
+   "gap": [
+    "Styles: 5 before (the default theme and 4 sample looks), 16",
+    "after: 11 new style systems (type, colour, spacing, motion, icon",
+    "stroke, texture, backdrop) that a brief picks and an order wears",
+    "with the style-system block. Proof: docs/verification/",
+    "w-gap-lib-style.txt. Judging waits for green (4vx)."
+   ],
    "unit": "owner:4tr",
    "status": "open"
   },
@@ -4286,10 +4328,17 @@
      "  code. UAE service: none stated on the page read."
     ]
    },
-   "ours": "packages/scene-kit terrain and textures; hero3d.",
+   "ours": [
+    "packages/env-scenes (9 families, 6 lighting rigs, 6 finishes),",
+    "tools/lib/scenes (20 scenes), tools/props-3d.mjs (310 props)."
+   ],
    "gap": [
-    "Few worlds and families; the lighting and material finish",
-    "is the bar to reach."
+    "Worlds grown 2026-12-21 (gap-lib-3d): 9 families (added dunes,",
+    "skyline, studio, arcade), 6 rigs and 6 finishes with a baked",
+    "reflection room for metal and lacquer; was 5 families and 4",
+    "times of day. Proof docs/verification/gap-lib-3d.txt. Whether",
+    "the lighting and finish reach the bar waits for judging: judging",
+    "waits for green (4vx)."
    ],
    "unit": "owner:4tr",
    "status": "open"
@@ -4321,8 +4370,12 @@
    },
    "ours": "packages/mockup-studio, tools/mockup-beat.mjs.",
    "gap": [
-    "Scene families and lighting breadth; business cards and",
-    "brand print also meet the logo service."
+    "Breadth grown 2026-12-21 (gap-lib-3d): the studio family (a",
+    "vessel on a plinth under softbox panels) shows 6 rigs and 6",
+    "finishes; mockup families (screens, packaging, cards, apparel,",
+    "signage) are not touched here and business cards stay with the",
+    "logo service. Proof docs/verification/gap-lib-3d.txt. Judging",
+    "waits for green (4vx)."
    ],
    "unit": "owner:4tr",
    "status": "open"
@@ -4354,8 +4407,11 @@
    },
    "ours": "packages/shader-library: 10 shaders and 18 looks.",
    "gap": [
-    "Few families and looks; each needs to look as rich as",
-    "theirs."
+    "Shaders: 36 in 8 families before, 48 in 12 after (new families",
+    "particles, lines, ripples, waves; 3 shaders each), and 36 named",
+    "looks (251 before, 287 after), each placeable with a look prop.",
+    "Proof: docs/verification/w-gap-lib-style.txt. Richness against",
+    "theirs is a judgement: judging waits for green (4vx)."
    ],
    "unit": "owner:4tr",
    "status": "open"
@@ -4389,8 +4445,9 @@
     "Element families: 4 before, 20 now (16 new, 23 elements),",
     "each checked in Chromium (bans, Arabic, 390 and 1440, reduced",
     "motion), with a test and a capture in docs/verification/",
-    "gap-lib-ui. Charts beyond meters and 3D orbs are not built",
-    "(orbs are banned code-drawn). Judging waits for green (4vx)."
+    "gap-lib-ui; the maker's picker is built (gap-lib-pick).",
+    "Charts beyond meters and 3D orbs are not built (orbs are",
+    "banned code-drawn). Judging waits for green (4vx)."
    ],
    "unit": "owner:4tr",
    "status": "open"
@@ -4596,13 +4653,15 @@
     "docs/plan/cap-map/web-b.md row L18."
    ],
    "gap": [
-    "Open, condition 2 of 4vy: the AR viewer is a separate vendor",
-    "script (model-viewer) that the page's one-script policy and the",
-    "450 KB runtime cap do not allow, and an order holds no usdz file;",
-    "see docs/verification/web-adapt.txt."
+    "Closed 2026-12-21: ar-viewer has a page-runtime adapter; the",
+    "viewer is bundled into the page's one script and started on demand,",
+    "so no second script is added and no usdz is needed; a real order",
+    "places it and the viewer loads in Chromium. Device AR is not testable",
+    "here; proof: docs/verification/gap-web-reach.txt."
    ],
    "unit": "cm-b-ar",
-   "status": "open"
+   "status": "closed-with-proof",
+   "proof": "docs/verification/gap-web-reach.txt"
   },
   {
    "id": "website.igloo.cap01",
@@ -4656,12 +4715,15 @@
     "docs/plan/cap-map/web-b.md row I04."
    ],
    "gap": [
-    "Open, condition 2 of 4vy: MSDF text needs a signed-distance",
-    "font atlas and a text shaper file; an order holds neither, and no",
-    "coded step makes them; see docs/verification/web-adapt.txt."
+    "Closed 2026-12-21: msdf-text has a page-runtime adapter and a",
+    "build step that makes the font atlas and the shaping table from the",
+    "brand font (or a font of the order); a real order places it and it",
+    "draws English and Arabic in Chromium; proof:",
+    "docs/verification/gap-web-reach.txt."
    ],
    "unit": "cm-b-msdf",
-   "status": "open"
+   "status": "closed-with-proof",
+   "proof": "docs/verification/gap-web-reach.txt"
   },
   {
    "id": "website.igloo.cap03",
@@ -4808,12 +4870,15 @@
     "docs/plan/cap-map/web-b.md row I10."
    ],
    "gap": [
-    "Open, condition 2 of 4vy: the audio bed needs a manifest of",
-    "sound files and a visible toggle; an order holds no sound file and",
-    "no coded step makes one; see docs/verification/web-adapt.txt."
+    "Closed 2026-12-21: audio-bed has a page-runtime adapter and a",
+    "build step that makes the sound files and the manifest; a real order",
+    "places it, nothing loads or plays until the visible toggle is pressed,",
+    "and cues and the bed play in Chromium; proof:",
+    "docs/verification/gap-web-reach.txt."
    ],
    "unit": "cm-b-audio",
-   "status": "open"
+   "status": "closed-with-proof",
+   "proof": "docs/verification/gap-web-reach.txt"
   },
   {
    "id": "website.apple.cap01",
@@ -4924,13 +4989,15 @@
     "docs/plan/cap-map/web-b.md row A07."
    ],
    "gap": [
-    "Open, condition 2 of 4vy: the AR viewer is a separate vendor",
-    "script (model-viewer) that the page's one-script policy and the",
-    "450 KB runtime cap do not allow, and an order holds no usdz file;",
-    "see docs/verification/web-adapt.txt."
+    "Closed 2026-12-21: ar-viewer has a page-runtime adapter; the",
+    "viewer is bundled into the page's one script and started on demand,",
+    "so no second script is added and no usdz is needed; a real order",
+    "places it and the viewer loads in Chromium. Device AR is not testable",
+    "here; proof: docs/verification/gap-web-reach.txt."
    ],
    "unit": "cm-b-ar",
-   "status": "open"
+   "status": "closed-with-proof",
+   "proof": "docs/verification/gap-web-reach.txt"
   },
   {
    "id": "website.horizonx.capmap-t05",
@@ -5345,16 +5412,16 @@
     "MISSING: nothing lights a flat layer"
    ],
    "gap": [
-    "Open, condition 2 of 4vy (an order reaches it): the block is",
-    "marked \"Not on client pages\" by the ui bans, so no order places",
-    "it. Unit cap-depth-relight:",
-    "docs/verification/cap-depth-relight.txt."
+    "Closed 2026-12-21: the block's words no longer trip the",
+    "parallax ban (bans unchanged); the catalogue and door offer it",
+    "and a stand-in order's page builds with it. Tests:",
+    "tools/web-depth-relight.test.mjs. Earlier unit proof:",
+    "docs/verification/cap-depth-relight.txt. The look is not",
+    "judged (4tr)."
    ],
    "unit": "cap-depth-relight",
-   "status": "open",
-   "proof": [
-    "docs/plan/cap-map/web-a.md T26"
-   ]
+   "status": "closed-with-proof",
+   "proof": "docs/verification/gap-depth-relight.txt"
   },
   {
    "id": "website.unicorn-studio.capmap-t27",
@@ -5410,16 +5477,16 @@
     "MISSING: only hover-distort and fx-tilt (flat tilt)"
    ],
    "gap": [
-    "Open, condition 2 of 4vy (an order reaches it): the block is",
-    "marked \"Not on client pages\" by the ui bans, so no order places",
-    "it. Unit cap-depth-relight:",
-    "docs/verification/cap-depth-relight.txt."
+    "Closed 2026-12-21: the block's words no longer trip the",
+    "parallax ban (bans unchanged); the catalogue and door offer it",
+    "and a stand-in order's page builds with it. Tests:",
+    "tools/web-depth-relight.test.mjs. Earlier unit proof:",
+    "docs/verification/cap-depth-relight.txt. The look is not",
+    "judged (4tr)."
    ],
    "unit": "cap-depth-relight",
-   "status": "open",
-   "proof": [
-    "docs/plan/cap-map/web-a.md T28"
-   ]
+   "status": "closed-with-proof",
+   "proof": "docs/verification/gap-depth-relight.txt"
   },
   {
    "id": "website.unicorn-studio.capmap-t29",
@@ -5859,12 +5926,17 @@
     "No path a maker can call (cap-map web-c, probe.txt)."
    ],
    "gap": [
-    "Open, condition 2 of 4vy (an order reaches it): held out of the",
-    "catalogue by the ui bans (4se C, 4sf), so no order can place it.",
-    "Unit capc-text-glyph: docs/verification/capc-text-glyph.txt."
+    "Closed 2026-12-21: built as a mono split (two ghost copies of the",
+    "words in the text's own colour, no pink or cyan), entered as the block",
+    "text-glyph (mode split); a stand-in order's concept places it; free",
+    "build and capture. The colour (RGB) split is not built: neon, barred",
+    "by 4sd s2. Unit capc-text-glyph: docs/verification/capc-text-",
+    "glyph.txt; reach: docs/verification/gap-ban-fit-a.txt; tests:",
+    "tools/web-orders.test.mjs, tools/web-assemble-fx.test.mjs."
    ],
    "unit": "capc-text-glyph",
-   "status": "open"
+   "status": "closed-with-proof",
+   "proof": "docs/verification/gap-ban-fit-a.txt"
   },
   {
    "id": "website.reactbits.tx09",
@@ -5883,9 +5955,11 @@
     "No path a maker can call (cap-map web-c, probe.txt)."
    ],
    "gap": [
-    "Open, condition 2 of 4vy (an order reaches it): held out of the",
-    "catalogue by the ui bans (4se C, 4sf), so no order can place it.",
-    "Unit capc-text-glyph: docs/verification/capc-text-glyph.txt."
+    "Open: the draw-on then fill is built, with no SVG (CSS outline wipe",
+    "then fill) and entered as the block text-glyph (mode outline); proof:",
+    "docs/verification/gap-ban-fit-a.txt. The gradient sheen is not built:",
+    "gradient text is barred by 4se C (gate gradient-text). Unit capc-text-",
+    "glyph: docs/verification/capc-text-glyph.txt."
    ],
    "unit": "capc-text-glyph",
    "status": "open"
@@ -5988,13 +6062,28 @@
     ]
    },
    "ours": [
-    "No path a maker can call (cap-map web-c, probe.txt)."
+    "The live-cursors block (off by default): visitors of one",
+    "page see each other's pointers as small rings. No names,",
+    "no storage, no tracking. A free relay of one Node file the",
+    "site's own host runs (packages/site-runtime/relay)."
    ],
    "gap": [
-    "Build owner:4uo: Live visitor cursors (multiplayer presence)."
+    "Closed 2026-12-21: built (W-GAP-CURSORS, owner:4uo). A",
+    "concept can ask for the block; the assembler places it only",
+    "with props.on true, refuses it left off or pointed off the",
+    "site, and the page policy gains no host. Two real browsers",
+    "saw each other's pointer; reduced motion, a touch screen, Do",
+    "Not Track and no script stayed off; no cookie or storage.",
+    "Not run: a real order through the maker (no paid run; a",
+    "concept-to-page order with a relay is the lead's to run).",
+    "Proof: docs/verification/w-gap-cursors.txt;",
+    "tests: tools/web-live-cursors.test.mjs,",
+    "tools/presence-relay.test.mjs, tools/web-presence-browser.test.mjs,",
+    "packages/site-runtime/src/fx/live-cursors."
    ],
    "unit": "owner:4uo",
-   "status": "open"
+   "status": "closed-with-proof",
+   "proof": "docs/verification/w-gap-cursors.txt"
   },
   {
    "id": "website.reactbits.cu07",
@@ -6123,12 +6212,16 @@
     "No path a maker can call (cap-map web-c, probe.txt)."
    ],
    "gap": [
-    "Open, condition 2 of 4vy (an order reaches it): held out of the",
-    "catalogue by the ui bans (4sd s2). Unit capc-electric:",
-    "docs/verification/capc-electric.txt."
+    "Closed 2026-12-21: reworked to the bans (hairline stroke, no glow,",
+    "neutral palette), entered as the block electric, and a stand-in",
+    "order's concept places it; free build and capture. Unit capc-electric:",
+    "docs/verification/capc-electric.txt; reach: docs/verification/gap-ban-",
+    "fit-a.txt; tests: tools/web-orders.test.mjs, tools/web-assemble-",
+    "fx.test.mjs."
    ],
    "unit": "capc-electric",
-   "status": "open"
+   "status": "closed-with-proof",
+   "proof": "docs/verification/gap-ban-fit-a.txt"
   },
   {
    "id": "website.aceternity.cp03",

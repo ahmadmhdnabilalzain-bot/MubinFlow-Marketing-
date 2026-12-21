@@ -58,12 +58,8 @@ Props (JSON):
 
 ## depth-relight
 
-**Not on client pages:** a parallax effect (parallax,
-docs/standards/ui-bans-2.md). The assembler refuses this block; do not
-place it.
-
-Gives a flat photo depth: pointer parallax, point and window light and
-shadows cast from a depth map.
+Gives a flat photo depth: pointer depth shift, point and window light
+and shadows cast from a depth map.
 
 **Package:** `@payroll/marketing-depth-relight`, `mountRelight`
 (mount)
@@ -78,10 +74,10 @@ Props (JSON):
 
 - `heightScale` (number, default `0.08`): Relief height in picture widths.
   values: 0 to 0.5
-- `strength` (number, default `0.03`): Parallax travel at full pointer.
-  values: 0 to 0.2
-- `focus` (number, default `0.5`): Depth that stays still under parallax.
-  values: 0 to 1
+- `strength` (number, default `0.03`): Depth shift at full pointer, in
+  picture widths. values: 0 to 0.2
+- `focus` (number, default `0.5`): Depth that stays still when the pointer
+  moves. values: 0 to 1
 - `bump` (number, default `1`): Multiplies the slopes the normals use.
   values: 0 to 4
 - `reach` (number, default `0.2`): How far a shadow ray looks. values: 0

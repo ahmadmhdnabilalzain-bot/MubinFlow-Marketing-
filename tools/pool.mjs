@@ -11,7 +11,8 @@
 //     [--dry-run]                           new knowledge, cleanly (4uv)
 //   node tools/pool.mjs ingest-generated    record what the generators
 //     [--dry-run]                           wrote (npm run gen calls it)
-//   node tools/pool.mjs report [--out file]  a page per service (4vo)
+//   node tools/pool.mjs report [--out file]  every service, one page
+//   node tools/pool.mjs report <service>|--all   docs/pool-report/ (4vo)
 //   node tools/pool.mjs baseline            write the baseline once
 //   node tools/pool.mjs ingest-check        files changed outside ingest
 import { search, read, open, mapAt } from "./lib/knowledge-pool.mjs";
@@ -60,6 +61,10 @@ async function run() {
     for (const l of m.linesOf(results)) console.log(l);
     console.log(`items: ${m.OUT_DIR}/check-N.txt`);
     process.exitCode = results.some((r) => r.count && !r.info) ? 1 : 0;
+  } else if (cmd === "report" && rest[0] && rest[0] !== "--out") {
+    const m = await import("./lib/pool-page.mjs");
+    for (const f of m.writePages(rest[0] === "--all" ? undefined
+      : [rest[0]])) console.log(`wrote ${f}`);
   } else if (cmd === "report") {
     const m = await import("./lib/pool-report.mjs");
     const page = m.renderReport(m.allReports());

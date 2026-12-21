@@ -6,6 +6,7 @@
 import fs from 'node:fs';
 import path from 'node:path';
 import { pathToFileURL } from 'node:url';
+import { reachBFaults } from './web-reach-b.mjs';
 
 const root = path.resolve(import.meta.dirname, '..', '..');
 const FILE = /\.(glb|gltf|mp4|webm|png|jpe?g|webp|avif)$/i;
@@ -49,6 +50,8 @@ export function manifestOf(files, dir) {
 
 /** { faults, extra } for these two blocks; null for any other. */
 export async function webBFaults(d, props, inner, ctx) {
+  const built = await reachBFaults(d, props, inner, ctx);
+  if (built) return built;
   if (d.id === 'keys-scroll') {
     return { faults: await keysFaults(d, props, inner), extra: {} };
   }

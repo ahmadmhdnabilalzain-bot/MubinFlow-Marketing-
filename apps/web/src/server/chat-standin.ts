@@ -1,0 +1,54 @@
+// The recorded stand-in for the intake chat's people, for browser
+// walks only (LEDGER 4kg, 4oj): a scripted agent and reviewer, named
+// by MARKETING_CHAT_STANDIN=1 and honoured only while the development
+// sign-in is on, which a production start refuses (config.ts). No
+// model is called and nothing is paid; a real order never reaches it.
+import {
+  MARKETING_INTAKE_FIELDS, type MarketingIntakeService,
+} from "@payroll/contract";
+import type {
+  MarketingIntakeAgent, MarketingIntakeReviewer,
+} from "@payroll/marketing/marketing";
+
+type Env = Record<string, string | undefined>;
+
+const floorOf = (service: MarketingIntakeService) => {
+  const f = MARKETING_INTAKE_FIELDS[service];
+  return [...f.required, ...f.optional].map((field) => ({ field,
+    value: field === "site" ? "none" : `answer for ${field}` }));
+};
+
+/** The agent asks once, then reads the brief back with its list. */
+function agent(): MarketingIntakeAgent {
+  return async (i) => {
+    const service = i.state.service;
+    const spoke = i.state.turns.some((t) => t.from === "client");
+    if (!spoke) return { say: "Tell me about your business." };
+    return { say: `Send this? We deliver: Your ${service}, as agreed.`,
+      ready: true, floor: floorOf(service),
+      sector: { words: "A home bakery", id: "food-drink" },
+      brief: [{ heading: "Business", text: "A home bakery in Dubai." }],
+      brandSource: { kind: "none" },
+      ...(service === "organic-social" ? { benchmarks: [{
+        handle: "@walkcafe", platform: "instagram", like: "calm" }],
+      social: { material: ["shop photos"], music: "calm",
+        voiceover: "none", nothingElse: true } }
+        : { benchmarks: [{ url: "https://example.com/",
+          like: "calm" }] }),
+      assets: { copy: true, photos: false, logo: false },
+      deliverables: [`Your ${service}, as agreed`] } as never;
+  };
+}
+
+const reviewer: MarketingIntakeReviewer = async () =>
+  ({ enough: true, gaps: [] });
+
+/** The stand-in people, or null when the walk is not asked for. */
+export function chatStandIn(env: Env = process.env):
+  { agent: MarketingIntakeAgent; reviewer: MarketingIntakeReviewer }
+  | null {
+  if (env["MARKETING_CHAT_STANDIN"] !== "1"
+    || env["MARKETING_DEV_SIGNIN"] !== "1"
+    || env["NODE_ENV"] === "production") return null;
+  return { agent: agent(), reviewer };
+}

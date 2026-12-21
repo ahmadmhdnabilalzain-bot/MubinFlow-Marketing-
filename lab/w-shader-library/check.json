@@ -1,293 +1,437 @@
 {
- "stamp": "2026-12-17T21:57:26.664Z",
+ "stamp": "2026-12-21T05:52:31.824Z",
  "rows": [
   {
    "id": "dawn-sky",
    "mode": "shader",
    "reason": null,
-   "frames": 129,
-   "std": 75.31249285046664,
-   "colours": 149,
-   "moved": 2.768647119341564
+   "frames": 132,
+   "std": 75.30964370940694,
+   "colours": 148,
+   "moved": 2.7981970164609056
   },
   {
    "id": "stellar-sky",
    "mode": "shader",
    "reason": null,
    "frames": 131,
-   "std": 16.919531567860695,
+   "std": 16.882867684122765,
    "colours": 96,
-   "moved": 3.859246399176955
+   "moved": 3.8266075102880657
   },
   {
    "id": "mist-horizon",
    "mode": "shader",
    "reason": null,
-   "frames": 130,
-   "std": 66.2557871765567,
-   "colours": 69,
-   "moved": 2.8579295267489715
+   "frames": 131,
+   "std": 66.24515408441499,
+   "colours": 68,
+   "moved": 2.828073559670782
   },
   {
    "id": "arc-horizon",
    "mode": "shader",
    "reason": null,
    "frames": 132,
-   "std": 15.009376655344692,
-   "colours": 49,
-   "moved": 3.343698559670782
+   "std": 15.0079685516192,
+   "colours": 48,
+   "moved": 3.3795576131687244
   },
   {
    "id": "curtain-aurora",
    "mode": "shader",
    "reason": null,
-   "frames": 130,
-   "std": 39.80033192183294,
+   "frames": 131,
+   "std": 39.88142013779705,
    "colours": 129,
-   "moved": 16.268197016460906
+   "moved": 16.022852366255144
   },
   {
    "id": "veil-aurora",
    "mode": "shader",
    "reason": null,
    "frames": 131,
-   "std": 35.36179566654721,
+   "std": 35.3421239505416,
    "colours": 163,
-   "moved": 4.108801440329218
+   "moved": 3.851813271604938
   },
   {
    "id": "dome-aurora",
    "mode": "shader",
    "reason": null,
    "frames": 131,
-   "std": 46.521875208991986,
+   "std": 46.41776349402863,
    "colours": 153,
-   "moved": 16.081692386831275
+   "moved": 16.429411008230453
   },
   {
    "id": "barcode-curtain",
    "mode": "shader",
    "reason": null,
    "frames": 131,
-   "std": 54.33410355621203,
-   "colours": 273,
-   "moved": 36.87834619341564
+   "std": 54.34132153148901,
+   "colours": 285,
+   "moved": 36.94874485596708
   },
   {
    "id": "caustic-lagoon",
    "mode": "shader",
    "reason": null,
-   "frames": 130,
-   "std": 48.66462534941303,
-   "colours": 79,
-   "moved": 31.81509516460905
+   "frames": 131,
+   "std": 48.8384293144697,
+   "colours": 78,
+   "moved": 31.71221450617284
   },
   {
    "id": "depth-lagoon",
    "mode": "shader",
    "reason": null,
    "frames": 131,
-   "std": 36.08172735778432,
-   "colours": 168,
-   "moved": 4.756327160493827
+   "std": 36.082495014781294,
+   "colours": 164,
+   "moved": 4.185020576131687
   },
   {
    "id": "wave-tank",
    "mode": "shader",
    "reason": null,
-   "frames": 132,
-   "std": 46.31676289332135,
-   "colours": 236,
-   "moved": 41.37529063786008
+   "frames": 131,
+   "std": 46.253080016066725,
+   "colours": 234,
+   "moved": 42.206406893004115
   },
   {
    "id": "ribbon-wave",
    "mode": "shader",
    "reason": null,
    "frames": 131,
-   "std": 42.95815693886161,
-   "colours": 315,
-   "moved": 27.27968364197531
+   "std": 43.156327937154046,
+   "colours": 323,
+   "moved": 27.64485082304527
   },
   {
    "id": "satin-silk",
    "mode": "shader",
    "reason": null,
-   "frames": 128,
-   "std": 49.61852573435333,
+   "frames": 130,
+   "std": 49.88377684186282,
    "colours": 201,
-   "moved": 40.124529320987655
+   "moved": 40.729786522633745
   },
   {
    "id": "folded-silk",
    "mode": "shader",
    "reason": null,
-   "frames": 129,
-   "std": 53.507899098932704,
+   "frames": 130,
+   "std": 53.87315298952152,
    "colours": 72,
-   "moved": 47.74488940329218
+   "moved": 46.726301440329216
   },
   {
    "id": "shell-nacre",
    "mode": "shader",
    "reason": null,
    "frames": 131,
-   "std": 42.20116277078151,
-   "colours": 197,
-   "moved": 29.19593878600823
+   "std": 42.093927787016604,
+   "colours": 196,
+   "moved": 29.16619341563786
   },
   {
    "id": "brushed-disc",
    "mode": "shader",
    "reason": null,
-   "frames": 131,
-   "std": 54.90299109147521,
-   "colours": 150,
-   "moved": 27.319609053497942
+   "frames": 132,
+   "std": 53.843625156459105,
+   "colours": 157,
+   "moved": 27.331556069958847
   },
   {
    "id": "spiral-vortex",
    "mode": "shader",
    "reason": null,
-   "frames": 130,
-   "std": 47.982309522212844,
-   "colours": 206,
-   "moved": 31.64227880658436
+   "frames": 132,
+   "std": 47.99263902509743,
+   "colours": 204,
+   "moved": 31.74179012345679
   },
   {
    "id": "bloom-vortex",
    "mode": "shader",
    "reason": null,
-   "frames": 131,
-   "std": 26.64867122776603,
-   "colours": 160,
-   "moved": 18.39426183127572
+   "frames": 132,
+   "std": 27.24563164334256,
+   "colours": 159,
+   "moved": 18.885997942386833
   },
   {
    "id": "kelvin-shear",
    "mode": "shader",
    "reason": null,
-   "frames": 131,
-   "std": 49.47953095554364,
-   "colours": 110,
-   "moved": 27.761028806584363
+   "frames": 132,
+   "std": 49.52971797458115,
+   "colours": 113,
+   "moved": 27.85355452674897
   },
   {
    "id": "hyperdrive-tunnel",
    "mode": "shader",
    "reason": null,
-   "frames": 130,
-   "std": 88.66910837456716,
+   "frames": 131,
+   "std": 89.47776457508328,
    "colours": 162,
-   "moved": 29.785547839506176
+   "moved": 28.764166666666668
   },
   {
    "id": "searchlight-sweep",
    "mode": "shader",
    "reason": null,
-   "frames": 130,
-   "std": 22.428253885789175,
-   "colours": 84,
-   "moved": 13.648052983539095
+   "frames": 132,
+   "std": 22.606033755722137,
+   "colours": 80,
+   "moved": 11.628251028806586
   },
   {
    "id": "louver-laser",
    "mode": "shader",
    "reason": null,
-   "frames": 131,
-   "std": 74.79950384854179,
-   "colours": 146,
-   "moved": 52.08070473251029
+   "frames": 132,
+   "std": 75.09403879636426,
+   "colours": 145,
+   "moved": 52.06063014403292
   },
   {
    "id": "solar-flare",
    "mode": "shader",
    "reason": null,
-   "frames": 131,
-   "std": 48.3058095827365,
-   "colours": 126,
-   "moved": 6.857240226337448
+   "frames": 132,
+   "std": 48.767096011960675,
+   "colours": 124,
+   "moved": 6.327309670781893
   },
   {
    "id": "ember-plume",
    "mode": "shader",
    "reason": null,
-   "frames": 130,
-   "std": 71.8522512822789,
+   "frames": 132,
+   "std": 72.01748953718361,
    "colours": 143,
-   "moved": 15.642757201646091
+   "moved": 15.980959362139918
   },
   {
    "id": "topo-contours",
    "mode": "shader",
    "reason": null,
-   "frames": 130,
-   "std": 39.957733775398474,
-   "colours": 102,
-   "moved": 24.63108024691358
+   "frames": 132,
+   "std": 39.95246068328592,
+   "colours": 106,
+   "moved": 24.66947273662551
   },
   {
    "id": "rosette-halftone",
    "mode": "shader",
    "reason": null,
    "frames": 131,
-   "std": 70.91404636347882,
+   "std": 70.88452773559014,
    "colours": 160,
-   "moved": 10.933225308641974
+   "moved": 10.97113683127572
   },
   {
    "id": "chladni-plate",
    "mode": "shader",
    "reason": null,
-   "frames": 131,
-   "std": 54.47676205985948,
+   "frames": 132,
+   "std": 54.4778985912952,
    "colours": 69,
-   "moved": 32.789735082304524
+   "moved": 34.57327932098766
   },
   {
    "id": "lissajous-scope",
    "mode": "shader",
    "reason": null,
-   "frames": 37,
-   "std": 26.197516893769418,
-   "colours": 48,
-   "moved": 18.338950617283952
+   "frames": 46,
+   "std": 26.794242262607042,
+   "colours": 47,
+   "moved": 18.896687242798354
   },
   {
    "id": "crystal-hopper",
    "mode": "shader",
    "reason": null,
-   "frames": 131,
-   "std": 49.37660420425054,
-   "colours": 200,
-   "moved": 23.165534979423867
+   "frames": 132,
+   "std": 48.51215360620956,
+   "colours": 194,
+   "moved": 21.444958847736626
   },
   {
    "id": "origami-fold",
    "mode": "shader",
    "reason": null,
-   "frames": 131,
-   "std": 55.221859935351475,
-   "colours": 56,
-   "moved": 31.81743827160494
+   "frames": 132,
+   "std": 55.28104287163814,
+   "colours": 55,
+   "moved": 32.81889146090535
   },
   {
    "id": "fresnel-lens",
    "mode": "shader",
    "reason": null,
-   "frames": 131,
-   "std": 30.52422417219193,
+   "frames": 132,
+   "std": 30.62360119866822,
    "colours": 108,
-   "moved": 13.658549382716048
+   "moved": 13.540069444444443
   },
   {
    "id": "frost-glaze",
    "mode": "shader",
    "reason": null,
+   "frames": 132,
+   "std": 55.81556340034718,
+   "colours": 389,
+   "moved": 28.443251028806586
+  },
+  {
+   "id": "mercury-pool",
+   "mode": "shader",
+   "reason": null,
    "frames": 130,
-   "std": 55.38591668291087,
-   "colours": 388,
-   "moved": 28.210246913580246
+   "std": 12.251896963688626,
+   "colours": 60,
+   "moved": 18.50195987654321
+  },
+  {
+   "id": "oil-film",
+   "mode": "shader",
+   "reason": null,
+   "frames": 130,
+   "std": 32.44817877904383,
+   "colours": 119,
+   "moved": 77.91957047325103
+  },
+  {
+   "id": "lava-lamp",
+   "mode": "shader",
+   "reason": null,
+   "frames": 132,
+   "std": 77.0829642194075,
+   "colours": 86,
+   "moved": 28.581939300411523
+  },
+  {
+   "id": "ink-marble",
+   "mode": "shader",
+   "reason": null,
+   "frames": 132,
+   "std": 74.14304075245177,
+   "colours": 223,
+   "moved": 81.6756712962963
+  },
+  {
+   "id": "ember-rise",
+   "mode": "shader",
+   "reason": null,
+   "frames": 131,
+   "std": 9.814015094068838,
+   "colours": 56,
+   "moved": 2.892798353909465
+  },
+  {
+   "id": "star-drift",
+   "mode": "shader",
+   "reason": null,
+   "frames": 131,
+   "std": 4.999027499837249,
+   "colours": 55,
+   "moved": 0.4869624485596708
+  },
+  {
+   "id": "dust-motes",
+   "mode": "shader",
+   "reason": null,
+   "frames": 131,
+   "std": 15.258872544420331,
+   "colours": 30,
+   "moved": 4.094220679012346
+  },
+  {
+   "id": "contour-flow",
+   "mode": "shader",
+   "reason": null,
+   "frames": 131,
+   "std": 52.13146091236144,
+   "colours": 66,
+   "moved": 46.301401748971195
+  },
+  {
+   "id": "thread-field",
+   "mode": "shader",
+   "reason": null,
+   "frames": 132,
+   "std": 58.82864816797085,
+   "colours": 333,
+   "moved": 57.649269547325105
+  },
+  {
+   "id": "hatch-drift",
+   "mode": "shader",
+   "reason": null,
+   "frames": 132,
+   "std": 61.61228066571033,
+   "colours": 71,
+   "moved": 11.4002829218107
+  },
+  {
+   "id": "pond-rings",
+   "mode": "shader",
+   "reason": null,
+   "frames": 131,
+   "std": 30.02598431546885,
+   "colours": 41,
+   "moved": 15.390187757201646
+  },
+  {
+   "id": "rain-glass",
+   "mode": "shader",
+   "reason": null,
+   "frames": 132,
+   "std": 25.465435334161455,
+   "colours": 45,
+   "moved": 9.216725823045268
+  },
+  {
+   "id": "heat-shimmer",
+   "mode": "shader",
+   "reason": null,
+   "frames": 132,
+   "std": 53.70958925955543,
+   "colours": 56,
+   "moved": 5.0080349794238685
+  },
+  {
+   "id": "swell-layers",
+   "mode": "shader",
+   "reason": null,
+   "frames": 132,
+   "std": 65.75195067732385,
+   "colours": 44,
+   "moved": 14.700761316872429
+  },
+  {
+   "id": "dune-bands",
+   "mode": "shader",
+   "reason": null,
+   "frames": 131,
+   "std": 57.73135892712608,
+   "colours": 50,
+   "moved": 12.959308127572017
+  },
+  {
+   "id": "cymatic-plate",
+   "mode": "shader",
+   "reason": null,
+   "frames": 131,
+   "std": 44.12331946225941,
+   "colours": 115,
+   "moved": 37.072345679012344
   }
  ]
 }

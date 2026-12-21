@@ -2,7 +2,8 @@
 // sky colours as an SVG, with one shape that says what family it is.
 // Used while the scene loads, when WebGL is missing, or under reduced
 // motion and data-saving.
-import { lightingAt } from "./time";
+import { extraMotif } from "./motifs";
+import { lightingFor } from "./rigs";
 import type { EnvOptions, FamilyId } from "./types";
 
 const f = (n: number): string => n.toFixed(1);
@@ -18,6 +19,8 @@ const poly = (pts: number[][], fill: string) =>
 function motif(family: FamilyId, w: number, h: number, c: string,
   sun: string): string {
   const y = h * 0.68;
+  const more = extraMotif(family, w, h, c, sun);
+  if (more) return more;
   if (family === "sky") return circle(w * 0.7, h * 0.3, h * 0.07, sun)
     + `<ellipse cx="${f(w * 0.3)}" cy="${f(h * 0.5)}" rx="${f(w * 0.2)}" `
     + `ry="${f(h * 0.05)}" fill="#fff" opacity=".5"/>`;
@@ -37,7 +40,7 @@ function motif(family: FamilyId, w: number, h: number, c: string,
 
 export function stillFallbackSvg(family: FamilyId, options: EnvOptions = {},
   width = 390, height = 844): string {
-  const l = lightingAt(options.time);
+  const l = lightingFor(options);
   const accent = options.accent ?? "#2b3fff";
   return `<svg xmlns="http://www.w3.org/2000/svg" width="${width}" `
     + `height="${height}" viewBox="0 0 ${width} ${height}" role="img" `

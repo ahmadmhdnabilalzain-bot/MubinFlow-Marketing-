@@ -24,12 +24,12 @@
   },
   {
    "id": "HANDOVER.md",
-   "rules": 4,
+   "rules": 5,
    "kinds": "all",
    "words": [
     "Rule 4uw: the lead pushes this file at least every 30 ",
-    "minutes while ⏎ 'unsafe-eval' stays banned; --stub blocks ",
-    "model calls; bake cap 3;"
+    "minutes while ⏎ the banned three.js classes), ",
+    "FIX-STUDIO-RENDERED, gap-lib-pick part"
    ],
    "check": "review",
    "reasonKey": "guidance",
@@ -14871,6 +14871,36 @@
    ]
   },
   {
+   "id": "org/acceptance/runs/gap-batch-0621-tests.txt",
+   "rules": 12,
+   "kinds": "all",
+   "words": [
+    "# Subtest: 4mx: a range record must list every id ⏎ ok 4 - ",
+    "4mx: a range record must list every id"
+   ],
+   "check": "review",
+   "reasonKey": "guidance",
+   "reason": [
+    "guidance to an agent: the door hands it over (tested), and ",
+    "whether the work obeys it is judged by the reviewers"
+   ]
+  },
+  {
+   "id": "org/acceptance/runs/gap-video-voice-tests.txt",
+   "rules": 4,
+   "kinds": "all",
+   "words": [
+    "# Subtest: the gate refuses a service with an open row ⏎ ",
+    "ok 13 - the gate refuses a service with an open row"
+   ],
+   "check": "review",
+   "reasonKey": "guidance",
+   "reason": [
+    "guidance to an agent: the door hands it over (tested), and ",
+    "whether the work obeys it is judged by the reviewers"
+   ]
+  },
+  {
    "id": "org/acceptance/runs/q3-engine-tests.txt",
    "rules": 6,
    "kinds": "all",
@@ -16239,7 +16269,7 @@
   },
   {
    "id": "org/client-arabic/records/client_intake-website.json",
-   "rules": 3,
+   "rules": 2,
    "kinds": "website",
    "words": [
     "\"Which tools must the site connect to: WhatsApp, \", ⏎ ",
@@ -16677,7 +16707,7 @@
   },
   {
    "id": "org/rival-gaps/website.json",
-   "rules": 37,
+   "rules": 36,
    "kinds": "website",
    "words": [
     "\"First concepts must arrive in 2 to 3 minutes after\", ⏎ ",
@@ -21989,6 +22019,21 @@
    ]
   },
   {
+   "id": "packages/contract/src/marketing-talent.ts",
+   "rules": 1,
+   "kinds": "all",
+   "words": [
+    "// stated, never checked. The creator's own price is kept ",
+    "as given;"
+   ],
+   "check": "review",
+   "reasonKey": "guidance",
+   "reason": [
+    "guidance to an agent: the door hands it over (tested), and ",
+    "whether the work obeys it is judged by the reviewers"
+   ]
+  },
+  {
    "id": "packages/contract/src/marketing-targets.ts",
    "rules": 3,
    "kinds": "all",
@@ -25178,6 +25223,18 @@
    ]
   },
   {
+   "id": "packages/env-scenes/src/catalogue.ts",
+   "rules": 1,
+   "kinds": "all",
+   "words": [
+    "// on, never a page."
+   ],
+   "check": "code",
+   "evidence": [
+    "packages/env-scenes/tests/catalogue.test.ts"
+   ]
+  },
+  {
    "id": "packages/env-scenes/src/render.ts",
    "rules": 1,
    "kinds": "all",
@@ -27090,11 +27147,12 @@
   },
   {
    "id": "packages/marketing/src/marketing/ports/collections.ts",
-   "rules": 1,
+   "rules": 2,
    "kinds": "all",
    "words": [
     "// against its schema on the way in; one that fails is ",
-    "never stored."
+    "never stored. ⏎ // operator's own client, never orderable ",
+    "by a client."
    ],
    "check": "review",
    "reasonKey": "guidance",
@@ -27537,6 +27595,20 @@
    "reason": [
     "guidance to an agent: the door hands it over (tested), and ",
     "whether the work obeys it is judged by the reviewers"
+   ]
+  },
+  {
+   "id": "packages/marketing/src/marketing/services/concept-pick.ts",
+   "rules": 5,
+   "kinds": "all",
+   "words": [
+    "// a source (`registerCatalogue`); this file never names ",
+    "one. A source ⏎ // maker elements to design with, never a ",
+    "layout, a page or a download."
+   ],
+   "check": "code",
+   "evidence": [
+    "packages/marketing/tests/marketing/concept-pick.test.ts"
    ]
   },
   {
@@ -33728,6 +33800,22 @@
    ]
   },
   {
+   "id": "packages/scroll-kit/src/feature-story.ts",
+   "rules": 2,
+   "kinds": "all",
+   "words": [
+    "* shape its media must have. Ratios vary down the page. */ ",
+    "⏎ /** What the order must make for each slot (the picture ",
+    "plan's lines). */"
+   ],
+   "check": "review",
+   "reasonKey": "guidance",
+   "reason": [
+    "guidance to an agent: the door hands it over (tested), and ",
+    "whether the work obeys it is judged by the reviewers"
+   ]
+  },
+  {
    "id": "packages/scroll-kit/src/page.ts",
    "rules": 1,
    "kinds": "all",
@@ -33819,6 +33907,19 @@
    ]
   },
   {
+   "id": "packages/shader-extra/src/mount.ts",
+   "rules": 1,
+   "kinds": "all",
+   "words": [
+    "/** Device pixels per CSS pixel: the block's ceiling, ",
+    "never above 2. */"
+   ],
+   "check": "code",
+   "evidence": [
+    "packages/shader-extra/tests/dpr-cap.test.ts"
+   ]
+  },
+  {
    "id": "packages/shader-library/src/looks/schema.ts",
    "rules": 1,
    "kinds": "all",
@@ -33830,6 +33931,34 @@
    "evidence": [
     "packages/shader-library/tests/context.test.ts",
     "packages/shader-library/tests/looks-browser.test.ts"
+   ]
+  },
+  {
+   "id": "packages/shader-library/src/runtime.ts",
+   "rules": 1,
+   "kinds": "all",
+   "words": [
+    "/** Device pixels per CSS pixel: the block's ceiling, ",
+    "never above 2. */"
+   ],
+   "check": "code",
+   "evidence": [
+    "packages/shader-library/tests/dpr-cap.test.ts"
+   ]
+  },
+  {
+   "id": "packages/shader-library/src/shaders/lines.ts",
+   "rules": 1,
+   "kinds": "all",
+   "words": [
+    "// hairlines: a few pixels wide at most, never a thick ",
+    "stroke."
+   ],
+   "check": "review",
+   "reasonKey": "guidance",
+   "reason": [
+    "guidance to an agent: the door hands it over (tested), and ",
+    "whether the work obeys it is judged by the reviewers"
    ]
   },
   {
@@ -33907,12 +34036,12 @@
   },
   {
    "id": "packages/signup/src/flow.ts",
-   "rules": 3,
+   "rules": 4,
    "kinds": "all",
    "words": [
     "/** Proved addresses, by the proof that proved them: a ",
-    "finish must ⏎ // a job is for its own price at every step, ",
-    "never the tier's"
+    "finish must ⏎ * the proof is claimed for that address, ",
+    "never again. */"
    ],
    "check": "review",
    "reasonKey": "guidance",
@@ -35074,7 +35203,7 @@
   },
   {
    "id": "packages/site-runtime/src/fx/cursor-image/client-images.ts",
-   "rules": 2,
+   "rules": 3,
    "kinds": "website",
    "words": [
     "// bundles none and refuses the stock libraries by host, ",
@@ -35119,6 +35248,21 @@
    ]
   },
   {
+   "id": "packages/site-runtime/src/fx/electric/draw.ts",
+   "rules": 1,
+   "kinds": "website",
+   "words": [
+    "// neon. One hairline pass, never wider than HAIRLINE, no ",
+    "shadow at all;"
+   ],
+   "check": "review",
+   "reasonKey": "guidance",
+   "reason": [
+    "guidance to an agent: the door hands it over (tested), and ",
+    "whether the work obeys it is judged by the reviewers"
+   ]
+  },
+  {
    "id": "packages/site-runtime/src/fx/electric/flash.ts",
    "rules": 1,
    "kinds": "website",
@@ -35131,6 +35275,20 @@
    "reason": [
     "guidance to an agent: the door hands it over (tested), and ",
     "whether the work obeys it is judged by the reviewers"
+   ]
+  },
+  {
+   "id": "packages/site-runtime/src/fx/electric/index.ts",
+   "rules": 1,
+   "kinds": "website",
+   "words": [
+    "* (the neon the bans refuse), pure white and pure black ",
+    "fall to paper. */"
+   ],
+   "check": "code",
+   "evidence": [
+    "packages/site-runtime/tests/client-model.test.ts",
+    "packages/site-runtime/tests/consent.test.ts"
    ]
   },
   {
@@ -35243,30 +35401,14 @@
    "rules": 2,
    "kinds": "website",
    "words": [
-    "// must not move (reduced motion, data saver, low memory, ",
-    "no WebAssembly) ⏎ /** Mount the badge in `host`; the host ",
-    "must have a height. */"
+    "// must not move (reduced motion, data saver, low memory) ",
+    "⏎ /** Mount the badge in `host`; the host must have a ",
+    "height. */"
    ],
    "check": "code",
    "evidence": [
     "packages/site-runtime/tests/client-model.test.ts",
     "packages/site-runtime/tests/consent.test.ts"
-   ]
-  },
-  {
-   "id": "packages/site-runtime/src/fx/lanyard/load.test.ts",
-   "rules": 2,
-   "kinds": "website",
-   "words": [
-    "// WebAssembly build of about four megabytes: it must not ",
-    "load for a ⏎ // page that shows the still badge, and a ",
-    "failed load must leave the"
-   ],
-   "check": "review",
-   "reasonKey": "guidance",
-   "reason": [
-    "guidance to an agent: the door hands it over (tested), and ",
-    "whether the work obeys it is judged by the reviewers"
    ]
   },
   {
@@ -35285,12 +35427,74 @@
    ]
   },
   {
+   "id": "packages/site-runtime/src/fx/lanyard/rig.ts",
+   "rules": 2,
+   "kinds": "website",
+   "words": [
+    "// times a step, then one exact pass so the rope never ",
+    "stretches. Motion ⏎ // one exact pass: the rope's length ",
+    "never stretches, whatever pulls"
+   ],
+   "check": "review",
+   "reasonKey": "guidance",
+   "reason": [
+    "guidance to an agent: the door hands it over (tested), and ",
+    "whether the work obeys it is judged by the reviewers"
+   ]
+  },
+  {
    "id": "packages/site-runtime/src/fx/lanyard/wire.ts",
    "rules": 1,
    "kinds": "website",
    "words": [
     "/** A release counts as a throw only if the pointer moved ",
     "a moment ago. */"
+   ],
+   "check": "review",
+   "reasonKey": "guidance",
+   "reason": [
+    "guidance to an agent: the door hands it over (tested), and ",
+    "whether the work obeys it is judged by the reviewers"
+   ]
+  },
+  {
+   "id": "packages/site-runtime/src/fx/live-cursors/mount.ts",
+   "rules": 1,
+   "kinds": "website",
+   "words": [
+    "// Do Not Track or Global Privacy Control. A visible ",
+    "button turns the"
+   ],
+   "check": "review",
+   "reasonKey": "guidance",
+   "reason": [
+    "guidance to an agent: the door hands it over (tested), and ",
+    "whether the work obeys it is judged by the reviewers"
+   ]
+  },
+  {
+   "id": "packages/site-runtime/src/fx/live-cursors/peers.ts",
+   "rules": 1,
+   "kinds": "website",
+   "words": [
+    "/** Sends at most one move every `gap` ms, and only when ",
+    "it has moved"
+   ],
+   "check": "review",
+   "reasonKey": "guidance",
+   "reason": [
+    "guidance to an agent: the door hands it over (tested), and ",
+    "whether the work obeys it is judged by the reviewers"
+   ]
+  },
+  {
+   "id": "packages/site-runtime/src/fx/live-cursors/protocol.ts",
+   "rules": 2,
+   "kinds": "website",
+   "words": [
+    "/** A random id for this page load only; it is never ",
+    "stored. */ ⏎ * address never carries a query or a fragment ",
+    "into the room. */"
    ],
    "check": "review",
    "reasonKey": "guidance",
@@ -35542,42 +35746,42 @@
    ]
   },
   {
-   "id": "packages/site-runtime/src/fx/text-glyph/draw-on.ts",
+   "id": "packages/site-runtime/src/fx/text-glyph/index.ts",
    "rules": 1,
    "kinds": "website",
    "words": [
-    "// getTotalLength, never guessed from the font size. The ",
-    "stroke runs"
+    "// The gradient sheen is not built: gradient text is ",
+    "banned (4se C)."
    ],
-   "check": "review",
-   "reasonKey": "guidance",
-   "reason": [
-    "guidance to an agent: the door hands it over (tested), and ",
-    "whether the work obeys it is judged by the reviewers"
-   ]
-  },
-  {
-   "id": "packages/site-runtime/src/fx/text-glyph/glitch.ts",
-   "rules": 1,
-   "kinds": "website",
-   "words": [
-    "// two pseudo-layers (copies of the words, never of single ",
-    "letters) sit"
-   ],
-   "check": "review",
-   "reasonKey": "guidance",
-   "reason": [
-    "guidance to an agent: the door hands it over (tested), and ",
-    "whether the work obeys it is judged by the reviewers"
+   "check": "code",
+   "evidence": [
+    "packages/site-runtime/tests/client-model.test.ts",
+    "packages/site-runtime/tests/consent.test.ts"
    ]
   },
   {
    "id": "packages/site-runtime/src/fx/text-glyph/plan.ts",
-   "rules": 1,
+   "rules": 2,
    "kinds": "website",
    "words": [
     "// shape by their neighbours, so a joined script is never ",
-    "split into"
+    "split into ⏎ // There is no sheen: gradient text is banned ",
+    "(4se C)."
+   ],
+   "check": "review",
+   "reasonKey": "guidance",
+   "reason": [
+    "guidance to an agent: the door hands it over (tested), and ",
+    "whether the work obeys it is judged by the reviewers"
+   ]
+  },
+  {
+   "id": "packages/site-runtime/src/fx/text-glyph/split.ts",
+   "rules": 1,
+   "kinds": "website",
+   "words": [
+    "// revert() removes them. It plays a few times and stops, ",
+    "never loops"
    ],
    "check": "review",
    "reasonKey": "guidance",
@@ -35800,6 +36004,20 @@
    ]
   },
   {
+   "id": "packages/site-runtime/src/three-kit.ts",
+   "rules": 1,
+   "kinds": "website",
+   "words": [
+    "// draw with, named one by one, never the whole library. A ",
+    "whole-library"
+   ],
+   "check": "code",
+   "evidence": [
+    "packages/site-runtime/tests/three-kit.test.ts",
+    "packages/site-runtime/tests/web-b-portal-entry.ts"
+   ]
+  },
+  {
    "id": "packages/site-runtime/src/transitions.ts",
    "rules": 1,
    "kinds": "website",
@@ -35870,6 +36088,21 @@
    "evidence": [
     "packages/site-runtime/tests/client-model.test.ts",
     "packages/site-runtime/tests/consent.test.ts"
+   ]
+  },
+  {
+   "id": "packages/site-runtime/src/web-b/ar/plain/meshopt.ts",
+   "rules": 1,
+   "kinds": "website",
+   "words": [
+    "// build refuses a model that needs a decoder), so this ",
+    "one never decodes."
+   ],
+   "check": "review",
+   "reasonKey": "guidance",
+   "reason": [
+    "guidance to an agent: the door hands it over (tested), and ",
+    "whether the work obeys it is judged by the reviewers"
    ]
   },
   {
@@ -37758,6 +37991,36 @@
    ]
   },
   {
+   "id": "packages/ui-library/src/elements/feedback/css-feedback.ts",
+   "rules": 1,
+   "kinds": "all",
+   "words": [
+    "* is never the only signal; every loop stops when motion ",
+    "is reduced. */"
+   ],
+   "check": "review",
+   "reasonKey": "guidance",
+   "reason": [
+    "guidance to an agent: the door hands it over (tested), and ",
+    "whether the work obeys it is judged by the reviewers"
+   ]
+  },
+  {
+   "id": "packages/ui-library/src/elements/feedback/status.tsx",
+   "rules": 1,
+   "kinds": "all",
+   "words": [
+    "/** A status: a small glowing dot and plain words. Colour ",
+    "is never the"
+   ],
+   "check": "review",
+   "reasonKey": "guidance",
+   "reason": [
+    "guidance to an agent: the door hands it over (tested), and ",
+    "whether the work obeys it is judged by the reviewers"
+   ]
+  },
+  {
    "id": "packages/ui-library/src/elements/forms/controls.tsx",
    "rules": 1,
    "kinds": "all",
@@ -37788,6 +38051,20 @@
    ]
   },
   {
+   "id": "packages/ui-library/src/elements/layout/carousel.tsx",
+   "rules": 1,
+   "kinds": "all",
+   "words": [
+    "* phone never scrolls across. */"
+   ],
+   "check": "review",
+   "reasonKey": "guidance",
+   "reason": [
+    "guidance to an agent: the door hands it over (tested), and ",
+    "whether the work obeys it is judged by the reviewers"
+   ]
+  },
+  {
    "id": "packages/ui-library/src/primitives.tsx",
    "rules": 1,
    "kinds": "all",
@@ -37809,6 +38086,20 @@
    "words": [
     "* parts \"part|element|role or name|text that must be in ",
     "the HTML\" */"
+   ],
+   "check": "review",
+   "reasonKey": "guidance",
+   "reason": [
+    "guidance to an agent: the door hands it over (tested), and ",
+    "whether the work obeys it is judged by the reviewers"
+   ]
+  },
+  {
+   "id": "packages/ui-library/src/style-catalogue.ts",
+   "rules": 1,
+   "kinds": "all",
+   "words": [
+    "// what the brief can draw on, never a page."
    ],
    "check": "review",
    "reasonKey": "guidance",
@@ -62529,6 +62820,70 @@
    ]
   },
   {
+   "id": "skills/external/cro/PROVENANCE.md",
+   "rules": 1,
+   "kinds": "all",
+   "words": [
+    "The licence and spelling rules of this repository do not ",
+    "apply to the text."
+   ],
+   "check": "review",
+   "reasonKey": "guidance",
+   "reason": [
+    "guidance to an agent: the door hands it over (tested), and ",
+    "whether the work obeys it is judged by the reviewers"
+   ]
+  },
+  {
+   "id": "skills/external/cro/SKILL.md",
+   "rules": 2,
+   "kinds": "all",
+   "words": [
+    "- **Phone-first first screen:** At phone width before ",
+    "scrolling, are the promise, at least one proof point, and ",
+    "the phone number or primary ⏎ **Placement:** Near CTAs, ",
+    "after benefit claims, and with at least one proof point ",
+    "visible on the first phone screen"
+   ],
+   "check": "review",
+   "reasonKey": "guidance",
+   "reason": [
+    "guidance to an agent: the door hands it over (tested), and ",
+    "whether the work obeys it is judged by the reviewers"
+   ]
+  },
+  {
+   "id": "skills/external/cro/references/form.md",
+   "rules": 8,
+   "kinds": "all",
+   "words": [
+    "### 2. Value Must Exceed Effort ⏎ - Split needed only if ",
+    "personalization requires it"
+   ],
+   "check": "review",
+   "reasonKey": "guidance",
+   "reason": [
+    "guidance to an agent: the door hands it over (tested), and ",
+    "whether the work obeys it is judged by the reviewers"
+   ]
+  },
+  {
+   "id": "skills/external/cro/references/screen-simplification.md",
+   "rules": 1,
+   "kinds": "all",
+   "words": [
+    "Quote the words on the screen that give each answer. A ",
+    "missing or vague answer is the first gap to fix, before ",
+    "any cutting. Run the test on"
+   ],
+   "check": "review",
+   "reasonKey": "guidance",
+   "reason": [
+    "guidance to an agent: the door hands it over (tested), and ",
+    "whether the work obeys it is judged by the reviewers"
+   ]
+  },
+  {
    "id": "skills/external/explainer-default/PROVENANCE.md",
    "rules": 1,
    "kinds": "all",
@@ -62888,6 +63243,21 @@
    ]
   },
   {
+   "id": "skills/external/risk-assessment/PROVENANCE.md",
+   "rules": 1,
+   "kinds": "all",
+   "words": [
+    "The licence and spelling rules of this repository do not ",
+    "apply to the text."
+   ],
+   "check": "review",
+   "reasonKey": "guidance",
+   "reason": [
+    "guidance to an agent: the door hands it over (tested), and ",
+    "whether the work obeys it is judged by the reviewers"
+   ]
+  },
+  {
    "id": "skills/external/sound-effects/PROVENANCE.md",
    "rules": 1,
    "kinds": "all",
@@ -62912,6 +63282,21 @@
     "timestamps to check with headph ⏎ - **Never synthesize ",
     "music or sound effects in code** (no oscillator or sine ",
     "beeps). Use real recorded files."
+   ],
+   "check": "review",
+   "reasonKey": "guidance",
+   "reason": [
+    "guidance to an agent: the door hands it over (tested), and ",
+    "whether the work obeys it is judged by the reviewers"
+   ]
+  },
+  {
+   "id": "skills/external/status-report/PROVENANCE.md",
+   "rules": 1,
+   "kinds": "all",
+   "words": [
+    "The licence and spelling rules of this repository do not ",
+    "apply to the text."
    ],
    "check": "review",
    "reasonKey": "guidance",
@@ -72973,6 +73358,22 @@
    "words": [
     "We do not prepare a client-specific strategy before an ",
     "engagement, because that"
+   ],
+   "check": "review",
+   "reasonKey": "guidance",
+   "reason": [
+    "guidance to an agent: the door hands it over (tested), and ",
+    "whether the work obeys it is judged by the reviewers"
+   ]
+  },
+  {
+   "id": "skills/managing-director/examples/draft-tharwa.md",
+   "rules": 3,
+   "kinds": "all",
+   "words": [
+    "Goal: 25 qualified leads a month (a company with turnover ",
+    "of at least ⏎ 5,200 LinkedIn followers; company page 640; ",
+    "CRM of 1,900 contacts never"
    ],
    "check": "review",
    "reasonKey": "guidance",
@@ -98666,12 +99067,12 @@
   },
   {
    "id": "skills/web-blocks/pictures.md",
-   "rules": 5,
+   "rules": 4,
    "kinds": "website",
    "words": [
     "Generated by `npm run gen`. Do not edit by hand. ⏎ ",
-    "docs/standards/ui-bans-2.md). The assembler refuses this ",
-    "block; do not"
+    "**Reduced motion:** The poster frame stays; the clip never ",
+    "autoplays."
    ],
    "check": "review",
    "reasonKey": "guidance",
@@ -98682,7 +99083,7 @@
   },
   {
    "id": "skills/web-blocks/placeable.md",
-   "rules": 14,
+   "rules": 17,
    "kinds": "website",
    "words": [
     "Generated by `npm run gen` from the block catalogue. Do ",
@@ -98734,6 +99135,20 @@
     "Generated by `npm run gen`. Do not edit by hand. ⏎ ",
     "(blob-bg, docs/standards/ui-bans-2.md). The assembler ",
     "refuses this"
+   ],
+   "check": "review",
+   "reasonKey": "guidance",
+   "reason": [
+    "guidance to an agent: the door hands it over (tested), and ",
+    "whether the work obeys it is judged by the reviewers"
+   ]
+  },
+  {
+   "id": "skills/web-blocks/style.md",
+   "rules": 1,
+   "kinds": "website",
+   "words": [
+    "Generated by `npm run gen`. Do not edit by hand."
    ],
    "check": "review",
    "reasonKey": "guidance",

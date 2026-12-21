@@ -561,6 +561,193 @@
       ]
     },
     {
+      "name": "cro",
+      "source": {
+        "repo": "coreyhaines31/marketingskills",
+        "path": "skills/cro"
+      },
+      "fetched": "2026-12-21",
+      "licence": "MIT",
+      "licenceFile": "LICENSE",
+      "files": [
+        {
+          "path": "LICENSE",
+          "sha256":
+            "b70d71e24e40fce5da8f4b6f9cd862096a048e433db7f3c8cac5e348e6d34591",
+          "upstream":
+            "b70d71e24e40fce5da8f4b6f9cd862096a048e433db7f3c8cac5e348e6d34591"
+        },
+        {
+          "path": "PROVENANCE.md",
+          "sha256":
+            "c184b6479a84ba2434ea66b67149a195047a80cd6df2763820d5dacd96887c64"
+        },
+        {
+          "path": "SKILL.md",
+          "sha256":
+            "f9395dc5fc682fa18da16a058197091fbbce4e71c002c541f19ef583d34b4ac2",
+          "upstream":
+            "172309b81967043eb4d3ba8ba6142216e4e1775cee44f508e42d1363845d9115"
+        },
+        {
+          "path": "references/form.md",
+          "sha256":
+            "8116d9efcd8c0bc4de03cb515100330e2c5589730d1eb2b474ce9e34ea2c96bc",
+          "upstream":
+            "7a705eb84c4833dde288d1320e5833ba00a3062cabf5cef555663d199b007762"
+        },
+        {
+          "path": "references/screen-simplification.md",
+          "sha256":
+            "a6004d76d56a28d52b84313daeb407382c35c1a418396cd09923b0a62ceec573",
+          "upstream":
+            "8eb578e3a7f00be1081ab57eefc8683c19af0f68973e538945481262da97e3f1"
+        }
+      ],
+      "removed": [
+        {
+          "file": "SKILL.md",
+          "line": 19,
+          "kind": "pointer",
+          "why": "a pointer to a reference file that was not taken"
+        },
+        {
+          "file": "SKILL.md",
+          "line": 25,
+          "kind": "rule-file",
+          "why": "a path inside a rule or settings folder"
+        },
+        {
+          "file": "SKILL.md",
+          "line": 177,
+          "kind": "pointer",
+          "why": "a pointer to a reference file that was not taken"
+        },
+        {
+          "file": "SKILL.md",
+          "line": 202,
+          "kind": "pointer",
+          "why": "a link to a playbook of another skill that was not taken"
+        },
+        {
+          "file": "references/form.md",
+          "line": 25,
+          "kind": "rule-file",
+          "why": "a path inside a rule or settings folder"
+        },
+        {
+          "file": "references/form.md",
+          "line": 98,
+          "kind": "hosted-service",
+          "why": "names of paid vendor tools"
+        },
+        {
+          "file": "references/form.md",
+          "line": 217,
+          "kind": "download",
+          "why": "a button label, reworded (it read as a download)"
+        },
+        {
+          "file": "references/screen-simplification.md",
+          "line": 37,
+          "kind": "install",
+          "why": "an instruction to run a script that was not taken"
+        }
+      ],
+      "agents": [
+        "cro-specialist",
+        "performance-lead",
+        "ppc-specialist"
+      ]
+    },
+    {
+      "name": "risk-assessment",
+      "source": {
+        "repo": "anthropics/knowledge-work-plugins",
+        "path": "operations/skills/risk-assessment"
+      },
+      "fetched": "2026-12-21",
+      "licence": "Apache-2.0",
+      "licenceFile": "LICENSE",
+      "files": [
+        {
+          "path": "LICENSE",
+          "sha256":
+            "a6946284993aeec75c7d75906064b66210c46051e562077efb30eb6dcfe72e26",
+          "upstream":
+            "a6946284993aeec75c7d75906064b66210c46051e562077efb30eb6dcfe72e26"
+        },
+        {
+          "path": "PROVENANCE.md",
+          "sha256":
+            "6d97e4327368cf57c9d42222d034a915b27ce1daf987f69d0c5c8382a0695d5e"
+        },
+        {
+          "path": "SKILL.md",
+          "sha256":
+            "82e29810a762c396a56f92bbd5c5afd252f7a07c6be69a246c28f7b82c4086d9",
+          "upstream":
+            "82e29810a762c396a56f92bbd5c5afd252f7a07c6be69a246c28f7b82c4086d9"
+        }
+      ],
+      "removed": [],
+      "agents": [
+        "operations-manager",
+        "project-manager",
+        "quality-reviewer",
+        "costing-analyst"
+      ]
+    },
+    {
+      "name": "status-report",
+      "source": {
+        "repo": "anthropics/knowledge-work-plugins",
+        "path": "operations/skills/status-report"
+      },
+      "fetched": "2026-12-21",
+      "licence": "Apache-2.0",
+      "licenceFile": "LICENSE",
+      "files": [
+        {
+          "path": "LICENSE",
+          "sha256":
+            "a6946284993aeec75c7d75906064b66210c46051e562077efb30eb6dcfe72e26",
+          "upstream":
+            "a6946284993aeec75c7d75906064b66210c46051e562077efb30eb6dcfe72e26"
+        },
+        {
+          "path": "PROVENANCE.md",
+          "sha256":
+            "8c34ac08fccae7ef3c80c3b711699c0c346165250fe4f2f0ca3b18a48640e0af"
+        },
+        {
+          "path": "SKILL.md",
+          "sha256":
+            "8af8835874ccf29df61755e11ad71741fe548a888a648b3664d7b306e9dc90af",
+          "upstream":
+            "8c3a21075294a5c5b7a1a7930613e53f0afbdbc12cf9e05d4bd08e6950c0a0d9"
+        }
+      ],
+      "removed": [
+        {
+          "file": "SKILL.md",
+          "line": 9,
+          "kind": "hosted-service",
+          "why": "a pointer to a vendor connector guide"
+        },
+        {
+          "file": "SKILL.md",
+          "line": 60,
+          "kind": "hosted-service",
+          "why": "connection of hosted services"
+        }
+      ],
+      "agents": [
+        "managing-director",
+        "marketing-strategist"
+      ]
+    },
+    {
       "name": "blender-core",
       "source": {
         "repo": "EL4CTEO/blender-skills",

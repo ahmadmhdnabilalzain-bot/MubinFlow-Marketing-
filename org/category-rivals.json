@@ -11,129 +11,1275 @@
   "categories": [
     {
       "category": "restaurants-and-cafes",
-      "accounts": [],
-      "readOn": null,
-      "signedBy": null,
-      "pending": "Built on first use by the trend-analyst."
+      "accounts": [
+        {
+          "handle": "@zumadubai",
+          "site": "https://www.zumarestaurant.com/en/dubai",
+          "reason": "Japanese robata and sushi, Burj Khalifa district",
+          "speciality": "japanese dining",
+          "grade": "luxury"
+        },
+        {
+          "handle": "@arabianteahouse",
+          "site": "https://www.arabianteahouse.com",
+          "reason": "Emirati breakfast and tea since 1997, Al Fahidi",
+          "speciality": "emirati dining",
+          "grade": "mid"
+        },
+        {
+          "handle": "@alfanarrestaurant",
+          "site": "https://www.alfanarrestaurant.com",
+          "reason": "Emirati food since 2011, Dubai, Abu Dhabi, Al Ain",
+          "speciality": "emirati dining",
+          "grade": "mid"
+        },
+        {
+          "handle": "@alsafadirestaurants",
+          "site": "https://alsafadi.ae",
+          "reason": "Lebanese restaurants, Dubai and Abu Dhabi",
+          "speciality": "lebanese dining",
+          "grade": "mid"
+        },
+        {
+          "handle": "@pizzaexpressuae",
+          "site": "https://www.pizzaexpress.ae",
+          "reason": "Casual pizza restaurant chain, UAE account",
+          "speciality": "casual dining",
+          "grade": "mid"
+        }
+      ],
+      "study": {
+        "engagement": [
+          "Counts and post dates were not read: Instagram returned no",
+          "page to our reader, so engagement is not measured here."
+        ],
+        "howWeDoBetter": [
+          "Post in Arabic and English, keep a booking link in every bio,",
+          "plan around Ramadan, Eid and National Day, and open each post",
+          "with one proof."
+        ],
+        "whoLeads": [
+          "Two kinds lead: Emirati heritage tables (Arabian Tea House, Al",
+          "Fanar), a destination room (Zuma), a Lebanese group (Al",
+          "Safadi) and a casual chain (PizzaExpress UAE)."
+        ],
+        "whyTheyWin": [
+          "Each sells a place and a story before a menu. The Emirati pair",
+          "lead with a founding year (1997, 2011); Zuma sells its sushi",
+          "and robata counters and sake bar; Al Safadi sells Lebanese",
+          "tables across two emirates; the chain sells a familiar table."
+        ],
+        "contentAndHooks": [
+          "Hooks on the sites: \"first authentic Emirati restaurant since",
+          "1997\", \"Al Seef is in the MICHELIN Guide\" (Al Fanar site),",
+          "counters and a sake bar (Zuma), \"best Lebanese restaurant in",
+          "Dubai and Abu Dhabi\" (Al Safadi site). Post style is not read."
+        ]
+      },
+      "source": [
+        "Handles come from links on each brand's own site; no handle is",
+        "guessed. Instagram pages could not be read by our tools, so",
+        "posts, counts and dates are not read. Read on 2026-12-21."
+      ],
+      "readOn": "2026-12-21",
+      "signedBy": null
     },
     {
       "category": "real-estate",
-      "accounts": [],
-      "readOn": null,
-      "signedBy": null,
-      "pending": "Built on first use by the trend-analyst."
+      "accounts": [
+        {
+          "handle": "@emaar",
+          "site": "https://www.emaar.com",
+          "reason": "Master-community developer, Dubai",
+          "speciality": "master developer",
+          "grade": "premium"
+        },
+        {
+          "handle": "@nakheelofficial",
+          "site": "https://www.nakheel.com",
+          "reason": "Master developer: communities and investment, Dubai",
+          "speciality": "master developer",
+          "grade": "premium"
+        },
+        {
+          "handle": "@binghatti",
+          "site": "https://www.binghatti.com",
+          "reason": "Design-led luxury towers, Dubai",
+          "speciality": "luxury developer",
+          "grade": "luxury"
+        },
+        {
+          "handle": "@propertyfinder",
+          "site": "https://www.propertyfinder.ae",
+          "reason": "Property portal for buying and renting in the UAE",
+          "speciality": "property portal",
+          "grade": "not known"
+        },
+        {
+          "handle": "@allsoppandallsopp",
+          "site": "https://www.allsoppandallsopp.com",
+          "reason": "Award-winning Dubai agency, per its site",
+          "speciality": "brokerage",
+          "grade": "premium"
+        }
+      ],
+      "study": {
+        "engagement": [
+          "Counts and post dates were not read: Instagram returned no",
+          "page to our reader, so engagement is not measured here."
+        ],
+        "howWeDoBetter": [
+          "Post in Arabic and English, keep a booking link in every bio,",
+          "plan around Ramadan, Eid and National Day, and open each post",
+          "with one proof."
+        ],
+        "whoLeads": [
+          "Developers (Emaar, Nakheel, Binghatti) set the look; Property",
+          "Finder owns search; Allsopp & Allsopp is the agency voice."
+        ],
+        "whyTheyWin": [
+          "Developers own the product, so every launch is their own",
+          "content. The portal and the agency win by trust: the portal by",
+          "listings, the agency by its Dubai record and awards claim on",
+          "its own site."
+        ],
+        "contentAndHooks": [
+          "Sites lead with Dubai address, community and brand names",
+          "(Emaar; Nakheel; Binghatti \"Luxury Real Estate Developer in",
+          "Dubai\"). Post formats are not read."
+        ]
+      },
+      "source": [
+        "Handles come from links on each brand's own site; no handle is",
+        "guessed. Instagram pages could not be read by our tools, so",
+        "posts, counts and dates are not read. Read on 2026-12-21."
+      ],
+      "readOn": "2026-12-21",
+      "signedBy": null
     },
     {
       "category": "clinics-and-dental",
-      "accounts": [],
-      "readOn": null,
-      "signedBy": null,
-      "pending": "Built on first use by the trend-analyst."
+      "accounts": [
+        {
+          "handle": "@mediclinicme",
+          "site": "https://www.mediclinic.ae",
+          "reason": "Hospitals and clinics in Dubai, Abu Dhabi, Al Ain",
+          "speciality": "hospital group",
+          "grade": "premium"
+        },
+        {
+          "handle": "@aster_hospital",
+          "site": "https://www.asterhospitals.ae",
+          "reason": "Multispeciality hospital group, Dubai",
+          "speciality": "hospital group",
+          "grade": "mid"
+        },
+        {
+          "handle": "@medcareae",
+          "site": "https://www.medcare.ae",
+          "reason": "Hospitals and clinics in Dubai and Sharjah",
+          "speciality": "hospital group",
+          "grade": "mid"
+        },
+        {
+          "handle": "@cosmesurge",
+          "site": "https://www.cosmesurge.com",
+          "reason": "Plastic, aesthetic and dermatology clinics, UAE",
+          "speciality": "aesthetic clinic",
+          "grade": "premium"
+        },
+        {
+          "handle": "@clevelandclinicabudhabi",
+          "site": "https://www.clevelandclinicabudhabi.ae",
+          "reason": "Hospital, Abu Dhabi (nearest kind, not Dubai)",
+          "speciality": "hospital",
+          "grade": "premium"
+        }
+      ],
+      "study": {
+        "engagement": [
+          "Counts and post dates were not read: Instagram returned no",
+          "page to our reader, so engagement is not measured here."
+        ],
+        "howWeDoBetter": [
+          "Post in Arabic and English, keep a booking link in every bio,",
+          "plan around Ramadan, Eid and National Day, and open each post",
+          "with one proof."
+        ],
+        "whoLeads": [
+          "Hospital groups lead the field (Mediclinic, Aster, Medcare);",
+          "CosmeSurge leads the aesthetic side. No dental brand could be",
+          "read."
+        ],
+        "whyTheyWin": [
+          "They show breadth and access: many sites, many specialities, a",
+          "way to book. The aesthetic clinic sells a visible result."
+        ],
+        "contentAndHooks": [
+          "Sites lead with locations, doctors and specialities, and a way",
+          "to book. Clinical claims and offers are not read from posts."
+        ]
+      },
+      "source": [
+        "Handles come from links on each brand's own site; no handle is",
+        "guessed. Instagram pages could not be read by our tools, so",
+        "posts, counts and dates are not read. Read on 2026-12-21.",
+        "Dental: Dr Michael's and Biolite sites did not load, so no",
+        "dental brand is listed; one Abu Dhabi account is the nearest",
+        "kind. Medical advertising rules apply to anything we write."
+      ],
+      "readOn": "2026-12-21",
+      "signedBy": null
     },
     {
       "category": "beauty-and-salons",
-      "accounts": [],
-      "readOn": null,
-      "signedBy": null,
-      "pending": "Built on first use by the trend-analyst."
+      "accounts": [
+        {
+          "handle": "@tipsandtoesme",
+          "site": "https://www.tipsandtoes.com",
+          "reason": "Salon and spa chain, hair, nails and skin",
+          "speciality": "salon chain",
+          "grade": "mid"
+        },
+        {
+          "handle": "@pastelssalon",
+          "site": "https://www.pastels-salon.com",
+          "reason": "Hair, skin and nails salon, Dubai",
+          "speciality": "ladies salon",
+          "grade": "mid"
+        },
+        {
+          "handle": "@story92.dubai",
+          "site": "https://story92.com",
+          "reason": "Beauty lounge in Umm Suqeim with home service",
+          "speciality": "ladies salon",
+          "grade": "premium"
+        },
+        {
+          "handle": "@sistersbl",
+          "site": "https://sistersbeautylounge.com",
+          "reason": "Luxury ladies salon: hair, nails, brows, facials",
+          "speciality": "ladies salon",
+          "grade": "premium"
+        },
+        {
+          "handle": "@sephoramiddleeast",
+          "site": "https://www.sephora.me",
+          "reason": "Beauty retail, regional account (nearest kind)",
+          "speciality": "beauty retail",
+          "grade": "premium"
+        }
+      ],
+      "study": {
+        "engagement": [
+          "Counts and post dates were not read: Instagram returned no",
+          "page to our reader, so engagement is not measured here."
+        ],
+        "howWeDoBetter": [
+          "Post in Arabic and English, keep a booking link in every bio,",
+          "plan around Ramadan, Eid and National Day, and open each post",
+          "with one proof."
+        ],
+        "whoLeads": [
+          "Chain salons (Tips & Toes) and specialist hair-colour or",
+          "lounge salons (Pastels, Story92, Sisters)."
+        ],
+        "whyTheyWin": [
+          "One clear speciality and a place people can book: colour, a",
+          "nail and brow lounge, or a lounge with home visits; Pastels",
+          "sells a full salon under one roof."
+        ],
+        "contentAndHooks": [
+          "Site hooks: \"award-winning\" (Tips & Toes, Sisters),",
+          "\"professionals in every domain of hairstyling, skin care\"",
+          "(Pastels), home service (Story92). Before and after posts are",
+          "not read."
+        ]
+      },
+      "source": [
+        "Handles come from links on each brand's own site; no handle is",
+        "guessed. Instagram pages could not be read by our tools, so",
+        "posts, counts and dates are not read. Read on 2026-12-21.",
+        "Sisters handle is the one linked from its site; Sephora is a",
+        "regional account, kept as the nearest kind. Salon posts show",
+        "people: ask consent before using a client picture."
+      ],
+      "readOn": "2026-12-21",
+      "signedBy": null
     },
     {
       "category": "fitness-and-wellness",
-      "accounts": [],
-      "readOn": null,
-      "signedBy": null,
-      "pending": "Built on first use by the trend-analyst."
+      "accounts": [
+        {
+          "handle": "@binousgym_",
+          "site": "https://www.binousgym.com",
+          "reason": "Al Quoz bodybuilding and fitness gym",
+          "speciality": "bodybuilding gym",
+          "grade": "not known"
+        },
+        {
+          "handle": "@1rebel_uae",
+          "site": "https://www.1rebel.ae",
+          "reason": "High-intensity classes in a luxury studio",
+          "speciality": "boutique studio",
+          "grade": "premium"
+        },
+        {
+          "handle": "@gymnation_me",
+          "site": "https://www.gymnation.com",
+          "reason": "Large free-class gym chain, open 24 hours",
+          "speciality": "gym chain",
+          "grade": "value"
+        },
+        {
+          "handle": "@reformathletica",
+          "site": "https://www.reformathletica.com",
+          "reason": "Pilates and Lagree studio, Dubai",
+          "speciality": "pilates studio",
+          "grade": "premium"
+        },
+        {
+          "handle": "@fitrepublikae",
+          "site": "https://fitrepublik.com",
+          "reason": "Sports-city gym, swimming and martial arts",
+          "speciality": "gym and sports",
+          "grade": "mid"
+        }
+      ],
+      "study": {
+        "engagement": [
+          "Counts and post dates were not read: Instagram returned no",
+          "page to our reader, so engagement is not measured here."
+        ],
+        "howWeDoBetter": [
+          "Post in Arabic and English, keep a booking link in every bio,",
+          "plan around Ramadan, Eid and National Day, and open each post",
+          "with one proof."
+        ],
+        "whoLeads": [
+          "GymNation leads on scale; 1Rebel and Reform Athletica lead the",
+          "boutique studio side; Binous and FitRepublik hold a place",
+          "each."
+        ],
+        "whyTheyWin": [
+          "The chain sells access: many sites and free classes. The",
+          "studios sell one method each (high intensity, Pilates,",
+          "Lagree). Binous sells size and a bodybuilding name."
+        ],
+        "contentAndHooks": [
+          "Site hooks: \"400+ free classes\" (GymNation), \"high-intensity",
+          "workouts\" and luxury facilities (1Rebel), Pilates and Lagree",
+          "(Reform Athletica). Post formats are not read."
+        ]
+      },
+      "source": [
+        "Handles come from links on each brand's own site; no handle is",
+        "guessed. Instagram pages could not be read by our tools, so",
+        "posts, counts and dates are not read. Read on 2026-12-21.",
+        "Gold's Gym UAE showed no handle. Fitness First and Warehouse",
+        "Gym refused our capture, so they were replaced."
+      ],
+      "readOn": "2026-12-21",
+      "signedBy": null
     },
     {
       "category": "fashion-and-retail",
-      "accounts": [],
-      "readOn": null,
-      "signedBy": null,
-      "pending": "Built on first use by the trend-analyst."
+      "accounts": [
+        {
+          "handle": "@bambah",
+          "site": "https://www.bambah.com",
+          "reason": "Boutique born in Dubai: women, children, home",
+          "speciality": "boutique",
+          "grade": "premium"
+        },
+        {
+          "handle": "@bloomingdalesme",
+          "site": "https://www.bloomingdales.ae",
+          "reason": "Department store for luxury fashion and beauty",
+          "speciality": "department store",
+          "grade": "luxury"
+        },
+        {
+          "handle": "@ounass",
+          "site": "https://www.ounass.ae",
+          "reason": "Luxury online shopping with 2 hour delivery in Dubai",
+          "speciality": "luxury e-commerce",
+          "grade": "luxury"
+        },
+        {
+          "handle": "@thedubaimall",
+          "site": "https://www.thedubaimall.com",
+          "reason": "Dubai Mall: shopping and events",
+          "speciality": "mall",
+          "grade": "premium"
+        },
+        {
+          "handle": "@ikeauae",
+          "site": "https://www.ikea.com/ae",
+          "reason": "Furniture and home store, UAE account",
+          "speciality": "home retail",
+          "grade": "value"
+        }
+      ],
+      "study": {
+        "engagement": [
+          "Counts and post dates were not read: Instagram returned no",
+          "page to our reader, so engagement is not measured here."
+        ],
+        "howWeDoBetter": [
+          "Post in Arabic and English, keep a booking link in every bio,",
+          "plan around Ramadan, Eid and National Day, and open each post",
+          "with one proof."
+        ],
+        "whoLeads": [
+          "A department store, a mall, an online luxury store and one",
+          "home-grown boutique lead; they sell different things but share",
+          "the same buyers."
+        ],
+        "whyTheyWin": [
+          "Range and place: the mall and the department store bring many",
+          "brands in one feed; Bambah wins by a clear look and a Dubai",
+          "origin."
+        ],
+        "contentAndHooks": [
+          "Site hooks: \"Born in Dubai\" (Bambah), free shipping and cash",
+          "on delivery (Bloomingdale's UAE), 2 hour delivery in Dubai",
+          "(Ounass). Posts are not read."
+        ]
+      },
+      "source": [
+        "Handles come from links on each brand's own site; no handle is",
+        "guessed. Instagram pages could not be read by our tools, so",
+        "posts, counts and dates are not read. Read on 2026-12-21."
+      ],
+      "readOn": "2026-12-21",
+      "signedBy": null
     },
     {
       "category": "hotels-and-hospitality",
-      "accounts": [],
-      "readOn": null,
-      "signedBy": null,
-      "pending": "Built on first use by the trend-analyst."
+      "accounts": [
+        {
+          "handle": "@jumeirah",
+          "site": "https://www.jumeirah.com",
+          "reason": "Dubai-based luxury hotel group",
+          "speciality": "hotel group",
+          "grade": "luxury"
+        },
+        {
+          "handle": "@atlantisthepalm",
+          "site": "https://www.atlantis.com/atlantis-the-palm",
+          "reason": "Resort on the Palm, rooms and experiences",
+          "speciality": "resort",
+          "grade": "luxury"
+        },
+        {
+          "handle": "@oothepalm",
+          "site": "https://www.oneandonlyresorts.com/the-palm",
+          "reason": "Boutique beach resort on Palm Jumeirah",
+          "speciality": "resort",
+          "grade": "luxury"
+        },
+        {
+          "handle": "@addresshotels",
+          "site": "https://www.addresshotels.com",
+          "reason": "Address Hotels + Resorts, luxury stays",
+          "speciality": "hotel group",
+          "grade": "luxury"
+        },
+        {
+          "handle": "@armanihoteldxb",
+          "site": "https://www.armanihotels.com",
+          "reason": "Armani Hotel Dubai",
+          "speciality": "hotel",
+          "grade": "luxury"
+        }
+      ],
+      "study": {
+        "engagement": [
+          "Counts and post dates were not read: Instagram returned no",
+          "page to our reader, so engagement is not measured here."
+        ],
+        "howWeDoBetter": [
+          "Post in Arabic and English, keep a booking link in every bio,",
+          "plan around Ramadan, Eid and National Day, and open each post",
+          "with one proof."
+        ],
+        "whoLeads": [
+          "Jumeirah and Atlantis lead on scale; One&Only, Address and",
+          "Armani lead on a clear identity."
+        ],
+        "whyTheyWin": [
+          "They sell one setting each: the beach, the palm, the tower, a",
+          "designer name. Their sites push direct booking."
+        ],
+        "contentAndHooks": [
+          "Site hooks: \"luxury boutique beach resort\" with",
+          "Michelin-starred dining (One&Only), \"book directly\" (Address),",
+          "designer vision (Armani). Posts are not read."
+        ]
+      },
+      "source": [
+        "Handles come from links on each brand's own site; no handle is",
+        "guessed. Instagram pages could not be read by our tools, so",
+        "posts, counts and dates are not read. Read on 2026-12-21."
+      ],
+      "readOn": "2026-12-21",
+      "signedBy": null
     },
     {
       "category": "automotive",
-      "accounts": [],
-      "readOn": null,
-      "signedBy": null,
-      "pending": "Built on first use by the trend-analyst."
+      "accounts": [
+        {
+          "handle": "@zigwheels_uae",
+          "site": "https://www.zigwheels.ae",
+          "reason": "Car comparison portal: specs, reviews, launches",
+          "speciality": "car portal",
+          "grade": "not known"
+        },
+        {
+          "handle": "@lexusuae",
+          "site": "https://www.lexus.ae",
+          "reason": "Lexus new and used, Al-Futtaim Motors",
+          "speciality": "car dealer",
+          "grade": "premium"
+        },
+        {
+          "handle": "@dubicars",
+          "site": "https://www.dubicars.com",
+          "reason": "Car portal: new and used listings",
+          "speciality": "car portal",
+          "grade": "not known"
+        },
+        {
+          "handle": "@gocarswitch",
+          "site": "https://www.carswitch.com",
+          "reason": "Used cars with inspection reports",
+          "speciality": "used cars",
+          "grade": "mid"
+        },
+        {
+          "handle": "@alfuttaim",
+          "site": "https://www.alfuttaim.com",
+          "reason": "UAE group with a car arm (group account)",
+          "speciality": "motor group",
+          "grade": "premium"
+        }
+      ],
+      "study": {
+        "engagement": [
+          "Counts and post dates were not read: Instagram returned no",
+          "page to our reader, so engagement is not measured here."
+        ],
+        "howWeDoBetter": [
+          "Post in Arabic and English, keep a booking link in every bio,",
+          "plan around Ramadan, Eid and National Day, and open each post",
+          "with one proof."
+        ],
+        "whoLeads": [
+          "One dealer tied to a car brand (Lexus via Al-Futtaim), a motor",
+          "group, and three sites that list or compare cars (DubiCars,",
+          "CarSwitch, ZigWheels)."
+        ],
+        "whyTheyWin": [
+          "The dealer owns the showroom and the name; the portals win by",
+          "stock, comparison and trust steps such as inspection reports."
+        ],
+        "contentAndHooks": [
+          "Site hooks: compare specs and reviews across brands",
+          "(ZigWheels), inspection reports (CarSwitch), a large verified",
+          "stock (DubiCars). Posts are not read."
+        ]
+      },
+      "source": [
+        "Handles come from links on each brand's own site; no handle is",
+        "guessed. Instagram pages could not be read by our tools, so",
+        "posts, counts and dates are not read. Read on 2026-12-21.",
+        "Al-Futtaim is a group account, not car only. Gargash refused",
+        "our capture and was replaced."
+      ],
+      "readOn": "2026-12-21",
+      "signedBy": null
     },
     {
       "category": "education-and-training",
-      "accounts": [],
-      "readOn": null,
-      "signedBy": null,
-      "pending": "Built on first use by the trend-analyst."
+      "accounts": [
+        {
+          "handle": "@gems_education",
+          "site": "https://www.gemseducation.com",
+          "reason": "School group, many schools",
+          "speciality": "school group",
+          "grade": "mid"
+        },
+        {
+          "handle": "@taaleemuae",
+          "site": "https://www.taaleem.ae",
+          "reason": "International schools provider, UAE",
+          "speciality": "school group",
+          "grade": "premium"
+        },
+        {
+          "handle": "@jessdubaischool",
+          "site": "https://www.jess.sch.ae",
+          "reason": "Jess Dubai school",
+          "speciality": "school",
+          "grade": "premium"
+        },
+        {
+          "handle": "@audubai",
+          "site": "https://www.aud.edu",
+          "reason": "American University in Dubai",
+          "speciality": "university",
+          "grade": "premium"
+        },
+        {
+          "handle": "@ausharjah",
+          "site": "https://www.aus.edu",
+          "reason": "American University of Sharjah",
+          "speciality": "university",
+          "grade": "premium"
+        }
+      ],
+      "study": {
+        "engagement": [
+          "Counts and post dates were not read: Instagram returned no",
+          "page to our reader, so engagement is not measured here."
+        ],
+        "howWeDoBetter": [
+          "Post in Arabic and English, keep a booking link in every bio,",
+          "plan around Ramadan, Eid and National Day, and open each post",
+          "with one proof."
+        ],
+        "whoLeads": [
+          "Two school groups (GEMS, Taaleem), one school (Jess) and two",
+          "universities (AUD, AUS)."
+        ],
+        "whyTheyWin": [
+          "They sell a curriculum and a campus to parents and students;",
+          "the university sites lead with the degree and campus life."
+        ],
+        "contentAndHooks": [
+          "Site hooks: \"Get Life Ready\" (AUD), liberal arts (AUS). Posts",
+          "are not read."
+        ]
+      },
+      "source": [
+        "Handles come from links on each brand's own site; no handle is",
+        "guessed. Instagram pages could not be read by our tools, so",
+        "posts, counts and dates are not read. Read on 2026-12-21.",
+        "Child pictures need parent consent; no school claim of rank is",
+        "repeated."
+      ],
+      "readOn": "2026-12-21",
+      "signedBy": null
     },
     {
       "category": "professional-services",
-      "accounts": [],
-      "readOn": null,
-      "signedBy": null,
-      "pending": "Built on first use by the trend-analyst."
+      "accounts": [
+        {
+          "handle": "@virtuzone",
+          "site": "https://www.virtuzone.com",
+          "reason": "Business setup in Dubai and the UAE",
+          "speciality": "business setup",
+          "grade": "mid"
+        },
+        {
+          "handle": "@meydanfreezone",
+          "site": "https://www.meydanfz.ae",
+          "reason": "Free-zone company formation, Dubai",
+          "speciality": "business setup",
+          "grade": "mid"
+        },
+        {
+          "handle": "@shuraabusinesssetup",
+          "site": "https://www.shuraa.com",
+          "reason": "Business setup since 2001",
+          "speciality": "business setup",
+          "grade": "mid"
+        },
+        {
+          "handle": "@creativezonedxb",
+          "site": "https://www.creativezone.ae",
+          "reason": "Company formation, licences and visas",
+          "speciality": "business setup",
+          "grade": "mid"
+        },
+        {
+          "handle": "@kpmglowergulf",
+          "site": "https://kpmg.com/ae",
+          "reason": "Audit, tax and advisory in the UAE",
+          "speciality": "audit and advisory",
+          "grade": "premium"
+        }
+      ],
+      "study": {
+        "engagement": [
+          "Counts and post dates were not read: Instagram returned no",
+          "page to our reader, so engagement is not measured here."
+        ],
+        "howWeDoBetter": [
+          "Post in Arabic and English, keep a booking link in every bio,",
+          "plan around Ramadan, Eid and National Day, and open each post",
+          "with one proof."
+        ],
+        "whoLeads": [
+          "Business-setup firms lead on social reach; the audit and",
+          "advisory networks (KPMG, Grant Thornton, Baker Tilly) show",
+          "less."
+        ],
+        "whyTheyWin": [
+          "Setup firms sell a simple outcome (get licensed) with a free",
+          "consultation; the big firms sell trust and expertise."
+        ],
+        "contentAndHooks": [
+          "Site hooks: \"since 2001\", \"#1 partner for business setup\",",
+          "\"free consultation\". Post formats are not read."
+        ]
+      },
+      "source": [
+        "Handles come from links on each brand's own site; no handle is",
+        "guessed. Instagram pages could not be read by our tools, so",
+        "posts, counts and dates are not read. Read on 2026-12-21.",
+        "Grant Thornton, Baker Tilly and Crowe also link handles; KPMG",
+        "chosen as the audit voice."
+      ],
+      "readOn": "2026-12-21",
+      "signedBy": null
     },
     {
       "category": "legal-services",
       "emirate": "abu-dhabi",
-      "accounts": [],
-      "readOn": null,
-      "signedBy": null,
-      "pending": "Built on first use by the trend-analyst."
+      "accounts": [
+        {
+          "handle": "@altamimicompany",
+          "site": "https://www.tamimi.com",
+          "reason": "Region-wide corporate firm, Dubai bar",
+          "speciality": "law firm",
+          "grade": "premium"
+        },
+        {
+          "handle": "@galadarilaw",
+          "site": "https://www.galadarilaw.com",
+          "reason": "Dubai firm of advocates and consultants",
+          "speciality": "law firm",
+          "grade": "premium"
+        },
+        {
+          "handle": "@unitedadvocates",
+          "site": "https://united-advocates.com",
+          "reason": "Dubai firm, founded 2004 per its site",
+          "speciality": "law firm",
+          "grade": "not known"
+        },
+        {
+          "handle": "@askthelawdubaiuae",
+          "site": "https://askthelaw.ae",
+          "reason": "Dubai firm of Emirati advocates",
+          "speciality": "law firm",
+          "grade": "not known"
+        },
+        {
+          "handle": "@raalc_group",
+          "site": "https://www.raalc.ae",
+          "reason": "Dubai law firm, litigation and corporate",
+          "speciality": "law firm",
+          "grade": "not known"
+        }
+      ],
+      "study": {
+        "engagement": [
+          "Counts and post dates were not read: Instagram returned no",
+          "page to our reader, so engagement is not measured here."
+        ],
+        "howWeDoBetter": [
+          "Post in Arabic and English, keep a booking link in every bio,",
+          "plan around Ramadan, Eid and National Day, and open each post",
+          "with one proof."
+        ],
+        "whoLeads": [
+          "No Abu Dhabi-office firm with a readable handle could be",
+          "captured. Dubai firms set the bar the playbook uses for every",
+          "emirate."
+        ],
+        "whyTheyWin": [
+          "A firm wins by showing a named practice and a local office on",
+          "its site: litigation, disputes, family and company matters,",
+          "with Arabic and English."
+        ],
+        "contentAndHooks": [
+          "Site hooks are the practice list and the office address; the",
+          "posts are not read. Anything we write follows the lawyer's own",
+          "licence rules and makes no promise of outcome."
+        ]
+      },
+      "source": [
+        "Handles come from links on each brand's own site; no handle is",
+        "guessed. Instagram pages could not be read by our tools, so",
+        "posts, counts and dates are not read. Read on 2026-12-21.",
+        "Abu Dhabi: Hadef & Partners, Al Aidarous, Law House and Al",
+        "Rowaad sites were read but show no Instagram link, so they are",
+        "not listed. Dubai accounts fill the list as the nearest kind,",
+        "as the playbook allows (never another country)."
+      ],
+      "readOn": "2026-12-21",
+      "signedBy": null
     },
     {
       "category": "legal-services",
       "emirate": "dubai",
-      "accounts": [],
-      "readOn": null,
-      "signedBy": null,
-      "pending": "Built on first use by the trend-analyst."
+      "accounts": [
+        {
+          "handle": "@altamimicompany",
+          "site": "https://www.tamimi.com",
+          "reason": "Region-wide corporate firm, Dubai bar",
+          "speciality": "law firm",
+          "grade": "premium"
+        },
+        {
+          "handle": "@galadarilaw",
+          "site": "https://www.galadarilaw.com",
+          "reason": "Dubai firm of advocates and consultants",
+          "speciality": "law firm",
+          "grade": "premium"
+        },
+        {
+          "handle": "@unitedadvocates",
+          "site": "https://united-advocates.com",
+          "reason": "Dubai firm, founded 2004 per its site",
+          "speciality": "law firm",
+          "grade": "not known"
+        },
+        {
+          "handle": "@askthelawdubaiuae",
+          "site": "https://askthelaw.ae",
+          "reason": "Dubai firm of Emirati advocates",
+          "speciality": "law firm",
+          "grade": "not known"
+        },
+        {
+          "handle": "@raalc_group",
+          "site": "https://www.raalc.ae",
+          "reason": "Dubai law firm, litigation and corporate",
+          "speciality": "law firm",
+          "grade": "not known"
+        }
+      ],
+      "study": {
+        "engagement": [
+          "Counts and post dates were not read: Instagram returned no",
+          "page to our reader, so engagement is not measured here."
+        ],
+        "howWeDoBetter": [
+          "Post in Arabic and English, keep a booking link in every bio,",
+          "plan around Ramadan, Eid and National Day, and open each post",
+          "with one proof."
+        ],
+        "whoLeads": [
+          "Al Tamimi and Galadari lead. Dubai firms set the bar the",
+          "playbook uses for every emirate."
+        ],
+        "whyTheyWin": [
+          "A firm wins by showing a named practice and a local office on",
+          "its site: litigation, disputes, family and company matters,",
+          "with Arabic and English."
+        ],
+        "contentAndHooks": [
+          "Site hooks are the practice list and the office address; the",
+          "posts are not read. Anything we write follows the lawyer's own",
+          "licence rules and makes no promise of outcome."
+        ]
+      },
+      "source": [
+        "Handles come from links on each brand's own site; no handle is",
+        "guessed. Instagram pages could not be read by our tools, so",
+        "posts, counts and dates are not read. Read on 2026-12-21.",
+        "Dubai: Hadef, Clyde & Co and Al Rowaad sites show no linked",
+        "handle. Dubai is the bar for every emirate."
+      ],
+      "readOn": "2026-12-21",
+      "signedBy": null
     },
     {
       "category": "legal-services",
       "emirate": "sharjah",
-      "accounts": [],
-      "readOn": null,
-      "signedBy": null,
-      "pending": "Built on first use by the trend-analyst."
+      "accounts": [
+        {
+          "handle": "@altamimicompany",
+          "site": "https://www.tamimi.com",
+          "reason": "Region-wide corporate firm, Dubai bar",
+          "speciality": "law firm",
+          "grade": "premium"
+        },
+        {
+          "handle": "@galadarilaw",
+          "site": "https://www.galadarilaw.com",
+          "reason": "Dubai firm of advocates and consultants",
+          "speciality": "law firm",
+          "grade": "premium"
+        },
+        {
+          "handle": "@unitedadvocates",
+          "site": "https://united-advocates.com",
+          "reason": "Dubai firm, founded 2004 per its site",
+          "speciality": "law firm",
+          "grade": "not known"
+        },
+        {
+          "handle": "@askthelawdubaiuae",
+          "site": "https://askthelaw.ae",
+          "reason": "Dubai firm of Emirati advocates",
+          "speciality": "law firm",
+          "grade": "not known"
+        },
+        {
+          "handle": "@raalc_group",
+          "site": "https://www.raalc.ae",
+          "reason": "Dubai law firm, litigation and corporate",
+          "speciality": "law firm",
+          "grade": "not known"
+        }
+      ],
+      "study": {
+        "engagement": [
+          "Counts and post dates were not read: Instagram returned no",
+          "page to our reader, so engagement is not measured here."
+        ],
+        "howWeDoBetter": [
+          "Post in Arabic and English, keep a booking link in every bio,",
+          "plan around Ramadan, Eid and National Day, and open each post",
+          "with one proof."
+        ],
+        "whoLeads": [
+          "No Sharjah-office firm with a readable handle could be",
+          "captured. Dubai firms set the bar the playbook uses for every",
+          "emirate."
+        ],
+        "whyTheyWin": [
+          "A firm wins by showing a named practice and a local office on",
+          "its site: litigation, disputes, family and company matters,",
+          "with Arabic and English."
+        ],
+        "contentAndHooks": [
+          "Site hooks are the practice list and the office address; the",
+          "posts are not read. Anything we write follows the lawyer's own",
+          "licence rules and makes no promise of outcome."
+        ]
+      },
+      "source": [
+        "Handles come from links on each brand's own site; no handle is",
+        "guessed. Instagram pages could not be read by our tools, so",
+        "posts, counts and dates are not read. Read on 2026-12-21.",
+        "Sharjah: Bin Eid and BSA name a Sharjah office but refused our",
+        "capture; NJA shows no handle. Dubai accounts fill the list as",
+        "the nearest kind, as the playbook allows (never another",
+        "country)."
+      ],
+      "readOn": "2026-12-21",
+      "signedBy": null
     },
     {
       "category": "legal-services",
       "emirate": "ajman",
-      "accounts": [],
-      "readOn": null,
-      "signedBy": null,
-      "pending": "Built on first use by the trend-analyst."
+      "accounts": [
+        {
+          "handle": "@altamimicompany",
+          "site": "https://www.tamimi.com",
+          "reason": "Region-wide corporate firm, Dubai bar",
+          "speciality": "law firm",
+          "grade": "premium"
+        },
+        {
+          "handle": "@galadarilaw",
+          "site": "https://www.galadarilaw.com",
+          "reason": "Dubai firm of advocates and consultants",
+          "speciality": "law firm",
+          "grade": "premium"
+        },
+        {
+          "handle": "@unitedadvocates",
+          "site": "https://united-advocates.com",
+          "reason": "Dubai firm, founded 2004 per its site",
+          "speciality": "law firm",
+          "grade": "not known"
+        },
+        {
+          "handle": "@askthelawdubaiuae",
+          "site": "https://askthelaw.ae",
+          "reason": "Dubai firm of Emirati advocates",
+          "speciality": "law firm",
+          "grade": "not known"
+        },
+        {
+          "handle": "@raalc_group",
+          "site": "https://www.raalc.ae",
+          "reason": "Dubai law firm, litigation and corporate",
+          "speciality": "law firm",
+          "grade": "not known"
+        }
+      ],
+      "study": {
+        "engagement": [
+          "Counts and post dates were not read: Instagram returned no",
+          "page to our reader, so engagement is not measured here."
+        ],
+        "howWeDoBetter": [
+          "Post in Arabic and English, keep a booking link in every bio,",
+          "plan around Ramadan, Eid and National Day, and open each post",
+          "with one proof."
+        ],
+        "whoLeads": [
+          "No Ajman-office firm with a readable handle was found. Dubai",
+          "firms set the bar the playbook uses for every emirate."
+        ],
+        "whyTheyWin": [
+          "A firm wins by showing a named practice and a local office on",
+          "its site: litigation, disputes, family and company matters,",
+          "with Arabic and English."
+        ],
+        "contentAndHooks": [
+          "Site hooks are the practice list and the office address; the",
+          "posts are not read. Anything we write follows the lawyer's own",
+          "licence rules and makes no promise of outcome."
+        ]
+      },
+      "source": [
+        "Handles come from links on each brand's own site; no handle is",
+        "guessed. Instagram pages could not be read by our tools, so",
+        "posts, counts and dates are not read. Read on 2026-12-21.",
+        "Ajman: the firms' own sites were unreadable or showed no",
+        "handle. Dubai accounts fill the list as the nearest kind, as",
+        "the playbook allows (never another country)."
+      ],
+      "readOn": "2026-12-21",
+      "signedBy": null
     },
     {
       "category": "legal-services",
       "emirate": "umm-al-quwain",
-      "accounts": [],
-      "readOn": null,
-      "signedBy": null,
-      "pending": "Built on first use by the trend-analyst."
+      "accounts": [
+        {
+          "handle": "@altamimicompany",
+          "site": "https://www.tamimi.com",
+          "reason": "Region-wide corporate firm, Dubai bar",
+          "speciality": "law firm",
+          "grade": "premium"
+        },
+        {
+          "handle": "@galadarilaw",
+          "site": "https://www.galadarilaw.com",
+          "reason": "Dubai firm of advocates and consultants",
+          "speciality": "law firm",
+          "grade": "premium"
+        },
+        {
+          "handle": "@unitedadvocates",
+          "site": "https://united-advocates.com",
+          "reason": "Dubai firm, founded 2004 per its site",
+          "speciality": "law firm",
+          "grade": "not known"
+        },
+        {
+          "handle": "@askthelawdubaiuae",
+          "site": "https://askthelaw.ae",
+          "reason": "Dubai firm of Emirati advocates",
+          "speciality": "law firm",
+          "grade": "not known"
+        },
+        {
+          "handle": "@raalc_group",
+          "site": "https://www.raalc.ae",
+          "reason": "Dubai law firm, litigation and corporate",
+          "speciality": "law firm",
+          "grade": "not known"
+        }
+      ],
+      "study": {
+        "engagement": [
+          "Counts and post dates were not read: Instagram returned no",
+          "page to our reader, so engagement is not measured here."
+        ],
+        "howWeDoBetter": [
+          "Post in Arabic and English, keep a booking link in every bio,",
+          "plan around Ramadan, Eid and National Day, and open each post",
+          "with one proof."
+        ],
+        "whoLeads": [
+          "No Umm Al Quwain firm with a readable handle was found; the",
+          "Ask The Law site says its lawyers act across the UAE. Dubai",
+          "firms set the bar the playbook uses for every emirate."
+        ],
+        "whyTheyWin": [
+          "A firm wins by showing a named practice and a local office on",
+          "its site: litigation, disputes, family and company matters,",
+          "with Arabic and English."
+        ],
+        "contentAndHooks": [
+          "Site hooks are the practice list and the office address; the",
+          "posts are not read. Anything we write follows the lawyer's own",
+          "licence rules and makes no promise of outcome."
+        ]
+      },
+      "source": [
+        "Handles come from links on each brand's own site; no handle is",
+        "guessed. Instagram pages could not be read by our tools, so",
+        "posts, counts and dates are not read. Read on 2026-12-21.",
+        "Umm Al Quwain: only directories were found. Dubai accounts",
+        "fill the list as the nearest kind, as the playbook allows",
+        "(never another country)."
+      ],
+      "readOn": "2026-12-21",
+      "signedBy": null
     },
     {
       "category": "legal-services",
       "emirate": "ras-al-khaimah",
-      "accounts": [],
-      "readOn": null,
-      "signedBy": null,
-      "pending": "Built on first use by the trend-analyst."
+      "accounts": [
+        {
+          "handle": "@rakadvocates",
+          "site": "https://rakadvocates.com",
+          "reason": "Ras Al Khaimah advocates, Arabic site",
+          "speciality": "law firm",
+          "grade": "not known"
+        },
+        {
+          "handle": "@dr.ahmedalmheiri.law",
+          "site": "https://drahmedalmheiri.com",
+          "reason": "Law firm in Ras Al Khaimah and Dubai",
+          "speciality": "law firm",
+          "grade": "not known"
+        },
+        {
+          "handle": "@lawyer.alzaabi",
+          "site": "https://alzaabiadvocate.com",
+          "reason": "Law offices in Ras Al Khaimah",
+          "speciality": "law firm",
+          "grade": "not known"
+        },
+        {
+          "handle": "@altamimicompany",
+          "site": "https://www.tamimi.com",
+          "reason": "Region-wide corporate firm, Dubai bar",
+          "speciality": "law firm",
+          "grade": "premium"
+        },
+        {
+          "handle": "@galadarilaw",
+          "site": "https://www.galadarilaw.com",
+          "reason": "Dubai firm of advocates and consultants",
+          "speciality": "law firm",
+          "grade": "premium"
+        }
+      ],
+      "study": {
+        "engagement": [
+          "Counts and post dates were not read: Instagram returned no",
+          "page to our reader, so engagement is not measured here."
+        ],
+        "howWeDoBetter": [
+          "Post in Arabic and English, keep a booking link in every bio,",
+          "plan around Ramadan, Eid and National Day, and open each post",
+          "with one proof."
+        ],
+        "whoLeads": [
+          "RAK Advocates, Dr Ahmed Almheiri and Al Zaabi name Ras Al",
+          "Khaimah on their sites. Dubai firms set the bar the playbook",
+          "uses for every emirate."
+        ],
+        "whyTheyWin": [
+          "A firm wins by showing a named practice and a local office on",
+          "its site: litigation, disputes, family and company matters,",
+          "with Arabic and English."
+        ],
+        "contentAndHooks": [
+          "Site hooks are the practice list and the office address; the",
+          "posts are not read. Anything we write follows the lawyer's own",
+          "licence rules and makes no promise of outcome."
+        ]
+      },
+      "source": [
+        "Handles come from links on each brand's own site; no handle is",
+        "guessed. Instagram pages could not be read by our tools, so",
+        "posts, counts and dates are not read. Read on 2026-12-21.",
+        "Ras Al Khaimah: Aseel did not load and Jamal Al Najar showed",
+        "no handle. Bin Eid and BSA name RAK but refused capture."
+      ],
+      "readOn": "2026-12-21",
+      "signedBy": null
     },
     {
       "category": "legal-services",
       "emirate": "fujairah",
-      "accounts": [],
-      "readOn": null,
-      "signedBy": null,
-      "pending": "Built on first use by the trend-analyst."
+      "accounts": [
+        {
+          "handle": "@whitehouseadvocates",
+          "site": "https://whitehouseadvocates.com",
+          "reason": "Office in Town Centre, Fujairah",
+          "speciality": "law firm",
+          "grade": "not known"
+        },
+        {
+          "handle": "@altamimicompany",
+          "site": "https://www.tamimi.com",
+          "reason": "Region-wide corporate firm, Dubai bar",
+          "speciality": "law firm",
+          "grade": "premium"
+        },
+        {
+          "handle": "@galadarilaw",
+          "site": "https://www.galadarilaw.com",
+          "reason": "Dubai firm of advocates and consultants",
+          "speciality": "law firm",
+          "grade": "premium"
+        },
+        {
+          "handle": "@unitedadvocates",
+          "site": "https://united-advocates.com",
+          "reason": "Dubai firm, founded 2004 per its site",
+          "speciality": "law firm",
+          "grade": "not known"
+        },
+        {
+          "handle": "@askthelawdubaiuae",
+          "site": "https://askthelaw.ae",
+          "reason": "Dubai firm of Emirati advocates",
+          "speciality": "law firm",
+          "grade": "not known"
+        }
+      ],
+      "study": {
+        "engagement": [
+          "Counts and post dates were not read: Instagram returned no",
+          "page to our reader, so engagement is not measured here."
+        ],
+        "howWeDoBetter": [
+          "Post in Arabic and English, keep a booking link in every bio,",
+          "plan around Ramadan, Eid and National Day, and open each post",
+          "with one proof."
+        ],
+        "whoLeads": [
+          "White House Advocates names its Fujairah office on its site.",
+          "Dubai firms set the bar the playbook uses for every emirate."
+        ],
+        "whyTheyWin": [
+          "A firm wins by showing a named practice and a local office on",
+          "its site: litigation, disputes, family and company matters,",
+          "with Arabic and English."
+        ],
+        "contentAndHooks": [
+          "Site hooks are the practice list and the office address; the",
+          "posts are not read. Anything we write follows the lawyer's own",
+          "licence rules and makes no promise of outcome."
+        ]
+      },
+      "source": [
+        "Handles come from links on each brand's own site; no handle is",
+        "guessed. Instagram pages could not be read by our tools, so",
+        "posts, counts and dates are not read. Read on 2026-12-21.",
+        "Fujairah: other firms were found in directories only. Dubai",
+        "accounts fill the list as the nearest kind, as the playbook",
+        "allows (never another country)."
+      ],
+      "readOn": "2026-12-21",
+      "signedBy": null
     }
   ]
 }

@@ -2,10 +2,9 @@
  {"dir":"","files":[
   {"file":
    "PROVENANCE.md",
-   "hash":"68a0327201",
+   "hash":"dbb238040d",
    "tags":[
-   "skills","file","scripts","blender","line","nothing","read",
-   "repository"
+   "skills","file","read","scripts","agents","blender","folder","line"
   ],"sections":[
    [1,1,"Provenance: blender-camera-framing"],
    [15,2,"Vetting"],

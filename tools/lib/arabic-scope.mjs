@@ -159,6 +159,8 @@ export const RULES = [
   S('tools/lib/social-film-cases.mjs', 'test cases for the film checks'),
   S('tools/lib/social-motion-steps-cases.mjs',
     'test cases for the motion steps; a word to write on'),
+  S('tools/lib/social-design-cases.mjs',
+    'test cases for the design step; scripted writer, never sent'),
   S('tools/live/web-blocks/fixtures.mjs', 'fixtures of a live run'),
   S('tools/seat-sees-social-live.mjs', 'made-up client in a live run'),
   S('org/web-blocks.json',

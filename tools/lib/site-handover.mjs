@@ -10,6 +10,7 @@ import os from 'node:os';
 import path from 'node:path';
 import { applyTechnicalLayer } from './site-layer-apply.mjs';
 import { specFromPage } from './site-layer-spec.mjs';
+import { TOUCH_ICON } from './touch-icon.mjs';
 import { checkSeoGeoDir, ORIGIN_GATES } from './seo-geo-gates.mjs';
 import { listFiles } from './seo-geo-site.mjs';
 
@@ -64,6 +65,8 @@ export function handoverSite({ files, domain, hero, now }) {
       path.join(dir, 'index.html'), 'utf8'))?.[1] ?? 'site')
       .split(/\s[|–-]\s/)[0].trim();
     const got = pageSpecs(dir, { origin, now, name,
+      ...(fs.existsSync(path.join(dir, TOUCH_ICON))
+        ? { icon: `/${TOUCH_ICON}` } : {}),
       ...(heroFile ? { hero: heroFile, heroAlt: `${name} hero picture` }
         : {}) });
     if (got.why) return { ok: false, files, did: null,

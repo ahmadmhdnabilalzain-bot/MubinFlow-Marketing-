@@ -14,7 +14,8 @@ const ROWS = ['post-grade', 'clip-scrub', 'strands-hair', 'ktx2-model',
   'ui-motion-piece', 'layer-stack', 'blur-lens-effects', 'distort-effects',
   'distort-feedback', 'sdf-solid', 'shader-extra', 'scene-variables',
   'text-gl', 'cursor-image', 'bg-retro', 'gallery-fx', 'micro-tactile',
-  'paper-fx', 'webcam-grid', 'site-utils', 'lanyard', 'path-scrub'];
+  'paper-fx', 'webcam-grid', 'site-utils', 'lanyard', 'path-scrub',
+  'depth-relight', 'electric', 'text-glyph'];
 const all = Object.values(SETS).flatMap((s) => s.blocks);
 
 test('the orders ask for every block of the rows, each once', () => {
@@ -72,3 +73,22 @@ test('the door tells the maker a layer holds no src, and no share tags', () => {
   assert.match(maker.replace(/'\s*\+\s*'/g, ''),
     /no canonical, icon or og: tag/);
 });
+
+// W-GAP-BAN-FIT-A: the two blocks that once sat outside the catalogue
+// for the bans are reached by an order: the concept names them, the
+// maker is told of them, and a page built as the concept says is
+// accepted by the assembler with both mounted.
+test('an order picks electric and text-glyph and the page assembles',
+  async () => {
+    const { assemble } = await import('./lib/web-assemble.mjs');
+    const { mountOf, pageOf, FILES } = await import(
+      './live/web-capc-wire/mounts.mjs');
+    const fs2 = await import('node:fs'), os = await import('node:os');
+    const s = SETS.fit;
+    assert.deepEqual(s.blocks, ['electric', 'text-glyph']);
+    const html = pageOf([], s.blocks.map((id) => mountOf(id)).join(''));
+    const r = await assemble(html, { dir: fs2.mkdtempSync(
+      `${os.tmpdir()}/wfit-`), files: FILES });
+    assert.equal(r.ok, true, JSON.stringify(r.faults));
+    assert.deepEqual(r.blocks.map((b) => b.id ?? b).sort(), s.blocks.sort());
+  });

@@ -36,6 +36,8 @@ export const WEB_B_B: WebBlockDescriptor[] = [
       dir: pick("auto", ["auto", "ltr", "rtl"], "Text direction"),
       align: pick("start", ["start", "center", "end"], "Line alignment"),
       colour: str("#ffffff", "Text colour", { pattern: HEX }),
+      font: str("", "A .ttf or .otf file of the order; empty is the " +
+        "brand font"),
     }),
     budget: { gzipBytes: 5000, frameMs: 4 },
     reducedMotion: "The text is drawn still; it never moves on its own.",

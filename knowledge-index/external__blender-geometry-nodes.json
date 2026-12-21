@@ -2,10 +2,9 @@
  {"dir":"","files":[
   {"file":
    "PROVENANCE.md",
-   "hash":"2e3d4f5081",
+   "hash":"085e329cbf",
    "tags":[
-   "skills","file","scripts","blender","line","nothing","read",
-   "repository"
+   "skills","file","read","scripts","agents","blender","folder","line"
   ],"sections":[
    [1,1,"Provenance: blender-geometry-nodes"],
    [15,2,"Vetting"],

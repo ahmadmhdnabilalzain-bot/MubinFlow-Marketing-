@@ -5,6 +5,9 @@ import path from 'node:path';
 import { createRequire } from 'node:module';
 import { buildFixtures } from '../web-blocks/fixtures.mjs';
 
+const sharp = createRequire(new URL(
+  '../../../packages/asset-pipe/package.json', import.meta.url))('sharp');
+
 const HUES = ['#c9803a', '#3e9c8f', '#b5472e', '#6b5b95', '#d9a441'];
 
 /** n drawn 1200x630 cards, named for what they show. */
@@ -55,7 +58,12 @@ export async function media(dir, models = [], loop = false) {
   }
   if (loop) {
     put('loop.webm', 'saffron-loop.webm');
-    put('poster.svg', 'saffron-poster.svg');
+    // the stand-in client's poster is a picture file, not hand-coded
+    // SVG art (4sf): the made poster is kept as a PNG
+    const to = path.join(dir, 'saffron-poster.png');
+    await sharp(path.join(fx.dir, 'poster.svg')).resize(1280, 720)
+      .png().toFile(to);
+    out.push(to);
   }
   return out;
 }

@@ -21,7 +21,7 @@ import {
 } from './lib/completeness.mjs';
 import { checkReservedNames } from './lib/names.mjs';
 import { checkPatches } from './lib/patches.mjs';
-import { checkRivals } from './lib/rivals.mjs';
+import { checkRivals, awaitingSignOff } from './lib/rivals.mjs';
 
 const HELP = `Usage: node tools/check-org.mjs [--root DIR] [--allow-patches]
 
@@ -107,6 +107,13 @@ export function main(argv) {
     found = [`cannot read org files: ${err.message}`];
   }
   for (const p of found) console.log(p);
+  try {
+    const f = JSON.parse(fs.readFileSync(
+      path.join(root, 'org', 'category-rivals.json'), 'utf8'));
+    const n = awaitingSignOff(f).length;
+    if (n) console.log(`note: ${n} category-rivals entries await `
+      + `${f.signedBy} sign-off`);
+  } catch { /* a missing file is reported above */ }
   console.log(found.length ? `${found.length} problems` : 'org ok');
   return found.length ? 1 : 0;
 }

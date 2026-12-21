@@ -224,7 +224,7 @@ website-motion, website-build, website-launch.
 
 #### `agency-only`
 The agency's own work: not available yet.
-Documents: proposal, cost-model, security-questionnaire-answers,
+Documents: proposal, proposal-draft, cost-model, security-questionnaire-answers,
 resource-confirmation, ops-review, agency-scorecard, account-plan,
 effectiveness-case.
 

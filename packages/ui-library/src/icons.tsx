@@ -1,3 +1,4 @@
+import type { CSSProperties } from "react";
 import type { IconName } from "./types";
 
 const PATHS: Record<IconName, string> = {
@@ -68,7 +69,10 @@ export function MarketingIcon(p: { name: IconName; flip?: boolean;
     <svg className={p.flip ? "mf-icon mf-flip" : "mf-icon"} aria-hidden="true"
       focusable="false" viewBox="0 0 24 24" width={p.size ?? 20}
       height={p.size ?? 20} fill="none" stroke="currentColor"
-      strokeWidth="1.75" strokeLinecap="round" strokeLinejoin="round">
+      strokeWidth="1.75" strokeLinecap="round" strokeLinejoin="round"
+      style={{ strokeWidth: "var(--mf-icon-stroke, 1.75)",
+        strokeLinecap: "var(--mf-icon-cap, round)" } as unknown as
+        CSSProperties}>
       {TONE[p.name] ? <path d={TONE[p.name]} fill="currentColor"
         fillOpacity=".16" stroke="none" /> : null}
       <path d={PATHS[p.name]} />

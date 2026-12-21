@@ -5,7 +5,7 @@ import { MATERIAL_IDS, SHAPE_IDS, type SolidControl, type SolidSettings,
   type SolidValue } from "./types";
 
 const HEX6 = /^#[0-9a-f]{6}$/i;
-const PALETTE = ["#10151c", "#2b3fff", "#7d8cff", "#f7c948", "#f4f6f8"];
+const PALETTE = ["#111111", "#2b3fff", "#7d8cff", "#f7c948", "#f4f6f8"];
 const range = (key: string, min: number, max: number, step: number,
   d: number): SolidControl => ({ kind: "range", key, min, max, step,
   default: d });

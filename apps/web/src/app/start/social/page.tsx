@@ -1,5 +1,7 @@
 import { getLocale } from "next-intl/server";
+import Link from "next/link";
 import { redirect } from "next/navigation";
+import { serviceChat } from "../../../lib/service-chats";
 import {
   Button, Card, CardHeader, Field, Input,
 } from "../../../components/app";
@@ -134,6 +136,10 @@ export default async function SocialStart({ searchParams }:
           : <p className="app-t-small mt-2" data-testid="pay-wait">
             {w("payWait")}</p>
             : null}
+        <Button asChild variant="secondary" className="mt-3">
+          <Link data-testid="chat-link"
+            href="/client/chat?service=social-content">
+            {serviceChat("social-content")?.name[lang]}</Link></Button>
         {paid ? null : <p className="app-t-small mt-3"
           data-testid="study-waits">{w("studyWaits")}</p>}</Card>
         : <Card className="mt-6"><form action={sendSocialForm}

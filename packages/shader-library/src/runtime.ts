@@ -30,8 +30,12 @@ export type MarketingMounted = {
   dispose: () => void;
 };
 
+/** Device pixels per CSS pixel: the block's ceiling, never above 2. */
+export const pixelRatio = (maxDpr: number): number =>
+  Math.min(maxDpr, globalThis.devicePixelRatio || 1, 2);
+
 function size(canvas: HTMLCanvasElement, maxDpr: number): void {
-  const dpr = Math.min(maxDpr, globalThis.devicePixelRatio || 1);
+  const dpr = pixelRatio(maxDpr);
   const w = Math.max(1, Math.round(canvas.clientWidth * dpr));
   const h = Math.max(1, Math.round(canvas.clientHeight * dpr));
   if (canvas.width !== w) canvas.width = w;

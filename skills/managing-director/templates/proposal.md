@@ -1,6 +1,9 @@
 # Template: proposal
 
-Artifact `proposal`. Producer: Managing Director. No sign-off step:
+Artifact `proposal`, the costed one that goes to the client; it
+needs the signed-off `cost-model`, and the scope-only
+[proposal draft](proposal-draft.md) comes first. Producer: Managing
+Director. No sign-off step:
 run [proposal checks](../checklists/proposal-checks.md) first. Parts
 and their reasons are in [anatomy](
 ../frameworks/proposal-and-sow-anatomy.md). Short form (fee under AED

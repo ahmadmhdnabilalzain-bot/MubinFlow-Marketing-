@@ -2,10 +2,9 @@
  {"dir":"","files":[
   {"file":
    "PROVENANCE.md",
-   "hash":"bf76b3eff8",
+   "hash":"f45cdfe746",
    "tags":[
-   "skills","file","scripts","blender","line","nothing","read",
-   "repository"
+   "skills","file","read","scripts","agents","blender","folder","line"
   ],"sections":[
    [1,1,"Provenance: blender-asset-qa"],
    [15,2,"Vetting"],

@@ -47,7 +47,8 @@ Props (JSON):
 ## env-scene
 
 A real-time three.js world behind text: sky, coast, desert terrain,
-interior or abstract shapes.
+interior, abstract shapes, dunes, a skyline, a product studio or an
+arcade of arches, lit by a chosen rig and finish.
 
 **Package:** `@payroll/marketing-env-scenes`, `envRenderer` (mount)
 **Needs:** none
@@ -60,10 +61,16 @@ interior or abstract shapes.
 Props (JSON):
 
 - `family` (string, default `sky`): Which world. values: sky, coast,
-  terrain, interior, abstract
+  terrain, interior, abstract, dunes, skyline, studio, arcade
 - `time` (string, default `noon`): Time of day. values: dawn, noon, dusk,
   night
 - `accent` (string, default `#2b3fff`): Brand colour the scene picks up
+- `rig` (string, default `daylight`): How the world is lit; a rig other
+  than daylight replaces the time's light. values: daylight, golden,
+  overcast, softbox, moonlit, lamplit
+- `finish` (string, default `satin`): Surface of the hero pieces (shapes,
+  towers, vessel, arches). values: matte, satin, gloss, chrome, frosted,
+  brushed
 - `seed` (number, default `1`): Same seed, same world. values: 0 to 99999
 
 ## explode-product
@@ -184,6 +191,8 @@ Props (JSON):
 - `align` (string, default `start`): Line alignment. values: start,
   center, end
 - `colour` (string, default `#ffffff`): Text colour
+- `font` (string, default ``): A .ttf or .otf file of the order; empty is
+  the brand font
 
 ## portal-scene
 
@@ -251,7 +260,7 @@ Props (JSON):
   torus, gem, blob, star, link, ribbon
 - `material` (string, default `clay`): The material setting. values: clay,
   lacquer, metal, glass, matcap
-- `colour0` (string, default `#10151c`): The colour0 setting
+- `colour0` (string, default `#111111`): The colour0 setting
 - `colour1` (string, default `#2b3fff`): The colour1 setting
 - `colour2` (string, default `#7d8cff`): The colour2 setting
 - `colour3` (string, default `#f7c948`): The colour3 setting

@@ -1,7 +1,7 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
-import { checkRivals } from './lib/rivals.mjs';
+import { checkRivals, awaitingSignOff } from './lib/rivals.mjs';
 
 const NOW = Date.parse('2026-12-14');
 const five = ['a', 'b', 'c', 'd', 'e'].map((h) => ({
@@ -44,9 +44,23 @@ test('a pending entry that holds accounts fails', () => {
   has(file(read({ pending: 'x' })), 'pending but holds accounts');
 });
 
-test('an unsigned or future entry fails', () => {
-  has(file(read({ signedBy: null })), 'signedBy must be');
+test('a wrong signature or a future entry fails', () => {
+  has(file(read({ signedBy: 'someone-else' })), 'signedBy must be');
+  has(file(read({ signedBy: '' })), 'signedBy must be');
   has(file(read({ readOn: '2027-01-01' })), 'in the future');
+});
+
+test('4vx: an unsigned entry passes and is reported as awaiting', () => {
+  const f = file(read({ signedBy: null }));
+  assert.deepEqual(checkRivals(f, NOW), []);
+  assert.deepEqual(awaitingSignOff(f), [
+    'category-rivals cafes: awaiting marketing-strategist sign-off']);
+  assert.deepEqual(awaitingSignOff(file(read())), []);
+});
+
+test('4vx: the stored entries are unsigned, nobody has signed', () => {
+  assert.equal(awaitingSignOff(real).length, 17);
+  assert.ok(real.categories.every((e) => e.signedBy === null));
 });
 
 test('a repeated category and a bad handle fail', () => {
@@ -113,4 +127,25 @@ test('4he: the quote flow reads the stored study, not a search', () => {
   assert.ok(onb.order.includes('proposal'));
   assert.ok(onb.artifacts['cost-model'].feeds.includes('proposal'),
     'the costing feeds the proposal');
+});
+
+test('4hl: a study part may be a list of lines', () => {
+  const lines = { ...study, whyTheyWin: ['one line', 'and another'] };
+  assert.deepEqual(checkRivals(file(read({ study: lines })), NOW), []);
+  has(file(read({ study: { ...study, whyTheyWin: [] } })),
+    'study has no whyTheyWin');
+  has(file(read({ study: { ...study, whyTheyWin: ['ok', ' '] } })),
+    'study has no whyTheyWin');
+});
+
+test('4hl: every stored entry holds five accounts and a study', () => {
+  assert.equal(real.categories.length, 17);
+  for (const e of real.categories) {
+    const at = `${e.category}/${e.emirate ?? ''}`;
+    assert.equal(e.pending, undefined, `${at} is still pending`);
+    assert.equal(e.accounts.length, 5, `${at} has no five accounts`);
+    assert.ok(e.study, `${at} has no study`);
+    assert.ok(Array.isArray(e.source) && e.source.length,
+      `${at} does not say how it was read`);
+  }
 });

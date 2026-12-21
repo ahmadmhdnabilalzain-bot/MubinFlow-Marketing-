@@ -8,6 +8,7 @@
       "minSources": 15,
       "templates": [
         "proposal",
+        "proposal-draft",
         "agency-scorecard"
       ]
     },
