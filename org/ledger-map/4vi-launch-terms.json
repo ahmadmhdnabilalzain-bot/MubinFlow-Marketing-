@@ -328,5 +328,14 @@
    "packages/connect-zernio/src/index.ts"
   ],
   "why": "publishing goes only through the Zernio port"
+ },
+ {
+  "id": "4wt",
+  "class": "rule",
+  "grade": "partial",
+  "evidence": [
+   "tools/retrieval.test.mjs"
+  ],
+  "why": "W-RETRIEVAL round 3 adds embeddings and the 85 per cent floor"
  }
 ]
