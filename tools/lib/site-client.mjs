@@ -10,6 +10,7 @@ import { fileURLToPath } from 'node:url';
 import { SITE_APPROVAL, SITE_APPROVED, siteApproval }
   from './site-approval.mjs';
 import { flatten, serial, viaFlow } from './owner-sign.mjs';
+import { noteOf } from './site-return.mjs';
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)),
   '..', '..');
@@ -104,15 +105,14 @@ export function approveSiteDocs(file, { typed, by, shown }) {
 export function askDocChange(file, artifact, { note, by, shown }) {
   return serial(async () => {
     const doc = siteDocsView(file).docs.find((d) => d.artifact === artifact);
-    const said = String(note).trim().slice(0, 280);
+    const said = noteOf(note);
     if (!said) return no('no-note');
     if (doc?.state === 'change-asked' && doc.note === said) {
       return { ok: true };
     }
     if (doc?.state !== 'waiting') return no('not-ready');
     if (moved(doc, shown)) return no('changed');
-    // a leading dash would read as a flag
-    return flow(['signoff', file, artifact, '--change',
-      said.replace(/^-+\s*/, ''), '--by', String(by)]);
+    return flow(['signoff', file, artifact, '--change', said,
+      '--by', String(by)]);
   });
 }

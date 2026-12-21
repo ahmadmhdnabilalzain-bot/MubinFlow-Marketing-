@@ -130,7 +130,7 @@ export function returnedOf(envelope, signOff) {
   const open = (envelope.ledger ?? []).filter((p) => p.state === 'open'
     && p.kind === 'blocking');
   return { openItems: (envelope.openItems ?? []).slice(0, 8)
-    .map((o) => o.item.slice(0, 200)),
+    .map((o) => o.item.slice(0, 300)),
   back: { status: envelope.status, by: signOff ? [signOff] : [],
     notes: envelope.reviews.filter((r) => r.verdict !== 'agree')
       .slice(0, 6).map((r) => `${r.by} said ${r.verdict}`
