@@ -1,0 +1,85 @@
+SOC-FILM: a social order reaches the generated film flow (LEDGER 4vy,
+4kg, 4us). Run 21 December 2026. Nothing here judges how a film looks
+(4or): the figures are measured, the rest is files and the order's log.
+
+BUILT
+  A reel or a story may carry `film` instead of `motion`: one to three
+  shots (Happy Wan on fal), one invented speaker with a voice id bound
+  to every shot, one spoken line at most, `dub` optional.
+  tools/lib/social-genfilm-plan.mjs  the ask and its refusals, in words,
+    free (shots, seconds, one line, speaker, voice language, dub).
+  tools/lib/social-genfilm.mjs       the order step: animatic (T19), the
+    speaker picture, the voice made once and fitted to its shot (T12,
+    T13), each shot made, a silent shot after another shot from the LAST
+    FRAME of the one before (T09), the dub and mouth re-timing (T15),
+    the join, the mouth and face measures (T14, T21), the record.
+  tools/lib/social-genfilm-ports.mjs the real doors (fal, ffmpeg,
+    video-tools); every paid call names the order's writer call (4tz).
+  tools/lib/social-film.mjs, social-order-seams.mjs, social-order-
+    wiring.mjs: a `film` ask goes to the step; film and motion together
+    are refused; the seat is given the measures in words.
+  packages/runner/src/social-agents.ts: the writer's schema and text.
+  skills/social-media-manager/playbooks/generated-film-for-reels.md,
+    ingested: node tools/pool.mjs ingest <it> --service social-content
+    --segment craft (accepted; audit unchanged).
+
+TESTS (narrow)
+  node --test tools/social-genfilm.test.mjs tools/social-genfilm-reach
+    .test.mjs tools/social-film.test.mjs: 29 pass, 0 fail.
+  Mutation: with the film route in tools/lib/social-film.mjs switched
+    off, the reach test fails 4 of 7 (the order cannot reach the film).
+  packages/runner tests/social-agents.test.ts: 17 pass (film and motion
+    together, film on a post, four shots, unknown voice language refused).
+
+LIVE PROOF (two real orders, coded flow: socialOrderJobs, wiring, seams,
+  job machine, signed test-mode payment; tools/social-film-live.mjs)
+  Model steps on the session (no API key). fal through the proxy. The
+  order's own picture step is held (4ts), so the proof sends the plate,
+  the speaker, the voice and the shots directly after the order's own
+  writer call, which each render names (4tz). Files: lab/reach/soc-film/.
+  1. real/ : the REAL writer, given a plain brief ("the baker speaks to
+     the camera about the morning bake, then the loaves come out"), asked
+     for `film` itself: two shots, a man's voice (JBFqnCBsd6RMkjVDRZzb,
+     English), one line of 84 characters (p1.json). Before the playbook
+     was strengthened the same brief gave a text `motion`; after it, the
+     film. The maker can ask for it.
+     Made: p1.mp4 (h264 1080x1920, 30 fps, 303 frames, 10.11 s, aac),
+     p1-s1.mp4 (spoken, 6.04 s, from speaker picture + voice), p1-s2.mp4
+     (silent, 4.04 s, image-to-video from p1-s1-last.png: the last frame
+     of shot 1), p1-animatic.mp4 (540x960, 10 s, made before any shot),
+     p1-voice.mp3 (5.33 s; the spoken shot was fitted to 6 s).
+     fal spend USD 0.2931 (plate 0.0395, speaker 0.0791 over two makes,
+     voice 0.017, take-check 0.0075, shots 0.15 over three shots).
+  2. dub-ar/ : writer scripted after the real writer's call (the plan
+     call), `dub: "ar"`. The fal dub ran: fal-ai/elevenlabs/dubbing, USD
+     0.30. The mouth re-timing call (Muse video-to-video, planned at USD
+     0.96, plan accepted offline) did not complete; no dubbed film was
+     filed. fal spend USD 0.5877 in all. Session model steps: real order
+     USD 2.66, dub order USD 1.17 (metered, no key).
+  After the runs the dub door was changed to dubAudio, planRelip and one
+  send inside the loop wrapper (the repository's FIX-GREEN-2 test refuses
+  a product path that calls dubThenRelip directly); that door has the
+  fake-door test only, not a live run.
+  Measures on the live spoken shot, by the same functions the step calls
+  (run by hand after installing libegl1; in the two orders the host lacked
+  it, so the order record read "not run" for both):
+    syncCheck p1-s1.mp4: fail, mouth does not follow: best offset
+      583 ms, correlation 0.32 (limit 0.40), face in all frames.
+    faceHold: held for machine check, the reference picture shows 2
+      faces (use a crop of one).
+  The order did not finish either run: the seat's written description of
+  the film (Gemini Flash, tools/lib/motion-gemini.mjs) answered an error
+  four times (16384 tokens out), the piece stayed `held`, the repair loop
+  began; the runs were stopped. That description step is not this unit's.
+
+ROWS CLOSED (conditions 1, 2, 3 met): va-lastframe, va-speech-shot,
+  va-animatic (this file), va-cat-flags (docs/verification/va-cat-flags.txt).
+ROWS LEFT, with the failing condition:
+  va-sync-check, va-face-hold: condition 2 (the order's own output shows
+    the measure: it read "not run", host libegl1) and the face reference
+    needs a one-face crop.
+  va-char-voice: condition 1 (the voice was made and read back by Scribe
+    in two orders; the take-check figures were not filed).
+  va-dub-relip: condition 1 (dub half ran; the re-timing half did not).
+  Arabic spoken to a client: a dubbed Arabic track is client-facing Arabic
+    (4me); the lead decides whether a gate applies to a made voice.
