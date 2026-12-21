@@ -1,12 +1,12 @@
 # Zaffran Market
 
-> Zaffran Market is a spice merchant in Deira, Dubai, selling saffron and gift tins. Each tin is made for giving: a quiet, well-made container that holds
+> Zaffran Market is a spice merchant in Deira, Dubai, selling saffron and gift tins. A gift tin holds saffron chosen with care, closed by hand and ready to
 
 Last updated: 2026-12-21
 
 ## Core pages
 
-- [Zaffran Market: saffron and gift tins in Deira](https://zaffran-market.example/): Zaffran Market is a spice merchant in Deira, Dubai, selling saffron and gift tins. Each tin is made for giving: a quiet, well-made container that holds
+- [Zaffran Market | Saffron gift tins from Deira, Dubai](https://zaffran-market.example/): Zaffran Market is a spice merchant in Deira, Dubai, selling saffron and gift tins. A gift tin holds saffron chosen with care, closed by hand and ready to
 
 ## Full text
 

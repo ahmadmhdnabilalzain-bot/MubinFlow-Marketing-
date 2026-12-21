@@ -140,7 +140,7 @@
       "round": 1,
       "loop": {
         "version": 1,
-        "job": "INT-w-reach-web-assemble:website-build:2",
+        "job": "INT-w-reach-web-assemble:website-build:1",
         "kind": "website",
         "service": "website",
         "pool": {
@@ -193,7 +193,7 @@
         ],
         "adjustments": [],
         "status": "final",
-        "finalHash": "309872a6089645d764560c8917186e750984142d2881e61335504cb6d508bb92"
+        "finalHash": "e66dfbca51158bc6035db009d4984aa993160d880a4111c7ce188fa85a5ec991"
       },
       "buildDir": "build",
       "origin": "https://dunes-cycles.example",
@@ -217,8 +217,8 @@
           "ui-motion-piece",
           "webcam-grid"
         ],
-        "runtimeGzip": 49750,
-        "hash": "sha256-b44h0JAWYjZszo6Z/ikoRF4B/CZh71MOKuRN6oSpOAk="
+        "runtimeGzip": 51592,
+        "hash": "sha256-Si29AGaYUl9s2UuzMkpgtStYaxnUJBFpwzrWroI4SoE="
       },
       "files": [
         "lab/cap/web-orders/ui/order/build/index.html"
@@ -228,9 +228,9 @@
       "returns": 0,
       "decidedBy": null,
       "done": true,
-      "started": "2026-12-21T07:39:44.780+04:00",
-      "finished": "2026-12-21T07:42:32.121+04:00",
-      "costUsd": 0.5406710000000001,
+      "started": "2026-12-21T09:46:56.391+04:00",
+      "finished": "2026-12-21T09:48:44.517+04:00",
+      "costUsd": 0.2994353,
       "orderFileVersion": 1
     }
   ]

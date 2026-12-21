@@ -10,8 +10,8 @@ export const sdfSolid: Adapter = async (host, p, env) => {
   const cv = pictureCanvas(host, img);
   try {
     const b = host.getBoundingClientRect();
-    const s = budgetSize(b.width, b.height, devicePixelRatio || 1,
-      p.maxDpr);
+    const s = budgetSize(b.width, b.height,
+      Math.min(devicePixelRatio || 1, 2), Math.min(p.maxDpr, 2));
     cv.width = s.width; cv.height = s.height;
     const gl = cv.getContext("webgl2", { premultipliedAlpha: false,
       preserveDrawingBuffer: true });

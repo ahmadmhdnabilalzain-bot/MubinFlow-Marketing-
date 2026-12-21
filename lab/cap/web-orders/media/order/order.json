@@ -193,7 +193,7 @@
         ],
         "adjustments": [],
         "status": "final",
-        "finalHash": "875ef40c9cedeb8560787040669f5e679de08818cf791eba116f688db3f0470f"
+        "finalHash": "1f1ea4ebc1ea44f53c1d9578bf658eb49385030b1c69c1981ca447fea0fccd3a"
       },
       "buildDir": "build",
       "origin": "https://zaffran-market.example",
@@ -215,8 +215,8 @@
           "shatter-shards",
           "alpha-loop"
         ],
-        "runtimeGzip": 217908,
-        "hash": "sha256-r6gyXItMIXuZATGveKCfK0cxRcMEf7GlvhJDlGG16rA="
+        "runtimeGzip": 218048,
+        "hash": "sha256-FYDsTfXLtUDE+Cdxgeh9xwvWAgn0Qy+4qujFq6CLmt0="
       },
       "files": [
         "lab/cap/web-orders/media/order/build/index.html"
@@ -226,9 +226,9 @@
       "returns": 0,
       "decidedBy": null,
       "done": true,
-      "started": "2026-12-21T07:28:37.838+04:00",
-      "finished": "2026-12-21T07:30:37.006+04:00",
-      "costUsd": 0.3473781,
+      "started": "2026-12-21T09:46:56.714+04:00",
+      "finished": "2026-12-21T09:49:00.238+04:00",
+      "costUsd": 0.47467060000000005,
       "orderFileVersion": 1
     }
   ]
