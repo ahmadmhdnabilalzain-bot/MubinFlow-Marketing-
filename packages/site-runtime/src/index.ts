@@ -117,3 +117,5 @@ export { WEB_B_BLOCKS } from "./web-b/catalogue";
 import { WEB_B_BLOCKS } from "./web-b/catalogue";
 /** Every block this package lists for the web block catalogue. */
 export const WEB_BLOCKS = WEB_B_BLOCKS;
+// capc-micro-tactile
+export * as microTactile from "./fx/micro-tactile";
