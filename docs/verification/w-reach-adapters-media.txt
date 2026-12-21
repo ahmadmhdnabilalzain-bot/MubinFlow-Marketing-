@@ -94,6 +94,10 @@ Stood in (4tr): earlier steps are filed records (the seed); the one
 picture is drawn in Chromium; no look is judged here. Lighthouse is
 not on this machine (SEO_GEO_VITALS=off, the flow's own switch).
 
+FILES: lab/reach/web-media/ holds the order run (run/), the screenshots
+(shots/, unjudged, 4tr) and the raw output of both runs
+(live-output.txt, blocks-output.txt). The block pages were not kept.
+
 THE ORDER
   state before: website-build   after: approve   spend: ok
   blocks placed by the model: explode-product, screen-device, hls-film
