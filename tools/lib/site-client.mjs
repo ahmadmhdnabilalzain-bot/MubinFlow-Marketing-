@@ -1,8 +1,8 @@
 // The client's page on the one approval (LEDGER 4te, 4yn): what the app
-// The client's page on the one approval (LEDGER 4te, 4yn): what the app
-// reads and writes. What waits comes from site-approval.mjs.
-// job's history are the command line's. Each write names the version
-// the client was shown; a changed document is refused, not signed.
+// reads and writes. What waits comes from site-approval.mjs; the writes
+// run the flow's own `signoff`, so the word, the checks and the job's
+// history are the command line's. Each write names the version the
+// client was shown; a changed document is refused, not signed.
 import { createHash } from 'node:crypto';
 import fs from 'node:fs';
 import path from 'node:path';
