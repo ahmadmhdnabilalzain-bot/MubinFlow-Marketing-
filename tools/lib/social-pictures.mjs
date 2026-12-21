@@ -107,8 +107,14 @@ export async function makePicture({ prompt, ratio = '4:5', job, dir,
     const ask = d.ask ?? ((c) => withUsage({ job, step: `social-picture-${
       c.step}`, role: 'media-generation', service: 'social-content' },
       () => seat(c)));
-    const shot = (plan, stage, planId) => (d.render ?? render)({
-      prompt: plan, stage, ratio, job, dir, planId });
+    const shot = (plan, stage, planId) => {
+      // the full prompt is checked against the art direction before any
+      // render is paid for (W-PLAN-TRACE, plan-picture.mjs)
+      const bad = d.planCheck?.(plan) ?? [];
+      if (bad.length) throw new Error(bad.join('; '));
+      return (d.render ?? render)({ prompt: plan, stage, ratio, job, dir,
+        planId });
+    };
     const r = await generateWith({ id: `${job}:picture`, kind: 'picture',
       service: 'social', madeBy: 'gateway', premakeConfig: d.premake,
       task: 'Write the full prompt of one picture for this art direction. '

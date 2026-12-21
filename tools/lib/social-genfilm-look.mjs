@@ -51,15 +51,17 @@ export function bannedIn(scene) {
 export const lookRefusal = (scene) => [...bannedIn(scene).map((b) => `the `
   + `scene holds "${b.word}": ${WHY[b.kind]}`), ...craftRefusal(scene)];
 
-const MOVE = new RegExp('\\b(push(es|ing)?[- ]in|pull(s|ing)?[- ](out|back)'
+export const MOVE = new RegExp(
+  '\\b(push(es|ing)?[- ]in|pull(s|ing)?[- ](out|back)'
   + '|dolly|zoom(s|ing)? (in|out)|pan(s|ning)? (left|right|across|up|down'
   + '|over|along|to)|(slow|smooth|gentle|whip) pan|tilt(s|ing)? (up|down)'
   + '|tracking (shot|camera|move)|track(s|ing)? (left|right|alongside)'
   + '|orbit(s|ing)?|arc(s|ing)? around|crane|boom(s)? up|hand-?held'
   + '|locked[- ]off|static camera|rack focus|camera (does not|doesn\'t) '
   + 'move)\\b', 'i');
-const LENS = /\b\d{2,3}\s?mm\b|\b(wide|telephoto|macro|anamorphic) lens\b/i;
-const LIGHT = new RegExp('\\b(light|lighting|lit|lamps?|sun|sunlight'
+export const LENS =
+  /\b\d{2,3}\s?mm\b|\b(wide|telephoto|macro|anamorphic) lens\b/i;
+export const LIGHT = new RegExp('\\b(light|lighting|lit|lamps?|sun|sunlight'
   + '|sunrise|sunset|dawn|dusk|daylight|golden hour|window|overcast|neon'
   + '|candle(light)?|glow|shadows?)\\b', 'i');
 const TIGHT = /\b(close-?up|detail|macro|hands?|fingers|steam|crumbs?)\b/i;

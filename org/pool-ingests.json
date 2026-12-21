@@ -4305,7 +4305,7 @@
    "file": "skills/social-media-manager/playbooks/generated-film-for-reels.md",
    "sha": "afaaa76a8ef6e129",
    "service": "social-content",
-   "segment": "craft",
+   "segment": "order-steps",
    "date": "2026-12-21",
    "before": {
     "1": 0,
@@ -8781,7 +8781,7 @@
    "file": "skills/social-media-manager/playbooks/generated-film-for-reels.md",
    "sha": "b07442d264927458",
    "service": "social-content",
-   "segment": "craft",
+   "segment": "order-steps",
    "date": "2026-12-21",
    "before": {
     "1": 0,
@@ -8811,7 +8811,9 @@
     "11": 0,
     "12": 0
    },
-   "prefixChanged": []
+   "prefixChanged": [
+    "social-content"
+   ]
   },
   {
    "file": "docs/references/social-content/genfilm-retakes.md",
@@ -11680,9 +11682,9 @@
   },
   {
    "file": "skills/social-media-manager/playbooks/generated-film-for-reels.md",
-   "sha": "ee2a7f74c0d1a52f",
+   "sha": "bf8b90a9880e25f1",
    "service": "social-content",
-   "segment": "craft",
+   "segment": "order-steps",
    "date": "2026-12-21",
    "before": {
     "1": 0,
@@ -11712,7 +11714,9 @@
     "11": 0,
     "12": 0
    },
-   "prefixChanged": []
+   "prefixChanged": [
+    "social-content"
+   ]
   },
   {
    "file": "skills/web-blocks/enums.md",
@@ -12951,7 +12955,8 @@
    "prefixChanged": []
   },
   {
-   "file": "skills/managing-director/examples/positioning-and-catalogue-case.md",
+   "file":
+    "skills/managing-director/examples/positioning-and-catalogue-case.md",
    "sha": "aaf38819a9408da7",
    "service": "common",
    "segment": "studies",
@@ -13910,7 +13915,8 @@
    ]
   },
   {
-   "file": "skills/generation-specialist/frameworks/makers-picture-nano-banana.md",
+   "file":
+    "skills/generation-specialist/frameworks/makers-picture-nano-banana.md",
    "sha": "eae8a4b30a09e814",
    "service": "website",
    "segment": "craft",
@@ -14272,7 +14278,8 @@
    ]
   },
   {
-   "file": "skills/generation-specialist/frameworks/makers-picture-nano-banana.md",
+   "file":
+    "skills/generation-specialist/frameworks/makers-picture-nano-banana.md",
    "sha": "583f88d0d5629fa3",
    "service": "website",
    "segment": "craft",
@@ -20218,7 +20225,8 @@
    ]
   },
   {
-   "file": "skills/sound-designer/frameworks/platform-loudness-and-sound-off.md",
+   "file":
+    "skills/sound-designer/frameworks/platform-loudness-and-sound-off.md",
    "sha": "1dc83288159464c2",
    "service": "social-content",
    "segment": "craft",
@@ -20254,7 +20262,8 @@
    "prefixChanged": []
   },
   {
-   "file": "skills/sound-designer/frameworks/platform-loudness-and-sound-off.md",
+   "file":
+    "skills/sound-designer/frameworks/platform-loudness-and-sound-off.md",
    "sha": "1dc83288159464c2",
    "service": "social-campaigns",
    "segment": "craft",
@@ -20290,7 +20299,8 @@
    "prefixChanged": []
   },
   {
-   "file": "skills/sound-designer/frameworks/platform-loudness-and-sound-off.md",
+   "file":
+    "skills/sound-designer/frameworks/platform-loudness-and-sound-off.md",
    "sha": "1dc83288159464c2",
    "service": "ugc-photo-video",
    "segment": "craft",
@@ -20326,7 +20336,8 @@
    "prefixChanged": []
   },
   {
-   "file": "skills/sound-designer/frameworks/platform-loudness-and-sound-off.md",
+   "file":
+    "skills/sound-designer/frameworks/platform-loudness-and-sound-off.md",
    "sha": "1dc83288159464c2",
    "service": "website",
    "segment": "craft",
@@ -20762,7 +20773,8 @@
    ]
   },
   {
-   "file": "skills/sound-designer/frameworks/platform-loudness-and-sound-off.md",
+   "file":
+    "skills/sound-designer/frameworks/platform-loudness-and-sound-off.md",
    "sha": "01ee444ff8618132",
    "service": "social-content",
    "segment": "craft",
