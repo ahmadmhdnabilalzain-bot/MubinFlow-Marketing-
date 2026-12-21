@@ -153,17 +153,28 @@ def area(q) -> float:
     return abs(cv2.contourArea(q.astype(np.float32)))
 
 
-def convex(q) -> bool:
+def turns(q) -> list:
+    """The cross product at each corner; one sign all round is convex."""
     s = []
     for i in range(4):
         a, b, c = q[i], q[(i + 1) % 4], q[(i + 2) % 4]
         s.append((b[0] - a[0]) * (c[1] - b[1]) - (b[1] - a[1]) * (c[0] - b[0]))
+    return s
+
+
+def convex(q) -> bool:
+    s = turns(q)
     return all(v > 0 for v in s) or all(v < 0 for v in s)
+
+
+def same_hand(q0, q1) -> bool:
+    """A quad turns the same way as before; a mirror image does not."""
+    return (turns(q0)[0] > 0) == (turns(q1)[0] > 0)
 
 
 def sane(q0, q1) -> bool:
     a0 = area(q0)
-    return convex(q1) and a0 > 0 and \
+    return convex(q1) and same_hand(q0, q1) and a0 > 0 and \
         AREA_RANGE[0] <= area(q1) / a0 <= AREA_RANGE[1]
 
 

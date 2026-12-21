@@ -278,7 +278,9 @@ async function one(cfg: RunnerConfig, stamp: () => Promise<string>,
   await chain;
   return MarketingAgentRun.parse({ id: cfg.ids(), client: t.client,
     task: t.id, agent: t.agent, model: agent.model.slice(0, 80),
-    state: reason ? "failed" : "done", usage: end.usage,
+    state: reason ? "failed" : "done", usage: { inputTokens:
+      end.usage.inputTokens, outputTokens: end.usage.outputTokens,
+      cachedTokens: end.usage.cachedTokens },
     actualCost: end.costMicros, startedAt, endedAt,
     ...(reason ? { errorData: scrubText(reason).replace(/[^\x20-\x7e]/g,
       "?").slice(0, 400) } : {}) });
