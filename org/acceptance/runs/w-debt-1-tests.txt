@@ -1,0 +1,323 @@
+filed: 2026-12-21
+TAP version 13
+# Subtest: 4vl: no shipped file holds the invoice contact address
+ok 1 - 4vl: no shipped file holds the invoice contact address
+  ---
+  duration_ms: 345.741563
+  type: 'test'
+  ...
+# Subtest: 4vl: the licence folder is git-ignored; the issuer is whole
+ok 2 - 4vl: the licence folder is git-ignored; the issuer is whole
+  ---
+  duration_ms: 0.31142
+  type: 'test'
+  ...
+# Subtest: planted 4vl: a leaked contact, an open folder, a weak issuer
+ok 3 - planted 4vl: a leaked contact, an open folder, a weak issuer
+  ---
+  duration_ms: 0.250665
+  type: 'test'
+  ...
+# Subtest: 4um: the study follows the measured split and our own read
+ok 4 - 4um: the study follows the measured split and our own read
+  ---
+  duration_ms: 26.225142
+  type: 'test'
+  ...
+# Subtest: planted 4um: each wrong wiring is named
+ok 5 - planted 4um: each wrong wiring is named
+  ---
+  duration_ms: 25.100186
+  type: 'test'
+  ...
+# Subtest: every kind has approved paths and the steps are known
+ok 6 - every kind has approved paths and the steps are known
+  ---
+  duration_ms: 1.432787
+  type: 'test'
+  ...
+# Subtest: planted path: code-drawn, wrong order, missing, partial
+ok 7 - planted path: code-drawn, wrong order, missing, partial
+  ---
+  duration_ms: 0.389526
+  type: 'test'
+  ...
+# Subtest: planted proof: missing, other job, other model, wrong cost
+ok 8 - planted proof: missing, other job, other model, wrong cost
+  ---
+  duration_ms: 4.711316
+  type: 'test'
+  ...
+# Subtest: a 3D record needs a glb file, and the glb is read
+ok 9 - a 3D record needs a glb file, and the glb is read
+  ---
+  duration_ms: 134.140897
+  type: 'test'
+  ...
+# Subtest: the first 3D batch: all ten are refused
+ok 10 - the first 3D batch: all ten are refused
+  ---
+  duration_ms: 140.56887
+  type: 'test'
+  ...
+# Subtest: two Blender-made models pass (the check is not a blanket no)
+ok 11 - two Blender-made models pass (the check is not a blanket no)
+  ---
+  duration_ms: 92.523276
+  type: 'test'
+  ...
+# Subtest: planted ground contact: a lifted object floats, a sunk one sinks
+ok 12 - planted ground contact: a lifted object floats, a sunk one sinks
+  ---
+  duration_ms: 2.065624
+  type: 'test'
+  ...
+# Subtest: planted primitives: a box and a sphere are counted as primitives
+ok 13 - planted primitives: a box and a sphere are counted as primitives
+  ---
+  duration_ms: 0.285583
+  type: 'test'
+  ...
+# Subtest: every library brief carries the 4tn checklist
+ok 14 - every library brief carries the 4tn checklist
+  ---
+  duration_ms: 0.826278
+  type: 'test'
+  ...
+# Subtest: planted brief: one without the checklist is caught
+ok 15 - planted brief: one without the checklist is caught
+  ---
+  duration_ms: 0.246356
+  type: 'test'
+  ...
+# Subtest: the real catalogue is structurally sound
+ok 16 - the real catalogue is structurally sound
+  ---
+  duration_ms: 8.5624
+  type: 'test'
+  ...
+# Subtest: a refused record is named, and the suite stays green
+ok 17 - a refused record is named, and the suite stays green
+  ---
+  duration_ms: 0.246859
+  type: 'test'
+  ...
+# Subtest: status names the refusal and does not count the record
+ok 18 - status names the refusal and does not count the record
+  ---
+  duration_ms: 0.430154
+  type: 'test'
+  ...
+# Subtest: planted: all six checks pass but the path is wrong: refused
+ok 19 - planted: all six checks pass but the path is wrong: refused
+  ---
+  duration_ms: 0.195176
+  type: 'test'
+  ...
+# Subtest: 4qp: no pack or agent says a person of ours waits or confirms
+ok 20 - 4qp: no pack or agent says a person of ours waits or confirms
+  ---
+  duration_ms: 775.278907
+  type: 'test'
+  ...
+# Subtest: 4qr: no pack or agent offers a free or single revision, or a change order
+ok 21 - 4qr: no pack or agent offers a free or single revision, or a change order
+  ---
+  duration_ms: 678.867765
+  type: 'test'
+  ...
+# Subtest: 4qs: no pack or agent asks a deposit or part payment
+ok 22 - 4qs: no pack or agent asks a deposit or part payment
+  ---
+  duration_ms: 552.076047
+  type: 'test'
+  ...
+# Subtest: 4qt: no pack or agent offers hosting by us
+ok 23 - 4qt: no pack or agent offers hosting by us
+  ---
+  duration_ms: 1052.894658
+  type: 'test'
+  ...
+# Subtest: 4rq: no pack or agent offers a third set or a paid further round
+ok 24 - 4rq: no pack or agent offers a third set or a paid further round
+  ---
+  duration_ms: 681.523848
+  type: 'test'
+  ...
+# Subtest: 4qx: no pack or agent has anyone mark paid or set a price by hand
+ok 25 - 4qx: no pack or agent has anyone mark paid or set a price by hand
+  ---
+  duration_ms: 450.490788
+  type: 'test'
+  ...
+# Subtest: 4qp 4qr 4qt 4qx: planted violations are caught (the scan can fail)
+ok 26 - 4qp 4qr 4qt 4qx: planted violations are caught (the scan can fail)
+  ---
+  duration_ms: 0.379974
+  type: 'test'
+  ...
+# Subtest: 4qp: the allow list holds only files that exist, each with a reason
+ok 27 - 4qp: the allow list holds only files that exist, each with a reason
+  ---
+  duration_ms: 0.179782
+  type: 'test'
+  ...
+# Subtest: 4rk 4rn 4rq 4rr 4rs: the packs teach the order rules
+ok 28 - 4rk 4rn 4rq 4rr 4rs: the packs teach the order rules
+  ---
+  duration_ms: 1.33386
+  type: 'test'
+  ...
+# Subtest: 4rk 4rn 4rq 4rr 4rs: a framework missing a rule is caught
+ok 29 - 4rk 4rn 4rq 4rr 4rs: a framework missing a rule is caught
+  ---
+  duration_ms: 0.384304
+  type: 'test'
+  ...
+# Subtest: 4rk: no change-order artifact or id is left in org or shapes
+ok 30 - 4rk: no change-order artifact or id is left in org or shapes
+  ---
+  duration_ms: 0.398811
+  type: 'test'
+  ...
+# Subtest: a pick inside its five minutes is not on the order
+ok 31 - a pick inside its five minutes is not on the order
+  ---
+  duration_ms: 0.606891
+  type: 'test'
+  ...
+# Subtest: the order waits for the lock; then the pick joins it
+ok 32 - the order waits for the lock; then the pick joins it
+  ---
+  duration_ms: 2.380597
+  type: 'test'
+  ...
+# Subtest: no pick record: the order waits on the client as before
+ok 33 - no pick record: the order waits on the client as before
+  ---
+  duration_ms: 0.299947
+  type: 'test'
+  ...
+# Subtest: a pick the flow refuses leaves the order waiting for a pick
+ok 34 - a pick the flow refuses leaves the order waiting for a pick
+  ---
+  duration_ms: 0.383821
+  type: 'test'
+  ...
+# Subtest: the job ticks: waits and tells once, then builds on after lock
+ok 35 - the job ticks: waits and tells once, then builds on after lock
+  ---
+  duration_ms: 7.54976
+  type: 'test'
+  ...
+# Subtest: the pick reaches the order file whole: written beside, renamed
+ok 36 - the pick reaches the order file whole: written beside, renamed
+  ---
+  duration_ms: 5.305183
+  type: 'test'
+  ...
+# Subtest: 4vo: every service has a section answering every question
+ok 37 - 4vo: every service has a section answering every question
+  ---
+  duration_ms: 1.036528
+  type: 'test'
+  ...
+# Subtest: 4vo: a report carries six segments, five calls and a size
+ok 38 - 4vo: a report carries six segments, five calls and a size
+  ---
+  duration_ms: 0.5242
+  type: 'test'
+  ...
+# Subtest: 4vo: the shared files are counted from the index
+ok 39 - 4vo: the shared files are counted from the index
+  ---
+  duration_ms: 121.606193
+  type: 'test'
+  ...
+# Subtest: planted: a page with a service or a question cut is refused
+ok 40 - planted: a page with a service or a question cut is refused
+  ---
+  duration_ms: 0.306213
+  type: 'test'
+  ...
+# Subtest: 4vo: the page keeps to 80 columns and the filed copy exists
+ok 41 - 4vo: the page keeps to 80 columns and the filed copy exists
+  ---
+  duration_ms: 0.299279
+  type: 'test'
+  ...
+# Subtest: the real brief carries the facts the lead named
+ok 42 - the real brief carries the facts the lead named
+  ---
+  duration_ms: 0.626088
+  type: 'test'
+  ...
+# Subtest: a full page loses nothing
+ok 43 - a full page loses nothing
+  ---
+  duration_ms: 1.287746
+  type: 'test'
+  ...
+# Subtest: planted: each dropped fact is a fault
+ok 44 - planted: each dropped fact is a fault
+  ---
+  duration_ms: 0.599631
+  type: 'test'
+  ...
+# Subtest: planted: a dropped amendment and an English button in Arabic
+ok 45 - planted: a dropped amendment and an English button in Arabic
+  ---
+  duration_ms: 0.165507
+  type: 'test'
+  ...
+# Subtest: every fact has both pages
+ok 46 - every fact has both pages
+  ---
+  duration_ms: 0.141794
+  type: 'test'
+  ...
+# Subtest: planted: Arabic script on the English page is a fault
+ok 47 - planted: Arabic script on the English page is a fault
+  ---
+  duration_ms: 0.307871
+  type: 'test'
+  ...
+# Subtest: amendments 6 and 7 add the products, pages and upgrade facts
+ok 48 - amendments 6 and 7 add the products, pages and upgrade facts
+  ---
+  duration_ms: 0.467254
+  type: 'test'
+  ...
+# Subtest: planted: the products list, pages and upgrade rule each missing
+ok 49 - planted: the products list, pages and upgrade rule each missing
+  ---
+  duration_ms: 8.919184
+  type: 'test'
+  ...
+# Subtest: planted: a product called only CRM or ERP is refused (4tm)
+ok 50 - planted: a product called only CRM or ERP is refused (4tm)
+  ---
+  duration_ms: 0.436907
+  type: 'test'
+  ...
+# Subtest: the all-in-one fact is required once an amendment says so
+ok 51 - the all-in-one fact is required once an amendment says so
+  ---
+  duration_ms: 0.530167
+  type: 'test'
+  ...
+# Subtest: planted: the word AI outside an integration is refused (4to)
+ok 52 - planted: the word AI outside an integration is refused (4to)
+  ---
+  duration_ms: 0.22417
+  type: 'test'
+  ...
+1..52
+# tests 52
+# suites 0
+# pass 52
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 9883.118282
