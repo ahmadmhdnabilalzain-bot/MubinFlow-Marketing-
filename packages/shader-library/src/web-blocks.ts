@@ -1,0 +1,75 @@
+// The web blocks this package lists for the catalogue (R1): one per
+// shader family, and the scene variables that drive any shader.
+import type { JsonSchema, WebBlockDescriptor }
+  from "../../site-runtime/src/web-blocks";
+
+const str = (d: string, description: string,
+  more: Partial<JsonSchema> = {}): JsonSchema =>
+  ({ type: "string", default: d, description, ...more });
+const num = (d: number, minimum: number, maximum: number,
+  description: string): JsonSchema =>
+  ({ type: "number", default: d, minimum, maximum, description });
+const bool = (d: boolean, description: string): JsonSchema =>
+  ({ type: "boolean", default: d, description });
+const pick = (d: string, values: readonly string[],
+  description: string): JsonSchema =>
+  ({ type: "string", default: d, enum: values, description });
+const obj = (properties: Record<string, JsonSchema>): JsonSchema =>
+  ({ type: "object", properties, additionalProperties: false });
+const HEX = "^#[0-9a-fA-F]{6}$";
+import { MARKETING_SHADERS } from "./shaders";
+
+const PKG = "@payroll/marketing-shader-library";
+const FAMILIES = [...new Set(MARKETING_SHADERS.map((s) => s.family))];
+
+const family = (f: string): WebBlockDescriptor => {
+  const ids = MARKETING_SHADERS.filter((s) => s.family === f)
+    .map((s) => s.id);
+  return {
+    id: `shader-${f}`, package: PKG, family: "shaders", kind: "mount",
+    mount: "marketingMountShader",
+    what: `A full-frame WebGL2 ${f} shader: ${ids.join(", ")}.`,
+    props: obj({
+      shader: pick(ids[0] ?? "", ids, `Which ${f} shader`),
+      speed: num(1, 0, 4, "Animation speed"),
+      scale: num(1, 0.25, 4, "Pattern scale"),
+      intensity: num(1, 0, 2, "Brightness of the effect"),
+      maxDpr: num(1.5, 1, 3, "Ceiling on device pixels per CSS pixel"),
+      colour1: str("#3a2f6b", "Second palette colour", { pattern: HEX }),
+      colour2: str("#d9822b", "Third palette colour", { pattern: HEX }),
+    }),
+    budget: { gzipBytes: 31000, frameMs: 8 },
+    reducedMotion: "One still frame (the shader's own still time).",
+    rtl: { supported: true, how: "No text; the picture is direction free." },
+    fallback: "A CSS gradient or SVG still of the same palette in the box.",
+    needs: ["none"],
+  };
+};
+
+export const WEB_BLOCKS: WebBlockDescriptor[] = [
+  ...FAMILIES.map(family),
+  { id: "scene-variables", package: PKG, family: "shaders", kind: "mount",
+    mount: "createSceneVariables",
+    what: "Named number, colour and switch variables with variants " +
+      "that drive any shader from a page control, a clock or audio.",
+    props: obj({
+      variant: str("", "Name of the variant to start on"),
+      variables: { type: "array", minItems: 1, maxItems: 16,
+        description: "The variable list",
+        default: [{ name: "glow", kind: "number", min: 0, max: 1.5,
+          default: 0.8 }],
+        items: obj({
+          name: str("glow", "Variable name"),
+          kind: pick("number", ["number", "colour", "boolean"], "Type"),
+          min: num(0, -1000, 1000, "Lowest value of a number"),
+          max: num(1, -1000, 1000, "Highest value of a number"),
+          default: num(0, -1000, 1000, "Starting value"),
+        }) },
+    }),
+    budget: { gzipBytes: 1000 },
+    reducedMotion: "Values apply once; a clock binding stays at zero.",
+    rtl: { supported: true, how: "No text; variables are values only." },
+    fallback: "The shader's CSS still; variables change nothing without " +
+      "script.",
+    needs: ["none"] },
+];

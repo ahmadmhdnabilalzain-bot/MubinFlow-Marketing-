@@ -1,0 +1,55 @@
+---
+name: web-blocks
+description: >-
+  Every web block an order may place on a page by id with JSON
+  props: the shader, scene, scroll, media, type and interface
+  blocks the product builds, with props, budget, reduced-motion
+  and right-to-left behaviour and the no-script fallback. Read
+  when a website is to use motion, 3D or an effect.
+---
+
+# Web blocks
+
+Generated from the `WEB_BLOCKS` of each package by `npm run gen`. Do
+not edit by hand. The same list, as data, is `org/web-blocks.json`.
+
+54 blocks in 10 families.
+
+## How a block is placed
+
+You never write script. Name a block by its `id` and give JSON props
+that fit its schema; every prop has a default. The assembler checks
+the props, adds the vetted runtime from our own packages (no CDN) and
+keeps the no-script fallback underneath every mount, so the page is
+whole without script.
+
+A block of kind `mount` runs in the browser on an element. Kind
+`markup` is HTML and CSS pasted in. Kind `bake` runs at build time and
+its picture, video or file is what the page shows.
+
+Keep to the budget: a block that is over it is refused. Under reduced
+motion each block shows what its entry says.
+
+## Families
+
+- [embed](embed.md): `embed-target`
+- [interact](interact.md): `audio-bed`, `loader-intro`, `scene-events`
+- [layers](layers.md): `blur-lens-effects`, `distort-effects`,
+  `distort-feedback`, `layer-stack`
+- [media](media.md): `alpha-loop`, `ar-viewer`, `hls-film`,
+  `screen-device`
+- [pictures](pictures.md): `cloth-layer`, `depth-relight`,
+  `mockup-screen-clip`, `stylise-picture`, `video-fx-clip`
+- [scene](scene.md): `atmos-hero`, `clip-scrub`, `env-scene`,
+  `explode-product`, `fluid-ink`, `ktx2-model`, `msdf-text`, `portal-scene`,
+  `post-grade`, `sdf-solid`, `shatter-shards`, `strands-hair`
+- [scroll](scroll.md): `keys-scroll`
+- [shaders](shaders.md): `scene-variables`, `shader-aurora`,
+  `shader-extra`, `shader-fabric`, `shader-light`, `shader-pattern`,
+  `shader-sky`, `shader-solid`, `shader-vortex`, `shader-water`
+- [type](type.md): `particle-form`, `text-preset`
+- [ui](ui.md): `ui-micro-accordion`, `ui-micro-breadcrumb`,
+  `ui-micro-checkbox`, `ui-micro-input`, `ui-micro-modal`,
+  `ui-micro-pagination`, `ui-micro-range`, `ui-micro-selector`,
+  `ui-micro-stepper`, `ui-micro-switch`, `ui-micro-tooltip`,
+  `ui-motion-piece`

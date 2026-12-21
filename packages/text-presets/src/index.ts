@@ -9,3 +9,4 @@ export type {
   Ease, Frame, Kind, Order, Plan, PlanOptions, Preset, Props, Slot,
   Timing, Unit,
 } from "./types";
+export { WEB_BLOCKS } from "./web-blocks";

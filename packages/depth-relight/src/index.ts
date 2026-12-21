@@ -14,3 +14,4 @@ export type { FlatOptions } from "./flat";
 export { mountRelight, trackPointer } from "./mount";
 export type { Relight } from "./mount";
 export { MAX_LIGHTS, packLights } from "./shader";
+export { WEB_BLOCKS } from "./web-blocks";

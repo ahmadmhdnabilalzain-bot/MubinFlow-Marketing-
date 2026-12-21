@@ -15,3 +15,4 @@ export { motionTrace, slitScanTime, tapeGhost } from './temporal';
 export type { SlitOptions, TraceOptions } from './temporal';
 export { probeClip, VideoFxError } from './tool';
 export type { ClipInfo } from './tool';
+export { WEB_BLOCKS } from "./web-blocks";

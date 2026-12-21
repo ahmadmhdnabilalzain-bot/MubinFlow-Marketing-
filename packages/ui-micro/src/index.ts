@@ -8,3 +8,4 @@ export * from "./components/fields";
 export * from "./components/nav";
 export * from "./components/panels";
 export { MICRO_SPECS, type MicroSpec, type SampleProps } from "./specs";
+export { WEB_BLOCKS } from "./web-blocks";
