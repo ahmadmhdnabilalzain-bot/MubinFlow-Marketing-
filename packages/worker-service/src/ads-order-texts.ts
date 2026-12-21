@@ -9,8 +9,8 @@ export type Words = { en: string; ar: string };
 export const paidAndStarting = (): Words => ({
   en: "Your payment is received. We are setting up your ads service now "
     + "and will ask you to link your own ad accounts.",
-  ar: "وصلنا دفعكم. نجهّز الآن خدمة إعلاناتكم وسنطلب منكم ربط حساباتكم "
-    + "الإعلانية الخاصة." });
+  ar: "استلمنا دفعتكم. نجهّز الآن خدمة إعلاناتكم وسنطلب منكم ربط "
+    + "حساباتكم الإعلانية الخاصة." });
 
 export const linkAccounts = (links: string[]): Words => ({
   en: "To start, link your own ad accounts with one tap each: "
@@ -37,16 +37,16 @@ export const moneyAsk = (total: number, daily: number): Words => ({
     + `approve AED ${total} in all, up to AED ${daily} a day at most `
     + "per platform. It is your own budget, paid to the platforms. "
     + "Nothing is spent until you approve.",
-  ar: "حملاتكم جاهزة ومتوقفة. لبدئها ادخلوا ووافقوا على "
-    + `${total} درهمًا إجمالًا، وبحد أقصى ${daily} درهمًا يوميًا لكل `
+  ar: "حملاتكم جاهزة ومتوقفة. لبدئها سجّلوا الدخول ووافقوا على "
+    + `${total} درهم إجمالًا، وبحد أقصى ${daily} درهم يوميًا لكل `
     + "منصة. هذه ميزانيتكم الخاصة وتُدفع للمنصات. لن يُصرف شيء قبل "
     + "موافقتكم." });
 
 export const launched = (total: number): Words => ({
   en: `Your campaigns have started within the AED ${total} you approved. `
     + "They pause by themselves at that amount.",
-  ar: `بدأت حملاتكم ضمن ${total} درهمًا التي وافقتم عليها. تتوقف `
-    + "تلقائيًا عند هذا المبلغ." });
+  ar: `بدأت حملاتكم ضمن المبلغ الذي وافقتم عليه، وقدره ${total} `
+    + "درهم. تتوقف تلقائيًا عند هذا المبلغ." });
 
 export const held = (): Words => ({
   en: "We could not finish a step of your ads set-up and are fixing it. "
@@ -58,8 +58,8 @@ export const held = (): Words => ({
 export const needForm = (): Words => ({
   en: "Your payment is received, but your ads form is not filled in yet. "
     + "Please fill it in, so we can start your ads service.",
-  ar: "وصلنا دفعكم، لكن نموذج إعلاناتكم لم يُملأ بعد. يرجى ملؤه حتى "
-    + "نتمكن من بدء خدمة إعلاناتكم." });
+  ar: "استلمنا دفعتكم، لكن نموذج إعلاناتكم لم يُملأ بعد. يرجى ملؤه "
+    + "حتى نتمكن من بدء خدمة إعلاناتكم." });
 
 const NAME: Record<string, Words> = PLATFORM_NAMES;
 

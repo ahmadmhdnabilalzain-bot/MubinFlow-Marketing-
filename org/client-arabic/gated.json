@@ -3,6 +3,7 @@
   "written": "tools/arabic-gate.mjs gated",
   "gated": [
     "ads",
+    "ads-order",
     "delay",
     "guide-ae",
     "guide-check",
@@ -27,6 +28,9 @@
     "piece",
     "refusal",
     "rounds",
+    "schedule-order",
+    "search",
+    "social",
     "zip"
   ]
 }

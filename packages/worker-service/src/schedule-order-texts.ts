@@ -23,17 +23,17 @@ export const calendarReady = (n: number, first: string): Words => ({
 export const silenceReminder = (id: string, by: string): Words => ({
   en: `The post "${id}" waits for you. If we hear nothing by ${by} it `
     + "goes out as approved. Sign in to approve it or ask for a change.",
-  ar: `المنشور "${id}" بانتظاركم. إن لم نسمع منكم قبل ${by} سيُنشر `
-    + "كما هو. ادخلوا للموافقة أو لطلب تعديل." });
+  ar: `المنشور «${id}» بانتظاركم. إن لم نسمع منكم قبل ${by} `
+    + "فسيُنشر كما هو. ادخلوا للموافقة أو لطلب تعديل." });
 
 export const posted = (id: string, when: string): Words => ({
   en: `The post "${id}" is scheduled for ${when} (Gulf time) on your `
     + "own account.",
-  ar: `المنشور "${id}" مجدول في ${when} (بتوقيت الخليج) على حسابكم.` });
+  ar: `المنشور «${id}» مجدول في ${when} (بتوقيت الخليج) على حسابكم.` });
 
 export const held = (id: string, why: string): Words => ({
   en: `The post "${id}" was not sent: ${why}. We are fixing it.`,
-  ar: `لم يُرسل المنشور "${id}": ${why}. نعمل على إصلاحه.` });
+  ar: `لم يُرسل المنشور «${id}»: ${why}. نعمل على إصلاحه.` });
 
 export const campaignAsk = (aed: number, days: number): Words => ({
   en: `We suggest boosting one post for ${days} days at AED ${aed} a day, `
@@ -49,7 +49,8 @@ export const campaignNear = (spent: number, total: number): Words => ({
 
 export const campaignStopped = (total: number): Words => ({
   en: `Your campaign reached the AED ${total} you approved and was paused.`,
-  ar: `بلغت حملتكم ${total} درهمًا التي وافقتم عليها وتم إيقافها.` });
+  ar: `بلغت حملتكم المبلغ الذي وافقتم عليه، وهو ${total} درهمًا، `
+    + "وأُوقفت." });
 
 type Range = { from: string; to: string };
 type Figures = { reach: number; engagements: number; posts: number;
