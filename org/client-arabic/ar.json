@@ -1131,11 +1131,7 @@
   },
   "notices": {
     "conceptsReadyTitle": "تصاميمك جاهزة",
-<<<<<<< HEAD
     "conceptsReadyBody": "اطّلع على التصاميم واختر التصميم الذي يعجبك.",
-=======
-    "conceptsReadyBody": "اطّلع على التصاميم واختر ما يعجبك.",
->>>>>>> 865c086c89a3838c9aba58238e876b25da4bea21
     "questionWaitingTitle": "نحتاج إجابة واحدة منك",
     "questionWaitingBody": "هناك سؤال ينتظرك حتى يستمر العمل.",
     "briefToApproveTitle": "ملخص مشروعك جاهز للاعتماد",
@@ -1143,17 +1139,10 @@
     "roundDoneTitle": "اكتملت جولة التعديلات",
     "roundDoneBody": "اطّلع على ما تغيّر وأخبرنا إن كان مناسبًا.",
     "siteDeliveredTitle": "موقعك جاهز للتحميل",
-<<<<<<< HEAD
     "siteDeliveredBody": "يصلك الموقع في ملف مضغوط مع خطوات واضحة لنشره.",
     "siteLiveTitle": "موقعك أصبح متاحًا على الإنترنت",
     "siteLiveBody": "الموقع متاح الآن للجميع. يمكنك زيارته الآن.",
     "reminderTitle": "تذكير ودّي",
-=======
-    "siteDeliveredBody": "يصلك ملفًا مضغوطًا مع خطوات بسيطة لنشره.",
-    "siteLiveTitle": "موقعك أصبح مباشرًا",
-    "siteLiveBody": "الموقع متاح الآن للجميع. يمكنك زيارته الآن.",
-    "reminderTitle": "تذكير بسيط",
->>>>>>> 865c086c89a3838c9aba58238e876b25da4bea21
     "reminderBody": "ما زال هناك أمر ينتظرك.",
     "issueAskedTitle": "أخبرنا ما الذي لا يرضيك",
     "issueAskedBody": "نودّ أن نعرف بالضبط ما هي المشكلة.",
@@ -1171,10 +1160,6 @@
     "uiBell": "الإشعارات",
     "uiNone": "لا جديد.",
     "uiRead": "تعليم الكل كمقروء",
-<<<<<<< HEAD
     "uiUnread": "‏{n} غير مقروءة"
-=======
-    "uiUnread": "{n} غير مقروء"
->>>>>>> 865c086c89a3838c9aba58238e876b25da4bea21
   }
 }

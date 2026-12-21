@@ -42,15 +42,12 @@ import gAdsOrder from
   "../../../org/client-arabic/groups/ads-order.json";
 import gScheduleOrder from
   "../../../org/client-arabic/groups/schedule-order.json";
-<<<<<<< HEAD
 import gOrderNotes from
   "../../../org/client-arabic/groups/order-notes.json";
 import gLogoWatch from
   "../../../org/client-arabic/groups/logo-watch.json";
 import gAdsRoi from
   "../../../org/client-arabic/groups/ads-roi.json";
-=======
->>>>>>> 865c086c89a3838c9aba58238e876b25da4bea21
 import gIntakeWebsite from
   "../../../org/client-arabic/groups/intake-website.json";
 import gIntakeOrganicSocial from
@@ -79,15 +76,6 @@ import gSetupChoices from
   "../../../org/client-arabic/groups/setup-choices.json";
 import gExpectation from
   "../../../org/client-arabic/groups/expectation.json";
-<<<<<<< HEAD
-=======
-import gOrderNotes from
-  "../../../org/client-arabic/groups/order-notes.json";
-import gLogoWatch from
-  "../../../org/client-arabic/groups/logo-watch.json";
-import gAdsRoi from
-  "../../../org/client-arabic/groups/ads-roi.json";
->>>>>>> 865c086c89a3838c9aba58238e876b25da4bea21
 
 type Group = Readonly<Record<string, string | readonly string[]>>;
 type File = { readonly en: Group; readonly ar: Group };
@@ -112,12 +100,9 @@ const FILES: Readonly<Record<string, File>> = {
   social: gSocial,
   "ads-order": gAdsOrder,
   "schedule-order": gScheduleOrder,
-<<<<<<< HEAD
   "order-notes": gOrderNotes,
   "logo-watch": gLogoWatch,
   "ads-roi": gAdsRoi,
-=======
->>>>>>> 865c086c89a3838c9aba58238e876b25da4bea21
   "intake-website": gIntakeWebsite,
   "intake-organic-social": gIntakeOrganicSocial,
   "intake-paid": gIntakePaid,
@@ -132,12 +117,6 @@ const FILES: Readonly<Record<string, File>> = {
   "services": gServices,
   "setup-choices": gSetupChoices,
   "expectation": gExpectation,
-<<<<<<< HEAD
-=======
-  "order-notes": gOrderNotes,
-  "logo-watch": gLogoWatch,
-  "ads-roi": gAdsRoi,
->>>>>>> 865c086c89a3838c9aba58238e876b25da4bea21
 };
 
 /** The groups held as files, in one language. */

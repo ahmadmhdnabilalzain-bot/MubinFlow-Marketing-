@@ -14824,6 +14824,22 @@
    ]
   },
   {
+   "id": "org/acceptance/runs/cap-web-adapt-tests.txt",
+   "rules": 4,
+   "kinds": "website",
+   "words": [
+    "# Subtest: an order with no model refuses the blocks that ",
+    "need one ⏎ ok 10 - an order with no model refuses the ",
+    "blocks that need one"
+   ],
+   "check": "review",
+   "reasonKey": "guidance",
+   "reason": [
+    "guidance to an agent: the door hands it over (tested), and ",
+    "whether the work obeys it is judged by the reviewers"
+   ]
+  },
+  {
    "id": "org/acceptance/runs/door-tests.txt",
    "rules": 10,
    "kinds": "all",
@@ -14896,6 +14912,22 @@
     "the brand's mark, never a field ⏎ ok 10 - particle-form ",
     "carries its rule beside it: forms the brand's mark, never ",
     "a field"
+   ],
+   "check": "review",
+   "reasonKey": "guidance",
+   "reason": [
+    "guidance to an agent: the door hands it over (tested), and ",
+    "whether the work obeys it is judged by the reviewers"
+   ]
+  },
+  {
+   "id": "org/acceptance/runs/w-concept-wire-tests.txt",
+   "rules": 32,
+   "kinds": "all",
+   "words": [
+    "# Subtest: planted: the flow's own checks refuse a bad ",
+    "adjustment ⏎ ok 5 - planted: the flow's own checks refuse ",
+    "a bad adjustment"
    ],
    "check": "review",
    "reasonKey": "guidance",

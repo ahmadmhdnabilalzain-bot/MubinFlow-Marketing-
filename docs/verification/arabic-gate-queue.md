@@ -2115,22 +2115,14 @@ then add the group to `org/client-arabic/gated.json`.
   EN: Grid
   AR: شبكة
 
-<<<<<<< HEAD
 ### notices (28 lines, gated)
-=======
-### notices (28 lines, waiting)
->>>>>>> 865c086c89a3838c9aba58238e876b25da4bea21
 
 - `notices.conceptsReadyTitle`
   EN: Your concepts are ready
   AR: تصاميمك جاهزة
 - `notices.conceptsReadyBody`
   EN: Have a look and pick the one you like.
-<<<<<<< HEAD
   AR: اطّلع على التصاميم واختر التصميم الذي يعجبك.
-=======
-  AR: اطّلع على التصاميم واختر ما يعجبك.
->>>>>>> 865c086c89a3838c9aba58238e876b25da4bea21
 - `notices.questionWaitingTitle`
   EN: We need one answer from you
   AR: نحتاج إجابة واحدة منك
@@ -2154,27 +2146,16 @@ then add the group to `org/client-arabic/gated.json`.
   AR: موقعك جاهز للتحميل
 - `notices.siteDeliveredBody`
   EN: It comes as a zip with simple steps to put it online.
-<<<<<<< HEAD
   AR: يصلك الموقع في ملف مضغوط مع خطوات واضحة لنشره.
 - `notices.siteLiveTitle`
   EN: Your website is live
   AR: موقعك أصبح متاحًا على الإنترنت
-=======
-  AR: يصلك ملفًا مضغوطًا مع خطوات بسيطة لنشره.
-- `notices.siteLiveTitle`
-  EN: Your website is live
-  AR: موقعك أصبح مباشرًا
->>>>>>> 865c086c89a3838c9aba58238e876b25da4bea21
 - `notices.siteLiveBody`
   EN: It is now public. Take a look.
   AR: الموقع متاح الآن للجميع. يمكنك زيارته الآن.
 - `notices.reminderTitle`
   EN: A small reminder
-<<<<<<< HEAD
   AR: تذكير ودّي
-=======
-  AR: تذكير بسيط
->>>>>>> 865c086c89a3838c9aba58238e876b25da4bea21
 - `notices.reminderBody`
   EN: Something is still waiting for you.
   AR: ما زال هناك أمر ينتظرك.
@@ -2220,11 +2201,7 @@ then add the group to `org/client-arabic/gated.json`.
   AR: تعليم الكل كمقروء
 - `notices.uiUnread`
   EN: {n} unread
-<<<<<<< HEAD
   AR: ‏{n} غير مقروءة
-=======
-  AR: {n} غير مقروء
->>>>>>> 865c086c89a3838c9aba58238e876b25da4bea21
 
 ### ads-order (9 lines, gated)
 
@@ -2276,11 +2253,7 @@ then add the group to `org/client-arabic/gated.json`.
   AR: إعلاناتكم بانتظاركم. إن لم نسمع منكم قبل {by} نعتمد الصياغة كما عُرضت.
   أما المبلغ فلا يُعتمد بهذه الطريقة أبدًا: أنتم من توافقون عليه.
 
-<<<<<<< HEAD
 ### ads-roi (21 lines, gated)
-=======
-### ads-roi (21 lines, waiting)
->>>>>>> 865c086c89a3838c9aba58238e876b25da4bea21
 
 - `ads-roi.placeOther`
   EN: other places
@@ -4438,11 +4411,7 @@ then add the group to `org/client-arabic/gated.json`.
   EN: Warm minimalist: soft light tones, space and real photography.
   AR: بساطة دافئة: ألوان فاتحة ناعمة ومساحات واسعة وصور حقيقية.
 
-<<<<<<< HEAD
 ### logo-watch (5 lines, gated)
-=======
-### logo-watch (5 lines, waiting)
->>>>>>> 865c086c89a3838c9aba58238e876b25da4bea21
 
 - `logo-watch.brief-confirm`
   EN: confirm your brief
@@ -4460,11 +4429,7 @@ then add the group to `org/client-arabic/gated.json`.
   EN: approve your logo kit or tell us what to change
   AR: اعتماد حقيبة شعارك أو إخبارنا بما نغيّره
 
-<<<<<<< HEAD
 ### order-notes (5 lines, gated)
-=======
-### order-notes (5 lines, waiting)
->>>>>>> 865c086c89a3838c9aba58238e876b25da4bea21
 
 - `order-notes.closed`
   EN: Your order is now closed: we have not heard from you for 30 days since
@@ -4490,11 +4455,7 @@ then add the group to `org/client-arabic/gated.json`.
   EN: reply to our last question
   AR: الرد على سؤالنا الأخير
 
-<<<<<<< HEAD
 ### schedule-order (14 lines, gated)
-=======
-### schedule-order (14 lines, waiting)
->>>>>>> 865c086c89a3838c9aba58238e876b25da4bea21
 
 - `schedule-order.calendarReady`
   EN: Your posting calendar is ready: {n} posts, the first on {first}. Each
