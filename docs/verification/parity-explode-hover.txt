@@ -1,0 +1,34 @@
+parity-explode-hover: per-part hover on the exploded product (closes I07b)
+Run: 21 December 2026, headless Chromium (software GL), the real
+mountExplode on a tall page, the made four-part incense burner
+(scripts/make-explode-glb.ts). No model step, no fal call: spend
+USD 0.00.
+
+Code: packages/site-runtime/src/web-b/explode/hover.ts (new), wiring in
+explode/index.ts, a `hover` prop on the explode-product block
+(catalogue-a.ts), passed on by tools/lib/web-runtime/media/scene.ts.
+Order path: explode-product with "hover": true.
+Tests: packages/site-runtime/tests/web-b-explode-hover.test.ts (8, node),
+tests/web-b-explode-hover.browser.test.ts (2, Chromium),
+tools/web-parity-explode.test.mjs (5, the order path).
+
+1. A ray picks one named part: three points on the stack pick three
+   different parts; a point off the model picks none.
+2. The lit part keeps full strength and glows; the other three dim to
+   0.28 of their opacity; a cage (thin box lines) sits round the lit
+   part and follows it. Letting go restores every part. Materials are
+   cloned per part and put back on dispose, so shared materials are
+   never touched.
+3. Touch: a tap lights a part, a tap on another moves the light, a tap
+   on the lit one lets go (a drag over 10 px is a scroll, not a tap).
+4. Reduced motion: the glow is steady, no pulse (tested on the
+   controller with reducedMotion true); otherwise the glow pulses.
+5. A model with no named parts is still refused with its reason.
+6. Live, 800 x 600, scroll at 60 per cent, mouse swept down the stack:
+   lit at y=532 part_base, y=476 part_bowl, y=210 part_lid. Pixels
+   differing from the idle frame: 8628, 8297 and 5702. The mouse
+   leaving puts the frame back (under 50 pixels differing). With hover
+   left off, the mouse lights nothing.
+7. Without the change the order is refused ("explode-product.props.hover:
+   not allowed") and the three test files fail.
+No picture is called good here; the numbers are the evidence.

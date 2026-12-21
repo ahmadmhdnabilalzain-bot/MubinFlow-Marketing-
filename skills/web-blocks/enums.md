@@ -10,6 +10,8 @@ takes. A value outside a list is refused.
 - poster:string="/media/product.png"
 - webm:string="/media/product.webm"
 - mov:string="/media/product.mov"
+- frames:string=""
+- fps:number=24
 
 ## ar-viewer
 
@@ -120,6 +122,7 @@ takes. A value outside a list is refused.
 - glbUrl:string="/models/product.glb"
 - prefix:string=""
 - outline:boolean=false
+- hover:boolean=false
 - spread:number=1
 - stagger:number=0.5
 - mode:pin|pass="pin"

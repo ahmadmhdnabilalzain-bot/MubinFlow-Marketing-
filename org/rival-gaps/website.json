@@ -7300,7 +7300,10 @@
    "status": "open",
    "needs": "build",
    "needsNote": [
-    "Page cannot carry the eval the transcoder needs."
+    "Needs a KTX2 fixture (toktx or a Basis encoder) and a same-",
+    "origin worker file: the transcoder needs no unsafe-eval (proved",
+    "in docs/verification/parity-ktx2-reach.txt); three's Blob worker",
+    "is the blocker."
    ]
   },
   {
@@ -7318,19 +7321,18 @@
     ]
    },
    "ours": [
-    "Audit 2026-12-21: see docs/plan/parity/web-b.md row I07b."
+    "hover.ts on the explode block; proof file lists the live",
+    "pixel differences at three hover points."
    ],
    "gap": [
-    "Open: The explode block has no cage or per-part hover;",
-    "docs/verification/cm-b-explode.txt lists them as not built. Unit",
-    "parity-explode-hover in docs/plan/parity/web-b.md."
+    "Closed 2026-12-21: explode-product takes hover true; a ray",
+    "lights one part, dims the rest, draws a cage; tap on touch; no",
+    "pulse under reduced motion. Tests web-b-explode-hover and",
+    "tools/web-parity-explode.test.mjs."
    ],
    "unit": "parity-explode-hover",
-   "status": "open",
-   "needs": "build",
-   "needsNote": [
-    "Explode block has no cage or per-part hover."
-   ]
+   "status": "closed-with-proof",
+   "proof": "docs/verification/parity-explode-hover.txt"
   },
   {
    "id": "website.apple.parity-alpha-hevc",
@@ -7347,19 +7349,18 @@
     ]
    },
    "ours": [
-    "Audit 2026-12-21: see docs/plan/parity/web-b.md row A05b."
+    "tools/lib/web-reach-alpha.mjs makes the files at build time."
    ],
    "gap": [
-    "Open: The mov prop exists but no step makes the file; no encoder",
-    "in the Linux runner. VP9 and the image sequence are the floor.",
-    "Unit parity-alpha-hevc in docs/plan/parity/web-b.md."
+    "Closed 2026-12-21 with a limit: the order's frames become a",
+    "VP9 alpha WebM, an alpha image sequence and, only where",
+    "hevc_videotoolbox exists (macOS), a HEVC alpha mov. No Linux",
+    "encoder exists, so the mov step was not run here; WebM and the",
+    "sequence are the floor. Test tools/web-parity-alpha.test.mjs."
    ],
    "unit": "parity-alpha-hevc",
-   "status": "open",
-   "needs": "build",
-   "needsNote": [
-    "No step makes the mov file; no encoder on Linux."
-   ]
+   "status": "closed-with-proof",
+   "proof": "docs/verification/parity-alpha-hevc.txt"
   },
   {
    "id": "website.reactbits.parity-marks-strike",

@@ -91,6 +91,8 @@ Props (JSON):
   parts
 - `prefix` (string, default ``): Only parts whose name starts with this
 - `outline` (boolean, default `false`): Draw the outline layer
+- `hover` (boolean, default `false`): Light one part and dim the rest on
+  hover or tap
 - `spread` (number, default `1`): How far the parts travel. values: 0 to 3
 - `stagger` (number, default `0.5`): How much the parts start one by one.
   values: 0 to 1

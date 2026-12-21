@@ -34,6 +34,16 @@
           "mov": {
             "type": "string",
             "default": "/media/product.mov"
+          },
+          "frames": {
+            "type": "string",
+            "default": ""
+          },
+          "fps": {
+            "type": "number",
+            "default": 24,
+            "minimum": 1,
+            "maximum": 60
           }
         },
         "additionalProperties": false
@@ -1322,6 +1332,10 @@
             "default": ""
           },
           "outline": {
+            "type": "boolean",
+            "default": false
+          },
+          "hover": {
             "type": "boolean",
             "default": false
           },
