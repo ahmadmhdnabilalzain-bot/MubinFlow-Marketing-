@@ -1,0 +1,66 @@
+// The card path's place in the website flow (LEDGER 4yg, 4lc): which
+// orders take it, what comes next, and that old orders keep the old path.
+import assert from 'node:assert/strict';
+import { test } from 'node:test';
+import { cardNext, cardNeeds, onCardPath } from './lib/card-path.mjs';
+import { nextStep } from './lib/brand-source.mjs';
+import { heldNeeds } from './lib/order-wiring.mjs';
+import { chainProblems } from './lib/step-loop.mjs';
+import { stateOf } from './lib/website-state.mjs';
+
+const brand = { kind: 'existing' };
+const paid = { orderId: 'o1', payments: [{ order: 'o1', paid: true }] };
+const base = (x = {}) => ({ brand, conceptPath: 'cards', ...paid,
+  signed: ['client-brief'], records: [], ...x });
+const rec = (artifact) => ({ artifact });
+const through = (...steps) => base({
+  signed: ['client-brief', ...steps], records: steps.map(rec) });
+
+test('only an order marked for cards takes the card path', () => {
+  assert.equal(onCardPath(base()), true);
+  assert.equal(onCardPath({ brand, signed: [], records: [] }), false);
+});
+
+test('an unmarked order still starts at the council', () => {
+  const old = { brand, signed: ['client-brief'], records: [] };
+  assert.equal(nextStep(old).step, 'council-record');
+});
+
+test('a marked order goes cards, pictures, pick, concept, visuals', () => {
+  assert.equal(nextStep(base()).step, 'concept-cards');
+  assert.equal(nextStep(through('concept-cards')).step, 'card-preview');
+  const shown = through('concept-cards', 'card-preview');
+  assert.equal(cardNext(shown).step, 'pick');
+  const picked = { ...shown, picks: [{ pick: 'card-a' }] };
+  assert.equal(cardNext(picked).step, 'website-concept');
+  const expanded = { ...through('concept-cards', 'card-preview',
+    'website-concept'), picks: [{ pick: 'card-a' }] };
+  assert.equal(cardNext(expanded).step, 'website-visuals');
+});
+
+test('payment comes before any card call', () => {
+  const unpaid = base({ payments: [], intake: {}, readBack: {
+    status: 'confirmed' } });
+  assert.notEqual(stateOf(unpaid).step, 'concept-cards');
+});
+
+test('state names the pick as the client step', () => {
+  const s = stateOf(through('concept-cards', 'card-preview'));
+  assert.equal(s.step, 'pick');
+  assert.deepEqual(s.ahead[0], 'website-concept');
+});
+
+test('the card pictures stand for the concept pictures', () => {
+  const needs = ['client-brief', 'council-record', 'concept-preview',
+    'website-concept-pictures'];
+  assert.deepEqual(cardNeeds(needs), ['client-brief', 'card-preview']);
+  const row = { needs: [{ artifact: 'website-concept-pictures' }] };
+  assert.deepEqual(heldNeeds(row, base()), ['card-preview']);
+  assert.deepEqual(heldNeeds(row, { brand }), ['website-concept-pictures']);
+});
+
+test('no council is asked of a card order downstream', () => {
+  assert.deepEqual(chainProblems('website-visuals', ['client-brief'],
+    'new', true), []);
+  assert.equal(chainProblems('website-visuals', ['client-brief']).length, 1);
+});

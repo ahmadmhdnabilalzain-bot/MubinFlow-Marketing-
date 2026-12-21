@@ -1,0 +1,58 @@
+// The card path's steps over one order file (LEDGER 4yg, 4yh, 4lc), run
+// by the website order port: the cards, their pictures, then the picked
+// card written out. Each step asks the spend rule and its own turn,
+// journals every answer, and files its record. `deps`: { ask, image,
+// expand, models, readerModel, live, jobsRoot, brandDir, screensDir }.
+import path from 'node:path';
+import { journaled } from './call-journal.mjs';
+import { runCards } from './cards-run.mjs';
+import { cardPicturesStep } from './card-pictures.mjs';
+import { cardExpandStep } from './card-expand-step.mjs';
+import { docsDir, fileDoc, fileStep, readOrder } from './card-record.mjs';
+import { onCardPath } from './card-path.mjs';
+import { allowance } from './website-steps.mjs';
+import { stateOf } from './website-state.mjs';
+
+const fail = (code, message) => ({ ok: false, code, message });
+const STEPS = { 'concept-cards': cardsStep, 'card-preview':
+  cardPicturesStep, 'website-concept': cardExpandStep };
+
+/** True when the port runs `step` of this order through here. */
+export const isCardStep = (order, step) => onCardPath(order)
+  && step in STEPS;
+
+/** The writers, the gates, the reader and the ranking. A short set is
+ * held and shown to nobody. */
+async function cardsStep({ file, deps, jobNumber }) {
+  const order = readOrder(file);
+  const dir = path.join(docsDir(file), 'journal', 'cards');
+  const rec = await runCards(order, { models: deps.models,
+    job: jobNumber, jobsRoot: deps.jobsRoot,
+    ask: journaled(dir, 'cards', deps.ask) });
+  const body = { mode: deps.live ? 'paid' : 'rehearsal', ...rec,
+    at: new Date().toISOString() };
+  const doc = fileDoc(file, 'concept-cards', body);
+  if (rec.status !== 'ready') {
+    return fail('failed', `concept-cards held: ${rec.reasons
+      .slice(0, 4).join(' | ')}`);
+  }
+  fileStep(file, 'concept-cards', { role: 'creative-director',
+    model: deps.models.cd, files: [doc], costUsd: rec.costUsd });
+  return { ok: true, doc: { artifact: 'concept-cards', body } };
+}
+
+/** Runs one card step when it is the order's turn and it may spend. */
+export async function runCardStep(step, ctx) {
+  const order = readOrder(ctx.file);
+  if ((order.signed ?? []).includes(step)) {
+    return { ok: true, note: `${step} already filed` };
+  }
+  const may = allowance(order, step);
+  if (!may.ok) return fail('not-connected', may.reason);
+  const at = stateOf(order).step;
+  if (at !== step) {
+    return fail('failed', `${step} is out of turn: the order stands at ${at}`);
+  }
+  if (!ctx.deps?.ask) return fail('not-connected', `no maker for ${step}`);
+  return STEPS[step](ctx);
+}

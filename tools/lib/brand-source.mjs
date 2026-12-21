@@ -5,6 +5,7 @@
 // logo to be delivered and approved. The twin of the contract's
 // `marketing-brand-source.ts`.
 import { conceptFingerprint } from './step-loop.mjs';
+import { cardNext, onCardPath } from './card-path.mjs';
 
 const list = (v) => (Array.isArray(v) ? v : []);
 const HEX = /^[0-9A-F]{6}$/;
@@ -223,6 +224,7 @@ export function nextStep(order, floorReady = true, readDoc) {
     return { step: 'logo-job', order: order.logoOrder?.id,
       why: 'no brand: the logo job is delivered and approved first' };
   }
+  if (onCardPath(order)) return cardNext(order);
   if (made(order, 'council-record')) return afterCouncil(order, readDoc);
   if (!floorReady) {
     return { step: 'floor-guidelines', command: 'node '
