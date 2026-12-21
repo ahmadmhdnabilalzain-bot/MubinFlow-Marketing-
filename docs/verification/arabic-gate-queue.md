@@ -1537,7 +1537,7 @@ then add the group to `org/client-arabic/gated.json`.
   AR: تصاميمك جاهزة
 - `notices.conceptsReadyBody`
   EN: Have a look and pick the one you like.
-  AR: ألقِ نظرة واختر التصميم الذي يعجبك.
+  AR: اطّلع على التصاميم واختر ما يعجبك.
 - `notices.questionWaitingTitle`
   EN: We need one answer from you
   AR: نحتاج إجابة واحدة منك
@@ -1555,19 +1555,19 @@ then add the group to `org/client-arabic/gated.json`.
   AR: اكتملت جولة التعديلات
 - `notices.roundDoneBody`
   EN: See what changed and tell us if it is right.
-  AR: اطّلع على ما تغيّر وأخبرنا إن كان مناسباً.
+  AR: اطّلع على ما تغيّر وأخبرنا إن كان مناسبًا.
 - `notices.siteDeliveredTitle`
   EN: Your website is ready to download
   AR: موقعك جاهز للتحميل
 - `notices.siteDeliveredBody`
   EN: It comes as a zip with simple steps to put it online.
-  AR: يصلك ملفاً مضغوطاً مع خطوات بسيطة لنشره.
+  AR: يصلك ملفًا مضغوطًا مع خطوات بسيطة لنشره.
 - `notices.siteLiveTitle`
   EN: Your website is live
-  AR: موقعك أصبح مباشراً
+  AR: موقعك أصبح مباشرًا
 - `notices.siteLiveBody`
   EN: It is now public. Take a look.
-  AR: الموقع متاح الآن للجميع. تفضّل بزيارته.
+  AR: الموقع متاح الآن للجميع. يمكنك زيارته الآن.
 - `notices.reminderTitle`
   EN: A small reminder
   AR: تذكير بسيط
@@ -1576,7 +1576,7 @@ then add the group to `org/client-arabic/gated.json`.
   AR: ما زال هناك أمر ينتظرك.
 - `notices.issueAskedTitle`
   EN: Tell us what is not right
-  AR: أخبرنا ما الذي لا يناسبك
+  AR: أخبرنا ما الذي لا يرضيك
 - `notices.issueAskedBody`
   EN: We would like to hear exactly what the issue is.
   AR: نودّ أن نعرف بالضبط ما هي المشكلة.
@@ -1585,7 +1585,7 @@ then add the group to `org/client-arabic/gated.json`.
   AR: لديك رسالة جديدة
 - `notices.newMessageBody`
   EN: Your team has written to you.
-  AR: فريقك كتب إليك.
+  AR: وصلتك رسالة من فريقك.
 - `notices.uiAsk`
   EN: Tell me when something needs me
   AR: أخبرني عندما يحتاج أمر إلى انتباهي
@@ -1604,7 +1604,7 @@ then add the group to `org/client-arabic/gated.json`.
   AR: الإشعارات محظورة في هذا المتصفح. اسمح بها من إعدادات الموقع.
 - `notices.uiUnsupported`
   EN: This browser cannot show notifications.
-  AR: هذا المتصفح لا يعرض الإشعارات.
+  AR: لا يدعم هذا المتصفح عرض الإشعارات.
 - `notices.uiBell`
   EN: Notifications
   AR: الإشعارات
@@ -1678,13 +1678,13 @@ then add the group to `org/client-arabic/gated.json`.
   AR: عملية شراء واحدة
 - `ads-roi.purchaseMany`
   EN: {n} purchases
-  AR: {n} عمليات شراء
+  AR: عمليات شراء عددها {n}
 - `ads-roi.enquiryOne`
   EN: {n} enquiry
   AR: استفسار واحد
 - `ads-roi.enquiryMany`
   EN: {n} enquiries
-  AR: {n} استفسارات
+  AR: استفسارات عددها {n}
 - `ads-roi.datesBetween`
   EN: between {from} and {to}
   AR: بين {from} و{to}
@@ -1696,24 +1696,24 @@ then add the group to `org/client-arabic/gated.json`.
   AR: تُظهر سجلاتكم {a} و{b} {dates}.
 - `ads-roi.valueLine`
   EN: The purchases are recorded at AED {value} in all.
-  AR: قيمة عمليات الشراء المسجلة {value} درهماً في المجموع.
+  AR: سجّلتم عمليات شراء قيمتها {value} درهمًا في المجموع.
 - `ads-roi.otherCurrency`
   EN: {count} in another currency are left out of that.
   AR: {count} بعملة أخرى لا تدخل في هذا المبلغ.
 - `ads-roi.sourcesOne`
   EN: The platforms showed {shown} result; your records show {counted}. They
   count differently, so we do not add them.
-  AR: أظهرت المنصات {shown} نتيجة، وتُظهر سجلاتكم {counted}. تحتسب كل جهة
-  بطريقتها، لذلك لا نجمع بينهما.
+  AR: عدد النتائج التي أظهرتها المنصات {shown}، وعدد ما تُظهره سجلاتكم
+  {counted}. تحتسب كل جهة بطريقتها، لذلك لا نجمع بينهما.
 - `ads-roi.sourcesMany`
   EN: The platforms showed {shown} results; your records show {counted}. They
   count differently, so we do not add them.
-  AR: أظهرت المنصات {shown} نتيجة، وتُظهر سجلاتكم {counted}. تحتسب كل جهة
-  بطريقتها، لذلك لا نجمع بينهما.
+  AR: عدد النتائج التي أظهرتها المنصات {shown}، وعدد ما تُظهره سجلاتكم
+  {counted}. تحتسب كل جهة بطريقتها، لذلك لا نجمع بينهما.
 - `ads-roi.shareFew`
   EN: There are too few recorded customer paths to share the credit between
   places.
-  AR: عدد مسارات العملاء المسجلة قليل جداً لتوزيع الفضل بين الأماكن.
+  AR: عدد مسارات العملاء المسجلة قليل جدًّا لتوزيع الفضل بين الأماكن.
 - `ads-roi.shareMore`
   EN: {place}: about {low}% to {high}%;
   AR: {place}: نحو {low}% إلى {high}%؛
@@ -1724,14 +1724,14 @@ then add the group to `org/client-arabic/gated.json`.
   EN: Our estimate of where your customers met you on the way to a sale or
   enquiry, shared by six common methods and shown as a range: {list}. This
   shows the places along the way, not what caused the sale or enquiry.
-  AR: تقديرنا لأماكن لقاء عملائكم بكم في الطريق إلى الشراء أو الاستفسار،
-  موزعاً بست طرق شائعة ومعروضاً كنطاق: {list}. يبيّن هذا الأماكن في الطريق، لا
-  ما تسبب في الشراء أو الاستفسار.
+  AR: هذا تقديرنا لأماكن لقاء عملائكم بكم في الطريق إلى الشراء أو الاستفسار.
+  حُسب بستة طرق شائعة وعُرض في صورة نطاق: {list}. وهو يبيّن الأماكن في الطريق،
+  لا ما تسبب في الشراء أو الاستفسار.
 - `ads-roi.fewResults`
   EN: There are too few results to tell from chance. We will look again after
   next month's figures.
-  AR: النتائج قليلة جداً فلا نستطيع تمييزها عن الصدفة. سننظر فيها مجدداً بعد
-  أرقام الشهر القادم.
+  AR: النتائج قليلة جدًّا فلا نستطيع تمييزها عن المصادفة. سننظر فيها مرة أخرى
+  بعد أرقام الشهر القادم.
 - `ads-roi.cannotSay`
   EN: We cannot say how much of this came from the ads.
   AR: لا نستطيع القول كم جاء من هذا من الإعلانات.
@@ -1740,14 +1740,14 @@ then add the group to `org/client-arabic/gated.json`.
   AR: تُرك سجل واحد: غير صالح أو خارج هذا الشهر أو مكرر.
 - `ads-roi.leftMany`
   EN: {n} records were left out: not valid, outside this month or repeated.
-  AR: تُركت {n} سجلات: غير صالحة أو خارج هذا الشهر أو مكررة.
+  AR: تُركت سجلات عددها {n}: غير صالحة أو خارج هذا الشهر أو مكررة.
 - `ads-roi.none`
   EN: Sales and enquiries are not measurable yet: no valid record of them was
   found for this month. To make it measurable, you will record each sale and
   enquiry, and how each customer heard of you, from {from}; we will read it
   after four weeks.
-  AR: المبيعات والاستفسارات غير قابلة للقياس بعد: لم نجد سجلاً صالحاً لها لهذا
-  الشهر. لجعلها قابلة للقياس، ستسجلون كل عملية بيع واستفسار وكيف عرفكم كل
+  AR: المبيعات والاستفسارات غير قابلة للقياس بعد: لم نجد سجلًّا صالحًا لها
+  لهذا الشهر. لجعلها قابلة للقياس، ستسجلون كل عملية بيع واستفسار وكيف عرفكم كل
   عميل، ابتداءً من {from}؛ وسنقرأ ذلك بعد أربعة أسابيع.
 
 ### guide-ae (10 lines, gated)
@@ -2749,7 +2749,7 @@ then add the group to `org/client-arabic/gated.json`.
   approval. What exactly is the issue? Please reply and tell us. A senior
   member of our team will read your answer.
   AR: لقد استخدمتَ جولتَي التعديل ولم يصلنا اعتمادك. ما المشكلة بالتحديد؟ نرجو
-  أن تردّ علينا وتخبرنا بها. سيقرأ ردَّك أحد كبار العاملين في فريقنا.
+  أن تردّ علينا وتخبرنا بها. وسيقرأ ردَّك مسؤول كبير في فريقنا.
 - `order-notes.issueLink`
   EN: You can also write to us here: {link}
   AR: ويمكنك أيضًا مراسلتنا من هنا: {link}
@@ -2762,7 +2762,7 @@ then add the group to `org/client-arabic/gated.json`.
   EN: reply to our last question
   AR: الرد على سؤالنا الأخير
 
-### schedule-order (14 lines, gated)
+### schedule-order (14 lines, waiting)
 
 - `schedule-order.calendarReady`
   EN: Your posting calendar is ready: {n} posts, the first on {first}. Each
@@ -2819,7 +2819,7 @@ then add the group to `org/client-arabic/gated.json`.
   EN: Your report for {from} to {to}: {posts} posts, reach {reach},
   {engagements} engagements; there is no earlier period to compare with.
   AR: تقريركم عن الفترة من {from} إلى {to}: {posts} منشورات، الوصول {reach}،
-  {engagements} تفاعلًا؛ لا توجد فترة سابقة للمقارنة.
+  {engagements} تفاعلًا؛ لا توجد مدة سابقة للمقارنة.
 - `schedule-order.silenceReminder`
   EN: The post "{id}" waits for you. If we hear nothing by {by} it goes out as
   approved. Sign in to approve it or ask for a change.
