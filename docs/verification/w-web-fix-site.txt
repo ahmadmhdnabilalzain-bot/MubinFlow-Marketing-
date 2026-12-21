@@ -99,19 +99,23 @@ Tests added (each fails on the code before the fix)
 
 GPU measure of the fonts and the largest-paint time
 ------------------------------------------------------------
-Pending GPU run. The figures above were taken with a software GL, where
-a page that draws WebGL holds the main thread for about five seconds, so
-the largest-paint time of the pages that draw is not representative.
-The kit for a measure on a real GPU (an NVIDIA L4, the WebGL renderer
-string read first, Lighthouse three times a page, three font variants:
-none of the new fonts, the Latin face with its 400 weight preloaded, and
-the earlier set with the Arabic face and two weights preloaded) is in
-lab/gpu-lighthouse. Its results are filed here when the run is done.
+Not measurable: headless Chromium on the cloud GPU (an NVIDIA L4, driver
+595) fell back to SwiftShader on every flag set tried (the probe is in
+lab/gpu-lighthouse/probe-result.json), so Lighthouse was not run there.
+The software-GL figures above are the worst case: a page that draws
+WebGL holds the main thread for about five seconds, which delays the
+largest-paint time and the total blocking time and is not what a visitor
+with a GPU meets.
 
-  site    perf (before / new / earlier)   LCP ms (before / new / earlier)
-  fx      pending GPU run                 pending GPU run
-  hero    pending GPU run                 pending GPU run
-  ktx2    pending GPU run                 pending GPU run
-  media   pending GPU run                 pending GPU run
-  stage   pending GPU run                 pending GPU run
-  ui      pending GPU run                 pending GPU run
+What does not depend on GPU timing, and stays:
+  - the fonts are self-hosted WOFF2, Inter on every site and IBM Plex
+    Sans Arabic only on an Arabic page, three weights, font-display swap
+    (a requirement of the build, and smaller than before);
+  - only the 400 weight of the first-paint face is preloaded;
+  - best-practices 100 (no console error, no blocked icon, no 404);
+  - pictures as AVIF and WebP with srcset and sizes, lazy only below the
+    fold; hashed fonts and pictures cached a year;
+  - the stage runtime, 229 KB before the scene layers were made optional,
+    is 26 KB gzip now.
+The figures that do depend on GPU timing (largest paint, blocking time,
+the performance score of the pages that draw) are not claimed.
