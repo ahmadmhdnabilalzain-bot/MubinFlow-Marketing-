@@ -74,6 +74,12 @@
  "exempt": [
   {
    "dir": "tools/lib",
+   "file": "site-approval.mjs",
+   "export": "staleShown",
+   "why": "compares the versions a page showed with those waiting; no set"
+  },
+  {
+   "dir": "tools/lib",
    "file": "pick-catalogues.mjs",
    "export": "loadPicker",
    "why": "registers the library catalogues for makers; no client sees them"
