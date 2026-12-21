@@ -107,6 +107,8 @@ export * as webBAr from "./web-b/ar";
 export * as webBAlpha from "./web-b/alpha";
 // web-b hls
 export * as webBHls from "./web-b/hls";
+// capc-bg-liquid: metaballs, ferrofluid and masked metal paint
+export * as fxBgLiquid from "./fx/bg-liquid";
 // R1: the web block catalogue
 export {
   checkDescriptor, checkSchema, defaultsOf, validateValue,
