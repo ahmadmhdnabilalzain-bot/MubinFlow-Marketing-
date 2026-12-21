@@ -1770,3 +1770,6 @@ LEDGER.md (`node tools/pool.mjs read LEDGER.md`).
   place of the 72 hours of 4wm. The script window of 4xa fits inside it: plan
   and scripts at once, 2 working days to approve, then the videos are made, then
   the client reviews the finished content before the...
+- 4xc: nothing connects them from outside the app; the app's own connect button
+  is tested with them in the staging run. Reads against the live account are
+  allowed; no post, connect, move or disconnect without the owner's word.

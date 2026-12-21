@@ -424,5 +424,14 @@
    "tools/rules-4up.test.mjs"
   ],
   "why": "5 working days first day built in W-SCRIPT-FIRST"
+ },
+ {
+  "id": "4xc",
+  "class": "rule",
+  "grade": "partial",
+  "evidence": [
+   "tools/rules-4up.test.mjs"
+  ],
+  "why": "connect-button test planned in the staging run (W-STAGING follow-up)"
  }
 ]

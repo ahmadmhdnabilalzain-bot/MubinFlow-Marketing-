@@ -4071,3 +4071,10 @@ The owner's words are in
   working days to approve, then the videos are made, then the client
   reviews the finished content before the first day. Unit
   W-SCRIPT-FIRST.
+- **4xc** (2026-12-21) Owner: the Zernio key is saved on the environment
+  (api.zernio.com, network proxy). On the missing TikTok and Facebook in
+  the Default profile: "yea i left them on purpose to check the
+  connection button in the app". Rule: nothing connects them from
+  outside the app; the app's own connect button is tested with them in
+  the staging run. Reads against the live account are allowed; no post,
+  connect, move or disconnect without the owner's word.

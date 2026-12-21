@@ -1114,5 +1114,19 @@
   ],
   "due": "2026-12-22",
   "added": "2026-12-21"
+ },
+ {
+  "id": "4xc",
+  "grade": "partial",
+  "unit": "w-staging",
+  "plan": [
+   "Staging run: connect TikTok and Facebook through the",
+   "app connect button, owner approving on the phone."
+  ],
+  "files": [
+   "docs/briefs/w-staging.md"
+  ],
+  "due": "2026-12-22",
+  "added": "2026-12-21"
  }
 ]

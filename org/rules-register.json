@@ -27606,6 +27606,31 @@
    "kinds": "all"
   },
   {
+   "id": "L-4xc",
+   "source": {
+    "ledger": "4xc",
+    "file": "LEDGER.md"
+   },
+   "words": [
+    "\"yea i left them on purpose to check the connection button ",
+    "in the app\""
+   ],
+   "applies": [
+    "copy"
+   ],
+   "check": "review",
+   "reasonKey": "open",
+   "reason": [
+    "no code check fails on a breach yet (ledger map: partial). ",
+    "Staging run: connect TikTok and Facebook through the app ",
+    "connect button, owner approving on the phone."
+   ],
+   "also": [
+    "tools/rules-4up.test.mjs"
+   ],
+   "kinds": "all"
+  },
+  {
    "id": "am-1",
    "source": {
     "ledger": "4pt",
