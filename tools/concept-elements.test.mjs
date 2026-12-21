@@ -56,3 +56,49 @@ test('the maker input holds only the concept family', async () => {
   assert.ok(lines.length > 0);
   for (const l of lines) assert.match(l, /^- scene\/finish\.\w+ \(finish\)/);
 });
+
+// the style and look kinds (gap-lib-style): optional unless the order
+// places a style system or a shader, then required
+import { neededFields } from './lib/concept-elements.mjs';
+
+test('style and look are required only where the order places one', () => {
+  assert.deepEqual(neededFields({}), ['elementFamily', 'elementMood']);
+  assert.deepEqual(neededFields({ blocks: ['style-system'] }),
+    ['elementFamily', 'elementMood', 'styleFamily']);
+  assert.deepEqual(neededFields({ blocks: ['shader-ink', { id: 'hero' }] }),
+    ['elementFamily', 'elementMood', 'lookFamily']);
+  const both = neededFields({ blocks: ['style-system', 'shader-ink'] });
+  assert.deepEqual(both.slice(2), ['styleFamily', 'lookFamily']);
+});
+
+test('a style or look family is checked, required when placed',
+  async () => {
+  const st = (await pickLines({})).ok;
+  assert.equal(st, true);
+  const none = elementAskFaults([ok], {});
+  assert.deepEqual(none, []);
+  const need = elementAskFaults([ok], { blocks: ['style-system',
+    'shader-ink'] }).join('\n');
+  assert.match(need, /concept c1: name styleFamily, one of/);
+  assert.match(need, /concept c1: name lookFamily, one of/);
+  const bad = elementAskFaults([{ ...ok, styleFamily: 'zoos',
+    lookFamily: 'fog' }], {}).join('\n');
+  assert.match(bad, /styleFamily "zoos" is not held/);
+  assert.match(bad, /lookFamily "fog" is not held/);
+});
+
+test('a style and a look reach the maker input', async () => {
+  const sf = (await import(
+    '../packages/ui-library/src/style-catalogue.ts'));
+  const lf = (await import(
+    '../packages/shader-library/src/look-catalogue.ts'));
+  const styleFam = sf.marketingStyleFamilies()[0];
+  const lookFam = lf.lookFamilies()[0];
+  const r = await pickLines({ elementFamily: 'buttons', styleFamily:
+    styleFam, lookFamily: lookFam });
+  assert.equal(r.ok, true, r.message);
+  assert.match(r.text, /ui-elements\//);
+  assert.match(r.text, new RegExp(`style/\\S+ \\(${styleFam}\\)`));
+  assert.match(r.text, new RegExp(`look/\\S+ \\(${lookFam}\\)`));
+  assert.match(elementNote(), /styleFamily.*lookFamily/s);
+});

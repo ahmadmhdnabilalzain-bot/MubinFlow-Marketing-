@@ -761,6 +761,18 @@
             "maxLength": 40,
             "allOf": [{}, {"pattern": "^[a-z][a-z-]*$"}]
           },
+          "styleFamily": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 40,
+            "allOf": [{}, {"pattern": "^[a-z][a-z-]*$"}]
+          },
+          "lookFamily": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 40,
+            "allOf": [{}, {"pattern": "^[a-z][a-z-]*$"}]
+          },
           "suite": {
             "type": "object",
             "properties": {

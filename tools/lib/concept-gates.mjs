@@ -47,6 +47,6 @@ export function conceptGateFaults(m, order, body, kept) {
       intakeOf(order)),
     ...docProblems(body, order, suiteRecordOf(order)),
     ...producedFaults(m, order, body), ...conceptAmbitionFaults(body),
-    ...elementAskFaults(approvedOf(body)),
+    ...elementAskFaults(approvedOf(body), order),
     ...conceptDistinctFaults(order, body)];
 }

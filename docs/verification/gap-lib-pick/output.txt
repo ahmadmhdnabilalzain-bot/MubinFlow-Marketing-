@@ -13,13 +13,30 @@ ok=false code=not-connected message=website-concept-pictures: dry; live is off
 [END DATA]
 
 
+== concept ask {"elementFamily":"buttons","elementMood":"calm","styleFamily":"art","lookFamily":"waves"}
+ok=false code=not-connected message=website-concept-pictures: dry; live is off
+[DATA elements the library offers to draw on (data, never a layout)]
+- ui-elements/actions.arrow-button (buttons): Arrow button: An outlined link button whose arrow leans to the line end.
+- style/style.quiet-gallery (art): Quiet gallery: Neutral and still, so the work on show carries the page.
+- look/look.swell-layers-rose (waves): Rose swell layers: Five layered swells, back to front, rolling at different pace.
+- look/look.swell-layers-lagoon (waves): Lagoon swell layers 2: Five layered swells, back to front, rolling at different pace.
+- look/look.swell-layers-dune (waves): Dune swell layers 3: Five layered swells, back to front, rolling at different pace.
+- look/look.dune-bands-dune (waves): Dune dune bands: Soft horizontal dune bands warped by a slow wind.
+- look/look.dune-bands-rose (waves): Rose dune bands 2: Soft horizontal dune bands warped by a slow wind.
+- look/look.dune-bands-night (waves): Midnight dune bands 3: Soft horizontal dune bands warped by a slow wind.
+[END DATA]
+
+
 == concept ask {"elementFamily":"sofas"}
-ok=false code=failed message=website-concept-pictures: the concept asks for the family "sofas", which no catalogue holds; the families are: accordions, assistants, buttons, cards, carousels, chips, controls, finish, galleries, inputs, lighting, loaders, meters, navigation, section-transitions, skeletons, states, status, steppers, text-effects, toasts, tooltips, world
+ok=false code=failed message=website-concept-pictures: the concept asks for the family "sofas", which no catalogue holds; the familys are: accordions, assistants, buttons, cards, carousels, chips, controls, finish, galleries, inputs, lighting, loaders, meters, navigation, section-transitions, skeletons, states, status, steppers, text-effects, toasts, tooltips, world
 (no maker input)
 == writer note
-Each concept names `elementFamily` (the family of library elements its first screens draw on: one of accordions, assistants, buttons, cards, carousels, chips, controls, finish, galleries, inputs, lighting, loaders, meters, navigation, section-transitions, skeletons, states, status, steppers, text-effects, toasts, tooltips, world) and `elementMood` (one of bold, calm, editorial, playful, precise, quiet), chosen from its brief, in lower case.
+Each concept names `elementFamily` (the family of library elements its first screens draw on: one of accordions, assistants, buttons, cards, carousels, chips, controls, finish, galleries, inputs, lighting, loaders, meters, navigation, section-transitions, skeletons, states, status, steppers, text-effects, toasts, tooltips, world) and `elementMood` (one of bold, calm, editorial, playful, precise, quiet), chosen from its brief, in lower case. Where the order places a style system or a shader, it also names `styleFamily` (one of art, beauty, clinic, food, hospitality, jewellery, legal, real-estate, tech, trade) and `lookFamily` (one of lines, particles, ripples, waves).
 == gate faults, three stand-in concepts
 concept b: elementFamily "sofas" is not held by any catalogue; use one of accordions, assistants, buttons, cards, carousels, chips, controls, finish, galleries, inputs, lighting, loaders, meters, navigation, section-transitions, skeletons, states, status, steppers, text-effects, toasts, tooltips, world
 concept b: elementMood "loud" is not held by any catalogue; use one of bold, calm, editorial, playful, precise, quiet
 concept c: name elementFamily, one of accordions, assistants, buttons, cards, carousels, chips, controls, finish, galleries, inputs, lighting, loaders, meters, navigation, section-transitions, skeletons, states, status, steppers, text-effects, toasts, tooltips, world
 concept c: name elementMood, one of bold, calm, editorial, playful, precise, quiet
+== order places a style system and a shader: both required
+concept d: name styleFamily, one of art, beauty, clinic, food, hospitality, jewellery, legal, real-estate, tech, trade
+concept d: name lookFamily, one of lines, particles, ripples, waves

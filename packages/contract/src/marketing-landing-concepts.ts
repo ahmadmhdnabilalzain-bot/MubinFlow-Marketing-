@@ -100,6 +100,9 @@ export const MarketingWrittenConcept = MarketingLandingConcept.extend({
    * (LIB-11); checked against the catalogues by the concept gates. */
   elementFamily: text(1, 40).regex(/^[a-z][a-z-]*$/).optional(),
   elementMood: text(1, 40).regex(/^[a-z][a-z-]*$/).optional(),
+  /** Named where the order places a style system or a shader. */
+  styleFamily: text(1, 40).regex(/^[a-z][a-z-]*$/).optional(),
+  lookFamily: text(1, 40).regex(/^[a-z][a-z-]*$/).optional(),
   suite: Suite,
   productAndWork: text(1, 400),
   screenIds: z.array(text(1, 80)).max(6),

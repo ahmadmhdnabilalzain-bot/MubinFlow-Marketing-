@@ -78,8 +78,9 @@ describe("the concept picker", () => {
 
   it("reads the ask from the concept, trimmed and lower-cased", () => {
     expect(askOf({ elementFamily: " Buttons ", elementMood: 3 }))
-      .toEqual({ family: "buttons", mood: undefined });
-    expect(askOf(null)).toEqual({ family: undefined, mood: undefined });
+      .toEqual({ family: "buttons", mood: undefined,
+      by: { elementFamily: "buttons" } });
+    expect(askOf(null).family).toBeUndefined();
   });
 
   it("a scene catalogue registers as a second kind and is picked", () => {
@@ -102,4 +103,25 @@ describe("the concept picker", () => {
         .toMatch(/name elementFamily[\s\S]*name elementMood/);
       expect(askGuide()).toMatch(/elementFamily[\s\S]*buttons/);
     });
+
+  it("a source with its own field is asked only when named", () => {
+    registerCatalogue({ kind: "style", field: "styleFamily",
+      families: () => ["cafes"], pick: (q) => (!q.family
+        || q.family === "cafes") ? [{ id: "st1", family: "cafes",
+          name: "Souk", summary: "a warm ledger", mood: ["calm"] }] : [] });
+    const none = pickForConcept({ elementFamily: "buttons" });
+    if (!none.ok) throw new Error(none.message);
+    expect(Object.keys(none.picks)).toEqual(["ui-elements"]);
+    const both = pickForConcept({ elementFamily: "buttons",
+      styleFamily: "cafes", elementMood: "calm" });
+    if (!both.ok) throw new Error(both.message);
+    expect(Object.keys(both.picks)).toEqual(["ui-elements", "style"]);
+    const bad = pickForConcept({ styleFamily: "zoos" });
+    expect(bad.ok === false && bad.message)
+      .toMatch(/styleFamily "zoos".*cafes/);
+    expect(askProblems({}, "c", ["elementFamily", "styleFamily"]).join())
+      .toMatch(/name elementFamily[\s\S]*name styleFamily/);
+    expect(askProblems({}, "c")).toEqual([]);
+    expect(askGuide()).toMatch(/styleFamily` \(one of cafes\)/);
+  });
 });
