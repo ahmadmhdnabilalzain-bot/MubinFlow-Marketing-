@@ -8,7 +8,7 @@ import { splitHeadline } from "./concept-rules";
 import { qualityOf, type BuildBody, type QaBody } from "./job-quality";
 
 type Page = "orders" | "brief" | "concepts" | "job" | "month"
-  | "messages" | "figures";
+  | "messages" | "figures" | "documents";
 
 /** The steps in the order the work goes (ties and date-only times
  * follow it), each with the page that shows something of that step, or
@@ -19,6 +19,8 @@ export const TIMELINE_STEPS = {
   "brief-amended": "brief", "concepts-written": null,
   "concepts-shown": "concepts", "concepts-asked": "concepts",
   "concept-picked": "concepts", "pictures-made": null,
+  "documents-ready": "documents", "documents-changed": "documents",
+  "documents-approved": "documents",
   "build-started": null, "build-finished": "job",
   "ready-for-review": "job", "change-asked": "job", "approved": "job",
   "social-shown": "month", "social-changed": "month",
@@ -226,6 +228,7 @@ function hrefOf(page: Page | null, job: string | null,
   if (page === "month") return order ? `/client/month/${order}` : null;
   if (page === "messages") return "/client/messages";
   if (page === "figures") return "/client/ads-figures";
+  if (page === "documents") return "/client/documents";
   if (page === "orders") return "/client/orders";
   if (page === "brief") return "/client/brief";
   if (!job) return null;

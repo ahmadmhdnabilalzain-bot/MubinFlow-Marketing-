@@ -18,7 +18,8 @@ const read = (p) => JSON.parse(fs.readFileSync(p, 'utf8'));
  * copy's own check notes or its claim list. */
 function contentOf(artifact, body) {
   if (artifact !== 'website-copy') {
-    return { text: flatten(body).join('\n').slice(0, 60_000) };
+    const text = flatten(body).join('\n').slice(0, 60_000);
+    return { text: text.replace(/^( *)Gloss:/gm, '$1Meaning:') };
   }
   return { pages: (body.pages ?? []).map((p) => ({ path: p.path,
     heading: p.heading, english: p.english, arabic: p.arabic })) };

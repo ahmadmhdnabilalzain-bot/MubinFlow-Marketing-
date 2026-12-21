@@ -330,6 +330,92 @@
     "expect to be back on track in {time}."
    ]
   },
+  "documents": {
+   "title": [
+    "Approve your website documents"
+   ],
+   "lead": [
+    "Read the three documents, then approve them with your confirming word."
+   ],
+   "brief": [
+    "Website brief"
+   ],
+   "sheet": [
+    "Arabic brand sheet"
+   ],
+   "copy": [
+    "Site copy"
+   ],
+   "page": [
+    "Page {path}"
+   ],
+   "english": [
+    "English"
+   ],
+   "arabic": [
+    "Arabic"
+   ],
+   "word": [
+    "Your confirming word"
+   ],
+   "approve": [
+    "Approve all three"
+   ],
+   "change": [
+    "Ask for a change to this document"
+   ],
+   "note": [
+    "What should change?"
+   ],
+   "send": [
+    "Send the change"
+   ],
+   "state-approved": [
+    "You approved this document."
+   ],
+   "state-change-asked": [
+    "Your change is with us. This document comes back to you for approval."
+   ],
+   "state-preparing": [
+    "This document is being prepared."
+   ],
+   "wait-all": [
+    "One approval opens when all three are with you."
+   ],
+   "err-wrong-word": [
+    "That is not the confirming word. Nothing was approved."
+   ],
+   "err-changed": [
+    "A document changed while you were reading. Read the new version first."
+   ],
+   "err-no-note": [
+    "Write what should change."
+   ],
+   "err-not-ready": [
+    "This cannot be done now. Nothing was changed."
+   ],
+   "done-approved": [
+    "Approved. Thank you."
+   ],
+   "done-sent": [
+    "Your change was sent."
+   ],
+   "owner-only": [
+    "Only the account owner can approve or ask for a change."
+   ],
+   "none-title": [
+    "Nothing to approve yet"
+   ],
+   "none": [
+    "Your website documents appear here when they are ready."
+   ],
+   "banner": [
+    "Your website documents wait for your approval"
+   ],
+   "banner-action": [
+    "Read and approve"
+   ]
+  },
   "timeline": {
    "title": [
     "Your order so far"
@@ -417,6 +503,15 @@
    ],
    "social-approved": [
     "You approved a post"
+   ],
+   "documents-ready": [
+    "Your website documents are ready for your approval"
+   ],
+   "documents-changed": [
+    "You asked for a change to a website document"
+   ],
+   "documents-approved": [
+    "You approved your website documents"
    ],
    "social-delivered": [
     "Your content package was delivered"
