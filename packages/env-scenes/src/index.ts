@@ -9,3 +9,4 @@ export { buildEnvironment, envNormalise, familyIds } from "./scene";
 export { terrainHeight } from "./terrain";
 export { envRenderer, type EnvRenderer } from "./render";
 export { stillFallbackSvg } from "./fallback";
+export { WEB_BLOCKS } from "./web-blocks";

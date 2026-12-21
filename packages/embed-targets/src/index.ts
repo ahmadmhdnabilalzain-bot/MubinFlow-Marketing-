@@ -46,3 +46,4 @@ export { DEFAULT_OPTIONS, normaliseOptions } from "./options";
 export { RUNTIME_GZIP_BUDGET, gzipBytes, sizeGate } from "./gate";
 export type * from "./types";
 export type { SizeGate } from "./gate";
+export { WEB_BLOCKS } from "./web-blocks";

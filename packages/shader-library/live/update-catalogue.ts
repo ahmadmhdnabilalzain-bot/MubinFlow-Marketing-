@@ -6,6 +6,7 @@ import { readdirSync, readFileSync, writeFileSync } from "node:fs";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
 import looksJson from "../src/looks/looks.json" with { type: "json" };
+import { answersOf } from "./sources";
 import type { MarketingLookRow } from "../src/looks/types";
 
 const here = path.dirname(fileURLToPath(import.meta.url));
@@ -77,7 +78,8 @@ export function updateRows(rows: Record<string, unknown>[],
   let n = 0;
   for (const r of rows) {
     if (r["family"] !== "shader") continue;
-    const look = LOOKS.find((l) => l.answers.includes(String(r["url"])));
+    const look = LOOKS.find((l) =>
+      answersOf(l).includes(String(r["url"])));
     const vs = look ? techs.get(look.tech) : undefined;
     const gap = r["gap"] as { reason?: string[]; history?: string[] }
       | undefined;
@@ -124,7 +126,7 @@ if (process.argv[1] === fileURLToPath(import.meta.url)) {
     const j = JSON.parse(readFileSync(f, "utf8")) as Record<string,
       unknown>;
     j["covers"] = LOOKS.filter((l) => l.tech === tech)
-      .flatMap((l) => l.answers);
+      .flatMap(answersOf);
     writeFileSync(f, `${JSON.stringify(j, null, 1)}\n`);
   }
   for (const p of ["d", "d2", "d3"]) {

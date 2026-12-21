@@ -50,6 +50,7 @@ export function mountSequence(canvas: HTMLCanvasElement,
     const im = cache.get(k)!;
     const r = coverRect(im.naturalWidth, im.naturalHeight,
       canvas.width, canvas.height);
+    ctx.clearRect(0, 0, canvas.width, canvas.height);
     ctx.drawImage(im, r.x, r.y, r.w, r.h);
   };
   const fetchFrame = (i: number) => {

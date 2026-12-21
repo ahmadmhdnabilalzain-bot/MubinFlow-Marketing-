@@ -1,0 +1,407 @@
+w-reach-web-catalogue (R1): live proof of the web block catalogue
+run 2026-12-20T23:59:51.435Z, linux 6.18.44-fc-v3140
+Real code: every descriptor listed by a package, mounted with its
+default props on one test page in headless Chromium (software GL),
+once normally and once with prefers-reduced-motion. Markup and bake
+blocks run in Node. No model step, no fal call: spend USD 0.
+Fixtures are made files (models, poster, clips, an HLS film).
+
+Columns: frames = rAF frames that drew / drew in the last second;
+gzip = own runtime (engines left out) or output bytes; red = frames
+in the last second under reduced motion (0 means it holds still).
+
+block                kind   draws  frames   red   gzip/budget   result
+alpha-loop           mount  0      0/0      0     2345/3000     ok
+ar-viewer            mount  70     1/0      0     2536/5000     ok
+atmos-hero           mount  288    96/59    0     4358/9000     ok
+audio-bed            mount  0      0/0      0     3379/6000     ok
+clip-scrub           mount  101    101/60   0     3410/4500     ok
+explode-product      mount  495    99/60    0     4984/10000    ok
+fluid-ink            mount  1683   99/59    0     6310/8000     ok
+hls-film             mount  0      0/0      0     2245/3000     ok
+keys-scroll          mount  0      0/0      0     1868/4000     ok
+ktx2-model           mount  210    105/60   0     644/1000      ok
+loader-intro         mount  0      0/0      0     2920/4000     ok
+msdf-text            mount  202    101/60   0     2600/5000     ok
+portal-scene         mount  300    100/60   0     3535/4500     ok
+post-grade           mount  1152   72/51    0     4215/9000     ok
+screen-device        mount  198    99/60    0     3479/4500     ok
+shatter-shards       mount  101    101/60   0     4103/9000     ok
+strands-hair         mount  192    96/56    0     4511/9000     ok
+cloth-layer          mount  67     64/35    0     3152/6000     ok
+depth-relight        mount  3      0/0      0     2915/5000     ok
+stylise-picture      bake   -      -        -     53699/64500   ok
+embed-target         bake   -      -        -     2039/3000     ok
+env-scene            mount  190    95/58    0     5448/9000     ok
+blur-lens-effects    mount  152    29/18    0     4440/6000     ok
+distort-effects      mount  394    97/60    0     4126/5000     ok
+distort-feedback     mount  211    104/60   0     6216/7500     ok
+layer-stack          mount  138    45/27    0     7467/9000     ok
+mockup-screen-clip   bake   -      -        -     1/1000        ok
+particle-form        mount  109    108/60   0     1777/2500     ok
+scene-events         mount  0      0/0      0     3570/4000     ok
+sdf-solid            mount  102    100/60   0     4525/6000     ok
+shader-extra         mount  105    105/60   0     30289/36500   ok
+shader-sky           mount  105    105/60   0     28171/31000   ok
+shader-aurora        mount  105    105/60   0     28171/31000   ok
+shader-water         mount  106    106/60   0     28171/31000   ok
+shader-fabric        mount  105    105/60   0     28171/31000   ok
+shader-vortex        mount  106    106/60   0     28171/31000   ok
+shader-light         mount  105    105/60   0     28171/31000   ok
+shader-pattern       mount  106    106/60   0     28171/31000   ok
+shader-solid         mount  107    107/60   0     28171/31000   ok
+scene-variables      mount  107    107/60   0     770/1000      ok
+text-preset          markup -      -        -     353/1000      ok
+ui-micro-switch      markup -      -        -     2653/3500     ok
+ui-micro-checkbox    markup -      -        -     2746/3500     ok
+ui-micro-range       markup -      -        -     2676/3500     ok
+ui-micro-stepper     markup -      -        -     2695/3500     ok
+ui-micro-tooltip     markup -      -        -     2682/3500     ok
+ui-micro-input       markup -      -        -     2708/3500     ok
+ui-micro-selector    markup -      -        -     2702/3500     ok
+ui-micro-pagination  markup -      -        -     2800/3500     ok
+ui-micro-breadcrumb  markup -      -        -     2808/3500     ok
+ui-micro-accordion   markup -      -        -     2988/3500     ok
+ui-micro-modal       markup -      -        -     2851/3500     ok
+ui-motion-piece      markup -      -        -     548/1000      ok
+video-fx-clip        bake   -      -        -     68586/82500   ok
+
+54 of 54 blocks passed; 0 failed.
+
+Limits of this proof (what each run stood in for):
+- ktx2-model loads a plain made model: the KTX2 transcoder path is proven in
+  cm-b-ktx2, not here.
+- msdf-text draws from a made atlas and a one-glyph-per-letter shaper: the
+  real font path is proven in cm-b-msdf, not here.
+- audio-bed draws its toggle; sound starts only on a visitor gesture, so
+  none is played here.
+- loader-intro shows its strip while made files load slowly; the strip is
+  gone when the files are in, so the text seen mid-load is the evidence.
+- particle-form uses a word shaped on the server by vector-kit (the page
+  receives the points); the word is the default one.
+- video-fx-clip bakes 20 frames of a made 2 s clip; its size is the MP4, not
+  gzip of a script.
+- mockup-screen-clip checks the plan only (device, pose, seconds); the
+  rendered clip is proven in cap-mockup-screen.
+- Sizes are measured with three.js, hls.js and react left out (the page
+  loads them once) and no other block bundled with it.
+- Frames are counted as animation frames in which a draw call ran, in
+  software GL; a real GPU is faster, so these are not frame times.
+- Blocks that are DOM or video only (alpha-loop, hls-film, keys-scroll,
+  loader-intro, scene-events) show no draws; they are checked by what they put
+  in the page.
+
+Detail per block:
+
+alpha-loop (@payroll/marketing-site-runtime)
+  normal: mounted; rung webm
+  painted: draws 0, frames 0, canvases 0, media 1, text 0 chars
+  reduced: mounted; rung still
+  reduced painted: draws 0, last second 0 frames
+  size: 2345 bytes gzip of 3000
+
+ar-viewer (@payroll/marketing-site-runtime)
+  normal: mounted; state viewing
+  painted: draws 70, frames 1, canvases 0, media 1, text 40 chars
+  reduced: mounted; state still
+  reduced painted: draws 0, last second 0 frames
+  size: 2536 bytes gzip of 5000
+
+atmos-hero (@payroll/marketing-site-runtime)
+  normal: mounted; tier phone, still false
+  painted: draws 288, frames 96, canvases 1, media 0, text 0 chars
+  reduced: mounted; tier phone, still true
+  reduced painted: draws 3, last second 0 frames
+  size: 4358 bytes gzip of 9000
+
+audio-bed (@payroll/marketing-site-runtime)
+  normal: mounted; toggle drawn, form phone
+  painted: draws 0, frames 0, canvases 0, media 0, text 9 chars
+  reduced: mounted; toggle drawn, form still
+  reduced painted: draws 0, last second 0 frames
+  size: 3379 bytes gzip of 6000
+
+clip-scrub (@payroll/marketing-site-runtime)
+  normal: mounted; form () => st.form
+  painted: draws 101, frames 101, canvases 1, media 0, text 0 chars
+  reduced: mounted; form () => st.form
+  reduced painted: draws 2, last second 0 frames
+  size: 3410 bytes gzip of 4500
+
+explode-product (@payroll/marketing-site-runtime)
+  normal: mounted; form () => st.form
+  painted: draws 495, frames 99, canvases 1, media 1, text 16 chars
+  reduced: mounted; form () => st.form
+  reduced painted: draws 10, last second 0 frames
+  size: 4984 bytes gzip of 10000
+
+fluid-ink (@payroll/marketing-site-runtime)
+  normal: mounted; mode live
+  painted: draws 1683, frames 99, canvases 1, media 0, text 0 chars
+  reduced: mounted; mode still
+  reduced painted: draws 773, last second 0 frames
+  size: 6310 bytes gzip of 8000
+
+hls-film (@payroll/marketing-site-runtime)
+  normal: mounted; form phone, state playing
+  painted: draws 0, frames 0, canvases 0, media 1, text 9 chars
+  reduced: mounted; form still, state idle
+  reduced painted: draws 0, last second 0 frames
+  size: 2245 bytes gzip of 3000
+
+keys-scroll (@payroll/marketing-site-runtime)
+  normal: mounted; mode native
+  painted: draws 0, frames 0, canvases 0, media 0, text 6 chars
+  reduced: mounted; mode still
+  reduced painted: draws 0, last second 0 frames
+  size: 1868 bytes gzip of 4000
+
+ktx2-model (@payroll/marketing-site-runtime)
+  normal: mounted; via ktx2
+  painted: draws 210, frames 105, canvases 1, media 0, text 0 chars
+  reduced: mounted; via ktx2
+  reduced painted: draws 2, last second 0 frames
+  size: 644 bytes gzip of 1000
+
+loader-intro (@payroll/marketing-site-runtime)
+  normal: mounted; form phone, ended complete
+  painted: draws 0, frames 0, canvases 0, media 0, text 6 chars
+  reduced: mounted; form still, ended complete
+  reduced painted: draws 0, last second 0 frames
+  size: 2920 bytes gzip of 4000
+
+msdf-text (@payroll/marketing-site-runtime)
+  normal: mounted; form phone
+  painted: draws 202, frames 101, canvases 1, media 0, text 0 chars
+  reduced: mounted; form still
+  reduced painted: draws 1, last second 0 frames
+  size: 2600 bytes gzip of 5000
+
+portal-scene (@payroll/marketing-site-runtime)
+  normal: mounted; form () => st.form
+  painted: draws 300, frames 100, canvases 1, media 0, text 0 chars
+  reduced: mounted; form () => st.form
+  reduced painted: draws 6, last second 0 frames
+  size: 3535 bytes gzip of 4500
+
+post-grade (@payroll/marketing-site-runtime)
+  normal: mounted; tier phone
+  painted: draws 1152, frames 72, canvases 1, media 0, text 0 chars
+  reduced: mounted; tier phone
+  reduced painted: draws 16, last second 0 frames
+  size: 4215 bytes gzip of 9000
+
+screen-device (@payroll/marketing-site-runtime)
+  normal: mounted; form () => st.form
+  painted: draws 198, frames 99, canvases 1, media 1, text 0 chars
+  reduced: mounted; form () => st.form
+  reduced painted: draws 4, last second 0 frames
+  size: 3479 bytes gzip of 4500
+
+shatter-shards (@payroll/marketing-site-runtime)
+  normal: mounted; form () => st.form
+  painted: draws 101, frames 101, canvases 1, media 0, text 0 chars
+  reduced: mounted; form () => st.form
+  reduced painted: draws 2, last second 0 frames
+  size: 4103 bytes gzip of 9000
+
+strands-hair (@payroll/marketing-site-runtime)
+  normal: mounted; form phone, 800 strands
+  painted: draws 192, frames 96, canvases 1, media 0, text 0 chars
+  reduced: mounted; form still, 800 strands
+  reduced painted: draws 2, last second 0 frames
+  size: 4511 bytes gzip of 9000
+
+cloth-layer (@payroll/marketing-cloth-layer)
+  normal: mounted; mounted
+  painted: draws 67, frames 64, canvases 1, media 0, text 0 chars
+  reduced: mounted; mounted
+  reduced painted: draws 3, last second 0 frames
+  size: 3152 bytes gzip of 6000
+
+depth-relight (@payroll/marketing-depth-relight)
+  normal: mounted; mounted
+  painted: draws 3, frames 0, canvases 1, media 0, text 0 chars
+  reduced: mounted; mounted
+  reduced painted: draws 3, last second 0 frames
+  size: 2915 bytes gzip of 5000
+
+stylise-picture (@payroll/marketing-effects-stylise)
+  bake: guilloche: 169336 svg, 0 marks; 53699 bytes
+
+embed-target (@payroll/marketing-embed-targets)
+  bake: 1 file(s), budget 4096; 2039 bytes
+
+env-scene (@payroll/marketing-env-scenes)
+  normal: mounted; sky at noon
+  painted: draws 190, frames 95, canvases 1, media 0, text 0 chars
+  reduced: mounted; sky at noon
+  reduced painted: draws 2, last second 0 frames
+  size: 5448 bytes gzip of 9000
+
+blur-lens-effects (@payroll/marketing-fx-blur-lens)
+  normal: mounted; gaussian-blur: webgl
+  painted: draws 152, frames 29, canvases 1, media 0, text 0 chars
+  reduced: mounted; gaussian-blur: still WebGL2 was switched off; effects
+    are not drawn in a still
+  reduced painted: draws 8, last second 0 frames
+  size: 4440 bytes gzip of 6000
+
+distort-effects (@payroll/marketing-fx-distort)
+  normal: mounted; distort-liquify: webgl
+  painted: draws 394, frames 97, canvases 1, media 0, text 0 chars
+  reduced: mounted; distort-liquify: still WebGL2 was switched off; effects
+    are not drawn in a still
+  reduced painted: draws 8, last second 0 frames
+  size: 4126 bytes gzip of 5000
+
+distort-feedback (@payroll/marketing-fx-distort)
+  normal: mounted; mode webgl
+  painted: draws 211, frames 104, canvases 1, media 0, text 0 chars
+  reduced: mounted; mode webgl
+  reduced painted: draws 5, last second 0 frames
+  size: 6216 bytes gzip of 7500
+
+layer-stack (@payroll/marketing-layer-stack)
+  normal: mounted; mode webgl
+  painted: draws 138, frames 45, canvases 1, media 0, text 0 chars
+  reduced: mounted; mode still
+  reduced painted: draws 6, last second 0 frames
+  size: 7467 bytes gzip of 9000
+
+mockup-screen-clip (@payroll/marketing-mockup-screen)
+  bake: plan checked: device with a lit screen; clip render proven in
+    cap-mockup-screen; 1 bytes
+
+particle-form (@payroll/marketing-particle-form)
+  normal: mounted; formed
+  painted: draws 109, frames 108, canvases 1, media 0, text 0 chars
+  reduced: mounted; formed
+  reduced painted: draws 1, last second 0 frames
+  size: 1777 bytes gzip of 2500
+
+scene-events (@payroll/marketing-scene-events)
+  normal: mounted; amount {"amount":1}
+  painted: draws 0, frames 0, canvases 0, media 0, text 7 chars
+  reduced: mounted; amount {"amount":1}
+  reduced painted: draws 0, last second 0 frames
+  size: 3570 bytes gzip of 4000
+
+sdf-solid (@payroll/marketing-sdf-solids)
+  normal: mounted; sphere/clay
+  painted: draws 102, frames 100, canvases 1, media 0, text 0 chars
+  reduced: mounted; sphere/clay
+  reduced painted: draws 3, last second 0 frames
+  size: 4525 bytes gzip of 6000
+
+shader-extra (@payroll/marketing-shader-extra)
+  normal: mounted; melt-metaballs: shader
+  painted: draws 105, frames 105, canvases 1, media 0, text 0 chars
+  reduced: mounted; melt-metaballs: still
+  reduced painted: draws 1, last second 0 frames
+  size: 30289 bytes gzip of 36500
+
+shader-sky (@payroll/marketing-shader-library)
+  normal: mounted; dawn-sky: shader
+  painted: draws 105, frames 105, canvases 1, media 0, text 0 chars
+  reduced: mounted; dawn-sky: still
+  reduced painted: draws 1, last second 0 frames
+  size: 28171 bytes gzip of 31000
+
+shader-aurora (@payroll/marketing-shader-library)
+  normal: mounted; curtain-aurora: shader
+  painted: draws 105, frames 105, canvases 1, media 0, text 0 chars
+  reduced: mounted; curtain-aurora: still
+  reduced painted: draws 1, last second 0 frames
+  size: 28171 bytes gzip of 31000
+
+shader-water (@payroll/marketing-shader-library)
+  normal: mounted; caustic-lagoon: shader
+  painted: draws 106, frames 106, canvases 1, media 0, text 0 chars
+  reduced: mounted; caustic-lagoon: still
+  reduced painted: draws 1, last second 0 frames
+  size: 28171 bytes gzip of 31000
+
+shader-fabric (@payroll/marketing-shader-library)
+  normal: mounted; satin-silk: shader
+  painted: draws 105, frames 105, canvases 1, media 0, text 0 chars
+  reduced: mounted; satin-silk: still
+  reduced painted: draws 1, last second 0 frames
+  size: 28171 bytes gzip of 31000
+
+shader-vortex (@payroll/marketing-shader-library)
+  normal: mounted; spiral-vortex: shader
+  painted: draws 106, frames 106, canvases 1, media 0, text 0 chars
+  reduced: mounted; spiral-vortex: still
+  reduced painted: draws 1, last second 0 frames
+  size: 28171 bytes gzip of 31000
+
+shader-light (@payroll/marketing-shader-library)
+  normal: mounted; searchlight-sweep: shader
+  painted: draws 105, frames 105, canvases 1, media 0, text 0 chars
+  reduced: mounted; searchlight-sweep: still
+  reduced painted: draws 1, last second 0 frames
+  size: 28171 bytes gzip of 31000
+
+shader-pattern (@payroll/marketing-shader-library)
+  normal: mounted; topo-contours: shader
+  painted: draws 106, frames 106, canvases 1, media 0, text 0 chars
+  reduced: mounted; topo-contours: still
+  reduced painted: draws 1, last second 0 frames
+  size: 28171 bytes gzip of 31000
+
+shader-solid (@payroll/marketing-shader-library)
+  normal: mounted; crystal-hopper: shader
+  painted: draws 107, frames 107, canvases 1, media 0, text 0 chars
+  reduced: mounted; crystal-hopper: still
+  reduced painted: draws 1, last second 0 frames
+  size: 28171 bytes gzip of 31000
+
+scene-variables (@payroll/marketing-shader-library)
+  normal: mounted; values {"glow":1.5}
+  painted: draws 107, frames 107, canvases 1, media 0, text 0 chars
+  reduced: mounted; values {"glow":1.5}
+  reduced painted: draws 3, last second 0 frames
+  size: 770 bytes gzip of 1000
+
+text-preset (@payroll/marketing-text-presets)
+  bake: rise-in: 330 html; 353 bytes
+
+ui-micro-switch (@payroll/marketing-ui-micro)
+  bake: 312 bytes of html; 2653 bytes
+
+ui-micro-checkbox (@payroll/marketing-ui-micro)
+  bake: 532 bytes of html; 2746 bytes
+
+ui-micro-range (@payroll/marketing-ui-micro)
+  bake: 287 bytes of html; 2676 bytes
+
+ui-micro-stepper (@payroll/marketing-ui-micro)
+  bake: 414 bytes of html; 2695 bytes
+
+ui-micro-tooltip (@payroll/marketing-ui-micro)
+  bake: 316 bytes of html; 2682 bytes
+
+ui-micro-input (@payroll/marketing-ui-micro)
+  bake: 344 bytes of html; 2708 bytes
+
+ui-micro-selector (@payroll/marketing-ui-micro)
+  bake: 493 bytes of html; 2702 bytes
+
+ui-micro-pagination (@payroll/marketing-ui-micro)
+  bake: 1075 bytes of html; 2800 bytes
+
+ui-micro-breadcrumb (@payroll/marketing-ui-micro)
+  bake: 1079 bytes of html; 2808 bytes
+
+ui-micro-accordion (@payroll/marketing-ui-micro)
+  bake: 1719 bytes of html; 2988 bytes
+
+ui-micro-modal (@payroll/marketing-ui-micro)
+  bake: 761 bytes of html; 2851 bytes
+
+ui-motion-piece (@payroll/marketing-ui-motion)
+  bake: loader-dots: 137 html, animates transform/opacity; 548 bytes
+
+video-fx-clip (@payroll/marketing-video-fx)
+  bake: vhs: 20 frames, 160x90; 68586 bytes

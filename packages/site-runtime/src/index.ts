@@ -105,3 +105,15 @@ export * as webBStrands from "./web-b/strands";
 export * as webBAr from "./web-b/ar";
 // web-b alpha
 export * as webBAlpha from "./web-b/alpha";
+// web-b hls
+export * as webBHls from "./web-b/hls";
+// R1: the web block catalogue
+export {
+  checkDescriptor, checkSchema, defaultsOf, validateValue,
+  type JsonSchema, type WebBlockBudget, type WebBlockDescriptor,
+  type WebBlockKind, type WebNeed,
+} from "./web-blocks";
+export { WEB_B_BLOCKS } from "./web-b/catalogue";
+import { WEB_B_BLOCKS } from "./web-b/catalogue";
+/** Every block this package lists for the web block catalogue. */
+export const WEB_BLOCKS = WEB_B_BLOCKS;

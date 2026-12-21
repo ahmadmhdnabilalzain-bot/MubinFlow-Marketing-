@@ -31,9 +31,14 @@ const slug = (s: string) => s.toLowerCase().trim()
 const key = (s: string) => s.normalize("NFKC").toLowerCase()
   .replace(/[^\p{L}\p{N}]+/gu, "");
 
-/** The language a line is written in: Arabic script means `ar`. */
-export const lineLanguage = (text: string): "en" | "ar" =>
-  ARABIC.test(text) ? "ar" : "en";
+/** The language a line is written in, by the share of Arabic letters
+ * among all its letters: more than half means `ar`, so an English line
+ * with one Arabic word stays `en` (and the reverse). */
+export function lineLanguage(text: string): "en" | "ar" {
+  const letters = [...text].filter((c) => /\p{L}/u.test(c));
+  const arabic = letters.filter((c) => ARABIC.test(c)).length;
+  return arabic * 2 > letters.length ? "ar" : "en";
+}
 
 /** Finds the character who speaks: by id, or by the name's first
  * words ("Mariam" finds "Mariam (AI character)"). */
