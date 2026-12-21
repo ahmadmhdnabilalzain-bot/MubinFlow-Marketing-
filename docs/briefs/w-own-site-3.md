@@ -1,5 +1,9 @@
 ROLE: WORKER
 
+> STOP (owner, 21 Dec 17:03Z): W-OWN-SITE-3 is closed. Run nothing
+> more (no website-concept, no paid step) and push nothing. The new
+> lead's W-OWN-SITE-4 owns this branch now.
+
 # W-OWN-SITE-3: our own website's concept previews, owner-judged
 
 Read `docs/briefs/attachments/lean-rules.md` first and follow it.
