@@ -101,3 +101,31 @@ D. Light, bilingual split: English headline left "The All-in-One Enterprise
   sides, a fan of app screens in the centre, two action chips (Insurance
   Brokers: Request Demo; Marketing: Enter App), EN/AR toggle at the top. Faults:
   "Markting", wrong licence number, "(c) 2025", loose Arabic.
+
+## The owner's second test: ChatGPT (pictures only, about 30 seconds)
+
+Three images (described by the lead; images not committed):
+E. A sheet of five dark concepts ("The Infinite Flow", "The Smart
+   Enterprise", "The Visionary Orbit", "The Dynamic Ecosystem", "The
+   Premium Minimal"): headline left, gold accent word, two buttons
+   (Explore Products, Contact), 3D glass panels or orbits or a curved
+   tower on the right with floating "MubinFlow Marketing" and
+   "MubinFlow Insurance Brokers" cards; Dubai skyline in most.
+F. A second sheet of five ("Visionary Sphere", "Modular Ecosystem",
+   "Interactive Journey", "Minimal Power", "Global Ambition"): same
+   structure plus a row of two product cards under the hero, each
+   with a short line and an arrow; footer lines correct (QuotesDone,
+   1633275, 2026); EN/AR switch; one uses the Vision line.
+G. One full first screen, the strongest: eyebrow "Smart business
+   solutions"; headline "One intelligent system. Built around your
+   business."; a glass cube with the M mark on a lit plinth, floating
+   app panels, Dubai skyline; under the hero two large product cards,
+   each with a real-looking app screen and its own action ("Open
+   App" for Marketing, "Request a Demo" for Insurance Brokers);
+   footer correct; EN/AR.
+Faults seen: an invented "M" logo mark (not the official wordmark),
+made-up figures on the screens (1,240 clients, 248K reach), "Watch
+Video" with no video, "UAE and beyond", "intelligent" as a headline
+word, Dubai skyline and gold glow as a default, orbits and globes.
+Lead's reading: the hero plus two product cards with real screens is
+the pattern the brief asks for; speed comes from going picture-first.
