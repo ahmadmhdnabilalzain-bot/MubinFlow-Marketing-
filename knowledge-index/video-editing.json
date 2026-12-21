@@ -2,9 +2,9 @@
  {"dir":"","files":[
   {"file":
    "SKILL.md",
-   "hash":"d10c0e1f70",
+   "hash":"05b13739db",
    "tags":[
-   "read","check","editing","input","sheet","sound","report","arabic"
+   "read","check","editing","input","sheet","sound","files","report"
   ],"sections":[
    [14,1,"Video editing"],
    [27,2,"What the agent makes and what it cannot do"],
@@ -301,6 +301,20 @@
    [200,2,"Choosing"]
   ]},
   {"file":
+   "export-review.md",
+   "hash":"34e3d6ccf7",
+   "tags":[
+   "frame","file","read","check","tool","done","colour","film"
+  ],"sections":[
+   [1,1,"Reviewing a delivered file"],
+   [16,2,"The command"],
+   [29,2,"What --web asks for"],
+   [44,2,"Steps"],
+   [59,2,"Reading the report"],
+   [82,2,"Failure modes"],
+   [96,2,"UAE"]
+  ]},
+  {"file":
    "feedback-notes.md",
    "hash":"df8249ffda",
    "tags":[
@@ -510,6 +524,21 @@
    [105,2,"Choosing"]
   ]},
   {"file":
+   "pace-review.md",
+   "hash":"22c0f6fcb9",
+   "tags":[
+   "read","quiet","seconds","frames","change","check","frame","tool"
+  ],"sections":[
+   [1,1,"Pace review of a rough cut"],
+   [16,2,"The measure"],
+   [37,2,"Steps"],
+   [52,2,"Reading a flagged passage"],
+   [70,2,"Plan the busy and the quiet together"],
+   [89,2,"Three clocks"],
+   [107,2,"UAE: two languages in one cut"],
+   [117,2,"Failure modes"]
+  ]},
+  {"file":
    "problem-solving.md",
    "hash":"394328c809",
    "tags":[
@@ -614,7 +643,7 @@
   ]},
   {"file":
    "sources.md",
-   "hash":"e240699622",
+   "hash":"21bd56e3b4",
    "tags":[
    "supports","published","https","publisher","retrieved","tier","title",
    "loudness"
@@ -686,7 +715,8 @@
    [601,2,"S17659"],
    [611,2,"S17660"],
    [621,2,"S17661"],
-   [631,2,"S17662"]
+   [631,2,"S17662"],
+   [640,2,"S17818"]
   ]},
   {"file":
    "storytelling.md",

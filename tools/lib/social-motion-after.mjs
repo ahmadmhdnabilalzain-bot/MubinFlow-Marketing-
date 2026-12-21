@@ -26,9 +26,13 @@ function tempComp(comp, name) {
 const hashOf = (v) => createHash('sha256').update(JSON.stringify(v))
   .digest('hex').slice(0, 12);
 
-/** The motion alone, with no plate, as a clear WebM (VP9): the
- * deliverable a client lays over their own footage. */
-export async function alphaOut({ comp, id, dir }) {
+const ALPHA_EXT = { 'webm-vp9': 'webm', 'prores-4444': 'mov' };
+
+/** The motion alone, with no plate, as a clear WebM (VP9) or a ProRes
+ * 4444 MOV: the deliverable a client lays over their own footage. */
+export async function alphaOut({ comp, id, dir, kind = 'webm-vp9' }) {
+  const ext = ALPHA_EXT[kind];
+  if (!ext) return { error: `alpha kind "${kind}" is not made` };
   // a clear delivery has no plate and no finish chain (the studio's
   // alpha path takes one sample a frame and no finish steps)
   const { finish: _finish, ...rest } = comp;
@@ -36,12 +40,13 @@ export async function alphaOut({ comp, id, dir }) {
     s.kind !== 'photograph'), tracks: comp.tracks.filter((t) =>
     t.id !== 'under') };
   const file = tempComp(clear, `alpha-${hashOf(clear)}`);
-  const out = path.join(dir, `${id}-alpha.webm`);
+  const name = `${id}-alpha.${ext}`;
+  const out = path.join(dir, name);
   try {
     const { renderFile } = await import(pkg('studio/src/render.ts'));
-    await renderFile(file, out, { transparent: 'webm-vp9' });
-    return { files: [`${id}-alpha.webm`], record: { file:
-      `${id}-alpha.webm`, kind: 'webm-vp9', bytes: fs.statSync(out).size } };
+    await renderFile(file, out, { transparent: kind });
+    return { files: [name], record: { file: name, kind,
+      bytes: fs.statSync(out).size } };
   } catch (e) { return { error: String(e.message).slice(0, 400) };
   } finally { fs.rmSync(file, { force: true }); }
 }

@@ -5,7 +5,8 @@ token is counted as four characters unless a line says it was measured.
 
 ## What was upgraded (from git)
 
-72 commits touched the pool's map, scope, cards or door in the last day:
+73 commits touched the pool's map, scope, cards or door in the last day:
+- Build parity-scene-bind: colour, variants, clock, audio and four more events
 - Build parity-particle-path: particles form an SVG path of the client's mark
 - Build parity-video-fx-extra: motion blur and CRT on a clip
 - Pool checks: card fidelity, superseded rules, token-true door sizes
@@ -21,7 +22,6 @@ token is counted as four characters unless a line says it was measured.
   look catalogues for the picker
 - Regenerate pool and register after merge; gen-models by pointer,
   social-design in map; drop stale exports line from held record
-- Reach msdf-text, ar-viewer and audio-bed from an order
 
 Ingest journal: 12 ingests on 2026-12-20, 2026-12-21.
 

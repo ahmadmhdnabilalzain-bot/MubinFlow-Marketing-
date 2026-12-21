@@ -13,6 +13,17 @@ Integration branch is now `claude/magical-wright-yhgtbn` (it holds all
 of `claude/keen-hawking-l3f8cw`). Older state is in
 `docs/history/handover-archive.md`.
 
+- 07:42: merged logo-signage, parity-video (video-a.md, video-b.md;
+  ProRes alpha built), fix-suite-3 (17 of 19; it continues on: web
+  blocks segment shortened at source with a line-length test, sectors
+  for 59 rival entries, 5 more failures; graded run of social-design
+  waits for green, lead). Found: host-prod and tools/lib/logo-kit.mjs
+  build logo kits with buildKit, so no order gets kit extras; worker
+  parity-logo-kit-wire fixes it. Film chain split in two workers
+  (film-a: grammar, refs, extend; film-b: takes, finish, record;
+  append-only in shared GF files). Owner asked: client file door
+  (f-restyle, pu-file-door) and longer films (f-long, spend). Full
+  suite re-run in background (scratchpad full-0745.txt).
 - 07:33: parity-web-a merged (docs/plan/parity/web-a.md; 2 units
   built and closed: video-fx-extra, particle-path). Six more workers:
   chain C (scene-bind then shader-pointer), stack-layers, and chain D

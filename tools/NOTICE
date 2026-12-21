@@ -1,0 +1,7 @@
+tools/pace-review.mjs, tools/lib/pace-review.mjs, tools/export-review.mjs
+and tools/lib/export-*.mjs are our own code. Their methods follow ideas
+from Cinetic (https://github.com/Leonxlnx/cinetic), Copyright (c) 2026
+Leonxlnx, MIT licence: reading a film at ten samples a second to find
+long still passages, and checking a delivered file's tags, colour
+headers, loudness, flashes and presentation times. No source of that
+project is copied. Its sound catalogue is not used.
