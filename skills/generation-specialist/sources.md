@@ -278,3 +278,82 @@ in code (S31) was read on 2026-12-18 and re-read on 2026-12-20.
   aligned left in a right-to-left page. Verbatim: "Add dir=\"rtl\" to
   the html tag any time the overall document direction is
   right-to-left (RTL)."
+
+## S40213
+- title: Shot (filmmaking)
+- publisher: Wikipedia, the free encyclopedia (text under CC BY-SA)
+- url: https://en.wikipedia.org/wiki/Shot_%28filmmaking%29
+- published: n.d.
+- retrieved: 2026-12-21
+- tier: S
+- supports: shot sizes from long shot to close-up; field size set by
+  distance and focal length
+
+## S40214
+- title: 180-degree rule
+- publisher: Wikipedia, the free encyclopedia (text under CC BY-SA)
+- url: https://en.wikipedia.org/wiki/180-degree_rule
+- published: n.d.
+- retrieved: 2026-12-21
+- tier: S
+- supports: keep the camera on one side of the axis between two
+  subjects so screen positions hold
+
+## S40215
+- title: Cutting on action
+- publisher: Wikipedia, the free encyclopedia (text under CC BY-SA)
+- url: https://en.wikipedia.org/wiki/Cutting_on_action
+- published: n.d.
+- retrieved: 2026-12-21
+- tier: S
+- supports: cut during an action so the second shot carries it; match
+  screen direction on exits and entrances
+
+## S40216
+- title: Three-point lighting
+- publisher: Wikipedia, the free encyclopedia (text under CC BY-SA)
+- url: https://en.wikipedia.org/wiki/Three-point_lighting
+- published: n.d.
+- retrieved: 2026-12-21
+- tier: S
+- supports: key, fill and back light roles; key at 30 to 45 degrees to
+  the side and above
+
+## S40217
+- title: Colour grading
+- publisher: Wikipedia, the free encyclopedia (text under CC BY-SA)
+- url: https://en.wikipedia.org/wiki/Color_grading
+- published: n.d.
+- retrieved: 2026-12-21
+- tier: S
+- supports: grading as correction and as a stylised look; secondary
+  grading for continuity
+
+## S40218
+- title: Focal length
+- publisher: Wikipedia, the free encyclopedia (text under CC BY-SA)
+- url: https://en.wikipedia.org/wiki/Focal_length
+- published: n.d.
+- retrieved: 2026-12-21
+- tier: S
+- supports: focal length and field of view are inversely related; a
+  normal lens has a focal length near the sensor diagonal
+
+## S40219
+- title: Dolly zoom
+- publisher: Wikipedia, the free encyclopedia (text under CC BY-SA)
+- url: https://en.wikipedia.org/wiki/Dolly_zoom
+- published: n.d.
+- retrieved: 2026-12-21
+- tier: S
+- supports: dolly and zoom in opposite directions keep the subject
+  size while the background shifts
+
+## S40220
+- title: Match cut
+- publisher: Wikipedia, the free encyclopedia (text under CC BY-SA)
+- url: https://en.wikipedia.org/wiki/Match_cut
+- published: n.d.
+- retrieved: 2026-12-21
+- tier: S
+- supports: a cut matching composition or action; basis of continuity editing

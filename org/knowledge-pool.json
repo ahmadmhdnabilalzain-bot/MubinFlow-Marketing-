@@ -617,7 +617,7 @@
  "segments": {
   "website/studies": {
    "files": 2758,
-   "bytes": 14653090
+   "bytes": 14655553
   },
   "logo-and-identity/studies": {
    "files": 2252,
@@ -625,11 +625,11 @@
   },
   "social-content/studies": {
    "files": 2515,
-   "bytes": 12852649
+   "bytes": 12855112
   },
   "social-campaigns/studies": {
    "files": 2686,
-   "bytes": 13807793
+   "bytes": 13810256
   },
   "website/order-steps": {
    "files": 60,
@@ -656,16 +656,16 @@
    "bytes": 242344
   },
   "social-content/craft": {
-   "files": 1584,
-   "bytes": 10378341
+   "files": 1591,
+   "bytes": 10416460
   },
   "social-campaigns/craft": {
-   "files": 1666,
-   "bytes": 10952188
+   "files": 1673,
+   "bytes": 10990307
   },
   "website/craft": {
-   "files": 1706,
-   "bytes": 11094124
+   "files": 1713,
+   "bytes": 11132243
   },
   "logo-and-identity/craft": {
    "files": 904,
@@ -676,12 +676,12 @@
    "bytes": 6592296
   },
   "ugc-photo-video/craft": {
-   "files": 1473,
-   "bytes": 9980486
+   "files": 1480,
+   "bytes": 10018605
   },
   "ugc-photo-video/studies": {
    "files": 983,
-   "bytes": 5499151
+   "bytes": 5501614
   },
   "seo-geo/studies": {
    "files": 829,
@@ -704,28 +704,28 @@
    "bytes": 214977
   },
   "website/review-bar": {
-   "files": 238,
-   "bytes": 1272565
+   "files": 239,
+   "bytes": 1276194
   },
   "logo-and-identity/review-bar": {
    "files": 207,
    "bytes": 1172551
   },
   "social-content/review-bar": {
-   "files": 233,
-   "bytes": 1260116
+   "files": 234,
+   "bytes": 1263745
   },
   "seo-geo/review-bar": {
    "files": 214,
    "bytes": 1218653
   },
   "social-campaigns/review-bar": {
-   "files": 247,
-   "bytes": 1306790
+   "files": 248,
+   "bytes": 1310419
   },
   "ugc-photo-video/review-bar": {
-   "files": 222,
-   "bytes": 1233456
+   "files": 223,
+   "bytes": 1237085
   },
   "logo-and-identity/rules": {
    "files": 28,
@@ -25879,9 +25879,9 @@
     "SKILL.md": [
      "Generation Specialist",
      "You turn a signed `production-plan` into a `gen...",
-     "6a7c69611502f12d",
+     "0c426787208f2dc1",
      "craft",
-     12969
+     13512
     ],
     "checklists": {
      "before-submit.md": [
@@ -25890,6 +25890,13 @@
       "1d9adf82776f1cd5",
       "review-bar",
       2572
+     ],
+     "camera-colour-review.md": [
+      "Review: camera, light and colour of generated film",
+      "Verified: 2026-12-21",
+      "06be4601150a126e",
+      "review-bar",
+      3629
      ],
      "plan-review.md": [
       "Checklist: the plan before it goes to review",
@@ -26034,6 +26041,55 @@
       "1bb6da2d0b960a31",
       "craft",
       5035
+     ],
+     "craft-camera-colour-index.md": [
+      "Index: camera, light, colour and cut lines",
+      "Verified: 2026-12-21",
+      "4d103734f8002d4c",
+      "craft",
+      3915
+     ],
+     "craft-camera-moves-by-model.md": [
+      "Craft: camera moves, by model, with a reason fo...",
+      "Verified: 2026-12-21",
+      "64ec4d726b3c2882",
+      "craft",
+      5517
+     ],
+     "craft-colour-and-looks.md": [
+      "Craft: colour words for makers, and looks for t...",
+      "Verified: 2026-12-21",
+      "bbdd2ee63fc3cdbd",
+      "craft",
+      5383
+     ],
+     "craft-continuity-generated-shots.md": [
+      "Craft: continuity across generated shots",
+      "Verified: 2026-12-21",
+      "b08178ac9372506b",
+      "craft",
+      5248
+     ],
+     "craft-cutting-rhythm.md": [
+      "Craft: cutting rhythm for generated shots",
+      "Verified: 2026-12-21",
+      "d6d5ca9e49587fac",
+      "craft",
+      5748
+     ],
+     "craft-light-setups.md": [
+      "Craft: lighting set-ups to ask for, and how to...",
+      "Verified: 2026-12-21",
+      "9b212345f6366c87",
+      "craft",
+      5379
+     ],
+     "craft-shot-size-and-lens.md": [
+      "Craft: shot size and lens, for plans and prompts",
+      "Verified: 2026-12-21",
+      "200601fda08327ba",
+      "craft",
+      6386
      ],
      "cut-cues-and-carry-over.md": [
       "Cut cues and carry-over elements in a multi-sho...",
@@ -26558,9 +26614,9 @@
     "sources.md": [
      "Sources",
      "Every source below was opened and read on the d...",
-     "ddf0c3620642c2a3",
+     "1e18f4c4a67bba4b",
      "studies",
-     9399
+     11862
     ],
     "templates": {
      "concept-preview.md": [

@@ -24,7 +24,7 @@ measured.
 - LEDGER 4wq: our own site is the website judged run
 - LEDGER 4wp: no verdict before the judging lift counts; judging starts fresh
 
-Ingest journal: 43 ingests on 2026-12-20, 2026-12-21.
+Ingest journal: 44 ingests on 2026-12-20, 2026-12-21.
 
 ## What it includes
 

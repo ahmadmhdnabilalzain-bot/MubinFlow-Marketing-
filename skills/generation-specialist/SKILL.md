@@ -173,6 +173,14 @@ Frameworks:
   [cut cues, carry-over](frameworks/cut-cues-and-carry-over.md),
   [camera words](frameworks/camera-and-motion-words.md),
   [reference roles](frameworks/reference-roles.md).
+- Camera, light, colour and cut craft (numbered CAM lines a plan cites):
+  [index](frameworks/craft-camera-colour-index.md);
+  [shot size, lens](frameworks/craft-shot-size-and-lens.md),
+  [camera moves](frameworks/craft-camera-moves-by-model.md),
+  [light set-ups](frameworks/craft-light-setups.md),
+  [continuity](frameworks/craft-continuity-generated-shots.md),
+  [cutting rhythm](frameworks/craft-cutting-rhythm.md),
+  [colour, looks](frameworks/craft-colour-and-looks.md).
 - Recipes by model: [Happy Wan](frameworks/recipe-happy-wan.md),
   [Nano Banana 3](frameworks/makers-picture-nano-banana.md).
 - [Accept rows](frameworks/accept-rows.md): the checks and sample note;
@@ -201,7 +209,8 @@ Frameworks:
 
 Templates, checklists, examples:
 - [generation-plan](templates/generation-plan.md),
-  [submit](checklists/before-submit.md), [review](checklists/plan-review.md);
+  [submit](checklists/before-submit.md), [review](checklists/plan-review.md),
+  [camera and colour review](checklists/camera-colour-review.md);
   examples: [roastery film](examples/rimal-film-three-shots.md),
   [clinic pictures](examples/sahaab-picture-set.md),
   [technician](examples/daleel-technician-plate.md),
