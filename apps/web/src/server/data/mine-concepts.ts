@@ -16,6 +16,7 @@ import {
   splitHeadline,
 } from "../../lib/concept-rules";
 import { jobsOf } from "./mine-api";
+import { cardSetOf } from "./card-concepts";
 import { no, seatFor, yes, type Result } from "./common";
 
 const OWN = ["client-owner", "client-member"] as const;
@@ -28,6 +29,8 @@ type Preview = { concept: string; headline: string; image?: string;
 export type More = "available" | "asked" | "used" | "unavailable";
 export type ConceptsView = { order: string; job: string | null;
   more: More;
+  /** The card path: five ideas, each with one first screen. */
+  cards: boolean;
   concepts: { id: string; headline: { en: string; ar: string };
     image: string }[];
   pick: { concept: string; comments: string; at: string;
@@ -64,7 +67,10 @@ async function isPaid(s: MarketingStoreOps, client: string,
 /** What the client may be shown for a job: passed previews only, and
  * the version of the set they come from. */
 async function previewsOf(s: MarketingStoreOps, client: string,
-  job: string): Promise<{ rows: Preview[]; version: number }> {
+  job: string): Promise<{ rows: Preview[]; version: number;
+  cards?: boolean }> {
+  const set = await cardSetOf(s, client, job);
+  if (set) return { ...set, cards: true };
   const pre = await latest(s, client, job, "concept-preview");
   const rows = pre?.body["previews"];
   const list = Array.isArray(rows) ? rows as Preview[] : [];
@@ -102,7 +108,7 @@ export async function conceptsOf(seat: Seat, client: string,
   const nowAt = now.ok ? now.instant : new Date().toISOString();
   const waiting = more !== null && more.seenVersion >= shown.version;
   const show = paid && !waiting ? shown.rows : [];
-  return yes({ order, job, pick: paid && p ? { concept: p.pick,
+  return yes({ order, job, cards: shown.cards === true, pick: paid && p ? { concept: p.pick,
     comments: p.comments, at: p.at, by: p.by.name,
     changeUntil: p.lockedAt,
     secondsLeft: secondsLeft(p.firstAt, nowAt) } : null,

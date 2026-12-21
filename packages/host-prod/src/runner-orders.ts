@@ -15,6 +15,7 @@ import {
   marketingRecordAsset, marketingSaveVersion,
 } from "@payroll/marketing/marketing";
 import type { ProdHost } from "./build";
+import { fileCardDocs } from "./card-filing";
 
 type Files = (client: string) => Record<string, string>;
 type Tools = { port: (c: string, f: Record<string, string>, flow: unknown,
@@ -64,8 +65,20 @@ WebsiteOrderPorts {
   const of = (c: string) => d.tools.port(c, d.files(c),
     d.flow ?? d.tools.flow, d.dry ?? false, d.makers ?? {},
     d.tools.picks(h.ports.store, h.time.iso));
+  /** The card records the order has finished reach the store; a
+   * restart between a step and its filing is made good here. */
+  const fileCards = async (c: string, id: string) => {
+    const file = d.files(c)[id];
+    if (file) {
+      await fileCardDocs(h, c, d.tools.jobNumberOf(file, id), file);
+    }
+  };
   return { orders: (c) => of(c).orders(c),
-    state: (c, id) => of(c).state(c, id),
+    state: async (c, id) => {
+      const s = await of(c).state(c, id);
+      await fileCards(c, id);
+      return s;
+    },
     maySpend: (c, id, step) => of(c).maySpend(c, id, step),
     run: async (c, id, step, at) => {
       const r = await of(c).run(c, id, step, at) as { ok: boolean;
