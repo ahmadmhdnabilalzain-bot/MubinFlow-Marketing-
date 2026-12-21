@@ -956,17 +956,6 @@
   "added": "2026-12-20"
  },
  {
-  "id": "4sp",
-  "grade": "missing",
-  "unit": "app-directions",
-  "plan": "amendment 3 on the site order; scan our brand text for SME-only",
-  "files": [
-   "jobs/mubinflow-ae-site/order.json"
-  ],
-  "due": "2026-12-22",
-  "added": "2026-12-20"
- },
- {
   "id": "4sq",
   "grade": "missing",
   "unit": "launch-gate",
@@ -1081,18 +1070,6 @@
   "added": "2026-12-20"
  },
  {
-  "id": "4tc",
-  "grade": "missing",
-  "unit": "W-G3",
-  "plan": "seo-geo standard, gates, preflight wiring",
-  "files": [
-   "docs/standards/seo-geo-bans.md",
-   "tools/lib/seo-geo-gates.mjs"
-  ],
-  "due": "2026-12-22",
-  "added": "2026-12-20"
- },
- {
   "id": "4te",
   "grade": "missing",
   "unit": "W-I5",
@@ -1100,17 +1077,6 @@
   "files": [
    "jobs/mubinflow-ae-site/order.json",
    "tools/lib/read-back-facts.mjs"
-  ],
-  "due": "2026-12-22",
-  "added": "2026-12-20"
- },
- {
-  "id": "4tf",
-  "grade": "missing",
-  "unit": "W-I5",
-  "plan": "product facts sourced from MubinFlow repo; read-back fact check",
-  "files": [
-   "jobs/mubinflow-ae-site/order.json"
   ],
   "due": "2026-12-22",
   "added": "2026-12-20"

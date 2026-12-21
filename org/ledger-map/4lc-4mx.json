@@ -1494,7 +1494,7 @@
   "grade": "enforced",
   "evidence": [
    "tools/rules-4rf.test.mjs",
-   "test: 4rf: a pair the judge rates under the bar is sent back to be remade; a missing, stale or short record is refused",
+   "test: 4rf: a pair the judge rates under the bar is sent back",
    "test: 4rf: planted violations are each caught",
    "packages/worker-service/tests/logo-order.test.ts",
    "tools/logo-routes.test.mjs"
@@ -1805,8 +1805,12 @@
  {
   "id": "4sp",
   "class": "rule",
-  "grade": "missing",
-  "evidence": [],
+  "grade": "enforced",
+  "evidence": [
+   "tools/rules-debt2-brand.test.mjs",
+   "test: 4sp: the text made for our own site never narrows the audience",
+   "test: 4sp: amendment 3 stands on the site order, in the owner's words"
+  ],
   "why": "owner: our audience is every size of UAE business"
  },
  {
@@ -1899,11 +1903,14 @@
  {
   "id": "4tc",
   "class": "rule",
-  "grade": "partial",
+  "grade": "enforced",
   "evidence": [
+   "tools/rules-debt2-seo.test.mjs",
    "tools/seo-geo-gates.test.mjs",
+   "tools/seo-geo-standard.test.mjs",
    "tools/site-layer.test.mjs",
-   "tools/seo-geo-standard.test.mjs"
+   "test: 4tc: each of the 100 items has a gate or a rubric line",
+   "test: gate sitemap-clean fails on its planted fault"
   ],
   "why": "register: 68 of 100 items are code with a planted fault"
  },
@@ -1927,8 +1934,13 @@
  {
   "id": "4tf",
   "class": "rule",
-  "grade": "missing",
-  "evidence": [],
+  "grade": "enforced",
+  "evidence": [
+   "tools/rules-debt2-brand.test.mjs",
+   "tools/order-materials.test.mjs",
+   "tools/read-back-facts.test.mjs",
+   "test: a filed source adds the read-back fact; a page without it fails"
+  ],
   "why": "owner: Insurance Brokers live; facts from the MubinFlow repo"
  },
  {
