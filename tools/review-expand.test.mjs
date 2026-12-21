@@ -6,6 +6,8 @@ import fs from 'node:fs';
 import os from 'node:os';
 import path from 'node:path';
 import './lib/gate-testkit.mjs';
+import { reviewFile } from './media-review.mjs';
+import { MODEL } from './lib/concept-bench.mjs';
 import { cardPickRecord } from './lib/card-pick.mjs';
 import { cardExpandFaults, expandShared }
   from './lib/concept-expand.mjs';
@@ -95,7 +97,7 @@ const liftsOf = (...versions) => ({ reviewHold: { held: true, lifts:
 
 /** The real `make` on a copy with stand-ins; `verdicts`: what each review
  * answers. Returns the maker's runs and the reviews asked for. */
-async function made(p, cfg, verdicts) {
+async function made(p, cfg, verdicts, fresh) {
   const jobs = path.join(p.top, 'jobs');
   fs.mkdirSync(path.join(jobs, 'internal/INT-t'), { recursive: true });
   plantBrief(jobs, p.order.orderId);
@@ -108,8 +110,10 @@ async function made(p, cfg, verdicts) {
   const seen = { reviews: [], makers: [] };
   const ask = async (q) => {
     const r = await fine(q);
+    if (fresh && !r.text.startsWith('VERDICT')) return { ...r, text: fresh };
     if (!r.text.startsWith('VERDICT')) return r;
     seen.reviews.push(q);
+    if (verdicts[seen.reviews.length - 1] === 'stop') throw new Error('x');
     return { ...r, text: `VERDICT: ${verdicts[seen.reviews.length - 1]}`
       + '\nStand-in point.' };
   };
@@ -184,3 +188,55 @@ test('the maker starts from a whole page, the review knows the limits',
     assert.match(task, /hold 400 characters/);
     assert.match(reviewContext(order, ''), /marketing-concepts: MubinFlow/);
   });
+
+const reviewFileOf = (p, n) => path.join(p.dir,
+  `docs/website-concept-review-${n}.md`);
+
+test('stopped after the maker: the next review is a later one', async () => {
+  const p = picked();
+  const v = await versionIn(p);
+  const cfg = liftsOf(v, v + 1, v + 2);
+  const paid = fs.readFileSync(reviewFileOf(p, 1), 'utf8');
+  await made(p, cfg, ['stop']).catch(() => {});
+  assert.equal(await versionIn(p), v + 1);
+  const seen = await made(p, cfg, ['approved']);
+  assert.equal(seen.makers.length, 0);
+  assert.equal(seen.reviews.length, 1);
+  assert.match(JSON.stringify(seen.reviews[0]), /This is a later review/);
+  assert.equal(fs.readFileSync(reviewFileOf(p, 1), 'utf8'), paid);
+});
+
+test('no maker is paid for a gate repair whose review is held', async () => {
+  const p = picked();
+  const v = await versionIn(p);
+  const wrong = JSON.stringify({ 'card-s-3': { sector: 'bakery',
+    offer: 'bread' } });
+  const seen = await made(p, liftsOf(v, v + 1), ['approved'], wrong);
+  assert.equal(seen.makers.length, 1);
+  assert.equal(seen.reviews.length, 0);
+});
+
+test('stopped after an approval: filed with no second review', async () => {
+  const p = picked();
+  const v = await versionIn(p);
+  fs.writeFileSync(reviewFileOf(p, 1), reviewFile({ text:
+    'VERDICT: approved\nStand-in.', inputTokens: 1, outputTokens: 1,
+  thoughtTokens: 0 }, MODEL, '0.0001', []));
+  const seen = await made(p, liftsOf(v), ['changes-asked']);
+  assert.deepEqual([seen.makers.length, seen.reviews.length], [0, 0]);
+  assert.ok(read(p.file).records.some((r) => r.artifact
+    === 'website-concept'));
+});
+
+test('an approval never carries over to a corrected document', async () => {
+  const p = picked();
+  // the stored document now fails a gate; the maker's next one passes
+  p.order.ownerPick.card.fixes.banned.push('composited');
+  fs.writeFileSync(p.file, JSON.stringify(p.order));
+  const v = await versionIn(p);
+  fs.writeFileSync(reviewFileOf(p, 1), reviewFile({ text:
+    'VERDICT: approved\nStand-in.', inputTokens: 1, outputTokens: 1,
+  thoughtTokens: 0 }, MODEL, '0.0001', []));
+  const seen = await made(p, liftsOf(v, v + 1), ['approved']);
+  assert.deepEqual([seen.makers.length, seen.reviews.length], [1, 1]);
+});
