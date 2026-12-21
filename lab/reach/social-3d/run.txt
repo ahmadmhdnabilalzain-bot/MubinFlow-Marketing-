@@ -1,0 +1,41 @@
+Made-layer live proof: a social order with five reels
+business Souk Oud Perfumery; start 2026-12-21T08:00:00.000Z
+payment: a signed Stripe test-mode event, verified; order paid
+make step: [{"job":"social-order:o-3d","slot":"o-3d:make","state":"retrying"}]
+record after pay: {"step":"paid","since":"2026-12-21T10:00:00.000Z","pieces":[{"id":"p1","kind":"reel","platform":"instagram","day":"2026-12-23","caption":{"en":"Oud has a way of arriving before you do. Al Seef is at its best once the lamps come on, and so is our shelf. Come by this evening and let your nose choose.","ar":"للعود حضورٌ يسبقك إلى المكان. والسيف أجمل ما يكون حين تُضاء المصابيح، وكذلك رفوفنا. مرّوا بنا مساءً، ودعوا الرائحة تختار لكم."},"files":["p1.mp4","p1.png"],"standIn":true,"film":{"file":"p1.mp4","contactSheet":"p1-sheet.png","lengthMs":5000,"frames":150,"width":1080,"height":1920,"frameTimesMs":[0,990,1980,2970,3960,4950]},"status":"held","stage":"first","reminded":false,"revised":0,"check"
+first set: p1:reel:held p2:reel:held p3:reel:held p4:reel:held p5:reel:held
+slot state: {"job":"social-order:o-3d","client":"souk-oud","slot":"o-3d:make","failures":1,"lastRunAt":"2026-12-21T10:00:00.000Z","state":"retrying","lastError":"motion note gap: p1.mp4: the description fell short after 4 asks: not the JSON asked for (Unexpected token 'o', \"no key\" is not valid JSON)","nextTryAt":"2026-12-21T10:15:00.000Z"}
+final: p1:reel:held p2:reel:held p3:reel:held p4:reel:held p5:reel:held done=undefined
+
+--- the pieces
+p1 reel 2026-12-23 standIn=true files=p1.mp4,p1.png
+  EN: Oud has a way of arriving before you do. Al Seef is at its best once the lamps come on, and so is our shelf. Come by this evening and let your nose choose.
+  AR: للعود حضورٌ يسبقك إلى المكان. والسيف أجمل ما يكون حين تُضاء المصابيح، وكذلك رفوفنا. مرّوا بنا مساءً، ودعوا الرائحة تختار لكم.
+  film: {"file":"p1.mp4","contactSheet":"p1-sheet.png","lengthMs":5000,"frames":150,"width":1080,"height":1920,"frameTimesMs":[0,990,1980,2970,3960,4950]}
+p2 reel 2026-12-25 standIn=true files=p2.mp4,p2.png
+  EN: One bottle, turned slowly so you can see every side of it. The scent is better in person. Evenings at Souk Oud, Al Seef.
+  AR: قارورة واحدة تدور ببطء لتروا كل جانب منها. أما العطر فأجمل حين تشمّونه بأنفسكم. مساءً في سوق العود، السيف.
+  film: {"file":"p2.mp4","contactSheet":"p2-sheet.png","lengthMs":5000,"frames":150,"width":1080,"height":1920,"frameTimesMs":[0,990,1980,2970,3960,4950]}
+p3 reel 2026-12-28 standIn=true files=p3.mp4,p3.png
+  EN: Our name, big enough to walk through. Come to Souk Oud in Al Seef this evening, when the lanterns are lit and the oud is warm.
+  AR: اسمنا هنا بحجمٍ تستطيعون العبور من خلاله. زوروا سوق العود في السيف هذا المساء، حين تُضاء الفوانيس ويدفأ العود.
+  film: {"file":"p3.mp4","contactSheet":"p3-sheet.png","lengthMs":5000,"frames":150,"width":1080,"height":1920,"frameTimesMs":[0,990,1980,2970,3960,4950]}
+p4 reel 2026-12-30 standIn=true files=p4.mp4,p4.png
+  EN: Al Seef, on the creek. Find us here, between the lanterns and the water. Walk in this evening.
+  AR: السيف على الخور. تجدوننا هنا بين الفوانيس والماء. تفضّلوا بزيارتنا هذا المساء.
+  film: {"file":"p4.mp4","contactSheet":"p4-sheet.png","lengthMs":5000,"frames":150,"width":1080,"height":1920,"frameTimesMs":[0,990,1980,2970,3960,4950]}
+p5 reel 2027-01-01 standIn=true files=p5.mp4,p5.png
+  EN: A new year, and someone is waving you in. Come and find the scent you will carry through it. See you at Souk Oud this evening.
+  AR: عامٌ جديد، وهناك من يلوّح لكم بالدخول. تعالوا واختاروا العطر الذي سترافقكم رائحته طوال العام. نلقاكم في سوق العود هذا المساء.
+  film: {"file":"p5.mp4","contactSheet":"p5-sheet.png","lengthMs":5000,"frames":150,"width":1080,"height":1920,"frameTimesMs":[0,990,1980,2970,3960,4950]}
+--- ffprobe of each film
+p1.mp4: h264 1080x1920 150 frames @ 30/1, 5.00 s
+p2.mp4: h264 1080x1920 150 frames @ 30/1, 5.00 s
+p3.mp4: h264 1080x1920 150 frames @ 30/1, 5.00 s
+p4.mp4: h264 1080x1920 150 frames @ 30/1, 5.00 s
+p5.mp4: h264 1080x1920 150 frames @ 30/1, 5.00 s
+--- the creative director's verdicts (the film it was given)
+repairs sent back to the writer: 2 (motion: clip "motion" (liquid-flow): property "look": look must be one of: mercury-pool, oil-film, lava-lamp, ink-marble || motion: clip "motion" (scene-3d): property "subject": subject must be one of: bottle, sculpture, block, text)
+model steps on the session; usage lines 14; metered cost reported USD 0.2649 (session, no API key)
+pictures: stand-in plates (no fal spend)
+delivery zip kept: none

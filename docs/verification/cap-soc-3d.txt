@@ -1,0 +1,111 @@
+CAP-SOC-3D: liquid shaders, supplied 3D model, extruded 3D type, spline
+camera path, layered puppet rig and track-pinned label, each asked for
+by a real social order (LEDGER 4vy, 4kg, 4lc). Live proof of 21 Dec 2026.
+
+== what was built (this unit)
+Studio catalogue, new family `made` (packages/studio/src/families/made/):
+  liquid-flow    t17  plays a liquid shader drawn for the order
+                      (mercury-pool, oil-film, lava-lamp, ink-marble)
+  scene-3d       t20 t21 t22  a lit 3D shot: subject bottle, sculpture or
+                      block (a GLB made in code by packages/asset-pipe,
+                      MIT, uncompressed) or extruded type (Latin or
+                      Arabic, Noto, OFL-1.1); flight orbit, push, spline
+                      (a curved path through three keys) or still
+  puppet-figure  t25  a five-layer figure on joints, painted in the
+                      colours given; the order builds the rig
+  pinned-label   t28  a label pinned to a point of the picture while the
+                      camera moves over it
+Order side (tools/lib/social-layers.mjs, wired in social-motion.mjs):
+  the order MAKES what the component plays before the film is rendered:
+  liquid: packages/shader-library/live/shader-frames.ts (new) draws 150
+          frames with the real shader renderer (headless Chromium);
+  3D:     packages/studio/three-d/src/order-shot.ts (new) turns the props
+          into a shot, filmed on a transparent ground by the Three.js
+          engine (alpha PNG sequence, 24 fps);
+  pin:    the plate is filmed under a drifting camera by the studio, the
+          OpenCV point tracker (packages/video-tools) follows the asked
+          point through that clip, the label rides the stored track; a
+          lost track is said in words, never held or invented;
+  puppet: needs nothing made; the rig is built from the colours.
+Generated catalogue: npm run gen:studio then npm run gen:last (skills/
+studio-catalogue/made.md; pool ingest recorded in org/pool-ingests.json).
+The catalogue summary the writer is given (catalogueSummary) now says the
+family is made for the order and never to name its source or track.
+
+== the live run (tools/social-3d-live.mjs, one order, coded flow)
+Command: node --import tsx tools/social-3d-live.mjs <out>
+Path: order opened, brief confirmed, a signed Stripe test-mode event
+verified (order paid), the job machine's make step (socialOrderJobs ->
+social-order-wiring -> social-order-seams -> social-motion renderMotion
+-> social-layers -> studio composition route, 1080x1920). One UAE
+stand-in business (Souk Oud Perfumery, Al Seef, Dubai), five reels asked
+for in the client's words (liquid ink; a lit 3D bottle turning; the name
+as extruded 3D lettering with a curved camera flight; a small label
+pinned to a spot while the camera moves; a flat cartoon mascot waving).
+Model steps on the session (the Agent SDK on the logged-in Claude Code,
+no API key): the writer and its repair. Pictures: a textured stand-in
+plate made by ffmpeg (standIn=true on every piece); spend on fal: 0.
+Metered session cost reported USD 0.2649 for this run (no API key).
+No look was judged (4tr): the checks below are measured, not seen.
+
+What the writer chose (p*.json in lab/reach/social-3d/):
+  p1 liquid-flow   {look: ink-marble}
+  p2 scene-3d      {subject: bottle}                         (t20 GLB)
+  p3 scene-3d      {subject: text, text: Souk Oud, lang: en,
+                    flight: spline}                       (t21 type, t22 path)
+  p4 pinned-label  {text: Al Seef}                           (t28 track-pin)
+  p5 puppet-figure {}                                        (t25 rig)
+The writer was sent back twice by the code with the reasons in words
+(an unknown liquid look; an unknown 3D subject) and wrote them again
+correctly: the refusal path works on the new components.
+
+Result (order-record.json, run.txt): all five reels made as films,
+files pN.mp4 + pN.png each, standIn=true:
+  film: 1080x1920, 150 frames, 5000 ms for p1 to p5 (ffprobe: h264
+  1080x1920, 150 frames @ 30/1, 5.00 s each).
+Movement measured (mean absolute pixel difference of two frames, 216x384):
+  p1 0.2 s vs 2.5 s 56.41, 2.5 s vs 4.8 s 64.58 (liquid)
+  p2 9.29, 10.74 (bottle)   p3 13.94, 13.14 (type on spline)
+  p4 21.68, 21.55 (camera drift under the pin)   p5 8.06, 8.56 (puppet)
+The earlier try of the same order (before the fix below) filed film
+errors for p2 and p3; kept in this record because they led to two fixes:
+  - the GLB was made with Meshopt compression and the 3D engine refuses
+    it in words: the order now builds it uncompressed (compression none);
+  - p3 (type on a spline) failed once with "image not loaded: plate.png"
+    in that first run and did not recur: the same motion rendered alone
+    and in the final order run. The cause is not established; a plate
+    file is shared by pieces that carry the same picture, so the first
+    suspect is two renders of one plate at once.
+
+Not done here, by the brief: the seat's checks and the creative director's
+verdict (judging is not part of this unit). The slot state records why the
+seat step stopped: `motion note gap: p1.mp4: the description fell short
+after 4 asks: not the JSON asked for ("no key")`: the film description
+needs a Gemini key and none is set up for this unit. The pieces stay
+`held` in the record and the order stays `paid`; the five films exist.
+
+Files in lab/reach/social-3d/: order-record.json, run.txt, usage.jsonl,
+p1..p5.json (the motion the writer chose), p1..p5-sheet.png (contact
+sheets of six frames). The mp4 files are kept out of git (size).
+
+== the tracker in the pin (p4), a separate measured run
+A synthetic textured plate, point (0.5, 0.5), drift left, 150 frames:
+found 150 of 150 (made.tracked). The label's contact sheet shows the dot
+on the same feature of the picture while the picture moves. A tracker that
+loses the point reports it and the pin is hidden there: tests below.
+
+== tests (this session)
+studio  npx vitest run tests/families/made            16 passed
+  (liquid look list and blend, scene-3d text limits and flights, the
+  frame it plays, pinned-label hides without a track, rides one, refuses
+  a lost frame, puppet-figure colours and motion)
+three-d npx vitest run tests/order-shot.test.ts        7 passed
+  (every subject and flight validates, transparent ground, files named,
+  spline passes through its keys, same ask same shot, refusals in words)
+shader-library npx vitest run tests/shader-frames.test.ts   3 passed
+  (bad ask refused, unknown shader refused, 6 numbered frames that move)
+tools   node --test tools/social-layers.test.mjs      11 passed
+  (stand-in doors: liquid, 3D, pin, lost track, failed clip, composition,
+  the studio accepts and refuses each component, the catalogue lists all
+  four, and a painted rig reaches a real render 1080x1920, 150 frames)
+tsc --noEmit: studio, three-d, shader-library (both configs): clean.

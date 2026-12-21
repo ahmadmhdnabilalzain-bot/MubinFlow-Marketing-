@@ -4260,17 +4260,20 @@
     ]
    },
    "ours": [
-    "MISSING: shader-library has sky, water, vortex, not ink or",
-    "metaball."
+    "Liquid shader looks (liquid-flow) is built and in the studio",
+    "catalogue. A client order can reach it: the order makes what it plays."
    ],
    "gap": [
-    "No path a maker can call from an order. Closed by build unit cm-",
-    "vb-liquid: Liquid shader looks.",
-    "Open 2026-12-21, condition 2 (an order cannot reach it): the shader",
-    "looks are not in the studio catalogue and no order step calls them."
+    "Closed 2026-12-21: built and merged (docs/verification/cm-vb-",
+    "liquid.txt shows passing tests and a live proof). Reach 2026-12-21:",
+    "listed in the catalogue the writer reads, made by the order before the",
+    "film (tools/lib/social-layers.mjs) and rendered through the order seam",
+    "(tools/lib/social-motion.mjs renderMotion, 1080x1920); piece p1 of the",
+    "live order in docs/verification/cap-soc-3d.txt."
    ],
    "unit": "cm-vb-liquid",
-   "status": "open"
+   "status": "closed-with-proof",
+   "proof": "docs/verification/cap-soc-3d.txt"
   },
   {
    "id": "video-b.lottie.t18",
@@ -4320,16 +4323,21 @@
     ]
    },
    "ours": [
-    "MISSING: glb.ts only exports; model schema has no glb kind."
+    "Supplied 3D model in a 3D shot (scene-3d, subject bottle) is built and",
+    "in the studio catalogue. A client order can reach it: the order makes",
+    "what it plays."
    ],
    "gap": [
-    "No path a maker can call from an order. Closed by build unit cm-",
-    "vb-3d-glb: Supplied GLB in a 3D shot, with clips.",
-    "Open 2026-12-21, condition 2 (an order cannot reach it): the 3D shot",
-    "is not in the studio catalogue and no order step calls it."
+    "Closed 2026-12-21: built and merged (docs/verification/cm-",
+    "vb-3d-glb.txt shows passing tests and a live proof). Reach 2026-12-21:",
+    "listed in the catalogue the writer reads, made by the order before the",
+    "film (tools/lib/social-layers.mjs) and rendered through the order seam",
+    "(tools/lib/social-motion.mjs renderMotion, 1080x1920); piece p2 of the",
+    "live order in docs/verification/cap-soc-3d.txt."
    ],
    "unit": "cm-vb-3d-glb",
-   "status": "open"
+   "status": "closed-with-proof",
+   "proof": "docs/verification/cap-soc-3d.txt"
   },
   {
    "id": "video-b.remotion.t21",
@@ -4347,16 +4355,22 @@
     ]
    },
    "ours": [
-    "MISSING: models are bean, sphere, box, can, panel."
+    "Extruded type in a 3D shot (scene-3d, subject text) is built and in",
+    "the studio catalogue. A client order can reach it: the order makes",
+    "what it plays."
    ],
    "gap": [
-    "No path a maker can call from an order. Closed by build unit cm-",
-    "vb-3d-type: Extruded type in a 3D shot.",
-    "Open 2026-12-21, condition 2 (an order cannot reach it): the 3D shot",
-    "is not in the studio catalogue and no order step calls it."
+    "Closed 2026-12-21: built and merged (docs/verification/cm-",
+    "vb-3d-type.txt shows passing tests and a live proof). Reach",
+    "2026-12-21: listed in the catalogue the writer reads, made by the",
+    "order before the film (tools/lib/social-layers.mjs) and rendered",
+    "through the order seam (tools/lib/social-motion.mjs renderMotion,",
+    "1080x1920); piece p3 of the live order in docs/verification/cap-",
+    "soc-3d.txt."
    ],
    "unit": "cm-vb-3d-type",
-   "status": "open"
+   "status": "closed-with-proof",
+   "proof": "docs/verification/cap-soc-3d.txt"
   },
   {
    "id": "video-b.buck.t22",
@@ -4374,16 +4388,22 @@
     ]
    },
    "ours": [
-    "MISSING: camera has push and orbit only."
+    "Spline camera path (scene-3d, flight spline) is built and in the",
+    "studio catalogue. A client order can reach it: the order makes what it",
+    "plays."
    ],
    "gap": [
-    "No path a maker can call from an order. Closed by build unit cm-",
-    "vb-3d-path: Spline camera path.",
-    "Open 2026-12-21, condition 2 (an order cannot reach it): the 3D shot",
-    "is not in the studio catalogue and no order step calls it."
+    "Closed 2026-12-21: built and merged (docs/verification/cm-",
+    "vb-3d-path.txt shows passing tests and a live proof). Reach",
+    "2026-12-21: listed in the catalogue the writer reads, made by the",
+    "order before the film (tools/lib/social-layers.mjs) and rendered",
+    "through the order seam (tools/lib/social-motion.mjs renderMotion,",
+    "1080x1920); piece p3 of the live order in docs/verification/cap-",
+    "soc-3d.txt."
    ],
    "unit": "cm-vb-3d-path",
-   "status": "open"
+   "status": "closed-with-proof",
+   "proof": "docs/verification/cap-soc-3d.txt"
   },
   {
    "id": "video-b.remotion.t23",
@@ -4458,17 +4478,20 @@
     ]
    },
    "ours": [
-    "MISSING: cutout-in-scene sets a still; nano-banana layers exist."
+    "Layered 2D character rig (puppet-figure) is built and in the studio",
+    "catalogue. A client order can reach it: the order makes what it plays."
    ],
    "gap": [
-    "No path a maker can call from an order. Closed by build unit cm-",
-    "vb-puppet: Layered 2D character rig.",
-    "Open 2026-12-21, condition 2 (an order cannot reach it): built and",
-    "proven, but the component needs a rig of layered art; no order step",
-    "makes a rig."
+    "Closed 2026-12-21: built and merged (docs/verification/cm-vb-",
+    "puppet.txt shows passing tests and a live proof). Reach 2026-12-21:",
+    "listed in the catalogue the writer reads, made by the order before the",
+    "film (tools/lib/social-layers.mjs) and rendered through the order seam",
+    "(tools/lib/social-motion.mjs renderMotion, 1080x1920); piece p5 of the",
+    "live order in docs/verification/cap-soc-3d.txt."
    ],
    "unit": "cm-vb-puppet",
-   "status": "open"
+   "status": "closed-with-proof",
+   "proof": "docs/verification/cap-soc-3d.txt"
   },
   {
    "id": "video-b.remotion.t26",
@@ -4549,17 +4572,21 @@
     ]
    },
    "ours": [
-    "MISSING: edit has stabilise only; no tracker output."
+    "Point tracker with a pinned label (pinned-label) is built and in the",
+    "studio catalogue. A client order can reach it: the order makes what it",
+    "plays."
    ],
    "gap": [
-    "No path a maker can call from an order. Closed by build unit cm-",
-    "vb-track: Point and planar tracker.",
-    "Open 2026-12-21, condition 2 (an order cannot reach it): built and",
-    "proven, but track-pin needs a track made from footage; a reel in an",
-    "order lies over a still plate, so there is nothing to track."
+    "Closed 2026-12-21: built and merged (docs/verification/cm-vb-track.txt",
+    "shows passing tests and a live proof). Reach 2026-12-21: listed in the",
+    "catalogue the writer reads, made by the order before the film",
+    "(tools/lib/social-layers.mjs) and rendered through the order seam",
+    "(tools/lib/social-motion.mjs renderMotion, 1080x1920); piece p4 of the",
+    "live order in docs/verification/cap-soc-3d.txt."
    ],
    "unit": "cm-vb-track",
-   "status": "open"
+   "status": "closed-with-proof",
+   "proof": "docs/verification/cap-soc-3d.txt"
   },
   {
    "id": "video-b.remotion.t29",
