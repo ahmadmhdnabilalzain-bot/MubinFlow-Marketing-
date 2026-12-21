@@ -1,3 +1,4 @@
+filed: 2026-12-21
 TAP version 13
 # Subtest: the media blocks all have an adapter and a one-line registry row
 ok 1 - the media blocks all have an adapter and a one-line registry row

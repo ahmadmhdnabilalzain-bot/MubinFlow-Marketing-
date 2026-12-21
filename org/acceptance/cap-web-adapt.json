@@ -15,8 +15,7 @@
   "live": "docs/verification/web-adapt.txt",
   "visual": false,
   "review": "lead 2026-12-21: re-ran checks, read report and diff; merged",
-  "gaps": [
-    "ar-viewer, msdf-text, audio-bed rows stay open (no order input)"
-  ],
-  "status": "done"
+  "gaps": [],
+  "status": "done",
+  "note": "rows ar-viewer, msdf-text, audio-bed stay open in rival-gaps"
 }

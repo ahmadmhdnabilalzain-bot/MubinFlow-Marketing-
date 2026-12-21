@@ -1,6 +1,7 @@
 // The picture of a stage mount: the order's own file, which the page
 // holds as the <img> of the mount's fallback. The adapters read it,
 // draw on a canvas behind it, and hide the <img> only once they do.
+export { boxSize } from "./life";
 import { marketingFromRgba8, type MarketingRaster }
   from "@src/image-effects/src/raster";
 
@@ -52,13 +53,3 @@ export function restore(img: HTMLImageElement, cv: HTMLCanvasElement) {
   img.style.opacity = ""; cv.remove();
 }
 
-/** Pixels to draw at: the host's box times the screen's ratio, the
- * long side at most `max`. */
-export function boxSize(host: HTMLElement, max: number, dprMax = 2) {
-  const b = host.getBoundingClientRect();
-  const k = Math.min(devicePixelRatio || 1, dprMax);
-  const w = Math.max(1, b.width * k), h = Math.max(1, b.height * k);
-  const s = Math.min(1, max / Math.max(w, h));
-  return { width: Math.max(1, Math.round(w * s)),
-    height: Math.max(1, Math.round(h * s)) };
-}

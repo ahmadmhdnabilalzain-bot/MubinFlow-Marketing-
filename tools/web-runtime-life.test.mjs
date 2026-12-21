@@ -2,8 +2,9 @@
 // for off screen or in a hidden tab, and a lost context ends the draw.
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { visibleFrames, onContextLost, releaseGl }
+import { visibleFrames, onContextLost, releaseGl, boxSize }
   from './lib/web-runtime/stage/life.ts';
+
 
 function world() {
   const w = { raf: [], io: null, doc: new Map(), hidden: false,
@@ -75,4 +76,16 @@ test('releaseGl loses the context, and is safe with none', () => {
   releaseGl({ getContext: (k) => k === 'webgl2' ? gl : null });
   assert.equal(lost, 1);
   assert.doesNotThrow(() => releaseGl({ getContext: () => null }));
+});
+
+test('the backing store never uses a pixel ratio above 2', () => {
+  const box = { getBoundingClientRect: () => ({ width: 100, height: 50 }) };
+  const at = (dpr, ...a) => {
+    globalThis.devicePixelRatio = dpr; return boxSize(box, 5000, ...a);
+  };
+  assert.deepEqual(at(3), { width: 200, height: 100 });
+  assert.deepEqual(at(3, 8), { width: 200, height: 100 });
+  assert.deepEqual(at(1.5), { width: 150, height: 75 });
+  assert.deepEqual(at(3, 1), { width: 100, height: 50 });
+  assert.deepEqual(at(2, 1.5), { width: 150, height: 75 });
 });

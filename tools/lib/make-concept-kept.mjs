@@ -59,7 +59,8 @@ function noteProblems(d) {
  * a correctable field without listing it. */
 export function conceptKeptProblems(d, c) {
   const out = [...noteProblems(d)];
-  for (const k of IDEA) {
+  // a concept marked narrow may be rewritten (LEDGER 4qh, 4qo)
+  for (const k of c.narrow === true ? [] : IDEA) {
     const got = overlap(d[k], c[k]);
     if (got < OVERLAP_FLOOR) {
       out.push(`concept ${c.id}: ${k} is not the council's idea (shares `
@@ -78,7 +79,8 @@ export function conceptKeptProblems(d, c) {
     + 'council\'s (set by code from the kept brand)');
   const listed = new Set(list(d.corrections).map((n) => String(n?.field)
     .split('.')[0]));
-  const skip = new Set([...IDEA, ...FIXED, 'palette', 'corrections']);
+  const skip = new Set([...IDEA, ...FIXED, 'palette', 'corrections',
+    'narrow', 'narrowWhy']);
   for (const k of Object.keys(c).filter((x) => !skip.has(x))) {
     if (flat(d[k]) !== flat(c[k]) && !listed.has(k)) {
       out.push(`concept ${c.id}: ${k} differs from the council's and is `
