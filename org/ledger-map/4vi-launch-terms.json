@@ -264,5 +264,12 @@
   "grade": "partial",
   "evidence": [],
   "why": "W-CLIENT-MEMORY builds history, no-repeat, targets, pacing"
+ },
+ {
+  "id": "4wl",
+  "class": "rule",
+  "grade": "partial",
+  "evidence": [],
+  "why": "W-RESULT-LESSONS builds results into the lessons loop"
  }
 ]

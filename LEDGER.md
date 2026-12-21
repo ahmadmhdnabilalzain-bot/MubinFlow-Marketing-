@@ -3933,3 +3933,13 @@ The owner's words are in
   previous one; while a period runs, pacing behind the previous one
   raises a corrective step in the plan before the period ends, and
   the report says plainly what fell and why. Unit W-CLIENT-MEMORY.
+- **4wl** (2026-12-21) Owner: "Also for out app learning loop. When
+  they see the insights and results, it will be easy for them to
+  understand what is doing well and what is not. Which will force them
+  to develop". Rule: results feed the existing lessons loop (4dt,
+  4lb), not a second one. A trait that wins or loses for a client
+  becomes a client-scope lesson once it holds over enough posts; one
+  that holds for several clients becomes an agency-scope candidate,
+  exported without client data, and reaches the packs only through
+  the lead and `pool.mjs ingest`. Unit W-RESULT-LESSONS, after
+  W-CLIENT-MEMORY.
