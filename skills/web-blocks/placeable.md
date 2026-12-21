@@ -196,8 +196,9 @@ first time.
   master:string="master.m3u8", poster:string="poster.jpg", lang:en | ar="en",
   bufferSeconds:number=6. Budget: 3.0 KB gzip. RTL: yes.
 - ktx2-model: Loads a glTF with compressed KTX2 textures and falls back to a
-  plain file where the GPU lacks the format. props:
-  url:string="/models/product.glb",
+  plain file where the GPU lacks the format. The page keeps the Meshopt path
+  only and bans unsafe-eval, so KTX2 textures fall back to the plain copy.
+  props: url:string="/models/product.glb",
   fallbackUrl:string="/models/product-plain.glb". Budget: 1.0 KB gzip. RTL:
   yes.
 - layer-stack: Layers of picture, video, text or colour laid over one canvas
