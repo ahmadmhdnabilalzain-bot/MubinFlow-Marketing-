@@ -54,3 +54,27 @@ describe("runVideoFx", () => {
       preset: "nope" })).rejects.toThrow(/no preset/);
   });
 });
+
+describe("runVideoFx, the two later presets", () => {
+  /** Mean absolute difference between two clips' frames, 0 to 1. */
+  const diff = async (a: string, b: string) => {
+    let sum = 0, n = 0;
+    const it2 = decodeFrames(b, { width: 80, height: 46 })[Symbol
+      .asyncIterator]();
+    for await (const f of decodeFrames(a, { width: 80, height: 46 })) {
+      const g = (await it2.next()).value;
+      for (let i = 0; i < f.data.length; i += 4) {
+        sum += Math.abs((f.data[i] ?? 0) - (g?.data[i] ?? 0)); n++;
+      }
+    }
+    return sum / n;
+  };
+  for (const id of ["motion-blur", "crt"]) {
+    it(`${id}: the clip differs from its source`, async () => {
+      const out = join(dir, `${id}-diff.mp4`);
+      await runVideoFx({ input: clip, output: out, preset: id,
+        maxWidth: 80 });
+      expect(await diff(clip, out)).toBeGreaterThan(0.002);
+    }, 60_000);
+  }
+});

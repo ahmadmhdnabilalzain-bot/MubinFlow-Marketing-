@@ -5521,8 +5521,9 @@
       "kind": "bake",
       "mount": "runVideoFx",
       "what": [
-        "Bakes a clip with a slit-scan, motion-trace or VHS move",
-        "into an H.264 MP4 the page plays."
+        "Bakes a clip with a slit-scan, motion-trace, VHS,",
+        "motion-blur or CRT move into an H.264 MP4 the page",
+        "plays."
       ],
       "props": {
         "type": "object",
@@ -5533,7 +5534,9 @@
             "enum": [
               "slit-scan",
               "trace",
-              "vhs"
+              "vhs",
+              "motion-blur",
+              "crt"
             ]
           },
           "maxWidth": {

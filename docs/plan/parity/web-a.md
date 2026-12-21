@@ -25,8 +25,11 @@ V/w-cap-web-bake.txt, V/w-reach-adapters-{markup,stage,media}.txt
 ## Counts
 
 Rows 52 (a split technique has a letter).
-BARRED 4, BUILT 30, BUILT-UNREACHED 13, DEFERRED 2, MISSING 3.
-Units: 12, covering 16 rows.
+BARRED 4, BUILT 31, BUILT-UNREACHED 13, DEFERRED 2, MISSING 2.
+At the start of the audit T07b stood MISSING (3 MISSING, 30 BUILT);
+U3 was built the same day, so it counts BUILT now.
+Units: 12 specified, 1 built here (U3), 11 left,
+covering 15 rows.
 
 ## Verdicts
 
@@ -40,7 +43,7 @@ Units: 12, covering 16 rows.
 | T05b | 4K export | DEFERRED | E-T05b | - |
 | T06 | Image texture filters on site pictures | BUILT-UNREACHED | E-T06 | U2 |
 | T07a | Slit scan, VHS, trace on a clip | BUILT | E-T07a | - |
-| T07b | Motion blur and CRT on a clip | MISSING | E-T07b | U3 |
+| T07b | Motion blur and CRT on a clip | BUILT | E-T07b | U3 |
 | T08 | Tuned cursors (41) | BUILT-UNREACHED | E-T08 | U4 |
 | T09 | Mockup stills: print, pack, apparel | BUILT-UNREACHED | E-T09 | U5 |
 | T10 | Mockup motion clips | BUILT | E-T10 | - |
@@ -96,7 +99,8 @@ Units: 12, covering 16 rows.
 - **E-T05b** 4wf: L/web-exports.mjs CLIENT_MAX_WIDTH 1920.
 - **E-T06** stylise-picture places 5 of 84 presets (L/web-bake-blocks.mjs).
 - **E-T07a** P/video-fx; video-fx-clip block; V/w-cap-web-bake.
-- **E-T07b** P/video-fx/src/presets.ts holds three moves only.
+- **E-T07b** was MISSING; built here: motion-blur and crt presets; V/parity-
+  video-fx-extra; tools/web-bake-video-fx.test.mjs.
 - **E-T08** P/cursor-library; no catalogue block places one.
 - **E-T09** P/mockup-studio; blocks place screens only.
 - **E-T10** mockup-studio/src/video.ts; V/rv-mockup-video; video.test.ts.
@@ -152,7 +156,7 @@ chains share nothing and can run at once.
 
 | chain | units in order | shared file |
 | --- | --- | --- |
-| A | U3 | none (packages/video-fx only) |
+| A | U3 (built) | none (packages/video-fx only) |
 | B | U9 | none (layer-stack, markup stack) |
 | C | U12, U1 | shader-library web-blocks.ts, stage/drive.ts |
 | D | U2, U5, U6, U10, U11 | L/web-bake-blocks.mjs, L/web-notes.mjs |
@@ -183,8 +187,9 @@ chains share nothing and can run at once.
 - Free proof: five looks on one shop photo through the real build step;
   sizes and pixel difference counts filed.
 
-### U3 parity-video-fx-extra (T07b, 2 h)
+### U3 parity-video-fx-extra (T07b, 2 h) BUILT
 
+- Built 21 December 2026; proof `docs/verification/parity-video-fx-extra.txt`.
 - Files: `packages/video-fx/src/presets.ts` (adds `motion-blur`: shutter
   blend of the last N frames, and `crt`: scanlines, curvature, bloom),
   `temporal.ts`, `src/web-blocks.ts` (two more enum values), tests.

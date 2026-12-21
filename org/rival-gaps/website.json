@@ -6539,14 +6539,18 @@
     ]
    },
    "ours": [
-    "video-fx has slit scan, trace and VHS only."
+    "video-fx has slit scan, trace, VHS, motion blur and a",
+    "CRT screen (parity-video-fx-extra)."
    ],
    "gap": [
-    "Missing: two presets and their enum values. Parity audit",
-    "2026-12-21: docs/plan/parity/web-a.md T07b."
+    "Closed 2026-12-21: motion-blur and crt presets built and",
+    "placed through the order's build step; tests: packages/",
+    "video-fx/tests, tools/web-bake-video-fx.test.mjs.",
+    "Parity audit: docs/plan/parity/web-a.md T07b."
    ],
    "unit": "parity-video-fx-extra",
-   "status": "open"
+   "status": "closed-with-proof",
+   "proof": "docs/verification/parity-video-fx-extra.txt"
   },
   {
    "id": "website.horizonx.parity-t08",

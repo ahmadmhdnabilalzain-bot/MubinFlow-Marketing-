@@ -547,11 +547,12 @@ first time.
   glow-card: two lines; chart-bars: <ul><li data-value="0-100">client
   name</li></ul>; orb, thinking, loader-dots and assistant-pill are refused
   (bans). Budget: 1.0 KB gzip. RTL: yes.
-- video-fx-clip: Bakes a clip with a slit-scan, motion-trace or VHS move
-  into an H.264 MP4 the page plays. props: preset:slit-scan | trace |
-  vhs="vhs", maxWidth:number=480, input:string="source.mp4" FALLBACK: a <p>
-  caption in the client's words; "input" must be an order video file; the page
-  gets a clip. Budget: 82.5 KB gzip. RTL: yes.
+- video-fx-clip: Bakes a clip with a slit-scan, motion-trace, VHS,
+  motion-blur or CRT move into an H.264 MP4 the page plays. props:
+  preset:slit-scan | trace | vhs | motion-blur | crt="vhs",
+  maxWidth:number=480, input:string="source.mp4" FALLBACK: a <p> caption in
+  the client's words; "input" must be an order video file; the page gets a
+  clip. Budget: 82.5 KB gzip. RTL: yes.
 - webcam-grid: The visitor's camera drawn as a grid of squares, started only
   by their own press of a button; no frame is kept or sent. props:
   lang:en="en" a camera button the visitor must press; keep a line that says
