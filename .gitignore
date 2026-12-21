@@ -123,3 +123,4 @@ lab/private/
 
 # Logo zips kept by runs (the tests write to a temporary folder)
 zips/
+lab/reach/bake/exports/order/build/handoff/exports/*.webm

@@ -1,0 +1,13 @@
+# Marsa Roasters
+
+> Two slow lights dissolve behind the page, like heat rising off the roaster drum.
+
+Last updated: 2026-12-21
+
+## Core pages
+
+- [Marsa Roasters: Thursday-Roasted Coffee in Al Quoz, Dubai](https://marsa-roasters.example/): Two slow lights dissolve behind the page, like heat rising off the roaster drum.
+
+## Full text
+
+- [llms-full.txt](https://marsa-roasters.example/llms-full.txt): the facts of the site in one plain file.

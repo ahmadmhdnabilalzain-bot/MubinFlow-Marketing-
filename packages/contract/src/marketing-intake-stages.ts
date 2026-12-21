@@ -97,7 +97,7 @@ export const MARKETING_INTAKE_FIELDS: Record<MarketingIntakeService, {
     required: ["contact", "site", "offer", "action",
               "whyUs", "feel", "pages", "tools", "language",
               "domain", "launch", "enquiries"],
-    optional: ["traffic", "maintainer", "licence"] },
+    optional: ["exports", "traffic", "maintainer", "licence"] },
 };
 
 const Lines = z.array(marketingData(200)).min(1).max(8);
