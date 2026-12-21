@@ -82,8 +82,8 @@ export type SocialFacts = {
   firstDay?: string;
   /** When the verified payment arrived. */
   paidAt?: string;
-  /** The package's per-week mix; an even share when not given. */
-  perWeek?: Partial<Mix>;
+  /** The package's per-month mix; an even share when not given. */
+  perMonth?: Partial<Mix>;
 };
 
 /** An act of the client on a piece, written by the app. */

@@ -47,18 +47,22 @@ if (!fs.existsSync(path.join(folder, 'service'))) {
   if (r.status !== 0) throw new Error(r.stderr || r.stdout);
 }
 const { fileRecords, openSocialOrder, confirmSocialBrief, markSocialPaid,
-  offerFirstDay, setFirstDay } = ws;
+  offerFirstDay, setFirstDay, setSplit } = ws;
 const recs = fileRecords(path.join(folder, 'service'));
 
-out('package', { id: pkg.id, perWeek: pkg.perWeek,
+out('package', { id: pkg.id, perMonth: pkg.perMonth,
+  videoChoice: pkg.videoChoice,
   piecesPerMonth: pkg.piecesPerMonth });
 await openSocialOrder(recs, { client: CLIENT, order, business:
   'Kestrel Bakery', count: pkg.piecesPerMonth, regulated: false,
-perWeek: pkg.perWeek });
+perMonth: pkg.perMonth });
 await confirmSocialBrief(recs, CLIENT, order, { business: 'Kestrel Bakery',
   sector: 'bakery', goals: 'sourdough orders', tone: 'warm', days: [] });
 
-// 1. intake: the first publishing day
+// 1a. intake: the client's split of the 16 videos (4wn)
+out('intake.split-refused', await setSplit(recs, CLIENT, order, 5, 5));
+out('intake.split', await setSplit(recs, CLIENT, order, 6, 10));
+// 1b. intake: the first publishing day
 const now0 = iso(T_INTAKE);
 const offer = await offerFirstDay(recs, CLIENT, order, now0);
 out('intake.before-payment', { note: offer.note,
@@ -69,7 +73,8 @@ const slow = await offerFirstDay(recs, CLIENT, order, now0,
   { ahead: 140, perHour: 3 });
 out('intake.capacity', { moved: slow.moved, earliest: slow.earliest,
   why: (await recs.get('social-capacity', `${CLIENT}/${order}`))?.why });
-out('intake.capacity-ok', capacityOf(now0, 24, { ahead: 0, perHour: 12 }));
+out('intake.capacity-ok', capacityOf(now0, { ...pkg.perMonth, motion: 6, cinematic: 10 },
+  { ahead: 0, perHour: 12 }));
 const chosen = await setFirstDay(recs, CLIENT, order, '2026-12-28', now0);
 out('intake.chosen', chosen);
 
@@ -131,7 +136,10 @@ for (const p of rec.pieces) {
 const LETTER = { static: 'S', carousel: 'K', motion: 'M', cinematic: 'C' };
 const mix = [0, 1, 2, 3].map((w) => rec.pieces.filter((p) => week(p.day)
   === w).map((p) => LETTER[p.form]).sort().join(''));
-out('\nweekly mix (S static, K carousel, M motion, C cinematic)', mix);
+const total = Object.fromEntries(Object.keys(LETTER).map((f) => [f,
+  rec.pieces.filter((p) => p.form === f).length]));
+out('\ntotals (client split 6 motion, 10 cinematic)', total);
+out('weekly mix (S static, K carousel, M motion, C cinematic)', mix);
 out('first slot not before payment + 72 h', rec.pieces.every((p) =>
   Date.parse(p.publishAt) >= floor));
 out('floor', iso(floor));

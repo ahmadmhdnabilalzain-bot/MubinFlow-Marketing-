@@ -49,6 +49,9 @@ export type {
 export {
   offerFirstDay, setFirstDay, type Chosen, type Offer,
 } from "./social-first-day";
+export {
+  setSplit, splitFault, VIDEOS, type Split,
+} from "./social-split";
 export { BEFORE_PAYMENT, GULF, timeLabel } from "./social-calendar";
 export { progressOf, type Making, type Progress } from "./social-window";
 export { supportHook, type SupportHookOptions } from "./support-hook";

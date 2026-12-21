@@ -8,7 +8,7 @@ import {
 } from "../src/social-calendar";
 import { checkHashtags, limitOf } from "../src/social-hashtags";
 import {
-  ALERT_HOURS, capacityOf, deadlineOf, progressOf, queueMonth,
+  ALERT_HOURS, capacityOf, deadlineOf, progressOf, queueMonth, workOf,
 } from "../src/social-window";
 import { settleFirstDay } from "../src/social-first-day";
 import { MIX1, MIX2, monthPieces } from "./social-month-kit";
@@ -53,8 +53,8 @@ describe("the 72-hour floor", () => {
 
 describe("the calendar spread", () => {
   for (const [name, mix, n] of [["package 1", MIX1, 16],
-    ["package 2", MIX2, 24]] as const) {
-    it(`${name}: ${n} pieces over four weeks by the weekly mix`, () => {
+    ["package 2", MIX2, 30]] as const) {
+    it(`${name}: ${n} pieces over four weeks by the monthly mix`, () => {
       const set = monthPieces(mix);
       expect(set).toHaveLength(n);
       const floor = floorOf(PAID);
@@ -64,12 +64,20 @@ describe("the calendar spread", () => {
       const perWeek = [0, 1, 2, 3].map((w) => set.filter((_p, i) =>
         week(slots[i]!.day) === w));
       for (const w of perWeek) {
-        expect(w).toHaveLength(n / 4);
+        expect(w.length).toBeGreaterThanOrEqual(Math.floor(n / 4));
+        expect(w.length).toBeLessThanOrEqual(Math.ceil(n / 4) + 1);
         const forms = w.map(formOf);
         for (const f of ["static", "carousel", "motion", "cinematic"]) {
-          expect(forms.filter((x) => x === f).length)
-            .toBe(mix[f as keyof typeof mix]);
+          const m = mix[f as keyof typeof mix] / 4;
+          const got = forms.filter((x) => x === f).length;
+          expect(got).toBeGreaterThanOrEqual(Math.floor(m));
+          expect(got).toBeLessThanOrEqual(Math.ceil(m));
         }
+      }
+      const all = set.map(formOf);
+      for (const f of ["static", "carousel", "motion", "cinematic"]) {
+        expect(all.filter((x) => x === f).length)
+          .toBe(mix[f as keyof typeof mix]);
       }
       expect(slots[0]!.day).toBe("2026-12-24");
       for (const s of slots) {
@@ -103,14 +111,20 @@ describe("the calendar spread", () => {
       Date.parse(s!.publishAt));
     expect(gulfDay(s!.storyAt)).toBe(s!.day);
   });
-  it("the writer is asked for the week's mix on the right days", () => {
-    const plan = slotsOf("2026-12-24", MIX2, 24);
-    expect(plan).toHaveLength(24);
-    expect(plan.slice(0, 6).map((x) => x.form).sort()).toEqual(
-      ["carousel", "cinematic", "cinematic", "motion", "motion",
-        "static"]);
-    expect(plan[0]!.day).toBe("2026-12-24");
-    expect(plan[23]!.day <= addDays("2026-12-24", 27)).toBe(true);
+  it("the writer is asked for the month's mix on the right days", () => {
+    const plan = slotsOf("2026-12-24", MIX2, 30);
+    expect(plan).toHaveLength(30);
+    const n = (f: string) => plan.filter((x) => x.form === f).length;
+    expect([n("static"), n("carousel"), n("motion"), n("cinematic")])
+      .toEqual([6, 8, 8, 8]);
+    expect(plan.map((x) => x.day).sort()[0]).toBe("2026-12-24");
+    expect(plan.every((x) => x.day <= addDays("2026-12-24", 27))).toBe(true);
+  });
+  it("follows the client's video split (4wn)", () => {
+    const mix = { ...MIX2, motion: 3, cinematic: 13 };
+    const plan = slotsOf("2026-12-24", mix, 30);
+    expect(plan.filter((x) => x.form === "motion")).toHaveLength(3);
+    expect(plan.filter((x) => x.form === "cinematic")).toHaveLength(13);
   });
   it("planted: the first piece never lands before the floor", () => {
     const set = monthPieces(MIX1);
@@ -194,15 +208,24 @@ describe("the 24-hour window and the 18-hour alert", () => {
 
 describe("capacity before payment", () => {
   it("meets 24 hours when the queue is short", () => {
-    expect(capacityOf(PAID, 16, { ahead: 0, perHour: 4 }).ok).toBe(true);
+    expect(capacityOf(PAID, MIX1, { ahead: 0, perHour: 12 }).ok)
+      .toBe(true);
+  });
+  it("follows the chosen split: more cinematic reels is more work", () => {
+    const load = { ahead: 0, perHour: 4 };
+    const motion = { ...MIX2, motion: 16, cinematic: 0 };
+    const film = { ...MIX2, motion: 0, cinematic: 16 };
+    expect(workOf(film)).toBeGreaterThan(workOf(motion));
+    expect(capacityOf(PAID, motion, load).ok).toBe(true);
+    expect(capacityOf(PAID, film, load).ok).toBe(false);
   });
   it("planted: a long queue moves the first day and says why", () => {
-    const c = capacityOf(PAID, 24, { ahead: 100, perHour: 2 });
+    const c = capacityOf(PAID, MIX2, { ahead: 100, perHour: 2 });
     expect(c.ok).toBe(false);
     if (!c.ok) {
       // ready after 62 h: 72 h after that is 2026-12-27 (Gulf) later
       expect(c.firstDay > "2026-12-24").toBe(true);
-      expect(c.why).toMatch(/100 pieces ahead/);
+      expect(c.why).toMatch(/100 units of work ahead/);
       expect(c.why).toMatch(/72 hours after it is ready/);
     }
   });

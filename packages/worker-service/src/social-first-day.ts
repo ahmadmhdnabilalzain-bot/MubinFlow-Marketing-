@@ -11,6 +11,8 @@ import {
 } from "./social-calendar";
 import type { FactsRecord } from "./social-order-store";
 import { capacityOf, type Load } from "./social-window";
+import { mixOf } from "./social-calendar";
+import { splitOf, withSplit } from "./social-split";
 
 export const CAPACITY = "social-capacity";
 export const FIRST_DAY = "social-first-day";
@@ -22,12 +24,13 @@ export type Offer = { earliest: string; floor: string; paid: boolean;
 
 /** The floor of an order now: payment plus 72 hours (or, before
  * payment, now plus 72 hours), later when the queue is too long. */
-export function floorFor(f: { payment?: { at: string }; count: number },
+export function floorFor(f: { payment?: { at: string }; count: number;
+  perMonth?: Partial<import("./social-calendar").Mix> },
   now: string, load?: Load): { floor: string; why?: string;
     firstDay?: string } {
   const paidAt = f.payment?.at;
   if (paidAt || !load) return { floor: floorOf(paidAt ?? now) };
-  const c = capacityOf(now, f.count, load);
+  const c = capacityOf(now, mixOf(f.count, f.perMonth), load);
   return c.ok ? { floor: floorOf(now) }
     : { floor: floorOf(now, c.readyAt), why: c.why, firstDay: c.firstDay };
 }
@@ -36,7 +39,10 @@ export function floorFor(f: { payment?: { at: string }; count: number },
 export async function offerFirstDay(r: ServiceRecords, client: string,
   order: string, now: string, load?: Load): Promise<Offer> {
   const f = await r.get<FactsRecord>("social-facts", key(client, order));
-  const x = floorFor(f ?? { count: 0 }, now, load);
+  const mix = f ? withSplit(f.perMonth, await splitOf(r, client, order))
+    : undefined;
+  const x = floorFor(f ? { ...f, ...(mix ? { perMonth: mix } : {}) }
+    : { count: 0 }, now, load);
   if (x.why) await r.put(CAPACITY, key(client, order),
     { at: now, why: x.why, firstDay: x.firstDay });
   const paid = f?.payment !== undefined;

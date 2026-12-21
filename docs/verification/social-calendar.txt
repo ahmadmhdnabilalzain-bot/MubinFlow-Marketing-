@@ -1,52 +1,64 @@
-Dry run of a package-2 social order on fakes (LEDGER 4wm, 4wg).
+Dry run of a package-2 social order on fakes (LEDGER 4wm, 4wn, 4wg).
+Package 2 is 30 a month: 6 static, 8 carousels, 16 videos; the client chose 6 motion and 10 cinematic (5 and 5 was refused in words).
 Command: node --import tsx tools/social-calendar-dry-run.mjs <run-folder>
 Fakes: writer, seat, pictures (ffmpeg gradients), studio render, generated-film doors. Real: calendar, hashtag check, window, review clock, job, payment verify path.
 Screenshots: docs/verification/social-calendar-390.png and -1440.png (tools/social-calendar-shots.mjs on the real app, owner signed in).
-Page facts at both widths: 24 posts, 24 approve buttons, 24 hashtag lines, 16 videos, 8 pictures, no broken image, no sideways scroll, calendar shown, first slot 28 Dec 2026 at 12:30.
+Page facts at both widths: see the two lines after the run output.
 
-package: {"id":"social-package-2","perWeek":{"static":1,"carousel":1,"motion":2,"cinematic":2},"piecesPerMonth":24}
+package: {"id":"social-package-2","perMonth":{"static":6,"carousel":8,"motion":8,"cinematic":8},"videoChoice":{"total":16,"default":{"motion":8,"cinematic":8}},"piecesPerMonth":30}
+intake.split-refused: {"ok":false,"message":"Your motion and cinematic reels must add up to 16; you chose 10."}
+intake.split: {"ok":true,"split":{"motion":6,"cinematic":10}}
 intake.before-payment: {"note":"72 hours after you pay","earliestIfYouPayNow":"2026-12-24"}
 intake.refused: {"ok":false,"message":"Your first publishing day must be at least 72 hours after you pay. If you pay now the earliest day is 2026-12-24.","earliest":"2026-12-24"}
-intake.capacity: {"moved":true,"earliest":"2026-12-26","why":"the queue holds 140 pieces ahead of this order's 24; at 3 an hour the month is ready after 55 hours, so the first day is 2026-12-26, 72 hours after it is ready"}
-intake.capacity-ok: {"ok":true,"readyAt":"2026-12-21T07:00:00.000Z"}
+intake.capacity: {"moved":true,"earliest":"2026-12-27","why":"the queue holds 140 units of work ahead of this order's 90; at 3 an hour the month is ready after 77 hours, so the first day is 2026-12-27, 72 hours after it is ready"}
+intake.capacity-ok: {"ok":true,"readyAt":"2026-12-21T13:00:00.000Z"}
 intake.chosen: {"ok":true,"day":"2026-12-28"}
 payment: {"paid":true,"at":"2026-12-21T08:00:00.000Z"}
-making: {"wallMs":1173,"maxAtOnce":6,"pictures":24,"hashtagRefusals":[["hashtags: #followforfollow is not allowed: it is a banned or empty tag."]]}
-window: {"paidAt":"2026-12-21T08:00:00.000Z","deadline":"2026-12-22T08:00:00.000Z","hoursToDeadline":24,"made":24,"total":24,"shownAt":"2026-12-21T08:00:00.000Z"}
+making: {"wallMs":1365,"maxAtOnce":6,"pictures":30,"hashtagRefusals":[["hashtags: #followforfollow is not allowed: it is a banned or empty tag."]]}
+window: {"paidAt":"2026-12-21T08:00:00.000Z","deadline":"2026-12-22T08:00:00.000Z","hoursToDeadline":24,"made":30,"total":30,"shownAt":"2026-12-21T08:00:00.000Z"}
 first-day: 2026-12-28
 
 id  platform   form       day         time  hashtags
 p1  instagram  static     2026-12-28 12:30  #KestrelBakery #DubaiBakery #UAEbakery
-p2  facebook   carousel   2027-01-04 20:00  #KestrelBakery #sourdough #Dubai
+p2  facebook   cinematic  2027-01-18 20:00  #KestrelBakery #sourdough #Dubai
 p3  tiktok     motion     2027-01-11 19:30  #bakery #UAE #KestrelBakery
-p4  instagram  cinematic  2027-01-18 19:30  #KestrelBakery #DubaiBakery #UAEbakery
-p5  instagram  motion     2027-01-19 21:00  #KestrelBakery #bakery #UAE
-p6  instagram  cinematic  2026-12-29 19:30  #bakery #UAE #KestrelBakery
-p7  facebook   static     2027-01-05 12:30  #KestrelBakery #DubaiBakery #UAEbakery
-p8  tiktok     carousel   2027-01-12 21:30  #KestrelBakery #sourdough #Dubai
-p9  instagram  motion     2026-12-30 12:30  #bakery #UAE #KestrelBakery
-p10 instagram  cinematic  2027-01-06 21:00  #KestrelBakery #DubaiBakery #UAEbakery
-p11 instagram  motion     2027-01-07 12:30  #KestrelBakery #sourdough #Dubai
-p12 facebook   cinematic  2027-01-13 20:00  #bakery #UAE #KestrelBakery
-p13 tiktok     static     2027-01-14 19:30  #KestrelBakery #DubaiBakery #UAEbakery
-p14 instagram  carousel   2027-01-20 19:30  #KestrelBakery #sourdough #Dubai
-p15 instagram  motion     2027-01-15 21:00  #bakery #UAE #KestrelBakery
-p16 instagram  cinematic  2027-01-21 19:30  #KestrelBakery #DubaiBakery #UAEbakery
-p17 facebook   motion     2027-01-22 20:00  #KestrelBakery #sourdough #Dubai
-p18 tiktok     cinematic  2026-12-31 21:30  #bakery #UAE #KestrelBakery
-p19 instagram  static     2027-01-23 12:30  #KestrelBakery #DubaiBakery #UAEbakery
-p20 linkedin   carousel   2027-01-01 17:30  #KestrelBakery #sourdough #Dubai
-p21 instagram  motion     2027-01-02 12:30  #bakery #UAE #KestrelBakery
-p22 facebook   cinematic  2027-01-08 20:00  #KestrelBakery #DubaiBakery #UAEbakery
-p23 tiktok     motion     2027-01-09 19:30  #KestrelBakery #sourdough #Dubai
-p24 instagram  cinematic  2027-01-16 19:30  #bakery #UAE #KestrelBakery
+p4  instagram  carousel   2027-01-04 19:30  #KestrelBakery #DubaiBakery #UAEbakery
+p5  linkedin   static     2027-01-05 17:30  #KestrelBakery #bakery #UAE
+p6  instagram  cinematic  2026-12-28 19:30  #bakery #UAE #KestrelBakery
+p7  facebook   carousel   2027-01-12 12:30  #KestrelBakery #DubaiBakery #UAEbakery
+p8  tiktok     cinematic  2027-01-06 21:30  #KestrelBakery #sourdough #Dubai
+p9  instagram  carousel   2027-01-18 12:30  #bakery #UAE #KestrelBakery
+p10 linkedin   static     2027-01-13 17:30  #KestrelBakery #DubaiBakery #UAEbakery
+p11 instagram  cinematic  2027-01-14 12:30  #KestrelBakery #sourdough #Dubai
+p12 facebook   motion     2027-01-19 20:00  #bakery #UAE #KestrelBakery
+p13 tiktok     carousel   2026-12-29 19:30  #KestrelBakery #DubaiBakery #UAEbakery
+p14 instagram  static     2027-01-20 19:30  #KestrelBakery #sourdough #Dubai
+p15 instagram  cinematic  2027-01-21 21:00  #bakery #UAE #KestrelBakery
+p16 instagram  motion     2026-12-30 19:30  #KestrelBakery #DubaiBakery #UAEbakery
+p17 facebook   carousel   2027-01-07 12:30  #KestrelBakery #sourdough #Dubai
+p18 tiktok     static     2026-12-31 21:30  #bakery #UAE #KestrelBakery
+p19 instagram  cinematic  2027-01-01 19:30  #KestrelBakery #DubaiBakery #UAEbakery
+p20 instagram  motion     2027-01-08 21:00  #KestrelBakery #sourdough #Dubai
+p21 instagram  carousel   2027-01-15 19:30  #bakery #UAE #KestrelBakery
+p22 facebook   cinematic  2027-01-09 20:00  #KestrelBakery #DubaiBakery #UAEbakery
+p23 tiktok     cinematic  2027-01-16 19:30  #KestrelBakery #sourdough #Dubai
+p24 instagram  motion     2027-01-17 19:30  #bakery #UAE #KestrelBakery
+p25 linkedin   carousel   2027-01-22 17:30  #KestrelBakery #DubaiBakery #UAEbakery
+p26 instagram  static     2027-01-10 19:30  #KestrelBakery #sourdough #Dubai
+p27 facebook   cinematic  2027-01-23 12:30  #bakery #UAE #KestrelBakery
+p28 tiktok     motion     2027-01-24 21:30  #KestrelBakery #DubaiBakery #UAEbakery
+p29 instagram  carousel   2027-01-02 12:30  #KestrelBakery #sourdough #Dubai
+p30 instagram  cinematic  2027-01-03 21:00  #bakery #UAE #KestrelBakery
 
-weekly mix (S static, K carousel, M motion, C cinematic): ["CCKMMS","CCKMMS","CCKMMS","CCKMMS"]
+totals (client split 6 motion, 10 cinematic): {"static":6,"carousel":8,"motion":6,"cinematic":10}
+weekly mix (S static, K carousel, M motion, C cinematic): ["CCCKKMSS","CCKKMSS","CCKKMMS","CCCKKMMS"]
 first slot not before payment + 72 h: true
 floor: 2026-12-24T08:00:00.000Z
 first post: 2026-12-28T08:30:00.000Z
-stories: 24
+stories: 30
 review clocks: {"shownAt":["2026-12-21T08:00:00.000Z"],"statuses":["waiting"],"closesAt":"2026-12-23T08:00:00.000Z"}
-message social/o1/month/making: {"kind":"stage","en":"Payment received. We are making your whole month, 24 posts, now. It will be ready within 24 hours, by 22 Dec at 12:00, and your first post is planned for 28 Dec 2026."}
-message social/o1/month/preview: {"kind":"preview","link":"/client/month/o1","en":"Your month is ready: 24 posts, each with its caption, hashtags, date and time. Sign in to approve them or tell us what to change. Posts with no answer in 48 hours are approved for you."}
-pieces on disk: 136
+message social/o1/month/making: {"kind":"stage","en":"Payment received. We are making your whole month, 30 posts, now. It will be ready within 24 hours, by 22 Dec at 12:00, and your first post is planned for 28 Dec 2026."}
+message social/o1/month/preview: {"kind":"preview","link":"/client/month/o1","en":"Your month is ready: 30 posts, each with its caption, hashtags, date and time. Sign in to approve them or tell us what to change. Posts with no answer in 48 hours are approved for you."}
+pieces on disk: 162
+390 {"pieces":30,"approve":30,"hashtags":30,"videos":16,"images":14,"overflowX":false,"calendar":true,"firstSlot":"28 Dec 2026 at 12:30","broken":0}
+1440 {"pieces":30,"approve":30,"hashtags":30,"videos":16,"images":14,"overflowX":false,"calendar":true,"firstSlot":"28 Dec 2026 at 12:30","broken":0}

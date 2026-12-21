@@ -14,10 +14,10 @@ import type {
 export const T0 = Date.parse("2026-12-21T08:00:00Z");
 export const HOUR = 3_600_000;
 export const PLATFORMS = ["instagram", "tiktok", "linkedin"];
-export const MIX1: Mix = { static: 1, carousel: 1, motion: 1,
-  cinematic: 1 };
-export const MIX2: Mix = { static: 1, carousel: 1, motion: 2,
-  cinematic: 2 };
+export const MIX1: Mix = { static: 4, carousel: 4, motion: 4,
+  cinematic: 4 };
+export const MIX2: Mix = { static: 6, carousel: 8, motion: 8,
+  cinematic: 8 };
 
 const FORM_KIND = (f: string) => f === "static" ? "post"
   : f === "carousel" ? "carousel" : "reel";
@@ -26,7 +26,7 @@ const FORM_KIND = (f: string) => f === "static" ? "post"
 export function monthPieces(mix: Mix): SocialPiece[] {
   const forms = ["static", "carousel", "motion", "cinematic"] as const;
   const out: SocialPiece[] = [];
-  for (let w = 0; w < 4; w++) for (const f of forms) {
+  for (const f of forms) {
     for (let k = 0; k < mix[f]; k++) {
       const id = `p${out.length + 1}`;
       out.push({ id, kind: FORM_KIND(f) as SocialPiece["kind"],
@@ -45,9 +45,9 @@ export type Kit = { mix: Mix; firstDay?: string; paid?: boolean;
 
 export function monthRig(o: Kit) {
   const mix = o.mix;
-  const count = Object.values(mix).reduce((a, b) => a + b, 0) * 4;
+  const count = Object.values(mix).reduce((a, b) => a + b, 0);
   const facts: SocialFacts = { briefConfirmed: true, paid: o.paid ?? true,
-    regulated: false, count, business: "Kestrel Bakery", perWeek: mix,
+    regulated: false, count, business: "Kestrel Bakery", perMonth: mix,
     paidAt: new Date(T0).toISOString(),
     ...(o.firstDay ? { firstDay: o.firstDay } : {}) };
   const acts: ClientAct[] = [];

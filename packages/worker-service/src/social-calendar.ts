@@ -105,14 +105,15 @@ export function formOf(p: { kind: string; form?: Form; film?: unknown;
   return p.film ? "cinematic" : "motion";
 }
 
-/** The mix of a package: its `perWeek` or, when only a count is
- * known, an even share of the four forms. */
-export function mixOf(count: number, perWeek?: Partial<Mix>): Mix {
-  if (perWeek) return { static: perWeek.static ?? 0,
-    carousel: perWeek.carousel ?? 0, motion: perWeek.motion ?? 0,
-    cinematic: perWeek.cinematic ?? 0 };
-  const n = Math.max(1, Math.round(count / WEEKS / 4));
-  return { static: n, carousel: n, motion: n, cinematic: n };
+/** The mix of a package month (org/packages.json `perMonth`, 4wn):
+ * its counts or, when only a count is known, an even share. */
+export function mixOf(count: number, perMonth?: Partial<Mix>): Mix {
+  if (perMonth) return { static: perMonth.static ?? 0,
+    carousel: perMonth.carousel ?? 0, motion: perMonth.motion ?? 0,
+    cinematic: perMonth.cinematic ?? 0 };
+  const q = Math.floor(count / 4);
+  return { static: q, carousel: q, motion: q,
+    cinematic: count - 3 * q };
 }
 
 const weekOf = (form: Form, k: number): number =>
@@ -147,9 +148,9 @@ const FORM_WORDS: Record<Form, string> = { static: "a post (kind post)",
   cinematic: "a reel with a generated `film` (kind reel)" };
 export const formWords = (f: Form): string => FORM_WORDS[f];
 
-/** One week's forms from the mix, interleaved: no form twice running
- * while another is left. */
-function weekForms(mix: Mix): Form[] {
+/** The month's forms from the mix, interleaved: no form twice
+ * running while another is left. */
+function monthForms(mix: Mix): Form[] {
   const left = { ...mix };
   const out: Form[] = [];
   while (FORMS.some((f) => left[f] > 0)) {
@@ -159,18 +160,20 @@ function weekForms(mix: Mix): Form[] {
 }
 
 /** The month before it is written: a day and a form for each piece,
- * the package's mix in every week, from the first day. */
+ * the mix dealt round the four weeks, from the first day. */
 export function slotsOf(firstDay: string, mix: Mix, n: number):
   { day: string; form: Form }[] {
-  const week = weekForms(mix);
-  const even = week.length * WEEKS === n;
-  const per = even ? week.length : Math.ceil(n / WEEKS);
-  return Array.from({ length: n }, (_x, i) => {
-    const w = Math.floor(i / per);
-    const m = Math.min(per, n - w * per);
-    return { day: addDays(firstDay, w * 7 + spread(i % per, m)),
-      form: even ? week[i % per]! : FORMS[i % FORMS.length]! };
-  });
+  const all = monthForms(mix);
+  const forms = all.length === n ? all
+    : Array.from({ length: n }, (_x, i) => FORMS[i % FORMS.length]!);
+  const weeks = weeksOf(forms);
+  const out: { day: string; form: Form }[] = [];
+  for (let w = 0; w < WEEKS; w++) {
+    const idx = forms.map((_f, i) => i).filter((i) => weeks[i] === w);
+    idx.forEach((i, k) => out.push({ day: addDays(firstDay,
+      w * 7 + spread(k, idx.length)), form: forms[i]! }));
+  }
+  return out;
 }
 
 export type Planned = { platform: string; kind: string; form?: Form;

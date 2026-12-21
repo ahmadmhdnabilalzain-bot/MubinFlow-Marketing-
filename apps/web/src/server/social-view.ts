@@ -122,3 +122,11 @@ export async function actOn(seat: Seat, client: string, order: string,
     new Date().toISOString());
   return yes(true);
 }
+
+/** The split of the 16 videos the client chose; refused in words. */
+export async function chooseSplit(seat: Seat, client: string,
+  order: string, motion: number, cinematic: number) {
+  const s = await seatFor(seat, client, ["client-owner"]);
+  if (!s.ok || !FILE.test(order)) return undefined;
+  return (await node()).chooseSplit(client, order, motion, cinematic);
+}

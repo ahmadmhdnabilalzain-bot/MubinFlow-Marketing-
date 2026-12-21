@@ -3,7 +3,8 @@
 // It holds no seat and no host: the seat checks stay in social-view.ts.
 import path from "node:path";
 import {
-  fileRecords, offerFirstDay, recordSocialAct, setFirstDay, socialPieces,
+  fileRecords, offerFirstDay, recordSocialAct, setFirstDay, setSplit,
+  socialPieces,
   type PieceState, type ServiceRecords, type SocialRecord,
 } from "@payroll/marketing-worker-service";
 
@@ -83,4 +84,11 @@ export async function chooseFirstDay(client: string, order: string,
   day: string, now: string) {
   const r = serviceRecords();
   return r ? setFirstDay(r, client, order, day, now) : undefined;
+}
+
+/** Keeps the client's split of the 16 videos, or the words refusing. */
+export async function chooseSplit(client: string, order: string,
+  motion: number, cinematic: number) {
+  const r = serviceRecords();
+  return r ? setSplit(r, client, order, motion, cinematic) : undefined;
 }

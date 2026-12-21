@@ -9,7 +9,7 @@ import { allow } from "../../../server/api-tokens";
 import { fileSocialForm } from "../../../server/data/social-form-write";
 import { requireSeat } from "../../../server/seat";
 import { POSTING } from "../../../lib/platforms";
-import { chooseFirstDay } from "../../../server/social-view";
+import { chooseFirstDay, chooseSplit } from "../../../server/social-view";
 
 const text = (f: FormData, k: string) => String(f.get(k) ?? "").trim();
 const MIN = 60_000;
@@ -52,4 +52,19 @@ export async function sendFirstDay(f: FormData) {
   if (r?.ok) redirect(`${here}&fd=${encodeURIComponent(r.day)}`);
   const why = r && !r.ok ? r.message : "";
   redirect(`${here}&e=first-day&m=${encodeURIComponent(why)}`);
+}
+
+/** Package 2's 16 videos: how many are motion reels (LEDGER 4wn); the
+ * rest are cinematic. A split that does not add up is refused. */
+export async function sendVideoSplit(f: FormData) {
+  const seat = await requireSeat();
+  const order = text(f, "order");
+  const here = `/start/social?order=${encodeURIComponent(order)}`;
+  if (!seat.client) redirect(`${here}&e=other`);
+  const motion = Number(text(f, "motion"));
+  const r = await chooseSplit(seat, seat.client, order, motion,
+    Number(text(f, "cinematic")));
+  if (r?.ok) redirect(`${here}&sp=${r.split.motion}`);
+  redirect(`${here}&e=split&m=${encodeURIComponent(
+    r && !r.ok ? r.message : "")}`);
 }

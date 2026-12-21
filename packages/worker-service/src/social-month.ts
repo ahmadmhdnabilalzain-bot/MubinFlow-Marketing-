@@ -31,7 +31,7 @@ export async function startMaking(c: Ctx, f: SocialFacts) {
   c.rec.making = queueMonth(paidAt, f.count);
   const d = settleFirstDay(f.firstDay, paidAt);
   c.rec.firstDay = d.day;
-  c.rec.mix = mixOf(f.count, f.perWeek);
+  c.rec.mix = mixOf(f.count, f.perMonth);
   await tell(c, "month/making", "stage", socialLine("month-making", {
     count: f.count, by: stamp(c.rec.making.deadline), first: d.day }));
   if (d.moved) await tell(c, "month/first-day", "stage",

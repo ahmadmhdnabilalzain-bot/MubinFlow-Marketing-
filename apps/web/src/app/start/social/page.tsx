@@ -14,7 +14,9 @@ import { requireSeat } from "../../../server/seat";
 import { signupWorld } from "../../../server/signup";
 import { startPayment } from "../../checkout/[client]/actions";
 import { firstDayOffer } from "../../../server/social-view";
-import { sendFirstDay, sendSocialForm } from "./actions";
+import {
+  sendFirstDay, sendSocialForm, sendVideoSplit,
+} from "./actions";
 
 /** The Arabic line of this page (English until its group is gated). */
 const T = (k: string) => appLine("app-start-social", k, "ar");
@@ -116,7 +118,8 @@ export default async function SocialStart({ searchParams }:
     : q["package"]);
   const payable = done && order && seat.client
     ? (await world.flow.payState(seat.client, order)).ok : false;
-  const e = q["e"] ? (q["e"] in W || q["e"] === "first-day" ? q["e"]
+  const own = ["first-day", "split"];
+  const e = q["e"] ? (q["e"] in W || own.includes(q["e"]) ? q["e"]
     : "other") : null;
   const offer = order && seat.client
     ? await firstDayOffer(seat, seat.client, order) : undefined;
@@ -141,6 +144,27 @@ export default async function SocialStart({ searchParams }:
           data-testid="first-day-note">{offer.note
             ? fd(".after") : ""}</p>}
         <Button type="submit" variant="secondary">{fd(".save")}</Button>
+      </form></Card> : null}
+    {order && offer && picked === 2 ? <Card className="mt-6"
+      data-testid="video-split"><form action={sendVideoSplit}
+        className="grid gap-3">
+        <input type="hidden" name="order" value={order} />
+        <h2 className="app-t-h3">{appLine("social", "start.split", lang)}
+        </h2>
+        <p className="app-t-small">{appLine("social", "start.split.hint",
+          lang)}</p>
+        {e === "split" ? <p role="alert" data-testid="split-error"
+          className="app-t-small text-app-bad">{q["m"] ?? ""}</p> : null}
+        <Field id="split-motion" label={appLine("social",
+          "start.split.motion", lang)}><Input type="number" name="motion"
+          min={0} max={16} defaultValue={q["sp"] ?? "8"} /></Field>
+        <Field id="split-cinematic" label={appLine("social",
+          "start.split.cinematic", lang)}><Input type="number"
+          name="cinematic" min={0} max={16}
+          defaultValue={q["sp"] ? String(16 - Number(q["sp"])) : "8"} />
+        </Field>
+        <Button type="submit" variant="secondary">{appLine("social",
+          "start.split.save", lang)}</Button>
       </form></Card> : null}
     {!order ? <p className="mt-6" data-testid="none">{w("none")}</p>
       : done ? <Card className="mt-6" role="status" data-testid="done">

@@ -151,6 +151,23 @@
    ],
    "start.firstday.save": [
     "Save the day"
+   ],
+   "start.split": [
+    "Your 16 videos"
+   ],
+   "start.split.hint": [
+    "Choose how many of your 16 videos a month are ",
+    "motion reels and how many are cinematic reels. They must add up ",
+    "to 16. We use 8 and 8 if you do not choose."
+   ],
+   "start.split.motion": [
+    "Motion reels"
+   ],
+   "start.split.cinematic": [
+    "Cinematic reels"
+   ],
+   "start.split.save": [
+    "Save my split"
    ]
   }
  }

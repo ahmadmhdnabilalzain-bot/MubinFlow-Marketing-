@@ -4,8 +4,9 @@
 import { describe, expect, it } from "vitest";
 import { memoryRecords } from "../src/records";
 import {
-  confirmSocialBrief, markSocialPaid, openSocialOrder,
+  confirmSocialBrief, markSocialPaid, openSocialOrder, recordsPorts,
 } from "../src/social-order-store";
+import { setSplit } from "../src/social-split";
 import {
   CAPACITY, offerFirstDay, setFirstDay,
 } from "../src/social-first-day";
@@ -13,20 +14,20 @@ import { gulfDay } from "../src/social-calendar";
 import { MIX1, MIX2, monthRig } from "./social-month-kit";
 
 describe("the month is shown whole", () => {
-  it("package 2: 24 pieces made, shown at once with one email", async () => {
+  it("package 2: 30 pieces made, shown at once with one email", async () => {
     const r = monthRig({ mix: MIX2, firstDay: "2026-12-26" });
     await r.tick();
     expect(r.calls.make).toBe(1);
     expect(r.calls.firstDay).toBe("2026-12-26");
     const st = (await r.state())!;
-    expect(st.pieces).toHaveLength(24);
+    expect(st.pieces).toHaveLength(30);
     const shown = new Set(st.pieces.map((p) => p.shownAt));
     expect(shown.size).toBe(1);
     expect(st.pieces.every((p) => p.status === "waiting")).toBe(true);
     const mail = (await r.msgs()).filter((x) => x.kind === "preview");
     expect(mail).toHaveLength(1);
     expect(mail[0]!.link).toBe("/client/month/o1");
-    expect(st.stories).toHaveLength(24);
+    expect(st.stories).toHaveLength(30);
     for (const p of st.pieces) {
       expect(p.hashtags!.length).toBeGreaterThan(0);
       expect(p.publishAt).toBeTruthy();
@@ -219,4 +220,47 @@ describe("the first day, from intake to payment", () => {
       expect(st.firstDay).toBe("2026-12-24");
       expect(await r.keys()).toContain("month/first-day");
     });
+});
+
+describe("the video split of package 2 (4wn)", () => {
+  it("refuses a split that does not add up to 16, in words", async () => {
+    const rec = memoryRecords();
+    const no = await setSplit(rec, "c", "o", 5, 5);
+    expect(no.ok).toBe(false);
+    if (!no.ok) expect(no.message).toMatch(/add up to 16; you chose 10/);
+    expect((await setSplit(rec, "c", "o", -1, 17)).ok).toBe(false);
+    expect((await setSplit(rec, "c", "o", 1.5, 14.5)).ok).toBe(false);
+  });
+  it("any split that adds up is kept, and the order reads it", async () => {
+    const rec = memoryRecords();
+    await openSocialOrder(rec, { client: "c", order: "o", business: "K",
+      count: 30, regulated: false, perMonth: MIX2 });
+    await confirmSocialBrief(rec, "c", "o", { business: "K",
+      sector: "bakery", goals: "x", tone: "w", days: [] });
+    expect((await setSplit(rec, "c", "o", 3, 13)).ok).toBe(true);
+    const ports = recordsPorts(rec, {} as never);
+    const f = await ports.facts("c", "o");
+    expect(f.perMonth).toMatchObject({ static: 6, carousel: 8, motion: 3,
+      cinematic: 13 });
+  });
+  it("without a choice the default 8 and 8 stands", async () => {
+    const rec = memoryRecords();
+    await openSocialOrder(rec, { client: "c", order: "o", business: "K",
+      count: 30, regulated: false, perMonth: MIX2 });
+    const f = await recordsPorts(rec, {} as never).facts("c", "o");
+    expect(f.perMonth).toMatchObject({ motion: 8, cinematic: 8 });
+  });
+  it("the capacity offer follows the split", async () => {
+    const rec = memoryRecords();
+    await openSocialOrder(rec, { client: "c", order: "o", business: "K",
+      count: 30, regulated: false, perMonth: MIX2 });
+    const now = "2026-12-21T08:00:00.000Z";
+    const load = { ahead: 0, perHour: 4 };
+    await setSplit(rec, "c", "o", 16, 0);
+    expect((await offerFirstDay(rec, "c", "o", now, load)).moved)
+      .toBe(false);
+    await setSplit(rec, "c", "o", 0, 16);
+    expect((await offerFirstDay(rec, "c", "o", now, load)).moved)
+      .toBe(true);
+  });
 });
