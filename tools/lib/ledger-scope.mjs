@@ -43,10 +43,23 @@ export function cardOf(row, scope) {
   return row.ruleLine ? sentence(row.ruleLine) : null;
 }
 
-/** The further cards of a row: the sub-rules of a long entry that one
- * card cannot hold (`more`: id -> [card, ...]); [] when it has none. */
-export const moreOf = (id, scope) => (scope?.more?.[id] ?? [])
-  .map((c) => join(c).trim());
+/** The further cards of a row, normalised: {text, services}. A further
+ * card is a plain card, or {services: [...], text: card}: it then goes
+ * to those services only (a subset of the id's scope); `services` is
+ * null for a card of the id's whole scope. */
+export const moreEntries = (id, scope) => (scope?.more?.[id] ?? [])
+  .map((c) => (c && !Array.isArray(c) && typeof c === "object")
+    ? { text: join(c.text).trim(), services: c.services ?? [] }
+    : { text: join(c).trim(), services: null });
+
+/** The further cards of a row (`more`: id -> [card, ...]): the
+ * sub-rules of a long entry that one card cannot hold; [] when it has
+ * none. With `service` (an id or a list), only the cards that door
+ * carries: those of the whole scope and those scoped to it. */
+export const moreOf = (id, scope, service) => moreEntries(id, scope)
+  .filter((m) => service === undefined || !m.services
+    || [].concat(service).some((s) => m.services.includes(s)))
+  .map((m) => m.text);
 
 /** Whether a scope reaches a service. */
 export const reaches = (sc, service) => sc === "all"
@@ -92,7 +105,14 @@ function cardFaults(r, sc, scope, at) {
   const card = cardOf(r, scope);
   if (!card) return [`${at}: no card and no short Rule: line`];
   const out = [];
-  for (const c of [card, ...moreOf(r.id, scope)]) {
+  const sub = moreEntries(r.id, scope);
+  for (const m of sub) {
+    const bad = (m.services ?? []).filter((x) => sc !== "all"
+      && !sc.includes(x));
+    if (m.services && (!m.services.length || bad.length)) out.push(
+      `${at}: a further card names services outside the id's scope`);
+  }
+  for (const c of [card, ...sub.map((m) => m.text)]) {
     if (!c) out.push(`${at}: an empty further card`);
     else if (c.length > CARD_MAX) out.push(`${at}: card is ${c.length} `
       + `characters, over ${CARD_MAX}`);
@@ -119,7 +139,7 @@ export function cardsFor(root, service) {
   });
   const ord = (a) => rows.filter((r) => first.has(r.id) === a);
   return [...ord(true), ...ord(false)].flatMap((r) => [cardOf(r, scope),
-    ...moreOf(r.id, scope)].map((text) => ({ id: r.id, text })));
+    ...moreOf(r.id, scope, named)].map((text) => ({ id: r.id, text })));
 }
 
 /** The text of one service's digest, or null when the doors are not

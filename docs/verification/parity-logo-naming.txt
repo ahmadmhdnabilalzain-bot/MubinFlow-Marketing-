@@ -1,0 +1,62 @@
+parity-logo-naming: one order run on fakes (free proof)
+Fakes: the memory records, the stand-in makers (no picture, no model),
+and a fake naming agent. The step loop and the order's events are the
+real code. Brief lines: a naming line and an old mark.
+
+Events: intake, brief-confirmed, naming-asked, paid, naming-made, routes, picked, kit, kit-gates, approved, accepted, delivered
+
+Zip strategy files: strategy/positioning-and-names.txt, strategy/rebrand-map.txt
+
+============================================================
+FILE strategy/positioning-and-names.txt
+============================================================
+Positioning and name shortlist: Demo Bakery
+----------------------------------------
+POSITIONING
+A neighbourhood bakery for Sharjah families who want bread baked the same morning, in a warm and plain voice.
+
+مخبز حي لعائلات الشارقة يريدون خبزاً طازجاً من الصباح نفسه بصوت دافئ وبسيط.
+----------------------------------------
+SHORTLIST (10 names)
+1. Saffron Hearth  |  هيرث الزعفران
+   Short, warm and easy to say aloud (1).
+   قصير ودافئ وسهل النطق (1).
+2. Dune Oven  |  فرن الكثبان
+   Short, warm and easy to say aloud (2).
+   قصير ودافئ وسهل النطق (2).
+3. Mirhab  |  مرحب
+   Short, warm and easy to say aloud (3).
+   قصير ودافئ وسهل النطق (3).
+4. Gulf Grain  |  حبوب الخليج
+   Short, warm and easy to say aloud (4).
+   قصير ودافئ وسهل النطق (4).
+5. Palm and Flour  |  النخلة والدقيق
+   Short, warm and easy to say aloud (5).
+   قصير ودافئ وسهل النطق (5).
+6. Souk Crumb  |  فتات السوق
+   Short, warm and easy to say aloud (6).
+   قصير ودافئ وسهل النطق (6).
+7. Noor Bakehouse  |  مخبز نور
+   Short, warm and easy to say aloud (7).
+   قصير ودافئ وسهل النطق (7).
+8. Tamr Table  |  مائدة تمر
+   Short, warm and easy to say aloud (8).
+   قصير ودافئ وسهل النطق (8).
+9. Oasis Loaf  |  رغيف الواحة
+   Short, warm and easy to say aloud (9).
+   قصير ودافئ وسهل النطق (9).
+10. Khobz Square  |  ميدان الخبز
+   Short, warm and easy to say aloud (10).
+   قصير ودافئ وسهل النطق (10).
+----------------------------------------
+Words only: no domain has been checked or held for any name.
+
+============================================================
+FILE strategy/rebrand-map.txt
+============================================================
+Old mark to new: Demo Bakery
+----------------------------------------
+Old mark: Fresh Corner
+The old wordmark's wheat ear becomes the palm leaf; the red stays as the accent; the name Fresh Corner gives way to the chosen name.
+
+سنبلة القمح في الشعار القديم تصبح سعفة نخيل، ويبقى الأحمر لوناً ثانوياً، ويحل الاسم المختار محل الاسم القديم.

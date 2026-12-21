@@ -13,7 +13,7 @@ description: >-
 Generated from the `WEB_BLOCKS` of each package by `npm run gen`. Do
 not edit by hand. The same list, as data, is `org/web-blocks.json`.
 
-82 blocks in 16 families.
+85 blocks in 16 families.
 
 ## How a block is placed
 
@@ -44,17 +44,19 @@ motion each block shows what its entry says.
   `screen-device`
 - [navigation](navigation.md): `nav-fx`
 - [pictures](pictures.md): `cloth-layer`, `cursor-image`, `depth-relight`,
-  `gallery-fx`, `mockup-screen-clip`, `scene-sequence`,
-  `shader-author-loop`, `stylise-picture`, `video-fx-clip`
+  `gallery-fx`, `image-look`, `mark-3d`, `mockup-screen-clip`,
+  `mockup-still`, `scene-sequence`, `shader-author-loop`, `stylise-picture`,
+  `video-fx-clip`
 - [scene](scene.md): `atmos-hero`, `clip-scrub`, `env-scene`,
   `explode-product`, `fluid-ink`, `globe`, `ktx2-model`, `msdf-text`,
   `portal-scene`, `post-grade`, `sdf-solid`, `shatter-shards`,
   `strands-hair`
 - [scroll](scroll.md): `feature-story`, `keys-scroll`, `path-scrub`
-- [shaders](shaders.md): `scene-variables`, `shader-aurora` (not on client
-  pages), `shader-extra`, `shader-fabric`, `shader-light`, `shader-lines`,
-  `shader-particles`, `shader-pattern`, `shader-ripples`, `shader-sky`,
-  `shader-solid`, `shader-vortex`, `shader-water`, `shader-waves`
+- [shaders](shaders.md): `scene-variables` (not on client pages),
+  `shader-aurora` (not on client pages), `shader-extra`, `shader-fabric`,
+  `shader-light`, `shader-lines`, `shader-particles`, `shader-pattern`,
+  `shader-ripples`, `shader-sky`, `shader-solid`, `shader-vortex`,
+  `shader-water`, `shader-waves`
 - [style](style.md): `style-system`
 - [text](text.md): `text-cycle`, `text-gl`, `text-glyph`, `text-marks`,
   `text-swap`

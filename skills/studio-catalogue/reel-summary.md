@@ -204,3 +204,17 @@ component takes are refused.
 - dialogue: { line, scene }: plan one spoken take for the line (its length
   is fitted before any spend); a call is planned only when the client's locked
   speaker and voice are on the order.
+- reframe: { subject, ratios }: the film cropped to 9:16, 4:5 and 1:1
+  (ratios: some of them) with the subject followed and kept in frame; subject
+  is "auto" or its box { x, y, w, h } on the first frame as shares 0 to 1.
+  Refused in words when the subject cannot stay inside a crop.
+- beats: { bed, cuts, within, every }: the beats of a music bed (pulse-120
+  or pulse-96) found, and the cut times asked (seconds) moved to the nearest
+  beat within `within` seconds; a cut offer every `every` beats (4, a bar).
+- handoff: true: the edit also written as OpenTimelineIO (.otio) for a human
+  editor: the master, and each crop, with beat markers.
+- captions: { lang, audio, ratio?, model?, burn? }: timed captions for a
+  voice-over file kept beside the film (`audio`, a file name): heard locally,
+  grouped to reading speed, written as SRT and ASS (Arabic right to left), the
+  sound set to -14 LUFS, and burned in inside the frame's safe zone. lang is
+  en or ar; ratio 9:16 (the film's own), 4:5 or 1:1 with burn false.

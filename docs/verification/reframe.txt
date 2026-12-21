@@ -1,0 +1,37 @@
+Reframe, beats and hand-off: proof run (free, local, no order)
+ran 2026-12-21 by node tools/reframe-proof.mjs
+Nothing here judges how the crops look: it records measures and files. A person looks at the grabs.
+
+1. Test clip: master.mp4, 1280 x 720, 30 fps, 6 s, made by ffmpeg (a textured 160 x 214 subject drifting right and bobbing).
+
+2. Reframe: OpenCV TrackerMIL (Apache-2.0), subject box given on frame 0.
+   tracked centre against the known path over 180 frames: mean 44.6 px, worst 92.1 px, lost frames 0
+   9:16: crop 404 x 720, biggest step 5 px a frame, least room round the subject 69.3 px, known subject box inside the crop at every kept half second: yes
+      film edit-9x16.mp4; frame grabs (start, middle, end) edit-9x16-grab.png
+   4:5: crop 576 x 720, biggest step 5 px a frame, least room round the subject 69.3 px, known subject box inside the crop at every kept half second: yes
+      film edit-4x5.mp4; frame grabs (start, middle, end) edit-4x5-grab.png
+   1:1: crop 720 x 720, biggest step 5 px a frame, least room round the subject 69.3 px, known subject box inside the crop at every kept half second: yes
+      film edit-1x1.mp4; frame grabs (start, middle, end) edit-1x1-grab.png
+   refused, subject too big for every crop: reframe refused: the subject leaves every safe crop (9:16, 4:5, 1:1): the subject (up to 1024 by 360 pixels) does not stay inside a 9:16 crop of 404 by 720 pixels with a 6% margin; leave 9:16 out or shoot the subject smaller in the frame / the subject (up to 1024 by 360 pixels) does not stay inside a 4:5 crop of 576 by 720 pixels with a 6% margin; leave 4:5 out or shoot the subject smaller in the frame / the subject (up to 1024 by 360 pixels) does not stay inside a 1:1 crop of 720 by 720 pixels with a 6% margin; leave 1:1 out or shoot the subject smaller in the frame
+
+3. Beats: bed pulse-120 (tools/assets/beds/pulse-120.mp3, synthesised, CC0).
+   found 120 beats a minute, first beat 0s, confidence 22.272
+   beat list (12 in the film): 0 0.5 1 1.5 2 2.5 3 3.5 4 4.5 5 5.5
+   cut offers, every 4 beats: 2 4
+   cut asked 1.04s -> 1s (moved -0.04s)
+   cut asked 3.93s -> 4s (moved 0.07s)
+   cut asked 2.3s kept, the nearest beat, 2.5s, is 0.2s away (more than 0.12s)
+   refused, music with no beat: the music bed has no clear beat (confidence 3.0, a clear beat scores at least 5); cuts are not snapped to a guess
+
+4. Hand-off: edit-master.otio, edit-9x16.otio, edit-4x5.otio, edit-1x1.otio (OpenTimelineIO JSON).
+   cuts at 1, 4 s; 14 markers (beats and cut offers); the bed as an audio track.
+   OpenTimelineIO 0.18.1 reads edit-master.otio - video clips 3 audio tracks 1 markers 14 duration 6.00 s
+   OpenTimelineIO 0.18.1 reads edit-9x16.otio - video clips 3 audio tracks 1 markers 14 duration 6.00 s
+   OpenTimelineIO 0.18.1 reads edit-4x5.otio - video clips 3 audio tracks 1 markers 14 duration 6.00 s
+   OpenTimelineIO 0.18.1 reads edit-1x1.otio - video clips 3 audio tracks 1 markers 14 duration 6.00 s
+
+5. The order refuses bad options before any render:
+   reframe.ratios is some of 9:16, 4:5, 1:1, each once
+   beats.bed is one of pulse-120, pulse-96
+
+Files: this text, the folder docs/verification/reframe/ (master clip, the three crops, their frame grabs, the beat list and the .otio files).

@@ -27,6 +27,11 @@ export type Bitmap =
 export type SourceSpec =
   | { kind: "image"; image: Bitmap }
   | { kind: "video"; video: HTMLVideoElement }
+  /** A canvas another renderer draws (a three.js or SDF scene). `paint`
+   * draws its next frame at the given second, just before the stack
+   * reads it; the canvas must keep its pixels (preserveDrawingBuffer). */
+  | { kind: "canvas"; canvas: HTMLCanvasElement;
+    paint?: (timeS: number) => void }
   | { kind: "solid"; colour: string }
   | { kind: "text"; text: string; size?: number; weight?: number;
     family?: string; colour?: string; dir?: "ltr" | "rtl" };

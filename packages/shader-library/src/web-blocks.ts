@@ -19,6 +19,7 @@ const obj = (properties: Record<string, JsonSchema>): JsonSchema =>
 const HEX = "^#[0-9a-fA-F]{6}$";
 import { MARKETING_SHADERS } from "./shaders";
 import { MARKETING_SHADER_LOOKS } from "./named-looks";
+import { POINTER_MODES } from "./pointer";
 
 const PKG = "@payroll/marketing-shader-library";
 const FAMILIES = [...new Set(MARKETING_SHADERS.map((s) => s.family))];
@@ -38,6 +39,11 @@ const family = (f: string): WebBlockDescriptor => {
       scale: num(1, 0.25, 4, "Pattern scale"),
       intensity: num(1, 0, 2, "Brightness of the effect"),
       maxDpr: num(1.5, 1, 3, "Ceiling on device pixels per CSS pixel"),
+      pointer: pick("off", POINTER_MODES, "Lean toward the visitor's "
+        + "pointer: follow it while it is over the block, or hold its "
+        + "last place; a touch tap leans for a moment. Fits a hero "
+        + "or a card with a shader behind its words; the still frame "
+        + "never moves"),
       colour1: str("#3a2f6b", "Second palette colour", { pattern: HEX }),
       colour2: str("#d9822b", "Third palette colour", { pattern: HEX }),
       ...(looks.length ? { look: pick("", ["", ...looks], "A named look "
@@ -45,7 +51,8 @@ const family = (f: string): WebBlockDescriptor => {
       } : {}),
     }),
     budget: { gzipBytes: 31000, frameMs: 8 },
-    reducedMotion: "One still frame (the shader's own still time).",
+    reducedMotion: "One still frame (the shader's own still time); " +
+      "the pointer is not read.",
     rtl: { supported: true, how: "No text; the picture is direction free." },
     fallback: "A CSS gradient or SVG still of the same palette in the box.",
     needs: ["none"],
@@ -57,9 +64,34 @@ export const WEB_BLOCKS: WebBlockDescriptor[] = [
   { id: "scene-variables", package: PKG, family: "shaders", kind: "mount",
     mount: "createSceneVariables",
     what: "Named number, colour and switch variables with variants " +
-      "that drive any shader from a page control, a clock or audio.",
+      "that drive a shader block from a page control, a clock or " +
+      "the microphone.",
     props: obj({
       variant: str("", "Name of the variant to start on"),
+      variants: { type: "array", maxItems: 8, default: [],
+        description: "Named sets of values; a button with "
+          + "data-mf-variant=\"name\" in the mount switches to one",
+        items: obj({ name: str("night", "Variant name"),
+          set: { type: "array", minItems: 1, maxItems: 16,
+            default: [{ variable: "glow", value: "1" }],
+            description: "Variables it sets: a number, #rrggbb or "
+              + "true or false, as text",
+            items: obj({ variable: str("glow", "Variable it sets"),
+              value: str("1", "The value, as text") }) } }) },
+      drives: str("", "The id of a shader block on the page whose "
+        + "settings the variables move, such as shader-aurora"),
+      map: { type: "array", maxItems: 8, default: [],
+        description: "Which variable moves which shader setting",
+        items: obj({ variable: str("glow", "Variable name"),
+          setting: pick("intensity", ["speed", "scale", "intensity",
+            "colour0", "colour1", "colour2", "colour3", "colour4"],
+            "Shader setting it moves") }) },
+      source: pick("none", ["none", "clock", "audio"], "What moves "
+        + "sourceVariable by itself: a clock, or the visitor's "
+        + "microphone through a button the visitor presses"),
+      sourceVariable: str("", "The number variable the source moves"),
+      period: num(8, 1, 120, "Clock: seconds for one sweep up and "
+        + "back"),
       variables: { type: "array", minItems: 1, maxItems: 16,
         description: "The variable list",
         default: [{ name: "glow", kind: "number", min: 0, max: 1.5,
@@ -70,10 +102,13 @@ export const WEB_BLOCKS: WebBlockDescriptor[] = [
           min: num(0, -1000, 1000, "Lowest value of a number"),
           max: num(1, -1000, 1000, "Highest value of a number"),
           default: num(0, -1000, 1000, "Starting value"),
+          colour: str("#ffffff", "Starting value of a colour",
+            { pattern: HEX }),
         }) },
     }),
     budget: { gzipBytes: 1000 },
-    reducedMotion: "Values apply once; a clock binding stays at zero.",
+    reducedMotion: "Values apply once; a clock binding stays at zero " +
+      "and the microphone toggle stays off.",
     rtl: { supported: true, how: "No text; variables are values only." },
     fallback: "The shader's CSS still; variables change nothing without " +
       "script.",

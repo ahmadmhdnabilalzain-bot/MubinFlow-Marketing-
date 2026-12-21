@@ -138,20 +138,21 @@ Props (JSON):
 
 ## paper-fx
 
-A card that flips between two faces, or a card with a perforated stub
-that tears off.
+A card that flips between two faces, a card with a perforated stub
+that tears off, or a sticker whose corner peels.
 
 **Package:** `@payroll/marketing-site-runtime`, `mountFlip` (mount)
 **Needs:** none
 **Budget:** 3500 bytes gzip
 **Reduced motion:** The faces swap at once; the stub is removed at
-once.
+once; the sticker lies flat.
 **Right to left:** yes; The flip and the tear start from the end.
 **No-script fallback:** Both faces one under the other, in plain text.
 
 Props (JSON):
 
-- `mode` (string, default `flip`): Flip or tear. values: flip, tear
+- `mode` (string, default `flip`): Flip, tear or a peeling corner. values:
+  flip, tear, corner
 - `ms` (integer, default `600`): Flip time in ms. values: 200 to 1500
 - `perspective` (integer, default `1200`): Flip depth in px. values: 400
   to 2400
@@ -159,11 +160,12 @@ Props (JSON):
   values: 0.1 to 0.5
 - `seed` (integer, default `7`): Tear: shape of the torn edge. values: 1
   to 99
+- `flap` (string, default `#e4e7eb`): Peel: colour of the sticker's back
 
 ## scene-events
 
-Binds appear, scroll, hover, mouse move, stages and breakpoints to a
-scene's parameters.
+Binds appear, scroll, hover, mouse move, stages, breakpoints and a
+pointer-scrubbed sequence to a scene's parameters.
 
 **Package:** `@payroll/marketing-scene-events`, `mountEvents` (mount)
 **Needs:** none

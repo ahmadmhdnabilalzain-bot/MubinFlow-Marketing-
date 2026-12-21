@@ -114,9 +114,12 @@ export const HINTS = {
     + 'page of this order that a confirmed press opens',
   'nav-fx': 'the mount is the <nav>; its <a> links are the items',
   'paper-fx': 'flip: two children, data-face=front and data-face=back; '
-    + 'tear: the mount is the card with a stub on its start edge',
+    + 'tear: the mount is the card with a stub on its start edge; '
+    + 'corner: the mount is the sticker whose corner peels; '
+    + 'props.flap is a grey or brand colour for its back, never beige',
   'site-utils': 'progress, squircle: the mount\'s text is the label; '
-    + 'hide: the mount is the <header>; share: its text is the label',
+    + 'hide: the mount is the <header>; share: its text is the label; '
+    + 'keys: its text names the shortcuts (J down, K up, / search)',
   'text-cycle': 'the mount\'s own words settle from scrambled letters',
   'text-gl': 'the mount\'s own words are drawn through a shader; keep '
     + 'them short',

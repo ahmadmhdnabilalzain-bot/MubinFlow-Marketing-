@@ -1,0 +1,66 @@
+parity-logo-naming-wire: one fake-door logo order with naming (free proof)
+Run: 2026-12-21, LOGO_NAMING_WIRE_PROOF_OUT=... npx vitest run
+  tests/logo-naming-wire.test.ts (packages/host-prod), 4 tests pass.
+Real: the intake chat record (floor key "naming"), the logo machine's
+  payment path, the jobs table step loop, the work and event records
+  (PGlite, in process). Fake: the model door (a recorded Ask that
+  returns one canned JSON answer); no model call, no Anthropic API
+  (LEDGER 4us), no real order (4wg), USD 0. The order waits at "routes"
+  for the client's pick, as a real order does. Nothing here is called
+  good (4tr); the pages are the fake door's canned words.
+The seat asked: the roster's copywriter, through the same door and
+  knowledge pool (service logo-identity) as the other logo seats.
+Not the stand-in: the page below has no stand-in mark; the control test
+  in the same file shows the stand-in where no agent is wired.
+
+============================================================
+seat: copywriter
+task:
+Business: Demo Bakery
+Sector: food-drink
+Feelings: warm, friendly
+Uses of the logo: Shop sign, boxes
+What the name is for and must say: a family bakery in Sharjah
+events: intake, brief-confirmed, naming-asked, paid, naming-made, routes
+zip strategy files: strategy/positioning-and-names.txt
+
+Positioning and name shortlist: Demo Bakery
+----------------------------------------
+POSITIONING
+A neighbourhood bakery for Sharjah families.
+
+مخبز حي لعائلات الشارقة.
+----------------------------------------
+SHORTLIST (10 names)
+1. Saffron Hearth  |  هيرث الزعفران
+   Warm and easy to say (1).
+   دافئ وسهل النطق (1).
+2. Dune Oven  |  فرن الكثبان
+   Warm and easy to say (2).
+   دافئ وسهل النطق (2).
+3. Mirhab  |  مرحب
+   Warm and easy to say (3).
+   دافئ وسهل النطق (3).
+4. Gulf Grain  |  حبوب الخليج
+   Warm and easy to say (4).
+   دافئ وسهل النطق (4).
+5. Palm and Flour  |  النخلة والدقيق
+   Warm and easy to say (5).
+   دافئ وسهل النطق (5).
+6. Souk Crumb  |  فتات السوق
+   Warm and easy to say (6).
+   دافئ وسهل النطق (6).
+7. Noor Bakehouse  |  مخبز نور
+   Warm and easy to say (7).
+   دافئ وسهل النطق (7).
+8. Tamr Table  |  مائدة تمر
+   Warm and easy to say (8).
+   دافئ وسهل النطق (8).
+9. Oasis Loaf  |  رغيف الواحة
+   Warm and easy to say (9).
+   دافئ وسهل النطق (9).
+10. Khobz Square  |  ميدان الخبز
+   Warm and easy to say (10).
+   دافئ وسهل النطق (10).
+----------------------------------------
+Words only: no domain has been checked or held for any name.

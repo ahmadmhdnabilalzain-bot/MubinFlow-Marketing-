@@ -7,7 +7,7 @@ import type { Size } from "./sizing";
 import type { SourceSpec } from "./types";
 
 export type Prepared = { tex: WebGLTexture | null; size: Size;
-  colour: Rgba | null; refresh: () => void;
+  colour: Rgba | null; refresh: (timeS?: number) => void;
   /** Gives back the texture (a solid has none). */
   free: () => void };
 
@@ -67,6 +67,18 @@ export function prepareSource(gl: WebGL2RenderingContext, s: SourceSpec,
       p.size = { w: v.videoWidth, h: v.videoHeight };
       upload(gl, tex, v);
     } };
+    return p;
+  }
+  if (s.kind === "canvas") {
+    const c = s.canvas;
+    const p: Prepared = { tex, colour: null, free, size: sizeOf(c),
+      refresh: (t = 0) => {
+        s.paint?.(t);
+        if (!c.width || !c.height) return;
+        p.size = sizeOf(c);
+        upload(gl, tex, c);
+      } };
+    p.refresh(0);
     return p;
   }
   const img = s.kind === "text" ? textCanvas(s) : s.image;

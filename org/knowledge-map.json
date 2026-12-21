@@ -2686,6 +2686,22 @@
    "why": "a fact entry, not a rule: for the lead (4ut)"
   },
   {
+   "file": "docs/ledger/rules-in-force.md",
+   "item": "- 4wj:",
+   "services": [
+    "lead"
+   ],
+   "why": "the lead's conduct or the repository (4ut)"
+  },
+  {
+   "file": "docs/ledger/rules-in-force.md",
+   "item": "- 4wl:",
+   "services": [
+    "lead"
+   ],
+   "why": "the lead's conduct or the repository (4ut)"
+  },
+  {
    "file": "docs/standards/product-policy-2.md",
    "item": "#### `pause-own-social-schedule-and-replies`",
    "services": [
@@ -10844,13 +10860,6 @@
    "byName": true
   },
   {
-   "match": "skills/video-editing/SKILL.md",
-   "services": [
-    "ugc-photo-video"
-   ],
-   "byName": true
-  },
-  {
    "match": "skills/video-editing/arabic-titles.md",
    "services": [
     "ugc-photo-video"
@@ -12102,6 +12111,258 @@
     "website"
    ],
    "byName": true
+  },
+  {
+   "match": "docs/references/ad-captions/captions-craft.md",
+   "services": [
+    "logo-and-identity",
+    "website",
+    "social-content",
+    "social-campaigns"
+   ],
+   "segment": "studies",
+   "in": {
+    "social-content": {
+     "segment": "craft"
+    },
+    "social-campaigns": {
+     "segment": "craft"
+    }
+   }
+  },
+  {
+   "match": "skills/external/cro/PROVENANCE.md",
+   "services": [
+    "website"
+   ],
+   "byName": true
+  },
+  {
+   "match": "skills/external/cro/SKILL.md",
+   "services": [
+    "website"
+   ],
+   "byName": true
+  },
+  {
+   "match": "skills/video-editing/reframe-and-beat-cuts.md",
+   "services": [
+    "ugc-photo-video",
+    "social-content",
+    "social-campaigns"
+   ],
+   "byName": true,
+   "in": {
+    "social-content": {
+     "segment": "studies",
+     "inline": false
+    },
+    "social-campaigns": {
+     "segment": "studies",
+     "inline": false
+    }
+   }
+  },
+  {
+   "match": "skills/video-editing/SKILL.md",
+   "services": [
+    "ugc-photo-video",
+    "social-content",
+    "social-campaigns"
+   ],
+   "byName": true,
+   "in": {
+    "social-content": {
+     "segment": "studies",
+     "inline": false
+    },
+    "social-campaigns": {
+     "segment": "studies",
+     "inline": false
+    }
+   }
+  },
+  {
+   "match": "docs/references/social-content/genfilm-retakes.md",
+   "services": [
+    "logo-and-identity",
+    "website",
+    "social-content"
+   ],
+   "segment": "studies",
+   "in": {
+    "social-content": {
+     "segment": "craft"
+    }
+   }
+  },
+  {
+   "match": "docs/references/social-content/genfilm-finish.md",
+   "services": [
+    "logo-and-identity",
+    "website",
+    "social-content"
+   ],
+   "segment": "studies",
+   "in": {
+    "social-content": {
+     "segment": "craft"
+    }
+   }
+  },
+  {
+   "match": "skills/external/_blender-bridge",
+   "services": [
+    "website",
+    "social-content",
+    "social-campaigns",
+    "logo-and-identity"
+   ]
+  },
+  {
+   "match": "skills/external/blender-core",
+   "services": [
+    "website",
+    "social-content",
+    "social-campaigns",
+    "logo-and-identity"
+   ]
+  },
+  {
+   "match": "skills/external/blender-animation",
+   "services": [
+    "website",
+    "social-content",
+    "social-campaigns",
+    "logo-and-identity"
+   ]
+  },
+  {
+   "match": "skills/external/blender-camera-framing",
+   "services": [
+    "website",
+    "social-content",
+    "social-campaigns",
+    "logo-and-identity"
+   ]
+  },
+  {
+   "match": "skills/external/blender-lighting-lookdev",
+   "services": [
+    "website",
+    "social-content",
+    "social-campaigns",
+    "logo-and-identity"
+   ]
+  },
+  {
+   "match": "skills/external/blender-rendering",
+   "services": [
+    "website",
+    "social-content",
+    "social-campaigns",
+    "logo-and-identity"
+   ]
+  },
+  {
+   "match": "skills/external/blender-compositing",
+   "services": [
+    "website",
+    "social-content",
+    "social-campaigns",
+    "logo-and-identity"
+   ]
+  },
+  {
+   "match": "skills/external/blender-export",
+   "services": [
+    "website",
+    "social-content",
+    "social-campaigns"
+   ]
+  },
+  {
+   "match": "skills/external/blender-asset-qa",
+   "services": [
+    "website",
+    "social-content",
+    "social-campaigns",
+    "logo-and-identity"
+   ]
+  },
+  {
+   "match": "skills/external/blender-geometry-nodes",
+   "services": [
+    "website",
+    "social-content",
+    "social-campaigns",
+    "logo-and-identity"
+   ]
+  },
+  {
+   "match": "skills/external/blender-simulation",
+   "services": [
+    "website",
+    "social-content",
+    "social-campaigns"
+   ]
+  },
+  {
+   "match": "skills/external/blender-video-editing",
+   "services": [
+    "website",
+    "social-content",
+    "social-campaigns"
+   ]
+  },
+  {
+   "match": [
+    "skills/external/blender-video-editing/PROVENANCE.m",
+    "d"
+   ],
+   "services": [
+    "website",
+    "social-content",
+    "social-campaigns"
+   ],
+   "byName": true,
+   "in": {
+    "website": {
+     "segment": "studies",
+     "inline": false
+    },
+    "social-content": {
+     "segment": "studies",
+     "inline": false
+    },
+    "social-campaigns": {
+     "segment": "studies",
+     "inline": false
+    }
+   }
+  },
+  {
+   "match": "skills/external/blender-video-editing/SKILL.md",
+   "services": [
+    "website",
+    "social-content",
+    "social-campaigns"
+   ],
+   "byName": true,
+   "in": {
+    "website": {
+     "segment": "studies",
+     "inline": false
+    },
+    "social-content": {
+     "segment": "studies",
+     "inline": false
+    },
+    "social-campaigns": {
+     "segment": "studies",
+     "inline": false
+    }
+   }
   }
  ]
 }

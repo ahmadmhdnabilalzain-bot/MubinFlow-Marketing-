@@ -348,6 +348,68 @@
       "ضع رقم هاتف أو رابط WhatsApp أو بريدًا أو ",
       "نموذجًا في الصفحة الرئيسية."
     ],
+    "title.cro-cta-missing": "لم يُعثر على دعوة إلى اتخاذ إجراء",
+    "fix.cro-cta-missing": [
+      "أضف إجراءً واضحًا واحدًا (احجز، اتصل، اطلب، ",
+      "WhatsApp) قرب أعلى الصفحة."
+    ],
+    "title.cro-cta-below-fold": [
+      "أول دعوة إلى اتخاذ إجراء تأتي متأخرة في الصفحة"
+    ],
+    "fix.cro-cta-below-fold": [
+      "انقل إجراءً واضحًا واحدًا إلى الشاشة الأولى (تقدير ",
+      "بترتيب العناصر لا قياس للتخطيط)."
+    ],
+    "title.cro-form-long": "نماذج تطلب حقولًا كثيرة",
+    "fix.cro-form-long": [
+      "اطلب ما يلزم للرد فقط (الاسم ووسيلة تواصل واحدة)، ",
+      "واجمع الباقي بعد الرد الأول."
+    ],
+    "title.cro-no-trust-marks": "لا علامات ثقة في الصفحة الرئيسية",
+    "fix.cro-no-trust-marks": [
+      "اعرض دليلًا يملكه العميل فعلًا: تقييمات أو رقم رخصة ",
+      "أو ضمانًا أو سنوات الخبرة أو عدد العملاء."
+    ],
+    "title.engine-raw-html-thin": "صفحات شبه فارغة من دون سكربت",
+    "fix.engine-raw-html-thin": [
+      "ضع النص الرئيسي في شيفرة HTML نفسها؛ فقد لا تشغّل ",
+      "محركات بحث أخرى السكربت."
+    ],
+    "title.engine-bing-tag-missing": [
+      "لا وسم أدوات مشرفي Bing في الصفحة الرئيسية"
+    ],
+    "fix.engine-bing-tag-missing": [
+      "إن لم يكن الموقع موثَّقًا في Bing فأضف وسم ",
+      "msvalidate.01 (والتوثيق بملف أو DNS يكفي أيضًا، ",
+      "وهذا التدقيق لا يراه)."
+    ],
+    "title.engine-video-no-markup": "صفحات فيها فيديو بلا ترميز VideoObject",
+    "fix.engine-video-no-markup": [
+      "أضف VideoObject بصيغة JSON-LD (الاسم والوصف والصورة ",
+      "المصغّرة وتاريخ الرفع) ليقرأ بحث الفيديو الصفحة."
+    ],
+    "title.store-no-product-schema": "صفحات منتجات بلا ترميز Product",
+    "fix.store-no-product-schema": [
+      "أضف Product بصيغة JSON-LD مع عرض (السعر والدرهم ",
+      "والتوفر) يطابق الصفحة."
+    ],
+    "title.store-offer-incomplete": [
+      "ترميز منتج ينقصه العرض أو السعر أو العملة أو التوفر"
+    ],
+    "fix.store-offer-incomplete": [
+      "أعطِ كل منتج عرضًا فيه price وpriceCurrency ",
+      "وavailability."
+    ],
+    "title.store-currency-not-aed": "ترميز منتج بعملة غير الدرهم",
+    "fix.store-currency-not-aed": [
+      "راجع العملة: المتجر الذي يبيع في الإمارات يذكر AED."
+    ],
+    "title.store-price-mismatch": [
+      "السعر في الترميز غير السعر المعروض في الصفحة"
+    ],
+    "fix.store-price-mismatch": [
+      "اجعل الترميز يقرأ السعر نفسه الذي يراه المتسوق."
+    ],
     "title.lcp-slow": "أكبر عنصر يظهر ببطء على الهاتف",
     "fix.lcp-slow": [
       "اعرف أكبر عنصر فوق الطيّة واجعله يُحمَّل ",
@@ -1210,5 +1272,43 @@
     "state.rolledBack": "أُعيدت كما كانت",
     "state.check": "يُرجى مراجعة موقعك",
     "state.rollbackAsked": "جارٍ إعادة التعديلات"
+  },
+  "search-weekly": {
+    "title": [
+      "‏تحديثك الأسبوعي للبحث: الأسبوع {n} من {weeks}، من {from} إلى {to}"
+    ],
+    "gsc.read": [
+      "‏Google Search Console، من {from} إلى {to}: {clicks} نقرة، ",
+      "و{impressions} ظهور، ومتوسط الترتيب {position}."
+    ],
+    "gsc.readNoPosition": [
+      "‏Google Search Console، من {from} إلى {to}: {clicks} نقرة، ",
+      "و{impressions} ظهور. لم يُبلَّغ عن متوسط الترتيب."
+    ],
+    "gsc.empty": [
+      "‏Google Search Console، من {from} إلى {to}: لم يظهر موقعك ",
+      "في أي بحث هذا الأسبوع."
+    ],
+    "gsc.none": [
+      "لم تُسجَّل أي أرقام للبحث هذا الأسبوع لأن Google Search ",
+      "Console غير مربوط بحسابك. اربطه من حسابك وسيتضمنها تحديث ",
+      "الأسبوع القادم."
+    ],
+    "gsc.failed": [
+      "‏Google Search Console مربوط لكن تعذّرت قراءته هذا الأسبوع، ",
+      "لذلك لا تُعرض أي أرقام. سنحاول مجددًا الأسبوع القادم."
+    ],
+    "before.read": [
+      "‏الأسبوع السابق، Google Search Console، من {from} إلى {to}: ",
+      "{clicks} نقرة، و{impressions} ظهور، ومتوسط الترتيب {position}."
+    ],
+    "before.readNoPosition": [
+      "‏الأسبوع السابق، Google Search Console، من {from} إلى {to}: ",
+      "{clicks} نقرة، و{impressions} ظهور."
+    ],
+    "source": [
+      "كل رقم هنا هو ما أبلغ عنه Google Search Console. لا شيء ",
+      "مقدَّر."
+    ]
   }
 }

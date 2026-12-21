@@ -7,7 +7,10 @@
 import path from 'node:path';
 import { filmFacts } from './seat-eyes.mjs';
 import { CANVAS, motionRefusal, renderMotion } from './social-motion.mjs';
-import { dialogueFilm, filmRefusal } from './social-genfilm-plan.mjs';
+import { dialogueFilm } from './social-genfilm-plan.mjs';
+import { filmFaults } from './social-genfilm-long.mjs';
+import { takesText } from './social-genfilm-takes.mjs';
+import { finishText } from './social-genfilm-finish.mjs';
 
 export const REAL = { refusal: motionRefusal, render: renderMotion };
 
@@ -18,7 +21,7 @@ export const isFilm = (w) => w.kind === 'reel' || w.kind === 'story';
 export async function motionReasons(w, mp = REAL) {
   if (isFilm(w) && w.film !== undefined) return w.motion !== undefined
     ? ['a reel or a story carries `motion` or `film`, not both']
-    : filmRefusal(w.film);
+    : await filmFaults(w.film);
   if (isFilm(w)) return mp.refusal(w.motion);
   return w.motion || w.film ? [`a ${w.kind} is a picture and carries `
     + 'no motion or film; only a reel or a story does'] : [];
@@ -34,7 +37,8 @@ export function usesOf(m) {
     ...(m.rive ? { rive: m.rive.file } : {}),
     ...(m.alpha ? { alpha: true } : {}), ...(m.loop ? { loop: true } : {}),
     ...(m.batch ? { batchRows: m.batch.rows?.length } : {}),
-    ...(m.dialogue ? { dialogue: true } : {}) };
+    ...(m.dialogue ? { dialogue: true } : {}),
+    ...(m.captions ? { captions: m.captions.lang } : {}) };
 }
 
 /** The piece's film record: made, or `{ error }`. Not a film: none. A
@@ -100,12 +104,13 @@ export async function seatFacts(dir, film, describe) {
 
 /** The measures code took of a generated film, in words (the mouth
  * against the sound, the face against the speaker's picture). */
-export function checkText({ checks, shots = [] }) {
+export function checkText({ checks, shots = [], finish }) {
   const one = (name, c) => c ? `${name}: ${c.verdict}${c.reason ? ` (${
     c.reason})` : ''}.` : `${name}: no spoken shot to measure.`;
   return `Measured by code, not seen: ${shots.length} shots. `
     + `${one('mouth against sound', checks.sync)} `
-    + one('face against the speaker picture', checks.face);
+    + one('face against the speaker picture', checks.face)
+    + takesText(shots) + finishText(finish);
 }
 
 /** The piece's files: the film first (when made), then the plate. */

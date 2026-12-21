@@ -5,7 +5,8 @@ import fs from 'node:fs';
 import { standInPng } from './social-pictures.mjs';
 
 /** `log` collects the calls; `fail` names a port that throws. */
-export function fakePorts(log = [], { fail, voiceSeconds = 3.2 } = {}) {
+export function fakePorts(log = [], { fail, voiceSeconds = 3.2,
+  cap = 6, spent = 0 } = {}) {
   const step = (name, f) => async (...a) => {
     log.push({ name, arg: a[0] });
     if (fail === name) throw new Error(`${name} failed`);
@@ -13,6 +14,9 @@ export function fakePorts(log = [], { fail, voiceSeconds = 3.2 } = {}) {
   };
   const png = (n) => Buffer.concat([standInPng(), Buffer.from([n])]);
   return { log,
+    // the order's cap and what it has spent (not a logged call)
+    budget: async () => ({ capUsd: cap, spentUsd: spent,
+      dubMicros: () => 1_400_000 }),
     animatic: step('animatic', async (shots, out) => {
       fs.writeFileSync(out, 'animatic');
       return { seconds: shots.reduce((a, s) => a + s.seconds, 0) };

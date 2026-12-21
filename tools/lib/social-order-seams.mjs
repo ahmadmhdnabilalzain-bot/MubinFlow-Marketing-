@@ -169,7 +169,8 @@ export function socialSeams({ agents, briefOf, base, platform, job,
     ? await genPorts(c, o, a.dir) : await realPorts(c, o, a.dir) });
   const realPorts = async (c, o, d) => (await import(
     './social-genfilm-ports.mjs')).genFilmPorts({ job: jobOf(o), jobsRoot,
-    dir: d, via: 'loop', brief: { ...await briefOf(c, o), order: o } });
+    dir: d, via: 'loop', capUsd,
+    brief: { ...await briefOf(c, o), order: o } });
   const filmOf = (c, o, id, w, plate) => makeFilm({ w, id, mp: motion,
     plate: plate ?? platePng(c, o, id), dir: dir(c, o),
     gen: gen(c, o) });

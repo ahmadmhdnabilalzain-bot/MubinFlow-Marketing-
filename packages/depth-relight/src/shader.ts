@@ -3,7 +3,9 @@
 // parallax.ts, written in GLSL. Keep the two in step: the browser
 // test compares their pictures.
 import { LAYERS } from "./parallax";
-import { STEPS, WINDOW_PLANE, resolve, toLight } from "./shade";
+import {
+  STEPS, WINDOW_PLANE, resolve, toLight, triAxis, triCosines,
+} from "./shade";
 import type { Light, Settings } from "./types";
 
 export const MAX_LIGHTS = 3;
@@ -26,6 +28,7 @@ uniform int uKind[${MAX_LIGHTS}];
 uniform vec3 uPos[${MAX_LIGHTS}];
 uniform vec3 uCol[${MAX_LIGHTS}];
 uniform vec4 uPar[${MAX_LIGHTS}];
+uniform vec3 uAxis[${MAX_LIGHTS}];
 out vec4 outColour;
 
 float dep(vec2 q) { return texture(uDepth, q).r; }
@@ -96,39 +99,48 @@ void main() {
     if (i >= uCount) break;
     vec3 dir = uPos[i];
     float dist = 0.0;
-    if (uKind[i] == 0) {
+    if (uKind[i] != 1) {
       vec3 v = uPos[i] - vec3(p.x, p.y * uAspect, h);
       dist = length(v); dir = v / dist;
     }
     float facing = max(dot(n, dir), 0.0);
     if (facing == 0.0) continue;
-    float reach = uKind[i] == 0 ? 1.0 / (1.0 + pow(dist / uPar[i].x, 2.0))
-      : windowMask(dir, p, h, uPar[i]);
+    float reach = uKind[i] == 1 ? windowMask(dir, p, h, uPar[i])
+      : 1.0 / (1.0 + pow(dist / uPar[i].x, 2.0));
+    if (uKind[i] == 2)
+      reach *= smoothstep(uPar[i].y, uPar[i].z, -dot(dir, uAxis[i]));
     sum += uCol[i] * (facing * reach * shadowAt(p, h, dir));
   }
   outColour = vec4(clamp(c.rgb * sum, 0.0, 1.0), c.a);
 }`;
 
 export type Packed = { count: number; kind: Int32Array;
-  pos: Float32Array; col: Float32Array; par: Float32Array };
+  pos: Float32Array; col: Float32Array; par: Float32Array;
+  axis: Float32Array };
 
 /** The lights as the flat arrays the shader's uniforms take. A point's
- * position is in picture space; a window's is its unit ray direction. */
+ * position is in picture space; a window's is its unit ray direction;
+ * a tri light has a position, its cone axis and the cone's cosines. */
 export function packLights(lights: readonly Light[], aspect: number):
 Packed {
   const used = lights.slice(0, MAX_LIGHTS);
   const out: Packed = { count: used.length,
     kind: new Int32Array(MAX_LIGHTS), pos: new Float32Array(MAX_LIGHTS * 3),
     col: new Float32Array(MAX_LIGHTS * 3),
-    par: new Float32Array(MAX_LIGHTS * 4) };
+    par: new Float32Array(MAX_LIGHTS * 4),
+    axis: new Float32Array(MAX_LIGHTS * 3) };
   used.forEach((l, i) => {
-    out.kind[i] = l.kind === "point" ? 0 : 1;
-    const at = l.kind === "point" ? [l.x, l.y * aspect, l.z]
+    out.kind[i] = l.kind === "point" ? 0 : l.kind === "window" ? 1 : 2;
+    const at = l.kind !== "window" ? [l.x, l.y * aspect, l.z]
       : toLight(l, [0, 0, 0], aspect).dir;
     out.pos.set(at, i * 3);
     out.col.set(l.colour.map((c) => c * l.intensity), i * 3);
-    out.par.set(l.kind === "point" ? [l.radius, 0, 0, 0]
-      : [l.cols, l.rows, l.bar, 0], i * 4);
+    if (l.kind === "window") out.par.set([l.cols, l.rows, l.bar, 0], i * 4);
+    else if (l.kind === "point") out.par.set([l.radius, 0, 0, 0], i * 4);
+    else {
+      out.par.set([l.radius, ...triCosines(l), 0], i * 4);
+      out.axis.set(triAxis(l, aspect), i * 3);
+    }
   });
   return out;
 }

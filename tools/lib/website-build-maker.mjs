@@ -17,6 +17,7 @@ import { conceptOf } from './website-makers.mjs';
 import { orderContext } from './order-context.mjs';
 import { answerBlockFaults } from './answer-block-gate.mjs';
 import { clipFaults } from './page-clip.mjs';
+import { siteQaFaults } from './site-qa.mjs';
 import { scanText } from '../check-ui-bans.mjs';
 import { GATES } from './ui-bans.mjs';
 import { withUsage } from './usage.mjs';
@@ -228,6 +229,7 @@ export function buildMaker(deps = {}) {
         // own page is checked and before the technical layer
         built = await assemble(html, { dir: out, files, model: shaderModel,
           catalogueFile: deps.catalogueFile, shape: deps.shape,
+          ...(deps.depthModel ? { depthModel: deps.depthModel } : {}),
           ...(ex ? { exports: ex } : {}) });
         bad = built.ok ? [] : built.faults;
         if (built.ok && ex && !(built.baked ?? []).some((b) =>
@@ -237,7 +239,10 @@ export function buildMaker(deps = {}) {
       if (bad.length === 0) {
         fs.writeFileSync(file, `${built.html}\n`);
         bad = [...assembledFaults(built.html, out),
-          ...await (deps.clip ?? clipFaults)(file)];
+          ...await (deps.clip ?? clipFaults)(file),
+          // fix-site-qa: the page is opened as a visitor would use it
+          ...await (deps.qa ?? siteQaFaults)(file,
+            { handlers: deps.handlers })];
       }
       if (bad.length === 0 || round === 1) break;
       const fix = `${full}\n\nYour page was refused: ${bad.slice(0, 6)

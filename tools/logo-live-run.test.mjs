@@ -23,6 +23,12 @@ test('a logo order runs end to end with no human on our side',
     const out = fs.mkdtempSync(path.join(os.tmpdir(), 'logo-run-'));
     const r = run(out);
     const zip = path.join(out, 'order', 'delivery', 'logo-kit.zip');
+    // the order's kit step makes the full kit: signage, the file matrix
+    const kit = path.join(out, 'order', 'kit', 'logo');
+    for (const d of ['signage', 'eps', 'jpg', 'webp', 'icons', 'notes']) {
+      assert.ok(fs.readdirSync(path.join(kit, d)).length > 0,
+        `the kit step made no logo/${d}/ files`);
+    }
     if (r.status !== 0) {
       const g = JSON.parse(fs.readFileSync(path.join(out, 'order',
         'gates.json'), 'utf8'));

@@ -97,6 +97,16 @@ test("a clause a later entry replaced may be left off the card", () => {
     "more than 3 proofs"] } }).length, 0);
 });
 
+test("a fragment marked as noise is not counted as a drop", () => {
+  const card = { ...scopeOf("Send a proof before payment.") };
+  const drops = repoDrops(fixtureRoot(card));
+  const noise = { "5aa": { [drops[0].fp]: "a fragment of a split quote" } };
+  const left = repoDrops(fixtureRoot({ ...card, known: {}, noise }));
+  const same = drops.filter((d) => d.fp === drops[0].fp).length;
+  assert.equal(left.length, drops.length - same);
+  assert.ok(!left.some((d) => d.fp === drops[0].fp));
+});
+
 test("the fingerprint follows the words, not the spelling", () => {
   assert.equal(fingerprint("Never send more than 3 proofs a day."),
     fingerprint("never SEND more than 3 proofs, a day"));
@@ -104,4 +114,24 @@ test("the fingerprint follows the words, not the spelling", () => {
 
 test("the real repository's cards drop nothing that is not known", () => {
   assert.deepEqual(fidelityFaults(REPO), []);
+});
+
+test("a clause on a card scoped to a service is carried there", () => {
+  const rest = "Never send more than 3 proofs a day; each proof carries "
+    + "the order number; pick platform, then format, then length.";
+  const scoped = scopeOf("Send a proof before payment.", [
+    { services: ["website"], text: rest }]);
+  assert.deepEqual(fidelityFaults(fixtureRoot(scoped)), []);
+  const split = scopeOf("Send a proof before payment.", [
+    { services: ["website"], text: "Never send more than 3 proofs a day;"
+      + " each proof carries the order number." },
+    { services: ["seo-geo"], text: "Pick platform, then format, then "
+      + "length." }]);
+  assert.deepEqual(fidelityFaults(fixtureRoot(split)), [],
+    "each clause is carried whole by some door");
+  const torn = scopeOf("Send a proof before payment.", [
+    { services: ["website"], text: "Never send more than 3 proofs." },
+    { services: ["seo-geo"], text: "A day." }]);
+  assert.ok(fidelityFaults(fixtureRoot(torn)).length > 0,
+    "a clause torn across two doors is carried by neither");
 });

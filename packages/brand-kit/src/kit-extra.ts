@@ -26,7 +26,9 @@ import { KitRefused } from "./refs";
 import { signageFiles } from "./signage";
 import { socialFiles } from "./social";
 import { coverFiles } from "./covers";
+import { mockupFiles } from "./mockups";
 import { coverPhotoFiles } from "./cover-photo";
+import { packagingFiles } from "./packaging-pdf";
 import type { Image } from "./raster";
 import { groundHex, layers } from "./svg";
 import { type Identity, VARIANTS, type Variant } from "./types";
@@ -133,9 +135,10 @@ export async function buildKitFull(raw: unknown,
   const pr = printFiles(id, lks, prof);
   const extra = [...vectorFiles(id, lks), ...jpgFiles(id, lks),
     ...await webpFiles(id, lks), ...web, ...appIconFiles(id),
-    ...socialFiles(id), ...coverFiles(id),
+    ...socialFiles(id), ...coverFiles(id), ...mockupFiles(id),
     ...(opts.photo ? coverPhotoFiles(id, opts.photo) : []),
     ...await vectorPrintFiles(id, lks), ...await signageFiles(id),
+    ...await packagingFiles(id),
     ...pr.files, ...noteFiles(id, lks)];
   const failed = extra.flatMap((f) => f.checks).filter((c) => !c.ok);
   if (failed.length) {

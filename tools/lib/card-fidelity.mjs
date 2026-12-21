@@ -11,7 +11,7 @@
 import fs from "node:fs";
 import path from "node:path";
 import { ledgerRows } from "./ledger-digest.mjs";
-import { loadScope, cardOf, moreOf } from "./ledger-scope.mjs";
+import { loadScope, cardOf, moreEntries } from "./ledger-scope.mjs";
 import { loadSupersedes, isReplaced } from "./ledger-supersedes.mjs";
 
 const DEONTIC = /\b(must|never|only|each|every|always|cannot)\b/i;
@@ -96,6 +96,17 @@ export function fingerprint(clause) {
   return h.toString(36);
 }
 
+/** The texts a door can hold: the card with the further cards of the
+ * whole scope, alone and with the cards scoped to each named service.
+ * A clause is carried when some door holds it whole. */
+function doorTexts(card, more) {
+  const named = new Set(more.flatMap((m) => m.services ?? []));
+  const open = more.filter((m) => !m.services).map((m) => m.text);
+  return [[], ...[...named].map((s) => more.filter((m) => m.services
+    ?.includes(s)).map((m) => m.text))].map((x) => [card, ...open, ...x]
+    .join(" "));
+}
+
 /** [{id, clause, fp}] the clauses of every card-carrying entry that
  * its cards drop. `rows` is ledgerRows(text); `scope` the scope file. */
 export function droppedClauses(rows, scope, replaced = {}) {
@@ -106,10 +117,11 @@ export function droppedClauses(rows, scope, replaced = {}) {
     if (scope.scope?.[r.id] === "lead" || !scope.scope?.[r.id]) continue;
     const card = cardOf(r, scope);
     if (!card) continue;
-    const mine = [card, ...moreOf(r.id, scope)].join(" ");
+    const doors = doorTexts(card, moreEntries(r.id, scope));
     for (const c of clausesOf(ruleText(r.body ?? ""))) {
-      if (!keeps(c, mine) && !isReplaced(r.id, c, replaced)) out.push({
-        id: r.id, clause: c, fp: fingerprint(c) });
+      if (doors.some((t) => keeps(c, t))
+        || isReplaced(r.id, c, replaced)) continue;
+      out.push({ id: r.id, clause: c, fp: fingerprint(c) });
     }
   }
   return out;
@@ -125,17 +137,27 @@ export function loadKnown(root) {
   return new Map(Object.entries(known).map(([k, v]) => [k, new Set(v)]));
 }
 
-/** The drops of the repository at `root`: [] when it has no ledger. */
+/** The noise of the file: {id: {fp: reason}}. A hit that is only a
+ * fragment of a split owner quote is marked here, with its reason. */
+export function loadNoise(root) {
+  const f = path.join(root, KNOWN_FILE);
+  return fs.existsSync(f)
+    ? JSON.parse(fs.readFileSync(f, "utf8")).noise ?? {} : {};
+}
+
+/** The drops of the repository at `root`: [] when it has no ledger.
+ * A drop marked as noise in the known file is not counted. */
 export function repoDrops(root) {
   const scope = loadScope(root), f = path.join(root, "LEDGER.md");
   if (!scope || !fs.existsSync(f)) return [];
+  const noise = loadNoise(root);
   return droppedClauses(ledgerRows(fs.readFileSync(f, "utf8")), scope,
-    loadSupersedes(root));
+    loadSupersedes(root)).filter((d) => !noise[d.id]?.[d.fp]);
 }
 
 /** The text of the known list for these drops (ids and fingerprints
  * only: no clause text is kept in the repository). */
-export function knownText(drops) {
+export function knownText(drops, noise = {}) {
   const known = {};
   for (const d of drops) (known[d.id] ??= []).push(d.fp);
   return `${JSON.stringify({ note: [
@@ -144,7 +166,9 @@ export function knownText(drops) {
     "only. Check 11 fails on a drop not listed here, and on a row here",
     "that the card now carries (remove it). The list only shrinks:",
     "`node tools/pool.mjs fidelity` lists the clauses behind it for the",
-    "lead; fix the card, then drop the row."], known }, null, 1)}\n`;
+    "lead; fix the card, then drop the row. `noise` holds the hits that",
+    "are only fragments of a split owner quote: id, fingerprint, reason."],
+  known, ...(Object.keys(noise).length ? { noise } : {}) }, null, 1)}\n`;
 }
 
 /** Faults: a card that drops a clause not on the known list, and a

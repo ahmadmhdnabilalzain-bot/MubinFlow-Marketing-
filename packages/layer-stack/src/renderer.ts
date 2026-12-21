@@ -115,16 +115,16 @@ class StackRenderer implements Renderer {
       gl.bindFramebuffer(gl.FRAMEBUFFER, this.bufs[st.write]!.fbo);
       gl.clearColor(...this.bg);
       gl.clear(gl.COLOR_BUFFER_BIT);
-    } else if (st.op === "layer") this.layerPass(st);
+    } else if (st.op === "layer") this.layerPass(st, t);
     else if (st.op === "effect") this.effectPass(st, t);
     else if (st.op === "composite") this.compositePass(st);
     else this.present(st);
   }
 
-  private layerPass(st: Op<"layer">): void {
+  private layerPass(st: Op<"layer">, t: number): void {
     const gl = this.gl, pg = this.layerP!;
     const l = this.spec.layers[st.layer]!, sl = this.slots[st.layer]!;
-    sl.src.refresh(); sl.mask?.refresh();
+    sl.src.refresh(t); sl.mask?.refresh(t);
     gl.useProgram(pg.p);
     this.res(pg);
     setPlace(gl, pg, "", sl.src, rectOf(sl.src, this.cv, l.sizing), 0);

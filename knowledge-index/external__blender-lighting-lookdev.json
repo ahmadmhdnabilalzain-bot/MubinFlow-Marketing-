@@ -1,0 +1,28 @@
+{"pack":"external/blender-lighting-lookdev","dirs":[
+ {"dir":"","files":[
+  {"file":
+   "PROVENANCE.md",
+   "hash":"f394d141f8",
+   "tags":[
+   "skills","file","read","scripts","agents","blender","folder","line"
+  ],"sections":[
+   [1,1,"Provenance: blender-lighting-lookdev"],
+   [15,2,"Vetting"],
+   [30,2,"What was changed, and why"],
+   [34,2,"Where our pack wins"],
+   [41,2,"What was left out"]
+  ]},
+  {"file":
+   "SKILL.md",
+   "hash":"6ea6694a43",
+   "tags":[
+   "lighting","camera","check","backdrops","inspect","product",
+   "reflection","asset"
+  ],"sections":[
+   [10,1,"Lighting and look development"],
+   [14,2,"Build a presentation rig"],
+   [27,2,"Shape the light"],
+   [39,2,"Camera and review"]
+  ]}
+ ]}
+]}

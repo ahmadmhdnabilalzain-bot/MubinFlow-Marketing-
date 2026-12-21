@@ -6,8 +6,8 @@
 // visual making (4tr) and the hold on judging (4ts): no picture, no
 // model call, USD 0. The order's records are the host's own.
 import {
-  logoEvents, logoOrderPorts, markLogoPaid,
-  openLogoOrder, standInMakers, runJobs, type JobPorts, type LogoIntake,
+  logoEvents, logoOrderPorts, markLogoPaid, openLogoOrder, standInMakers,
+  runJobs, type JobPorts, type LogoIntake, type NamingAgent,
 } from "@payroll/marketing-worker-service";
 import { marketingChatKey } from "@payroll/contract";
 import { paymentRecord } from "@payroll/marketing-signup";
@@ -35,6 +35,9 @@ Promise<LogoIntake | undefined> {
   const f = st.floor ?? {};
   return { name: f["names"]?.value ?? "", feelings: f["feel"]?.value ?? "",
     uses: f["usages"]?.value ?? "",
+    // the brief's naming and old-mark lines, when the chat took them
+    ...(f["naming"]?.value ? { naming: f["naming"].value } : {}),
+    ...(f["oldmark"]?.value ? { oldMark: f["oldmark"].value } : {}),
     ...(st.sector ? { sector: st.sector } : {}),
     ...(st.directionPicked ? { direction: st.directionPicked } : {}) };
 }
@@ -42,12 +45,14 @@ Promise<LogoIntake | undefined> {
 export type LogoWiring = { machine: OrderMachine;
   jobs: Partial<JobPorts> };
 
-/** The logo order's machine and its jobs' ports. */
+/** The logo order's machine and its jobs' ports. `naming` is the real
+ * naming agent (logo-naming-agent.ts); without one the step keeps the
+ * labelled stand-in. */
 export function logoWiring(h: ProdHost, w: () => RunnerWiring,
-  owner: string): LogoWiring {
+  owner: string, naming?: NamingAgent): LogoWiring {
   const records = pgRecords(h.db, h.time.iso);
   const ev = logoEvents(records);
-  const makers = standInMakers(records, ev.list, keepLogoZip);
+  const makers = standInMakers(records, ev.list, keepLogoZip, naming);
   const run = async (client: string, at: string) => (await runJobs(
     jobsEnv(h, w(), owner), client, at)).map((x) => x.slot);
   const machine: OrderMachine = { id: "logo",

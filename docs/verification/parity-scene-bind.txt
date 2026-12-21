@@ -1,0 +1,101 @@
+parity-scene-bind: free local proof, 21 December 2026 (LEDGER 4kg)
+Branch claude/gap-parity-web-chain-c. Closes T33b and T34b of
+docs/plan/parity/web-a.md (colour variables, variants, a clock and the
+microphone bound to a shader; mouse move, stages, breakpoints and scrub
+as page parameters). No model call, no paid service, no real order
+(4wg). Nothing is judged (4tr): every line below is a number.
+
+WHAT WAS BUILT
+- scene-variables (packages/shader-library/src/web-blocks.ts): a colour
+  value on a variable (`colour`), `variants` (named sets, switched by a
+  button with data-mf-variant), `drives` + `map` (which variable moves
+  which setting of a shader block on the page), `source` clock or audio
+  with `sourceVariable` and `period`. Conversion and faults in
+  src/variables-block.ts, read by both the page and the assembler.
+- scene-events (packages/scene-events/src/web-blocks.ts): all eight
+  kinds (mouseMove, stages, breakpoints, scrub added), with axis,
+  smoothMs, touch, steps, loopMs, autoplay, rules, frames, mode.
+  Conversion and faults in src/block-spec.ts (the package's own
+  checkSpec gives the reasons).
+- Page side: tools/lib/web-runtime/stage/drive.ts and bind.ts; the
+  shader adapter (tools/lib/web-runtime/shader.ts) takes a patch of
+  settings from scene-variables. Assembler checks: stage/checks.mjs.
+- Audio stays off until the page offers a visible toggle: source audio
+  without a <button data-mf-audio> with words on it is refused in words;
+  the microphone is asked for only when the visitor presses it, and the
+  toggle is disabled under reduced motion.
+- org/web-blocks.json and skills/web-blocks regenerated (npm run
+  gen:web-blocks) and ingested (node tools/pool.mjs ingest-generated).
+
+TESTS (each fails without the change)
+- tools/web-scene-bind.test.mjs: 6 passed. With the source and runtime
+  changes stashed the same file gives 0 passed, 6 failed.
+- packages/scene-events/tests/block-spec.test.ts and
+  packages/shader-library/tests/variables-block.test.ts: with the source
+  stashed neither file can load its module (no tests run); with it,
+  scene-events 50 passed, shader-library 12 of 12 files passed.
+- tools/web-assemble-stage.test.mjs: two assertions changed because the
+  refusals they pinned were the gap itself (a colour is no longer
+  refused, a variant is now checked against its list): a bad colour and
+  an undefined starting variant are still refused in words.
+
+ORDER PATH
+scene-variables and scene-events placed with the new options go through
+assemble() (tools/lib/web-assemble.mjs); a bad option is refused in
+words by stage/checks.mjs.
+
+LIVE RUN (node --import tsx tools/live/parity-scene-bind.mjs)
+Three pages built by the order's own assemble(), headless Chromium
+(software GL, fake microphone). The shader runs at speed 0 so a frame
+change comes only from the variables. frameBefore/After are mean RGB of
+the canvas; glowSamples are the --mf-v-glow variable at two times;
+events are --mf-mx (mouseMove), st (stages), bp (breakpoints), sc
+(scrub, frame position mapped to 0..100).
+assembled A: ok=true; blocks: shader-aurora, scene-variables
+assembled AUDIO: ok=true; blocks: scene-variables
+assembled E: ok=true; blocks: scene-events
+390px normal shader+variables:
+    {"consoleErrors":0,"errors":[],"frameBefore":[106,81,65],"frameAfterNight":[59,65,94],"colourFramesDiffer":true,"tint":"#1b3a8a","clockMoved":true,"glowSamples":["0.7188295006722727","1.5395402449716098"]}
+390px normal microphone toggle:
+    {"consoleErrors":0,"before":{"pressed":"false","disabled":false},"glow":["0.6","0.42626148897058824","0.28995021446078434"],"pressedAfter":"true"}
+390px normal events:
+    {"consoleErrors":0,"rest":{"mx":50,"st":5.566666666666667,"bp":1,"sc":0},"afterStages":{"mx":50,"st":20,"bp":1,"sc":0},"pointerRight":{"mx":90,"st":20,"bp":1,"sc":90},"pointerLeft":{"mx":10,"st":20,"bp":1,"sc":10}}
+1440px normal shader+variables:
+    {"consoleErrors":0,"errors":[],"frameBefore":[110,85,70],"frameAfterNight":[34,43,70],"colourFramesDiffer":true,"tint":"#1b3a8a","clockMoved":true,"glowSamples":["0.8632916274627136","1.4664411288420995"]}
+1440px normal microphone toggle:
+    {"consoleErrors":0,"before":{"pressed":"false","disabled":false},"glow":["0.6","0.3673544730392157","0.2783961397058824"],"pressedAfter":"true"}
+1440px normal events:
+    {"consoleErrors":0,"rest":{"mx":50,"st":5.566666666666667,"bp":5,"sc":0},"afterStages":{"mx":50,"st":20,"bp":5,"sc":0},"pointerRight":{"mx":90,"st":20,"bp":5,"sc":90},"pointerLeft":{"mx":10,"st":20,"bp":5,"sc":10}}
+390px reduced-motion shader+variables:
+    {"consoleErrors":0,"errors":[],"frameBefore":[101,77,61],"frameAfterNight":[98,100,129],"colourFramesDiffer":true,"tint":"#1b3a8a","clockMoved":false,"glowSamples":["0.6","0.6"]}
+390px reduced-motion microphone toggle:
+    {"consoleErrors":0,"before":{"pressed":"false","disabled":true},"glow":["0.6"],"pressedAfter":"false"}
+390px reduced-motion events:
+    {"consoleErrors":0,"rest":{"mx":50,"st":20,"bp":1,"sc":0},"afterStages":{"mx":50,"st":20,"bp":1,"sc":0},"pointerRight":{"mx":50,"st":20,"bp":1,"sc":0},"pointerLeft":{"mx":50,"st":20,"bp":1,"sc":0}}
+1440px reduced-motion shader+variables:
+    {"consoleErrors":0,"errors":[],"frameBefore":[99,76,60],"frameAfterNight":[96,98,125],"colourFramesDiffer":true,"tint":"#1b3a8a","clockMoved":false,"glowSamples":["0.6","0.6"]}
+1440px reduced-motion microphone toggle:
+    {"consoleErrors":0,"before":{"pressed":"false","disabled":true},"glow":["0.6"],"pressedAfter":"false"}
+1440px reduced-motion events:
+    {"consoleErrors":0,"rest":{"mx":50,"st":20,"bp":5,"sc":0},"afterStages":{"mx":50,"st":20,"bp":5,"sc":0},"pointerRight":{"mx":50,"st":20,"bp":5,"sc":0},"pointerLeft":{"mx":50,"st":20,"bp":5,"sc":0}}
+390px touch (ignore rule): a tap does not move mouseMove or scrub:
+    {"mx":50,"sc":0}
+
+READING THE NUMBERS
+- Colour and variant: pressing Night moves tint to #1b3a8a and the
+  frame mean changes in all four runs (colourFramesDiffer true).
+- Clock: glow differs between two reads 700 ms apart at 390 and 1440 px;
+  under reduced motion it stays at 0.6 (clockMoved false).
+- Microphone: nothing asked before the press (pressed "false"); after it
+  the glow follows the fake device's level; under reduced motion the
+  toggle is disabled and glow stays 0.6.
+- Stages run in order: st ends at 20 (the last stage). Breakpoints: bp
+  is 1 at 390 px and 5 at 1440 px. mouseMove: mx follows the pointer
+  (90 right, 10 left); scrub: sc 90 and 10. Reduced motion: stages jump
+  to the end, pointer and scrub hold. Touch: a tap on the 390 px touch
+  context leaves mx at 50 and sc at 0 (the ignore rule).
+
+NOT DONE HERE
+- The real order run and any judged seat wait for the lead (4wg, 4tr).
+- packages/shader-library typecheck fails in tests/dpr-cap.test.ts
+  (exactOptionalPropertyTypes), a file this unit does not touch.

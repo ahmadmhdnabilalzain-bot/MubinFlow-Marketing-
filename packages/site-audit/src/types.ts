@@ -31,6 +31,21 @@ export interface Img { src: string; alt: string | null;
 
 export interface Link { href: string; text: string; hreflang: string | null }
 
+/** Page facts for the conversion, other-engine and store checks. */
+export interface Extras {
+  /** First call to action: its place in the body, and the element. */
+  cta: { position: number; element: string } | null;
+  /** The visible fields of each form. */
+  formFields: number[];
+  /** Kinds of trust mark shown: reviews, licence, guarantee, ... */
+  trust: string[];
+  scripts: number; msvalidate: boolean;
+  /** The embedded video's address, or null. */
+  video: string | null;
+  /** A buy button is shown; the prices (in AED) in the text. */
+  buy: boolean; prices: number[];
+}
+
 export interface Facts {
   url: string; finalUrl: string; status: number; chain: Hop[];
   bytes: number; type: string;
@@ -45,6 +60,7 @@ export interface Facts {
   contact: boolean; formCount: number;
   /** Visible text, cut at 3000 characters, and its full length. */
   text: string; textLength: number;
+  extras: Extras;
 }
 
 export interface AuditOptions {

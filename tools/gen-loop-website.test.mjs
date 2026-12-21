@@ -46,7 +46,7 @@ test("a held repair round removes the stale index.html", async () => {
     calls += 1; return calls > 1; } } });
   const ask = stepAsk(async () => ({ text: BAD, costUsd: 0.1 }));
   const r = await buildMaker({ live: true, ask, read, premake,
-    jobsRoot: out, loop, clip: async () => [] })(
+    jobsRoot: out, loop, clip: async () => [], qa: async () => [] })(
     { ...ctx, file: path.join(out, "order.json") });
   assert.equal(r.ok, false);
   assert.match(r.message, /review held \(4ts\)/);
@@ -62,7 +62,8 @@ test("open: draft, review on Opus, then the repair round again", async () => {
     log.push(`review@${r.model}`); }
   return ask(r); };
   const out = await buildMaker({ live: true, ask: wrapped, read, premake,
-    jobsRoot: dir, loop: config(false), clip: async () => [] })(ctx);
+    jobsRoot: dir, loop: config(false), clip: async () => [],
+    qa: async () => [] })(ctx);
   assert.deepEqual(log, ["draft@claude-sonnet-5-5",
     "review@claude-opus-5-5", "draft@claude-sonnet-5-5",
     "review@claude-opus-5-5"]);
@@ -118,7 +119,7 @@ test("open: the Opus review sees the page at 390 and 1440 px "
     reviewed.push((r.files ?? []).map((f) => f.name)); }
   return inner(r); };
   await buildMaker({ live: true, ask, read, premake, jobsRoot: dir,
-    loop: config(false), clip: async () => [] })(ctx);
+    loop: config(false), clip: async () => [], qa: async () => [] })(ctx);
   assert.ok(reviewed.length > 0);
   for (const names of reviewed) {
     assert.deepEqual(names, ["page-390-fold.png", "page-390-full.png",

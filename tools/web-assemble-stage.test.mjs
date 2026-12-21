@@ -96,12 +96,13 @@ test('page parameters must be names a style sheet can read', async () => {
   assert.equal(await say(mount('scene-events', specs('amount'), t)), '');
   const v = (o) => JSON.stringify({ variables: [{ name: 'glow', kind:
     'number', min: 0, max: 1, default: 0.5, ...o }] });
-  assert.match(await say(mount('scene-variables', v({ kind: 'colour' }),
-    t)), /is a colour/);
+  assert.match(await say(mount('scene-variables', v({ kind: 'colour',
+    colour: '#12' }), t)), /is a colour and needs a colour like/);
   assert.match(await say(mount('scene-variables', v({ min: 2 }), t)),
     /min below max/);
   assert.match(await say(mount('scene-variables',
-    JSON.stringify({ variant: 'night' }), t)), /no variants are defined/);
+    JSON.stringify({ variant: 'night' }), t)),
+  /starting variant "night" is not defined/);
   assert.equal(await say(mount('scene-variables', v({}), t)), '');
 });
 

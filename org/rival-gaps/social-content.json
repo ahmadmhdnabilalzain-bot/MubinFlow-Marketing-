@@ -4967,16 +4967,21 @@
     ]
    },
    "ours": [
-    "The film ask holds 3 shots and 14 s (LIMITS in social-genfilm-",
-    "plan.mjs); film-chain.ts is built and not reached. A raise is",
-    "a spend decision (4ro): lead and owner."
+    "A reel's film is asked as `shots` or as a `script` and a total",
+    "`seconds`: up to 60 s, 30 to 45 s the standard, 45 s when none is",
+    "named (LEDGER 4wi). The beats are cut into shots of 2 to 8 s by",
+    "film-chain and chained from the last frame, with the spend checked",
+    "against the order's cap before anything is made."
    ],
    "gap": [
-    "Parity audit 2026-12-21: BUILT-UNREACHED..",
-    "Read: docs/plan/parity/video-a.md"
+    "Closed 2026-12-21 (parity-film-long, T07): LIMITS raised to 60 s",
+    "and 12 shots on the owner's word (4wi); a 60 s ask plans and a 61 s",
+    "ask is refused; tools/social-genfilm-long.test.mjs; reached by a real",
+    "order seam. Whether a long film looks good is not judged here."
    ],
    "unit": "parity-f-long",
-   "status": "open"
+   "status": "closed-with-proof",
+   "proof": "docs/verification/parity-film-long.txt"
   },
   {
    "id": "video-a.higgsfield.parity-t08-extend-clip",
@@ -5068,15 +5073,22 @@
     ]
    },
    "ours": [
-    "storyboard-batch.ts is built; the order has no caller (the",
-    "writer hand-writes at most 3 shots)."
+    "A film's `script` is cut into shots and planned as job waves by",
+    "storyboard-batch (a frame for a shot that starts on its own, a video",
+    "for each shot, a chained shot waiting for the one before); the order",
+    "reaches it through makeGenFilm and the piece's film record keeps the",
+    "cut and the waves."
    ],
    "gap": [
-    "Parity audit 2026-12-21: BUILT-UNREACHED..",
-    "Read: docs/plan/parity/video-a.md"
+    "Closed 2026-12-21 (parity-film-long, T18): tools/lib/social-",
+    "genfilm-long.mjs; 60 s of stand-in shots planned into 13 jobs and",
+    "joined (ffmpeg lavfi); tools/social-genfilm-long.test.mjs. The",
+    "waves are serial because every shot chains from the one before;",
+    "no fal call, no judging."
    ],
    "unit": "parity-f-long",
-   "status": "open"
+   "status": "closed-with-proof",
+   "proof": "docs/verification/parity-film-long.txt"
   },
   {
    "id": "video-a.promise.parity-t20-take-retry",
@@ -5098,11 +5110,17 @@
     "measures but never makes a failed shot again."
    ],
    "gap": [
-    "Parity audit 2026-12-21: BUILT-UNREACHED..",
-    "Read: docs/plan/parity/video-a.md"
+    "Closed 2026-12-21 (f-takes): `film.retry` makes a shot that fails",
+    "its length, mouth or face measure again once, by the media-gen",
+    "takes ladder, with one clause changed; both takes are kept in the",
+    "zip and the cost of both is counted; never a third take. Test:",
+    "tools/social-genfilm-takes.test.mjs and the retry case of",
+    "tools/social-genfilm-reach.test.mjs. Proof:",
+    "docs/verification/f-takes.txt."
    ],
    "unit": "parity-f-takes",
-   "status": "open"
+   "status": "closed-with-proof",
+   "proof": "docs/verification/f-takes.txt"
   },
   {
    "id": "video-a.promise.parity-t22-grade-match",
@@ -5124,11 +5142,17 @@
     "(joinShots in social-genfilm-ports.mjs)."
    ],
    "gap": [
-    "Parity audit 2026-12-21: BUILT-UNREACHED..",
-    "Read: docs/plan/parity/video-a.md"
+    "Closed 2026-12-21 (f-finish): each shot after the first is brought",
+    "to the colour and light of the first by the edit package's",
+    "matchGrade before the join, and the distance before and after is",
+    "recorded on the film. Test: tools/social-genfilm-finish.test.mjs",
+    "(real lavfi shots: colour distance 45.8 to 4.9, within the named",
+    "6 and 10) and the finish case of the reach test. Proof:",
+    "docs/verification/f-finish.txt."
    ],
    "unit": "parity-f-finish",
-   "status": "open"
+   "status": "closed-with-proof",
+   "proof": "docs/verification/f-finish.txt"
   },
   {
    "id": "video-a.promise.parity-t23-assembly",
@@ -5151,6 +5175,12 @@
    ],
    "gap": [
     "Parity audit 2026-12-21: BUILT-UNREACHED..",
+    "f-finish 2026-12-21: the loudness half is built: the joined film",
+    "is measured and set to the reel range (-22.9 to -14.1 LUFS, true",
+    "peak under -1 dBTP) by the edit package normaliser; test",
+    "tools/social-genfilm-finish.test.mjs, proof",
+    "docs/verification/f-finish.txt. Not closed: cuts on the beat and",
+    "captions are still not made (captions are W-CAPTIONS).",
     "Read: docs/plan/parity/video-a.md"
    ],
    "unit": "parity-f-finish",
@@ -5175,11 +5205,17 @@
     "eleven-music.ts is built; the film ask has no score."
    ],
    "gap": [
-    "Parity audit 2026-12-21: BUILT-UNREACHED..",
-    "Read: docs/plan/parity/video-a.md"
+    "Closed 2026-12-21 (f-finish): `film.score { prompt }` makes an",
+    "instrumental bed once (ElevenLabs Music door), lays it under the",
+    "film's sound and counts its cost. Test:",
+    "tools/social-genfilm-finish.test.mjs and the score case of",
+    "tools/social-genfilm-reach.test.mjs. Proof:",
+    "docs/verification/f-finish.txt (the music door there is a fake;",
+    "the real one was not called)."
    ],
    "unit": "parity-f-finish",
-   "status": "open"
+   "status": "closed-with-proof",
+   "proof": "docs/verification/f-finish.txt"
   },
   {
    "id": "video-a.ours.parity-t27-made-record",
@@ -5200,11 +5236,18 @@
     "provenance.ts is built; the film flow never writes it."
    ],
    "gap": [
-    "Parity audit 2026-12-21: BUILT-UNREACHED..",
-    "Read: docs/plan/parity/video-a.md"
+    "Closed 2026-12-21 (f-record): the film flow writes the media",
+    "package's made-content record (provenance.ts madeRecord) beside",
+    "each shot, each kept take and the joined film, and lists them in",
+    "the piece's files so the zip carries them; the text is checked",
+    "against the order's prompts, names and keys and a record that would",
+    "carry one is not written. Test: tools/social-genfilm-record.test.mjs",
+    "(and the record case of the reach cases). Proof:",
+    "docs/verification/f-record.txt."
    ],
    "unit": "parity-f-record",
-   "status": "open"
+   "status": "closed-with-proof",
+   "proof": "docs/verification/f-record.txt"
   },
   {
    "id": "video-b.remotion.parity-t20-client-glb",

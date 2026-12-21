@@ -5,5 +5,6 @@
 export * from "./geometry";
 export * from "./events";
 export * from "./peel";
+export * from "./flap";
 export * from "./tear";
 export * from "./flip";

@@ -616,68 +616,68 @@
  },
  "segments": {
   "website/studies": {
-   "files": 2744,
-   "bytes": 14592163
+   "files": 2758,
+   "bytes": 14653090
   },
   "logo-and-identity/studies": {
-   "files": 2245,
-   "bytes": 11192240
+   "files": 2252,
+   "bytes": 11227498
   },
   "social-content/studies": {
-   "files": 2502,
-   "bytes": 12787157
+   "files": 2515,
+   "bytes": 12852649
   },
   "social-campaigns/studies": {
-   "files": 2673,
-   "bytes": 13742301
+   "files": 2686,
+   "bytes": 13807793
   },
   "website/order-steps": {
    "files": 60,
-   "bytes": 404611
+   "bytes": 405193
   },
   "logo-and-identity/order-steps": {
    "files": 34,
-   "bytes": 218619
+   "bytes": 222592
   },
   "social-content/order-steps": {
    "files": 48,
-   "bytes": 342825
+   "bytes": 345695
   },
   "seo-geo/order-steps": {
    "files": 21,
-   "bytes": 136926
+   "bytes": 139479
   },
   "social-campaigns/order-steps": {
    "files": 44,
-   "bytes": 280740
+   "bytes": 284743
   },
   "ugc-photo-video/order-steps": {
    "files": 36,
-   "bytes": 238666
-  },
-  "website/craft": {
-   "files": 1683,
-   "bytes": 10990778
-  },
-  "logo-and-identity/craft": {
-   "files": 886,
-   "bytes": 6085923
+   "bytes": 242344
   },
   "social-content/craft": {
-   "files": 1559,
-   "bytes": 10288284
+   "files": 1584,
+   "bytes": 10376671
+  },
+  "social-campaigns/craft": {
+   "files": 1666,
+   "bytes": 10952253
+  },
+  "website/craft": {
+   "files": 1705,
+   "bytes": 11082601
+  },
+  "logo-and-identity/craft": {
+   "files": 904,
+   "bytes": 6151896
   },
   "seo-geo/craft": {
    "files": 950,
-   "bytes": 6592296
-  },
-  "social-campaigns/craft": {
-   "files": 1643,
-   "bytes": 10865637
+   "bytes": 6592361
   },
   "ugc-photo-video/craft": {
-   "files": 1472,
-   "bytes": 9977073
+   "files": 1473,
+   "bytes": 9980551
   },
   "ugc-photo-video/studies": {
    "files": 983,
@@ -689,11 +689,11 @@
   },
   "website/rules": {
    "files": 30,
-   "bytes": 269433
+   "bytes": 278893
   },
   "social-content/rules": {
    "files": 30,
-   "bytes": 240944
+   "bytes": 241967
   },
   "seo-geo/rules": {
    "files": 25,
@@ -701,7 +701,7 @@
   },
   "social-campaigns/rules": {
    "files": 28,
-   "bytes": 213954
+   "bytes": 214977
   },
   "website/review-bar": {
    "files": 238,
@@ -764,9 +764,9 @@
   "LEDGER.md": [
    "Project Ledger",
    "The owner's decisions and standing instructions...",
-   "284f95ae496222e5",
+   "cc88d457f74ac547",
    "rules",
-   206002
+   208457
   ],
   "docs": {
    "benchmarks": {
@@ -10784,12 +10784,21 @@
     "rules-in-force.md": [
      "Rules in force: the owner's ledger, one line each",
      "Generated from LEDGER.md by tools/build-pool.mj...",
-     "8da9c67b1a824709",
+     "64972c2672bb2b75",
      "order-steps",
-     13162
+     13679
     ]
    },
    "references": {
+    "ad-captions": {
+     "captions-craft.md": [
+      "Playbook: timed captions for a reel or a story",
+      "Use when a UAE client's video carries speech an...",
+      "408b30333a0c5c37",
+      "studies",
+      6295
+     ]
+    },
     "common": {
      "rv-k-roi-wording.md": [
       "Results wording for a small UAE client",
@@ -10827,6 +10836,20 @@
      ]
     },
     "social-content": {
+     "genfilm-finish.md": [
+      "The finish of a generated film",
+      "Code finishes every generated film for you, so...",
+      "e0fb2dcacb524dcc",
+      "studies",
+      678
+     ],
+     "genfilm-retakes.md": [
+      "Retakes of a generated film",
+      "Add `retry: true` to `film` when the reel is a...",
+      "685fa30c9708f235",
+      "studies",
+      421
+     ],
      "rv-k-roi.md": [
       "Playbook: what a small client can measure from...",
       "Use when a small UAE client (a shop, a clinic,...",
@@ -23547,6 +23570,15 @@
     ]
    },
    "external": {
+    "_blender-bridge": {
+     "SKILL.md": [
+      "Bridge to the brought-in Blender skills",
+      "Our own text. Held with those skills and listed...",
+      "e8ef340f5aca7d9b",
+      "craft",
+      5738
+     ]
+    },
     "_bridge": {
      "SKILL.md": [
       "Bridge to the brought-in motion skills",
@@ -23554,6 +23586,260 @@
       "3ab463354c69f972",
       "craft",
       4988
+     ]
+    },
+    "blender-animation": {
+     "PROVENANCE.md": [
+      "Provenance: blender-animation",
+      "(https://github.com/EL4CTEO/blender-skills)",
+      "f5bbf27a1f69ab5b",
+      "craft",
+      2022
+     ],
+     "SKILL.md": [
+      "Animation, retargeting and clip delivery",
+      "Decide which ID owns the keys, the intended act...",
+      "1db9d286127ee2f9",
+      "craft",
+      5607
+     ]
+    },
+    "blender-asset-qa": {
+     "PROVENANCE.md": [
+      "Provenance: blender-asset-qa",
+      "(https://github.com/EL4CTEO/blender-skills)",
+      "3c7470381dbf8508",
+      "craft",
+      2073
+     ],
+     "SKILL.md": [
+      "Mesh and asset review",
+      "Inspect one coherent asset at a time. Include p...",
+      "9cb0a903481c7012",
+      "craft",
+      5140
+     ]
+    },
+    "blender-camera-framing": {
+     "PROVENANCE.md": [
+      "Provenance: blender-camera-framing",
+      "(https://github.com/EL4CTEO/blender-skills)",
+      "d20d8b6f55cf2fa1",
+      "craft",
+      1962
+     ],
+     "SKILL.md": [
+      "Camera framing",
+      "Decide which edges of the subject are meant to...",
+      "67525faafe6c16f0",
+      "craft",
+      4621
+     ]
+    },
+    "blender-compositing": {
+     "PROVENANCE.md": [
+      "Provenance: blender-compositing",
+      "(https://github.com/EL4CTEO/blender-skills)",
+      "d91e95b10ef4324c",
+      "craft",
+      1950
+     ],
+     "SKILL.md": [
+      "Compositing and finishing",
+      "Start with the intended deliverable. A graded s...",
+      "442b7fc0cf51f4f3",
+      "craft",
+      3939
+     ]
+    },
+    "blender-core": {
+     "PROVENANCE.md": [
+      "Provenance: blender-core",
+      "(https://github.com/EL4CTEO/blender-skills)",
+      "6abd2da852a2874e",
+      "craft",
+      2724
+     ],
+     "SKILL.md": [
+      "Blender for agents",
+      "Supports Blender 5.2 LTS and 5.3. Prefer 5.3.1...",
+      "e4e0b1a2f5a65da6",
+      "craft",
+      8272
+     ],
+     "references": {
+      "api-changes-5x.md": [
+       "bpy migration from 4.x to 5.3",
+       "The [corrective release](https://developer.blen...",
+       "c66bb03897a49b71",
+       "studies",
+       11225
+      ],
+      "bpy-patterns.md": [
+       "Standalone bpy patterns for Blender 5.2 LTS and...",
+       "verts = [(0, 0, 0), (1, 0, 0), (1, 1, 0), (0, 1...",
+       "db076119575c5910",
+       "studies",
+       7762
+      ],
+      "workflows.md": [
+       "Plan multi-stage Blender work",
+       "Use this skill when the deliverable crosses sev...",
+       "a710ca48cfdd0399",
+       "studies",
+       4939
+      ]
+     },
+     "scripts": {
+      "skill_aliases.txt": [
+       "skill_aliases.txt",
+       "blender-workflow-recipes blender-core",
+       "8eb684272aed2a1a",
+       "craft",
+       165
+      ]
+     }
+    },
+    "blender-export": {
+     "PROVENANCE.md": [
+      "Provenance: blender-export",
+      "(https://github.com/EL4CTEO/blender-skills)",
+      "27c47d2e5b5993b7",
+      "craft",
+      2395
+     ],
+     "SKILL.md": [
+      "Export and verify a delivery",
+      "Identify the receiving application, importer, f...",
+      "a751f2aaba780bd7",
+      "craft",
+      5410
+     ],
+     "references": {
+      "godot-web.md": [
+       "Godot 4.x and Web (glTF 2.0)",
+       "Godot 4.x and Web (glTF 2.0)",
+       "c9efd058d90279a6",
+       "studies",
+       3031
+      ],
+      "roblox.md": [
+       "Roblox asset handoff",
+       "Choose the target category before setting limit...",
+       "6f0f207c484d7f18",
+       "studies",
+       4407
+      ],
+      "unity.md": [
+       "Unity (2022 LTS / Unity 6)",
+       "Unity (2022 LTS / Unity 6)",
+       "6ed7fbaa57f6d8d0",
+       "studies",
+       2354
+      ],
+      "unreal.md": [
+       "Unreal Engine 5.x",
+       "Unreal Engine 5.x",
+       "426ee74fd6ea4b17",
+       "studies",
+       3483
+      ],
+      "verify-delivery.md": [
+       "Verify the delivered file",
+       "Use `check_export` to inspect the delivered fil...",
+       "a7ce665d311bc722",
+       "studies",
+       5901
+      ]
+     }
+    },
+    "blender-geometry-nodes": {
+     "PROVENANCE.md": [
+      "Provenance: blender-geometry-nodes",
+      "(https://github.com/EL4CTEO/blender-skills)",
+      "d154cff2c265f3da",
+      "craft",
+      1984
+     ],
+     "SKILL.md": [
+      "Geometry Nodes",
+      "Choose the representation first. Keep repeated...",
+      "c49a76ba0cb1606f",
+      "craft",
+      4620
+     ],
+     "references": {
+      "recipes.md": [
+       "gn_builder recipes (specs verified on 5.2)",
+       "Pass these as `spec=` (MCP) or save them as JSO...",
+       "9c2438db79ca4bca",
+       "studies",
+       3938
+      ]
+     }
+    },
+    "blender-lighting-lookdev": {
+     "PROVENANCE.md": [
+      "Provenance: blender-lighting-lookdev",
+      "(https://github.com/EL4CTEO/blender-skills)",
+      "cb2997ffcaf1fc03",
+      "craft",
+      2020
+     ],
+     "SKILL.md": [
+      "Lighting and look development",
+      "Use a repeatable lighting setup for material co...",
+      "a02c94462ffa08ca",
+      "craft",
+      4931
+     ]
+    },
+    "blender-rendering": {
+     "PROVENANCE.md": [
+      "Provenance: blender-rendering",
+      "(https://github.com/EL4CTEO/blender-skills)",
+      "bfd792dfea2c9b98",
+      "craft",
+      2008
+     ],
+     "SKILL.md": [
+      "Render stills, frames and previews",
+      "Confirm the active camera, resolution, pixel as...",
+      "799bf39d443c2691",
+      "craft",
+      6132
+     ]
+    },
+    "blender-simulation": {
+     "PROVENANCE.md": [
+      "Provenance: blender-simulation",
+      "(https://github.com/EL4CTEO/blender-skills)",
+      "667fb3067d33ad76",
+      "craft",
+      2036
+     ],
+     "SKILL.md": [
+      "Simulation and cached motion",
+      "Establish the frame rate, scale, gravity direct...",
+      "17b9ec2b1a4461e3",
+      "craft",
+      4507
+     ]
+    },
+    "blender-video-editing": {
+     "PROVENANCE.md": [
+      "Provenance: blender-video-editing",
+      "(https://github.com/EL4CTEO/blender-skills)",
+      "d7cb15dbe9725321",
+      "studies",
+      2126
+     ],
+     "SKILL.md": [
+      "Video editing and motion tracking",
+      "Choose the execution mode by task. Blender's Vi...",
+      "a1eb8ac9db06dd93",
+      "studies",
+      4367
      ]
     },
     "cro": {
@@ -28938,9 +29224,9 @@
     "SKILL.md": [
      "Managing Director",
      "You own the agency's direction, money and stand...",
-     "88596bb8164498c7",
+     "3429ce8800b8e290",
      "order-steps",
-     14746
+     14811
     ],
     "checklists": {
      "monthly-review-checks.md": [
@@ -32312,7 +32598,7 @@
     "SKILL.md": [
      "Motion design",
      "Used by the motion designer, the graphic design...",
-     "3c8784e509250309",
+     "c668d46631cf1c32",
      "craft",
      12576
     ],
@@ -39434,9 +39720,9 @@
      "generated-film-for-reels.md": [
       "Generated film for reels and stories (the `film...",
       "A reel or a story is a video and carries exactl...",
-      "afaaa76a8ef6e129",
+      "b07442d264927458",
       "craft",
-      2747
+      3419
      ],
      "inbox-and-dms.md": [
       "Playbook: direct messages: care and selling in...",
@@ -40493,9 +40779,9 @@
     "reel-summary.md": [
      "Studio catalogue for reels and stories",
      "Generated by `npm run gen` from the studio cata...",
-     "b57a54173ee35895",
+     "3cdd904f0a826faa",
      "rules",
-     11328
+     12351
     ],
     "stylise.md": [
      "Studio catalogue: Stylise",
@@ -43065,9 +43351,9 @@
     "SKILL.md": [
      "Video editing",
      "Used by the social media manager, graphic desig...",
-     "a5f963fdcb0a5f37",
+     "f397f20beb19ef70",
      "craft",
-     8546
+     8674
     ],
     "arabic-titles.md": [
      "Arabic and bilingual titles",
@@ -43338,6 +43624,13 @@
      "1bb90f0457c9b0c3",
      "craft",
      8747
+    ],
+    "reframe-and-beat-cuts.md": [
+     "Reframing a master edit and cutting on the beat",
+     "Read when one master edit must leave as 9:16, 4...",
+     "9a22800e2b02fdb1",
+     "craft",
+     3285
     ],
     "rhythm-by-format.md": [
      "Rhythm by format",
@@ -43710,16 +44003,16 @@
     "SKILL.md": [
      "Web blocks",
      "Generated from the `WEB_BLOCKS` of each package...",
-     "f27ddb9a4e028f00",
+     "9c9a60cfc9630df7",
      "craft",
-     2902
+     2969
     ],
     "background.md": [
      "Web blocks: background",
      "Generated by `npm run gen`. Do not edit by hand.",
-     "6d6218f4826a7b1d",
+     "4a15ef6eb09b25e2",
      "craft",
-     2294
+     2326
     ],
     "camera.md": [
      "Web blocks: camera",
@@ -43731,23 +44024,23 @@
     "embed.md": [
      "Web blocks: embed",
      "Generated by `npm run gen`. Do not edit by hand.",
-     "383d6ac937c4a23e",
+     "7c63f8ac22ec31e6",
      "craft",
-     1315
+     1377
     ],
     "interact.md": [
      "Web blocks: interact",
      "Generated by `npm run gen`. Do not edit by hand.",
-     "283587d5562007e8",
+     "0b3d0ac8f48be865",
      "craft",
-     6023
+     6322
     ],
     "layers.md": [
      "Web blocks: layers",
      "Generated by `npm run gen`. Do not edit by hand.",
-     "a73220fb8d1b5293",
+     "51924388839b77ed",
      "craft",
-     3121
+     3273
     ],
     "media.md": [
      "Web blocks: media",
@@ -43766,37 +44059,37 @@
     "pictures.md": [
      "Web blocks: pictures",
      "Generated by `npm run gen`. Do not edit by hand.",
-     "222c3fa18f977587",
+     "6706084a4d8dea3e",
      "craft",
-     7830
+     13190
     ],
     "placeable.md": [
      "Web page build: the gates and the blocks",
      "Generated by `npm run gen` from the block catal...",
-     "93ee5fb625101232",
+     "876c2d1d5aac5ff3",
      "rules",
-     31261
+     40721
     ],
     "scene.md": [
      "Web blocks: scene",
      "Generated by `npm run gen`. Do not edit by hand.",
-     "8cdebc419e79ea86",
+     "f6c646259bcaf3ef",
      "craft",
-     12170
+     12368
     ],
     "scroll.md": [
      "Web blocks: scroll",
      "Generated by `npm run gen`. Do not edit by hand.",
-     "540e2c3da5afee6a",
+     "8cc5072a31b364ae",
      "craft",
-     2118
+     2146
     ],
     "shaders.md": [
      "Web blocks: shaders",
      "Generated by `npm run gen`. Do not edit by hand.",
-     "ba46dea6b94f38ce",
+     "318ee31e05b681cb",
      "craft",
-     14917
+     20138
     ],
     "style.md": [
      "Web blocks: style",
@@ -43808,9 +44101,9 @@
     "text.md": [
      "Web blocks: text",
      "Generated by `npm run gen`. Do not edit by hand.",
-     "766ad18d33705225",
+     "7319d8bea5146bea",
      "craft",
-     3621
+     3657
     ],
     "type.md": [
      "Web blocks: type",
@@ -43822,16 +44115,16 @@
     "ui.md": [
      "Web blocks: ui",
      "Generated by `npm run gen`. Do not edit by hand.",
-     "8b13d7346f914138",
+     "da7afc780847e678",
      "craft",
-     6992
+     7043
     ],
     "utility.md": [
      "Web blocks: utility",
      "Generated by `npm run gen`. Do not edit by hand.",
-     "b5a45cc395202771",
+     "ec80eec823c582cb",
      "craft",
-     858
+     919
     ]
    },
    "web-developer": {

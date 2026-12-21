@@ -80,7 +80,7 @@ Props (JSON):
 - `mode` (string, default `mark`): Mark phrases or focus words. values:
   mark, focus
 - `kind` (string, default `highlight`): Mark style. values: highlight,
-  underline
+  underline, strike
 - `duration` (integer, default `700`): Mark sweep in ms. values: 200 to
   2000
 - `interval` (integer, default `1400`): Focus: ms on each word. values:

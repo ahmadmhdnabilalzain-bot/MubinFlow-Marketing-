@@ -5,82 +5,13 @@
   "only. Check 11 fails on a drop not listed here, and on a row here",
   "that the card now carries (remove it). The list only shrinks:",
   "`node tools/pool.mjs fidelity` lists the clauses behind it for the",
-  "lead; fix the card, then drop the row."
+  "lead; fix the card, then drop the row. `noise` holds the hits that",
+  "are only fragments of a split owner quote: id, fingerprint, reason."
  ],
  "known": {
-  "4cp": [
-   "i9f4p1"
-  ],
-  "4dc": [
-   "wsuw4w"
-  ],
-  "4dq": [
-   "uvm9ml"
-  ],
-  "4eb": [
-   "gkpa5j"
-  ],
-  "4ec": [
-   "3jy8u3"
-  ],
-  "4fu": [
-   "6g9y6u"
-  ],
-  "4fz": [
-   "mu5qbj",
-   "ncxzcl"
-  ],
-  "4ga": [
-   "cbeq3z",
-   "5iy7is"
-  ],
-  "4gb": [
-   "4psa1j",
-   "o1qvqh"
-  ],
-  "4gc": [
-   "1her8wk",
-   "1rvhgfe",
-   "2rsdpz"
-  ],
-  "4gi": [
-   "10x0dhn"
-  ],
-  "4gr": [
-   "1clfltr"
-  ],
   "4gv": [
    "qaqyn5",
    "12ntkfh"
-  ],
-  "4gx": [
-   "6ufeiv",
-   "1hv776w"
-  ],
-  "4hi": [
-   "kmtj9y",
-   "kmtj9y",
-   "k965hx",
-   "1lyopgh"
-  ],
-  "4hq": [
-   "1ncqqc9"
-  ],
-  "4hr": [
-   "1ont6zm"
-  ],
-  "4ht": [
-   "103qbj2"
-  ],
-  "4hu": [
-   "qxjd4q"
-  ],
-  "4hw": [
-   "1t0kr3f"
-  ],
-  "4hz": [
-   "11icu6n",
-   "1hhp6tt"
   ],
   "4in": [
    "yjcho1"
@@ -108,20 +39,8 @@
    "1dwpt39",
    "tmly7l"
   ],
-  "4jz": [
-   "31y2q9",
-   "1thbh9s",
-   "1a1vgff"
-  ],
-  "4ke": [
-   "rk0530",
-   "zw6kw5"
-  ],
   "4kh": [
    "cfw8r6"
-  ],
-  "4ku": [
-   "ieig3n"
   ],
   "4kz": [
    "yiykqv",
@@ -141,21 +60,12 @@
    "xituub",
    "thpnvk"
   ],
-  "4lq": [
-   "uz0dw1",
-   "znooft"
-  ],
   "4mb": [
-   "1ik26o4",
-   "1sexvt7",
    "1qwcgax"
   ],
   "4mg": [
    "1ww9slu",
    "s4k6fu"
-  ],
-  "4mt": [
-   "1xo4vyh"
   ],
   "4mw": [
    "1xn9dxn"
@@ -163,103 +73,32 @@
   "4ng": [
    "ndl55b"
   ],
-  "4nm": [
-   "z1s9vr"
-  ],
-  "4nr": [
-   "11y2yf4",
-   "fssvnp"
-  ],
-  "4nt": [
-   "yiyoci"
-  ],
-  "4pc": [
-   "ow4trs"
-  ],
-  "4ph": [
-   "a70f86"
-  ],
-  "4pi": [
-   "w9akar",
-   "1cgl816"
-  ],
   "4pj": [
    "hyou3g",
    "2nms7p"
   ],
-  "4pk": [
-   "13x1ycx"
-  ],
-  "4pu": [
-   "19223pq"
-  ],
-  "4px": [
-   "os2sem"
-  ],
-  "4qp": [
-   "1w5ou1w"
-  ],
-  "4ro": [
-   "c29qoq"
-  ],
   "4rz": [
    "2wqe1w"
-  ],
-  "4sf": [
-   "1dwg2h4",
-   "13d5rbs",
-   "1yirqc2"
-  ],
-  "4sn": [
-   "1ehcykk"
-  ],
-  "4so": [
-   "zlrgnc"
-  ],
-  "4su": [
-   "1rna4kx"
-  ],
-  "4ta": [
-   "76j2xj"
-  ],
-  "4tb": [
-   "kqp19d"
-  ],
-  "4tc": [
-   "1286di1"
-  ],
-  "4tq": [
-   "10nez9"
-  ],
-  "4uc": [
-   "qwvj6k"
-  ],
-  "4uk": [
-   "1hwepp1"
-  ],
-  "4um": [
-   "apyrug"
-  ],
-  "4un": [
-   "1bdm5kn",
-   "14svrsp"
-  ],
-  "4vf": [
-   "brvkmc",
-   "1d324f0"
-  ],
-  "4vk": [
-   "45h",
-   "18gs39r"
-  ],
-  "4vz": [
-   "1p4tsz7"
-  ],
-  "4wb": [
-   "1qewli1"
   ],
   "4wf": [
    "1tseg0g"
   ]
+ },
+ "noise": {
+  "4dq": {
+   "uvm9ml": "fragment of a split owner quote; card has it whole"
+  },
+  "4eb": {
+   "gkpa5j": "tail of one owner quote; scope all applies it"
+  },
+  "4ec": {
+   "3jy8u3": "fragment of a split owner quote"
+  },
+  "4fu": {
+   "6g9y6u": "closing words of one owner sentence"
+  },
+  "4nt": {
+   "yiyoci": "empty list marker in the ledger text, no rule"
+  }
  }
 }

@@ -7,12 +7,19 @@ import { extraMountShader } from "@src/shader-extra/src/mount";
 import { layer, type Adapter } from "./core";
 
 const make = (mount: any): Adapter => (host, props, env) => {
-  const { shader, look, ...rest } = props;
+  const { shader, look, pointer, ...rest } = props;
   if (look && !marketingShaderLooks(shader).some((l) => l.id === look))
     throw new Error(`the look ${look} is not one of ${shader}`);
   const settings = look ? { ...rest, ...marketingShaderLookSettings(look) }
     : rest;
-  mount(layer(host), shader, { settings, reducedMotion: env.reducedMotion });
+  const m = mount(layer(host), shader, { settings,
+    pointer: env.reducedMotion ? "off" : pointer,
+    reducedMotion: env.reducedMotion });
+  let now = settings;
+  // scene-variables drives this shader through patch (stage/bind.ts)
+  (host as any).__mfShader = { patch: (s: Record<string, unknown>) => {
+    now = { ...now, ...s }; m.update(now); } };
+  document.dispatchEvent(new Event("mf:shader-ready"));
 };
 export const shaderLib = make(marketingMountShader);
 export const shaderExtra = make(extraMountShader);

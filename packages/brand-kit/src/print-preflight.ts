@@ -56,12 +56,14 @@ export function structureCheck(pdf: Buffer): Check {
   return mk("PDF/X structure", bad, "boxes, intent and CMYK present");
 }
 
+export const bleedCheck = (bleed: number): Check => mk("bleed",
+  bleed > 0 && bleed < 3 ? [`bleed ${bleed} mm is under 3 mm`] : [],
+  bleed === 0 ? "no bleed asked for" : `bleed ${bleed} mm`);
+
 export function preflight(job: PrintJob, pdf: Buffer,
   p: PrintProfile): Check[] {
   const c = [resolutionCheck(job.images), inkCheck(pdf, p),
     structureCheck(pdf)];
-  c.push(mk("bleed", job.bleed > 0 && job.bleed < 3 ?
-    [`bleed ${job.bleed} mm is under 3 mm`] : [],
-  job.bleed === 0 ? "no bleed asked for" : `bleed ${job.bleed} mm`));
+  c.push(bleedCheck(job.bleed));
   return c;
 }

@@ -148,8 +148,8 @@ export async function assemble(html, ctx) {
   const out = assembledFaults(head(done.html, tag), ctx.dir, lim);
   return out.length ? { ok: false, faults: out } : { ok: true,
     html: head(done.html, tag), baked: made.baked,
-    blocks: [...new Set(mounts.map((m) => m.id)), ...made.baked.map(
-      (b) => b.id)],
+    blocks: [...new Set([...mounts.map((m) => m.id),
+      ...made.baked.map((b) => b.id)])],
     runtime: { file: RUNTIME, hash, gzip: zlib.gzipSync(code).length,
       bytes: code.length }, declared: declared(rows) };
 }

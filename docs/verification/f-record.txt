@@ -1,0 +1,67 @@
+f-record proof, 2026-12-21: free run, fake fal doors, real ffmpeg lavfi clips,
+real madeRecord (packages/media-gen provenance.ts). No fal call.
+cmd: node --import tsx tools/genfilm-proof-b.mjs record
+
+film: spoken shot s1 (retaken once), silent shot s2; real
+madeRecord (provenance.ts), fake fal doors, real lavfi clips.
+records written: p1-s1-take1.record.json p1-s1-take2.record.json p1-s1.record.json p1-s2.record.json p1.record.json
+in the files of the piece (the zip): p1-s1-take1.mp4 p1-s1-take2.mp4 p1-s1.record.json p1-s1-take1.record.json p1-s1-take2.record.json p1-s2.record.json p1.record.json
+--- p1-s1.record.json
+{
+ "record": "made-content",
+ "version": 1,
+ "made": true,
+ "provider": "fal",
+ "model": "happy_wan",
+ "kind": "video",
+ "piece": "p1",
+ "stepId": "p1-s1",
+ "component": "generated-film",
+ "requestSheetHash": "a600917065d4faed9cac3639db7213b9ea59c789d10e8037eff500cc2a1ff058",
+ "resultHash": "4f5b00064199fd73d88f242ba391181a9a93e8876c37bea512248673a4aa1482",
+ "cost": 400000,
+ "costBasis": "by table",
+ "currency": "USD",
+ "priceTableReadAt": "2026-12-18",
+ "mark": "the provider's pages state no mark embedded in this output",
+ "at": "2026-12-21T08:00:00.000Z",
+ "modelReported": "not reported by the provider",
+ "purpose": "finished",
+ "chosenBy": "request",
+ "shot": "s1",
+ "take": 2,
+ "edits": []
+}
+
+--- p1.record.json
+{
+ "record": "made-content",
+ "version": 1,
+ "made": true,
+ "provider": "fal",
+ "model": "happy_wan",
+ "kind": "video",
+ "piece": "p1",
+ "stepId": "p1",
+ "component": "generated-film",
+ "requestSheetHash": "660060ec61ddf748627bbfee038b144d2cff7824febe06a0571d5f1822224a88",
+ "resultHash": "49d8f7acea951a3783862f3360efbacc889c88a2d221c1a6fb31e19dcae70d51",
+ "cost": 550000,
+ "costBasis": "by table",
+ "currency": "USD",
+ "priceTableReadAt": "2026-12-18",
+ "mark": "the provider's pages state no mark embedded in this output",
+ "at": "2026-12-21T08:00:00.000Z",
+ "modelReported": "not reported by the provider",
+ "purpose": "finished",
+ "chosenBy": "request",
+ "assembled": [
+  "s1",
+  "s2"
+ ],
+ "edits": [
+  "shots joined"
+ ]
+}
+
+order words and secrets found in any record (must be none): []

@@ -5,36 +5,39 @@ token is counted as four characters unless a line says it was measured.
 
 ## What was upgraded (from git)
 
-76 commits touched the pool's map, scope, cards or door in the last day:
-- Fix suite 3b: web segment under cap, rival references with sectors, 250-line
-  limit, option-keep, UAE-only evidence text
+112 commits touched the pool's map, scope, cards or door in the last day:
+- Merge signage, packaging, naming, seo-weekly, mockup-still, image-look,
+  card-fix; regenerate
+- Build parity-relight-order: tri light, light prop on the order, depth bake
+- Re-ingest the caption-craft note on the merged base
+- Build parity-stack-layers: video and 3D scene layers in a stack, with
+  effects
+- Build parity-mark-3d: a client's SVG mark extruded to a model on a turning
+  stage
+- Build parity-image-look: any of the 84 looks on a picture of the order
+- Build parity-mockup-still: the client's picture printed on a mockup recipe
+- Card fidelity: 65 clauses carried, 41 left under the website digest limit
+- Ingest the reframe note for social-campaigns
+- Add the reframe and beat-cuts craft note, ingested for social-content and
+  social-campaigns
 - Regenerate pool ingests after the merge
-- Serve the pace and export reviews to social content as well
-- Adopt pace review, export review and transition timings
-- Build parity-particle-path: particles form an SVG path of the client's mark
-- Build parity-video-fx-extra: motion blur and CRT on a clip
-- Pool checks: card fidelity, superseded rules, token-true door sizes
-- Regenerate after fix-ui-bans-orders
-- Record the proposal-draft pool ingests
-- Regenerate after merging six units
-- Split the proposal step: proposal-draft (scope) then costed proposal after
-  cost-model
-- Regenerate after gap-cursors and gap-ban-fit-a
+- Parity audit web-b and web-c; strike marks, page keys and sticker corner
+  reach orders
 
-Ingest journal: 212 ingests on 2026-12-20, 2026-12-21.
+Ingest journal: 251 ingests on 2026-12-20, 2026-12-21.
 
 ## What it includes
 
-4848 sources, 27176 KB.
+4884 sources, 27335 KB.
 
 | segment | sources | size |
 | --- | --- | --- |
-| rules | 30 | 263 KB |
-| craft | 1683 | 10733 KB |
+| rules | 30 | 272 KB |
+| craft | 1705 | 10823 KB |
 | taste | 93 | 292 KB |
-| studies | 2744 | 14250 KB |
+| studies | 2758 | 14310 KB |
 | review-bar | 238 | 1243 KB |
-| order-steps | 60 | 395 KB |
+| order-steps | 60 | 396 KB |
 
 - rules: Ban lists, standards and owner rules binding every output
 - craft: How the work is made: playbooks, frameworks, matrices
@@ -45,8 +48,8 @@ Ingest journal: 212 ingests on 2026-12-20, 2026-12-21.
 
 ## Common knowledge copied into it
 
-1776 sources (10530 KB) are common to every service and copied into this one;
-2320 (12120 KB) are shared with some services; 752 (4526 KB) are this
+1776 sources (10531 KB) are common to every service and copied into this one;
+2356 (12258 KB) are shared with some services; 752 (4546 KB) are this
 service's own.
 - docs/standards/judge-standards.md (146 KB)
 - skills/measurement/sources.md (124 KB)
@@ -59,18 +62,18 @@ service's own.
 The door: every call of the service carries 38 rule and order-step files
 whole, then the map of the six segments, as one stable prefix before the cache
 boundary. Maker, reviewer, judge and chat seats carry the same prefix.
-Rule cards: 132 cards of 125 owner rules (11934 characters) bind this service;
+Rule cards: 136 cards of 125 owner rules (12419 characters) bind this service;
 the doors carry the cards.
 Retrieval: the passages that match the task ride in the message, after the
 cached prefix; a seat with a shell may open a segment or read a source.
 
 | step | size | tokens (about) |
 | --- | --- | --- |
-| make | 449 KB | 114817 |
-| review | 274 KB | 70249 |
-| plan | 239 KB | 61296 |
-| study | 590 KB | 151130 |
-| all | 232 KB | 59406 |
+| make | 460 KB | 117850 |
+| review | 284 KB | 72614 |
+| plan | 249 KB | 63661 |
+| study | 601 KB | 153946 |
+| all | 241 KB | 61771 |
 
 - make opens: rules, craft, taste
 - review opens: rules, review-bar, taste
@@ -101,10 +104,10 @@ Left out of the pool on purpose:
 
 | part | characters | tokens (about) |
 | --- | --- | --- |
-| stable door prefix (cached) | 372693 | 93173 |
+| stable door prefix (cached) | 382670 | 95668 |
 | pack list after it | 462 | 116 |
 
-By size, 93.1 per cent of a call is the stable prefix, which a warm call reads
+By size, 93.3 per cent of a call is the stable prefix, which a warm call reads
 from the cache; the rest is a 2,000 character message and about 25000
 characters of passages found for the task.
 

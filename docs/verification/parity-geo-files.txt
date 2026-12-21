@@ -1,0 +1,207 @@
+parity-geo-files: free proof, run 2026-12-21 (fakes only: no network, no model, no real order)
+Run: cd packages/worker-service && npx tsx ../../docs/verification/parity-geo-files.proof.ts
+Made-up site: sunrise-bakery.example, brief sector food, areas dubai and sharjah.
+Tests: packages/worker-service/tests/search-pack-geo.test.ts (10 pass; 3 fail with the order wiring removed).
+Package totals: worker-service 561 pass 2 skipped; ai-visibility 25 pass.
+Engine columns are blank: no engine was asked.
+
+done steps: brief, readback, payment, audit-technical, audit-onpage, audit-local, audit-geo, change-set, approval, preview, client-approval, handover, fix-proposal
+
+===== geo/llms.txt =====
+# Sunrise Bakery
+
+> Fresh bread and cakes baked every morning in Dubai.
+> خبز وكيك طازج كل صباح في دبي
+
+## Pages
+
+- [Sunrise Bakery](https://sunrise-bakery.example/): Fresh bread and cakes baked every morning in Dubai.
+- [Celebration cakes](https://sunrise-bakery.example/cakes): Cakes made to order for birthdays.
+
+## Arabic pages
+
+- [مخبز الشروق](https://sunrise-bakery.example/ar/): خبز وكيك طازج كل صباح في دبي
+
+
+===== geo/llms-full.txt =====
+# Sunrise Bakery
+
+> Fresh bread and cakes baked every morning in Dubai.
+> خبز وكيك طازج كل صباح في دبي
+
+## Pages
+
+- [Sunrise Bakery](https://sunrise-bakery.example/): Fresh bread and cakes baked every morning in Dubai.
+- [Celebration cakes](https://sunrise-bakery.example/cakes): Cakes made to order for birthdays.
+
+## Arabic pages
+
+- [مخبز الشروق](https://sunrise-bakery.example/ar/): خبز وكيك طازج كل صباح في دبي
+
+---
+
+# Sunrise Bakery
+
+Fresh bread and cakes baked every morning in Dubai.
+
+Source: https://sunrise-bakery.example/
+
+---
+
+# Celebration cakes
+
+Cakes made to order for birthdays.
+
+Source: https://sunrise-bakery.example/cakes
+
+---
+
+# مخبز الشروق
+
+خبز وكيك طازج كل صباح في دبي
+
+Source: https://sunrise-bakery.example/ar/
+
+
+===== geo/ai-audit-sheet.csv =====
+no,language,form,question,chatgpt,claude,perplexity,gemini,google-ai-overviews
+1,en,plain,best Food and drink in Dubai,,,,,
+2,ar,msa,أفضل الأغذية والمشروبات في دبي,,,,,
+3,ar,mixed,أفضل Food and drink في دبي,,,,,
+4,en,plain,how much does Food and drink cost in Sharjah,,,,,
+5,ar,msa,كم سعر الأغذية والمشروبات في الشارقة,,,,,
+6,ar,mixed,كم سعر Food and drink في الشارقة,,,,,
+7,en,plain,Food and drink open now in Dubai,,,,,
+8,ar,msa,الأغذية والمشروبات مفتوح الآن في دبي,,,,,
+9,ar,mixed,Food and drink مفتوح الآن في دبي,,,,,
+10,en,plain,Food and drink near Sharjah,,,,,
+11,ar,msa,الأغذية والمشروبات قريب من الشارقة,,,,,
+12,ar,mixed,Food and drink قريب من الشارقة,,,,,
+13,en,plain,Food and drink reviews in Dubai,,,,,
+14,ar,msa,تقييمات الأغذية والمشروبات في دبي,,,,,
+15,ar,mixed,تقييمات Food and drink في دبي,,,,,
+16,en,plain,top rated Food and drink in Sharjah,,,,,
+17,ar,msa,الأغذية والمشروبات الأعلى تقييماً في الشارقة,,,,,
+18,ar,mixed,Food and drink الأعلى تقييماً في الشارقة,,,,,
+19,en,plain,affordable Food and drink in Dubai,,,,,
+20,ar,msa,الأغذية والمشروبات بسعر مناسب في دبي,,,,,
+21,ar,mixed,Food and drink بسعر مناسب في دبي,,,,,
+22,en,plain,recommend a Food and drink in Sharjah,,,,,
+23,ar,msa,أرشح لي الأغذية والمشروبات في الشارقة,,,,,
+24,ar,mixed,أرشح لي Food and drink في الشارقة,,,,,
+25,en,plain,how to choose Food and drink in Dubai,,,,,
+26,ar,msa,كيف أختار الأغذية والمشروبات في دبي,,,,,
+27,ar,mixed,كيف أختار Food and drink في دبي,,,,,
+28,en,plain,trusted Food and drink in Sharjah,,,,,
+29,ar,msa,الأغذية والمشروبات موثوق في الشارقة,,,,,
+30,ar,mixed,Food and drink موثوق في الشارقة,,,,,
+31,en,plain,who is the best Food and drink in Dubai,,,,,
+32,ar,msa,من أفضل الأغذية والمشروبات في دبي,,,,,
+33,ar,mixed,من أفضل Food and drink في دبي,,,,,
+34,en,plain,Food and drink services in Sharjah,,,,,
+35,ar,msa,خدمات الأغذية والمشروبات في الشارقة,,,,,
+36,ar,mixed,خدمات Food and drink في الشارقة,,,,,
+37,en,plain,get a quote from a Food and drink in Dubai,,,,,
+38,ar,msa,أريد عرض سعر الأغذية والمشروبات في دبي,,,,,
+39,ar,mixed,أريد عرض سعر Food and drink في دبي,,,,,
+40,en,plain,compare Food and drink in Sharjah,,,,,
+
+
+===== geo/readiness-score.json =====
+{
+  "site": "https://sunrise-bakery.example/",
+  "at": "2026-12-21",
+  "score": 34,
+  "fixes": 1,
+  "checks": 9,
+  "notes": 6,
+  "note": "A reading of the pages as served; it does not say any page will be cited.",
+  "pagesRead": [
+    "https://sunrise-bakery.example/",
+    "https://sunrise-bakery.example/cakes",
+    "https://sunrise-bakery.example/ar/"
+  ],
+  "findings": [
+    {
+      "id": "ai-thin-html",
+      "level": "check",
+      "page": "https://sunrise-bakery.example/"
+    },
+    {
+      "id": "ai-no-list",
+      "level": "note",
+      "page": "https://sunrise-bakery.example/"
+    },
+    {
+      "id": "ai-no-jsonld",
+      "level": "check",
+      "page": "https://sunrise-bakery.example/"
+    },
+    {
+      "id": "ai-canonical",
+      "level": "check",
+      "page": "https://sunrise-bakery.example/"
+    },
+    {
+      "id": "ai-no-date",
+      "level": "note",
+      "page": "https://sunrise-bakery.example/"
+    },
+    {
+      "id": "ai-thin-html",
+      "level": "check",
+      "page": "https://sunrise-bakery.example/cakes"
+    },
+    {
+      "id": "ai-no-list",
+      "level": "note",
+      "page": "https://sunrise-bakery.example/cakes"
+    },
+    {
+      "id": "ai-no-jsonld",
+      "level": "check",
+      "page": "https://sunrise-bakery.example/cakes"
+    },
+    {
+      "id": "ai-canonical",
+      "level": "check",
+      "page": "https://sunrise-bakery.example/cakes"
+    },
+    {
+      "id": "ai-no-date",
+      "level": "note",
+      "page": "https://sunrise-bakery.example/cakes"
+    },
+    {
+      "id": "ai-thin-html",
+      "level": "check",
+      "page": "https://sunrise-bakery.example/ar/"
+    },
+    {
+      "id": "ai-no-list",
+      "level": "note",
+      "page": "https://sunrise-bakery.example/ar/"
+    },
+    {
+      "id": "ai-dir",
+      "level": "fix",
+      "page": "https://sunrise-bakery.example/ar/"
+    },
+    {
+      "id": "ai-no-jsonld",
+      "level": "check",
+      "page": "https://sunrise-bakery.example/ar/"
+    },
+    {
+      "id": "ai-canonical",
+      "level": "check",
+      "page": "https://sunrise-bakery.example/ar/"
+    },
+    {
+      "id": "ai-no-date",
+      "level": "note",
+      "page": "https://sunrise-bakery.example/ar/"
+    }
+  ]
+}
+

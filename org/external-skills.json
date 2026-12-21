@@ -746,6 +746,769 @@
         "managing-director",
         "marketing-strategist"
       ]
+    },
+    {
+      "name": "blender-core",
+      "source": {
+        "repo": "EL4CTEO/blender-skills",
+        "path": "skills/blender-core",
+        "commit": "164b01d081a3a45920402b527c0dddb4b02a3b14"
+      },
+      "fetched": "2026-12-21",
+      "licence": "MIT",
+      "licenceFile": "LICENSE",
+      "files": [
+        {
+          "path": "LICENSE",
+          "sha256":
+            "d81d0037e3a29a01ccfefaae420d5ba73e905cabf3995700e9075c7205c06cc5",
+          "upstream":
+            "d81d0037e3a29a01ccfefaae420d5ba73e905cabf3995700e9075c7205c06cc5"
+        },
+        {
+          "path": "PROVENANCE.md",
+          "sha256":
+            "6abd2da852a2874e8de2c9ae495920ab0eef0b5d3319ea620f43a9670cef98ad"
+        },
+        {
+          "path": "SKILL.md",
+          "sha256":
+            "e4e0b1a2f5a65da6f0668643ad5cc184261282f9df9c0c77aedf55fc487a60d8",
+          "upstream":
+            "e4e0b1a2f5a65da6f0668643ad5cc184261282f9df9c0c77aedf55fc487a60d8"
+        },
+        {
+          "path": "references/api-changes-5x.md",
+          "sha256":
+            "c66bb03897a49b714b5d1d4a8899b1c077b018de6f9bf5fce74c7179a5a8797e",
+          "upstream":
+            "8903912b6bda5e40e5c84debb422d907719b138f584910ae30c1fa1ad3910d5d"
+        },
+        {
+          "path": "references/bpy-patterns.md",
+          "sha256":
+            "db076119575c59102a916e5cfa24e082fc271e043b6e45acbd505aaa311891ae",
+          "upstream":
+            "db076119575c59102a916e5cfa24e082fc271e043b6e45acbd505aaa311891ae"
+        },
+        {
+          "path": "references/workflows.md",
+          "sha256":
+            "a710ca48cfdd039905a3c37fcdb7ca329a7d7dbe7edc0fbe3d8a8a0f5b185d47",
+          "upstream":
+            "47a94e3b46a2a8e2652b4da956807837ad075acfda3245ed9013cda85b0d7027"
+        },
+        {
+          "path": "scripts/_bpyx.py",
+          "sha256":
+            "9f7934d3cc15d8da31c0a737290fab3e18fa0b64f11f3aba2c4c68a629f281bc",
+          "upstream":
+            "9f7934d3cc15d8da31c0a737290fab3e18fa0b64f11f3aba2c4c68a629f281bc"
+        },
+        {
+          "path": "scripts/env_report.py",
+          "sha256":
+            "56dd4bc57d19ccadebd08b78b441deb66c64347e6a2a8dce5d7c178b110175ea",
+          "upstream":
+            "56dd4bc57d19ccadebd08b78b441deb66c64347e6a2a8dce5d7c178b110175ea"
+        },
+        {
+          "path": "scripts/run_in_blender.py",
+          "sha256":
+            "6f78a6a3e5ce57bee08ce928d38b4db31a9de4fa54c318505aa1195eb90e8de7",
+          "upstream":
+            "6f78a6a3e5ce57bee08ce928d38b4db31a9de4fa54c318505aa1195eb90e8de7"
+        },
+        {
+          "path": "scripts/skill_aliases.txt",
+          "sha256":
+            "8eb684272aed2a1a77dd64d4f1fb06bab6eea1707ee60b0376f47c3c4447c7aa",
+          "upstream":
+            "8eb684272aed2a1a77dd64d4f1fb06bab6eea1707ee60b0376f47c3c4447c7aa"
+        }
+      ],
+      "removed": [
+        {
+          "file": "references/workflows.md",
+          "line": 22,
+          "kind": "download",
+          "why": "a heading that the deny list reads as advice to download"
+        },
+        {
+          "file": "references/api-changes-5x.md",
+          "line": 92,
+          "kind": "database",
+          "why": "a table row that the deny list reads as a database query"
+        }
+      ],
+      "agents": [
+        "colourist",
+        "compositor",
+        "creative-director",
+        "film-editor",
+        "film-producer",
+        "generation-specialist",
+        "quality-reviewer",
+        "web-developer"
+      ]
+    },
+    {
+      "name": "blender-animation",
+      "source": {
+        "repo": "EL4CTEO/blender-skills",
+        "path": "skills/blender-animation",
+        "commit": "164b01d081a3a45920402b527c0dddb4b02a3b14"
+      },
+      "fetched": "2026-12-21",
+      "licence": "MIT",
+      "licenceFile": "LICENSE",
+      "files": [
+        {
+          "path": "LICENSE",
+          "sha256":
+            "d81d0037e3a29a01ccfefaae420d5ba73e905cabf3995700e9075c7205c06cc5",
+          "upstream":
+            "d81d0037e3a29a01ccfefaae420d5ba73e905cabf3995700e9075c7205c06cc5"
+        },
+        {
+          "path": "PROVENANCE.md",
+          "sha256":
+            "f5bbf27a1f69ab5b83d11f3f42564f237e9425602a0a65ced61254b4ae2f3e65"
+        },
+        {
+          "path": "SKILL.md",
+          "sha256":
+            "1db9d286127ee2f97432434dc3cd03ea2d5029c66c766316342e761fe91bb550",
+          "upstream":
+            "1db9d286127ee2f97432434dc3cd03ea2d5029c66c766316342e761fe91bb550"
+        },
+        {
+          "path": "scripts/_bpyx.py",
+          "sha256":
+            "9f7934d3cc15d8da31c0a737290fab3e18fa0b64f11f3aba2c4c68a629f281bc",
+          "upstream":
+            "9f7934d3cc15d8da31c0a737290fab3e18fa0b64f11f3aba2c4c68a629f281bc"
+        },
+        {
+          "path": "scripts/bake_action.py",
+          "sha256":
+            "57568399d6d9d8bf95b27863a5a74cf4c2fda44e9faa37bdd176e346c4af32dc",
+          "upstream":
+            "57568399d6d9d8bf95b27863a5a74cf4c2fda44e9faa37bdd176e346c4af32dc"
+        },
+        {
+          "path": "scripts/loop_check.py",
+          "sha256":
+            "2a062c5a78715d7988ffe80ea2451c531ac4377c300dcf0c4a65f61315832457",
+          "upstream":
+            "2a062c5a78715d7988ffe80ea2451c531ac4377c300dcf0c4a65f61315832457"
+        },
+        {
+          "path": "scripts/retarget.py",
+          "sha256":
+            "603133e92c7c233069b5ca7d7e067dbd66452cef37d692d287486ca13f14c4f3",
+          "upstream":
+            "603133e92c7c233069b5ca7d7e067dbd66452cef37d692d287486ca13f14c4f3"
+        }
+      ],
+      "agents": [
+        "colourist",
+        "compositor",
+        "creative-director",
+        "film-editor",
+        "film-producer",
+        "generation-specialist",
+        "quality-reviewer",
+        "web-developer"
+      ]
+    },
+    {
+      "name": "blender-camera-framing",
+      "source": {
+        "repo": "EL4CTEO/blender-skills",
+        "path": "skills/blender-camera-framing",
+        "commit": "164b01d081a3a45920402b527c0dddb4b02a3b14"
+      },
+      "fetched": "2026-12-21",
+      "licence": "MIT",
+      "licenceFile": "LICENSE",
+      "files": [
+        {
+          "path": "LICENSE",
+          "sha256":
+            "d81d0037e3a29a01ccfefaae420d5ba73e905cabf3995700e9075c7205c06cc5",
+          "upstream":
+            "d81d0037e3a29a01ccfefaae420d5ba73e905cabf3995700e9075c7205c06cc5"
+        },
+        {
+          "path": "PROVENANCE.md",
+          "sha256":
+            "d20d8b6f55cf2fa1d28bff7e643b20df19700a44e348c65e7c4bf484714326c2"
+        },
+        {
+          "path": "SKILL.md",
+          "sha256":
+            "67525faafe6c16f05c9fcd314079ffd7e5afd33bafd657ca373e471688e7e575",
+          "upstream":
+            "67525faafe6c16f05c9fcd314079ffd7e5afd33bafd657ca373e471688e7e575"
+        },
+        {
+          "path": "scripts/_bpyx.py",
+          "sha256":
+            "9f7934d3cc15d8da31c0a737290fab3e18fa0b64f11f3aba2c4c68a629f281bc",
+          "upstream":
+            "9f7934d3cc15d8da31c0a737290fab3e18fa0b64f11f3aba2c4c68a629f281bc"
+        },
+        {
+          "path": "scripts/camera_frame.py",
+          "sha256":
+            "792bfdd22378f8d0d023ea896463c29ad43f6a2e5744217c30a6fca2bce88ea7",
+          "upstream":
+            "792bfdd22378f8d0d023ea896463c29ad43f6a2e5744217c30a6fca2bce88ea7"
+        }
+      ],
+      "agents": [
+        "colourist",
+        "compositor",
+        "creative-director",
+        "film-editor",
+        "film-producer",
+        "generation-specialist",
+        "quality-reviewer",
+        "web-developer"
+      ]
+    },
+    {
+      "name": "blender-lighting-lookdev",
+      "source": {
+        "repo": "EL4CTEO/blender-skills",
+        "path": "skills/blender-lighting-lookdev",
+        "commit": "164b01d081a3a45920402b527c0dddb4b02a3b14"
+      },
+      "fetched": "2026-12-21",
+      "licence": "MIT",
+      "licenceFile": "LICENSE",
+      "files": [
+        {
+          "path": "LICENSE",
+          "sha256":
+            "d81d0037e3a29a01ccfefaae420d5ba73e905cabf3995700e9075c7205c06cc5",
+          "upstream":
+            "d81d0037e3a29a01ccfefaae420d5ba73e905cabf3995700e9075c7205c06cc5"
+        },
+        {
+          "path": "PROVENANCE.md",
+          "sha256":
+            "cb2997ffcaf1fc03ec22c28040c1c15a80b12899bfe2de67480dfc08082a3621"
+        },
+        {
+          "path": "SKILL.md",
+          "sha256":
+            "a02c94462ffa08ca4e05a02583e2ba6b96cec5c69ef2770a4764ea83c76b5e92",
+          "upstream":
+            "a02c94462ffa08ca4e05a02583e2ba6b96cec5c69ef2770a4764ea83c76b5e92"
+        },
+        {
+          "path": "scripts/_bpyx.py",
+          "sha256":
+            "9f7934d3cc15d8da31c0a737290fab3e18fa0b64f11f3aba2c4c68a629f281bc",
+          "upstream":
+            "9f7934d3cc15d8da31c0a737290fab3e18fa0b64f11f3aba2c4c68a629f281bc"
+        },
+        {
+          "path": "scripts/turntable.py",
+          "sha256":
+            "3b171ed1e96fd7dbc0b7d371086a82f8e254727cc83533dbd8b904c53e3087e9",
+          "upstream":
+            "3b171ed1e96fd7dbc0b7d371086a82f8e254727cc83533dbd8b904c53e3087e9"
+        }
+      ],
+      "agents": [
+        "colourist",
+        "compositor",
+        "creative-director",
+        "film-editor",
+        "film-producer",
+        "generation-specialist",
+        "quality-reviewer",
+        "web-developer"
+      ]
+    },
+    {
+      "name": "blender-rendering",
+      "source": {
+        "repo": "EL4CTEO/blender-skills",
+        "path": "skills/blender-rendering",
+        "commit": "164b01d081a3a45920402b527c0dddb4b02a3b14"
+      },
+      "fetched": "2026-12-21",
+      "licence": "MIT",
+      "licenceFile": "LICENSE",
+      "files": [
+        {
+          "path": "LICENSE",
+          "sha256":
+            "d81d0037e3a29a01ccfefaae420d5ba73e905cabf3995700e9075c7205c06cc5",
+          "upstream":
+            "d81d0037e3a29a01ccfefaae420d5ba73e905cabf3995700e9075c7205c06cc5"
+        },
+        {
+          "path": "PROVENANCE.md",
+          "sha256":
+            "bfd792dfea2c9b98e91e6130e78450fc27319bcaa04d2a95a00752f25c26374f"
+        },
+        {
+          "path": "SKILL.md",
+          "sha256":
+            "799bf39d443c26916a3cffdc146efc00bf9406611d6e68e6aa69cd769dfba9bc",
+          "upstream":
+            "799bf39d443c26916a3cffdc146efc00bf9406611d6e68e6aa69cd769dfba9bc"
+        },
+        {
+          "path": "scripts/_bpyx.py",
+          "sha256":
+            "9f7934d3cc15d8da31c0a737290fab3e18fa0b64f11f3aba2c4c68a629f281bc",
+          "upstream":
+            "9f7934d3cc15d8da31c0a737290fab3e18fa0b64f11f3aba2c4c68a629f281bc"
+        },
+        {
+          "path": "scripts/render_batch.py",
+          "sha256":
+            "523712c85887de9abcf18f05a8cc0da43a993977eb5edc58a4ec754c5454dcc5",
+          "upstream":
+            "523712c85887de9abcf18f05a8cc0da43a993977eb5edc58a4ec754c5454dcc5"
+        }
+      ],
+      "agents": [
+        "colourist",
+        "compositor",
+        "creative-director",
+        "film-editor",
+        "film-producer",
+        "generation-specialist",
+        "quality-reviewer",
+        "web-developer"
+      ]
+    },
+    {
+      "name": "blender-compositing",
+      "source": {
+        "repo": "EL4CTEO/blender-skills",
+        "path": "skills/blender-compositing",
+        "commit": "164b01d081a3a45920402b527c0dddb4b02a3b14"
+      },
+      "fetched": "2026-12-21",
+      "licence": "MIT",
+      "licenceFile": "LICENSE",
+      "files": [
+        {
+          "path": "LICENSE",
+          "sha256":
+            "d81d0037e3a29a01ccfefaae420d5ba73e905cabf3995700e9075c7205c06cc5",
+          "upstream":
+            "d81d0037e3a29a01ccfefaae420d5ba73e905cabf3995700e9075c7205c06cc5"
+        },
+        {
+          "path": "PROVENANCE.md",
+          "sha256":
+            "d91e95b10ef4324c2b2ea095cf7e475519c4db528f0ca9a5b9829c3a5d172190"
+        },
+        {
+          "path": "SKILL.md",
+          "sha256":
+            "442b7fc0cf51f4f36933d34fdc0471252b556b577cd63d08747290d29aec3d20",
+          "upstream":
+            "442b7fc0cf51f4f36933d34fdc0471252b556b577cd63d08747290d29aec3d20"
+        },
+        {
+          "path": "scripts/_bpyx.py",
+          "sha256":
+            "9f7934d3cc15d8da31c0a737290fab3e18fa0b64f11f3aba2c4c68a629f281bc",
+          "upstream":
+            "9f7934d3cc15d8da31c0a737290fab3e18fa0b64f11f3aba2c4c68a629f281bc"
+        },
+        {
+          "path": "scripts/composite.py",
+          "sha256":
+            "1389b71e756693686df356f4b926c939f3b17569f0e356a3a214b8b261c5c00d",
+          "upstream":
+            "1389b71e756693686df356f4b926c939f3b17569f0e356a3a214b8b261c5c00d"
+        }
+      ],
+      "agents": [
+        "colourist",
+        "compositor",
+        "creative-director",
+        "film-editor",
+        "film-producer",
+        "generation-specialist",
+        "quality-reviewer",
+        "web-developer"
+      ]
+    },
+    {
+      "name": "blender-export",
+      "source": {
+        "repo": "EL4CTEO/blender-skills",
+        "path": "skills/blender-export-pipelines",
+        "commit": "164b01d081a3a45920402b527c0dddb4b02a3b14"
+      },
+      "fetched": "2026-12-21",
+      "licence": "MIT",
+      "licenceFile": "LICENSE",
+      "files": [
+        {
+          "path": "LICENSE",
+          "sha256":
+            "d81d0037e3a29a01ccfefaae420d5ba73e905cabf3995700e9075c7205c06cc5",
+          "upstream":
+            "d81d0037e3a29a01ccfefaae420d5ba73e905cabf3995700e9075c7205c06cc5"
+        },
+        {
+          "path": "PROVENANCE.md",
+          "sha256":
+            "27c47d2e5b5993b77bf4a5c05fa1b67c03e9eb849d0e2c561a930328cd6456d4"
+        },
+        {
+          "path": "SKILL.md",
+          "sha256":
+            "a751f2aaba780bd79b1bcf91925f47a9bc8ebcd5d74bab6031b5dca641cec025",
+          "upstream":
+            "a751f2aaba780bd79b1bcf91925f47a9bc8ebcd5d74bab6031b5dca641cec025"
+        },
+        {
+          "path": "references/godot-web.md",
+          "sha256":
+            "c9efd058d90279a62144efcbbdbec4ed4aa0b753759599e2ceabc67774e12132",
+          "upstream":
+            "c9efd058d90279a62144efcbbdbec4ed4aa0b753759599e2ceabc67774e12132"
+        },
+        {
+          "path": "references/roblox.md",
+          "sha256":
+            "6f0f207c484d7f18cbfbd99f155699b93611a4270719051714f4432ec3bda675",
+          "upstream":
+            "6f0f207c484d7f18cbfbd99f155699b93611a4270719051714f4432ec3bda675"
+        },
+        {
+          "path": "references/unity.md",
+          "sha256":
+            "6ed7fbaa57f6d8d0bdf87438bfc442bb536465b05459ffebf72b75dfa238d080",
+          "upstream":
+            "6ed7fbaa57f6d8d0bdf87438bfc442bb536465b05459ffebf72b75dfa238d080"
+        },
+        {
+          "path": "references/unreal.md",
+          "sha256":
+            "426ee74fd6ea4b17bb995a2fe9e3a325a15680b2fd941aa3de618f1a4f56c5e9",
+          "upstream":
+            "426ee74fd6ea4b17bb995a2fe9e3a325a15680b2fd941aa3de618f1a4f56c5e9"
+        },
+        {
+          "path": "references/verify-delivery.md",
+          "sha256":
+            "a7ce665d311bc722b74c58157e74e185a64aa4059a31253d6515ad513dfe74a6",
+          "upstream":
+            "a7ce665d311bc722b74c58157e74e185a64aa4059a31253d6515ad513dfe74a6"
+        },
+        {
+          "path": "scripts/_bpyx.py",
+          "sha256":
+            "9f7934d3cc15d8da31c0a737290fab3e18fa0b64f11f3aba2c4c68a629f281bc",
+          "upstream":
+            "9f7934d3cc15d8da31c0a737290fab3e18fa0b64f11f3aba2c4c68a629f281bc"
+        },
+        {
+          "path": "scripts/check_export.py",
+          "sha256":
+            "3ee1ed3e9a5bcfd20174944fb1c129276fc03b10dbf9039bf4ac805970800bb6",
+          "upstream":
+            "3ee1ed3e9a5bcfd20174944fb1c129276fc03b10dbf9039bf4ac805970800bb6"
+        },
+        {
+          "path": "scripts/export_asset.py",
+          "sha256":
+            "278e1181aae4cd121e1e0f16f2daae8a9402a577d8e719bb4455bb8c98df7fe2",
+          "upstream":
+            "278e1181aae4cd121e1e0f16f2daae8a9402a577d8e719bb4455bb8c98df7fe2"
+        }
+      ],
+      "agents": [
+        "colourist",
+        "compositor",
+        "creative-director",
+        "film-editor",
+        "film-producer",
+        "generation-specialist",
+        "quality-reviewer",
+        "web-developer"
+      ]
+    },
+    {
+      "name": "blender-asset-qa",
+      "source": {
+        "repo": "EL4CTEO/blender-skills",
+        "path": "skills/blender-asset-qa",
+        "commit": "164b01d081a3a45920402b527c0dddb4b02a3b14"
+      },
+      "fetched": "2026-12-21",
+      "licence": "MIT",
+      "licenceFile": "LICENSE",
+      "files": [
+        {
+          "path": "LICENSE",
+          "sha256":
+            "d81d0037e3a29a01ccfefaae420d5ba73e905cabf3995700e9075c7205c06cc5",
+          "upstream":
+            "d81d0037e3a29a01ccfefaae420d5ba73e905cabf3995700e9075c7205c06cc5"
+        },
+        {
+          "path": "PROVENANCE.md",
+          "sha256":
+            "3c7470381dbf8508b6e66b2ea959f90a018aa21962819459606bd162c87c4051"
+        },
+        {
+          "path": "SKILL.md",
+          "sha256":
+            "9cb0a903481c70125296b768ece894d1d5970c678f5e022eadd65bd162aa03be",
+          "upstream":
+            "9cb0a903481c70125296b768ece894d1d5970c678f5e022eadd65bd162aa03be"
+        },
+        {
+          "path": "scripts/_bpyx.py",
+          "sha256":
+            "9f7934d3cc15d8da31c0a737290fab3e18fa0b64f11f3aba2c4c68a629f281bc",
+          "upstream":
+            "9f7934d3cc15d8da31c0a737290fab3e18fa0b64f11f3aba2c4c68a629f281bc"
+        },
+        {
+          "path": "scripts/qa_check.py",
+          "sha256":
+            "fa5302032db176530b5e685a896f6fabecd1b3af409dc6fa2ee32baa6b1b8614",
+          "upstream":
+            "fa5302032db176530b5e685a896f6fabecd1b3af409dc6fa2ee32baa6b1b8614"
+        },
+        {
+          "path": "scripts/review_shots.py",
+          "sha256":
+            "4abf32b5926fc78097d2a252afac55dcbfbe200eabd471b669dbfed957bde703",
+          "upstream":
+            "4abf32b5926fc78097d2a252afac55dcbfbe200eabd471b669dbfed957bde703"
+        }
+      ],
+      "agents": [
+        "colourist",
+        "compositor",
+        "creative-director",
+        "film-editor",
+        "film-producer",
+        "generation-specialist",
+        "quality-reviewer",
+        "web-developer"
+      ]
+    },
+    {
+      "name": "blender-geometry-nodes",
+      "source": {
+        "repo": "EL4CTEO/blender-skills",
+        "path": "skills/blender-geometry-nodes",
+        "commit": "164b01d081a3a45920402b527c0dddb4b02a3b14"
+      },
+      "fetched": "2026-12-21",
+      "licence": "MIT",
+      "licenceFile": "LICENSE",
+      "files": [
+        {
+          "path": "LICENSE",
+          "sha256":
+            "d81d0037e3a29a01ccfefaae420d5ba73e905cabf3995700e9075c7205c06cc5",
+          "upstream":
+            "d81d0037e3a29a01ccfefaae420d5ba73e905cabf3995700e9075c7205c06cc5"
+        },
+        {
+          "path": "PROVENANCE.md",
+          "sha256":
+            "d154cff2c265f3da4452f5b797d4fa714975dc2b3f7751658fe43a84d703a928"
+        },
+        {
+          "path": "SKILL.md",
+          "sha256":
+            "c49a76ba0cb1606f81c54f873fce5ecc5257b9f5a78c0ffc3cd0396511ab3c80",
+          "upstream":
+            "c49a76ba0cb1606f81c54f873fce5ecc5257b9f5a78c0ffc3cd0396511ab3c80"
+        },
+        {
+          "path": "references/recipes.md",
+          "sha256":
+            "9c2438db79ca4bcab6a89b62ef0e65868ccf140b4ffc7a7fb42d3ee0265cf976",
+          "upstream":
+            "9c2438db79ca4bcab6a89b62ef0e65868ccf140b4ffc7a7fb42d3ee0265cf976"
+        },
+        {
+          "path": "scripts/_bpyx.py",
+          "sha256":
+            "9f7934d3cc15d8da31c0a737290fab3e18fa0b64f11f3aba2c4c68a629f281bc",
+          "upstream":
+            "9f7934d3cc15d8da31c0a737290fab3e18fa0b64f11f3aba2c4c68a629f281bc"
+        },
+        {
+          "path": "scripts/gn_builder.py",
+          "sha256":
+            "130a8aeda7dc373478ed19ad7f31dfb2dfaaed14a78893f4f52af332c5f5a938",
+          "upstream":
+            "130a8aeda7dc373478ed19ad7f31dfb2dfaaed14a78893f4f52af332c5f5a938"
+        }
+      ],
+      "agents": [
+        "colourist",
+        "compositor",
+        "creative-director",
+        "film-editor",
+        "film-producer",
+        "generation-specialist",
+        "quality-reviewer",
+        "web-developer"
+      ]
+    },
+    {
+      "name": "blender-simulation",
+      "source": {
+        "repo": "EL4CTEO/blender-skills",
+        "path": "skills/blender-simulation",
+        "commit": "164b01d081a3a45920402b527c0dddb4b02a3b14"
+      },
+      "fetched": "2026-12-21",
+      "licence": "MIT",
+      "licenceFile": "LICENSE",
+      "files": [
+        {
+          "path": "LICENSE",
+          "sha256":
+            "d81d0037e3a29a01ccfefaae420d5ba73e905cabf3995700e9075c7205c06cc5",
+          "upstream":
+            "d81d0037e3a29a01ccfefaae420d5ba73e905cabf3995700e9075c7205c06cc5"
+        },
+        {
+          "path": "PROVENANCE.md",
+          "sha256":
+            "667fb3067d33ad76e48505f0b2f8a20b06c182ddf1ec56889dd5fd7485baf001"
+        },
+        {
+          "path": "SKILL.md",
+          "sha256":
+            "17b9ec2b1a4461e3a9e59e1507ee3f47aa18286d5f5a36dd0ada237498a671bb",
+          "upstream":
+            "17b9ec2b1a4461e3a9e59e1507ee3f47aa18286d5f5a36dd0ada237498a671bb"
+        },
+        {
+          "path": "scripts/_bpyx.py",
+          "sha256":
+            "9f7934d3cc15d8da31c0a737290fab3e18fa0b64f11f3aba2c4c68a629f281bc",
+          "upstream":
+            "9f7934d3cc15d8da31c0a737290fab3e18fa0b64f11f3aba2c4c68a629f281bc"
+        },
+        {
+          "path": "scripts/sim_setup.py",
+          "sha256":
+            "076e45d5813de79be843939c994758f2063fbaa50b99b6145041b2ffff92148c",
+          "upstream":
+            "076e45d5813de79be843939c994758f2063fbaa50b99b6145041b2ffff92148c"
+        }
+      ],
+      "agents": [
+        "colourist",
+        "compositor",
+        "creative-director",
+        "film-editor",
+        "film-producer",
+        "generation-specialist",
+        "quality-reviewer",
+        "web-developer"
+      ]
+    },
+    {
+      "name": "blender-video-editing",
+      "source": {
+        "repo": "EL4CTEO/blender-skills",
+        "path": "skills/blender-video-editing",
+        "commit": "164b01d081a3a45920402b527c0dddb4b02a3b14"
+      },
+      "fetched": "2026-12-21",
+      "licence": "MIT",
+      "licenceFile": "LICENSE",
+      "files": [
+        {
+          "path": "LICENSE",
+          "sha256":
+            "d81d0037e3a29a01ccfefaae420d5ba73e905cabf3995700e9075c7205c06cc5",
+          "upstream":
+            "d81d0037e3a29a01ccfefaae420d5ba73e905cabf3995700e9075c7205c06cc5"
+        },
+        {
+          "path": "PROVENANCE.md",
+          "sha256":
+            "d7cb15dbe9725321611cf529519813d22a55ba0df89693a0143821f09cc93010"
+        },
+        {
+          "path": "SKILL.md",
+          "sha256":
+            "a1eb8ac9db06dd93198cdad9ee6cf81eab8dd6579755fd7834e1a0d1fa791d95",
+          "upstream":
+            "a1eb8ac9db06dd93198cdad9ee6cf81eab8dd6579755fd7834e1a0d1fa791d95"
+        },
+        {
+          "path": "scripts/_bpyx.py",
+          "sha256":
+            "9f7934d3cc15d8da31c0a737290fab3e18fa0b64f11f3aba2c4c68a629f281bc",
+          "upstream":
+            "9f7934d3cc15d8da31c0a737290fab3e18fa0b64f11f3aba2c4c68a629f281bc"
+        },
+        {
+          "path": "scripts/track_camera.py",
+          "sha256":
+            "be8b501647711f2366fa99947aca267aa4003a4ed107ac0f23dc72a9e9f2815b",
+          "upstream":
+            "be8b501647711f2366fa99947aca267aa4003a4ed107ac0f23dc72a9e9f2815b"
+        },
+        {
+          "path": "scripts/vse_edit.py",
+          "sha256":
+            "534455596a15d76df23ca1dee2139aa76c04bbbe08e156f6879b02f9869bc3f1",
+          "upstream":
+            "534455596a15d76df23ca1dee2139aa76c04bbbe08e156f6879b02f9869bc3f1"
+        }
+      ],
+      "agents": [
+        "colourist",
+        "compositor",
+        "creative-director",
+        "film-editor",
+        "film-producer",
+        "generation-specialist",
+        "quality-reviewer",
+        "web-developer"
+      ]
+    },
+    {
+      "name": "_blender-bridge",
+      "own": true,
+      "files": [
+        {
+          "path": "SKILL.md",
+          "sha256":
+            "e8ef340f5aca7d9b86a5dcea42a9cfef4375d86f1531f5669170e7bb4e197a0b"
+        }
+      ],
+      "agents": [
+        "colourist",
+        "compositor",
+        "creative-director",
+        "film-editor",
+        "film-producer",
+        "generation-specialist",
+        "quality-reviewer",
+        "web-developer"
+      ]
     }
   ]
 }

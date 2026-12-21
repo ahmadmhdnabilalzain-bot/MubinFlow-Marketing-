@@ -1,0 +1,86 @@
+{"pack":"external/blender-core","dirs":[
+ {"dir":"","files":[
+  {"file":
+   "PROVENANCE.md",
+   "hash":"67799c26a8",
+   "tags":[
+   "skills","read","blender","file","scripts","line","names","references"
+  ],"sections":[
+   [1,1,"Provenance: blender-core"],
+   [15,2,"Vetting"],
+   [35,2,"What was changed, and why"],
+   [44,2,"Where our pack wins"],
+   [54,2,"What was left out"]
+  ]},
+  {"file":
+   "SKILL.md",
+   "hash":"3ff9f03045",
+   "tags":[
+   "check","path","blender","scripts","scene","tools","blend","python"
+  ],"sections":[
+   [10,1,"Blender for agents"],
+   [16,2,"Establish the target"],
+   [29,2,"Route by deliverable"],
+   [63,2,"Run and check each handoff"],
+   [77,2,"Live calls and custom code"]
+  ]}
+ ]},
+ {"dir":"references","files":[
+  {"file":
+   "api-changes-5x.md",
+   "hash":"91c12326ac",
+   "tags":[
+   "nodes","scene","mesh","type","data","group","image","action"
+  ],"sections":[
+   [1,1,"bpy migration from 4.x to 5.3"],
+   [3,2,"Blender 5.3.1"],
+   [16,3,"A measured difference in Geometry Nodes"],
+   [27,2,"Core / properties"],
+   [40,2,"Mesh / modeling"],
+   [56,2,"Nodes"],
+   [72,2,"Materials / rendering"],
+   [84,2,"Animation / rigging"],
+   [95,2,"Add-ons / UI / misc"],
+   [110,2,"5.3 changes"]
+  ]},
+  {"file":
+   "bpy-patterns.md",
+   "hash":"9c4aa3c5fd",
+   "tags":[
+   "data","objects","link","mesh","import","collection","python",
+   "context"
+  ],"sections":[
+   [1,1,"Standalone bpy patterns for Blender 5.2 LTS and 5.3"],
+   [3,2,"Create a mesh from data (fastest, no operators)"],
+   [14,2,"bmesh edit (object mode) and write back"],
+   [27,2,"Bulk coordinate reads and writes with NumPy"],
+   [37,2,"Generic attributes (float/int/bool/color on any domain)"],
+   [47,2,"Operator with context override (works headless)"],
+   [58,2,"Evaluated mesh (modifiers applied) without changing the…"],
+   [71,2,"Materials: find nodes by type, link textures"],
+   [84,2,"Geometry Nodes modifier inputs (5.2 RNA API)"],
+   [99,2,"Keyframes with slotted actions (5.0+)"],
+   [115,2,"Drivers"],
+   [128,2,"Append / link from another .blend"],
+   [139,2,"Collections and safe naming"],
+   [152,2,"Apply transforms without selection juggling"],
+   [166,2,"Handlers and timers (live sessions / add-ons)"],
+   [176,2,"Render a still headless"]
+  ]},
+  {"file":
+   "workflows.md",
+   "hash":"69b253dbfd",
+   "tags":[
+   "chair","check","blend","file","blender","blender-core","export",
+   "skill"
+  ],"sections":[
+   [1,1,"Plan multi-stage Blender work"],
+   [5,2,"Hand off a real file"],
+   [20,2,"Decide the next step from evidence"],
+   [22,3,"Imported or generated asset"],
+   [28,3,"Static game prop, web or AR asset"],
+   [35,3,"Animated character or wearable"],
+   [42,3,"Product shot or environment sequence"]
+  ]}
+ ]}
+]}

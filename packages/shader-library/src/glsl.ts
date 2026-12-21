@@ -3,7 +3,9 @@
 // Uniforms: u_a loop angle (0..2pi over LOOP_SECONDS, so anything built
 // from whole multiples of it repeats with no seam), u_res (px),
 // u_c[5] colours, u_speed folded into u_a, u_scale, u_i intensity,
-// u_x the shader's own slider.
+// u_x the shader's own slider, u_p the pointer (xy in the shader's own
+// space, z the strength; z is 0 unless a block asked for a pointer, and
+// then the picture is the same as before).
 export const LOOP_SECONDS = 12;
 export const COLOUR_COUNT = 5;
 
@@ -15,6 +17,7 @@ const HEAD = `#version 300 es
 precision highp float;
 uniform float u_a;uniform vec2 u_res;uniform float u_scale;
 uniform float u_i;uniform float u_x;uniform vec3 u_c[${COLOUR_COUNT}];
+uniform vec3 u_p;
 out vec4 o;
 const float TAU=6.2831853;
 float hs(vec2 s){return fract(sin(dot(s,vec2(12.9898,78.233)))*43758.5);}
@@ -40,7 +43,10 @@ return mix(c,u_c[4],smoothstep(3.,4.,t));}
 
 const TAIL = `
 void main(){vec2 p=(gl_FragCoord.xy*2.-u_res)/u_res.y/u_scale;
+vec2 d=p-u_p.xy;float f=u_p.z*exp(-dot(d,d)*1.8);
+p+=d*f*.3;
 vec3 c=shade(p);
+c+=f*.08*u_i*(c+.15);
 c+=(hs(gl_FragCoord.xy)-.5)/255.;
 o=vec4(clamp(c,0.,1.),1.);}
 `;

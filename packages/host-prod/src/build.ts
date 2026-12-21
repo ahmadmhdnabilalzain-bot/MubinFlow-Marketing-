@@ -11,7 +11,7 @@ import {
 } from "@payroll/marketing-host-pg";
 import { pgSessionStore } from "./sessions";
 import { createStudioMedia } from "@payroll/marketing-media-studio";
-import { buildKit, writeKit } from "@payroll/marketing-brand-kit";
+import { buildKitFull, writeKit } from "@payroll/marketing-brand-kit";
 import { createSiteLook } from "@payroll/marketing-site-look";
 import { chooseSession } from "@payroll/marketing-queue";
 import {
@@ -100,7 +100,7 @@ export type ProdHost = Omit<PgHost, "close"> & {
     Promise<{ ok: boolean; message?: string }>): void;
   /** Opens a client for the walk; sign-up's completion calls it. */
   openClient(client: string, by: unknown): ReturnType<typeof openClient>;
-  brandKit: { build: typeof buildKit;
+  brandKit: { build: typeof buildKitFull;
     write: typeof writeKit };
   vault2?: never; vendors: Vendors; queue: HostQueue;
   /** The model session the agents and the release gate read with. */
@@ -339,7 +339,7 @@ async function core(config: HostConfig, d: Ctx, db: SqlRunner,
     session: model.session,
     useCallback: (fn: NonNullable<typeof cb.fn>) => { cb.fn = fn; },
     useStartOrder: (fn: NonNullable<typeof so.fn>) => { so.fn = fn; },
-    brandKit: { build: buildKit, write: writeKit } };
+    brandKit: { build: buildKitFull, write: writeKit } };
 }
 
 export { DEFAULT_KINDS };
