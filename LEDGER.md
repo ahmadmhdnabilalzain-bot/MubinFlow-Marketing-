@@ -4119,3 +4119,47 @@ The owner's words are in
   approve; the owner reviews live as each concept arrives, and the
   site work starts now, in parallel with the last running units
   (changes 4xd's wait for a green suite, for this order only).
+- **4xk** (2026-12-21) Owner sent the Insurance Broker Edition
+  capabilities overview: "this summarizes the inusrance brokers app".
+  Rule: the mubinflow.ae Insurance Brokers page describes that product
+  from our own-words summary (docs/briefs/site-v3-client/
+  insurance-brokers.md); the PDF is not committed; no compliance claim,
+  no demo names or figures; its call to action is a walkthrough
+  request through the site form.
+- **4xl** (2026-12-21) Owner, after the creative director's place in
+  the website flow was explained: "fine move in the regular workflow.
+  we just avoid the judge". Rule, refining 4xe: for order
+  mubinflow-ae-site the regular flow runs whole: the council's picks,
+  the creative director's team writing the concepts, the creative
+  director's reviews that send weak concepts back with reasons, and
+  its sign-off. Only the judge is off: no floor judge against rival
+  sites and no judged score or pass mark. After the creative
+  director signs off, the concepts stop at the owner, who has the
+  final word.
+- **4xm** (2026-12-21) Owner: "in website service, there is no 2 days
+  or nothing. We develop straight away. ... once the concepts are done,
+  there should be like a progress bar in the app ... showing where are
+  we in the building. ... the whole website, once the concepts are
+  approved, in general cases, to be done in like 30 minutes or an
+  hour. ... That's for social media because it's a different story.
+  Website, logo, anything else, it goes instant straight away." Rule:
+  outside the social packages no step waits on a clock or promises
+  days: work starts the moment payment or the client's approval lands
+  and runs straight through. The client app shows a live progress bar
+  for the build (current step, steps done, time left from measured
+  step times), not dates in days. Target for a website after concept
+  approval: 30 to 60 minutes; the real step times are measured and
+  shown, and a run slower than the target is flagged to the lead.
+  Waits that are the client's own move (approving a concept or a kit,
+  approving ad money) stay, but the client can act at once. The
+  social windows (4xa, 4xb) are unchanged.
+- **4xn** (2026-12-21) Owner sent a 200-point website checklist
+  (performance, security, technical SEO, accessibility, hosting,
+  frontend, backend, analytics, forms and commerce, DevOps) and asked
+  "do we have these?". Rule: every point is graded twice with file
+  evidence, once for the sites the website service builds for clients
+  and once for our own app and servers: present, partial, missing, or
+  not applicable with the reason. Missing points that apply become
+  build units with tests; the website service gains a check that
+  fails when a built site misses a point it can meet.
+  Checklist: docs/briefs/attachments/web-200.md.

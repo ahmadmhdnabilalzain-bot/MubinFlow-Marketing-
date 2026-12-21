@@ -6,7 +6,9 @@ measured.
 
 ## What was upgraded (from git)
 
-178 commits touched the pool's map, scope, cards or door in the last day:
+179 commits touched the pool's map, scope, cards or door in the last day:
+- Merge gs-film-finish and camera-colour; LEDGER 4xg-4xj (site answers, start
+  now)
 - Brief w-own-site-3 for 4xe (owner judges); LEDGER 4xf Gemini key saved
 - LEDGER 4xe: the owner judges mubinflow.ae; brief w-own-site-3 rewritten
 - Merge fixes: separate CAM tests, declared craft key, regenerate, retrieval
@@ -21,7 +23,6 @@ measured.
   reach an order
 - Merge craft cgi-vfx; LEDGER 4wz, 4xa, 4xb; briefs W-ADS-ROI, W-SCRIPT-FIRST
 - Grow the env-scene library: oasis, creek, fort, gallery sets (gs-lib-3d)
-- W-PLAN-TRACE: applied rules, script shapes, prompt to plan, media to plan
 
 Ingest journal: 167 ingests on 2026-12-20, 2026-12-21.
 

@@ -41,6 +41,11 @@ export type SocialPiece = {
   form?: "static" | "carousel" | "motion" | "cinematic";
   /** Hashtags the copywriter wrote from the pack (4wm). */
   hashtags?: string[];
+  /** The hook of the piece, both languages (4xa, month plan). */
+  hook?: Words;
+  /** A video only: the writer's script, shown to the client before
+   * the video is made (4xa). A static or a carousel has none. */
+  script?: Words;
   /** Gulf clock time `HH:MM`, and the instants of the post and of
    * its story (4wm, 4sa). `day` is the Gulf date of the post. */
   time?: string; publishAt?: string; storyAt?: string;
@@ -61,8 +66,22 @@ export type PieceState = SocialPiece & { status: PieceStatus;
   /** Where the first set's check stands: not yet judged, passed, or
    * returned by the senior seat (held, with its reasons). A piece is
    * kept as it is made, so a crash and a retry never remake it. */
-  check?: "todo" | "passed" | "returned";
-  reasons?: string[]; checkedAt?: string };
+  check?: "todo" | "passed" | "returned" | "script";
+  reasons?: string[]; checkedAt?: string;
+  /** A video only (4xa): where its script stands. The video is made
+   * only once the script is approved, never before. */
+  scripting?: ScriptState };
+
+/** A video's script and the client's window on it: open for 2 UAE
+ * working days, then approved as written when unanswered. */
+export type ScriptState = { text: Words;
+  status: "open" | "approved"; openedAt: string; deadline: string;
+  by?: "client" | "edited" | "silence"; approvedAt?: string;
+  edits: number;
+  /** Why the last edit was returned, in words, until it is replaced. */
+  returned?: string[];
+  /** The video was asked for and kept (one paid making, never two). */
+  made?: boolean };
 
 /** What the job remembers of an order. */
 export type SocialRecord = { step: string; since: string;
@@ -70,6 +89,10 @@ export type SocialRecord = { step: string; since: string;
   making?: Making; firstDay?: string; mix?: Mix;
   /** The account's best hours per platform, when it has insights. */
   best?: Best;
+  /** The script window (4xa): opened once, with the plan. */
+  scripts?: { openedAt: string; deadline: string; closedTold?: string;
+    /** The earliest day a video may be placed (4xa). */
+    videoFrom: string };
   closed?: boolean; made?: boolean; delivered?: boolean; done?: boolean;
   pieces: PieceState[] };
 
@@ -93,7 +116,8 @@ export type SocialFacts = {
 
 /** An act of the client on a piece, written by the app. */
 export type ClientAct = { id: string; piece: string; at: string } & (
-  | { kind: "approve" } | { kind: "comment"; text: string });
+  | { kind: "approve" } | { kind: "comment"; text: string }
+  | { kind: "script-approve" } | { kind: "script-edit"; text: string });
 
 /** The seat's answer: passed (with the piece as it was made good, when
  * the seat had it fixed on the way), or returned with reasons. */
@@ -108,6 +132,22 @@ export interface SocialOrderPorts {
     firstDay?: string, mix?: Mix):
   Promise<{ ok: true; pieces: SocialPiece[] }
   | { ok: false; message: string }>;
+  /** The month plan of the script-first flow (4xa): every piece with
+   * its hook, caption and hashtags; statics and carousels made whole;
+   * a video as its script only, no picture or film. When the door is
+   * there, `makeSet` is not used. */
+  makePlan?(client: string, order: string, count: number, at: string,
+    firstDay?: string, mix?: Mix):
+  Promise<{ ok: true; pieces: SocialPiece[] }
+  | { ok: false; message: string }>;
+  /** Makes a video from its approved script, and only then (4xa). */
+  makeVideo?(client: string, order: string, p: SocialPiece,
+    script: Words): Promise<SocialPiece>;
+  /** The writer's own checks on a script the client edited, before it
+   * is approved; no unchecked client text reaches a prompt (4xa). */
+  checkScript?(client: string, order: string, p: SocialPiece,
+    text: string): Promise<{ ok: true; script: Words }
+    | { ok: false; reasons: string[] }>;
   /** The senior seat's decision on a piece before the client sees it. */
   senior(client: string, order: string, p: SocialPiece):
   Promise<SeniorAnswer>;

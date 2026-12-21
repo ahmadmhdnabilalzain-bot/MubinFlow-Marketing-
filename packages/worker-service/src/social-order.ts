@@ -6,7 +6,10 @@ import {
   keepStory, previewOf, save, show, slots, storyOf, tell, WINDOW,
   type Ctx, type Kept,
 } from "./social-order-ctx";
-import { makeFirstSet, releaseHeld } from "./social-order-make";
+import { carry, makeFirstSet, releaseHeld } from "./social-order-make";
+import {
+  makeApproved, takeScriptAct, watchScripts,
+} from "./social-script";
 import { freeChange, hoursSince, reminderDue, silenceApproves }
   from "./social-order-rules";
 import { socialLine } from "./social-order-lines";
@@ -34,6 +37,10 @@ async function busy(c: Ctx, a: ClientAct) {
 }
 
 async function takeAct(c: Ctx, a: ClientAct) {
+  if (a.kind === "script-approve" || a.kind === "script-edit") {
+    await takeScriptAct(c, a);
+    return c.p.settle(c.client, c.order, a.id);
+  }
   const p = c.rec.pieces.find((x) => x.id === a.piece
     && x.status === "waiting");
   if (!p) await busy(c, a);
@@ -144,6 +151,11 @@ async function one(c: Ctx) {
   await watchWindow(c);
   await showMonth(c);
   for (const a of await c.p.acts(c.client, c.order)) await takeAct(c, a);
+  // a script nobody answered counts as approved at its deadline; a
+  // video is made from its approved script, never before (4xa)
+  await watchScripts(c);
+  await makeApproved(c, carry);
+  await showMonth(c);
   await reviseDue(c);
   await watchSilence(c);
   await moveLate(c);

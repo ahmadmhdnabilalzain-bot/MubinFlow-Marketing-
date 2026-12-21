@@ -95,8 +95,9 @@ function explainerTiming(s: AdScript): ScriptFault[] {
     "words-per-second", "script", `${total} words in ${e.seconds} s: at `
       + `most ${MAX_WORDS_PER_SECOND * e.seconds}`));
   for (const [i, l] of ls.entries()) {
-    const d = l.t1 - l.t0;
-    if (d > 0 && words(l.say ?? "") / d > MAX_LINE_WORDS_PER_SECOND) {
+    const d = l.t1 - l.t0, n = words(l.say ?? "");
+    // a line with words and no time (t1 not after t0) is infinitely fast
+    if (n > 0 && (!(d > 0) || n / d > MAX_LINE_WORDS_PER_SECOND)) {
       out.push(F("words-per-second", `line ${i}`, "faster than "
         + `${MAX_LINE_WORDS_PER_SECOND} words a second`));
     }
