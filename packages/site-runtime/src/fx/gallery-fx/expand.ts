@@ -68,7 +68,9 @@ export function mountExpand(root: HTMLElement, env: { reducedMotion: boolean },
     const fig = stage.querySelector("figure") as HTMLElement;
     const back = flipDelta(rectOf(source!), rectOf(fig));
     await play(fig, null, back);
-    stage.remove(); stage = null; busy = false;
+    busy = false;
+    if (!stage) return;   // disposed while it was closing
+    stage.remove(); stage = null;
     (root as HTMLElement & { inert: boolean }).inert = false;
     opener?.focus();
   };

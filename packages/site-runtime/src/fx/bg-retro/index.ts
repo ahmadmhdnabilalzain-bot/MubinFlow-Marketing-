@@ -115,6 +115,7 @@ export function mountBgRetro(host: HTMLElement, env: Env, want: RetroWant,
   if (!run) return null;
   host.appendChild(canvas);
   let frames = 0, steps = 0, mode: "live" | "still" = "live", live = true;
+  let seen = true;
   const size = () => run.resize(host.clientWidth * plan!.scale,
     host.clientHeight * plan!.scale);
   const draw = (seconds: number) => { run.draw(phaseAt(seconds)); frames++; };
@@ -126,14 +127,26 @@ export function mountBgRetro(host: HTMLElement, env: Env, want: RetroWant,
   const loop = plan.still ? null : frameLoop((now) => {
     if (!live) return false;
     draw((now - t0) / 1000);
-    return !doc.hidden;
+    return !doc.hidden && seen;
   }, budget, () => {
     const next = stepDownPlan(plan!, base);
     if (!next) { freeze(); return; }
     plan = next; steps++; size();
   });
-  const onVis = () => { if (!doc.hidden && live) loop?.wake(); };
+  const onVis = () => { if (!doc.hidden && live && seen) loop?.wake(); };
   doc.addEventListener("visibilitychange", onVis);
+  // No frames while the hero is off screen.
+  const io = loop && typeof IntersectionObserver !== "undefined" ?
+    new IntersectionObserver((es) => {
+      seen = es.some((e) => e.isIntersecting); onVis();
+    }) : null;
+  io?.observe(host);
+  // A lost context leaves the host's own gradient showing.
+  const lost = (e: Event) => {
+    e.preventDefault(); live = false; mode = "still"; loop?.();
+    canvas.remove();
+  };
+  canvas.addEventListener("webglcontextlost", lost);
   if (!loop) freeze();
   return {
     get mode() { return mode; }, get frames() { return frames; },
@@ -143,7 +156,8 @@ export function mountBgRetro(host: HTMLElement, env: Env, want: RetroWant,
     dispose() {
       live = false; loop?.();
       doc.removeEventListener("visibilitychange", onVis);
-      run.dispose(); canvas.remove();
+      canvas.removeEventListener("webglcontextlost", lost);
+      io?.disconnect(); run.dispose(); canvas.remove();
     },
   };
 }

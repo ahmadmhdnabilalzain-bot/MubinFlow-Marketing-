@@ -72,5 +72,8 @@ export function makeRunner(canvas: HTMLCanvasElement, fragment: string,
       },
       dispose() { gl.getExtension("WEBGL_lose_context")?.loseContext(); },
     };
-  } catch { return null; }
+  } catch {
+    gl.getExtension("WEBGL_lose_context")?.loseContext();
+    return null;
+  }
 }
