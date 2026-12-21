@@ -80,8 +80,12 @@ const env = { records, settings: SERVICE_DEFAULTS, owner: 'sd-live',
       acquireRunLease: async () => ({ ok: true }),
       releaseRunLease: async () => ({ ok: true }) } } } };
 const row = JOBS.find((j) => j.id === 'social-order');
-const tick = () => socialOrderJobs(env, row, C,
-  new Date(now).toISOString(), 'Asia/Dubai');
+const tick = async () => {
+  const r = await socialOrderJobs(env, row, C, new Date(now)
+    .toISOString(), 'Asia/Dubai');
+  console.log(`TICK ${JSON.stringify(r).slice(0, 500)}`);
+  return r;
+};
 const state = () => records.get('social-order', `${C}/${O}`);
 
 say(`Live proof of the design step: order ${which}, ${spec.brief.business}`);

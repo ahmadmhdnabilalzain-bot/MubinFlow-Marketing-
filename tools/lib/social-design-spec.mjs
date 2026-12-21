@@ -90,17 +90,22 @@ export async function designFaults(d, { proof = false } = {}) {
 }
 
 function trendFaults(t, d, out) {
-  if (!TREND.includes(d.trend.format)) out.push('trend.format is '
-    + `caption or grid, not ${d.trend.format}`);
-  if (d.trend.format === 'grid' && d.trend.labels?.length !== 4) {
-    out.push('a trend grid has exactly four labels');
+  const tr = d.trend;
+  if (!TREND.includes(tr.format)) out.push('trend.format is '
+    + `caption or grid, not ${tr.format}`);
+  if (tr.format === 'grid') for (const l of LANGS) {
+    if (tr.labels?.[l]?.length !== 4) out.push(`a trend grid has exactly `
+      + `four ${l} labels`);
   }
+  const brand = { name: 'x', colours: { ground: '#ffffff', ink: '#000000',
+    accent: '#aa0000' } };
   const words = [d.copy?.en?.headline, d.copy?.ar?.headline,
-    d.trend.reply, ...(d.trend.labels ?? [])].filter(Boolean);
-  for (const w of words) if (t.marketingRealNameIn(w, { brand: {
-    name: 'x', colours: { ground: '#ffffff', ink: '#000000',
-      accent: '#aa0000' } } })) out.push(`a trend post never names a `
-    + `real person ("${w}")`);
+    ...LANGS.flatMap((l) => [tr.reply?.[l], ...(tr.labels?.[l] ?? [])])]
+    .filter(Boolean);
+  for (const w of words) if (t.marketingRealNameIn(w, { brand,
+    ...(tr.allowNames ? { allowNames: tr.allowNames } : {}) })) out.push(
+    `a trend post never names a real person ("${w}"); a place or `
+    + 'product is listed in trend.allowNames');
 }
 
 function variantFaults(t, d, proof, out) {

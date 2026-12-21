@@ -30,11 +30,11 @@ async function drawMain(t, b, d, lang, ctx, out) {
   const { brand, family, art, business, proof } = ctx;
   if (d.trend) {
     const base = { shape: d.shape ?? '4:5', lang, brand, business,
-      caption: d.copy[lang].headline, ...(d.trend.reply
-        ? { reply: d.trend.reply } : {}),
+      caption: d.copy[lang].headline, ...(d.trend.reply?.[lang]
+        ? { reply: d.trend.reply[lang] } : {}),
     allowNames: d.trend.allowNames };
-    const cells = d.trend.format === 'grid' ? d.trend.labels.map((label) =>
-      ({ label, photo: art })) : undefined;
+    const cells = d.trend.format === 'grid' ? d.trend.labels[lang].map(
+      (label) => ({ label, photo: art })) : undefined;
     const r = await t.marketingRenderTrend({ ...base, format:
       d.trend.format, photo: art, ...(cells ? { cells } : {}) }, out, b);
     return { r, inp: null };

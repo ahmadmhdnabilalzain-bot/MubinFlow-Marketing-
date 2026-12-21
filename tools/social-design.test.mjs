@@ -61,6 +61,13 @@ test('planted: a headline that spills goes back to the writer before '
   assert.equal(got.spill.design, 'poster');
 });
 
+test('the trend layouts are laid: a caption and a reaction grid, in '
+  + 'English and Arabic', () => {
+  assert.deepEqual(got.trend.designs, ['caption', 'grid']);
+  got.trend.files.forEach((f, i) => assert.deepEqual(f.slice(0, 2),
+    [`p${i + 1}.png`, `p${i + 1}-ar.png`]));
+});
+
 test('people: one character across the set, one make and one edit '
   + 'from the first frame', () => {
   assert.deepEqual(got.people.calls, { make: 1, edit: 1, refs: [1] });
@@ -84,8 +91,10 @@ test('the spec: a good design passes, each fault is named', () => {
   assert.match(u.dress.join(), /dress is one of/);
 });
 
-test('a trend post never names a real person', () => {
+test('a trend post never names a real person; a place in allowNames '
+  + 'is let through', () => {
   assert.match(got.unit.person.join(), /real person/);
+  assert.deepEqual(got.unit.place, []);
 });
 
 test('every word of a design is read by the owner terms gate', () => {

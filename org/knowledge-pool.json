@@ -693,7 +693,7 @@
   },
   "social-content/rules": {
    "files": 30,
-   "bytes": 238095
+   "bytes": 238306
   },
   "seo-geo/rules": {
    "files": 26,
@@ -38357,9 +38357,9 @@
     "SKILL.md": [
      "Social design options",
      "How a social post is designed (the `design` of...",
-     "f4214eb7af645afc",
+     "a75de1737e8f34a3",
      "rules",
-     6605
+     6816
     ]
    },
    "social-listening": {

@@ -77,10 +77,13 @@ photograph with a caption.
   end, centre, headline-below, headline-above, headline-start, headline-end.
   start and end follow
   the reading direction. A layer never covers the headline.
-- trend: { format: caption | grid, reply, labels }. A caption over the
-  picture (caption format, an optional reply line of 60) or a two by two
-  reaction grid (exactly four labels of 24). It is its own layout: give it
-  no family, variants, loop or overlay. It never names a real person.
+- trend: { format: caption | grid, reply, labels, allowNames }. A caption
+  over the picture (caption format: the headline is the caption, at most 70,
+  and an optional reply line of 60 given as { en, ar }) or a two by two
+  reaction grid (exactly four labels of 24 in each language, given as
+  { en: [..], ar: [..] }). It is its own layout: give it no family,
+  variants, loop or overlay. It never names a real person: a capitalised
+  place or product in a line (Al Karama) is listed in allowNames.
 - sizes: the post again in other network sizes from the same copy: 1:1, 4:5,
   1.91:1 (LinkedIn), 2:3 (Pinterest), 16:9 (X), 4:3 (Google Business Profile).
 - variants: { hooks, ctas, families }. One idea into a matrix of hook by call

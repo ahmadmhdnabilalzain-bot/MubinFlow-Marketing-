@@ -71,6 +71,16 @@ const sc = (n) => post({ family: 'poster', copy, people: {} },
   { picture: `Baker ${n} the tea tray in a Dubai majlis` });
 const pe = await run('people', { ws: [sc('lifts'), sc('serves')], door });
 out.people = { calls, pieces: pe.set.pieces.map((q) => q.design.people) };
+// the trend layouts: a caption over the picture and a reaction grid
+const tc = { en: { headline: 'Me after one karak' }, ar: { headline:
+  'أنا بعد كوب كرك' } };
+const cap = post({ copy: tc, trend: { format: 'caption', reply: { en:
+  'Just one more', ar: 'كوب آخر فقط' } } });
+const grid = post({ copy: tc, trend: { format: 'grid', labels: { en: ['a',
+  'b', 'c', 'd'], ar: ['أ', 'ب', 'ج', 'د'] } } }, { day: '2026-12-30' });
+const tr = await run('trend', { ws: [cap, grid] });
+out.trend = { designs: tr.set.pieces.map((q) => q.design.trend),
+  files: tr.set.pieces.map((q) => q.files) };
 // winners seed the writer
 const rows = [1, 2, 3, 4].map((i) => ({ network: 'meta', adId: `a${i}`,
   variantId: null, currency: 'AED', impressions: 5000, clicks: i * 50,
@@ -100,8 +110,10 @@ out.unit = { good: await designFaults(ok, P),
   many: await designFaults({ ...ok, variants: { hooks: ['a', 'b', 'c',
     'd'], ctas: ['w', 'x', 'y', 'z'] } }, P),
   dress: await designFaults({ ...ok, people: { dress: 'bikini' } }, P),
-  person: await designFaults({ copy, trend: { format: 'caption', reply:
-    'Mohammed Rahman agrees' } }, P),
+  person: await designFaults({ copy, trend: { format: 'caption', reply: {
+    en: 'Mohammed Rahman agrees', ar: 'x' } } }, P),
+  place: await designFaults({ copy, trend: { format: 'caption', reply: {
+    en: 'Al Karama knows', ar: 'x' }, allowNames: ['Al Karama'] } }, P),
   texts: designTexts({ copy, loop: { line: 'Order today' },
     variants: { hooks: ['H'], ctas: ['C'] } }),
   none: await winnersOf([]), thin: { held: thin.held.length,

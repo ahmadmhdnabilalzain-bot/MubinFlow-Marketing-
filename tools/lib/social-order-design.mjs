@@ -19,8 +19,10 @@ import { characterOf, makePeopleSet, falDoor }
 export function designTexts(d) {
   if (!d) return [];
   const own = ['en', 'ar'].flatMap((l) => Object.values(d.copy?.[l] ?? {}));
-  return [...own, d.trend?.reply, ...(d.trend?.labels ?? []),
-    d.loop?.line, ...(d.variants?.hooks ?? []), ...(d.variants?.ctas ?? [])]
+  const tr = ['en', 'ar'].flatMap((l) => [d.trend?.reply?.[l],
+    ...(d.trend?.labels?.[l] ?? [])]);
+  return [...own, ...tr, d.loop?.line, ...(d.variants?.hooks ?? []),
+    ...(d.variants?.ctas ?? [])]
     .filter((x) => typeof x === 'string');
 }
 
