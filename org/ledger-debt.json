@@ -29,22 +29,6 @@
   "due": "2026-12-20"
  },
  {
-  "id": "4ae",
-  "grade": "partial",
-  "unit": "U03",
-  "plan": [
-   "finishGaps lives in settle.test.ts only. A gate in the",
-   "studio src (schema, renderer) is not in U03."
-  ],
-  "files": [
-   "packages/studio/tests/core/settle.test.ts",
-   "packages/studio/tests/families/finish/optics.test.ts",
-   "packages/studio/tests/families/finish/grade.test.ts",
-   "packages/edit/tests/blender.test.ts"
-  ],
-  "due": "2026-12-20"
- },
- {
   "id": "4ag",
   "grade": "text only",
   "unit": "U03",
