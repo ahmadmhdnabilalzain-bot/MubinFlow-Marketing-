@@ -1,0 +1,34 @@
+{
+ "pictures": [
+  "p1.png"
+ ],
+ "answer": {
+  "ok": false,
+  "reasons": [
+   "The caption states a fact the brief does not hold. The brief gives only the business, sector, goal and tone. It has no baking or opening time and no days of the week. 'Out of the oven by 7 am, Monday to Friday' is a claim about hours. Take it out, or get the real hours from the client and put them in the brief first.",
+   "The English and Arabic say different things. English says the bread is out 'by 7 am'. Arabic says 'منذ السابعة صباحاً', which means 'since 7 am'. Arabic also adds 'fresh' (طازج), which English does not say. Once the facts are confirmed, write both lines to the same claim.",
+   "The Arabic is formal and has no English in it, but it reads as a word-for-word copy of the English. Rewrite it as native Modern Standard Arabic, for example a verb sentence about the bread coming out of the oven.",
+   "The brief asks for a warm, local tone and more weekday-morning walk-ins. Neither caption does this. Each is a flat schedule line with no warmth and no reason to walk in on a weekday morning. Write it from what the brief holds: the Al Quoz street, the morning light in the picture, the loaves on the counter. Do not invent offers or times.",
+   "The picture is a plain loaves-on-a-counter shot. That is fine, but the caption has to carry the idea, and today it only repeats the picture."
+  ]
+ },
+ "reel": {
+  "pictures": [
+   "p1.png",
+   "p1-sheet.png",
+   "frame-1.png",
+   "frame-2.png",
+   "frame-3.png"
+  ],
+  "answer": {
+   "ok": false,
+   "reasons": [
+    "The reel's film is not the film for this post. The contact sheet and the three frames show a colour-bar test pattern with a counter (0, 1, 2). They show no bread, no bakery and no headline. The motion spec asks for the text 'Bread by 7 am', and it appears nowhere in the film. Render the real type-in-motion headline over the bakery picture and send it back.",
+    "The film does not fit the caption, the offer or the business. Nothing in it shows Dune Bakery, fresh loaves, morning light or Al Quoz. It would not help the goal of more weekday morning walk-ins.",
+    "The film is 270x480 and 3 seconds long. That is too small and too short for a finished Instagram reel. At that size the picture is too low-resolution for the platform, and a headline would not be legible. Render it at proper 9:16 size, with enough time to read the line.",
+    "The post's still picture is a flat grey pattern. It does not show the described 'fresh loaves on a wooden counter in morning light'. Supply the actual picture.",
+    "The captions need a small check once the film is fixed. The English and Arabic say the same thing, and the Arabic is formal MSA with no English inside it. Both claim 'by 7 am, Monday to Friday', which the brief does not hold. Confirm those hours with the client before the post is approved. The Arabic 'منذ السابعة' (since 7) also says something slightly different from the English 'out of the oven by 7 am'. Align the two, for example 'جاهز بحلول السابعة'."
+   ]
+  }
+ }
+}

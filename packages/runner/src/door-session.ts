@@ -35,7 +35,9 @@ export function doorSession(inner: ModelSession,
       end = await inner.run({ ...r,
         system: knowledgeSystem(r.system, k),
         first: knowledgeMessage(r.first, k) });
-      return { costUsd: end.costMicros / 1e6, units: runUnits(end.usage) };
+      // `images`: the pictures the call carried (fix-seat-sees)
+      return { costUsd: end.costMicros / 1e6, units: { ...runUnits(end.usage),
+        images: r.firstImages?.length ?? 0 } };
     });
     return end;
   } };
