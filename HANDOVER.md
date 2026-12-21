@@ -71,6 +71,18 @@ report except W-REPO-SURVEY-2. Fresh Sonnet workers started:
   the brief. Proposed: a short concept path (brief v9 + one-page rival
   note -> 4-5 concepts with first-screen pictures, visible-fact checks,
   owner pick). All paid concept runs HELD for the owner's answer.
+- 18:34Z: owner approved the card concept path (4yg; Fable review
+  docs/plan/concept-path-review.md on claude/w-concept-path, USD
+  4.63) and ruled previews are made by Nano Banana with a fact check
+  (4yh); no fictional-client benchmark, own site first (4yf). Running:
+  W-CARDS-1 (session_01VEtrwmHBNCsexBKSW1KFBg, stage 1 text cards; the
+  lead runs the paid text run), W-CONVERGE-APPLY, FIX-SUITE-5
+  (session_01VEtrwk8wz2h8G8M49Ri7Ry), W-REVIEW build-rehearsal
+  (session_01VEtrwksogaLoZ6q65gQYN5), W-REVIEW own-site-4
+  (session_01VEtrwjzQGkp8FJjyxorfkL). W-BUILD-REHEARSAL done
+  (d3b13cc6: Arabic headline gate, start on pick, bar, 4yc); parked:
+  paid Arabic gate run for M6 and the old-window client copy.
+  W-OWN-SITE-4 done (Amendments 11, 12; live-only and AI-word gates).
 - Keys: a card "Save the MubinFlow keys" was offered to the owner; a
   session the lead starts cannot ask for keys, one the owner starts can.
 - Own site: attempt 11 of website-concept was refused by the flow's
