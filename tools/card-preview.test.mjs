@@ -9,7 +9,9 @@ import { test } from 'node:test';
 import { cardPrompt, markNameOf, screenIdsOf } from './lib/card-preview.mjs';
 import { parseRead, readFaults } from './lib/card-preview-read.mjs';
 import { previewCard } from './lib/card-preview-run.mjs';
-import { PNG } from './lib/preview-testkit.mjs';
+import { planOf } from './lib/card-preview-plan.mjs';
+import { draftCards, FIELDS, PER_WRITER } from './lib/concept-cards.mjs';
+import { PNG, ROOT } from './lib/preview-testkit.mjs';
 
 const card = { id: 'c1', headline: 'One name. A system.',
   lead: 'Choose your system.',
@@ -30,6 +32,8 @@ test('the prompt is built from the card, with no Arabic type', () => {
   for (const s of [card.headline, card.lead, card.firstScreen,
     'Book a demo', 'faults: the lead']) assert.ok(p.includes(s), s);
   assert.ok(!p.includes('Plex Sans Arabic'));
+  // the gateway reads the copyright sign as an emoji (4sd)
+  assert.ok(!/\p{Extended_Pictographic}/u.test(p));
   assert.equal(markNameOf(card), 'mubinflow-wordmark-paper.svg');
 });
 
@@ -45,7 +49,7 @@ test('the reader holds the lettering to the card and records', () => {
 });
 
 /** A run whose reader gives `reads` in turn (the last repeats). */
-async function run(reads) {
+async function run(reads, more = {}) {
   const out = fs.mkdtempSync(path.join(os.tmpdir(), 'card-test-'));
   const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'card-files-'));
   for (const f of ['client-home.png', 'company-fleet.png',
@@ -60,7 +64,8 @@ async function run(reads) {
     ask: async () => ({ costUsd: 0.01, text: JSON.stringify({ faults: [],
       lines: reads[Math.min(n++, reads.length - 1)] }) }) };
   const opts = { 'screens-dir': dir, 'brand-dir': dir };
-  const row = await previewCard(card, { out, order: {}, opts, facts }, d);
+  const row = await previewCard({ ...card, planId: 'call-1', ...more },
+    { out, order: {}, opts, facts }, d);
   return { row, sent, dir: path.join(out, card.id) };
 }
 
@@ -81,4 +86,45 @@ test('still wrong after the remake: held with its reasons', async () => {
   assert.equal(r.row.outcome, 'held');
   assert.equal(r.sent.length, 2);
   assert.match(r.row.reasons[0], /headline/);
+});
+
+test('the writer call is the render\'s plan id', async () => {
+  const r = await run([good]);
+  assert.equal(r.sent[0].planId, 'call-1');
+  const line = (callId, costUsd, more) => ({ callId, costUsd,
+    step: 'concept-cards', outcome: 'ok', role: 'marketing-strategist',
+    delivered: true, pool: { segments: ['s'] }, ...more });
+  const rec = { seats: [{ lens: 'sector-led', round: 1, costUsd: 0.09 }] };
+  const kept = { id: 'card-s-3', lens: 'sector-led' };
+  const lines = [line('old', 0.08), line('mine', 0.09),
+    line('other', 0.09, { role: 'copywriter' })];
+  assert.deepEqual(planOf(kept, rec, lines), { planId: 'mine' });
+  assert.deepEqual(planOf({ ...kept, planCallId: 'old' }, rec, lines),
+    { planId: 'old' });
+  for (const bad of [[], [...lines, line('twin', 0.09)],
+    [line('mine', 0.09, { delivered: false })]]) {
+    assert.match(planOf(kept, rec, bad).planWhy, /4tz/);
+  }
+});
+
+test('a card with no plan call is held before any call', async () => {
+  const r = await run([good], { planId: undefined, planWhy: 'none (4tz)' });
+  assert.equal(r.sent.length, 0);
+  assert.deepEqual(r.row.reasons, ['none (4tz)']);
+});
+
+test('a writer\'s call id is filed on each of its cards', async () => {
+  const ask = async () => ({ callId: 'w-1', costUsd: 0, text: JSON
+    .stringify({ cards: Array(PER_WRITER).fill(Object.fromEntries(FIELDS
+      .map((f) => [f, 'x']))) }) });
+  const order = JSON.parse(fs.readFileSync(path.join(ROOT, 'jobs',
+    'mubinflow-ae-site', 'order.json'), 'utf8'));
+  const cwd = process.cwd();
+  process.chdir(ROOT);
+  try {
+    const got = await draftCards(order, { ask, job: 'INT-test',
+      models: { cd: 'm', sonnet: 'm' }, jobsRoot: os.tmpdir() });
+    assert.deepEqual([...new Set(got.cards.map((c) => c.planCallId))],
+      ['w-1']);
+  } finally { process.chdir(cwd); }
 });

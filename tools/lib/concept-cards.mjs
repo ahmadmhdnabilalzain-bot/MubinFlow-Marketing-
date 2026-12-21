@@ -75,7 +75,7 @@ async function writeOne(seat, sheet, round, d) {
       role: seat.role, service: 'website', root: d.jobsRoot }, call);
     const cards = parseCards(r.text).map((c, i) => ({
       id: `card-${seat.tag}${round > 1 ? round : ''}-${i + 1}`,
-      lens: seat.lens, ...c }));
+      lens: seat.lens, planCallId: r.callId, ...c }));
     return { lens: seat.lens, model: r.model ?? seat.model, cards,
       costUsd: r.costUsd ?? 0 };
   } catch (e) {

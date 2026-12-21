@@ -78,20 +78,20 @@ const noArabic = (s) => String(s ?? '')
   .replace(/,?\s*(?:with\s+)?IBM Plex Sans Arabic[^.,]*/gi, '')
   .split(/(?<=\.)\s+/).filter((x) => !/arabic/i.test(x)).join(' ');
 
-/** The lettering the picture may carry, one line each. */
+/** The lettering the picture carries, one line each. No footer: a first
+ * screen is header and hero (4qj); the reader still holds any licence or
+ * year that is drawn to the records. */
 const lettering = (card, f) => [
   `Headline: "${card.headline}"`, `Lead: "${card.lead}"`,
   `Product names: ${f.products.map((p) => `"${p}"`).join(' and ')}`,
   `Status marks: ${f.marks.map((m) => `"${m}"`).join(', ')}`,
-  `Actions (buttons): ${f.actions.map((a) => `"${a}"`).join(' and ')}`,
-  ...(f.footer.length ? [`Small footer lines at the bottom: ${
-    f.footer.map((l) => `"${l}"`).join(' | ')}`] : [])];
+  `Actions (buttons): ${f.actions.map((a) => `"${a}"`).join(' and ')}`];
 
 /** The image prompt of one card; `fix`: the last picture's faults. */
 export function cardPrompt(card, facts, screenIds, fix = []) {
   return ['Design one finished first screen of a premium company '
     + 'website: a single desktop shot, 16:9, scene, layout and text '
-    + 'designed together. No browser chrome.',
+    + 'designed together. No browser chrome, no footer.',
   `The first screen: ${card.firstScreen}`,
   `Look: ${noArabic(card.look)}`,
   `Motion, shown as one still moment: ${noArabic(card.motion)}`,

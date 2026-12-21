@@ -23,7 +23,8 @@ async function attempt(card, k, d, fix) {
   const prompt = cardPrompt(card, k.facts, k.ids, fix);
   fs.appendFileSync(path.join(k.dir, 'prompt.txt'),
     `=== round ${k.rounds + 1} ===\n${prompt}\n`);
-  const img = await d.image({ prompt, refs: k.refs });
+  const img = await d.image({ prompt, refs: k.refs,
+    planId: card.planId });
   k.rounds += 1;
   k.cost += img.costUsd ?? 0;
   fs.writeFileSync(path.join(k.dir, 'preview.png'), img.png);
@@ -55,7 +56,8 @@ export async function previewCard(card, i, d) {
   const refs = cardRefs(card, i.order, i.opts);
   const k = { dir, facts: i.facts, rounds: 0, cost: 0,
     start: Date.now(), ids: refs.screens.map((s) => s.id) };
-  if (refs.reasons.length) return fileRow(card, k, refs.reasons);
+  const why = [...refs.reasons, ...(card.planWhy ? [card.planWhy] : [])];
+  if (why.length) return fileRow(card, k, why);
   try {
     k.refs = await refBytes(refs, d);
     let faults = [];

@@ -9,6 +9,7 @@ import fs from 'node:fs';
 import os from 'node:os';
 import path from 'node:path';
 import { cardFacts, cardPrompt, cardRefs } from './card-preview.mjs';
+import { jobLines, planOf } from './card-preview-plan.mjs';
 import { runCardPreviews, TRIES } from './card-preview-run.mjs';
 import { claudeAsk } from './claude-ask.mjs';
 import { makeImage } from './preview-image.mjs';
@@ -25,10 +26,14 @@ const json = (f) => JSON.parse(fs.readFileSync(f, 'utf8'));
 export const readerModel = () => json(new URL('org/runtime.json', ROOT))
   .models['marketing-strategist'];
 
-/** The shown cards of the filed record, their slots filled. */
-export function shownCards(file) {
+/** The shown cards of the filed record, their slots filled; with the
+ * job's usage `lines`, each with its plan call (or why it has none). */
+export function shownCards(file, lines) {
   const rec = json(file);
-  return rec.shown.map((id) => rec.kept.find((k) => k.id === id).filled);
+  return rec.shown.map((id) => {
+    const kept = rec.kept.find((k) => k.id === id);
+    return { ...kept.filled, ...(lines ? planOf(kept, rec, lines) : {}) };
+  });
 }
 
 /** The estimate of `n` cards: a picture and a reading each, and the
@@ -63,7 +68,7 @@ function preflight(cards, i, model) {
   for (const c of cards) {
     const r = cardRefs(c, i.order, i.opts);
     const ids = r.screens.map((s) => s.id);
-    r.reasons.push(...gate);
+    r.reasons.push(...gate, ...(c.planWhy ? [c.planWhy] : []));
     if (r.reasons.length === 0) ready += 1;
     console.log(`  ${c.id}: ${r.reasons.join('; ') || `ready (screens: ${
       ids.join(', ')}; wordmark ${path.basename(r.wmFile)}; prompt ${
@@ -87,8 +92,10 @@ const report = (s, out) => {
 /** The facts of the run from the order's file and the options. */
 function inputsOf(orderFile, opts, order) {
   const docs = path.join(path.dirname(path.resolve(orderFile)), 'docs');
+  const job = opts['job-number'];
   const cards = shownCards(opts.cards ?? path.join(docs,
-    'concept-cards.json'));
+    'concept-cards.json'), job ? jobLines(process.env.MF_JOBS_ROOT, job)
+    : undefined);
   const out = opts.out ?? (opts.paid ? path.join(docs, 'card-preview')
     : fs.mkdtempSync(path.join(os.tmpdir(), 'card-preview-')));
   fs.mkdirSync(out, { recursive: true });
