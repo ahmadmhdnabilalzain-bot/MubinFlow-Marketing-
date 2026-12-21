@@ -5,34 +5,32 @@ token is counted as four characters unless a line says it was measured.
 
 ## What was upgraded (from git)
 
-30 commits touched the pool's map, scope, cards or door in the last day:
-- Fix the tests that merged units broke
-- Regenerate pool, indexes, flow map and rival gaps after merges
-- Fix suite failures after the concept-wire and Arabic merges
-- soc-motion: order steps for motion techniques, geo label ground, write-on
-  outline, render refusals back to the writer
-- CAP-SOC-3D: proof, one rendered case, family list, pool regenerated
-- ktx2-model catalogue note through the pool ingest
-- soc-film: a social order reaches the generated film flow (film ask, chained
-  shots, voice, animatic, dub); rows closed with proof
-- W-CAP-WEB-ORDERS: live orders for five groups; alt, nav, bluf and share-meta
-  faults fixed
-- W-DEBT 1: enforce 4gx; baseline emptied
-- Scene chat route on the job page: sceneSay act, store-backed state, runner
-  agent, contract record (W-CAP-BUILD)
-- Place loader-intro and keys-scroll from a real website order
-- W-DEBT 1: pool ingests for the technique files, in progress
+100 commits touched the pool's map, scope, cards or door in the last day:
+- Regenerate pool ingests after the merge
+- Serve the pace and export reviews to social content as well
+- Adopt pace review, export review and transition timings
+- Build parity-particle-path: particles form an SVG path of the client's mark
+- Build parity-video-fx-extra: motion blur and CRT on a clip
+- Pool checks: card fidelity, superseded rules, token-true door sizes
+- Regenerate after fix-ui-bans-orders
+- Record the proposal-draft pool ingests
+- Regenerate after merging six units
+- Split the proposal step: proposal-draft (scope) then costed proposal after
+  cost-model
+- Regenerate after gap-cursors and gap-ban-fit-a
+- Adopt three external skills so leadership, operations and performance hold
+  one (4ev)
 
-Ingest journal: 194 ingests on 2026-12-20, 2026-12-21.
+Ingest journal: 195 ingests on 2026-12-20, 2026-12-21.
 
 ## What it includes
 
-4847 sources, 27176 KB.
+4848 sources, 27182 KB.
 
 | segment | sources | size |
 | --- | --- | --- |
 | rules | 30 | 268 KB |
-| craft | 1682 | 10729 KB |
+| craft | 1683 | 10735 KB |
 | taste | 93 | 292 KB |
 | studies | 2744 | 14250 KB |
 | review-bar | 238 | 1243 KB |
@@ -48,7 +46,7 @@ Ingest journal: 194 ingests on 2026-12-20, 2026-12-21.
 ## Common knowledge copied into it
 
 1776 sources (10530 KB) are common to every service and copied into this one;
-2319 (12114 KB) are shared with some services; 752 (4532 KB) are this
+2320 (12120 KB) are shared with some services; 752 (4532 KB) are this
 service's own.
 - docs/standards/judge-standards.md (146 KB)
 - skills/measurement/sources.md (124 KB)
@@ -68,7 +66,7 @@ cached prefix; a seat with a shell may open a segment or read a source.
 
 | step | size | tokens (about) |
 | --- | --- | --- |
-| make | 453 KB | 115940 |
+| make | 453 KB | 115970 |
 | review | 279 KB | 71402 |
 | plan | 244 KB | 62449 |
 | study | 595 KB | 152283 |

@@ -9471,6 +9471,22 @@
    ]
   },
   {
+   "id": "evals/motion-design/questions-transition-timings.md",
+   "rules": 2,
+   "kinds": "ugc-photo-video",
+   "words": [
+    "0.2 s), at 60 frames a second. Never mix samples from both ",
+    "sides of the ⏎ - answer: Between words, never through a ",
+    "joined word; the slot sits at"
+   ],
+   "check": "review",
+   "reasonKey": "guidance",
+   "reason": [
+    "guidance to an agent: the door hands it over (tested), and ",
+    "whether the work obeys it is judged by the reviewers"
+   ]
+  },
+  {
    "id": "evals/motion-design/questions.md",
    "rules": 18,
    "kinds": "ugc-photo-video",
@@ -13703,6 +13719,21 @@
    ]
   },
   {
+   "id": "evals/video-editing/questions-review-tools.md",
+   "rules": 6,
+   "kinds": "ugc-photo-video",
+   "words": [
+    "must it last to be reported? ⏎ drift. What are the ",
+    "choices, and what must the note record?"
+   ],
+   "check": "review",
+   "reasonKey": "guidance",
+   "reason": [
+    "guidance to an agent: the door hands it over (tested), and ",
+    "whether the work obeys it is judged by the reviewers"
+   ]
+  },
+  {
    "id": "evals/video-editing/questions.md",
    "rules": 16,
    "kinds": "ugc-photo-video",
@@ -16694,7 +16725,7 @@
   },
   {
    "id": "org/rival-gaps/social-content.json",
-   "rules": 16,
+   "rules": 19,
    "kinds": "all",
    "words": [
     "\"its sha256; we do not post (4gl).\" ⏎ \"its sha256; we do ",
@@ -16707,7 +16738,7 @@
   },
   {
    "id": "org/rival-gaps/website.json",
-   "rules": 36,
+   "rules": 39,
    "kinds": "website",
    "words": [
     "\"First concepts must arrive in 2 to 3 minutes after\", ⏎ ",
@@ -17366,11 +17397,9 @@
     "the whole set ⏎ // never dropped silently and never a dead ",
     "end."
    ],
-   "check": "review",
-   "reasonKey": "guidance",
-   "reason": [
-    "guidance to an agent: the door hands it over (tested), and ",
-    "whether the work obeys it is judged by the reviewers"
+   "check": "code",
+   "evidence": [
+    "packages/brand-kit/tests/signage.test.ts"
    ]
   },
   {
@@ -80802,6 +80831,21 @@
    ]
   },
   {
+   "id": "skills/motion-design/transition-timings.md",
+   "rules": 6,
+   "kinds": "ugc-photo-video",
+   "words": [
+    "Read when a join between two pictures must connect them, ",
+    "not hide the ⏎ the viewer must follow it."
+   ],
+   "check": "review",
+   "reasonKey": "guidance",
+   "reason": [
+    "guidance to an agent: the door hands it over (tested), and ",
+    "whether the work obeys it is judged by the reviewers"
+   ]
+  },
+  {
    "id": "skills/motion-design/transitions.md",
    "rules": 8,
    "kinds": "ugc-photo-video",
@@ -97889,6 +97933,22 @@
    ]
   },
   {
+   "id": "skills/video-editing/export-review.md",
+   "rules": 5,
+   "kinds": "ugc-photo-video",
+   "words": [
+    "to look and never fail the file. Thresholds are constants ",
+    "in ⏎ re-encoding with the tags set on the encoder, never ",
+    "by retagging the"
+   ],
+   "check": "review",
+   "reasonKey": "guidance",
+   "reason": [
+    "guidance to an agent: the door hands it over (tested), and ",
+    "whether the work obeys it is judged by the reviewers"
+   ]
+  },
+  {
    "id": "skills/video-editing/feedback-notes.md",
    "rules": 4,
    "kinds": "ugc-photo-video",
@@ -98117,6 +98177,22 @@
    "words": [
     "effects in; do not set the bed at the target and add ",
     "accents above. ⏎ never above the true-peak ceiling."
+   ],
+   "check": "review",
+   "reasonKey": "guidance",
+   "reason": [
+    "guidance to an agent: the door hands it over (tested), and ",
+    "whether the work obeys it is judged by the reviewers"
+   ]
+  },
+  {
+   "id": "skills/video-editing/pace-review.md",
+   "rules": 6,
+   "kinds": "ugc-photo-video",
+   "words": [
+    "Not for: judging whether a shot is good (never a score), a ",
+    "loop made to ⏎ - **Quiet run**: at least 9 quiet samples ",
+    "in a row, 0.9 s"
    ],
    "check": "review",
    "reasonKey": "guidance",

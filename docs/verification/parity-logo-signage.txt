@@ -1,0 +1,25 @@
+Signage proof, Sidra Tea House (made-up brand), 9 files
+- Fascia sign: real size 3000 x 600 mm, drawn at 1:10 (300 x 60 mm in the file). Logo 1081.97 x 388.73 mm at real size, clear space 105.63 mm on every side.
+- A-frame board: real size 600 x 900 mm, drawn at 1:5 (120 x 180 mm in the file). Logo 420 x 475.64 mm at real size, clear space 74.96 mm on every side.
+- Door vinyl: real size 600 x 300 mm, drawn at 1:4 (150 x 75 mm in the file). Logo 420 x 150.9 mm at real size, clear space 41.01 mm on every side.
+- Van side: real size 3200 x 1200 mm, drawn at 1:20 (160 x 60 mm in the file). Logo 1440 x 517.37 mm at real size, clear space 140.59 mm on every side.
+
+Preflight report
+PASS svg-clean signage/sidra-fascia.svg: paths only, viewBox set
+PASS palette signage/sidra-fascia.svg: every colour is in the palette
+PASS signage-svg signage/sidra-fascia.svg: 3000 x 600 mm at 1:10, clear space 105.63 mm kept
+PASS signage-pdf signage/sidra-fascia.pdf: CMYK, outlines, page 300 x 60 mm
+PASS svg-clean signage/sidra-a-frame.svg: paths only, viewBox set
+PASS palette signage/sidra-a-frame.svg: every colour is in the palette
+PASS signage-svg signage/sidra-a-frame.svg: 600 x 900 mm at 1:5, clear space 74.96 mm kept
+PASS signage-pdf signage/sidra-a-frame.pdf: CMYK, outlines, page 120 x 180 mm
+PASS svg-clean signage/sidra-door-vinyl.svg: paths only, viewBox set
+PASS palette signage/sidra-door-vinyl.svg: every colour is in the palette
+PASS signage-svg signage/sidra-door-vinyl.svg: 600 x 300 mm at 1:4, clear space 41.01 mm kept
+PASS signage-pdf signage/sidra-door-vinyl.pdf: CMYK, outlines, page 150 x 75 mm
+PASS svg-clean signage/sidra-van-side.svg: paths only, viewBox set
+PASS palette signage/sidra-van-side.svg: every colour is in the palette
+PASS signage-svg signage/sidra-van-side.svg: 3200 x 1200 mm at 1:20, clear space 140.59 mm kept
+PASS signage-pdf signage/sidra-van-side.pdf: CMYK, outlines, page 160 x 60 mm
+
+9 files, 0 failing checks

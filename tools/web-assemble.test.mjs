@@ -209,13 +209,18 @@ test('the order\'s files reach the maker as data; the block list does '
   assert.match(fileNotes([]), /holds no files/);
 });
 
-test('the bundle resolves the physics engine from the runtime install',
-  async () => {
-    const { bundle } = await import('./lib/web-bundle.mjs');
-    const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'rapier-'));
-    fs.writeFileSync(path.join(dir, 'sim.ts'), 'import R from '
-      + '"@dimforge/rapier3d-compat"; export const r = R;\n');
-    const code = await bundle(`import { r } from ${JSON.stringify(
-      path.join(dir, 'sim.ts'))}; console.log(r);`);
-    assert.ok(code.length > 100000, 'the engine is in the bundle');
-  });
+test('the bundle resolves three from the runtime install and holds no '
+  + 'physics engine', async () => {
+  const { bundle } = await import('./lib/web-bundle.mjs');
+  const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'three-'));
+  fs.writeFileSync(path.join(dir, 'sim.ts'), 'import { Vector3 } from '
+    + '"three"; export const v = new Vector3(1, 2, 3);\n');
+  const code = await bundle(`import { v } from ${JSON.stringify(
+    path.join(dir, 'sim.ts'))}; console.log(v);`);
+  assert.ok(code.length > 10000, 'three is in the bundle');
+  assert.ok(!/rapier/i.test(code), 'a physics engine is bundled');
+  fs.writeFileSync(path.join(dir, 'phys.ts'), 'import R from '
+    + '"@dimforge/rapier3d-compat"; export const r = R;\n');
+  await assert.rejects(bundle(`import { r } from ${JSON.stringify(
+    path.join(dir, 'phys.ts'))}; console.log(r);`), /rapier/i);
+});
