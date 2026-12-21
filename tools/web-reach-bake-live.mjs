@@ -10,6 +10,8 @@ import { makersFor } from './lib/website-makers.mjs';
 import { websiteOrderPort } from './lib/website-order-port.mjs';
 import { summaryOf } from './lib/web-assemble.mjs';
 import { config as loopOf, stepAsk } from './lib/gen-loop-testkit.mjs';
+import { measure } from './live/web-assemble/measure.mjs';
+import { proof } from './live/web-reach-bake/proof.mjs';
 import { seedBake, standInPicture, STAND_IN }
   from './live/web-reach-bake/seed.mjs';
 
@@ -41,7 +43,6 @@ if (!rec) process.exit(1);
 say(`record: ${JSON.stringify({ assembled: rec.assembled, layer: rec.layer,
   costUsd: rec.costUsd, model: rec.model })}`);
 const dir = path.resolve(path.dirname(file), rec.buildDir);
-say(`build dir: ${dir}`);
-for (const f of fs.readdirSync(dir, { recursive: true })) {
-  if (/^(baked|handoff)\//.test(f)) say(`  ${f}`);
-}
+say(`build dir: ${path.relative(process.cwd(), dir)}`);
+proof(dir, say);
+await measure(dir, path.join(out, 'shots'), say);

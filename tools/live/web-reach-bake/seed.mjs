@@ -29,8 +29,14 @@ const GROUPS = {
     + 'block shader-author-loop with the brief "Warm copper light '
     + 'drifting over roasted coffee beans, slow and calm" and a one-'
     + 'sentence caption. Each block holds its real text as the '
-    + 'fallback.' };
+    + 'fallback. The hero also shows the order\'s own picture '
+    + 'assets/marsa-roasters-copper-coffee-bean.png as a plain <img> '
+    + 'with its alt text.' };
 
+// the flow's answer-block gate counts the paragraph under each heading
+const WORDS = ' Under the h1 and under every h2 write one paragraph of '
+  + 'exactly 45 to 55 words that answers the heading. Every spacing '
+  + 'value is a multiple of 8 px (8, 16, 24, 32, 48).';
 const FRAG = `#version 300 es
 precision mediump float;
 uniform vec2 u_res; uniform float u_t; uniform vec2 u_m;
@@ -51,7 +57,7 @@ export function seedBake(out, set, picture) {
   const file = seedOrder(out);
   const cf = path.join(path.dirname(file), 'concept.json');
   const doc = JSON.parse(fs.readFileSync(cf, 'utf8'));
-  doc.body.landingConcepts[0].heroTreatment = GROUPS[set];
+  doc.body.landingConcepts[0].heroTreatment = GROUPS[set] + WORDS;
   fs.writeFileSync(cf, JSON.stringify(doc));
   const dir = path.join(out, 'files');
   fs.mkdirSync(dir, { recursive: true });

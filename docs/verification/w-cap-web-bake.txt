@@ -1,0 +1,186 @@
+w-cap-web-bake: live proof, 21 December 2026 (W-CAP-BUILD, unit web-bake)
+Branch claude/cap-web-bake, from magical-wright-yhgtbn (50851427).
+Rows: horizonx.capmap-t07 (cap-video-fx), horizonx.capmap-t11
+(cap-mockup-screen), unicorn-studio.capmap-t39 (cap-embed-targets),
+horizonx.capmap-t05 and unicorn-studio.capmap-t35 (cap-scene-sequence),
+unicorn-studio.capmap-t36 (cap-shader-author), unicorn-studio.cap12
+(rv-scene-chat). The look is not judged here (4tr, 4vy): the proof is
+that an order reaches each technique and the files it makes are counted.
+
+WHAT WAS BUILT (the order's way to each technique)
+  scene-sequence   a catalogue entry (packages/scene-sequence/src/
+                   web-blocks.ts) and a bake step: two to four looks of
+                   the shader library, joined, eased, baked to an MP4
+                   with a poster; the page plays it as a baked-video.
+  shader-author-loop  a catalogue entry (packages/shader-author) and a
+                   bake step: the client's brief goes to the build's own
+                   model port (one metered Sonnet call under the order,
+                   step website-build-shader-author), our author path
+                   parses, checks, compiles, renders and judges it in
+                   headless Chromium, and an accepted shader is drawn as
+                   a 12 s loop (MP4) with its GLSL kept in baked/.
+  embed-target     was refused as "not a block of this page". It is now
+                   a hand-off bake: the order's own fragment file
+                   (a file of the order, never a sample) becomes the
+                   files of one target in the build's handoff/ folder,
+                   size-gated (4096 gzip bytes), and the page links
+                   them. The page itself holds no new script.
+  video-fx-clip, mockup-screen-clip  already had bake steps; here a real
+                   order places them (the gap was the order, not code).
+  scene chat       sceneSay: a new act on the job page's act door
+                   (jobAct) and an exported server action; it takes the
+                   change guard first, reads the order's tuner record
+                   for the scene's levers, keeps its turns and pending
+                   request in the new scene-chat collection, and a
+                   confirmed request is one of the order's two rounds in
+                   the order's own change path. Agent: runnerSceneAgent.
+  The model step of each catalogue text went through the pool door:
+  node tools/gen-web-blocks.mjs, node tools/pool.mjs ingest-generated,
+  node tools/build-pool.mjs.
+
+FINDING (found by the first live order, fixed): the maker was never
+offered embed-target because the UI ban scan refused its props: its
+default fallback was a two-stop gradient (flat-gradient) and a prop text
+used the word "seamless" (machine-words). The bans were not touched; the
+block's default is now a plain colour and the text is reworded.
+
+ORDER A: tools/web-reach-bake-live.mjs, set a (real Sonnet draft)
+Command: node --import tsx tools/web-reach-bake-live.mjs lab/reach/bake/a a
+Order: Marsa Roasters, a fictional coffee roastery in Al Quoz, Dubai
+(the R2 stand-in, nothing here is a client's), driven through the flow's
+own port at its website-build step. The concept asks for the three
+blocks; the order's own files are assets/source.mp4, assets/recording.mp4
+(a phone-size recording) and assets/scene.frag.
+state before: {"step":"website-build","ahead":["approve","hosting","launch"]}
+spend: {"ok":true}
+state after: {"step":"approve","ahead":["hosting","launch"]}
+record: {"assembled":{"blocks":["baked-video","embed-target","mockup-screen-clip
+  ","video-fx-clip"],"runtimeGzip":900,"hash":"sha256-4pXKIkRc3zZ5JKQx9ipMf0Y98c
+  x/79DeO+k9Yi/Bgho="},"layer":{"files":["robots.txt","sitemap.xml","llms.txt","
+  llms-full.txt","404.html"],"pages":1,"renamed":0},"costUsd":0.92193,"model":"c
+  laude-sonnet-5-5"}
+build dir: /home/user/MubinFlow-Marketing-/lab/reach/bake/a/order/build
+baked/mockup-68e228f118.mp4 (54119 bytes): h264 360x640, 90 frames, 3.00 s;
+  frames at 0.3, 1.2, 2.4 s differ: true (80c292e817 ef66b68767 292542b4d5)
+baked/videofx-71bc98768c.mp4 (1170720 bytes): h264 480x270, 72 frames, 3.00 s;
+  frames at 0.3, 1.2, 2.4 s differ: true (d89982a82c 3a1ad34ca6 f31833ea68)
+handoff/embed-react/Scene.tsx: 4442 bytes
+index.html: 2 video, 3 baked mounts, 1 hand-off links, 2 script tag(s)
+
+ORDER B: set b (real Sonnet draft and real Sonnet shader)
+Command: node --import tsx tools/web-reach-bake-live.mjs lab/reach/bake/b b
+Brief of the shader, as the concept gave it: "Warm copper light drifting
+over roasted coffee beans, slow and calm". The shader was written by the
+model port and accepted by our own checks (compiled, not blank, moved,
+looped); the 12 s loop is 144 frames.
+state before: {"step":"website-build","ahead":["approve","hosting","launch"]}
+spend: {"ok":true}
+state after: {"step":"approve","ahead":["hosting","launch"]}
+record: {"assembled":{"blocks":["baked-video","shader-author-loop","scene-sequen
+  ce"],"runtimeGzip":900,"hash":"sha256-4pXKIkRc3zZ5JKQx9ipMf0Y98cx/79DeO+k9Yi/B
+  gho="},"layer":{"files":["robots.txt","sitemap.xml","llms.txt","llms-full.txt"
+  ,"404.html"],"pages":1,"renamed":0},"costUsd":0.2644432,"model":"claude-sonnet
+  -5-5"}
+build dir: lab/reach/bake/b/order/build
+baked/sequence-5b5ef4a78b.mp4 (452044 bytes): h264 640x360, 125 frames, 5.21 s;
+  frames at 0.3, 1.2, 2.4 s differ: true (c368ff1dd5 dc1a84b313 09c3b2138c)
+baked/shader-f0c941851f.mp4 (182328 bytes): h264 480x270, 144 frames, 12.00 s;
+  frames at 0.3, 1.2, 2.4 s differ: true (a8d116f231 f8352a503b 5151f49361)
+baked/shader-f0c941851f-pass1.frag: 3282 bytes of GLSL
+index.html: 2 video, 2 baked mounts, 0 hand-off links, 2 script tag(s)
+
+PAGES MEASURED (390 and 1440 px; normal, reduced motion, no script)
+Run on the build folders of orders A and B (live/web-assemble/measure.mjs):
+== order a
+390 px, normal: console errors 0
+  baked-video: state mounted, canvases 0, text 0 chars, 356x208px, shown true,
+  baked=video-fx-clip video=4/playing/1.54s
+  baked-video: state mounted, canvases 0, text 0 chars, 340x613px, shown true,
+  baked=mockup-screen-clip video=0/paused/0.00s
+390 px, reduced-motion: console errors 0
+  baked-video: state mounted, canvases 0, text 0 chars, 356x208px, shown true,
+  baked=video-fx-clip video=0/paused/0.00s
+  baked-video: state mounted, canvases 0, text 0 chars, 340x613px, shown true,
+  baked=mockup-screen-clip video=0/paused/0.00s
+390 px, no-script: console errors 0
+  baked-video: state null, canvases 0, text 0 chars, 356x208px, shown true
+  baked-video: state null, canvases 0, text 0 chars, 340x613px, shown true
+1440 px, normal: console errors 0
+  baked-video: state mounted, canvases 0, text 0 chars, 463x269px, shown true,
+  baked=video-fx-clip video=4/playing/1.54s
+  baked-video: state mounted, canvases 0, text 0 chars, 360x648px, shown true,
+  baked=mockup-screen-clip video=0/paused/0.00s
+1440 px, reduced-motion: console errors 0
+  baked-video: state mounted, canvases 0, text 0 chars, 463x269px, shown true,
+  baked=video-fx-clip video=0/paused/0.00s
+  baked-video: state mounted, canvases 0, text 0 chars, 360x648px, shown true,
+  baked=mockup-screen-clip video=0/paused/0.00s
+1440 px, no-script: console errors 0
+  baked-video: state null, canvases 0, text 0 chars, 463x269px, shown true
+  baked-video: state null, canvases 0, text 0 chars, 360x648px, shown true
+weight (gzip, every file of the build): 1376660 bytes (1344 KiB) in 16 files
+== order b
+390 px, normal: console errors 0
+  baked-video: state mounted, canvases 0, text 0 chars, 342x240px, shown true,
+  baked=scene-sequence video=0/paused/0.00s
+  baked-video: state mounted, canvases 0, text 0 chars, 342x280px, shown true,
+  baked=shader-author-loop video=0/paused/0.00s
+390 px, reduced-motion: console errors 0
+  baked-video: state mounted, canvases 0, text 0 chars, 342x240px, shown true,
+  baked=scene-sequence video=0/paused/0.00s
+  baked-video: state mounted, canvases 0, text 0 chars, 342x280px, shown true,
+  baked=shader-author-loop video=0/paused/0.00s
+390 px, no-script: console errors 0
+  baked-video: state null, canvases 0, text 0 chars, 342x240px, shown true
+  baked-video: state null, canvases 0, text 0 chars, 342x280px, shown true
+1440 px, normal: console errors 0
+  baked-video: state mounted, canvases 0, text 0 chars, 1104x410px, shown true,
+  baked=scene-sequence video=4/playing/1.49s
+  baked-video: state mounted, canvases 0, text 0 chars, 1104x320px, shown true,
+  baked=shader-author-loop video=0/paused/0.00s
+1440 px, reduced-motion: console errors 0
+  baked-video: state mounted, canvases 0, text 0 chars, 1104x410px, shown true,
+  baked=scene-sequence video=0/paused/0.00s
+  baked-video: state mounted, canvases 0, text 0 chars, 1104x320px, shown true,
+  baked=shader-author-loop video=0/paused/0.00s
+1440 px, no-script: console errors 0
+  baked-video: state null, canvases 0, text 0 chars, 1104x410px, shown true
+  baked-video: state null, canvases 0, text 0 chars, 1104x320px, shown true
+weight (gzip, every file of the build): 754244 bytes (737 KiB) in 13 files
+Note: reduced motion and no script keep the poster; the clip plays only
+when the runtime sees the mount in view.
+
+RUNS. Seven Sonnet orders were run to get two complete ones. Four were
+refused by the flow's own gates on the model's page text, never on a
+bake (the SEO answer-block gate twice, the og:image tag, the spacing
+ban); one built but did not place embed-target (the finding above). Only
+the two final records' costs are kept (order A USD 0.92, order B USD
+0.26); the earlier runs' usage files were overwritten by the re-run into
+the same folder, so their sum is not claimed.
+
+SCENE CHAT through the host route (apps/web/tests/scene-say.test.ts, the
+act door jobAct "sceneSay", a scripted agent as the recorded stand-in
+because no key is held, 4sm, 4us; the gates are the real code):
+RUN  v5.1.2 /home/user/MubinFlow-Marketing-/apps/web
+client: Slow the scene down, it is too busy
+agent: I will set the speed to 0.4. Shall I go ahead? Two rounds of changes are
+  included. تشمل خدمتك جولتين من التعديلات.
+client: yes
+agent: Done, I have passed it on. Round 1 of 2 / الجولة 1 من 2.
+round 1 request: Scene: scrollRate to 0.4
+ ✓ tests/scene-say.test.ts > the scene chat on the job page > says a change
+  back, keeps it, and records one round on confirm 347ms
+ ✓ tests/scene-say.test.ts > the scene chat on the job page > a request outside
+  the levers opens no round 17ms
+ ✓ tests/scene-say.test.ts > the scene chat on the job page > a value the code
+  refuses is sent back to the agent, not kept 16ms
+ ✓ tests/scene-say.test.ts > the scene chat on the job page > an order with no
+  scene says so in words 3ms
+ ✓ tests/scene-say.test.ts > the scene chat on the job page > the change guard
+  looks first: a concept change is not a scene move 3ms
+ Test Files  1 passed (1)
+      Tests  5 passed (5)
+Refusals checked in the same run: a request outside the levers opens no
+round; a value the code refuses opens none; an order with no scene
+answers "no-scene"; a concept change is stopped by the change guard
+first.

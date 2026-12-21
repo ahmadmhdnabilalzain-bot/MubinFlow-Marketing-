@@ -65,7 +65,7 @@ describe("the scene chat on the job page", () => {
       script([{ kind: "scene", changes: { scrollRate: 0.4 },
         say: "I will set the speed to 0.4. Shall I go ahead?" },
       { confirmed: true, say: "Done, I have passed it on." }]);
-      const first = await say("slow it down please");
+      const first = await say("Slow the scene down, it is too busy");
       expect(first).toMatchObject({ ok: true });
       expect(await rounds()).toHaveLength(0);
       const kept = await w.kit.ports.store.get(CLIENT, "scene-chat", w.job);
@@ -75,6 +75,13 @@ describe("the scene chat on the job page", () => {
       const after = await rounds();
       expect(after).toHaveLength(1);
       expect(after[0]?.request).toContain("scrollRate to 0.4");
+      const t = await w.kit.ports.store.get(CLIENT, "scene-chat", w.job);
+      if (process.env["SCENE_SAY_SHOW"] && t.ok) {
+        for (const x of t.record.turns) {
+          process.stdout.write(`${x.from}: ${x.text}\n`);
+        }
+        process.stdout.write(`round 1 request: ${after[0]?.request}\n`);
+      }
     });
   it("a request outside the levers opens no round", async () => {
     script([{ kind: "outside", say: "I cannot change that here." }]);
