@@ -4,7 +4,7 @@
     "WEB_BLOCKS of each package. Do not edit. Text fields are",
     "lists of lines: join them with a space."
   ],
-  "count": 75,
+  "count": 76,
   "blocks": [
     {
       "id": "alpha-loop",
@@ -1777,6 +1777,69 @@
       ],
       "needs": [
         "picture"
+      ]
+    },
+    {
+      "id": "live-cursors",
+      "package": "@payroll/marketing-site-runtime",
+      "family": "interact",
+      "kind": "mount",
+      "mount": "mountLiveCursors",
+      "what": [
+        "Visitors on the same page see each other's pointers as",
+        "small rings that glide; no names, no storage, off until",
+        "the order turns it on and the site's own host runs the",
+        "relay."
+      ],
+      "props": {
+        "type": "object",
+        "properties": {
+          "on": {
+            "type": "boolean",
+            "default": false
+          },
+          "relay": {
+            "type": "string",
+            "default": "/mf-presence",
+            "pattern": "^/[a-z0-9/_-]{1,40}$",
+            "minLength": 2,
+            "maxLength": 41
+          },
+          "max": {
+            "type": "integer",
+            "default": 8,
+            "minimum": 1,
+            "maximum": 12
+          },
+          "lang": {
+            "type": "string",
+            "default": "en",
+            "enum": [
+              "en"
+            ]
+          }
+        },
+        "additionalProperties": false
+      },
+      "budget": {
+        "gzipBytes": 3000,
+        "frameMs": 4
+      },
+      "reducedMotion": [
+        "Off: no ring is drawn, nothing is sent or heard."
+      ],
+      "rtl": {
+        "supported": true,
+        "how": [
+          "Positions are shares of the box and mirror with dir; the",
+          "button sits at the end edge."
+        ]
+      },
+      "fallback": [
+        "The mount's own content, with no rings and no button."
+      ],
+      "needs": [
+        "none"
       ]
     },
     {
