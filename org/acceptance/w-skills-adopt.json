@@ -1,0 +1,20 @@
+{
+  "unit": "W-SKILLS-ADOPT",
+  "branch": "claude/w-skills-adopt",
+  "sha": "a3fbd711",
+  "date": "2026-12-21",
+  "ledger": [
+    "4vy"
+  ],
+  "checks": [
+    {
+      "cmd": "targeted tests, tsc, pool audit --full",
+      "output": "org/acceptance/runs/batch-0725-tests.txt"
+    }
+  ],
+  "live": "docs/verification/2026-12-21-skills-adopt.md",
+  "visual": false,
+  "review": "lead 2026-12-21: re-ran checks; merged; not judged (4tr)",
+  "gaps": [],
+  "status": "done"
+}

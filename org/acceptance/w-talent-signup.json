@@ -1,0 +1,22 @@
+{
+  "unit": "W-TALENT-SIGNUP",
+  "branch": "claude/w-talent-signup",
+  "sha": "c4edf2ec",
+  "date": "2026-12-21",
+  "ledger": [
+    "4vy"
+  ],
+  "checks": [
+    {
+      "cmd": "targeted tests, tsc, pool audit --full",
+      "output": "org/acceptance/runs/batch-0725-tests.txt"
+    }
+  ],
+  "live": "docs/verification/talent-signup.txt",
+  "visual": true,
+  "review": "lead 2026-12-21: re-ran checks; merged; not judged (4tr)",
+  "gaps": [
+    "needs a real e-mail provider before launch"
+  ],
+  "status": "done"
+}
