@@ -188,7 +188,7 @@ test("no block line is long: a new block cannot push the segment back "
     const n = blockLine(d).length;
     assert.ok(n <= LINE_MAX, `${d.id} is ${n} characters: shorten it`);
   }
-  assert.ok(blockLine({ id: "x", what: ["y".repeat(700)],
+  assert.ok(blockLine({ id: "x", what: ["y".repeat(LINE_MAX + 100)],
     props: { properties: {} } }).length > LINE_MAX, "the check can fail");
 });
 
