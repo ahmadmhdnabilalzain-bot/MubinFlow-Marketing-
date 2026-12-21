@@ -143,3 +143,7 @@ export {
 export type * from "./ads-ports";
 export { applyLook, isLook, lookOnPng, lookPort } from "./social-look";
 export type { PicturePipe } from "./social-look";
+export { MONTH_MAX_RUNS, maxRunsFor, expectedRuns, worstRuns, PACKAGE_2_PIECES }
+  from "./month-runs";
+export { cleanDisk, diskCleanJob, planClean, CLEAN_DEFAULTS }
+  from "./disk-clean";

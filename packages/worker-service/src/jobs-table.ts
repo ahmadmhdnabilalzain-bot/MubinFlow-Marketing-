@@ -52,6 +52,8 @@ export const JOBS: readonly JobRow[] = [
     what: "Take each ads order's catalogue ads to their next step" },
   { id: "ads-crisis", every: "order", hour: 0,
     what: "Watch each started ads order's comments for a crisis; hold" },
+  { id: "disk-clean", every: "day", hour: 3,
+    what: "Move an approved month's takes, joins and renders to storage" },
   { id: "actions-due", every: "tick", hour: 0,
     what: "Run what the action worker has due" },
 ];
