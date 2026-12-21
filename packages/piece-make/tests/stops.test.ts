@@ -20,14 +20,27 @@ describe("what stops a piece", () => {
     async () => {
       const dir = work("spend-stop");
       const s = seams(SHORT, { actual: () => 10_000_000 });
-      const r = await makePiece(SHORT, sheetOf(SHORT), refs(SHORT, dir),
-        s);
+      const r = await makePiece(SHORT, sheetOf(SHORT), refs(SHORT, dir,
+        { parallel: 1 }), s);
       expect(r.ok).toBe(false);
       if (r.ok) return;
       expect(r.stage).toBe("spend");
       expect(r.reason).toContain("video:nn-reel-2-s1");
       expect(s.takes.calls).toHaveLength(1); // nothing after the first
       expect(r.log.at(-1)!.note).toContain("stopped");
+    });
+
+  it("side by side, the most spent past the sheet is one wave",
+    async () => {
+      const dir = work("spend-stop-par");
+      const s = seams(SHORT, { actual: () => 10_000_000 });
+      const r = await makePiece(SHORT, sheetOf(SHORT), refs(SHORT, dir,
+        { parallel: 2 }), s);
+      expect(r.ok).toBe(false);
+      if (r.ok) return;
+      expect(r.stage).toBe("spend");
+      // the calls in flight when the first came back, no more
+      expect(s.takes.calls.length).toBeLessThanOrEqual(2);
     });
 
   it("a sheet for another network is refused at the plan", async () => {

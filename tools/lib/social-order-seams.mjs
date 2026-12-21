@@ -26,6 +26,11 @@ import { contentZip } from '../../apps/web/src/server/content-zip.ts';
 // The job calls deliver only once the order is paid (never before).
 const afterPayment = true;
 import { keepZip } from '../../apps/web/src/server/zip-store.ts';
+import { checkHashtags } from
+  '../../packages/worker-service/src/social-hashtags.ts';
+import { formWords, mixOf, slotsOf } from
+  '../../packages/worker-service/src/social-calendar.ts';
+import { inParallel } from './parallel.mjs';
 
 const root = new URL('../../', import.meta.url).pathname;
 const DAY = 86_400_000;
@@ -42,6 +47,19 @@ export function postingDays(at, n) {
   }
   return out;
 }
+
+/** How many pieces of the month are made at once (LEDGER 4wm). */
+const PARALLEL = 6;
+
+/** The package form a written piece is made as (4wm). */
+const formOfWritten = (w) => isFilm(w)
+  ? (w.film !== undefined ? 'cinematic' : 'motion')
+  : w.kind === 'carousel' ? 'carousel' : 'static';
+
+/** The words the copywriter is given to choose hashtags from. */
+const basisOf = (b) => ({ business: b.business, sector: b.sector,
+  words: String(b.goals ?? '').split(/[^\p{L}\p{N}]+/u)
+    .filter((x) => x.length > 3) });
 
 /** The signed brief the knowledge door reads for an order (LEDGER 4sk,
  * 4su): the brief the client confirmed after the read-back, as the
@@ -76,7 +94,7 @@ export function socialSeams({ agents, briefOf, base, platform, job,
   jobsRoot, capUsd = 3, catalogue, motion = REAL,
   pictures = pictureOrStandIn, describe = describeFilm, genPorts,
   proof = false, brandOf, performanceOf, draw = makeDesign, trial,
-  peopleDoor, metric }) {
+  peopleDoor, metric, hashtags = false }) {
   const jobOf = typeof job === 'function' ? job : () => job;
   const door = async (step, role, c, o, fn) => {
     writeCap(jobDir(jobsRoot, jobOf(o)), capUsd);
@@ -94,6 +112,22 @@ export function socialSeams({ agents, briefOf, base, platform, job,
     sidecar(c, o, id), 'utf8'));
   const brandFor = async (c, o) => (await brandOf?.(c, o))
     ?? defaultBrand((await briefOf(c, o)).business);
+  // (on in the production wiring) hashtags are checked in words;
+  // faults go back to the copywriter twice, then the piece is refused
+  const tagged = async (c, o, w) => {
+    if (!hashtags) return w;
+    let cur = w;
+    const b = await briefOf(c, o);
+    for (let tries = 0; ; tries++) {
+      const v = checkHashtags(cur.hashtags, cur.platform, basisOf(b));
+      if (v.ok) return { ...cur, hashtags: v.tags };
+      if (tries === 2) throw new Error(`the hashtags for ${cur.day} `
+        + `are refused: ${v.faults.join(' ')}`);
+      cur = gateCopy(await door('social-repair', 'copywriter', c, o,
+        async () => agents.repair(b, cur, v.faults.map(
+          (x) => `hashtags: ${x}`), catalogue)));
+    }
+  };
   // the picture, then its layout: `pre` is a picture already in hand
   const picture = async (c, o, id, w, pre) => {
     const r = pre ?? await pictures({ prompt: w.picture,
@@ -123,6 +157,8 @@ export function socialSeams({ agents, briefOf, base, platform, job,
   };
   const asPiece = (id, w, r, film) => ({ id, kind: w.kind,
     platform: w.platform, day: w.day, caption: w.caption,
+    form: formOfWritten(w),
+    ...(w.hashtags ? { hashtags: w.hashtags } : {}),
     files: film ? filesOf(id, film) : r.files ?? filesOf(id),
     standIn: r.standIn,
     ...(designOf(w, r) ? { design: designOf(w, r) } : {}),
@@ -190,31 +226,33 @@ export function socialSeams({ agents, briefOf, base, platform, job,
     }
   };
   return {
-    async makeSet(c, o, n, at) {
+    async makeSet(c, o, n, at, firstDay, mix) {
       try {
         // the winners step: what the client's earlier posts earned
         // seeds the writer's brief (traits only)
         const win = await winnersOf(await performanceOf?.(c, o), { metric });
         if (win) keep(c, o, 'winners', win);
+        // the month's days and forms from the client's first day
+        const plan = firstDay ? slotsOf(firstDay, mixOf(n, mix), n) : null;
+        const days = plan ? plan.map((x) => x.day) : postingDays(at, n);
         const ws = await door('social-write', 'copywriter', c, o,
-          async () => agents.write(await briefOf(c, o), postingDays(at,
-            n), platform, catalogue, seedLines(win)));
-        const made = [];
-        for (const w0 of ws) made.push(await designed(c, o,
-          await vetted(c, o, gateCopy(w0))));
+          async () => agents.write(await briefOf(c, o), days, platform,
+            catalogue, seedLines(win), plan?.map((x) => formWords(x.form))));
+        const made = await inParallel(ws, PARALLEL, async (w0) => tagged(c,
+          o, await designed(c, o, await vetted(c, o, gateCopy(w0)))));
         const b = await briefOf(c, o);
         // one invented character across the posts that show a person
         const people = await peopleFrames({ ws: made, business: b.business,
           order: o, job: jobOf(o), dir: jobDir(jobsRoot, jobOf(o)),
           door: peopleDoor });
-        const pieces = [];
-        for (const [i, w] of made.entries()) {
+        // every piece of the month is made at once, up to the limit
+        const pieces = await inParallel(made, PARALLEL, async (w, i) => {
           const id = `p${i + 1}`;
           keep(c, o, id, gateCopy(w));
           const r = await picture(c, o, id, w, people[i]);
           const m = await madeFilm(c, o, id, w, r.bytes);
-          pieces.push(asPiece(id, m.w, r, m.film));
-        }
+          return asPiece(id, m.w, r, m.film);
+        });
         return { ok: true, pieces, ...(win ? { winners: win } : {}) };
       } catch (e) { return { ok: false, message: String(e.message) }; }
     },
@@ -270,10 +308,10 @@ export function socialSeams({ agents, briefOf, base, platform, job,
     },
     async repair(c, o, p, reasons) {
       const old = written(c, o, p.id);
-      const w = await designed(c, o, await vetted(c, o, gateCopy(
-        await door('social-repair', 'copywriter', c, o, async () =>
+      const w = await tagged(c, o, await designed(c, o, await vetted(c, o,
+        gateCopy(await door('social-repair', 'copywriter', c, o, async () =>
           agents.repair(await briefOf(c, o), { ...old, caption: p.caption },
-            reasons, catalogue)))));
+            reasons, catalogue))))));
       keep(c, o, p.id, w);
       const film = isFilm(w) && !sameMotion(w, old)
         ? await filmOf(c, o, p.id, w) : p.film;
@@ -283,10 +321,10 @@ export function socialSeams({ agents, briefOf, base, platform, job,
     },
     async revise(c, o, p, request) {
       const old = written(c, o, p.id);
-      const w = await designed(c, o, await vetted(c, o, gateCopy(
-        await door('social-revise', 'copywriter', c, o, async () =>
+      const w = await tagged(c, o, await designed(c, o, await vetted(c, o,
+        gateCopy(await door('social-revise', 'copywriter', c, o, async () =>
           agents.revise(await briefOf(c, o), { ...old, caption: p.caption },
-            request, catalogue)))));
+            request, catalogue))))));
       keep(c, o, p.id, w);
       const fresh = w.picture !== old.picture;
       const again = fresh ? await picture(c, o, p.id, w)

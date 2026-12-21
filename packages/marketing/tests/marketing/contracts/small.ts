@@ -226,6 +226,31 @@ export function filesContract(make: () => Promise<{
         expect(await files.putFile(A, { purpose: "media",
           path: `${out}.none` })).toMatchObject({ code: "invalid-input" });
       }, 60_000);
+    it("reads a part of a file by a range, both ends included",
+      async () => {
+        const { files } = await make();
+        const data = Uint8Array.from({ length: 2_500_000 },
+          (_, i) => (i * 13) % 253);
+        const r = (await files.put(A, { purpose: "media", bytes: data,
+          extension: "mp4" })) as any;
+        const part = async (start: number, end: number) => {
+          const g = (await files.readStream(A, r.ref, { start, end })) as any;
+          const got: Uint8Array[] = [];
+          for await (const c of g.stream) got.push(c);
+          return { size: g.size, bytes: Buffer.concat(got) };
+        };
+        for (const [s, e] of [[0, 0], [5, 99], [1_048_570, 1_048_600],
+          [2_499_990, 2_499_999]] as const) {
+          const p = await part(s, e);
+          expect(p.size).toBe(data.length);
+          expect(p.bytes.equals(Buffer.from(data.subarray(s, e + 1))))
+            .toBe(true);
+        }
+        expect(await files.readStream(A, r.ref, { start: 10,
+          end: 2_500_000 })).toMatchObject({ code: "invalid-input" });
+        expect(await files.readStream(A, r.ref, { start: 9, end: 3 }))
+          .toMatchObject({ code: "invalid-input" });
+      }, 60_000);
     it("takes a file by a signed address and checks it after", async () => {
       const { files, send } = await make();
       const give = async (name: string, bytes: Uint8Array) => {

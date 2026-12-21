@@ -1,0 +1,27 @@
+// The connectors' checker is given a film's path (4wj): it measures the
+// file where it lies, never writes a copy, and leaves the file alone.
+import { execFileSync } from "node:child_process";
+import { existsSync, mkdtempSync, readdirSync } from "node:fs";
+import { tmpdir } from "node:os";
+import { join } from "node:path";
+import { describe, expect, it } from "vitest";
+import { profileCheck } from "../src/check";
+
+describe("the profile check by path", () => {
+  it("measures a film at its path and leaves it there", async () => {
+    const dir = mkdtempSync(join(tmpdir(), "chk-"));
+    const file = join(dir, "film.mp4");
+    execFileSync("ffmpeg", ["-v", "error", "-f", "lavfi", "-i",
+      "testsrc2=size=320x240:rate=30", "-t", "1", "-pix_fmt", "yuv420p",
+      file]);
+    const before = readdirSync(tmpdir()).filter((n) =>
+      n.startsWith("profile-")).length;
+    const r = await profileCheck(() => "2026-12-21")({ client: "demo-bakery",
+      platform: "tiktok", kind: "video", file: "film.mp4", path: file });
+    expect(typeof r.ok).toBe("boolean");
+    if (!r.ok) expect(r.differences.length).toBeGreaterThan(0);
+    expect(existsSync(file)).toBe(true);
+    expect(readdirSync(tmpdir()).filter((n) => n.startsWith("profile-"))
+      .length).toBe(before);
+  }, 60_000);
+});

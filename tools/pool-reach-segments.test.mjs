@@ -9,7 +9,7 @@ import fs from "node:fs";
 import { assemble, withKnowledge } from "./lib/model-door.mjs";
 import { open, REPO } from "./lib/knowledge-pool.mjs";
 import { catalogue } from "./lib/web-mounts.mjs";
-import { placeable, summaryOf } from "./lib/web-assemble.mjs";
+import { placeable, summaryOf, blockLine } from "./lib/web-assemble.mjs";
 import { segmentText, listOf, poolBlocks, SEGMENT_FILE as WEB_FILE }
   from "./lib/web-pool-summary.mjs";
 import { flat, SEGMENT_FILE as REEL_FILE }
@@ -175,6 +175,21 @@ test("the segments are small beside the door: under 6 and 4 thousand "
   // size is paid once. Raised from 6,000 by the lead's ruling.
   assert.ok(tokens(WEB_FILE) < 9000, `web ${tokens(WEB_FILE)}`);
   assert.ok(tokens(REEL_FILE) < 4000, `reel ${tokens(REEL_FILE)}`);
+});
+
+test("no block line is long: a new block cannot push the segment back "
+  + "over the cap", () => {
+  // measured 21 December: the longest line is layer-stack, 781 characters
+  // (the average is about 270); a block with more props than that has
+  // them moved to its section of enums.md (web-enums.mjs), or lists a
+  // set once as PROP_SETS does
+  const LINE_MAX = 800;
+  for (const d of placeable(cat)) {
+    const n = blockLine(d).length;
+    assert.ok(n <= LINE_MAX, `${d.id} is ${n} characters: shorten it`);
+  }
+  assert.ok(blockLine({ id: "x", what: ["y".repeat(LINE_MAX + 100)],
+    props: { properties: {} } }).length > LINE_MAX, "the check can fail");
 });
 
 test("every gate the build runs is in what the maker reads, with the "

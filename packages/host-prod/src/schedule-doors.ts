@@ -11,7 +11,7 @@ import {
 } from "@payroll/marketing-worker-service";
 import type { Http } from "@payroll/marketing-connect-zernio";
 import type { Handler } from "@payroll/marketing-queue";
-import { readFile } from "node:fs/promises";
+import { readFile, stat } from "node:fs/promises";
 import path from "node:path";
 import type { ProdHost } from "./build";
 import { pgRecords } from "./kv";
@@ -34,6 +34,12 @@ export function socialFiles(base: string): NonNullable<
       return new Uint8Array(await readFile(path.join(base, "pieces",
         client, order, name)));
     } catch { return null; }
+  },
+  path: async (client, order, name) => {
+    const ok = (s: string) => /^[A-Za-z0-9][A-Za-z0-9._-]*$/.test(s);
+    if (![client, order, name].every(ok)) return null;
+    const file = path.join(base, "pieces", client, order, name);
+    return (await stat(file).catch(() => null))?.isFile() ? file : null;
   } };
 }
 

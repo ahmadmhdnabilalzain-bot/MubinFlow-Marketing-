@@ -25,18 +25,27 @@ export type Motion = { family: string; component: string;
   | "reframe" | "beats" | "handoff" | "captions", unknown>>;
 /** The generated film of a reel or a story (tools/lib/social-genfilm-
  * plan.mjs refuses what it cannot make, in words, before any call). */
+type Shot = { scene: string; seconds?: number | undefined;
+  line?: string | undefined;
+  with?: ("speaker" | "place" | "guest")[] | undefined;
+  endsOn?: "plate" | "speaker" | undefined;
+  extends?: boolean | undefined };
 export type FilmAsk = { speaker?: { look: string;
-  voice: { id: string; language: "en" | "ar" } } | undefined;
-  shots?: { scene: string; seconds?: number | undefined;
-    line?: string | undefined }[] | undefined;
-  script?: (string | { scene: string; seconds?: number | undefined;
-    line?: string | undefined })[] | undefined;
+  voice: { id: string; language: "en" | "ar" };
+  bible?: Record<string, string> | undefined } | undefined;
+  place?: string | undefined;
+  guest?: { look: string; bible?: Record<string, string> | undefined }
+    | undefined;
+  shots?: Shot[] | undefined;
+  script?: (string | Shot)[] | undefined;
   seconds?: number | undefined; dub?: "en" | "ar" | undefined;
   retry?: boolean | undefined;
   score?: { prompt: string } | undefined };
 export type WrittenPiece = { kind: "post" | "carousel" | "story" | "reel";
   platform: string; day: string; picture: string;
   caption: { en: string; ar: string };
+  /** Hashtags from the pack: UAE, sector and brand (LEDGER 4wm). */
+  hashtags?: string[] | undefined;
   motion?: Motion | undefined; film?: FilmAsk | undefined;
   design?: Design | undefined };
 /** The design of a post (cap map group social-static): laid by a
@@ -67,13 +76,18 @@ const FILM = { type: "object", description: "A reel or a story only, "
   + "the system text says; never both.", properties: { shots: {
     type: "array", items: { type: "object", required: ["scene"],
       properties: { scene: str, seconds: { type: "number" },
-        line: str } } }, script: { type: "array", items: { oneOf: [str,
+        line: str, with: { type: "array", items: { enum: ["speaker",
+          "place", "guest"] } }, endsOn: { enum: ["plate", "speaker"] },
+        extends: { type: "boolean" } } } },
+  script: { type: "array", items: { oneOf: [str,
     { type: "object", required: ["scene"], properties: { scene: str,
       seconds: { type: "number" }, line: str } }] } },
-seconds: { type: "number" }, speaker: { type: "object", required: ["look",
-    "voice"], properties: { look: str, voice: { type: "object",
-      required: ["id", "language"], properties: { id: str,
-        language: { enum: ["en", "ar"] } } } } },
+  seconds: { type: "number" }, speaker: { type: "object", required: ["look",
+    "voice"], properties: { look: str, bible: { type: "object" },
+    voice: { type: "object", required: ["id", "language"],
+      properties: { id: str, language: { enum: ["en", "ar"] } } } } },
+  place: str, guest: { type: "object", required: ["look"],
+    properties: { look: str, bible: { type: "object" } } },
 dub: { enum: ["en", "ar"] }, retry: { type: "boolean" },
   score: { type: "object", required: ["prompt"],
     properties: { prompt: str } } } };
@@ -92,6 +106,7 @@ const PIECE = { type: "object", required: ["kind", "platform", "day",
   design: DESIGN,
   kind: { enum: ["post", "carousel", "story", "reel"] }, platform: str,
   day: str, picture: str,
+  hashtags: { type: "array", items: str },
   caption: { type: "object", required: ["en", "ar"],
     properties: { en: str, ar: str } } } };
 const PIECES: SessionTool = { name: "pieces", description: "The posts "
@@ -114,13 +129,22 @@ const Motion = z.object({ family: z.string().min(1),
   finish: Step, then: Step, lottie: Step, rive: Step, alpha: Step,
   loop: Step, batch: Step, dialogue: Step, reframe: Step, beats: Step,
   handoff: Step, captions: Step });
+const Bible = z.record(z.string(), z.string());
 const Beat = z.object({ scene: z.string().min(1),
   seconds: z.number().optional(), line: z.string().min(1).optional() });
-const Film = z.object({ shots: z.array(Beat).min(1).max(12).optional(),
+const Take = Beat.extend({
+  with: z.array(z.enum(["speaker", "place", "guest"])).optional(),
+  endsOn: z.enum(["plate", "speaker"]).optional(),
+  extends: z.boolean().optional() });
+const Film = z.object({ shots: z.array(Take).min(1).max(12).optional(),
   script: z.array(z.union([z.string().min(1), Beat])).min(1).max(12)
     .optional(), seconds: z.number().optional(),
 speaker: z.object({ look: z.string().min(1), voice: z.object({
-  id: z.string().min(1), language: z.enum(["en", "ar"]) }) }).optional(),
+  id: z.string().min(1), language: z.enum(["en", "ar"]) }),
+bible: Bible.optional() }).optional(),
+place: z.string().min(1).optional(),
+guest: z.object({ look: z.string().min(1), bible: Bible.optional() })
+  .optional(),
 dub: z.enum(["en", "ar"]).optional(), retry: z.boolean().optional(),
 score: z.object({ prompt: z.string().min(1) }).optional() })
   .refine((f) => (f.shots === undefined) !== (f.script === undefined),
@@ -153,6 +177,7 @@ const Piece = z.object({ kind: z.enum(["post", "carousel", "story",
   "reel"]), platform: z.string().min(1), day: z.string().regex(
   /^\d{4}-\d{2}-\d{2}$/), picture: z.string().min(5),
 caption: z.object({ en: z.string().min(1), ar: z.string().min(1) }),
+hashtags: z.array(z.string().min(2)).max(10).optional(),
 motion: Motion.optional(), film: Film.optional(),
 design: Design.optional() })
   .superRefine((p, ctx) => {
@@ -194,7 +219,11 @@ const WRITER = [
   + "sentence; the voice is the client's own, warm and local, with "
   + "something only this business could say. The picture is a scene in English "
   + "words for a photographer: a place, a subject, the light; no text, "
-  + "no logo, no face, nothing generic or stock-looking. Days run "
+  + "no logo, no face, nothing generic or stock-looking. Each post "
+  + "carries `hashtags` from the hashtag method in your pack: one for "
+  + "the UAE, one or two for the sector, one for the brand, within the "
+  + "platform's limit (Instagram 5, Pinterest 10, Threads 1, LinkedIn "
+  + "and X 3); never a banned, follow-for-follow or unrelated tag. Days run "
   + "Monday to Friday except Friday afternoons; the UAE weekend is "
   + "Saturday and Sunday. A reel or a story is a video: besides its "
   + "captions and its picture (the plate the video may use) it carries "
@@ -248,10 +277,13 @@ export function runnerSocialAgents(cfg: IntakeAgentsConfig,
       + "text (the heading \"Studio catalogue for reels and stories\")."]
     : [];
   const write = async (b: SocialBrief, days: string[], platform: string,
-    catalogue?: string, winners: string[] = []): Promise<WrittenPiece[]> => {
+    catalogue?: string, winners: string[] = [], forms?: string[]):
+    Promise<WrittenPiece[]> => {
+    const asked = forms ? days.map((d, i) => `${d}: ${forms[i]}`)
+      : days;
     const r = await marketingRunnerOne(cfg, stats, "copywriter", WRITER,
       PIECES, Pieces, [`Write ${days.length} posts for ${platform}, one `
-        + `for each day: ${days.join(", ")}.`, brief(b),
+        + `for each day: ${asked.join(", ")}.`, brief(b),
       ...studio(catalogue), ...(winners.length ? ["Winners of the "
         + "client's earlier posts (traits only):\n" + winners.join("\n")]
         : [])].join("\n\n"));

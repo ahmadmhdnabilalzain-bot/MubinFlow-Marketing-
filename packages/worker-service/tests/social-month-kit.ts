@@ -1,0 +1,87 @@
+// A rig for the social month (LEDGER 4wm): a paid order on fake
+// makers, a clock the test moves, and the messages it queued.
+import { JOBS } from "../src/jobs-table";
+import { socialOrderJobs } from "../src/social-order";
+import { SERVICE_DEFAULTS } from "../src/settings";
+import { memoryRecords } from "../src/records";
+import { queuedMessages } from "../src/client-messages";
+import type { JobPorts } from "../src/types";
+import type { Best, Mix } from "../src/social-calendar";
+import type {
+  ClientAct, SocialFacts, SocialOrderPorts, SocialPiece, SocialRecord,
+} from "../src/social-order-types";
+
+export const T0 = Date.parse("2026-12-21T08:00:00Z");
+export const HOUR = 3_600_000;
+export const PLATFORMS = ["instagram", "tiktok", "linkedin"];
+export const MIX1: Mix = { static: 4, carousel: 4, motion: 4,
+  cinematic: 4 };
+export const MIX2: Mix = { static: 6, carousel: 8, motion: 8,
+  cinematic: 8 };
+
+const FORM_KIND = (f: string) => f === "static" ? "post"
+  : f === "carousel" ? "carousel" : "reel";
+
+/** The pieces a month holds, by the package's mix. */
+export function monthPieces(mix: Mix): SocialPiece[] {
+  const forms = ["static", "carousel", "motion", "cinematic"] as const;
+  const out: SocialPiece[] = [];
+  for (const f of forms) {
+    for (let k = 0; k < mix[f]; k++) {
+      const id = `p${out.length + 1}`;
+      out.push({ id, kind: FORM_KIND(f) as SocialPiece["kind"],
+        platform: PLATFORMS[out.length % PLATFORMS.length]!,
+        day: "2026-12-24", hashtags: ["#bakery", "#Dubai"],
+        caption: { en: `Fresh bread ${id}`, ar: `خبز طازج ${id}` },
+        files: [`${id}.png`], standIn: false,
+        ...(f === "cinematic" ? { film: { file: `${id}.mp4` } } : {}) });
+    }
+  }
+  return out;
+}
+
+export type Kit = { mix: Mix; firstDay?: string; paid?: boolean;
+  held?: (p: SocialPiece) => string[]; at?: string; best?: Best };
+
+export function monthRig(o: Kit) {
+  const mix = o.mix;
+  const count = Object.values(mix).reduce((a, b) => a + b, 0);
+  const facts: SocialFacts = { briefConfirmed: true, paid: o.paid ?? true,
+    regulated: false, count, business: "Kestrel Bakery", perMonth: mix,
+    paidAt: new Date(T0).toISOString(),
+    ...(o.firstDay ? { firstDay: o.firstDay } : {}) };
+  const acts: ClientAct[] = [];
+  const calls = { make: 0, senior: 0, firstDay: "" as string | undefined };
+  const ports: SocialOrderPorts = {
+    orders: async () => ["o1"], facts: async () => facts,
+    ...(o.best ? { bestHours: async () => o.best } : {}),
+    makeSet: async (_c, _o, _n, _at, firstDay) => { calls.make++;
+      calls.firstDay = firstDay;
+      return { ok: true, pieces: monthPieces(mix) }; },
+    senior: async (_c, _o, p) => { calls.senior++;
+      const why = (o.held ?? (() => []))(p);
+      return why.length ? { ok: false, reasons: why } : { ok: true }; },
+    repair: async (_c, _o, p) => p,
+    revise: async (_c, _o, p) => p,
+    acts: async () => acts.splice(0), settle: async () => {},
+    deliver: async () => ({ ok: true, ref: "zips/x.zip",
+      sha256: "a".repeat(64) }) };
+  let t = T0;
+  const rec = memoryRecords();
+  const e = { records: rec, settings: SERVICE_DEFAULTS, owner: "t",
+    ports: { socialOrders: ports } as JobPorts,
+    host: { run: {}, ports: { notify: { put: async () => ({ ok: true }) },
+      store: { get: async () => ({ ok: false }),
+        acquireRunLease: async () => ({ ok: true }),
+        releaseRunLease: async () => ({ ok: true }) } } } } as never;
+  const row = JOBS.find((j) => j.id === "social-order")!;
+  return { rec, facts, calls, acts, ports,
+    now: () => new Date(t).toISOString(),
+    tick: () => socialOrderJobs(e, row, "demo-bakery",
+      new Date(t).toISOString(), "Asia/Dubai"),
+    hours: (h: number) => { t += h * HOUR; },
+    msgs: () => queuedMessages(rec, "demo-bakery"),
+    keys: async () => (await queuedMessages(rec, "demo-bakery")).map(
+      (x) => x.key.replace("social/o1/", "")),
+    state: () => rec.get<SocialRecord>("social-order", "demo-bakery/o1") };
+}

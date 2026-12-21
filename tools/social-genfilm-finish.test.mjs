@@ -66,7 +66,7 @@ test('score is { prompt } with the scene bans', () => {
 function finishDoors(log) {
   return { ...fakePorts(log), distance: (a, b) => ({ mean: Math.abs(
     a.m - b.m), spread: 0 }),
-  look: async (f) => { log.push({ name: 'look' }); return {
+  shotLook: async (f) => { log.push({ name: 'look' }); return {
     m: f.includes('-s2') ? 80 : 10 }; },
   matchGrade: () => ({ g: 1 }),
   applyGrade: async (_f, _g, out) => { log.push({ name: 'applyGrade' });
@@ -92,7 +92,7 @@ test('the match is made before the join and the loudness after it',
 test('shots already near are left; a film in range is not touched',
   async () => {
     const log = [];
-    const d = { ...finishDoors(log), look: async () => ({ m: 10 }),
+    const d = { ...finishDoors(log), shotLook: async () => ({ m: 10 }),
       loudness: async () => ({ integratedLufs: -14.5, truePeakDb: -2 }) };
     const x = await makeGenFilm({ w: { film: SILENT }, plate: Buffer.from(
       'p'), id: 'p3', dir: tmp(), d });
@@ -102,7 +102,7 @@ test('shots already near are left; a film in range is not touched',
   });
 test('a measure that cannot run says so and the film is kept',
   async () => {
-    const d = { ...finishDoors([]), look: async () => {
+    const d = { ...finishDoors([]), shotLook: async () => {
       throw new Error('no frames'); } };
     const x = await makeGenFilm({ w: { film: SILENT }, plate: Buffer.from(
       'p'), id: 'p3', dir: tmp(), d });

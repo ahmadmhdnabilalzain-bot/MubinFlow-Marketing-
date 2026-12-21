@@ -1,5 +1,6 @@
 {
-  "note": "Two social packages as data (4hi, 4hj, 4pa). Per week.",
+  "note": ["Two social packages as data (4hi, 4hj, 4pa, 4wn).",
+    "Counts are per month."],
   "weeksPerMonth": 4,
   "costBasis": {
     "footage": { "model": "Happy Wan", "size": "1080p",
@@ -15,15 +16,19 @@
   "packages": [
     {
       "id": "social-package-1",
-      "perWeek": { "static": 1, "carousel": 1, "motion": 1, "cinematic": 1 },
+      "perMonth": { "static": 4, "carousel": 4, "motion": 4,
+        "cinematic": 4 },
       "piecesPerMonth": 16,
-      "ledger": ["4hi", "4hj"]
+      "ledger": ["4hi", "4hj", "4wn"]
     },
     {
       "id": "social-package-2",
-      "perWeek": { "static": 1, "carousel": 1, "motion": 2, "cinematic": 2 },
-      "piecesPerMonth": 24,
-      "ledger": ["4hi", "4hj"]
+      "perMonth": { "static": 6, "carousel": 8, "motion": 8,
+        "cinematic": 8 },
+      "videoChoice": { "total": 16, "default": { "motion": 8,
+        "cinematic": 8 } },
+      "piecesPerMonth": 30,
+      "ledger": ["4hi", "4hj", "4wn"]
     }
   ],
   "services": [

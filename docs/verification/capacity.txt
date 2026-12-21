@@ -1,0 +1,83 @@
+W-CAPACITY run, 2026-12-21 (free: fakes only, no paid call)
+Real queue (packages/queue) under a virtual clock, PGlite, seed 7.
+Command: node --import tsx tools/load-run.mjs [--config fixed
+  --instances 2 --clients 20,50]
+Columns: clients, config, process x slots, month hours from payment,
+queue wait (ready to taken), busiest resource, end state of units.
+
+== today (1 process x 4 slots) and fixed (1 x 16), all scenarios
+  1 clients  today  inst 1 x 4 slots  month p50 1.7 h  p95 1.7 h  max 1.7 h  queue wait p50 1.5 min p95 5.8 min  busiest queue slots 57%  all units done, none lost  (6 s)
+  5 clients  today  inst 1 x 4 slots  month p50 3.5 h  p95 5.5 h  max 5.5 h  queue wait p50 4.5 min p95 29.6 min  busiest queue slots 86%  all units done, none lost  (10 s)
+ 10 clients  today  inst 1 x 4 slots  month p50 7.5 h  p95 11.4 h  max 11.4 h  queue wait p50 10.3 min p95 60.5 min  busiest queue slots 99%  all units done, none lost  (20 s)
+ 20 clients  today  inst 1 x 4 slots  month p50 14.9 h  p95 21.8 h  max 21.8 h  queue wait p50 21.9 min p95 121.7 min  busiest queue slots 100%  all units done, none lost  (45 s)
+ 50 clients  today  inst 1 x 4 slots  month p50 38.2 h  p95 53.8 h  max 53.9 h  queue wait p50 61.7 min p95 297.6 min  busiest queue slots 100%  all units done, none lost  (135 s)
+  1 clients  fixed  inst 1 x 16 slots  month p50 0.4 h  p95 0.4 h  max 0.4 h  queue wait p50 0.1 min p95 12.6 min  busiest queue slots 40%  all units done, none lost  (5 s)
+  5 clients  fixed  inst 1 x 16 slots  month p50 0.8 h  p95 1.4 h  max 1.4 h  queue wait p50 6.8 min p95 48.9 min  busiest queue slots 93%  all units done, none lost  (14 s)
+ 10 clients  fixed  inst 1 x 16 slots  month p50 2.8 h  p95 3.6 h  max 3.6 h  queue wait p50 39.1 min p95 151.1 min  busiest queue slots 95%  all units done, none lost  (33 s)
+ 20 clients  fixed  inst 1 x 16 slots  month p50 5.5 h  p95 8.0 h  max 8.0 h  queue wait p50 91.8 min p95 318.9 min  busiest queue slots 99%  all units done, none lost  (84 s)
+ 50 clients  fixed  inst 1 x 16 slots  month p50 15.5 h  p95 21.3 h  max 21.4 h  queue wait p50 277.6 min p95 903.0 min  busiest queue slots 100%  all units done, none lost  (439 s)
+
+== fixed, 2 processes x 16 slots, real queue
+ 20 clients  fixed  inst 2 x 16 slots  month p50 5.1 h  p95 6.2 h  max 6.2 h  queue wait p50 68.5 min p95 289.2 min  busiest queue slots 98%  all units done, none lost  (90 s)
+ 50 clients  fixed  inst 2 x 16 slots  month p50 13.2 h  p95 16.1 h  max 16.1 h  queue wait p50 213.0 min p95 770.5 min  busiest queue slots 99%  all units done, none lost  (525 s)
+
+== the model on the same scenarios (tools/lib/capacity.mjs)
+  1 clients  today  inst 1 x 4 slots  month p50 1.7 h  p95 1.7 h  max 1.7 h  queue wait p50 1.5 min p95 5.8 min  busiest queue slots 57%  (0 s)
+  5 clients  today  inst 1 x 4 slots  month p50 3.5 h  p95 5.5 h  max 5.5 h  queue wait p50 4.4 min p95 29.8 min  busiest queue slots 85%  (0 s)
+ 10 clients  today  inst 1 x 4 slots  month p50 7.5 h  p95 11.4 h  max 11.4 h  queue wait p50 10.4 min p95 60.6 min  busiest queue slots 99%  (0 s)
+ 20 clients  today  inst 1 x 4 slots  month p50 14.9 h  p95 21.8 h  max 21.8 h  queue wait p50 21.9 min p95 122.5 min  busiest queue slots 100%  (0 s)
+ 50 clients  today  inst 1 x 4 slots  month p50 38.1 h  p95 53.7 h  max 53.8 h  queue wait p50 61.5 min p95 297.6 min  busiest queue slots 100%  (0 s)
+  1 clients  fixed  inst 1 x 16 slots  month p50 0.4 h  p95 0.4 h  max 0.4 h  queue wait p50 0.1 min p95 12.8 min  busiest queue slots 40%  (0 s)
+  5 clients  fixed  inst 1 x 16 slots  month p50 0.8 h  p95 1.4 h  max 1.4 h  queue wait p50 6.6 min p95 49.1 min  busiest queue slots 93%  (0 s)
+ 10 clients  fixed  inst 1 x 16 slots  month p50 2.7 h  p95 3.6 h  max 3.6 h  queue wait p50 39.5 min p95 151.5 min  busiest queue slots 95%  (0 s)
+ 20 clients  fixed  inst 1 x 16 slots  month p50 5.5 h  p95 8.0 h  max 8.0 h  queue wait p50 93.1 min p95 319.0 min  busiest queue slots 99%  (0 s)
+ 50 clients  fixed  inst 1 x 16 slots  month p50 15.5 h  p95 21.4 h  max 21.5 h  queue wait p50 278.3 min p95 907.0 min  busiest queue slots 99%  (0 s)
+
+== the model, 2 processes x 16, video 20 in flight
+  1 clients  fixed  inst 2 x 16 slots  month p50 0.3 h  p95 0.3 h  max 0.3 h  queue wait p50 0.0 min p95 10.7 min  busiest queue slots 19%  (0 s)
+  5 clients  fixed  inst 2 x 16 slots  month p50 0.4 h  p95 0.7 h  max 0.7 h  queue wait p50 3.6 min p95 22.5 min  busiest queue slots 56%  (0 s)
+ 10 clients  fixed  inst 2 x 16 slots  month p50 1.0 h  p95 1.5 h  max 1.5 h  queue wait p50 14.9 min p95 57.5 min  busiest queue slots 86%  (0 s)
+ 20 clients  fixed  inst 2 x 16 slots  month p50 2.4 h  p95 3.4 h  max 3.4 h  queue wait p50 35.5 min p95 138.6 min  busiest queue slots 96%  (0 s)
+ 50 clients  fixed  inst 2 x 16 slots  month p50 7.0 h  p95 9.3 h  max 9.3 h  queue wait p50 119.6 min p95 397.6 min  busiest queue slots 99%  (0 s)
+
+== what each instance and limit buys (node tools/load-run.mjs --sweep)
+1 instance x 16 slots                        p50  15.5 h  p95  21.4 h  max  21.5 h  | queue slots 99%, video 69%
+2 instances x 16                             p50  13.2 h  p95  16.2 h  max  16.2 h  | queue slots 99%, video 90%
+3 instances x 16                             p50  13.2 h  p95  15.5 h  max  15.5 h  | queue slots 99%, video 94%
+4 instances x 16                             p50  13.3 h  p95  14.8 h  max  14.8 h  | queue slots 99%, video 97%
+2 instances x 32                             p50  13.3 h  p95  15.0 h  max  15.1 h  | queue slots 98%, video 95%
+4 instances x 32 (video 10 in flight)        p50  11.8 h  p95  14.6 h  max  14.6 h  | video 98%, queue slots 95%
+4 x 32, video 20 in flight                   p50   6.0 h  p95   7.1 h  max   7.2 h  | video 95%, queue slots 93%
+4 x 32, video 30 in flight                   p50   3.9 h  p95   4.9 h  max   4.9 h  | queue slots 93%, video 92%
+4 x 32, video 40 in flight                   p50   2.9 h  p95   3.8 h  max   3.9 h  | queue slots 93%, video 85%
+4 x 32, video 40, Start model tier           p50   4.4 h  p95   5.2 h  max   5.2 h  | queue slots 92%, video 64%
+4 x 32, video 40, 1 Chromium + 1 ffmpeg each p50   3.4 h  p95   5.0 h  max   5.0 h  | queue slots 92%, video 66%
+
+== claim cost against the backlog (PGlite, one claim, 50 clients)
+backlog 500 claim avg ms 7.0 claimed 20
+backlog 2000 claim avg ms 16.6 claimed 20
+backlog 8000 claim avg ms 78.3 claimed 20
+backlog 16000 claim avg ms 157.8 claimed 20
+
+== the capacity function: a package 2 month paid now, empty queue
+today open  0 ready in 3.0 h within 24 h: true first day after payment: 72 h
+today open 20 ready in 22.1 h within 24 h: true first day after payment: 72 h
+today open 50 ready in 53.9 h within 24 h: false first day after payment: 126 h
+fixed open  0 ready in 0.8 h within 24 h: true first day after payment: 72 h
+fixed open 20 ready in 7.9 h within 24 h: true first day after payment: 72 h
+fixed open 50 ready in 21.3 h within 24 h: true first day after payment: 72 h
+
+== launch load (LEDGER 4wo): node --import tsx tools/launch-run.mjs
+One app server (16 places), video 10 in flight, real queue.
+1 package 2 client(s), default 8+8 : month p50 0.8 h, max 0.8 h (all units done)
+1 package 2 client(s), 16 cinematic: month p50 1.3 h, max 1.3 h (all units done)
+2 package 2 client(s), default 8+8 : month p50 1.3 h, max 1.3 h (all units done)
+2 package 2 client(s), 16 cinematic: month p50 2.3 h, max 2.3 h (all units done)
+3 package 2 client(s), default 8+8 : month p50 1.7 h, max 1.8 h (all units done)
+3 package 2 client(s), 16 cinematic: month p50 3.2 h, max 3.3 h (all units done)
+what breaks next (default mix):
+5 package 2 client(s), default 8+8 : month p50 2.7 h, max 2.8 h (all units done)
+10 package 2 client(s), default 8+8 : month p50 5.6 h, max 5.7 h (all units done)
+pod disk, one package 2 month kept as made: 3.7 GB; peak while making 4.9 GB; worst mix 6.4 GB
+months that fit in 60 GB (peak): 12; kept as made: 16; with only finals kept: 68 (892 MB each)
+

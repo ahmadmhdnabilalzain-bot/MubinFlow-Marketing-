@@ -87,6 +87,16 @@ so tier 1080p.
   the light: the viewer's report if sure, otherwise a measured check
   (judging.md).
 
+## People and movement
+
+A shot with a person or a body in motion names the visible face cues
+(eyes, brow, mouth, breath, blink, gaze target) and the beats of the
+action (anticipation, contact, follow-through, recovery), one emotion
+and one action per shot. Read
+[performance-prompts.md](../video-editing/performance-prompts.md);
+the reviewer reads
+[performance-failures.md](../video-editing/performance-failures.md).
+
 ## Failure modes
 
 - A story in one prompt.

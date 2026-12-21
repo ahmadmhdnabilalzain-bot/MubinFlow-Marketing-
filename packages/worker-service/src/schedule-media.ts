@@ -4,7 +4,7 @@
 // TikTok the creator's allowed settings with a dry run first. The upload
 // ids come back so the post's record names the file that was posted.
 import {
-  mediaItem, sha256, tiktokSettingsFor, type createZernio, type MediaFile,
+  mediaItem, shaOf, tiktokSettingsFor, type createZernio, type MediaFile,
 } from "@payroll/marketing-connect-zernio";
 import type { ServiceRecords } from "./records";
 
@@ -18,7 +18,7 @@ export async function attach(records: ServiceRecords, z: Zernio,
   const items: ReturnType<typeof mediaItem>[] = [];
   const uploads: Uploaded[] = [];
   for (const f of files) {
-    const sha = sha256(f.bytes);
+    const sha = shaOf(f);
     const key = `${client}/${sha}`;
     let kept = await records.get<{ publicUrl: string; key: string }>(
       MEDIA, key);

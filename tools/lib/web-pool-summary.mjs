@@ -7,7 +7,7 @@
 import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
-import { placeable, blockLine } from './web-assemble.mjs';
+import { placeable, blockLine, PROP_SETS } from './web-assemble.mjs';
 import { wrap } from './web-blocks-gen.mjs';
 import { gateLines } from './web-gate-rules.mjs';
 
@@ -35,6 +35,13 @@ const PLACING = [
   'A block that is not on this list cannot be placed and is refused; '
   + 'the aurora shaders are left out by the owner\'s ban on aurora '
   + 'backgrounds as filler (4se).',
+  'A prop named `+shader` or `+micro` stands for a set every block of '
+  + 'that name carries whole: ' + Object.entries(PROP_SETS).map(([n, s]) =>
+    `${n} is ${s.join(', ')}`).join('; ') + '.',
+  'A prop written `<one of N slugs in skills/web-blocks/enums.md#id>` '
+  + 'takes only a slug from that section: open the section before you '
+  + 'place the block (the reviewer reads the same). A value outside it '
+  + 'is refused, so none is guessed.',
   'Budgets are gzip bytes of the one runtime the page loads; place '
   + 'few blocks, each for a reason the concept gives. Under reduced '
   + 'motion the runtime holds each block still.'];
@@ -45,13 +52,16 @@ const bullet = (t) => wrap(t, 74).map((l, i) => (i ? '  ' : '- ') + l);
  * left, and the rule beside it when it has one. */
 export function entryOf(d) {
   const kb = `${(d.budget.gzipBytes / 1000).toFixed(1)} KB gzip`;
-  // a space round each `|` of an enum lets a long list wrap
-  const text = `${blockLine(d).replace(/\|/g, ' | ')
-    .replace(/,(?=["{\[])/g, ', ')}. Budget: ${kb}. RTL: `
+  // a space after each comma of a JSON prop lets a long one wrap; an
+  // enum's `|` gets spaces only when the list alone would pass the line
+  // (the segment is cached whole: every byte counts)
+  const text = `${blockLine(d).replace(/,(?=["{\[])/g, ', ')
+    .replace(/\S{60,}/g, (t) => t.replace(/\|/g, ' | '))
+  }. Budget: ${kb}. RTL: `
     + `${d.rtl.supported ? 'yes' : 'no'}.`
     + (BLOCK_RULES[d.id] ? ` Rule: ${BLOCK_RULES[d.id]}` : '');
-  const [first, ...rest] = wrap(text, 76);
-  return [first, ...rest.map((l) => `  ${l}`)].join('\n');
+  // continuation lines are not indented: a list item may continue flush
+  return wrap(text, 80).join('\n');
 }
 
 /** The segment's text, from the catalogue map. */
@@ -68,7 +78,8 @@ export function segmentText(cat) {
     '## What the build checks on your page', '',
     ...wrap('Every gate below runs on the page you write; a page that '
       + 'fails one is refused and written again. Write the head and the '
-      + 'text so each passes the first time.', 74), '', gates, '',
+      + 'text so each passes the first time. A gate marked [needs address] '
+      + 'runs once the site has an address.', 74), '', gates, '',
     '## Blocks you may place', '', list, ''].join('\n');
 }
 

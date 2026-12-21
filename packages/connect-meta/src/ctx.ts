@@ -30,7 +30,8 @@ export type MetaOptions = {
    * unset; a host gives a durable one whose `claim` is atomic. */
   ledger?: MetaLedger;
   /** Bytes of a file, and a short-lived public address for it. */
-  files?: Pick<MarketingFiles, "read" | "publicAddress">;
+  files?: Pick<MarketingFiles, "read" | "publicAddress"> & Partial<
+  Pick<MarketingFiles, "readToFile">>;
   /** Seconds a file's public address lasts; 1 hour if unset. */
   addressTtlSeconds?: number;
   /** Most bytes of a file by platform and kind, over the defaults. */
@@ -55,7 +56,9 @@ export type MetaOptions = {
 /** What a checker is asked, and answers. */
 export type FileCheck = (i: {
   client: string; platform: "instagram" | "facebook"; kind: string;
-  file: string; bytes: Uint8Array;
+  file: string; bytes?: Uint8Array;
+  /** A film is checked where it lies on disk, never held whole. */
+  path?: string;
 }) => Promise<{ ok: true } | { ok: false; differences: string[] }>;
 
 export type MetaCtx = {

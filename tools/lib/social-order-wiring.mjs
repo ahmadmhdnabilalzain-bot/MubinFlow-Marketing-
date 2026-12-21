@@ -53,6 +53,7 @@ export async function socialOrderWiring({ records, model, base, jobsRoot,
       goals: f.brief.goals, tone: f.brief.tone };
   });
   const seams = socialSeams({ agents, briefOf, base, platform, jobsRoot,
+    hashtags: true,
     catalogue: catalogue ?? await catalogueSummary(),
     ...(motion ? { motion } : {}),
     ...(pictures ? { pictures } : {}),

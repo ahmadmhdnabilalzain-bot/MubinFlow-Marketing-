@@ -7,6 +7,8 @@
 // order becomes paid, and it is called only by the verified Stripe
 // path; the writer, the seat and the maker are injected seams.
 import type { ServiceRecords } from "./records";
+import { bestHoursOf } from "./social-insights";
+import { splitOf, withSplit } from "./social-split";
 import type {
   ClientAct, SocialFacts, SocialOrderPorts, SocialPiece, SocialRecord,
 } from "./social-order-types";
@@ -26,7 +28,9 @@ const key = (c: string, o: string) => `${c}/${o}`;
 /** Opens an order: the brief is not yet confirmed and nothing is paid. */
 export async function openSocialOrder(r: ServiceRecords, o: {
   client: string; order: string; business: string; count: number;
-  regulated: boolean }) {
+  regulated: boolean;
+  /** The package's per-month mix (org/packages.json, 4wm). */
+  perMonth?: NonNullable<SocialFacts["perMonth"]> }) {
   const was = await r.get<FactsRecord>("social-facts", key(o.client,
     o.order));
   if (was) return was;
@@ -117,7 +121,14 @@ export function recordsPorts(r: ServiceRecords, s: SocialSeams):
   SocialOrderPorts {
   return { ...s,
     orders: (c) => ordersOf(r, c),
-    facts: async (c, o) => facts(r, c, o),
+    bestHours: (c, o) => bestHoursOf(r, c, o),
+    facts: async (c, o) => { const f = await facts(r, c, o);
+      const d = await r.get<{ day: string }>("social-first-day",
+        key(c, o));
+      const mix = withSplit(f.perMonth, await splitOf(r, c, o));
+      return { ...f, ...(f.payment ? { paidAt: f.payment.at } : {}),
+        ...(d ? { firstDay: d.day } : {}),
+        ...(mix ? { perMonth: mix } : {}) }; },
     acts: async (c, o) => (await r.list<ActRow>("social-acts"))
       .filter((x) => x.key.startsWith(`${key(c, o)}/`)
         && !x.value.settled).map((x) => x.value as ClientAct),

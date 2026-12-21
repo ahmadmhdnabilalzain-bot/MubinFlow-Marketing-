@@ -10,3 +10,4 @@ export { marketingExportEffect, type MarketingExportOptions,
   type MarketingExported } from "./export";
 export { marketingDemoPage, MARKETING_DEMOS, marketingAtlasFile,
   type MarketingDemoSpec, type MarketingArtSet } from "./demo";
+export { WEB_BLOCKS, FX_PIECE_NAMES, FX_CARD_NAMES } from "./web-blocks";

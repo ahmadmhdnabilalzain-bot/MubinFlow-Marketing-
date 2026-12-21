@@ -19,7 +19,9 @@ import type { Uploaded } from "./schedule-media";
 import * as say from "./schedule-order-texts";
 
 export type ContentPiece = Omit<SchedulePiece, "accountId" | "publishAt">
-  & { caption: string; media?: MediaFile[] };
+  & { caption: string; media?: MediaFile[];
+    /** The slot the month's calendar gave the piece (4wm). */
+    publishAt?: string };
 export type ScheduleConfig = { profileId: string; platforms: string[];
   /** The handle the client gave for each platform (lower case). */
   handles: Record<string, string>;

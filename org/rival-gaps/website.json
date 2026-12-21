@@ -6617,15 +6617,20 @@
     ]
    },
    "ours": [
-    "packages/cursor-library has 41; no catalogue block",
-    "places one."
+    "packages/cursor-library has 41 cursors; the cursor-piece block",
+    "draws any one of them over the mount (parity-cursor-block)."
    ],
    "gap": [
-    "Built, unreached: no block. Parity audit 2026-12-21:",
-    "docs/plan/parity/web-a.md T08."
+    "Closed 2026-12-21: the block takes a cursor id and tune",
+    "values, refused in words when wrong or beige; built through",
+    "the order's assemble step and run in Chromium; tests:",
+    "tools/web-cursor-piece.test.mjs,",
+    "packages/cursor-library/tests/web-blocks.test.ts.",
+    "Parity audit: docs/plan/parity/web-a.md T08."
    ],
    "unit": "parity-cursor-block",
-   "status": "open"
+   "status": "closed-with-proof",
+   "proof": "docs/verification/parity-cursor-block.txt"
   },
   {
    "id": "website.horizonx.parity-t09",
@@ -6702,15 +6707,20 @@
     ]
    },
    "ours": [
-    "site-shaders fx-* pieces; only a capture tool calls",
-    "them."
+    "packages/site-shaders has the fx pieces; the fx-piece block",
+    "places eight of them behind a mount (parity-fx-block)."
    ],
    "gap": [
-    "Built, unreached: no catalogue block. Parity audit",
-    "2026-12-21: docs/plan/parity/web-a.md T16."
+    "Closed 2026-12-21: the block takes a name and brand colours;",
+    "orb is refused with the bans' rule, beige and purple grounds",
+    "too; built through the order's assemble step and run in",
+    "Chromium; tests: tools/web-fx-piece.test.mjs,",
+    "packages/site-shaders/tests/web-blocks.test.ts.",
+    "Parity audit: docs/plan/parity/web-a.md T16."
    ],
    "unit": "parity-fx-block",
-   "status": "open"
+   "status": "closed-with-proof",
+   "proof": "docs/verification/parity-fx-block.txt"
   },
   {
    "id": "website.horizonx.parity-t17b",
@@ -6728,14 +6738,22 @@
     ]
    },
    "ours": [
-    "site-runtime/src/scroll has them; no block names them."
+    "site-runtime/src/scroll has the pin, track, clip reveal and",
+    "marquee; four blocks (scroll-pin, scroll-hscroll, clip-reveal,",
+    "marquee) place them over a mount's children (parity-scroll-block)."
    ],
    "gap": [
-    "Built, unreached: no block. Parity audit 2026-12-21:",
-    "docs/plan/parity/web-a.md T17b."
+    "Closed 2026-12-21: each block works over the mount's own",
+    "children, is refused in words with none, and is plain markup",
+    "without script; built through the order's assemble step and",
+    "run in Chromium at 390 and 1440 px; tests:",
+    "tools/web-scroll-block.test.mjs,",
+    "packages/site-runtime/tests/scroll-blocks.test.ts.",
+    "Parity audit: docs/plan/parity/web-a.md T17b."
    ],
    "unit": "parity-scroll-block",
-   "status": "open"
+   "status": "closed-with-proof",
+   "proof": "docs/verification/parity-scroll-block.txt"
   },
   {
    "id": "website.unicorn-studio.parity-t21b",

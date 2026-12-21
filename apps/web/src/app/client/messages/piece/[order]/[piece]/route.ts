@@ -1,6 +1,6 @@
 import { NextResponse } from "next/server";
 import { seatOfRequest } from "../../../../../../server/api-v1";
-import { pictureOf } from "../../../../../../server/social-view";
+import { fileOf } from "../../../../../../server/social-view";
 
 const ID = /^[A-Za-z0-9][A-Za-z0-9_.-]{0,79}$/;
 
@@ -17,9 +17,11 @@ export async function GET(req: Request, ctx: { params: Promise<
   if (!ID.test(order) || !ID.test(piece)) {
     return new NextResponse("not found", { status: 404 });
   }
-  const r = await pictureOf(seat, seat.client, order, piece);
+  const n = Number(new URL(req.url).searchParams.get("n") ?? 0);
+  const r = await fileOf(seat, seat.client, order, piece,
+    Number.isInteger(n) && n >= 0 && n < 20 ? n : 0);
   if (!r.ok) return new NextResponse("not found", { status: 404 });
-  return new NextResponse(new Uint8Array(r.value), { headers: {
-    "Content-Type": "image/png", "Cache-Control": "private, no-store",
+  return new NextResponse(new Uint8Array(r.value.bytes), { headers: {
+    "Content-Type": r.value.type, "Cache-Control": "private, no-store",
     "X-Content-Type-Options": "nosniff" } });
 }

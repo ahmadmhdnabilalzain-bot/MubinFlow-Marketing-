@@ -19,6 +19,14 @@ export function brandKitPart(store: MarketingStoreOps,
   files: MarketingFiles, now: () => string): MarketingBrandKitPart {
   const ledger = marketingStoreLedger(store, now);
   return { build: async (client, i) => {
+    // a key already made answers from its kept list: the full kit is
+    // never built a second time just to find that out
+    const key = `kit:${i.key}`, shape = sha(JSON.stringify(i.identity));
+    const seen = await ledger.get(client, key);
+    if (seen?.steps.list) return seen.shape === shape
+      ? await replay(files, client, seen.steps)
+      : marketingRefuse("kit-refused", "that key was used for another "
+        + "identity");
     let kit;
     try { kit = await buildKitFull(i.identity); } catch (e) {
       const issues = (e as { issues?: { path: unknown[]; message: string
@@ -33,14 +41,16 @@ export function brandKitPart(store: MarketingStoreOps,
           ".")}: ${i.message}`).join("; ")}`.slice(0, 900))
         : marketingRefuse("failed", "the kit could not be built");
     }
-    const key = `kit:${i.key}`;
-    const c = await ledger.claim(client, key, sha(JSON.stringify(
-      i.identity)), "kit");
-    if (c.entry.shape !== sha(JSON.stringify(i.identity))) {
+    const c = await ledger.claim(client, key, shape, "kit");
+    if (c.entry.shape !== shape) {
       return marketingRefuse("kit-refused", "that key was used for "
         + "another identity");
     }
-    if (!c.claimed) return await replay(files, client, c.entry.steps);
+    // a claim with no kept list is a build a failure cut short: the
+    // files are named by their bytes, so the retry may finish it
+    if (!c.claimed && c.entry.steps.list) {
+      return await replay(files, client, c.entry.steps);
+    }
     const made: Made[] = [];
     for (const f of kit.files) {
       const put = await files.put(client, { purpose: "other",

@@ -6,6 +6,7 @@ import path from "node:path";
 import type { MarketingMedia, MarketingMediaRequest }
   from "@payroll/marketing/marketing";
 import { toAed } from "@payroll/marketing-spec-cost";
+import type { Pool } from "./par";
 import type { TakeMaker, TakeRequest } from "./types";
 
 export interface LiveTakes {
@@ -14,6 +15,10 @@ export interface LiveTakes {
   sheetFor(r: TakeRequest): Promise<string>;
   /** Copies a stored result to a local file. */
   fetchTo(ref: string, file: string): Promise<void>;
+  /** The vendor's calls in flight for the whole process, shared by
+   * every piece (a `Pool` of the vendor's in-flight limit); without
+   * it the vendor's own queue takes the excess. */
+  gate?: Pool;
 }
 
 const off = () => new Error("the live take maker is off: switch it on "
@@ -39,8 +44,9 @@ export function liveTakes(o: LiveTakes): TakeMaker {
     },
     async generate(r, dir) {
       if (!o.on) throw off();
-      const g = await o.media.generate(o.client,
+      const ask = async () => o.media.generate(o.client,
         requestOf(r, await o.sheetFor(r)));
+      const g = await (o.gate ? o.gate.run(ask) : ask());
       if (!g.ok) throw new Error(g.message);
       const file = path.join(dir, `${r.shot.id}-c${r.clip + 1}-t`
         + `${r.take}.mp4`);

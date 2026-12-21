@@ -4,7 +4,7 @@ import {
   pieceLines, planShots, planningRate, costText, renderSheet,
   takesFor, toAed,
 } from "../src";
-import { outputFor } from "../src";
+import { outputFor, costOfMix } from "../src";
 import { readFileSync } from "node:fs";
 import {
   FAL_IMAGE_TOKENS, FAL_PRICES, lineCap, MAX_LINE_FACTOR, priceOf,
@@ -242,21 +242,23 @@ describe("one generation a piece, on every platform (4df)", () => {
 
 describe("the two packages are org data, costed on the dearer model "
   + "(4hi, 4pa)", () => {
-  it("holds package 1 and 2 as data, four weeks a month", () => {
+  it("holds package 1 and 2 as data, counted per month (4wn)", () => {
     const pk = (id: string) => packages.packages
       .find((p: { id: string }) => p.id === id);
     expect(packages.weeksPerMonth).toBe(4);
-    expect(pk("social-package-1").perWeek).toEqual(
-      { static: 1, carousel: 1, motion: 1, cinematic: 1 });
-    expect(pk("social-package-2").perWeek).toEqual(
-      { static: 1, carousel: 1, motion: 2, cinematic: 2 });
+    expect(pk("social-package-1").perMonth).toEqual(
+      { static: 4, carousel: 4, motion: 4, cinematic: 4 });
+    expect(pk("social-package-2").perMonth).toEqual(
+      { static: 6, carousel: 8, motion: 8, cinematic: 8 });
+    expect(pk("social-package-2").videoChoice).toEqual({ total: 16,
+      default: { motion: 8, cinematic: 8 } });
     for (const p of packages.packages) {
-      const week = Object.values(p.perWeek as Record<string, number>)
+      const month = Object.values(p.perMonth as Record<string, number>)
         .reduce((n, v) => n + v, 0);
-      expect(p.piecesPerMonth).toBe(week * packages.weeksPerMonth);
+      expect(p.piecesPerMonth).toBe(month);
     }
     expect(packages.packages.map((p: { piecesPerMonth: number }) =>
-      p.piecesPerMonth)).toEqual([16, 24]);
+      p.piecesPerMonth)).toEqual([16, 30]);
   });
   it("costs every shot of every class on the dearest model", () => {
     expect(COSTING_MODEL).toBe(packages.costBasis.footage.model);
@@ -333,5 +335,24 @@ describe("a story (4nm)", () => {
     const m = costMonth([STORY, PICTURE], SET);
     expect(m.costAedMicros).toBe(costPiece(STORY, SET).costAedMicros
       + costPiece(PICTURE, SET).costAedMicros);
+  });
+});
+
+describe("the month's cost follows the chosen video split (4wn)", () => {
+  const unit = { static: 1, carousel: 2, motion: 3, cinematic: 10 };
+  const p2 = packages.packages[1].perMonth;
+  it("moving a reel from motion to cinematic adds the difference", () => {
+    const base = costOfMix(p2, unit);
+    const moved = costOfMix({ ...p2, motion: p2.motion - 1,
+      cinematic: p2.cinematic + 1 }, unit);
+    expect(moved - base).toBe(unit.cinematic - unit.motion);
+  });
+  it("costs 30 pieces for package 2 and 16 for package 1", () => {
+    const n = (m: Record<string, number>) =>
+      Object.values(m).reduce((a, b) => a + b, 0);
+    expect(n(p2)).toBe(30);
+    expect(n(packages.packages[0].perMonth)).toBe(16);
+    expect(costOfMix(p2, { static: 1, carousel: 1, motion: 1,
+      cinematic: 1 })).toBe(30);
   });
 });

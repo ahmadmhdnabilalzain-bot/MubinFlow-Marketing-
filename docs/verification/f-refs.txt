@@ -1,0 +1,86 @@
+f-refs: a place, a second person and an end frame reach the shots
+(rows video-a.fal.parity-t03-first-last-frame,
+video-a.runway.parity-t04-place-reference,
+video-a.utopai.parity-t05-character-bible; plan unit f-refs)
+Run: 21 December 2026. Free: fake doors, no fal call, no model call, no
+real order, spend USD 0.00 (the spend line below is the fake doors' own
+sum). Nothing here calls a result good (4tr).
+
+Before: a shot was sent from a start frame, or (the spoken one) from the
+speaker's picture alone. No order key placed an end frame, a place, or a
+second person; the character bible and the tag binding of media-gen's
+prompt-refs were built and not reached.
+
+Change: tools/lib/social-genfilm-refs.mjs.
+- `film.place`: what to take from the order's own plate picture (its
+  layout and light); the plate is sent as a reference picture.
+- `film.guest` { look, bible? }: a second invented adult, silent. Its
+  picture is made through the same `portrait` door as the speaker's and
+  held to exactly one face before any voice or shot is paid for.
+- `shots[].with`: the tagged pictures a shot holds ("speaker", "place",
+  "guest"). A spoken shot holds all it is declared with; a silent shot
+  with tags is made by reference-to-video from those pictures, each
+  bound in the prompt by its image number.
+- `shots[].endsOn` ("plate" or "speaker"): a silent shot made from a
+  start frame is sent its end frame too (image-to-video end_image_url).
+- `bible` on the speaker or the guest: the six anchors (face, hair,
+  build, skin, wardrobe, signature), written into every prompt the
+  person is in, in the order media-gen's anchorText writes them.
+- refused in words before any call: a tag not declared or named twice, an
+  end frame on a spoken shot or a tagged one, "speaker" as an end with no
+  speaker, a guest or anchor that names a real person, shows a child or
+  breaks modesty, a place holding a hollow word, more pictures than the
+  model's count (50).
+- the one port: `shot` sends `end`; the call is built by planShotOp
+  (social-genfilm-ports.mjs), the code the real door runs, which the
+  proof and the reach test call with the real media-gen planner.
+- the writer's tool and the order's schema (packages/runner,
+  social-agents.ts) take the new fields; the playbook tells the writer.
+
+Tests (each fails without the change: 8 of 10 fail on the base files):
+  tools/social-genfilm-refs.test.mjs   10 cases
+  tools/social-genfilm-reach.test.mjs  two cases ("f-refs": an order's
+    three-shot ask reaches the doors; the real planner takes each shot
+    and refuses 51 pictures; media-gen's count, anchors and anchorText
+    equal ours)
+Run: node --import tsx lab/parity/video-a/f-refs/proof.mts
+Output (data addresses are cut, the prompts are whole):
+
+film refusal of the ask: []
+doors called: animatic portrait faces portrait faces seconds lastFrame lastFrame lastFrame join probe sync face
+
+shot 1: alibaba/happy-wan/reference-to-video
+  uploads: reference_image_urls(reference-1), reference_image_urls(reference-2), reference_image_urls(reference-3), reference_audio_urls(voice)
+  body: {"prompt":"Image 2 defines the layout and light of ...","duration":4,"resolution":"480p","aspect_ratio":"9:16","audio":true,"reference_image_urls":"[3 item(s), data addresses]","reference_audio_urls":"[1 item(s), data addresses]"}
+  price: 200000 millionths of a dollar
+  prompt: Image 2 defines the layout and light of the bakery counter and its marble top. Ignore any people in it from it. Image 3 is the guest: A man in his forties in a plain kandura at the counter. Held anchors: wardrobe: white kandura, grey watch. Keep the face and clothes exactly. The guest does not speak. She greets the camera at the counter in morning light. Camera: locked-off, the frame does not move. Lens: 50 mm lens, natural depth. Image 1 is the speaker: A woman in her thirties in a plain abaya and headscarf, at a bakery counter. Held anchors: face: round face, brown eyes. Keep the face and clothes exactly. The speaker looks at the camera and speaks, and the mouth follows the words of the voice. Vertical film, no text on screen.
+
+shot 2: alibaba/happy-wan/reference-to-video
+  uploads: reference_image_urls(reference-1), reference_image_urls(reference-2)
+  body: {"prompt":"Image 1 defines the layout and light of ...","duration":3,"resolution":"480p","aspect_ratio":"9:16","audio":true,"reference_image_urls":"[2 item(s), data addresses]"}
+  price: 150000 millionths of a dollar
+  prompt: Image 1 defines the layout and light of the bakery counter and its marble top. Ignore any people in it from it. Image 2 is the guest: A man in his forties in a plain kandura at the counter. Held anchors: wardrobe: white kandura, grey watch. Keep the face and clothes exactly. The guest does not speak. The guest nods at the counter in window light, locked-off. Lens: 35 mm lens, natural depth. Vertical film, no text on screen.
+
+shot 3: alibaba/happy-wan/image-to-video
+  uploads: start_image_url(start), end_image_url(end)
+  body: {"prompt":"The tray slides across the marble in win...","duration":3,"resolution":"480p","aspect_ratio":"9:16","audio":true,"start_image_url":"data:image/png;base64,iVBORw0KGgoAAAANSU...","end_image_url":"data:image/png;base64,iVBORw0KGgoAAAANSU..."}
+  price: 150000 millionths of a dollar
+  prompt: The tray slides across the marble in window light, locked-off. Lens: 35 mm lens, natural depth. Vertical film, no text on screen.
+
+record of the shots:
+  s1 fn=reference-to-video start=speaker with=["speaker","place","guest"] end=none
+  s2 fn=reference-to-video start=references with=["place","guest"] end=none
+  s3 fn=image-to-video start=last-frame with=[] end=speaker
+guest picture: p1-guest.png; spend (fake doors) USD 0.6156
+
+=== refusals ===
+an end frame on a spoken shot:
+  shot 1: an end frame is for a silent shot made from a start frame, not one made from tagged pictures or a spoken one
+a tag the film does not declare:
+  shot 1: with "place" but the film declares no place
+a second character that is a real person:
+  guest.look: the scene names or imitates a real person; a people picture shows an invented AI character only
+51 reference pictures (the model's planner):
+  alibaba/happy-wan/reference-to-video: reference_image_urls takes at most 50 items; got 51
+
+fal calls made: 0
