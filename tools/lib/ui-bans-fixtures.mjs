@@ -20,6 +20,9 @@ export const KINDS = {
   // gates (LEDGER 4tn) of tools/lib/rules-gates-ui.mjs are not asked of it;
   // W-K5's own gates still are
   'lab-study': { rules: 'register', folder: true, needsUse: false },
+  // rival captures and proof pages (lead ruling, FIX-GREEN-4): third-party
+  // art and proof output, never client output, so no UI gate is asked
+  'lab-capture': { rules: 'all', folder: true, needsUse: false },
   'supplied-fixture': { rule: 'svg-art', ext: '.svg', needsUse: true },
   'vendored-bundle': { rule: 'decorative-3d', ext: '.js', needsUse: false },
 };
@@ -33,7 +36,8 @@ export function readFixtures(file = FIXTURES_FILE) {
 export const exempt = (rule, rel, fixtures) => fixtures.some((f) => {
   const k = KINDS[f.kind];
   if (k?.folder) {
-    return rel.startsWith(`${f.path}/`) && REGISTER.has(rule);
+    return rel.startsWith(`${f.path}/`)
+      && (k.rules === 'all' || REGISTER.has(rule));
   }
   return k && f.path === rel && k.rule === rule && rel.endsWith(k.ext);
 });
@@ -44,7 +48,7 @@ export function fixtureProblems(fixtures, read) {
   for (const f of fixtures) {
     const k = KINDS[f.kind];
     if (k?.folder) {
-      if (!f.reason) out.push(`${f.path}: a lab-study folder needs a reason`);
+      if (!f.reason) out.push(`${f.path}: a lab folder entry needs a reason`);
       continue;
     }
     if (!k || !f.path?.endsWith(k.ext) || !f.reason

@@ -15,6 +15,9 @@ export const CONNECT_OK = [
   'packages/host-prod/src/vendors.ts',
   'packages/host-prod/src/ledger.ts',
   'packages/host-prod/src/messages-part.ts',
+  // a type-only door: an enquiry note to the client's own mailbox, one
+  // message each, wired to no order kind or runner step
+  'packages/site-forms/src/inbox.ts',
 ];
 const CONNECT = new RegExp('marketing-connect-email|createEmailConnector'
   + '|vendors\\.email\\b');

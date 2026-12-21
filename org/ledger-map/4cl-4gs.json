@@ -847,11 +847,13 @@
  {
   "id": "4ft",
   "class": "rule",
-  "grade": "partial",
+  "grade": "enforced",
   "evidence": [
-   "packages/worker-service/tests/silence.test.ts"
+   "packages/worker-service/tests/silence.test.ts",
+   "packages/engine/tests/marketing/silence.test.ts",
+   "apps/web/tests/sign-in-code.test.ts"
   ],
-  "fix": "wire stage final and the 5 day and 24 h revision times"
+  "fix": []
  },
  {
   "id": "4fu",
