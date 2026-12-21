@@ -1,0 +1,54 @@
+capc-text-swap live proof, 21 December 2026 (LEDGER 4kg)
+The real module bundled and driven in headless Chromium through the lab page. Nothing judged (4tr).
+
+en-1440: 1440 x 800
+  en-1440-a-start.png 37298 bytes
+  en-1440-b-mid.png 26824 bytes
+  en-1440-c-next.png 37212 bytes
+  en-1440-d-later.png 39465 bytes
+  ok   no page errors
+  ok   starts on phrase one
+  ok   the hero rotated: Dubai dental clinics | Sharjah studios
+  ok   live region always holds one whole phrase
+  ok   board moved: DUBAI  -> RAK 12
+
+en-375: 375 x 700
+  en-375-a-start.png 17868 bytes
+  en-375-b-mid.png 17251 bytes
+  en-375-c-next.png 18331 bytes
+  en-375-d-later.png 20867 bytes
+  ok   no page errors
+  ok   starts on phrase one
+  ok   the hero rotated: Dubai dental clinics | Sharjah studios
+  ok   live region always holds one whole phrase
+  ok   board moved: DUBAI  -> RAK 12
+
+ar-1440: 1440 x 800 ?dir=rtl
+  ar-1440-a-start.png 25997 bytes
+  ar-1440-b-mid.png 30251 bytes
+  ar-1440-c-next.png 29624 bytes
+  ar-1440-d-later.png 29258 bytes
+  ok   mirrored page: no page errors
+  ok   mirrored page rotates Arabic phrases whole
+
+reduced-1440: 1440 x 800, reduced motion
+  reduced-1440-a-start.png 37298 bytes
+  reduced-1440-b-mid.png 36847 bytes
+  reduced-1440-c-next.png 37631 bytes
+  reduced-1440-d-later.png 35522 bytes
+  ok   reduced motion: no page errors
+  ok   reduced motion: the hero never turned (no transform)
+  ok   reduced motion: phrases still change
+
+spend: USD 0.00 (no fal call, no model call)
+RESULT: every check passed
+
+Tests (packages/site-runtime, src/fx/text-swap, 2 files, 20 tests):
+  without the module (index, rotate, flap removed): 0 of 20 run, both
+    files fail to load
+  with the module: 20 passed
+Whole package: 638 passed, 1 failed (tests/post-chain.test.ts, fails the
+  same way on the base without this unit), 2 skipped.
+tsc --noEmit: clean. tsc -p tsconfig.node.json: 2 errors in
+  tests/web-b-alpha-review.test.ts, the same 2 on the base.
+check-lines: ok. pool ingest-check: ok.
