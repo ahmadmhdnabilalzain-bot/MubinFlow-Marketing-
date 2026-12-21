@@ -65,6 +65,15 @@ test('4bw: gu-, fix- and w- branches are workers, others lead', () => {
     assert.notEqual(lead(f, { branch: b }), null, b);
   }
 });
+test('4bw: cap- and rows- branches are workers; the lead is refused', () => {
+  const f = '/r/tools/lib/x.mjs';
+  for (const b of ['claude/cap-map-a', 'claude/rows-reach-b']) {
+    assert.equal(lead(f, { branch: b }), null, b);
+  }
+  const b = 'claude/magical-wright-yhgtbn';
+  assert.match(lead(f, { branch: b }), /4bw/);
+  assert.notEqual(lead(f, { branch: 'claude/capital' }), null);
+});
 test('4bw: settings.json wires the hook to the guard', () => {
   const s = JSON.parse(read('.claude/settings.json'));
   const h = s.hooks.PreToolUse.find((x) => /Edit/.test(x.matcher));
