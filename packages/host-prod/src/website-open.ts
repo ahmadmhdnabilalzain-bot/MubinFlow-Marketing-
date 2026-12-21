@@ -6,13 +6,13 @@
 // payment calls it before its payment is put on the file. A paid order
 // with no signed intake is named, not faked.
 import fs from "node:fs";
-import os from "node:os";
 import path from "node:path";
 import { marketingChatKey } from "@payroll/contract";
 import type { ProdHost } from "./build";
 import {
   applyPayments, filesIn, recordVerifiedPayment, type OrderDeps,
 } from "./runner-orders";
+import { briefOnOrder, keepSignedIntake } from "./order-inputs";
 
 export type Opened = { ok: true; file: string; opened: boolean }
   | { ok: false; code: "no-intake" | "refused" | "no-tools";
@@ -59,6 +59,16 @@ async function through(flow: Flow, argv: string[]) {
 export type PaidEvent = { client: string; order: string;
   event: { id: string; amountFils: number }; at: string };
 
+/** The job number and the signed records on a new order file. */
+async function keepRecords(h: ProdHost, p: PaidEvent, file: string) {
+  const number = await jobNumberOf(h, p.client, p.order);
+  if (!number) return;
+  const o = JSON.parse(fs.readFileSync(file, "utf8")) as object;
+  fs.writeFileSync(file, JSON.stringify({ ...o, jobNumber: number },
+    null, 2) + "\n");
+  await briefOnOrder(h, p.client, number, file);
+}
+
 /** Opens the order file of a paid website order, once; a file that
  * stands is left as it is. Then records the verified payment and puts
  * every recorded payment on the file: the payment is kept before the
@@ -81,28 +91,19 @@ export async function openWebsiteOrder(h: ProdHost, d: OrderDeps,
   const bytes = await h.ports.files.read(p.client, ref);
   if (!bytes.ok) return { ok: false, code: "no-intake",
     message: bytes.message };
-  const tmp = fs.mkdtempSync(path.join(os.tmpdir(), "wo-open-"));
-  try {
-    const signed = path.join(tmp, "signed.json");
-    fs.writeFileSync(signed, Buffer.from(bytes.bytes));
-    fs.mkdirSync(path.dirname(file), { recursive: true });
-    const r = await through(flow, ["init", file, "--intake", signed,
-      "--client", p.client, "--order-id", p.order,
-      "--signed", "client-brief", ...(d.conceptPath === "council" ? []
-        : ["--concept-path", "cards"])]);
-    if (r.refused) {
-      fs.rmSync(file, { force: true });
-      return { ok: false, code: "refused", message: r.lines
-        .filter((l) => l.startsWith("REFUSED")).join("; ")
-        || "the flow refused to open the order" };
-    }
-    const number = await jobNumberOf(h, p.client, p.order);
-    if (number) {
-      const o = JSON.parse(fs.readFileSync(file, "utf8")) as object;
-      fs.writeFileSync(file, JSON.stringify({ ...o, jobNumber: number },
-        null, 2) + "\n");
-    }
-  } finally { fs.rmSync(tmp, { recursive: true, force: true }); }
+  fs.mkdirSync(path.dirname(file), { recursive: true });
+  const signed = keepSignedIntake(path.dirname(file), bytes.bytes);
+  const r = await through(flow, ["init", file, "--intake", signed,
+    "--client", p.client, "--order-id", p.order,
+    "--signed", "client-brief", ...(d.conceptPath === "council" ? []
+      : ["--concept-path", "cards"])]);
+  if (r.refused) {
+    fs.rmSync(file, { force: true });
+    return { ok: false, code: "refused", message: r.lines
+      .filter((l) => l.startsWith("REFUSED")).join("; ")
+      || "the flow refused to open the order" };
+  }
+  await keepRecords(h, p, file);
   await recordVerifiedPayment(h.db, p);
   await applyPayments(h.db, filesIn(dir));
   return { ok: true, file, opened: true };
