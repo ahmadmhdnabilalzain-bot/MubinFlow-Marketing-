@@ -5,22 +5,23 @@ token is counted as four characters unless a line says it was measured.
 
 ## What was upgraded (from git)
 
-137 commits touched the pool's map, scope, cards or door in the last day:
+141 commits touched the pool's map, scope, cards or door in the last day:
+- Build parity-scroll-block: pin, sideways track, clip reveal and marquee over
+  a mount's children
 - LEDGER 4wt: retrieval judged on paraphrase, held-out, 85 per cent floor
 - Block props and long enums to enums.md, exports question held in English,
   Arabic scope, README setup
+- parity-fx-block: pool files regenerated after the base merge
 - Regenerate after W-RETRIEVAL merge and LEDGER 4wp-4ws
+- Build parity-fx-block: the live 3D pieces of the shader package placeable by
+  an order
 - LEDGER 4ws: Zernio for the test; HANDOVER 09:02
 - Regenerate and re-ingest after merging the base
 - LEDGER 4wr: social judged run is a package 1 order on the owner's page, one
   piece at a time
 - LEDGER 4wq: our own site is the website judged run
 - LEDGER 4wp: no verdict before the judging lift counts; judging starts fresh
-- LEDGER 4wo: launch on today's set-up, scale after first clients
-- LEDGER 4wn: package 2 is 30 pieces with a chosen video split
-- LEDGER 4wm: whole month made in 24 h, first day 72 h after payment; brief
-  W-SOCIAL-CALENDAR
-- Regenerate after blender path fix and logo naming merge
+- Build parity-cursor-block: one of the 41 cursors placeable by an order
 
 Ingest journal: 12 ingests on 2026-12-20, 2026-12-21.
 
