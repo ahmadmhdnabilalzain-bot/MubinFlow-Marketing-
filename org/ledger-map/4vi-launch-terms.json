@@ -218,5 +218,14 @@
       "tools/ledger-map.test.mjs"
     ],
     "why": "the 4vz debt date in org/ledger-debt.json"
+  },
+  {
+    "id": "4wf",
+    "class": "rule",
+    "grade": "partial",
+    "evidence": [
+      "tools/ledger-map.test.mjs"
+    ],
+    "why": "briefed as FIX-NO-4K"
   }
 ]

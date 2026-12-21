@@ -3888,3 +3888,7 @@ The owner's words are in
   brief or meetings; those rival rows are an exception, not a gap.
 - **4we** (2026-12-21) Owner: "Yes move the dates of 4k after launch".
   Rule: the 4K debt (4vz) is due 2027-01-21, after the launch.
+- **4wf** (2026-12-21) Owner: "Yea clients cant select 4k". Rule: from
+  the launch no client can choose a 4K export; the export question
+  names no 4K and an answer asking for 4K gets 1920 wide, said so to
+  the client. Building 4K for clients stays after the launch (4we).
