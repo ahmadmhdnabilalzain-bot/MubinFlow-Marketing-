@@ -27,11 +27,11 @@ Ingest journal: 114 ingests on 2026-12-20, 2026-12-21.
 
 ## What it includes
 
-2815 sources, 17148 KB.
+2815 sources, 17150 KB.
 
 | segment | sources | size |
 | --- | --- | --- |
-| rules | 26 | 188 KB |
+| rules | 26 | 189 KB |
 | craft | 1502 | 9954 KB |
 | taste | 40 | 125 KB |
 | studies | 985 | 5395 KB |
@@ -47,7 +47,7 @@ Ingest journal: 114 ingests on 2026-12-20, 2026-12-21.
 
 ## Common knowledge copied into it
 
-1779 sources (10584 KB) are common to every service and copied into this one;
+1779 sources (10585 KB) are common to every service and copied into this one;
 836 (5263 KB) are shared with some services; 200 (1316 KB) are this service's
 own.
 - docs/standards/judge-standards.md (160 KB)
@@ -103,10 +103,10 @@ Left out of the pool on purpose:
 
 | part | characters | tokens (about) |
 | --- | --- | --- |
-| stable door prefix (cached) | 322119 | 80530 |
+| stable door prefix (cached) | 322657 | 80664 |
 | pack list after it | 462 | 116 |
 
-By size, 92.1 per cent of a call is the stable prefix, which a warm call reads
+By size, 92.2 per cent of a call is the stable prefix, which a warm call reads
 from the cache; the rest is a 2,000 character message and about 25000
 characters of passages found for the task.
 

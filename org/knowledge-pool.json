@@ -681,7 +681,7 @@
   },
   "website/rules": {
    "files": 31,
-   "bytes": 273128
+   "bytes": 274618
   },
   "ugc-photo-video/studies": {
    "files": 985,
@@ -693,15 +693,15 @@
   },
   "social-content/rules": {
    "files": 30,
-   "bytes": 243022
+   "bytes": 244512
   },
   "seo-geo/rules": {
    "files": 25,
-   "bytes": 194248
+   "bytes": 195738
   },
   "social-campaigns/rules": {
    "files": 28,
-   "bytes": 216032
+   "bytes": 217522
   },
   "website/review-bar": {
    "files": 242,
@@ -729,11 +729,11 @@
   },
   "logo-and-identity/rules": {
    "files": 28,
-   "bytes": 228071
+   "bytes": 229561
   },
   "ugc-photo-video/rules": {
    "files": 26,
-   "bytes": 192279
+   "bytes": 193769
   },
   "website/taste": {
    "files": 93,
@@ -11899,9 +11899,9 @@
    "mistakes-of-agents.json": [
     "mistakes-of-agents.json",
     "\"Every mistake an agent makes is fixed in code...",
-    "b8be2d7b3d5fed1b",
+    "ab588cdea907f67c",
     "rules",
-    22827
+    24317
    ],
    "pre-make.json": [
     "pre-make.json",

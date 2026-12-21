@@ -11,6 +11,10 @@ import {
   good, keptOf, make, prepare, versioned,
 } from './lib/concept-flow-kit.mjs';
 
+// These tests stand in a maker that submits faults unchecked, to prove the
+// host's own gates still judge it (am-40: a real one checks first).
+process.env.MAKE_TEST_UNCHECKED = '1';
+
 const submit = (input) => session(async (r) => {
   const out = (await r.dispatch('artifact_submit', input())).text;
   if (!/"ok":\s*true/.test(out)) throw new Error(`refused: ${out}`);

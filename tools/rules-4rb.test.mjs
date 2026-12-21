@@ -109,7 +109,11 @@ test('4rb: concept writers get the Ambition first and the rule', () => {
 
 test('4rb: the gate is wired into the read and the concept checks', () => {
   const read = fs.readFileSync('tools/lib/make-read.mjs', 'utf8');
-  const gates = fs.readFileSync('tools/lib/concept-gates.mjs', 'utf8');
+  // the concept step's gates are one list of data (am-40), which
+  // tools/lib/concept-gates.mjs runs whole
+  const gates = fs.readFileSync('tools/lib/gate-rules-concept.mjs', 'utf8');
+  const runs = fs.readFileSync('tools/lib/concept-gates.mjs', 'utf8');
   assert.match(read, /\.\.\.readAmbitionFaults\(t\)/);
-  assert.match(gates, /\.\.\.conceptAmbitionFaults\(body\)/);
+  assert.match(gates, /run: \(c\) => conceptAmbitionFaults\(c\.body\)/);
+  assert.match(runs, /gateFaults\(ART,/);
 });

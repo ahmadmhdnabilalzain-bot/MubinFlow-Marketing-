@@ -14,7 +14,10 @@ import { doneProblems } from './step-loop.mjs';
 import {
   READ, READ_SIGNER, READ_WRITER, arabicKept, filedVersion, makeProblems,
 } from './make-rules.mjs';
-import { makeTodo, returnedOf, sharedOf } from './make-text.mjs';
+import {
+  CHECK_FIRST, makeTodo, returnedOf, sharedOf,
+} from './make-text.mjs';
+import { gateBrief } from './gate-rules.mjs';
 import { makeRead } from './make-read.mjs';
 import { limitsOf } from './spend-rule.mjs';
 import { signoffCommand } from './make-signoff.mjs';
@@ -22,7 +25,7 @@ import {
   MAX_RUNS, dirOf, docOf, json, logEvent, openMakeHost, outOfStep,
   refuse, rel, runStep, specOf, uae,
 } from './make-util.mjs';
-import { briefFaults, producedFaults } from './make-facts.mjs';
+import { gateFaults } from './gate-rules.mjs';
 import { makeConcept } from './make-concept-run.mjs';
 import { councilOf } from './make-concept-council.mjs';
 import { makePreview } from './make-preview.mjs';
@@ -57,6 +60,21 @@ function nextOf(doc, life) {
     kind: 'submit', version: e.version } : null;
 }
 
+/** A maker's task for a made document (am-40): its own words and the
+ * check-first rule, which every maker the host holds to a clean check
+ * is told. The gates themselves go in the shared material (`gated`):
+ * the task's words are cut at 2000 characters, and what is cut is the
+ * reviewers' words that the revision is for. */
+export const docTodo = (artifact) => {
+  const t = makeTodo(artifact);
+  return t.includes(CHECK_FIRST) ? t : t + CHECK_FIRST;
+};
+
+/** The shared material of a made document's step with the gates its
+ * maker meets, printed from the gate code (am-39). */
+export const gated = (shared, artifact, order) => `${shared}\n\n${
+  gateBrief(artifact, { order }, 'maker')}`;
+
 /** One run of the document's loop; the store's state after it. */
 export async function runOne(w, artifact, life, next, doc, base, deps) {
   const back = next.fix ? { openItems: [], back: { status:
@@ -68,9 +86,11 @@ export async function runOne(w, artifact, life, next, doc, base, deps) {
       ({ artifact: n, version: 1 })) : [{ artifact, version: next.version }]);
   const { fix: _fix, builtFrom: _b, extra: _x, shared: _s, ...step } = next;
   const r = await runStep(w, specOf(w, base, { ...step, artifact,
-    ...(next.shared ? { shared: next.shared } : {}),
+    shared: next.extra === undefined && next.kind !== 'sign-off'
+      ? gated(next.shared ?? base.shared, artifact, base.order)
+      : next.shared ?? base.shared,
     builtFrom: from, returned: back, extra: next.kind === 'sign-off'
-      ? undefined : next.extra ?? makeTodo(artifact) }), deps);
+      ? undefined : next.extra ?? docTodo(artifact) }), deps);
   const after = await docOf(w, artifact);
   return { role: next.agent, kind: next.kind, ...r,
     version: after?.record.envelope.version,
@@ -98,6 +118,9 @@ async function makeDoc(w, artifact, first, base, deps) {
   let life = { ...first, artifact };
   let revised = false;
   let returns = 0;
+  // the maker's `artifact_check` runs the gates applied below (am-40)
+  w.gates?.set(artifact, (body) => gateFaults(artifact, { m: w.m,
+    order: base.order, body }));
   for (;;) {
     const doc = currentOf(await docOf(w, artifact), life);
     const at = doc?.record.envelope.status;
@@ -114,8 +137,8 @@ async function makeDoc(w, artifact, first, base, deps) {
     if (next?.kind === 'sign-off') {
       // LEDGER 4pt (am-4, am-5): the signer sees no document that is
       // out of step with the record or speaks of the agent's tools
-      const bad = [...producedFaults(w.m, base.order, doc.record.body),
-        ...briefFaults(artifact, doc.record.body)];
+      const bad = gateFaults(artifact, { m: w.m, order: base.order,
+        body: doc.record.body });
       if (bad.length > 0 && revised) return outOfStep(artifact, bad, runs);
       if (bad.length > 0) {
         revised = true;

@@ -29351,6 +29351,50 @@
     "tools/browser-fn.test.mjs"
    ],
    "kinds": "social-content social-campaigns ugc-photo-video"
+  },
+  {
+   "id": "am-39",
+   "source": {
+    "ledger": "4pt",
+    "file": "org/mistakes-of-agents.json"
+   },
+   "words": [
+    "The website-concept gate checks the order's sector-pattern ",
+    "list, but the maker's task said only \"one of the order's ",
+    "list\" and never printed it, so the creative director ",
+    "invented a pattern name and five concepts were refused ",
+    "(4xt)."
+   ],
+   "applies": [
+    "flow"
+   ],
+   "check": "code",
+   "evidence": [
+    "tools/gate-lists-fed.test.mjs"
+   ],
+   "kinds": "all"
+  },
+  {
+   "id": "am-40",
+   "source": {
+    "ledger": "4pt",
+    "file": "org/mistakes-of-agents.json"
+   },
+   "words": [
+    "An agent could not see a step's gates before it submitted: ",
+    "the host's gates ran only after its session ended and the ",
+    "tool told shape faults eight at a time, so the creative ",
+    "director learnt each rule by being refused for it (12 ",
+    "attempts; the last runs submitted 4 and 5 times each)."
+   ],
+   "applies": [
+    "flow"
+   ],
+   "check": "code",
+   "evidence": [
+    "tools/converge.test.mjs"
+   ],
+   "kinds": "all"
   }
  ]
 }
