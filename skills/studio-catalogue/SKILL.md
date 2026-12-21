@@ -492,6 +492,27 @@ steps, by family. Open the file of the family you need.
   the hand. It follows the track frame by frame and hides where the track was
   lost.
 
+### Layers made for the order
+
+- [liquid-flow](made.md#liquid-flow): Moving liquid behind or over the
+  picture: a pool of liquid metal, a film of oil, a lava lamp or ink drifting
+  in water. The order draws the liquid with a real shader before the film is
+  rendered and this plays it; it loops without a seam.
+- [scene-3d](made.md#scene-3d): A lit 3D object over the picture, filmed by a
+  moving camera: a model (bottle, sculpture or block) or a line of extruded
+  type, with the camera orbiting, pushing in or flying a curved path through
+  keys. The order renders the shot with the 3D engine and this plays the
+  frames with their alpha.
+- [pinned-label](made.md#pinned-label): A label pinned to a point of the
+  picture while the camera moves over it: the order makes a short clip of the
+  plate with the camera drifting, follows your point through that clip with
+  the tracker, and the label rides the track. Where the tracker loses the
+  point the label is hidden, never held.
+- [puppet-figure](made.md#puppet-figure): A flat character built from five
+  layers on joints (body, head, arm, forearm and a cloth tail) painted in
+  colours you choose: it waves, nods, and the tail swings and settles. The
+  order builds the rig; you give colours and the motion.
+
 ### Reel summary
 
 - [reel-summary](reel-summary.md): reel and story pieces of the pools.
