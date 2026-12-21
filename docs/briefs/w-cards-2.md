@@ -38,7 +38,8 @@ still wrong. The owner is waiting: build the smallest correct path.
 3. A `cards-preview` command in tools/visual-flow.mjs with
    `--preflight` (estimate, free) and `--rehearse` (stand-ins, USD 0),
    and `--paid --job-number`. Output per card:
-   `jobs/mubinflow-ae-site/docs/card-preview/<id>/{prompt.txt,preview.png,check.json}`
+   `jobs/mubinflow-ae-site/docs/card-preview/<id>/` holding
+   prompt.txt, preview.png and check.json,
    and a summary json.
 4. Tests with recorded stand-ins (4sm): prompt built from the card,
    references attached, reader refusal and one remake, hold.
