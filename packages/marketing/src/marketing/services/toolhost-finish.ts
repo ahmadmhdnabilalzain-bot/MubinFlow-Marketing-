@@ -6,7 +6,7 @@ import {
   MARKETING_FINISH_CALLERS, MARKETING_FINISH_PASS,
   type MarketingFilmFinishInput,
 } from "@payroll/contract";
-import { marketingOk } from "../ports";
+import { marketingFileThere, marketingOk } from "../ports";
 import { marketingKeyedId } from "./common";
 import { marketingFinishGate } from "./finish-gate";
 import { marketingKeepPictures, marketingPictureAsk } from "./finish-picture";
@@ -66,8 +66,9 @@ async function begin(env: MarketingToolEnv, i: Input):
   const run = env.opts.finish?.runner;
   if (!run) return marketingToolNo("not-connected", "no finishing "
     + "engine is connected to this host", "unavailable");
-  const file = await env.ports.files.read(env.run.client, i.timeline!);
-  if (!file.ok || !i.timeline!.startsWith(`${env.run.client}/`)) {
+  const there = await marketingFileThere(env.ports.files,
+    env.run.client, i.timeline!);
+  if (!there || !i.timeline!.startsWith(`${env.run.client}/`)) {
     return marketingToolNo("bad-input", "the timeline is not a stored "
       + "file of the client");
   }

@@ -3,6 +3,7 @@
 // and its record names the order file version it read (LEDGER 4kh).
 import { designProblems } from './concept-breadth.mjs';
 import { internalOf, split } from './client-lines.mjs';
+import { sectionProblems } from './step-sections.mjs';
 import { PERSON_WORDS, chainOf, deciderOf, loadApprovals, matterOf,
   seatFor }
   from './approvals.mjs';
@@ -31,7 +32,8 @@ export function doneProblems(rec) {
       out.push(`${at}: not closed by a reviewer`);
     }
   }
-  return out;
+  // the reviewer read what the maker read (LEDGER 4vc)
+  return [...out, ...sectionProblems(rec)];
 }
 
 /** Who decides once the work has gone back `returns` times (LEDGER

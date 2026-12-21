@@ -1,0 +1,6 @@
+# The reranker's pinned runtime (tools/rerank.py), W-RETRIEVAL.
+# Installed by the RunPod worker image and the deploy install.
+onnxruntime==1.29.0
+tokenizers==0.21.4
+numpy==2.5.3
+huggingface_hub==0.36.2

@@ -1,0 +1,59 @@
+w-review, scope web (2026-12-21): fix-site-qa, gap-parity-web-chain-c,
+web-bc, stack-layers, image-look, mockup-still, relight-order, mark-3d.
+
+Reach: every block of org/web-blocks.json (85) is offered to the
+website order, bar shader-aurora (owner ban 4se, left out on purpose);
+the pool segment skills/web-blocks/placeable.md is current; a bake
+block has a bake step, a mount block has an adapter. The QA gate
+(siteQaFaults) runs in website-build-maker after the clip check; a fault
+removes the file and fails the build.
+
+Bugs found and fixed (each has a test that failed first):
+1 tools/lib/site-qa-dom.mjs readTraits: href="#100%" threw URIError, so
+  the gate crashed instead of listing a dead link. Test:
+  tools/review-web-qa.test.mjs.
+2 tools/lib/web-bake-depth.mjs: a depth-relight picture ffmpeg could not
+  read threw "ffmpeg failed" out of assemble (the build crashed). It is
+  now a named fault. Test: tools/review-web-bake.test.mjs.
+3 tools/lib/web-runtime/stage/bind.ts bindAudioToggle: a second press
+  before the browser answered opened a second microphone, and a page
+  that let go while it was asking kept the microphone on. Test:
+  tools/review-web-audio.test.mjs.
+
+Results: node --test on the touched files: 96 pass, 0 fail (5 new).
+vitest per package, all pass: scene-events 50,
+shader-library 405, layer-stack 88, depth-relight 54, vectorise 24,
+image-effects 182, mockup-studio 184; site-runtime 1236 pass, 1 fail
+(bg-retro frame time 18.2 ms vs 16.7 on software GL; timing, not logic).
+
+Round 2 (lead's list):
+1 Forms: tools/lib/site-form-bind.mjs binds every unbound form of a built
+  page to /api/forms/<id> (the site's own path; the site-forms handler
+  hands it to the client's CRM or inbox) with data-handler="site-forms";
+  the maker passes that handler to the QA gate. An unbound form with no
+  handler still fails QA (real-gate test). Tests: review-web-forms,
+  review-web-qa. Not added: a store of submissions or a dashboard view;
+  site-forms keeps nothing by design (submit.ts), the client's CRM or
+  inbox is where the enquiry is read.
+2 mark-3d: the bake names its model in data-mf-model on the stage mount;
+  a given-model block uses that file, else the order's first model, and
+  a named file that is not a model of the order is refused. The mark's
+  model is appended to the files, no longer put first. Test with two
+  models: tools/review-web-mark.test.mjs.
+3 QA now also runs on the final site, after the technical layer; a fault
+  there removes index.html and fails the build. Test in review-web-forms.
+  The handover (site-handover.mjs) has no caller outside tests, so no QA
+  was wired there.
+4 Bug 4 (paper-fx tear and peel): the card took the pointer on press, so
+  the click of a link or button inside it went to the card (checked in
+  Chromium: href never followed). Capture now waits for a 4 px drag.
+  Tests: tools/review-web-paper.test.mjs (failed on the old code).
+  Read with no finding: flap, flip, layer-stack renderer and canvas
+  source, mockup-studio still and live/still.
+5 bg-retro frame time: passed twice run alone; 18.2 ms only in one
+  full run when test files share the 4 CPUs on SwiftShader. A software-GL
+  artefact. The 16.7 ms number is unchanged and held when
+  MARKETING_HARDWARE_GL=1; software GL checks the logic (finite, positive
+  median, p90 >= median).
+Results: node --test on the touched files, see report; site-runtime vitest
+1237 pass, 0 fail.

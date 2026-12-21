@@ -7,9 +7,11 @@ import { mkdir, readFile, writeFile } from "node:fs/promises";
 import { join } from "node:path";
 import { NextResponse, type NextRequest } from "next/server";
 import { isJob } from "../../../../lib/preview-link";
+import { kit } from "../../../../server/host";
 import { currentSeat } from "../../../../server/seat";
-import { checkModel, MAX_UPLOAD_BYTES }
-  from "../../../../../../../packages/site-runtime/src/scenes/client-model";
+import {
+  checkModel, MAX_FORM_BYTES, MAX_UPLOAD_BYTES,
+} from "../../../../../../../packages/site-runtime/src/scenes/client-model";
 
 const CLIENT = /^[a-z0-9][a-z0-9-]{1,62}$/;
 const folder = () => process.env.MARKETING_MODEL_FOLDER ?? null;
@@ -28,19 +30,52 @@ async function mine(job: string) {
   return { client: seat.client, dir: join(dir, seat.client, job) };
 }
 
+/** The model sent: as a form (small), or as the body of the request
+ * (up to 200 MB), which is stored in pieces through the Files port and
+ * never held whole by this server before it is checked. */
+async function sent(req: NextRequest, client: string):
+Promise<{ name: string; bytes: Uint8Array } | NextResponse> {
+  if (!(req.headers.get("content-type") ?? "").startsWith("multipart/")) {
+    return streamed(req, client);
+  }
+  const form = await req.formData().catch(() => null);
+  const file = form?.get("model");
+  if (!(file instanceof File)) return say(400, "Choose a model file.");
+  if (file.size > MAX_FORM_BYTES) {
+    return say(413, "The file is too large for a form. Send it as the "
+      + "body of the request, up to 200 MB.");
+  }
+  return { name: file.name, bytes: new Uint8Array(await file.arrayBuffer()) };
+}
+
+async function streamed(req: NextRequest, client: string) {
+  const name = decodeURIComponent(req.headers.get("x-file-name") ?? "");
+  const ext = name.toLowerCase().split(".").pop() ?? "";
+  if (!req.body || !name) return say(400, "Choose a model file.");
+  const files = (await kit()).ports.files;
+  const put = await files.putStream(client, { purpose: "model",
+    extension: /^[a-z0-9]{1,8}$/.test(ext) ? ext : "bin",
+    stream: req.body as unknown as AsyncIterable<Uint8Array> });
+  if (!put.ok) return say(413, `${put.message}. Reduce its textures or `
+    + "its detail.");
+  const got = await files.read(client, put.ref);
+  await files.remove(client, put.ref);
+  return got.ok ? { name, bytes: got.bytes }
+    : say(422, "The file could not be read back.");
+}
+
 export async function POST(req: NextRequest,
   { params }: { params: Promise<{ job: string }> }) {
   const { job } = await params;
   const who = await mine(job);
   if (who.err) return who.err;
-  const form = await req.formData().catch(() => null);
-  const file = form?.get("model");
-  if (!(file instanceof File)) return say(400, "Choose a model file.");
-  if (file.size > MAX_UPLOAD_BYTES) {
+  const got = await sent(req, who.client);
+  if (got instanceof NextResponse) return got;
+  if (got.bytes.length > MAX_UPLOAD_BYTES) {
     return say(413, "The file is too large. Reduce its textures or detail.");
   }
-  const r = await checkModel({ name: file.name, client: who.client,
-    job, bytes: new Uint8Array(await file.arrayBuffer()) });
+  const r = await checkModel({ name: got.name, client: who.client,
+    job, bytes: got.bytes });
   if (!r.ok) return say(422, r.why);
   await mkdir(who.dir, { recursive: true });
   await writeFile(join(who.dir, "model.glb"), r.glb);

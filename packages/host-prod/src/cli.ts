@@ -13,6 +13,8 @@ import { wiringOf } from "./runner-wiring";
 import { machinesOf, orderStarter } from "./order-machines";
 import { connectPg } from "@payroll/marketing-host-pg";
 
+import { startupCheck } from "../../../tools/lib/rerank-client.mjs";
+
 const [cmd, file] = process.argv.slice(2);
 const path = file ?? process.env.MARKETING_HOST_CONFIG;
 if (!["migrate", "app", "worker", "runner"].includes(cmd ?? "") || !path) {
@@ -24,6 +26,8 @@ const parsed = parseConfig(JSON.parse(readFileSync(path, "utf8")));
 if (!parsed.ok) { console.error(`configuration: ${parsed.message}`);
   process.exit(2); }
 const config = parsed.config;
+// say once, at start, whether the knowledge reranker is on (W-RETRIEVAL)
+if (cmd !== "migrate") await startupCheck();
 const stop = new AbortController();
 for (const sig of ["SIGINT", "SIGTERM"] as const) {
   process.on(sig, () => stop.abort());

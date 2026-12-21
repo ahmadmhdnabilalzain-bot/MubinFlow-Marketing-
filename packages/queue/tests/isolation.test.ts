@@ -89,4 +89,21 @@ describe("each client apart in the object store", () => {
     expect(new TextDecoder().decode((await store.get("acme-co",
       "acme-co/post/abc.png"))!)).toBe("hello");
   });
+  it("keeps the stream calls under the client's own prefix too",
+    async () => {
+      const db = await freshQueue(true);
+      const store = prefixedBlobs(dbBlobs(db));
+      async function* one() { yield new TextEncoder().encode("hello"); }
+      await store.putStream("acme-co", "acme-co/post/abc.png", one());
+      await expect(store.putStream("acme-co", "rival-co/post/abc.png",
+        one())).rejects.toThrow(/own prefix/);
+      await expect(store.getStream("rival-co", "acme-co/post/abc.png"))
+        .rejects.toThrow(/own prefix/);
+      await expect(store.move("acme-co", "acme-co/post/abc.png",
+        "rival-co/post/abc.png")).rejects.toThrow(/own prefix/);
+      await store.move("acme-co", "acme-co/post/abc.png",
+        "acme-co/post/def.png");
+      const got = await store.getStream("acme-co", "acme-co/post/def.png");
+      expect(got?.size).toBe(5);
+    });
 });

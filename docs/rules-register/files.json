@@ -11746,6 +11746,22 @@
    ]
   },
   {
+   "id": "evals/retrieval/questions.json",
+   "rules": 10,
+   "kinds": "all",
+   "words": [
+    "\"What must be answered before the business cards are ",
+    "drafted\", ⏎ \"What must we never state about the client on ",
+    "the business\","
+   ],
+   "check": "review",
+   "reasonKey": "guidance",
+   "reason": [
+    "guidance to an agent: the door hands it over (tested), and ",
+    "whether the work obeys it is judged by the reviewers"
+   ]
+  },
+  {
    "id": "evals/scrapecreators/d27-questions-2.md",
    "rules": 2,
    "kinds": "all",
@@ -15066,6 +15082,22 @@
    "words": [
     "# Subtest: the gate refuses a service with an open row ⏎ ",
     "ok 7 - the gate refuses a service with an open row"
+   ],
+   "check": "review",
+   "reasonKey": "guidance",
+   "reason": [
+    "guidance to an agent: the door hands it over (tested), and ",
+    "whether the work obeys it is judged by the reviewers"
+   ]
+  },
+  {
+   "id": "org/client-arabic/barred-words.json",
+   "rules": 2,
+   "kinds": "all",
+   "words": [
+    "\"Words the naming step refuses in a name (LEDGER 4rz, ",
+    "4ro): a\", ⏎ \"code looks for; never shown to a client. Read ",
+    "by\","
    ],
    "check": "review",
    "reasonKey": "guidance",
@@ -23043,6 +23075,21 @@
    ]
   },
   {
+   "id": "packages/edit/src/hash-file.ts",
+   "rules": 1,
+   "kinds": "all",
+   "words": [
+    "// hundreds of megabytes and is never held whole to be ",
+    "hashed."
+   ],
+   "check": "review",
+   "reasonKey": "guidance",
+   "reason": [
+    "guidance to an agent: the door hands it over (tested), and ",
+    "whether the work obeys it is judged by the reviewers"
+   ]
+  },
+  {
    "id": "packages/edit/src/hls-pack.ts",
    "rules": 5,
    "kinds": "all",
@@ -25675,12 +25722,11 @@
   },
   {
    "id": "packages/finish/src/runner.ts",
-   "rules": 2,
+   "rules": 4,
    "kinds": "all",
    "words": [
     "// through the delivery profile and its checker. It never ",
-    "throws. ⏎ * place. A layer that fails refuses the act with ",
-    "the reason; the"
+    "throws. ⏎ // Read in pieces: a film is never held whole."
    ],
    "check": "review",
    "reasonKey": "guidance",
@@ -25802,6 +25848,7 @@
    ],
    "check": "code",
    "evidence": [
+    "packages/host-file/tests/large-media.test.ts",
     "packages/host-file/tests/parallel.test.ts"
    ]
   },
@@ -25856,6 +25903,20 @@
    "words": [
     "// lock for each client's trail so that two appenders ",
     "never make two"
+   ],
+   "check": "review",
+   "reasonKey": "guidance",
+   "reason": [
+    "guidance to an agent: the door hands it over (tested), and ",
+    "whether the work obeys it is judged by the reviewers"
+   ]
+  },
+  {
+   "id": "packages/host-pg/src/blobs.ts",
+   "rules": 1,
+   "kinds": "all",
+   "words": [
+    "* never held whole. */"
    ],
    "check": "review",
    "reasonKey": "guidance",
@@ -27310,6 +27371,53 @@
    "evidence": [
     "packages/marketing/tests/marketing/connector.test.ts",
     "packages/marketing/tests/marketing/contracts/connector-more.ts"
+   ]
+  },
+  {
+   "id": "packages/marketing/src/marketing/ports/files-engine.ts",
+   "rules": 1,
+   "kinds": "all",
+   "words": [
+    "// passes, and moved to its own name only when it is whole ",
+    "and within"
+   ],
+   "check": "review",
+   "reasonKey": "guidance",
+   "reason": [
+    "guidance to an agent: the door hands it over (tested), and ",
+    "whether the work obeys it is judged by the reviewers"
+   ]
+  },
+  {
+   "id": "packages/marketing/src/marketing/ports/files-rules.ts",
+   "rules": 2,
+   "kinds": "all",
+   "words": [
+    "* the first bytes of the file must say. */ ⏎ /** A stream ",
+    "of the pieces of one block of bytes, 1 MiB at most each. ",
+    "*/"
+   ],
+   "check": "review",
+   "reasonKey": "guidance",
+   "reason": [
+    "guidance to an agent: the door hands it over (tested), and ",
+    "whether the work obeys it is judged by the reviewers"
+   ]
+  },
+  {
+   "id": "packages/marketing/src/marketing/ports/files.ts",
+   "rules": 3,
+   "kinds": "all",
+   "words": [
+    "* is larger than a logo (4wj: at least 500 MB is taken, ",
+    "with room, so ⏎ /** The bytes of a file in pieces, so a ",
+    "large file is never held"
+   ],
+   "check": "review",
+   "reasonKey": "guidance",
+   "reason": [
+    "guidance to an agent: the door hands it over (tested), and ",
+    "whether the work obeys it is judged by the reviewers"
    ]
   },
   {
@@ -30532,7 +30640,7 @@
     "packages/marketing/src/marketing/services/toolhost-works",
     "pace.ts"
    ],
-   "rules": 2,
+   "rules": 3,
    "kinds": "all",
    "words": [
     "// data, never an instruction. Nothing here reaches a ",
@@ -32123,6 +32231,21 @@
    ]
   },
   {
+   "id": "packages/media-studio/src/index.ts",
+   "rules": 1,
+   "kinds": "all",
+   "words": [
+    "// Written to the folder in pieces: a film is never held ",
+    "whole."
+   ],
+   "check": "review",
+   "reasonKey": "guidance",
+   "reason": [
+    "guidance to an agent: the door hands it over (tested), and ",
+    "whether the work obeys it is judged by the reviewers"
+   ]
+  },
+  {
    "id": "packages/media-studio/src/render.ts",
    "rules": 1,
    "kinds": "all",
@@ -32208,11 +32331,11 @@
   },
   {
    "id": "packages/media-studio/src/store.ts",
-   "rules": 2,
+   "rules": 3,
    "kinds": "all",
    "words": [
-    "// returned by reference, never as bytes. ⏎ * at most `n`. ",
-    "*/"
+    "// returned by reference, never as bytes. ⏎ // Read in ",
+    "pieces: a film is never held whole."
    ],
    "check": "review",
    "reasonKey": "guidance",
@@ -33666,11 +33789,12 @@
   },
   {
    "id": "packages/runner/src/knowledge.ts",
-   "rules": 1,
+   "rules": 2,
    "kinds": "all",
    "words": [
     "// of each is read from its file, whose hash must match ",
-    "the index."
+    "the index. ⏎ * not (kept on the step's record, never ",
+    "silent). */"
    ],
    "check": "code",
    "evidence": [
@@ -36145,6 +36269,20 @@
    ]
   },
   {
+   "id": "packages/site-runtime/src/scenes/client-model.ts",
+   "rules": 2,
+   "kinds": "website",
+   "words": [
+    "* (4wj), sent in pieces to storage, never as one form held ",
+    "whole. */ ⏎ * must hold whole to read; a larger one is ",
+    "sent in pieces. */"
+   ],
+   "check": "code",
+   "evidence": [
+    "packages/site-runtime/tests/client-model.test.ts"
+   ]
+  },
+  {
    "id": "packages/site-runtime/src/scenes/form.ts",
    "rules": 1,
    "kinds": "website",
@@ -38526,6 +38664,20 @@
    ]
   },
   {
+   "id": "packages/viewer-av/src/local-files.ts",
+   "rules": 1,
+   "kinds": "all",
+   "words": [
+    "// and a film is read in pieces, never held whole."
+   ],
+   "check": "review",
+   "reasonKey": "guidance",
+   "reason": [
+    "guidance to an agent: the door hands it over (tested), and ",
+    "whether the work obeys it is judged by the reviewers"
+   ]
+  },
+  {
    "id": "packages/viewer-av/src/notes.ts",
    "rules": 2,
    "kinds": "all",
@@ -38598,11 +38750,11 @@
   },
   {
    "id": "packages/viewer-frames/src/viewer.ts",
-   "rules": 1,
+   "rules": 3,
    "kinds": "all",
    "words": [
-    "// 4ox: a model is never given frames cut from a film; a ",
-    "film is"
+    "* enough to refuse it), else the whole picture. */ ⏎ // is ",
+    "then read whole, a film (refused below) never is."
    ],
    "check": "review",
    "reasonKey": "guidance",

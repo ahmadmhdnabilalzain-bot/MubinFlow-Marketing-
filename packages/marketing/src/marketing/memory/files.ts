@@ -5,24 +5,56 @@ import { MarketingFileRef } from "@payroll/contract";
 import {
   MARKETING_FILE_PURPOSES, marketingFileLimit,
   MARKETING_PUBLIC_PURPOSES, marketingGuard, marketingOk, marketingRefuse,
-  type MarketingClock, type MarketingFiles,
+  marketingPieces, marketingStreamFiles, marketingTooLarge,
+  type FileBackend, type MarketingClock,
+  type MarketingFiles,
 } from "../ports";
 
 const EXT = /^[a-z0-9]{1,8}$/;
 
-/** Makes an in-memory file store; addresses expire by `clock`. */
+/** The bytes in a map, for the streaming calls: a stream is gathered
+ * into one block (this form is in memory by its nature). */
+function backendOver(files: Map<string, Uint8Array>): FileBackend {
+  return {
+    write: async (_c, ref, s) => {
+      const got: Uint8Array[] = [];
+      for await (const piece of s) got.push(new Uint8Array(piece));
+      files.set(ref, Buffer.concat(got));
+    },
+    open: async (_c, ref) => {
+      const b = files.get(ref);
+      return b ? { stream: marketingPieces(b), size: b.length } : null;
+    },
+    move: async (_c, from, to) => {
+      const b = files.get(from);
+      if (b) files.set(to, b);
+      files.delete(from);
+    },
+    drop: async (_c, ref) => { files.delete(ref); },
+  };
+}
+
+/** Makes an in-memory file store; addresses expire by `clock`. The
+ * store also answers the address it gives for an upload, by
+ * `receiveUpload`, as the object store would. */
 export function marketingMemoryFiles(clock: MarketingClock):
 MarketingFiles {
   const files = new Map<string, Uint8Array>();
+  const streaming = marketingStreamFiles(
+    backendOver(files), clock);
   const addresses = new Map<string, { ref: string; until: number }>();
   const own = (client: string, ref: string) => ref.startsWith(`${client}/`);
   const port: MarketingFiles = {
+    ...streaming,
     put: async (client, { purpose, bytes, extension }) => {
       const ext = extension ?? "bin";
       if (!MARKETING_FILE_PURPOSES.includes(purpose) || !EXT.test(ext)
         || !(bytes instanceof Uint8Array)
         || bytes.length > marketingFileLimit(purpose)) {
-        return marketingRefuse("invalid-input", "purpose, type or size");
+        return marketingRefuse("invalid-input", bytes instanceof Uint8Array
+          && bytes.length > marketingFileLimit(purpose)
+          ? marketingTooLarge(purpose, bytes.length)
+          : "the purpose or the type is not one we keep");
       }
       const h = createHash("sha256").update(bytes).digest("hex").slice(0, 24);
       const ref = `${client}/${purpose}/${h}.${ext}`;

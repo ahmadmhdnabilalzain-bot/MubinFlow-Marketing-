@@ -62,7 +62,7 @@ export async function bakeDepth(html, ctx) {
   if (!mounts.length) return { html, faults: [], baked: [] };
   const dr = ctx.depthModel ? await pk('depth-relight') : null;
   const fx = ctx.depthModel ? await pk('image-effects') : null;
-  const baked = [];
+  const baked = [], faults = [];
   let out = html;
   for (const m of mounts.reverse()) {
     let open = m.open.replace(MINE, '');
@@ -70,9 +70,17 @@ export async function bakeDepth(html, ctx) {
     const rel = img && (img[2] ?? img[3]).replace(/^\//, '');
     if (dr && rel && (ctx.files ?? []).includes(rel)) {
       const src = path.join(ctx.dir, rel);
-      const { w, h, px } = pixels(src);
-      const got = await dr.estimateDepth(fx.marketingFromRgba8(w, h, px),
-        ctx.depthModel);
+      let got;
+      try {
+        const { w, h, px } = pixels(src);
+        got = await dr.estimateDepth(fx.marketingFromRgba8(w, h, px),
+          ctx.depthModel);
+      } catch (e) {
+        // a picture ffmpeg cannot read is the client's file to fix
+        faults.push(`${DEPTH_ID}: the picture "${rel}" cannot be read: `
+          + String(e.message).slice(0, 80));
+        continue;
+      }
       if (got.ok) {
         const png = depthPng(fx, got.depth);
         const name = `baked/depth-${crypto.createHash('sha256').update(png)
@@ -87,5 +95,5 @@ export async function bakeDepth(html, ctx) {
     }
     out = out.slice(0, m.start) + open + out.slice(m.start + m.open.length);
   }
-  return { html: out, faults: [], baked };
+  return { html: out, faults, baked };
 }
