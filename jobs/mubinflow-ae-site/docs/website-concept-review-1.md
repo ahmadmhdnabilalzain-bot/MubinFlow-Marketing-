@@ -1,148 +1,140 @@
 VERDICT: changes-asked
 
-The five approved concepts are whole pages, header to footer, and each has
-its own idea: the hall (council-1), the hinge (council-2), the rule
-(council-3), the lens (council-4) and the index (council-5). Each keeps its
-council statement and screen. Every product name and status matches the
-suite record:
+The five are whole pages. Each has its own idea, story and structure: the
+core and its rings, the cut-away building, the prism, paper turning into
+records, and the stack of work waiting for the owner. Names and statuses
+match the suite record. Both live products carry a Live mark that names
+them. Start MubinFlow - Marketing opens the client app, and Book a demo
+names Insurance Brokers. The footer lines are word for word. Every
+fault below is one the maker can correct. None needs the council to sit
+again.
 
-- Live: MubinFlow for Insurance Brokers.
-- Next: MubinFlow Marketing, Not live yet.
-- Coming soon: the six, named exactly.
+## Faults across the set
 
-The footer lines, licence (no TRN), kept colours and logo files match the
-signed brief. Every fault below can be corrected by the maker in the field
-named. None needs the council re-sat.
+1. **type.families on council-1, 2, 3 and 5.** The maker's corrections
+   moved these concepts to Montserrat, IBM Plex Sans, Cormorant Garamond,
+   Playfair Display, Newsreader, Noto Kufi, Amiri, El Messiri and Noto
+   Naskh. This breaks 4sd §3 and the ruling in ui-bans-2 A5, which bind
+   our own site. English headings of 20 px and above use Inter Display,
+   body and labels use Inter, and Arabic uses IBM Plex Sans Arabic.
+   Council-4 already complies. The concepts differ by idea (4rf), so
+   using one family across all five costs nothing.
+2. **type.scale on council-1 to 5.** The Arabic display line height is
+   1.3. The web-developer bilingual-rtl playbook (Arabic type rule 3)
+   asks for 1.4 to 1.6 on a display line without marks. Set at least
+   1.4. The 1.8 for Arabic body can stay.
+3. **lookAndFeel on council-1, 2, 4 and 5.** Each says the yellow is
+   "only on the action". Yet the hero light is the same accent: the core
+   seam, the light shaft, the record strips and the approval rims. Say
+   that the second use of #F7C948 is the hero light. Keep the total under
+   10% of the view (4se B, Colour).
+4. **heroTreatment and pagePicture on council-1, 2, 3 and 5.** Each
+   calls the light "gold" on dark graphite, stone or brass. That leans on
+   the gold-on-black premium cliché (taste/gulf-cliches). It also makes
+   four heroes read as one visual world: a photoreal dark material crossed
+   by a gold line. The distinct.visualWorld labels claim otherwise (3d,
+   architectural, product-macro, photography). Two changes:
+   - Call the light the brand yellow #F7C948, not gold.
+   - Push the worlds apart:
+     - council-3: a cool crystal light, with the yellow only in the
+       entering beam.
+     - council-5: lit as real still-life photography, not as a CG render.
+5. **pagePicture on all five.** The opening of each prompt varies:
+   "cinematic 3D render", "Wide premium" with no width, "Premium",
+   "Full". Rule 4qj asks for one consistent desktop style. Open every
+   prompt the same way: a 1440 px desktop and the same render finish.
+6. **leadBelief on council-2, 3, 4 and 5.** These are left over from
+   earlier ideas and no longer serve the council's idea (4oh, arc):
+   - council-2 has the bilingual-hinge belief, not the building.
+   - council-3 has "a measure every sector is held to", from the old
+     rule concept, not the prism.
+   - council-4 has "read the real interface without a frame", from the
+     lens concept.
+   - council-5 has "begins with their own trade", not control.
 
-## Set-wide
+   Rewrite each from its centralIdea.
 
-1. **corrections[].rule, in council-1, council-2, council-3, council-4,
-   council-5 and council-6.** Several rules cite "S7" for the footer. There
-   is no S7. The footer statement is S6. Change each "S7" to "S6".
-2. **theIdea.bigIdea.** It says "plus two rejected directions". The document
-   holds three: council-6, cd-sector-chapters and cd-two-scripts. Five plus
-   three makes the eight it names. Change "two" to "three".
-3. **sourcesRead, client-brief.** It says "14 files received, all read".
-   favicon-32.png did not read. The SVG favicon covers it, and it is checked
-   at build. Say 13 of 14 read, and name the unreadable file.
-4. **sourcesRead.** It cites no business read and no Amendment 2 of
-   2026-12-20. That amendment changed the tone to "a big, ambitious,
-   international technology company … never the voice of a small-business
-   tool". Add it as a source, since every headline and message is judged
-   against it.
-5. **The Marketing card picture.** The signed deliverables promise "finished
-   pictures made for you (including the Marketing card)". Council-3,
-   council-4 and council-5 show MubinFlow Marketing as a line or mark with
-   no made picture. Add the made Marketing picture, captioned
-   "Illustration", in the fields below for each concept:
-   - layout
-   - productAndWork
-   - pagePicture.prompt
-6. **The control line in council-1 (layout, prompt row 10), council-3
-   (prompt row 5) and council-5 (layout, prompt row 5).** The line is "you
-   approve every piece of work and see what it cost". It is stated in the
-   present tense, as a fact about the whole company, and tied to no product.
-   - It reads as a promise about the Marketing way of working, and
-     Marketing is not live.
-   - The rule is "Say only what is live".
-   - Fix: tie the line to MubinFlow Marketing beside its Not live yet mark,
-     or drop it. Ask the account manager which product the brief's "Why us"
-     describes.
-7. **Arabic and right-to-left motion in council-1, council-3 and council-4
-   (motion field).** None says how its motion reads in Arabic, though S5
-   asks for full RTL that feels native.
-   - council-1: the chapter rail moves to the left edge.
-   - council-3: the first graduation sits on the right, and the rule slides
-     the other way.
-   - council-4: say how the callouts read on the Arabic page when the
-     screen's words are English.
-   - Add one line to each motion field.
+## council-1, The Core
 
-## council-1, the hall (S1)
+7. **distinct.paletteFamily.** "dark-neon" names a banned look (4sd §2,
+   no AI cyberpunk neon). The palette is ink and slate. Rename it, for
+   example to "dark-ink".
+8. **heroTreatment, glass card 3.** It lists "the six coming names" with
+   no status. Every one must carry "Coming soon", so no coming product
+   reads as live (business read, field 7).
+9. **pagePicture row (9).** The made Marketing picture is "finished work
+   pieces on slate". That is council-5's whole hero, so council-5 stops
+   being distinct. Give council-1 (and any other concept that shows the
+   Marketing picture) a different made subject.
 
-8. **type.scale.** The correction says "labels 13", but the field gives no
-   label size. Add "labels 13".
-9. **heroTreatment or motion.** The phone treatment of the 3D hall is not
-   stated. Say what the phone shows: a still or a lighter scene, with
-   broker-home kept legible.
+## council-2, Every Floor of the Company
 
-## council-2, the hinge (S5)
+10. **lookAndFeel.** It opens with "A finely set bilingual book". That
+    phrase belongs to the rejected hinge idea. Describe the building
+    world: stone, smoked glass, raking light on cool paper.
+11. **heroTreatment, floor cards.** The renewals, insurer statements and
+    payroll lines are facts about Insurance Brokers. On a hero about
+    "every part of your company", they read as features of all eight
+    products. Tag the cards "In MubinFlow - Insurance Brokers" (3g, no
+    invented feature).
+12. **pagePicture opening.** "English and Arabic" asks the picture model
+    to draw Arabic. This breaks 4qg, and Arabic is never drawn by a
+    model. Render the English side only. Set the Arabic as live text.
 
-10. **pagePicture.prompt.** Layout row 6, "Proof: made by QuotesDone
-    Technologies, Dubai; DET licence", is not in the prompt. The rule is
-    that the prompt describes every layout row. Add it between rows 3 and 4.
-11. **layout, "Suite index: eight names, each script in its own column".**
-    The suite record gives only Latin names. An Arabic name column invents
-    names. Keep the names in Latin as recorded, and set status and action
-    labels in both scripts, as cd-two-scripts does.
-12. **headline and message, "Native in both scripts".** These read as one
-    feature, not as the international technology leader Amendment 2 asks
-    for. Keep the hinge and the bilingual idea, and raise the headline and
-    message to the company's scale.
-    - The Arabic twin, "أصيلة في اللغتين", is feminine with no noun.
-    - It also says "languages" where the English says "scripts".
-    - Mark it "for the Arabic editor" in heroTreatment and the prompt, not
-      final copy.
+## council-3, Three Sides, One Record
 
-## council-3, the rule (S2)
+13. **pagePicture row (7).** "An empty frame for broker-insurance.webp"
+    contradicts the "no window frames" rule in lookAndFeel. Ask for a flat
+    plane of light carrying the screen as supplied.
+14. **pagePicture rows (4) and (6).** The lead and the proof line are
+    named but not quoted. The other four concepts quote theirs. Quote:
+    - the message as the lead;
+    - "Customer app, company portal and brokerage system share one live
+      record in MubinFlow - Insurance Brokers." as the proof.
+15. **layout and pagePicture, hero actions.** The hero's own action, Book
+    a demo, is outlined. The only yellow in the first screen sits in the
+    header, so the eye goes there first (review bar, restraint). Make Book
+    a demo: MubinFlow - Insurance Brokers the yellow primary in the hero.
+    The header Start link can stay quiet.
 
-13. **layout.** No row holds the headline. The prompt places it at row 4,
-    under the suite rule, which is below the first screen. That fails "offer
-    clear in seconds" (S1 and field 6). Add a hero headline row to the
-    layout, and move it into the hero in the prompt.
-14. **pagePicture.prompt, row 5, "The team answers every request."** This is
-    a service promise the signed brief does not hold. The rule is "make no
-    promise of results". Remove it.
-15. **productAndWork.** It does not name the label "Example: demo with
-    fictional data". The prompt has it. Add it.
+## council-4, Work Arrives Ready
 
-## council-4, the lens (S4)
+16. **message, centralIdea and headline.** "The same standard carries
+    into every MubinFlow sector system" claims document reading for six
+    products that are not built yet. That is an invented feature
+    (product-sources rule; 3g). Fix in two parts:
+    - Keep the fact scoped to MubinFlow - Insurance Brokers.
+    - Make the family line about one record from entry to report,
+      without claiming this feature for the coming six.
 
-16. **layout, "Hero: one line".** The row does not name the headline, "Built,
-    not decorated.". Name it, as heroTreatment does.
-17. **productAndWork.** It does not name the label "Example: demo with
-    fictional data". The prompt has it. Add it.
-18. **The Marketing picture.** See point 5. Today Marketing is a single line
-    in the sector row.
+    The headline "Business systems where every request arrives ready"
+    needs the same scoping. Alternatively, make the lead carry the
+    Insurance Brokers attribution in its first clause.
+17. **lookAndFeel, motion and productAndWork.** These still carry the
+    lens concept: the "drafting room", "the screen is the lit object",
+    hairline callouts, and a lens reveal crossing the screen. Rewrite them
+    around the glass horizon. Drop the callouts, since the layout has
+    none.
+18. **layout, proof line.** "An expired ID is flagged as a note and never
+    blocks anyone." Name the product it is true of: MubinFlow - Insurance
+    Brokers.
 
-## council-5, the index (S3)
+## council-5, Control Is the Luxury
 
-19. **centralIdea, "Pointing at a line lights one panel beside it and
-    presets Contact".** This makes all eight lines actionable, which goes
-    against the corrected message and S2: coming products carry no action.
-    It also leaves open what the panel shows for a coming sector, which risks
-    showing the Insurance Brokers claims screen beside "Legal". Fix:
-    - Only the two open lines preset Contact.
-    - The panel shows client-claims for Insurance Brokers and the made
-      picture for Marketing.
-    - Coming lines light only their name.
-    - The same works on tap and on keyboard focus, not on hover alone.
-20. **headline, "Start with your sector".** This invites owners of the six
-    coming sectors to start. It also reuses "Start", the label of the
-    Marketing action. Keep the index idea, and change the verb so that no
-    coming sector is offered a start. For example: "Find your sector".
-21. **pagePicture.prompt, row 2, "large #F4F6F8 serif type".** type.families
-    is Plus Jakarta Sans, which is a sans. Change "serif" to "sans".
+19. **layout and pagePicture row (9).** client-claims is an Insurance
+    Brokers screen. It sits in its own chapter after the coming row, with
+    no product tag. On a Marketing-led page it reads as Marketing, which
+    breaks 4og (each picture shows what its copy names). Two changes:
+    - Tag it "Live · MubinFlow - Insurance Brokers".
+    - Place it beside the Insurance Brokers row and its Book a demo.
+20. **distinct.paletteFamily.** "earthy" does not describe an ink and
+    slate palette. Rename it to match the palette, for example "dark-ink".
 
-## Rejected directions (filed, so they must be right)
+## Rejected directions
 
-22. **cd-two-scripts.rejectedWhy, "council-1 already makes Arabic first".**
-    The bilingual concept is council-2, the hinge, S5. council-1 is the
-    hall. Change it to council-2.
-23. **council-6.type.families, "mono only for the licence label".** Its own
-    correction says "no mono". Remove the mono clause.
-
-## Passed
-
-- **Distinctness.** Four of the five sit on #10151C with the same colour
-  roles, but their ideas, layouts and first screens differ clearly. No
-  change asked.
-- **Contrast.** Every named text pair now meets 4.5:1, and borders and focus
-  meet 3:1.
-- **Footer lines.** The footer lines in every prompt match the signed brief.
-
-Next step: the maker corrects points 1 to 23 in the fields named. This
-review then judges only these points.
+21. **pagePicture in council-6 and cd-two-scripts.** Both ask the model
+    for Arabic columns or an Arabic headline (4qg). The concepts are
+    rejected, but correct the prompts if they are ever rendered.
 
 ---
 
@@ -150,5 +142,5 @@ Files sent (2):
 - skills/creative-director/SKILL.md
 - jobs/mubinflow-ae-site/docs/business-read.md
 Model: claude-opus-5-5
-Tokens: 55406 in, 14308 out, 0 thinking
-Cost: USD 0.6675
+Tokens: 222163 in, 11476 out, 0 thinking
+Cost: USD 0.2809

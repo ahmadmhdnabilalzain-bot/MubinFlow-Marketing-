@@ -63,5 +63,8 @@ async () => {
   const { conceptShared } = await import('./lib/make-concept.mjs');
   const text = conceptShared([], 0, {}, {}, [], '');
   assert.match(text, /Word check \(4rb\)/);
-  assert.match(text, /sit as small labels/);
+  const { copyAmbitionFaults } = await import(
+    './lib/ambition-gate.mjs');
+  assert.deepEqual(copyAmbitionFaults(text), [],
+    'the brief must not trip the door it passes through');
 });
