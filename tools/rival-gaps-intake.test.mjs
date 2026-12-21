@@ -54,7 +54,9 @@ test('rows are appended; the bytes before them stay', () => {
   assert.equal(after.slice(0, cut), before.slice(0, cut));
   const filed = { ...row('video-a.higgsfield.unit-test'),
     aspect: 'capability' };
-  assert.ok(after.endsWith(`${rowText(filed)}\n ]\n}`));
+  // the file's own ending stays: a trailing newline is kept when it has one
+  const tail = before.endsWith('\n') ? '\n' : '';
+  assert.ok(after.endsWith(`${rowText(filed)}\n ]\n}${tail}`));
   assert.equal(JSON.parse(after).rows.at(-1).aspect, 'capability');
   assert.deepEqual(pendingFiles(sb.pendingDir), []);
 });

@@ -43,6 +43,11 @@ export const RULES = [
     'briefing output check detectors'),
   S('tools/lib/concept-flow-kit.mjs', 'fixture builder'),
   S('tools/lib/readback-testkit.mjs', 'fixture builder'),
+  I('org/visual-evidence.json',
+    'rival page titles quoted as evidence; no client sees it'),
+  S('tools/live/web-b-reach/order.mjs', 'a made-up client in a live run'),
+  M('tools/live/web-b-reach/prove.mjs',
+    'an Arabic phrase the proof reads on a page; never shown'),
   I('org/knowledge-pool.json', 'index of the pool files; no client sees it'),
   S('packages/site-runtime/scripts/', 'demo pages for our own checks'),
   // FIX-FOLLOWUPS-7: invented demo sites no client page reads (the
