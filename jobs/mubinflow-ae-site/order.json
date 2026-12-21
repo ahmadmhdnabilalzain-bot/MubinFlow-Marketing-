@@ -623,11 +623,11 @@
     }
   ],
   "spend": {
-    "cap": "none",
+    "cap": 70,
     "until": "order-finished",
-    "by": "MubinFlow owner",
-    "said": "No cap. For anything till we finish.",
-    "date": "2026-12-19"
+    "by": "lead",
+    "said": "council remake under 4xs-4xu",
+    "date": "2026-12-21"
   },
   "ownerGo": false,
   "councilAmendments": 2,

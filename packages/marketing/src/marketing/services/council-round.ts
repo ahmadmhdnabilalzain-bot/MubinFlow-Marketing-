@@ -122,6 +122,11 @@ async function answered<T>(r: CouncilRun, member: MarketingCouncilMember,
     return a;
   };
   const a = await ask(text).catch((e: unknown) => {
+    // the door's refusal of a draft (a rule breach) is asked once more
+    // with the exact sentence, before it counts as a member failure
+    if (breached(e) && r.repair && !r.ctl.signal.aborted) {
+      return refusedOnce(r, member, phase, e, (p) => ask(withRepair(text, p)));
+    }
     if (!r.ctl.signal.aborted && !take(r)) throw held(r);
     throw e;
   });
@@ -134,6 +139,31 @@ async function answered<T>(r: CouncilRun, member: MarketingCouncilMember,
   }
   a.confirm?.();
   return value;
+}
+
+const breached = (e: unknown): e is Error => e instanceof Error
+  && /^rule breach by /.test(e.message);
+
+/** The one repair of a door refusal; a second refusal is the member's
+ * failure and a slip, as a plain failed ask is. */
+async function refusedOnce(r: CouncilRun, member: MarketingCouncilMember,
+  phase: MarketingCouncilPhase, first: Error,
+  again: (problem: string) => Promise<MarketingCouncilAnswer>):
+  Promise<MarketingCouncilAnswer> {
+  const free = !r.repaired.has(`${member.id}|${phase}`);
+  r.repaired.add(`${member.id}|${phase}`);
+  if (!free && !take(r)) throw held(r);
+  const note = { seat: member.id, phase,
+    problem: first.message.slice(0, 600) };
+  try {
+    const b = await again(first.message);
+    r.repairs.push({ ...note, fixed: true });
+    return b;
+  } catch (second) {
+    r.repairs.push({ ...note, fixed: false });
+    if (!r.ctl.signal.aborted && !take(r)) throw held(r);
+    throw second;
+  }
 }
 
 /** The one repair turn: the seat is asked again with the problem. */

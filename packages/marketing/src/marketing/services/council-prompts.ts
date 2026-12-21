@@ -72,7 +72,9 @@ export const FAMILY_RULE = [
   "Code refuses a sentence that frames a thing as minor, even to deny",
   "it: never put just, only, merely or simply before a or an (not even",
   'after "not"), and no size adjective (small, simple, basic) before a',
-  "noun such as tool, system or page. Say what it is, not what it is not."
+  "noun such as tool, system or page. Say what it is, not what it is not.",
+  "Restate a brief rule in your own words; never copy its sentences.",
+  "Coming-soon products are shown by name with the words Coming soon."
 ].join(" ");
 
 const data = (name: string, text: string) =>
