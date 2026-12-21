@@ -1,51 +1,18 @@
 === round 1, attempt 1 ===
-A photoreal studio shot, landscape 16:9. A slim dark monitor stands on a calm matte desk in charcoal stone. The ground is a quiet graphite room in #10151C. One cool key light comes from the upper left. A very soft, low glow of warm yellow #F7C948 sits under the monitor. The shot has fine film grain, real depth of field on the desk edge only, and no people.
+Landscape 16:9 desktop shot of one website's first screen. A slim graphite desktop monitor stands on a calm, matte, dark stone desk against a quiet deep-slate wall. Soft studio key light comes from the upper left, with gentle ambient occlusion under the monitor and a faint warm glow of #F7C948 pooled below the screen's lower edge. The screen shows a browser window with three small traffic-light dots and an address bar reading mubinflow.ae. Show only the header and the hero, with nothing below the first screen.
 
-On the screen is a browser window. The window chrome is #232B36, with three small traffic-light dots at the top left and an address bar reading mubinflow.ae in #AEB7C4 on #232B36. The page inside is the first screen of a desktop landing page, English only and left to right. Show the header and the hero only. There is nothing below the hero and no footer.
+Page ground is #10151C, a deep blue-graphite with fine film grain. Palette: #10151C ground, #232B36 raised surfaces, #434C59 hairlines at 0.5 px, #5B6471 decorative detail only, #AEB7C4 secondary text, #F4F6F8 primary text, and #F7C948 for the main action only, under a tenth of the view. Text colours: #F4F6F8 on #10151C for the headline, menu and card titles. #AEB7C4 on #10151C for the lead, label pill and proof line. #10151C on #F7C948 inside the main button. #F4F6F8 on #10151C for the outlined button, with a #F4F6F8 hairline border.
 
-Page ground is #10151C throughout, never pure black or white.
+Type: a crisp neo-grotesque sans in a tall display cut (Inter Display), weight 600, tracked tight at about -3 per cent. Body and labels use the matching text cut (Inter), with open apertures and even stroke, in sentence case. Only one family is used.
 
-Header, top row:
-- At the left is the MubinFlow wordmark, taken from the first reference image. Place it exactly as supplied, in its paper colour #F4F6F8 on #10151C, and never redraw it.
-- Centre right are five menu items in #AEB7C4 on #10151C: Products, Insurance Brokers, Marketing, About, Contact.
-- Then comes a small language switch reading "EN / AR" in Latin letters only.
-- At the far right is one filled button, "Start MubinFlow - Marketing", in #10151C text on #F7C948.
+Layout, top to bottom, left to right:
+1. Header. At the left is the MubinFlow wordmark, taken from the first reference image in its light paper form, placed exactly as supplied and never redrawn. Next come five short menu items: Products, About, Contact, Privacy, Terms. At the right is a small language switch reading "EN | AR" in Latin letters, then one filled #F7C948 button: "Start MubinFlow - Marketing".
+2. Hero, left half. First, a small hairline-outlined label pill: "All-in-one business systems, made in Dubai". Below it, the large two-line headline, word for word: "One platform. A system for every sector." Then one lead sentence: "MubinFlow builds an all-in-one system for each sector, running sales, service, finance and people for UAE companies of every size." Then a filled #F7C948 button, "Start MubinFlow - Marketing", beside an outlined button, "Book a demo: MubinFlow - Insurance Brokers". Under them sits one short proof line: "Eight MubinFlow products under one name, two live today."
+3. Hero, right half. The centrepiece is one large photoreal 3D core in machined graphite with fine milled texture and true metal roughness, turning slowly. Eight engraved rings orbit it with no lettering on them. One seam of cool silver light runs along two of the rings, while the other six sit still and unlit. The core bleeds slightly off the right edge of the screen. It has real reflections and a soft contact shadow, with no pedestal and no haze.
 
-Hero, left half, top to bottom:
-- A small label pill with a 0.5 px hairline border in #434C59 reads "All-in-one business systems, made in Dubai", in #AEB7C4 on #10151C.
-- The headline sits on two lines, word for word: "One platform. A system for every sector." It is #F4F6F8 on #10151C. The letterforms are a tight, upright neo-grotesque display sans (Inter Display), semi-bold, with large sizes and tracking pulled in about 3 per cent.
-- One lead sentence in a calm text grotesque (Inter), regular, in #AEB7C4 on #10151C: "MubinFlow builds an all-in-one system for each sector, for UAE companies of every size."
-- Two buttons follow. The first is filled, "Start MubinFlow - Marketing", in #10151C on #F7C948. The second is outlined, "Book a demo: MubinFlow - Insurance Brokers", with #F4F6F8 text and a 1 px #F4F6F8 outline on #10151C.
-- One short proof line in #AEB7C4 on #10151C: "Eight MubinFlow products under one name, two live today."
+Beside the core, on the open ground and never over the render, are three slim floating panels of smoked #232B36 glass. Each has a 0.5 px top-edge light catch and is joined to its ring by a thin #434C59 hairline:
+- The largest panel holds the second reference image, the app screen broker-home, placed exactly as supplied at its own ratio, never redrawn, sharpened or extended. Its tags read "Live · MubinFlow - Insurance Brokers" and "Example: demo with fictional data", each with a small 4 px glowing dot.
+- The second panel reads "Live · MubinFlow - Marketing", also with a small dot.
+- The third panel reads "Six more MubinFlow systems · Coming soon", with no dot and no button.
 
-Right half:
-- One large rendered 3D centrepiece: a machined graphite core with brushed metal, real roughness and soft ambient occlusion on the desk-dark ground.
-- Eight thin engraved rings orbit the core. One seam of cool silver light runs along two of them. The other six are still and unlit.
-- There is no glass, stone or baked text on the core, and the yellow does not touch it.
-
-Cards beside the core:
-- Three thin smoked-glass cards, tinted #232B36, sit on the dark ground beside the core, never over it.
-- Each card has a 0.5 px top-edge specular catch.
-- Each card is joined to its ring by a 0.5 px hairline in #434C59.
-- The cards carry these labels in #F4F6F8 on #232B36, each with a tiny 4 px status dot in #AEB7C4:
-  - Card 1: "Live · MubinFlow - Insurance Brokers".
-  - Card 2: "Live · MubinFlow - Marketing".
-  - Card 3: "Coming soon · six more MubinFlow sectors".
-
-Screen panel:
-- A fourth, larger screen panel beside the core holds the second reference image, broker-home.
-- Place it exactly as supplied, unaltered and never redrawn, with nothing invented on it.
-- It is not stretched or upscaled.
-- A small tag under it reads "Example: demo with fictional data", in #AEB7C4 on #10151C.
-
-Mood: precise, engineered, ultra-luxury and minimal. It should feel calm and confident, and leave generous empty space. Colour roles:
-- #5B6471 appears only in faint metal reflections.
-- #434C59 is used only for the hairlines.
-- Yellow #F7C948 sits on the buttons and the faint desk glow, under a tenth of the view.
-
-Do not include:
-- People or faces.
-- Lens flare, haze, a teal-and-orange grade, or neon.
-- Gradient text, icons in tinted squares, or sparkles.
-- Any text beyond what is listed above.
-- Any figure, claim or status not named above.
+Mood: precise, engineered, calm, ultra-premium and quiet. There is generous empty space on the left, one focal point, no clutter and no people. All screen text is English, with clean, correctly spelled letters. No other words, figures or logos appear anywhere.

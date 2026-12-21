@@ -8,48 +8,48 @@
     "image": 0,
     "judge": 0
   },
-  "costUsd": 3.2866,
-  "estimateUsd": 1.8873,
-  "hardStopUsd": 5.6619,
+  "costUsd": 2.9795,
+  "estimateUsd": 1.8884,
+  "hardStopUsd": 5.6651,
   "held": [
     {
       "concept": "council-1",
       "rounds": 1,
-      "costUsd": 0.5912,
+      "costUsd": 0.5875,
       "reasons": [
-        "the call failed: image call failed: a neon look is banned (4sd); a pure black void is banned (4sd); the plan lists no answer for the guideline files: docs/standards/ui-bans.md, docs/standards/ui-bans-2.md, docs/standards/ui-bans-3.md"
+        "the call failed: image call failed: fal: the submit went out and no answer came; whether it was accepted is not known"
       ]
     },
     {
       "concept": "council-2",
       "rounds": 1,
-      "costUsd": 0.7359,
+      "costUsd": 0.5953,
       "reasons": [
-        "the call failed: image call failed: a neon look is banned (4sd); the plan lists no answer for the guideline files: docs/standards/ui-bans.md, docs/standards/ui-bans-2.md, docs/standards/ui-bans-3.md"
+        "the call failed: image call failed: fal: the submit went out and no answer came; whether it was accepted is not known"
       ]
     },
     {
       "concept": "council-3",
       "rounds": 1,
-      "costUsd": 0.603,
+      "costUsd": 0.6138,
       "reasons": [
-        "the call failed: image call failed: a neon look is banned (4sd); a pure black void is banned (4sd); the plan lists no answer for the guideline files: docs/standards/ui-bans.md, docs/standards/ui-bans-2.md, docs/standards/ui-bans-3.md"
+        "the call failed: image call failed: fal: the submit went out and no answer came; whether it was accepted is not known"
       ]
     },
     {
       "concept": "council-4",
       "rounds": 1,
-      "costUsd": 0.6017,
+      "costUsd": 0.5968,
       "reasons": [
-        "the call failed: image call failed: a neon look is banned (4sd); a pure black void is banned (4sd); the plan lists no answer for the guideline files: docs/standards/ui-bans.md, docs/standards/ui-bans-2.md, docs/standards/ui-bans-3.md"
+        "the call failed: image call failed: fal: the submit went out and no answer came; whether it was accepted is not known"
       ]
     },
     {
       "concept": "council-5",
       "rounds": 1,
-      "costUsd": 0.7547,
+      "costUsd": 0.586,
       "reasons": [
-        "the call failed: image call failed: a pure black void is banned (4sd); the plan lists no answer for the guideline files: docs/standards/ui-bans.md, docs/standards/ui-bans-2.md, docs/standards/ui-bans-3.md"
+        "the call failed: image call failed: fal: the submit went out and no answer came; whether it was accepted is not known"
       ]
     }
   ]

@@ -1,3 +1,40 @@
 === round 1, attempt 1 ===
-Landscape 16:9 desktop shot: a browser window on a calm dark desk, studio light from above, fine natural grain, shallow depth of field. A faint warm glow in #F7C948 spills softly from behind the window onto the desk. The window has three small traffic-light dots and an address bar that reads mubinflow.ae, with chrome in #232B36 and #5B6471. Inside the window, show only the first screen of the page, the header and the hero, with no later section and no footer. The page is English, left to right. Page ground is #10151C, deep and evenly lit, never pure black and never pure white. **Header**, a single row, from left to right: - At the far left, the brand wordmark from the first reference image, placed exactly as supplied and never redrawn. - Six short menu items in #AEB7C4 on #10151C: Home, Products, Marketing, Insurance Brokers, About, Contact. - At the right, a small language switch reading "EN / AR" in Latin letters. - One filled button in #F7C948 with #10151C text: "Start MubinFlow - Marketing". **Hero, left half**, in this order: 1. A small label pill with a hairline edge in #434C59 and a 4 px dot in #F7C948: "Live · MubinFlow - Marketing". Text is #F4F6F8 on #10151C. 2. Beneath the pill, one quiet line in #AEB7C4 on #10151C: "From MubinFlow, maker of eight all-in-one systems". 3. A large headline on two lines, #F4F6F8 on #10151C, word for word: "Marketing you approve, piece by piece." 4. One lead sentence in #AEB7C4 on #10151C: "MubinFlow - Marketing brings the marketing and operations of your UAE company into one place: you approve every piece of work and see what was done and what it cost." 5. A filled main button, #10151C text on #F7C948: "Start MubinFlow - Marketing". Beside it, an outlined second button with a #AEB7C4 hairline and #F4F6F8 text on #10151C: "Explore the products". 6. One short proof line under them, #AEB7C4 on #10151C: "Part of MubinFlow: eight all-in-one systems, made in Dubai". **Hero, right half: the centrepiece.** A photoreal still life. Matt paper pieces settle one on another into a neat waiting stack on a dark oiled-walnut worktable, in a soft pool of lamp light. The paper has real tooth and soft cast shadows. Faces are turned away, so no text shows on any piece. One piece lies face-down, squared to the stack. There are no people, no light trails, no glowing lines and no sparkles. The picture is one grade with one light direction: warm, natural and restrained. **Floating glass cards.** Three cards sit on the plain ground beside the stack, never over the photograph. Each is tinted #232B36, has a 0.5 px top-edge light catch, and is joined to the stack by a thin #434C59 hairline. There are no drop shadows. - Card one, #F4F6F8 on #232B36: "Waiting for your approval". - Card two, #F4F6F8 on #232B36: "What was done and what it cost: in your record". - Card three, the largest, holds the second reference image (the client-claims app screen), placed as supplied and never redrawn, altered or invented. Above it is the tag "Live · MubinFlow - Insurance Brokers" with a 4 px #F7C948 dot. Below it is the small tag "Example: demo with fictional data". Both tags are #F4F6F8 on #232B36. **Type.** Headlines use a large, tightly tracked neo-grotesque display sans in medium weight. It has open apertures, a tall x-height and crisp, even strokes, in the manner of Inter Display, with tracking at minus three per cent. - #10151C: ground - #232B36: glass and chrome - #F4F6F8: primary text - #AEB7C4: secondary text - #5B6471: window chrome - #434C59: hairlines - #F7C948: accent
-(cut by code from 4083 to 3542 characters)
+Landscape 16:9 desktop shot: a browser window with three small traffic-light dots and an address bar reading mubinflow.ae. The window floats on a quiet studio ground of #232B36 under soft overhead studio light. It has gentle depth and a faint warm glow of #F7C948 pooling under the window. Show only the page's first screen: the header and the hero. No later section, no footer, no people.
+
+Page ground: deep blue-graphite #10151C, never pure white anywhere. Palette in use: #10151C, #232B36, #F4F6F8, #AEB7C4, #5B6471, #434C59, #F7C948.
+
+Text colours and their grounds:
+- Headline and card text: #F4F6F8 on #10151C, and #F4F6F8 on #232B36 inside the cards.
+- Lead, menu and proof line: #AEB7C4 on #10151C.
+- Thin joining lines and hairline edges: #434C59 and #5B6471, decorative only, never used for text.
+- Accent: #F7C948 appears on the main button only, with #10151C text on it.
+
+Type: a crisp neo-grotesque sans with large, open counters and tight display tracking for the headline. A matching smaller text cut with calm, even spacing serves the rest, all in sentence case.
+
+Header, in one row:
+- Left: place the MubinFlow wordmark from the first reference image exactly as supplied, light version on the dark ground, never redrawn.
+- Middle: the menu items "Products", "MubinFlow - Marketing", "About", "Contact" and a language switch reading "EN / AR".
+- Right: a filled #F7C948 button reading "Start MubinFlow - Marketing".
+
+Hero, left half, in this order:
+1. A small pill with a 4 px glowing #F7C948 dot and the words "Live · MubinFlow - Marketing".
+2. A quiet line beneath it: "From MubinFlow, maker of eight all-in-one systems".
+3. The large headline on two lines, word for word: "Marketing you approve, piece by piece."
+4. One lead sentence: "MubinFlow - Marketing brings the marketing and operations of your UAE company into one place: you approve every piece of work and see what was done and what it cost."
+5. A filled #F7C948 button "Start MubinFlow - Marketing" and, beside it, an outlined button with a hairline #F4F6F8 edge reading "Explore the products".
+6. Under them, one short proof line: "Part of MubinFlow: eight all-in-one systems, made in Dubai".
+
+Hero, right half, the centrepiece: a photoreal still life on a dark oiled-walnut worktable in a pool of warm lamp light. Matt paper pieces, their faces turned away so no writing shows, are settling one by one into a neat waiting stack. Real paper fibre, soft natural shadows and shallow depth of field complete it, with fine film grain.
+
+Three floating glass cards sit around the stack. Each card is #232B36 tinted glass with a 0.5 px top-edge light catch and soft blur, and each is joined to the stack by a thin #434C59 line:
+- Card one reads "Waiting for your approval".
+- Card two reads "What was done and what it cost: in your record".
+- Card three carries the second reference image, the client-claims app screen, placed exactly as supplied. It is unaltered, never redrawn, never invented and never upscaled. Its tags read "Live · MubinFlow - Insurance Brokers" and "Example: demo with fictional data".
+
+Mood: calm, ultra-luxury, minimal and engineered. There is generous empty space and one focal point. The finish is photographic, with no haze, no flare and no gradient text.
+
+Text in the image is English only and left to right.
+
+Reference images, in order:
+1. The MubinFlow wordmark, for the header.
+2. The client-claims screen, for the third glass card.

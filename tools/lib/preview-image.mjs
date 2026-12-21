@@ -174,7 +174,8 @@ export async function makeImage(i, d = {}) {
   const u = await import('./usage.mjs');
   const now = u.usageContext();
   const got = await u.withUsage({ ...now, service: now.service,
-    planId: i.planId }, () => (d.run ?? m.runFalOp)(ctx, op));
+    planId: i.planId, checklist: ctx.checklist },
+  () => (d.run ?? m.runFalOp)(ctx, op));
   if (got.ok === false && seen.refusal) throw new Error(`image call `
     + `failed: ${seen.refusal.message}; nothing was sent`);
   if (got.ok === false) throw new Error(`image call failed: ${
