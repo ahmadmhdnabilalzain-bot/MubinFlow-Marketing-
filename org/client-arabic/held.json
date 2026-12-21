@@ -329,6 +329,191 @@
     "There is a short delay with {what}. We are on it and ",
     "expect to be back on track in {time}."
    ]
+  },
+  "timeline": {
+   "title": [
+    "Your order so far"
+   ],
+   "empty": [
+    "Each step of your order will appear here, with its date."
+   ],
+   "open": [
+    "Open"
+   ],
+   "order-placed": [
+    "Order placed"
+   ],
+   "paid": [
+    "Payment received"
+   ],
+   "brief-signed": [
+    "You approved your brief"
+   ],
+   "brief-amended": [
+    "Your brief was updated"
+   ],
+   "concepts-shown": [
+    "Your concepts are ready"
+   ],
+   "concepts-asked": [
+    "You asked for five new concepts"
+   ],
+   "concept-picked": [
+    "You picked your concept"
+   ],
+   "pictures-made": [
+    "Your pictures were made"
+   ],
+   "build-started": [
+    "We started building your website"
+   ],
+   "build-finished": [
+    "Your website was built"
+   ],
+   "ready-for-review": [
+    "Your website is ready for your review"
+   ],
+   "change-asked": [
+    "You asked for a change"
+   ],
+   "approved": [
+    "You approved your website"
+   ],
+   "delivered": [
+    "Your website files were delivered"
+   ],
+   "site-live": [
+    "Your website went live"
+   ],
+   "concepts-written": [
+    "Your concept ideas were written"
+   ],
+   "concept-chosen": [
+    "You chose {name}"
+   ],
+   "group-changes": [
+    "{n} changes, last on {date}"
+   ],
+   "group-times": [
+    "{n} times, last on {date}"
+   ],
+   "next": [
+    "Now and next"
+   ],
+   "now": [
+    "Now"
+   ],
+   "done": [
+    "Done"
+   ],
+   "show-all": [
+    "Show all"
+   ],
+   "social-shown": [
+    "Your posts were ready for you to check"
+   ],
+   "social-changed": [
+    "You asked for a change to a post"
+   ],
+   "social-approved": [
+    "You approved a post"
+   ],
+   "social-delivered": [
+    "Your content package was delivered"
+   ],
+   "logo-shown": [
+    "Your logo ideas were ready"
+   ],
+   "logo-more": [
+    "You asked for more logo ideas"
+   ],
+   "logo-picked": [
+    "You picked your logo idea"
+   ],
+   "logo-changed": [
+    "You asked for a change to your logo"
+   ],
+   "logo-updated": [
+    "Your logo was updated"
+   ],
+   "logo-accepted": [
+    "You accepted your logo"
+   ],
+   "ads-shown": [
+    "Your adverts were ready for you to check"
+   ],
+   "ads-money": [
+    "You approved the advert budget"
+   ],
+   "ads-live": [
+    "Your adverts started running"
+   ],
+   "flow-social-brief": [
+    "Confirm your brief"
+   ],
+   "flow-social-payment": [
+    "Pay for your order, so work can start"
+   ],
+   "flow-social-make": [
+    "We make your posts"
+   ],
+   "flow-social-approve": [
+    "Check and approve your posts"
+   ],
+   "flow-social-deliver": [
+    "Your content package"
+   ],
+   "flow-logo-brief": [
+    "Confirm your brief"
+   ],
+   "flow-logo-payment": [
+    "Pay for your order, so work can start"
+   ],
+   "flow-logo-ideas": [
+    "We make your logo ideas"
+   ],
+   "flow-logo-pick": [
+    "Pick your logo idea"
+   ],
+   "flow-logo-kit": [
+    "We make your logo files"
+   ],
+   "flow-logo-accept": [
+    "Check and accept your logo"
+   ],
+   "flow-logo-deliver": [
+    "Your logo files"
+   ],
+   "flow-ads-payment": [
+    "Pay for your order, so work can start"
+   ],
+   "flow-ads-link": [
+    "Link your advert accounts"
+   ],
+   "flow-ads-plan": [
+    "We plan your budget"
+   ],
+   "flow-ads-creatives": [
+    "Check your adverts"
+   ],
+   "flow-ads-build": [
+    "We set up your campaigns"
+   ],
+   "flow-ads-money": [
+    "Approve the advert budget"
+   ],
+   "flow-ads-launch": [
+    "Your adverts start"
+   ],
+   "flow-with-us": [
+    "We are working on your change"
+   ],
+   "half-logo": [
+    "Your logo"
+   ],
+   "half-website": [
+    "Your website"
+   ]
   }
  }
 }

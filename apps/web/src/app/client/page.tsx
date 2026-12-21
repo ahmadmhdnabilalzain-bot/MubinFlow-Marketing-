@@ -9,6 +9,8 @@ import { marketingFigureOfMeasure } from "@payroll/engine/marketing";
 import { home as homeOf, orders as ordersRoute, type Home,
   type Orders } from "@payroll/marketing-client-api";
 import { HomeHero } from "../../components/client/home-hero";
+import { OrderTimeline } from "../../components/client/order-timeline";
+import { timelineOfClient } from "../../server/data/mine-timeline";
 import { day } from "../../lib/format";
 import { readApi } from "../../server/api-call";
 import { requireClientPerson } from "../../server/seat";
@@ -37,6 +39,7 @@ export default async function ClientHome() {
   const first = r.value.firstName;
   const needs = waiting + open > 0;
   const adsShown = await adsShownFor(seat, seat.client);
+  const timeline = await timelineOfClient(seat, seat.client);
   const os = await readApi<Orders>(ordersRoute, seat);
   const latest = os.ok ? os.value.orders[os.value.orders.length - 1] : null;
   const ao = await getTranslations("app.orders");
@@ -109,5 +112,9 @@ export default async function ClientHome() {
       <Tile href="/client/orders" Icon={Receipt}
         title={t(pay ? "orders" : "ordersFree")} />
     </div>
+    {timeline.ok ? [timeline.value, ...timeline.value.also ? [
+      timeline.value.also] : []].map(({ also: _, ...one }) =>
+      <OrderTimeline key={one.half ?? "one"} {...one} locale={locale} />)
+      : <Refusal code={timeline.code} message={timeline.message} />}
   </div>;
 }
