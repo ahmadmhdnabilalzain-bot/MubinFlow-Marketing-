@@ -13,6 +13,8 @@ encodes. Frames stream through one at a time.
 | `slit-scan` | `slit-scan` | each column looks further back in time |
 | `trace` | `trace-motion-default-look` | what moved glows and fades |
 | `vhs` | `vhs-tracking` | the last frame ghosts sideways |
+| `motion-blur` | none | the last six frames blend, newest heaviest |
+| `crt` | `crt-filter` | none (the screen look is the whole move) |
 
 ```ts
 import { runVideoFx } from '@payroll/marketing-video-fx';
