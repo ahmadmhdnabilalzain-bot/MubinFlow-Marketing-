@@ -6,35 +6,36 @@ measured.
 
 ## What was upgraded (from git)
 
-196 commits touched the pool's map, scope, cards or door in the last day:
-- Survey ten repositories; three ingests; scroll-kit address-bar fix
-- Handover for the owner's account switch; chat record of 20-21 December
-- Record 4xx: no spend cap stops a run; repair and resume, no blind reruns
-- Record 4xw: own-site cap USD 70, council repair pass
-- Merge FIX-SUITE-3 slice 8; click depth back to the owner's 2; HANDOVER
-  trimmed to current state
-- Record 4xv: Supabase URL set by the owner
-- Record 4xu: written concepts first on the owner's site
-- Record 4xt: concepts read as the client's real sector
-- Record 4xs: every concept carries the whole brief, all clients
-- LEDGER 4xr: a home-page concept carries the whole offer
-- Fix ui-bans breaches in the build steps: font-synthesis, 404 share tags,
-  peel default grey, scene layers only when asked
-- Round 2: wrapLines keeps CSS strings whole; ledger-map; packs; fonts preload
-  400 only; type errors
+62 commits touched the pool's map, scope, cards or door in the last day:
+- Move Sonnet and Opus seats to 5.6 (4yr)
+- LEDGER 4yo: owner picks card 1, The Working Proof ("1 approved")
+- HANDOVER to current state (archive the day's log); close survey gap via
+  ingest; register regenerated; LEDGER 4yn: client timeline (owner)
+- LEDGER 4ym: one-step owner lift of 4ua for the brief v9 review
+- LEDGER 4yl: owner signs brief v9 ("appoved")
+- LEDGER 4yk: rivals for outlook only; horizonx is our website service's rival
+  (owner)
+- LEDGER 4yj: rivals are the biggest companies worldwide in the same service;
+  weak sites dropped (owner)
+- LEDGER 4yi: internal size ceilings monitor, not stop (owner)
+- LEDGER 4yh: previews by Nano Banana, facts checked by a reader (owner)
+- LEDGER 4yg: card concept path approved; brief W-CARDS-1 (stage 1)
+- LEDGER 4yf: no fictional-client benchmark; our site first (owner)
+- LEDGER 4ye: concept path proved by an automated blind benchmark against a
+  plain chat (owner)
 
-Ingest journal: 179 ingests on 2026-12-20, 2026-12-21.
+Ingest journal: 180 ingests on 2026-12-20, 2026-12-21.
 
 ## What it includes
 
-4523 sources, 25016 KB.
+4524 sources, 25028 KB.
 
 | segment | sources | size |
 | --- | --- | --- |
 | rules | 30 | 237 KB |
 | craft | 1606 | 10310 KB |
 | taste | 76 | 224 KB |
-| studies | 2524 | 12618 KB |
+| studies | 2525 | 12631 KB |
 | review-bar | 237 | 1276 KB |
 | order-steps | 50 | 349 KB |
 
@@ -48,7 +49,7 @@ Ingest journal: 179 ingests on 2026-12-20, 2026-12-21.
 ## Common knowledge copied into it
 
 1779 sources (10584 KB) are common to every service and copied into this one;
-2427 (12782 KB) are shared with some services; 317 (1661 KB) are this
+2428 (12794 KB) are shared with some services; 317 (1661 KB) are this
 service's own.
 - docs/standards/judge-standards.md (160 KB)
 - skills/measurement/sources.md (124 KB)
@@ -71,7 +72,7 @@ cached prefix; a seat with a shell may open a segment or read a source.
 | make | 410 KB | 104946 |
 | review | 248 KB | 63423 |
 | plan | 213 KB | 54418 |
-| study | 535 KB | 136833 |
+| study | 535 KB | 136860 |
 | all | 206 KB | 52804 |
 
 - make opens: rules, craft, taste
