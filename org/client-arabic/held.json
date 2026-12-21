@@ -30,6 +30,15 @@
     "or held for any name. With an old mark, a page maps old to\n",
     "new."
    ]
+  },
+  "intake-website": {
+   "q.exports": [
+    "Would you like a video file of a moving scene to keep in your ",
+    "hand-off folder? Name the format (MP4 or WebM), the width (1280 ",
+    "or 1920) and the frames a second (24, 30, 60 or 120). Big, fast ",
+    "files make the build much longer and heavier (1920 at 120 is the ",
+    "most we make). Say none if you do not need one."
+   ]
   }
  }
 }

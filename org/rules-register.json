@@ -27285,6 +27285,75 @@
    "kinds": "all"
   },
   {
+   "id": "L-4wp",
+   "source": {
+    "ledger": "4wp",
+    "file": "LEDGER.md"
+   },
+   "words": [
+    "\"We wont go back in time for previous judgement. At that ",
+    "time the agent generating content was already weak with ",
+    "many bugs\""
+   ],
+   "applies": [
+    "flow"
+   ],
+   "check": "review",
+   "reasonKey": "open",
+   "reason": [
+    "no code check fails on a breach yet (ledger map: partial). ",
+    "Judged runs read no verdict made before the 4vx lift; a ",
+    "test plants an old verdict and shows it is ignored."
+   ],
+   "kinds": "all"
+  },
+  {
+   "id": "L-4wq",
+   "source": {
+    "ledger": "4wq",
+    "file": "LEDGER.md"
+   },
+   "words": [
+    "\"And for me our website is enough to judge the whole ",
+    "website service\""
+   ],
+   "applies": [
+    "flow"
+   ],
+   "check": "review",
+   "reasonKey": "open",
+   "reason": [
+    "no code check fails on a breach yet (ledger map: partial). ",
+    "The website judged run is the own-site order (4lc); the ",
+    "judged-run list names no other website order."
+   ],
+   "kinds": "all"
+  },
+  {
+   "id": "L-4wr",
+   "source": {
+    "ledger": "4wr",
+    "file": "LEDGER.md"
+   },
+   "words": [
+    "\"for social media content test, we will generate the 5000 ",
+    "dhs package as a test and schedule it on my page. I have ",
+    "postiz account which we can use. But we dont generate them ",
+    "in bulk, i wanna see them one by one\""
+   ],
+   "applies": [
+    "flow"
+   ],
+   "check": "review",
+   "reasonKey": "open",
+   "reason": [
+    "no code check fails on a breach yet (ledger map: partial). ",
+    "A one-at-a-time mode for the owner's test order: a piece ",
+    "waits for approval or comments before the next."
+   ],
+   "kinds": "all"
+  },
+  {
    "id": "am-1",
    "source": {
     "ledger": "4pt",

@@ -15465,7 +15465,7 @@
   },
   {
    "id": "org/client-arabic/groups/intake-website.json",
-   "rules": 3,
+   "rules": 2,
    "kinds": "website",
    "words": [
     "\"Which tools must the site connect to: WhatsApp, booking, ",
@@ -15538,7 +15538,7 @@
   },
   {
    "id": "org/client-arabic/held.json",
-   "rules": 2,
+   "rules": 3,
    "kinds": "all",
    "words": [
     "\"store: group, then key. English only, never Arabic ",

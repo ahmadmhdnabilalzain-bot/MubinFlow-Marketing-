@@ -1717,3 +1717,16 @@ LEDGER.md (`node tools/pool.mjs read LEDGER.md`).
   60 GB); size for one to two new clients a day; capacity is raised (more
   servers, higher vendor limits) only after the first two or three clients, on
   the owner's approval. The capacity check refuses rather than overruns.
+- 4wp: no verdict, score or ranking made before the judging hold lifts (4vx)
+  counts for anything: not as a pass, a fail, a baseline or a figure to beat.
+  Judging after the lift starts from fresh work made on the final code; older
+  verdict files are not read by any judged run.
+- 4wq: the website service's judged run after the lift (4vx) is our own site,
+  ordered and made through the coded flow (4lc) on the final code; no other
+  website test order is made for judging. The own-site work stays held until the
+  builds are merged and green.
+- 4wr: the social judged run after the lift (4vx) is one package 1 order (16
+  pieces, 4wn) for the owner's own page, made through the coded flow (4lc). In
+  this test order, pieces are made one at a time: each piece is shown on the
+  profile preview, and the next is not made until the owner approves or
+  comments, with the comments feeding the next piece.

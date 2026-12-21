@@ -5,7 +5,12 @@ token is counted as four characters unless a line says it was measured.
 
 ## What was upgraded (from git)
 
-105 commits touched the pool's map, scope, cards or door in the last day:
+109 commits touched the pool's map, scope, cards or door in the last day:
+- Regenerate and re-ingest after merging the base
+- LEDGER 4wr: social judged run is a package 1 order on the owner's page, one
+  piece at a time
+- LEDGER 4wq: our own site is the website judged run
+- LEDGER 4wp: no verdict before the judging lift counts; judging starts fresh
 - LEDGER 4wo: launch on today's set-up, scale after first clients
 - LEDGER 4wn: package 2 is 30 pieces with a chosen video split
 - LEDGER 4wm: whole month made in 24 h, first day 72 h after payment; brief
@@ -15,12 +20,6 @@ token is counted as four characters unless a line says it was measured.
 - LEDGER 4wl: results feed the lessons loop; brief W-RESULT-LESSONS
 - LEDGER 4wk: repeat clients beat the previous period
 - Resolve film-long and film-b merge in the genfilm files; 4wj scope lead
-- Regenerate after twelve merges; scope 4wi and 4wj; re-ingest merged
-  video-editing SKILL; brief W-RETRIEVAL
-- Merge origin/claude/magical-wright-yhgtbn into the f-finish and f-record
-  branch; pool files regenerated, my two paragraphs re-ingested
-- Seat each adopted Blender skill by folder in the pool map
-- parity f-long: re-ingest the playbook after merging the base
 
 Ingest journal: 12 ingests on 2026-12-20, 2026-12-21.
 

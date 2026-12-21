@@ -38,6 +38,10 @@ const PLACING = [
   'A prop named `+shader` or `+micro` stands for a set every block of '
   + 'that name carries whole: ' + Object.entries(PROP_SETS).map(([n, s]) =>
     `${n} is ${s.join(', ')}`).join('; ') + '.',
+  'A prop written `<one of N slugs in skills/web-blocks/enums.md#id>` '
+  + 'takes only a slug from that section: open the section before you '
+  + 'place the block (the reviewer reads the same). A value outside it '
+  + 'is refused, so none is guessed.',
   'Budgets are gzip bytes of the one runtime the page loads; place '
   + 'few blocks, each for a reason the concept gives. Under reduced '
   + 'motion the runtime holds each block still.'];

@@ -5,7 +5,12 @@ token is counted as four characters unless a line says it was measured.
 
 ## What was upgraded (from git)
 
-105 commits touched the pool's map, scope, cards or door in the last day:
+109 commits touched the pool's map, scope, cards or door in the last day:
+- Regenerate and re-ingest after merging the base
+- LEDGER 4wr: social judged run is a package 1 order on the owner's page, one
+  piece at a time
+- LEDGER 4wq: our own site is the website judged run
+- LEDGER 4wp: no verdict before the judging lift counts; judging starts fresh
 - LEDGER 4wo: launch on today's set-up, scale after first clients
 - LEDGER 4wn: package 2 is 30 pieces with a chosen video split
 - LEDGER 4wm: whole month made in 24 h, first day 72 h after payment; brief
@@ -15,23 +20,17 @@ token is counted as four characters unless a line says it was measured.
 - LEDGER 4wl: results feed the lessons loop; brief W-RESULT-LESSONS
 - LEDGER 4wk: repeat clients beat the previous period
 - Resolve film-long and film-b merge in the genfilm files; 4wj scope lead
-- Regenerate after twelve merges; scope 4wi and 4wj; re-ingest merged
-  video-editing SKILL; brief W-RETRIEVAL
-- Merge origin/claude/magical-wright-yhgtbn into the f-finish and f-record
-  branch; pool files regenerated, my two paragraphs re-ingested
-- Seat each adopted Blender skill by folder in the pool map
-- parity f-long: re-ingest the playbook after merging the base
 
-Ingest journal: 263 ingests on 2026-12-20, 2026-12-21.
+Ingest journal: 265 ingests on 2026-12-20, 2026-12-21.
 
 ## What it includes
 
-4884 sources, 27329 KB.
+4885 sources, 27332 KB.
 
 | segment | sources | size |
 | --- | --- | --- |
-| rules | 30 | 268 KB |
-| craft | 1705 | 10821 KB |
+| rules | 30 | 263 KB |
+| craft | 1706 | 10829 KB |
 | taste | 93 | 292 KB |
 | studies | 2758 | 14310 KB |
 | review-bar | 238 | 1243 KB |
@@ -47,7 +46,7 @@ Ingest journal: 263 ingests on 2026-12-20, 2026-12-21.
 ## Common knowledge copied into it
 
 1776 sources (10531 KB) are common to every service and copied into this one;
-2356 (12258 KB) are shared with some services; 752 (4540 KB) are this
+2356 (12258 KB) are shared with some services; 753 (4543 KB) are this
 service's own.
 - docs/standards/judge-standards.md (146 KB)
 - skills/measurement/sources.md (124 KB)
@@ -67,11 +66,11 @@ cached prefix; a seat with a shell may open a segment or read a source.
 
 | step | size | tokens (about) |
 | --- | --- | --- |
-| make | 456 KB | 116723 |
-| review | 279 KB | 71488 |
-| plan | 244 KB | 62535 |
-| study | 597 KB | 152820 |
-| all | 237 KB | 60645 |
+| make | 451 KB | 115405 |
+| review | 274 KB | 70144 |
+| plan | 239 KB | 61190 |
+| study | 592 KB | 151476 |
+| all | 232 KB | 59301 |
 
 - make opens: rules, craft, taste
 - review opens: rules, review-bar, taste
@@ -102,10 +101,10 @@ Left out of the pool on purpose:
 
 | part | characters | tokens (about) |
 | --- | --- | --- |
-| stable door prefix (cached) | 378165 | 94541 |
+| stable door prefix (cached) | 372791 | 93198 |
 | pack list after it | 462 | 116 |
 
-By size, 93.2 per cent of a call is the stable prefix, which a warm call reads
+By size, 93.1 per cent of a call is the stable prefix, which a warm call reads
 from the cache; the rest is a 2,000 character message and about 25000
 characters of passages found for the task.
 
