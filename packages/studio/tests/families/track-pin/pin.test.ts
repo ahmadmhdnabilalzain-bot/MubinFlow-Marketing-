@@ -39,6 +39,12 @@ describe('the stored track', () => {
       'the track needs a positive "width"' });
   });
 
+  it('refuses JSON that is not a track, in words, never throws', () => {
+    for (const j of ['null', '7', '"x"', '[]', 'true']) {
+      expect(readPin(j)).toEqual({ fault: expect.stringMatching(/track/) });
+    }
+  });
+
   it('maps track pixels to canvas pixels', () => {
     const r = readPin(trackOf(points(2), 540, 960));
     expect('pin' in r && toCanvas(r.pin, [100, 50], 1080)).toEqual([200, 100]);

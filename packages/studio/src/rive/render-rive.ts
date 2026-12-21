@@ -58,6 +58,16 @@ function mime(u: string): string {
     : u.endsWith('.wasm') ? 'application/wasm' : 'text/html';
 }
 
+/** A shorter run must not leave the end of a longer one in the folder:
+ * only files named like our own frames are removed. */
+function dropOldFrames(dir: string, stem: string): void {
+  const esc = stem.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+  const own = new RegExp(`^${esc}-\\d{4}\\.png$`);
+  for (const f of fs.readdirSync(dir)) {
+    if (own.test(f)) fs.rmSync(path.join(dir, f));
+  }
+}
+
 async function openPage(
   runtimeDir: string | undefined,
 ): Promise<{ page: Page; close: () => Promise<void> }> {
@@ -71,17 +81,22 @@ async function openPage(
   if (!exe) throw new Error('No Chromium to play the Rive file in.');
   const browser = await chromium.launch(
     { executablePath: exe, args: ['--no-sandbox'] });
-  const page = await browser.newPage({ deviceScaleFactor: 1 });
-  await page.addInitScript(FAKE_CLOCK);
-  await page.route(`${RIVE_ORIGIN}/**`, (r) => {
-    const u = new URL(r.request().url()).pathname;
-    const body = u === '/rive.js' ? fs.readFileSync(rt.js)
-      : u === '/rive.wasm' ? fs.readFileSync(rt.wasm) : PAGE_HTML;
-    return r.fulfill({ body, contentType: mime(u) });
-  });
-  await page.goto(`${RIVE_ORIGIN}/`);
-  await page.addScriptTag({ url: `${RIVE_ORIGIN}/rive.js` });
-  return { page, close: () => browser.close() };
+  try {
+    const page = await browser.newPage({ deviceScaleFactor: 1 });
+    await page.addInitScript(FAKE_CLOCK);
+    await page.route(`${RIVE_ORIGIN}/**`, (r) => {
+      const u = new URL(r.request().url()).pathname;
+      const body = u === '/rive.js' ? fs.readFileSync(rt.js)
+        : u === '/rive.wasm' ? fs.readFileSync(rt.wasm) : PAGE_HTML;
+      return r.fulfill({ body, contentType: mime(u) });
+    });
+    await page.goto(`${RIVE_ORIGIN}/`);
+    await page.addScriptTag({ url: `${RIVE_ORIGIN}/rive.js` });
+    return { page, close: () => browser.close() };
+  } catch (e) {
+    await browser.close();
+    throw e;
+  }
 }
 
 async function readContents(
@@ -127,6 +142,7 @@ export async function renderRive(
       { png: string; seen: number }[];
     fs.mkdirSync(o.outDir, { recursive: true });
     const stem = o.prefix ?? 'frame';
+    dropOldFrames(o.outDir, stem);
     const files = got.map((g, i) => {
       const n = String(i).padStart(4, '0');
       const f = path.join(o.outDir, `${stem}-${n}.png`);

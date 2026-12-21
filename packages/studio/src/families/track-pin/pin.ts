@@ -31,6 +31,10 @@ export function readPin(json: string): Read {
     return { fault: 'the track is not valid JSON; use the file '
       + 'video-tools pinFile writes' };
   }
+  if (typeof raw !== 'object' || raw === null || Array.isArray(raw)) {
+    return { fault: 'the track must be an object with width, height, fps '
+      + 'and points; use the file video-tools pinFile writes' };
+  }
   for (const k of ['width', 'height', 'fps']) {
     if (!isNum(raw[k]) || (raw[k] as number) <= 0) {
       return { fault: `the track needs a positive "${k}"` };

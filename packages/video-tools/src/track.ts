@@ -88,16 +88,42 @@ function run(args: string[], o: RunOptions): Promise<unknown> {
     p.on("error", reject);
     p.on("close", (code) => {
       const line = out.trim().split("\n").pop() ?? "";
-      if (code === 2) return reject(new VideoToolsError(
-        JSON.parse(line).error));
-      if (code !== 0) return reject(new VideoToolsError(
-        `the tracker failed: ${err.slice(-400)}`));
-      resolve(JSON.parse(line));
+      let said: unknown;
+      try {
+        said = JSON.parse(line);
+      } catch {
+        said = undefined;
+      }
+      const words = (said as { error?: unknown } | undefined)?.error;
+      if (code === 2 && typeof words === "string") {
+        return reject(new VideoToolsError(words));
+      }
+      if (code !== 0 || said === undefined) return reject(
+        new VideoToolsError(`the tracker failed: ${err.slice(-400)}`));
+      resolve(said);
     });
   });
 }
 
+const bad = (m: string) => new VideoToolsError(m);
+
+function checkNumbers(s: TrackSpec, o: TrackOptions): void {
+  const nums = s.mode === "point" ? s.at : s.quad.flat();
+  if (!nums.every(Number.isFinite)) throw bad(
+    "the point or corners must be finite numbers");
+  if (s.mode === "point" && s.radius !== undefined &&
+    !(Number.isFinite(s.radius) && s.radius > 0)) {
+    throw bad("radius must be a number above 0");
+  }
+  if (o.start !== undefined && !(Number.isInteger(o.start) && o.start >= 0)) {
+    throw bad("start must be a whole number, 0 or more");
+  }
+  if (o.frames !== undefined && !(Number.isInteger(o.frames) &&
+    o.frames >= 1)) throw bad("frames must be a whole number, 1 or more");
+}
+
 function argsOf(video: string, s: TrackSpec, o: TrackOptions): string[] {
+  checkNumbers(s, o);
   const a: string[] = [s.mode, video];
   if (s.mode === "point") {
     a.push("--at", s.at.join(","));
