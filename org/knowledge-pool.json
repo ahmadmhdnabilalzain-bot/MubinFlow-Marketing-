@@ -665,7 +665,7 @@
   },
   "website/craft": {
    "files": 1730,
-   "bytes": 11282711
+   "bytes": 11282733
   },
   "logo-and-identity/craft": {
    "files": 905,
@@ -11588,7 +11588,7 @@
     "seo-geo-bans.md": [
      "SEO and GEO: 100 things top brands never do (ow...",
      "Strict. Every agent that plans, writes, builds,...",
-     "41e59aac3fd1c956",
+     "a4263ad81a300ab3",
      "rules",
      24884
     ],
@@ -11812,9 +11812,9 @@
     "skill-matrix-web.md": [
      "Skill matrix: the web developer",
      "Version 3, 2026-12-11 (round 56: a Taught in fi...",
-     "bea650b1a7c782a6",
+     "08f4398f486322f6",
      "craft",
-     34596
+     34618
     ],
     "ui-bans-2.md": [
      "Banned patterns, part 2: rulings, anti-cheap, a...",

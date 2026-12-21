@@ -3789,3 +3789,161 @@ cm-b-post, cm-vb-3d-glb. Waiting:
   due 2026-12-19 and cannot be moved (added + 2). They must be
   enforced before any push; asked the owner before starting.
 - fal key added as a network secret on this account's Default env.
+
+## Stamps of 21 December, 07:33 to 14:17
+
+- 08:00: merged logo packaging, naming (stand-in naming agent only;
+  intake questions and a real NamingAgent still to wire), seo-weekly,
+  mockup-still, image-look, card-fix (111 -> 41 clauses; rest blocked
+  by the 15000-byte digest, decision pending). m1.sh now fetches and
+  refuses a missing ref (two silent non-merges caught). Website door
+  102,664 tokens over its 102,385 ceiling after the new blocks: the
+  FIX-SUITE-3 web-blocks shortening should bring it under; no raise.
+  Owner: 4wi 60 s reels (worker parity-film-long), 4wj 500 MB client
+  media (worker fix-large-media). 26 running.
+- 07:42: merged logo-signage, parity-video (video-a.md, video-b.md;
+  ProRes alpha built), fix-suite-3 (17 of 19; it continues on: web
+  blocks segment shortened at source with a line-length test, sectors
+  for 59 rival entries, 5 more failures; graded run of social-design
+  waits for green, lead). Found: host-prod and tools/lib/logo-kit.mjs
+  build logo kits with buildKit, so no order gets kit extras; worker
+  parity-logo-kit-wire fixes it. Film chain split in two workers
+  (film-a: grammar, refs, extend; film-b: takes, finish, record;
+  append-only in shared GF files). Owner asked: client file door
+  (f-restyle, pu-file-door) and longer films (f-long, spend). Full
+  suite re-run in background (scratchpad full-0745.txt).
+- 07:33: parity-web-a merged (docs/plan/parity/web-a.md; 2 units
+  built and closed: video-fx-extra, particle-path). Six more workers:
+  chain C (scene-bind then shader-pointer), stack-layers, and chain D
+  in parallel (image-look, mockup-still, mark-3d, relight-order; they
+  append to web-bake-blocks.mjs and web-notes.mjs, resolve at merge).
+  Chain E (cursor, fx, scroll blocks) starts after D merges. 24 running.
+- 14:17: merged W-INSTANT-BUILD r3 (held-keys guard, 75 pinned;
+  host-prod 386/0) and W-WEB-FIX-SITE ui-bans (0 breaches). GPU
+  measure: pod 1 ran and was terminated (about USD 0.12); pod 2
+  approved within the USD 2 cap. Own site: the concept passed;
+  concept-preview (pictures) is running.
+- 14:00: merged W-STAGING-2 (Render deploys the integration branch;
+  sign-in form and health 200 live, lead re-checked) and
+  W-WEB-FIX-SITE r2. RunPod key saved on the environment
+  (api.runpod.io works; 60 GB volume, no pods). Next: GPU font
+  measure (cap USD 2), ui-bans lab breaches, held-list guard,
+  FIX-SUITE-3 slice 8. Own site: concept attempt 9 running.
+- 13:40: merged FIX-SUITE-3 3h, W-INSTANT-BUILD r2 and W-WEB-FIX-SITE
+  (accepted; lab rebuild 0 faults on six sites). Render web is on
+  Standard (owner clicked); Supabase sign-in vars set; W-STAGING-2
+  deploys from integration and proves sign-in. Open: host-prod
+  order-machines (held English lines, ruled: held list + guard),
+  W-WEB-FIX-SITE r2 (wrapLines, ledger-map, font LCP). Own site:
+  concept attempt 8 running.
+- 13:10: merged FIX-SUITE-3 (Arabic tests) and W-WEB-FIX-POOL, both
+  accepted. Owner approved the Render upgrade: the database is now
+  paid basic_256mb (no expiry); the web service cannot move from free
+  to paid by API, so the owner upgrades it in the dashboard. Platform
+  error pages hold Arabic in code (sent to FIX-SUITE-3); loader-intro
+  block sent to W-WEB-FIX-SITE. Own site: concept attempt 7 running.
+- 12:35: merged W-STAGING (web app live on free Render; full host
+  needs about 1 GB, owner asked for the paid size) and
+  W-REVIEW-SCRIPTFIRST (5 bugs). Own site: two concept runs refused by
+  the flow's gates; maker's revision prompt being fixed (gates kept).
+  Running: W-OWN-SITE-3, W-INSTANT-BUILD, W-WEB-FIX-SITE, -PLATFORM,
+  -POOL, FIX-SUITE-3.
+- 12:20: LEDGER 4xq (owner delegates technical web calls; lead set
+  contrast, 44 px, fonts, no loader). Merged review-memory,
+  script-first r2, social-doors, fix-suite-3 (perPeriod). Acceptance
+  records filed for 14 units. Checklist audits kept in lab/private;
+  their three branches wait for deletion once the fixes merge.
+  Started W-WEB-FIX-SITE, -PLATFORM, -POOL and W-REVIEW-SCRIPTFIRST.
+  Open: 4t ratchet (61 packs without a graded run against 60; graded
+  runs need the API, after go-live).
+- 12:05: LEDGER 4xe-4xp: owner judges own site (CD loop stays, judge
+  off), Gemini relay key saved, form inbox kept private, Start opens the
+  app, instant builds outside social with a progress bar, both website
+  checklists (visuals win, UAE only, no compliance claims), Insurance
+  Brokers page. Owner typed Confirmed: mubinflow.ae brief signed through
+  the flow. Merged gs-film-finish, craft camera-colour, script-first r1,
+  review-plan, review-retrieval, review-calcap, own-site-3 (judgeBy
+  owner). Running: W-OWN-SITE-3 (concepts), W-INSTANT-BUILD, W-WEB200 x3,
+  W-SCRIPT-FIRST r2, W-STAGING, gs-social-doors, FIX-SUITE-3,
+  W-REVIEW-MEMORY.
+- 11:30: LEDGER 4xc (Zernio reads only), 4xd (mubinflow.ae next, after
+  running units and a green suite; Fable pool and audit after the site).
+  Merged w-ads-roi, w-review-seo-ads r5 and live reads, w-retrieval r4,
+  w-ad-scripts r3. Running: W-STAGING (free Render, heap fix),
+  W-SCRIPT-FIRST, gs-film-finish, gs-social-doors, FIX-SUITE-3, W-CRAFT
+  camera-colour; reviews calcap, memory, retrieval, plan. Owner owes the
+  five client-brief answers for mubinflow.ae.
+- 11:09: LEDGER 4wy (logo scope), 4wz (no human call), 4xa (scripts first,
+  2 working days), 4xb (first day 5 working days). Merged craft cgi-vfx,
+  sfx-music, plan-trace, ad-scripts r2, logo-scope, gs-lib-3d, gs-web-enums,
+  gs-lib-ui, gs-lib-charts, gs-web-b, gs-static-people, result-lessons r2.
+  Left out: gs-wallet-pass (excluded by 4wy). Still running: staging,
+  W-SCRIPT-FIRST, W-ADS-ROI, gs-social-doors, gs-film-finish, FIX-SUITE-3,
+  W-RETRIEVAL r4, W-REVIEW-SEO r5 (zernio conflict), W-AD-SCRIPTS r3
+  (reel segment 4060>4000, shapes into plan-trace).
+- 10:39: merged w-review-film r3, fix-suite-3, w-concat-survey,
+  w-craft-motion-graphics; regen and ingest clean. LEDGER 4ww (free
+  private Render staging, unit W-STAGING) and 4wx (app visuals made by
+  our agents through the coded flow, after the freeze). HANDOVER
+  trimmed under 250 lines.
+- 10:26: merged w-review-seo-ads r3 (Zernio v2 ads, run door),
+  w-capacity r1+r2 (16 places, maxRuns 450, vendor gate, disk-clean),
+  w-video-acting (+Muse official guide), w-retrieval r3 (hybrid,
+  73.6 held-out; r4 running for 85), w-client-memory, w-result-lessons,
+  w-pack-30 (+film rate fix: P1 USD 208, P2 401 a month), w-review-film
+  r2, w-nb3-guide, logo r2, calendar r3, chain-e (web segment < 9k).
+  Ledger 4wu (add craft), 4wv (keep 80 chars). Started W-PLAN-TRACE
+  (owner: are guides applied; prompt and media checked against plan).
+  Known fails: web-*-live --stub (FIX-SUITE-3).
+- 09:50: merged chain-e, fix-large-media r2, w-review-logo (4 kit
+  bugs), w-social-calendar r2 (16/30 in host-prod form, insights
+  hours), fix-merge-film (film-a, Arabic to fixtures); regen green,
+  audit 0, check 8 pass. Started W-CONCAT-SURVEY (own-code editor
+  gaps, AGPL tool not run). Owner sources routed: explainer and
+  launch video shapes to W-AD-SCRIPTS; short-film toolkit points to
+  W-VIDEO-ACTING. Owner: add craft we lack (CGI, VFX, SFX, motion
+  graphics): brief w-craft-pack.md, four slices started. Round 2/3
+  sent: logo (Arabic in logo-naming, BARRED false holds, kit full),
+  calendar (insights sync, capacity source), suite-3 (order-watch,
+  live-fix-social, arabic word, capc stub).
+- 09:22: merged W-RETRIEVAL r2+r3 (rerank on, Dockerfile in
+  packages/host-prod/deploy), fix-large-media (4wj enforced),
+  w-review-web, W-GAP-TRIAGE (after-launch status; 254 rows left).
+  LEDGER 4wt (retrieval judged on paraphrase, 85% held-out floor).
+  Started W-VIDEO-ACTING (face, emotion, action physics; owner's Muse
+  links passed on), W-PACK-30 (packs to 16/30). Round 2s: calendar
+  (host-prod opener, insights times), large-media (platform streams,
+  Range, upload UI), review-seo (ads refusal enforced, pause rule),
+  review-web (form handlers, QA after handover), retrieval (embeddings).
+- 09:02: owner rulings 4wp (no verdict before the lift counts), 4wq
+  (own site is the website judged run), 4wr (social judged run: one
+  package 1 order for MubinFlow Marketing itself, one piece at a time),
+  4ws (Zernio, first two accounts free). Started W-GAP-TRIAGE and
+  reviews W-REVIEW-LOGO, -SEO, -WEB. W-RETRIEVAL round 2 (reranker on,
+  synonyms), FIX-SUITE-3 round 3 (enums file for the web door),
+  W-CLIENT-MEMORY hookups. Running also: FIX-MERGE-FILM, W-CAPACITY,
+  W-SOCIAL-CALENDAR, fix-large-media, parity-web-chain-e.
+- 08:48: merged logo-naming-wire (ban words in a data file) and the
+  blender path fix. New owner rules 4wk (repeat clients beat the
+  previous period), 4wl (results feed the lessons loop), 4wm (month
+  made in 24 h, first day 72 h after payment, preview with caption,
+  hashtags, date, time), 4wn (package 2 is 30 pieces, client picks
+  the video split, default 8/8), 4wo (launch on one app server and
+  the 60 GB pod; scale after 2-3 clients). Running: FIX-SUITE-3,
+  FIX-MERGE-FILM (film a/b/long merge, captions Arabic literals),
+  W-RETRIEVAL, W-CLIENT-MEMORY (now wiring to real orders plus
+  dashboard, pacing, report), W-SOCIAL-CALENDAR, W-CAPACITY,
+  fix-large-media, parity-web-chain-e. Queued: W-RESULT-LESSONS after
+  W-CLIENT-MEMORY merges.
+- 08:27: integration at the head below. Merged 12 units (seo
+  placements/themes/geo/checks, ads-forecast, logo-mockups, mark-3d,
+  relight-order, stack-layers, web-bc, w-reframe, w-captions), then
+  web-chain-c, logo-kit-wire, w-card-fix (round 2; 36 website clauses
+  wait for door room), film-long, film-b, w-blender-adopt and
+  fix-site-qa (built pages are opened and used; dead links, errors,
+  covered controls refuse the build). New rulings 4wi (reels up to
+  60 s), 4wj (client media 500 MB; 5 MB limit is git only). Open:
+  FIX-MERGE-FILM (film-a/b/long merge and logo-kit tests), blender
+  path over 80 chars (worker fixing), FIX-SUITE-3, W-RETRIEVAL,
+  W-CLIENT-MEMORY. reframe and captions tests need OpenCV and the
+  captions Python packages in the deploy.

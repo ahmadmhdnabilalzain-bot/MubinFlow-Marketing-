@@ -24,7 +24,7 @@ token is counted as four characters unless a line says it was measured.
 - Merge fix-suite-3 (perPeriod); LEDGER 4xq lead's web calls
 - Regenerate after merging review-memory, script-first r2, social-doors
 
-Ingest journal: 31 ingests on 2026-12-20, 2026-12-21.
+Ingest journal: 32 ingests on 2026-12-20, 2026-12-21.
 
 ## What it includes
 
