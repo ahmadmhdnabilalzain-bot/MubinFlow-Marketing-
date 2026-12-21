@@ -12,6 +12,7 @@ import {
 } from "../../src/marketing";
 import {
   marketingSceneChat, marketingSceneLevers, marketingSceneStateMemory,
+  marketingSceneStateStore,
   type SceneAgent, type SceneAgentTurn,
 } from "../../src/marketing/services/scene-chat";
 import { marketingEditorSchema } from "../../../site-editor/src/schema";
@@ -248,4 +249,27 @@ describe("4rl: facts use no round; scene changes do", () => {
       expect(!again.ok && again.code).toBe("round-open");
       expect(await rounds(w)).toBe(1);
     });
+});
+
+describe("the chat's state is kept in the job's store (host route)", () => {
+  it("a request said back in one visit is confirmed in the next, by a "
+    + "new chat that holds nothing in memory", async () => {
+    const w = await world();
+    const mk = (turns: SceneAgentTurn[]) => marketingSceneChat({
+      ports: { store: w.store, clock: w.clock }, agent: scripted(turns),
+      schema: marketingEditorSchema("beams" as never),
+      state: marketingSceneStateStore(w.store) });
+    const first = await mk([ASK]).reply(C, w.job, "greener, faster", me);
+    expect(first.ok).toBe(true);
+    expect(await rounds(w)).toBe(0);
+    const kept = await w.store.get(C, "scene-chat", w.job);
+    expect(kept.ok && kept.record.pending?.changes)
+      .toEqual({ colour0: "#ff5500", scrollRate: 0.9 });
+    const next = await mk([YES]).reply(C, w.job, "yes", me);
+    expect(next.ok && next.round).toBe(1);
+    expect(await rounds(w)).toBe(1);
+    const done = await w.store.get(C, "scene-chat", w.job);
+    expect(done.ok && done.record.pending).toBeUndefined();
+    expect(done.ok && done.record.turns).toHaveLength(4);
+  });
 });

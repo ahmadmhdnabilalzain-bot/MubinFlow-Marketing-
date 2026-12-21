@@ -34,7 +34,7 @@ motion each block shows what its entry says.
 
 - [background](background.md): `bg-liquid`, `bg-retro`
 - [camera](camera.md): `webcam-grid`
-- [embed](embed.md): `embed-target` (not on client pages)
+- [embed](embed.md): `embed-target`
 - [interact](interact.md): `audio-bed`, `glow-surfaces`, `loader-intro`,
   `micro-tactile`, `paper-fx`, `scene-events`
 - [layers](layers.md): `blur-lens-effects`, `distort-effects`,

@@ -160,6 +160,14 @@ first time.
   inject:number=0.35, colour:string="#ffffff", radius:number=0.05 the mount
   holds <img src=(a file of the order) alt=...>: that is its picture. Budget:
   7.5 KB gzip. RTL: yes.
+- embed-target: One shader file of the order written as the files for html,
+  react, next, vue, svelte, framer, webflow or json, each with its own
+  runtime, kept in the build's handoff folder for the client's developer; the
+  page lists them. props: target:html | react | next | vue | svelte | framer |
+  webflow | json="html", scale:number=1, dpi:number=2, fps:number=60,
+  lazyLoad:boolean=true, production:boolean=true,
+  fragment:string="scene.frag", fallback:string="#e9d3a6", loop:number=8.
+  Budget: 3.0 KB gzip. RTL: yes.
 - env-scene: A real-time three.js world behind text: sky, coast, desert
   terrain, interior or abstract shapes. props: family:sky | coast | terrain |
   interior | abstract="sky", time:dawn | noon | dusk | night="noon",

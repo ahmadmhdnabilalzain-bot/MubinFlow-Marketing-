@@ -882,7 +882,7 @@
           },
           "fallback": {
             "type": "string",
-            "default": "linear-gradient(160deg, #e9d3a6, #1f7a7a)"
+            "default": "#e9d3a6"
           },
           "loop": {
             "type": "number",
