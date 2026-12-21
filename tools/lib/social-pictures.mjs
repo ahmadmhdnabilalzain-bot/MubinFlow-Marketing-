@@ -63,12 +63,14 @@ async function render({ prompt, ratio, job, dir, planId }) {
     aspect_ratio: ratio, resolution: '1K', num_images: 1,
     output_format: 'png' }, { check, uploads: [] });
   if (op.ok === false) throw new Error(`plan refused: ${op.message}`);
+  const { guidelinesOf } = await import('./plan-guidelines.mjs');
+  const files = guidelinesOf().files;
   const c = { client: 'agency', key: 'x', http: gatedHttp,
     timeoutMs: 600_000, filmDelivery: 'inline', ceilings: {},
-    checklist: (await import('./plan-guidelines.mjs')).guidelinesOf().files,
+    checklist: files,
     sleep: (ms) => new Promise((r) => setTimeout(r, ms)), references: [] };
   const got = await withUsage({ job, step: 'social-picture',
-    role: 'media-generation', planId },
+    role: 'media-generation', planId, checklist: files },
     () => m.runFalOp({ ...c, planId }, op));
   if (got.ok === false) throw new Error(got.message);
   if (!got.files?.[0]) throw new Error('no picture came back');

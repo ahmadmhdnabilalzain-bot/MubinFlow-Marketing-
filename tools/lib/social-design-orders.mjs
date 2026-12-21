@@ -10,14 +10,13 @@ const row = (i, impressions, clicks, conversions, traits,
 
 // the proof's pictures are drawn in code, so the brief says so and the
 // writer describes what is there (4tr: no photograph is made here)
-const ART = 'The pictures for this order are our own colour-field '
-  + 'artwork, smooth abstract gradients, not photographs: '
-  + 'describe each picture as that artwork, never as a real place or '
-  + 'person.';
+const ART = (look) => 'The pictures for this order are our own '
+  + `colour-field artwork, one smooth diagonal gradient ${look}, nothing `
+  + 'else on it, not a photograph: describe each picture as exactly that, '
+  + 'never as a real place or person.';
 
 export const liveOrders = {
-  a: { client: 'souq-keepsakes', count: 5, art: [['#e8b04a', '#7a3b1d'],
-    ['#d9826b', '#3c2a4d'], ['#b9d3a1', '#2f5d50']],
+  a: { client: 'souq-keepsakes', count: 5, art: ['#e8b04a', '#7a3b1d'],
   brand: { name: 'Souq Keepsakes', handle: '@souqkeepsakes.ae', colours: {
     ground: '#fbf4e8', ink: '#2a1b12', accent: '#a8431a' } },
   brief: { business: 'Souq Keepsakes',
@@ -31,7 +30,8 @@ export const liveOrders = {
       + 'landscape picture for LinkedIn; a little hand-drawn doodle over '
       + 'one picture; and a looping animated post for Friday. Use what '
       + 'our earlier ads taught us. '
-      + ART,
+      + ART('from warm ochre to deep terracotta')
+      + ' Our Instagram handle is @souqkeepsakes.ae.',
     tone: 'warm, local, a little playful' },
   performance: [
     row(1, 9200, 410, 22, { hook: 'proof', cta: 'visit', family: 'hearth' }),
@@ -42,8 +42,7 @@ export const liveOrders = {
     row(6, 640, 30, 1, { hook: 'offer', cta: 'order', family: 'poster' }),
     row(7, 8100, 170, 6, { hook: 'offer', cta: 'visit', family: 'hearth' },
       3.6)] },
-  b: { client: 'marina-nest', count: 2, art: [['#9ec3d9', '#274b63'],
-    ['#e6d3a3', '#5b6a3c']],
+  b: { client: 'marina-nest', count: 2, art: ['#9ec3d9', '#274b63'],
   brand: { name: 'Marina Nest Properties', handle: 'marinanest.example',
     colours: { ground: '#f2f5f7', ink: '#16232e', accent: '#1b5e8c' } },
   brief: { business: 'Marina Nest Properties',
@@ -55,7 +54,8 @@ export const liveOrders = {
       + 'phone and web footer. The listing details are: sale flat 2 beds, '
       + '2 baths, 1,150 sq ft, 1 parking, AED 1,950,000; rent flat 1 bed, '
       + '1 bath, 780 sq ft, 1 parking, AED 98,000 a year. Phone '
-      + '+971 4 000 0000, web marinanest.example. ' + ART,
+      + '+971 4 000 0000, web marinanest.example. '
+      + ART('from pale sea-blue to deep marine blue'),
     tone: 'clear, trustworthy, plain' },
   performance: [] },
 };
