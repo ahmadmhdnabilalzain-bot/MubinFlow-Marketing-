@@ -80,3 +80,11 @@ Lines of its story (en; the ar walk is the same):
 Not re-run: apps/web/scripts/w-k-zip-reports-run.ts refuses origin-unknown
 (its fixture names no domain and has no -hero-picture file); it did so
 before this round and is a stale script, not a delivery fault.
+
+Round 3b: apps/web/scripts/w-k-zip-reports-run.ts repaired (it was stale:
+no domain, no -hero-picture file, its own JSON-LD in the page so the layer
+added no tags, a logo link of 21 px, and a generic logo name that the
+handover renames, which orphaned its asset record). It now names
+rimal-cafe.ae, holds the hero picture, and runs through the handover and
+the QA gate: "delivered C-0042-J001-v1.zip ... 110371 bytes", zip tested
+clean, font licence text beside the font. USD 0.
