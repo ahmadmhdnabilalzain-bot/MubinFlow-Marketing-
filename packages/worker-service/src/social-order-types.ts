@@ -3,7 +3,7 @@
 // of the product. The real doors are made over the flow's own
 // functions (the maker, the senior approvals, the zip); tests stand in.
 import type { Words } from "./social-order-lines";
-import type { Mix } from "./social-calendar";
+import type { Best, Mix } from "./social-calendar";
 import type { Making } from "./social-window";
 
 export type { Words };
@@ -44,6 +44,9 @@ export type SocialPiece = {
   /** Gulf clock time `HH:MM`, and the instants of the post and of
    * its story (4wm, 4sa). `day` is the Gulf date of the post. */
   time?: string; publishAt?: string; storyAt?: string;
+  /** Whether the time came from the account's own results or is the
+   * starting default, labelled so to the client (4wm). */
+  timeSource?: "account-insights" | "default";
 };
 
 export type PieceStatus = "held" | "waiting" | "revising" | "approved";
@@ -65,6 +68,8 @@ export type PieceState = SocialPiece & { status: PieceStatus;
 export type SocialRecord = { step: string; since: string;
   /** The month's making window, and the first day it runs from. */
   making?: Making; firstDay?: string; mix?: Mix;
+  /** The account's best hours per platform, when it has insights. */
+  best?: Best;
   closed?: boolean; made?: boolean; delivered?: boolean; done?: boolean;
   pieces: PieceState[] };
 
@@ -112,6 +117,9 @@ export interface SocialOrderPorts {
   /** The revision the client asked for (two rounds, 4qr). */
   revise(client: string, order: string, p: SocialPiece, request: string):
   Promise<SocialPiece>;
+  /** The account's best hours per platform from its own insights, or
+   * none (the starting hours stay, labelled as such). */
+  bestHours?(client: string, order: string): Promise<Best | undefined>;
   /** The client's acts not yet taken in. */
   acts(client: string, order: string): Promise<ClientAct[]>;
   settle(client: string, order: string, act: string): Promise<void>;

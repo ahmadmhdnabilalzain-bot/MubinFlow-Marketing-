@@ -32,8 +32,11 @@ export const WINDOWS: Record<string, readonly string[]> = {
 };
 export const LAST_WINDOW = "21:30";
 
+/** The account's own best hours per platform (its insights, 4wm). */
+export type Best = Record<string, string[]>;
+
 export type Slot = { day: string; time: string; publishAt: string;
-  storyAt: string };
+  storyAt: string; timeSource: "account-insights" | "default" };
 
 const pad = (n: number) => String(n).padStart(2, "0");
 const clock = (m: number) => `${pad(Math.floor(m / 60))}:${pad(m % 60)}`;
@@ -88,8 +91,12 @@ export const BEFORE_PAYMENT = "72 hours after you pay";
 /** The clock time for a piece on a platform and day: the two main
  * windows alternate, the third is rotated every fifth piece; a Friday
  * late morning is quiet, so it moves to the evening window. */
-export function timeFor(platform: string, day: string, i: number): string {
-  const w = WINDOWS[platform] ?? WINDOWS["instagram"]!;
+export function timeFor(platform: string, day: string, i: number,
+  best?: Best): string {
+  const w = best?.[platform] && best[platform]!.length >= 2
+    ? [best[platform]![0]!, best[platform]![1]!,
+      (WINDOWS[platform] ?? WINDOWS["instagram"]!)[2]!]
+    : WINDOWS[platform] ?? WINDOWS["instagram"]!;
   let t = i % 5 === 4 ? w[2]! : w[i % 2]!;
   const friday = new Date(`${day}T00:00:00Z`).getUTCDay() === 5;
   if (friday && minutes(t) >= 600 && minutes(t) < 780) t = w[1]!;
@@ -129,7 +136,8 @@ export function weeksOf(forms: Form[]): number[] {
 /** A day offset inside a week for item `i` of `m`: spread, one a day. */
 const spread = (i: number, m: number): number => Math.floor(i * 7 / m);
 
-function slotAt(day: string, time: string, floor: string): Slot {
+function slotAt(day: string, time: string, floor: string,
+  from: Slot["timeSource"]): Slot {
   let at = Date.parse(gulfInstant(day, time));
   if (at < Date.parse(floor)) {
     // the first piece never goes before the floor: the next quarter hour
@@ -139,7 +147,7 @@ function slotAt(day: string, time: string, floor: string): Slot {
   const t = g.slice(11, 16);
   const story = new Date(at + STORY_AFTER_MINUTES * 60_000).toISOString();
   return { day: g.slice(0, 10), time: t, publishAt: new Date(at)
-    .toISOString(), storyAt: story };
+    .toISOString(), storyAt: story, timeSource: from };
 }
 
 const FORM_WORDS: Record<Form, string> = { static: "a post (kind post)",
@@ -182,7 +190,7 @@ export type Planned = { platform: string; kind: string; form?: Form;
 /** A slot for every piece of the month: from `firstDay` (never before
  * `floor`), by the package's mix, at the platform's own window. */
 export function planMonth(pieces: Planned[], firstDay: string,
-  floor: string): Slot[] {
+  floor: string, best?: Best): Slot[] {
   const forms = pieces.map(formOf);
   const weeks = weeksOf(forms);
   const out: Slot[] = new Array(pieces.length);
@@ -190,7 +198,9 @@ export function planMonth(pieces: Planned[], firstDay: string,
     const idx = pieces.map((_p, i) => i).filter((i) => weeks[i] === w);
     idx.forEach((i, n) => {
       const day = addDays(firstDay, w * 7 + spread(n, idx.length));
-      out[i] = slotAt(day, timeFor(pieces[i]!.platform, day, i), floor);
+      const p = pieces[i]!.platform;
+      out[i] = slotAt(day, timeFor(p, day, i, best), floor,
+        best?.[p] && best[p]!.length >= 2 ? "account-insights" : "default");
     });
   }
   return out;

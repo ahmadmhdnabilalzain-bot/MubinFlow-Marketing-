@@ -168,6 +168,13 @@
    ],
    "start.split.save": [
     "Save my split"
+   ],
+   "month.time.insights": [
+    "Time chosen from your account's own results."
+   ],
+   "month.time.default": [
+    "A starting time: we learn your best hours as ",
+    "your posts earn results."
    ]
   }
  }

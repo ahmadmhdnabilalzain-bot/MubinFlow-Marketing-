@@ -52,7 +52,13 @@ export {
 export {
   setSplit, splitFault, VIDEOS, type Split,
 } from "./social-split";
-export { BEFORE_PAYMENT, GULF, timeLabel } from "./social-calendar";
+export {
+  BEFORE_PAYMENT, earliestFirstDay, firstDayFault, floorOf, GULF, mixOf,
+  timeLabel, type Mix,
+} from "./social-calendar";
+export { bestHoursOf, INSIGHTS } from "./social-insights";
+export { FIRST_DAY } from "./social-first-day";
+export { SPLIT, splitOf, withSplit } from "./social-split";
 export { progressOf, type Making, type Progress } from "./social-window";
 export { supportHook, type SupportHookOptions } from "./support-hook";
 export { claudeSeatDrafter } from "./support-draft";

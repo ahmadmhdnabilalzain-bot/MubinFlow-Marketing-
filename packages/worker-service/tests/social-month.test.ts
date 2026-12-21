@@ -264,3 +264,30 @@ describe("the video split of package 2 (4wn)", () => {
       .toBe(true);
   });
 });
+
+describe("posting times from the account's insights (4wm)", () => {
+  it("uses the account's best hours where it has them, labelled; "
+    + "otherwise the starting hours, labelled as such", async () => {
+    const r = monthRig({ mix: MIX1, firstDay: "2026-12-30",
+      best: { instagram: ["10:00", "22:00"] } });
+    await r.tick();
+    const st = (await r.state())!;
+    const ig = st.pieces.filter((p) => p.platform === "instagram");
+    expect(ig.length).toBeGreaterThan(0);
+    for (const p of ig) {
+      expect(["10:00", "22:00", "21:00"]).toContain(p.time);
+      expect(p.timeSource).toBe("account-insights");
+    }
+    const other = st.pieces.filter((p) => p.platform !== "instagram");
+    expect(other.length).toBeGreaterThan(0);
+    for (const p of other) expect(p.timeSource).toBe("default");
+  });
+  it("planted: with no insights every time is a labelled default",
+    async () => {
+      const r = monthRig({ mix: MIX1, firstDay: "2026-12-30" });
+      await r.tick();
+      const st = (await r.state())!;
+      expect(st.pieces.every((p) => p.timeSource === "default")).toBe(true);
+      expect(st.best).toBeUndefined();
+    });
+});

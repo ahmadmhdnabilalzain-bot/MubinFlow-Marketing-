@@ -18,8 +18,15 @@ const MIN = 60_000;
 function readForm(f: FormData) {
   const platforms = POSTING.filter((p) => f.get(`on-${p}`) !== null)
     .map((p) => ({ platform: p as string, handle: text(f, `handle-${p}`) }));
-  return { platforms, goal: text(f, "goal"),
-    package: Number(text(f, "package")) };
+  const day = text(f, "firstDay");
+  const pkg = Number(text(f, "package"));
+  // package 2's 16 videos: the client's split, 8 and 8 when blank
+  const motion = text(f, "motion"), film = text(f, "cinematic");
+  const split = pkg === 2 && (motion !== "" || film !== "")
+    ? { videoSplit: { motion: Number(motion === "" ? 8 : motion),
+      cinematic: Number(film === "" ? 8 : film) } } : {};
+  return { platforms, goal: text(f, "goal"), package: pkg,
+    ...(day ? { firstDay: day } : {}), ...split };
 }
 
 /** Files the form; ends on the page with `r=ok` or `e=<code>`. */
@@ -36,6 +43,10 @@ export async function sendSocialForm(f: FormData) {
   const keep = new URLSearchParams({ e: r.code, goal: input.goal,
     package: String(input.package) });
   if (r.field) keep.set("p", r.field);
+  if (r.code === "bad-first-day" || r.code === "bad-split") {
+    keep.set("m", r.message);
+  }
+  if (input.firstDay) keep.set("fd", input.firstDay);
   for (const p of input.platforms) keep.set(`h-${p.platform}`, p.handle);
   redirect(`${here}&${keep}`);
 }

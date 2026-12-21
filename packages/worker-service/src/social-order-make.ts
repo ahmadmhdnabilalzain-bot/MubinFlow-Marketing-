@@ -96,10 +96,14 @@ export async function makeFirstSet(c: Ctx, count: number):
       try { set = await port(set); } catch { /* the set stays as made */ }
     }
     // the whole month's days and times, from the chosen first day
+    const best = await c.p.bestHours?.(c.client, c.order).catch(
+      () => undefined);
+    if (best) c.rec.best = best;
     const cal = c.rec.firstDay ? calendarize(c, set) : [];
     c.rec.pieces = set.map((m, i): PieceState => ({ ...m,
       ...(cal[i] ? { day: cal[i].day, time: cal[i].time,
-        publishAt: cal[i].publishAt, storyAt: cal[i].storyAt } : {}),
+        publishAt: cal[i].publishAt, storyAt: cal[i].storyAt,
+        timeSource: cal[i].timeSource } : {}),
       status: "held", stage: "first", reminded: false, revised: 0,
       check: "todo" }));
     await save(c);

@@ -6,6 +6,7 @@
 // check, the making window, the review clock and the job are the real
 // code. The records are left in a run folder for the app to show.
 //   node --import tsx tools/social-calendar-dry-run.mjs <run-folder>
+//     [package 1 or 2, default 2]
 import fs from 'node:fs';
 import path from 'node:path';
 import { spawnSync } from 'node:child_process';
@@ -33,7 +34,8 @@ if (!process.argv[2]) throw new Error('give the run folder');
 const order = 'o1';
 const pkg = JSON.parse(fs.readFileSync(path.join(root,
   'org/packages.json'), 'utf8')).packages.find(
-  (p) => p.id === 'social-package-2');
+  (p) => p.id === `social-package-${process.argv[3] ?? 2}`);
+const two = pkg.id.endsWith('2');
 const out = (k, v) => console.log(`${k}: ${typeof v === 'string' ? v
   : JSON.stringify(v)}`);
 const iso = (ms) => new Date(ms).toISOString();
@@ -60,8 +62,10 @@ await confirmSocialBrief(recs, CLIENT, order, { business: 'Kestrel Bakery',
   sector: 'bakery', goals: 'sourdough orders', tone: 'warm', days: [] });
 
 // 1a. intake: the client's split of the 16 videos (4wn)
-out('intake.split-refused', await setSplit(recs, CLIENT, order, 5, 5));
-out('intake.split', await setSplit(recs, CLIENT, order, 6, 10));
+if (two) {
+  out('intake.split-refused', await setSplit(recs, CLIENT, order, 5, 5));
+  out('intake.split', await setSplit(recs, CLIENT, order, 6, 10));
+}
 // 1b. intake: the first publishing day
 const now0 = iso(T_INTAKE);
 const offer = await offerFirstDay(recs, CLIENT, order, now0);
@@ -73,8 +77,8 @@ const slow = await offerFirstDay(recs, CLIENT, order, now0,
   { ahead: 140, perHour: 3 });
 out('intake.capacity', { moved: slow.moved, earliest: slow.earliest,
   why: (await recs.get('social-capacity', `${CLIENT}/${order}`))?.why });
-out('intake.capacity-ok', capacityOf(now0, { ...pkg.perMonth,
-  motion: 6, cinematic: 10 }, { ahead: 0, perHour: 12 }));
+out('intake.capacity-ok', capacityOf(now0, two ? { ...pkg.perMonth, motion: 6,
+  cinematic: 10 } : pkg.perMonth, { ahead: 0, perHour: 12 }));
 const chosen = await setFirstDay(recs, CLIENT, order, '2026-12-28', now0);
 out('intake.chosen', chosen);
 
@@ -138,7 +142,7 @@ const mix = [0, 1, 2, 3].map((w) => rec.pieces.filter((p) => week(p.day)
   === w).map((p) => LETTER[p.form]).sort().join(''));
 const total = Object.fromEntries(Object.keys(LETTER).map((f) => [f,
   rec.pieces.filter((p) => p.form === f).length]));
-out('\ntotals (client split 6 motion, 10 cinematic)', total);
+out('\ntotals', total);
 out('weekly mix (S static, K carousel, M motion, C cinematic)', mix);
 out('first slot not before payment + 72 h', rec.pieces.every((p) =>
   Date.parse(p.publishAt) >= floor));

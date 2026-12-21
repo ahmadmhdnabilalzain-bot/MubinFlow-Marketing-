@@ -6,7 +6,7 @@ import { SERVICE_DEFAULTS } from "../src/settings";
 import { memoryRecords } from "../src/records";
 import { queuedMessages } from "../src/client-messages";
 import type { JobPorts } from "../src/types";
-import type { Mix } from "../src/social-calendar";
+import type { Best, Mix } from "../src/social-calendar";
 import type {
   ClientAct, SocialFacts, SocialOrderPorts, SocialPiece, SocialRecord,
 } from "../src/social-order-types";
@@ -41,7 +41,7 @@ export function monthPieces(mix: Mix): SocialPiece[] {
 }
 
 export type Kit = { mix: Mix; firstDay?: string; paid?: boolean;
-  held?: (p: SocialPiece) => string[]; at?: string };
+  held?: (p: SocialPiece) => string[]; at?: string; best?: Best };
 
 export function monthRig(o: Kit) {
   const mix = o.mix;
@@ -54,6 +54,7 @@ export function monthRig(o: Kit) {
   const calls = { make: 0, senior: 0, firstDay: "" as string | undefined };
   const ports: SocialOrderPorts = {
     orders: async () => ["o1"], facts: async () => facts,
+    ...(o.best ? { bestHours: async () => o.best } : {}),
     makeSet: async (_c, _o, _n, _at, firstDay) => { calls.make++;
       calls.firstDay = firstDay;
       return { ok: true, pieces: monthPieces(mix) }; },

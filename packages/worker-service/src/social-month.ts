@@ -7,7 +7,7 @@ import { WINDOW, keepStory, save, tell, type Ctx }
   from "./social-order-ctx";
 import { socialLine } from "./social-order-lines";
 import {
-  addDays, gulfDay, gulfInstant, mixOf, planMonth, WINDOWS,
+  addDays, type Best, gulfDay, gulfInstant, mixOf, planMonth, WINDOWS,
 } from "./social-calendar";
 import { settleFirstDay } from "./social-first-day";
 import { progressOf, queueMonth } from "./social-window";
@@ -45,7 +45,7 @@ export function calendarize(c: Ctx, set: PieceState[] | readonly
   const first = c.rec.firstDay!;
   const floor = new Date(Date.parse(c.rec.making!.paidAt) + 72 * HOUR)
     .toISOString();
-  return planMonth([...set], first, floor);
+  return planMonth([...set], first, floor, c.rec.best);
 }
 
 const passed = (c: Ctx) => c.rec.pieces.filter((p) => p.check === "passed");
@@ -112,8 +112,11 @@ export async function monthSilence(c: Ctx, due: {
 /** The next free slot for a piece after `now`: a window of its
  * platform on a day when that platform has no other post. */
 export function nextFreeSlot(p: PieceState, all: readonly PieceState[],
-  now: string): { day: string; time: string; publishAt: string } {
-  const w = WINDOWS[p.platform] ?? WINDOWS["instagram"]!;
+  now: string, best?: Best): { day: string; time: string;
+    publishAt: string } {
+  const b = best?.[p.platform];
+  const w = b && b.length >= 2 ? b : WINDOWS[p.platform]
+    ?? WINDOWS["instagram"]!;
   const used = (d: string) => all.some((x) => x.id !== p.id
     && x.platform === p.platform && x.day === d);
   for (let n = 0; n < 60; n++) {
@@ -133,7 +136,7 @@ export async function moveLate(c: Ctx) {
     if (p.status === "approved" || !p.publishAt
       || Date.parse(p.publishAt) > Date.parse(c.at)) continue;
     const was = p.day;
-    const s = nextFreeSlot(p, c.rec.pieces, c.at);
+    const s = nextFreeSlot(p, c.rec.pieces, c.at, c.rec.best);
     p.moved = (p.moved ?? 0) + 1;
     Object.assign(p, s, { storyAt: new Date(Date.parse(s.publishAt)
       + 120 * 60_000).toISOString() });

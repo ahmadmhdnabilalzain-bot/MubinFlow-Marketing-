@@ -7,6 +7,7 @@
 // order becomes paid, and it is called only by the verified Stripe
 // path; the writer, the seat and the maker are injected seams.
 import type { ServiceRecords } from "./records";
+import { bestHoursOf } from "./social-insights";
 import { splitOf, withSplit } from "./social-split";
 import type {
   ClientAct, SocialFacts, SocialOrderPorts, SocialPiece, SocialRecord,
@@ -120,6 +121,7 @@ export function recordsPorts(r: ServiceRecords, s: SocialSeams):
   SocialOrderPorts {
   return { ...s,
     orders: (c) => ordersOf(r, c),
+    bestHours: (c, o) => bestHoursOf(r, c, o),
     facts: async (c, o) => { const f = await facts(r, c, o);
       const d = await r.get<{ day: string }>("social-first-day",
         key(c, o));

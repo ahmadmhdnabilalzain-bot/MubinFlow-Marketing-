@@ -82,6 +82,9 @@ function Post({ p, order, l, approve, comment }: { p: PieceState;
     </div>
     <p className="app-t-small" data-testid="slot">{w(l, "at", {
       day: dayLabel(l, p.day), time: p.time ?? "" })}</p>
+    {p.timeSource ? <p className="app-t-small" data-testid="time-source">
+      {w(l, `time.${p.timeSource === "default" ? "default"
+        : "insights"}`)}</p> : null}
     <Media p={p} order={order} l={l} />
     {p.standIn ? <p className="app-t-small">{w(l, "standin")}</p> : null}
     <p dir="ltr" lang="en" className="app-t-body whitespace-pre-line">
