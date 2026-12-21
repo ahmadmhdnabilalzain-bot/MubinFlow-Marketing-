@@ -26,22 +26,47 @@ export function standInSeat(log, dieAt = null) {
     if (step === dieAt) throw new Error(`the process died at ${step}`);
     log.push(step);
     if (step === 'headline-ar') return json({ arabic: AR });
+    if (step.startsWith('answers-')) return json(answersTo(task));
+    if (step.startsWith('restate-')) return json({ text: restated(task) });
     const page = task.match(/^Page "([^"]+)"/)[1];
     if (facts) {
       const home = page === 'Home';
       const heading = home ? facts.concept.headline.en : page;
+      const foot = home ? facts.footer?.lines ?? [] : [];
+      const [one, two] = buttonsOf(task);
       return json({ heading, english: pageText(heading, '', SAMPLE,
-        'Section'),
-        ctaLabel: 'Book a demo', titleEn: page,
+        'Section') + (foot.length ? `\n\n---\n${foot.join('\n')}` : ''),
+        ctaLabel: one ?? 'Send the form', ctaLabel2: two, titleEn: page,
         descriptionEn: `The ${page} page.` });
     }
     const ar = AR;
     const h1 = page === 'Home' ? ar : AR.split('،')[0];
     return json({ arabic: pageText(h1, '', AR_BLOCK, 'القسم'),
       gloss: 'A fixture line standing in.',
-      ctaLabelAr: ar, titleAr: ar.slice(0, 60), descriptionAr: ar });
+      ctaLabelAr: ar, ctaLabel2Ar: ar, titleAr: ar.slice(0, 60), descriptionAr: ar });
   };
 }
+
+const buttonsOf = (task) => [...task.matchAll(
+  /(?:is the button|, the button) "([^"]+)"/g)].map((m) => m[1]);
+
+/** A paid writer states what changed; the stand-in only says it would. */
+const answersTo = (task) => ({ answers: [...task.split('[NEW DOCUMENT]')[0]
+  .matchAll(/^([\w-]+): /gm)].map((m) => ({ point: m[1], done:
+  'Stand-in answer: rebuilt from the signed documents.' })) });
+
+/** Whole clauses of the given text up to the limit, closed by a stop. */
+function restated(task) {
+  const [, max, text] = task.match(/At most (\d+) characters\.\n([\s\S]*)/);
+  let out = '';
+  for (const p of text.trim().split(/(?<=[.;,:]) /)) {
+    if (`${out} ${p}`.trim().length < Number(max)) out = `${out} ${p}`.trim();
+  }
+  return out.replace(/[.;,:]?$/, '.');
+}
+
+const openIds = (now, by, kind) => (now.open?.(by, kind) ?? [])
+  .map((p) => p.id);
 
 const END = { reason: 'finished', turns: 1, costMicros: 0,
   usage: { inputTokens: 0, outputTokens: 0, cachedTokens: 0 } };
@@ -60,10 +85,16 @@ export function reviewingSession(client, now, log) {
       const { signs } = await import(
         '../../../tools/lib/make-testkit.mjs');
       log.push(`sign ${artifact}`);
-      return signs(client, artifact, 'pass', version).run(r);
+      // a reviewer's open notes are carried as open items
+      return signs(client, artifact, 'pass', version,
+        openIds(now, 'marketing-strategist', 'note')).run(r);
     }
     log.push(`review ${artifact}`);
-    await call(r, 'review_record', { client, ref, verdict: 'agree' });
+    const agent = artifact === 'website-brief' ? 'marketing-strategist' : '';
+    const closes = openIds(now, agent).map((point) =>
+      ({ point, how: 'fixed' }));
+    await call(r, 'review_record', { client, ref, verdict: 'agree',
+      ...(closes.length ? { closes } : {}) });
     r.emit({ kind: 'message', text: 'Reviewed.' });
     return END;
   } };

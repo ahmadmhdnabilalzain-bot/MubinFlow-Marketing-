@@ -23,11 +23,13 @@ export const today = () => uaeToday(Date.now());
 export const openItem = (item, owner = 'client') => ({ item:
   item.slice(0, 300), owner });
 
-export function envelopeOf(artifact, order, openItems = []) {
+/** `versions`: those of the signed documents actually read. */
+export function envelopeOf(artifact, order, openItems = [],
+  versions = {}) {
   return { artifact, client: order.client, version: 1, date: today(),
     author: PRODUCER[artifact], status: 'in-review', reviews: [],
     builtFrom: BUILT_FROM[artifact].map((a) =>
-      ({ artifact: a, version: 1 })), openItems, handOff: [] };
+      ({ artifact: a, version: versions[a] ?? 1 })), openItems, handOff: [] };
 }
 
 /** Text cut to a field's size: recorded, never refused. */

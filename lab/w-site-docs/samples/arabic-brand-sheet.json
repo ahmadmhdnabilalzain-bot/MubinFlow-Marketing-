@@ -1,0 +1,141 @@
+{
+ "envelope": {
+  "artifact": "arabic-brand-sheet",
+  "client": "mubinflow-ae-site",
+  "version": 1,
+  "date": "2026-12-22",
+  "author": "arabic-editor",
+  "status": "signed-off",
+  "builtFrom": [
+   {
+    "artifact": "client-brief",
+    "version": 9
+   }
+  ],
+  "reviews": [],
+  "signOff": {
+   "by": "creative-director",
+   "date": "2026-12-22"
+  },
+  "clientApproval": {
+   "name": "mubinflow-ae-site",
+   "role": "owner",
+   "date": "2026-12-22",
+   "proof": "typed \"yes\" at 2026-12-22T03:21:18.825+04:00 through the signoff command"
+  },
+  "openItems": [],
+  "handOff": []
+ },
+ "body": {
+  "clientConfirmation": {
+   "method": "You confirm the names on your page.",
+   "onlyTheirReaderCanSettle": [
+    "Whether any name should also have an Arabic form"
+   ],
+   "reader": {
+    "notKnown": "Not known: who reads Arabic on your side."
+   }
+  },
+  "latinNamesInArabicLines": {
+   "handlesHashtagsAndAddresses": "Addresses and handles left to right.",
+   "placement": "Inside the Arabic line, where the name falls in the sentence.",
+   "punctuation": "Arabic punctuation around it, never inside the name."
+  },
+  "namesAndTerms": [
+   {
+    "arabicForm": "MubinFlow",
+    "confirmation": {
+     "notKnown": "Not known: you confirm it on your page."
+    },
+    "inAnArabicLine": "Kept in Latin letters as written, never translated or transliterated.",
+    "kind": "brand",
+    "latinForm": "MubinFlow",
+    "saidAs": "MubinFlow"
+   },
+   {
+    "arabicForm": "MubinFlow - Insurance Brokers",
+    "confirmation": {
+     "notKnown": "Not known: you confirm it on your page."
+    },
+    "inAnArabicLine": "Kept in Latin letters as written, never translated or transliterated.",
+    "kind": "product",
+    "latinForm": "MubinFlow - Insurance Brokers",
+    "saidAs": "MubinFlow - Insurance Brokers"
+   },
+   {
+    "arabicForm": "MubinFlow - Marketing",
+    "confirmation": {
+     "notKnown": "Not known: you confirm it on your page."
+    },
+    "inAnArabicLine": "Kept in Latin letters as written, never translated or transliterated.",
+    "kind": "product",
+    "latinForm": "MubinFlow - Marketing",
+    "saidAs": "MubinFlow - Marketing"
+   }
+  ],
+  "numbersAndFormats": {
+   "calendars": "Gregorian calendar.",
+   "digits": "western",
+   "digitsRule": "Western digits everywhere, on screen and in links.",
+   "formats": [
+    {
+     "kind": "date",
+     "readAloud": "Day, month, year",
+     "written": "21/12/2026"
+    },
+    {
+     "kind": "time",
+     "readAloud": "24-hour clock, UAE time",
+     "written": "14:30"
+    },
+    {
+     "kind": "price",
+     "readAloud": "Prices are not published",
+     "written": "No price is shown"
+    },
+    {
+     "kind": "phone",
+     "readAloud": "Country code first",
+     "written": "+971 4 000 0000"
+    },
+    {
+     "kind": "percentage",
+     "readAloud": "Figure then sign",
+     "written": "50%"
+    },
+    {
+     "kind": "unit",
+     "readAloud": "Figure then unit",
+     "written": "5 km"
+    }
+   ]
+  },
+  "register": {
+   "address": "plural",
+   "addressRule": "Speak to the business, plural.",
+   "channels": [
+    {
+     "channel": "Website",
+     "register": "msa",
+     "sampleLine": "حدّثنا عن نشاطك التجاري، وسنرد عليك خلال يوم عمل واحد.",
+     "whereAndWhy": "All pages: one register read by every Arabic reader in the UAE."
+    }
+   ],
+   "greetingsAndOccasions": "No greeting or occasion line on the site."
+  },
+  "wordsNotUsed": [
+   {
+    "gloss": "customer records software",
+    "reason": "Each product is an all-in-one system for its sector; it is never called by this name.",
+    "useInstead": "The all-in-one system for the sector",
+    "word": "CRM"
+   },
+   {
+    "gloss": "resource planning software",
+    "reason": "Each product is an all-in-one system for its sector; it is never called by this name.",
+    "useInstead": "The all-in-one system for the sector",
+    "word": "ERP"
+   }
+  ]
+ }
+}

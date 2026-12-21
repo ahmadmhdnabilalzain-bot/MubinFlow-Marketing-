@@ -1,0 +1,105 @@
+// The free guard of the website documents (W-SITE-DOCS): all the signed
+// brief names must be in the document, or the make is refused before any
+// review is paid. It reads the signed documents, never what was built.
+import fs from 'node:fs';
+import { intakeFile } from './need-sources.mjs';
+import { suiteRecordOf } from './visual-flow-council.mjs';
+import { briefPages, shortOf } from './site-source.mjs';
+
+const list = (v) => (Array.isArray(v) ? v : []);
+const flat = (t) => String(t).toLowerCase().replace(/\s+/g, ' ');
+const words = (t) => new Set(flat(t).match(/[a-z]{4,}/g) ?? []);
+
+/** What the signed documents name. */
+export function expectedOf(order) {
+  const rec = list(order.records).findLast((r) => r.artifact
+    === 'client-brief' && r.files?.[0] && fs.existsSync(r.files[0]));
+  const brief = rec ? JSON.parse(fs.readFileSync(rec.files[0], 'utf8')).body
+    : {};
+  const footer = list(intakeFile(order)?.deliverables?.list)
+    .find((d) => /^Footer:/i.test(d)) ?? '';
+  const named = briefPages(brief);
+  return { pages: named.map((p) => p.name),
+    sections: named.flatMap((p) => p.sections.map((s) =>
+      ({ page: p.name, section: s }))),
+    footer: [...footer.matchAll(/"([^"]+)"/g)].map((m) => m[1]),
+    bans: list(brief.brandAndAssets?.forbiddenClaims),
+    products: list(suiteRecordOf(order)?.live),
+    goals: list(brief.snapshot?.revenueDrivers) };
+}
+
+const missing = (kind, items, text) => items.filter((x) => !flat(text)
+  .includes(flat(x))).map((x) => `site-guard: ${kind} "${x}" of the signed `
+  + 'brief is not in the document');
+
+/** Every string, to find text cut off. */
+const strings = (v) => (typeof v === 'string' ? [v]
+  : v && typeof v === 'object' ? Object.values(v).flatMap(strings) : []);
+
+const cuts = (body) => strings(body).filter((s) => /…\s*$/.test(s))
+  .map((s) => `site-guard: text is cut: "...${s.slice(-60)}"`);
+
+/** A ban is held when a row keeps most of its words. */
+const held = (ban, rows) => {
+  const want = [...words(ban.replace(/\bheadline\b/gi, 'lead'))];
+  return rows.some((r) => {
+    const has = words(r);
+    return want.filter((w) => has.has(w)).length >= want.length * 0.6;
+  });
+};
+
+function briefFaults(body, e) {
+  const names = list(body.pages).map((p) => p.name);
+  const about = (s) => list(body.pages).find((p) => p.name === s.page);
+  return [...missing('page', e.pages, names.join(' | ')),
+    ...e.sections.filter((s) => !flat(JSON.stringify(about(s) ?? ''))
+      .includes(flat(s.section))).map((s) => `site-guard: section "${
+      s.section}" of ${s.page} is not in the document`),
+    ...missing('footer line', e.footer, body.limits?.tech ?? ''),
+    ...e.bans.filter((b) => !held(b, list(body.limits?.outOfScope)))
+      .map((b) => `site-guard: ban "${b}" of the signed brief is not in `
+        + 'the document'),
+    ...missing('product', e.products, JSON.stringify(body)),
+    ...e.goals.filter((g) => !/request|enquir|demo|lead|contact/i.test(g))
+      .filter((g) => !list(body.goals).some((x) => !x.primary
+        && flat(x.goal).includes(flat(g))))
+      .map((g) => `site-guard: goal "${g}" is not a second goal`),
+    ...list(body.pages).filter((p) => !/[.!?]$/.test(p.purpose ?? ''))
+      .map((p) => `site-guard: the purpose of ${p.name} is cut`)];
+}
+
+const copyPagesFaults = (body, e, skip) => {
+  const shown = list(body.pages).map((p) => p.path);
+  const want = e.pages.filter((p) => !skip.includes(p));
+  const home = list(body.pages).find((p) => p.path === '/');
+  return [...want.filter((p) => !shown.includes(p === 'Home' ? '/'
+    : `/${p.toLowerCase().replace(/[^a-z0-9]+/g, '-')}`))
+    .map((p) => `site-guard: page "${p}" of the signed brief has no copy`),
+  ...missing('footer line', e.footer, home?.english ?? ''),
+  ...missing('product', e.products, JSON.stringify(body)),
+  ...e.products.filter((n) => !list(home?.callsToAction).some((c) =>
+    flat(c.destination).includes(flat(shortOf(n)).replace(/ /g, '-'))
+    || /client-app/.test(c.destination)))
+    .map((n) => `site-guard: home has no action for ${n}`)];
+};
+
+const OF = {
+  'website-brief': briefFaults,
+  'measurement-plan': (body, e) => [...missing('page', e.pages,
+    body.events?.expected ?? ''), ...missing('product', e.products,
+    JSON.stringify(body)), ...e.products.filter(() => e.goals.length > 1)
+    .length && !/client app/i.test(JSON.stringify(body.kpiMap))
+    ? ['site-guard: the client app start is not measured'] : []],
+  'arabic-brand-sheet': (body, e) => missing('product', e.products,
+    JSON.stringify(body.namesAndTerms ?? [])),
+};
+
+/** Why `document` leaves out what the signed brief names; [] when not.
+ * `skip`: legal pages the order holds no text for. */
+export function guardFaults(order, artifact, document, skip = []) {
+  const e = expectedOf(order);
+  if (e.pages.length === 0) return cuts(document.body);
+  const own = artifact === 'website-copy'
+    ? copyPagesFaults(document.body, e, skip) : OF[artifact](document.body, e);
+  return [...own, ...cuts(document.body)];
+}
