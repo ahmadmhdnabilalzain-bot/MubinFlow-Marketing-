@@ -1,7 +1,7 @@
 // What every family shares: the scene and camera, the lights set from
 // the hour, the fog, and the sky dome (a gradient, a sun and stars).
 import type * as ThreeNs from "three";
-import { lightingAt } from "./time";
+import { lightingFor } from "./rigs";
 import { cameraAt, type PathSpec } from "./path";
 import type { EnvOptions, EnvScene, FamilyId, Lighting, Three }
   from "./types";
@@ -17,7 +17,7 @@ export interface Base {
 
 export function makeBase(T: Three, opts: EnvOptions, fogNear: number,
   fogFar: number): Base {
-  const lighting = lightingAt(opts.time);
+  const lighting = lightingFor(opts);
   const scene = new T.Scene();
   scene.background = new T.Color(lighting.horizon);
   scene.fog = new T.Fog(lighting.fog, fogNear, fogFar);
@@ -31,7 +31,15 @@ export function makeBase(T: Three, opts: EnvOptions, fogNear: number,
   sun.position.copy(sunDir).multiplyScalar(50);
   scene.add(sun, new T.HemisphereLight(lighting.zenith, lighting.fog,
     lighting.ambient * 3));
+  if (lighting.rim > 0) scene.add(rimLight(T, lighting, sunDir));
   return { scene, camera, lighting, sun, sunDir, opts };
+}
+
+/** A back light on the side opposite the sun: it edges the pieces. */
+function rimLight(T: Three, l: Lighting, sunDir: ThreeNs.Vector3) {
+  const rim = new T.DirectionalLight(l.rimColour, l.rim * 1.2);
+  rim.position.set(-sunDir.x * 40, 14, 30);
+  return rim;
 }
 
 const DOME_VERT = `varying vec3 vDir;

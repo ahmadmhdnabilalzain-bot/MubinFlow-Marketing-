@@ -3,6 +3,8 @@
 import type { WebGLRenderer } from "three";
 import { buildEnvironment } from "./scene";
 import { budgetSize } from "./budget";
+import { reflective } from "./finishes";
+import { environmentMap } from "./reflect";
 import type { EnvOptions, EnvScene, FamilyId, Three } from "./types";
 
 export interface EnvRenderer {
@@ -24,6 +26,9 @@ export function envRenderer(T: Three, canvas: HTMLCanvasElement,
     antialias: !phone, preserveDrawingBuffer: true });
   gl.toneMapping = T.ACESFilmicToneMapping;
   gl.toneMappingExposure = 1;
+  // chrome, lacquer and brushed metal need a world to reflect
+  if (options.finish && reflective(options.finish))
+    scene.scene.environment = environmentMap(T, gl, scene.lighting);
   const frame = (seconds: number, progress: number) => {
     scene.update(seconds);
     scene.place(progress);
