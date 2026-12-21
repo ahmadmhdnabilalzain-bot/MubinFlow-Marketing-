@@ -24,12 +24,12 @@
   },
   {
    "id": "HANDOVER.md",
-   "rules": 5,
+   "rules": 4,
    "kinds": "all",
    "words": [
     "Rule 4uw: the lead pushes this file at least every 30 ",
-    "minutes while ⏎ the banned three.js classes), ",
-    "FIX-STUDIO-RENDERED, gap-lib-pick part"
+    "minutes while ⏎ refuses a missing ref (two silent ",
+    "non-merges caught). Website door"
    ],
    "check": "review",
    "reasonKey": "guidance",

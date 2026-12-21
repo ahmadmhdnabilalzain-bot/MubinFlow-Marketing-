@@ -23,7 +23,7 @@ Ingest journal: 12 ingests on 2026-12-20, 2026-12-21.
 
 ## What it includes
 
-2079 sources, 12526 KB.
+2079 sources, 12527 KB.
 
 | segment | sources | size |
 | --- | --- | --- |
@@ -32,7 +32,7 @@ Ingest journal: 12 ingests on 2026-12-20, 2026-12-21.
 | taste | 40 | 125 KB |
 | studies | 829 | 4449 KB |
 | review-bar | 214 | 1190 KB |
-| order-steps | 21 | 135 KB |
+| order-steps | 21 | 136 KB |
 
 - rules: Ban lists, standards and owner rules binding every output
 - craft: How the work is made: playbooks, frameworks, matrices
@@ -43,7 +43,7 @@ Ingest journal: 12 ingests on 2026-12-20, 2026-12-21.
 
 ## Common knowledge copied into it
 
-1776 sources (10532 KB) are common to every service and copied into this one;
+1776 sources (10531 KB) are common to every service and copied into this one;
 208 (1298 KB) are shared with some services; 95 (704 KB) are this service's
 own.
 - docs/standards/judge-standards.md (146 KB)
@@ -57,7 +57,7 @@ own.
 The door: every call of the service carries 28 rule and order-step files
 whole, then the map of the six segments, as one stable prefix before the cache
 boundary. Maker, reviewer, judge and chat seats carry the same prefix.
-Rule cards: 97 cards of 78 owner rules (8774 characters) bind this service;
+Rule cards: 107 cards of 78 owner rules (9877 characters) bind this service;
 the doors carry the cards.
 Retrieval: the passages that match the task ride in the message, after the
 cached prefix; a seat with a shell may open a segment or read a source.
@@ -99,10 +99,10 @@ Left out of the pool on purpose:
 
 | part | characters | tokens (about) |
 | --- | --- | --- |
-| stable door prefix (cached) | 253937 | 63484 |
+| stable door prefix (cached) | 255120 | 63780 |
 | pack list after it | 462 | 116 |
 
-By size, 90.2 per cent of a call is the stable prefix, which a warm call reads
+By size, 90.3 per cent of a call is the stable prefix, which a warm call reads
 from the cache; the rest is a 2,000 character message and about 25000
 characters of passages found for the task.
 
