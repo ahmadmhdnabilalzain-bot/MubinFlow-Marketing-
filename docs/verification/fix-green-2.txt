@@ -1,0 +1,45 @@
+FIX-GREEN-2 results (no spend: every seat and network call replaced)
+
+1. Arabic gate. tools/arabic-bypass.test.mjs failed on four files:
+   org/web-blocks.json, tools/lib/social-film-cases.mjs,
+   tools/live/web-blocks/fixtures.mjs, tools/seat-sees-social-live.mjs.
+   The last three are test cases, a live fixture and a made-up client:
+   sample rules in tools/lib/arabic-scope.mjs. The catalogue holds one
+   Arabic word, the particle block's sample word, and a new test holds
+   it to that word. Result: tools/arabic-bypass.test.mjs 6 pass, 0 fail.
+2. Generation loop. tools/gen-loop-scan.test.mjs listed 11 problems.
+   - tools/lib/social-people.mjs: a product path. falDoor now makes
+     each frame through generateWith (draft, review, adjust, render).
+     New test tools/social-people-loop.test.mjs: 2 fail before, 2 pass
+     after, with a planted held review.
+   - packages/host-prod/src/model-ask.ts: already runs generateWith in
+     askOf; it replaces runner-wiring.ts in the routes (that file only
+     imports askOf now). readerOf is a judge.
+   - dialogue-shot.ts, dub-relip.ts: typed seams with no route calling
+     them; listed with the render seams, and a new test fails if any
+     file outside media-gen calls runDialogueShot or dubThenRelip.
+   - live proofs (depth-relight, seat-sees-social, seat-sees-website,
+     social-video, web-assemble) and the door A/B harness: not
+     generation, listed with a reason. No product path added to a list.
+   Result: 6 of 6 loop scan tests pass (the open list is unchanged).
+3. Removed models. The pool baseline names reference films only;
+   samples-cinema-kling-2.md and -3.md describe public feed shots and
+   teach no agent to use the model. org/pool-baseline.json and
+   org/rival-gaps/ are exempt in org/gen-models.json with reasons.
+   New test: the real exemptions lift those two and still catch a
+   removed model in org/, packages/*/src and tools. Result: pass.
+4. Typecheck. site-runtime web-b-alpha-review test: observer helper.
+   video-tools run-refusal test: timeoutMs only when set. Both
+   packages typecheck with exit 0; their vitest files pass (3, 12).
+5. Spelling. hunspell was not installed; installed it, ran
+   npm run arabic: 2 findings, as briefed. Corrected the two words to
+   the dictionary form. npm run arabic: 2142 lines, 0 findings.
+
+After the second merge of the base branch
+Three files arrived on the base with client-facing Arabic the gate does
+not know: site-runtime src/fx/globe/uae-map.ts, micro-tactile/copy.ts
+and webcam-grid/texts.ts. They are another unit's words and belong in
+org/client-arabic/ (gated); not done here. Two new live scripts
+(web-adapters-live, web-reach-stage-live) and the digit and lab files
+(scrub.ts, page-entry.ts) are classified. arabic-bypass fails on the
+three until they move.

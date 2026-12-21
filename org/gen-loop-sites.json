@@ -65,10 +65,10 @@
   },
   {
    "files": [
-    "packages/host-prod/src/runner-wiring.ts"
+    "packages/host-prod/src/model-ask.ts"
    ],
    "kind": "text",
-   "why": "search seat text"
+   "why": "search and ads seat text: askOf runs generateWith"
   },
   {
    "files": [
@@ -111,6 +111,13 @@
    ],
    "kind": "text",
    "why": "talks to the client: the loop, not held"
+  },
+  {
+   "files": [
+    "tools/lib/social-people.mjs"
+   ],
+   "kind": "picture",
+   "why": "people frames: the loop, Nano Banana 3 render"
   }
  ],
  "open": [

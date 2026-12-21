@@ -41,6 +41,13 @@ const webm = { canPlayType: (t: string) => (t === WEBM_TYPE ? "probably"
   : "") };
 const sources = { webm: "/a.webm", poster: "/p.webp" };
 
+/** The one observer the page made; a test that finds none fails. */
+function observer(d: ReturnType<typeof dom>) {
+  const o = d.seen[0];
+  if (!o) throw new Error("the page made no observer");
+  return o;
+}
+
 describe("the video loop follows the screen", () => {
   it("is paused when the last report says off screen", () => {
     const d = dom();
@@ -48,14 +55,14 @@ describe("the video loop follows the screen", () => {
     const v = d.videos[0];
     const before = v.paused;
     // two reports reach the page together: it came into view, then left
-    d.seen[0].cb([{ isIntersecting: true }, { isIntersecting: false }]);
+    observer(d).cb([{ isIntersecting: true }, { isIntersecting: false }]);
     expect(v.paused).toBeGreaterThan(before);
   });
   it("plays when the last report says on screen", () => {
     const d = dom();
     mountAlpha(d.host, env, { sources, alt: "ring", support: webm });
     const v = d.videos[0];
-    d.seen[0].cb([{ isIntersecting: false }, { isIntersecting: true }]);
+    observer(d).cb([{ isIntersecting: false }, { isIntersecting: true }]);
     const played = v.played;
     expect(played).toBeGreaterThanOrEqual(2);
     expect(v.paused).toBe(0);

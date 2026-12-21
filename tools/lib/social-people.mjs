@@ -118,39 +118,65 @@ const MAKE = 'google/nano-banana-3';
 const EDIT = 'google/nano-banana-3/edit';
 const here = new URL('../../', import.meta.url);
 
-/** The real door: one frame through the typed fal path of
- * packages/media-gen (the plan is checked and priced first, the call is
- * metered and capped by the usage gateway). `job` and `dir` are the
- * order's; `d.run` and `d.http` replace the network (tests). Returns
- * `{ make, edit }` for `makePeopleSet`. */
+/** The real door: one frame through the five-step loop (LEDGER 4ty).
+ * Sonnet writes the frame's prompt, the typed fal path of
+ * packages/media-gen renders it (the plan is checked and priced first,
+ * the call is metered and capped by the usage gateway), Opus reviews
+ * the render, Sonnet adjusts, the final render is made. While the
+ * review is held (4ts) nothing is final and the frame is a stand-in.
+ * `job` and `dir` are the order's; `d.run` and `d.http` replace the
+ * network, `d.media` the media-gen module and `d.ask` the seat
+ * (tests). Returns `{ make, edit }` for
+ * `makePeopleSet`. */
 export function falDoor({ job, dir, planId, ...d }) {
-  const call = async (endpoint, prompt, ratio, uploads) => {
+  const render = async (endpoint, ratio, uploads, plan, stage, pid) => {
     const u = await import('./usage.mjs');
     u.writeCap(dir, d.capUsd ?? 1);
-    const m = await import(new URL('packages/media-gen/src/index.ts',
-      here).href);
-    const { motionNoteCheck } = await import(new URL(
-      'packages/host-prod/src/note-source.ts', here).href);
-    const check = d.check ?? await motionNoteCheck()('agency');
+    const m = d.media ?? await import(new URL(
+      'packages/media-gen/src/index.ts', here).href);
+    const check = d.check ?? await (await import(new URL(
+      'packages/host-prod/src/note-source.ts', here).href))
+      .motionNoteCheck()('agency');
     if (!check) throw new Error('the reference notes are not on disk');
     const ups = uploads.map((r) => m.makeUpload('image_urls', r.label,
       r.bytes));
     const badUp = ups.find((x) => x.ok === false);
     if (badUp) throw new Error(`reference refused: ${badUp.message}`);
-    const op = m.planFalEndpoint(endpoint, { prompt, aspect_ratio: ratio,
-      resolution: '1K', num_images: 1, output_format: 'png' },
+    const op = m.planFalEndpoint(endpoint, { prompt: plan,
+      aspect_ratio: ratio, resolution: '1K', num_images: 1,
+      output_format: 'png' },
     { check, uploads: ups, facts: { inputPictures: ups.length } });
     if (op.ok === false) throw new Error(`plan refused: ${op.message}`);
     const ctx = { client: 'agency', key: 'x', http: d.http ?? u.gatedHttp,
       timeoutMs: 600_000, filmDelivery: 'inline', ceilings: {},
       sleep: (ms) => new Promise((r) => setTimeout(r, ms)),
-      references: [], planId };
-    const got = await u.withUsage({ job, step: 'social-people',
-      role: 'media-generation', service: 'social-content', planId },
-    () => (d.run ?? m.runFalOp)(ctx, op));
+      references: [], planId: pid ?? planId };
+    const got = await u.withUsage({ job, step: `social-people-${stage}`,
+      role: 'media-generation', service: 'social-content',
+      planId: pid ?? planId }, () => (d.run ?? m.runFalOp)(ctx, op));
     if (got.ok === false) throw new Error(got.message);
     if (!got.files?.[0]) throw new Error('no picture came back');
-    return { bytes: Buffer.from(got.files[0]), costUsd: got.cost / 1e6 };
+    const bytes = Buffer.from(got.files[0]);
+    return { content: bytes, files: [{ name: 'picture.png', bytes }],
+      note: 'the picture', costUsd: got.cost / 1e6,
+      model: 'nano_banana_3', route: 'fal' };
+  };
+  const call = async (endpoint, prompt, ratio, uploads) => {
+    const { generateWith } = await import('./gen-loop-ports.mjs');
+    const { withUsage } = await import('./usage.mjs');
+    const { claudeAsk } = await import('./claude-ask.mjs');
+    const ask = d.ask ?? ((c) => withUsage({ job, step: `social-people-${
+      c.step}`, role: 'media-generation', service: 'social-content' },
+    () => claudeAsk(c)));
+    const r = await generateWith({ id: `${job}:people`, kind: 'picture',
+      service: 'social', madeBy: 'gateway',
+      premakeConfig: d.premake, task: 'Write the full prompt '
+        + 'of one picture of a person. Answer with the prompt only.\n\n'
+        + prompt }, ask, { config: d.config, render: ({ plan, stage,
+      planId: pid }) => render(endpoint, ratio, uploads, plan, stage,
+      pid) });
+    if (r.held) throw new Error('review held (4ts): the frame is a stand-in');
+    return { bytes: r.content, costUsd: r.costUsd };
   };
   return {
     make: ({ prompt, ratio }) => call(MAKE, prompt, ratio, []),

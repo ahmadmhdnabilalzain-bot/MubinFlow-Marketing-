@@ -74,3 +74,13 @@ test('4me: the queued list is the one the queue document names', () => {
     assert.ok(doc.includes(`\`${f}\``), `${f} is not in the queue document`);
   }
 });
+
+test('FIX-GREEN-2: the generated block catalogue holds one sample word',
+  () => {
+    const file = path.join(ROOT, 'org/web-blocks.json');
+    const letters = fs.readFileSync(file, 'utf8')
+      .match(/[\u0600-\u06FF]+/g) ?? [];
+    assert.deepEqual(letters, [String.fromCharCode(0x62f, 0x628, 0x64a)],
+      'org/web-blocks.json may hold only the particle sample word');
+    assert.equal(ruleOf('org/web-blocks.json').kind, 'sample');
+  });
