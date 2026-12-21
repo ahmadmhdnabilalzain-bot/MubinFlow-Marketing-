@@ -63,7 +63,9 @@ const SYSTEM = 'You are the Web Developer of a UAE marketing agency. '
   + 'landmarks, a visible '
   + 'focus ring, responsive from 320 px to 1440 px, text contrast at '
   + 'least 4.5:1, no script of your own (no <script>, no on-event '
-  + 'attribute, no javascript: link), no lorem ipsum, no placeholder '
+  + 'attribute, no javascript: link), no canonical, icon or og: tag (the '
+  + 'build adds the address tags and the share picture), no lorem '
+  + 'ipsum, no placeholder '
   + 'text, no claim of compliance, certification or regulator '
   + 'acceptance. You may place blocks from the block list you are given '
   + '(LEDGER 4vy): a block is a <div data-mf-block="<id>" '
@@ -116,7 +118,7 @@ export function pageFaults(html) {
     out.push('a script (an event attribute or javascript: link)');
   }
   if (html.length < 2000) out.push('too short');
-  out.push(...answerBlockFaults(html));
+  out.push(...answerBlockFaults(html, false));
   return out;
 }
 

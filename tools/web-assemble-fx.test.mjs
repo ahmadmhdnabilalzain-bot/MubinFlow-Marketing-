@@ -222,3 +222,17 @@ test('a mount inside another mount fallback is refused in words',
     assert.match(JSON.stringify(a.faults),
       /placed inside its fallback; place blocks side by side/);
   });
+
+test('a picture with no alt text is refused in words, not by the gate',
+  async () => {
+    const mount = (alt) => '<div data-mf-block="cursor-image" '
+      + 'data-mf-props=\'{"mode":"trail"}\'><img src="media/shop.png" '
+      + `width="10" height="10"${alt}></div>`;
+    const bad = await run(pageOf([], mount(' alt=""')));
+    assert.equal(bad.ok, false);
+    assert.match(bad.faults.join(' '), /cursor-image: a picture has no alt/);
+    const none = await run(pageOf([], mount('')));
+    assert.match(none.faults.join(' '), /has no alt text/);
+    const good = await run(pageOf([], mount(' alt="A print on the wall"')));
+    assert.equal(good.ok, true, JSON.stringify(good.faults));
+  });

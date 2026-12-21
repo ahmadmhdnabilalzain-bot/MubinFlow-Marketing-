@@ -392,6 +392,7 @@
     "tools/seat-sees-website-live.mjs",
     "tools/social-video-live.mjs",
     "tools/web-assemble-live.mjs",
+    "tools/web-orders-live.mjs",
     "tools/web-adapters-live.mjs",
     "tools/web-reach-stage-live.mjs",
     "tools/web-capc-wire-live.mjs",

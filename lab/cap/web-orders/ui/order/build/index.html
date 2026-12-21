@@ -1,0 +1,277 @@
+<!doctype html>
+<html lang="en" dir="ltr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Dunes Cycles | Bike Workshop and Friday Desert Rides, Dubai</title>
+<meta name="description" content="Dunes Cycles is a bicycle workshop in Al Quoz,
+Dubai. Book a bike service or a place on our Friday desert ride for riders in
+Dubai, Sharjah and Abu Dhabi.">
+<style>
+:root{
+  --ink:#1B2225;
+  --paper:#EEE9DF;
+  --accent:#D9822B;
+  --ring:#1B2225;
+  --step-1:0.5rem;
+  --step-2:1rem;
+  --step-3:1.5rem;
+  --step-4:2rem;
+  --step-5:3rem;
+  --step-6:6rem;
+  --radius:8px;
+}
+*,*::before,*::after{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{
+  margin:0;
+  background:var(--paper);
+  color:var(--ink);
+  font-family:"Inter","Helvetica Neue",system-ui,sans-serif;
+  font-size:1.125rem;
+  line-height:1.6;
+  font-weight:400;
+  font-variant-numeric:tabular-nums;
+}
+::selection{background:var(--accent);color:var(--ink)}
+a{color:inherit}
+:focus-visible{outline:2px solid var(--ring);outline-offset:4px}
+.dark{--ring:var(--paper)}
+.sr{position:absolute;inline-size:1px;block-size:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+.skip{position:absolute;inset-inline-start:var(--step-2);inset-block-start:var(--step-2);padding:var(--step-1)
+var(--step-2);background:var(--ink);color:var(--paper);transform:translateY(-200%)}
+.skip:focus{transform:none}
+.progress{min-block-size:4px;color:transparent}
+.wrap{max-inline-size:72rem;margin-inline:auto;padding-inline:var(--step-3)}
+header.site{border-block-end:0.5px solid rgba(27,34,37,.14)}
+header.site
+.wrap{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:var(--step-2);padding-block:var(--step-2)}
+.wordmark{font-weight:600;font-size:1.25rem;text-decoration:none;letter-spacing:-0.01em}
+nav
+ul{display:flex;flex-wrap:wrap;gap:var(--step-3);list-style:none;margin:0;padding:0}
+nav
+a{display:inline-flex;align-items:center;min-block-size:2.75rem;text-decoration:none;font-size:1rem;font-weight:500}
+nav a:hover{opacity:.7}
+.hero-wrap{background:var(--ink);color:var(--paper)}
+.hero{position:relative;min-block-size:min(100dvh,44rem);display:block}
+.hero-inner{position:relative;max-inline-size:72rem;margin-inline:auto;padding:var(--step-6)
+var(--step-3)}
+h1{
+  font-weight:600;
+  font-size:clamp(2.5rem,7vw,5rem);
+  line-height:1.05;
+  letter-spacing:-0.03em;
+  margin:0 0 var(--step-3);
+  text-wrap:balance;
+  max-inline-size:14ch;
+}
+h2{
+  font-weight:600;
+  font-size:clamp(1.75rem,4vw,2.75rem);
+  line-height:1.15;
+  letter-spacing:-0.02em;
+  margin:0 0 var(--step-3);
+  text-wrap:balance;
+  max-inline-size:22ch;
+}
+h3{font-weight:500;font-size:1.25rem;line-height:1.3;margin:0 0 var(--step-1)}
+p{margin:0 0 var(--step-3);max-inline-size:62ch}
+.answer{font-size:1.25rem}
+.actions{display:flex;flex-wrap:wrap;gap:var(--step-2);margin-block:var(--step-4)
+var(--step-3)}
+.btn{
+  display:inline-flex;align-items:center;justify-content:center;
+  min-block-size:2.75rem;padding:var(--step-1) var(--step-3);
+  border-radius:var(--radius);
+  font-weight:600;font-size:1rem;text-decoration:none;
+  transition:transform 150ms ease-out,opacity 150ms ease-out;
+}
+.btn:hover{opacity:.88}
+.btn:active{transform:scale(.985)}
+.btn-primary{background:var(--accent);color:var(--ink)}
+.btn-quiet{background:transparent;color:var(--paper);box-shadow:inset 0 0 0 1px
+rgba(238,233,223,.45)}
+.proof{font-size:1rem;color:rgba(238,233,223,.8);margin:0}
+section.band{padding-block:var(--step-6)}
+section.band.dark{background:var(--ink);color:var(--paper)}
+.tension{margin-block-start:var(--step-4);max-inline-size:36rem}
+.tension label{display:block;font-weight:500;margin-block-end:var(--step-1)}
+.tension
+input[type="range"]{inline-size:100%;min-block-size:2.75rem;accent-color:var(--accent)}
+.tension-line{
+  margin:var(--step-2) 0 0;
+  padding-inline-start:calc(var(--mf-v-tension,5) * 8px);
+  font-weight:500;
+}
+.ride{display:grid;grid-template-columns:1fr;gap:var(--step-5);margin-block-start:var(--step-4)}
+@media (min-width:56rem){.ride{grid-template-columns:1fr
+1.4fr;align-items:start}}
+.status p,.card p{margin-block-end:var(--step-1)}
+.facts{display:grid;grid-template-columns:1fr;gap:var(--step-3);margin:var(--step-4)
+0 0;padding:0}
+@media (min-width:48rem){.facts{grid-template-columns:1fr 1fr 1fr}}
+.facts
+dt{font-size:.875rem;font-weight:600;text-transform:uppercase;letter-spacing:.1em;margin-block-end:var(--step-1)}
+.facts dd{margin:0;font-size:1.125rem}
+footer.site{background:var(--ink);color:var(--paper);padding-block:var(--step-5)}
+footer.site
+.wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:var(--step-3)}
+footer.site p{margin:0;font-size:1rem}
+footer.site
+ul{display:flex;flex-wrap:wrap;gap:var(--step-3);list-style:none;margin:0;padding:0}
+footer.site a{display:inline-flex;align-items:center;min-block-size:2.75rem}
+@media (prefers-reduced-motion:reduce){
+  *,*::before,*::after{transition:none!important;animation:none!important}
+}
+@media (max-width:30rem){
+  .hero-inner{padding-block:var(--step-5)}
+  section.band{padding-block:var(--step-5)}
+}
+</style>
+<meta http-equiv="Content-Security-Policy"
+ content="default-src 'none'; script-src
+'sha256-b44h0JAWYjZszo6Z/ikoRF4B/CZh71MOKuRN6oSpOAk='; style-src
+'unsafe-inline'; img-src 'self' data: blob:; media-src 'self' blob:; connect-src
+'self' blob: data:; font-src 'self' data:; worker-src blob:; base-uri 'none';
+form-action 'self'">
+<script src="mf-runtime.js" defer
+ integrity="sha256-b44h0JAWYjZszo6Z/ikoRF4B/CZh71MOKuRN6oSpOAk="></script>
+<link rel="canonical" href="https://dunes-cycles.example/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Dunes Cycles">
+<meta property="og:locale" content="en_AE">
+<meta property="og:url" content="https://dunes-cycles.example/">
+<meta property="og:title" content="Dunes Cycles | Bike Workshop and Friday
+Desert Rides, Dubai">
+<meta property="og:description" content="Dunes Cycles is a bicycle workshop in
+Al Quoz, Dubai. We service and build bikes by hand, and every Friday we lead a
+desert ride. Book a service slot or">
+<meta property="og:image"
+content="https://dunes-cycles.example/dunes-cycles-hero-picture.png">
+<meta property="og:image:alt" content="Dunes Cycles hero picture">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Dunes Cycles | Bike Workshop and Friday
+Desert Rides, Dubai">
+<meta name="twitter:description" content="Dunes Cycles is a bicycle workshop in
+Al Quoz, Dubai. We service and build bikes by hand, and every Friday we lead a
+desert ride. Book a service slot or">
+<meta name="twitter:image"
+content="https://dunes-cycles.example/dunes-cycles-hero-picture.png">
+<script
+type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Organization","@id":"https://dunes-cycles.example/#organization","name":"Dunes\u0020Cycles","url":"https://dunes-cycles.example","brand":{"@id":"https://dunes-cycles.example/#brand"}},{"@type":"Brand","@id":"https://dunes-cycles.example/#brand","name":"Dunes\u0020Cycles"},{"@type":"WebSite","@id":"https://dunes-cycles.example/#website","name":"Dunes\u0020Cycles","url":"https://dunes-cycles.example/","inLanguage":["en"],"publisher":{"@id":"https://dunes-cycles.example/#organization"}},{"@type":"WebPage","@id":"https://dunes-cycles.example/#webpage","url":"https://dunes-cycles.example/","name":"Dunes\u0020Cycles\u0020|\u0020Bike\u0020Workshop\u0020and\u0020Friday\u0020Desert\u0020Rides,\u0020Dubai","description":"Dunes\u0020Cycles\u0020is\u0020a\u0020bicycle\u0020workshop\u0020in\u0020Al\u0020Quoz,\u0020Dubai.\u0020We\u0020service\u0020and\u0020build\u0020bikes\u0020by\u0020hand,\u0020and\u0020every\u0020Friday\u0020we\u0020lead\u0020a\u0020desert\u0020ride.\u0020Book\u0020a\u0020service\u0020slot\u0020or","inLanguage":"en","isPartOf":{"@id":"https://dunes-cycles.example/#website"},"publisher":{"@id":"https://dunes-cycles.example/#organization"}}]}</script>
+</head>
+<body id="top">
+<a class="skip" href="#main">Skip to content</a>
+
+<div data-mf-block="site-utils" class="progress"
+ data-mf-at="0"
+ data-mf-props='{"mode":"progress","colour":"#D9822B","height":4,"radius":28}'><span
+class="sr">Reading progress</span></div>
+
+<header class="site">
+  <div class="wrap">
+    <a class="wordmark" href="#top">Dunes Cycles</a>
+    <nav aria-label="Main">
+      <ul>
+        <li><a href="#service">How a service works</a></li>
+        <li><a href="#friday-ride">Friday ride</a></li>
+        <li><a href="#workshop">Workshop</a></li>
+      </ul>
+    </nav>
+  </div>
+</header>
+
+<main id="main">
+  <div class="hero-wrap dark">
+    <div class="hero" data-mf-block="shader-extra"
+ data-mf-at="1"
+ data-mf-props='{"shader":"grid-dot-orbit","speed":0.5,"scale":1,"intensity":0.6,"maxDpr":1.5,"colour1":"#D9822B","colour2":"#EEE9DF"}'>
+      <div class="hero-inner">
+        <h1>We tune bikes for the dunes.</h1>
+        <p class="answer">Dunes Cycles is a bicycle workshop in Al Quoz, Dubai.
+We service and build bikes by hand, and every Friday we lead a desert ride. Book
+a service slot or reserve a place on the next Friday ride; we welcome riders
+from Dubai, Sharjah and Abu Dhabi.</p>
+        <div class="actions">
+          <a class="btn btn-primary" href="#service">See how a service works</a>
+          <a class="btn btn-quiet" href="#friday-ride">Join a Friday ride</a>
+        </div>
+        <p class="proof">Workshop in Al Quoz, Friday desert rides, riders from
+Dubai, Sharjah and Abu Dhabi.</p>
+      </div>
+    </div>
+  </div>
+
+  <section class="band" id="service" aria-labelledby="service-title">
+    <div class="wrap">
+      <h2 id="service-title">How does a bike service at Dunes Cycles work?</h2>
+      <p class="answer">A service at Dunes Cycles starts with a check-in at our
+Al Quoz workshop, where we inspect the frame, drivetrain, brakes and wheels
+together with you. We then tune what needs tuning, test the bike on a short
+ride, and hand it back with notes on what we did.</p>
+      <div class="tension" data-mf-block="scene-variables"
+ data-mf-at="2"
+ data-mf-props='{"variant":"","variables":[{"name":"tension","kind":"number","min":0,"max":10,"default":5}]}'>
+        <label for="tension">Spoke tension</label>
+        <input id="tension" type="range" min="0" max="10" step="1" value="5"
+data-mf-set="tension">
+        <p class="tension-line">Spoke tension, set to your weight and your
+route.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="band dark" id="friday-ride" aria-labelledby="ride-title">
+    <div class="wrap">
+      <h2 id="ride-title">What happens on a Friday desert ride?</h2>
+      <p class="answer">Dunes Cycles runs a desert ride every Friday for riders
+from Dubai, Sharjah and Abu Dhabi. Each ride is prepared by the workshop before
+it leaves, so the bikes and the route are ready. Ask for a place and we will
+confirm the details with you.</p>
+      <div class="ride">
+        <div class="status" data-mf-block="ui-motion-piece"
+ data-mf-at="3"
+ data-mf-props='{"id":"loader-ring","lang":"en","label":"Preparing\u0020the\u0020Friday\u0020ride","accent":"#D9822B","still":false}'>
+          <p>Preparing the Friday ride</p>
+        </div>
+        <div class="card" data-mf-block="webcam-grid"
+ data-mf-at="4"
+ data-mf-props='{"lang":"en"}'>
+          <h3>Your Friday ride card</h3>
+          <p>Your Friday ride card shows the rider and the bike together.</p>
+          <p>The camera is only used when you press the button.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="band" id="workshop" aria-labelledby="workshop-title">
+    <div class="wrap">
+      <h2 id="workshop-title">Where is the Dunes Cycles workshop?</h2>
+      <p class="answer">The Dunes Cycles workshop is in Al Quoz, Dubai.
+Residents and offices from Dubai, Sharjah and Abu Dhabi bring us their bikes for
+servicing and for new builds. We work with care and precision, from a quick tune
+to a bike built from the frame up.</p>
+      <dl class="facts">
+        <div><dt>Place</dt><dd>Al Quoz, Dubai</dd></div>
+        <div><dt>Rides</dt><dd>Every Friday, in the desert</dd></div>
+        <div><dt>Work</dt><dd>Servicing and bike builds</dd></div>
+      </dl>
+    </div>
+  </section>
+</main>
+
+<footer class="site">
+  <div class="wrap">
+    <p>Dunes Cycles, Al Quoz, Dubai, United Arab Emirates</p>
+    <nav aria-label="Footer">
+      <ul>
+        <li><a href="#service">How a service works</a></li>
+        <li><a href="#friday-ride">Friday ride</a></li>
+        <li><a href="#top">Back to the top</a></li>
+      </ul>
+    </nav>
+  </div>
+</footer>
+</body>
+</html>

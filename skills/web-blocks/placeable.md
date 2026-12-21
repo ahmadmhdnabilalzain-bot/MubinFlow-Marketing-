@@ -211,8 +211,10 @@ first time.
   with blend modes, masks and effect passes. props: width:number=1280,
   height:number=720, layers:array=[{"id":"base", "kind":"solid",
   "colour":"#10151c", "blend":"normal", "opacity":1}] FALLBACK: one <img
-  src="an order file"> per image layer, one <p> per text layer (the client's
-  words), in layer order. Budget: 9.0 KB gzip. RTL: yes.
+  src="an order file" alt="..."> per image layer, one <p> per text layer (the
+  client's words), in layer order; a layer has only id, kind, colour, blend
+  and opacity: no src, its picture is the next <img> of the mount. Budget: 9.0
+  KB gzip. RTL: yes.
 - loader-intro: An intro wait with real byte progress, a six second cap, a
   skip button and nothing on a repeat visit. props: lang:en | ar="en",
   capMs:integer=6000, arabicDigits:boolean=false a thin strip at the foot of

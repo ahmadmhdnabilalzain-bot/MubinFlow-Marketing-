@@ -4,7 +4,7 @@
 // parameters must be names a style sheet can read.
 import path from 'node:path';
 import { PICTURE_HOST } from '../registry.mjs';
-import { fxFaults } from '../fx/checks.mjs';
+import { altFaults, fxFaults } from '../fx/checks.mjs';
 
 const root = path.resolve(path.dirname(new URL(import.meta.url).pathname),
   '..', '..', '..', '..');
@@ -19,8 +19,8 @@ function pictures(d, inner, files) {
     .map((m) => (m[2] ?? m[3]).replace(/^\//, ''));
   if (!srcs.length) return [`${d.id}: the mount must hold an <img> of a `
     + 'file of this order; it is the picture the block works on'];
-  return srcs.filter((s) => !files.includes(s)).map((s) => `${d.id}: the `
-    + `picture "${s}" is not a file of this order`);
+  return [...altFaults(d.id, inner), ...srcs.filter((s) => !files.includes(s))
+    .map((s) => `${d.id}: the picture "${s}" is not a file of this order`)];
 }
 
 const names = (list, what, id) => list.filter((n) => !NAME.test(n))
