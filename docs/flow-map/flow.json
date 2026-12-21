@@ -7396,7 +7396,7 @@
         "external/blender-camera-framing",
         "external/blender-compositing",
         "external/blender-core",
-        "external/blender-export-pipelines",
+        "external/blender-export",
         "external/blender-geometry-nodes",
         "external/blender-lighting-lookdev",
         "external/blender-rendering",
@@ -7466,7 +7466,7 @@
         "external/blender-camera-framing",
         "external/blender-compositing",
         "external/blender-core",
-        "external/blender-export-pipelines",
+        "external/blender-export",
         "external/blender-geometry-nodes",
         "external/blender-lighting-lookdev",
         "external/blender-rendering",
@@ -7638,7 +7638,7 @@
         "external/blender-camera-framing",
         "external/blender-compositing",
         "external/blender-core",
-        "external/blender-export-pipelines",
+        "external/blender-export",
         "external/blender-geometry-nodes",
         "external/blender-lighting-lookdev",
         "external/blender-rendering",
@@ -7695,7 +7695,7 @@
         "external/blender-camera-framing",
         "external/blender-compositing",
         "external/blender-core",
-        "external/blender-export-pipelines",
+        "external/blender-export",
         "external/blender-geometry-nodes",
         "external/blender-lighting-lookdev",
         "external/blender-rendering",
@@ -8090,9 +8090,9 @@
         }
       }
     },
-    "external/blender-export-pipelines": {
-      "id": "external/blender-export-pipelines",
-      "path": "skills/external/blender-export-pipelines",
+    "external/blender-export": {
+      "id": "external/blender-export",
+      "path": "skills/external/blender-export",
       "exists": true,
       "validation": "not-in-packs-json",
       "rules": {
@@ -8964,11 +8964,11 @@
       ]
     },
     {
-      "pack": "external/blender-export-pipelines",
+      "pack": "external/blender-export",
       "gap": [
-        "a role loads skills/external/",
-        "blender-export-pipelines, which org/packs.json",
-        "does not list: not validated"
+        "a role loads skills/external/blender-export,",
+        "which org/packs.json does not list: not",
+        "validated"
       ]
     },
     {

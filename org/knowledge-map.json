@@ -12266,7 +12266,7 @@
    ]
   },
   {
-   "match": "skills/external/blender-export-pipelines",
+   "match": "skills/external/blender-export",
    "services": [
     "website",
     "social-content",
@@ -12306,6 +12306,55 @@
     "social-content",
     "social-campaigns"
    ]
+  },
+  {
+   "match": [
+    "skills/external/blender-video-editing/PROVENANCE.m",
+    "d"
+   ],
+   "services": [
+    "website",
+    "social-content",
+    "social-campaigns"
+   ],
+   "byName": true,
+   "in": {
+    "website": {
+     "segment": "studies",
+     "inline": false
+    },
+    "social-content": {
+     "segment": "studies",
+     "inline": false
+    },
+    "social-campaigns": {
+     "segment": "studies",
+     "inline": false
+    }
+   }
+  },
+  {
+   "match": "skills/external/blender-video-editing/SKILL.md",
+   "services": [
+    "website",
+    "social-content",
+    "social-campaigns"
+   ],
+   "byName": true,
+   "in": {
+    "website": {
+     "segment": "studies",
+     "inline": false
+    },
+    "social-content": {
+     "segment": "studies",
+     "inline": false
+    },
+    "social-campaigns": {
+     "segment": "studies",
+     "inline": false
+    }
+   }
   }
  ]
 }

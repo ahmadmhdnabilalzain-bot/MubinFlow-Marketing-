@@ -36,7 +36,7 @@ skills:
   - "../../skills/external/blender-camera-framing"
   - "../../skills/external/blender-compositing"
   - "../../skills/external/blender-core"
-  - "../../skills/external/blender-export-pipelines"
+  - "../../skills/external/blender-export"
   - "../../skills/external/blender-geometry-nodes"
   - "../../skills/external/blender-lighting-lookdev"
   - "../../skills/external/blender-rendering"
