@@ -1,0 +1,14 @@
+// A test fixture: a client group still held in code, as the ads-order
+// messages were before they moved into the gated store. The apply test
+// copies it to a temporary source path and sets a line in it.
+export type Words = { en: string; ar: string };
+
+export const launched = (total: number): Words => ({
+  en: `Your campaigns have started within the AED ${total} you approved. `
+    + "They pause by themselves at that amount.",
+  ar: `بدأت حملاتكم ضمن المبلغ الذي وافقتم عليه، وقدره ${total} `
+    + "درهم. تتوقف تلقائيًا عند هذا المبلغ." });
+
+export const held = (): Words => ({
+  en: "We could not finish a step of your ads set-up and are fixing it.",
+  ar: "لم نتمكن من إتمام خطوة في إعداد إعلاناتكم ونعمل على إصلاحها." });

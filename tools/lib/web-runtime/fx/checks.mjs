@@ -10,14 +10,24 @@ const srcs = (inner) => [...inner.matchAll(
   .map((m) => (m[2] ?? m[3]).replace(/^\//, ''));
 const count = (inner, re) => (inner.match(re) ?? []).length;
 
+/** Each <img> of a mount needs words in its alt: the page is refused
+ * later by the SEO gate (image-alt) when one is empty, so the model
+ * is told here, while it can still change the page. */
+export const altFaults = (id, inner) => [...inner.matchAll(/<img\b[^>]*>/gi)]
+  .filter((m) => !/\salt\s*=\s*("[^"\s][^"]*"|'[^'\s][^']*')/i.test(m[0])
+    && !/role\s*=\s*["']?presentation/i.test(m[0]))
+  .map((m) => `${id}: a picture has no alt text (${(/\ssrc\s*=\s*["']([^"']*)/i
+    .exec(m[0]) ?? [])[1] ?? 'no src'}); write what it shows in its alt`);
+
 function pictures(d, props, inner, files) {
   const list = srcs(inner), out = [];
   const needs = d.id === 'cursor-image' || props.mode !== 'panels';
   if (needs && !list.length) out.push(`${d.id}: the mount must hold `
     + '<img src=(a file of the order) alt=...>; they are its pictures');
   if (list.length > 12) out.push(`${d.id}: at most 12 pictures`);
-  return [...out, ...list.filter((s) => !files.includes(s)).map((s) =>
-    `${d.id}: the picture "${s}" is not a file of this order`)];
+  return [...out, ...altFaults(d.id, inner),
+    ...list.filter((s) => !files.includes(s)).map((s) =>
+      `${d.id}: the picture "${s}" is not a file of this order`)];
 }
 
 const RULES = {

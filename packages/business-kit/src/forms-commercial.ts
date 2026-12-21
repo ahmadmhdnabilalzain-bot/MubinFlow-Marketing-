@@ -4,6 +4,7 @@
 import type { Doc } from "./forms-doc";
 import { H, M } from "./forms-doc";
 import { COL, footer, header } from "./forms-head";
+import { FORM_LABELS } from "./forms-labels";
 import { lab, labH } from "./forms-lab";
 import { money, tint, totals } from "./forms-text";
 import type { FormData, FormLang } from "./forms-types";
@@ -90,7 +91,7 @@ function totalsBlock(d: Doc, f: Commercial, lang: FormLang,
   const big = { size: 10, head: true, colour: fg };
   if (lang === "both") {
     d.text("Total", x, yy + 3.2, lw / 2, 5, big);
-    d.text("الإجمالي", x, yy + 3.2, lw, 5, { ...big, align: "end" });
+    d.text(FORM_LABELS.total.ar, x, yy + 3.2, lw, 5, { ...big, align: "end" });
   } else lab(d, lang, "total", x, yy + 3.2, lw, big);
   d.text(`${cur} ${money(t.total)}`, vx - 12, yy + 3.2, vw + 12, 5,
     { ...big, align: "end" });
@@ -104,7 +105,8 @@ export function commercialPage(d: Doc, id: Identity, f: Commercial,
   if (lang === "both") {
     d.text(f.kind === "quotation" ? "Quotation" : "Invoice", M, y0, 80, 9,
       { head: true, size: 20, colour: d.t.primary });
-    d.text(f.kind === "quotation" ? "عرض سعر" : "فاتورة", COL + M - 80, y0,
+    d.text(FORM_LABELS[f.kind === "quotation" ? "quotation" : "invoice"].ar,
+      COL + M - 80, y0,
       80, 9, { head: true, size: 20, colour: d.t.primary, align: "end" });
   } else {
     lab(d, lang, f.kind, M, y0, 100,

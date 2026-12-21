@@ -15,6 +15,10 @@
  * `confirm` rest on a secondary source: the lead or the client must
  * confirm them before a client document states them. */
 
+import { marketingClientLine } from "@payroll/contract";
+
+const occ = (id: string) => marketingClientLine(`occasions.${id}`).ar;
+
 export const GULF_COUNTRIES = ["ae"] as const;
 export type GulfCountry = (typeof GULF_COUNTRIES)[number];
 
@@ -36,7 +40,7 @@ export const GULF_WEEKS: Readonly<Record<GulfCountry, GulfWeek>> = {
   ae: { weekend: [6, 0], halfDays: [{ weekday: 5, endsAt: "12:00" }],
     before: { until: "2021-12-31", weekend: [5, 6] },
     utcOffsetHours: 4, name: "United Arab Emirates",
-    nameAr: "الإمارات العربية المتحدة", confirm: false,
+    nameAr: occ("ae-week"), confirm: false,
     note: "Federal and Dubai government: Saturday and Sunday off from "
       + "January 2022, Friday to 12:00. Sharjah government and many "
       + "private firms differ: ask the client." },
@@ -63,12 +67,12 @@ const fx = (country: GulfCountry, id: string, month: number, day: number,
   nameAr, holiday, confirm });
 
 export const GULF_FIXED: readonly GulfFixed[] = [
-  fx("ae", "new-year", 1, 1, 1, "New Year", "رأس السنة الميلادية"),
+  fx("ae", "new-year", 1, 1, 1, "New Year", occ("new-year")),
   fx("ae", "national-day", 12, 2, 2, "National Day (Eid Al Etihad)",
-    "اليوم الوطني (عيد الاتحاد)"),
-  fx("ae", "flag-day", 11, 3, 1, "Flag Day", "يوم العلم", false),
+    occ("national-day")),
+  fx("ae", "flag-day", 11, 3, 1, "Flag Day", occ("flag-day"), false),
   fx("ae", "commemoration-day", 11, 30, 1, "Commemoration Day",
-    "يوم التذكار", false),
+    occ("commemoration-day"), false),
 ];
 
 export const GULF_MOVING_IDS = ["ramadan-start", "ramadan-end",
@@ -89,19 +93,19 @@ export type GulfMovingDef = {
 
 export const GULF_MOVING: readonly GulfMovingDef[] = [
   { id: "ramadan-start", month: 9, day: 1, days: 0,
-    name: "Ramadan begins", nameAr: "بداية شهر رمضان" },
+    name: "Ramadan begins", nameAr: occ("ramadan-start") },
   { id: "ramadan-end", month: 9, day: 0, days: 0,
-    name: "Last day of Ramadan", nameAr: "آخر يوم من رمضان" },
+    name: "Last day of Ramadan", nameAr: occ("ramadan-end") },
   { id: "eid-al-fitr", month: 10, day: 1, days: 3,
-    name: "Eid al-Fitr", nameAr: "عيد الفطر" },
+    name: "Eid al-Fitr", nameAr: occ("eid-al-fitr") },
   { id: "arafat-day", month: 12, day: 9, days: 1,
-    name: "Arafat Day", nameAr: "يوم عرفة" },
+    name: "Arafat Day", nameAr: occ("arafat-day") },
   { id: "eid-al-adha", month: 12, day: 10, days: 3,
-    name: "Eid al-Adha", nameAr: "عيد الأضحى" },
+    name: "Eid al-Adha", nameAr: occ("eid-al-adha") },
   { id: "hijri-new-year", month: 1, day: 1, days: 1,
-    name: "Hijri New Year", nameAr: "رأس السنة الهجرية" },
+    name: "Hijri New Year", nameAr: occ("hijri-new-year") },
   { id: "prophets-birthday", month: 3, day: 12, days: 1,
-    name: "Prophet's birthday", nameAr: "المولد النبوي الشريف" },
+    name: "Prophet's birthday", nameAr: occ("prophets-birthday") },
 ];
 
 /** Which moving days give a day off, by country. The UAE list is from

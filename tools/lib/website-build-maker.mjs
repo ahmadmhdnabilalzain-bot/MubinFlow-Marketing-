@@ -63,7 +63,9 @@ const SYSTEM = 'You are the Web Developer of a UAE marketing agency. '
   + 'landmarks, a visible '
   + 'focus ring, responsive from 320 px to 1440 px, text contrast at '
   + 'least 4.5:1, no script of your own (no <script>, no on-event '
-  + 'attribute, no javascript: link), no lorem ipsum, no placeholder '
+  + 'attribute, no javascript: link), no canonical, icon or og: tag (the '
+  + 'build adds the address tags and the share picture), no lorem '
+  + 'ipsum, no placeholder '
   + 'text, no claim of compliance, certification or regulator '
   + 'acceptance. You may place blocks from the block list you are given '
   + '(LEDGER 4vy): a block is a <div data-mf-block="<id>" '
@@ -116,7 +118,7 @@ export function pageFaults(html) {
     out.push('a script (an event attribute or javascript: link)');
   }
   if (html.length < 2000) out.push('too short');
-  out.push(...answerBlockFaults(html));
+  out.push(...answerBlockFaults(html, false));
   return out;
 }
 
@@ -184,6 +186,15 @@ export function buildMaker(deps = {}) {
       fs.writeFileSync(path.join(tmp, 'index.html'), promptOf(text));
       return pageShots(path.join(tmp, 'index.html'), tmp);
     });
+    // the shader-author-loop bake writes its shader through this port:
+    // one metered Sonnet call under the order, apart from the draft's
+    const shaderModel = async (req) => (await withUsage({ job:
+      ctx.jobNumber, step: 'website-build-shader-author', role: ROLE,
+    service: 'website', root: deps.jobsRoot, spend: ctx.order.spend },
+    () => (deps.shaderAsk ?? claudeAsk)({ step: 'draft', model:
+      deps.shaderModel ?? 'claude-sonnet-5-5', task: req.prompt,
+    system: 'You write GLSL ES 3.00 fragment shaders for a UAE web page.',
+    }))).text;
     const gen = (t) => generateWith({ id: `${ctx.jobNumber}:website-build:`
       + `${n += 1}`, kind: 'website', service: 'website', task: t,
     visual: true }, asked, { config: deps.loop, look });
@@ -205,7 +216,7 @@ export function buildMaker(deps = {}) {
       if (bad.length === 0) {
         // 4vy: the mounts become the vetted runtime, after the model's
         // own page is checked and before the technical layer
-        built = await assemble(html, { dir: out, files,
+        built = await assemble(html, { dir: out, files, model: shaderModel,
           catalogueFile: deps.catalogueFile, shape: deps.shape });
         bad = built.ok ? [] : built.faults;
       }

@@ -1,6 +1,7 @@
 // LEDGER 4rg, 4rl, 4rm: an order that waits on the client is reminded
 // every 24 hours, closed after 30 silent days once paid, and asked for
 // its issue 7 days after the last round. The system acts; no person.
+import { marketingClientArabicShown } from "@payroll/contract";
 import { describe, expect, it } from "vitest";
 import { C, DAY, H, ORDER, orderWorld } from "./order-kit";
 
@@ -63,7 +64,11 @@ describe("4rg: thirty days of silence after payment closes the order",
           by: { kind: "system", id: "scheduler" } });
         const closing = w.channel.sent.find((m) => m.id.endsWith("closed"));
         expect(closing?.en).toContain("new order");
-        expect(closing?.ar).toMatch(/[\u0600-\u06FF]/);
+        // 4me: Arabic only once its group has a gate record; until then
+        // the client reads the English in its place
+        expect(marketingClientArabicShown("order-notes")
+          ? /[\u0600-\u06FF]/.test(closing?.ar ?? "")
+          : closing?.ar === closing?.en).toBe(true);
         const nudges = ids(w, "nudge").length;
         w.jump(5 * DAY);
         await w.run();

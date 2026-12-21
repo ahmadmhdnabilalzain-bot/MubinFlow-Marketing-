@@ -1,0 +1,375 @@
+{
+ "version": 1,
+ "tier": "tools",
+ "subject": "client:print-labels",
+ "textHash": [
+  "caa2f9920cf19e4a3f84dd0ec7c12a20281a71d87f9b58e62cbd",
+  "920f6268f22d"
+ ],
+ "lines": [
+  {
+   "id": "client.print-labels.profile",
+   "ar": "ملف الشركة",
+   "en": "Company profile"
+  },
+  {
+   "id": "client.print-labels.about",
+   "ar": "من نحن",
+   "en": "About us"
+  },
+  {
+   "id": "client.print-labels.services",
+   "ar": "خدماتنا",
+   "en": "Our services"
+  },
+  {
+   "id": "client.print-labels.team",
+   "ar": "فريقنا",
+   "en": "Our team"
+  },
+  {
+   "id": "client.print-labels.contact",
+   "ar": "تواصل معنا",
+   "en": "Contact"
+  },
+  {
+   "id": "client.print-labels.credentials",
+   "ar": "الشهادات والعضويات",
+   "en": "Certificates and memberships"
+  },
+  {
+   "id": "client.print-labels.licence",
+   "ar": "الرخصة",
+   "en": "Licence"
+  },
+  {
+   "id": "client.print-labels.trn",
+   "ar": "رقم التسجيل الضريبي",
+   "en": "Tax registration number"
+  },
+  {
+   "id": "client.print-labels.phone",
+   "ar": "الهاتف",
+   "en": "Phone"
+  },
+  {
+   "id": "client.print-labels.whatsapp",
+   "ar": "WhatsApp",
+   "en": "WhatsApp"
+  },
+  {
+   "id": "client.print-labels.email",
+   "ar": "البريد الإلكتروني",
+   "en": "Email"
+  },
+  {
+   "id": "client.print-labels.web",
+   "ar": "الموقع الإلكتروني",
+   "en": "Website"
+  },
+  {
+   "id": "client.print-labels.address",
+   "ar": "العنوان",
+   "en": "Address"
+  },
+  {
+   "id": "client.print-labels.hours",
+   "ar": "ساعات العمل",
+   "en": "Opening hours"
+  },
+  {
+   "id": "client.print-labels.saveContact",
+   "ar": "حفظ جهة الاتصال",
+   "en": "Save contact"
+  },
+  {
+   "id": "client.print-labels.scanToSave",
+   "ar": "امسح للحفظ",
+   "en": "Scan to save"
+  },
+  {
+   "id": "client.print-labels.share",
+   "ar": "مشاركة",
+   "en": "Share"
+  },
+  {
+   "id": "client.print-labels.map",
+   "ar": "الخريطة",
+   "en": "Map"
+  },
+  {
+   "id": "client.print-labels.quote",
+   "ar": "اطلب عرض سعر",
+   "en": "Request a quote"
+  },
+  {
+   "id": "client.print-labels.book",
+   "ar": "احجز موعدًا",
+   "en": "Book an appointment"
+  },
+  {
+   "id": "client.print-labels.menu",
+   "ar": "تصفّح القائمة",
+   "en": "See the menu"
+  },
+  {
+   "id": "client.print-labels.consult",
+   "ar": "احجز استشارة",
+   "en": "Book a consultation"
+  },
+  {
+   "id": "client.print-labels.ourServices",
+   "ar": "ما نقدمه",
+   "en": "What we do"
+  },
+  {
+   "id": "client.print-labels.ourWork",
+   "ar": "أعمالنا",
+   "en": "Our work"
+  },
+  {
+   "id": "client.print-labels.viaMail",
+   "ar": "عبر البريد",
+   "en": "By email"
+  },
+  {
+   "id": "client.print-labels.viaWeb",
+   "ar": "عبر الموقع",
+   "en": "Online"
+  },
+  {
+   "id": "client.print-labels.viaWhatsApp",
+   "ar": "عبر WhatsApp",
+   "en": "On WhatsApp"
+  },
+  {
+   "id": "client.print-labels.viaPhone",
+   "ar": "عبر الهاتف",
+   "en": "By phone"
+  },
+  {
+   "id": "client.print-labels.mailAct",
+   "ar": "البريد",
+   "en": "Email"
+  },
+  {
+   "id": "client.print-labels.webAct",
+   "ar": "الموقع",
+   "en": "Website"
+  },
+  {
+   "id": "client.print-labels.quotation",
+   "ar": "عرض سعر",
+   "en": "Quotation"
+  },
+  {
+   "id": "client.print-labels.invoice",
+   "ar": "فاتورة",
+   "en": "Invoice"
+  },
+  {
+   "id": "client.print-labels.certificate",
+   "ar": "شهادة",
+   "en": "Certificate"
+  },
+  {
+   "id": "client.print-labels.number",
+   "ar": "الرقم",
+   "en": "Number"
+  },
+  {
+   "id": "client.print-labels.date",
+   "ar": "التاريخ",
+   "en": "Date"
+  },
+  {
+   "id": "client.print-labels.validUntil",
+   "ar": "صالح حتى",
+   "en": "Valid until"
+  },
+  {
+   "id": "client.print-labels.dueDate",
+   "ar": "تاريخ الاستحقاق",
+   "en": "Due date"
+  },
+  {
+   "id": "client.print-labels.billTo",
+   "ar": "إلى",
+   "en": "To"
+  },
+  {
+   "id": "client.print-labels.description",
+   "ar": "الوصف",
+   "en": "Description"
+  },
+  {
+   "id": "client.print-labels.qty",
+   "ar": "الكمية",
+   "en": "Qty"
+  },
+  {
+   "id": "client.print-labels.unitPrice",
+   "ar": "سعر الوحدة",
+   "en": "Unit price"
+  },
+  {
+   "id": "client.print-labels.amount",
+   "ar": "المبلغ",
+   "en": "Amount"
+  },
+  {
+   "id": "client.print-labels.subtotal",
+   "ar": "المجموع الفرعي",
+   "en": "Subtotal"
+  },
+  {
+   "id": "client.print-labels.tax",
+   "ar": "الضريبة",
+   "en": "Tax"
+  },
+  {
+   "id": "client.print-labels.total",
+   "ar": "الإجمالي",
+   "en": "Total"
+  },
+  {
+   "id": "client.print-labels.notes",
+   "ar": "ملاحظات",
+   "en": "Notes"
+  },
+  {
+   "id": "client.print-labels.subject",
+   "ar": "الموضوع",
+   "en": "Subject"
+  },
+  {
+   "id": "client.print-labels.presentedTo",
+   "ar": "مقدَّم إلى",
+   "en": "Presented to"
+  },
+  {
+   "id": "client.print-labels.reason",
+   "ar": "عن",
+   "en": "For"
+  },
+  {
+   "id": "client.print-labels.signed",
+   "ar": "التوقيع",
+   "en": "Signature"
+  }
+ ],
+ "date": "2026-12-21",
+ "tools": [
+  {
+   "tool": "hunspell",
+   "version": "Hunspell 1.7.2, ar_AE dictionary 7aeb03467039",
+   "ran": true,
+   "findings": 0
+  },
+  {
+   "tool": "languagetool",
+   "version": "LanguageTool 6.6",
+   "ran": true,
+   "findings": 5
+  },
+  {
+   "tool": "camel",
+   "version": [
+    "camel-tools 1.6.0; morphology-db-msa-r13 0.4.0, ",
+    "disambig-mle-calima-msa-r13 0.2.5, ",
+    "dialectid-model26 1.1.2"
+   ],
+   "ran": true,
+   "findings": 3
+  }
+ ],
+ "findings": [
+  {
+   "tool": "languagetool",
+   "line": "client.print-labels.contact",
+   "excerpt": "تواصل معنا",
+   "message": [
+    "syntax_125_mobtadaa_nakira_1: لا يجوز الابتداء ",
+    "بنكرة، فيتقدم الخبر شبه الجملة مثلا \"كتابان عندك\" ",
+    "تصبح \"عندك كتابان\" : \"معنا تواصل\""
+   ],
+   "fix": "معنا تواصل",
+   "clearedBecause": "misfire: a label, not a sentence"
+  },
+  {
+   "tool": "languagetool",
+   "line": "client.print-labels.trn",
+   "excerpt": "رقم",
+   "message": [
+    "AR_HOMOPHONES_REPLACE: لأن الرَّقَم هو جانب الوادي ",
+    "والروضة"
+   ],
+   "fix": "رَقَم",
+   "clearedBecause": "correct, standard word in this sense"
+  },
+  {
+   "tool": "languagetool",
+   "line": "client.print-labels.invoice",
+   "excerpt": "فاتورة",
+   "message": [
+    "AR_DARJA_REPLACE: الكلمة عامية أو أجنبية يفضل أن ",
+    "يقال \"وَرقة الحساب\" أو \"بَيَانُ الحساب\""
+   ],
+   "fix": "وَرقة الحساب",
+   "clearedBecause": "correct, current Arabic for an invoice"
+  },
+  {
+   "tool": "languagetool",
+   "line": "client.print-labels.number",
+   "excerpt": "الرقم",
+   "message": [
+    "AR_HOMOPHONES_REPLACE: لأن الرَّقَم هو جانب الوادي ",
+    "والروضة"
+   ],
+   "fix": "الرَّقَم",
+   "clearedBecause": "misfire: الرقم is the number, as meant"
+  },
+  {
+   "tool": "languagetool",
+   "line": "client.print-labels.presentedTo",
+   "excerpt": "مقدَّم إلى",
+   "message": [
+    "syntax_125_mobtadaa_nakira_1: لا يجوز الابتداء ",
+    "بنكرة، فيتقدم الخبر شبه الجملة مثلا \"كتابان عندك\" ",
+    "تصبح \"عندك كتابان\" : \"إلى مقدَّم\""
+   ],
+   "fix": "إلى مقدَّم",
+   "clearedBecause": "misfire: a label, not a sentence"
+  },
+  {
+   "tool": "camel",
+   "line": "client.print-labels.contact",
+   "excerpt": "تواصل معنا",
+   "message": [
+    "dialect: reads as Levant Arabic, not Gulf or Modern ",
+    "Standard Arabic"
+   ],
+   "clearedBecause": "Modern Standard Arabic; a short label misread"
+  },
+  {
+   "tool": "camel",
+   "line": "client.print-labels.viaMail",
+   "excerpt": "عبر البريد",
+   "message": [
+    "dialect: reads as Gulf of Aden Arabic, not Gulf or ",
+    "Modern Standard Arabic"
+   ],
+   "clearedBecause": "Modern Standard Arabic; a short label misread"
+  },
+  {
+   "tool": "camel",
+   "line": "client.print-labels.validUntil",
+   "excerpt": "صالح حتى",
+   "message": [
+    "dialect: reads as Maghreb Arabic, not Gulf or ",
+    "Modern Standard Arabic"
+   ],
+   "clearedBecause": "Modern Standard Arabic; a short label misread"
+  }
+ ]
+}

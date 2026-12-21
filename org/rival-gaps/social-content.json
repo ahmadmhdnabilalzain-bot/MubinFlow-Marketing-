@@ -3481,8 +3481,10 @@
     "order calls them."
    ],
    "gap": [
-    "Closed 2026-12-21: the social order reaches it. order c, p1: halftone-generator applied to a made picture before the layout, post approved.",
-    "Proof: docs/verification/cap-soc-static.txt; tests tools/social-design.test.mjs."
+    "Closed 2026-12-21: the social order reaches it. order c, p1:",
+    "halftone-generator applied to a made picture before the layout,",
+    "post approved. Proof: docs/verification/cap-soc-static.txt; tests",
+    "tools/social-design.test.mjs."
    ],
    "unit": "cm-ss-picture-pipe",
    "status": "closed-with-proof",
@@ -3509,8 +3511,10 @@
     "templates/src/types.ts); no run markup, marker or glow."
    ],
    "gap": [
-    "Closed 2026-12-21: the social order reaches it. order a: *italic* runs in four headlines, drawn by the family.",
-    "Proof: docs/verification/cap-soc-static.txt; tests tools/social-design.test.mjs."
+    "Closed 2026-12-21: the social order reaches it. order a: *italic*",
+    "runs in four headlines, drawn by the family. Proof:",
+    "docs/verification/cap-soc-static.txt; tests tools/social-",
+    "design.test.mjs."
    ],
    "unit": "cm-ss-runs",
    "status": "closed-with-proof",
@@ -3535,8 +3539,10 @@
     "families/atelier.ts has a hairline frame only."
    ],
    "gap": [
-    "Closed 2026-12-21: the social order reaches it. order a, p1: keepsake family chosen and drawn, English and Arabic.",
-    "Proof: docs/verification/cap-soc-static.txt; tests tools/social-design.test.mjs."
+    "Closed 2026-12-21: the social order reaches it. order a, p1:",
+    "keepsake family chosen and drawn, English and Arabic. Proof:",
+    "docs/verification/cap-soc-static.txt; tests tools/social-",
+    "design.test.mjs."
    ],
    "unit": "cm-ss-families",
    "status": "closed-with-proof",
@@ -3562,8 +3568,10 @@
     "contact-footer layout."
    ],
    "gap": [
-    "Closed 2026-12-21: the social order reaches it. order b, p1 and p2: listing family with price, icon row and footer.",
-    "Proof: docs/verification/cap-soc-static.txt; tests tools/social-design.test.mjs."
+    "Closed 2026-12-21: the social order reaches it. order b, p1 and",
+    "p2: listing family with price, icon row and footer. Proof:",
+    "docs/verification/cap-soc-static.txt; tests tools/social-",
+    "design.test.mjs."
    ],
    "unit": "cm-ss-families",
    "status": "closed-with-proof",
@@ -3589,8 +3597,10 @@
     "packages/social-templates."
    ],
    "gap": [
-    "Closed 2026-12-21: the social order reaches it. order a, p4: caption-over-picture trend layout, English and Arabic.",
-    "Proof: docs/verification/cap-soc-static.txt; tests tools/social-design.test.mjs."
+    "Closed 2026-12-21: the social order reaches it. order a, p4:",
+    "caption-over-picture trend layout, English and Arabic. Proof:",
+    "docs/verification/cap-soc-static.txt; tests tools/social-",
+    "design.test.mjs."
    ],
    "unit": "cm-ss-trend",
    "status": "closed-with-proof",
@@ -3617,11 +3627,11 @@
     "the social order does not use."
    ],
    "gap": [
-    "No people pictures and no character kept across a set.",
-    "Open 2026-12-21, condition 1: the cause of the refusal is fixed (the",
-    "plan now lists the gate's guideline files; the draft render went out",
-    "naming its plan call), but a frame cannot be final while the loop's",
-    "review is held (4ts): the frames are labelled stand-ins.",
+    "No people pictures and no character kept across a set. Open",
+    "2026-12-21, condition 1: the cause of the refusal is fixed (the",
+    "plan now lists the gate's guideline files; the draft render went",
+    "out naming its plan call), but a frame cannot be final while the",
+    "loop's review is held (4ts): the frames are labelled stand-ins.",
     "Proof of the fix: docs/verification/cap-soc-static.txt."
    ],
    "unit": "cm-ss-picture-pipe",
@@ -3647,8 +3657,10 @@
     "overlay set placed over a finished picture."
    ],
    "gap": [
-    "Closed 2026-12-21: the social order reaches it. order c, p2: circle and scribble layers placed (asked and used anchors recorded).",
-    "Proof: docs/verification/cap-soc-static.txt; tests tools/social-design.test.mjs."
+    "Closed 2026-12-21: the social order reaches it. order c, p2:",
+    "circle and scribble layers placed (asked and used anchors",
+    "recorded). Proof: docs/verification/cap-soc-static.txt; tests",
+    "tools/social-design.test.mjs."
    ],
    "unit": "cm-ss-overlay",
    "status": "closed-with-proof",
@@ -3674,8 +3686,10 @@
     "output, no animated-still template."
    ],
    "gap": [
-    "Closed 2026-12-21: the social order reaches it. order a, p2: animated loop (MP4 and GIF under the cap) from the finished post.",
-    "Proof: docs/verification/cap-soc-static.txt; tests tools/social-design.test.mjs."
+    "Closed 2026-12-21: the social order reaches it. order a, p2:",
+    "animated loop (MP4 and GIF under the cap) from the finished post.",
+    "Proof: docs/verification/cap-soc-static.txt; tests tools/social-",
+    "design.test.mjs."
    ],
    "unit": "cm-ss-loop",
    "status": "closed-with-proof",
@@ -3702,8 +3716,10 @@
     "1.91:1 ad refused."
    ],
    "gap": [
-    "Closed 2026-12-21: the social order reaches it. order a, p5: the 1.91:1 size in English and Arabic from the same copy.",
-    "Proof: docs/verification/cap-soc-static.txt; tests tools/social-design.test.mjs."
+    "Closed 2026-12-21: the social order reaches it. order a, p5: the",
+    "1.91:1 size in English and Arabic from the same copy. Proof:",
+    "docs/verification/cap-soc-static.txt; tests tools/social-",
+    "design.test.mjs."
    ],
    "unit": "cm-ss-sizes",
    "status": "closed-with-proof",
@@ -3729,8 +3745,10 @@
     "no trait labels."
    ],
    "gap": [
-    "Closed 2026-12-21: the social order reaches it. order a, p3: eight variants, each labelled hook, cta, picture, family.",
-    "Proof: docs/verification/cap-soc-static.txt; tests tools/social-design.test.mjs."
+    "Closed 2026-12-21: the social order reaches it. order a, p3: eight",
+    "variants, each labelled hook, cta, picture, family. Proof:",
+    "docs/verification/cap-soc-static.txt; tests tools/social-",
+    "design.test.mjs."
    ],
    "unit": "cm-ss-variants",
    "status": "closed-with-proof",
@@ -3756,8 +3774,10 @@
     "per-ad results or writes the next brief."
    ],
    "gap": [
-    "Closed 2026-12-21: the social order reaches it. order a: earlier per-ad rows ranked, three trait seeds given to the writer, two followed.",
-    "Proof: docs/verification/cap-soc-static.txt; tests tools/social-design.test.mjs."
+    "Closed 2026-12-21: the social order reaches it. order a: earlier",
+    "per-ad rows ranked, three trait seeds given to the writer, two",
+    "followed. Proof: docs/verification/cap-soc-static.txt; tests",
+    "tools/social-design.test.mjs."
    ],
    "unit": "cm-ss-winners",
    "status": "closed-with-proof",
@@ -3784,13 +3804,13 @@
     "technique. No standing verdict (4vy)."
    ],
    "gap": [
-    "No code makes the last frame of a clip, so a chained shot",
-    "cannot start from the one before (T09).",
-    "Open 2026-12-21, condition 2 (an order cannot reach it): built and",
-    "proven, but no reach proof shows an order running a film flow."
+    "Closed 2026-12-21 (soc-film): a silent shot of the live order",
+    "started from the last frame of the spoken shot before it (p1-s2",
+    "from p1-s1). Proof: docs/verification/soc-film.txt."
    ],
    "unit": "va-lastframe",
-   "status": "open"
+   "status": "closed-with-proof",
+   "proof": "docs/verification/soc-film.txt"
   },
   {
    "id": "video-a.kling.voice-bound-character",
@@ -3814,8 +3834,10 @@
    ],
    "gap": [
     "A character has no voice on the continuity sheet (T13).",
-    "Open 2026-12-21, conditions 1 and 2: its live proof was not run",
-    "(blocked) and no reach proof shows an order running a film flow."
+    "Soc-film 2026-12-21: a voice bound to the speaker was made live",
+    "through fal speech inside two real orders and read back by",
+    "Scribe, but the take-check figures were not filed (runs",
+    "stopped). Not closed: condition 1 needs them filed."
    ],
    "unit": "va-char-voice",
    "status": "open"
@@ -3841,13 +3863,14 @@
     "technique. No standing verdict (4vy)."
    ],
    "gap": [
-    "The ops take audio references but the storyboard batch has no",
-    "voice stage and no shot is fitted to a voice (T12).",
-    "Open 2026-12-21, condition 2 (an order cannot reach it): no reach",
-    "proof shows an order running a film flow."
+    "Closed 2026-12-21 (soc-film): the live order made its voice",
+    "once, fitted the spoken shot to it (5.33 s voice, 6 s shot) and",
+    "sent it as the shot audio reference. Proof:",
+    "docs/verification/soc-film.txt."
    ],
    "unit": "va-speech-shot",
-   "status": "open"
+   "status": "closed-with-proof",
+   "proof": "docs/verification/soc-film.txt"
   },
   {
    "id": "video-a.fal.lip-sync-measure",
@@ -3871,8 +3894,10 @@
    ],
    "gap": [
     "Nothing measures mouth against sound (T14).",
-    "Open 2026-12-21, condition 2 (an order cannot reach it): built and",
-    "proven, but no reach proof shows an order running a film flow."
+    "Soc-film 2026-12-21: the order step calls it (tests); the same",
+    "function on the live order shot said fail, r 0.32; the order",
+    "record read \"not run\" (the host lacked libegl1). Not closed: the",
+    "order output shows no run yet."
    ],
    "unit": "va-sync-check",
    "status": "open"
@@ -3898,8 +3923,9 @@
    ],
    "gap": [
     "Dub audio exists but no flow re-times the mouth to it (T15).",
-    "Open 2026-12-21, conditions 1 and 2: the dub half of the live proof",
-    "did not run (no ElevenLabs key) and no order runs a film flow."
+    "Soc-film 2026-12-21: the fal dub half ran live inside a real",
+    "order (fal dubbing, USD 0.30); the mouth re-timing call did not",
+    "complete and no film was filed. Not closed."
    ],
    "unit": "va-dub-relip",
    "status": "open"
@@ -3924,12 +3950,13 @@
     "technique. No standing verdict (4vy)."
    ],
    "gap": [
-    "No animatic from a storyboard (T19).",
-    "Open 2026-12-21, condition 2 (an order cannot reach it): built and",
-    "proven, but no reach proof shows an order running a film flow."
+    "Closed 2026-12-21 (soc-film): the live order made an animatic of",
+    "its shots (10 s) before any shot was paid for. Proof:",
+    "docs/verification/soc-film.txt."
    ],
    "unit": "va-animatic",
-   "status": "open"
+   "status": "closed-with-proof",
+   "proof": "docs/verification/soc-film.txt"
   },
   {
    "id": "video-a.utopai.face-drift-measure",
@@ -3953,8 +3980,10 @@
    ],
    "gap": [
     "Face drift across shots is not measured by a machine (T21).",
-    "Open 2026-12-21, condition 2 (an order cannot reach it): built and",
-    "proven, but no reach proof shows an order running a film flow."
+    "Soc-film 2026-12-21: the order step calls it; on the live order",
+    "shot the reference picture showed two faces, so the verdict was",
+    "\"held for machine check\". Not closed: no face measure from an",
+    "order yet."
    ],
    "unit": "va-face-hold",
    "status": "open"
@@ -3980,13 +4009,14 @@
     "technique. No standing verdict (4vy)."
    ],
    "gap": [
-    "The catalogue rows do not list multi-shot or motion-transfer",
-    "(T07, T17).",
-    "Open 2026-12-21, condition 1: there is no",
-    "docs/verification/va-cat-flags.txt."
+    "Closed 2026-12-21 (soc-film): the catalogue row the film is made",
+    "with holds multi-shot and motion-transfer, each with a source",
+    "and a proof file, and the shots are asked of that row (tests).",
+    "Proof: docs/verification/va-cat-flags.txt."
    ],
    "unit": "va-cat-flags",
-   "status": "open"
+   "status": "closed-with-proof",
+   "proof": "docs/verification/va-cat-flags.txt"
   },
   {
    "id": "video-a.higgsfield.trained-character",
@@ -4260,17 +4290,20 @@
     ]
    },
    "ours": [
-    "MISSING: shader-library has sky, water, vortex, not ink or",
-    "metaball."
+    "Liquid shader looks (liquid-flow) is built and in the studio",
+    "catalogue. A client order can reach it: the order makes what it plays."
    ],
    "gap": [
-    "No path a maker can call from an order. Closed by build unit cm-",
-    "vb-liquid: Liquid shader looks.",
-    "Open 2026-12-21, condition 2 (an order cannot reach it): the shader",
-    "looks are not in the studio catalogue and no order step calls them."
+    "Closed 2026-12-21: built and merged (docs/verification/cm-vb-",
+    "liquid.txt shows passing tests and a live proof). Reach 2026-12-21:",
+    "listed in the catalogue the writer reads, made by the order before the",
+    "film (tools/lib/social-layers.mjs) and rendered through the order seam",
+    "(tools/lib/social-motion.mjs renderMotion, 1080x1920); piece p1 of the",
+    "live order in docs/verification/cap-soc-3d.txt."
    ],
    "unit": "cm-vb-liquid",
-   "status": "open"
+   "status": "closed-with-proof",
+   "proof": "docs/verification/cap-soc-3d.txt"
   },
   {
    "id": "video-b.lottie.t18",
@@ -4320,16 +4353,21 @@
     ]
    },
    "ours": [
-    "MISSING: glb.ts only exports; model schema has no glb kind."
+    "Supplied 3D model in a 3D shot (scene-3d, subject bottle) is built and",
+    "in the studio catalogue. A client order can reach it: the order makes",
+    "what it plays."
    ],
    "gap": [
-    "No path a maker can call from an order. Closed by build unit cm-",
-    "vb-3d-glb: Supplied GLB in a 3D shot, with clips.",
-    "Open 2026-12-21, condition 2 (an order cannot reach it): the 3D shot",
-    "is not in the studio catalogue and no order step calls it."
+    "Closed 2026-12-21: built and merged (docs/verification/cm-",
+    "vb-3d-glb.txt shows passing tests and a live proof). Reach 2026-12-21:",
+    "listed in the catalogue the writer reads, made by the order before the",
+    "film (tools/lib/social-layers.mjs) and rendered through the order seam",
+    "(tools/lib/social-motion.mjs renderMotion, 1080x1920); piece p2 of the",
+    "live order in docs/verification/cap-soc-3d.txt."
    ],
    "unit": "cm-vb-3d-glb",
-   "status": "open"
+   "status": "closed-with-proof",
+   "proof": "docs/verification/cap-soc-3d.txt"
   },
   {
    "id": "video-b.remotion.t21",
@@ -4347,16 +4385,22 @@
     ]
    },
    "ours": [
-    "MISSING: models are bean, sphere, box, can, panel."
+    "Extruded type in a 3D shot (scene-3d, subject text) is built and in",
+    "the studio catalogue. A client order can reach it: the order makes",
+    "what it plays."
    ],
    "gap": [
-    "No path a maker can call from an order. Closed by build unit cm-",
-    "vb-3d-type: Extruded type in a 3D shot.",
-    "Open 2026-12-21, condition 2 (an order cannot reach it): the 3D shot",
-    "is not in the studio catalogue and no order step calls it."
+    "Closed 2026-12-21: built and merged (docs/verification/cm-",
+    "vb-3d-type.txt shows passing tests and a live proof). Reach",
+    "2026-12-21: listed in the catalogue the writer reads, made by the",
+    "order before the film (tools/lib/social-layers.mjs) and rendered",
+    "through the order seam (tools/lib/social-motion.mjs renderMotion,",
+    "1080x1920); piece p3 of the live order in docs/verification/cap-",
+    "soc-3d.txt."
    ],
    "unit": "cm-vb-3d-type",
-   "status": "open"
+   "status": "closed-with-proof",
+   "proof": "docs/verification/cap-soc-3d.txt"
   },
   {
    "id": "video-b.buck.t22",
@@ -4374,16 +4418,22 @@
     ]
    },
    "ours": [
-    "MISSING: camera has push and orbit only."
+    "Spline camera path (scene-3d, flight spline) is built and in the",
+    "studio catalogue. A client order can reach it: the order makes what it",
+    "plays."
    ],
    "gap": [
-    "No path a maker can call from an order. Closed by build unit cm-",
-    "vb-3d-path: Spline camera path.",
-    "Open 2026-12-21, condition 2 (an order cannot reach it): the 3D shot",
-    "is not in the studio catalogue and no order step calls it."
+    "Closed 2026-12-21: built and merged (docs/verification/cm-",
+    "vb-3d-path.txt shows passing tests and a live proof). Reach",
+    "2026-12-21: listed in the catalogue the writer reads, made by the",
+    "order before the film (tools/lib/social-layers.mjs) and rendered",
+    "through the order seam (tools/lib/social-motion.mjs renderMotion,",
+    "1080x1920); piece p3 of the live order in docs/verification/cap-",
+    "soc-3d.txt."
    ],
    "unit": "cm-vb-3d-path",
-   "status": "open"
+   "status": "closed-with-proof",
+   "proof": "docs/verification/cap-soc-3d.txt"
   },
   {
    "id": "video-b.remotion.t23",
@@ -4458,17 +4508,20 @@
     ]
    },
    "ours": [
-    "MISSING: cutout-in-scene sets a still; nano-banana layers exist."
+    "Layered 2D character rig (puppet-figure) is built and in the studio",
+    "catalogue. A client order can reach it: the order makes what it plays."
    ],
    "gap": [
-    "No path a maker can call from an order. Closed by build unit cm-",
-    "vb-puppet: Layered 2D character rig.",
-    "Open 2026-12-21, condition 2 (an order cannot reach it): built and",
-    "proven, but the component needs a rig of layered art; no order step",
-    "makes a rig."
+    "Closed 2026-12-21: built and merged (docs/verification/cm-vb-",
+    "puppet.txt shows passing tests and a live proof). Reach 2026-12-21:",
+    "listed in the catalogue the writer reads, made by the order before the",
+    "film (tools/lib/social-layers.mjs) and rendered through the order seam",
+    "(tools/lib/social-motion.mjs renderMotion, 1080x1920); piece p5 of the",
+    "live order in docs/verification/cap-soc-3d.txt."
    ],
    "unit": "cm-vb-puppet",
-   "status": "open"
+   "status": "closed-with-proof",
+   "proof": "docs/verification/cap-soc-3d.txt"
   },
   {
    "id": "video-b.remotion.t26",
@@ -4549,17 +4602,21 @@
     ]
    },
    "ours": [
-    "MISSING: edit has stabilise only; no tracker output."
+    "Point tracker with a pinned label (pinned-label) is built and in the",
+    "studio catalogue. A client order can reach it: the order makes what it",
+    "plays."
    ],
    "gap": [
-    "No path a maker can call from an order. Closed by build unit cm-",
-    "vb-track: Point and planar tracker.",
-    "Open 2026-12-21, condition 2 (an order cannot reach it): built and",
-    "proven, but track-pin needs a track made from footage; a reel in an",
-    "order lies over a still plate, so there is nothing to track."
+    "Closed 2026-12-21: built and merged (docs/verification/cm-vb-track.txt",
+    "shows passing tests and a live proof). Reach 2026-12-21: listed in the",
+    "catalogue the writer reads, made by the order before the film",
+    "(tools/lib/social-layers.mjs) and rendered through the order seam",
+    "(tools/lib/social-motion.mjs renderMotion, 1080x1920); piece p4 of the",
+    "live order in docs/verification/cap-soc-3d.txt."
    ],
    "unit": "cm-vb-track",
-   "status": "open"
+   "status": "closed-with-proof",
+   "proof": "docs/verification/cap-soc-3d.txt"
   },
   {
    "id": "video-b.remotion.t29",

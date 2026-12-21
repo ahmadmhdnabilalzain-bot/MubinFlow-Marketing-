@@ -30,7 +30,8 @@ Promise<Result<JobView>> {
 }
 
 type Act = "saveHosting" | "askChange" | "approveFinal"
-  | "checkConnected" | "connectCloudflare" | "adjustSay" | "quoteChange"
+  | "checkConnected" | "connectCloudflare" | "adjustSay" | "sceneSay"
+  | "quoteChange"
   | "payChange" | "startChange" | "keepLogin" | "startAssisted"
   | "sendCode";
 type Done = { ok: boolean; code?: string; message?: string;
@@ -73,6 +74,10 @@ export async function jobAct(seat: Seat, client: string, job: string,
   }
   if (act === "adjustSay") {
     const r = await (await change()).adjustSay(s.value, seat, client, job, f);
+    return r.ok ? { ok: true } : r;
+  }
+  if (act === "sceneSay") {
+    const r = await (await change()).sceneSay(s.value, seat, client, job, f);
     return r.ok ? { ok: true } : r;
   }
   const r = act === "approveFinal"

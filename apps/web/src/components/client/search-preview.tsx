@@ -10,6 +10,7 @@ import { Badge } from "../ui/badge";
 import { Button } from "../ui/button";
 import { Card } from "../ui/card";
 import { Area } from "./form";
+import { SearchFix } from "./search-fix";
 
 type Found = Extract<SearchView, { found: true }>;
 // Arabic needs a roomier line and 14 px at least (the app's standard)
@@ -65,5 +66,6 @@ export async function SearchPreview({ v }: { v: Found }) {
       </details> : <p className={MUTED}>{t("revisionUsed")}</p>}
       <p className={MUTED}>{t("silence", { hours: v.hours })}</p>
     </div> : null}
+    {v.fix ? <SearchFix id={v.id} fix={v.fix} /> : null}
   </div>;
 }

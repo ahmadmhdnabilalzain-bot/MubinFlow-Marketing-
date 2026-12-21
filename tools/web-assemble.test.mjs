@@ -72,7 +72,8 @@ test('refuses in words: unknown id, schema, fallback, bake, no adapter',
     assert.match(await say(mount('shader-aurora', '', '  <i></i> ')),
       /no fallback content/);
     assert.match(await say(mount('video-fx-clip')), /must be a file of/);
-    assert.match(await say(mount('embed-target')), /another platform/);
+    assert.match(await say(mount('embed-target')),
+      /must be a file of this order/);
     assert.match(await say(mount('ar-viewer')), /cannot be placed/);
     assert.match(await say(mount('msdf-text')), /cannot be placed/);
     assert.match(await say('<div data-mf-block="fluid-ink"><p>x'),
@@ -208,3 +209,14 @@ test('the order\'s files reach the maker as data; the block list does '
   assert.ok(!n.includes('fluid-ink'));
   assert.match(fileNotes([]), /holds no files/);
 });
+
+test('the bundle resolves the physics engine from the runtime install',
+  async () => {
+    const { bundle } = await import('./lib/web-bundle.mjs');
+    const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'rapier-'));
+    fs.writeFileSync(path.join(dir, 'sim.ts'), 'import R from '
+      + '"@dimforge/rapier3d-compat"; export const r = R;\n');
+    const code = await bundle(`import { r } from ${JSON.stringify(
+      path.join(dir, 'sim.ts'))}; console.log(r);`);
+    assert.ok(code.length > 100000, 'the engine is in the bundle');
+  });

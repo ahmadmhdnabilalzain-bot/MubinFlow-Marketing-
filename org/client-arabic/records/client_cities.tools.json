@@ -1,0 +1,86 @@
+{
+ "version": 1,
+ "tier": "tools",
+ "subject": "client:cities",
+ "textHash": [
+  "0ef2876c44ada4de3e43281069da8b81d54dd040dd4970769682",
+  "40e2e0b96363"
+ ],
+ "lines": [
+  {
+   "id": "client.cities.abu-dhabi",
+   "ar": "أبوظبي",
+   "en": "Abu Dhabi"
+  },
+  {
+   "id": "client.cities.al-ain",
+   "ar": "العين",
+   "en": "Al Ain"
+  },
+  {
+   "id": "client.cities.dubai",
+   "ar": "دبي",
+   "en": "Dubai"
+  },
+  {
+   "id": "client.cities.sharjah",
+   "ar": "الشارقة",
+   "en": "Sharjah"
+  },
+  {
+   "id": "client.cities.ajman",
+   "ar": "عجمان",
+   "en": "Ajman"
+  },
+  {
+   "id": "client.cities.ras-al-khaimah",
+   "ar": "رأس الخيمة",
+   "en": "Ras Al Khaimah"
+  },
+  {
+   "id": "client.cities.fujairah",
+   "ar": "الفجيرة",
+   "en": "Fujairah"
+  },
+  {
+   "id": "client.cities.umm-al-quwain",
+   "ar": "أم القيوين",
+   "en": "Umm Al Quwain"
+  }
+ ],
+ "date": "2026-12-21",
+ "tools": [
+  {
+   "tool": "hunspell",
+   "version": "Hunspell 1.7.2, ar_AE dictionary 7aeb03467039",
+   "ran": true,
+   "findings": 0
+  },
+  {
+   "tool": "languagetool",
+   "version": "LanguageTool 6.6",
+   "ran": true,
+   "findings": 1
+  },
+  {
+   "tool": "camel",
+   "version": [
+    "camel-tools 1.6.0; morphology-db-msa-r13 0.4.0, ",
+    "disambig-mle-calima-msa-r13 0.2.5, ",
+    "dialectid-model26 1.1.2"
+   ],
+   "ran": true,
+   "findings": 0
+  }
+ ],
+ "findings": [
+  {
+   "tool": "languagetool",
+   "line": "client.cities.umm-al-quwain",
+   "excerpt": "القيوين",
+   "message": "HUNSPELL_RULE_AR: وُجد خطأ إملائي محتمل",
+   "fix": "القويين",
+   "clearedBecause": "correct word, name or loan the dictionary lacks"
+  }
+ ]
+}

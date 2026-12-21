@@ -38,3 +38,13 @@ export const filedArabic = (id: string): string =>
 /** Whether the group of a line is shown in Arabic. */
 export const clientGroupShown = (id: string): boolean =>
   status.gated.includes(id.slice(0, id.indexOf(".")));
+
+/** The language a client text is really in: Arabic only once its group
+ * is shown in Arabic, otherwise English. Page and element `lang` and
+ * `dir` follow this, so English text is never set right to left. */
+export const shownLang = (lang: "en" | "ar", id: string): "en" | "ar" =>
+  lang === "ar" && clientGroupShown(id) ? "ar" : "en";
+
+/** The direction that goes with `shownLang`. */
+export const shownDir = (lang: "en" | "ar", id: string): "ltr" | "rtl" =>
+  shownLang(lang, id) === "ar" ? "rtl" : "ltr";

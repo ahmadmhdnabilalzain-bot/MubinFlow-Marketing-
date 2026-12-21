@@ -2,7 +2,7 @@
 
 ## START HERE (lead, 20 December 2026: new account)
 
-Updated: 2026-12-21T02:50Z
+Updated: 2026-12-21T04:20Z
 
 Rule 4uw: the lead pushes this file at least every 30 minutes while
 work runs. Live state is in "Running now" below. Rule 4ux: when load
@@ -13,6 +13,42 @@ Integration branch is now `claude/magical-wright-yhgtbn` (it holds all
 of `claude/keen-hawking-l3f8cw`). Older state is in
 `docs/history/handover-archive.md`.
 
+- 04:20: accepted cap-ads-walk, w-arabic-move-2, W-DEBT-1. pnpm
+  typecheck green (tc=0). Tools suite 5574 pass, 10 fail (new files
+  missing from call-site lists, flow map, 4ol judge context, one
+  Arabic apply test, validate-pack, and 4mx owner redate): an
+  in-session fix worker is on 9 of them. Waiting to merge after it:
+  cap-web-orders (24 rows), cap-soc-film (4), cap-web-bake (5),
+  cap-soc-3d (6), w-arabic-move-3, FIX-FOLLOWUPS-7 (5 of 6; meter
+  ceilings need a sourced brief). Running: FIX-FILM-DESCRIBE,
+  cap-scene-chat, cap-bake-exports, cap-soc-static, cap-soc-motion,
+  FIX-STUDIO-RENDERED, w-arabic-move-1, 4, 5 (sectors held: clear
+  word by word with reasons).
+- 03:50: accepted cap-web-adapt (loader-intro, keys-scroll closed).
+  W-CONCEPT-WIRE in the branch; open until its live run, after
+  judging lifts). WebGL budget: detector misread fixed, stage pixel
+  ratio capped at 2, lab/reach classed lab-capture (0 new bans).
+  Under review on the integration branch (records follow their test
+  re-run): cap-ads-walk (14 ads rows), w-arabic-move-2 (20 groups
+  gated), w-arabic-move-3, W-DEBT-1 (18 rules enforced; pool report
+  built, 4vo). Reported, to merge: cap-soc-film (4 rows), cap-web-bake
+  (5 rows), cap-soc-3d (6 rows). Open faults: film description step
+  (Gemini, 16k output) leaves film orders held; scene-chat has no
+  form. Full tools suite and typecheck re-running.
+- 03:20: merged rows-reach website (20 rows closed by real orders),
+  social-content (6), social-campaigns and seo-geo (0); W-DEBT-2,3,5
+  (about 40 more rules enforced by tests); FIX-GREEN-4A/4B;
+  FIX-FOLLOWUPS-6 (scoped wasm for Meshopt; KTX2 textures fall back,
+  'unsafe-eval' stays banned; --stub blocks model calls; bake cap 3;
+  runtime 417 KB to 310 KB); W-REACH-SEO (an SEO order reaches the
+  fixes); w-arabic-move-1, 4, 6 (Arabic seat tier unblocked:
+  claude-seat.mjs fix 471cf764). Tools suite 5498 pass, 6 fail; 5 of
+  the 6 fixed since. Left red: ledger-map 4mx (debts past due: owner
+  redate, 4ql precedent). Running build units: cap-web-adapt,
+  cap-web-bake, cap-web-orders, cap-soc-static, cap-soc-film,
+  cap-soc-motion, cap-soc-3d, cap-ads-walk, W-CONCEPT-WIRE,
+  FIX-FOLLOWUPS-7, w-arabic-move-1..5 seat tier, W-DEBT-1,
+  FIX-STUDIO-RENDERED.
 - 02:50: merged W-DEBT-4 (13 rules now enforced by tests),
   FIX-GREEN-2 items 6-10 (pnpm typecheck green except runner
   spend.d.mts, being fixed), rows-reach logo and seo-geo (no rows

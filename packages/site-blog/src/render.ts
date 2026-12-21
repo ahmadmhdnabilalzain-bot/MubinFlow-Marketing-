@@ -1,7 +1,7 @@
 // The blog's pages as plain HTML. A page has the direction of its own
 // language: Arabic reads right to left, set on the page, on the body
 // and on every list item, so a mixed index keeps each post's direction.
-import { clientLine } from "../../../org/client-arabic/lines";
+import { clientLine, shownLang } from "../../../org/client-arabic/lines";
 import type { Lang, Post } from "./post";
 import { feedPath, indexPath, type BlogSite, postPath } from "./site";
 
@@ -11,7 +11,10 @@ export const esc = (s: string): string => s.replace(/&/g, "&amp;")
 
 export const langTag = (l: Lang): string => l === "ar" ? "ar-AE" : "en-AE";
 export const dirOf = (l: Lang): "rtl" | "ltr" => l === "ar" ? "rtl" : "ltr";
-const BLOG_WORD: Record<Lang, string> = { en: "Blog", ar: "المدونة" };
+const BLOG_WORD = (l: Lang): string => clientLine("site-blog.blog")[l];
+// the words around the posts read Arabic only once their group is
+// gated (4me); lang and dir say what the words really are
+const words = (l: Lang): Lang => shownLang(l, "site-blog.blog");
 
 const CSS = "body{font-family:system-ui,'Noto Naskh Arabic','Segoe UI',"
   + "Tahoma,sans-serif;max-width:42rem;margin-inline:auto;padding:1rem;"
@@ -33,9 +36,10 @@ const head = (site: BlogSite, lang: Lang, title: string, desc: string,
     + `title="${esc(site.name)}">`,
   `<style>${CSS}</style></head>`].join("\n");
 
-const nav = (site: BlogSite, lang: Lang): string => `<header><a href="/">`
+const nav = (site: BlogSite, lang: Lang): string => `<header `
+  + `lang="${langTag(words(lang))}" dir="${dirOf(words(lang))}"><a href="/">`
   + `<bdi>${esc(site.name)}</bdi></a> · <a href="${indexPath(site)}">`
-  + `${BLOG_WORD[lang]}</a></header>`;
+  + `${BLOG_WORD(lang)}</a></header>`;
 
 const day = (at: string) => at.slice(0, 10);
 
@@ -65,10 +69,11 @@ export function renderIndex(site: BlogSite, posts: readonly Post[]): string {
     + ` dir="${dirOf(p.lang)}"><a href="${postPath(site, p.slug)}">`
     + `<bdi>${esc(p.title)}</bdi></a>`
     + `<p>${esc(p.summary)}</p><p class="meta">${day(p.at)}</p></li>`);
-  return [head(site, site.lang, `${BLOG_WORD[site.lang]} | ${site.name}`,
-    `${BLOG_WORD[site.lang]} ${site.name}`, indexPath(site), false),
-  `<body dir="${dirOf(site.lang)}">`, nav(site, site.lang),
-  `<main><h1>${BLOG_WORD[site.lang]}</h1>`, ...(items.length ? ["<ul>",
+  const w = words(site.lang);
+  return [head(site, w, `${BLOG_WORD(w)} | ${site.name}`,
+    `${BLOG_WORD(w)} ${site.name}`, indexPath(site), false),
+  `<body dir="${dirOf(w)}">`, nav(site, site.lang),
+  `<main><h1>${BLOG_WORD(w)}</h1>`, ...(items.length ? ["<ul>",
     ...items, "</ul>"] : [`<p>${esc(clientLine("site-empty.blogNone")
-    [site.lang])}</p>`]), "</main></body></html>", ""].join("\n");
+    [w])}</p>`]), "</main></body></html>", ""].join("\n");
 }

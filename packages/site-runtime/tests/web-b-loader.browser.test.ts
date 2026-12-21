@@ -6,7 +6,8 @@ import { afterAll, beforeAll, describe, expect, it } from "vitest";
 import type { Browser, CDPSession, Page } from "playwright-core";
 import { launch } from "./serve";
 import type { LoaderResult } from "../src/web-b/loader";
-import { clientLine } from "../../../org/client-arabic/lines";
+import { clientGroupShown, clientLine }
+  from "../../../org/client-arabic/lines";
 
 // Set PROOF_DIR to also file the numbers and the pictures.
 const PROOF = process.env["PROOF_DIR"];
@@ -188,13 +189,19 @@ describe("Arabic, reduced motion, phone and repeat visits", () => {
     });
     proof["arabic"] = m;
     if (PROOF) await p.screenshot({ path: join(PROOF, "strip-ar.png") });
-    expect(m.dir).toBe("rtl");
-    expect(m.origin).toMatch(/^right/);
-    expect(m.rightGap).toBe(0);                 // anchored at the right
-    expect(m.leftGap).toBeGreaterThan(0);       // still filling leftward
+    // lang and dir follow the gate: Arabic words mirror, English do not
     expect(m.skip).toBe(clientLine("site-words.loader-skip").ar);
     expect(m.label).toBe(clientLine("site-words.loader-busy").ar);
-    expect(m.skipLeft).toBeLessThan(m.pctLeft); // button at the far end
+    if (clientGroupShown("site-words.loader-busy")) {
+      expect(m.dir).toBe("rtl");
+      expect(m.origin).toMatch(/^right/);
+      expect(m.rightGap).toBe(0);               // anchored at the right
+      expect(m.leftGap).toBeGreaterThan(0);     // still filling leftward
+      expect(m.skipLeft).toBeLessThan(m.pctLeft); // button at the far end
+    } else {
+      expect(m.dir).toBe("ltr");
+      expect(m.origin).toMatch(/^left/);
+    }
     await p.context().close();
   });
   it("reduced motion: a plain bar with no transition", async () => {

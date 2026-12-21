@@ -1,0 +1,24 @@
+{
+  "en": {
+    "approve": [
+      "Management has approved your request. We will ",
+      "carry it out and write to you with the ",
+      "details."
+    ],
+    "decline": [
+      "Management has looked at your request and ",
+      "cannot approve it. Everything agreed in your ",
+      "order stays as it is."
+    ]
+  },
+  "ar": {
+    "approve": [
+      "وافقت الإدارة على طلبك. سننفذه ونراسلك ",
+      "بالتفاصيل."
+    ],
+    "decline": [
+      "نظرت الإدارة في طلبك وتعذّرت الموافقة عليه. ويبقى ",
+      "كل ما اتُّفق عليه في طلب الخدمة كما هو."
+    ]
+  }
+}

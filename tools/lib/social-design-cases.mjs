@@ -41,6 +41,7 @@ async function run(name, { ws, proof = true, perf, door, repair }) {
     ...(door ? { peopleDoor: door } : {}) });
   const set = await seams.makeSet('c', 'o', ws.length,
     '2026-12-21T08:00:00Z');
+  if (!set.ok) throw new Error(`${name}: ${set.message}`);
   const dir = path.join(base, 'pieces', 'c', 'o');
   return { set, seen, dir, files: fs.readdirSync(dir) };
 }

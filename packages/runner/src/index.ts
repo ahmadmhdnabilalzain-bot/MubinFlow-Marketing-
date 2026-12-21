@@ -36,6 +36,7 @@ export {
   chatSession, loopSession, type ChatSessionOptions, type LoopSessionOptions,
 } from "./loop-session";
 export { runnerAdjustAgent } from "./adjust-agent";
+export { runnerSceneAgent } from "./scene-agent";
 export { runnerConceptAgent } from "./concept-agent";
 export {
   runnerGuideChecker, runnerGuideDrafter,

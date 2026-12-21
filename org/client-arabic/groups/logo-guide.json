@@ -1,0 +1,231 @@
+{
+  "en": {
+    "title": "Your {name} logo and business kit: how to use it",
+    "intro": [
+      "Everything in this zip is yours to use. Here is ",
+      "how to print the cards, set up your e-mail ",
+      "signature and order your stamp."
+    ],
+    "made": "Made for you by MubinFlow - Marketing.",
+    "inside_1": [
+      "logo/: your logo as svg, pdf and png, in English, ",
+      "Arabic, bilingual and stacked versions, in ",
+      "colour, one colour, reversed and black"
+    ],
+    "inside_2": [
+      "print/: business cards and letterheads as ",
+      "print-ready PDF files, with bleed and crop marks"
+    ],
+    "inside_3": "signature/: your e-mail signature",
+    "inside_4": [
+      "stamp/: your company stamp as vector files, round ",
+      "and rectangular, in blue and in black"
+    ],
+    "inside_5": "card/ and vcard/: your digital card",
+    "inside_6": "data-sheet.json: the details we used, as you confirmed them",
+    "print_1": [
+      "Business card size: 85 x 55 mm, with 3 mm bleed ",
+      "on every side (the PDF files carry crop marks)."
+    ],
+    "print_2": [
+      "Send the print/ PDF files to your printer as they ",
+      "are. Ask for 350 gsm uncoated or silk board for ",
+      "cards unless you prefer another stock."
+    ],
+    "print_3": [
+      "Colours are set for screen (RGB). Ask your ",
+      "printer to proof the brand colours on the stock ",
+      "you choose before the full run."
+    ],
+    "print_4": [
+      "Keep the logo clear of the trim edge and do not ",
+      "stretch it. The smallest size it reads at is ",
+      "stated in the kit."
+    ],
+    "sig_1": [
+      "Open signature/email-signature-1.html in a ",
+      "browser, select all and copy."
+    ],
+    "sig_2": [
+      "Gmail: Settings, See all settings, General, ",
+      "Signature. Create a new signature and paste."
+    ],
+    "sig_3": [
+      "Outlook: Settings, Mail, Compose and reply, Email ",
+      "signature. Paste, then save."
+    ],
+    "sig_4": [
+      "Apple Mail: Settings, Signatures. Add a ",
+      "signature, paste it into the right-hand box and ",
+      "untick \"Always match my default message font\"."
+    ],
+    "sig_5": [
+      "Send yourself a test and open it on a phone, in ",
+      "light and dark mode."
+    ],
+    "stamp_1": [
+      "Give your stamp maker the SVG files in stamp/. ",
+      "They are outlined vectors: no font is needed."
+    ],
+    "stamp_2": [
+      "Choose round or rectangular, and blue or black ",
+      "ink. Rubber and self-inking stamps both work from ",
+      "the same file."
+    ],
+    "stamp_3": [
+      "Ask the stamp maker for the impression size they ",
+      "advise; the artwork scales without loss."
+    ],
+    "stamp_4": [
+      "Some makers ask to see your trade licence. Check ",
+      "wording and any rules about stamps with the stamp ",
+      "maker and with the authority that issued your ",
+      "licence: we lay out what you gave us and do not ",
+      "confirm what a stamp may say."
+    ],
+    "dos_1": "Use the logo files exactly as supplied.",
+    "dos_2": [
+      "Keep clear space around the logo of at least a ",
+      "quarter of the mark's width."
+    ],
+    "dos_3": "Use the reversed version on dark grounds.",
+    "dos_4": [
+      "Use the one-colour or black version when only one ",
+      "ink is available."
+    ],
+    "dos_5": "Keep the Arabic and English lockups at equal visual weight.",
+    "donts_1": "Do not stretch, squeeze, rotate or recolour the logo.",
+    "donts_2": "Do not add shadows, glows, outlines or other effects.",
+    "donts_3": [
+      "Do not place it over a busy photograph without ",
+      "the white version."
+    ],
+    "donts_4": "Do not rebuild the logo or the name in another typeface.",
+    "donts_5": [
+      "Do not use it smaller than the minimum size ",
+      "stated in the kit."
+    ],
+    "h_1": "What is inside",
+    "h_2": "Printing your cards",
+    "h_3": "Your e-mail signature",
+    "h_4": "Ordering your stamp",
+    "h_5": "Do",
+    "h_6": "Don't",
+    "readme_pointer": [
+      "Open guide/index.html first: it explains ",
+      "printing, your e-mail signature and your stamp. ",
+      "The Arabic guide is guide/ar/index.html."
+    ],
+    "readme_title": "{name}: your logo and business kit",
+    "readme_made": "Made for you by MubinFlow - Marketing."
+  },
+  "ar": {
+    "title": "شعار {name} وحقيبة الأعمال: كيف تستخدمها",
+    "intro": [
+      "كل ما في هذا الملف المضغوط لك. إليك طريقة طباعة ",
+      "البطاقات وإعداد توقيع البريد الإلكتروني وطلب ",
+      "الختم."
+    ],
+    "made": "أُعدّ لك عبر MubinFlow - Marketing.",
+    "inside_1": [
+      "‏logo/: شعارك بصيغ svg و pdf و png بنسخ إنجليزية ",
+      "وعربية وثنائية اللغة ومكدّسة، بالألوان وبلون واحد ",
+      "ومعكوسًا وبالأسود"
+    ],
+    "inside_2": [
+      "‏print/: بطاقات العمل والأوراق الرسمية بملفات PDF ",
+      "جاهزة للطباعة، مع هامش القص وعلامات القص"
+    ],
+    "inside_3": "‏signature/: توقيع بريدك الإلكتروني",
+    "inside_4": [
+      "‏stamp/: ختم الشركة بملفات متجهة، دائري ومستطيل، ",
+      "بالأزرق وبالأسود"
+    ],
+    "inside_5": "‏card/ و vcard/: بطاقتك الرقمية",
+    "inside_6": "‏data-sheet.json: البيانات التي استخدمناها كما أكدتها",
+    "print_1": [
+      "مقاس بطاقة العمل: 85 × 55 مم، مع هامش قص 3 مم من ",
+      "كل جانب (ملفات PDF تحمل علامات القص)."
+    ],
+    "print_2": [
+      "أرسل ملفات PDF الموجودة في print/ إلى المطبعة كما ",
+      "هي. اطلب ورقًا بوزن 350 غرامًا للمتر المربع (gsm) ",
+      "غير مصقول أو نصف لامع ما لم تفضّل غيره."
+    ],
+    "print_3": [
+      "الألوان مضبوطة للشاشة (RGB). اطلب من المطبعة ",
+      "تجربة طباعة لألوان علامتك على الورق الذي تختاره ",
+      "قبل الطباعة الكاملة."
+    ],
+    "print_4": [
+      "أبقِ الشعار بعيدًا عن حافة القص ولا تمدّده. أصغر ",
+      "حجم يظهر به مذكور في الحقيبة."
+    ],
+    "sig_1": [
+      "افتح signature/email-signature-1.html في المتصفح، ",
+      "حدّد الكل ثم انسخ."
+    ],
+    "sig_2": [
+      "‏Gmail: «Settings»، «See all settings»، ",
+      "«General»، «Signature». أنشئ توقيعًا جديدًا والصق."
+    ],
+    "sig_3": [
+      "‏Outlook: «Settings»، «Mail»، «Compose and ",
+      "reply»، «Email signature». الصق ثم احفظ."
+    ],
+    "sig_4": [
+      "‏Apple Mail: «Settings»، «Signatures». أضف ",
+      "توقيعًا والصقه في المربع الأيمن وألغِ تحديد ",
+      "«Always match my default message font»."
+    ],
+    "sig_5": [
+      "أرسل لنفسك رسالة تجريبية وافتحها على الهاتف في ",
+      "الوضعين الفاتح والداكن."
+    ],
+    "stamp_1": [
+      "سلّم صانع الأختام ملفات SVG في stamp/. هي رسوم ",
+      "متجهة حُوّلت نصوصها إلى مسارات، فلا حاجة إلى أي ",
+      "خط."
+    ],
+    "stamp_2": [
+      "اختر دائريًا أو مستطيلًا، وحبرًا أزرق أو أسود. ",
+      "يصلح الملف نفسه لختم مطاطي ولختم ذاتي الحبر."
+    ],
+    "stamp_3": [
+      "اسأل صانع الأختام عن المقاس الذي ينصح به؛ يتغير ",
+      "حجم الرسم دون فقدان الجودة."
+    ],
+    "stamp_4": [
+      "قد يطلب بعض الصانعين الاطلاع على رخصتك التجارية. ",
+      "راجع صياغة الختم وأي قواعد تخصه مع صانع الأختام ",
+      "ومع الجهة التي أصدرت رخصتك: نحن نرتّب ما قدّمته ",
+      "لنا ولا نؤكد ما يجوز أن يحمله الختم."
+    ],
+    "dos_1": "استخدم ملفات الشعار كما سُلّمت دون تعديل.",
+    "dos_2": "اترك حول الشعار مساحة فارغة لا تقل عن ربع عرض العلامة.",
+    "dos_3": "استخدم النسخة المعكوسة على الخلفيات الداكنة.",
+    "dos_4": "استخدم نسخة اللون الواحد أو الأسود حين يتوفر حبر واحد فقط.",
+    "dos_5": [
+      "أبقِ النسخة العربية والنسخة الإنجليزية متكافئتين ",
+      "في الحضور البصري."
+    ],
+    "donts_1": "لا تمدّد الشعار ولا تضغطه ولا تُدِره ولا تغيّر ألوانه.",
+    "donts_2": "لا تضف إليه ظلالًا أو توهجًا أو حدودًا أو أي مؤثرات.",
+    "donts_3": "لا تضعه فوق صورة مزدحمة دون النسخة البيضاء.",
+    "donts_4": "لا تُعد رسم الشعار أو الاسم بخط آخر.",
+    "donts_5": "لا تستخدمه بحجم أصغر من الحد الأدنى المذكور في الحقيبة.",
+    "h_1": "ما في الملف",
+    "h_2": "طباعة البطاقات",
+    "h_3": "توقيع بريدك الإلكتروني",
+    "h_4": "طلب الختم",
+    "h_5": "افعل",
+    "h_6": "لا تفعل",
+    "readme_pointer": [
+      "افتح guide/index.html أولًا: يشرح الطباعة وتوقيع ",
+      "البريد والختم. الدليل العربي في ",
+      "guide/ar/index.html."
+    ],
+    "readme_title": "‏{name}: شعارك وحقيبة أعمالك",
+    "readme_made": "أُعدّ لك عبر MubinFlow - Marketing."
+  }
+}

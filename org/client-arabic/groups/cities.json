@@ -1,0 +1,22 @@
+{
+  "en": {
+    "abu-dhabi": "Abu Dhabi",
+    "al-ain": "Al Ain",
+    "dubai": "Dubai",
+    "sharjah": "Sharjah",
+    "ajman": "Ajman",
+    "ras-al-khaimah": "Ras Al Khaimah",
+    "fujairah": "Fujairah",
+    "umm-al-quwain": "Umm Al Quwain"
+  },
+  "ar": {
+    "abu-dhabi": "أبوظبي",
+    "al-ain": "العين",
+    "dubai": "دبي",
+    "sharjah": "الشارقة",
+    "ajman": "عجمان",
+    "ras-al-khaimah": "رأس الخيمة",
+    "fujairah": "الفجيرة",
+    "umm-al-quwain": "أم القيوين"
+  }
+}

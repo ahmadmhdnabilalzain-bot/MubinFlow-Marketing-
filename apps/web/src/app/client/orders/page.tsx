@@ -15,6 +15,7 @@ import { requireClientPerson } from "../../../server/seat";
 import { isLocale } from "../../../i18n/config";
 import { aed, day } from "../../../lib/format";
 import { paymentsOn } from "../../../server/flags";
+import { appLine } from "../../../lib/app-lines";
 import { pageTitle } from "../../../lib/page-title";
 
 export const generateMetadata = pageTitle("clientOrders");
@@ -95,7 +96,8 @@ export default async function Orders() {
             variant="secondary" data-testid="study-link"
             className="w-full sm:w-auto sm:self-start">
             <Link href={`/client/study?order=${encodeURIComponent(o.id)}`}>
-              {locale === "ar" ? "دراسة صفحتك" : "Your page study"}
+              {locale === "ar" ? appLine("app-orders", "study", "ar")
+                : "Your page study"}
             </Link></Button> : null}
           {o.job ? <Button asChild variant="secondary"
             className="mt-auto w-full sm:w-auto sm:self-start">

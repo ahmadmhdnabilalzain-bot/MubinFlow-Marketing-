@@ -30,7 +30,6 @@
     {
       "id": "social-content-scheduling",
       "name": "Social media content and scheduling",
-      "nameAr": "جدولة المحتوى وإدارة الحملات على وسائل التواصل",
       "ledger": ["4rw", "4ry", "4re", "4qp", "4rz", "4ul", "4un"],
       "overrides": ["4gl"],
       "note": [

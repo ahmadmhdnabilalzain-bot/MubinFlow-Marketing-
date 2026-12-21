@@ -1,0 +1,34 @@
+web-adapt (W-CAP-BUILD): live proof, 21 December 2026 (LEDGER 4kg, 4vy)
+Branch claude/cap-web-adapt. Nothing judged (4tr). Code: tools/lib/web-runtime/web-b/{loader,keys}.ts,
+tools/lib/web-keys-check.mjs, registry entries; keys props in catalogue-a.ts; tests tools/web-b-adapters.test.mjs.
+
+--- unit tests ---
+# tests 6
+# pass 6
+# fail 0
+
+--- live order: node --import tsx tools/live/web-b-adapt/live.mjs (real maker call, review held) ---
+state before: {"step":"website-build","ahead":["approve","hosting","launch"]}
+spend: {"ok":true}
+state after: {"step":"approve","ahead":["hosting","launch"]}
+record: {"assembled":{"blocks":["loader-intro","keys-scroll"],"runtimeGzip":63129,"hash":"sha256-am60tQX1lWxk/qTFgfsya0PTDh7dcB8w3LjXseUBc9s="},"layer":{"files":["robots.txt","sitemap.xml","llms.txt","llms-full.txt","404.html"],"pages":1,"renamed":0},"costUsd":0.9167179999999999,"model":"claude-sonnet-5-5"}
+loader-intro: placed true
+keys-scroll: placed true
+build dir: /home/user/MubinFlow-Marketing-/lab/reach/web-b-adapt/run/order/build
+
+--- page in headless Chromium: node tools/live/web-b-adapt/prove.mjs <build> ---
+normal: {"seen":{"strip":true,"loader":"complete","bodyVisible":"visible"},"states":{"loader-intro":{"state":"mounted","why":""},"keys-scroll":{"state":"mounted","why":""}},"keys":{"animations":2,"timelines":["ViewTimeline"],"hostStyle":"position: relative; isolation: isolate; view-timeline-name: --keys-1; view-timeline-axis: block;"},"errors":[]}
+reduced: {"seen":{"strip":true,"loader":"complete","bodyVisible":"visible"},"states":{"loader-intro":{"state":"mounted","why":""},"keys-scroll":{"state":"mounted","why":""}},"keys":{"animations":0,"timelines":[],"hostStyle":"position: relative; isolation: isolate;"},"errors":[]}
+
+ROWS
+ closed: lusion.cap05 (loader-intro), apple.cap01 (keys-scroll).
+ The loader is a strip at the foot of the screen; the page stays
+ visible (bodyVisible: visible) and nothing covers it, so ban 4sh-117
+ (full-screen curtains) does not apply; the UNPLACEABLE entry that said
+ so is removed, the bans are untouched.
+ left open, with the failing condition (2, an order reaches it):
+ - lusion.cap07, apple.cap04 (ar-viewer): needs the model-viewer vendor
+   script (one-script policy, 450 KB cap) and a usdz file no order holds.
+ - igloo.cap02 (msdf-text): needs a font atlas and shaper file; none made.
+ - igloo.cap07 (audio-bed): needs sound files; no order holds any.
+Spend: maker call USD 0.92 (Sonnet 5.5); no fal call.

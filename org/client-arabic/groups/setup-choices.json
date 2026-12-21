@@ -1,0 +1,60 @@
+{
+ "en": {
+  "offers.legend": "Prices or special offers in the campaign",
+  "offers.yes": "Yes, show them",
+  "offers.no": "No, leave them out",
+  "leads.legend": "Where interested people are sent",
+  "leads.whatsapp": "My WhatsApp",
+  "leads.platform": "Messages kept on the platform",
+  "focus.legend": "Where to focus",
+  "focus.emirate": "The emirate of my trade licence",
+  "focus.uae": "The whole UAE",
+  "messages.legend": "Messages",
+  "messages.agency": "The agency replies",
+  "messages.client": "I reply",
+  "comments.legend": "Comments from the audience",
+  "comments.agency": "The agency replies",
+  "comments.client": "I reply",
+  "consider": "Consider Arabic for content creation",
+  "item.pages-and-profiles": "Pages and profiles",
+  "item.advertising-accounts": "Advertising accounts",
+  "item.analytics-and-tags": "Analytics and tags",
+  "item.search-console": "Search console",
+  "item.website-and-domain": "Website and domain",
+  "item.store-and-product-feed": "Store and product feed",
+  "item.customer-list-and-email": "Customer list and email",
+  "item.crm-and-messaging": "CRM and messaging platforms",
+  "item.brand-files": "The brand's own files"
+ },
+ "ar": {
+  "offers.legend": "الأسعار أو العروض الخاصة في الحملة",
+  "offers.yes": "نعم، تُعرض",
+  "offers.no": "لا، لا تُعرض",
+  "leads.legend": "وجهة المهتمين",
+  "leads.whatsapp": "WhatsApp الخاص بي",
+  "leads.platform": "الرسائل على المنصة نفسها",
+  "focus.legend": "نطاق الاستهداف",
+  "focus.emirate": "الإمارة المذكورة في رخصتي التجارية",
+  "focus.uae": "دولة الإمارات العربية المتحدة كاملة",
+  "messages.legend": "الرسائل",
+  "messages.agency": "تتولى الوكالة الرد",
+  "messages.client": "أتولى الرد بنفسي",
+  "comments.legend": "تعليقات الجمهور",
+  "comments.agency": "تتولى الوكالة الرد",
+  "comments.client": "أتولى الرد بنفسي",
+  "consider": "النظر في إنتاج محتوى باللغة العربية",
+  "item.pages-and-profiles": "الصفحات والحسابات",
+  "item.advertising-accounts": "الحسابات الإعلانية",
+  "item.analytics-and-tags": "التحليلات والوسوم",
+  "item.search-console": "أداة بحث الموقع",
+  "item.website-and-domain": "الموقع الإلكتروني والنطاق",
+  "item.store-and-product-feed": "المتجر وقائمة المنتجات",
+  "item.customer-list-and-email": [
+   "قائمة العملاء والبريد الإلكتروني"
+  ],
+  "item.crm-and-messaging": [
+   "أنظمة إدارة العملاء ومنصات المراسلة"
+  ],
+  "item.brand-files": "ملفات العلامة التجارية"
+ }
+}

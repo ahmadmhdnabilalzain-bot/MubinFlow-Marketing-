@@ -11,6 +11,8 @@ import { pieceOf } from "../../../server/social-view";
 import {
   Badge, Button, Card, EmptyState, Input, Textarea,
 } from "../../../components/app";
+import { JobScene } from "../../../components/client/job-scene";
+import { sceneCard } from "../../../server/data/mine-scene";
 import { withBase } from "../../../lib/base-path";
 import { pageTitle } from "../../../lib/page-title";
 import { markThreadRead, threadOf } from "../../../server/data/mine-thread";
@@ -55,6 +57,10 @@ export default async function Messages({ searchParams }: {
   const [order, pid] = (q["piece"] ?? "").split("/");
   const shown = order && pid ? await pieceOf(seat, seat.client, order,
     pid) : null;
+  // the delivered scene's own chat, beside the adjustment chat
+  const sceneJob = th?.reply?.chat === "adjust" ? th.reply.job : null;
+  const scene = sceneJob
+    ? await sceneCard(seat, seat.client, sceneJob) : null;
   return <div className="rise">
     <h1 className="app-t-h1 flex flex-wrap items-center gap-3">
       {t("title")}
@@ -115,6 +121,8 @@ export default async function Messages({ searchParams }: {
           </form></details> : null}</Card>
         : th && th.entries.length > 0 ? <p className="app-t-small"
           data-testid="no-reply">{t("noReply")}</p> : null}
+      {scene?.ok && sceneJob ? <JobScene job={sceneJob}
+        card={scene.value} lang={lang} /> : null}
       {intake?.status === "open" && intake.ready ? <>
         <form action={approveChat}>{svcField}<Button type="submit"
           data-testid="approve">{c("approve")}</Button></form>

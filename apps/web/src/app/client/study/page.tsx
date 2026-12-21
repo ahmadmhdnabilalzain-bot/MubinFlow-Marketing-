@@ -2,6 +2,7 @@ import { getLocale } from "next-intl/server";
 import { redirect } from "next/navigation";
 import { Card, CardHeader } from "../../../components/app";
 import { num, pct } from "../../../lib/format";
+import { appLine } from "../../../lib/app-lines";
 import { pageTitle } from "../../../lib/page-title";
 import { ordersOf, studyOf, type StudyView }
   from "../../../server/data/social-form-write";
@@ -12,31 +13,33 @@ import { requireClientPerson } from "../../../server/seat";
 // is done, the report is shown: what the client made, the pages opened
 // and the bar to beat. Plain words in English and Modern Standard
 // Arabic. It names no price (4ro) and offers no reply or ad (4uo).
+/** The Arabic line of this page (English until its group is gated). */
+const A = (k: string) => appLine("app-study", k, "ar");
+
 const WORDS = {
   en: ["Opening your page", "Reading your latest posts and reels",
     "Looking at what your neighbours post", "Finding the bar to beat",
     "Writing your report"],
-  ar: ["نفتح صفحتك", "نقرأ آخر منشوراتك ومقاطعك",
-    "ننظر فيما ينشره منافسوك", "نحدد المستوى الذي نتفوق عليه",
-    "نكتب تقريرك"],
+  ar: [0, 1, 2, 3, 4].map((i) => A(`words-${i}`)),
 };
-const TITLE = { en: "Studying your page", ar: "ندرس صفحتك" };
-const DONE = { en: "Your page study", ar: "دراسة صفحتك" };
+const TITLE = { en: "Studying your page", ar: A("studying-your-page") };
+const DONE = { en: "Your page study", ar: A("your-page-study") };
 const T = {
-  made: { en: "What you made", ar: "ما نشرتَه" },
-  bar: { en: "The bar to beat", ar: "المستوى الذي نتفوق عليه" },
-  opened: { en: "Pages read", ar: "الصفحات التي قرأناها" },
-  failed: { en: "We could not read your page", ar: "تعذّرت قراءة صفحتك" },
-  notRead: { en: "not read", ar: "غير متاح" },
-  pieces: { en: "pieces read", ar: "منشورًا تمت قراءته" },
-  perWeek: { en: "posts a week", ar: "منشورات في الأسبوع" },
-  unreadable: { en: "Could not be read", ar: "تعذّرت قراءتها" },
+  made: { en: "What you made", ar: A("what-you-made") },
+  bar: { en: "The bar to beat", ar: A("the-bar-to-beat") },
+  opened: { en: "Pages read", ar: A("pages-read") },
+  failed: { en: "We could not read your page",
+    ar: A("we-could-not-read-your-page") },
+  notRead: { en: "not read", ar: A("not-read") },
+  pieces: { en: "pieces read", ar: A("pieces-read") },
+  perWeek: { en: "posts a week", ar: A("posts-a-week") },
+  unreadable: { en: "Could not be read", ar: A("could-not-be-read") },
 };
 /** Why a study failed, in Arabic by the host's code; English keeps
  * the host's own words. */
 const WHY_AR: Record<string, string> = {
-  "no-form": "لم يُحفظ نموذج طلبك بعد.",
-  "no-handle": "لم نجد في نموذجك اسم صفحة إنستغرام صالحًا." };
+  "no-form": A("why-no-form"),
+  "no-handle": A("why-no-handle") };
 const CYCLE_S = 15;
 
 export const generateMetadata = pageTitle("clientStudy");
@@ -54,18 +57,16 @@ type Report = { made: { handle: string; total: number;
 
 /** The report's metric words and limits, in Arabic; a word the host
  * adds later keeps its own English. */
-const METRIC_AR: Record<string, string> = {
-  perWeek: "منشورات في الأسبوع", reelShare: "نسبة المقاطع",
-  medianLikes: "وسيط الإعجابات",
-  hookShare: "مقاطع تتغير في أول ثانيتين",
-  medianShots: "وسيط اللقطات في المقطع" };
+const METRIC_AR: Record<string, string> = Object.fromEntries(
+  Object.keys({ perWeek: 0, reelShare: 0, medianLikes: 0, hookShare: 0,
+    medianShots: 0 }).map((k) => [k, A(`metric-${k}`)]));
 const LIMIT_AR: Record<string, string> = {
   "Only the newest posts of a page are read.":
-    "نقرأ أحدث منشورات الصفحة فقط.",
+    A("limit-0"),
   "No reach and no comment text are read.":
-    "لا نقرأ الوصول ولا نصوص التعليقات.",
+    A("limit-1"),
   "Sound is as heard by the reading model and is unverified.":
-    "الصوت كما سمعه النموذج القارئ ولم يُتحقق منه." };
+    A("limit-2") };
 const SHARES = new Set(["reelShare", "hookShare"]);
 
 const n = (x: number | null, l: L, share = false) => x === null

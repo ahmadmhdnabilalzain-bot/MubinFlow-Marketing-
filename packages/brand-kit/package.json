@@ -13,6 +13,7 @@
   },
   "dependencies": {
     "@jsquash/webp": "1.5.0",
+    "@payroll/contract": "workspace:*",
     "@payroll/marketing-delivery-profiles": "workspace:*",
     "@payroll/marketing-web-capture": "workspace:*",
     "culori": "4.0.2",

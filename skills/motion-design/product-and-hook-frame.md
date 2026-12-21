@@ -10,6 +10,12 @@ motion principles are the creative director's; stills of the product are
 the photographer's or the client's; generated product video is in
 [media-generation](../media-generation/SKILL.md).
 
+Fits: planning the first seconds of any piece, and a piece that must show a
+product or a mark that is not available as a file.
+
+Not for: brand motion principles (the creative director's), stills of the
+product, or generated product video (media-generation).
+
 ## The rule
 
 The product, or the brand's real mark if the product cannot be shown,

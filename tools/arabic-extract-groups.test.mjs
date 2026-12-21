@@ -1,5 +1,5 @@
-// The client Arabic groups taken from code (social lines, ads and
-// scheduling messages) equal what the code says; the code is not moved.
+// The client Arabic groups taken from code (ads messages) equal what the
+// code says; the code is not moved.
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { spawnSync } from 'node:child_process';

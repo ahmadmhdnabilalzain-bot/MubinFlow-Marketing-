@@ -33,6 +33,25 @@ test('4vr: the seat enters the scope for INT-arabic-gate only', () => {
   const src = fs.readFileSync(new URL('./claude-seat.mjs',
     import.meta.url), 'utf8');
   assert.match(src, /ARABIC_GATE_JOB = "INT-arabic-gate"/);
-  assert.match(src, new RegExp('inGateScope\\(a\\)\\s*\\?'
-    + '\\s*withScope\\("arabic-gate"'));
+  assert.match(src, /withScope\("arabic-gate", async \(\) => \{/);
+});
+
+const seatArgs = (job, step) => ['--model', 'm', '--task',
+  '/nonexistent/task.md', '--out', '/tmp/x', '--job', job, '--step', step];
+
+test('4vr: a gate call passes the hold at ensureReferences', async () => {
+  const { main } = await import('./claude-seat.mjs');
+  await assert.rejects(
+    main(seatArgs('INT-arabic-gate', 'gate-client-x-1')),
+    (e) => /references missing/.test(e.message)
+      && !/judging is held/.test(e.message));
+});
+
+test('4vr: any other seat call is still refused by the hold', async () => {
+  const { main } = await import('./claude-seat.mjs');
+  for (const [job, step] of [['INT-other', 'gate-client-x-1'],
+    ['INT-arabic-gate', 'review-1']]) {
+    await assert.rejects(main(seatArgs(job, step)),
+      /judging is held by the owner/);
+  }
 });

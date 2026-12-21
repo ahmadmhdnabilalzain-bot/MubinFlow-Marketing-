@@ -3,6 +3,8 @@
 import { describe, expect, it } from "vitest";
 import { CONSENT_LINES, FormSpec, renderBlock, renderBlocks } from "../src";
 import { spec } from "./kit";
+import { clientGroupShown, clientLine, filedArabic }
+  from "../../../org/client-arabic/lines";
 
 const s = FormSpec.parse(spec());
 
@@ -11,9 +13,10 @@ describe("form block", () => {
     const en = renderBlock(s, "en");
     const ar = renderBlock(s, "ar");
     expect(en).toContain('lang="en" dir="ltr"');
-    expect(ar).toContain('lang="ar" dir="rtl"');
+    expect(ar).toContain(clientGroupShown("site-forms.send")
+      ? 'lang="ar" dir="rtl"' : 'lang="en" dir="ltr"');
     expect(en).toContain("Email address");
-    expect(ar).toContain("البريد الإلكتروني");
+    expect(ar).toContain(clientLine("site-forms.email").ar);
   });
   it("shows the consent line, unticked and required, in both", () => {
     for (const lang of ["en", "ar"] as const) {
@@ -58,5 +61,25 @@ describe("form block", () => {
     expect(() => FormSpec.parse(spec({ inbox: undefined }))).toThrow();
     expect(FormSpec.parse(spec({ destination: "inbox",
       crm: undefined }))).toBeTruthy();
+  });
+});
+
+describe("until the gate passes", () => {
+  it("the client reads the English where Arabic is not yet gated", () => {
+    const l = clientLine("site-forms.send");
+    expect(l.en).toBeTruthy();
+    const shown = clientGroupShown("site-forms.send");
+    expect(l.ar).toBe(shown ? filedArabic("site-forms.send") : l.en);
+  });
+});
+
+describe("the form words follow the gate", () => {
+  it("shows English in the Arabic block until the group is gated", () => {
+    const h = renderBlock(s, "ar");
+    const send = clientLine("site-forms.send");
+    expect(h).toContain(`>${send.ar}</button>`);
+    if (!clientGroupShown("site-forms.send")) {
+      expect(send.ar).toBe("Send");
+    }
   });
 });

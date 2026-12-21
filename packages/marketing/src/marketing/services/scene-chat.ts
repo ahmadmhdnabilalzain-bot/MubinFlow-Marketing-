@@ -8,7 +8,8 @@
 // (4rl). A fact of the client's own is put right at once and uses no
 // round. The schema is read, never imported: the host hands it in.
 import {
-  MARKETING_ROUNDS_TEXT, marketingClientBoth, marketingRoundLine,
+  MARKETING_ROUNDS_TEXT, marketingClientBoth, marketingClientLine,
+  marketingRoundLine,
 } from "@payroll/contract";
 import {
   marketingOk, marketingRefuse, type MarketingAnswer, type MarketingPorts,
@@ -29,10 +30,7 @@ export type SceneSchema = { name: string;
 export type SceneLever = "colour" | "speed" | "density";
 export const SCENE_SPEED_KEY = "scrollRate";
 export const SCENE_DENSITY_KEY = "maxDpr";
-const WORDS: Record<SceneLever, { en: string; ar: string }> = {
-  colour: { en: "colour", ar: "اللون" },
-  speed: { en: "speed", ar: "السرعة" },
-  density: { en: "density", ar: "الكثافة" } };
+const WORDS = (l: SceneLever) => marketingClientLine(`scene-chat.${l}`);
 
 /** The lever a control is, or null: it is not the chat's to move. */
 function leverOf(c: SceneControl): SceneLever | null {
@@ -94,6 +92,28 @@ export function marketingSceneStateMemory(): SceneChatState {
     set: async (c, j, r) => { m.set(`${c}/${j}`, r); } };
 }
 
+/** The chat's turns and pending request kept in the job's own store, so
+ * a request said back in one visit is confirmed in the next. */
+export function marketingSceneStateStore(store: MarketingPorts["store"]):
+SceneChatState {
+  return {
+    get: async (client, job) => {
+      const g = await store.get(client, "scene-chat", job);
+      return g.ok ? { turns: g.record.turns,
+        ...(g.record.pending ? { pending: g.record.pending } : {}) }
+        : null;
+    },
+    set: async (client, job, r) => {
+      const had = await store.get(client, "scene-chat", job);
+      const rec = { client, jobNumber: job, turns: r.turns,
+        ...(r.pending ? { pending: r.pending } : {}) };
+      const w = had.ok
+        ? await store.replace(client, "scene-chat", rec, had.version)
+        : await store.create(client, "scene-chat", rec);
+      if (!w.ok) throw new Error(w.message);
+    } };
+}
+
 type Ports = Pick<MarketingPorts, "store" | "clock">;
 export type MarketingSceneChatDeps = { ports: Ports; agent: SceneAgent;
   schema: SceneSchema; state: SceneChatState; tries?: number;
@@ -104,13 +124,10 @@ export type SceneAnswer = MarketingAnswer<{ say: string; round?: number;
   settings?: SceneSettings; fact?: string; outside?: true }, string>;
 
 const both = (l: { en: string; ar: string }) => marketingClientBoth(l);
-const OUTSIDE = { en: "This chat moves only the colour, speed and "
-  + "density of the scene. I cannot change that here.",
-ar: "هذه المحادثة تغيّر لون المشهد وسرعته وكثافته فقط، ولا يمكنني "
-  + "تغيير هذا الطلب هنا." };
+const OUTSIDE = marketingClientLine("scene-chat.outside");
 const missing = (l: SceneLever) => ({
-  en: `This scene has no ${WORDS[l].en} setting I can move.`,
-  ar: `ليس في هذا المشهد إعداد ${WORDS[l].ar} يمكنني تغييره.` });
+  en: marketingClientLine("scene-chat.missing", { word: WORDS(l).en }).en,
+  ar: marketingClientLine("scene-chat.missing", { word: WORDS(l).ar }).ar });
 
 type Verdict = { error: string } | { outside: string }
   | { changes: SceneSettings } | { none: true };

@@ -1,0 +1,40 @@
+{
+  "en": {
+    "title": "Move the scene",
+    "hint": [
+      "Say what you would like changed in the moving scene: its ",
+      "colour, speed or density. We say it back and change nothing ",
+      "until you agree."
+    ],
+    "label": "What would you like to change?",
+    "send": "Send",
+    "you": "You",
+    "us": "Us",
+    "none": "Nothing said yet.",
+    "waiting": [
+      "Waiting for your answer. Reply yes to go ahead, or say ",
+      "what to change."
+    ],
+    "round": [
+      "Each request you confirm uses one of your included rounds."
+    ]
+  },
+  "ar": {
+    "title": "حرّك المشهد",
+    "hint": [
+      "اكتب ما تريد تغييره في المشهد المتحرك: لونه أو سرعته أو ",
+      "كثافته. سنعيد صياغته لك، ولن نغيّر شيئاً حتى توافق."
+    ],
+    "label": "ما الذي تريد تغييره؟",
+    "send": "إرسال",
+    "you": "أنت",
+    "us": "نحن",
+    "none": "لا رسائل بعد.",
+    "waiting": [
+      "بانتظار ردّك. اكتب نعم للمتابعة، أو قل ما تريد تغييره."
+    ],
+    "round": [
+      "كل طلب تؤكده يستهلك واحدة من الجولات المشمولة في طلبك."
+    ]
+  }
+}

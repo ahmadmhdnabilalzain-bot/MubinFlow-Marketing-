@@ -104,8 +104,8 @@ test('a file that is not on the order\'s list is refused', async () => {
 });
 
 test('a block that cannot sit on a client page says why', async () => {
-  assert.match(await said(mount('embed-target', {}, '<p>x</p>')),
-    /another platform|Content-Security-Policy/);
+  assert.match(await said(mount('ar-viewer', {}, '<p>x</p>')),
+    /cannot be placed.*camera/);
 });
 
 test('the maker is told what to write under each markup block', () => {
@@ -197,4 +197,19 @@ test('the whole page mounts in Chromium, with no console error and a '
     assert.notEqual(await sw.getAttribute('aria-checked'), was);
     assert.deepEqual(errs, []);
   } finally { await b.close(); srv.close(); }
+});
+
+test('mockup bakes past the cap are refused in words, before any '
+  + 'browser is started', async () => {
+  const { MOCKUP_BAKES_MAX } = await import('./lib/web-bake-blocks.mjs');
+  const m = (i) => mount('mockup-screen-clip', { recording: 'rec.mp4',
+    longEdge: 400 + i }, `<p>Caption ${i}</p>`);
+  const many = Array.from({ length: MOCKUP_BAKES_MAX + 1 }, (_, i) => m(i));
+  const t = Date.now();
+  const r = await assemble(page(many), { dir: tmp(),
+    files: [PICTURE, 'rec.mp4'] });
+  assert.equal(r.ok, false);
+  assert.match(r.faults.join(' | '), new RegExp(`${MOCKUP_BAKES_MAX + 1} `
+    + `mockup-screen-clip.*${MOCKUP_BAKES_MAX} is the most`));
+  assert.ok(Date.now() - t < 4000, 'refused before the first bake');
 });

@@ -538,6 +538,8 @@
             "tools/web-adapters-live.mjs",
             "tools/web-assemble-live.mjs",
             "tools/web-capc-wire-live.mjs",
+            "tools/web-orders-live.mjs",
+            "tools/web-reach-bake-live.mjs",
             "tools/web-reach-stage-live.mjs"
           ]
         },
@@ -749,6 +751,8 @@
             "tools/web-adapters-live.mjs",
             "tools/web-assemble-live.mjs",
             "tools/web-capc-wire-live.mjs",
+            "tools/web-orders-live.mjs",
+            "tools/web-reach-bake-live.mjs",
             "tools/web-reach-stage-live.mjs"
           ]
         },
@@ -989,6 +993,8 @@
             "tools/web-adapters-live.mjs",
             "tools/web-assemble-live.mjs",
             "tools/web-capc-wire-live.mjs",
+            "tools/web-orders-live.mjs",
+            "tools/web-reach-bake-live.mjs",
             "tools/web-reach-stage-live.mjs",
             "tools/website-tick.mjs"
           ]
@@ -1006,6 +1012,8 @@
             "tools/web-adapters-live.mjs",
             "tools/web-assemble-live.mjs",
             "tools/web-capc-wire-live.mjs",
+            "tools/web-orders-live.mjs",
+            "tools/web-reach-bake-live.mjs",
             "tools/web-reach-stage-live.mjs"
           ]
         }
@@ -1259,6 +1267,8 @@
             "tools/web-adapters-live.mjs",
             "tools/web-assemble-live.mjs",
             "tools/web-capc-wire-live.mjs",
+            "tools/web-orders-live.mjs",
+            "tools/web-reach-bake-live.mjs",
             "tools/web-reach-stage-live.mjs"
           ]
         }
@@ -1267,7 +1277,10 @@
     {
       "order": 6,
       "id": "concepts",
-      "title": "Five landing concepts drafted",
+      "title": [
+        "Five landing concepts created, edited, checked",
+        "and blind-tested"
+      ],
       "inCode": true,
       "status": "proven",
       "actors": [],
@@ -1382,8 +1395,29 @@
             "tools/web-adapters-live.mjs",
             "tools/web-assemble-live.mjs",
             "tools/web-capc-wire-live.mjs",
+            "tools/web-orders-live.mjs",
+            "tools/web-reach-bake-live.mjs",
             "tools/web-reach-stage-live.mjs"
           ]
+        },
+        {
+          "file": "tools/lib/concept-wire.mjs",
+          "fn": "directionFaults",
+          "found": true,
+          "calledBy": [
+            "tools/lib/card-ban-surface.mjs",
+            "tools/lib/concept-wire.mjs"
+          ],
+          "runners": []
+        },
+        {
+          "file": "tools/lib/concept-wire.mjs",
+          "fn": "narrowOf",
+          "found": true,
+          "calledBy": [
+            "tools/lib/concept-wire.mjs"
+          ],
+          "runners": []
         },
         {
           "file": "tools/lib/step-loop.mjs",
@@ -1401,6 +1435,8 @@
             "tools/web-adapters-live.mjs",
             "tools/web-assemble-live.mjs",
             "tools/web-capc-wire-live.mjs",
+            "tools/web-orders-live.mjs",
+            "tools/web-reach-bake-live.mjs",
             "tools/web-reach-stage-live.mjs"
           ]
         },
@@ -1422,6 +1458,8 @@
             "tools/web-adapters-live.mjs",
             "tools/web-assemble-live.mjs",
             "tools/web-capc-wire-live.mjs",
+            "tools/web-orders-live.mjs",
+            "tools/web-reach-bake-live.mjs",
             "tools/web-reach-stage-live.mjs"
           ]
         },
@@ -1441,6 +1479,8 @@
             "tools/web-adapters-live.mjs",
             "tools/web-assemble-live.mjs",
             "tools/web-capc-wire-live.mjs",
+            "tools/web-orders-live.mjs",
+            "tools/web-reach-bake-live.mjs",
             "tools/web-reach-stage-live.mjs"
           ]
         },
@@ -1460,6 +1500,8 @@
             "tools/web-adapters-live.mjs",
             "tools/web-assemble-live.mjs",
             "tools/web-capc-wire-live.mjs",
+            "tools/web-orders-live.mjs",
+            "tools/web-reach-bake-live.mjs",
             "tools/web-reach-stage-live.mjs"
           ]
         },
@@ -1636,6 +1678,8 @@
             "tools/web-adapters-live.mjs",
             "tools/web-assemble-live.mjs",
             "tools/web-capc-wire-live.mjs",
+            "tools/web-orders-live.mjs",
+            "tools/web-reach-bake-live.mjs",
             "tools/web-reach-stage-live.mjs"
           ]
         },
@@ -1655,6 +1699,8 @@
             "tools/web-adapters-live.mjs",
             "tools/web-assemble-live.mjs",
             "tools/web-capc-wire-live.mjs",
+            "tools/web-orders-live.mjs",
+            "tools/web-reach-bake-live.mjs",
             "tools/web-reach-stage-live.mjs"
           ]
         },
@@ -1821,6 +1867,8 @@
             "tools/web-adapters-live.mjs",
             "tools/web-assemble-live.mjs",
             "tools/web-capc-wire-live.mjs",
+            "tools/web-orders-live.mjs",
+            "tools/web-reach-bake-live.mjs",
             "tools/web-reach-stage-live.mjs"
           ]
         },
@@ -1839,6 +1887,8 @@
             "tools/web-adapters-live.mjs",
             "tools/web-assemble-live.mjs",
             "tools/web-capc-wire-live.mjs",
+            "tools/web-orders-live.mjs",
+            "tools/web-reach-bake-live.mjs",
             "tools/web-reach-stage-live.mjs"
           ]
         },
@@ -1855,6 +1905,8 @@
             "tools/web-adapters-live.mjs",
             "tools/web-assemble-live.mjs",
             "tools/web-capc-wire-live.mjs",
+            "tools/web-orders-live.mjs",
+            "tools/web-reach-bake-live.mjs",
             "tools/web-reach-stage-live.mjs"
           ]
         },
@@ -1872,6 +1924,8 @@
             "tools/web-adapters-live.mjs",
             "tools/web-assemble-live.mjs",
             "tools/web-capc-wire-live.mjs",
+            "tools/web-orders-live.mjs",
+            "tools/web-reach-bake-live.mjs",
             "tools/web-reach-stage-live.mjs"
           ]
         },
@@ -1888,6 +1942,8 @@
             "tools/web-adapters-live.mjs",
             "tools/web-assemble-live.mjs",
             "tools/web-capc-wire-live.mjs",
+            "tools/web-orders-live.mjs",
+            "tools/web-reach-bake-live.mjs",
             "tools/web-reach-stage-live.mjs"
           ]
         },
@@ -1978,6 +2034,8 @@
             "tools/web-adapters-live.mjs",
             "tools/web-assemble-live.mjs",
             "tools/web-capc-wire-live.mjs",
+            "tools/web-orders-live.mjs",
+            "tools/web-reach-bake-live.mjs",
             "tools/web-reach-stage-live.mjs"
           ]
         }
@@ -2229,6 +2287,8 @@
             "tools/web-adapters-live.mjs",
             "tools/web-assemble-live.mjs",
             "tools/web-capc-wire-live.mjs",
+            "tools/web-orders-live.mjs",
+            "tools/web-reach-bake-live.mjs",
             "tools/web-reach-stage-live.mjs"
           ]
         },
@@ -2247,6 +2307,8 @@
             "tools/web-adapters-live.mjs",
             "tools/web-assemble-live.mjs",
             "tools/web-capc-wire-live.mjs",
+            "tools/web-orders-live.mjs",
+            "tools/web-reach-bake-live.mjs",
             "tools/web-reach-stage-live.mjs"
           ]
         },
@@ -2263,6 +2325,8 @@
             "tools/web-adapters-live.mjs",
             "tools/web-assemble-live.mjs",
             "tools/web-capc-wire-live.mjs",
+            "tools/web-orders-live.mjs",
+            "tools/web-reach-bake-live.mjs",
             "tools/web-reach-stage-live.mjs"
           ]
         },
@@ -2279,6 +2343,8 @@
             "tools/web-adapters-live.mjs",
             "tools/web-assemble-live.mjs",
             "tools/web-capc-wire-live.mjs",
+            "tools/web-orders-live.mjs",
+            "tools/web-reach-bake-live.mjs",
             "tools/web-reach-stage-live.mjs"
           ]
         },
@@ -2394,6 +2460,8 @@
             "tools/web-adapters-live.mjs",
             "tools/web-assemble-live.mjs",
             "tools/web-capc-wire-live.mjs",
+            "tools/web-orders-live.mjs",
+            "tools/web-reach-bake-live.mjs",
             "tools/web-reach-stage-live.mjs"
           ]
         },
@@ -2412,6 +2480,8 @@
             "tools/web-adapters-live.mjs",
             "tools/web-assemble-live.mjs",
             "tools/web-capc-wire-live.mjs",
+            "tools/web-orders-live.mjs",
+            "tools/web-reach-bake-live.mjs",
             "tools/web-reach-stage-live.mjs"
           ]
         },
@@ -2428,6 +2498,8 @@
             "tools/web-adapters-live.mjs",
             "tools/web-assemble-live.mjs",
             "tools/web-capc-wire-live.mjs",
+            "tools/web-orders-live.mjs",
+            "tools/web-reach-bake-live.mjs",
             "tools/web-reach-stage-live.mjs"
           ]
         }
@@ -2556,6 +2628,8 @@
             "tools/web-adapters-live.mjs",
             "tools/web-assemble-live.mjs",
             "tools/web-capc-wire-live.mjs",
+            "tools/web-orders-live.mjs",
+            "tools/web-reach-bake-live.mjs",
             "tools/web-reach-stage-live.mjs"
           ]
         },
@@ -2573,6 +2647,8 @@
             "tools/web-adapters-live.mjs",
             "tools/web-assemble-live.mjs",
             "tools/web-capc-wire-live.mjs",
+            "tools/web-orders-live.mjs",
+            "tools/web-reach-bake-live.mjs",
             "tools/web-reach-stage-live.mjs"
           ]
         },
@@ -3198,6 +3274,8 @@
             "tools/web-adapters-live.mjs",
             "tools/web-assemble-live.mjs",
             "tools/web-capc-wire-live.mjs",
+            "tools/web-orders-live.mjs",
+            "tools/web-reach-bake-live.mjs",
             "tools/web-reach-stage-live.mjs"
           ]
         },
@@ -3215,6 +3293,8 @@
             "tools/web-adapters-live.mjs",
             "tools/web-assemble-live.mjs",
             "tools/web-capc-wire-live.mjs",
+            "tools/web-orders-live.mjs",
+            "tools/web-reach-bake-live.mjs",
             "tools/web-reach-stage-live.mjs"
           ]
         },
@@ -8492,6 +8572,14 @@
         "tools/visual-flow.mjs does not run this step",
         "through the step loop; only static checks apply"
       ]
+    },
+    {
+      "step": "concepts",
+      "gap": "directionFaults is run by no tool"
+    },
+    {
+      "step": "concepts",
+      "gap": "narrowOf is run by no tool"
     },
     {
       "step": "previews",

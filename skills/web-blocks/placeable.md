@@ -160,6 +160,14 @@ first time.
   inject:number=0.35, colour:string="#ffffff", radius:number=0.05 the mount
   holds <img src=(a file of the order) alt=...>: that is its picture. Budget:
   7.5 KB gzip. RTL: yes.
+- embed-target: One shader file of the order written as the files for html,
+  react, next, vue, svelte, framer, webflow or json, each with its own
+  runtime, kept in the build's handoff folder for the client's developer; the
+  page lists them. props: target:html | react | next | vue | svelte | framer |
+  webflow | json="html", scale:number=1, dpi:number=2, fps:number=60,
+  lazyLoad:boolean=true, production:boolean=true,
+  fragment:string="scene.frag", fallback:string="#e9d3a6", loop:number=8.
+  Budget: 3.0 KB gzip. RTL: yes.
 - env-scene: A real-time three.js world behind text: sky, coast, desert
   terrain, interior or abstract shapes. props: family:sky | coast | terrain |
   interior | abstract="sky", time:dawn | noon | dusk | night="noon",
@@ -195,17 +203,33 @@ first time.
   its poster as the floor. props: base:string="/media/film/",
   master:string="master.m3u8", poster:string="poster.jpg", lang:en | ar="en",
   bufferSeconds:number=6. Budget: 3.0 KB gzip. RTL: yes.
+- keys-scroll: Many elements with three or more stops each on one scroll
+  timeline, sharing named anchors. props: range:cover | contain="cover",
+  force:native | motion="native", tracks:array=[], anchors:object={}
+  props.tracks: [{target: a selector inside the mount, stops: [{at: 0..1 or an
+  anchor name, look: {opacity, translateY, scale...}}]}], at least 2 tracks of
+  3 stops, stops rising; props.anchors: {name: 0..1} shared by every track.
+  Budget: 4.0 KB gzip. RTL: yes.
 - ktx2-model: Loads a glTF with compressed KTX2 textures and falls back to a
-  plain file where the GPU lacks the format. props:
-  url:string="/models/product.glb",
+  plain file where the GPU lacks the format. The page keeps the Meshopt path
+  only and bans unsafe-eval, so KTX2 textures fall back to the plain copy.
+  props: url:string="/models/product.glb",
   fallbackUrl:string="/models/product-plain.glb". Budget: 1.0 KB gzip. RTL:
   yes.
 - layer-stack: Layers of picture, video, text or colour laid over one canvas
   with blend modes, masks and effect passes. props: width:number=1280,
   height:number=720, layers:array=[{"id":"base", "kind":"solid",
   "colour":"#10151c", "blend":"normal", "opacity":1}] FALLBACK: one <img
-  src="an order file"> per image layer, one <p> per text layer (the client's
-  words), in layer order. Budget: 9.0 KB gzip. RTL: yes.
+  src="an order file" alt="..."> per image layer, one <p> per text layer (the
+  client's words), in layer order; a layer has only id, kind, colour, blend
+  and opacity: no src, its picture is the next <img> of the mount. Budget: 9.0
+  KB gzip. RTL: yes.
+- loader-intro: An intro wait with real byte progress, a six second cap, a
+  skip button and nothing on a repeat visit. props: lang:en | ar="en",
+  capMs:integer=6000, arabicDigits:boolean=false a thin strip at the foot of
+  the screen that counts the bytes of the order's own files; it never covers
+  the page. The mount holds the page's own lead words (kept), nothing else.
+  Budget: 4.0 KB gzip. RTL: yes.
 - micro-tactile: A press-and-hold button or a slide-to-confirm track; the
   mount's text is the label, a confirmed press opens a page. props: mode:hold
   | slide="hold", ms:integer=1500, lang:en="en", href:string="" the mount's
@@ -247,6 +271,13 @@ first time.
   --mf-<param> on the mount (a number from "from" to "to"); style the mount's
   own children with it, e.g. style="opacity:var(--mf-amount,1)". Budget: 4.0
   KB gzip. RTL: yes.
+- scene-sequence: Two to four shader looks joined by a transition, their
+  speed eased, baked into one H.264 MP4 clip the page plays. props:
+  looks:array=["jade-flute-glass-001", "ember-rays-011"],
+  shotSeconds:number=3, join:fade | dissolve | fadeblack | wipeleft |
+  slideleft | zoomin="fade", joinSeconds:number=0.8, ease:linear | in | out |
+  inOut | outCubic | outBack="inOut", width:number=640. Budget: 82.5 KB gzip.
+  RTL: yes.
 - scene-variables: Named number, colour and switch variables with variants
   that drive any shader from a page control, a clock or audio. props:
   variant:string="", variables:array=[{"name":"glow", "kind":"number",
@@ -269,6 +300,11 @@ first time.
   steps:number=48, maxDpr:number=1.5, transparent:boolean=false the mount
   holds <img src=(a file of the order) alt=...>: that is its picture. Budget:
   6.0 KB gzip. RTL: yes.
+- shader-author-loop: A shader written from the client's brief,
+  compile-checked and drawn as a 12 second seamless loop baked into an H.264
+  MP4 the page plays; its GLSL source is kept in the build. props:
+  brief:string="Warm light moving across desert dunes at dusk",
+  colours:array=[]. Budget: 82.5 KB gzip. RTL: yes.
 - shader-extra: Full-frame WebGL2 shaders: metaballs, colour panels, dot
   orbits, a pulsing border and faceted smoke. props: shader:melt-metaballs |
   slide-colour-panels | grid-dot-orbit | frame-pulsing-border |

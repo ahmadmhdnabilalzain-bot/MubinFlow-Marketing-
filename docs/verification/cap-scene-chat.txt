@@ -1,0 +1,40 @@
+CAP-SCENE-CHAT verification, 2026-12-21 (branch claude/cap-scene-chat)
+
+1. Form on the job page and the client chat page (sceneSay):
+   apps/web/src/components/client/job-scene.tsx; words from the
+   scene-chat-ui group of org/client-arabic (not gated yet: English shows
+   in both languages until its gate record exists; the tools-tier gate
+   could not run here, camel_tools is not installed).
+
+2. Live run, real seat through the door, no stand-in:
+   MF_JOBS_ROOT=/tmp/jobsroot NODE_USE_ENV_PROXY=1 npx tsx scripts/scene-chat-live-run.ts
+   (apps/web; a delivered build, tune.json, signed brief planted)
+
+ASK: {"ok":true}
+CLIENT: The scene behind the page is too busy and too fast. Slow it down.
+AGENT: I can do this with two of the levers. I'd make these changes: - **Speed (`scrollRate`):** from 0.6 to 0.3, so the scene moves at half its current pace. - **Density (`maxDpr`):** from 1.5 to 1.0, which makes the scene lighter and less busy. I'm leaving your colours as they are. Changing words, pictures or layout would be a separate request outside this chat. Each confirmed request uses one of your included revision rounds, and you have 2 left. Shall I go ahead with these values? Two rounds of changes are included. تشمل خدمتك جولتين من التعديلات.
+PENDING: {"request":"Scene: scrollRate to 0.3, maxDpr to 1","at":"2026-12-21T04:11:02.223Z","changes":{"scrollRate":0.3,"maxDpr":1}}
+CONFIRM: {"ok":true}
+LAST AGENT: Thank you. The change is confirmed and recorded: the scene's speed is now 0.3 and its density is 1.0, so it moves more slowly and looks calmer. Your colours are unchanged. This used one of your included rounds, and you have 1 left. شكرًا لك، تم تأكيد التعديل وتسجيله. Round 1 of 2 / الجولة 1 من 2.
+ROUNDS: [{"client":"kestrel-bakery","jobNumber":"C-0012-J001","round":1,"of":2,"request":"Scene: scrollRate to 0.3, maxDpr to 1","askedAt":"2026-12-21T04:11:14.740Z","done":false}]
+
+THE DOOR'S USAGE LINES (/tmp/jobsroot/clients/C-0012/jobs/C-0012-J001-kestrel-website)
+{"step":"scene-chat","role":"account-manager","outcome":"ok","costUsd":0.759713,"packs":13,"rulesVersion":"089ba9b41760","door":null}
+{"step":"scene-chat","role":"account-manager","outcome":"ok","costUsd":0.082722,"packs":13,"rulesVersion":"089ba9b41760","door":null}
+
+total USD 0.842 (cap 0.60)
+
+   The door delivered the website service prefix (segments website/rules
+   and website/order-steps), as for the maker. Call 1 was flagged by the
+   door: cold cache write, USD 0.76 against an estimate of 0.12.
+
+3. Playwright, 390 px phone (apps/web/tests/e2e/scene-chat.test.ts):
+   WEB_DEV_FLAGS="--webpack" npx vitest run tests/e2e/scene-chat.test.ts
+ Test Files  1 passed (1)
+      Tests  3 passed (3)
+   en: ask -> said back, waiting for yes -> yes -> round recorded, rounds
+   left goes 2 -> 1, form closed until the maker finishes the round.
+   ar: same walk with ?lang=ar, html dir=rtl, no sideways scroll.
+   signed out: /client/job/<job> redirects to /sign-in.
+   The seat in the browser walk is the recorded stand-in (tests only,
+   MARKETING_SCENE_STANDIN, honoured only with the development sign-in).

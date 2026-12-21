@@ -13,6 +13,7 @@ import { pictureOrStandIn, jobDir } from './social-pictures.mjs';
 import { REAL, filesOf, isFilm, makeFilm, motionReasons,
   sameMotion, seatFacts } from './social-film.mjs';
 import { withUsage, writeCap } from './usage.mjs';
+import { makeGenFilm } from './social-genfilm.mjs';
 import { gateClientText } from './owner-terms-gate.mjs';
 import { designReasons, finishPost, gateDesign, peopleFrames }
   from './social-order-design.mjs';
@@ -73,9 +74,9 @@ const sameDesign = (a, b) => JSON.stringify(a.design ?? null)
 
 export function socialSeams({ agents, briefOf, base, platform, job,
   jobsRoot, capUsd = 3, catalogue, motion = REAL,
-  pictures = pictureOrStandIn, describe = describeFilm, proof = false,
-  brandOf, performanceOf, draw = makeDesign, trial, peopleDoor,
-  metric }) {
+  pictures = pictureOrStandIn, describe = describeFilm, genPorts,
+  proof = false, brandOf, performanceOf, draw = makeDesign, trial,
+  peopleDoor, metric }) {
   const jobOf = typeof job === 'function' ? job : () => job;
   const door = async (step, role, c, o, fn) => {
     writeCap(jobDir(jobsRoot, jobOf(o)), capUsd);
@@ -162,8 +163,15 @@ export function socialSeams({ agents, briefOf, base, platform, job,
   };
   const platePng = (c, o, id) => fs.readFileSync(path.join(dir(c, o),
     `${id}.png`));
+  // a `film` ask is made by the generated film (soc-film): its doors
+  // are the real ones unless `genPorts(c, o, dir)` gives a test's own
+  const gen = (c, o) => async (a) => makeGenFilm({ ...a, d: genPorts
+    ? await genPorts(c, o, a.dir) : await realPorts(c, o, a.dir) });
+  const realPorts = async (c, o, d) => (await import(
+    './social-genfilm-ports.mjs')).genFilmPorts({ job: jobOf(o), jobsRoot,
+    dir: d, via: 'loop', brief: { ...await briefOf(c, o), order: o } });
   const filmOf = (c, o, id, w, plate) => makeFilm({ w, id, mp: motion,
-    plate: plate ?? platePng(c, o, id), dir: dir(c, o) });
+    plate: plate ?? platePng(c, o, id), dir: dir(c, o), gen: gen(c, o) });
   return {
     async makeSet(c, o, n, at) {
       try {

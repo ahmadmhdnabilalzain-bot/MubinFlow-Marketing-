@@ -5,7 +5,8 @@ import {
   type CtxLike, type ManifestItem,
 } from "../src/web-b/audio";
 import type { Env } from "../src/capabilities";
-import { clientLine } from "../../../org/client-arabic/lines";
+import { clientGroupShown, clientLine }
+  from "../../../org/client-arabic/lines";
 
 const DESK: Env = { reducedMotion: false, coarsePointer: false,
   saveData: false, webgl: true, lowMemory: false, width: 1280, dpr: 1 };
@@ -338,7 +339,8 @@ describe("mountAudio: consent first", () => {
   });
   it("Arabic: right-to-left toggle with Arabic words", () => {
     const { d } = rig({ lang: "ar" });
-    expect(d.btn.dir).toBe("rtl");
+    expect(d.btn.dir).toBe(clientGroupShown("site-words.sound-on")
+      ? "rtl" : "ltr");
     expect(d.btn.textContent)
       .toBe(clientLine("site-words.sound-off").ar);
     expect(d.btn.style.cssText).toContain("inset-inline-end");

@@ -1,0 +1,440 @@
+w-cap-web-orders: live proof, 21 December 2026 (LEDGER 4vy, 4kg)
+Branch claude/cap-web-orders, from magical-wright-yhgtbn, with
+claude/fix-followups-6 merged (the scoped 'wasm-unsafe-eval').
+
+WHAT RAN. Six website orders for fictional UAE businesses (stand-ins,
+nothing a client's), each through the flow's own port at its build step
+(tools/lib/website-order-port.mjs), as w-reach-web-assemble does. The
+draft is a real Sonnet 5.5 call on the session (the Claude command
+line, 4us) through the usage gateway and the loop's draft step; the
+review is held (4ts); no fal call. Each concept asks for a few blocks
+no order had placed. A build the flow refuses (its SEO and GEO gates)
+is run again, as the lifecycle does, up to three tries; every try is
+shown below. The order's own files: drawn pictures (headless Chromium),
+models made from code and by the asset pipe (Meshopt), one alpha loop.
+
+  node --import tsx tools/web-orders-live.mjs <set> lab/cap/web-orders/<set>
+  sets: fx ui stage hero media ktx2 (tools/live/web-orders/sets.mjs)
+
+STOOD IN (said plainly, 4tr): earlier steps are filed records, not
+remade (as in R2); the picture step's record holds the first drawn
+picture, as the real step files it (it becomes og:image); lab vitals
+off (SEO_GEO_VITALS=off, no Lighthouse here); no look is judged.
+
+RESULT: all 24 blocks were placed by a real order and measured in
+headless Chromium (software GL) at 390 and 1440 px, normal, reduced
+motion and no script: console errors 0 in every state.
+  fx     text-gl bg-retro cursor-image gallery-fx micro-tactile paper-fx
+  ui     shader-extra site-utils scene-variables ui-motion-piece
+         webcam-grid
+  stage  blur-lens-effects distort-effects distort-feedback sdf-solid
+         layer-stack
+  hero   strands-hair post-grade atmos-hero portal-scene
+  media  clip-scrub shatter-shards alpha-loop
+  ktx2   ktx2-model (a Meshopt model; its page alone carries
+         'wasm-unsafe-eval', merged from FIX-FOLLOWUPS-6)
+
+FAULTS FOUND BY THE ORDERS AND FIXED (each with a test)
+1. An image with no alt in a picture block (cursor-image, gallery-fx,
+   the stage blocks) reached the SEO gate image-alt and the whole build
+   was refused. The assembler now refuses it in words while the maker
+   can still repair (altFaults, fx/checks.mjs).
+2. A page whose only mount is not a <div> (a nav-fx) was refused "a
+   script on a page with no block": assembledFaults read only divs.
+   It reads any element now. The test of nested mounts had gone stale
+   after the R2B review (nested mounts are refused); it now says so.
+3. The layer-stack's layers carry no src (the picture is the next <img>
+   of the mount); the maker wrote src and lost both repair rounds. The
+   block's note now says so (web-notes.mjs), regenerated with npm run
+   gen:web-blocks and entered with pool.mjs ingest-generated.
+4. The maker accepted a 20 to 35 word lead under the h1 (the first-screen
+   exemption of answer-block-gate) that the built page's bluf gate then
+   refused, so no repair round ran. answerBlockFaults takes exemptFirst;
+   the maker passes false.
+5. The maker wrote canonical, icon or og: tags with no touch icon and
+   tripped share-meta (4sh-93) on its own page before the build's layer
+   adds the address tags. Its text now says to write none of them.
+
+FOR THE LEAD
+- The gates html-tables (an alt word like chart or table on a drawn
+  picture), bluf and keyword-stuffing refused some drafts on a first
+  try; a second try passed each time. They are the model's slips and
+  the flow's own gates, not a block's fault; no gate was weakened.
+- clip-scrub and shatter-shards draw on scroll (mode pass): the measure
+  does not scroll, so "draws 0" on that page is not a failure; both
+  mount (state mounted, one canvas).
+- KTX2-only textures still fall back (the Basis transcoder needs
+  'unsafe-eval', never allowed); the order proves Meshopt.
+
+======================================================================
+ORDER fx: noor-print
+set: fx; the concept asks for: text-gl, bg-retro, cursor-image, gallery-fx,
+  micro-tactile, paper-fx
+state before: {"step":"website-build","ahead":["approve","hosting","launch"]}
+spend: {"ok":true}
+run 1: {"ok":false,"code":"failed","message":"website-build was refused by the
+  flow: REFUSED website-build: SEO and GEO gate html-tables (items 28)
+  https://noor-print.example/: image assets/noor-print-studio-card-1.png stands
+  in for a table or chart: use an HTML table; REFUSED website-build: SEO and GEO
+  gate html-tables (items 28) https://noor-print.example/: image assets/noor-
+  print-studio-card-2.png stands in for a table or chart: use an HTML table;
+  REFUSED website-build: SEO and GEO gate html-tables (items 28) https://noor-
+  print.example/: image assets/noor-print-studio-card-1.png stands in for a
+  table or chart: use an HTML table; REFUSED website-build: SEO and GEO gate
+  html-tables (items 2
+run 2: {"ok":true,"doc":...} (the flow filed the build)
+state after: {"step":"approve","ahead":["hosting","launch"]}
+record: {"assembled":{"blocks":["bg-retro","text-gl","cursor-image","gallery-
+  fx","micro-tactile","paper-fx"],"runtimeGzip":20326},"layer":{"files":[],"page
+  s":1,"renamed":0},"costUsd":0.12387039999999999,"model":"claude-sonnet-5-5"}
+placed: bg-retro, text-gl, cursor-image, gallery-fx, micro-tactile, paper-fx
+not placed: none
+390 px, normal: console errors 0
+  frames: draws 96, frames that drew 95, in the last second 60; mounted 6/6,
+    runtime says reduced=false
+  bg-retro: state mounted, canvases 1, text 30 chars, 351x176px, shown true
+  text-gl: state mounted, canvases 1, text 17 chars, 351x96px, shown true
+  cursor-image: state mounted, canvases 0, text 0 chars, 351x435px, shown true
+  gallery-fx: state mounted, canvases 0, text 0 chars, 351x1440px, shown true
+  micro-tactile: state mounted, canvases 0, text 57 chars, 351x48px, shown true
+  paper-fx: state mounted, canvases 0, text 161 chars, 351x0px, shown true
+390 px, reduced-motion: console errors 0
+  frames: draws 1, frames that drew 0, in the last second 0; mounted 6/6,
+    runtime says reduced=true
+  bg-retro: state mounted, canvases 1, text 30 chars, 351x176px, shown true
+  text-gl: state mounted, canvases 0, text 17 chars, 351x96px, shown true
+  cursor-image: state mounted, canvases 0, text 0 chars, 351x435px, shown true
+  gallery-fx: state mounted, canvases 0, text 0 chars, 351x1440px, shown true
+  micro-tactile: state mounted, canvases 0, text 57 chars, 351x48px, shown true
+  paper-fx: state mounted, canvases 0, text 82 chars, 351x0px, shown true
+390 px, no-script: console errors 0
+  bg-retro: state null, canvases 0, text 30 chars, 351x176px, shown true
+  text-gl: state null, canvases 0, text 17 chars, 351x96px, shown true
+  cursor-image: state null, canvases 0, text 0 chars, 351x435px, shown true
+  gallery-fx: state null, canvases 0, text 0 chars, 351x801px, shown true
+  micro-tactile: state null, canvases 0, text 12 chars, 351x48px, shown true
+  paper-fx: state null, canvases 0, text 161 chars, 351x231px, shown true
+1440 px, normal: console errors 0
+  frames: draws 95, frames that drew 94, in the last second 60; mounted 6/6,
+    runtime says reduced=false
+  bg-retro: state mounted, canvases 1, text 30 chars, 1312x176px, shown true
+  text-gl: state mounted, canvases 1, text 17 chars, 1312x176px, shown true
+  cursor-image: state mounted, canvases 0, text 0 chars, 1312x395px, shown true
+  gallery-fx: state mounted, canvases 0, text 0 chars, 1312x319px, shown true
+  micro-tactile: state mounted, canvases 0, text 57 chars, 594x48px, shown true
+  paper-fx: state mounted, canvases 0, text 161 chars, 654x0px, shown true
+1440 px, reduced-motion: console errors 0
+  frames: draws 1, frames that drew 0, in the last second 0; mounted 6/6,
+    runtime says reduced=true
+  bg-retro: state mounted, canvases 1, text 30 chars, 1312x176px, shown true
+  text-gl: state mounted, canvases 0, text 17 chars, 1312x176px, shown true
+  cursor-image: state mounted, canvases 0, text 0 chars, 1312x395px, shown true
+  gallery-fx: state mounted, canvases 0, text 0 chars, 1312x319px, shown true
+  micro-tactile: state mounted, canvases 0, text 57 chars, 594x48px, shown true
+  paper-fx: state mounted, canvases 0, text 82 chars, 654x0px, shown true
+1440 px, no-script: console errors 0
+  bg-retro: state null, canvases 0, text 30 chars, 1312x176px, shown true
+  text-gl: state null, canvases 0, text 17 chars, 1312x176px, shown true
+  cursor-image: state null, canvases 0, text 0 chars, 1312x395px, shown true
+  gallery-fx: state null, canvases 0, text 0 chars, 1312x182px, shown true
+  micro-tactile: state null, canvases 0, text 12 chars, 594x48px, shown true
+  paper-fx: state null, canvases 0, text 161 chars, 654x231px, shown true
+weight (gzip, every file of the build): 412183 bytes (403 KiB) in 12 files
+  mf-runtime.js: 50776 bytes, gzip 20326
+
+======================================================================
+ORDER ui: dunes-cycles
+set: ui; the concept asks for: shader-extra, site-utils, scene-variables, ui-
+  motion-piece, webcam-grid
+state before: {"step":"website-build","ahead":["approve","hosting","launch"]}
+spend: {"ok":true}
+run 1: {"ok":true,"doc":...} (the flow filed the build)
+state after: {"step":"approve","ahead":["hosting","launch"]}
+record: {"assembled":{"blocks":["site-utils","shader-extra","scene-
+  variables","ui-motion-piece","webcam-grid"],"runtimeGzip":49750},"layer":{"fil
+  es":["robots.txt","sitemap.xml","llms.txt","llms-full.txt","404.html"],"pages"
+  :1,"renamed":0},"costUsd":0.5406710000000001,"model":"claude-sonnet-5-5"}
+placed: site-utils, shader-extra, scene-variables, ui-motion-piece, webcam-grid
+not placed: none
+390 px, normal: console errors 0
+  frames: draws 2707, frames that drew 94, in the last second 60; mounted 5/5,
+    runtime says reduced=false
+  site-utils: state mounted, canvases 0, text 16 chars, 390x4px, shown true
+  shader-extra: state mounted, canvases 1, text 405 chars, 390x704px, shown true
+  scene-variables: state mounted, canvases 0, text 64 chars, 342x165px, shown
+    true
+  ui-motion-piece: state mounted, canvases 0, text 0 chars, 342x33px, shown true
+  webcam-grid: state mounted, canvases 1, text 262 chars, 342x593px, shown true
+390 px, reduced-motion: console errors 0
+  frames: draws 2614, frames that drew 0, in the last second 0; mounted 5/5,
+    runtime says reduced=true
+  site-utils: state mounted, canvases 0, text 16 chars, 390x4px, shown true
+  shader-extra: state mounted, canvases 1, text 405 chars, 390x704px, shown true
+  scene-variables: state mounted, canvases 0, text 64 chars, 342x165px, shown
+    true
+  ui-motion-piece: state mounted, canvases 0, text 0 chars, 342x33px, shown true
+  webcam-grid: state mounted, canvases 1, text 262 chars, 342x593px, shown true
+390 px, no-script: console errors 0
+  site-utils: state null, canvases 0, text 16 chars, 390x4px, shown true
+  shader-extra: state null, canvases 0, text 405 chars, 390x704px, shown true
+  scene-variables: state null, canvases 0, text 64 chars, 342x165px, shown true
+  ui-motion-piece: state null, canvases 0, text 25 chars, 342x37px, shown true
+  webcam-grid: state null, canvases 0, text 135 chars, 342x165px, shown true
+1440 px, normal: console errors 0
+  frames: draws 6034, frames that drew 91, in the last second 56; mounted 5/5,
+    runtime says reduced=false
+  site-utils: state mounted, canvases 0, text 16 chars, 1440x4px, shown true
+  shader-extra: state mounted, canvases 1, text 405 chars, 1440x704px, shown
+    true
+  scene-variables: state mounted, canvases 0, text 64 chars, 576x136px, shown
+    true
+  ui-motion-piece: state mounted, canvases 0, text 0 chars, 440x33px, shown true
+  webcam-grid: state mounted, canvases 1, text 262 chars, 616x718px, shown true
+1440 px, reduced-motion: console errors 0
+  frames: draws 5944, frames that drew 0, in the last second 0; mounted 5/5,
+    runtime says reduced=true
+  site-utils: state mounted, canvases 0, text 16 chars, 1440x4px, shown true
+  shader-extra: state mounted, canvases 1, text 405 chars, 1440x704px, shown
+    true
+  scene-variables: state mounted, canvases 0, text 64 chars, 576x136px, shown
+    true
+  ui-motion-piece: state mounted, canvases 0, text 0 chars, 440x33px, shown true
+  webcam-grid: state mounted, canvases 1, text 262 chars, 616x718px, shown true
+1440 px, no-script: console errors 0
+  site-utils: state null, canvases 0, text 16 chars, 1440x4px, shown true
+  shader-extra: state null, canvases 0, text 405 chars, 1440x704px, shown true
+  scene-variables: state null, canvases 0, text 64 chars, 576x136px, shown true
+  ui-motion-piece: state null, canvases 0, text 25 chars, 440x37px, shown true
+  webcam-grid: state null, canvases 0, text 135 chars, 616x108px, shown true
+weight (gzip, every file of the build): 198097 bytes (193 KiB) in 9 files
+  mf-runtime.js: 141807 bytes, gzip 49750
+
+======================================================================
+ORDER stage: falaj-glass
+set: stage; the concept asks for: blur-lens-effects, distort-effects, distort-
+  feedback, sdf-solid, layer-stack
+state before: {"step":"website-build","ahead":["approve","hosting","launch"]}
+spend: {"ok":true}
+run 1: {"ok":false,"code":"failed","message":"website-build: the page is not
+  kept: h1 \"Glass is a liquid that holds still.\": the answer block is 23
+  words, want 40 to 60"}
+run 2: {"ok":true,"doc":...} (the flow filed the build)
+state after: {"step":"approve","ahead":["hosting","launch"]}
+record: {"assembled":{"blocks":["blur-lens-effects","distort-effects","distort-
+  feedback","sdf-solid","layer-stack"],"runtimeGzip":24007},"layer":{"files":["r
+  obots.txt","sitemap.xml","llms.txt","llms-full.txt","404.html"],"pages":1,"ren
+  amed":0},"costUsd":0.3493833,"model":"claude-sonnet-5-5"}
+placed: blur-lens-effects, distort-effects, distort-feedback, sdf-solid, layer-
+  stack
+not placed: none
+390 px, normal: console errors 0
+  frames: draws 208, frames that drew 52, in the last second 24; mounted 5/5,
+    runtime says reduced=false
+  blur-lens-effects: state mounted, canvases 1, text 48 chars, 342x309px, shown
+    true
+  distort-effects: state mounted, canvases 1, text 45 chars, 342x309px, shown
+    true
+  distort-feedback: state mounted, canvases 1, text 47 chars, 342x309px, shown
+    true
+  sdf-solid: state mounted, canvases 1, text 43 chars, 342x309px, shown true
+  layer-stack: state mounted, canvases 1, text 0 chars, 342x229px, shown true
+390 px, reduced-motion: console errors 0
+  frames: draws 15, frames that drew 0, in the last second 0; mounted 5/5,
+    runtime says reduced=true
+  blur-lens-effects: state mounted, canvases 1, text 48 chars, 342x309px, shown
+    true
+  distort-effects: state mounted, canvases 1, text 45 chars, 342x309px, shown
+    true
+  distort-feedback: state mounted, canvases 0, text 47 chars, 342x309px, shown
+    true
+  sdf-solid: state mounted, canvases 1, text 43 chars, 342x309px, shown true
+  layer-stack: state mounted, canvases 1, text 0 chars, 342x229px, shown true
+390 px, no-script: console errors 0
+  blur-lens-effects: state null, canvases 0, text 48 chars, 342x309px, shown
+    true
+  distort-effects: state null, canvases 0, text 45 chars, 342x309px, shown true
+  distort-feedback: state null, canvases 0, text 47 chars, 342x309px, shown true
+  sdf-solid: state null, canvases 0, text 43 chars, 342x309px, shown true
+  layer-stack: state null, canvases 0, text 0 chars, 342x229px, shown true
+1440 px, normal: console errors 0
+  frames: draws 75, frames that drew 20, in the last second 4; mounted 5/5,
+    runtime says reduced=false
+  blur-lens-effects: state mounted, canvases 1, text 48 chars, 960x697px, shown
+    true
+  distort-effects: state mounted, canvases 1, text 45 chars, 602x458px, shown
+    true
+  distort-feedback: state mounted, canvases 1, text 47 chars, 1152x825px, shown
+    true
+  sdf-solid: state mounted, canvases 1, text 43 chars, 502x392px, shown true
+  layer-stack: state mounted, canvases 1, text 0 chars, 720x481px, shown true
+1440 px, reduced-motion: console errors 0
+  frames: draws 15, frames that drew 0, in the last second 0; mounted 5/5,
+    runtime says reduced=true
+  blur-lens-effects: state mounted, canvases 1, text 48 chars, 960x697px, shown
+    true
+  distort-effects: state mounted, canvases 1, text 45 chars, 602x458px, shown
+    true
+  distort-feedback: state mounted, canvases 0, text 47 chars, 1152x825px, shown
+    true
+  sdf-solid: state mounted, canvases 1, text 43 chars, 502x392px, shown true
+  layer-stack: state mounted, canvases 1, text 0 chars, 720x481px, shown true
+1440 px, no-script: console errors 0
+  blur-lens-effects: state null, canvases 0, text 48 chars, 960x697px, shown
+    true
+  distort-effects: state null, canvases 0, text 45 chars, 602x458px, shown true
+  distort-feedback: state null, canvases 0, text 47 chars, 1152x825px, shown
+    true
+  sdf-solid: state null, canvases 0, text 43 chars, 502x392px, shown true
+  layer-stack: state null, canvases 0, text 0 chars, 720x481px, shown true
+weight (gzip, every file of the build): 172027 bytes (168 KiB) in 9 files
+  mf-runtime.js: 64333 bytes, gzip 24007
+
+======================================================================
+ORDER hero: sidr-salon
+set: hero; the concept asks for: strands-hair, post-grade, atmos-hero, portal-
+  scene
+state before: {"step":"website-build","ahead":["approve","hosting","launch"]}
+spend: {"ok":true}
+run 1: {"ok":true,"doc":...} (the flow filed the build)
+state after: {"step":"approve","ahead":["hosting","launch"]}
+record: {"assembled":{"blocks":["strands-hair","post-grade","atmos-
+  hero","portal-scene"],"runtimeGzip":229967},"layer":{"files":["robots.txt","si
+  temap.xml","llms.txt","llms-full.txt","404.html"],"pages":1,"renamed":0},"cost
+  Usd":0.39164580000000004,"model":"claude-sonnet-5-5"}
+placed: strands-hair, post-grade, atmos-hero, portal-scene
+not placed: none
+390 px, normal: console errors 0
+  frames: draws 601, frames that drew 68, in the last second 50; mounted 4/4,
+    runtime says reduced=false
+  strands-hair: state mounted, canvases 1, text 387 chars, 390x792px, shown true
+  post-grade: state mounted, canvases 1, text 286 chars, 390x493px, shown true
+  atmos-hero: state mounted, canvases 1, text 293 chars, 390x493px, shown true
+  portal-scene: state mounted, canvases 1, text 297 chars, 390x581px, shown true
+390 px, reduced-motion: console errors 0
+  frames: draws 48, frames that drew 0, in the last second 0; mounted 4/4,
+    runtime says reduced=true
+  strands-hair: state mounted, canvases 1, text 387 chars, 390x792px, shown true
+  post-grade: state mounted, canvases 1, text 286 chars, 390x493px, shown true
+  atmos-hero: state mounted, canvases 1, text 293 chars, 390x493px, shown true
+  portal-scene: state mounted, canvases 1, text 297 chars, 390x581px, shown true
+390 px, no-script: console errors 0
+  strands-hair: state null, canvases 0, text 387 chars, 390x792px, shown true
+  post-grade: state null, canvases 0, text 286 chars, 390x493px, shown true
+  atmos-hero: state null, canvases 0, text 293 chars, 390x493px, shown true
+  portal-scene: state null, canvases 0, text 297 chars, 390x581px, shown true
+1440 px, normal: console errors 0
+  frames: draws 200, frames that drew 25, in the last second 14; mounted 4/4,
+    runtime says reduced=false
+  strands-hair: state mounted, canvases 1, text 387 chars, 1440x792px, shown
+    true
+  post-grade: state mounted, canvases 1, text 286 chars, 1440x466px, shown true
+  atmos-hero: state mounted, canvases 1, text 293 chars, 1440x466px, shown true
+  portal-scene: state mounted, canvases 1, text 297 chars, 1440x554px, shown
+    true
+1440 px, reduced-motion: console errors 0
+  frames: draws 50, frames that drew 0, in the last second 0; mounted 4/4,
+    runtime says reduced=true
+  strands-hair: state mounted, canvases 1, text 387 chars, 1440x792px, shown
+    true
+  post-grade: state mounted, canvases 1, text 286 chars, 1440x466px, shown true
+  atmos-hero: state mounted, canvases 1, text 293 chars, 1440x466px, shown true
+  portal-scene: state mounted, canvases 1, text 297 chars, 1440x554px, shown
+    true
+1440 px, no-script: console errors 0
+  strands-hair: state null, canvases 0, text 387 chars, 1440x792px, shown true
+  post-grade: state null, canvases 0, text 286 chars, 1440x466px, shown true
+  atmos-hero: state null, canvases 0, text 293 chars, 1440x466px, shown true
+  portal-scene: state null, canvases 0, text 297 chars, 1440x554px, shown true
+weight (gzip, every file of the build): 378264 bytes (369 KiB) in 10 files
+  mf-runtime.js: 870827 bytes, gzip 229967
+
+======================================================================
+ORDER media: zaffran-market
+set: media; the concept asks for: clip-scrub, shatter-shards, alpha-loop
+state before: {"step":"website-build","ahead":["approve","hosting","launch"]}
+spend: {"ok":true}
+run 1: {"ok":true,"doc":...} (the flow filed the build)
+state after: {"step":"approve","ahead":["hosting","launch"]}
+record: {"assembled":{"blocks":["clip-scrub","shatter-shards","alpha-loop"],"run
+  timeGzip":217908},"layer":{"files":["robots.txt","sitemap.xml","llms.txt","llm
+  s-full.txt","404.html"],"pages":1,"renamed":0},"costUsd":0.3473781,"model":"cl
+  aude-sonnet-5-5"}
+placed: clip-scrub, shatter-shards, alpha-loop
+not placed: none
+390 px, normal: console errors 0
+  frames: draws 0, frames that drew 0, in the last second 0; mounted 3/3,
+    runtime says reduced=false
+  clip-scrub: state mounted, canvases 1, text 122 chars, 358x256px, shown true
+  shatter-shards: state mounted, canvases 1, text 110 chars, 358x256px, shown
+    true
+  alpha-loop: state mounted, canvases 0, text 0 chars, 358x256px, shown true
+390 px, reduced-motion: console errors 0
+  frames: draws 4, frames that drew 0, in the last second 0; mounted 3/3,
+    runtime says reduced=true
+  clip-scrub: state mounted, canvases 1, text 122 chars, 358x256px, shown true
+  shatter-shards: state mounted, canvases 1, text 110 chars, 358x256px, shown
+    true
+  alpha-loop: state mounted, canvases 0, text 0 chars, 358x256px, shown true
+390 px, no-script: console errors 0
+  clip-scrub: state null, canvases 0, text 122 chars, 358x256px, shown true
+  shatter-shards: state null, canvases 0, text 110 chars, 358x256px, shown true
+  alpha-loop: state null, canvases 0, text 0 chars, 358x256px, shown true
+1440 px, normal: console errors 0
+  frames: draws 0, frames that drew 0, in the last second 0; mounted 3/3,
+    runtime says reduced=false
+  clip-scrub: state mounted, canvases 1, text 122 chars, 896x256px, shown true
+  shatter-shards: state mounted, canvases 1, text 110 chars, 896x256px, shown
+    true
+  alpha-loop: state mounted, canvases 0, text 0 chars, 896x504px, shown true
+1440 px, reduced-motion: console errors 0
+  frames: draws 4, frames that drew 0, in the last second 0; mounted 3/3,
+    runtime says reduced=true
+  clip-scrub: state mounted, canvases 1, text 122 chars, 896x256px, shown true
+  shatter-shards: state mounted, canvases 1, text 110 chars, 896x256px, shown
+    true
+  alpha-loop: state mounted, canvases 0, text 0 chars, 896x504px, shown true
+1440 px, no-script: console errors 0
+  clip-scrub: state null, canvases 0, text 122 chars, 896x256px, shown true
+  shatter-shards: state null, canvases 0, text 110 chars, 896x256px, shown true
+  alpha-loop: state null, canvases 0, text 0 chars, 896x504px, shown true
+weight (gzip, every file of the build): 432097 bytes (422 KiB) in 13 files
+  mf-runtime.js: 826100 bytes, gzip 217908
+
+======================================================================
+ORDER ktx2: zaffran-market (ktx2)
+set: ktx2; the concept asks for: ktx2-model
+state before: {"step":"website-build","ahead":["approve","hosting","launch"]}
+spend: {"ok":true}
+run 1: {"ok":false,"code":"failed","message":"website-build was refused by the
+  flow: REFUSED website-build: SEO and GEO gate html-tables (items 28)
+  https://zaffran-market.example/: image assets/zaffran-market-studio-card-1.png
+  stands in for a table or chart: use an HTML table"}
+run 2: {"ok":true,"doc":...} (the flow filed the build)
+state after: {"step":"approve","ahead":["hosting","launch"]}
+record: {"assembled":{"blocks":["ktx2-
+  model"],"runtimeGzip":244969},"layer":{"files":[],"pages":1,"renamed":0},"cost
+  Usd":0.35268999999999995,"model":"claude-sonnet-5-5"}
+placed: ktx2-model
+not placed: none
+390 px, normal: console errors 0
+  frames: draws 243, frames that drew 81, in the last second 60; mounted 1/1,
+    runtime says reduced=false
+  ktx2-model: state mounted, canvases 1, text 0 chars, 342x257px, shown true
+390 px, reduced-motion: console errors 0
+  frames: draws 6, frames that drew 0, in the last second 0; mounted 1/1,
+    runtime says reduced=true
+  ktx2-model: state mounted, canvases 1, text 0 chars, 342x257px, shown true
+390 px, no-script: console errors 0
+  ktx2-model: state null, canvases 0, text 0 chars, 342x257px, shown true
+1440 px, normal: console errors 0
+  frames: draws 243, frames that drew 81, in the last second 60; mounted 1/1,
+    runtime says reduced=false
+  ktx2-model: state mounted, canvases 1, text 0 chars, 450x338px, shown true
+1440 px, reduced-motion: console errors 0
+  frames: draws 6, frames that drew 0, in the last second 0; mounted 1/1,
+    runtime says reduced=true
+  ktx2-model: state mounted, canvases 1, text 0 chars, 450x338px, shown true
+1440 px, no-script: console errors 0
+  ktx2-model: state null, canvases 0, text 0 chars, 450x338px, shown true
+weight (gzip, every file of the build): 763449 bytes (746 KiB) in 10 files
+  mf-runtime.js: 900095 bytes, gzip 244969

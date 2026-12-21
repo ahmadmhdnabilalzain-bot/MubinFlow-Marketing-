@@ -11,6 +11,7 @@ import { register } from 'tsx/esm/api';
 import { parseMounts, plainOf, schemaTools } from './web-mounts.mjs';
 import { bakeMockup, digest } from './web-bake-clip.mjs';
 import { decodeEntities } from './html-entities.mjs';
+import { bakeEmbed, bakeSequence, bakeShaderLoop } from './web-bake-gen.mjs';
 
 const ROOT = path.resolve(path.dirname(new URL(import.meta.url).pathname),
   '..', '..');
@@ -29,17 +30,18 @@ const run = (cmd, args, opt) => {
   return r.stdout;
 };
 
-/** Blocks the catalogue lists that cannot be placed on this page. */
-export const UNPLACEABLE = {
-  'embed-target': 'its output is source code for another platform '
-    + '(React, Vue, Framer, Webflow) and the html target needs an inline '
-    + 'script, which the page\'s Content-Security-Policy refuses; it is a '
-    + 'hand-off for a client\'s developer, not a block of this page',
-};
 /** The bake blocks this module makes: id -> what the page gets. */
 export const BAKES = { 'stylise-picture': 'a picture and an SVG',
-  'video-fx-clip': 'a clip', 'mockup-screen-clip': 'a clip' };
+  'video-fx-clip': 'a clip', 'mockup-screen-clip': 'a clip',
+  'scene-sequence': 'a clip', 'shader-author-loop': 'a clip',
+  'embed-target': 'the files of one target, linked' };
 export const BAKED_VIDEO = 'baked-video';
+/** Each mockup bake starts its own Chromium (software WebGL) and plays
+ * the recording on a device: measured here at about 6.2 s a bake, one
+ * after another (1 bake 6.8 s, 3 bakes 18.4 s). Three keep a page's
+ * bake step near 20 s; more would hold the build for a minute or
+ * more with a browser launched each time. */
+export const MOCKUP_BAKES_MAX = 3;
 
 const own = (file, files, id, key) => {
   const f = String(file ?? '').replace(/^\//, '');
@@ -117,7 +119,9 @@ async function bakeVideoFx({ props, m, dir, files }) {
 const MAKERS = { 'stylise-picture': bakeStylise,
   'video-fx-clip': bakeVideoFx,
   'mockup-screen-clip': (a) => bakeMockup({ ...a,
-    words: plainOf(a.m.inner) }) };
+    words: plainOf(a.m.inner) }),
+  'scene-sequence': bakeSequence, 'shader-author-loop': bakeShaderLoop,
+  'embed-target': bakeEmbed };
 const GONE = /\sdata-mf-(block|props)\s*=\s*("[^"]*"|'[^']*')/gi;
 const attrsOf = (open) => open.replace(GONE, '');
 
@@ -128,12 +132,16 @@ export async function bakeAll(html, ctx, cat) {
   const mounts = parseMounts(html).filter((x) => cat.get(x.id)?.kind
     === 'bake' && !x.broken);
   const faults = [], baked = [];
+  const clips = mounts.filter((x) => x.id === 'mockup-screen-clip').length;
+  if (clips > MOCKUP_BAKES_MAX) return { html, baked, faults: [`the page `
+    + `places ${clips} mockup-screen-clip blocks; ${MOCKUP_BAKES_MAX} is `
+    + 'the most (each one is baked in its own browser, about 6 seconds)'] };
   let out = html;
   const t = await schemaTools();
   for (const m of mounts.reverse()) {
     const d = cat.get(m.id);
-    const why = UNPLACEABLE[m.id] ?? (MAKERS[m.id] ? null
-      : 'it has no bake step for a page yet');
+    const why = MAKERS[m.id] ? null
+      : 'it has no bake step for a page yet';
     if (why) { faults.push(`${m.id}: ${why}`); continue; }
     let given = {};
     try { given = m.propsText ? JSON.parse(m.propsText) : {}; } catch {
@@ -143,8 +151,8 @@ export async function bakeAll(html, ctx, cat) {
     if (bad.length) { faults.push(...bad); continue; }
     const props = { ...t.defaultsOf(d.props), ...given };
     const r = await MAKERS[m.id]({ props, m, dir: ctx.dir,
-      files: ctx.files ?? [] }).catch((e) => ({ faults: [`${m.id}: it `
-      + `could not be baked from the order's file: ${String(e.message)
+      files: ctx.files ?? [], model: ctx.model }).catch((e) => ({
+      faults: [`${m.id}: it could not be baked: ${String(e.message)
         .slice(0, 160)}`] }));
     if (r.faults) { faults.push(...r.faults); continue; }
     const open = attrsOf(m.open).replace(/>$/, r.video

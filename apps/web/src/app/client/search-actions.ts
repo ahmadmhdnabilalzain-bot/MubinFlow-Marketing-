@@ -38,3 +38,14 @@ export async function commentSearch(f: FormData) {
   const r = await actSearch(id, { kind: "comment", text: words });
   back(id, r.ok, r.ok ? undefined : failure(r.message));
 }
+
+/** The client's answer on the fixes to their own WordPress: yes, no, or
+ * put them back. A yes writes nothing here; the clock applies it. */
+export async function fixSearch(f: FormData) {
+  const id = text(f, "order");
+  const a = text(f, "answer");
+  if (a !== "yes" && a !== "no" && a !== "rollback") back(id, false,
+    "bad-input");
+  const r = await actSearch(id, { kind: "fix", answer: a as "yes" });
+  back(id, r.ok, r.ok ? undefined : failure(r.message));
+}

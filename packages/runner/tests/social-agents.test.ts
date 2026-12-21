@@ -152,6 +152,38 @@ const MOTION = { family: "type-in-motion", component: "headline",
   props: { text: { text: "Bread by 3 pm.", lang: "en" }, size: 150 } };
 const REEL = { ...POST, kind: "reel" as const, motion: MOTION };
 
+const FILM = { speaker: { look: "A woman in a plain abaya at a counter",
+  voice: { id: "v-1", language: "en" as const } },
+shots: [{ scene: "She greets the camera", seconds: 4,
+  line: "Come by at seven." }, { scene: "Loaves on the tray",
+  seconds: 3 }] };
+
+describe("a reel may ask for a generated film instead (soc-film)", () => {
+  it("carries film: speaker, shots, and no motion", async () => {
+    const a = agentsOf(async (r) => { await r.dispatch("pieces", {
+      pieces: [{ ...POST, kind: "reel", film: FILM }] }); });
+    const got = await a.write(BRIEF, ["2026-12-28"], "instagram");
+    expect(got[0]!.film).toEqual(FILM);
+    expect(got[0]!.motion).toBeUndefined();
+  });
+  it("planted: film and motion together, film on a post, a film of "
+    + "four shots, and a film with an unknown voice language are not "
+    + "accepted", async () => {
+    const four = { shots: [1, 2, 3, 4].map((n) => ({ scene: `s${n}`,
+      seconds: 2 })) };
+    const odd = { ...FILM, speaker: { ...FILM.speaker, voice: {
+      id: "v", language: "fr" } } };
+    for (const piece of [{ ...REEL, film: FILM },
+      { ...POST, film: FILM }, { ...POST, kind: "reel", film: four },
+      { ...POST, kind: "reel", film: odd }]) {
+      const a = agentsOf(async (r) => { await r.dispatch("pieces",
+        { pieces: [piece] }); });
+      await expect(a.write(BRIEF, ["2026-12-28"], "instagram"))
+        .rejects.toThrow(/not the asked shape/);
+    }
+  });
+});
+
 describe("a reel or a story is a video (R3)", () => {
   it("carries motion: family, component and props, beside its "
     + "picture", async () => {

@@ -1,0 +1,69 @@
+{
+ "version": 1,
+ "subject": "client:ads-core",
+ "textHash": [
+  "b6690589d93f286e8e21cd0be5d8b315259d70ab67b9e3ee527b",
+  "eaa2a7713989"
+ ],
+ "lines": [
+  {
+   "id": "client.ads-core.owesLink",
+   "ar": "ربط حساباتكم الإعلانية الخاصة",
+   "en": "link your own ad accounts"
+  },
+  {
+   "id": "client.ads-core.owesCreatives",
+   "ar": "الموافقة على إعلاناتكم أو إخبارنا بما نغيّره",
+   "en": "approve your ads or tell us what to change"
+  },
+  {
+   "id": "client.ads-core.owesMoney",
+   "ar": "الموافقة على ميزانية إعلاناتكم",
+   "en": "approve your ad budget"
+  }
+ ],
+ "date": "2026-12-21T02:53:00.841Z",
+ "verdict": "approved",
+ "rounds": [
+  {
+   "n": 0,
+   "textHash": [
+    "b6690589d93f286e8e21cd0be5d8b315259d70ab67b9e3ee527b",
+    "eaa2a7713989"
+   ],
+   "engineFaults": [],
+   "tools": [
+    {
+     "tool": "languagetool",
+     "ran": true,
+     "findings": []
+    },
+    {
+     "tool": "camel",
+     "ran": true,
+     "findings": []
+    }
+   ],
+   "reviews": [
+    {
+     "role": "editor",
+     "seat": "arabic-editor",
+     "model": "claude-sonnet-5-5",
+     "verdict": "pass",
+     "faults": [],
+     "clears": [],
+     "at": "2026-12-21T02:52:53.328Z"
+    },
+    {
+     "role": "second",
+     "seat": "arabic-second",
+     "model": "claude-opus-5-5",
+     "verdict": "pass",
+     "faults": [],
+     "clears": [],
+     "at": "2026-12-21T02:53:00.841Z"
+    }
+   ]
+  }
+ ]
+}

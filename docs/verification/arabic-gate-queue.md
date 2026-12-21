@@ -1530,6 +1530,897 @@ then add the group to `org/client-arabic/gated.json`.
   AR: العنوان "{domain}" لا يبدو اسم نطاق (مثل اسمك.ae). يُرجى تصحيحه في صفحة
   طلبك وسنسلّم الموقع بعد ذلك مباشرة.
 
+### finish-controls (4 lines, gated)
+
+- `finish-controls.exposure`
+  EN: Brightness
+  AR: السطوع
+- `finish-controls.contrast`
+  EN: Contrast
+  AR: التباين
+- `finish-controls.saturation`
+  EN: Colour strength
+  AR: قوة اللون
+- `finish-controls.warmth`
+  EN: Warmth
+  AR: الدفء
+
+### site-forms (13 lines, waiting)
+
+- `site-forms.name`
+  EN: Full name
+  AR: الاسم
+- `site-forms.email`
+  EN: Email address
+  AR: البريد الإلكتروني
+- `site-forms.phone`
+  EN: Phone number
+  AR: رقم الهاتف
+- `site-forms.message`
+  EN: Your message
+  AR: رسالتك
+- `site-forms.send`
+  EN: Send
+  AR: إرسال
+- `site-forms.trap`
+  EN: Leave this empty
+  AR: اتركه فارغًا
+- `site-forms.consent`
+  EN: I agree that {business} may use my name, email address and phone number
+  to reply to this enquiry and follow it up. I can ask them to stop at any
+  time.
+  AR: أوافق على أن تستخدم {business} اسمي وبريدي الإلكتروني ورقم هاتفي للرد
+  على هذا الاستفسار ومتابعته، ويمكنني أن أطلب منها التوقف عن ذلك في أي وقت.
+- `site-forms.received`
+  EN: Thank you. We have your message and will reply soon.
+  AR: شكرًا لك. وصلتنا رسالتك وسنرد عليك قريبًا.
+- `site-forms.noConsent`
+  EN: Please tick the box to agree before sending.
+  AR: يرجى وضع علامة في المربع للموافقة قبل الإرسال.
+- `site-forms.invalid`
+  EN: Some details are missing or not valid. Please check them and send again.
+  AR: بعض البيانات ناقصة أو غير صحيحة. يرجى مراجعتها ثم الإرسال مرة أخرى.
+- `site-forms.spam`
+  EN: We could not accept this message.
+  AR: تعذّر قبول هذه الرسالة.
+- `site-forms.held`
+  EN: We could not pass your message on just now. Please send it again in a
+  few minutes.
+  AR: تعذّر إيصال رسالتك الآن. يرجى إرسالها مرة أخرى بعد دقائق.
+- `site-forms.wrongForm`
+  EN: This form is not available.
+  AR: هذا النموذج غير متاح.
+
+### site-booking (34 lines, waiting)
+
+- `site-booking.sun`
+  EN: Sunday
+  AR: الأحد
+- `site-booking.mon`
+  EN: Monday
+  AR: الاثنين
+- `site-booking.tue`
+  EN: Tuesday
+  AR: الثلاثاء
+- `site-booking.wed`
+  EN: Wednesday
+  AR: الأربعاء
+- `site-booking.thu`
+  EN: Thursday
+  AR: الخميس
+- `site-booking.fri`
+  EN: Friday
+  AR: الجمعة
+- `site-booking.sat`
+  EN: Saturday
+  AR: السبت
+- `site-booking.jan`
+  EN: January
+  AR: يناير
+- `site-booking.feb`
+  EN: February
+  AR: فبراير
+- `site-booking.mar`
+  EN: March
+  AR: مارس
+- `site-booking.apr`
+  EN: April
+  AR: أبريل
+- `site-booking.may`
+  EN: May
+  AR: مايو
+- `site-booking.jun`
+  EN: June
+  AR: يونيو
+- `site-booking.jul`
+  EN: July
+  AR: يوليو
+- `site-booking.aug`
+  EN: August
+  AR: أغسطس
+- `site-booking.sep`
+  EN: September
+  AR: سبتمبر
+- `site-booking.oct`
+  EN: October
+  AR: أكتوبر
+- `site-booking.nov`
+  EN: November
+  AR: نوفمبر
+- `site-booking.dec`
+  EN: December
+  AR: ديسمبر
+- `site-booking.when`
+  EN: {day}, {span} UAE time (UTC+4)
+  AR: {day}، {span} بتوقيت الإمارات (UTC+4)
+- `site-booking.hello`
+  EN: Hello {name},
+  AR: أهلًا {name}،
+- `site-booking.confirmedSubject`
+  EN: Your booking is confirmed
+  AR: تم تأكيد حجزك
+- `site-booking.confirmedLead`
+  EN: Your booking is confirmed for
+  AR: تم تأكيد حجزك في يوم
+- `site-booking.confirmedLinks`
+  EN: Need a different time?
+  AR: هل تحتاج إلى موعد آخر؟
+- `site-booking.changedSubject`
+  EN: Your booking has moved
+  AR: تم نقل حجزك
+- `site-booking.changedLead`
+  EN: Your booking has moved to
+  AR: تم نقل حجزك إلى يوم
+- `site-booking.changedLinks`
+  EN: Need another change?
+  AR: هل تحتاج إلى تغيير آخر؟
+- `site-booking.cancelledSubject`
+  EN: Your booking is cancelled
+  AR: تم إلغاء حجزك
+- `site-booking.cancelledLead`
+  EN: Your booking is cancelled. It was set for
+  AR: تم إلغاء حجزك. كان الموعد يوم
+- `site-booking.heldSubject`
+  EN: We have your request
+  AR: استلمنا طلبك
+- `site-booking.heldLead`
+  EN: We hold this time for you, and will confirm it shortly:
+  AR: نحجز لك هذا الموعد وسنؤكده قريبًا:
+- `site-booking.heldLinks`
+  EN: You can already change or cancel it:
+  AR: يمكنك تغيير الموعد أو إلغاؤه من الآن:
+- `site-booking.change`
+  EN: Change
+  AR: تغيير الموعد
+- `site-booking.cancel`
+  EN: Cancel
+  AR: إلغاء الموعد
+
+### site-blog (1 line, waiting)
+
+- `site-blog.blog`
+  EN: Blog
+  AR: المدونة
+
+### site-shop (18 lines, waiting)
+
+- `site-shop.add`
+  EN: Add to cart
+  AR: أضف إلى السلة
+- `site-shop.total`
+  EN: Total
+  AR: المجموع
+- `site-shop.name`
+  EN: Full name
+  AR: الاسم الكامل
+- `site-shop.phone`
+  EN: UAE mobile
+  AR: رقم الجوال الإماراتي
+- `site-shop.emirate`
+  EN: Emirate
+  AR: الإمارة
+- `site-shop.address`
+  EN: Delivery address
+  AR: عنوان التوصيل
+- `site-shop.pay`
+  EN: Pay on the secure page
+  AR: ادفع في الصفحة الآمنة
+- `site-shop.refund`
+  EN: Refund policy
+  AR: سياسة الاسترداد
+- `site-shop.delivery`
+  EN: Delivery
+  AR: التوصيل
+- `site-shop.cart`
+  EN: Your cart
+  AR: سلتك
+- `site-shop.aed`
+  EN: AED
+  AR: د.إ
+- `site-shop.abu-dhabi`
+  EN: Abu Dhabi
+  AR: أبوظبي
+- `site-shop.dubai`
+  EN: Dubai
+  AR: دبي
+- `site-shop.sharjah`
+  EN: Sharjah
+  AR: الشارقة
+- `site-shop.ajman`
+  EN: Ajman
+  AR: عجمان
+- `site-shop.umm-al-quwain`
+  EN: Umm Al Quwain
+  AR: أم القيوين
+- `site-shop.ras-al-khaimah`
+  EN: Ras Al Khaimah
+  AR: رأس الخيمة
+- `site-shop.fujairah`
+  EN: Fujairah
+  AR: الفجيرة
+
+### fx-globe (1 line, waiting)
+
+- `fx-globe.label`
+  EN: Map of the UAE with pins and arcs between its emirates
+  AR: خريطة الإمارات مع دبابيس وأقواس بين إماراتها
+
+### fx-tactile (9 lines, waiting)
+
+- `fx-tactile.digits`
+  EN: 0123456789
+  AR: ٠١٢٣٤٥٦٧٨٩
+- `fx-tactile.holdHint`
+  EN: Hold Enter or press and hold for {s} seconds
+  AR: اضغط باستمرار مدة {s} ثوانٍ
+- `fx-tactile.holdDone`
+  EN: Confirmed
+  AR: تم التأكيد
+- `fx-tactile.holdCancel`
+  EN: Cancelled, hold for longer
+  AR: تم الإلغاء، اضغط مدة أطول
+- `fx-tactile.slideHint`
+  EN: Use the arrow keys to slide to the end
+  AR: استخدم مفاتيح الأسهم للوصول إلى النهاية
+- `fx-tactile.slideDone`
+  EN: Confirmed
+  AR: تم التأكيد
+- `fx-tactile.switchOn`
+  EN: On
+  AR: مفعّل
+- `fx-tactile.switchOff`
+  EN: Off
+  AR: متوقف
+- `fx-tactile.scrubHint`
+  EN: Drag, use the arrow keys, or type a number
+  AR: اسحب أو استخدم مفاتيح الأسهم أو اكتب رقمًا
+
+### fx-webcam (12 lines, waiting)
+
+- `fx-webcam.on`
+  EN: Turn on camera
+  AR: تشغيل الكاميرا
+- `fx-webcam.off`
+  EN: Turn off camera
+  AR: إيقاف الكاميرا
+- `fx-webcam.again`
+  EN: Take another
+  AR: التقاط صورة أخرى
+- `fx-webcam.note`
+  EN: Your picture stays on this device. Nothing is recorded or sent.
+  AR: تبقى صورتك على جهازك. لا يتم تسجيل أي شيء أو إرساله.
+- `fx-webcam.label`
+  EN: Your camera picture drawn as a grid of squares
+  AR: صورة الكاميرا مرسومة على شكل شبكة من المربعات
+- `fx-webcam.stillLabel`
+  EN: A sample picture drawn as a grid of squares
+  AR: صورة نموذجية مرسومة على شكل شبكة من المربعات
+- `fx-webcam.idle`
+  EN: Showing a sample picture. The camera is off.
+  AR: تظهر صورة نموذجية. الكاميرا متوقفة.
+- `fx-webcam.asking`
+  EN: Waiting for your answer in the browser...
+  AR: في انتظار ردّك في المتصفح...
+- `fx-webcam.live`
+  EN: The camera is on.
+  AR: الكاميرا قيد التشغيل.
+- `fx-webcam.snapshot`
+  EN: One picture taken. The camera is off.
+  AR: تم التقاط صورة واحدة. الكاميرا متوقفة.
+- `fx-webcam.denied`
+  EN: The camera was not allowed. Showing a sample picture.
+  AR: لم يتم السماح بالكاميرا. تظهر صورة نموذجية.
+- `fx-webcam.unavailable`
+  EN: No camera is available. Showing a sample picture.
+  AR: لا توجد كاميرا متاحة. تظهر صورة نموذجية.
+
+### consent (17 lines, gated)
+
+- `consent.title`
+  EN: Your choice about cookies
+  AR: خيارك بشأن ملفات تعريف الارتباط
+- `consent.description`
+  EN: We use cookies the site needs to work. With your agreement we also
+  measure visits and show relevant adverts. Nothing else runs until you
+  choose.
+  AR: نستخدم ملفات تعريف الارتباط اللازمة لعمل الموقع. وبموافقتك نقيس الزيارات
+  ونعرض إعلانات مناسبة. لا يعمل شيء آخر حتى تختار.
+- `consent.acceptAll`
+  EN: Accept all
+  AR: قبول الكل
+- `consent.rejectAll`
+  EN: Reject all
+  AR: رفض الكل
+- `consent.manage`
+  EN: Manage choices
+  AR: إدارة الخيارات
+- `consent.prefsTitle`
+  EN: Cookie choices
+  AR: خيارات ملفات تعريف الارتباط
+- `consent.save`
+  EN: Save my choices
+  AR: حفظ خياراتي
+- `consent.close`
+  EN: Close
+  AR: إغلاق
+- `consent.accept`
+  EN: Accept all
+  AR: قبول الكل
+- `consent.necessary.title`
+  EN: Needed for the site
+  AR: ما يلزم لعمل الموقع
+- `consent.necessary.description`
+  EN: Keeps the site working and remembers this choice. Always on.
+  AR: تُبقي الموقع يعمل وتحفظ هذا الاختيار. مفعّلة دائمًا.
+- `consent.analytics.title`
+  EN: Measuring visits
+  AR: قياس الزيارات
+- `consent.analytics.description`
+  EN: Counts visits and pages so we can improve the site.
+  AR: تحصي الزيارات والصفحات لنحسّن الموقع.
+- `consent.marketing.title`
+  EN: Adverts
+  AR: الإعلانات
+- `consent.marketing.description`
+  EN: Lets us measure our adverts and show you relevant ones, including by
+  sending sign-up and purchase events to advertising platforms.
+  AR: تتيح لنا قياس إعلاناتنا وعرض إعلانات مناسبة لك، ومنها إرسال أحداث
+  التسجيل والشراء إلى منصات الإعلان.
+- `consent.preferences.title`
+  EN: Your settings
+  AR: إعداداتك
+- `consent.preferences.description`
+  EN: Remembers choices such as language.
+  AR: تحفظ خيارات مثل اللغة.
+
+### editor-words (34 lines, gated)
+
+- `editor-words.title`
+  EN: Live editor
+  AR: المحرر المباشر
+- `editor-words.preset`
+  EN: Effect
+  AR: التأثير
+- `editor-words.language`
+  EN: Language
+  AR: اللغة
+- `editor-words.section`
+  EN: Edit as a page section
+  AR: التحرير كقسم في الصفحة
+- `editor-words.panel`
+  EN: Settings
+  AR: الإعدادات
+- `editor-words.preview`
+  EN: Live preview
+  AR: معاينة مباشرة
+- `editor-words.exported`
+  EN: Goes into the export
+  AR: يدخل في التصدير
+- `editor-words.previewOnly`
+  EN: Preview only
+  AR: للمعاينة فقط
+- `editor-words.copy`
+  EN: Copy export
+  AR: نسخ التصدير
+- `editor-words.copied`
+  EN: Copied
+  AR: تم النسخ
+- `editor-words.export`
+  EN: Export
+  AR: تصدير
+- `editor-words.code`
+  EN: Exported code
+  AR: الشيفرة المصدّرة
+- `editor-words.reset`
+  EN: Reset
+  AR: إعادة الضبط
+- `editor-words.on`
+  EN: On
+  AR: مفعّل
+- `editor-words.off`
+  EN: Off
+  AR: معطّل
+- `editor-words.colour`
+  EN: Colour
+  AR: اللون
+- `editor-words.scrollRate`
+  EN: Scroll rate
+  AR: معدل التمرير
+- `editor-words.maxDpr`
+  EN: Sharpness
+  AR: الحدّة
+- `editor-words.budget`
+  EN: Slow-device guard
+  AR: حماية الأجهزة البطيئة
+- `editor-words.atlas`
+  EN: Card pictures
+  AR: صور البطاقات
+- `editor-words.titleText`
+  EN: Headline
+  AR: العنوان
+- `editor-words.lead`
+  EN: Lead line
+  AR: السطر التمهيدي
+- `editor-words.layout`
+  EN: Layout
+  AR: التخطيط
+- `editor-words.dark`
+  EN: Dark page
+  AR: صفحة داكنة
+- `editor-words.paused`
+  EN: Pause preview
+  AR: إيقاف المعاينة مؤقتًا
+- `editor-words.time`
+  EN: Time (seconds)
+  AR: الزمن (بالثواني)
+- `editor-words.pointerX`
+  EN: Pointer, across
+  AR: المؤشر، أفقيًا
+- `editor-words.pointerY`
+  EN: Pointer, up
+  AR: المؤشر، عموديًا
+- `editor-words.band`
+  EN: Band
+  AR: شريط
+- `editor-words.side`
+  EN: Side
+  AR: جانبي
+- `editor-words.full`
+  EN: Full
+  AR: كامل
+- `editor-words.size`
+  EN: Size
+  AR: الحجم
+- `editor-words.noWebgl`
+  EN: This browser cannot draw the preview.
+  AR: لا يستطيع هذا المتصفح رسم المعاينة.
+- `editor-words.langArabic`
+  EN: Arabic
+  AR: العربية
+
+### ui-words (37 lines, gated)
+
+- `ui-words.menu`
+  EN: Menu
+  AR: القائمة
+- `ui-words.closeMenu`
+  EN: Close menu
+  AR: إغلاق القائمة
+- `ui-words.close`
+  EN: Close
+  AR: إغلاق
+- `ui-words.previous`
+  EN: Previous
+  AR: السابق
+- `ui-words.next`
+  EN: Next
+  AR: التالي
+- `ui-words.play`
+  EN: Play
+  AR: تشغيل
+- `ui-words.pause`
+  EN: Pause
+  AR: إيقاف مؤقت
+- `ui-words.skip`
+  EN: Skip to content
+  AR: انتقل إلى المحتوى
+- `ui-words.mostChosen`
+  EN: Most chosen
+  AR: الأكثر اختيارًا
+- `ui-words.required`
+  EN: required
+  AR: مطلوب
+- `ui-words.sent`
+  EN: Thank you. We received it.
+  AR: شكرًا لك. استلمنا طلبك.
+- `ui-words.dismiss`
+  EN: Dismiss
+  AR: تجاهل
+- `ui-words.breadcrumb`
+  EN: Breadcrumb
+  AR: مسار التصفح
+- `ui-words.pages`
+  EN: Pages
+  AR: الصفحات
+- `ui-words.page`
+  EN: Page
+  AR: صفحة
+- `ui-words.slide`
+  EN: Slide
+  AR: شريحة
+- `ui-words.of`
+  EN: of
+  AR: من
+- `ui-words.zoom`
+  EN: View larger
+  AR: عرض أكبر
+- `ui-words.compare`
+  EN: Compare before and after
+  AR: قارن بين قبل وبعد
+- `ui-words.accept`
+  EN: Accept
+  AR: موافق
+- `ui-words.decline`
+  EN: Decline
+  AR: رفض
+- `ui-words.days`
+  EN: days
+  AR: أيام
+- `ui-words.hours`
+  EN: hours
+  AR: ساعات
+- `ui-words.minutes`
+  EN: minutes
+  AR: دقائق
+- `ui-words.seconds`
+  EN: seconds
+  AR: ثوانٍ
+- `ui-words.ends`
+  EN: Offer ends in
+  AR: ينتهي العرض بعد
+- `ui-words.language`
+  EN: Language
+  AR: اللغة
+- `ui-words.included`
+  EN: Included
+  AR: مشمول
+- `ui-words.notIncluded`
+  EN: Not included
+  AR: غير مشمول
+- `ui-words.stepOf`
+  EN: Step
+  AR: الخطوة
+- `ui-words.total`
+  EN: Total
+  AR: المجموع
+- `ui-words.before`
+  EN: Before
+  AR: قبل
+- `ui-words.after`
+  EN: After
+  AR: بعد
+- `ui-words.oneDay`
+  EN: for 1 day
+  AR: لمدة يوم واحد
+- `ui-words.twoDays`
+  EN: for 2 days
+  AR: لمدة يومين
+- `ui-words.fewDays`
+  EN: for {n} days
+  AR: لمدة {n} أيام
+- `ui-words.manyDays`
+  EN: for {n} days
+  AR: لمدة {n} يومًا
+
+### element-words (5 lines, gated)
+
+- `element-words.switchLabel`
+  EN: Show the index as
+  AR: عرض الفهرس على شكل
+- `element-words.listLabel`
+  EN: Index
+  AR: الفهرس
+- `element-words.view.vertical`
+  EN: List
+  AR: قائمة
+- `element-words.view.horizontal`
+  EN: Row
+  AR: صف
+- `element-words.view.grid`
+  EN: Grid
+  AR: شبكة
+
+### notices (28 lines, waiting)
+
+- `notices.conceptsReadyTitle`
+  EN: Your concepts are ready
+  AR: تصاميمك جاهزة
+- `notices.conceptsReadyBody`
+  EN: Have a look and pick the one you like.
+  AR: اطّلع على التصاميم واختر ما يعجبك.
+- `notices.questionWaitingTitle`
+  EN: We need one answer from you
+  AR: نحتاج إجابة واحدة منك
+- `notices.questionWaitingBody`
+  EN: A question is waiting so your work can go on.
+  AR: هناك سؤال ينتظرك حتى يستمر العمل.
+- `notices.briefToApproveTitle`
+  EN: Your brief is ready to approve
+  AR: ملخص مشروعك جاهز للاعتماد
+- `notices.briefToApproveBody`
+  EN: Read it and confirm, and we will begin.
+  AR: اقرأه وأكّد، ثم نبدأ العمل.
+- `notices.roundDoneTitle`
+  EN: Your round of changes is done
+  AR: اكتملت جولة التعديلات
+- `notices.roundDoneBody`
+  EN: See what changed and tell us if it is right.
+  AR: اطّلع على ما تغيّر وأخبرنا إن كان مناسبًا.
+- `notices.siteDeliveredTitle`
+  EN: Your website is ready to download
+  AR: موقعك جاهز للتحميل
+- `notices.siteDeliveredBody`
+  EN: It comes as a zip with simple steps to put it online.
+  AR: يصلك ملفًا مضغوطًا مع خطوات بسيطة لنشره.
+- `notices.siteLiveTitle`
+  EN: Your website is live
+  AR: موقعك أصبح مباشرًا
+- `notices.siteLiveBody`
+  EN: It is now public. Take a look.
+  AR: الموقع متاح الآن للجميع. يمكنك زيارته الآن.
+- `notices.reminderTitle`
+  EN: A small reminder
+  AR: تذكير بسيط
+- `notices.reminderBody`
+  EN: Something is still waiting for you.
+  AR: ما زال هناك أمر ينتظرك.
+- `notices.issueAskedTitle`
+  EN: Tell us what is not right
+  AR: أخبرنا ما الذي لا يرضيك
+- `notices.issueAskedBody`
+  EN: We would like to hear exactly what the issue is.
+  AR: نودّ أن نعرف بالضبط ما هي المشكلة.
+- `notices.newMessageTitle`
+  EN: You have a new message
+  AR: لديك رسالة جديدة
+- `notices.newMessageBody`
+  EN: Your team has written to you.
+  AR: وصلتك رسالة من فريقك.
+- `notices.uiAsk`
+  EN: Tell me when something needs me
+  AR: أخبرني عندما يحتاج أمر إلى انتباهي
+- `notices.uiOn`
+  EN: Notifications are on
+  AR: الإشعارات مفعّلة
+- `notices.uiOff`
+  EN: Turn on notifications
+  AR: تفعيل الإشعارات
+- `notices.uiWait`
+  EN: Turning on...
+  AR: جارٍ التفعيل...
+- `notices.uiDenied`
+  EN: Notifications are blocked in this browser. Allow them in the site
+  settings.
+  AR: الإشعارات محظورة في هذا المتصفح. اسمح بها من إعدادات الموقع.
+- `notices.uiUnsupported`
+  EN: This browser cannot show notifications.
+  AR: لا يدعم هذا المتصفح عرض الإشعارات.
+- `notices.uiBell`
+  EN: Notifications
+  AR: الإشعارات
+- `notices.uiNone`
+  EN: Nothing new.
+  AR: لا جديد.
+- `notices.uiRead`
+  EN: Mark all read
+  AR: تعليم الكل كمقروء
+- `notices.uiUnread`
+  EN: {n} unread
+  AR: {n} غير مقروء
+
+### search-fix (21 lines, waiting)
+
+- `search-fix.offer`
+  EN: We can make {count} small changes to your WordPress site for you: page
+  titles and descriptions. Sign in to see each one as it is now and as it will
+  be, then say yes or no. Nothing is changed until you say yes.
+  AR: يمكننا إجراء {count} من التعديلات البسيطة على موقعك في WordPress نيابةً
+  عنك، وهي عناوين الصفحات وأوصافها. سجّل الدخول لترى كل تعديل كما هو الآن وكما
+  سيصبح، ثم أجب بنعم أو لا. لا يتغيّر شيء قبل أن تقول نعم.
+- `search-fix.applied`
+  EN: Your changes are made on your site. You can put them back from the same
+  page whenever you like.
+  AR: تم إجراء تعديلاتك على موقعك. يمكنك إعادتها كما كانت من الصفحة نفسها في
+  أي وقت.
+- `search-fix.rolledBack`
+  EN: One change did not go through, so we put back what we had changed. Your
+  site is as it was. The changes stay in your pack for your developer.
+  AR: لم يتم أحد التعديلات، فأعدنا ما غيّرناه كما كان. موقعك كما كان، وتبقى
+  التعديلات في حزمتك لمطوّرك.
+- `search-fix.check`
+  EN: A change did not go through and we could not put everything back. Please
+  check your site; the page lists what was written.
+  AR: لم يتم أحد التعديلات ولم نتمكن من إعادة كل شيء كما كان. يُرجى مراجعة
+  موقعك؛ تعرض الصفحة ما تمت كتابته.
+- `search-fix.declined`
+  EN: You said no, so nothing on your site was changed. The changes stay in
+  your pack for your developer.
+  AR: أجبتَ بلا، فلم يتغيّر شيء في موقعك. وتبقى التعديلات في حزمتك لمطوّرك.
+- `search-fix.undone`
+  EN: The changes are put back. Your site is as it was before.
+  AR: أُعيدت التعديلات كما كانت. موقعك كما كان قبلها.
+- `search-fix.title`
+  EN: Changes we can make on your site
+  AR: تعديلات يمكننا إجراؤها على موقعك
+- `search-fix.intro`
+  EN: Each change is shown as it is now and as it will be. We write nothing to
+  your site before you say yes.
+  AR: يظهر كل تعديل كما هو الآن وكما سيصبح. لا نكتب شيئاً في موقعك قبل أن تقول
+  نعم.
+- `search-fix.now`
+  EN: Now
+  AR: الآن
+- `search-fix.will`
+  EN: Will be
+  AR: سيصبح
+- `search-fix.yes`
+  EN: Yes, make these changes
+  AR: نعم، أجرِ هذه التعديلات
+- `search-fix.no`
+  EN: No, leave my site as it is
+  AR: لا، اترك موقعي كما هو
+- `search-fix.undo`
+  EN: Put the changes back
+  AR: أعد التعديلات كما كانت
+- `search-fix.left`
+  EN: {count} more items stay in your pack for your developer.
+  AR: يبقى {count} من البنود الأخرى في حزمتك لمطوّرك.
+- `search-fix.state.offered`
+  EN: Waiting for your answer
+  AR: بانتظار جوابك
+- `search-fix.state.yes`
+  EN: Making your changes
+  AR: جارٍ إجراء تعديلاتك
+- `search-fix.state.applied`
+  EN: Made on your site
+  AR: تم إجراؤها على موقعك
+- `search-fix.state.declined`
+  EN: Not made
+  AR: لم تُجرَ
+- `search-fix.state.rolledBack`
+  EN: Put back
+  AR: أُعيدت كما كانت
+- `search-fix.state.check`
+  EN: Please check your site
+  AR: يُرجى مراجعة موقعك
+- `search-fix.state.rollbackAsked`
+  EN: Putting the changes back
+  AR: جارٍ إعادة التعديلات
+
+### ads-close (1 line, gated)
+
+- `ads-close.closed`
+  EN: Your ads order is closed, so we paused every ad that was running.
+  Nothing more is spent. Nothing starts again unless you ask us for a new one.
+  AR: تم إغلاق طلب الإعلانات، فأوقفنا كل إعلان كان يعمل. لن يُصرف أي مبلغ آخر.
+  لن يبدأ شيء من جديد إلا إذا طلبتم منا طلبًا جديدًا.
+
+### ads-commerce (2 lines, gated)
+
+- `ads-commerce.ready`
+  EN: Your shop's products are ready as a catalogue ad, built and paused: {n}
+  products are in it{left}. It uses AED {total} of the AED {all} you approved,
+  never more, and it stays paused until you ask us to start it.
+  AR: منتجات متجركم جاهزة كإعلان كتالوج، مبني ومتوقف. عدد المنتجات فيه:
+  {n}{left}. يستعمل مبلغ {total} درهم من مبلغ {all} درهم الذي وافقتم عليه دون
+  زيادة، ويبقى متوقفًا حتى تطلبوا منا تشغيله.
+- `ads-commerce.left`
+  EN: , {out} left out because the shop gives no usable price, picture or
+  stock for them
+  AR: ، وتركنا {out} خارجه لأن المتجر لا يوفر لها سعرًا أو صورة أو مخزونًا
+  صالحًا
+
+### ads-core (3 lines, gated)
+
+- `ads-core.owesLink`
+  EN: link your own ad accounts
+  AR: ربط حساباتكم الإعلانية الخاصة
+- `ads-core.owesCreatives`
+  EN: approve your ads or tell us what to change
+  AR: الموافقة على إعلاناتكم أو إخبارنا بما نغيّره
+- `ads-core.owesMoney`
+  EN: approve your ad budget
+  AR: الموافقة على ميزانية إعلاناتكم
+
+### ads-crisis (6 lines, gated)
+
+- `ads-crisis.alert`
+  EN: Comments on {name} have risen sharply, and many are unhappy or make
+  serious claims. Nothing new is spent and no automatic reply goes out. Our
+  plan now: one calm voice and one clear line; honest criticism is never
+  hidden (only abuse, spam and personal details); the evidence is saved with
+  its times. Please read the comments and tell us the line you want. Nothing
+  restarts by itself: when it is calm, tell us in the app and your ads and
+  replies start again. Silence never restarts them.
+  AR: ارتفعت التعليقات على {name} ارتفاعًا حادًا، وكثير منها غاضب أو يتضمن
+  ادعاءات جدية. لا يُصرف شيء جديد ولا يخرج أي رد تلقائي. خطتنا الآن: صوت هادئ
+  واحد وعبارة واضحة واحدة؛ لا نخفي النقد الصادق (نخفي فقط الإساءة والرسائل
+  المزعجة والبيانات الشخصية)؛ ونحفظ الأدلة مع أوقاتها. نرجو قراءة التعليقات
+  وإخبارنا بالعبارة المناسبة لكم. لا يعود شيء من تلقاء نفسه: حين يهدأ الوضع
+  أخبرونا من التطبيق فتعود إعلاناتكم وردودكم. الصمت لا يعيدها أبدًا.
+- `ads-crisis.major`
+  EN: This is a major rise, so please answer today.
+  AR: الارتفاع كبير، فنرجو أن تردوا علينا اليوم.
+- `ads-crisis.sensitive`
+  EN: The subject is sensitive: please speak to us before anything is said in
+  public.
+  AR: الموضوع حساس: نرجو أن تتواصلوا معنا قبل أن يُقال شيء علنًا.
+- `ads-crisis.notPaused`
+  EN: We could not pause {names} yet and are trying again. We will tell you
+  when it is done.
+  AR: لم نتمكن بعد من إيقاف {names} ونعيد المحاولة. سنخبركم عند الانتهاء.
+- `ads-crisis.liftedAll`
+  EN: Thank you: you lifted the hold. Your ads start again within the amount
+  you approved, and automatic replies resume.
+  AR: شكرًا لكم: رفعتم الإيقاف. تعود إعلاناتكم ضمن المبلغ الذي وافقتم عليه
+  وتُستأنف الردود التلقائية.
+- `ads-crisis.liftedOne`
+  EN: Thank you: that hold is lifted. Another one is still open, so nothing
+  restarts yet.
+  AR: شكرًا لكم: رُفع ذلك الإيقاف. ما زال آخر مفتوحًا، فلا يعود شيء بعد.
+
+### ads-listen (13 lines, gated)
+
+- `ads-listen.noShareRival`
+  EN: No share of voice yet: name at least one rival.
+  AR: لا حصة حضور بعد: سمّوا منافسًا واحدًا على الأقل.
+- `ads-listen.noShareTest`
+  EN: No share of voice this week: a rival's search is not tested yet.
+  AR: لا حصة حضور هذا الأسبوع: بحث أحد المنافسين لم يُختبر بعد.
+- `ads-listen.noShareNone`
+  EN: No share of voice this week: nothing was counted.
+  AR: لا حصة حضور هذا الأسبوع: لم يُحصَ شيء.
+- `ads-listen.share`
+  EN: Share of voice over {n} public posts: {rows}.
+  AR: حصة الحضور، محسوبة على المنشورات العامة وعددها {n}: {rows}.
+- `ads-listen.moveNoise`
+  EN: Against last week this is within normal weekly movement.
+  AR: بالمقارنة مع الأسبوع الماضي، هذا ضمن التذبذب الأسبوعي المعتاد.
+- `ads-listen.moveUp`
+  EN: Against last week, {own} is up {p} points.
+  AR: بالمقارنة مع الأسبوع الماضي، ارتفعت حصة {own}، والفرق بالنقاط: {p}.
+- `ads-listen.moveDown`
+  EN: Against last week, {own} is down {p} points.
+  AR: بالمقارنة مع الأسبوع الماضي، انخفضت حصة {own}، والفرق بالنقاط: {p}.
+- `ads-listen.feelingNone`
+  EN: We show no sentiment split this week: our reading is not reliable enough
+  yet.
+  AR: لا نعرض تقسيمًا للمشاعر هذا الأسبوع: قراءتنا ليست موثوقة بعد.
+- `ads-listen.feeling`
+  EN: Feeling in {own}'s mentions: {pos} positive, {neg} negative, {neu}
+  neutral{hand}.
+  AR: المشاعر في الإشارات إلى {own}: {pos} إيجابي، {neg} سلبي، {neu}
+  محايد{hand}.
+- `ads-listen.hand`
+  EN: (read by hand: this is a guide, not a count)
+  AR: (تُقرأ يدويًا: هذا مؤشر وليس عدًّا)
+- `ads-listen.mix`
+  EN: {en} English, {ar} Arabic
+  AR: ‏{en} بالإنجليزية، {ar} بالعربية
+- `ads-listen.empty`
+  EN: Your weekly listening digest ({from} to {to}). We found no public
+  mentions this week.
+  AR: ملخص الاستماع الأسبوعي ({from} إلى {to}). لم نجد أي إشارة عامة هذا
+  الأسبوع.
+- `ads-listen.digest`
+  EN: Your weekly listening digest ({from} to {to}). We found {counted} public
+  mentions across your brand and the rivals you named ({mix}).
+  {share}{move}{feeling} These are public mentions we could find, not every
+  mention.
+  AR: ملخص الاستماع الأسبوعي ({from} إلى {to}). عدد الإشارات العامة لعلامتكم
+  ولمنافسيكم المذكورين في طلبكم: {counted} ({mix}). {share}{move}{feeling} هذه
+  إشارات عامة استطعنا إيجادها، وليست كل ما قيل.
+
 ### ads-order (9 lines, gated)
 
 - `ads-order.held`
@@ -1579,6 +2470,1051 @@ then add the group to `org/client-arabic/gated.json`.
   as shown. The money is never approved this way: you approve it yourself.
   AR: إعلاناتكم بانتظاركم. إن لم نسمع منكم قبل {by} نعتمد الصياغة كما عُرضت.
   أما المبلغ فلا يُعتمد بهذه الطريقة أبدًا: أنتم من توافقون عليه.
+
+### ads-preflight (4 lines, gated)
+
+- `ads-preflight.intro`
+  EN: Before any money is spent, automated readers looked at your ads.
+  AR: قبل صرف أي مبلغ، قرأت إعلاناتكم قارئات آلية.
+- `ads-preflight.ranked`
+  EN: Within each platform the ads are shown best first.
+  AR: تُعرض الإعلانات في كل منصة من الأفضل إلى الأضعف.
+- `ads-preflight.held`
+  EN: An ad that makes a claim we would not run, such as a promise of results,
+  is shown last; we suggest asking us to change it.
+  AR: الإعلان الذي يتضمن ادعاءً لا نقبل نشره، مثل وعد بنتائج، يُعرض أخيرًا،
+  ونقترح أن تطلبوا منا تغييره.
+- `ads-preflight.outro`
+  EN: This is advice, not a promise of results: the readers are automated, and
+  only your own figures will show what works. You decide which ads to approve.
+  AR: هذه نصيحة وليست وعدًا بنتائج: القارئات آليات، وأرقامكم أنتم وحدها تبيّن
+  ما ينفع. القرار لكم في أي الإعلانات توافقون عليه.
+
+### ads-preview (5 lines, gated)
+
+- `ads-preview.standIn`
+  EN: Fresh and made for you. Order today.
+  AR: طازج ومصنوع لكم. قدّموا طلبكم اليوم.
+- `ads-preview.platformLine`
+  EN: {name} up to AED {daily} a day for {days} days (AED {total})
+  AR: ‏{name}: بحد أقصى {daily} درهم في اليوم، وعدد الأيام: {days} (الإجمالي
+  {total} درهم)
+- `ads-preview.plan`
+  EN: Your ads plan is ready to see. Budget: AED {total} in all, from {start}:
+  {platforms}. Your ads: {ads}. Sign in and open the link to approve an ad or
+  tell us what to change. It is your own budget, paid to the platforms;
+  nothing is spent until you approve it.
+  AR: خِطَّة إعلاناتكم جاهزة للمعاينة. الميزانية {total} درهم إجمالًا ابتداءً
+  من {start}: {platforms}. إعلاناتكم: {ads}. سجّلوا الدخول وافتحوا الوصلة
+  للموافقة على إعلان أو إخبارنا بما نغيّره. الميزانية ميزانيتكم الخاصة وتُدفع
+  للمنصات، ولن يُصرف شيء قبل موافقتكم.
+- `ads-preview.roundOk`
+  EN: We are changing this ad as you asked (change {n} of 2).
+  AR: نعدّل هذا الإعلان كما طلبتم (التعديل {n} من 2).
+- `ads-preview.roundOut`
+  EN: This ad has had its two changes. We would be glad to make you a new ad
+  instead.
+  AR: استُخدم تعديلا هذا الإعلان. يسعدنا أن نصنع لكم إعلانًا جديدًا بدلًا منه.
+
+### ads-replies-door (4 lines, gated)
+
+- `ads-replies-door.heldOne`
+  EN: A message on your ads needs your own answer. We did not reply to it.
+  Please read it and answer in your own words.
+  AR: هناك رسالة على إعلاناتكم تحتاج إلى ردكم الشخصي. لم نرد عليها. يرجى
+  قراءتها والرد بكلماتكم.
+- `ads-replies-door.heldMany`
+  EN: {n} messages on your ads need your own answer. We did not reply to them.
+  Please read them and answer in your own words.
+  AR: هناك رسائل على إعلاناتكم تحتاج إلى ردكم الشخصي، وعددها {n}. لم نرد
+  عليها. يرجى قراءتها والرد بكلماتكم.
+- `ads-replies-door.address`
+  EN: Our address: {address}
+  AR: عنواننا: {address}
+- `ads-replies-door.hours`
+  EN: Our hours: {hours}
+  AR: ساعات عملنا: {hours}
+
+### ads-replies (1 line, gated)
+
+- `ads-replies.thanks`
+  EN: Thank you, we are glad you wrote.
+  AR: شكرا لك، يسعدنا تواصلك.
+
+### ads-report (9 lines, gated)
+
+- `ads-report.reach`
+  EN: people reached
+  AR: أشخاص وصلنا إليهم
+- `ads-report.clicks`
+  EN: clicks
+  AR: نقرات
+- `ads-report.results`
+  EN: results
+  AR: نتائج
+- `ads-report.fresh`
+  EN: new
+  AR: جديد
+- `ads-report.up`
+  EN: up {c}%
+  AR: ارتفاع {c}%
+- `ads-report.down`
+  EN: down {c}%
+  AR: انخفاض {c}%
+- `ads-report.bit`
+  EN: {now} {label} (before {was}; {delta})
+  AR: {now} {label} (قبل {was}؛ {delta})
+- `ads-report.gap`
+  EN: Where earlier figures are missing, we show none.
+  AR: حيث تغيب أرقام سابقة، لا نعرض شيئًا.
+- `ads-report.report`
+  EN: Your first month of ads is complete ({from} to {to}). Spent AED {spent}
+  of the AED {approved} you approved. This month beside the 30 days before we
+  started: {lines}{gap} These are the figures each platform reports.{roi}
+  AR: اكتمل شهركم الأول من الإعلانات ({from} إلى {to}). صُرف مبلغ {spent} درهم
+  من مبلغ {approved} درهم الذي وافقتم عليه. هذا الشهر مقابل 30 يومًا قبل أن
+  نبدأ: {lines}{gap} هذه هي الأرقام كما تعلنها كل منصة.{roi}
+
+### ads-roi (21 lines, gated)
+
+- `ads-roi.placeOther`
+  EN: other places
+  AR: أماكن أخرى
+- `ads-roi.purchaseOne`
+  EN: {n} purchase
+  AR: عملية شراء ({n})
+- `ads-roi.purchaseMany`
+  EN: {n} purchases
+  AR: عمليات شراء عددها {n}
+- `ads-roi.enquiryOne`
+  EN: {n} enquiry
+  AR: استفسار ({n})
+- `ads-roi.enquiryMany`
+  EN: {n} enquiries
+  AR: استفسارات عددها {n}
+- `ads-roi.datesBetween`
+  EN: between {from} and {to}
+  AR: بين {from} و{to}
+- `ads-roi.recordedOne`
+  EN: Your records show {a} {dates}.
+  AR: تُظهر سجلاتكم {a} {dates}.
+- `ads-roi.recordedTwo`
+  EN: Your records show {a} and {b} {dates}.
+  AR: تُظهر سجلاتكم {a} و{b} {dates}.
+- `ads-roi.valueLine`
+  EN: The purchases are recorded at AED {value} in all.
+  AR: القيمة الإجمالية للمشتريات المسجلة بالدرهم الإماراتي: {value}.
+- `ads-roi.otherCurrency`
+  EN: {count} in another currency are left out of that.
+  AR: لا تدخل في هذا المبلغ عمليات الشراء بعملة أخرى، وعددها {count}.
+- `ads-roi.sourcesOne`
+  EN: The platforms showed {shown} result; your records show {counted}. They
+  count differently, so we do not add them.
+  AR: عدد النتائج التي أظهرتها المنصات {shown}، وعدد ما تُظهره سجلاتكم
+  {counted}. تحتسب كل جهة بطريقتها، لذلك لا نجمع بينهما.
+- `ads-roi.sourcesMany`
+  EN: The platforms showed {shown} results; your records show {counted}. They
+  count differently, so we do not add them.
+  AR: عدد النتائج التي أظهرتها المنصات {shown}، وعدد ما تُظهره سجلاتكم
+  {counted}. تحتسب كل جهة بطريقتها، لذلك لا نجمع بينهما.
+- `ads-roi.shareFew`
+  EN: There are too few recorded customer paths to share the credit between
+  places.
+  AR: عدد مسارات العملاء المسجلة قليل جدًّا لتوزيع الفضل بين الأماكن.
+- `ads-roi.shareMore`
+  EN: {place}: about {low}% to {high}%;
+  AR: {place}: نحو {low}% إلى {high}%؛
+- `ads-roi.shareLast`
+  EN: {place}: about {low}% to {high}%
+  AR: {place}: نحو {low}% إلى {high}%
+- `ads-roi.shareList`
+  EN: Our estimate of where your customers met you on the way to a sale or
+  enquiry, shared by six common methods and shown as a range: {list}. This
+  shows the places along the way, not what caused the sale or enquiry.
+  AR: هذا تقديرنا لأماكن لقاء عملائكم بكم في الطريق إلى الشراء أو الاستفسار.
+  حُسب وفق 6 طرق شائعة وعُرض في صورة نطاق: {list}. وهو يبيّن الأماكن في
+  الطريق، لا ما تسبب في الشراء أو الاستفسار.
+- `ads-roi.fewResults`
+  EN: There are too few results to tell from chance. We will look again after
+  next month's figures.
+  AR: النتائج قليلة جدًّا فلا نستطيع تمييزها عن المصادفة. سننظر فيها مرة أخرى
+  بعد أرقام الشهر القادم.
+- `ads-roi.cannotSay`
+  EN: We cannot say how much of this came from the ads.
+  AR: لا نستطيع القول كم جاء من هذا من الإعلانات.
+- `ads-roi.leftOne`
+  EN: {n} record was left out: not valid, outside this month or repeated.
+  AR: تُرك سجل ({n}): غير صالح أو خارج هذا الشهر أو مكرر.
+- `ads-roi.leftMany`
+  EN: {n} records were left out: not valid, outside this month or repeated.
+  AR: تُركت سجلات عددها {n}: غير صالحة أو خارج هذا الشهر أو مكررة.
+- `ads-roi.none`
+  EN: Sales and enquiries are not measurable yet: no valid record of them was
+  found for this month. To make it measurable, you will record each sale and
+  enquiry, and how each customer heard of you, from {from}; we will read it
+  after four weeks.
+  AR: المبيعات والاستفسارات غير قابلة للقياس بعد: لم نجد سجلًّا صالحًا لها
+  لهذا الشهر. لجعلها قابلة للقياس، ستسجلون كل عملية بيع واستفسار وكيف عرفكم كل
+  عميل، ابتداءً من {from}؛ وسنقرأ ذلك بعد أربعة أسابيع.
+
+### ads-run (5 lines, gated)
+
+- `ads-run.warning`
+  EN: Your ads have spent AED {spent} of the AED {cap} you approved. They
+  pause by themselves at that amount; nothing goes beyond it.
+  AR: صُرف مبلغ {spent} درهم من مبلغ {cap} درهم وافقتم عليه. تتوقف الحملات
+  تلقائيًا عند هذا المبلغ ولا يُصرف شيء فوقه.
+- `ads-run.days`
+  EN: Your {name} ads have finished their {days} days and are paused. They
+  spent AED {spent} of the AED {total} set.
+  AR: انتهت أيام إعلانات {name} وعددها {days} وتوقفت. صُرف مبلغ {spent} درهم
+  من مبلغ {total} درهم محدد.
+- `ads-run.unreadable`
+  EN: We could not read what your {name} ads spent, so we paused them to keep
+  your budget safe. We are fixing it and will tell you before they start
+  again.
+  AR: لم نتمكن من قراءة ما صرفته إعلانات {name}، فأوقفناها لحماية ميزانيتكم.
+  نعمل على إصلاح ذلك وسنخبركم قبل أن تعود.
+- `ads-run.early`
+  EN: This platform cannot hold a total by itself, so we stop it when one more
+  day could pass the amount.
+  AR: هذه المنصة لا تستطيع الالتزام بمبلغ إجمالي بنفسها، فنوقفها حين قد يتجاوز
+  يوم آخر المبلغ.
+- `ads-run.paused`
+  EN: Your {name} ads have paused: they spent AED {spent} of the AED {total}
+  you approved. Nothing more is spent.{early}
+  AR: توقفت إعلانات {name}: صُرف مبلغ {spent} درهم من مبلغ {total} درهم وافقتم
+  عليه. لن يُصرف شيء آخر.{early}
+
+### app-finish (4 lines, gated)
+
+- `app-finish.title`
+  EN: Finish your pictures
+  AR: لمسات أخيرة على صورك
+- `app-finish.auto`
+  EN: Auto level
+  AR: ضبط المستويات تلقائيًا
+- `app-finish.show`
+  EN: Show
+  AR: عرض
+- `app-finish.export`
+  EN: Export at two sizes
+  AR: تصدير بحجمين
+
+### app-orders (1 line, gated)
+
+- `app-orders.study`
+  EN: Your page study
+  AR: دراسة صفحتك
+
+### app-setup (4 lines, gated)
+
+- `app-setup.choices`
+  EN: Your choices
+  AR: اختياراتك
+- `app-setup.save`
+  EN: Save your choices
+  AR: حفظ الاختيارات
+- `app-setup.connect`
+  EN: What we ask you to connect
+  AR: ما نطلب منك ربطه
+- `app-setup.expect`
+  EN: What to expect
+  AR: ما يمكن توقعه
+
+### app-start-ads (50 lines, gated)
+
+- `app-start-ads.title`
+  EN: Manage my paid ads
+  AR: إدارة إعلاناتي المدفوعة
+- `app-start-ads.lead`
+  EN: Tell us where to advertise and what you want. You pay the ad platforms
+  yourself; our fee is a separate amount.
+  AR: أخبرنا أين تريد الإعلان وماذا تريد. أنت تدفع لمنصات الإعلان بنفسك،
+  وأتعابنا مبلغ منفصل.
+- `app-start-ads.saved`
+  EN: Saved. We have your ads form.
+  AR: تم الحفظ. وصلنا نموذج إعلاناتك.
+- `app-start-ads.error`
+  EN: The form could not be saved.
+  AR: تعذر حفظ النموذج.
+- `app-start-ads.platforms`
+  EN: Where should we advertise?
+  AR: أين نعلن لك؟
+- `app-start-ads.account`
+  EN: Your ad account (leave empty if you have none)
+  AR: حسابك الإعلاني (اتركه فارغًا إن لم يكن لديك)
+- `app-start-ads.goal`
+  EN: What do you want most?
+  AR: ما الذي تريده أكثر؟
+- `app-start-ads.emirates`
+  EN: Which emirates should the ads reach?
+  AR: أي الإمارات يجب أن تصلها الإعلانات؟
+- `app-start-ads.language`
+  EN: Ad language
+  AR: لغة الإعلان
+- `app-start-ads.budget`
+  EN: Monthly ad budget in AED (paid by you to the platforms)
+  AR: ميزانية الإعلان الشهرية بالدرهم (تدفعها أنت للمنصات)
+- `app-start-ads.budgetNote`
+  EN: This is your own money, spent on the ad platforms. We never take it.
+  AR: هذا مالك الخاص ينفق على منصات الإعلان. لا نأخذه أبدًا.
+- `app-start-ads.where`
+  EN: For Facebook and Instagram ads, fill in the one that matches your goal
+  (they are your own Page, pixel and app)
+  AR: لإعلانات Facebook و Instagram، املأ ما يناسب هدفك (صفحتك وبكسل موقعك
+  وتطبيقك أنت)
+- `app-start-ads.leadPage`
+  EN: Enquiries and bookings: your Facebook Page number
+  AR: استفسارات وحجوزات: رقم صفحتك على Facebook
+- `app-start-ads.leadForm`
+  EN: Enquiries and bookings: your instant form number
+  AR: استفسارات وحجوزات: رقم نموذجك الفوري
+- `app-start-ads.leadLink`
+  EN: Enquiries and bookings: the page people go to (https://)
+  AR: استفسارات وحجوزات: الصفحة التي يذهب إليها الناس (https://)
+- `app-start-ads.pixel`
+  EN: Sales: your pixel number
+  AR: مبيعات: رقم البكسل
+- `app-start-ads.pixelEvent`
+  EN: Sales: the event to count
+  AR: مبيعات: الحدث المراد عدّه
+- `app-start-ads.appId`
+  EN: App installs: your app number
+  AR: تثبيت التطبيق: رقم تطبيقك
+- `app-start-ads.appStore`
+  EN: App installs: the store
+  AR: تثبيت التطبيق: المتجر
+- `app-start-ads.appUrl`
+  EN: App installs: the store page (https://)
+  AR: تثبيت التطبيق: صفحة المتجر (https://)
+- `app-start-ads.tier`
+  EN: Package
+  AR: الباقة
+- `app-start-ads.tierOpen`
+  EN: Decide later
+  AR: أقرر لاحقًا
+- `app-start-ads.save`
+  EN: Save my ads form
+  AR: حفظ نموذج إعلاناتي
+- `app-start-ads.platform.meta`
+  EN: Facebook and Instagram
+  AR: Facebook و Instagram
+- `app-start-ads.platform.tiktok`
+  EN: TikTok
+  AR: TikTok
+- `app-start-ads.platform.google`
+  EN: Google and YouTube
+  AR: Google و YouTube
+- `app-start-ads.platform.snapchat`
+  EN: Snapchat
+  AR: Snapchat
+- `app-start-ads.platform.linkedin`
+  EN: LinkedIn
+  AR: LinkedIn
+- `app-start-ads.platform.x`
+  EN: X
+  AR: X
+- `app-start-ads.platform.pinterest`
+  EN: Pinterest
+  AR: Pinterest
+- `app-start-ads.goals.enquiries`
+  EN: Enquiries
+  AR: استفسارات
+- `app-start-ads.goals.sales`
+  EN: Sales
+  AR: مبيعات
+- `app-start-ads.goals.visits`
+  EN: Visits
+  AR: زيارات
+- `app-start-ads.goals.followers`
+  EN: Followers
+  AR: متابعون
+- `app-start-ads.goals.bookings`
+  EN: Bookings
+  AR: حجوزات
+- `app-start-ads.goals.installs`
+  EN: App installs
+  AR: تثبيت التطبيق
+- `app-start-ads.goals.awareness`
+  EN: Awareness
+  AR: الوعي بالعلامة
+- `app-start-ads.emirate.abu-dhabi`
+  EN: Abu Dhabi
+  AR: أبوظبي
+- `app-start-ads.emirate.dubai`
+  EN: Dubai
+  AR: دبي
+- `app-start-ads.emirate.sharjah`
+  EN: Sharjah
+  AR: الشارقة
+- `app-start-ads.emirate.ajman`
+  EN: Ajman
+  AR: عجمان
+- `app-start-ads.emirate.umm-al-quwain`
+  EN: Umm Al Quwain
+  AR: أم القيوين
+- `app-start-ads.emirate.ras-al-khaimah`
+  EN: Ras Al Khaimah
+  AR: رأس الخيمة
+- `app-start-ads.emirate.fujairah`
+  EN: Fujairah
+  AR: الفجيرة
+- `app-start-ads.languages.english`
+  EN: English
+  AR: الإنجليزية
+- `app-start-ads.languages.modern-standard-arabic`
+  EN: Modern Standard Arabic
+  AR: العربية الفصحى
+- `app-start-ads.languages.emirati-arabic`
+  EN: Emirati Arabic
+  AR: العربية الإماراتية
+- `app-start-ads.tiers.start`
+  EN: Start
+  AR: البداية
+- `app-start-ads.tiers.grow`
+  EN: Grow
+  AR: النمو
+- `app-start-ads.tiers.everywhere`
+  EN: Everywhere
+  AR: في كل مكان
+
+### app-start-social (41 lines, gated)
+
+- `app-start-social.instagram`
+  EN: Instagram
+  AR: Instagram
+- `app-start-social.facebook`
+  EN: Facebook
+  AR: Facebook
+- `app-start-social.tiktok`
+  EN: TikTok
+  AR: TikTok
+- `app-start-social.youtube`
+  EN: YouTube
+  AR: YouTube
+- `app-start-social.x`
+  EN: X
+  AR: X
+- `app-start-social.linkedin`
+  EN: LinkedIn
+  AR: LinkedIn
+- `app-start-social.snapchat`
+  EN: Snapchat
+  AR: Snapchat
+- `app-start-social.google-business-profile`
+  EN: Google Business Profile
+  AR: Google Business Profile
+- `app-start-social.be-known-by-more-people`
+  EN: Be known by more people
+  AR: التعريف بنشاطي لجمهور أوسع
+- `app-start-social.grow-my-followers`
+  EN: Grow my followers
+  AR: زيادة المتابعين
+- `app-start-social.get-more-enquiries`
+  EN: Get more enquiries
+  AR: الحصول على استفسارات أكثر
+- `app-start-social.get-more-orders`
+  EN: Get more orders
+  AR: الحصول على طلبات أكثر
+- `app-start-social.bring-people-to-my-shop`
+  EN: Bring people to my shop
+  AR: جذب الزوار إلى متجري
+- `app-start-social.launch-something-new`
+  EN: Launch something new
+  AR: إطلاق منتج أو خدمة جديدة
+- `app-start-social.package-1`
+  EN: Package 1
+  AR: الباقة 1
+- `app-start-social.four-posts-a-week`
+  EN: Four posts a week
+  AR: أربعة منشورات في الأسبوع
+- `app-start-social.package-2`
+  EN: Package 2
+  AR: الباقة 2
+- `app-start-social.seven-posts-a-week`
+  EN: Seven posts a week
+  AR: سبعة منشورات في الأسبوع
+- `app-start-social.set-up-your-content`
+  EN: Set up your content
+  AR: إعداد المحتوى الخاص بك
+- `app-start-social.tick-where-you-want-to-post`
+  EN: Tick where you want to post and give each handle. Every post is also
+  shared as a story.
+  AR: حدّد المنصات التي تريد النشر عليها وأدخل اسم الحساب لكل منصة. ويُنشر كل
+  منشور أيضًا قصةً.
+- `app-start-social.platforms`
+  EN: Platforms
+  AR: المنصات
+- `app-start-social.handle`
+  EN: Handle
+  AR: اسم الحساب
+- `app-start-social.your-goal`
+  EN: Your goal
+  AR: هدفك
+- `app-start-social.how-many-posts`
+  EN: How many posts
+  AR: عدد المنشورات
+- `app-start-social.save`
+  EN: Save
+  AR: حفظ
+- `app-start-social.your-price`
+  EN: Your price
+  AR: السعر
+- `app-start-social.a-month-paid-in-advance`
+  EN: a month, paid in advance
+  AR: شهريًا، يُدفع مقدّمًا
+- `app-start-social.pay-now`
+  EN: Pay now
+  AR: ادفع الآن
+- `app-start-social.you-can-pay-once-your-brief`
+  EN: You can pay once your brief is confirmed.
+  AR: يمكنك الدفع بعد تأكيد الملخص.
+- `app-start-social.saved`
+  EN: Saved
+  AR: تم الحفظ
+- `app-start-social.we-have-your-choices-the-next`
+  EN: We have your choices. The next step is a short chat about your photos,
+  music and voice.
+  AR: وصلتنا اختياراتك. الخطوة التالية محادثة قصيرة عن صورك وموسيقاك وصوتك.
+- `app-start-social.your-page-study-starts-once-payment`
+  EN: Your page study starts once payment is received.
+  AR: تبدأ دراسة صفحتك فور استلام الدفعة.
+- `app-start-social.there-is-no-order-to-set`
+  EN: There is no order to set up yet.
+  AR: لا يوجد طلب لإعداده بعد.
+- `app-start-social.give-the-handle-for`
+  EN: Give the handle for
+  AR: أدخل اسم الحساب لمنصة
+- `app-start-social.give-the-handle-not-a-link`
+  EN: Give the handle, not a link, for
+  AR: أدخل اسم الحساب، لا الرابط، لمنصة
+- `app-start-social.tick-at-least-one-platform`
+  EN: Tick at least one platform.
+  AR: حدّد منصة واحدة على الأقل.
+- `app-start-social.choose-a-goal`
+  EN: Choose a goal.
+  AR: اختر هدفًا.
+- `app-start-social.choose-a-package`
+  EN: Choose a package.
+  AR: اختر باقة.
+- `app-start-social.this-order-is-already-set-up`
+  EN: This order is already set up.
+  AR: تم إعداد هذا الطلب من قبل.
+- `app-start-social.too-many-tries-please-wait-a`
+  EN: Too many tries. Please wait a little.
+  AR: محاولات كثيرة. يرجى الانتظار قليلًا.
+- `app-start-social.this-could-not-be-saved-please`
+  EN: This could not be saved. Please try again.
+  AR: تعذّر الحفظ. يرجى المحاولة مرة أخرى.
+
+### app-study (25 lines, gated)
+
+- `app-study.studying-your-page`
+  EN: Studying your page
+  AR: ندرس صفحتك
+- `app-study.your-page-study`
+  EN: Your page study
+  AR: دراسة صفحتك
+- `app-study.what-you-made`
+  EN: What you made
+  AR: ما نشرتَه
+- `app-study.the-bar-to-beat`
+  EN: The bar to beat
+  AR: المستوى الذي نتفوق عليه
+- `app-study.pages-read`
+  EN: Pages read
+  AR: الصفحات التي قرأناها
+- `app-study.we-could-not-read-your-page`
+  EN: We could not read your page
+  AR: تعذّرت قراءة صفحتك
+- `app-study.not-read`
+  EN: not read
+  AR: لم تُقرأ
+- `app-study.pieces-read`
+  EN: pieces read
+  AR: منشورات تمت قراءتها
+- `app-study.posts-a-week`
+  EN: posts a week
+  AR: منشورات في الأسبوع
+- `app-study.could-not-be-read`
+  EN: Could not be read
+  AR: تعذّرت قراءتها
+- `app-study.words-0`
+  EN: Opening your page
+  AR: نفتح صفحتك
+- `app-study.words-1`
+  EN: Reading your latest posts and reels
+  AR: نقرأ آخر منشوراتك ومقاطعك
+- `app-study.words-2`
+  EN: Looking at what your neighbours post
+  AR: ننظر فيما ينشره منافسوك
+- `app-study.words-3`
+  EN: Finding the bar to beat
+  AR: نحدد المستوى الذي نتفوق عليه
+- `app-study.words-4`
+  EN: Writing your report
+  AR: نكتب تقريرك
+- `app-study.why-no-form`
+  EN: Your order form has not been saved yet.
+  AR: لم يُحفظ نموذج طلبك بعد.
+- `app-study.why-no-handle`
+  EN: We did not find a valid Instagram page name in your form.
+  AR: لم نجد في نموذجك اسم صفحة Instagram صالحًا.
+- `app-study.metric-perWeek`
+  EN: Posts a week
+  AR: منشورات في الأسبوع
+- `app-study.metric-reelShare`
+  EN: Share of reels
+  AR: نسبة المقاطع
+- `app-study.metric-medianLikes`
+  EN: Median likes
+  AR: وسيط الإعجابات
+- `app-study.metric-hookShare`
+  EN: Reels that change in the first two seconds
+  AR: مقاطع تتغير في أول ثانيتين
+- `app-study.metric-medianShots`
+  EN: Median shots per reel
+  AR: وسيط اللقطات في المقطع
+- `app-study.limit-0`
+  EN: Only the newest posts of a page are read.
+  AR: نقرأ أحدث منشورات الصفحة فقط.
+- `app-study.limit-1`
+  EN: No reach and no comment text are read.
+  AR: لا نقرأ الوصول ولا نصوص التعليقات.
+- `app-study.limit-2`
+  EN: Sound is as heard by the reading model and is unverified.
+  AR: الصوت كما سمعه النموذج القارئ ولم يُتحقق منه.
+
+### brand-guide (117 lines, gated)
+
+- `brand-guide.t001`
+  EN: Brand guidelines
+  AR: دليل الهوية البصرية
+- `brand-guide.t002`
+  EN: Mark on its grid
+  AR: الشعار على شبكته
+- `brand-guide.t003`
+  EN: Clear space
+  AR: المساحة الآمنة
+- `brand-guide.t004`
+  EN: Edition 1
+  AR: الإصدار 1
+- `brand-guide.t005`
+  EN: The mark, the colour, the type and the rules for using them.
+  AR: الشعار والألوان والخطوط وقواعد استخدامها.
+- `brand-guide.t006`
+  EN: Cover
+  AR: الغلاف
+- `brand-guide.t007`
+  EN: The idea
+  AR: الفكرة
+- `brand-guide.t008`
+  EN: The logo
+  AR: الشعار
+- `brand-guide.t009`
+  EN: Clear space and size
+  AR: المساحة الآمنة والحجم
+- `brand-guide.t010`
+  EN: Logo family
+  AR: عائلة الشعار
+- `brand-guide.t011`
+  EN: Colour
+  AR: الألوان
+- `brand-guide.t012`
+  EN: Colour pairs
+  AR: أزواج الألوان
+- `brand-guide.t013`
+  EN: Type
+  AR: الخطوط
+- `brand-guide.t014`
+  EN: Imagery
+  AR: الصور
+- `brand-guide.t015`
+  EN: Brand device
+  AR: العنصر المميز
+- `brand-guide.t016`
+  EN: In use
+  AR: في الاستخدام
+- `brand-guide.t017`
+  EN: Misuse
+  AR: الاستخدام الخاطئ
+- `brand-guide.t018`
+  EN: Checklist
+  AR: قائمة التحقق
+- `brand-guide.t019`
+  EN: 01 The idea
+  AR: 01 الفكرة
+- `brand-guide.t020`
+  EN: 02 The logo
+  AR: 02 الشعار
+- `brand-guide.t021`
+  EN: 03 Space and size
+  AR: 03 المساحة والحجم
+- `brand-guide.t022`
+  EN: 04 The family
+  AR: 04 العائلة
+- `brand-guide.t023`
+  EN: 05 Colour
+  AR: 05 الألوان
+- `brand-guide.t024`
+  EN: 06 Colour in use
+  AR: 06 الألوان في الاستخدام
+- `brand-guide.t025`
+  EN: 07 Type
+  AR: 07 الخطوط
+- `brand-guide.t026`
+  EN: 08 Imagery
+  AR: 08 الصور
+- `brand-guide.t027`
+  EN: 09 The device
+  AR: 09 العنصر المميز
+- `brand-guide.t028`
+  EN: 10 In use
+  AR: 10 في الاستخدام
+- `brand-guide.t029`
+  EN: 11 Misuse
+  AR: 11 الاستخدام الخاطئ
+- `brand-guide.t030`
+  EN: Our signature
+  AR: توقيعنا البصري
+- `brand-guide.t031`
+  EN: Reversed on ink
+  AR: معكوس على الخلفية الداكنة
+- `brand-guide.t032`
+  EN: Reversed on the main colour
+  AR: معكوس على اللون الرئيسي
+- `brand-guide.t033`
+  EN: One colour
+  AR: لون واحد
+- `brand-guide.t034`
+  EN: Room to breathe
+  AR: مساحة للتنفس
+- `brand-guide.t035`
+  EN: One mark, five ways
+  AR: شعار واحد بخمس صيغ
+- `brand-guide.t036`
+  EN: The palette
+  AR: لوحة الألوان
+- `brand-guide.t037`
+  EN: Pairs that read
+  AR: أزواج مقروءة
+- `brand-guide.t038`
+  EN: AA pass
+  AR: يجتاز AA
+- `brand-guide.t039`
+  EN: below AA
+  AR: دون AA
+- `brand-guide.t040`
+  EN: How pictures look
+  AR: شكل الصور
+- `brand-guide.t041`
+  EN: The mark as a pattern
+  AR: الشعار نمطًا
+- `brand-guide.t042`
+  EN: Repeat
+  AR: تكرار
+- `brand-guide.t043`
+  EN: Crop
+  AR: اقتطاع
+- `brand-guide.t044`
+  EN: Orbit
+  AR: مدار
+- `brand-guide.t045`
+  EN: Wrapping, tissue, backgrounds
+  AR: التغليف والورق الرقيق والخلفيات
+- `brand-guide.t046`
+  EN: Covers and large-format; the mark bleeds off the edge
+  AR: الأغلفة والأحجام الكبيرة؛ يتجاوز الشعار الحافة
+- `brand-guide.t047`
+  EN: Banners and decks: the mark turns round a point
+  AR: اللافتات والعروض: يدور الشعار حول نقطة
+- `brand-guide.t048`
+  EN: The system at work
+  AR: النظام في العمل
+- `brand-guide.t049`
+  EN: Business card, front and back
+  AR: بطاقة العمل، وجه وظهر
+- `brand-guide.t050`
+  EN: Avatar and app icon
+  AR: الصورة الشخصية وأيقونة التطبيق
+- `brand-guide.t051`
+  EN: Cover banner
+  AR: صورة الغلاف
+- `brand-guide.t052`
+  EN: Letterhead
+  AR: الورق الرسمي
+- `brand-guide.t053`
+  EN: What not to do
+  AR: ما لا يجوز فعله
+- `brand-guide.t054`
+  EN: Before it goes out
+  AR: قبل النشر
+- `brand-guide.t055`
+  EN: Five checks
+  AR: خمس نقاط للتحقق
+- `brand-guide.t056`
+  EN: The right lockup for the space
+  AR: الصيغة المناسبة للمساحة
+- `brand-guide.t057`
+  EN: Clear space kept on every side
+  AR: المساحة الآمنة محفوظة من كل جانب
+- `brand-guide.t058`
+  EN: Colours from the palette only
+  AR: ألوان اللوحة فقط
+- `brand-guide.t059`
+  EN: Text passes the contrast pairs
+  AR: النص يجتاز أزواج التباين
+- `brand-guide.t060`
+  EN: Nothing stretched, rotated or shadowed
+  AR: لا شيء ممدود أو مائل أو مظلل
+- `brand-guide.t061`
+  EN: Trade mark registrability is for the client to check with a
+  professional.
+  AR: قابلية تسجيل العلامة التجارية يتحقق منها العميل مع مختص.
+- `brand-guide.t062`
+  EN: Hierarchy
+  AR: التدرج
+- `brand-guide.t063`
+  EN: Heading one
+  AR: عنوان رئيسي
+- `brand-guide.t064`
+  EN: Heading two, a line to lead in
+  AR: عنوان فرعي يمهّد للنص
+- `brand-guide.t065`
+  EN: Body text sets at a comfortable measure and leaves room around it.
+  Contrast stays above the AA line.
+  AR: يُضبط النص الأساسي بعرض سطر مريح ويترك حوله مساحة، ويبقى التباين فوق حدّ
+  AA.
+- `brand-guide.t066`
+  EN: Caption and label
+  AR: التعليق والوسم
+- `brand-guide.t067`
+  EN: Name Surname
+  AR: الاسم الكامل
+- `brand-guide.t068`
+  EN: Title
+  AR: المسمى الوظيفي
+- `brand-guide.t069`
+  EN: Keep the subject sharp and the ground simple
+  AR: اجعل الموضوع واضحًا والخلفية بسيطة
+- `brand-guide.t070`
+  EN: Leave room for the lockup inside its clear space
+  AR: اترك مكانًا للشعار ضمن مساحته الآمنة
+- `brand-guide.t071`
+  EN: Let the palette show up as accents, never as a filter
+  AR: دع الألوان تظهر لمسات، لا فلترًا
+- `brand-guide.t072`
+  EN: The mark on its 100-unit grid. The dashed frame is its clear space.
+  AR: الشعار على شبكته المؤلفة من 100 وحدة. الإطار المتقطع هو مساحته الآمنة.
+- `brand-guide.t073`
+  EN: The bar shows the proportion each colour carries on a page. CMYK values
+  are a starting point for a printer's proof, not exact.
+  AR: يبيّن الشريط نسبة كل لون في الصفحة. قيم CMYK نقطة انطلاق لبروفة المطبعة
+  وليست دقيقة.
+- `brand-guide.t074`
+  EN: Full lockup, in print
+  AR: الشعار الكامل في الطباعة
+- `brand-guide.t075`
+  EN: Full lockup on screen, true size at 1280 px
+  AR: الشعار الكامل على الشاشة، بحجمه الحقيقي عند 1280 بكسل
+- `brand-guide.t076`
+  EN: The mark alone, true size at 1280 px
+  AR: الرمز وحده، بحجمه الحقيقي عند 1280 بكسل
+- `brand-guide.t077`
+  EN: Use the horizontal lockup unless the space is square, or the line must
+  read right to left.
+  AR: استخدم الصيغة الأفقية ما لم تكن المساحة مربعة أو كان السطر يُقرأ من
+  اليمين إلى اليسار.
+- `brand-guide.t078`
+  EN: AA needs 4.5:1 for text and 3:1 for large text and graphics.
+  AR: يتطلب AA نسبة 4.5:1 للنص و3:1 للنص الكبير والرسوم.
+- `brand-guide.t079`
+  EN: mark: Avatars, app icons, favicons
+  AR: الرمز: الصور الشخصية وأيقونات التطبيقات وأيقونات تبويب المتصفح
+- `brand-guide.t080`
+  EN: horizontal: The default: headers, documents, signs
+  AR: أفقي: الأساس في الترويسات والمستندات واللافتات
+- `brand-guide.t081`
+  EN: stacked: Square spaces, stamps, packaging
+  AR: عمودي: المساحات المربعة والأختام والتغليف
+- `brand-guide.t082`
+  EN: arabic: Arabic documents, set right to left
+  AR: عربي: المستندات العربية من اليمين إلى اليسار
+- `brand-guide.t083`
+  EN: bilingual: Bilingual signage and covers
+  AR: ثنائي اللغة: اللافتات والأغلفة ثنائية اللغة
+- `brand-guide.m-stretch-it`
+  EN: Do not stretch it
+  AR: لا تمدّده
+- `brand-guide.m-squash-it`
+  EN: Do not squash it
+  AR: لا تضغطه
+- `brand-guide.m-rotate-it`
+  EN: Do not rotate it
+  AR: لا تُدِرْه
+- `brand-guide.m-add-a-shadow`
+  EN: Do not add a shadow
+  AR: لا تضف ظلًا
+- `brand-guide.m-recolour-it-outside-the-palett`
+  EN: Do not recolour it outside the palette
+  AR: لا تغيّر ألوانه خارج اللوحة
+- `brand-guide.m-set-it-on-a-busy-ground`
+  EN: Do not set it on a busy ground
+  AR: لا تضعه على خلفية مزدحمة
+- `brand-guide.m-set-it-in-a-colour-that-fades`
+  EN: Do not set it in a colour that fades into the ground
+  AR: لا تضعه بلون يذوب في الخلفية
+- `brand-guide.m-crowd-it-keep-the-clear-space`
+  EN: Do not crowd it: keep the clear space
+  AR: لا تزاحمه: حافظ على المساحة الآمنة
+- `brand-guide.k-mark`
+  EN: mark
+  AR: الرمز
+- `brand-guide.k-horizontal`
+  EN: horizontal
+  AR: أفقي
+- `brand-guide.k-stacked`
+  EN: stacked
+  AR: عمودي
+- `brand-guide.k-arabic`
+  EN: arabic
+  AR: عربي
+- `brand-guide.k-bilingual`
+  EN: bilingual
+  AR: ثنائي اللغة
+- `brand-guide.v-colour`
+  EN: colour
+  AR: ملوّن
+- `brand-guide.v-reversed`
+  EN: reversed
+  AR: معكوس
+- `brand-guide.v-one-colour`
+  EN: one-colour
+  AR: لون واحد
+- `brand-guide.v-black`
+  EN: black
+  AR: أسود
+- `brand-guide.r-one-mark`
+  EN: {a}: one mark, one palette, one voice
+  AR: ‏{a}: شعار واحد ولوحة ألوان واحدة وصوت واحد
+- `brand-guide.r-grid`
+  EN: The mark is built on a {a}-unit grid, so it can be redrawn at any size
+  without losing its proportions. Everything in these pages follows from it.
+  AR: بُني الشعار على شبكة من {a} وحدة، فيمكن إعادة رسمه بأي حجم دون أن تختل
+  نسبه. وكل ما في هذه الصفحات يستمد منه.
+- `brand-guide.r-keep`
+  EN: Keep {a}x clear on every side. x is {b}% of the mark's height ({c} units
+  on this artboard).
+  AR: اترك مساحة {a}x خالية من كل جانب. x يساوي {b}% من ارتفاع الشعار ({c}
+  وحدة على هذه اللوحة).
+- `brand-guide.r-mm`
+  EN: {a} mm wide
+  AR: عرض {a} مم
+- `brand-guide.r-px-wide`
+  EN: {a} px wide
+  AR: عرض {a} بكسل
+- `brand-guide.r-px`
+  EN: {a} px
+  AR: ‏{a} بكسل
+- `brand-guide.r-contrast-text`
+  EN: text; needs {a}:1
+  AR: نص؛ يتطلب {a}:1
+- `brand-guide.r-contrast-large-text`
+  EN: large-text; needs {a}:1
+  AR: نص كبير؛ يتطلب {a}:1
+- `brand-guide.r-contrast-graphic`
+  EN: graphic; needs {a}:1
+  AR: عنصر رسومي؛ يتطلب {a}:1
+- `brand-guide.r-lockup`
+  EN: {a} {k} ({v})
+  AR: {a}، {k} ({v})
+- `brand-guide.r-device`
+  EN: {a} brand device, {k}
+  AR: ‏{a}، العنصر المميز، {k}
+- `brand-guide.r-guide`
+  EN: {a}: brand guide
+  AR: ‏{a}: دليل الهوية البصرية
+- `brand-guide.r-on`
+  EN: {a} on {b}
+  AR: ‏{a} على {b}
+- `brand-guide.r-headings`
+  EN: Headings and body. {a}
+  AR: للعناوين والنص. {a}
+- `brand-guide.d-tile`
+  EN: tile
+  AR: تكرار
+- `brand-guide.d-crop`
+  EN: crop
+  AR: اقتطاع
+- `brand-guide.d-orbit`
+  EN: orbit
+  AR: مدار
+
+### cities (8 lines, gated)
+
+- `cities.abu-dhabi`
+  EN: Abu Dhabi
+  AR: أبوظبي
+- `cities.al-ain`
+  EN: Al Ain
+  AR: العين
+- `cities.dubai`
+  EN: Dubai
+  AR: دبي
+- `cities.sharjah`
+  EN: Sharjah
+  AR: الشارقة
+- `cities.ajman`
+  EN: Ajman
+  AR: عجمان
+- `cities.ras-al-khaimah`
+  EN: Ras Al Khaimah
+  AR: رأس الخيمة
+- `cities.fujairah`
+  EN: Fujairah
+  AR: الفجيرة
+- `cities.umm-al-quwain`
+  EN: Umm Al Quwain
+  AR: أم القيوين
+
+### client-questions (6 lines, gated)
+
+- `client-questions.ask`
+  EN: Question about your order: {q}
+  AR: لدينا سؤال عن طلبكم: {q}
+- `client-questions.why`
+  EN: Why we ask: {q}
+  AR: سبب السؤال: {q}
+- `client-questions.blocking`
+  EN: Some of our work waits for your answer.
+  AR: يتوقف جزء من عملنا على إجابتكم.
+- `client-questions.reminder`
+  EN: Gentle reminder, still waiting for you. 
+  AR: تذكير لطيف: لا يزال هذا السؤال بانتظار ردكم. 
+- `client-questions.tapChoice`
+  EN: Tap one answer, or reply in your own words.
+  AR: اختاروا إجابة بنقرة واحدة، أو اكتبوا ردكم بكلماتكم.
+- `client-questions.tapFree`
+  EN: Reply in your own words.
+  AR: اكتبوا ردكم بكلماتكم.
+
+### email-footer (1 line, gated)
+
+- `email-footer.unsubscribe`
+  EN: Unsubscribe
+  AR: إلغاء الاشتراك
+
+### expectation (1 line, waiting)
+
+- `expectation.text`
+  EN: Tick the kinds of content and enter the content budget to see what your
+  period is expected to hold: how many pieces of each kind and, for video and
+  voice, how long each is. This is an estimate. The plan you approve states
+  the final numbers.
+  AR: اختر أنواع المحتوى وأدخل ميزانية إنتاج المحتوى لترى ما يُتوقع أن تشمله
+  الفترة التي اخترتها: عدد القطع من كل نوع، ومدة كل قطعة في الفيديو والصوت.
+  هذا تقدير فقط، والخطة التي توافق عليها تذكر الأرقام النهائية.
 
 ### guide-ae (10 lines, gated)
 
@@ -2548,7 +4484,1628 @@ then add the group to `org/client-arabic/gated.json`.
   added and have spread.
   AR: لا تستطيع Vercel إصدار الشهادة إلا بعد إضافة سجلات DNS وانتشارها.
 
-### schedule-order (12 lines, gated)
+### intake-conversion (28 lines, waiting)
+
+- `intake-conversion.name`
+  EN: Conversion
+  AR: تحسين التحويل
+- `intake-conversion.stage.business-goal`
+  EN: Business and goal
+  AR: النشاط والهدف
+- `intake-conversion.q.contact`
+  EN: What is your name, and what is the best number or email to reach you on?
+  AR: ما اسمك، وما أفضل رقم أو بريد إلكتروني للتواصل معك؟
+- `intake-conversion.q.offer`
+  EN: In one plain sentence, what do you sell and who is your ideal buyer?
+  AR: في جملة واحدة واضحة، ماذا تبيع ومن هو المشتري المثالي لديك؟
+- `intake-conversion.q.goal`
+  EN: What counts as a conversion for you (a call, a form, a booking, a sale),
+  and how many do you get per month today?
+  AR: ما الذي يُعدّ تحويلًا لديك (مكالمة، نموذج، حجز، عملية بيع)، وما عدد ما
+  تحصل عليه شهريًا اليوم؟
+- `intake-conversion.q.whyUs`
+  EN: Why do your best customers choose you over your top two competitors?
+  Name them if you can.
+  AR: لماذا يختارك أفضل عملائك بدلًا من أقوى منافسَين لك؟ اذكرهما إن أمكن.
+- `intake-conversion.stage.taste-references`
+  EN: Taste and references
+  AR: الذوق والمراجع
+- `intake-conversion.q.references`
+  EN: Share two or three pages you love, even outside your industry, and tell
+  me in a few words what you like about each. No sites in mind? Say: show me
+  three directions.
+  AR: شاركنا صفحتين أو ثلاثًا تعجبك، حتى من خارج مجالك، وأخبرنا بكلمات قليلة
+  ما يعجبك في كل منها. ولا شيء في بالك؟ قل: اعرض عليّ ثلاثة اتجاهات.
+- `intake-conversion.q.feel`
+  EN: How should the improved pages feel?
+  AR: كيف تريد أن تبدو الصفحات بعد التحسين؟
+- `intake-conversion.q.feel.c0`
+  EN: trust and proof first
+  AR: الثقة والإثباتات أولًا
+- `intake-conversion.q.feel.c1`
+  EN: a short path to one action
+  AR: مسار قصير نحو إجراء واحد
+- `intake-conversion.q.feel.c2`
+  EN: detailed and reassuring
+  AR: مفصّلة وتبعث الطمأنينة
+- `intake-conversion.q.assets`
+  EN: Do you already have reviews, case studies, photos, a logo and page copy
+  we can use, or must they be written or made?
+  AR: هل لديك تقييمات ودراسات حالة وصور وشعار ونصوص صفحات يمكننا استخدامها، أم
+  يجب كتابتها أو إنشاؤها؟
+- `intake-conversion.stage.scope`
+  EN: Scope
+  AR: النطاق
+- `intake-conversion.q.pages`
+  EN: Which pages or flows should we improve first (addresses)?
+  AR: ما الصفحات أو المسارات التي نحسّنها أولًا (العناوين)؟
+- `intake-conversion.q.numbers`
+  EN: Roughly how many visitors, enquiries and sales do you have per month?
+  Say I will check if unsure.
+  AR: ما العدد التقريبي للزوّار والاستفسارات والمبيعات شهريًا؟ اكتب سأتحقق إن
+  لم تكن متأكدًا.
+- `intake-conversion.q.language`
+  EN: Which language should the work be in: English, Arabic or both? Arabic is
+  written in Modern Standard Arabic.
+  AR: بأي لغة يكون العمل: الإنجليزية أم العربية أم كلتاهما؟ تُكتب العربية
+  بالفصحى المعاصرة.
+- `intake-conversion.q.deliverables`
+  EN: Here is the exact list of what we will deliver. Please read it, then
+  press Approve or say yes.
+  AR: هذه هي القائمة الدقيقة لما سنسلّمه. يُرجى قراءتها ثم الضغط على «موافقة»
+  أو كتابة: نعم.
+- `intake-conversion.stage.technical-launch`
+  EN: Technical and launch
+  AR: الجوانب التقنية والإطلاق
+- `intake-conversion.q.tools`
+  EN: Which analytics, form, chat or heatmap tools are on your pages, and who
+  has access?
+  AR: ما أدوات التحليلات والنماذج والدردشة وخرائط الحرارة الموجودة في صفحاتك،
+  ومن لديه صلاحية الوصول؟
+- `intake-conversion.q.editor`
+  EN: Who can change the pages, and how fast?
+  AR: من يستطيع تعديل الصفحات، وبأي سرعة؟
+- `intake-conversion.q.traffic`
+  EN: Where does your traffic come from (ads, search, social, word of mouth)?
+  AR: من أين يأتي زوّارك (إعلانات، محركات البحث، التواصل الاجتماعي، التوصية
+  الشفهية)؟
+- `intake-conversion.q.launch`
+  EN: By what date do you want the first changes live?
+  AR: في أي تاريخ تريد أن تُنشر أولى التغييرات؟
+- `intake-conversion.stage.local-details`
+  EN: Local details
+  AR: التفاصيل المحلية
+- `intake-conversion.q.licence`
+  EN: Does your sector need a licence, permit or approval number shown on your
+  pages (for example a trade licence or a sector permit)? We only show what
+  you give us and never claim compliance.
+  AR: هل يحتاج قطاعك إلى عرض رقم رخصة أو تصريح أو موافقة على صفحاتك (مثل
+  الرخصة التجارية أو تصريح قطاعي)؟ نعرض فقط ما تزوّدنا به ولا ندّعي الامتثال.
+- `intake-conversion.dir.trust-and-proof-first`
+  EN: Trust and proof first: reviews, numbers and guarantees up top.
+  AR: الثقة والإثباتات أولًا: التقييمات والأرقام والضمانات في الأعلى.
+- `intake-conversion.dir.short-path-one-action`
+  EN: Short path to one action: fewer fields, one clear button.
+  AR: مسار قصير نحو إجراء واحد: حقول أقل وزر واضح.
+- `intake-conversion.dir.detailed-and-reassuring`
+  EN: Detailed and reassuring: answers every doubt before the ask.
+  AR: مفصّلة وتبعث الطمأنينة: تجيب عن كل شك قبل الطلب.
+
+### intake-email-and-messaging (28 lines, waiting)
+
+- `intake-email-and-messaging.name`
+  EN: Email and messaging
+  AR: البريد والرسائل
+- `intake-email-and-messaging.stage.business-goal`
+  EN: Business and goal
+  AR: النشاط والهدف
+- `intake-email-and-messaging.q.contact`
+  EN: What is your name, and what is the best number or email to reach you on?
+  AR: ما اسمك، وما أفضل رقم أو بريد إلكتروني للتواصل معك؟
+- `intake-email-and-messaging.q.offer`
+  EN: In one plain sentence, what do you sell and who is your ideal buyer?
+  AR: في جملة واحدة واضحة، ماذا تبيع ومن هو المشتري المثالي لديك؟
+- `intake-email-and-messaging.q.goal`
+  EN: What should email and messages do for you: repeat sales, reminders, lead
+  follow-up or renewals?
+  AR: ما الذي تريد من البريد والرسائل أن يحققه لك: مبيعات متكررة، تذكيرات،
+  متابعة العملاء المحتملين أم تجديدات؟
+- `intake-email-and-messaging.q.whyUs`
+  EN: Why do your best customers choose you over your top two competitors?
+  Name them if you can.
+  AR: لماذا يختارك أفضل عملائك بدلًا من أقوى منافسَين لك؟ اذكرهما إن أمكن.
+- `intake-email-and-messaging.stage.taste-references`
+  EN: Taste and references
+  AR: الذوق والمراجع
+- `intake-email-and-messaging.q.references`
+  EN: Share two or three emails or messages you love, even from outside your
+  industry, and tell me in a few words what you like about each. No sites in
+  mind? Say: show me three directions.
+  AR: شاركنا رسالتين أو ثلاثًا بريدية أو نصية تعجبك، حتى من خارج مجالك،
+  وأخبرنا بكلمات قليلة ما يعجبك في كل منها. ولا شيء في بالك؟ قل: اعرض عليّ
+  ثلاثة اتجاهات.
+- `intake-email-and-messaging.q.feel`
+  EN: How should your messages sound to a customer?
+  AR: كيف تريد أن تبدو رسائلك للعميل؟
+- `intake-email-and-messaging.q.feel.c0`
+  EN: short, personal and plain
+  AR: قصيرة وشخصية وبسيطة
+- `intake-email-and-messaging.q.feel.c1`
+  EN: polished, like a premium newsletter
+  AR: أنيقة كنشرة بريدية راقية
+- `intake-email-and-messaging.q.feel.c2`
+  EN: clear, offer-led reminders
+  AR: تذكيرات واضحة تقودها العروض
+- `intake-email-and-messaging.q.assets`
+  EN: Do you already have a logo, brand colours, email templates and message
+  copy, or are we creating them from scratch?
+  AR: هل لديك شعار وألوان وقوالب بريدية ونصوص رسائل، أم سننشئها من الصفر؟
+- `intake-email-and-messaging.stage.scope`
+  EN: Scope
+  AR: النطاق
+- `intake-email-and-messaging.q.channels`
+  EN: Which channels do you want: email, WhatsApp, SMS?
+  AR: ما القنوات التي تريدها: البريد الإلكتروني، WhatsApp، الرسائل النصية؟
+- `intake-email-and-messaging.q.list`
+  EN: How many contacts do you have, where did they come from, and did they
+  agree to hear from you? We record what you tell us.
+  AR: ما عدد جهات الاتصال لديك، ومن أين جاءت، وهل وافقوا على تلقي رسائلك؟
+  نسجّل ما تخبرنا به.
+- `intake-email-and-messaging.q.flows`
+  EN: Which automatic messages do you need first: welcome, abandoned cart,
+  booking reminders, renewals?
+  AR: ما الرسائل الآلية التي تحتاجها أولًا: الترحيب، السلة المتروكة، تذكير
+  الحجز، التجديد؟
+- `intake-email-and-messaging.q.language`
+  EN: Which language should the work be in: English, Arabic or both? Arabic is
+  written in Modern Standard Arabic.
+  AR: بأي لغة يكون العمل: الإنجليزية أم العربية أم كلتاهما؟ تُكتب العربية
+  بالفصحى المعاصرة.
+- `intake-email-and-messaging.q.deliverables`
+  EN: Here is the exact list of what we will deliver. Please read it, then
+  press Approve or say yes.
+  AR: هذه هي القائمة الدقيقة لما سنسلّمه. يُرجى قراءتها ثم الضغط على «موافقة»
+  أو كتابة: نعم.
+- `intake-email-and-messaging.stage.technical-launch`
+  EN: Technical and launch
+  AR: الجوانب التقنية والإطلاق
+- `intake-email-and-messaging.q.platform`
+  EN: Which email, CRM or messaging platform do you use today, and who holds
+  the login?
+  AR: ما منصة البريد أو إدارة العملاء أو الرسائل التي تستخدمها اليوم، ومن
+  يحتفظ ببيانات الدخول؟
+- `intake-email-and-messaging.q.domain`
+  EN: Which email address and domain will messages be sent from, and who can
+  change its settings?
+  AR: من أي عنوان بريد ونطاق سترسَل الرسائل، ومن يستطيع تعديل إعداداته؟
+- `intake-email-and-messaging.q.launch`
+  EN: By what date should the first message go out?
+  AR: في أي تاريخ يجب أن تُرسل أولى الرسائل؟
+- `intake-email-and-messaging.stage.local-details`
+  EN: Local details
+  AR: التفاصيل المحلية
+- `intake-email-and-messaging.q.licence`
+  EN: Does your sector need a licence, permit or approval number shown on your
+  messages (for example a trade licence or a sector permit)? We only show what
+  you give us and never claim compliance.
+  AR: هل يحتاج قطاعك إلى عرض رقم رخصة أو تصريح أو موافقة على رسائلك (مثل
+  الرخصة التجارية أو تصريح قطاعي)؟ نعرض فقط ما تزوّدنا به ولا ندّعي الامتثال.
+- `intake-email-and-messaging.dir.short-and-personal`
+  EN: Short and personal: a few lines, a name, one clear step.
+  AR: قصيرة وشخصية: أسطر قليلة واسم وخطوة واحدة واضحة.
+- `intake-email-and-messaging.dir.polished-newsletter`
+  EN: Polished newsletter: designed, with a story and one offer.
+  AR: نشرة أنيقة: تصميم مدروس وقصة وعرض واحد.
+- `intake-email-and-messaging.dir.offer-and-reminder-led`
+  EN: Offer and reminder led: timely, plain and useful.
+  AR: تقودها العروض والتذكيرات: في وقتها وبسيطة ومفيدة.
+
+### intake-logo-identity (28 lines, waiting)
+
+- `intake-logo-identity.name`
+  EN: Logo and identity
+  AR: الشعار والهوية
+- `intake-logo-identity.stage.business-goal`
+  EN: Business and goal
+  AR: النشاط والهدف
+- `intake-logo-identity.q.contact`
+  EN: Who is the one person who approves the logo, and what is their name and
+  best contact?
+  AR: من الشخص الوحيد الذي يعتمد الشعار، وما اسمه وأفضل وسيلة للتواصل معه؟
+- `intake-logo-identity.q.offer`
+  EN: In one plain sentence, what do you sell and who is your ideal buyer?
+  AR: في جملة واحدة واضحة، ماذا تبيع ومن هو المشتري المثالي لديك؟
+- `intake-logo-identity.q.goal`
+  EN: What must the mark do for the business: win trust, look premium, stand
+  out on a sign or work small on a phone?
+  AR: ما الذي يجب أن يحققه الشعار للنشاط: كسب الثقة، إظهار الرقي، التميّز على
+  اللافتة أم الوضوح على شاشة الهاتف؟
+- `intake-logo-identity.q.whyUs`
+  EN: Why do your best customers choose you over your top two competitors?
+  Name them if you can.
+  AR: لماذا يختارك أفضل عملائك بدلًا من أقوى منافسَين لك؟ اذكرهما إن أمكن.
+- `intake-logo-identity.stage.taste-references`
+  EN: Taste and references
+  AR: الذوق والمراجع
+- `intake-logo-identity.q.references`
+  EN: Share two or three logos or brands you love, even outside your industry,
+  and tell me in a few words what you like about each. No sites in mind? Say:
+  show me three directions.
+  AR: شاركنا شعارين أو ثلاثة أو علامات تجارية تعجبك، حتى من خارج مجالك،
+  وأخبرنا بكلمات قليلة ما يعجبك في كل منها. ولا شيء في بالك؟ قل: اعرض عليّ
+  ثلاثة اتجاهات.
+- `intake-logo-identity.q.feel`
+  EN: If your brand walked into a room, how would it feel?
+  AR: لو دخلت علامتك التجارية إلى غرفة، فما الانطباع الذي ستتركه؟
+- `intake-logo-identity.q.feel.c0`
+  EN: ultra-luxury and minimal
+  AR: فخامة فائقة وبساطة
+- `intake-logo-identity.q.feel.c1`
+  EN: bold, high-energy and modern
+  AR: جريئة ونشيطة وعصرية
+- `intake-logo-identity.q.feel.c2`
+  EN: warm, trustworthy and approachable
+  AR: دافئة وموثوقة وقريبة من الناس
+- `intake-logo-identity.q.assets`
+  EN: Do you have an old mark, brand colours, a tagline or photos of your sign
+  or cards, or are we starting from scratch?
+  AR: هل لديك شعار قديم أو ألوان للعلامة أو عبارة ترويجية أو صور للافتة أو
+  البطاقات، أم سنبدأ من الصفر؟
+- `intake-logo-identity.stage.scope`
+  EN: Scope
+  AR: النطاق
+- `intake-logo-identity.q.names`
+  EN: Write your business name in English and in Arabic exactly as you want it
+  to appear.
+  AR: اكتب اسم نشاطك بالإنجليزية وبالعربية تمامًا كما تريده أن يظهر.
+- `intake-logo-identity.q.usages`
+  EN: Where will the logo appear: sign, cards, vehicle, stamp, app icon,
+  social avatar, invoices?
+  AR: أين سيظهر الشعار: لافتة، بطاقات، مركبة، ختم، أيقونة تطبيق، صورة حساب
+  اجتماعي، فواتير؟
+- `intake-logo-identity.q.avoid`
+  EN: Is there anything we must avoid: colours, symbols or styles you dislike?
+  AR: هل هناك ما يجب أن نتجنبه: ألوان أو رموز أو أساليب لا تحبها؟
+- `intake-logo-identity.q.language`
+  EN: Which language should the work be in: English, Arabic or both? Arabic is
+  written in Modern Standard Arabic.
+  AR: بأي لغة يكون العمل: الإنجليزية أم العربية أم كلتاهما؟ تُكتب العربية
+  بالفصحى المعاصرة.
+- `intake-logo-identity.q.deliverables`
+  EN: Here is the exact list of what we will deliver. Please read it, then
+  press Approve or say yes.
+  AR: هذه هي القائمة الدقيقة لما سنسلّمه. يُرجى قراءتها ثم الضغط على «موافقة»
+  أو كتابة: نعم.
+- `intake-logo-identity.stage.technical-launch`
+  EN: Technical and launch
+  AR: الجوانب التقنية والإطلاق
+- `intake-logo-identity.q.approver`
+  EN: Does anyone besides the approver need to see the routes, and how fast do
+  you answer?
+  AR: هل يحتاج أحد غير المعتمِد إلى الاطلاع على المقترحات، وما سرعة ردّك؟
+- `intake-logo-identity.q.files`
+  EN: Which file types do you need at the end (print, screen, signage, stamp)?
+  AR: ما أنواع الملفات التي تحتاجها في النهاية (طباعة، شاشة، لافتات، ختم)؟
+- `intake-logo-identity.q.launch`
+  EN: By what date do you need the final logo?
+  AR: في أي تاريخ تحتاج إلى الشعار النهائي؟
+- `intake-logo-identity.stage.local-details`
+  EN: Local details
+  AR: التفاصيل المحلية
+- `intake-logo-identity.q.licence`
+  EN: Does the name on your trade licence match the name you gave, and have
+  you checked it can be registered as a mark? We do not give legal advice and
+  never claim a mark is registrable.
+  AR: هل يطابق الاسم في رخصتك التجارية الاسم الذي ذكرته، وهل تحققت من إمكانية
+  تسجيله علامة تجارية؟ لا نقدّم استشارة قانونية ولا ندّعي أن العلامة قابلة
+  للتسجيل.
+- `intake-logo-identity.dir.refined-wordmark`
+  EN: Refined wordmark: the name drawn with care, English and Arabic.
+  AR: علامة نصية راقية: الاسم مرسوم بعناية بالإنجليزية والعربية.
+- `intake-logo-identity.dir.symbol-led-mark`
+  EN: Symbol-led mark: a simple shape that works very small.
+  AR: علامة يقودها الرمز: شكل بسيط يعمل بوضوح حتى بحجم صغير.
+- `intake-logo-identity.dir.arabic-calligraphic`
+  EN: Arabic calligraphic: a hand-drawn Arabic letter style, paired with
+  Latin.
+  AR: خط عربي فني: أسلوب حروف عربية مرسومة يُقرن بالحروف اللاتينية.
+
+### intake-organic-social (29 lines, waiting)
+
+- `intake-organic-social.name`
+  EN: Organic social
+  AR: التواصل الاجتماعي العضوي
+- `intake-organic-social.stage.business-goal`
+  EN: Business and goal
+  AR: النشاط والهدف
+- `intake-organic-social.q.contact`
+  EN: What is your name, and what is the best number or email to reach you on?
+  AR: ما اسمك، وما أفضل رقم أو بريد إلكتروني للتواصل معك؟
+- `intake-organic-social.q.offer`
+  EN: In one plain sentence, what do you sell and who is your ideal buyer?
+  AR: في جملة واحدة واضحة، ماذا تبيع ومن هو المشتري المثالي لديك؟
+- `intake-organic-social.q.goal`
+  EN: What should your social media do for the business first: enquiries,
+  bookings, sales, awareness or trust?
+  AR: ما الذي تريد من حساباتك على التواصل الاجتماعي أن تحققه أولًا للنشاط:
+  استفسارات، حجوزات، مبيعات، وعيًا بالعلامة أم ثقة؟
+- `intake-organic-social.q.audience`
+  EN: Who do you want to reach, in which emirates, and on which platforms do
+  they spend time?
+  AR: من الذي تريد الوصول إليه، وفي أي إمارات، وعلى أي منصات يقضي وقته؟
+- `intake-organic-social.q.whyUs`
+  EN: Why do your best customers choose you over your top two competitors?
+  Name them if you can.
+  AR: لماذا يختارك أفضل عملائك بدلًا من أقوى منافسَين لك؟ اذكرهما إن أمكن.
+- `intake-organic-social.stage.taste-references`
+  EN: Taste and references
+  AR: الذوق والمراجع
+- `intake-organic-social.q.references`
+  EN: Share two or three social accounts you love, even outside your industry,
+  and tell me in a few words what you like about each. No sites in mind? Say:
+  show me three directions.
+  AR: شاركنا حسابين أو ثلاثة على التواصل الاجتماعي تعجبك، حتى من خارج مجالك،
+  وأخبرنا بكلمات قليلة ما يعجبك في كل منها. ولا شيء في بالك؟ قل: اعرض عليّ
+  ثلاثة اتجاهات.
+- `intake-organic-social.q.feel`
+  EN: If your feed were a person, how would it come across?
+  AR: لو كان حسابك شخصًا، فكيف سيبدو للناس؟
+- `intake-organic-social.q.feel.c0`
+  EN: polished and premium
+  AR: أنيق وراقٍ
+- `intake-organic-social.q.feel.c1`
+  EN: playful, fast and trend-aware
+  AR: مرح وسريع ويواكب الاتجاهات
+- `intake-organic-social.q.feel.c2`
+  EN: warm, helpful and community-minded
+  AR: دافئ ومفيد ومهتم بمجتمعه
+- `intake-organic-social.q.assets`
+  EN: Do you already have a logo, brand colours, photos or videos and written
+  captions we can use, or are we creating them from scratch?
+  AR: هل لديك شعار وألوان وصور أو مقاطع فيديو ونصوص منشورات يمكننا استخدامها،
+  أم سننشئها من الصفر؟
+- `intake-organic-social.stage.scope`
+  EN: Scope
+  AR: النطاق
+- `intake-organic-social.q.channels`
+  EN: Which platforms do you use or want (Instagram, TikTok, LinkedIn,
+  Facebook, YouTube, Snapchat), and what are your handles?
+  AR: ما المنصات التي تستخدمها أو تريدها (Instagram، TikTok، LinkedIn،
+  Facebook، YouTube، Snapchat)، وما أسماء حساباتك؟
+- `intake-organic-social.q.cadence`
+  EN: How many posts a week do you want, and in which formats: photos,
+  carousels, reels, stories, live?
+  AR: ما عدد المنشورات التي تريدها أسبوعيًا، وبأي صيغ: صور، منشورات متعددة
+  الصور، Reels، قصص، بث مباشر؟
+- `intake-organic-social.q.language`
+  EN: Which language should the work be in: English, Arabic or both? Arabic is
+  written in Modern Standard Arabic.
+  AR: بأي لغة يكون العمل: الإنجليزية أم العربية أم كلتاهما؟ تُكتب العربية
+  بالفصحى المعاصرة.
+- `intake-organic-social.q.community`
+  EN: Who answers comments and direct messages, and during which hours?
+  AR: من يردّ على التعليقات والرسائل المباشرة، وفي أي ساعات؟
+- `intake-organic-social.q.deliverables`
+  EN: Here is the exact list of what we will deliver. Please read it, then
+  press Approve or say yes.
+  AR: هذه هي القائمة الدقيقة لما سنسلّمه. يُرجى قراءتها ثم الضغط على «موافقة»
+  أو كتابة: نعم.
+- `intake-organic-social.stage.technical-launch`
+  EN: Technical and launch
+  AR: الجوانب التقنية والإطلاق
+- `intake-organic-social.q.access`
+  EN: Who holds the admin login of each account, and can they add us as a
+  partner?
+  AR: من يحتفظ بصلاحية الإدارة لكل حساب، وهل يمكنه إضافتنا شريكًا؟
+- `intake-organic-social.q.approvals`
+  EN: Who approves posts before they go live, and how fast can they answer?
+  AR: من يعتمد المنشورات قبل نشرها، وما سرعة ردّه؟
+- `intake-organic-social.q.launch`
+  EN: By what date should the first posts go live?
+  AR: في أي تاريخ يجب أن تُنشر أولى المنشورات؟
+- `intake-organic-social.stage.local-details`
+  EN: Local details
+  AR: التفاصيل المحلية
+- `intake-organic-social.q.licence`
+  EN: Does your sector need a licence, permit or approval number shown on your
+  posts (for example a trade licence or a sector permit)? We only show what
+  you give us and never claim compliance.
+  AR: هل يحتاج قطاعك إلى عرض رقم رخصة أو تصريح أو موافقة على منشوراتك (مثل
+  الرخصة التجارية أو تصريح قطاعي)؟ نعرض فقط ما تزوّدنا به ولا ندّعي الامتثال.
+- `intake-organic-social.dir.polished-premium-feed`
+  EN: Polished premium feed: a calm grid, strong photography, few words.
+  AR: حساب أنيق وراقٍ: شبكة هادئة وتصوير قوي وكلمات قليلة.
+- `intake-organic-social.dir.playful-short-video`
+  EN: Playful short-video first: reels, trends and fast cuts.
+  AR: فيديو قصير مرح أولًا: Reels واتجاهات ومقاطع سريعة.
+- `intake-organic-social.dir.warm-community`
+  EN: Warm community: people, behind the scenes and replies.
+  AR: مجتمع دافئ: وجوه الناس وكواليس العمل والردود.
+
+### intake-paid-search (28 lines, waiting)
+
+- `intake-paid-search.name`
+  EN: Paid search
+  AR: الإعلانات على محركات البحث
+- `intake-paid-search.stage.business-goal`
+  EN: Business and goal
+  AR: النشاط والهدف
+- `intake-paid-search.q.contact`
+  EN: What is your name, and what is the best number or email to reach you on?
+  AR: ما اسمك، وما أفضل رقم أو بريد إلكتروني للتواصل معك؟
+- `intake-paid-search.q.offer`
+  EN: In one plain sentence, what do you sell and who is your ideal buyer?
+  AR: في جملة واحدة واضحة، ماذا تبيع ومن هو المشتري المثالي لديك؟
+- `intake-paid-search.q.goal`
+  EN: What should a click on your ad become: a call, a form, a WhatsApp
+  message or a sale, and what is one worth in AED?
+  AR: ماذا يجب أن تصبح النقرة على إعلانك: مكالمة، نموذجًا، رسالة WhatsApp أم
+  عملية بيع، وكم تساوي بالدرهم؟
+- `intake-paid-search.q.whyUs`
+  EN: Why do your best customers choose you over your top two competitors?
+  Name them if you can.
+  AR: لماذا يختارك أفضل عملائك بدلًا من أقوى منافسَين لك؟ اذكرهما إن أمكن.
+- `intake-paid-search.stage.taste-references`
+  EN: Taste and references
+  AR: الذوق والمراجع
+- `intake-paid-search.q.references`
+  EN: Name two or three ads or sites in search results you admire, even
+  outside your industry, and tell me in a few words what you like about each.
+  No sites in mind? Say: show me three directions.
+  AR: اذكر إعلانين أو ثلاثة أو مواقع في نتائج البحث تعجبك، حتى من خارج مجالك،
+  وأخبرنا بكلمات قليلة ما يعجبك في كل منها. ولا شيء في بالك؟ قل: اعرض عليّ
+  ثلاثة اتجاهات.
+- `intake-paid-search.q.feel`
+  EN: How should your ad copy sound?
+  AR: كيف تريد أن يبدو نص إعلانك؟
+- `intake-paid-search.q.feel.c0`
+  EN: formal and premium
+  AR: رسمي وراقٍ
+- `intake-paid-search.q.feel.c1`
+  EN: direct, offer-first and urgent
+  AR: مباشر يبدأ بالعرض ويحمل إلحاحًا
+- `intake-paid-search.q.feel.c2`
+  EN: friendly, local and reassuring
+  AR: ودود ومحلي يبعث الطمأنينة
+- `intake-paid-search.q.assets`
+  EN: Do you already have ad copy, a logo, and a landing page that is ready,
+  or must we write and build them?
+  AR: هل لديك نص إعلاني وشعار وصفحة هبوط جاهزة، أم يجب أن نكتبها ونبنيها؟
+- `intake-paid-search.stage.scope`
+  EN: Scope
+  AR: النطاق
+- `intake-paid-search.q.services`
+  EN: Which products or services should we advertise first, and which should
+  we never advertise?
+  AR: ما المنتجات أو الخدمات التي نعلن عنها أولًا، وما التي لن نعلن عنها
+  أبدًا؟
+- `intake-paid-search.q.campaigns`
+  EN: Which campaign types do you want: search, shopping, performance max,
+  video? Say I don't know to let us advise.
+  AR: ما أنواع الحملات التي تريدها: بحث، تسوّق، أقصى أداء، فيديو؟ اكتب لا أعرف
+  لنقترح عليك.
+- `intake-paid-search.q.budget`
+  EN: What is your monthly ad budget in AED?
+  AR: كم ميزانيتك الإعلانية الشهرية بالدرهم؟
+- `intake-paid-search.q.areas`
+  EN: Which emirates or areas should the ads cover, and in which languages do
+  your buyers search?
+  AR: ما الإمارات أو المناطق التي يجب أن تغطيها الإعلانات، وبأي لغات يبحث
+  مشتروك؟
+- `intake-paid-search.q.deliverables`
+  EN: Here is the exact list of what we will deliver. Please read it, then
+  press Approve or say yes.
+  AR: هذه هي القائمة الدقيقة لما سنسلّمه. يُرجى قراءتها ثم الضغط على «موافقة»
+  أو كتابة: نعم.
+- `intake-paid-search.stage.technical-launch`
+  EN: Technical and launch
+  AR: الجوانب التقنية والإطلاق
+- `intake-paid-search.q.landing`
+  EN: Which page should the ads send people to, and who can edit it?
+  AR: إلى أي صفحة يجب أن تقود الإعلانات الناس، ومن يستطيع تعديلها؟
+- `intake-paid-search.q.tracking`
+  EN: Do you have a Google Ads account, analytics and call or form tracking,
+  and who owns them?
+  AR: هل لديك حساب إعلانات Google وتحليلات وتتبع للمكالمات أو النماذج، ومن
+  يملكها؟
+- `intake-paid-search.q.launch`
+  EN: By what date should the first ads run?
+  AR: في أي تاريخ يجب أن تظهر أولى الإعلانات؟
+- `intake-paid-search.stage.local-details`
+  EN: Local details
+  AR: التفاصيل المحلية
+- `intake-paid-search.q.licence`
+  EN: Does your sector need a licence, permit or approval number shown on your
+  ads (for example a trade licence or a sector permit)? We only show what you
+  give us and never claim compliance.
+  AR: هل يحتاج قطاعك إلى عرض رقم رخصة أو تصريح أو موافقة على إعلاناتك (مثل
+  الرخصة التجارية أو تصريح قطاعي)؟ نعرض فقط ما تزوّدنا به ولا ندّعي الامتثال.
+- `intake-paid-search.dir.offer-first-copy`
+  EN: Offer-first copy: the deal and the action in the first line.
+  AR: نص يبدأ بالعرض: الصفقة والإجراء في السطر الأول.
+- `intake-paid-search.dir.trust-and-proof-copy`
+  EN: Trust and proof copy: years, reviews and clear guarantees.
+  AR: نص الثقة والإثبات: سنوات الخبرة والتقييمات وضمانات واضحة.
+- `intake-paid-search.dir.local-convenience-copy`
+  EN: Local convenience copy: near you, open now, quick to book.
+  AR: نص الراحة المحلية: قريب منك ومفتوح الآن وحجز سريع.
+
+### intake-paid-social (28 lines, waiting)
+
+- `intake-paid-social.name`
+  EN: Paid social
+  AR: الإعلانات على المنصات الاجتماعية
+- `intake-paid-social.stage.business-goal`
+  EN: Business and goal
+  AR: النشاط والهدف
+- `intake-paid-social.q.contact`
+  EN: What is your name, and what is the best number or email to reach you on?
+  AR: ما اسمك، وما أفضل رقم أو بريد إلكتروني للتواصل معك؟
+- `intake-paid-social.q.offer`
+  EN: In one plain sentence, what do you sell and who is your ideal buyer?
+  AR: في جملة واحدة واضحة، ماذا تبيع ومن هو المشتري المثالي لديك؟
+- `intake-paid-social.q.goal`
+  EN: What should a social ad make people do: message you, fill a form, buy or
+  visit, and what is one result worth in AED?
+  AR: ما الذي يجب أن يدفع الإعلان الاجتماعي الناس إلى فعله: مراسلتك، تعبئة
+  نموذج، الشراء أم الزيارة، وكم تساوي كل نتيجة بالدرهم؟
+- `intake-paid-social.q.whyUs`
+  EN: Why do your best customers choose you over your top two competitors?
+  Name them if you can.
+  AR: لماذا يختارك أفضل عملائك بدلًا من أقوى منافسَين لك؟ اذكرهما إن أمكن.
+- `intake-paid-social.stage.taste-references`
+  EN: Taste and references
+  AR: الذوق والمراجع
+- `intake-paid-social.q.references`
+  EN: Share two or three social ads you love, even outside your industry, and
+  tell me in a few words what you like about each. No sites in mind? Say: show
+  me three directions.
+  AR: شاركنا إعلانين أو ثلاثة على المنصات الاجتماعية تعجبك، حتى من خارج مجالك،
+  وأخبرنا بكلمات قليلة ما يعجبك في كل منها. ولا شيء في بالك؟ قل: اعرض عليّ
+  ثلاثة اتجاهات.
+- `intake-paid-social.q.feel`
+  EN: How should your ads feel in the feed?
+  AR: كيف تريد أن تبدو إعلاناتك في الخلاصة؟
+- `intake-paid-social.q.feel.c0`
+  EN: premium and restrained
+  AR: راقية ومتحفظة
+- `intake-paid-social.q.feel.c1`
+  EN: bold, high-energy and offer-led
+  AR: جريئة ونشيطة تركز على العرض
+- `intake-paid-social.q.feel.c2`
+  EN: warm, human and proof-led
+  AR: دافئة وإنسانية تعتمد على الإثباتات
+- `intake-paid-social.q.assets`
+  EN: Do you already have a logo, brand colours, product photos or videos and
+  ad copy, or are we creating them from scratch?
+  AR: هل لديك شعار وألوان وصور أو مقاطع للمنتجات ونصوص إعلانية، أم سننشئها من
+  الصفر؟
+- `intake-paid-social.stage.scope`
+  EN: Scope
+  AR: النطاق
+- `intake-paid-social.q.channels`
+  EN: Which platforms should run ads: Instagram, Facebook, TikTok, Snapchat,
+  LinkedIn?
+  AR: على أي المنصات تريد الإعلانات: Instagram، Facebook، TikTok، Snapchat،
+  LinkedIn؟
+- `intake-paid-social.q.budget`
+  EN: What is your monthly ad budget in AED?
+  AR: كم ميزانيتك الإعلانية الشهرية بالدرهم؟
+- `intake-paid-social.q.audience`
+  EN: Where are your buyers (which emirates), what languages do they use, and
+  who should we leave out?
+  AR: أين يوجد مشتروك (في أي إمارات)، وما اللغات التي يستخدمونها، ومن الذين
+  ينبغي استبعادهم؟
+- `intake-paid-social.q.language`
+  EN: Which language should the work be in: English, Arabic or both? Arabic is
+  written in Modern Standard Arabic.
+  AR: بأي لغة يكون العمل: الإنجليزية أم العربية أم كلتاهما؟ تُكتب العربية
+  بالفصحى المعاصرة.
+- `intake-paid-social.q.deliverables`
+  EN: Here is the exact list of what we will deliver. Please read it, then
+  press Approve or say yes.
+  AR: هذه هي القائمة الدقيقة لما سنسلّمه. يُرجى قراءتها ثم الضغط على «موافقة»
+  أو كتابة: نعم.
+- `intake-paid-social.stage.technical-launch`
+  EN: Technical and launch
+  AR: الجوانب التقنية والإطلاق
+- `intake-paid-social.q.destination`
+  EN: Where do the ads send people: a page, a form, WhatsApp or a shop, and is
+  tracking installed there?
+  AR: إلى أين تقود الإعلانات الناس: صفحة، نموذج، WhatsApp أم متجر، وهل التتبع
+  مثبّت هناك؟
+- `intake-paid-social.q.access`
+  EN: Who owns your business manager and ad account, and who holds the payment
+  card?
+  AR: من يملك حساب مدير الأعمال والحساب الإعلاني، ومن يحتفظ ببطاقة الدفع؟
+- `intake-paid-social.q.launch`
+  EN: By what date should the first ads run?
+  AR: في أي تاريخ يجب أن تظهر أولى الإعلانات؟
+- `intake-paid-social.stage.local-details`
+  EN: Local details
+  AR: التفاصيل المحلية
+- `intake-paid-social.q.licence`
+  EN: Does your sector need a licence, permit or approval number shown on your
+  ads (for example a trade licence or a sector permit)? We only show what you
+  give us and never claim compliance.
+  AR: هل يحتاج قطاعك إلى عرض رقم رخصة أو تصريح أو موافقة على إعلاناتك (مثل
+  الرخصة التجارية أو تصريح قطاعي)؟ نعرض فقط ما تزوّدنا به ولا ندّعي الامتثال.
+- `intake-paid-social.dir.offer-led-creative`
+  EN: Offer-led creative: the price or deal first, a clear button.
+  AR: إعلانات تقودها العروض: السعر أو الصفقة أولًا وزر واضح.
+- `intake-paid-social.dir.story-led-video`
+  EN: Story-led video: short, human stories before the offer.
+  AR: فيديو تقوده القصة: حكايات قصيرة إنسانية قبل العرض.
+- `intake-paid-social.dir.clean-product-first`
+  EN: Clean product first: the product, plain background, few words.
+  AR: المنتج أولًا بنظافة: المنتج وخلفية بسيطة وكلمات قليلة.
+
+### intake-paid (28 lines, waiting)
+
+- `intake-paid.name`
+  EN: Paid media
+  AR: الإعلانات المدفوعة
+- `intake-paid.stage.business-goal`
+  EN: Business and goal
+  AR: النشاط والهدف
+- `intake-paid.q.contact`
+  EN: What is your name, and what is the best number or email to reach you on?
+  AR: ما اسمك، وما أفضل رقم أو بريد إلكتروني للتواصل معك؟
+- `intake-paid.q.offer`
+  EN: In one plain sentence, what do you sell and who is your ideal buyer?
+  AR: في جملة واحدة واضحة، ماذا تبيع ومن هو المشتري المثالي لديك؟
+- `intake-paid.q.goal`
+  EN: What result must paid media deliver: leads, sales, bookings or
+  awareness, and what is one worth to you in AED?
+  AR: ما النتيجة التي يجب أن يحققها الإعلان المدفوع: عملاء محتملون، مبيعات،
+  حجوزات أم وعي بالعلامة، وكم تساوي كل نتيجة بالدرهم؟
+- `intake-paid.q.whyUs`
+  EN: Why do your best customers choose you over your top two competitors?
+  Name them if you can.
+  AR: لماذا يختارك أفضل عملائك بدلًا من أقوى منافسَين لك؟ اذكرهما إن أمكن.
+- `intake-paid.stage.taste-references`
+  EN: Taste and references
+  AR: الذوق والمراجع
+- `intake-paid.q.references`
+  EN: Share two or three ads or campaigns you love, even outside your
+  industry, and tell me in a few words what you like about each. No sites in
+  mind? Say: show me three directions.
+  AR: شاركنا إعلانين أو ثلاثة تعجبك، حتى من خارج مجالك، وأخبرنا بكلمات قليلة
+  ما يعجبك في كل منها. ولا شيء في بالك؟ قل: اعرض عليّ ثلاثة اتجاهات.
+- `intake-paid.q.feel`
+  EN: How should your ads feel to the people who see them?
+  AR: كيف تريد أن تبدو إعلاناتك لمن يشاهدها؟
+- `intake-paid.q.feel.c0`
+  EN: premium and restrained
+  AR: راقية ومتحفظة
+- `intake-paid.q.feel.c1`
+  EN: bold, direct and offer-led
+  AR: جريئة ومباشرة تركز على العرض
+- `intake-paid.q.feel.c2`
+  EN: friendly, proof-led and reassuring
+  AR: ودودة تعتمد على الإثباتات وتبعث الطمأنينة
+- `intake-paid.q.assets`
+  EN: Do you already have a logo, brand colours, product photos or videos and
+  ad copy, or are we creating them from scratch?
+  AR: هل لديك شعار وألوان وصور أو مقاطع للمنتجات ونصوص إعلانية، أم سننشئها من
+  الصفر؟
+- `intake-paid.stage.scope`
+  EN: Scope
+  AR: النطاق
+- `intake-paid.q.channels`
+  EN: Which channels do you want considered: search, social, video, display,
+  outdoor?
+  AR: ما القنوات التي تريد دراستها: البحث، التواصل الاجتماعي، الفيديو،
+  الإعلانات المصوّرة، الإعلانات الخارجية؟
+- `intake-paid.q.budget`
+  EN: What is your monthly media budget in AED, and is it fixed or can it move
+  with results?
+  AR: كم ميزانيتك الشهرية للإعلانات بالدرهم، وهل هي ثابتة أم تتغير بحسب
+  النتائج؟
+- `intake-paid.q.audience`
+  EN: Where are your buyers (which emirates), what languages do they use, and
+  who should we leave out?
+  AR: أين يوجد مشتروك (في أي إمارات)، وما اللغات التي يستخدمونها، ومن الذين
+  ينبغي استبعادهم؟
+- `intake-paid.q.language`
+  EN: Which language should the work be in: English, Arabic or both? Arabic is
+  written in Modern Standard Arabic.
+  AR: بأي لغة يكون العمل: الإنجليزية أم العربية أم كلتاهما؟ تُكتب العربية
+  بالفصحى المعاصرة.
+- `intake-paid.q.deliverables`
+  EN: Here is the exact list of what we will deliver. Please read it, then
+  press Approve or say yes.
+  AR: هذه هي القائمة الدقيقة لما سنسلّمه. يُرجى قراءتها ثم الضغط على «موافقة»
+  أو كتابة: نعم.
+- `intake-paid.stage.technical-launch`
+  EN: Technical and launch
+  AR: الجوانب التقنية والإطلاق
+- `intake-paid.q.tracking`
+  EN: Where should a result be counted: a form, calls, WhatsApp or a checkout,
+  and is tracking already installed?
+  AR: أين يُحتسب النجاح: نموذج، مكالمات، WhatsApp أم صفحة دفع، وهل التتبع
+  مثبّت بالفعل؟
+- `intake-paid.q.access`
+  EN: Who owns your ad accounts and the payment card, and can they add us as a
+  partner?
+  AR: من يملك حساباتك الإعلانية وبطاقة الدفع، وهل يمكنه إضافتنا شريكًا؟
+- `intake-paid.q.launch`
+  EN: By what date should the first ads run?
+  AR: في أي تاريخ يجب أن تظهر أولى الإعلانات؟
+- `intake-paid.stage.local-details`
+  EN: Local details
+  AR: التفاصيل المحلية
+- `intake-paid.q.licence`
+  EN: Does your sector need a licence, permit or approval number shown on your
+  ads (for example a trade licence or a sector permit)? We only show what you
+  give us and never claim compliance.
+  AR: هل يحتاج قطاعك إلى عرض رقم رخصة أو تصريح أو موافقة على إعلاناتك (مثل
+  الرخصة التجارية أو تصريح قطاعي)؟ نعرض فقط ما تزوّدنا به ولا ندّعي الامتثال.
+- `intake-paid.dir.search-led`
+  EN: Search-led: catch people already looking, then widen.
+  AR: يقوده البحث: نصل إلى من يبحث بالفعل ثم نوسّع.
+- `intake-paid.dir.social-led`
+  EN: Social-led: create demand with strong visuals and video.
+  AR: تقوده المنصات الاجتماعية: نصنع الطلب بصور وفيديو قويين.
+- `intake-paid.dir.balanced-mix`
+  EN: Balanced mix: search and social share the budget.
+  AR: مزيج متوازن: يتقاسم البحث والتواصل الاجتماعي الميزانية.
+
+### intake-search-keywords (27 lines, waiting)
+
+- `intake-search-keywords.name`
+  EN: Search keywords
+  AR: الكلمات المفتاحية للبحث
+- `intake-search-keywords.stage.business-goal`
+  EN: Business and goal
+  AR: النشاط والهدف
+- `intake-search-keywords.q.contact`
+  EN: What is your name, and what is the best number or email to reach you on?
+  AR: ما اسمك، وما أفضل رقم أو بريد إلكتروني للتواصل معك؟
+- `intake-search-keywords.q.offer`
+  EN: In one plain sentence, what do you sell and who is your ideal buyer?
+  AR: في جملة واحدة واضحة، ماذا تبيع ومن هو المشتري المثالي لديك؟
+- `intake-search-keywords.q.goal`
+  EN: What should people searching for you do next: call, book, buy or read,
+  and which searches matter most?
+  AR: ماذا يجب أن يفعل من يبحث عنك بعد ذلك: الاتصال، الحجز، الشراء أم القراءة،
+  وما أهم عمليات البحث لديك؟
+- `intake-search-keywords.q.whyUs`
+  EN: Why do your best customers choose you over your top two competitors?
+  Name them if you can.
+  AR: لماذا يختارك أفضل عملائك بدلًا من أقوى منافسَين لك؟ اذكرهما إن أمكن.
+- `intake-search-keywords.stage.taste-references`
+  EN: Taste and references
+  AR: الذوق والمراجع
+- `intake-search-keywords.q.references`
+  EN: Name two or three sites that show up well in search for your field, or
+  that you admire, and tell me what you like about each. No sites in mind?
+  Say: show me three directions.
+  AR: اذكر موقعين أو ثلاثة تظهر جيدًا في البحث في مجالك أو تعجبك، وأخبرنا
+  بكلمات قليلة ما يعجبك في كل منها. ولا شيء في بالك؟ قل: اعرض عليّ ثلاثة
+  اتجاهات.
+- `intake-search-keywords.q.feel`
+  EN: Which kind of search should we go after first?
+  AR: أي نوع من عمليات البحث نبدأ به أولًا؟
+- `intake-search-keywords.q.feel.c0`
+  EN: buyers ready to act
+  AR: مشترون مستعدون للشراء
+- `intake-search-keywords.q.feel.c1`
+  EN: questions people ask while they compare
+  AR: أسئلة يطرحها الناس أثناء المقارنة
+- `intake-search-keywords.q.feel.c2`
+  EN: near-me and local searches
+  AR: عمليات البحث القريبة والمحلية
+- `intake-search-keywords.q.assets`
+  EN: Do you already have a keyword list, service pages and a logo to use, or
+  are we starting from scratch?
+  AR: هل لديك قائمة بالكلمات المفتاحية وصفحات خدمات وشعار للاستخدام، أم سنبدأ
+  من الصفر؟
+- `intake-search-keywords.stage.scope`
+  EN: Scope
+  AR: النطاق
+- `intake-search-keywords.q.services`
+  EN: List your main products or services, and any terms or brands we must
+  never target.
+  AR: اذكر منتجاتك أو خدماتك الرئيسية، وأي مصطلحات أو علامات تجارية يجب ألا
+  نستهدفها أبدًا.
+- `intake-search-keywords.q.areas`
+  EN: Which emirates or areas matter, and do you serve one place or several?
+  AR: ما الإمارات أو المناطق المهمة، وهل تخدم مكانًا واحدًا أم عدة أماكن؟
+- `intake-search-keywords.q.language`
+  EN: Which language should the work be in: English, Arabic or both? Arabic is
+  written in Modern Standard Arabic.
+  AR: بأي لغة يكون العمل: الإنجليزية أم العربية أم كلتاهما؟ تُكتب العربية
+  بالفصحى المعاصرة.
+- `intake-search-keywords.q.deliverables`
+  EN: Here is the exact list of what we will deliver. Please read it, then
+  press Approve or say yes.
+  AR: هذه هي القائمة الدقيقة لما سنسلّمه. يُرجى قراءتها ثم الضغط على «موافقة»
+  أو كتابة: نعم.
+- `intake-search-keywords.stage.technical-launch`
+  EN: Technical and launch
+  AR: الجوانب التقنية والإطلاق
+- `intake-search-keywords.q.site`
+  EN: What is your website address, and do you have Search Console and
+  analytics set up?
+  AR: ما عنوان موقعك، وهل لديك أداة Search Console والتحليلات مفعّلة؟
+- `intake-search-keywords.q.tools`
+  EN: Which tools or reports do you already use for keywords?
+  AR: ما الأدوات أو التقارير التي تستخدمها حاليًا للكلمات المفتاحية؟
+- `intake-search-keywords.q.launch`
+  EN: By what date do you need the keyword map?
+  AR: في أي تاريخ تحتاج إلى خريطة الكلمات المفتاحية؟
+- `intake-search-keywords.stage.local-details`
+  EN: Local details
+  AR: التفاصيل المحلية
+- `intake-search-keywords.q.spellings`
+  EN: Do your buyers spell your name or services in several ways in Arabic or
+  English? List the ones you know.
+  AR: هل يكتب مشتروك اسمك أو خدماتك بأكثر من صيغة بالعربية أو الإنجليزية؟ اذكر
+  ما تعرفه منها.
+- `intake-search-keywords.dir.buyer-intent-first`
+  EN: Buyer-intent first: searches that end in a call or a sale.
+  AR: نية الشراء أولًا: عمليات بحث تنتهي بمكالمة أو بيع.
+- `intake-search-keywords.dir.questions-and-topics`
+  EN: Questions and topics: what people ask before they choose.
+  AR: الأسئلة والموضوعات: ما يسأل عنه الناس قبل أن يختاروا.
+- `intake-search-keywords.dir.near-me-local`
+  EN: Near-me and local: area names, opening hours, maps.
+  AR: القريب والمحلي: أسماء المناطق وساعات العمل والخرائط.
+
+### intake-search-optimisation (28 lines, waiting)
+
+- `intake-search-optimisation.name`
+  EN: SEO, GEO, AEO, AIO and SXO
+  AR: SEO وGEO وAEO وAIO وSXO
+- `intake-search-optimisation.stage.business-goal`
+  EN: Business and goal
+  AR: النشاط والهدف
+- `intake-search-optimisation.q.contact`
+  EN: What is your name, and what is the best number or email to reach you on?
+  AR: ما اسمك، وما أفضل رقم أو بريد إلكتروني للتواصل معك؟
+- `intake-search-optimisation.q.offer`
+  EN: In one plain sentence, what do you sell and who is your ideal buyer?
+  AR: في جملة واحدة واضحة، ماذا تبيع ومن هو المشتري المثالي لديك؟
+- `intake-search-optimisation.q.goal`
+  EN: What should better search and smart-answer visibility bring you: calls,
+  bookings, sales or trust, and how many per month today?
+  AR: ما الذي تريد أن يحققه تحسين الظهور في البحث وفي الإجابات الذكية:
+  مكالمات، حجوزات، مبيعات أم ثقة، وما عددها شهريًا اليوم؟
+- `intake-search-optimisation.q.whyUs`
+  EN: Why do your best customers choose you over your top two competitors?
+  Name them if you can.
+  AR: لماذا يختارك أفضل عملائك بدلًا من أقوى منافسَين لك؟ اذكرهما إن أمكن.
+- `intake-search-optimisation.stage.taste-references`
+  EN: Taste and references
+  AR: الذوق والمراجع
+- `intake-search-optimisation.q.references`
+  EN: Name two or three sites that rank or get cited well in your field, or
+  that you admire, and tell me what you like about each. No sites in mind?
+  Say: show me three directions.
+  AR: اذكر موقعين أو ثلاثة تحتل مراتب جيدة أو يُستشهد بها في مجالك أو تعجبك،
+  وأخبرنا بكلمات قليلة ما يعجبك في كل منها. ولا شيء في بالك؟ قل: اعرض عليّ
+  ثلاثة اتجاهات.
+- `intake-search-optimisation.q.feel`
+  EN: Which route should we lean on first?
+  AR: أي مسار نعتمد عليه أولًا؟
+- `intake-search-optimisation.q.feel.c0`
+  EN: local visibility: maps, reviews and area pages
+  AR: الظهور المحلي: الخرائط والتقييمات وصفحات المناطق
+- `intake-search-optimisation.q.feel.c1`
+  EN: authority guides and direct answers
+  AR: أدلة موثوقة وإجابات مباشرة
+- `intake-search-optimisation.q.feel.c2`
+  EN: service and product pages that convert
+  AR: صفحات خدمات ومنتجات تحقق التحويل
+- `intake-search-optimisation.q.assets`
+  EN: Do you already have page copy, case studies, reviews, photos and a logo
+  we can use, or must they be written or made?
+  AR: هل لديك نصوص صفحات ودراسات حالة وتقييمات وصور وشعار يمكننا استخدامها، أم
+  يجب كتابتها أو إنشاؤها؟
+- `intake-search-optimisation.stage.scope`
+  EN: Scope
+  AR: النطاق
+- `intake-search-optimisation.q.site`
+  EN: What is your website address? Say none if you have no site yet.
+  AR: ما عنوان موقعك الإلكتروني؟ اكتب لا يوجد إن لم يكن لديك موقع بعد.
+- `intake-search-optimisation.q.priorities`
+  EN: Which services, products or pages matter most to rank, and which can
+  wait?
+  AR: ما الخدمات أو المنتجات أو الصفحات الأهم للظهور، وما التي يمكن تأجيلها؟
+- `intake-search-optimisation.q.locations`
+  EN: How many branches or areas do you serve, and do you have a Google
+  Business Profile for each?
+  AR: ما عدد فروعك أو المناطق التي تخدمها، وهل لكل منها ملف نشاط تجاري على
+  Google؟
+- `intake-search-optimisation.q.language`
+  EN: Which language should the work be in: English, Arabic or both? Arabic is
+  written in Modern Standard Arabic.
+  AR: بأي لغة يكون العمل: الإنجليزية أم العربية أم كلتاهما؟ تُكتب العربية
+  بالفصحى المعاصرة.
+- `intake-search-optimisation.q.deliverables`
+  EN: Here is the exact list of what we will deliver. Please read it, then
+  press Approve or say yes.
+  AR: هذه هي القائمة الدقيقة لما سنسلّمه. يُرجى قراءتها ثم الضغط على «موافقة»
+  أو كتابة: نعم.
+- `intake-search-optimisation.stage.technical-launch`
+  EN: Technical and launch
+  AR: الجوانب التقنية والإطلاق
+- `intake-search-optimisation.q.access`
+  EN: Who can give us Search Console, analytics and website editor access?
+  AR: من يستطيع منحنا صلاحية Search Console والتحليلات ومحرر الموقع؟
+- `intake-search-optimisation.q.developer`
+  EN: Who changes your website (an agency, a developer or you), and are any
+  redesigns or moves planned?
+  AR: من يعدّل موقعك (وكالة أم مطوّر أم أنت)، وهل هناك تصميم جديد أو نقل مخطط
+  له؟
+- `intake-search-optimisation.q.launch`
+  EN: By what date should the work begin?
+  AR: في أي تاريخ يجب أن يبدأ العمل؟
+- `intake-search-optimisation.stage.local-details`
+  EN: Local details
+  AR: التفاصيل المحلية
+- `intake-search-optimisation.q.licence`
+  EN: Does your sector need a licence, permit or approval number shown on your
+  pages (for example a trade licence or a sector permit)? We only show what
+  you give us and never claim compliance.
+  AR: هل يحتاج قطاعك إلى عرض رقم رخصة أو تصريح أو موافقة على صفحاتك (مثل
+  الرخصة التجارية أو تصريح قطاعي)؟ نعرض فقط ما تزوّدنا به ولا ندّعي الامتثال.
+- `intake-search-optimisation.dir.local-visibility-first`
+  EN: Local visibility first: maps, reviews and area pages.
+  AR: الظهور المحلي أولًا: الخرائط والتقييمات وصفحات المناطق.
+- `intake-search-optimisation.dir.authority-and-answers`
+  EN: Authority and answers: guides that search and smart assistants cite.
+  AR: الموثوقية والإجابات: أدلة تستشهد بها محركات البحث والمساعدات الذكية.
+- `intake-search-optimisation.dir.service-pages-first`
+  EN: Service pages first: fix the pages that earn the enquiry.
+  AR: صفحات الخدمات أولًا: نحسّن الصفحات التي تجلب الاستفسارات.
+
+### intake-website (30 lines, waiting)
+
+- `intake-website.name`
+  EN: Website
+  AR: موقع إلكتروني
+- `intake-website.stage.business-goal`
+  EN: Business and conversion goal
+  AR: النشاط وهدف التحويل
+- `intake-website.q.contact`
+  EN: What is your name, and what is the best number or email to reach you on?
+  AR: ما اسمك، وما أفضل رقم أو بريد إلكتروني للتواصل معك؟
+- `intake-website.q.site`
+  EN: Do you have a website today? If yes, what is the address; if not, say
+  none.
+  AR: هل لديك موقع إلكتروني اليوم؟ إن كان لديك فما عنوانه، وإن لم يكن فاكتب لا
+  يوجد.
+- `intake-website.q.offer`
+  EN: In one plain sentence, what do you sell and who is your ideal buyer?
+  AR: في جملة واحدة واضحة، ماذا تبيع ومن هو المشتري المثالي لديك؟
+- `intake-website.q.action`
+  EN: When someone lands on your site, what is the single most important
+  action you want them to take (book a call, buy, request a quote, WhatsApp
+  you)?
+  AR: عندما يصل أحدهم إلى موقعك، ما الإجراء الأهم الذي تريده أن يتخذه (حجز
+  مكالمة، الشراء، طلب عرض سعر، مراسلتك على WhatsApp)؟
+- `intake-website.q.whyUs`
+  EN: Why do your best customers choose you over your top two competitors?
+  AR: لماذا يختارك أفضل عملائك بدلًا من أقوى منافسَين لك؟
+- `intake-website.stage.taste-references`
+  EN: Brand vibe and visual taste
+  AR: هوية العلامة والذوق البصري
+- `intake-website.q.references`
+  EN: Share two or three websites you love, even outside your industry, and
+  tell me in a few words what you like about each. No sites in mind? Say: show
+  me three directions.
+  AR: شاركنا موقعين أو ثلاثة تعجبك، حتى من خارج مجالك، وأخبرنا بكلمات قليلة ما
+  يعجبك في كل منها. ولا شيء في بالك؟ قل: اعرض عليّ ثلاثة اتجاهات.
+- `intake-website.q.feel`
+  EN: If your brand walked into a room, how would it feel?
+  AR: لو دخلت علامتك التجارية إلى غرفة، فما الانطباع الذي ستتركه؟
+- `intake-website.q.feel.c0`
+  EN: ultra-luxury and minimal
+  AR: فخامة فائقة وبساطة
+- `intake-website.q.feel.c1`
+  EN: bold, high-energy and modern
+  AR: جريئة ونشيطة وعصرية
+- `intake-website.q.feel.c2`
+  EN: warm, trustworthy and approachable
+  AR: دافئة وموثوقة وقريبة من الناس
+- `intake-website.q.assets`
+  EN: Do you already have a logo, brand colours (HEX codes), written text for
+  the pages, or product and team photos, or are we creating the visual
+  identity from scratch?
+  AR: هل لديك شعار أو ألوان للعلامة (برموز HEX) أو نصوص مكتوبة للصفحات أو صور
+  للمنتجات والفريق، أم سننشئ الهوية البصرية من الصفر؟
+- `intake-website.stage.scope`
+  EN: Scope and practical logistics
+  AR: النطاق والجوانب العملية
+- `intake-website.q.pages`
+  EN: Do you need a single high-converting landing page, or several pages
+  (services, about, case studies)?
+  AR: هل تحتاج إلى صفحة هبوط واحدة عالية التحويل، أم عدة صفحات (الخدمات، من
+  نحن، دراسات الحالة)؟
+- `intake-website.q.tools`
+  EN: Which tools must the site connect to: WhatsApp, booking, CRM, payment,
+  email? Say none if none.
+  AR: بأي أدوات يجب أن يرتبط الموقع: WhatsApp، الحجز، إدارة العملاء، الدفع،
+  البريد؟ اكتب لا شيء إن لم يكن هناك.
+- `intake-website.q.language`
+  EN: Should the site be in English, Arabic or both? The Arabic will be Modern
+  Standard Arabic.
+  AR: هل يكون الموقع بالإنجليزية أم بالعربية أم بهما؟ سيُكتب المحتوى العربي
+  بالفصحى المعاصرة.
+- `intake-website.q.deliverables`
+  EN: Here is the exact list of what we will deliver. Please read it, then
+  press Approve or say yes.
+  AR: هذه هي القائمة الدقيقة لما سنسلّمه. يُرجى قراءتها ثم الضغط على «موافقة»
+  أو كتابة: نعم.
+- `intake-website.stage.technical-launch`
+  EN: Technical and launch logistics
+  AR: الجوانب التقنية والإطلاق
+- `intake-website.q.domain`
+  EN: Do you already own your domain name, and do you know who holds the
+  login?
+  AR: هل تملك اسم النطاق بالفعل، وهل تعرف من يحتفظ ببيانات الدخول إليه؟
+- `intake-website.q.traffic`
+  EN: Where is your traffic coming from (ads, search, social, word of mouth)?
+  AR: من أين يأتي زوّارك (إعلانات، محركات البحث، التواصل الاجتماعي، التوصية
+  الشفهية)؟
+- `intake-website.q.maintainer`
+  EN: Who will update text, prices or blog posts after launch?
+  AR: من سيحدّث النصوص أو الأسعار أو المقالات بعد الإطلاق؟
+- `intake-website.q.launch`
+  EN: By what date do you need the site live?
+  AR: في أي تاريخ تحتاج إلى أن يكون الموقع جاهزًا ومنشورًا؟
+- `intake-website.q.enquiries`
+  EN: Where must form enquiries arrive (which email, WhatsApp number or
+  system), and who answers them?
+  AR: إلى أين يجب أن تصل استفسارات النماذج (أي بريد أو رقم WhatsApp أو نظام)،
+  ومن يردّ عليها؟
+- `intake-website.stage.local-details`
+  EN: Local details
+  AR: التفاصيل المحلية
+- `intake-website.q.licence`
+  EN: Does the footer need to show a UAE trade licence number, a TRN, or a
+  sector permit number (for example a RERA permit for property, a DHA licence
+  for a clinic)? We only display what you give us.
+  AR: هل يحتاج التذييل إلى عرض رقم الرخصة التجارية في الإمارات أو الرقم
+  الضريبي (TRN) أو رقم تصريح قطاعي (مثل تصريح RERA للعقار أو رخصة هيئة الصحة
+  بدبي للعيادة)؟ نعرض فقط ما تزوّدنا به.
+- `intake-website.dir.dark-editorial-luxury`
+  EN: Dark editorial luxury: deep tones, large type, slow reveals.
+  AR: فخامة تحريرية داكنة: ألوان عميقة وخطوط كبيرة وانتقالات هادئة.
+- `intake-website.dir.clean-swiss-tech`
+  EN: Clean Swiss tech: crisp grid, plain type, one sharp accent.
+  AR: تقنية سويسرية نظيفة: شبكة دقيقة وخطوط بسيطة ولون مميز واحد.
+- `intake-website.dir.warm-minimalist`
+  EN: Warm minimalist: soft light tones, space and real photography.
+  AR: بساطة دافئة: ألوان فاتحة ناعمة ومساحات واسعة وصور حقيقية.
+
+### invoice (16 lines, gated)
+
+- `invoice.invoice`
+  EN: Invoice
+  AR: فاتورة
+- `invoice.number`
+  EN: Number
+  AR: الرقم
+- `invoice.date`
+  EN: Date
+  AR: التاريخ
+- `invoice.from`
+  EN: From
+  AR: من
+- `invoice.trade-name-arabic`
+  EN: Trade name (Arabic)
+  AR: الاسم التجاري (بالعربية)
+- `invoice.address`
+  EN: Address
+  AR: العنوان
+- `invoice.contact`
+  EN: Contact
+  AR: التواصل
+- `invoice.licence-number`
+  EN: Licence number
+  AR: رقم الرخصة
+- `invoice.registration-number`
+  EN: Registration number
+  AR: رقم السجل
+- `invoice.to`
+  EN: To
+  AR: إلى
+- `invoice.total-aed`
+  EN: Total (AED)
+  AR: الإجمالي بالدرهم
+- `invoice.credit-for-the-study-fee-paid`
+  EN: Credit for the study fee paid (AED)
+  AR: رصيد رسوم الدراسة المدفوعة بالدرهم
+- `invoice.amount-due-aed`
+  EN: Amount due (AED)
+  AR: المبلغ المستحق بالدرهم
+- `invoice.line-content`
+  EN: Content
+  AR: محتوى
+- `invoice.line-boosting`
+  EN: Boosting
+  AR: ترويج
+- `invoice.line-service`
+  EN: Service
+  AR: خدمة
+
+### logo-guide (41 lines, gated)
+
+- `logo-guide.title`
+  EN: Your {name} logo and business kit: how to use it
+  AR: شعار {name} وحقيبة الأعمال: كيف تستخدمها
+- `logo-guide.intro`
+  EN: Everything in this zip is yours to use. Here is how to print the cards,
+  set up your e-mail signature and order your stamp.
+  AR: كل ما في هذا الملف المضغوط لك. إليك طريقة طباعة البطاقات وإعداد توقيع
+  البريد الإلكتروني وطلب الختم.
+- `logo-guide.made`
+  EN: Made for you by MubinFlow - Marketing.
+  AR: أُعدّ لك عبر MubinFlow - Marketing.
+- `logo-guide.inside_1`
+  EN: logo/: your logo as svg, pdf and png, in English, Arabic, bilingual and
+  stacked versions, in colour, one colour, reversed and black
+  AR: ‏logo/: شعارك بصيغ svg و pdf و png بنسخ إنجليزية وعربية وثنائية اللغة
+  ومكدّسة، بالألوان وبلون واحد ومعكوسًا وبالأسود
+- `logo-guide.inside_2`
+  EN: print/: business cards and letterheads as print-ready PDF files, with
+  bleed and crop marks
+  AR: ‏print/: بطاقات العمل والأوراق الرسمية بملفات PDF جاهزة للطباعة، مع هامش
+  القص وعلامات القص
+- `logo-guide.inside_3`
+  EN: signature/: your e-mail signature
+  AR: ‏signature/: توقيع بريدك الإلكتروني
+- `logo-guide.inside_4`
+  EN: stamp/: your company stamp as vector files, round and rectangular, in
+  blue and in black
+  AR: ‏stamp/: ختم الشركة بملفات متجهة، دائري ومستطيل، بالأزرق وبالأسود
+- `logo-guide.inside_5`
+  EN: card/ and vcard/: your digital card
+  AR: ‏card/ و vcard/: بطاقتك الرقمية
+- `logo-guide.inside_6`
+  EN: data-sheet.json: the details we used, as you confirmed them
+  AR: ‏data-sheet.json: البيانات التي استخدمناها كما أكدتها
+- `logo-guide.print_1`
+  EN: Business card size: 85 x 55 mm, with 3 mm bleed on every side (the PDF
+  files carry crop marks).
+  AR: مقاس بطاقة العمل: 85 × 55 مم، مع هامش قص 3 مم من كل جانب (ملفات PDF تحمل
+  علامات القص).
+- `logo-guide.print_2`
+  EN: Send the print/ PDF files to your printer as they are. Ask for 350 gsm
+  uncoated or silk board for cards unless you prefer another stock.
+  AR: أرسل ملفات PDF الموجودة في print/ إلى المطبعة كما هي. اطلب ورقًا بوزن
+  350 غرامًا للمتر المربع (gsm) غير مصقول أو نصف لامع ما لم تفضّل غيره.
+- `logo-guide.print_3`
+  EN: Colours are set for screen (RGB). Ask your printer to proof the brand
+  colours on the stock you choose before the full run.
+  AR: الألوان مضبوطة للشاشة (RGB). اطلب من المطبعة تجربة طباعة لألوان علامتك
+  على الورق الذي تختاره قبل الطباعة الكاملة.
+- `logo-guide.print_4`
+  EN: Keep the logo clear of the trim edge and do not stretch it. The smallest
+  size it reads at is stated in the kit.
+  AR: أبقِ الشعار بعيدًا عن حافة القص ولا تمدّده. أصغر حجم يظهر به مذكور في
+  الحقيبة.
+- `logo-guide.sig_1`
+  EN: Open signature/email-signature-1.html in a browser, select all and copy.
+  AR: افتح signature/email-signature-1.html في المتصفح، حدّد الكل ثم انسخ.
+- `logo-guide.sig_2`
+  EN: Gmail: Settings, See all settings, General, Signature. Create a new
+  signature and paste.
+  AR: ‏Gmail: «Settings»، «See all settings»، «General»، «Signature». أنشئ
+  توقيعًا جديدًا والصق.
+- `logo-guide.sig_3`
+  EN: Outlook: Settings, Mail, Compose and reply, Email signature. Paste, then
+  save.
+  AR: ‏Outlook: «Settings»، «Mail»، «Compose and reply»، «Email signature».
+  الصق ثم احفظ.
+- `logo-guide.sig_4`
+  EN: Apple Mail: Settings, Signatures. Add a signature, paste it into the
+  right-hand box and untick "Always match my default message font".
+  AR: ‏Apple Mail: «Settings»، «Signatures». أضف توقيعًا والصقه في المربع
+  الأيمن وألغِ تحديد «Always match my default message font».
+- `logo-guide.sig_5`
+  EN: Send yourself a test and open it on a phone, in light and dark mode.
+  AR: أرسل لنفسك رسالة تجريبية وافتحها على الهاتف في الوضعين الفاتح والداكن.
+- `logo-guide.stamp_1`
+  EN: Give your stamp maker the SVG files in stamp/. They are outlined
+  vectors: no font is needed.
+  AR: سلّم صانع الأختام ملفات SVG في stamp/. هي رسوم متجهة حُوّلت نصوصها إلى
+  مسارات، فلا حاجة إلى أي خط.
+- `logo-guide.stamp_2`
+  EN: Choose round or rectangular, and blue or black ink. Rubber and
+  self-inking stamps both work from the same file.
+  AR: اختر دائريًا أو مستطيلًا، وحبرًا أزرق أو أسود. يصلح الملف نفسه لختم
+  مطاطي ولختم ذاتي الحبر.
+- `logo-guide.stamp_3`
+  EN: Ask the stamp maker for the impression size they advise; the artwork
+  scales without loss.
+  AR: اسأل صانع الأختام عن المقاس الذي ينصح به؛ يتغير حجم الرسم دون فقدان
+  الجودة.
+- `logo-guide.stamp_4`
+  EN: Some makers ask to see your trade licence. Check wording and any rules
+  about stamps with the stamp maker and with the authority that issued your
+  licence: we lay out what you gave us and do not confirm what a stamp may
+  say.
+  AR: قد يطلب بعض الصانعين الاطلاع على رخصتك التجارية. راجع صياغة الختم وأي
+  قواعد تخصه مع صانع الأختام ومع الجهة التي أصدرت رخصتك: نحن نرتّب ما قدّمته
+  لنا ولا نؤكد ما يجوز أن يحمله الختم.
+- `logo-guide.dos_1`
+  EN: Use the logo files exactly as supplied.
+  AR: استخدم ملفات الشعار كما سُلّمت دون تعديل.
+- `logo-guide.dos_2`
+  EN: Keep clear space around the logo of at least a quarter of the mark's
+  width.
+  AR: اترك حول الشعار مساحة فارغة لا تقل عن ربع عرض العلامة.
+- `logo-guide.dos_3`
+  EN: Use the reversed version on dark grounds.
+  AR: استخدم النسخة المعكوسة على الخلفيات الداكنة.
+- `logo-guide.dos_4`
+  EN: Use the one-colour or black version when only one ink is available.
+  AR: استخدم نسخة اللون الواحد أو الأسود حين يتوفر حبر واحد فقط.
+- `logo-guide.dos_5`
+  EN: Keep the Arabic and English lockups at equal visual weight.
+  AR: أبقِ النسخة العربية والنسخة الإنجليزية متكافئتين في الحضور البصري.
+- `logo-guide.donts_1`
+  EN: Do not stretch, squeeze, rotate or recolour the logo.
+  AR: لا تمدّد الشعار ولا تضغطه ولا تُدِره ولا تغيّر ألوانه.
+- `logo-guide.donts_2`
+  EN: Do not add shadows, glows, outlines or other effects.
+  AR: لا تضف إليه ظلالًا أو توهجًا أو حدودًا أو أي مؤثرات.
+- `logo-guide.donts_3`
+  EN: Do not place it over a busy photograph without the white version.
+  AR: لا تضعه فوق صورة مزدحمة دون النسخة البيضاء.
+- `logo-guide.donts_4`
+  EN: Do not rebuild the logo or the name in another typeface.
+  AR: لا تُعد رسم الشعار أو الاسم بخط آخر.
+- `logo-guide.donts_5`
+  EN: Do not use it smaller than the minimum size stated in the kit.
+  AR: لا تستخدمه بحجم أصغر من الحد الأدنى المذكور في الحقيبة.
+- `logo-guide.h_1`
+  EN: What is inside
+  AR: ما في الملف
+- `logo-guide.h_2`
+  EN: Printing your cards
+  AR: طباعة البطاقات
+- `logo-guide.h_3`
+  EN: Your e-mail signature
+  AR: توقيع بريدك الإلكتروني
+- `logo-guide.h_4`
+  EN: Ordering your stamp
+  AR: طلب الختم
+- `logo-guide.h_5`
+  EN: Do
+  AR: افعل
+- `logo-guide.h_6`
+  EN: Don't
+  AR: لا تفعل
+- `logo-guide.readme_pointer`
+  EN: Open guide/index.html first: it explains printing, your e-mail signature
+  and your stamp. The Arabic guide is guide/ar/index.html.
+  AR: افتح guide/index.html أولًا: يشرح الطباعة وتوقيع البريد والختم. الدليل
+  العربي في guide/ar/index.html.
+- `logo-guide.readme_title`
+  EN: {name}: your logo and business kit
+  AR: ‏{name}: شعارك وحقيبة أعمالك
+- `logo-guide.readme_made`
+  EN: Made for you by MubinFlow - Marketing.
+  AR: أُعدّ لك عبر MubinFlow - Marketing.
+
+### logo-readme (6 lines, gated)
+
+- `logo-readme.title`
+  EN: Your logo kit
+  AR: حقيبة شعارك
+- `logo-readme.logo`
+  EN: your logo. Use it on your sign, packaging, website and social pages.
+  AR: شعارك. استخدمه على لافتتك وعبواتك وموقعك وصفحاتك على مواقع التواصل
+  الاجتماعي.
+- `logo-readme.cards`
+  EN: your business card drafts. Give them to a printer.
+  AR: هذه مسودات بطاقات العمل. سلّمها إلى المطبعة.
+- `logo-readme.signature`
+  EN: your email signature. Paste it into your email settings.
+  AR: توقيع بريدك الإلكتروني. أضفه إلى إعدادات بريدك.
+- `logo-readme.stamp`
+  EN: artwork for your company stamp, round and rectangular, in blue and in
+  black. Give it to your own stamp maker; it is not an official stamp.
+  AR: تصميم ختم شركتك، دائري ومستطيل، بالأزرق وبالأسود. سلّمه إلى صانع الأختام
+  الذي تختاره؛ وهو ليس ختمًا رسميًا.
+- `logo-readme.guide`
+  EN: how to point your domain and set up hosting.
+  AR: كيفية ربط نطاقك وإعداد الاستضافة.
+
+### logo-watch (5 lines, gated)
+
+- `logo-watch.brief-confirm`
+  EN: confirm your brief
+  AR: تأكيد ملخص طلبك
+- `logo-watch.intake`
+  EN: answer our questions about your business
+  AR: الإجابة عن أسئلتنا حول نشاطك
+- `logo-watch.payment`
+  EN: complete your payment
+  AR: إتمام الدفع
+- `logo-watch.pick`
+  EN: pick your logo
+  AR: اختيار شعارك
+- `logo-watch.review`
+  EN: approve your logo kit or tell us what to change
+  AR: اعتماد حقيبة شعارك أو إخبارنا بما نغيّره
+
+### occasions (12 lines, gated)
+
+- `occasions.new-year`
+  EN: New Year
+  AR: رأس السنة الميلادية
+- `occasions.national-day`
+  EN: National Day (Eid Al Etihad)
+  AR: اليوم الوطني (عيد الاتحاد)
+- `occasions.flag-day`
+  EN: Flag Day
+  AR: يوم العلم
+- `occasions.commemoration-day`
+  EN: Commemoration Day
+  AR: يوم الشهيد
+- `occasions.ramadan-start`
+  EN: Ramadan begins
+  AR: بداية شهر رمضان
+- `occasions.ramadan-end`
+  EN: Last day of Ramadan
+  AR: آخر يوم من رمضان
+- `occasions.eid-al-fitr`
+  EN: Eid al-Fitr
+  AR: عيد الفطر
+- `occasions.arafat-day`
+  EN: Arafat Day
+  AR: يوم عرفة
+- `occasions.eid-al-adha`
+  EN: Eid al-Adha
+  AR: عيد الأضحى
+- `occasions.hijri-new-year`
+  EN: Hijri New Year
+  AR: رأس السنة الهجرية
+- `occasions.prophets-birthday`
+  EN: Prophet's birthday
+  AR: المولد النبوي الشريف
+- `occasions.ae-week`
+  EN: United Arab Emirates
+  AR: الإمارات العربية المتحدة
+
+### order-notes (5 lines, gated)
+
+- `order-notes.closed`
+  EN: Your order is now closed: we have not heard from you for 30 days since
+  you paid. As the terms say, there is no refund. To go ahead, please place a
+  new order.
+  AR: تم إغلاق طلبك: لم نتلقَّ ردًّا منك منذ 30 يومًا من تاريخ الدفع. وكما تنص
+  الشروط، لا يوجد استرداد للمبلغ. للمتابعة، يرجى تقديم طلب جديد.
+- `order-notes.issue`
+  EN: You have used both rounds of changes and we have not received your
+  approval. What exactly is the issue? Please reply and tell us. A senior
+  member of our team will read your answer.
+  AR: لقد استخدمتَ جولتَي التعديل ولم يصلنا اعتمادك. ما المشكلة بالتحديد؟ نرجو
+  أن تردّ علينا وتخبرنا بها. وسيقرأ ردَّك مسؤول كبير في فريقنا.
+- `order-notes.issueLink`
+  EN: You can also write to us here: {link}
+  AR: ويمكنك أيضًا مراسلتنا من هنا: {link}
+- `order-notes.nudge`
+  EN: A reminder from us: to carry on with your order we need you to {owes}.
+  We will remind you once a day until you do.
+  AR: تذكير منا: لنواصل العمل على طلبك نحتاج منك {owes}. سنذكّرك مرة كل يوم
+  إلى أن يتم ذلك.
+- `order-notes.owes`
+  EN: reply to our last question
+  AR: الرد على سؤالنا الأخير
+
+### print-labels (50 lines, gated)
+
+- `print-labels.profile`
+  EN: Company profile
+  AR: ملف الشركة
+- `print-labels.about`
+  EN: About us
+  AR: من نحن
+- `print-labels.services`
+  EN: Our services
+  AR: خدماتنا
+- `print-labels.team`
+  EN: Our team
+  AR: فريقنا
+- `print-labels.contact`
+  EN: Contact
+  AR: تواصل معنا
+- `print-labels.credentials`
+  EN: Certificates and memberships
+  AR: الشهادات والعضويات
+- `print-labels.licence`
+  EN: Licence
+  AR: الرخصة
+- `print-labels.trn`
+  EN: Tax registration number
+  AR: رقم التسجيل الضريبي
+- `print-labels.phone`
+  EN: Phone
+  AR: الهاتف
+- `print-labels.whatsapp`
+  EN: WhatsApp
+  AR: WhatsApp
+- `print-labels.email`
+  EN: Email
+  AR: البريد الإلكتروني
+- `print-labels.web`
+  EN: Website
+  AR: الموقع الإلكتروني
+- `print-labels.address`
+  EN: Address
+  AR: العنوان
+- `print-labels.hours`
+  EN: Opening hours
+  AR: ساعات العمل
+- `print-labels.saveContact`
+  EN: Save contact
+  AR: حفظ جهة الاتصال
+- `print-labels.scanToSave`
+  EN: Scan to save
+  AR: امسح للحفظ
+- `print-labels.share`
+  EN: Share
+  AR: مشاركة
+- `print-labels.map`
+  EN: Map
+  AR: الخريطة
+- `print-labels.quote`
+  EN: Request a quote
+  AR: اطلب عرض سعر
+- `print-labels.book`
+  EN: Book an appointment
+  AR: احجز موعدًا
+- `print-labels.menu`
+  EN: See the menu
+  AR: تصفّح القائمة
+- `print-labels.consult`
+  EN: Book a consultation
+  AR: احجز استشارة
+- `print-labels.ourServices`
+  EN: What we do
+  AR: ما نقدمه
+- `print-labels.ourWork`
+  EN: Our work
+  AR: أعمالنا
+- `print-labels.viaMail`
+  EN: By email
+  AR: عبر البريد
+- `print-labels.viaWeb`
+  EN: Online
+  AR: عبر الموقع
+- `print-labels.viaWhatsApp`
+  EN: On WhatsApp
+  AR: عبر WhatsApp
+- `print-labels.viaPhone`
+  EN: By phone
+  AR: عبر الهاتف
+- `print-labels.mailAct`
+  EN: Email
+  AR: البريد
+- `print-labels.webAct`
+  EN: Website
+  AR: الموقع
+- `print-labels.quotation`
+  EN: Quotation
+  AR: عرض سعر
+- `print-labels.invoice`
+  EN: Invoice
+  AR: فاتورة
+- `print-labels.certificate`
+  EN: Certificate
+  AR: شهادة
+- `print-labels.number`
+  EN: Number
+  AR: الرقم
+- `print-labels.date`
+  EN: Date
+  AR: التاريخ
+- `print-labels.validUntil`
+  EN: Valid until
+  AR: صالح حتى
+- `print-labels.dueDate`
+  EN: Due date
+  AR: تاريخ الاستحقاق
+- `print-labels.billTo`
+  EN: To
+  AR: إلى
+- `print-labels.description`
+  EN: Description
+  AR: الوصف
+- `print-labels.qty`
+  EN: Qty
+  AR: الكمية
+- `print-labels.unitPrice`
+  EN: Unit price
+  AR: سعر الوحدة
+- `print-labels.amount`
+  EN: Amount
+  AR: المبلغ
+- `print-labels.subtotal`
+  EN: Subtotal
+  AR: المجموع الفرعي
+- `print-labels.tax`
+  EN: Tax
+  AR: الضريبة
+- `print-labels.total`
+  EN: Total
+  AR: الإجمالي
+- `print-labels.notes`
+  EN: Notes
+  AR: ملاحظات
+- `print-labels.subject`
+  EN: Subject
+  AR: الموضوع
+- `print-labels.presentedTo`
+  EN: Presented to
+  AR: مقدَّم إلى
+- `print-labels.reason`
+  EN: For
+  AR: عن
+- `print-labels.signed`
+  EN: Signature
+  AR: التوقيع
+
+### scene-chat-ui (9 lines, waiting)
+
+- `scene-chat-ui.title`
+  EN: Move the scene
+  AR: حرّك المشهد
+- `scene-chat-ui.hint`
+  EN: Say what you would like changed in the moving scene: its colour, speed
+  or density. We say it back and change nothing until you agree.
+  AR: اكتب ما تريد تغييره في المشهد المتحرك: لونه أو سرعته أو كثافته. سنعيد
+  صياغته لك، ولن نغيّر شيئاً حتى توافق.
+- `scene-chat-ui.label`
+  EN: What would you like to change?
+  AR: ما الذي تريد تغييره؟
+- `scene-chat-ui.send`
+  EN: Send
+  AR: إرسال
+- `scene-chat-ui.you`
+  EN: You
+  AR: أنت
+- `scene-chat-ui.us`
+  EN: Us
+  AR: نحن
+- `scene-chat-ui.none`
+  EN: Nothing said yet.
+  AR: لا رسائل بعد.
+- `scene-chat-ui.waiting`
+  EN: Waiting for your answer. Reply yes to go ahead, or say what to change.
+  AR: بانتظار ردّك. اكتب نعم للمتابعة، أو قل ما تريد تغييره.
+- `scene-chat-ui.round`
+  EN: Each request you confirm uses one of your included rounds.
+  AR: كل طلب تؤكده يستهلك واحدة من الجولات المشمولة في طلبك.
+
+### scene-chat (5 lines, gated)
+
+- `scene-chat.colour`
+  EN: colour
+  AR: اللون
+- `scene-chat.speed`
+  EN: speed
+  AR: السرعة
+- `scene-chat.density`
+  EN: density
+  AR: الكثافة
+- `scene-chat.outside`
+  EN: This chat moves only the colour, speed and density of the scene. I
+  cannot change that here.
+  AR: هذه المحادثة تغيّر لون المشهد وسرعته وكثافته فقط، ولا يمكنني تغيير ذلك
+  هنا.
+- `scene-chat.missing`
+  EN: This scene has no {word} setting I can move.
+  AR: ليس في هذا المشهد إعداد {word} يمكنني تغييره.
+
+### schedule-order (14 lines, gated)
 
 - `schedule-order.calendarReady`
   EN: Your posting calendar is ready: {n} posts, the first on {first}. Each
@@ -2576,6 +6133,9 @@ then add the group to `org/client-arabic/gated.json`.
   for the right to post.
   AR: للبدء، اربطوا حساباتكم الخاصة بنقرة واحدة لكل حساب: {links}. نطلب فقط
   صلاحية النشر.
+- `schedule-order.listJoin`
+  EN: {a}, {b}
+  AR: {a}، {b}
 - `schedule-order.paidAndStarting`
   EN: Your payment is received. We are setting up your posting calendar now
   and will ask you to link your accounts.
@@ -2598,11 +6158,659 @@ then add the group to `org/client-arabic/gated.json`.
   AR: تقريركم عن الفترة من {from} إلى {to}: {posts} منشورات، الوصول {reach}،
   {engagements} تفاعلًا؛ تغيّر الوصول بنسبة {reachChange} بالمئة مقارنة
   بالفترة التي سبقت بدايتنا.
+- `schedule-order.reportNoBase`
+  EN: Your report for {from} to {to}: {posts} posts, reach {reach},
+  {engagements} engagements; there is no earlier period to compare with.
+  AR: تقريركم عن الفترة من {from} إلى {to}: {posts} منشورات، الوصول {reach}،
+  {engagements} تفاعلًا؛ لا توجد مدة سابقة للمقارنة.
 - `schedule-order.silenceReminder`
   EN: The post "{id}" waits for you. If we hear nothing by {by} it goes out as
   approved. Sign in to approve it or ask for a change.
   AR: المنشور «{id}» بانتظاركم. إن لم نسمع منكم قبل {by} فسيُنشر كما هو.
   ادخلوا للموافقة أو لطلب تعديل.
+
+### sectors (151 lines, gated)
+
+- `sectors.cafe`
+  EN: Café
+  AR: مقهى
+- `sectors.roastery`
+  EN: Coffee roastery
+  AR: محمصة بن
+- `sectors.restaurant-arabic`
+  EN: Restaurant: Arabic and Levantine
+  AR: مطعم عربي وشامي
+- `sectors.restaurant-indian`
+  EN: Restaurant: Indian and Pakistani
+  AR: مطعم هندي وباكستاني
+- `sectors.restaurant-asian`
+  EN: Restaurant: East Asian
+  AR: مطعم آسيوي
+- `sectors.restaurant-italian`
+  EN: Restaurant: Italian and European
+  AR: مطعم إيطالي وأوروبي
+- `sectors.restaurant-steak`
+  EN: Restaurant: steak and grill
+  AR: مطعم مشويات وستيك
+- `sectors.restaurant-seafood`
+  EN: Restaurant: seafood
+  AR: مطعم مأكولات بحرية
+- `sectors.restaurant-vegan`
+  EN: Restaurant: healthy and plant-based
+  AR: مطعم صحي ونباتي
+- `sectors.fast-food`
+  EN: Fast food and burgers
+  AR: وجبات سريعة
+- `sectors.bakery`
+  EN: Bakery
+  AR: مخبز
+- `sectors.patisserie`
+  EN: Patisserie and cakes
+  AR: حلويات وكعك
+- `sectors.ice-cream`
+  EN: Ice cream and frozen desserts
+  AR: آيس كريم
+- `sectors.juice`
+  EN: Juice and smoothie bar
+  AR: عصائر
+- `sectors.cloud-kitchen`
+  EN: Cloud kitchen
+  AR: مطبخ سحابي
+- `sectors.bar-lounge`
+  EN: Bar and lounge
+  AR: بار ولاونج
+- `sectors.shisha`
+  EN: Shisha café
+  AR: مقهى شيشة
+- `sectors.catering`
+  EN: Catering
+  AR: تموين وضيافة
+- `sectors.sweets-dates`
+  EN: Dates, sweets and nuts
+  AR: تمور وحلويات ومكسرات
+- `sectors.clinic-general`
+  EN: General practice clinic
+  AR: عيادة عامة
+- `sectors.dental`
+  EN: Dental clinic
+  AR: عيادة أسنان
+- `sectors.aesthetic-clinic`
+  EN: Aesthetic and dermatology clinic
+  AR: عيادة جلدية وتجميل
+- `sectors.plastic-surgery`
+  EN: Plastic surgery
+  AR: جراحة تجميلية
+- `sectors.hair-transplant`
+  EN: Hair restoration clinic
+  AR: زراعة الشعر
+- `sectors.eye`
+  EN: Eye clinic and optometry
+  AR: عيادة عيون
+- `sectors.fertility`
+  EN: Fertility and women's health
+  AR: الخصوبة وصحة المرأة
+- `sectors.paediatric`
+  EN: Paediatric clinic
+  AR: عيادة أطفال
+- `sectors.orthopaedic`
+  EN: Orthopaedics and sports medicine
+  AR: عظام وطب رياضي
+- `sectors.mental-health`
+  EN: Mental health and therapy
+  AR: صحة نفسية
+- `sectors.physio`
+  EN: Physiotherapy and rehabilitation
+  AR: علاج طبيعي
+- `sectors.hospital`
+  EN: Hospital
+  AR: مستشفى
+- `sectors.pharmacy`
+  EN: Pharmacy
+  AR: صيدلية
+- `sectors.lab`
+  EN: Diagnostic laboratory and imaging
+  AR: مختبر وأشعة
+- `sectors.veterinary`
+  EN: Veterinary clinic
+  AR: عيادة بيطرية
+- `sectors.alt-medicine`
+  EN: Alternative and traditional medicine
+  AR: طب بديل
+- `sectors.nutrition`
+  EN: Nutrition and weight management
+  AR: تغذية وإدارة الوزن
+- `sectors.home-care`
+  EN: Home healthcare and nursing
+  AR: رعاية منزلية
+- `sectors.salon-women`
+  EN: Women's salon
+  AR: صالون نسائي
+- `sectors.barber`
+  EN: Barber and men's grooming
+  AR: حلاق رجالي
+- `sectors.nails-lashes`
+  EN: Nails, lashes and brows
+  AR: أظافر ورموش وحواجب
+- `sectors.spa`
+  EN: Spa and massage
+  AR: سبا ومساج
+- `sectors.hair-colour`
+  EN: Hair specialist and colourist
+  AR: تلوين وعناية بالشعر
+- `sectors.makeup`
+  EN: Make-up artist and bridal
+  AR: مكياج وعرائس
+- `sectors.cosmetics-brand`
+  EN: Cosmetics and skincare brand
+  AR: مستحضرات تجميل
+- `sectors.gym`
+  EN: Gym and fitness club
+  AR: نادي رياضي
+- `sectors.boutique-fitness`
+  EN: Boutique studio (pilates, yoga)
+  AR: استوديو لياقة
+- `sectors.martial-arts`
+  EN: Martial arts and combat
+  AR: فنون قتالية
+- `sectors.personal-training`
+  EN: Personal training and coaching
+  AR: تدريب شخصي
+- `sectors.sports-academy`
+  EN: Sports academy
+  AR: أكاديمية رياضية
+- `sectors.pizza`
+  EN: Pizza restaurant
+  AR: مطعم بيتزا
+- `sectors.burgers`
+  EN: Burger restaurant
+  AR: مطعم برجر
+- `sectors.shawarma`
+  EN: Shawarma and grills
+  AR: شاورما ومشويات
+- `sectors.fried-chicken`
+  EN: Fried chicken and sandwiches
+  AR: دجاج مقلي وساندويتش
+- `sectors.sushi`
+  EN: Japanese and sushi
+  AR: مطعم ياباني وسوشي
+- `sectors.emirati`
+  EN: Emirati cuisine
+  AR: المطبخ الإماراتي
+- `sectors.lebanese`
+  EN: Lebanese and Levantine
+  AR: مطعم لبناني وشامي
+- `sectors.chinese`
+  EN: Chinese and dim sum
+  AR: مطعم صيني
+- `sectors.thai-viet`
+  EN: Thai and Vietnamese
+  AR: مطعم تايلندي وفيتنامي
+- `sectors.mexican`
+  EN: Mexican and Latin
+  AR: مطعم مكسيكي
+- `sectors.turkish-persian`
+  EN: Turkish and Persian
+  AR: مطعم تركي وإيراني
+- `sectors.french-fine`
+  EN: French and European fine kitchen
+  AR: مطبخ فرنسي وأوروبي
+- `sectors.brunch`
+  EN: Breakfast and brunch
+  AR: فطور وبرانش
+- `sectors.specialty-coffee`
+  EN: Specialty coffee bar
+  AR: قهوة مختصة
+- `sectors.nightclub`
+  EN: Club and nightlife venue
+  AR: ملهى ليلي
+- `sectors.legal-corporate`
+  EN: Law: corporate and commercial
+  AR: محاماة: شركات وتجارة
+- `sectors.legal-family`
+  EN: Law: family and personal status
+  AR: محاماة: أحوال شخصية
+- `sectors.legal-criminal`
+  EN: Law: criminal and litigation
+  AR: محاماة: القضايا الجنائية والتقاضي
+- `sectors.legal-property`
+  EN: Law: property and employment
+  AR: محاماة: عقارات وعمل
+- `sectors.dental-ortho`
+  EN: Dental: orthodontics and aligners
+  AR: تقويم الأسنان
+- `sectors.dental-implants`
+  EN: Dental: implants and cosmetic
+  AR: زراعة وتجميل الأسنان
+- `sectors.dental-kids`
+  EN: Dental: paediatric
+  AR: أسنان الأطفال
+- `sectors.dermatology`
+  EN: Dermatology (medical skin)
+  AR: الأمراض الجلدية
+- `sectors.ent-cardio`
+  EN: ENT, cardiology and internal medicine
+  AR: طب الأنف والأذن والحنجرة (ENT) وأمراض القلب والباطنة
+- `sectors.service-centre-brand`
+  EN: Brand service centre
+  AR: مركز خدمة الوكيل
+- `sectors.rental-luxury-subscription`
+  EN: Car subscription
+  AR: اشتراك سيارات
+- `sectors.broker`
+  EN: Real estate brokerage
+  AR: وساطة عقارية
+- `sectors.developer`
+  EN: Property developer
+  AR: مطور عقاري
+- `sectors.holiday-homes`
+  EN: Holiday homes operator
+  AR: بيوت العطلات
+- `sectors.property-management`
+  EN: Property management
+  AR: إدارة العقارات
+- `sectors.interior-design`
+  EN: Interior design and fit-out
+  AR: تصميم داخلي وتشطيب
+- `sectors.cleaning`
+  EN: Cleaning services
+  AR: خدمات تنظيف
+- `sectors.maintenance`
+  EN: Maintenance and handyman
+  AR: صيانة
+- `sectors.ac-plumbing`
+  EN: AC, plumbing and electrical
+  AR: تكييف (AC) وسباكة وكهرباء
+- `sectors.pest`
+  EN: Pest control
+  AR: مكافحة حشرات
+- `sectors.landscaping`
+  EN: Landscaping and pools
+  AR: حدائق ومسابح
+- `sectors.moving`
+  EN: Moving and storage
+  AR: نقل وتخزين
+- `sectors.contracting`
+  EN: Building contractor
+  AR: مقاولات
+- `sectors.laundry`
+  EN: Laundry and dry cleaning
+  AR: مغسلة
+- `sectors.maids`
+  EN: Domestic helper agency
+  AR: مكتب عمالة منزلية
+- `sectors.dealer-new`
+  EN: New car dealer
+  AR: وكيل سيارات
+- `sectors.dealer-used`
+  EN: Used car dealer
+  AR: سيارات مستعملة
+- `sectors.rental`
+  EN: Car rental
+  AR: تأجير سيارات
+- `sectors.garage`
+  EN: Garage and servicing
+  AR: ورشة سيارات
+- `sectors.detailing`
+  EN: Car wash and detailing
+  AR: غسيل وتلميع سيارات
+- `sectors.spare-parts`
+  EN: Spare parts and tyres
+  AR: قطع غيار وإطارات
+- `sectors.bikes-boats`
+  EN: Motorbikes and marine
+  AR: دراجات نارية وقوارب
+- `sectors.fashion-women`
+  EN: Fashion: women and modest wear
+  AR: أزياء نسائية وعبايات
+- `sectors.fashion-men`
+  EN: Fashion: men, kandura and tailoring
+  AR: أزياء رجالية وخياطة
+- `sectors.fashion-kids`
+  EN: Children's wear and toys
+  AR: ملابس وألعاب أطفال
+- `sectors.jewellery`
+  EN: Jewellery and watches
+  AR: مجوهرات وساعات
+- `sectors.perfume`
+  EN: Perfumes and oud
+  AR: عطور وعود
+- `sectors.footwear-bags`
+  EN: Footwear and bags
+  AR: أحذية وحقائب
+- `sectors.furniture`
+  EN: Furniture and home decor
+  AR: أثاث وديكور
+- `sectors.electronics`
+  EN: Electronics and mobile phones
+  AR: إلكترونيات وهواتف
+- `sectors.supermarket`
+  EN: Supermarket and grocery
+  AR: سوبرماركت وبقالة
+- `sectors.specialty-food`
+  EN: Specialty food shop
+  AR: متجر أغذية متخصصة
+- `sectors.florist`
+  EN: Florist and gifts
+  AR: زهور وهدايا
+- `sectors.books-stationery`
+  EN: Books and stationery
+  AR: كتب وقرطاسية
+- `sectors.sports-goods`
+  EN: Sports and outdoor goods
+  AR: معدات رياضية
+- `sectors.pets`
+  EN: Pet shop and supplies
+  AR: مستلزمات حيوانات
+- `sectors.optical`
+  EN: Optical retail
+  AR: نظارات
+- `sectors.online-store`
+  EN: Online-only store
+  AR: متجر إلكتروني
+- `sectors.hardware`
+  EN: Hardware and building materials
+  AR: أدوات ومواد بناء
+- `sectors.art-craft`
+  EN: Art, craft and photography supplies
+  AR: مستلزمات الفنون والحرف والتصوير
+- `sectors.nursery`
+  EN: Nursery and early years
+  AR: حضانة
+- `sectors.school`
+  EN: School
+  AR: مدرسة
+- `sectors.tutoring`
+  EN: Tutoring and learning centre
+  AR: مركز تعليمي
+- `sectors.language`
+  EN: Language institute
+  AR: معهد لغات
+- `sectors.training`
+  EN: Professional training institute
+  AR: معهد تدريب
+- `sectors.university`
+  EN: College and university
+  AR: جامعة وكلية
+- `sectors.arts-classes`
+  EN: Music, art and dance classes
+  AR: فنون وموسيقى
+- `sectors.driving`
+  EN: Driving school
+  AR: مدرسة قيادة
+- `sectors.law`
+  EN: Law firm and legal consultancy
+  AR: مكتب محاماة
+- `sectors.audit-tax`
+  EN: Audit, accounting and tax
+  AR: تدقيق ومحاسبة وضرائب
+- `sectors.consultancy`
+  EN: Management consultancy
+  AR: استشارات إدارية
+- `sectors.business-setup`
+  EN: Business set-up and PRO
+  AR: تأسيس الشركات وخدمات PRO
+- `sectors.marketing-agency`
+  EN: Marketing and creative agency
+  AR: وكالة تسويق
+- `sectors.recruitment`
+  EN: Recruitment and staffing
+  AR: توظيف
+- `sectors.architecture`
+  EN: Architecture and engineering
+  AR: هندسة ومعمار
+- `sectors.insurance`
+  EN: Insurance broker or agency
+  AR: وساطة تأمين
+- `sectors.exchange`
+  EN: Money exchange and remittance
+  AR: صرافة وتحويلات
+- `sectors.wealth`
+  EN: Wealth, brokerage and funds
+  AR: إدارة ثروات
+- `sectors.hotel`
+  EN: Hotel
+  AR: فندق
+- `sectors.resort`
+  EN: Resort and beach club
+  AR: منتجع
+- `sectors.hotel-apartments`
+  EN: Hotel apartments
+  AR: شقق فندقية
+- `sectors.tour-operator`
+  EN: Tour operator and travel agency
+  AR: سياحة وسفر
+- `sectors.desert-marine`
+  EN: Desert, marine and activity tours
+  AR: رحلات وأنشطة
+- `sectors.wedding-venue`
+  EN: Wedding and event venue
+  AR: قاعة أفراح وفعاليات
+- `sectors.event-organiser`
+  EN: Event organiser and management
+  AR: تنظيم فعاليات
+- `sectors.photo-video`
+  EN: Photography and video production
+  AR: تصوير وإنتاج
+- `sectors.entertainment`
+  EN: Entertainment and attractions
+  AR: ترفيه ومعالم
+- `sectors.software`
+  EN: Software and app studio
+  AR: برمجيات وتطبيقات
+- `sectors.it-support`
+  EN: IT support and managed services
+  AR: دعم تقنية المعلومات (IT) والخدمات المُدارة
+- `sectors.telecom-iot`
+  EN: Telecom, security and smart systems
+  AR: اتصالات وأنظمة ذكية
+- `sectors.courier`
+  EN: Courier and delivery
+  AR: توصيل وشحن
+- `sectors.freight`
+  EN: Freight and shipping
+  AR: شحن ونقل بضائع
+- `sectors.warehousing`
+  EN: Warehousing and fulfilment
+  AR: مستودعات
+- `sectors.printing`
+  EN: Printing and signage
+  AR: طباعة ولوحات
+- `sectors.manufacturing`
+  EN: Light manufacturing and trading
+  AR: تصنيع وتجارة
+- `sectors.religious-charity`
+  EN: Charity and community
+  AR: جمعيات خيرية ومجتمعية
+- `sectors.childcare-services`
+  EN: Family and kids services
+  AR: خدمات عائلية
+
+### service-chats (8 lines, waiting)
+
+- `service-chats.name.website`
+  EN: Website
+  AR: الموقع الإلكتروني
+- `service-chats.name.logo`
+  EN: Logo and identity (business cards, email signatures, stamps)
+  AR: الشعار والهوية البصرية (بطاقات الأعمال وتوقيعات البريد والأختام)
+- `service-chats.name.social-content`
+  EN: Social media content creation
+  AR: إنشاء محتوى وسائل التواصل الاجتماعي
+- `service-chats.name.seo-geo`
+  EN: SEO, GEO and related services
+  AR: تحسين محركات البحث (SEO) و(GEO) والخدمات ذات الصلة
+- `service-chats.name.social-campaigns`
+  EN: Social media scheduling and campaign management
+  AR: جدولة المحتوى وإدارة الحملات على وسائل التواصل الاجتماعي
+- `service-chats.name.ugc`
+  EN: UGC
+  AR: محتوى صنّاع المحتوى (UGC)
+- `service-chats.name.photography`
+  EN: Photography
+  AR: التصوير الفوتوغرافي
+- `service-chats.name.videography`
+  EN: Videography
+  AR: التصوير بالفيديو
+
+### service-names (1 line, gated)
+
+- `service-names.social-content-scheduling`
+  EN: Social media content and scheduling
+  AR: محتوى وسائل التواصل الاجتماعي وجدولته
+
+### services (9 lines, waiting)
+
+- `services.search-optimisation.name`
+  EN: SEO, GEO, AEO, AIO and SXO
+  AR: SEO وGEO وAEO وAIO وSXO
+- `services.search-optimisation.d0`
+  EN: SEO: Ranking in Google search results.
+  AR: SEO: الظهور في نتائج بحث Google.
+- `services.search-optimisation.d1`
+  EN: GEO: Being named in the answers that chat assistants give.
+  AR: GEO: أن يُذكر اسمك في الإجابات التي تقدمها المساعدات الذكية.
+- `services.search-optimisation.d2`
+  EN: AEO: Your answer shown directly when people ask a question.
+  AR: AEO: أن تظهر إجابتك مباشرة عندما يطرح الناس سؤالهم.
+- `services.search-optimisation.d3`
+  EN: AIO: Appearing in the summary Google shows above its results.
+  AR: AIO: الظهور في الملخص الذي يعرضه Google أعلى نتائجه.
+- `services.search-optimisation.d4`
+  EN: SXO: The page people land on answers them and leads them to get in
+  touch.
+  AR: SXO: أن تجيب الصفحة التي يصل إليها الزائر عن سؤاله وتقوده إلى التواصل.
+- `services.logo.name`
+  EN: Logo & Brand Identity
+  AR: الشعار والهوية البصرية
+- `services.website.name`
+  EN: Website Design & Build
+  AR: تصميم وبناء المواقع
+- `services.profile.name`
+  EN: Company Profile & Business Kit
+  AR: ملف الشركة وأدوات الأعمال
+
+### setup-choices (25 lines, waiting)
+
+- `setup-choices.offers.legend`
+  EN: Prices or special offers in the campaign
+  AR: الأسعار أو العروض الخاصة في الحملة
+- `setup-choices.offers.yes`
+  EN: Yes, show them
+  AR: نعم، تُعرض
+- `setup-choices.offers.no`
+  EN: No, leave them out
+  AR: لا، لا تُعرض
+- `setup-choices.leads.legend`
+  EN: Where interested people are sent
+  AR: وجهة المهتمين
+- `setup-choices.leads.whatsapp`
+  EN: My WhatsApp
+  AR: WhatsApp الخاص بي
+- `setup-choices.leads.platform`
+  EN: Messages kept on the platform
+  AR: الرسائل على المنصة نفسها
+- `setup-choices.focus.legend`
+  EN: Where to focus
+  AR: نطاق الاستهداف
+- `setup-choices.focus.emirate`
+  EN: The emirate of my trade licence
+  AR: الإمارة المذكورة في رخصتي التجارية
+- `setup-choices.focus.uae`
+  EN: The whole UAE
+  AR: دولة الإمارات العربية المتحدة كاملة
+- `setup-choices.messages.legend`
+  EN: Messages
+  AR: الرسائل
+- `setup-choices.messages.agency`
+  EN: The agency replies
+  AR: تتولى الوكالة الرد
+- `setup-choices.messages.client`
+  EN: I reply
+  AR: أتولى الرد بنفسي
+- `setup-choices.comments.legend`
+  EN: Comments from the audience
+  AR: تعليقات الجمهور
+- `setup-choices.comments.agency`
+  EN: The agency replies
+  AR: تتولى الوكالة الرد
+- `setup-choices.comments.client`
+  EN: I reply
+  AR: أتولى الرد بنفسي
+- `setup-choices.consider`
+  EN: Consider Arabic for content creation
+  AR: النظر في إنتاج محتوى باللغة العربية
+- `setup-choices.item.pages-and-profiles`
+  EN: Pages and profiles
+  AR: الصفحات والحسابات
+- `setup-choices.item.advertising-accounts`
+  EN: Advertising accounts
+  AR: الحسابات الإعلانية
+- `setup-choices.item.analytics-and-tags`
+  EN: Analytics and tags
+  AR: التحليلات والوسوم
+- `setup-choices.item.search-console`
+  EN: Search console
+  AR: أداة بحث الموقع
+- `setup-choices.item.website-and-domain`
+  EN: Website and domain
+  AR: الموقع الإلكتروني والنطاق
+- `setup-choices.item.store-and-product-feed`
+  EN: Store and product feed
+  AR: المتجر وقائمة المنتجات
+- `setup-choices.item.customer-list-and-email`
+  EN: Customer list and email
+  AR: قائمة العملاء والبريد الإلكتروني
+- `setup-choices.item.crm-and-messaging`
+  EN: CRM and messaging platforms
+  AR: أنظمة إدارة العملاء ومنصات المراسلة
+- `setup-choices.item.brand-files`
+  EN: The brand's own files
+  AR: ملفات العلامة التجارية
+
+### social-report-roi (11 lines, gated)
+
+- `social-report-roi.reachNone`
+  EN: reach: not measurable yet, the platforms have sent no count
+  AR: الوصول: لا يمكن قياسه بعد، فلم ترسل المنصات أي رقم
+- `social-report-roi.reachAlone`
+  EN: reach {reach}, there is no earlier period to compare with
+  AR: الوصول {reach}، لا توجد مدة سابقة للمقارنة
+- `social-report-roi.reachChanged`
+  EN: reach changed by {change} per cent against the period before we started,
+  to {reach}
+  AR: تغيّر الوصول بنسبة {change} بالمئة مقارنة بالفترة التي سبقت بدايتنا،
+  ليبلغ {reach}
+- `social-report-roi.clicksNoPosts`
+  EN: link clicks: not measurable yet, nothing was posted in the period
+  AR: نقرات الروابط: لا يمكن قياسها بعد، فلم يُنشر شيء في الفترة
+- `social-report-roi.clicksNone`
+  EN: link clicks: the platforms recorded none
+  AR: نقرات الروابط: لم تسجّل المنصات أي نقرة
+- `social-report-roi.clickOne`
+  EN: 1 link click
+  AR: عدد النقرات على الروابط: 1
+- `social-report-roi.clicksMany`
+  EN: {n} link clicks
+  AR: عدد النقرات على الروابط: {n}
+- `social-report-roi.enquiriesNone`
+  EN: Enquiries: not measurable yet. We only know the enquiries you tell us
+  about; send us the number you counted and we will add it.
+  AR: الاستفسارات: لا يمكن قياسها بعد، فنحن لا نعرف إلا ما تخبروننا به؛ أرسلوا
+  لنا العدد الذي سجلتموه ونضيفه.
+- `social-report-roi.enquiriesOne`
+  EN: What you told us: 1 enquiry.
+  AR: ما أخبرتمونا به: عدد الاستفسارات 1.
+- `social-report-roi.enquiriesMany`
+  EN: What you told us: {n} enquiries.
+  AR: ما أخبرتمونا به: عدد الاستفسارات {n}.
+- `social-report-roi.report`
+  EN: Your report for {from} to {to}. What we posted: {posts}. What the
+  platforms recorded: {reach}; {eng}; {clicks}. {enq} These are counts of
+  activity, not money earned, and they cannot show that a post caused an
+  enquiry.
+  AR: تقريركم عن الفترة من {from} إلى {to}. ما نشرناه: عدد المنشورات {posts}.
+  ما سجّلته المنصات: {reach}؛ عدد التفاعلات: {eng}؛ {clicks}. {enq} هذه أعداد
+  للنشاط وليست مبالغ محصّلة، ولا تثبت أن منشورًا بعينه جلب استفسارًا.
 
 ### social (42 lines, gated)
 
@@ -2772,9 +6980,91 @@ then add the group to `org/client-arabic/gated.json`.
   EN: Your order
   AR: طلبك
 
+### support-answer (5 lines, gated)
+
+- `support-answer.daysOne`
+  EN: 1 working day
+  AR: يوم عمل واحد
+- `support-answer.daysTwo`
+  EN: {n} working days
+  AR: يومَي عمل ({n})
+- `support-answer.daysFew`
+  EN: {n} working days
+  AR: ‏{n} أيام عمل
+- `support-answer.daysMany`
+  EN: {n} working days
+  AR: ‏{n} يوم عمل
+- `support-answer.management`
+  EN: This needs a decision from MubinFlow's management; you will hear back
+  within {days}.
+  AR: يحتاج هذا الأمر إلى قرار من إدارة MubinFlow، وسيصلك الرد خلال {days}.
+
+### support-decide (2 lines, gated)
+
+- `support-decide.approve`
+  EN: Management has approved your request. We will carry it out and write to
+  you with the details.
+  AR: وافقت الإدارة على طلبك. سننفذه ونراسلك بالتفاصيل.
+- `support-decide.decline`
+  EN: Management has looked at your request and cannot approve it. Everything
+  agreed in your order stays as it is.
+  AR: نظرت الإدارة في طلبك وتعذّرت الموافقة عليه. ويبقى كل ما اتُّفق عليه في
+  طلب الخدمة كما هو.
+
+### support-entry (2 lines, gated)
+
+- `support-entry.ack`
+  EN: We have your message and will reply by e-mail.
+  AR: وصلتنا رسالتك وسنردّ عليك بالبريد الإلكتروني.
+- `support-entry.forward`
+  EN: Support entry {id}: {body}
+  AR: طلب دعم {id}: {body}
+
+### terms-plain (11 lines, gated)
+
+- `terms-plain.chat_1`
+  EN: We do the work you selected and asked for in the order chat.
+  AR: يُنفَّذ العمل وفق ما اخترتَه وطلبتَه في المحادثة.
+- `terms-plain.record_1`
+  EN: The chat is kept as the record of what you selected.
+  AR: تُحفظ المحادثة سجلًّا لما اخترتَه وطلبتَه.
+- `terms-plain.record_2`
+  EN: It cannot be changed after you pay.
+  AR: ولا يمكن تغييرها بعد الدفع.
+- `terms-plain.record_3`
+  EN: We check our delivery against it.
+  AR: ونتحقق من التسليم بالرجوع إليها.
+- `terms-plain.revision_1`
+  EN: The price includes two revision rounds.
+  AR: يشمل السعر جولتي تعديل.
+- `terms-plain.revision_2`
+  EN: Your feedback must be clear: name the points to change.
+  AR: يجب أن تكون ملاحظاتك واضحة: حدّد النقاط المطلوب تغييرها.
+- `terms-plain.change_1`
+  EN: Anything more is a paid new order.
+  AR: أي طلب إضافي هو طلب جديد مدفوع.
+- `terms-plain.change_2`
+  EN: You pay for it before the work starts.
+  AR: تدفع قيمته قبل بدء العمل.
+- `terms-plain.money_1`
+  EN: Payments are not refunded.
+  AR: لا تُرَدّ المبالغ المدفوعة.
+- `terms-plain.money_2`
+  EN: We give no credits.
+  AR: ولا نمنح أرصدة.
+- `terms-plain.law_1`
+  EN: Where a law gives you a right, the law applies.
+  AR: وحيثما يمنحك القانون حقًّا، يسري القانون.
+
+### watermark (1 line, gated)
+
+- `watermark.mark`
+  EN: MubinFlow · Concept preview
+  AR: MubinFlow · معاينة
+
 ## B. In the app messages (apps/web/src/messages/)
 
-160 lines sit in gated parts; 1283 lines sit in parts with no gate record at
+160 lines sit in gated parts; 1289 lines sit in parts with no gate record at
 all and are served as they are. Lines per part:
 
 - app: 62
@@ -2790,7 +7080,7 @@ all and are served as they are. Lines per part:
 - health: 73
 - me.account: 6
 - me.adsFigures: 22
-- me.adsPreview: 23
+- me.adsPreview: 28
 - me.agent: 2
 - me.ask: 6
 - me.chat: 18
@@ -2816,7 +7106,7 @@ all and are served as they are. Lines per part:
 - payFirst: 9
 - refusal: 33
 - services: 3
-- shell: 8
+- shell: 9
 - signIn: 26
 - signup: 59
 - standing: 12
@@ -3085,608 +7375,3 @@ Each group is moved into org/client-arabic/ and then gated.
 Queued by tools/lib/arabic-scope.mjs. The English is the nearest
 English text in the same file (a reading aid, not a guarantee).
 Large site sets are gated per site, not per string.
-
-### ads order messages to clients (79 strings in 11 files)
-
-- `packages/worker-service/src/ads-close.ts`: 2 strings
-    ask us for a new one. | تم إغلاق طلب الإعلانات، فأوقفنا كل إعلان كان يعمل.
-    لن يُصرف 
-    ask us for a new one. | أي مبلغ آخر. لن يبدأ شيء من جديد إلا إذا طلبتم منا
-    طلباً جديداً.
-- `packages/worker-service/src/ads-commerce.ts`: 2 strings
-    and it stays paused until you ask us to start it. | سعراً أو صورة أو
-    مخزوناً صالحاً
-    and it stays paused until you ask us to start it. | زيادة، ويبقى متوقفاً
-    إلى أن تطلبوا منا بدأه.
-- `packages/worker-service/src/ads-core.ts`: 4 strings
-    link your own ad accounts | ربط حساباتكم الإعلانية الخاصة
-    approve your ads or tell us what to change | الموافقة على إعلاناتكم أو
-    إخبارنا بما نغيّره
-    approve your ad budget | الموافقة على ميزانية 
-    approve your ad budget | إعلاناتكم
-- `packages/worker-service/src/ads-crisis.ts`: 19 strings
-    never again | أسوأ
-    never again | اسوأ
-    never again | مقرف
-    never again | فاشل
-    never again | لن أعود
-    before anything is said in public. | يتضمن ادعاءات جدية. لا يُصرف شيء جديد
-    ولا يخرج أي رد تلقائي. 
-    before anything is said in public. | خطتنا الآن: صوت هادئ واحد وعبارة
-    واضحة واحدة؛ لا نخفي النقد 
-    before anything is said in public. | الصادق (نخفي فقط الإساءة والرسائل
-    المزعجة والبيانات الشخصية)؛ 
-    before anything is said in public. | ونحفظ الأدلة مع أوقاتها. نرجو أن
-    تقرؤوا التعليقات وتخبرونا 
-    (none) | بالعبارة التي تريدونها. لا يعود شيء من تلقاء نفسه: حين يهدأ 
-    (none) | الوضع أخبرونا من التطبيق فتعود إعلاناتكم وردودكم. الصمت لا 
-    (none) | يعيدها أبداً.
-    (none) | الارتفاع كبير، فنرجو أن تردوا علينا اليوم.
-    (none) | الموضوع حساس: نرجو أن تحدثونا قبل أي كلام علني.
-    and are trying again. We will tell you when it is done. | ونعيد المحاولة.
-    سنخبركم عند الانتهاء.
-    amount you approved, and automatic replies resume. | شكراً لكم: رفعتم
-    الإيقاف. تعود إعلاناتكم ضمن المبلغ الذي وافقتم 
-    amount you approved, and automatic replies resume. | عليه وتُستأنف الردود
-    التلقائية.
-    nothing restarts yet. | شكراً لكم: رُفع ذلك الإيقاف. ما زال آخر مفتوحاً،
-    فلا يعود شيء 
-    nothing restarts yet. | بعد.
-- `packages/worker-service/src/ads-listen.ts`: 12 strings
-    No share of voice this week: nothing was | لا حصة حضور بعد: سمّوا منافساً
-    واحداً على الأقل.
-    No share of voice this week: nothing was | لا حصة حضور هذا الأسبوع: بحث
-    أحد المنافسين لم يُختبر بعد.
-    No share of voice this week: nothing was | لا حصة حضور هذا الأسبوع: لم
-    يُحصَ شيء.
-    Against last week this is within normal weekly movement. | مقارنة بالأسبوع
-    الماضي، هذا ضمن التذبذب الأسبوعي المعتاد.
-    Against last week this is within normal weekly movement. | ارتفعت
-    Against last week this is within normal weekly movement. | انخفضت
-    reliable enough yet. | لا نعرض تقسيماً للمشاعر هذا الأسبوع: قراءتنا ليست
-    موثوقة بعد.
-    (read by hand: this is a guide, not a count) | (تُقرأ يدوياً: هذا مؤشر
-    وليس 
-    (read by hand: this is a guide, not a count) | عدّاً)
-    no public mentions this week. | إشارة عامة هذا الأسبوع.
-    mentions we could find, not every mention. | عدد الإشارات العامة لعلامتكم
-    ولمنافسيكم الذين سمّيتموهم: 
-    mentions we could find, not every mention. | إشارات عامة استطعنا إيجادها،
-    وليست كل ما قيل.
-- `packages/worker-service/src/ads-order-texts.ts`: 16 strings
-    and will ask you to link your own ad accounts. | استلمنا دفعتكم. نجهّز
-    الآن خدمة إعلاناتكم وسنطلب منكم ربط 
-    and will ask you to link your own ad accounts. | حساباتكم الإعلانية
-    الخاصة.
-    To start, link your own ad accounts with one tap each: | للبدء، اربطوا
-    حساباتكم الإعلانية الخاصة بنقرة واحدة لكل حساب: 
-    started or spent before then. | تبدأ خدمة الإعلانات بعد إتمام الدفع. لن
-    يبدأ شيء ولن يُصرف شيء 
-    started or spent before then. | قبل ذلك.
-    approved this way: you approve it yourself. | كما عُرضت. أما المبلغ فلا
-    يُعتمد بهذه الطريقة أبدًا: أنتم من 
-    approved this way: you approve it yourself. | توافقون عليه.
-    Nothing is spent until you approve. | حملاتكم جاهزة ومتوقفة. لبدئها سجّلوا
-    الدخول ووافقوا على 
-    Nothing is spent until you approve. | منصة. هذه ميزانيتكم الخاصة وتُدفع
-    للمنصات. لن يُصرف شيء قبل 
-    Nothing is spent until you approve. | موافقتكم.
-    They pause by themselves at that amount. | درهم. تتوقف تلقائيًا عند هذا
-    المبلغ.
-    Nothing is spent beyond what you approved. | لم نتمكن من إتمام خطوة في
-    إعداد إعلاناتكم ونعمل على إصلاحها. 
-    Nothing is spent beyond what you approved. | لن يُصرف شيء يتجاوز ما وافقتم
-    عليه.
-    Please fill it in, so we can start your ads service. | استلمنا دفعتكم، لكن
-    نموذج إعلاناتكم لم يُملأ بعد. يرجى ملؤه 
-    Please fill it in, so we can start your ads service. | حتى نتمكن من بدء
-    خدمة إعلاناتكم.
-    link an ad account that belongs to you. | لم نستخدمه ولم يبدأ أو يُصرف
-    شيء. يرجى ربط حساب إعلانات يخصكم.
-- `packages/worker-service/src/ads-preflight.ts`: 6 strings
-    will show what works. You decide which ads to approve. | قبل صرف أي مبلغ،
-    قرأت إعلاناتكم قارئات آلية.
-    will show what works. You decide which ads to approve. | تُعرض الإعلانات
-    في كل منصة من الأفضل إلى الأقل.
-    will show what works. You decide which ads to approve. | الإعلان الذي
-    يتضمن ادعاءً لا نقبل نشره، مثل 
-    will show what works. You decide which ads to approve. | وعد بنتائج، يُعرض
-    أخيراً، ونقترح أن تطلبوا منا تغييره.
-    will show what works. You decide which ads to approve. | هذه نصيحة وليست
-    وعداً بنتائج: القارئات آليات، وأرقامكم أنتم 
-    (none) | وحدها تبيّن ما ينفع. القرار لكم في أي الإعلانات توافقون عليه.
-- `packages/worker-service/src/ads-preview.ts`: 5 strings
-    Fresh and made for you. Order | طازج ومصنوع لكم. اطلبوا اليوم.
-    the platforms; nothing is spent until you approve it. | للموافقة على إعلان
-    أو إخبارنا بما نغيّره. الميزانية ميزانيتكم 
-    the platforms; nothing is spent until you approve it. | الخاصة وتُدفع
-    للمنصات، ولن يُصرف شيء قبل موافقتكم.
-    new ad instead. | استُخدم تعديلا هذا الإعلان. يسعدنا أن نصنع لكم إعلاناً
-    جديداً 
-    new ad instead. | بدلاً منه.
-- `packages/worker-service/src/ads-replies.ts`: 1 strings
-    Thank you, we are glad you wrote. | شكرا لك، يسعدنا تواصلك.
-- `packages/worker-service/src/ads-report.ts`: 7 strings
-    people reached | وصلنا إلى
-    people reached | نقرات
-    people reached | نتائج
-    people reached | جديد
-    people reached | ارتفاع
-    people reached | انخفاض
-    show none. | حيث تغيب أرقام سابقة لا نعرض شيئاً.
-- `packages/worker-service/src/ads-run.ts`: 5 strings
-    They pause by themselves at that amount; nothing goes beyond it. | تتوقف
-    الحملات تلقائياً عند هذا المبلغ ولا يُصرف شيء فوقه.
-    you before they start again. | ميزانيتكم. نعمل على إصلاح ذلك وسنخبركم قبل
-    أن تعود.
-    when one more day could pass the amount. | هذه المنصة لا تستطيع الالتزام
-    بمبلغ إجمالي بنفسها، فنوقفها 
-    when one more day could pass the amount. | حين قد يتجاوز يوم آخر المبلغ.
-    (none) | درهماً التي وافقتم عليها. لن يُصرف شيء آخر.
-
-### app pages and labels (not edited here) (215 strings in 12 files)
-
-- `apps/web/src/app/client/finish/[job]/page.tsx`: 3 strings
-- `apps/web/src/app/client/orders/page.tsx`: 1 strings
-- `apps/web/src/app/client/setup/page.tsx`: 4 strings
-- `apps/web/src/app/client/study/page.tsx`: 25 strings
-- `apps/web/src/app/gallery/copy.ts`: 85 strings
-- `apps/web/src/app/owner/layout.tsx`: 1 strings
-- `apps/web/src/app/owner/reports/page.tsx`: 1 strings
-- `apps/web/src/app/start/ads/page.tsx`: 50 strings
-- `apps/web/src/app/start/social/page.tsx`: 41 strings
-- `apps/web/src/components/app/language-switch.tsx`: 1 strings
-- `apps/web/src/components/lang-switch.tsx`: 1 strings
-- `apps/web/src/lib/pwa.ts`: 2 strings
-
-### intake questions and options (528 strings in 15 files)
-
-- `org/intake/conversion.json`: 43 strings
-- `org/intake/email-and-messaging.json`: 44 strings
-- `org/intake/logo-identity.json`: 49 strings
-- `org/intake/organic-social.json`: 46 strings
-- `org/intake/paid-search.json`: 44 strings
-- `org/intake/paid-social.json`: 47 strings
-- `org/intake/paid.json`: 47 strings
-- `org/intake/search-keywords.json`: 43 strings
-- `org/intake/search-optimisation.json`: 49 strings
-- `org/intake/website.json`: 53 strings
-- `org/service-chats.json`: 8 strings
-- `org/services.json`: 13 strings
-- `packages/contract/src/marketing-product-client.ts`: 25 strings
-- `packages/contract/src/marketing-product.ts`: 13 strings
-- `packages/engine/src/marketing/expectation.ts`: 4 strings
-
-### messages and labels the code writes to clients (26 strings in 6 files)
-
-- `packages/contract/src/marketing-ads-form.ts`: 0 strings
-- `packages/finish-editor/src/controls.ts`: 4 strings
-    (none) | السطوع
-    (none) | التباين
-    Colour strength | قوة اللون
-    Colour strength | الدفء
-- `packages/host-prod/src/ads-replies-door.ts`: 2 strings
-    A message on your ads needs | هناك رسالة على إعلاناتكم تحتاج
-    A message on your ads needs | عليها. يرجى قراءتها والرد بكلماتكم.
-- `packages/marketing/src/marketing/services/scene-chat.ts`: 5 strings
-    (none) | اللون
-    (none) | السرعة
-    (none) | الكثافة
-    density of the scene. I cannot change that here. | هذه المحادثة تغيّر لون
-    المشهد وسرعته وكثافته فقط، ولا يمكنني 
-    density of the scene. I cannot change that here. | تغيير هذا الطلب هنا.
-- `packages/worker-service/src/logo-readme.ts`: 8 strings
-    guide/ how to point your domain and set up hosting. | حقيبة شعارك
-    guide/ how to point your domain and set up hosting. | logo/ شعارك. استخدمه
-    على لافتتك وعبواتك وموقعك وصفحاتك.
-    guide/ how to point your domain and set up hosting. | business-cards/
-    مسودات بطاقات العمل. سلّمها إلى المطبعة.
-    guide/ how to point your domain and set up hosting. | signature/ توقيع
-    بريدك الإلكتروني. الصقه في إعدادات بريدك.
-    guide/ how to point your domain and set up hosting. | stamp/ تصميم ختم
-    شركتك، دائري ومستطيل، بالأزرق وبالأسود.
-    guide/ how to point your domain and set up hosting. | سلّمه إلى صانع
-    الأختام الذي تختاره؛ وهو ليس ختمًا
-    (none) | رسميًا.
-    (none) | guide/ كيفية ربط نطاقك وإعداد الاستضافة.
-- `packages/worker-service/src/social-report-roi.ts`: 7 strings
-    reach: not measurable yet, the platforms have sent no count | الوصول: لا
-    يمكن قياسه بعد، فلم ترسل المنصات أي رقم
-    link clicks: not measurable yet, nothing was posted in the period | نقرات
-    الروابط: لا يمكن قياسها بعد، فلم يُنشر شيء في الفترة
-    link clicks: the platforms recorded none | نقرات الروابط: لم تسجّل المنصات
-    أي نقرة
-    us about; send us the number you counted and we will add it. |
-    الاستفسارات: لا يمكن قياسها بعد، فنحن لا نعرف إلا ما تخبروننا به؛ 
-    us about; send us the number you counted and we will add it. | أرسلوا لنا
-    العدد الذي سجلتموه ونضيفه.
-    earned, and they cannot show that a post caused an enquiry. | هذه أعداد
-    للنشاط وليست مبالغ محصّلة، ولا تثبت أن منشوراً بعينه 
-    earned, and they cannot show that a post caused an enquiry. | جلب
-    استفساراً.
-
-### messages the flow tools write (6 strings in 2 files)
-
-- `tools/lib/client-questions.mjs`: 5 strings
-    \nSome of our work waits for your answer. | \nيتوقف جزء من عملنا على
-    إجابتكم.
-    Gentle reminder, still waiting for you.\n | تذكير لطيف: لا يزال هذا السؤال
-    بانتظار ردكم.\n
-    Reply in your own words. | اختاروا إجابة بنقرة واحدة، أو اكتبوا ردكم 
-    Reply in your own words. | بكلماتكم.
-    Reply in your own words. | اكتبوا ردكم بكلماتكم.
-- `tools/lib/watermark.mjs`: 1 strings
-    (none) | مبين فلو · معاينة
-
-### notices and reminders to clients (65 strings in 5 files)
-
-- `packages/notify/src/words.ts`: 28 strings
-    Your team has written to you. | تصاميمك جاهزة
-    Your team has written to you. | ألقِ نظرة واختر التصميم الذي يعجبك.
-    Your team has written to you. | نحتاج إجابة واحدة منك
-    Your team has written to you. | هناك سؤال ينتظرك حتى يستمر العمل.
-    (none) | ملخص مشروعك جاهز للاعتماد
-    (none) | اقرأه وأكّد، ثم نبدأ العمل.
-    (none) | اكتملت جولة التعديلات
-    (none) | اطّلع على ما تغيّر وأخبرنا إن كان مناسباً.
-    (none) | موقعك جاهز للتحميل
-    (none) | يصلك ملفاً مضغوطاً مع خطوات بسيطة لنشره.
-    (none) | موقعك أصبح مباشراً
-    (none) | الموقع متاح الآن للجميع. تفضّل بزيارته.
-    (none) | تذكير بسيط
-    (none) | ما زال هناك أمر ينتظرك.
-    (none) | أخبرنا ما الذي لا يناسبك
-    (none) | نودّ أن نعرف بالضبط ما هي المشكلة.
-    (none) | لديك رسالة جديدة
-    (none) | فريقك كتب إليك.
-    Mark all read | أخبرني عندما يحتاج أمر إلى انتباهي
-    Mark all read | الإشعارات مفعّلة
-    Mark all read | تفعيل الإشعارات
-    Mark all read | جارٍ التفعيل...
-    Mark all read | الإشعارات محظورة في هذا المتصفح. 
-    Mark all read | اسمح بها من إعدادات الموقع.
-    Mark all read | هذا المتصفح لا يعرض الإشعارات.
-    Mark all read | الإشعارات
-    Mark all read | لا جديد.
-    Mark all read | تعليم الكل كمقروء
-- `packages/site-deploy/src/scheduler-words.ts`: 8 strings
-    reply to our last question | الرد على سؤالنا الأخير
-    reply to our last question | مرة كل يوم إلى أن يتم ذلك.
-    To go ahead, please place a new order. | تم إغلاق طلبك: لم نتلقَّ ردًّا
-    منك منذ 30 يومًا من تاريخ الدفع. 
-    To go ahead, please place a new order. | وكما تنص الشروط، لا يوجد استرداد
-    للمبلغ. للمتابعة، يرجى تقديم 
-    To go ahead, please place a new order. | طلب جديد.
-    us. A senior member of our team will read your answer. | لقد استخدمتَ
-    جولتَي التعديل ولم يصلنا اعتمادك. ما المشكلة 
-    us. A senior member of our team will read your answer. | بالتحديد؟ نرجو أن
-    تردّ علينا وتخبرنا بها. سيقرأ ردَّك أحد كبار 
-    us. A senior member of our team will read your answer. | العاملين في
-    فريقنا.
-- `packages/worker-service/src/ads-roi.ts`: 12 strings
-    other places | أماكن أخرى
-    (none) | عملية شراء واحدة
-    (none) | استفسار واحد
-    recorded customer paths to share the credit between places. | عدد مسارات
-    العملاء المسجلة قليل جداً لتوزيع الفضل بين الأماكن.
-    caused the sale or enquiry. | الطريق، لا ما تسبب في الشراء أو الاستفسار.
-    we will read it after four weeks. | المبيعات والاستفسارات غير قابلة للقياس
-    بعد: لم نجد سجلاً صالحاً 
-    we will read it after four weeks. | لها لهذا الشهر. لجعلها قابلة للقياس،
-    ستسجلون كل عملية بيع 
-    we will read it after four weeks. | واستفسار وكيف عرفكم كل عميل، ابتداءً
-    من 
-    after next month's figures. | النتائج قليلة جداً فلا نستطيع تمييزها عن
-    الصدفة. سننظر فيها 
-    after next month's figures. | مجدداً بعد أرقام الشهر القادم.
-    from the ads. | لا نستطيع القول كم جاء من هذا من الإعلانات.
-    left out: not valid, outside this month or repeated. | تُرك سجل واحد: غير
-    صالح أو خارج هذا الشهر أو مكرر.
-- `packages/worker-service/src/logo-watch.ts`: 5 strings
-    answer our questions about your business | الإجابة عن أسئلتنا حول نشاطك
-    confirm your brief | تأكيد ملخص طلبك
-    complete your payment | إتمام الدفع
-    pick your logo | اختيار شعارك
-    approve your logo kit or tell us what to change | اعتماد حقيبة شعارك أو
-    إخبارنا بما نغيّره
-- `packages/worker-service/src/schedule-order-texts.ts`: 12 strings
-    To start, link your own accounts with one tap each: | للبدء، اربطوا
-    حساباتكم الخاصة بنقرة واحدة لكل حساب: 
-    is posted before then. | تبدأ خدمة الجدولة بعد إتمام الدفع. لن يُنشر شيء
-    قبل ذلك.
-    Each one goes out only after you approve it. | لا يُنشر أي منها إلا بعد
-    موافقتكم.
-    goes out as approved. Sign in to approve it or ask for a change. | فسيُنشر
-    كما هو. ادخلوا للموافقة أو لطلب تعديل.
-    from your own ad account. Nothing is spent until you approve it. | يوميًا
-    من حسابكم الإعلاني. لن يُصرف شيء قبل موافقتكم.
-    approved. It stops at the full amount. | ستتوقف عند المبلغ كاملًا.
-    approved. It stops at the full amount. | وأُوقفت.
-    before we started | لا توجد فترة سابقة للمقارنة
-    before we started | سبقت بدايتنا
-    now and will ask you to link your accounts. | وصلنا دفعكم. نجهّز الآن جدول
-    النشر وسنطلب منكم ربط حساباتكم.
-    as the connection to your accounts is ready; we will tell you. | وصلنا
-    دفعكم. تبدأ خدمة الجدولة فور جاهزية الاتصال بحساباتكم، 
-    as the connection to your accounts is ready; we will tell you. | وسنخبركم.
-
-### printed deliverables (265 strings in 10 files)
-
-- `org/packages.json`: 1 strings
-- `packages/brand-kit/src/guide-ar.ts`: 106 strings
-- `packages/business-kit/src/forms-commercial.ts`: 3 strings
-- `packages/business-kit/src/forms-labels.ts`: 18 strings
-- `packages/business-kit/src/forms-letter.ts`: 1 strings
-- `packages/business-kit/src/labels.ts`: 30 strings
-- `packages/email-build/src/footer.ts`: 1 strings
-- `packages/signup/src/invoice.ts`: 14 strings
-- `packages/signup/src/terms-plain.ts`: 24 strings
-- `tools/lib/logo-guide.mjs`: 67 strings
-
-### sector, city and occasion names (329 strings in 9 files)
-
-- `packages/engine/src/marketing/gulf-calendar-data.ts`: 12 strings
-- `packages/field-library/src/cities.ts`: 15 strings
-- `packages/field-library/src/grade.ts`: 4 strings
-- `packages/field-library/src/map/food.ts`: 37 strings
-- `packages/field-library/src/map/health.ts`: 59 strings
-- `packages/field-library/src/map/kinds.ts`: 51 strings
-- `packages/field-library/src/map/property-auto.ts`: 42 strings
-- `packages/field-library/src/map/retail.ts`: 36 strings
-- `packages/field-library/src/map/services.ts`: 73 strings
-
-### site blocks: forms, booking, blog, shop (65 strings in 7 files)
-
-- `packages/site-blog/src/render.ts`: 1 strings
-    (none) | المدونة
-- `packages/site-booking/src/confirm.ts`: 32 strings
-    (none) | الأحد
-    (none) | الاثنين
-    (none) | الثلاثاء
-    (none) | الأربعاء
-    (none) | الخميس
-    (none) | الجمعة
-    (none) | السبت
-    (none) | يناير
-    (none) | فبراير
-    (none) | مارس
-    (none) | أبريل
-    (none) | مايو
-    (none) | يونيو
-    (none) | يوليو
-    (none) | أغسطس
-    (none) | سبتمبر
-    (none) | أكتوبر
-    (none) | نوفمبر
-    (none) | ديسمبر
-    You can already change or cancel it: | تم تأكيد حجزك
-    You can already change or cancel it: | تم تأكيد حجزك يوم
-    You can already change or cancel it: | هل تحتاج إلى موعد آخر؟
-    You can already change or cancel it: | تم نقل حجزك
-    You can already change or cancel it: | تم نقل حجزك إلى يوم
-    You can already change or cancel it: | هل تحتاج إلى تغيير آخر؟
-    You can already change or cancel it: | تم إلغاء حجزك
-    You can already change or cancel it: | تم إلغاء حجزك. كان الموعد يوم
-    (none) | استلمنا طلبك
-    (none) | نحجز لك هذا الموعد وسنؤكده قريباً:
-    (none) | يمكنك تغيير الموعد أو إلغاؤه من الآن:
-    (none) | تغيير الموعد
-    (none) | إلغاء الموعد
-- `packages/site-forms/src/block.ts`: 6 strings
-    Leave this empty | الاسم
-    Leave this empty | البريد الإلكتروني
-    Leave this empty | رقم الهاتف
-    Leave this empty | رسالتك
-    Leave this empty | إرسال
-    Leave this empty | اتركه فارغًا
-- `packages/site-forms/src/consent.ts`: 2 strings
-    ask them to stop at any time. | ورقم هاتفي للرد على هذا الاستفسار
-    ومتابعته، ويمكنني أن أطلب 
-    ask them to stop at any time. | منها التوقف عن ذلك في أي وقت.
-- `packages/site-forms/src/notices.ts`: 8 strings
-    Thank you. We have your message and will reply | شكرًا لك. وصلتنا رسالتك
-    وسنرد عليك قريبًا.
-    Please tick the box to agree before sending. | يرجى وضع علامة في المربع
-    للموافقة قبل الإرسال.
-    check them and send again. | بعض البيانات ناقصة أو غير 
-    check them and send again. | صحيحة. يرجى مراجعتها ثم الإرسال مرة أخرى.
-    We could not accept this message. | تعذّر قبول هذه الرسالة.
-    it again in a few minutes. | تعذّر إيصال رسالتك الآن. 
-    it again in a few minutes. | يرجى إرسالها مرة أخرى بعد دقائق.
-    This form is not available. | هذا النموذج غير متاح.
-- `packages/site-shop/src/card-guard.ts`: 0 strings
-- `packages/site-shop/src/render.ts`: 16 strings
-    Your cart | أضف إلى السلة
-    Your cart | المجموع
-    Your cart | الاسم الكامل
-    Your cart | رقم الجوال الإماراتي
-    Your cart | الإمارة
-    Your cart | عنوان التوصيل
-    Your cart | ادفع في الصفحة الآمنة
-    Your cart | سياسة الاسترداد
-    Your cart | التوصيل
-    Your cart | سلتك
-    Your cart | أبوظبي
-    (none) | الشارقة
-    (none) | عجمان
-    (none) | أم القيوين
-    (none) | رأس الخيمة
-    (none) | الفجيرة
-
-### site effect words (21 strings in 3 files)
-
-- `packages/site-runtime/src/fx/globe/uae-map.ts`: 1 strings
-    Map of the UAE with pins and arcs between its emirates | خريطة الإمارات مع
-    دبابيس وأقواس بين إماراتها
-- `packages/site-runtime/src/fx/micro-tactile/copy.ts`: 8 strings
-    (none) | ٠١٢٣٤٥٦٧٨٩
-    Drag, use the arrow keys, or type a number | تم التأكيد
-    Drag, use the arrow keys, or type a number | تم الإلغاء، اضغط لفترة أطول
-    Drag, use the arrow keys, or type a number | استخدم مفاتيح الأسهم للوصول
-    إلى النهاية
-    Drag, use the arrow keys, or type a number | تم التأكيد
-    Drag, use the arrow keys, or type a number | مفعّل
-    Drag, use the arrow keys, or type a number | متوقف
-    Drag, use the arrow keys, or type a number | اسحب أو استخدم مفاتيح الأسهم
-    أو اكتب رقماً
-- `packages/site-runtime/src/fx/webcam-grid/texts.ts`: 12 strings
-    No camera is available. Showing a sample picture. | تشغيل الكاميرا
-    No camera is available. Showing a sample picture. | إيقاف الكاميرا
-    No camera is available. Showing a sample picture. | التقاط صورة أخرى
-    No camera is available. Showing a sample picture. | تبقى صورتك على جهازك.
-    لا يتم تسجيل أي شيء أو إرساله.
-    No camera is available. Showing a sample picture. | صورة الكاميرا مرسومة
-    على شكل شبكة من المربعات
-    No camera is available. Showing a sample picture. | صورة نموذجية مرسومة
-    على شكل شبكة من المربعات
-    No camera is available. Showing a sample picture. | تظهر صورة نموذجية.
-    الكاميرا متوقفة.
-    (none) | في انتظار ردّك في المتصفح...
-    (none) | الكاميرا قيد التشغيل.
-    (none) | تم التقاط صورة واحدة. الكاميرا متوقفة.
-    (none) | لم يتم السماح بالكاميرا. تظهر صورة نموذجية.
-    (none) | لا توجد كاميرا متاحة. تظهر صورة نموذجية.
-
-### site templates and samples (1323 strings in 31 files)
-
-- `packages/page-templates/src/blocks-site.ts`: 11 strings
-- `packages/page-templates/src/copy-ai.ts`: 90 strings
-- `packages/page-templates/src/copy-clinic.ts`: 97 strings
-- `packages/page-templates/src/copy-heads.ts`: 28 strings
-- `packages/page-templates/src/copy-shop.ts`: 89 strings
-- `packages/page-templates/src/copy-trade.ts`: 80 strings
-- `packages/proof-cafe/src/content.ts`: 120 strings
-- `packages/proof-clinic/src/content-core.ts`: 20 strings
-- `packages/proof-clinic/src/content-data.ts`: 32 strings
-- `packages/proof-clinic/src/content-form.ts`: 30 strings
-- `packages/proof-clinic/src/content-home.ts`: 23 strings
-- `packages/proof-clinic/src/content-pages.ts`: 17 strings
-- `packages/proof-clinic/src/layout.ts`: 0 strings
-- `packages/proof-clinic/src/validate.ts`: 2 strings
-- `packages/proof-gpu/src/content.ts`: 68 strings
-- `packages/proof-gpu/src/page.ts`: 0 strings
-- `packages/proof-law/src/content-article.ts`: 52 strings
-- `packages/proof-law/src/content-common.ts`: 20 strings
-- `packages/proof-law/src/content-expertise.ts`: 8 strings
-- `packages/proof-law/src/content-home.ts`: 69 strings
-- `packages/proof-law/src/content-redline.ts`: 12 strings
-- `packages/proof-scroll/src/copy.ts`: 31 strings
-- `packages/site-editor/src/i18n.ts`: 33 strings
-- `packages/site-editor/src/page.ts`: 1 strings
-- `packages/site-runtime/src/consent/texts.ts`: 20 strings
-- `packages/ui-library/src/elements/forms/words.ts`: 26 strings
-- `packages/ui-library/src/elements/index-views/sample.ts`: 12 strings
-- `packages/ui-library/src/elements/index-views/words.ts`: 4 strings
-- `packages/ui-library/src/samples-ar.ts`: 296 strings
-- `packages/ui-library/src/samples.ts`: 1 strings
-- `packages/ui-library/src/strings.ts`: 31 strings
-
-### social order lines and guide (60 strings in 1 files)
-
-- `org/social-client-lines.json`: 60 strings
-    brief is read back to you before anything is made. | أخبرنا عن نشاطك
-    التجاري وما تريد نشره. نعرض عليك ملخص طلبك قبل 
-    brief is read back to you before anything is made. | البدء بأي عمل.
-    your first posts are ready minutes after payment. | تم تأكيد طلبك. ادفع
-    ثمن باقة المحتوى لنبدأ: تصلك أولى منشوراتك 
-    your first posts are ready minutes after payment. | بعد دقائق من الدفع.
-    {count} posts now, in English and Arabic. | وصلنا الدفع. نكتب ونصمم الآن
-    أولى منشوراتك وعددها {count}، 
-    {count} posts now, in English and Arabic. | بالإنجليزية والعربية.
-    hours are approved for you. | منشورك ليوم {day} على {platform} جاهز. سجّل
-    الدخول لاعتماده أو 
-    hours are approved for you. | لإخبارنا بما تريد تغييره. المنشور الذي لا
-    يصلنا ردٌّ عليه خلال 
-    hours are approved for you. | {hours} ساعة نعتمده نيابةً عنك.
-    you. With no answer it is approved for you in {left} hours. | تذكير:
-    منشورك ليوم {day} على {platform} بانتظارك. إن لم يصلنا 
-    you. With no answer it is approved for you in {left} hours. | ردّ فسنعتمده
-    نيابةً عنك بعد {left} ساعة.
-    {platform} was approved as agreed. | لم يصلنا ردّ خلال {hours} ساعة،
-    فاعتمدنا منشورك ليوم {day} على 
-    {platform} was approved as agreed. | {platform} كما هو متفق عليه.
-    you asked. This is one of your two revision rounds for it. | شكرًا لك.
-    نعدّل الآن منشورك ليوم {day} على {platform} كما طلبت. 
-    you asked. This is one of your two revision rounds for it. | هذه إحدى
-    جولتَي التعديل المشمولتين لهذا المنشور.
-    approve it. With no answer it is approved for you in {hours} | منشورك
-    المعدَّل ليوم {day} على {platform} جاهز. سجّل الدخول 
-    approve it. With no answer it is approved for you in {hours} | لاعتماده.
-    إن لم يصلنا ردّ فسنعتمده نيابةً عنك بعد {hours} ساعة.
-    you a new post instead. | استُخدمت جولتا التعديل المشمولتان على هذا
-    المنشور. يسعدنا أن نصنع 
-    you a new post instead. | لك منشورًا جديدًا بدلًا منه.
-    post it. | اعتُمدت جميع منشوراتك. حمّل باقة المحتوى من صفحة طلبك. تضم كل 
-    post it. | منشور وصوره وجدولًا ودليلًا قصيرًا لاستخدامها. نحن نصنع المحتوى
-    post it. | ولا ننشره.
-    Your content order is complete. Thank you. | اكتمل طلب المحتوى الخاص بك.
-    شكرًا لك.
-    see it. It will reach you shortly. | نصقل منشورك ليوم {day} على {platform}
-    قبل أن تراه. سيصلك قريبًا.
-    version reaches you, you can approve it or tell us what else to | نعدّل
-    بالفعل منشورك ليوم {day} على {platform}، ووصلتنا رسالتك 
-    version reaches you, you can approve it or tell us what else to | الثانية
-    بعد بدء التعديل. حين تصلك النسخة الجديدة يمكنك اعتمادها 
-    version reaches you, you can approve it or tell us what else to | أو
-    إخبارنا بما تريد تغييره أيضًا.
-    more is needed from you on it. | تم اعتماد منشورك ليوم {day} على
-    {platform} بالفعل. 
-    more is needed from you on it. | لا يلزمك أي شيء آخر بشأنه.
-    How to use your content package | كيف تستخدم باقة المحتوى
-    What is inside | محتويات الباقة
-    (caption-ar.txt), and the pictures. | مجلد لكل منشور باسم يومه وشبكته. يضم
-    كل مجلد النص بالإنجليزية 
-    (caption-ar.txt), and the pictures. | (caption-en.txt) وبالعربية
-    (caption-ar.txt) والصور.
-    captions, to load into any scheduling tool you use. | ‏schedule.csv: كل
-    منشور مع يومه وشبكته ومجلده والنصّين، لتحميله 
-    captions, to load into any scheduling tool you use. | في أي أداة جدولة
-    تستخدمها.
-    To use a post | لاستخدام منشور
-    you want to post. | 1. افتح مجلد المنشور وانسخ النص باللغة التي تريد النشر
-    بها.
-    their names. | 2. ارفع الصور من المجلد نفسه بحسب ترتيب أسمائها.
-    3. Post it on its day, or schedule it in your tool for that day. | 3. انشر
-    المنشور في يومه، أو جدوله في أداتك لذلك اليوم.
-    use as you wish. | نحن نصنع المحتوى ولا ننشره. كل منشور ملك لك تستخدمه كما
-    تشاء.
-    for you. | تريد منشورًا آخر؟ اطلبه من صفحة الرسائل وسنصنعه لك.
-    a finished picture; ask us to make it again. | الملفات التي ينتهي اسمها
-    بالرمز ‎-standin‎ تحمل صورة مؤقتة 
-    a finished picture; ask us to make it again. | معلَّمة لا صورة نهائية؛
-    اطلب منا صنعها من جديد.
-    Your post for {day} | منشورك ليوم {day}
-    Caption in English | النص بالإنجليزية
-    Caption in Arabic | النص بالعربية
-    Approve this post | اعتمد هذا المنشور
-    Ask for a change | اطلب تغييرًا
-    Tell us what to change. Each post has two revision rounds. | أخبرنا بما
-    تريد تغييره. لكل منشور جولتا تعديل.
-    Send the change | أرسل التعديل
-    This picture is a placeholder; the final one is made for you. | هذه الصورة
-    مؤقتة؛ تُصنع لك الصورة النهائية.
-    Waiting for you | بانتظارك
-    Waiting for you | معتمد
-    Being changed | قيد التعديل
-    Being polished | قيد الصقل
-    Open the post | افتح المنشور
-    Thank you. We have it. | شكرًا لك. وصلنا ردّك.
-    Thank you. We have it. | الصورة
-    Your post | منشورك
-    Your order | طلبك
-
-### support replies to clients (6 strings in 3 files)
-
-- `packages/marketing/src/marketing/services/support-answer.ts`: 2 strings
-    1 working day | يوم عمل واحد
-    1 working day | يومَي عمل
-- `packages/marketing/src/marketing/services/support-decide.ts`: 3 strings
-    it out and write to you with the details. | وافقت الإدارة على طلبك. سنقوم
-    بتنفيذه ونراسلك بالتفاصيل.
-    approve it. Everything agreed in your order stays as it is. | نظرت الإدارة
-    في طلبك وتعذّرت الموافقة عليه. ويبقى كل ما اتُّفق 
-    approve it. Everything agreed in your order stays as it is. | عليه في طلبك
-    كما هو.
-- `packages/marketing/src/marketing/services/support-entry.ts`: 1 strings
-    We have your message and will reply by e-mail. | استلمنا رسالتك وسنرد عليك
-    عبر البريد الإلكتروني.

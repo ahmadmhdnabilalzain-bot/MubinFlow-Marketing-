@@ -1,71 +1,43 @@
+import { clientLine, shownLang } from "../../../org/client-arabic/lines";
 import type { Booking, Kind, Lang, Links, Message } from "./types";
 import { clock, parts } from "./uaetime";
 
-const DAYS: Record<Lang, string[]> = {
-  en: ["Sunday", "Monday", "Tuesday", "Wednesday", "Thursday", "Friday",
-    "Saturday"],
-  ar: ["الأحد", "الاثنين", "الثلاثاء", "الأربعاء", "الخميس", "الجمعة",
-    "السبت"],
-};
-
-const MONTHS: Record<Lang, string[]> = {
-  en: ["January", "February", "March", "April", "May", "June", "July",
-    "August", "September", "October", "November", "December"],
-  ar: ["يناير", "فبراير", "مارس", "أبريل", "مايو", "يونيو", "يوليو",
-    "أغسطس", "سبتمبر", "أكتوبر", "نوفمبر", "ديسمبر"],
-};
+const DAY_KEYS = ["sun", "mon", "tue", "wed", "thu", "fri", "sat"];
+const MONTH_KEYS = ["jan", "feb", "mar", "apr", "may", "jun", "jul", "aug",
+  "sep", "oct", "nov", "dec"];
+const say = (key: string, lang: Lang, vars = {}): string =>
+  clientLine(`site-booking.${key}`, vars)[lang];
 
 /** "Monday 21 December 2026, 09:00 to 09:30 UAE time". Gregorian, UAE
  * time (UTC+4); digits stay Western, as UAE business writing does. */
 export function when(b: { start: number; end: number }, lang: Lang) {
   const p = parts(b.start);
-  const day = `${DAYS[lang][p.weekday]} ${p.d} ${MONTHS[lang][p.m - 1]} ${p.y}`;
+  const day = `${say(DAY_KEYS[p.weekday]!, lang)} ${p.d} `
+    + `${say(MONTH_KEYS[p.m - 1]!, lang)} ${p.y}`;
   const span = `${clock(b.start)} - ${clock(b.end)}`;
-  return lang === "en"
-    ? `${day}, ${span} UAE time (UTC+4)`
-    : `${day}، ${span} بتوقيت الإمارات (UTC+4)`;
+  return say("when", lang, { day, span });
 }
 
 interface Words { subject: string; lead: string; links: string; }
 
-const EN: Record<Kind, Words> = {
-  confirmed: { subject: "Your booking is confirmed",
-    lead: "Your booking is confirmed for", links: "Need a different time?" },
-  changed: { subject: "Your booking has moved",
-    lead: "Your booking has moved to", links: "Need another change?" },
-  cancelled: { subject: "Your booking is cancelled",
-    lead: "Your booking is cancelled. It was set for", links: "" },
-  held: { subject: "We have your request",
-    lead: "We hold this time for you, and will confirm it shortly:",
-    links: "You can already change or cancel it:" },
-};
-
-const AR: Record<Kind, Words> = {
-  confirmed: { subject: "تم تأكيد حجزك",
-    lead: "تم تأكيد حجزك يوم", links: "هل تحتاج إلى موعد آخر؟" },
-  changed: { subject: "تم نقل حجزك",
-    lead: "تم نقل حجزك إلى يوم", links: "هل تحتاج إلى تغيير آخر؟" },
-  cancelled: { subject: "تم إلغاء حجزك",
-    lead: "تم إلغاء حجزك. كان الموعد يوم", links: "" },
-  held: { subject: "استلمنا طلبك",
-    lead: "نحجز لك هذا الموعد وسنؤكده قريباً:",
-    links: "يمكنك تغيير الموعد أو إلغاؤه من الآن:" },
-};
-
-const LINK: Record<Lang, [string, string]> = {
-  en: ["Change", "Cancel"], ar: ["تغيير الموعد", "إلغاء الموعد"],
-};
+const words = (kind: Kind, lang: Lang): Words => ({
+  subject: say(`${kind}Subject`, lang), lead: say(`${kind}Lead`, lang),
+  links: kind === "cancelled" ? "" : say(`${kind}Links`, lang),
+});
 
 /** The message sent to the person who booked, in their language. */
 export function message(
-  kind: Kind, b: Booking, links: Links | null, lang: Lang = b.lang,
+  kind: Kind, b: Booking, links: Links | null, asked: Lang = b.lang,
 ): Message {
-  const w = (lang === "en" ? EN : AR)[kind];
-  const hello = lang === "en" ? `Hello ${b.name},` : `مرحباً ${b.name}،`;
+  // the text reads Arabic only once its group is gated (4me), and the
+  // message's lang and dir say what the text really is
+  const lang = shownLang(asked, "site-booking.hello");
+  const w = words(kind, lang);
+  const hello = say("hello", lang, { name: b.name });
   const lines = [hello, "", `${w.lead} ${when(b, lang)}`];
   if (links && w.links) {
-    lines.push("", w.links, `${LINK[lang][0]}: ${links.change}`,
-      `${LINK[lang][1]}: ${links.cancel}`);
+    lines.push("", w.links, `${say("change", lang)}: ${links.change}`,
+      `${say("cancel", lang)}: ${links.cancel}`);
   }
   return {
     lang, dir: lang === "ar" ? "rtl" : "ltr",

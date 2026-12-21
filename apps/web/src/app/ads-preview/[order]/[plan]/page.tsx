@@ -10,13 +10,18 @@ import { approveAd, approveBudget, changeAd } from "./actions";
 
 export const generateMetadata = pageTitle("adsPreview");
 const SM = "text-sm leading-relaxed";
+const SAID = ["ad", "change", "money"] as const;
+const said = (r: string | undefined) => SAID.find((x) => x === r);
 
 /** The ads plan the client signs in to open (LEDGER 4un, 4ry): the
  * budget, each ad in English and in Arabic, and the buttons. It is the
  * client's own budget paid to the platforms; no fee of ours is shown. */
-export default async function AdsPreview({ params }: {
-  params: Promise<{ order: string; plan: string }> }) {
+export default async function AdsPreview({ params, searchParams }: {
+  params: Promise<{ order: string; plan: string }>;
+  searchParams: Promise<{ r?: string; e?: string }> }) {
   const { order, plan } = await params;
+  const q = await searchParams;
+  const told = said(q.r);
   const seat = await requireClientPerson();
   const door = await adsDoor();
   const v = door ? await door.view(seat.client, order, plan) : null;
@@ -27,6 +32,10 @@ export default async function AdsPreview({ params }: {
   return <div className="rise mx-auto grid max-w-2xl gap-4">
     <h1 className="text-2xl font-semibold tracking-tight">{t("title")}</h1>
     <p className={SM} dir="auto">{t("lead")} {t("leadNote")}</p>
+    {q.e ? <p role="alert" className={`${SM} rounded-xl border p-3`}>
+      {t(q.e === "role" ? "refused" : "failed")}</p> : told
+      ? <p role="status" className={`${SM} rounded-xl border p-3`}>
+        {t(`said.${told}` as never)}</p> : null}
     <Card><p className="font-medium" data-testid="budget">
       {t("budget", { total: v.plan.totalAed, start: v.plan.startDate })}
     </p><ul className={`mt-2 ${SM}`}>{v.plan.platforms.map((p) =>

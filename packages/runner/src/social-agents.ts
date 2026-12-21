@@ -21,15 +21,22 @@ export type SocialBrief = { business: string; sector: string;
  * its props. The picture of the piece is the plate it may use. */
 export type Motion = { family: string; component: string;
   props: Record<string, unknown> };
+/** The generated film of a reel or a story (tools/lib/social-genfilm-
+ * plan.mjs refuses what it cannot make, in words, before any call). */
+export type FilmAsk = { speaker?: { look: string;
+  voice: { id: string; language: "en" | "ar" } } | undefined;
+  shots: { scene: string; seconds?: number | undefined;
+    line?: string | undefined }[]; dub?: "en" | "ar" | undefined };
+export type WrittenPiece = { kind: "post" | "carousel" | "story" | "reel";
+  platform: string; day: string; picture: string;
+  caption: { en: string; ar: string };
+  motion?: Motion | undefined; film?: FilmAsk | undefined;
+  design?: Design | undefined };
 /** The design of a post (cap map group social-static): laid by a
  * social-templates family instead of left a plain picture. Copy is the
  * text drawn in the picture, in both languages; the rest is optional.
  * The words a client sees stay inside the owner terms gate. */
 export type Design = z.infer<typeof Design>;
-export type WrittenPiece = { kind: "post" | "carousel" | "story" | "reel";
-  platform: string; day: string; picture: string;
-  caption: { en: string; ar: string };
-  motion?: Motion | undefined; design?: Design | undefined };
 /** The rendered film a seat reads for a reel or a story: where the
  * film is, what code measured of it and its written `description`
  * (Gemini Flash, once per film), or the `error` that kept it from
@@ -47,6 +54,16 @@ const MOTION = { type: "object", required: ["family", "component",
   "props"], description: "A reel or a story only: one component of the "
   + "studio catalogue you were given, with its props.",
 properties: { family: str, component: str, props: { type: "object" } } };
+const FILM = { type: "object", required: ["shots"], description: "A reel "
+  + "or a story only, instead of `motion`: a generated film of one to "
+  + "three shots, as the system text says.", properties: { shots: {
+    type: "array", items: { type: "object", required: ["scene"],
+      properties: { scene: str, seconds: { type: "number" },
+        line: str } } }, speaker: { type: "object", required: ["look",
+    "voice"], properties: { look: str, voice: { type: "object",
+      required: ["id", "language"], properties: { id: str,
+        language: { enum: ["en", "ar"] } } } } },
+dub: { enum: ["en", "ar"] } } };
 const DESIGN = { type: "object", required: ["copy"], description: "A "
   + "post only: the design laid over its picture, from the social "
   + "design options in your system text.", properties: { family: str,
@@ -58,9 +75,10 @@ const DESIGN = { type: "object", required: ["copy"], description: "A "
   loop: { type: "object" }, people: { type: "object" },
   seed: { type: "number" } } };
 const PIECE = { type: "object", required: ["kind", "platform", "day",
-  "picture", "caption"], properties: { motion: MOTION, design: DESIGN,
-  kind: { enum: ["post",
-    "carousel", "story", "reel"] }, platform: str, day: str, picture: str,
+  "picture", "caption"], properties: { motion: MOTION, film: FILM,
+  design: DESIGN,
+  kind: { enum: ["post", "carousel", "story", "reel"] }, platform: str,
+  day: str, picture: str,
   caption: { type: "object", required: ["en", "ar"],
     properties: { en: str, ar: str } } } };
 const PIECES: SessionTool = { name: "pieces", description: "The posts "
@@ -79,6 +97,12 @@ const VERDICT: SessionTool = { name: "verdict", description: "Your "
 
 const Motion = z.object({ family: z.string().min(1),
   component: z.string().min(1), props: z.record(z.string(), z.unknown()) });
+const Film = z.object({ shots: z.array(z.object({
+  scene: z.string().min(1), seconds: z.number().optional(),
+  line: z.string().min(1).optional() })).min(1).max(3),
+speaker: z.object({ look: z.string().min(1), voice: z.object({
+  id: z.string().min(1), language: z.enum(["en", "ar"]) }) }).optional(),
+dub: z.enum(["en", "ar"]).optional() });
 // a line given in one language or in both: the English one is drawn
 const Line = z.union([z.string().min(1), z.object({ en: z.string().min(1),
   ar: z.string().optional() })]);
@@ -107,16 +131,21 @@ const Piece = z.object({ kind: z.enum(["post", "carousel", "story",
   "reel"]), platform: z.string().min(1), day: z.string().regex(
   /^\d{4}-\d{2}-\d{2}$/), picture: z.string().min(5),
 caption: z.object({ en: z.string().min(1), ar: z.string().min(1) }),
-motion: Motion.optional(), design: Design.optional() })
+motion: Motion.optional(), film: Film.optional(),
+design: Design.optional() })
   .superRefine((p, ctx) => {
-  if (p.design && p.kind !== "post") ctx.addIssue({ code: "custom",
-    path: ["design"], message: "only a post carries `design`" });
-  const film = p.kind === "reel" || p.kind === "story";
-  if (film && !p.motion) ctx.addIssue({ code: "custom", path: ["motion"],
-    message: "a reel or a story is a video: it needs `motion`" });
-  if (!film && p.motion) ctx.addIssue({ code: "custom",
-    path: ["motion"], message: "only a reel or a story carries `motion`" });
-});
+    if (p.design && p.kind !== "post") ctx.addIssue({ code: "custom",
+      path: ["design"], message: "only a post carries `design`" });
+    const video = p.kind === "reel" || p.kind === "story";
+    if (video && !p.motion && !p.film) ctx.addIssue({ code: "custom",
+      path: ["motion"], message: "a reel or a story is a video: it "
+        + "needs `motion` or `film`" });
+    if (video && p.motion && p.film) ctx.addIssue({ code: "custom",
+      path: ["film"], message: "`motion` or `film`, not both" });
+    if (!video && (p.motion || p.film)) ctx.addIssue({ code: "custom",
+      path: ["motion"], message: "only a reel or a story carries "
+        + "`motion` or `film`" });
+  });
 const Pieces = z.object({ pieces: z.array(Piece).min(1).max(30) });
 const Verdict = z.object({ verdict: z.enum(["approve", "return"]),
   reasons: z.array(z.string()).max(6) });
@@ -150,7 +179,10 @@ const WRITER = [
   + "`motion`, one component of the studio catalogue you are given, "
   + "named with its family and its props; use only components and props "
   + "the catalogue lists, and keep the words in the props the client's "
-  + "own. A post or a carousel carries no `motion`. A post may carry "
+  + "own. Or it carries `film` instead (never both): a generated film "
+  + "of one to three shots, with one invented speaker for a spoken "
+  + "line, as the system text \"Generated film for reels and stories\" "
+  + "says. A post or a carousel carries neither. A post may carry "
   + "`design`: the picture laid out by a family, with its own words in "
   + "both languages; the options are in your system text (the heading "
   + "\"Social design options\"). When winners are given, follow one "

@@ -9,6 +9,7 @@
 // the client's budget is paid to the platforms alone, and the shop's
 // own prices are checked here, never stored.
 import { queueClientMessage } from "./client-messages";
+import { adsLine } from "./ads-lines";
 import {
   COLL, ORDERS, type AdsOrderRecord, type AdsState,
 } from "./ads-core";
@@ -21,19 +22,12 @@ export const CATALOGUES = "ads-commerce";
 
 /** What the client hears: plain, both languages, the budget their own. */
 export const catalogueReady = (n: number, out: number, total: number,
-  all: number) => ({
-  en: `Your shop's products are ready as a catalogue ad, built and `
-    + `paused: ${n} products are in it`
-    + (out > 0 ? `, ${out} left out because the shop gives no usable `
-      + "price, picture or stock for them" : "")
-    + `. It uses AED ${total} of the AED ${all} you approved, never more,`
-    + " and it stays paused until you ask us to start it.",
-  ar: `منتجات متجركم جاهزة كإعلان كتالوج، مبني ومتوقف. `
-    + `عدد المنتجات فيه: ${n}`
-    + (out > 0 ? `، وتركنا ${out} خارجه لأن المتجر لا يعطي لها `
-      + "سعراً أو صورة أو مخزوناً صالحاً" : "")
-    + `. يستعمل ${total} درهماً من الـ ${all} درهماً التي وافقتم عليها دون `
-    + "زيادة، ويبقى متوقفاً إلى أن تطلبوا منا بدأه." });
+  all: number) => {
+  const left = adsLine("ads-commerce.left", { out });
+  const x = { n, total, all };
+  return adsLine("ads-commerce.ready", { ...x, left: out > 0 ? left.en : "" },
+    { ...x, left: out > 0 ? left.ar : "" });
+};
 /** The platforms that run a catalogue of products as ads. */
 export const CATALOGUE_PLATFORMS: AdsPlatform[] = ["meta", "tiktok",
   "google", "snapchat", "pinterest"];

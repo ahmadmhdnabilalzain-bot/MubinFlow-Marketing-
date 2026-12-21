@@ -14,6 +14,12 @@ file; "headless 5.3" says what the README claims, because none was run
 here [judgment]. Before a first use, install into a throwaway
 Blender 5.3 profile and run the add-on's own test on a cube.
 
+Fits: choosing open add-ons, scripts and free libraries for product films,
+loops, logo animation and fluids.
+
+Not for: an add-on whose licence forbids commercial use; study its method and
+copy no code instead.
+
 ## Use (commercial use allowed)
 
 - **BuruCebe/auto-explode** [S820]. MIT. Last push 2026-10-09. Gives:

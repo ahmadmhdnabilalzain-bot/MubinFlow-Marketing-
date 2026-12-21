@@ -53,8 +53,60 @@ test('4me: the places moved into the gated store hold no Arabic', () => {
     'packages/worker-service/src/order-texts.ts',
     'packages/worker-service/src/triage.ts',
     'apps/web/src/lib/outside-order.ts',
+    'packages/engine/src/marketing/gulf-calendar-data.ts',
+    'packages/business-kit/src/labels.ts',
+    'packages/business-kit/src/forms-labels.ts',
+    'packages/business-kit/src/forms-letter.ts',
+    'packages/business-kit/src/forms-commercial.ts',
+    'packages/brand-kit/src/guide-ar.ts',
+    'packages/signup/src/invoice.ts',
+    'packages/email-build/src/footer.ts',
+    'org/packages.json', 'tools/lib/logo-guide.mjs',
+    'apps/web/src/app/client/finish/[job]/page.tsx',
+    'apps/web/src/app/client/orders/page.tsx',
+    'apps/web/src/app/client/setup/page.tsx',
+    'apps/web/src/app/client/study/page.tsx',
+    'apps/web/src/app/start/ads/page.tsx',
+    'apps/web/src/app/start/social/page.tsx',
+    'apps/web/src/lib/pwa.ts',
+    'packages/notify/src/words.ts',
+    'packages/site-deploy/src/scheduler-words.ts',
+    'packages/worker-service/src/ads-roi.ts',
+    'packages/worker-service/src/logo-watch.ts',
+    'packages/worker-service/src/schedule-order-texts.ts',
+    'org/social-client-lines.json',
+    'packages/worker-service/src/ads-close.ts',
+    'packages/worker-service/src/ads-commerce.ts',
+    'packages/worker-service/src/ads-core.ts',
+    'packages/worker-service/src/ads-crisis.ts',
+    'packages/worker-service/src/ads-listen.ts',
+    'packages/worker-service/src/ads-order-texts.ts',
+    'packages/worker-service/src/ads-preflight.ts',
+    'packages/worker-service/src/ads-preview.ts',
+    'packages/worker-service/src/ads-replies.ts',
+    'packages/worker-service/src/ads-report.ts',
+    'packages/worker-service/src/ads-run.ts',
+    'packages/worker-service/src/logo-readme.ts',
+    'packages/worker-service/src/social-report-roi.ts',
+    'packages/contract/src/marketing-ads-form.ts',
+    'packages/finish-editor/src/controls.ts',
+    'packages/host-prod/src/ads-replies-door.ts',
+    'packages/marketing/src/marketing/services/scene-chat.ts',
+    'packages/marketing/src/marketing/services/support-answer.ts',
+    'packages/marketing/src/marketing/services/support-decide.ts',
+    'packages/marketing/src/marketing/services/support-entry.ts',
+    'tools/lib/client-questions.mjs', 'tools/lib/watermark.mjs',
     'tools/lib/client-lines.mjs', 'tools/lib/preview-facts.mjs',
     'org/client-lines.json',
+    'packages/site-blog/src/render.ts',
+    'packages/site-booking/src/confirm.ts',
+    'packages/site-forms/src/block.ts',
+    'packages/site-forms/src/consent.ts',
+    'packages/site-forms/src/notices.ts',
+    'packages/site-shop/src/render.ts',
+    'packages/site-runtime/src/fx/globe/uae-map.ts',
+    'packages/site-runtime/src/fx/micro-tactile/copy.ts',
+    'packages/site-runtime/src/fx/webcam-grid/texts.ts',
   ]) {
     assert.ok(!found.includes(f), `${f} holds Arabic in code again`);
   }
@@ -69,9 +121,15 @@ test('4me: the queued list is the one the queue document names', () => {
   const doc = fs.readFileSync(path.join(ROOT,
     'docs/verification/arabic-gate-queue.md'), 'utf8');
   const queued = found.filter((f) => ruleOf(f)?.kind === 'queued');
-  assert.ok(queued.length > 0);
   for (const f of queued) {
     assert.ok(doc.includes(`\`${f}\``), `${f} is not in the queue document`);
+  }
+  if (queued.length === 0) {
+    const at = doc.indexOf('## C. Still written in code');
+    assert.ok(at >= 0, 'the queue document has no section C');
+    const rest = doc.slice(at).split('\n').slice(1).join('\n');
+    assert.ok(!/^###? |`[^`]+\/[^`]+`/m.test(rest),
+      'nothing is queued, so section C must list no group or file');
   }
 });
 
@@ -84,3 +142,19 @@ test('FIX-GREEN-2: the generated block catalogue holds one sample word',
       'org/web-blocks.json may hold only the particle sample word');
     assert.equal(ruleOf('org/web-blocks.json').kind, 'sample');
   });
+
+test('4me: the pages with Arabic in code are not seen by a client', () => {
+  const read = (f) => fs.readFileSync(path.join(ROOT, f), 'utf8');
+  const gallery = read('apps/web/src/app/gallery/page.tsx');
+  assert.match(gallery, /NODE_ENV === "production"\) notFound\(\)/,
+    'the gallery is a 404 in a production build');
+  const owner = read('apps/web/src/app/owner/layout.tsx');
+  assert.match(owner, /await requireOwner\(\)/,
+    'every owner page sits behind requireOwner');
+  for (const f of found.filter((x) => x.startsWith('apps/web/src/app/'))) {
+    assert.ok(/^apps\/web\/src\/app\/(gallery|owner)\//.test(f),
+      `${f}: an app page holds Arabic in code`);
+  }
+  assert.equal(ruleOf('apps/web/src/components/lang-switch.tsx').kind,
+    'fixed');
+});

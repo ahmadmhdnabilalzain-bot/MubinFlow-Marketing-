@@ -1,0 +1,588 @@
+{
+ "version": 1,
+ "subject": "client:logo-guide",
+ "textHash": [
+  "f149a8042d4889b735fcbf45a4b70cbb6dcfa563d9e10cdcc2e2",
+  "511709bbc613"
+ ],
+ "lines": [
+  {
+   "id": "client.logo-guide.title",
+   "ar": "شعار {name} وحقيبة الأعمال: كيف تستخدمها",
+   "en": "Your {name} logo and business kit: how to use it"
+  },
+  {
+   "id": "client.logo-guide.intro",
+   "ar": [
+    "كل ما في هذا الملف المضغوط لك. إليك طريقة طباعة ",
+    "البطاقات وإعداد توقيع البريد الإلكتروني وطلب الختم."
+   ],
+   "en": [
+    "Everything in this zip is yours to use. Here is how ",
+    "to print the cards, set up your e-mail signature ",
+    "and order your stamp."
+   ]
+  },
+  {
+   "id": "client.logo-guide.made",
+   "ar": "أُعدّ لك عبر MubinFlow - Marketing.",
+   "en": "Made for you by MubinFlow - Marketing."
+  },
+  {
+   "id": "client.logo-guide.inside_1",
+   "ar": [
+    "‏logo/: شعارك بصيغ svg و pdf و png بنسخ إنجليزية ",
+    "وعربية وثنائية اللغة ومكدّسة، بالألوان وبلون واحد ",
+    "ومعكوسًا وبالأسود"
+   ],
+   "en": [
+    "logo/: your logo as svg, pdf and png, in English, ",
+    "Arabic, bilingual and stacked versions, in colour, ",
+    "one colour, reversed and black"
+   ]
+  },
+  {
+   "id": "client.logo-guide.inside_2",
+   "ar": [
+    "‏print/: بطاقات العمل والأوراق الرسمية بملفات PDF ",
+    "جاهزة للطباعة، مع هامش القص وعلامات القص"
+   ],
+   "en": [
+    "print/: business cards and letterheads as ",
+    "print-ready PDF files, with bleed and crop marks"
+   ]
+  },
+  {
+   "id": "client.logo-guide.inside_3",
+   "ar": "‏signature/: توقيع بريدك الإلكتروني",
+   "en": "signature/: your e-mail signature"
+  },
+  {
+   "id": "client.logo-guide.inside_4",
+   "ar": [
+    "‏stamp/: ختم الشركة بملفات متجهة، دائري ومستطيل، ",
+    "بالأزرق وبالأسود"
+   ],
+   "en": [
+    "stamp/: your company stamp as vector files, round ",
+    "and rectangular, in blue and in black"
+   ]
+  },
+  {
+   "id": "client.logo-guide.inside_5",
+   "ar": "‏card/ و vcard/: بطاقتك الرقمية",
+   "en": "card/ and vcard/: your digital card"
+  },
+  {
+   "id": "client.logo-guide.inside_6",
+   "ar": [
+    "‏data-sheet.json: البيانات التي استخدمناها كما ",
+    "أكدتها"
+   ],
+   "en": [
+    "data-sheet.json: the details we used, as you ",
+    "confirmed them"
+   ]
+  },
+  {
+   "id": "client.logo-guide.print_1",
+   "ar": [
+    "مقاس بطاقة العمل: 85 × 55 مم، مع هامش قص 3 مم من كل ",
+    "جانب (ملفات PDF تحمل علامات القص)."
+   ],
+   "en": [
+    "Business card size: 85 x 55 mm, with 3 mm bleed on ",
+    "every side (the PDF files carry crop marks)."
+   ]
+  },
+  {
+   "id": "client.logo-guide.print_2",
+   "ar": [
+    "أرسل ملفات PDF الموجودة في print/ إلى المطبعة كما ",
+    "هي. اطلب ورقًا بوزن 350 غرامًا للمتر المربع (gsm) ",
+    "غير مصقول أو نصف لامع ما لم تفضّل غيره."
+   ],
+   "en": [
+    "Send the print/ PDF files to your printer as they ",
+    "are. Ask for 350 gsm uncoated or silk board for ",
+    "cards unless you prefer another stock."
+   ]
+  },
+  {
+   "id": "client.logo-guide.print_3",
+   "ar": [
+    "الألوان مضبوطة للشاشة (RGB). اطلب من المطبعة تجربة ",
+    "طباعة لألوان علامتك على الورق الذي تختاره قبل ",
+    "الطباعة الكاملة."
+   ],
+   "en": [
+    "Colours are set for screen (RGB). Ask your printer ",
+    "to proof the brand colours on the stock you choose ",
+    "before the full run."
+   ]
+  },
+  {
+   "id": "client.logo-guide.print_4",
+   "ar": [
+    "أبقِ الشعار بعيدًا عن حافة القص ولا تمدّده. أصغر ",
+    "حجم يظهر به مذكور في الحقيبة."
+   ],
+   "en": [
+    "Keep the logo clear of the trim edge and do not ",
+    "stretch it. The smallest size it reads at is stated ",
+    "in the kit."
+   ]
+  },
+  {
+   "id": "client.logo-guide.sig_1",
+   "ar": [
+    "افتح signature/email-signature-1.html في المتصفح، ",
+    "حدّد الكل ثم انسخ."
+   ],
+   "en": [
+    "Open signature/email-signature-1.html in a browser, ",
+    "select all and copy."
+   ]
+  },
+  {
+   "id": "client.logo-guide.sig_2",
+   "ar": [
+    "‏Gmail: «Settings»، «See all settings»، «General»، ",
+    "«Signature». أنشئ توقيعًا جديدًا والصق."
+   ],
+   "en": [
+    "Gmail: Settings, See all settings, General, ",
+    "Signature. Create a new signature and paste."
+   ]
+  },
+  {
+   "id": "client.logo-guide.sig_3",
+   "ar": [
+    "‏Outlook: «Settings»، «Mail»، «Compose and reply»، ",
+    "«Email signature». الصق ثم احفظ."
+   ],
+   "en": [
+    "Outlook: Settings, Mail, Compose and reply, Email ",
+    "signature. Paste, then save."
+   ]
+  },
+  {
+   "id": "client.logo-guide.sig_4",
+   "ar": [
+    "‏Apple Mail: «Settings»، «Signatures». أضف توقيعًا ",
+    "والصقه في المربع الأيمن وألغِ تحديد «Always match ",
+    "my default message font»."
+   ],
+   "en": [
+    "Apple Mail: Settings, Signatures. Add a signature, ",
+    "paste it into the right-hand box and untick \"Always ",
+    "match my default message font\"."
+   ]
+  },
+  {
+   "id": "client.logo-guide.sig_5",
+   "ar": [
+    "أرسل لنفسك رسالة تجريبية وافتحها على الهاتف في ",
+    "الوضعين الفاتح والداكن."
+   ],
+   "en": [
+    "Send yourself a test and open it on a phone, in ",
+    "light and dark mode."
+   ]
+  },
+  {
+   "id": "client.logo-guide.stamp_1",
+   "ar": [
+    "سلّم صانع الأختام ملفات SVG في stamp/. هي رسوم ",
+    "متجهة حُوّلت نصوصها إلى مسارات، فلا حاجة إلى أي خط."
+   ],
+   "en": [
+    "Give your stamp maker the SVG files in stamp/. They ",
+    "are outlined vectors: no font is needed."
+   ]
+  },
+  {
+   "id": "client.logo-guide.stamp_2",
+   "ar": [
+    "اختر دائريًا أو مستطيلًا، وحبرًا أزرق أو أسود. يصلح ",
+    "الملف نفسه لختم مطاطي ولختم ذاتي الحبر."
+   ],
+   "en": [
+    "Choose round or rectangular, and blue or black ink. ",
+    "Rubber and self-inking stamps both work from the ",
+    "same file."
+   ]
+  },
+  {
+   "id": "client.logo-guide.stamp_3",
+   "ar": [
+    "اسأل صانع الأختام عن المقاس الذي ينصح به؛ يتغير حجم ",
+    "الرسم دون فقدان الجودة."
+   ],
+   "en": [
+    "Ask the stamp maker for the impression size they ",
+    "advise; the artwork scales without loss."
+   ]
+  },
+  {
+   "id": "client.logo-guide.stamp_4",
+   "ar": [
+    "قد يطلب بعض الصانعين الاطلاع على رخصتك التجارية. ",
+    "راجع صياغة الختم وأي قواعد تخصه مع صانع الأختام ومع ",
+    "الجهة التي أصدرت رخصتك: نحن نرتّب ما قدّمته لنا ولا ",
+    "نؤكد ما يجوز أن يحمله الختم."
+   ],
+   "en": [
+    "Some makers ask to see your trade licence. Check ",
+    "wording and any rules about stamps with the stamp ",
+    "maker and with the authority that issued your ",
+    "licence: we lay out what you gave us and do not ",
+    "confirm what a stamp may say."
+   ]
+  },
+  {
+   "id": "client.logo-guide.dos_1",
+   "ar": "استخدم ملفات الشعار كما سُلّمت دون تعديل.",
+   "en": "Use the logo files exactly as supplied."
+  },
+  {
+   "id": "client.logo-guide.dos_2",
+   "ar": [
+    "اترك حول الشعار مساحة فارغة لا تقل عن ربع عرض ",
+    "العلامة."
+   ],
+   "en": [
+    "Keep clear space around the logo of at least a ",
+    "quarter of the mark's width."
+   ]
+  },
+  {
+   "id": "client.logo-guide.dos_3",
+   "ar": "استخدم النسخة المعكوسة على الخلفيات الداكنة.",
+   "en": "Use the reversed version on dark grounds."
+  },
+  {
+   "id": "client.logo-guide.dos_4",
+   "ar": [
+    "استخدم نسخة اللون الواحد أو الأسود حين يتوفر حبر ",
+    "واحد فقط."
+   ],
+   "en": [
+    "Use the one-colour or black version when only one ",
+    "ink is available."
+   ]
+  },
+  {
+   "id": "client.logo-guide.dos_5",
+   "ar": [
+    "أبقِ النسخة العربية والنسخة الإنجليزية متكافئتين في ",
+    "الحضور البصري."
+   ],
+   "en": [
+    "Keep the Arabic and English lockups at equal visual ",
+    "weight."
+   ]
+  },
+  {
+   "id": "client.logo-guide.donts_1",
+   "ar": [
+    "لا تمدّد الشعار ولا تضغطه ولا تُدِره ولا تغيّر ",
+    "ألوانه."
+   ],
+   "en": [
+    "Do not stretch, squeeze, rotate or recolour the ",
+    "logo."
+   ]
+  },
+  {
+   "id": "client.logo-guide.donts_2",
+   "ar": "لا تضف إليه ظلالًا أو توهجًا أو حدودًا أو أي مؤثرات.",
+   "en": [
+    "Do not add shadows, glows, outlines or other ",
+    "effects."
+   ]
+  },
+  {
+   "id": "client.logo-guide.donts_3",
+   "ar": "لا تضعه فوق صورة مزدحمة دون النسخة البيضاء.",
+   "en": [
+    "Do not place it over a busy photograph without the ",
+    "white version."
+   ]
+  },
+  {
+   "id": "client.logo-guide.donts_4",
+   "ar": "لا تُعد رسم الشعار أو الاسم بخط آخر.",
+   "en": [
+    "Do not rebuild the logo or the name in another ",
+    "typeface."
+   ]
+  },
+  {
+   "id": "client.logo-guide.donts_5",
+   "ar": [
+    "لا تستخدمه بحجم أصغر من الحد الأدنى المذكور في ",
+    "الحقيبة."
+   ],
+   "en": [
+    "Do not use it smaller than the minimum size stated ",
+    "in the kit."
+   ]
+  },
+  {
+   "id": "client.logo-guide.h_1",
+   "ar": "ما في الملف",
+   "en": "What is inside"
+  },
+  {
+   "id": "client.logo-guide.h_2",
+   "ar": "طباعة البطاقات",
+   "en": "Printing your cards"
+  },
+  {
+   "id": "client.logo-guide.h_3",
+   "ar": "توقيع بريدك الإلكتروني",
+   "en": "Your e-mail signature"
+  },
+  {
+   "id": "client.logo-guide.h_4",
+   "ar": "طلب الختم",
+   "en": "Ordering your stamp"
+  },
+  {
+   "id": "client.logo-guide.h_5",
+   "ar": "افعل",
+   "en": "Do"
+  },
+  {
+   "id": "client.logo-guide.h_6",
+   "ar": "لا تفعل",
+   "en": "Don't"
+  },
+  {
+   "id": "client.logo-guide.readme_pointer",
+   "ar": [
+    "افتح guide/index.html أولًا: يشرح الطباعة وتوقيع ",
+    "البريد والختم. الدليل العربي في guide/ar/index.html."
+   ],
+   "en": [
+    "Open guide/index.html first: it explains printing, ",
+    "your e-mail signature and your stamp. The Arabic ",
+    "guide is guide/ar/index.html."
+   ]
+  },
+  {
+   "id": "client.logo-guide.readme_title",
+   "ar": "‏{name}: شعارك وحقيبة أعمالك",
+   "en": "{name}: your logo and business kit"
+  },
+  {
+   "id": "client.logo-guide.readme_made",
+   "ar": "أُعدّ لك عبر MubinFlow - Marketing.",
+   "en": "Made for you by MubinFlow - Marketing."
+  }
+ ],
+ "date": "2026-12-21T03:36:34.973Z",
+ "verdict": "approved",
+ "rounds": [
+  {
+   "n": 0,
+   "textHash": [
+    "f149a8042d4889b735fcbf45a4b70cbb6dcfa563d9e10cdcc2e2",
+    "511709bbc613"
+   ],
+   "engineFaults": [],
+   "tools": [
+    {
+     "tool": "languagetool",
+     "ran": true,
+     "findings": [
+      {
+       "source": "languagetool",
+       "line": "client.logo-guide.intro",
+       "excerpt": "كل ما",
+       "message": [
+        "AR_SIMPLE_REPLACE: تُوصل \"ما\" المصدرية ب \"كل\" ",
+        "المنصوبة على الظرفية"
+       ],
+       "fix": "كلّما",
+       "ref": "F1"
+      },
+      {
+       "source": "languagetool",
+       "line": "client.logo-guide.print_1",
+       "excerpt": "مقاس بطاقة العمل",
+       "message": [
+        "syntax_125_mobtadaa_nakira_4: لا يجوز الابتداء ",
+        "بنكرة، فيتقدم الخبر شبه الجملة مثلا \"كتاب ببيت ",
+        "العالم\" تصبح  \"ببيت  العالم كتاب\"\n\n: \"بطاقة العمل ",
+        "مقاس\"\n\n      "
+       ],
+       "fix": "بطاقة العمل مقاس",
+       "ref": "F2"
+      },
+      {
+       "source": "languagetool",
+       "line": "client.logo-guide.sig_4",
+       "excerpt": "والصقه",
+       "message": "HUNSPELL_RULE_AR: وُجد خطأ إملائي محتمل",
+       "fix": "والضفة",
+       "ref": "F3"
+      }
+     ]
+    },
+    {
+     "tool": "camel",
+     "ran": true,
+     "findings": [
+      {
+       "source": "camel",
+       "line": "client.logo-guide.print_3",
+       "excerpt": "الألوان مضبوطة",
+       "message": [
+        "agreement: plural noun with a masculine singular ",
+        "adjective"
+       ],
+       "ref": "F4"
+      },
+      {
+       "source": "camel",
+       "line": "client.logo-guide.sig_1",
+       "excerpt": "المتصفح",
+       "message": "unknown to the lexicon of Modern Standard Arabic",
+       "ref": "F5"
+      },
+      {
+       "source": "camel",
+       "line": "client.logo-guide.sig_5",
+       "excerpt": "الوضعين",
+       "message": "unknown to the lexicon of Modern Standard Arabic",
+       "ref": "F6"
+      }
+     ]
+    }
+   ],
+   "reviews": [
+    {
+     "role": "editor",
+     "seat": "arabic-editor",
+     "model": "claude-sonnet-5-5",
+     "verdict": "pass",
+     "faults": [],
+     "clears": [
+      {
+       "ref": "F1",
+       "because": [
+        "«كل ما في هذا الملف» means \"everything that is in ",
+        "this file\", and the relative «ما» is correct. ",
+        "«كلّما» (\"whenever\") would change the meaning."
+       ]
+      },
+      {
+       "ref": "F2",
+       "because": [
+        "«مقاس بطاقة العمل» is a definite construct (مقاس + ",
+        "بطاقة العمل), so the noun is definite and may start ",
+        "the sentence. The checker's rule is for indefinite ",
+        "nouns."
+       ]
+      },
+      {
+       "ref": "F3",
+       "because": [
+        "«والصقه» (و + الصقْ + ه, \"and paste it\") is ",
+        "correctly spelled with hamzat al-wasl. The ",
+        "checker's suggestion «والضفة» is wrong."
+       ]
+      },
+      {
+       "ref": "F4",
+       "because": [
+        "«الألوان» is a non-human plural, so a feminine ",
+        "singular adjective is the correct agreement. ",
+        "«مضبوطة» is feminine singular, so there is no fault."
+       ]
+      },
+      {
+       "ref": "F5",
+       "because": [
+        "«المتصفح» (browser) is an ordinary Modern Standard ",
+        "Arabic word. The lexicon gap is not a fault."
+       ]
+      },
+      {
+       "ref": "F6",
+       "because": [
+        "«الوضعين» is the correct genitive dual of «وضع» ",
+        "after «في». The lexicon gap is not a fault."
+       ]
+      }
+     ],
+     "at": "2026-12-21T03:36:08.962Z"
+    },
+    {
+     "role": "second",
+     "seat": "arabic-second",
+     "model": "claude-opus-5-5",
+     "verdict": "pass",
+     "faults": [],
+     "clears": [
+      {
+       "ref": "F1",
+       "because": [
+        "«كل ما» means \"everything that\", followed by «في ",
+        "هذا الملف»; it is not the time adverb «كلّما», so ",
+        "it must stay as two words."
+       ]
+      },
+      {
+       "ref": "F2",
+       "because": [
+        "«مقاس بطاقة العمل» is an iḍāfa made definite by ",
+        "«العمل», so it is not an indefinite subject. The ",
+        "line is also a label followed by a colon and a ",
+        "measurement, not a full sentence. No reordering is ",
+        "needed."
+       ]
+      },
+      {
+       "ref": "F3",
+       "because": [
+        "«والصقه» is و + the imperative «الصق» + the pronoun ",
+        "«ه» (paste it). It is spelled correctly. The spell ",
+        "checker's suggestion «والضفة» has a different ",
+        "meaning."
+       ]
+      },
+      {
+       "ref": "F4",
+       "because": [
+        "«الألوان» is a non-human broken plural, so it ",
+        "correctly takes a feminine singular predicate. ",
+        "«مضبوطة» is feminine, not masculine."
+       ]
+      },
+      {
+       "ref": "F5",
+       "because": [
+        "«المتصفح» is the established Modern Standard Arabic ",
+        "term for a web browser. It is missing from the ",
+        "checker's lexicon only, and is not an error."
+       ]
+      },
+      {
+       "ref": "F6",
+       "because": [
+        "«الوضعين» is the regular genitive dual of «الوضع», ",
+        "correctly governed by «في» and described by «الفاتح ",
+        "والداكن». It is a valid form the lexicon does not ",
+        "list."
+       ]
+      }
+     ],
+     "at": "2026-12-21T03:36:34.973Z"
+    }
+   ]
+  }
+ ]
+}
