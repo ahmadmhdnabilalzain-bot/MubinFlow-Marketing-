@@ -61,7 +61,7 @@
       "name": "mubinflow-ae-site",
       "role": "owner",
       "date": "2026-12-22",
-      "proof": "typed \"yes\" at 2026-12-22T03:52:10.387+04:00 through the signoff command"
+      "proof": "typed \"yes\" at 2026-12-22T03:57:55.382+04:00 through the signoff command"
     },
     "openItems": [
       {
@@ -602,14 +602,14 @@
       "outOfScope": [
         "Any price",
         "Any compliance or certification claim",
-        "Any promise of a result, of higher efficiency or of fewer staff, and any figure for them (Amendment 9)",
-        "Describing any product as only a CRM or ERP (Amendments 9, 12)",
-        "Any coming-soon product, roadmap, coming-soon mark or count of further products, on any page, concept or picture (Amendment 11)",
-        "Marketing Start leading to Contact (Amendment 5: it opens the client app)",
-        "Any wording that narrows the company to small businesses (Amendments 3, 12)",
+        "Any promise of a result, of higher efficiency or of fewer staff, and any figure for them",
+        "Describing any product as only a CRM or ERP",
+        "Any coming-soon product, roadmap, coming-soon mark or count of further products, on any page, concept or picture",
+        "Marketing Start leading to Contact (it opens the client app)",
+        "Any wording that narrows the company to small businesses",
         "Naming a rival on the site",
         "Legal substance drafted or changed without the managing director",
-        "The short word for smart tools as the lead idea or the emphasis of a page or concept; it never describes our agency's own work to clients (Amendment 12)",
+        "The short word for smart tools as the lead idea or the emphasis of a page or concept; it never describes our agency's own work to clients",
         "The Vision stated as a fact of leadership: it states an aim only"
       ],
       "tech": "Forms: Contact form only, sending requests by email to the team. No WhatsApp, booking, CRM or payment.\nFooter on every page, exactly:\nMubinFlow is made by QuotesDone Technologies, Dubai, United Arab Emirates.\nDET Dubai Trader Licence No. 1633275\n© 2026 QuotesDone Technologies\nNo TRN."

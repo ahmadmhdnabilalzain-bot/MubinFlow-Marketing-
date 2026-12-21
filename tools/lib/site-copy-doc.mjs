@@ -9,6 +9,7 @@ import {
 import { copyFaults, faultLines } from './site-copy-gates.mjs';
 import { gateOnce, splitPage } from './site-gate-lines.mjs';
 import { SHAPE, sectionsOf, shapeFaults } from './site-copy-shape.mjs';
+import { footerFaultsOf, namedFaults } from './site-page-checks.mjs';
 import {
   actionsOn, callsOf, ctaFaults, ctaRule, secondAr,
 } from './site-cta.mjs';
@@ -63,6 +64,11 @@ const arabicTask = (page, en, f) => `Page "${page}". Write it in Modern `
   + '60 words.' + secondAr(page, f)
   + (isHome(page) && f.concept.headline.ar
     ? ` Use the picked Arabic headline "${f.concept.headline.ar}".` : '')
+  + (isHome(page) && f.footer?.lines?.length ? ' End with "---" and the '
+    + 'footer lines, keeping every number and ©.' : '')
+  + ' Address the reader in the plural. Promise no reply time.'
+  + (f.sections?.[page] ?? []).map((s) => s.name === 'Vision'
+    ? ' Head the Vision section "## الرؤية".' : '').join('')
   + '\nAnswer {"arabic","gloss" (literal English of the Arabic),'
   + '"ctaLabelAr","titleAr" (60),"descriptionAr" (160)}.\n'
   + `[ENGLISH]\n${JSON.stringify(en)}\n[END ENGLISH]`;
@@ -91,6 +97,7 @@ function englishFaults(page, f) {
     }
     return [...out, ...sizeFaults(a), ...ctaFaults(page, f, a),
       ...footerFaults(page, f, a.english),
+      ...namedFaults(f, page, { english: a.english }),
       ...shapeFaults(a.english, { heading: a.heading,
         home: isHome(page) }).map((x) => ({ field: 'english', fault: x }))];
   };
@@ -112,7 +119,9 @@ const arabicFaults = (f, page, en) => (a) => {
   }
   if (!/[\u0600-\u06FF]/.test(a.arabic ?? '')) out.push({ field: 'arabic',
     fault: 'holds no Arabic' });
-  return [...out, ...sizeFaults(a), ...arabicShape(page, en, a.arabic)
+  return [...out, ...sizeFaults(a), ...namedFaults(f, page,
+    { arabic: a.arabic }), ...footerFaultsOf(f, page, { arabic: a.arabic }),
+  ...arabicShape(page, en, a.arabic)
       .map((x) => ({ field: 'arabic', fault: x }))];
 };
 

@@ -126,6 +126,9 @@ export function factsOf(order) {
     enquiries: val(intake, 'enquiries'),
     contact: val(intake, 'contact'), launch: val(intake, 'launch'),
     deliverables: list(intake?.deliverables?.list),
+    rivals: list(brief?.competitors).filter((c) => c.kind === 'direct')
+      .flatMap((c) => String(c.name).replace(/\(.*?\)/g, '').split(','))
+      .map((n) => n.trim()).filter(Boolean),
     forbidden: list(brief?.brandAndAssets?.forbiddenClaims),
     lead: goal.leadDefinition?.counts ?? '',
     metric: goal.metric ?? '', targetValue: goal.targetValue ?? null,

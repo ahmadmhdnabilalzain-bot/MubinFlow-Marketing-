@@ -1,0 +1,74 @@
+// Each page of the copy against the signed page row (W-SITE-DOCS): the
+// named sections, the actions, the products and the footer, in both
+// languages. The writer meets the same checks the guard runs. Pure.
+import { actionsOn, destinationOf } from './site-cta.mjs';
+import { LEGAL, slugOf } from './site-facts.mjs';
+import { copyFaults } from './site-copy-gates.mjs';
+import { sectionsOf, shapeFaults } from './site-copy-shape.mjs';
+import { missingLegal } from './site-legal.mjs';
+
+const list = (v) => (Array.isArray(v) ? v : []);
+const AR_HEAD = { Vision: /^## .*رؤي/m };
+const block = (text, head) => String(text).split(/^(?=## )/m)
+  .find((b) => b.startsWith(`## ${head}\n`)) ?? '';
+
+/** A section the signed brief names, as an aim, in each language. */
+export function namedFaults(f, name, { english, arabic }) {
+  return list(f.sections?.[name]).flatMap((s) => [
+    ...(english !== undefined && !/\baim/i.test(block(english, s.name))
+      ? [{ field: 'english', fault: `needs a "## ${s.name}" section stating `
+        + 'an aim' }] : []),
+    ...(arabic !== undefined && AR_HEAD[s.name]
+      && !AR_HEAD[s.name].test(arabic)
+      ? [{ field: 'arabic', fault: `needs the ${s.name} section` }] : [])]);
+}
+
+/** The home page ends with "---" and the signed footer, both ways. */
+export function footerFaultsOf(f, name, { english, arabic }) {
+  const lines = list(f.footer?.lines);
+  if (name.toLowerCase() !== 'home' || !lines.length) return [];
+  const after = (t) => String(t).split(/^-{3,}$/m)[1] ?? '';
+  const en = english === undefined ? [] : lines.filter((l) =>
+    !after(english).split('\n').includes(l)).map((l) => ({ field: 'english',
+    fault: `footer: omits "${l}" after "---"` }));
+  const marks = lines.join(' ').match(/\d{4,}|©/g) ?? [];
+  const ar = arabic === undefined || (after(arabic).trim()
+    && marks.every((m) => after(arabic).includes(m))) ? []
+    : [{ field: 'arabic', fault: 'footer: after "---", the maker, licence '
+      + 'and copyright lines with their number and ©' }];
+  return [...en, ...ar];
+}
+
+const actionFaults = (f, name, row) => actionsOn(name, f).flatMap((p) => {
+  const call = list(row.callsToAction)
+    .find((c) => c.destination === destinationOf(p));
+  return call && call.label?.en?.trim() && call.label?.ar?.trim() ? []
+    : [{ field: 'action', fault: `the action of ${p.name} is missing` }];
+});
+
+const parity = (name, row) => shapeFaults(row.arabic, { count:
+  sectionsOf(row.english), home: name.toLowerCase() === 'home' })
+  .filter((x) => /sections|heading/.test(x))
+  .map((fault) => ({ field: 'arabic', fault }));
+
+/** The finished text meets the writer's bans again. */
+const banFaults = (f, row) => copyFaults({ heading: row.heading,
+  english: row.english, arabic: row.arabic,
+  ctaLabel: list(row.callsToAction).map((c) =>
+    `${c.label?.en} ${c.label?.ar}`).join('\n'),
+  titleEn: row.seo?.titleEn, titleAr: row.seo?.titleAr,
+  descriptionEn: row.seo?.descriptionEn,
+  descriptionAr: row.seo?.descriptionAr }, f);
+
+/** Every fault of the finished copy; a legal text is the client's own. */
+export function copyDocFaults(f, body) {
+  return list(f.pages).filter((p) => !LEGAL.test(p) && !missingLegal(f, p))
+    .flatMap((name) => {
+      const row = list(body.pages).find((p) => p.path === slugOf(name));
+      if (!row) return [];
+      return [...namedFaults(f, name, row), ...footerFaultsOf(f, name, row),
+        ...actionFaults(f, name, row), ...parity(name, row),
+        ...banFaults(f, row)].map((x) =>
+        `site-guard: ${name}: ${x.field}: ${x.fault}`);
+    });
+}
