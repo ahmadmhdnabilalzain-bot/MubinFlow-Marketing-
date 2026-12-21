@@ -52,3 +52,30 @@ test('4xl: without judgeBy the bench is still asked', async () => {
   await make(w, {}, inOrder(submit(one)), ask.ask);
   assert.ok(ask.seen.some(isBench), 'the default order skipped the bench');
 });
+
+test('4xt: the fresh-eyes reader sends back a concept it cannot read '
+  + 'as the client\'s business, then the review runs', async () => {
+  const w = await prepare('own-fresh');
+  const o = read(w.file);
+  o.judgeBy = 'owner';
+  o.freshEyes = { sector: ['software'], offer: ['system'] };
+  fs.writeFileSync(w.file, `${JSON.stringify(o, null, 2)}\n`);
+  const kept = await keptOf();
+  const one = versioned(good(w, kept));
+  const inner = scriptedAsk(['approved']);
+  let readers = 0;
+  const ids = kept.slice(0, 5).map((c) => c.id);
+  const ask = (a) => {
+    if (!/^Below are the first screens/.test(a.task)) return inner.ask(a);
+    readers += 1;
+    const say = readers === 1 ? ['Construction firm', 'building works']
+      : ['Software company', 'business systems'];
+    return Promise.resolve({ text: JSON.stringify(Object.fromEntries(
+      ids.map((id) => [id, { sector: say[0], offer: say[1] }]))),
+    costUsd: 0.01, model: 'x' });
+  };
+  const r = await make(w, {}, inOrder(submit(one), submit(one)), ask);
+  assert.equal(r.code, 0, r.out);
+  assert.equal(readers, 2, 'the reader ran again on the revision');
+  assert.equal(inner.seen.filter((t) => !isBench(t)).length, 1);
+});

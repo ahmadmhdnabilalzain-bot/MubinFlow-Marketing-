@@ -5,6 +5,9 @@
 // director's sign-off (our own site, LEDGER 4qp). A gate fault gets one
 // revision and a
 // review's changes two (4mq, am-17, am-18), then refused. No picture.
+import {
+  FRESH_SYSTEM, freshAnswers, freshFaults, freshTask,
+} from './fresh-eyes.mjs';
 import fs from 'node:fs';
 import path from 'node:path';
 import { trailOf } from './approval-gate.mjs';
@@ -108,6 +111,18 @@ async function distinctJudge(job, order, body, deps, file) {
   fs.writeFileSync(file, json({ ...rec, fingerprint: fp }));
 }
 
+/** The fresh-eyes reader (4xt): a model that has not seen the brief
+ * reads each concept's first screen and must name the client's sector and
+ * offer. Only on an order that records what to expect; faults [] else. */
+async function freshEyes(order, job, body, deps) {
+  if (!order.freshEyes) return [];
+  const five = (body.landingConcepts ?? []).filter((x) =>
+    x.status === 'approved');
+  const r = await ask(deps, 'concept-fresh', job, freshTask(five),
+    FRESH_SYSTEM);
+  return freshFaults(freshAnswers(r.text), five, order.freshEyes);
+}
+
 /** The order context, whole, then the wire's directions when there are
  * any: the review reads what the maker reads (LEDGER 4ol). */
 const withDirections = (context, directions) => (directions
@@ -175,6 +190,8 @@ async function judge(w, order, base, deps, c) {
       ? [COUNCIL_RULE] : [])];
     return { kind: 'gate', fix, whole: fix };
   }
+  const eyes = await freshEyes(order, base.job, body, deps);
+  if (eyes.length > 0) return { kind: 'gate', fix: eyes, whole: eyes };
   const n = c.reviews.length + 1;
   const r = await review(order, base.job, c.doc, deps,
     reviewPath(c.dir, ART, n), c.reviews.map((x) => x.text), c);

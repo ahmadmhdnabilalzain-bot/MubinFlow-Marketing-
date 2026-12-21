@@ -4,6 +4,8 @@
 // runs on a stored submission, with no model call. One list, so the two
 // can never differ. Pure: nothing here runs a model or writes a file.
 import fs from 'node:fs';
+import { briefItemsOf, coverageFaults } from './brief-coverage.mjs';
+import { patternFaults } from './fresh-eyes.mjs';
 import { wholeOfferFaults } from './concept-whole-offer.mjs';
 import { keptProblems, docProblems } from './make-concept.mjs';
 import { producedFaults } from './make-facts.mjs';
@@ -58,6 +60,18 @@ export function wholeOfferGate(order, body) {
     .flatMap((c) => wholeOfferFaults(c, suite, features));
 }
 
+/** Brief coverage (4xs) on every approved concept: the items the signed
+ * brief lists, from the order or the suite record. */
+export function coverageGate(order, body) {
+  const items = briefItemsOf(order, suiteRecordOf(order));
+  return approvedOf(body).flatMap((c) => coverageFaults(c, items));
+}
+
+/** The sector patterns (4xt): each concept names one the CD's study of
+ * the client's sector leaders recorded on the order. */
+export const patternGate = (order, body) => approvedOf(body).flatMap(
+  (c) => patternFaults(c, order.sectorPatterns?.names ?? []));
+
 /** Every fault of the document `body` against the order: the kept five
  * (`kept`), the flow's design, signed-fact and review rules, then the
  * record of the uploads and the talk of the agent's own tools. `m`: the
@@ -71,5 +85,6 @@ export function conceptGateFaults(m, order, body, kept) {
     ...producedFaults(m, order, body), ...conceptAmbitionFaults(body),
     ...elementAskFaults(approvedOf(body), order),
     ...conceptDistinctFaults(order, body),
-    ...wholeOfferGate(order, body)];
+    ...wholeOfferGate(order, body), ...coverageGate(order, body),
+    ...patternGate(order, body)];
 }

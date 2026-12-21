@@ -117,6 +117,7 @@ import { payHolds } from './lib/pay-first.mjs';
 import { spendCommand } from './lib/spend-rule.mjs';
 import { standInCommand } from './lib/stand-in-command.mjs';
 import { ownerJudges } from './lib/judge-by.mjs';
+import { ownerPickCommand } from './lib/owner-pick.mjs';
 import { ownerAnswerCommand } from './lib/owner-answer-command.mjs';
 import {
   logo, motion, pick,
@@ -316,7 +317,7 @@ export async function main(argv) {
     && read(rec).kind === 'make';
   if (!makeRecord && !['init', 'paid', 'next', 'reintake', 'make',
     'signoff', 'amend', 'material', 'spend', 'stand-in', 'approve',
-    'owner-answer', ...CLIENT_TALK]
+    'owner-answer', 'owner-pick', ...CLIENT_TALK]
     .includes(cmd)) {
     // a hold is a refusal with its reason, never a throw: a job that
     // met it waits, it is not killed (WL-8)
@@ -354,6 +355,9 @@ export async function main(argv) {
   else if (cmd === 'spend') await spendCommand(file, opts, { read, write });
   else if (cmd === 'stand-in') {
     await standInCommand(file, opts, { read, write });
+  }
+  else if (cmd === 'owner-pick') {
+    await ownerPickCommand(file, rec, opts, { read, write });
   }
   else if (cmd === 'owner-answer') {
     await ownerAnswerCommand(file, { ...opts, answers: rec }, { read, write });

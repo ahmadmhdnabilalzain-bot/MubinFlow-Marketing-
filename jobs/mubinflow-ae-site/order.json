@@ -861,13 +861,5 @@
   },
   "productFeatures": {
     "file": "jobs/mubinflow-ae-site/docs/product-features.json"
-  },
-  "wholeOffer": {
-    "ids": [
-      "council-3",
-      "council-4",
-      "council-5"
-    ],
-    "ledger": "4xr"
   }
 }
