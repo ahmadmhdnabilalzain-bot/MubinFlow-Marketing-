@@ -106,3 +106,29 @@ COUNTS
   tests/web-b-alpha-review.test.ts (51, 58), known.
 - tools: web-runtime-life 5 pass, web-assemble-stage 7 pass.
 - node tools/check-lines.mjs: ok.
+
+ADDED UNITS: capc-bg-retro and capc-gallery-fx (same rules)
+bg-retro
+16. No webglcontextlost handler: a lost context left a black canvas
+    (alpha off). The event is cancelled, the loop ends, the canvas is
+    removed and the host's own gradient shows (mode "still").
+17. The loop ran while the hero was off screen. An IntersectionObserver
+    now stops and restarts it; dispose() disconnects it.
+18. A shader that failed to compile or link left its context open;
+    now released. (bg-retro/lifecycle.test.ts, 3 tests)
+gallery-fx
+19. expand: dispose() during the close animation threw a TypeError
+    after the animation (stage already null). Guarded.
+20. panels: an index that is not a panel (initial or toggle) was kept
+    in the open set; ignored now. dispose() left every closed body
+    hidden for good; the bodies show again, as without script.
+21. masonry: dispose() removed the whole style attribute of each item,
+    wiping the page's own inline styles; only the seven properties the
+    mount set are removed now. (gallery-fx.browser.test.ts, 4 tests)
+Live proofs re-run: bg-retro proof.mjs "all 12 runs passed" (frames
+278 to 279 desktop, 275 phone, as filed); gallery proof script: page
+errors 0, layout shift 0.0000 in every run. Frames not re-filed.
+Whole package after both: 117 files pass, 1 fails (post-chain, known),
+1205 tests pass, 2 skipped. Counts for these two: 56 tests pass in the two folders; tsc clean;
+check-lines ok. Not fixed: gallery-fx reserve() styles on the
+pictures' boxes are not undone by dispose (it only sets layout boxes).
