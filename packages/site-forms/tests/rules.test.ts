@@ -4,6 +4,8 @@
 import { describe, expect, it } from "vitest";
 import { consentLine, FormSpec } from "../src";
 import { json, post, spec, T0, upsertOk, upserted, world } from "./kit";
+import { clientLine, filedArabic }
+  from "../../../org/client-arabic/lines";
 
 describe("consent", () => {
   it("refuses an enquiry with the box unticked, in either language",
@@ -14,7 +16,7 @@ describe("consent", () => {
         expect(a).toMatchObject({ ok: false, code: "no-consent" });
         expect(a.notice).toBe(lang === "en"
           ? "Please tick the box to agree before sending."
-          : "يرجى وضع علامة في المربع للموافقة قبل الإرسال.");
+          : clientLine("site-forms.noConsent").ar);
       }
       expect(w.crm.seen).toHaveLength(0);
       expect(w.mail.posts()).toHaveLength(0);
@@ -35,7 +37,10 @@ describe("consent", () => {
     () => {
       const s = FormSpec.parse(spec());
       expect(consentLine(s, "en")).toMatch(/^I agree that Demo Bakery/);
-      expect(consentLine(s, "ar")).toMatch(/^أوافق على أن تستخدم مخبز/);
+      expect(consentLine(s, "ar")).toBe(clientLine("site-forms.consent",
+        { business: "مخبز العرض" }).ar);
+      expect(filedArabic("site-forms.consent"))
+        .toMatch(/^أوافق على أن تستخدم \{business\}/);
       for (const l of ["en", "ar"] as const) {
         expect(consentLine(s, l)).not.toMatch(
           /compli|certif|PDPL|حماية البيانات/i);

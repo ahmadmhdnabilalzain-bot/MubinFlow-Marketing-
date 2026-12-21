@@ -12,7 +12,10 @@
     "app-study",
     "brand-guide",
     "cities",
+    "consent",
     "delay",
+    "editor-words",
+    "element-words",
     "email-footer",
     "guide-ae",
     "guide-check",
@@ -41,11 +44,11 @@
     "print-labels",
     "refusal",
     "rounds",
-    "schedule-order",
     "search",
     "service-names",
     "social",
     "terms-plain",
+    "ui-words",
     "zip"
   ]
 }

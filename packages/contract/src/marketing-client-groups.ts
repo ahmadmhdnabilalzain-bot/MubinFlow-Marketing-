@@ -42,7 +42,40 @@ import gAdsOrder from
   "../../../org/client-arabic/groups/ads-order.json";
 import gScheduleOrder from
   "../../../org/client-arabic/groups/schedule-order.json";
-
+import gIntakeWebsite from
+  "../../../org/client-arabic/groups/intake-website.json";
+import gIntakeOrganicSocial from
+  "../../../org/client-arabic/groups/intake-organic-social.json";
+import gIntakePaid from
+  "../../../org/client-arabic/groups/intake-paid.json";
+import gIntakePaidSocial from
+  "../../../org/client-arabic/groups/intake-paid-social.json";
+import gIntakePaidSearch from
+  "../../../org/client-arabic/groups/intake-paid-search.json";
+import gIntakeSearchKeywords from
+  "../../../org/client-arabic/groups/intake-search-keywords.json";
+import gIntakeSearchOptimisation from
+  "../../../org/client-arabic/groups/intake-search-optimisation.json";
+import gIntakeEmailAndMessaging from
+  "../../../org/client-arabic/groups/intake-email-and-messaging.json";
+import gIntakeConversion from
+  "../../../org/client-arabic/groups/intake-conversion.json";
+import gIntakeLogoIdentity from
+  "../../../org/client-arabic/groups/intake-logo-identity.json";
+import gServiceChats from
+  "../../../org/client-arabic/groups/service-chats.json";
+import gServices from
+  "../../../org/client-arabic/groups/services.json";
+import gSetupChoices from
+  "../../../org/client-arabic/groups/setup-choices.json";
+import gExpectation from
+  "../../../org/client-arabic/groups/expectation.json";
+import gOrderNotes from
+  "../../../org/client-arabic/groups/order-notes.json";
+import gLogoWatch from
+  "../../../org/client-arabic/groups/logo-watch.json";
+import gAdsRoi from
+  "../../../org/client-arabic/groups/ads-roi.json";
 import gSectors from
   "../../../org/client-arabic/groups/sectors.json";
 import gCities from
@@ -99,9 +132,26 @@ const FILES: Readonly<Record<string, File>> = {
   social: gSocial,
   "ads-order": gAdsOrder,
   "schedule-order": gScheduleOrder,
-  sectors: gSectors,
-  cities: gCities,
-  occasions: gOccasions,
+  "intake-website": gIntakeWebsite,
+  "intake-organic-social": gIntakeOrganicSocial,
+  "intake-paid": gIntakePaid,
+  "intake-paid-social": gIntakePaidSocial,
+  "intake-paid-search": gIntakePaidSearch,
+  "intake-search-keywords": gIntakeSearchKeywords,
+  "intake-search-optimisation": gIntakeSearchOptimisation,
+  "intake-email-and-messaging": gIntakeEmailAndMessaging,
+  "intake-conversion": gIntakeConversion,
+  "intake-logo-identity": gIntakeLogoIdentity,
+  "service-chats": gServiceChats,
+  "services": gServices,
+  "setup-choices": gSetupChoices,
+  "expectation": gExpectation,
+  "order-notes": gOrderNotes,
+  "logo-watch": gLogoWatch,
+  "ads-roi": gAdsRoi,
+  "sectors": gSectors,
+  "cities": gCities,
+  "occasions": gOccasions,
   "print-labels": gPrintLabels,
   "invoice": gInvoice,
   "terms-plain": gTermsPlain,

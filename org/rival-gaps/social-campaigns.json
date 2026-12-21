@@ -2,7 +2,9 @@
  "note": [
   "Rival gaps of social-campaigns, now the ads management service",
   "(LEDGER 4un, 4uo): no form yet. Scheduling rows moved to",
-  "social-content.json. Judging is held (4sm). No row is closed."
+  "social-content.json. Judging is held (4sm). Rows closed with proof",
+  "are the ads techniques an order reaches; the rest are held by an",
+  "owner ruling or wait on a named unit."
  ],
  "service": "social-campaigns",
  "rows": [
@@ -85,11 +87,18 @@
     ]
    },
    "ours": [
-    "Client links accounts with one tap, approves in the app,",
-    "gets plain English and Arabic messages. The approval",
-    "screen belongs to the content unit (U7); not seen here."
+    "Client links accounts through each platform's own consent",
+    "screen (gu-ads-accounts), approves and asks changes through the",
+    "signed-in act door of the ads plan page (gu-ads-wire), and gets",
+    "plain English and Arabic messages. The piece approval screen is",
+    "walked (rv-front-walk, 2026-12-21: 3 files, 19 passed)."
    ],
-   "gap": "Approval screen is another unit's; not walked here.",
+   "gap": [
+    "Not closed: the ads plan page itself (apps/web ads-preview)",
+    "is not yet walked on a real phone screen in English and Arabic",
+    "(only its act door is proven, over recorded doors, 4uo). Build",
+    "unit: add the ads-preview page to front-walk.test.ts."
+   ],
    "unit": "rv-front-walk",
    "status": "building"
   },
@@ -285,11 +294,18 @@
     ]
    },
    "ours": [
-    "Client links accounts with one tap, approves in the app,",
-    "gets plain English and Arabic messages. The approval",
-    "screen belongs to the content unit (U7); not seen here."
+    "Client links accounts through each platform's own consent",
+    "screen (gu-ads-accounts), approves and asks changes through the",
+    "signed-in act door of the ads plan page (gu-ads-wire), and gets",
+    "plain English and Arabic messages. The piece approval screen is",
+    "walked (rv-front-walk, 2026-12-21: 3 files, 19 passed)."
    ],
-   "gap": "Approval screen is another unit's; not walked here.",
+   "gap": [
+    "Not closed: the ads plan page itself (apps/web ads-preview)",
+    "is not yet walked on a real phone screen in English and Arabic",
+    "(only its act door is proven, over recorded doors, 4uo). Build",
+    "unit: add the ads-preview page to front-walk.test.ts."
+   ],
    "unit": "rv-front-walk",
    "status": "building"
   },
@@ -473,11 +489,18 @@
     ]
    },
    "ours": [
-    "Client links accounts with one tap, approves in the app,",
-    "gets plain English and Arabic messages. The approval",
-    "screen belongs to the content unit (U7); not seen here."
+    "Client links accounts through each platform's own consent",
+    "screen (gu-ads-accounts), approves and asks changes through the",
+    "signed-in act door of the ads plan page (gu-ads-wire), and gets",
+    "plain English and Arabic messages. The piece approval screen is",
+    "walked (rv-front-walk, 2026-12-21: 3 files, 19 passed)."
    ],
-   "gap": "Approval screen is another unit's; not walked here.",
+   "gap": [
+    "Not closed: the ads plan page itself (apps/web ads-preview)",
+    "is not yet walked on a real phone screen in English and Arabic",
+    "(only its act door is proven, over recorded doors, 4uo). Build",
+    "unit: add the ads-preview page to front-walk.test.ts."
+   ],
    "unit": "rv-front-walk",
    "status": "building"
   },
@@ -665,11 +688,18 @@
     ]
    },
    "ours": [
-    "Client links accounts with one tap, approves in the app,",
-    "gets plain English and Arabic messages. The approval",
-    "screen belongs to the content unit (U7); not seen here."
+    "Client links accounts through each platform's own consent",
+    "screen (gu-ads-accounts), approves and asks changes through the",
+    "signed-in act door of the ads plan page (gu-ads-wire), and gets",
+    "plain English and Arabic messages. The piece approval screen is",
+    "walked (rv-front-walk, 2026-12-21: 3 files, 19 passed)."
    ],
-   "gap": "Approval screen is another unit's; not walked here.",
+   "gap": [
+    "Not closed: the ads plan page itself (apps/web ads-preview)",
+    "is not yet walked on a real phone screen in English and Arabic",
+    "(only its act door is proven, over recorded doors, 4uo). Build",
+    "unit: add the ads-preview page to front-walk.test.ts."
+   ],
    "unit": "rv-front-walk",
    "status": "building"
   },
@@ -862,11 +892,18 @@
     ]
    },
    "ours": [
-    "Client links accounts with one tap, approves in the app,",
-    "gets plain English and Arabic messages. The approval",
-    "screen belongs to the content unit (U7); not seen here."
+    "Client links accounts through each platform's own consent",
+    "screen (gu-ads-accounts), approves and asks changes through the",
+    "signed-in act door of the ads plan page (gu-ads-wire), and gets",
+    "plain English and Arabic messages. The piece approval screen is",
+    "walked (rv-front-walk, 2026-12-21: 3 files, 19 passed)."
    ],
-   "gap": "Approval screen is another unit's; not walked here.",
+   "gap": [
+    "Not closed: the ads plan page itself (apps/web ads-preview)",
+    "is not yet walked on a real phone screen in English and Arabic",
+    "(only its act door is proven, over recorded doors, 4uo). Build",
+    "unit: add the ads-preview page to front-walk.test.ts."
+   ],
    "unit": "rv-front-walk",
    "status": "building"
   },
@@ -1054,11 +1091,18 @@
     ]
    },
    "ours": [
-    "Client links accounts with one tap, approves in the app,",
-    "gets plain English and Arabic messages. The approval",
-    "screen belongs to the content unit (U7); not seen here."
+    "Client links accounts through each platform's own consent",
+    "screen (gu-ads-accounts), approves and asks changes through the",
+    "signed-in act door of the ads plan page (gu-ads-wire), and gets",
+    "plain English and Arabic messages. The piece approval screen is",
+    "walked (rv-front-walk, 2026-12-21: 3 files, 19 passed)."
    ],
-   "gap": "Approval screen is another unit's; not walked here.",
+   "gap": [
+    "Not closed: the ads plan page itself (apps/web ads-preview)",
+    "is not yet walked on a real phone screen in English and Arabic",
+    "(only its act door is proven, over recorded doors, 4uo). Build",
+    "unit: add the ads-preview page to front-walk.test.ts."
+   ],
    "unit": "rv-front-walk",
    "status": "building"
   },
@@ -1238,11 +1282,18 @@
     ]
    },
    "ours": [
-    "Client links accounts with one tap, approves in the app,",
-    "gets plain English and Arabic messages. The approval",
-    "screen belongs to the content unit (U7); not seen here."
+    "Client links accounts through each platform's own consent",
+    "screen (gu-ads-accounts), approves and asks changes through the",
+    "signed-in act door of the ads plan page (gu-ads-wire), and gets",
+    "plain English and Arabic messages. The piece approval screen is",
+    "walked (rv-front-walk, 2026-12-21: 3 files, 19 passed)."
    ],
-   "gap": "Approval screen is another unit's; not walked here.",
+   "gap": [
+    "Not closed: the ads plan page itself (apps/web ads-preview)",
+    "is not yet walked on a real phone screen in English and Arabic",
+    "(only its act door is proven, over recorded doors, 4uo). Build",
+    "unit: add the ads-preview page to front-walk.test.ts."
+   ],
    "unit": "rv-front-walk",
    "status": "building"
   },
@@ -1419,11 +1470,18 @@
     ]
    },
    "ours": [
-    "Client links accounts with one tap, approves in the app,",
-    "gets plain English and Arabic messages. The approval",
-    "screen belongs to the content unit (U7); not seen here."
+    "Client links accounts through each platform's own consent",
+    "screen (gu-ads-accounts), approves and asks changes through the",
+    "signed-in act door of the ads plan page (gu-ads-wire), and gets",
+    "plain English and Arabic messages. The piece approval screen is",
+    "walked (rv-front-walk, 2026-12-21: 3 files, 19 passed)."
    ],
-   "gap": "Approval screen is another unit's; not walked here.",
+   "gap": [
+    "Not closed: the ads plan page itself (apps/web ads-preview)",
+    "is not yet walked on a real phone screen in English and Arabic",
+    "(only its act door is proven, over recorded doors, 4uo). Build",
+    "unit: add the ads-preview page to front-walk.test.ts."
+   ],
    "unit": "rv-front-walk",
    "status": "building"
   },
@@ -1603,11 +1661,18 @@
     ]
    },
    "ours": [
-    "Client links accounts with one tap, approves in the app,",
-    "gets plain English and Arabic messages. The approval",
-    "screen belongs to the content unit (U7); not seen here."
+    "Client links accounts through each platform's own consent",
+    "screen (gu-ads-accounts), approves and asks changes through the",
+    "signed-in act door of the ads plan page (gu-ads-wire), and gets",
+    "plain English and Arabic messages. The piece approval screen is",
+    "walked (rv-front-walk, 2026-12-21: 3 files, 19 passed)."
    ],
-   "gap": "Approval screen is another unit's; not walked here.",
+   "gap": [
+    "Not closed: the ads plan page itself (apps/web ads-preview)",
+    "is not yet walked on a real phone screen in English and Arabic",
+    "(only its act door is proven, over recorded doors, 4uo). Build",
+    "unit: add the ads-preview page to front-walk.test.ts."
+   ],
    "unit": "rv-front-walk",
    "status": "building"
   },
@@ -1781,11 +1846,18 @@
     ]
    },
    "ours": [
-    "Client links accounts with one tap, approves in the app,",
-    "gets plain English and Arabic messages. The approval",
-    "screen belongs to the content unit (U7); not seen here."
+    "Client links accounts through each platform's own consent",
+    "screen (gu-ads-accounts), approves and asks changes through the",
+    "signed-in act door of the ads plan page (gu-ads-wire), and gets",
+    "plain English and Arabic messages. The piece approval screen is",
+    "walked (rv-front-walk, 2026-12-21: 3 files, 19 passed)."
    ],
-   "gap": "Approval screen is another unit's; not walked here.",
+   "gap": [
+    "Not closed: the ads plan page itself (apps/web ads-preview)",
+    "is not yet walked on a real phone screen in English and Arabic",
+    "(only its act door is proven, over recorded doors, 4uo). Build",
+    "unit: add the ads-preview page to front-walk.test.ts."
+   ],
    "unit": "rv-front-walk",
    "status": "building"
   },
@@ -1962,11 +2034,18 @@
     ]
    },
    "ours": [
-    "Client links accounts with one tap, approves in the app,",
-    "gets plain English and Arabic messages. The approval",
-    "screen belongs to the content unit (U7); not seen here."
+    "Client links accounts through each platform's own consent",
+    "screen (gu-ads-accounts), approves and asks changes through the",
+    "signed-in act door of the ads plan page (gu-ads-wire), and gets",
+    "plain English and Arabic messages. The piece approval screen is",
+    "walked (rv-front-walk, 2026-12-21: 3 files, 19 passed)."
    ],
-   "gap": "Approval screen is another unit's; not walked here.",
+   "gap": [
+    "Not closed: the ads plan page itself (apps/web ads-preview)",
+    "is not yet walked on a real phone screen in English and Arabic",
+    "(only its act door is proven, over recorded doors, 4uo). Build",
+    "unit: add the ads-preview page to front-walk.test.ts."
+   ],
    "unit": "rv-front-walk",
    "status": "building"
   },
@@ -2148,11 +2227,18 @@
     ]
    },
    "ours": [
-    "Client links accounts with one tap, approves in the app,",
-    "gets plain English and Arabic messages. The approval",
-    "screen belongs to the content unit (U7); not seen here."
+    "Client links accounts through each platform's own consent",
+    "screen (gu-ads-accounts), approves and asks changes through the",
+    "signed-in act door of the ads plan page (gu-ads-wire), and gets",
+    "plain English and Arabic messages. The piece approval screen is",
+    "walked (rv-front-walk, 2026-12-21: 3 files, 19 passed)."
    ],
-   "gap": "Approval screen is another unit's; not walked here.",
+   "gap": [
+    "Not closed: the ads plan page itself (apps/web ads-preview)",
+    "is not yet walked on a real phone screen in English and Arabic",
+    "(only its act door is proven, over recorded doors, 4uo). Build",
+    "unit: add the ads-preview page to front-walk.test.ts."
+   ],
    "unit": "rv-front-walk",
    "status": "building"
   },
@@ -2331,11 +2417,18 @@
     ]
    },
    "ours": [
-    "Client links accounts with one tap, approves in the app,",
-    "gets plain English and Arabic messages. The approval",
-    "screen belongs to the content unit (U7); not seen here."
+    "Client links accounts through each platform's own consent",
+    "screen (gu-ads-accounts), approves and asks changes through the",
+    "signed-in act door of the ads plan page (gu-ads-wire), and gets",
+    "plain English and Arabic messages. The piece approval screen is",
+    "walked (rv-front-walk, 2026-12-21: 3 files, 19 passed)."
    ],
-   "gap": "Approval screen is another unit's; not walked here.",
+   "gap": [
+    "Not closed: the ads plan page itself (apps/web ads-preview)",
+    "is not yet walked on a real phone screen in English and Arabic",
+    "(only its act door is proven, over recorded doors, 4uo). Build",
+    "unit: add the ads-preview page to front-walk.test.ts."
+   ],
    "unit": "rv-front-walk",
    "status": "building"
   },
@@ -2509,11 +2602,18 @@
     ]
    },
    "ours": [
-    "Client links accounts with one tap, approves in the app,",
-    "gets plain English and Arabic messages. The approval",
-    "screen belongs to the content unit (U7); not seen here."
+    "Client links accounts through each platform's own consent",
+    "screen (gu-ads-accounts), approves and asks changes through the",
+    "signed-in act door of the ads plan page (gu-ads-wire), and gets",
+    "plain English and Arabic messages. The piece approval screen is",
+    "walked (rv-front-walk, 2026-12-21: 3 files, 19 passed)."
    ],
-   "gap": "Approval screen is another unit's; not walked here.",
+   "gap": [
+    "Not closed: the ads plan page itself (apps/web ads-preview)",
+    "is not yet walked on a real phone screen in English and Arabic",
+    "(only its act door is proven, over recorded doors, 4uo). Build",
+    "unit: add the ads-preview page to front-walk.test.ts."
+   ],
    "unit": "rv-front-walk",
    "status": "building"
   },

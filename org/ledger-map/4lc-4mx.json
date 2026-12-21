@@ -1285,8 +1285,11 @@
  {
   "id": "4qm",
   "class": "rule",
-  "grade": "missing",
-  "evidence": [],
+  "grade": "enforced",
+  "evidence": [
+   "tools/concept-copy.test.mjs: own-site concepts held to the gate",
+   "tools/copy-gate.test.mjs: 4qm headline cases"
+  ],
   "why": "owner: concept copy must read like a leading software company"
  },
  {
@@ -1365,9 +1368,12 @@
  {
   "id": "4qu",
   "class": "rule",
-  "grade": "missing",
-  "evidence": [],
-  "why": "owner: client app under mubinflow.ae, API for mobile"
+  "grade": "enforced",
+  "evidence": [
+   "apps/web/tests/client-api.test.ts: every endpoint, with a bearer token",
+   "apps/web/tests/client-api.test.ts: one client never reads another's",
+   "tools/check-product-names.test.mjs: planted: Marketing not live, next"
+  ]
  },
  {
   "id": "4qv",
@@ -1473,40 +1479,45 @@
  {
   "id": "4rd",
   "class": "rule",
-  "grade": "missing",
-  "evidence": [],
-  "why": "owner: nothing waits on a person; senior approvals"
+  "grade": "enforced",
+  "evidence": [
+   "tools/approval-flow.test.mjs: 4rd: a seat with no say, no reason, or a",
+   "tools/website-flow.test.mjs: 4rd: after two returns the seat above",
+   "tools/visual-flow-make.test.mjs: 4rd: after two returns the seat above"
+  ]
  },
  {
   "id": "4re",
   "class": "rule",
-  "grade": "partial",
+  "grade": "enforced",
   "evidence": [
-   "packages/worker-service/tests/logo-order.test.ts",
-   "packages/worker-service/tests/logo-ports.test.ts"
+   "tools/pay-first.test.mjs: 4re: no concept work unpaid",
+   "tools/pay-first.test.mjs: 4re planted: pay hold removed",
+   "packages/signup/tests/pay-first.test.ts"
   ],
-  "fix": "Logo order proved live: docs/verification/w-n2-logo-run.txt",
   "why": "owner: client pays before concepts"
  },
  {
   "id": "4rf",
   "class": "rule",
-  "grade": "partial",
+  "grade": "enforced",
   "evidence": [
+   "tools/rules-4rf.test.mjs",
+   "test: 4rf: a pair the judge rates under the bar is sent back",
+   "test: 4rf: planted violations are each caught",
    "packages/worker-service/tests/logo-order.test.ts",
    "tools/logo-routes.test.mjs"
   ],
-  "fix": "Logo order proved live: docs/verification/w-n2-logo-run.txt",
   "why": "owner: another five distinct concepts"
  },
  {
   "id": "4rg",
   "class": "rule",
-  "grade": "partial",
+  "grade": "enforced",
   "evidence": [
-   "packages/worker-service/tests/logo-scheduler.test.ts"
+   "packages/site-deploy/tests/order-rules.test.ts: 4rg: 24 hours",
+   "packages/site-deploy/tests/order-rules-all.test.ts: 4sy"
   ],
-  "fix": "Logo order proved live: docs/verification/w-n2-logo-run.txt",
   "why": "owner: reminders when a paying client goes silent"
  },
  {
@@ -1520,26 +1531,24 @@
  {
   "id": "4rj",
   "class": "rule",
-  "grade": "missing",
-  "evidence": [],
+  "grade": "enforced",
+  "evidence": [
+   "apps/web/tests/stripe-only.test.ts",
+   "lab/w-q-pay-first/planted-faults.txt",
+   "docs/verification/pay-first-run.txt"
+  ],
   "why": "owner: Stripe only for payment"
- },
- {
-  "id": "4rk",
-  "class": "rule",
-  "grade": "missing",
-  "evidence": [],
-  "why": "owner: what is inside an order; other services by link, concept lock"
  },
  {
   "id": "4rl",
   "class": "rule",
-  "grade": "partial",
+  "grade": "enforced",
   "evidence": [
+   "packages/marketing/tests/marketing/combo-chat.test.ts",
+   "test: 4rl: facts of the client's own never spend a round, in any order",
    "packages/worker-service/tests/logo-order.test.ts",
    "packages/worker-service/tests/logo-ports.test.ts"
   ],
-  "fix": "Logo order proved live: docs/verification/w-n2-logo-run.txt",
   "why": "owner: fact corrections outside the revision rounds"
  },
  {
@@ -1576,19 +1585,24 @@
  {
   "id": "4ro",
   "class": "rule",
-  "grade": "missing",
-  "evidence": [],
+  "grade": "enforced",
+  "evidence": [
+   "tools/cost-report.test.mjs: costs add up per order",
+   "tools/cost-report.test.mjs: orders are grouped by type"
+  ],
   "why": "owner: price list waits; real cost per order measured first"
  },
  {
   "id": "4rp",
   "class": "rule",
-  "grade": "partial",
+  "grade": "enforced",
   "evidence": [
+   "packages/signup/tests/pay-first.test.ts",
+   "packages/host-prod/tests/order-start.test.ts",
+   "packages/worker-service/tests/website-order.test.ts",
    "packages/worker-service/tests/logo-order.test.ts",
-   "packages/worker-service/tests/logo-ports.test.ts"
+   "lab/w-q-pay-first/planted-faults.txt"
   ],
-  "fix": "Logo order proved live: docs/verification/w-n2-logo-run.txt",
   "why": "owner: concepts made and shown straight after payment"
  },
  {
@@ -1614,17 +1628,6 @@
   "why": "owner: we write and rework all site text; skills in code"
  },
  {
-  "id": "4rs",
-  "class": "rule",
-  "grade": "partial",
-  "evidence": [
-   "tools/logo-kit.test.mjs",
-   "tools/logo-zip.test.mjs"
-  ],
-  "fix": "Logo order proved live: docs/verification/w-n2-logo-run.txt",
-  "why": "owner: every site comes in English and Arabic"
- },
- {
   "id": "4rt",
   "class": "rule",
   "grade": "enforced",
@@ -1636,24 +1639,22 @@
   "fix": "None needed"
  },
  {
-  "id": "4ru",
-  "class": "rule",
-  "grade": "missing",
-  "evidence": [],
-  "why": "owner: no VAT anywhere"
- },
- {
   "id": "4rv",
   "class": "rule",
-  "grade": "missing",
-  "evidence": [],
-  "why": "owner: a unit is done only with every gap closed, all green"
+  "grade": "enforced",
+  "evidence": [
+   "tools/done-gate.test.mjs: done with open gaps is a problem; not done may",
+   "tools/done-gate.test.mjs: a failing count in a done record is a problem",
+   "tools/done-gate.test.mjs: check output from another day is a problem"
+  ]
  },
  {
   "id": "4rw",
   "class": "rule",
-  "grade": "missing",
-  "evidence": [],
+  "grade": "enforced",
+  "evidence": [
+   "tools/launch-services.test.mjs: a start for every service"
+  ],
   "why": "owner: five services launch together, UGC later"
  },
  {
@@ -1715,29 +1716,45 @@
  {
   "id": "4se",
   "class": "rule",
-  "grade": "partial",
-  "evidence": [],
+  "grade": "enforced",
+  "evidence": [
+   "tools/ui-bans-items.test.mjs",
+   "tools/model-door.test.mjs",
+   "test: judges carry every item code cannot see, and the question",
+   "test: prompt coverage: every agent carries every standard and item"
+  ],
   "why": "register: 17 of 41 items are code with a planted fault"
  },
  {
   "id": "4sf",
   "class": "rule",
-  "grade": "partial",
-  "evidence": [],
-  "why": "register: 4 of 10 items are code with a planted fault"
+  "grade": "enforced",
+  "evidence": [
+   "tools/check-ui-bans.test.mjs: hand-drawn SVG over 28 px fails; a 24 px",
+   "tools/check-ui-bans-more.test.mjs: every gate from the 200 has a",
+   "tools/rules-register.test.mjs: the register file is current"
+  ]
  },
  {
   "id": "4sg",
   "class": "rule",
-  "grade": "missing",
-  "evidence": [],
+  "grade": "enforced",
+  "evidence": [
+   "tools/model-door.test.mjs: a design agent carries the UI bans",
+   "tools/model-door.test.mjs: planted: no ui-bans module",
+   "tools/contra-pool.test.mjs: 4pc 4ud 4sg: only Nano Banana 3",
+   "tools/ui-bans-media-hosts.test.mjs"
+  ],
   "why": "owner: rules coded into our agents; Nano Banana 3 only"
  },
  {
   "id": "4sh",
   "class": "rule",
-  "grade": "partial",
-  "evidence": [],
+  "grade": "enforced",
+  "evidence": [
+   "tools/ui-bans-items.test.mjs: module carries all 200 items",
+   "tools/ui-bans-items.test.mjs: judges carry the rest"
+  ],
   "why": "register: 115 of 200 items are code with a planted fault"
  },
  {
@@ -1750,16 +1767,24 @@
  {
   "id": "4sj",
   "class": "rule",
-  "grade": "missing",
-  "evidence": [],
-  "why": "owner: real-phone testing tool chosen later"
+  "grade": "partial",
+  "evidence": [
+   "tools/device-profiles.test.mjs: 4sj: the profiles are real",
+   "tools/device-profiles.test.mjs: planted 4sj: a report without the gap"
+  ],
+  "why": "profiles and gap line coded; a WebKit run needs the browser installed"
  },
  {
   "id": "4sk",
   "class": "rule",
-  "grade": "missing",
-  "evidence": [],
-  "why": "owner: every agent call carries its packs and rules, proven"
+  "grade": "enforced",
+  "evidence": [
+   "tools/model-door.test.mjs: planted: a missing pack refuses the call",
+   "tools/model-door.test.mjs: the scan finds no call site that bypasses the",
+   "tools/model-door.test.mjs: planted: a raw call to a model host is named",
+   "tools/model-door.test.mjs: a call files its agent, pack hashes and rules",
+   "tools/model-door.test.mjs: a call with no roster role is refused, unsent"
+  ]
  },
  {
   "id": "4sl",
@@ -1786,25 +1811,37 @@
  {
   "id": "4so",
   "class": "rule",
-  "grade": "missing",
-  "evidence": [],
+  "grade": "enforced",
+  "evidence": [
+   "tools/rules-debt2-gaps.test.mjs",
+   "tools/rival-gaps.test.mjs",
+   "test: 4so: the 4so exception kinds are exactly the owner's three",
+   "test: planted: an exception must name 4so and a listed kind"
+  ],
   "why": "owner: the named exceptions to rival parity"
  },
  {
   "id": "4sp",
   "class": "rule",
-  "grade": "missing",
-  "evidence": [],
+  "grade": "enforced",
+  "evidence": [
+   "tools/rules-debt2-brand.test.mjs",
+   "test: 4sp: the text made for our own site never narrows the audience",
+   "test: 4sp: amendment 3 stands on the site order, in the owner's words"
+  ],
   "why": "owner: our audience is every size of UAE business"
  },
  {
   "id": "4sq",
   "class": "rule",
-  "grade": "missing",
+  "grade": "enforced",
   "supersededBy": "4up",
   "supersededPart": "the 30-session count (now 6 at once)",
-  "evidence": [],
-  "why": "owner: beat each rival's best output; gap list; 30 sessions"
+  "evidence": [
+   "tools/rival-gaps.test.mjs: the gate refuses a service with an open row",
+   "tools/rival-gaps.test.mjs: planted: one open row blocks an otherwise",
+   "tools/rival-gaps.test.mjs: planted: closed without proof, or with a"
+  ]
  },
  {
   "id": "4sr",
@@ -1816,43 +1853,64 @@
  {
   "id": "4ss",
   "class": "rule",
-  "grade": "missing",
-  "evidence": [],
-  "why": "owner: nothing visual shown before checker, door and review"
+  "grade": "enforced",
+  "evidence": [
+   "tools/done-gate.test.mjs: visual needs uiBans and doorTrace with a rules",
+   "tools/done-gate.test.mjs: visual cannot be done while the ui-bans tool",
+   "tools/check-ui-bans.test.mjs: ratchet: a new breach fails, an old one"
+  ]
  },
  {
   "id": "4st",
   "class": "rule",
-  "grade": "missing",
-  "evidence": [],
+  "grade": "enforced",
+  "evidence": [
+   "tools/done-gate.test.mjs: bad record exits 1",
+   "tools/done-gate.test.mjs: done with open gaps is a problem"
+  ],
   "why": "owner: nothing is done until an acceptance record and gate prove it"
  },
  {
   "id": "4su",
   "class": "rule",
-  "grade": "missing",
-  "evidence": [],
+  "grade": "enforced",
+  "evidence": [
+   "tools/model-door.test.mjs",
+   "test: planted: an unsigned brief refuses the call",
+   "test: every agent carries the same rule set, not a slice",
+   "test: a call on an order carries the signed brief in full",
+   "test: planted: a brief older than its latest amendment is refused"
+  ],
   "why": "owner: every agent on an order carries the same rules and brief"
  },
  {
   "id": "4sv",
   "class": "rule",
-  "grade": "missing",
-  "evidence": [],
-  "why": "owner: every product is named MubinFlow - <Product>"
+  "grade": "enforced",
+  "evidence": [
+   "tools/check-product-names.test.mjs: planted: Marketing not live, next",
+   "tools/check-product-names.test.mjs: planted: \"MubinFlow for X\"",
+   "tools/check-product-names.test.mjs: the repository itself has no"
+  ]
  },
  {
   "id": "4sw",
   "class": "rule",
-  "grade": "missing",
-  "evidence": [],
+  "grade": "enforced",
+  "evidence": [
+   "tools/check-product-names.test.mjs: planted: a sign-up",
+   "tools/check-product-names.test.mjs: planted: Marketing not live"
+  ],
   "why": "owner: only Marketing is self-serve; others go to Contact"
  },
  {
   "id": "4sx",
   "class": "rule",
-  "grade": "missing",
-  "evidence": [],
+  "grade": "enforced",
+  "evidence": [
+   "tools/check-product-names.test.mjs: planted: Marketing not live",
+   "tools/live-mark.test.mjs: family file states Marketing live"
+  ],
   "why": "owner: Marketing shows Live and links to our client app"
  },
  {
@@ -1880,18 +1938,25 @@
  {
   "id": "4tb",
   "class": "rule",
-  "grade": "partial",
-  "evidence": [],
+  "grade": "enforced",
+  "evidence": [
+   "tools/card-bans.test.mjs: the standard holds all 100 items",
+   "tools/card-bans.test.mjs: every agent carries the card standard",
+   "tools/card-bans-surface.test.mjs"
+  ],
   "why": "register: 54 of 100 items are code with a planted fault"
  },
  {
   "id": "4tc",
   "class": "rule",
-  "grade": "partial",
+  "grade": "enforced",
   "evidence": [
+   "tools/rules-debt2-seo.test.mjs",
    "tools/seo-geo-gates.test.mjs",
+   "tools/seo-geo-standard.test.mjs",
    "tools/site-layer.test.mjs",
-   "tools/seo-geo-standard.test.mjs"
+   "test: 4tc: each of the 100 items has a gate or a rubric line",
+   "test: gate sitemap-clean fails on its planted fault"
   ],
   "why": "register: 68 of 100 items are code with a planted fault"
  },
@@ -1915,8 +1980,13 @@
  {
   "id": "4tf",
   "class": "rule",
-  "grade": "missing",
-  "evidence": [],
+  "grade": "enforced",
+  "evidence": [
+   "tools/rules-debt2-brand.test.mjs",
+   "tools/order-materials.test.mjs",
+   "tools/read-back-facts.test.mjs",
+   "test: a filed source adds the read-back fact; a page without it fails"
+  ],
   "why": "owner: Insurance Brokers live; facts from the MubinFlow repo"
  },
  {
@@ -1929,16 +1999,21 @@
  {
   "id": "4th",
   "class": "rule",
-  "grade": "missing",
-  "evidence": [],
+  "grade": "enforced",
+  "evidence": [
+   "tools/order-materials.test.mjs: a filed source adds the fact",
+   "tools/order-materials.test.mjs: stripNames takes every name out"
+  ],
   "why": "owner: Factories almost built; facts from its repo"
  },
  {
   "id": "4ti",
   "class": "rule",
-  "grade": "missing",
-  "evidence": [],
-  "why": "owner: no Figma or ChatGPT apps; unfinished never live"
+  "grade": "enforced",
+  "evidence": [
+   "tools/rival-gaps.test.mjs: 4ti: no assistant or Figma app row is open or",
+   "tools/rival-gaps.test.mjs: planted 4ti: an open app row fails; the"
+  ]
  },
  {
   "id": "4tj",
@@ -1951,8 +2026,11 @@
  {
   "id": "4tk",
   "class": "rule",
-  "grade": "missing",
-  "evidence": [],
+  "grade": "enforced",
+  "evidence": [
+   "tools/rival-gaps.test.mjs: 4tk: no skipped row is open",
+   "tools/rival-gaps.test.mjs: planted 4tk: each skipped kind"
+  ],
   "why": "owner: no game assets, no courses"
  },
  {
@@ -1968,8 +2046,11 @@
  {
   "id": "4tm",
   "class": "rule",
-  "grade": "missing",
-  "evidence": [],
+  "grade": "enforced",
+  "evidence": [
+   "tools/website-makers.test.mjs: 4tm: CRM or ERP page refused",
+   "tools/read-back-facts.test.mjs: planted: only CRM or ERP"
+  ],
   "why": "owner: all-in-one products, not only CRM or ERP"
  },
  {
@@ -1989,15 +2070,23 @@
  {
   "id": "4tp",
   "class": "rule",
-  "grade": "partial",
-  "evidence": [],
+  "grade": "enforced",
+  "evidence": [
+   "tools/rules-debt2-make.test.mjs",
+   "tools/pre-make.test.mjs",
+   "test: 4tp: no tool calls a maker host except through the door",
+   "test: 4tp: the door asks the pre-make gate before it sends a call"
+  ],
   "why": "register: 1 of 4 items are code with a planted fault"
  },
  {
   "id": "4tq",
   "class": "rule",
-  "grade": "text only",
-  "evidence": [],
+  "grade": "enforced",
+  "evidence": [
+   "tools/cd-perfection.test.mjs: below 90 is returned, not passed",
+   "packages/contract/tests/marketing-cd.test.ts: rubric below 90"
+  ],
   "why": "register: 0 of 1 items are code with a planted fault"
  },
  {
@@ -2010,15 +2099,20 @@
  {
   "id": "4ts",
   "class": "rule",
-  "grade": "partial",
-  "evidence": [],
+  "grade": "enforced",
+  "evidence": [
+   "tools/gen-loop.test.mjs: while the hold is on nothing is final"
+  ],
   "why": "register: the hold is code; the bug priority is conduct"
  },
  {
   "id": "4tt",
   "class": "rule",
-  "grade": "missing",
-  "evidence": [],
+  "grade": "enforced",
+  "evidence": [
+   "tools/knowledge-pool.test.mjs: search finds a planted term",
+   "tools/knowledge-pool.test.mjs: map levels"
+  ],
   "why": "Pool index, search for every seat, rules by kind of work.",
   "note": "Knowledge pool (W-POOL)."
  },
@@ -2033,26 +2127,37 @@
  {
   "id": "4tv",
   "class": "rule",
-  "grade": "missing",
-  "evidence": [],
+  "grade": "enforced",
+  "evidence": [
+   "tools/knowledge-pool.test.mjs",
+   "test: planted: a knowledge file outside the map fails the check",
+   "tools/pool-audit-full.test.mjs"
+  ],
   "why": "New knowledge lands in a segment; audit before confirmation.",
   "note": "Pool is the one home; lead audit."
  },
  {
   "id": "4tw",
   "class": "rule",
-  "grade": "missing",
-  "evidence": [],
-  "why": "Service sections, same segments each, shared section linked.",
+  "grade": "enforced",
+  "evidence": [
+   "tools/knowledge-pool.test.mjs: map levels: services, segments, files",
+   "tools/knowledge-pool.test.mjs: every service has the six segments, each",
+   "tools/knowledge-pool.test.mjs: planted: a file in two segments of a",
+   "tools/knowledge-pool.test.mjs: planted: a copy that differs, or is"
+  ],
   "note": "Pool split by service (4rw)."
  },
  {
   "id": "4tx",
   "class": "rule",
-  "grade": "missing",
-  "evidence": [],
-  "why": "Generated copies per service; copy-equals-source test.",
-  "note": "Duplicate into each service."
+  "grade": "enforced",
+  "evidence": [
+   "tools/knowledge-pool.test.mjs: planted: a copy that differs",
+   "tools/knowledge-pool.test.mjs: planted: a file in two segments",
+   "tools/pool-fix-role.test.mjs"
+  ],
+  "why": "Generated copies per service; copy-equals-source test."
  },
  {
   "id": "4ty",
@@ -2070,16 +2175,24 @@
  {
   "id": "4tz",
   "class": "rule",
-  "grade": "missing",
-  "evidence": [],
+  "grade": "enforced",
+  "evidence": [
+   "tools/knowledge-pool.test.mjs: no service is refused",
+   "tools/model-door.test.mjs: no service refused before it runs"
+  ],
   "why": "Every seat call names its service and carries its segments.",
   "note": "Pool before every action."
  },
  {
   "id": "4ua",
   "class": "rule",
-  "grade": "missing",
-  "evidence": [],
+  "grade": "enforced",
+  "evidence": [
+   "tools/gen-loop.test.mjs",
+   "tools/rules-debt2-pool.test.mjs",
+   "test: while the hold is on nothing becomes final (4ts)",
+   "test: the shipped config holds the review until the lead flips it"
+  ],
   "why": "gen-loop review switch held; nothing final while held.",
   "note": "Review step held until zero bugs."
  },
@@ -2102,8 +2215,12 @@
  {
   "id": "4ud",
   "class": "rule",
-  "grade": "missing",
-  "evidence": [],
+  "grade": "enforced",
+  "evidence": [
+   "tools/contra-pool.test.mjs",
+   "test: 4pc 4ud 4sg: no picture model but Nano Banana 3 is a route",
+   "test: 4pc: the picture check sees a planted picture route"
+  ],
   "why": "Pictures: Nano Banana 3 via fal; video watching: Gemini Flash.",
   "note": "Generation pack still teaches other models; pool fix unit."
  },
@@ -2210,8 +2327,14 @@
  {
   "id": "4uo",
   "class": "rule",
-  "grade": "missing",
-  "evidence": [],
+  "grade": "enforced",
+  "evidence": [
+   "tools/socpack-4un.test.mjs",
+   "packages/signup/tests/monthly.test.ts",
+   "packages/host-prod/tests/ads-form.test.ts",
+   "test: planted: the content service replies to comments or DMs",
+   "test: a month runs to the day before the same day next month"
+  ],
   "why": "replies with ads service; monthly, paid in advance",
   "note": "ads order form due; content service never replies"
  }

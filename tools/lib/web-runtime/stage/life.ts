@@ -53,3 +53,15 @@ export function releaseGl(cv: HTMLCanvasElement): void {
     if (gl) { gl.getExtension("WEBGL_lose_context")?.loseContext(); return; }
   }
 }
+
+/** Pixels to draw at: the host's box times the screen's ratio, the
+ * long side at most `max`. */
+export function boxSize(host: HTMLElement, max: number, dprMax = 2) {
+  const b = host.getBoundingClientRect();
+  // Never above 2, whatever the caller asks for (webgl-budget).
+  const k = Math.min(dprMax, Math.min(devicePixelRatio || 1, 2));
+  const w = Math.max(1, b.width * k), h = Math.max(1, b.height * k);
+  const s = Math.min(1, max / Math.max(w, h));
+  return { width: Math.max(1, Math.round(w * s)),
+    height: Math.max(1, Math.round(h * s)) };
+}

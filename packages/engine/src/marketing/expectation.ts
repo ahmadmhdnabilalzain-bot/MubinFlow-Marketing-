@@ -5,6 +5,7 @@ import type {
   MarketingDefaultMix,
   MarketingUsdMicros,
 } from "@payroll/contract";
+import { marketingClientLine } from "@payroll/contract";
 import { marketingRefuse } from "./common";
 import type { MarketingRefusal } from "./common";
 import { marketingCostFault, marketingPartsTotal } from "./cost-parts";
@@ -207,16 +208,10 @@ export function marketingExpectation(i: MarketingExpectationInput):
 
 /** What the set-up page says about the expectation (`LEDGER.md` 4h):
  * it is an estimate, and the plan the client approves is final. */
-export const MARKETING_EXPECTATION_TEXT = {
-  en: "Tick the kinds of content and enter the content budget to see "
-    + "what your period is expected to hold: how many pieces of each kind "
-    + "and, for video and voice, how long each is. This is an "
-    + "estimate. The plan you approve states the final numbers.",
-  ar: "اختر أنواع المحتوى وأدخل ميزانية إنتاج المحتوى لترى ما يُتوقع "
-    + "أن تشمله الفترة التي اخترتها: عدد القطع من كل نوع، ومدة كل قطعة "
-    + "في الفيديو والصوت. هذا تقدير فقط، والخطة التي توافق عليها تذكر الأرقام "
-    + "النهائية.",
-} as const;
+export const MARKETING_EXPECTATION_TEXT = (() => {
+  const l = marketingClientLine("expectation.text");
+  return { en: l.en, ar: l.ar };
+})();
 
 /** One plain line for each kind of an expectation. */
 export function marketingExpectationLines(

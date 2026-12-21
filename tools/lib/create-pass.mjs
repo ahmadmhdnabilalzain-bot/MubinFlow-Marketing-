@@ -30,6 +30,7 @@ export const DIFFER = 'The directions differ in big idea, story, page '
 
 /** What each direction holds. */
 const SHAPE = 'For each direction write: `headline`, `lead` (one line), '
+  + '`idea` (one sentence: the big idea), '
   + '`buttons` (two: label and where it goes), `proof` (one line), '
   + '`heroVisual` (one rendered 3D centrepiece that stands for the idea, '
   + 'with a few floating glass data cards beside it: say what each shows), '

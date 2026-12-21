@@ -1,0 +1,173 @@
+{
+ "en": {
+  "name": "Organic social",
+  "stage.business-goal": "Business and goal",
+  "q.contact": [
+   "What is your name, and what is the best number or email to ",
+   "reach you on?"
+  ],
+  "q.offer": [
+   "In one plain sentence, what do you sell and who is your ",
+   "ideal buyer?"
+  ],
+  "q.goal": [
+   "What should your social media do for the business first: ",
+   "enquiries, bookings, sales, awareness or trust?"
+  ],
+  "q.audience": [
+   "Who do you want to reach, in which emirates, and on which ",
+   "platforms do they spend time?"
+  ],
+  "q.whyUs": [
+   "Why do your best customers choose you over your top two ",
+   "competitors? Name them if you can."
+  ],
+  "stage.taste-references": "Taste and references",
+  "q.references": [
+   "Share two or three social accounts you love, even outside ",
+   "your industry, and tell me in a few words what you like ",
+   "about each. No sites in mind? Say: show me three ",
+   "directions."
+  ],
+  "q.feel": [
+   "If your feed were a person, how would it come across?"
+  ],
+  "q.feel.c0": "polished and premium",
+  "q.feel.c1": "playful, fast and trend-aware",
+  "q.feel.c2": "warm, helpful and community-minded",
+  "q.assets": [
+   "Do you already have a logo, brand colours, photos or ",
+   "videos and written captions we can use, or are we creating ",
+   "them from scratch?"
+  ],
+  "stage.scope": "Scope",
+  "q.channels": [
+   "Which platforms do you use or want (Instagram, TikTok, ",
+   "LinkedIn, Facebook, YouTube, Snapchat), and what are your ",
+   "handles?"
+  ],
+  "q.cadence": [
+   "How many posts a week do you want, and in which formats: ",
+   "photos, carousels, reels, stories, live?"
+  ],
+  "q.language": [
+   "Which language should the work be in: English, Arabic or ",
+   "both? Arabic is written in Modern Standard Arabic."
+  ],
+  "q.community": [
+   "Who answers comments and direct messages, and during which ",
+   "hours?"
+  ],
+  "q.deliverables": [
+   "Here is the exact list of what we will deliver. Please ",
+   "read it, then press Approve or say yes."
+  ],
+  "stage.technical-launch": "Technical and launch",
+  "q.access": [
+   "Who holds the admin login of each account, and can they ",
+   "add us as a partner?"
+  ],
+  "q.approvals": [
+   "Who approves posts before they go live, and how fast can ",
+   "they answer?"
+  ],
+  "q.launch": "By what date should the first posts go live?",
+  "stage.local-details": "Local details",
+  "q.licence": [
+   "Does your sector need a licence, permit or approval number ",
+   "shown on your posts (for example a trade licence or a ",
+   "sector permit)? We only show what you give us and never ",
+   "claim compliance."
+  ],
+  "dir.polished-premium-feed": [
+   "Polished premium feed: a calm grid, strong photography, ",
+   "few words."
+  ],
+  "dir.playful-short-video": [
+   "Playful short-video first: reels, trends and fast cuts."
+  ],
+  "dir.warm-community": [
+   "Warm community: people, behind the scenes and replies."
+  ]
+ },
+ "ar": {
+  "name": "التواصل الاجتماعي العضوي",
+  "stage.business-goal": "النشاط والهدف",
+  "q.contact": [
+   "ما اسمك، وما أفضل رقم أو بريد إلكتروني للتواصل معك؟"
+  ],
+  "q.offer": [
+   "في جملة واحدة واضحة، ماذا تبيع ومن هو المشتري المثالي ",
+   "لديك؟"
+  ],
+  "q.goal": [
+   "ما الذي تريد من حساباتك على التواصل الاجتماعي أن تحققه ",
+   "أولًا للنشاط: استفسارات، حجوزات، مبيعات، وعيًا بالعلامة أم ",
+   "ثقة؟"
+  ],
+  "q.audience": [
+   "من الذي تريد الوصول إليه، وفي أي إمارات، وعلى أي منصات ",
+   "يقضي وقته؟"
+  ],
+  "q.whyUs": [
+   "لماذا يختارك أفضل عملائك بدلًا من أقوى منافسَين لك؟ ",
+   "اذكرهما إن أمكن."
+  ],
+  "stage.taste-references": "الذوق والمراجع",
+  "q.references": [
+   "شاركنا حسابين أو ثلاثة على التواصل الاجتماعي تعجبك، حتى من ",
+   "خارج مجالك، وأخبرنا بكلمات قليلة ما يعجبك في كل منها. ولا ",
+   "شيء في بالك؟ قل: اعرض عليّ ثلاثة اتجاهات."
+  ],
+  "q.feel": "لو كان حسابك شخصًا، فكيف سيبدو للناس؟",
+  "q.feel.c0": "أنيق وراقٍ",
+  "q.feel.c1": "مرح وسريع ويواكب الاتجاهات",
+  "q.feel.c2": "دافئ ومفيد ومهتم بمجتمعه",
+  "q.assets": [
+   "هل لديك شعار وألوان وصور أو مقاطع فيديو ونصوص منشورات ",
+   "يمكننا استخدامها، أم سننشئها من الصفر؟"
+  ],
+  "stage.scope": "النطاق",
+  "q.channels": [
+   "ما المنصات التي تستخدمها أو تريدها (Instagram، TikTok، ",
+   "LinkedIn، Facebook، YouTube، Snapchat)، وما أسماء حساباتك؟"
+  ],
+  "q.cadence": [
+   "ما عدد المنشورات التي تريدها أسبوعيًا، وبأي صيغ: صور، ",
+   "منشورات متعددة الصور، Reels، قصص، بث مباشر؟"
+  ],
+  "q.language": [
+   "بأي لغة يكون العمل: الإنجليزية أم العربية أم كلتاهما؟ ",
+   "تُكتب العربية بالفصحى المعاصرة."
+  ],
+  "q.community": [
+   "من يردّ على التعليقات والرسائل المباشرة، وفي أي ساعات؟"
+  ],
+  "q.deliverables": [
+   "هذه هي القائمة الدقيقة لما سنسلّمه. يُرجى قراءتها ثم الضغط ",
+   "على «موافقة» أو كتابة: نعم."
+  ],
+  "stage.technical-launch": "الجوانب التقنية والإطلاق",
+  "q.access": [
+   "من يحتفظ بصلاحية الإدارة لكل حساب، وهل يمكنه إضافتنا ",
+   "شريكًا؟"
+  ],
+  "q.approvals": "من يعتمد المنشورات قبل نشرها، وما سرعة ردّه؟",
+  "q.launch": "في أي تاريخ يجب أن تُنشر أولى المنشورات؟",
+  "stage.local-details": "التفاصيل المحلية",
+  "q.licence": [
+   "هل يحتاج قطاعك إلى عرض رقم رخصة أو تصريح أو موافقة على ",
+   "منشوراتك (مثل الرخصة التجارية أو تصريح قطاعي)؟ نعرض فقط ما ",
+   "تزوّدنا به ولا ندّعي الامتثال."
+  ],
+  "dir.polished-premium-feed": [
+   "حساب أنيق وراقٍ: شبكة هادئة وتصوير قوي وكلمات قليلة."
+  ],
+  "dir.playful-short-video": [
+   "فيديو قصير مرح أولًا: Reels واتجاهات ومقاطع سريعة."
+  ],
+  "dir.warm-community": [
+   "مجتمع دافئ: وجوه الناس وكواليس العمل والردود."
+  ]
+ }
+}

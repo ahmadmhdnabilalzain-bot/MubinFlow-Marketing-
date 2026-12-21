@@ -3164,9 +3164,9 @@
    },
    "ours": "none",
    "gap": [
-    "The scene chat service is built and run on a delivered build",
-    "(rv-scene-chat); no host route calls it yet, so the client cannot",
-    "reach it. Wire the route, then close."
+    "Open, condition 2 of 4vy (an order reaches it): no host route",
+    "calls the scene chat yet, so a client cannot reach it. Unit",
+    "rv-scene-chat: docs/verification/rv-scene-chat.txt."
    ],
    "unit": "rv-scene-chat",
    "status": "open"
@@ -4401,8 +4401,9 @@
     "docs/plan/cap-map/web-b.md row L03."
    ],
    "gap": [
-    "No code path a maker can call from an order for: LUT",
-    "grade, dither, reflections."
+    "Open, condition 2 of 4vy (an order reaches it): an adapter places",
+    "it, but no real order has placed it yet (reach proofs list the",
+    "blocks placed). Unit cm-b-post: docs/verification/cm-b-post.txt."
    ],
    "unit": "cm-b-post",
    "status": "open"
@@ -4427,8 +4428,9 @@
     "docs/plan/cap-map/web-b.md row L06."
    ],
    "gap": [
-    "No code path a maker can call from an order for:",
-    "morph and skinned clips on scroll."
+    "Open, condition 2 of 4vy (an order reaches it): an adapter places",
+    "it, but no real order has placed it yet (reach proofs list the",
+    "blocks placed). Unit cm-b-clip: docs/verification/cm-b-clip.txt."
    ],
    "unit": "cm-b-clip",
    "status": "open"
@@ -4449,15 +4451,17 @@
     ]
    },
    "ours": [
-    "Status MISSING or partial; nearest path is named in",
-    "docs/plan/cap-map/web-b.md row L10."
+    "Built as page-runtime block fluid-ink (unit cm-b-fluid); an order",
+    "places it from org/web-blocks.json."
    ],
    "gap": [
-    "No code path a maker can call from an order for:",
-    "fluid simulation under pointer."
+    "Closed 2026-12-21: cm-b-fluid shows tests and a live run; a real",
+    "order placed fluid-ink in its page (w-reach-web-assemble.txt line",
+    "39). The look is not judged (4tr)."
    ],
    "unit": "cm-b-fluid",
-   "status": "open"
+   "status": "closed-with-proof",
+   "proof": "docs/verification/cm-b-fluid.txt"
   },
   {
    "id": "website.lusion.cap04",
@@ -4475,15 +4479,17 @@
     ]
    },
    "ours": [
-    "Status MISSING or partial; nearest path is named in",
-    "docs/plan/cap-map/web-b.md row L11."
+    "Built as page-runtime block screen-device (unit cm-b-screen); an",
+    "order places it from org/web-blocks.json."
    ],
    "gap": [
-    "No code path a maker can call from an order for:",
-    "video texture on a 3D screen."
+    "Closed 2026-12-21: cm-b-screen shows tests and a live run; a real",
+    "order placed screen-device in its page (w-reach-adapters-media.txt",
+    "line 103). The look is not judged (4tr)."
    ],
    "unit": "cm-b-screen",
-   "status": "open"
+   "status": "closed-with-proof",
+   "proof": "docs/verification/cm-b-screen.txt"
   },
   {
    "id": "website.lusion.cap05",
@@ -4505,11 +4511,14 @@
     "docs/plan/cap-map/web-b.md row L13."
    ],
    "gap": [
-    "No code path a maker can call from an order for:",
-    "intro loader with real progress."
+    "Closed 2026-12-21: loader-intro has a page-runtime adapter",
+    "(tools/lib/web-runtime/web-b), is placed by a real website order",
+    "through the coded flow and mounts in Chromium; proof:",
+    "docs/verification/web-adapt.txt."
    ],
    "unit": "cm-b-loader",
-   "status": "open"
+   "status": "closed-with-proof",
+   "proof": "docs/verification/web-adapt.txt"
   },
   {
    "id": "website.lusion.cap06",
@@ -4531,8 +4540,10 @@
     "docs/plan/cap-map/web-b.md row L17."
    ],
    "gap": [
-    "No code path a maker can call from an order for:",
-    "strand (hair) simulation, named."
+    "Open, condition 2 of 4vy (an order reaches it): an adapter places",
+    "it, but no real order has placed it yet (reach proofs list the",
+    "blocks placed). Unit cm-b-strands:",
+    "docs/verification/cm-b-strands.txt."
    ],
    "unit": "cm-b-strands",
    "status": "open"
@@ -4557,8 +4568,10 @@
     "docs/plan/cap-map/web-b.md row L18."
    ],
    "gap": [
-    "No code path a maker can call from an order for:",
-    "WebXR try-on, named only."
+    "Open, condition 2 of 4vy: the AR viewer is a separate vendor",
+    "script (model-viewer) that the page's one-script policy and the",
+    "450 KB runtime cap do not allow, and an order holds no usdz file;",
+    "see docs/verification/web-adapt.txt."
    ],
    "unit": "cm-b-ar",
    "status": "open"
@@ -4583,8 +4596,9 @@
     "docs/plan/cap-map/web-b.md row I02."
    ],
    "gap": [
-    "No code path a maker can call from an order for:",
-    "KTX2 textures and loader."
+    "Open, condition 2 of 4vy (an order reaches it): an adapter places",
+    "it, but no real order has placed it yet (reach proofs list the",
+    "blocks placed). Unit cm-b-ktx2: docs/verification/cm-b-ktx2.txt."
    ],
    "unit": "cm-b-ktx2",
    "status": "open"
@@ -4609,8 +4623,9 @@
     "docs/plan/cap-map/web-b.md row I04."
    ],
    "gap": [
-    "No code path a maker can call from an order for:",
-    "MSDF text and numbers in 3D."
+    "Open, condition 2 of 4vy: MSDF text needs a signed-distance",
+    "font atlas and a text shaper file; an order holds neither, and no",
+    "coded step makes them; see docs/verification/web-adapt.txt."
    ],
    "unit": "cm-b-msdf",
    "status": "open"
@@ -4635,8 +4650,9 @@
     "docs/plan/cap-map/web-b.md row I05."
    ],
    "gap": [
-    "No code path a maker can call from an order for:",
-    "fog, god rays, smoke ribbons."
+    "Open, condition 2 of 4vy (an order reaches it): an adapter places",
+    "it, but no real order has placed it yet (reach proofs list the",
+    "blocks placed). Unit cm-b-atmos: docs/verification/cm-b-atmos.txt."
    ],
    "unit": "cm-b-atmos",
    "status": "open"
@@ -4661,8 +4677,10 @@
     "docs/plan/cap-map/web-b.md row I06."
    ],
    "gap": [
-    "No code path a maker can call from an order for:",
-    "stencil portal, scene in scene."
+    "Open, condition 2 of 4vy (an order reaches it): an adapter places",
+    "it, but no real order has placed it yet (reach proofs list the",
+    "blocks placed). Unit cm-b-portal:",
+    "docs/verification/cm-b-portal.txt."
    ],
    "unit": "cm-b-portal",
    "status": "open"
@@ -4683,15 +4701,18 @@
     ]
    },
    "ours": [
-    "Status MISSING or partial; nearest path is named in",
-    "docs/plan/cap-map/web-b.md row I07."
+    "Built as page-runtime block explode-product (unit cm-b-explode);",
+    "an order places it from org/web-blocks.json."
    ],
    "gap": [
-    "No code path a maker can call from an order for:",
-    "exploded product, cage, outline."
+    "Closed 2026-12-21: cm-b-explode shows tests and a live run; a real",
+    "order placed explode-product in its page",
+    "(w-reach-adapters-media.txt line 103). The look is not judged",
+    "(4tr)."
    ],
    "unit": "cm-b-explode",
-   "status": "open"
+   "status": "closed-with-proof",
+   "proof": "docs/verification/cm-b-explode.txt"
   },
   {
    "id": "website.igloo.cap06",
@@ -4713,8 +4734,10 @@
     "docs/plan/cap-map/web-b.md row I08."
    ],
    "gap": [
-    "No code path a maker can call from an order for:",
-    "shattered shards."
+    "Open, condition 2 of 4vy (an order reaches it): an adapter places",
+    "it, but no real order has placed it yet (reach proofs list the",
+    "blocks placed). Unit cm-b-shatter:",
+    "docs/verification/cm-b-shatter.txt."
    ],
    "unit": "cm-b-shatter",
    "status": "open"
@@ -4739,8 +4762,9 @@
     "docs/plan/cap-map/web-b.md row I10."
    ],
    "gap": [
-    "No code path a maker can call from an order for:",
-    "sound cues, ambient bed."
+    "Open, condition 2 of 4vy: the audio bed needs a manifest of",
+    "sound files and a visible toggle; an order holds no sound file and",
+    "no coded step makes one; see docs/verification/web-adapt.txt."
    ],
    "unit": "cm-b-audio",
    "status": "open"
@@ -4765,11 +4789,14 @@
     "docs/plan/cap-map/web-b.md row A03."
    ],
    "gap": [
-    "No code path a maker can call from an order for:",
-    "multi-stop scroll keyframe groups."
+    "Closed 2026-12-21: keys-scroll has a page-runtime adapter",
+    "(tools/lib/web-runtime/web-b), is placed by a real website order",
+    "through the coded flow and mounts in Chromium; proof:",
+    "docs/verification/web-adapt.txt."
    ],
    "unit": "cm-b-keys",
-   "status": "open"
+   "status": "closed-with-proof",
+   "proof": "docs/verification/web-adapt.txt"
   },
   {
    "id": "website.apple.cap02",
@@ -4791,8 +4818,9 @@
     "docs/plan/cap-map/web-b.md row A05."
    ],
    "gap": [
-    "No code path a maker can call from an order for:",
-    "alpha product loops mov/webm."
+    "Open, condition 2 of 4vy (an order reaches it): an adapter places",
+    "it, but no real order has placed it yet (reach proofs list the",
+    "blocks placed). Unit cm-b-alpha: docs/verification/cm-b-alpha.txt."
    ],
    "unit": "cm-b-alpha",
    "status": "open"
@@ -4813,15 +4841,17 @@
     ]
    },
    "ours": [
-    "Status MISSING or partial; nearest path is named in",
-    "docs/plan/cap-map/web-b.md row A06."
+    "Built as page-runtime block hls-film (unit cm-b-hls); an order",
+    "places it from org/web-blocks.json."
    ],
    "gap": [
-    "No code path a maker can call from an order for:",
-    "adaptive HLS films."
+    "Closed 2026-12-21: cm-b-hls shows tests and a live run; a real",
+    "order placed hls-film in its page (w-reach-adapters-media.txt line",
+    "103). The look is not judged (4tr)."
    ],
    "unit": "cm-b-hls",
-   "status": "open"
+   "status": "closed-with-proof",
+   "proof": "docs/verification/cm-b-hls.txt"
   },
   {
    "id": "website.apple.cap04",
@@ -4843,8 +4873,10 @@
     "docs/plan/cap-map/web-b.md row A07."
    ],
    "gap": [
-    "No code path a maker can call from an order for: AR",
-    "Quick Look usdz."
+    "Open, condition 2 of 4vy: the AR viewer is a separate vendor",
+    "script (model-viewer) that the page's one-script policy and the",
+    "450 KB runtime cap do not allow, and an order holds no usdz file;",
+    "see docs/verification/web-adapt.txt."
    ],
    "unit": "cm-b-ar",
    "status": "open"
@@ -4874,8 +4906,9 @@
     "to 2160, 60 fps at most, 15 s at most)"
    ],
    "gap": [
-    "Part exists; the rest is the unit. Built by unit",
-    "cap-scene-sequence."
+    "Open, condition 2 of 4vy (an order reaches it): the technique is",
+    "not in org/web-blocks.json, so no order can place it. Unit",
+    "cap-scene-sequence: docs/verification/cap-scene-sequence.txt."
    ],
    "unit": "cap-scene-sequence",
    "status": "open",
@@ -4908,7 +4941,9 @@
     "clip pipeline"
    ],
    "gap": [
-    "No path a maker can call. Built by unit cap-video-fx."
+    "Open, condition 2 of 4vy (an order reaches it): the catalogue",
+    "lists it but the page runtime has no adapter, so an order cannot",
+    "place it. Unit cap-video-fx: docs/verification/cap-video-fx.txt."
    ],
    "unit": "cap-video-fx",
    "status": "open",
@@ -4939,7 +4974,10 @@
     "MISSING: mockup-studio design input is a still picture"
    ],
    "gap": [
-    "No path a maker can call. Built by unit cap-mockup-screen."
+    "Open, condition 2 of 4vy (an order reaches it): the catalogue",
+    "lists it but the page runtime has no adapter, so an order cannot",
+    "place it. Unit cap-mockup-screen:",
+    "docs/verification/cap-mockup-screen.txt."
    ],
    "unit": "cap-mockup-screen",
    "status": "open",
@@ -4967,18 +5005,18 @@
     ]
    },
    "ours": [
-    "partial parts only: packages/site-runtime/src/scenes",
-    "(particles, glass, grid, turntable, camera-path); no",
-    "environment family set"
+    "Built as page-runtime block env-scene (unit cap-env-scenes); an",
+    "order places it from org/web-blocks.json."
    ],
    "gap": [
-    "No path a maker can call. Built by unit cap-env-scenes."
+    "Closed 2026-12-21: cap-env-scenes shows tests and a live run; a",
+    "real order placed env-scene in its page",
+    "(w-reach-adapters-stage.txt line 242). The look is not judged",
+    "(4tr)."
    ],
    "unit": "cap-env-scenes",
-   "status": "open",
-   "proof": [
-    "docs/plan/cap-map/web-a.md T12"
-   ]
+   "status": "closed-with-proof",
+   "proof": "docs/verification/cap-env-scenes.txt"
   },
   {
    "id": "website.horizonx.capmap-t14",
@@ -5002,17 +5040,19 @@
     ]
    },
    "ours": [
-    "MISSING: packages/ui-library has 51 section-level components",
-    "and no control set"
+    "Built as page-runtime block ui-micro-stepper, ui-micro-selector",
+    "and ui-micro-accordion (unit cap-ui-micro); an order places it",
+    "from org/web-blocks.json."
    ],
    "gap": [
-    "No path a maker can call. Built by unit cap-ui-micro."
+    "Closed 2026-12-21: cap-ui-micro shows tests and a live run; a real",
+    "order placed ui-micro-stepper, ui-micro-selector and",
+    "ui-micro-accordion in its page (w-reach-adapters-markup.txt line",
+    "238). The look is not judged (4tr)."
    ],
    "unit": "cap-ui-micro",
-   "status": "open",
-   "proof": [
-    "docs/plan/cap-map/web-a.md T14"
-   ]
+   "status": "closed-with-proof",
+   "proof": "docs/verification/cap-ui-micro.txt"
   },
   {
    "id": "website.horizonx.capmap-t15",
@@ -5038,7 +5078,10 @@
     "ui-library)"
    ],
    "gap": [
-    "No path a maker can call. Built by unit cap-ui-motion."
+    "Open, condition 2 of 4vy (an order reaches it): an adapter places",
+    "it, but no real order has placed it yet (reach proofs list the",
+    "blocks placed). Unit cap-ui-motion:",
+    "docs/verification/cap-ui-motion.txt."
    ],
    "unit": "cap-ui-motion",
    "status": "open",
@@ -5108,7 +5151,10 @@
     "pass; no stack"
    ],
    "gap": [
-    "No path a maker can call. Built by unit cap-layer-stack."
+    "Open, condition 2 of 4vy (an order reaches it): an adapter places",
+    "it, but no real order has placed it yet (reach proofs list the",
+    "blocks placed). Unit cap-layer-stack:",
+    "docs/verification/cap-layer-stack.txt."
    ],
    "unit": "cap-layer-stack",
    "status": "open",
@@ -5140,7 +5186,10 @@
     "and depth of field for three.js scenes only)"
    ],
    "gap": [
-    "No path a maker can call. Built by unit cap-fx-blur-lens."
+    "Open, condition 2 of 4vy (an order reaches it): an adapter places",
+    "it, but no real order has placed it yet (reach proofs list the",
+    "blocks placed). Unit cap-fx-blur-lens:",
+    "docs/verification/cap-fx-blur-lens.txt."
    ],
    "unit": "cap-fx-blur-lens",
    "status": "open",
@@ -5173,7 +5222,10 @@
     "shatter"
    ],
    "gap": [
-    "No path a maker can call. Built by unit cap-fx-distort."
+    "Open, condition 2 of 4vy (an order reaches it): an adapter places",
+    "it, but no real order has placed it yet (reach proofs list the",
+    "blocks placed). Unit cap-fx-distort:",
+    "docs/verification/cap-fx-distort.txt."
    ],
    "unit": "cap-fx-distort",
    "status": "open",
@@ -5201,17 +5253,18 @@
     ]
    },
    "ours": [
-    "image-effects has dither, engrave, glyph, riso, signal; none",
-    "of these five"
+    "Built as page-runtime block stylise-picture (unit",
+    "cap-effects-stylise); an order places it from org/web-blocks.json."
    ],
    "gap": [
-    "No path a maker can call. Built by unit cap-effects-stylise."
+    "Closed 2026-12-21: cap-effects-stylise shows tests and a live run;",
+    "a real order placed stylise-picture in its page",
+    "(w-reach-adapters-markup.txt line 238). The look is not judged",
+    "(4tr)."
    ],
    "unit": "cap-effects-stylise",
-   "status": "open",
-   "proof": [
-    "docs/plan/cap-map/web-a.md T24"
-   ]
+   "status": "closed-with-proof",
+   "proof": "docs/verification/cap-effects-stylise.txt"
   },
   {
    "id": "website.unicorn-studio.capmap-t26",
@@ -5236,7 +5289,10 @@
     "MISSING: nothing lights a flat layer"
    ],
    "gap": [
-    "No path a maker can call. Built by unit cap-depth-relight."
+    "Open, condition 2 of 4vy (an order reaches it): the block is",
+    "marked \"Not on client pages\" by the ui bans, so no order places",
+    "it. Unit cap-depth-relight:",
+    "docs/verification/cap-depth-relight.txt."
    ],
    "unit": "cap-depth-relight",
    "status": "open",
@@ -5262,17 +5318,18 @@
     ]
    },
    "ours": [
-    "partial: site-runtime/src/split-text.ts, scroll/kinetic.ts;",
-    "motion-html kineticType (few named presets)"
+    "Built as page-runtime block text-preset (unit cap-text-presets);",
+    "an order places it from org/web-blocks.json."
    ],
    "gap": [
-    "No path a maker can call. Built by unit cap-text-presets."
+    "Closed 2026-12-21: cap-text-presets shows tests and a live run; a",
+    "real order placed text-preset in its page",
+    "(w-reach-adapters-markup.txt line 238). The look is not judged",
+    "(4tr)."
    ],
    "unit": "cap-text-presets",
-   "status": "open",
-   "proof": [
-    "docs/plan/cap-map/web-a.md T27"
-   ]
+   "status": "closed-with-proof",
+   "proof": "docs/verification/cap-text-presets.txt"
   },
   {
    "id": "website.unicorn-studio.capmap-t28",
@@ -5297,7 +5354,10 @@
     "MISSING: only hover-distort and fx-tilt (flat tilt)"
    ],
    "gap": [
-    "No path a maker can call. Built by unit cap-depth-relight."
+    "Open, condition 2 of 4vy (an order reaches it): the block is",
+    "marked \"Not on client pages\" by the ui bans, so no order places",
+    "it. Unit cap-depth-relight:",
+    "docs/verification/cap-depth-relight.txt."
    ],
    "unit": "cap-depth-relight",
    "status": "open",
@@ -5329,7 +5389,10 @@
     "glass object), site-shaders fx-glass, fx-star, fx-sculpt"
    ],
    "gap": [
-    "No path a maker can call. Built by unit cap-sdf-solids."
+    "Open, condition 2 of 4vy (an order reaches it): an adapter places",
+    "it, but no real order has placed it yet (reach proofs list the",
+    "blocks placed). Unit cap-sdf-solids:",
+    "docs/verification/cap-sdf-solids.txt."
    ],
    "unit": "cap-sdf-solids",
    "status": "open",
@@ -5356,17 +5419,18 @@
     ]
    },
    "ours": [
-    "partial: packages/cursor-library/src/sim/cloth.ts (a cursor,",
-    "not a layer)"
+    "Built as page-runtime block cloth-layer (unit cap-cloth-layer); an",
+    "order places it from org/web-blocks.json."
    ],
    "gap": [
-    "No path a maker can call. Built by unit cap-cloth-layer."
+    "Closed 2026-12-21: cap-cloth-layer shows tests and a live run; a",
+    "real order placed cloth-layer in its page",
+    "(w-reach-adapters-stage.txt line 242). The look is not judged",
+    "(4tr)."
    ],
    "unit": "cap-cloth-layer",
-   "status": "open",
-   "proof": [
-    "docs/plan/cap-map/web-a.md T30"
-   ]
+   "status": "closed-with-proof",
+   "proof": "docs/verification/cap-cloth-layer.txt"
   },
   {
    "id": "website.unicorn-studio.capmap-t31",
@@ -5387,17 +5451,17 @@
     ]
    },
    "ours": [
-    "partial: site-runtime/src/scenes/particles.ts (sphere, ring,",
-    "cube, helix only)"
+    "Built as page-runtime block particle-form (unit",
+    "cap-particle-form); an order places it from org/web-blocks.json."
    ],
    "gap": [
-    "No path a maker can call. Built by unit cap-particle-form."
+    "Closed 2026-12-21: cap-particle-form shows tests and a live run; a",
+    "real order placed particle-form in its page",
+    "(w-reach-web-assemble.txt line 39). The look is not judged (4tr)."
    ],
    "unit": "cap-particle-form",
-   "status": "open",
-   "proof": [
-    "docs/plan/cap-map/web-a.md T31"
-   ]
+   "status": "closed-with-proof",
+   "proof": "docs/verification/cap-particle-form.txt"
   },
   {
    "id": "website.paper-shaders.capmap-t32",
@@ -5424,7 +5488,10 @@
     "ui-library"
    ],
    "gap": [
-    "No path a maker can call. Built by unit cap-shader-extra."
+    "Open, condition 2 of 4vy (an order reaches it): an adapter places",
+    "it, but no real order has placed it yet (reach proofs list the",
+    "blocks placed). Unit cap-shader-extra:",
+    "docs/verification/cap-shader-extra.txt."
    ],
    "unit": "cap-shader-extra",
    "status": "open",
@@ -5456,7 +5523,10 @@
     "partial: shader-library runtime.ts update(settings) only"
    ],
    "gap": [
-    "No path a maker can call. Built by unit cap-scene-variables."
+    "Open, condition 2 of 4vy (an order reaches it): an adapter places",
+    "it, but no real order has placed it yet (reach proofs list the",
+    "blocks placed). Unit cap-scene-variables:",
+    "docs/verification/cap-scene-variables.txt."
    ],
    "unit": "cap-scene-variables",
    "status": "open",
@@ -5487,17 +5557,18 @@
     ]
    },
    "ours": [
-    "partial: site-runtime/src/scroll-timeline (CSS looks) and",
-    "interact/; not bound to shader parameters"
+    "Built as page-runtime block scene-events (unit cap-scene-events);",
+    "an order places it from org/web-blocks.json."
    ],
    "gap": [
-    "No path a maker can call. Built by unit cap-scene-events."
+    "Closed 2026-12-21: cap-scene-events shows tests and a live run; a",
+    "real order placed scene-events in its page",
+    "(w-reach-adapters-stage.txt line 242). The look is not judged",
+    "(4tr)."
    ],
    "unit": "cap-scene-events",
-   "status": "open",
-   "proof": [
-    "docs/plan/cap-map/web-a.md T34"
-   ]
+   "status": "closed-with-proof",
+   "proof": "docs/verification/cap-scene-events.txt"
   },
   {
    "id": "website.unicorn-studio.capmap-t35",
@@ -5522,7 +5593,9 @@
     "partial: mockup-studio keyframes (one scene)"
    ],
    "gap": [
-    "No path a maker can call. Built by unit cap-scene-sequence."
+    "Open, condition 2 of 4vy (an order reaches it): the technique is",
+    "not in org/web-blocks.json, so no order can place it. Unit",
+    "cap-scene-sequence: docs/verification/cap-scene-sequence.txt."
    ],
    "unit": "cap-scene-sequence",
    "status": "open",
@@ -5554,7 +5627,9 @@
     "MISSING: shader-library shaders are fixed"
    ],
    "gap": [
-    "No path a maker can call. Built by unit cap-shader-author."
+    "Open, condition 2 of 4vy (an order reaches it): the technique is",
+    "not in org/web-blocks.json, so no order can place it. Unit",
+    "cap-shader-author: docs/verification/cap-shader-author.txt."
    ],
    "unit": "cap-shader-author",
    "status": "open",
@@ -5586,13 +5661,617 @@
     "site-shaders export-react, export-svelte"
    ],
    "gap": [
-    "No path a maker can call. Built by unit cap-embed-targets."
+    "Open, condition 2 of 4vy (an order reaches it): the catalogue",
+    "lists it but the page runtime has no adapter, so an order cannot",
+    "place it. Unit cap-embed-targets:",
+    "docs/verification/cap-embed-targets.txt."
    ],
    "unit": "cap-embed-targets",
    "status": "open",
    "proof": [
     "docs/plan/cap-map/web-a.md T39"
    ]
+  },
+  {
+   "id": "website.reactbits.tx04",
+   "rival": "reactbits",
+   "aspect": "capability",
+   "theirBest": {
+    "url": "https://reactbits.dev",
+    "what": [
+     "Scramble, decrypt and shuffle character cycling"
+    ],
+    "evidence": [
+     "RB decrypted-text: 'cycling random glyphs until resolving'"
+    ]
+   },
+   "ours": [
+    "Built as page-runtime block text-cycle (unit capc-text-cycle); an",
+    "order places it from org/web-blocks.json."
+   ],
+   "gap": [
+    "Closed 2026-12-21: capc-text-cycle shows tests and a live run; a",
+    "real order placed text-cycle in its page (w-capc-wire.txt line",
+    "73). The look is not judged (4tr)."
+   ],
+   "unit": "capc-text-cycle",
+   "status": "closed-with-proof",
+   "proof": "docs/verification/capc-text-cycle.txt"
+  },
+  {
+   "id": "website.reactbits.tx05",
+   "rival": "reactbits",
+   "aspect": "capability",
+   "theirBest": {
+    "url": "https://reactbits.dev",
+    "what": [
+     "Typewriter and typing cadence with caret"
+    ],
+    "evidence": [
+     "RB text-type: 'blinking cursor, adjustable cadence'"
+    ]
+   },
+   "ours": [
+    "Built as page-runtime block text-cycle (unit capc-text-cycle); an",
+    "order places it from org/web-blocks.json."
+   ],
+   "gap": [
+    "Closed 2026-12-21: capc-text-cycle shows tests and a live run; a",
+    "real order placed text-cycle in its page (w-capc-wire.txt line",
+    "73). The look is not judged (4tr)."
+   ],
+   "unit": "capc-text-cycle",
+   "status": "closed-with-proof",
+   "proof": "docs/verification/capc-text-cycle.txt"
+  },
+  {
+   "id": "website.reactbits.tx06",
+   "rival": "reactbits",
+   "aspect": "capability",
+   "theirBest": {
+    "url": "https://reactbits.dev",
+    "what": [
+     "Rotating phrase swap (3D flip, slide, roll)"
+    ],
+    "evidence": [
+     "RB rotating-text: 'cycles phrases with 3D flip'"
+    ]
+   },
+   "ours": [
+    "Built as page-runtime block text-swap (unit capc-text-swap); an",
+    "order places it from org/web-blocks.json."
+   ],
+   "gap": [
+    "Closed 2026-12-21: capc-text-swap shows tests and a live run; a",
+    "real order placed text-swap in its page (w-capc-wire.txt line 73).",
+    "The look is not judged (4tr)."
+   ],
+   "unit": "capc-text-swap",
+   "status": "closed-with-proof",
+   "proof": "docs/verification/capc-text-swap.txt"
+  },
+  {
+   "id": "website.reactbits.tx07",
+   "rival": "reactbits",
+   "aspect": "capability",
+   "theirBest": {
+    "url": "https://reactbits.dev",
+    "what": [
+     "Split-flap departure board text"
+    ],
+    "evidence": [
+     "RB split-flap-text: 'clacks through to each new phrase'"
+    ]
+   },
+   "ours": [
+    "Built as page-runtime block text-swap (unit capc-text-swap); an",
+    "order places it from org/web-blocks.json."
+   ],
+   "gap": [
+    "Closed 2026-12-21: capc-text-swap shows tests and a live run; a",
+    "real order placed text-swap in its page (w-capc-wire.txt line 73).",
+    "The look is not judged (4tr)."
+   ],
+   "unit": "capc-text-swap",
+   "status": "closed-with-proof",
+   "proof": "docs/verification/capc-text-swap.txt"
+  },
+  {
+   "id": "website.reactbits.tx08",
+   "rival": "reactbits",
+   "aspect": "capability",
+   "theirBest": {
+    "url": "https://reactbits.dev",
+    "what": [
+     "Glitch and RGB-split DOM text"
+    ],
+    "evidence": [
+     "RB glitch-text: 'RGB split and distortion, jitter'"
+    ]
+   },
+   "ours": [
+    "No path a maker can call (cap-map web-c, probe.txt)."
+   ],
+   "gap": [
+    "Open, condition 2 of 4vy (an order reaches it): held out of the",
+    "catalogue by the ui bans (4se C, 4sf), so no order can place it.",
+    "Unit capc-text-glyph: docs/verification/capc-text-glyph.txt."
+   ],
+   "unit": "capc-text-glyph",
+   "status": "open"
+  },
+  {
+   "id": "website.reactbits.tx09",
+   "rival": "reactbits",
+   "aspect": "capability",
+   "theirBest": {
+    "url": "https://reactbits.dev",
+    "what": [
+     "Outline draw-on then fill; gradient sheen on text"
+    ],
+    "evidence": [
+     "RB stroke-text: 'letterforms draw themselves on, then fill'"
+    ]
+   },
+   "ours": [
+    "No path a maker can call (cap-map web-c, probe.txt)."
+   ],
+   "gap": [
+    "Open, condition 2 of 4vy (an order reaches it): held out of the",
+    "catalogue by the ui bans (4se C, 4sf), so no order can place it.",
+    "Unit capc-text-glyph: docs/verification/capc-text-glyph.txt."
+   ],
+   "unit": "capc-text-glyph",
+   "status": "open"
+  },
+  {
+   "id": "website.reactbits.tx14",
+   "rival": "reactbits",
+   "aspect": "capability",
+   "theirBest": {
+    "url": "https://reactbits.dev",
+    "what": [
+     "Animated emphasis marks and word focus"
+    ],
+    "evidence": [
+     "RB true-focus: 'blur and clarity over words in order'"
+    ]
+   },
+   "ours": [
+    "Built as page-runtime block text-marks (unit capc-text-marks); an",
+    "order places it from org/web-blocks.json."
+   ],
+   "gap": [
+    "Closed 2026-12-21: capc-text-marks shows tests and a live run; a",
+    "real order placed text-marks in its page (w-capc-wire.txt line",
+    "73). The look is not judged (4tr)."
+   ],
+   "unit": "capc-text-marks",
+   "status": "closed-with-proof",
+   "proof": "docs/verification/capc-text-marks.txt"
+  },
+  {
+   "id": "website.reactbits.tx15",
+   "rival": "reactbits",
+   "aspect": "capability",
+   "theirBest": {
+    "url": "https://reactbits.dev",
+    "what": [
+     "Text through a shader (warp, ASCII, particles)"
+    ],
+    "evidence": [
+     "RB warp-text: 'WebGL warp bends and refracts text'"
+    ]
+   },
+   "ours": [
+    "No path a maker can call (cap-map web-c, probe.txt)."
+   ],
+   "gap": [
+    "Open, condition 2 of 4vy (an order reaches it): an adapter places",
+    "it, but no real order has placed it yet (reach proofs list the",
+    "blocks placed). Unit capc-text-gl:",
+    "docs/verification/capc-text-gl.txt."
+   ],
+   "unit": "capc-text-gl",
+   "status": "open"
+  },
+  {
+   "id": "website.reactbits.cu04",
+   "rival": "reactbits",
+   "aspect": "capability",
+   "theirBest": {
+    "url": "https://reactbits.dev",
+    "what": [
+     "Image trail: pictures spawn along the pointer path"
+    ],
+    "evidence": [
+     "RB image-trail: 'cursor-based image trail, variants'"
+    ]
+   },
+   "ours": [
+    "No path a maker can call (cap-map web-c, probe.txt)."
+   ],
+   "gap": [
+    "Open, condition 2 of 4vy (an order reaches it): an adapter places",
+    "it, but no real order has placed it yet (reach proofs list the",
+    "blocks placed). Unit capc-cursor-image:",
+    "docs/verification/capc-cursor-image.txt."
+   ],
+   "unit": "capc-cursor-image",
+   "status": "open"
+  },
+  {
+   "id": "website.overrrides.cu06",
+   "rival": "overrrides",
+   "aspect": "capability",
+   "theirBest": {
+    "url": "https://overrrides.com",
+    "what": [
+     "Live visitor cursors (multiplayer presence)"
+    ],
+    "evidence": [
+     "OV multiplayer-cursors: 'real time visitor cursors'"
+    ]
+   },
+   "ours": [
+    "No path a maker can call (cap-map web-c, probe.txt)."
+   ],
+   "gap": [
+    "Build owner:4uo: Live visitor cursors (multiplayer presence)."
+   ],
+   "unit": "owner:4uo",
+   "status": "open"
+  },
+  {
+   "id": "website.reactbits.cu07",
+   "rival": "reactbits",
+   "aspect": "capability",
+   "theirBest": {
+    "url": "https://reactbits.dev",
+    "what": [
+     "Pointer spotlight, travelling border light, glare"
+    ],
+    "evidence": [
+     "RB border-glow: 'mesh-gradient border follows direction'"
+    ]
+   },
+   "ours": [
+    "Built as page-runtime block glow-surfaces (unit",
+    "capc-glow-surfaces); an order places it from org/web-blocks.json."
+   ],
+   "gap": [
+    "Closed 2026-12-21: capc-glow-surfaces shows tests and a live run;",
+    "a real order placed glow-surfaces in its page (w-capc-wire.txt",
+    "line 73). The look is not judged (4tr)."
+   ],
+   "unit": "capc-glow-surfaces",
+   "status": "closed-with-proof",
+   "proof": "docs/verification/capc-glow-surfaces.txt"
+  },
+  {
+   "id": "website.reactbits.cu10",
+   "rival": "reactbits",
+   "aspect": "capability",
+   "theirBest": {
+    "url": "https://reactbits.dev",
+    "what": [
+     "Cursor burns a halftone or dither image to colour"
+    ],
+    "evidence": [
+     "RB dither-veil: '1-bit dithered photo burns to colour'"
+    ]
+   },
+   "ours": [
+    "No path a maker can call (cap-map web-c, probe.txt)."
+   ],
+   "gap": [
+    "Open, condition 2 of 4vy (an order reaches it): an adapter places",
+    "it, but no real order has placed it yet (reach proofs list the",
+    "blocks placed). Unit capc-cursor-image:",
+    "docs/verification/capc-cursor-image.txt."
+   ],
+   "unit": "capc-cursor-image",
+   "status": "open"
+  },
+  {
+   "id": "website.reactbits.bg07",
+   "rival": "reactbits",
+   "aspect": "capability",
+   "theirBest": {
+    "url": "https://reactbits.dev",
+    "what": [
+     "Retro screens: CRT, radar, terminal glyphs, live dither"
+    ],
+    "evidence": [
+     "RB crt-warp: 'curved CRT, scanlines, phosphor mask'"
+    ]
+   },
+   "ours": [
+    "No path a maker can call (cap-map web-c, probe.txt)."
+   ],
+   "gap": [
+    "Open, condition 2 of 4vy (an order reaches it): an adapter places",
+    "it, but no real order has placed it yet (reach proofs list the",
+    "blocks placed). Unit capc-bg-retro:",
+    "docs/verification/capc-bg-retro.txt."
+   ],
+   "unit": "capc-bg-retro",
+   "status": "open"
+  },
+  {
+   "id": "website.reactbits.bg08",
+   "rival": "reactbits",
+   "aspect": "capability",
+   "theirBest": {
+    "url": "https://reactbits.dev",
+    "what": [
+     "Liquid metal, metaballs, ferrofluid, molten fields"
+    ],
+    "evidence": [
+     "RB metallic-paint: 'liquid chrome over logo or text'"
+    ]
+   },
+   "ours": [
+    "Built as page-runtime block bg-liquid (unit capc-bg-liquid); an",
+    "order places it from org/web-blocks.json."
+   ],
+   "gap": [
+    "Closed 2026-12-21: capc-bg-liquid shows tests and a live run; a",
+    "real order placed bg-liquid in its page (w-capc-wire.txt line 73).",
+    "The look is not judged (4tr)."
+   ],
+   "unit": "capc-bg-liquid",
+   "status": "closed-with-proof",
+   "proof": "docs/verification/capc-bg-liquid.txt"
+  },
+  {
+   "id": "website.reactbits.bg10",
+   "rival": "reactbits",
+   "aspect": "capability",
+   "theirBest": {
+    "url": "https://reactbits.dev",
+    "what": [
+     "Lightning and electric arcs"
+    ],
+    "evidence": [
+     "RB lightning: 'branching bolts bend to the cursor'"
+    ]
+   },
+   "ours": [
+    "No path a maker can call (cap-map web-c, probe.txt)."
+   ],
+   "gap": [
+    "Open, condition 2 of 4vy (an order reaches it): held out of the",
+    "catalogue by the ui bans (4sd s2). Unit capc-electric:",
+    "docs/verification/capc-electric.txt."
+   ],
+   "unit": "capc-electric",
+   "status": "open"
+  },
+  {
+   "id": "website.aceternity.cp03",
+   "rival": "aceternity",
+   "aspect": "capability",
+   "theirBest": {
+    "url": "https://ui.aceternity.com",
+    "what": [
+     "SVG path drawn or followed by scroll"
+    ],
+    "evidence": [
+     "AC tracing-beam: 'beam traces the page as you scroll'"
+    ]
+   },
+   "ours": [
+    "No path a maker can call (cap-map web-c, probe.txt)."
+   ],
+   "gap": [
+    "Open, condition 2 of 4vy (an order reaches it): held out of the",
+    "catalogue by the ui bans (4sf). Unit capc-path-scrub:",
+    "docs/verification/capc-path-scrub.txt."
+   ],
+   "unit": "capc-path-scrub",
+   "status": "open"
+  },
+  {
+   "id": "website.reactbits.cp04",
+   "rival": "reactbits",
+   "aspect": "capability",
+   "theirBest": {
+    "url": "https://reactbits.dev",
+    "what": [
+     "Dock magnification and morphing navigation"
+    ],
+    "evidence": [
+     "RB dock: 'macOS dock with smooth magnification'"
+    ]
+   },
+   "ours": [
+    "Built as page-runtime block nav-fx (unit capc-nav-fx); an order",
+    "places it from org/web-blocks.json."
+   ],
+   "gap": [
+    "Closed 2026-12-21: capc-nav-fx shows tests and a live run; a real",
+    "order placed nav-fx in its page (w-capc-wire.txt line 73). The",
+    "look is not judged (4tr)."
+   ],
+   "unit": "capc-nav-fx",
+   "status": "closed-with-proof",
+   "proof": "docs/verification/capc-nav-fx.txt"
+  },
+  {
+   "id": "website.reactbits.cp05",
+   "rival": "reactbits",
+   "aspect": "capability",
+   "theirBest": {
+    "url": "https://reactbits.dev",
+    "what": [
+     "Masonry, expanding layout and accordion galleries"
+    ],
+    "evidence": [
+     "RB masonry: 'springs into place, reflows, lightbox'"
+    ]
+   },
+   "ours": [
+    "No path a maker can call (cap-map web-c, probe.txt)."
+   ],
+   "gap": [
+    "Open, condition 2 of 4vy (an order reaches it): an adapter places",
+    "it, but no real order has placed it yet (reach proofs list the",
+    "blocks placed). Unit capc-gallery-fx:",
+    "docs/verification/capc-gallery-fx.txt."
+   ],
+   "unit": "capc-gallery-fx",
+   "status": "open"
+  },
+  {
+   "id": "website.reactbits.cp06",
+   "rival": "reactbits",
+   "aspect": "capability",
+   "theirBest": {
+    "url": "https://reactbits.dev",
+    "what": [
+     "Tactile micro controls (hold, slide, squish, scrub)"
+    ],
+    "evidence": [
+     "RB hold-button: 'liquid fill rises while pressed'"
+    ]
+   },
+   "ours": [
+    "No path a maker can call (cap-map web-c, probe.txt)."
+   ],
+   "gap": [
+    "Open, condition 2 of 4vy (an order reaches it): an adapter places",
+    "it, but no real order has placed it yet (reach proofs list the",
+    "blocks placed). Unit capc-micro-tactile:",
+    "docs/verification/capc-micro-tactile.txt."
+   ],
+   "unit": "capc-micro-tactile",
+   "status": "open"
+  },
+  {
+   "id": "website.aceternity.cp09",
+   "rival": "aceternity",
+   "aspect": "capability",
+   "theirBest": {
+    "url": "https://ui.aceternity.com",
+    "what": [
+     "Globe and dotted world map with arcs and pins"
+    ],
+    "evidence": [
+     "AC github-globe: 'dotted globe with arcs'"
+    ]
+   },
+   "ours": [
+    "Built as page-runtime block globe (unit capc-globe); an order",
+    "places it from org/web-blocks.json."
+   ],
+   "gap": [
+    "Closed 2026-12-21: capc-globe shows tests and a live run; a real",
+    "order placed globe in its page (w-capc-wire.txt line 73). The look",
+    "is not judged (4tr)."
+   ],
+   "unit": "capc-globe",
+   "status": "closed-with-proof",
+   "proof": "docs/verification/capc-globe.txt"
+  },
+  {
+   "id": "website.reactbits.cp10",
+   "rival": "reactbits",
+   "aspect": "capability",
+   "theirBest": {
+    "url": "https://reactbits.dev",
+    "what": [
+     "Hanging 3D prop on a physics rope (lanyard)"
+    ],
+    "evidence": [
+     "RB lanyard: 'swinging badge on a band, drag or throw'"
+    ]
+   },
+   "ours": [
+    "No path a maker can call (cap-map web-c, probe.txt)."
+   ],
+   "gap": [
+    "Open, condition 2 of 4vy (an order reaches it): held out of the",
+    "catalogue by size (1.6 MB gzip over the 450 KB page runtime). Unit",
+    "capc-lanyard: docs/verification/capc-lanyard.txt."
+   ],
+   "unit": "capc-lanyard",
+   "status": "open"
+  },
+  {
+   "id": "website.reactbits.cp11",
+   "rival": "reactbits",
+   "aspect": "capability",
+   "theirBest": {
+    "url": "https://reactbits.dev",
+    "what": [
+     "Paper effects: peel, tear, fold, flip"
+    ],
+    "evidence": [
+     "RB sticker-peel: 'die-cut sticker you can peel'"
+    ]
+   },
+   "ours": [
+    "No path a maker can call (cap-map web-c, probe.txt)."
+   ],
+   "gap": [
+    "Open, condition 2 of 4vy (an order reaches it): an adapter places",
+    "it, but no real order has placed it yet (reach proofs list the",
+    "blocks placed). Unit capc-paper-fx:",
+    "docs/verification/capc-paper-fx.txt."
+   ],
+   "unit": "capc-paper-fx",
+   "status": "open"
+  },
+  {
+   "id": "website.aceternity.cp12",
+   "rival": "aceternity",
+   "aspect": "capability",
+   "theirBest": {
+    "url": "https://ui.aceternity.com",
+    "what": [
+     "Webcam-driven pixel grid and reflection"
+    ],
+    "evidence": [
+     "AC webcam-pixel-grid: 'webcam as a pixel grid'"
+    ]
+   },
+   "ours": [
+    "No path a maker can call (cap-map web-c, probe.txt)."
+   ],
+   "gap": [
+    "Open, condition 2 of 4vy (an order reaches it): an adapter places",
+    "it, but no real order has placed it yet (reach proofs list the",
+    "blocks placed). Unit capc-webcam-grid:",
+    "docs/verification/capc-webcam-grid.txt."
+   ],
+   "unit": "capc-webcam-grid",
+   "status": "open"
+  },
+  {
+   "id": "website.overrrides.cp13",
+   "rival": "overrrides",
+   "aspect": "capability",
+   "theirBest": {
+    "url": "https://overrrides.com",
+    "what": [
+     "Scroll progress, hide-on-scroll, exit and share"
+    ],
+    "evidence": [
+     "OV hide-on-scroll: 'hide an element while scrolling'"
+    ]
+   },
+   "ours": [
+    "No path a maker can call (cap-map web-c, probe.txt)."
+   ],
+   "gap": [
+    "Open, condition 2 of 4vy (an order reaches it): an adapter places",
+    "it, but no real order has placed it yet (reach proofs list the",
+    "blocks placed). Unit capc-site-utils:",
+    "docs/verification/capc-site-utils.txt."
+   ],
+   "unit": "capc-site-utils",
+   "status": "open"
   }
  ]
 }

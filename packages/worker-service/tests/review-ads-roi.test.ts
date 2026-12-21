@@ -1,6 +1,7 @@
 // Review of the sales and enquiries block (LEDGER 4vd): the range shown
 // for a place must cover every method, including the ones that give it
 // nothing; wording must be right for one record as for many.
+import { marketingClientArabicShown } from "@payroll/contract";
 import { describe, expect, it } from "vitest";
 import { ROI_RECORDS, roiBlock, roiWords } from "../src/ads-roi";
 import { C, ORDER, rig } from "./ads-kit";
@@ -37,5 +38,20 @@ describe("review: one record reads as one", () => {
     expect(w.en).not.toMatch(/\b1 records\b/);
     expect(w.en).toMatch(/1 record was left out/);
     expect(w.ar).not.toMatch(/1 سجلات/);
+  });
+});
+
+describe("4me: the Arabic of the sales block waits for its gate", () => {
+  const b = (o: object) => ({ state: "enough" as const, from: "a", to: "b",
+    purchases: 2, enquiries: 1, valueAed: 10, otherCurrency: 0, left: 0,
+    platformResults: 3, paths: 12, share: [{ place: "meta", low: 20,
+      high: 60 }], recordFrom: "c", ...o });
+  it("the client reads the English until the group has a record", () => {
+    const w = roiWords(b({}));
+    if (marketingClientArabicShown("ads-roi")) {
+      expect(w.ar).toMatch(/[\u0600-\u06FF]/);
+      expect(w.ar).not.toBe(w.en);
+    } else expect(w.ar).toBe(w.en);
+    expect(w.en).not.toMatch(/[\u0600-\u06FF]/);
   });
 });

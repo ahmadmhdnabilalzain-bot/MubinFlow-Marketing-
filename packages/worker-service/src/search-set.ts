@@ -194,7 +194,8 @@ export function packFiles(s: ChangeSet): Record<string, string> {
     files[`guide.${lang}.md`] = guide.join("\n");
   }
   files["change-set.json"] = JSON.stringify(s, null, 2) + "\n";
-  files["README.md"] = [line("pack.readme").en, "",
+  const ro = line("pack.readme");
+  files["README.md"] = [ro.en, ro.ar, "",
     "- change-set.en.md, change-set.ar.md", "- guide.en.md, guide.ar.md",
     "- change-set.json", ""].join("\n");
   return files;

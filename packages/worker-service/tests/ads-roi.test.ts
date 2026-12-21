@@ -3,6 +3,7 @@
 // results wording (rv-k-roi): what was seen, by whom, over what period;
 // what is not known; an estimate says it is one; no cause, no return.
 // The platform doors and the client's records are recorded stand-ins.
+import { marketingClientArabicShown } from "@payroll/contract";
 import { describe, expect, it } from "vitest";
 import type { AdsState } from "../src/ads-core";
 import type { AdsPlatform, AdsPorts, AdsTotals } from "../src/ads-ports";
@@ -55,6 +56,14 @@ async function seeded(records?: { events?: unknown[]; journeys?: unknown[] }) {
 const path = (...p: string[]) => ({ path: p, converted: true });
 const lost = (...p: string[]) => ({ path: p, converted: false });
 
+// 4me: the Arabic of these sentences is shown once the group `ads-roi`
+// has its gate record; until then the client reads the English in its
+// place (the rest of the report is another group's).
+const arHas = (m: { en: string; ar: string }, phrase: string) => {
+  if (marketingClientArabicShown("ads-roi")) expect(m.ar).toContain(phrase);
+  else expect(m.ar).not.toContain(phrase);
+};
+
 describe("sales and enquiries in the month's report", () => {
   it("says not measurable yet when nothing was recorded, and how to fix it",
     async () => {
@@ -66,7 +75,7 @@ describe("sales and enquiries in the month's report", () => {
       + "each customer heard of you, from 2027-01-03; we will read it after "
       + "four weeks");
     expect(m.en).not.toMatch(BAD);
-    expect(m.ar).toContain("غير قابلة للقياس بعد");
+    arHas(m, "غير قابلة للقياس بعد");
     expect(m.ar).toContain("2027-01-03");
     expect(plainProblems(m.en)).toEqual([]);
   });
@@ -85,8 +94,8 @@ describe("sales and enquiries in the month's report", () => {
       + "ads.");
     expect(m.en).not.toMatch(BAD);
     expect(plainProblems(m.en)).toEqual([]);
-    expect(m.ar).toContain("لا نجمع بينهما");
-    expect(m.ar).toContain("لا نستطيع القول");
+    arHas(m, "لا نجمع بينهما");
+    arHas(m, "لا نستطيع القول");
   });
   it("says too few results to tell from chance, in both languages",
     async () => {
@@ -95,7 +104,7 @@ describe("sales and enquiries in the month's report", () => {
     const m = await r.told();
     expect(m.en).toContain("too few results to tell from chance");
     expect(m.en).toContain("look again after next month's figures");
-    expect(m.ar).toContain("النتائج قليلة جداً");
+    arHas(m, "النتائج قليلة جدًّا");
     const rep = (await r.records.get<MonthReport>(REPORT, KEY))!;
     expect(rep.roi).toMatchObject({ state: "few", purchases: 1,
       enquiries: 1 });
@@ -142,8 +151,8 @@ describe("sales and enquiries in the month's report", () => {
     expect(m.en).toMatch(/Facebook and Instagram: about \d+% to \d+%/);
     expect(m.en).toContain("other places: about");
     expect(m.en).toContain("not what caused the sale or enquiry");
-    expect(m.ar).toContain("تقديرنا");
-    expect(m.ar).toContain("لا ما تسبب");
+    arHas(m, "هذا تقديرنا");
+    arHas(m, "لا ما تسبب");
     expect(m.en).not.toMatch(BAD);
   });
   it("shares no credit from fewer than ten recorded paths", async () => {

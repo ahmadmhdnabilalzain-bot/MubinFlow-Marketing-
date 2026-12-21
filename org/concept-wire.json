@@ -1,0 +1,17 @@
+{
+  "note": [
+    "How the five landing concepts of an order are made (LEDGER 4qo,",
+    "4qh, 4vu). Default path: the create pass, the edit pass, the code",
+    "checks, then the blind bar test against a fresh model's five; a",
+    "five that loses goes back to the create pass once with the",
+    "judge's reasons. directorLed switches to the second path (4vu):",
+    "the creative director writes the five directions from the council",
+    "record and the signed brief, the maker applies them, the director",
+    "reviews against its own directions, and one seat that wrote no",
+    "direction reads the five against the brief and the rules.",
+    "It stays false until one A/B on our own site proves it."
+  ],
+  "directorLed": false,
+  "barRetries": 1,
+  "independentSeat": "marketing-strategist"
+}

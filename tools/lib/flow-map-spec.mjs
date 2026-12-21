@@ -43,10 +43,12 @@ export const STEPS = [
   { id: 'council', title: 'A council of agents on different models ' +
     'brainstorms', artifacts: ['council-record'],
     clientSees: 'nothing', gates: [ow('councilProblems')] },
-  { id: 'concepts', title: 'Five landing concepts drafted',
-    artifacts: ['website-concept'],
+  { id: 'concepts', title: 'Five landing concepts created, edited, ' +
+    'checked and blind-tested', artifacts: ['website-concept'],
     clientSees: 'no concept on a client job (the director approves)',
-    gates: [chain, sl('conceptProblems'), sl('conceptLoopProblems'),
+    gates: [chain, { file: 'tools/lib/concept-wire.mjs',
+      fn: 'directionFaults' }, { file: 'tools/lib/concept-wire.mjs',
+      fn: 'narrowOf' }, sl('conceptProblems'), sl('conceptLoopProblems'),
       sl('citeProblems'), sl('conceptReviewProblems'),
       sl('conceptFingerprint')] },
   { id: 'previews', title: 'Each concept shown as an image, ' +

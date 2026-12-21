@@ -3,6 +3,7 @@
 // and no motion, so it serves reduced motion, data saver and every
 // browser that cannot draw the globe. Geography is not mirrored for
 // right to left; only the words are set in the reading direction.
+import { clientLine } from "../../../../../org/client-arabic/lines";
 import { bowed, cityOf, fitMercator, PLACES, type City, type Xy }
   from "./geo";
 import { EMIRATE_LINES, UAE_OUTLINE } from "./dots";
@@ -22,11 +23,8 @@ export interface FlatOptions {
   arcs: readonly string[]; labels: boolean;
 }
 
-const COPY: Record<Lang, { label: string }> = {
-  en: { label: "Map of the UAE with pins and arcs between its emirates" },
-  ar: { label: "خريطة الإمارات مع دبابيس وأقواس بين إماراتها" },
-};
-export const mapLabel = (lang: Lang): string => COPY[lang].label;
+export const mapLabel = (lang: Lang): string =>
+  clientLine("fx-globe.label")[lang];
 
 // Colours come from custom properties the page may set; these are the
 // fall backs. Own rules, so the still draws the same with no stylesheet.

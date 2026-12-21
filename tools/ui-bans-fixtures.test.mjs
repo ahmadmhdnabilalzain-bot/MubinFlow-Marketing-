@@ -89,3 +89,30 @@ test('a lab study entry with no reason fails; the real list is sound', () => {
     assert.ok(fs.existsSync(f.path), `${f.path} does not exist`);
   }
 });
+
+// FIX-GREEN-4: a lab-capture folder is exempt from every gate; any client
+// output path and any other lab folder are still scanned.
+const cap = [{ kind: 'lab-capture', path: 'lab/c', reason: 'a capture' }];
+test('a lab capture folder is exempt from all gates, nothing else is', () => {
+  const css = '<style>\nsection{padding-bottom:13px}\nx{background:#000}\n'
+    + '</style>';
+  const got = rules('lab/c/a.html', css, cap);
+  assert.ok(!got.includes('spacing-scale') && !got.includes('pure-black'));
+  for (const p of ['lab/other/a.html', 'apps/web/src/a.html',
+    'lab/cc/a.html', 'lab/c.html']) {
+    assert.ok(rules(p, css, cap).includes('pure-black'), p);
+  }
+  assert.equal(fixtureProblems([{ kind: 'lab-capture', path: 'lab/c' }],
+    () => null).length, 1);
+  assert.deepEqual(fixtureProblems(cap, () => null), []);
+});
+
+test('the real capture folders exist and are not client paths', () => {
+  const real = readFixtures().filter((x) => x.kind === 'lab-capture');
+  assert.ok(real.length >= 2);
+  for (const f of real) {
+    assert.ok(fs.existsSync(f.path), `${f.path} does not exist`);
+    assert.ok(f.path.startsWith('lab/') && !f.path.startsWith('apps/'),
+      f.path);
+  }
+});
