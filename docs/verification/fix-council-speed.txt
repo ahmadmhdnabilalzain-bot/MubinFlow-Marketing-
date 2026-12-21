@@ -1,0 +1,82 @@
+FIX-COUNCIL-SPEED: a council ask does not spend seconds preparing
+
+PROFILE (one ask, mocked model: packages/runner council seat, website)
+  The ask goes seat.ask -> metered seat -> gatedCommand -> doorOf ->
+  assemble (tools/lib/model-door.mjs) before the model. Measured with
+  node --cpu-prof on assemble("creative-director", website), warm:
+    assemble, whole ............................ 7.6 s  (7.7-7.8 s cold)
+      byNameRules (loadMap's expansion) ........ 4.3 s self (ruleFor
+                                                 over every knowledge file)
+      sourcesOf (matches the 6,400 indexed
+        sources to their rules) ................ 3.2 s + 1.1 s self
+      expandMap (inside loadMap) ............... 1.8 s self
+    one loadMap ................................ 0.58 s
+    one sourcesOf .............................. 0.75 s
+    poolRecord ................................. 3.3 s (4 pool opens)
+    poolNotice ................................. 0.6 s
+    packHash of the packs ...................... 1.1 s cold, 1 ms warm
+  Cause: loadMap re-expands the map (walks every knowledge file) and
+  sourcesOf re-matches every indexed source, on every pool open; one
+  assemble opens the pool and the map a dozen times, and every ask of
+  every seat does it again: 15 asks x about 8 s.
+
+FIX (tools/lib/pool-map.mjs, tools/lib/knowledge-pool.mjs)
+  A per-process cache keyed by the pool's build hash (poolStamp: hash of
+  org/knowledge-map.json and org/knowledge-pool.json) and the root:
+  loadMap's expanded map (a structuredClone is returned, so a caller
+  cannot spoil it) and sourcesOf's rows (also keyed by the map's
+  sources). A rebuilt pool or an edited map changes the stamp, so the
+  caches refresh by themselves. clearPoolCaches() forgets them (tests).
+  Prefix, tail, rules, pool record and their hashes are unchanged.
+
+RESULT
+  assemble, warm: 7.6 s -> 45 ms. First call of a process: about 1.8 s
+  (the one fill). Prefix bytes identical before and after (website,
+  three seats; sha256 of prefix a998379c5dfae456, 407,684 chars;
+  sha256 of the whole assemble result per seat identical):
+    creative-director  all 9cd0903d2a5865c4
+    marketing-strategist all 44afd80e39b504bd
+    web-developer      all 0760b86457f1ba1a
+
+TESTS
+  packages/runner council-metering-timing.test.ts: 6 pass in 16 s
+    (before: timed out at 60 s alone).
+  tools/pool-cache.test.mjs (new, 4 pass): prefix, tail, text, pool
+    record and whole result byte-identical cold, warm and after a cache
+    wipe; a warm call is fast; a caller cannot spoil the cache; a pool
+    change (source edit and map edit) is read afresh.
+  tools pool, door, model-door, lean-door, contra-pool suites: 325 pass,
+    0 fail. knowledge-pool.test.mjs: 34 pass, 1 fail ("map is built from
+    the sources, not from a copy of them", skills/external/_bridge): the
+    same failure without my change, not touched here. That file now runs
+    in 13 s; it took several minutes before.
+
+LIVE (LEDGER 4kg, 4us: on the session, no API key)
+  lab/w-council-speed/live-sitting.mjs: one real sitting of the
+  strategist seat (Sonnet), website service, the real round-1 question
+  of our own site's order, through the metered council path, phase
+  draft (the brainstorm phase's 30 turns end before its packet of 24
+  pages is read, before and after alike). Time to the first model event:
+                          before        after
+    first model event     29.5 s        7.3 s
+    whole ask             60.9 s        44.5 s
+    cache read tokens     819,951       1,322,975
+    cache write tokens    210,424       222,570
+    tokens in / out       1,030,393 / 4,264   1,545,567 / 4,917
+    cost (session units)  USD 0.97      USD 1.07 (more turns this run)
+    outcome               ok            ok
+  What is left of the 7.3 s is the one-off fill (about 1.8 s) and the
+  start of the model process; a later ask of the same process pays 45 ms.
+
+FOUND, NOT FIXED (outside this unit)
+  1. packages/runner/src/runner.ts passes usage: end.usage to the strict
+     MarketingAgentRun; sdk-session adds cacheWriteTokens to it, so
+     every real, non-mocked run is refused ("run could not take that
+     input", ZodError unrecognized_keys). The live run above used that
+     one-line patch locally (usage without cacheWriteTokens), not
+     committed. Mocked tests do not see it.
+  2. The council host serves system + data as pages of 20,000 chars; the
+     website door prefix is 407,684 chars, so the seat reads 24 pages
+     with a model turn each (25 tool calls), which spends the brainstorm
+     phase's 30 turns. Changing it would change what the model
+     receives, so it is left to the lead.
