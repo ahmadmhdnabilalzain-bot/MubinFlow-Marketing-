@@ -7,7 +7,7 @@ import { fileURLToPath } from "node:url";
 import { createRequire } from "node:module";
 import { chromium, type Page } from "playwright-core";
 import { compileShot } from "./compile";
-import { framePath, type RenderOptions, type RenderResult,
+import { DEFAULT_TEXTURES, framePath, type RenderOptions, type RenderResult,
   type ShotRenderer } from "./renderer";
 import type { Tracks } from "./compile";
 import type { ShotInput } from "./schema";
@@ -33,8 +33,8 @@ function read(file: string): Buffer | undefined {
   }
 }
 
-function serve(files: Record<string, Buffer | string>, texDir: string):
-Promise<{ server: Server; port: number }> {
+function serve(files: Record<string, Buffer | string>, texDir: string,
+  missed: string[]): Promise<{ server: Server; port: number }> {
   const server = createServer((req, res) => {
     const url = (req.url ?? "/").split("?")[0]!;
     let body: Buffer | string | undefined = files[url];
@@ -50,7 +50,10 @@ Promise<{ server: Server; port: number }> {
     } else if (!body && url.startsWith("/tex/")) {
       body = read(path.join(texDir, path.basename(url)));
     }
-    if (!body) { res.writeHead(404); res.end(); return; }
+    if (!body) {
+      missed.push(url);
+      res.writeHead(404); res.end(); return;
+    }
     res.writeHead(200, { "content-type":
       TYPES[path.extname(url)] ?? "application/octet-stream" });
     res.end(body);
@@ -116,10 +119,11 @@ export const threeRenderer: ShotRenderer = {
     const t0 = Date.now();
     const tracks = o.tracks ?? await simulateRapier(c);
     const simSeconds = (Date.now() - t0) / 1000;
+    const missed: string[] = [];
     const { server, port } = await serve(
       { "/job.json": JSON.stringify(c),
         "/tracks.json": JSON.stringify(tracks) },
-      path.resolve(o.textureDir ?? "."));
+      path.resolve(o.textureDir ?? DEFAULT_TEXTURES), missed);
     let browser: Awaited<ReturnType<typeof chromium.launch>> | undefined;
     try {
       browser = await chromium.launch({ args: [
@@ -137,6 +141,12 @@ export const threeRenderer: ShotRenderer = {
       return await Promise.race([
         drive(page, port, { c, shot, tracks, simSeconds, t0 }, o),
         failed]);
+    } catch (e) {
+      // a file the page asked for and the server did not have is the
+      // cause; the page's own error ("Event") says nothing
+      if (missed.length > 0) throw new Error("render-shot: the page asked "
+        + `for files that are not there: ${missed.join(", ")}`);
+      throw e;
     } finally {
       await browser?.close().catch(() => {});
       server.closeAllConnections();

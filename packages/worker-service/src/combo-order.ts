@@ -8,6 +8,7 @@
 // price is held or said here: the owner sets prices at launch (4ro).
 // Pure over a records door and the states of the two orders, so a test
 // plants every case. Its registration in the host waits.
+import { marketingClientLine } from "@payroll/contract";
 import { MARKETING_ADJUSTMENT_ROUNDS } from "@payroll/marketing/marketing";
 import { MAX_ROUNDS } from "./logo-order";
 import type { ServiceRecords } from "./records";
@@ -162,20 +163,9 @@ export type Words = { en: string; ar: string };
 /** What the client is told, in English and Arabic: plain, no number of
  * a rule, no price. */
 export const comboWords = {
-  concept: (): Words => ({
-    en: "Your logo and your website share one idea. Choose the concept "
-      + "you like: it is used for both.",
-    ar: "شعاركم وموقعكم يشتركان في فكرة واحدة. اختاروا المفهوم الذي "
-      + "يعجبكم: سنعتمده للاثنين." }),
-  fixed: (headline: string): Words => ({
-    en: `Your concept is set: ${headline}. Your logo and your website `
-      + "both follow it.",
-    ar: `تم اعتماد مفهومكم: ${headline}. شعاركم وموقعكم يتبعانه معاً.` }),
-  roundsUsed: (half: Half): Words => ({
-    en: `The changes for your ${half === "logo" ? "logo" : "website"} are `
-      + `used. Your ${half === "logo" ? "website" : "logo"} keeps its `
-      + "own changes.",
-    ar: `انتهت تعديلات ${half === "logo" ? "الشعار" : "الموقع"}. `
-      + `${half === "logo" ? "الموقع" : "الشعار"} يحتفظ بتعديلاته `
-      + "الخاصة." }),
+  concept: (): Words => marketingClientLine("combo.concept"),
+  fixed: (headline: string): Words =>
+    marketingClientLine("combo.fixed", { headline }),
+  roundsUsed: (half: Half): Words => marketingClientLine(
+    half === "logo" ? "combo.roundsUsedLogo" : "combo.roundsUsedSite"),
 };

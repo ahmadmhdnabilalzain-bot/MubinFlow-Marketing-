@@ -9,6 +9,7 @@ import {
 } from "./ads-core";
 import { addRoi, type RoiBlock } from "./ads-roi";
 import { queueClientMessage } from "./client-messages";
+import { PLATFORM_NAMES } from "./platform-names";
 import type { Words } from "./ads-order-texts";
 import type { AdsPlatform, AdsPorts, AdsTotals } from "./ads-ports";
 import type { JobEnv, JobRan } from "./jobs";
@@ -66,14 +67,7 @@ export async function monthReport(p: AdsPorts, client: string,
 
 const n = (v: number) => String(Math.round(v)).replace(
   /\B(?=(\d{3})+(?!\d))/g, ",");
-const NAMES: Record<AdsPlatform, Words> = {
-  meta: { en: "Facebook and Instagram", ar: "فيسبوك وإنستغرام" },
-  tiktok: { en: "TikTok", ar: "تيك توك" },
-  google: { en: "Google", ar: "جوجل" },
-  snapchat: { en: "Snapchat", ar: "سناب شات" },
-  linkedin: { en: "LinkedIn", ar: "لينكدإن" },
-  x: { en: "X", ar: "إكس" },
-  pinterest: { en: "Pinterest", ar: "بنترست" } };
+const NAMES = PLATFORM_NAMES;
 const LABEL: Record<Key, Words> = {
   reach: { en: "people reached", ar: "وصلنا إلى" },
   clicks: { en: "clicks", ar: "نقرات" },

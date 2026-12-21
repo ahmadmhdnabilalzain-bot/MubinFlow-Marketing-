@@ -11,7 +11,8 @@ import path from 'node:path';
 import zlib from 'node:zlib';
 import { catalogue, parseMounts, placeFiles, plainOf, schemaTools }
   from './web-mounts.mjs';
-import { ADAPTERS } from './web-runtime/registry.mjs';
+import { ADAPTERS, HINTS, PICTURE_HOST } from './web-runtime/registry.mjs';
+import { stageFaults } from './web-runtime/stage/checks.mjs';
 import { runtimeSource, bundle } from './web-bundle.mjs';
 import { shapeOf } from './web-bake.mjs';
 import { bakeAll, BAKED_VIDEO, BAKES } from './web-bake-blocks.mjs';
@@ -67,6 +68,7 @@ async function check(m, cat, files) {
   const full = { ...t.defaultsOf(d.props), ...given };
   const placed = placeFiles(d, full, files);
   faults.push(...placed.faults);
+  faults.push(...await stageFaults(d, full, m.inner, files));
   faults.push(...await fillFaults(d.id, m.inner, given, full, files));
   if (!plainOf(m.inner) && !/<img\b/i.test(m.inner)) {
     faults.push(`${m.id}: the mount holds no fallback content (the page `
@@ -187,6 +189,10 @@ export function assembledFaults(html, dir, lim = LIMITS) {
 const propLine = ([k, v]) => `${k}:${v.enum ? v.enum.join('|') : v.type}`
   + `=${JSON.stringify(v.default)}`;
 
+const hintOf = (d) => PICTURE_HOST.includes(d.id) ? ' the mount holds '
+  + '<img src=(a file of the order) alt=...>: that is its picture'
+  : HINTS[d.id] ? ` ${HINTS[d.id]}` : '';
+
 /** The block list the maker is told: one line a placeable block, with
  * what it does and its props (name:type=default). R4 puts the same
  * list in the service pools; a test passes it in directly. */
@@ -199,7 +205,7 @@ export function summaryOf(cat = catalogue()) {
     && allowed(d))
     .map((d) =>
     `- ${d.id}: ${d.what.join(' ')} props: ${Object.entries(
-      d.props.properties).map(propLine).join(', ')}${
+      d.props.properties).map(propLine).join(', ')}${hintOf(d)}${
       NOTES[d.id] ? ` FALLBACK: ${NOTES[d.id]}` : ''}`).join('\n');
 }
 

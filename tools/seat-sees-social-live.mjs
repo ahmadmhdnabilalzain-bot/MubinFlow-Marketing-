@@ -10,7 +10,9 @@ import path from 'node:path';
 import { sdkSession, doorSession, runnerSocialAgents } from
   '../packages/runner/src/index.ts';
 import { standInPng } from './lib/social-pictures.mjs';
-import { asImages, socialLook } from './lib/seat-eyes.mjs';
+import { asImages, filmFacts, socialLook } from './lib/seat-eyes.mjs';
+import { describeFilm, MOTION_ROLE } from './lib/motion-gemini.mjs';
+import { measureVideo } from './lib/motion-measure.mjs';
 import { withUsage } from './lib/usage.mjs';
 
 const repo = path.resolve(import.meta.dirname, '..');
@@ -36,24 +38,27 @@ const r = await withUsage({ job: 'INT-seat-sees', step: 'social-seat',
   role: 'creative-director', service: 'social-content',
   root: process.env.MF_JOBS_ROOT }, () => agents.seat(brief, post,
   'creative-director', undefined, pics));
-// a reel: its plate, its contact sheet and three frames, from a film made
-// for the lab by ffmpeg (a test pattern: the seat should say so)
-const film = process.env.SEAT_FILM_DIR;
+// a reel: judged from its Gemini description and measured figures,
+// never frames (fix-seat-film). SEAT_FILM is a real studio reel; with no
+// Gemini key the description cannot be made and the run stops here.
+const file = process.env.SEAT_FILM;
 let reel;
-if (film) {
-  const facts = { file: path.join(film, 'p1.mp4'), contactSheet:
-    path.join(film, 'p1-sheet.png'), lengthMs: 3000, width: 270,
-  height: 480, frames: 30, frameTimesMs: [0, 100] };
-  const rp = asImages(socialLook({ picture: plate, film: {}, facts,
-    dir: out }));
+if (file) {
+  const { text } = await describeFilm(file, { usage: { job: 'INT-seat-film',
+    step: 'social-describe', role: MOTION_ROLE, service: 'social-content',
+    root: process.env.MF_JOBS_ROOT }, root: out });
+  const m = measureVideo(file);
+  const facts = filmFacts({ file, lengthMs: m.durationS * 1000,
+    width: m.width, height: m.height, frames: m.frames }, text);
+  const rp = asImages(socialLook({ picture: plate }));
   const rpost = { ...post, kind: 'reel', motion: { family: 'type-in-motion',
     component: 'headline', props: { text: { text: 'Bread by 7 am',
       lang: 'en' } } } };
-  reel = { pictures: rp.map((p) => path.basename(p.path)),
-    answer: await withUsage({ job: 'INT-seat-sees', step: 'social-seat',
-      role: 'creative-director', service: 'social-content',
-      root: process.env.MF_JOBS_ROOT }, () => agents.seat(brief, rpost,
-      'creative-director', facts, rp)) };
+  reel = { pictures: rp.map((p) => path.basename(p.path)), description:
+    `${file}.description.txt`, answer: await withUsage({ job:
+    'INT-seat-sees', step: 'social-seat', role: 'creative-director',
+  service: 'social-content', root: process.env.MF_JOBS_ROOT }, () =>
+    agents.seat(brief, rpost, 'creative-director', facts, rp)) };
 }
 fs.writeFileSync(path.join(out, 'answer.json'), JSON.stringify({
   pictures: pics.map((p) => path.basename(p.path)), answer: r, reel },

@@ -1,0 +1,55 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Paper effects lab</title>
+<style>
+  body { margin: 0; padding: 16px; background: #1f6f64;
+    font: 16px/1.4 system-ui, sans-serif; color: #231f1a; }
+  h1 { color: #f4f1e8; font-size: 18px; margin: 0 0 12px; }
+  .row { display: flex; flex-wrap: wrap; gap: 16px; margin-bottom: 20px; }
+  .roomy { padding-bottom: 90px !important; }
+  .stage { padding: 16px; background: rgba(0,0,0,.18); }
+  .card { width: 260px; height: 150px; background: #f6e6b4;
+    border-radius: 6px; padding: 14px; box-sizing: border-box;
+    cursor: grab; touch-action: none; user-select: none; }
+  .card b { display: block; font-size: 20px; }
+  .face { background: #f6e6b4; border-radius: 6px; padding: 14px;
+    box-sizing: border-box; }
+  .face b { display: block; font-size: 20px; }
+  .face[data-face=back] { background: #2c3e6b; color: #f4f1e8; }
+  .flipcard { width: 260px; height: 150px; cursor: pointer; }
+  .flipcard:focus-visible, .card:focus-visible { outline: 3px solid #fff; }
+  [dir=rtl] { font-family: "Noto Naskh Arabic", system-ui, sans-serif; }
+</style>
+</head>
+<body>
+<h1>Paper effects: peel, tear, flip</h1>
+<div class="row">
+  <div class="stage"><div class="card" id="peel-en">
+    <b>Night market</b>Friday, Dubai. Peel the sticker.</div></div>
+  <div class="stage" dir="rtl"><div class="card" id="peel-ar">
+    <b>سوق الليل</b>الجمعة في دبي. اسحب الملصق.</div></div>
+</div>
+<div class="row">
+  <div class="stage roomy"><div class="card" id="tear-en">
+    <b>Admit one</b>Souk night, Dubai. Tear the stub.</div></div>
+  <div class="stage roomy" dir="rtl"><div class="card" id="tear-ar">
+    <b>تذكرة دخول</b>سوق الليل في دبي. مزّق القسيمة.</div></div>
+</div>
+<div class="row">
+  <div class="stage"><div class="flipcard" id="flip-en" data-label="Offer">
+    <div class="face" data-face="front"><b>Eid offer</b>Turn to see.</div>
+    <div class="face" data-face="back"><b>Two for one</b>Ask in store.</div>
+  </div></div>
+  <div class="stage" dir="rtl"><div class="flipcard" id="flip-ar"
+    data-label="عرض">
+    <div class="face" data-face="front"><b>عرض العيد</b>اقلب البطاقة.</div>
+    <div class="face" data-face="back"><b>اثنان بسعر واحد</b>
+      اسأل في المتجر.</div>
+  </div></div>
+</div>
+<script src="./paper-fx.js"></script>
+</body>
+</html>

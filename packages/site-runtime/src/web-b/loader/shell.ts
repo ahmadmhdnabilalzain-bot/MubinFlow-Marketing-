@@ -6,10 +6,11 @@ export type Lang = "en" | "ar";
 export type Form = "full" | "phone" | "still";
 
 export interface Words { busy: string; skip: string; done: string }
-const WORDS: Record<Lang, Words> = {
-  en: { busy: "Loading", skip: "Skip", done: "Loaded" },
-  ar: { busy: "جارٍ التحميل", skip: "تخطّي", done: "اكتمل التحميل" },
-};
+const pick = (l: Lang): Words => ({
+  busy: clientLine("site-words.loader-busy")[l],
+  skip: clientLine("site-words.loader-skip")[l],
+  done: clientLine("site-words.loader-done")[l] });
+const WORDS: Record<Lang, Words> = { en: pick("en"), ar: pick("ar") };
 export const words = (lang: Lang): Words => WORDS[lang];
 
 export function percentText(share: number, lang: Lang,
@@ -17,7 +18,8 @@ export function percentText(share: number, lang: Lang,
   const n = Math.round(Math.min(1, Math.max(0, share)) * 100);
   const tag = lang === "ar" ? `ar-AE-u-nu-${arabicDigits ? "arab" : "latn"}` :
     "en-AE";
-  const sign = lang === "ar" && arabicDigits ? "٪" : "%";
+  const sign = lang === "ar" && arabicDigits
+    ? clientLine("site-words.percent-arabic").ar : "%";
   return new Intl.NumberFormat(tag).format(n) + sign;
 }
 
@@ -84,4 +86,5 @@ export function mountShell(host: HTMLElement, o: ShellOptions): Shell {
     setTimeout(() => el.remove(), 220);
   };
   return { el, update, close };
-}
+}import { clientLine } from "../../../../../org/client-arabic/lines";
+

@@ -1,0 +1,62 @@
+capc-lanyard: hanging 3D badge on a physics rope (closes CP10)
+Run: 21 December 2026, headless Chromium, real Rapier 3D (WebAssembly)
+through our own mountLanyard. Our own method; no rival code was read or
+used. No model step, no fal call: spend USD 0.00 (no spend lines).
+
+Reuse check: the web-b strands code is hair-style verlet chains pinned to
+a surface and the studio physics2d family bakes 2D icon drops; neither
+gives a rope joint chain with a grabbed, thrown 3D body, so the rig uses
+Rapier 3D rope joints directly (version 0.21.0, already in the lockfile
+through studio/three-d; added to site-runtime package.json, lockfile +3
+lines).
+
+Code: packages/site-runtime/src/fx/lanyard/{rig,badge,wire,index}.ts
+(one export line added at the end of src/index.ts; registration waits
+for capc-wire).
+Tests: fx/lanyard/{rig,badge,index}.test.ts (24, node).
+Proof script: lab/cap-map/web-c/lanyard/run-proof.ts (bundles the module
+with esbuild into lanyard.js, not filed: 4 MB, rebuilt by the script).
+Page: lab/cap-map/web-c/lanyard/index.html.
+Outputs: lab/cap-map/web-c/lanyard/ (numbers.json and eleven frames).
+
+Before: the three test files fail on the base (module ./rig, ./badge and
+./index not found, 0 tests ran). After: 24 of 24 pass. Whole package: 61
+files pass, 642 tests pass (2 skipped). One failure and one tsc error
+set also fail on the base and are named, not fixed:
+ - tests/post-chain.test.ts "builds the same passes in the same order,
+   then the grade" (fails on the base).
+ - tsc --noEmit: tests/web-b-alpha-review.test.ts lines 51 and 58, TS2532
+   (fails on the base). tsc --noEmit -p tsconfig.node.json passes. No
+   error comes from fx/lanyard.
+check-lines (max 80) and pool ingest-check pass.
+
+1. Rope length (test): hung at rest, the measured rope (sum of the link
+   distances, anchor to the badge's top) is within 2 per cent of 1.2 m.
+   In a hard drag and a 9 m/s throw (an asked-for 40 m/s is capped) the
+   longest it measures is under 1.02 of its length. In Chromium: 1.2000
+   m held by a drag, 1.186 m at worst after a throw, 1.2000 m at rest
+   (desktop); 1.2000, 1.152 and 1.2000 on the phone width (links 4).
+2. Settling (test): a drag then a throw at 7 m/s settles in under 6 s
+   (still for half a second, below 0.03 m/s and 0.1 rad/s). In Chromium
+   the badge settled 3.1 s after release at 1440 wide and 3.2 s at 375.
+3. Box (test): a 40 m/s sideways throw stays inside the side walls
+   (largest |x| under 0.9 m); without walls the same throw reached 1.5 m.
+4. Throw spin: a sideways throw turns the badge about its own axis (yaw
+   over 0.05 rad in 0.3 s); a twist spring brings it back to face front.
+5. Still tier (test and run): reduced motion, data saver, low memory or
+   no WebAssembly gives one posed SVG (rotated, labelled, text escaped,
+   no script, no outside link) and no loop. In Chromium with reduced
+   motion the page printed the still (reduced-1440-still.png).
+6. Keyboard (test): arrow keys and Enter or Space push the badge; any
+   other key does nothing; a release after a pause is a drop, not a
+   throw. The badge is a focusable button with an aria-label.
+7. Case: a badge for "Layla Al Mansoori, Events Lead, Marina
+   Hospitality, Dubai", the host box 733 by 700 px at 1440 wide and a
+   narrower box at 375. Browser errors in every run: none.
+
+Frames (lab/cap-map/web-c/lanyard/): desk-1440 and phone-375 each with
+0-rest, 1-dragged, 2-thrown, 3-settled; reduced-1440-still.png.
+
+Left open: registration in the block catalogue waits for capc-wire. The
+picture quality of the frames is for the lead's judgement (4tr).
+Rows closed: CP10.

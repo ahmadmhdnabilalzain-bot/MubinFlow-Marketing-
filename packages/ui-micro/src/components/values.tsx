@@ -5,15 +5,15 @@ import { BI, msStyle, type MicroProps } from "../shared";
 
 export const RANGE_SCHEMA = [
   { key: "min", kind: "number", min: 0, max: 50, step: 5, def: 0,
-    label: BI("Minimum", "الحد الأدنى") },
+    label: BI("micro.minimum") },
   { key: "max", kind: "number", min: 60, max: 1000, step: 10, def: 100,
-    label: BI("Maximum", "الحد الأقصى") },
+    label: BI("micro.maximum") },
   { key: "step", kind: "number", min: 1, max: 20, step: 1, def: 5,
-    label: BI("Step", "الخطوة") },
+    label: BI("micro.step") },
   { key: "thumb", kind: "number", min: 24, max: 36, step: 2, def: 28,
-    label: BI("Handle size", "حجم المقبض") },
+    label: BI("micro.handleSize") },
   { key: "showValue", kind: "boolean", def: true,
-    label: BI("Show value", "إظهار القيمة") },
+    label: BI("micro.showValue") },
 ] as const satisfies TuneSchema;
 
 export type RangeProps = MicroProps & { label: string; value?: number;
@@ -45,11 +45,11 @@ export function Range(p: RangeProps): ReactNode {
 
 export const STEPPER_SCHEMA = [
   { key: "min", kind: "number", min: 0, max: 5, step: 1, def: 0,
-    label: BI("Minimum", "الحد الأدنى") },
+    label: BI("micro.minimum") },
   { key: "max", kind: "number", min: 6, max: 99, step: 1, def: 10,
-    label: BI("Maximum", "الحد الأقصى") },
+    label: BI("micro.maximum") },
   { key: "step", kind: "number", min: 1, max: 10, step: 1, def: 1,
-    label: BI("Step", "الخطوة") },
+    label: BI("micro.step") },
 ] as const satisfies TuneSchema;
 
 export type StepperProps = MicroProps & { label: string; value?: number;

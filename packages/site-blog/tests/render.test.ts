@@ -3,6 +3,8 @@ import {
   checkFeed, renderFeed, renderIndex, renderPost, type BlogSite,
 } from "../src";
 import { AR, approved, EN, SITE } from "./kit";
+import { clientLine, filedArabic }
+  from "../../../org/client-arabic/lines";
 
 const en = approved(EN, "p1");
 const ar = approved(AR, "p2");
@@ -84,7 +86,20 @@ describe("the feed", () => {
     expect(checkFeed(good, 2)).not.toEqual([]);
   });
   it("an empty blog still has a well-formed feed shell", () => {
-    expect(checkFeed(renderFeed(SITE, []), 0)).toContain(
-      "the feed has no updated");
+    expect(checkFeed(renderFeed(SITE, []), 0)).toEqual([]);
+    expect(renderFeed(SITE, [])).toContain("<updated>1970-01-01T00:00:00Z");
+    const open = renderFeed(SITE, [], "2026-12-20T09:00:00+04:00");
+    expect(checkFeed(open, 0)).toEqual([]);
+    expect(open).toContain("<updated>2026-12-20T09:00:00+04:00</updated>");
+  });
+  it("an empty blog says so on its index, in both languages", () => {
+    for (const lang of ["en", "ar"] as const) {
+      const page = renderIndex({ ...SITE, lang }, []);
+      const said = clientLine("site-empty.blogNone")[lang];
+      expect(page).toContain(`<p>${said}</p>`);
+      expect(page).not.toContain("<ul>");
+    }
+    expect(clientLine("site-empty.blogNone").en).toMatch(/no posts yet/i);
+    expect(filedArabic("site-empty.blogNone")).toMatch(/[\u0600-\u06FF]/);
   });
 });

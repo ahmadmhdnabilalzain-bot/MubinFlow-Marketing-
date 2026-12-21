@@ -1,6 +1,7 @@
 // Every piece: markup and styles, motion limited to transform and
 // opacity, both languages, hostile input kept out.
 import { describe, expect, it } from "vitest";
+import { clientLine, filedArabic } from "../../../org/client-arabic/lines";
 import { UI_MOTION_IDS, animatedProperties, uiMotionPage, uiMotionPiece }
   from "../src/index";
 
@@ -46,9 +47,10 @@ describe.each(UI_MOTION_IDS)("piece %s", (id) => {
 describe("words and safety", () => {
   it("speaks Arabic in the thinking state and the pill", () => {
     expect(uiMotionPiece("thinking", { lang: "ar" }).html)
-      .toContain("جارٍ التفكير");
+      .toContain(clientLine("motion.thinking").ar);
     expect(uiMotionPiece("assistant-pill", { lang: "ar" }).html)
-      .toContain("اسأل المساعد");
+      .toContain(clientLine("motion.askTheAssistant").ar);
+    expect(filedArabic("motion.thinking")).toMatch(/[\u0600-\u06FF]/);
   });
   it("escapes a custom label", () => {
     const h = uiMotionPiece("thinking", { label: '<img onerror=x>"' }).html;
@@ -67,7 +69,7 @@ describe("words and safety", () => {
       { lang: "ar", values: [250, -4, 50] }).html;
     expect(h).toContain("height:100%");
     expect(h).toContain("height:0%");
-    expect(h).toContain("الإثنين 50");
+    expect(h).toContain(`${clientLine("motion.day.mon").ar} 50`);
   });
   it("builds a page with each piece once", () => {
     const page = uiMotionPage(["orb", "loader-ring"]);

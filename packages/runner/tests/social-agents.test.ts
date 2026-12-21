@@ -168,17 +168,35 @@ describe("a reel or a story is a video (R3)", () => {
     await b.repair(BRIEF, REEL, ["motion: unknown"], "- headline: x");
     expect(s2[0]!.first).toMatch(/DATA from studio-catalogue/);
   });
-  it("gives the seat the film: its path, its contact sheet and its "
-    + "measures", async () => {
+  it("gives the seat the film as words: figures and a written "
+    + "description, never a contact sheet or a frame", async () => {
     const seen: SessionRequest[] = [];
     const a = agentsOf(async (r) => { await r.dispatch("verdict",
       { verdict: "approve", reasons: [] }); }, seen);
     await a.seat(BRIEF, REEL, "creative-director", { file: "/o/p1.mp4",
-      contactSheet: "/o/p1-sheet.png", lengthMs: 5000, width: 1080,
-      height: 1920, frames: 150, frameTimesMs: [0, 990] }, EYES);
+      lengthMs: 5000, width: 1080, height: 1920, frames: 150,
+      description: "0.0-2.0 s: the headline slides in from the left." },
+    EYES);
     expect(seen[0]!.first).toMatch(/DATA from film/);
     expect(seen[0]!.first).toMatch(/\/o\/p1\.mp4/);
-    expect(seen[0]!.first).toMatch(/p1-sheet\.png/);
-    expect(seen[0]!.system).toMatch(/rendered film/);
+    expect(seen[0]!.first).toMatch(/DATA from film-description/);
+    expect(seen[0]!.first).toMatch(/headline slides in/);
+    expect(seen[0]!.first).not.toMatch(/sheet|frameTimes/);
+    expect(seen[0]!.system).toMatch(/written description/);
+    expect(seen[0]!.firstImages).toEqual(EYES);
+  });
+  it("refuses, in words, a film with no description and a frame", async () => {
+    const seen: SessionRequest[] = [];
+    const a = agentsOf(async () => undefined, seen);
+    await expect(a.seat(BRIEF, REEL, "creative-director", {
+      file: "/o/p1.mp4", lengthMs: 5000 }, EYES))
+      .rejects.toThrow(/written description/);
+    await expect(a.seat(BRIEF, REEL, "creative-director", undefined, EYES))
+      .rejects.toThrow(/written description/);
+    await expect(a.seat(BRIEF, REEL, "creative-director", {
+      file: "/o/p1.mp4", description: "d" }, [{ path: "/o/p1-sheet.png",
+      mediaType: "image/png" }])).rejects
+      .toThrow(/never frames or a contact sheet/);
+    expect(seen).toHaveLength(0);
   });
 });

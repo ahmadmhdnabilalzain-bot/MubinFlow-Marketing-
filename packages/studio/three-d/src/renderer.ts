@@ -1,8 +1,15 @@
 // One interface for both engines: a shot description in, a numbered
 // PNG sequence (RGBA) out.
+import path from "node:path";
+import { fileURLToPath } from "node:url";
 import type { Tracks } from "./compile";
 import type { ModelResult } from "./glb";
 import type { ShotInput } from "./schema";
+
+/** The textures that ship with the package (the label the demo shots
+ * wear): where a render looks when the caller names no folder. */
+export const DEFAULT_TEXTURES = path.join(path.dirname(
+  fileURLToPath(import.meta.url)), "../assets");
 
 export interface RenderOptions {
   outDir: string;
@@ -14,7 +21,8 @@ export interface RenderOptions {
   samples?: number;
   /** Use these tracks instead of simulating (same motion, any engine). */
   tracks?: Tracks;
-  /** Folder holding texture files the shot names. */
+  /** Folder holding texture files the shot names (default: the
+   * package's own `assets`). */
   textureDir?: string;
 }
 

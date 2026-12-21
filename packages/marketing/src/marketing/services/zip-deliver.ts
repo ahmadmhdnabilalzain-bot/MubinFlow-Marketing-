@@ -14,6 +14,7 @@ import { marketingOk, marketingRefuse, type MarketingAnswer }
 import { marketingRaiseNoHost } from "./client-followup";
 import { marketingLogIn, type MarketingJobEnv } from "./job";
 import { marketingLaunchProblems } from "./job-launch-gate";
+import { marketingZipOrigin } from "./zip-origin";
 import {
   marketingGuideFiles, marketingGuideMissing, type GuideOptions,
 } from "./zip-guide";
@@ -86,8 +87,11 @@ async function mayDeliver(env: MarketingJobEnv, i: MarketingZipInput):
   }
   const p = await marketingLaunchProblems(env.store, i.client, i.job,
     { zip: true });
-  return p.length ? marketingRefuse("not-ready", p.join("; "))
-    : marketingOk();
+  if (p.length) return marketingRefuse("not-ready", p.join("; "));
+  // the files that need the address are written at handover: no
+  // domain named, no handover (the client is told, once)
+  const o = await marketingZipOrigin(env, i.client, i.job);
+  return o.ok ? marketingOk() : o;
 }
 
 /** Delivers the finished site as a zip and closes the order. */

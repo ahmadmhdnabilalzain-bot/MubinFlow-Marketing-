@@ -1,0 +1,41 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Site utilities lab page</title>
+<style>
+  body{margin:0;font:400 18px/1.6 system-ui;background:#f6f1e7;color:#1b2a3a}
+  header{display:flex;gap:16px;align-items:center;padding:14px 5vw;
+    background:#1b2a3a;color:#f6f1e7;z-index:50}
+  header input{padding:6px 10px;border-radius:8px;border:0}
+  main{padding:0 5vw}
+  section{min-height:90vh;padding:6vh 0}
+  .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));
+    gap:20px}
+  .card{background:#1b6f6a;color:#fff;padding:36px 24px;min-height:140px}
+  #exit{position:fixed;inset:20% 10% auto;background:#fff;padding:24px;
+    border:2px solid #b8860b;z-index:100}
+  #bar-consent{position:fixed;bottom:0;left:0;right:0;background:#222;
+    color:#fff;padding:12px 5vw}
+</style>
+<header>
+  <strong>Marina Heights</strong>
+  <input id="search" placeholder="Search listings" aria-label="Search">
+  <button id="share" type="button">Share</button>
+  <span id="share-note" role="status"></span>
+</header>
+<main>
+  <section><h1>Waterfront apartments, Dubai Marina</h1>
+    <p>Press J to move down, / to search.</p>
+    <div class="grid"><div class="card">Studio</div>
+      <div class="card">One bedroom</div><div class="card">Two bedroom</div>
+    </div></section>
+  <section><h2>Amenities</h2><p>Pool, gym, beach access.</p></section>
+  <section><h2>Payment plan</h2><p>Instalments over the build period.</p>
+  </section>
+  <section><h2>Contact</h2><p>Book a viewing this week.</p></section>
+</main>
+<div id="exit" hidden>Before you go: get the brochure.</div>
+<div id="bar-consent"><button id="accept" type="button">
+  Necessary cookies only</button></div>
+<script type="module" src="./site-utils.js"></script>

@@ -3,7 +3,11 @@
 // yet" is raised, and our own client record holds the whole history.
 import { readFileSync, readdirSync } from "node:fs";
 import path from "node:path";
-import { marketingClientArabicShown } from "@payroll/contract";
+import {
+  marketingClientArabicLines, marketingClientArabicShown,
+  marketingClientLine,
+} from "@payroll/contract";
+import { filedArabic } from "../../../../org/client-arabic/lines";
 import { describe, expect, it } from "vitest";
 import {
   marketingAskAdjustment, marketingClientRecord, marketingDeliverZip,
@@ -26,8 +30,46 @@ const deliver = (w: W, kept = new Map<string, Buffer>()) =>
     version: 1, name: "Rimal Cafe", files: SITE,
     reports: reportsFor(), rights: RIGHTS, keep: keep(kept) });
 const none = (w: W) => marketingRecordHosting(w.env, { client: C,
-  jobNumber: w.job, host: "none-yet", registrar: "not yet chosen",
+  jobNumber: w.job, host: "none-yet",
+    domain: "demo-bakery.ae",
+    registrar: "not yet chosen",
   dnsHolder: "unknown", at: w.now(), by: client });
+
+describe("4tc: the handover waits for the domain", () => {
+  it("no domain named: refused, the client told once, in both "
+    + "languages", async () => {
+    const w = await world();
+    await ready(w);
+    for (let n = 0; n < 2; n += 1) {
+      const d = await deliver(w);
+      expect(!d.ok && d.code).toBe("origin-unknown");
+      expect(d.ok ? "" : d.message).toContain("address is not known");
+    }
+    const sent = await w.store.list(C, "client-message");
+    const rows = sent.ok ? sent.records.map((x) => x.record) : [];
+    expect(rows).toHaveLength(1);
+    expect(rows[0]).toMatchObject({ reason: "origin-needed",
+      state: "queued", direction: "out" });
+    expect(rows[0]?.text)
+      .toEqual(marketingClientLine("handover.originNeeded"));
+    expect(rows[0]?.text.en).toMatch(/domain name/);
+    expect(filedArabic("handover.originNeeded")).toMatch(/[\u0600-\u06FF]/);
+    expect(marketingClientArabicLines("handover").length).toBeGreaterThan(0);
+  });
+  it("a host of none and a domain named: the handover goes", async () => {
+    const w = await world();
+    await ready(w); await none(w);
+    const d = await deliver(w);
+    expect(d.ok ? "" : d.message).toBe("");
+  });
+  it("a domain named later lifts the refusal", async () => {
+    const w = await world();
+    await ready(w);
+    expect((await deliver(w)).ok).toBe(false);
+    await none(w);
+    expect((await deliver(w)).ok).toBe(true);
+  });
+});
 
 describe("4qt: delivery to a client with no host", () => {
   it("4qt: a delivered order with no host has a zip, a closed state "
@@ -56,6 +98,7 @@ describe("4qt: delivery to a client with no host", () => {
   it("4qt: nothing waits on the client getting a host", async () => {
     const w = await world();
     await ready(w);
+    await none(w);
     const d = await deliver(w);
     expect(d.ok ? "" : d.message).toBe("");
     const end = await marketingLogEvent(w.env, { client: C, job: w.job,
@@ -66,6 +109,7 @@ describe("4qt: delivery to a client with no host", () => {
     + "what is inside", async () => {
     const w = await world();
     await ready(w);
+    await none(w);
     const kept = new Map<string, Buffer>();
     await deliver(w, kept);
     const readme = readZip(kept.get("C-0042-J001-v1.zip") as Buffer)
@@ -91,6 +135,7 @@ describe("4qt: delivery to a client with no host", () => {
     async () => {
       const w = await world();
       await ready(w);
+      await none(w);
       await marketingRecordHosting(w.env, { client: C, jobNumber: w.job,
         host: "cpanel", registrar: "A UAE registrar",
         domain: "rimal.example", dnsHolder: "uae-registrar",
@@ -104,7 +149,7 @@ describe("4qt: the follow-up and the link-up", () => {
   it("4qt: reminders queue after 30 and 90 days, once, and send "
     + "nothing", async () => {
     const w = await world();
-    await ready(w); await deliver(w);
+    await ready(w); await none(w); await deliver(w);
     const day = 86_400_000;
     expect((await marketingFollowUpTick(w.env, C))).toMatchObject(
       { ok: true, queued: [] });
@@ -125,7 +170,7 @@ describe("4qt: the follow-up and the link-up", () => {
   it("4qt: naming a host later closes the follow-up and stops the "
     + "reminders", async () => {
     const w = await world();
-    await ready(w); await deliver(w);
+    await ready(w); await none(w); await deliver(w);
     const a = await marketingHostingAnswered(w.env, C, w.job, client,
       { host: "cloudflare", registrar: "Cloudflare",
         domain: "rimal.example", dnsHolder: "cloudflare" });
@@ -151,6 +196,7 @@ describe("4qt: our own client record", () => {
       await marketingDoneAdjustment(w.env, agent, { client: C,
         jobNumber: w.job, round: 1 }, "Phone number set larger");
     });
+    await none(w);
     const d = await deliver(w);
     expect(d.ok ? "" : d.message).toBe("");
     const r = await marketingClientRecord(w.store, C);
@@ -209,7 +255,7 @@ describe("4rz: the words a client reads offer guidance, not service", () => {
   it("4rz: the delivery message and the reminders point to the guide "
     + "and support", async () => {
     const w = await world();
-    await ready(w); await deliver(w);
+    await ready(w); await none(w); await deliver(w);
     w.jump(31 * 86_400_000);
     await marketingFollowUpTick(w.env, C);
     const all = await w.store.list(C, "client-message");

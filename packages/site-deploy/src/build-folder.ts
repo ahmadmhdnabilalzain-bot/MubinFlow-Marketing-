@@ -58,3 +58,27 @@ export function readBuild(dir: string): BuiltPage[] {
 
 /** The build of a name under the root. */
 export const readBuildOf = (b: BuildFolder) => readBuild(dirOf(b));
+
+const FILES = 2_000;
+
+/** Every file of a build folder, as its path from the folder's root:
+ * the pictures, styles and fonts beside the pages. A site handed over
+ * as a zip must carry them, not only the pages the live check reads. */
+export function readBuildFiles(dir: string):
+  { path: string; bytes: Uint8Array }[] {
+  const out: { path: string; bytes: Uint8Array }[] = [];
+  const walk = (d: string) => {
+    for (const n of readdirSync(d).sort()) {
+      const p = path.join(d, n);
+      if (statSync(p).isDirectory()) walk(p);
+      else if (out.length < FILES) out.push({ bytes: readFileSync(p),
+        path: path.relative(dir, p).split(path.sep).join("/") });
+    }
+  };
+  walk(dir);
+  return out;
+}
+
+/** All the files of the build of a name under the root. */
+export const readBuildFilesOf = (b: BuildFolder) =>
+  readBuildFiles(dirOf(b));

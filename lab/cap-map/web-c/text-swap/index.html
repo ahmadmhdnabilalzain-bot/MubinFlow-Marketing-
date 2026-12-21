@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Text swap lab</title>
+<style>
+  body { margin: 0; padding: 4vw; font: 16px/1.4 system-ui, sans-serif;
+    background: #0f1115; color: #f4efe6; }
+  h1 { font-size: clamp(28px, 6vw, 72px); margin: 0 0 1.2em;
+    line-height: 1.15; }
+  .rot { color: #e8b04a; }
+  .board { font-size: clamp(22px, 8vw, 64px); font-weight: 700;
+    font-family: ui-monospace, Menlo, monospace; }
+  p { opacity: .7; max-width: 40ch; }
+</style>
+</head>
+<body>
+<h1><span id="lead">We grow</span> <span id="hero" class="rot"></span>
+  <span id="tail">online</span></h1>
+<div id="board" class="board"></div>
+<p id="note">Lab page for the text swap module.</p>
+<script type="module">
+  import "./main.js";
+  const q = new URLSearchParams(location.search);
+  const rtl = q.get("dir") === "rtl";
+  document.documentElement.dir = rtl ? "rtl" : "ltr";
+  document.documentElement.lang = rtl ? "ar" : "en";
+  const T = window.__ts;
+  const reduced = matchMedia("(prefers-reduced-motion: reduce)").matches;
+  const env = T.env(reduced);
+  const dwell = Number(q.get("dwell") || 900);
+  const en = ["Dubai dental clinics", "Abu Dhabi cafes", "Sharjah studios"];
+  const ar = ["\u0639\u064a\u0627\u062f\u0627\u062a \u062f\u0628\u064a",
+    "\u0645\u0642\u0627\u0647\u064a \u0623\u0628\u0648\u0638\u0628\u064a",
+    "\u0627\u0633\u062a\u0648\u062f\u064a\u0648\u0647\u0627\u062a \u0627\u0644"
+    + "\u0634\u0627\u0631\u0642\u0629"];
+  const boardEn = ["DUBAI", "SHJ 01", "AJMAN", "RAK 12", "FUJ", "UAQ"];
+  const boardAr = ["\u062f\u0628\u064a \u0623\u0628\u0648\u0638\u0628\u064a",
+    "\u0627\u0644\u0634\u0627\u0631\u0642\u0629", "\u0639\u062c\u0645\u0627\u0646"];
+  if (rtl) {
+    document.getElementById("lead").textContent = "\u0646\u0646\u0645\u064a";
+    document.getElementById("tail").textContent = "\u0631\u0642\u0645\u064a\u0627";
+  }
+  window.rot = T.mountRotator(document.getElementById("hero"),
+    rtl ? ar : en, env, { dwell, flip: 500 });
+  window.board = T.mountFlapBoard(document.getElementById("board"),
+    rtl ? boardAr : boardEn, env, { cols: 6, dwell, stepMs: 50, stagger: 30 });
+  window.ready = true;
+</script>
+</body>
+</html>

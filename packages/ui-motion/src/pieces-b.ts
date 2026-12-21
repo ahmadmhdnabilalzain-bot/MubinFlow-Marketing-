@@ -1,7 +1,8 @@
 // Orbs, glow cards and animated chart bars.
+import { clientLine } from "../../../org/client-arabic/lines";
 import { esc } from "./base";
 import { word, type Raw } from "./pieces-a";
-import type { PieceId } from "./types";
+import type { Lang, PieceId } from "./types";
 
 const orb = `
 .mfu-orb{position:relative;width:7em;height:7em;border-radius:50%;
@@ -38,8 +39,8 @@ to{transform:scaleY(1);opacity:1}}`;
 
 const num = (n: number, ar: boolean): string =>
   new Intl.NumberFormat(ar ? "ar-AE" : "en-AE").format(n);
-const NAMES = { en: ["Sat", "Sun", "Mon", "Tue", "Wed"],
-  ar: ["السبت", "الأحد", "الإثنين", "الثلاثاء", "الأربعاء"] };
+const NAMES = (l: Lang): string[] => ["sat", "sun", "mon",
+  "tue", "wed"].map((d) => clientLine(`motion.day.${d}`)[l]);
 
 export const B: Partial<Record<PieceId, Raw>> = {
   orb: { css: orb, animates: ["transform", "opacity"],
@@ -47,19 +48,19 @@ export const B: Partial<Record<PieceId, Raw>> = {
       + `${word("thinking", l, o.label)}"></div>` },
   "glow-card": { css: card, animates: ["transform", "opacity"],
     html: (o, l) => `<div class="mfu mfu-card"><strong>`
-      + `${esc(o.label ?? (l === "ar" ? "تقرير الأسبوع" : "Weekly report"))}`
-      + `</strong><span>${l === "ar" ? "٣ حملات نشطة" : "3 campaigns live"}`
+      + `${esc(o.label ?? clientLine("motion.weeklyReport")[l])}`
+      + `</strong><span>${clientLine("motion.campaignsLive")[l]}`
       + `</span></div>` },
   "chart-bars": { css: chart, animates: ["transform", "opacity"],
     html: (o, l) => {
       const vals = (o.values ?? [40, 65, 50, 85, 70]).map((v) =>
         Math.min(100, Math.max(0, Math.round(v))));
-      const names = o.names ?? NAMES[l];
+      const names = o.names ?? NAMES(l);
       const bars = vals.map((v, i) => `<div style="--n:${i}"><i style="`
         + `height:${v}%"></i><span>${esc(names[i] ?? "")} `
         + `${num(v, l === "ar")}</span></div>`).join("");
       return `<div class="mfu mfu-chart" role="img" aria-label="`
-        + `${esc(o.label ?? (l === "ar" ? "الاستفسارات" : "Enquiries"))}">`
+        + `${esc(o.label ?? clientLine("motion.enquiries")[l])}">`
         + `${bars}</div>`;
     } },
 };

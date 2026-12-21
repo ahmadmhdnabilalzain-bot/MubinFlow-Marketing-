@@ -5,9 +5,9 @@ import { BI, Chevron, msStyle, type MicroProps } from "../shared";
 
 export const PAGINATION_SCHEMA = [
   { key: "siblings", kind: "number", min: 0, max: 2, step: 1, def: 1,
-    label: BI("Pages beside current", "الصفحات المجاورة") },
+    label: BI("micro.pagesBesideCurrent") },
   { key: "edges", kind: "boolean", def: true,
-    label: BI("Show first and last", "إظهار الأولى والأخيرة") },
+    label: BI("micro.showFirstAndLast") },
 ] as const satisfies TuneSchema;
 
 /** Page numbers to show; null stands for a gap ("…"). */
@@ -62,9 +62,9 @@ export function Pagination(p: PaginationProps): ReactNode {
 
 export const BREADCRUMB_SCHEMA = [
   { key: "separator", kind: "enum", options: ["chevron", "slash"],
-    def: "chevron", label: BI("Separator", "الفاصل") },
+    def: "chevron", label: BI("micro.separator") },
   { key: "maxItems", kind: "number", min: 3, max: 8, step: 1, def: 4,
-    label: BI("Items before collapsing", "العناصر قبل الطيّ") },
+    label: BI("micro.itemsBeforeCollapsing") },
 ] as const satisfies TuneSchema;
 
 export type Crumb = { label: string; href?: string };
