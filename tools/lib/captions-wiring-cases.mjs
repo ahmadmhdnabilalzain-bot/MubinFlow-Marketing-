@@ -48,10 +48,10 @@ const voice = (f) => spawnSync('ffmpeg', ['-y', '-v', 'error', '-f',
 path.join(dir, f)]);
 voice('voice.wav'); voice('voice-ar.wav');
 const run = (id, captions) => renderMotion({ motion: { ...geo,
-  captions }, plate: standInPng(64), id, dir });
+  captions }, plate: standInPng(72), id, dir });
 // the English reel goes through the film record the order keeps
 const film = await makeFilm({ w: { kind: 'reel', motion: { ...geo,
-  captions: en } }, plate: standInPng(64), id: 'en', dir });
+  captions: en } }, plate: standInPng(72), id: 'en', dir });
 const c = film.steps?.captions;
 out.en = { err: film.error ?? c?.error, uses: film.uses,
   more: film.more, steps: Object.keys(film.steps ?? {}), lang: c?.lang,
