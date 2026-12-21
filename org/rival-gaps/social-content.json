@@ -3893,14 +3893,15 @@
     "technique. No standing verdict (4vy)."
    ],
    "gap": [
-    "Nothing measures mouth against sound (T14).",
-    "Soc-film 2026-12-21: the order step calls it (tests); the same",
-    "function on the live order shot said fail, r 0.32; the order",
-    "record read \"not run\" (the host lacked libegl1). Not closed: the",
-    "order output shows no run yet."
+    "Nothing measured mouth against sound (T14). Built:",
+    "packages/video-tools sync-check, reached by the order's",
+    "sync door; run 2026-12-21 on lab footage and controls,",
+    "deterministic; the order's earlier \"not run\" was a host",
+    "without libegl1 and libgles2, now named in the record."
    ],
    "unit": "va-sync-check",
-   "status": "open"
+   "status": "closed-with-proof",
+   "proof": "docs/verification/va-measure-order.txt"
   },
   {
    "id": "video-a.asteria.dub-relip",
@@ -3979,14 +3980,15 @@
     "technique. No standing verdict (4vy)."
    ],
    "gap": [
-    "Face drift across shots is not measured by a machine (T21).",
-    "Soc-film 2026-12-21: the order step calls it; on the live order",
-    "shot the reference picture showed two faces, so the verdict was",
-    "\"held for machine check\". Not closed: no face measure from an",
-    "order yet."
+    "Face drift across shots was not measured (T21). Built:",
+    "packages/video-tools face-hold, reached by the order's face",
+    "door; run 2026-12-21 on lab footage, pass on the same face,",
+    "fail on another; a reference with more than one face is",
+    "refused before anything is paid for."
    ],
    "unit": "va-face-hold",
-   "status": "open"
+   "status": "closed-with-proof",
+   "proof": "docs/verification/va-measure-order.txt"
   },
   {
    "id": "video-a.fal.catalogue-flags",
