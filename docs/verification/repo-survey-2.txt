@@ -1,0 +1,60 @@
+Verification: W-REPO-SURVEY-2, run 2026-12-21
+
+What changed in code
+  packages/scroll-kit/src/runtime/scrub.cjs: on a touch screen
+  (hover: none) a resize that keeps the width is ignored, and the
+  scroll progress uses the height read at the last full resize. An
+  idea from a repository listed in docs/plan/repo-survey-2.md (item 2);
+  no source copied; NOTICE in packages/scroll-kit.
+
+Unit tests (packages/scroll-kit/tests/resize.test.ts, 4 tests)
+  - ignores a height-only resize on a touch screen
+  - keeps the scroll progress when the address bar moves
+    (frame 50 before and after; the old script gave 52)
+  - redraws when the width changes, as on a turned phone
+  - redraws on any resize with a mouse
+  Written first and seen failing on the old script (2 of 4 failed),
+  then passing. Whole package: 6 files, 55 tests pass; tsc clean.
+
+Live run (the real page, a real browser, a phone)
+  node --import tsx packages/scroll-kit/live/address-bar.ts <dir>
+  1. ffmpeg makes a 4 s film; the kit's own extractFrames cuts it to
+     frames; simpleTimeline sets two beats; writeSite writes the page
+     (index.html, scroll-kit.js, frames, copy.json). This is the kit's
+     own page writer, the path that ships the changed script.
+  2. Chromium, phone: 390 x 700, scale 2, touch, matchMedia
+     (hover: none) = true. The page is opened and scrolled a third of
+     the way. Every write to the canvas width is counted.
+  3. The viewport height goes 700 -> 760 (an address bar hiding), then
+     the phone is turned to 760 x 390.
+  Result (canvas resizes: after load / after bar moves / after turn)
+    old script: 1 / 2 / 3   <- the bar redraws the canvas
+    new script: 1 / 1 / 2   <- the bar is ignored; a turn still redraws
+  Screenshots (phone, scale 2), the label is the script, then the step:
+    docs/verification/repo-survey-2/phone-before-before.png
+    docs/verification/repo-survey-2/phone-before-after.png
+    docs/verification/repo-survey-2/phone-after-before.png
+    docs/verification/repo-survey-2/phone-after-after.png
+  ("before-" is the old script, "after-" the new; the second word is
+  before or after the bar moves.) The pictures are the kit's test film.
+
+What the live run does not cover
+  - The catalogue lists only the feature-story block from this
+    package; the scrub page has no block entry, so the page was built
+    by the kit's writer, not through a block. Reported to the lead.
+  - A real phone with a real address bar was not available; Chromium's
+    phone emulation fires the same height-only resize.
+
+Knowledge ingested (node tools/pool.mjs ingest, accepted each time;
+audit counts did not rise; recorded in org/pool-ingests.json)
+  docs/references/website/rv-s2-first-screen-craft.md -> website/craft
+  docs/references/website/rv-s2-film-chain-pages.md   -> website/craft
+  docs/references/website/rv-s2-works-with-marks.md   -> website/rules
+Each names the step that reads it (maker, reviewer or gate).
+
+Checks run
+  node tools/check-lines.mjs        line length ok (max 80)
+  node tools/pool.mjs ingest-check  every source is at the baseline
+                                    or ingested
+  node tools/check-ui-bans.mjs      1807 files, 0 breaches
+  packages/scroll-kit: vitest 55 pass; tsc both configs clean

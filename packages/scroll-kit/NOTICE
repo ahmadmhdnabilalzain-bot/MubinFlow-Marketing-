@@ -1,0 +1,5 @@
+The address-bar rule in src/runtime/scrub.cjs (a touch screen ignores a
+resize that changes only the height, and keeps the height read at the
+last full resize) follows an idea in oso95/scroll-world, MIT licence,
+Copyright (c) oso95. No source of that project is copied. Its
+video-scrubbing engine, prompts and provider scripts are not used.
