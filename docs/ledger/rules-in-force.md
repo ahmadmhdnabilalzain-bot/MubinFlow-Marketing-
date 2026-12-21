@@ -1694,3 +1694,13 @@ LEDGER.md (`node tools/pool.mjs read LEDGER.md`).
   limit is on files committed to this public git repository, not on client
   files: test and proof videos stay out of git (kept in storage or git-ignored,
   with a checksum), as GitHub refuses files over 100 MB and...
+- 4wk: every repeat order knows the client's earlier work and results; work
+  never repeats an earlier idea, hook or visual; each period states the figures
+  to beat; the live dashboard compares this period with the previous one; while
+  a period runs, pacing behind the previous one raises a corrective step in the
+  plan before the period ends, and the report says...
+- 4wl: results feed the existing lessons loop (4dt, 4lb), not a second one. A
+  trait that wins or loses for a client becomes a client-scope lesson once it
+  holds over enough posts; one that holds for several clients becomes an
+  agency-scope candidate, exported without client data, and reaches the packs
+  only through the lead and `pool.mjs ingest`.

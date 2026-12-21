@@ -24,7 +24,7 @@
   },
   {
    "id": "HANDOVER.md",
-   "rules": 4,
+   "rules": 5,
    "kinds": "all",
    "words": [
     "Rule 4uw: the lead pushes this file at least every 30 ",
@@ -15521,6 +15521,19 @@
    ]
   },
   {
+   "id": "org/client-arabic/held.json",
+   "rules": 2,
+   "kinds": "all",
+   "words": [
+    "\"store: group, then key. English only, never Arabic ",
+    "letters.\" ⏎ \"who the name is for and what it must say.\""
+   ],
+   "check": "code",
+   "evidence": [
+    "packages/contract/tests/marketing-client-arabic.test.ts"
+   ]
+  },
+  {
    "id": "org/client-arabic/lines.ts",
    "rules": 2,
    "kinds": "all",
@@ -16533,7 +16546,7 @@
   },
   {
    "id": "org/intake/logo-identity.json",
-   "rules": 3,
+   "rules": 4,
    "kinds": "logo-and-identity",
    "words": [
     "\"What must the mark do for the business: win trust, look\", ",
@@ -26176,6 +26189,19 @@
    ]
   },
   {
+   "id": "packages/host-prod/src/logo-naming-agent.ts",
+   "rules": 1,
+   "kinds": "logo-and-identity",
+   "words": [
+    "// a map only when the brief names an old mark (the step ",
+    "checks it)"
+   ],
+   "check": "code",
+   "evidence": [
+    "packages/host-prod/tests/logo-naming-wire.test.ts"
+   ]
+  },
+  {
    "id": "packages/host-prod/src/mail-transport.ts",
    "rules": 2,
    "kinds": "all",
@@ -26360,11 +26386,9 @@
     "* production wiring never sets it. */ ⏎ * nothing. Never ",
     "set for a client who did not connect one. */"
    ],
-   "check": "review",
-   "reasonKey": "guidance",
-   "reason": [
-    "guidance to an agent: the door hands it over (tested), and ",
-    "whether the work obeys it is judged by the reviewers"
+   "check": "code",
+   "evidence": [
+    "packages/host-prod/tests/logo-naming-wire.test.ts"
    ]
   },
   {
@@ -39362,11 +39386,9 @@
     "// org/client-arabic, so a logo client never reads of ",
     "\"your website\"."
    ],
-   "check": "review",
-   "reasonKey": "guidance",
-   "reason": [
-    "guidance to an agent: the door hands it over (tested), and ",
-    "whether the work obeys it is judged by the reviewers"
+   "check": "code",
+   "evidence": [
+    "packages/worker-service/tests/logo-naming.test.ts"
    ]
   },
   {

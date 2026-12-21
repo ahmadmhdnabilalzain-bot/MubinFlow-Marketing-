@@ -24,7 +24,7 @@ token is counted as four characters unless a line says it was measured.
 - Parity audit web-b and web-c; strike marks, page keys and sticker corner
   reach orders
 
-Ingest journal: 247 ingests on 2026-12-20, 2026-12-21.
+Ingest journal: 251 ingests on 2026-12-20, 2026-12-21.
 
 ## What it includes
 
