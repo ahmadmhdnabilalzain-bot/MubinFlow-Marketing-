@@ -44,8 +44,10 @@ found". Back to [makers-picture.md](makers-picture.md).
 
 ## Edits and references
 
-- Up to 14 references: up to 10 objects held at high fidelity and up to 4
-  characters for resemblance [S3].
+- Up to 14 references [S17630]. An older page split them into 10 objects
+  and 4 characters [S3]; Google's new guide does not repeat it, so treat
+  the split as unconfirmed. At 14, small details slipped in a test
+  (reported) [S17633].
 - Hard mask: one base image and a same-size binary mask; edits stay inside
   the white [S3].
 - Say what changes and what stays exactly the same; check the rest of the
@@ -62,6 +64,47 @@ Depart when: the edge must be 4K or 8K (allow the long timeout, and reach
 8K by 2K then upsample); a cut-out must keep alpha.
 Trap: a negative prompt; a JPEG with transparency; an 8K upsample from a
 small input; counting on the exact number of pictures asked.
+
+## fal parameters (read 21 Dec 2026)
+
+Official means fal's page [S17631] unless another source is named.
+
+- Endpoints: `google/nano-banana-3` (text to image), `/edit`, `/upsample`,
+  `/layer-decomposition`, `/svg-layering`, `/segment`, `/dense-perception`,
+  `/video-to-image`. Priced by token; read the live price from the
+  Platform API pricing endpoint before a batch, and show no price to
+  a client.
+- `resolution`: 1K default on generate, edit, SVG and video-to-image; 2K
+  default on upsample, layers, segment and perception. Draft at 1K; 4K and
+  8K only after the layout is approved. 8K 16:9 is 10880 by 6120; an 8K
+  PNG is about 100 MB, a JPEG about half.
+- `aspect_ratio`: `auto` and 14 fixed ratios, 8:1 to 1:8. Check the
+  returned width and height against the tier set. A test saw portrait
+  files with 16:9 set (reported) [S17633].
+- `thinking_level`: minimal, medium, high. `high` is the default and the
+  advice for layers and perception, and for segment runs of several
+  objects.
+- `background` transparent needs `output_format` png and gives a true RGBA
+  PNG. Full-range alpha allows a soft contact shadow if asked for.
+- `limit_generations` is on by default: one image a round, any count in
+  the prompt ignored, at a possible cost to quality.
+- `mask_url` (edit): lossless binary PNG, the EXIF-oriented size of the
+  first of `image_urls`; white (above 127) can change, black stays. Check
+  phone photos' orientation first.
+- `image_urls`: up to 14 on upsample and SVG layering; edit takes images,
+  or a `video_url` or `pdf_url` (15 MB each; video also a YouTube link).
+  Pass an output back as the first image to continue a thread.
+- Upsample has no prompt; 1 to 14 images, one result each in order; an
+  8K target needs a 2K-class input.
+- Layers: `num_layers` 3 to 6 or a `layers` list (it wins); the inpainted
+  background is index 0; match the output ratio to the source to avoid
+  spatial drift. Segment: `placement` original or centred; a
+  `marked_image_url` with a drawn box separates look-alike products.
+- `system_prompt` steers the look a whole line shares. `enable_web_search`
+  and `enable_image_search` ground a request in the web; check figures.
+- Queue: use the queue with a webhook for batches; a crashed request is
+  re-run up to 10 attempts; `X-Fal-Request-Timeout` sets a deadline;
+  output links expire: copy approved files out.
 
 ## Choosing
 

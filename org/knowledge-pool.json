@@ -617,19 +617,19 @@
  "segments": {
   "website/studies": {
    "files": 2758,
-   "bytes": 14653090
+   "bytes": 14656285
   },
   "logo-and-identity/studies": {
    "files": 2252,
-   "bytes": 11227498
+   "bytes": 11228448
   },
   "social-content/studies": {
    "files": 2515,
-   "bytes": 12852649
+   "bytes": 12855844
   },
   "social-campaigns/studies": {
    "files": 2686,
-   "bytes": 13807793
+   "bytes": 13810988
   },
   "website/order-steps": {
    "files": 60,
@@ -657,35 +657,35 @@
   },
   "social-content/craft": {
    "files": 1584,
-   "bytes": 10376671
+   "bytes": 10391412
   },
   "social-campaigns/craft": {
    "files": 1666,
-   "bytes": 10952253
+   "bytes": 10966994
   },
   "website/craft": {
    "files": 1705,
-   "bytes": 11082601
+   "bytes": 11097342
   },
   "logo-and-identity/craft": {
    "files": 904,
-   "bytes": 6151896
+   "bytes": 6152539
   },
   "seo-geo/craft": {
    "files": 950,
-   "bytes": 6592361
+   "bytes": 6593004
   },
   "ugc-photo-video/craft": {
    "files": 1473,
-   "bytes": 9980551
+   "bytes": 9995292
   },
   "ugc-photo-video/studies": {
    "files": 983,
-   "bytes": 5499151
+   "bytes": 5502346
   },
   "seo-geo/studies": {
    "files": 829,
-   "bytes": 4555573
+   "bytes": 4556523
   },
   "website/rules": {
    "files": 30,
@@ -20388,9 +20388,9 @@
      "ai-asset-direction.md": [
       "Directing and signing off smart-made assets",
       "Verified: 2026-12-06",
-      "10f56ab0d7293ff5",
+      "a7c7f180d8f8e4a8",
       "craft",
-      11039
+      11340
      ],
      "brand-architecture-naming.md": [
       "Brand architecture and naming",
@@ -21178,9 +21178,9 @@
     "sources.md": [
      "Sources",
      "media pack's S15, an influencer report)",
-     "367f9b054d20f5a2",
+     "23c6a61f66bd8fb4",
      "studies",
-     55326
+     55664
     ],
     "templates": {
      "brand-guidelines.md": [
@@ -26115,9 +26115,9 @@
      "makers-picture-nano-banana.md": [
       "Nano Banana 3: facts for the plan",
       "Verified: 2026-12-20",
-      "18dbc02717bf8b4d",
+      "583f88d0d5629fa3",
       "craft",
-      3170
+      5674
      ],
      "makers-picture.md": [
       "Picture maker: Nano Banana 3",
@@ -26558,9 +26558,9 @@
     "sources.md": [
      "Sources",
      "Every source below was opened and read on the d...",
-     "ddf0c3620642c2a3",
+     "ee1c6451e4c05665",
      "studies",
-     9399
+     10224
     ],
     "templates": {
      "concept-preview.md": [
@@ -27825,9 +27825,9 @@
     "sources.md": [
      "Sources",
      "Every source used in this pack. Tags in the pac...",
-     "8ba2eea58a3fa9eb",
+     "b59c356aadf835be",
      "studies",
-     66149
+     66761
     ],
     "templates": {
      "assessment-design.md": [
@@ -27855,9 +27855,9 @@
     "tools.md": [
      "Tools",
      "Verified: 2026-12-06",
-     "150c0f65969d5b06",
+     "7c7ffa43e324eb9c",
      "craft",
-     14047
+     14389
     ],
     "uae.md": [
      "The UAE angle for design",
@@ -32421,9 +32421,9 @@
     "choosing-models.md": [
      "Choosing a model and a mode",
      "Verified: 2026-12-14",
-     "fa91cf9973276134",
+     "3410950bf222a2b9",
      "craft",
-     5506
+     6012
     ],
     "fallbacks.md": [
      "Fallbacks and what the client is told",
@@ -32435,9 +32435,9 @@
     "judging.md": [
      "Judging a result",
      "You cannot watch or hear. Judge from what the p...",
-     "a72118aa5d89a106",
+     "c33e219c732b3382",
      "craft",
-     10151
+     12388
     ],
     "model-parameters.md": [
      "Model parameters, dated",
@@ -32477,16 +32477,16 @@
     "references-consistency.md": [
      "References and consistency",
      "Verified: 2026-12-14",
-     "090d498924b4e343",
+     "842de62314466d26",
      "craft",
-     6433
+     7296
     ],
     "request-sheet.md": [
      "The request sheet",
      "Verified: 2026-12-14",
-     "b9e2e63ea68d84fa",
+     "c2cbf10bcec567ea",
      "craft",
-     6401
+     6810
     ],
     "route-decision.md": [
      "The route decision, before anything is generated",
@@ -32540,23 +32540,23 @@
     "sources.md": [
      "Sources",
      "Every source below was opened on the retrieval...",
-     "0b14955807940f8d",
+     "79ea0a2cc80424a4",
      "studies",
-     6595
+     8015
     ],
     "still-requests.md": [
      "Requests for still pictures",
      "Verified: 2026-12-06",
-     "68869aec83bd7c85",
+     "6e22f4dbb7f20869",
      "craft",
-     6544
+     13720
     ],
     "transformations.md": [
      "Other paid steps: transformation, repair, upsca...",
      "Verified: 2026-12-14",
-     "39a6887865bd4616",
+     "cce19a5c79745a79",
      "craft",
-     7619
+     8022
     ],
     "video-from-image.md": [
      "Video from a still, or between frames",
