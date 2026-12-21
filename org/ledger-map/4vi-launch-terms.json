@@ -515,5 +515,14 @@
    "tools/rules-4up.test.mjs"
   ],
   "why": "own-site-owner-judge test: CD runs, judge off"
+ },
+ {
+  "id": "4xm",
+  "class": "rule",
+  "grade": "partial",
+  "evidence": [
+   "tools/rules-4up.test.mjs"
+  ],
+  "why": "no-days test and live progress land with W-INSTANT-BUILD"
  }
 ]

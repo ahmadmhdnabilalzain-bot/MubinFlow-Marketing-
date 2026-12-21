@@ -1804,3 +1804,8 @@ LEDGER.md (`node tools/pool.mjs read LEDGER.md`).
   action is a walkthrough request through the site form.
 - 4xl: Owner, after the creative director's place in the website flow was
   explained: "fine move in the regular workflow. we just avoid the judge".
+- 4xm: outside the social packages no step waits on a clock or promises days:
+  work starts the moment payment or the client's approval lands and runs
+  straight through. The client app shows a live progress bar for the build
+  (current step, steps done, time left from measured step times), not dates in
+  days.
