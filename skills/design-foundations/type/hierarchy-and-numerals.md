@@ -17,7 +17,8 @@ Verified: 2026-12-13
 - Separate levels by two cues, not one: size step of at least 1.25 plus
   weight (400 vs 600) or colour. One cue alone decays on a phone.
 - Weights in use: 400 body, 500 labels and UI, 600 or 700 headings.
-  Four weights at most on a page; two families at most. [judgment]
+  Three weights at most on a page (400, 500, 600 or 700); two
+  families at most; 150 KB of WOFF2 in total. [judgment]
 - No ultra-thin text: nothing under weight 300 for body or any copy the
   visitor must read, and nothing under 400 below 18 px or on a
   photograph. Hairline weights belong to display type at 48 px and up,

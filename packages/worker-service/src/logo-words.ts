@@ -12,15 +12,15 @@ const part = (id: string, fallback: string): Words => {
 
 /** The order job's words for a logo order. */
 export const logoWords = {
-  working: (step: string, by: string): Words => {
+  working: (step: string, time: string): Words => {
     const w = part(`auto.${step}`, "auto.default");
-    return { en: line("msg.working", { what: w.en, by }).en,
-      ar: line("msg.working", { what: w.ar, by }).ar };
+    return { en: line("msg.working-time", { what: w.en, time }).en,
+      ar: line("msg.working-time", { what: w.en, time }).ar };
   },
-  needsYou: (step: string, by: string): Words => {
+  needsYou: (step: string, time: string): Words => {
     const a = part(`ask.${step}`, "ask.default");
-    return { en: line("msg.needs-you", { step: a.en, by }).en,
-      ar: line("msg.needs-you", { step: a.ar, by }).ar };
+    return { en: line("msg.needs-you-time", { step: a.en, time }).en,
+      ar: line("msg.needs-you-time", { step: a.en, time }).ar };
   },
   finished: (): Words => line("msg.finished"),
 };

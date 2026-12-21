@@ -9,7 +9,7 @@ import { describe, expect, it } from "vitest";
 import {
   marketingLessonMatch, marketingMemoryLessonStore,
   marketingResultLessons, marketingRetireResultLessons,
-  resultTraitReadings, type ResultPost,
+  marketingResultTraitReadings, type ResultPost,
 } from "../../../src/marketing";
 
 const A = "fixture-client-a";
@@ -52,12 +52,12 @@ describe("a winning trait is proposed", () => {
     expect(s.list(A)).toHaveLength(2);
   });
   it("is judged against the client's own median, not a fixed bar", () => {
-    const r = resultTraitReadings(mix());
+    const r = marketingResultTraitReadings(mix());
     const reel = r.find((x) => x.value === "reel-15s")!;
     expect(reel).toMatchObject({ lift: 1.33, direction: "win" });
     expect(reel.own).toBeCloseTo(0.018, 6);
     // The same figures on a cost metric: lower is better.
-    const c = resultTraitReadings(mix(), true);
+    const c = marketingResultTraitReadings(mix(), true);
     expect(c.find((x) => x.value === "reel-15s")!.direction)
       .toBe("lose");
   });
@@ -90,7 +90,7 @@ describe("a thin trait is refused", () => {
       .toBe(true);
   });
   it("leaves out posts with too few impressions altogether", () => {
-    const r = resultTraitReadings(posts(9, 0.05, { format: "a" },
+    const r = marketingResultTraitReadings(posts(9, 0.05, { format: "a" },
       { impressions: 400 }));
     expect(r).toHaveLength(0);
   });
@@ -186,7 +186,7 @@ describe("a seasonal win is marked", () => {
     expect(w.evidence).toContain("season=ramadan");
   });
   it("marks summer and National Day by their dates", () => {
-    const r = resultTraitReadings([
+    const r = marketingResultTraitReadings([
       ...posts(6, 0.03, { format: "reel-15s" }, { date: "2026-07-20" }),
       ...posts(6, 0.03, { format: "story-9s" }, { date: "2026-12-02" }),
       ...posts(6, 0.01, { format: "carousel-5" })]);

@@ -23,7 +23,7 @@ token is counted as four characters unless a line says it was measured.
 - LEDGER 4xk: Insurance Brokers page from the owner's overview (own-words
   summary)
 
-Ingest journal: 29 ingests on 2026-12-20, 2026-12-21.
+Ingest journal: 31 ingests on 2026-12-20, 2026-12-21.
 
 ## What it includes
 
@@ -34,7 +34,7 @@ Ingest journal: 29 ingests on 2026-12-20, 2026-12-21.
 | rules | 25 | 190 KB |
 | craft | 951 | 6451 KB |
 | taste | 40 | 125 KB |
-| studies | 830 | 4457 KB |
+| studies | 830 | 4458 KB |
 | review-bar | 215 | 1193 KB |
 | order-steps | 21 | 136 KB |
 

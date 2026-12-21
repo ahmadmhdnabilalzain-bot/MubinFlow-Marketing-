@@ -1357,7 +1357,7 @@
   ]},
   {"file":
    "pre-handoff.md",
-   "hash":"71173186a8",
+   "hash":"3393f45c47",
    "tags":[
    "test","build","checks","every","line","pages","review","arabic"
   ],"sections":[
@@ -1530,19 +1530,19 @@
  {"dir":"frameworks","files":[
   {"file":
    "3d-asset-rules.md",
-   "hash":"65ff912366",
+   "hash":"c314f6ee8f",
    "tags":[
-   "model","judgment","colour","lighting","scene","textures","draco",
+   "model","judgment","colour","draco","lighting","scene","textures",
    "file"
   ],"sections":[
    [1,1,"3D asset rules for a live page"],
    [9,2,"The rules"],
-   [63,2,"The build step"],
-   [72,3,"The commands, from the tool's own reference"],
-   [103,2,"Choosing"],
-   [124,2,"Free checks before the model is accepted"],
-   [132,2,"Asking the team for a model"],
-   [140,2,"Failure modes"]
+   [66,2,"The build step"],
+   [75,3,"The commands, from the tool's own reference"],
+   [106,2,"Choosing"],
+   [127,2,"Free checks before the model is accepted"],
+   [135,2,"Asking the team for a model"],
+   [143,2,"Failure modes"]
   ]},
   {"file":
    "ab-test-hooks.md",
@@ -1560,20 +1560,20 @@
   ]},
   {"file":
    "accessibility-aa.md",
-   "hash":"637e89caea",
+   "hash":"9cd01bf907",
    "tags":[
-   "text","page","focus","controls","every","judgment","needs","test"
+   "text","page","focus","every","controls","judgment","needs","test"
   ],"sections":[
    [1,1,"Accessibility to WCAG 2.2 level AA"],
    [15,2,"Status"],
    [34,2,"The failures that recur"],
    [41,2,"Checks, in order"],
-   [94,2,"Media alternatives"],
-   [112,2,"Tools"],
-   [119,2,"The testing mix"],
-   [160,2,"When the standard move is wrong"],
-   [169,2,"Choosing"],
-   [184,2,"Failure modes"]
+   [96,2,"Media alternatives"],
+   [114,2,"Tools"],
+   [121,2,"The testing mix"],
+   [162,2,"When the standard move is wrong"],
+   [171,2,"Choosing"],
+   [186,2,"Failure modes"]
   ]},
   {"file":
    "accessible-design.md",
@@ -1706,9 +1706,9 @@
   ]},
   {"file":
    "brand-and-art-direction.md",
-   "hash":"0e5bd9cde5",
+   "hash":"8cf531af47",
    "tags":[
-   "brand","page","icons","rules","briefing","type","colour","guidelines"
+   "brand","icons","page","rules","briefing","type","colour","guidelines"
   ],"sections":[
    [1,1,"Brand stewardship and art direction"],
    [14,2,"Who owns what"],
@@ -1857,22 +1857,22 @@
   ]},
   {"file":
    "design-system-and-tokens.md",
-   "hash":"6f6a102f0d",
+   "hash":"9a5dab323a",
    "tags":[
    "tokens","component","judgment","page","arabic","colours","rules",
-   "type"
+   "sizes"
   ],"sections":[
    [1,1,"Design systems and tokens"],
    [15,2,"What a senior owns, decides and refuses"],
    [28,2,"Order of work"],
    [59,2,"The numbers a senior starts from"],
-   [73,2,"Layers and mapping"],
-   [84,2,"Component rules"],
-   [107,2,"Styling approach and libraries"],
-   [119,2,"Tokens as data"],
-   [141,2,"How this agent gets the result"],
-   [151,2,"Failure modes and how to catch them"],
-   [161,2,"Worked example: Sahaab Skin Clinic"]
+   [74,2,"Layers and mapping"],
+   [85,2,"Component rules"],
+   [108,2,"Styling approach and libraries"],
+   [120,2,"Tokens as data"],
+   [142,2,"How this agent gets the result"],
+   [152,2,"Failure modes and how to catch them"],
+   [162,2,"Worked example: Sahaab Skin Clinic"]
   ]},
   {"file":
    "form-spam-controls.md",
@@ -1957,7 +1957,7 @@
   ]},
   {"file":
    "html-css-foundations.md",
-   "hash":"f01dc415f1",
+   "hash":"4c6867ccf4",
    "tags":[
    "page","judgment","layer","styles","text","content","media","give"
   ],"sections":[
@@ -1966,12 +1966,12 @@
    [33,2,"Interactive HTML"],
    [50,2,"Images and media markup"],
    [66,2,"Forms: native validation"],
-   [78,2,"Responsive CSS"],
-   [111,2,"Modern CSS that removes workarounds"],
-   [148,2,"Print"],
-   [158,2,"Choosing"],
-   [172,2,"Page builders and custom code"],
-   [180,2,"Failure modes"]
+   [82,2,"Responsive CSS"],
+   [115,2,"Modern CSS that removes workarounds"],
+   [152,2,"Print"],
+   [162,2,"Choosing"],
+   [176,2,"Page builders and custom code"],
+   [184,2,"Failure modes"]
   ]},
   {"file":
    "locale-routing-and-i18n.md",
@@ -1989,7 +1989,7 @@
   ]},
   {"file":
    "media-and-fonts.md",
-   "hash":"7d06706998",
+   "hash":"5e81e27cae",
    "tags":[
    "fonts","arabic","files","text","video","size","latin","loading"
   ],"sections":[
@@ -1998,13 +1998,13 @@
    [60,2,"Video"],
    [93,2,"Fonts"],
    [113,2,"Arabic fonts"],
-   [135,2,"Bilingual type: size, loading, variable fonts, zoom"],
-   [172,2,"Choosing"],
-   [191,2,"Failure modes"]
+   [137,2,"Bilingual type: size, loading, variable fonts, zoom"],
+   [174,2,"Choosing"],
+   [193,2,"Failure modes"]
   ]},
   {"file":
    "motion-design.md",
-   "hash":"4127dced9e",
+   "hash":"f7bcdcba2f",
    "tags":[
    "motion","page","animation","judgment","never","state","transitions",
    "scroll"
@@ -2012,15 +2012,15 @@
    [1,1,"Motion and micro-interaction design"],
    [15,2,"Rule of the senior"],
    [47,2,"Decide in this order"],
-   [108,2,"Micro-interactions that pay"],
-   [134,2,"The motion spec a developer can build from"],
-   [150,2,"Page transitions"],
-   [164,2,"Lottie, Rive, canvas and 3D: cost and cleanup"],
-   [179,2,"Runtime hygiene"],
-   [193,2,"Tools and how this agent gets the result"],
-   [206,2,"Choosing"],
-   [229,2,"Failure modes"],
-   [242,2,"Worked example: Rimal Roastery"]
+   [110,2,"Micro-interactions that pay"],
+   [136,2,"The motion spec a developer can build from"],
+   [152,2,"Page transitions"],
+   [166,2,"Lottie, Rive, canvas and 3D: cost and cleanup"],
+   [181,2,"Runtime hygiene"],
+   [195,2,"Tools and how this agent gets the result"],
+   [208,2,"Choosing"],
+   [231,2,"Failure modes"],
+   [244,2,"Worked example: Rimal Roastery"]
   ]},
   {"file":
    "navigation-speed-and-field-data.md",
@@ -2037,7 +2037,7 @@
   ]},
   {"file":
    "never-ship-may-bend.md",
-   "hash":"a6b500d478",
+   "hash":"0cba5c99a6",
    "tags":[
    "bend","page","line","client","first","list","reason","client's"
   ],"sections":[
@@ -2077,21 +2077,21 @@
   ]},
   {"file":
    "performance-budget.md",
-   "hash":"fca366b823",
+   "hash":"6a7bcb8b6a",
    "tags":[
    "budget","page","first","judgment","loads","data","build","field"
   ],"sections":[
    [1,1,"Performance budget"],
    [14,2,"What the thresholds are"],
    [34,2,"Budget to set on every build"],
-   [68,2,"Record the budget in the build file"],
-   [92,2,"Spend the LCP budget by subpart"],
-   [115,2,"Where a rich 3D or motion page spends its budget"],
-   [128,2,"How to use"],
-   [139,2,"When the standard move is wrong"],
-   [152,2,"Worked mini-example"],
-   [165,2,"Choosing"],
-   [184,2,"Failure modes"]
+   [72,2,"Record the budget in the build file"],
+   [96,2,"Spend the LCP budget by subpart"],
+   [119,2,"Where a rich 3D or motion page spends its budget"],
+   [132,2,"How to use"],
+   [143,2,"When the standard move is wrong"],
+   [156,2,"Worked mini-example"],
+   [169,2,"Choosing"],
+   [188,2,"Failure modes"]
   ]},
   {"file":
    "platform-limits.md",
@@ -2109,7 +2109,7 @@
   ]},
   {"file":
    "premium-brand-sites.md",
-   "hash":"48221e5253",
+   "hash":"dc462e897c",
    "tags":[
    "scene","take","never","sites","brand","first","hero","premium"
   ],"sections":[
@@ -2136,7 +2136,7 @@
   ]},
   {"file":
    "responsive-layout.md",
-   "hash":"fe7684d59d",
+   "hash":"d7303961ef",
    "tags":[
    "phone","judgment","container","layout","queries","page","content",
    "size"
@@ -2155,16 +2155,16 @@
   ]},
   {"file":
    "scene-craft-techniques.md",
-   "hash":"b9fe720a86",
+   "hash":"28636334eb",
    "tags":[
    "pages","done","tool","scene","text","tier","canvas","scroll"
   ],"sections":[
    [1,1,"Live scene craft: the techniques behind award-level 3D …"],
    [9,2,"First, the failures to avoid"],
    [22,2,"The techniques, each with its open tool and test of done"],
-   [110,2,"The tier table"],
-   [118,2,"Choosing"],
-   [136,2,"Failure modes"]
+   [109,2,"The tier table"],
+   [117,2,"Choosing"],
+   [135,2,"Failure modes"]
   ]},
   {"file":
    "scene-fallbacks-and-rtl.md",
@@ -2183,9 +2183,9 @@
   ]},
   {"file":
    "scroll-and-frame-budgets.md",
-   "hash":"c4eb85a428",
+   "hash":"8bc6e929c6",
    "tags":[
-   "trace","frame","layout","scroll","shows","block","budgets","frames"
+   "trace","frame","layout","scroll","shows","budgets","block","frames"
   ],"sections":[
    [1,1,"Scroll and animation: frame budgets, reading a trace, h…"],
    [24,2,"Reading a trace"],
@@ -2193,25 +2193,25 @@
    [73,2,"The frame budget"],
    [83,2,"Cheap fixes once the trace names the block"],
    [100,2,"Choosing"],
-   [118,2,"Heavy visual: budget and fallback ladder"],
-   [138,2,"Runtime hygiene"],
-   [169,2,"Failure modes"]
+   [119,2,"Heavy visual: budget and fallback ladder"],
+   [139,2,"Runtime hygiene"],
+   [171,2,"Failure modes"]
   ]},
   {"file":
    "security-basics.md",
-   "hash":"af21db7bf6",
+   "hash":"02907c855c",
    "tags":[
-   "scripts","form","code","data","headers","preload","every","http"
+   "scripts","form","headers","judgment","site","code","data","every"
   ],"sections":[
    [1,1,"Security basics"],
    [15,2,"Headers to send"],
-   [60,2,"Cookies"],
-   [69,2,"Third-party scripts"],
-   [78,2,"Forms and data"],
-   [95,2,"Front-end code"],
-   [120,2,"OWASP Top 10 as a floor"],
-   [138,2,"WordPress and shop hygiene"],
-   [148,2,"When the standard move is wrong"]
+   [70,2,"Cookies"],
+   [79,2,"Third-party scripts"],
+   [88,2,"Forms and data"],
+   [105,2,"Front-end code"],
+   [132,2,"OWASP Top 10 as a floor"],
+   [150,2,"WordPress and shop hygiene"],
+   [160,2,"When the standard move is wrong"]
   ]},
   {"file":
    "server-side-and-dedup.md",
@@ -2264,7 +2264,7 @@
   ]},
   {"file":
    "studied-sites.md",
-   "hash":"8e814e278f",
+   "hash":"b61943ff97",
    "tags":[
    "open","first","studies","decisions","decide","hero","patterns",
    "sites"
@@ -2281,9 +2281,9 @@
   ]},
   {"file":
    "style-materials.md",
-   "hash":"3bf161d74a",
+   "hash":"dfd036dc64",
    "tags":[
-   "materials","motion","colour","page","texture","type","image","word"
+   "materials","colour","motion","page","texture","type","image","word"
   ],"sections":[
    [1,1,"A style is its materials"],
    [16,2,"The principle"],
@@ -2292,10 +2292,10 @@
    [78,2,"Colour"],
    [101,2,"Texture"],
    [118,2,"Motion"],
-   [141,2,"Image"],
-   [161,2,"The material sheet"],
-   [197,2,"When the standard move is wrong"],
-   [208,2,"Choosing"]
+   [140,2,"Image"],
+   [160,2,"The material sheet"],
+   [196,2,"When the standard move is wrong"],
+   [207,2,"Choosing"]
   ]},
   {"file":
    "token-governance.md",
@@ -6096,7 +6096,7 @@
   ]},
   {"file":
    "scope-and-estimate.md",
-   "hash":"fc8dd0d6b9",
+   "hash":"441a2de073",
    "tags":[
    "hours","page","content","contingency","price","working","base",
    "client"
@@ -6105,14 +6105,14 @@
    [43,2,"Steps"],
    [67,2,"A sizing scale, in hours, a senior starts from"],
    [84,2,"A flagship build calendar with a gate day"],
-   [120,2,"Contingency base and price against cost"],
-   [146,2,"The usual bottlenecks"],
-   [159,2,"Prioritise features (MVP vs later)"],
-   [165,2,"Change requests"],
-   [171,2,"How this agent gets the result"],
-   [177,2,"Choosing"],
-   [193,2,"Failure modes"],
-   [200,2,"Worked example: Rimal Roastery"]
+   [121,2,"Contingency base and price against cost"],
+   [147,2,"The usual bottlenecks"],
+   [160,2,"Prioritise features (MVP vs later)"],
+   [166,2,"Change requests"],
+   [172,2,"How this agent gets the result"],
+   [178,2,"Choosing"],
+   [194,2,"Failure modes"],
+   [201,2,"Worked example: Rimal Roastery"]
   ]},
   {"file":
    "shopify-store-setup.md",

@@ -27701,6 +27701,280 @@
    "kinds": "all"
   },
   {
+   "id": "L-4xg",
+   "source": {
+    "ledger": "4xg",
+    "file": "LEDGER.md"
+   },
+   "words": [
+    "Owner gave the inbox for the mubinflow.ae form. Rule: the ",
+    "address lives only outside the repository (lab/private and ",
+    "the host setting SITE_FORM_INBOX); code reads the setting ",
+    "by name."
+   ],
+   "applies": [
+    "process"
+   ],
+   "check": "review",
+   "reasonKey": "open",
+   "reason": [
+    "no code check fails on a breach yet (ledger map: partial). ",
+    "Applied in the mubinflow.ae order by W-OWN-SITE-3, with a ",
+    "test in its run."
+   ],
+   "also": [
+    "tools/rules-4up.test.mjs"
+   ],
+   "kinds": "all"
+  },
+  {
+   "id": "L-4xh",
+   "source": {
+    "ledger": "4xh",
+    "file": "LEDGER.md"
+   },
+   "words": [
+    "\"the start button should open the render app link.\""
+   ],
+   "applies": [
+    "picture"
+   ],
+   "check": "review",
+   "reasonKey": "open",
+   "reason": [
+    "no code check fails on a breach yet (ledger map: partial). ",
+    "Applied in the mubinflow.ae order by W-OWN-SITE-3, with a ",
+    "test in its run."
+   ],
+   "also": [
+    "tools/rules-4up.test.mjs"
+   ],
+   "kinds": "social-content social-campaigns ugc-photo-video"
+  },
+  {
+   "id": "L-4xi",
+   "source": {
+    "ledger": "4xi",
+    "file": "LEDGER.md"
+   },
+   "words": [
+    "\"yea all social accounts are mine\""
+   ],
+   "applies": [
+    "process"
+   ],
+   "check": "review",
+   "reasonKey": "open",
+   "reason": [
+    "no code check fails on a breach yet (ledger map: partial). ",
+    "Applied in the mubinflow.ae order by W-OWN-SITE-3, with a ",
+    "test in its run."
+   ],
+   "also": [
+    "tools/rules-4up.test.mjs"
+   ],
+   "kinds": "all"
+  },
+  {
+   "id": "L-4xj",
+   "source": {
+    "ledger": "4xj",
+    "file": "LEDGER.md"
+   },
+   "words": [
+    "\"working days? we will finish in an hour come on\""
+   ],
+   "applies": [
+    "flow"
+   ],
+   "check": "review",
+   "reasonKey": "open",
+   "reason": [
+    "no code check fails on a breach yet (ledger map: partial). ",
+    "Applied in the mubinflow.ae order by W-OWN-SITE-3, with a ",
+    "test in its run."
+   ],
+   "also": [
+    "tools/rules-4up.test.mjs"
+   ],
+   "kinds": "all"
+  },
+  {
+   "id": "L-4xk",
+   "source": {
+    "ledger": "4xk",
+    "file": "LEDGER.md"
+   },
+   "words": [
+    "\"this summarizes the inusrance brokers app\""
+   ],
+   "applies": [
+    "copy"
+   ],
+   "check": "review",
+   "reasonKey": "open",
+   "reason": [
+    "no code check fails on a breach yet (ledger map: partial). ",
+    "Broker page built from the summary in the mubinflow.ae ",
+    "order by W-OWN-SITE-3."
+   ],
+   "also": [
+    "tools/rules-4up.test.mjs"
+   ],
+   "kinds": "all"
+  },
+  {
+   "id": "L-4xl",
+   "source": {
+    "ledger": "4xl",
+    "file": "LEDGER.md"
+   },
+   "words": [
+    "\"fine move in the regular workflow. we just avoid the ",
+    "judge\""
+   ],
+   "applies": [
+    "flow",
+    "copy"
+   ],
+   "check": "review",
+   "reasonKey": "open",
+   "reason": [
+    "no code check fails on a breach yet (ledger map: partial). ",
+    "judgeBy owner keeps the creative director loop and turns ",
+    "off only the floor judge and judged marks."
+   ],
+   "also": [
+    "tools/rules-4up.test.mjs"
+   ],
+   "kinds": "all"
+  },
+  {
+   "id": "L-4xm",
+   "source": {
+    "ledger": "4xm",
+    "file": "LEDGER.md"
+   },
+   "words": [
+    "\"in website service, there is no 2 days or nothing. We ",
+    "develop straight away. ... once the concepts are done, ",
+    "there should be like a progress bar in the app ... showing ",
+    "where are we in the building. ... the whole website, once ",
+    "the concepts are approved, in general cases, to be done in ",
+    "like 30 minutes or an hour. ... That's for social media ",
+    "because it's a different story. Website, logo, anything ",
+    "else, it goes instant straight away.\""
+   ],
+   "applies": [
+    "logo"
+   ],
+   "check": "code",
+   "evidence": [
+    "packages/worker-service/tests/no-days-promised.test.ts"
+   ],
+   "kinds": "logo-and-identity"
+  },
+  {
+   "id": "L-4xn",
+   "source": {
+    "ledger": "4xn",
+    "file": "LEDGER.md"
+   },
+   "words": [
+    "\"do we have these?\""
+   ],
+   "applies": [
+    "seo"
+   ],
+   "check": "review",
+   "reasonKey": "open",
+   "reason": [
+    "no code check fails on a breach yet (ledger map: partial). ",
+    "Audit both sides with evidence; build the missing points; ",
+    "site check per point."
+   ],
+   "also": [
+    "tools/rules-4up.test.mjs"
+   ],
+   "kinds": "seo-geo"
+  },
+  {
+   "id": "L-4xo",
+   "source": {
+    "ledger": "4xo",
+    "file": "LEDGER.md"
+   },
+   "words": [
+    "\"brief is fine\""
+   ],
+   "applies": [
+    "flow"
+   ],
+   "check": "review",
+   "reasonKey": "open",
+   "reason": [
+    "no code check fails on a breach yet (ledger map: partial). ",
+    "Typed sign-off of client-brief in the order, by the owner, ",
+    "through visual-flow signoff."
+   ],
+   "also": [
+    "tools/rules-4up.test.mjs"
+   ],
+   "kinds": "all"
+  },
+  {
+   "id": "L-4xp",
+   "source": {
+    "ledger": "4xp",
+    "file": "LEDGER.md"
+   },
+   "words": [
+    "\"yea motion win. and yea only UAE. and tell me why no ",
+    "compliance? anything that lowers the quality of website in ",
+    "terms of the visuals and its in the checklist, always ",
+    "visuals win.\""
+   ],
+   "applies": [
+    "3D"
+   ],
+   "check": "review",
+   "reasonKey": "open",
+   "reason": [
+    "no code check fails on a breach yet (ledger map: partial). ",
+    "web200 rows that cut visuals are marked visuals-win a ",
+    "check fails if a fix removes motion or 3D from a site"
+   ],
+   "also": [
+    "tools/rules-4up.test.mjs"
+   ],
+   "kinds": "social-content social-campaigns ugc-photo-video"
+  },
+  {
+   "id": "L-4xq",
+   "source": {
+    "ledger": "4xq",
+    "file": "LEDGER.md"
+   },
+   "words": [
+    "\"pick what you see better in such technical details. i am ",
+    "not an expert\""
+   ],
+   "applies": [
+    "arabic"
+   ],
+   "check": "review",
+   "reasonKey": "open",
+   "reason": [
+    "no code check fails on a breach yet (ledger map: partial). ",
+    "contrast, 44 px, font and no-loader checks in the site QA ",
+    "gate pool text changed to match"
+   ],
+   "also": [
+    "tools/rules-4up.test.mjs"
+   ],
+   "kinds": "all"
+  },
+  {
    "id": "am-1",
    "source": {
     "ledger": "4pt",

@@ -45,12 +45,16 @@ The owner's words, kept as given; only wrapped to 80 characters.
 ## 3. Typography and bilingual (EN / AR) anti-patterns
 
 - NO Generic System/Default Fonts: never fall back to `Arial`,
-  `Roboto`, or unstyled `sans-serif`. Always enforce `Inter Display` /
-  `SF Pro Display` for English and `IBM Plex Sans Arabic` / `SF Arabic`
-  for Arabic.
+  `Roboto`, or unstyled `sans-serif`. Always enforce `Inter` (its
+  display optical size for headings) for English and `IBM Plex Sans
+  Arabic` for Arabic, both self-hosted as WOFF2. `SF Pro` and `SF
+  Arabic` are reached only through the system stack (`-apple-system`,
+  `system-ui`), never shipped as files.
 - NO Equal-Weight Text Walls: never render titles, labels, and values
   in the same font weight or opacity. Enforce strict contrast: `95%`
-  white for primary display, `50%` for labels, `30%` for metadata.
+  white for primary display, `70%` for labels, and at least `55%` for
+  metadata on dark (`60%` of ink on light). All body text is at least
+  4.5:1.
 - NO Broken RTL Mirroring: never use directional Tailwind classes
   (`ml-4`, `pr-6`, `text-left`, `rounded-l-lg`) that break Arabic
   layouts. Strictly use logical properties (`ms-4`, `pe-6`,

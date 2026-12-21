@@ -105,7 +105,7 @@ desktop (a `span 6` on 4 columns breaks the row); `auto-fit` with two
 cards (each stretches to half a desktop); a reading column set in
 `vw`, which grows with the screen instead of the line length.
 
-Decision rule for width: set the measure first (45 to 90 characters),
+Decision rule for width: set the measure first (60 to 75 characters),
 then let the container follow it, not the reverse.
 
 See [widths and dimensions](widths-and-dimensions.md) for the numbers in one

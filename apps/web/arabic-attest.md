@@ -98,3 +98,13 @@ The health view (`build-ops.ts`): صلاحيات الربط; الربط; تنت�
 - `me.chat.begin` (now takes the service's name), `me.thread.kind.intake`
   ("Order chat"), `me.thread.sendIntake`: plain Modern Standard wording,
   no native reader yet.
+
+## Added by the instant build (4xm), awaiting the gate
+
+- `me.jobProgress.count`, `leftMinutes`, `leftHours`, `slower` and
+  `doing.*` (the build bar): plain Modern Standard wording, no native
+  reader yet (the Arabic client screens may hold no English sentence,
+  LEDGER 4rh, so these are not held in English).
+- `order.working-time`, `order.needs-you-time`, `delay.message-time`,
+  `logo.msg.working-time`, `logo.msg.needs-you-time`: held lines in
+  `org/client-arabic/held.json` (4wa), English in both languages.

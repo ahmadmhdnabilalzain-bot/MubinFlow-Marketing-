@@ -77,7 +77,9 @@ finished text under reduced motion and no layout shift (see
    pipeline has three tiers: layout properties re-run layout, paint
    and composite; paint-only ones (`color`, `background-image`,
    `box-shadow`) skip layout; compositor-only ones skip both. Pick
-   from the cheapest tier that gives the look. [S12310]
+   from the cheapest tier that gives the look. Default: animate
+   `transform` and `opacity`; step to a paint-only property only for
+   a look they cannot give. [S12310]
    Filter, blur and `backdrop-filter` repaint on every change: animate
    them only on small surfaces, never on a full-width or full-screen
    one, and never a blur radius that changes each frame; cap blur at

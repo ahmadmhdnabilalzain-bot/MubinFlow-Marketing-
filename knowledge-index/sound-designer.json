@@ -546,10 +546,9 @@
   ]},
   {"file":
    "platform-loudness-and-sound-off.md",
-   "hash":"52819858e8",
+   "hash":"71cfe8eba8",
    "tags":[
-   "loudness","file","peak","sound","delivery","first","hold",
-   "integrated"
+   "loudness","sound","file","peak","delivery","hold","first","levels"
   ],"sections":[
    [1,1,"Loudness by placement and the sound-off first three sec…"],
    [12,2,"Working targets in this product"],
@@ -557,7 +556,8 @@
    [57,2,"Sound off and the first three seconds"],
    [80,2,"Phone check"],
    [91,2,"Checks"],
-   [103,2,"Failure modes"]
+   [103,2,"Choosing"],
+   [114,2,"Failure modes"]
   ]},
   {"file":
    "sfx-whooshes-risers-impacts.md",

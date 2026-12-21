@@ -1,0 +1,22 @@
+{
+  "unit": "W-INSTANT-BUILD",
+  "branch": "claude/w-instant-build",
+  "sha": "77fbf085",
+  "date": "2026-12-21",
+  "ledger": [
+    "4xm"
+  ],
+  "checks": [
+    {
+      "cmd": "worker-service vitest 800 pass; web tsc clean; web 19 pass",
+      "output": "org/acceptance/runs/batch-1215-tests.txt"
+    }
+  ],
+  "live": "docs/verification/w-instant-build.txt",
+  "visual": false,
+  "review": "lead 2026-12-21: read, re-ran checks, merged",
+  "gaps": [
+    "bar shows 0% during concept steps until the job writes its step"
+  ],
+  "status": "done"
+}

@@ -106,8 +106,8 @@ it.
   (`colors-la-garriga.md`); the cost is named to the client first.
 - **3D only with a job.** Bend for a small object that also says
   something (`cat-labs.md`). Ornament with no meaning stays out.
-- **No loader.** Bend when the wait carries the story and can be
-  skipped (`monet-100.md`, `kvart-cafe.md`).
+- **No preloader, ever.** Not a bend: no counter, curtain or mark
+  stands before the content on any site we build.
 - **Sections in the usual order** (promise, proof, offer, action).
   Bend when the product is quick to try and becomes the home page
   (`airtix.md`), with one line before it that says what is different.

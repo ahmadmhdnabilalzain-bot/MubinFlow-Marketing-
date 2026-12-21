@@ -447,6 +447,25 @@
    "files": [
     "tools/video-acting-proof.mjs"
    ]
+  },
+  {
+   "why": "free proof: the prompt builder and the seam; no call",
+   "files": [
+    "tools/craft-motion-proof.mjs"
+   ]
+  },
+  {
+   "why": "test cases: real clips, the paid calls stood in",
+   "files": [
+    "tools/lib/social-genfilm-assemble-cases.mjs",
+    "tools/lib/social-motion-files-film-cases.mjs"
+   ]
+  },
+  {
+   "why": "live proof of an order; its shots go through the flow's ports",
+   "files": [
+    "tools/social-doors-live.mjs"
+   ]
   }
  ]
 }

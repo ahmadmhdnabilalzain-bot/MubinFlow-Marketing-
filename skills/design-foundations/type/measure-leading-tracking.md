@@ -10,10 +10,10 @@ Verified: 2026-12-13
 
 ## Measure
 
-- Body line length: 45 to 90 characters including spaces [S34].
-  Default 60 to 66, set as `max-inline-size: 65ch`. [judgment]
-  For websites the web developer's master guide (G15) applies: running
-  text 55 to 75 characters, never above 75ch, in both languages.
+- Body line length: 60 to 75 characters including spaces, in both
+  languages [judgment]; the wider 45 to 90 of the source [S34] is not
+  our range. Default `max-inline-size: 65ch`. For websites the web
+  developer's master guide (G15) says the same: never above 75ch.
 - `ch` is the width of "0" in the current face, so it differs by face.
   At 16 px, 1ch measured: Inter 10.09 px, Manrope 9.25, Noto Sans
   Arabic 9.15, Cairo 8.96, Amiri 8.51, Tajawal 8.37, Almarai 8.16 (read
@@ -66,7 +66,7 @@ the test).
 - Justified Arabic stretches joins (kashida) as well as spaces [S57];
   browsers do not do this well, so align to the start edge by default.
   [judgment]
-- Measure: set 55 to 75 characters. Arabic words are longer so a line of
+- Measure: set 60 to 75 characters. Arabic words are longer so a line of
   the same width holds fewer, and the ch of Arabic faces is narrower
   (see above). [judgment]
 - Headings: no `text-transform`; Arabic has no case.

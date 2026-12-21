@@ -1,0 +1,20 @@
+{
+  "unit": "W-ADS-ROI",
+  "branch": "claude/w-ads-roi",
+  "sha": "dd0a2b59",
+  "date": "2026-12-21",
+  "ledger": [
+    "4vy"
+  ],
+  "checks": [
+    {
+      "cmd": "targeted tests, tsc, check-lines, ingest-check",
+      "output": "org/acceptance/runs/batch-1215-tests.txt"
+    }
+  ],
+  "live": "docs/verification/rv-ads-roi.txt",
+  "visual": false,
+  "review": "lead 2026-12-21: read, re-ran checks, merged",
+  "gaps": [],
+  "status": "done"
+}

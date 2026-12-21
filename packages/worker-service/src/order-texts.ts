@@ -8,20 +8,23 @@ export type { Words };
 const asked = (step: string): Words => CLIENT_STEPS[step]
   ?? marketingClientLine("order.ask-default");
 
-/** An automatic step has begun; `by` is when to expect its result. */
-export function working(step: string, by: string): Words {
+/** An automatic step has begun; `time` is the minutes left, in words
+ * (step-times.ts timePhrase). No date, no day count (LEDGER 4xm). */
+export function working(step: string, time: string): Words {
   const w = AUTO_STEPS[step] ?? marketingClientLine("order.what-default");
-  return {
-    en: marketingClientLine("order.working", { what: w.en, by }).en,
-    ar: marketingClientLine("order.working", { what: w.ar, by }).ar };
+  const l = (what: string) =>
+    marketingClientLine("order.working-time", { what, time });
+  // a held line is English in both languages (LEDGER 4wa): the whole
+  // sentence stays in one language until its Arabic is written
+  return { en: l(w.en).en, ar: l(w.en).ar };
 }
 
-/** The order needs the client; `by` is when we resume after they act. */
-export function needsYou(step: string, by: string): Words {
+/** The order needs the client; `time` is how long the rest then takes. */
+export function needsYou(step: string, time: string): Words {
   const a = asked(step);
-  return {
-    en: marketingClientLine("order.needs-you", { step: a.en, by }).en,
-    ar: marketingClientLine("order.needs-you", { step: a.ar, by }).ar };
+  const l = (s: string) =>
+    marketingClientLine("order.needs-you-time", { step: s, time });
+  return { en: l(a.en).en, ar: l(a.en).ar };
 }
 
 export const finished = (): Words => marketingClientLine("order.finished");

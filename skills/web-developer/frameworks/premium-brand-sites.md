@@ -68,8 +68,8 @@ judgement and the technique, never a composition or asset.
   Take: a single subject through time; one camera path.
 - `nether.md`: the company as a window seat, scenes that change on
   their own. Take: a world that rewards staying; details as stickers.
-- `monet-100.md`: the loader is the story (a count to 100). Take:
-  designed waiting; light and reflection carry the mood.
+- `monet-100.md`: light and reflection carry the mood. Take: the
+  mood only; our pages show no loader or count-up before content.
 - `the-great-harvest.md`: the poster is the door, one name and one
   object. Take: type and one 3D item as a full first screen.
 - `atlas-motion.md`: precision parts against a romantic horizon.

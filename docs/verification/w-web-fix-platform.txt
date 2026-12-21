@@ -1,0 +1,98 @@
+W-WEB-FIX-PLATFORM: what was fixed, and what was measured
+=========================================================
+Date: 2026-12-21. Branch: claude/w-web-fix-platform.
+Each fix has a test that fails without it (run before and after).
+
+1. Cache headers
+   apps/web/src/lib/http-headers.ts, used by next.config.ts.
+   Files under /_next/static are sent "public, max-age=31536000,
+   immutable". Every other address keeps "private, no-store".
+   Test: apps/web/tests/http-headers.test.ts (2 of 3 failed before).
+   Live, on `next start`: a hashed .css answers the immutable header;
+   /marketing/sign-in answers private, no-store.
+
+2. Security headers
+   Already sent: HSTS, nosniff, Referrer-Policy, X-Frame-Options DENY,
+   and the enforced CSP with frame-ancestors 'none' (from the proxy,
+   with a nonce for each page). Added: a wider Permissions-Policy
+   (usb, bluetooth, serial, sensors, interest-cohort off; payment only
+   for the app itself), Cross-Origin-Opener-Policy same-origin,
+   X-Permitted-Cross-Domain-Policies none. Answers the proxy makes
+   itself (404, 503) now carry a CSP too.
+
+3. Error pages
+   app/error.tsx (the app's calm "did not load" card with a retry and
+   a reference code), app/global-error.tsx (own html, both languages,
+   no provider needed), the existing not-found page kept.
+   No stack or message is shown. Test: tests/error-pages.test.tsx.
+
+4. Maintenance switch
+   MARKETING_MAINTENANCE=1: every address answers 503 with Retry-After
+   (300 s, or MARKETING_MAINTENANCE_RETRY_SECONDS) except /health; the
+   API gets JSON, the rest a plain page in English and Arabic. A new
+   /health route says {"ok":true,"maintenance":bool}.
+   Test: tests/maintenance.test.ts. Live: 503 on /marketing/sign-in,
+   /client, /api/v1/x, /join/creator; 200 on /marketing/health.
+
+5. Spam guard on sign-up and join
+   A hidden field (company_site) and a per-address count of posts
+   (40 in ten minutes for each form kind), on every step of both
+   forms. A post with the field filled is shown the next step, and
+   nothing is sent or saved. No outside service, no cost.
+   Tests: tests/spam-guard.test.tsx.
+
+6. Dependency audit
+   CI step `pnpm audit --audit-level=high` in .github/workflows/
+   check.yml. Today it reported 26 high findings (image-size, sharp,
+   tar, all reached through other packages). Fixed with pinned pnpm
+   overrides (image-size 2.4.0, sharp 0.35.6, tar 8.1.12); the audit
+   now reports no high or critical finding. The packages that use
+   them were re-tested (business-kit 258 passed, audio-check 21).
+   tools/audit-allow.json is the checked-in allow list (empty);
+   tools/audit-gate.test.mjs holds it to advisory ids with reasons.
+
+7. Error logger
+   packages/worker-service/src/error-log.ts, used by the web app, the
+   host and the worker. One JSON line on stderr for each failure, with
+   a correlation id (the request's, taken from x-request-id when it is
+   plain, or the queue unit's id, or step and slot of a runner step),
+   the page's reference code as `ref`, route and method, the address
+   without its query. Tests: host-prod and worker-service error-log
+   tests, apps/web error-pages test. Live, on `next start`, a failing
+   page wrote:
+   {"ts":...,"level":"error","msg":"locked: another process holds the
+   folder","correlationId":"2fd9bd41f6934559","route":"/client/job/[job]",
+   "kind":"render","method":"GET","path":"/client/job/<id>",
+   "ref":"2505542995"}
+   and the client's error page shows the same ref code.
+
+8. Production image
+   packages/host-prod/deploy/Dockerfile: Chromium through the pinned
+   Playwright (1.63.0, Chromium build 1243) into /opt/pw-browsers, the
+   path tools/lib/build-machine.mjs expects; Lighthouse 13.9.1 pinned;
+   CHROME_PATH, LIGHTHOUSE_BIN and the two MARKETING_*_CHROMIUM
+   variables set; a final step fails the build if either is missing.
+   Test: packages/host-prod/tests/dockerfile.test.ts (6 of 6 failed
+   before). The image was not built or pushed.
+
+9. Measure
+   Production build (`next build`, 32 s) and `next start` over the
+   production host configuration, with a local PostgreSQL.
+   The 404 on every path: the app lives under its base path
+   (/marketing, the default of MARKETING_BASE_PATH, read at build
+   time). `/`, `/health` and `/sign-in` were outside it and answered
+   404; the app answered at /marketing/... all along. Fixed in ours:
+   `/` and `/health` now redirect to the app's own address
+   (apps/web/src/lib/root-routes.ts, test tests/root-routes.test.ts),
+   and the page names its own icon, so the browser's request for
+   /favicon.ico (a 404 in its console) is gone.
+   Lighthouse 13.9.1, mobile emulation, headless Chromium 1243, one
+   run each on this machine:
+     /  (redirects to /marketing/sign-in)  performance 92,
+        accessibility 100, best practices 96; FCP 1.3 s, LCP 1.3 s,
+        TBT 330 ms, CLS 0
+     /marketing/sign-in   performance 94, accessibility 100, best
+        practices 96; FCP 0.9 s, LCP 0.9 s, TBT 280 ms, CLS 0
+     /marketing/sign-up   performance 98, accessibility 100, best
+        practices 96; FCP 0.9 s, LCP 0.9 s, TBT 140 ms, CLS 0
+   (best practices 96 was the missing icon, before the icon fix.)

@@ -14,6 +14,7 @@ import {
 import { submit, type State } from "../../app/join/actions";
 import { errorWords } from "../../lib/talent-words";
 import type { Kind } from "../../lib/talent";
+import { Honeypot } from "../signup/honeypot";
 
 type V = Record<string, string>;
 const Typed = createContext<V>({});
@@ -101,6 +102,7 @@ export function TalentForm({ kind, email, proof }: { kind: Kind;
   return <Typed.Provider value={state.values ?? {}}><Card>
     <form action={act} key={state.at ?? 0}
       className="flex flex-col gap-6">
+      <Honeypot />
       {problem ? <p role="alert" data-testid="problem" className={
         "app-t-label m-0 rounded-app-control bg-app-bad-wash px-4 py-3 "
         + "!text-app-bad shadow-app-ring"}>{problem}</p> : null}

@@ -160,6 +160,9 @@ function skill(count, nf, rows) {
       + 'build time and its picture, video or file is what the page '
       + 'shows.'), '',
     ...wrap('Keep to the budget: a block that is over it is refused. '
+      + 'Page-level sum [judgment]: the blocks on one page together '
+      + 'stay inside 100 KB of script before first paint and 250 KB '
+      + 'in all, not each inside its own budget alone. '
       + 'Under reduced motion each block shows what its entry says.'), '',
     '## Families', '', ...rows, '',
   ];

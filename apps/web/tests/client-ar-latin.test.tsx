@@ -121,6 +121,7 @@ vi.mock("../src/server/ads-figures", () => ({
 
 
 import { timelineOf, stagingOf } from "../src/lib/job-stage";
+import { clockOf } from "../src/lib/job-clock";
 import {
   home as homeRoute, orders as ordersRoute,
 } from "@payroll/marketing-client-api";
@@ -146,7 +147,8 @@ const jobView = {
     done: false }], approval: null, live: null, grant: null,
   requestRoutings: [], chat: [], built: 1, assisted: {}, paths: [],
   stage: { rows: timelineOf({ paid: true, documentsIn: true, built: true,
-    checked: true, live: false }), expected: "2027-02-02" },
+    checked: true, live: false }), progress: clockOf({ paid: true,
+    documentsIn: true, built: true, checked: true, live: false }) },
   staging: stagingOf({ stagingUrl: "https://staging.example/ (pw)",
     pages: [{ path: "/", lang: "en" }, { path: "/ar/", lang: "ar" }] }),
   quality: ["devices", "arabic"], steps: [{ id: "buy-domain",

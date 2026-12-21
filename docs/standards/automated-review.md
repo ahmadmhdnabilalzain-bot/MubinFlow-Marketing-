@@ -112,7 +112,7 @@ Verified: 2026-12-11
   844 with touch emulation (tap, scroll, no hover) and the
   network and CPU throttle the profile sets.
 - Pass: the main task is completed by touch alone; nothing is
-  clipped or off-screen; targets are at least 24 by 24 CSS px; no
+  clipped or off-screen; targets are at least 44 by 44 CSS px; no
   horizontal scroll; the load measures meet the standard.
 - Fail: the task is not completed, or any pass line is missed.
 - It is an emulated phone, not a handset. Say so.

@@ -28,16 +28,16 @@ export type SceneControl = { kind: string; key: string; default: unknown;
 export type SceneSchema = { name: string;
   controls: readonly SceneControl[] };
 export type SceneLever = "colour" | "speed" | "density";
-export const SCENE_SPEED_KEY = "scrollRate";
-export const SCENE_DENSITY_KEY = "maxDpr";
+export const MARKETING_SCENE_SPEED_KEY = "scrollRate";
+export const MARKETING_SCENE_DENSITY_KEY = "maxDpr";
 const WORDS = (l: SceneLever) => marketingClientLine(`scene-chat.${l}`);
 
 /** The lever a control is, or null: it is not the chat's to move. */
 function leverOf(c: SceneControl): SceneLever | null {
   if (c.kind === "colour") return "colour";
   if (c.kind !== "range") return null;
-  return c.key === SCENE_SPEED_KEY ? "speed"
-    : c.key === SCENE_DENSITY_KEY ? "density" : null;
+  return c.key === MARKETING_SCENE_SPEED_KEY ? "speed"
+    : c.key === MARKETING_SCENE_DENSITY_KEY ? "density" : null;
 }
 /** The controls of the schema the client's words may move. */
 export function marketingSceneLevers(s: SceneSchema):
@@ -149,8 +149,8 @@ function judgeChanges(t: SceneAgentTurn, s: SceneSchema): Verdict {
   return { changes: out };
 }
 function outsideLine(key: string): string {
-  const l = key === SCENE_SPEED_KEY ? "speed"
-    : key === SCENE_DENSITY_KEY ? "density" : null;
+  const l = key === MARKETING_SCENE_SPEED_KEY ? "speed"
+    : key === MARKETING_SCENE_DENSITY_KEY ? "density" : null;
   return both(l ? missing(l) : OUTSIDE);
 }
 

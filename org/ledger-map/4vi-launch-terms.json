@@ -519,11 +519,11 @@
  {
   "id": "4xm",
   "class": "rule",
-  "grade": "partial",
+  "grade": "enforced",
   "evidence": [
-   "tools/rules-4up.test.mjs"
+   "packages/worker-service/tests/no-days-promised.test.ts"
   ],
-  "why": "no-days test and live progress land with W-INSTANT-BUILD"
+  "why": "no days or dates outside social; step minutes"
  },
  {
   "id": "4xn",

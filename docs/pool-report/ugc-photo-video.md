@@ -24,16 +24,16 @@ measured.
 - LEDGER 4xk: Insurance Brokers page from the owner's overview (own-words
   summary)
 
-Ingest journal: 110 ingests on 2026-12-20, 2026-12-21.
+Ingest journal: 114 ingests on 2026-12-20, 2026-12-21.
 
 ## What it includes
 
-2815 sources, 17119 KB.
+2815 sources, 17120 KB.
 
 | segment | sources | size |
 | --- | --- | --- |
 | rules | 26 | 188 KB |
-| craft | 1502 | 9953 KB |
+| craft | 1502 | 9954 KB |
 | taste | 40 | 125 KB |
 | studies | 985 | 5395 KB |
 | review-bar | 226 | 1221 KB |
@@ -49,7 +49,7 @@ Ingest journal: 110 ingests on 2026-12-20, 2026-12-21.
 ## Common knowledge copied into it
 
 1779 sources (10555 KB) are common to every service and copied into this one;
-836 (5262 KB) are shared with some services; 200 (1316 KB) are this service's
+836 (5263 KB) are shared with some services; 200 (1316 KB) are this service's
 own.
 - docs/standards/judge-standards.md (146 KB)
 - skills/measurement/sources.md (124 KB)
@@ -69,11 +69,11 @@ cached prefix; a seat with a shell may open a segment or read a source.
 
 | step | size | tokens (about) |
 | --- | --- | --- |
-| make | 342 KB | 87613 |
-| review | 192 KB | 49190 |
-| plan | 161 KB | 41183 |
-| study | 286 KB | 73110 |
-| all | 156 KB | 40059 |
+| make | 342 KB | 87672 |
+| review | 192 KB | 49249 |
+| plan | 161 KB | 41242 |
+| study | 286 KB | 73169 |
+| all | 157 KB | 40118 |
 
 - make opens: rules, craft, taste
 - review opens: rules, review-bar, taste
@@ -104,7 +104,7 @@ Left out of the pool on purpose:
 
 | part | characters | tokens (about) |
 | --- | --- | --- |
-| stable door prefix (cached) | 321883 | 80471 |
+| stable door prefix (cached) | 322119 | 80530 |
 | pack list after it | 462 | 116 |
 
 By size, 92.1 per cent of a call is the stable prefix, which a warm call reads

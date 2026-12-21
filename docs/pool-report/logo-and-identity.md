@@ -24,7 +24,7 @@ measured.
 - LEDGER 4xk: Insurance Brokers page from the owner's overview (own-words
   summary)
 
-Ingest journal: 62 ingests on 2026-12-20, 2026-12-21.
+Ingest journal: 66 ingests on 2026-12-20, 2026-12-21.
 
 ## What it includes
 
@@ -32,8 +32,8 @@ Ingest journal: 62 ingests on 2026-12-20, 2026-12-21.
 
 | segment | sources | size |
 | --- | --- | --- |
-| rules | 28 | 222 KB |
-| craft | 905 | 6020 KB |
+| rules | 28 | 223 KB |
+| craft | 905 | 6021 KB |
 | taste | 140 | 387 KB |
 | studies | 2253 | 10973 KB |
 | review-bar | 208 | 1148 KB |
@@ -69,11 +69,11 @@ cached prefix; a seat with a shell may open a segment or read a source.
 
 | step | size | tokens (about) |
 | --- | --- | --- |
-| make | 321 KB | 82297 |
-| review | 236 KB | 60506 |
-| plan | 196 KB | 50133 |
-| study | 485 KB | 124230 |
-| all | 191 KB | 49007 |
+| make | 322 KB | 82356 |
+| review | 237 KB | 60565 |
+| plan | 196 KB | 50192 |
+| study | 486 KB | 124289 |
+| all | 192 KB | 49066 |
 
 - make opens: rules, craft, taste
 - review opens: rules, review-bar, taste
@@ -104,7 +104,7 @@ Left out of the pool on purpose:
 
 | part | characters | tokens (about) |
 | --- | --- | --- |
-| stable door prefix (cached) | 354959 | 88740 |
+| stable door prefix (cached) | 355195 | 88799 |
 | pack list after it | 462 | 116 |
 
 By size, 92.8 per cent of a call is the stable prefix, which a warm call reads

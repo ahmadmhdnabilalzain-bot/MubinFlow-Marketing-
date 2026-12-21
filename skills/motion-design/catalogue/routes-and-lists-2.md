@@ -149,7 +149,7 @@ if(p<1)requestAnimationFrame(f)})(t0)}
 
 - Looks: A large 0 to 100 counter runs while assets load, then lifts away.
 - Fits: Heavy 3D or video entries where the wait is real.
-- Not for: Light pages; waits over 3 s with no content (use a poster).
+- Not for: our sites (no preloader, ever); use a poster, not a wait.
 - Near alternative: a plain progress bar; no preloader if the page loads under 1
   s. [judgment]
 - Numbers: Duration 1200 to 2600 ms (default 1800); easing out-quart

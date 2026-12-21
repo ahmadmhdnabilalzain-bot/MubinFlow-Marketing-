@@ -2,7 +2,7 @@
  {"dir":"","files":[
   {"file":
    "SKILL.md",
-   "hash":"a4747c880e",
+   "hash":"fa6cc7d8e0",
    "tags":[
    "read","fonts","phone","type","arabic","page","interface","forms"
   ],"sections":[
@@ -206,7 +206,7 @@
   ]},
   {"file":
    "senior-page-review.md",
-   "hash":"9bbf3a48e4",
+   "hash":"40de43f5e2",
    "tags":[
    "pass","page","arabic","sizes","type","order","phone","checks"
   ],"sections":[
@@ -260,7 +260,7 @@
   ]},
   {"file":
    "choose-by-register.md",
-   "hash":"b7a6c91657",
+   "hash":"ac9dc83f16",
    "tags":[
    "arabic","inter","body","plex","sans","judgment","weight","display"
   ],"sections":[
@@ -510,7 +510,7 @@
   ]},
   {"file":
    "grids-and-widths.md",
-   "hash":"b23986ff6c",
+   "hash":"7bc47367c8",
    "tags":[
    "columns","grids","card","widths","page","judgment","text","media"
   ],"sections":[
@@ -581,25 +581,25 @@
   ]},
   {"file":
    "hierarchy-and-numerals.md",
-   "hash":"c3cb15fd83",
+   "hash":"ddb3562da4",
    "tags":[
    "digits","number","judgment","weight","faces","figures","never","page"
   ],"sections":[
    [1,1,"Hierarchy and numerals"],
    [12,2,"Hierarchy"],
-   [35,2,"Numerals"],
-   [55,2,"Dirham sign"],
-   [73,2,"Figures in tables"],
-   [81,2,"Type classes"],
-   [102,2,"OpenType features"],
-   [116,2,"Read today (2026-12-14)"],
-   [124,2,"Choosing"]
+   [36,2,"Numerals"],
+   [56,2,"Dirham sign"],
+   [74,2,"Figures in tables"],
+   [82,2,"Type classes"],
+   [103,2,"OpenType features"],
+   [117,2,"Read today (2026-12-14)"],
+   [125,2,"Choosing"]
   ]},
   {"file":
    "measure-leading-tracking.md",
-   "hash":"81abe9ffb7",
+   "hash":"91ca9fc5d8",
    "tags":[
-   "arabic","line","spacing","body","characters","latin","tracking",
+   "arabic","line","spacing","body","latin","tracking","characters",
    "judgment"
   ],"sections":[
    [1,1,"Measure, leading and tracking"],

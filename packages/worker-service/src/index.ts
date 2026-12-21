@@ -163,3 +163,8 @@ export { MONTH_MAX_RUNS, maxRunsFor, expectedRuns, worstRuns, PACKAGE_2_PIECES }
   from "./month-runs";
 export { cleanDisk, diskCleanJob, planClean, CLEAN_DEFAULTS }
   from "./disk-clean";
+export {
+  correlationOf, currentCorrelation, errorLine, idFrom, logError,
+  newCorrelationId, withCorrelation, type LogLine,
+} from "./error-log";
+export { orderClockOf, type OrderClock } from "./order-clock";

@@ -120,8 +120,7 @@ panels over nothing.
 Motion is a material only when it acts out the idea. Ask what the
 movement says; if the answer is "it looks premium", cut it.
 
-- It tells the story: the count to 100 that is the hundred years
-  (`monet-100.md`); a number falling through 300 million years
+- It tells the story: a number falling through 300 million years
   (`simetra-bio.md`); a house built in stages (`made-good.md`).
 - It guides: one cup that turns and travels down the page
   (`kvart-cafe.md`); a camera that follows one block
@@ -129,9 +128,9 @@ movement says; if the answer is "it looks premium", cut it.
 - It selects: a model that changes with the chosen form
   (`nova-pharmaceuticals.md`) or floor (`varazdin-novogradnja.md`).
 
-Waiting is part of the motion material: a loader carries the story or
-is skipped, and sound is asked for, never assumed (`monet-100.md`,
-`one-grain.md`). A first paint with no words loses the hurried
+There is no designed waiting: no preloader stands before content, and
+sound is asked for, never assumed (`monet-100.md`, `one-grain.md`).
+A first paint with no words loses the hurried
 visitor (`motive-one.md`, `wix-studio-agency.md`, `likuid-studio.md`
 all show the cost). Tools and budgets:
 [motion design](motion-design.md),

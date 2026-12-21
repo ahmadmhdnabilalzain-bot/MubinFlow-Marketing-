@@ -1,0 +1,21 @@
+{
+  "unit": "W-WEB-FIX-PLATFORM",
+  "branch": "claude/w-web-fix-platform",
+  "sha": "d8c6f3ac",
+  "date": "2026-12-21",
+  "ledger": [
+    "4xn",
+    "4xq"
+  ],
+  "checks": [
+    {
+      "cmd": "host-prod 385 pass (1 from instant-build); tsc clean",
+      "output": "org/acceptance/runs/batch-1215-tests.txt"
+    }
+  ],
+  "live": "docs/verification/w-web-fix-platform.txt",
+  "visual": false,
+  "review": "lead 2026-12-21: read, re-ran checks, merged",
+  "gaps": [],
+  "status": "done"
+}
