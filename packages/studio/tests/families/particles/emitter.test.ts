@@ -152,6 +152,41 @@ describe('clamp', () => {
     }
   });
 
+  it.each([1, 18, 120])('keeps a spark tail inside the edge too, '
+    + 'at size %i (120 is the largest)', (size) => {
+    // The tail is what is painted behind the head: its end, and the
+    // round cap, must sit inside the safe canvas as well.
+    const pr = make({ kind: 'sparks', clamp: true, size, count: 300,
+      cap: 300, speed: 4, spread: 360, loop: true, life: 60, gravity: 3,
+      x: 0.5, y: 0.5, burst: 30 });
+    const pts: { x: number; y: number }[] = [];
+    let width = 0;
+    const c = new Proxy({}, {
+      get: (_t, k) => (k === 'moveTo' || k === 'lineTo')
+        ? (x: number, y: number) => { pts.push({ x, y }); }
+        : () => undefined,
+      set: (_t, k, v) => { if (k === 'lineWidth') width = v as number;
+        return true; },
+    }) as unknown as CanvasRenderingContext2D;
+    let worst = 0;
+    let seen = 0;
+    for (const f of FRAMES.filter((_, i) => i % 3 === 0)) {
+      for (const q of aliveAt(pr, ENV, f)) {
+        pts.length = 0;
+        paint(c, pr, [q]);
+        seen++;
+        const m = width / 2;
+        for (const p of pts) {
+          worst = Math.max(worst, SAFE.left - (p.x - m),
+            p.x + m - (CANVAS.width - SAFE.right), SAFE.top - (p.y - m),
+            p.y + m - (CANVAS.height - SAFE.bottom));
+        }
+      }
+    }
+    expect(seen).toBeGreaterThan(500);
+    expect(worst).toBeLessThanOrEqual(1e-6);
+  });
+
   it('lets them leave when off, so the test above can fail', () => {
     const pr = make({ kind: 'confetti', clamp: false, count: 200,
       speed: 3, spread: 360, life: 60 });

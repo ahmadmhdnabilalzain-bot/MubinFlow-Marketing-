@@ -34,7 +34,8 @@ const MOUNT = `function mfLook(box, cfg) {
   gl.linkProgram(pr);
   if (!gl.getProgramParameter(pr, gl.LINK_STATUS)) return () => {};
   gl.useProgram(pr);
-  gl.bindBuffer(gl.ARRAY_BUFFER, gl.createBuffer());
+  const buf = gl.createBuffer();
+  gl.bindBuffer(gl.ARRAY_BUFFER, buf);
   gl.bufferData(gl.ARRAY_BUFFER, new Float32Array([-1,-1,1,-1,-1,1,1,1]),
     gl.STATIC_DRAW);
   const loc = gl.getAttribLocation(pr, "p");
@@ -55,8 +56,14 @@ const MOUNT = `function mfLook(box, cfg) {
     gl.uniform1f(u("u_a"), t * cfg.speed / cfg.loop * Math.PI * 2);
     gl.drawArrays(gl.TRIANGLE_STRIP, 0, 4);
   };
+  const lost = (e) => { e.preventDefault(); cancelAnimationFrame(raf);
+    cv.remove(); };
+  const free = () => { cancelAnimationFrame(raf); cv.remove();
+    cv.removeEventListener("webglcontextlost", lost);
+    gl.deleteBuffer(buf); gl.deleteProgram(pr); };
+  cv.addEventListener("webglcontextlost", lost);
   box.appendChild(cv);
-  if (rm || low) { draw(cfg.still); return () => cv.remove(); }
+  if (rm || low) { draw(cfg.still); return free; }
   const tick = (now) => { if (vis) draw(now / 1000);
     raf = requestAnimationFrame(tick); };
   const mv = (e) => { const r = box.getBoundingClientRect();
@@ -66,7 +73,7 @@ const MOUNT = `function mfLook(box, cfg) {
   box.addEventListener("pointermove", mv);
   document.addEventListener("visibilitychange", vc);
   raf = requestAnimationFrame(tick);
-  return () => { cancelAnimationFrame(raf); cv.remove();
+  return () => { free();
     box.removeEventListener("pointermove", mv);
     document.removeEventListener("visibilitychange", vc); };
 }`;
@@ -96,7 +103,8 @@ function mfLook(box: HTMLElement, cfg: MfCfg): () => void {
   gl.linkProgram(pr);
   if (!gl.getProgramParameter(pr, gl.LINK_STATUS)) return () => {};
   gl.useProgram(pr);
-  gl.bindBuffer(gl.ARRAY_BUFFER, gl.createBuffer());
+  const buf = gl.createBuffer();
+  gl.bindBuffer(gl.ARRAY_BUFFER, buf);
   gl.bufferData(gl.ARRAY_BUFFER, new Float32Array([-1,-1,1,-1,-1,1,1,1]),
     gl.STATIC_DRAW);
   const loc = gl.getAttribLocation(pr, "p");
@@ -118,8 +126,14 @@ function mfLook(box: HTMLElement, cfg: MfCfg): () => void {
     gl.uniform1f(u("u_a"), t * cfg.speed / cfg.loop * Math.PI * 2);
     gl.drawArrays(gl.TRIANGLE_STRIP, 0, 4);
   };
+  const lost = (e: Event) => { e.preventDefault();
+    cancelAnimationFrame(raf); cv.remove(); };
+  const free = () => { cancelAnimationFrame(raf); cv.remove();
+    cv.removeEventListener("webglcontextlost", lost);
+    gl.deleteBuffer(buf); gl.deleteProgram(pr); };
+  cv.addEventListener("webglcontextlost", lost);
   box.appendChild(cv);
-  if (rm || low) { draw(cfg.still); return () => cv.remove(); }
+  if (rm || low) { draw(cfg.still); return free; }
   const tick = (now: number) => { if (vis) draw(now / 1000);
     raf = requestAnimationFrame(tick); };
   const mv = (e: PointerEvent) => { const r = box.getBoundingClientRect();
@@ -129,7 +143,7 @@ function mfLook(box: HTMLElement, cfg: MfCfg): () => void {
   box.addEventListener("pointermove", mv);
   document.addEventListener("visibilitychange", vc);
   raf = requestAnimationFrame(tick);
-  return () => { cancelAnimationFrame(raf); cv.remove();
+  return () => { free();
     box.removeEventListener("pointermove", mv);
     document.removeEventListener("visibilitychange", vc); };
 }`;

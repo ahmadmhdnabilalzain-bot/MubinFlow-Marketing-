@@ -46,8 +46,27 @@ describe("settings", () => {
 describe("phone budget", () => {
   it("caps the rendered pixels on a dense phone screen", () => {
     const s = budgetSize(390, 844, 3, 2);
-    expect(s.width * s.height).toBeLessThanOrEqual(PHONE_PIXELS * 1.01);
+    expect(s.width * s.height).toBeLessThanOrEqual(PHONE_PIXELS);
     expect(s.dpr).toBeLessThan(2);
+  });
+  it("stays at or under the cap after rounding, for every screen", () => {
+    // 390 x 844 at ratio 3 rounded up to 527 x 1140 = 600 780 pixels.
+    expect(budgetSize(390, 844, 3, 2)).toMatchObject({ width: 526,
+      height: 1139 });
+    for (const [w, h] of [[390, 844], [393, 852], [412, 915], [360, 780],
+      [430, 932], [375, 667], [320, 568], [768, 1024]]) {
+      for (const d of [2, 2.625, 3, 3.5]) {
+        const s = budgetSize(w!, h!, d, 4);
+        expect(s.width * s.height, `${w}x${h} at ${d}`)
+          .toBeLessThanOrEqual(PHONE_PIXELS);
+      }
+    }
+  });
+  it("keeps a canvas inside the budget as it was, rounded to nearest", () => {
+    expect(budgetSize(100, 100, 1.5, 2)).toMatchObject({ width: 150,
+      height: 150 });
+    expect(budgetSize(333, 501, 1.25, 2)).toMatchObject({ width: 416,
+      height: 626 });
   });
   it("never goes above the screen's ratio or the setting's cap", () => {
     expect(budgetDpr(100, 100, 1, 2)).toBe(1);

@@ -4,7 +4,7 @@
 // is paid for. It makes no claim about how the film will look.
 import { execFileSync } from "node:child_process";
 import { existsSync, mkdirSync, rmSync, statSync } from "node:fs";
-import { dirname } from "node:path";
+import { dirname, resolve } from "node:path";
 import { VideoToolsError } from "./run";
 
 export type AnimaticShot = {
@@ -80,7 +80,7 @@ function check(shots: AnimaticShot[]): void {
 /** Seconds of a media file, by ffprobe. */
 export function mediaSeconds(file: string): number {
   const out = execFileSync("ffprobe", ["-v", "error", "-show_entries",
-    "format=duration", "-of", "default=nw=1:nk=1", file]);
+    "format=duration", "-of", "default=nw=1:nk=1", resolve(file)]);
   const n = Number(out.toString().trim());
   if (!Number.isFinite(n)) {
     throw new AnimaticError(`cannot read the length of ${file}`);
@@ -88,11 +88,11 @@ export function mediaSeconds(file: string): number {
   return n;
 }
 
-function hasSound(file: string): boolean {
+export function hasSound(file: string): boolean {
   try {
     return execFileSync("ffprobe", ["-v", "error", "-select_streams",
       "a:0", "-show_entries", "stream=codec_type", "-of", "csv=p=0",
-      file]).toString().trim() !== "";
+      resolve(file)]).toString().trim() !== "";
   } catch {
     return false;
   }

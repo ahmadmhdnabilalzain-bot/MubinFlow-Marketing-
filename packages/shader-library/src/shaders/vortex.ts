@@ -11,7 +11,7 @@ export const VORTEX_SHADERS: MarketingShaderDef[] = [
 float sw=a*u_x+log(r+.04)*3.5-u_a*2.;
 sw+=(fbm(p*2.+lp(.3))-.5)*1.4;
 float v=.5+.5*sin(sw);
-vec3 c=ramp(.12+.6*v*smoothstep(1.8,.1,r));
+vec3 c=ramp(.12+.6*v*(1.-smoothstep(.1,1.8,r)));
 c+=u_c[3]*exp(-r*5.)*.9*u_i;
 return c*(1.-.4*smoothstep(.8,2.,r));}` },
   { id: "bloom-vortex", name: "Bloom vortex", family: "vortex",
@@ -23,7 +23,7 @@ return c*(1.-.4*smoothstep(.8,2.,r));}` },
 vec2 q=rot(2.4*exp(-r*1.4)*sin(u_a)+u_a)*p;
 float a=atan(q.y,q.x);
 float pet=pow(abs(cos(a*u_x*.5)),2.)*(.6+.4*sin(r*7.-u_a*2.));
-float m=smoothstep(1.3,.1,r);
+float m=(1.-smoothstep(.1,1.3,r));
 vec3 c=ramp(.1+.8*pet*m*u_i);
 c+=u_c[3]*exp(-r*7.)*.8*u_i;
 return c;}` },
@@ -40,7 +40,7 @@ vec2 e=rot(ang)*d;
 float bands=.5+.5*sin(e.y*u_x*9.+fbm(p*2.+lp(.3))*1.5);
 float side=smoothstep(-.3,.3,p.y);
 vec3 c=ramp(.08+.8*bands*u_i*(.75+.25*side));
-c+=u_c[4]*smoothstep(.05,.0,abs(e.y-.0))*.35;
+c+=u_c[4]*(1.-smoothstep(.0,.05,abs(e.y-.0)))*.35;
 return c*(1.-.5*smoothstep(.6,1.4,abs(p.y)));}` },
   { id: "hyperdrive-tunnel", name: "Hyperdrive tunnel", family: "vortex",
     about: "Streaks rushing down a tunnel towards the viewer.",
@@ -52,7 +52,7 @@ float z=1./(r+.08);float w=u_a/TAU;float P=floor(u_x+.5);
 vec2 q=vec2(a/TAU*P,z*.7);
 float st=mix(vp(q-vec2(0.,2.1)*w,P),vp(q-vec2(0.,2.1)*(w-1.),P),w);
 st=pow(st,3.);
-float ring=smoothstep(.1,.0,abs(fract(z*.9+w)-.5)-.4);
+float ring=(1.-smoothstep(.0,.1,abs(fract(z*.9+w)-.5)-.4));
 vec3 c=ramp(.05+.8*st*exp(-r*.6)*u_i);
 c+=u_c[2]*ring*.3*exp(-r);
 c+=u_c[4]*exp(-r*6.)*.8;

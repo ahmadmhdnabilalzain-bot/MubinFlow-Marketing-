@@ -5,3 +5,5 @@ export * from "./build";
 export * from "./outline";
 export * from "./validate";
 export * from "./examples";
+export * from "./spec";
+export * from "./write";

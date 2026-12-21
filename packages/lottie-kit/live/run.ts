@@ -1,22 +1,29 @@
 // Live run: writes the loader, the success tick and an Arabic word that
 // writes itself on, into lab/cap-map/video-b/cm-vb-lottie-out/.
 // The word uses vector-kit's real outline (Noto Kufi Arabic, OFL-1.1).
-import { mkdirSync, writeFileSync } from "node:fs";
-import { join } from "node:path";
-import { animation, fill, group, move, still, stroke, toJson, trim,
-  validate, weight, loader, successTick, outlineShape } from "../src";
+import { mkdirSync } from "node:fs";
+import { join, resolve } from "node:path";
+import { animation, fill, group, move, still, stroke, trim, weight,
+  writeLottie, LottieRefused, loader, successTick, outlineShape }
+  from "../src";
 import type { Lottie } from "../src";
 import { outlineText } from "../../vector-kit/src";
 
-const OUT = join(import.meta.dirname, "..", "..", "..", "lab", "cap-map",
-  "video-b", "cm-vb-lottie-out");
+const OUT = process.argv[2] ? resolve(process.argv[2]) : join(
+  import.meta.dirname, "..", "..", "..", "lab", "cap-map", "video-b",
+  "cm-vb-lottie-out");
 
+/** Written only if it passes our checks and the official schema. */
 function save(name: string, f: Lottie): void {
-  const bad = validate(f);
-  writeFileSync(join(OUT, `${name}.json`), toJson(f));
-  console.log(`${name}: ${weight(f)} bytes, ${f.fr} fps, ${f.op} frames,`
-    + ` ${bad.length ? bad.join("; ") : "validates"}`);
-  if (bad.length) process.exitCode = 1;
+  try {
+    writeLottie(join(OUT, `${name}.json`), f);
+    console.log(`${name}: ${weight(f)} bytes, ${f.fr} fps, ${f.op} frames,`
+      + " passes our checks and the official Lottie schema");
+  } catch (e) {
+    if (!(e instanceof LottieRefused)) throw e;
+    console.log(`${name}: refused: ${e.reasons.join("; ")}`);
+    process.exitCode = 1;
+  }
 }
 
 async function word(): Promise<Lottie> {
