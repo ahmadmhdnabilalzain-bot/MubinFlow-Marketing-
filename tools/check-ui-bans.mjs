@@ -65,8 +65,23 @@ export function scanText(relPath, text, fixtures = readFixtures()) {
   return out;
 }
 
-export function scanFiles(files) {
-  return files.flatMap((f) => scanText(rel(f), fs.readFileSync(f, 'utf8')));
+// `progress(done, total, file, ms)` is called after every file.
+export function scanFiles(files, progress = () => {}) {
+  const fixtures = readFixtures();
+  return files.flatMap((f, i) => {
+    const t = Date.now();
+    const out = scanText(rel(f), fs.readFileSync(f, 'utf8'), fixtures);
+    progress(i + 1, files.length, rel(f), Date.now() - t);
+    return out;
+  });
+}
+
+// One line to stderr every 250 files, and for any file over a second.
+function printProgress(done, total, file, ms) {
+  if (ms > 1000) console.error(`ui-bans: slow file ${file} (${ms} ms)`);
+  if (done % 250 === 0 || done === total) {
+    console.error(`ui-bans: scanned ${done} of ${total} files`);
+  }
 }
 
 // breaches -> { "path": { rule: count } }
@@ -166,7 +181,8 @@ function main(argv) {
   bad.forEach((b) => console.error(`FIXTURE ${b}`));
   if (bad.length) return 1;
   const targets = listTargets(given.length ? given : DEFAULT_ROOTS);
-  const findings = scanFiles(targets);
+  console.error(`ui-bans: scanning ${targets.length} files`);
+  const findings = scanFiles(targets, printProgress);
   const found = countBy(findings);
   if (list) {
     for (const f of findings) {

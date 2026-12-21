@@ -2,8 +2,8 @@
 // usage.jsonl is also written here, to a repository-level file
 // spend/<YYYY-MM-DD>.jsonl (UTC day), so the owner sees every charge in
 // one place even when a run never commits its job folder. Append only.
-// Tests set MF_SPEND_ROOT; a node --test child without it writes to a
-// temp folder, never to spend/.
+// Tests set MF_SPEND_ROOT; a node --test or vitest child without it
+// writes to a temp folder, never to spend/.
 import crypto from "node:crypto";
 import { execFileSync } from "node:child_process";
 import fs from "node:fs";
@@ -16,10 +16,10 @@ export const REPO = path.resolve(HERE, "..", "..");
 let branch;
 
 /** Where spend lines go: MF_SPEND_ROOT, a temp folder under node's
- * test runner, else the repository's spend/. */
+ * or vitest's test runner, else the repository's spend/. */
 export function spendRoot(env = process.env) {
   if (env.MF_SPEND_ROOT) return env.MF_SPEND_ROOT;
-  if (env.NODE_TEST_CONTEXT) {
+  if (env.NODE_TEST_CONTEXT || env.VITEST) {
     return path.join(os.tmpdir(), "mf-spend-test");
   }
   return path.join(REPO, "spend");
