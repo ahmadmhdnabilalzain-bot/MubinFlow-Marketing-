@@ -11869,6 +11869,20 @@
    "services": [
     "social-content"
    ]
+  },
+  {
+   "match": "docs/references/ad-captions/captions-craft.md",
+   "services": [
+    "logo-and-identity",
+    "website",
+    "social-content"
+   ],
+   "segment": "studies",
+   "in": {
+    "social-content": {
+     "segment": "craft"
+    }
+   }
   }
  ]
 }
