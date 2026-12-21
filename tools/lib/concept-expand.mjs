@@ -9,7 +9,8 @@ import path from 'node:path';
 import { cardPickOf, cardPictureProblems } from './card-pick.mjs';
 import { screenIdsOf } from './card-preview.mjs';
 import { screenAssetsOf } from './preview-screens.mjs';
-import { CONCEPT_COUNT, WRITTEN_MIN } from './step-loop.mjs';
+import { WRITTEN_MIN } from './step-loop.mjs';
+import { approvedCount } from './concept-set.mjs';
 import { groundFacts } from './concept-facts-ground.mjs';
 
 const list = (v) => (Array.isArray(v) ? v : []);
@@ -17,9 +18,8 @@ const cut = (s, n) => (s.length > n ? s.slice(0, n).trim() : s);
 
 /** How many concepts the order's document holds: one on the card path,
  * else the loop's eight written and five approved. */
-export const countsOf = (order) => (cardPickOf(order)
-  ? { written: 1, approved: 1 }
-  : { written: WRITTEN_MIN, approved: CONCEPT_COUNT });
+export const countsOf = (order) => ({ approved: approvedCount(order),
+  written: cardPickOf(order) ? 1 : WRITTEN_MIN });
 
 /** The filled card the owner picked, from the filed record; throws when
  * the record or the picture no longer stands. */

@@ -3,6 +3,7 @@
 // the client's choice of motion, payment before the build. Each rule
 // returns the reasons a move is refused; [] when it stands.
 import { brandConditions } from './brand-source.mjs';
+import { pickedIdOf } from './concept-set.mjs';
 const list = (v) => (Array.isArray(v) ? v : []);
 export const COUNCIL_LIMIT_SECONDS = 300;
 export const MOTIONS = ['static', '3d', 'animated'];
@@ -20,8 +21,11 @@ export function jobConditions(order) {
 /** The needs of a lifecycle row that hold for this job. */
 export function heldNeeds(row, order) {
   const held = jobConditions(order);
+  // card path (4yg): the picked card's picture is the preview
+  const skip = pickedIdOf(order) ? 'concept-preview' : null;
   return [...list(row.needs), ...list(row.needsWhen)
-    .filter((n) => held.includes(n.whenId))].map((n) => n.artifact);
+    .filter((n) => held.includes(n.whenId))].map((n) => n.artifact)
+    .filter((a) => a !== skip);
 }
 
 /** Why a step is skipped by rule (the static site has no motion). */

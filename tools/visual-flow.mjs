@@ -100,6 +100,9 @@ import { fileURLToPath } from 'node:url';
 import { trailProblems } from './lib/approval-gate.mjs';
 import { approveCommand } from './lib/approve-command.mjs';
 import { countsOf } from './lib/concept-expand.mjs';
+import {
+  cardDesignFaults, conceptSetFaults, withCardPick,
+} from './lib/concept-set.mjs';
 import { cardsExpandCommand } from './lib/cards-expand-command.mjs';
 import { cardsCommand } from './lib/cards-command.mjs';
 import { cardsPreviewCommand } from './lib/card-preview-command.mjs';
@@ -198,6 +201,10 @@ export function refusals(order, rec, doc, needs, producer, row) {
     ...(rec.artifact === 'website-concept' && rec.kind === 'sign-off'
       && order.job === 'agency-only'
       ? signoffPreviewProblems(order, doc?.body) : [])];
+  if (rec.artifact === 'website-concept-pictures' && doc) {
+    out.push(...conceptSetFaults(order, doc.body));
+  }
+  out.push(...cardDesignFaults(order, rec));
   const whole = rec.artifact === 'website-concept'
     && order.job === 'agency-only';
   if (rec.kind !== 'sign-off' && !whole) return out;
@@ -216,7 +223,8 @@ export function refusals(order, rec, doc, needs, producer, row) {
     out.push(...designBrandProblems(doc?.body, brandKept(order)));
   }
   if (rec.artifact === 'website-concept-pictures') {
-    out.push(...conceptProblems(doc?.body?.concepts),
+    out.push(...conceptProblems(doc?.body?.concepts,
+      countsOf(order).approved),
       ...pagePictureProblems(doc?.body?.pictures),
       ...chosenProblems(doc?.body));
   }
@@ -259,7 +267,9 @@ function step(file, recFile, opts) {
     order.shortlist = shortlistOf(doc.body);
   }
   if (rec.kind === 'sign-off') order.signed.push(rec.artifact);
-  write(file, order);
+  // the card pick is the pick among these pictures (4yg)
+  write(file, rec.artifact === 'website-concept-pictures'
+    ? withCardPick(order) : order);
   console.log(`RECORDED ${rec.artifact} ${rec.kind} by ${rec.role}`);
 }
 
@@ -268,7 +278,8 @@ async function build(file, recFile) {
   const rec = read(recFile);
   const { needs, row } = needsOf('website-build', order);
   const bad = [...startProblems('website-build', order.signed, needs),
-    ...payProblems(row, order), ...seoGeoRefusals(rec, file)];
+    ...payProblems(row, order), ...seoGeoRefusals(rec, file),
+    ...cardDesignFaults(order, rec)];
   // 4tc: the lab vitals run, only on a build that passed every gate
   if (bad.length === 0) bad.push(...await vitalsRefusals(rec, file));
   if (bad.length > 0) {
