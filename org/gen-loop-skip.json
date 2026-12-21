@@ -168,6 +168,12 @@
  ],
  "notGeneration": [
   {
+   "why": "local open-source checkers; no model call, no work made",
+   "files": [
+    "tools/lib/arabic-tools-tier.mjs"
+   ]
+  },
+  {
    "why": "an exam or live-proof run: it tests the pool, makes no work",
    "files": [
     "tools/lib/live-run-exec.mjs",
