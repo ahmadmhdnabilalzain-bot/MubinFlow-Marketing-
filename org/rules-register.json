@@ -28589,6 +28589,47 @@
    "kinds": "all"
   },
   {
+   "id": "L-4yq",
+   "source": {
+    "ledger": "4yq",
+    "file": "LEDGER.md"
+   },
+   "words": [
+    "\"Allow this one review\""
+   ],
+   "applies": [
+    "flow"
+   ],
+   "check": "code",
+   "evidence": [
+    "tools/review-lift.test.mjs",
+    "tools/cards-expand.test.mjs"
+   ],
+   "kinds": "all"
+  },
+  {
+   "id": "L-4yr",
+   "source": {
+    "ledger": "4yr",
+    "file": "LEDGER.md"
+   },
+   "words": [
+    "\"and the same for Opus. Whoever was on 5.5, make him 5.6.\""
+   ],
+   "applies": [
+    "flow"
+   ],
+   "check": "review",
+   "reasonKey": "open",
+   "reason": [
+    "no code check fails on a breach yet (ledger map: partial). ",
+    "every agent file and default on 5.6; price rows of 5.5 ",
+    "kept a test that fails on a 5.5 Sonnet or Opus for a new ",
+    "run"
+   ],
+   "kinds": "all"
+  },
+  {
    "id": "am-1",
    "source": {
     "ledger": "4pt",

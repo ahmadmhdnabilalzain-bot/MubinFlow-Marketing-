@@ -808,5 +808,14 @@
    "org/gen-loop.json"
   ],
   "why": "each lift names one review of this order and quotes the owner"
+ },
+ {
+  "id": "4yr",
+  "class": "rule",
+  "grade": "partial",
+  "evidence": [
+   "org/runtime.json"
+  ],
+  "why": "W-MODELS-56 moves the seats, with a test"
  }
 ]

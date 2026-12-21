@@ -4452,3 +4452,9 @@ The owner's words are in
   seat review of order mubinflow-ae-site, one recorded entry a review
   (org/gen-loop.json, as 4ym); every other order stays held until 4ua's
   own condition is met.
+- **4yr** (2026-12-21) Owner: the agents used in the app itself: change
+  whoever is on Sonnet 5.5 to Sonnet 5.6, "and the same for Opus.
+  Whoever was on 5.5, make him 5.6." Rule: no agent file, setting or
+  code default names a 5.5 Sonnet or Opus model for a new run; price
+  rows of 5.5 stay, to cost past runs. This replaces the last sentence
+  of 4yp.

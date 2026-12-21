@@ -14,7 +14,7 @@
     {"heading": "Tone and Arabic", "key": "toneAndArabic"},
     {"heading": "Visual and 3D direction", "key": "visualAndThreeDDirection"}
   ],
-  "headerKeys": ["brand", "earlierSets"],
+  "headerKeys": ["brand", "earlierSets", "cardPick"],
   "body": {
     "type": "object",
     "properties": {
@@ -185,6 +185,12 @@
             "additionalProperties": false
           }
         ]
+      },
+      "cardPick": {
+        "type": "object",
+        "properties": {"id": {"$ref": "#/$defs/__schema26"}},
+        "required": ["id"],
+        "additionalProperties": false
       },
       "pageMap": {
         "minItems": 1,

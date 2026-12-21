@@ -1919,3 +1919,9 @@ LEDGER.md (`node tools/pool.mjs read LEDGER.md`).
 - 4yp: every new worker sub-session is created on Sonnet 5.6; sessions already
   running finish as they are. The app's own seats keep their set models: the
   owner spoke of sub-sessions only.
+- 4yq: the 4ua hold is lifted for every seat review of order mubinflow-ae-site,
+  one recorded entry a review (org/gen-loop.json, as 4ym); every other order
+  stays held until 4ua's own condition is met.
+- 4yr: no agent file, setting or code default names a 5.5 Sonnet or Opus model
+  for a new run; price rows of 5.5 stay, to cost past runs. This replaces the
+  last sentence of 4yp.
