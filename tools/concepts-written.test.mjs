@@ -35,3 +35,12 @@ test('the word AI and a compliance claim are refused', () => {
     'Certified by a regulator.' })] };
   assert.throws(() => renderConceptsWritten(c), /compliance claim/);
 });
+
+test('the pattern id ai-front-door is shown in plain words, not refused',
+  () => {
+    const b = { landingConcepts: [concept('c1', { sectorPattern:
+      'ai-front-door' })] };
+    const t = renderConceptsWritten(b);
+    assert.match(t, /assistant-first front page/);
+    assert.doesNotMatch(t, /ai-front-door/i);
+  });

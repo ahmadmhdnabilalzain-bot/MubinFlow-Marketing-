@@ -19,6 +19,12 @@ export function writtenProblems(body) {
 export const approvedOf = (body) => list(body?.landingConcepts)
   .filter((c) => c.status === 'approved');
 
+/** A sector pattern in plain words; the id `ai-front-door` never shows
+ * (our copy never says "AI"). */
+const PATTERN_WORDS = { 'ai-front-door': 'assistant-first front page' };
+export const patternWords = (id) => PATTERN_WORDS[id]
+  ?? String(id).replace(/-/g, ' ');
+
 const nameOf = (c) => plain(c.name ?? c.angle ?? c.headline ?? c.id);
 
 /** How each product of the signed brief appears in one concept. */
@@ -40,7 +46,7 @@ function conceptText(c, n) {
     c.shows && `Shows: ${plain(c.shows)}`].filter(Boolean);
   return [`## ${n}. ${nameOf(c)}`, '',
     `**Idea.** ${plain(c.centralIdea)}`, '',
-    `**Sector pattern.** \`${c.sectorPattern}\``, '',
+    `**Sector pattern.** ${patternWords(c.sectorPattern)}`, '',
     '**First screen.**', bullets(first), '',
     '**Page order.**',
     list(c.layout).map((l, i) => `${i + 1}. ${plain(l)}`).join('\n'), '',
