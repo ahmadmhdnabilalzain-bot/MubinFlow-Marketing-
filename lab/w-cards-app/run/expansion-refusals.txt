@@ -14,3 +14,10 @@ Variant, not the client path: with the order marked `judgeBy: owner` the
 bench is skipped and the finishing gate then refuses with
 `website-concept: no business read; no work` (make's start check exempts
 card picks from the business read; the finishing gate does not).
+
+Update, later the same day (client order, not the variant):
+5 is now a swap: the card record stands in place of the bench (4yg).
+The gate on the business read skips the picked concept only. A sixth
+defect (a resumed make logged a run it never had) is fixed. The worker
+then filed `website-concept` and finished the step. It is not signed:
+the director's sign-off step is not built.

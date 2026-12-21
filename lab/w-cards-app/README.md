@@ -17,9 +17,11 @@ store documents, the sign-in and pick pages in a browser, the flow's
   finished pictures and their readings were not asked again. The three in
   flight were asked again (with a real provider they could be charged
   twice).
-- Expansion of the pick: **does not pass**. The worker starts it after
-  the lock and the flow's `make` refuses a client order. See
-  `run/expansion-refusals.txt`.
+- Expansion of the pick: passes on the client order after the fixes in
+  `run/expansion-refusals.txt`; the concept is filed. **Nothing signs
+  it**, so the order does not go on to the build steps.
+- The rerun restored the order file and cleared the one job row and the
+  refused journal entry by hand.
 
 ## Stand-ins
 

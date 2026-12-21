@@ -10,6 +10,7 @@ apply write "Not applicable:" and why.
 # Card previews (`card-preview`)
 
 - Client: client name
+- Sign-off: `creative-director`, YYYY-MM-DD
 - Version: v<n>, YYYY-MM-DD
 - Author: `generation-specialist`
 - Status: draft | signed off | superseded

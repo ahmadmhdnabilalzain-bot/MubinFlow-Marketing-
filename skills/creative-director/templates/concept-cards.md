@@ -12,6 +12,7 @@ write "Not applicable:" and why.
 # Concept cards (`concept-cards`)
 
 - Client: client name
+- Sign-off: `creative-director`, YYYY-MM-DD
 - Version: v<n>, YYYY-MM-DD
 - Author: `creative-director`
 - Status: draft | signed off | superseded

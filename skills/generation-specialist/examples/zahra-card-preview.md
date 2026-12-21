@@ -1,6 +1,7 @@
 # Card previews (`card-preview`)
 
 - Client: Zahra Home Furnishing (fictional)
+- Sign-off: `creative-director`, 2026-12-21
 - Version: v1, 2026-12-10
 - Author: `generation-specialist`
 - Status: signed off
