@@ -46,8 +46,8 @@ const outline = (page) => [`page ${page.key} (${page.name}): `
     || 'nothing else'}; may use: ${fits(s, true).join(' ')}`)].join('\n');
 
 /** The layouts a section may take (showcase needs a screen). */
-export const fits = (nodes, screens) => Object.keys(NEEDS)
-  .filter((k) => NEEDS[k](nodes, screens));
+export const fits = (nodes, screens) => (nodes[0]?.k !== 'h2' ? ['prose']
+  : Object.keys(NEEDS).filter((k) => NEEDS[k](nodes, screens)));
 
 /** The task of one page's plan. */
 export function pageTask(c, page) {

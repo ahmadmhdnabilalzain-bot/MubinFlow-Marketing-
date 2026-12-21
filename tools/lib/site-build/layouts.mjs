@@ -63,10 +63,15 @@ const BODY = {
 };
 const CLASS = { showcase: 'show' };
 
+/** Words with no heading of their own (copy written as plain prose). */
+const plain = (nodes) => `<div class="words">${of(nodes, 'p', 'h3')
+  .map((n) => tagOf(n)).join('\n')}\n${list(nodes)}</div>`;
+
 /** One section. `p`: { layout, screen, acts, accent, flip }. */
 export function section(nodes, p) {
   const cls = CLASS[p.layout] ?? p.layout;
-  const body = BODY[p.layout](nodes, p.screen, p.acts, p.accent);
+  const body = nodes[0].k === 'h2'
+    ? BODY[p.layout](nodes, p.screen, p.acts, p.accent) : plain(nodes);
   return `<section class="sec ${cls}${p.flip ? ' flip' : ''}" id="s${p.n}">`
     + `\n<div class="wrap">\n${body}`
     + `\n</div>\n</section>`;

@@ -1,0 +1,100 @@
+// The money rules of the whole-site build (W-SITE-BUILD): a held review
+// is never paid for twice, and only what failed is asked again.
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import fs from 'node:fs';
+import os from 'node:os';
+import path from 'node:path';
+import { buildSite } from './lib/site-build/maker.mjs';
+import { workCache } from './lib/site-build/work-cache.mjs';
+import { SCREENS, standInAsk } from './lib/site-build-fixture.mjs';
+import { standInOrder } from './lib/site-build-standin.mjs';
+
+const tmp = () => fs.mkdtempSync(path.join(os.tmpdir(), 'site-'));
+
+/** A build with no browser: `qa(file, n)` answers for the page gates. */
+function setup(dir, { qa = () => [], held = false, log = [] } = {}) {
+  const { order, deps } = standInOrder(dir);
+  const out = path.join(dir, 'build');
+  fs.mkdirSync(path.join(out, 'assets'), { recursive: true });
+  const shots = SCREENS.map((id) => path.join(order.screensDir, `${id}.webp`));
+  const files = [path.join(deps.brandDir, 'mubinflow-wordmark-paper.svg'),
+    ...shots].map((f) => {
+    const to = `assets/${path.basename(f)}`;
+    fs.copyFileSync(f, path.join(out, to));
+    return { file: f, to };
+  });
+  const concept = JSON.parse(fs.readFileSync(path.join(dir, 'docs',
+    'website-concept.json'), 'utf8')).body.landingConcepts[0];
+  const answer = standInAsk();
+  const ask = async ({ unit, task, draft }) => {
+    log.push({ unit, task, draft });
+    const { text } = await answer({ unit });
+    return held ? { draft: draft ?? text, held: true, costUsd: draft ? 0 : 1 }
+      : { content: text, costUsd: 1 };
+  };
+  const seen = {};
+  return { order, concept, files, out, ask, brand: 'MubinFlow', hero: null,
+    cache: workCache(path.join(dir, 'site-work')), board: [], harden: false,
+    check: () => [], textCheck: () => [], layout: async () =>
+      ({ faults: new Map(), lab: new Map() }),
+    qa: async (file) => {
+      const name = path.basename(file);
+      seen[name] = (seen[name] ?? 0) + 1;
+      return qa(name, seen[name]);
+    } };
+}
+
+test('a clean build asks the system once and each page once', async () => {
+  const log = [];
+  const r = await buildSite(setup(tmp(), { log }));
+  assert.deepEqual(r.faults, undefined);
+  assert.equal(r.ok, true);
+  assert.deepEqual(r.fallbacks, []);
+  assert.deepEqual(log.map((x) => x.unit).sort(), ['page-about',
+    'page-contact', 'page-home', 'page-insurance-brokers', 'page-marketing',
+    'system']);
+});
+
+test('only the failing page is asked again, with its faults', async () => {
+  const log = [];
+  const r = await buildSite(setup(tmp(), { log,
+    qa: (f, n) => (f === 'about.html' && n === 1 ? ['overlap: x'] : []) }));
+  assert.equal(r.ok, true);
+  assert.deepEqual(log.slice(6).map((x) => x.unit), ['page-about']);
+  assert.match(log[6].task, /overlap: x/);
+});
+
+test('a fault on every page goes to the system, once', async () => {
+  const log = [];
+  const r = await buildSite(setup(tmp(), { log,
+    qa: (f, n) => (n === 1 ? ['contrast: y'] : []) }));
+  assert.equal(r.ok, true);
+  assert.deepEqual(log.slice(6).map((x) => x.unit), ['system']);
+});
+
+test('what still fails after repair is refused and named', async () => {
+  const r = await buildSite(setup(tmp(), {
+    qa: (f) => (f === 'contact.html' ? ['overlap: z'] : []) }));
+  assert.equal(r.ok, false);
+  assert.deepEqual(r.faults, ['contact.html: overlap: z']);
+});
+
+test('a held review keeps the drafts and never pays twice', async () => {
+  const dir = tmp();
+  const log = [];
+  const first = await buildSite(setup(dir, { held: true, log }));
+  assert.equal(first.held, true);
+  assert.equal(first.cost, 6);
+  const again = await buildSite(setup(dir, { held: true, log }));
+  assert.equal(again.cost, 0);
+  assert.ok(log.slice(6).every((x) => x.draft));
+});
+
+test('a copy fault stops the build before any seat is paid', async () => {
+  const log = [];
+  const d = setup(tmp(), { log });
+  const r = await buildSite({ ...d, textCheck: () => ['claim: no'] });
+  assert.equal(r.ok, false);
+  assert.equal(log.length, 0);
+});

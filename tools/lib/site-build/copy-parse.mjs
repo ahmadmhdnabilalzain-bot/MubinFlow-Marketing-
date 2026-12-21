@@ -27,9 +27,24 @@ function nodesOf(text) {
   return out;
 }
 
-/** { lead: nodes before the first h2, sections: [nodes], footer }. */
-export function parseCopy(text) {
-  const all = nodesOf(text);
+const SHORT = 80;
+
+/** website-copy may open with no "# ": a short first line that ends no
+ * sentence is the heading, else `heading` (a line of the same copy). */
+function withHeading(nodes, heading) {
+  if (!heading || nodes.some((n) => n.k === 'h1')) return nodes;
+  const [first, ...rest] = nodes;
+  const title = first?.k === 'p' && rest.length && first.t.length <= SHORT
+    && !/[.!?؟]$/.test(first.t);
+  return title ? [{ k: 'h1', t: first.t }, ...rest]
+    : [{ k: 'h1', t: heading }, ...nodes];
+}
+
+/** { lead: nodes before the first h2, sections: [nodes], footer }. Copy
+ * with no "## " keeps its first paragraph in the lead and the rest as
+ * one section with no heading of its own. */
+export function parseCopy(text, heading) {
+  const all = withHeading(nodesOf(text), heading);
   const cut = all.findIndex((n) => n.k === 'br');
   const body = cut < 0 ? all : all.slice(0, cut);
   const footer = cut < 0 ? []
@@ -39,6 +54,10 @@ export function parseCopy(text) {
   for (const n of body) {
     if (n.k === 'h2') sections.push([n]);
     else (sections.at(-1) ?? lead).push(n);
+  }
+  const prose = sections.length ? -1 : lead.findIndex((n) => n.k === 'p');
+  if (prose >= 0 && lead.length > prose + 1) {
+    sections.push(lead.splice(prose + 1));
   }
   return { lead, sections, footer };
 }

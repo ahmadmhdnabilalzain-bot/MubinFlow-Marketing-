@@ -47,8 +47,8 @@ function copyFor(brief, pages) {
 
 function pageOf(b, c) {
   const key = keyOf(c.path);
-  const en = parseCopy(c.english);
-  const ar = parseCopy(c.arabic);
+  const en = parseCopy(c.english, c.heading);
+  const ar = parseCopy(c.arabic, c.seo?.titleAr);
   return { key, name: b.name, purpose: b.purpose, action: b.action,
     path: c.path, files: { en: fileOf(key, 'en'), ar: fileOf(key, 'ar') },
     copy: c, doc: { en, ar } };
