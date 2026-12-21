@@ -19,6 +19,31 @@ const ROUTE: Record<PictureKind, string> = {
   "logo": "nano-banana", "person": "nano-banana",
 };
 
+/** Kinds whose request must say where the light comes from. */
+const NEEDS_LIGHT = new Set<PictureKind>(["photo", "product", "person",
+  "background"]);
+
+/** The three elements a Nano Banana 3 request cannot go without: the
+ * aspect ratio, the light, and a role for every reference (read in
+ * still-requests.md, "Nano Banana 3 rules"). A missing one is refused,
+ * so it is flagged before any paid call. */
+export function required(s: PictureSpec, r: Issue[]): void {
+  if (!/^(auto|\d{1,2}:\d{1,2})$/.test((s.aspect ?? "").trim())) {
+    r.push(issue("aspect", "the aspect ratio is a field and is missing "
+      + "or not a ratio such as 4:5, 9:16 or auto", "aspect"));
+  }
+  if (NEEDS_LIGHT.has(s.kind) && (s.light ?? "").trim() === "") {
+    r.push(issue("light", "say where the light comes from: its "
+      + "direction and its source", "light"));
+  }
+  (s.refs ?? []).forEach((x, i) => {
+    if (((x.role as string | undefined) ?? "").trim() === "") {
+      r.push(issue("ref-role", `reference ${i + 1} has no role: say what `
+        + "to take from it and what not to copy", `ref ${i}`));
+    }
+  });
+}
+
 function checks(d: PictureDialect, s: PictureSpec, w: Issue[],
   r: Issue[]): void {
   if (!d.kinds.includes(s.kind)) r.push(issue("route",
@@ -29,6 +54,7 @@ function checks(d: PictureDialect, s: PictureSpec, w: Issue[],
     + "the renderer lays the words on"));
   if (s.kind === "edit" && s.change === undefined) r.push(issue(
     "edit-change", "an edit names its one change in `change`"));
+  required(s, r);
   const refs = s.refs ?? [];
   if (refs.some((x) => x.kind !== "image")) r.push(issue("ref-kind",
     "a picture takes picture references only"));

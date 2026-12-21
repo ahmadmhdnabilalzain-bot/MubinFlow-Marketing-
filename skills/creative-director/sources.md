@@ -1564,3 +1564,12 @@
 - retrieved: 2026-12-16
 - tier: P
 - supports: bevelling edges, segments, limiting a bevel by angle
+
+## S17630
+- title: The ultimate Nano Banana prompting guide (Nano Banana 3 edition)
+- publisher: Google Cloud blog
+- url: https://cloud.google.com/blog/products/ai-machine-learning/ultimate-prompting-guide-for-nano-banana
+- published: n.d.
+- retrieved: 2026-12-21
+- tier: P
+- supports: official: prompt order, HEX colours, sizes, layers

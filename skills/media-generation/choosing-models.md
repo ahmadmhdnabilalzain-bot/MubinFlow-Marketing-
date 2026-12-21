@@ -59,9 +59,11 @@ These are craft judgments from practice unless tagged. [judgment]
   continuous movement over sprints and big jumps.
 - Product labels and packaging text: always wrong in text-only
   requests; real text only survives when it comes from the client's
-  photo, and even then it may drift in motion.
-- Exact colours: brand colours drift. Do not rely on a model for a
-  brand colour; fix it in the renderer or the grade.
+  photo, and even then it may drift in motion. A test also saw
+  invented text added to 8 of 9 packs [S17633] (reported).
+- Exact colours: give the HEX in the request (Google advises it
+  [S17630] (official)), then measure; the colour of record is fixed in
+  the renderer or the grade. No source gives a tolerance.
 - Counting: "exactly four cups" fails; show one or an unfixed few.
 - Long takes: coherence falls with length. Ask for the shortest
   length that serves, inside the model's own range.
@@ -80,6 +82,12 @@ These are craft judgments from practice unless tagged. [judgment]
   `skills/platform-specs/delivery-ceilings.md` and the smallest tier
   that reaches it; never 4K unless the client's brief asks for it in
   writing.
+- Nano Banana 3 sizes: draft at 1K or 2K; make the master at the
+  smallest tier that reaches the destination; upscale last, and only
+  when the brief asks for 4K or 8K in writing [S17630] (official) [S17631]
+  (official). A test saw no gain from 4K to 8K [S17633] (reported). Fields:
+  `generation-specialist`,
+  `frameworks/makers-picture-nano-banana.md`.
 - Sound: both models can make native sound. Set the flag in every
   request; generated sound is a separate decision (sound-and-music.md).
 - A model's preview or alpha name (for example "2.0 Alpha") signals

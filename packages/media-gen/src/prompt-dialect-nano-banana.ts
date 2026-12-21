@@ -13,11 +13,14 @@
 // Not found on that page: a prompt length cap; the host field names
 // (the page's own are under response_format), so the fields keep the
 // catalogue's. The host must pick Nano Banana 3 and PNG for alpha.
+// Read again 2026-12-21 (Google's Nano Banana 3 guide and fal's page):
+// an edit ends with a keep clause; the light, the ratio and each
+// reference's role are required (prompt-grammar-picture.ts, required).
 // References: up to 14, of which 10 objects and 4 characters on the
 // newer models (page, "Use up to 14 reference images").
 import { clause } from "./prompt-assemble";
 import type { PictureDialect } from "./prompt-dialect-types";
-import { refParts, zone } from "./prompt-grammar-picture";
+import { keepLine, refParts, zone } from "./prompt-grammar-picture";
 
 export const nanoBanana: PictureDialect = {
   kind: "picture", family: "nano-banana", sep: " ",
@@ -41,6 +44,10 @@ export const nanoBanana: PictureDialect = {
       clause(s.kind === "edit" && s.change !== undefined
         ? `Change only: ${s.change}. Keep everything else unchanged.` : "",
       1, "change"),
+      clause(keepLine(s), 2, "keep"),
+      clause(s.details === undefined ? ""
+        : `${s.details.charAt(0).toUpperCase()}${s.details.slice(1)}.`,
+      6, "details"),
       clause(s.kind === "illustration"
         ? "Pure artwork made of shape, colour and light."
         : "Natural photographic detail on clean, unmarked "
