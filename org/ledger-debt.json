@@ -672,18 +672,6 @@
   "due": "2026-12-22"
  },
  {
-  "id": "4cg",
-  "grade": "partial",
-  "unit": "w-g-ledger",
-  "plan": [
-   "Corrections are logged per agent and no client job is committed.",
-   "Still open: a run-start gate on an owner-site flag needs a source",
-   "change outside the files of unit U05."
-  ],
-  "files": [],
-  "due": "2026-12-22"
- },
- {
   "id": "4rc",
   "grade": "text only",
   "unit": "w-g-ledger",
