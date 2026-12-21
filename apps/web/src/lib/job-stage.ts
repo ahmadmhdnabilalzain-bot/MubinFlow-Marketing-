@@ -37,13 +37,6 @@ export function timelineOf(f: StageFacts): StageRow[] {
       && i === at) ? "done" : i === at ? "current" : "next" }));
 }
 
-/** The day the order's period ends, when the order has one. */
-export function expectedOn(period: { end: string } | null | undefined,
-  f: StageFacts): string | null {
-  return period && !f.live && /^\d{4}-\d{2}-\d{2}$/.test(period.end)
-    ? period.end : null;
-}
-
 export type Staging = { url: string; pages: { path: string;
   lang: "en" | "ar" }[] };
 

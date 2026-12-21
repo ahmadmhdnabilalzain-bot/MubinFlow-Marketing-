@@ -2,20 +2,24 @@ import { getLocale, getTranslations } from "next-intl/server";
 import { Check } from "lucide-react";
 import { Card, CardHeader } from "../app";
 import { cn } from "../../lib/cn";
-import { day } from "../../lib/format";
+import { minutesWords, type Progress } from "../../lib/job-clock";
 import type { Stage, StageRow } from "../../lib/job-stage";
+import { AutoRefresh } from "./auto-refresh";
 
 /** Where the job stands, in six plain steps, the current one marked.
  * The steps run down the page in a list, so the order reads the same
  * in English and in Arabic; the line between them flips with it. */
-export async function JobProgress({ rows, expected, paid }:
-  { rows: StageRow[]; expected: string | null; paid: boolean }) {
+export async function JobProgress({ rows, progress, paid }:
+  { rows: StageRow[]; progress: Progress; paid: boolean }) {
   const t = await getTranslations("me.jobProgress");
-  const lang = (await getLocale()) === "ar" ? "ar" : "en";
+  const running = progress.current !== "ready"
+    && progress.current !== "live" && paid;
   const note = (s: Stage) => s === "paid" && !paid ? t("note.paid")
     : t(`note.${s}` as never);
   return <Card data-testid="progress">
     <CardHeader level={2} title={t("title")} />
+    {running ? <AutoRefresh seconds={5} /> : null}
+    <Bar p={progress} t={t as never} />
     <ol className="m-0 list-none p-0">{rows.map((r, i) =>
       <li key={r.stage} data-testid="stage" data-stage={r.stage}
         data-state={r.state}
@@ -40,11 +44,33 @@ export async function JobProgress({ rows, expected, paid }:
               {" "}{t("done")}</span> : null}</span>
           {r.state === "current" ? <span data-testid="stage-note"
             className="app-t-small mt-0.5 block">{note(r.stage)}
-            {expected && r.stage !== "paid" ? <span
-              data-testid="expected" className="mt-1 block font-medium
-              text-app-ink">
-              {t("expected", { date: day(lang, expected) })}</span>
-              : null}</span> : null}
+            </span> : null}
         </span></li>)}</ol>
   </Card>;
+}
+
+type T = (k: string, v?: Record<string, string | number>) => string;
+
+/** The bar: the step in plain words, steps done of total, the time
+ * left in minutes or hours. A step that runs long is never a failure:
+ * the client reads that it takes a little longer. */
+function Bar({ p, t }: { p: Progress; t: T }) {
+  const w = minutesWords(p.left);
+  const left = p.current === "live" || p.current === "ready" ? null
+    : p.slower || p.left === 0 ? t("slower")
+      : w.hours === 0 ? t("leftMinutes", { n: w.minutes })
+        : t("leftHours", { h: w.hours, m: w.minutes });
+  return <div data-testid="bar" className="mb-4 grid gap-1.5">
+    <p className="app-t-label m-0" data-testid="bar-step">
+      {t(`doing.${p.current}`)}</p>
+    <div role="progressbar" aria-valuemin={0} aria-valuemax={100}
+      aria-valuenow={p.percent} aria-label={t("title")}
+      className="h-2 overflow-hidden rounded-full bg-app-line-strong">
+      <div data-testid="bar-fill" className="h-full bg-app-ink"
+        style={{ width: `${p.percent}%` }} /></div>
+    <p className="app-t-small m-0 flex justify-between gap-3">
+      <span data-testid="bar-count">{t("count",
+        { done: p.done, total: p.total })}</span>
+      {left ? <span data-testid="bar-left">{left}</span> : null}</p>
+  </div>;
 }

@@ -125,7 +125,12 @@ describe("the jobs, run by the service", () => {
       const t = await rec.get<{ seat: string }>("triage",
         `demo-bakery/trend-watch/${last?.slot}`);
       expect(t?.seat).toBe("operations-manager");
-      expect((await queuedMessages(rec, "demo-bakery")).length).toBe(1);
+      const told = await queuedMessages(rec, "demo-bakery");
+      expect(told.length).toBe(1);
+      expect(told[0]!.en).toContain("in about 1 hour");
+      expect(told[0]!.en).not.toMatch(/\d{4}-\d{2}-\d{2}|\bdays?\b/);
+      expect((t as { expectedMinutes?: number } | undefined)
+        ?.expectedMinutes).toBe(60);
       c.hours(5);
       await s.tick();
       expect(j.calls.trend.length).toBe(3);

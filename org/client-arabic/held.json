@@ -21,6 +21,13 @@
   "logo": {
    "auto.naming": [
     "your positioning page and name shortlist"
+   ],
+   "msg.working-time": [
+    "We are now working on {what}. We expect it in {time}."
+   ],
+   "msg.needs-you-time": [
+    "Your turn: please {step}. We carry on at once when ",
+    "you reply, and expect to finish in {time}."
    ]
   },
   "logo-readme": {
@@ -294,6 +301,21 @@
    "siteDeliveredBody": [
     "It comes as a zip with simple steps to put it ",
     "online."
+   ]
+  },
+  "order": {
+   "working-time": [
+    "We are now working on {what}. We expect it in {time}."
+   ],
+   "needs-you-time": [
+    "Your turn: please {step}. We carry on at once when you ",
+    "reply, and expect to finish in {time}."
+   ]
+  },
+  "delay": {
+   "message-time": [
+    "There is a short delay with {what}. We are on it and ",
+    "expect to be back on track in {time}."
    ]
   }
  }
