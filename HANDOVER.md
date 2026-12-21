@@ -2,7 +2,7 @@
 
 ## START HERE (lead, 20 December 2026: new account)
 
-Updated: 2026-12-21T14:40Z
+Updated: 2026-12-21T14:52Z
 
 Rule 4uw: the lead pushes this file at least every 30 minutes while
 work runs. Live state is in "Running now" below. Rule 4ux: when load
@@ -39,6 +39,13 @@ of `claude/keen-hawking-l3f8cw`). Older state is in
   in parallel (image-look, mockup-still, mark-3d, relight-order; they
   append to web-bake-blocks.mjs and web-notes.mjs, resolve at merge).
   Chain E (cursor, fx, scroll blocks) starts after D merges. 24 running.
+- 14:52Z Accepted W-WEB-FIX-SITE r2 (GPU rows not measurable:
+  SwiftShader on the cloud GPU; pods all terminated, ~USD 0.35).
+  Merged W-STAGING-2 r2; Render redeploys integration (NODE_OPTIONS
+  768, memory ~540 of 2048 MiB). Owner asked to check the Supabase
+  URL configuration. Web vitest 16 fail / 1041 pass, routed to
+  FIX-SUITE-3 slice 9. W-OWN-SITE-3 reruns the council under 4xs-4xu
+  (written concepts only).
 - 14:40Z Owner rejected all five mubinflow.ae concepts; rules 4xr,
   4xs (every concept carries the whole brief, all clients), 4xt (reads
   as the client's sector; sector-leader study; fresh-eyes check), 4xu
