@@ -3844,9 +3844,11 @@
    ],
    "unit": "cm-ss-picture-pipe",
    "status": "open",
-   "needs": "build",
+   "needs": "judged",
    "needsNote": [
-    "No people pictures or character kept across a set."
+    "Built and live-proved 21 Dec 2026 (docs/verification/",
+    "gs-static-people.txt). Frames stay labelled stand-ins while",
+    "the loop review is held (4ts, 4ua)."
    ]
   },
   {
