@@ -1,0 +1,20 @@
+<!doctype html><html lang="en" dir="ltr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Gallery effects</title><style>body{margin:0;font:16px system-ui;background:#f6f1e8;
+color:#1b1b1b;padding:16px}ul{list-style:none;margin:0;padding:0}
+[data-fx-root]:not([data-fx-ready]){visibility:hidden}
+img{display:block;width:100%;height:auto}figure{margin:0}
+button{all:unset;display:block;cursor:pointer}
+button:focus-visible{outline:3px solid #0a6;outline-offset:2px}
+figcaption{height:28px;line-height:28px;font-size:14px;
+white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.fx-grid{display:grid;gap:16px;
+grid-template-columns:repeat(auto-fill,minmax(160px,1fr))}
+.fx-panels{display:flex;gap:8px;min-height:360px}
+.fx-panel{background:#fff;overflow:hidden;flex:1 1 0}
+.fx-panel>button{padding:12px 16px;font-weight:600}
+.fx-body{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;padding:8px}
+.fx-body figure{min-width:0}
+@media(max-width:600px){.fx-panels{flex-direction:column;min-height:0}
+.fx-panel{flex:none}}
+.fx-stage{position:fixed;inset:0;background:rgba(0,0,0,.8);z-index:9}
+.fx-stage figure{background:#fff}.fx-close{position:fixed;top:12px;right:12px;
+background:#fff;padding:8px 14px;border-radius:6px}</style></head><body><ul class="fx-masonry" data-fx-root data-fx-mode="masonry"><li data-fx-item><figure><button type="button"><img src="./img/0.svg" alt="Marina villa, Dubai" width="400" height="500"></button><figcaption>Marina villa, Dubai</figcaption></figure></li><li data-fx-item><figure><button type="button"><img src="./img/1.svg" alt="Corniche cafe, Abu Dhabi" width="400" height="300"></button><figcaption>Corniche cafe, Abu Dhabi</figcaption></figure></li><li data-fx-item><figure><button type="button"><img src="./img/2.svg" alt="Al Quoz studio, Dubai" width="400" height="600"></button><figcaption>Al Quoz studio, Dubai</figcaption></figure></li><li data-fx-item><figure><button type="button"><img src="./img/3.svg" alt="Jumeirah salon, Dubai" width="400" height="400"></button><figcaption>Jumeirah salon, Dubai</figcaption></figure></li><li data-fx-item><figure><button type="button"><img src="./img/4.svg" alt="Sharjah bakery" width="400" height="264"></button><figcaption>Sharjah bakery</figcaption></figure></li><li data-fx-item><figure><button type="button"><img src="./img/5.svg" alt="Yas Island clinic, Abu Dhabi" width="400" height="532"></button><figcaption>Yas Island clinic, Abu Dhabi</figcaption></figure></li><li data-fx-item><figure><button type="button"><img src="./img/6.svg" alt="Deira spice stall, Dubai" width="400" height="440"></button><figcaption>Deira spice stall, Dubai</figcaption></figure></li><li data-fx-item><figure><button type="button"><img src="./img/7.svg" alt="Business Bay office, Dubai" width="400" height="320"></button><figcaption>Business Bay office, Dubai</figcaption></figure></li><li data-fx-item><figure><button type="button"><img src="./img/8.svg" alt="Ajman workshop" width="400" height="640"></button><figcaption>Ajman workshop</figcaption></figure></li><li data-fx-item><figure><button type="button"><img src="./img/9.svg" alt="Ras Al Khaimah resort" width="400" height="400"></button><figcaption>Ras Al Khaimah resort</figcaption></figure></li><li data-fx-item><figure><button type="button"><img src="./img/10.svg" alt="Fujairah dive shop" width="400" height="360"></button><figcaption>Fujairah dive shop</figcaption></figure></li><li data-fx-item><figure><button type="button"><img src="./img/11.svg" alt="Al Ain dates farm" width="400" height="560"></button><figcaption>Al Ain dates farm</figcaption></figure></li></ul><script src="./gallery-fx.js"></script></body></html>
