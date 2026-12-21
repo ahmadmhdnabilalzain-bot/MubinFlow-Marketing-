@@ -71,6 +71,11 @@ export const MATRIX: Row[] = [
       "per version, trim at clear space; NOT PDF/X (no output intent)",
     status: "made", paths: (slug, lks) => lks.map((l) =>
       `print/${slug}-${l}-vector.pdf`) },
+  { id: "packaging", use: "label and carton sleeve, print",
+    spec: "vector SVG and PDF flats, 3 mm bleed, cut and fold lines in " +
+      "a Dieline spot; NOT PDF/X", status: "made",
+    paths: (slug) => ["label", "carton-sleeve"].flatMap((k) =>
+      ["svg", "pdf"].map((e) => `packaging/${slug}-${k}.${e}`)) },
   { id: "ai-native", use: "editing in Illustrator",
     spec: "not written: SVG and PDF masters open in Illustrator",
     status: "none", paths: fixed() },
