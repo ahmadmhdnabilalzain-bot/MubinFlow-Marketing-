@@ -13,7 +13,8 @@ import {
   createIntakeReader, sdkSee, type See,
 } from "@payroll/marketing-intake-reader";
 import { modelSorter, sdkAsk } from "@payroll/marketing-runner";
-import { figuresJobs } from "@payroll/marketing-worker-service";
+import { figuresJobs, MONTH_MAX_RUNS }
+  from "@payroll/marketing-worker-service";
 import type { ProdHost } from "./build";
 import { serviceJobs } from "./service-host";
 import { hostGate } from "./gate";
@@ -37,7 +38,7 @@ export function hostServices(h: ProdHost, o: ServicesOptions = {}) {
     caps: h.capabilities, tools: h.queue.tools,
     gate,
     orchestrator: {
-      maxRuns: 100, leaseSeconds: 60, parallel: 6 },
+      maxRuns: MONTH_MAX_RUNS, leaseSeconds: 60, parallel: 6 },
     intake: { reader: reader.reader, maxBytes: reader.limits.maxBytes,
       readerTimeoutMs: (reader.limits.maxSeconds + 30) * 1000,
       sorter: o.sorter ?? modelSorter(sdkAsk(undefined, o.claude)),

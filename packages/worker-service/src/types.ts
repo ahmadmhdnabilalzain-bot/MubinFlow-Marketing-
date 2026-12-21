@@ -74,6 +74,9 @@ export interface JobPorts {
   startTrendWatch(client: string, week: string): Promise<JobResult>;
   /** Refreshes the study of the rivals for a quarter. */
   refreshRivals(client: string, quarter: string): Promise<JobResult>;
+  /** Moves an approved month's working files to storage (disk-clean.ts
+   * `diskCleanJob`); absent: the job reports "not connected". */
+  cleanDisk?(client: string, slot: string): Promise<JobResult>;
   /** One more try of a job that gave up, by another route; null when
    * the job has none. Absent: no job has one. */
   alternativeRoute?(client: string, job: string, slot: string):
