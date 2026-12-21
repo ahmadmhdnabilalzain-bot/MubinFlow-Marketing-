@@ -1,10 +1,10 @@
 // The first publishing day of a social order (LEDGER 4wm): asked at
 // intake, in the client's own time zone (Asia/Dubai). The earliest day
-// offered is 72 hours after payment; before payment the screen says
-// "72 hours after you pay" and an earlier date is refused in words.
-// When the queue cannot make this month in 24 hours, the earliest day
-// offered moves to keep 72 hours after the month is ready, and why is
-// recorded for the owner.
+// offered is 5 UAE working days after payment (LEDGER 4xb); before
+// payment the screen says "5 working days after you pay" and an earlier
+// date is refused in words. When the queue cannot make this month in
+// 24 hours, the earliest day offered moves to keep 5 working days
+// after the month is ready, and why is recorded for the owner.
 import type { ServiceRecords } from "./records";
 import {
   BEFORE_PAYMENT, earliestFirstDay, firstDayFault, floorOf,
@@ -27,8 +27,8 @@ export type Offer = { earliest: string; floor: string; paid: boolean;
   /** What the picker shows as its note before payment. */
   note: string; moved: boolean };
 
-/** The floor of an order now: payment plus 72 hours (or, before
- * payment, now plus 72 hours), later when the queue is too long. */
+/** The floor of an order now: payment plus 5 UAE working days (or,
+ * before payment, now plus 5), later when the queue is too long. */
 export function floorFor(f: { payment?: { at: string }; count: number;
   perPeriod?: Partial<Mix> },
   now: string, load?: Cap): { floor: string; why?: string;

@@ -10,21 +10,28 @@
 // ports.mjs holds the real ones). Nothing here judges how a film looks.
 import fs from 'node:fs';
 import path from 'node:path';
-import { fitSeconds, LIMITS, planShots, shotPrompt }
+import { DUB_MIN, fitSeconds, LIMITS, planShots, shotPrompt }
   from './social-genfilm-plan.mjs';
 import { expandFilm, longRecord, spendRefusal }
   from './social-genfilm-long.mjs';
 import { retake } from './social-genfilm-takes.mjs';
+import { isRestyle, restyleFilm } from './social-genfilm-restyle.mjs';
 import { laidScore, loudened, matchLook } from './social-genfilm-finish.mjs';
+import { bedOf, beatCut, beatRecord, captioned }
+  from './social-genfilm-assemble.mjs';
 import { bannedOf, filmRecords } from './social-genfilm-record.mjs';
 import { looksOf } from './social-genfilm-look.mjs';
+import { soundPlan } from './social-genfilm-sound.mjs';
 import { callOf, guestOf, personText }
   from './social-genfilm-refs.mjs';
 import { anchorsOf, extendCall, extensionRecord, settle }
   from './social-genfilm-extend.mjs';
+import { promptTrace } from './plan-prompt.mjs';
 
 /** `{ error }` when the order cannot be made; the film record else. */
-export async function makeGenFilm({ w, plate, id, dir, d }) {
+export async function makeGenFilm({ w, plate, id, dir, d, files }) {
+  if (isRestyle(w.film)) return restyleFilm({ film: w.film, files, plate,
+    id, dir, d });
   const ex = await expandFilm(w.film);
   if (ex.faults.length) return { error: ex.faults.join('; ') };
   try {
@@ -83,14 +90,19 @@ async function voiceOf({ film, id, dir, d }) {
 }
 
 /** One shot's call: the spoken shot from the speaker and the voice, a
- * silent one from its start frame. */
+ * silent one from its start frame. The prompt keeps the shot's id and is
+ * checked against the writer's plan before the call is paid for. */
 async function makeShot({ s, film, start, speaker, voice, guest, plate,
   prev, d }) {
   const prompt = shotPrompt(s, personText(film.speaker));
-  return d.shot({ fn: s.fn, seconds: s.seconds,
-    ...(s.extends ? { prompt, ...await extendCall({ prev, d }) }
-      : callOf({ s, film, start, speaker, guest, plate, prompt })),
-    ...(s.spoken ? { audio: voice.bytes } : {}) });
+  const call = s.extends ? { prompt, ...await extendCall({ prev, d }) }
+    : callOf({ s, film, start, speaker, guest, plate, prompt });
+  const t = promptTrace({ s, film, call, voiceText: voice?.text,
+    planned: film.shots[Number(s.id.slice(1)) - 1] });
+  if (t.faults.length) throw new Error(t.faults.join('; '));
+  const got = await d.shot({ fn: s.fn, seconds: s.seconds, shot: s.id,
+    ...call, ...(s.spoken ? { audio: voice.bytes } : {}) });
+  return { ...got, trace: { shot: t.shot, prompt: t.prompt } };
 }
 
 async function shots({ plan, film, plate, speaker, voice, guest, id, dir,
@@ -99,7 +111,8 @@ async function shots({ plan, film, plate, speaker, voice, guest, id, dir,
   let start = plate;
   let prev;
   for (const s of plan.shots) {
-    const secs = s.spoken ? fitSeconds(voice.seconds, s.seconds) : s.seconds;
+    const secs = s.spoken ? fitSeconds(voice.seconds, film.dub
+      ? Math.max(s.seconds, DUB_MIN) : s.seconds) : s.seconds;
     const one = { ...s, seconds: secs };
     let got = await makeShot({ s: one, film, start, speaker, voice,
       guest, plate, prev, d });
@@ -120,7 +133,7 @@ async function shots({ plan, film, plate, speaker, voice, guest, id, dir,
     made.push({ id: s.id, spoken: s.spoken, start: s.start, fn: s.fn,
       look: s.look, with: s.with, end: s.end, extends: s.extends,
       ...(ext ? { holdsSource: ext.holdsSource } : {}), seconds: secs,
-      file, costUsd: got.costUsd ?? 0,
+      file, costUsd: got.costUsd ?? 0, prompt: got.trace?.prompt,
       ...(took ? { takes: took.takes, takeFiles: took.files } : {}) });
   }
   return made;
@@ -159,13 +172,28 @@ async function measures({ made, speaker, d }) {
 
 /** The film's score laid and its loudness set (social-genfilm-finish):
  * what each step did, or nothing when no step has a door. */
-async function finishOf({ film, out, made, grade, d }) {
+async function finishOf({ film, out, made, grade, bed, beat, cut, dir,
+  id, d }) {
   const secs = made.reduce((a, m) => a + m.seconds, 0);
-  const score = await laidScore({ film, out, seconds: secs, d });
+  const score = await laidScore({ film, out, seconds: secs, d,
+    bed: bed?.file ? bed : undefined });
   const loudness = await loudened({ out, d });
-  return grade.length || score || loudness
-    ? { ...(grade.length ? { grade } : {}), ...(score ? { score } : {}),
-      ...(loudness ? { loudness } : {}) } : undefined;
+  // the captions are burned last: the film's own sound is copied
+  const captions = await captioned({ film, made, cut, out, id, dir, d });
+  const fin = { ...(grade.length ? { grade } : {}),
+    ...(score ? { score } : {}), ...(beat ? { beat } : {}),
+    ...(loudness ? { loudness } : {}), ...(captions ? { captions } : {}) };
+  return Object.keys(fin).length ? fin : undefined;
+}
+
+/** The music bed made before the join when the cuts are fitted to its
+ * beat (`film.beat`), and the shots fitted: files to join and record. */
+async function assembled({ film, made, id, dir, d }) {
+  const secs = made.reduce((a, m) => a + m.seconds, 0);
+  const bed = await bedOf({ film, seconds: Math.ceil(secs) + 1, id, dir,
+    d });
+  const cut = await beatCut({ made, bed, id, dir, d });
+  return { bed, cut };
 }
 
 /** The film record: what was made, its files, its records and spend. */
@@ -182,11 +210,13 @@ async function recordOf({ r, film, cut, budget, id, dir, out, d }) {
   return { file: path.basename(out), route: 'generated',
     lengthMs: probe.lengthMs, frames: probe.frames, width: probe.width,
     height: probe.height, animatic: r.animatic.file,
+    soundPlan: r.sound,
     shots: made.map((m) => ({ id: m.id, spoken: m.spoken,
       ...(m.spoken && voice ? { voice: voice.voice } : {}),
       start: m.start, fn: m.fn, look: m.look, with: m.with, end: m.end,
       extends: m.extends, holdsSource: m.holdsSource, seconds: m.seconds,
       file: path.basename(m.file), costUsd: m.costUsd,
+      ...(m.prompt ? { prompt: m.prompt } : {}),
       ...(m.takes ? { takes: m.takes } : {}) })),
     ...(more.length ? { more } : {}),
     ...(recs.files.length || recs.error ? { records: { count:
@@ -208,6 +238,8 @@ async function run({ film, cut, plate, id, dir, d }) {
   const over = spendRefusal(film, budget);
   if (over.length) throw new Error(over.join('; '));
   const plan = anchorsOf(await looksOf({ plan: planShots(film), d }));
+  const sound = soundPlan(film, planShots(film),
+    { sector: film.sector });
   const animatic = await previs({ plan, plate, id, dir, d });
   const speaker = await speakerOf({ film, id, dir, d });
   const guest = await guestOf({ film, id, dir, d });
@@ -221,10 +253,15 @@ async function run({ film, cut, plate, id, dir, d }) {
   const dub = await dubbed({ made, film, id, dir, d });
   const grade = await matchLook({ made, id, dir, d });
   const out = at(dir, `${id}.mp4`);
-  await d.join(made.filter((m) => !m.absorbed).map((m) => m.file), out);
-  const fin = await finishOf({ film, out, made, grade, d });
+  const { bed, cut: fit } = await assembled({ film, made, id, dir, d });
+  await d.join(fit?.files ?? made.filter((m) => !m.absorbed)
+    .map((m) => m.file), out);
+  const beat = fit ? await beatRecord({ cut: fit, bed, out, d })
+    : bed ? { verdict: 'not run', reason: bed.reason ?? bed.note } : undefined;
+  const fin = await finishOf({ film, out, made, grade, bed, beat, cut: fit,
+    dir, id, d });
   const probe = await d.probe(out);
   const checks = await measures({ made, speaker, d });
   return recordOf({ r: { made, speaker, guest, voice, dub, fin, probe,
-    animatic, checks }, film, cut, budget, id, dir, out, d });
+    animatic, checks, sound }, film, cut, budget, id, dir, out, d });
 }

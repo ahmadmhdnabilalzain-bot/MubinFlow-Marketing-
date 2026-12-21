@@ -41,7 +41,24 @@ export function monthPieces(mix: Mix): SocialPiece[] {
 }
 
 export type Kit = { mix: Mix; firstDay?: string; paid?: boolean;
-  held?: (p: SocialPiece) => string[]; at?: string; best?: Best };
+  held?: (p: SocialPiece) => string[]; at?: string; best?: Best;
+  /** Script-first ports (4xa): a plan, then videos on approval. */
+  plan?: boolean;
+  /** Makes the writer's checks on an edited script fail. */
+  badScript?: (text: string) => string[]; };
+
+const isVid = (p: SocialPiece) => p.kind === "reel";
+
+/** The month plan: a video is only its script, nothing made. */
+export function planPieces(mix: Mix): SocialPiece[] {
+  return monthPieces(mix).map((p) => isVid(p) ? { id: p.id, kind: p.kind,
+    platform: p.platform, day: p.day, caption: p.caption, files: [],
+    standIn: false, ...(p.hashtags ? { hashtags: p.hashtags } : {}),
+    hook: { en: `Hook ${p.id}`, ar: `بداية ${p.id}` },
+    form: (Number(p.id.slice(1)) % 2 ? "motion" : "cinematic") as
+      "motion" | "cinematic",
+    script: { en: `Script ${p.id}`, ar: `نص ${p.id}` } } : p);
+}
 
 export function monthRig(o: Kit) {
   const mix = o.mix;
@@ -51,13 +68,30 @@ export function monthRig(o: Kit) {
     paidAt: new Date(T0).toISOString(),
     ...(o.firstDay ? { firstDay: o.firstDay } : {}) };
   const acts: ClientAct[] = [];
-  const calls = { make: 0, senior: 0, firstDay: "" as string | undefined };
+  const calls = { make: 0, senior: 0, firstDay: "" as string | undefined,
+    plan: 0, video: [] as string[], videoScripts: {} as Record<string,
+      string>, checked: [] as string[], prompts: [] as string[] };
   const ports: SocialOrderPorts = {
     orders: async () => ["o1"], facts: async () => facts,
     ...(o.best ? { bestHours: async () => o.best } : {}),
     makeSet: async (_c, _o, _n, _at, firstDay) => { calls.make++;
       calls.firstDay = firstDay;
       return { ok: true, pieces: monthPieces(mix) }; },
+    ...(o.plan ? {
+      makePlan: async (_c: string, _o: string, _n: number, _at: string,
+        firstDay?: string) => { calls.plan++; calls.firstDay = firstDay;
+        return { ok: true as const, pieces: planPieces(mix) }; },
+      makeVideo: async (_c: string, _o: string, p: SocialPiece,
+        script: { en: string; ar: string }) => { calls.video.push(p.id);
+        calls.videoScripts[p.id] = script.en; calls.prompts.push(script.en);
+        return { ...p, files: [`${p.id}.mp4`], film: { file: `${p.id}.mp4` },
+          standIn: false }; },
+      checkScript: async (_c: string, _o: string, p: SocialPiece,
+        text: string) => { calls.checked.push(`${p.id}:${text}`);
+        const why = (o.badScript ?? (() => []))(text);
+        return why.length ? { ok: false as const, reasons: why }
+          : { ok: true as const, script: { en: text, ar: `ar:${text}` } }; },
+    } : {}),
     senior: async (_c, _o, p) => { calls.senior++;
       const why = (o.held ?? (() => []))(p);
       return why.length ? { ok: false, reasons: why } : { ok: true }; },

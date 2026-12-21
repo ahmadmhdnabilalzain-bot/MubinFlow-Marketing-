@@ -76,6 +76,21 @@ speaker's face across the shots. A film that fails a measure is reported
 to you with the figures, so keep a spoken line short and the speaker
 plain.
 
+Keep the plan and say what you applied. Every shot carries `applied`:
+[{ id, how }], the ids of the segments you were given that you applied
+there (ids as the segment headings give them, never invented) and one line
+on how. Code refuses an id your own step did not read, and the reviewer
+reads the same segments and checks each claim against the film. A shot may
+also name `subject`, `action`, `camera` and `light`; each must reach the
+prompt, and the prompt may hold no person and no words on screen that the
+plan did not ask for. When the piece is an ad, an explainer, a launch, a
+testimonial or a short film, name it in `shape`, give the film's `length`
+in seconds, and list `beats`: [{ beat, shots: ["s1"], applied }] in the
+shape's order (an ad: hook, problem, solution, proof, cta), each beat on
+the next whole run of shots, with its timing inside `length`. The seat is
+then given a sheet of every shot against what the film's description shows;
+a shot the film does not show returns the piece with that reason.
+
 Example: { "kind": "reel", "film": { "speaker": { "look": "A woman in her
 thirties in a plain abaya and headscarf, at a bakery counter", "voice": {
 "id": "EXAVITQu4vr4xnSDxMaL", "language": "en" } }, "shots": [ { "scene":

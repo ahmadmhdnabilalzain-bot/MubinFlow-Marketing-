@@ -10,6 +10,7 @@ import fs from 'node:fs';
 import os from 'node:os';
 import path from 'node:path';
 import { gatedFetch } from './usage.mjs';
+import { pickFile } from './social-motion-files.mjs';
 
 const pkg = (f) => new URL(`../../packages/${f}`, import.meta.url).href;
 const FPS = 30;
@@ -81,18 +82,34 @@ export async function shotAssets(need, dir, fetcher = gatedFetch) {
   return dir;
 }
 
-async function threeD(motion, work, d) {
+/** The client's own model, copied under its own name into a folder of
+ * its own (the folder the 3D shot reads), or the reason in words. */
+function clientModel(pr, work, files) {
+  const got = pickFile(files, pr.file, 'glb', 'scene-3d');
+  if (got.why) return { why: got.why };
+  const dir = path.join(work, 'client-model');
+  fs.mkdirSync(dir, { recursive: true });
+  const name = `${got.file.sha256.slice(0, 16)}.glb`;
+  fs.copyFileSync(got.file.path, path.join(dir, name));
+  return { dir, name };
+}
+
+async function threeD(motion, work, d, clientFiles) {
   const three = await import(pkg('studio/three-d/src/index.ts'));
   const pr = motion.props;
+  const own = pr.subject === 'file' ? clientModel(pr, work, clientFiles)
+    : undefined;
+  if (own?.why) return fail(own.why);
   const ask = { subject: pr.subject, text: pr.text, lang: pr.lang ?? 'en',
+    ...(own ? { file: own.name } : {}),
     flight: pr.flight ?? 'orbit', light: pr.light ?? 'sweep', ...SIZE,
     fps: 24, seconds: 5 };
   const why = three.orderShotRefusal(ask);
   if (why.length) return fail(`scene-3d: ${why.join('; ')}`);
   const { shot, assets } = three.orderShot(ask);
   const dir = path.join(work, 'layer');
-  const files = await d.assets(assets, path.join(os.tmpdir(),
-    'mf-order-assets'));
+  const files = own ? own.dir : await d.assets(assets, path.join(
+    os.tmpdir(), 'mf-order-assets'));
   const r = await d.shot(shot, { outDir: dir, textureDir: files });
   return sources([{ id: 'layer', kind: 'sequence', fps: 24, alpha: true,
     path: path.join(dir, 'frame_%04d.png') }], { frames: r.frames });
@@ -156,7 +173,7 @@ export const REAL_DOORS = {
  * the sources to add, the source that replaces the plate under the
  * motion (`under`) and props to add; `{ ok: false, message }` in words.
  * `ctx` is { canvas, plateFile, frames }. */
-export async function makeLayers({ motion, work, ctx, doors }) {
+export async function makeLayers({ motion, work, ctx, doors, files }) {
   const d = { ...REAL_DOORS, ...doors };
   fs.mkdirSync(work, { recursive: true });
   try {
@@ -164,7 +181,7 @@ export async function makeLayers({ motion, work, ctx, doors }) {
       return await liquid(motion, work, d);
     }
     if (motion.component === 'scene-3d') {
-      return await threeD(motion, work, d);
+      return await threeD(motion, work, d, files);
     }
     if (motion.component === 'pinned-label') {
       return await pinned(motion, work, d, ctx);

@@ -5,11 +5,21 @@ import { mountHls, type HlsFilm } from "@rt/web-b/hls";
 import type { Adapter } from "../core";
 import { file, href, tuck } from "./util";
 
+// The made image sequence (the build's own `sequence` extra, if any).
+function sequenceOf(q: any): { sequence?: { count: number;
+  src: (i: number) => string } } {
+  if (!q || !(q.count > 1)) return {};
+  return { sequence: { count: q.count, src: (i) => href(q.base +
+    String(q.pattern).replace(/%0?(\d*)d/, (_x: string, w: string) =>
+      String(i + 1).padStart(Number(w) || 0, "0"))) } };
+}
+
 export const alpha: Adapter = (host, p, env) => {
   const b = mountAlpha(host, env, { alt: p["alt"], sources: {
     poster: href(p["poster"]), webm: file(p["webm"]) ?? null,
-    mov: file(p["mov"]) ?? null } });
+    mov: file(p["mov"]) ?? null, ...sequenceOf(p["sequence"]) } });
   host.dataset["alphaChoice"] = b.choice.reason;
+  if (p["movReason"]) host.dataset["alphaMov"] = String(p["movReason"]);
   return { dispose: b.dispose };
 };
 

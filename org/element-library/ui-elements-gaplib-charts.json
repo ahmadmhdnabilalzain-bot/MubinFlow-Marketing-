@@ -1,0 +1,278 @@
+{
+ "kind": "ui-elements",
+ "records": [
+  {
+   "id": "charts.column-chart",
+   "kind": "ui-elements",
+   "family": "bar-charts",
+   "madeBy": "code: packages/ui-library/src/elements/charts",
+   "path": [
+    "code:ui-library"
+   ],
+   "madeAt": "2026-12-21",
+   "costUsd": 0,
+   "inputs": [],
+   "licence": "ours-never-sold",
+   "checks": {
+    "ui-bans": "pass",
+    "record": "pass",
+    "not-copied": "pass",
+    "responsive": "pass",
+    "arabic": "pass",
+    "quality": "held"
+   }
+  },
+  {
+   "id": "charts.ranked-bars",
+   "kind": "ui-elements",
+   "family": "bar-charts",
+   "madeBy": "code: packages/ui-library/src/elements/charts",
+   "path": [
+    "code:ui-library"
+   ],
+   "madeAt": "2026-12-21",
+   "costUsd": 0,
+   "inputs": [],
+   "licence": "ours-never-sold",
+   "checks": {
+    "ui-bans": "pass",
+    "record": "pass",
+    "not-copied": "pass",
+    "responsive": "pass",
+    "arabic": "pass",
+    "quality": "held"
+   }
+  },
+  {
+   "id": "charts.bullet-bars",
+   "kind": "ui-elements",
+   "family": "bullet-charts",
+   "madeBy": "code: packages/ui-library/src/elements/charts",
+   "path": [
+    "code:ui-library"
+   ],
+   "madeAt": "2026-12-21",
+   "costUsd": 0,
+   "inputs": [],
+   "licence": "ours-never-sold",
+   "checks": {
+    "ui-bans": "pass",
+    "record": "pass",
+    "not-copied": "pass",
+    "responsive": "pass",
+    "arabic": "pass",
+    "quality": "held"
+   }
+  },
+  {
+   "id": "charts.funnel-stages",
+   "kind": "ui-elements",
+   "family": "funnels",
+   "madeBy": "code: packages/ui-library/src/elements/charts",
+   "path": [
+    "code:ui-library"
+   ],
+   "madeAt": "2026-12-21",
+   "costUsd": 0,
+   "inputs": [],
+   "licence": "ours-never-sold",
+   "checks": {
+    "ui-bans": "pass",
+    "record": "pass",
+    "not-copied": "pass",
+    "responsive": "pass",
+    "arabic": "pass",
+    "quality": "held"
+   }
+  },
+  {
+   "id": "charts.share-bar",
+   "kind": "ui-elements",
+   "family": "stacked-charts",
+   "madeBy": "code: packages/ui-library/src/elements/charts",
+   "path": [
+    "code:ui-library"
+   ],
+   "madeAt": "2026-12-21",
+   "costUsd": 0,
+   "inputs": [],
+   "licence": "ours-never-sold",
+   "checks": {
+    "ui-bans": "pass",
+    "record": "pass",
+    "not-copied": "pass",
+    "responsive": "pass",
+    "arabic": "pass",
+    "quality": "held"
+   }
+  },
+  {
+   "id": "charts.line-chart",
+   "kind": "ui-elements",
+   "family": "line-charts",
+   "madeBy": "code: packages/ui-library/src/elements/charts",
+   "path": [
+    "code:ui-library"
+   ],
+   "madeAt": "2026-12-21",
+   "costUsd": 0,
+   "inputs": [],
+   "licence": "ours-never-sold",
+   "checks": {
+    "ui-bans": "pass",
+    "record": "pass",
+    "not-copied": "pass",
+    "responsive": "pass",
+    "arabic": "pass",
+    "quality": "held"
+   }
+  },
+  {
+   "id": "charts.area-chart",
+   "kind": "ui-elements",
+   "family": "area-charts",
+   "madeBy": "code: packages/ui-library/src/elements/charts",
+   "path": [
+    "code:ui-library"
+   ],
+   "madeAt": "2026-12-21",
+   "costUsd": 0,
+   "inputs": [],
+   "licence": "ours-never-sold",
+   "checks": {
+    "ui-bans": "pass",
+    "record": "pass",
+    "not-copied": "pass",
+    "responsive": "pass",
+    "arabic": "pass",
+    "quality": "held"
+   }
+  },
+  {
+   "id": "charts.stat-spark",
+   "kind": "ui-elements",
+   "family": "sparklines",
+   "madeBy": "code: packages/ui-library/src/elements/charts",
+   "path": [
+    "code:ui-library"
+   ],
+   "madeAt": "2026-12-21",
+   "costUsd": 0,
+   "inputs": [],
+   "licence": "ours-never-sold",
+   "checks": {
+    "ui-bans": "pass",
+    "record": "pass",
+    "not-copied": "pass",
+    "responsive": "pass",
+    "arabic": "pass",
+    "quality": "held"
+   }
+  },
+  {
+   "id": "charts.donut-chart",
+   "kind": "ui-elements",
+   "family": "donut-charts",
+   "madeBy": "code: packages/ui-library/src/elements/charts",
+   "path": [
+    "code:ui-library"
+   ],
+   "madeAt": "2026-12-21",
+   "costUsd": 0,
+   "inputs": [],
+   "licence": "ours-never-sold",
+   "checks": {
+    "ui-bans": "pass",
+    "record": "pass",
+    "not-copied": "pass",
+    "responsive": "pass",
+    "arabic": "pass",
+    "quality": "held"
+   }
+  },
+  {
+   "id": "charts.half-gauge",
+   "kind": "ui-elements",
+   "family": "gauges",
+   "madeBy": "code: packages/ui-library/src/elements/charts",
+   "path": [
+    "code:ui-library"
+   ],
+   "madeAt": "2026-12-21",
+   "costUsd": 0,
+   "inputs": [],
+   "licence": "ours-never-sold",
+   "checks": {
+    "ui-bans": "pass",
+    "record": "pass",
+    "not-copied": "pass",
+    "responsive": "pass",
+    "arabic": "pass",
+    "quality": "held"
+   }
+  },
+  {
+   "id": "charts.heat-grid",
+   "kind": "ui-elements",
+   "family": "heatmaps",
+   "madeBy": "code: packages/ui-library/src/elements/charts",
+   "path": [
+    "code:ui-library"
+   ],
+   "madeAt": "2026-12-21",
+   "costUsd": 0,
+   "inputs": [],
+   "licence": "ours-never-sold",
+   "checks": {
+    "ui-bans": "pass",
+    "record": "pass",
+    "not-copied": "pass",
+    "responsive": "pass",
+    "arabic": "pass",
+    "quality": "held"
+   }
+  },
+  {
+   "id": "charts.bubble-scatter",
+   "kind": "ui-elements",
+   "family": "scatter-charts",
+   "madeBy": "code: packages/ui-library/src/elements/charts",
+   "path": [
+    "code:ui-library"
+   ],
+   "madeAt": "2026-12-21",
+   "costUsd": 0,
+   "inputs": [],
+   "licence": "ours-never-sold",
+   "checks": {
+    "ui-bans": "pass",
+    "record": "pass",
+    "not-copied": "pass",
+    "responsive": "pass",
+    "arabic": "pass",
+    "quality": "held"
+   }
+  },
+  {
+   "id": "charts.radar-chart",
+   "kind": "ui-elements",
+   "family": "radar-charts",
+   "madeBy": "code: packages/ui-library/src/elements/charts",
+   "path": [
+    "code:ui-library"
+   ],
+   "madeAt": "2026-12-21",
+   "costUsd": 0,
+   "inputs": [],
+   "licence": "ours-never-sold",
+   "checks": {
+    "ui-bans": "pass",
+    "record": "pass",
+    "not-copied": "pass",
+    "responsive": "pass",
+    "arabic": "pass",
+    "quality": "held"
+   }
+  }
+ ]
+}

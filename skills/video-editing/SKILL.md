@@ -146,6 +146,8 @@ LEDGER 4a).
 - [Diagnosis: sound](diagnosis-sound.md): read for sound faults.
 - [Worked decisions](worked-decisions.md): read for models 1 to 5.
 - [More worked decisions](worked-decisions-2.md): read for models 6 to 10.
+- [Edit bench steps](edit-bench-steps.md): read to freeze, join, clean a
+  voice or key a screen on our own bench.
 - [Tool map](tool-map.md): read when the client's own editor works in a
   named application.
 - [Pro Tools and Audition](daw-control-names.md): read when the sound

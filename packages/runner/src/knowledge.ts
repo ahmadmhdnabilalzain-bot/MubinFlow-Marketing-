@@ -11,10 +11,10 @@ import { INDEX_DIR, indexPath } from "../../../tools/lib/knowledge-index.mjs";
 import { passes, type Filter, type Meta }
   from "../../../tools/lib/knowledge-meta.mjs";
 import { corpusLookup } from "../../../tools/lib/retrieval-corpus.mjs";
-import { rerankHits, type RerankInfo }
-  from "../../../tools/lib/rerank-client.mjs";
-import { denseKit, hybridCandidates, type DenseInfo }
-  from "../../../tools/lib/hybrid.mjs";
+import type { RerankInfo } from "../../../tools/lib/rerank-client.mjs";
+import { denseKit, type DenseInfo } from "../../../tools/lib/hybrid.mjs";
+import { WEAK_LINE, agenticSearch, type StepContext }
+  from "../../../tools/lib/search-loop.mjs";
 import type { AgentPack } from "./definition";
 
 /** The pack that holds the agent's own role file. */
@@ -46,10 +46,14 @@ function cut(text: string, entry: IndexFile, at: string): string[] {
   return lines;
 }
 
+/** The pack's key in the index: its folder from `skills/`, so a pack
+ * held under a folder is `external/<id>` where its id is `<id>`. */
+const keyOf = (root: string, pack: AgentPack): string => path.relative(
+  path.join(root, "skills"), pack.dir).split(path.sep).join("/");
+
 /** The sections of one pack, from its index and its files. */
 export function packSections(root: string, pack: AgentPack): Section[] {
-  const key = path.relative(path.join(root, "skills"), pack.dir)
-    .split(path.sep).join("/");
+  const key = keyOf(root, pack);
   const file = path.join(root, indexPath(key));
   if (!existsSync(file)) {
     throw new KnowledgeRefusal(`no knowledge index for ${pack.id}; run npm `
@@ -90,10 +94,13 @@ export function roleSections(body: string): Section[] {
 
 /** Gives each section its id, metadata and free label, read from the
  * same index by the shared corpus (tools/lib/retrieval-corpus.mjs). */
-function labelled(root: string, secs: Section[]): Section[] {
+function labelled(root: string, pack: AgentPack, secs: Section[]):
+  Section[] {
   const by = corpusLookup(root);
+  // the corpus names a section by its pack's key, the model by its id
+  const key = keyOf(root, pack);
   return secs.map((s) => {
-    const d = by.get(`${s.path}:${s.start}`);
+    const d = by.get(`${key}${s.path.slice(pack.id.length)}:${s.start}`);
     return d ? { ...s, id: d.id, meta: d.meta, label: d.label,
       esha: d.esha } : s;
   });
@@ -120,19 +127,28 @@ export class Knowledge {
   /** Whether the meaning search was fused in, and why not. */
   dense: DenseInfo | undefined;
   private readonly root: string;
+  private ctx: StepContext = {};
 
   constructor(root: string, packs: AgentPack[], roleBody: string,
     rerankCache: Map<string, number> = new Map()) {
     this.cache = rerankCache;
     this.root = root;
+    const shut: string[] = [];
     const docs = packs.flatMap((p) => {
       const k = `${root}\u0000${p.dir}`;
-      const got = CACHE.get(k) ?? labelled(root, packSections(root, p));
+      // cached whole: a pack's hidden files belong to the job, not to it
+      const { hide: _open, ...whole } = p;
+      const got = CACHE.get(k) ?? labelled(root, p, packSections(root,
+        whole));
       CACHE.set(k, got);
-      return got;
+      if (!p.hide) return got;
+      const rel = (s: Section) => s.path.slice(p.id.length + 1);
+      shut.push(...new Set(got.filter((s) => p.hide?.(rel(s)))
+        .map((s) => s.path)));
+      return got.filter((s) => !p.hide?.(rel(s)));
     });
     const key = `${root}\u0000${packs.map((p) => p.dir).join("\u0001")}`
-      + `\u0000${roleBody}`;
+      + `\u0000${shut.sort().join("\u0001")}\u0000${roleBody}`;
     let built = INDEX.get(key);
     if (!built) {
       const all = [...docs, ...roleSections(roleBody)];
@@ -142,6 +158,10 @@ export class Knowledge {
     this.docs = built.docs;
     this.bm = built.bm;
   }
+
+  /** What the step knows of itself (its artifact, name, step, sector),
+   * from which the agent's searches are rewritten. */
+  setStepContext(c: StepContext): void { this.ctx = c; }
 
   /** The files a search has put in front of the model. */
   filesHit(): string[] { return [...this.hits_].sort(); }
@@ -158,8 +178,11 @@ export class Knowledge {
    * order and the step give (service, segment, channel, asset kind). */
   setScope(f: Filter | undefined): void { this.scope = f; }
 
-  private keep = (s: Section): boolean => !s.meta || !this.scope
-    || passes(s.meta, this.scope);
+  // a section of a pack with no metadata is closed to any scope: only
+  // the agent's own role file has none by design
+  private keep = (s: Section): boolean => !this.scope
+    || (s.meta ? passes(s.meta, this.scope)
+      : s.path.startsWith(`${ROLE_PACK}/`));
 
   private seen(d: Section): void {
     this.hits_.add(d.path);
@@ -207,9 +230,11 @@ export class Knowledge {
       8)), query);
   }
 
-  /** The same, with the meaning search fused in and the best 30
-   * put in the reranker's order. A stage whose runtime or index is
-   * missing is skipped; `dense` and `rerank` say why. */
+  /** The agent's search: the ask and up to three rewrites from the
+   * synonym map and the step's own words, by words and by meaning,
+   * fused, the best 50 reranked against the ask. A stage whose runtime
+   * or index is missing is skipped; `dense` and `rerank` say why. A weak
+   * best match adds a line telling the agent to ask in other words. */
   async searchRanked(query: string, pack?: string, limit = 5):
     Promise<string> {
     const n = Math.min(Math.max(limit, 1), 8);
@@ -218,13 +243,13 @@ export class Knowledge {
     if (pack && where.length === 0) {
       throw new KnowledgeRefusal(`no such skill: ${pack}`);
     }
-    const h = await hybridCandidates(query, { docs: where,
+    const r = await agenticSearch(query, { docs: where,
       bm: pack ? new Bm25(where) : this.bm, keep: this.keep,
-      kit: denseKit(this.root), cache: this.cache });
-    this.dense = h.dense;
-    const r = await rerankHits(query, h.hits, { cache: this.cache });
+      kit: denseKit(this.root), cache: this.cache, ctx: this.ctx });
+    this.dense = r.dense;
     this.rerank = r.rerank;
-    return this.render(r.hits.slice(0, n), query);
+    const text = this.render(r.hits.slice(0, n), query);
+    return r.weak ? `${text}\n\n${WEAK_LINE}` : text;
   }
 }
 

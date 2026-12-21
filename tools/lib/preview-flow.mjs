@@ -63,7 +63,8 @@ export function headlinesOf(c) {
 export function previewLines(doc, concepts = []) {
   const rows = list(doc?.body?.previews);
   const ok = rows.filter((p) => p.outcome === 'passed');
-  const held = rows.filter((p) => p.outcome !== 'passed');
+  const wait = rows.filter((p) => p.outcome === 'awaiting-owner');
+  const held = rows.filter((p) => p.outcome === 'held');
   const by = (id) => list(concepts).find((c) => c.id === id);
   return ['Previews that passed the floor gate (one image each, English '
     + 'only; the Arabic headlines are the text beside it):',
@@ -75,6 +76,10 @@ export function previewLines(doc, concepts = []) {
         .join(' | ')}`] : [])];
   }),
   ...(ok.length === 0 ? ['  none'] : []), '',
+  ...(wait.length === 0 ? [] : ['Awaiting the owner (no model judged them; '
+    + 'hard checks ran):', ...wait.map((p) => `  ${p.concept}: ${p.headline}`
+    + `\n    image: ${p.image}\n    checks: ${list(p.hardChecks).join(' | ')}`),
+  '']),
   ...(held.length === 0 ? [] : ['Held, not shown:',
     ...held.map((p) => `  ${p.concept}: ${p.headline}: ${
       list(p.reasons).join('; ')}`)])];
@@ -95,7 +100,13 @@ export function signoffPreviewProblems(order, body, read = readText) {
     return ['sign-off: no concept preview stands for these five; run make '
       + 'concept-preview (LEDGER 4qe: no preview, no sign-off)'];
   }
-  const ok = passedIds(previewOf(order, read).doc);
+  const doc = previewOf(order, read).doc;
+  const ok = passedIds(doc);
+  if (list(doc?.body?.previews).some((p) => p.outcome
+    === 'awaiting-owner')) {
+    return ['sign-off: a concept preview still awaits the owner; no model '
+      + 'judges it (4xe), the owner answers with owner-answer'];
+  }
   return ok.length > 0 ? [] : ['sign-off: no preview passed the floor '
     + 'gate; the concepts go back before any picture call'];
 }

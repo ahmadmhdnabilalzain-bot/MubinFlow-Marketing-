@@ -245,3 +245,27 @@ quote".
   same audience, same length band; one variable, the form.
 - Arabic: "بارد من جديد؟" passes the Arabic gate (4me); the household address
   needs no gendered verb.
+
+## What the ad-script reading adds, 2026-12-21
+
+[Ad script craft](ad-script-craft.md) holds the order of work; these are
+the points that change a hook.
+
+- A hook runs about 1.5 seconds and is three things that differ: the
+  spoken line, the visual, and an on-screen line of 4 to 6 words [G].
+- **Call-outs** that name the person fast: place plus trade label, a
+  yes-question, if-then, a true surprising result, or no words [G].
+- **Five checks**: the viewer is in it; something is broken; their own
+  words; a question left open; it is about them [G].
+- **Grade** on clear, relevant, new, specific, believable; cut an empty
+  teaser that tells nothing [G].
+- **Three intros on one body**: H1 to H3 over a body that does not
+  change, so the test tells you about the hook [G][Z]. This is the test
+  set of the count rule above, not another count.
+- A recognisable moment beats a clever line: name the problem in the
+  viewer's own words [R][Z]. Never open on the logo or a greeting [X].
+- Seeds for UAE trades are in the [hook bank](hook-starter-bank.md).
+- Sources: `[G]` owner-supplied guide, 2026-12-21; `[Z]`
+  https://zeely.ai/blog/how-to-write-ad-scripts-that-convert/; `[R]`
+  https://www.retiplex.com/blog/ugc-ad-script-guide; `[X]`
+  https://www.arcads.ai/blog/how-to-write-a-video-ad-script

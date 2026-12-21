@@ -2,7 +2,7 @@
  {"dir":"","files":[
   {"file":
    "SKILL.md",
-   "hash":"29c7906597",
+   "hash":"763308c8b1",
    "tags":[
    "read","check","editing","input","sheet","sound","cutting","files"
   ],"sections":[
@@ -280,6 +280,18 @@
    [133,2,"Failure modes"],
    [143,2,"Filter settings read from the vendor (2026-12-14)"],
    [179,2,"Choosing"]
+  ]},
+  {"file":
+   "edit-bench-steps.md",
+   "hash":"5c12a23018",
+   "tags":[
+   "clip","measured","seconds","colour","edit","freeze","join","kind"
+  ],"sections":[
+   [1,1,"Edit bench steps"],
+   [10,2,"freeze"],
+   [24,2,"join"],
+   [41,2,"clean"],
+   [56,2,"key"]
   ]},
   {"file":
    "export-and-delivery.md",

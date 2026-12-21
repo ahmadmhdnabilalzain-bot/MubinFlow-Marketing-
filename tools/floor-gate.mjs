@@ -16,6 +16,7 @@ process.env.MF_USAGE_SERVICE ??= 'website';
 //     [--order order.json]  (its shared context goes to the judge, 4px)
 // MF_JOBS_ROOT names the jobs folder; the job's order file holds the
 // cap. Exit code 3 when the work goes back or is held, 0 when it passes.
+import { OWNER_ONLY } from './lib/judge-by.mjs';
 import fs from 'node:fs';
 import os from 'node:os';
 import path from 'node:path';
@@ -113,6 +114,7 @@ function finish(a, v) {
  * `capturePage(url, out)`, `judge({ task, files })` and `ensure()`. The
  * verdict is returned; the answers are filed beside `a.out`. */
 export async function floorVerdict(a, d = {}) {
+  if (a.judgeBy === 'owner') throw new Error(`floor judge: ${OWNER_ONLY}`);
   if (d.ensure) await d.ensure();
   else await ensureReferences({ pack: ['creative-director'],
     guidelines: true });

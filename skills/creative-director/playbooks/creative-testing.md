@@ -179,3 +179,32 @@ Half a day to plan; a short read-out each cycle.
 - Stopping a test at the first lead.
 - Changing two variables at once.
 - A winner picked on clicks when the objective was sales.
+
+## Script tests: order, structure and names, read 2026-12-21
+
+For a spoken ad or video. The writing side is the Copywriter's
+`ad-script-craft.md`, copywriter.
+
+- **Test one piece at a time, in this order**: persona, angle, offer,
+  format. Change one and hold the rest [G][Z].
+- **Hooks first, as organic trial reels**, before paid money; then take
+  the stronger hook and test the next variable [G].
+- **One concept per ad set, three or more ads** in it, so the platform
+  has a fair field to choose from [G].
+- **Three intros on one body**: H1 to H3 with the offer, the audience,
+  the proof, the ask and the page held the same [G][Z].
+- **One name scheme** for takes and ads: V for a new cut, H for a hook
+  change, C for a body change, for example `cafe-reel-V1-H2-C1` [G].
+- **A change to a live ad is a new ad.** Never delete a loser; its
+  numbers are the record. Pause, do not delete [G].
+- **Refresh a tired ad** with new hooks, a new format or small changes,
+  not a new budget [G].
+- **Judge on a question**, not on a pile: write the hypothesis, the
+  variants and what you will do, before the result [N].
+- Reading the result: the analyst's [test reading][ctr] holds the
+  order, hook rate, hold rate and the turn-off rule.
+- Sources: `[G]` owner-supplied guide, 2026-12-21; `[Z]`
+  https://zeely.ai/blog/how-to-write-ad-scripts-that-convert/; `[N]`
+  https://anubhavbhatt.com/blog/how-to-write-an-ad-script/
+
+[ctr]: ../../marketing-analyst/frameworks/creative-test-reading.md

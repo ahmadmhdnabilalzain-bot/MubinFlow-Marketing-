@@ -25,8 +25,8 @@ export type SocialForm = {
   goal: string;
   /** 1 = 16 pieces a month, 2 = 30 (4wn). */
   package: 1 | 2;
-  /** The first publishing day, a Gulf date, at least 72 hours after
-   * payment (4wm). */
+  /** The first publishing day, a Gulf date, at least 5 UAE working
+   * days after payment (4wm, 4xb). */
   firstDay?: string;
   /** Package 2 only: how the 16 videos split (4wn). */
   videoSplit?: { motion: number; cinematic: number };
@@ -143,7 +143,7 @@ export function checkSocialForm(i: SocialFormInput,
     return bad("bad-package", "choose a package", "package");
   }
   if (i.firstDay !== undefined) {
-    // before payment: 72 hours after now is the earliest it can be
+    // before payment: 5 UAE working days after now is the earliest
     const why = firstDayFault(i.firstDay, floorOf(now), false);
     if (why) return bad("bad-first-day", why, "firstDay");
   }

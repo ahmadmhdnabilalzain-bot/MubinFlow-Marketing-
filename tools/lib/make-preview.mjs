@@ -28,7 +28,7 @@ import { suiteRecordOf } from './visual-flow-council.mjs';
 import { JUDGE, WRITER, writerModel, writerTask } from './preview-prompt.mjs';
 import { imageSeam, previewOne } from './preview-run.mjs';
 import {
-  PREVIEW, recordOf, supersedePreview, tmpDir,
+  PREVIEW, previewOf, recordOf, supersedePreview, tmpDir,
 } from './preview-flow.mjs';
 import { conceptFingerprint } from './step-loop.mjs';
 import { preflightAll, seatFaults } from './preview-preflight.mjs';
@@ -37,6 +37,7 @@ import { wordmarkFile } from './preview-image.mjs';
 import { costLine, estimate, readPrices } from './preview-cost.mjs';
 import { runPool, sizeOf } from './preview-pool.mjs';
 import { previewFactsOf } from './preview-facts.mjs';
+import { assertNoModelJudge, ownerJudges } from './judge-by.mjs';
 import { summaryLines, summaryOf, writeSummary } from './preview-summary.mjs';
 
 const list = (v) => (Array.isArray(v) ? v : []);
@@ -55,10 +56,13 @@ export function seamsOf(order, opts, deps) {
   const gate = deps.floorGate ?? (async (a) => (await import(
     '../floor-gate.mjs')).floorVerdict(a));
   // The judge's seat, metered: its context names the order (am-35).
-  const floor = deps.floor ?? ((a) => meter(JUDGE, () => gate({
-    kind: 'pictures', job: a.job, subject: a.subject, sector: a.sector,
-    round: a.round, ours: a.ours, concept: a.concept, out: a.out,
-    context: withPool(orderContext(order), POOL()) })));
+  const floor = deps.floor ?? ((a) => meter(JUDGE, () => {
+    assertNoModelJudge(order, 'the floor judge');
+    return gate({ judgeBy: order.judgeBy, kind: 'pictures', job: a.job,
+      subject: a.subject, sector: a.sector, round: a.round, ours: a.ours,
+      concept: a.concept, out: a.out,
+      context: withPool(orderContext(order), POOL()) });
+  }));
   return { model, one: deps.previewOne ?? previewOne,
     d: { ask, image, floor } };
 }
@@ -83,7 +87,8 @@ async function factsOf(w, order, opts, deps, model) {
     ? fs.readFileSync(order.businessRead.file, 'utf8') : undefined;
   const limits = await import('../../packages/media-gen/src/'
     + 'prompt-limits.ts');
-  return { order, opts, m, root, model, sector: order.sector ?? sector,
+  return { order, opts, m, root, model, before: previewOf(order)?.doc,
+    sector: order.sector ?? sector,
     job: opts['job-number'], jobsRoot: deps.jobsRoot, judge: judgeOf(),
     docs: path.join(dirOf(deps.file), 'docs'),
     system: buildSystem(WRITER).text,
@@ -148,7 +153,7 @@ export async function makePreview(w, fileName, order, life, deps) {
     return console.log(`PREFLIGHT ${PREVIEW}: ${ready} of ${five.length} `
       + 'ready; no model call, no image call, no judge call');
   }
-  const bad = seatFaults(root);
+  const bad = seatFaults(root, order);
   if (bad.length > 0) return refuse(bad.map((b) => `make-preview: ${b}`));
   const est = costOf(five, i);
   console.log(costLine(est));
@@ -200,13 +205,16 @@ async function fileIt(w, fileName, order, life, k, deps) {
   fs.writeFileSync(k.docFile, json(k.doc));
   order.records.push(k.rec);
   const passed = k.rows.filter((r) => r.outcome === 'passed').length;
-  if (passed > 0) order.signed = [...new Set([...order.signed, PREVIEW])];
+  if (passed > 0 && !ownerJudges(order)) {
+    order.signed = [...new Set([...order.signed, PREVIEW])];
+  }
   await logEvent(w, { kind: 'agent', id: WRITER }, 'version-saved', PREVIEW,
     `${PREVIEW}-v1`, `${WRITER} made ${PREVIEW}: ${passed} of ${
       k.rows.length} passed (USD ${k.cost.toFixed(4)})`);
   deps.write(fileName, order);
   for (const r of k.rows) console.log(`  ${r.concept}: ${r.outcome}${
-    r.outcome === 'held' ? ` (${r.reasons.join('; ').slice(0, 200)})` : ''}`);
+    r.outcome === 'held' ? ` (${r.reasons.join('; ').slice(0, 200)})`
+      : r.outcome === 'awaiting-owner' ? ` (${r.image})` : ''}`);
   console.log(`RECORDED ${PREVIEW} make by ${WRITER}: ${passed} of ${
     k.rows.length} passed (USD ${k.cost.toFixed(4)}); ${rel(k.docFile)}`);
 }

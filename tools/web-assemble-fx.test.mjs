@@ -163,8 +163,11 @@ test('what the bans and the size cap keep out never reaches a block list',
         + `<p>Words</p></div></body></html>`), /not in the catalogue/, id);
     }
     // modes the bans refuse are not offered inside a placeable block
-    const banned = ['typewriter', 'sheen', 'glitch', 'glyphs', 'peel',
-      'confetti', 'beam', 'metal', 'type'];
+    // glyphs (grey columns) and metal (paint over the mount's words) are
+    // offered by the lead's ruling of 21 December; their own tests are
+    // tools/web-parity-enums.test.mjs.
+    const banned = ['typewriter', 'sheen', 'glitch', 'peel',
+      'confetti', 'beam', 'type'];
     for (const [id, d] of cat) {
       if (!SERVED.has(id)) continue;
       for (const v of Object.values(d.props.properties)) {

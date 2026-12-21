@@ -1,6 +1,7 @@
-// The month's rules, one planted fault each (LEDGER 4wm): the 72-hour
-// floor, the calendar spread for both packages, the hashtag limits,
-// the 24-hour window with its 18-hour alert, and the capacity check.
+// The month's rules, one planted fault each (LEDGER 4wm, 4xb): the
+// 5-working-day floor, the calendar spread for both packages, the
+// hashtag limits, the 24-hour window with its 18-hour alert, and the
+// capacity check.
 import { describe, expect, it } from "vitest";
 import {
   addDays, earliestFirstDay, firstDayFault, floorOf, formOf, gulfDay,
@@ -11,43 +12,72 @@ import {
   ALERT_HOURS, capacityOf, deadlineOf, progressOf, queueMonth, workOf,
 } from "../src/social-window";
 import { settleFirstDay } from "../src/social-first-day";
+import {
+  addWorkingDays, isWorkingDay, workingDaysBetween,
+} from "../src/social-work-days";
 import { MIX1, MIX2, monthPieces } from "./social-month-kit";
 
 const PAID = "2026-12-21T08:00:00.000Z";
 
-describe("the 72-hour floor", () => {
-  it("offers the day 72 hours after payment, no earlier", () => {
+describe("the 5-working-day floor", () => {
+  it("offers the day 5 working days after payment, no earlier", () => {
+    // paid Monday 21 Dec 12:00 Gulf: Tue Wed Thu Fri Mon = 28 Dec
     const floor = floorOf(PAID);
-    expect(floor).toBe("2026-12-24T08:00:00.000Z");
-    expect(earliestFirstDay(floor)).toBe("2026-12-24");
-    expect(firstDayFault("2026-12-24", floor, true)).toBeNull();
-    expect(firstDayFault("2026-12-25", floor, true)).toBeNull();
+    expect(floor).toBe("2026-12-27T20:00:00.000Z");
+    expect(earliestFirstDay(floor)).toBe("2026-12-28");
+    expect(firstDayFault("2026-12-28", floor, true)).toBeNull();
+    expect(firstDayFault("2026-12-29", floor, true)).toBeNull();
   });
-  it("planted: a day inside the 72 hours is refused in words", () => {
-    const floor = floorOf(PAID);
-    const why = firstDayFault("2026-12-23", floor, true)!;
-    expect(why).toMatch(/at least 72 hours after your payment/);
-    expect(why).toMatch(/2026-12-24/);
-    expect(firstDayFault("2026-12-21", floor, true)).not.toBeNull();
-  });
-  it("before payment it says 72 hours after you pay", () => {
+  it("planted: a day inside the 5 working days is refused in words",
+    () => {
+      const floor = floorOf(PAID);
+      const why = firstDayFault("2026-12-25", floor, true)!;
+      expect(why).toMatch(/at least 5 working days after your payment/);
+      expect(why).toMatch(/2026-12-28/);
+      expect(firstDayFault("2026-12-21", floor, true)).not.toBeNull();
+      expect(why).not.toMatch(/72/);
+    });
+  it("before payment it says 5 working days after you pay", () => {
     const why = firstDayFault("2026-12-22", floorOf(PAID), false)!;
-    expect(why).toMatch(/72 hours after you pay/);
+    expect(why).toMatch(/5 working days after you pay/);
+    expect(why).not.toMatch(/72/);
   });
   it("planted: a nonsense date is refused", () => {
     expect(firstDayFault("tomorrow", floorOf(PAID), false))
       .toMatch(/calendar/);
   });
-  it("late evening payment pushes the day on (past the last window)",
+  it("counts across a weekend: paid Thursday, the first day is the "
+    + "following Thursday", () => {
+    // Thu 24 Dec 10:00 Gulf: Fri(1) Mon(2) Tue(3) Wed(4) Thu(5)
+    expect(earliestFirstDay(floorOf("2026-12-24T06:00:00Z")))
+      .toBe("2026-12-31");
+  });
+  it("counts across a UAE public holiday: New Year's Day is not a "
+    + "working day", () => {
+    // paid Tue 29 Dec: Wed(1) Thu(2) [Fri 1 Jan holiday] Mon 4(3)
+    // Tue 5(4) Wed 6(5); without the holiday it would be Tue 5
+    expect(addWorkingDays("2026-12-29", 5)).toBe("2027-01-06");
+    expect(isWorkingDay("2027-01-01")).toBe(false);
+    expect(isWorkingDay("2026-12-26")).toBe(false);
+    expect(isWorkingDay("2026-12-27")).toBe(false);
+    expect(isWorkingDay("2026-12-28")).toBe(true);
+    expect(earliestFirstDay(floorOf("2026-12-29T06:00:00Z")))
+      .toBe("2027-01-06");
+  });
+  it("a payment on a weekend counts from the next working day",
     () => {
-      const floor = floorOf("2026-12-21T19:00:00Z"); // 23:00 Gulf + 72 h
-      expect(earliestFirstDay(floor)).toBe("2026-12-25");
+      // Sat 26 Dec: Mon(1) Tue(2) Wed(3) Thu(4) [Fri 1 Jan] Mon 4(5)
+      expect(addWorkingDays("2026-12-26", 5)).toBe("2027-01-04");
     });
   it("a day chosen before paying that is now too early moves", () => {
     expect(settleFirstDay("2026-12-22", PAID))
-      .toEqual({ day: "2026-12-24", moved: true });
+      .toEqual({ day: "2026-12-28", moved: true });
     expect(settleFirstDay("2026-12-30", PAID))
       .toEqual({ day: "2026-12-30", moved: false });
+  });
+  it("working days are counted between two dates", () => {
+    expect(workingDaysBetween("2026-12-21", "2026-12-28")).toBe(5);
+    expect(workingDaysBetween("2026-12-29", "2027-01-06")).toBe(5);
   });
 });
 
@@ -58,9 +88,9 @@ describe("the calendar spread", () => {
       const set = monthPieces(mix);
       expect(set).toHaveLength(n);
       const floor = floorOf(PAID);
-      const slots = planMonth(set, "2026-12-24", floor);
+      const slots = planMonth(set, "2026-12-28", floor);
       const week = (d: string) => Math.floor((Date.parse(d)
-        - Date.parse("2026-12-24")) / (7 * 24 * HOUR));
+        - Date.parse("2026-12-28")) / (7 * 24 * HOUR));
       const perWeek = [0, 1, 2, 3].map((w) => set.filter((_p, i) =>
         week(slots[i]!.day) === w));
       for (const w of perWeek) {
@@ -79,7 +109,7 @@ describe("the calendar spread", () => {
         expect(all.filter((x) => x === f).length)
           .toBe(mix[f as keyof typeof mix]);
       }
-      expect(slots[0]!.day).toBe("2026-12-24");
+      expect(slots[0]!.day).toBe("2026-12-28");
       for (const s of slots) {
         expect(Date.parse(s.publishAt)).toBeGreaterThanOrEqual(
           Date.parse(floor));
@@ -91,7 +121,7 @@ describe("the calendar spread", () => {
   }
   it("times come from each platform's own windows, not one hour", () => {
     const set = monthPieces(MIX2);
-    const slots = planMonth(set, "2026-12-26", floorOf(PAID));
+    const slots = planMonth(set, "2026-12-28", floorOf(PAID));
     const times = new Set(slots.map((s) => s.time));
     expect(times.size).toBeGreaterThan(3);
     slots.forEach((s, i) => {
@@ -223,10 +253,10 @@ describe("capacity before payment", () => {
     const c = capacityOf(PAID, MIX2, { ahead: 100, perHour: 2 });
     expect(c.ok).toBe(false);
     if (!c.ok) {
-      // ready after 62 h: 72 h after that is 2026-12-27 (Gulf) later
-      expect(c.firstDay > "2026-12-24").toBe(true);
+      // ready after 91 h: 5 working days after that is later still
+      expect(c.firstDay > "2026-12-28").toBe(true);
       expect(c.why).toMatch(/100 units of work ahead/);
-      expect(c.why).toMatch(/72 hours after it is ready/);
+      expect(c.why).toMatch(/5 working days after it is ready/);
     }
   });
 });

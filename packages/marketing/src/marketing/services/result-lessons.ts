@@ -15,12 +15,23 @@ import {
   resultRuleRefusal, resultTraitRefusal, type ResultForbidden,
 } from "./result-lessons-guards";
 import {
-  resultTraitKey, resultTraitReadings, type ResultPost, type TraitReading,
+  resultTraitKey, resultTraitReadings, type ResultPost,
+  type TraitReading,
 } from "./result-lessons-trait";
 
-const ART = "content-calendar" as const;
-/** The maker and the reviewer of the artifact read the same lesson. */
-const ROLES = ["social-media-manager", "creative-director"] as const;
+/** Where a service's lessons apply: its artifact, and its maker and
+ * reviewer, who read the same lesson. */
+export type ResultScope = { artifact: MarketingLesson["artifacts"][number];
+  roles: MarketingLesson["roles"] };
+/** The scope of each service whose month report teaches (4wl). */
+export const RESULT_SCOPES = {
+  social: { artifact: "content-calendar", roles: ["social-media-manager",
+    "creative-director"] },
+  ads: { artifact: "campaign-build", roles: ["ppc-specialist",
+    "marketing-analyst"] },
+  search: { artifact: "seo-change-set", roles: ["seo-specialist",
+    "performance-lead"] },
+} as const satisfies Record<string, ResultScope>;
 const PROPOSER = "operations-manager" as const;
 const TAG = "result:v1";
 
@@ -69,15 +80,19 @@ const keyOfLesson = (l: MarketingLesson) => {
     : null;
 };
 
+// a rate with four places, written out (no money here)
+const fixed4 = (x: number) => x.toLocaleString("en", {
+  minimumFractionDigits: 4, maximumFractionDigits: 4, useGrouping: false });
+
 const quote = (r: TraitReading, metric: string) => `${r.dimension}:${
   r.value} on ${r.channel}: ${r.posts} posts, ${r.impressions} impressions, `
-  + `median ${metric} ${r.median.toFixed(4)} against the client's own `
-  + `${r.own.toFixed(4)} (lift ${r.lift})${r.season ? `; ${r.season} `
+  + `median ${metric} ${fixed4(r.median)} against the client's own `
+  + `${fixed4(r.own)} (lift ${r.lift})${r.season ? `; ${r.season} `
     + "period" : ""}`;
 
 export type ResultLessonInput = { client: string; sector: string;
   period: string; at: string; posts: readonly ResultPost[];
-  metric?: string; lowerBetter?: boolean;
+  metric?: string; lowerBetter?: boolean; scope?: ResultScope;
   /** Pack rules for the maker's role that a trait may not break. */
   rules?: readonly ResultForbidden[] };
 
@@ -117,8 +132,13 @@ export function marketingResultLessons(store: MarketingLessonStore,
   const now = new Map(all.filter((r) => r.direction !== "neutral")
     .map((r) => [resultTraitKey(r), r]));
   const own = store.list(i.client);
+  const sc = i.scope ?? RESULT_SCOPES.social;
+  // only this service's lessons, on channels read this period: a month
+  // with no results, or another service's step, judges nothing
+  const read = new Set(i.posts.map((p) => p.channel));
   const mine = own.filter((l) => l.status !== "retired"
-    && keyOfLesson(l) !== null);
+    && keyOfLesson(l) !== null && l.artifacts.includes(sc.artifact)
+    && read.has(parseResultEvidence(l.evidence)!.channel));
   const out: ResultLessonRun = { proposed: [], refreshed: [], refused: [],
     thin: [], retire: [] };
   for (const r of all.filter((x) => x.direction !== "neutral")) {
@@ -139,11 +159,13 @@ export function marketingResultLessons(store: MarketingLessonStore,
 function file(store: MarketingLessonStore, r: TraitReading,
   i: ResultLessonInput, metric: string, own: readonly MarketingLesson[],
   out: ResultLessonRun): void {
+  const sc = i.scope ?? RESULT_SCOPES.social;
   const rule = resultRule(r);
   const evidence = resultEvidence(r, i.sector);
   const lesson: MarketingLesson = { id: marketingKeyedId("lesson",
     i.client, "retro", `${resultTraitKey(r)}@${i.period}`, rule),
-  client: i.client, scope: "client", roles: [...ROLES], artifacts: [ART],
+  client: i.client, scope: "client", roles: [...sc.roles],
+  artifacts: [sc.artifact],
   trigger: "retro", ground: "brief", rule, evidence, quotes: [quote(r,
     metric)], status: "proposed", proposedBy: PROPOSER, createdAt: i.at,
   hits: 0, repeats: 0, held: 0 };

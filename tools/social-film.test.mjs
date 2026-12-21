@@ -57,7 +57,9 @@ test('planted: a writer that never fixes the motion gets the set '
   + 'refused, with nothing made', () => {
   const x = got.stuck;
   assert.equal(x.ok, false);
-  assert.match(x.message, /cannot be made as a video: the component "nope"/);
+  // the reason carries its `motion:` source since the script check joined
+  assert.match(x.message,
+    /cannot be made as a video: motion: the component "nope"/);
   assert.deepEqual([x.repairs, x.pictures, x.renders], [2, 0, 0]);
 });
 test('planted: a post that carries motion is sent back, never rendered',

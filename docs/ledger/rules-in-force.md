@@ -1745,3 +1745,79 @@ LEDGER.md (`node tools/pool.mjs read LEDGER.md`).
   steps. Units: W-CRAFT-PACK slices, W-CONCAT-SURVEY.
 - 4wv: "Keep the 80 characters limit". The 80-character line rule (2026-11-25
   engineering standard) stands.
+- 4ww: "Fine" to a private staging deploy on the existing Render account at the
+  free size, no domain, nothing public; the paid size (Standard, about USD 25 a
+  month) comes back to the owner before launch.
+- 4wx: the client app's visuals (screens, pictures, motion) are made by our own
+  agents through the coded order flow (4lc), from our block library and
+  knowledge pool, to the 4sb pass mark and the 4sd bans, like our own site
+  (4wq). Never drawn by hand or by a side brief. Runs after the builds freeze,
+  beside the own-site order.
+- 4wy: the logo service makes no names, strategy, packaging or digital cards
+  (wallet passes included). Rival rows for those are exceptions of kind
+  `logo-scope`: every row of the card platforms, and the work rows of the
+  naming, strategy and packaging studios (their price rows stay under 4ro). Unit
+  W-LOGO-SCOPE.
+- 4wz: the ads package has no monthly review call or other human call; the
+  client has the live dashboard and the written monthly report. Rival rows for
+  it are exceptions of kind `human-calls`, once the report shows return on spend
+  (unit W-ADS-ROI).
+- 4xa: in the social media packages, after payment the client first gets the
+  month plan (every piece with date, time, hook, caption and hashtags) and the
+  script of every video. Video is made only from an approved script.
+- 4xb: the earliest first publishing day of a social order is 5 UAE working days
+  after payment (Saturday, Sunday and UAE public holidays do not count), in
+  place of the 72 hours of 4wm. The script window of 4xa fits inside it: plan
+  and scripts at once, 2 working days to approve, then the videos are made, then
+  the client reviews the finished content before the...
+- 4xc: nothing connects them from outside the app; the app's own connect button
+  is tested with them in the staging run. Reads against the live account are
+  allowed; no post, connect, move or disconnect without the owner's word.
+- 4xd: the order of work changes: the running units finish and merge, the full
+  suite goes green (4vx), then our own site (mubinflow.ae, order
+  mubinflow-ae-site, 4wq) is made through the coded flow before the Fable pool
+  and whole-code audit. No new build unit starts that is not needed for the site
+  or already running.
+- 4xe: for our own site (order mubinflow-ae-site, 4wq, 4xd) no model judges: no
+  creative director seat mark, no floor judge against rival sites, no pass or
+  reject verdict from any model. The flow still makes the concepts and then the
+  site, runs its hard checks (4sd bans, dead links, covered or unclickable
+  controls, console errors, accessibility, speed), and...
+- 4xf: "and i have gemini key cause you need it". The key is saved as a network
+  secret for the Gemini relay (mf-gemini-relay.mubinflow.workers.dev), sent as
+  Authorization Bearer by the proxy; the relay...
+- 4xg: the address lives only outside the repository (lab/private and the host
+  setting SITE_FORM_INBOX); code reads the setting by name.
+- 4xh: the site's Start button opens the client app on Render, read from the
+  setting SITE_APP_URL (staging today, the live service at launch), never
+  hard-coded.
+- 4xi: "yea all social accounts are mine". The four footer social accounts
+  (shown in Zernio under the owner's company name) are confirmed as the owner's
+  own for mubinflow.ae.
+- 4xj: for order mubinflow-ae-site there is no review window and no
+  silence-means- approve; the owner reviews live as each concept arrives, and
+  the site work starts now, in parallel with the last running units (changes
+  4xd's wait for a green suite, for this order only).
+- 4xk: the mubinflow.ae Insurance Brokers page describes that product from our
+  own-words summary (docs/briefs/site-v3-client/ insurance-brokers.md); the PDF
+  is not committed; no compliance claim, no demo names or figures; its call to
+  action is a walkthrough request through the site form.
+- 4xl: Owner, after the creative director's place in the website flow was
+  explained: "fine move in the regular workflow. we just avoid the judge".
+- 4xm: outside the social packages no step waits on a clock or promises days:
+  work starts the moment payment or the client's approval lands and runs
+  straight through. The client app shows a live progress bar for the build
+  (current step, steps done, time left from measured step times), not dates in
+  days.
+- 4xn: every point is graded twice with file evidence, once for the sites the
+  website service builds for clients and once for our own app and servers:
+  present, partial, missing, or not applicable with the reason. Missing points
+  that apply become build units with tests; the website service gains a check
+  that fails when a built site misses a point it can meet.
+- 4xo: Owner, after reading the mubinflow.ae client brief (version 8 with the
+  answers of 4xg to 4xk): "brief is fine".
+- 4xp: where a checklist point would lower a site's visual quality (motion, 3D,
+  autoplay video, font or DOM limits), the visuals win, built cheaply (late
+  loading, a reduced-motion version). Foreign-law points become UAE practice
+  (4fq). The no-compliance-claim rule stays: we build the practice but never
+  claim compliance; the lead explained why.

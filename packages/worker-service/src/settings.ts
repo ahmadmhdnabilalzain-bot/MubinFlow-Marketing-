@@ -39,6 +39,7 @@ export function serviceSettings(own: Partial<ServiceSettings> = {}):
   const out = { ...SERVICE_DEFAULTS, retryMinutes:
     [...SERVICE_DEFAULTS.retryMinutes] };
   for (const k of Object.keys(own) as (keyof ServiceSettings)[]) {
+    if (!Object.hasOwn(SERVICE_DEFAULTS, k)) continue;
     const v = own[k];
     if (k === "retryMinutes") {
       if (Array.isArray(v) && v.length > 0 && v.every(whole)) {

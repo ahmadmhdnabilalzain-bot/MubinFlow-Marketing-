@@ -34,7 +34,7 @@ export type RunState = {
   warned?: string; readAt?: string;
   /** Clicks and impressions by platform and Gulf day (the cost rule). */
   seen?: Partial<Record<AdsPlatform, Record<string, { clicks: number;
-    impressions: number }>>>;
+    impressions: number; plays3?: number; plays15?: number }>>>;
   paused: Partial<Record<AdsPlatform, { at: string; why: Why;
     spentAed: number; detail?: string }>>;
   /** Days a platform spent above its daily limit: noted, never raised. */
@@ -91,8 +91,12 @@ async function readInsights(c: Ctx, x: AdsPlatform, campaign: string,
     const v = await c.p.run.insights(c.client, c.order, x, campaign, d);
     if (!Number.isInteger(v.clicks) || v.clicks < 0
       || !Number.isInteger(v.impressions) || v.impressions < 0) return;
+    const plays = (n?: number) => Number.isInteger(n) && n! >= 0 ? n
+      : undefined;
     ((c.rs.seen ??= {})[x] ??= {})[d] = { clicks: v.clicks,
-      impressions: v.impressions };
+      impressions: v.impressions,
+      ...(plays(v.plays3) !== undefined ? { plays3: v.plays3! } : {}),
+      ...(plays(v.plays15) !== undefined ? { plays15: v.plays15! } : {}) };
   } catch { /* not read: the cost rule skips this day */ }
 }
 
@@ -165,16 +169,21 @@ async function readAll(c: Ctx): Promise<boolean> {
 async function act(c: Ctx): Promise<boolean> {
   let failed = false;
   const stuck = c.rs.stuck ??= {};
-  for (const pp of live(c)) {
+  // The pauses are made together: a pause waits on the platform's job
+  // (up to 30 seconds), and one slow platform must not hold another
+  // platform's spend open. Each platform keeps its own outcome.
+  const due = live(c).flatMap((pp) => {
     const x = pp.platform;
-    if (!(x in c.rs.days)) continue;
-    const why = reason(c, x, pp);
-    if (!why) continue;
-    try { await stop(c, x, pp, why); delete stuck[x]; } catch {
-      failed = true;
-      stuck[x] = (stuck[x] ?? 0) + 1;
-    }
-  }
+    const why = x in c.rs.days ? reason(c, x, pp) : null;
+    return why ? [{ pp, x, why }] : [];
+  });
+  const done = await Promise.allSettled(due.map(({ pp, x, why }) =>
+    stop(c, x, pp, why)));
+  done.forEach((d, i) => {
+    const x = due[i]!.x;
+    if (d.status === "fulfilled") delete stuck[x];
+    else { failed = true; stuck[x] = (stuck[x] ?? 0) + 1; }
+  });
   const all = spentAll(c.rs);
   if (!c.rs.warned && all < c.cap && all * 100 >= c.cap * 80) {
     try {

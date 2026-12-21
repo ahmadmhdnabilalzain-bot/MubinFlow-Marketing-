@@ -1,0 +1,101 @@
+gs-web-enums: glyph columns, metal paint, squish and scrub, exit prompt
+reach an order (closes BG07b, BG08b, CP06b, CP13c)
+Run: 21 December 2026, headless Chromium (Playwright, software GL), Linux.
+The real assembler on a page that places the five mounts; no model step,
+no fal call, no order: spend USD 0.00. Nothing is judged (4tr).
+Script: node --import tsx tools/live/web-gs-enums/prove.mjs <out-dir>
+
+WHAT CHANGED (the lead ruled yes for all four)
+ bg-retro: kind gains glyphs. The glyph palette was blue; it is now cool
+   grey and paper white (spread of 10 or less per colour, tested). The
+   order's default cell of 3 would draw dust, so a glyph mount starts from
+   the library's own cell size.
+ bg-liquid: kind gains metal. The mask is the mount's own words, set on a
+   canvas in the host's shape (Latin and Arabic faces); no mask file. The
+   words go out of sight but stay for a screen reader. A mount with no
+   words is refused in words.
+ micro-tactile: mode gains squish and scrub. The mount holds its own
+   checkbox or range; the control stands in front, writes to the real
+   input and fires input and change. The input stays in the page, out of
+   the tab order. A mount without that input is refused in words.
+ site-utils: mode gains exit. The mount's words are the prompt, hidden
+   until the pointer heads for the top of the window after a consent
+   choice (the cookie is read fresh); one dialog, a close mark or Escape,
+   once only, never on a touch screen, never on a back gesture. A mount
+   with no words is refused. The close mark is "x" with the label Close;
+   no Arabic word is shipped (4wa), so a mount with its own button uses it.
+ fixtures: tools/live/web-capc-wire/mounts.mjs used metal and glyphs as its
+   refused examples; they are now plasma and rain. The ban list of
+   tools/web-assemble-fx.test.mjs drops glyphs and metal (the ruling).
+ regenerated: org/web-blocks.json, skills/web-blocks, the pool records.
+
+TESTS (fail on the base, pass now)
+ tools/web-parity-enums.test.mjs, 6 tests: base 0 pass (the enums refuse),
+ now all pass. tools/web-assemble-fx.test.mjs, web-orders, web-parity-fx,
+ web-parity-peel: pass.
+
+RUN OUTPUT (1440 and 375 wide, normal and reduced motion)
+assemble ok: true; blocks: 4
+1440 px, normal
+  ok   glyph columns drawn: 56 tones, 9264 lit pixels
+  ok   glyphs stay grey or paper: max spread 12
+  ok   metal, English painted: 29 tones
+  ok   metal, English mounted, words kept: {"state":"mounted","canvas":true,"words":true}
+  ok   metal, Arabic painted: 30 tones
+  ok   metal, Arabic mounted, words kept: {"state":"mounted","canvas":true,"words":true}
+  ok   squish click sets the real checkbox: checked true, change events 1
+  ok   squish keyboard clears it: checked false, change events 2
+  ok   scrub arrows move the real range: value 6, change events 2
+  ok   scrub typed number lands: value 9
+  ok   exit silent before a consent choice: {"hidden":true,"role":null}
+  ok   a back gesture never opens it: {"hidden":true,"role":null}
+  ok   opens once after consent: {"hidden":false,"role":"dialog"}
+  ok   closes with Escape and does not return: {"hidden":true,"role":"dialog"}
+  ok   no console error: 0 
+1440 px, reduced motion
+  ok   glyph columns drawn: 56 tones, 11029 lit pixels
+  ok   glyphs stay grey or paper: max spread 12
+  ok   metal, English painted: 25 tones
+  ok   metal, English mounted, words kept: {"state":"mounted","canvas":true,"words":true}
+  ok   metal, Arabic painted: 26 tones
+  ok   metal, Arabic mounted, words kept: {"state":"mounted","canvas":true,"words":true}
+  ok   squish click sets the real checkbox: checked true, change events 1
+  ok   squish keyboard clears it: checked false, change events 2
+  ok   scrub arrows move the real range: value 6, change events 2
+  ok   scrub typed number lands: value 9
+  ok   exit silent before a consent choice: {"hidden":true,"role":null}
+  ok   a back gesture never opens it: {"hidden":true,"role":null}
+  ok   opens once after consent: {"hidden":false,"role":"dialog"}
+  ok   closes with Escape and does not return: {"hidden":true,"role":"dialog"}
+  ok   no console error: 0 
+375 px, normal
+  ok   glyph columns drawn: 50 tones, 3149 lit pixels
+  ok   glyphs stay grey or paper: max spread 12
+  ok   metal, English painted: 27 tones
+  ok   metal, English mounted, words kept: {"state":"mounted","canvas":true,"words":true}
+  ok   metal, Arabic painted: 32 tones
+  ok   metal, Arabic mounted, words kept: {"state":"mounted","canvas":true,"words":true}
+  ok   squish click sets the real checkbox: checked true, change events 1
+  ok   squish keyboard clears it: checked false, change events 2
+  ok   scrub arrows move the real range: value 6, change events 2
+  ok   scrub typed number lands: value 9
+  ok   exit silent before a consent choice: {"hidden":true,"role":null}
+  ok   a back gesture never opens it: {"hidden":true,"role":null}
+  ok   a touch screen is never asked: {"hidden":true,"role":null}
+  ok   no console error: 0 
+375 px, reduced motion
+  ok   glyph columns drawn: 49 tones, 2959 lit pixels
+  ok   glyphs stay grey or paper: max spread 12
+  ok   metal, English painted: 26 tones
+  ok   metal, English mounted, words kept: {"state":"mounted","canvas":true,"words":true}
+  ok   metal, Arabic painted: 26 tones
+  ok   metal, Arabic mounted, words kept: {"state":"mounted","canvas":true,"words":true}
+  ok   squish click sets the real checkbox: checked true, change events 1
+  ok   squish keyboard clears it: checked false, change events 2
+  ok   scrub arrows move the real range: value 6, change events 2
+  ok   scrub typed number lands: value 9
+  ok   exit silent before a consent choice: {"hidden":true,"role":null}
+  ok   a back gesture never opens it: {"hidden":true,"role":null}
+  ok   a touch screen is never asked: {"hidden":true,"role":null}
+  ok   no console error: 0 
+all checks passed

@@ -47,15 +47,18 @@ Use for: A lit 3D object over the picture, filmed by a moving camera: a model
 orbiting, pushing in or flying a curved path through keys. The order renders
 the shot with the 3D engine and this plays the frames with their alpha.
 Never for: A model the list does not name; type longer than 24 letters; a shot
-that must show the brand's real product (a supplied picture does that).
+that must show the brand's real product (a supplied picture does that). A
+client's own model is subject "file" with its id.
 Languages: en and ar.
 
 Properties:
 
-- `subject` (one of bottle | sculpture | block | text, required): What stands
-  in the shot.
+- `subject` (one of bottle | sculpture | block | text | file, required): What
+  stands in the shot.
 - `text` (text, optional): For subject text: the line to extrude, up to 24
   letters, one line.
+- `file` (text, optional): For subject file: the id of the client's own GLB
+  kept with the order.
 - `lang` (one of en | ar, default "en"): For subject text: en or ar (Arabic
   keeps its joins).
 - `flight` (one of orbit | push | spline | still, default "orbit"): The

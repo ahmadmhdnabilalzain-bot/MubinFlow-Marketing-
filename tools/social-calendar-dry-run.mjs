@@ -26,6 +26,8 @@ import { queuedMessages }
   from '../packages/worker-service/src/client-messages.ts';
 import { capacityOf }
   from '../packages/worker-service/src/social-window.ts';
+import { floorOf }
+  from '../packages/worker-service/src/social-calendar.ts';
 import { CLIENT } from '../packages/pilot/tests/kit.ts';
 
 const root = path.resolve(import.meta.dirname, '..');
@@ -129,7 +131,7 @@ out('window', { paidAt: mk.paidAt, deadline: mk.deadline,
   hoursToDeadline: (Date.parse(mk.deadline) - Date.parse(mk.paidAt))
     / HOUR, made: mk.made, total: mk.total, shownAt: mk.shownAt });
 out('first-day', rec.firstDay);
-const floor = T_PAID + 72 * HOUR;
+const floor = Date.parse(floorOf(iso(T_PAID)));
 const week = (d) => Math.floor((Date.parse(d) - Date.parse(rec.firstDay))
   / (7 * 24 * HOUR));
 console.log('\nid  platform   form       day         time  hashtags');
@@ -144,7 +146,7 @@ const total = Object.fromEntries(Object.keys(LETTER).map((f) => [f,
   rec.pieces.filter((p) => p.form === f).length]));
 out('\ntotals', total);
 out('weekly mix (S static, K carousel, M motion, C cinematic)', mix);
-out('first slot not before payment + 72 h', rec.pieces.every((p) =>
+out('first slot not before payment + 5 working days', rec.pieces.every((p) =>
   Date.parse(p.publishAt) >= floor));
 out('floor', iso(floor));
 out('first post', rec.pieces.map((p) => p.publishAt).sort()[0]);

@@ -6,37 +6,37 @@ measured.
 
 ## What was upgraded (from git)
 
-135 commits touched the pool's map, scope, cards or door in the last day:
-- Fix suite 3e: held ads line, gen-loop lists, period names, Python env note
-- Regenerate after chain-e web segment, video-acting follow-up and capacity r2
-- Regenerate after pack-30 r2, result lessons, film review r2 and NB3 addendum
-- Record ingests of Muse prompting, short-film concepts and performance
-  prompts
-- Bring the web segment under its cap: shorter lines for the cursor, fx and
-  scroll blocks
-- Ledger 4wv: keep the 80-character limit
-- Regenerate after the logo r2, calendar r3 and NB3 guide merges; ingest
-  merged judging.md
-- Route Nano Banana 3 techniques to every service; add layered web art and
-  carousel set rules
-- Cinematic reel film at the card rate (0.20 a second), with a rate test
-- Wrap long ingest lines
-- Bring Nano Banana 3 prompting knowledge to current best practice
-- W-PACK-30: social packages 16 and 30 a month across the packs
+179 commits touched the pool's map, scope, cards or door in the last day:
+- Merge gs-film-finish and camera-colour; LEDGER 4xg-4xj (site answers, start
+  now)
+- Brief w-own-site-3 for 4xe (owner judges); LEDGER 4xf Gemini key saved
+- LEDGER 4xe: the owner judges mubinflow.ae; brief w-own-site-3 rewritten
+- Merge fixes: separate CAM tests, declared craft key, regenerate, retrieval
+  wording
+- Merge w-ads-roi; LEDGER 4xd site first
+- Merge w-review-seo-ads r5; LEDGER 4xc
+- W-AD-SCRIPTS: shorten the reel text; one source of truth for plan shapes
+- Merge sfx-music, plan-trace, gs-lib-3d, gs-web-enums, gs-lib-ui,
+  gs-lib-charts, gs-web-b, result-lessons r2; regen; proof fields as paths
+- Merge w-logo-scope, w-ad-scripts r2; regen
+- gs-web-enums: glyph columns, metal paint, squish and scrub, exit prompt
+  reach an order
+- Merge craft cgi-vfx; LEDGER 4wz, 4xa, 4xb; briefs W-ADS-ROI, W-SCRIPT-FIRST
+- Grow the env-scene library: oasis, creek, fort, gallery sets (gs-lib-3d)
 
-Ingest journal: 50 ingests on 2026-12-20, 2026-12-21.
+Ingest journal: 62 ingests on 2026-12-20, 2026-12-21.
 
 ## What it includes
 
-3565 sources, 18947 KB.
+3568 sources, 18968 KB.
 
 | segment | sources | size |
 | --- | --- | --- |
 | rules | 28 | 222 KB |
-| craft | 904 | 6010 KB |
+| craft | 905 | 6020 KB |
 | taste | 140 | 387 KB |
-| studies | 2252 | 10965 KB |
-| review-bar | 207 | 1145 KB |
+| studies | 2253 | 10973 KB |
+| review-bar | 208 | 1148 KB |
 | order-steps | 34 | 217 KB |
 
 - rules: Ban lists, standards and owner rules binding every output
@@ -48,7 +48,7 @@ Ingest journal: 50 ingests on 2026-12-20, 2026-12-21.
 
 ## Common knowledge copied into it
 
-1776 sources (10534 KB) are common to every service and copied into this one;
+1779 sources (10555 KB) are common to every service and copied into this one;
 1462 (6874 KB) are shared with some services; 327 (1555 KB) are this service's
 own.
 - docs/standards/judge-standards.md (146 KB)
@@ -69,10 +69,10 @@ cached prefix; a seat with a shell may open a segment or read a source.
 
 | step | size | tokens (about) |
 | --- | --- | --- |
-| make | 321 KB | 82264 |
-| review | 236 KB | 60474 |
+| make | 321 KB | 82297 |
+| review | 236 KB | 60506 |
 | plan | 196 KB | 50133 |
-| study | 485 KB | 124197 |
+| study | 485 KB | 124230 |
 | all | 191 KB | 49007 |
 
 - make opens: rules, craft, taste

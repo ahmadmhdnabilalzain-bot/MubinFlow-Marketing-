@@ -1,0 +1,85 @@
+// The real doors of the film's assembly (social-genfilm-assemble.mjs):
+// the beats of a bed (packages/edit beat grid, local), a shot fitted to
+// a length by ffmpeg, the cuts found in a film, and the captions (local
+// faster-whisper words -> pysubs2 ASS -> burned in by ffmpeg, the film's
+// own sound copied). `o.words` replaces the transcription by a saved
+// word list (tests and offline proofs only). Run under tsx.
+import fs from 'node:fs';
+import path from 'node:path';
+import { spawnSync } from 'node:child_process';
+import { readBeats } from './beat-cuts.mjs';
+import { DEFAULT_MODEL } from './captions-spec.mjs';
+import { groupWords, readingFaults } from './captions-cues.mjs';
+import { pythonOf, sizeOf, writeSubtitles } from './captions-run.mjs';
+import { FONTS_DIR, RATIOS, ratioOf } from './captions-spec.mjs';
+
+const root = new URL('../../', import.meta.url).href;
+const ffmpeg = (args) => {
+  const r = spawnSync('ffmpeg', ['-y', '-v', 'error', ...args],
+    { encoding: 'utf8' });
+  if (r.status !== 0) throw new Error(`ffmpeg: ${r.stderr.slice(0, 300)}`);
+};
+const esc = (p) => p.replace(/\\/g, '\\\\').replace(/:/g, '\\:')
+  .replace(/'/g, "\\'");
+
+/** `shift`: seconds added to every word (the shot's start in the film). */
+export const shifted = (words, shift) => words.map((w) => ({ ...w,
+  start: Math.round((w.start + shift) * 1000) / 1000,
+  end: Math.round((w.end + shift) * 1000) / 1000 }));
+
+async function wordsOf({ source, lang, o, dir }) {
+  if (o.words) return { words: o.words, engine: 'recorded' };
+  const wav = path.join(dir, `.say-${path.basename(source)}.wav`);
+  ffmpeg(['-i', source, '-vn', '-ac', '1', '-ar', '16000', wav]);
+  try {
+    const cap = await import(new URL('packages/captions/src/index.ts',
+      root).href);
+    return await cap.transcribe(wav, lang, { engine: 'faster-whisper',
+      model: o.model ?? DEFAULT_MODEL, python: pythonOf() });
+  } finally { fs.rmSync(wav, { force: true }); }
+}
+
+/** The ASS burned onto `film` as `out`; the picture is re-encoded, the
+ * film's own sound is copied (its loudness is kept as set). */
+function burnOn({ film, ass, out }) {
+  const vf = `ass=filename='${esc(ass)}':fontsdir='${esc(FONTS_DIR)}'`;
+  ffmpeg(['-i', film, '-vf', vf, '-c:v', 'libx264', '-crf', '18',
+    '-pix_fmt', 'yuv420p', '-c:a', 'copy', '-movflags', '+faststart',
+    out]);
+}
+
+/** `o`: { words?, model? }. */
+export function assemblePorts(o = {}) {
+  return {
+    beats: (file) => readBeats(file),
+    /** The shot made exactly `secs` long: its last frame is held when it
+     * is short, its end dropped when it is long; sound padded or cut. */
+    async fitShot(file, out, secs) {
+      ffmpeg(['-i', file, '-vf', 'tpad=stop_mode=clone:stop_duration=2',
+        '-af', 'apad=pad_dur=2', '-t', String(secs), '-c:v', 'libx264',
+        '-pix_fmt', 'yuv420p', '-c:a', 'aac', out]);
+    },
+    /** Times, in seconds, where the picture of `file` cuts. */
+    async cutTimes(file) {
+      const ed = await import(new URL('packages/edit/src/beat-check.ts',
+        root).href);
+      return (await ed.cutFrames(file, 30)).map((f) => f / 30);
+    },
+    async captions({ source, start, lang, film, out, dir, id }) {
+      const got = await wordsOf({ source, lang, o, dir });
+      if (!got.words.length) throw new Error('no speech was heard in the '
+        + 'spoken shot; the captions would be empty');
+      const cues = groupWords(shifted(got.words, start));
+      const ratio = ratioOf(...Object.values(sizeOf(film))) ?? '9:16';
+      const base = path.join(dir, `${id}-captions`);
+      const sub = writeSubtitles({ cues, lang, ratio, srt: `${base}.srt`,
+        ass: `${base}.ass`, tmp: dir });
+      burnOn({ film, ass: `${base}.ass`, out });
+      return { engine: got.engine, words: got.words.length,
+        captions: cues.length, ratio: RATIOS[ratio] ? ratio : '9:16',
+        readingFaults: readingFaults(cues),
+        subtitleWriter: `pysubs2 ${sub.pysubs2}`,
+        files: [`${id}-captions.srt`, `${id}-captions.ass`] };
+    },
+  };
+}

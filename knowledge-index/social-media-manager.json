@@ -2329,9 +2329,9 @@
   ]},
   {"file":
    "generated-film-for-reels.md",
-   "hash":"6e7ebde0a9",
+   "hash":"a117f4cd43",
    "tags":[
-   "shots","film","seconds","line","scene","speaker","words","silent"
+   "shots","film","seconds","line","scene","words","speaker","person"
   ],"sections":[
    [1,1,"Generated film for reels and stories (the film ask)"]
   ]},
@@ -2980,22 +2980,22 @@
   ]},
   {"file":
    "video-brief.md",
-   "hash":"92972adcfa",
+   "hash":"80b71ab072",
    "tags":[
-   "brief","platform","reel","claims","length","minutes","frame","hook"
+   "brief","length","list","platform","reel","sound","claims","craft"
   ],"sections":[
    [1,1,"Playbook: brief a short-form video or reel"],
    [3,2,"Trigger"],
    [11,2,"Inputs"],
    [17,2,"Steps"],
-   [66,2,"Decision points"],
-   [78,2,"Quality gate"],
-   [83,2,"Failure modes"],
-   [90,2,"Effort"],
-   [94,2,"Platform facts to put in the spec (read 2026-12-14)"],
-   [105,2,"Advanced method: the brief test"],
-   [113,2,"Traps"],
-   [121,2,"Choosing (additional)"]
+   [82,2,"Decision points"],
+   [94,2,"Quality gate"],
+   [99,2,"Failure modes"],
+   [106,2,"Effort"],
+   [110,2,"Platform facts to put in the spec (read 2026-12-14)"],
+   [121,2,"Advanced method: the brief test"],
+   [129,2,"Traps"],
+   [137,2,"Choosing (additional)"]
   ]},
   {"file":
    "weekly-report.md",

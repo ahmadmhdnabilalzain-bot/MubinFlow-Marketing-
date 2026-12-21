@@ -3,8 +3,10 @@
 // whole month is due within 24 hours of payment. The owner is alerted
 // at 18 hours if any piece is not made; the client sees an honest
 // status. Before payment the queue is checked: when it cannot meet 24
-// hours for this order, the earliest first day that still keeps 72
-// hours after the month is ready is offered, and why is recorded.
+// hours for this order, the earliest first day that still keeps 5 UAE
+// working days after the month is ready is offered, and why is
+// recorded. A video is not part of the 24 hours until its script is
+// approved (LEDGER 4xa): its own making starts then.
 import {
   earliestFirstDay, floorOf, FORMS, HOUR, type Mix,
 } from "./social-calendar";
@@ -60,8 +62,8 @@ export type Capacity = { ok: true; readyAt: string } | { ok: false;
   readyAt: string; firstDay: string; why: string };
 
 /** Whether the queue can make `count` pieces within 24 hours of `now`;
- * when it cannot, the earliest first day that keeps 72 hours after the
- * month is ready, and the reason, to be recorded. */
+ * when it cannot, the earliest first day that keeps 5 working days
+ * after the month is ready, and the reason, to be recorded. */
 export function capacityOf(now: string, mix: Mix | number, load: Load):
   Capacity {
   const work = workOf(mix);
@@ -73,5 +75,6 @@ export function capacityOf(now: string, mix: Mix | number, load: Load):
   return { ok: false, readyAt, firstDay, why: `the queue holds `
     + `${load.ahead} units of work ahead of this order's ${work}; at `
     + `${load.perHour} an hour the month is ready after ${hours} hours, `
-    + `so the first day is ${firstDay}, 72 hours after it is ready` };
+    + `so the first day is ${firstDay}, 5 working days after it is `
+    + "ready" };
 }

@@ -42,10 +42,18 @@ export type CleanPlan = { move: WorkFile[]; keep: string[];
 /** What would move: pure, from the files, the months and the use. */
 export function planClean(files: WorkFile[], months: MonthRow[],
   used: number, o: CleanOptions = {}): CleanPlan {
-  const keep = o.keepMonths ?? CLEAN_DEFAULTS.keepMonths;
-  const high = o.highWaterBytes ?? CLEAN_DEFAULTS.highWaterBytes;
-  const approved = months.filter((m) => m.approvedAt !== null)
-    .sort((a, b) => b.approvedAt!.localeCompare(a.approvedAt!));
+  const keep = Number.isInteger(o.keepMonths) && o.keepMonths! >= 0
+    ? o.keepMonths! : CLEAN_DEFAULTS.keepMonths;
+  const high = Number.isFinite(o.highWaterBytes) && o.highWaterBytes! > 0
+    ? o.highWaterBytes! : CLEAN_DEFAULTS.highWaterBytes;
+  // one row a month; a month with any open row is not approved
+  const open = new Set(months.filter((m) => m.approvedAt === null)
+    .map((m) => m.month));
+  const seen = new Set<string>();
+  const approved = months.filter((m) => m.approvedAt !== null
+    && !open.has(m.month) && !seen.has(m.month) && seen.add(m.month))
+    .sort((a, b) => Date.parse(b.approvedAt!) - Date.parse(a.approvedAt!)
+      || a.month.localeCompare(b.month));
   const kept = approved.slice(0, Math.max(0, keep)).map((m) => m.month);
   const older = approved.slice(Math.max(0, keep)).map((m) => m.month);
   // under pressure the kept months go too, oldest of them last

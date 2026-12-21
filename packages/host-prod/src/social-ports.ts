@@ -104,7 +104,12 @@ export function socialBookPorts(h: ProdHost, base?: Wiring,
     return r.ok && r.record.service === SOCIAL_SERVICE
       ? r.record : undefined;
   };
-  return { makeSet: seams.makeSet, senior: seams.senior,
+  return { makeSet: seams.makeSet,
+    // script-first (4xa): used once the seams carry them
+    ...(seams.makePlan ? { makePlan: seams.makePlan } : {}),
+    ...(seams.makeVideo ? { makeVideo: seams.makeVideo } : {}),
+    ...(seams.checkScript ? { checkScript: seams.checkScript } : {}),
+    senior: seams.senior,
     repair: seams.repair, revise: seams.revise, deliver: seams.deliver,
     acts: acts.acts, settle: acts.settle,
     bestHours: acts.bestHours!,

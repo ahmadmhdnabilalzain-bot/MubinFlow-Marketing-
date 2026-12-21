@@ -1,0 +1,26 @@
+gs-lib-charts proof (21 December 2026) - row website.horizonx.cap54
+
+Built: packages/ui-library/src/elements/charts: 13 chart elements in
+12 families (bar-charts, bullet-charts, funnels, stacked-charts,
+line-charts, area-charts, sparklines, donut-charts, gauges, heatmaps,
+scatter-charts, radar-charts). Each says its figures in a table for a
+screen reader, reads right to left, uses Western digits, has no money.
+Records: org/element-library/ui-elements-gaplib-charts.json (13).
+
+Live runs today, real tools:
+1. Real Chromium checks (bans, Arabic, 390 and 1440, light and dark,
+   reduced motion, planted faults): 13 records written, 0 reasons.
+   Command: node --import tsx packages/ui-library/src/elements/charts/records.ts
+2. Pictures: docs/verification/gap-lib-charts/charts-en-light.png and
+   charts-ar-dark.png (made by kit-sheet.ts). Not called good (4tr).
+3. The maker's real path: run.mjs, output in
+   docs/verification/gap-lib-charts/output.txt. A concept asking for
+   family donut-charts or line-charts is handed charts.donut-chart and
+   charts.line-chart through website-concept-pictures; a made-up family
+   is refused with the list, which now holds the 12 chart families.
+
+Tests: vitest src/elements: 4 files, 120 passed (charts.test.tsx adds
+the maths, the table, Arabic digits, no money and the picker).
+tsc --noEmit clean; check-lines ok; pool ingest-check ok.
+Quality stays held (judging waits for green, 4vx).
+Row status: left open, needs judged (built, awaiting the owner's eye).

@@ -84,8 +84,9 @@ export async function markSocialPaid(r: ServiceRecords, client: string,
 let seq = 0;
 /** The client's act on a piece, written by the screen. */
 export async function recordSocialAct(r: ServiceRecords, client: string,
-  order: string, a: { piece: string; kind: "approve" } | { piece: string;
-    kind: "comment"; text: string }, at: string): Promise<string> {
+  order: string, a: { piece: string; kind: "approve" | "script-approve" }
+    | { piece: string; kind: "comment" | "script-edit"; text: string },
+  at: string): Promise<string> {
   const id = `${Date.parse(at)}-${String(++seq).padStart(4, "0")}`;
   await r.put("social-acts", `${key(client, order)}/${id}`,
     { ...a, id, at } satisfies ActRow);
@@ -114,7 +115,8 @@ export { ordersOf as socialOrdersOf };
 
 /** What the order needs of the product beyond its records. */
 export type SocialSeams = Pick<SocialOrderPorts, "makeSet" | "senior"
-  | "repair" | "revise" | "deliver">;
+  | "repair" | "revise" | "deliver" | "makePlan" | "makeVideo"
+  | "checkScript" | "attachFile">;
 
 /** The ports of the job, over records, with the seams injected. */
 export function recordsPorts(r: ServiceRecords, s: SocialSeams):

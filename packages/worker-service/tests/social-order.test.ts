@@ -265,7 +265,7 @@ describe("no message promises a person of ours (4qp)", () => {
     for (const id of socialLineIds()) {
       const w = socialLine(id, { count: 3, day: "d", platform: "p",
         hours: 48, left: 24, by: "b", first: "f", to: "t", time: "9",
-        made: 1, total: 3 });
+        made: 1, total: 3, why: "w" });
       expect(w.en).not.toMatch(person);
       if (!marketingClientLineHeld(`social.lines.${id}`)) {
         expect(w.ar).toMatch(AR);

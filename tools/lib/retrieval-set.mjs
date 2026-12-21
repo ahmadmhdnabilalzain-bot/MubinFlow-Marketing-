@@ -11,6 +11,7 @@ import { Bm25 } from './knowledge-search.mjs';
 import { filterOf, passes } from './knowledge-meta.mjs';
 import { loadCorpus } from './retrieval-corpus.mjs';
 import { hybridCandidates } from './hybrid.mjs';
+import { agenticSearch } from './search-loop.mjs';
 
 const REPO = path.join(path.dirname(fileURLToPath(import.meta.url)),
   '..', '..');
@@ -41,15 +42,17 @@ export function unknownIds(questions, docs) {
     .map((e) => `${q.id}: no such section ${e}`));
 }
 
-const INDEX = new Map();
-/** The BM25 index of the corpus, with or without the free labels. */
+const INDEX = new WeakMap();
+/** The BM25 index of the corpus, with or without the free labels: one
+ * for each array of documents, never one shared by their count. */
 export function indexOf(docs, { label }) {
-  const key = `${docs.length}|${label}`;
-  if (!INDEX.has(key)) {
-    INDEX.set(key, new Bm25(label ? docs : docs.map((d) => ({ ...d,
+  const by = INDEX.get(docs) ?? new Map();
+  INDEX.set(docs, by);
+  if (!by.has(!!label)) {
+    by.set(!!label, new Bm25(label ? docs : docs.map((d) => ({ ...d,
       label: undefined }))));
   }
-  return INDEX.get(key);
+  return by.get(!!label);
 }
 
 /** The filter an order step gives for a question: its service, the
@@ -91,11 +94,13 @@ export function figures(expect, ranked) {
   const at = (k) => mean(expect.map((e) => (ranked.slice(0, k)
     .includes(e) ? 1 : 0)));
   const first = ranked.findIndex((id) => expect.includes(id));
-  return { r3: at(3), r10: at(10), rr: first < 0 ? 0 : 1 / (first + 1) };
+  return { r3: at(3), r5: at(5), r10: at(10),
+    rr: first < 0 ? 0 : 1 / (first + 1) };
 }
 
 const sum = (rows) => ({ n: rows.length, r3: mean(rows.map((r) => r.r3)),
-  r10: mean(rows.map((r) => r.r10)), mrr: mean(rows.map((r) => r.rr)) });
+  r5: mean(rows.map((r) => r.r5)), r10: mean(rows.map((r) => r.r10)),
+  mrr: mean(rows.map((r) => r.rr)) });
 
 /** Scores all questions: { overall, byService, byType, rows }. `o.lists`
  * (id -> ranked section docs) scores lists made elsewhere, such as the
@@ -122,7 +127,8 @@ const pct = (x) => (100 * x).toFixed(1).padStart(5);
 /** The score as text, one line a group. */
 export function report(s, title) {
   const line = (k, v) => `${k.padEnd(18)} n=${String(v.n).padStart(3)}  `
-    + `R@3 ${pct(v.r3)}  R@10 ${pct(v.r10)}  MRR ${v.mrr.toFixed(3)}`;
+    + `R@3 ${pct(v.r3)}  R@5 ${pct(v.r5)}  R@10 ${pct(v.r10)}  `
+    + `MRR ${v.mrr.toFixed(3)}`;
   return [title, line('overall', s.overall),
     ...Object.entries(s.byService).map(([k, v]) => line(k, v)),
     ...Object.entries(s.byType).map(([k, v]) => line(`type ${k}`, v)),
@@ -171,4 +177,32 @@ export async function hybridLists(questions, docs, { rerank, kit }) {
   }
   out.warnings = [...out.warnings];
   return out;
+}
+
+/** What an order step knows of itself, as the loop's rewrites use it:
+ * its service, step kind, channel and asset kind (never the answer). */
+export const ctxFor = (q) => ({ service: q.service, step: q.step,
+  channel: q.filters?.channel, asset: q.filters?.kind });
+
+/** The list every question gets from the agent's search loop. Returns
+ * { lists, weak, tops, ... }: `tops` is the best rerank score of each
+ * question and its first hit's rightness, to place the weak line. */
+export async function agenticLists(questions, docs, { kit, rerank = true,
+  reranker } = {}) {
+  const lists = new Map();
+  const tops = [];
+  const bm = indexOf(docs, { label: true });
+  const cache = new Map();
+  const warnings = new Set();
+  for (const q of questions) {
+    const keep = (d) => passes(d.meta, filterFor(q));
+    const r = await agenticSearch(q.q, { docs, bm, keep, kit, cache,
+      reranker, ctx: ctxFor(q) });
+    if (!r.rerank.used) warnings.add(r.rerank.warning);
+    if (!r.dense.used) warnings.add(r.dense.warning);
+    lists.set(q.id, r.hits.map((h) => h.doc));
+    tops.push({ id: q.id, top: r.top, right: q.expect.includes(
+      r.hits[0]?.doc.id) });
+  }
+  return { lists, tops, warnings: [...warnings] };
 }

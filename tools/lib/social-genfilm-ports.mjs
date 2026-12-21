@@ -13,6 +13,7 @@ import path from 'node:path';
 import { spawnSync } from 'node:child_process';
 import { characterOf, peoplePrompt } from './social-people.mjs';
 import { ONE_FACE } from './social-genfilm-plan.mjs';
+import { planRestyleOp } from './social-genfilm-restyle.mjs';
 import { measureLibsProblem } from './genfilm-needs.mjs';
 import { finishPorts } from './social-genfilm-finish-ports.mjs';
 import { readUsage, readCap, spentUsd, jobDir, withUsage, gatedHttp,
@@ -221,6 +222,22 @@ export async function genFilmPorts(o) {
           bytes: Buffer.from(got.files[0]) };
       });
     },
+    /** A client's clip made again (f-restyle): Muse video-to-video for
+     * a new look, Happy Wan with the clip as motion reference. */
+    async restyle(a) {
+      return loop('film', a.prompt, async (text) => {
+        const op = planned(planRestyleOp(m, check, { ...a, prompt: text }));
+        const room = readCap(jobDir(o.jobsRoot, o.job))
+          - spentUsd(readUsage(jobDir(o.jobsRoot, o.job)));
+        if (op.cost / 1e6 > room) throw new Error('the clip costs '
+          + `${(op.cost / 1e6).toFixed(2)} USD and the order has `
+          + `${room.toFixed(2)} USD left`);
+        const got = await send('social-film-restyle', op);
+        return { content: Buffer.from(got.files[0]), files: [],
+          note: 'the clip made again', costUsd: got.cost / 1e6,
+          bytes: Buffer.from(got.files[0]) };
+      });
+    },
     /** The retry ladder (takes-ladder): the next step for a shot's
      * takes; the ceiling per shot is one dollar of takes. */
     ladder: (takes) => m.nextStep(takes, { total: 1, unit: 'usd' }),
@@ -270,6 +287,10 @@ export async function genFilmPorts(o) {
     },
     async dubRelip({ film, seconds: secs, language, sourceLanguage }) {
       const c = () => ctx();
+      // a film the re-timing model cannot take is refused before the dub
+      // is paid for, not after (media-gen relipFilmCheck)
+      const bad = m.relipFilmCheck(secs);
+      if (bad) throw new Error(bad.message);
       let held;
       const r = await loop('film', m.RELIP_PROMPT, async () => {
         const dub = await metered('social-film-dub', () => m.dubAudio(c(),

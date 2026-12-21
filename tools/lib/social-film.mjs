@@ -11,6 +11,7 @@ import { dialogueFilm } from './social-genfilm-plan.mjs';
 import { filmFaults } from './social-genfilm-long.mjs';
 import { takesText } from './social-genfilm-takes.mjs';
 import { finishText } from './social-genfilm-finish.mjs';
+import { keepTrace, planFaults, traceOf } from './plan-trace.mjs';
 
 export const REAL = { refusal: motionRefusal, render: renderMotion };
 
@@ -18,11 +19,11 @@ export const REAL = { refusal: motionRefusal, render: renderMotion };
 export const isFilm = (w) => w.kind === 'reel' || w.kind === 'story';
 
 /** Why the piece's motion cannot be rendered, in words; [] if it can. */
-export async function motionReasons(w, mp = REAL) {
+export async function motionReasons(w, mp = REAL, files) {
   if (isFilm(w) && w.film !== undefined) return w.motion !== undefined
     ? ['a reel or a story carries `motion` or `film`, not both']
-    : await filmFaults(w.film);
-  if (isFilm(w)) return mp.refusal(w.motion);
+    : [...await filmFaults(w.film, files), ...planFaults(w)];
+  if (isFilm(w)) return mp.refusal(w.motion, files);
   return w.motion || w.film ? [`a ${w.kind} is a picture and carries `
     + 'no motion or film; only a reel or a story does'] : [];
 }
@@ -33,7 +34,8 @@ export function usesOf(m) {
   return { component: m.component,
     ...(m.finish ? { finish: m.finish.kind } : {}),
     ...(m.then ? { then: m.then.component, join: m.then.join?.kind } : {}),
-    ...(m.lottie ? { lottie: m.lottie.make } : {}),
+    ...(m.lottie ? { lottie: m.lottie.make ?? `file:${m.lottie.file}` }
+      : {}),
     ...(m.rive ? { rive: m.rive.file } : {}),
     ...(m.alpha ? { alpha: true } : {}), ...(m.loop ? { loop: true } : {}),
     ...(m.batch ? { batchRows: m.batch.rows?.length } : {}),
@@ -44,11 +46,12 @@ export function usesOf(m) {
 /** The piece's film record: made, or `{ error }`. Not a film: none. A
  * `film` ask goes to `gen` (the generated film, social-genfilm.mjs);
  * a `motion` ask to the studio's composition route. */
-export async function makeFilm({ w, plate, id, dir, mp = REAL, gen }) {
+export async function makeFilm({ w, plate, id, dir, mp = REAL, gen,
+  files }) {
   if (!isFilm(w)) return undefined;
-  if (w.film !== undefined) return gen ? gen({ w, plate, id, dir })
+  if (w.film !== undefined) return gen ? gen({ w, plate, id, dir, files })
     : { error: 'the generated film has no door on this host' };
-  const r = await mp.render({ motion: w.motion, plate, id, dir });
+  const r = await mp.render({ motion: w.motion, plate, id, dir, files });
   if (!r.ok) return { error: r.message };
   const say = await spokenTake({ w, plate, id, dir, gen,
     record: r.more?.record?.dialogue });
@@ -94,12 +97,14 @@ export function factsOf(dir, film) {
 /** The film facts with its written description: `describe(file)` gives
  * { text }; it makes the description once and reuses it (motion-gemini
  * describeFilm). A film that was not made has no description to give. */
-export async function seatFacts(dir, film, describe) {
+export async function seatFacts(dir, film, describe, w) {
   const facts = factsOf(dir, film);
   if (!facts || facts.error) return facts;
   const text = (await describe(facts.file)).text;
-  return filmFacts(facts, film.checks ? `${text}\n\n${checkText(film)}`
-    : text);
+  const trace = traceOf({ w, film, text });
+  const seen = filmFacts(facts, [text, film.checks ? checkText(film) : '',
+    trace?.text ?? ''].filter(Boolean).join('\n\n'));
+  return keepTrace(seen, trace);
 }
 
 /** The measures code took of a generated film, in words (the mouth

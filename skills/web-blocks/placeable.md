@@ -108,7 +108,7 @@ address.
 ## Blocks you may place
 
 - alpha-loop: A cut-out product loop that keeps its transparency, with a still,
-an image sequence and a clean fall back. props: <4 props in
+an image sequence and a clean fall back. props: <6 props in
 skills/web-blocks/enums.md#alpha-loop>. Budget: 3.0 KB gzip. RTL: yes.
 - ar-viewer: A model viewer with a poster and an AR button only where the device
 has an AR path. props: <6 props in skills/web-blocks/enums.md#ar-viewer>
@@ -126,14 +126,15 @@ toggle; the build makes the files. props.cues: [{id, voice: tick|chime|low|rise
 (or src: a sound file of the order), on: click|hover with selector, or
 enter|leave with chapter}], props.chapters: [{id, from, to}] as 0..1 of the
 scroll, props.bed: "pad" for an ambient bed. Budget: 6.0 KB gzip. RTL: yes.
-- bg-liquid: A slow liquid background behind the words: metaballs or a
-ferrofluid, in the brand brass. props: kind:metaballs|ferro="metaballs",
-seed:integer=7 draws behind the words; give the mount a min-height and keep the
-words short. Budget: 7.0 KB gzip. RTL: yes.
-- bg-retro: A retro screen behind the words: CRT glass, a radar scope or a
-dithered field that loops without a seam. props: kind:crt|radar|dither="crt",
-intensity:number=0.8, cell:integer=3 draws behind the words; give the mount a
-min-height. Budget: 5.5 KB gzip. RTL: yes.
+- bg-liquid: A slow liquid background behind the words: metaballs, a ferrofluid,
+or metal paint that fills the mount's own words. props:
+kind:metaballs|ferro|metal="metaballs", seed:integer=7 draws behind the words;
+give the mount a min-height and keep the words short. Budget: 7.0 KB gzip. RTL:
+yes.
+- bg-retro: A retro screen behind the words: CRT glass, a radar scope, grey
+glyph columns or a dithered field that loops without a seam. props:
+kind:crt|radar|glyphs|dither="crt", intensity:number=0.8, cell:integer=3 draws
+behind the words; give the mount a min-height. Budget: 5.5 KB gzip. RTL: yes.
 - blur-lens-effects: Nine blur, glow and lens effects a layer of the stack may
 carry. props: <2 props in skills/web-blocks/enums.md#blur-lens-effects> the
 mount holds <img src=(a file of the order) alt=...>: that is its picture.
@@ -182,7 +183,7 @@ Budget: 3.0 KB gzip. RTL: yes.
 finish. props: <6 props in skills/web-blocks/enums.md#env-scene> behind the
 mount's text; keep the text light and short. Budget: 9.0 KB gzip. RTL: yes.
 - explode-product: A multi-part model whose named parts slide apart on scroll,
-each with a label and an optional outline. props: <6 props in
+each with a label and an optional outline. props: <7 props in
 skills/web-blocks/enums.md#explode-product>. Budget: 10.0 KB gzip. RTL: yes.
 - feature-story: A long scroll of features, each with its own picture beside its
 words; two to eight features, every picture a file of the order. props:
@@ -259,11 +260,11 @@ SVG file of the order" alt="client words">; props.svg is that same file (filled
 shapes only: no text, gradients, masks or filters); the page gets the mark as a
 model turning on a stage. One per page. Budget: 40.0 KB gzip. RTL: yes.
 - marquee: Looping strip. props: . Budget: 1.5 KB gzip. RTL: yes.
-- micro-tactile: A press-and-hold button or a slide-to-confirm track; the
-mount's text is the label, a confirmed press opens a page. props:
-mode:hold|slide="hold", ms:integer=1500, lang:en="en", href:string="" the
-mount's text is the button's label; href is a page of this order that a
-confirmed press opens. Budget: 4.0 KB gzip. RTL: yes.
+- micro-tactile: A press-and-hold button, a slide-to-confirm track, a squish
+switch over the mount's checkbox or a scrub control over its range; the mount's
+text is the label. props: mode:hold|slide|squish|scrub="hold", ms:integer=1500,
+lang:en="en", href:string="" the mount's text is the button's label; href is a
+page of this order that a confirmed press opens. Budget: 4.0 KB gzip. RTL: yes.
 - mockup-screen-clip: A screen recording played on the screen of a posed, lit
 device and written as an MP4. props: device:string="phone-duo",
 recording:string="recording.mp4", longEdge:number=1280 FALLBACK: a <p> caption
@@ -364,12 +365,12 @@ skills/web-blocks/enums.md#shader-waves>. Budget: 31.0 KB gzip. RTL: yes.
 glbUrl:string="/models/shards.glb", shards:integer=24, mode:pin|pass="pin".
 Budget: 9.0 KB gzip. RTL: yes.
 - site-utils: A small page utility on the mount: a reading progress bar, a
-header that hides on scroll down, a share button, squircle corners or single-key
-shortcuts that move down, up and to search. props: <4 props in
-skills/web-blocks/enums.md#site-utils> progress, squircle: the mount's text is
-the label; hide: the mount is the <header>; share: its text is the label; keys:
-its text names the shortcuts (J down, K up, / search). Budget: 2.5 KB gzip. RTL:
-yes.
+header that hides on scroll down, a share button, squircle corners, single-key
+shortcuts or one calm exit prompt of the mount's words, shown once after cookie
+consent. props: <4 props in skills/web-blocks/enums.md#site-utils> progress,
+squircle: the mount's text is the label; hide: the mount is the <header>; share:
+its text is the label; keys: its text names the shortcuts (J down, K up, /
+search). Budget: 2.5 KB gzip. RTL: yes.
 - strands-hair: Hair or fur strands on a dome or plane that sway with wind and
 bend away from the pointer. props: <7 props in
 skills/web-blocks/enums.md#strands-hair>. Budget: 9.0 KB gzip. RTL: yes.

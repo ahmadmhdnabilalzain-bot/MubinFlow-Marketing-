@@ -3,7 +3,7 @@
 // answer is W-CAPACITY's model (tools/lib/capacity.mjs `earliestReady`:
 // the open months replayed from their payment against the vendor
 // limits), asked with the client's own split. When it says no, the
-// earliest first day is 72 hours after the month is ready. Loaded as
+// earliest first day is 5 working days after the month is ready. Loaded as
 // Node loads it (never bundled), by social-view-node.ts.
 import {
   earliestFirstDay, floorOf, openMonths, type Capacity, type Mix,
@@ -36,6 +36,6 @@ export async function capacityCheck(r: ServiceRecords, asking: string):
     return { ok: false, readyAt, firstDay, why: `the queue holds `
       + `${months.length} other months; the model puts this month ready `
       + `after ${Math.ceil((x.readyMs - nowMs) / H)} hours, so the first `
-      + `day is ${firstDay}, 72 hours after it is ready` };
+      + `day is ${firstDay}, 5 working days after it is ready` };
   };
 }

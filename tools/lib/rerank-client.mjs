@@ -40,7 +40,7 @@ export function runtimeStatus() {
 export class PyServer {
   constructor(script = SCRIPT) {
     this.script = script; this.waiting = []; this.proc = null;
-    this.warm = false;
+    this.warm = false; this.ready = null;
   }
 
   start() {
@@ -55,7 +55,12 @@ export class PyServer {
       while ((at = buf.indexOf('\n')) >= 0) {
         const line = buf.slice(0, at);
         buf = buf.slice(at + 1);
-        this.waiting.shift()?.(JSON.parse(line));
+        let r;
+        try { r = JSON.parse(line); } catch {
+          r = { error: `the python server sent a line that is not JSON: ${
+            line.slice(0, 80)}` };
+        }
+        this.waiting.shift()?.(r);
       }
     });
     const end = (why) => {
@@ -70,7 +75,7 @@ export class PyServer {
     p.stdout.unref();
     p.stdin.unref();
     process.once('exit', () => p.kill());
-    this.waiting.push(() => { this.warm = true; });
+    this.waiting.push((r) => { this.warm = true; this.ready = r; });
   }
 
   /** One request, one answer; throws with the reason. */
@@ -109,8 +114,10 @@ export function sharedReranker() {
 }
 
 /** The text a section is judged by: heading and the start of its body. */
-export const textOf = (doc) => `${doc.id?.split('#')[1] ?? doc.heading}\n${
-  doc.text}`.slice(0, 1500);
+export const textOf = (doc) => (doc.ctx ? `${doc.ctx}
+${doc.text}`
+  : `${doc.id?.split('#')[1] ?? doc.heading}
+${doc.text}`).slice(0, 1500);
 
 /** Puts `hits` ({ doc, score }) in reranked order. `cache` is a Map for
  * one order: (query, section sha) -> score, so a repeated question or
@@ -121,19 +128,36 @@ export async function rerankHits(query, hits, { cache = new Map(),
   const src = reranker ? { reranker, why } : sharedReranker();
   if (!src.reranker) return fallback(hits, src.why);
   try {
-    const keys = hits.map((h) => `${query}\0${hashOf(h.doc.text)}`);
+    // the text judged includes its context, so the key does too
+    const keys = hits.map((h) => `${query}\0${hashOf(textOf(h.doc))}`);
     const todo = hits.map((_, i) => i).filter((i) => !cache.has(keys[i]));
     if (todo.length) {
       const sc = await src.reranker.scores(query, todo.map((i) => textOf(
         hits[i].doc)));
+      if (!Array.isArray(sc) || sc.length !== todo.length
+        || !sc.every(Number.isFinite)) {
+        throw new Error(`the reranker gave ${Array.isArray(sc) ? sc.length
+          : 'no'} usable scores for ${todo.length} texts`);
+      }
       todo.forEach((i, j) => cache.set(keys[i], sc[j]));
     }
+    const ready = src.reranker.ready;
+    const warning = ready?.fallback ? `reranker fell back to ${ready.model}`
+      + `: ${ready.fallback}` : undefined;
+    if (warning && !warned.has(warning)) {
+      warned.add(warning);
+      console.warn(`[retrieval] ${warning}`);
+    }
     return { hits: hits.map((h, i) => ({ ...h, rank: cache.get(keys[i]) }))
-      .sort((a, b) => b.rank - a.rank), rerank: { used: true } };
+      .sort((a, b) => b.rank - a.rank), rerank: { used: true,
+        ...(ready?.model ? { model: ready.model } : {}),
+        ...(warning ? { warning } : {}) } };
   } catch (e) {
     return fallback(hits, e instanceof Error ? e.message : String(e));
   }
 }
+
+const warned = new Set();
 
 function fallback(hits, why) {
   const warning = `rerank not used, filtered BM25 order kept: ${why}`;

@@ -137,26 +137,26 @@
   ]},
   {"file":
    "tools.md",
-   "hash":"f4085e18d2",
+   "hash":"672210e48f",
    "tags":[
-   "file","finished","grade","look","draft","edit","loudness","tools"
+   "file","edit","finished","grade","look","draft","loudness","tools"
   ],"sections":[
    [1,1,"Tools"],
    [11,2,"The edit suite (packages/edit)"],
    [17,3,"editlook"],
    [29,3,"edittry"],
-   [39,3,"editrender"],
-   [48,3,"Bounds"],
-   [53,2,"The timeline document"],
-   [62,2,"Interchange"],
-   [71,2,"Finishing engines"],
-   [88,2,"What is refused (not-connected)"],
-   [96,2,"Probing and loudness"],
-   [114,2,"Captions and titles"],
-   [120,2,"Limits you carry"],
-   [127,2,"filmfinish (the host's finishing tool)"],
-   [144,2,"Choosing"],
-   [162,2,"Traps"]
+   [41,3,"editrender"],
+   [50,3,"Bounds"],
+   [55,2,"The timeline document"],
+   [64,2,"Interchange"],
+   [73,2,"Finishing engines"],
+   [90,2,"What is refused (not-connected)"],
+   [98,2,"Probing and loudness"],
+   [116,2,"Captions and titles"],
+   [122,2,"Limits you carry"],
+   [129,2,"filmfinish (the host's finishing tool)"],
+   [146,2,"Choosing"],
+   [164,2,"Traps"]
   ]},
   {"file":
    "uae.md",
@@ -1837,19 +1837,19 @@
   ]},
   {"file":
    "write-a-film-brief.md",
-   "hash":"71ce114b53",
+   "hash":"52757a2b3f",
    "tags":[
-   "shot","blocks","done","arrival","brief","line","place","voice"
+   "lines","shot","blocks","done","arrival","brief","frame","place"
   ],"sections":[
    [1,1,"Playbook: write or return a film brief"],
    [5,2,"Trigger"],
    [12,2,"Inputs"],
    [19,2,"Steps"],
-   [55,2,"Decision points"],
-   [62,2,"Output"],
-   [67,2,"Failure modes"],
-   [75,2,"Effort"],
-   [79,2,"Choosing"]
+   [59,2,"Decision points"],
+   [66,2,"Output"],
+   [71,2,"Failure modes"],
+   [79,2,"Effort"],
+   [83,2,"Choosing"]
   ]}
  ]},
  {"dir":"templates","files":[

@@ -5,6 +5,8 @@
 // Times are in seconds; the renderer works in whole frames.
 import { z } from "zod";
 import { gradeSchema, lookSchema, maskSchema } from "./grade";
+import { cleanSchema } from "./clean";
+import { keySchema } from "./key";
 
 const id = z.string().regex(/^[a-z][a-z0-9-]{0,39}$/,
   'ids are lower-case words with digits and hyphens, e.g. "wide-1"');
@@ -42,6 +44,8 @@ const audio = z.strictObject({
   gainDb: z.number().min(-60).max(12).default(0),
   fadeIn: sec.default(0), fadeOut: sec.default(0),
   mute: z.boolean().default(false),
+  /** Voice clean-up: hum and hiss taken down (see clean.ts). */
+  clean: cleanSchema.optional(),
 });
 
 /** A window into the source: its centre as shares of the source's
@@ -67,6 +71,8 @@ export const clipSchema = z.strictObject({
   local: z.strictObject({ mask: maskSchema, grade: gradeSchema })
     .optional(),
   fix: fix.optional(),
+  /** A colour key over a flat colour, for footage shot on a screen. */
+  key: keySchema.optional(),
   audio: audio.default({ gainDb: 0, fadeIn: 0, fadeOut: 0, mute: false }),
   /** The join from the clip before into this one; it overlaps them. */
   join: joinSchema.optional(),

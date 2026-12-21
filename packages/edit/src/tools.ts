@@ -5,6 +5,7 @@
 // a path an agent could name. Who may call, and the bounds, are data.
 import { z } from "zod";
 import { gradeSchema, maskSchema } from "./grade";
+import { keySchema } from "./key";
 import { timelineSchema } from "./timeline";
 
 /** Who may call: the maker of the piece's video deliverable, in its
@@ -52,6 +53,14 @@ export const EditTryOp = z.discriminatedUnion("op", [
     smoothing: z.number().min(1).max(40).optional() }),
   z.strictObject({ op: z.literal("denoise"), clip,
     strength: z.number().min(1).max(10).optional() }),
+  z.strictObject({ op: z.literal("clean"), clip,
+    strength: z.number().min(1).max(10).optional() }),
+  z.strictObject({ op: z.literal("key"), clip, key: keySchema }),
+  z.strictObject({ op: z.literal("freeze"), clip, at: z.number().min(0.1),
+    seconds: z.number().min(0.2).max(10).default(1.5) }),
+  z.strictObject({ op: z.literal("join"), clip,
+    kind: z.string().min(1).max(40).nullable(),
+    seconds: z.number().min(0.1).max(5).default(0.5) }),
   z.strictObject({ op: z.literal("local"), clip, mask: maskSchema,
     grade: gradeSchema }),
   z.strictObject({ op: z.literal("look"), from: gradeSchema,

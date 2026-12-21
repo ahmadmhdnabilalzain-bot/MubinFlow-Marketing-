@@ -2718,6 +2718,38 @@
    "why": "the lead's conduct or the repository (4ut)"
   },
   {
+   "file": "docs/ledger/rules-in-force.md",
+   "item": "- 4xd:",
+   "services": [
+    "lead"
+   ],
+   "why": "the lead's conduct or the repository (4ut)"
+  },
+  {
+   "file": "docs/ledger/rules-in-force.md",
+   "item": "- 4xf:",
+   "services": [
+    "lead"
+   ],
+   "why": "the lead's conduct or the repository (4ut)"
+  },
+  {
+   "file": "docs/ledger/rules-in-force.md",
+   "item": "- 4xg:",
+   "services": [
+    "lead"
+   ],
+   "why": "the lead's conduct or the repository (4ut)"
+  },
+  {
+   "file": "docs/ledger/rules-in-force.md",
+   "item": "- 4xp:",
+   "services": [
+    "lead"
+   ],
+   "why": "the lead's conduct or the repository (4ut)"
+  },
+  {
    "file": "docs/standards/product-policy-2.md",
    "item": "#### `pause-own-social-schedule-and-replies`",
    "services": [
@@ -12188,25 +12220,6 @@
    }
   },
   {
-   "match": "skills/video-editing/SKILL.md",
-   "services": [
-    "ugc-photo-video",
-    "social-content",
-    "social-campaigns"
-   ],
-   "byName": true,
-   "in": {
-    "social-content": {
-     "segment": "studies",
-     "inline": false
-    },
-    "social-campaigns": {
-     "segment": "studies",
-     "inline": false
-    }
-   }
-  },
-  {
    "match": "docs/references/social-content/genfilm-retakes.md",
    "services": [
     "logo-and-identity",
@@ -12471,6 +12484,163 @@
     "social-campaigns": {
      "segment": "studies",
      "inline": false
+    }
+   }
+  },
+  {
+   "match": "skills/video-editing/edit-bench-steps.md",
+   "services": [
+    "website",
+    "social-content",
+    "social-campaigns",
+    "ugc-photo-video"
+   ],
+   "in": {
+    "ugc-photo-video": {
+     "segment": "craft"
+    }
+   }
+  },
+  {
+   "match": "skills/video-editing/SKILL.md",
+   "services": [
+    "ugc-photo-video",
+    "social-content",
+    "social-campaigns"
+   ],
+   "byName": true,
+   "in": {
+    "social-content": {
+     "segment": "studies",
+     "inline": false
+    },
+    "social-campaigns": {
+     "segment": "studies",
+     "inline": false
+    }
+   }
+  },
+  {
+   "match": "skills/media-generation/SKILL.md",
+   "services": [
+    "website",
+    "social-content",
+    "social-campaigns",
+    "ugc-photo-video"
+   ],
+   "in": {
+    "social-content": {
+     "segment": "craft"
+    }
+   }
+  },
+  {
+   "match": "skills/media-generation/cgi-vfx-review-bar.md",
+   "services": [
+    "website",
+    "social-content",
+    "social-campaigns",
+    "ugc-photo-video"
+   ],
+   "in": {
+    "social-content": {
+     "segment": "review-bar"
+    },
+    "social-campaigns": {
+     "segment": "review-bar"
+    },
+    "ugc-photo-video": {
+     "segment": "review-bar"
+    },
+    "website": {
+     "segment": "review-bar"
+    }
+   }
+  },
+  {
+   "match": "skills/copywriter/frameworks/ad-script-craft.md",
+   "services": [
+    "social-campaigns",
+    "social-content"
+   ],
+   "byName": true,
+   "in": {
+    "social-content": {
+     "segment": "studies",
+     "inline": false
+    }
+   }
+  },
+  {
+   "match": "skills/copywriter/frameworks/ad-script-fields.md",
+   "services": [
+    "social-campaigns",
+    "social-content"
+   ],
+   "byName": true,
+   "in": {
+    "social-content": {
+     "segment": "studies",
+     "inline": false
+    }
+   }
+  },
+  {
+   "match": "skills/copywriter/library/l8/ad-script-shapes.md",
+   "services": [
+    "website",
+    "logo-and-identity",
+    "social-content",
+    "seo-geo",
+    "social-campaigns",
+    "ugc-photo-video"
+   ],
+   "in": {
+    "social-content": {
+     "segment": "studies",
+     "inline": false
+    }
+   },
+   "byName": true
+  },
+  {
+   "match": [
+    "skills/sound-designer/frameworks/ad-mix-recipes-an",
+    "d-ducking.md"
+   ],
+   "services": [
+    "social-campaigns",
+    "social-content",
+    "ugc-photo-video",
+    "website"
+   ],
+   "byName": true,
+   "in": {
+    "social-content": {
+     "segment": "studies",
+     "inline": false
+    },
+    "ugc-photo-video": {
+     "segment": "studies",
+     "inline": false
+    },
+    "website": {
+     "segment": "studies",
+     "inline": false
+    }
+   }
+  },
+  {
+   "match": [
+    "skills/social-media-manager/playbooks/generated-fi",
+    "lm-for-reels.md"
+   ],
+   "services": [
+    "social-content"
+   ],
+   "in": {
+    "social-content": {
+     "segment": "order-steps"
     }
    }
   }

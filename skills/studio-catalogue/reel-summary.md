@@ -190,9 +190,11 @@ component takes are refused.
   second component after the first, joined by ripple, liquid, slices, iris or
   checker (no text on screen through the join).
 - lottie: { make: loader | tick | word, text, lang }: a light animation
-  written from code and laid over the plate.
+  written from code and laid over the plate; or { file: <id> }: a Lottie the
+  client attached to the order, played as it is.
 - rive: { file: birb, inputs: { dance: true } }: a Rive character file
-  played over the plate; inputs by name.
+  played over the plate; inputs by name; `file` may be the id of a Rive file
+  the client attached to the order.
 - alpha: true or "prores": also deliver the motion alone on a clear
   background to lay over the client's own footage: true gives WebM with alpha,
   "prores" gives a ProRes 4444 MOV for an editor.
@@ -218,3 +220,14 @@ component takes are refused.
   grouped to reading speed, written as SRT and ASS (Arabic right to left), the
   sound set to -14 LUFS, and burned in inside the frame's safe zone. lang is
   en or ar; ratio 9:16 (the film's own), 4:5 or 1:1 with burn false.
+- craft: ["MG-K1", ...] up to 8: the craft lines of
+  skills/motion-design/craft-lines.md this plan used, each one visible in its
+  numbers (MG-K1 to K7 type; MG-L1 to L5 marks; MG-T1 to T5 cards; MG-D1 to D5
+  data; MG-U1 to U4 interface; MG-X1 to X5 joins; MG-E1 to E5 easing; MG-G1 to
+  G5 grids; MG-P1 to P6 plates; MG-R1 to R4 review).
+
+### The script of a spoken reel or story (optional key `adScript`)
+A spoken reel or story carries `adScript`; a piece that names a `shape` (ad,
+explainer, launch, testimonial, short-film) MUST. It is checked and sent
+back with its faults. Read the pool file `ad-script-fields.md` for the
+fields and rules before writing it.

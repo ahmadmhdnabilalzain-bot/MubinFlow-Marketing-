@@ -64,7 +64,7 @@
    ],
    "lines.first-day-moved": [
     "Your first publishing day is now {first}, so ",
-    "that it stays 72 hours after your payment."
+    "that it stays 5 working days after your payment."
    ],
    "month.title": [
     "Your month"
@@ -143,11 +143,12 @@
     "First publishing day"
    ],
    "start.firstday.after": [
-    "72 hours after you pay"
+    "5 working days after you pay"
    ],
    "start.firstday.hint": [
     "Choose the day your first post goes out, in ",
-    "Dubai time. It cannot be sooner than 72 hours after you pay."
+    "Dubai time. It cannot be sooner than 5 working days after you ",
+    "pay (weekends and UAE public holidays do not count)."
    ],
    "start.firstday.save": [
     "Save the day"
@@ -175,6 +176,71 @@
    "month.time.default": [
     "A starting time: we learn your best hours as ",
     "your posts earn results."
+   ],
+   "lines.scripts-open": [
+    "Your month plan is ready. It shows every post with its day, ",
+    "time, hook, caption and hashtags. {count} video scripts wait for ",
+    "you: approve or edit each one by {by}. A script with no answer by ",
+    "then is approved as written. No video is made before its script is ",
+    "approved."
+   ],
+   "lines.scripts-closed": [
+    "The time for your video scripts has closed. {count} scripts ",
+    "with no answer were approved as written, and those videos are ",
+    "now being made."
+   ],
+   "lines.script-returned": [
+    "Your edit to the script for {day} on {platform} did not ",
+    "pass our checks, so it was not used: {why}. The script stays as ",
+    "it was. You can edit it again or approve it."
+   ],
+   "lines.script-approved": [
+    "Your script for {day} on {platform} is approved. The ",
+    "video is being made now."
+   ],
+   "lines.script-settled": [
+    "The script for {day} on {platform} is already ",
+    "approved, so this change was not used."
+   ],
+   "lines.month-making-plan": [
+    "Payment received. We are making your month plan now: ",
+    "every post with its day, time, hook, caption and hashtags, and ",
+    "the script of every video. Posts without a video will be ready ",
+    "within 24 hours, by {by}. Each video is made only after you ",
+    "approve its script. Your first post is planned for {first}."
+   ],
+   "month.plan.title": [
+    "Your month plan"
+   ],
+   "month.plan.lead": [
+    "Every post with its day, time, hook, caption and hashtags. ",
+    "Posts without a video are already made. A video is made only ",
+    "after you approve its script."
+   ],
+   "month.plan.window": [
+    "Approve or edit each video script by {by}. A script with ",
+    "no answer by then is approved as written."
+   ],
+   "month.script.label": [
+    "Video script"
+   ],
+   "month.script.approve": [
+    "Approve this script"
+   ],
+   "month.script.edit": [
+    "Or edit the script"
+   ],
+   "month.script.send": [
+    "Send my edit"
+   ],
+   "month.script.approved": [
+    "Script approved"
+   ],
+   "month.script.silence": [
+    "Approved as written: no answer in time"
+   ],
+   "month.script.returned": [
+    "Your last edit did not pass our checks and was not used: {why}."
    ]
   },
   "ads-order": {

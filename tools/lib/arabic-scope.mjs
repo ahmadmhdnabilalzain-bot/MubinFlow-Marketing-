@@ -64,7 +64,8 @@ export const RULES = [
     'packages/ui-library/src/samples.ts',
     'packages/ui-library/src/elements/index-views/sample.ts',
     'packages/ui-library/src/elements/forms/words.ts',
-    'packages/ui-library/src/elements/kit-words.ts'],
+    'packages/ui-library/src/elements/kit-words.ts',
+    'packages/ui-library/src/elements/charts/words.ts'],
   'ui-library sample files: invented demo text no client page reads '
     + '(tools/arabic-site-samples.test.mjs)'),
   M('packages/signup/src/terms-plain.ts',
@@ -167,6 +168,7 @@ export const RULES = [
   // the night merges (FIX-INTEG-1): ads, site kits, the Arabic tools
   // FIX-GREEN-2: sample and test cases, and one generated catalogue
   S('tools/lib/social-film-cases.mjs', 'test cases for the film checks'),
+  S('tools/lib/ad-script-step-cases.mjs', 'test cases for the script step'),
   S('tools/lib/social-motion-steps-cases.mjs',
     'test cases for the motion steps; a word to write on'),
   S('tools/lib/social-design-cases.mjs',

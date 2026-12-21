@@ -21,7 +21,10 @@ export function readRecord(dir) {
   const f = path.join(dir, RECORD_FILE);
   if (!fs.existsSync(f)) return { version: 1, pieces: [] };
   const r = JSON.parse(fs.readFileSync(f, 'utf8'));
-  return { version: 1, pieces: Array.isArray(r.pieces) ? r.pieces : [] };
+  return { version: 1, pieces: Array.isArray(r.pieces) ? r.pieces : [],
+    ...(Array.isArray(r.channels) ? { channels: r.channels } : {}),
+    ...(typeof r.lessonsText === 'string'
+      ? { lessonsText: r.lessonsText } : {}) };
 }
 
 export function writeRecord(dir, record) {
@@ -66,7 +69,13 @@ export function attachResults(record, id, results) {
 
 const monthsBefore = (now, n) => {
   const d = new Date(`${now}T00:00:00Z`);
+  const day = d.getUTCDate();
+  d.setUTCDate(1);
   d.setUTCMonth(d.getUTCMonth() - n);
+  // a month-end stays in its month (31 March less a month is 28 February)
+  const last = new Date(Date.UTC(d.getUTCFullYear(), d.getUTCMonth() + 1, 0))
+    .getUTCDate();
+  d.setUTCDate(Math.min(day, last));
   return d.toISOString().slice(0, 10);
 };
 

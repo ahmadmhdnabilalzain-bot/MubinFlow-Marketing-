@@ -13,9 +13,26 @@ const got = r.status === 0 ? JSON.parse(r.stdout.trim().split('\n')
 test('the cases ran', () => { assert.equal(r.status, 0, r.stderr); });
 test('a reworked film that fails its first make is repaired, not kept '
   + 'as an error on the piece', () => {
-  assert.equal(got.failed, 1);
-  assert.equal(got.ok, true);
-  assert.equal(got.error, undefined);
-  assert.match(got.file, /\.mp4$/);
-  assert.equal(got.repairs.length, 2);
+  const x = got.senior;
+  assert.equal(x.failed, 1);
+  assert.equal(x.ok, true);
+  assert.equal(x.error, undefined);
+  assert.match(x.file, /\.mp4$/);
+  assert.equal(x.repairs.length, 2);
+});
+test('a repaired film that fails its first make is repaired again, '
+  + 'not kept as an error', () => {
+  const x = got.repair;
+  assert.equal(x.failed, 1);
+  assert.equal(x.error, undefined);
+  assert.match(x.file, /\.mp4$/);
+  assert.equal(x.repairs, 2);
+});
+test('a revised film that fails its first make is repaired, not kept '
+  + 'as an error', () => {
+  const x = got.revise;
+  assert.equal(x.failed, 1);
+  assert.equal(x.error, undefined);
+  assert.match(x.file, /\.mp4$/);
+  assert.equal(x.repairs, 1);
 });

@@ -88,6 +88,8 @@ import gLogoWatch from
   "../../../org/client-arabic/groups/logo-watch.json";
 import gAdsRoi from
   "../../../org/client-arabic/groups/ads-roi.json";
+import gAdsRoiReturn from
+  "../../../org/client-arabic/groups/ads-roi-return.json";
 import gIntakeWebsite from
   "../../../org/client-arabic/groups/intake-website.json";
 import gIntakeOrganicSocial from
@@ -176,6 +178,7 @@ const FILES: Readonly<Record<string, File>> = {
   "order-notes": gOrderNotes,
   "logo-watch": gLogoWatch,
   "ads-roi": gAdsRoi,
+  "ads-roi-return": gAdsRoiReturn,
   "schedule-order": gScheduleOrder,
   "ads-replies-door": gAdsRepliesDoor,
   "scene-chat": gSceneChat,

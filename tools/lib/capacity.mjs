@@ -19,8 +19,8 @@ export function runScenario(orders, inp = defaultInputs(),
 
 /** The earliest moment a month paid for at `nowMs` is ready, given the
  * open orders (replayed from their payment) and the limits in `inp`.
- * Also the first publishing day rule 4wm allows: 72 h after payment,
- * or 72 h after the month is ready when that is later than 24 h. */
+ * The first publishing day is worked out from `readyMs` by the
+ * worker service (5 UAE working days, 4xb), not here. */
 export function earliestReady({ nowMs, pkg, open = [], inputs,
   policy }) {
   const inp = inputs ?? defaultInputs();
@@ -29,8 +29,7 @@ export function earliestReady({ nowMs, pkg, open = [], inputs,
   const sim = runScenario([...open, mine], inp, policy ?? POLICY);
   const readyMs = sim.finish.get("new");
   const within = readyMs - nowMs <= 24 * H;
-  return { readyMs, hours: (readyMs - nowMs) / H, within24h: within,
-    firstDayMs: within ? nowMs + 72 * H : readyMs + 72 * H };
+  return { readyMs, hours: (readyMs - nowMs) / H, within24h: within };
 }
 
 /** Which resource limits a set of orders: busy time over what it could

@@ -45,6 +45,12 @@ export function parsePieces(text) {
   return rows;
 }
 
+/** The sections a loop step retrieved, as the step record keeps them:
+ * [{ id, sha }]. The writer's applied claims are checked against this
+ * list and no other (plan-applied.mjs). */
+export const retrievedOf = (record) => (record?.sections
+  ?? record?.pool?.segments ?? []).map((x) => ({ id: x.id, sha: x.sha }));
+
 export class ReviewHeld extends Error {
   constructor(record) {
     super('review held (4ts)');
@@ -68,11 +74,13 @@ export function loopWriter(ask, { config, onRecord, id = 'social' } = {}) {
           brief)}</brief>` }, ask, { config });
     onRecord?.(r.record, r);
     if (r.held) throw new ReviewHeld(r.record);
-    // the exit of the writer: owner terms on every caption (post-copy)
+    // the exit of the writer: owner terms on every caption (post-copy);
+    // each piece keeps the sections its own step read (W-PLAN-TRACE)
+    const seen = retrievedOf(r.record);
     return parsePieces(r.content).map((w) => {
       gateClientText(w.caption.en, 'post-copy');
       gateClientText(w.caption.ar, 'post-copy');
-      return w;
+      return { ...w, retrieved: seen };
     });
   };
 }

@@ -11,6 +11,8 @@ and why (4gx). Nothing here is legal advice. Paid tools are marked
 ## Frameworks
 
 - [Directing copy: the six-pass line review](copy-direction.md)
+- [Script review check list](../../checklists/script-review.md): the
+  check a spoken script passes before a client sees it.
 - [Design and whiteboard tools](design-and-whiteboard-tools.md): Figma,
   FigJam, Miro, Penpot, Excalidraw, by who must edit.
 - [Review and annotation](review-and-annotation.md): Frame.io, Figma

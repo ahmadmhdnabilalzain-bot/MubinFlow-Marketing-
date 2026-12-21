@@ -31,14 +31,20 @@ describe("best hours", () => {
     expect(bestHours(two)[0]).not.toBe("20:00");
   });
   it("reads a reply, dropping rows it cannot read", () => {
-    const rows = readBestSlots({ slots: [{ day_of_week: 0, hour: 7,
-      avg_engagement: 3, post_count: 2 }, { hour: 30 }, "x"] });
-    expect(rows).toHaveLength(1);
+    // v2 `PostMetricSlot`: dayOfWeek 1 is Monday, metrics summed
+    const rows = readBestSlots({ data: [{ dayOfWeek: 1, hour: 7,
+      postCount: 2, metrics: { engagement: 6 } }, { hour: 30 }, "x",
+    { dayOfWeek: 8, hour: 1, postCount: 1, metrics: {} }] });
+    expect(rows).toEqual([{ day_of_week: 0, hour: 7, avg_engagement: 3,
+      post_count: 2 }]);
   });
-  it("asks the v1 best-time path with the profile and platform", () => {
+  it("asks the v2 posts metrics grouped by weekday and hour", () => {
     const r = bestTimeRequest("k", { profileId: "p1", platform: "tiktok" });
-    expect(r.url).toBe("https://api.zernio.com/v1/analytics/best-time?"
-      + "profileId=p1&platform=tiktok");
+    const u = new URL(r.url);
+    expect(u.origin + u.pathname).toBe(
+      "https://api.zernio.com/v2/metrics/posts");
+    expect(u.searchParams.get("groupBy")).toBe("dayOfWeek,hour");
+    expect(u.searchParams.get("platform")).toBe("tiktok");
     expect(r.headers["authorization"] ?? r.headers["Authorization"])
       .toMatch(/Bearer k/);
   });

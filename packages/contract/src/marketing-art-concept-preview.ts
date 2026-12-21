@@ -17,7 +17,11 @@ const Preview = z.strictObject({
   image: text(1, 200).optional(),
   prompt: text(1, 200).optional(),
   verdict: text(1, 200).optional(),
-  outcome: z.enum(["passed", "held"]),
+  outcome: z.enum(["passed", "held", "awaiting-owner"]),
+  /** The hard checks that ran on the concept, in plain words. */
+  hardChecks: z.array(text(1, 400)).max(40).optional(),
+  /** What the owner answered, once the owner has judged it. */
+  ownerDecision: z.enum(["pick", "reject", "change"]).optional(),
   reasons: z.array(text(1, 2000)).max(40),
   rounds: z.number().int().min(1).max(4),
   costUsd: z.number().min(0),
@@ -45,9 +49,15 @@ export function marketingConceptPreviewProblems(
     if (seen.has(p.concept)) out.push(`${p.concept}: two previews`);
     seen.add(p.concept);
     if (p.outcome === "passed" && (p.image === undefined
-      || p.prompt === undefined || p.verdict === undefined)) {
+      || p.prompt === undefined || (p.verdict === undefined
+        && p.ownerDecision !== "pick"))) {
       out.push(`${p.concept}: a preview that passed has its image, `
         + "its prompt and its floor verdict");
+    }
+    if (p.outcome === "awaiting-owner" && (p.image === undefined
+      || p.prompt === undefined || (p.hardChecks ?? []).length === 0)) {
+      out.push(`${p.concept}: a concept awaiting the owner has its image, `
+        + "its prompt and its hard-check results");
     }
     if (p.outcome === "held" && p.reasons.length === 0) {
       out.push(`${p.concept}: a held concept keeps its reasons`);

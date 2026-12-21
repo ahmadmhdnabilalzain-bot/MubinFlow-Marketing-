@@ -15,6 +15,9 @@ export { heartbeatLost, type Heartbeat } from "./status";
 export type { JobState } from "./jobs";
 export { unjoinedJobs } from "./unjoined";
 export { figuresJobs } from "./figures-jobs";
+export {
+  decideLesson, exportMonthly, lessonsNote, resultLessonsStep,
+} from "./result-lessons-job";
 export { answerAlarm, escalateAlarms, raiseAlarm } from "./figures-alarm";
 export { writeLearningNote, hourToPost } from "./figures-learn";
 export type { FigureDeps } from "./figures-deps";
@@ -61,6 +64,10 @@ export {
   type InsightsPorts,
 } from "./social-insights";
 export { FIRST_DAY } from "./social-first-day";
+export {
+  addWorkingDays, isWorkingDay, nextWorkingDay, workingDaysBetween,
+} from "./social-work-days";
+export { scriptWindow, SCRIPT_DAYS } from "./social-script";
 export { SPLIT, splitOf, withSplit } from "./social-split";
 export { progressOf, type Making, type Progress } from "./social-window";
 export { supportHook, type SupportHookOptions } from "./support-hook";

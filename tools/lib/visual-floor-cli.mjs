@@ -3,6 +3,7 @@
 // on the order, where the sign-off and the send read it. The contract
 // checks it (its figures follow from its scores) and it must name every
 // reference of its kind that has pictures. Run with `node --import tsx`.
+import { OWNER_ONLY, ownerJudges } from './judge-by.mjs';
 import fs from 'node:fs';
 import { deliveryCommand } from './delivery-dispatch.mjs';
 import { coverageProblems, evidenceNow } from './visual-floor.mjs';
@@ -16,6 +17,7 @@ const refuse = (problems) => {
 export async function visualFloorCommand(file, verdictFile, opts = {}) {
   const c = await import(pkg('contract/src/index.ts'));
   const order = JSON.parse(fs.readFileSync(file, 'utf8'));
+  if (ownerJudges(order)) return refuse([`floor gate: ${OWNER_ONLY}`]);
   const v = JSON.parse(fs.readFileSync(verdictFile, 'utf8'));
   const ok = c.MarketingVisualVerdict.safeParse(v);
   if (!ok.success) {

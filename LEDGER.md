@@ -4024,3 +4024,156 @@ The owner's words are in
   W-CRAFT-PACK slices, W-CONCAT-SURVEY.
 - **4wv** (2026-12-21) Owner: "Keep the 80 characters limit". The
   80-character line rule (2026-11-25 engineering standard) stands.
+- **4ww** (2026-12-21) Owner: "Fine" to a private staging deploy on
+  the existing Render account at the free size, no domain, nothing
+  public; the paid size (Standard, about USD 25 a month) comes back to
+  the owner before launch. Unit: W-STAGING.
+- **4wx** (2026-12-21) Owner: "But the app visuals I need them done from
+  our agents"; "Since we have a massive library and knowledge there, it
+  would be smart to use them". Rule: the client app's visuals (screens,
+  pictures, motion) are made by our own agents through the coded order
+  flow (4lc), from our block library and knowledge pool, to the 4sb
+  pass mark and the 4sd bans, like our own site (4wq). Never drawn by
+  hand or by a side brief. Runs after the builds freeze, beside the
+  own-site order.
+- **4wy** (2026-12-21) Owner, on rival rows for naming, brand strategy,
+  packaging design and digital business-card platforms: "exclude all
+  four from the logo service at launch, because they are separate
+  services and we don't offer them". Rule: the logo service makes no
+  names, strategy, packaging or digital cards (wallet passes included).
+  Rival rows for those are exceptions of kind `logo-scope`: every row
+  of the card platforms, and the work rows of the naming, strategy and
+  packaging studios (their price rows stay under 4ro). Unit
+  W-LOGO-SCOPE.
+- **4wz** (2026-12-21) Owner: "Yea exclude human call." Rule: the ads
+  package has no monthly review call or other human call; the client
+  has the live dashboard and the written monthly report. Rival rows for
+  it are exceptions of kind `human-calls`, once the report shows return
+  on spend (unit W-ADS-ROI).
+- **4xa** (2026-12-21) Owner, on sharing social media scripts for
+  approval before making: "48 hours. And build it ya. Basically 2
+  working days. Weekends or holidays don't count". Rule: in the social
+  media packages, after payment the client first gets the month plan
+  (every piece with date, time, hook, caption and hashtags) and the
+  script of every video. Video is made only from an approved script.
+  The client has 2 UAE working days to approve or edit (Saturday,
+  Sunday and UAE public holidays do not count); a script not answered
+  by then counts as approved. Static posts and carousels are made at
+  once without a script step. The calendar never places a video before
+  its script deadline plus the making and the client's content review,
+  so the first days are filled by statics and carousels. Unit
+  W-SCRIPT-FIRST.
+- **4xb** (2026-12-21) Owner: "So now its of 72 hours we change it to 5
+  working days". Rule: the earliest first publishing day of a social
+  order is 5 UAE working days after payment (Saturday, Sunday and UAE
+  public holidays do not count), in place of the 72 hours of 4wm. The
+  script window of 4xa fits inside it: plan and scripts at once, 2
+  working days to approve, then the videos are made, then the client
+  reviews the finished content before the first day. Unit
+  W-SCRIPT-FIRST.
+- **4xc** (2026-12-21) Owner: the Zernio key is saved on the environment
+  (api.zernio.com, network proxy). On the missing TikTok and Facebook in
+  the Default profile: "yea i left them on purpose to check the
+  connection button in the app". Rule: nothing connects them from
+  outside the app; the app's own connect button is tested with them in
+  the staging run. Reads against the live account are allowed; no post,
+  connect, move or disconnect without the owner's word.
+- **4xd** (2026-12-21) Owner: "once you finish the current running
+  tasks. we should finish website upgrade first. \"mubinflow.ae\"".
+  Rule: the order of work changes: the running units finish and merge,
+  the full suite goes green (4vx), then our own site (mubinflow.ae,
+  order mubinflow-ae-site, 4wq) is made through the coded flow before
+  the Fable pool and whole-code audit. No new build unit starts that
+  is not needed for the site or already running.
+- **4xe** (2026-12-21) Owner: "for my website i dont want the judge
+  to work. because i wanna be the judge". Rule: for our own site
+  (order mubinflow-ae-site, 4wq, 4xd) no model judges: no creative
+  director seat mark, no floor judge against rival sites, no pass or
+  reject verdict from any model. The flow still makes the concepts
+  and then the site, runs its hard checks (4sd bans, dead links,
+  covered or unclickable controls, console errors, accessibility,
+  speed), and stops at the owner for every verdict: the owner picks,
+  rejects with reasons, or asks for changes, and that is the order's
+  only judgement. Updates 4wq: the owner's verdicts on this order
+  stand as the website service's judged run. The order carries
+  judgeBy "owner"; a test fails if the judge seat or floor judge is
+  called for such an order.
+- **4xf** (2026-12-21) Owner: "and i have gemini key cause you need
+  it". The key is saved as a network secret for the Gemini relay
+  (mf-gemini-relay.mubinflow.workers.dev), sent as Authorization Bearer
+  by the proxy; the relay answers 200. No key in code or chat. 4mn
+  (Gemini never touches Arabic) still holds.
+- **4xg** (2026-12-21) Owner gave the inbox for the mubinflow.ae form.
+  Rule: the address lives only outside the repository (lab/private and
+  the host setting SITE_FORM_INBOX); code reads the setting by name.
+- **4xh** (2026-12-21) Owner: "the start button should open the render
+  app link." Rule: the site's Start button opens the client app on
+  Render, read from the setting SITE_APP_URL (staging today, the live
+  service at launch), never hard-coded.
+- **4xi** (2026-12-21) Owner: "yea all social accounts are mine". The
+  four footer social accounts (shown in Zernio under the owner's company
+  name) are confirmed as the owner's own for mubinflow.ae.
+- **4xj** (2026-12-21) Owner, on a review window for his own site:
+  "working days? we will finish in an hour come on". Rule: for order
+  mubinflow-ae-site there is no review window and no silence-means-
+  approve; the owner reviews live as each concept arrives, and the
+  site work starts now, in parallel with the last running units
+  (changes 4xd's wait for a green suite, for this order only).
+- **4xk** (2026-12-21) Owner sent the Insurance Broker Edition
+  capabilities overview: "this summarizes the inusrance brokers app".
+  Rule: the mubinflow.ae Insurance Brokers page describes that product
+  from our own-words summary (docs/briefs/site-v3-client/
+  insurance-brokers.md); the PDF is not committed; no compliance claim,
+  no demo names or figures; its call to action is a walkthrough
+  request through the site form.
+- **4xl** (2026-12-21) Owner, after the creative director's place in
+  the website flow was explained: "fine move in the regular workflow.
+  we just avoid the judge". Rule, refining 4xe: for order
+  mubinflow-ae-site the regular flow runs whole: the council's picks,
+  the creative director's team writing the concepts, the creative
+  director's reviews that send weak concepts back with reasons, and
+  its sign-off. Only the judge is off: no floor judge against rival
+  sites and no judged score or pass mark. After the creative
+  director signs off, the concepts stop at the owner, who has the
+  final word.
+- **4xm** (2026-12-21) Owner: "in website service, there is no 2 days
+  or nothing. We develop straight away. ... once the concepts are done,
+  there should be like a progress bar in the app ... showing where are
+  we in the building. ... the whole website, once the concepts are
+  approved, in general cases, to be done in like 30 minutes or an
+  hour. ... That's for social media because it's a different story.
+  Website, logo, anything else, it goes instant straight away." Rule:
+  outside the social packages no step waits on a clock or promises
+  days: work starts the moment payment or the client's approval lands
+  and runs straight through. The client app shows a live progress bar
+  for the build (current step, steps done, time left from measured
+  step times), not dates in days. Target for a website after concept
+  approval: 30 to 60 minutes; the real step times are measured and
+  shown, and a run slower than the target is flagged to the lead.
+  Waits that are the client's own move (approving a concept or a kit,
+  approving ad money) stay, but the client can act at once. The
+  social windows (4xa, 4xb) are unchanged.
+- **4xn** (2026-12-21) Owner sent a 200-point website checklist
+  (performance, security, technical SEO, accessibility, hosting,
+  frontend, backend, analytics, forms and commerce, DevOps) and asked
+  "do we have these?". Rule: every point is graded twice with file
+  evidence, once for the sites the website service builds for clients
+  and once for our own app and servers: present, partial, missing, or
+  not applicable with the reason. Missing points that apply become
+  build units with tests; the website service gains a check that
+  fails when a built site misses a point it can meet.
+  Checklist: docs/briefs/attachments/web-200.md.
+- **4xo** (2026-12-21) Owner, after reading the mubinflow.ae client
+  brief (version 8 with the answers of 4xg to 4xk): "brief is fine".
+  This is the client's sign-off of the client brief for order
+  mubinflow-ae-site; it is recorded in the order through the flow's
+  typed sign-off, by the owner.
+- **4xp** (2026-12-21) Owner, on the website checklists: "yea motion
+  win. and yea only UAE. and tell me why no compliance? anything that
+  lowers the quality of website in terms of the visuals and its in the
+  checklist, always visuals win." Rule: where a checklist point would
+  lower a site's visual quality (motion, 3D, autoplay video, font or
+  DOM limits), the visuals win, built cheaply (late loading, a
+  reduced-motion version). Foreign-law points become UAE practice
+  (4fq). The no-compliance-claim rule stays: we build the practice but
+  never claim compliance; the lead explained why.
