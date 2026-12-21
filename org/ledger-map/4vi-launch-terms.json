@@ -236,5 +236,12 @@
       "docs/briefs/w-e2e.md"
     ],
     "why": "the E2E brief is marked HELD and no worker runs it"
+  },
+  {
+    "id": "4wh",
+    "class": "rule",
+    "grade": "partial",
+    "evidence": [],
+    "why": "rows stay open; built after the launch"
   }
 ]
