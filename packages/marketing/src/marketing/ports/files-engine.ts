@@ -1,0 +1,207 @@
+// The streaming half of every Files adapter, written once. An adapter
+// gives it a `FileBackend` (how bytes are written, opened, moved and
+// dropped under a name) and gets back `putStream`, `putFile`,
+// `readStream`, `readToFile`, `uploadAddress` and `finishUpload`, with
+// the same limits, words and checks wherever the bytes are kept. A
+// file is written under a pending name, measured and hashed as it
+// passes, and moved to its own name only when it is whole and within
+// its limit; a refused or failed file leaves nothing behind.
+import { stat, unlink } from "node:fs/promises";
+import { MarketingFileRef } from "@payroll/contract";
+import { marketingOk, marketingRefuse } from "./common";
+import type { MarketingClock } from "./clock";
+import {
+  MARKETING_FILE_PURPOSES, marketingFileLimit, type MarketingByteStream,
+  type MarketingFiles,
+} from "./files";
+import {
+  marketingNameWhy, marketingPendingParse, marketingPendingRef,
+  marketingTooLarge, marketingTypeWhy, MARKETING_SNIFF_BYTES,
+} from "./files-rules";
+import {
+  marketingFileStream, marketingFileMeter, marketingStreamToFile,
+  marketingToken, MarketingTooLarge,
+} from "./files-stream";
+
+const EXT = /^[a-z0-9]{1,8}$/;
+
+/** How an adapter keeps bytes under a name. */
+export type FileBackend = {
+  /** Writes the stream under the name, replacing what was there. */
+  write(client: string, ref: string, s: MarketingByteStream): Promise<void>;
+  /** The bytes under a name as a stream, with their size; null if none. */
+  open(client: string, ref: string):
+  Promise<{ stream: MarketingByteStream; size: number } | null>;
+  /** Renames a file; the name it is moved to is replaced. */
+  move(client: string, from: string, to: string, size: number):
+  Promise<void>;
+  /** Takes a file away; no error if there is none. */
+  drop(client: string, ref: string): Promise<void>;
+  /** A signed address the browser sends a file to, straight to the
+   * store; absent when the store has none (the server's own folder or
+   * database answers by `receiveUpload`). */
+  sign?(client: string, ref: string, ttlSeconds: number, size: number):
+  Promise<{ url: string; headers: Record<string, string> }>;
+};
+
+/** The seven calls the engine gives back. */
+export type FilesEngine = Pick<MarketingFiles, "putStream" | "putFile"
+| "readStream" | "readToFile" | "uploadAddress" | "receiveUpload"
+| "finishUpload">;
+type Stream = FilesEngine;
+
+/** Why a file of this purpose, type and size is not taken, or null. */
+export function marketingPutWhy(purpose: string, ext: string, size = 0):
+string | null {
+  if (!(MARKETING_FILE_PURPOSES as readonly string[]).includes(purpose)) {
+    return `"${purpose}" is not a purpose a file is kept for`;
+  }
+  if (!EXT.test(ext)) return `"${ext}" is not a file type name`;
+  return size > marketingFileLimit(purpose) ? marketingTooLarge(purpose,
+    size) : null;
+}
+
+const no = (why: string) => marketingRefuse("invalid-input", why);
+const own = (client: string, ref: unknown) => typeof ref === "string"
+  && ref.startsWith(`${client}/`) && MarketingFileRef.safeParse(ref).success;
+const hashOf = (ref: string) =>
+  /\/([0-9a-f]{24})\.[a-z0-9]+$/.exec(ref)?.[1];
+
+/** Makes the six calls over a backend. `local` is the address the
+ * server's own folder gives out for an upload. */
+export function marketingStreamFiles(b: FileBackend, clock: MarketingClock,
+  local = "https://files.example.invalid/upload"): FilesEngine {
+  const slots = new Map<string, { ref: string; until: number }>();
+  const settle = async (client: string, pending: string, purpose: string,
+    ext: string, size: number, hash: string) => {
+    const ref = `${client}/${purpose}/${hash}.${ext}`;
+    if (!MarketingFileRef.safeParse(ref).success) {
+      await b.drop(client, pending);
+      return no("not a safe file name");
+    }
+    await b.move(client, pending, ref, size);
+    return marketingOk({ ref, size });
+  };
+  const putStream: Stream["putStream"] = async (client, i) => {
+    const ext = i.extension ?? "bin";
+    const why = marketingPutWhy(i.purpose, ext);
+    if (why) return no(why);
+    const pending = marketingPendingRef(client, i.purpose, ext,
+      marketingToken());
+    const m = marketingFileMeter(i.stream, marketingFileLimit(i.purpose));
+    try { await b.write(client, pending, m.stream); } catch (e) {
+      await b.drop(client, pending);
+      if (e instanceof MarketingTooLarge) {
+        return no(marketingTooLarge(i.purpose, e.size));
+      }
+      throw e;
+    }
+    const r = m.result();
+    return settle(client, pending, i.purpose, ext, r.size, r.hash);
+  };
+  const putFile: Stream["putFile"] = async (client, i) => {
+    const s = await stat(i.path).catch(() => null);
+    if (!s?.isFile()) return no("there is no file at that path");
+    const ext = i.extension ?? (i.path.split(".").pop() ?? "bin")
+      .toLowerCase();
+    return putStream(client, { purpose: i.purpose, extension: ext,
+      stream: marketingFileStream(i.path) });
+  };
+  const readStream: Stream["readStream"] = async (client, ref) => {
+    if (!own(client, ref)) return marketingRefuse(
+      typeof ref === "string" && MarketingFileRef.safeParse(ref).success
+        ? "client-mismatch" : "not-found", "no file of this client");
+    const o = await b.open(client, ref);
+    if (!o) return marketingRefuse("not-found", "no such file");
+    const m = marketingFileMeter(o.stream, Number.MAX_SAFE_INTEGER);
+    async function* checked() {
+      yield* m.stream;
+      const r = m.result();
+      if (r.hash !== hashOf(ref) || r.size !== o!.size) {
+        throw new Error("the stored file is not the one its name says");
+      }
+    }
+    return marketingOk({ stream: checked(), size: o.size });
+  };
+  const readToFile: Stream["readToFile"] = async (client, ref, path) => {
+    const r = await readStream(client, ref);
+    if (!r.ok) return r;
+    try { await marketingStreamToFile(r.stream, path); } catch (e) {
+      await unlink(path).catch(() => undefined);
+      throw e;
+    }
+    return marketingOk({ size: r.size });
+  };
+  const uploadAddress: Stream["uploadAddress"] = async (client, i) => {
+    const why = marketingNameWhy(i.purpose, String(i.name));
+    if (why) return no(why);
+    const limit = marketingFileLimit(i.purpose);
+    if (!Number.isInteger(i.size) || i.size < 1) return no("the file is empty");
+    if (i.size > limit) return no(marketingTooLarge(i.purpose, i.size));
+    if (!Number.isInteger(i.ttlSeconds) || i.ttlSeconds < 1
+      || i.ttlSeconds > 86_400) return no("the address lives 1 to 86400 s");
+    const now = await clock.now();
+    if (!now.ok) return no("no clock");
+    const until = Date.parse(now.instant) + i.ttlSeconds * 1000;
+    const ext = i.name.toLowerCase().split(".").pop()!;
+    const ref = marketingPendingRef(client, i.purpose, ext,
+      marketingToken());
+    const expiresAt = new Date(until).toISOString();
+    if (b.sign) {
+      const s = await b.sign(client, ref, i.ttlSeconds, i.size);
+      return marketingOk({ upload: ref, method: "PUT" as const,
+        url: s.url, headers: s.headers, expiresAt });
+    }
+    const token = marketingToken();
+    slots.set(token, { ref, until });
+    return marketingOk({ upload: ref, method: "PUT" as const,
+      url: `${local}/${token}`, headers: {}, expiresAt });
+  };
+  const receiveUpload: FilesEngine["receiveUpload"] = async (token, s) => {
+    const slot = slots.get(token);
+    const now = await clock.now();
+    if (b.sign) return no("send the file to the address it was given");
+    if (!slot || !now.ok || Date.parse(now.instant) > slot.until) {
+      slots.delete(token);
+      return no("this upload address has expired");
+    }
+    const client = slot.ref.split("/")[0]!;
+    const p = marketingPendingParse(client, slot.ref)!;
+    const m = marketingFileMeter(s, marketingFileLimit(p.purpose));
+    try { await b.write(client, slot.ref, m.stream); } catch (e) {
+      await b.drop(client, slot.ref);
+      return no(e instanceof MarketingTooLarge
+        ? marketingTooLarge(p.purpose, e.size) : "the file did not arrive");
+    }
+    slots.delete(token);
+    return marketingOk();
+  };
+  const head = async (client: string, ref: string) => {
+    const o = await b.open(client, ref);
+    if (!o) return null;
+    const got: Uint8Array[] = [];
+    let n = 0;
+    for await (const piece of o.stream) {
+      got.push(piece);
+      n += piece.length;
+      if (n >= MARKETING_SNIFF_BYTES) break;
+    }
+    return Buffer.concat(got).subarray(0, MARKETING_SNIFF_BYTES);
+  };
+  const finishUpload: Stream["finishUpload"] = async (client, upload) => {
+    const p = marketingPendingParse(client, String(upload));
+    if (!p) return no("that is not an upload address we gave out");
+    const o = await b.open(client, upload);
+    if (!o) return marketingRefuse("not-found", "nothing has arrived yet");
+    const bad = o.size > marketingFileLimit(p.purpose)
+      ? marketingTooLarge(p.purpose, o.size)
+      : marketingTypeWhy(p.purpose, p.ext, (await head(client, upload))!);
+    if (bad) { await b.drop(client, upload); return no(bad); }
+    const m = marketingFileMeter(o.stream, marketingFileLimit(p.purpose));
+    for await (const _piece of m.stream) { /* hashed as it passes */ }
+    const r = m.result();
+    return settle(client, upload, p.purpose, p.ext, r.size, r.hash);
+  };
+  return { putStream, putFile, readStream, readToFile, uploadAddress,
+    finishUpload, receiveUpload };
+}

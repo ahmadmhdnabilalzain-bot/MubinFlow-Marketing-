@@ -1,0 +1,14 @@
+// Types of the reranker client (tools/lib/rerank-client.mjs).
+export const CANDIDATES: number;
+export function runtimeStatus(): { ok: boolean; why?: string };
+export class Reranker {
+  scores(query: string, texts: string[]): Promise<number[]>;
+  stop(): void;
+}
+export function sharedReranker(): { reranker: Reranker | null; why: string };
+export const textOf: (d: { heading: string; text: string }) => string;
+export type RerankInfo = { used: boolean; warning?: string };
+export function rerankHits<H extends { doc: { heading: string;
+  text: string } }>(query: string, hits: H[], o?: {
+  cache?: Map<string, number>; reranker?: Reranker; why?: string }):
+  Promise<{ hits: H[]; rerank: RerankInfo }>;

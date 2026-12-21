@@ -10,8 +10,12 @@ import {
 } from "../../../asset-pipe/src/index";
 import type { Measure } from "../../../asset-pipe/src/index";
 
-/** Most bytes read from an upload at all, before any parsing. */
-export const MAX_UPLOAD_BYTES = 25 * 1024 * 1024;
+/** Most bytes read from an upload at all, before any parsing: 200 MB
+ * (4wj), sent in pieces to storage, never as one form held whole. */
+export const MAX_UPLOAD_BYTES = 200 * 1024 * 1024;
+/** Most bytes of a model sent as one multipart form, which a server
+ * must hold whole to read; a larger one is sent in pieces. */
+export const MAX_FORM_BYTES = 25 * 1024 * 1024;
 /** Most triangles a file may hold as sent; the tidied file then has to
  * fit the scene budget. */
 export const MAX_SENT_TRIANGLES = 600_000;

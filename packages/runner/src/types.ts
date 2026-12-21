@@ -23,7 +23,12 @@ export type RunEvent =
     /** The run went through the batch endpoint, at its half price
      * (LEDGER 4ma): the cost line says so. */
     batch?: true;
-    packFilesRead: string[]; knowledgeHits: string[]; seconds: number };
+    packFilesRead: string[]; knowledgeHits: string[];
+    /** The sections the run's searches returned (4vc). */
+    knowledgeSections?: { id: string; sha: string }[];
+    /** Whether the searches were reranked; the warning when not. */
+    knowledgeRerank?: { used: boolean; warning?: string };
+    seconds: number };
 
 /** Where a run is recorded. The runner writes no file itself. */
 export type RunSink = { event(e: RunEvent): void | Promise<void> };

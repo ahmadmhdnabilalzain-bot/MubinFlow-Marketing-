@@ -131,6 +131,10 @@ export const S = {
   pieceAll: client("pieceAll", `select encode(bytes, 'base64') as text
     from file_pieces
     where client = $1 and ref = $2 order by n`),
+  pieceOne: client("pieceOne", `select encode(bytes, 'base64') as text
+    from file_pieces where client = $1 and ref = $2 and n = $3`),
+  pieceMove: client("pieceMove", `update file_pieces set ref = $3
+    where client = $1 and ref = $2`),
   pieceTotal: client("pieceTotal", `select coalesce(sum(length(bytes)),
     0)::float8 as total from file_pieces where client = $1 and ref = $2`),
   pieceDrop: client("pieceDrop", `delete from file_pieces

@@ -7,6 +7,7 @@ import type { MarketingAnswer } from "./common";
 export const MARKETING_FILE_PURPOSES = [
   "logo", "profile", "licence", "catalogue", "other", "media",
   "preview", "master", "evidence", "customer-list", "request-sheet",
+  "model",
 ] as const;
 /** One purpose a file may be stored for. */
 export type MarketingFilePurposeId = (typeof MARKETING_FILE_PURPOSES)[number];
@@ -27,10 +28,12 @@ type R<T extends object> = Promise<MarketingAnswer<T, MarketingFilesCode>>;
 /** The most bytes one file may hold, unless its purpose says more. */
 export const MARKETING_FILE_MAX_BYTES = 8 * 1024 * 1024;
 
-/** The purposes that may hold more than the default: a finished film
- * is larger than a logo. */
+/** The purposes that may hold more than the default: a client's film
+ * is larger than a logo (4wj: at least 500 MB is taken, with room, so
+ * 2 GB), and a client's own 3D model may be 200 MB. */
 export const MARKETING_FILE_LIMITS: Readonly<Record<string, number>> = {
-  media: 256 * 1024 * 1024,
+  media: 2 * 1024 * 1024 * 1024,
+  model: 200 * 1024 * 1024,
 };
 
 /** The most bytes a file of this purpose may hold. */
@@ -39,7 +42,14 @@ export function marketingFileLimit(purpose: string): number {
     ? MARKETING_FILE_LIMITS[purpose]! : MARKETING_FILE_MAX_BYTES;
 }
 
-/** Stored files. */
+/** The bytes of a file in pieces, so a large file is never held
+ * whole. */
+export type MarketingByteStream = AsyncIterable<Uint8Array>;
+
+/** Stored files. The byte calls (`put`, `read`) hold a whole file in
+ * memory: they are for small files. A film goes by the stream calls
+ * (`putStream`, `putFile`, `readStream`, `readToFile`) or straight to
+ * storage by a signed address (`uploadAddress`, `finishUpload`). */
 export interface MarketingFiles {
   /** Stores bytes and returns their file reference. */
   put(client: string, input: {
@@ -47,6 +57,38 @@ export interface MarketingFiles {
   }): R<{ ref: string }>;
   /** Reads a file's bytes. */
   read(client: string, ref: string): R<{ bytes: Uint8Array }>;
+  /** Stores a stream in pieces; refuses a file over the purpose's limit
+   * as soon as it is seen to be over. */
+  putStream(client: string, input: {
+    purpose: MarketingFilePurposeId; stream: MarketingByteStream;
+    extension?: string;
+  }): R<{ ref: string; size: number }>;
+  /** Stores the file at a local path, read in pieces. */
+  putFile(client: string, input: {
+    purpose: MarketingFilePurposeId; path: string; extension?: string;
+  }): R<{ ref: string; size: number }>;
+  /** Reads a file as a stream, with its size. */
+  readStream(client: string, ref: string):
+  R<{ stream: MarketingByteStream; size: number }>;
+  /** Writes a file to a local path, in pieces. */
+  readToFile(client: string, ref: string, path: string):
+  R<{ size: number }>;
+  /** A signed address the browser sends one file to, straight to
+   * storage. The size and type are checked again by `finishUpload`. */
+  uploadAddress(client: string, input: {
+    purpose: MarketingFilePurposeId; name: string; size: number;
+    ttlSeconds: number;
+  }): R<{ upload: string; url: string; method: "PUT";
+    headers: Record<string, string>; expiresAt: string }>;
+  /** The server's own answer to an upload address, for a store that is
+   * not reached by a signed address of its own (a folder, a database):
+   * takes the browser's send as a stream. The object store answers
+   * "invalid-input": the browser sends to the address it was given. */
+  receiveUpload(token: string, stream: MarketingByteStream): R<object>;
+  /** After the browser's send: checks the size and the type of what
+   * arrived, and keeps it as a file. Anything refused is removed. */
+  finishUpload(client: string, upload: string):
+  R<{ ref: string; size: number }>;
   /** A public address that stops working after `ttlSeconds`. */
   publicAddress(client: string, ref: string, ttlSeconds: number):
   R<{ url: string; expiresAt: string }>;
