@@ -134,6 +134,11 @@ export interface AdsRunPort {
    * started (the baseline), the month's report reads the month. */
   totals(client: string, order: string, platform: AdsPlatform,
     from: string, to: string): Promise<AdsTotals>;
+  /** One Gulf day's clicks and impressions of a campaign, for the cost
+   * rule. Absent: that rule has no figures and does not run. */
+  insights?(client: string, order: string, platform: AdsPlatform,
+    campaignId: string, day: string): Promise<{ clicks: number;
+      impressions: number }>;
 }
 
 /** A comment or a direct message on the client's ads or pages. */

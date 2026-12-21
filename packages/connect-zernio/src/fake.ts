@@ -12,6 +12,8 @@ export type FakeZernio = { http: Http;
     spent: number; body: Record<string, unknown> }>;
   /** Totals the analytics answer gives for a range, by `from` date. */
   totals: Map<string, Totals>;
+  /** What the insights answer gives for a campaign's day. */
+  insights: Map<string, { clicks: number; impressions: number }>;
   /** What was PUT to the upload address: type, size, and any auth. */
   uploads: Map<string, { type: string; bytes: number;
     auth: string | undefined }>;
@@ -23,6 +25,8 @@ export function fakeZernio(accounts: LinkedAccount[]): FakeZernio {
   const posts = new Map<string, unknown>();
   const campaigns: FakeZernio["campaigns"] = new Map();
   const totals = new Map<string, Totals>();
+  const insights = new Map<string, { clicks: number;
+    impressions: number }>();
   const profiles = new Map<string, string>();
   const uploads: FakeZernio["uploads"] = new Map();
   const tiktokInfo = { privacyLevels: ["PUBLIC_TO_EVERYONE"],
@@ -75,6 +79,11 @@ export function fakeZernio(accounts: LinkedAccount[]): FakeZernio {
       campaigns.set(id, { paused: false, spent: 0, body: body ?? {} });
       return { status: 201, body: { id } };
     }
+    const ins = /^\/ads\/campaigns\/([^/]+)\/insights$/.exec(path);
+    if (ins && campaigns.has(decodeURIComponent(ins[1]!))) {
+      return { status: 200, body: insights.get(decodeURIComponent(
+        ins[1]!)) ?? { clicks: 0, impressions: 0 } };
+    }
     const m = /^\/ads\/campaigns\/([^/]+)\/(pause|spend)$/.exec(path);
     const c = m ? campaigns.get(decodeURIComponent(m[1]!)) : undefined;
     if (m && c) {
@@ -84,6 +93,6 @@ export function fakeZernio(accounts: LinkedAccount[]): FakeZernio {
     }
     return { status: 404, body: null };
   };
-  return { http, calls, posts, campaigns, totals, uploads,
+  return { http, calls, posts, campaigns, totals, uploads, insights,
     failNext: (p, s) => { fails.set(p, s); } };
 }

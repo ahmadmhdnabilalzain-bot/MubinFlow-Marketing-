@@ -30,6 +30,30 @@
     "or held for any name. With an old mark, a page maps old to\n",
     "new."
    ]
+  },
+  "ads-order": {
+   "belowMinimum": [
+    "Your {name} ads were not set up: the share of your budget ",
+    "for {name} is AED {daily} a day, and {name} needs at least ",
+    "AED {minimum} a day. Nothing was spent. Please raise the ",
+    "monthly budget so every platform you chose reaches its ",
+    "minimum, or drop {name}. We will then make a new plan and ",
+    "ask you to approve it."
+   ]
+  },
+  "ads-run": {
+   "costClick": [
+    "Your {name} ads were paused after {days} days: each click ",
+    "was dearer than we expected, with AED {spent} of your own ",
+    "budget spent so far. Nothing was deleted. Tell us if you ",
+    "want them started again."
+   ],
+   "costThousand": [
+    "Your {name} ads were paused after {days} days: showing them ",
+    "was dearer than we expected, with AED {spent} of your own ",
+    "budget spent so far. Nothing was deleted. Tell us if you ",
+    "want them started again."
+   ]
   }
  }
 }

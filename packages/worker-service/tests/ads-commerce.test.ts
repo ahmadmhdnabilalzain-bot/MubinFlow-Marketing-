@@ -138,7 +138,7 @@ describe("the catalogue step of a paid, approved order", () => {
       const rec = (await record(w.r))!;
       expect(rec.left.map((l) => l.why)).toEqual(["no-price", "no-price",
         "not-aed", "sold-out", "no-picture"]);
-      expect(rec.built.meta!.rowLeft.totalAed).toBe(1500 - 750);
+      expect(rec.built.meta!.rowLeft.totalAed).toBe(6000 - 3000);
     });
   it("is idempotent: a second pass builds and tells nothing more",
     async () => {

@@ -23,3 +23,22 @@ Bugs
    door that gives clicks and impressions per day; not a one-line fix.
 
 Live proof: tests in the packages named in the report.
+
+Round 2 (lead rulings, same branch)
+- Bug 2 enforced: ads-order build() holds a platform whose share is under
+  its minimum and tells the client once (held line ads-order.belowMinimum:
+  raise the budget or drop the platform). plan() makes a new plan (new id)
+  when the form's budget or platforms change before any start; approved
+  creatives and unchanged built campaigns stay; money is asked again for
+  the new plan id only. Fixture FORM raised to AED 12001; 14 tests moved
+  by a factor of 4 (meaning kept). Forecast test: a refused platform is held.
+- Bug 3 wired: connect-zernio campaignInsights (+ fake, test); AdsRunPort
+  insights (optional); ads-run reads clicks and impressions per day and
+  pauses a campaign (pause only, never delete) after 3 days when cost is
+  above the forecast range; reason recorded; client words held lines
+  ads-run.costClick / costThousand (no figure of a price: owner term 4qq).
+  forecastLines (no source paths) is in the client's plan mail.
+- readAt must be a real day (2026-02-30 refused).
+- Stale fixture fixed: host-prod order-watch test lacked the "themes" step.
+- Results: worker-service 638 passed / 2 skipped; host-prod all passed after
+  the fixture fix; connect-zernio 48 passed; tsc clean in the three.
