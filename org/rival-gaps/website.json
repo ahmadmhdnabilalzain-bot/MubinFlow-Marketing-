@@ -5979,13 +5979,28 @@
     ]
    },
    "ours": [
-    "No path a maker can call (cap-map web-c, probe.txt)."
+    "The live-cursors block (off by default): visitors of one",
+    "page see each other's pointers as small rings. No names,",
+    "no storage, no tracking. A free relay of one Node file the",
+    "site's own host runs (packages/site-runtime/relay)."
    ],
    "gap": [
-    "Build owner:4uo: Live visitor cursors (multiplayer presence)."
+    "Closed 2026-12-21: built (W-GAP-CURSORS, owner:4uo). A",
+    "concept can ask for the block; the assembler places it only",
+    "with props.on true, refuses it left off or pointed off the",
+    "site, and the page policy gains no host. Two real browsers",
+    "saw each other's pointer; reduced motion, a touch screen, Do",
+    "Not Track and no script stayed off; no cookie or storage.",
+    "Not run: a real order through the maker (no paid run; a",
+    "concept-to-page order with a relay is the lead's to run).",
+    "Proof: docs/verification/w-gap-cursors.txt;",
+    "tests: tools/web-live-cursors.test.mjs,",
+    "tools/presence-relay.test.mjs, tools/web-presence-browser.test.mjs,",
+    "packages/site-runtime/src/fx/live-cursors."
    ],
    "unit": "owner:4uo",
-   "status": "open"
+   "status": "closed-with-proof",
+   "proof": "docs/verification/w-gap-cursors.txt"
   },
   {
    "id": "website.reactbits.cu07",

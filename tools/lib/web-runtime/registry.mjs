@@ -37,6 +37,7 @@ export const ADAPTERS = {
   'gallery-fx': ['fx/gallery.ts', 'galleryFx'],
   'globe': ['fx/globe.ts', 'globe'],
   'glow-surfaces': ['fx/glow.ts', 'glowSurfaces'],
+  'live-cursors': ['fx/presence.ts', 'liveCursors'],
   'micro-tactile': ['fx/micro.ts', 'microTactile'],
   'nav-fx': ['fx/nav.ts', 'navFx'],
   'paper-fx': ['fx/paper.ts', 'paperFx'],
@@ -98,6 +99,9 @@ export const HINTS = {
     + '<div class=fx-body>',
   'globe': 'draws the UAE globe behind a caption; give the mount a '
     + 'height (min-height)',
+  'live-cursors': 'wrap the page\'s main content; props.on must be true '
+    + 'and a relay must answer at props.relay on the site\'s own host '
+    + '(none is placed for you); visitors see only rings, no names',
   'micro-tactile': 'the mount\'s text is the button\'s label; href is a '
     + 'page of this order that a confirmed press opens',
   'nav-fx': 'the mount is the <nav>; its <a> links are the items',

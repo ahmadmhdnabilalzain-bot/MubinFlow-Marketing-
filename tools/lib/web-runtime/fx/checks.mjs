@@ -31,6 +31,9 @@ function pictures(d, props, inner, files) {
 }
 
 const RULES = {
+  'live-cursors': (d, p) => p.on === true ? []
+    : [`${d.id}: it is off by default; set props.on to true when the `
+      + 'order asks for live cursors, or take the block out'],
   'micro-tactile': (d, p) => /^[/\\]|:|\.\./.test(p.href ?? '')
     ? [`${d.id}: href must be a page of this order, written without a `
       + 'leading slash, scheme or ..'] : [],

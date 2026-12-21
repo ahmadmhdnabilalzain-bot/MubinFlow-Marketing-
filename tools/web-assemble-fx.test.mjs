@@ -30,7 +30,8 @@ const SERVED = new Set(['bg-liquid', 'bg-retro', 'cursor-image', 'gallery-fx',
 
 test('every folder of fx is a block or is held out, with a reason', () => {
   for (const f of FOLDERS) {
-    if (f === 'gallery-fx' || SERVED.has(f)) continue;
+    // live-cursors needs a relay beside the page: its own test file
+    if (f === 'gallery-fx' || f === 'live-cursors' || SERVED.has(f)) continue;
     assert.ok(FX_HELD_OUT[f], `${f}: neither a block nor held out`);
   }
   for (const f of Object.keys(FX_HELD_OUT)) {
