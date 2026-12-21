@@ -7,6 +7,9 @@ export default defineConfig({
   test: {
     exclude: [...configDefaults.exclude, ".claude/**"],
     testTimeout: 30_000,
+    // the reranker is on wherever its runtime is; a test of the plain
+    // order does not depend on the machine it runs on
+    env: { RERANK: "off" },
     setupFiles: ["./tests/setup-spend.ts"],
   },
 });

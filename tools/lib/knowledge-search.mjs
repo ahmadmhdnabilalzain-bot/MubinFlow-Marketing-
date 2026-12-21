@@ -120,9 +120,10 @@ export function fileEntry(text) {
 
 const K1 = 1.4;
 const B = 0.7;
-const WEIGHT = { heading: 3, tags: 2, path: 2 };
+const WEIGHT = { heading: 3, tags: 2, path: 2, label: 1 };
 
-/** BM25 over documents { id, heading, tags, path, text }. */
+/** BM25 over documents { id, heading, tags, path, text, label? }. A
+ * document's free label (knowledge-meta.mjs) is scored with its text. */
 export class Bm25 {
   constructor(docs) {
     this.docs = docs;
@@ -134,6 +135,7 @@ export class Bm25 {
       add(terms(d.heading), WEIGHT.heading);
       add(terms(d.tags.join(' ')), WEIGHT.tags);
       add(terms(d.path.replace(/[/._-]/g, ' ')), WEIGHT.path);
+      if (d.label) add(terms(d.label), WEIGHT.label);
       return tf;
     });
     this.len = this.tf.map((m) => [...m.values()].reduce((a, b) => a + b, 0));
@@ -144,12 +146,16 @@ export class Bm25 {
     }
   }
 
-  /** The best documents for a query: [{ doc, score }], best first. */
-  search(query, limit = 5) {
+  /** The best documents for a query: [{ doc, score }], best first.
+   * `keep(doc)`, when given, limits the search to the documents it
+   * passes (a metadata filter); the scores are those of the whole
+   * index, so a filter never reorders what it leaves. */
+  search(query, limit = 5, keep) {
     const q = queryTerms(query);
     const n = this.docs.length;
     const hits = [];
     this.tf.forEach((m, i) => {
+      if (keep && !keep(this.docs[i])) return;
       let score = 0;
       for (const [t, w] of q) {
         const f = m.get(t);
