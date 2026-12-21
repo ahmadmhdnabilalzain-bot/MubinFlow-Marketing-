@@ -70,6 +70,12 @@ import gSetupChoices from
   "../../../org/client-arabic/groups/setup-choices.json";
 import gExpectation from
   "../../../org/client-arabic/groups/expectation.json";
+import gOrderNotes from
+  "../../../org/client-arabic/groups/order-notes.json";
+import gLogoWatch from
+  "../../../org/client-arabic/groups/logo-watch.json";
+import gAdsRoi from
+  "../../../org/client-arabic/groups/ads-roi.json";
 
 type Group = Readonly<Record<string, string | readonly string[]>>;
 type File = { readonly en: Group; readonly ar: Group };
@@ -108,6 +114,9 @@ const FILES: Readonly<Record<string, File>> = {
   "services": gServices,
   "setup-choices": gSetupChoices,
   "expectation": gExpectation,
+  "order-notes": gOrderNotes,
+  "logo-watch": gLogoWatch,
+  "ads-roi": gAdsRoi,
 };
 
 /** The groups held as files, in one language. */

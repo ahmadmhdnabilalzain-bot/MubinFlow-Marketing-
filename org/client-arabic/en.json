@@ -1247,5 +1247,41 @@
     "view.vertical": "List",
     "view.horizontal": "Row",
     "view.grid": "Grid"
+  },
+  "notices": {
+    "conceptsReadyTitle": "Your concepts are ready",
+    "conceptsReadyBody": "Have a look and pick the one you like.",
+    "questionWaitingTitle": "We need one answer from you",
+    "questionWaitingBody": "A question is waiting so your work can go on.",
+    "briefToApproveTitle": "Your brief is ready to approve",
+    "briefToApproveBody": "Read it and confirm, and we will begin.",
+    "roundDoneTitle": "Your round of changes is done",
+    "roundDoneBody": "See what changed and tell us if it is right.",
+    "siteDeliveredTitle": "Your website is ready to download",
+    "siteDeliveredBody": [
+      "It comes as a zip with simple steps to put it ",
+      "online."
+    ],
+    "siteLiveTitle": "Your website is live",
+    "siteLiveBody": "It is now public. Take a look.",
+    "reminderTitle": "A small reminder",
+    "reminderBody": "Something is still waiting for you.",
+    "issueAskedTitle": "Tell us what is not right",
+    "issueAskedBody": "We would like to hear exactly what the issue is.",
+    "newMessageTitle": "You have a new message",
+    "newMessageBody": "Your team has written to you.",
+    "uiAsk": "Tell me when something needs me",
+    "uiOn": "Notifications are on",
+    "uiOff": "Turn on notifications",
+    "uiWait": "Turning on...",
+    "uiDenied": [
+      "Notifications are blocked in this browser. Allow them in ",
+      "the site settings."
+    ],
+    "uiUnsupported": "This browser cannot show notifications.",
+    "uiBell": "Notifications",
+    "uiNone": "Nothing new.",
+    "uiRead": "Mark all read",
+    "uiUnread": "{n} unread"
   }
 }
