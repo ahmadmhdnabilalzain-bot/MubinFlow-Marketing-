@@ -46,10 +46,14 @@ function cut(text: string, entry: IndexFile, at: string): string[] {
   return lines;
 }
 
+/** The pack's key in the index: its folder from `skills/`, so a pack
+ * held under a folder is `external/<id>` where its id is `<id>`. */
+const keyOf = (root: string, pack: AgentPack): string => path.relative(
+  path.join(root, "skills"), pack.dir).split(path.sep).join("/");
+
 /** The sections of one pack, from its index and its files. */
 export function packSections(root: string, pack: AgentPack): Section[] {
-  const key = path.relative(path.join(root, "skills"), pack.dir)
-    .split(path.sep).join("/");
+  const key = keyOf(root, pack);
   const file = path.join(root, indexPath(key));
   if (!existsSync(file)) {
     throw new KnowledgeRefusal(`no knowledge index for ${pack.id}; run npm `
@@ -90,10 +94,13 @@ export function roleSections(body: string): Section[] {
 
 /** Gives each section its id, metadata and free label, read from the
  * same index by the shared corpus (tools/lib/retrieval-corpus.mjs). */
-function labelled(root: string, secs: Section[]): Section[] {
+function labelled(root: string, pack: AgentPack, secs: Section[]):
+  Section[] {
   const by = corpusLookup(root);
+  // the corpus names a section by its pack's key, the model by its id
+  const key = keyOf(root, pack);
   return secs.map((s) => {
-    const d = by.get(`${s.path}:${s.start}`);
+    const d = by.get(`${key}${s.path.slice(pack.id.length)}:${s.start}`);
     return d ? { ...s, id: d.id, meta: d.meta, label: d.label,
       esha: d.esha } : s;
   });
@@ -126,14 +133,22 @@ export class Knowledge {
     rerankCache: Map<string, number> = new Map()) {
     this.cache = rerankCache;
     this.root = root;
+    const shut: string[] = [];
     const docs = packs.flatMap((p) => {
       const k = `${root}\u0000${p.dir}`;
-      const got = CACHE.get(k) ?? labelled(root, packSections(root, p));
+      // cached whole: a pack's hidden files belong to the job, not to it
+      const { hide: _open, ...whole } = p;
+      const got = CACHE.get(k) ?? labelled(root, p, packSections(root,
+        whole));
       CACHE.set(k, got);
-      return got;
+      if (!p.hide) return got;
+      const rel = (s: Section) => s.path.slice(p.id.length + 1);
+      shut.push(...new Set(got.filter((s) => p.hide?.(rel(s)))
+        .map((s) => s.path)));
+      return got.filter((s) => !p.hide?.(rel(s)));
     });
     const key = `${root}\u0000${packs.map((p) => p.dir).join("\u0001")}`
-      + `\u0000${roleBody}`;
+      + `\u0000${shut.sort().join("\u0001")}\u0000${roleBody}`;
     let built = INDEX.get(key);
     if (!built) {
       const all = [...docs, ...roleSections(roleBody)];
@@ -163,8 +178,11 @@ export class Knowledge {
    * order and the step give (service, segment, channel, asset kind). */
   setScope(f: Filter | undefined): void { this.scope = f; }
 
-  private keep = (s: Section): boolean => !s.meta || !this.scope
-    || passes(s.meta, this.scope);
+  // a section of a pack with no metadata is closed to any scope: only
+  // the agent's own role file has none by design
+  private keep = (s: Section): boolean => !this.scope
+    || (s.meta ? passes(s.meta, this.scope)
+      : s.path.startsWith(`${ROLE_PACK}/`));
 
   private seen(d: Section): void {
     this.hits_.add(d.path);

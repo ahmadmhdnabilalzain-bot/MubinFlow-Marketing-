@@ -1,0 +1,72 @@
+review-retrieval (scope: knowledge search path), worker run, 2026-12-21
+
+BUGS FOUND AND FIXED (each has a failing test first)
+1. packages/runner/src/knowledge.ts labelled(): a pack held under a
+   folder (skills/external/_blender-bridge) was looked up in the corpus
+   by "_blender-bridge/..." while the corpus names it
+   "external/_blender-bridge/...". The miss left the section with no
+   id, no meta and no embedding, and keep() let any meta-less section
+   pass every scope, so 4,206 sections (over 31 agents) ignored the
+   service, segment, channel and kind filters and never reached the
+   reviewer's section list (4vc). Fix: look up by the pack's folder
+   key; keep() now closes a pack section with no meta (only my-role
+   passes). Tests: review-retrieval.test.ts (2).
+2. knowledge.ts CACHE/INDEX: sections were cached by pack dir while
+   `hide` (files closed to the job's services, 4on) is per job. The
+   first job to touch a pack decided what every later job saw: a file
+   hidden for "paid" stayed hidden for "organic-social", and the other
+   way round a closed file showed in search. Fix: cache the whole pack,
+   filter by hide per Knowledge, key the ranked index by the hidden set.
+   Tests: review-retrieval.test.ts (2).
+3. dense.mjs loadStore: manifest without vectors.i8 threw ENOENT out of
+   every search; a cut-short vectors.i8 or a store built for another
+   model gave NaN scores. Fix: validate model, dim, length; throw a
+   reason; hybrid.mjs denseKit catches it and falls back to words with
+   the reason (never a crash), and rereads the store when a rebuild
+   changes its files (it was cached for the process for ever).
+4. hybrid.mjs/search-loop.mjs: sections with no stored vector were
+   dropped from the meaning search with dense.used true and no
+   warning. Now dense.warning says "N of M sections have no stored
+   vector", reaches the step record, and is logged once.
+5. rerank-client.mjs rerankHits: a reranker answering too few scores
+   (or non-numbers) cached undefined and sorted on NaN. Now it falls
+   back with a warning and caches nothing.
+6. rerank-client.mjs: score cache key hashed the text only, but the
+   judged text includes the section's context (service, segment); two
+   sections with one text shared a score. Key now hashes the judged text.
+7. rerank-client.mjs PyServer: a non-JSON line from python threw inside
+   the stdout handler (uncaught, process down; the call otherwise hung
+   to its 120 s timeout). Now the call rejects with the reason.
+8. retrieval-set.mjs indexOf: BM25 index cached by "docs.length|label",
+   so two different document sets of one size shared an index. Now one
+   per documents array.
+
+TESTS
+runner vitest: 297 -> 301 tests (+4); the 1 failure (tool-subsets
+  "hold for every step of every real pair") fails the same on the base.
+node --test (retrieval, knowledge, pool-retrieve, craft): 109 -> 116 (+7).
+tsc --noEmit (packages/runner): clean. check-lines: ok.
+
+LIVE PROOF (no paid call)
+Local corpus, all 31 agents: pack sections without meta, before 4206 of
+297891; after the fix: 0 of 297891.
+node tools/retrieval-score.mjs --filter --label (318 questions):
+  overall R@3 54.4  R@5 60.7  R@10 66.0  MRR 0.493
+node tools/retrieval-score.mjs --filter --label --hybrid --rerank
+  --agentic --only=exact: runs; the onnx runtime is not installed here
+  (no module tokenizers), so every query logs "[retrieval] meaning search
+  not used, BM25 only: ..." and "rerank not used, filtered BM25 order
+  kept: ..." and returns BM25 results: the fallback is loud and returns
+  results. The meaning and rerank paths are exercised by stand-ins (4sm)
+  in the tests, not live here.
+
+NOT BUGS (notes)
+- The fallback warning is logged on every query (4+ lines a search).
+- The weak-match threshold and baseline in docs/verification/retrieval.txt
+  were measured on 170 questions; the set is now 318, so those figures
+  are not comparable with today's.
+- A python server that hangs is not restarted after its timeout: each
+  later search waits the full 60 s before falling back.
+- knowledge-pool.test.mjs "real map, index and copies" failed once when
+  run in parallel with the runner's vitest (shared generated files);
+  alone it passes.
