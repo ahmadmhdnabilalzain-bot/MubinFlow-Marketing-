@@ -3481,13 +3481,14 @@
     "order calls them."
    ],
    "gap": [
-    "No order path applies a look to a picture before layout.",
-    "Open 2026-12-21, condition 2 (an order cannot reach it): the look is",
-    "built and proven (cm-ss-picture-pipe B) but the reach run applied",
-    "none: stand-in pictures are skipped (w-reach-social-video)."
+    "Closed 2026-12-21: the social order reaches it. order c, p1:",
+    "halftone-generator applied to a made picture before the layout,",
+    "post approved. Proof: docs/verification/cap-soc-static.txt; tests",
+    "tools/social-design.test.mjs."
    ],
    "unit": "cm-ss-picture-pipe",
-   "status": "open"
+   "status": "closed-with-proof",
+   "proof": "docs/verification/cap-soc-static.txt"
   },
   {
    "id": "social-static.feedbird.cap-t11",
@@ -3510,14 +3511,14 @@
     "templates/src/types.ts); no run markup, marker or glow."
    ],
    "gap": [
-    "No inline emphasis runs in a headline, English or Arabic.",
-    "Open 2026-12-21, condition 2 (an order cannot reach it): the social",
-    "order makes a post as a picture and does not call the",
-    "social-templates families (w-reach-social-video: posts carry no",
-    "motion)."
+    "Closed 2026-12-21: the social order reaches it. order a: *italic*",
+    "runs in four headlines, drawn by the family. Proof:",
+    "docs/verification/cap-soc-static.txt; tests tools/social-",
+    "design.test.mjs."
    ],
    "unit": "cm-ss-runs",
-   "status": "open"
+   "status": "closed-with-proof",
+   "proof": "docs/verification/cap-soc-static.txt"
   },
   {
    "id": "social-static.feedbird.cap-t12",
@@ -3538,12 +3539,14 @@
     "families/atelier.ts has a hairline frame only."
    ],
    "gap": [
-    "No photo-card family.",
-    "Open 2026-12-21, condition 2 (an order cannot reach it): the social",
-    "order does not call the social-templates families."
+    "Closed 2026-12-21: the social order reaches it. order a, p1:",
+    "keepsake family chosen and drawn, English and Arabic. Proof:",
+    "docs/verification/cap-soc-static.txt; tests tools/social-",
+    "design.test.mjs."
    ],
    "unit": "cm-ss-families",
-   "status": "open"
+   "status": "closed-with-proof",
+   "proof": "docs/verification/cap-soc-static.txt"
   },
   {
    "id": "social-static.feedbird.cap-t13",
@@ -3565,12 +3568,14 @@
     "contact-footer layout."
    ],
    "gap": [
-    "No listing or contact-strip layout and no property icons.",
-    "Open 2026-12-21, condition 2 (an order cannot reach it): the social",
-    "order does not call the social-templates families."
+    "Closed 2026-12-21: the social order reaches it. order b, p1 and",
+    "p2: listing family with price, icon row and footer. Proof:",
+    "docs/verification/cap-soc-static.txt; tests tools/social-",
+    "design.test.mjs."
    ],
    "unit": "cm-ss-families",
-   "status": "open"
+   "status": "closed-with-proof",
+   "proof": "docs/verification/cap-soc-static.txt"
   },
   {
    "id": "social-static.wearesocial.cap-t14",
@@ -3592,12 +3597,14 @@
     "packages/social-templates."
    ],
    "gap": [
-    "No trend-native format.",
-    "Open 2026-12-21, condition 2 (an order cannot reach it): the social",
-    "order does not call the social-templates families."
+    "Closed 2026-12-21: the social order reaches it. order a, p4:",
+    "caption-over-picture trend layout, English and Arabic. Proof:",
+    "docs/verification/cap-soc-static.txt; tests tools/social-",
+    "design.test.mjs."
    ],
    "unit": "cm-ss-trend",
-   "status": "open"
+   "status": "closed-with-proof",
+   "proof": "docs/verification/cap-soc-static.txt"
   },
   {
    "id": "social-static.99dollarsocial.cap-t15",
@@ -3620,9 +3627,12 @@
     "the social order does not use."
    ],
    "gap": [
-    "No people pictures and no character kept across a set.",
-    "Open 2026-12-21, condition 1: the people frames were NOT MADE LIVE",
-    "(cm-ss-picture-pipe A); the plan-call gate refused them."
+    "No people pictures and no character kept across a set. Open",
+    "2026-12-21, condition 1: the cause of the refusal is fixed (the",
+    "plan now lists the gate's guideline files; the draft render went",
+    "out naming its plan call), but a frame cannot be final while the",
+    "loop's review is held (4ts): the frames are labelled stand-ins.",
+    "Proof of the fix: docs/verification/cap-soc-static.txt."
    ],
    "unit": "cm-ss-picture-pipe",
    "status": "open"
@@ -3647,12 +3657,14 @@
     "overlay set placed over a finished picture."
    ],
    "gap": [
-    "No overlay layer.",
-    "Open 2026-12-21, condition 2 (an order cannot reach it): the social",
-    "order does not call the social-templates families."
+    "Closed 2026-12-21: the social order reaches it. order c, p2:",
+    "circle and scribble layers placed (asked and used anchors",
+    "recorded). Proof: docs/verification/cap-soc-static.txt; tests",
+    "tools/social-design.test.mjs."
    ],
    "unit": "cm-ss-overlay",
-   "status": "open"
+   "status": "closed-with-proof",
+   "proof": "docs/verification/cap-soc-static.txt"
   },
   {
    "id": "social-static.wearesocial.cap-t17",
@@ -3674,12 +3686,14 @@
     "output, no animated-still template."
    ],
    "gap": [
-    "No animated post loop.",
-    "Open 2026-12-21, condition 2 (an order cannot reach it): the social",
-    "order does not call the post loop."
+    "Closed 2026-12-21: the social order reaches it. order a, p2:",
+    "animated loop (MP4 and GIF under the cap) from the finished post.",
+    "Proof: docs/verification/cap-soc-static.txt; tests tools/social-",
+    "design.test.mjs."
    ],
    "unit": "cm-ss-loop",
-   "status": "open"
+   "status": "closed-with-proof",
+   "proof": "docs/verification/cap-soc-static.txt"
   },
   {
    "id": "social-static.99dollarsocial.cap-t18",
@@ -3702,12 +3716,14 @@
     "1.91:1 ad refused."
    ],
    "gap": [
-    "No platform-native size set from one design.",
-    "Open 2026-12-21, condition 2 (an order cannot reach it): the social",
-    "order does not make the platform size set."
+    "Closed 2026-12-21: the social order reaches it. order a, p5: the",
+    "1.91:1 size in English and Arabic from the same copy. Proof:",
+    "docs/verification/cap-soc-static.txt; tests tools/social-",
+    "design.test.mjs."
    ],
    "unit": "cm-ss-sizes",
-   "status": "open"
+   "status": "closed-with-proof",
+   "proof": "docs/verification/cap-soc-static.txt"
   },
   {
    "id": "social-static.superside.cap-t19",
@@ -3729,12 +3745,14 @@
     "no trait labels."
    ],
    "gap": [
-    "No variant matrix.",
-    "Open 2026-12-21, condition 2 (an order cannot reach it): the social",
-    "order does not make a variant matrix."
+    "Closed 2026-12-21: the social order reaches it. order a, p3: eight",
+    "variants, each labelled hook, cta, picture, family. Proof:",
+    "docs/verification/cap-soc-static.txt; tests tools/social-",
+    "design.test.mjs."
    ],
    "unit": "cm-ss-variants",
-   "status": "open"
+   "status": "closed-with-proof",
+   "proof": "docs/verification/cap-soc-static.txt"
   },
   {
    "id": "social-static.superside.cap-t20",
@@ -3756,12 +3774,14 @@
     "per-ad results or writes the next brief."
    ],
    "gap": [
-    "No winners step.",
-    "Open 2026-12-21, condition 2 (an order cannot reach it): no order",
-    "step runs the winners step."
+    "Closed 2026-12-21: the social order reaches it. order a: earlier",
+    "per-ad rows ranked, three trait seeds given to the writer, two",
+    "followed. Proof: docs/verification/cap-soc-static.txt; tests",
+    "tools/social-design.test.mjs."
    ],
    "unit": "cm-ss-winners",
-   "status": "open"
+   "status": "closed-with-proof",
+   "proof": "docs/verification/cap-soc-static.txt"
   },
   {
    "id": "video-a.higgsfield.last-frame",

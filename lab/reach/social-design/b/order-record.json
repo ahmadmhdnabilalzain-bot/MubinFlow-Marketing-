@@ -1,0 +1,103 @@
+{
+ "step": "done",
+ "since": "2026-12-21T10:00:00.000Z",
+ "pieces": [
+  {
+   "id": "p1",
+   "kind": "post",
+   "platform": "instagram",
+   "day": "2026-12-23",
+   "caption": {
+    "en": "For sale in Dubai Marina: a two-bedroom flat with two bathrooms, 1,150 sq ft and one parking space. AED 1,950,000.\nCall +971 4 000 0000 or visit marinanest.example.",
+    "ar": "للبيع في دبي مارينا: شقة من غرفتي نوم وحمّامين، مساحتها 1,150 قدمًا مربعًا ومعها موقف سيارة واحد. السعر 1,950,000 درهم.\nاتصلوا على +971 4 000 0000 أو زوروا marinanest.example."
+   },
+   "files": [
+    "p1.png",
+    "p1-ar.png"
+   ],
+   "standIn": false,
+   "design": {
+    "family": "listing",
+    "shape": "4:5",
+    "look": null,
+    "overlay": [],
+    "sizes": [],
+    "variants": [],
+    "loop": null
+   },
+   "status": "approved",
+   "stage": "first",
+   "reminded": false,
+   "revised": 0,
+   "check": "passed",
+   "shownAt": "2026-12-21T10:00:00.000Z",
+   "approvedBy": "client"
+  },
+  {
+   "id": "p2",
+   "kind": "post",
+   "platform": "instagram",
+   "day": "2026-12-25",
+   "caption": {
+    "en": "To rent in Dubai Marina: a one-bedroom flat with one bathroom, 780 sq ft and one parking space. AED 98,000 a year.\nCall +971 4 000 0000 or visit marinanest.example.",
+    "ar": "للإيجار في دبي مارينا: شقة من غرفة نوم واحدة وحمّام، مساحتها 780 قدمًا مربعًا ومعها موقف سيارة واحد. الإيجار 98,000 درهم في السنة.\nاتصلوا على +971 4 000 0000 أو زوروا marinanest.example."
+   },
+   "files": [
+    "p2.png",
+    "p2-ar.png"
+   ],
+   "standIn": false,
+   "design": {
+    "family": "listing",
+    "shape": "4:5",
+    "look": null,
+    "overlay": [],
+    "sizes": [],
+    "variants": [],
+    "loop": null
+   },
+   "status": "approved",
+   "stage": "first",
+   "reminded": false,
+   "revised": 0,
+   "check": "passed",
+   "shownAt": "2026-12-21T10:00:00.000Z",
+   "approvedBy": "client"
+  }
+ ],
+ "stories": [
+  {
+   "id": "p1-story",
+   "kind": "story",
+   "platform": "instagram",
+   "day": "2026-12-23",
+   "caption": {
+    "en": "For sale in Dubai Marina: a two-bedroom flat with two bathrooms, 1,150 sq ft and one parking space. AED 1,950,000.\nCall +971 4 000 0000 or visit marinanest.example.",
+    "ar": "للبيع في دبي مارينا: شقة من غرفتي نوم وحمّامين، مساحتها 1,150 قدمًا مربعًا ومعها موقف سيارة واحد. السعر 1,950,000 درهم.\nاتصلوا على +971 4 000 0000 أو زوروا marinanest.example."
+   },
+   "files": [
+    "p1.png",
+    "p1-ar.png"
+   ],
+   "standIn": false
+  },
+  {
+   "id": "p2-story",
+   "kind": "story",
+   "platform": "instagram",
+   "day": "2026-12-25",
+   "caption": {
+    "en": "To rent in Dubai Marina: a one-bedroom flat with one bathroom, 780 sq ft and one parking space. AED 98,000 a year.\nCall +971 4 000 0000 or visit marinanest.example.",
+    "ar": "للإيجار في دبي مارينا: شقة من غرفة نوم واحدة وحمّام، مساحتها 780 قدمًا مربعًا ومعها موقف سيارة واحد. الإيجار 98,000 درهم في السنة.\nاتصلوا على +971 4 000 0000 أو زوروا marinanest.example."
+   },
+   "files": [
+    "p2.png",
+    "p2-ar.png"
+   ],
+   "standIn": false
+  }
+ ],
+ "made": true,
+ "delivered": true,
+ "done": true
+}

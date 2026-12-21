@@ -48,6 +48,8 @@ export function approvedPaths(kind, cfg, root = ROOT) {
 // can lift the pause (LEDGER 4tr).
 let injected = null;
 export const injectGate = (cfg) => { injected = cfg; };
+/** The config the gate reads now: a test's injected one, or the file. */
+export const current = (root = ROOT) => injected ?? config(root);
 export const openGate = () => ({ ...config(), visualMaking: { paused:
   false }, requiredGuidelines: [] });
 
