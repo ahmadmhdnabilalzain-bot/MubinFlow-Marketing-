@@ -1,0 +1,39 @@
+W-REVIEW of W-BUILD-PRECHECK, 2026-12-21. Fixed (test in
+tools/review-build-precheck.test.mjs unless named):
+1 high: a concept's logo name could copy any file into the built site.
+2 high: a screen id or upload ref could do the same.
+3 high: a client job with no or a missing logo could get our wordmark.
+4 med: a made logo that had gone missing did not stop the build.
+5 med: a joined logo string was read as one file name and refused.
+6 med: the motion record named nobody (apps/web motion-choice.test.ts).
+7 low: the maker's note named a wordmark when none was given.
+Tests: 53 tool files 543 (542 pass, 1 TODO); web motion 8/8; tsc clean
+in apps/web. 18 deliberate breakages, each failed a test.
+No build was run to the end: stand-ins cover the pictures and pick.
+
+Live output (real tools, copy of the order; tmp paths shortened):
+REFUSED motion: the pick comes before the choice of motion
+RECORDED the owner's pick c1
+REFUSED motion: on our own site the owner chooses
+RECORDED the motion choice static by owner
+pick c1 motion by owner
+machine tools missing: [ 'LIGHTHOUSE_BIN' ]
+no screen, no brandDir -> the screens of the concept are not on this machine: 
+home (set the order's screensDir)
+screen, no brandDir -> the order's wordmark file is not on this machine (set 
+the order's brandDir)
+screen and brandDir -> site-v2/public/brand/mubinflow-wordmark-ink.svg | 
+<tmp>/shots/home.png
+logo path outside -> the order's wordmark file is not on this machine (set 
+the order's brandDir)
+logo path /etc -> the order's wordmark file is not on this machine (set the 
+order's brandDir)
+screen id traversal -> the screens of the concept are not on this machine: 
+../order.json (set the order's screensDir)
+real machine check -> missing LIGHTHOUSE_BIN: Lighthouse for the lab vitals 
+(item 9); install lighthouse and set LIGHTHOUSE_BIN to its path
+build with no screen folder: false website-build: the screens of the concept 
+are not on this machine: home (set the order's screensDir) | seat calls: 0
+web motion, job agency-only -> recorded {"name":"Signer","role":"owner"}
+web motion, job client -> recorded {"name":"Signer","role":"client"}
+web motion, job undefined -> refused undefined

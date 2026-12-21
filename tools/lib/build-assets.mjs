@@ -3,7 +3,7 @@
 // supplied screens (LEDGER 4qe, 4if), and the machine's speed-run tools
 // (LEDGER 4tc). A gap is refused here, not after the model's work.
 import { missingTools } from './build-machine.mjs';
-import { wordmarkFile } from './preview-image.mjs';
+import { keptLogos, wordmarkFile } from './preview-image.mjs';
 import { screensOf } from './preview-screens.mjs';
 
 /** { files, note } for the build, or { refusal } with the reason.
@@ -24,14 +24,16 @@ export function buildInputs(order, concept, deps = {}) {
     concept);
   // an order that names a logo must have it: the page is not built with
   // a text stand-in for the client's mark
-  if (!mark && (order.brand?.logo?.file || concept.logo)) {
+  if (!mark && (concept.logo || keptLogos(order).length)) {
     return { refusal: 'the order\'s wordmark file is not on this machine '
       + '(set the order\'s brandDir)' };
   }
   const files = [...(mark ? [mark] : []), ...screens.found.map((s) =>
     s.file)];
-  return { files, note: files.length ? '\n\nUse these files as they are, '
-    + 'never redrawn or altered: the header shows the wordmark file as an '
-    + 'image; the screen files are real screenshots of the product, shown '
-    + 'where the concept names them, each with a descriptive alt.' : '' };
+  const uses = [mark && 'the header shows the wordmark file as an image',
+    screens.found.length && 'the screen files are real screenshots of the '
+      + 'product, shown where the concept names them, each with a '
+      + 'descriptive alt'].filter(Boolean);
+  return { files, note: uses.length ? '\n\nUse these files as they are, '
+    + `never redrawn or altered: ${uses.join('; ')}.` : '' };
 }
