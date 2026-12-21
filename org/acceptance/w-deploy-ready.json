@@ -1,0 +1,20 @@
+{
+  "unit": "w-deploy-ready",
+  "branch": "claude/w-deploy-ready",
+  "sha": "69722d17",
+  "date": "2026-12-21",
+  "ledger": [
+    "4bb"
+  ],
+  "checks": [
+    {
+      "cmd": "pnpm -r --no-bail typecheck",
+      "output": "org/acceptance/runs/w-deploy-ready-typecheck.txt"
+    }
+  ],
+  "live": "docs/verification/w-deploy-ready.txt",
+  "visual": false,
+  "review": "lead 2026-12-21: typecheck exits 0 across the repo after FIX-GREEN-2 item 8 and spend.d.mts",
+  "gaps": [],
+  "status": "done"
+}
