@@ -1,41 +1,5 @@
-make-out-of-step: website-concept still fails after its gate revision, so nothing is filed
+make-out-of-step: website-concept still fails after its gate revisions, so nothing is filed
 
-1. concept council-4: logo is not the council's; it is kept as given
+1. concept council-4: headline is not the council's idea (shares 33% of its words, 60% is the floor); tighten the wording, keep the idea
 
-2. concept council-6: lookAndFeel differs from the council's and is not listed in `corrections` (field, was, now, rule)
-
-3. concept council-6: heroTreatment differs from the council's and is not listed in `corrections` (field, was, now, rule)
-
-4. concept council-6: productAndWork differs from the council's and is not listed in `corrections` (field, was, now, rule)
-
-5. concept council-6: rejectedWhy differs from the council's and is not listed in `corrections` (field, was, now, rule)
-
-6. concept council-1: layout names no language switch; the signed brief has english and arabic
-
-7. concept council-2: layout names no language switch; the signed brief has english and arabic
-
-8. concept council-3: layout names no language switch; the signed brief has english and arabic
-
-9. concept council-4: layout names no language switch; the signed brief has english and arabic
-
-10. concept council-5: layout names no language switch; the signed brief has english and arabic
-
-11. concept council-1: the concept rests on one product's features (MubinFlow - Insurance Brokers); it must present the whole offer (4xr)
-
-12. concept council-2: a feature of MubinFlow - Insurance Brokers is claimed for the family: "One line runs through your company's work in MubinFlow: the enquiry, the quote, the payment, the renewal, the payslip an"; say it of Insurance Brokers by name (4xr)
-
-13. concept council-3: a note rests on one product's feature (MubinFlow - Insurance Brokers) without naming it: "A photoreal render of eight objects on one glass slab over honed basalt, lit from beneath: a policy folio, a proof print" (4xr)
-
-14. concept council-3: a note rests on one product's feature (MubinFlow - Insurance Brokers) without naming it: "The real client-home screen, the customer app home with policies, payments and claims, tagged 'Example: demo with fictio" (4xr)
-
-15. concept council-1: "Software platform suite: one all-in-one system per sector" is not one of the sector patterns: suite-first, industry-led, product-catalogue, proof-wall, authority-badge, ai-front-door (4xt)
-
-16. concept council-2: "Software platform suite: one all-in-one system per sector" is not one of the sector patterns: suite-first, industry-led, product-catalogue, proof-wall, authority-badge, ai-front-door (4xt)
-
-17. concept council-3: "Software platform suite: one all-in-one system per sector" is not one of the sector patterns: suite-first, industry-led, product-catalogue, proof-wall, authority-badge, ai-front-door (4xt)
-
-18. concept council-4: "Software platform suite: one all-in-one system per sector" is not one of the sector patterns: suite-first, industry-led, product-catalogue, proof-wall, authority-badge, ai-front-door (4xt)
-
-19. concept council-5: "Software platform suite: one all-in-one system per sector" is not one of the sector patterns: suite-first, industry-led, product-catalogue, proof-wall, authority-badge, ai-front-door (4xt)
-
-20. Rule restated: every field of a concept that differs from the council pick (lookAndFeel, heroTreatment, productAndWork, motion, type, layout and the rest) must be listed in that concept's `corrections` as {field, was, now, rule}, or be left exactly as the council wrote it. Fix only what the reasons name; do not rewrite other fields.
+2. concept council-5: headline is not the council's idea (shares 25% of its words, 60% is the floor); tighten the wording, keep the idea
