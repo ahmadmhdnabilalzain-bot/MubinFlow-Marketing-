@@ -6,7 +6,9 @@ measured.
 
 ## What was upgraded (from git)
 
-100 commits touched the pool's map, scope, cards or door in the last day:
+54 commits touched the pool's map, scope, cards or door in the last day:
+- f-grammar: film scenes get a camera move, lens and light; hollow words
+  refused (row T01)
 - Regenerate pool ingests after the merge
 - Serve the pace and export reviews to social content as well
 - Adopt pace review, export review and transition timings
@@ -19,10 +21,8 @@ measured.
 - Split the proposal step: proposal-draft (scope) then costed proposal after
   cost-model
 - Regenerate after gap-cursors and gap-ban-fit-a
-- Adopt three external skills so leadership, operations and performance hold
-  one (4ev)
 
-Ingest journal: 31 ingests on 2026-12-20, 2026-12-21.
+Ingest journal: 32 ingests on 2026-12-20, 2026-12-21.
 
 ## What it includes
 
