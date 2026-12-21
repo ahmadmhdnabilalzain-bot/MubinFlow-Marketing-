@@ -3881,3 +3881,8 @@ The owner's words are in
   sign-up for UGC creators (4ga, 4gb) and for photographers and
   videographers (4gc); talent can register. Clients cannot order UGC,
   influencer or shoot work until enough talent is registered (4so).
+- **4wd** (2026-12-21) Owner, on the other ten by-design logo rows:
+  "There isnt edit any time in app feature. Note studio brief and
+  meetings. Exclude them" (read as "No studio brief and meetings").
+  Rule: we offer no edit-any-time-in-an-app feature and no studio
+  brief or meetings; those rival rows are an exception, not a gap.

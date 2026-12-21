@@ -52,3 +52,23 @@ Branch `claude/fix-self-serve`, from `claude/magical-wright-yhgtbn`.
 Push only there; open no pull request. Time limit 30 minutes. Report
 to the lead with send_message: the files changed, the six ids and the
 test output.
+
+## Part 2 (LEDGER 4wd, added 21 Dec)
+
+The owner: "There isnt edit any time in app feature. Note studio brief
+and meetings. Exclude them". Work on the same branch, on top of part 1.
+
+1. In `tools/lib/rival-gaps.mjs` add `EXCEPTIONS_4WD = ['app-edits',
+   'studio-meetings']`, keyed `'4wd'`, and name 4wd in the message.
+2. In `org/rival-gaps/logo.json` the ten remaining `owner:by-design`
+   rows become exceptions, with ledger 4wd:
+   - kind `app-edits`: `logo.blinq.me.after-sale`,
+     `logo.hihello.com.after-sale`. Why: "We offer no
+     edit-any-time-in-an-app feature (4wd)."
+   - kind `studio-meetings`: the `experience` and `after-sale` rows
+     of skyne.com, marrow.red, vowels.ae and aimstyle.com. Why: "We
+     run no studio brief or meetings; the brief is the order chat
+     (4wd)."
+   Check each id and report the real ids.
+3. Add a planted test as in part 1, regenerate the index, and run the
+   same checks. Report as in part 1.

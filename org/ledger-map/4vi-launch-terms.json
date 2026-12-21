@@ -200,5 +200,14 @@
       "tools/ledger-map.test.mjs"
     ],
     "why": "talent sign-up briefed as W-TALENT-SIGNUP"
+  },
+  {
+    "id": "4wd",
+    "class": "rule",
+    "grade": "partial",
+    "evidence": [
+      "tools/ledger-map.test.mjs"
+    ],
+    "why": "the app-edit and studio-meeting exception kinds are briefed"
   }
 ]
