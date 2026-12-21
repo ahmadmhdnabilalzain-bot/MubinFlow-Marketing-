@@ -83,6 +83,7 @@ export function runScramble(text: string, sink: ScrambleSink,
 // word, hidden until its word settles so the layout never moves.
 export function domSink(el: HTMLElement, text: string): ScrambleSink {
   const had = el.getAttribute("aria-label");
+  const saved = Array.from(el.childNodes); // the client's own markup
   el.setAttribute("aria-label", text);
   let spans: HTMLElement[] = [];
   const build = (f: Frame): void => {
@@ -106,8 +107,8 @@ export function domSink(el: HTMLElement, text: string): ScrambleSink {
         spans[i]!.style.visibility = c.settled ? "" : "hidden";
       });
     },
-    finish(final) {
-      el.textContent = final;
+    finish() {
+      el.replaceChildren(...saved);
       if (had === null) el.removeAttribute("aria-label");
       else el.setAttribute("aria-label", had);
     },

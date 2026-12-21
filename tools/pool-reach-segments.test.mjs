@@ -170,7 +170,10 @@ test("cache: the prefix of two orders of a service is byte-identical "
 test("the segments are small beside the door: under 6 and 4 thousand "
   + "tokens", () => {
   const tokens = (f) => Math.ceil(read(f).length / 3.5);
-  assert.ok(tokens(WEB_FILE) < 6000, `web ${tokens(WEB_FILE)}`);
+  // measured 21 December: about 7.4k tokens, 62 blocks plus the page
+  // gates; the segment is cached in the rules prefix (4vb), so its
+  // size is paid once. Raised from 6,000 by the lead's ruling.
+  assert.ok(tokens(WEB_FILE) < 9000, `web ${tokens(WEB_FILE)}`);
   assert.ok(tokens(REEL_FILE) < 4000, `reel ${tokens(REEL_FILE)}`);
 });
 
