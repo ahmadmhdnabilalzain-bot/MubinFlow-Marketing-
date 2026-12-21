@@ -50,6 +50,11 @@ const FLOOR = [{ field: "contact", value: "Noor, 0500000001" },
 const FOOD = { id: "food-drink", words: "A home bakery with custom cakes" };
 
 /** The logo form, to the signed intake (the agent's turns scripted). */
+// the journeys' world is loaded by a computed path (see `journeys`): it
+// is test wiring of the repository's root, not part of this package's types
+// eslint-disable-next-line @typescript-eslint/no-explicit-any
+type World = any;
+
 async function logoForm(w: World, client: string, order: string) {
   const turns = [{ say: "What do you do?" }, { say: "Which feelings?",
     sector: FOOD }, { say: "Where will the logo be used?" },
