@@ -6,6 +6,7 @@
 import fs from 'node:fs';
 import path from 'node:path';
 import { claudeAsk } from './lib/claude-ask.mjs';
+import { guardStub } from './lib/stub-guard.mjs';
 import { makersFor } from './lib/website-makers.mjs';
 import { websiteOrderPort } from './lib/website-order-port.mjs';
 import { summaryOf } from './lib/web-assemble.mjs';
@@ -16,6 +17,8 @@ import { MARKUP_CONCEPT } from './live/web-adapters/seed.mjs';
 import { measure } from './live/web-adapters/measure-markup.mjs';
 
 const out = path.resolve(process.argv[2] ?? 'lab/reach/adapters-markup/order');
+const stub = process.argv.includes('--stub');
+guardStub(stub);
 fs.rmSync(out, { recursive: true, force: true });
 fs.mkdirSync(out, { recursive: true });
 process.env.SEO_GEO_VITALS = process.env.SEO_GEO_VITALS ?? 'off';
@@ -24,7 +27,9 @@ const say = (s) => process.stdout.write(`${s}\n`);
 const file = seedOrder(out, MARKUP_CONCEPT);
 const picture = await standInPicture(out);
 const flow = await import('./visual-flow.mjs');
-const makers = makersFor({ live: true, ask: stepAsk(claudeAsk),
+const draft = stub ? (await import('./live/web-assemble/stub.mjs')).draft
+  : claudeAsk;
+const makers = makersFor({ live: true, ask: stepAsk(draft),
   loop: loopOf(false), jobsRoot: path.join(out, 'jobs'),
   blocks: summaryOf(), assets: [picture], origin: STAND_IN.origin,
   now: '2026-12-21' });
