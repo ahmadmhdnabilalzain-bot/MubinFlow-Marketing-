@@ -2,7 +2,7 @@
 
 ## START HERE (lead, 20 December 2026: new account)
 
-Updated: 2026-12-21T11:09Z
+Updated: 2026-12-21T11:30Z
 
 Rule 4uw: the lead pushes this file at least every 30 minutes while
 work runs. Live state is in "Running now" below. Rule 4ux: when load
@@ -39,6 +39,13 @@ of `claude/keen-hawking-l3f8cw`). Older state is in
   in parallel (image-look, mockup-still, mark-3d, relight-order; they
   append to web-bake-blocks.mjs and web-notes.mjs, resolve at merge).
   Chain E (cursor, fx, scroll blocks) starts after D merges. 24 running.
+- 11:30: LEDGER 4xc (Zernio reads only), 4xd (mubinflow.ae next, after
+  running units and a green suite; Fable pool and audit after the site).
+  Merged w-ads-roi, w-review-seo-ads r5 and live reads, w-retrieval r4,
+  w-ad-scripts r3. Running: W-STAGING (free Render, heap fix),
+  W-SCRIPT-FIRST, gs-film-finish, gs-social-doors, FIX-SUITE-3, W-CRAFT
+  camera-colour; reviews calcap, memory, retrieval, plan. Owner owes the
+  five client-brief answers for mubinflow.ae.
 - 11:09: LEDGER 4wy (logo scope), 4wz (no human call), 4xa (scripts first,
   2 working days), 4xb (first day 5 working days). Merged craft cgi-vfx,
   sfx-music, plan-trace, ad-scripts r2, logo-scope, gs-lib-3d, gs-web-enums,
