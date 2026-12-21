@@ -51,6 +51,9 @@ export interface MarketingCouncilMember {
 
 /** What the caller may set. All have working defaults. */
 export type MarketingCouncilOptions = {
+  /** The owner judges the order (LEDGER 4xe): no judge of distinctness
+   * and no blind bench runs; the code gates still do. */
+  ownerJudged?: boolean;
   /** Milliseconds now; a test sets its own. */
   now?: () => number;
   /** A number in [0, 1); used to hide who drafted a draft and to

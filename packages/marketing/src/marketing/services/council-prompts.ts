@@ -66,7 +66,11 @@ export const FAMILY_RULE = [
   "the brief lists; a feature found in one product is never credited to",
   "the family; each hero note and proof line names the product it comes",
   "from; the first screen names every coming-soon product or shows",
-  '"+N coming soon". Concepts differ by idea, visual world, story.'
+  '"+N coming soon". Concepts differ by idea, visual world, story.',
+  "Every concept carries every item the brief lists (4xs); a priority",
+  "sets emphasis only. A concept reads as the client's own business at",
+  "first glance: a metaphor that suggests another sector is refused",
+  "(4xt)."
 ].join(" ");
 
 const data = (name: string, text: string) =>

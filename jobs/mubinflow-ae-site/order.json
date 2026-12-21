@@ -861,5 +861,35 @@
   },
   "productFeatures": {
     "file": "jobs/mubinflow-ae-site/docs/product-features.json"
+  },
+  "sectorPatterns": {
+    "names": [
+      "suite-first",
+      "industry-led",
+      "product-catalogue",
+      "proof-wall",
+      "authority-badge",
+      "ai-front-door"
+    ],
+    "ledger": "4xt"
+  },
+  "freshEyes": {
+    "sector": [
+      "software",
+      "technology",
+      "tech",
+      "saas",
+      "it company",
+      "platform"
+    ],
+    "offer": [
+      "system",
+      "platform",
+      "software",
+      "products",
+      "apps",
+      "applications",
+      "suite"
+    ]
   }
 }

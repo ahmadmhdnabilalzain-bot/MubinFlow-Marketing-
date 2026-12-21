@@ -4,6 +4,7 @@
 // becomes the order's `council-record`, through the same gates as any
 // step. A refused council records nothing, so `website-concept` cannot
 // start without a real council run.
+import { ownerJudges } from './judge-by.mjs';
 import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
@@ -312,7 +313,8 @@ export async function councilCommand(file, opts, deps) {
   if (resume) members = resume.members;
   const run = await (deps.runCouncil ?? council.marketingRunCouncil)(input,
     members, { rng: seededRng(orderHash(input)),
-      repair: opts['no-repair'] === undefined });
+      repair: opts['no-repair'] === undefined,
+      ownerJudged: ownerJudges(order) });
   if (resume) {
     console.log(`resumed ${resume.stats.hits} answers, asked ${
       resume.stats.asked}`);
