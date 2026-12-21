@@ -185,6 +185,10 @@ test('pictures: the rules', () => {
     /lazy but sits above the fold/);
   assert.match(pictureFaults([{ ...p, top: 3000 }]).join(),
     /below the fold and loads at once/);
+  // a picture inside a block is the block's: no source set is asked of it
+  assert.deepEqual(pictureFaults([{ ...p, mount: true }]), []);
+  assert.match(pictureFaults([{ ...p, mount: true, lazy: true }]).join(),
+    /lazy but sits above the fold/);
   const good = { ...p, picture: true, srcset: true, sizes: true,
     prio: 'high' };
   assert.deepEqual(pictureFaults([good, { ...good, top: 3000, prio: null,

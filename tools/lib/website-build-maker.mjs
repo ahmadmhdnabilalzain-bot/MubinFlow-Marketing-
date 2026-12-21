@@ -36,6 +36,7 @@ import { assemble, assembledFaults, fileNotes }
   from './web-assemble.mjs';
 import { exportsOf, formatsOf } from './web-exports.mjs';
 
+const PICTURE_FAULT = /\bpicture: /;
 const ROLE = 'web-developer';
 const list = (v) => (Array.isArray(v) ? v : []);
 const slug = (s) => String(s).toLowerCase().normalize('NFKD')
@@ -248,7 +249,10 @@ export function buildMaker(deps = {}) {
         bad = [...assembledFaults(built.html, out),
           ...await (deps.clip ?? clipFaults)(file),
           // fix-site-qa: the page is opened as a visitor would use it
-          ...await qa(file)];
+          // the pictures are made by the hardening step: they are read
+          // on the final site (below), not on the draft
+          ...(await qa(file)).filter((f) => deps.harden !== undefined
+            || !PICTURE_FAULT.test(f))];
       }
       if (bad.length === 0 || round === 1) break;
       const fix = `${full}\n\nYour page was refused: ${bad.slice(0, 6)

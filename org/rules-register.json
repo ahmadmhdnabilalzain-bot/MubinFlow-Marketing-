@@ -27890,15 +27890,14 @@
    "applies": [
     "seo"
    ],
-   "check": "review",
-   "reasonKey": "open",
-   "reason": [
-    "no code check fails on a breach yet (ledger map: partial). ",
-    "Audit both sides with evidence; build the missing points; ",
-    "site check per point."
-   ],
-   "also": [
-    "tools/rules-4up.test.mjs"
+   "check": "code",
+   "evidence": [
+    "tools/web-fix-site.test.mjs",
+    "tools/web-fix-site.test.mjs",
+    "tools/web-fix-site.test.mjs",
+    "tools/web-fix-site.test.mjs",
+    "tools/web-fix-site-form.test.mjs",
+    "tools/web-rebuild.test.mjs"
    ],
    "kinds": "seo-geo"
   },
@@ -27949,7 +27948,9 @@
     "check fails if a fix removes motion or 3D from a site"
    ],
    "also": [
-    "tools/rules-4up.test.mjs"
+    "tools/rules-4up.test.mjs",
+    "tools/web-fix-site.test.mjs",
+    "tools/web-rebuild.test.mjs"
    ],
    "kinds": "social-content social-campaigns ugc-photo-video"
   },
@@ -27966,17 +27967,117 @@
    "applies": [
     "arabic"
    ],
+   "check": "code",
+   "evidence": [
+    "tools/web-fix-site.test.mjs",
+    "tools/web-fix-site.test.mjs",
+    "tools/web-fix-site.test.mjs",
+    "tools/site-qa.test.mjs",
+    "tools/web-b-adapters.test.mjs"
+   ],
+   "kinds": "all"
+  },
+  {
+   "id": "L-4xr",
+   "source": {
+    "ledger": "4xr",
+    "file": "LEDGER.md"
+   },
+   "words": [
+    "\"concept 5 is purely about marketing and it ignored the ",
+    "rest of the products. why? concept 4 is wrong because its ",
+    "not all in one system. each product server a separate ",
+    "purpose. why? concept 3 also is just about the insurance ",
+    "broker app and it ignored the rest. why? concept 1 & 2 ",
+    "could work but lets see. this is not acceptable.\""
+   ],
+   "applies": [
+    "flow"
+   ],
    "check": "review",
    "reasonKey": "open",
    "reason": [
     "no code check fails on a breach yet (ledger map: partial). ",
-    "contrast, 44 px, font and no-loader checks in the site QA ",
-    "gate pool text changed to match"
-   ],
-   "also": [
-    "tools/rules-4up.test.mjs"
+    "whole-offer check refuses a one-product concept ",
+    "family-feature check on the message"
    ],
    "kinds": "all"
+  },
+  {
+   "id": "L-4xs",
+   "source": {
+    "ledger": "4xs",
+    "file": "LEDGER.md"
+   },
+   "words": [
+    "\"I understand the priority if it's gonna be about like ",
+    "some products are popping more than the others ... but ",
+    "ignoring them totally, that's not priority anymore. This ",
+    "has become a selection. And the brief, everything in the ",
+    "brief has to be included, whether it's me or any other ",
+    "client. This is logically wrong and it should change.\""
+   ],
+   "applies": [
+    "flow"
+   ],
+   "check": "review",
+   "reasonKey": "open",
+   "reason": [
+    "no code check fails on a breach yet (ledger map: partial). ",
+    "brief-coverage check in the concept door for every service ",
+    "statements set emphasis only; tests fail first"
+   ],
+   "kinds": "all"
+  },
+  {
+   "id": "L-4xt",
+   "source": {
+    "ledger": "4xt",
+    "file": "LEDGER.md"
+   },
+   "words": [
+    "\"it looks a bit silly\""
+   ],
+   "applies": [
+    "flow"
+   ],
+   "check": "review",
+   "reasonKey": "open",
+   "reason": [
+    "no code check fails on a breach yet (ledger map: partial). ",
+    "sector-leader study filed before concepts; each concept ",
+    "names its pattern fresh-eyes first-screen check names ",
+    "sector and offer, else refused"
+   ],
+   "kinds": "all"
+  },
+  {
+   "id": "L-4xu",
+   "source": {
+    "ledger": "4xu",
+    "file": "LEDGER.md"
+   },
+   "words": [
+    "\"Let's not generate images until I see the written concept ",
+    "first, because there's no point if we will waste ",
+    "generation money ... Let me see the concept first. The ",
+    "next 5 concept that's gonna come up, and accordingly, I'll ",
+    "tell you ... Generate them all, or generate something ",
+    "specific, and I will give you my feedback ... I can tell ",
+    "better because I'm acting like a real customer.\""
+   ],
+   "applies": [
+    "3D",
+    "picture"
+   ],
+   "check": "review",
+   "reasonKey": "open",
+   "reason": [
+    "no code check fails on a breach yet (ledger map: partial). ",
+    "preview step refused for a judgeBy owner order until the ",
+    "owner picks owner pick recorded through owner-answer"
+   ],
+   "kinds": "social-content social-campaigns ugc-photo-video"
   },
   {
    "id": "am-1",
