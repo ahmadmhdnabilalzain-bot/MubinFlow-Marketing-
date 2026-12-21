@@ -5,7 +5,8 @@ token is counted as four characters unless a line says it was measured.
 
 ## What was upgraded (from git)
 
-142 commits touched the pool's map, scope, cards or door in the last day:
+95 commits touched the pool's map, scope, cards or door in the last day:
+- Regenerate after the review-logo, social-calendar and merge-film merges
 - Regenerate after the web chain-e merge
 - Build parity-scroll-block: pin, sideways track, clip reveal and marquee over
   a mount's children
@@ -21,7 +22,6 @@ token is counted as four characters unless a line says it was measured.
 - LEDGER 4wr: social judged run is a package 1 order on the owner's page, one
   piece at a time
 - LEDGER 4wq: our own site is the website judged run
-- LEDGER 4wp: no verdict before the judging lift counts; judging starts fresh
 
 Ingest journal: 12 ingests on 2026-12-20, 2026-12-21.
 

@@ -6,7 +6,8 @@ measured.
 
 ## What was upgraded (from git)
 
-142 commits touched the pool's map, scope, cards or door in the last day:
+95 commits touched the pool's map, scope, cards or door in the last day:
+- Regenerate after the review-logo, social-calendar and merge-film merges
 - Regenerate after the web chain-e merge
 - Build parity-scroll-block: pin, sideways track, clip reveal and marquee over
   a mount's children
@@ -22,22 +23,21 @@ measured.
 - LEDGER 4wr: social judged run is a package 1 order on the owner's page, one
   piece at a time
 - LEDGER 4wq: our own site is the website judged run
-- LEDGER 4wp: no verdict before the judging lift counts; judging starts fresh
 
-Ingest journal: 29 ingests on 2026-12-20, 2026-12-21.
+Ingest journal: 36 ingests on 2026-12-20, 2026-12-21.
 
 ## What it includes
 
-4747 sources, 26168 KB.
+4754 sources, 26208 KB.
 
 | segment | sources | size |
 | --- | --- | --- |
 | rules | 28 | 210 KB |
-| craft | 1666 | 10695 KB |
+| craft | 1672 | 10731 KB |
 | taste | 76 | 224 KB |
 | studies | 2686 | 13484 KB |
-| review-bar | 247 | 1276 KB |
-| order-steps | 44 | 278 KB |
+| review-bar | 248 | 1280 KB |
+| order-steps | 44 | 279 KB |
 
 - rules: Ban lists, standards and owner rules binding every output
 - craft: How the work is made: playbooks, frameworks, matrices
@@ -49,7 +49,7 @@ Ingest journal: 29 ingests on 2026-12-20, 2026-12-21.
 ## Common knowledge copied into it
 
 1776 sources (10531 KB) are common to every service and copied into this one;
-2437 (12695 KB) are shared with some services; 534 (2946 KB) are this
+2443 (12730 KB) are shared with some services; 535 (2952 KB) are this
 service's own.
 - docs/standards/judge-standards.md (146 KB)
 - skills/measurement/sources.md (124 KB)
@@ -69,8 +69,8 @@ cached prefix; a seat with a shell may open a segment or read a source.
 
 | step | size | tokens (about) |
 | --- | --- | --- |
-| make | 390 KB | 99821 |
-| review | 222 KB | 56773 |
+| make | 391 KB | 100002 |
+| review | 222 KB | 56802 |
 | plan | 184 KB | 47216 |
 | study | 531 KB | 136048 |
 | all | 179 KB | 45792 |

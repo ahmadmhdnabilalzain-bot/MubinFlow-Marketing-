@@ -10,8 +10,10 @@ import path from 'node:path';
 import { filmRefusal, planShots } from './lib/social-genfilm-plan.mjs';
 import { makeGenFilm } from './lib/social-genfilm.mjs';
 import { fakePorts } from './lib/genfilm-fakes.mjs';
-import { craftLines, soundText, unknownCites }
+import { CRAFT_FILES, REVIEW_BAR, craftLines, soundText, unknownCites }
   from './lib/social-genfilm-sound.mjs';
+import { retrieve } from './lib/pool-retrieve.mjs';
+import { QUESTIONS } from './lib/sound-craft-questions.mjs';
 
 export const BRIEFS = [
   { name: 'Cafe in Jumeirah, Dubai: cardamom latte reel, 15 s, no voice',
@@ -62,4 +64,21 @@ async function run() {
     console.log(`bed prompt the plan suggests: ${sp.bed.prompt}`);
   }
 }
-if (process.argv[1] === new URL(import.meta.url).pathname) await run();
+function retrieval() {
+  const mine = new Set([...CRAFT_FILES, REVIEW_BAR]);
+  console.log('\n== Retrieval: ten paraphrased questions, top 3 passages');
+  for (const [kind, service, query] of QUESTIONS) {
+    const got = retrieve({ services: [service], role: 'sound-designer',
+      kind, query, limit: 3 });
+    const top = [...new Set(got.map((p) => p.path))].slice(0, 3);
+    const hit = top.findIndex((p) => mine.has(p)) + 1;
+    console.log(`${hit ? `hit at ${hit}` : 'MISS'} | ${kind}/${service} `
+      + `| ${query}\n    ${top.map((p) => path.basename(p)).join(' ; ')}`);
+  }
+}
+
+const main = process.argv[1] === new URL(import.meta.url).pathname;
+if (main) {
+  await run();
+  retrieval();
+}

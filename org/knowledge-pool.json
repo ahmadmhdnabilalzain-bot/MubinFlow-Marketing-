@@ -616,16 +616,16 @@
  },
  "segments": {
   "website/studies": {
-   "files": 2758,
-   "bytes": 14653090
+   "files": 2759,
+   "bytes": 14658665
   },
   "logo-and-identity/studies": {
    "files": 2252,
    "bytes": 11227498
   },
   "social-content/studies": {
-   "files": 2515,
-   "bytes": 12852649
+   "files": 2516,
+   "bytes": 12858224
   },
   "social-campaigns/studies": {
    "files": 2686,
@@ -641,7 +641,7 @@
   },
   "social-content/order-steps": {
    "files": 48,
-   "bytes": 345695
+   "bytes": 346261
   },
   "seo-geo/order-steps": {
    "files": 21,
@@ -649,23 +649,23 @@
   },
   "social-campaigns/order-steps": {
    "files": 44,
-   "bytes": 284743
+   "bytes": 285309
   },
   "ugc-photo-video/order-steps": {
    "files": 36,
    "bytes": 242344
   },
   "social-content/craft": {
-   "files": 1584,
-   "bytes": 10378341
+   "files": 1589,
+   "bytes": 10409220
   },
   "social-campaigns/craft": {
-   "files": 1666,
-   "bytes": 10952188
+   "files": 1672,
+   "bytes": 10988642
   },
   "website/craft": {
-   "files": 1706,
-   "bytes": 11094124
+   "files": 1711,
+   "bytes": 11125003
   },
   "logo-and-identity/craft": {
    "files": 904,
@@ -676,12 +676,12 @@
    "bytes": 6592296
   },
   "ugc-photo-video/craft": {
-   "files": 1473,
-   "bytes": 9980486
+   "files": 1478,
+   "bytes": 10011365
   },
   "ugc-photo-video/studies": {
-   "files": 983,
-   "bytes": 5499151
+   "files": 984,
+   "bytes": 5504726
   },
   "seo-geo/studies": {
    "files": 829,
@@ -704,28 +704,28 @@
    "bytes": 214977
   },
   "website/review-bar": {
-   "files": 238,
-   "bytes": 1272565
+   "files": 239,
+   "bytes": 1276758
   },
   "logo-and-identity/review-bar": {
    "files": 207,
    "bytes": 1172551
   },
   "social-content/review-bar": {
-   "files": 233,
-   "bytes": 1260116
+   "files": 234,
+   "bytes": 1264309
   },
   "seo-geo/review-bar": {
    "files": 214,
    "bytes": 1218653
   },
   "social-campaigns/review-bar": {
-   "files": 247,
-   "bytes": 1306790
+   "files": 248,
+   "bytes": 1310983
   },
   "ugc-photo-video/review-bar": {
-   "files": 222,
-   "bytes": 1233456
+   "files": 223,
+   "bytes": 1237649
   },
   "logo-and-identity/rules": {
    "files": 28,
@@ -39951,9 +39951,9 @@
      "video-brief.md": [
       "Playbook: brief a short-form video or reel",
       "A calendar slot needs a reel, TikTok or Short....",
-      "36e5884417e9c2ef",
+      "488bf423e7815ba0",
       "order-steps",
-      5616
+      6182
      ],
      "weekly-report.md": [
       "Playbook: write the weekly performance report a...",
@@ -40026,9 +40026,9 @@
     "SKILL.md": [
      "Sound Designer and Mixer",
      "You make the sound of every film the agency shi...",
-     "f91d5a3d866e4c21",
+     "96f830fcac6ea60e",
      "craft",
-     13357
+     13717
     ],
     "checklists": {
      "pre-handoff.md": [
@@ -40044,6 +40044,13 @@
       "a941b839c9009c54",
       "review-bar",
       1449
+     ],
+     "sound-craft-review-bar.md": [
+      "Sound craft review bar for short ads",
+      "Verified: 2026-12-21",
+      "e1adb70716163fa1",
+      "review-bar",
+      4193
      ],
      "voice-session-brief.md": [
       "Voice session brief (booth or phone shoot)",
@@ -40098,6 +40105,13 @@
      ]
     },
     "frameworks": {
+     "ad-mix-recipes-and-ducking.md": [
+      "Mix recipes for short ads and ducking",
+      "Verified: 2026-12-21",
+      "b281b8c2f8107d01",
+      "craft",
+      5575
+     ],
      "beat-grid-and-sync.md": [
       "Beat grid and sync",
       "Read when music and picture must lock: a film c...",
@@ -40125,6 +40139,13 @@
       "ae7fead313b9e4a2",
       "craft",
       6951
+     ],
+     "foley-and-spot-kits-uae.md": [
+      "Spot kits for UAE ad scenes",
+      "Verified: 2026-12-21",
+      "0556b776d1253dfc",
+      "craft",
+      5739
      ],
      "generated-audio-faults.md": [
       "Generated audio faults",
@@ -40168,6 +40189,13 @@
       "craft",
       6601
      ],
+     "music-bed-and-cut-to-beat.md": [
+      "Music beds and cutting to the beat",
+      "Verified: 2026-12-21",
+      "9d75d9c2ae59961f",
+      "craft",
+      6629
+     ],
      "pace-and-breath.md": [
       "Pace and breath",
       "Read when fitting a script to the picture or ju...",
@@ -40181,6 +40209,27 @@
       "03ac67838bd621da",
       "craft",
       2893
+     ],
+     "platform-loudness-and-sound-off.md": [
+      "Loudness by placement and the sound-off first t...",
+      "Verified: 2026-12-21",
+      "01ee444ff8618132",
+      "craft",
+      6014
+     ],
+     "sfx-whooshes-risers-impacts.md": [
+      "Whooshes, risers, impacts and stings",
+      "Verified: 2026-12-21",
+      "b5aa0023722caad4",
+      "craft",
+      6009
+     ],
+     "sound-prompt-patterns-by-model.md": [
+      "Sound prompt patterns by model",
+      "Verified: 2026-12-21",
+      "116c4c8c613e308c",
+      "craft",
+      6128
      ],
      "sound-rights-and-consent.md": [
       "Sound rights and consent",

@@ -20,9 +20,10 @@ figure here is the product's own and is labelled so. [judgment]
   tolerance 1.5 LU, stereo, 44.1 kHz, a bit rate of 192 to 320 kbps;
   the delivery profile holds the figures and where they came from.
 - LUD3. A UAE broadcast or cinema spot: the buyer's delivery sheet
-  decides. With none, the EBU recommendation (-23 LUFS, -1 dBTP,
-  0.5 LU) is a starting point only, labelled as third party, and the
-  file is held until the sheet arrives. [S2 in the levels file]
+  decides. With none, the common broadcast recommendation (-23 LUFS,
+  -1 dBTP, 0.5 LU) is a starting point only, labelled third party,
+  not a UAE rule, and the file is held until the sheet arrives
+  (levels file, "Loudness by destination").
 - LUD4. A video for several placements: make one mix for the quietest
   and most dynamic placement and derive the rest, or mix the social
   one directly when no broadcast placement exists (loudness
@@ -114,5 +115,5 @@ figure here is the product's own and is labelled so. [judgment]
 
 Source: ebur128 and loudnorm filters of ffmpeg, run on this machine on
 2026-12-21; targets from the product's delivery profiles (the code
-states where each came from); EBU R 128 (tech.ebu.ch/docs/r/r128.pdf,
-read 2026-12-21: -23 LUFS target, third party, not a UAE rule).
+states where each came from); the broadcast figure is the third party
+recommendation the delivery profiles hold, read 2026-12-21.
