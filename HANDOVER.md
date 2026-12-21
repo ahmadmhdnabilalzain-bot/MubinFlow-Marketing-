@@ -2,7 +2,7 @@
 
 ## START HERE (lead, 20 December 2026: new account)
 
-Updated: 2026-12-21T00:01Z
+Updated: 2026-12-21T00:27Z
 
 Rule 4uw: the lead pushes this file at least every 30 minutes while
 work runs. Live state is in "Running now" below. Rule 4ux: when load
@@ -223,6 +223,17 @@ of `claude/keen-hawking-l3f8cw`). Older state is in
   made until picture work resumes (4tr); W-SPEND-LOG records each one.
 - Not on GitHub from the old account: three pool-exam sessions
   (web, shared, logo) pushed nothing; they re-run at stage 5.
+
+Night state 2026-12-21T00:27Z. Merged since 00:01: review
+cap-batch6, FIX-FOLLOWUPS-3A and 3B, R1 W-REACH-WEB-CATALOGUE (54 web
+blocks reach the website pool via skills/web-blocks), and the 80 MB of
+stray wheel files removed (`*.whl` ignored). Found: real runs break on
+a strict usage schema (cacheWriteTokens); FIX-COUNCIL-SPEED fixes it
+with a failing-first test. Running: R2 W-REACH-WEB-ASSEMBLE,
+FIX-FOLLOWUPS-4, FIX-COUNCIL-SPEED, FIX-STUDIO-RENDERED,
+FIX-ARABIC-HELD-2, FIX-SEAT-SEES, FIX-INTEG-2, cap-web-c map
+(unblocked). Next: R4 after R2, R6 after R4, then judging (4vx), then
+Fable pool, then Fable audit.
 
 Night state 2026-12-21T00:01Z. Merged since 23:38: FIX-POOL-GENERATED (generated
 catalogues recorded by `npm run gen`; ingest-check green), reviews
