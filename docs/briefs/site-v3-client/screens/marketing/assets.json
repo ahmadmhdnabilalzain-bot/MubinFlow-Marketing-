@@ -1,42 +1,42 @@
 [
- {
-  "id": "marketing-content-calendar",
+ {"id": "marketing-content-calendar",
   "product": "MubinFlow - Marketing",
-  "file": "docs/briefs/site-v3-client/screens/marketing/marketing-content-calendar.png"
+  "file":
+  "docs/briefs/site-v3-client/screens/marketing/marketing-content-calendar.png"
  },
- {
-  "id": "marketing-concepts",
+ {"id": "marketing-concepts",
   "product": "MubinFlow - Marketing",
-  "file": "docs/briefs/site-v3-client/screens/marketing/marketing-concepts.png"
+  "file":
+  "docs/briefs/site-v3-client/screens/marketing/marketing-concepts.png"
  },
- {
-  "id": "marketing-dashboard",
+ {"id": "marketing-dashboard",
   "product": "MubinFlow - Marketing",
-  "file": "docs/briefs/site-v3-client/screens/marketing/marketing-dashboard.png"
+  "file":
+  "docs/briefs/site-v3-client/screens/marketing/marketing-dashboard.png"
  },
- {
-  "id": "marketing-dashboard-ar",
+ {"id": "marketing-dashboard-ar",
   "product": "MubinFlow - Marketing",
-  "file": "docs/briefs/site-v3-client/screens/marketing/marketing-dashboard-ar.png"
+  "file":
+  "docs/briefs/site-v3-client/screens/marketing/marketing-dashboard-ar.png"
  },
- {
-  "id": "marketing-order-timeline",
+ {"id": "marketing-order-timeline",
   "product": "MubinFlow - Marketing",
-  "file": "docs/briefs/site-v3-client/screens/marketing/marketing-order-timeline.png"
+  "file":
+  "docs/briefs/site-v3-client/screens/marketing/marketing-order-timeline.png"
  },
- {
-  "id": "marketing-order-timeline-ar",
+ {"id": "marketing-order-timeline-ar",
   "product": "MubinFlow - Marketing",
-  "file": "docs/briefs/site-v3-client/screens/marketing/marketing-order-timeline-ar.png"
+  "file":
+  "docs/briefs/site-v3-client/screens/marketing/marketing-order-timeline-ar.png"
  },
- {
-  "id": "marketing-approvals",
+ {"id": "marketing-approvals",
   "product": "MubinFlow - Marketing",
-  "file": "docs/briefs/site-v3-client/screens/marketing/marketing-approvals.png"
+  "file":
+  "docs/briefs/site-v3-client/screens/marketing/marketing-approvals.png"
  },
- {
-  "id": "marketing-results",
+ {"id": "marketing-results",
   "product": "MubinFlow - Marketing",
-  "file": "docs/briefs/site-v3-client/screens/marketing/marketing-results.png"
+  "file":
+  "docs/briefs/site-v3-client/screens/marketing/marketing-results.png"
  }
 ]
