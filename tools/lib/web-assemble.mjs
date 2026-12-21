@@ -142,8 +142,10 @@ export async function assemble(html, ctx) {
   if (faults.length) return { ok: false, faults };
   const done = await place(html, mounts, rows, ctx);
   if (done.faults.length) return { ok: false, faults: done.faults };
+  const scenes = rows.some((r) => r.d?.id === 'layer-stack'
+    && /"scene"\s*:/.test(JSON.stringify(r.props)));
   const code = await bundle(runtimeSource(done.entries, done.shapes,
-    await pauseWords()));
+    await pauseWords(), scenes));
   fs.mkdirSync(ctx.dir, { recursive: true });
   fs.writeFileSync(path.join(ctx.dir, RUNTIME), code);
   const wasm = mounts.some((m) => m.id === WASM_BLOCK);

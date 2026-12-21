@@ -237,7 +237,7 @@ takes. A value outside a list is refused.
 - perspective:integer=1200
 - perforation:number=0.25
 - seed:integer=7
-- flap:string="#e4e7eb"
+- flap:string="#e6e6e6"
 
 ## particle-form
 

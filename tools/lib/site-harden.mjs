@@ -62,8 +62,13 @@ async function one(dir, f, fonts, state) {
   html = touchRoot(withManifest(rewriteFamilies(html)));
   const put = (tags, rules) => fs.writeFileSync(file, wrapLines(html
     .replace('</head>', `${block(fonts, tags, rules)}</head>`)));
-  const tags = iconTags(state.color ?? '#000000');
-  put(tags, []);
+  // a page without the share tags (the 404 page) gets the touch icon
+  // and, with an address, the share picture
+  const share = (c) => [...iconTags(c), ...(/rel="apple-touch-icon"/.test(html)
+    ? [] : ['<link rel="apple-touch-icon" href="/apple-touch-icon.png">']),
+  ...(/og:image/.test(html) || !state.hero ? [] : [`<meta property="og:image"
+ content="${state.hero}">`])];
+  put(share(state.color ?? '#000000'), []);
   if (!/data-mf-block|<main|<h1/.test(html) || /(^|\/)404\.html$/.test(f)) {
     return { file: f, csp: metaCsp(html), rules: 0 };
   }
@@ -73,11 +78,11 @@ async function one(dir, f, fonts, state) {
   state.color = hexOf(m.look.bg);
   html = await optimisePictures(dir, html, m.pictures);
   const rules = repairRules(m).map(wrapRule);
-  put(iconTags(state.color), rules);
+  put(share(state.color), rules);
   // a second read settles what the first repair moved
   const m2 = await measurePage(dir, f);
   const more = repairRules({ ...m2, text: [] }).map(wrapRule);
-  if (more.length) put(iconTags(state.color), [...rules, ...more]);
+  if (more.length) put(share(state.color), [...rules, ...more]);
   return { file: f, csp: metaCsp(html), rules: rules.length + more.length };
 }
 
@@ -88,7 +93,8 @@ export async function hardenSite(dir, { name, origin }) {
   const arabic = files.some((f) => /<html[^>]*\blang="ar|[\u0600-\u06FF]/
     .test(fs.readFileSync(path.join(dir, f), 'utf8')));
   const fonts = installFonts(dir, arabic);
-  const state = {};
+  const hero0 = fs.readdirSync(dir).find((x) => /-hero-picture\./.test(x));
+  const state = { hero: origin && hero0 ? `${origin}/${hero0}` : null };
   const pages = [];
   // the page that paints is read first: it sets the site's colours
   files.sort((a, b) => (/(^|\/)404\.html$/.test(a) ? 1 : 0)
