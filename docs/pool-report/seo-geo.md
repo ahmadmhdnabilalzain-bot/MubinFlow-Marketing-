@@ -5,7 +5,8 @@ token is counted as four characters unless a line says it was measured.
 
 ## What was upgraded (from git)
 
-134 commits touched the pool's map, scope, cards or door in the last day:
+135 commits touched the pool's map, scope, cards or door in the last day:
+- Fix suite 3e: held ads line, gen-loop lists, period names, Python env note
 - Regenerate after chain-e web segment, video-acting follow-up and capacity r2
 - Regenerate after pack-30 r2, result lessons, film review r2 and NB3 addendum
 - Record ingests of Muse prompting, short-film concepts and performance
@@ -21,7 +22,6 @@ token is counted as four characters unless a line says it was measured.
 - Wrap long ingest lines
 - Bring Nano Banana 3 prompting knowledge to current best practice
 - W-PACK-30: social packages 16 and 30 a month across the packs
-- Regenerate after 4wu
 
 Ingest journal: 18 ingests on 2026-12-20, 2026-12-21.
 
