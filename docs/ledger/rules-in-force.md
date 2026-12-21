@@ -1809,3 +1809,8 @@ LEDGER.md (`node tools/pool.mjs read LEDGER.md`).
   straight through. The client app shows a live progress bar for the build
   (current step, steps done, time left from measured step times), not dates in
   days.
+- 4xn: every point is graded twice with file evidence, once for the sites the
+  website service builds for clients and once for our own app and servers:
+  present, partial, missing, or not applicable with the reason. Missing points
+  that apply become build units with tests; the website service gains a check
+  that fails when a built site misses a point it can meet.

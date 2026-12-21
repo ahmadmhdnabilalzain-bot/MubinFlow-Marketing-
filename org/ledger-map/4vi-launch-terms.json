@@ -524,5 +524,14 @@
    "tools/rules-4up.test.mjs"
   ],
   "why": "no-days test and live progress land with W-INSTANT-BUILD"
+ },
+ {
+  "id": "4xn",
+  "class": "rule",
+  "grade": "partial",
+  "evidence": [
+   "tools/rules-4up.test.mjs"
+  ],
+  "why": "200-point audit first, then build units and a site check"
  }
 ]

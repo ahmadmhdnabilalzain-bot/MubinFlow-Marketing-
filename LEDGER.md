@@ -4153,3 +4153,13 @@ The owner's words are in
   Waits that are the client's own move (approving a concept or a kit,
   approving ad money) stay, but the client can act at once. The
   social windows (4xa, 4xb) are unchanged.
+- **4xn** (2026-12-21) Owner sent a 200-point website checklist
+  (performance, security, technical SEO, accessibility, hosting,
+  frontend, backend, analytics, forms and commerce, DevOps) and asked
+  "do we have these?". Rule: every point is graded twice with file
+  evidence, once for the sites the website service builds for clients
+  and once for our own app and servers: present, partial, missing, or
+  not applicable with the reason. Missing points that apply become
+  build units with tests; the website service gains a check that
+  fails when a built site misses a point it can meet.
+  Checklist: docs/briefs/attachments/web-200.md.
