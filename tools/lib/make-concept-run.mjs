@@ -36,7 +36,7 @@ import {
 } from './make-concept.mjs';
 import { cardPickOf } from './card-pick.mjs';
 import { cardConcept, pickedCard } from './concept-expand.mjs';
-import { reviewBlock } from './expand-hold.mjs';
+import { reviewBlock, spendLift } from './expand-hold.mjs';
 import {
   currentOf, logRuns, recordProblems, runOne, supersede,
 } from './visual-flow-make.mjs';
@@ -196,6 +196,10 @@ async function judge(w, order, base, deps, c) {
     reviewPath(c.dir, ART, n), c.reviews.map((x) => x.text), c);
   c.reviews.push(r);
   c.before = body;
+  // the card path: the owner's lift covers this review and no other
+  if (cardPickOf(order)) {
+    spendLift(order, base.runsDir, c.doc.record.envelope.version);
+  }
   if (r.verdict === 'approved' && c.seat) {
     const s = await independentCheck(deps, c.ctx, (body.landingConcepts
       ?? []).filter((x) => x.status === 'approved'), c.seat);
@@ -237,6 +241,11 @@ async function loop(w, order, life, base, deps, c) {
     const j = await judge(w, order, base, deps, c);
     if (j.approved) return { runs, doc: c.doc };
     const { kind, fix, whole } = j;
+    if (kind === 'review' && cardPickOf(order)) {
+      return { runs, why: refusalOf(base, 'make-lift-spent: the review '
+        + 'asks for changes and the owner\'s lift covers one review, so '
+        + 'nothing is filed', whole) };
+    }
     if (spent[kind] >= REVISIONS[kind]) return { runs, why: refusalOf(base,
       `make-out-of-step: ${ART} still fails after its ${kind} revision`
       + `${REVISIONS[kind] > 1 ? 's' : ''}, so nothing is filed`, whole) };
@@ -308,18 +317,21 @@ export async function makeConcept(w, fileName, order, life, base, deps,
  * bench. A paid run is refused while the review it ends in is held. */
 async function expandCard(w, fileName, order, life, base, deps, council,
   c, rule) {
-  if (!deps.ask) {
-    const held = reviewBlock(order, base.runsDir);
-    if (held) return refuse([held]);
-  }
-  c.kept = [cardConcept(order, pickedCard(order), brandHeader(order), rule)];
-  Object.assign(c, { extra: 0, directions: '', seat: '' });
-  registerConceptGates(w, order, c.kept);
   // a stored document of the old five is not carried on: it is replaced
   const had = await docOf(w, ART);
   const own = had?.record.body.cardPick?.id === order.ownerPick.card.id;
   const from = had && !own ? { ...life,
     after: had.record.envelope.version } : life;
+  if (!deps.ask) {
+    // the lift must name the version this run's review will judge
+    const held = reviewBlock(order, base.runsDir, undefined,
+      currentOf(had, from)?.record.envelope.version
+        ?? (from.after ?? 0) + 1);
+    if (held) return refuse([held]);
+  }
+  c.kept = [cardConcept(order, pickedCard(order), brandHeader(order), rule)];
+  Object.assign(c, { extra: 0, directions: '', seat: '' });
+  registerConceptGates(w, order, c.kept);
   return finishMake(w, fileName, order, from, base, deps, council, c, 0);
 }
 

@@ -251,6 +251,24 @@ const REVIEW_TASK = 'You are the creative director. Review the website '
   + '`VERDICT: changes-asked`, then your '
   + 'reasons.\n\n';
 
+/** The card path's review: one concept, the owner's pick (4yg). */
+const CARD_REVIEW_TASK = 'You are the creative director. Review the '
+  + 'website concept document below, written for our own site. It holds '
+  + 'one concept, the card the owner picked: judge that one alone. Do not '
+  + 'ask for further, rejected or differing concepts. Its headline, '
+  + 'message, lead belief and central idea are in the card\'s words, the '
+  + 'owner\'s choice; judge whether it is a whole page design, true to the '
+  + 'signed facts and the suite record below (judge every product name '
+  + 'and status against them, not from memory). The site shows only the '
+  + 'products the suite record lists. Each `corrections` entry (field, '
+  + 'was, now, rule) is the maker\'s change to the card; say which field '
+  + 'to change. Judge every scope, action, page, footer and asset claim '
+  + 'against the signed client brief, website study and business read in '
+  + 'the order context below; the owner\'s latest word there wins. Frame '
+  + 'nothing as minor, and never write that something "does" or '
+  + '"doesn\'t" "need" a thing. Your reply starts with `VERDICT: approved` or '
+  + '`VERDICT: changes-asked`, then your reasons.\n\n';
+
 /** The review's whole task: its instruction, the signed facts (the
  * order's suite record and kept brand), the order context and the
  * document. */
@@ -262,7 +280,8 @@ export function reviewTask(body, record, brand, tail = '', context = '',
       JSON.stringify(brand ?? null)}\n[END FACTS]\n\n${context}\n\n`;
   const round = earlier.length === 0 ? REVIEW_FIRST : REVIEW_LATER
     + changedBlock(changed);
-  return `${REVIEW_TASK}${round}${facts}${earlierBlock(earlier, body)}${
+  const ask = body?.cardPick ? CARD_REVIEW_TASK : REVIEW_TASK;
+  return `${ask}${round}${facts}${earlierBlock(earlier, body)}${
     JSON.stringify(body).slice(0, 80_000)}${tail}`;
 }
 

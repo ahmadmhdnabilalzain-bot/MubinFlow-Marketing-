@@ -83,14 +83,24 @@ const SHOWN = ['headline', 'message', 'heroTreatment', 'productAndWork',
   'layout', 'pagePicture', 'suite'];
 const esc = (s) => s.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
 
+/** Numbers that are design values, never a claim about a product. */
+const DESIGN_VALUES = [/#[0-9a-f]{6}\b/gi, /\b[23]-?D\b/gi,
+  /\b\d+(\.\d+)?\s*:\s*\d+(\.\d+)?/g, /\b\d+\s*[x×]\s*\d+\b/g,
+  /\b\d+(\.\d+)?\s*(px|pt|ms|°|deg\b|degrees\b)/gi,
+  /\bline[- ]height( of)? \d+(\.\d+)?/gi];
+
 /** A figure beside a product the order has no screens for: digits left
- * after colour codes and sizes, in a sentence that names it. */
+ * after design values, in a sentence that names it. */
 function figureFaults(text, names, ids) {
   const bare = ids.reduce((t, id) => t.split(id).join(''), String(text));
   return bare.split(/(?<=[.!?;])\s+|\n/).filter((s) => names.some(
-    (n) => s.includes(n)) && /\d/.test(s.replace(/#[0-9a-f]{6}\b/gi, '')
-    .replace(/\b\d+\s*(px|:\s*\d+)/g, '')));
+    (n) => s.includes(n)) && /\p{Nd}/u.test(DESIGN_VALUES.reduce(
+    (t, re) => t.replace(re, ''), s)));
 }
+
+/** Every text in a value, one to a line. */
+const textOf = (v) => (v && typeof v === 'object'
+  ? Object.values(v).map(textOf).join('\n') : String(v ?? ''));
 
 /** Why the document is not the picked card expanded with its fixes; []
  * when it is, or when the order picked no card. */
@@ -115,9 +125,8 @@ export function cardExpandFaults(order, body) {
         + 'never write it, not even to exclude it (4yo)');
     }
   }
-  for (const s of figureFaults(SHOWN.map((k) => [c[k]].flat().map((v) =>
-    (typeof v === 'object' ? JSON.stringify(v) : v ?? '')).join('\n'))
-    .join('\n'), list(pick.fixes.noFigures), list(c.screenIds))) {
+  for (const s of figureFaults(textOf(SHOWN.map((k) => c[k])),
+    list(pick.fixes.noFigures), list(c.screenIds))) {
     out.push(`concept ${c.id}: no invented figures beside ${pick.fixes
       .noFigures.join(', ')} (4yo): "${cut(s, 120)}"`);
   }
