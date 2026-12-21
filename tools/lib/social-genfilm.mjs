@@ -18,6 +18,7 @@ import { retake } from './social-genfilm-takes.mjs';
 import { laidScore, loudened, matchLook } from './social-genfilm-finish.mjs';
 import { bannedOf, filmRecords } from './social-genfilm-record.mjs';
 import { looksOf } from './social-genfilm-look.mjs';
+import { soundPlan } from './social-genfilm-sound.mjs';
 import { callOf, guestOf, personText }
   from './social-genfilm-refs.mjs';
 import { anchorsOf, extendCall, extensionRecord, settle }
@@ -182,6 +183,7 @@ async function recordOf({ r, film, cut, budget, id, dir, out, d }) {
   return { file: path.basename(out), route: 'generated',
     lengthMs: probe.lengthMs, frames: probe.frames, width: probe.width,
     height: probe.height, animatic: r.animatic.file,
+    soundPlan: r.sound,
     shots: made.map((m) => ({ id: m.id, spoken: m.spoken,
       ...(m.spoken && voice ? { voice: voice.voice } : {}),
       start: m.start, fn: m.fn, look: m.look, with: m.with, end: m.end,
@@ -208,6 +210,8 @@ async function run({ film, cut, plate, id, dir, d }) {
   const over = spendRefusal(film, budget);
   if (over.length) throw new Error(over.join('; '));
   const plan = anchorsOf(await looksOf({ plan: planShots(film), d }));
+  const sound = soundPlan(film, planShots(film),
+    { sector: film.sector });
   const animatic = await previs({ plan, plate, id, dir, d });
   const speaker = await speakerOf({ film, id, dir, d });
   const guest = await guestOf({ film, id, dir, d });
@@ -226,5 +230,5 @@ async function run({ film, cut, plate, id, dir, d }) {
   const probe = await d.probe(out);
   const checks = await measures({ made, speaker, d });
   return recordOf({ r: { made, speaker, guest, voice, dub, fin, probe,
-    animatic, checks }, film, cut, budget, id, dir, out, d });
+    animatic, checks, sound }, film, cut, budget, id, dir, out, d });
 }

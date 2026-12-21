@@ -12568,6 +12568,33 @@
      "segment": "craft"
     }
    }
+  },
+  {
+   "match": [
+    "skills/sound-designer/frameworks/ad-mix-recipes-an",
+    "d-ducking.md"
+   ],
+   "services": [
+    "social-campaigns",
+    "social-content",
+    "ugc-photo-video",
+    "website"
+   ],
+   "byName": true,
+   "in": {
+    "social-content": {
+     "segment": "studies",
+     "inline": false
+    },
+    "ugc-photo-video": {
+     "segment": "studies",
+     "inline": false
+    },
+    "website": {
+     "segment": "studies",
+     "inline": false
+    }
+   }
   }
  ]
 }
