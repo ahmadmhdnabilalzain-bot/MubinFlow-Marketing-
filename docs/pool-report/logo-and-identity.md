@@ -22,19 +22,19 @@ measured.
 - Add the CGI and effects craft pack, craft lines on effect shots, dry run
 - Motion craft: name a clean zone by position; retrieval check; fresh proof
 
-Ingest journal: 50 ingests on 2026-12-20, 2026-12-21.
+Ingest journal: 60 ingests on 2026-12-20, 2026-12-21.
 
 ## What it includes
 
-3565 sources, 18947 KB.
+3567 sources, 18960 KB.
 
 | segment | sources | size |
 | --- | --- | --- |
 | rules | 28 | 222 KB |
-| craft | 904 | 6010 KB |
+| craft | 905 | 6020 KB |
 | taste | 140 | 387 KB |
 | studies | 2252 | 10965 KB |
-| review-bar | 207 | 1145 KB |
+| review-bar | 208 | 1147 KB |
 | order-steps | 34 | 217 KB |
 
 - rules: Ban lists, standards and owner rules binding every output
@@ -46,7 +46,7 @@ Ingest journal: 50 ingests on 2026-12-20, 2026-12-21.
 
 ## Common knowledge copied into it
 
-1776 sources (10534 KB) are common to every service and copied into this one;
+1778 sources (10547 KB) are common to every service and copied into this one;
 1462 (6874 KB) are shared with some services; 327 (1555 KB) are this service's
 own.
 - docs/standards/judge-standards.md (146 KB)
@@ -67,8 +67,8 @@ cached prefix; a seat with a shell may open a segment or read a source.
 
 | step | size | tokens (about) |
 | --- | --- | --- |
-| make | 321 KB | 82264 |
-| review | 236 KB | 60474 |
+| make | 321 KB | 82297 |
+| review | 236 KB | 60506 |
 | plan | 196 KB | 50133 |
 | study | 485 KB | 124197 |
 | all | 191 KB | 49007 |

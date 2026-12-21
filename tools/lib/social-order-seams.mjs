@@ -14,6 +14,8 @@ import { REAL, filesOf, isFilm, makeFilm, motionReasons,
   sameMotion, seatFacts } from './social-film.mjs';
 import { withUsage, writeCap } from './usage.mjs';
 import { makeGenFilm } from './social-genfilm.mjs';
+import { requiredScriptReasons }
+  from '../../packages/engine/src/marketing/ad-script.ts';
 import { designReasons, finishPost, peopleFrames }
   from './social-order-design.mjs';
 import { makeDesign } from './social-design.mjs';
@@ -130,13 +132,19 @@ export function socialSeams({ agents, briefOf: plainBrief, base, platform,
   const vetted = async (c, o, w) => {
     let cur = w;
     for (let tries = 0; ; tries++) {
-      const why = await motionReasons(cur, motion);
+      // a reel or story that carries `adScript` is checked on the script
+      // rules (W-AD-SCRIPTS) with the motion's; one that names a `shape`
+      // MUST carry it; both go back together
+      const why = [...(await motionReasons(cur, motion)).map((x) =>
+        `motion: ${x}`),
+        ...requiredScriptReasons(cur.shape, cur.adScript).map((x) =>
+          `script: ${x}`)];
       if (!why.length) return cur;
       if (tries === 2) throw new Error(`the ${cur.kind} for ${cur.day} `
         + `cannot be made as a video: ${why.join('; ')}`);
       cur = gateCopy(await door('social-repair', 'copywriter', c, o,
-        async () => agents.repair(await briefOf(c, o), cur,
-          why.map((x) => `motion: ${x}`), catalogue)));
+        async () => agents.repair(await briefOf(c, o), cur, why,
+          catalogue)));
     }
   };
   const platePng = (c, o, id) => fs.readFileSync(path.join(dir(c, o),

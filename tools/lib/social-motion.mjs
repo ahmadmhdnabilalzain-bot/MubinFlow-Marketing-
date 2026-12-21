@@ -11,6 +11,7 @@ import fs from 'node:fs';
 import os from 'node:os';
 import path from 'node:path';
 import { createHash, randomUUID } from 'node:crypto';
+import { SCRIPT_TEXT } from './ad-script-text.mjs';
 import { ALPHA_KINDS, SEAM_PROPS, STEPS_TEXT, extraParts, makeOverlays,
   prepareMotion, stepsRefusal, thenClips } from './social-motion-steps.mjs';
 import { alphaOut, batchOf, batchRefusal, dialogueOf, fillProps,
@@ -135,7 +136,7 @@ export async function catalogueSummary() {
     + '{ text, lang } with lang "en" or "ar". Props outside what the '
     + 'component takes are refused.',
   ...[...by].map(([f, l]) => `\n### ${f}\n${l.join('\n')}`),
-  STEPS_TEXT].join('\n');
+  STEPS_TEXT, SCRIPT_TEXT].join('\n');
 }
 
 const read = async (files, ref) => {

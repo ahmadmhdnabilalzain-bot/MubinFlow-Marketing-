@@ -246,3 +246,35 @@ date read before acting.
 Platform pages read today, the decision rules, traps and the
 Choosing section are in [creator scripts: platforms and choosing](
 ../library/d22/creator-scripts-choosing.md).
+
+## Paid creator scripts: what the 2026-12-21 reading adds
+
+Read with [ad script craft](../frameworks/ad-script-craft.md); the same
+fields and check apply to a creator script.
+
+- **Structured spontaneity.** Every beat is planned and the delivery
+  sounds unplanned; a script with no plan makes the creator ramble, bury
+  the hook or drop the ask [R].
+- **Lock the structure and the key messages, free the wording.** Tell
+  the creator what the hook must say, not the exact words; new creators
+  get the full script with a note to change the wording into their own
+  [R][V].
+- **Two takes.** Ask for one take as written and one in the creator's
+  own words; judge delivery first, accuracy second, because accuracy can
+  be edited and a wooden read cannot [R].
+- **Write for this creator's speech.** A script in slang the creator
+  does not use sounds forced; carry a flexibility note [R].
+- **Honest result only.** A creator or an AI presenter says no result
+  they did not have, and no personal use they did not make [X].
+- **Pictures.** A visual change every 5 to 8 seconds in a long talk to
+  camera; the brief names the places, the angles and the product shots
+  needed [R].
+- **Brief contents.** The labelled script with timings, the lines that
+  must stay (usually the hook and the ask), one tone reference, the
+  place and angle, the ratio, and the disclosure wording [R].
+- **Beats for a testimonial**: first reaction, why I tried it, the
+  demonstration, the honest result, the recommendation [V].
+- Sources: `[G]` owner-supplied guide, 2026-12-21; `[R]`
+  https://www.retiplex.com/blog/ugc-ad-script-guide; `[V]`
+  https://creativeclaw.co/blog/video-scripts-examples/; `[X]`
+  https://www.arcads.ai/blog/how-to-write-a-video-ad-script
