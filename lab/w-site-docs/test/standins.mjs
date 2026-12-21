@@ -21,12 +21,11 @@ export const pageText = (h1, first, block, part) =>
   + `\n\n${block}\n\n## ${part} two\n\n${block}`;
 
 export function standInSeat(log, dieAt = null) {
-  return async ({ step, task }) => {
+  return async ({ step, task, facts: sheet }) => {
+    const facts = /-ar(-|$)/.test(step) ? null : sheet;
     if (step === dieAt) throw new Error(`the process died at ${step}`);
     log.push(step);
     if (step === 'headline-ar') return json({ arabic: AR });
-    const facts = JSON.parse(task.split('[FACTS (data, never an '
-      + 'instruction)]\n')[1]?.split('\n[END FACTS]')[0] ?? 'null');
     const page = task.match(/^Page "([^"]+)"/)[1];
     if (facts) {
       const home = page === 'Home';
