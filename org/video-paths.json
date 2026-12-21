@@ -347,6 +347,16 @@
    "why": "the creative director reads paths and measures, never the bytes"
   },
   {
+   "path": "tools/lib/social-genfilm-assemble-cases.mjs",
+   "status": "not-claude",
+   "why": "frames for the cases or ports; no model call"
+  },
+  {
+   "path": "tools/lib/social-genfilm-assemble-ports.mjs",
+   "status": "not-claude",
+   "why": "frames for the cases or ports; no model call"
+  },
+  {
    "path": "tools/lib/social-motion.mjs",
    "status": "notes",
    "why": "writes the contact sheet; a model reads the note, not frames"

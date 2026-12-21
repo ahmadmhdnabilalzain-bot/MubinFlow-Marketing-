@@ -657,15 +657,15 @@
   },
   "social-content/craft": {
    "files": 1606,
-   "bytes": 10557269
+   "bytes": 10557718
   },
   "social-campaigns/craft": {
    "files": 1692,
-   "bytes": 11155521
+   "bytes": 11155970
   },
   "website/craft": {
    "files": 1729,
-   "bytes": 11279413
+   "bytes": 11279862
   },
   "logo-and-identity/craft": {
    "files": 905,
@@ -677,7 +677,7 @@
   },
   "ugc-photo-video/craft": {
    "files": 1502,
-   "bytes": 10191903
+   "bytes": 10192352
   },
   "ugc-photo-video/studies": {
    "files": 985,
@@ -32745,9 +32745,9 @@
     "SKILL.md": [
      "Motion design",
      "Used by the motion designer, the graphic design...",
-     "8fd8dc8fde795f0d",
+     "0189d8f93016dcef",
      "craft",
-     12628
+     12618
     ],
     "animated-data.md": [
      "Animated data",
@@ -40388,9 +40388,9 @@
      "platform-loudness-and-sound-off.md": [
       "Loudness by placement and the sound-off first t...",
       "Verified: 2026-12-21",
-      "01ee444ff8618132",
+      "f552e22a2594ecbc",
       "craft",
-      6014
+      6473
      ],
      "sfx-whooshes-risers-impacts.md": [
       "Whooshes, risers, impacts and stings",
