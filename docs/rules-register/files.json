@@ -40065,7 +40065,8 @@
    ],
    "check": "code",
    "evidence": [
-    "packages/worker-service/tests/logo-naming.test.ts"
+    "packages/worker-service/tests/logo-naming.test.ts",
+    "packages/worker-service/tests/no-days-promised.test.ts"
    ]
   },
   {
@@ -40079,6 +40080,33 @@
    "check": "code",
    "evidence": [
     "packages/worker-service/tests/month-runs.test.ts"
+   ]
+  },
+  {
+   "id": "packages/worker-service/src/order-steps.ts",
+   "rules": 1,
+   "kinds": "all",
+   "words": [
+    "* measured table of step-times.ts, in minutes, never in ",
+    "days. */"
+   ],
+   "check": "code",
+   "evidence": [
+    "packages/worker-service/tests/no-days-promised.test.ts",
+    "packages/worker-service/tests/step-times.test.ts"
+   ]
+  },
+  {
+   "id": "packages/worker-service/src/order-timing.ts",
+   "rules": 1,
+   "kinds": "all",
+   "words": [
+    "// slower than expected. A slow run is never shown to the ",
+    "client as a"
+   ],
+   "check": "code",
+   "evidence": [
+    "packages/worker-service/tests/order-timing.test.ts"
    ]
   },
   {
