@@ -2,7 +2,7 @@
 
 ## START HERE (lead, 20 December 2026: new account)
 
-Updated: 2026-12-21T14:17Z
+Updated: 2026-12-21T14:40Z
 
 Rule 4uw: the lead pushes this file at least every 30 minutes while
 work runs. Live state is in "Running now" below. Rule 4ux: when load
@@ -39,6 +39,14 @@ of `claude/keen-hawking-l3f8cw`). Older state is in
   in parallel (image-look, mockup-still, mark-3d, relight-order; they
   append to web-bake-blocks.mjs and web-notes.mjs, resolve at merge).
   Chain E (cursor, fx, scroll blocks) starts after D merges. 24 running.
+- 14:40Z Owner rejected all five mubinflow.ae concepts; rules 4xr,
+  4xs (every concept carries the whole brief, all clients), 4xt (reads
+  as the client's sector; sector-leader study; fresh-eyes check), 4xu
+  (owner's site: written concepts first, no pictures until the owner
+  picks). W-OWN-SITE-3 remakes five written concepts. Merged
+  W-STAGING-2 r2 (start keeps NODE_OPTIONS) and FIX-SUITE-3 slice 8
+  (dense start check, WEB-10). GPU pod 2 boot-looped; terminated, no
+  pods; W-WEB-FIX-SITE finds the boot fault. Web vitest running.
 - 14:17: merged W-INSTANT-BUILD r3 (held-keys guard, 75 pinned;
   host-prod 386/0) and W-WEB-FIX-SITE ui-bans (0 breaches). GPU
   measure: pod 1 ran and was terminated (about USD 0.12); pod 2
