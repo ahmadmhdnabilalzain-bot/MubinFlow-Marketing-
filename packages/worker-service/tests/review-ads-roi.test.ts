@@ -31,7 +31,8 @@ describe("review: the share range of a place", () => {
 
 describe("review: one record reads as one", () => {
   const b = (o: object) => ({ state: "few" as const, from: "a", to: "b",
-    purchases: 1, enquiries: 0, valueAed: 10, otherCurrency: 0, left: 1,
+    purchases: 1, enquiries: 0, valueAed: 10, enquiryValueAed: null,
+    platforms: [], otherCurrency: 0, left: 1,
     platformResults: 1, paths: 0, share: [], recordFrom: "c", ...o });
   it("says '1 record was', not '1 records were'", () => {
     const w = roiWords(b({}));
@@ -43,7 +44,8 @@ describe("review: one record reads as one", () => {
 
 describe("4me: the Arabic of the sales block waits for its gate", () => {
   const b = (o: object) => ({ state: "enough" as const, from: "a", to: "b",
-    purchases: 2, enquiries: 1, valueAed: 10, otherCurrency: 0, left: 0,
+    purchases: 2, enquiries: 1, valueAed: 10, enquiryValueAed: null,
+    platforms: [], otherCurrency: 0, left: 0,
     platformResults: 3, paths: 12, share: [{ place: "meta", low: 20,
       high: 60 }], recordFrom: "c", ...o });
   it("the client reads the English until the group has a record", () => {
