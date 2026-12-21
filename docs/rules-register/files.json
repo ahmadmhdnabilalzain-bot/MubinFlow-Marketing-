@@ -80691,7 +80691,7 @@
   },
   {
    "id": "skills/media-generation/SKILL.md",
-   "rules": 15,
+   "rules": 17,
    "kinds": "social-content ugc-photo-video",
    "words": [
     "request anatomy per medium, references and consistency, ",
@@ -80713,6 +80713,100 @@
     "Each step may be attempted twice at most, and a piece's ",
     "total actual ⏎ engine refuses a third attempt. Only the ",
     "managing director may allow"
+   ],
+   "check": "review",
+   "reasonKey": "guidance",
+   "reason": [
+    "guidance to an agent: the door hands it over (tested), and ",
+    "whether the work obeys it is judged by the reviewers"
+   ]
+  },
+  {
+   "id": "skills/media-generation/cgi-compositing-and-plates.md",
+   "rules": 6,
+   "kinds": "social-content ugc-photo-video",
+   "words": [
+    "Read when two or more pictures must become one believable ",
+    "shot: a ⏎ then grain, then the title layer last. Never ",
+    "title under grain."
+   ],
+   "check": "review",
+   "reasonKey": "guidance",
+   "reason": [
+    "guidance to an agent: the door hands it over (tested), and ",
+    "whether the work obeys it is judged by the reviewers"
+   ]
+  },
+  {
+   "id": "skills/media-generation/cgi-product-shots.md",
+   "rules": 4,
+   "kinds": "social-content ugc-photo-video",
+   "words": [
+    "a dark ground with two soft strips gives depth. Do not ask ",
+    "for ⏎ window shape on a bottle must also fall on the ",
+    "ground beside it."
+   ],
+   "check": "review",
+   "reasonKey": "guidance",
+   "reason": [
+    "guidance to an agent: the door hands it over (tested), and ",
+    "whether the work obeys it is judged by the reviewers"
+   ]
+  },
+  {
+   "id": "skills/media-generation/cgi-simulation-looks.md",
+   "rules": 4,
+   "kinds": "social-content ugc-photo-video",
+   "words": [
+    "(compositing-basics.md). Do not ask a model to add steam ",
+    "to a ⏎ 20. **S20. Do not ask** a film model to make a ",
+    "person's body move the"
+   ],
+   "check": "review",
+   "reasonKey": "guidance",
+   "reason": [
+    "guidance to an agent: the door hands it over (tested), and ",
+    "whether the work obeys it is judged by the reviewers"
+   ]
+  },
+  {
+   "id": "skills/media-generation/cgi-vfx-method.md",
+   "rules": 9,
+   "kinds": "social-content ugc-photo-video",
+   "words": [
+    "Read before planning any shot that shows something that ",
+    "was never ⏎ for a small move: steam, a curtain, a pour. ",
+    "Product shape must hold;"
+   ],
+   "check": "review",
+   "reasonKey": "guidance",
+   "reason": [
+    "guidance to an agent: the door hands it over (tested), and ",
+    "whether the work obeys it is judged by the reviewers"
+   ]
+  },
+  {
+   "id": "skills/media-generation/cgi-vfx-review-bar.md",
+   "rules": 1,
+   "kinds": "social-content ugc-photo-video",
+   "words": [
+    "(M20); never a third try."
+   ],
+   "check": "review",
+   "reasonKey": "guidance",
+   "reason": [
+    "guidance to an agent: the door hands it over (tested), and ",
+    "whether the work obeys it is judged by the reviewers"
+   ]
+  },
+  {
+   "id": "skills/media-generation/cgi-vfx-uae-briefs.md",
+   "rules": 3,
+   "kinds": "social-content ugc-photo-video",
+   "words": [
+    "- Steam: only if the drink is hot in the photograph; a ",
+    "separate plate ⏎ > soft silhouette. The original area must ",
+    "stay unchanged. No new"
    ],
    "check": "review",
    "reasonKey": "guidance",
