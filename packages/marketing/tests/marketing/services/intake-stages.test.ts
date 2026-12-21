@@ -113,6 +113,28 @@ describe("no reference sites: three style directions", () => {
   });
 });
 
+describe("the logo intake's naming and old-mark questions", () => {
+  const qs = () => marketingIntakeSet("logo-identity").stages
+    .flatMap((st) => st.questions);
+  it("are asked, are optional, and are held in English until their "
+    + "Arabic is written (4wa)", () => {
+    for (const f of ["naming", "oldmark"]) {
+      const q = qs().find((x) => x.field === f);
+      expect(q?.required, f).toBe(false);
+      expect(MARKETING_INTAKE_FIELDS["logo-identity"].optional).toContain(f);
+      expect(MARKETING_INTAKE_FIELDS["logo-identity"].required)
+        .not.toContain(f);
+      expect(q!.ar).toEqual(q!.en);
+    }
+  });
+  it("land in the chat's floor under the keys the order reads", async () => {
+    const { st } = await whole("logo-identity");
+    expect(st.floor["naming"]?.value).toBe("answer for naming");
+    expect(st.floor["oldmark"]?.value).toBe("answer for oldmark");
+    expect(marketingChatProblems(st, true)).toEqual([]);
+  });
+});
+
 describe("missing assets", () => {
   it("must be recorded, for copy, photos and logo", async () => {
     const { st } = await whole("website");

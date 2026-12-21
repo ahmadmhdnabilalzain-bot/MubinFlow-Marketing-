@@ -18,13 +18,19 @@ const COLUMN = 17;
 const part = (l: "en" | "ar", [folder, key]: [string, string]) =>
   adsLine(`logo-readme.${key}`)[l].split("\n").map((t, i) =>
     (i === 0 ? folder.padEnd(COLUMN) : " ".repeat(COLUMN)) + t);
-const rows = (l: "en" | "ar") => [adsLine("logo-readme.title")[l], "",
-  ...PARTS.flatMap((p) => part(l, p))];
+// the strategy/ folder rides only in a kit whose order asked for naming;
+// its line is held in English (org/client-arabic/held.json, 4wa)
+const STRATEGY: [string, string] = ["strategy/", "strategy"];
+const rows = (l: "en" | "ar", strategy: boolean) => [
+  adsLine("logo-readme.title")[l], "", ...PARTS.flatMap((p) => part(l, p)),
+  ...(strategy ? strategyRows(l) : [])];
+const strategyRows = (l: "en" | "ar") => part(l, STRATEGY);
 
 /** The README of the kit, both languages, as the zip holds it. The
- * Arabic half is left out while the group has no passing record. */
-export const logoKitReadme = (): string => {
-  const en = rows("en"), ar = rows("ar");
+ * Arabic half is left out while the group has no passing record.
+ * `strategy`: the kit holds the naming pages (strategy/). */
+export const logoKitReadme = (strategy = false): string => {
+  const en = rows("en", strategy), ar = rows("ar", strategy);
   const same = en.join("\n") === ar.join("\n");
   return `${(same ? en : [...en, "", "----", "", ...ar]).join("\n")}\n`;
 };

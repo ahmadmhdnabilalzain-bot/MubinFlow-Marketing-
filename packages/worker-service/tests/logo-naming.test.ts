@@ -222,3 +222,18 @@ function proof(pages: Record<string, string>, zip: string[],
     `FILE ${p}`, "=".repeat(60), t, ""]);
   return [...head, ...body].join("\n");
 }
+
+describe("the client's words for the naming step", () => {
+  it("has its own announcement, and the kit README lists strategy/ only "
+    + "when the kit holds the naming pages", async () => {
+    const { logoWords } = await import("../src/logo-words");
+    const { logoKitReadme } = await import("../src/logo-readme");
+    const w = logoWords.working("naming", "Friday");
+    expect(w.en).toContain("positioning page and name shortlist");
+    expect(w.en).not.toContain("your logo kit");
+    expect(logoKitReadme(true)).toContain("strategy/");
+    expect(logoKitReadme(true)).toContain("shortlist of ten names");
+    expect(logoKitReadme()).not.toContain("strategy/");
+    expect(logoKitReadme(true)).toContain("no domain has been checked");
+  });
+});

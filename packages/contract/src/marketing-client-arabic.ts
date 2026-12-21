@@ -6,6 +6,7 @@
 import ar from "../../../org/client-arabic/ar.json";
 import en from "../../../org/client-arabic/en.json";
 import status from "../../../org/client-arabic/gated.json";
+import held from "../../../org/client-arabic/held.json";
 import { marketingClientGroupFiles } from "./marketing-client-groups";
 
 type Store = Readonly<Record<string, Readonly<Record<string,
@@ -15,6 +16,8 @@ export type MarketingClientLine = { readonly en: string;
 export type MarketingClientVars = Readonly<Record<string,
   string | number>>;
 
+/** English-only lines added after their group's gate (4wa). */
+const HELD: Store = held.lines;
 const AR: Store = { ...ar, ...marketingClientGroupFiles("ar") };
 const EN: Store = { ...en, ...marketingClientGroupFiles("en") };
 
@@ -30,20 +33,29 @@ const split = (id: string): [string, string] => {
   return [id.slice(0, at), id.slice(at + 1)];
 };
 
+/** Whether a line is held in English: not in the store, in the held
+ * file (4wa). Its group's gate does not reach it. */
+export const marketingClientLineHeld = (id: string): boolean => {
+  const [g, k] = split(id);
+  return join(EN[g]?.[k]) === "" && join(HELD[g]?.[k]) !== "";
+};
+
 /** The text of one key: `group.key`, with `{name}` slots filled. */
 const text = (s: Store, id: string, v: MarketingClientVars): string => {
   const [g, k] = split(id);
-  const raw = join(s[g]?.[k]);
+  const raw = join(s[g]?.[k]) || join(HELD[g]?.[k]);
   if (raw === "") throw new Error(`no client line ${id}`);
   return raw.replace(/\{(\w+)\}/g, (m, n: string) => String(v[n] ?? m));
 };
 
 /** The line for a client in both languages. Its Arabic is the gated
- * Arabic, or the English while the group has no passing record. */
+ * Arabic, or the English while the group has no passing record or the
+ * line is held (a line added after the gate, 4wa). */
 export function marketingClientLine(id: string,
   vars: MarketingClientVars = {}): MarketingClientLine {
   const e = text(EN, id, vars);
-  const served = MARKETING_CLIENT_ARABIC_GATED.includes(split(id)[0]);
+  const served = MARKETING_CLIENT_ARABIC_GATED.includes(split(id)[0])
+    && !marketingClientLineHeld(id);
   return { en: e, ar: served ? text(AR, id, vars) : e };
 }
 
