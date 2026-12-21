@@ -11833,6 +11833,13 @@
    "match": "org/gen-models.json",
    "services": "all",
    "segment": "rules"
+  },
+  {
+   "match": "skills/social-design/SKILL.md",
+   "services": [
+    "social-content"
+   ],
+   "segment": "rules"
   }
  ]
 }
