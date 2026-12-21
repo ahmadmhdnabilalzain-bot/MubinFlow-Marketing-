@@ -86,3 +86,25 @@ test('the tools and the contract refuse the same typed facts', () => {
   assert.deepEqual(JSON.parse(out), samples.map((s) => cardTypedFacts(s)));
   assert.ok(path.isAbsolute(ROOT));
 });
+
+test('the contract and the tools agree on the cards\' shape and counts',
+  async () => {
+    const { FIELDS, PER_WRITER } = await import('./lib/concept-cards.mjs');
+    const { KEEP, SHOW } = await import('./lib/concept-select.mjs');
+    const code = 'import * as c from "./packages/contract/src/'
+      + 'marketing-concept-card.ts";'
+      + 'console.log(JSON.stringify({ per: c.MARKETING_CARDS_PER_WRITER,'
+      + ' keep: c.MARKETING_CARDS_KEPT, show: c.MARKETING_CARDS_SHOWN,'
+      + ' lenses: c.MARKETING_CARD_LENSES, keys: Object.keys('
+      + 'c.MarketingConceptCard.shape) }))';
+    const out = JSON.parse(execFileSync(process.execPath, ['--import',
+      'tsx', '--input-type=module', '-e', code], { cwd: ROOT,
+      encoding: 'utf8' }));
+    assert.equal(out.per, PER_WRITER);
+    assert.equal(out.keep, KEEP);
+    assert.equal(out.show, SHOW);
+    assert.deepEqual(out.keys.filter((k) => k !== 'id' && k !== 'lens'),
+      FIELDS);
+    const { seatsOf } = await import('./lib/concept-cards.mjs');
+    assert.deepEqual(out.lenses, seatsOf({}).map((s) => s.lens));
+  });

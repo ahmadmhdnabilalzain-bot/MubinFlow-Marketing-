@@ -369,6 +369,12 @@
    ]
   },
   {
+   "why": "card path stage 1 (4yg): metered; the cards' own loop is stage 2",
+   "files": [
+    "tools/lib/cards-command.mjs"
+   ]
+  },
+  {
    "why": "make-concept passes: metered; not yet via generate()",
    "files": [
     "tools/lib/concept-wire.mjs"

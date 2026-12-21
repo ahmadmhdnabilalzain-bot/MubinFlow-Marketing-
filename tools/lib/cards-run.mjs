@@ -10,10 +10,12 @@ import { conceptSheet } from './concept-sheet.mjs';
 import { KEEP, rankCards, rankSystem, rankTask, readFresh, SHOW,
 } from './concept-select.mjs';
 import { fillCard, slotTable } from './concept-slots.mjs';
-import { aliasOf } from './claude-ask.mjs';
 import { EXPECTED_OUT_TOKENS, estimateSeatUsd } from './seat-cost.mjs';
 import { FRESH_SYSTEM, freshTask } from './fresh-eyes.mjs';
 
+/** The price class of a model name (the table of seat-cost.mjs). */
+const aliasOf = (m) => (/opus/.test(m) ? 'opus' : /haiku/.test(m)
+  ? 'haiku' : 'sonnet');
 const OUT_USD_PER_M = { sonnet: 15, opus: 25, haiku: 5 };
 /** Four cards come to about this many output tokens. */
 const CARDS_OUT_TOKENS = 1300;

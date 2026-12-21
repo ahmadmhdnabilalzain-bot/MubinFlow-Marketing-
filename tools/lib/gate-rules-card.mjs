@@ -55,7 +55,7 @@ const featuresOf = (order) => {
 const textOf = (card) => FIELDS.map((f) => card[f]).join('\n');
 
 /** Palette: every colour a card names is one the client kept. */
-export function paletteFaults(card, id, order) {
+export function keptColourFaults(card, id, order) {
   const kept = brandKept(order)?.colours;
   if (!kept) return [];
   return [...new Set([...String(card.look ?? '').matchAll(/#([0-9a-f]{6})\b/gi)]
@@ -141,7 +141,7 @@ export const CARD_GATES = [
       + 'kept.',
     limits: { 'contrast, at least': `${AA}:1` },
     run: (c) => each(c, (card, id) => [...contrastProblems(card.look,
-      `card ${id}`), ...paletteFaults(card, id, c.order)]) },
+      `card ${id}`), ...keptColourFaults(card, id, c.order)]) },
   { id: 'card-copy', ledger: '4qm', by: 'code',
     checks: 'On our own site, the headline and lead read as a first '
       + 'screen: a word for the offer, the audience or the outcome.',

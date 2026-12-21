@@ -21173,6 +21173,19 @@
    ]
   },
   {
+   "id": "packages/contract/src/marketing-concept-card.ts",
+   "rules": 1,
+   "kinds": "logo-and-identity",
+   "words": [
+    "/** One card. `id` and `lens` are set by code, never by ",
+    "the writer. */"
+   ],
+   "check": "code",
+   "evidence": [
+    "packages/contract/tests/marketing-concept-card.test.ts"
+   ]
+  },
+  {
    "id": "packages/contract/src/marketing-concept-more.ts",
    "rules": 1,
    "kinds": "all",

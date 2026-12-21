@@ -1,0 +1,107 @@
+// LEDGER 4yg: the whole stage-1 run on recorded stand-ins (USD 0):
+// ready with five to show and a spare; a second round when fewer than
+// five survive; held, with reasons, when still fewer. And the command.
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import { execFileSync } from 'node:child_process';
+import fs from 'node:fs';
+import os from 'node:os';
+import path from 'node:path';
+import { standInAsk } from './lib/cards-standin.mjs';
+import { preflight, runCards } from './lib/cards-run.mjs';
+import { MODELS, otherOrder, ownOrder, ROOT } from './lib/cards-test-kit.mjs';
+
+const d = (o, ask) => ({ ask: ask ?? standInAsk(o), models: MODELS,
+  job: 'J1' });
+
+test('a run is ready: six kept, five shown, one spare, cost 0', async () => {
+  const o = ownOrder();
+  const r = await runCards(o, d(o));
+  assert.equal(r.status, 'ready');
+  assert.equal(r.rounds, 1);
+  assert.equal(r.kept.length, 6);
+  assert.equal(r.shown.length, 5);
+  assert.ok(r.spare && !r.shown.includes(r.spare));
+  assert.equal(r.costUsd, 0);
+  assert.equal(r.drafted, 12);
+  assert.ok(r.kept.every((k) => /MubinFlow - /.test(k.filled.idea)
+    || /MubinFlow - /.test(k.filled.lead)), 'facts filled by code');
+  assert.deepEqual(r.reasons, []);
+});
+
+test('fewer than five survive: drafting runs once more, then holds with '
+  + 'reasons', async () => {
+  const o = ownOrder();
+  let calls = 0;
+  const ask = async (q) => {
+    if (/## Your lens/.test(q.task)) {
+      calls += 1;
+      return { text: JSON.stringify({ cards: Array(4).fill({ idea: 'x',
+        firstScreen: 'y', headline: 'z', lead: 'w', look: 'v', motion: 'u',
+        sectorPattern: 't' }) }), costUsd: 0, model: q.model };
+    }
+    return standInAsk(o)(q);
+  };
+  const r = await runCards(o, d(o, ask));
+  assert.equal(calls, 6, 'two rounds of three writers, no more');
+  assert.equal(r.rounds, 2);
+  assert.equal(r.status, 'held');
+  assert.deepEqual(r.shown, []);
+  assert.match(r.reasons[0], /0 of 24 cards survived; 5 are needed/);
+  assert.ok(r.reasons.length > 1);
+});
+
+test('one writer failing in round one: five still stand, no second '
+  + 'round', async () => {
+  const o = ownOrder();
+  let first = true;
+  const ask = async (q) => {
+    if (first && /brand-led/.test(q.task)) {
+      first = false;
+      throw new Error('network');
+    }
+    return standInAsk(o)(q);
+  };
+  const r = await runCards(o, d(o, ask));
+  assert.ok(r.seats.some((s) => s.error === 'network'));
+  assert.equal(r.rounds, 1);
+  assert.equal(r.status, 'ready');
+  assert.equal(r.kept.length, 5, 'five kept, no spare');
+  assert.equal(r.spare, null);
+});
+
+test('the same run serves another order', async () => {
+  const o = otherOrder();
+  const r = await runCards(o, d(o));
+  assert.ok(['ready', 'held'].includes(r.status));
+  assert.equal(r.sheetBytes < 8192, true);
+});
+
+test('preflight lists every call and a worst case of two rounds', () => {
+  const p = preflight(ownOrder(), MODELS);
+  assert.equal(p.calls.length, 5);
+  assert.ok(p.oneRoundUsd > 0 && p.oneRoundUsd < 2);
+  assert.equal(Math.round(p.worstCaseUsd * 1e3), Math.round(
+    p.oneRoundUsd * 2e3));
+});
+
+const cli = (...a) => {
+  try {
+    return execFileSync(process.execPath, ['tools/visual-flow.mjs',
+      'cards', 'jobs/mubinflow-ae-site/order.json', ...a],
+    { cwd: ROOT, encoding: 'utf8' });
+  } catch (e) { return String(e.stdout); }
+};
+
+test('the command: preflight, rehearse (filed), and no paid run without '
+  + 'its flag and a job number', () => {
+  assert.match(cli('--preflight'), /"oneRoundUsd"/);
+  const out = path.join(fs.mkdtempSync(path.join(os.tmpdir(), 'cr-')),
+    'r.json');
+  assert.match(cli('--rehearse', '--out', out), /^READY: 6 cards kept of 12/);
+  const rec = JSON.parse(fs.readFileSync(out, 'utf8'));
+  assert.equal(rec.mode, 'rehearsal');
+  assert.equal(rec.costUsd, 0);
+  assert.match(cli(), /usage: .*--preflight \| --rehearse \| --paid/);
+  assert.match(cli('--paid'), /REFUSED: a paid run needs --job-number/);
+});

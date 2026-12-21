@@ -1,0 +1,217 @@
+{
+  "mode": "rehearsal",
+  "rounds": 1,
+  "seats": [
+    {
+      "lens": "product-led",
+      "model": "claude-opus-5-5",
+      "costUsd": 0,
+      "round": 1,
+      "cards": 4
+    },
+    {
+      "lens": "sector-led",
+      "model": "claude-sonnet-5-5",
+      "costUsd": 0,
+      "round": 1,
+      "cards": 4
+    },
+    {
+      "lens": "brand-led",
+      "model": "claude-sonnet-5-5",
+      "costUsd": 0,
+      "round": 1,
+      "cards": 4
+    }
+  ],
+  "drafted": 12,
+  "gateDropped": [
+    {
+      "id": "card-p-4",
+      "faults": [
+        "card card-p-4: firstScreen types \"MubinFlow - Marketing\"; write the slot instead ({product:N}, {status:N}, {action:primary}) (4yg)",
+        "concept card-p-4: The lead is 10 words; keep it between 12 and 35. (4qm)"
+      ]
+    },
+    {
+      "id": "card-s-4",
+      "faults": [
+        "concept card-s-4: The lead is 10 words; keep it between 12 and 35. (4qm)",
+        "card card-s-4 carries a city skyline, a default every site reaches for; choose something of this business (4rf)",
+        "card card-s-4 carries a gold glow, a default every site reaches for; choose something of this business (4rf)"
+      ]
+    },
+    {
+      "id": "card-b-4",
+      "faults": [
+        "card card-b-4 says what card card-b-1 says (96% of the same words, 50% is the limit); a card is a different first screen, not another wording (4rf)"
+      ]
+    }
+  ],
+  "readerDropped": [
+    {
+      "id": "card-s-3",
+      "faults": [
+        "concept card-s-3: a reader who had not seen the brief took it for \"a restaurant\" offering \"meals\", so the sector and offer is not clear at first glance; make the first screen read as the client's own business (4xt)"
+      ]
+    }
+  ],
+  "costUsd": 0,
+  "sheetBytes": 4454,
+  "status": "ready",
+  "reasons": [],
+  "kept": [
+    {
+      "id": "card-p-2",
+      "lens": "product-led",
+      "total": 21,
+      "scores": {
+        "reads": 5,
+        "hero": 4,
+        "whole": 5,
+        "differs": 3,
+        "builds": 4,
+        "why": "stand-in score A"
+      },
+      "filled": {
+        "id": "card-p-2",
+        "lens": "product-led",
+        "idea": "The claims desk, live: MubinFlow - Insurance Brokers beside MubinFlow - Marketing",
+        "firstScreen": "A tall client claims screen rises from the bottom edge, a narrow approvals card to its right, the wordmark centred above. Labelled MubinFlow - Insurance Brokers and MubinFlow - Marketing.",
+        "headline": "Claims settled. Campaigns approved. One system.",
+        "lead": "MubinFlow - Insurance Brokers and MubinFlow - Marketing give owners one place to follow the work and approve it. Book a demo.",
+        "look": "Ink ground #10151C; headline #F7C948 on #10151C; lead #AEB7C4 on #10151C; action #10151C on #F7C948; matt paper edges.",
+        "motion": "The claims screen scrolls itself.",
+        "sectorPattern": "suite-first: a visitor expects it first"
+      }
+    },
+    {
+      "id": "card-p-3",
+      "lens": "product-led",
+      "total": 21,
+      "scores": {
+        "reads": 3,
+        "hero": 4,
+        "whole": 5,
+        "differs": 5,
+        "builds": 4,
+        "why": "stand-in score C"
+      },
+      "filled": {
+        "id": "card-p-3",
+        "lens": "product-led",
+        "idea": "A fleet, a policy, a post: MubinFlow - Insurance Brokers and MubinFlow - Marketing at work",
+        "firstScreen": "The real company fleet screen sits centre on a slate plinth; a small marketing approvals card floats at its right edge. Labelled MubinFlow - Insurance Brokers and MubinFlow - Marketing.",
+        "headline": "Software that runs your whole company",
+        "lead": "Systems for UAE businesses of every size: MubinFlow - Insurance Brokers and MubinFlow - Marketing. Start Marketing.",
+        "look": "Ink ground #10151C; headline #F7C948 on #10151C; lead #AEB7C4 on #10151C; action #10151C on #F7C948; soft shadow under the plinth.",
+        "motion": "A cursor-less highlight steps along the fleet rows.",
+        "sectorPattern": "industry-led: a visitor expects it first"
+      }
+    },
+    {
+      "id": "card-b-1",
+      "lens": "brand-led",
+      "total": 21,
+      "scores": {
+        "reads": 4,
+        "hero": 4,
+        "whole": 5,
+        "differs": 4,
+        "builds": 4,
+        "why": "stand-in score E"
+      },
+      "filled": {
+        "id": "card-b-1",
+        "lens": "brand-led",
+        "idea": "Calm and clear: one screen, one line, two systems",
+        "firstScreen": "The wordmark alone at top left; one real screen centred under a single line; two small marks for MubinFlow - Insurance Brokers and MubinFlow - Marketing in the lower corners.",
+        "headline": "A calm system for the whole company",
+        "lead": "Clear in seconds: MubinFlow - Insurance Brokers and MubinFlow - Marketing, for UAE business owners. Start Marketing.",
+        "look": "Ink ground #10151C; headline #F7C948 on #10151C; lead #AEB7C4 on #10151C; action #10151C on #F7C948; generous space.",
+        "motion": "One slow settle, nothing else moves.",
+        "sectorPattern": "authority-badge: standing said plainly"
+      }
+    },
+    {
+      "id": "card-b-2",
+      "lens": "brand-led",
+      "total": 21,
+      "scores": {
+        "reads": 5,
+        "hero": 4,
+        "whole": 5,
+        "differs": 3,
+        "builds": 4,
+        "why": "stand-in score G"
+      },
+      "filled": {
+        "id": "card-b-2",
+        "lens": "brand-led",
+        "idea": "Quiet luxury: dark glass over a real screen",
+        "firstScreen": "A smoked panel sits over the lower half of the broker screen; the headline floats on the panel; Start Marketing at its right edge. Labelled MubinFlow - Insurance Brokers and MubinFlow - Marketing.",
+        "headline": "Premium software for UAE company systems",
+        "lead": "Built for owners who value calm: MubinFlow - Insurance Brokers and MubinFlow - Marketing.",
+        "look": "Ink ground #10151C; headline #F7C948 on #10151C; lead #AEB7C4 on #10151C; action #10151C on #F7C948; smoked glass.",
+        "motion": "The panel rises with a slow ease.",
+        "sectorPattern": "suite-first: the family at once"
+      }
+    },
+    {
+      "id": "card-s-1",
+      "lens": "sector-led",
+      "total": 20,
+      "scores": {
+        "reads": 4,
+        "hero": 4,
+        "whole": 4,
+        "differs": 4,
+        "builds": 4,
+        "why": "stand-in score B"
+      },
+      "filled": {
+        "id": "card-s-1",
+        "lens": "sector-led",
+        "idea": "Sector chapters: MubinFlow - Insurance Brokers first, MubinFlow - Marketing beside it",
+        "firstScreen": "A single row of two large sector cards, each holding a real screen and its own Start Marketing style action below. Labelled MubinFlow - Insurance Brokers and MubinFlow - Marketing.",
+        "headline": "A system for every sector you run",
+        "lead": "Pick your sector: MubinFlow - Insurance Brokers or MubinFlow - Marketing, built for UAE owners and managers.",
+        "look": "Ink ground #10151C; headline #F7C948 on #10151C; lead #AEB7C4 on #10151C; action #10151C on #F7C948; calm hairline rules.",
+        "motion": "Each card lifts as the page lands.",
+        "sectorPattern": "industry-led: sectors named before features"
+      }
+    },
+    {
+      "id": "card-s-2",
+      "lens": "sector-led",
+      "total": 20,
+      "scores": {
+        "reads": 5,
+        "hero": 4,
+        "whole": 4,
+        "differs": 3,
+        "builds": 4,
+        "why": "stand-in score D"
+      },
+      "filled": {
+        "id": "card-s-2",
+        "lens": "sector-led",
+        "idea": "The product shelf: a catalogue of two systems",
+        "firstScreen": "A shelf of two framed product cards on pale paper, a screen in each, a status mark Live and Live in the corner. Labelled MubinFlow - Insurance Brokers and MubinFlow - Marketing.",
+        "headline": "Choose the system that fits your business",
+        "lead": "Every system comes with its own screens and workflow: MubinFlow - Insurance Brokers, MubinFlow - Marketing. Book a demo.",
+        "look": "Ink ground #10151C; headline #F7C948 on #10151C; lead #AEB7C4 on #10151C; action #10151C on #F7C948; paper tone.",
+        "motion": "Cards settle onto the shelf one by one.",
+        "sectorPattern": "product-catalogue: a list of products with a screen each"
+      }
+    }
+  ],
+  "shown": [
+    "card-p-2",
+    "card-p-3",
+    "card-b-1",
+    "card-b-2",
+    "card-s-1"
+  ],
+  "spare": "card-s-2"
+}
