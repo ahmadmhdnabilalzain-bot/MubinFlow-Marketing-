@@ -51,7 +51,7 @@ const ov = [{ source: { id: 'rive', kind: 'sequence', path: 'x/%05d.png',
   fps: 30, alpha: true }, place: { x: 0.5, y: 0.4, width: 0.5 } }];
 const c = buildComposition({ ...geo, finish: { kind: 'dither' },
   then: { family: 'geo', component: 'geo-route', props: route,
-    join: { kind: 'ripple', frames: 20 } } }, 'p.png', 150, ov);
+    join: { kind: 'ripple', frames: 20 } } }, 'p.png', 150, undefined, ov);
 out.comp = { finish: c.finish?.[0].kind, join: c.joins?.[0].kind,
   at: c.joins?.[0].at, clips: c.tracks[1].clips.map((k) => k.id),
   sources: c.sources.map((s) => s.id) };
