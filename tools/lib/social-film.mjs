@@ -5,6 +5,7 @@
 // `mp` is the motion's two doors: { refusal, render } of
 // social-motion.mjs; a test passes its own.
 import path from 'node:path';
+import { filmFacts } from './seat-eyes.mjs';
 import { CANVAS, motionRefusal, renderMotion } from './social-motion.mjs';
 
 export const REAL = { refusal: motionRefusal, render: renderMotion };
@@ -30,12 +31,23 @@ export async function makeFilm({ w, plate, id, dir, mp = REAL }) {
     height: CANVAS.height, frameTimesMs: r.frames };
 }
 
-/** What the seat is given of a film: full paths, or the error. */
+/** What the seat is given of a film: its path and measured figures,
+ * or the error. The written description is added by `seatFacts`; the
+ * contact sheet and the frame times never go to a seat (LEDGER 4or). */
 export function factsOf(dir, film) {
   if (!film) return undefined;
   if (film.error) return { error: film.error };
-  return { ...film, file: path.join(dir, film.file),
-    contactSheet: path.join(dir, film.contactSheet) };
+  const { file, lengthMs, width, height, frames } = film;
+  return { file: path.join(dir, file), lengthMs, width, height, frames };
+}
+
+/** The film facts with its written description: `describe(file)` gives
+ * { text }; it makes the description once and reuses it (motion-gemini
+ * describeFilm). A film that was not made has no description to give. */
+export async function seatFacts(dir, film, describe) {
+  const facts = factsOf(dir, film);
+  if (!facts || facts.error) return facts;
+  return filmFacts(facts, (await describe(facts.file)).text);
 }
 
 /** The piece's files: the film first (when made), then the plate. */
