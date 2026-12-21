@@ -1,4 +1,4 @@
-# Cost sheet: scheduling inside the 4-a-week package, five platforms
+# Cost sheet: scheduling inside the 16-piece package, five platforms
 
 Client: Lulwa Bakery (fictional). Rate card read 2026-12-13.
 Costed in USD. No VAT line. One period: four weeks, 16 pieces.
@@ -6,7 +6,7 @@ Costed in USD. No VAT line. One period: four weeks, 16 pieces.
 ## Assumed mix (change here only)
 - 16 pieces in the period, posted to five accounts (Instagram, TikTok,
   Facebook, LinkedIn, YouTube): 36 platform posts.
-- The pieces are the content package's (4 a week); no generation here.
+- The pieces are the content package's (16 a month); no generation here.
 - Posting rights only: no replies, no ad account, no settings.
 - The agency holds fewer than 11 accounts on the sheet date, so the
   accounts are costed at the 3 to 10 band.

@@ -11467,11 +11467,6 @@
    "byName": true
   },
   {
-   "match": "skills/zernio/playbook-schedule-a-month.md",
-   "services": [],
-   "byName": true
-  },
-  {
    "match": "skills/zernio/scheduling-and-queues.md",
    "services": [],
    "byName": true
@@ -12367,6 +12362,19 @@
      "inline": false
     },
     "social-campaigns": {
+     "segment": "studies",
+     "inline": false
+    }
+   }
+  },
+  {
+   "match": "skills/zernio/playbook-schedule-a-month.md",
+   "services": [
+    "social-content"
+   ],
+   "byName": true,
+   "in": {
+    "social-content": {
      "segment": "studies",
      "inline": false
     }
