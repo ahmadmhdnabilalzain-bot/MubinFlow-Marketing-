@@ -8,16 +8,23 @@
 // (needs the onnx runtime; says so, and scores BM25, when it is missing),
 // --hybrid fuses BM25 with the meaning search (needs the embedding
 // store: node tools/build-embeddings.mjs), then --rerank reranks that,
+// --agentic runs the agent's whole search (ask + rewrites + meaning +
+// rerank of 50) as the tool does,
+// --only=exact,held,nheld,train,ntrain scores those groups only,
 // --label scores the free context label with the text, --misses lists
 // the questions whose section is not in the top 3.
-import { hybridLists, loadCorpus, loadQuestions, report, rerankedLists,
-  score, unknownIds } from './lib/retrieval-set.mjs';
+import { agenticLists, hybridLists, loadCorpus, loadQuestions, report,
+  rerankedLists,
+  score, splitOf, unknownIds } from './lib/retrieval-set.mjs';
 import { denseKit } from './lib/hybrid.mjs';
 import { rerankHits } from './lib/rerank-client.mjs';
 
 const args = new Set(process.argv.slice(2));
 const docs = loadCorpus();
-const questions = loadQuestions();
+const only = process.argv.find((a) => a.startsWith('--only='))?.slice(7)
+  .split(',');
+const questions = loadQuestions().filter((q) => !only
+  || only.includes(splitOf(q)));
 const bad = unknownIds(questions, docs);
 if (bad.length) {
   console.error(bad.join('\n'));
@@ -26,7 +33,18 @@ if (bad.length) {
 const opts = { filter: args.has('--filter'), label: args.has('--label') };
 let lists;
 let note = '';
-if (args.has('--hybrid')) {
+if (args.has('--agentic')) {
+  const t0 = Date.now();
+  const r = await agenticLists(questions, docs, { kit: denseKit(process
+    .cwd()) });
+  lists = r.lists;
+  note = `, the agent's loop: ask + rewrites, meaning, rerank 50 (${(
+    (Date.now() - t0) / questions.length).toFixed(0)} ms a query)${
+    r.warnings.length ? ` WARNING ${r.warnings.join('; ')}` : ''}`;
+  if (args.has('--tops')) {
+    console.log(JSON.stringify(r.tops));
+  }
+} else if (args.has('--hybrid')) {
   const t0 = Date.now();
   const r = await hybridLists(questions, docs, { kit: denseKit(process
     .cwd()), rerank: args.has('--rerank') ? rerankHits : undefined });
@@ -47,6 +65,7 @@ if (args.has('--hybrid')) {
 const s = score(questions, docs, { ...opts, lists });
 const name = ['plain BM25', opts.filter && '+ filter',
   opts.label && '+ label', args.has('--hybrid') && '+ meaning',
+  args.has('--agentic') && '+ loop',
   args.has('--rerank') && '+ rerank'].filter(Boolean).join(' ');
 console.log(report(s, `retrieval score: ${name}${note}`));
 if (args.has('--misses')) {

@@ -52,6 +52,7 @@ function fileDocs(ctx, pack, dir, f) {
   }
   const lines = text.split('\n');
   if (lines.at(-1) === '') lines.pop();
+  const file0 = fileContext(text);
   const rows = f.sections[0]?.[0] === 1 ? f.sections
     : [[1, 0, ''], ...f.sections];
   const paths = headingPaths(rows);
@@ -65,18 +66,40 @@ function fileDocs(ctx, pack, dir, f) {
     const headPath = paths[i];
     const meta = metaOf({ pack, rel, headPath, services, segment,
       agents: ctx.owners[pack] ?? [] });
-    return { id: sectionId(file, headPath, seen), path: file, pack, rel,
+    const d = { id: sectionId(file, headPath, seen), path: file, pack, rel,
       heading: level === 0 ? '' : headPath.at(-1) ?? '', headPath,
       tags: f.tags, text: body, start, end, meta,
-      label: labelOf(meta, headPath),
-      esha: hashOf(embedText(headPath, body)) };
+      label: labelOf(meta, headPath) };
+    d.ctx = contextOf(meta, file0, headPath);
+    d.esha = hashOf(embedText(d));
+    return d;
   }).filter((d) => d.text.trim() !== '');
 }
 
-/** The text a section is embedded as: its heading path, then its body
- * (the model reads the first 128 tokens, so 700 characters is enough). */
-export const embedText = (headPath, text) => `${headPath.join(' > ')}\n${
-  text}`.slice(0, 700);
+/** The text a section is embedded and reranked as: its own context
+ * (pack, file title, heading path, service and segment, the file's first
+ * summary line), then its body. Made from the files and the maps alone,
+ * no model. The model reads the first 128 to 256 tokens, so 900
+ * characters is enough. */
+export const embedText = (d) => `${d.ctx}\n${d.text}`.slice(0, 900);
+
+/** The file's title (its first heading) and its first summary line. */
+export function fileContext(text) {
+  const lines = text.split('\n').map((l) => l.trim()).filter(Boolean);
+  const body = lines[0] === '---' ? lines.slice(lines.indexOf('---', 1) + 1)
+    : lines;
+  const title = (body.find((l) => /^#\s/.test(l)) ?? '').replace(/^#+\s*/, '');
+  const prose = body.find((l) => !/^[#>|`\-=*!<\d[]/.test(l)
+    && !/^Verified:/.test(l) && l.length > 12) ?? '';
+  return { title: title.slice(0, 90), summary: prose.slice(0, 160) };
+}
+
+/** The context line of one section. */
+export function contextOf(meta, file, headPath) {
+  return [meta.pack, file.title, headPath.join(' > '),
+    meta.services.length <= 3 ? meta.services.join(' ') : 'all services',
+    meta.segment, file.summary].filter(Boolean).join(' | ');
+}
 
 const CACHE = new Map();
 

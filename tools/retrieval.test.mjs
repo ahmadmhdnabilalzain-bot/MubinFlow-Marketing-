@@ -37,10 +37,10 @@ test('every question asks UAE and names no client', () => {
 
 test('recall, rank and the mean of one question', () => {
   assert.deepEqual(figures(['a'], ['b', 'a', 'c']),
-    { r3: 1, r10: 1, rr: 0.5 });
+    { r3: 1, r5: 1, r10: 1, rr: 0.5 });
   assert.deepEqual(figures(['a', 'z'], ['b', 'c', 'd', 'a']),
-    { r3: 0, r10: 0.5, rr: 0.25 });
-  assert.deepEqual(figures(['a'], ['b']), { r3: 0, r10: 0, rr: 0 });
+    { r3: 0, r5: 0.5, r10: 0.5, rr: 0.25 });
+  assert.deepEqual(figures(['a'], ['b']), { r3: 0, r5: 0, r10: 0, rr: 0 });
 });
 
 test('a filter keeps the service, the segments and what is general', () => {
@@ -160,5 +160,5 @@ test('the reranker decision: the gain clears the bar and it is kept '
   assert.equal(d.kept, true);
   assert.ok(fs.existsSync(d.script));
   assert.match(fs.readFileSync('packages/runner/src/knowledge.ts', 'utf8'),
-    /rerankHits/);
+    /agenticSearch/);
 });

@@ -212,6 +212,9 @@ async function one(cfg: RunnerConfig, stamp: () => Promise<string>,
   const know = new Knowledge(cfg.root, agent.packs, agent.body,
     orderCache(t.jobNumber ?? t.id));
   know.setScope(scopeOf(services, t));
+  know.setStepContext({ artifact: t.artifact,
+    name: artifactInfo(cfg.root, t.artifact)?.name ?? "", step: t.step,
+    sector: t.sector ?? "" });
   const system = buildSystemPrompt(agent) + sharedBlock(cfg.shared);
   const first = `${cfg.preamble ? `${cfg.preamble}\n\n` : ""}${
     buildFirstMessage(cfg.root, t, stepPreload(know, t,
