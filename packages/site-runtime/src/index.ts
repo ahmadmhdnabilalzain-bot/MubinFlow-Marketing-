@@ -109,6 +109,8 @@ export * as webBAlpha from "./web-b/alpha";
 export * as webBHls from "./web-b/hls";
 // fx lanyard
 export * as fxLanyard from "./fx/lanyard";
+// capc-bg-liquid: metaballs, ferrofluid and masked metal paint
+export * as fxBgLiquid from "./fx/bg-liquid";
 // R1: the web block catalogue
 export {
   checkDescriptor, checkSchema, defaultsOf, validateValue,
