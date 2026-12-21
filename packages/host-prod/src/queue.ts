@@ -25,7 +25,7 @@ import {
 } from "@payroll/marketing-runner";
 import type { AlertBook, HealthPort, Notifier } from "@payroll/marketing-watch";
 import type { MarketingOperatorSettings } from "@payroll/contract";
-import { DEFAULT_KINDS, type HostConfig } from "./config";
+import { DEFAULT_KINDS, lendMax, type HostConfig } from "./config";
 import { agentHandler, kindHandlers } from "./handlers";
 import { withJobCap } from "./job-usage";
 import type { KindBounds } from "./health";
@@ -41,8 +41,11 @@ export function kindTable(c: HostConfig) {
   const bounds: KindBounds = Object.fromEntries(kinds.map((k) =>
     [k.kind, { personFacing: k.priority >= PRIORITY.person,
       boundMs: k.priority >= PRIORITY.person ? 10 * MIN : 6 * HOUR }]));
+  const lend = c.queue.lendClient ?? lendMax(c.queue.slots);
   const settings: QueueSettings = { ...QUEUE_DEFAULTS,
-    leaseMs: c.queue.leaseMs, kinds: Object.fromEntries(kinds.map((k) =>
+    leaseMs: c.queue.leaseMs,
+    ...(lend > 0 ? { lendClient: lend } : {}),
+    kinds: Object.fromEntries(kinds.map((k) =>
       [k.kind, k.perClient])) };
   return { kinds, bounds, settings };
 }
