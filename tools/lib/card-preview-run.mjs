@@ -1,0 +1,85 @@
+// The run of the card previews: every card at once; for each, one
+// picture, the fact reader, one remake with the faults spelled out,
+// then held. Every part that reaches a model or the network is passed
+// in (`d`): { image, ask, model, rasterise? }.
+import fs from 'node:fs';
+import path from 'node:path';
+import { cardPrompt, cardRefs } from './card-preview.mjs';
+import { parseRead, readFaults, readerTask, smallOf, SYSTEM }
+  from './card-preview-read.mjs';
+import { wordmarkPng } from './preview-image.mjs';
+
+export const TRIES = 2;
+
+/** The reference list of one card: the wordmark, then its screens. */
+export async function refBytes(refs, d) {
+  const mark = await wordmarkPng(refs.wmFile, d);
+  return [{ label: 'wordmark', bytes: mark }, ...refs.screens.map((s) => (
+    { label: `screen ${s.id}`, bytes: fs.readFileSync(s.file) }))];
+}
+
+/** One picture and its reading; costs are added to `k`. */
+async function attempt(card, k, d, fix) {
+  const prompt = cardPrompt(card, k.facts, k.ids, fix);
+  fs.appendFileSync(path.join(k.dir, 'prompt.txt'),
+    `=== round ${k.rounds + 1} ===\n${prompt}\n`);
+  const img = await d.image({ prompt, refs: k.refs });
+  k.rounds += 1;
+  k.cost += img.costUsd ?? 0;
+  fs.writeFileSync(path.join(k.dir, 'preview.png'), img.png);
+  const r = await d.ask({ model: d.model, system: SYSTEM,
+    task: readerTask(k.facts), files: [smallOf(img.png)],
+    step: 'review', card: card.id });
+  k.cost += r.costUsd ?? 0;
+  const read = parseRead(r.text);
+  k.lines = read?.lines ?? [];
+  return read ? readFaults(read, card, k.facts) : null;
+}
+
+/** Writes check.json and returns the card's row. */
+function fileRow(card, k, reasons) {
+  const row = { card: card.id, headline: card.headline,
+    outcome: reasons.length ? 'held' : 'passed', reasons,
+    rounds: k.rounds, costUsd: Number(k.cost.toFixed(4)),
+    seconds: Math.round((Date.now() - k.start) / 1000) };
+  fs.writeFileSync(path.join(k.dir, 'check.json'), `${JSON.stringify(
+    { ...row, linesRead: k.lines ?? [] }, null, 2)}\n`);
+  return row;
+}
+
+/** One card to its row; a crash holds it and keeps what it cost. */
+export async function previewCard(card, i, d) {
+  const dir = path.join(i.out, card.id);
+  fs.rmSync(dir, { recursive: true, force: true });
+  fs.mkdirSync(dir, { recursive: true });
+  const refs = cardRefs(card, i.order, i.opts);
+  const k = { dir, facts: i.facts, rounds: 0, cost: 0,
+    start: Date.now(), ids: refs.screens.map((s) => s.id) };
+  if (refs.reasons.length) return fileRow(card, k, refs.reasons);
+  try {
+    k.refs = await refBytes(refs, d);
+    let faults = [];
+    for (let n = 0; n < TRIES; n++) {
+      const got = await attempt(card, k, d, faults);
+      if (got === null) return fileRow(card, k,
+        ['the reader gave no readable answer']);
+      faults = got;
+      if (faults.length === 0) break;
+    }
+    return fileRow(card, k, faults);
+  } catch (e) {
+    return fileRow(card, k, [`the call failed: ${
+      String(e.message).slice(0, 300)}`]);
+  }
+}
+
+/** All cards in parallel, then summary.json. */
+export async function runCardPreviews(cards, i, d) {
+  const rows = await Promise.all(cards.map((c) => previewCard(c, i, d)));
+  const summary = { passed: rows.filter((r) => r.outcome === 'passed')
+    .length, total: rows.length, costUsd: Number(rows.reduce((a, r) => a
+      + r.costUsd, 0).toFixed(4)), cards: rows };
+  fs.writeFileSync(path.join(i.out, 'summary.json'),
+    `${JSON.stringify(summary, null, 2)}\n`);
+  return summary;
+}

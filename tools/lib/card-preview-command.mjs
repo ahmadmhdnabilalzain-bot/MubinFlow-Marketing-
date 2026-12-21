@@ -1,0 +1,122 @@
+// `visual-flow.mjs cards-preview <order.json> --preflight | --rehearse
+// | --paid --job-number <n>` with `--screens-dir`, `--brand-dir`,
+// `--cards <concept-cards.json>` and `--out <dir>` (LEDGER 4yh).
+// --preflight prints readiness and the estimate, no call. --rehearse
+// runs the whole path on stand-ins at USD 0 into a temporary folder
+// (the image request is planned for real). --paid is the one way this
+// path reaches the network.
+import fs from 'node:fs';
+import os from 'node:os';
+import path from 'node:path';
+import { cardFacts, cardPrompt, cardRefs } from './card-preview.mjs';
+import { runCardPreviews, TRIES } from './card-preview-run.mjs';
+import { claudeAsk } from './claude-ask.mjs';
+import { makeImage } from './preview-image.mjs';
+import { gatewayFaults } from './preview-preflight.mjs';
+import { estimate, readPrices } from './preview-cost.mjs';
+import { withUsage } from './usage.mjs';
+
+const ROOT = new URL('../../', import.meta.url);
+const USAGE = 'usage: node tools/visual-flow.mjs cards-preview '
+  + '<order.json> --preflight | --rehearse | --paid --job-number <n> '
+  + '[--screens-dir d] [--brand-dir d] [--out d]';
+
+const json = (f) => JSON.parse(fs.readFileSync(f, 'utf8'));
+export const readerModel = () => json(new URL('org/runtime.json', ROOT))
+  .models['marketing-strategist'];
+
+/** The shown cards of the filed record, their slots filled. */
+export function shownCards(file) {
+  const rec = json(file);
+  return rec.shown.map((id) => rec.kept.find((k) => k.id === id).filled);
+}
+
+/** The estimate of `n` cards: a picture and a reading each, and the
+ * worst case with the remake. */
+export function cardEstimate(n, model) {
+  const e = estimate(readPrices(new URL('tools/lib/usage-prices.json',
+    ROOT)), { writer: model, judge: model, n });
+  const base = n * (e.image + e.writer);
+  return { base, worst: base * TRIES };
+}
+
+/** A stand-in picture and reading: the real plan, no network. */
+function standIns(cards, facts) {
+  const png = Buffer.from('iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJ'
+    + 'AAAADUlEQVR42mP8z8BQDwAEhQGAhKmMIQAAAABJRU5ErkJggg==', 'base64');
+  const image = (a) => makeImage(a, { run: async () => ({ ok: true,
+    files: [png], cost: 0 }) });
+  const ask = async ({ card }) => {
+    const c = cards.find((x) => x.id === card);
+    return { costUsd: 0, text: JSON.stringify({ faults: [], lines: [
+      c.headline, c.lead, ...facts.products, ...facts.actions] }) };
+  };
+  return { image, ask };
+}
+
+/** Each card's readiness and prompt length, printed. */
+function preflight(cards, i, model) {
+  let ready = 0;
+  const job = i.opts['job-number'];
+  const gate = job ? gatewayFaults({ job, order: i.order, judge: model,
+    jobsRoot: process.env.MF_JOBS_ROOT }) : [];
+  for (const c of cards) {
+    const r = cardRefs(c, i.order, i.opts);
+    const ids = r.screens.map((s) => s.id);
+    r.reasons.push(...gate);
+    if (r.reasons.length === 0) ready += 1;
+    console.log(`  ${c.id}: ${r.reasons.join('; ') || `ready (screens: ${
+      ids.join(', ')}; wordmark ${path.basename(r.wmFile)}; prompt ${
+      cardPrompt(c, i.facts, ids).length} characters)`}`);
+  }
+  const e = cardEstimate(cards.length, model);
+  console.log(`ESTIMATE cards-preview: ${cards.length} cards, USD ${
+    e.base.toFixed(2)}; at worst (every card remade) USD ${
+    e.worst.toFixed(2)}; ready ${ready}/${cards.length}`);
+  if (ready < cards.length) process.exitCode = 1;
+}
+
+const report = (s, out) => {
+  for (const r of s.cards) {
+    console.log(`  ${r.card}: ${r.outcome} (${r.rounds} round(s), ${
+      r.seconds}s, USD ${r.costUsd}) ${r.reasons.join('; ')}`);
+  }
+  console.log(`${s.passed}/${s.total} passed; USD ${s.costUsd}; ${out}`);
+};
+
+/** The facts of the run from the order's file and the options. */
+function inputsOf(orderFile, opts, order) {
+  const docs = path.join(path.dirname(path.resolve(orderFile)), 'docs');
+  const cards = shownCards(opts.cards ?? path.join(docs,
+    'concept-cards.json'));
+  const out = opts.out ?? (opts.paid ? path.join(docs, 'card-preview')
+    : fs.mkdtempSync(path.join(os.tmpdir(), 'card-preview-')));
+  fs.mkdirSync(out, { recursive: true });
+  return { cards, i: { order, opts, out, facts: cardFacts(order) } };
+}
+
+/** The paid run, every call on the job's spend line. */
+async function paidRun(cards, i, model) {
+  const ctx = { job: i.opts['job-number'], step: 'cards-preview',
+    service: 'website', role: 'generation-specialist',
+    root: process.env.MF_JOBS_ROOT, spend: i.order.spend };
+  return withUsage(ctx, () => runCardPreviews(cards, i,
+    { image: (a) => makeImage(a), ask: claudeAsk, model }));
+}
+
+/** The command. `io`: { read } (the order's reader). */
+export async function cardsPreviewCommand(orderFile, opts, io) {
+  const paid = opts.paid === true;
+  const refuse = (why) => { console.log(why); process.exitCode = 1; };
+  if (!opts.preflight && !opts.rehearse && !paid) return refuse(USAGE);
+  if (paid && !opts['job-number']) {
+    return refuse('REFUSED: a paid run needs --job-number (its spend line)');
+  }
+  const { cards, i } = inputsOf(orderFile, opts, io.read(orderFile));
+  const model = readerModel();
+  if (opts.preflight) return preflight(cards, i, model);
+  const s = paid ? await paidRun(cards, i, model) : await runCardPreviews(
+    cards, i, { ...standIns(cards, i.facts), model });
+  report(s, i.out);
+  if (s.passed < s.total) process.exitCode = 1;
+}

@@ -100,6 +100,7 @@ import { fileURLToPath } from 'node:url';
 import { trailProblems } from './lib/approval-gate.mjs';
 import { approveCommand } from './lib/approve-command.mjs';
 import { cardsCommand } from './lib/cards-command.mjs';
+import { cardsPreviewCommand } from './lib/card-preview-command.mjs';
 import { loadLifecycle } from './lib/split.mjs';
 import {
   PICTURE_STEPS, approvalProblems, chainProblems, chosenProblems,
@@ -319,7 +320,8 @@ export async function main(argv) {
     && read(rec).kind === 'make';
   if (!makeRecord && !['init', 'paid', 'next', 'reintake', 'make',
     'signoff', 'amend', 'material', 'spend', 'stand-in', 'approve', 'cards',
-    'owner-answer', 'owner-pick', ...CLIENT_TALK]
+    'cards-preview', 'owner-answer', 'owner-pick',
+    ...CLIENT_TALK]
     .includes(cmd)) {
     // a hold is a refusal with its reason, never a throw: a job that
     // met it waits, it is not killed (WL-8)
@@ -339,7 +341,8 @@ export async function main(argv) {
   }
   const opts = {};
   const args = ['init', 'paid', 'next', 'reintake', 'council', 'cards',
-    'amend', 'material', 'spend', 'stand-in', ...CLIENT_TALK, ...NO_FILE]
+    'cards-preview', 'amend', 'material', 'spend', 'stand-in', ...CLIENT_TALK,
+    ...NO_FILE]
     .includes(cmd) ? [rec, ...rest] : rest;
   for (let i = 0; i < args.length;) {
     const flag = args[i]?.startsWith('--');
@@ -356,6 +359,9 @@ export async function main(argv) {
     await clientCommand(cmd, file, opts, { read, write });
   }
   else if (cmd === 'cards') await cardsCommand(file, opts, { read });
+  else if (cmd === 'cards-preview') {
+    await cardsPreviewCommand(file, opts, { read });
+  }
   else if (cmd === 'amend') await amendCommand(file, opts, { read, write });
   else if (cmd === 'material') {
     await materialCommand(file, opts, { read, write });
