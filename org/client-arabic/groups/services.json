@@ -1,0 +1,47 @@
+{
+ "en": {
+  "search-optimisation.name": "SEO, GEO, AEO, AIO and SXO",
+  "search-optimisation.d0": [
+   "SEO: Ranking in Google search results."
+  ],
+  "search-optimisation.d1": [
+   "GEO: Being named in the answers that chat assistants give."
+  ],
+  "search-optimisation.d2": [
+   "AEO: Your answer shown directly when people ask a ",
+   "question."
+  ],
+  "search-optimisation.d3": [
+   "AIO: Appearing in the summary Google shows above its ",
+   "results."
+  ],
+  "search-optimisation.d4": [
+   "SXO: The page people land on answers them and leads them ",
+   "to get in touch."
+  ],
+  "logo.name": "Logo & Brand Identity",
+  "website.name": "Website Design & Build",
+  "profile.name": "Company Profile & Business Kit"
+ },
+ "ar": {
+  "search-optimisation.name": "SEO وGEO وAEO وAIO وSXO",
+  "search-optimisation.d0": "SEO: الظهور في نتائج بحث Google.",
+  "search-optimisation.d1": [
+   "GEO: أن يُذكر اسمك في الإجابات التي تقدمها المساعدات ",
+   "الذكية."
+  ],
+  "search-optimisation.d2": [
+   "AEO: أن تظهر إجابتك مباشرة عندما يطرح الناس سؤالهم."
+  ],
+  "search-optimisation.d3": [
+   "AIO: الظهور في الملخص الذي يعرضه Google أعلى نتائجه."
+  ],
+  "search-optimisation.d4": [
+   "SXO: أن تجيب الصفحة التي يصل إليها الزائر عن سؤاله وتقوده ",
+   "إلى التواصل."
+  ],
+  "logo.name": "الشعار والهوية البصرية",
+  "website.name": "تصميم وبناء المواقع",
+  "profile.name": "ملف الشركة وأدوات الأعمال"
+ }
+}

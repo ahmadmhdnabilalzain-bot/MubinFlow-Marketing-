@@ -2165,6 +2165,17 @@ then add the group to `org/client-arabic/gated.json`.
   AR: إعلاناتكم بانتظاركم. إن لم نسمع منكم قبل {by} نعتمد الصياغة كما عُرضت.
   أما المبلغ فلا يُعتمد بهذه الطريقة أبدًا: أنتم من توافقون عليه.
 
+### expectation (1 line, waiting)
+
+- `expectation.text`
+  EN: Tick the kinds of content and enter the content budget to see what your
+  period is expected to hold: how many pieces of each kind and, for video and
+  voice, how long each is. This is an estimate. The plan you approve states
+  the final numbers.
+  AR: اختر أنواع المحتوى وأدخل ميزانية إنتاج المحتوى لترى ما يُتوقع أن تشمله
+  الفترة التي اخترتها: عدد القطع من كل نوع، ومدة كل قطعة في الفيديو والصوت.
+  هذا تقدير فقط، والخطة التي توافق عليها تذكر الأرقام النهائية.
+
 ### guide-ae (10 lines, gated)
 
 - `guide-ae.title`
@@ -3133,6 +3144,1103 @@ then add the group to `org/client-arabic/gated.json`.
   added and have spread.
   AR: لا تستطيع Vercel إصدار الشهادة إلا بعد إضافة سجلات DNS وانتشارها.
 
+### intake-conversion (28 lines, waiting)
+
+- `intake-conversion.name`
+  EN: Conversion
+  AR: تحسين التحويل
+- `intake-conversion.stage.business-goal`
+  EN: Business and goal
+  AR: النشاط والهدف
+- `intake-conversion.q.contact`
+  EN: What is your name, and what is the best number or email to reach you on?
+  AR: ما اسمك، وما أفضل رقم أو بريد إلكتروني للتواصل معك؟
+- `intake-conversion.q.offer`
+  EN: In one plain sentence, what do you sell and who is your ideal buyer?
+  AR: في جملة واحدة واضحة، ماذا تبيع ومن هو المشتري المثالي لديك؟
+- `intake-conversion.q.goal`
+  EN: What counts as a conversion for you (a call, a form, a booking, a sale),
+  and how many do you get per month today?
+  AR: ما الذي يُعدّ تحويلًا لديك (مكالمة، نموذج، حجز، عملية بيع)، وما عدد ما
+  تحصل عليه شهريًا اليوم؟
+- `intake-conversion.q.whyUs`
+  EN: Why do your best customers choose you over your top two competitors?
+  Name them if you can.
+  AR: لماذا يختارك أفضل عملائك بدلًا من أقوى منافسَين لك؟ اذكرهما إن أمكن.
+- `intake-conversion.stage.taste-references`
+  EN: Taste and references
+  AR: الذوق والمراجع
+- `intake-conversion.q.references`
+  EN: Share two or three pages you love, even outside your industry, and tell
+  me in a few words what you like about each. No sites in mind? Say: show me
+  three directions.
+  AR: شاركنا صفحتين أو ثلاثًا تعجبك، حتى من خارج مجالك، وأخبرنا بكلمات قليلة
+  ما يعجبك في كل منها. ولا شيء في بالك؟ قل: اعرض عليّ ثلاثة اتجاهات.
+- `intake-conversion.q.feel`
+  EN: How should the improved pages feel?
+  AR: كيف تريد أن تبدو الصفحات بعد التحسين؟
+- `intake-conversion.q.feel.c0`
+  EN: trust and proof first
+  AR: الثقة والإثباتات أولًا
+- `intake-conversion.q.feel.c1`
+  EN: a short path to one action
+  AR: مسار قصير نحو إجراء واحد
+- `intake-conversion.q.feel.c2`
+  EN: detailed and reassuring
+  AR: مفصّلة وتبعث الطمأنينة
+- `intake-conversion.q.assets`
+  EN: Do you already have reviews, case studies, photos, a logo and page copy
+  we can use, or must they be written or made?
+  AR: هل لديك تقييمات ودراسات حالة وصور وشعار ونصوص صفحات يمكننا استخدامها، أم
+  يجب كتابتها أو إنشاؤها؟
+- `intake-conversion.stage.scope`
+  EN: Scope
+  AR: النطاق
+- `intake-conversion.q.pages`
+  EN: Which pages or flows should we improve first (addresses)?
+  AR: ما الصفحات أو المسارات التي نحسّنها أولًا (العناوين)؟
+- `intake-conversion.q.numbers`
+  EN: Roughly how many visitors, enquiries and sales do you have per month?
+  Say I will check if unsure.
+  AR: ما العدد التقريبي للزوّار والاستفسارات والمبيعات شهريًا؟ اكتب سأتحقق إن
+  لم تكن متأكدًا.
+- `intake-conversion.q.language`
+  EN: Which language should the work be in: English, Arabic or both? Arabic is
+  written in Modern Standard Arabic.
+  AR: بأي لغة يكون العمل: الإنجليزية أم العربية أم كلتاهما؟ تُكتب العربية
+  بالفصحى المعاصرة.
+- `intake-conversion.q.deliverables`
+  EN: Here is the exact list of what we will deliver. Please read it, then
+  press Approve or say yes.
+  AR: هذه هي القائمة الدقيقة لما سنسلّمه. يُرجى قراءتها ثم الضغط على «موافقة»
+  أو كتابة: نعم.
+- `intake-conversion.stage.technical-launch`
+  EN: Technical and launch
+  AR: الجوانب التقنية والإطلاق
+- `intake-conversion.q.tools`
+  EN: Which analytics, form, chat or heatmap tools are on your pages, and who
+  has access?
+  AR: ما أدوات التحليلات والنماذج والدردشة وخرائط الحرارة الموجودة في صفحاتك،
+  ومن لديه صلاحية الوصول؟
+- `intake-conversion.q.editor`
+  EN: Who can change the pages, and how fast?
+  AR: من يستطيع تعديل الصفحات، وبأي سرعة؟
+- `intake-conversion.q.traffic`
+  EN: Where does your traffic come from (ads, search, social, word of mouth)?
+  AR: من أين يأتي زوّارك (إعلانات، محركات البحث، التواصل الاجتماعي، التوصية
+  الشفهية)؟
+- `intake-conversion.q.launch`
+  EN: By what date do you want the first changes live?
+  AR: في أي تاريخ تريد أن تُنشر أولى التغييرات؟
+- `intake-conversion.stage.local-details`
+  EN: Local details
+  AR: التفاصيل المحلية
+- `intake-conversion.q.licence`
+  EN: Does your sector need a licence, permit or approval number shown on your
+  pages (for example a trade licence or a sector permit)? We only show what
+  you give us and never claim compliance.
+  AR: هل يحتاج قطاعك إلى عرض رقم رخصة أو تصريح أو موافقة على صفحاتك (مثل
+  الرخصة التجارية أو تصريح قطاعي)؟ نعرض فقط ما تزوّدنا به ولا ندّعي الامتثال.
+- `intake-conversion.dir.trust-and-proof-first`
+  EN: Trust and proof first: reviews, numbers and guarantees up top.
+  AR: الثقة والإثباتات أولًا: التقييمات والأرقام والضمانات في الأعلى.
+- `intake-conversion.dir.short-path-one-action`
+  EN: Short path to one action: fewer fields, one clear button.
+  AR: مسار قصير نحو إجراء واحد: حقول أقل وزر واضح.
+- `intake-conversion.dir.detailed-and-reassuring`
+  EN: Detailed and reassuring: answers every doubt before the ask.
+  AR: مفصّلة وتبعث الطمأنينة: تجيب عن كل شك قبل الطلب.
+
+### intake-email-and-messaging (28 lines, waiting)
+
+- `intake-email-and-messaging.name`
+  EN: Email and messaging
+  AR: البريد والرسائل
+- `intake-email-and-messaging.stage.business-goal`
+  EN: Business and goal
+  AR: النشاط والهدف
+- `intake-email-and-messaging.q.contact`
+  EN: What is your name, and what is the best number or email to reach you on?
+  AR: ما اسمك، وما أفضل رقم أو بريد إلكتروني للتواصل معك؟
+- `intake-email-and-messaging.q.offer`
+  EN: In one plain sentence, what do you sell and who is your ideal buyer?
+  AR: في جملة واحدة واضحة، ماذا تبيع ومن هو المشتري المثالي لديك؟
+- `intake-email-and-messaging.q.goal`
+  EN: What should email and messages do for you: repeat sales, reminders, lead
+  follow-up or renewals?
+  AR: ما الذي تريد من البريد والرسائل أن يحققه لك: مبيعات متكررة، تذكيرات،
+  متابعة العملاء المحتملين أم تجديدات؟
+- `intake-email-and-messaging.q.whyUs`
+  EN: Why do your best customers choose you over your top two competitors?
+  Name them if you can.
+  AR: لماذا يختارك أفضل عملائك بدلًا من أقوى منافسَين لك؟ اذكرهما إن أمكن.
+- `intake-email-and-messaging.stage.taste-references`
+  EN: Taste and references
+  AR: الذوق والمراجع
+- `intake-email-and-messaging.q.references`
+  EN: Share two or three emails or messages you love, even from outside your
+  industry, and tell me in a few words what you like about each. No sites in
+  mind? Say: show me three directions.
+  AR: شاركنا رسالتين أو ثلاثًا بريدية أو نصية تعجبك، حتى من خارج مجالك،
+  وأخبرنا بكلمات قليلة ما يعجبك في كل منها. ولا شيء في بالك؟ قل: اعرض عليّ
+  ثلاثة اتجاهات.
+- `intake-email-and-messaging.q.feel`
+  EN: How should your messages sound to a customer?
+  AR: كيف تريد أن تبدو رسائلك للعميل؟
+- `intake-email-and-messaging.q.feel.c0`
+  EN: short, personal and plain
+  AR: قصيرة وشخصية وبسيطة
+- `intake-email-and-messaging.q.feel.c1`
+  EN: polished, like a premium newsletter
+  AR: أنيقة كنشرة بريدية راقية
+- `intake-email-and-messaging.q.feel.c2`
+  EN: clear, offer-led reminders
+  AR: تذكيرات واضحة تقودها العروض
+- `intake-email-and-messaging.q.assets`
+  EN: Do you already have a logo, brand colours, email templates and message
+  copy, or are we creating them from scratch?
+  AR: هل لديك شعار وألوان وقوالب بريدية ونصوص رسائل، أم سننشئها من الصفر؟
+- `intake-email-and-messaging.stage.scope`
+  EN: Scope
+  AR: النطاق
+- `intake-email-and-messaging.q.channels`
+  EN: Which channels do you want: email, WhatsApp, SMS?
+  AR: ما القنوات التي تريدها: البريد الإلكتروني، WhatsApp، الرسائل النصية؟
+- `intake-email-and-messaging.q.list`
+  EN: How many contacts do you have, where did they come from, and did they
+  agree to hear from you? We record what you tell us.
+  AR: ما عدد جهات الاتصال لديك، ومن أين جاءت، وهل وافقوا على تلقي رسائلك؟
+  نسجّل ما تخبرنا به.
+- `intake-email-and-messaging.q.flows`
+  EN: Which automatic messages do you need first: welcome, abandoned cart,
+  booking reminders, renewals?
+  AR: ما الرسائل الآلية التي تحتاجها أولًا: الترحيب، السلة المتروكة، تذكير
+  الحجز، التجديد؟
+- `intake-email-and-messaging.q.language`
+  EN: Which language should the work be in: English, Arabic or both? Arabic is
+  written in Modern Standard Arabic.
+  AR: بأي لغة يكون العمل: الإنجليزية أم العربية أم كلتاهما؟ تُكتب العربية
+  بالفصحى المعاصرة.
+- `intake-email-and-messaging.q.deliverables`
+  EN: Here is the exact list of what we will deliver. Please read it, then
+  press Approve or say yes.
+  AR: هذه هي القائمة الدقيقة لما سنسلّمه. يُرجى قراءتها ثم الضغط على «موافقة»
+  أو كتابة: نعم.
+- `intake-email-and-messaging.stage.technical-launch`
+  EN: Technical and launch
+  AR: الجوانب التقنية والإطلاق
+- `intake-email-and-messaging.q.platform`
+  EN: Which email, CRM or messaging platform do you use today, and who holds
+  the login?
+  AR: ما منصة البريد أو إدارة العملاء أو الرسائل التي تستخدمها اليوم، ومن
+  يحتفظ ببيانات الدخول؟
+- `intake-email-and-messaging.q.domain`
+  EN: Which email address and domain will messages be sent from, and who can
+  change its settings?
+  AR: من أي عنوان بريد ونطاق سترسَل الرسائل، ومن يستطيع تعديل إعداداته؟
+- `intake-email-and-messaging.q.launch`
+  EN: By what date should the first message go out?
+  AR: في أي تاريخ يجب أن تُرسل أولى الرسائل؟
+- `intake-email-and-messaging.stage.local-details`
+  EN: Local details
+  AR: التفاصيل المحلية
+- `intake-email-and-messaging.q.licence`
+  EN: Does your sector need a licence, permit or approval number shown on your
+  messages (for example a trade licence or a sector permit)? We only show what
+  you give us and never claim compliance.
+  AR: هل يحتاج قطاعك إلى عرض رقم رخصة أو تصريح أو موافقة على رسائلك (مثل
+  الرخصة التجارية أو تصريح قطاعي)؟ نعرض فقط ما تزوّدنا به ولا ندّعي الامتثال.
+- `intake-email-and-messaging.dir.short-and-personal`
+  EN: Short and personal: a few lines, a name, one clear step.
+  AR: قصيرة وشخصية: أسطر قليلة واسم وخطوة واحدة واضحة.
+- `intake-email-and-messaging.dir.polished-newsletter`
+  EN: Polished newsletter: designed, with a story and one offer.
+  AR: نشرة أنيقة: تصميم مدروس وقصة وعرض واحد.
+- `intake-email-and-messaging.dir.offer-and-reminder-led`
+  EN: Offer and reminder led: timely, plain and useful.
+  AR: تقودها العروض والتذكيرات: في وقتها وبسيطة ومفيدة.
+
+### intake-logo-identity (28 lines, waiting)
+
+- `intake-logo-identity.name`
+  EN: Logo and identity
+  AR: الشعار والهوية
+- `intake-logo-identity.stage.business-goal`
+  EN: Business and goal
+  AR: النشاط والهدف
+- `intake-logo-identity.q.contact`
+  EN: Who is the one person who approves the logo, and what is their name and
+  best contact?
+  AR: من الشخص الوحيد الذي يعتمد الشعار، وما اسمه وأفضل وسيلة للتواصل معه؟
+- `intake-logo-identity.q.offer`
+  EN: In one plain sentence, what do you sell and who is your ideal buyer?
+  AR: في جملة واحدة واضحة، ماذا تبيع ومن هو المشتري المثالي لديك؟
+- `intake-logo-identity.q.goal`
+  EN: What must the mark do for the business: win trust, look premium, stand
+  out on a sign or work small on a phone?
+  AR: ما الذي يجب أن يحققه الشعار للنشاط: كسب الثقة، إظهار الرقي، التميّز على
+  اللافتة أم الوضوح على شاشة الهاتف؟
+- `intake-logo-identity.q.whyUs`
+  EN: Why do your best customers choose you over your top two competitors?
+  Name them if you can.
+  AR: لماذا يختارك أفضل عملائك بدلًا من أقوى منافسَين لك؟ اذكرهما إن أمكن.
+- `intake-logo-identity.stage.taste-references`
+  EN: Taste and references
+  AR: الذوق والمراجع
+- `intake-logo-identity.q.references`
+  EN: Share two or three logos or brands you love, even outside your industry,
+  and tell me in a few words what you like about each. No sites in mind? Say:
+  show me three directions.
+  AR: شاركنا شعارين أو ثلاثة أو علامات تجارية تعجبك، حتى من خارج مجالك،
+  وأخبرنا بكلمات قليلة ما يعجبك في كل منها. ولا شيء في بالك؟ قل: اعرض عليّ
+  ثلاثة اتجاهات.
+- `intake-logo-identity.q.feel`
+  EN: If your brand walked into a room, how would it feel?
+  AR: لو دخلت علامتك التجارية إلى غرفة، فما الانطباع الذي ستتركه؟
+- `intake-logo-identity.q.feel.c0`
+  EN: ultra-luxury and minimal
+  AR: فخامة فائقة وبساطة
+- `intake-logo-identity.q.feel.c1`
+  EN: bold, high-energy and modern
+  AR: جريئة ونشيطة وعصرية
+- `intake-logo-identity.q.feel.c2`
+  EN: warm, trustworthy and approachable
+  AR: دافئة وموثوقة وقريبة من الناس
+- `intake-logo-identity.q.assets`
+  EN: Do you have an old mark, brand colours, a tagline or photos of your sign
+  or cards, or are we starting from scratch?
+  AR: هل لديك شعار قديم أو ألوان للعلامة أو عبارة ترويجية أو صور للافتة أو
+  البطاقات، أم سنبدأ من الصفر؟
+- `intake-logo-identity.stage.scope`
+  EN: Scope
+  AR: النطاق
+- `intake-logo-identity.q.names`
+  EN: Write your business name in English and in Arabic exactly as you want it
+  to appear.
+  AR: اكتب اسم نشاطك بالإنجليزية وبالعربية تمامًا كما تريده أن يظهر.
+- `intake-logo-identity.q.usages`
+  EN: Where will the logo appear: sign, cards, vehicle, stamp, app icon,
+  social avatar, invoices?
+  AR: أين سيظهر الشعار: لافتة، بطاقات، مركبة، ختم، أيقونة تطبيق، صورة حساب
+  اجتماعي، فواتير؟
+- `intake-logo-identity.q.avoid`
+  EN: Is there anything we must avoid: colours, symbols or styles you dislike?
+  AR: هل هناك ما يجب أن نتجنبه: ألوان أو رموز أو أساليب لا تحبها؟
+- `intake-logo-identity.q.language`
+  EN: Which language should the work be in: English, Arabic or both? Arabic is
+  written in Modern Standard Arabic.
+  AR: بأي لغة يكون العمل: الإنجليزية أم العربية أم كلتاهما؟ تُكتب العربية
+  بالفصحى المعاصرة.
+- `intake-logo-identity.q.deliverables`
+  EN: Here is the exact list of what we will deliver. Please read it, then
+  press Approve or say yes.
+  AR: هذه هي القائمة الدقيقة لما سنسلّمه. يُرجى قراءتها ثم الضغط على «موافقة»
+  أو كتابة: نعم.
+- `intake-logo-identity.stage.technical-launch`
+  EN: Technical and launch
+  AR: الجوانب التقنية والإطلاق
+- `intake-logo-identity.q.approver`
+  EN: Does anyone besides the approver need to see the routes, and how fast do
+  you answer?
+  AR: هل يحتاج أحد غير المعتمِد إلى الاطلاع على المقترحات، وما سرعة ردّك؟
+- `intake-logo-identity.q.files`
+  EN: Which file types do you need at the end (print, screen, signage, stamp)?
+  AR: ما أنواع الملفات التي تحتاجها في النهاية (طباعة، شاشة، لافتات، ختم)؟
+- `intake-logo-identity.q.launch`
+  EN: By what date do you need the final logo?
+  AR: في أي تاريخ تحتاج إلى الشعار النهائي؟
+- `intake-logo-identity.stage.local-details`
+  EN: Local details
+  AR: التفاصيل المحلية
+- `intake-logo-identity.q.licence`
+  EN: Does the name on your trade licence match the name you gave, and have
+  you checked it can be registered as a mark? We do not give legal advice and
+  never claim a mark is registrable.
+  AR: هل يطابق الاسم في رخصتك التجارية الاسم الذي ذكرته، وهل تحققت من إمكانية
+  تسجيله علامة تجارية؟ لا نقدّم استشارة قانونية ولا ندّعي أن العلامة قابلة
+  للتسجيل.
+- `intake-logo-identity.dir.refined-wordmark`
+  EN: Refined wordmark: the name drawn with care, English and Arabic.
+  AR: علامة نصية راقية: الاسم مرسوم بعناية بالإنجليزية والعربية.
+- `intake-logo-identity.dir.symbol-led-mark`
+  EN: Symbol-led mark: a simple shape that works very small.
+  AR: علامة يقودها الرمز: شكل بسيط يعمل بوضوح حتى بحجم صغير.
+- `intake-logo-identity.dir.arabic-calligraphic`
+  EN: Arabic calligraphic: a hand-drawn Arabic letter style, paired with
+  Latin.
+  AR: خط عربي فني: أسلوب حروف عربية مرسومة يُقرن بالحروف اللاتينية.
+
+### intake-organic-social (29 lines, waiting)
+
+- `intake-organic-social.name`
+  EN: Organic social
+  AR: التواصل الاجتماعي العضوي
+- `intake-organic-social.stage.business-goal`
+  EN: Business and goal
+  AR: النشاط والهدف
+- `intake-organic-social.q.contact`
+  EN: What is your name, and what is the best number or email to reach you on?
+  AR: ما اسمك، وما أفضل رقم أو بريد إلكتروني للتواصل معك؟
+- `intake-organic-social.q.offer`
+  EN: In one plain sentence, what do you sell and who is your ideal buyer?
+  AR: في جملة واحدة واضحة، ماذا تبيع ومن هو المشتري المثالي لديك؟
+- `intake-organic-social.q.goal`
+  EN: What should your social media do for the business first: enquiries,
+  bookings, sales, awareness or trust?
+  AR: ما الذي تريد من حساباتك على التواصل الاجتماعي أن تحققه أولًا للنشاط:
+  استفسارات، حجوزات، مبيعات، وعيًا بالعلامة أم ثقة؟
+- `intake-organic-social.q.audience`
+  EN: Who do you want to reach, in which emirates, and on which platforms do
+  they spend time?
+  AR: من الذي تريد الوصول إليه، وفي أي إمارات، وعلى أي منصات يقضي وقته؟
+- `intake-organic-social.q.whyUs`
+  EN: Why do your best customers choose you over your top two competitors?
+  Name them if you can.
+  AR: لماذا يختارك أفضل عملائك بدلًا من أقوى منافسَين لك؟ اذكرهما إن أمكن.
+- `intake-organic-social.stage.taste-references`
+  EN: Taste and references
+  AR: الذوق والمراجع
+- `intake-organic-social.q.references`
+  EN: Share two or three social accounts you love, even outside your industry,
+  and tell me in a few words what you like about each. No sites in mind? Say:
+  show me three directions.
+  AR: شاركنا حسابين أو ثلاثة على التواصل الاجتماعي تعجبك، حتى من خارج مجالك،
+  وأخبرنا بكلمات قليلة ما يعجبك في كل منها. ولا شيء في بالك؟ قل: اعرض عليّ
+  ثلاثة اتجاهات.
+- `intake-organic-social.q.feel`
+  EN: If your feed were a person, how would it come across?
+  AR: لو كان حسابك شخصًا، فكيف سيبدو للناس؟
+- `intake-organic-social.q.feel.c0`
+  EN: polished and premium
+  AR: أنيق وراقٍ
+- `intake-organic-social.q.feel.c1`
+  EN: playful, fast and trend-aware
+  AR: مرح وسريع ويواكب الاتجاهات
+- `intake-organic-social.q.feel.c2`
+  EN: warm, helpful and community-minded
+  AR: دافئ ومفيد ومهتم بمجتمعه
+- `intake-organic-social.q.assets`
+  EN: Do you already have a logo, brand colours, photos or videos and written
+  captions we can use, or are we creating them from scratch?
+  AR: هل لديك شعار وألوان وصور أو مقاطع فيديو ونصوص منشورات يمكننا استخدامها،
+  أم سننشئها من الصفر؟
+- `intake-organic-social.stage.scope`
+  EN: Scope
+  AR: النطاق
+- `intake-organic-social.q.channels`
+  EN: Which platforms do you use or want (Instagram, TikTok, LinkedIn,
+  Facebook, YouTube, Snapchat), and what are your handles?
+  AR: ما المنصات التي تستخدمها أو تريدها (Instagram، TikTok، LinkedIn،
+  Facebook، YouTube، Snapchat)، وما أسماء حساباتك؟
+- `intake-organic-social.q.cadence`
+  EN: How many posts a week do you want, and in which formats: photos,
+  carousels, reels, stories, live?
+  AR: ما عدد المنشورات التي تريدها أسبوعيًا، وبأي صيغ: صور، منشورات متعددة
+  الصور، Reels، قصص، بث مباشر؟
+- `intake-organic-social.q.language`
+  EN: Which language should the work be in: English, Arabic or both? Arabic is
+  written in Modern Standard Arabic.
+  AR: بأي لغة يكون العمل: الإنجليزية أم العربية أم كلتاهما؟ تُكتب العربية
+  بالفصحى المعاصرة.
+- `intake-organic-social.q.community`
+  EN: Who answers comments and direct messages, and during which hours?
+  AR: من يردّ على التعليقات والرسائل المباشرة، وفي أي ساعات؟
+- `intake-organic-social.q.deliverables`
+  EN: Here is the exact list of what we will deliver. Please read it, then
+  press Approve or say yes.
+  AR: هذه هي القائمة الدقيقة لما سنسلّمه. يُرجى قراءتها ثم الضغط على «موافقة»
+  أو كتابة: نعم.
+- `intake-organic-social.stage.technical-launch`
+  EN: Technical and launch
+  AR: الجوانب التقنية والإطلاق
+- `intake-organic-social.q.access`
+  EN: Who holds the admin login of each account, and can they add us as a
+  partner?
+  AR: من يحتفظ بصلاحية الإدارة لكل حساب، وهل يمكنه إضافتنا شريكًا؟
+- `intake-organic-social.q.approvals`
+  EN: Who approves posts before they go live, and how fast can they answer?
+  AR: من يعتمد المنشورات قبل نشرها، وما سرعة ردّه؟
+- `intake-organic-social.q.launch`
+  EN: By what date should the first posts go live?
+  AR: في أي تاريخ يجب أن تُنشر أولى المنشورات؟
+- `intake-organic-social.stage.local-details`
+  EN: Local details
+  AR: التفاصيل المحلية
+- `intake-organic-social.q.licence`
+  EN: Does your sector need a licence, permit or approval number shown on your
+  posts (for example a trade licence or a sector permit)? We only show what
+  you give us and never claim compliance.
+  AR: هل يحتاج قطاعك إلى عرض رقم رخصة أو تصريح أو موافقة على منشوراتك (مثل
+  الرخصة التجارية أو تصريح قطاعي)؟ نعرض فقط ما تزوّدنا به ولا ندّعي الامتثال.
+- `intake-organic-social.dir.polished-premium-feed`
+  EN: Polished premium feed: a calm grid, strong photography, few words.
+  AR: حساب أنيق وراقٍ: شبكة هادئة وتصوير قوي وكلمات قليلة.
+- `intake-organic-social.dir.playful-short-video`
+  EN: Playful short-video first: reels, trends and fast cuts.
+  AR: فيديو قصير مرح أولًا: Reels واتجاهات ومقاطع سريعة.
+- `intake-organic-social.dir.warm-community`
+  EN: Warm community: people, behind the scenes and replies.
+  AR: مجتمع دافئ: وجوه الناس وكواليس العمل والردود.
+
+### intake-paid-search (28 lines, waiting)
+
+- `intake-paid-search.name`
+  EN: Paid search
+  AR: الإعلانات على محركات البحث
+- `intake-paid-search.stage.business-goal`
+  EN: Business and goal
+  AR: النشاط والهدف
+- `intake-paid-search.q.contact`
+  EN: What is your name, and what is the best number or email to reach you on?
+  AR: ما اسمك، وما أفضل رقم أو بريد إلكتروني للتواصل معك؟
+- `intake-paid-search.q.offer`
+  EN: In one plain sentence, what do you sell and who is your ideal buyer?
+  AR: في جملة واحدة واضحة، ماذا تبيع ومن هو المشتري المثالي لديك؟
+- `intake-paid-search.q.goal`
+  EN: What should a click on your ad become: a call, a form, a WhatsApp
+  message or a sale, and what is one worth in AED?
+  AR: ماذا يجب أن تصبح النقرة على إعلانك: مكالمة، نموذجًا، رسالة WhatsApp أم
+  عملية بيع، وكم تساوي بالدرهم؟
+- `intake-paid-search.q.whyUs`
+  EN: Why do your best customers choose you over your top two competitors?
+  Name them if you can.
+  AR: لماذا يختارك أفضل عملائك بدلًا من أقوى منافسَين لك؟ اذكرهما إن أمكن.
+- `intake-paid-search.stage.taste-references`
+  EN: Taste and references
+  AR: الذوق والمراجع
+- `intake-paid-search.q.references`
+  EN: Name two or three ads or sites in search results you admire, even
+  outside your industry, and tell me in a few words what you like about each.
+  No sites in mind? Say: show me three directions.
+  AR: اذكر إعلانين أو ثلاثة أو مواقع في نتائج البحث تعجبك، حتى من خارج مجالك،
+  وأخبرنا بكلمات قليلة ما يعجبك في كل منها. ولا شيء في بالك؟ قل: اعرض عليّ
+  ثلاثة اتجاهات.
+- `intake-paid-search.q.feel`
+  EN: How should your ad copy sound?
+  AR: كيف تريد أن يبدو نص إعلانك؟
+- `intake-paid-search.q.feel.c0`
+  EN: formal and premium
+  AR: رسمي وراقٍ
+- `intake-paid-search.q.feel.c1`
+  EN: direct, offer-first and urgent
+  AR: مباشر يبدأ بالعرض ويحمل إلحاحًا
+- `intake-paid-search.q.feel.c2`
+  EN: friendly, local and reassuring
+  AR: ودود ومحلي يبعث الطمأنينة
+- `intake-paid-search.q.assets`
+  EN: Do you already have ad copy, a logo, and a landing page that is ready,
+  or must we write and build them?
+  AR: هل لديك نص إعلاني وشعار وصفحة هبوط جاهزة، أم يجب أن نكتبها ونبنيها؟
+- `intake-paid-search.stage.scope`
+  EN: Scope
+  AR: النطاق
+- `intake-paid-search.q.services`
+  EN: Which products or services should we advertise first, and which should
+  we never advertise?
+  AR: ما المنتجات أو الخدمات التي نعلن عنها أولًا، وما التي لن نعلن عنها
+  أبدًا؟
+- `intake-paid-search.q.campaigns`
+  EN: Which campaign types do you want: search, shopping, performance max,
+  video? Say I don't know to let us advise.
+  AR: ما أنواع الحملات التي تريدها: بحث، تسوّق، أقصى أداء، فيديو؟ اكتب لا أعرف
+  لنقترح عليك.
+- `intake-paid-search.q.budget`
+  EN: What is your monthly ad budget in AED?
+  AR: كم ميزانيتك الإعلانية الشهرية بالدرهم؟
+- `intake-paid-search.q.areas`
+  EN: Which emirates or areas should the ads cover, and in which languages do
+  your buyers search?
+  AR: ما الإمارات أو المناطق التي يجب أن تغطيها الإعلانات، وبأي لغات يبحث
+  مشتروك؟
+- `intake-paid-search.q.deliverables`
+  EN: Here is the exact list of what we will deliver. Please read it, then
+  press Approve or say yes.
+  AR: هذه هي القائمة الدقيقة لما سنسلّمه. يُرجى قراءتها ثم الضغط على «موافقة»
+  أو كتابة: نعم.
+- `intake-paid-search.stage.technical-launch`
+  EN: Technical and launch
+  AR: الجوانب التقنية والإطلاق
+- `intake-paid-search.q.landing`
+  EN: Which page should the ads send people to, and who can edit it?
+  AR: إلى أي صفحة يجب أن تقود الإعلانات الناس، ومن يستطيع تعديلها؟
+- `intake-paid-search.q.tracking`
+  EN: Do you have a Google Ads account, analytics and call or form tracking,
+  and who owns them?
+  AR: هل لديك حساب إعلانات Google وتحليلات وتتبع للمكالمات أو النماذج، ومن
+  يملكها؟
+- `intake-paid-search.q.launch`
+  EN: By what date should the first ads run?
+  AR: في أي تاريخ يجب أن تظهر أولى الإعلانات؟
+- `intake-paid-search.stage.local-details`
+  EN: Local details
+  AR: التفاصيل المحلية
+- `intake-paid-search.q.licence`
+  EN: Does your sector need a licence, permit or approval number shown on your
+  ads (for example a trade licence or a sector permit)? We only show what you
+  give us and never claim compliance.
+  AR: هل يحتاج قطاعك إلى عرض رقم رخصة أو تصريح أو موافقة على إعلاناتك (مثل
+  الرخصة التجارية أو تصريح قطاعي)؟ نعرض فقط ما تزوّدنا به ولا ندّعي الامتثال.
+- `intake-paid-search.dir.offer-first-copy`
+  EN: Offer-first copy: the deal and the action in the first line.
+  AR: نص يبدأ بالعرض: الصفقة والإجراء في السطر الأول.
+- `intake-paid-search.dir.trust-and-proof-copy`
+  EN: Trust and proof copy: years, reviews and clear guarantees.
+  AR: نص الثقة والإثبات: سنوات الخبرة والتقييمات وضمانات واضحة.
+- `intake-paid-search.dir.local-convenience-copy`
+  EN: Local convenience copy: near you, open now, quick to book.
+  AR: نص الراحة المحلية: قريب منك ومفتوح الآن وحجز سريع.
+
+### intake-paid-social (28 lines, waiting)
+
+- `intake-paid-social.name`
+  EN: Paid social
+  AR: الإعلانات على المنصات الاجتماعية
+- `intake-paid-social.stage.business-goal`
+  EN: Business and goal
+  AR: النشاط والهدف
+- `intake-paid-social.q.contact`
+  EN: What is your name, and what is the best number or email to reach you on?
+  AR: ما اسمك، وما أفضل رقم أو بريد إلكتروني للتواصل معك؟
+- `intake-paid-social.q.offer`
+  EN: In one plain sentence, what do you sell and who is your ideal buyer?
+  AR: في جملة واحدة واضحة، ماذا تبيع ومن هو المشتري المثالي لديك؟
+- `intake-paid-social.q.goal`
+  EN: What should a social ad make people do: message you, fill a form, buy or
+  visit, and what is one result worth in AED?
+  AR: ما الذي يجب أن يدفع الإعلان الاجتماعي الناس إلى فعله: مراسلتك، تعبئة
+  نموذج، الشراء أم الزيارة، وكم تساوي كل نتيجة بالدرهم؟
+- `intake-paid-social.q.whyUs`
+  EN: Why do your best customers choose you over your top two competitors?
+  Name them if you can.
+  AR: لماذا يختارك أفضل عملائك بدلًا من أقوى منافسَين لك؟ اذكرهما إن أمكن.
+- `intake-paid-social.stage.taste-references`
+  EN: Taste and references
+  AR: الذوق والمراجع
+- `intake-paid-social.q.references`
+  EN: Share two or three social ads you love, even outside your industry, and
+  tell me in a few words what you like about each. No sites in mind? Say: show
+  me three directions.
+  AR: شاركنا إعلانين أو ثلاثة على المنصات الاجتماعية تعجبك، حتى من خارج مجالك،
+  وأخبرنا بكلمات قليلة ما يعجبك في كل منها. ولا شيء في بالك؟ قل: اعرض عليّ
+  ثلاثة اتجاهات.
+- `intake-paid-social.q.feel`
+  EN: How should your ads feel in the feed?
+  AR: كيف تريد أن تبدو إعلاناتك في الخلاصة؟
+- `intake-paid-social.q.feel.c0`
+  EN: premium and restrained
+  AR: راقية ومتحفظة
+- `intake-paid-social.q.feel.c1`
+  EN: bold, high-energy and offer-led
+  AR: جريئة ونشيطة تركز على العرض
+- `intake-paid-social.q.feel.c2`
+  EN: warm, human and proof-led
+  AR: دافئة وإنسانية تعتمد على الإثباتات
+- `intake-paid-social.q.assets`
+  EN: Do you already have a logo, brand colours, product photos or videos and
+  ad copy, or are we creating them from scratch?
+  AR: هل لديك شعار وألوان وصور أو مقاطع للمنتجات ونصوص إعلانية، أم سننشئها من
+  الصفر؟
+- `intake-paid-social.stage.scope`
+  EN: Scope
+  AR: النطاق
+- `intake-paid-social.q.channels`
+  EN: Which platforms should run ads: Instagram, Facebook, TikTok, Snapchat,
+  LinkedIn?
+  AR: على أي المنصات تريد الإعلانات: Instagram، Facebook، TikTok، Snapchat،
+  LinkedIn؟
+- `intake-paid-social.q.budget`
+  EN: What is your monthly ad budget in AED?
+  AR: كم ميزانيتك الإعلانية الشهرية بالدرهم؟
+- `intake-paid-social.q.audience`
+  EN: Where are your buyers (which emirates), what languages do they use, and
+  who should we leave out?
+  AR: أين يوجد مشتروك (في أي إمارات)، وما اللغات التي يستخدمونها، ومن الذين
+  ينبغي استبعادهم؟
+- `intake-paid-social.q.language`
+  EN: Which language should the work be in: English, Arabic or both? Arabic is
+  written in Modern Standard Arabic.
+  AR: بأي لغة يكون العمل: الإنجليزية أم العربية أم كلتاهما؟ تُكتب العربية
+  بالفصحى المعاصرة.
+- `intake-paid-social.q.deliverables`
+  EN: Here is the exact list of what we will deliver. Please read it, then
+  press Approve or say yes.
+  AR: هذه هي القائمة الدقيقة لما سنسلّمه. يُرجى قراءتها ثم الضغط على «موافقة»
+  أو كتابة: نعم.
+- `intake-paid-social.stage.technical-launch`
+  EN: Technical and launch
+  AR: الجوانب التقنية والإطلاق
+- `intake-paid-social.q.destination`
+  EN: Where do the ads send people: a page, a form, WhatsApp or a shop, and is
+  tracking installed there?
+  AR: إلى أين تقود الإعلانات الناس: صفحة، نموذج، WhatsApp أم متجر، وهل التتبع
+  مثبّت هناك؟
+- `intake-paid-social.q.access`
+  EN: Who owns your business manager and ad account, and who holds the payment
+  card?
+  AR: من يملك حساب مدير الأعمال والحساب الإعلاني، ومن يحتفظ ببطاقة الدفع؟
+- `intake-paid-social.q.launch`
+  EN: By what date should the first ads run?
+  AR: في أي تاريخ يجب أن تظهر أولى الإعلانات؟
+- `intake-paid-social.stage.local-details`
+  EN: Local details
+  AR: التفاصيل المحلية
+- `intake-paid-social.q.licence`
+  EN: Does your sector need a licence, permit or approval number shown on your
+  ads (for example a trade licence or a sector permit)? We only show what you
+  give us and never claim compliance.
+  AR: هل يحتاج قطاعك إلى عرض رقم رخصة أو تصريح أو موافقة على إعلاناتك (مثل
+  الرخصة التجارية أو تصريح قطاعي)؟ نعرض فقط ما تزوّدنا به ولا ندّعي الامتثال.
+- `intake-paid-social.dir.offer-led-creative`
+  EN: Offer-led creative: the price or deal first, a clear button.
+  AR: إعلانات تقودها العروض: السعر أو الصفقة أولًا وزر واضح.
+- `intake-paid-social.dir.story-led-video`
+  EN: Story-led video: short, human stories before the offer.
+  AR: فيديو تقوده القصة: حكايات قصيرة إنسانية قبل العرض.
+- `intake-paid-social.dir.clean-product-first`
+  EN: Clean product first: the product, plain background, few words.
+  AR: المنتج أولًا بنظافة: المنتج وخلفية بسيطة وكلمات قليلة.
+
+### intake-paid (28 lines, waiting)
+
+- `intake-paid.name`
+  EN: Paid media
+  AR: الإعلانات المدفوعة
+- `intake-paid.stage.business-goal`
+  EN: Business and goal
+  AR: النشاط والهدف
+- `intake-paid.q.contact`
+  EN: What is your name, and what is the best number or email to reach you on?
+  AR: ما اسمك، وما أفضل رقم أو بريد إلكتروني للتواصل معك؟
+- `intake-paid.q.offer`
+  EN: In one plain sentence, what do you sell and who is your ideal buyer?
+  AR: في جملة واحدة واضحة، ماذا تبيع ومن هو المشتري المثالي لديك؟
+- `intake-paid.q.goal`
+  EN: What result must paid media deliver: leads, sales, bookings or
+  awareness, and what is one worth to you in AED?
+  AR: ما النتيجة التي يجب أن يحققها الإعلان المدفوع: عملاء محتملون، مبيعات،
+  حجوزات أم وعي بالعلامة، وكم تساوي كل نتيجة بالدرهم؟
+- `intake-paid.q.whyUs`
+  EN: Why do your best customers choose you over your top two competitors?
+  Name them if you can.
+  AR: لماذا يختارك أفضل عملائك بدلًا من أقوى منافسَين لك؟ اذكرهما إن أمكن.
+- `intake-paid.stage.taste-references`
+  EN: Taste and references
+  AR: الذوق والمراجع
+- `intake-paid.q.references`
+  EN: Share two or three ads or campaigns you love, even outside your
+  industry, and tell me in a few words what you like about each. No sites in
+  mind? Say: show me three directions.
+  AR: شاركنا إعلانين أو ثلاثة تعجبك، حتى من خارج مجالك، وأخبرنا بكلمات قليلة
+  ما يعجبك في كل منها. ولا شيء في بالك؟ قل: اعرض عليّ ثلاثة اتجاهات.
+- `intake-paid.q.feel`
+  EN: How should your ads feel to the people who see them?
+  AR: كيف تريد أن تبدو إعلاناتك لمن يشاهدها؟
+- `intake-paid.q.feel.c0`
+  EN: premium and restrained
+  AR: راقية ومتحفظة
+- `intake-paid.q.feel.c1`
+  EN: bold, direct and offer-led
+  AR: جريئة ومباشرة تركز على العرض
+- `intake-paid.q.feel.c2`
+  EN: friendly, proof-led and reassuring
+  AR: ودودة تعتمد على الإثباتات وتبعث الطمأنينة
+- `intake-paid.q.assets`
+  EN: Do you already have a logo, brand colours, product photos or videos and
+  ad copy, or are we creating them from scratch?
+  AR: هل لديك شعار وألوان وصور أو مقاطع للمنتجات ونصوص إعلانية، أم سننشئها من
+  الصفر؟
+- `intake-paid.stage.scope`
+  EN: Scope
+  AR: النطاق
+- `intake-paid.q.channels`
+  EN: Which channels do you want considered: search, social, video, display,
+  outdoor?
+  AR: ما القنوات التي تريد دراستها: البحث، التواصل الاجتماعي، الفيديو،
+  الإعلانات المصوّرة، الإعلانات الخارجية؟
+- `intake-paid.q.budget`
+  EN: What is your monthly media budget in AED, and is it fixed or can it move
+  with results?
+  AR: كم ميزانيتك الشهرية للإعلانات بالدرهم، وهل هي ثابتة أم تتغير بحسب
+  النتائج؟
+- `intake-paid.q.audience`
+  EN: Where are your buyers (which emirates), what languages do they use, and
+  who should we leave out?
+  AR: أين يوجد مشتروك (في أي إمارات)، وما اللغات التي يستخدمونها، ومن الذين
+  ينبغي استبعادهم؟
+- `intake-paid.q.language`
+  EN: Which language should the work be in: English, Arabic or both? Arabic is
+  written in Modern Standard Arabic.
+  AR: بأي لغة يكون العمل: الإنجليزية أم العربية أم كلتاهما؟ تُكتب العربية
+  بالفصحى المعاصرة.
+- `intake-paid.q.deliverables`
+  EN: Here is the exact list of what we will deliver. Please read it, then
+  press Approve or say yes.
+  AR: هذه هي القائمة الدقيقة لما سنسلّمه. يُرجى قراءتها ثم الضغط على «موافقة»
+  أو كتابة: نعم.
+- `intake-paid.stage.technical-launch`
+  EN: Technical and launch
+  AR: الجوانب التقنية والإطلاق
+- `intake-paid.q.tracking`
+  EN: Where should a result be counted: a form, calls, WhatsApp or a checkout,
+  and is tracking already installed?
+  AR: أين يُحتسب النجاح: نموذج، مكالمات، WhatsApp أم صفحة دفع، وهل التتبع
+  مثبّت بالفعل؟
+- `intake-paid.q.access`
+  EN: Who owns your ad accounts and the payment card, and can they add us as a
+  partner?
+  AR: من يملك حساباتك الإعلانية وبطاقة الدفع، وهل يمكنه إضافتنا شريكًا؟
+- `intake-paid.q.launch`
+  EN: By what date should the first ads run?
+  AR: في أي تاريخ يجب أن تظهر أولى الإعلانات؟
+- `intake-paid.stage.local-details`
+  EN: Local details
+  AR: التفاصيل المحلية
+- `intake-paid.q.licence`
+  EN: Does your sector need a licence, permit or approval number shown on your
+  ads (for example a trade licence or a sector permit)? We only show what you
+  give us and never claim compliance.
+  AR: هل يحتاج قطاعك إلى عرض رقم رخصة أو تصريح أو موافقة على إعلاناتك (مثل
+  الرخصة التجارية أو تصريح قطاعي)؟ نعرض فقط ما تزوّدنا به ولا ندّعي الامتثال.
+- `intake-paid.dir.search-led`
+  EN: Search-led: catch people already looking, then widen.
+  AR: يقوده البحث: نصل إلى من يبحث بالفعل ثم نوسّع.
+- `intake-paid.dir.social-led`
+  EN: Social-led: create demand with strong visuals and video.
+  AR: تقوده المنصات الاجتماعية: نصنع الطلب بصور وفيديو قويين.
+- `intake-paid.dir.balanced-mix`
+  EN: Balanced mix: search and social share the budget.
+  AR: مزيج متوازن: يتقاسم البحث والتواصل الاجتماعي الميزانية.
+
+### intake-search-keywords (27 lines, waiting)
+
+- `intake-search-keywords.name`
+  EN: Search keywords
+  AR: الكلمات المفتاحية للبحث
+- `intake-search-keywords.stage.business-goal`
+  EN: Business and goal
+  AR: النشاط والهدف
+- `intake-search-keywords.q.contact`
+  EN: What is your name, and what is the best number or email to reach you on?
+  AR: ما اسمك، وما أفضل رقم أو بريد إلكتروني للتواصل معك؟
+- `intake-search-keywords.q.offer`
+  EN: In one plain sentence, what do you sell and who is your ideal buyer?
+  AR: في جملة واحدة واضحة، ماذا تبيع ومن هو المشتري المثالي لديك؟
+- `intake-search-keywords.q.goal`
+  EN: What should people searching for you do next: call, book, buy or read,
+  and which searches matter most?
+  AR: ماذا يجب أن يفعل من يبحث عنك بعد ذلك: الاتصال، الحجز، الشراء أم القراءة،
+  وما أهم عمليات البحث لديك؟
+- `intake-search-keywords.q.whyUs`
+  EN: Why do your best customers choose you over your top two competitors?
+  Name them if you can.
+  AR: لماذا يختارك أفضل عملائك بدلًا من أقوى منافسَين لك؟ اذكرهما إن أمكن.
+- `intake-search-keywords.stage.taste-references`
+  EN: Taste and references
+  AR: الذوق والمراجع
+- `intake-search-keywords.q.references`
+  EN: Name two or three sites that show up well in search for your field, or
+  that you admire, and tell me what you like about each. No sites in mind?
+  Say: show me three directions.
+  AR: اذكر موقعين أو ثلاثة تظهر جيدًا في البحث في مجالك أو تعجبك، وأخبرنا
+  بكلمات قليلة ما يعجبك في كل منها. ولا شيء في بالك؟ قل: اعرض عليّ ثلاثة
+  اتجاهات.
+- `intake-search-keywords.q.feel`
+  EN: Which kind of search should we go after first?
+  AR: أي نوع من عمليات البحث نبدأ به أولًا؟
+- `intake-search-keywords.q.feel.c0`
+  EN: buyers ready to act
+  AR: مشترون مستعدون للشراء
+- `intake-search-keywords.q.feel.c1`
+  EN: questions people ask while they compare
+  AR: أسئلة يطرحها الناس أثناء المقارنة
+- `intake-search-keywords.q.feel.c2`
+  EN: near-me and local searches
+  AR: عمليات البحث القريبة والمحلية
+- `intake-search-keywords.q.assets`
+  EN: Do you already have a keyword list, service pages and a logo to use, or
+  are we starting from scratch?
+  AR: هل لديك قائمة بالكلمات المفتاحية وصفحات خدمات وشعار للاستخدام، أم سنبدأ
+  من الصفر؟
+- `intake-search-keywords.stage.scope`
+  EN: Scope
+  AR: النطاق
+- `intake-search-keywords.q.services`
+  EN: List your main products or services, and any terms or brands we must
+  never target.
+  AR: اذكر منتجاتك أو خدماتك الرئيسية، وأي مصطلحات أو علامات تجارية يجب ألا
+  نستهدفها أبدًا.
+- `intake-search-keywords.q.areas`
+  EN: Which emirates or areas matter, and do you serve one place or several?
+  AR: ما الإمارات أو المناطق المهمة، وهل تخدم مكانًا واحدًا أم عدة أماكن؟
+- `intake-search-keywords.q.language`
+  EN: Which language should the work be in: English, Arabic or both? Arabic is
+  written in Modern Standard Arabic.
+  AR: بأي لغة يكون العمل: الإنجليزية أم العربية أم كلتاهما؟ تُكتب العربية
+  بالفصحى المعاصرة.
+- `intake-search-keywords.q.deliverables`
+  EN: Here is the exact list of what we will deliver. Please read it, then
+  press Approve or say yes.
+  AR: هذه هي القائمة الدقيقة لما سنسلّمه. يُرجى قراءتها ثم الضغط على «موافقة»
+  أو كتابة: نعم.
+- `intake-search-keywords.stage.technical-launch`
+  EN: Technical and launch
+  AR: الجوانب التقنية والإطلاق
+- `intake-search-keywords.q.site`
+  EN: What is your website address, and do you have Search Console and
+  analytics set up?
+  AR: ما عنوان موقعك، وهل لديك أداة Search Console والتحليلات مفعّلة؟
+- `intake-search-keywords.q.tools`
+  EN: Which tools or reports do you already use for keywords?
+  AR: ما الأدوات أو التقارير التي تستخدمها حاليًا للكلمات المفتاحية؟
+- `intake-search-keywords.q.launch`
+  EN: By what date do you need the keyword map?
+  AR: في أي تاريخ تحتاج إلى خريطة الكلمات المفتاحية؟
+- `intake-search-keywords.stage.local-details`
+  EN: Local details
+  AR: التفاصيل المحلية
+- `intake-search-keywords.q.spellings`
+  EN: Do your buyers spell your name or services in several ways in Arabic or
+  English? List the ones you know.
+  AR: هل يكتب مشتروك اسمك أو خدماتك بأكثر من صيغة بالعربية أو الإنجليزية؟ اذكر
+  ما تعرفه منها.
+- `intake-search-keywords.dir.buyer-intent-first`
+  EN: Buyer-intent first: searches that end in a call or a sale.
+  AR: نية الشراء أولًا: عمليات بحث تنتهي بمكالمة أو بيع.
+- `intake-search-keywords.dir.questions-and-topics`
+  EN: Questions and topics: what people ask before they choose.
+  AR: الأسئلة والموضوعات: ما يسأل عنه الناس قبل أن يختاروا.
+- `intake-search-keywords.dir.near-me-local`
+  EN: Near-me and local: area names, opening hours, maps.
+  AR: القريب والمحلي: أسماء المناطق وساعات العمل والخرائط.
+
+### intake-search-optimisation (28 lines, waiting)
+
+- `intake-search-optimisation.name`
+  EN: SEO, GEO, AEO, AIO and SXO
+  AR: SEO وGEO وAEO وAIO وSXO
+- `intake-search-optimisation.stage.business-goal`
+  EN: Business and goal
+  AR: النشاط والهدف
+- `intake-search-optimisation.q.contact`
+  EN: What is your name, and what is the best number or email to reach you on?
+  AR: ما اسمك، وما أفضل رقم أو بريد إلكتروني للتواصل معك؟
+- `intake-search-optimisation.q.offer`
+  EN: In one plain sentence, what do you sell and who is your ideal buyer?
+  AR: في جملة واحدة واضحة، ماذا تبيع ومن هو المشتري المثالي لديك؟
+- `intake-search-optimisation.q.goal`
+  EN: What should better search and smart-answer visibility bring you: calls,
+  bookings, sales or trust, and how many per month today?
+  AR: ما الذي تريد أن يحققه تحسين الظهور في البحث وفي الإجابات الذكية:
+  مكالمات، حجوزات، مبيعات أم ثقة، وما عددها شهريًا اليوم؟
+- `intake-search-optimisation.q.whyUs`
+  EN: Why do your best customers choose you over your top two competitors?
+  Name them if you can.
+  AR: لماذا يختارك أفضل عملائك بدلًا من أقوى منافسَين لك؟ اذكرهما إن أمكن.
+- `intake-search-optimisation.stage.taste-references`
+  EN: Taste and references
+  AR: الذوق والمراجع
+- `intake-search-optimisation.q.references`
+  EN: Name two or three sites that rank or get cited well in your field, or
+  that you admire, and tell me what you like about each. No sites in mind?
+  Say: show me three directions.
+  AR: اذكر موقعين أو ثلاثة تحتل مراتب جيدة أو يُستشهد بها في مجالك أو تعجبك،
+  وأخبرنا بكلمات قليلة ما يعجبك في كل منها. ولا شيء في بالك؟ قل: اعرض عليّ
+  ثلاثة اتجاهات.
+- `intake-search-optimisation.q.feel`
+  EN: Which route should we lean on first?
+  AR: أي مسار نعتمد عليه أولًا؟
+- `intake-search-optimisation.q.feel.c0`
+  EN: local visibility: maps, reviews and area pages
+  AR: الظهور المحلي: الخرائط والتقييمات وصفحات المناطق
+- `intake-search-optimisation.q.feel.c1`
+  EN: authority guides and direct answers
+  AR: أدلة موثوقة وإجابات مباشرة
+- `intake-search-optimisation.q.feel.c2`
+  EN: service and product pages that convert
+  AR: صفحات خدمات ومنتجات تحقق التحويل
+- `intake-search-optimisation.q.assets`
+  EN: Do you already have page copy, case studies, reviews, photos and a logo
+  we can use, or must they be written or made?
+  AR: هل لديك نصوص صفحات ودراسات حالة وتقييمات وصور وشعار يمكننا استخدامها، أم
+  يجب كتابتها أو إنشاؤها؟
+- `intake-search-optimisation.stage.scope`
+  EN: Scope
+  AR: النطاق
+- `intake-search-optimisation.q.site`
+  EN: What is your website address? Say none if you have no site yet.
+  AR: ما عنوان موقعك الإلكتروني؟ اكتب لا يوجد إن لم يكن لديك موقع بعد.
+- `intake-search-optimisation.q.priorities`
+  EN: Which services, products or pages matter most to rank, and which can
+  wait?
+  AR: ما الخدمات أو المنتجات أو الصفحات الأهم للظهور، وما التي يمكن تأجيلها؟
+- `intake-search-optimisation.q.locations`
+  EN: How many branches or areas do you serve, and do you have a Google
+  Business Profile for each?
+  AR: ما عدد فروعك أو المناطق التي تخدمها، وهل لكل منها ملف نشاط تجاري على
+  Google؟
+- `intake-search-optimisation.q.language`
+  EN: Which language should the work be in: English, Arabic or both? Arabic is
+  written in Modern Standard Arabic.
+  AR: بأي لغة يكون العمل: الإنجليزية أم العربية أم كلتاهما؟ تُكتب العربية
+  بالفصحى المعاصرة.
+- `intake-search-optimisation.q.deliverables`
+  EN: Here is the exact list of what we will deliver. Please read it, then
+  press Approve or say yes.
+  AR: هذه هي القائمة الدقيقة لما سنسلّمه. يُرجى قراءتها ثم الضغط على «موافقة»
+  أو كتابة: نعم.
+- `intake-search-optimisation.stage.technical-launch`
+  EN: Technical and launch
+  AR: الجوانب التقنية والإطلاق
+- `intake-search-optimisation.q.access`
+  EN: Who can give us Search Console, analytics and website editor access?
+  AR: من يستطيع منحنا صلاحية Search Console والتحليلات ومحرر الموقع؟
+- `intake-search-optimisation.q.developer`
+  EN: Who changes your website (an agency, a developer or you), and are any
+  redesigns or moves planned?
+  AR: من يعدّل موقعك (وكالة أم مطوّر أم أنت)، وهل هناك تصميم جديد أو نقل مخطط
+  له؟
+- `intake-search-optimisation.q.launch`
+  EN: By what date should the work begin?
+  AR: في أي تاريخ يجب أن يبدأ العمل؟
+- `intake-search-optimisation.stage.local-details`
+  EN: Local details
+  AR: التفاصيل المحلية
+- `intake-search-optimisation.q.licence`
+  EN: Does your sector need a licence, permit or approval number shown on your
+  pages (for example a trade licence or a sector permit)? We only show what
+  you give us and never claim compliance.
+  AR: هل يحتاج قطاعك إلى عرض رقم رخصة أو تصريح أو موافقة على صفحاتك (مثل
+  الرخصة التجارية أو تصريح قطاعي)؟ نعرض فقط ما تزوّدنا به ولا ندّعي الامتثال.
+- `intake-search-optimisation.dir.local-visibility-first`
+  EN: Local visibility first: maps, reviews and area pages.
+  AR: الظهور المحلي أولًا: الخرائط والتقييمات وصفحات المناطق.
+- `intake-search-optimisation.dir.authority-and-answers`
+  EN: Authority and answers: guides that search and smart assistants cite.
+  AR: الموثوقية والإجابات: أدلة تستشهد بها محركات البحث والمساعدات الذكية.
+- `intake-search-optimisation.dir.service-pages-first`
+  EN: Service pages first: fix the pages that earn the enquiry.
+  AR: صفحات الخدمات أولًا: نحسّن الصفحات التي تجلب الاستفسارات.
+
+### intake-website (30 lines, waiting)
+
+- `intake-website.name`
+  EN: Website
+  AR: موقع إلكتروني
+- `intake-website.stage.business-goal`
+  EN: Business and conversion goal
+  AR: النشاط وهدف التحويل
+- `intake-website.q.contact`
+  EN: What is your name, and what is the best number or email to reach you on?
+  AR: ما اسمك، وما أفضل رقم أو بريد إلكتروني للتواصل معك؟
+- `intake-website.q.site`
+  EN: Do you have a website today? If yes, what is the address; if not, say
+  none.
+  AR: هل لديك موقع إلكتروني اليوم؟ إن كان لديك فما عنوانه، وإن لم يكن فاكتب لا
+  يوجد.
+- `intake-website.q.offer`
+  EN: In one plain sentence, what do you sell and who is your ideal buyer?
+  AR: في جملة واحدة واضحة، ماذا تبيع ومن هو المشتري المثالي لديك؟
+- `intake-website.q.action`
+  EN: When someone lands on your site, what is the single most important
+  action you want them to take (book a call, buy, request a quote, WhatsApp
+  you)?
+  AR: عندما يصل أحدهم إلى موقعك، ما الإجراء الأهم الذي تريده أن يتخذه (حجز
+  مكالمة، الشراء، طلب عرض سعر، مراسلتك على WhatsApp)؟
+- `intake-website.q.whyUs`
+  EN: Why do your best customers choose you over your top two competitors?
+  AR: لماذا يختارك أفضل عملائك بدلًا من أقوى منافسَين لك؟
+- `intake-website.stage.taste-references`
+  EN: Brand vibe and visual taste
+  AR: هوية العلامة والذوق البصري
+- `intake-website.q.references`
+  EN: Share two or three websites you love, even outside your industry, and
+  tell me in a few words what you like about each. No sites in mind? Say: show
+  me three directions.
+  AR: شاركنا موقعين أو ثلاثة تعجبك، حتى من خارج مجالك، وأخبرنا بكلمات قليلة ما
+  يعجبك في كل منها. ولا شيء في بالك؟ قل: اعرض عليّ ثلاثة اتجاهات.
+- `intake-website.q.feel`
+  EN: If your brand walked into a room, how would it feel?
+  AR: لو دخلت علامتك التجارية إلى غرفة، فما الانطباع الذي ستتركه؟
+- `intake-website.q.feel.c0`
+  EN: ultra-luxury and minimal
+  AR: فخامة فائقة وبساطة
+- `intake-website.q.feel.c1`
+  EN: bold, high-energy and modern
+  AR: جريئة ونشيطة وعصرية
+- `intake-website.q.feel.c2`
+  EN: warm, trustworthy and approachable
+  AR: دافئة وموثوقة وقريبة من الناس
+- `intake-website.q.assets`
+  EN: Do you already have a logo, brand colours (HEX codes), written text for
+  the pages, or product and team photos, or are we creating the visual
+  identity from scratch?
+  AR: هل لديك شعار أو ألوان للعلامة (برموز HEX) أو نصوص مكتوبة للصفحات أو صور
+  للمنتجات والفريق، أم سننشئ الهوية البصرية من الصفر؟
+- `intake-website.stage.scope`
+  EN: Scope and practical logistics
+  AR: النطاق والجوانب العملية
+- `intake-website.q.pages`
+  EN: Do you need a single high-converting landing page, or several pages
+  (services, about, case studies)?
+  AR: هل تحتاج إلى صفحة هبوط واحدة عالية التحويل، أم عدة صفحات (الخدمات، من
+  نحن، دراسات الحالة)؟
+- `intake-website.q.tools`
+  EN: Which tools must the site connect to: WhatsApp, booking, CRM, payment,
+  email? Say none if none.
+  AR: بأي أدوات يجب أن يرتبط الموقع: WhatsApp، الحجز، إدارة العملاء، الدفع،
+  البريد؟ اكتب لا شيء إن لم يكن هناك.
+- `intake-website.q.language`
+  EN: Should the site be in English, Arabic or both? The Arabic will be Modern
+  Standard Arabic.
+  AR: هل يكون الموقع بالإنجليزية أم بالعربية أم بهما؟ سيُكتب المحتوى العربي
+  بالفصحى المعاصرة.
+- `intake-website.q.deliverables`
+  EN: Here is the exact list of what we will deliver. Please read it, then
+  press Approve or say yes.
+  AR: هذه هي القائمة الدقيقة لما سنسلّمه. يُرجى قراءتها ثم الضغط على «موافقة»
+  أو كتابة: نعم.
+- `intake-website.stage.technical-launch`
+  EN: Technical and launch logistics
+  AR: الجوانب التقنية والإطلاق
+- `intake-website.q.domain`
+  EN: Do you already own your domain name, and do you know who holds the
+  login?
+  AR: هل تملك اسم النطاق بالفعل، وهل تعرف من يحتفظ ببيانات الدخول إليه؟
+- `intake-website.q.traffic`
+  EN: Where is your traffic coming from (ads, search, social, word of mouth)?
+  AR: من أين يأتي زوّارك (إعلانات، محركات البحث، التواصل الاجتماعي، التوصية
+  الشفهية)؟
+- `intake-website.q.maintainer`
+  EN: Who will update text, prices or blog posts after launch?
+  AR: من سيحدّث النصوص أو الأسعار أو المقالات بعد الإطلاق؟
+- `intake-website.q.launch`
+  EN: By what date do you need the site live?
+  AR: في أي تاريخ تحتاج إلى أن يكون الموقع جاهزًا ومنشورًا؟
+- `intake-website.q.enquiries`
+  EN: Where must form enquiries arrive (which email, WhatsApp number or
+  system), and who answers them?
+  AR: إلى أين يجب أن تصل استفسارات النماذج (أي بريد أو رقم WhatsApp أو نظام)،
+  ومن يردّ عليها؟
+- `intake-website.stage.local-details`
+  EN: Local details
+  AR: التفاصيل المحلية
+- `intake-website.q.licence`
+  EN: Does the footer need to show a UAE trade licence number, a TRN, or a
+  sector permit number (for example a RERA permit for property, a DHA licence
+  for a clinic)? We only display what you give us.
+  AR: هل يحتاج التذييل إلى عرض رقم الرخصة التجارية في الإمارات أو الرقم
+  الضريبي (TRN) أو رقم تصريح قطاعي (مثل تصريح RERA للعقار أو رخصة هيئة الصحة
+  بدبي للعيادة)؟ نعرض فقط ما تزوّدنا به.
+- `intake-website.dir.dark-editorial-luxury`
+  EN: Dark editorial luxury: deep tones, large type, slow reveals.
+  AR: فخامة تحريرية داكنة: ألوان عميقة وخطوط كبيرة وانتقالات هادئة.
+- `intake-website.dir.clean-swiss-tech`
+  EN: Clean Swiss tech: crisp grid, plain type, one sharp accent.
+  AR: تقنية سويسرية نظيفة: شبكة دقيقة وخطوط بسيطة ولون مميز واحد.
+- `intake-website.dir.warm-minimalist`
+  EN: Warm minimalist: soft light tones, space and real photography.
+  AR: بساطة دافئة: ألوان فاتحة ناعمة ومساحات واسعة وصور حقيقية.
+
 ### schedule-order (12 lines, gated)
 
 - `schedule-order.calendarReady`
@@ -3188,6 +4296,142 @@ then add the group to `org/client-arabic/gated.json`.
   approved. Sign in to approve it or ask for a change.
   AR: المنشور «{id}» بانتظاركم. إن لم نسمع منكم قبل {by} فسيُنشر كما هو.
   ادخلوا للموافقة أو لطلب تعديل.
+
+### service-chats (8 lines, waiting)
+
+- `service-chats.name.website`
+  EN: Website
+  AR: الموقع الإلكتروني
+- `service-chats.name.logo`
+  EN: Logo and identity (business cards, email signatures, stamps)
+  AR: الشعار والهوية البصرية (بطاقات الأعمال وتوقيعات البريد والأختام)
+- `service-chats.name.social-content`
+  EN: Social media content creation
+  AR: إنشاء محتوى وسائل التواصل الاجتماعي
+- `service-chats.name.seo-geo`
+  EN: SEO, GEO and related services
+  AR: تحسين محركات البحث (SEO) و(GEO) والخدمات ذات الصلة
+- `service-chats.name.social-campaigns`
+  EN: Social media scheduling and campaign management
+  AR: جدولة المحتوى وإدارة الحملات على وسائل التواصل الاجتماعي
+- `service-chats.name.ugc`
+  EN: UGC
+  AR: محتوى صنّاع المحتوى (UGC)
+- `service-chats.name.photography`
+  EN: Photography
+  AR: التصوير الفوتوغرافي
+- `service-chats.name.videography`
+  EN: Videography
+  AR: التصوير بالفيديو
+
+### services (9 lines, waiting)
+
+- `services.search-optimisation.name`
+  EN: SEO, GEO, AEO, AIO and SXO
+  AR: SEO وGEO وAEO وAIO وSXO
+- `services.search-optimisation.d0`
+  EN: SEO: Ranking in Google search results.
+  AR: SEO: الظهور في نتائج بحث Google.
+- `services.search-optimisation.d1`
+  EN: GEO: Being named in the answers that chat assistants give.
+  AR: GEO: أن يُذكر اسمك في الإجابات التي تقدمها المساعدات الذكية.
+- `services.search-optimisation.d2`
+  EN: AEO: Your answer shown directly when people ask a question.
+  AR: AEO: أن تظهر إجابتك مباشرة عندما يطرح الناس سؤالهم.
+- `services.search-optimisation.d3`
+  EN: AIO: Appearing in the summary Google shows above its results.
+  AR: AIO: الظهور في الملخص الذي يعرضه Google أعلى نتائجه.
+- `services.search-optimisation.d4`
+  EN: SXO: The page people land on answers them and leads them to get in
+  touch.
+  AR: SXO: أن تجيب الصفحة التي يصل إليها الزائر عن سؤاله وتقوده إلى التواصل.
+- `services.logo.name`
+  EN: Logo & Brand Identity
+  AR: الشعار والهوية البصرية
+- `services.website.name`
+  EN: Website Design & Build
+  AR: تصميم وبناء المواقع
+- `services.profile.name`
+  EN: Company Profile & Business Kit
+  AR: ملف الشركة وأدوات الأعمال
+
+### setup-choices (25 lines, waiting)
+
+- `setup-choices.offers.legend`
+  EN: Prices or special offers in the campaign
+  AR: الأسعار أو العروض الخاصة في الحملة
+- `setup-choices.offers.yes`
+  EN: Yes, show them
+  AR: نعم، تُعرض
+- `setup-choices.offers.no`
+  EN: No, leave them out
+  AR: لا، لا تُعرض
+- `setup-choices.leads.legend`
+  EN: Where interested people are sent
+  AR: وجهة المهتمين
+- `setup-choices.leads.whatsapp`
+  EN: My WhatsApp
+  AR: WhatsApp الخاص بي
+- `setup-choices.leads.platform`
+  EN: Messages kept on the platform
+  AR: الرسائل على المنصة نفسها
+- `setup-choices.focus.legend`
+  EN: Where to focus
+  AR: نطاق الاستهداف
+- `setup-choices.focus.emirate`
+  EN: The emirate of my trade licence
+  AR: الإمارة المذكورة في رخصتي التجارية
+- `setup-choices.focus.uae`
+  EN: The whole UAE
+  AR: دولة الإمارات العربية المتحدة كاملة
+- `setup-choices.messages.legend`
+  EN: Messages
+  AR: الرسائل
+- `setup-choices.messages.agency`
+  EN: The agency replies
+  AR: تتولى الوكالة الرد
+- `setup-choices.messages.client`
+  EN: I reply
+  AR: أتولى الرد بنفسي
+- `setup-choices.comments.legend`
+  EN: Comments from the audience
+  AR: تعليقات الجمهور
+- `setup-choices.comments.agency`
+  EN: The agency replies
+  AR: تتولى الوكالة الرد
+- `setup-choices.comments.client`
+  EN: I reply
+  AR: أتولى الرد بنفسي
+- `setup-choices.consider`
+  EN: Consider Arabic for content creation
+  AR: النظر في إنتاج محتوى باللغة العربية
+- `setup-choices.item.pages-and-profiles`
+  EN: Pages and profiles
+  AR: الصفحات والحسابات
+- `setup-choices.item.advertising-accounts`
+  EN: Advertising accounts
+  AR: الحسابات الإعلانية
+- `setup-choices.item.analytics-and-tags`
+  EN: Analytics and tags
+  AR: التحليلات والوسوم
+- `setup-choices.item.search-console`
+  EN: Search console
+  AR: أداة بحث الموقع
+- `setup-choices.item.website-and-domain`
+  EN: Website and domain
+  AR: الموقع الإلكتروني والنطاق
+- `setup-choices.item.store-and-product-feed`
+  EN: Store and product feed
+  AR: المتجر وقائمة المنتجات
+- `setup-choices.item.customer-list-and-email`
+  EN: Customer list and email
+  AR: قائمة العملاء والبريد الإلكتروني
+- `setup-choices.item.crm-and-messaging`
+  EN: CRM and messaging platforms
+  AR: أنظمة إدارة العملاء ومنصات المراسلة
+- `setup-choices.item.brand-files`
+  EN: The brand's own files
+  AR: ملفات العلامة التجارية
 
 ### social (42 lines, gated)
 
@@ -3823,24 +5067,6 @@ Large site sets are gated per site, not per string.
 - `apps/web/src/components/app/language-switch.tsx`: 1 strings
 - `apps/web/src/components/lang-switch.tsx`: 1 strings
 - `apps/web/src/lib/pwa.ts`: 2 strings
-
-### intake questions and options (528 strings in 15 files)
-
-- `org/intake/conversion.json`: 43 strings
-- `org/intake/email-and-messaging.json`: 44 strings
-- `org/intake/logo-identity.json`: 49 strings
-- `org/intake/organic-social.json`: 46 strings
-- `org/intake/paid-search.json`: 44 strings
-- `org/intake/paid-social.json`: 47 strings
-- `org/intake/paid.json`: 47 strings
-- `org/intake/search-keywords.json`: 43 strings
-- `org/intake/search-optimisation.json`: 49 strings
-- `org/intake/website.json`: 53 strings
-- `org/service-chats.json`: 8 strings
-- `org/services.json`: 13 strings
-- `packages/contract/src/marketing-product-client.ts`: 25 strings
-- `packages/contract/src/marketing-product.ts`: 13 strings
-- `packages/engine/src/marketing/expectation.ts`: 4 strings
 
 ### messages and labels the code writes to clients (26 strings in 6 files)
 

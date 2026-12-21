@@ -123,6 +123,7 @@ export * from "./marketing-cd";
 export * from "./marketing-cd-count";
 export * from "./marketing-cd-verdict";
 export * from "./marketing-client-arabic";
+export * from "./marketing-product-names";
 export * from "./marketing-client-groups";
 export * from "./marketing-concept-more";
 export * from "./marketing-concept-pick";

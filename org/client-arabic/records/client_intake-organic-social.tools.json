@@ -1,0 +1,368 @@
+{
+ "version": 1,
+ "tier": "tools",
+ "subject": "client:intake-organic-social",
+ "textHash": [
+  "4f443d5b950f22848a9b961d85ad0193bd952d2f64483e1d533d",
+  "9e6151f3ec32"
+ ],
+ "lines": [
+  {
+   "id": "client.intake-organic-social.name",
+   "ar": "التواصل الاجتماعي العضوي",
+   "en": "Organic social"
+  },
+  {
+   "id": "client.intake-organic-social.stage.business-goal",
+   "ar": "النشاط والهدف",
+   "en": "Business and goal"
+  },
+  {
+   "id": "client.intake-organic-social.q.contact",
+   "ar": "ما اسمك، وما أفضل رقم أو بريد إلكتروني للتواصل معك؟",
+   "en": [
+    "What is your name, and what is the best number or ",
+    "email to reach you on?"
+   ]
+  },
+  {
+   "id": "client.intake-organic-social.q.offer",
+   "ar": [
+    "في جملة واحدة واضحة، ماذا تبيع ومن هو المشتري ",
+    "المثالي لديك؟"
+   ],
+   "en": [
+    "In one plain sentence, what do you sell and who is ",
+    "your ideal buyer?"
+   ]
+  },
+  {
+   "id": "client.intake-organic-social.q.goal",
+   "ar": [
+    "ما الذي تريد من حساباتك على التواصل الاجتماعي أن ",
+    "تحققه أولًا للنشاط: استفسارات، حجوزات، مبيعات، ",
+    "وعيًا بالعلامة أم ثقة؟"
+   ],
+   "en": [
+    "What should your social media do for the business ",
+    "first: enquiries, bookings, sales, awareness or ",
+    "trust?"
+   ]
+  },
+  {
+   "id": "client.intake-organic-social.q.audience",
+   "ar": [
+    "من الذي تريد الوصول إليه، وفي أي إمارات، وعلى أي ",
+    "منصات يقضي وقته؟"
+   ],
+   "en": [
+    "Who do you want to reach, in which emirates, and on ",
+    "which platforms do they spend time?"
+   ]
+  },
+  {
+   "id": "client.intake-organic-social.q.whyUs",
+   "ar": [
+    "لماذا يختارك أفضل عملائك بدلًا من أقوى منافسَين لك؟ ",
+    "اذكرهما إن أمكن."
+   ],
+   "en": [
+    "Why do your best customers choose you over your top ",
+    "two competitors? Name them if you can."
+   ]
+  },
+  {
+   "id": "client.intake-organic-social.stage.taste-references",
+   "ar": "الذوق والمراجع",
+   "en": "Taste and references"
+  },
+  {
+   "id": "client.intake-organic-social.q.references",
+   "ar": [
+    "شاركنا حسابين أو ثلاثة على التواصل الاجتماعي تعجبك، ",
+    "حتى من خارج مجالك، وأخبرنا بكلمات قليلة ما يعجبك في ",
+    "كل منها. ولا شيء في بالك؟ قل: اعرض عليّ ثلاثة ",
+    "اتجاهات."
+   ],
+   "en": [
+    "Share two or three social accounts you love, even ",
+    "outside your industry, and tell me in a few words ",
+    "what you like about each. No sites in mind? Say: ",
+    "show me three directions."
+   ]
+  },
+  {
+   "id": "client.intake-organic-social.q.feel",
+   "ar": "لو كان حسابك شخصًا، فكيف سيبدو للناس؟",
+   "en": [
+    "If your feed were a person, how would it come ",
+    "across?"
+   ]
+  },
+  {
+   "id": "client.intake-organic-social.q.feel.c0",
+   "ar": "أنيق وراقٍ",
+   "en": "polished and premium"
+  },
+  {
+   "id": "client.intake-organic-social.q.feel.c1",
+   "ar": "مرح وسريع ويواكب الاتجاهات",
+   "en": "playful, fast and trend-aware"
+  },
+  {
+   "id": "client.intake-organic-social.q.feel.c2",
+   "ar": "دافئ ومفيد ومهتم بمجتمعه",
+   "en": "warm, helpful and community-minded"
+  },
+  {
+   "id": "client.intake-organic-social.q.assets",
+   "ar": [
+    "هل لديك شعار وألوان وصور أو مقاطع فيديو ونصوص ",
+    "منشورات يمكننا استخدامها، أم سننشئها من الصفر؟"
+   ],
+   "en": [
+    "Do you already have a logo, brand colours, photos ",
+    "or videos and written captions we can use, or are ",
+    "we creating them from scratch?"
+   ]
+  },
+  {
+   "id": "client.intake-organic-social.stage.scope",
+   "ar": "النطاق",
+   "en": "Scope"
+  },
+  {
+   "id": "client.intake-organic-social.q.channels",
+   "ar": [
+    "ما المنصات التي تستخدمها أو تريدها (Instagram، ",
+    "TikTok، LinkedIn، Facebook، YouTube، Snapchat)، وما ",
+    "أسماء حساباتك؟"
+   ],
+   "en": [
+    "Which platforms do you use or want (Instagram, ",
+    "TikTok, LinkedIn, Facebook, YouTube, Snapchat), and ",
+    "what are your handles?"
+   ]
+  },
+  {
+   "id": "client.intake-organic-social.q.cadence",
+   "ar": [
+    "ما عدد المنشورات التي تريدها أسبوعيًا، وبأي صيغ: ",
+    "صور، منشورات متعددة الصور، Reels، قصص، بث مباشر؟"
+   ],
+   "en": [
+    "How many posts a week do you want, and in which ",
+    "formats: photos, carousels, reels, stories, live?"
+   ]
+  },
+  {
+   "id": "client.intake-organic-social.q.language",
+   "ar": [
+    "بأي لغة يكون العمل: الإنجليزية أم العربية أم ",
+    "كلتاهما؟ تُكتب العربية بالفصحى المعاصرة."
+   ],
+   "en": [
+    "Which language should the work be in: English, ",
+    "Arabic or both? Arabic is written in Modern ",
+    "Standard Arabic."
+   ]
+  },
+  {
+   "id": "client.intake-organic-social.q.community",
+   "ar": [
+    "من يردّ على التعليقات والرسائل المباشرة، وفي أي ",
+    "ساعات؟"
+   ],
+   "en": [
+    "Who answers comments and direct messages, and ",
+    "during which hours?"
+   ]
+  },
+  {
+   "id": "client.intake-organic-social.q.deliverables",
+   "ar": [
+    "هذه هي القائمة الدقيقة لما سنسلّمه. يُرجى قراءتها ",
+    "ثم الضغط على «موافقة» أو كتابة: نعم."
+   ],
+   "en": [
+    "Here is the exact list of what we will deliver. ",
+    "Please read it, then press Approve or say yes."
+   ]
+  },
+  {
+   "id": "client.intake-organic-social.stage.technical-launch",
+   "ar": "الجوانب التقنية والإطلاق",
+   "en": "Technical and launch"
+  },
+  {
+   "id": "client.intake-organic-social.q.access",
+   "ar": [
+    "من يحتفظ بصلاحية الإدارة لكل حساب، وهل يمكنه ",
+    "إضافتنا شريكًا؟"
+   ],
+   "en": [
+    "Who holds the admin login of each account, and can ",
+    "they add us as a partner?"
+   ]
+  },
+  {
+   "id": "client.intake-organic-social.q.approvals",
+   "ar": "من يعتمد المنشورات قبل نشرها، وما سرعة ردّه؟",
+   "en": [
+    "Who approves posts before they go live, and how ",
+    "fast can they answer?"
+   ]
+  },
+  {
+   "id": "client.intake-organic-social.q.launch",
+   "ar": "في أي تاريخ يجب أن تُنشر أولى المنشورات؟",
+   "en": "By what date should the first posts go live?"
+  },
+  {
+   "id": "client.intake-organic-social.stage.local-details",
+   "ar": "التفاصيل المحلية",
+   "en": "Local details"
+  },
+  {
+   "id": "client.intake-organic-social.q.licence",
+   "ar": [
+    "هل يحتاج قطاعك إلى عرض رقم رخصة أو تصريح أو موافقة ",
+    "على منشوراتك (مثل الرخصة التجارية أو تصريح قطاعي)؟ ",
+    "نعرض فقط ما تزوّدنا به ولا ندّعي الامتثال."
+   ],
+   "en": [
+    "Does your sector need a licence, permit or approval ",
+    "number shown on your posts (for example a trade ",
+    "licence or a sector permit)? We only show what you ",
+    "give us and never claim compliance."
+   ]
+  },
+  {
+   "id": [
+    "client.intake-organic-social.dir.polished-premium-fe",
+    "ed"
+   ],
+   "ar": "حساب أنيق وراقٍ: شبكة هادئة وتصوير قوي وكلمات قليلة.",
+   "en": [
+    "Polished premium feed: a calm grid, strong ",
+    "photography, few words."
+   ]
+  },
+  {
+   "id": "client.intake-organic-social.dir.playful-short-video",
+   "ar": "فيديو قصير مرح أولًا: Reels واتجاهات ومقاطع سريعة.",
+   "en": [
+    "Playful short-video first: reels, trends and fast ",
+    "cuts."
+   ]
+  },
+  {
+   "id": "client.intake-organic-social.dir.warm-community",
+   "ar": "مجتمع دافئ: وجوه الناس وكواليس العمل والردود.",
+   "en": [
+    "Warm community: people, behind the scenes and ",
+    "replies."
+   ]
+  }
+ ],
+ "date": "2026-12-21",
+ "tools": [
+  {
+   "tool": "hunspell",
+   "version": "Hunspell 1.7.2, ar_AE dictionary 7aeb03467039",
+   "ran": true,
+   "findings": 0
+  },
+  {
+   "tool": "languagetool",
+   "version": "LanguageTool 6.6",
+   "ran": true,
+   "findings": 5
+  },
+  {
+   "tool": "camel",
+   "version": [
+    "camel-tools 1.6.0; morphology-db-msa-r13 0.4.0, ",
+    "disambig-mle-calima-msa-r13 0.2.5, ",
+    "dialectid-model26 1.1.2"
+   ],
+   "ran": true,
+   "findings": 3
+  }
+ ],
+ "findings": [
+  {
+   "tool": "languagetool",
+   "line": "client.intake-organic-social.q.contact",
+   "excerpt": "رقم",
+   "message": [
+    "AR_HOMOPHONES_REPLACE: لأن الرَّقَم هو جانب الوادي ",
+    "والروضة"
+   ],
+   "fix": "رَقَم",
+   "clearedBecause": "correct, standard word in this sense"
+  },
+  {
+   "tool": "languagetool",
+   "line": "client.intake-organic-social.q.goal",
+   "excerpt": "حجوزات",
+   "message": "HUNSPELL_RULE_AR: وُجد خطأ إملائي محتمل",
+   "fix": "كجوزات",
+   "clearedBecause": "correct word, name or loan the dictionary lacks"
+  },
+  {
+   "tool": "languagetool",
+   "line": "client.intake-organic-social.q.feel.c2",
+   "excerpt": "دافئ",
+   "message": "AR_SIMPLE_REPLACE: قل \"دفئ\" أو \"دفيء\"",
+   "fix": "دفئ",
+   "clearedBecause": "correct, current Arabic; a purist rule"
+  },
+  {
+   "tool": "languagetool",
+   "line": "client.intake-organic-social.q.licence",
+   "excerpt": "رقم",
+   "message": [
+    "AR_HOMOPHONES_REPLACE: لأن الرَّقَم هو جانب الوادي ",
+    "والروضة"
+   ],
+   "fix": "رَقَم",
+   "clearedBecause": "correct, standard word in this sense"
+  },
+  {
+   "tool": "languagetool",
+   "line": "client.intake-organic-social.dir.warm-community",
+   "excerpt": "دافئ",
+   "message": "AR_SIMPLE_REPLACE: قل \"دفئ\" أو \"دفيء\"",
+   "fix": "دفئ",
+   "clearedBecause": "correct, current Arabic; a purist rule"
+  },
+  {
+   "tool": "camel",
+   "line": "client.intake-organic-social.q.goal",
+   "excerpt": "حجوزات",
+   "message": "unknown to the lexicon of Modern Standard Arabic",
+   "clearedBecause": "correct word or loan; not in the lexicon"
+  },
+  {
+   "tool": "camel",
+   "line": "client.intake-organic-social.q.feel",
+   "excerpt": "لو كان حسابك شخصًا، فكيف سيبدو للناس؟",
+   "message": [
+    "dialect: reads as Maghreb Arabic, not Gulf or ",
+    "Modern Standard Arabic"
+   ],
+   "clearedBecause": "misfire: plain MSA; short phrase read as dialect"
+  },
+  {
+   "tool": "camel",
+   "line": "client.intake-organic-social.q.feel.c0",
+   "excerpt": "أنيق وراقٍ",
+   "message": [
+    "dialect: reads as Levant Arabic, not Gulf or Modern ",
+    "Standard Arabic"
+   ],
+   "clearedBecause": "misfire: plain MSA; short phrase read as dialect"
+  }
+ ]
+}

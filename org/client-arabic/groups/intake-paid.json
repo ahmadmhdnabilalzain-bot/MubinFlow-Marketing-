@@ -1,0 +1,168 @@
+{
+ "en": {
+  "name": "Paid media",
+  "stage.business-goal": "Business and goal",
+  "q.contact": [
+   "What is your name, and what is the best number or email to ",
+   "reach you on?"
+  ],
+  "q.offer": [
+   "In one plain sentence, what do you sell and who is your ",
+   "ideal buyer?"
+  ],
+  "q.goal": [
+   "What result must paid media deliver: leads, sales, ",
+   "bookings or awareness, and what is one worth to you in ",
+   "AED?"
+  ],
+  "q.whyUs": [
+   "Why do your best customers choose you over your top two ",
+   "competitors? Name them if you can."
+  ],
+  "stage.taste-references": "Taste and references",
+  "q.references": [
+   "Share two or three ads or campaigns you love, even outside ",
+   "your industry, and tell me in a few words what you like ",
+   "about each. No sites in mind? Say: show me three ",
+   "directions."
+  ],
+  "q.feel": [
+   "How should your ads feel to the people who see them?"
+  ],
+  "q.feel.c0": "premium and restrained",
+  "q.feel.c1": "bold, direct and offer-led",
+  "q.feel.c2": "friendly, proof-led and reassuring",
+  "q.assets": [
+   "Do you already have a logo, brand colours, product photos ",
+   "or videos and ad copy, or are we creating them from ",
+   "scratch?"
+  ],
+  "stage.scope": "Scope",
+  "q.channels": [
+   "Which channels do you want considered: search, social, ",
+   "video, display, outdoor?"
+  ],
+  "q.budget": [
+   "What is your monthly media budget in AED, and is it fixed ",
+   "or can it move with results?"
+  ],
+  "q.audience": [
+   "Where are your buyers (which emirates), what languages do ",
+   "they use, and who should we leave out?"
+  ],
+  "q.language": [
+   "Which language should the work be in: English, Arabic or ",
+   "both? Arabic is written in Modern Standard Arabic."
+  ],
+  "q.deliverables": [
+   "Here is the exact list of what we will deliver. Please ",
+   "read it, then press Approve or say yes."
+  ],
+  "stage.technical-launch": "Technical and launch",
+  "q.tracking": [
+   "Where should a result be counted: a form, calls, WhatsApp ",
+   "or a checkout, and is tracking already installed?"
+  ],
+  "q.access": [
+   "Who owns your ad accounts and the payment card, and can ",
+   "they add us as a partner?"
+  ],
+  "q.launch": "By what date should the first ads run?",
+  "stage.local-details": "Local details",
+  "q.licence": [
+   "Does your sector need a licence, permit or approval number ",
+   "shown on your ads (for example a trade licence or a sector ",
+   "permit)? We only show what you give us and never claim ",
+   "compliance."
+  ],
+  "dir.search-led": [
+   "Search-led: catch people already looking, then widen."
+  ],
+  "dir.social-led": [
+   "Social-led: create demand with strong visuals and video."
+  ],
+  "dir.balanced-mix": [
+   "Balanced mix: search and social share the budget."
+  ]
+ },
+ "ar": {
+  "name": "الإعلانات المدفوعة",
+  "stage.business-goal": "النشاط والهدف",
+  "q.contact": [
+   "ما اسمك، وما أفضل رقم أو بريد إلكتروني للتواصل معك؟"
+  ],
+  "q.offer": [
+   "في جملة واحدة واضحة، ماذا تبيع ومن هو المشتري المثالي ",
+   "لديك؟"
+  ],
+  "q.goal": [
+   "ما النتيجة التي يجب أن يحققها الإعلان المدفوع: عملاء ",
+   "محتملون، مبيعات، حجوزات أم وعي بالعلامة، وكم تساوي كل ",
+   "نتيجة بالدرهم؟"
+  ],
+  "q.whyUs": [
+   "لماذا يختارك أفضل عملائك بدلًا من أقوى منافسَين لك؟ ",
+   "اذكرهما إن أمكن."
+  ],
+  "stage.taste-references": "الذوق والمراجع",
+  "q.references": [
+   "شاركنا إعلانين أو ثلاثة تعجبك، حتى من خارج مجالك، وأخبرنا ",
+   "بكلمات قليلة ما يعجبك في كل منها. ولا شيء في بالك؟ قل: ",
+   "اعرض عليّ ثلاثة اتجاهات."
+  ],
+  "q.feel": "كيف تريد أن تبدو إعلاناتك لمن يشاهدها؟",
+  "q.feel.c0": "راقية ومتحفظة",
+  "q.feel.c1": "جريئة ومباشرة تركز على العرض",
+  "q.feel.c2": "ودودة تعتمد على الإثباتات وتبعث الطمأنينة",
+  "q.assets": [
+   "هل لديك شعار وألوان وصور أو مقاطع للمنتجات ونصوص إعلانية، ",
+   "أم سننشئها من الصفر؟"
+  ],
+  "stage.scope": "النطاق",
+  "q.channels": [
+   "ما القنوات التي تريد دراستها: البحث، التواصل الاجتماعي، ",
+   "الفيديو، الإعلانات المصوّرة، الإعلانات الخارجية؟"
+  ],
+  "q.budget": [
+   "كم ميزانيتك الشهرية للإعلانات بالدرهم، وهل هي ثابتة أم ",
+   "تتغير بحسب النتائج؟"
+  ],
+  "q.audience": [
+   "أين يوجد مشتروك (في أي إمارات)، وما اللغات التي ",
+   "يستخدمونها، ومن الذين ينبغي استبعادهم؟"
+  ],
+  "q.language": [
+   "بأي لغة يكون العمل: الإنجليزية أم العربية أم كلتاهما؟ ",
+   "تُكتب العربية بالفصحى المعاصرة."
+  ],
+  "q.deliverables": [
+   "هذه هي القائمة الدقيقة لما سنسلّمه. يُرجى قراءتها ثم الضغط ",
+   "على «موافقة» أو كتابة: نعم."
+  ],
+  "stage.technical-launch": "الجوانب التقنية والإطلاق",
+  "q.tracking": [
+   "أين يُحتسب النجاح: نموذج، مكالمات، WhatsApp أم صفحة دفع، ",
+   "وهل التتبع مثبّت بالفعل؟"
+  ],
+  "q.access": [
+   "من يملك حساباتك الإعلانية وبطاقة الدفع، وهل يمكنه إضافتنا ",
+   "شريكًا؟"
+  ],
+  "q.launch": "في أي تاريخ يجب أن تظهر أولى الإعلانات؟",
+  "stage.local-details": "التفاصيل المحلية",
+  "q.licence": [
+   "هل يحتاج قطاعك إلى عرض رقم رخصة أو تصريح أو موافقة على ",
+   "إعلاناتك (مثل الرخصة التجارية أو تصريح قطاعي)؟ نعرض فقط ما ",
+   "تزوّدنا به ولا ندّعي الامتثال."
+  ],
+  "dir.search-led": [
+   "يقوده البحث: نصل إلى من يبحث بالفعل ثم نوسّع."
+  ],
+  "dir.social-led": [
+   "تقوده المنصات الاجتماعية: نصنع الطلب بصور وفيديو قويين."
+  ],
+  "dir.balanced-mix": [
+   "مزيج متوازن: يتقاسم البحث والتواصل الاجتماعي الميزانية."
+  ]
+ }
+}

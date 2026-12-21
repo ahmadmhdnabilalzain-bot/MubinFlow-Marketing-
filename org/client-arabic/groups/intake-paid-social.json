@@ -1,0 +1,160 @@
+{
+ "en": {
+  "name": "Paid social",
+  "stage.business-goal": "Business and goal",
+  "q.contact": [
+   "What is your name, and what is the best number or email to ",
+   "reach you on?"
+  ],
+  "q.offer": [
+   "In one plain sentence, what do you sell and who is your ",
+   "ideal buyer?"
+  ],
+  "q.goal": [
+   "What should a social ad make people do: message you, fill ",
+   "a form, buy or visit, and what is one result worth in AED?"
+  ],
+  "q.whyUs": [
+   "Why do your best customers choose you over your top two ",
+   "competitors? Name them if you can."
+  ],
+  "stage.taste-references": "Taste and references",
+  "q.references": [
+   "Share two or three social ads you love, even outside your ",
+   "industry, and tell me in a few words what you like about ",
+   "each. No sites in mind? Say: show me three directions."
+  ],
+  "q.feel": "How should your ads feel in the feed?",
+  "q.feel.c0": "premium and restrained",
+  "q.feel.c1": "bold, high-energy and offer-led",
+  "q.feel.c2": "warm, human and proof-led",
+  "q.assets": [
+   "Do you already have a logo, brand colours, product photos ",
+   "or videos and ad copy, or are we creating them from ",
+   "scratch?"
+  ],
+  "stage.scope": "Scope",
+  "q.channels": [
+   "Which platforms should run ads: Instagram, Facebook, ",
+   "TikTok, Snapchat, LinkedIn?"
+  ],
+  "q.budget": "What is your monthly ad budget in AED?",
+  "q.audience": [
+   "Where are your buyers (which emirates), what languages do ",
+   "they use, and who should we leave out?"
+  ],
+  "q.language": [
+   "Which language should the work be in: English, Arabic or ",
+   "both? Arabic is written in Modern Standard Arabic."
+  ],
+  "q.deliverables": [
+   "Here is the exact list of what we will deliver. Please ",
+   "read it, then press Approve or say yes."
+  ],
+  "stage.technical-launch": "Technical and launch",
+  "q.destination": [
+   "Where do the ads send people: a page, a form, WhatsApp or ",
+   "a shop, and is tracking installed there?"
+  ],
+  "q.access": [
+   "Who owns your business manager and ad account, and who ",
+   "holds the payment card?"
+  ],
+  "q.launch": "By what date should the first ads run?",
+  "stage.local-details": "Local details",
+  "q.licence": [
+   "Does your sector need a licence, permit or approval number ",
+   "shown on your ads (for example a trade licence or a sector ",
+   "permit)? We only show what you give us and never claim ",
+   "compliance."
+  ],
+  "dir.offer-led-creative": [
+   "Offer-led creative: the price or deal first, a clear ",
+   "button."
+  ],
+  "dir.story-led-video": [
+   "Story-led video: short, human stories before the offer."
+  ],
+  "dir.clean-product-first": [
+   "Clean product first: the product, plain background, few ",
+   "words."
+  ]
+ },
+ "ar": {
+  "name": "الإعلانات على المنصات الاجتماعية",
+  "stage.business-goal": "النشاط والهدف",
+  "q.contact": [
+   "ما اسمك، وما أفضل رقم أو بريد إلكتروني للتواصل معك؟"
+  ],
+  "q.offer": [
+   "في جملة واحدة واضحة، ماذا تبيع ومن هو المشتري المثالي ",
+   "لديك؟"
+  ],
+  "q.goal": [
+   "ما الذي يجب أن يدفع الإعلان الاجتماعي الناس إلى فعله: ",
+   "مراسلتك، تعبئة نموذج، الشراء أم الزيارة، وكم تساوي كل ",
+   "نتيجة بالدرهم؟"
+  ],
+  "q.whyUs": [
+   "لماذا يختارك أفضل عملائك بدلًا من أقوى منافسَين لك؟ ",
+   "اذكرهما إن أمكن."
+  ],
+  "stage.taste-references": "الذوق والمراجع",
+  "q.references": [
+   "شاركنا إعلانين أو ثلاثة على المنصات الاجتماعية تعجبك، حتى ",
+   "من خارج مجالك، وأخبرنا بكلمات قليلة ما يعجبك في كل منها. ",
+   "ولا شيء في بالك؟ قل: اعرض عليّ ثلاثة اتجاهات."
+  ],
+  "q.feel": "كيف تريد أن تبدو إعلاناتك في الخلاصة؟",
+  "q.feel.c0": "راقية ومتحفظة",
+  "q.feel.c1": "جريئة ونشيطة تركز على العرض",
+  "q.feel.c2": "دافئة وإنسانية تعتمد على الإثباتات",
+  "q.assets": [
+   "هل لديك شعار وألوان وصور أو مقاطع للمنتجات ونصوص إعلانية، ",
+   "أم سننشئها من الصفر؟"
+  ],
+  "stage.scope": "النطاق",
+  "q.channels": [
+   "على أي المنصات تريد الإعلانات: Instagram، Facebook، ",
+   "TikTok، Snapchat، LinkedIn؟"
+  ],
+  "q.budget": "كم ميزانيتك الإعلانية الشهرية بالدرهم؟",
+  "q.audience": [
+   "أين يوجد مشتروك (في أي إمارات)، وما اللغات التي ",
+   "يستخدمونها، ومن الذين ينبغي استبعادهم؟"
+  ],
+  "q.language": [
+   "بأي لغة يكون العمل: الإنجليزية أم العربية أم كلتاهما؟ ",
+   "تُكتب العربية بالفصحى المعاصرة."
+  ],
+  "q.deliverables": [
+   "هذه هي القائمة الدقيقة لما سنسلّمه. يُرجى قراءتها ثم الضغط ",
+   "على «موافقة» أو كتابة: نعم."
+  ],
+  "stage.technical-launch": "الجوانب التقنية والإطلاق",
+  "q.destination": [
+   "إلى أين تقود الإعلانات الناس: صفحة، نموذج، WhatsApp أم ",
+   "متجر، وهل التتبع مثبّت هناك؟"
+  ],
+  "q.access": [
+   "من يملك حساب مدير الأعمال والحساب الإعلاني، ومن يحتفظ ",
+   "ببطاقة الدفع؟"
+  ],
+  "q.launch": "في أي تاريخ يجب أن تظهر أولى الإعلانات؟",
+  "stage.local-details": "التفاصيل المحلية",
+  "q.licence": [
+   "هل يحتاج قطاعك إلى عرض رقم رخصة أو تصريح أو موافقة على ",
+   "إعلاناتك (مثل الرخصة التجارية أو تصريح قطاعي)؟ نعرض فقط ما ",
+   "تزوّدنا به ولا ندّعي الامتثال."
+  ],
+  "dir.offer-led-creative": [
+   "إعلانات تقودها العروض: السعر أو الصفقة أولًا وزر واضح."
+  ],
+  "dir.story-led-video": [
+   "فيديو تقوده القصة: حكايات قصيرة إنسانية قبل العرض."
+  ],
+  "dir.clean-product-first": [
+   "المنتج أولًا بنظافة: المنتج وخلفية بسيطة وكلمات قليلة."
+  ]
+ }
+}
