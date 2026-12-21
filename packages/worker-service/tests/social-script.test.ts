@@ -125,6 +125,19 @@ describe("an edited script is re-checked before it is approved", () => {
       expect(r.calls.videoScripts["p10"]).toBe("Script p10");
       expect(r.calls.prompts.join(" ")).not.toMatch(/price/i);
     });
+  it("planted: a reason that names a rule never reaches the client",
+    async () => {
+      const r = rig({ badScript: () => ["owner rule 4sv refused it"] });
+      await r.tick();
+      r.acts.push({ id: "e1", piece: "p9", kind: "script-edit",
+        text: "Anything", at: "" });
+      r.hours(1); await r.tick();
+      const p = (await r.state())!.pieces.find((x) => x.id === "p9")!;
+      expect(p.scripting!.returned!.join(" ")).not.toMatch(/4sv|rule/);
+      const m = (await r.msgs()).find((x) =>
+        x.key.endsWith("p9/script-returned/e1"))!;
+      expect(m.en).toMatch(/did not pass our checks on wording/);
+    });
   it("an edit that passes is approved and the video is made from it",
     async () => {
       const r = rig({ badScript: bad });
@@ -248,3 +261,42 @@ describe("the 18-hour alert still holds for statics and carousels",
       expect(Date.parse(m.deadline) - T0).toBe(24 * 3_600_000);
     });
   });
+
+describe("a video stuck after approval alerts the owner at 18 hours", () => {
+  const stuck = (p: { id: string }) => p.id === "p9" ? ["not ready"] : [];
+  it("same queue as the statics; once; not for a video that passed",
+    async () => {
+      const r = rig({ held: stuck });
+      await r.tick();
+      r.acts.push({ id: "a1", piece: "p9", kind: "script-approve",
+        at: "" });
+      r.acts.push({ id: "a2", piece: "p10", kind: "script-approve",
+        at: "" });
+      r.hours(1); await r.tick();
+      r.hours(17); await r.tick();
+      const key = "demo-bakery/o1/p9/video-late";
+      expect(await r.rec.get("senior-queue", key)).toBeUndefined();
+      r.hours(2); await r.tick();
+      const q = await r.rec.get<{ kind: string; seat: string;
+        reasons: string[] }>("senior-queue", key);
+      expect(q).toMatchObject({ kind: "video-late",
+        seat: "account-manager" });
+      expect(q!.reasons[0]).toMatch(/18 hours after its script/);
+      expect(await r.rec.get("senior-queue",
+        "demo-bakery/o1/p10/video-late")).toBeUndefined();
+    });
+});
+
+describe("a live order never reaches makeSet or a video early", () => {
+  it("planted: makeSet throws; the plan door is used; no video before "
+    + "approval", async () => {
+    const r = rig();
+    r.ports.makeSet = async () => { throw new Error("makeSet reached"); };
+    await r.tick();
+    r.hours(30); await r.tick();
+    expect(r.calls.plan).toBe(1);
+    expect(r.calls.make).toBe(0);
+    expect(r.calls.video).toEqual([]);
+    expect((await r.state())!.made).toBe(true);
+  });
+});

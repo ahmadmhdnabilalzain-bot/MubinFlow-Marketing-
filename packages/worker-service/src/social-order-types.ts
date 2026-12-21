@@ -81,7 +81,9 @@ export type ScriptState = { text: Words;
   /** Why the last edit was returned, in words, until it is replaced. */
   returned?: string[];
   /** The video was asked for and kept (one paid making, never two). */
-  made?: boolean };
+  made?: boolean;
+  /** When the owner was alerted that the video is still not made. */
+  alerted?: string };
 
 /** What the job remembers of an order. */
 export type SocialRecord = { step: string; since: string;
