@@ -51,7 +51,7 @@ export async function approvalOrder(client = 'demo-bakery') {
     intake: { kind: 'chat', file: intake } };
   const ctx = { cacheDir: path.join(home, 'cache'), seat,
     pageGate: async (lines) => ({ approved: true, lines }) };
-  const built = [websiteBrief(order, FACTS),
+  const built = [await websiteBrief(order, FACTS),
     await arabicSheet(order, FACTS, ctx),
     await websiteCopy(order, FACTS, ctx)];
   const w = await openMakeHost(file, order);

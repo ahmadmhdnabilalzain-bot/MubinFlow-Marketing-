@@ -73,5 +73,6 @@ export async function arabicSheet(order, f, ctx) {
     'You confirm the names on your page.', onlyTheirReaderCanSettle:
     ['Whether any name should also have an Arabic form'] } };
   return { document: { envelope: envelopeOf('arabic-brand-sheet', order,
-    [openItem('Confirm that the names stay in Latin letters.')]), body } };
+    [openItem('Confirm that the names stay in Latin letters.')],
+    f.versions), body } };
 }

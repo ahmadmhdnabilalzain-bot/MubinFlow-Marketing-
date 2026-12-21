@@ -66,6 +66,9 @@ export type MarketingToolOptions = {
    * `artifact_check` of the same document (am-40); false lifts that,
    * for a test that stands in a maker that never checks. True if unset. */
   checkFirst?: boolean;
+  /** The maker credit sentences of the order's signed footer: the one
+   * place a brief may name the brand alone. None: none. */
+  signedCredits?: readonly string[];
   /** Hours a held action may wait past its due time; 168 if unset. */
   notAfterHours?: number;
   /** The most bytes of a platform's answer returned; 8000 if unset. */

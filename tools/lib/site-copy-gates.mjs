@@ -2,6 +2,7 @@
 // of a piece of copy at once. Reuses the owner-term gate; adds the site
 // rules: facts only, live products only, no price, never CRM or ERP,
 // smart before AI, no compliance claim, UAE only, no invented figures.
+import { makerCredits, withoutCredits } from './maker-credit.mjs';
 import { ownerTermsFaults } from './owner-terms-gate.mjs';
 
 const RULES = [
@@ -25,6 +26,10 @@ const RULES = [
     + '[وبل]?(?:السعودية|قطر|الكويت|البحرين|مصر|الأردن|الشرق الأوسط'
     + '|دول الخليج)(?![\\u0621-\\u064A])')],
 ];
+/** Our order rules are never page words. */
+const ORDER_RULES = [['an order rule of ours', new RegExp('\\brounds? of '
+  + '(changes?|revisions?|edits?)\\b|\\bwithin (\\d+|one|two|three|seven)'
+  + ' (working )?(days?|hours?)\\b|جول(ة|تان|تين|ات) (من )?(ال)?تعديل', 'i')]];
 const AI = /\bAI\b|artificial intelligence|الذكاء الاصطناعي/gi;
 
 /** Arabic-Indic and Persian digits read as the western ones. */
@@ -39,7 +44,7 @@ export function copyFaults(parts, facts) {
   let ai = 0;
   for (const [field, raw] of Object.entries(parts)) {
     const text = western(raw ?? '').replace(facts.licence || '\u0000', '');
-    for (const [what, re] of RULES) {
+    for (const [what, re] of [...RULES, ...ORDER_RULES]) {
       const m = re.exec(text);
       if (m) out.push({ field, fault: `${what} ("${m[0]}")` });
     }
@@ -56,7 +61,9 @@ export function copyFaults(parts, facts) {
     if (hits && /heading|title|cta/i.test(field)) out.push({ field,
       fault: 'AI leads here; "smart" leads, AI is mentioned in place' });
     // 4kl (never "AI") is held by the AI rule below instead (4to)
-    out.push(...ownerTermsFaults(text).filter((f) => f.id !== '4kl')
+    const credits = makerCredits(facts.footer?.lines);
+    out.push(...ownerTermsFaults(withoutCredits(text, credits))
+      .filter((f) => f.id !== '4kl')
       .map((f) => ({ field, fault: f.term })));
   }
   if (ai > 1) out.push({ field: 'english',
