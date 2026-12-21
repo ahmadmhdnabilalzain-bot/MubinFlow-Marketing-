@@ -74,6 +74,9 @@ test('4bw: cap- and rows- branches are workers; the lead is refused', () => {
   assert.match(lead(f, { branch: b }), /4bw/);
   assert.notEqual(lead(f, { branch: 'claude/capital' }), null);
 });
+test('4bw: gap- branches are workers and may edit code', () => {
+  assert.equal(lead('/r/tools/a.mjs', { branch: 'claude/gap-x' }), null);
+});
 test('4bw: settings.json wires the hook to the guard', () => {
   const s = JSON.parse(read('.claude/settings.json'));
   const h = s.hooks.PreToolUse.find((x) => /Edit/.test(x.matcher));
