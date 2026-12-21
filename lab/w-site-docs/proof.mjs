@@ -11,8 +11,9 @@ import { spawnSync } from 'node:child_process';
 const root = path.resolve(import.meta.dirname, '..', '..');
 const top = fs.mkdtempSync(path.join(os.tmpdir(), 'w-site-docs-'));
 const dir = path.join(top, 'order');
-fs.cpSync(path.join(root, 'jobs', 'mubinflow-ae-site'), dir,
-  { recursive: true });
+// PROOF_ORDER: a copy that already holds filed legal texts
+fs.cpSync(process.env.PROOF_ORDER
+  ?? path.join(root, 'jobs', 'mubinflow-ae-site'), dir, { recursive: true });
 const jobs = path.join(top, 'jobs');
 fs.mkdirSync(path.join(jobs, 'internal', 'INT-mubinflow-ae-site'),
   { recursive: true });

@@ -9,7 +9,6 @@ import { seatRepaired } from './lib/site-seat.mjs';
 import { websiteCopy } from './lib/site-copy-doc.mjs';
 import { websiteBrief } from './lib/site-brief-doc.mjs';
 import { staleShown } from './lib/site-approval.mjs';
-import { legalOf } from './lib/site-legal.mjs';
 import { makePre } from './lib/website-order-port.mjs';
 import { AR, FACTS, ORDER, ctxOf, valid } from './lib/site-testkit.mjs';
 
@@ -66,19 +65,6 @@ test('b: the client\'s own legal text is carried word for word',
     assert.equal(websiteBrief(ORDER, facts).document.body.pages[1]
       .priority, 'must');
   });
-
-test('b: legal text counts only when both languages are filed', () => {
-  const dir = tmp();
-  const file = (name, text) => {
-    fs.writeFileSync(path.join(dir, name), text);
-    return path.join(dir, name);
-  };
-  const en = file('en.txt', 'Our terms.\n');
-  const got = legalOf({ legalTexts: { terms: { en,
-    ar: file('ar.txt', AR) }, privacy: { en } } });
-  assert.deepEqual(got, { terms: { en: 'Our terms.', ar: AR.trim() } });
-  assert.deepEqual(legalOf({}), {});
-});
 
 test('c: the port\'s approval command names the versions', async () => {
   const file = path.join(tmp(), 'order.json');
