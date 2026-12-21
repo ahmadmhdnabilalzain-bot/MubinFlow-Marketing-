@@ -19,6 +19,9 @@ import { config as premakeConfig, premake } from './pre-make.mjs';
 import { stateOf } from './website-state.mjs';
 import { guidelinesOf } from './plan-guidelines.mjs';
 import { passThrough } from './owner-through.mjs';
+import { approveHeadlines, arabicHeadlineProblems } from
+  './arabic-headlines.mjs';
+import { conceptOf } from './website-makers.mjs';
 
 export const BOUND = ['floor-guidelines', 'website-concept-pictures',
   'website-visuals', 'website-design', 'website-motion', 'website-build'];
@@ -74,6 +77,20 @@ async function fileThrough(flow, argv) {
   return { refused, lines };
 }
 
+/** The Arabic editor's approval of the picked concept's headlines
+ * (LEDGER 4qg, 4mn): asked once through the gate when it is missing,
+ * and refused when it still is. `gate` is absent where no seat is
+ * connected: the step then waits, never passes. */
+async function arabicHold(step, file, gate) {
+  const concept = () => conceptOf(readJson(file));
+  let bad = arabicHeadlineProblems(step, readJson(file), concept());
+  if (bad.length > 0 && gate) {
+    await approveHeadlines(file, concept(), gate);
+    bad = arabicHeadlineProblems(step, readJson(file), concept());
+  }
+  return bad.length > 0 ? fail('not-connected', bad.join('; ')) : null;
+}
+
 /** The bound function of a step: ctx { file, flow, makers, jobNumber }. */
 export async function runBound(step, ctx) {
   const { file, flow, makers = {}, jobNumber } = ctx;
@@ -87,6 +104,8 @@ export async function runBound(step, ctx) {
   const at = stateOf(order).step;
   if (at !== step) return fail('failed',
     `${step} is out of sequence: the order stands at ${at}`);
+  const held = await arabicHold(step, file, makers['arabic-headlines']);
+  if (held) return held;
   const make = makers[step];
   if (!make) return fail('not-connected',
     `no maker is connected for ${step}`);

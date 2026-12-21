@@ -157,15 +157,80 @@ test('4sd bans and the speed run stand in front of the build', async () => {
   assert.ok(out.length > 0 && /website-build/.test(out[0]), out);
 });
 
-// LEDGER 4qg, 4mn: the concept's Arabic headlines are written and
-// checked by Claude (the Arabic editor) before the build starts. No
-// gate for that exists in the flow yet; this test is the open row.
-test('4mn: no build step starts before the Arabic headlines are '
-  + 'approved', { todo: 'missing: ~70 lines, see the report' },
-async () => {
-  const wiring = await import('./lib/order-wiring.mjs');
-  assert.equal(typeof wiring.arabicHeadlineProblems, 'function');
-  const bad = wiring.arabicHeadlineProblems('website-visuals',
-    fixture({ picks: [{ pick: 'i3' }] }));
-  assert.ok(bad.some((x) => /arabic/i.test(x)));
+// LEDGER 4qg, 4mn: the concept's Arabic headlines are approved by the
+// Arabic editor (Claude only) before any step builds on the pick. The
+// gate is a recorded stand-in (4sm): no seat is called.
+const HEAD = 'Arabic first / بالعربية أولاً';
+const docOf = (headline) => {
+  const f = path.join(fs.mkdtempSync(path.join(dir, 'c-')), 'concept.json');
+  fs.writeFileSync(f, JSON.stringify({ body: { landingConcepts: [
+    { id: 'i3', headline }] } }));
+  return f;
+};
+const withConcept = (headline = HEAD, extra = {}) => put(fixture({
+  picks: [{ pick: 'i3', order: FIVE, by: { role: 'owner' } }],
+  records: [...fixture().records, { artifact: 'website-concept',
+    kind: 'sign-off', files: [docOf(headline)] }], ...extra }));
+const visuals = (f, makers) => runBound('website-visuals', { file: f,
+  flow: flowOn(f), jobNumber: 'j', makers });
+const gateOf = (log, r) => async (lines) => {
+  log.push(lines[0].ar);
+  return r;
+};
+
+test('4mn: no step builds on the pick before the Arabic editor has '
+  + 'approved the headline; no gate, no step', async () => {
+  const f = withConcept();
+  const log = [];
+  const r = await visuals(f, { 'website-visuals': stub(log, 'v') });
+  assert.equal(r.ok, false);
+  assert.match(r.message, /Arabic editor has not approved/);
+  assert.deepEqual(log, []);
+});
+
+test('4mn: the approval is asked once, filed with its hash and its '
+  + 'Claude models, and then the step runs', async () => {
+  const f = withConcept();
+  const log = [];
+  const gate = gateOf(log, { approved: true,
+    models: ['claude-opus-5-5', 'claude-sonnet-5-5'] });
+  const r = await visuals(f, { 'website-visuals': stub(log, 'v'),
+    'arabic-headlines': gate });
+  assert.equal(r.ok, true, JSON.stringify(r));
+  assert.deepEqual(log, ['بالعربية أولاً', 'v']);
+  const a = read(f).arabicHeadlines;
+  assert.equal(a.approved, true);
+  assert.equal(a.concept, 'i3');
+  assert.match(a.hash, /^[0-9a-f]{64}$/);
+});
+
+test('4mn: a held review, or any model that is not Claude, refuses',
+  async () => {
+    for (const r of [{ approved: false, models: ['claude-opus-5-5'],
+      heldBecause: 'a fault stands' }, { approved: true,
+      models: ['claude-opus-5-5', 'gemini-3-pro'] }]) {
+      const f = withConcept();
+      const log = [];
+      const out = await visuals(f, { 'website-visuals': stub(log, 'v'),
+        'arabic-headlines': gateOf([], r) });
+      assert.equal(out.ok, false);
+      assert.deepEqual(log, []);
+    }
+  });
+
+test('4mn: a headline changed after the approval is not approved, and '
+  + 'a headline with no Arabic is refused', async () => {
+  const f = withConcept();
+  await visuals(f, { 'website-visuals': stub([], 'v'),
+    'arabic-headlines': gateOf([], { approved: true,
+      models: ['claude-opus-5-5'] }) });
+  const o = read(f);
+  const { arabicHeadlineProblems } = await import(
+    './lib/arabic-headlines.mjs');
+  const c = { id: 'i3', headline: 'Arabic first / بالعربية دائماً' };
+  assert.ok(arabicHeadlineProblems('website-build', o, c).length > 0);
+  const e = { id: 'i3', headline: 'English only' };
+  assert.match(arabicHeadlineProblems('website-design', o, e)[0],
+    /no Arabic/);
+  assert.deepEqual(arabicHeadlineProblems('website-concept', o, e), []);
 });
