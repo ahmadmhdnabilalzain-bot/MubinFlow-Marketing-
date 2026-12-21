@@ -385,5 +385,14 @@
    "tools/rules-4up.test.mjs"
   ],
   "why": "app visuals order runs through the coded flow after the freeze"
+ },
+ {
+  "id": "4wy",
+  "class": "rule",
+  "grade": "partial",
+  "evidence": [
+   "tools/rival-gaps.test.mjs"
+  ],
+  "why": "logo-scope exception kind and its rows land in W-LOGO-SCOPE"
  }
 ]

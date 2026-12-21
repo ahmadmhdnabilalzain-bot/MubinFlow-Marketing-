@@ -16,7 +16,7 @@ import path from 'node:path';
 export const LEAD_MAY_EDIT = [
   /^LEDGER\.md$/, /^HANDOVER\.md$/, /^docs\/briefs\/[^/]+\.md$/,
 ];
-export const WORKER_BRANCH = /^claude\/(w|gu|fix|cap|rows|gap)-/;
+export const WORKER_BRANCH = /^claude\/(w|gu|gs|fix|cap|rows|gap)-/;
 
 /** The refusal for an edit of `file`, or null when it is allowed. */
 export function leadEditRefusal({ file, root, branch, role, agentId }) {

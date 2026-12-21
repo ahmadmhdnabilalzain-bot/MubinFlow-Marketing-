@@ -1,0 +1,25 @@
+gs-static-people: people in a post, one character across a set (row social-static.99dollarsocial.cap-t15)
+Date: 21 December 2026. Branch claude/gs-static-people.
+
+== FINDING
+The capability is already built and reached from the order (see docs/verification/cap-soc-static.txt):
+tools/lib/social-people.mjs, peopleFrames in tools/lib/social-order-design.mjs, ports in
+packages/worker-service/src/social-look.ts. Nothing is left to build. The row stays open only because
+the loop's review is held (4ts, 4ua), so a people frame cannot become final and is labelled a stand-in.
+The row's "needs" is therefore changed from build to judged, with a note saying so.
+
+== TESTS (today)
+node --test tools/social-people-gate.test.mjs tools/social-people-loop.test.mjs tools/social-pictures.test.mjs
+# pass 7, fail 0
+
+== LIVE RUN (today, real planner call and real fal path; NODE_USE_ENV_PROXY=1 node --import tsx tools/social-people-live.mjs)
+frame 1: character char-5ad99c8b, standIn=true, why=review held (4ts): the frame is a stand-in
+frame 2: character char-5ad99c8b, standIn=true, why=-
+usage: social-people-draft media-generation claude-sonnet-5-5 USD 0.7070
+usage: social-people-draft media-generation google/nano-banana-3 USD 0.0395 plan 40705ae1-e5b9-4832-9f81-c8d3da20816e
+metered USD 0.7465
+Both frames carry the same character id; the draft render named its plan and passed the pre-make gate.
+No visual is called good (4tr).
+
+== TO CLOSE
+When 4ts and 4ua lift: re-run the live script and one people post through the order.
