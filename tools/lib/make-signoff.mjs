@@ -3,6 +3,7 @@
 import fs from 'node:fs';
 import path from 'node:path';
 import { signoffProblems } from './make-rules.mjs';
+import { returnSiteDoc } from './site-return.mjs';
 import {
   approveDoc, confirmWordOf, docOf, json, logEvent, openMakeHost, refuse,
   uae,
@@ -46,6 +47,10 @@ async function signSiteDocuments(fileName, opts, deps) {
 /** `signoff <order> <artifact> --typed <word> [--by name]`: the
  * client's approval, by the typed confirming word alone. */
 export async function signoffCommand(fileName, artifact, opts, deps) {
+  // `--change "<note>"`: the client asks for a change instead
+  if (opts.change !== undefined) {
+    return returnSiteDoc(fileName, artifact, opts, deps);
+  }
   if (artifact === SITE_APPROVAL) {
     return signSiteDocuments(fileName, opts, deps);
   }
