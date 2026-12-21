@@ -4241,3 +4241,12 @@ The owner's words are in
   under 4xs-4xu; a council draft that breaks a shape limit or the
   ambition door gets one coded repair pass before it counts as a
   failure; no gate is loosened. Client words in jobs/ stay verbatim.
+- **4xx** (2026-12-21) Owner: "Remove the spending cap. I don't want
+  the work to stop suddenly just because there's a cap and then we
+  repeat things over and over again ... what's the solution? ... Are
+  we gonna keep on doing attempts after attempts?" Rule: no spend cap
+  stops a unit's run (supersedes the USD 70 of 4xw); every paid call
+  is still logged and reported. The flow converges instead of
+  retrying: a gate fault sends back only the faulty sentence or field
+  for repair, and a refused run keeps every part that passed and reruns
+  only the failed part. A blind rerun of a whole step is refused.

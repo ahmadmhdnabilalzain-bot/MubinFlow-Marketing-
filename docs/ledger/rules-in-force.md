@@ -1845,3 +1845,8 @@ LEDGER.md (`node tools/pool.mjs read LEDGER.md`).
 - 4xw: Lead, technical: the mubinflow.ae unit's spend cap rises from USD 55 to
   USD 70 (hard stop) for the council remake under 4xs-4xu; a council draft that
   breaks a shape limit or the ambition door gets...
+- 4xx: no spend cap stops a unit's run (supersedes the USD 70 of 4xw); every
+  paid call is still logged and reported. The flow converges instead of
+  retrying: a gate fault sends back only the faulty sentence or field for
+  repair, and a refused run keeps every part that passed and reruns only the
+  failed part. A blind rerun of a whole step is refused.

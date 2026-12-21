@@ -625,5 +625,14 @@
    "tools/ledger-map.test.mjs"
   ],
   "why": "cap and repair pass set for one unit"
+ },
+ {
+  "id": "4xx",
+  "class": "rule",
+  "grade": "partial",
+  "evidence": [
+   "tools/lib/visual-flow-council.mjs"
+  ],
+  "why": "repair in place and resume per part (W-OWN-SITE-3)"
  }
 ]
