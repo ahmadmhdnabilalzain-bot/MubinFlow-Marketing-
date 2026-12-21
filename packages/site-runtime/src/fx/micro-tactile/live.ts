@@ -13,8 +13,13 @@ const HIDDEN = "position:absolute;inline-size:1px;block-size:1px;" +
   "overflow:hidden;clip-path:inset(50%);" +
   "white-space:nowrap";
 
+/** The same text said again inside this many ms is not written again:
+ * a screen reader would read it twice. After it, a repeat (a second
+ * "Confirmed") is a new event and is read again. */
+export const REPEAT_MS = 2000;
+
 // One region for the whole page. Clearing first makes a repeated
-// message (a second "Confirmed") be read again.
+// message (a second "Confirmed", after REPEAT_MS) be read again.
 export function announce(msg: string, doc: Document = document): void {
   let live = doc.querySelector<HTMLElement>("[data-mt-live]");
   if (!live) {
@@ -25,6 +30,11 @@ export function announce(msg: string, doc: Document = document): void {
     live.style.cssText = HIDDEN;
     doc.body.append(live);
   }
+  const now = Date.now();
+  if (live.dataset["mtText"] === msg
+    && now - Number(live.dataset["mtAt"] ?? 0) < REPEAT_MS) return;
+  live.dataset["mtText"] = msg;
+  live.dataset["mtAt"] = String(now);
   live.textContent = "";
   const region = live;
   queueMicrotask(() => { region.textContent = msg; });
