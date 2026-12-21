@@ -5487,7 +5487,12 @@
    "services": [
     "website"
    ],
-   "byName": true
+   "byName": true,
+   "in": {
+    "website": {
+     "segment": "order-steps"
+    }
+   }
   },
   {
    "match": "skills/account-manager/templates/website-brief.md",
@@ -5511,7 +5516,12 @@
    "services": [
     "website"
    ],
-   "byName": true
+   "byName": true,
+   "in": {
+    "website": {
+     "segment": "order-steps"
+    }
+   }
   },
   {
    "match": "skills/ai-search/access-decision.md",
@@ -5930,7 +5940,12 @@
    "services": [
     "website"
    ],
-   "byName": true
+   "byName": true,
+   "in": {
+    "website": {
+     "segment": "order-steps"
+    }
+   }
   },
   {
    "match": [
@@ -8615,7 +8630,12 @@
    "services": [
     "website"
    ],
-   "byName": true
+   "byName": true,
+   "in": {
+    "website": {
+     "segment": "order-steps"
+    }
+   }
   },
   {
    "match": [
@@ -11909,6 +11929,129 @@
    "services": [
     "social-content"
    ]
+  },
+  {
+   "match": "skills/managing-director/examples/draft-tharwa.md",
+   "services": [
+    "website",
+    "logo-and-identity",
+    "social-content",
+    "seo-geo",
+    "social-campaigns",
+    "ugc-photo-video"
+   ],
+   "in": {
+    "website": {
+     "segment": "order-steps"
+    }
+   }
+  },
+  {
+   "match": [
+    "skills/client-onboarding/examples/sahaab-client-br",
+    "ief.md"
+   ],
+   "services": [
+    "website",
+    "logo-and-identity",
+    "social-content",
+    "seo-geo",
+    "social-campaigns",
+    "ugc-photo-video"
+   ],
+   "in": {
+    "website": {
+     "segment": "order-steps"
+    }
+   }
+  },
+  {
+   "match": [
+    "skills/client-onboarding/playbooks/write-client-br",
+    "ief.md"
+   ],
+   "services": [
+    "website",
+    "logo-and-identity",
+    "social-content",
+    "seo-geo",
+    "social-campaigns",
+    "ugc-photo-video"
+   ],
+   "in": {
+    "website": {
+     "segment": "order-steps"
+    }
+   }
+  },
+  {
+   "match": [
+    "skills/account-manager/examples/work-request-rimal",
+    ".md"
+   ],
+   "services": [
+    "website",
+    "logo-and-identity",
+    "social-content",
+    "seo-geo",
+    "social-campaigns",
+    "ugc-photo-video"
+   ],
+   "in": {
+    "website": {
+     "segment": "order-steps"
+    }
+   }
+  },
+  {
+   "match": [
+    "skills/account-manager/examples/request-routing-th",
+    "arwa.md"
+   ],
+   "services": [
+    "website",
+    "logo-and-identity",
+    "social-content",
+    "seo-geo",
+    "social-campaigns",
+    "ugc-photo-video"
+   ],
+   "in": {
+    "website": {
+     "segment": "order-steps"
+    }
+   }
+  },
+  {
+   "match": [
+    "skills/managing-director/templates/proposal-draft.",
+    "md"
+   ],
+   "services": [
+    "website"
+   ],
+   "byName": true,
+   "in": {
+    "website": {
+     "segment": "order-steps"
+    }
+   }
+  },
+  {
+   "match": "skills/managing-director/SKILL.md",
+   "services": [
+    "website",
+    "logo-and-identity",
+    "social-content",
+    "seo-geo",
+    "social-campaigns",
+    "ugc-photo-video"
+   ],
+   "in": {
+    "website": {
+     "segment": "order-steps"
+    }
+   }
   }
  ]
 }

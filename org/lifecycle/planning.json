@@ -52,7 +52,7 @@
     "work-request": {
       "needs": [
         { "artifact": "client-brief", "status": "signed-off" },
-        { "artifact": "proposal", "status": "draft" },
+        { "artifact": "proposal-draft", "status": "draft" },
         { "artifact": "marketing-strategy", "status": "signed-off" }
       ],
       "cadence": "on-event",
@@ -61,7 +61,7 @@
     },
     "request-routing": {
       "needs": [
-        { "artifact": "proposal", "status": "draft" },
+        { "artifact": "proposal-draft", "status": "draft" },
         { "artifact": "roadmap-90d", "status": "signed-off" },
         { "artifact": "work-request", "status": "draft" }
       ],

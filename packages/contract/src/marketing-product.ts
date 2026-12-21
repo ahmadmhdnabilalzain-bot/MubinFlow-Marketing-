@@ -193,6 +193,7 @@ export const MARKETING_SERVICES = [
     available: false,
     artifacts: [
       "proposal",
+      "proposal-draft",
       "cost-model",
       "security-questionnaire-answers",
       "resource-confirmation",

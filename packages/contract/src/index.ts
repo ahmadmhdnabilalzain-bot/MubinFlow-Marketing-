@@ -73,6 +73,7 @@ export * from "./marketing-art-production-plan";
 export * from "./marketing-art-project-plan";
 export * from "./marketing-art-project-plan-rows";
 export * from "./marketing-art-proposal";
+export * from "./marketing-art-proposal-draft";
 export * from "./marketing-art-publishing-log";
 export * from "./marketing-art-qa-report";
 export * from "./marketing-art-ranking-report";

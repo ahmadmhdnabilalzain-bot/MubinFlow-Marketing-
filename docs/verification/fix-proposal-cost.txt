@@ -1,0 +1,37 @@
+# Proposal costing split (ledger debt 4he): free scripted lifecycle walk
+# run: 2026-12-21, node tools/lifecycle-walk-run.mjs (no model, no order, no cost)
+# came by a proposal: 16 rounds, 0 stuck
+round 1: proposal-draft
+round 2: client-brief
+round 8: cost-model
+round 9: proposal
+# came by self-serve: 15 rounds, 0 stuck
+round 1: proposal-draft, client-brief
+round 7: cost-model
+round 8: proposal
+
+# tests: node --test tools/proposal-cost.test.mjs
+# Subtest: the costed proposal needs a signed-off cost model
+ok 1 - the costed proposal needs a signed-off cost model
+# Subtest: the proposal draft needs nothing and holds no release
+ok 2 - the proposal draft needs nothing and holds no release
+# Subtest: the client brief reads the draft, never the costed proposal
+ok 3 - the client brief reads the draft, never the costed proposal
+# Subtest: nothing the cost model rests on waits for the costed proposal
+ok 4 - nothing the cost model rests on waits for the costed proposal
+# Subtest: the walk starts the draft and the cost model before the proposal
+ok 5 - the walk starts the draft and the cost model before the proposal
+# Subtest: the order of work lists the cost model before the proposal
+ok 6 - the order of work lists the cost model before the proposal
+# Subtest: the real lifecycle has no cycle, in needs or needsWhen
+ok 7 - the real lifecycle has no cycle, in needs or needsWhen
+# Subtest: pointing the brief back at the costed proposal makes the cycle
+ok 8 - pointing the brief back at the costed proposal makes the cycle
+# Subtest: a cycle in needs is caught by the lifecycle check
+ok 9 - a cycle in needs is caught by the lifecycle check
+# pass 9
+# fail 0
+
+# tests: packages/contract proposal-draft + example map
+ Test Files  3 passed (3)
+      Tests  123 passed (123)

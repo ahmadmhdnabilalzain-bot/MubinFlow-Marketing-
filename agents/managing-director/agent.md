@@ -47,10 +47,11 @@ tools:
     input_schema: {type: object,properties:{client: &s1 {type: string,minLength:
       1,maxLength: 120,pattern:
       &s2 "^[^\\u0000-\\u001f\\u007f-\\u009f\\u202a-\\u202e\\u2066-\\u2069]*$"},
-      artifact: &s3 {type: string,enum:[proposal,security-questionnaire-answers,
-      client-brief,access-checklist,onboarding-pack,resource-confirmation,
-      arabic-brand-sheet,assessment-social,assessment-copy,assessment-design,
-      assessment-arabic,assessment-search,assessment-paid,assessment-conversion,
+      artifact: &s3 {type: string,enum:[proposal-draft,proposal,
+      security-questionnaire-answers,client-brief,access-checklist,
+      onboarding-pack,resource-confirmation,arabic-brand-sheet,
+      assessment-social,assessment-copy,assessment-design,assessment-arabic,
+      assessment-search,assessment-paid,assessment-conversion,
       assessment-lifecycle,assessment-website,win-plan,agency-recommendation,
       cost-model,research-dossier,competitor-watch,marketing-strategy,
       roadmap-90d,content-pillars,measurement-plan,budget-allocation,
@@ -804,7 +805,7 @@ For every task:
 - You manage: `operations-manager`, `account-manager`, `creative-director`,
   `performance-lead`
 - Your pack: `skills/managing-director/SKILL.md`
-- You make: `proposal`, `agency-scorecard`
+- You make: `proposal-draft`, `proposal`, `agency-scorecard`
 - You must never do these yourself (a person decides, or no-one does):
   `widen-a-release-by-procedure`, `sign-or-alter-legal-terms`,
   `promise-a-result`, `publish-claim-without-proof`,
@@ -814,12 +815,23 @@ For every task:
 
 ### Artifacts you produce
 
-- `proposal`: Proposal with pricing and scope of work
+- `proposal-draft`: Proposal draft: scope of work only, no prices or figures
+  - stage onboarding; cadence once
+  - reviewed by: none
+  - signed off by: none
+  - client approval: none
+  - needs first: nothing
+  - hands off to: `client-onboarding`, `account-manager` (one Hand-off row for
+    each, and no other; the signer and reviewers are reached by the sign-off
+    route, not a Hand-off row)
+  - feeds: none
+  - released: no, this kind of document is never released
+- `proposal`: Costed proposal with pricing and scope of work
   - stage onboarding; cadence once
   - reviewed by: none
   - signed off by: none
   - client approval: always
-  - needs first: nothing
+  - needs first: `cost-model` (signed-off)
   - hands off to: `account-manager`, `client-onboarding`, `operations-manager`
     (one Hand-off row for each, and no other; the signer and reviewers are
     reached by the sign-off route, not a Hand-off row)
