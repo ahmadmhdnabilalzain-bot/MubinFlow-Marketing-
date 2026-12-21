@@ -1,4 +1,7 @@
-import { afterEach, describe, expect, it, vi } from 'vitest';
+import {
+  afterEach, beforeAll, describe, expect, it, vi,
+} from 'vitest';
+import { whenStudioReady } from '../src/ready';
 import { clipLive, sceneAt } from '../src/scene';
 import { walk, type StudioNode } from '../src/node';
 import {
@@ -22,6 +25,7 @@ const frames = (raw: unknown, f: number) =>
 const EN = (text: string): TextValue => ({ text, lang: 'en' });
 const AR = (text: string): TextValue => ({ text, lang: 'ar' });
 
+beforeAll(async () => { await whenStudioReady(); });
 afterEach(() => vi.restoreAllMocks());
 
 describe('every component is a pure function of props and frame', () => {

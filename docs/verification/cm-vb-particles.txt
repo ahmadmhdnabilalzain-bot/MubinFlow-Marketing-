@@ -56,3 +56,12 @@ Registered run (fix-studio-families-n)
 - With all nineteen families listed, comp-dust.json rendered through
   the real renderer: 90 frames, 2,189,890 bytes, 19.4 s. Stand-in
   media (the fetch was blocked); no look judged. Spend: USD 0.
+
+FIX-STUDIO-RENDERED live run, 2026-12-21 (family registered)
+- Through the real renderer (Chromium page, real fonts, the stand-in
+  backdrop assets/standin/scene.webm; real media was blocked, below).
+- Script: packages/studio/scripts/prove-families.ts, run with tsx from
+  packages/studio. Counts and bytes only; no visual judgement (4tr).
+- particles confetti: 9 frames sampled, 7 distinct, drawn in 9/9; ink 0 (0 inside safe); rest frame twice identical
+- particles dust: 9 frames sampled, 9 distinct, drawn in 9/9; ink 0 (0 inside safe); rest frame twice identical
+Spend: USD 0.

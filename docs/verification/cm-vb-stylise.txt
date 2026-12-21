@@ -62,3 +62,20 @@ Rival-gap row ids closed: t15 of docs/plan/cap-map/video-b-units.md (the
 lead closes the row in org/rival-gaps).
 Open: lead registers the family in src/families/index.ts; the
 families test lists folders by name.
+
+FIX-STUDIO-RENDERED live run, 2026-12-21 (family registered)
+- Through the real renderer (Chromium page, real fonts, the stand-in
+  backdrop assets/standin/scene.webm; real media was blocked, below).
+- Script: packages/studio/scripts/prove-families.ts, run with tsx from
+  packages/studio. Counts and bytes only; no visual judgement (4tr).
+- halftone-newsprint: differs from the plain frame by 73.4; same frame twice identical; 1025 ms for two captures
+- halftone-colour-dots: differs from the plain frame by 27.7; same frame twice identical; 1111 ms for two captures
+- dither-bayer-duotone: differs from the plain frame by 87.8; same frame twice identical; 802 ms for two captures
+- dither-atkinson-colour: differs from the plain frame by 41.2; same frame twice identical; 858 ms for two captures
+- posterise-five: differs from the plain frame by 14.7; same frame twice identical; 1006 ms for two captures
+- posterise-tone-soft: differs from the plain frame by 12.2; same frame twice identical; 1233 ms for two captures
+- ink-edge-line: differs from the plain frame by 0.0; same frame twice identical; 1325 ms for two captures
+- ink-edge-cel: differs from the plain frame by 13.4; same frame twice identical; 1281 ms for two captures
+Note: ink-edge-line changed 0.0 of 255 on this smooth stand-in
+(no edge above its threshold); it was not run on real media.
+Spend: USD 0.
