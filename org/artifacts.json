@@ -973,6 +973,30 @@
       "signOff": "creative-director"
     },
     {
+      "id": "concept-cards",
+      "name": "Concept cards: the written cards and the five shown",
+      "stage": "production",
+      "inProduct": true,
+      "producer": "creative-director",
+      "signOff": null,
+      "consumers": [
+        "generation-specialist",
+        "account-manager"
+      ]
+    },
+    {
+      "id": "card-preview",
+      "name": "Card previews: the first screen of each shown card",
+      "stage": "production",
+      "inProduct": true,
+      "producer": "generation-specialist",
+      "signOff": null,
+      "consumers": [
+        "creative-director",
+        "account-manager"
+      ]
+    },
+    {
       "id": "concept-preview",
       "name": "Concept previews: each concept as an image, floor-judged",
       "stage": "production",

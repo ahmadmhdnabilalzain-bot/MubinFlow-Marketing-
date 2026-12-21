@@ -1,0 +1,42 @@
+// What an opened website order keeps of its signed records, so the
+// concept sheet is built by code from them (LEDGER 4yg, 4lc): the signed
+// intake beside the order file, and the client's confirmed brief (the
+// store's signed-off document) on the order's records.
+import fs from "node:fs";
+import path from "node:path";
+import type { ProdHost } from "./build";
+
+const BRIEF = "client-brief";
+
+/** Writes the signed intake beside the order; returns its file. */
+export function keepSignedIntake(dir: string, bytes: Uint8Array): string {
+  const file = path.join(dir, "signed-intake.json");
+  fs.writeFileSync(file, bytes);
+  return file;
+}
+
+/** The newest version of the job's brief the client approved. */
+async function approvedBrief(h: ProdHost, client: string, job: string) {
+  const l = await h.ports.store.list(client, "document", (d) =>
+    d.jobNumber === job && d.envelope.artifact === BRIEF);
+  if (!l.ok) throw new Error(`client brief: ${l.message}`);
+  return l.records.map((r) => r.record).filter((r) => r.envelope.status
+    === "signed-off" && r.envelope.clientApproval !== undefined)
+    .sort((a, b) => b.envelope.version - a.envelope.version)[0];
+}
+
+/** Puts the approved brief on the order's records, once. */
+export async function briefOnOrder(h: ProdHost, client: string,
+  job: string, orderFile: string): Promise<void> {
+  const order = JSON.parse(fs.readFileSync(orderFile, "utf8")) as
+    { records?: { artifact: string }[] };
+  const records = order.records ?? [];
+  if (records.some((r) => r.artifact === BRIEF)) return;
+  const doc = await approvedBrief(h, client, job);
+  if (!doc) return;
+  const file = path.join(path.dirname(orderFile), "docs", `${BRIEF}.json`);
+  fs.mkdirSync(path.dirname(file), { recursive: true });
+  fs.writeFileSync(file, `${JSON.stringify(doc, null, 2)}\n`);
+  fs.writeFileSync(orderFile, `${JSON.stringify({ ...order, records:
+    [...records, { artifact: BRIEF, files: [file] }] }, null, 2)}\n`);
+}

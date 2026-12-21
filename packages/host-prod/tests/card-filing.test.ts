@@ -1,0 +1,68 @@
+// The card path's records reach the client's store once each, with the
+// pictures in the client's file store (LEDGER 4yg, 4yh, 4lc).
+import fs from "node:fs";
+import os from "node:os";
+import path from "node:path";
+import { describe, expect, it } from "vitest";
+import { fileCardDocs } from "../src/card-filing";
+import { CLIENT, freshDb, host } from "./kit";
+
+const fixture = (n: string) => JSON.parse(fs.readFileSync(new URL(
+  `../../contract/tests/fixtures/marketing/${n}.json`, import.meta.url),
+  "utf8")).body as Record<string, unknown>;
+
+function orderDir(signed: string[]) {
+  const dir = fs.mkdtempSync(path.join(os.tmpdir(), "cf-"));
+  fs.writeFileSync(path.join(dir, "order.json"),
+    JSON.stringify({ signed }));
+  const docs = path.join(dir, "docs");
+  for (const id of ["card-p-1", "card-s-1"]) {
+    fs.mkdirSync(path.join(docs, "card-preview", id), { recursive: true });
+    fs.writeFileSync(path.join(docs, "card-preview", id, "preview.png"),
+      Buffer.from([0x89, 1, 2]));
+  }
+  for (const n of ["concept-cards", "card-preview"]) {
+    fs.writeFileSync(path.join(docs, `${n}.json`),
+      JSON.stringify(fixture(n)));
+  }
+  return path.join(dir, "order.json");
+}
+
+async function held() {
+  const h = await host(await freshDb());
+  const at = h.time.iso();
+  await h.ports.store.create(CLIENT, "client-file", { client: CLIENT,
+    number: "C-0001", strict: false, createdAt: at });
+  await h.ports.store.create(CLIENT, "job", { client: CLIENT,
+    number: "C-0001-J001", n: 1, kind: "website", title: "Website",
+    revisionRounds: 2, openedBy: { kind: "client", id: "noor" },
+    openedAt: at });
+  return h;
+}
+
+const documents = async (h: Awaited<ReturnType<typeof host>>) => {
+  const l = await h.ports.store.list(CLIENT, "document");
+  return l.ok ? l.records.map((r) => r.record) : [];
+};
+
+describe("card records in the store", () => {
+  it("files nothing for a step the order has not finished", async () => {
+    const h = await held();
+    await fileCardDocs(h, CLIENT, "C-0001-J001", orderDir(["client-brief"]));
+    expect(await documents(h)).toHaveLength(0);
+  });
+
+  it("files each once, with a readable picture", async () => {
+    const h = await held();
+    const file = orderDir(["concept-cards", "card-preview"]);
+    await fileCardDocs(h, CLIENT, "C-0001-J001", file);
+    await fileCardDocs(h, CLIENT, "C-0001-J001", file);
+    const docs = await documents(h);
+    expect(docs.map((d) => d.envelope.artifact).sort())
+      .toEqual(["card-preview", "concept-cards"]);
+    const pics = docs.find((d) => d.envelope.artifact === "card-preview")!;
+    const image = (pics.body["cards"] as { image: string }[])[0]!.image;
+    const read = await h.ports.files.read(CLIENT, image);
+    expect(read.ok && read.bytes[0]).toBe(0x89);
+  });
+});

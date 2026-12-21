@@ -2,18 +2,18 @@
  {"dir":"","files":[
   {"file":
    "SKILL.md",
-   "hash":"c11160bda7",
+   "hash":"994939fe6a",
    "tags":[
    "frameworks","reads","playbooks","briefs","review","client","creative",
    "signing"
   ],"sections":[
-   [14,1,"Creative Director"],
-   [22,2,"Start here: the client's words, and the file to open"],
-   [68,2,"Role in brief"],
-   [80,2,"Operating principles"],
-   [99,2,"Definition of done"],
-   [111,2,"Acting alone"],
-   [125,2,"Router"]
+   [13,1,"Creative Director"],
+   [21,2,"Start here: the client's words, and the file to open"],
+   [67,2,"Role in brief"],
+   [79,2,"Operating principles"],
+   [98,2,"Definition of done"],
+   [110,2,"Acting alone"],
+   [124,2,"Router"]
   ]},
   {"file":
    "ambition-index.md",
@@ -543,6 +543,17 @@
    [71,2,"4. The audit"],
    [80,2,"5. The 72 hours"],
    [90,2,"6. The fix and the test"]
+  ]},
+  {"file":
+   "zahra-concept-cards.md",
+   "hash":"861fda0dc7",
+   "tags":[
+   "cards","client","items","nothing","open","priced","rooms","shown"
+  ],"sections":[
+   [1,1,"Concept cards (concept-cards)"],
+   [9,2,"Cards"],
+   [19,2,"Open items"],
+   [24,2,"Hand-off"]
   ]}
  ]},
  {"dir":"frameworks","files":[
@@ -2596,6 +2607,15 @@
    "arabic"
   ],"sections":[
    [1,1,"Template: brand-guidelines"]
+  ]},
+  {"file":
+   "concept-cards.md",
+   "hash":"ae609156cf",
+   "tags":[
+   "card","client","shown","signed","brief","code","concept",
+   "concept-cards"
+  ],"sections":[
+   [1,1,"Template: concept-cards"]
   ]},
   {"file":
    "council-record.md",

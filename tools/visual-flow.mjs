@@ -99,6 +99,7 @@ import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { trailProblems } from './lib/approval-gate.mjs';
 import { approveCommand } from './lib/approve-command.mjs';
+import { onCardPath } from './lib/card-path.mjs';
 import { countsOf } from './lib/concept-expand.mjs';
 import {
   cardDesignFaults, conceptSetFaults, withCardPick,
@@ -190,7 +191,8 @@ export function refusals(order, rec, doc, needs, producer, row) {
   ...sectorReadyProblems(order), ...payHolds(order, rec.artifact),
   ...startProblems(rec.artifact, order.signed, needs),
     ...(rec.artifact === 'council-record' ? []
-      : chainProblems(rec.artifact, order.signed, order.scenario)),
+      : chainProblems(rec.artifact, order.signed, order.scenario,
+        onCardPath(order))),
     ...onlyWhenProblems(rec.artifact, row, order),
     ...brandStartProblems(rec.artifact, row, order),
     ...(rec.artifact === 'council-record' && !doc?.preflight

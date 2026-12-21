@@ -4441,3 +4441,9 @@ The owner's words are in
   expansion as fixes: the menu follows the brief's pages (no Pricing,
   no Sign in, no Contact sales), and the Marketing side shows no
   invented figures.
+- **4yq** (2026-12-21) Owner, asked to allow one creative director
+  review of the picked concept of order mubinflow-ae-site: "Allow this
+  one review", then "allow all". Rule: the 4ua hold is lifted for every
+  seat review of order mubinflow-ae-site, one recorded entry a review
+  (org/gen-loop.json, as 4ym); every other order stays held until 4ua's
+  own condition is met.
