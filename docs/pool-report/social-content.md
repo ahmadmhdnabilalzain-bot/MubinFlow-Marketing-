@@ -24,20 +24,20 @@ measured.
   inputs
 - Review bar: wording for floating products and hand-over checks
 
-Ingest journal: 136 ingests on 2026-12-20, 2026-12-21.
+Ingest journal: 151 ingests on 2026-12-20, 2026-12-21.
 
 ## What it includes
 
-4508 sources, 24900 KB.
+4515 sources, 24942 KB.
 
 | segment | sources | size |
 | --- | --- | --- |
 | rules | 30 | 238 KB |
-| craft | 1595 | 10246 KB |
+| craft | 1599 | 10272 KB |
 | taste | 76 | 224 KB |
-| studies | 2523 | 12611 KB |
-| review-bar | 235 | 1240 KB |
-| order-steps | 49 | 341 KB |
+| studies | 2524 | 12616 KB |
+| review-bar | 236 | 1244 KB |
+| order-steps | 50 | 348 KB |
 
 - rules: Ban lists, standards and owner rules binding every output
 - craft: How the work is made: playbooks, frameworks, matrices
@@ -49,7 +49,7 @@ Ingest journal: 136 ingests on 2026-12-20, 2026-12-21.
 ## Common knowledge copied into it
 
 1779 sources (10555 KB) are common to every service and copied into this one;
-2412 (12698 KB) are shared with some services; 317 (1659 KB) are this
+2419 (12737 KB) are shared with some services; 317 (1661 KB) are this
 service's own.
 - docs/standards/judge-standards.md (146 KB)
 - skills/measurement/sources.md (124 KB)
@@ -69,10 +69,10 @@ cached prefix; a seat with a shell may open a segment or read a source.
 
 | step | size | tokens (about) |
 | --- | --- | --- |
-| make | 409 KB | 104806 |
-| review | 248 KB | 63561 |
-| plan | 213 KB | 54577 |
-| study | 535 KB | 137004 |
+| make | 410 KB | 104915 |
+| review | 248 KB | 63590 |
+| plan | 213 KB | 54618 |
+| study | 535 KB | 137034 |
 | all | 207 KB | 53004 |
 
 - make opens: rules, craft, taste
@@ -104,10 +104,10 @@ Left out of the pool on purpose:
 
 | part | characters | tokens (about) |
 | --- | --- | --- |
-| stable door prefix (cached) | 404767 | 101192 |
+| stable door prefix (cached) | 405333 | 101333 |
 | pack list after it | 462 | 116 |
 
-By size, 93.6 per cent of a call is the stable prefix, which a warm call reads
+By size, 93.7 per cent of a call is the stable prefix, which a warm call reads
 from the cache; the rest is a 2,000 character message and about 25000
 characters of passages found for the task.
 

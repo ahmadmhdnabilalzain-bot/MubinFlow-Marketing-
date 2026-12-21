@@ -4496,11 +4496,7 @@
    ],
    "unit": "owner:4tr",
    "status": "closed-with-proof",
-   "proof": [
-    "docs/verification/gs-lib-ui.txt",
-    "packages/ui-library/src/elements/bank/bank.test.ts",
-    "packages/marketing/tests/marketing/concept-pick-bank.test.ts"
-   ]
+   "proof": "docs/verification/gs-lib-ui.txt"
   },
   {
    "id": "website.horizonx.cap48",
@@ -5559,9 +5555,7 @@
    ],
    "unit": "cap-figma-assets",
    "status": "exception",
-   "proof": [
-    "docs/plan/cap-map/web-a.md T19"
-   ],
+   "proof": "docs/plan/cap-map/web-a.md",
    "exception": {
     "ledger": "4ti",
     "kind": "figma-chatgpt-apps",

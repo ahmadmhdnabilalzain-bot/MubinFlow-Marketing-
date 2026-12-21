@@ -27215,7 +27215,9 @@
    ],
    "also": [
     "packages/marketing/tests/marketing/services/result-lessons.test.ts",
-    "tools/result-lessons.test.mjs"
+    "tools/result-lessons.test.mjs",
+    "packages/worker-service/tests/result-lessons-job.test.ts",
+    "packages/host-prod/tests/result-lessons-clock.test.ts"
    ],
    "kinds": "all"
   },
