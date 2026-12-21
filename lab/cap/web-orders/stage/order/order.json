@@ -140,7 +140,7 @@
       "round": 1,
       "loop": {
         "version": 1,
-        "job": "INT-w-reach-web-assemble:website-build:2",
+        "job": "INT-w-reach-web-assemble:website-build:1",
         "kind": "website",
         "service": "website",
         "pool": {
@@ -193,7 +193,7 @@
         ],
         "adjustments": [],
         "status": "final",
-        "finalHash": "bb173cecb4a84805cf4ad5858943997a473cec635bf0b3fb6ff34c6a28cc60e2"
+        "finalHash": "37387e67b4cf162cd44f2cdf1c72190ec3c0509f63cffc9486b67269d105f938"
       },
       "buildDir": "build",
       "origin": "https://falaj-glass.example",
@@ -217,8 +217,8 @@
           "sdf-solid",
           "layer-stack"
         ],
-        "runtimeGzip": 24007,
-        "hash": "sha256-Bx81pQ85Bb4Sv6esS51Fz1dcaA/bPEOtK56dAFg82g4="
+        "runtimeGzip": 24192,
+        "hash": "sha256-KfpI7dS81pTr+pysGle9AB0sJVdrlw5LI/VgAip9VA0="
       },
       "files": [
         "lab/cap/web-orders/stage/order/build/index.html"
@@ -228,9 +228,9 @@
       "returns": 0,
       "decidedBy": null,
       "done": true,
-      "started": "2026-12-21T07:30:51.561+04:00",
-      "finished": "2026-12-21T07:32:51.208+04:00",
-      "costUsd": 0.3493833,
+      "started": "2026-12-21T09:46:56.811+04:00",
+      "finished": "2026-12-21T09:48:33.295+04:00",
+      "costUsd": 0.2838253,
       "orderFileVersion": 1
     }
   ]
