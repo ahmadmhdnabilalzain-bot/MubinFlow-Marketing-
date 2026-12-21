@@ -32,9 +32,12 @@ const stubs = { name: 'stubs', setup(b) {
 } };
 
 // One copy of three.js: a model made by another copy is not drawn, so
-// every import of it resolves from the site runtime's own install.
+// every import of it resolves from the site runtime's own install. The
+// physics engine (rapier) is held to the same copy, so a package that
+// carries it never leaves a path the bundle cannot resolve.
 const oneThree = { name: 'one-three', setup(b) {
-  b.onResolve({ filter: /^three(\/|$)/ }, (a) => a.pluginData === 'own' ? null
+  b.onResolve({ filter: /^(three(\/|$)|@dimforge\/rapier3d-compat$)/ },
+    (a) => a.pluginData === 'own' ? null
     : b.resolve(a.path, { resolveDir: RT, kind: a.kind,
       pluginData: 'own' }));
 } };
