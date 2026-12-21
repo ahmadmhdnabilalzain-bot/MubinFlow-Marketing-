@@ -103,6 +103,17 @@ test('every word of a design is read by the owner terms gate', () => {
   assert.ok(t.includes('كرك طازج كل صباح'));
 });
 
+test('a line given in both languages is drawn in English and gated in '
+  + 'both', () => {
+  assert.deepEqual(got.unit.norm.loop, { line: 'Order',
+    accentWords: ['Order'] });
+  assert.deepEqual(got.unit.norm.variants, { hooks: ['h', 'g'],
+    ctas: ['c'] });
+  for (const t of ['Order', 'اطلب', 'h', 'ه']) {
+    assert.ok(got.unit.bothTexts.includes(t), t);
+  }
+});
+
 test('winners: traits only, a thin ad is held, empty is null', () => {
   assert.equal(got.unit.none, null);
   assert.equal(got.unit.thin.held, 1);

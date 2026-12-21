@@ -17,7 +17,7 @@ import { gateClientText } from './owner-terms-gate.mjs';
 import { designReasons, finishPost, gateDesign, peopleFrames }
   from './social-order-design.mjs';
 import { makeDesign } from './social-design.mjs';
-import { defaultBrand } from './social-design-spec.mjs';
+import { defaultBrand, normaliseDesign } from './social-design-spec.mjs';
 import { seedLines, winnersOf } from './social-winners.mjs';
 import { asImages, socialLook } from './seat-eyes.mjs';
 import { describeFilm, MOTION_ROLE } from './motion-gemini.mjs';
@@ -129,7 +129,8 @@ export function socialSeams({ agents, briefOf, base, platform, job,
   // a post's design is vetted before any picture is paid for: faults go
   // back to the writer twice, then the post stays a plain picture
   const designed = async (c, o, w0) => {
-    let cur = w0;
+    let cur = w0.design ? { ...w0, design: normaliseDesign(w0.design) }
+      : w0;
     const b = await briefOf(c, o);
     for (let tries = 0; ; tries++) {
       const why = cur.kind === 'post' || !cur.design
@@ -142,6 +143,7 @@ export function socialSeams({ agents, briefOf, base, platform, job,
       cur = gateCopy(await door('social-repair', 'copywriter', c, o,
         async () => agents.repair(b, cur, why.map((x) => `design: ${x}`),
           catalogue)));
+      if (cur.design) cur = { ...cur, design: normaliseDesign(cur.design) };
     }
   };
   // a motion the studio would refuse goes back to the writer with the

@@ -15,14 +15,19 @@ import { standInPng } from './social-pictures.mjs';
 import { characterOf, makePeopleSet, falDoor }
   from './social-people.mjs';
 
-/** Every text of a design a client could read. */
+const strs = (x) => typeof x === 'string' ? [x] : x && typeof x === 'object'
+  ? Object.values(x).filter((v) => typeof v === 'string') : [];
+
+/** Every text of a design a client could read (a line given in two
+ * languages counts in both). */
 export function designTexts(d) {
   if (!d) return [];
   const own = ['en', 'ar'].flatMap((l) => Object.values(d.copy?.[l] ?? {}));
   const tr = ['en', 'ar'].flatMap((l) => [d.trend?.reply?.[l],
     ...(d.trend?.labels?.[l] ?? [])]);
-  return [...own, ...tr, d.loop?.line, ...(d.variants?.hooks ?? []),
-    ...(d.variants?.ctas ?? [])]
+  return [...own, ...tr, ...strs(d.loop?.line),
+    ...(d.variants?.hooks ?? []).flatMap(strs),
+    ...(d.variants?.ctas ?? []).flatMap(strs)]
     .filter((x) => typeof x === 'string');
 }
 

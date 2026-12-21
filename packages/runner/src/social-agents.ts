@@ -79,6 +79,9 @@ const VERDICT: SessionTool = { name: "verdict", description: "Your "
 
 const Motion = z.object({ family: z.string().min(1),
   component: z.string().min(1), props: z.record(z.string(), z.unknown()) });
+// a line given in one language or in both: the English one is drawn
+const Line = z.union([z.string().min(1), z.object({ en: z.string().min(1),
+  ar: z.string().optional() })]);
 const DCopy = z.object({ headline: z.string().min(1),
   kicker: z.string().optional(), body: z.string().optional(),
   cta: z.string().optional(), stat: z.string().optional() });
@@ -93,11 +96,10 @@ const Design = z.object({ family: z.string().optional(),
       ar: z.array(z.string()) }).optional(),
     allowNames: z.array(z.string()).optional() }).optional(),
   sizes: z.array(z.string()).max(6).optional(),
-  variants: z.object({ hooks: z.array(z.string()).max(6),
-    ctas: z.array(z.string()).max(4),
+  variants: z.object({ hooks: z.array(Line).max(6),
+    ctas: z.array(Line).max(4),
     families: z.array(z.string()).max(3).optional() }).optional(),
-  loop: z.object({ line: z.string().min(1).max(40),
-    accentWords: z.array(z.union([z.number(), z.string()])).optional() })
+  loop: z.object({ line: Line, accentWords: z.unknown().optional() })
     .optional(),
   people: z.object({ dress: z.string().optional() }).optional(),
   seed: z.number().optional() });

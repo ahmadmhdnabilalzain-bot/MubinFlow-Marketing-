@@ -54,6 +54,26 @@ function copyFaults(t, c, lang, out) {
   }
 }
 
+const en = (x) => typeof x === 'string' ? x : x?.en;
+
+/** A design as the writer gave it, in the one shape the step draws: a
+ * line given in both languages is drawn in English, accent words are
+ * words or positions (anything else is ignored). */
+export function normaliseDesign(d) {
+  if (!d || typeof d !== 'object') return d;
+  const out = { ...d };
+  if (d.loop) {
+    const aw = Array.isArray(d.loop.accentWords) ? d.loop.accentWords
+      : Array.isArray(d.loop.accentWords?.en) ? d.loop.accentWords.en : [];
+    out.loop = { line: en(d.loop.line), accentWords: aw.filter((x) =>
+      typeof x === 'number' || typeof x === 'string') };
+  }
+  if (d.variants) out.variants = { ...d.variants,
+    hooks: (d.variants.hooks ?? []).map(en).filter(Boolean),
+    ctas: (d.variants.ctas ?? []).map(en).filter(Boolean) };
+  return out;
+}
+
 /** The faults of a design spec, in words; [] when it may be drawn.
  * `proof` is the wiring's studio-proof flag. */
 export async function designFaults(d, { proof = false } = {}) {

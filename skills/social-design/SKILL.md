@@ -86,7 +86,8 @@ photograph with a caption.
   place or product in a line (Al Karama) is listed in allowNames.
 - sizes: the post again in other network sizes from the same copy: 1:1, 4:5,
   1.91:1 (LinkedIn), 2:3 (Pinterest), 16:9 (X), 4:3 (Google Business Profile).
-- variants: { hooks, ctas, families }. One idea into a matrix of hook by call
+- variants: { hooks, ctas, families }, hooks and ctas being English lines.
+  One idea into a matrix of hook by call
   to action by family, at most 12, each labelled so a later report reads
   which trait won. Use it when the client wants to test, not for every post.
 - loop: { line, accentWords }. A four-second animated post (a GIF and an

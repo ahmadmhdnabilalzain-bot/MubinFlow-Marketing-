@@ -92,7 +92,7 @@ out.winners = { arg: w.seen.write[0][4], file: w.files
   .includes('winners.json'), result: w.set.winners?.seeds?.length };
 
 // the spec, the gate's texts and the winners step, on their own
-const { designFaults, defaultBrand } = await import(
+const { designFaults, defaultBrand, normaliseDesign } = await import(
   './social-design-spec.mjs');
 const { designTexts } = await import('./social-order-design.mjs');
 const { winnersOf, seedLines } = await import('./social-winners.mjs');
@@ -116,6 +116,11 @@ out.unit = { good: await designFaults(ok, P),
     en: 'Al Karama knows', ar: 'x' }, allowNames: ['Al Karama'] } }, P),
   texts: designTexts({ copy, loop: { line: 'Order today' },
     variants: { hooks: ['H'], ctas: ['C'] } }),
+  norm: normaliseDesign({ loop: { line: { en: 'Order', ar: 'اطلب' },
+    accentWords: { en: ['Order'] } }, variants: { hooks: [{ en: 'h' }, 'g'],
+    ctas: [{ en: 'c' }] } }),
+  bothTexts: designTexts({ copy, loop: { line: { en: 'Order', ar: 'اطلب' } },
+    variants: { hooks: [{ en: 'h', ar: 'ه' }], ctas: [] } }),
   none: await winnersOf([]), thin: { held: thin.held.length,
     leaked: JSON.stringify(thin).includes('headline'),
     lines: seedLines(thin).length },
