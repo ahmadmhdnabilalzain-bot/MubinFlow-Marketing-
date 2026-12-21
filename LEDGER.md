@@ -4267,3 +4267,14 @@ The owner's words are in
   gate code, so a step passes in one submission. This is the owner's
   own exception to 4ge for this unit; other workers stay Sonnet or
   Haiku.
+- **4ya** (2026-12-21) Owner, after reading version 30 of the
+  concepts and the signed brief: "i have an idea. lets remove all
+  coming soon products and keep only the live ones". Rule: the
+  mubinflow.ae site shows only the live products, MubinFlow -
+  Insurance Brokers and MubinFlow - Marketing. The six coming-soon
+  products are removed from every page, concept and picture; no
+  roadmap or "coming soon" mark is shown. This amends the signed
+  client brief (version 8) through the flow's own amendment path,
+  and the concepts are made again from the amended brief. Changes
+  4xr/4xs for this order: the whole offer is now the two live
+  products.

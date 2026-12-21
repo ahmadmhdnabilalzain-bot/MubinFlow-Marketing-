@@ -652,5 +652,14 @@
    "tools/ledger-map.test.mjs"
   ],
   "why": "Fable unit W-CONVERGE started"
+ },
+ {
+  "id": "4ya",
+  "class": "rule",
+  "grade": "partial",
+  "evidence": [
+   "jobs/mubinflow-ae-site/docs/client-brief.json"
+  ],
+  "why": "brief amendment and concept remake pending (W-OWN-SITE-4)"
  }
 ]

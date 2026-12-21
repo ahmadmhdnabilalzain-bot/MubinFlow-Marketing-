@@ -1858,3 +1858,7 @@ LEDGER.md (`node tools/pool.mjs read LEDGER.md`).
   check on the same gate code, so a step passes in one submission. This is the
   owner's own exception to 4ge for this unit; other workers stay Sonnet or
   Haiku.
+- 4ya: the mubinflow.ae site shows only the live products, MubinFlow - Insurance
+  Brokers and MubinFlow - Marketing. The six coming-soon products are removed
+  from every page, concept and picture; no roadmap or "coming soon" mark is
+  shown.
