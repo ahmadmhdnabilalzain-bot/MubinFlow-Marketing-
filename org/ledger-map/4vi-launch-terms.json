@@ -670,5 +670,14 @@
    "jobs/mubinflow-ae-site/docs/client-brief.json"
   ],
   "why": "brief v9 wording pending (W-OWN-SITE-4)"
+ },
+ {
+  "id": "4yc",
+  "class": "rule",
+  "grade": "partial",
+  "evidence": [
+   "tools/lib/website-order-port.mjs"
+  ],
+  "why": "pick lock removal pending (W-BUILD-REHEARSAL)"
  }
 ]

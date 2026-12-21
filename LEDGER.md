@@ -4302,3 +4302,12 @@ The owner's words are in
   multi-solution software companies, Odoo named by the owner) for the
   creative director's sector study; rivals are never named on the
   site.
+- **4yc** (2026-12-21) Owner, asked whether clients keep the
+  5-minute window to change their concept pick (4rn against 4xm):
+  "no time limit. they have a whole day. and the concepts will be
+  available in their page as well and they can select from there."
+  Rule: a website client's concepts stay on their page in the client
+  app, where they select one when ready, within the day; there is no
+  5-minute change lock after the pick, and the build starts the
+  moment they select (4xm). Replaces 4rn's change window for website
+  orders.

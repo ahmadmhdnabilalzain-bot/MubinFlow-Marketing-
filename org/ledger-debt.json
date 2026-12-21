@@ -1394,5 +1394,20 @@
   ],
   "due": "2026-12-22",
   "added": "2026-12-21"
+ },
+ {
+  "id": "4yc",
+  "grade": "partial",
+  "unit": "W-BUILD-REHEARSAL",
+  "plan": [
+   "no pick change lock on website orders; build starts on selection",
+   "concepts selectable on the client's page within the day"
+  ],
+  "files": [
+   "tools/lib/website-order-port.mjs",
+   "tools/lib/pick-lock.mjs"
+  ],
+  "due": "2026-12-22",
+  "added": "2026-12-21"
  }
 ]
