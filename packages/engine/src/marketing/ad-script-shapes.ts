@@ -20,6 +20,26 @@ export const CUTDOWNS = [6, 15, 30];
 export const BEAT_TOLERANCE = 0.2;
 export const REVEAL_BY = 8;
 
+/** The beats of the shapes as the film plan holds them (the form of
+ * tools/lib/script-shapes.mjs): `start` is the window, as shares of the
+ * stated length, in which a beat may begin; `max` the most seconds it
+ * may last. ONE SOURCE: script-shapes.mjs registers these. */
+export type PlanBeat = { id: string; start: [number, number]; max?: number };
+export const SHAPE_BEATS: Record<string, PlanBeat[]> = {
+  explainer: [{ id: "problem", start: [0, 0] },
+    { id: "solution", start: [0.15, 0.25] },
+    { id: "step-1", start: [0.25, 0.35] },
+    { id: "step-2", start: [0.4, 0.5] },
+    { id: "step-3", start: [0.55, 0.65] },
+    { id: "proof", start: [0.65, 0.8] },
+    { id: "cta", start: [0.7, 1], max: 8 }],
+  launch: [{ id: "hook", start: [0, 0], max: 4 },
+    { id: "reveal", start: [0, 0.27] },
+    { id: "product", start: [0.2, 0.7] },
+    { id: "proof", start: [0.4, 0.9] },
+    { id: "cta", start: [0.7, 1], max: 8 }],
+};
+
 const F = (rule: ScriptRule, where: string, why: string): ScriptFault =>
   ({ rule, where, why });
 const words = (s: string) => s.trim().split(/\s+/).filter(Boolean).length;

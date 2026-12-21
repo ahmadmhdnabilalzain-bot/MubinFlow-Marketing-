@@ -8,6 +8,13 @@
 // beat may begin, and `max` the most seconds the beat may last. Once
 // W-AD-SCRIPTS' files are merged, call `registerShapes(shapes)` with
 // theirs (same form) and the stubs are replaced by name. Free.
+// W-AD-SCRIPTS has landed: `explainer` and `launch` below are REGISTERED
+// from packages/engine/src/marketing/ad-script-shapes.ts (SHAPE_BEATS),
+// the one source of truth; tools/script-shapes-sync.test.mjs fails if
+// the two disagree. The other three stay stubs here until written.
+import './ts-load.mjs';
+const real = await import(
+  '../../packages/engine/src/marketing/ad-script-shapes.ts');
 
 export const SHAPES = {
   ad: [{ id: 'hook', start: [0, 0], max: 3 }, { id: 'problem',
@@ -34,6 +41,7 @@ export const SHAPES = {
 export function registerShapes(more) {
   Object.assign(SHAPES, more);
 }
+registerShapes(structuredClone(real.SHAPE_BEATS));
 
 /** The beats of a named shape, or undefined. */
 export const shapeOf = (name) => Object.hasOwn(SHAPES, name)
