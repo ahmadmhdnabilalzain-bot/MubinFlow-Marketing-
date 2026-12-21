@@ -28080,6 +28080,96 @@
    "kinds": "social-content social-campaigns ugc-photo-video"
   },
   {
+   "id": "L-4xv",
+   "source": {
+    "ledger": "4xv",
+    "file": "LEDGER.md"
+   },
+   "words": [
+    "\"done for supabase\""
+   ],
+   "applies": [
+    "process"
+   ],
+   "check": "n/a",
+   "reasonKey": "fact",
+   "reason": [
+    "fact (ledger map): owner set the Supabase URL; nothing to ",
+    "build"
+   ],
+   "kinds": "all"
+  },
+  {
+   "id": "L-4xw",
+   "source": {
+    "ledger": "4xw",
+    "file": "LEDGER.md"
+   },
+   "words": [
+    "Lead, technical: the mubinflow.ae unit's spend cap rises ",
+    "from USD 55 to USD 70 (hard stop) for the council remake ",
+    "under 4xs-4xu; a council draft that breaks a shape limit ",
+    "or the ambition door gets one coded repair pass before it ",
+    "counts as a"
+   ],
+   "applies": [
+    "process"
+   ],
+   "check": "n/a",
+   "reasonKey": "fact",
+   "reason": [
+    "fact (ledger map): cap and repair pass set for one unit"
+   ],
+   "kinds": "all"
+  },
+  {
+   "id": "L-4xx",
+   "source": {
+    "ledger": "4xx",
+    "file": "LEDGER.md"
+   },
+   "words": [
+    "\"Remove the spending cap. I don't want the work to stop ",
+    "suddenly just because there's a cap and then we repeat ",
+    "things over and over again ... what's the solution? ... ",
+    "Are we gonna keep on doing attempts after attempts?\""
+   ],
+   "applies": [
+    "flow"
+   ],
+   "check": "review",
+   "reasonKey": "open",
+   "reason": [
+    "no code check fails on a breach yet (ledger map: partial). ",
+    "field-level repair for every concept gate fault council ",
+    "and concept runs resume from the last passed part"
+   ],
+   "kinds": "all"
+  },
+  {
+   "id": "L-4xy",
+   "source": {
+    "ledger": "4xy",
+    "file": "LEDGER.md"
+   },
+   "words": [
+    "\"let's wrap up the work here. I want to switch to my other ",
+    "account, save a checkpoint here, do a proper handover, ",
+    "full one, make sure even the chat is included in the repo ",
+    "somewhere so that the other session is not lost anywhere ",
+    "and I don't have to repeat myself.\""
+   ],
+   "applies": [
+    "process"
+   ],
+   "check": "n/a",
+   "reasonKey": "fact",
+   "reason": [
+    "fact (ledger map): handover and chat record filed"
+   ],
+   "kinds": "all"
+  },
+  {
    "id": "am-1",
    "source": {
     "ledger": "4pt",
