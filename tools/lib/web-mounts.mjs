@@ -5,6 +5,7 @@
 import fs from 'node:fs';
 import path from 'node:path';
 import { register } from 'tsx/esm/api';
+import { decodeEntities } from './html-entities.mjs';
 
 const root = path.resolve(path.dirname(new URL(import.meta.url).pathname),
   '..', '..');
@@ -66,10 +67,10 @@ export function parseMounts(html) {
 }
 
 /** The text of a mount's fallback with tags removed. */
-export const plainOf = (inner) => inner
+export const plainOf = (inner) => decodeEntities(inner
   .replace(/<(script|style)[\s\S]*?<\/\1>/gi, '')
   .replace(/<img\b[^>]*\balt="([^"]+)"[^>]*>/gi, ' $1 ')
-  .replace(/<[^>]*>/g, ' ').replace(/\s+/g, ' ').trim();
+  .replace(/<[^>]*>/g, ' ')).replace(/\s+/g, ' ').trim();
 
 const PLACE = /^\/(models|media)\//;
 const KIND = [[/\.(glb|gltf)$/i, 'model'], [/\.(mp4|webm|mov)$/i, 'video'],

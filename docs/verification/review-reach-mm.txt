@@ -1,0 +1,49 @@
+W-REVIEW-CAP review of R2B-markup and R2B-media (worker reach-mm),
+21 December 2026. Branch claude/w-review-reach-mm, from
+claude/magical-wright-yhgtbn (808b0936). No model call, spend USD 0.
+
+CHANGES (each has a test in tools/web-review-reach-mm.test.mjs that
+failed before its fix; 14 tests, 14 pass)
+ 1. Character references (&rsquo; &mdash; &#8217; &#x62F;) in a client's
+    words are read as the characters, on the page (markup/html.ts) and
+    at build (tools/lib/html-entities.mjs, one table, a test holds the
+    two equal). A caption with &amp; is no longer escaped twice.
+ 2. Baked files are named by a digest of the file's content, not its
+    byte length.
+ 3. A picture or clip that cannot be baked is refused in words.
+ 4. A mockup bake makes its temp folder only once its browser is open.
+ 5. A baked-video mount written by the maker is refused; only the build
+    makes one.
+ 6. A block written inside another block's fallback is refused.
+ 7. A glTF whose node, mesh or clip lists are not lists is read as
+    holding none.
+ 8. A question with no answer is not told as a FAQPage entry.
+ 9. assembledFaults: a script counts as data only with
+    type="application/ld+json".
+10. layer-stack: named by the first text layer, else the alt of the
+    order's own picture; in the page's language; Arabic text drawn
+    right to left.
+
+LIVE PROOFS RE-RUN (no model call)
+ tools/web-adapters-proof.mjs: all 142 measured lines equal the filed
+ ones (console errors 0, mounted 16/16 and 2/2, clicks, canvas colours,
+ video playing) except runtime size: markup page 305235 -> 417031 bytes
+ (gzip 96126 -> 120058; budget 450000), bake page 1645 -> 1707. The
+ base branch alone gives 416267 / 119654, so about 0.8 KB is this
+ review's.
+ tools/live/web-media/prove.mjs: 11 of 11 blocks built and measured.
+ Runtime sizes equal the filed ones except +124 bytes on four scene
+ blocks and hls-film 598384 -> 714224 (gzip 190166 -> 215106), the same
+ on the base branch.
+ Skipped: the order run with a Sonnet draft (needs a model call).
+
+COUNTS
+ node --test tools/web-assemble*.test.mjs tools/web-adapters-markup
+ .test.mjs tools/site-layer*.test.mjs tools/website*.test.mjs
+ tools/web-review-reach-mm.test.mjs: 158 tests, 158 pass.
+ node --test tools/*.test.mjs: 5454 tests, 5418 pass, 31 fail, 5
+ skipped. The same 30 fail on the base branch (gate tests of other
+ units); the 31st (gen-loop-flow-live) passes alone on both.
+ Typecheck of the touched page-runtime files (markup/html, fill,
+ fill-more, stack, swap) with the site-runtime compiler: clean. No
+ file of packages/ was touched.
