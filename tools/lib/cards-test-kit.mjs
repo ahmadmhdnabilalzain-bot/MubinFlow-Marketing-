@@ -1,0 +1,40 @@
+// Shared set-up of the card path's tests: the stored own-site order and
+// a made-up order of another business (the path is never special to one
+// order), both read from files, never invented inline.
+import fs from 'node:fs';
+import os from 'node:os';
+import path from 'node:path';
+import { fileURLToPath } from 'node:url';
+
+export const ROOT = path.resolve(path.dirname(fileURLToPath(
+  import.meta.url)), '..', '..');
+export const MODELS = { cd: 'claude-opus-5-6', sonnet: 'claude-sonnet-5-6' };
+
+/** The stored own-site order, read from the repository root. */
+export function ownOrder() {
+  process.chdir(ROOT);
+  return JSON.parse(fs.readFileSync(path.join(ROOT,
+    'jobs/mubinflow-ae-site/order.json'), 'utf8'));
+}
+
+/** A made-up order of three live products and its own colours, patterns
+ * and fresh-eyes words, with a client brief on disk. */
+export function otherOrder() {
+  const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'cards-other-'));
+  const brief = path.join(dir, 'client-brief.json');
+  fs.writeFileSync(brief, JSON.stringify({ body: { offerAndSalesProcess: {
+    heroStock: ['Acme - Dental', 'Acme - Optics', 'Acme - Physio'].map(
+      (product) => ({ product, inStock: true })) },
+  snapshot: { business: 'Acme runs clinics across Dubai. It sells '
+    + 'booking software to clinics.' },
+  customers: { idealCustomerWho: 'Clinic owners in the UAE.' } } }));
+  return { orderId: 'acme-clinics', client: 'acme-clinics', job: 'other',
+    names: { en: 'Acme' }, sector: 'health',
+    records: [{ artifact: 'client-brief', files: [brief] }],
+    brand: { kind: 'existing', logo: { file: 'acme.svg' }, colours: [
+      { hex: '0B2B26' }, { hex: 'F2EFE6' }, { hex: 'C9B27C' }],
+    tone: [{ note: 'Warm and clinical, never cold.' }] },
+    sectorPatterns: { names: ['suite-first', 'proof-wall'] },
+    freshEyes: { sector: ['clinic', 'health'], offer: ['booking',
+      'software'] } };
+}

@@ -787,5 +787,45 @@
    "tools/ledger-map.test.mjs"
   ],
   "why": "owner picked card-s-3"
+ },
+ {
+  "id": "4yp",
+  "class": "rule",
+  "grade": "enforced",
+  "evidence": [
+   "tools/rules-u08.test.mjs: 4fn tests (Sonnet 5.6)",
+   "CLAUDE.md"
+  ],
+  "why": "worker model named in lead step 3; the test fails on 5.5"
+ },
+ {
+  "id": "4yq",
+  "class": "rule",
+  "grade": "enforced",
+  "evidence": [
+   "tools/review-lift.test.mjs",
+   "tools/cards-expand.test.mjs",
+   "org/gen-loop.json"
+  ],
+  "why": "each lift names one review of this order and quotes the owner"
+ },
+ {
+  "id": "4yr",
+  "class": "rule",
+  "grade": "partial",
+  "evidence": [
+   "org/runtime.json"
+  ],
+  "why": "W-MODELS-56 moves the seats, with a test"
+ },
+ {
+  "id": "4ys",
+  "class": "rule",
+  "grade": "enforced",
+  "evidence": [
+   "tools/claude-uncapped.test.mjs",
+   "tools/lib/claude-uncapped.mjs"
+  ],
+  "why": "no Claude call is refused on cost; the rest is how the lead works"
  }
 ]

@@ -22,6 +22,8 @@ import { passThrough } from './owner-through.mjs';
 import { ARABIC_GATE, approveHeadlines, arabicHeadlineProblems, pickOf }
   from './arabic-headlines.mjs';
 import { conceptOf } from './website-makers.mjs';
+import { onCardPath } from './card-path.mjs';
+import { fillCardPictures } from './card-concept-pictures.mjs';
 
 export const BOUND = ['floor-guidelines', 'website-concept-pictures',
   'website-visuals', 'website-design', 'website-motion', 'website-build'];
@@ -29,8 +31,9 @@ export const BOUND = ['floor-guidelines', 'website-concept-pictures',
 /** The pre-make kind of each step that makes something to look at
  * (LEDGER 4tp, 4tr): the gate sees the plan before any spend. */
 export const VISUAL_KIND = { 'website-concept': 'website-concept',
-  'concept-preview': 'concept-preview', 'website-concept-pictures':
-  'pictures', 'website-visuals': 'pictures', 'website-design': 'website',
+  'card-preview': 'pictures', 'concept-preview': 'concept-preview',
+  'website-concept-pictures': 'pictures', 'website-visuals': 'pictures',
+  'website-design': 'website',
   'website-motion': 'film', 'website-build': 'website' };
 
 const repo = path.resolve(path.dirname(new URL(import.meta.url).pathname),
@@ -106,6 +109,10 @@ export async function runBound(step, ctx) {
   const at = stateOf(order).step;
   if (at !== step) return fail('failed',
     `${step} is out of sequence: the order stands at ${at}`);
+  // never a second paid picture: the card's own is filed (4yg)
+  if (step === 'website-concept-pictures' && onCardPath(order)) {
+    return fillCardPictures(file);
+  }
   const held = await arabicHold(step, file, makers[ARABIC_GATE],
     jobNumber);
   if (held) return held;

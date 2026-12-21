@@ -19,6 +19,24 @@ import { claudeUnits } from "./prompt-cache.mjs";
 import { estimateSeatTokens, estimateSeatUsd } from
   "./seat-cost.mjs";
 
+/** [major, minor] of a model id; a date suffix is not a minor. */
+const release = (m) => /^claude-[a-z]+-(\d+)(?:-(\d{1,2})(?!\d))?/.exec(m)
+  ?.slice(1).map((n) => Number(n ?? 0));
+const notOlder = (a, b) => !!a && !!b && (a[0] - b[0] || a[1] - b[1]) >= 0;
+
+/** The model that answered a call for `model`: the same id, or a newer
+ * release of the same family (a 5.6 asked, a 5.7 of that family
+ * served), which the provider may do without notice. An older release
+ * or another family is not accepted. The usage line records the id. */
+export function servedAs(model, served) {
+  const want = String(model).replace(/\[.*$/, '');
+  const exact = served.find((m) => m.startsWith(want));
+  if (exact) return exact;
+  const fam = /^(claude-[a-z]+)-/.exec(want)?.[1];
+  return fam ? served.find((m) => m.startsWith(`${fam}-`)
+    && notOlder(release(m), release(want))) : undefined;
+}
+
 /** What one call is held at against the cap, by model (the first runs:
  * Opus 0.065, Sonnet 0.03 a call, doubled; pictures add to it). */
 export const ESTIMATE_USD = { opus: 0.3, sonnet: 0.12, haiku: 0.04 };
@@ -76,7 +94,8 @@ function run(alias, system, content) {
 }
 
 /** The door's prefix and whether the API's cache holds it now. */
-const warmth = (k) => ({ prefix: k.prefix, warm: isWarm(k.prefix) });
+const warmth = (k, model) => ({ prefix: k.prefix,
+  warm: isWarm(k.prefix, Date.now(), model) });
 
 /** One call: { text, costUsd, model }. Throws when the model that
  * answered is not the one asked for. Needs `withUsage` around it. */
@@ -86,7 +105,7 @@ export async function claudeAsk({ model, system = "", task, files = [],
   return gatedCommand({ provider: "anthropic", model, query: task,
     stepKind: step === "review" ? "review" : "make",
     estimateUsd: (k) => estimateSeatUsd(alias, withKnowledge(system, k),
-      task, files.length, warmth(k)),
+      task, files.length, warmth(k, model)),
     expectTokensIn: (k) => estimateSeatTokens(withKnowledge(system, k),
       task, files.length) }, async (k) => {
     const full = withKnowledge(system, k);
@@ -95,9 +114,9 @@ export async function claudeAsk({ model, system = "", task, files = [],
     const content = contentOf(withPassages(task, k), files);
     const j = await run(alias, full, content);
     if (j.is_error) throw new Error(`claude failed: ${j.result}`);
-    markWarm(k.prefix);
+    markWarm(k.prefix, Date.now(), model);
     const served = Object.keys(j.modelUsage ?? {});
-    const at = served.find((m) => m.startsWith(model.replace(/\[.*$/, "")));
+    const at = servedAs(model, served);
     if (!at) throw new Error(`asked for ${model}, served by ${served}`);
     return { text: j.result, costUsd: j.total_cost_usd ?? 0, model: at,
       requestId: j.session_id, units: { ...claudeUnits(j.usage),

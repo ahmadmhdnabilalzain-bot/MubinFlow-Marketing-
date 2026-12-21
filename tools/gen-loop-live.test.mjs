@@ -14,7 +14,7 @@ const out = execFileSync("node", ["tools/fixtures/gen-loop-scenario.mjs"],
 test("under the shipped hold the text job stops after the draft", () => {
   const a = out.split("PART B")[0];
   assert.match(a, /status: review-held/);
-  assert.match(a, /calls made: draft@claude-sonnet-5-5\n/);
+  assert.match(a, /calls made: draft@claude-sonnet-5-6\n/);
   assert.match(a, /delivery: refused: .*step review is held/);
 });
 
@@ -26,8 +26,8 @@ test("under the shipped hold the picture job is not made", () => {
 
 test("with the hold flipped (test config) all five steps run", () => {
   const b = out.split("PART B")[1];
-  assert.match(b, cat(/calls made: draft@claude-sonnet-5-5 /,
-    /review@claude-opus-5-5 adjust@claude-sonnet-5-5/));
+  assert.match(b, cat(/calls made: draft@claude-sonnet-5-6 /,
+    /review@claude-opus-5-6 adjust@claude-sonnet-5-6/));
   assert.match(b, cat(/steps: pool:done draft:done review:done /,
     /adjust:done final:done/));
   assert.match(b, /renders: draft, final/);
@@ -36,6 +36,6 @@ test("with the hold flipped (test config) all five steps run", () => {
 });
 
 test("the Opus review passes the gateway like every seat", () => {
-  assert.match(out, cat(/models claude-sonnet-5-5, claude-opus-5-5; /,
+  assert.match(out, cat(/models claude-sonnet-5-6, claude-opus-5-6; /,
     /opus calls 2/));
 });

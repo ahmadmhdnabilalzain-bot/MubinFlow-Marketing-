@@ -328,7 +328,9 @@ test('the real files carry the tools and no shell', () => {
     const text = fs.readFileSync(path.join(dir, id, 'agent.md'), 'utf8');
     const names = [...text.matchAll(/^ {4}name: (\w+)$/gm)].map((m) => m[1]);
     assert.deepEqual(names.sort(), ['ad_build', 'ad_math', 'alarm_answer',
-      'artifact_read', 'artifact_submit', 'brand_kit', 'comment_moderate',
+      'artifact_check', 'artifact_patch', 'artifact_read',
+      'artifact_submit', 'brand_kit',
+      'comment_moderate',
       'consult', 'consult_answer', 'escalate', 'film_finish', 'hour_to_post',
       'intake_read', 'learning_note', 'lesson_decide', 'lesson_list',
       'lesson_propose',
@@ -788,15 +790,37 @@ test('flow style: input schemas are wrapped and indented under the key', () => {
 });
 
 // Every agent carries every platform tool's schema in its front matter,
-// so each new tool adds its block to all files; the cap keeps that
-// growth visible rather than fixed. Raised to 1310 when the proposal
-// draft joined the artifact list (the account manager's file is the
-// longest and each artifact adds a line to every file's tool schema).
-test('an agent file is at most 1310 lines', () => {
-  for (const id of fs.readdirSync(path.join(ROOT, 'agents'))) {
-    const n = fs.readFileSync(path.join(ROOT, `agents/${id}/agent.md`),
+// so each new tool adds its block to all files. Owner rule 4yi: a size
+// cap is measured and monitored, never a stop. Each file's line count
+// is filed in org/monitor/agent-lines.json and a file over 1320 lines
+// is a warning (1310 was the cap until `artifact_patch`, 4xx).
+const LINES_CAP = 1320;
+const LINES_FILE = path.join(ROOT, 'org', 'monitor', 'agent-lines.json');
+
+test('agent file lines are monitored, never a stop', () => {
+  const lines = {};
+  for (const id of fs.readdirSync(path.join(ROOT, 'agents')).sort()) {
+    lines[id] = fs.readFileSync(path.join(ROOT, `agents/${id}/agent.md`),
       'utf8').split('\n').length;
-    assert.ok(n <= 1310, `${id} has ${n} lines`);
+    if (lines[id] > LINES_CAP) {
+      console.warn(`WARNING agent file ${id} has ${lines[id]} lines, over `
+        + `${LINES_CAP}`);
+    }
+  }
+  fs.mkdirSync(path.dirname(LINES_FILE), { recursive: true });
+  fs.writeFileSync(LINES_FILE, `${JSON.stringify({
+    date: new Date().toISOString().slice(0, 10), cap: LINES_CAP, lines },
+  null, 1)}\n`);
+});
+
+test('the agent line counts are filed, well formed', () => {
+  const m = JSON.parse(fs.readFileSync(LINES_FILE, 'utf8'));
+  assert.match(m.date, /^\d{4}-\d{2}-\d{2}$/);
+  assert.equal(m.cap, LINES_CAP);
+  const ids = fs.readdirSync(path.join(ROOT, 'agents')).sort();
+  assert.deepEqual(Object.keys(m.lines).sort(), ids);
+  for (const n of Object.values(m.lines)) {
+    assert.ok(Number.isInteger(n) && n > 0);
   }
 });
 

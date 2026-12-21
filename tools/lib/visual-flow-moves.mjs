@@ -5,6 +5,7 @@ import fs from 'node:fs';
 import { logoJobProblems } from './brand-source.mjs';
 import { motionChoiceProblems } from './order-wiring.mjs';
 import { pickProblems } from './step-loop.mjs';
+import { pickedIdOf } from './concept-set.mjs';
 import { keepShown } from './option-keep.mjs';
 
 const MOTIONS = ['static', '3d', 'animated'];
@@ -36,7 +37,10 @@ export function logo(file, recFile) {
 export function pick(file, pickFile) {
   const order = read(file);
   const p = read(pickFile);
-  const bad = pickProblems(p, order.job, order.pictures, order.shortlist);
+  const card = pickedIdOf(order);
+  const bad = card ? [`pick: ${card} is picked on its card; it is not `
+    + 'asked again'] : pickProblems(p, order.job, order.pictures,
+    order.shortlist);
   if (bad.length > 0) {
     for (const b of bad) console.log(`REFUSED ${b}`);
     process.exitCode = 1;

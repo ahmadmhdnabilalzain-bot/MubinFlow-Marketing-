@@ -11,6 +11,7 @@
 import fs from 'node:fs';
 import path from 'node:path';
 import { claudeAsk } from './claude-ask.mjs';
+import { pickedIdOf } from './concept-set.mjs';
 import { orderContext } from './order-context.mjs';
 import { conceptText, promptOf, WRITER }
   from './preview-prompt.mjs';
@@ -23,6 +24,7 @@ import { floorMaker } from './floor-preflight.mjs';
 import { buildMaker } from './website-build-maker.mjs';
 import { loadPicker } from './pick-catalogues.mjs';
 import { ARABIC_GATE, liveGate } from './arabic-headlines.mjs';
+import { CARDS, cardDeps } from './card-deps.mjs';
 
 const list = (v) => (Array.isArray(v) ? v : []);
 const repo = path.resolve(path.dirname(new URL(import.meta.url).pathname),
@@ -58,6 +60,9 @@ export function conceptOf(order, read = (f) => JSON.parse(
     r.artifact === 'website-concept');
   const doc = rec?.files?.[0] ? read(rec.files[0]) : null;
   const all = list(doc?.body?.landingConcepts);
+  // card path (4yg): the picked card or nothing, never another one
+  const card = pickedIdOf(order);
+  if (card) return all.find((c) => c.id === card);
   // the client's pick is recorded as `pick` (visual-flow-moves `pick`)
   const last = list(order.picks).at(-1);
   const id = last?.pick ?? last?.concept ?? last;
@@ -146,6 +151,8 @@ export function makersFor(deps = {}) {
   const gate = deps.arabicGate ?? (deps.arabicLive ? liveGate({ root: repo,
     jobNumber: deps.jobNumber, jobsRoot: deps.jobsRoot }) : null);
   if (gate) out[ARABIC_GATE] = gate;
+  const cards = cardDeps(deps);
+  if (cards) out[CARDS] = cards;
   out['floor-guidelines'] = floorMaker({ live: deps.live,
     capUsd: deps.floorCapUsd, extra: deps.floorArgs ?? [],
     ...(deps.floorRun ? { run: deps.floorRun }

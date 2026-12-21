@@ -40,6 +40,8 @@ export const ORDER_CALL_SITES = [
     needle: 'orderContext(ctx.order)' },
   { file: 'tools/lib/website-build-maker.mjs', call: 'build maker',
     needle: 'orderContext(ctx.order)' },
+  { file: 'tools/lib/site-seat.mjs', call: 'website document writers',
+    needle: 'sharedTask(ctx, spec)' },
   { file: 'tools/lib/gen-loop-chat.mjs', call: 'chat review (4ty)',
     needle: 'orderAsk(raw, o.orderFile)' },
   { file: 'tools/media-review.mjs', call: 'media review',
@@ -48,6 +50,14 @@ export const ORDER_CALL_SITES = [
 
 const LIB = 'builds the library\'s own packs and pictures, not an order';
 export const NOT_ON_AN_ORDER = [
+  { file: 'tools/lib/card-deps.mjs',
+    why: 'it hands the live seam to the card steps and asks nothing; '
+      + 'cards-command, card-preview-command and the flow\'s make ask' },
+  { file: 'tools/lib/past-seats.mjs',
+    why: 'it compares model names (servedAs) and asks nothing' },
+  { file: 'tools/lib/card-preview-command.mjs',
+    why: 'the reader sees one finished picture and the facts it must '
+      + 'show, and reports faults; it writes nothing for the order' },
   { file: 'tools/lib/study-claude.mjs',
     why: 'the study reads a public profile before any order exists (the '
       + 'form step of 4uk); its input is the profile, not the order' },
@@ -65,6 +75,9 @@ export const NOT_ON_AN_ORDER = [
       + 'amendments, never the order context, by design' },
   { file: 'tools/lib/floor-run.mjs',
     why: 'shared helpers of the floor tools; they ask nothing themselves' },
+  { file: 'tools/lib/cards-command.mjs',
+    why: 'the card path\'s idea step reads the concept sheet only, by '
+      + 'design: no order context, packs or lessons (4yg)' },
   { file: 'tools/lib/concept-distinct-paid.mjs',
     why: 'the blind pairwise judge sees two concepts\' fields and no '
       + 'order context, by design (4rf)' },

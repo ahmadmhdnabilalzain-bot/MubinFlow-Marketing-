@@ -7,7 +7,7 @@ const A = (t) => `<p>${t} We roast every Thursday in Al Quoz, Dubai, `
   + 'and nobody rushing you at all.</p>';
 const mount = (id, props, inner, css = '') => `<div data-mf-block="${id}" `
   + `data-mf-props='${props}' style="min-height:240px;${css}">${inner}</div>`;
-export const draft = async () => ({ costUsd: 0, model: 'claude-sonnet-5-5',
+export const draft = async () => ({ costUsd: 0, model: 'claude-sonnet-5-6',
   text: `<!doctype html>
 <html lang="en" dir="ltr"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">

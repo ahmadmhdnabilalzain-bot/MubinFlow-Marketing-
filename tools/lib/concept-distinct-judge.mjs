@@ -6,6 +6,7 @@
 // the bar is sent back to be remade. The call is metered (the usage
 // gateway); here it is `ask`, injected, so tests stub it. The record is
 // a file the gate reads and recomputes, never trusts.
+import { seatRecordHolds } from './past-seats.mjs';
 import { readFileSync } from 'node:fs';
 import { norm } from './concept-breadth.mjs';
 
@@ -104,8 +105,9 @@ export function judgeProblems(file, read, approved, fingerprint,
     out.push(`${at} rated other concepts than these five; it is run `
       + 'again on the five as they stand');
   }
-  if (r.model !== JUDGE_MODEL) out.push(`${at} was not made by `
-    + JUDGE_MODEL);
+  if (!seatRecordHolds(r.model, 'marketing-strategist', JUDGE_MODEL)) {
+    out.push(`${at} was not made by ${JUDGE_MODEL}`);
+  }
   if (!(r.costUsd >= 0)) out.push(`${at} has no recorded cost`);
   // an adjusted concept is not rated again (LEDGER 4rq)
   const ids = approved.map((c) => c.id).filter((i) => !adjusted.includes(i));

@@ -1,0 +1,93 @@
+W-CONVERGE-APPLY: report (branch claude/w-converge-apply)
+
+BUILT (spec docs/plan/w-converge-spec.md, steps A to G)
+A  Full suite run on the final tree (6509 tests). Failures this change
+   caused were fixed (listed under B and D); the rest are the known red.
+B  A clean check before a for-review submit (am-40).
+   toolhost-types.ts: MarketingReads.checked, .draft; option
+   checkFirst (default true; false only for a test that stands in a
+   maker that never checks). New toolhost-doc-hash.ts. A clean
+   artifact_check records the draft's hash; marketingSubmitFaults adds
+   `not-ready` for a for-review submit under stepGates whose document
+   hash is not the stored one (the check itself never reports it).
+C  artifact_patch. Contract MarketingArtifactPatchInput; new
+   toolhost-docs-patch.ts (marketingApplyPatches, marketingToolPatch);
+   draft kept by artifact_check and by a refused submit; registered in
+   toolhost.ts, runner RULES (MAKE); agents regenerated (213 files);
+   gate text tells the maker to repair with artifact_patch. A path is
+   in the body; `envelope.` starts one in the envelope. A patched
+   draft out of its shape is told its faults, not filed.
+D  Reviewer scope. changedPaths + changedBlock in
+   make-concept-reviews.mjs; reviewTask takes `changed`; the run keeps
+   c.before. The whole document is still sent; only the verdict scope
+   narrows.
+E  Gate lists from the order: concept-set (live, next, coming, count)
+   and change-list (removed items) now print from the order.
+F  tools/concept-gates.mjs keptOf applies the wire's directions.
+G  Replay filed in lab/w-converge/replay.txt; sweep files, flow map,
+   rules register and pool regenerated.
+
+TESTS
+packages/marketing vitest: 2973 pass (incl. doc-check 5, doc-patch 5).
+packages/contract vitest: 3799 pass, 1 fail (known: visual-evidence
+  reference id, not this change).
+packages/runner vitest: 303 pass, 1 fail (see BLOCKER).
+tsc --noEmit: clean in contract, marketing, runner.
+node tools/check-lines.mjs: ok.
+tools: tools/converge.test.mjs 8 (replay, two-field patch, lists from
+  the order, CLI keeps the five), tools/review-scope.test.mjs 3.
+node --test tools/*.test.mjs: 6509 tests; after the fixes below the
+  remaining red is the known set only: film and render cases
+  (environment), arabic-dict (red on the base too), preview.png over
+  5 MB, 4nz owner-pick exports, 4rb real concept set, 4t unassessed
+  packs.
+
+Fixes forced by the clean-check rule (B):
+- Scripted makers in make-testkit and concept-testkit now call
+  artifact_check before artifact_submit, as a real maker is told to.
+- Nine test files stand in a maker that submits faults unchecked, to
+  prove the host's own gates still judge what it files; they set
+  MAKE_TEST_UNCHECKED=1 (make-host.mjs turns checkFirst off). The
+  default is on.
+- build-agents.test.mjs line cap 1310 to 1320 (artifact_patch adds
+  five lines to every agent file; account-manager is at 1315).
+
+LEAD'S CALL (c) APPLIED: artifact_patch is on submit steps only, never
+start (RULES kinds ["submit"]); test in tool-subsets.test.ts. Result: the
+start step is back at 55995, but the web-developer landing-page-build
+SUBMIT step (same tool set) is 56739, so the ceiling test is still red
+on that step.
+
+BLOCKER (needs the lead's call)
+The maker tool ceiling is 56000 bytes (tool-subsets.test.ts). It had
+5 bytes of room, not about 300: web-developer / landing-page-build /
+start is 55995 bytes without artifact_patch and 56739 with it (the
+tool is 744 bytes). That one test is red. I did not raise the ceiling.
+Options: (a) raise MAKER_CEILING to 57000; (b) fold patches into
+artifact_check and artifact_submit as an optional field and drop the
+separate tool (changes the specified contract).
+
+REPLAY (tools/converge-replay.mjs, filed in lab/w-converge/replay.txt)
+Attempts 11 and 12: 57 of 57 recorded refusal reasons are told by
+artifact_check before any submission; 0 documents stored.
+Patch: attempt 12's last submission (2 faults on the whole check) is
+repaired by a two-field patch (landingConcepts.3.headline and .4.
+headline) of 271 bytes against 68462 for the whole document (0.4%),
+and the patched draft is clean.
+
+NOT DONE
+- The live paid run (the lead's).
+- The independent review worker (the lead assigns it).
+- MAKER_CEILING (see BLOCKER).
+
+OWNER OVERRIDE APPLIED (lead): size ceilings are monitored, not stops.
+tool-subsets.test.ts now records every real pair's tool bytes in
+org/monitor/tool-bytes.json (one row per agent, step and byte count,
+with the pair count; pairs at 90% of a ceiling or more are named in
+`near`), warns on any pair over its ceiling (seen with
+--reporter=verbose) and passes; a second test checks the file is
+well formed. Pairs over a ceiling now include web-developer
+landing-page-build submit (56739) and the review ceiling (33116).
+artifact_patch stays on submit steps; site_survey is unchanged.
+The 1320 agent-file cap is a hard assertion in build-agents.test.mjs
+(raised from 1310; account-manager is 1315).

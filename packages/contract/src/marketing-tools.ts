@@ -159,6 +159,31 @@ export const MarketingArtifactSubmitInput = z.strictObject({
 export type MarketingArtifactSubmitInput =
   z.infer<typeof MarketingArtifactSubmitInput>;
 
+/** A draft to check before it is submitted (am-40): the same input as
+ * `artifact_submit`, taken loosely so that the host can tell every
+ * fault of its shape with every other fault, in one answer. */
+export const MarketingArtifactCheckInput = z.strictObject({
+  document: z.unknown(),
+  as: SubmitAs,
+});
+export type MarketingArtifactCheckInput =
+  z.infer<typeof MarketingArtifactCheckInput>;
+
+/** A field-level repair of the draft last sent (4xx): only the faulted
+ * paths travel, and the host checks or submits the patched document. */
+export const MarketingArtifactPatchInput = z.strictObject({
+  client,
+  artifact: z.string().min(1).max(80),
+  patches: z.array(z.strictObject({
+    path: z.string().min(1).max(200),
+    value: z.unknown(),
+  })).min(1).max(60),
+  then: z.enum(["check", "submit"]),
+  as: SubmitAs,
+});
+export type MarketingArtifactPatchInput =
+  z.infer<typeof MarketingArtifactPatchInput>;
+
 /** The host records the calling agent's review of a version: points,
  * and the closing of its own earlier blocking points. The verdict
  * follows from them; one given must agree with them. */
@@ -328,6 +353,11 @@ export const MARKETING_TOOLS = {
       + "facts and an outline; with a part, that part, paged by `cursor`." },
   artifact_submit: { input: MarketingArtifactSubmitInput,
     description: "Store your document as a draft, or put it in review." },
+  artifact_check: { input: MarketingArtifactCheckInput,
+    description: "Dry run of `artifact_submit` (same input): all "
+      + "faults; stores nothing." },
+  artifact_patch: { input: MarketingArtifactPatchInput,
+    description: "Repair fields of your last draft; then check or submit." },
   review_record: { input: MarketingReviewRecordInput,
     description: "Record your verdict on a version you review." },
   signoff_decide: { input: MarketingSignoffDecideInput,

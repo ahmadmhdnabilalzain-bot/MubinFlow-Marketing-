@@ -14,7 +14,7 @@ const ROOT = new URL("../../../lab/w-social-beat/jobs", import.meta.url)
   .pathname;
 const usage = { job: "INT-social-beat", step: "measure", role: "worker",
   root: ROOT };
-const MODEL = "claude-sonnet-5-5";
+const MODEL = "claude-sonnet-5-6";
 const SYSTEM = "You write one social media piece for a UAE brand. "
   + "Answer with JSON only: {hook, cover, beats:[{t,picture,voice,text}]}."
   + " cover is at most 7 words. beats start at t=0 and rise. Picture: one"

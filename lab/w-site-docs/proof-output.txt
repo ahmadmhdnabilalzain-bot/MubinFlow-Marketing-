@@ -1,0 +1,70 @@
+
+$ concept 
+picked card-s-3: "See complete business systems built for the work you do."
+
+$ make website-brief held
+WAITING website-brief: held (4ua): the review and sign-off of website-brief v1 waits for an entry in org/gen-loop.json reviewHold.lifts: {"lifted_by":"owner","order":"mubinflow-ae-site","artifact":"website-brief","version":1,"agent":"operations-manager"} with `ledger`, `words` and `date` quoting the owner
+seat calls: 0; agent runs: none
+
+$ make measurement-plan held
+WAITING measurement-plan: held (4ua): the review and sign-off of measurement-plan v1 waits for an entry in org/gen-loop.json reviewHold.lifts: {"lifted_by":"owner","order":"mubinflow-ae-site","artifact":"measurement-plan","version":1,"agent":"account-manager"} with `ledger`, `words` and `date` quoting the owner
+seat calls: 0; agent runs: none
+
+$ make arabic-brand-sheet held
+WAITING arabic-brand-sheet: held (4ua): the review and sign-off of arabic-brand-sheet v1 waits for an entry in org/gen-loop.json reviewHold.lifts: {"lifted_by":"owner","order":"mubinflow-ae-site","artifact":"arabic-brand-sheet","version":1,"agent":"creative-director"} with `ledger`, `words` and `date` quoting the owner
+seat calls: 1; agent runs: none
+
+$ make website-copy held
+REFUSED make-needs: website-copy: arabic-brand-sheet is not signed off
+seat calls: 0; agent runs: none
+
+=== the lead writes the lift entries; new processes ===
+
+$ make website-brief lifted
+RECORDED website-brief make by account-manager (USD 0.0000)
+RECORDED website-brief sign-off by operations-manager (approved) (USD 0.0042)
+AWAITING website-brief: the client's typed confirming word signs it (signoff <order> website-brief --typed <word>)
+seat calls: 0; agent runs: review website-brief, sign website-brief
+
+$ make measurement-plan lifted
+RECORDED measurement-plan make by marketing-analyst (USD 0.0000)
+RECORDED measurement-plan sign-off by account-manager (approved) (USD 0.0042)
+SIGNED measurement-plan
+seat calls: 0; agent runs: sign measurement-plan
+
+$ make arabic-brand-sheet lifted
+RECORDED arabic-brand-sheet make by arabic-editor (USD 0.0000)
+RECORDED arabic-brand-sheet sign-off by creative-director (approved) (USD 0.0042)
+AWAITING arabic-brand-sheet: the client's typed confirming word signs it (signoff <order> arabic-brand-sheet --typed <word>)
+seat calls: 0; agent runs: sign arabic-brand-sheet
+
+=== the copy run dies on one page; a new process ===
+
+$ make website-copy crash
+REFUSED make-run-failed: website-copy: the process died at website-copy-contact-ar
+seat calls: 7; agent runs: none
+
+$ make website-copy lifted
+RECORDED website-copy make by copywriter (USD 0.0000)
+RECORDED website-copy sign-off by creative-director (approved) (USD 0.0042)
+AWAITING website-copy: the client's typed confirming word signs it (signoff <order> website-copy --typed <word>)
+seat calls: 1; agent runs: review website-copy, review website-copy, sign website-copy
+
+=== one client approval for the three documents ===
+
+$ approve website-documents
+SIGNED website-brief by the owner (typed word)
+SIGNED arabic-brand-sheet by the owner (typed word)
+SIGNED website-copy by the owner (typed word)
+
+$ make website-copy lifted
+REFUSED make-exists: website-copy is already made and signed off for this order; a signed document is not made again
+seat calls: 0; agent runs: none
+
+$ needs 
+website-design: needs still open: website-visuals
+website-build: needs still open: website-visuals, website-design, website-motion-choice
+signed: assessment-website, council-record, client-brief, website-concept, measurement-plan, website-brief, arabic-brand-sheet, website-copy
+needs met by signed sources: marketing-strategy<-website-brief, access-checklist<-measurement-plan, agency-recommendation<-measurement-plan
+
+Copy of the order: <tmp>/order

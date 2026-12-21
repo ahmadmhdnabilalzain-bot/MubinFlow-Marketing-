@@ -1,0 +1,4 @@
+(node:2233) [UNDICI-EHPA] Warning: EnvHttpProxyAgent is experimental, expect them to change at any time.
+(Use `node --trace-warnings ...` to show where the warning was created)
+rule breach by creative-director: copyAmbitionFaults: ambition: the copy frames the client or the work as small or lowers the bar ("only a prop"); the vision is big for every client, size changes scope never quality (4rb); the sentence: "is the strongest product proof, but the arc is crowded, Marketing is only a prop set, and the headline does not name the offer."}, "B": {"reads": 3, ""; copyAmbitionFaults: ambition: the copy frames the client or the work as small or lowers the bar ("just an app"); the vision is big for every client, size changes scope never quality (4rb); the sentence: "dline and a calm two-plane stage with a real screen, but Marketing is just an app icon and glass planes are close to other cards."}, "F": {"reads": 4,"
+exit 2

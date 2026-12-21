@@ -1,43 +1,34 @@
-W-OWN-SITE-3: verification (stopped at the pause, no concept made)
+W-OWN-SITE-3: verification
 
-Capture fault
-- run3.txt: floor captures failed with "ReferenceError: __name22 is not
-  defined" (full text in the filed concept-preview.json of that run).
-- On this base the name shim (packages/site-look/src/name-shim.mjs) is
-  installed on every page the capture opens, and the floor captures of
-  granola.ai, sierra.ai, raycast.com and relevanceai.com all succeed
-  under `node --import tsx`, alone and four at once in one process.
-  The fault no longer reproduces: run3 predates the shim's merge.
-- Fix made: the capture probe (tools/lib/preview-capture-probe.mjs, used
-  by tools/browser-fn.test.mjs and by the preflight) now captures the
-  floor's own way (desktop and phone, not phone only) a local page with
-  a fixed header, a canvas and a cookie banner, and requires both
-  pictures. node --test tools/browser-fn.test.mjs: 3 pass, 0 fail.
+Capture: the floor-capture ReferenceError no longer reproduces (name shim
+in place); tools/browser-fn.test.mjs (3 pass) captures a local fixture
+page under the run's tsx loader; granola.ai captured live.
 
-Preview step
-- Preflight, `node --import tsx tools/visual-flow.mjs make
-  jobs/mubinflow-ae-site/order.json concept-preview --job-number
-  INT-mubinflow-ae-site --preflight`, is refused (run4-preflight.txt):
-  1. 4tr: visual making is paused (org/pre-make.json visualMaking.paused
-     is true; the lead flips it on the owner's word; still true on
-     origin/claude/magical-wright-yhgtbn at 2b1489e5).
-  2. checklist: the plan lists no answer for docs/standards/ui-bans.md,
-     ui-bans-2.md, ui-bans-3.md (requiredGuidelines).
-- No model, image or judge call was made. Spend: USD 0.
-- No concept was made or judged; no mark, no picture path.
+judgeBy "owner" (4xe, 4xl): order.json carries it. Off for that order:
+floor judge, picture judge seat, blind bench, distinctness judge, blind
+bar test. On: the creative director's review and send-back, all code
+gates. Tests: own-site-owner-judge (8), own-site-owner-director (2),
+make-concept-council-rule (4), suite-record-hyphen, ambition-sentence,
+preview-door-words. owner-answer command records pick/reject/change.
 
-Update after the lead's reply (pause lifted in 4vp, merged)
-- Pause: org/pre-make.json open; pinning tests updated (pre-make,
-  social-pictures, website-steps): 37+ pass; the pause stays proven by
-  planted files.
-- Checklist: the concept-preview gate call now lists the guideline files
-  (visual-flow-make.mjs) and the writer is handed their text
-  (make-preview.mjs). That refusal is gone.
-- Preflight with MF_JOBS_ROOT=jobs is still REFUSED by the flow itself
-  (run4-preflight.txt): held-by-read-back (client has not confirmed),
-  unpaid-order (4re, no verified Stripe event on the order), and
-  make-needs (no filed website-concept record on the order file at
-  HEAD). These are order states, not tools; clearing them by hand would
-  be a side door (4lc). No paid call made. Spend: USD 0.
-- tools/concept-preview-flow.test.mjs "speed: concepts run
-  concurrently" fails with or without my change (took 8.8 s here).
+Flow run (live, through tools/visual-flow.mjs, MF_JOBS_ROOT=jobs):
+- website-concept: 10 attempts; 9 refused by the flow's own gates (copy
+  ambition x3, council fields unlisted, suite facts from a record bug,
+  etc.); attempt 10 filed (USD 5.53). CD review ran, one send-back.
+- concept-preview: run 8 (NODE_USE_ENV_PROXY=1): 5 concepts
+  awaiting-owner, 5 prompt calls, 5 image calls, 0 judge calls, USD 0.76.
+  Pictures: jobs/mubinflow-ae-site/docs/concept-preview/council-N/
+  preview.png (N 1-5), prompt.txt beside each, record
+  docs/concept-preview.json, log lab/w-site-mubinflow/preview/run8.txt.
+  Hard check per concept: prompt gate no fault. No picture was judged.
+- CD sign-off of website-concept: NOT done (a hand-written approval
+  record was refused by the harness; the coded path for the seat's
+  sign-off is needed).
+
+Spend (spend/2026-12-21.jsonl, job INT-mubinflow-ae-site): about USD
+35.5 before the cap was raised to 42: concept-create 2.05, concept-edit
+1.65, website-concept 24.22, concept-preview 6.85 + 0.76 (runs 5 to 8).
+
+Timings: website-concept attempt about 25 to 27 min wall (CD create pass
+~10 min, each CD review 3 to 6 min, revision ~10 min); concept-preview
+run ~2 min.

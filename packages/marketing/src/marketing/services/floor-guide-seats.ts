@@ -6,9 +6,9 @@
 import type { MarketingCouncilMember } from "./council-types";
 
 /** The writer's model: the creative director's seat, on Claude. */
-export const MARKETING_FLOOR_WRITER_MODEL = "claude-sonnet-5-5";
+export const MARKETING_FLOOR_WRITER_MODEL = "claude-sonnet-5-6";
 /** The checker's model: always Opus, and never the writer's. */
-export const MARKETING_FLOOR_CHECKER_MODEL = "claude-opus-5-5";
+export const MARKETING_FLOOR_CHECKER_MODEL = "claude-opus-5-6";
 
 const CHEAP = /haiku|flash|[-_]lite|[-_]mini\b|nano/i;
 const GEMINI = /gemini|google/i;

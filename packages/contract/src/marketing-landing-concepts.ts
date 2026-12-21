@@ -119,6 +119,9 @@ export const MarketingWrittenConcept = MarketingLandingConcept.extend({
   fitBy: z.literal("creative-director"),
   /** Listed by the maker for each field it changed (am-14). */
   corrections: z.array(MarketingConceptCorrection).max(20).optional(),
+  /** The concept's angle, and the sector pattern it builds on (4xt). */
+  angle: marketingProse(300).optional(),
+  sectorPattern: marketingProse(120).optional(),
   /** How it differs from the other four (LEDGER 4rf). */
   distinct: MarketingConceptDistinct.optional(),
 });
@@ -235,8 +238,10 @@ export function checkConceptBreadth(approved: MarketingWrittenConcept[],
  * five approved. The idea stage checks no build rule. */
 export function checkConceptLoop(list: MarketingWrittenConcept[],
   comments: MarketingConceptComment[], whole: boolean, at: Path,
-  ctx: Ctx, kept?: MarketingBrandKept) {
-  if (whole && list.length < MARKETING_CONCEPTS_WRITTEN_MIN) {
+  ctx: Ctx, kept?: MarketingBrandKept, picked?: string) {
+  // the card path (4yg): the picked card alone, not five of eight
+  const five = whole && picked === undefined;
+  if (five && list.length < MARKETING_CONCEPTS_WRITTEN_MIN) {
     fail(ctx, at, `at least ${MARKETING_CONCEPTS_WRITTEN_MIN} concepts are `
       + `written, not ${list.length}`);
   }
@@ -247,9 +252,13 @@ export function checkConceptLoop(list: MarketingWrittenConcept[],
     checkOne(c, i, at, comments, ctx);
   });
   const approved = list.filter((c) => c.status === "approved");
-  if (whole) checkFiveDistinct(approved, at, ctx);
+  if (five) checkFiveDistinct(approved, at, ctx);
   else checkDesignsDistinct(approved, at, ctx);
-  checkConceptBreadth(approved, at, ctx, whole);
+  if (picked !== undefined && whole
+    && approved.map((c) => c.id).join() !== picked) {
+    fail(ctx, at, `exactly the picked concept ${picked} is approved`);
+  }
+  checkConceptBreadth(approved, at, ctx, five);
   if (kept !== undefined) {
     list.forEach((c, i) => {
       if (c.status !== "approved") return;

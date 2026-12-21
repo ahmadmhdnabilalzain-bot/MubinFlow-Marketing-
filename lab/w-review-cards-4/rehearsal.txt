@@ -1,0 +1,61 @@
+== 1. command-line card order: copy of the real order ==
+expansion                          -> next: website-concept
+concepts in the document: 1
+sign-off website-concept           -> next: website-concept-pictures
+MADE /tmp/cards-expand-ICoOBk/order/order.json: website-concept-pictures from the picked card, USD 0
+pictures filled by code: model code, USD 0
+website-concept-pictures           -> next: website-visuals
+RECORDED the motion choice static by owner
+motion choice: static              -> next: website-visuals
+picks on file: 1 (card-s-3)
+website-copy: marked signed by hand (no make step exists)
+website-visuals made (design card-s-3) -> next: website-design
+website-design made (design card-s-3) -> next: website-build
+screensDir and brandDir: set on the copy
+marked signed by hand: measurement-plan, website-brief
+website-build made (design card-s-3) -> next: approve
+review: the order waits at "approve"
+built page: build/index.html
+== 2. app card order: made-up paid order ==
+concept-cards                      -> next: card-preview
+card-preview                       -> next: pick
+app pick: taken; stored as the card pick card-p-4
+client picks a card                -> next: website-concept
+expansion                          -> next: website-concept
+concepts in the document: 1
+sign-off website-concept           -> next: website-concept-pictures
+MADE /tmp/cards-expand-ozhaAR/order/order.json: website-concept-pictures from the picked card, USD 0
+pictures filled by code: model code, USD 0
+website-concept-pictures           -> next: website-visuals
+RECORDED the motion choice static by client
+motion choice: static              -> next: website-visuals
+picks on file: 1 (card-p-4)
+website-copy: marked signed by hand (no make step exists)
+website-visuals made (design card-p-4) -> next: ready-to-judge
+sign-off website-visuals           -> next: website-design
+website-design made (design card-p-4) -> next: ready-to-judge
+sign-off website-design            -> next: website-build
+screensDir and brandDir: set on the copy
+marked signed by hand: measurement-plan, website-brief
+website-build made (design card-p-4) -> next: approve
+review: the order waits at "approve"
+built page: build/index.html
+== 3. five concepts: the same later steps ==
+five signed concepts               -> next: website-concept-pictures
+sign-off website-concept-pictures  -> next: pick
+RECORDED the owner's pick drum-glow
+owner picks among five             -> next: website-visuals
+RECORDED the motion choice static by owner
+motion choice: static              -> next: website-visuals
+picks on file: 1 (drum-glow)
+website-copy: marked signed by hand (no make step exists)
+website-visuals made (design drum-glow) -> next: website-design
+website-design made (design drum-glow) -> next: website-build
+screensDir and brandDir: set on the copy
+marked signed by hand: measurement-plan, website-brief
+website-build made (design drum-glow) -> next: approve
+review: the order waits at "approve"
+built page: build/index.html
+== 4. logo-only order: no concepts ==
+Test Files  1 passed (1); Tests  4 passed (4)
+real order unchanged: true

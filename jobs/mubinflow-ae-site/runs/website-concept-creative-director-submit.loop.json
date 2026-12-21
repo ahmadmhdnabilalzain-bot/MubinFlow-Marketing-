@@ -1,0 +1,24 @@
+{
+ "version": 1,
+ "job": "INT-mubinflow-ae-site:website-concept",
+ "kind": "text",
+ "service": "website",
+ "stage": "adjust",
+ "step": "submit",
+ "pool": {
+  "segments": [
+   {
+    "id": "website/rules",
+    "sha": "ba1b14529445df14"
+   },
+   {
+    "id": "website/order-steps",
+    "sha": "a7b395b6ded8bac4"
+   }
+  ]
+ },
+ "draftModel": "claude-sonnet-5-5",
+ "reviewModel": "claude-opus-5-5",
+ "model": "claude-sonnet-5-5",
+ "status": "filed-for-review"
+}

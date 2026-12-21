@@ -12,7 +12,9 @@ import { conceptGateFaults } from './lib/concept-gates.mjs';
 import { changeListFaults, changeListOf } from './lib/change-list.mjs';
 import { contextParts, orderAsk, orderContext, orderContextProblems }
   from './lib/order-context.mjs';
-import { makerShared, reviewTask } from './lib/make-concept.mjs';
+import {
+  makerShared, reviewContext, reviewTask,
+} from './lib/make-concept.mjs';
 import { NOT_ON_AN_ORDER, ORDER_CALL_SITES } from './lib/order-call-sites.mjs';
 import { signedIntakeProblems } from './lib/intake-gate.mjs';
 import { amendProblems } from './lib/visual-flow-amend.mjs';
@@ -104,7 +106,7 @@ test('4px: an approval seat call carries the order context (4rd)',
     let task = '';
     const call = async (r) => {
       task = r.task;
-      return { model: 'claude-opus-5-5', text: '{"verdict":"approve"}' };
+      return { model: 'claude-opus-5-6', text: '{"verdict":"approve"}' };
     };
     const run = (order) => seatAsk({ root, docOf: () => 'doc', call,
       order })({ kind: 'review', seat: 'creative-director',
@@ -149,8 +151,12 @@ test('4ol: the judge\'s input carries the context the maker\'s does, '
   for (const k of ['brief', 'study', 'talk', 'read', 'changes']) {
     assert.ok(m.includes(maker[k]) && j.includes(judge[k]), k);
   }
+  // the review's context is built in one place (am-40): the order
+  // context, whole, then the directions and the gates code applied
+  assert.ok(reviewContext(o, '').startsWith(orderContext(o)),
+    'the review reads the order');
   assert.ok(src('tools/lib/make-concept-run.mjs')
-    .includes('orderContext(order),'), 'the review reads the order');
+    .includes('reviewContext(order,'), 'the review is given it');
 });
 
 test('4py: what the client says is registered: the transcript is in '

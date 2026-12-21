@@ -24,8 +24,13 @@ const SIZE = 'small|tiny|little|simple|basic|modest|humble|limited|'
   + 'lightweight|starter|entry-level|budget|cheap|low-cost';
 const SIZED = new RegExp(`\\b(?:${SIZE})(?:[ ,]+(?:and |or )?(?:${SIZE})`
   + `)*[ ,]+(?:[\\w-]+ ){0,2}(?:${NOUNS})\\b`, 'gi');
+// a part of a page is small by design: "the mark is a small dot"
+const PARTS = 'dots?|marks?|labels?|icons?|gaps?|lines?|rules?|corners?|'
+  + 'radius|captions?|text|type|letters?|caps|screens?|buttons?|badges?|'
+  + 'arrows?|shadows?|motions?|movements?|steps?|chips?|tags?|figures?';
 const IS_SMALL = new RegExp('\\b(?:is|are|as|being|be|was)\\s+(?:just\\s+|'
-  + `only\\s+)?(?:an?\\s+)?(?:${SIZE})\\b`, 'gi');
+  + `only\\s+)?(?:an?\\s+)?(?:${SIZE})\\b(?!\\s+(?:[\\w-]+\\s+)?(?:${
+    PARTS})\\b)`, 'gi');
 const JUST_A = /\b(?:just|only|merely|simply) an? [\w-]+/gi;
 const LOWERS = [/good enough/i, /does(?:n't| not) (?:need|deserve)/i,
   /\b(?:no|not|n't) need (?:a |any |for )?(?:premium|top|high|pro)/i,
@@ -78,6 +83,14 @@ function hitsOf(re, line, cue) {
   return out;
 }
 
+/** The words around a refused phrase, to name the sentence (the run
+ * log shows what to reword); never more than 160 characters. */
+export function around(line, phrase) {
+  const at = Math.max(0, line.indexOf(phrase));
+  return line.slice(Math.max(0, at - 70), at + phrase.length + 70)
+    .replace(/\s+/g, ' ').trim();
+}
+
 /** Faults of one stretch of text that frames the client or the work as
  * small or lowers the bar. `where` names it. Audience lines exempt the
  * size words (not the lowered bar). */
@@ -97,7 +110,8 @@ export function sizeFaults(text, where = 'the text') {
     for (const f of new Set(found)) {
       out.push(`ambition: ${where} frames the client or the work as `
         + `small or lowers the bar ("${f.trim()}"); the vision is big `
-        + 'for every client, size changes scope never quality (4rb)');
+        + 'for every client, size changes scope never quality (4rb); '
+        + `the sentence: "${around(line, f)}"`);
     }
   }
   return out;

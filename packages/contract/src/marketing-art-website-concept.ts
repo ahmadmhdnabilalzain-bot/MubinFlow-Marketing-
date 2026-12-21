@@ -1,5 +1,6 @@
 import { z } from "zod";
 import { Lang, text } from "./primitives";
+import { MarketingStepId } from "./marketing-product-ids";
 import {
   marketingProse,
   marketingSection,
@@ -83,6 +84,9 @@ export const MarketingWebsiteConceptBody = z.strictObject({
   earlierSets: z.array(z.array(MarketingEarlierConcept).max(8)).max(1)
     .optional(),
   conceptReview: MarketingConceptReview,
+  /** The concept card the owner picked (LEDGER 4yg): the document then
+   * holds that one concept, not five. */
+  cardPick: z.strictObject({ id: MarketingStepId }).optional(),
   // The site-wide sections come from the chosen concept, after it is
   // chosen (LEDGER 4ll): they are written when the concept is signed.
   pageMap: marketingTable(Page, { min: 1 }).optional(),
@@ -101,7 +105,7 @@ export const MarketingWebsiteConcept = marketingArtifact(
   const rv = doc.body.conceptReview;
   const whole = signed;
   checkConceptLoop(doc.body.landingConcepts, doc.body.conceptComments,
-    whole, ["landingConcepts"], ctx, doc.body.brand);
+    whole, ["landingConcepts"], ctx, doc.body.brand, doc.body.cardPick?.id);
   if (whole && rv.job === "agency-only" && rv.bench === undefined) {
     ctx.addIssue({ code: "custom", path: ["body", "conceptReview", "bench"],
       message: "the five are judged blind beside the owner's five before "
@@ -147,4 +151,4 @@ export const MARKETING_WEBSITE_CONCEPT_SECTIONS = {
 
 /** Body keys that hold header facts and have no `## ` heading. */
 export const MARKETING_WEBSITE_CONCEPT_HEADER = ["brand",
-  "earlierSets"] as const;
+  "earlierSets", "cardPick"] as const;

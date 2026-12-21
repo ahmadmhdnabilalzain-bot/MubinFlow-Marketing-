@@ -616,20 +616,20 @@
  },
  "segments": {
   "website/studies": {
-   "files": 2760,
-   "bytes": 14681375
+   "files": 2763,
+   "bytes": 14695430
   },
   "logo-and-identity/studies": {
-   "files": 2256,
-   "bytes": 11258192
+   "files": 2257,
+   "bytes": 11259071
   },
   "social-content/studies": {
-   "files": 2524,
-   "bytes": 12921340
+   "files": 2527,
+   "bytes": 12935395
   },
   "social-campaigns/studies": {
-   "files": 2691,
-   "bytes": 13847934
+   "files": 2694,
+   "bytes": 13861989
   },
   "website/order-steps": {
    "files": 61,
@@ -657,51 +657,51 @@
   },
   "social-content/craft": {
    "files": 1606,
-   "bytes": 10557750
+   "bytes": 10557913
   },
   "social-campaigns/craft": {
    "files": 1692,
-   "bytes": 11156019
+   "bytes": 11156182
   },
   "website/craft": {
-   "files": 1732,
-   "bytes": 11299267
+   "files": 1734,
+   "bytes": 11301819
   },
   "logo-and-identity/craft": {
-   "files": 905,
-   "bytes": 6165000
+   "files": 906,
+   "bytes": 6166427
   },
   "seo-geo/craft": {
    "files": 951,
-   "bytes": 6605465
+   "bytes": 6605559
   },
   "ugc-photo-video/craft": {
    "files": 1502,
-   "bytes": 10192384
+   "bytes": 10192547
   },
   "website/rules": {
    "files": 31,
-   "bytes": 273128
+   "bytes": 274899
   },
   "ugc-photo-video/studies": {
-   "files": 985,
-   "bytes": 5524154
+   "files": 988,
+   "bytes": 5538209
   },
   "seo-geo/studies": {
-   "files": 830,
-   "bytes": 4564482
+   "files": 832,
+   "bytes": 4577799
   },
   "social-content/rules": {
    "files": 30,
-   "bytes": 243022
+   "bytes": 244793
   },
   "seo-geo/rules": {
    "files": 25,
-   "bytes": 194248
+   "bytes": 196019
   },
   "social-campaigns/rules": {
    "files": 28,
-   "bytes": 216032
+   "bytes": 217803
   },
   "website/review-bar": {
    "files": 242,
@@ -729,11 +729,11 @@
   },
   "logo-and-identity/rules": {
    "files": 28,
-   "bytes": 228071
+   "bytes": 229842
   },
   "ugc-photo-video/rules": {
    "files": 26,
-   "bytes": 192279
+   "bytes": 194050
   },
   "website/taste": {
    "files": 93,
@@ -764,9 +764,9 @@
   "LEDGER.md": [
    "Project Ledger",
    "The owner's decisions and standing instructions...",
-   "eb6db8c28313f98a",
+   "f98287fc75c10ef8",
    "rules",
-   240747
+   242132
   ],
   "docs": {
    "benchmarks": {
@@ -10784,7 +10784,7 @@
     "rules-in-force.md": [
      "Rules in force: the owner's ledger, one line each",
      "Generated from LEDGER.md by tools/build-pool.mj...",
-     "6dd15b1292fa084b",
+     "b82789c32e823d63",
      "order-steps",
      13679
     ]
@@ -11553,9 +11553,9 @@
     "product-policy-5.md": [
      "The product policy map, part 5",
      "Contact a client or regulator",
-     "e7c64b0e9ee52dc2",
+     "3afb5cd20b247200",
      "rules",
-     8927
+     8956
     ],
     "product-policy-6.md": [
      "The product policy map, part 6",
@@ -11574,16 +11574,16 @@
     "product-policy-8.md": [
      "The product policy map, part 8",
      "Service: always. Cadence: weekly.",
-     "f8ab3d08c6e7e45c",
+     "c625f83297396760",
      "rules",
-     8685
+     8561
     ],
     "product-policy-9.md": [
      "The product policy map, part 9",
      "Service: website. Cadence: once.",
-     "a2c35e3abc294674",
+     "d349cbdced25207d",
      "rules",
-     3449
+     3825
     ],
     "product-policy.md": [
      "The product policy map",
@@ -11899,9 +11899,9 @@
    "mistakes-of-agents.json": [
     "mistakes-of-agents.json",
     "\"Every mistake an agent makes is fixed in code...",
-    "b8be2d7b3d5fed1b",
+    "ab588cdea907f67c",
     "rules",
-    22827
+    24317
    ],
    "pre-make.json": [
     "pre-make.json",
@@ -13654,7 +13654,7 @@
      "run-the-arabic-gate.md": [
       "Run the Arabic gate (no native reviewer)",
       "Verified: 2026-12-14",
-      "9dfeaf827c2ae1c3",
+      "344b42c0b91257cd",
       "craft",
       6779
      ],
@@ -19649,7 +19649,7 @@
      "average-agent-work.md": [
       "Agent work, stored figures",
       "Read 2026-12-14. Use for part one of a quote",
-      "48149929ed5a284e",
+      "a7d7e62d2fa7b1b5",
       "craft",
       4548
      ],
@@ -19768,9 +19768,9 @@
      "rate-card.md": [
       "Rate card",
       "Rates read: 2026-12-14 (earlier readings kept a...",
-      "30c7af670bcb1e32",
-      "craft",
-      12368
+      "6ab323e7f1352248",
+      "studies",
+      12438
      ],
      "resolution-and-resizes.md": [
       "Resolution, 4K and resizes",
@@ -19803,7 +19803,7 @@
      "service-costs.md": [
       "Service costs, full scope, dearest model",
       "Use when a service other than the two social pa...",
-      "7d9fecd03136c21a",
+      "8bfde246d460ba45",
       "craft",
       13436
      ],
@@ -19838,14 +19838,14 @@
      "token-budgets.md": [
       "Token counts",
       "Use to size Claude cost for each agent run. Tok...",
-      "8978aa053476a25b",
+      "dd332f590b824781",
       "craft",
-      7560
+      7584
      ],
      "two-part-costing.md": [
       "Two-part costing",
       "Use on every sheet (owner, LEDGER 4hg). The cos...",
-      "e69b3bb9eae78ab6",
+      "e85ae1e267efbf69",
       "craft",
       6788
      ],
@@ -20278,9 +20278,9 @@
     "SKILL.md": [
      "Creative Director",
      "Rival bar: above every named reference (4mw, 4n...",
-     "3fe45343a96f2188",
+     "5b4fd9db8809c65c",
      "craft",
-     15548
+     15618
     ],
     "ambition-index.md": [
      "Ambition first: direction that aims at the best",
@@ -20410,6 +20410,13 @@
       "0b2c40ec7bb91fbf",
       "studies",
       4417
+     ],
+     "zahra-concept-cards.md": [
+      "Concept cards (`concept-cards`)",
+      "Twelve cards were drafted; the gates dropped th...",
+      "4f2c16c51f5bad61",
+      "studies",
+      879
      ]
     },
     "frameworks": {
@@ -21191,7 +21198,7 @@
      "review-decision.md": [
       "Playbook: review creative and sign off or decline",
       "Verified: 2026-12-14",
-      "c9293f49cef443d3",
+      "0dd2ce5e4a6da2e3",
       "craft",
       8276
      ],
@@ -21245,6 +21252,13 @@
       "044e022356e5b4b1",
       "craft",
       4667
+     ],
+     "concept-cards.md": [
+      "Template: concept-cards",
+      "The card step of a website order (`LEDGER.md` 4...",
+      "f71d19a199c43113",
+      "craft",
+      1263
      ],
      "council-record.md": [
       "Template: council-record",
@@ -25942,9 +25956,9 @@
     "SKILL.md": [
      "Generation Specialist",
      "You turn a signed `production-plan` into a `gen...",
-     "8bdcf00b206db16f",
+     "6bf1bb1c3fa20235",
      "craft",
-     13496
+     13565
     ],
     "checklists": {
      "before-submit.md": [
@@ -26060,6 +26074,13 @@
       "0053b6431be954f8",
       "studies",
       2854
+     ],
+     "zahra-card-preview.md": [
+      "Card previews (`card-preview`)",
+      "Both pictures passed the fact reader on the fir...",
+      "d0659b5348e3ec06",
+      "studies",
+      738
      ],
      "zahra-concept-preview.md": [
       "Concept previews (`concept-preview`)",
@@ -26682,6 +26703,13 @@
      12687
     ],
     "templates": {
+     "card-preview.md": [
+      "Template: card-preview",
+      "The picture step of the card path (`LEDGER.md`...",
+      "35b3446b3ce26bf5",
+      "craft",
+      1126
+     ],
      "concept-preview.md": [
       "Template: concept-preview",
       "The preview step of a website order (`LEDGER.md...",

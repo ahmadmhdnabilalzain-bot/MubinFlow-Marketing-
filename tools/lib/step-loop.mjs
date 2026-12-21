@@ -1,6 +1,7 @@
 // The review loop of a website step (LEDGER 4kf): a step is done only
 // when every blocking point is closed by a reviewer, with an answer,
 // and its record names the order file version it read (LEDGER 4kh).
+import { CONCEPT_COUNT } from './concept-set.mjs';
 import { designProblems } from './concept-breadth.mjs';
 import { internalOf, split } from './client-lines.mjs';
 import { sectionProblems } from './step-sections.mjs';
@@ -52,7 +53,7 @@ export const PICTURE_STEPS = [
   'website-motion',
 ];
 export const PICTURE_APPROVER = seatFor(MATRIX, 'website-design');
-export const CONCEPT_COUNT = 5;
+export { CONCEPT_COUNT };
 const NOT_APPROVERS = [...PERSON_WORDS];
 
 /** Why a step cannot start: a step it needs is not signed off. */
@@ -100,12 +101,12 @@ export function distinctProblems(list) {
 }
 
 /** Why a set of concepts is not five distinct ones; [] otherwise. */
-export function conceptProblems(concepts) {
+export function conceptProblems(concepts, count = CONCEPT_COUNT) {
   const items = list(concepts);
   const out = [];
-  if (items.length !== CONCEPT_COUNT) {
+  if (items.length !== count) {
     out.push(`concepts: ${items.length}, a landing page has ` +
-      `${CONCEPT_COUNT}`);
+      `${count}`);
   }
   return [...out, ...distinctProblems(items)];
 }
@@ -121,9 +122,12 @@ export const CITED = ['client-brief', 'assessment-website',
   'product-screen-inventory'];
 
 /** No concept and no picture without the signed chain, ours included. */
-export function chainProblems(step, signed, scenario = 'new') {
+export function chainProblems(step, signed, scenario = 'new',
+  cards = false) {
   const have = new Set(signed);
-  return (scenario === 'upgrade' ? UPGRADE_CHAIN : CHAIN)
+  // a card order has no council: its chain is the brief (and the study)
+  const chain = scenario === 'upgrade' ? UPGRADE_CHAIN : CHAIN;
+  return chain.filter((c) => !(cards && c === 'council-record'))
     .filter((c) => !have.has(c))
     .map((c) => `${step}: the signed chain lacks ${c}`);
 }

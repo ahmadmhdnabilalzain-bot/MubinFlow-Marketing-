@@ -1,0 +1,71 @@
+# Concept sheet: MubinFlow
+
+You write short concept cards for the first screen of a website. Nothing else is asked of you.
+
+## The business
+MubinFlow is an all-in-one business solution, built sector by sector. Where most business software sells separate modules (sales, marketing, accounts), each MubinFlow product is a complete system for one sector, covering everything a business in that sector needs. {product:2} covers everything a company's marketing needs; {product:1} covers everything an insurance brokerage needs.
+Sector: software.
+
+## The offer: every card carries every product, by slot
+{product:1} = MubinFlow - Insurance Brokers; {status:1} = Live
+{product:2} = MubinFlow - Marketing; {status:2} = Live
+{action:primary} = Start Marketing
+{action:secondary} = Book a demo
+{brand} = MubinFlow
+2 products in all. Write the slot, never the name.
+
+## The audience
+UAE businesses of every company size
+
+## The first screen must
+Show the product itself as the hero and the whole offer at once, and lead to the actions above.
+{product:1} goes to a contact form (demo or inquiry); {product:2} goes straight into the client app, where prices are seen; no prices appear anywhere on the site
+
+## Kept brand
+Colours: #10151C, #232B36, #F4F6F8, #434C59, #5B6471, #AEB7C4, #F7C948. Use only these.
+Fonts are chosen by us.
+
+## Real assets on file
+Brand marks on file: 5 (wordmark in ink and paper, icons); code places them, never draw one.
+Real product screens on file (8): broker home; broker insurance; client claims; client cover; client home; company fleet; company medical; company overview. A first screen may show them; never draw a screen.
+
+## Sector patterns (a visitor expects to see first)
+- suite-first: the whole family of products at once, each with its own mark and action
+- industry-led: the sectors served, each named, before any feature
+- product-catalogue: a list or grid of products, each a card with a screen and an action
+- proof-wall: evidence first: real screens and made work, as made
+- authority-badge: who stands behind it and why to trust it, said plainly
+- ai-front-door: a smart, assistant-style entry: ask for what you need or choose it
+
+## Rivals the buyer also sees (read on their home pages, 2026-12-21)
+- Salesforce: Hero is "The #1 AI CRM" with a customer-story strip; the family appears below as product sections around one platform.
+- Microsoft Dynamics 365: Hero is "Agentic CRM and ERP"; the family is split into CRM and ERP product groups, each carried by named customer stories with figures.
+- SAP: Hero is one big idea ("the Autonomous Enterprise") with an AI assistant front and centre; products come after it as one platform and a what's-new feed.
+- HubSpot: One headline for the whole family ("all on one platform"), then one hub per function (marketing, sales, service) each with its own screen.
+- Adobe: Hero is "Orchestrate every experience" with an ask-me concierge that finds the right product; the products follow as a finder.
+- Vertafore: Insurance-only: the hero says the industry runs on it, then splits the family by role (agencies, MGAs, carriers), each with its own software.
+Be different from all of them. Never copy them, never name them on the page.
+
+## The client's taste
+Reference style (premium product presentation, polished motion). Ultra-luxury, minimal, calm modern motion; offer clear in seconds.
+Craft benchmark: horizonx.so. A benchmark for scrolling and UI only, not a rival.
+
+## Limits (checked by code on every card)
+- [card-facts, 4yg] Every fact is a slot: product names, marks, the brief's actions and the client's name are written `{product:N}`, `{status:N}`, `{action:primary}`, `{action:secondary}`, `{brand}`; a year, a web address, a licence or a copyright line is never typed.
+- [card-ai-word, 4yb] The word "AI" is never the headline idea or the emphasis of a card, and appears only where a sentence says a product integrates with AI tools; "smart" leads.
+- [card-ambition, 4rb] No line frames the client or the work as small, modest, simple, basic or limited, or lowers the bar.
+- [card-sector-pattern, 4xt] A card's `sectorPattern` begins with one of the sheet's patterns, word for word, then a colon and why it fits. Limits and lists: sector patterns: suite-first, industry-led, product-catalogue, proof-wall, authority-badge, ai-front-door.
+- [card-live-only, 4ya] When the record holds only live products, a card shows those products alone: nothing later, no count of more to come.
+- [card-coverage, 4xs] Every card carries every product of the brief, and its `firstScreen` names every product slot. Limits and lists: brief products, as slots: {product:1}, {product:2}.
+- [card-whole-offer, 4xr] A card presents the whole offer: its headline and idea speak for the family, and a feature of one product is said of that product by its slot.
+- [card-design, am-23] Every text colour in `look` is written `#RRGGBB on #RRGGBB`, meets the contrast below, and every colour is one the client kept. Limits and lists: contrast, at least: 4.5:1.
+- [card-copy, 4qm] On our own site, the headline and lead read as a first screen: a word for the offer, the audience or the outcome. Limits and lists: headline words: 3 to 12; lead words: 12 to 35.
+
+## Card format
+Write four cards. Each has exactly seven fields, about 150 words in all:
+- idea: a name and the angle, one line
+- firstScreen: what a visitor sees in three seconds, naming which real asset is in view and where
+- headline, lead: the words on the first screen
+- look: colour roles from the kept palette as `#RRGGBB on #RRGGBB`, type, material
+- motion: one signature movement
+- sectorPattern: one pattern name from the list, a colon, why it fits

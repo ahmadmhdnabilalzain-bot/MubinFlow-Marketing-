@@ -20,6 +20,8 @@
 //   node tools/visual-flow.mjs reintake <order.json> --intake <signed>
 //     (LEDGER 4pr: the client changed the list after confirming; only
 //     before any step is recorded; the old intake is kept superseded)
+//   node tools/visual-flow.mjs screens <order.json> --dir <folder>
+//     (files the folder's product screens as intake uploads; no call)
 //   node tools/visual-flow.mjs ask <order.json> --question <q.json>
 //     (an agent's question for the client: {question, why, options?,
 //     blocking, needs, by}; one bilingual message is queued; a blocking
@@ -93,11 +95,21 @@
 //     client gets only the watermarked preview until the order is paid
 //     and approved; LEDGER 4mg: no picture is shown to the client or the
 //     owner before its concept passed the floor gate)
+import { withUsage } from './lib/usage.mjs';
 import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { trailProblems } from './lib/approval-gate.mjs';
 import { approveCommand } from './lib/approve-command.mjs';
+import { onCardPath } from './lib/card-path.mjs';
+import { countsOf } from './lib/concept-expand.mjs';
+import {
+  benchOfFive, cardDesignFaults, conceptDocFaults, conceptSetFaults,
+  withCardPick,
+} from './lib/concept-set.mjs';
+import { cardsExpandCommand } from './lib/cards-expand-command.mjs';
+import { cardsCommand } from './lib/cards-command.mjs';
+import { cardsPreviewCommand } from './lib/card-preview-command.mjs';
 import { loadLifecycle } from './lib/split.mjs';
 import {
   PICTURE_STEPS, approvalProblems, chainProblems, chosenProblems,
@@ -111,11 +123,15 @@ import { init } from './lib/visual-flow-init.mjs';
 import { reintake } from './lib/visual-flow-reintake.mjs';
 import { amendCommand } from './lib/visual-flow-amend.mjs';
 import { materialCommand } from './lib/visual-flow-material.mjs';
+import { screensCommand } from './lib/visual-flow-screens.mjs';
+import { legalCommand } from './lib/visual-flow-legal.mjs';
 import { clientCommand } from './lib/client-flow-commands.mjs';
 import { holdProblems } from './lib/order-holds.mjs';
 import { payHolds } from './lib/pay-first.mjs';
 import { spendCommand } from './lib/spend-rule.mjs';
 import { standInCommand } from './lib/stand-in-command.mjs';
+import { ownerJudges } from './lib/judge-by.mjs';
+import { ownerPickCommand } from './lib/owner-pick.mjs';
 import { ownerAnswerCommand } from './lib/owner-answer-command.mjs';
 import {
   logo, motion, pick,
@@ -174,13 +190,15 @@ export function refusals(order, rec, doc, needs, producer, row) {
     r.artifact !== rec.artifact);
   const out = [...gateProblems(rec, { orderVersion: order.orderVersion,
     businessRead: order.businessRead, agents,
-    businessVersion: order.businessRead?.version }),
+    businessVersion: order.businessRead?.version,
+    cardPicked: Boolean(order.ownerPick?.card) }),
   ...judgementProblems(approves(rec, doc) ? { ...rec, judgement: true } : rec,
     readText),
   ...sectorReadyProblems(order), ...payHolds(order, rec.artifact),
   ...startProblems(rec.artifact, order.signed, needs),
     ...(rec.artifact === 'council-record' ? []
-      : chainProblems(rec.artifact, order.signed, order.scenario)),
+      : chainProblems(rec.artifact, order.signed, order.scenario,
+        onCardPath(order))),
     ...onlyWhenProblems(rec.artifact, row, order),
     ...brandStartProblems(rec.artifact, row, order),
     ...(rec.artifact === 'council-record' && !doc?.preflight
@@ -199,17 +217,25 @@ export function refusals(order, rec, doc, needs, producer, row) {
     ...(rec.artifact === 'website-concept' && rec.kind === 'sign-off'
       && order.job === 'agency-only'
       ? signoffPreviewProblems(order, doc?.body) : [])];
+  if (rec.artifact === 'website-concept-pictures' && doc) {
+    out.push(...conceptSetFaults(order, doc.body));
+  }
+  if (rec.artifact === 'website-concept' && rec.kind === 'sign-off'
+    && doc) {
+    out.push(...conceptDocFaults(order, doc.body));
+  }
+  out.push(...cardDesignFaults(order, rec));
   const whole = rec.artifact === 'website-concept'
     && order.job === 'agency-only';
   if (rec.kind !== 'sign-off' && !whole) return out;
   out.push(...doneProblems(rec));
   if (rec.artifact === 'website-concept') {
     out.push(...conceptLoopProblems(doc?.body, { whole: true,
-      job: order.job, brand: brandKept(order),
+      job: order.job, counts: countsOf(order), brand: brandKept(order),
       suite: suiteRecordOf(order) }),
     ...citeProblems(doc?.body, order.signed),
     ...conceptReviewProblems(doc?.body, order.job));
-    if (order.job === 'agency-only') {
+    if (order.job === 'agency-only' && benchOfFive(order)) {
       out.push(...benchProblems(doc?.body?.conceptReview?.bench, readText));
     }
   }
@@ -217,7 +243,8 @@ export function refusals(order, rec, doc, needs, producer, row) {
     out.push(...designBrandProblems(doc?.body, brandKept(order)));
   }
   if (rec.artifact === 'website-concept-pictures') {
-    out.push(...conceptProblems(doc?.body?.concepts),
+    out.push(...conceptProblems(doc?.body?.concepts,
+      countsOf(order).approved),
       ...pagePictureProblems(doc?.body?.pictures),
       ...chosenProblems(doc?.body));
   }
@@ -232,6 +259,19 @@ export function needsOf(step, order) {
     .find((a) => a.id === step);
   return { needs: heldNeeds(life, order), row: life,
     producer: made?.producer };
+}
+
+/** The order with a record that passed its gates filed on it. */
+export function filed(order, rec, doc) {
+  order.records.push(rec);
+  if (rec.kind === 'sign-off') order.signed.push(rec.artifact);
+  if (rec.artifact !== 'website-concept-pictures') return order;
+  if (doc) {
+    order.pictures = doc.body?.pictures?.length ?? 0;
+    order.shortlist = shortlistOf(doc.body);
+  }
+  // the card pick is the pick among these pictures (4yg)
+  return withCardPick(order);
 }
 
 function step(file, recFile, opts) {
@@ -254,13 +294,7 @@ function step(file, recFile, opts) {
     process.exitCode = 1;
     return;
   }
-  order.records.push(rec);
-  if (rec.artifact === 'website-concept-pictures' && doc) {
-    order.pictures = doc.body?.pictures?.length ?? 0;
-    order.shortlist = shortlistOf(doc.body);
-  }
-  if (rec.kind === 'sign-off') order.signed.push(rec.artifact);
-  write(file, order);
+  write(file, filed(order, rec, doc));
   console.log(`RECORDED ${rec.artifact} ${rec.kind} by ${rec.role}`);
 }
 
@@ -269,7 +303,8 @@ async function build(file, recFile) {
   const rec = read(recFile);
   const { needs, row } = needsOf('website-build', order);
   const bad = [...startProblems('website-build', order.signed, needs),
-    ...payProblems(row, order), ...seoGeoRefusals(rec, file)];
+    ...payProblems(row, order), ...seoGeoRefusals(rec, file),
+    ...cardDesignFaults(order, rec)];
   // 4tc: the lab vitals run, only on a build that passed every gate
   if (bad.length === 0) bad.push(...await vitalsRefusals(rec, file));
   if (bad.length > 0) {
@@ -322,14 +357,20 @@ export async function main(argv) {
   const makeRecord = ['step', 'build'].includes(cmd)
     && read(rec).kind === 'make';
   if (!makeRecord && !['init', 'paid', 'next', 'reintake', 'make',
-    'signoff', 'amend', 'material', 'spend', 'stand-in', 'approve',
-    'owner-answer', ...CLIENT_TALK]
+    'signoff', 'amend', 'material', 'screens', 'legal', 'spend',
+    'stand-in', 'approve', 'cards', 'cards-preview', 'cards-expand',
+    'owner-answer', 'owner-pick', 'pick', 'motion', ...CLIENT_TALK]
     .includes(cmd)) {
     // a hold is a refusal with its reason, never a throw: a job that
     // met it waits, it is not killed (WL-8)
     try {
-      await ensureReferences({ pack: ['creative-director'],
+      // the hold reads the order from the job's folder: name the job
+      const at = argv.indexOf('--job-number');
+      const job = at >= 0 ? argv[at + 1] : undefined;
+      const check = () => ensureReferences({ pack: ['creative-director'],
         guidelines: true, evidence: true });
+      await (job ? withUsage({ job, step: cmd, service: 'website',
+        root: process.env.MF_JOBS_ROOT }, check) : check());
     } catch (e) {
       console.log(`REFUSED held: ${cmd}: ${e.message}`);
       process.exitCode = 1;
@@ -337,8 +378,11 @@ export async function main(argv) {
     }
   }
   const opts = {};
-  const args = ['init', 'paid', 'next', 'reintake', 'council',
-    'amend', 'material', 'spend', 'stand-in', ...CLIENT_TALK, ...NO_FILE]
+  const args = ['init', 'paid', 'next', 'reintake', 'council', 'cards',
+    'cards-preview', 'cards-expand', 'amend', 'material', 'screens',
+    'legal', 'spend',
+    'stand-in', ...CLIENT_TALK,
+    ...NO_FILE]
     .includes(cmd) ? [rec, ...rest] : rest;
   for (let i = 0; i < args.length;) {
     const flag = args[i]?.startsWith('--');
@@ -354,13 +398,28 @@ export async function main(argv) {
   else if (CLIENT_TALK.includes(cmd)) {
     await clientCommand(cmd, file, opts, { read, write });
   }
+  else if (cmd === 'cards') await cardsCommand(file, opts, { read });
+  else if (cmd === 'cards-preview') {
+    await cardsPreviewCommand(file, opts, { read });
+  }
+  else if (cmd === 'cards-expand') {
+    await cardsExpandCommand(file, opts,
+      { read, write, needsOf, agents, root, refusals });
+  }
   else if (cmd === 'amend') await amendCommand(file, opts, { read, write });
   else if (cmd === 'material') {
     await materialCommand(file, opts, { read, write });
   }
+  else if (cmd === 'screens') {
+    await screensCommand(file, opts, { read, write });
+  }
+  else if (cmd === 'legal') await legalCommand(file, opts, { read, write });
   else if (cmd === 'spend') await spendCommand(file, opts, { read, write });
   else if (cmd === 'stand-in') {
     await standInCommand(file, opts, { read, write });
+  }
+  else if (cmd === 'owner-pick') {
+    await ownerPickCommand(file, rec, opts, { read, write });
   }
   else if (cmd === 'owner-answer') {
     await ownerAnswerCommand(file, { ...opts, answers: rec }, { read, write });

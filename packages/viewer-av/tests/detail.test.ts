@@ -56,7 +56,7 @@ describe("asking for the detail of a local file", () => {
     const q = ask.seen[0]!;
     expect(q.parts.some((p) => p.type === "image")).toBe(false);
     expect(q.prompt).toContain(JSON.stringify(DETAIL_SCHEMA));
-    expect(q.model).toBe("claude-opus-5-5");
+    expect(q.model).toBe("claude-opus-5-6");
   });
   it("says why when the reply is not the shape", async () => {
     const r = await askDetail(clipFile(),

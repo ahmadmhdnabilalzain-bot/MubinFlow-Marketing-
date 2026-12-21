@@ -26,6 +26,10 @@ import {
 } from './lib/concept-testkit.mjs';
 import { previewed } from './lib/preview-flowkit.mjs';
 
+// These tests stand in a maker that submits faults unchecked, to prove the
+// host's own gates still judge it (am-40: a real one checks first).
+process.env.MAKE_TEST_UNCHECKED = '1';
+
 test('am-12: the five carry the kept palette and the logo by ground',
   async () => {
     const m = await import('../packages/marketing/src/marketing/index.ts');
@@ -224,8 +228,8 @@ test('no council run, no concept', async () => {
   write(w.file, { ...read(w.file), councilRun: saved });
 });
 
-test('a document that changes a council concept is revised once, then '
-  + 'refused; nothing is filed', async () => {
+test('a document that changes a council concept is revised three times, '
+  + 'then refused; nothing is filed', async () => {
   const w = await prepare('twist');
   const kept = await keptOf();
   const twist = (b) => {
@@ -236,7 +240,7 @@ test('a document that changes a council concept is revised once, then '
   const { ask, seen } = scriptedAsk();
   const again = versioned(good(w, kept, twist));
   const r = await make(w, {}, inOrder(makerSession(again),
-    makerSession(again)), ask);
+    makerSession(again), makerSession(again), makerSession(again)), ask);
   assert.equal(r.code, 1, r.out);
   assert.match(r.out, /make-out-of-step: .*headline is not the council's/);
   assert.equal(read(w.file).records.filter((x) =>
@@ -290,7 +294,7 @@ test('a gate fault is revised once and the document then stands, '
   assert.match(usage, /"step":"website-concept"/);
   assert.match(usage, /"step":"concept-bench"/);
   const review = fs.readFileSync(rec.reviewFile, 'utf8');
-  assert.match(review, /^Model: claude-opus-5-5$/m);
+  assert.match(review, /^Model: claude-opus-5-6$/m);
   assert.equal(nextStep(order, true, (f) => read(f)).step,
     'concept-preview', '4qe: the previews come before the go');
 });

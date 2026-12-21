@@ -28570,6 +28570,86 @@
    "kinds": "all"
   },
   {
+   "id": "L-4yp",
+   "source": {
+    "ledger": "4yp",
+    "file": "LEDGER.md"
+   },
+   "words": [
+    "\"So from now on, any new subsession you want to open, you ",
+    "can use Sonnet 5.6 instead of 5.5.\""
+   ],
+   "applies": [
+    "flow"
+   ],
+   "check": "code",
+   "evidence": [
+    "tools/rules-u08.test.mjs"
+   ],
+   "kinds": "all"
+  },
+  {
+   "id": "L-4yq",
+   "source": {
+    "ledger": "4yq",
+    "file": "LEDGER.md"
+   },
+   "words": [
+    "\"Allow this one review\""
+   ],
+   "applies": [
+    "flow"
+   ],
+   "check": "code",
+   "evidence": [
+    "tools/review-lift.test.mjs",
+    "tools/cards-expand.test.mjs"
+   ],
+   "kinds": "all"
+  },
+  {
+   "id": "L-4yr",
+   "source": {
+    "ledger": "4yr",
+    "file": "LEDGER.md"
+   },
+   "words": [
+    "\"and the same for Opus. Whoever was on 5.5, make him 5.6.\""
+   ],
+   "applies": [
+    "flow"
+   ],
+   "check": "review",
+   "reasonKey": "open",
+   "reason": [
+    "no code check fails on a breach yet (ledger map: partial). ",
+    "every agent file and default on 5.6; price rows of 5.5 ",
+    "kept a test that fails on a 5.5 Sonnet or Opus for a new ",
+    "run"
+   ],
+   "kinds": "all"
+  },
+  {
+   "id": "L-4ys",
+   "source": {
+    "ledger": "4ys",
+    "file": "LEDGER.md"
+   },
+   "words": [
+    "\"dont put limits on cost. we still didnt launch and i ",
+    "wanna know exactly what is going on.\""
+   ],
+   "applies": [
+    "flow",
+    "copy"
+   ],
+   "check": "code",
+   "evidence": [
+    "tools/claude-uncapped.test.mjs"
+   ],
+   "kinds": "all"
+  },
+  {
    "id": "am-1",
    "source": {
     "ledger": "4pt",
@@ -29351,6 +29431,50 @@
     "tools/browser-fn.test.mjs"
    ],
    "kinds": "social-content social-campaigns ugc-photo-video"
+  },
+  {
+   "id": "am-39",
+   "source": {
+    "ledger": "4pt",
+    "file": "org/mistakes-of-agents.json"
+   },
+   "words": [
+    "The website-concept gate checks the order's sector-pattern ",
+    "list, but the maker's task said only \"one of the order's ",
+    "list\" and never printed it, so the creative director ",
+    "invented a pattern name and five concepts were refused ",
+    "(4xt)."
+   ],
+   "applies": [
+    "flow"
+   ],
+   "check": "code",
+   "evidence": [
+    "tools/gate-lists-fed.test.mjs"
+   ],
+   "kinds": "all"
+  },
+  {
+   "id": "am-40",
+   "source": {
+    "ledger": "4pt",
+    "file": "org/mistakes-of-agents.json"
+   },
+   "words": [
+    "An agent could not see a step's gates before it submitted: ",
+    "the host's gates ran only after its session ended and the ",
+    "tool told shape faults eight at a time, so the creative ",
+    "director learnt each rule by being refused for it (12 ",
+    "attempts; the last runs submitted 4 and 5 times each)."
+   ],
+   "applies": [
+    "flow"
+   ],
+   "check": "code",
+   "evidence": [
+    "tools/converge.test.mjs"
+   ],
+   "kinds": "all"
   }
  ]
 }

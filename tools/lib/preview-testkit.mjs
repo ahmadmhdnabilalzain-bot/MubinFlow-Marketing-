@@ -61,7 +61,7 @@ export function facts(order = {}, change = {}) {
   const docs = fs.mkdtempSync(path.join(os.tmpdir(), 'preview-'));
   const wordmark = path.join(docs, 'wordmark.png');
   fs.writeFileSync(wordmark, PNG);
-  return { order, opts: {}, root: ROOT, docs, model: 'claude-sonnet-5-5',
+  return { order, opts: {}, root: ROOT, docs, model: 'claude-sonnet-5-6',
     system: 'system', shared: 'shared', context: 'context',
     suite: undefined, m: change.m, sector: 'food', job: 'INT-test',
     tmp: fs.mkdtempSync(path.join(os.tmpdir(), 'cap-')),

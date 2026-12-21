@@ -369,6 +369,12 @@
    ]
   },
   {
+   "why": "card path stage 1 (4yg): metered; the cards' own loop is stage 2",
+   "files": [
+    "tools/lib/cards-command.mjs"
+   ]
+  },
+  {
    "why": "make-concept passes: metered; not yet via generate()",
    "files": [
     "tools/lib/concept-wire.mjs"
@@ -465,6 +471,12 @@
    "why": "live proof of an order; its shots go through the flow's ports",
    "files": [
     "tools/social-doors-live.mjs"
+   ]
+  },
+  {
+   "why": "reads a finished card picture and reports faults",
+   "files": [
+    "tools/lib/card-preview-command.mjs"
    ]
   }
  ]

@@ -1,0 +1,24 @@
+ESTIMATE concept-preview (USD, from tools/lib/usage-prices.json): a prompt 0.19, an image 0.08, a judgement 0.11; 5 concepts at worst (two rounds each, a prompt written twice a round): 5.67
+usage refused: fal calls need NODE_USE_ENV_PROXY=1 (Node's fetch does not use the proxy, so the proxy cannot add the fal key); set it and run the tool again
+  [1/5] council-4: held (USD 0.1064)
+usage refused: fal calls need NODE_USE_ENV_PROXY=1 (Node's fetch does not use the proxy, so the proxy cannot add the fal key); set it and run the tool again
+  [2/5] council-3: held (USD 0.1165)
+usage refused: fal calls need NODE_USE_ENV_PROXY=1 (Node's fetch does not use the proxy, so the proxy cannot add the fal key); set it and run the tool again
+  [3/5] council-1: held (USD 0.1171)
+usage refused: fal calls need NODE_USE_ENV_PROXY=1 (Node's fetch does not use the proxy, so the proxy cannot add the fal key); set it and run the tool again
+  [4/5] council-5: held (USD 0.1212)
+usage refused: fal calls need NODE_USE_ENV_PROXY=1 (Node's fetch does not use the proxy, so the proxy cannot add the fal key); set it and run the tool again
+  [5/5] council-2: held (USD 0.127)
+SUMMARY concept-preview: 0 of 5 passed, 0 awaiting the owner; 5 prompt, 0 image, 0 judge calls; USD 0.5882 (estimate 1.8884, hard stop 5.6651)
+  HELD council-1 after 1 round(s): the call failed: image call failed: usage refused: fal calls need NODE_USE_ENV_PROXY=1 (Node's fetch does not use the proxy, so the proxy cannot add the fal key); set it and run the tool again; nothing was sent
+  HELD council-2 after 1 round(s): the call failed: image call failed: usage refused: fal calls need NODE_USE_ENV_PROXY=1 (Node's fetch does not use the proxy, so the proxy cannot add the fal key); set it and run the tool again; nothing was sent
+  HELD council-3 after 1 round(s): the call failed: image call failed: usage refused: fal calls need NODE_USE_ENV_PROXY=1 (Node's fetch does not use the proxy, so the proxy cannot add the fal key); set it and run the tool again; nothing was sent
+  HELD council-4 after 1 round(s): the call failed: image call failed: usage refused: fal calls need NODE_USE_ENV_PROXY=1 (Node's fetch does not use the proxy, so the proxy cannot add the fal key); set it and run the tool again; nothing was sent
+  HELD council-5 after 1 round(s): the call failed: image call failed: usage refused: fal calls need NODE_USE_ENV_PROXY=1 (Node's fetch does not use the proxy, so the proxy cannot add the fal key); set it and run the tool again; nothing was sent
+  NONE PASSED: the step is not signed; the next step decides; no image was made
+  council-1: held (the call failed: image call failed: usage refused: fal calls need NODE_USE_ENV_PROXY=1 (Node's fetch does not use the proxy, so the proxy cannot add the fal key); set it and run the tool again; nothin)
+  council-2: held (the call failed: image call failed: usage refused: fal calls need NODE_USE_ENV_PROXY=1 (Node's fetch does not use the proxy, so the proxy cannot add the fal key); set it and run the tool again; nothin)
+  council-3: held (the call failed: image call failed: usage refused: fal calls need NODE_USE_ENV_PROXY=1 (Node's fetch does not use the proxy, so the proxy cannot add the fal key); set it and run the tool again; nothin)
+  council-4: held (the call failed: image call failed: usage refused: fal calls need NODE_USE_ENV_PROXY=1 (Node's fetch does not use the proxy, so the proxy cannot add the fal key); set it and run the tool again; nothin)
+  council-5: held (the call failed: image call failed: usage refused: fal calls need NODE_USE_ENV_PROXY=1 (Node's fetch does not use the proxy, so the proxy cannot add the fal key); set it and run the tool again; nothin)
+RECORDED concept-preview make by generation-specialist: 0 of 5 passed (USD 0.5882); jobs/mubinflow-ae-site/docs/concept-preview.json

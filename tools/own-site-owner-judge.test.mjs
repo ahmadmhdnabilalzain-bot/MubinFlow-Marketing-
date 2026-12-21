@@ -115,3 +115,20 @@ test('4xe: the own-site order carries judgeBy owner', () => {
     '../jobs/mubinflow-ae-site/order.json', import.meta.url), 'utf8'));
   assert.equal(ownerJudges(o), true);
 });
+
+test('4xl: the director may sign off concepts that await the owner',
+async () => {
+  const { conceptFingerprint } = await import('./lib/step-loop.mjs');
+  const body = { landingConcepts: [] };
+  const doc = (outcome) => JSON.stringify({ body: { fingerprint:
+    conceptFingerprint([]), previews: [{ concept: 'council-1',
+      outcome }] } });
+  const order = (extra) => ({ ...extra, records: [{ artifact:
+    'concept-preview', files: ['p.json'] }] });
+  const ask = (o, outcome) => signoffPreviewProblems(o, body,
+    () => doc(outcome));
+  assert.deepEqual(ask(order(OWNER), 'awaiting-owner'), []);
+  assert.match(ask(order(OWNER), 'held').join(' '), /every preview/);
+  assert.match(ask(order({}), 'awaiting-owner').join(' '),
+    /no preview passed/);
+});

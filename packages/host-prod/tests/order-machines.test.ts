@@ -3,6 +3,7 @@
 // refused) puts the start unit; the unit's handler is the production
 // starter; it hands the verified payment to the machine of the order's
 // service, which marks the order paid and makes its first step.
+import crypto from "node:crypto";
 import fs from "node:fs";
 import os from "node:os";
 import path from "node:path";
@@ -390,7 +391,7 @@ describe("a signed paid event reaches each order machine", () => {
     const records = pgRecords(h.db, h.time.iso);
     expect(await records.get("logo-order-events", `${CLIENT}/${OID}`))
       .toEqual([{ kind: "intake" }, { kind: "brief-confirmed" },
-        { kind: "paid" }]);
+        { kind: "paid", at: expect.any(String) }]);
     await m.paid(p);
     expect((await records.get<unknown[]>("logo-order-events",
       `${CLIENT}/${OID}`))!.length).toBe(3);

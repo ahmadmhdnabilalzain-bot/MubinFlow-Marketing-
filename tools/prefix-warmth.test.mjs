@@ -30,3 +30,11 @@ test("a warm prefix is priced at the read rate, a cold one at write", () => {
   assert.ok(warm < cold / 4, `${warm} v ${cold}`);
   assert.ok(warm > 0);
 });
+
+test("the cache is per model: one model's write is not the other's", () => {
+  const p = "seat knowledge ".repeat(50);
+  const at = Date.now();
+  markWarm(p, at, "claude-sonnet-5-6");
+  assert.equal(isWarm(p, at + 1, "claude-sonnet-5-6"), true);
+  assert.equal(isWarm(p, at + 1, "claude-opus-5-6"), false);
+});

@@ -7,6 +7,7 @@
 // passed or is held and why, and what it cost. A held concept never
 // stops the run (LEDGER 4mq). Spend is metered under the order's spend
 // rule.
+import { ownerPickedIds } from './owner-pick.mjs';
 import fs from 'node:fs';
 import path from 'node:path';
 import { buildSystem } from '../media-review.mjs';
@@ -73,8 +74,8 @@ function conceptsOf(order) {
     r.artifact === 'website-concept');
   const text = rec?.files?.[0] ? fs.readFileSync(rec.files[0], 'utf8') : '';
   const body = text ? JSON.parse(text).body : null;
-  return { body, five: list(body?.landingConcepts).filter((c) =>
-    c.status === 'approved') };
+  return { body, five: ownerPickedIds(order, list(body?.landingConcepts)
+    .filter((c) => c.status === 'approved')) };
 }
 
 /** The facts every concept's run shares. */

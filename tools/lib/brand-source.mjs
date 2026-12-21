@@ -5,6 +5,8 @@
 // logo to be delivered and approved. The twin of the contract's
 // `marketing-brand-source.ts`.
 import { conceptFingerprint } from './step-loop.mjs';
+import { pickedIdOf } from './concept-set.mjs';
+import { cardNext, onCardPath } from './card-path.mjs';
 
 const list = (v) => (Array.isArray(v) ? v : []);
 const HEX = /^[0-9A-F]{6}$/;
@@ -163,6 +165,8 @@ const PREVIEW_CMD = 'node tools/visual-flow.mjs make <order.json> '
  * concept-preview record stands for the concepts now filed. `conceptDoc`:
  * the filed concept document, `readDoc(file)` reads a recorded one. */
 function previewDue(order, conceptDoc, readDoc) {
+  // card path (4yg): the picture the owner picked is the preview
+  if (pickedIdOf(order)) return false;
   const rec = list(order.records).findLast((r) =>
     r.artifact === 'concept-preview');
   if (!rec) return true;
@@ -223,6 +227,7 @@ export function nextStep(order, floorReady = true, readDoc) {
     return { step: 'logo-job', order: order.logoOrder?.id,
       why: 'no brand: the logo job is delivered and approved first' };
   }
+  if (onCardPath(order)) return cardNext(order);
   if (made(order, 'council-record')) return afterCouncil(order, readDoc);
   if (!floorReady) {
     return { step: 'floor-guidelines', command: 'node '

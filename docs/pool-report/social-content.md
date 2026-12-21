@@ -23,18 +23,18 @@ measured.
 - Round 2: wrapLines keeps CSS strings whole; ledger-map; packs; fonts preload
   400 only; type errors
 
-Ingest journal: 179 ingests on 2026-12-20, 2026-12-21.
+Ingest journal: 181 ingests on 2026-12-20, 2026-12-21.
 
 ## What it includes
 
-4523 sources, 25016 KB.
+4526 sources, 25031 KB.
 
 | segment | sources | size |
 | --- | --- | --- |
-| rules | 30 | 237 KB |
+| rules | 30 | 239 KB |
 | craft | 1606 | 10310 KB |
 | taste | 76 | 224 KB |
-| studies | 2524 | 12618 KB |
+| studies | 2527 | 12632 KB |
 | review-bar | 237 | 1276 KB |
 | order-steps | 50 | 349 KB |
 
@@ -47,8 +47,8 @@ Ingest journal: 179 ingests on 2026-12-20, 2026-12-21.
 
 ## Common knowledge copied into it
 
-1779 sources (10584 KB) are common to every service and copied into this one;
-2427 (12782 KB) are shared with some services; 317 (1661 KB) are this
+1780 sources (10587 KB) are common to every service and copied into this one;
+2429 (12795 KB) are shared with some services; 317 (1661 KB) are this
 service's own.
 - docs/standards/judge-standards.md (160 KB)
 - skills/measurement/sources.md (124 KB)
@@ -68,11 +68,11 @@ cached prefix; a seat with a shell may open a segment or read a source.
 
 | step | size | tokens (about) |
 | --- | --- | --- |
-| make | 410 KB | 104946 |
-| review | 248 KB | 63423 |
-| plan | 213 KB | 54418 |
-| study | 535 KB | 136833 |
-| all | 206 KB | 52804 |
+| make | 410 KB | 105016 |
+| review | 248 KB | 63493 |
+| plan | 213 KB | 54488 |
+| study | 535 KB | 137000 |
+| all | 207 KB | 52874 |
 
 - make opens: rules, craft, taste
 - review opens: rules, review-bar, taste
@@ -103,10 +103,10 @@ Left out of the pool on purpose:
 
 | part | characters | tokens (about) |
 | --- | --- | --- |
-| stable door prefix (cached) | 405010 | 101253 |
+| stable door prefix (cached) | 405829 | 101457 |
 | pack list after it | 462 | 116 |
 
-By size, 93.6 per cent of a call is the stable prefix, which a warm call reads
+By size, 93.7 per cent of a call is the stable prefix, which a warm call reads
 from the cache; the rest is a 2,000 character message and about 25000
 characters of passages found for the task.
 

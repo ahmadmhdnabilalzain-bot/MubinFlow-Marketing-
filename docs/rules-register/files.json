@@ -24,7 +24,7 @@
   },
   {
    "id": "HANDOVER.md",
-   "rules": 6,
+   "rules": 7,
    "kinds": "all",
    "words": [
     "> W-REPO-SURVEY-2) must stop now: run no paid step, no ⏎ ",
@@ -20857,6 +20857,21 @@
    ]
   },
   {
+   "id": "packages/contract/src/marketing-art-concept-cards.ts",
+   "rules": 1,
+   "kinds": "logo-and-identity",
+   "words": [
+    "/** A ready set shows only cards it kept, and at least ",
+    "one. */"
+   ],
+   "check": "review",
+   "reasonKey": "guidance",
+   "reason": [
+    "guidance to an agent: the door hands it over (tested), and ",
+    "whether the work obeys it is judged by the reviewers"
+   ]
+  },
+  {
    "id": "packages/contract/src/marketing-art-concept-preview.ts",
    "rules": 1,
    "kinds": "all",
@@ -21039,11 +21054,28 @@
    ]
   },
   {
+   "id": "packages/contract/src/marketing-art-website-brief.ts",
+   "rules": 1,
+   "kinds": "website",
+   "words": [
+    "/** A figure nobody gave is never filled in: the field ",
+    "stays and says"
+   ],
+   "check": "code",
+   "evidence": [
+    [
+     "packages/contract/tests/marketing-art-website-brief-give",
+     "n.test.ts"
+    ],
+    "packages/contract/tests/marketing-art-website-brief.test.ts"
+   ]
+  },
+  {
    "id": [
     "packages/contract/src/marketing-art-website-concept-pict",
     "ures.ts"
    ],
-   "rules": 2,
+   "rules": 3,
    "kinds": "website",
    "words": [
     "/** A page picture is as tall as a long page: height at ",
@@ -21055,7 +21087,8 @@
     [
      "packages/contract/tests/marketing-art-website-concept-pi",
      "ctures.test.ts"
-    ]
+    ],
+    "packages/contract/tests/marketing-concept-set.test.ts"
    ]
   },
   {
@@ -21068,6 +21101,19 @@
    "check": "code",
    "evidence": [
     "packages/contract/tests/marketing-art-website-concept.test.ts"
+   ]
+  },
+  {
+   "id": "packages/contract/src/marketing-art-website-copy.ts",
+   "rules": 1,
+   "kinds": "website",
+   "words": [
+    "/** A legal page with no Arabic original: linked, never ",
+    "translated. */"
+   ],
+   "check": "code",
+   "evidence": [
+    "packages/contract/tests/marketing-art-website-copy.test.ts"
    ]
   },
   {
@@ -21250,6 +21296,19 @@
    ]
   },
   {
+   "id": "packages/contract/src/marketing-concept-card.ts",
+   "rules": 1,
+   "kinds": "logo-and-identity",
+   "words": [
+    "/** One card. `id` and `lens` are set by code, never by ",
+    "the writer. */"
+   ],
+   "check": "code",
+   "evidence": [
+    "packages/contract/tests/marketing-concept-card.test.ts"
+   ]
+  },
+  {
    "id": "packages/contract/src/marketing-concept-more.ts",
    "rules": 1,
    "kinds": "all",
@@ -21270,6 +21329,21 @@
    "kinds": "all",
    "words": [
     "// refusal, never a change."
+   ],
+   "check": "review",
+   "reasonKey": "guidance",
+   "reason": [
+    "guidance to an agent: the door hands it over (tested), and ",
+    "whether the work obeys it is judged by the reviewers"
+   ]
+  },
+  {
+   "id": "packages/contract/src/marketing-concept-set.ts",
+   "rules": 1,
+   "kinds": "all",
+   "words": [
+    "// Which concepts a document must hold (LEDGER 4yg): the ",
+    "loop's five,"
    ],
    "check": "review",
    "reasonKey": "guidance",
@@ -28255,6 +28329,19 @@
    ]
   },
   {
+   "id": "packages/marketing/src/marketing/services/council-fields.ts",
+   "rules": 1,
+   "kinds": "all",
+   "words": [
+    "* so a repair can never edit another field of the draft. ",
+    "Returns the"
+   ],
+   "check": "code",
+   "evidence": [
+    "packages/marketing/tests/marketing/review-own-site-4.test.ts"
+   ]
+  },
+  {
    "id": "packages/marketing/src/marketing/services/council-floor.ts",
    "rules": 1,
    "kinds": "all",
@@ -30451,6 +30538,37 @@
    ]
   },
   {
+   "id": "packages/marketing/src/marketing/services/toolhost-doc-hash.ts",
+   "rules": 1,
+   "kinds": "all",
+   "words": [
+    "* for-review submit must follow is a check of this exact ",
+    "document). */"
+   ],
+   "check": "review",
+   "reasonKey": "guidance",
+   "reason": [
+    "guidance to an agent: the door hands it over (tested), and ",
+    "whether the work obeys it is judged by the reviewers"
+   ]
+  },
+  {
+   "id": [
+    "packages/marketing/src/marketing/services/toolhost-docs-",
+    "patch.ts"
+   ],
+   "rules": 1,
+   "kinds": "all",
+   "words": [
+    "/** Sets one path in a copy of `root`; the parent must ",
+    "exist. */"
+   ],
+   "check": "code",
+   "evidence": [
+    "packages/marketing/tests/marketing/services/doc-patch.test.ts"
+   ]
+  },
+  {
    "id": [
     "packages/marketing/src/marketing/services/toolhost-docs-",
     "read.ts"
@@ -30460,6 +30578,24 @@
    "words": [
     "// views that plan the work. Who calls is the run's, never ",
     "the input's."
+   ],
+   "check": "review",
+   "reasonKey": "guidance",
+   "reason": [
+    "guidance to an agent: the door hands it over (tested), and ",
+    "whether the work obeys it is judged by the reviewers"
+   ]
+  },
+  {
+   "id": [
+    "packages/marketing/src/marketing/services/toolhost-docs-",
+    "submit.ts"
+   ],
+   "rules": 1,
+   "kinds": "all",
+   "words": [
+    "/** am-40: a for-review submit under host gates must ",
+    "follow a clean"
    ],
    "check": "review",
    "reasonKey": "guidance",
@@ -30836,6 +30972,22 @@
    ]
   },
   {
+   "id": "packages/marketing/src/marketing/services/toolhost-shape.ts",
+   "rules": 3,
+   "kinds": "all",
+   "words": [
+    "// each field expects. Only paths and the schema's own ",
+    "words, never the ⏎ * repairs them in one revision, never ",
+    "eight at a time. */"
+   ],
+   "check": "review",
+   "reasonKey": "guidance",
+   "reason": [
+    "guidance to an agent: the door hands it over (tested), and ",
+    "whether the work obeys it is judged by the reviewers"
+   ]
+  },
+  {
    "id": [
     "packages/marketing/src/marketing/services/toolhost-site-",
     "rivals.ts"
@@ -30887,6 +31039,23 @@
    ]
   },
   {
+   "id": [
+    "packages/marketing/src/marketing/services/toolhost-submi",
+    "t-checks.ts"
+   ],
+   "rules": 1,
+   "kinds": "all",
+   "words": [
+    "// gathered, so a refusal never names one check at a time."
+   ],
+   "check": "review",
+   "reasonKey": "guidance",
+   "reason": [
+    "guidance to an agent: the door hands it over (tested), and ",
+    "whether the work obeys it is judged by the reviewers"
+   ]
+  },
+  {
    "id": "packages/marketing/src/marketing/services/toolhost-survey.ts",
    "rules": 1,
    "kinds": "all",
@@ -30922,7 +31091,7 @@
   },
   {
    "id": "packages/marketing/src/marketing/services/toolhost-types.ts",
-   "rules": 3,
+   "rules": 4,
    "kinds": "all",
    "words": [
     "// What the tool host is made of, and how it refuses. ⏎ ",
@@ -31050,12 +31219,11 @@
   },
   {
    "id": "packages/marketing/src/marketing/services/toolhost.ts",
-   "rules": 3,
+   "rules": 1,
    "kinds": "all",
    "words": [
     "// client and the task from the run, never from the input; ",
-    "it parses ⏎ /** What one issue says. A list of unknown ",
-    "keys is only counted, never"
+    "it parses"
    ],
    "check": "code",
    "evidence": [
@@ -39673,7 +39841,7 @@
   },
   {
    "id": "packages/worker-service/src/ads-core.ts",
-   "rules": 4,
+   "rules": 5,
    "kinds": "all",
    "words": [
     "/** Spreading the month: the days a plan covers at most. ",
@@ -40183,8 +40351,8 @@
    ],
    "check": "code",
    "evidence": [
-    "packages/worker-service/tests/no-days-promised.test.ts",
-    "packages/worker-service/tests/step-times.test.ts"
+    "packages/worker-service/tests/card-steps-words.test.ts",
+    "packages/worker-service/tests/no-days-promised.test.ts"
    ]
   },
   {
@@ -40676,7 +40844,7 @@
   },
   {
    "id": "packages/worker-service/src/social-order.ts",
-   "rules": 3,
+   "rules": 4,
    "kinds": "all",
    "words": [
     "* so to the client, never dropped without a word. */ ⏎ * ",
@@ -40787,12 +40955,11 @@
   },
   {
    "id": "packages/worker-service/src/website-order.ts",
-   "rules": 2,
+   "rules": 1,
    "kinds": "website",
    "words": [
     "// client. A step the client takes is never \"waiting on an ",
-    "operator\": ⏎ // a pre-make refusal (4tr, the pause) is ",
-    "ours to lift, never a"
+    "operator\":"
    ],
    "check": "code",
    "evidence": [
@@ -70114,6 +70281,21 @@
     "A `production-plan` is signed and holds at least one ",
     "generated part. For ⏎ production plan is served by at ",
     "least one asset and no asset serves no"
+   ],
+   "check": "review",
+   "reasonKey": "guidance",
+   "reason": [
+    "guidance to an agent: the door hands it over (tested), and ",
+    "whether the work obeys it is judged by the reviewers"
+   ]
+  },
+  {
+   "id": "skills/generation-specialist/templates/card-preview.md",
+   "rules": 1,
+   "kinds": "social-content ugc-photo-video",
+   "words": [
+    "never shown. The image carries English only. Where ",
+    "something does not"
    ],
    "check": "review",
    "reasonKey": "guidance",

@@ -61,33 +61,60 @@ export const logoFileOf = (r: ServiceRecords, client: string,
  * (the read-back); nothing is paid and nothing is made. Once. */
 export async function openLogoOrder(r: ServiceRecords, o: {
   client: string; order: string; at: string; business?: string;
-  regulated: boolean; intake?: LogoIntake }): Promise<LogoFile> {
+  regulated: boolean; intake?: LogoIntake;
+  /** When the client confirmed the brief, where the flow holds it. */
+  confirmedAt?: string }): Promise<LogoFile> {
   const was = await logoFileOf(r, o.client, o.order);
-  if (was) return was;
+  // filed before, perhaps without all its events: add what is missing
+  if (was) { await openingEvents(r, o); return was; }
   const file: LogoFile = { client: o.client, order: o.order,
     opened: o.at, regulated: o.regulated,
     ...(o.business ? { business: o.business } : {}),
     ...(o.intake ? { intake: o.intake } : {}) };
   await r.put(FILE, key(o.client, o.order), file);
-  const ev = logoEvents(r);
-  await ev.add(o.client, o.order, { kind: "intake" });
-  await ev.add(o.client, o.order, { kind: "brief-confirmed" });
-  const ask = o.intake?.naming?.trim(), old = o.intake?.oldMark?.trim();
-  if (ask || old) {
-    await ev.add(o.client, o.order, { kind: "naming-asked",
-      rebrand: Boolean(old) });
-  }
+  await openingEvents(r, o);
   return file;
+}
+
+/** The events an opened order stands on, each added once. */
+async function openingEvents(r: ServiceRecords,
+  o: Parameters<typeof openLogoOrder>[1]): Promise<void> {
+  const ev = logoEvents(r);
+  const have = new Set((await ev.list(o.client, o.order))
+    .map((e) => e.kind));
+  const when = o.confirmedAt ? { at: o.confirmedAt } : {};
+  for (const kind of ["intake", "brief-confirmed"] as const) {
+    if (!have.has(kind)) await ev.add(o.client, o.order, { kind, ...when });
+  }
+  const ask = o.intake?.naming?.trim(), old = o.intake?.oldMark?.trim();
+  if ((ask || old) && !have.has("naming-asked")) {
+    await ev.add(o.client, o.order, { kind: "naming-asked",
+      rebrand: Boolean(old), ...when });
+  }
 }
 
 /** The only door that pays a logo order: the verified event, once. */
 export async function markLogoPaid(r: ServiceRecords, client: string,
   order: string, rec: VerifiedLogoPayment): Promise<boolean> {
   const f = await logoFileOf(r, client, order);
-  if (!f || f.payment || rec.paid !== true) return false;
+  if (!f || rec.paid !== true) return false;
+  if (f.payment) {
+    // the file took this payment but its event was not written
+    if (f.payment.event === rec.event.id) {
+      await addPaid(r, client, order, f.payment.at);
+    }
+    return false;
+  }
   await r.put(FILE, key(client, order), { ...f, payment: {
     event: rec.event.id, amount: rec.event.amount,
     currency: rec.event.currency, at: rec.event.at } });
-  await logoEvents(r).add(client, order, { kind: "paid" });
+  await addPaid(r, client, order, rec.event.at);
   return true;
+}
+
+async function addPaid(r: ServiceRecords, client: string, order: string,
+  at: string): Promise<void> {
+  const ev = logoEvents(r);
+  if ((await ev.list(client, order)).some((e) => e.kind === "paid")) return;
+  await ev.add(client, order, { kind: "paid", at });
 }

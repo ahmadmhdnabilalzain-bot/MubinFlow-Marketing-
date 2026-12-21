@@ -1,83 +1,62 @@
-VERDICT: changes-asked
+VERDICT: approved
 
-All three points from review 2 are fixed. One new point breaks a signed fact:
-the footer line count in four layouts. The maker can correct it in the field
-named. The council does not need to sit again.
+Both open changes are made, and the revision introduces no new fault. All
+eleven points from the first review are now closed on concept `card-s-3`.
 
-The five approved concepts remain whole pages, header to footer. Each has its
-own idea, headline and first screen. Every product name and status still
-matches the suite record:
+## The two points left open
 
-- Live: MubinFlow for Insurance Brokers.
-- Next: MubinFlow Marketing, Not live yet.
-- Coming soon: the six, named exactly.
+**A. Marketing screens, origin and label (first review, point 6): fixed.**
 
-## Earlier points (review 2)
+- `sourcesRead`, client-brief entry: it now says the Marketing screens were
+  recorded on the order after the brief. That agrees with the order's record.
+- `sourcesRead`, product-screen-inventory entry: the open item is gone. The
+  screens are stated as real screens of the live app, demo with fictional
+  data.
+- `productAndWork`: the condition is removed, and both products carry the same
+  label.
+- `layout`, line 4: the demo label covers both products' screens.
+- `heroTreatment`: each group has its Live mark and its label. The front
+  screens, equal height and reading order are kept.
+- `pagePicture.prompt`: the label sits beside each group on the first screen,
+  and again in the Marketing section.
 
-A. **council-2, pagePicture.prompt, row 4: fixed.** The proof line now
-   quotes "Made by QuotesDone Technologies, Dubai; DET Dubai Trader Licence
-   No. 1633275", word for word. No "as in the footer" remains for the model
-   to render.
+**B. The dash device in the picture (second review): fixed.**
 
-B. **council-4, motion and productAndWork: fixed.**
-   - motion now says the gloss is "drafted for the Arabic editor, not final
-     copy".
-   - productAndWork now reads "Callouts quote only words in the screen; the
-     Arabic page adds a short gloss of them." The two fields agree.
+- `pagePicture.prompt` now asks for a #5B6471 hairline leading to each heading.
+  This matches the dash rule in `lookAndFeel`, so the picture carries the
+  device that makes the page ours.
 
-C. **council-5, one label for the demo screen: fixed.** productAndWork and
-   prompt rows 3 and 4 all use "Example: demo with fictional data". This
-   matches the other four concepts.
+## Points fixed earlier
 
-Points 1 to 23 of review 1 were confirmed fixed in review 2. Nothing in this
-revision undoes them.
+- Points 1 to 5 and 7 to 11 were fixed by the last review. This revision undoes
+  none of them.
+- The `corrections` entries for `heroTreatment` and `layout` match the new
+  wording.
 
-## New point
+## Signed facts
 
-D. **Footer line count (breaks a signed fact).**
-   - The signed deliverables hold three footer lines:
-     - "MubinFlow is made by QuotesDone Technologies, Dubai, United Arab
-       Emirates."
-     - "DET Dubai Trader Licence No. 1633275"
-     - "© 2026 QuotesDone Technologies"
-   - Four layouts call these "four signed lines":
-     - council-5, layout, last row: "Footer: four signed lines, Privacy,
-       Terms".
-     - council-6, layout, last row.
-     - cd-sector-chapters, layout, last row.
-     - cd-two-scripts, layout, last row.
-   - The prompts quote the three lines correctly. A builder who reads only
-     the layout would look for a fourth signed line that does not exist.
-     The three rejected directions are filed, so they must be right too.
-   - Fix, in each of those layout rows: write "Footer: maker line, DET
-     licence line, copyright line, Privacy, Terms", as council-1 does. Keep
-     the language switch where the row already has it.
-   - The same count appears in the corrections[].now text ("four signed
-     footer lines"). Change it to "three signed footer lines" where it
-     appears in council-1 to council-6.
+- Both product names and their Live status match the suite record.
+- MubinFlow - Insurance Brokers leads to Contact with the product chosen.
+  MubinFlow - Marketing opens the client app.
+- The changed fields add no price, figure, promise, rival or further product.
+- The kept palette and official logo files are respected. The paper wordmark is
+  placed afterwards and never redrawn.
 
-## Passed
+## Why it passes
 
-- **Distinctness, contrast, colours and logo files.** These are unchanged
-  and still sound. Every named text pair meets 4.5:1, and borders and focus
-  rings meet 3:1. Only kept colours are used, and none is pure white.
-- **Actions.** Every action names its product and goes to Contact with that
-  product preselected:
-  - Start MubinFlow Marketing.
-  - Book a demo: MubinFlow for Insurance Brokers.
-  
-  No coming product carries an action.
-- **Footer text in the prompts.** Every prompt quotes the three signed lines
-  word for word, with no TRN.
+The page opens on the working software of two complete sector systems, at equal
+scale, with one named action for each. It then tours both products, repeats
+their actions and closes on the maker and licence lines. The dash of the shared
+wordmark ties the sections together. This is a whole page design, true to the
+owner's picked card and to the scale of the company.
 
-Next step: the maker corrects point D in the layout rows and corrections
-named. The next review judges only point D.
+I ask for no further change to this document.
 
 ---
 
 Files sent (2):
 - skills/creative-director/SKILL.md
 - jobs/mubinflow-ae-site/docs/business-read.md
-Model: claude-opus-5-5
-Tokens: 62117 in, 3658 out, 0 thinking
-Cost: USD 0.5082
+Model: claude-opus-5-6
+Tokens: 209329 in, 1990 out, 0 thinking
+Cost: USD 0.4049

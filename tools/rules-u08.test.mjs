@@ -18,9 +18,10 @@ const missing = (text, pats) => pats.filter((p) => !p.test(flat(text)));
 const runtime = () => JSON.parse(read('org/runtime.json'));
 
 // 4fn, 4sq: Opus writes exams, up to 30 sessions, no fast mode, workers on
-// Sonnet 5.5; 4vd: up to 30 (CLAUDE.md lead step 3 and the handover section F).
+// Sonnet; 4vd: up to 30 (CLAUDE.md lead step 3 and the handover section F).
+// 4yp: a new sub-session is on Sonnet 5.6.
 const WORKERS = [/up to 30 \(4vd\)/, /No sub-session runs Opus/,
-  /Never the fast mode/, /Sonnet 5\.5/];
+  /Never the fast mode/, /Sonnet 5\.6/];
 const HANDOVER_WORKERS = [
   /Sonnet workers \(never Opus, never fast mode, up to 20\)/,
   /Never fast mode\. Up to 20 sessions/];
@@ -35,6 +36,8 @@ test('4fn: dropping "up to 20" or "never fast mode" is caught', () => {
   assert.ok(missing(c.replace('up to 30 (4vd)', 'up to 5'),
     WORKERS).length);
   assert.ok(missing(c.replace('Never the fast mode.', ''), WORKERS).length);
+  assert.ok(missing(c.replace('Sonnet 5.6', 'Sonnet 5.5'),
+    WORKERS).length);
   const h = readHand();
   assert.ok(missing(h.replace('never fast mode', 'fast mode ok'),
     HANDOVER_WORKERS).length);
@@ -76,8 +79,8 @@ test('4fr: Opus is for the named set; every other agent is Sonnet', () => {
     'managing-director', 'sound-designer'];
   const m = runtime().models;
   for (const [id, model] of Object.entries(m)) {
-    const want = OPUS_SET.includes(id) ? 'claude-opus-5-5'
-      : 'claude-sonnet-5-5';
+    const want = OPUS_SET.includes(id) ? 'claude-opus-5-6'
+      : 'claude-sonnet-5-6';
     assert.equal(model, want, `${id} runs ${model}, expected ${want}`);
   }
 });
@@ -94,16 +97,16 @@ test('4fr: HANDOVER.md keeps "Haiku for mechanical work"', () => {
 // writers (generation-specialist, graphic-designer, sound-designer).
 test('4hg: the Opus set is these seven and the runner note says so', () => {
   const opus = Object.entries(runtime().models)
-    .filter(([, v]) => v === 'claude-opus-5-5').map(([k]) => k).sort();
+    .filter(([, v]) => v === 'claude-opus-5-6').map(([k]) => k).sort();
   assert.deepEqual(opus, ['account-manager', 'client-onboarding',
     'creative-director', 'generation-specialist', 'graphic-designer',
     'managing-director', 'sound-designer']);
   assert.match(flat(runtime().note.join(' ')),
     /Opus: MD, prompt writers \(4hg\)/);
   const bad = runtime();
-  bad.models['costing-analyst'] = 'claude-opus-5-5';
+  bad.models['costing-analyst'] = 'claude-opus-5-6';
   const got = Object.entries(bad.models)
-    .filter(([, v]) => v === 'claude-opus-5-5').length;
+    .filter(([, v]) => v === 'claude-opus-5-6').length;
   assert.equal(got, 8, 'an extra Opus agent changes the set');
 });
 

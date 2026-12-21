@@ -19,7 +19,7 @@ import { planProblem } from "./lib/render-plan.mjs";
 import { jobDir, readUsage } from "./lib/usage.mjs";
 
 const here = path.dirname(fileURLToPath(import.meta.url));
-export const MODEL = "claude-sonnet-5-5";
+export const MODEL = "claude-sonnet-5-6";
 
 export function parse(argv) {
   const a = {};

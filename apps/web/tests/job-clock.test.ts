@@ -42,6 +42,20 @@ describe("the progress maths", () => {
         checked: true })].map((p) => p.percent);
     expect([...at].sort((x, y) => x - y)).toEqual(at);
   });
+  it("never fills the bar past the steps it counts", () => {
+    const at = [F2, F, { ...F, built: true },
+      { ...F, built: true, checked: true }];
+    for (const f of at) {
+      const p = clockOf(f);
+      expect(p.percent).toBe(Math.round(100 * p.done / p.total));
+    }
+  });
+  it("moves inside a step but stays short of the next count", () => {
+    const p = clockOf(F, { since: "2026-12-21T10:00:00Z",
+      now: "2026-12-21T12:00:00Z" });
+    expect(p.percent).toBeGreaterThan(Math.round(100 * 2 / 6));
+    expect(p.percent).toBeLessThan(Math.round(100 * 3 / 6));
+  });
   it("splits minutes into hours and minutes", () => {
     expect(minutesWords(95)).toEqual({ hours: 1, minutes: 35 });
     expect(minutesWords(0)).toEqual({ hours: 0, minutes: 0 });
