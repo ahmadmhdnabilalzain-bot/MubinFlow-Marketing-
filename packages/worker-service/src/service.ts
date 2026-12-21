@@ -6,6 +6,7 @@
 // another process takes the work up when the leases lapse.
 import { randomUUID } from "node:crypto";
 import { joinedJobs } from "./joined";
+import { idFrom, logError } from "./error-log";
 import { runJobs, type JobRan } from "./jobs";
 import type { ServiceRecords } from "./records";
 import {
@@ -135,8 +136,12 @@ export function createService(o: ServiceOptions) {
         Math.max(1, w.agent.length));
       slots.free -= p;
       const job: Promise<void> = walkOne(w, slots, p, report, now)
-        .catch((x) => { report.waiting.push({ client: w.client,
-          why: String((x as Error)?.message ?? x) }); })
+        .catch((x) => {
+          logError(x, { correlationId: idFrom(w.client, "walk", now.at),
+            client: w.client, ts: now.at });
+          report.waiting.push({ client: w.client,
+            why: String((x as Error)?.message ?? x) });
+        })
         .finally(() => { slots.free += p; slots.active.delete(job); });
       slots.active.add(job);
     }
@@ -178,6 +183,8 @@ export function createService(o: ServiceOptions) {
       owner }, client, now.at);
     for (const j of ran) report.jobs.push({ ...j, client });
     await o.timed?.(client, now.at).catch((x) => {
+      logError(x, { correlationId: idFrom(client, "timed", now.at),
+        client, job: "timed", ts: now.at });
       log(`${client}: timed work: ${String((x as Error)?.message ?? x)}`);
     });
     if (r.work.agent.length === 0) {
@@ -215,6 +222,8 @@ export function createService(o: ServiceOptions) {
         const w = await perClient(c, period, now, report, busy);
         if (w) work.push(w);
       } catch (x) {
+        logError(x, { correlationId: idFrom(c, "walk", now.at),
+          client: c, ts: now.at });
         log(`${c}: ${String((x as Error)?.message ?? x)}`);
       }
     }

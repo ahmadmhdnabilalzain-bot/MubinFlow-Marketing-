@@ -27,6 +27,7 @@ import type { AlertBook, HealthPort, Notifier } from "@payroll/marketing-watch";
 import type { MarketingOperatorSettings } from "@payroll/contract";
 import { DEFAULT_KINDS, lendMax, type HostConfig } from "./config";
 import { agentHandler, kindHandlers } from "./handlers";
+import { loggedAll } from "./error-log";
 import { withJobCap } from "./job-usage";
 import type { KindBounds } from "./health";
 import type { PartBook } from "./parts";
@@ -172,14 +173,15 @@ export function buildQueue(d: QueueDeps) {
   const inner = toolsOf(finish ? { ...d, tools: { ...d.tools,
     finish: finish.host } } : d), tools = tracked(inner);
   const iso = () => new Date(d.now()).toISOString();
-  const handlers: Record<string, Handler> = kindHandlers({ ports: d.ports,
+  const handlers: Record<string, Handler> = loggedAll(kindHandlers({
+    ports: d.ports,
     cap: d.cap, now: iso, agent: agentOf(d, inner), alerts: d.alerts,
     figures: { store: d.ports.store, read: (c, i) =>
       d.ports.connector.read(c, i), now: async () => iso() },
     ...(finish ? { finish: finish.act } : {}),
     ...(d.callback ? { callback: d.callback } : {}),
     ...(d.startOrder ? { startOrder: d.startOrder } : {}),
-    ...(d.study ? { study: d.study } : {}) });
+    ...(d.study ? { study: d.study } : {}) }), iso);
   const model = d.config.vendors.model;
   return { settings, kinds, bounds, handlers, enqueue: push, tools,
     runner: queuedRunner(d.db, push, d.now, { tools: RUN,
