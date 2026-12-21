@@ -1916,15 +1916,18 @@
     ]
    },
    "ours": [
-    "packages/brand-kit print-vector can write flats; nothing",
-    "lays a sign or a vehicle."
+    "packages/brand-kit src/signage.ts writes four scaled",
+    "vector flats (fascia, a-frame, door vinyl, van side) in the",
+    "kit's signage/ folder, real size noted, clear space kept;",
+    "test packages/brand-kit/tests/signage.test.ts."
    ],
    "gap": [
-    "MISSING (L21). Unit writes four scaled signage flats.",
-    "Interiors (L32) stay a scope call for the owner."
+    "None for signage artwork. Interiors (L32) stay a",
+    "scope call for the owner."
    ],
    "unit": "parity-logo-signage",
-   "status": "open"
+   "status": "closed-with-proof",
+   "proof": "docs/verification/parity-logo-signage.txt"
   },
   {
    "id": "logo.hihello.com.cap-wallet-pass",

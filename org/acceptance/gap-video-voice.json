@@ -16,8 +16,8 @@
   "visual": false,
   "review": "lead 2026-12-21: re-ran checks; merged; proof stand-ins",
   "gaps": [
-    "video-a.kling.voice-bound-character: live take-check figures not filed",
-    "video-a.asteria.dub-relip: no live mouth re-timing yet"
+    "video-a voice-bound character: live take-check figures not filed",
+    "video-a dub re-lip (rival gap): no live mouth re-timing yet"
   ],
   "status": "done"
 }

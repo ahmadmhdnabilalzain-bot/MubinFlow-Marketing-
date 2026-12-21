@@ -193,8 +193,9 @@ component takes are refused.
   written from code and laid over the plate.
 - rive: { file: birb, inputs: { dance: true } }: a Rive character file
   played over the plate; inputs by name.
-- alpha: true: also deliver the motion alone on a clear background (WebM
-  with alpha) to lay over the client's own footage.
+- alpha: true or "prores": also deliver the motion alone on a clear
+  background to lay over the client's own footage: true gives WebM with alpha,
+  "prores" gives a ProRes 4444 MOV for an editor.
 - loop: true: check that the film loops without a jump at its seam; the
   figures are kept with the film.
 - batch: { rows: [{ id, key: value }] } up to 5 rows: the motion props hold

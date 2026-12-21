@@ -24,6 +24,8 @@ export const NOT_POOL_SERVICE = {
   "apps/web/src/server/signup-world.ts": "a signup form field",
   "packages/ui-library/src/samples.ts": "sample page text",
   "packages/ui-library/src/samples-ar.ts": "sample page text",
+  "packages/ui-library/src/elements/kit-words.ts":
+    "sample page text: a `services` label word, no call",
   "packages/contract/src/marketing-product.ts": "the product's own ids",
   "packages/contract/src/marketing-product-platforms.ts": "platform rows",
   "packages/contract/src/marketing-intake-chat.ts": "a default reference",
