@@ -289,7 +289,7 @@
   {
    "path": "tools/lib/export-probe.mjs",
    "status": "not-claude",
-   "why": "reads one frame header from a made export to check its encoding; no model call"
+   "why": "reads a frame header of an export; no model call"
   },
   {
    "path": "tools/lib/live-ours.mjs",
@@ -304,7 +304,7 @@
   {
    "path": "tools/lib/pace-review.mjs",
    "status": "not-claude",
-   "why": "measures the changed share between frames of a film in code; no model call"
+   "why": "measures frame change in code; no model call"
   },
   {
    "path": "tools/lib/shaders-beat.mjs",
