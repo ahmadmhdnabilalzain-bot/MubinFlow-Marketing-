@@ -4,7 +4,7 @@
     "WEB_BLOCKS of each package. Do not edit. Text fields are",
     "lists of lines: join them with a space."
   ],
-  "count": 85,
+  "count": 86,
   "blocks": [
     {
       "id": "alpha-loop",
@@ -691,6 +691,95 @@
       ],
       "needs": [
         "picture"
+      ]
+    },
+    {
+      "id": "cursor-piece",
+      "package": "@payroll/marketing-cursor-library",
+      "family": "interact",
+      "kind": "mount",
+      "mount": "marketingMountCursor",
+      "what": [
+        "One of 41 cursors (pointers, trails, physics, fields,",
+        "lenses, text) drawn over the mount; the native cursor",
+        "stays on touch screens and under reduced motion."
+      ],
+      "props": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "cursor": {
+            "type": "string",
+            "default": "silky",
+            "enum": [
+              "aero-arrow",
+              "custom-pointer",
+              "y2k-arrow",
+              "y2k-heart-arrow",
+              "bit-arrow",
+              "bit-pencil",
+              "bit-heart",
+              "y2k-star",
+              "y2k-bunny",
+              "y2k-cherry",
+              "kitty",
+              "peepers",
+              "ghost",
+              "silky",
+              "swirl",
+              "stardust",
+              "pixel-trail",
+              "dot-trail",
+              "text-flag",
+              "click-burst",
+              "shockwave",
+              "flashlight",
+              "particle-web",
+              "rope",
+              "spring-chain",
+              "squish",
+              "cloth",
+              "fluid-smoke",
+              "ink-fluid",
+              "ascii-field",
+              "magnet-lines",
+              "dot-grid-warp",
+              "crosshair",
+              "dot-ring",
+              "figma",
+              "magnetic",
+              "liquid-glass",
+              "liquid-glass-trail",
+              "variable-type",
+              "butterfly",
+              "eyes"
+            ]
+          },
+          "tune": {
+            "type": "object",
+            "default": {},
+            "additionalProperties": true
+          }
+        }
+      },
+      "budget": {
+        "gzipBytes": 42000,
+        "frameMs": 6
+      },
+      "reducedMotion": [
+        "Nothing is drawn; the native pointer stays."
+      ],
+      "rtl": {
+        "supported": true,
+        "how": [
+          "It follows the pointer, not the text."
+        ]
+      },
+      "fallback": [
+        "The mount's own content with the native pointer."
+      ],
+      "needs": [
+        "none"
       ]
     },
     {

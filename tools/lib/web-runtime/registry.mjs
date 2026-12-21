@@ -35,6 +35,7 @@ export const ADAPTERS = {
   'bg-liquid': ['fx/backgrounds.ts', 'bgLiquid'],
   'bg-retro': ['fx/backgrounds.ts', 'bgRetro'],
   'cursor-image': ['fx/cursor.ts', 'cursorImage'],
+  'cursor-piece': ['fx/cursor-piece.ts', 'cursorPiece'],
   'gallery-fx': ['fx/gallery.ts', 'galleryFx'],
   'electric': ['fx/electric.ts', 'electric'],
   'globe': ['fx/globe.ts', 'globe'],
@@ -96,6 +97,9 @@ export const HINTS = {
   'bg-retro': 'draws behind the mount\'s words; give the mount a height',
   'cursor-image': 'the mount\'s own <img> files are the pictures (trail: '
     + 'up to 12; burn: the first one only)',
+  'cursor-piece': 'the mount\'s own content stays as it is; tune: '
+    + 'colour0 to colour2 (hex, never beige), size, speed and the '
+    + 'cursor\'s own sliders (a refusal lists them)',
   'gallery-fx': 'masonry: children each hold <img width height alt>; '
     + 'expand: children each hold <img alt> and a <figcaption>; panels: '
     + 'children are <div class=fx-panel> with a <button> and a '

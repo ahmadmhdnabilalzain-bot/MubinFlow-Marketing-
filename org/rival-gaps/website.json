@@ -6573,15 +6573,20 @@
     ]
    },
    "ours": [
-    "packages/cursor-library has 41; no catalogue block",
-    "places one."
+    "packages/cursor-library has 41 cursors; the cursor-piece block",
+    "draws any one of them over the mount (parity-cursor-block)."
    ],
    "gap": [
-    "Built, unreached: no block. Parity audit 2026-12-21:",
-    "docs/plan/parity/web-a.md T08."
+    "Closed 2026-12-21: the block takes a cursor id and tune",
+    "values, refused in words when wrong or beige; built through",
+    "the order's assemble step and run in Chromium; tests:",
+    "tools/web-cursor-piece.test.mjs,",
+    "packages/cursor-library/tests/web-blocks.test.ts.",
+    "Parity audit: docs/plan/parity/web-a.md T08."
    ],
    "unit": "parity-cursor-block",
-   "status": "open"
+   "status": "closed-with-proof",
+   "proof": "docs/verification/parity-cursor-block.txt"
   },
   {
    "id": "website.horizonx.parity-t09",

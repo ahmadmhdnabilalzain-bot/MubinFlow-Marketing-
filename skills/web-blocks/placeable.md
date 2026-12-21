@@ -160,6 +160,19 @@ first time.
   cap:integer=12, veil:halftone | dither="halftone", cell:integer=6,
   radius:integer=70 the mount's own <img> files are the pictures (trail: up to
   12; burn: the first one only). Budget: 4.5 KB gzip. RTL: yes.
+- cursor-piece: One of 41 cursors (pointers, trails, physics, fields,
+  lenses, text) drawn over the mount; the native cursor stays on touch screens
+  and under reduced motion. props: cursor:aero-arrow | custom-pointer |
+  y2k-arrow | y2k-heart-arrow | bit-arrow | bit-pencil | bit-heart | y2k-star
+  | y2k-bunny | y2k-cherry | kitty | peepers | ghost | silky | swirl |
+  stardust | pixel-trail | dot-trail | text-flag | click-burst | shockwave |
+  flashlight | particle-web | rope | spring-chain | squish | cloth |
+  fluid-smoke | ink-fluid | ascii-field | magnet-lines | dot-grid-warp |
+  crosshair | dot-ring | figma | magnetic | liquid-glass | liquid-glass-trail
+  | variable-type | butterfly | eyes="silky", tune:object={} the mount's own
+  content stays as it is; tune: colour0 to colour2 (hex, never beige), size,
+  speed and the cursor's own sliders (a refusal lists them). Budget: 42.0 KB
+  gzip. RTL: yes.
 - depth-relight: Gives a flat photo depth: pointer depth shift, point,
   window or cone (tri) light and shadows cast from a depth map. props:
   light:point | window | tri="point", angle:number=30,
