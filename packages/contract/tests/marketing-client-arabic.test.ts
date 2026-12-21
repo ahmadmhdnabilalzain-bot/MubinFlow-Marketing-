@@ -15,6 +15,13 @@ const GROUPS = new URL("../../../org/client-arabic/groups",
 const LETTERS = /[\u0600-\u06FF]/;
 const slots = (s: string) => (s.match(/\{\w+\}/g) ?? []).sort();
 
+// Lead ruling on move-5 (2026-12-21): a line with no Arabic letters
+// passes only when its whole text is one of these brand or platform
+// names, which stay in Latin letters; an untranslated sentence fails.
+const KEPT_LATIN = ["WhatsApp", "Instagram", "Facebook", "TikTok",
+  "Snapchat", "Google", "Meta", "YouTube", "LinkedIn", "X", "Pinterest",
+  "Google Business Profile"];
+
 describe("the client Arabic store", () => {
   it("has the same groups and keys in both languages", () => {
     expect(Object.keys(ar).sort()).toEqual(Object.keys(en).sort());
@@ -40,7 +47,8 @@ describe("the client Arabic store", () => {
   it("holds Arabic in ar and none in en, with the same slots", () => {
     for (const g of marketingClientArabicGroups()) {
       for (const l of marketingClientArabicLines(g)) {
-        expect(LETTERS.test(l.ar), l.id).toBe(true);
+        expect(LETTERS.test(l.ar) || KEPT_LATIN.includes(l.ar), l.id)
+          .toBe(true);
         expect(LETTERS.test(l.en), l.id).toBe(false);
         expect(slots(l.ar), l.id).toEqual(slots(l.en));
       }

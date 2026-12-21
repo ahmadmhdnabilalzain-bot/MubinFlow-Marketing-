@@ -1,0 +1,101 @@
+{
+ "version": 1,
+ "tier": "tools",
+ "subject": "client:terms-plain",
+ "textHash": [
+  "a2a219dcacc54dabeb46eb92a1be59ce6c5f85b2c0d943e452c3",
+  "f0291aa61341"
+ ],
+ "lines": [
+  {
+   "id": "client.terms-plain.chat_1",
+   "ar": "يُنفَّذ العمل وفق ما اخترتَه وطلبتَه في المحادثة.",
+   "en": [
+    "We do the work you selected and asked for in the ",
+    "order chat."
+   ]
+  },
+  {
+   "id": "client.terms-plain.record_1",
+   "ar": "تُحفظ المحادثة سجلًّا لما اخترتَه وطلبتَه.",
+   "en": "The chat is kept as the record of what you selected."
+  },
+  {
+   "id": "client.terms-plain.record_2",
+   "ar": "ولا يمكن تغييرها بعد الدفع.",
+   "en": "It cannot be changed after you pay."
+  },
+  {
+   "id": "client.terms-plain.record_3",
+   "ar": "ونتحقق من التسليم بالرجوع إليها.",
+   "en": "We check our delivery against it."
+  },
+  {
+   "id": "client.terms-plain.revision_1",
+   "ar": "يشمل السعر جولتي تعديل.",
+   "en": "The price includes two revision rounds."
+  },
+  {
+   "id": "client.terms-plain.revision_2",
+   "ar": [
+    "يجب أن تكون ملاحظاتك واضحة: حدّد النقاط المطلوب ",
+    "تغييرها."
+   ],
+   "en": [
+    "Your feedback must be clear: name the points to ",
+    "change."
+   ]
+  },
+  {
+   "id": "client.terms-plain.change_1",
+   "ar": "أي طلب إضافي هو طلب جديد مدفوع.",
+   "en": "Anything more is a paid new order."
+  },
+  {
+   "id": "client.terms-plain.change_2",
+   "ar": "تدفع قيمته قبل بدء العمل.",
+   "en": "You pay for it before the work starts."
+  },
+  {
+   "id": "client.terms-plain.money_1",
+   "ar": "لا تُرَدّ المبالغ المدفوعة.",
+   "en": "Payments are not refunded."
+  },
+  {
+   "id": "client.terms-plain.money_2",
+   "ar": "ولا نمنح أرصدة.",
+   "en": "We give no credits."
+  },
+  {
+   "id": "client.terms-plain.law_1",
+   "ar": "وحيثما يمنحك القانون حقًّا، يسري القانون.",
+   "en": "Where a law gives you a right, the law applies."
+  }
+ ],
+ "date": "2026-12-21",
+ "tools": [
+  {
+   "tool": "hunspell",
+   "version": "Hunspell 1.7.2, ar_AE dictionary 7aeb03467039",
+   "ran": true,
+   "findings": 0
+  },
+  {
+   "tool": "languagetool",
+   "version": "LanguageTool 6.6",
+   "ran": true,
+   "findings": 0
+  },
+  {
+   "tool": "camel",
+   "version": [
+    "camel-tools 1.6.0; morphology-db-msa-r13 0.4.0, ",
+    "disambig-mle-calima-msa-r13 0.2.5, ",
+    "dialectid-model26 1.1.2"
+   ],
+   "ran": true,
+   "findings": 0
+  }
+ ],
+ "findings": []
+}

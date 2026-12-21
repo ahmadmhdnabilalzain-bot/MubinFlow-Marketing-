@@ -22,18 +22,18 @@ import { setupOf } from "../../../server/data/mine-setup";
 import { requireClientPerson } from "../../../server/seat";
 import { cn } from "../../../lib/cn";
 import { pageTitle } from "../../../lib/page-title";
+import { appArabic } from "../../../lib/app-lines";
 
 const STEPS = ["business", "files", "platforms", "content", "budgets",
   "people"] as const;
 type Step = (typeof STEPS)[number];
 export const generateMetadata = pageTitle("clientSetup");
 
-const WORDS = {
-  en: { choices: "Your choices", save: "Save your choices",
-    connect: "What we ask you to connect", expect: "What to expect" },
-  ar: { choices: "اختياراتك", save: "حفظ الاختيارات",
-    connect: "ما نطلب ربطه أو تسليمه", expect: "ما يمكن توقعه" },
+const EN = {
+  choices: "Your choices", save: "Save your choices",
+  connect: "What we ask you to connect", expect: "What to expect",
 } as const;
+const WORDS = { en: EN, ar: appArabic("app-setup", EN) } as const;
 
 export default async function Setup({ searchParams }: {
   searchParams: Promise<Record<string, string | undefined>> }) {

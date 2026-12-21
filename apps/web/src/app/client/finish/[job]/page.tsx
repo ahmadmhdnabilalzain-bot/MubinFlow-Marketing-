@@ -11,6 +11,7 @@ import {
   marketingExportAt, marketingJpeg,
 } from "@payroll/marketing-image-effects";
 import { Refusal } from "../../../../components/refusal";
+import { appLine } from "../../../../lib/app-lines";
 import { idParam } from "../../../../lib/params";
 import { kit } from "../../../../server/host";
 import { requireClientPerson } from "../../../../server/seat";
@@ -42,6 +43,9 @@ async function fileOf(client: string, ref: string): Promise<string> {
 
 /** The finishing page of a client's own order: pick a picture, set
  * the controls, see it, export it at two sizes. No look, no pack. */
+/** The Arabic line of this page (English until its group is gated). */
+const A = (k: string) => appLine("app-finish", k, "ar");
+
 export default async function Finish({ params, searchParams }: {
   params: Promise<{ job: string }>;
   searchParams: Promise<Record<string, string | undefined>> }) {
@@ -76,7 +80,7 @@ export default async function Finish({ params, searchParams }: {
   }
   return <div className="rise mx-auto grid max-w-2xl gap-4"
     dir={ar ? "rtl" : "ltr"}>
-    <h1 className="text-xl font-semibold">{ar ? "لمسات أخيرة على صورك"
+    <h1 className="text-xl font-semibold">{ar ? A("title")
       : "Finish your pictures"}</h1>
     <ul className="flex flex-wrap gap-2">{all.pictures.map((p) =>
       <li key={p.ref}><Link className="underline"
@@ -92,11 +96,11 @@ export default async function Finish({ params, searchParams }: {
       </label>)}
       <label><input type="checkbox" name="autoLevel" value="1"
         defaultChecked={values.autoLevel} />
-      {ar ? " ضبط المستويات تلقائياً" : " Auto level"}</label>
+      {ar ? A("auto") : " Auto level"}</label>
       <button className="min-h-11 rounded border px-4" type="submit">
-        {ar ? "عرض" : "Show"}</button>
+        {ar ? A("show") : "Show"}</button>
       <button className="min-h-11 rounded border px-4" type="submit"
-        name="export" value="1">{ar ? "تصدير بحجمين"
+        name="export" value="1">{ar ? A("export")
           : "Export at two sizes"}</button>
     </form> : null}
     {/* eslint-disable-next-line @next/next/no-img-element */}

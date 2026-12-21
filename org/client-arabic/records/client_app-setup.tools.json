@@ -1,0 +1,68 @@
+{
+ "version": 1,
+ "tier": "tools",
+ "subject": "client:app-setup",
+ "textHash": [
+  "3d47314905e298239648f522134705039d52f28fa34deefe70b6",
+  "50d06ebd336f"
+ ],
+ "lines": [
+  {
+   "id": "client.app-setup.choices",
+   "ar": "اختياراتك",
+   "en": "Your choices"
+  },
+  {
+   "id": "client.app-setup.save",
+   "ar": "حفظ الاختيارات",
+   "en": "Save your choices"
+  },
+  {
+   "id": "client.app-setup.connect",
+   "ar": "ما نطلب منك ربطه",
+   "en": "What we ask you to connect"
+  },
+  {
+   "id": "client.app-setup.expect",
+   "ar": "ما يمكن توقعه",
+   "en": "What to expect"
+  }
+ ],
+ "date": "2026-12-21",
+ "tools": [
+  {
+   "tool": "hunspell",
+   "version": "Hunspell 1.7.2, ar_AE dictionary 7aeb03467039",
+   "ran": true,
+   "findings": 0
+  },
+  {
+   "tool": "languagetool",
+   "version": "LanguageTool 6.6",
+   "ran": true,
+   "findings": 0
+  },
+  {
+   "tool": "camel",
+   "version": [
+    "camel-tools 1.6.0; morphology-db-msa-r13 0.4.0, ",
+    "disambig-mle-calima-msa-r13 0.2.5, ",
+    "dialectid-model26 1.1.2"
+   ],
+   "ran": true,
+   "findings": 1
+  }
+ ],
+ "findings": [
+  {
+   "tool": "camel",
+   "line": "client.app-setup.connect",
+   "excerpt": "ما نطلب منك ربطه",
+   "message": [
+    "dialect: reads as Maghreb Arabic, not Gulf or ",
+    "Modern Standard Arabic"
+   ],
+   "clearedBecause": "Modern Standard Arabic; a short label misread"
+  }
+ ]
+}

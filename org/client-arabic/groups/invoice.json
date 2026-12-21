@@ -1,0 +1,38 @@
+{
+  "en": {
+    "invoice": "Invoice",
+    "number": "Number",
+    "date": "Date",
+    "from": "From",
+    "trade-name-arabic": "Trade name (Arabic)",
+    "address": "Address",
+    "contact": "Contact",
+    "licence-number": "Licence number",
+    "registration-number": "Registration number",
+    "to": "To",
+    "total-aed": "Total (AED)",
+    "credit-for-the-study-fee-paid": "Credit for the study fee paid (AED)",
+    "amount-due-aed": "Amount due (AED)",
+    "line-content": "Content",
+    "line-boosting": "Boosting",
+    "line-service": "Service"
+  },
+  "ar": {
+    "invoice": "فاتورة",
+    "number": "الرقم",
+    "date": "التاريخ",
+    "from": "من",
+    "trade-name-arabic": "الاسم التجاري (بالعربية)",
+    "address": "العنوان",
+    "contact": "التواصل",
+    "licence-number": "رقم الرخصة",
+    "registration-number": "رقم السجل",
+    "to": "إلى",
+    "total-aed": "الإجمالي بالدرهم",
+    "credit-for-the-study-fee-paid": "رصيد رسوم الدراسة المدفوعة بالدرهم",
+    "amount-due-aed": "المبلغ المستحق بالدرهم",
+    "line-content": "محتوى",
+    "line-boosting": "ترويج",
+    "line-service": "خدمة"
+  }
+}
