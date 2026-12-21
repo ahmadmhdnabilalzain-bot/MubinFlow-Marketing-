@@ -33,6 +33,7 @@ export const RULES = [
   S(/^packages\/e2e-agency\/src\/client\.ts$/, 'made-up client'),
   S('packages/road/src/steps-start.ts', 'made-up client'),
   S('tools/lib/site-fixture.mjs', 'fixture builder'),
+  S('tools/lib/cards-expand-standin.mjs', 'recorded stand-in concept'),
   S('tools/lib/social-calendar-dry-agents.mjs', 'dry-run fake writer'),
   M('packages/worker-service/src/social-hashtags.ts',
     'Arabic place words a hashtag may carry; never shown'),
