@@ -6,6 +6,10 @@ import type { KitMood, KitSpec } from "./kit";
 import { LAYOUT_ELEMENTS } from "./layout";
 import { ACTION_ELEMENTS } from "./actions";
 import { FEEDBACK_ELEMENTS } from "./feedback";
+import { PRESS_ELEMENTS } from "./bank-press";
+import { CONTROL_ELEMENTS } from "./bank-control";
+import { MOTION_ELEMENTS } from "./bank-motion";
+import { SURFACE_ELEMENTS } from "./bank-surface";
 
 export type CatalogueEntry = { id: string; unit: string; family: string;
   name: string; summary: string; mood: KitMood[]; tune: string[] };
@@ -20,7 +24,11 @@ export const ELEMENT_CATALOGUE: CatalogueEntry[] = [
     family: s.family, name: s.name, summary: s.summary,
     mood: ["precise" as KitMood], tune: s.tune })),
   ...kit("layout", LAYOUT_ELEMENTS), ...kit("actions", ACTION_ELEMENTS),
-  ...kit("feedback", FEEDBACK_ELEMENTS)];
+  ...kit("feedback", FEEDBACK_ELEMENTS),
+  ...kit("bank-press", PRESS_ELEMENTS),
+  ...kit("bank-control", CONTROL_ELEMENTS),
+  ...kit("bank-motion", MOTION_ELEMENTS),
+  ...kit("bank-surface", SURFACE_ELEMENTS)];
 
 export const elementFamilies = (): string[] =>
   [...new Set(ELEMENT_CATALOGUE.map((e) => e.family))].sort();
