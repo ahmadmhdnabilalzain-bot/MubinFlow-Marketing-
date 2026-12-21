@@ -104,3 +104,27 @@ test('f-refs: the real planner takes each shot, with its end frame, and '
   assert.deepEqual(got.refs.drift, { max: true, anchors: true,
     text: true });
 });
+test('f-extend: an order\'s film that extends a shot reaches the door '
+  + 'with the film before as its source, and joins what was returned',
+() => {
+  const x = got.ext;
+  assert.equal(x.ok, true);
+  assert.deepEqual(x.doors, [['image-to-video', false, true],
+    ['extend-video', true, false]]);
+  assert.deepEqual(x.shots, [['image-to-video', 'plate', null, null],
+    ['extend-video', 'extend', true, true]]);
+  assert.deepEqual(x.joined, ['p1-s2.mp4']);
+  assert.deepEqual(x.extension.absorbed, ['s1']);
+  assert.equal(x.extension.capSeconds, 14);
+});
+test('f-extend: the real planner takes extend-video with its source, '
+  + 'bills the source seconds, refuses a start frame; the anchor and the '
+  + 'length rows are media-gen\'s', () => {
+  const x = got.ext;
+  assert.equal(x.op.endpoint, 'alibaba/happy-wan/extend-video');
+  assert.deepEqual(x.op.uploads, ['video_url']);
+  assert.ok(!x.op.fields.includes('aspect_ratio'));
+  assert.equal(x.op.cost, (3 + 4) * 50_000);
+  assert.match(x.refused, /extend-video has no field start_image_url/);
+  assert.deepEqual(x.drift, { anchor: true, limits: true });
+});

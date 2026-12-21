@@ -47,6 +47,13 @@ with no `with`. A speaker or a guest may carry `bible`: { face, hair, build,
 skin, wardrobe, signature }, each a few plain words, written into every
 prompt the person is in. Declare only what a shot uses.
 
+`extends`: true on a silent shot after the first makes it continue the shot
+before, in the same picture and motion, instead of starting from that
+shot's last frame. Use it when one move should run on without a cut. Its
+`seconds` are the new seconds and count toward the 14; it takes no `with`
+and no `endsOn`, and a spoken shot cannot extend. The shot before is written
+to end still moving; the model bills the earlier film's seconds again.
+
 Name the camera in every scene: one move, a lens and the light, in plain
 words ("slow push-in, 85 mm lens, warm window light"). Code completes what
 a scene leaves out (locked-off for a speaker, a slow push-in for a silent

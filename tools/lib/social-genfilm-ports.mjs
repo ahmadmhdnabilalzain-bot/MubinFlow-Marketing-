@@ -86,7 +86,7 @@ const seconds = (file) => spawnSync('ffprobe', ['-v', 'error',
  * in as uploads and are checked against the endpoint's schema (`m` is
  * the media-gen module, `check` the reference-note check). */
 export function planShotOp(m, check, { fn, prompt, seconds: secs, start,
-  end, refs, audio }) {
+  end, refs, audio, source, sourceSeconds }) {
   const ups = [];
   const add = (field, label, bytes) => {
     const u = m.makeUpload(field, label, bytes);
@@ -98,9 +98,14 @@ export function planShotOp(m, check, { fn, prompt, seconds: secs, start,
   for (const [i, r] of (refs ?? []).entries()) add(
     'reference_image_urls', `reference-${i + 1}`, r);
   if (audio) add('reference_audio_urls', 'voice', audio);
+  if (source) add('video_url', 'source', source);
+  // an extension takes the source film and the new seconds; fal bills
+  // the source's seconds too and takes no ratio (it keeps the source's)
+  const ext = fn === 'extend-video';
   return m.planFalOp('happy_wan', fn, { prompt, duration: secs,
-    resolution: '480p', aspect_ratio: '9:16', audio: true },
-  { check, uploads: ups });
+    resolution: '480p', ...(ext ? {} : { aspect_ratio: '9:16' }),
+    audio: true }, { check, uploads: ups,
+    ...(ext ? { facts: { inputSeconds: sourceSeconds ?? 0 } } : {}) });
 }
 
 /** The real ports. `o`: { job, jobsRoot, dir, brief ({ business,

@@ -6,24 +6,24 @@ measured.
 
 ## What was upgraded (from git)
 
-55 commits touched the pool's map, scope, cards or door in the last day:
+60 commits touched the pool's map, scope, cards or door in the last day:
 - f-refs: place, second character, tagged references and end frames in the
   film ask (rows T03, T04, T05)
+- Merge signage, packaging, naming, seo-weekly, mockup-still, image-look,
+  card-fix; regenerate
 - f-grammar: film scenes get a camera move, lens and light; hollow words
   refused (row T01)
+- Build parity-image-look: any of the 84 looks on a picture of the order
+- Build parity-mockup-still: the client's picture printed on a mockup recipe
+- Card fidelity: 65 clauses carried, 41 left under the website digest limit
 - Regenerate pool ingests after the merge
 - Serve the pace and export reviews to social content as well
 - Adopt pace review, export review and transition timings
 - Build parity-particle-path: particles form an SVG path of the client's mark
 - Build parity-video-fx-extra: motion blur and CRT on a clip
-- Pool checks: card fidelity, superseded rules, token-true door sizes
-- Regenerate after fix-ui-bans-orders
-- Record the proposal-draft pool ingests
-- Regenerate after merging six units
-- Split the proposal step: proposal-draft (scope) then costed proposal after
-  cost-model
+- Card fidelity: cards carry the dropped clauses; noise list; supersedes rows
 
-Ingest journal: 32 ingests on 2026-12-20, 2026-12-21.
+Ingest journal: 33 ingests on 2026-12-20, 2026-12-21.
 
 ## What it includes
 
@@ -32,7 +32,7 @@ Ingest journal: 32 ingests on 2026-12-20, 2026-12-21.
 | segment | sources | size |
 | --- | --- | --- |
 | rules | 30 | 235 KB |
-| craft | 1559 | 10048 KB |
+| craft | 1559 | 10049 KB |
 | taste | 76 | 224 KB |
 | studies | 2502 | 12487 KB |
 | review-bar | 233 | 1231 KB |

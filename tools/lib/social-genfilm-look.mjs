@@ -79,14 +79,17 @@ const stop = (t) => (/[.!?]$/.test(t) ? t : `${t}.`);
 
 /** The scene completed: `{ text, added }`, `added` naming what was
  * missing ("move", "lens", "light"). Words already there stay. */
-export function lookOf(scene, { spoken = false, seconds = 4 } = {}) {
+export function lookOf(scene, { spoken = false, seconds = 4,
+  extend = false } = {}) {
   const base = String(scene).trim();
   const add = [];
-  if (!MOVE.test(base)) add.push(['move', `Camera: ${moveFor(spoken,
-    seconds)}.`]);
-  if (!LENS.test(base)) add.push(['lens', `Lens: ${lensFor(base,
-    spoken)}.`]);
-  if (!LIGHT.test(base)) add.push(['light', 'Light: soft window light.']);
+  const as = (say) => (extend ? 'as in the shot before' : say);
+  if (!MOVE.test(base)) add.push(['move', `Camera: ${extend ? 'the move '
+    + 'of the shot before carries on' : moveFor(spoken, seconds)}.`]);
+  if (!LENS.test(base)) add.push(['lens', `Lens: ${as(lensFor(base,
+    spoken))}.`]);
+  if (!LIGHT.test(base)) add.push(['light', `Light: ${as('soft window '
+    + 'light')}.`]);
   return { text: [stop(base), ...add.map((a) => a[1])].join(' '),
     added: add.map((a) => a[0]) };
 }
@@ -99,7 +102,8 @@ export function lookOf(scene, { spoken = false, seconds = 4 } = {}) {
  * `look: { asked, added, faults? }`. */
 export async function looksOf({ plan, d }) {
   for (const s of plan.shots) {
-    const lk = lookOf(s.scene, { spoken: s.spoken, seconds: s.seconds });
+    const lk = lookOf(s.scene, { spoken: s.spoken, seconds: s.seconds,
+      extend: s.extends === true });
     const check = d.look ? await d.look(lk.text, { seconds: s.seconds })
       : undefined;
     s.look = { asked: s.scene, added: lk.added,

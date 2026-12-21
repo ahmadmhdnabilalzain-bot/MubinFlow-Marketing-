@@ -170,4 +170,51 @@ const AT = '2026-12-21T08:00:00Z';
     text: bible.anchorText('X', { face: 'f', wardrobe: 'w', hair: 'h' })
       === `X (${R.anchorParts({ face: 'f', wardrobe: 'w', hair: 'h' })})` } };
 }
+{ // 8. f-extend: an order's film that extends a shot reaches the door
+  // with the film before as its source; the real planner takes it
+  const src = (f) => import(new URL(`../../packages/media-gen/src/${f}`,
+    import.meta.url).href);
+  const E = await import('./social-genfilm-extend.mjs');
+  const { planShotOp } = await import('./social-genfilm-ports.mjs');
+  const mg = await src('index.ts');
+  const vocab = await src('prompt-vocab.ts');
+  const rules = await src('rules-data.ts');
+  const film = { shots: [{ scene: 'A tray slides onto the marble in '
+    + 'window light', seconds: 4 }, { scene: 'The tray settles and steam '
+    + 'rises', seconds: 3, extends: true }] };
+  const calls = [];
+  const secs = async (f) => (f.endsWith('-s1.mp4') ? 4 : f.endsWith(
+    '-s2.mp4') ? 7 : 3);
+  const seams = socialSeams({ agents: { write: async () => [reel(
+    '2026-12-25', film)], repair: async (_b, p) => p, seat: async () => ({
+    ok: true }), revise: async (_b, p) => p }, pictures: async () => ({
+    bytes: standInPng(), standIn: true }), base, platform: 'instagram',
+  jobsRoot: path.join(base, 'jobs'), job: 'INT-social-ext', briefOf: brief,
+  catalogue: 'CAT', describe: async () => ({ text: 'WRITTEN DESCRIPTION' }),
+  genPorts: async () => ({ ...fakePorts(calls), seconds: secs }) });
+  const set = await seams.makeSet('c1', 'o-ext', 1, AT);
+  const f = set.pieces?.[0]?.film;
+  const mp4 = Buffer.concat([Buffer.alloc(4), Buffer.from('ftypisom'),
+    Buffer.alloc(8)]);
+  const op = planShotOp(mg, { notes: [], sections: [] }, { fn:
+    'extend-video', prompt: 'p', seconds: 3, source: mp4,
+  sourceSeconds: 4 });
+  const bad = planShotOp(mg, { notes: [], sections: [] }, { fn:
+    'extend-video', prompt: 'p', seconds: 3, source: mp4,
+  sourceSeconds: 4, start: standInPng() });
+  const mode = rules.RULES_TABLE.find((m) => m.id === 'happy_wan').modes
+    .video_extend;
+  out.ext = { ok: set.ok, shots: f?.shots?.map((x) => [x.fn, x.start,
+    x.extends, x.holdsSource]), extension: f?.extension,
+  doors: calls.filter((c) => c.name === 'shot').map((c) => [c.arg.fn,
+    !!c.arg.source, !!c.arg.start]),
+  joined: calls.find((c) => c.name === 'join')?.files.map((x) =>
+    path.basename(x)),
+  op: { endpoint: op.endpoint, fields: Object.keys(op.body).sort(),
+    uploads: op.uploads.map((u) => u.field), cost: op.cost },
+  refused: bad.message,
+  drift: { anchor: E.ANCHOR === vocab.ENDINGS['extension-anchor'],
+    limits: mode.duration.min <= 2 && mode.duration.max >= 8
+      && mode.sourceMax >= 14 } };
+}
 console.log(JSON.stringify(out));

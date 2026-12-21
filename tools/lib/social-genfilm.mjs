@@ -10,11 +10,13 @@
 // ports.mjs holds the real ones). Nothing here judges how a film looks.
 import fs from 'node:fs';
 import path from 'node:path';
-import { filmRefusal, fitSeconds, planShots, shotPrompt }
+import { filmRefusal, fitSeconds, LIMITS, planShots, shotPrompt }
   from './social-genfilm-plan.mjs';
 import { looksOf } from './social-genfilm-look.mjs';
 import { callOf, guestOf, personText }
   from './social-genfilm-refs.mjs';
+import { anchorsOf, extendCall, extensionRecord, settle }
+  from './social-genfilm-extend.mjs';
 
 /** `{ error }` when the order cannot be made; the film record else. */
 export async function makeGenFilm({ w, plate, id, dir, d }) {
@@ -78,10 +80,11 @@ async function voiceOf({ film, id, dir, d }) {
 /** One shot's call: the spoken shot from the speaker and the voice, a
  * silent one from its start frame. */
 async function makeShot({ s, film, start, speaker, voice, guest, plate,
-  d }) {
+  prev, d }) {
   const prompt = shotPrompt(s, personText(film.speaker));
   return d.shot({ fn: s.fn, seconds: s.seconds,
-    ...callOf({ s, film, start, speaker, guest, plate, prompt }),
+    ...(s.extends ? { prompt, ...await extendCall({ prev, d }) }
+      : callOf({ s, film, start, speaker, guest, plate, prompt })),
     ...(s.spoken ? { audio: voice.bytes } : {}) });
 }
 
@@ -89,19 +92,25 @@ async function shots({ plan, film, plate, speaker, voice, guest, id, dir,
   d }) {
   const made = [];
   let start = plate;
+  let prev;
   for (const s of plan.shots) {
     const secs = s.spoken ? fitSeconds(voice.seconds, s.seconds) : s.seconds;
     const one = { ...s, seconds: secs };
     const got = await makeShot({ s: one, film, start, speaker, voice,
-      guest, plate, d });
+      guest, plate, prev, d });
     const file = at(dir, `${id}-${s.id}.mp4`);
     fs.writeFileSync(file, got.bytes);
+    const ext = s.extends ? await settle({ prev, file, seconds: secs, d })
+      : undefined;
+    if (ext?.holdsSource) made.at(-1).absorbed = true;
+    prev = file;
     const last = at(dir, `${id}-${s.id}-last.png`);
     await d.lastFrame(file, last);
     start = fs.readFileSync(last);
     made.push({ id: s.id, spoken: s.spoken, start: s.start, fn: s.fn,
-      look: s.look, with: s.with, end: s.end, seconds: secs, file,
-      costUsd: got.costUsd ?? 0 });
+      look: s.look, with: s.with, end: s.end, extends: s.extends,
+      ...(ext ? { holdsSource: ext.holdsSource } : {}), seconds: secs,
+      file, costUsd: got.costUsd ?? 0 });
   }
   return made;
 }
@@ -137,7 +146,7 @@ async function measures({ made, speaker, d }) {
 }
 
 async function run({ film, plate, id, dir, d }) {
-  const plan = await looksOf({ plan: planShots(film), d });
+  const plan = anchorsOf(await looksOf({ plan: planShots(film), d }));
   const animatic = await previs({ plan, plate, id, dir, d });
   const speaker = await speakerOf({ film, id, dir, d });
   const guest = await guestOf({ film, id, dir, d });
@@ -146,8 +155,10 @@ async function run({ film, plate, id, dir, d }) {
     dir, d });
   const dub = await dubbed({ made, film, id, dir, d });
   const out = at(dir, `${id}.mp4`);
-  await d.join(made.map((m) => m.file), out);
+  await d.join(made.filter((m) => !m.absorbed).map((m) => m.file), out);
   const probe = await d.probe(out);
+  const extension = extensionRecord({ made, lengthMs: probe.lengthMs,
+    capSeconds: LIMITS.totalSeconds });
   const checks = await measures({ made, speaker, d });
   return { file: path.basename(out), route: 'generated',
     lengthMs: probe.lengthMs, frames: probe.frames, width: probe.width,
@@ -155,12 +166,13 @@ async function run({ film, plate, id, dir, d }) {
     shots: made.map((m) => ({ id: m.id, spoken: m.spoken,
       ...(m.spoken && voice ? { voice: voice.voice } : {}),
       start: m.start, fn: m.fn, look: m.look, with: m.with, end: m.end,
-      seconds: m.seconds,
+      extends: m.extends, holdsSource: m.holdsSource, seconds: m.seconds,
       file: path.basename(m.file), costUsd: m.costUsd })),
     ...(voice ? { voice: { id: voice.voice, language: voice.language,
       seconds: voice.seconds, file: `${id}-voice.mp3`,
       ...(voice.check ? { check: voice.check } : {}) } } : {}),
     ...(guest ? { guest: { file: `${id}-guest.png` } } : {}),
+    ...(extension ? { extension } : {}),
     ...(dub ? { dub } : {}), checks,
     spendUsd: usd(speaker?.costUsd, guest?.costUsd, voice?.costUsd,
       ...made.map((m) => m.costUsd)) };

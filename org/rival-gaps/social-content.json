@@ -5011,15 +5011,22 @@
     ]
    },
    "ours": [
-    "extend-video and continue-video are built in media-gen fal-ops;",
-    "no film key asks them (a silent shot chains by last frame)."
+    "A silent shot of a film ask may continue the shot before",
+    "(shots[].extends): the film before is sent to extend-video as",
+    "its source and the source seconds are priced."
    ],
    "gap": [
-    "Parity audit 2026-12-21: BUILT-UNREACHED..",
-    "Read: docs/plan/parity/video-a.md"
+    "Closed 2026-12-21 (parity audit, unit f-extend): the call",
+    "differs from the last-frame chain, the new seconds count",
+    "against the 14 s cap, and the returned file is measured before",
+    "the join. Forward only: the model's extend-video has no",
+    "direction field, so extending back is not offered. Test",
+    "tools/social-genfilm-extend.test.mjs and the reach cases; free",
+    "proof, not judged (4tr)."
    ],
    "unit": "parity-f-extend",
-   "status": "open"
+   "status": "closed-with-proof",
+   "proof": "docs/verification/f-extend.txt"
   },
   {
    "id": "video-a.fal.parity-t16-film-restyle",

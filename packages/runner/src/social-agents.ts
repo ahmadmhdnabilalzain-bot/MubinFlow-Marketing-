@@ -34,7 +34,8 @@ export type FilmAsk = { speaker?: { look: string;
   shots: { scene: string; seconds?: number | undefined;
     line?: string | undefined;
     with?: ("speaker" | "place" | "guest")[] | undefined;
-    endsOn?: "plate" | "speaker" | undefined }[];
+    endsOn?: "plate" | "speaker" | undefined;
+    extends?: boolean | undefined }[];
   dub?: "en" | "ar" | undefined };
 export type WrittenPiece = { kind: "post" | "carousel" | "story" | "reel";
   platform: string; day: string; picture: string;
@@ -69,7 +70,8 @@ const FILM = { type: "object", required: ["shots"], description: "A reel "
     type: "array", items: { type: "object", required: ["scene"],
       properties: { scene: str, seconds: { type: "number" },
         line: str, with: { type: "array", items: { enum: ["speaker",
-          "place", "guest"] } }, endsOn: { enum: ["plate", "speaker"] } } } },
+          "place", "guest"] } }, endsOn: { enum: ["plate", "speaker"] },
+        extends: { type: "boolean" } } } },
   speaker: { type: "object", required: ["look",
     "voice"], properties: { look: str, bible: { type: "object" },
     voice: { type: "object", required: ["id", "language"],
@@ -118,7 +120,8 @@ const Film = z.object({ shots: z.array(z.object({
   scene: z.string().min(1), seconds: z.number().optional(),
   line: z.string().min(1).optional(),
   with: z.array(z.enum(["speaker", "place", "guest"])).optional(),
-  endsOn: z.enum(["plate", "speaker"]).optional() })).min(1).max(3),
+  endsOn: z.enum(["plate", "speaker"]).optional(),
+  extends: z.boolean().optional() })).min(1).max(3),
 speaker: z.object({ look: z.string().min(1), voice: z.object({
   id: z.string().min(1), language: z.enum(["en", "ar"]) }),
 bible: Bible.optional() }).optional(),
