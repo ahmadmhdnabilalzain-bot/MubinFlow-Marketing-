@@ -13,6 +13,7 @@ import { bakeMockup, digest } from './web-bake-clip.mjs';
 import { decodeEntities } from './html-entities.mjs';
 import { bakeEmbed, bakeSequence, bakeShaderLoop } from './web-bake-gen.mjs';
 import { bakeMockupStill, MOCKUP_STILLS_MAX } from './web-bake-still.mjs';
+import { bakeMark, markCountFaults } from './web-bake-mark.mjs';
 
 const ROOT = path.resolve(path.dirname(new URL(import.meta.url).pathname),
   '..', '..');
@@ -36,7 +37,8 @@ export const BAKES = { 'stylise-picture': 'a picture and an SVG',
   'video-fx-clip': 'a clip', 'mockup-screen-clip': 'a clip',
   'scene-sequence': 'a clip', 'shader-author-loop': 'a clip',
   'embed-target': 'the files of one target, linked',
-  'mockup-still': 'a picture', 'image-look': 'a picture' };
+  'mockup-still': 'a picture', 'image-look': 'a picture',
+  'mark-3d': 'a model on a turning stage' };
 export const BAKED_VIDEO = 'baked-video';
 /** Each mockup bake starts its own Chromium (software WebGL) and plays
  * the recording on a device: measured here at about 6.2 s a bake, one
@@ -155,7 +157,8 @@ const MAKERS = { 'stylise-picture': bakeStylise,
     words: plainOf(a.m.inner) }),
   'scene-sequence': bakeSequence, 'shader-author-loop': bakeShaderLoop,
   'embed-target': bakeEmbed, 'mockup-still': bakeMockupStill,
-  'image-look': bakeLook };
+  'image-look': bakeLook,
+  'mark-3d': (a) => bakeMark({ ...a, decode: decodeEntities }) };
 const GONE = /\sdata-mf-(block|props)\s*=\s*("[^"]*"|'[^']*')/gi;
 const attrsOf = (open) => open.replace(GONE, '');
 
@@ -174,6 +177,9 @@ export async function bakeAll(html, ctx, cat) {
   if (stills > MOCKUP_STILLS_MAX) return { html, baked, faults: [`the page `
     + `places ${stills} mockup-still blocks; ${MOCKUP_STILLS_MAX} is the `
     + 'most (each one is baked in its own browser, about 6 seconds)'] };
+  const marks = markCountFaults(mounts.filter((x) => x.id === 'mark-3d')
+    .length);
+  if (marks.length) return { html, baked, faults: marks };
   let out = html;
   const t = await schemaTools();
   for (const m of mounts.reverse()) {
@@ -194,9 +200,12 @@ export async function bakeAll(html, ctx, cat) {
       faults: [`${m.id}: it could not be baked: ${String(e.message)
         .slice(0, 160)}`] }));
     if (r.faults) { faults.push(...r.faults); continue; }
+    // a bake may hand its file to a mount of another block (mark-3d)
+    if (r.modelFile) (ctx.files ??= []).unshift(r.modelFile);
     const open = attrsOf(m.open).replace(/>$/, r.video
       ? ` data-mf-block="${BAKED_VIDEO}" data-mf-baked="${m.id}">`
-      : ` data-mf-baked="${m.id}">`);
+      : r.block ? ` data-mf-block="${r.block}" data-mf-baked="${m.id}">`
+        : ` data-mf-baked="${m.id}">`);
     out = out.slice(0, m.start) + open + r.html + '</div>'
       + out.slice(m.end);
     baked.push({ id: m.id, files: r.files,

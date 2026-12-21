@@ -300,6 +300,13 @@ first time.
   the screen that counts the bytes of the order's own files; it never covers
   the page. The mount holds the page's own lead words (kept), nothing else.
   Budget: 4.0 KB gzip. RTL: yes.
+- mark-3d: Extrudes the client's own flat SVG mark into a 3D model, holes
+  kept, and shows it turning on a light rig. props: svg:string="mark.svg",
+  depth:number=0.05, pose:upright | flat="upright", stage:post-grade |
+  atmos-hero="post-grade" FALLBACK: the client's mark as <img src="an SVG file
+  of the order" alt="client words">; props.svg is that same file (filled
+  shapes only: no text, gradients, masks or filters); the page gets the mark
+  as a model turning on a stage. One per page. Budget: 40.0 KB gzip. RTL: yes.
 - micro-tactile: A press-and-hold button or a slide-to-confirm track; the
   mount's text is the label, a confirmed press opens a page. props: mode:hold
   | slide="hold", ms:integer=1500, lang:en="en", href:string="" the mount's

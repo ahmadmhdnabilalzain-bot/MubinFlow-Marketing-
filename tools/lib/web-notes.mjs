@@ -46,4 +46,8 @@ export const NOTES = {
   'image-look': 'the order\'s own picture as <img src="an order file" '
     + 'alt="client words">; "look" is one of the 84 look slugs; the page '
     + 'gets the picture with that look, the original underneath',
+  'mark-3d': 'the client\'s mark as <img src="an SVG file of the order" '
+    + 'alt="client words">; props.svg is that same file (filled shapes '
+    + 'only: no text, gradients, masks or filters); the page gets the '
+    + 'mark as a model turning on a stage. One per page',
 };
