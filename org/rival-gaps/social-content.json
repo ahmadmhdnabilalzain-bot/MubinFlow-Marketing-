@@ -4848,6 +4848,467 @@
    "unit": "cm-vb-dialogue-shot",
    "status": "closed-with-proof",
    "proof": "docs/verification/gap-video-voice.txt"
+  },
+  {
+   "id": "video-a.fal.parity-t01-shot-grammar",
+   "rival": "fal",
+   "aspect": "capability",
+   "theirBest": {
+    "url": "https://fal.ai",
+    "what": [
+     "Cinematic shot from words: lens, move and light named in the",
+     "prompt."
+    ],
+    "evidence": [
+     "read 2026-12-20",
+     "map: docs/plan/cap-map/video-a.md"
+    ]
+   },
+   "ours": [
+    "The order's shot prompt is the scene plus a fixed tail",
+    "(tools/lib/social-genfilm-plan.mjs shotPrompt); the coded film",
+    "grammar (packages/media-gen prompt-grammar-film.ts) is unused."
+   ],
+   "gap": [
+    "Parity audit 2026-12-21: BUILT-UNREACHED..",
+    "Read: docs/plan/parity/video-a.md"
+   ],
+   "unit": "parity-f-grammar",
+   "status": "open"
+  },
+  {
+   "id": "video-a.fal.parity-t03-first-last-frame",
+   "rival": "fal",
+   "aspect": "capability",
+   "theirBest": {
+    "url": "https://fal.ai",
+    "what": [
+     "First and last frame keyframes on one clip."
+    ],
+    "evidence": [
+     "read 2026-12-20",
+     "map: docs/plan/cap-map/video-a.md"
+    ]
+   },
+   "ours": [
+    "Built in media-gen fal-ops (end_image_url); no order key places",
+    "an end frame."
+   ],
+   "gap": [
+    "Parity audit 2026-12-21: BUILT-UNREACHED..",
+    "Read: docs/plan/parity/video-a.md"
+   ],
+   "unit": "parity-f-refs",
+   "status": "open"
+  },
+  {
+   "id": "video-a.runway.parity-t04-place-reference",
+   "rival": "runway",
+   "aspect": "capability",
+   "theirBest": {
+    "url": "https://runwayml.com",
+    "what": [
+     "References by tag: a person and a place held across shots."
+    ],
+    "evidence": [
+     "read 2026-12-20",
+     "map: docs/plan/cap-map/video-a.md"
+    ]
+   },
+   "ours": [
+    "One invented speaker only (the film ask); no place reference.",
+    "media-gen prompt-refs.ts is built and not reached."
+   ],
+   "gap": [
+    "Parity audit 2026-12-21: BUILT-UNREACHED..",
+    "Read: docs/plan/parity/video-a.md"
+   ],
+   "unit": "parity-f-refs",
+   "status": "open"
+  },
+  {
+   "id": "video-a.utopai.parity-t05-character-bible",
+   "rival": "utopai",
+   "aspect": "capability",
+   "theirBest": {
+    "url": "docs/plan/cap-map/video-a.md",
+    "what": [
+     "Script breakdown names characters, scenes, locations, props.",
+     "(third-party write-ups only; their sites were not readable)"
+    ],
+    "evidence": [
+     "read 2026-12-20",
+     "map: docs/plan/cap-map/video-a.md"
+    ]
+   },
+   "ours": [
+    "One speaker per film; the six-anchor character bible",
+    "(storyboard-bible.ts) is built and not reached by an order."
+   ],
+   "gap": [
+    "Parity audit 2026-12-21: BUILT-UNREACHED..",
+    "Read: docs/plan/parity/video-a.md"
+   ],
+   "unit": "parity-f-refs",
+   "status": "open"
+  },
+  {
+   "id": "video-a.kling.parity-t07-long-multishot",
+   "rival": "kling",
+   "aspect": "capability",
+   "theirBest": {
+    "url": "https://klingai.com",
+    "what": [
+     "Multi-shot narrative in one pass, up to 45 seconds."
+    ],
+    "evidence": [
+     "read 2026-12-20",
+     "map: docs/plan/cap-map/video-a.md"
+    ]
+   },
+   "ours": [
+    "The film ask holds 3 shots and 14 s (LIMITS in social-genfilm-",
+    "plan.mjs); film-chain.ts is built and not reached. A raise is",
+    "a spend decision (4ro): lead and owner."
+   ],
+   "gap": [
+    "Parity audit 2026-12-21: BUILT-UNREACHED..",
+    "Read: docs/plan/parity/video-a.md"
+   ],
+   "unit": "parity-f-long",
+   "status": "open"
+  },
+  {
+   "id": "video-a.higgsfield.parity-t08-extend-clip",
+   "rival": "higgsfield",
+   "aspect": "capability",
+   "theirBest": {
+    "url": "https://higgsfield.ai",
+    "what": [
+     "Extend a clip forward or back."
+    ],
+    "evidence": [
+     "read 2026-12-20",
+     "map: docs/plan/cap-map/video-a.md"
+    ]
+   },
+   "ours": [
+    "extend-video and continue-video are built in media-gen fal-ops;",
+    "no film key asks them (a silent shot chains by last frame)."
+   ],
+   "gap": [
+    "Parity audit 2026-12-21: BUILT-UNREACHED..",
+    "Read: docs/plan/parity/video-a.md"
+   ],
+   "unit": "parity-f-extend",
+   "status": "open"
+  },
+  {
+   "id": "video-a.fal.parity-t16-film-restyle",
+   "rival": "fal",
+   "aspect": "capability",
+   "theirBest": {
+    "url": "https://fal.ai",
+    "what": [
+     "Film-to-film restyle, edit and swap on a given clip."
+    ],
+    "evidence": [
+     "read 2026-12-20",
+     "map: docs/plan/cap-map/video-a.md"
+    ]
+   },
+   "ours": [
+    "edit-video and video-to-video are built in media-gen; the order",
+    "holds no client clip, so no order can place them."
+   ],
+   "gap": [
+    "Parity audit 2026-12-21: BUILT-UNREACHED..",
+    "Read: docs/plan/parity/video-a.md"
+   ],
+   "unit": "parity-f-restyle",
+   "status": "open"
+  },
+  {
+   "id": "video-a.higgsfield.parity-t17-motion-transfer",
+   "rival": "higgsfield",
+   "aspect": "capability",
+   "theirBest": {
+    "url": "https://higgsfield.ai",
+    "what": [
+     "Motion taken from a reference film."
+    ],
+    "evidence": [
+     "read 2026-12-20",
+     "map: docs/plan/cap-map/video-a.md"
+    ]
+   },
+   "ours": [
+    "reference_video_urls is built in media-gen; same cause as t16."
+   ],
+   "gap": [
+    "Parity audit 2026-12-21: BUILT-UNREACHED..",
+    "Read: docs/plan/parity/video-a.md"
+   ],
+   "unit": "parity-f-restyle",
+   "status": "open"
+  },
+  {
+   "id": "video-a.utopai.parity-t18-script-waves",
+   "rival": "utopai",
+   "aspect": "capability",
+   "theirBest": {
+    "url": "docs/plan/cap-map/video-a.md",
+    "what": [
+     "Script to shot list to ordered job waves.",
+     "(third-party write-ups only; their sites were not readable)"
+    ],
+    "evidence": [
+     "read 2026-12-20",
+     "map: docs/plan/cap-map/video-a.md"
+    ]
+   },
+   "ours": [
+    "storyboard-batch.ts is built; the order has no caller (the",
+    "writer hand-writes at most 3 shots)."
+   ],
+   "gap": [
+    "Parity audit 2026-12-21: BUILT-UNREACHED..",
+    "Read: docs/plan/parity/video-a.md"
+   ],
+   "unit": "parity-f-long",
+   "status": "open"
+  },
+  {
+   "id": "video-a.promise.parity-t20-take-retry",
+   "rival": "promise",
+   "aspect": "capability",
+   "theirBest": {
+    "url": "docs/plan/cap-map/video-a.md",
+    "what": [
+     "Takes, rating and a retry ladder per shot.",
+     "(third-party write-ups only; their sites were not readable)"
+    ],
+    "evidence": [
+     "read 2026-12-20",
+     "map: docs/plan/cap-map/video-a.md"
+    ]
+   },
+   "ours": [
+    "takes-ladder.ts and take-retry.ts are built; the film flow",
+    "measures but never makes a failed shot again."
+   ],
+   "gap": [
+    "Parity audit 2026-12-21: BUILT-UNREACHED..",
+    "Read: docs/plan/parity/video-a.md"
+   ],
+   "unit": "parity-f-takes",
+   "status": "open"
+  },
+  {
+   "id": "video-a.promise.parity-t22-grade-match",
+   "rival": "promise",
+   "aspect": "capability",
+   "theirBest": {
+    "url": "docs/plan/cap-map/video-a.md",
+    "what": [
+     "Colour match and grade across shots.",
+     "(third-party write-ups only; their sites were not readable)"
+    ],
+    "evidence": [
+     "read 2026-12-20",
+     "map: docs/plan/cap-map/video-a.md"
+    ]
+   },
+   "ours": [
+    "packages/edit matchGrade is built; the film join is plain",
+    "(joinShots in social-genfilm-ports.mjs)."
+   ],
+   "gap": [
+    "Parity audit 2026-12-21: BUILT-UNREACHED..",
+    "Read: docs/plan/parity/video-a.md"
+   ],
+   "unit": "parity-f-finish",
+   "status": "open"
+  },
+  {
+   "id": "video-a.promise.parity-t23-assembly",
+   "rival": "promise",
+   "aspect": "capability",
+   "theirBest": {
+    "url": "docs/plan/cap-map/video-a.md",
+    "what": [
+     "Assembly: cuts on beat, loudness, captions.",
+     "(third-party write-ups only; their sites were not readable)"
+    ],
+    "evidence": [
+     "read 2026-12-20",
+     "map: docs/plan/cap-map/video-a.md"
+    ]
+   },
+   "ours": [
+    "Join with sound only. Loudness and beat snap are built in",
+    "video-tools; captions are W-CAPTIONS (not built here)."
+   ],
+   "gap": [
+    "Parity audit 2026-12-21: BUILT-UNREACHED..",
+    "Read: docs/plan/parity/video-a.md"
+   ],
+   "unit": "parity-f-finish",
+   "status": "open"
+  },
+  {
+   "id": "video-a.promise.parity-t24-score",
+   "rival": "promise",
+   "aspect": "capability",
+   "theirBest": {
+    "url": "docs/plan/cap-map/video-a.md",
+    "what": [
+     "A music score under the film.",
+     "(third-party write-ups only; their sites were not readable)"
+    ],
+    "evidence": [
+     "read 2026-12-20",
+     "map: docs/plan/cap-map/video-a.md"
+    ]
+   },
+   "ours": [
+    "eleven-music.ts is built; the film ask has no score."
+   ],
+   "gap": [
+    "Parity audit 2026-12-21: BUILT-UNREACHED..",
+    "Read: docs/plan/parity/video-a.md"
+   ],
+   "unit": "parity-f-finish",
+   "status": "open"
+  },
+  {
+   "id": "video-a.ours.parity-t27-made-record",
+   "rival": "ours",
+   "aspect": "capability",
+   "theirBest": {
+    "url": "docs/plan/cap-map/video-a.md",
+    "what": [
+     "(ours) A made-content record beside every made file.",
+     "(third-party write-ups only; their sites were not readable)"
+    ],
+    "evidence": [
+     "read 2026-12-20",
+     "map: docs/plan/cap-map/video-a.md"
+    ]
+   },
+   "ours": [
+    "provenance.ts is built; the film flow never writes it."
+   ],
+   "gap": [
+    "Parity audit 2026-12-21: BUILT-UNREACHED..",
+    "Read: docs/plan/parity/video-a.md"
+   ],
+   "unit": "parity-f-record",
+   "status": "open"
+  },
+  {
+   "id": "video-b.remotion.parity-t20-client-glb",
+   "rival": "remotion",
+   "aspect": "capability",
+   "theirBest": {
+    "url": "https://www.remotion.dev/docs/resources",
+    "what": [
+     "Import a supplied GLB, play its clips, orbit it."
+    ],
+    "evidence": [
+     "read 2026-12-20",
+     "map: docs/plan/cap-map/video-b.md"
+    ]
+   },
+   "ours": [
+    "3D engine reads a given GLB; the order reaches three shipped",
+    "models only (3D order-shot.ts); no client file door."
+   ],
+   "gap": [
+    "Parity audit 2026-12-21: BUILT-UNREACHED..",
+    "Read: docs/plan/parity/video-b.md"
+   ],
+   "unit": "parity-pu-file-door",
+   "status": "open"
+  },
+  {
+   "id": "video-b.lottie.parity-t31-client-lottie",
+   "rival": "lottie",
+   "aspect": "capability",
+   "theirBest": {
+    "url": "https://lottiefiles.com",
+    "what": [
+     "Play a given Lottie or dotLottie file into frames."
+    ],
+    "evidence": [
+     "read 2026-12-20",
+     "map: docs/plan/cap-map/video-b.md"
+    ]
+   },
+   "ours": [
+    "renderLottie plays any file; the order authors loader, tick or",
+    "word only (tools/lib/social-motion-steps.mjs LOTTIES)."
+   ],
+   "gap": [
+    "Parity audit 2026-12-21: BUILT-UNREACHED..",
+    "Read: docs/plan/parity/video-b.md"
+   ],
+   "unit": "parity-pu-file-door",
+   "status": "open"
+  },
+  {
+   "id": "video-b.rive.parity-t33-client-rive",
+   "rival": "rive",
+   "aspect": "capability",
+   "theirBest": {
+    "url": "https://rive.app",
+    "what": [
+     "Play a given Rive state-machine file to frames."
+    ],
+    "evidence": [
+     "read 2026-12-20",
+     "map: docs/plan/cap-map/video-b.md"
+    ]
+   },
+   "ours": [
+    "The runtime plays any file; the order holds one sample",
+    "(RIVE_FILES birb); no client file door."
+   ],
+   "gap": [
+    "Parity audit 2026-12-21: BUILT-UNREACHED..",
+    "Read: docs/plan/parity/video-b.md"
+   ],
+   "unit": "parity-pu-file-door",
+   "status": "open"
+  },
+  {
+   "id": "video-b.remotion.parity-t29b-prores-alpha",
+   "rival": "remotion",
+   "aspect": "capability",
+   "theirBest": {
+    "url": "https://www.remotion.dev/docs/resources",
+    "what": [
+     "Transparent deliverable as ProRes 4444 as well as WebM."
+    ],
+    "evidence": [
+     "read 2026-12-20",
+     "map: docs/plan/cap-map/video-b.md"
+    ]
+   },
+   "ours": [
+    "alpha-encode.ts writes prores-4444 and WebM; the order step",
+    "alpha takes true or \"prores\" (tools/lib/social-motion-*.mjs)."
+   ],
+   "gap": [
+    "Closed 2026-12-21 (parity audit, unit pu-alpha-prores):",
+    "alpha: \"prores\" on a reel motion delivers a ProRes 4444 MOV",
+    "with alpha (ffprobe yuva444p12le); true still gives WebM.",
+    "Test tools/alpha-prores.test.mjs; the writer is told in the",
+    "studio catalogue. Not judged (4tr)."
+   ],
+   "unit": "parity-pu-alpha-prores",
+   "status": "closed-with-proof",
+   "proof": "docs/verification/pu-alpha-prores.txt"
   }
  ]
 }
