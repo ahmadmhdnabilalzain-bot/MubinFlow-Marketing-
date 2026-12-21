@@ -1,0 +1,20 @@
+{
+  "unit": "GS-SOCIAL-DOORS",
+  "branch": "claude/gs-social-doors",
+  "sha": "044ef07b",
+  "date": "2026-12-21",
+  "ledger": [
+    "4vy"
+  ],
+  "checks": [
+    {
+      "cmd": "targeted tests, tsc, check-lines, ingest-check",
+      "output": "org/acceptance/runs/batch-1215-tests.txt"
+    }
+  ],
+  "live": "docs/verification/gs-social-doors.txt",
+  "visual": false,
+  "review": "lead 2026-12-21: read, re-ran checks, merged",
+  "gaps": [],
+  "status": "done"
+}

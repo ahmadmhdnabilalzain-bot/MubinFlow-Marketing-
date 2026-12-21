@@ -1,0 +1,10 @@
+Lead acceptance run, 2026-12-21 (UAE afternoon), integration branch.
+worker-service: vitest 91 files passed, 784 tests passed, 2 skipped;
+  tsc --noEmit clean.
+runner: tsc clean; review-retrieval vitest 4 passed.
+marketing: tsc clean.
+node --test review-retrieval, own-site-owner-judge: 14 pass, 0 fail.
+node --test social-script-seams, social-order-seams, review-memory,
+  social-motion-files: 26 pass, 0 fail.
+node --test ledger-map, ledger-scope: 22 pass; rules-4up 4 pass.
+check-lines ok; pool ingest-check ok.
