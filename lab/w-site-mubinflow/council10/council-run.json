@@ -1,0 +1,144 @@
+{
+ "job": "INT-mubinflow-ae-site",
+ "status": "refused",
+ "refusedWhy": "after round 2 only 0 members are left, at least 3 are needed",
+ "coreHash": "013ec4059d8c9ad1d6fba0ffb72508a5830d9663fd74339bc211ae3f15f628bf",
+ "seats": [
+  {
+   "id": "claude-opus-creative-director",
+   "vendor": "anthropic",
+   "model": "claude-opus-5-5",
+   "ms": 213235,
+   "costUsd": 2.45736,
+   "core": {
+    "hash": "013ec4059d8c9ad1d6fba0ffb72508a5830d9663fd74339bc211ae3f15f628bf",
+    "readsPacks": true,
+    "filesRead": [
+     "web-developer/library/floor/software.md",
+     "website-guide/anti-patterns-2.md",
+     "website-guide/anti-patterns.md",
+     "website-guide/master-guide-3.md",
+     "website-guide/minimum-bar.md",
+     "website-guide/premium-brand-site.md",
+     "website-guide/master-guide-2.md",
+     "website-guide/master-guide.md"
+    ]
+   },
+   "cited": [],
+   "failures": [
+    {
+     "phase": "draft",
+     "why": "the answer is not the asked shape: concepts.1.centralIdea Too big: expected string to have <=300 characters"
+    }
+   ]
+  },
+  {
+   "id": "claude-sonnet",
+   "vendor": "anthropic",
+   "model": "claude-sonnet-5-5",
+   "ms": 90019,
+   "costUsd": 0.485087,
+   "core": {
+    "hash": "013ec4059d8c9ad1d6fba0ffb72508a5830d9663fd74339bc211ae3f15f628bf",
+    "readsPacks": true,
+    "filesRead": [
+     "website-guide/minimum-bar.md",
+     "website-guide/anti-patterns-2.md",
+     "website-guide/anti-patterns.md"
+    ]
+   },
+   "cited": [],
+   "failures": [
+    {
+     "phase": "draft",
+     "why": "rule breach by marketing-strategist: copyAmbitionFaults: ambition: the copy frames the client or the work as small or lowers the bar (\"only a name\"); the vision is big for every client, size changes scope never quality (4rb); the sentence: \"Brokers and Marketing carry a visible Live mark. The six others show only a name and Coming soon, with no description, button, link or hover.\",\"coming\""
+    }
+   ]
+  },
+  {
+   "id": "claude-sonnet-web",
+   "vendor": "anthropic",
+   "model": "claude-sonnet-5-5",
+   "ms": 118636,
+   "costUsd": 0.8986149999999999,
+   "core": {
+    "hash": "013ec4059d8c9ad1d6fba0ffb72508a5830d9663fd74339bc211ae3f15f628bf",
+    "readsPacks": true,
+    "filesRead": [
+     "website-guide/anti-patterns-2.md",
+     "website-guide/anti-patterns.md",
+     "website-guide/minimum-bar.md",
+     "website-guide/premium-brand-site.md"
+    ]
+   },
+   "cited": [],
+   "failures": [
+    {
+     "phase": "draft",
+     "why": "the answer is not the asked shape: concepts.0.layout.0 Too big: expected string to have <=80 characters; concepts.0.layout.1 Too big: expected string to have <=80 characters; concepts.0.layout.2 Too big: expected string to have <=80 characters"
+    }
+   ]
+  }
+ ],
+ "notes": [
+  {
+   "member": "claude-opus-creative-director",
+   "sector": "UAE firms of every size want certainty: one system that runs a whole sector's work, shown working rather than described. They want the category named fast, real screens with believable data, proof they can check, and a demo one step away, in Arabic and English alike.",
+   "attractive": "One idea: one platform engine with eight sector doors, lit in 3D and walked through by scroll. Insurance Brokers opens first as the proof, its real screens full-bleed. Marketing starts live. Six doors are named and marked Coming soon. Ink #10151C ground; #F7C948 only on the action.",
+   "extraValue": "Proof we don't have to invent: real broker flows (a quote link, documents read on upload, renewals at 45, 30 and 15 days) shown as a scrubbed demo. An llms.txt file, FAQs and answer blocks so assistants cite MubinFlow. An Arabic hero composed right to left from the start, not mirrored."
+  },
+  {
+   "member": "claude-sonnet",
+   "sector": "UAE owners and managers of every size want a software leader that already runs their sector: one calm page showing a complete all-in-one system, a real working product, a clear next step to the team, Arabic and English equal.",
+   "attractive": "One lit 3D scene as the first screen, with the real Insurance Brokers screens beside it. Calm scroll that moves the camera, big type in the owner's colours with one gold action, native Arabic right to left, and eight products as one family. (L2, I5, G-motion)",
+   "extraValue": "A sector roadmap that works as a product map, a Contact form that arrives knowing the product, a clean text-first build for search and assistants, and a 3D scene with a still for reduced motion. Each sector gets its own view of one platform."
+  },
+  {
+   "member": "claude-sonnet-web",
+   "sector": "UAE owners and managers of companies of every size want to see in seconds that a world-class software company has one complete system for their sector. They want to see it working, then reach the team in one step. English and Arabic must feel equally native.",
+   "attractive": "A calm, ultra-luxury first screen in the owner's ink and slate, with one gold action. A lit 3D scene shows eight sector systems as one platform, beside the real Insurance Brokers screens. Confident type, native right-to-left Arabic, nothing loud.",
+   "extraValue": "A visible roadmap of the six coming sectors. A Contact form that already knows the product chosen. A product page for each sector that explains the whole system in plain business terms. A fast first paint, with a designed still when motion is reduced."
+  }
+ ],
+ "drafts": [],
+ "dropped": [],
+ "reviews": [],
+ "picks": [],
+ "repairs": [
+  {
+   "seat": "claude-sonnet",
+   "phase": "brainstorm",
+   "problem": "did not read the core's whole files: website-guide/anti-patterns-2.md, website-guide/anti-patterns.md",
+   "fixed": true
+  },
+  {
+   "seat": "claude-sonnet-web",
+   "phase": "draft",
+   "problem": "the answer is not the asked shape: concepts.0.centralIdea Too big: expected string to have <=300 characters; concepts.0.productAndWork Invalid input: expected string, received undefined; concepts.0.motion Invalid input: expected string, received undefined",
+   "fixed": false
+  },
+  {
+   "seat": "claude-opus-creative-director",
+   "phase": "draft",
+   "problem": "the answer is not the asked shape: concepts.0.heroTreatment Too big: expected string to have <=400 characters; concepts.0.pagePicturePrompt Too big: expected string to have <=1500 characters; concepts.1.heroTreatment Too big: expected string to have <=400 characters",
+   "fixed": false
+  }
+ ],
+ "failureBudget": {
+  "limit": 2,
+  "used": 1,
+  "held": false
+ },
+ "elapsedMs": 221365,
+ "targetMs": 120000,
+ "limitMs": 300000,
+ "withinTarget": false,
+ "phaseMs": {
+  "brainstorm": 46896,
+  "draft": 174466,
+  "review": 0,
+  "distinct": 0,
+  "bench": 0
+ },
+ "costUsd": 3.841062
+}
