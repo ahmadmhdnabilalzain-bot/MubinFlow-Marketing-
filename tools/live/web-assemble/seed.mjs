@@ -37,7 +37,11 @@ export const CONCEPT = { id: 'c1', name: 'Thursday roast',
     + 'quiet motion, large type. Dark text on light, light on dark.' };
 
 /** Writes the order folder; returns the order file's path. */
-export function seedOrder(out, concept = CONCEPT) {
+export function seedOrder(out, given = {}) {
+  // a bare concept (the earlier calls) or { intake, concept, standIn }
+  const c = given.centralIdea ? { concept: given } : given;
+  const INTAKE_ = c.intake ?? INTAKE, CONCEPT_ = c.concept ?? CONCEPT;
+  const ME = c.standIn ?? STAND_IN;
   const dir = path.join(out, 'order');
   fs.mkdirSync(dir, { recursive: true });
   const w = (n, v) => {
@@ -45,19 +49,19 @@ export function seedOrder(out, concept = CONCEPT) {
     fs.writeFileSync(f, typeof v === 'string' ? v : JSON.stringify(v));
     return f;
   };
-  const intake = w('intake.json', INTAKE);
-  const b = INTAKE.brief;
+  const intake = w('intake.json', INTAKE_);
+  const b = INTAKE_.brief;
   const read = w('business-read.md', `# Business read\n\n${b.summary}\n`
     + `\nName: ${b.businessName}\nGoal: ${b.goal}\n`
     + `Audience: ${b.audience}\n`);
-  const doc = w('concept.json', { body: { landingConcepts: [concept] } });
+  const doc = w('concept.json', { body: { landingConcepts: [CONCEPT_] } });
   const rec = (artifact, kind = 'make') => ({ artifact, kind, done: true,
     role: 'stand-in', orderFileVersion: 1 });
   const signed = ['website-concept', 'website-concept-pictures',
     'website-visuals', 'website-design', 'website-copy', 'website-brief',
     'measurement-plan', 'website-motion-choice', 'brand-guidelines'];
-  const order = { client: STAND_IN.client, sector: 'food-drink',
-    brand: { kind: 'existing', name: STAND_IN.name }, orderVersion: 1,
+  const order = { client: ME.client, sector: 'food-drink',
+    brand: { kind: 'existing', name: ME.name }, orderVersion: 1,
     orderId: 'o-stand-in',
     job: 'C-0001-J001', jobNumber: 'INT-w-reach-web-assemble',
     payments: [{ order: 'o-stand-in', paid: true }],
@@ -74,7 +78,8 @@ export function seedOrder(out, concept = CONCEPT) {
 
 /** The one stand-in picture of the order (the picture steps are not
  * run: no fal call): a drawn 1200x630 card made in headless Chromium. */
-export async function standInPicture(out) {
+export async function standInPicture(out,
+  name = 'marsa-roasters-copper-coffee-bean.png') {
   const req = createRequire(path.resolve('packages/site-runtime/package.json'));
   const { chromium } = req('playwright-core');
   const { findChromium } = await import(
@@ -85,7 +90,7 @@ export async function standInPicture(out) {
     + 'display:grid;place-items:center;height:630px"><div style="width:'
     + '420px;height:420px;border-radius:50%;background:radial-gradient('
     + 'circle at 35% 30%,#e7b27a,#c9803a 55%,#6b3b12)"></div></body>');
-  const f = path.join(out, 'order', 'marsa-roasters-copper-coffee-bean.png');
+  const f = path.join(out, 'order', name);
   await page.screenshot({ path: f });
   await b.close();
   return f;

@@ -132,10 +132,17 @@ const held = (r, file) => (fs.rmSync(file, { force: true }), {
 function takeAssets(out, list = []) {
   if (!list.length) return [];
   fs.mkdirSync(path.join(out, 'assets'), { recursive: true });
-  return list.map((f) => {
+  return list.flatMap((f) => {
     const to = `assets/${path.basename(f)}`;
-    fs.copyFileSync(f, path.join(out, to));
-    return to;
+    if (!fs.statSync(f).isDirectory()) {
+      fs.copyFileSync(f, path.join(out, to));
+      return [to];
+    }
+    // a folder (a film with its segments) keeps its shape
+    fs.cpSync(f, path.join(out, to), { recursive: true });
+    return fs.readdirSync(path.join(out, to), { recursive: true })
+      .filter((x) => fs.statSync(path.join(out, to, x)).isFile())
+      .map((x) => `${to}/${x}`);
   });
 }
 

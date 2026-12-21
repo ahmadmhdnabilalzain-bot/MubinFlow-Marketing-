@@ -31,6 +31,14 @@ const stubs = { name: 'stubs', setup(b) {
     loader: 'js' }));
 } };
 
+// One copy of three.js: a model made by another copy is not drawn, so
+// every import of it resolves from the site runtime's own install.
+const oneThree = { name: 'one-three', setup(b) {
+  b.onResolve({ filter: /^three(\/|$)/ }, (a) => a.pluginData === 'own' ? null
+    : b.resolve(a.path, { resolveDir: RT, kind: a.kind,
+      pluginData: 'own' }));
+} };
+
 const pkgs = () => fs.readdirSync(path.join(ROOT, 'packages')).filter((p) =>
   fs.existsSync(path.join(ROOT, `packages/${p}/src/index.ts`)));
 
@@ -41,7 +49,7 @@ export async function bundle(source) {
   const r = await esbuild.build({ stdin: { contents: source,
     resolveDir: ROOT, loader: 'ts' }, bundle: true, minify: true,
   format: 'iife', write: false, platform: 'browser', target: 'es2022',
-  logLevel: 'error', plugins: [stubs], legalComments: 'none',
+  logLevel: 'error', plugins: [stubs, oneThree], legalComments: 'none',
   alias: { '@rt': `${RT}/src`, '@src': `${ROOT}/packages`,
     ...Object.fromEntries(list.map((p) => [`@pk/${p}`,
       `${ROOT}/packages/${p}/src/index.ts`])) },
