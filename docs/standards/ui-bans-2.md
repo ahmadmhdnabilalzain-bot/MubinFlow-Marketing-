@@ -35,7 +35,7 @@ Type and hierarchy
 - At most two families. One display moment per view; everything else
   steps down by a fixed scale.
 - Display headings tracked tight (about -1 to -2 per cent); never
-  letter-spaced lowercase. Body lines 45 to 75 characters. No centred
+  letter-spaced lowercase. Body lines 60 to 75 characters. No centred
   body text longer than three lines.
 - Every number, date and price uses tabular figures and one format.
 

@@ -1,0 +1,89 @@
+W-WEB-FIX-POOL: the website knowledge pool agrees with itself
+Run on 2026-12-21. Words only; every changed pool file was ingested
+with `node tools/pool.mjs ingest <file> --service website`.
+
+C1 Contrast (LEDGER 4xp, 4xq)
+- docs/standards/ui-bans.md: metadata is at least 55% on dark and 60%
+  of ink on light; labels move up to 70% so metadata never outranks
+  them; all body text at least 4.5:1.
+
+C2 Touch targets: 44 px everywhere, 8 px gap
+- skills/web-developer/frameworks/accessibility-aa.md (check 7)
+- skills/web-developer/frameworks/design-system-and-tokens.md
+- skills/web-developer/frameworks/responsive-layout.md
+- skills/web-developer/checklists/pre-handoff.md
+- docs/standards/automated-review.md, docs/standards/app-design.md
+- skills/quality-reviewer/library/measured-qc/web-qa.md
+  (the WCAG 24 px floor stays named as the floor, never the design size)
+
+C3 DOM size
+- skills/web-developer/frameworks/scroll-and-frame-budgets.md: house
+  budget of 1,500 nodes, marked [judgment].
+
+C4 Fonts: two families, up to three weights, one 150 KB WOFF2 cap
+- skills/web-developer/frameworks/media-and-fonts.md
+- skills/web-developer/frameworks/performance-budget.md (one row)
+- skills/web-developer/frameworks/brand-and-art-direction.md
+- skills/design-foundations/type/hierarchy-and-numerals.md
+- skills/design-foundations/experience/senior-page-review.md
+
+C5 Self-host Inter and IBM Plex Sans Arabic; SF only by system stack
+- docs/standards/ui-bans.md (the 4sd font line)
+- skills/web-developer/frameworks/media-and-fonts.md
+
+C6 Animate transform and opacity by default; small-surface rule kept
+- skills/web-developer/frameworks/motion-design.md
+
+C7 DNSSEC: the .ae caution in playbooks/domains-dns-hosting.md is
+  unchanged (checked, no conflicting line found).
+
+C8 Own sites: enforced strict CSP, X-Frame-Options DENY and
+  frame-ancestors 'none'; client sites with tag managers keep the
+  looser path
+- skills/web-developer/frameworks/security-basics.md
+
+C9 Files stay at about 300 lines: no 250-line rule exists in the
+  website pool; docs/standards/knowledge-pack.md already says 300.
+  No change needed.
+
+C10 No preloader, ever
+- skills/web-developer/frameworks/never-ship-may-bend.md (bend deleted)
+- skills/web-developer/frameworks/premium-brand-sites.md (count to 100)
+- skills/web-developer/frameworks/scene-craft-techniques.md (item 13)
+- skills/web-developer/frameworks/studied-sites.md
+- skills/web-developer/frameworks/style-materials.md
+- skills/motion-design/catalogue/choosing.md
+- skills/motion-design/catalogue/routes-and-lists-2.md (item 26 note)
+
+Visuals win (4xp): make motion, 3D and video cheaper, never remove
+- skills/web-developer/frameworks/scroll-and-frame-budgets.md
+- skills/web-developer/playbooks/scope-and-estimate.md
+
+Wording: no compliance claim
+- docs/standards/skill-matrix-web.md (W04 mastery and a test line)
+- docs/standards/skill-matrix-app.md (same phrase)
+- docs/standards/app-design.md (token contrast line)
+- skills/graphic-designer/library/j10/wide-gamut.md
+  Other hits in the pool were prohibitions of such claims: kept.
+
+Aligned
+- Click depth 3: docs/standards/seo-geo-bans.md (was 2).
+- Measure 60 to 75 characters: design-foundations SKILL.md,
+  type/measure-leading-tracking.md, space/grids-and-widths.md,
+  experience/senior-page-review.md, fonts/choose-by-register.md,
+  docs/standards/ui-bans-2.md, ui-bans-3.md, skill-matrix-web.md,
+  skills/website-guide/master-guide.md.
+- ar-viewer note: see the report; the build still refuses compressed
+  models, so skills/web-developer/frameworks/3d-asset-rules.md now
+  states that exception and the block note itself is unchanged.
+
+Lines added where the pool was silent
+- rel="noopener noreferrer", TLS 1.2 minimum, no directory listing, no
+  server version header: security-basics.md.
+- Form details (inline errors, input types and autocomplete, disabled
+  double submit): html-css-foundations.md.
+- Page-level weight sum [judgment]: performance-budget.md and the
+  generator text of skills/web-blocks/SKILL.md
+  (tools/lib/web-blocks-gen.mjs).
+
+Checks run at the end: see the report to the lead.

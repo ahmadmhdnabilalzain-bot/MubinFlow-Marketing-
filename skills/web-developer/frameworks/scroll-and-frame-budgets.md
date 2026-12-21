@@ -109,8 +109,9 @@ handlers, layout or paint must run on the main thread. [S256]
   scene itself over budget on the target phone after the cheap fixes.
   Near alternative: a lower resolution render target; try it first for
   a shader or 3D scene, since it keeps the look [judgment].
-- **Cut the feature**: the effect fails the gate twice, or costs more
-  weeks than the idea earns. Say so to the client with the trace.
+- **Make it cheaper, not absent**: the effect fails the gate twice.
+  Load it late, show the poster first, serve a reduced-motion version,
+  lower the render size; the look stays. Tell the client with the trace.
 - Decide by the widest block in the failing range, never by habit:
   script means code, layout means structure, paint means effects,
   compositing means too many layers. [judgment]
@@ -152,7 +153,8 @@ this list is the page-side half. Each line is a check, then a fix.
 - **DOM size**: more nodes slow style, layout and paint after every
   change. [S45900] Keep the tree small around an interaction;
   virtualise long lists; use `content-visibility` below the fold.
-  Measure first; no fixed node count is official. [judgment]
+  House budget: 1,500 DOM nodes per page [judgment]; no node count is
+  official, so measure, and treat the budget as a trigger to look.
 - **Concurrent effects**: write the cap in the build file (for
   example two animated layers in view at once) and test at the cap.
   [judgment]

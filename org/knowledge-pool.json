@@ -617,19 +617,19 @@
  "segments": {
   "website/studies": {
    "files": 2760,
-   "bytes": 14680601
+   "bytes": 14680693
   },
   "logo-and-identity/studies": {
    "files": 2253,
-   "bytes": 11236403
+   "bytes": 11236407
   },
   "social-content/studies": {
    "files": 2524,
-   "bytes": 12921336
+   "bytes": 12921340
   },
   "social-campaigns/studies": {
    "files": 2691,
-   "bytes": 13847930
+   "bytes": 13847934
   },
   "website/order-steps": {
    "files": 61,
@@ -657,43 +657,43 @@
   },
   "social-content/craft": {
    "files": 1606,
-   "bytes": 10557269
+   "bytes": 10557301
   },
   "social-campaigns/craft": {
    "files": 1692,
-   "bytes": 11155521
+   "bytes": 11155570
   },
   "website/craft": {
    "files": 1729,
-   "bytes": 11279413
+   "bytes": 11281460
   },
   "logo-and-identity/craft": {
    "files": 905,
-   "bytes": 6164954
+   "bytes": 6165000
   },
   "seo-geo/craft": {
    "files": 951,
-   "bytes": 6605419
+   "bytes": 6605465
   },
   "ugc-photo-video/craft": {
    "files": 1502,
-   "bytes": 10191903
+   "bytes": 10191935
   },
   "ugc-photo-video/studies": {
    "files": 985,
-   "bytes": 5524150
+   "bytes": 5524154
   },
   "seo-geo/studies": {
    "files": 830,
-   "bytes": 4564478
+   "bytes": 4564482
   },
   "website/rules": {
    "files": 30,
-   "bytes": 267802
+   "bytes": 268038
   },
   "social-content/rules": {
    "files": 30,
-   "bytes": 242786
+   "bytes": 243022
   },
   "seo-geo/rules": {
    "files": 25,
@@ -701,11 +701,11 @@
   },
   "social-campaigns/rules": {
    "files": 28,
-   "bytes": 215796
+   "bytes": 216032
   },
   "website/review-bar": {
    "files": 242,
-   "bytes": 1289875
+   "bytes": 1289928
   },
   "logo-and-identity/review-bar": {
    "files": 208,
@@ -713,27 +713,27 @@
   },
   "social-content/review-bar": {
    "files": 237,
-   "bytes": 1277426
+   "bytes": 1277472
   },
   "seo-geo/review-bar": {
    "files": 215,
-   "bytes": 1221651
+   "bytes": 1221697
   },
   "social-campaigns/review-bar": {
    "files": 251,
-   "bytes": 1324100
+   "bytes": 1324146
   },
   "ugc-photo-video/review-bar": {
    "files": 226,
-   "bytes": 1250766
+   "bytes": 1250812
   },
   "logo-and-identity/rules": {
    "files": 28,
-   "bytes": 227835
+   "bytes": 228071
   },
   "ugc-photo-video/rules": {
    "files": 26,
-   "bytes": 192043
+   "bytes": 192279
   },
   "website/taste": {
    "files": 93,
@@ -11441,14 +11441,14 @@
     "app-design.md": [
      "App design language",
      "The look and feel of the MubinFlow - Marketing...",
-     "11573d3a8680195d",
+     "4fa01aa0ab9dd451",
      "studies",
-     4030
+     4118
     ],
     "automated-review.md": [
      "Automated review: the checks that replace a person",
      "Owner decision `LEDGER.md` 4er (2026-12-11): no...",
-     "fa139871d86fc568",
+     "ceadd1e28a60cf6b",
      "review-bar",
      9989
     ],
@@ -11588,7 +11588,7 @@
     "seo-geo-bans.md": [
      "SEO and GEO: 100 things top brands never do (ow...",
      "Strict. Every agent that plans, writes, builds,...",
-     "a4263ad81a300ab3",
+     "41e59aac3fd1c956",
      "rules",
      24884
     ],
@@ -11609,9 +11609,9 @@
     "skill-matrix-app.md": [
      "Skill matrix: the app itself",
      "Version 2, 2026-12-11 (audit 49, `docs/assessme...",
-     "075c9ac6b5cdaca1",
+     "81e475a5d38b688a",
      "craft",
-     24083
+     24100
     ],
     "skill-matrix-arabic-editor.md": [
      "Skill matrix: the Arabic editor",
@@ -11812,23 +11812,23 @@
     "skill-matrix-web.md": [
      "Skill matrix: the web developer",
      "Version 3, 2026-12-11 (round 56: a Taught in fi...",
-     "2851eb6d432fcc91",
+     "bea650b1a7c782a6",
      "craft",
-     34558
+     34596
     ],
     "ui-bans-2.md": [
      "Banned patterns, part 2: rulings, anti-cheap, a...",
      "Companion to `ui-bans.md` (4sd). Same scope: ev...",
-     "99d7a6133479bf6f",
+     "8c294aad53c75dca",
      "rules",
      8285
     ],
     "ui-bans-3.md": [
      "The 200 banned patterns (owner, LEDGER 4sh)",
      "Binds every agent like ui-bans.md to ui-bans-2....",
-     "c5f950419a2bda64",
+     "da234744a39cc764",
      "rules",
-     22485
+     22486
     ],
     "ui-bans-judge.md": [
      "Judge criteria for the banned patterns (4se, 4sh)",
@@ -11840,9 +11840,9 @@
     "ui-bans.md": [
      "Banned UI, UX and visual patterns (owner, LEDGE...",
      "Strict. Every agent that designs, builds, revie...",
-     "d499c68b3850c76f",
+     "60d15ba9b6d1d51e",
      "rules",
-     4947
+     5182
     ],
     "video-sheets.md": [
      "Source material: the owner's two video sheets (...",
@@ -22979,7 +22979,7 @@
     "SKILL.md": [
      "Design foundations",
      "Used by the web developer, graphic designer, cr...",
-     "a8abd8feff8cf7e5",
+     "80b07c3cb10aed64",
      "craft",
      8987
     ],
@@ -23008,9 +23008,9 @@
      "senior-page-review.md": [
       "The checks a senior reviewer runs on a page",
       "Use before handing over any page, screen or dec...",
-      "8b28e6f3ac005ce1",
+      "716c017ee2acf33f",
       "craft",
-      3723
+      3726
      ]
     },
     "fonts": {
@@ -23045,9 +23045,9 @@
      "choose-by-register.md": [
       "Choosing fonts by register",
       "Use when a brief names a sector or a feeling (l...",
-      "0f9afc8240d8961c",
+      "b414149048437460",
       "craft",
-      4661
+      4649
      ],
      "google-fonts-read.md": [
       "Google Fonts read, 2026-12-14",
@@ -23184,7 +23184,7 @@
      "grids-and-widths.md": [
       "Grids, columns and content widths",
       "Use when laying out a page, sizing a content co...",
-      "e8f1761c16658a2c",
+      "3873fb37fc2898b0",
       "craft",
       4677
      ],
@@ -23221,16 +23221,16 @@
      "hierarchy-and-numerals.md": [
       "Hierarchy and numerals",
       "Use when a page feels flat or noisy, when price...",
-      "cd08d115440f1c0f",
+      "a84a99a4615e8a26",
       "craft",
-      6832
+      6884
      ],
      "measure-leading-tracking.md": [
       "Measure, leading and tracking",
       "Use when text blocks look hard to read, when a...",
-      "6c8410fa222ffd66",
+      "4a3361b9a50dd95f",
       "craft",
-      4808
+      4814
      ],
      "type-scales.md": [
       "Type scales and ratios",
@@ -27644,9 +27644,9 @@
       "wide-gamut.md": [
        "Wide gamut, HDR and contrast",
        "Verified: 2026-12-14 (W3C, MDN, WebKit, APCA pa...",
-       "bd0c34ab028a26d0",
+       "8420ba7d0022011d",
        "studies",
-       4484
+       4488
       ]
      },
      "m7": {
@@ -32781,9 +32781,9 @@
      "choosing.md": [
       "Choosing and combining catalogue techniques",
       "Read after the [catalogue index](index.md) when...",
-      "8b47a1713448e9ad",
+      "ec279deb2f40111d",
       "craft",
-      9405
+      9393
      ],
      "index.md": [
       "Motion catalogue",
@@ -32816,9 +32816,9 @@
      "routes-and-lists-2.md": [
       "Routes, shared elements and lists (2)",
       "Techniques 22 to 26 of the [catalogue](index.md...",
-      "ebd9ff3dc16b3ecb",
+      "6cf1142f9cba00ae",
       "craft",
-      7430
+      7428
      ],
      "scroll-1.md": [
       "Scroll motion (1)",
@@ -37483,9 +37483,9 @@
       "web-qa.md": [
        "Web QA: measured rows for a page or a site",
        "Read with [review a website](../../playbooks/re...",
-       "ba43d8ce223dbd64",
+       "96c0a6c584362b6c",
        "review-bar",
-       10127
+       10173
       ]
      },
      "review-method": {
@@ -44262,9 +44262,9 @@
     "SKILL.md": [
      "Web blocks",
      "Generated from the `WEB_BLOCKS` of each package...",
-     "93ff91701e0694f3",
+     "ae4d0120408f99ab",
      "craft",
-     3057
+     3221
     ],
     "background.md": [
      "Web blocks: background",
@@ -44461,9 +44461,9 @@
      "pre-handoff.md": [
       "Pre-handoff checklist",
       "Run before sending a build to the operations-ma...",
-      "35bd8c12af805760",
+      "bc8803c18fc7700f",
       "review-bar",
-      7760
+      7767
      ],
      "premium-brand-site.md": [
       "Moved",
@@ -44535,9 +44535,9 @@
      "3d-asset-rules.md": [
       "3D asset rules for a live page",
       "Use when a model, a texture or an environment w...",
-      "b4d89935ab0c1553",
+      "c63f930eeace86ac",
       "craft",
-      7475
+      7634
      ],
      "ab-test-hooks.md": [
       "A/B test hooks",
@@ -44549,9 +44549,9 @@
      "accessibility-aa.md": [
       "Accessibility to WCAG 2.2 level AA",
       "Use when building, reviewing or auditing a page...",
-      "25eee52847780968",
+      "51429f3cb6d0a40d",
       "craft",
-      9413
+      9534
      ],
      "accessible-design.md": [
       "Accessible design: decisions before the build",
@@ -44605,9 +44605,9 @@
      "brand-and-art-direction.md": [
       "Brand stewardship and art direction",
       "Use when turning brand guidelines into a site,...",
-      "f81c17c8daf1098a",
+      "35a334d440fcd170",
       "craft",
-      8149
+      8118
      ],
      "brand-design-references.md": [
       "Brand design references",
@@ -44668,9 +44668,9 @@
      "design-system-and-tokens.md": [
       "Design systems and tokens",
       "Use when a site has more than one template, mor...",
-      "638b862233dba938",
+      "cd83e8f3283a244f",
       "craft",
-      8319
+      8397
      ],
      "form-spam-controls.md": [
       "Form spam controls",
@@ -44710,9 +44710,9 @@
      "html-css-foundations.md": [
       "Semantic HTML and responsive CSS",
       "Use when writing or reviewing the markup and st...",
-      "aa12390e212f41fa",
+      "a8799f7fc5c54e4c",
       "craft",
-      9250
+      9507
      ],
      "locale-routing-and-i18n.md": [
       "Locale routing and Arabic i18n engineering",
@@ -44724,16 +44724,16 @@
      "media-and-fonts.md": [
       "Images, video and fonts",
       "Use when placing any image, video or web font,...",
-      "8c5ab44566e2a234",
+      "cbdafcd047ca3201",
       "craft",
-      10434
+      10578
      ],
      "motion-design.md": [
       "Motion and micro-interaction design",
       "Use when a design asks for animation, page tran...",
-      "c82ec32caa1c2425",
+      "f1c2f9f0d6d1742b",
       "craft",
-      12789
+      12903
      ],
      "navigation-speed-and-field-data.md": [
       "Navigation speed and field data for a 3D hero site",
@@ -44745,9 +44745,9 @@
      "never-ship-may-bend.md": [
       "Never ship, and may bend for a reason",
       "Use after something has been made: on a rendere...",
-      "a180a569216947df",
+      "0e826a572ba86ea5",
       "craft",
-      11151
+      11157
      ],
      "open-motion-stack.md": [
       "The open motion stack: which tool, when",
@@ -44766,9 +44766,9 @@
      "performance-budget.md": [
       "Performance budget",
       "Use when a page is specified, built or judged f...",
-      "23b6675fe710d807",
+      "9c79d1d1760163ed",
       "craft",
-      9239
+      9468
      ],
      "platform-limits.md": [
       "Platform limits: the numbers behind a build",
@@ -44780,9 +44780,9 @@
      "premium-brand-sites.md": [
       "Premium brand sites: pick the level yourself",
       "Use at the start of any brand, agency or sales...",
-      "37a4dc86bd606fff",
+      "f2fc0693de669a11",
       "craft",
-      5587
+      5595
      ],
      "prerender-and-passkeys.md": [
       "Framework: instant navigation and passkey login",
@@ -44794,16 +44794,16 @@
      "responsive-layout.md": [
       "Responsive and adaptive layout",
       "Use when designing or reviewing layouts across...",
-      "e89e8303abcb61a6",
+      "cc54657d9f55c9b5",
       "craft",
-      9494
+      9487
      ],
      "scene-craft-techniques.md": [
       "Live scene craft: the techniques behind award-l...",
       "Use when the owner or a client asks for a live...",
-      "871407e379ffcbfe",
+      "a105613696e71d27",
       "craft",
-      7272
+      7210
      ],
      "scene-fallbacks-and-rtl.md": [
       "Scene fallbacks, reduced motion, and Arabic in...",
@@ -44815,16 +44815,16 @@
      "scroll-and-frame-budgets.md": [
       "Scroll and animation: frame budgets, reading a...",
       "Use when scrolling or an animation drops frames...",
-      "1ea18057ae9de6ad",
+      "1e46acc0ae805d38",
       "craft",
-      9294
+      9446
      ],
      "security-basics.md": [
       "Security basics",
       "Use when launching a site, handling form data,...",
-      "5a8e932ac7bfdb9d",
+      "dff1a80586be606b",
       "craft",
-      7518
+      8249
      ],
      "server-side-and-dedup.md": [
       "Server-side tagging and de-duplication",
@@ -44850,16 +44850,16 @@
      "studied-sites.md": [
       "The studied sites: which to open, and the ten p...",
       "Use at the start of any site or landing page, t...",
-      "9b855bf4f94e47fc",
+      "9a036c8bc1d3a3e0",
       "craft",
-      10912
+      10856
      ],
      "style-materials.md": [
       "A style is its materials",
       "Use when choosing how a site will look and feel...",
-      "bfb25bae32cba370",
+      "abdaffde465d6019",
       "craft",
-      9886
+      9807
      ],
      "token-governance.md": [
       "Token governance: owner, review, drift, regress...",
@@ -46656,9 +46656,9 @@
      "scope-and-estimate.md": [
       "Playbook: scope, estimate and prioritise a web...",
       "Decision rule: estimate in hours as a range, sh...",
-      "0d0a45d2d9c562ee",
+      "e5fe8f29874b0be6",
       "craft",
-      9758
+      9787
      ],
      "shopify-store-setup.md": [
       "Playbook: set up and customise a Shopify store",
@@ -47382,7 +47382,7 @@
     "master-guide.md": [
      "The master guide (part 1: colour, spacing, type)",
      "Verified: 2026-12-14",
-     "a0a3df4f6167e277",
+     "40f2fa6c4e125ef7",
      "craft",
      10021
     ],

@@ -6,29 +6,29 @@ measured.
 
 ## What was upgraded (from git)
 
-179 commits touched the pool's map, scope, cards or door in the last day:
-- Merge gs-film-finish and camera-colour; LEDGER 4xg-4xj (site answers, start
-  now)
-- Brief w-own-site-3 for 4xe (owner judges); LEDGER 4xf Gemini key saved
-- LEDGER 4xe: the owner judges mubinflow.ae; brief w-own-site-3 rewritten
-- Merge fixes: separate CAM tests, declared craft key, regenerate, retrieval
-  wording
-- Merge w-ads-roi; LEDGER 4xd site first
-- Merge w-review-seo-ads r5; LEDGER 4xc
-- W-AD-SCRIPTS: shorten the reel text; one source of truth for plan shapes
-- Merge sfx-music, plan-trace, gs-lib-3d, gs-web-enums, gs-lib-ui,
-  gs-lib-charts, gs-web-b, result-lessons r2; regen; proof fields as paths
-- Merge w-logo-scope, w-ad-scripts r2; regen
-- gs-web-enums: glyph columns, metal paint, squish and scrub, exit prompt
-  reach an order
-- Merge craft cgi-vfx; LEDGER 4wz, 4xa, 4xb; briefs W-ADS-ROI, W-SCRIPT-FIRST
-- Grow the env-scene library: oasis, creek, fort, gallery sets (gs-lib-3d)
+135 commits touched the pool's map, scope, cards or door in the last day:
+- Regenerate after LEDGER 4xq
+- Regenerate pool after fix-suite-3
+- Merge fix-suite-3 (perPeriod); LEDGER 4xq lead's web calls
+- Regenerate after merging review-memory, script-first r2, social-doors
+- Owner signs the mubinflow.ae brief (typed Confirmed); LEDGER 4xp visuals win
+- LEDGER 4xo: owner signs off the mubinflow.ae client brief
+- LEDGER 4xn: 200-point website checklist; brief w-web200
+- LEDGER 4xm: no days outside social, live build progress; brief
+  w-instant-build
+- gs-social-doors: a client's own files and clip enter the social order
+- LEDGER 4xl: regular flow with the creative director for our site; only the
+  judge is off
+- Fix suite 3f: held lines skipped by apply, enums of placeable blocks only,
+  nb3 sheet kind, film-producer 249 lines, media test reads the section
+- LEDGER 4xk: Insurance Brokers page from the owner's overview (own-words
+  summary)
 
-Ingest journal: 170 ingests on 2026-12-20, 2026-12-21.
+Ingest journal: 175 ingests on 2026-12-20, 2026-12-21.
 
 ## What it includes
 
-4523 sources, 24986 KB.
+4523 sources, 24987 KB.
 
 | segment | sources | size |
 | --- | --- | --- |
@@ -36,7 +36,7 @@ Ingest journal: 170 ingests on 2026-12-20, 2026-12-21.
 | craft | 1606 | 10310 KB |
 | taste | 76 | 224 KB |
 | studies | 2524 | 12618 KB |
-| review-bar | 237 | 1247 KB |
+| review-bar | 237 | 1248 KB |
 | order-steps | 50 | 349 KB |
 
 - rules: Ban lists, standards and owner rules binding every output
@@ -49,7 +49,7 @@ Ingest journal: 170 ingests on 2026-12-20, 2026-12-21.
 ## Common knowledge copied into it
 
 1779 sources (10555 KB) are common to every service and copied into this one;
-2427 (12781 KB) are shared with some services; 317 (1661 KB) are this
+2427 (12782 KB) are shared with some services; 317 (1661 KB) are this
 service's own.
 - docs/standards/judge-standards.md (146 KB)
 - skills/measurement/sources.md (124 KB)
@@ -69,11 +69,11 @@ cached prefix; a seat with a shell may open a segment or read a source.
 
 | step | size | tokens (about) |
 | --- | --- | --- |
-| make | 410 KB | 104887 |
-| review | 248 KB | 63364 |
-| plan | 212 KB | 54359 |
-| study | 534 KB | 136774 |
-| all | 206 KB | 52745 |
+| make | 410 KB | 104946 |
+| review | 248 KB | 63423 |
+| plan | 213 KB | 54418 |
+| study | 535 KB | 136833 |
+| all | 206 KB | 52804 |
 
 - make opens: rules, craft, taste
 - review opens: rules, review-bar, taste
@@ -104,7 +104,7 @@ Left out of the pool on purpose:
 
 | part | characters | tokens (about) |
 | --- | --- | --- |
-| stable door prefix (cached) | 404774 | 101194 |
+| stable door prefix (cached) | 405010 | 101253 |
 | pack list after it | 462 | 116 |
 
 By size, 93.6 per cent of a call is the stable prefix, which a warm call reads

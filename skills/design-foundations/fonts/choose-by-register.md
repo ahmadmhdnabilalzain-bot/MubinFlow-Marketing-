@@ -36,7 +36,7 @@ rendering [judgment].
   size and space, not from another family; body 18 px minimum, leading
   1.7. [judgment]
 - **Editorial, magazine, long reading**: Inter 400 body at 18 to 20 px,
-  measure 60 to 66 characters (Latin), 55 to 75 (Arabic); Inter Display
+  measure 60 to 75 characters (both scripts); Inter Display
   for titles. Arabic body IBM Plex Sans Arabic 400.
 - **Health and education**: Inter 400 body 18 px, contrast 7:1 where
   space allows; Arabic IBM Plex Sans Arabic 400. [judgment]

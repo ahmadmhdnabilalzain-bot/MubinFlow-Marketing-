@@ -326,8 +326,8 @@ Built: 7 rows. Partly built: 14. Not built: 7. Rows: 28.
 
 ### A17. Accessibility
 
-- Mastery: WCAG 2.2 AA by construction: contrast, focus, names, keyboard order,
-  reduced motion, and Arabic reading order.
+- Mastery: built to the WCAG 2.2 AA criteria, reported by criterion:
+  contrast, focus, names, keyboard order, reduced motion, Arabic order.
 - Proof task: scan every page with axe and drive each journey by keyboard alone.
 - Measured by: an axe-core run (run only, not bundled) in the browser tests; a
   keyboard run recorded on the website sheet.

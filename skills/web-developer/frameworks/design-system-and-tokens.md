@@ -67,8 +67,9 @@ All are starting points; change with reason. [judgment]
 - Radius, shadow, border: three values each at most.
 - Breakpoints: a mobile base, then 768 and 1200 px, added only where
   the layout breaks. See [responsive layout](responsive-layout.md).
-- Target size at least 24 by 24 CSS px (WCAG 2.2 AA), 44 px for the
-  main button on phones. [S10]
+- Target size 44 by 44 CSS px at least everywhere, with an 8 px gap
+  between neighbours [judgment]; the WCAG 2.2 AA floor of 24 by 24
+  (2.5.8) is never the design size. [S10]
 
 ## Layers and mapping
 

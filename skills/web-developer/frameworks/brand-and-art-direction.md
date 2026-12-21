@@ -35,9 +35,9 @@ modes, 141.
    accessible variant from the `graphic-designer`, never a quiet
    change by the web-developer.
 3. **Choose type for both scripts.** One family that has Latin and
-   Arabic, or a matched pair; at most two families and 2 to 3 weights
-   per script, to hold font weight under budget (60 KB landing page,
-   100 KB store page: the performance budget). [judgment] See
+   Arabic, or a matched pair; at most two families and up to three
+   weights, to hold font weight under the 150 KB WOFF2 cap (the
+   performance budget). [judgment] See
    [media and fonts](media-and-fonts.md).
 4. **Build the type scale** (see
    [design system](design-system-and-tokens.md)); Arabic gets its own

@@ -115,7 +115,8 @@ Monday, so working days are days 1 to 5, 8 to 12, 15 to 19 and 22 to
 | 18 (day 24) | release |
 
 Check: 13 + 5 = 18; the gate leaves 5 working days. If the brief
-cannot fit, cut the scene first, never the QA.
+cannot fit, make the scene cheaper first (poster, late load), never
+the QA.
 
 ## Contingency base and price against cost
 

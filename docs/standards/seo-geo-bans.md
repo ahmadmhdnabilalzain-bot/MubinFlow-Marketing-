@@ -52,8 +52,8 @@ instruction.
     cannibalize your main domain and confuse AI entity extraction.
 11. Never use hash-based URLs (`/#services`, `/#pricing`) instead of clean,
     semantic, crawlable URL slugs (`/services`, `/pricing`).
-12. Never bury key commercial pages 5+ clicks deep in site architecture; keep
-    every core page within 2 clicks of the homepage.
+12. Never bury key commercial pages 4+ clicks deep in site architecture; keep
+    every core page within 3 clicks of the homepage.
 13. Never ship an XML sitemap (`sitemap.xml`) containing `404` URLs, `301`
     redirects, or `noindex` pages.
 14. Never ignore Bing Webmaster Tools—ChatGPT Search relies heavily on Bing's
