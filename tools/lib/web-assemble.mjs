@@ -18,6 +18,7 @@ import { ADAPTERS, HINTS, PICTURE_HOST, UNPLACEABLE }
 import { mediaChecks } from './web-media-files.mjs';
 import { stageFaults } from './web-runtime/stage/checks.mjs';
 import { runtimeSource, bundle } from './web-bundle.mjs';
+import { pauseWords } from './web-words.mjs';
 import { shapeOf } from './web-bake.mjs';
 import { bakeAll, BAKED_VIDEO, BAKES } from './web-bake-blocks.mjs';
 import { fillFaults } from './web-fill.mjs';
@@ -141,7 +142,8 @@ export async function assemble(html, ctx) {
   if (faults.length) return { ok: false, faults };
   const done = await place(html, mounts, rows, ctx);
   if (done.faults.length) return { ok: false, faults: done.faults };
-  const code = await bundle(runtimeSource(done.entries, done.shapes));
+  const code = await bundle(runtimeSource(done.entries, done.shapes,
+    await pauseWords()));
   fs.mkdirSync(ctx.dir, { recursive: true });
   fs.writeFileSync(path.join(ctx.dir, RUNTIME), code);
   const wasm = mounts.some((m) => m.id === WASM_BLOCK);

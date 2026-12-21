@@ -4,7 +4,7 @@
 // mount it, and leaves the no-script fallback in place when anything
 // fails. No request leaves the page except for the order's own files.
 import { detectEnv } from "@rt/capabilities";
-import { installPause, pauseControl } from "./pause";
+import { installPause, pauseControl, type Words } from "./pause";
 
 export interface Done { dispose?: () => void }
 export type Adapter = (host: HTMLElement, props: Record<string, any>,
@@ -59,7 +59,7 @@ function stack() {
 }
 
 export function boot(adapters: Record<string, Adapter>,
-  shapes: Record<string, unknown>) {
+  shapes: Record<string, unknown>, words: Words = {}) {
   installPause();
   stack();
   const query = matchMedia("(prefers-reduced-motion: reduce)");
@@ -83,7 +83,7 @@ export function boot(adapters: Record<string, Adapter>,
       w.done = true;
       // anything that draws moves: it gets the visitor's pause control
       pauseControl(!reduced && hosts.some((h) => h.querySelector(
-        "canvas")));
+        "canvas")), words);
     });
   };
   // a change made after mount (the visitor's own setting) is followed:

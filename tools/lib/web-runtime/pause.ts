@@ -4,9 +4,8 @@
 // for, the page's own CSS animations and its films, and lets them go
 // again. The hold sits on requestAnimationFrame, so no block needs its
 // own switch. Under reduced motion nothing moves, so no button is made.
-import { clientLine, shownLang } from "../../../org/client-arabic/lines";
+export type Words = Record<string, { en: string; ar: string }>;
 
-const KEY = "ui-words.";
 let paused = false;
 let held = new Map<number, FrameRequestCallback>();
 let next = 2_000_000_000;
@@ -66,12 +65,14 @@ const CSS = "[data-mf-pause]{position:fixed;inset-block-end:16px;"
   + "#fff;outline-offset:3px}";
 
 /** The one control; null when nothing on the page moves. */
-export function pauseControl(moving: boolean): HTMLButtonElement | null {
+export function pauseControl(moving: boolean, words: Words):
+  HTMLButtonElement | null {
   document.querySelector("[data-mf-pause]")?.remove();
   if (!moving) return null;
-  const lang = shownLang(document.documentElement.lang === "ar" ? "ar"
-    : "en", `${KEY}pause`);
-  const say = (k: string) => clientLine(`${KEY}${k}`)[lang];
+  // the words come from the build (the gated line store, two lines)
+  const lang = document.documentElement.lang === "ar" ? "ar" : "en";
+  const say = (k: string) => words[k]?.[lang] ?? (k === "play" ? "Play"
+    : "Pause");
   const b = document.createElement("button");
   b.type = "button";
   b.setAttribute("data-mf-pause", "");

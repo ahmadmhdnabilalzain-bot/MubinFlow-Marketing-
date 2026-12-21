@@ -66,17 +66,17 @@ that answered 404 and the touch icon the page policy blocked are gone.
 
 What each site carries now
 ------------------------------------------------------------
-fx     runtime 28084 gzip bytes (the page may carry 450000); 6 WOFF2 fonts;
-       32 <picture> elements, 24 AVIF and WebP files
-hero   runtime 186911 gzip bytes (the page may carry 450000); 6 WOFF2 fonts;
+fx     runtime 27592 gzip bytes (the page may carry 450000); 6 WOFF2 fonts;
+       40 <picture> elements, 24 AVIF and WebP files
+hero   runtime 182565 gzip bytes (the page may carry 450000); 6 WOFF2 fonts;
        0 <picture> elements, 0 AVIF and WebP files
-ktx2   runtime 200566 gzip bytes (the page may carry 450000); 6 WOFF2 fonts;
-       3 <picture> elements, 6 AVIF and WebP files
-media  runtime 177826 gzip bytes (the page may carry 450000); 6 WOFF2 fonts;
-       6 <picture> elements, 12 AVIF and WebP files
-stage  runtime 231250 gzip bytes (the page may carry 450000); 6 WOFF2 fonts;
-       15 <picture> elements, 6 AVIF and WebP files
-ui     runtime 61884 gzip bytes (the page may carry 450000); 6 WOFF2 fonts;
+ktx2   runtime 196311 gzip bytes (the page may carry 450000); 6 WOFF2 fonts;
+       4 <picture> elements, 6 AVIF and WebP files
+media  runtime 173139 gzip bytes (the page may carry 450000); 6 WOFF2 fonts;
+       8 <picture> elements, 12 AVIF and WebP files
+stage  runtime 226913 gzip bytes (the page may carry 450000); 6 WOFF2 fonts;
+       20 <picture> elements, 6 AVIF and WebP files
+ui     runtime 61317 gzip bytes (the page may carry 450000); 6 WOFF2 fonts;
        0 <picture> elements, 0 AVIF and WebP files
 
 Every site folder also holds: _headers and .htaccess (HSTS, nosniff,
