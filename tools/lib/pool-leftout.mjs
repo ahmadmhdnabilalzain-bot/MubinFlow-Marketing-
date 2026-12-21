@@ -11,6 +11,7 @@ export const LEFT_OUT = [
     "council-claude-limits", "gemini-limits", "runtime", "provider-clearance",
     "verdict-void", "approvals", "step-record", "order-file",
     "pool-scope-allow", "pool-rule-scope", "ledger-scope",
+    "ledger-supersedes", "card-fidelity-known",
     "pool-ingests", "pool-cache-live"),
   ...org("selling prices: read by the engine, never by a maker", "prices",
     "packages", "logo-package", "mubinflow-family"),

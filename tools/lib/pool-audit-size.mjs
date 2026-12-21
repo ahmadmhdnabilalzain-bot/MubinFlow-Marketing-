@@ -1,18 +1,39 @@
-// Check 8 of the full pool audit: what the door
-// sends on a call of each service, at four characters to a token. It
-// is counted from the map and the files, not by assembling a call, so
-// the audit writes nothing (assembling refreshes the pool's copies).
-// Parts: the rule files sent whole (a file the door sends for the
-// service), the door's own rule modules not already among them, and
-// the map notice (one line a segment). Each service has a ceiling in
-// org/door-size.json; over it, check 8 fails and names the service.
+// Check 8 of the full pool audit: what the door sends on a call of
+// each service, in real tokens (tools/lib/token-count.mjs: the
+// cl100k_base count, offline; it was four characters a token, which
+// the live calls showed to be too low). It is counted from the map and
+// the files, not by assembling a call, so the audit writes nothing
+// (assembling refreshes the pool's copies). Parts: the rule files sent
+// whole (counted as the service carries them: less the items cut from
+// it, a digest as the service's own cards), the door's own rule
+// modules not already among them, and the map notice. Each service has
+// a ceiling in org/door-size.json, in the same tokens; over it, check
+// 8 fails and names the service.
 import fs from "node:fs";
 import path from "node:path";
+import { stripScoped, isJson } from "./pool-map.mjs";
+import { DIGEST_FILE } from "./ledger-digest.mjs";
+import { serviceDigest } from "./ledger-scope.mjs";
+import { fileTokens, tokensOf } from "./token-count.mjs";
 
 const size = (root, rel) => {
   const f = path.join(root, rel);
   return fs.existsSync(f) ? fs.statSync(f).size : 0;
 };
+
+/** The tokens of one source as one service carries it. */
+export function carriedTokens(root, e, service) {
+  const f = path.join(root, e.source);
+  if (e.source === DIGEST_FILE) {
+    const own = serviceDigest(root, service);
+    if (own) return tokensOf(own);
+  }
+  if (!e.cuts?.length || isJson(e.source) || !fs.existsSync(f)) {
+    return fileTokens(f);
+  }
+  return tokensOf(stripScoped(fs.readFileSync(f, "utf8"), e.source,
+    [service], { scoped: e.cuts }));
+}
 
 function modulesOf(ctx, s, sent) {
   const f = path.join(ctx.root, "org/model-door.json");
@@ -32,6 +53,21 @@ function ceilingsOf(root) {
   } catch { return null; }
 }
 
+/** Per service the live prefix of a warm maker call against this
+ * count: org/pool-cache-live.json (real seat calls). The prefix holds
+ * the system text and the role's pack too, so the ratio is not the
+ * door's own; it tells how far a count in cl100k tokens sits under
+ * what the seat is billed. Information only: nothing gates on it. */
+function liveRatios(root, by) {
+  const f = path.join(root, "org/pool-cache-live.json");
+  if (!fs.existsSync(f)) return {};
+  const live = JSON.parse(fs.readFileSync(f, "utf8")).services ?? {};
+  return Object.fromEntries(Object.entries(by).filter(([s]) =>
+    live[s]?.maker?.tokensIn > 0).map(([s, t]) => [s,
+    { prefix: live[s].maker.tokensIn,
+      ratio: Math.round(100 * live[s].maker.tokensIn / t) / 100 }]));
+}
+
 /** { line, items, over, by }: per service the characters and tokens;
  * `over` names each service whose size passes its ceiling (or has
  * none), so check 8 fails like the others. */
@@ -45,11 +81,14 @@ export function doorSizes(ctx) {
       && e.services.includes(s));
     const sent = new Set(whole.map((e) => e.source));
     const mods = modulesOf(ctx, s, sent);
-    const notice = Object.values(ctx.map.services[s].segments).reduce(
-      (n, g) => n + `${g.holds} ${g.when}`.length + 40, 400);
-    const chars = whole.reduce((n, e) => n + e.size, 0) + notice
+    const segs = Object.values(ctx.map.services[s].segments);
+    const notice = tokensOf(segs.map((g) => `${g.holds} ${g.when}`)
+      .join("\n")) + Math.round((400 + 40 * segs.length) / 4);
+    const chars = whole.reduce((n, e) => n + e.size, 0)
       + mods.reduce((n, f) => n + size(ctx.root, f), 0);
-    const tokens = Math.round(chars / 4);
+    const tokens = notice + whole.reduce((n, e) => n
+      + carriedTokens(ctx.root, e, s), 0)
+      + mods.reduce((n, f) => n + fileTokens(path.join(ctx.root, f)), 0);
     by[s] = tokens;
     parts.push(`${s} ${tokens} tokens`);
     if (ceil && !(ceil[s] > 0)) {
@@ -58,9 +97,15 @@ export function doorSizes(ctx) {
       over.push(`${s}: door is ${tokens} tokens, over its ceiling of `
         + `${ceil[s]} (raise it in org/door-size.json, lead reviews)`);
     }
-    items.push(`${s}: about ${chars} characters, ${tokens} tokens; whole `
+    items.push(`${s}: about ${chars} bytes, ${tokens} tokens; whole `
       + "files: " + whole.map((e) => `${e.source} (${e.size})`)
         .join(", "));
   }
-  return { line: parts.join("; "), items, over, by };
+  const live = liveRatios(ctx.root, by);
+  for (const [i, s] of ctx.services.entries()) {
+    if (live[s]) items[i] += `; a live warm maker call read ${live[s]
+      .prefix} tokens, ${live[s].ratio} x this door count (it holds `
+      + "the system text and the role's pack too)";
+  }
+  return { line: parts.join("; "), items, over, by, live };
 }

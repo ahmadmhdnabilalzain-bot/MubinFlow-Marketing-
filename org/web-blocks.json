@@ -2355,7 +2355,8 @@
       "mount": "mountParticleForm",
       "what": [
         "Particles that form a word or an SVG path (shaped at",
-        "build time), scatter from the pointer and flow home."
+        "build time; a set path wins over the word), scatter from",
+        "the pointer and flow home."
       ],
       "props": {
         "type": "object",
@@ -2363,6 +2364,11 @@
           "word": {
             "type": "string",
             "default": "دبي"
+          },
+          "path": {
+            "type": "string",
+            "default": "",
+            "maxLength": 6000
           },
           "colour": {
             "type": "string",
@@ -5533,8 +5539,9 @@
       "kind": "bake",
       "mount": "runVideoFx",
       "what": [
-        "Bakes a clip with a slit-scan, motion-trace or VHS move",
-        "into an H.264 MP4 the page plays."
+        "Bakes a clip with a slit-scan, motion-trace, VHS,",
+        "motion-blur or CRT move into an H.264 MP4 the page",
+        "plays."
       ],
       "props": {
         "type": "object",
@@ -5545,7 +5552,9 @@
             "enum": [
               "slit-scan",
               "trace",
-              "vhs"
+              "vhs",
+              "motion-blur",
+              "crt"
             ]
           },
           "maxWidth": {

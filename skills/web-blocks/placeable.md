@@ -306,12 +306,13 @@ first time.
   peels; props.flap is a grey or brand colour for its back, never beige.
   Budget: 3.5 KB gzip. RTL: yes.
 - particle-form: Particles that form a word or an SVG path (shaped at build
-  time), scatter from the pointer and flow home. props: word:string="دبي",
-  colour:string="#ffffff", size:number=1.5, radius:number=60, push:number=1,
-  start:scattered | formed="scattered", seed:number=1, label:string="Dubai".
-  Budget: 2.5 KB gzip. RTL: yes. Rule: Place it only when the concept asks for
-  it, and only to form the brand's own word or mark (the `word` prop) or the
-  content; particles never fill a section as a field (owner ban 4se).
+  time; a set path wins over the word), scatter from the pointer and flow
+  home. props: word:string="دبي", path:string="", colour:string="#ffffff",
+  size:number=1.5, radius:number=60, push:number=1, start:scattered |
+  formed="scattered", seed:number=1, label:string="Dubai". Budget: 2.5 KB
+  gzip. RTL: yes. Rule: Place it only when the concept asks for it, and only
+  to form the brand's own word or mark (the `word` prop) or the content;
+  particles never fill a section as a field (owner ban 4se).
 - path-scrub: A line drawn down the page, through the mount's children taken
   as milestones, as the visitor scrolls, with a marker carried along it.
   props: colour:string="#b8892e", weight:number=2 the mount's children are the
@@ -552,11 +553,12 @@ first time.
   glow-card: two lines; chart-bars: <ul><li data-value="0-100">client
   name</li></ul>; orb, thinking, loader-dots and assistant-pill are refused
   (bans). Budget: 1.0 KB gzip. RTL: yes.
-- video-fx-clip: Bakes a clip with a slit-scan, motion-trace or VHS move
-  into an H.264 MP4 the page plays. props: preset:slit-scan | trace |
-  vhs="vhs", maxWidth:number=480, input:string="source.mp4" FALLBACK: a <p>
-  caption in the client's words; "input" must be an order video file; the page
-  gets a clip. Budget: 82.5 KB gzip. RTL: yes.
+- video-fx-clip: Bakes a clip with a slit-scan, motion-trace, VHS,
+  motion-blur or CRT move into an H.264 MP4 the page plays. props:
+  preset:slit-scan | trace | vhs | motion-blur | crt="vhs",
+  maxWidth:number=480, input:string="source.mp4" FALLBACK: a <p> caption in
+  the client's words; "input" must be an order video file; the page gets a
+  clip. Budget: 82.5 KB gzip. RTL: yes.
 - webcam-grid: The visitor's camera drawn as a grid of squares, started only
   by their own press of a button; no frame is kept or sent. props:
   lang:en="en" a camera button the visitor must press; keep a line that says

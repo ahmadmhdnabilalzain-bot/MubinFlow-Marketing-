@@ -187,12 +187,36 @@ async function ready() {
   await document.fonts.ready;
 }
 
+/** The box of the text itself: the union of its text runs, not of the
+ * block that holds them (a block spans the whole safe width, so a
+ * camera push would move it out of the safe zone however small the
+ * letters). */
+function textBox(el: HTMLElement): DOMRect {
+  const walk = document.createTreeWalker(el, NodeFilter.SHOW_TEXT);
+  let box: DOMRect | null = null;
+  for (let n = walk.nextNode(); n; n = walk.nextNode()) {
+    if (!(n.textContent ?? '').trim()) continue;
+    const r = document.createRange();
+    r.selectNodeContents(n);
+    for (const b of Array.from(r.getClientRects())) {
+      if (b.width === 0 || b.height === 0) continue;
+      if (!box) { box = DOMRect.fromRect(b); continue; }
+      const x = Math.min(box.x, b.x);
+      const y = Math.min(box.y, b.y);
+      box = new DOMRect(x, y, Math.max(box.right, b.right) - x,
+        Math.max(box.bottom, b.bottom) - y);
+    }
+  }
+  if (box) return box;
+  const r = document.createRange();
+  r.selectNodeContents(el);
+  return r.getBoundingClientRect();
+}
+
 function ink(): InkBox[] {
   const out: InkBox[] = [];
   document.querySelectorAll<HTMLElement>('[data-ink]').forEach((el) => {
-    const r = document.createRange();
-    r.selectNodeContents(el);
-    const b = r.getBoundingClientRect();
+    const b = textBox(el);
     const clip = el.closest<HTMLElement>('[data-clip]')?.dataset.clip ?? '';
     out.push({ clip, key: el.dataset.key ?? '', text: el.textContent ?? '',
       color: getComputedStyle(el).color, x: b.x, y: b.y, w: b.width,

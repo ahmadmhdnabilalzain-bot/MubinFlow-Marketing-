@@ -211,3 +211,74 @@ test("an owner rule on a line a seat receives passes check 7", () => {
   for (const f of everything(r).files) put(r, f.file, f.text);
   assert.equal(get(r, 7).items.length, 0);
 });
+
+const LEDGER11 = "# Project Ledger\n\n### 5aa. Proofs (owner, 2026-12-01)\n\n"
+  + "- **Owner**: send a proof. Never send more than 3 proofs a day.\n\n"
+  + "### 5bb. 4K (owner, 2026-12-01)\n\n- **Owner**: make no 4K.\n\n"
+  + "- **5cc** (2026-12-21) Owner: \"4k is off\". Rule: no 4K at all.\n";
+const withLedger = (card5aa, row) => {
+  const r = root();
+  put(r, "LEDGER.md", LEDGER11);
+  put(r, "org/ledger-scope.json", JSON.stringify({ active: true,
+    scope: { "5aa": "all", "5bb": "all", "5cc": "all" },
+    card: { "5aa": card5aa, "5bb": "Make 4K only when asked.",
+      "5cc": "Make no 4K." } }));
+  put(r, "org/ledger-supersedes.json", JSON.stringify({ supersedes: row
+    ?? {} }));
+  return r;
+};
+
+test("check 11 fails on a card that drops a clause, and says which", () => {
+  const x = get(withLedger("Send a proof."), 11);
+  assert.equal(x.pass, false);
+  assert.match(x.items[0], /^5aa: the card drops a clause/);
+  assert.match(x.items[0], /Never send more than 3 proofs/);
+  assert.match(lineOf(x), /^check 11 card fidelity: FAIL 1$/);
+});
+
+test("check 11 passes when the card keeps every clause", () => {
+  const x = get(withLedger("Send a proof; never more than 3 proofs a "
+    + "day."), 11);
+  assert.equal(x.pass, true);
+});
+
+test("check 12 fails while a door card states a replaced rule", () => {
+  const row = { "5bb": { by: ["5cc"], why: "4K is off",
+    gone: ["only when asked"] } };
+  const x = get(withLedger("Send a proof.", row), 12);
+  assert.equal(x.pass, false);
+  assert.equal(x.perService.website, undefined);
+  assert.match(x.items[0], /^website: the card of 5bb states what 5cc/);
+  assert.equal(get(withLedger("Send a proof.", {}), 12).pass, true);
+});
+
+test("the real repository passes checks 11 and 12", () => {
+  for (const x of runFull({ root: REPO, only: [11, 12] })) {
+    assert.equal(x.pass, true, `check ${x.n}: ${x.items.join("; ")}`);
+  }
+});
+
+test("check 8 counts real tokens: digits cost far more than 4 chars",
+  () => {
+    const sizeOf = (r) => Number(get(r, 8).sizes.split("; ")[0]
+      .split(" ")[1]);
+    const plain = sizeOf(root());
+    const digits = "1,2,3,4,5,6,7,8,9,".repeat(400);
+    const heavy = sizeOf(root({ "docs/standards/r.md":
+      `# R\n\n${digits}\n` }));
+    // at four characters a token the 7,600 digits would add 1,900
+    assert.ok(heavy - plain > 0.4 * digits.length,
+      `${heavy - plain} tokens for ${digits.length} characters`);
+  });
+
+test("the door ceilings are no higher than when tokens were counted at "
+  + "four characters", () => {
+  const was = { website: 102385, "logo-and-identity": 97365,
+    "social-content": 108752, "seo-geo": 71724,
+    "social-campaigns": 74179, "ugc-photo-video": 88526 };
+  const ceil = JSON.parse(fs.readFileSync(path.join(REPO,
+    "org/door-size.json"), "utf8")).ceilings;
+  for (const [s, v] of Object.entries(was)) {
+    assert.ok(ceil[s] <= v, `${s}: ${ceil[s]} is above ${v}`);
+  }
+});
