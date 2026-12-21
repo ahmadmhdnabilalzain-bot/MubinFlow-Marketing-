@@ -12069,21 +12069,26 @@
    "byName": true
   },
   {
-   "match": "skills/video-editing/reframe-and-beat-cuts.md",
+   "match": "skills/video-editing/SKILL.md",
    "services": [
     "ugc-photo-video",
-    "social-content"
+    "social-content",
+    "social-campaigns"
    ],
    "byName": true,
    "in": {
     "social-content": {
      "segment": "studies",
      "inline": false
+    },
+    "social-campaigns": {
+     "segment": "studies",
+     "inline": false
     }
    }
   },
   {
-   "match": "skills/video-editing/SKILL.md",
+   "match": "skills/video-editing/reframe-and-beat-cuts.md",
    "services": [
     "ugc-photo-video",
     "social-content",
