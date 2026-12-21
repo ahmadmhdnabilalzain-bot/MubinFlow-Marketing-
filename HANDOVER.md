@@ -2,7 +2,7 @@
 
 ## START HERE (lead, 20 December 2026: new account)
 
-Updated: 2026-12-21T08:48Z
+Updated: 2026-12-21T09:02Z
 
 Rule 4uw: the lead pushes this file at least every 30 minutes while
 work runs. Live state is in "Running now" below. Rule 4ux: when load
@@ -39,6 +39,14 @@ of `claude/keen-hawking-l3f8cw`). Older state is in
   in parallel (image-look, mockup-still, mark-3d, relight-order; they
   append to web-bake-blocks.mjs and web-notes.mjs, resolve at merge).
   Chain E (cursor, fx, scroll blocks) starts after D merges. 24 running.
+- 09:02: owner rulings 4wp (no verdict before the lift counts), 4wq
+  (own site is the website judged run), 4wr (social judged run: one
+  package 1 order for MubinFlow Marketing itself, one piece at a time),
+  4ws (Zernio, first two accounts free). Started W-GAP-TRIAGE and
+  reviews W-REVIEW-LOGO, -SEO, -WEB. W-RETRIEVAL round 2 (reranker on,
+  synonyms), FIX-SUITE-3 round 3 (enums file for the web door),
+  W-CLIENT-MEMORY hookups. Running also: FIX-MERGE-FILM, W-CAPACITY,
+  W-SOCIAL-CALENDAR, fix-large-media, parity-web-chain-e.
 - 08:48: merged logo-naming-wire (ban words in a data file) and the
   blender path fix. New owner rules 4wk (repeat clients beat the
   previous period), 4wl (results feed the lessons loop), 4wm (month

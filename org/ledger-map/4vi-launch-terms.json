@@ -292,5 +292,35 @@
   "grade": "partial",
   "evidence": [],
   "why": "W-CAPACITY sizes for 1-2 clients a day on today's set-up"
+ },
+ {
+  "id": "4wp",
+  "class": "rule",
+  "grade": "partial",
+  "evidence": [],
+  "why": "W-JUDGED-RUNS ignores every verdict made before the lift"
+ },
+ {
+  "id": "4wq",
+  "class": "rule",
+  "grade": "partial",
+  "evidence": [],
+  "why": "W-JUDGED-RUNS uses the own-site order as the website run"
+ },
+ {
+  "id": "4wr",
+  "class": "rule",
+  "grade": "partial",
+  "evidence": [],
+  "why": "W-JUDGED-RUNS adds one-at-a-time mode for the test order"
+ },
+ {
+  "id": "4ws",
+  "class": "rule",
+  "grade": "partial",
+  "evidence": [
+   "packages/connect-zernio/src/index.ts"
+  ],
+  "why": "publishing goes only through the Zernio port"
  }
 ]
