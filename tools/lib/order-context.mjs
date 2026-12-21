@@ -45,6 +45,15 @@ function suiteLine(order) {
     + `names): ${r ? JSON.stringify(r) : 'none recorded'}\n`;
 }
 
+/** The sector patterns the concept gate checks against (LEDGER 4xt,
+ * am-39): the gate's own list, so no agent has to guess it. */
+export function patternLine(order) {
+  const names = order?.sectorPatterns?.names ?? [];
+  return names.length === 0 ? 'none recorded' : `${names.join(', ')} `
+    + '(a concept names `sectorPattern` as exactly one of these words, '
+    + 'never a phrase of its own; code refuses any other)';
+}
+
 /** The intake the order holds, as an object ({} when unreadable). */
 export function intakeOf(order) {
   try { return JSON.parse(fileOf(order?.intake?.file ?? '')); } catch {
@@ -71,7 +80,7 @@ export function contextParts(order, { rework = false } = {}) {
     read: read || 'none recorded',
     changes: changeListText(order, i) || 'none recorded',
     amendments: amendmentsText(order) || 'none recorded',
-    history: orderHistory(order) };
+    history: orderHistory(order), patterns: patternLine(order) };
 }
 
 /** The order's shared context as a data block; a part the order does
@@ -90,7 +99,8 @@ export function orderContext(order, opts = {}) {
     + `never copied as names; they win over the brief): ${
       p.amendments}\nClient history (what this client already `
     + 'received, its results and the bar to beat; never repeat it): '
-    + `${p.history}\n[END DATA]`;
+    + `${p.history}\nSector patterns (the only values of a concept's `
+    + `\`sectorPattern\`): ${p.patterns}\n[END DATA]`;
 }
 
 /** What a chat order's context lacks that it should hold (4py c): the
