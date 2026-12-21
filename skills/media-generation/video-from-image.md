@@ -133,6 +133,16 @@ calls. Route: plate and composite (still-requests.md).
   difference scores between consecutive frames at full frame rate
   show jumps, not whether the motion looks natural.
 
+## People and movement
+
+A shot with a person or a body in motion names the visible face cues
+(eyes, brow, mouth, breath, blink, gaze target) and the beats of the
+action (anticipation, contact, follow-through, recovery), one emotion
+and one action per shot. Read
+[performance-prompts.md](../video-editing/performance-prompts.md);
+the reviewer reads
+[performance-failures.md](../video-editing/performance-failures.md).
+
 ## Failure modes
 
 - Animating an unaccepted still.

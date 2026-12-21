@@ -127,6 +127,17 @@ it; where it is a viewer or panel item the marker says so.
   last frames suit the neighbouring shots; the viewer or the reader panel for
   rhythm.
 
+## People and movement: the performance signs
+
+When the clip holds a person, a body in motion or a hand on a product,
+check the signs in
+[performance-failures.md](../video-editing/performance-failures.md)
+(dead eyes, rubber limbs, floating feet, extra fingers, foot slide,
+label warp). The maker wrote the shot from the same file
+([performance-prompts.md](../video-editing/performance-prompts.md)).
+A sign the samples cannot show and no report confirms is
+`not checked`, never a pass.
+
 ## Step 3: the verdict
 
 - Accept: all gates pass; checks pass or fail only in ways editing
