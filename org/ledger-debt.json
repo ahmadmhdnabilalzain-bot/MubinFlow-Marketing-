@@ -826,7 +826,8 @@
   "plan": "drop 4K from the export question and refuse 4K bakes",
   "files": ["tools/lib/web-exports.mjs", "org/intake/website.json"],
   "due": "2027-01-21",
-  "added": "2026-12-21"
+  "added": "2026-12-21",
+  "redatedBy": "4we"
  },
  {
   "id": "4wb",
