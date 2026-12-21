@@ -1,0 +1,16 @@
+`make website-concept` on the picked card of a client order, in the order
+met. 1 to 4 were defects and are fixed on this branch; 5 stands.
+
+1. no job folder; no Arabic trade name
+2. the rehearsal writer expected owner fixes; the journal replayed a refusal
+3. the rehearsal writer left `shownToClient` off a client review
+4. a resumed make with no new run: RangeError: Invalid time value
+5. website-concept: the blind bench is not recorded; the five are judged
+   beside the owner's five before the owner sees them
+
+`cards-expand --rehearse` refuses the same order with 5.
+
+Variant, not the client path: with the order marked `judgeBy: owner` the
+bench is skipped and the finishing gate then refuses with
+`website-concept: no business read; no work` (make's start check exempts
+card picks from the business read; the finishing gate does not).

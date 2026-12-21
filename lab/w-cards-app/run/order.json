@@ -1,0 +1,27 @@
+{
+  "conceptPath": "cards",
+  "job": "client",
+  "jobNumber": "C-0001-J001",
+  "names": {
+    "en": "Demo Software",
+    "ar": "Demo Software",
+    "arKept": true
+  },
+  "signed": [
+    "client-brief",
+    "concept-cards",
+    "card-preview"
+  ],
+  "records": [
+    "client-brief",
+    "concept-cards",
+    "card-preview"
+  ],
+  "shown": [
+    "card-s-3",
+    "card-s-1",
+    "card-b-2",
+    "card-p-2",
+    "card-p-1"
+  ]
+}

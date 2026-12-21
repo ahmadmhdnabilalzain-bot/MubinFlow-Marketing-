@@ -49,6 +49,7 @@ export function cardSeams() {
     },
     expand: (req: unknown) => {
       note("start expand");
-      return expandStandIn(req as never, DIRS.jobs, note);
+      return expandStandIn(req as never, DIRS.jobs, note)
+        .catch((e: Error) => { console.error(e.stack); throw e; });
     } };
 }

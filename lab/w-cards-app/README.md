@@ -10,6 +10,17 @@ opened by the flow's `init`, worker order machines, card code gates,
 store documents, the sign-in and pick pages in a browser, the flow's
 `make website-concept` for the pick.
 
+## Result
+
+- Signed brief to a stored pick: passes. The worker was killed with two
+  pictures done and three in flight; the writers, the ranking and the two
+  finished pictures and their readings were not asked again. The three in
+  flight were asked again (with a real provider they could be charged
+  twice).
+- Expansion of the pick: **does not pass**. The worker starts it after
+  the lock and the flow's `make` refuses a client order. See
+  `run/expansion-refusals.txt`.
+
 ## Stand-ins
 
 - Writers, ranking and picture reader: recorded answers.
@@ -34,7 +45,8 @@ PostgreSQL on 127.0.0.1:5439, then from the repository root:
     npx tsx lab/w-cards-app/harness/shots.ts before-pick --pick
     npx tsx lab/w-cards-app/harness/shots.ts picked
 
-The pick locks after 5 minutes; the running worker then writes it out.
+The pick locks after 5 minutes; the running worker then starts the
+expansion.
 
 ## Files
 
