@@ -3920,3 +3920,56 @@ The owner's words are in
   repository, not on client files: test and proof videos stay out of
   git (kept in storage or git-ignored, with a checksum), as GitHub
   refuses files over 100 MB and every clone carries them.
+- **4wk** (2026-12-21) Owner, on returning clients: "imagine i am a
+  client and i have used the social media package and i liked the
+  results. Next month i did it again, so my expectations will be
+  higher for sure. Also for the client there is a live dashboard for
+  all social media accounts he uses with us. So we give him detailed
+  insights. So imagine he looks at current month results and notices
+  that previous month was actually doing better". Rule: every repeat
+  order knows the client's earlier work and results; work never
+  repeats an earlier idea, hook or visual; each period states the
+  figures to beat; the live dashboard compares this period with the
+  previous one; while a period runs, pacing behind the previous one
+  raises a corrective step in the plan before the period ends, and
+  the report says plainly what fell and why. Unit W-CLIENT-MEMORY.
+- **4wl** (2026-12-21) Owner: "Also for out app learning loop. When
+  they see the insights and results, it will be easy for them to
+  understand what is doing well and what is not. Which will force them
+  to develop". Rule: results feed the existing lessons loop (4dt,
+  4lb), not a second one. A trait that wins or loses for a client
+  becomes a client-scope lesson once it holds over enough posts; one
+  that holds for several clients becomes an agency-scope candidate,
+  exported without client data, and reaches the packs only through
+  the lead and `pool.mjs ingest`. Unit W-RESULT-LESSONS, after
+  W-CLIENT-MEMORY.
+- **4wm** (2026-12-21) Owner: "We always generate everything in
+  advance. So for a client who pays the 8000 dhs package. We ask him
+  about the first day to consider in scheduling. And it has to be 72
+  hours at least from the time he pays. For us we have to generate
+  that whole month content in the first 24 hours and share it with him
+  on the his profile on the app so the review timeline begins. The
+  preview would include the content, caption, hashtags, date and time
+  of scheduling." Rule: the social order asks for the first
+  publishing day, no earlier than 72 hours after payment; the whole
+  month (every piece of the package) is made within 24 hours of
+  payment and shown on the client's profile, each with the piece,
+  caption, hashtags and publishing date and time; the review clock
+  (4ry: 48 hours of silence approves, two revision rounds) starts
+  when the month is shown. Unit W-SOCIAL-CALENDAR.
+- **4wn** (2026-12-21) Owner: "16 for 5000 and 30 for 8000"; on the
+  mix of the 30: "6 static, 8 carousel, 16 videos (depending on his
+  selection), default is 8 motion and 8 cinematic". Rule: package 1
+  (AED 5,000) is 16 pieces a month, mix unchanged; package 2 (AED
+  8,000) is 30 pieces a month: 6 static, 8 carousels and 16 videos,
+  the client choosing how the 16 split between motion and cinematic
+  reels, 8 and 8 when the client does not choose. Counted per month.
+  Unit W-SOCIAL-CALENDAR.
+- **4wo** (2026-12-21) Owner: "We wont get for now more than one
+  client a day. Maybe 2. So for me after we get 2-3 clients, i dont
+  mind upgrading to additional servers but for now we have a set up
+  with runpod. I think 60 gb". Rule: launch on the current set-up
+  (one app server, the RunPod pod with about 60 GB); size for one to
+  two new clients a day; capacity is raised (more servers, higher
+  vendor limits) only after the first two or three clients, on the
+  owner's approval. The capacity check refuses rather than overruns.

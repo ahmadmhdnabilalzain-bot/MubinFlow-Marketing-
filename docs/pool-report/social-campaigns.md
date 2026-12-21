@@ -25,7 +25,7 @@ measured.
 - Parity audit web-b and web-c; strike marks, page keys and sticker corner
   reach orders
 
-Ingest journal: 28 ingests on 2026-12-20, 2026-12-21.
+Ingest journal: 29 ingests on 2026-12-20, 2026-12-21.
 
 ## What it includes
 
@@ -34,7 +34,7 @@ Ingest journal: 28 ingests on 2026-12-20, 2026-12-21.
 | segment | sources | size |
 | --- | --- | --- |
 | rules | 28 | 210 KB |
-| craft | 1666 | 10695 KB |
+| craft | 1666 | 10696 KB |
 | taste | 76 | 224 KB |
 | studies | 2686 | 13484 KB |
 | review-bar | 247 | 1276 KB |
@@ -70,10 +70,10 @@ cached prefix; a seat with a shell may open a segment or read a source.
 
 | step | size | tokens (about) |
 | --- | --- | --- |
-| make | 390 KB | 99828 |
+| make | 390 KB | 99821 |
 | review | 222 KB | 56773 |
 | plan | 184 KB | 47216 |
-| study | 531 KB | 136060 |
+| study | 531 KB | 136048 |
 | all | 179 KB | 45792 |
 
 - make opens: rules, craft, taste

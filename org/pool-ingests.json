@@ -9409,7 +9409,7 @@
    ]
   },
   {
-   "file": "skills/external/blender-export-pipelines/PROVENANCE.md",
+   "file": "skills/external/blender-export/PROVENANCE.md",
    "sha": "e19e57a479837ec0",
    "service": "website",
    "segment": "craft",
@@ -9439,7 +9439,7 @@
    "prefixChanged": []
   },
   {
-   "file": "skills/external/blender-export-pipelines/SKILL.md",
+   "file": "skills/external/blender-export/SKILL.md",
    "sha": "a751f2aaba780bd7",
    "service": "website",
    "segment": "craft",
@@ -9469,7 +9469,7 @@
    "prefixChanged": []
   },
   {
-   "file": "skills/external/blender-export-pipelines/references/godot-web.md",
+   "file": "skills/external/blender-export/references/godot-web.md",
    "sha": "c9efd058d90279a6",
    "service": "website",
    "segment": "craft",
@@ -9501,7 +9501,7 @@
    ]
   },
   {
-   "file": "skills/external/blender-export-pipelines/references/roblox.md",
+   "file": "skills/external/blender-export/references/roblox.md",
    "sha": "6f0f207c484d7f18",
    "service": "website",
    "segment": "craft",
@@ -9533,7 +9533,7 @@
    ]
   },
   {
-   "file": "skills/external/blender-export-pipelines/references/unity.md",
+   "file": "skills/external/blender-export/references/unity.md",
    "sha": "6ed7fbaa57f6d8d0",
    "service": "website",
    "segment": "craft",
@@ -9565,7 +9565,7 @@
    ]
   },
   {
-   "file": "skills/external/blender-export-pipelines/references/unreal.md",
+   "file": "skills/external/blender-export/references/unreal.md",
    "sha": "426ee74fd6ea4b17",
    "service": "website",
    "segment": "craft",
@@ -9597,8 +9597,7 @@
    ]
   },
   {
-   "file":
-    "skills/external/blender-export-pipelines/references/verify-delivery.md",
+   "file": "skills/external/blender-export/references/verify-delivery.md",
    "sha": "a7ce665d311bc722",
    "service": "website",
    "segment": "craft",
@@ -10118,7 +10117,7 @@
    ]
   },
   {
-   "file": "skills/external/blender-export-pipelines/PROVENANCE.md",
+   "file": "skills/external/blender-export/PROVENANCE.md",
    "sha": "9f15b54f8e5a85f9",
    "service": "website",
    "segment": "craft",
@@ -10285,6 +10284,80 @@
    ]
   },
   {
+   "file": "skills/external/_blender-bridge/SKILL.md",
+   "sha": "e8ef340f5aca7d9b",
+   "service": "logo-and-identity",
+   "segment": "craft",
+   "date": "2026-12-21",
+   "before": {
+    "1": 0,
+    "2": 0,
+    "3": 0,
+    "4": 0,
+    "5": 0,
+    "6": 0,
+    "7": 0,
+    "8": 0,
+    "9": 0,
+    "10": 0,
+    "11": 0,
+    "12": 0
+   },
+   "after": {
+    "1": 0,
+    "2": 0,
+    "3": 0,
+    "4": 0,
+    "5": 0,
+    "6": 0,
+    "7": 0,
+    "8": 0,
+    "9": 0,
+    "10": 0,
+    "11": 0,
+    "12": 0
+   },
+   "prefixChanged": [
+    "social-campaigns"
+   ]
+  },
+  {
+   "file": "skills/external/blender-export/PROVENANCE.md",
+   "sha": "27c47d2e5b5993b7",
+   "service": "website",
+   "segment": "craft",
+   "date": "2026-12-21",
+   "before": {
+    "1": 0,
+    "2": 0,
+    "3": 0,
+    "4": 0,
+    "5": 0,
+    "6": 0,
+    "7": 0,
+    "8": 0,
+    "9": 0,
+    "10": 0,
+    "11": 0,
+    "12": 0
+   },
+   "after": {
+    "1": 0,
+    "2": 0,
+    "3": 0,
+    "4": 0,
+    "5": 0,
+    "6": 0,
+    "7": 0,
+    "8": 0,
+    "9": 0,
+    "10": 0,
+    "11": 0,
+    "12": 0
+   },
+   "prefixChanged": []
+  },
+  {
    "file": "skills/web-blocks/SKILL.md",
    "sha": "9c9a60cfc9630df7",
    "service": "website",
@@ -10438,9 +10511,7 @@
     "11": 0,
     "12": 0
    },
-   "prefixChanged": [
-    "website"
-   ]
+   "prefixChanged": []
   },
   {
    "file": "skills/web-blocks/interact.md",
@@ -10479,9 +10550,7 @@
     "11": 0,
     "12": 0
    },
-   "prefixChanged": [
-    "website"
-   ]
+   "prefixChanged": []
   },
   {
    "file": "skills/web-blocks/placeable.md",
@@ -10520,9 +10589,7 @@
     "11": 0,
     "12": 0
    },
-   "prefixChanged": [
-    "website"
-   ]
+   "prefixChanged": []
   }
  ]
 }

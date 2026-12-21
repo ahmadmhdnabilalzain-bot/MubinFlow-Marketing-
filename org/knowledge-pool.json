@@ -657,19 +657,19 @@
   },
   "social-content/craft": {
    "files": 1584,
-   "bytes": 10376456
+   "bytes": 10376671
   },
   "social-campaigns/craft": {
    "files": 1666,
-   "bytes": 10952038
+   "bytes": 10952253
   },
   "website/craft": {
    "files": 1705,
-   "bytes": 11083560
+   "bytes": 11083775
   },
   "logo-and-identity/craft": {
    "files": 904,
-   "bytes": 6151817
+   "bytes": 6151896
   },
   "seo-geo/craft": {
    "files": 950,
@@ -764,9 +764,9 @@
   "LEDGER.md": [
    "Project Ledger",
    "The owner's decisions and standing instructions...",
-   "9d2fa62b171f5db4",
+   "e82b036f958a0cf8",
    "rules",
-   206960
+   210415
   ],
   "docs": {
    "benchmarks": {
@@ -10784,7 +10784,7 @@
     "rules-in-force.md": [
      "Rules in force: the owner's ledger, one line each",
      "Generated from LEDGER.md by tools/build-pool.mj...",
-     "ba6cd3f0083bc362",
+     "541ee3ca141fb63d",
      "order-steps",
      13679
     ]
@@ -23574,9 +23574,9 @@
      "SKILL.md": [
       "Bridge to the brought-in Blender skills",
       "Our own text. Held with those skills and listed...",
-      "53c1d67fd49561fa",
+      "e8ef340f5aca7d9b",
       "craft",
-      5659
+      5738
      ]
     },
     "_bridge": {
@@ -23700,13 +23700,13 @@
       ]
      }
     },
-    "blender-export-pipelines": {
+    "blender-export": {
      "PROVENANCE.md": [
-      "Provenance: blender-export-pipelines",
+      "Provenance: blender-export",
       "(https://github.com/EL4CTEO/blender-skills)",
-      "9f15b54f8e5a85f9",
+      "27c47d2e5b5993b7",
       "craft",
-      2259
+      2395
      ],
      "SKILL.md": [
       "Export and verify a delivery",

@@ -1,0 +1,35 @@
+{
+ "note": [
+  "Client lines held in English (LEDGER 4wa): lines added after their",
+  "group passed the Arabic gate. The group stays gated and unchanged;",
+  "a held line is shown in English in both languages until its Arabic",
+  "is written in the weekly upgrade, when it moves into ar.json,",
+  "en.json or the group file and leaves this file. Keyed like the",
+  "store: group, then key. English only, never Arabic letters."
+ ],
+ "lines": {
+  "intake-logo-identity": {
+   "q.naming": [
+    "Do you want help choosing the business name? If so, say ",
+    "who the name is for and what it must say."
+   ],
+   "q.oldmark": [
+    "Are you changing from an old name or mark? If so, tell ",
+    "me what it is and what you want to keep."
+   ]
+  },
+  "logo": {
+   "auto.naming": [
+    "your positioning page and name shortlist"
+   ]
+  },
+  "logo-readme": {
+   "strategy": [
+    "Your positioning page and a shortlist of ten names in\n",
+    "English and Arabic. Words only: no domain has been checked\n",
+    "or held for any name. With an old mark, a page maps old to\n",
+    "new."
+   ]
+  }
+ }
+}

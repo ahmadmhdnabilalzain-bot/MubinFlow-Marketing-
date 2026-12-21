@@ -84,7 +84,10 @@ Where a rule below differs from the brought-in text, follow this list.
 
 ## Not used
 
-- The Unity, Unreal, Roblox and Godot notes in `blender-export-pipelines`,
+(`blender-export` is the published `blender-export-pipelines`, renamed
+here to keep paths short.)
+
+- The Unity, Unreal, Roblox and Godot notes in `blender-export`,
   and the `unity`, `unreal` and `roblox` presets: the product serves
   websites, social content and identity, not game engines. Keep `gltf` and
   `usd` for a model that goes to a page.
@@ -96,7 +99,7 @@ Where a rule below differs from the brought-in text, follow this list.
 
 ## Where it serves
 
-- **Website 3D:** `blender-export-pipelines` and `check_export` (a model on
+- **Website 3D:** `blender-export` and `check_export` (a model on
   a page), `blender-asset-qa`, `blender-camera-framing`,
   `blender-lighting-lookdev`.
 - **Social video:** `blender-rendering`, `blender-compositing`,
