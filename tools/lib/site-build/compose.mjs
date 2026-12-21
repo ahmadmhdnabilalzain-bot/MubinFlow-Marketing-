@@ -16,11 +16,14 @@ import { esc } from './html.mjs';
 
 /** Every (page, language) with its file name. */
 export const targets = (plan) => plan.pages.flatMap((page) =>
-  plan.languages.map((lang) => ({ page, lang, file: page.files[lang] })));
+  plan.languages.filter((lang) => !(page.englishOnly && lang === 'ar'))
+    .map((lang) => ({ page, lang, file: page.files[lang] })));
 
 async function writeOne(t, ctx, check) {
   const html = renderPage(t.page, t.lang, ctx.plans[t.page.key], ctx);
-  const bad = check(html);
+  // the client's legal text is carried as it is: the wording gates are
+  // for our words, and the page's own frame is gated on every other page
+  const bad = t.page.legal ? [] : check(html);
   if (bad.length) return bad;
   const runtime = `mf-${t.file.replace('.html', '').replace('/', '-')}.js`;
   const built = await assemble(html, { dir: ctx.out, files: ctx.files,
@@ -65,9 +68,10 @@ export function siteSpec(ctx, list) {
         : { crumbs: [[ctx.brand, urlOf(ctx.pages[0].files[lang])],
           [ar ? seo.titleAr : page.name, urlOf(file)]] }),
       ...(ctx.hero ? { image: `/${ctx.hero}`, imageAlt: ctx.brand } : {}),
-      ...(ctx.languages.length > 1 ? { alternates: [...ctx.languages
-        .map((l) => [l, urlOf(page.files[l])]),
-      ['x-default', urlOf(page.files.en)]] } : {}) };
+      ...(ctx.languages.length > 1 && !page.englishOnly
+        ? { alternates: [...ctx.languages.map((l) => [l,
+          urlOf(page.files[l])]), ['x-default', urlOf(page.files.en)]] }
+        : {}) };
   });
   const home = pages[0];
   return { origin: ctx.origin, now: new Date().toISOString().slice(0, 10),

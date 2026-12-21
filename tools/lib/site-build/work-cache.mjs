@@ -21,6 +21,10 @@ export function workCache(dir) {
       const f = file(unit, asked);
       return fs.existsSync(f) ? JSON.parse(fs.readFileSync(f, 'utf8')) : {};
     },
+    /** An answer that was refused twice is asked afresh next time. */
+    drop(unit, asked) {
+      fs.rmSync(file(unit, asked), { force: true });
+    },
     write(unit, asked, patch) {
       const have = this.read(unit, asked);
       fs.writeFileSync(file(unit, asked), JSON.stringify({ ...have,

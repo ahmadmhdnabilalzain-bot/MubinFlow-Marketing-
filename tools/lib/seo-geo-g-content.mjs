@@ -10,7 +10,12 @@ const MAX_FAQ = 79;
 const MAX_PARA = 150;
 const MAX_RUN = 400;
 
-export const bluf = (site) => indexable(site).flatMap((pg) =>
+// a client's own Privacy or Terms text is carried word for word, so no
+// answer block can be asked of it
+const LEGAL = /\/(privacy|terms)(\.html)?$/;
+
+export const bluf = (site) => indexable(site)
+  .filter((pg) => !LEGAL.test(pg.url)).flatMap((pg) =>
   pg.p.headings.flatMap((h) => {
     const at = `${pg.url} h${h.level} "${h.text.slice(0, 40)}"`;
     if (h.answer === null) return [msg(at, 'no answer paragraph directly '

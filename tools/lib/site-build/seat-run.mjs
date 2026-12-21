@@ -10,7 +10,9 @@ export async function seatDesign(unit, { ask, cache }) {
   let task = unit.task;
   let cost = 0;
   let last = { json: null, faults: ['no answer'] };
+  const asked = [];
   for (let round = 0; round < 2; round += 1) {
+    asked.push(task);
     const have = cache.read(unit.unit, task);
     let said = have.content ? { content: have.content } : null;
     if (!said) {
@@ -27,6 +29,10 @@ export async function seatDesign(unit, { ask, cache }) {
     if (said.held || !faults.length) break;
     task = `${unit.task}\n\nYour answer was refused: ${faults.join('; ')}. `
       + 'Answer with the whole corrected JSON.';
+  }
+  // a refused answer is not replayed: a rerun would be stuck with it
+  if (!last.held && last.faults.length) {
+    for (const t of asked) cache.drop(unit.unit, t);
   }
   return { ...last, cost };
 }

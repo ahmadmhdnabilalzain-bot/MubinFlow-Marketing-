@@ -5,6 +5,7 @@ import path from 'node:path';
 import { esc, isolateLatin } from './html.mjs';
 import { hero, section } from './layouts.mjs';
 import { formSection } from './form.mjs';
+import { legalBody } from './legal.mjs';
 import { reelCss, reelHero } from './reel.mjs';
 import { vars } from './theme.mjs';
 import { keyOf, urlOf } from './inputs.mjs';
@@ -56,18 +57,18 @@ const actionsOf = (page, lang, ctx) => {
  * once a phone stacks it under the words), so it is fetched first. */
 function header(page, lang, ctx) {
   const u = ctx.words[lang];
-  const nav = ctx.pages.filter((p) => p.key !== 'home').map((p) => `<a href="`
-    + `${urlOf(p.files[lang])}"${p.key === page.key
-      ? ' aria-current="page"' : ''}>`
-    + `${esc(navLabel(p, lang))}</a>`).join('\n');
+  const nav = ctx.pages.filter((p) => p.key !== 'home' && !p.legal)
+    .map((p) => `<a href="${urlOf(p.files[lang])}"${p.key === page.key
+      ? ' aria-current="page"' : ''}>${esc(navLabel(p, lang))}</a>`)
+    .join('\n');
   const home = ctx.pages[0].files[lang];
   const brand = ctx.mark ? `<img src="${ctx.mark.src}" width="${ctx.mark.w}" `
     + `height="${ctx.mark.h}" alt="${esc(ctx.brand)}" fetchpriority="high">`
     : esc(ctx.brand);
   const o = other(lang);
-  const to = ctx.languages.includes(o) ? `<a class="lang" lang="${o}" `
-    + `hreflang="${o}" href="${urlOf(page.files[o])}">${esc(u.other)}</a>`
-    : '';
+  const to = ctx.languages.includes(o) && !page.englishOnly
+    ? `<a class="lang" lang="${o}" hreflang="${o}" href="${
+      urlOf(page.files[o])}">${esc(u.other)}</a>` : '';
   return `<header class="top"><div class="wrap">\n<a class="mark" `
     + `href="${urlOf(home)}">${brand}</a>\n<nav class="nav" aria-label="${
       esc(u.pages)}">\n${nav}\n</nav>\n${to}\n</div></header>`;
@@ -76,14 +77,19 @@ function header(page, lang, ctx) {
 function footer(lang, ctx) {
   const lines = ctx.pages[0].doc[lang].footer.map((t) => `<p>${esc(t)}</p>`);
   // the wordmark is the way home; the menu names the other pages
-  const links = ctx.pages.filter((p) => p.key !== 'home').map((p) => `<a href="`
-    + `${urlOf(p.files[lang])}">${esc(navLabel(p, lang))}</a>`);
+  // an English-only page is named as such (its Arabic title says so)
+  const links = ctx.pages.filter((p) => p.key !== 'home').map((p) => {
+    const en = lang === 'ar' && p.englishOnly ? ' hreflang="en"' : '';
+    return `<a href="${urlOf(p.files[lang])}"${en}>${
+      esc(navLabel(p, lang))}</a>`;
+  });
   return `<footer class="foot"><div class="wrap">\n<nav class="nav">${
     links.join('\n')}</nav>\n${lines.join('\n')}\n</div></footer>`;
 }
 
 function body(page, lang, plan, ctx) {
   const doc = page.doc[lang];
+  if (page.legal) return legalBody(doc);
   const acts = actionsOf(page, lang, ctx);
   // a screen is shown once on a page: repeated it reads as filler, and
   // the image step decides how a file loads once, by its name
@@ -117,6 +123,7 @@ function body(page, lang, plan, ctx) {
 }
 
 const alternates = (page, ctx) => (ctx.origin && ctx.languages.length > 1
+  && !page.englishOnly
   ? [...ctx.languages, 'x-default'].map((l) => {
     const file = page.files[l === 'x-default' ? 'en' : l];
     return `<link rel="alternate" hreflang="${l}" href="${ctx.origin}${

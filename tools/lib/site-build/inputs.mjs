@@ -2,7 +2,7 @@
 // website-brief (the one source of the page list and the languages) and
 // website-copy (the words). Free: files only, no model.
 import fs from 'node:fs';
-import { pairFaults, parseCopy } from './copy-parse.mjs';
+import { pairFaults, parseCopy, parseLegal } from './copy-parse.mjs';
 
 const list = (v) => (Array.isArray(v) ? v : []);
 const readJson = (f) => JSON.parse(fs.readFileSync(f, 'utf8'));
@@ -47,13 +47,22 @@ function copyFor(brief, pages) {
       : undefined);
 }
 
+const LEGAL = /^(privacy|terms)$/;
+
+/** Legal pages are the client's own text. With no Arabic original there
+ * is no Arabic page: the Arabic site links the English one. */
 function pageOf(b, c) {
   const key = keyOf(c.path);
-  const en = parseCopy(c.english, c.heading);
-  const ar = parseCopy(c.arabic, c.seo?.titleAr);
+  const legal = LEGAL.test(key);
+  const englishOnly = legal && c.englishOnly === true;
+  const parse = legal ? parseLegal : parseCopy;
+  const en = parse(c.english, c.heading);
+  const ar = englishOnly ? en : parse(c.arabic, c.seo?.titleAr);
+  const files = { en: fileOf(key, 'en'),
+    ar: fileOf(key, englishOnly ? 'en' : 'ar') };
   return { key, name: b.name, purpose: b.purpose, action: b.action,
-    path: c.path, files: { en: fileOf(key, 'en'), ar: fileOf(key, 'ar') },
-    copy: c, doc: { en, ar } };
+    path: c.path, files, copy: c, doc: { en, ar },
+    ...(legal ? { legal } : {}), ...(englishOnly ? { englishOnly } : {}) };
 }
 
 const langsOf = (brief) => {
@@ -73,7 +82,8 @@ export function sitePlanOf(brief, copy) {
     if (!c) faults.push(`website-copy has no page "${b.name}"`);
     else {
       const page = pageOf(b, c);
-      faults.push(...pairFaults(b.name, page.doc.en, page.doc.ar));
+      if (!page.legal) faults.push(...pairFaults(b.name, page.doc.en,
+        page.doc.ar));
       pages.push(page);
     }
   }

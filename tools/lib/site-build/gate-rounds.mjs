@@ -59,7 +59,7 @@ async function repair(state, plan, faults, round, c, deps) {
       state.ctx.plans[page.key] = fallbackPlan(page, c.screenIds);
       if (page.key === 'home') state.ctx.scene = null;
       state.ctx.systemCss = '';
-      state.fallbacks.push(page.key);
+      state.fallbacks.push(`${page.key}: refused twice: ${said.join(', ')}`);
       continue;
     }
     const task = `${pageTask({ ...c, system: JSON.stringify(state.design
@@ -107,6 +107,9 @@ export async function gateRounds(state, plan, c, d, deps) {
     await repair(state, plan, faults, round, c, deps);
   }
   const listed = [...faults].flatMap(([f, l]) => l.map((x) => `${f}: ${x}`));
+  // a plain design standing in for a refused one never reaches the client
+  listed.push(...[...new Set(state.fallbacks)].map((f) =>
+    `design: plain design used for ${f}`));
   if (listed.length) return { ok: false, code: 'failed', cost: state.cost,
     faults: listed };
   return { ok: true, cost: state.cost, plan, lab, ctx: state.ctx,

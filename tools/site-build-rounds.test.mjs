@@ -78,8 +78,23 @@ test('what still fails after repair is refused and named', async () => {
   const r = await buildSite(setup(tmp(), {
     qa: (f) => (f === 'contact.html' ? ['overlap: z'] : []) }));
   assert.equal(r.ok, false);
-  assert.deepEqual(r.faults, ['en/contact.html: overlap: z',
+  assert.deepEqual(r.faults.slice(0, 2), ['en/contact.html: overlap: z',
     'ar/contact.html: overlap: z']);
+  // and the plain design tried instead is named, never passed quietly
+  assert.match(r.faults[2], /^design: plain design used for contact: /);
+});
+
+test('a design refused twice fails the step and is asked afresh', async () => {
+  const dir = tmp();
+  const log = [];
+  const d = setup(dir, { log });
+  const bad = async (call) => (call.unit === 'page-about'
+    ? { content: '{}', costUsd: 1 } : d.ask(call));
+  const r = await buildSite({ ...d, ask: bad });
+  assert.equal(r.ok, false);
+  assert.match(r.faults.join(' '), /design: plain design used for about: /);
+  const again = await buildSite(setup(dir, { log }));
+  assert.equal(again.ok, true, again.faults?.join(' '));
 });
 
 test('a held review keeps the drafts and never pays twice', async () => {

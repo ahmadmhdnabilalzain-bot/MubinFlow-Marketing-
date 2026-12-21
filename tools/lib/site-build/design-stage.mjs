@@ -19,10 +19,13 @@ export async function designOf(c, plan, deps) {
     check: systemFaults, files: c.board }, deps);
   const systemJson = usable(system) ?? {};
   const brief = JSON.stringify(systemJson);
-  const pages = await pool(plan.pages, 4, (page) => seatDesign({
-    unit: `page-${page.key}`,
+  // a legal page has one plain design: no seat is paid for it
+  const planOf = (page) => seatDesign({ unit: `page-${page.key}`,
     task: pageTask({ ...c, system: brief }, page),
-    check: (j) => planFaults(j, page, c.screenIds) }, deps));
+    check: (j) => planFaults(j, page, c.screenIds) }, deps);
+  const pages = await pool(plan.pages, 4, (page) => (page.legal
+    ? { json: { hero: 'type', sections: [] }, faults: [], cost: 0 }
+    : planOf(page)));
   return { system, systemJson, pages };
 }
 
@@ -38,7 +41,8 @@ export function plansOf(design, pages, screenIds, cache) {
   });
   if (design.system.faults.length) why.system = design.system.faults;
   cache.note('design-faults', why);
-  const fallbacks = pages.filter((p, i) => !usable(design.pages[i]))
-    .map((p) => p.key);
+  // anything of a design that was not used is reported: the step fails
+  const fallbacks = Object.entries(why).map(([unit, faults]) =>
+    `${unit}: ${faults.join(', ')}`);
   return { plans, fallbacks };
 }
