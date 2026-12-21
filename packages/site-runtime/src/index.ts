@@ -147,3 +147,5 @@ export * as glowSurfaces from "./fx/glow-surfaces";
 export * as cursorImage from "./fx/cursor-image";
 // capc-electric
 export * as fxElectric from "./fx/electric";
+// capc-paper-fx: sticker peel, ticket tear, 3D card flip
+export * as paperFx from "./fx/paper-fx";
