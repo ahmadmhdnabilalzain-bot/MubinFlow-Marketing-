@@ -142,3 +142,5 @@ export * as fxTextSwap from "./fx/text-swap";
 export * as textGl from "./fx/text-gl";
 // capc-webcam-grid
 export * as fxWebcamGrid from "./fx/webcam-grid";
+// capc glow surfaces
+export * as glowSurfaces from "./fx/glow-surfaces";
