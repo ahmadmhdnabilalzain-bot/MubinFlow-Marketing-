@@ -6,6 +6,7 @@
 // is passed in, the default stands, and it says so.
 import type { ServiceRecords } from "./records";
 import type { SocialRecord } from "./social-order-types";
+import type { Mix } from "./social-calendar";
 import { WEIGHT, workOf, type Load } from "./social-window";
 
 /** Work units the makers finish in an hour, all running in parallel
@@ -38,4 +39,22 @@ export async function queueLoad(r: ServiceRecords, except: string,
     ahead += remaining(rec);
   }
   return { ahead, perHour };
+}
+
+/** A month being made, as the capacity model replays it from payment. */
+export type OpenMonth = { id: string; client: string; paidAtMs: number;
+  mix: Partial<Mix> };
+
+/** The months still being made, except `except` (`client/order`). */
+export async function openMonths(r: ServiceRecords, except: string):
+  Promise<OpenMonth[]> {
+  const out: OpenMonth[] = [];
+  for (const x of await r.list<SocialRecord>("social-order")) {
+    const rec = x.value;
+    if (!rec.making || rec.making.shownAt || rec.closed || !rec.mix
+      || x.key === except) continue;
+    out.push({ id: x.key, client: x.key.split("/")[0]!,
+      paidAtMs: Date.parse(rec.making.paidAt), mix: rec.mix });
+  }
+  return out;
 }

@@ -146,4 +146,8 @@ export {
 export type * from "./ads-ports";
 export { applyLook, isLook, lookOnPng, lookPort } from "./social-look";
 export type { PicturePipe } from "./social-look";
-export { DEFAULT_PER_HOUR, queueLoad } from "./social-load";
+export {
+  DEFAULT_PER_HOUR, openMonths, queueLoad, type OpenMonth,
+} from "./social-load";
+export type { Cap } from "./social-first-day";
+export type { Capacity } from "./social-window";
