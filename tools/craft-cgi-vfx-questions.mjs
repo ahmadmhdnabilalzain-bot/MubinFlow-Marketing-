@@ -25,4 +25,4 @@ export const QUESTIONS = [
     'which route first for a product shot: photograph move, film model, '
     + 'layers or a built scene'],
 ];
-export const PACK_PREFIX = 'skills/media-generation/cgi-';
+export const PACK_PREFIX = 'media-generation/cgi-';

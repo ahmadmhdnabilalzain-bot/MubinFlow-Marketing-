@@ -108,18 +108,18 @@
   ]},
   {"file":
    "cgi-vfx-review-bar.md",
-   "hash":"7b7d1629e3",
+   "hash":"8fb6548113",
    "tags":[
-   "change","shot","cause","effects","plate","check","single","typical"
+   "change","shot","cause","effects","checks","plate","single","typical"
   ],"sections":[
    [1,1,"CGI and effects: the review bar, failures and gaps"],
-   [11,2,"The bar: ten checks, each pass or fail"],
-   [42,2,"Scoring in four bands"],
-   [55,2,"Failures and fixes, in one index"],
-   [79,2,"Routes when a model is the cause"],
-   [89,2,"The line plan: what a plan names"],
-   [104,2,"Gaps: tools and models we lack"],
-   [132,2,"Sources"]
+   [13,2,"The bar: ten checks, each pass or fail"],
+   [44,2,"Scoring in four bands"],
+   [57,2,"Failures and fixes, in one index"],
+   [81,2,"Routes when a model is the cause"],
+   [91,2,"The line plan: what a plan names"],
+   [106,2,"Gaps: tools and models we lack"],
+   [134,2,"Sources"]
   ]},
   {"file":
    "cgi-vfx-uae-briefs.md",

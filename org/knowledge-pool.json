@@ -705,7 +705,7 @@
   },
   "website/review-bar": {
    "files": 239,
-   "bytes": 1278895
+   "bytes": 1279055
   },
   "logo-and-identity/review-bar": {
    "files": 207,
@@ -713,7 +713,7 @@
   },
   "social-content/review-bar": {
    "files": 234,
-   "bytes": 1266446
+   "bytes": 1266606
   },
   "seo-geo/review-bar": {
    "files": 214,
@@ -721,11 +721,11 @@
   },
   "social-campaigns/review-bar": {
    "files": 248,
-   "bytes": 1313120
+   "bytes": 1313280
   },
   "ugc-photo-video/review-bar": {
    "files": 223,
-   "bytes": 1239786
+   "bytes": 1239946
   },
   "logo-and-identity/rules": {
    "files": 28,
@@ -32449,9 +32449,9 @@
     "cgi-vfx-review-bar.md": [
      "CGI and effects: the review bar, failures and gaps",
      "Verified: 2026-12-21",
-     "05b0d187e74a14a1",
+     "8129f530d784e579",
      "review-bar",
-     6330
+     6490
     ],
     "cgi-vfx-uae-briefs.md": [
      "Effects for UAE businesses: worked decisions",
