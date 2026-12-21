@@ -67,7 +67,7 @@
    "paid",
    "website"
   ],
-  "blender-export-pipelines": [
+  "blender-export": [
    "organic-social",
    "paid",
    "website"

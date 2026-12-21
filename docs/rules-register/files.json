@@ -24,7 +24,7 @@
   },
   {
    "id": "HANDOVER.md",
-   "rules": 4,
+   "rules": 5,
    "kinds": "all",
    "words": [
     "Rule 4uw: the lead pushes this file at least every 30 ",
@@ -15521,6 +15521,19 @@
    ]
   },
   {
+   "id": "org/client-arabic/held.json",
+   "rules": 2,
+   "kinds": "all",
+   "words": [
+    "\"store: group, then key. English only, never Arabic ",
+    "letters.\" ⏎ \"who the name is for and what it must say.\""
+   ],
+   "check": "code",
+   "evidence": [
+    "packages/contract/tests/marketing-client-arabic.test.ts"
+   ]
+  },
+  {
    "id": "org/client-arabic/lines.ts",
    "rules": 2,
    "kinds": "all",
@@ -16533,7 +16546,7 @@
   },
   {
    "id": "org/intake/logo-identity.json",
-   "rules": 3,
+   "rules": 4,
    "kinds": "logo-and-identity",
    "words": [
     "\"What must the mark do for the business: win trust, look\", ",
@@ -16752,7 +16765,7 @@
   },
   {
    "id": "org/rival-gaps/website.json",
-   "rules": 37,
+   "rules": 36,
    "kinds": "website",
    "words": [
     "\"First concepts must arrive in 2 to 3 minutes after\", ⏎ ",
@@ -26176,6 +26189,19 @@
    ]
   },
   {
+   "id": "packages/host-prod/src/logo-naming-agent.ts",
+   "rules": 1,
+   "kinds": "logo-and-identity",
+   "words": [
+    "// a map only when the brief names an old mark (the step ",
+    "checks it)"
+   ],
+   "check": "code",
+   "evidence": [
+    "packages/host-prod/tests/logo-naming-wire.test.ts"
+   ]
+  },
+  {
    "id": "packages/host-prod/src/mail-transport.ts",
    "rules": 2,
    "kinds": "all",
@@ -26360,11 +26386,9 @@
     "* production wiring never sets it. */ ⏎ * nothing. Never ",
     "set for a client who did not connect one. */"
    ],
-   "check": "review",
-   "reasonKey": "guidance",
-   "reason": [
-    "guidance to an agent: the door hands it over (tested), and ",
-    "whether the work obeys it is judged by the reviewers"
+   "check": "code",
+   "evidence": [
+    "packages/host-prod/tests/logo-naming-wire.test.ts"
    ]
   },
   {
@@ -33769,6 +33793,19 @@
    ]
   },
   {
+   "id": "packages/scene-events/src/block-spec.ts",
+   "rules": 1,
+   "kinds": "all",
+   "words": [
+    "/** Drops unset keys: the package's types refuse an ",
+    "explicit undefined. */"
+   ],
+   "check": "code",
+   "evidence": [
+    "packages/scene-events/tests/block-spec.test.ts"
+   ]
+  },
+  {
    "id": "packages/scene-events/src/check.ts",
    "rules": 1,
    "kinds": "all",
@@ -34033,11 +34070,27 @@
    ]
   },
   {
-   "id": "packages/shader-library/src/runtime.ts",
+   "id": "packages/shader-library/src/pointer.ts",
    "rules": 1,
    "kinds": "all",
    "words": [
-    "/** Device pixels per CSS pixel: the block's ceiling, ",
+    "// an event arrives; reduced motion never builds one ",
+    "(runtime.ts)."
+   ],
+   "check": "review",
+   "reasonKey": "guidance",
+   "reason": [
+    "guidance to an agent: the door hands it over (tested), and ",
+    "whether the work obeys it is judged by the reviewers"
+   ]
+  },
+  {
+   "id": "packages/shader-library/src/runtime.ts",
+   "rules": 2,
+   "kinds": "all",
+   "words": [
+    "* Never with a still frame (reduced motion, low power). */ ",
+    "⏎ /** Device pixels per CSS pixel: the block's ceiling, ",
     "never above 2. */"
    ],
    "check": "code",
@@ -39333,11 +39386,9 @@
     "// org/client-arabic, so a logo client never reads of ",
     "\"your website\"."
    ],
-   "check": "review",
-   "reasonKey": "guidance",
-   "reason": [
-    "guidance to an agent: the door hands it over (tested), and ",
-    "whether the work obeys it is judged by the reviewers"
+   "check": "code",
+   "evidence": [
+    "packages/worker-service/tests/logo-naming.test.ts"
    ]
   },
   {
@@ -63252,7 +63303,7 @@
    ]
   },
   {
-   "id": "skills/external/blender-export-pipelines/PROVENANCE.md",
+   "id": "skills/external/blender-export/PROVENANCE.md",
    "rules": 1,
    "kinds": "all",
    "words": [
@@ -63266,7 +63317,7 @@
    ]
   },
   {
-   "id": "skills/external/blender-export-pipelines/references/roblox.md",
+   "id": "skills/external/blender-export/references/roblox.md",
    "rules": 2,
    "kinds": "all",
    "words": [
@@ -63284,7 +63335,7 @@
    ]
   },
   {
-   "id": "skills/external/blender-export-pipelines/references/unity.md",
+   "id": "skills/external/blender-export/references/unity.md",
    "rules": 1,
    "kinds": "all",
    "words": [
@@ -63300,10 +63351,7 @@
    ]
   },
   {
-   "id": [
-    "skills/external/blender-export-pipelines/references/veri",
-    "fy-delivery.md"
-   ],
+   "id": "skills/external/blender-export/references/verify-delivery.md",
    "rules": 4,
    "kinds": "all",
    "words": [
@@ -93996,7 +94044,7 @@
     "skills/social-media-manager/playbooks/generated-film-for",
     "-reels.md"
    ],
-   "rules": 7,
+   "rules": 8,
    "kinds": "social-content",
    "words": [
     "reel. Do not answer it with a text `motion`: a text ",
@@ -99827,7 +99875,7 @@
   },
   {
    "id": "skills/web-blocks/shaders.md",
-   "rules": 3,
+   "rules": 17,
    "kinds": "website",
    "words": [
     "Generated by `npm run gen`. Do not edit by hand. ⏎ ",
