@@ -620,8 +620,8 @@
    "bytes": 14681375
   },
   "logo-and-identity/studies": {
-   "files": 2253,
-   "bytes": 11236407
+   "files": 2256,
+   "bytes": 11258091
   },
   "social-content/studies": {
    "files": 2524,
@@ -664,8 +664,8 @@
    "bytes": 11156019
   },
   "website/craft": {
-   "files": 1730,
-   "bytes": 11282733
+   "files": 1732,
+   "bytes": 11299189
   },
   "logo-and-identity/craft": {
    "files": 905,
@@ -679,6 +679,10 @@
    "files": 1502,
    "bytes": 10192384
   },
+  "website/rules": {
+   "files": 31,
+   "bytes": 273128
+  },
   "ugc-photo-video/studies": {
    "files": 985,
    "bytes": 5524154
@@ -686,10 +690,6 @@
   "seo-geo/studies": {
    "files": 830,
    "bytes": 4564482
-  },
-  "website/rules": {
-   "files": 30,
-   "bytes": 267900
   },
   "social-content/rules": {
    "files": 30,
@@ -10879,6 +10879,27 @@
       "61db3bb1eac8562f",
       "studies",
       10106
+     ],
+     "rv-s2-film-chain-pages.md": [
+      "Playbook: a page that flies through a chain of...",
+      "Use when a client asks for a page where scrolli...",
+      "b6554527e823dff8",
+      "studies",
+      6859
+     ],
+     "rv-s2-first-screen-craft.md": [
+      "Playbook: first-screen craft numbers for Latin-...",
+      "Use when a maker builds, or a reviewer judges,...",
+      "0492c4f92849eec8",
+      "studies",
+      9597
+     ],
+     "rv-s2-works-with-marks.md": [
+      "Playbook: other companies' marks on a page (\"w...",
+      "Use when a page or a screen shows the logo of a...",
+      "fb9a6892010708dd",
+      "studies",
+      5228
      ]
     }
    },
