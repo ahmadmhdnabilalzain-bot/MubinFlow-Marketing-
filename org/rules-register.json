@@ -27868,15 +27868,9 @@
    "applies": [
     "logo"
    ],
-   "check": "review",
-   "reasonKey": "open",
-   "reason": [
-    "no code check fails on a breach yet (ledger map: partial). ",
-    "Step times in minutes, no days outside social; live build ",
-    "progress bar in the client app."
-   ],
-   "also": [
-    "tools/rules-4up.test.mjs"
+   "check": "code",
+   "evidence": [
+    "packages/worker-service/tests/no-days-promised.test.ts"
    ],
    "kinds": "logo-and-identity"
   },
@@ -27954,6 +27948,31 @@
     "tools/rules-4up.test.mjs"
    ],
    "kinds": "social-content social-campaigns ugc-photo-video"
+  },
+  {
+   "id": "L-4xq",
+   "source": {
+    "ledger": "4xq",
+    "file": "LEDGER.md"
+   },
+   "words": [
+    "\"pick what you see better in such technical details. i am ",
+    "not an expert\""
+   ],
+   "applies": [
+    "arabic"
+   ],
+   "check": "review",
+   "reasonKey": "open",
+   "reason": [
+    "no code check fails on a breach yet (ledger map: partial). ",
+    "contrast, 44 px, font and no-loader checks in the site QA ",
+    "gate pool text changed to match"
+   ],
+   "also": [
+    "tools/rules-4up.test.mjs"
+   ],
+   "kinds": "all"
   },
   {
    "id": "am-1",
