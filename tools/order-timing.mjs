@@ -11,6 +11,7 @@ export const DELIVERABLE_KINDS = ['version-saved', 'delivered'];
 
 const stamp = (s) => (typeof s === 'string' ? Date.parse(s) : NaN);
 const round1 = (n) => Math.round(n * 10) / 10;
+const NO_SERVICE = 'unknown';
 
 /** The first deliverable event of a job: earliest by time. */
 export function firstDeliverable(events) {
@@ -26,7 +27,7 @@ export function firstDeliverable(events) {
 
 /** One job: its minutes, or the plain reason there are none. */
 export function timeJob(job, paid = {}) {
-  const service = job.kind ?? job.service ?? 'unknown';
+  const service = serviceOf(job);
   const paidAt = job.paidAt ?? paid[job.order] ?? null;
   const out = { job: job.job ?? job.number ?? '?', service, paidAt,
     standIn: job.standIn === true, minutes: null, status: 'ok' };
@@ -55,6 +56,12 @@ const median = (xs) => {
   const s = [...xs].sort((a, b) => a - b), m = s.length >> 1;
   return s.length % 2 ? s[m] : round1((s[m - 1] + s[m]) / 2);
 };
+
+/** The job's own service, or the label of a job that names none. */
+function serviceOf(job) {
+  if (job.kind) return job.kind;
+  return job.service ? job.service : NO_SERVICE;
+}
 
 /** Per service: how many jobs, how many measured, the spread. */
 export function perService(results) {

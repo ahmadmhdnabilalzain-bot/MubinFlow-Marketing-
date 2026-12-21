@@ -181,3 +181,52 @@ describe("panels", () => {
     await c.close();
   });
 });
+
+type Api = Record<string, (...a: unknown[]) => unknown>;
+
+describe("taking an effect off (review: capc-gl)", () => {
+  it("expand: disposing while it closes throws nothing", async () => {
+    const { c, p, errors } = await open("expand");
+    const r = await p.evaluate(async () => {
+      const a = (window as never as { __fx: { api: Api } }).__fx.api;
+      a["open"]!(document.querySelector("li"));
+      const closing = a["close"]!() as Promise<void>;
+      a["dispose"]!();
+      try { await closing; return "ok"; } catch (e) { return String(e); }
+    });
+    expect(r).toBe("ok");
+    expect(errors).toEqual([]);
+    await c.close();
+  });
+  it("panels: an index that is not a panel opens nothing", async () => {
+    const { c, p } = await open("panels");
+    const open2 = await p.evaluate(() => {
+      const a = (window as never as { __fx: { api: Api } }).__fx.api;
+      a["toggle"]!(99);
+      return a["openIndexes"]!() as number[];
+    });
+    expect(open2.every((i) => i < 5)).toBe(true);
+    await c.close();
+  });
+  it("panels: disposing shows every body again", async () => {
+    const { c, p } = await open("panels");
+    const hidden = await p.evaluate(() => {
+      (window as never as { __fx: { api: Api } }).__fx.api["dispose"]!();
+      return [...document.querySelectorAll<HTMLElement>(".fx-body")]
+        .filter((b) => b.hidden || b.style.display === "none").length;
+    });
+    expect(hidden).toBe(0);
+    await c.close();
+  });
+  it("masonry: disposing leaves the page's own styles on items", async () => {
+    const { c, p } = await open("masonry");
+    const r = await p.evaluate(() => {
+      const li = document.querySelector("li")!;
+      li.style.color = "red";
+      (window as never as { __fx: { api: Api } }).__fx.api["dispose"]!();
+      return [li.style.color, li.style.position, li.style.transform];
+    });
+    expect(r).toEqual(["red", "", ""]);
+    await c.close();
+  });
+});
