@@ -142,9 +142,10 @@ const FORMAT = ['Write four cards. Each has exactly seven fields, about '
 const rivalSection = (rv) => (rv.rivals.length === 0 ? [] : [
   `## Rivals the buyer also sees (read on their home pages, ${rv.readOn})`,
   ...rv.rivals.map((r) => `- ${r.name}: ${r.line}`),
-  'Meet their standard of layout, menus and product presentation (4yj); '
-    + 'differ in idea and look. Never copy them, never name them on '
-    + 'the page.', '']);
+  'Look at them for the general outlook only: what they show first and '
+    + 'how a visitor finds the products (4yj, 4yk). Do not follow them: '
+    + 'our standard is far higher, with 3D, motion graphics and advanced '
+    + 'design. Never copy them, never name them on the page.', '']);
 
 /** The sheet of an order: { text, bytes }. */
 export function conceptSheet(order) {
