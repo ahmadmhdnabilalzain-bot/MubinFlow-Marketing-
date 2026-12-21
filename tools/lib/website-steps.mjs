@@ -25,8 +25,9 @@ export const BOUND = ['floor-guidelines', 'website-concept-pictures',
 /** The pre-make kind of each step that makes something to look at
  * (LEDGER 4tp, 4tr): the gate sees the plan before any spend. */
 export const VISUAL_KIND = { 'website-concept': 'website-concept',
-  'card-preview': 'pictures', 'concept-preview': 'concept-preview', 'website-concept-pictures':
-  'pictures', 'website-visuals': 'pictures', 'website-design': 'website',
+  'card-preview': 'pictures', 'concept-preview': 'concept-preview',
+  'website-concept-pictures': 'pictures', 'website-visuals': 'pictures',
+  'website-design': 'website',
   'website-motion': 'film', 'website-build': 'website' };
 
 const repo = path.resolve(path.dirname(new URL(import.meta.url).pathname),

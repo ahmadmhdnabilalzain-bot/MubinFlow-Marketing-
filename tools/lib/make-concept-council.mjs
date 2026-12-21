@@ -10,6 +10,10 @@ import { councilRunProblems, readRun } from './make-concept.mjs';
 /** { run, found, problems, signed }: `signed` is the order's signed list
  * with `council-record` held, or undefined when the council is refused. */
 export async function councilOf(order, opts) {
+  // card path (4yg): the client picked a card, so there is no council
+  if (order.ownerPick?.card) {
+    return { problems: [], signed: order.signed ?? [] };
+  }
   await host();
   const found = opts['council-run'] ?? order.councilRun?.file;
   const run = found ? readRun(path.resolve(found)) : null;

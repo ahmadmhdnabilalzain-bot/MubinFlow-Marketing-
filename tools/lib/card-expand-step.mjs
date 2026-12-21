@@ -18,7 +18,7 @@ export function filedCard(file, id) {
   return rec.kept.find((k) => k.id === id)?.filled;
 }
 
-export async function cardExpandStep({ file, deps, jobNumber }) {
+export async function cardExpandStep({ file, deps, jobNumber, flow }) {
   const order = readOrder(file);
   const pick = (order.picks ?? []).at(-1)?.pick;
   const card = pick && filedCard(file, pick);
@@ -28,8 +28,11 @@ export async function cardExpandStep({ file, deps, jobNumber }) {
       + 'picked card is joined (cards-expand)');
   }
   const dir = path.join(docsDir(file), 'journal', `expand-${pick}`);
-  const made = await journaled(dir, 'expand', deps.expand)({ order, card,
-    pick, file, jobNumber });
+  const made = await journaled(dir, 'expand', (q) => deps.expand(q, flow))(
+    { order, card, pick, file, jobNumber });
+  if (made.ok === false) return fail(made.code, made.message);
+  // the flow's own `make` files the record and the document itself
+  if (made.filed) return { ok: true };
   const body = { landingConcepts: [{ ...made.concept, id: pick }] };
   const doc = fileDoc(file, 'website-concept', { envelope: {
     artifact: 'website-concept' }, body });

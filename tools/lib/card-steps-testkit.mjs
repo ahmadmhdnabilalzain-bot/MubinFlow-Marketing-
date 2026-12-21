@@ -50,8 +50,8 @@ export function standInDeps(file, o = {}) {
     const bad = o.failImageFor !== undefined
       && shownId()[o.failImageFor] === q.card;
     return { costUsd: 0, text: JSON.stringify({ faults: bad
-      ? ['garbled lettering'] : [], lines: [card.headline, card.lead, ...facts.products,
-      ...facts.actions] }) };
+      ? ['garbled lettering'] : [], lines: [card.headline, card.lead,
+      ...facts.products, ...facts.actions] }) };
   };
   const deps = { models: modelsOf(), readerModel: modelsOf().sonnet,
     brandDir: path.dirname(file),
