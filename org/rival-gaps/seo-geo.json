@@ -1070,16 +1070,20 @@
     ]
    },
    "ours": [
-    "Packs cro-specialist, other-engines.md and store-seo.md;",
-    "no checks in packages/site-audit."
+    "Checks built in packages/site-audit: call to action",
+    "position, form length and trust marks (S19); thin raw HTML,",
+    "Bing tag and video markup (S20); product schema, offer,",
+    "currency and price match (S21). The order's audit steps",
+    "return them. Test: packages/site-audit/tests/seo-checks.test.ts"
    ],
    "gap": [
-    "MISSING (S19, S20, S21). Left as specs in the parity file;",
-    "they all touch site-audit page checks, so they run in",
-    "sequence."
+    "None for the three groups. Not built, kept as pack advice:",
+    "crawler parity by user agent, IndexNow key files, marketplace",
+    "listings (no single-request test)."
    ],
    "unit": "parity-seo-checks",
-   "status": "open"
+   "status": "closed-with-proof",
+   "proof": "docs/verification/parity-seo-checks.txt"
   }
  ]
 }
