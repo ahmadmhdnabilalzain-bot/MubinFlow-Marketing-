@@ -14,11 +14,13 @@ const DIR = 'skills/web-blocks';
 const JSON_FILE = 'org/web-blocks.json';
 const check = process.argv.includes('--check');
 
-// Packages that list blocks. site-runtime lists its web-b folder.
+// Packages that list blocks. site-runtime lists its web-b and fx folders.
 export async function collect() {
   const blocks = [];
   const mod = await import('../packages/site-runtime/src/web-b/catalogue.ts');
   blocks.push(...mod.WEB_B_BLOCKS);
+  const fx = await import('../packages/site-runtime/src/fx/catalogue.ts');
+  blocks.push(...fx.FX_BLOCKS);
   for (const p of fs.readdirSync('packages').sort()) {
     if (p === 'site-runtime') continue;
     if (!fs.existsSync(`packages/${p}/src/web-blocks.ts`)) continue;

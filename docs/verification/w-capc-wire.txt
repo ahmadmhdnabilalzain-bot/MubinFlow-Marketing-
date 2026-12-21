@@ -1,0 +1,131 @@
+W-CAPC-WIRE: the fx effects become placeable (LEDGER 4vy, 4kg)
+==============================================================
+
+Date 21 December 2026. Branch claude/w-capc-wire, from
+claude/magical-wright-yhgtbn. Numbers and facts only; no look is judged
+here (4tr).
+
+BLOCKS ADDED (15, one per folder of packages/site-runtime/src/fx)
+  bg-liquid, bg-retro, cursor-image, gallery-fx, globe, glow-surfaces,
+  micro-tactile, nav-fx, paper-fx, site-utils, text-cycle, text-gl,
+  text-marks, text-swap, webcam-grid.
+  Each has a descriptor (packages/site-runtime/src/fx/catalogue*.ts,
+  collected by tools/gen-web-blocks.mjs), an adapter
+  (tools/lib/web-runtime/fx/), one line in registry.mjs, a HINTS line,
+  and rules in fx/checks.mjs that refuse in words.
+  Runtime: one bundle, its sha256 in script-src, no CDN.
+
+REFUSED OR HELD OUT (FX_HELD_OUT in registry.mjs; a test fails if one
+reaches the catalogue, the skill, a pool segment or the maker's list)
+  electric     glowing neon border and lightning (ui-bans 4sd s2).
+  path-scrub   needs a hand-coded inline SVG path over 28 px (4sf).
+  text-glyph   gradient sheen text and neon glitch (4se C); its draw-on
+               needs an outline SVG path (4sf).
+  lanyard      its physics engine bundles to 1,649,477 gzip bytes; the
+               page runtime may carry 450,000 (LIMITS.runtime).
+  Modes held out inside a placed block, none is in any enum:
+  text-cycle typewriter (4se C, banned), bg-retro glyphs (code rain),
+  paper-fx peel (beige flap, 4se E), glow-surfaces border beam (glowing
+  border), micro-tactile confetti, squish and scrub (nothing to act on
+  without script), bg-liquid metal (needs a built mask), site-utils exit
+  and shortcuts (need a script callback).
+  Bans clash listed, bans not changed: the ban text is untouched.
+
+ARABIC (4me)
+  Five fx files hold Arabic words that the gate has not attested (the
+  UAE map names, the hold and scrub words, the camera words). They are
+  now rules in tools/lib/arabic-scope.mjs (queued) and in
+  docs/verification/arabic-gate-queue.md. No block offers lang ar: the
+  lang prop is en only, and a test fails if a block offers ar while a
+  file of its folder is not gated. The paid gate run is the lead's.
+  tools/arabic-bypass.test.mjs still fails for four files that are not
+  fx and not mine (org/web-blocks.json holds an Arabic default of an
+  earlier block; two social tools; one fixture).
+
+ASSEMBLER FIX FOUND BY THE LIVE ORDER
+  The first live page put one mount on <nav> and one inside another
+  mount; the assembler placed only <div> mounts that were not nested and
+  skipped the rest without a word (4 of 7 placed). parseMounts now reads
+  any element and nested mounts; place() rewrites only the opening tag.
+
+CAMERA
+  webcam-grid opens no camera until a trusted click of the visitor on
+  its button (consent.ts refuses an untrusted event). In Chromium the
+  getUserMedia count was 0 after load and 1 after the press, at 390 and
+  1440 px. It meets the rule on a client page.
+
+TESTS
+  tools/web-assemble-fx.test.mjs      10 tests, all pass
+  tools/web-fx-browser.test.mjs        1 test (Chromium, 390 and 1440,
+                                       normal, reduced, no script), pass
+  node --test web-assemble*, website*, arabic-bypass, pool-ingest*,
+  arabic-gate-scope, fx tests: 158 tests, 156 pass, 2 fail: the
+  arabic-bypass test above (4 files not mine) and its twin that
+  compares the queue with the document, which passes once
+  node tools/arabic-queue.mjs has run (it has).
+  site-runtime vitest: 1127 pass, 1 fail (post-chain, known, not mine).
+  tsc --noEmit (src): clean. tsconfig.node: two errors in
+  tests/web-b-alpha-review.test.ts, a file this unit did not touch.
+  node tools/check-lines.mjs: ok. gen-web-blocks --check: up to date.
+  build-pool --check: current. pool ingest-check: ingested.
+
+LIVE ORDER (the flow's own build step, tools/web-capc-wire-live.mjs)
+  Stand-in UAE coffee roastery (fictional), real Sonnet 5.5 draft on the
+  session, review held (4ts), no picture call, no fal spend.
+  Run 1: assembled 4 blocks (the nesting fault above), USD 0.8791.
+  Run 2: assembled 7 blocks: nav-fx, bg-liquid, text-cycle, text-swap,
+  text-marks, globe, glow-surfaces; runtime gzip 36666; USD 0.3500.
+  SPEND: USD 1.2291 of the USD 5 allowed.
+
+MEASURES OF RUN 2 (Chromium, 390 and 1440 px)
+  390 px, normal: console errors 0
+    nav-fx: state mounted, canvases 0, text 38 chars, 342x92px, shown true
+    bg-liquid: state mounted, canvases 1, text 388 chars, 390x704px, shown true
+    text-cycle: state mounted, canvases 0, text 35 chars, 342x29px, shown true
+    text-swap: state mounted, canvases 0, text 39 chars, 342x29px, shown true
+    text-marks: state mounted, canvases 0, text 306 chars, 342x290px, shown true
+    globe: state mounted, canvases 1, text 45 chars, 342x352px, shown true
+    glow-surfaces: state mounted, canvases 0, text 391 chars, 342x519px, shown true
+  390 px, reduced-motion: console errors 0
+    nav-fx: state mounted, canvases 0, text 38 chars, 342x92px, shown true
+    bg-liquid: state mounted, canvases 1, text 388 chars, 390x704px, shown true
+    text-cycle: state mounted, canvases 0, text 35 chars, 342x29px, shown true
+    text-swap: state mounted, canvases 0, text 39 chars, 342x29px, shown true
+    text-marks: state mounted, canvases 0, text 306 chars, 342x290px, shown true
+    globe: state mounted, canvases 0, text 114 chars, 342x352px, shown true
+    glow-surfaces: state mounted, canvases 0, text 391 chars, 342x519px, shown true
+  390 px, no-script: console errors 0
+    nav-fx: state null, canvases 0, text 38 chars, 342x92px, shown true
+    bg-liquid: state null, canvases 0, text 388 chars, 390x718px, shown true
+    text-cycle: state null, canvases 0, text 35 chars, 342x126px, shown true
+    text-swap: state null, canvases 0, text 56 chars, 342x112px, shown true
+    text-marks: state null, canvases 0, text 306 chars, 342x290px, shown true
+    globe: state null, canvases 0, text 45 chars, 342x352px, shown true
+    glow-surfaces: state null, canvases 0, text 391 chars, 342x519px, shown true
+  1440 px, normal: console errors 0
+    nav-fx: state mounted, canvases 0, text 38 chars, 363x44px, shown true
+    bg-liquid: state mounted, canvases 1, text 388 chars, 1440x704px, shown true
+    text-cycle: state mounted, canvases 0, text 35 chars, 960x29px, shown true
+    text-swap: state mounted, canvases 0, text 39 chars, 960x29px, shown true
+    text-marks: state mounted, canvases 0, text 306 chars, 456x269px, shown true
+    globe: state mounted, canvases 1, text 45 chars, 456x352px, shown true
+    glow-surfaces: state mounted, canvases 0, text 391 chars, 704x386px, shown true
+  1440 px, reduced-motion: console errors 0
+    nav-fx: state mounted, canvases 0, text 38 chars, 363x44px, shown true
+    bg-liquid: state mounted, canvases 1, text 388 chars, 1440x704px, shown true
+    text-cycle: state mounted, canvases 0, text 35 chars, 960x29px, shown true
+    text-swap: state mounted, canvases 0, text 39 chars, 960x29px, shown true
+    text-marks: state mounted, canvases 0, text 306 chars, 456x269px, shown true
+    globe: state mounted, canvases 0, text 114 chars, 456x352px, shown true
+    glow-surfaces: state mounted, canvases 0, text 391 chars, 704x386px, shown true
+  1440 px, no-script: console errors 0
+    nav-fx: state null, canvases 0, text 38 chars, 363x44px, shown true
+    bg-liquid: state null, canvases 0, text 388 chars, 1440x735px, shown true
+    text-cycle: state null, canvases 0, text 35 chars, 960x265px, shown true
+    text-swap: state null, canvases 0, text 56 chars, 960x45px, shown true
+    text-marks: state null, canvases 0, text 306 chars, 456x269px, shown true
+    globe: state null, canvases 0, text 45 chars, 456x352px, shown true
+    glow-surfaces: state null, canvases 0, text 391 chars, 704x386px, shown true
+  weight (gzip, every file of the build): 126346 bytes (123 KiB) in 8 files
+    index.html: 13868 bytes, gzip 4233
+    mf-runtime.js: 101293 bytes, gzip 36666

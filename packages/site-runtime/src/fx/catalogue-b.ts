@@ -1,0 +1,115 @@
+// Descriptors for the fx effects of the order maker, part two: paper,
+// site utilities, text and the camera. See catalogue-a.ts.
+import { num, obj, pick, str, type WebBlockDescriptor }
+  from "../web-blocks";
+
+const PKG = "@payroll/marketing-site-runtime";
+// Arabic joins the list when the gate has attested its words (4me).
+const LANG = pick("en", ["en"], "Language of the built-in words");
+const GL = "Needs WebGL; none, a data saver or reduced motion keeps the " +
+  "plain text.";
+
+export const FX_B: WebBlockDescriptor[] = [
+  { id: "paper-fx", package: PKG, family: "interact", kind: "mount",
+    mount: "mountFlip",
+    what: "A card that flips between two faces, or a card with a " +
+      "perforated stub that tears off.",
+    props: obj({
+      mode: pick("flip", ["flip", "tear"], "Flip or tear"),
+      ms: num(600, 200, 1500, "Flip time in ms", "integer"),
+      perspective: num(1200, 400, 2400, "Flip depth in px", "integer"),
+      perforation: num(0.25, 0.1, 0.5, "Tear: stub share of the width"),
+      seed: num(7, 1, 99, "Tear: shape of the torn edge", "integer"),
+    }),
+    budget: { gzipBytes: 3500 },
+    reducedMotion: "The faces swap at once; the stub is removed at once.",
+    rtl: { supported: true, how: "The flip and the tear start from the end." },
+    fallback: "Both faces one under the other, in plain text.",
+    needs: ["none"] },
+  { id: "site-utils", package: PKG, family: "utility", kind: "mount",
+    mount: "mountProgress",
+    what: "A small page utility on the mount: a reading progress bar, " +
+      "a header that hides on scroll down, a share button or squircle " +
+      "corners.",
+    props: obj({
+      mode: pick("progress", ["progress", "hide", "share", "squircle"],
+        "Which utility"),
+      colour: str("currentColor", "Progress bar colour",
+        { pattern: "^(currentColor|#[0-9a-fA-F]{6})$", maxLength: 12 }),
+      height: num(3, 1, 8, "Progress bar height in px", "integer"),
+      radius: num(28, 4, 80, "Squircle corner in px", "integer"),
+    }),
+    budget: { gzipBytes: 2500 },
+    reducedMotion: "The header does not slide; the bar still tracks.",
+    rtl: { supported: true, how: "The bar grows from the end edge." },
+    fallback: "The mount's own words, shown as written.",
+    needs: ["none"] },
+  { id: "text-cycle", package: PKG, family: "text", kind: "mount",
+    mount: "mountTextCycle",
+    what: "The mount's own words settle from scrambled letters into " +
+      "the real text, once.",
+    props: obj({
+      duration: num(900, 300, 4000, "Time to settle in ms", "integer"),
+      order: pick("start", ["start", "random"], "Settle order"),
+    }),
+    budget: { gzipBytes: 2800 },
+    reducedMotion: "The words show at once, unscrambled.",
+    rtl: { supported: true, how: "Letters settle in reading order." },
+    fallback: "The mount's own words.",
+    needs: ["none"] },
+  { id: "text-gl", package: PKG, family: "text", kind: "mount",
+    mount: "mountTextGl",
+    what: "The mount's own words drawn through a shader: a warp under " +
+      "the pointer, an ASCII rendering or points that gather.",
+    props: obj({
+      mode: pick("warp", ["warp", "ascii", "assemble"], "Which effect"),
+      cell: num(8, 4, 24, "ASCII cell in px", "integer"),
+      maxPoints: num(3000, 500, 6000, "Most points that gather",
+        "integer"),
+    }),
+    budget: { gzipBytes: 5000, frameMs: 16 },
+    reducedMotion: "The plain text shows.",
+    rtl: { supported: true, how: "The text keeps the page direction." },
+    fallback: "The mount's own words, still selectable. " + GL,
+    needs: ["none"] },
+  { id: "text-marks", package: PKG, family: "text", kind: "mount",
+    mount: "markPhrase",
+    what: "Marks phrases of the mount's own text as the page scrolls " +
+      "in, or moves a focus from word to word.",
+    props: obj({
+      mode: pick("mark", ["mark", "focus"], "Mark phrases or focus words"),
+      kind: pick("highlight", ["highlight", "underline"], "Mark style"),
+      duration: num(700, 200, 2000, "Mark sweep in ms", "integer"),
+      interval: num(1400, 400, 4000, "Focus: ms on each word", "integer"),
+      blur: num(3, 0, 8, "Focus: blur of the other words in px"),
+    }),
+    budget: { gzipBytes: 3500 },
+    reducedMotion: "Marks show at once; the focus rests on the first word.",
+    rtl: { supported: true, how: "Marks follow each line from its start." },
+    fallback: "The text with its <em> phrases.",
+    needs: ["none"] },
+  { id: "text-swap", package: PKG, family: "text", kind: "mount",
+    mount: "mountRotator",
+    what: "Phrases of the mount's own list take turns: each flips in " +
+      "place, or a split-flap board changes them letter by letter.",
+    props: obj({
+      mode: pick("rotate", ["rotate", "flap"], "Flip or flap board"),
+      dwell: num(2400, 1200, 8000, "Time on each phrase in ms", "integer"),
+      cols: num(12, 2, 24, "Flap: columns of the board", "integer"),
+    }),
+    budget: { gzipBytes: 3500 },
+    reducedMotion: "The first phrase shows; no swapping.",
+    rtl: { supported: true, how: "The flip turns the other way in dir=rtl." },
+    fallback: "The phrases as a plain list.",
+    needs: ["none"] },
+  { id: "webcam-grid", package: PKG, family: "camera", kind: "mount",
+    mount: "mountWebcamGrid",
+    what: "The visitor's camera drawn as a grid of squares, started " +
+      "only by their own press of a button; no frame is kept or sent.",
+    props: obj({ lang: LANG }),
+    budget: { gzipBytes: 4500, frameMs: 16 },
+    reducedMotion: "One picture is taken, then the camera stops.",
+    rtl: { supported: true, how: "Built-in words are English until gated." },
+    fallback: "The mount's own caption and a still picture.",
+    needs: ["none"] },
+];

@@ -33,9 +33,10 @@ const attr = (tag, name) => {
   return m ? unesc(m[2] ?? m[3]) : null;
 };
 
-/** The end of the div opened at `from`: index after its closing tag. */
-function closeOf(html, from) {
-  const re = /<(\/?)div\b[^>]*>/gi;
+/** The end of the element `tag` opened at `from`: index after its
+ * closing tag (a nested element of the same name is counted). */
+function closeOf(html, from, tag) {
+  const re = new RegExp(`<(/?)${tag}\\b[^>]*>`, 'gi');
   re.lastIndex = from;
   let depth = 0;
   for (let m = re.exec(html); m; m = re.exec(html)) {
@@ -45,19 +46,21 @@ function closeOf(html, from) {
   return null;
 }
 
-/** Every mount in the page, in order: { id, propsText, open, inner,
- * start, end }. A mount that never closes is reported as `broken`. */
+/** Every mount in the page, in document order: { id, tag, propsText,
+ * open, inner, start, end }. A mount is any element that carries
+ * data-mf-block, and may hold another mount. One that never closes is
+ * reported as `broken`. */
 export function parseMounts(html) {
   const out = [];
-  const re = /<div\b[^>]*\sdata-mf-block\s*=[^>]*>/gi;
+  const re = /<([a-z][a-z0-9]*)\b[^>]*\sdata-mf-block\s*=[^>]*>/gi;
   for (let m = re.exec(html); m; m = re.exec(html)) {
-    const c = closeOf(html, m.index);
+    const tag = m[1].toLowerCase();
+    const c = closeOf(html, m.index, tag);
     const id = attr(m[0], 'data-mf-block');
     if (!c) { out.push({ id, broken: true }); continue; }
-    out.push({ id, propsText: attr(m[0], 'data-mf-props'), open: m[0],
+    out.push({ id, tag, propsText: attr(m[0], 'data-mf-props'), open: m[0],
       inner: html.slice(m.index + m[0].length, c.close), start: m.index,
       end: c.end });
-    re.lastIndex = c.end;
   }
   return out;
 }
