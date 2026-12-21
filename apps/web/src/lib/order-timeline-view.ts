@@ -2,6 +2,9 @@
 // as one row, and the flow's own steps still to come follow the step
 // in progress, with no dates.
 import type { TimelineEntry, TimelineStep } from "./order-timeline";
+import { FLOWS, type FlowStep, type Service } from "./order-flows";
+
+export { FLOW, FLOWS, NOT_LISTED } from "./order-flows";
 
 export type TimelineRow = TimelineEntry & {
   /** Every time of the row, newest first (one unless grouped). */
@@ -20,30 +23,6 @@ export function groupTimeline(entries: readonly TimelineEntry[]):
   return rows;
 }
 
-/** A step of the website flow (the flow's own list, SEQUENCE in
- * tools/lib/website-state.mjs), the client line of the `order` group
- * that names it, and the timeline step that shows it is done. */
-export const FLOW: readonly { id: string; line: string;
-  done: TimelineStep }[] = [
-  { id: "brief-confirm", line: "step", done: "brief-signed" },
-  { id: "payment", line: "step", done: "paid" },
-  { id: "website-concept", line: "auto", done: "concepts-written" },
-  { id: "concept-preview", line: "auto", done: "concepts-shown" },
-  { id: "pick", line: "step", done: "concept-picked" },
-  { id: "website-visuals", line: "auto", done: "pictures-made" },
-  { id: "website-design", line: "auto", done: "build-started" },
-  { id: "website-build", line: "auto", done: "build-finished" },
-  { id: "approve", line: "step", done: "approved" },
-  { id: "hosting", line: "step", done: "site-live" },
-  { id: "launch", line: "step", done: "site-live" },
-];
-
-/** Flow steps never listed to the client: the first two are internal,
- * and the store does not say whether the others apply or are done. */
-export const NOT_LISTED: readonly string[] = ["floor-guidelines",
-  "council-record", "website-concept-pictures",
-  "website-motion-choice", "website-motion"];
-
 /** A new set of concepts was asked for and is not shown yet. */
 function newSetAwaited(entries: readonly TimelineEntry[]) {
   const first = (step: TimelineStep) =>
@@ -54,20 +33,43 @@ function newSetAwaited(entries: readonly TimelineEntry[]) {
     && (shown < 0 || asked < shown);
 }
 
+/** What is left of a flow once a change is with us: that work, then
+ * the client's look at it again. */
+const WITH_US: FlowStep = { id: "with-us", line: "flow", done: "" };
+const AFTER_CHANGE: Record<Service, string> = { website: "approve",
+  social: "social-approve", logo: "logo-kit", ads: "ads-money" };
+
+const FINISHED = ["delivered", "site-live", "social-delivered",
+  "finished"];
+
+/** Flow steps that apply only when a record says so. */
+const ONLY_WHEN: Record<string, string> = {
+  "website-motion-choice": "motion-applies",
+  "website-motion": "motion-applies" };
+
 /** The steps still to come: those after the furthest one the records
- * show as done. The first is the one in progress. `passed` names flow
- * steps the records answer that make no timeline entry. */
+ * show as done. The first is the one in progress. `passed` names what
+ * the records answer that makes no timeline entry. */
 export function stepsToCome(entries: readonly TimelineEntry[],
-  o: { website: boolean; pay: boolean;
-    passed?: readonly string[] | undefined }) {
-  const done = new Set(entries.map((e) => e.step));
-  if (!o.website || done.has("delivered") || done.has("site-live")) {
-    return [];
+  o: { website: boolean; pay: boolean; service?: Service | undefined;
+    withUs?: boolean | undefined;
+    passed?: readonly string[] | undefined }): FlowStep[] {
+  const done = new Set<string>([...entries.map((e) => e.step),
+    ...o.passed ?? []]);
+  const service = o.service ?? (o.website ? "website" : undefined);
+  if (!service || FINISHED.some((f) => done.has(f))) return [];
+  const flow = FLOWS[service].filter((s) => (o.pay || s.done !== "paid")
+    && (!ONLY_WHEN[s.id] || done.has(ONLY_WHEN[s.id]!)));
+  if (o.withUs) {
+    const from = flow.findIndex((s) => s.id === AFTER_CHANGE[service]);
+    return [WITH_US, ...flow.slice(from)];
   }
-  const reached = newSetAwaited(entries)
-    ? FLOW.findIndex((s) => s.id === "concept-preview") - 1
-    : FLOW.reduce((m, s, i) => done.has(s.done)
-      || o.passed?.includes(s.id) ? i : m, -1);
-  return FLOW.slice(reached + 1).filter((s) => o.pay
-    || s.id !== "payment");
+  // an approval older than the last change does not count
+  if (done.has("approval-stale")) done.delete("approved");
+  if (done.has("accept-stale")) done.delete("logo-accepted");
+  if (done.has("ideas-stale")) done.delete("logo-shown");
+  const reached = service === "website" && newSetAwaited(entries)
+    ? flow.findIndex((s) => s.id === "concept-preview") - 1
+    : flow.reduce((m, s, i) => done.has(s.done) ? i : m, -1);
+  return flow.slice(reached + 1);
 }

@@ -7,7 +7,8 @@ import { TIME_ZONE } from "../i18n/config";
 import { splitHeadline } from "./concept-rules";
 import { qualityOf, type BuildBody, type QaBody } from "./job-quality";
 
-type Page = "orders" | "brief" | "concepts" | "job";
+type Page = "orders" | "brief" | "concepts" | "job" | "month"
+  | "messages" | "figures";
 
 /** The steps in the order the work goes (ties and date-only times
  * follow it), each with the page that shows something of that step, or
@@ -20,6 +21,12 @@ export const TIMELINE_STEPS = {
   "concept-picked": "concepts", "pictures-made": null,
   "build-started": null, "build-finished": "job",
   "ready-for-review": "job", "change-asked": "job", "approved": "job",
+  "social-shown": "month", "social-changed": "month",
+  "social-approved": "month", "social-delivered": "messages",
+  "logo-shown": "messages", "logo-more": null, "logo-picked": null,
+  "logo-changed": null, "logo-updated": "messages",
+  "logo-accepted": null, "ads-shown": "messages", "ads-money": null,
+  "ads-live": "figures",
   "delivered": "job", "site-live": "job",
 } as const satisfies Record<string, Page | null>;
 
@@ -51,6 +58,10 @@ export type TimelineRecords = {
   approvals?: readonly { at: string }[];
   liveChecks?: readonly { at: string; passed: boolean }[];
   deliveries?: readonly { at: string }[];
+  /** Facts of a social, logo or ads order (service-timeline). */
+  extra?: readonly TimelineFact[];
+  /** The order's id, for the pages kept by order. */
+  orderId?: string | undefined;
 };
 
 const BUILD_STEPS = ["website-design", "website-motion", "website-build"];
@@ -184,7 +195,10 @@ export function timelineFacts(r: TimelineRecords): TimelineFact[] {
     ...(r.changes ?? []).flatMap((c) => fact("change-asked", c.askedAt)),
     ...(r.approvals ?? []).flatMap((a) => fact("approved", a.at)),
     ...(r.deliveries ?? []).flatMap((d) => fact("delivered", d.at)),
-    ...fact("site-live", live)];
+    ...fact("site-live", live),
+    // a payment already on the order is not listed a second time
+    ...(r.extra ?? []).filter((f) => f.step !== "paid"
+      || !r.order?.paidAt)];
   return all.filter((f) => !Number.isNaN(Date.parse(f.at)));
 }
 
@@ -206,9 +220,12 @@ function sortTime(f: TimelineFact, all: readonly TimelineFact[]) {
     ...before.map((x) => Date.parse(x.at)));
 }
 
-function hrefOf(page: Page | null, job: string | null):
-  string | null {
+function hrefOf(page: Page | null, job: string | null,
+  order: string | undefined): string | null {
   if (!page) return null;
+  if (page === "month") return order ? `/client/month/${order}` : null;
+  if (page === "messages") return "/client/messages";
+  if (page === "figures") return "/client/ads-figures";
   if (page === "orders") return "/client/orders";
   if (page === "brief") return "/client/brief";
   if (!job) return null;
@@ -223,7 +240,7 @@ export function orderTimeline(r: TimelineRecords, job: string | null):
   return all.map((f) => ({ f, t: sortTime(f, all) }))
     .sort((a, b) => b.t - a.t || rank(b.f.step) - rank(a.f.step))
     .map(({ f }) => ({ ...f,
-      href: hrefOf(TIMELINE_STEPS[f.step], job) }));
+      href: hrefOf(TIMELINE_STEPS[f.step], job, r.orderId) }));
 }
 
 /** With payments off no client page speaks of paying (LEDGER 4qq). */
