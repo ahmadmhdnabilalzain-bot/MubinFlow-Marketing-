@@ -78,7 +78,11 @@
     "the five routes is not yet measured and filed as a figure."
    ],
    "unit": "owner:4sm",
-   "status": "open"
+   "status": "open",
+   "needs": "judged",
+   "needsNote": [
+    "Timed run on a real order, held with the judging (4sm)."
+   ]
   },
   {
    "id": "logo.looka.com.experience",
@@ -229,7 +233,11 @@
    ],
    "gap": "We cannot compare until the price list is set by the owner.",
    "unit": "owner:4ro",
-   "status": "open"
+   "status": "open",
+   "needs": "owner",
+   "needsNote": [
+    "Price list not set (4ro); no price to compare."
+   ]
   },
   {
    "id": "logo.brandmark.io.work",
@@ -304,7 +312,11 @@
     "the five routes is not yet measured and filed as a figure."
    ],
    "unit": "owner:4sm",
-   "status": "open"
+   "status": "open",
+   "needs": "judged",
+   "needsNote": [
+    "Timed run on a real order, held with the judging (4sm)."
+   ]
   },
   {
    "id": "logo.brandmark.io.experience",
@@ -458,7 +470,11 @@
    ],
    "gap": "We cannot compare until the price list is set by the owner.",
    "unit": "owner:4ro",
-   "status": "open"
+   "status": "open",
+   "needs": "owner",
+   "needsNote": [
+    "Price list not set (4ro); no price to compare."
+   ]
   },
   {
    "id": "logo.brandcrowd.com.work",
@@ -533,7 +549,11 @@
     "the five routes is not yet measured and filed as a figure."
    ],
    "unit": "owner:4sm",
-   "status": "open"
+   "status": "open",
+   "needs": "judged",
+   "needsNote": [
+    "Timed run on a real order, held with the judging (4sm)."
+   ]
   },
   {
    "id": "logo.brandcrowd.com.experience",
@@ -688,7 +708,11 @@
    ],
    "gap": "We cannot compare until the price list is set by the owner.",
    "unit": "owner:4ro",
-   "status": "open"
+   "status": "open",
+   "needs": "owner",
+   "needsNote": [
+    "Price list not set (4ro); no price to compare."
+   ]
   },
   {
    "id": "logo.blinq.me.work",
@@ -722,7 +746,11 @@
     "are the nearest we could add."
    ],
    "unit": "owner:4so",
-   "status": "open"
+   "status": "open",
+   "needs": "owner",
+   "needsNote": [
+    "Outside our order scope: exception candidate (4so)."
+   ]
   },
   {
    "id": "logo.blinq.me.speed",
@@ -743,7 +771,11 @@
    "ours": "Made with the order, in the zip within minutes of the pick.",
    "gap": "They are self-serve and instant; ours arrives with the kit.",
    "unit": "owner:4sm",
-   "status": "open"
+   "status": "open",
+   "needs": "judged",
+   "needsNote": [
+    "Timed run on a real order, held with the judging (4sm)."
+   ]
   },
   {
    "id": "logo.blinq.me.experience",
@@ -871,7 +903,11 @@
    "ours": "Prices not set yet (4qq).",
    "gap": "Not comparable until the owner sets prices.",
    "unit": "owner:4ro",
-   "status": "open"
+   "status": "open",
+   "needs": "owner",
+   "needsNote": [
+    "Price list not set (4ro); no price to compare."
+   ]
   },
   {
    "id": "logo.hihello.com.work",
@@ -905,7 +941,11 @@
     "are the nearest we could add."
    ],
    "unit": "owner:4so",
-   "status": "open"
+   "status": "open",
+   "needs": "owner",
+   "needsNote": [
+    "Outside our order scope: exception candidate (4so)."
+   ]
   },
   {
    "id": "logo.hihello.com.speed",
@@ -926,7 +966,11 @@
    "ours": "Made with the order, in the zip within minutes of the pick.",
    "gap": "They are self-serve and instant; ours arrives with the kit.",
    "unit": "owner:4sm",
-   "status": "open"
+   "status": "open",
+   "needs": "judged",
+   "needsNote": [
+    "Timed run on a real order, held with the judging (4sm)."
+   ]
   },
   {
    "id": "logo.hihello.com.experience",
@@ -1053,7 +1097,11 @@
    "ours": "Prices not set yet (4qq).",
    "gap": "Not comparable until the owner sets prices.",
    "unit": "owner:4ro",
-   "status": "open"
+   "status": "open",
+   "needs": "owner",
+   "needsNote": [
+    "Price list not set (4ro); no price to compare."
+   ]
   },
   {
    "id": "logo.skyne.com.work",
@@ -1088,7 +1136,11 @@
     "identity kit, profile and stamps."
    ],
    "unit": "owner:4so",
-   "status": "open"
+   "status": "open",
+   "needs": "owner",
+   "needsNote": [
+    "Outside our order scope: exception candidate (4so)."
+   ]
   },
   {
    "id": "logo.skyne.com.speed",
@@ -1239,7 +1291,11 @@
    "ours": "Prices not set yet (4qq).",
    "gap": "Not comparable until prices are set.",
    "unit": "owner:4ro",
-   "status": "open"
+   "status": "open",
+   "needs": "owner",
+   "needsNote": [
+    "Price list not set (4ro); no price to compare."
+   ]
   },
   {
    "id": "logo.marrow.red.work",
@@ -1276,7 +1332,11 @@
     "identity kit, profile and stamps."
    ],
    "unit": "owner:4so",
-   "status": "open"
+   "status": "open",
+   "needs": "owner",
+   "needsNote": [
+    "Outside our order scope: exception candidate (4so)."
+   ]
   },
   {
    "id": "logo.marrow.red.speed",
@@ -1433,7 +1493,11 @@
    "ours": "Prices not set yet (4qq).",
    "gap": "Not comparable until prices are set.",
    "unit": "owner:4ro",
-   "status": "open"
+   "status": "open",
+   "needs": "owner",
+   "needsNote": [
+    "Price list not set (4ro); no price to compare."
+   ]
   },
   {
    "id": "logo.vowels.ae.work",
@@ -1469,7 +1533,11 @@
     "identity kit, profile and stamps."
    ],
    "unit": "owner:4so",
-   "status": "open"
+   "status": "open",
+   "needs": "owner",
+   "needsNote": [
+    "Outside our order scope: exception candidate (4so)."
+   ]
   },
   {
    "id": "logo.vowels.ae.speed",
@@ -1626,7 +1694,11 @@
    "ours": "Prices not set yet (4qq).",
    "gap": "Not comparable until prices are set.",
    "unit": "owner:4ro",
-   "status": "open"
+   "status": "open",
+   "needs": "owner",
+   "needsNote": [
+    "Price list not set (4ro); no price to compare."
+   ]
   },
   {
    "id": "logo.aimstyle.com.work",
@@ -1659,7 +1731,11 @@
     "identity kit, profile and stamps."
    ],
    "unit": "owner:4so",
-   "status": "open"
+   "status": "open",
+   "needs": "owner",
+   "needsNote": [
+    "Outside our order scope: exception candidate (4so)."
+   ]
   },
   {
    "id": "logo.aimstyle.com.speed",
@@ -1816,7 +1892,11 @@
    "ours": "Prices not set yet (4qq).",
    "gap": "Not comparable until prices are set.",
    "unit": "owner:4ro",
-   "status": "open"
+   "status": "open",
+   "needs": "owner",
+   "needsNote": [
+    "Price list not set (4ro); no price to compare."
+   ]
   },
   {
    "id": "logo.looka.com.cap-mockups",
@@ -1959,7 +2039,12 @@
     "port."
    ],
    "unit": "parity-wallet-pass",
-   "status": "open"
+   "status": "open",
+   "needs": "build",
+   "needsNote": [
+    "Unsigned pass bundles; signing needs client certificate",
+    "(owner)."
+   ]
   }
  ]
 }

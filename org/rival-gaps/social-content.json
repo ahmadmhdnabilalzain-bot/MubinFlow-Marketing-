@@ -42,7 +42,11 @@
     "before it."
    ],
    "unit": "owner:4sm",
-   "status": "open"
+   "status": "open",
+   "needs": "judged",
+   "needsNote": [
+    "Blind side by side or live asks, held (4sm)."
+   ]
   },
   {
    "id": "social-content.feedbird.speed",
@@ -72,7 +76,11 @@
     "steps only."
    ],
    "unit": "owner:4sm",
-   "status": "open"
+   "status": "open",
+   "needs": "judged",
+   "needsNote": [
+    "Timed run on a real order, held with the judging (4sm)."
+   ]
   },
   {
    "id": "social-content.feedbird.experience",
@@ -228,7 +236,11 @@
    ],
    "gap": "Cannot compare while the price list is parked (4qq, 4ro).",
    "unit": "owner:4ro",
-   "status": "open"
+   "status": "open",
+   "needs": "owner",
+   "needsNote": [
+    "Price list not set (4ro); no price to compare."
+   ]
   },
   {
    "id": "social-content.mixbloom.work",
@@ -263,7 +275,11 @@
     "before it."
    ],
    "unit": "owner:4sm",
-   "status": "open"
+   "status": "open",
+   "needs": "judged",
+   "needsNote": [
+    "Blind side by side or live asks, held (4sm)."
+   ]
   },
   {
    "id": "social-content.mixbloom.speed",
@@ -296,7 +312,11 @@
     "steps only."
    ],
    "unit": "owner:4sm",
-   "status": "open"
+   "status": "open",
+   "needs": "judged",
+   "needsNote": [
+    "Timed run on a real order, held with the judging (4sm)."
+   ]
   },
   {
    "id": "social-content.mixbloom.experience",
@@ -453,7 +473,11 @@
    ],
    "gap": "Cannot compare while the price list is parked (4qq, 4ro).",
    "unit": "owner:4ro",
-   "status": "open"
+   "status": "open",
+   "needs": "owner",
+   "needsNote": [
+    "Price list not set (4ro); no price to compare."
+   ]
   },
   {
    "id": "social-content.lyfemarketing.work",
@@ -488,7 +512,11 @@
     "before it."
    ],
    "unit": "owner:4sm",
-   "status": "open"
+   "status": "open",
+   "needs": "judged",
+   "needsNote": [
+    "Blind side by side or live asks, held (4sm)."
+   ]
   },
   {
    "id": "social-content.lyfemarketing.speed",
@@ -519,7 +547,11 @@
     "steps only."
    ],
    "unit": "owner:4sm",
-   "status": "open"
+   "status": "open",
+   "needs": "judged",
+   "needsNote": [
+    "Timed run on a real order, held with the judging (4sm)."
+   ]
   },
   {
    "id": "social-content.lyfemarketing.experience",
@@ -676,7 +708,11 @@
    ],
    "gap": "Cannot compare while the price list is parked (4qq, 4ro).",
    "unit": "owner:4ro",
-   "status": "open"
+   "status": "open",
+   "needs": "owner",
+   "needsNote": [
+    "Price list not set (4ro); no price to compare."
+   ]
   },
   {
    "id": "social-content.99dollarsocial.work",
@@ -713,7 +749,11 @@
     "before it."
    ],
    "unit": "owner:4sm",
-   "status": "open"
+   "status": "open",
+   "needs": "judged",
+   "needsNote": [
+    "Blind side by side or live asks, held (4sm)."
+   ]
   },
   {
    "id": "social-content.99dollarsocial.speed",
@@ -745,7 +785,11 @@
     "steps only."
    ],
    "unit": "owner:4sm",
-   "status": "open"
+   "status": "open",
+   "needs": "judged",
+   "needsNote": [
+    "Timed run on a real order, held with the judging (4sm)."
+   ]
   },
   {
    "id": "social-content.99dollarsocial.experience",
@@ -904,7 +948,11 @@
    ],
    "gap": "Cannot compare while the price list is parked (4qq, 4ro).",
    "unit": "owner:4ro",
-   "status": "open"
+   "status": "open",
+   "needs": "owner",
+   "needsNote": [
+    "Price list not set (4ro); no price to compare."
+   ]
   },
   {
    "id": "social-content.superside.work",
@@ -939,7 +987,11 @@
     "before it."
    ],
    "unit": "owner:4sm",
-   "status": "open"
+   "status": "open",
+   "needs": "judged",
+   "needsNote": [
+    "Blind side by side or live asks, held (4sm)."
+   ]
   },
   {
    "id": "social-content.superside.speed",
@@ -971,7 +1023,11 @@
     "steps only."
    ],
    "unit": "owner:4sm",
-   "status": "open"
+   "status": "open",
+   "needs": "judged",
+   "needsNote": [
+    "Timed run on a real order, held with the judging (4sm)."
+   ]
   },
   {
    "id": "social-content.superside.experience",
@@ -1125,7 +1181,11 @@
    ],
    "gap": "Cannot compare while the price list is parked (4qq, 4ro).",
    "unit": "owner:4ro",
-   "status": "open"
+   "status": "open",
+   "needs": "owner",
+   "needsNote": [
+    "Price list not set (4ro); no price to compare."
+   ]
   },
   {
    "id": "social-content.vaynermedia.work",
@@ -1161,7 +1221,11 @@
     "before it."
    ],
    "unit": "owner:4sm",
-   "status": "open"
+   "status": "open",
+   "needs": "judged",
+   "needsNote": [
+    "Blind side by side or live asks, held (4sm)."
+   ]
   },
   {
    "id": "social-content.vaynermedia.speed",
@@ -1191,7 +1255,11 @@
     "steps only."
    ],
    "unit": "owner:4sm",
-   "status": "open"
+   "status": "open",
+   "needs": "judged",
+   "needsNote": [
+    "Timed run on a real order, held with the judging (4sm)."
+   ]
   },
   {
    "id": "social-content.vaynermedia.experience",
@@ -1339,7 +1407,11 @@
    ],
    "gap": "Cannot compare while the price list is parked (4qq, 4ro).",
    "unit": "owner:4ro",
-   "status": "open"
+   "status": "open",
+   "needs": "owner",
+   "needsNote": [
+    "Price list not set (4ro); no price to compare."
+   ]
   },
   {
    "id": "social-content.wearesocial.work",
@@ -1374,7 +1446,11 @@
     "before it."
    ],
    "unit": "owner:4sm",
-   "status": "open"
+   "status": "open",
+   "needs": "judged",
+   "needsNote": [
+    "Blind side by side or live asks, held (4sm)."
+   ]
   },
   {
    "id": "social-content.wearesocial.speed",
@@ -1405,7 +1481,11 @@
     "steps only."
    ],
    "unit": "owner:4sm",
-   "status": "open"
+   "status": "open",
+   "needs": "judged",
+   "needsNote": [
+    "Timed run on a real order, held with the judging (4sm)."
+   ]
   },
   {
    "id": "social-content.wearesocial.experience",
@@ -1556,7 +1636,11 @@
    ],
    "gap": "Cannot compare while the price list is parked (4qq, 4ro).",
    "unit": "owner:4ro",
-   "status": "open"
+   "status": "open",
+   "needs": "owner",
+   "needsNote": [
+    "Price list not set (4ro); no price to compare."
+   ]
   },
   {
    "id": "social-content.jellyfish.work",
@@ -1590,7 +1674,11 @@
     "before it."
    ],
    "unit": "owner:4sm",
-   "status": "open"
+   "status": "open",
+   "needs": "judged",
+   "needsNote": [
+    "Blind side by side or live asks, held (4sm)."
+   ]
   },
   {
    "id": "social-content.jellyfish.speed",
@@ -1619,7 +1707,11 @@
     "steps only."
    ],
    "unit": "owner:4sm",
-   "status": "open"
+   "status": "open",
+   "needs": "judged",
+   "needsNote": [
+    "Timed run on a real order, held with the judging (4sm)."
+   ]
   },
   {
    "id": "social-content.jellyfish.experience",
@@ -1766,7 +1858,11 @@
    ],
    "gap": "Cannot compare while the price list is parked (4qq, 4ro).",
    "unit": "owner:4ro",
-   "status": "open"
+   "status": "open",
+   "needs": "owner",
+   "needsNote": [
+    "Price list not set (4ro); no price to compare."
+   ]
   },
   {
    "id": "social-content.monks.work",
@@ -1800,7 +1896,11 @@
     "before it."
    ],
    "unit": "owner:4sm",
-   "status": "open"
+   "status": "open",
+   "needs": "judged",
+   "needsNote": [
+    "Blind side by side or live asks, held (4sm)."
+   ]
   },
   {
    "id": "social-content.monks.speed",
@@ -1830,7 +1930,11 @@
     "steps only."
    ],
    "unit": "owner:4sm",
-   "status": "open"
+   "status": "open",
+   "needs": "judged",
+   "needsNote": [
+    "Timed run on a real order, held with the judging (4sm)."
+   ]
   },
   {
    "id": "social-content.monks.experience",
@@ -1976,7 +2080,11 @@
    ],
    "gap": "Cannot compare while the price list is parked (4qq, 4ro).",
    "unit": "owner:4ro",
-   "status": "open"
+   "status": "open",
+   "needs": "owner",
+   "needsNote": [
+    "Price list not set (4ro); no price to compare."
+   ]
   },
   {
    "id": "social-content.whalar.work",
@@ -2010,7 +2118,11 @@
     "before it."
    ],
    "unit": "owner:4sm",
-   "status": "open"
+   "status": "open",
+   "needs": "judged",
+   "needsNote": [
+    "Blind side by side or live asks, held (4sm)."
+   ]
   },
   {
    "id": "social-content.whalar.speed",
@@ -2040,7 +2152,11 @@
     "steps only."
    ],
    "unit": "owner:4sm",
-   "status": "open"
+   "status": "open",
+   "needs": "judged",
+   "needsNote": [
+    "Timed run on a real order, held with the judging (4sm)."
+   ]
   },
   {
    "id": "social-content.whalar.experience",
@@ -2183,7 +2299,11 @@
    ],
    "gap": "Cannot compare while the price list is parked (4qq, 4ro).",
    "unit": "owner:4ro",
-   "status": "open"
+   "status": "open",
+   "needs": "owner",
+   "needsNote": [
+    "Price list not set (4ro); no price to compare."
+   ]
   },
   {
    "id": "social-content.viralnation.work",
@@ -2218,7 +2338,11 @@
     "before it."
    ],
    "unit": "owner:4sm",
-   "status": "open"
+   "status": "open",
+   "needs": "judged",
+   "needsNote": [
+    "Blind side by side or live asks, held (4sm)."
+   ]
   },
   {
    "id": "social-content.viralnation.speed",
@@ -2248,7 +2372,11 @@
     "steps only."
    ],
    "unit": "owner:4sm",
-   "status": "open"
+   "status": "open",
+   "needs": "judged",
+   "needsNote": [
+    "Timed run on a real order, held with the judging (4sm)."
+   ]
   },
   {
    "id": "social-content.viralnation.experience",
@@ -2399,7 +2527,11 @@
    ],
    "gap": "Cannot compare while the price list is parked (4qq, 4ro).",
    "unit": "owner:4ro",
-   "status": "open"
+   "status": "open",
+   "needs": "owner",
+   "needsNote": [
+    "Price list not set (4ro); no price to compare."
+   ]
   },
   {
    "id": "social-content.ignitesocialmedia.work",
@@ -2434,7 +2566,11 @@
     "before it."
    ],
    "unit": "owner:4sm",
-   "status": "open"
+   "status": "open",
+   "needs": "judged",
+   "needsNote": [
+    "Blind side by side or live asks, held (4sm)."
+   ]
   },
   {
    "id": "social-content.ignitesocialmedia.speed",
@@ -2465,7 +2601,11 @@
     "steps only."
    ],
    "unit": "owner:4sm",
-   "status": "open"
+   "status": "open",
+   "needs": "judged",
+   "needsNote": [
+    "Timed run on a real order, held with the judging (4sm)."
+   ]
   },
   {
    "id": "social-content.ignitesocialmedia.experience",
@@ -2619,7 +2759,11 @@
    ],
    "gap": "Cannot compare while the price list is parked (4qq, 4ro).",
    "unit": "owner:4ro",
-   "status": "open"
+   "status": "open",
+   "needs": "owner",
+   "needsNote": [
+    "Price list not set (4ro); no price to compare."
+   ]
   },
   {
    "id": "social-content.ogilvy.work",
@@ -2653,7 +2797,11 @@
     "before it."
    ],
    "unit": "owner:4sm",
-   "status": "open"
+   "status": "open",
+   "needs": "judged",
+   "needsNote": [
+    "Blind side by side or live asks, held (4sm)."
+   ]
   },
   {
    "id": "social-content.ogilvy.speed",
@@ -2682,7 +2830,11 @@
     "steps only."
    ],
    "unit": "owner:4sm",
-   "status": "open"
+   "status": "open",
+   "needs": "judged",
+   "needsNote": [
+    "Timed run on a real order, held with the judging (4sm)."
+   ]
   },
   {
    "id": "social-content.ogilvy.experience",
@@ -2824,7 +2976,11 @@
    ],
    "gap": "Cannot compare while the price list is parked (4qq, 4ro).",
    "unit": "owner:4ro",
-   "status": "open"
+   "status": "open",
+   "needs": "owner",
+   "needsNote": [
+    "Price list not set (4ro); no price to compare."
+   ]
   },
   {
    "id": "social-content.edelman.work",
@@ -2859,7 +3015,11 @@
     "before it."
    ],
    "unit": "owner:4sm",
-   "status": "open"
+   "status": "open",
+   "needs": "judged",
+   "needsNote": [
+    "Blind side by side or live asks, held (4sm)."
+   ]
   },
   {
    "id": "social-content.edelman.speed",
@@ -2889,7 +3049,11 @@
     "steps only."
    ],
    "unit": "owner:4sm",
-   "status": "open"
+   "status": "open",
+   "needs": "judged",
+   "needsNote": [
+    "Timed run on a real order, held with the judging (4sm)."
+   ]
   },
   {
    "id": "social-content.edelman.experience",
@@ -3035,7 +3199,11 @@
    ],
    "gap": "Cannot compare while the price list is parked (4qq, 4ro).",
    "unit": "owner:4ro",
-   "status": "open"
+   "status": "open",
+   "needs": "owner",
+   "needsNote": [
+    "Price list not set (4ro); no price to compare."
+   ]
   },
   {
    "id": "social-content.feedbird.cap-multi-platform-scheduling",
@@ -3070,7 +3238,11 @@
     "TikTok and YouTube label field names are unverified."
    ],
    "unit": "owner:4uo",
-   "status": "building"
+   "status": "building",
+   "needs": "owner",
+   "needsNote": [
+    "Real platform accounts and live acceptance (4uo)."
+   ]
   },
   {
    "id": "social-content.mixbloom.cap-multi-platform-scheduling",
@@ -3105,7 +3277,11 @@
     "TikTok and YouTube label field names are unverified."
    ],
    "unit": "owner:4uo",
-   "status": "building"
+   "status": "building",
+   "needs": "owner",
+   "needsNote": [
+    "Real platform accounts and live acceptance (4uo)."
+   ]
   },
   {
    "id": "social-content.99dollarsocial.cap-multi-platform-scheduling",
@@ -3140,7 +3316,11 @@
     "TikTok and YouTube label field names are unverified."
    ],
    "unit": "owner:4uo",
-   "status": "building"
+   "status": "building",
+   "needs": "owner",
+   "needsNote": [
+    "Real platform accounts and live acceptance (4uo)."
+   ]
   },
   {
    "id": "social-content.feedbird.cap-approval-before-publish",
@@ -3663,7 +3843,11 @@
     "Proof of the fix: docs/verification/cap-soc-static.txt."
    ],
    "unit": "cm-ss-picture-pipe",
-   "status": "open"
+   "status": "open",
+   "needs": "build",
+   "needsNote": [
+    "No people pictures or character kept across a set."
+   ]
   },
   {
    "id": "social-static.ogilvy.cap-t16",
@@ -3871,7 +4055,11 @@
     "gap-video-voice.txt); the live figures are still not filed."
    ],
    "unit": "va-char-voice",
-   "status": "open"
+   "status": "open",
+   "needs": "judged",
+   "needsNote": [
+    "Live take-check figures for the voice are not filed."
+   ]
   },
   {
    "id": "video-a.kling.recorded-voice-performance",
@@ -3963,7 +4151,11 @@
     "has completed."
    ],
    "unit": "va-dub-relip",
-   "status": "open"
+   "status": "open",
+   "needs": "build",
+   "needsNote": [
+    "No live mouth re-timing has completed."
+   ]
   },
   {
    "id": "video-a.promise.animatic",
@@ -5090,7 +5282,11 @@
     "Read: docs/plan/parity/video-a.md"
    ],
    "unit": "parity-f-restyle",
-   "status": "open"
+   "status": "open",
+   "needs": "build",
+   "needsNote": [
+    "Order holds no client clip: add a client clip door."
+   ]
   },
   {
    "id": "video-a.higgsfield.parity-t17-motion-transfer",
@@ -5114,7 +5310,11 @@
     "Read: docs/plan/parity/video-a.md"
    ],
    "unit": "parity-f-restyle",
-   "status": "open"
+   "status": "open",
+   "needs": "build",
+   "needsNote": [
+    "Same cause as t16: no client clip door."
+   ]
   },
   {
    "id": "video-a.utopai.parity-t18-script-waves",
@@ -5243,7 +5443,11 @@
     "Read: docs/plan/parity/video-a.md"
    ],
    "unit": "parity-f-finish",
-   "status": "open"
+   "status": "open",
+   "needs": "build",
+   "needsNote": [
+    "Cuts on the beat and captions are not made."
+   ]
   },
   {
    "id": "video-a.promise.parity-t24-score",
@@ -5331,7 +5535,11 @@
     "Read: docs/plan/parity/video-b.md"
    ],
    "unit": "parity-pu-file-door",
-   "status": "open"
+   "status": "open",
+   "needs": "build",
+   "needsNote": [
+    "No client file door for a GLB."
+   ]
   },
   {
    "id": "video-b.lottie.parity-t31-client-lottie",
@@ -5356,7 +5564,11 @@
     "Read: docs/plan/parity/video-b.md"
    ],
    "unit": "parity-pu-file-door",
-   "status": "open"
+   "status": "open",
+   "needs": "build",
+   "needsNote": [
+    "No client file door for a Lottie."
+   ]
   },
   {
    "id": "video-b.rive.parity-t33-client-rive",
@@ -5381,7 +5593,11 @@
     "Read: docs/plan/parity/video-b.md"
    ],
    "unit": "parity-pu-file-door",
-   "status": "open"
+   "status": "open",
+   "needs": "build",
+   "needsNote": [
+    "No client file door for a Rive file."
+   ]
   },
   {
    "id": "video-b.remotion.parity-t29b-prores-alpha",

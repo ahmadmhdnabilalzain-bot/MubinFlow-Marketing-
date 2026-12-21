@@ -39,7 +39,11 @@
     "needed (held, 4sm)."
    ],
    "unit": "owner:4sm",
-   "status": "open"
+   "status": "open",
+   "needs": "judged",
+   "needsNote": [
+    "Blind side by side or live asks, held (4sm)."
+   ]
   },
   {
    "id": "website.unicorn-studio.work",
@@ -74,7 +78,11 @@
     "4sm)."
    ],
    "unit": "owner:4sm",
-   "status": "open"
+   "status": "open",
+   "needs": "judged",
+   "needsNote": [
+    "Blind side by side or live asks, held (4sm)."
+   ]
   },
   {
    "id": "website.lusion.work",
@@ -108,7 +116,11 @@
     "work is not made. Bar is the 4iq showcase level."
    ],
    "unit": "owner:4sm",
-   "status": "open"
+   "status": "open",
+   "needs": "judged",
+   "needsNote": [
+    "Blind side by side or live asks, held (4sm)."
+   ]
   },
   {
    "id": "website.igloo.work",
@@ -135,7 +147,11 @@
    ],
    "gap": "No pair filed against Igloo; one to make and judge.",
    "unit": "owner:4sm",
-   "status": "open"
+   "status": "open",
+   "needs": "judged",
+   "needsNote": [
+    "Blind side by side or live asks, held (4sm)."
+   ]
   },
   {
    "id": "website.paper-shaders.work",
@@ -163,7 +179,11 @@
    ],
    "gap": "No valid verdict; a fresh side by side is needed.",
    "unit": "owner:4sm",
-   "status": "open"
+   "status": "open",
+   "needs": "judged",
+   "needsNote": [
+    "Blind side by side or live asks, held (4sm)."
+   ]
   },
   {
    "id": "website.react-bits.work",
@@ -193,7 +213,11 @@
    ],
    "gap": "No pair filed against React Bits components.",
    "unit": "owner:4sm",
-   "status": "open"
+   "status": "open",
+   "needs": "judged",
+   "needsNote": [
+    "Blind side by side or live asks, held (4sm)."
+   ]
   },
   {
    "id": "website.aceternity.work",
@@ -227,7 +251,11 @@
     "4sm)."
    ],
    "unit": "owner:4sm",
-   "status": "open"
+   "status": "open",
+   "needs": "judged",
+   "needsNote": [
+    "Blind side by side or live asks, held (4sm)."
+   ]
   },
   {
    "id": "website.obys-agency.work",
@@ -261,7 +289,11 @@
     "built site of ours at that level."
    ],
    "unit": "owner:4sm",
-   "status": "open"
+   "status": "open",
+   "needs": "judged",
+   "needsNote": [
+    "Blind side by side or live asks, held (4sm)."
+   ]
   },
   {
    "id": "website.apple-siri.work",
@@ -292,7 +324,11 @@
     "judged beside it."
    ],
    "unit": "owner:4sm",
-   "status": "open"
+   "status": "open",
+   "needs": "judged",
+   "needsNote": [
+    "Blind side by side or live asks, held (4sm)."
+   ]
   },
   {
    "id": "website.overrrides.work",
@@ -319,7 +355,11 @@
    ],
    "gap": "Not yet read in depth; capture exists, no pair filed.",
    "unit": "owner:4sm",
-   "status": "open"
+   "status": "open",
+   "needs": "judged",
+   "needsNote": [
+    "Blind side by side or live asks, held (4sm)."
+   ]
   },
   {
    "id": "website.lovable.work",
@@ -354,7 +394,11 @@
     "not made."
    ],
    "unit": "owner:4sm",
-   "status": "open"
+   "status": "open",
+   "needs": "judged",
+   "needsNote": [
+    "Blind side by side or live asks, held (4sm)."
+   ]
   },
   {
    "id": "website.figma.work",
@@ -386,7 +430,11 @@
     "(moves to Make)."
    ],
    "unit": "owner:4sm",
-   "status": "open"
+   "status": "open",
+   "needs": "judged",
+   "needsNote": [
+    "Blind side by side or live asks, held (4sm)."
+   ]
   },
   {
    "id": "website.wix.work",
@@ -417,7 +465,11 @@
    ],
    "gap": "Blind side by side on one brief not made.",
    "unit": "owner:4sm",
-   "status": "open"
+   "status": "open",
+   "needs": "judged",
+   "needsNote": [
+    "Blind side by side or live asks, held (4sm)."
+   ]
   },
   {
    "id": "website.horizonx.speed",
@@ -447,7 +499,11 @@
     "payment."
    ],
    "unit": "owner:4sm",
-   "status": "open"
+   "status": "open",
+   "needs": "judged",
+   "needsNote": [
+    "Timed run on a real order, held with the judging (4sm)."
+   ]
   },
   {
    "id": "website.unicorn-studio.speed",
@@ -478,7 +534,11 @@
     "payment."
    ],
    "unit": "owner:4sm",
-   "status": "open"
+   "status": "open",
+   "needs": "judged",
+   "needsNote": [
+    "Timed run on a real order, held with the judging (4sm)."
+   ]
   },
   {
    "id": "website.lusion.speed",
@@ -508,7 +568,11 @@
     "minutes."
    ],
    "unit": "owner:4sm",
-   "status": "open"
+   "status": "open",
+   "needs": "judged",
+   "needsNote": [
+    "Timed run on a real order, held with the judging (4sm)."
+   ]
   },
   {
    "id": "website.igloo.speed",
@@ -537,7 +601,11 @@
     "minutes."
    ],
    "unit": "owner:4sm",
-   "status": "open"
+   "status": "open",
+   "needs": "judged",
+   "needsNote": [
+    "Timed run on a real order, held with the judging (4sm)."
+   ]
   },
   {
    "id": "website.paper-shaders.speed",
@@ -567,7 +635,11 @@
     "payment."
    ],
    "unit": "owner:4sm",
-   "status": "open"
+   "status": "open",
+   "needs": "judged",
+   "needsNote": [
+    "Timed run on a real order, held with the judging (4sm)."
+   ]
   },
   {
    "id": "website.react-bits.speed",
@@ -596,7 +668,11 @@
     "payment."
    ],
    "unit": "owner:4sm",
-   "status": "open"
+   "status": "open",
+   "needs": "judged",
+   "needsNote": [
+    "Timed run on a real order, held with the judging (4sm)."
+   ]
   },
   {
    "id": "website.aceternity.speed",
@@ -626,7 +702,11 @@
     "payment."
    ],
    "unit": "owner:4sm",
-   "status": "open"
+   "status": "open",
+   "needs": "judged",
+   "needsNote": [
+    "Timed run on a real order, held with the judging (4sm)."
+   ]
   },
   {
    "id": "website.obys-agency.speed",
@@ -656,7 +736,11 @@
     "minutes."
    ],
    "unit": "owner:4sm",
-   "status": "open"
+   "status": "open",
+   "needs": "judged",
+   "needsNote": [
+    "Timed run on a real order, held with the judging (4sm)."
+   ]
   },
   {
    "id": "website.apple-siri.speed",
@@ -686,7 +770,11 @@
     "minutes."
    ],
    "unit": "owner:4sm",
-   "status": "open"
+   "status": "open",
+   "needs": "judged",
+   "needsNote": [
+    "Timed run on a real order, held with the judging (4sm)."
+   ]
   },
   {
    "id": "website.overrrides.speed",
@@ -715,7 +803,11 @@
     "minutes."
    ],
    "unit": "owner:4sm",
-   "status": "open"
+   "status": "open",
+   "needs": "judged",
+   "needsNote": [
+    "Timed run on a real order, held with the judging (4sm)."
+   ]
   },
   {
    "id": "website.lovable.speed",
@@ -746,7 +838,11 @@
     "payment."
    ],
    "unit": "owner:4sm",
-   "status": "open"
+   "status": "open",
+   "needs": "judged",
+   "needsNote": [
+    "Timed run on a real order, held with the judging (4sm)."
+   ]
   },
   {
    "id": "website.figma.speed",
@@ -780,7 +876,11 @@
     "payment."
    ],
    "unit": "owner:4sm",
-   "status": "open"
+   "status": "open",
+   "needs": "judged",
+   "needsNote": [
+    "Timed run on a real order, held with the judging (4sm)."
+   ]
   },
   {
    "id": "website.wix.speed",
@@ -810,7 +910,11 @@
     "payment."
    ],
    "unit": "owner:4sm",
-   "status": "open"
+   "status": "open",
+   "needs": "judged",
+   "needsNote": [
+    "Timed run on a real order, held with the judging (4sm)."
+   ]
   },
   {
    "id": "website.horizonx.experience",
@@ -845,7 +949,12 @@
     "exists; the stub host builds none, so it was not walked."
    ],
    "unit": "rv-front-walk",
-   "status": "building"
+   "status": "building",
+   "needs": "judged",
+   "needsNote": [
+    "Walk the private preview with a real build round. Live edit",
+    "by chat is a 4wd exception candidate."
+   ]
   },
   {
    "id": "website.unicorn-studio.experience",
@@ -878,7 +987,12 @@
     "exists; the stub host builds none, so it was not walked."
    ],
    "unit": "rv-front-walk",
-   "status": "building"
+   "status": "building",
+   "needs": "judged",
+   "needsNote": [
+    "Walk the private preview with a real build round. Live edit",
+    "by chat is a 4wd exception candidate."
+   ]
   },
   {
    "id": "website.lusion.experience",
@@ -910,7 +1024,12 @@
     "exists; the stub host builds none, so it was not walked."
    ],
    "unit": "rv-front-walk",
-   "status": "building"
+   "status": "building",
+   "needs": "judged",
+   "needsNote": [
+    "Walk the private preview with a real build round. Live edit",
+    "by chat is a 4wd exception candidate."
+   ]
   },
   {
    "id": "website.igloo.experience",
@@ -941,7 +1060,12 @@
     "exists; the stub host builds none, so it was not walked."
    ],
    "unit": "rv-front-walk",
-   "status": "building"
+   "status": "building",
+   "needs": "judged",
+   "needsNote": [
+    "Walk the private preview with a real build round. Live edit",
+    "by chat is a 4wd exception candidate."
+   ]
   },
   {
    "id": "website.paper-shaders.experience",
@@ -973,7 +1097,12 @@
     "exists; the stub host builds none, so it was not walked."
    ],
    "unit": "rv-front-walk",
-   "status": "building"
+   "status": "building",
+   "needs": "judged",
+   "needsNote": [
+    "Walk the private preview with a real build round. Live edit",
+    "by chat is a 4wd exception candidate."
+   ]
   },
   {
    "id": "website.react-bits.experience",
@@ -1004,7 +1133,12 @@
     "exists; the stub host builds none, so it was not walked."
    ],
    "unit": "rv-front-walk",
-   "status": "building"
+   "status": "building",
+   "needs": "judged",
+   "needsNote": [
+    "Walk the private preview with a real build round. Live edit",
+    "by chat is a 4wd exception candidate."
+   ]
   },
   {
    "id": "website.aceternity.experience",
@@ -1036,7 +1170,12 @@
     "exists; the stub host builds none, so it was not walked."
    ],
    "unit": "rv-front-walk",
-   "status": "building"
+   "status": "building",
+   "needs": "judged",
+   "needsNote": [
+    "Walk the private preview with a real build round. Live edit",
+    "by chat is a 4wd exception candidate."
+   ]
   },
   {
    "id": "website.obys-agency.experience",
@@ -1068,7 +1207,12 @@
     "exists; the stub host builds none, so it was not walked."
    ],
    "unit": "rv-front-walk",
-   "status": "building"
+   "status": "building",
+   "needs": "judged",
+   "needsNote": [
+    "Walk the private preview with a real build round. Live edit",
+    "by chat is a 4wd exception candidate."
+   ]
   },
   {
    "id": "website.apple-siri.experience",
@@ -1100,7 +1244,12 @@
     "exists; the stub host builds none, so it was not walked."
    ],
    "unit": "rv-front-walk",
-   "status": "building"
+   "status": "building",
+   "needs": "judged",
+   "needsNote": [
+    "Walk the private preview with a real build round. Live edit",
+    "by chat is a 4wd exception candidate."
+   ]
   },
   {
    "id": "website.overrrides.experience",
@@ -1131,7 +1280,12 @@
     "exists; the stub host builds none, so it was not walked."
    ],
    "unit": "rv-front-walk",
-   "status": "building"
+   "status": "building",
+   "needs": "judged",
+   "needsNote": [
+    "Walk the private preview with a real build round. Live edit",
+    "by chat is a 4wd exception candidate."
+   ]
   },
   {
    "id": "website.lovable.experience",
@@ -1164,7 +1318,12 @@
     "exists; the stub host builds none, so it was not walked."
    ],
    "unit": "rv-front-walk",
-   "status": "building"
+   "status": "building",
+   "needs": "judged",
+   "needsNote": [
+    "Walk the private preview with a real build round. Live edit",
+    "by chat is a 4wd exception candidate."
+   ]
   },
   {
    "id": "website.figma.experience",
@@ -1197,7 +1356,12 @@
     "exists; the stub host builds none, so it was not walked."
    ],
    "unit": "rv-front-walk",
-   "status": "building"
+   "status": "building",
+   "needs": "judged",
+   "needsNote": [
+    "Walk the private preview with a real build round. Live edit",
+    "by chat is a 4wd exception candidate."
+   ]
   },
   {
    "id": "website.wix.experience",
@@ -1232,7 +1396,12 @@
     "exists; the stub host builds none, so it was not walked."
    ],
    "unit": "rv-front-walk",
-   "status": "building"
+   "status": "building",
+   "needs": "judged",
+   "needsNote": [
+    "Walk the private preview with a real build round. Live edit",
+    "by chat is a 4wd exception candidate."
+   ]
   },
   {
    "id": "website.horizonx.arabic",
@@ -2501,7 +2670,11 @@
     "list is set and shown below the rival where it must be."
    ],
    "unit": "owner:4ro",
-   "status": "open"
+   "status": "open",
+   "needs": "owner",
+   "needsNote": [
+    "Price list not set (4ro); no price to compare."
+   ]
   },
   {
    "id": "website.unicorn-studio.price",
@@ -2529,7 +2702,11 @@
     "list is set and shown below the rival where it must be."
    ],
    "unit": "owner:4ro",
-   "status": "open"
+   "status": "open",
+   "needs": "owner",
+   "needsNote": [
+    "Price list not set (4ro); no price to compare."
+   ]
   },
   {
    "id": "website.lusion.price",
@@ -2558,7 +2735,11 @@
     "list is set and shown below the rival where it must be."
    ],
    "unit": "owner:4ro",
-   "status": "open"
+   "status": "open",
+   "needs": "owner",
+   "needsNote": [
+    "Price list not set (4ro); no price to compare."
+   ]
   },
   {
    "id": "website.igloo.price",
@@ -2586,7 +2767,11 @@
     "list is set and shown below the rival where it must be."
    ],
    "unit": "owner:4ro",
-   "status": "open"
+   "status": "open",
+   "needs": "owner",
+   "needsNote": [
+    "Price list not set (4ro); no price to compare."
+   ]
   },
   {
    "id": "website.paper-shaders.price",
@@ -2615,7 +2800,11 @@
     "list is set and shown below the rival where it must be."
    ],
    "unit": "owner:4ro",
-   "status": "open"
+   "status": "open",
+   "needs": "owner",
+   "needsNote": [
+    "Price list not set (4ro); no price to compare."
+   ]
   },
   {
    "id": "website.react-bits.price",
@@ -2642,7 +2831,11 @@
     "list is set and shown below the rival where it must be."
    ],
    "unit": "owner:4ro",
-   "status": "open"
+   "status": "open",
+   "needs": "owner",
+   "needsNote": [
+    "Price list not set (4ro); no price to compare."
+   ]
   },
   {
    "id": "website.aceternity.price",
@@ -2670,7 +2863,11 @@
     "list is set and shown below the rival where it must be."
    ],
    "unit": "owner:4ro",
-   "status": "open"
+   "status": "open",
+   "needs": "owner",
+   "needsNote": [
+    "Price list not set (4ro); no price to compare."
+   ]
   },
   {
    "id": "website.obys-agency.price",
@@ -2699,7 +2896,11 @@
     "list is set and shown below the rival where it must be."
    ],
    "unit": "owner:4ro",
-   "status": "open"
+   "status": "open",
+   "needs": "owner",
+   "needsNote": [
+    "Price list not set (4ro); no price to compare."
+   ]
   },
   {
    "id": "website.apple-siri.price",
@@ -2727,7 +2928,11 @@
     "list is set and shown below the rival where it must be."
    ],
    "unit": "owner:4ro",
-   "status": "open"
+   "status": "open",
+   "needs": "owner",
+   "needsNote": [
+    "Price list not set (4ro); no price to compare."
+   ]
   },
   {
    "id": "website.overrrides.price",
@@ -2755,7 +2960,11 @@
     "list is set and shown below the rival where it must be."
    ],
    "unit": "owner:4ro",
-   "status": "open"
+   "status": "open",
+   "needs": "owner",
+   "needsNote": [
+    "Price list not set (4ro); no price to compare."
+   ]
   },
   {
    "id": "website.lovable.price",
@@ -2783,7 +2992,11 @@
     "list is set and shown below the rival where it must be."
    ],
    "unit": "owner:4ro",
-   "status": "open"
+   "status": "open",
+   "needs": "owner",
+   "needsNote": [
+    "Price list not set (4ro); no price to compare."
+   ]
   },
   {
    "id": "website.figma.price",
@@ -2812,7 +3025,11 @@
     "list is set and shown below the rival where it must be."
    ],
    "unit": "owner:4ro",
-   "status": "open"
+   "status": "open",
+   "needs": "owner",
+   "needsNote": [
+    "Price list not set (4ro); no price to compare."
+   ]
   },
   {
    "id": "website.wix.price",
@@ -2843,7 +3060,11 @@
     "list is set and shown below the rival where it must be."
    ],
    "unit": "owner:4ro",
-   "status": "open"
+   "status": "open",
+   "needs": "owner",
+   "needsNote": [
+    "Price list not set (4ro); no price to compare."
+   ]
   },
   {
    "id": "website.horizonx.cap01",
@@ -3034,7 +3255,11 @@
     "(4vx)."
    ],
    "unit": "owner:4tr",
-   "status": "open"
+   "status": "open",
+   "needs": "judged",
+   "needsNote": [
+    "Scene families built; judging waits (4vx)."
+   ]
   },
   {
    "id": "website.horizonx.cap07",
@@ -3057,7 +3282,11 @@
    "ours": "none",
    "gap": "Not offered to clients.",
    "unit": "owner:4tj",
-   "status": "open"
+   "status": "open",
+   "needs": "owner",
+   "needsNote": [
+    "Templates not offered (4tj): exception candidate."
+   ]
   },
   {
    "id": "website.horizonx.cap08",
@@ -3480,7 +3709,11 @@
     "(4vx)."
    ],
    "unit": "owner:4tr",
-   "status": "open"
+   "status": "open",
+   "needs": "judged",
+   "needsNote": [
+    "Feature-story media slots built; judging waits."
+   ]
   },
   {
    "id": "website.apple-siri.cap22",
@@ -3686,7 +3919,11 @@
     "repo)."
    ],
    "unit": "owner:4ky",
-   "status": "open"
+   "status": "open",
+   "needs": "build",
+   "needsNote": [
+    "No case studies; make our own through the chain (4ky)."
+   ]
   },
   {
    "id": "website.figma.cap29",
@@ -3803,7 +4040,11 @@
    "ours": "chat intake plus concept councils; slower.",
    "gap": "Minutes after payment (4rp).",
    "unit": "owner:4sm",
-   "status": "open"
+   "status": "open",
+   "needs": "judged",
+   "needsNote": [
+    "Timed run on a real order, held with the judging (4sm)."
+   ]
   },
   {
    "id": "website.wix.cap33",
@@ -4093,7 +4334,11 @@
    "ours": "other four launch services.",
    "gap": "Linked, not built in; offer the link (4rk).",
    "unit": "owner:4so",
-   "status": "open"
+   "status": "open",
+   "needs": "owner",
+   "needsNote": [
+    "Hosting and domains linked only (4so): exception candidate."
+   ]
   },
   {
    "id": "website.wix.cap43",
@@ -4249,7 +4494,12 @@
     "their 354; judging waits for green (4vx)."
    ],
    "unit": "owner:4tr",
-   "status": "open"
+   "status": "open",
+   "needs": "build",
+   "needsNote": [
+    "Library breadth: 32 elements in 20 families, far from their",
+    "354."
+   ]
   },
   {
    "id": "website.horizonx.cap48",
@@ -4285,7 +4535,11 @@
     "for green (4vx)."
    ],
    "unit": "owner:4tr",
-   "status": "open"
+   "status": "open",
+   "needs": "build",
+   "needsNote": [
+    "Models still 310 props and 20 scenes, far below theirs."
+   ]
   },
   {
    "id": "website.horizonx.cap49",
@@ -4314,7 +4568,11 @@
     "w-gap-lib-style.txt. Judging waits for green (4vx)."
    ],
    "unit": "owner:4tr",
-   "status": "open"
+   "status": "open",
+   "needs": "judged",
+   "needsNote": [
+    "16 style systems built; judging waits (4vx)."
+   ]
   },
   {
    "id": "website.horizonx.cap50",
@@ -4385,7 +4643,11 @@
     "waits for green (4vx)."
    ],
    "unit": "owner:4tr",
-   "status": "open"
+   "status": "open",
+   "needs": "judged",
+   "needsNote": [
+    "Lighting and finish built; judging waits (4vx)."
+   ]
   },
   {
    "id": "website.horizonx.cap52",
@@ -4422,7 +4684,11 @@
     "waits for green (4vx)."
    ],
    "unit": "owner:4tr",
-   "status": "open"
+   "status": "open",
+   "needs": "judged",
+   "needsNote": [
+    "Studio family built; judging waits (4vx)."
+   ]
   },
   {
    "id": "website.horizonx.cap53",
@@ -4458,7 +4724,11 @@
     "theirs is a judgement: judging waits for green (4vx)."
    ],
    "unit": "owner:4tr",
-   "status": "open"
+   "status": "open",
+   "needs": "judged",
+   "needsNote": [
+    "48 shaders built; richness is a judgement."
+   ]
   },
   {
    "id": "website.horizonx.cap54",
@@ -4494,7 +4764,11 @@
     "banned code-drawn). Judging waits for green (4vx)."
    ],
    "unit": "owner:4tr",
-   "status": "open"
+   "status": "open",
+   "needs": "build",
+   "needsNote": [
+    "Charts beyond meters are not built."
+   ]
   },
   {
    "id": "website.lusion.cap01",
@@ -6006,7 +6280,12 @@
     "glyph: docs/verification/capc-text-glyph.txt."
    ],
    "unit": "capc-text-glyph",
-   "status": "open"
+   "status": "open",
+   "needs": "owner",
+   "needsNote": [
+    "Draw-on built; gradient sheen barred (4se C): exception",
+    "candidate."
+   ]
   },
   {
    "id": "website.reactbits.tx14",
@@ -7016,7 +7295,11 @@
     "docs/plan/parity/web-b.md."
    ],
    "unit": "parity-ktx2-reach",
-   "status": "open"
+   "status": "open",
+   "needs": "build",
+   "needsNote": [
+    "Page cannot carry the eval the transcoder needs."
+   ]
   },
   {
    "id": "website.igloo.parity-explode-hover",
@@ -7041,7 +7324,11 @@
     "parity-explode-hover in docs/plan/parity/web-b.md."
    ],
    "unit": "parity-explode-hover",
-   "status": "open"
+   "status": "open",
+   "needs": "build",
+   "needsNote": [
+    "Explode block has no cage or per-part hover."
+   ]
   },
   {
    "id": "website.apple.parity-alpha-hevc",
@@ -7066,7 +7353,11 @@
     "Unit parity-alpha-hevc in docs/plan/parity/web-b.md."
    ],
    "unit": "parity-alpha-hevc",
-   "status": "open"
+   "status": "open",
+   "needs": "build",
+   "needsNote": [
+    "No step makes the mov file; no encoder on Linux."
+   ]
   },
   {
    "id": "website.reactbits.parity-marks-strike",
@@ -7118,7 +7409,11 @@
     "docs/plan/parity/web-c.md."
    ],
    "unit": "parity-bg-glyphs",
-   "status": "open"
+   "status": "open",
+   "needs": "build",
+   "needsNote": [
+    "Add glyphs.ts to the bg-retro enum; lead ruling."
+   ]
   },
   {
    "id": "website.reactbits.parity-bg-metal",
@@ -7143,7 +7438,11 @@
     "docs/plan/parity/web-c.md."
    ],
    "unit": "parity-bg-metal",
-   "status": "open"
+   "status": "open",
+   "needs": "build",
+   "needsNote": [
+    "Add metal-paint to bg-liquid; needs a mask."
+   ]
   },
   {
    "id": "website.reactbits.parity-micro-squish",
@@ -7168,7 +7467,11 @@
     "docs/plan/parity/web-c.md."
    ],
    "unit": "parity-micro-squish",
-   "status": "open"
+   "status": "open",
+   "needs": "build",
+   "needsNote": [
+    "Add squish and scrub to micro-tactile enum."
+   ]
   },
   {
    "id": "website.reactbits.parity-paper-peel",
@@ -7247,7 +7550,11 @@
     "docs/plan/parity/web-c.md."
    ],
    "unit": "parity-utils-exit",
-   "status": "open"
+   "status": "open",
+   "needs": "build",
+   "needsNote": [
+    "Add exit.ts to the site-utils enum; lead ruling."
+   ]
   }
  ]
 }
