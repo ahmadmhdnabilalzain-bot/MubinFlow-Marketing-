@@ -27505,6 +27505,105 @@
    "kinds": "social-content social-campaigns ugc-photo-video"
   },
   {
+   "id": "L-4wy",
+   "source": {
+    "ledger": "4wy",
+    "file": "LEDGER.md"
+   },
+   "words": [
+    "\"exclude all four from the logo service at launch, because ",
+    "they are separate services and we don't offer them\""
+   ],
+   "applies": [
+    "logo",
+    "card"
+   ],
+   "check": "review",
+   "reasonKey": "open",
+   "reason": [
+    "no code check fails on a breach yet (ledger map: partial). ",
+    "Add exception kind logo-scope for 4wy, a planted test, and ",
+    "mark the card, naming, strategy, packaging rows."
+   ],
+   "also": [
+    "tools/rival-gaps.test.mjs"
+   ],
+   "kinds": "logo-and-identity"
+  },
+  {
+   "id": "L-4wz",
+   "source": {
+    "ledger": "4wz",
+    "file": "LEDGER.md"
+   },
+   "words": [
+    "\"Yea exclude human call.\""
+   ],
+   "applies": [
+    "process"
+   ],
+   "check": "review",
+   "reasonKey": "open",
+   "reason": [
+    "no code check fails on a breach yet (ledger map: partial). ",
+    "Report shows cost per result, return and platform share; ",
+    "14 after-sale rows to exception human-calls."
+   ],
+   "also": [
+    "tools/rival-gaps.test.mjs"
+   ],
+   "kinds": "all"
+  },
+  {
+   "id": "L-4xa",
+   "source": {
+    "ledger": "4xa",
+    "file": "LEDGER.md"
+   },
+   "words": [
+    "\"48 hours. And build it ya. Basically 2 working days. ",
+    "Weekends or holidays don't count\""
+   ],
+   "applies": [
+    "process"
+   ],
+   "check": "review",
+   "reasonKey": "open",
+   "reason": [
+    "no code check fails on a breach yet (ledger map: partial). ",
+    "Plan and scripts first, 2 working days to approve, first ",
+    "day 5 UAE working days after payment."
+   ],
+   "also": [
+    "tools/rules-4up.test.mjs"
+   ],
+   "kinds": "all"
+  },
+  {
+   "id": "L-4xb",
+   "source": {
+    "ledger": "4xb",
+    "file": "LEDGER.md"
+   },
+   "words": [
+    "\"So now its of 72 hours we change it to 5 working days\""
+   ],
+   "applies": [
+    "flow"
+   ],
+   "check": "review",
+   "reasonKey": "open",
+   "reason": [
+    "no code check fails on a breach yet (ledger map: partial). ",
+    "Plan and scripts first, 2 working days to approve, first ",
+    "day 5 UAE working days after payment."
+   ],
+   "also": [
+    "tools/rules-4up.test.mjs"
+   ],
+   "kinds": "all"
+  },
+  {
    "id": "am-1",
    "source": {
     "ledger": "4pt",

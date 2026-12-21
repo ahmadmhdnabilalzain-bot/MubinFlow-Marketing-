@@ -5,26 +5,21 @@ token is counted as four characters unless a line says it was measured.
 
 ## What was upgraded (from git)
 
-160 commits touched the pool's map, scope, cards or door in the last day:
+165 commits touched the pool's map, scope, cards or door in the last day:
+- LEDGER 4wy logo scope; brief W-LOGO-SCOPE
+- Effects craft: ingests, index, dry run and retrieval file
+- Merge review-film r3, fix-suite-3, concat, motion craft; 4ww, 4wx
+- Review bar: reflow
 - Regenerate after chain-e web segment, video-acting follow-up and capacity r2
+- Fix review bar line length; retrieval prefix
 - Motion craft: short step text for the craft key; regenerate reel segment and
   pool pages
 - Move more props to enums.md for the new blocks; list the first-day and split
   inputs
+- Review bar: wording for floating products and hand-over checks
 - Concat survey: freeze, join, clean and key edit steps
+- Add the CGI and effects craft pack, craft lines on effect shots, dry run
 - Motion craft: name a clean zone by position; retrieval check; fresh proof
-- Regenerate after pack-30 r2, result lessons, film review r2 and NB3 addendum
-- Record ingests of Muse prompting, short-film concepts and performance
-  prompts
-- Bring the web segment under its cap: shorter lines for the cursor, fx and
-  scroll blocks
-- Motion craft: richer openings for retrieval, counter props; proof script and
-  output
-- Ledger 4wv: keep the 80-character limit
-- Regenerate after the logo r2, calendar r3 and NB3 guide merges; ingest
-  merged judging.md
-- Route Nano Banana 3 techniques to every service; add layered web art and
-  carousel set rules
 
 Ingest journal: 18 ingests on 2026-12-20, 2026-12-21.
 

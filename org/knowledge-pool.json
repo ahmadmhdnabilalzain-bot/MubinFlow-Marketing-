@@ -617,7 +617,7 @@
  "segments": {
   "website/studies": {
    "files": 2758,
-   "bytes": 14662825
+   "bytes": 14664610
   },
   "logo-and-identity/studies": {
    "files": 2252,
@@ -625,11 +625,11 @@
   },
   "social-content/studies": {
    "files": 2520,
-   "bytes": 12886598
+   "bytes": 12888383
   },
   "social-campaigns/studies": {
    "files": 2690,
-   "bytes": 13835729
+   "bytes": 13837514
   },
   "website/order-steps": {
    "files": 61,
@@ -656,16 +656,16 @@
    "bytes": 242417
   },
   "social-content/craft": {
-   "files": 1589,
-   "bytes": 10435464
+   "files": 1594,
+   "bytes": 10478182
   },
   "social-campaigns/craft": {
-   "files": 1671,
-   "bytes": 11009235
+   "files": 1676,
+   "bytes": 11051953
   },
   "website/craft": {
-   "files": 1711,
-   "bytes": 11155239
+   "files": 1716,
+   "bytes": 11197957
   },
   "logo-and-identity/craft": {
    "files": 904,
@@ -676,12 +676,12 @@
    "bytes": 6594513
   },
   "ugc-photo-video/craft": {
-   "files": 1484,
-   "bytes": 10066846
+   "files": 1489,
+   "bytes": 10109564
   },
   "ugc-photo-video/studies": {
    "files": 983,
-   "bytes": 5506374
+   "bytes": 5508159
   },
   "seo-geo/studies": {
    "files": 829,
@@ -704,28 +704,28 @@
    "bytes": 215318
   },
   "website/review-bar": {
-   "files": 238,
-   "bytes": 1272667
+   "files": 239,
+   "bytes": 1279157
   },
   "logo-and-identity/review-bar": {
    "files": 207,
    "bytes": 1172653
   },
   "social-content/review-bar": {
-   "files": 233,
-   "bytes": 1260218
+   "files": 234,
+   "bytes": 1266708
   },
   "seo-geo/review-bar": {
    "files": 214,
    "bytes": 1218755
   },
   "social-campaigns/review-bar": {
-   "files": 247,
-   "bytes": 1306892
+   "files": 248,
+   "bytes": 1313382
   },
   "ugc-photo-video/review-bar": {
-   "files": 222,
-   "bytes": 1233558
+   "files": 223,
+   "bytes": 1240048
   },
   "logo-and-identity/rules": {
    "files": 28,
@@ -764,9 +764,9 @@
   "LEDGER.md": [
    "Project Ledger",
    "The owner's decisions and standing instructions...",
-   "e048cbe78618e091",
+   "2c12508166cb5ff9",
    "rules",
-   214480
+   216686
   ],
   "docs": {
    "benchmarks": {
@@ -10784,7 +10784,7 @@
     "rules-in-force.md": [
      "Rules in force: the owner's ledger, one line each",
      "Generated from LEDGER.md by tools/build-pool.mj...",
-     "2111de53ba2ffe8a",
+     "7c128f93c744e765",
      "order-steps",
      13679
     ]
@@ -32414,9 +32414,9 @@
     "SKILL.md": [
      "Media generation",
      "Used by the social media manager, graphic desig...",
-     "c9154d4863bdf91a",
+     "86e310a682edea53",
      "craft",
-     8090
+     8885
     ],
     "attempt-budget.md": [
      "The attempt budget",
@@ -32424,6 +32424,48 @@
      "2fdc37d6548f42d5",
      "craft",
      6256
+    ],
+    "cgi-compositing-and-plates.md": [
+     "Compositing, clean plates, set extension and tr...",
+     "Verified: 2026-12-21",
+     "debb11cee1236492",
+     "craft",
+     10080
+    ],
+    "cgi-product-shots.md": [
+     "Product CGI: hero shots, light, material, camera",
+     "Verified: 2026-12-21",
+     "d910ae76204253e3",
+     "craft",
+     8167
+    ],
+    "cgi-simulation-looks.md": [
+     "Liquids, fabric, smoke and particles: how they...",
+     "Verified: 2026-12-21",
+     "8b7a5385a315fffb",
+     "craft",
+     9397
+    ],
+    "cgi-vfx-method.md": [
+     "CGI and visual effects: the method",
+     "Verified: 2026-12-21",
+     "5beadbc9478ef78a",
+     "craft",
+     7287
+    ],
+    "cgi-vfx-review-bar.md": [
+     "CGI and effects: the review bar, failures and gaps",
+     "Verified: 2026-12-21",
+     "7d88156f8e182f0b",
+     "review-bar",
+     6490
+    ],
+    "cgi-vfx-uae-briefs.md": [
+     "Effects for UAE businesses: worked decisions",
+     "Verified: 2026-12-21",
+     "67eaa71a75570cb0",
+     "craft",
+     6992
     ],
     "choosing-models.md": [
      "Choosing a model and a mode",
@@ -32554,9 +32596,9 @@
     "sources.md": [
      "Sources",
      "Every source below was opened on the retrieval...",
-     "739f4db9335bb4c1",
+     "284e8cb9a8accf9b",
      "studies",
-     9517
+     11302
     ],
     "still-requests.md": [
      "Requests for still pictures",
