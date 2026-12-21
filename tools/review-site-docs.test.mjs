@@ -8,7 +8,9 @@ import path from 'node:path';
 import { websiteCopy } from './lib/site-copy-doc.mjs';
 import { websiteBrief } from './lib/site-brief-doc.mjs';
 import { arabicSheet } from './lib/site-sheet-doc.mjs';
+import { measurementPlan } from './lib/site-plan-doc.mjs';
 import { copyFaults } from './lib/site-copy-gates.mjs';
+import { signoffCommand } from './lib/make-signoff.mjs';
 import { factsProblems } from './lib/site-facts.mjs';
 import { metFromSources } from './lib/need-sources.mjs';
 
@@ -143,4 +145,48 @@ test("another order's or an unconfirmed intake meets no need", () => {
   assert.equal(met({ ...good, order: 'b' }), 0);
   assert.equal(met({ ...good, clientConfirmedAt: '' }), 0);
   assert.equal(met({ ...good, signedBy: undefined }), 0);
+});
+
+test('a clinic with no stock passes the contract on all four', async () => {
+  const contract = await import('../packages/contract/src/index.ts');
+  const ctx = ctxOf(tmp(), async (lines) => ({ approved: true, lines }));
+  for (const [id, made] of [['website-brief', websiteBrief(ORDER, FACTS)],
+    ['measurement-plan', measurementPlan(ORDER, FACTS)],
+    ['arabic-brand-sheet', await arabicSheet(ORDER, FACTS, ctx)],
+    ['website-copy', await websiteCopy(ORDER, FACTS, ctx)]]) {
+    const r = contract.marketingSchemaFor(id).safeParse(made.document);
+    assert.ok(r.success, `${id}: ${JSON.stringify(r.error?.issues)}`);
+  }
+});
+
+test('a home page without the picked headline is refused', async () => {
+  const ctx = { ...ctxOf(tmp(), async (lines) => ({ approved: true, lines })),
+    seat: async (s) => seat(s).replaceAll(FACTS.concept.headline.en,
+      'Another line') };
+  await assert.rejects(websiteCopy(ORDER, FACTS, ctx), /picked headline/);
+});
+
+test("the Arabic gate's rewrite meets the copy rules", async () => {
+  const gate = async (lines) => ({ approved: true, lines: lines.map((l) =>
+    (l.id === 'titleAr' ? { ...l, ar: 'السعر 5 درهم' } : l)) });
+  const dir = tmp();
+  await assert.rejects(websiteCopy(ORDER, FACTS, ctxOf(dir, gate)), /price/);
+  assert.deepEqual(fs.readdirSync(dir).filter((f) =>
+    f.startsWith('gate-website-copy')), []);
+});
+
+test('a stale page approves nothing', async (t) => {
+  const said = [];
+  t.mock.method(console, 'error', (x) => said.push(x));
+  t.mock.method(console, 'log', (x) => said.push(x));
+  const order = { client: 'demo-clinic', signed: [], records: [],
+    awaiting: ['website-brief', 'arabic-brand-sheet', 'website-copy']
+      .map((artifact) => ({ artifact, version: 2, doc: 'x.json' })) };
+  const file = path.join(tmp(), 'order.json');
+  await signoffCommand(file, 'website-documents', { typed: 'yes',
+    versions: 'website-brief=1' }, { read: () => structuredClone(order),
+    write: () => assert.fail('nothing is written'), agents: [] });
+  process.exitCode = 0;
+  assert.match(said.join(), /signoff-stale/);
+  assert.doesNotMatch(said.join(), /SIGNED/);
 });
