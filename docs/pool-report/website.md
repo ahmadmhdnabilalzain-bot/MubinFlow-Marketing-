@@ -5,25 +5,25 @@ token is counted as four characters unless a line says it was measured.
 
 ## What was upgraded (from git)
 
-141 commits touched the pool's map, scope, cards or door in the last day:
-- Wrap pool-ingests lines
-- Fix suite 3h: frozen owner order for sign tests, Zernio v2 body in tests,
-  gen-loop, option, month, frame and actor lists, Choosing section, Markov
-  wording, dvh
-- Regenerate after fix-suite-3 and w-web-fix-pool
-- Regenerate after fix-suite-3 s6 and w-web-fix-platform
-- Pool: align website knowledge with the lead's rulings 4xp, 4xq
-- Fix suite 3g: espeak-ng in CI, craft paragraph measure, true-peak claim
-  follows the measure, marketing prefix on 21 exports, Arabic scope for new
-  cases
-- Regenerate after LEDGER 4xq
-- Regenerate pool after fix-suite-3
-- Merge fix-suite-3 (perPeriod); LEDGER 4xq lead's web calls
-- Regenerate after merging review-memory, script-first r2, social-doors
-- Owner signs the mubinflow.ae brief (typed Confirmed); LEDGER 4xp visuals win
-- LEDGER 4xo: owner signs off the mubinflow.ae client brief
+179 commits touched the pool's map, scope, cards or door in the last day:
+- Merge gs-film-finish and camera-colour; LEDGER 4xg-4xj (site answers, start
+  now)
+- Brief w-own-site-3 for 4xe (owner judges); LEDGER 4xf Gemini key saved
+- LEDGER 4xe: the owner judges mubinflow.ae; brief w-own-site-3 rewritten
+- Merge fixes: separate CAM tests, declared craft key, regenerate, retrieval
+  wording
+- Merge w-ads-roi; LEDGER 4xd site first
+- Merge w-review-seo-ads r5; LEDGER 4xc
+- W-AD-SCRIPTS: shorten the reel text; one source of truth for plan shapes
+- Merge sfx-music, plan-trace, gs-lib-3d, gs-web-enums, gs-lib-ui,
+  gs-lib-charts, gs-web-b, result-lessons r2; regen; proof fields as paths
+- Merge w-logo-scope, w-ad-scripts r2; regen
+- gs-web-enums: glyph columns, metal paint, squish and scrub, exit prompt
+  reach an order
+- Merge craft cgi-vfx; LEDGER 4wz, 4xa, 4xb; briefs W-ADS-ROI, W-SCRIPT-FIRST
+- Grow the env-scene library: oasis, creek, fort, gallery sets (gs-lib-3d)
 
-Ingest journal: 437 ingests on 2026-12-20, 2026-12-21.
+Ingest journal: 438 ingests on 2026-12-20, 2026-12-21.
 
 ## What it includes
 

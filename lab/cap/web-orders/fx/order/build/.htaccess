@@ -8,7 +8,7 @@ AddType application/manifest+json .webmanifest
   Header always set Permissions-Policy "camera=(), microphone=(), geolocation=(), payment=(), usb=(), serial=(), interest-cohort=(), accelerometer=(self), gyroscope=(self), fullscreen=(self)"
   Header always set X-Frame-Options "DENY"
   <If "%{REQUEST_URI} =~ m#^(/|/index\.html)$#">
-    Header always set Content-Security-Policy "default-src 'none'; script-src 'sha256-s8Zm9P1RNCG7gabt1pqLq0hlG6vQTL0uzlOUvsvztD8='; style-src 'unsafe-inline'; img-src 'self' data: blob:; media-src 'self' blob:; connect-src 'self' blob: data:; font-src 'self' data:; worker-src blob:; manifest-src 'self'; base-uri 'none'; form-action 'self'; frame-ancestors 'none'"
+    Header always set Content-Security-Policy "default-src 'none'; script-src 'sha256-ffEpw/my8A7WGaaiZ90rBHtv3GIboUdtFJUfLpLVB5s='; style-src 'unsafe-inline'; img-src 'self' data: blob:; media-src 'self' blob:; connect-src 'self' blob: data:; font-src 'self' data:; worker-src blob:; manifest-src 'self'; base-uri 'none'; form-action 'self'; frame-ancestors 'none'"
     Header always set Cache-Control "public, max-age=300, must-revalidate"
   </If>
   <If "%{REQUEST_URI} =~ m#^(/404\.html|/404)$#">
