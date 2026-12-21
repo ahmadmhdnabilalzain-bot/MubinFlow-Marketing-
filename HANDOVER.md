@@ -32,6 +32,15 @@ report except W-REPO-SURVEY-2. Fresh Sonnet workers started:
 - W-REVIEW repo-survey-2: session_01VEtrwoMKhuvznH6HdQAZiK, branch
   claude/w-review-repo-survey-2, brief docs/briefs/w-review.md.
 
+- 16:52Z: W-OWN-SITE-4 fixed the root cause (am-39, sector-pattern
+  list fed to maker and reviewer; tools/gate-lists-fed.test.mjs). The
+  owner said go; the lead runs website-concept from the worktree
+  /home/user/own-site (branch claude/w-own-site-3, MF_JOBS_ROOT=jobs,
+  log lab/w-site-mubinflow/preview/concept-make12.txt). It needs the
+  MubinFlow repo cloned read-only at
+  /home/user/ahmadmhdnabilalzain-bot/mubinflow (commit 58e0daba).
+- Keys: a card "Save the MubinFlow keys" was offered to the owner; a
+  session the lead starts cannot ask for keys, one the owner starts can.
 - Own site: attempt 11 of website-concept was refused by the flow's
   gates; reasons 15-19 show the step never gave the creative director
   the sector-pattern list its gate checks (wiring fault). W-OWN-SITE-4
