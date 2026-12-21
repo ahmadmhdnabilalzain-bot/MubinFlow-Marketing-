@@ -1,5 +1,8 @@
 // Puts the cloth on a canvas. The sheet runs on requestAnimationFrame;
-// under reduced motion it is drawn once, settled, and never moves.
+// under reduced motion it is drawn once, settled, and never moves. It
+// stops drawing while the canvas is off screen, and while the canvas
+// has lost its context (it draws again, from the same state, when the
+// browser gives the context back).
 import { toRgba8 } from "./tex";
 import { createCloth, settle, stepCloth } from "./sim";
 import { renderCloth } from "./raster";
@@ -39,9 +42,10 @@ export function mountCloth(canvas: HTMLCanvasElement,
   const cloth = createCloth(o.cloth);
   canvas.width = Math.round(cloth.width * 1.2);
   canvas.height = Math.round(cloth.height * 1.2);
-  const ctx = canvas.getContext("2d")!;
+  let ctx = canvas.getContext("2d")!;
   let look = o.look ?? "solid", tex = texture, ptr: PointerInput | undefined;
   let raf = 0, last = 0, drawn = 0;
+  let onScreen = true, lost = false, ended = false;
   const draw = (): number => {
     const img = renderCloth(cloth, tex, { width: canvas.width,
       height: canvas.height, look, ...o.render }, cloth.time);
@@ -56,12 +60,35 @@ export function mountCloth(canvas: HTMLCanvasElement,
     stepCloth(cloth, last ? (now - last) / 1000 : 1 / 60, ptr);
     last = now; draw(); raf = requestAnimationFrame(tick);
   };
-  if (!still) raf = requestAnimationFrame(tick);
+  const halt = () => { if (raf) cancelAnimationFrame(raf); raf = 0; };
+  // a frame is asked for only while the sheet may move and be seen
+  const go = () => {
+    if (still || raf || !onScreen || lost || ended) return;
+    last = 0;
+    raf = requestAnimationFrame(tick);
+  };
+  const seen = typeof IntersectionObserver === "function"
+    ? new IntersectionObserver((es) => {
+      onScreen = es[es.length - 1]?.isIntersecting ?? true;
+      if (onScreen) go(); else halt();
+    }) : undefined;
+  seen?.observe(canvas);
+  const loseCtx = (e: Event) => { e.preventDefault(); lost = true; halt(); };
+  const backCtx = () => {
+    ctx = canvas.getContext("2d")!; lost = false; draw(); go();
+  };
+  canvas.addEventListener("contextlost", loseCtx);
+  canvas.addEventListener("contextrestored", backCtx);
+  go();
   return { mode: still ? "still" : "live", cloth,
     setLook(l) { look = l; draw(); },
     setTexture(t) { tex = t; draw(); },
     setPointer(p) { ptr = p; }, draw, frames: () => drawn,
-    stop() { if (raf) cancelAnimationFrame(raf); raf = 0; } };
+    stop() {
+      ended = true; halt(); seen?.disconnect();
+      canvas.removeEventListener("contextlost", loseCtx);
+      canvas.removeEventListener("contextrestored", backCtx);
+    } };
 }
 
 /** Follows the pointer over `target`, in layer units with its speed;
