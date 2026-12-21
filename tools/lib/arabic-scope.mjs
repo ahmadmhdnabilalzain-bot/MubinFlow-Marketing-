@@ -79,6 +79,8 @@ export const RULES = [
   I(['tools/lib/ui-bans-rules-c.mjs', 'tools/lib/ui-bans-rules-d.mjs',
     'tools/lib/ui-bans-rules-e.mjs'], 'detector patterns, not copy'),
   S('tools/w-e2-scenario.mjs', 'a scenario script'),
+  S(['tools/lib/client-memory-seams-cases.mjs',
+    'tools/lib/review-film-cases.mjs'], 'test cases'),
   S('tools/social-order-scenario.mjs', 'a scenario script'),
   S('tools/lib/social-order-seams-cases.mjs', 'test cases'),
   F('packages/signup/src/issuer.ts',
