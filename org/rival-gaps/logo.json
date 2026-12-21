@@ -745,12 +745,15 @@
     "platform, not a logo order; wallet passes and a team page",
     "are the nearest we could add."
    ],
-   "unit": "owner:4so",
-   "status": "open",
-   "needs": "owner",
-   "needsNote": [
-    "Outside our order scope: exception candidate (4so)."
-   ]
+   "unit": "owner:by-design",
+   "status": "exception",
+   "exception": {
+    "ledger": "4wy",
+    "kind": "logo-scope",
+    "why": [
+     "Card platforms are a separate service we do not offer (4wy)."
+    ]
+   }
   },
   {
    "id": "logo.blinq.me.speed",
@@ -770,12 +773,15 @@
    },
    "ours": "Made with the order, in the zip within minutes of the pick.",
    "gap": "They are self-serve and instant; ours arrives with the kit.",
-   "unit": "owner:4sm",
-   "status": "open",
-   "needs": "judged",
-   "needsNote": [
-    "Timed run on a real order, held with the judging (4sm)."
-   ]
+   "unit": "owner:by-design",
+   "status": "exception",
+   "exception": {
+    "ledger": "4wy",
+    "kind": "logo-scope",
+    "why": [
+     "Card platforms are a separate service we do not offer (4wy)."
+    ]
+   }
   },
   {
    "id": "logo.blinq.me.experience",
@@ -940,12 +946,15 @@
     "platform, not a logo order; wallet passes and a team page",
     "are the nearest we could add."
    ],
-   "unit": "owner:4so",
-   "status": "open",
-   "needs": "owner",
-   "needsNote": [
-    "Outside our order scope: exception candidate (4so)."
-   ]
+   "unit": "owner:by-design",
+   "status": "exception",
+   "exception": {
+    "ledger": "4wy",
+    "kind": "logo-scope",
+    "why": [
+     "Card platforms are a separate service we do not offer (4wy)."
+    ]
+   }
   },
   {
    "id": "logo.hihello.com.speed",
@@ -965,12 +974,15 @@
    },
    "ours": "Made with the order, in the zip within minutes of the pick.",
    "gap": "They are self-serve and instant; ours arrives with the kit.",
-   "unit": "owner:4sm",
-   "status": "open",
-   "needs": "judged",
-   "needsNote": [
-    "Timed run on a real order, held with the judging (4sm)."
-   ]
+   "unit": "owner:by-design",
+   "status": "exception",
+   "exception": {
+    "ledger": "4wy",
+    "kind": "logo-scope",
+    "why": [
+     "Card platforms are a separate service we do not offer (4wy)."
+    ]
+   }
   },
   {
    "id": "logo.hihello.com.experience",
@@ -1135,12 +1147,16 @@
     "we do none of these in the logo order. Ours is logo,",
     "identity kit, profile and stamps."
    ],
-   "unit": "owner:4so",
-   "status": "open",
-   "needs": "owner",
-   "needsNote": [
-    "Outside our order scope: exception candidate (4so)."
-   ]
+   "unit": "owner:by-design",
+   "status": "exception",
+   "exception": {
+    "ledger": "4wy",
+    "kind": "logo-scope",
+    "why": [
+     "Naming, strategy and packaging are separate services we do",
+     "not offer (4wy)."
+    ]
+   }
   },
   {
    "id": "logo.skyne.com.speed",
@@ -1331,12 +1347,16 @@
     "we do none of these in the logo order. Ours is logo,",
     "identity kit, profile and stamps."
    ],
-   "unit": "owner:4so",
-   "status": "open",
-   "needs": "owner",
-   "needsNote": [
-    "Outside our order scope: exception candidate (4so)."
-   ]
+   "unit": "owner:by-design",
+   "status": "exception",
+   "exception": {
+    "ledger": "4wy",
+    "kind": "logo-scope",
+    "why": [
+     "Naming, strategy and packaging are separate services we do",
+     "not offer (4wy)."
+    ]
+   }
   },
   {
    "id": "logo.marrow.red.speed",
@@ -1532,12 +1552,16 @@
     "we do none of these in the logo order. Ours is logo,",
     "identity kit, profile and stamps."
    ],
-   "unit": "owner:4so",
-   "status": "open",
-   "needs": "owner",
-   "needsNote": [
-    "Outside our order scope: exception candidate (4so)."
-   ]
+   "unit": "owner:by-design",
+   "status": "exception",
+   "exception": {
+    "ledger": "4wy",
+    "kind": "logo-scope",
+    "why": [
+     "Naming, strategy and packaging are separate services we do",
+     "not offer (4wy)."
+    ]
+   }
   },
   {
    "id": "logo.vowels.ae.speed",
@@ -1730,12 +1754,16 @@
     "we do none of these in the logo order. Ours is logo,",
     "identity kit, profile and stamps."
    ],
-   "unit": "owner:4so",
-   "status": "open",
-   "needs": "owner",
-   "needsNote": [
-    "Outside our order scope: exception candidate (4so)."
-   ]
+   "unit": "owner:by-design",
+   "status": "exception",
+   "exception": {
+    "ledger": "4wy",
+    "kind": "logo-scope",
+    "why": [
+     "Naming, strategy and packaging are separate services we do",
+     "not offer (4wy)."
+    ]
+   }
   },
   {
    "id": "logo.aimstyle.com.speed",
@@ -2038,13 +2066,15 @@
     "Unit builds unsigned bundles through an empty signing",
     "port."
    ],
-   "unit": "parity-wallet-pass",
-   "status": "open",
-   "needs": "build",
-   "needsNote": [
-    "Unsigned pass bundles; signing needs client certificate",
-    "(owner)."
-   ]
+   "unit": "owner:by-design",
+   "status": "exception",
+   "exception": {
+    "ledger": "4wy",
+    "kind": "logo-scope",
+    "why": [
+     "Card platforms are a separate service we do not offer (4wy)."
+    ]
+   }
   }
  ]
 }
