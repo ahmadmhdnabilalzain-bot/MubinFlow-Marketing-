@@ -20,7 +20,7 @@ describe("the order clock behind the build bar", () => {
     await put(r, "website-concept", at(0));
     const a = await orderClockOf(r, "c1", at(3));
     expect(a).toEqual({ stage: "designing", waiting: false, left: 52,
-      slower: false, lockedUntil: null });
+      slower: false });
   });
   it("moves down as time passes inside a step", async () => {
     const r = memoryRecords();
@@ -41,14 +41,13 @@ describe("the order clock behind the build bar", () => {
     await put(r, "pick", at(0));
     const c = await orderClockOf(r, "c1", at(500));
     expect(c).toEqual({ stage: "designing", waiting: true, left: 38,
-      slower: false, lockedUntil: null });
+      slower: false });
   });
   it("is the build, waiting, at the final approval", async () => {
     const r = memoryRecords();
     await put(r, "approve", at(0));
     expect(await orderClockOf(r, "c1", at(9))).toEqual({
-      stage: "building", waiting: true, left: 0, slower: false,
-      lockedUntil: null });
+      stage: "building", waiting: true, left: 0, slower: false });
   });
   it("leaves out the motion step of a static site (LEDGER 4lo, 4xm)",
     async () => {
@@ -60,14 +59,5 @@ describe("the order clock behind the build bar", () => {
       await put(r2, "website-visuals", at(0));
       const full = await orderClockOf(r2, "c1", at(0));
       expect(full!.left - stat!.left).toBe(5);
-    });
-  it("says a picked concept waits on its lock, not on the build",
-    async () => {
-      const r = memoryRecords();
-      await put(r, "pick-lock", at(0), { until: "2026-12-21T10:05:00Z" });
-      const c = await orderClockOf(r, "c1", at(1));
-      expect(c).toMatchObject({ stage: "designing", waiting: false,
-        lockedUntil: "2026-12-21T10:05:00Z" });
-      expect(c!.left).toBeGreaterThan(30);
     });
 });

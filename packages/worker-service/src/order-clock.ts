@@ -17,13 +17,10 @@ export type OrderClock = {
   left: number;
   /** The step has run past its expected time. */
   slower: boolean;
-  /** The client has picked and may still change it: the instant the
-   * pick locks, else null. Nothing is being built yet. */
-  lockedUntil: string | null;
 };
 
 const AUTO = Object.keys(AUTO_STEPS);
-const EARLY = ["pick", "pick-lock", "payment", "intake", "brief-confirm",
+const EARLY = ["pick", "payment", "intake", "brief-confirm",
   "logo-job"];
 const FIRST_BUILD = AUTO.indexOf("website-visuals");
 
@@ -62,6 +59,5 @@ export async function orderClockOf(records: ServiceRecords, client: string,
   return { stage: built ? "building" : "designing", waiting,
     left: Math.max(0, Math.round(minutesFor(ahead, table)
       - (waiting ? 0 : spent))),
-    slower: !waiting && at >= 0 && isSlow(spent, cur),
-    lockedUntil: open.step === "pick-lock" ? open.until ?? null : null };
+    slower: !waiting && at >= 0 && isSlow(spent, cur) };
 }

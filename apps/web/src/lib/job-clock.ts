@@ -27,16 +27,13 @@ export type Progress = {
   slower: boolean;
   /** The job waits on the client: no time is shown. */
   waiting: boolean;
-  /** The client has picked and may still change it, until this
-   * instant: the bar says so, not "building". */
-  lockedUntil: string | null;
   /** Percent of the bar, by minutes when there are some, else stages. */
   percent: number;
 };
 
 /** What the order job filed (worker-service order-clock.ts). */
 export type OrderFacts = { waiting: boolean; left: number;
-  slower: boolean; lockedUntil?: string | null };
+  slower: boolean };
 
 /** Where the job stands and the minutes left. `since` is when the
  * current stage began, `now` the present, both ISO instants; `order`
@@ -66,7 +63,6 @@ export function clockOf(f: StageFacts, o: { table?: Readonly<
     : Math.round(100 * done / STAGES.length);
   return { done, total: STAGES.length, current: STAGES[i]!, left, slower,
     waiting: ord?.waiting ?? false,
-    lockedUntil: ord?.lockedUntil ?? null,
     percent: Math.min(100, Math.max(0, percent)) };
 }
 

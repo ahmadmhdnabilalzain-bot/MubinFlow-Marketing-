@@ -219,8 +219,7 @@ describe("the website order job", () => {
     await p.close();
   });
 
-  it("4xm: the record keeps what follows, and the pick lock's end, "
-    + "for the build bar", async () => {
+  it("4xm: the record keeps what follows, for the build bar", async () => {
     const o = stubOrder(["website-visuals", "website-build", "approve"]);
     const { s: j, p, rec } = rig(o);
     // the stub's `ahead` is the flow's own count: no motion step
@@ -229,14 +228,6 @@ describe("the website order job", () => {
       "demo-bakery/o1");
     expect(r?.ahead).toEqual([]);
     expect(o.ran).toEqual(["website-visuals", "website-build"]);
-    const lock = stubOrder(["pick-lock"]);
-    lock.ports.state = async () => ({ step: "pick-lock",
-      until: "2026-12-21T10:05:00Z" });
-    const k = rig(lock);
-    await k.s.tick();
-    const l = await k.rec.get<{ until?: string }>("website-order",
-      "demo-bakery/o1");
-    expect(l?.until).toBe("2026-12-21T10:05:00Z");
     await p.close();
   });
 });

@@ -178,20 +178,3 @@ describe.each(["en", "ar"] as const)("the page parts in %s", (l) => {
     expect(tree).not.toMatch(/\bAI\b|LEDGER|\b4[a-z]{2}\b/);
   });
 });
-
-describe.each(["en", "ar"] as const)("the bar during a pick lock (%s)",
-  (l) => {
-    it("says the pick may still be changed, not that it is building",
-      async () => {
-        locale = l;
-        const f = { ...F, documentsIn: false, buildStarted: false };
-        const progress = clockOf(f, { order: { waiting: false, left: 38,
-          slower: false, lockedUntil: "2026-12-21T10:05:00Z" } });
-        const html = renderToStaticMarkup(await JobProgress({
-          rows: timelineOf(f), progress, paid: true }));
-        const bar = /data-testid="bar-step">([^<]*)</.exec(html)?.[1];
-        expect(bar).toContain("10:05");
-        expect(bar).not.toBe(l === "ar" ? "نبني موقعك" : "Building your site");
-        expect(html).toContain(l === "ar" ? "التصميم" : "Designing");
-      });
-  });

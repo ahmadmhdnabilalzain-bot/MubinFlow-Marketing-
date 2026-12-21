@@ -182,3 +182,6 @@ tools/lib/owner-pick.mjs. Neither exists. The real path is below.
    the bar's lock path stay for the logo job. Size: 2 to 4 lines of
    copy and their Arabic through the gate; no code.
  Logo and social orders are unchanged (own locks).
+ The bar's "change it until" path (M5, second half) is removed: no
+ lockedUntil in the clock, the record or the component, and its two
+ tests; websites never show it. The static-motion half of M5 stays.
