@@ -72,7 +72,8 @@ test('refuses in words: unknown id, schema, fallback, bake, no adapter',
     assert.match(await say(mount('shader-aurora', '', '  <i></i> ')),
       /no fallback content/);
     assert.match(await say(mount('video-fx-clip')), /must be a file of/);
-    assert.match(await say(mount('embed-target')), /another platform/);
+    assert.match(await say(mount('embed-target')),
+      /must be a file of this order/);
     assert.match(await say(mount('ar-viewer')), /cannot be placed/);
     assert.match(await say(mount('msdf-text')), /cannot be placed/);
     assert.match(await say('<div data-mf-block="fluid-ink"><p>x'),

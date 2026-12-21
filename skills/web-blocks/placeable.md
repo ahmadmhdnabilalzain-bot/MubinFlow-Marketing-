@@ -247,6 +247,13 @@ first time.
   --mf-<param> on the mount (a number from "from" to "to"); style the mount's
   own children with it, e.g. style="opacity:var(--mf-amount,1)". Budget: 4.0
   KB gzip. RTL: yes.
+- scene-sequence: Two to four shader looks joined by a transition, their
+  speed eased, baked into one H.264 MP4 clip the page plays. props:
+  looks:array=["jade-flute-glass-001", "ember-rays-011"],
+  shotSeconds:number=3, join:fade | dissolve | fadeblack | wipeleft |
+  slideleft | zoomin="fade", joinSeconds:number=0.8, ease:linear | in | out |
+  inOut | outCubic | outBack="inOut", width:number=640. Budget: 82.5 KB gzip.
+  RTL: yes.
 - scene-variables: Named number, colour and switch variables with variants
   that drive any shader from a page control, a clock or audio. props:
   variant:string="", variables:array=[{"name":"glow", "kind":"number",
@@ -269,6 +276,11 @@ first time.
   steps:number=48, maxDpr:number=1.5, transparent:boolean=false the mount
   holds <img src=(a file of the order) alt=...>: that is its picture. Budget:
   6.0 KB gzip. RTL: yes.
+- shader-author-loop: A shader written from the client's brief,
+  compile-checked and drawn as a 12 second seamless loop baked into an H.264
+  MP4 the page plays; its GLSL source is kept in the build. props:
+  brief:string="Warm light moving across desert dunes at dusk",
+  colours:array=[]. Budget: 82.5 KB gzip. RTL: yes.
 - shader-extra: Full-frame WebGL2 shaders: metaballs, colour panels, dot
   orbits, a pulsing border and faceted smoke. props: shader:melt-metaballs |
   slide-colour-panels | grid-dot-orbit | frame-pulsing-border |

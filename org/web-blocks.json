@@ -4,7 +4,7 @@
     "WEB_BLOCKS of each package. Do not edit. Text fields are",
     "lists of lines: join them with a space."
   ],
-  "count": 69,
+  "count": 71,
   "blocks": [
     {
       "id": "alpha-loop",
@@ -828,9 +828,10 @@
       "kind": "bake",
       "mount": "embedTarget",
       "what": [
-        "One shader scene as the files for html, react, next,",
-        "vue, svelte, framer, webflow or json, each with its own",
-        "runtime."
+        "One shader file of the order written as the files for",
+        "html, react, next, vue, svelte, framer, webflow or json,",
+        "each with its own runtime, kept in the build's handoff",
+        "folder for the client's developer; the page lists them."
       ],
       "props": {
         "type": "object",
@@ -874,6 +875,20 @@
           "production": {
             "type": "boolean",
             "default": true
+          },
+          "fragment": {
+            "type": "string",
+            "default": "scene.frag"
+          },
+          "fallback": {
+            "type": "string",
+            "default": "linear-gradient(160deg, #e9d3a6, #1f7a7a)"
+          },
+          "loop": {
+            "type": "number",
+            "default": 8,
+            "minimum": 1,
+            "maximum": 60
           }
         },
         "additionalProperties": false
@@ -891,7 +906,8 @@
         ]
       },
       "fallback": [
-        "The scene's CSS fallback colour or gradient in the box."
+        "The client's own words in the box; the page links the",
+        "files."
       ],
       "needs": [
         "none"
@@ -2262,6 +2278,97 @@
       ]
     },
     {
+      "id": "scene-sequence",
+      "package": "@payroll/marketing-scene-sequence",
+      "family": "pictures",
+      "kind": "bake",
+      "mount": "renderSequence",
+      "what": [
+        "Two to four shader looks joined by a transition, their",
+        "speed eased, baked into one H.264 MP4 clip the page",
+        "plays."
+      ],
+      "props": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "looks": {
+            "type": "array",
+            "minItems": 2,
+            "maxItems": 4,
+            "default": [
+              "jade-flute-glass-001",
+              "ember-rays-011"
+            ],
+            "items": {
+              "type": "string",
+              "pattern": "^[a-z0-9-]{3,60}$"
+            }
+          },
+          "shotSeconds": {
+            "type": "number",
+            "default": 3,
+            "minimum": 1,
+            "maximum": 4
+          },
+          "join": {
+            "type": "string",
+            "default": "fade",
+            "enum": [
+              "fade",
+              "dissolve",
+              "fadeblack",
+              "wipeleft",
+              "slideleft",
+              "zoomin"
+            ]
+          },
+          "joinSeconds": {
+            "type": "number",
+            "default": 0.8,
+            "minimum": 0.3,
+            "maximum": 1.5
+          },
+          "ease": {
+            "type": "string",
+            "default": "inOut",
+            "enum": [
+              "linear",
+              "in",
+              "out",
+              "inOut",
+              "outCubic",
+              "outBack"
+            ]
+          },
+          "width": {
+            "type": "number",
+            "default": 640,
+            "minimum": 320,
+            "maximum": 1280
+          }
+        }
+      },
+      "budget": {
+        "gzipBytes": 82500
+      },
+      "reducedMotion": [
+        "The poster frame stays; the clip never autoplays."
+      ],
+      "rtl": {
+        "supported": true,
+        "how": [
+          "No text; the picture is direction free."
+        ]
+      },
+      "fallback": [
+        "A poster <img> inside the <video>; no script needed."
+      ],
+      "needs": [
+        "none"
+      ]
+    },
+    {
       "id": "scene-variables",
       "package": "@payroll/marketing-shader-library",
       "family": "shaders",
@@ -2650,6 +2757,59 @@
       "fallback": [
         "A CSS gradient or SVG still of the same palette in the",
         "box."
+      ],
+      "needs": [
+        "none"
+      ]
+    },
+    {
+      "id": "shader-author-loop",
+      "package": "@payroll/marketing-shader-author",
+      "family": "pictures",
+      "kind": "bake",
+      "mount": "authorShader",
+      "what": [
+        "A shader written from the client's brief,",
+        "compile-checked and drawn as a 12 second seamless loop",
+        "baked into an H.264 MP4 the page plays; its GLSL source",
+        "is kept in the build."
+      ],
+      "props": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "brief": {
+            "type": "string",
+            "default": "Warm light moving across desert dunes at dusk",
+            "minLength": 12,
+            "maxLength": 300
+          },
+          "colours": {
+            "type": "array",
+            "minItems": 0,
+            "maxItems": 5,
+            "default": [],
+            "items": {
+              "type": "string",
+              "pattern": "^#[0-9a-fA-F]{6}$"
+            }
+          }
+        }
+      },
+      "budget": {
+        "gzipBytes": 82500
+      },
+      "reducedMotion": [
+        "The poster frame stays; the clip never autoplays."
+      ],
+      "rtl": {
+        "supported": true,
+        "how": [
+          "No text; the picture is direction free."
+        ]
+      },
+      "fallback": [
+        "A poster <img> inside the <video>; no script needed."
       ],
       "needs": [
         "none"
