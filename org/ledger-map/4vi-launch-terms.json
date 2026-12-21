@@ -292,5 +292,12 @@
   "grade": "partial",
   "evidence": [],
   "why": "W-CAPACITY sizes for 1-2 clients a day on today's set-up"
+ },
+ {
+  "id": "4wp",
+  "class": "rule",
+  "grade": "partial",
+  "evidence": [],
+  "why": "W-JUDGED-RUNS ignores every verdict made before the lift"
  }
 ]

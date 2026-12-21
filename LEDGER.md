@@ -3973,3 +3973,10 @@ The owner's words are in
   two new clients a day; capacity is raised (more servers, higher
   vendor limits) only after the first two or three clients, on the
   owner's approval. The capacity check refuses rather than overruns.
+- **4wp** (2026-12-21) Owner: "We wont go back in time for previous
+  judgement. At that time the agent generating content was already weak
+  with many bugs". Rule: no verdict, score or ranking made before the
+  judging hold lifts (4vx) counts for anything: not as a pass, a fail,
+  a baseline or a figure to beat. Judging after the lift starts from
+  fresh work made on the final code; older verdict files are not read
+  by any judged run.
