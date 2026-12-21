@@ -64,6 +64,10 @@ export {
   type InsightsPorts,
 } from "./social-insights";
 export { FIRST_DAY } from "./social-first-day";
+export {
+  addWorkingDays, isWorkingDay, nextWorkingDay, workingDaysBetween,
+} from "./social-work-days";
+export { scriptWindow, SCRIPT_DAYS } from "./social-script";
 export { SPLIT, splitOf, withSplit } from "./social-split";
 export { progressOf, type Making, type Progress } from "./social-window";
 export { supportHook, type SupportHookOptions } from "./support-hook";

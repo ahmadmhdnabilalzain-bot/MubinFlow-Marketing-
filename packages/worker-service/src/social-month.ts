@@ -7,7 +7,8 @@ import { WINDOW, keepStory, save, tell, type Ctx }
   from "./social-order-ctx";
 import { socialLine } from "./social-order-lines";
 import {
-  addDays, type Best, gulfDay, gulfInstant, mixOf, planMonth, WINDOWS,
+  addDays, type Best, floorOf, gulfDay, gulfInstant, mixOf, planMonth,
+  WINDOWS,
 } from "./social-calendar";
 import { settleFirstDay } from "./social-first-day";
 import { progressOf, queueMonth } from "./social-window";
@@ -28,11 +29,13 @@ export const monthLink = (c: Ctx) => `/client/month/${c.order}`;
 export async function startMaking(c: Ctx, f: SocialFacts) {
   if (c.rec.making) return;
   const paidAt = f.paidAt ?? c.at;
+  const mix = mixOf(f.count, f.perMonth);
   c.rec.making = queueMonth(paidAt, f.count);
   const d = settleFirstDay(f.firstDay, paidAt);
   c.rec.firstDay = d.day;
-  c.rec.mix = mixOf(f.count, f.perMonth);
-  await tell(c, "month/making", "stage", socialLine("month-making", {
+  c.rec.mix = mix;
+  await tell(c, "month/making", "stage", socialLine(c.p.makePlan
+    ? "month-making-plan" : "month-making", {
     count: f.count, by: stamp(c.rec.making.deadline), first: d.day }));
   if (d.moved) await tell(c, "month/first-day", "stage",
     socialLine("first-day-moved", { first: d.day }));
@@ -43,10 +46,21 @@ export async function startMaking(c: Ctx, f: SocialFacts) {
 export function calendarize(c: Ctx, set: PieceState[] | readonly
   { platform: string; kind: string; film?: unknown; motion?: unknown }[]) {
   const first = c.rec.firstDay!;
-  const floor = new Date(Date.parse(c.rec.making!.paidAt) + 72 * HOUR)
-    .toISOString();
-  return planMonth([...set], first, floor, c.rec.best);
+  const floor = floorOf(c.rec.making!.paidAt);
+  return planMonth([...set], first, floor, c.rec.best,
+    c.rec.scripts?.videoFrom);
 }
+
+/** When the month is shown with what is ready: 24 hours after
+ * payment, or, with videos, once the last script's window has closed
+ * and the videos have had their 24 hours of making (4xa). */
+const showBy = (c: Ctx): string => {
+  const w = c.rec.scripts;
+  const m = c.rec.making!;
+  return w && Date.parse(w.deadline) + 24 * HOUR > Date.parse(m.deadline)
+    ? new Date(Date.parse(w.deadline) + 24 * HOUR).toISOString()
+    : m.deadline;
+};
 
 const passed = (c: Ctx) => c.rec.pieces.filter((p) => p.check === "passed");
 
@@ -55,7 +69,11 @@ const passed = (c: Ctx) => c.rec.pieces.filter((p) => p.check === "passed");
 export async function watchWindow(c: Ctx) {
   const m = c.rec.making;
   if (!m || m.shownAt) return;
-  m.made = passed(c).length;
+  // a video waits on its script (4xa): the 24 hours and the 18-hour
+  // alert are for the pieces that have no script step
+  const due = c.rec.pieces.filter((p) => !p.scripting);
+  m.made = passed(c).filter((p) => !p.scripting).length;
+  m.total = due.length;
   const g = progressOf(m, c.at);
   if (g.alertDue) {
     m.alerted = c.at;
@@ -83,7 +101,7 @@ export async function showMonth(c: Ctx) {
   const ready = passed(c);
   const all = ready.length === c.rec.pieces.length;
   if (ready.length === 0 || (!all && Date.parse(c.at)
-    < Date.parse(m.deadline))) return;
+    < Date.parse(showBy(c)))) return;
   for (const p of ready) {
     p.status = "waiting"; p.shownAt = c.at; p.reminded = false;
     keepStory(c.rec, p);

@@ -84,7 +84,7 @@ describe("the first day and the video split reach the job", () => {
     expect(f.perMonth).toMatchObject({ motion: 2, cinematic: 14 });
     await w.h.close();
   }, 90_000);
-  it("planted: a day inside 72 hours, or a split that does not add up, "
+  it("planted: a day inside 5 working days, or a split that does not add up, "
     + "is not filed", async () => {
     const w = await world();
     const r = pgRecords(w.h.db, w.h.time.iso);
