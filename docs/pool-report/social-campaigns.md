@@ -6,7 +6,9 @@ measured.
 
 ## What was upgraded (from git)
 
-142 commits touched the pool's map, scope, cards or door in the last day:
+143 commits touched the pool's map, scope, cards or door in the last day:
+- Ledger 4wu: add the craft the owner did not send
+- Regenerate after the review-logo, social-calendar and merge-film merges
 - Regenerate after the web chain-e merge
 - Build parity-scroll-block: pin, sideways track, clip reveal and marquee over
   a mount's children
@@ -21,8 +23,6 @@ measured.
 - Regenerate and re-ingest after merging the base
 - LEDGER 4wr: social judged run is a package 1 order on the owner's page, one
   piece at a time
-- LEDGER 4wq: our own site is the website judged run
-- LEDGER 4wp: no verdict before the judging lift counts; judging starts fresh
 
 Ingest journal: 29 ingests on 2026-12-20, 2026-12-21.
 
