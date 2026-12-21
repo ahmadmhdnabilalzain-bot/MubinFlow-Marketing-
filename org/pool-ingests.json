@@ -5765,6 +5765,111 @@
     "social-content",
     "ugc-photo-video"
    ]
+  },
+  {
+   "file": "skills/web-blocks/interact.md",
+   "sha": "5389fb7094e8742d",
+   "service": "website",
+   "services": [
+    "website"
+   ],
+   "segment": "craft",
+   "date": "2026-12-21",
+   "before": {
+    "1": 0,
+    "2": 0,
+    "3": 0,
+    "4": 0,
+    "5": 0,
+    "6": 0,
+    "7": 0,
+    "8": 0,
+    "10": 0
+   },
+   "after": {
+    "1": 0,
+    "2": 0,
+    "3": 0,
+    "4": 0,
+    "5": 0,
+    "6": 0,
+    "7": 0,
+    "8": 0,
+    "10": 0
+   },
+   "prefixChanged": [
+    "website"
+   ]
+  },
+  {
+   "file": "skills/web-blocks/placeable.md",
+   "sha": "02ecb4cb9a4864b7",
+   "service": "website",
+   "services": [
+    "website"
+   ],
+   "segment": "rules",
+   "date": "2026-12-21",
+   "before": {
+    "1": 0,
+    "2": 0,
+    "3": 0,
+    "4": 0,
+    "5": 0,
+    "6": 0,
+    "7": 0,
+    "8": 0,
+    "10": 0
+   },
+   "after": {
+    "1": 0,
+    "2": 0,
+    "3": 0,
+    "4": 0,
+    "5": 0,
+    "6": 0,
+    "7": 0,
+    "8": 0,
+    "10": 0
+   },
+   "prefixChanged": [
+    "website"
+   ]
+  },
+  {
+   "file": "skills/web-blocks/scene.md",
+   "sha": "7850bbe622bf68bd",
+   "service": "website",
+   "services": [
+    "website"
+   ],
+   "segment": "craft",
+   "date": "2026-12-21",
+   "before": {
+    "1": 0,
+    "2": 0,
+    "3": 0,
+    "4": 0,
+    "5": 0,
+    "6": 0,
+    "7": 0,
+    "8": 0,
+    "10": 0
+   },
+   "after": {
+    "1": 0,
+    "2": 0,
+    "3": 0,
+    "4": 0,
+    "5": 0,
+    "6": 0,
+    "7": 0,
+    "8": 0,
+    "10": 0
+   },
+   "prefixChanged": [
+    "website"
+   ]
   }
  ]
 }

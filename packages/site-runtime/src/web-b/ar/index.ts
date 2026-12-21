@@ -20,6 +20,9 @@ export interface ArOptions {
   env: Env; arEnv: ArEnv; iosSrc?: string; viewerSrc?: string;
   integrity?: string; scale?: "auto" | "fixed"; placement?: "floor" | "wall";
   settleMs?: number; fallbackUrl?: string;
+  /** Brings the viewer in from inside the page's own script (a lazy
+   * import of a bundled module), so no second script is ever added. */
+  loadViewer?: () => Promise<unknown>;
 }
 export interface ArHandle {
   form: Form; plan: ArPlan; el: HTMLElement; state(): ArState;
@@ -138,7 +141,10 @@ export function mountAr(o: ArOptions): ArHandle {
     });
     v.addEventListener("error", () => { btn.hidden = true;
       set("failed", w.failed); });
-    void loadViewer(d, o.viewerSrc ?? VIEWER_SRC, o.integrity).catch(() => {
+    const ready = o.loadViewer ? o.loadViewer().then(() => d.defaultView!
+      .customElements.whenDefined("model-viewer")).then(() => undefined)
+      : loadViewer(d, o.viewerSrc ?? VIEWER_SRC, o.integrity);
+    void ready.catch(() => {
       if (alive) { btn.hidden = true; set("failed", w.failed); }
     });
     setTimeout(() => { if (alive && state === "loading") set("failed",

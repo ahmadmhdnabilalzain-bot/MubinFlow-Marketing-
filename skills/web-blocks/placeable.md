@@ -110,9 +110,26 @@ first time.
   still, an image sequence and a clean fall back. props: alt:string="Product",
   poster:string="/media/product.png", webm:string="/media/product.webm",
   mov:string="/media/product.mov". Budget: 3.0 KB gzip. RTL: yes.
+- ar-viewer: A model viewer with a poster and an AR button only where the
+  device has an AR path. props: src:string="/models/product.glb",
+  poster:string="/media/product.png", alt:string="Product", lang:en | ar="en",
+  scale:auto | fixed="auto", placement:floor | wall="floor" props.src is a
+  plain .glb of the order (no Draco, meshopt or KTX2) and props.poster a
+  picture; the viewer is inside the page script and adds about 200 KB gzip, so
+  place few other 3D blocks on the page. The mount's words must not speak of
+  AR: the block shows its own button only where the device has AR. Budget: 5.0
+  KB gzip. RTL: yes.
 - atmos-hero: Height fog, light shafts and smoke ribbons over a 3D hero.
   props: fog:boolean=true, rays:boolean=true, ribbons:boolean=true. Budget:
   9.0 KB gzip. RTL: yes.
+- audio-bed: Sound that waits for a visible toggle: cues on scroll, hover
+  and click over an ambient bed. props: lang:en | ar="en", bed:string="",
+  volume:number=0.6, cues:array=[], chapters:array=[] sound that waits for a
+  visible toggle; the build makes the files. props.cues: [{id, voice: tick |
+  chime | low | rise (or src: a sound file of the order), on: click | hover
+  with selector (#id, .class or tag of an element in the mount), or enter |
+  leave with chapter}], props.chapters: [{id, from, to}] as 0..1 of the
+  scroll, props.bed: "pad" for an ambient bed. Budget: 6.0 KB gzip. RTL: yes.
 - bg-liquid: A slow liquid background behind the words: metaballs or a
   ferrofluid, in the brand brass. props: kind:metaballs | ferro="metaballs",
   seed:integer=7 draws behind the mount's words; give the mount a height
@@ -261,6 +278,14 @@ first time.
   recording:string="recording.mp4", longEdge:number=1280 FALLBACK: a <p>
   caption in the client's words; "recording" must be an order video file; the
   page gets a clip. Budget: 1.0 KB gzip. RTL: yes.
+- msdf-text: Sharp text and numbers drawn inside a 3D scene from a
+  signed-distance atlas. props: text:string="Dubai", size:number=1,
+  maxWidth:number=8, dir:auto | ltr | rtl="auto", align:start | center |
+  end="start", colour:string="#ffffff", font:string="" the mount's own words,
+  as real HTML, are drawn from a font atlas the build makes from the brand
+  font; props.text must equal those words (at most 120 letters); props.font is
+  an optional .ttf or .otf file of the order. Give the mount a height. Budget:
+  5.0 KB gzip. RTL: yes.
 - nav-fx: A menu effect on the mount's own <nav>: a dock that swells under
   the pointer, rows that flow, or a gooey pill. props: mode:dock | flowing |
   gooey="dock", max:number=1.7, radius:number=140, repeat:integer=4,
