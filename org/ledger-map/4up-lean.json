@@ -46,9 +46,13 @@
   {
     "id": "4ut",
     "class": "rule",
-    "grade": "missing",
-    "evidence": [],
-    "why": "owner rule, built by unit FIX-MAP"
+    "grade": "enforced",
+    "evidence": [
+      "tools/pool-audit-full.test.mjs: planted: a knowledge file in no rule",
+      "tools/pool-audit-full.test.mjs: planted: a hand-edited copy",
+      "tools/pool-cache.test.mjs: a call carries the same bytes and hash cold",
+      "tools/knowledge-pool.test.mjs: planted: a changed source makes its"
+    ]
   },
   {
     "id": "4uv",

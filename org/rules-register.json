@@ -15776,15 +15776,11 @@
    "applies": [
     "process"
    ],
-   "check": "review",
-   "reasonKey": "open",
-   "reason": [
-    "no code check fails on a breach yet (ledger map: text ",
-    "only). Secret files and key patterns are tested (4dl ",
-    "scan). The client-name half is 3c (U02)."
-   ],
-   "also": [
-    "tools/rules-u03.test.mjs"
+   "check": "code",
+   "evidence": [
+    "tools/rules-u03.test.mjs",
+    "tools/rules-u02.test.mjs",
+    "tools/secret-scan.test.mjs"
    ],
    "kinds": "all"
   },
@@ -16773,10 +16769,17 @@
     "seo",
     "flow"
    ],
-   "check": "code",
-   "evidence": [
-    "tools/rules-u03.test.mjs",
-    "tools/skill-matrix.test.mjs"
+   "check": "review",
+   "reasonKey": "open",
+   "reason": [
+    "no code check fails on a breach yet (ledger map: partial). ",
+    "No new agent without a bar. Three bars (film-producer, ",
+    "logo-,designer, business-kit-designer) are missing ",
+    "and,docs/assessment/bars is not in U03."
+   ],
+   "also": [
+    "tools/skill-matrix.test.mjs",
+    "tools/rules-u03.test.mjs"
    ],
    "kinds": "seo-geo"
   },
@@ -16854,16 +16857,11 @@
     "flow",
     "copy"
    ],
-   "check": "review",
-   "reasonKey": "open",
-   "reason": [
-    "no code check fails on a breach yet (ledger map: partial). ",
-    "Corrections are logged per agent and no client job is ",
-    "committed. Still open: a run-start gate on an owner-site ",
-    "flag needs a source change outside the files of unit U05."
-   ],
-   "also": [
-    "packages/marketing/tests/marketing/services/lesson-loop.test.ts",
+   "check": "code",
+   "evidence": [
+    "packages/host-prod/tests/owner-site.test.ts",
+    "packages/host-prod/tests/owner-site.test.ts",
+    "packages/host-prod/tests/owner-site.test.ts",
     "tools/rules-u05.test.mjs"
    ],
    "kinds": "all"
@@ -18586,17 +18584,11 @@
    "applies": [
     "process"
    ],
-   "check": "review",
-   "reasonKey": "open",
-   "reason": [
-    "no code check fails on a breach yet (ledger map: partial). ",
-    "Engine windows (5 d, 48 h, 24 h, 24 h) and email-code ",
-    "sign-in are tested. Left: ",
-    "packages/worker-service/src/silence.ts never passes stage ",
-    "final or the 24 h revision time; out of U08 files."
-   ],
-   "also": [
-    "packages/worker-service/tests/silence.test.ts"
+   "check": "code",
+   "evidence": [
+    "packages/worker-service/tests/silence.test.ts",
+    "packages/engine/tests/marketing/silence.test.ts",
+    "apps/web/tests/sign-in-code.test.ts"
    ],
    "kinds": "all"
   },
@@ -24190,12 +24182,10 @@
    "applies": [
     "process"
    ],
-   "check": "review",
-   "reasonKey": "open",
-   "reason": [
-    "no code check fails on a breach yet (ledger map: missing). ",
-    "copy standard and gate for concept headlines; concepts ",
-    "redone"
+   "check": "code",
+   "evidence": [
+    "tools/concept-copy.test.mjs",
+    "tools/copy-gate.test.mjs"
    ],
    "kinds": "all"
   },
@@ -24393,11 +24383,11 @@
    "applies": [
     "process"
    ],
-   "check": "review",
-   "reasonKey": "open",
-   "reason": [
-    "no code check fails on a breach yet (ledger map: missing). ",
-    "app under mubinflow.ae; Start opens it; one API"
+   "check": "code",
+   "evidence": [
+    "apps/web/tests/client-api.test.ts",
+    "apps/web/tests/client-api.test.ts",
+    "tools/check-product-names.test.mjs"
    ],
    "kinds": "all"
   },
@@ -24602,11 +24592,11 @@
    "applies": [
     "flow"
    ],
-   "check": "review",
-   "reasonKey": "open",
-   "reason": [
-    "no code check fails on a breach yet (ledger map: missing). ",
-    "build the rule and a failing test; due on the lead's plan"
+   "check": "code",
+   "evidence": [
+    "tools/approval-flow.test.mjs",
+    "tools/website-flow.test.mjs",
+    "tools/visual-flow-make.test.mjs"
    ],
    "kinds": "all"
   },
@@ -24678,14 +24668,10 @@
    "applies": [
     "flow"
    ],
-   "check": "review",
-   "reasonKey": "open",
-   "reason": [
-    "no code check fails on a breach yet (ledger map: partial). ",
-    "build the rule and a failing test; due on the lead's plan"
-   ],
-   "also": [
-    "packages/worker-service/tests/logo-scheduler.test.ts"
+   "check": "code",
+   "evidence": [
+    "packages/site-deploy/tests/order-rules.test.ts",
+    "packages/site-deploy/tests/order-rules-all.test.ts"
    ],
    "kinds": "all"
   },
@@ -24853,11 +24839,10 @@
    "applies": [
     "flow"
    ],
-   "check": "review",
-   "reasonKey": "open",
-   "reason": [
-    "no code check fails on a breach yet (ledger map: missing). ",
-    "build the rule and a failing test"
+   "check": "code",
+   "evidence": [
+    "tools/cost-report.test.mjs",
+    "tools/cost-report.test.mjs"
    ],
    "kinds": "all"
   },
@@ -25001,11 +24986,11 @@
    "applies": [
     "flow"
    ],
-   "check": "review",
-   "reasonKey": "open",
-   "reason": [
-    "no code check fails on a breach yet (ledger map: missing). ",
-    "build the rule and a failing test"
+   "check": "code",
+   "evidence": [
+    "tools/done-gate.test.mjs",
+    "tools/done-gate.test.mjs",
+    "tools/done-gate.test.mjs"
    ],
    "kinds": "all"
   },
@@ -25029,11 +25014,9 @@
     "card",
     "seo"
    ],
-   "check": "review",
-   "reasonKey": "open",
-   "reason": [
-    "no code check fails on a breach yet (ledger map: missing). ",
-    "build the rule and a failing test"
+   "check": "code",
+   "evidence": [
+    "tools/launch-services.test.mjs"
    ],
    "kinds": "all-but:website"
   },
@@ -25184,9 +25167,13 @@
    "check": "review",
    "reasonKey": "open",
    "reason": [
-    "no code check fails on a breach yet (ledger map: missing). ",
+    "no code check fails on a breach yet (ledger map: partial). ",
     "reports name the real-phone gap; WebKit and mobile ",
     "Chromium runs"
+   ],
+   "also": [
+    "tools/device-profiles.test.mjs",
+    "tools/device-profiles.test.mjs"
    ],
    "kinds": "all"
   },
@@ -25205,12 +25192,13 @@
    "applies": [
     "flow"
    ],
-   "check": "review",
-   "reasonKey": "open",
-   "reason": [
-    "no code check fails on a breach yet (ledger map: missing). ",
-    "one call door, refusal on missing packs, call trace, ",
-    "bypass scan"
+   "check": "code",
+   "evidence": [
+    "tools/model-door.test.mjs",
+    "tools/model-door.test.mjs",
+    "tools/model-door.test.mjs",
+    "tools/model-door.test.mjs",
+    "tools/model-door.test.mjs"
    ],
    "kinds": "all"
   },
@@ -25331,12 +25319,11 @@
    "applies": [
     "process"
    ],
-   "check": "review",
-   "reasonKey": "open",
-   "reason": [
-    "no code check fails on a breach yet (ledger map: missing). ",
-    "org/rival-gaps.json with a test; launch gate reads open ",
-    "rows"
+   "check": "code",
+   "evidence": [
+    "tools/rival-gaps.test.mjs",
+    "tools/rival-gaps.test.mjs",
+    "tools/rival-gaps.test.mjs"
    ],
    "kinds": "all"
   },
@@ -25377,12 +25364,11 @@
     "picture",
     "flow"
    ],
-   "check": "review",
-   "reasonKey": "open",
-   "reason": [
-    "no code check fails on a breach yet (ledger map: missing). ",
-    "show gate: checker pass + door trace before any visual ",
-    "ships"
+   "check": "code",
+   "evidence": [
+    "tools/done-gate.test.mjs",
+    "tools/done-gate.test.mjs",
+    "tools/check-ui-bans.test.mjs"
    ],
    "kinds": "social-content social-campaigns ugc-photo-video"
   },
@@ -25399,11 +25385,10 @@
    "applies": [
     "process"
    ],
-   "check": "review",
-   "reasonKey": "open",
-   "reason": [
-    "no code check fails on a breach yet (ledger map: missing). ",
-    "acceptance register and done gate"
+   "check": "code",
+   "evidence": [
+    "tools/done-gate.test.mjs",
+    "tools/done-gate.test.mjs"
    ],
    "kinds": "all"
   },
@@ -25567,11 +25552,10 @@
    "applies": [
     "process"
    ],
-   "check": "review",
-   "reasonKey": "open",
-   "reason": [
-    "no code check fails on a breach yet (ledger map: missing). ",
-    "Factories facts from its repo; no names; read-back fact"
+   "check": "code",
+   "evidence": [
+    "tools/order-materials.test.mjs",
+    "tools/order-materials.test.mjs"
    ],
    "kinds": "all"
   },
@@ -25588,11 +25572,10 @@
    "applies": [
     "process"
    ],
-   "check": "review",
-   "reasonKey": "open",
-   "reason": [
-    "no code check fails on a breach yet (ledger map: missing). ",
-    "rival rows for Figma/ChatGPT apps marked exception; test"
+   "check": "code",
+   "evidence": [
+    "tools/rival-gaps.test.mjs",
+    "tools/rival-gaps.test.mjs"
    ],
    "kinds": "all"
   },
@@ -25629,11 +25612,10 @@
    "applies": [
     "process"
    ],
-   "check": "review",
-   "reasonKey": "open",
-   "reason": [
-    "no code check fails on a breach yet (ledger map: missing). ",
-    "game-asset and course rival rows marked exception; test"
+   "check": "code",
+   "evidence": [
+    "tools/rival-gaps.test.mjs",
+    "tools/rival-gaps.test.mjs"
    ],
    "kinds": "all"
   },
@@ -25669,11 +25651,10 @@
    "applies": [
     "flow"
    ],
-   "check": "review",
-   "reasonKey": "open",
-   "reason": [
-    "no code check fails on a breach yet (ledger map: missing). ",
-    "pool index, search, rules by kind; tests green"
+   "check": "code",
+   "evidence": [
+    "tools/knowledge-pool.test.mjs",
+    "tools/knowledge-pool.test.mjs"
    ],
    "kinds": "all"
   },
@@ -25738,11 +25719,12 @@
     "logo",
     "card"
    ],
-   "check": "review",
-   "reasonKey": "open",
-   "reason": [
-    "no code check fails on a breach yet (ledger map: missing). ",
-    "service map; one-home and link tests"
+   "check": "code",
+   "evidence": [
+    "tools/knowledge-pool.test.mjs",
+    "tools/knowledge-pool.test.mjs",
+    "tools/knowledge-pool.test.mjs",
+    "tools/knowledge-pool.test.mjs"
    ],
    "kinds": "logo-and-identity"
   },
@@ -25759,11 +25741,11 @@
    "applies": [
     "process"
    ],
-   "check": "review",
-   "reasonKey": "open",
-   "reason": [
-    "no code check fails on a breach yet (ledger map: missing). ",
-    "generated copies; drift test"
+   "check": "code",
+   "evidence": [
+    "tools/knowledge-pool.test.mjs",
+    "tools/knowledge-pool.test.mjs",
+    "tools/pool-fix-role.test.mjs"
    ],
    "kinds": "all"
   },
@@ -25809,11 +25791,10 @@
    "applies": [
     "flow"
    ],
-   "check": "review",
-   "reasonKey": "open",
-   "reason": [
-    "no code check fails on a breach yet (ledger map: missing). ",
-    "service on every seat call; refusal and scan"
+   "check": "code",
+   "evidence": [
+    "tools/knowledge-pool.test.mjs",
+    "tools/model-door.test.mjs"
    ],
    "kinds": "all"
   },
@@ -26287,11 +26268,12 @@
    "applies": [
     "flow"
    ],
-   "check": "review",
-   "reasonKey": "open",
-   "reason": [
-    "no code check fails on a breach yet (ledger map: missing). ",
-    "owner rule on the pool; unit FIX-MAP"
+   "check": "code",
+   "evidence": [
+    "tools/pool-audit-full.test.mjs",
+    "tools/pool-audit-full.test.mjs",
+    "tools/pool-cache.test.mjs",
+    "tools/knowledge-pool.test.mjs"
    ],
    "kinds": "all"
   },
@@ -26619,12 +26601,11 @@
    "applies": [
     "picture"
    ],
-   "check": "review",
-   "reasonKey": "open",
-   "reason": [
-    "no code check fails on a breach yet (ledger map: missing). ",
-    "issuer details from the owner, then signup-world.ts with a ",
-    "test"
+   "check": "code",
+   "evidence": [
+    "tools/licence-file.test.mjs",
+    "tools/licence-file.test.mjs",
+    "apps/web/tests/invoice-issuer.test.ts"
    ],
    "kinds": "social-content social-campaigns ugc-photo-video"
   },
@@ -26844,14 +26825,11 @@
    "applies": [
     "process"
    ],
-   "check": "review",
-   "reasonKey": "open",
-   "reason": [
-    "no code check fails on a breach yet (ledger map: partial). ",
-    "lift the HELD line once the pool is declared done"
-   ],
-   "also": [
-    "tools/ledger-map.test.mjs"
+   "check": "code",
+   "evidence": [
+    "tools/invoice-hold.test.mjs",
+    "tools/invoice-hold.test.mjs",
+    "tools/invoice-hold.test.mjs"
    ],
    "kinds": "all"
   },
@@ -26984,14 +26962,11 @@
    "applies": [
     "3D"
    ],
-   "check": "review",
-   "reasonKey": "open",
-   "reason": [
-    "no code check fails on a breach yet (ledger map: partial). ",
-    "technique maps per rival group, then build units per gap"
-   ],
-   "also": [
-    "tools/ledger-map.test.mjs"
+   "check": "code",
+   "evidence": [
+    "tools/rival-gaps.test.mjs",
+    "tools/rival-gaps.test.mjs",
+    "tools/rival-gaps.test.mjs"
    ],
    "kinds": "social-content social-campaigns ugc-photo-video"
   },

@@ -19,8 +19,10 @@ const WORDS = ['velvet harbour', 'copper ledger', 'quiet orchard',
 /** One council draft: its own words, the kept logo and brand colour. */
 function draft(n, drafter) {
   const w = WORDS[n - 1];
-  return { id: `${drafter}-${n}`, drafter, headline: `The ${w} way`,
-    message: `Every page is built around the ${w} idea number ${n}.`,
+  return { id: `${drafter}-${n}`, drafter,
+    headline: `Software for ${w} businesses`,
+    message: `One platform that runs sales, service and operations for `
+      + `${w} businesses, built around idea number ${n}.`,
     leadBelief: `A reader trusts what the ${w} shows plainly.`,
     centralIdea: `The ${w} organises the page: ${w} first, then proof.`,
     layout: [`Header ${w}, language switch`, `Hero ${w}`,
@@ -141,7 +143,7 @@ export function scriptedAsk(verdicts = ['approved'], behind = false) {
     }
     const rows = [...task.matchAll(/^([A-J])\. (.+)$/gm)];
     const s = Object.fromEntries(rows.map(([, l, title]) => {
-      const ours = /^The .+ way$/.test(title);
+      const ours = /^Software for .+ businesses$/.test(title);
       const v = ours === behind ? 3 : 9;
       return [l, { idea: v, suite: v, distinct: v, premium: v }];
     }));

@@ -24,7 +24,7 @@ const seat = (role, journey, service) => ({ judging: true, service,
     + "tools/lib/approval-run.mjs", calls: [{ role, step: "approve",
     task: vet(role, "the plan and creatives for a Sharjah cafe "
       + "launch offer") }] });
-const owner = (ask) => ({ kind: "owner", awaits: ask, calls: [] });
+const owner = (ask) => ({ kind: "owner-input", awaits: ask, calls: [] });
 
 export const TABLE = {
   "WEB-02": { judging: false, service: "website", proof: "website "
