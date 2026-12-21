@@ -205,6 +205,10 @@ export const RULES = [
   S('org/web-blocks.json',
     'generated catalogue; its one Arabic is the particle block sample '
     + 'word (a test holds it to that)'),
+  M('packages/site-runtime/src/fx/micro-tactile/scrub.ts',
+    'Arabic-Indic digits the number scrub reads and writes; no words'),
+  S('packages/site-runtime/src/fx/webcam-grid/page-entry.ts',
+    'lab page for our own browser test; never sent to a client'),
 ];
 
 /** The rule that covers a repository path, or undefined. */
