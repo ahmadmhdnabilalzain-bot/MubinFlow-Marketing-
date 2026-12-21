@@ -4,29 +4,13 @@
   "grade": "text only",
   "unit": "U02",
   "plan": [
-   "Session behaviour; nothing in the repo can fail. Keep as text."
+   "Session behaviour; nothing in the repo can fail. Keep as text.",
+   "Lead conduct; reviewed after the launch."
   ],
   "files": [
    "tools/rules-u02.test.mjs"
   ],
-  "due": "2026-12-20"
- },
- {
-  "id": "4i",
-  "grade": "partial",
-  "unit": "U03",
-  "plan": [
-   "A supplied right size is checked. The caller in",
-   "packages/marketing toolhost-render must use it; not in U03.",
-   "No connector record states an output ceiling yet."
-  ],
-  "files": [
-   "packages/engine/src/marketing/right-size.ts",
-   "packages/engine/tests/marketing/right-size.test.ts",
-   "packages/contract/src/marketing-product-media.ts",
-   "packages/contract/tests/marketing-product-media.test.ts"
-  ],
-  "due": "2026-12-20"
+  "due": "2027-01-21"
  },
  {
   "id": "4ag",
@@ -34,24 +18,26 @@
   "unit": "U03",
   "plan": [
    "Lead behaviour (frames looked at, 'not judged'): cannot be",
-   "enforced in the files U03 owns."
+   "enforced in the files U03 owns.",
+   "Lead conduct; reviewed after the launch."
   ],
   "files": [
    "tools/rules-u03.test.mjs"
   ],
-  "due": "2026-12-20"
+  "due": "2027-01-21"
  },
  {
   "id": "4co",
   "grade": "text only",
   "unit": "U05",
   "plan": [
-   "none (lead conduct)"
+   "none (lead conduct)",
+   "Lead conduct; reviewed after the launch."
   ],
   "files": [
    "tools/rules-u05.test.mjs"
   ],
-  "due": "2026-12-20"
+  "due": "2027-01-21"
  },
  {
   "id": "4ev",
@@ -59,37 +45,40 @@
   "unit": "U03",
   "plan": [
    "The licence rule is enforced (check:a). Adoption across",
-   "every group is unmet: only creative holds external skills."
+   "every group is unmet: only creative holds external skills.",
+   "Next: W-SKILLS-ADOPT: vetted skills for three groups"
   ],
   "files": [
    "tools/check-external-skills.test.mjs",
    "org/external-deny.json"
   ],
-  "due": "2026-12-20"
+  "due": "2026-12-22"
  },
  {
   "id": "4fe",
   "grade": "text only",
   "unit": "U07",
   "plan": [
-   "none"
+   "none",
+   "Lead conduct; reviewed after the launch."
   ],
   "files": [
    "tools/landed-fix-0.test.mjs"
   ],
-  "due": "2026-12-20"
+  "due": "2027-01-21"
  },
  {
   "id": "4fg",
   "grade": "text only",
   "unit": "U07",
   "plan": [
-   "none"
+   "none",
+   "Lead conduct; reviewed after the launch."
   ],
   "files": [
    "tools/rules-u07.test.mjs"
   ],
-  "due": "2026-12-20"
+  "due": "2027-01-21"
  },
  {
   "id": "4fy",
@@ -97,12 +86,13 @@
   "unit": "U08",
   "plan": [
    "Rubric and scenarios exist. Left: a recorded agent run scored",
-   "against evals/client-onboarding/rubric-4fy.md (paid run)."
+   "against evals/client-onboarding/rubric-4fy.md (paid run).",
+   "Next: paid run after the suite is green (LEDGER 4vx)"
   ],
   "files": [
    "tools/rules-u08.test.mjs"
   ],
-  "due": "2026-12-20"
+  "due": "2026-12-23"
  },
  {
   "id": "4ga",
@@ -111,12 +101,13 @@
   "plan": [
    "Price part enforced (flat 20%, rules-u08). Left: the creator",
    "sign-up app, after the gate (4fv); the app sign-up page holds only",
-   "the client sign-up."
+   "the client sign-up.",
+   "Next: W-TALENT-SIGNUP (running)"
   ],
   "files": [
    "skills/quality-reviewer/scripts/creator-price.mjs"
   ],
-  "due": "2026-12-20"
+  "due": "2026-12-22"
  },
  {
   "id": "4gc",
@@ -124,12 +115,13 @@
   "unit": "U08",
   "plan": [
    "Price part enforced (20% of the shoot lines, rules-u08). Left:",
-   "the shooter sign-up app, after the gate (4fv)."
+   "the shooter sign-up app, after the gate (4fv).",
+   "Next: W-TALENT-SIGNUP (running)"
   ],
   "files": [
    "skills/quality-reviewer/scripts/creator-price.mjs"
   ],
-  "due": "2026-12-20"
+  "due": "2026-12-22"
  },
  {
   "id": "4gt",
@@ -137,13 +129,14 @@
   "unit": "U03",
   "plan": [
    "No new built row without a dated lab run; 99 built rows",
-   "still have none and the number may only fall."
+   "still have none and the number may only fall.",
+   "Next: dated lab runs after the suite is green (4vx)"
   ],
   "files": [
    "tools/skill-matrix.test.mjs",
    "tools/landed-blender-mastery.test.mjs"
   ],
-  "due": "2026-12-20"
+  "due": "2026-12-23"
  },
  {
   "id": "4he",
@@ -155,12 +148,13 @@
    "Not closable by a worker: needing the costing makes a cycle for a",
    "client who came by a proposal (client-brief needsWhen proposal;",
    "cost-model needs generation-plan and production-plan, which need",
-   "client-brief). The lead decides how that client is modelled."
+   "client-brief). The lead decides how that client is modelled.",
+   "Next: FIX-PROPOSAL-COST: lead ruling in the brief"
   ],
   "files": [
    "tools/rivals.test.mjs"
   ],
-  "due": "2026-12-20"
+  "due": "2026-12-22"
  },
  {
   "id": "4hl",
@@ -169,14 +163,15 @@
   "plan": [
    "Studies' structure and per-emirate legal rows are",
    "enforced (rivals.test). Still open: the ten studies are",
-   "pending; they need live account data and a reasoned study."
+   "pending; they need live account data and a reasoned study.",
+   "Next: W-STUDIES: public account data and a study each"
   ],
   "files": [
    "tools/rivals.test.mjs",
    "tools/lib/rivals.mjs",
    "org/category-rivals.json"
   ],
-  "due": "2026-12-20"
+  "due": "2026-12-23"
  },
  {
   "id": "4kl",
@@ -184,7 +179,8 @@
   "unit": "U10",
   "plan": [
    "Three named site tests pass and run from rules-u10; the contact, terms",
-   "and privacy pages are built by the 4ky site job"
+   "and privacy pages are built by the 4ky site job",
+   "Next: pages from the 4ky site job, Tuesday (own site)"
   ],
   "files": [
    "site-v2/tests/site.test.mjs",
@@ -192,7 +188,7 @@
    "test: 4kl: footer links lead to built pages",
    "test: 4kl: after the build, every internal link has a built file"
   ],
-  "due": "2026-12-20"
+  "due": "2026-12-23"
  },
  {
   "id": "4lr",
@@ -200,12 +196,13 @@
   "unit": "U11",
   "plan": [
    "Lead conduct; no owned file can log a branch delete with a reason.",
-   "Needs a wrapper or hook in the lead's tooling."
+   "Needs a wrapper or hook in the lead's tooling.",
+   "Next: FIX-BRANCH-LOG: lead tool logs deletes"
   ],
   "files": [
    "tools/rules-u11.test.mjs"
   ],
-  "due": "2026-12-20"
+  "due": "2026-12-22"
  },
  {
   "id": "4mh",
@@ -213,12 +210,13 @@
   "unit": "U11",
   "plan": [
    "Three measured kept sites per sector tested. Left: run the paid",
-   "floor gate on the added sites against the owner's median."
+   "floor gate on the added sites against the owner's median.",
+   "Next: paid floor gate after the suite is green (4vx)"
   ],
   "files": [
    "tools/floor-added.test.mjs"
   ],
-  "due": "2026-12-20"
+  "due": "2026-12-23"
  },
  {
   "id": "4nj",
@@ -808,7 +806,10 @@
   "grade": "partial",
   "unit": "fix-no-4k",
   "plan": "drop 4K from the export question and refuse 4K bakes",
-  "files": ["tools/lib/web-exports.mjs", "org/intake/website.json"],
+  "files": [
+   "tools/lib/web-exports.mjs",
+   "org/intake/website.json"
+  ],
   "due": "2027-01-21",
   "added": "2026-12-21",
   "redatedBy": "4we"
@@ -818,7 +819,10 @@
   "grade": "partial",
   "unit": "fix-self-serve",
   "plan": "a 4wb self-serve exception kind in rival-gaps, logo rows moved",
-  "files": ["tools/lib/rival-gaps.mjs", "org/rival-gaps/logo.json"],
+  "files": [
+   "tools/lib/rival-gaps.mjs",
+   "org/rival-gaps/logo.json"
+  ],
   "due": "2026-12-22",
   "added": "2026-12-21"
  },
@@ -827,7 +831,9 @@
   "grade": "partial",
   "unit": "w-talent-signup",
   "plan": "talent sign-up pages; client ordering of UGC and shoots off",
-  "files": ["apps/web/src/app/join"],
+  "files": [
+   "apps/web/src/app/join"
+  ],
   "due": "2026-12-22",
   "added": "2026-12-21"
  },
@@ -836,7 +842,10 @@
   "grade": "partial",
   "unit": "fix-self-serve",
   "plan": "4wd exception kinds app-edits and studio-meetings; logo rows",
-  "files": ["tools/lib/rival-gaps.mjs", "org/rival-gaps/logo.json"],
+  "files": [
+   "tools/lib/rival-gaps.mjs",
+   "org/rival-gaps/logo.json"
+  ],
   "due": "2026-12-22",
   "added": "2026-12-21"
  },
@@ -845,7 +854,10 @@
   "grade": "partial",
   "unit": "fix-no-4k",
   "plan": "no 4K in the export question; a 4K ask is made at 1920",
-  "files": ["tools/lib/web-exports.mjs", "org/intake/website.json"],
+  "files": [
+   "tools/lib/web-exports.mjs",
+   "org/intake/website.json"
+  ],
   "due": "2026-12-22",
   "added": "2026-12-21"
  }

@@ -441,8 +441,10 @@
    "id": "4i",
    "title": "The right output for each platform",
    "class": "rule",
-   "grade": "partial",
+   "grade": "enforced",
    "evidence": [
+    "packages/host-prod/tests/live-meter-ceilings.test.ts",
+    "packages/contract/src/marketing-output-ceilings.ts",
     "packages/engine/src/marketing/right-size.ts",
     "packages/engine/tests/marketing/right-size.test.ts",
     "packages/contract/src/marketing-product-media.ts",
