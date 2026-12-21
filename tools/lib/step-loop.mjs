@@ -100,12 +100,12 @@ export function distinctProblems(list) {
 }
 
 /** Why a set of concepts is not five distinct ones; [] otherwise. */
-export function conceptProblems(concepts) {
+export function conceptProblems(concepts, count = CONCEPT_COUNT) {
   const items = list(concepts);
   const out = [];
-  if (items.length !== CONCEPT_COUNT) {
+  if (items.length !== count) {
     out.push(`concepts: ${items.length}, a landing page has ` +
-      `${CONCEPT_COUNT}`);
+      `${count}`);
   }
   return [...out, ...distinctProblems(items)];
 }

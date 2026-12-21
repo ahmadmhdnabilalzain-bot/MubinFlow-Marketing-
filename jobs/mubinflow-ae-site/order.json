@@ -949,5 +949,37 @@
   "councilRun": {
     "file": "lab/w-site-mubinflow/council12/council-run.json",
     "coreHash": "013ec4059d8c9ad1d6fba0ffb72508a5830d9663fd74339bc211ae3f15f628bf"
+  },
+  "ownerPick": {
+    "ids": [
+      "card-s-3"
+    ],
+    "by": "owner",
+    "words": "1 approved",
+    "at": "2026-12-21T20:45:25.032Z",
+    "card": {
+      "id": "card-s-3",
+      "picture": "sha256:4d06f7371a42c625506259b41b48248f53296f00dbe28762ebab6af6f928ddfb",
+      "pictureFile": "jobs/mubinflow-ae-site/docs/card-preview/card-s-3/preview.png",
+      "cards": "jobs/mubinflow-ae-site/docs/concept-cards.json",
+      "readerOutcome": "held",
+      "fixes": {
+        "menu": [
+          "Home",
+          "Products",
+          "Marketing",
+          "About",
+          "Contact"
+        ],
+        "banned": [
+          "Pricing",
+          "Sign in",
+          "Contact sales"
+        ],
+        "noFigures": [
+          "MubinFlow - Marketing"
+        ]
+      }
+    }
   }
 }
