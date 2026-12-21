@@ -12,7 +12,7 @@ import { sidra } from "./brands";
 
 const id = parseIdentity(sidra);
 const carton = { w: 62, d: 56, h: 97 };
-const byPath = (m: { path: string }[], p: string) =>
+const byPath = <T extends { path: string }>(m: T[], p: string): T =>
   m.find((x) => x.path.endsWith(p))!;
 
 async function trim(pdf: Buffer) {

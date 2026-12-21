@@ -18,6 +18,12 @@ import { limitsOf } from './spend-rule.mjs';
 import { config as premakeConfig, premake } from './pre-make.mjs';
 import { stateOf } from './website-state.mjs';
 import { guidelinesOf } from './plan-guidelines.mjs';
+import { passThrough } from './owner-through.mjs';
+import { ARABIC_GATE, approveHeadlines, arabicHeadlineProblems, pickOf }
+  from './arabic-headlines.mjs';
+import { conceptOf } from './website-makers.mjs';
+import { onCardPath } from './card-path.mjs';
+import { fillCardPictures } from './card-concept-pictures.mjs';
 
 export const BOUND = ['floor-guidelines', 'website-concept-pictures',
   'website-visuals', 'website-design', 'website-motion', 'website-build'];
@@ -74,6 +80,22 @@ async function fileThrough(flow, argv) {
   return { refused, lines };
 }
 
+/** The Arabic editor's approval of the picked concept's headlines
+ * (LEDGER 4qg, 4mn): asked once through the gate when it is missing,
+ * and refused when it still is. `gate` is absent where no seat is
+ * connected: the step then waits, never passes. */
+async function arabicHold(step, file, gate, jobNumber) {
+  const concept = () => conceptOf(readJson(file));
+  let bad = arabicHeadlineProblems(step, readJson(file), concept());
+  // the seats are asked only about the picked concept itself
+  const c = concept();
+  if (bad.length > 0 && gate && c && c.id === pickOf(readJson(file))) {
+    await approveHeadlines(file, c, gate, { jobNumber });
+    bad = arabicHeadlineProblems(step, readJson(file), concept());
+  }
+  return bad.length > 0 ? fail('not-connected', bad.join('; ')) : null;
+}
+
 /** The bound function of a step: ctx { file, flow, makers, jobNumber }. */
 export async function runBound(step, ctx) {
   const { file, flow, makers = {}, jobNumber } = ctx;
@@ -87,6 +109,13 @@ export async function runBound(step, ctx) {
   const at = stateOf(order).step;
   if (at !== step) return fail('failed',
     `${step} is out of sequence: the order stands at ${at}`);
+  // never a second paid picture: the card's own is filed (4yg)
+  if (step === 'website-concept-pictures' && onCardPath(order)) {
+    return fillCardPictures(file);
+  }
+  const held = await arabicHold(step, file, makers[ARABIC_GATE],
+    jobNumber);
+  if (held) return held;
   const make = makers[step];
   if (!make) return fail('not-connected',
     `no maker is connected for ${step}`);
@@ -96,7 +125,9 @@ export async function runBound(step, ctx) {
   if (made?.ok === false) return made;
   if (step === 'floor-guidelines') return made?.ok === false ? made
     : { ok: true };
-  return fileMade(step, made, ctx);
+  const r = await fileMade(step, made, ctx);
+  if (r.ok) passThrough(file, step);
+  return r;
 }
 
 /** Files what a maker returned, record by record, stopping at the

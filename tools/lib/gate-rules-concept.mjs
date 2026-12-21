@@ -13,6 +13,7 @@ import { benchProblems } from './concept-bench.mjs';
 import { conceptCopyProblems } from './concept-copy.mjs';
 import { cardExpandFaults, countsOf } from './concept-expand.mjs';
 import { cardPickOf } from './card-pick.mjs';
+import { benchOfFive } from './concept-set.mjs';
 import { judgeProblems } from './concept-distinct-judge.mjs';
 import {
   DIFFERS_MIN_WORDS, DISTINCT_NOTE, distinctProblems, HERO_DEVICES,
@@ -190,7 +191,7 @@ export const CONCEPT_GATES = [
   { id: 'bench', ledger: '4lk', by: 'code',
     checks: '`conceptReview.bench` names the bench file the task gives, '
       + 'unchanged; the five are not beaten in it.',
-    run: (c) => (ownerJudges(c.order) ? []
+    run: (c) => (!benchOfFive(c.order) ? []
       : benchProblems(c.body?.conceptReview?.bench, readText)) },
   { id: 'produced', ledger: '4pt', by: 'code',
     checks: 'The document agrees with the record of the client\'s '

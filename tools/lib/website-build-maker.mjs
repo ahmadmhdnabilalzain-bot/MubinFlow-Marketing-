@@ -14,6 +14,7 @@ import { premake } from './pre-make.mjs';
 import { conceptText, promptOf, writerModel, CLAIM_WORD }
   from './preview-prompt.mjs';
 import { conceptOf } from './website-makers.mjs';
+import { buildInputs } from './build-assets.mjs';
 import { orderContext } from './order-context.mjs';
 import { answerBlockFaults } from './answer-block-gate.mjs';
 import { clipFaults } from './page-clip.mjs';
@@ -37,6 +38,7 @@ import { assemble, assembledFaults, fileNotes }
 import { exportsOf, formatsOf } from './web-exports.mjs';
 
 const PICTURE_FAULT = /\bpicture: /;
+const IMAGE = /\.(png|jpe?g|webp|svg)$/i;
 const ROLE = 'web-developer';
 const list = (v) => (Array.isArray(v) ? v : []);
 const slug = (s) => String(s).toLowerCase().normalize('NFKD')
@@ -49,7 +51,10 @@ const slug = (s) => String(s).toLowerCase().normalize('NFKD')
 export function copyHero(order, out, name) {
   const rec = list(order.records).findLast((r) => r.artifact
     === 'website-concept-pictures' && r.files?.[0]);
-  const from = rec && path.resolve(rec.files[0]);
+  // a picture only: a card's record files its document, and the card's
+  // preview (with the faults its fixes name) never goes on the site
+  const from = rec && IMAGE.test(rec.files[0])
+    && path.resolve(rec.files[0]);
   if (!from || !fs.existsSync(from)) return null;
   const file = `${slug(name)}-hero-picture${path.extname(from)}`;
   fs.copyFileSync(from, path.join(out, file));
@@ -170,6 +175,9 @@ export function buildMaker(deps = {}) {
     const c = conceptOf(ctx.order, deps.read);
     if (!c) return { ok: false, code: 'not-connected',
       message: 'website-build: the order holds no filed concept' };
+    const has = deps.live ? buildInputs(ctx.order, c, deps) : {};
+    if (has.refusal) return { ok: false, code: 'not-connected',
+      message: `website-build: ${has.refusal}` };
     const known = orderContext(ctx.order);
     // the client's own video export (intake `exports`): the maker is
     // told to place the scene clip, the bake makes the files
@@ -218,8 +226,8 @@ export function buildMaker(deps = {}) {
     const out = path.join(dirOf(ctx.file), 'build');
     fs.mkdirSync(out, { recursive: true });
     const file = path.join(out, 'index.html');
-    const files = takeAssets(out, deps.assets);
-    const full = task + fileNotes(files);
+    const files = takeAssets(out, has.files);
+    const full = task + fileNotes(files) + has.note;
     let said = await gen(full);
     if (said.held) return held(said, file);
     let cost = said.costUsd;

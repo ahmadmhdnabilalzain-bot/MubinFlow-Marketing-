@@ -4421,6 +4421,26 @@ The owner's words are in
   sign-off of client brief v9 of order mubinflow-ae-site, recorded as
   an owner lift with these words; 4ua otherwise stands. The owner's
   typed sign-off of v9 (4yl) is recorded beside it.
+- **4yn** (2026-12-21) Owner: "the app should be really programmatic.
+  So in the client or the customer dashboard, it would show somewhere
+  in his main, like when he goes to his profile, it will show concept
+  approved later on. So every step we do should be documented for him
+  as well, not for us only." Rule, every client and service: each step
+  of an order that the flow records (brief signed, amendments,
+  concepts shown, concept picked or approved, pictures made, build
+  started and finished, reviews, approvals) appears in the client's
+  own dashboard as a dated timeline in their language, from the
+  order's records, never typed by hand; internal costs, seat names and
+  review notes stay internal.
+- **4yo** (2026-12-21) Owner, after seeing the five card previews of
+  mubinflow.ae (Nano Banana, run 2): "1 approved". The owner picks
+  card-s-3, "The Working Proof" (headline "See complete business
+  systems built for the work you do."), to be recorded on the order
+  through the flow's pick path and expanded into the full concept for
+  the build. Faults the lead found on its picture carry into the
+  expansion as fixes: the menu follows the brief's pages (no Pricing,
+  no Sign in, no Contact sales), and the Marketing side shows no
+  invented figures.
 - **4yq** (2026-12-21) Owner, asked to allow one creative director
   review of the picked concept of order mubinflow-ae-site: "Allow this
   one review", then "allow all". Rule: the 4ua hold is lifted for every

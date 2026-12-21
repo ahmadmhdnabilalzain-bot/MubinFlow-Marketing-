@@ -1910,3 +1910,12 @@ LEDGER.md (`node tools/pool.mjs read LEDGER.md`).
   and sign-off of client brief v9 of order mubinflow-ae-site, recorded as an
   owner lift with these words; 4ua otherwise stands. The owner's typed sign-off
   of v9 (4yl) is recorded beside it.
+- 4yn: "the app should be really programmatic. So in the client or the customer
+  dashboard, it would show somewhere in his main, like when he goes to his
+  profile, it will show concept approved later on.
+- 4yo: Owner, after seeing the five card previews of mubinflow.ae (Nano Banana,
+  run 2): "1 approved". The owner picks card-s-3, "The Working Proof" (headline
+  "See complete business systems built for the...
+- 4yq: the 4ua hold is lifted for every seat review of order mubinflow-ae-site,
+  one recorded entry a review (org/gen-loop.json, as 4ym); every other order
+  stays held until 4ua's own condition is met.

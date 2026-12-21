@@ -1,6 +1,6 @@
-// The build starts only from a locked pick (LEDGER 4rn): for five
-// minutes after the first pick the client may change it in the app;
-// the order file takes the pick at its lock and not a moment before.
+// The client's pick reaches the order file (LEDGER 4yc): a website
+// order has no change window, so the build starts at the pick. The
+// lock time a record carries is read by lockedPick alone.
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
@@ -55,17 +55,12 @@ test('a pick inside its five minutes is not on the order', () => {
   assert.equal(lockedPick(null, '2026-12-20T09:00:00Z'), null);
 });
 
-test('the order waits for the lock; then the pick joins it', async () => {
+test('the pick joins the order at once, whatever lock time a record '
+  + 'carries (LEDGER 4yc)', async () => {
   const r = rig(REC);
   const s1 = await r.port.state('c', 'c');
-  assert.deepEqual(s1, { step: 'pick-lock', until: REC.lockedAt });
-  assert.equal(read(r.file).picks, undefined);
-  r.clock.at = '2026-12-20T08:04:59.000Z';
-  assert.equal((await r.port.state('c', 'c')).step, 'pick-lock');
-  r.clock.at = '2026-12-20T08:05:01.000Z';
-  const s2 = await r.port.state('c', 'c');
-  assert.notEqual(s2.step, 'pick-lock');
-  assert.notEqual(s2.step, 'pick');
+  assert.notEqual(s1.step, 'pick-lock');
+  assert.notEqual(s1.step, 'pick');
   const o = read(r.file);
   assert.equal(o.picks.length, 1);
   assert.equal(o.picks[0].by.role, 'client');
@@ -89,30 +84,24 @@ test('a pick the flow refuses leaves the order waiting for a pick', () => {
   assert.equal(read(r.file).picks, undefined);
 });
 
-test('the job ticks: waits and tells once, then builds on after lock',
-  async () => {
-    const r = rig(REC);
-    const records = memoryRecords();
-    const e = { records, settings: SERVICE_DEFAULTS, owner: 't',
-      ports: { websiteOrders: r.port },
-      host: { run: {}, ports: { notify: { put: async () => ({ ok: true }) },
-        store: { get: async () => ({ ok: false }),
-          acquireRunLease: async () => ({ ok: true }),
-          releaseRunLease: async () => ({ ok: true }) } } } };
-    const row = { id: 'website-order', every: 'order', hour: 0, what: '' };
-    const tick = (at) => orderJobs(e, row, 'c', at, 'Asia/Dubai');
-    const a = await tick('2026-12-20T08:01:00Z');
-    assert.equal(a.at(-1).state, 'waiting-time');
-    assert.deepEqual(r.calls, []);
-    await tick('2026-12-20T08:02:00Z');
-    const msgs = await queuedMessages(records);
-    assert.equal(msgs.filter((m) => m.key.endsWith('/pick-lock')).length, 1);
-    assert.match(msgs[0].en, /five minutes/);
-    r.clock.at = '2026-12-20T08:05:30Z';
-    const b = await tick('2026-12-20T08:06:00Z');
-    assert.notEqual(b.at(-1)?.state, 'waiting-time');
-    assert.equal(read(r.file).picks.length, 1);
-  });
+test('the job ticks: the pick builds on at once, no wait, no lock '
+  + 'message (LEDGER 4xm, 4yc)', async () => {
+  const r = rig(REC);
+  const records = memoryRecords();
+  const e = { records, settings: SERVICE_DEFAULTS, owner: 't',
+    ports: { websiteOrders: r.port },
+    host: { run: {}, ports: { notify: { put: async () => ({ ok: true }) },
+      store: { get: async () => ({ ok: false }),
+        acquireRunLease: async () => ({ ok: true }),
+        releaseRunLease: async () => ({ ok: true }) } } } };
+  const row = { id: 'website-order', every: 'order', hour: 0, what: '' };
+  const a = await orderJobs(e, row, 'c', '2026-12-20T08:01:00Z',
+    'Asia/Dubai');
+  assert.ok(!a.some((x) => x.state === 'waiting-time'));
+  assert.equal(read(r.file).picks.length, 1);
+  const msgs = await queuedMessages(records);
+  assert.ok(!msgs.some((m) => m.key.endsWith('/pick-lock')));
+});
 
 test('the pick reaches the order file whole: written beside, renamed',
   () => {

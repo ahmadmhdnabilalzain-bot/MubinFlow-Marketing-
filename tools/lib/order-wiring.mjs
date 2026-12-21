@@ -31,7 +31,6 @@ export function onlyWhenProblems(step, row, order) {
   const w = row?.onlyWhen;
   if (!w || jobConditions(order).includes(w.whenId)) return [];
   return [`${step}: skipped by rule, made only when ${w.when}`];
-  return onCardPath(order) ? cardNeeds(needs) : needs;
 }
 
 /** Why a council record is refused: three members on two models, five

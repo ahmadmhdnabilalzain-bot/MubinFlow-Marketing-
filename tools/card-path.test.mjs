@@ -35,7 +35,10 @@ test('a marked order goes cards, pictures, pick, concept, visuals', () => {
   assert.equal(cardNext(picked).step, 'website-concept');
   const expanded = { ...through('concept-cards', 'card-preview',
     'website-concept'), picks: [{ pick: 'card-a' }] };
-  assert.equal(cardNext(expanded).step, 'website-visuals');
+  assert.equal(cardNext(expanded).step, 'website-concept-pictures');
+  const pictured = { ...expanded, signed: [...expanded.signed,
+    'website-concept-pictures'] };
+  assert.equal(cardNext(pictured).step, 'website-visuals');
 });
 
 test('payment comes before any card call', () => {
@@ -50,13 +53,13 @@ test('state names the pick as the client step', () => {
   assert.deepEqual(s.ahead[0], 'website-concept');
 });
 
-test('the card pictures stand for the concept pictures', () => {
+test('the pictures step stays; only council and preview drop', () => {
   const needs = ['client-brief', 'council-record', 'concept-preview',
     'website-concept-pictures'];
-  assert.deepEqual(cardNeeds(needs), ['client-brief', 'card-preview']);
+  assert.deepEqual(cardNeeds(needs),
+    ['client-brief', 'website-concept-pictures']);
   const row = { needs: [{ artifact: 'website-concept-pictures' }] };
-  assert.deepEqual(heldNeeds(row, base()), ['card-preview']);
-  assert.deepEqual(heldNeeds(row, { brand }), ['website-concept-pictures']);
+  assert.deepEqual(heldNeeds(row, base()), ['website-concept-pictures']);
 });
 
 test('no council is asked of a card order downstream', () => {

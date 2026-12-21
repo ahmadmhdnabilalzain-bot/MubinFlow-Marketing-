@@ -122,15 +122,11 @@ const walk = (lang: Lang) => async () => {
   say(`concepts: ${shown} shown to the client; client sees (${lang}): `
     + `"${pickMsg![lang].slice(0, 110)}"`);
   t.did("concepts-shown");
-  // 7. the pick holds five minutes, then joins the order
+  // 7. the pick joins the order at once: no change window (4yc)
   await s.pick("c3", "Warmer colours, please");
   await s.tick(0);
-  expect(readOrder(s.file()).picks ?? []).toEqual([]);
-  await s.tick(0.05);
-  expect(readOrder(s.file()).picks ?? []).toEqual([]);
-  await s.tick(0.05);
   const picks = readOrder(s.file()).picks as { concept?: string }[];
-  say(`pick: c3 joined the order at its lock: ${JSON.stringify(picks)}`);
+  say(`pick: c3 joined the order at once: ${JSON.stringify(picks)}`);
   expect(picks?.length).toBe(1);
   t.did("pick");
   // 8. the pictures, the design, the motion choice and the build

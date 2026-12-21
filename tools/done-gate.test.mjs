@@ -140,3 +140,15 @@ test('HANDOVER.md names no unit as done without a record', () => {
   const ps = handoverProblems(text, 'org/acceptance');
   assert.deepEqual(ps, [], ps.join('\n'));
 });
+
+test('a reopened record needs a reason, not the missing files', () => {
+  const rec = { ...good(), status: 'reopened', live: 'gone.txt',
+    checks: [{ cmd: 'x', output: 'gone-too.txt' }], gaps: ['open'] };
+  assert.ok(has(recordProblems(rec, mem()), /no reason/));
+  const why = { ...rec, reason: 'live proof cannot be found in history' };
+  assert.deepEqual(recordProblems(why, mem()), []);
+  assert.ok(!has(recordProblems({ ...why, status: 'done' }, mem()),
+    /no reason/), 'only a reopened record is excused');
+  assert.ok(has(recordProblems({ ...why, status: 'done' }, mem()),
+    /file missing/));
+});

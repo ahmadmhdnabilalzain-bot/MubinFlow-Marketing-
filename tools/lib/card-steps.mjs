@@ -8,6 +8,7 @@ import { journaled } from './call-journal.mjs';
 import { runCards } from './cards-run.mjs';
 import { cardPicturesStep } from './card-pictures.mjs';
 import { cardExpandStep } from './card-expand-step.mjs';
+import { cardConceptPicturesStep } from './card-concept-pictures.mjs';
 import { docsDir, fileDoc, fileStep, readOrder } from './card-record.mjs';
 import { onCardPath } from './card-path.mjs';
 import { allowance } from './website-steps.mjs';
@@ -15,7 +16,10 @@ import { stateOf } from './website-state.mjs';
 
 const fail = (code, message) => ({ ok: false, code, message });
 const STEPS = { 'concept-cards': cardsStep, 'card-preview':
-  cardPicturesStep, 'website-concept': cardExpandStep };
+  cardPicturesStep, 'website-concept': cardExpandStep,
+  'website-concept-pictures': cardConceptPicturesStep };
+// filled by code from what is on file: no model is asked
+const UNPAID = ['website-concept-pictures'];
 
 /** True when the port runs `step` of this order through here. */
 export const isCardStep = (order, step) => onCardPath(order)
@@ -53,6 +57,8 @@ export async function runCardStep(step, ctx) {
   if (at !== step) {
     return fail('failed', `${step} is out of turn: the order stands at ${at}`);
   }
-  if (!ctx.deps?.ask) return fail('not-connected', `no maker for ${step}`);
+  if (!ctx.deps?.ask && !UNPAID.includes(step)) {
+    return fail('not-connected', `no maker for ${step}`);
+  }
   return STEPS[step](ctx);
 }

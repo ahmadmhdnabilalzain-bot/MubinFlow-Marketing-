@@ -179,7 +179,23 @@ Promise<Result<true>> {
     w.message);
   const kept = await marketingKeepShownOptions(s, client, { order,
     step: STEP, shown, picked: i.concept }, at);
+  if (kept.ok) await startAtPick(g.value.kit, client, order);
   return kept.ok ? yes(true as const) : no(kept.code, kept.message);
+}
+
+/** LEDGER 4xm: the pick puts the unit that takes the order forward at
+ * once (the same unit a payment puts), so the build waits for no tick.
+ * The order's own port decides what runs: our own site takes the pick
+ * now, a client job still waits for its five minutes (4rn). A host with
+ * no queue leaves it to the tick; a refusal never undoes the pick. */
+export async function startAtPick(k: { prod?: { queue: { enqueue(w: {
+  client: string; kind: string; key: string; payload: unknown }):
+  Promise<unknown> } } }, client: string, order: string) {
+  if (!k.prod) return;
+  try {
+    await k.prod.queue.enqueue({ client, kind: "website-order-start",
+      key: `pick:${order}`, payload: { order } });
+  } catch { /* the pick stays filed; the tick takes the order on */ }
 }
 
 /** The pick record: the first, or the change of one made less than five

@@ -42,20 +42,11 @@ describe("what a change request is", () => {
 });
 
 describe("the guard on a change request", () => {
-  it("refuses a change of concept as locked once the pick is locked",
+  it("refuses a change of concept as locked the moment it is picked",
     async () => {
       const p = await pickConcept(w.owner, CLIENT, w.orderId,
         { concept: "idea-2", comments: "" });
       expect(p.ok).toBe(true);
-      const within = await ask("askChange", "Change the concept please");
-      expect(within).toMatchObject({ ok: false,
-        code: "use-pick-screen" });
-      const g = await w.kit.ports.store.get(CLIENT, "concept-pick", w.job);
-      if (!g.ok) throw new Error("none");
-      const old = new Date(Date.now() - 400_000).toISOString();
-      await w.kit.ports.store.replace(CLIENT, "concept-pick", { ...g.record,
-        firstAt: old, lockedAt: new Date(Date.parse(old) + 300_000)
-          .toISOString() }, g.version);
       for (const act of ["askChange", "adjustSay"] as const) {
         const r = await ask(act, "Change the concept please");
         expect(r).toMatchObject({ ok: false, code: "locked",

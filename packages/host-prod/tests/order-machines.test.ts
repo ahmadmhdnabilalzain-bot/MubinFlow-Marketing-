@@ -3,6 +3,7 @@
 // refused) puts the start unit; the unit's handler is the production
 // starter; it hands the verified payment to the machine of the order's
 // service, which marks the order paid and makes its first step.
+import crypto from "node:crypto";
 import fs from "node:fs";
 import os from "node:os";
 import path from "node:path";
@@ -114,6 +115,19 @@ function heldText(text: string): boolean {
       .test(text));
 }
 
+/** The picked concept on file and the Arabic editor's approval of its
+ * headline, which the build waits for (LEDGER 4qg, 4mn). */
+function filedConcept(dir: string, id: string) {
+  const doc = path.join(dir, "concept.json");
+  fs.writeFileSync(doc, JSON.stringify({ body: { landingConcepts: [
+    { id, headline: "Idea / فكرة" }] } }));
+  const hash = crypto.createHash("sha256").update(JSON.stringify([
+    [`${id}.headline`, "فكرة"]])).digest("hex");
+  return { record: { artifact: "website-concept", files: [doc] },
+    arabicHeadlines: { concept: id, hash, approved: true,
+      models: ["claude-opus-5-5"] } };
+}
+
 describe("a signed paid event reaches each order machine", () => {
   it("website: the payment reaches order.json and the build step runs",
     async () => {
@@ -125,14 +139,16 @@ describe("a signed paid event reaches each order machine", () => {
             async () => { calls.push(step); return { records: [] }; } }) } }));
       const file = path.join(w.dir, CLIENT, "order.json");
       fs.mkdirSync(path.dirname(file), { recursive: true });
+      const approved = filedConcept(path.dirname(file), "idea-1");
       fs.writeFileSync(file, JSON.stringify({ client: CLIENT,
+        arabicHeadlines: approved.arabicHeadlines,
         job: "client", jobNumber: "J-1", orderId: w.order, pictures: 5,
         shortlist: ["idea-1", "idea-2", "idea-3", "idea-4", "idea-5"],
         brand: { kind: "existing" }, orderVersion: 1, motion:
         { motion: "static" }, picks: [{ pick: "idea-1" }], signed: [
           "website-concept", "website-concept-pictures", "website-visuals",
           "website-design", "website-motion"], records: [
-          { artifact: "council-record" }, { artifact: "website-concept" },
+          { artifact: "council-record" }, approved.record,
           { artifact: "concept-preview" },
           { artifact: "website-concept-pictures" }] }));
       expect((await w.s.callback(w.ev.body, "0".repeat(64))).ok).toBe(false);

@@ -84,8 +84,6 @@ export default async function Concepts({ params, searchParams }: {
             rows={3} placeholder={t("likeHint")} />
           <Button type="submit" size="lg" data-testid="pick">
             {t("pick")}</Button>
-          <p className="app-t-small" data-testid="lock-note">
-            {t("lock")}</p>
           <p className="app-t-small">{t("rounds")}</p>
         </div>
       </form>}

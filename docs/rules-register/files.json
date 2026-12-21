@@ -24,7 +24,7 @@
   },
   {
    "id": "HANDOVER.md",
-   "rules": 10,
+   "rules": 6,
    "kinds": "all",
    "words": [
     "> W-REPO-SURVEY-2) must stop now: run no paid step, no ⏎ ",
@@ -15013,6 +15013,22 @@
    ]
   },
   {
+   "id": "org/acceptance/runs/w-cinetic-adopt-tests.txt",
+   "rules": 2,
+   "kinds": "all",
+   "words": [
+    "# Subtest: --out writes a new file and refuses an existing ",
+    "one ⏎ ok 30 - --out writes a new file and refuses an ",
+    "existing one"
+   ],
+   "check": "review",
+   "reasonKey": "guidance",
+   "reason": [
+    "guidance to an agent: the door hands it over (tested), and ",
+    "whether the work obeys it is judged by the reviewers"
+   ]
+  },
+  {
    "id": "org/acceptance/runs/w-concept-wire-tests.txt",
    "rules": 32,
    "kinds": "all",
@@ -20780,6 +20796,21 @@
    ]
   },
   {
+   "id": "packages/contract/src/marketing-art-concept-cards.ts",
+   "rules": 1,
+   "kinds": "logo-and-identity",
+   "words": [
+    "/** A ready set shows only cards it kept, and at least ",
+    "one. */"
+   ],
+   "check": "review",
+   "reasonKey": "guidance",
+   "reason": [
+    "guidance to an agent: the door hands it over (tested), and ",
+    "whether the work obeys it is judged by the reviewers"
+   ]
+  },
+  {
    "id": "packages/contract/src/marketing-art-concept-preview.ts",
    "rules": 1,
    "kinds": "all",
@@ -20966,7 +20997,7 @@
     "packages/contract/src/marketing-art-website-concept-pict",
     "ures.ts"
    ],
-   "rules": 2,
+   "rules": 3,
    "kinds": "website",
    "words": [
     "/** A page picture is as tall as a long page: height at ",
@@ -20978,7 +21009,8 @@
     [
      "packages/contract/tests/marketing-art-website-concept-pi",
      "ctures.test.ts"
-    ]
+    ],
+    "packages/contract/tests/marketing-concept-set.test.ts"
    ]
   },
   {
@@ -21206,6 +21238,21 @@
    "kinds": "all",
    "words": [
     "// refusal, never a change."
+   ],
+   "check": "review",
+   "reasonKey": "guidance",
+   "reason": [
+    "guidance to an agent: the door hands it over (tested), and ",
+    "whether the work obeys it is judged by the reviewers"
+   ]
+  },
+  {
+   "id": "packages/contract/src/marketing-concept-set.ts",
+   "rules": 1,
+   "kinds": "all",
+   "words": [
+    "// Which concepts a document must hold (LEDGER 4yg): the ",
+    "loop's five,"
    ],
    "check": "review",
    "reasonKey": "guidance",
@@ -40164,8 +40211,8 @@
    ],
    "check": "code",
    "evidence": [
-    "packages/worker-service/tests/no-days-promised.test.ts",
-    "packages/worker-service/tests/step-times.test.ts"
+    "packages/worker-service/tests/card-steps-words.test.ts",
+    "packages/worker-service/tests/no-days-promised.test.ts"
    ]
   },
   {
@@ -40592,11 +40639,9 @@
     "* its words and pictures, never a second making. A piece ",
     "the maker"
    ],
-   "check": "review",
-   "reasonKey": "guidance",
-   "reason": [
-    "guidance to an agent: the door hands it over (tested), and ",
-    "whether the work obeys it is judged by the reviewers"
+   "check": "code",
+   "evidence": [
+    "packages/worker-service/tests/social-month-kit.ts"
    ]
   },
   {
@@ -40770,12 +40815,11 @@
   },
   {
    "id": "packages/worker-service/src/website-order.ts",
-   "rules": 2,
+   "rules": 1,
    "kinds": "website",
    "words": [
     "// client. A step the client takes is never \"waiting on an ",
-    "operator\": ⏎ // a pre-make refusal (4tr, the pause) is ",
-    "ours to lift, never a"
+    "operator\":"
    ],
    "check": "code",
    "evidence": [
@@ -70097,6 +70141,21 @@
     "A `production-plan` is signed and holds at least one ",
     "generated part. For ⏎ production plan is served by at ",
     "least one asset and no asset serves no"
+   ],
+   "check": "review",
+   "reasonKey": "guidance",
+   "reason": [
+    "guidance to an agent: the door hands it over (tested), and ",
+    "whether the work obeys it is judged by the reviewers"
+   ]
+  },
+  {
+   "id": "skills/generation-specialist/templates/card-preview.md",
+   "rules": 1,
+   "kinds": "social-content ugc-photo-video",
+   "words": [
+    "never shown. The image carries English only. Where ",
+    "something does not"
    ],
    "check": "review",
    "reasonKey": "guidance",

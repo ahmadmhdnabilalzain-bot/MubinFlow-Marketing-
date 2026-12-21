@@ -1,31 +1,32 @@
 {
- "unit": "W-WEB-FIX-SITE r2 + ui-bans",
- "branch": "claude/w-web-fix-site",
- "sha": "8678b3a84",
- "date": "2026-12-21",
- "ledger": [
-  "4xq",
-  "4xp"
- ],
- "checks": [
-  {
-   "cmd": "node tools/check-ui-bans.mjs",
-   "output": "0 breaches, 0 new"
-  },
-  {
-   "cmd": "node --test tools/check-ui-bans.test.mjs tools/ui-bans-*",
-   "output": "48 pass"
-  },
-  {
-   "cmd": "node tools/check-lines.mjs",
-   "output": "line length ok"
-  }
- ],
- "live": "GPU pod probe: SwiftShader on L4; Lighthouse not run (filed)",
- "visual": "owner judges own site (4xe)",
- "review": "lead read diff; probe allow-marked as a measuring tool",
- "gaps": [
-  "LCP on a real GPU not measured; software GL is the worst case"
- ],
- "status": "done"
+  "unit": "W-WEB-FIX-SITE r2 + ui-bans",
+  "branch": "claude/w-web-fix-site",
+  "sha": "8678b3a84",
+  "date": "2026-12-21",
+  "ledger": [
+    "4xq",
+    "4xp"
+  ],
+  "checks": [
+    {
+      "cmd": "node tools/check-ui-bans.mjs",
+      "output": "org/acceptance/runs/w-web-fix-site-r2-ui-bans.txt"
+    },
+    {
+      "cmd": "node --test tools/check-ui-bans.test.mjs tools/ui-bans-*",
+      "output": "org/acceptance/runs/w-web-fix-site-r2-ui-bans-tests.txt"
+    },
+    {
+      "cmd": "node tools/check-lines.mjs",
+      "output": "org/acceptance/runs/w-web-fix-site-r2-lines.txt"
+    }
+  ],
+  "live": "GPU pod probe: SwiftShader on L4; Lighthouse not run (filed)",
+  "visual": "owner judges own site (4xe)",
+  "review": "lead read diff; probe allow-marked as a measuring tool",
+  "gaps": [
+    "LCP on a real GPU not measured; software GL is the worst case"
+  ],
+  "status": "reopened",
+  "reason": "reopened 2026-12-21: live proof is no file; none in git history"
 }

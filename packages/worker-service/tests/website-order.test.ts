@@ -231,4 +231,16 @@ describe("the website order job", () => {
       "concept-preview"]);
     await p.close();
   });
+
+  it("4xm: the record keeps what follows, for the build bar", async () => {
+    const o = stubOrder(["website-visuals", "website-build", "approve"]);
+    const { s: j, p, rec } = rig(o);
+    // the stub's `ahead` is the flow's own count: no motion step
+    await j.tick();
+    const r = await rec.get<{ ahead?: string[] }>("website-order",
+      "demo-bakery/o1");
+    expect(r?.ahead).toEqual([]);
+    expect(o.ran).toEqual(["website-visuals", "website-build"]);
+    await p.close();
+  });
 });

@@ -1,0 +1,13 @@
+filed: 2026-12-21
+cmd: node tools/check-ui-bans.mjs
+ui-bans: scanning 1807 files
+ui-bans: scanned 250 of 1807 files
+ui-bans: scanned 500 of 1807 files
+ui-bans: scanned 750 of 1807 files
+ui-bans: scanned 1000 of 1807 files
+ui-bans: scanned 1250 of 1807 files
+ui-bans: scanned 1500 of 1807 files
+ui-bans: scanned 1750 of 1807 files
+ui-bans: scanned 1807 of 1807 files
+ui-bans: 1807 files, 0 breaches, 0 new, 0 stale
+exit: 0

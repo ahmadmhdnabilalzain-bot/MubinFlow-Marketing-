@@ -182,6 +182,8 @@ export const RULES = [
   S('tools/lib/social-design-cases.mjs',
     'test cases for the design step; scripted writer, never sent'),
   S('tools/live/web-blocks/fixtures.mjs', 'fixtures of a live run'),
+  S('tools/live/web-assemble/seed.mjs',
+    'a made-up concept of a live run; its headline is the gate\'s input'),
   S('tools/seat-sees-social-live.mjs', 'made-up client in a live run'),
   S('org/web-blocks.json',
     'generated catalogue; its one Arabic is the particle block sample '

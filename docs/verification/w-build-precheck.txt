@@ -1,0 +1,14 @@
+W-BUILD-PRECHECK live run, 2026-12-21. No paid call.
+Fixture: a copy of the mubinflow-ae-site order in a temp folder, with
+stand-in concept, pick, models and picture maker; real brand files,
+screens, fonts, Chromium checks and Lighthouse 13.9.1. The documents
+the build needs from other steps were marked signed on the fixture.
+
+Output of the run (runBound and the flow's own moves):
+  website-visuals          ok
+  website-design           ok
+  motion (static)          RECORDED by owner
+  website-build            ok (site-qa, SEO and GEO gate, lab speed run)
+  state afterwards         approve (the owner's step)
+  lab figures              LCP 72 ms, CLS 0, weight 510 kB
+Tests: node --test tools/build-precheck.test.mjs

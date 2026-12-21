@@ -105,6 +105,7 @@ export * from "./marketing-art-website-brief";
 export * from "./marketing-art-website-build";
 export * from "./marketing-art-website-concept";
 export * from "./marketing-art-website-concept-pictures";
+export * from "./marketing-concept-set";
 export * from "./marketing-art-website-copy";
 export * from "./marketing-art-website-design";
 export * from "./marketing-art-website-launch";

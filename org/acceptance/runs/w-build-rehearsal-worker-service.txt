@@ -1,0 +1,22 @@
+
+ RUN  v5.1.2 /home/user/MubinFlow-Marketing-/packages/worker-service
+
+approved total AED 12000; meta and tiktok started
+day 2 run: [{"job":"ads-run:o1","slot":"2026-12-02","state":"done"}]
+the order is closed on 3 December (spend of that day: 65 each)
+close job: [{"job":"ads-close:o1","slot":"closed","state":"done"}]
+calls made: pause:meta:meta-c1, pause:tiktok:tiktok-c1, spend:meta:meta-c1:2026-12-02, spend:meta:meta-c1:2026-12-03, spend:tiktok:tiktok-c1:2026-12-02, spend:tiktok:tiktok-c1:2026-12-03
+days kept for meta: {"2026-12-01":40,"2026-12-02":40,"2026-12-03":65}
+client told (1): Your ads order is closed, so we paused every ad that was running. Nothing more is spent. Nothing starts again unless you ask us for a new one.
+second pass: []
+{"ts":"2026-12-21T19:03:48.140Z","level":"error","msg":"mail down","correlationId":"demo-bakery-timed-2026-12-21T19-03-48.140Z","client":"demo-bakery","job":"timed","name":"Error","stack":"Error: mail down at Object.timed (/home/user/MubinFlow-Marketing-/packages/worker-service/tests/timed-hook.test.ts:16:38) at perClient (/home/user/MubinFlow-Marketing-/packages/worker-service/src/service.ts:185:13) at async Object.tick (/home/user/MubinFlow-Marketing-/packages/worker-service/src/service.ts:222:19) at async /home/user/MubinFlow-Marketing-/packages/worker-service/tests/timed-hook.test.ts:17:3 at async file:///home/user/MubinFlow-Marketing-/node_modules/.pnpm/vitest@5.1.2_@opentelemetry+api@1.10.0_@types+node@22.20.7_vite@8.4.1_@types+node@22.20_b8331c002a65ab32358089dc2e257615/node_modules/vitest/dist/chunks/run.zBhXlcZQ.js:2864:20"}
+
+ Test Files  97 passed | 1 skipped (98)
+      Tests  811 passed | 2 skipped (813)
+   Start at  18:56:14
+   Duration  476.90s (tests 65%, import 32%, transform 4%)
+
+     Import  3327 modules were evaluated 7081 times · 146.38s total, 32% of tracked time
+             ~77.60s faster with isolate: false — shared modules are evaluated once per worker instead of once per file
+             learn more: https://vitest.dev/guide/improving-performance#test-isolation
+

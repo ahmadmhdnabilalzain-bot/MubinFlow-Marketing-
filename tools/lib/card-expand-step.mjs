@@ -7,6 +7,7 @@ import fs from 'node:fs';
 import path from 'node:path';
 import { journaled } from './call-journal.mjs';
 import { docsDir, fileDoc, fileStep, readOrder } from './card-record.mjs';
+import { pickedIdOf } from './concept-set.mjs';
 
 const ROLE = 'creative-director';
 const fail = (code, message) => ({ ok: false, code, message });
@@ -18,9 +19,23 @@ export function filedCard(file, id) {
   return rec.kept.find((k) => k.id === id)?.filled;
 }
 
+/** A refusal is not journalled: it is asked again on the next run (the
+ * owner's lift may have come), never replayed. */
+async function answered(dir, expand, req) {
+  const ask = journaled(dir, 'expand', async (q) => {
+    const answer = await expand(q);
+    if (answer.ok !== false) return answer;
+    throw Object.assign(new Error('refused'), { answer });
+  });
+  try { return await ask(req); } catch (e) {
+    if (e.answer) return e.answer;
+    throw e;
+  }
+}
+
 export async function cardExpandStep({ file, deps, jobNumber, flow }) {
   const order = readOrder(file);
-  const pick = (order.picks ?? []).at(-1)?.pick;
+  const pick = pickedIdOf(order);
   const card = pick && filedCard(file, pick);
   if (!card) return fail('failed', 'website-concept: no picked card');
   if (!deps.expand) {
@@ -28,7 +43,7 @@ export async function cardExpandStep({ file, deps, jobNumber, flow }) {
       + 'picked card is joined (cards-expand)');
   }
   const dir = path.join(docsDir(file), 'journal', `expand-${pick}`);
-  const made = await journaled(dir, 'expand', (q) => deps.expand(q, flow))(
+  const made = await answered(dir, (q) => deps.expand(q, flow),
     { order, card, pick, file, jobNumber });
   if (made.ok === false) return fail(made.code, made.message);
   // the flow's own `make` files the record and the document itself

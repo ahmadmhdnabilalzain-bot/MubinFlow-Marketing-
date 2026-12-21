@@ -53,12 +53,19 @@ export function stateOf(order, floorReady = true) {
     && r.kind === 'make') && !signed.includes(step);
   if (made && PICTURES.includes(step)) {
     return { step: 'ready-to-judge', of: step,
-      ahead: sequenceOf(order).slice(sequenceOf(order)
-        .indexOf(step) + 1) };
+      ahead: aheadOf(order, step) };
   }
+  return { step, ahead: aheadOf(order, step) };
+}
+
+/** The steps after `step`; a static site holds no film, so its time
+ * never counts the motion step (LEDGER 4lo, 4xm). */
+function aheadOf(order, step) {
   const seq = sequenceOf(order);
   const at = seq.indexOf(step);
-  return { step, ahead: at < 0 ? [] : seq.slice(at + 1) };
+  const out = at < 0 ? [] : seq.slice(at + 1);
+  return order.motion?.motion === 'static'
+    ? out.filter((s) => s !== 'website-motion') : out;
 }
 const sequenceOf = (order) => (onCardPath(order) ? CARD_SEQUENCE
   : SEQUENCE);

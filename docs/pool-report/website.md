@@ -23,19 +23,19 @@ token is counted as four characters unless a line says it was measured.
 - Merge FIX-SUITE-3 slice 8; click depth back to the owner's 2; HANDOVER
   trimmed to current state
 
-Ingest journal: 447 ingests on 2026-12-20, 2026-12-21.
+Ingest journal: 448 ingests on 2026-12-20, 2026-12-21.
 
 ## What it includes
 
-4919 sources, 27591 KB.
+4923 sources, 27625 KB.
 
 | segment | sources | size |
 | --- | --- | --- |
 | rules | 31 | 268 KB |
-| craft | 1732 | 11034 KB |
+| craft | 1734 | 11037 KB |
 | taste | 93 | 292 KB |
-| studies | 2760 | 14337 KB |
-| review-bar | 242 | 1260 KB |
+| studies | 2762 | 14339 KB |
+| review-bar | 242 | 1288 KB |
 | order-steps | 61 | 400 KB |
 
 - rules: Ban lists, standards and owner rules binding every output
@@ -47,10 +47,10 @@ Ingest journal: 447 ingests on 2026-12-20, 2026-12-21.
 
 ## Common knowledge copied into it
 
-1779 sources (10557 KB) are common to every service and copied into this one;
-2383 (12457 KB) are shared with some services; 757 (4578 KB) are this
+1780 sources (10587 KB) are common to every service and copied into this one;
+2385 (12459 KB) are shared with some services; 758 (4579 KB) are this
 service's own.
-- docs/standards/judge-standards.md (146 KB)
+- docs/standards/judge-standards.md (160 KB)
 - skills/measurement/sources.md (124 KB)
 - skills/compliance/sources.md (101 KB)
 - skills/copywriter/sources.md (73 KB)
@@ -68,10 +68,10 @@ cached prefix; a seat with a shell may open a segment or read a source.
 
 | step | size | tokens (about) |
 | --- | --- | --- |
-| make | 458 KB | 117316 |
+| make | 459 KB | 117379 |
 | review | 279 KB | 71367 |
 | plan | 243 KB | 62317 |
-| study | 596 KB | 152639 |
+| study | 597 KB | 152709 |
 | all | 236 KB | 60400 |
 
 - make opens: rules, craft, taste
