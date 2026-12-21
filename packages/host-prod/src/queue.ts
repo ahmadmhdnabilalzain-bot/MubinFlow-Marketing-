@@ -11,7 +11,7 @@ import { queuedFinishJobs } from "./finish-jobs";
 import {
   marketingFinishAct, marketingFlagger, marketingScriptedClassifier,
   type FinishPayload,
-  marketingToolHost, marketingRefuse, marketingOk,
+  marketingToolHost, marketingMeter, marketingRefuse, marketingOk,
   type MarketingCapabilities, type MarketingPorts, type MarketingRunner,
 } from "@payroll/marketing/marketing";
 import {
@@ -99,8 +99,10 @@ function toolsOf(d: QueueDeps) {
     const r = day.ok ? await d.ports.rates.rateOn(day.date) : null;
     return r?.ok ? { rate: r.rate } : null;
   };
+  // every render is an attempt the meter counts and sizes (4k, 4i)
+  const meter = marketingMeter(d.ports, d.settings);
   const host = marketingToolHost(d.ports, flagger, { ...d.tools,
-    pricing });
+    pricing, meter });
   // The pictures a tool makes reach the model as images (`site_look`,
   // `site_check`, `web_capture`, `media_render`, `media_make`).
   return withPictures(host, d.ports.files, d.picturesDir

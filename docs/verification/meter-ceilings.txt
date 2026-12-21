@@ -1,0 +1,32 @@
+W-METER-CEILINGS: live proof and counts (LEDGER 4i, 4k, 4kg)
+
+Live run: packages/host-prod/tests/live-meter-ceilings.test.ts. The
+built host (real record store, the tool host the queue builds with the
+production meter wired in) renders two picture slots of a released
+content calendar on the real studio renderer, 2026-12-21. Stood in: the
+client's order and payment steps (this run starts at the signed slots),
+and the plates (a composition of the studio's own test scene); no
+judged look. Run with LIVE_OUT=<file> to write the story below.
+Ceilings read: Instagram's photo page and X's media page again on
+2026-12-21; every other figure is the platform-specs pack's reading of
+2026-12-14 (the pages did not load from here today).
+
+W-METER-CEILINGS live run: the built host, the real studio renderer; the pieces are the calendar's two picture slots.
+instagram rim-202702-001: canvas 1200 -> refused: render-refused: the frames are 1200 x 1200, above the right size of 1080 x 1080 that the places this piece shows in state (4i): set the canvas to at most that s
+instagram rim-202702-001: canvas 1080 -> made
+snapchat rim-202702-002: canvas 1200 -> made
+job render-stills-1 piece e3bf0c33 attempt 1 state refused
+  destinations: [{"platform":"instagram","kind":"image"}]
+  asked: {"width":1200,"height":1200}
+  ceiling used: [{"platform":"instagram","kind":"image","use":"stated","note":"delivered ceiling 1080 wide","source":"https://help.instagram.com/1631821640426723","read":"2026-12-21"}]
+  size made (right size): {"width":1080,"height":1080,"format":"png"}
+job render-stills-2 piece e3bf0c33 attempt 1 state succeeded
+  destinations: [{"platform":"instagram","kind":"image"}]
+  asked: {"width":1200,"height":1200}
+  ceiling used: [{"platform":"instagram","kind":"image","use":"stated","note":"delivered ceiling 1080 wide","source":"https://help.instagram.com/1631821640426723","read":"2026-12-21"}]
+  size made (right size): {"width":1080,"height":1080,"format":"png"}
+job render-stills-1 piece d6130ca7 attempt 1 state succeeded
+  destinations: [{"platform":"snapchat","kind":"image"}]
+  asked: {"width":1200,"height":1200}
+  ceiling used: [{"platform":"snapchat","kind":"image","use":"none","note":"no stated ceiling","source":"https://help.snapchat.com/hc/en-us/articles/7012310003348","read":"2026-12-14"}]
+  size made (right size): {"width":1200,"height":1200,"format":"png"}
