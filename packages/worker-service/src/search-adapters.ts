@@ -11,6 +11,7 @@ import { sectionOf, type Section } from "../../site-audit/src/sections";
 import { readiness } from "../../ai-visibility/src/readiness";
 import type { SearchJobPorts } from "./search-jobs";
 import type { Rules, SearchOrder } from "./search-order";
+import { readPages } from "./search-placements";
 import { levelOfGeo, setProblems, type FindingIn } from "./search-set";
 
 type AuditRun = Awaited<ReturnType<typeof audit>>;
@@ -97,9 +98,13 @@ export const folderZip = (dir: string) => async (o: SearchOrder,
 
 /** The ports the job needs, over a folder for the packs. */
 export function searchJobPorts(o: { packs: string; rules: Rules;
-  audit?: Partial<AuditOptions> }): SearchJobPorts {
+  audit?: Partial<AuditOptions>; placementSeeds?: string[] }):
+  SearchJobPorts {
+  const seeds = o.placementSeeds ?? [];
   return { audit: siteAuditPort(o.audit), approve: gateApprover(),
     store: folderStore(o.packs), storeZip: folderZip(o.packs),
+    ...(seeds.length > 0 ? { placementPages: () => readPages(seeds,
+      new Date().toISOString().slice(0, 10)) } : {}),
     rules: o.rules };
 }
 

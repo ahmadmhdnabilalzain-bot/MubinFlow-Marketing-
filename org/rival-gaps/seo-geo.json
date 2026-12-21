@@ -1030,16 +1030,22 @@
     ]
    },
    "ours": [
-    "Packs link-building.md and third-party-citations.md; no",
-    "target list or pitch is made."
+    "search-placements.ts reads public pages into a list of",
+    "places (round-up, directory, association), each with its",
+    "URL and read date, and drafts one pitch each in English",
+    "and Arabic; the hand-over pack holds placements/. Pitches",
+    "stay unsent until the client's yes for that place."
    ],
    "gap": [
-    "MISSING (S12). Unit writes a target list and drafted",
-    "pitches, nothing sent; sending is the client's and the",
-    "owner's."
+    "Closed for the technique. Sending is not built: it is",
+    "the client's and the owner's. The seed pages come from",
+    "the host's placementSeeds; the Arabic of the new store",
+    "group waits for its gate record (4me)."
    ],
    "unit": "parity-seo-placements",
-   "status": "open"
+   "status": "closed-with-proof",
+   "proof": "docs/verification/parity-seo-placements.txt",
+   "test": "packages/worker-service/tests/search-placements.test.ts"
   },
   {
    "id": "seo-geo.seosherpa.cap-checks",

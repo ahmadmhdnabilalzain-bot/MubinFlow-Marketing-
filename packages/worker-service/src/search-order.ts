@@ -16,6 +16,9 @@ import {
 import { fixApplies, fixRun, type FixDoors, type FixState }
   from "./search-fix-step";
 import {
+  placementFiles, placementsStep, type PageRead, type PlacementList,
+} from "./search-placements";
+import {
   changeSetOf, packFiles, setProblems, unwritten,
   type Approval, type ChangeSet, type FindingIn,
 } from "./search-set";
@@ -71,6 +74,8 @@ export type SearchOrder = {
   zip?: { name: string; paths: string[] };
   /** The fixes of the client's own WordPress, and where they stand. */
   fix?: FixState;
+  /** Places that may write about the client, with pitches left unsent. */
+  placements?: PlacementList;
   /** Closed by the scheduler after 30 silent days (4rg). */
   closed?: boolean; attempts: Record<string, number>; log: string[];
 };
@@ -110,6 +115,9 @@ export interface SearchPorts {
   facts?(order: SearchOrder): Promise<ReportFacts>;
   /** The client's connected WordPress, or null when there is none. */
   fixes?: FixDoors;
+  /** Reads public pages that may list the client (read only). Absent:
+   * the pack holds no placement file. */
+  placementPages?(site: string): Promise<PageRead[]>;
 }
 
 /** The step that runs next, or null when the order is whole. */
@@ -180,7 +188,10 @@ async function run(o: SearchOrder, s: Step, p: SearchPorts, at: string,
   } else if (s.id === "preview") {
     await show(o, p, at);
   } else if (s.id === "handover") {
-    o.pack = packFiles(o.set as ChangeSet);
+    const places = await placementsStep(o, p, at);
+    if (places) o.placements = places;
+    o.pack = { ...packFiles(o.set as ChangeSet),
+      ...placementFiles(places) };
     await p.store(o, o.pack);
     const z = deliveryZip(o.pack);
     await p.storeZip?.(o, z.name, z.bytes);

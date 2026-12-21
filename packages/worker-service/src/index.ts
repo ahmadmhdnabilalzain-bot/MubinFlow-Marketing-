@@ -54,6 +54,11 @@ export {
 } from "./search-jobs";
 export { queuedMessages } from "./client-messages";
 export { searchPreviewLink } from "./search-client";
+export {
+  approveTarget as approvePlacement, dispatchable as placementsToSend,
+  placementFiles, placementsOf, readPages as readPlacementPages,
+} from "./search-placements";
+export type { PageRead, PlacementList } from "./search-placements";
 export type { SearchJobPorts } from "./search-jobs";
 export type { FixDoors, FixState, FixTools } from "./search-fix-step";
 export {
