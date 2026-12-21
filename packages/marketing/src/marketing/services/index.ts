@@ -152,6 +152,7 @@ export * from "./job-adjust";
 export * from "./job-request-routing";
 export * from "./adjust-chat";
 export * from "./concept-chat";
+export * from "./scene-chat";
 export * from "./help-ticket";
 export * from "./support-entry";
 export * from "./support-answer";

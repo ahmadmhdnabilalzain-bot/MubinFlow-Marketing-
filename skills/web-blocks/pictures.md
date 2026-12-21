@@ -137,6 +137,55 @@ Props (JSON):
 - `longEdge` (number, default `1280`): Longest edge in pixels. values: 320
   to 3840
 
+## scene-sequence
+
+Two to four shader looks joined by a transition, their speed eased,
+baked into one H.264 MP4 clip the page plays.
+
+**Package:** `@payroll/marketing-scene-sequence`, `renderSequence`
+(bake)
+**Needs:** none
+**Budget:** 82500 bytes gzip
+**Reduced motion:** The poster frame stays; the clip never autoplays.
+**Right to left:** yes; No text; the picture is direction free.
+**No-script fallback:** A poster <img> inside the <video>; no script
+needed.
+
+Props (JSON):
+
+- `looks` (array, default `a list of 2`): Look ids of the shader library,
+  in order
+- `shotSeconds` (number, default `3`): Seconds each look is on screen.
+  values: 1 to 4
+- `join` (string, default `fade`): How one look gives way to the next.
+  values: fade, dissolve, fadeblack, wipeleft, slideleft, zoomin
+- `joinSeconds` (number, default `0.8`): Seconds each join lasts. values:
+  0.3 to 1.5
+- `ease` (string, default `inOut`): How the speed of each look moves.
+  values: linear, in, out, inOut, outCubic, outBack
+- `width` (number, default `640`): Width of the clip in pixels. values:
+  320 to 1280
+
+## shader-author-loop
+
+A shader written from the client's brief, compile-checked and drawn as
+a 12 second seamless loop baked into an H.264 MP4 the page plays; its
+GLSL source is kept in the build.
+
+**Package:** `@payroll/marketing-shader-author`, `authorShader` (bake)
+**Needs:** none
+**Budget:** 82500 bytes gzip
+**Reduced motion:** The poster frame stays; the clip never autoplays.
+**Right to left:** yes; No text; the picture is direction free.
+**No-script fallback:** A poster <img> inside the <video>; no script
+needed.
+
+Props (JSON):
+
+- `brief` (string, default `Warm light moving across desert dunes at
+  dusk`): What the picture is, in the client's words
+- `colours` (array, default `[]`): Up to five hex colours, dark to light
+
 ## stylise-picture
 
 Turns a picture into a guilloche, recursive grid, Mondrian,

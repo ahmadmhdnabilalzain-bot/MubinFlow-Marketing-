@@ -104,8 +104,8 @@ test('a file that is not on the order\'s list is refused', async () => {
 });
 
 test('a block that cannot sit on a client page says why', async () => {
-  assert.match(await said(mount('embed-target', {}, '<p>x</p>')),
-    /another platform|Content-Security-Policy/);
+  assert.match(await said(mount('ar-viewer', {}, '<p>x</p>')),
+    /cannot be placed.*camera/);
 });
 
 test('the maker is told what to write under each markup block', () => {
