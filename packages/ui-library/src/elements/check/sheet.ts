@@ -21,7 +21,7 @@ export type SheetUnit = { entry: string; slug: string;
 
 const page = (html: string, dark: boolean, rtl: boolean) =>
   `<body dir="${rtl ? "rtl" : "ltr"}" style="margin:0;padding:32px;`
-  + `background:${dark ? "#0e1118" : "#eef0f4"};font:600 13px system-ui;`
+  + `background:${dark ? "#08080A" : "#eef0f4"};font:600 13px system-ui;`
   + `color:#8a93a3"><div style="display:grid;grid-template-columns:`
   + `repeat(2,minmax(0,1fr));gap:24px">${html}</div></body>`;
 

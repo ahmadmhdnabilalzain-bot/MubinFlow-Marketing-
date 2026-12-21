@@ -18,6 +18,14 @@ export function MarketingDialog(p: MarketingDialogProps) {
     if (p.open && !d.open) d.showModal();
     if (!p.open && d.open) d.close();
   }, [p.open]);
+  // Scroll lock: the page behind stays where it is while this is open.
+  useEffect(() => {
+    if (!p.open) return;
+    const root = document.documentElement;
+    const before = root.style.overflow;
+    root.style.overflow = "hidden";
+    return () => { root.style.overflow = before; };
+  }, [p.open]);
   return (
     <dialog ref={ref} className="mf-dialog mf-root" lang={lang} dir={dir}
       data-mf-mode={mode} aria-labelledby={hid} onClose={p.onClose}

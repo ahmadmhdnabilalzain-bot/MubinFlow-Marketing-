@@ -80,6 +80,15 @@ describe.skipIf(!has)("a mount that loses its context", () => {
   }, 30_000);
 });
 
+describe.skipIf(!has)("a mount scrolled off screen", () => {
+  it("draws nothing until it is seen again", async () => {
+    const r = await live<{ gone: number; later: number; back: number }>(
+      "offscreen", "caustic-lagoon");
+    expect(r.later).toBe(r.gone);
+    expect(r.back).toBeGreaterThan(r.later);
+  }, 30_000);
+});
+
 describe.skipIf(!has)("dispose() frees the GL objects", () => {
   it("every program, shader and buffer the mount made is gone",
     async () => {
