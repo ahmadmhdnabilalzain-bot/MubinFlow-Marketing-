@@ -1704,3 +1704,16 @@ LEDGER.md (`node tools/pool.mjs read LEDGER.md`).
   holds over enough posts; one that holds for several clients becomes an
   agency-scope candidate, exported without client data, and reaches the packs
   only through the lead and `pool.mjs ingest`.
+- 4wm: the social order asks for the first publishing day, no earlier than 72
+  hours after payment; the whole month (every piece of the package) is made
+  within 24 hours of payment and shown on the client's profile, each with the
+  piece, caption, hashtags and publishing date and time; the review clock (4ry:
+  48 hours of silence approves, two revision rounds) starts...
+- 4wn: package 1 (AED 5,000) is 16 pieces a month, mix unchanged; package 2 (AED
+  8,000) is 30 pieces a month: 6 static, 8 carousels and 16 videos, the client
+  choosing how the 16 split between motion and cinematic reels, 8 and 8 when the
+  client does not choose. Counted per month. Unit W-SOCIAL-CALENDAR.
+- 4wo: launch on the current set-up (one app server, the RunPod pod with about
+  60 GB); size for one to two new clients a day; capacity is raised (more
+  servers, higher vendor limits) only after the first two or three clients, on
+  the owner's approval. The capacity check refuses rather than overruns.

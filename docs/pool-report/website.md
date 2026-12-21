@@ -5,35 +5,33 @@ token is counted as four characters unless a line says it was measured.
 
 ## What was upgraded (from git)
 
-112 commits touched the pool's map, scope, cards or door in the last day:
-- Merge signage, packaging, naming, seo-weekly, mockup-still, image-look,
-  card-fix; regenerate
-- Build parity-relight-order: tri light, light prop on the order, depth bake
-- Re-ingest the caption-craft note on the merged base
-- Build parity-stack-layers: video and 3D scene layers in a stack, with
-  effects
-- Build parity-mark-3d: a client's SVG mark extruded to a model on a turning
-  stage
-- Build parity-image-look: any of the 84 looks on a picture of the order
-- Build parity-mockup-still: the client's picture printed on a mockup recipe
-- Card fidelity: 65 clauses carried, 41 left under the website digest limit
-- Ingest the reframe note for social-campaigns
-- Add the reframe and beat-cuts craft note, ingested for social-content and
-  social-campaigns
-- Regenerate pool ingests after the merge
-- Parity audit web-b and web-c; strike marks, page keys and sticker corner
-  reach orders
+105 commits touched the pool's map, scope, cards or door in the last day:
+- LEDGER 4wo: launch on today's set-up, scale after first clients
+- LEDGER 4wn: package 2 is 30 pieces with a chosen video split
+- LEDGER 4wm: whole month made in 24 h, first day 72 h after payment; brief
+  W-SOCIAL-CALENDAR
+- Regenerate after blender path fix and logo naming merge
+- Shorten blender-export-pipelines to blender-export (paths under 80)
+- LEDGER 4wl: results feed the lessons loop; brief W-RESULT-LESSONS
+- LEDGER 4wk: repeat clients beat the previous period
+- Resolve film-long and film-b merge in the genfilm files; 4wj scope lead
+- Regenerate after twelve merges; scope 4wi and 4wj; re-ingest merged
+  video-editing SKILL; brief W-RETRIEVAL
+- Merge origin/claude/magical-wright-yhgtbn into the f-finish and f-record
+  branch; pool files regenerated, my two paragraphs re-ingested
+- Seat each adopted Blender skill by folder in the pool map
+- parity f-long: re-ingest the playbook after merging the base
 
-Ingest journal: 251 ingests on 2026-12-20, 2026-12-21.
+Ingest journal: 263 ingests on 2026-12-20, 2026-12-21.
 
 ## What it includes
 
-4884 sources, 27335 KB.
+4884 sources, 27329 KB.
 
 | segment | sources | size |
 | --- | --- | --- |
-| rules | 30 | 272 KB |
-| craft | 1705 | 10823 KB |
+| rules | 30 | 268 KB |
+| craft | 1705 | 10821 KB |
 | taste | 93 | 292 KB |
 | studies | 2758 | 14310 KB |
 | review-bar | 238 | 1243 KB |
@@ -49,7 +47,7 @@ Ingest journal: 251 ingests on 2026-12-20, 2026-12-21.
 ## Common knowledge copied into it
 
 1776 sources (10531 KB) are common to every service and copied into this one;
-2356 (12258 KB) are shared with some services; 752 (4546 KB) are this
+2356 (12258 KB) are shared with some services; 752 (4540 KB) are this
 service's own.
 - docs/standards/judge-standards.md (146 KB)
 - skills/measurement/sources.md (124 KB)
@@ -69,11 +67,11 @@ cached prefix; a seat with a shell may open a segment or read a source.
 
 | step | size | tokens (about) |
 | --- | --- | --- |
-| make | 460 KB | 117850 |
-| review | 284 KB | 72614 |
-| plan | 249 KB | 63661 |
-| study | 601 KB | 153946 |
-| all | 241 KB | 61771 |
+| make | 456 KB | 116723 |
+| review | 279 KB | 71488 |
+| plan | 244 KB | 62535 |
+| study | 597 KB | 152820 |
+| all | 237 KB | 60645 |
 
 - make opens: rules, craft, taste
 - review opens: rules, review-bar, taste
@@ -104,10 +102,10 @@ Left out of the pool on purpose:
 
 | part | characters | tokens (about) |
 | --- | --- | --- |
-| stable door prefix (cached) | 382670 | 95668 |
+| stable door prefix (cached) | 378165 | 94541 |
 | pack list after it | 462 | 116 |
 
-By size, 93.3 per cent of a call is the stable prefix, which a warm call reads
+By size, 93.2 per cent of a call is the stable prefix, which a warm call reads
 from the cache; the rest is a 2,000 character message and about 25000
 characters of passages found for the task.
 

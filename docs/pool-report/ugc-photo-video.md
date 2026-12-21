@@ -6,24 +6,22 @@ measured.
 
 ## What was upgraded (from git)
 
-112 commits touched the pool's map, scope, cards or door in the last day:
-- Merge signage, packaging, naming, seo-weekly, mockup-still, image-look,
-  card-fix; regenerate
-- Build parity-relight-order: tri light, light prop on the order, depth bake
-- Re-ingest the caption-craft note on the merged base
-- Build parity-stack-layers: video and 3D scene layers in a stack, with
-  effects
-- Build parity-mark-3d: a client's SVG mark extruded to a model on a turning
-  stage
-- Build parity-image-look: any of the 84 looks on a picture of the order
-- Build parity-mockup-still: the client's picture printed on a mockup recipe
-- Card fidelity: 65 clauses carried, 41 left under the website digest limit
-- Ingest the reframe note for social-campaigns
-- Add the reframe and beat-cuts craft note, ingested for social-content and
-  social-campaigns
-- Regenerate pool ingests after the merge
-- Parity audit web-b and web-c; strike marks, page keys and sticker corner
-  reach orders
+105 commits touched the pool's map, scope, cards or door in the last day:
+- LEDGER 4wo: launch on today's set-up, scale after first clients
+- LEDGER 4wn: package 2 is 30 pieces with a chosen video split
+- LEDGER 4wm: whole month made in 24 h, first day 72 h after payment; brief
+  W-SOCIAL-CALENDAR
+- Regenerate after blender path fix and logo naming merge
+- Shorten blender-export-pipelines to blender-export (paths under 80)
+- LEDGER 4wl: results feed the lessons loop; brief W-RESULT-LESSONS
+- LEDGER 4wk: repeat clients beat the previous period
+- Resolve film-long and film-b merge in the genfilm files; 4wj scope lead
+- Regenerate after twelve merges; scope 4wi and 4wj; re-ingest merged
+  video-editing SKILL; brief W-RETRIEVAL
+- Merge origin/claude/magical-wright-yhgtbn into the f-finish and f-record
+  branch; pool files regenerated, my two paragraphs re-ingested
+- Seat each adopted Blender skill by folder in the pool map
+- parity f-long: re-ingest the playbook after merging the base
 
 Ingest journal: 31 ingests on 2026-12-20, 2026-12-21.
 
@@ -50,7 +48,7 @@ Ingest journal: 31 ingests on 2026-12-20, 2026-12-21.
 ## Common knowledge copied into it
 
 1776 sources (10531 KB) are common to every service and copied into this one;
-810 (5068 KB) are shared with some services; 194 (1286 KB) are this service's
+810 (5067 KB) are shared with some services; 194 (1286 KB) are this service's
 own.
 - docs/standards/judge-standards.md (146 KB)
 - skills/measurement/sources.md (124 KB)

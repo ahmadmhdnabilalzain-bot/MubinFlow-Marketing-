@@ -27212,6 +27212,79 @@
    "kinds": "all"
   },
   {
+   "id": "L-4wm",
+   "source": {
+    "ledger": "4wm",
+    "file": "LEDGER.md"
+   },
+   "words": [
+    "\"We always generate everything in advance. So for a client ",
+    "who pays the 8000 dhs package. We ask him about the first ",
+    "day to consider in scheduling. And it has to be 72 hours ",
+    "at least from the time he pays. For us we have to generate ",
+    "that whole month content in the first 24 hours and share ",
+    "it with him on the his profile on the app so the review ",
+    "timeline begins. The preview would include the content, ",
+    "caption, hashtags, date and time of scheduling.\""
+   ],
+   "applies": [
+    "flow"
+   ],
+   "check": "review",
+   "reasonKey": "open",
+   "reason": [
+    "no code check fails on a breach yet (ledger map: partial). ",
+    "Client media files of 500 MB and more: streamed to ",
+    "storage, a test with a generated file over 500 MB."
+   ],
+   "kinds": "all"
+  },
+  {
+   "id": "L-4wn",
+   "source": {
+    "ledger": "4wn",
+    "file": "LEDGER.md"
+   },
+   "words": [
+    "\"16 for 5000 and 30 for 8000\""
+   ],
+   "applies": [
+    "process"
+   ],
+   "check": "review",
+   "reasonKey": "open",
+   "reason": [
+    "no code check fails on a breach yet (ledger map: partial). ",
+    "Client media files of 500 MB and more: streamed to ",
+    "storage, a test with a generated file over 500 MB."
+   ],
+   "kinds": "all"
+  },
+  {
+   "id": "L-4wo",
+   "source": {
+    "ledger": "4wo",
+    "file": "LEDGER.md"
+   },
+   "words": [
+    "\"We wont get for now more than one client a day. Maybe 2. ",
+    "So for me after we get 2-3 clients, i dont mind upgrading ",
+    "to additional servers but for now we have a set up with ",
+    "runpod. I think 60 gb\""
+   ],
+   "applies": [
+    "process"
+   ],
+   "check": "review",
+   "reasonKey": "open",
+   "reason": [
+    "no code check fails on a breach yet (ledger map: partial). ",
+    "Client media files of 500 MB and more: streamed to ",
+    "storage, a test with a generated file over 500 MB."
+   ],
+   "kinds": "all"
+  },
+  {
    "id": "am-1",
    "source": {
     "ledger": "4pt",
