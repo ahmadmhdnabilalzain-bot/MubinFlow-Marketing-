@@ -1,0 +1,64 @@
+{
+ "records": [
+  {
+   "artifact": "council-record",
+   "role": "creative-director",
+   "kind": "make",
+   "model": "claude-opus-5-5, claude-sonnet-5-5, claude-sonnet-5-5",
+   "round": 1,
+   "started": "2026-12-20T08:02:03.726+04:00",
+   "finished": "2026-12-20T08:03:46.622+04:00",
+   "files": [],
+   "findings": 0,
+   "points": [],
+   "returns": 0,
+   "decidedBy": null,
+   "done": true,
+   "costUsd": 1.3507233,
+   "orderFileVersion": 1
+  },
+  {
+   "artifact": "website-concept",
+   "role": "creative-director",
+   "kind": "make",
+   "model": "claude-sonnet-5-5",
+   "round": 2,
+   "files": [
+    "jobs/mubinflow-ae-site/docs/website-concept.json"
+   ],
+   "findings": 0,
+   "points": [],
+   "returns": 2,
+   "decidedBy": null,
+   "done": true,
+   "started": "2026-12-21T17:55:52.951+04:00",
+   "finished": "2026-12-21T18:09:11.239+04:00",
+   "costUsd": 5.5326298000000005,
+   "orderFileVersion": 1,
+   "reviewFile": "jobs/mubinflow-ae-site/docs/website-concept-review-2.md",
+   "reviewFiles": [
+    "jobs/mubinflow-ae-site/docs/website-concept-review-1.md",
+    "jobs/mubinflow-ae-site/docs/website-concept-review-2.md"
+   ]
+  },
+  {
+   "artifact": "concept-preview",
+   "role": "generation-specialist",
+   "kind": "make",
+   "model": "claude-opus-5-5",
+   "round": 1,
+   "files": [
+    "jobs/mubinflow-ae-site/docs/concept-preview.json"
+   ],
+   "findings": 0,
+   "points": [],
+   "returns": 0,
+   "decidedBy": null,
+   "done": true,
+   "started": "2026-12-21T18:21:45.071+04:00",
+   "finished": "2026-12-21T18:22:46.074+04:00",
+   "costUsd": 0.7612,
+   "orderFileVersion": 1
+  }
+ ]
+}
