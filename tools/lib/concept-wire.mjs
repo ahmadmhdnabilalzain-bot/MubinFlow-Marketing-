@@ -123,7 +123,7 @@ async function edit(deps, ctx, dirs, faults = []) {
 /** The numbers (1 to 5) of our concepts the blind judge ranked below
  * the fresh set's best, when ours lost: narrow. */
 export function narrowOf(v) {
-  if (v.oursWins) return [];
+  if (v.oursWins || !v.conceptOrder) return [];
   const top = v.conceptOrder.findIndex((c) => c.kind === 'fresh');
   return v.conceptOrder.map((c, i) => ({ ...c, i })).filter((c) =>
     c.kind === 'ours' && c.i > top).map((c) => c.concept);
@@ -167,14 +167,16 @@ export async function runWire(deps, ctx, cfg = wireConfig()) {
       const faults = directionFaults(dirs);
       if (faults.length) return { ok: false, faults };
     }
-    const v = await bar(deps, ctx, dirs);
+    // judgeBy owner (4xe, 4xl): no blind judge ranks the five
+    const v = ctx.ownerJudged ? { oursWins: null, setOrder: [],
+      reasons: [], costUsd: 0 } : await bar(deps, ctx, dirs);
     cost += v.costUsd;
     const hand = dirs.map((d, i) => d.narrow === true ? i + 1 : 0)
       .filter(Boolean);
     const narrow = [...new Set([...hand, ...narrowOf(v)])].sort();
     rounds.push({ round: n + 1, oursWins: v.oursWins, setOrder: v.setOrder,
       reasons: v.reasons, narrow });
-    if (v.oursWins) break;
+    if (v.oursWins || ctx.ownerJudged) break;
     reasons = JSON.stringify(v.reasons);
   }
   const last = rounds.at(-1);

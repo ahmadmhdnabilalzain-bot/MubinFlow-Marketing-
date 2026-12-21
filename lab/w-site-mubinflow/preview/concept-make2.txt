@@ -1,0 +1,1 @@
+judging is held by the owner (4oj, 4ok): the fresh baseline of the bar test not run (no order named; only the owner lifts the hold); rules still unproven: (no owner lift: liftedBy)
