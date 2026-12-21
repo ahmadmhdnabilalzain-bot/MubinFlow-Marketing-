@@ -1873,3 +1873,8 @@ LEDGER.md (`node tools/pool.mjs read LEDGER.md`).
   4rn's change window for website orders.
 - 4yd: a Fable session diagnoses and writes the specification only; a Sonnet or
   Haiku worker applies every fix. Narrows 4xz.
+- 4ye: the concept path is proved without the owner: an automated benchmark of
+  several fictional UAE clients across sectors (plus mubinflow.ae) compares our
+  set with a plain fresh-chat baseline from the bare brief, judged blind; ours
+  must beat it on most clients (4lk), with time and cost per set measured, and
+  the benchmark runs again after launch as a...

@@ -688,5 +688,14 @@
    "tools/ledger-map.test.mjs"
   ],
   "why": "W-CONVERGE stopped at spec; Sonnet worker applies"
+ },
+ {
+  "id": "4ye",
+  "class": "rule",
+  "grade": "partial",
+  "evidence": [
+   "docs/briefs/w-concept-path-fable.md"
+  ],
+  "why": "benchmark to be built after the owner approves the concept path"
  }
 ]

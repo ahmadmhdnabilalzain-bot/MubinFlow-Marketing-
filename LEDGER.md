@@ -4316,3 +4316,15 @@ The owner's words are in
   another subsession with either Haiku or Sonnet to do those fixes."
   Rule: a Fable session diagnoses and writes the specification only;
   a Sonnet or Haiku worker applies every fix. Narrows 4xz.
+- **4ye** (2026-12-21) Owner, after testing a plain Gemini and a plain
+  ChatGPT chat with the pasted brief: "What happens when customers
+  are talking and I'm not gonna be there? The app is fully automated.
+  ... The main issue is like coming up with an idea and concept that
+  looks fine. And I didn't even use their top models. Both of those
+  are random chats, no history of chat ... generate me a concept for
+  this brief". Rule: the concept path is proved without the owner:
+  an automated benchmark of several fictional UAE clients across
+  sectors (plus mubinflow.ae) compares our set with a plain
+  fresh-chat baseline from the bare brief, judged blind; ours must
+  beat it on most clients (4lk), with time and cost per set measured,
+  and the benchmark runs again after launch as a regression check.
