@@ -46,6 +46,12 @@ export const CALENDAR = {
   'packages/worker-service/src/ads-report.ts':
     'the ads report is of a calendar month; its channel figures are '
     + 'filed under that month (a reporting key, not a plan)',
+  'packages/worker-service/src/result-lessons-job.ts':
+    'the lessons a calendar month of results teaches (a reading key, '
+    + 'not a plan or a price)',
+  'packages/worker-service/src/schedule-campaign.ts':
+    'the month of the campaign start names the results the lessons '
+    + 'note reads (a reading key, not a plan)',
   'packages/worker-service/src/search-jobs.ts':
     'search channel figures are filed under the calendar month they '
     + 'were read in (a reporting key, not a plan)',

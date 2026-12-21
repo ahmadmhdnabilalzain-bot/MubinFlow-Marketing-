@@ -155,6 +155,9 @@ export function packFileProblems(root = '.') {
       if (!/\.(md|json)$/.test(f)) continue;
       // the register of owner rules lists test names and ledger quotes
       if (/org\/rules-register\.json$/.test(f)) continue;
+      // the ledger map names the tests that enforce each rule, and a
+      // test is called after what it checks (no-gemini-arabic)
+      if (/org\/ledger-map\//.test(f)) continue;
       const hit = packProblems(fs.readFileSync(f, 'utf8'));
       for (const h of hit) out.push(`${path.relative(root, f)}: ${h}`);
     }

@@ -12955,8 +12955,7 @@
    "prefixChanged": []
   },
   {
-   "file":
-    "skills/managing-director/examples/positioning-and-catalogue-case.md",
+   "file": "skills/managing-director/examples/positioning-and-catalogue-case.md",
    "sha": "aaf38819a9408da7",
    "service": "common",
    "segment": "studies",
@@ -13915,8 +13914,7 @@
    ]
   },
   {
-   "file":
-    "skills/generation-specialist/frameworks/makers-picture-nano-banana.md",
+   "file": "skills/generation-specialist/frameworks/makers-picture-nano-banana.md",
    "sha": "eae8a4b30a09e814",
    "service": "website",
    "segment": "craft",
@@ -14278,8 +14276,7 @@
    ]
   },
   {
-   "file":
-    "skills/generation-specialist/frameworks/makers-picture-nano-banana.md",
+   "file": "skills/generation-specialist/frameworks/makers-picture-nano-banana.md",
    "sha": "583f88d0d5629fa3",
    "service": "website",
    "segment": "craft",
@@ -20225,8 +20222,7 @@
    ]
   },
   {
-   "file":
-    "skills/sound-designer/frameworks/platform-loudness-and-sound-off.md",
+   "file": "skills/sound-designer/frameworks/platform-loudness-and-sound-off.md",
    "sha": "1dc83288159464c2",
    "service": "social-content",
    "segment": "craft",
@@ -20262,8 +20258,7 @@
    "prefixChanged": []
   },
   {
-   "file":
-    "skills/sound-designer/frameworks/platform-loudness-and-sound-off.md",
+   "file": "skills/sound-designer/frameworks/platform-loudness-and-sound-off.md",
    "sha": "1dc83288159464c2",
    "service": "social-campaigns",
    "segment": "craft",
@@ -20299,8 +20294,7 @@
    "prefixChanged": []
   },
   {
-   "file":
-    "skills/sound-designer/frameworks/platform-loudness-and-sound-off.md",
+   "file": "skills/sound-designer/frameworks/platform-loudness-and-sound-off.md",
    "sha": "1dc83288159464c2",
    "service": "ugc-photo-video",
    "segment": "craft",
@@ -20336,8 +20330,7 @@
    "prefixChanged": []
   },
   {
-   "file":
-    "skills/sound-designer/frameworks/platform-loudness-and-sound-off.md",
+   "file": "skills/sound-designer/frameworks/platform-loudness-and-sound-off.md",
    "sha": "1dc83288159464c2",
    "service": "website",
    "segment": "craft",
@@ -20773,8 +20766,7 @@
    ]
   },
   {
-   "file":
-    "skills/sound-designer/frameworks/platform-loudness-and-sound-off.md",
+   "file": "skills/sound-designer/frameworks/platform-loudness-and-sound-off.md",
    "sha": "01ee444ff8618132",
    "service": "social-content",
    "segment": "craft",
@@ -21434,8 +21426,7 @@
    ]
   },
   {
-   "file":
-    "skills/generation-specialist/frameworks/craft-camera-colour-index.md",
+   "file": "skills/generation-specialist/frameworks/craft-camera-colour-index.md",
    "sha": "b894fe24b9b19659",
    "service": "social-content",
    "segment": "craft",
@@ -21471,8 +21462,7 @@
    "prefixChanged": []
   },
   {
-   "file":
-    "skills/generation-specialist/frameworks/craft-shot-size-and-lens.md",
+   "file": "skills/generation-specialist/frameworks/craft-shot-size-and-lens.md",
    "sha": "200601fda08327ba",
    "service": "social-content",
    "segment": "craft",
@@ -21508,8 +21498,7 @@
    "prefixChanged": []
   },
   {
-   "file":
-    "skills/generation-specialist/frameworks/craft-camera-moves-by-model.md",
+   "file": "skills/generation-specialist/frameworks/craft-camera-moves-by-model.md",
    "sha": "d1793a05356b9684",
    "service": "social-content",
    "segment": "craft",
@@ -23992,6 +23981,196 @@
     "12": 0
    },
    "prefixChanged": []
+  },
+  {
+   "file": "skills/motion-design/SKILL.md",
+   "sha": "0189d8f93016dcef",
+   "service": "social-content",
+   "segment": "craft",
+   "date": "2026-12-21",
+   "before": {
+    "1": 0,
+    "2": 0,
+    "3": 0,
+    "4": 0,
+    "5": 0,
+    "6": 0,
+    "7": 0,
+    "8": 0,
+    "9": 0,
+    "10": 0,
+    "11": 0,
+    "12": 0
+   },
+   "after": {
+    "1": 0,
+    "2": 0,
+    "3": 0,
+    "4": 0,
+    "5": 0,
+    "6": 0,
+    "7": 0,
+    "8": 0,
+    "9": 0,
+    "10": 0,
+    "11": 0,
+    "12": 0
+   },
+   "prefixChanged": [
+    "website"
+   ]
+  },
+  {
+   "file": "skills/sound-designer/frameworks/platform-loudness-and-sound-off.md",
+   "sha": "f552e22a2594ecbc",
+   "service": "social-content",
+   "segment": "craft",
+   "date": "2026-12-21",
+   "before": {
+    "1": 0,
+    "2": 0,
+    "3": 0,
+    "4": 0,
+    "5": 0,
+    "6": 0,
+    "7": 0,
+    "8": 0,
+    "9": 0,
+    "10": 0,
+    "11": 0,
+    "12": 0
+   },
+   "after": {
+    "1": 0,
+    "2": 0,
+    "3": 0,
+    "4": 0,
+    "5": 0,
+    "6": 0,
+    "7": 0,
+    "8": 0,
+    "9": 0,
+    "10": 0,
+    "11": 0,
+    "12": 0
+   },
+   "prefixChanged": [
+    "social-campaigns"
+   ]
+  },
+  {
+   "file": "skills/sound-designer/frameworks/platform-loudness-and-sound-off.md",
+   "sha": "f552e22a2594ecbc",
+   "service": "social-campaigns",
+   "segment": "craft",
+   "date": "2026-12-21",
+   "before": {
+    "1": 0,
+    "2": 0,
+    "3": 0,
+    "4": 0,
+    "5": 0,
+    "6": 0,
+    "7": 0,
+    "8": 0,
+    "9": 0,
+    "10": 0,
+    "11": 0,
+    "12": 0
+   },
+   "after": {
+    "1": 0,
+    "2": 0,
+    "3": 0,
+    "4": 0,
+    "5": 0,
+    "6": 0,
+    "7": 0,
+    "8": 0,
+    "9": 0,
+    "10": 0,
+    "11": 0,
+    "12": 0
+   },
+   "prefixChanged": [
+    "social-campaigns"
+   ]
+  },
+  {
+   "file": "skills/sound-designer/frameworks/platform-loudness-and-sound-off.md",
+   "sha": "f552e22a2594ecbc",
+   "service": "ugc-photo-video",
+   "segment": "craft",
+   "date": "2026-12-21",
+   "before": {
+    "1": 0,
+    "2": 0,
+    "3": 0,
+    "4": 0,
+    "5": 0,
+    "6": 0,
+    "7": 0,
+    "8": 0,
+    "9": 0,
+    "10": 0,
+    "11": 0,
+    "12": 0
+   },
+   "after": {
+    "1": 0,
+    "2": 0,
+    "3": 0,
+    "4": 0,
+    "5": 0,
+    "6": 0,
+    "7": 0,
+    "8": 0,
+    "9": 0,
+    "10": 0,
+    "11": 0,
+    "12": 0
+   },
+   "prefixChanged": [
+    "social-campaigns"
+   ]
+  },
+  {
+   "file": "skills/sound-designer/frameworks/platform-loudness-and-sound-off.md",
+   "sha": "f552e22a2594ecbc",
+   "service": "website",
+   "segment": "craft",
+   "date": "2026-12-21",
+   "before": {
+    "1": 0,
+    "2": 0,
+    "3": 0,
+    "4": 0,
+    "5": 0,
+    "6": 0,
+    "7": 0,
+    "8": 0,
+    "9": 0,
+    "10": 0,
+    "11": 0,
+    "12": 0
+   },
+   "after": {
+    "1": 0,
+    "2": 0,
+    "3": 0,
+    "4": 0,
+    "5": 0,
+    "6": 0,
+    "7": 0,
+    "8": 0,
+    "9": 0,
+    "10": 0,
+    "11": 0,
+    "12": 0
+   },
+   "prefixChanged": [
+    "social-campaigns"
+   ]
   }
  ]
 }

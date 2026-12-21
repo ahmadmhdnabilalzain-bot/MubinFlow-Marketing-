@@ -476,6 +476,12 @@
    "file": "social-view-node.ts",
    "export": "chooseSplit",
    "why": "takes two numbers the client typed; no set of options is shown"
+  },
+  {
+   "dir": "tools/lib",
+   "file": "social-motion-files.mjs",
+   "export": "pickFile",
+   "why": "finds an order file by its id; no set of options is shown"
   }
  ]
 }

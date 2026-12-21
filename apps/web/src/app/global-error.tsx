@@ -6,7 +6,7 @@
 export default function GlobalError({ error, reset }:
   { error: Error & { digest?: string }; reset: () => void }) {
   return <html lang="en">
-    <body style={{ margin: 0, minHeight: "100vh", display: "grid",
+    <body style={{ margin: 0, minHeight: "100dvh", display: "grid",
       placeItems: "center", background: "#fbfaf7", color: "#17181c",
       font: "16px/1.6 system-ui, sans-serif" }}>
       <main role="alert" data-testid="global-problem" style={{

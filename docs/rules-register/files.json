@@ -39941,6 +39941,20 @@
    ]
   },
   {
+   "id": "packages/worker-service/src/error-log.ts",
+   "rules": 4,
+   "kinds": "all",
+   "words": [
+    "* an id from outside is never trusted to be safe in a log ",
+    "line. */ ⏎ * in the host); the machine's clock only when ",
+    "none is given. */"
+   ],
+   "check": "code",
+   "evidence": [
+    "packages/worker-service/tests/error-log.test.ts"
+   ]
+  },
+  {
    "id": "packages/worker-service/src/figures-after.ts",
    "rules": 1,
    "kinds": "all",
@@ -96186,7 +96200,7 @@
     "skills/sound-designer/frameworks/platform-loudness-and-s",
     "ound-off.md"
    ],
-   "rules": 7,
+   "rules": 8,
    "kinds": "ugc-photo-video",
    "words": [
     "choice (the delivery profiles hold it). Never write it as ",
