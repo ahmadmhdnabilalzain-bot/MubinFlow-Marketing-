@@ -2,8 +2,8 @@
 // --paid --job-number <n>` (LEDGER 4yg, step 8). --preflight prints the
 // pick, what blocks a paid run and the estimate, with no call.
 // --rehearse runs `make website-concept` on a copy of the job folder
-// with stand-ins at USD 0, in a child process. --paid is `make website-concept` itself,
-// refused while the review hold stands (4ua).
+// with stand-ins at USD 0, in a child process. --paid is `make
+// website-concept` itself, refused while the review hold stands (4ua).
 import { spawnSync } from 'node:child_process';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
