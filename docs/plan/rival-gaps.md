@@ -12,8 +12,8 @@ A service launches only with no open or building row (LEDGER 4sl).
   - closed 22, excepted 5
   - gate: refuses
 - **social-content**: 157 rows
-  - open 101, building 3
-  - closed 53, excepted 0
+  - open 95, building 3
+  - closed 59, excepted 0
   - gate: refuses
 - **seo-geo**: 35 rows
   - open 0, building 16
