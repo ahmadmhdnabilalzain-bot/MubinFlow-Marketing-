@@ -2,7 +2,7 @@
 
 ## START HERE (lead, 20 December 2026: new account)
 
-Updated: 2026-12-21T00:47Z
+Updated: 2026-12-21T01:22Z
 
 Rule 4uw: the lead pushes this file at least every 30 minutes while
 work runs. Live state is in "Running now" below. Rule 4ux: when load
@@ -13,6 +13,12 @@ Integration branch is now `claude/magical-wright-yhgtbn` (it holds all
 of `claude/keen-hawking-l3f8cw`). Older state is in
 `docs/history/handover-archive.md`.
 
+- 01:22: 20 branches merged at d8c0ae655 (17 capc web effects,
+  Arabic held-2 with 30 groups gated, seat-film: films judged by the
+  written description, R2B-stage: 19 of 54 web blocks placeable).
+  Finished sessions archived. Open: review-arabic-gate test 9
+  (FIX-GREEN-2 item 6). Queued: capc-wire after bg-retro and
+  gallery-fx; then R6 rows, then judging, then the Fable sessions.
 - 19:56: merged W-LAUNCH-SEO, FIX-ISSUER, rv-k-chain, W-ARABIC-GATE's
   dictionary commit (CI's red came from the system ar.aff, now
   vendored). Making pause lifted (4vp); judging lifted for scope
