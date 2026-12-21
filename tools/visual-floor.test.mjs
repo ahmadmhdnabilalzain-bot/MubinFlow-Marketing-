@@ -210,7 +210,8 @@ test('the real org/visual-evidence.json is read, notSeen is not seen', () => {
   assert.deepEqual(Object.keys(got), Object.keys(
     c.marketingVisualEvidenceOf(raw)));
   // a category rival's site is evidence for its category's bar (4hl),
-  // not a floor reference: it must be an account of the rivals file
+  // judged beside no kind (group category-rivals, no kinds): it must
+  // be an account of the rivals file
   const rivals = new Set(JSON.parse(fs.readFileSync(path.join(root,
     'org/category-rivals.json'), 'utf8')).categories.flatMap((x) =>
     x.accounts.map((a) => a.handle)));

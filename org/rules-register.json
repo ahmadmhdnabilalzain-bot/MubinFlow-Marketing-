@@ -28080,6 +28080,26 @@
    "kinds": "social-content social-campaigns ugc-photo-video"
   },
   {
+   "id": "L-4xv",
+   "source": {
+    "ledger": "4xv",
+    "file": "LEDGER.md"
+   },
+   "words": [
+    "\"done for supabase\""
+   ],
+   "applies": [
+    "process"
+   ],
+   "check": "n/a",
+   "reasonKey": "fact",
+   "reason": [
+    "fact (ledger map): owner set the Supabase URL; nothing to ",
+    "build"
+   ],
+   "kinds": "all"
+  },
+  {
    "id": "am-1",
    "source": {
     "ledger": "4pt",
