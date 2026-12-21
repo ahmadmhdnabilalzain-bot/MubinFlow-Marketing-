@@ -107,8 +107,8 @@ takes. A value outside a list is refused.
 
 ## env-scene
 
-- family:string="sky", one of (9): sky, coast, terrain, interior, abstract,
-  dunes, skyline, studio, arcade
+- family:string="sky", one of (13): sky, coast, terrain, interior, abstract,
+  dunes, skyline, studio, arcade, oasis, creek, fort, gallery
 - time:dawn|noon|dusk|night="noon"
 - accent:string="#2b3fff"
 - rig:daylight | golden | overcast | softbox | moonlit | lamplit="daylight"

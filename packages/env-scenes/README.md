@@ -21,7 +21,8 @@ const poster = r.still();                        // first view, no motion
 ```
 
 - Families: `sky`, `coast`, `terrain`, `interior`, `abstract`, `dunes`,
-  `skyline`, `studio`, `arcade`.
+  `skyline`, `studio`, `arcade`, and four staged sets built from a
+  parts table (`src/sets.ts`): `oasis`, `creek`, `fort`, `gallery`.
 - `rig`: `daylight` (the hour, default), `golden`, `overcast`,
   `softbox`, `moonlit`, `lamplit`. A rig replaces the hour's light whole
   (sun, fill, fog, rim); the hour then only places the sun's side.

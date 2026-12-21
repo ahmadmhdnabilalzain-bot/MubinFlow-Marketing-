@@ -4534,13 +4534,18 @@
     "of day only), placed by an order through block env-scene. Props",
     "stay at 310 and scenes at 20: model count is still far below",
     "theirs. Proof docs/verification/gap-lib-3d.txt. Judging waits",
-    "for green (4vx)."
+    "for green (4vx).",
+    "Grown again 2026-12-21 (gs-lib-3d): four staged sets (oasis,",
+    "creek, fort, gallery) from one parts table: 13 families (was",
+    "9). Proof docs/verification/gs-lib-3d.txt."
    ],
    "unit": "owner:4tr",
    "status": "open",
    "needs": "build",
    "needsNote": [
-    "Models still 310 props and 20 scenes, far below theirs."
+    "Still 310 props, 20 scenes and 13 worlds, far below theirs. The",
+    "renderer is 11 gzip bytes under its 9000 cap: more worlds need",
+    "a split bundle, which is a lead call."
    ]
   },
   {
