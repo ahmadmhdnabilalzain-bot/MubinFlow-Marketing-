@@ -159,6 +159,15 @@ describe("a reel or a story is a video (R3)", () => {
     expect(got[0]!.motion).toEqual(MOTION);
     expect(got[0]!.picture).toMatch(/Loaves/);
   });
+  it("keeps the steps of a motion: finish, then, alpha, batch", async () => {
+    const steps = { finish: { kind: "halftone", props: {} }, alpha: true,
+      then: { family: "geo", component: "geo-route", props: {},
+        join: { kind: "ripple" } }, batch: { rows: [{ id: "a" }] } };
+    const a = agentsOf(async (r) => { await r.dispatch("pieces", { pieces: [
+      { ...REEL, motion: { ...MOTION, ...steps } }] }); });
+    const got = await a.write(BRIEF, ["2026-12-28"], "instagram");
+    expect(got[0]!.motion).toEqual({ ...MOTION, ...steps });
+  });
   it("planted: a reel with no motion is not accepted", async () => {
     const a = agentsOf(async (r) => { await r.dispatch("pieces",
       { pieces: [{ ...POST, kind: "reel" }] }); });

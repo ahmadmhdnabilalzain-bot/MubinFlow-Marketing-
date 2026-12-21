@@ -27,7 +27,7 @@ const root = path.resolve(import.meta.dirname, '../..');
  * (soc-film: a proof sends its own), `capUsd` the job's cap. */
 export async function socialOrderWiring({ records, model, base, jobsRoot,
   platform = 'instagram', agents: given, briefOf: bookBrief, catalogue,
-  motion, pictures, genPorts, capUsd }) {
+  motion, pictures, describe, genPorts, capUsd }) {
   const runner = path.join(root, 'packages/runner/src/index.ts');
   const store = path.join(root,
     'packages/worker-service/src/social-order-store.ts');
@@ -54,6 +54,7 @@ export async function socialOrderWiring({ records, model, base, jobsRoot,
     catalogue: catalogue ?? await catalogueSummary(),
     ...(motion ? { motion } : {}),
     ...(pictures ? { pictures } : {}),
+    ...(describe ? { describe } : {}),
     ...(genPorts ? { genPorts } : {}),
     ...(capUsd ? { capUsd } : {}),
     job: (o) => `INT-social-${String(o).toLowerCase()

@@ -24,6 +24,19 @@ export async function motionReasons(w, mp = REAL) {
     + 'no motion or film; only a reel or a story does'] : [];
 }
 
+/** What the film is made of, for its record: the component and each
+ * step the motion asked for (the output shows the technique). */
+export function usesOf(m) {
+  return { component: m.component,
+    ...(m.finish ? { finish: m.finish.kind } : {}),
+    ...(m.then ? { then: m.then.component, join: m.then.join?.kind } : {}),
+    ...(m.lottie ? { lottie: m.lottie.make } : {}),
+    ...(m.rive ? { rive: m.rive.file } : {}),
+    ...(m.alpha ? { alpha: true } : {}), ...(m.loop ? { loop: true } : {}),
+    ...(m.batch ? { batchRows: m.batch.rows?.length } : {}),
+    ...(m.dialogue ? { dialogue: true } : {}) };
+}
+
 /** The piece's film record: made, or `{ error }`. Not a film: none. A
  * `film` ask goes to `gen` (the generated film, social-genfilm.mjs);
  * a `motion` ask to the studio's composition route. */
@@ -36,7 +49,10 @@ export async function makeFilm({ w, plate, id, dir, mp = REAL, gen }) {
   return { file: path.basename(r.film),
     contactSheet: path.basename(r.sheet), lengthMs: r.measures.lengthMs,
     frames: r.measures.framesWritten, width: CANVAS.width,
-    height: CANVAS.height, frameTimesMs: r.frames };
+    height: CANVAS.height, frameTimesMs: r.frames, uses: usesOf(w.motion),
+    ...(r.more?.files.length ? { more: r.more.files } : {}),
+    ...(Object.keys(r.more?.record ?? {}).length
+      ? { steps: r.more.record } : {}) };
 }
 
 /** What the seat is given of a film: its path and measured figures,
@@ -72,7 +88,8 @@ export function checkText({ checks, shots = [] }) {
 
 /** The piece's files: the film first (when made), then the plate. */
 export const filesOf = (id, film) => [
-  ...(film?.file ? [film.file] : []), `${id}.png`];
+  ...(film?.file ? [film.file] : []), ...(film?.more ?? []),
+  `${id}.png`];
 
 export const sameMotion = (a, b) =>
   JSON.stringify([a.motion ?? null, a.film ?? null])

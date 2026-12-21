@@ -105,3 +105,13 @@ test('a real render: 1080x1920 from a catalogue component', {
     [1080, 1920, 150]);
   assert.ok(fs.statSync(out.sheet).size > 1000);
 });
+test('a render the studio refuses goes back to the writer in words; '
+  + 'the repaired motion is rendered', () => {
+  const x = got.contrast;
+  assert.equal(x.ok, true);
+  assert.equal(x.repairs, 1);
+  assert.match(x.reason, /the studio refused the render: .*4\.5 to 1/);
+  assert.equal(x.renders, 2);
+  assert.equal(x.film, 'p1.mp4');
+  assert.equal(x.error, undefined);
+});

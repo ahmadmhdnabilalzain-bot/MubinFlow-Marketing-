@@ -275,7 +275,7 @@
   ]},
   {"file":
    "reel-summary.md",
-   "hash":"3a911e152e",
+   "hash":"2025bb2847",
    "tags":[
    "needs","line","word","text","frames","picture","read","labels"
   ],"sections":[
@@ -295,7 +295,8 @@
    [157,3,"physics2d"],
    [161,3,"diagram"],
    [166,3,"track-pin"],
-   [171,3,"made"]
+   [171,3,"made"],
+   [186,3,"Steps of a motion (optional keys of motion, beside the …"]
   ]},
   {"file":
    "stylise.md",

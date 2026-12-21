@@ -1,0 +1,38 @@
+R3 live proof: a social order of 4 pieces (order o-a)
+business Dune Bakery; start 2026-12-21T08:00:00.000Z
+payment: a signed Stripe test-mode event, verified; order paid
+first set: p1:reel:waiting p2:reel:waiting p3:reel:waiting p4:reel:waiting
+final: p1:reel:approved p2:reel:approved p3:reel:approved p4:reel:approved done=true
+
+--- the pieces
+p1 reel 2026-12-23 standIn=true files=p1.mp4,p1.png
+  EN: Which one leaves the oven first on a weekday morning? Sourdough, croissant, zaatar manoushe or date loaf: watch them race. Come by Dune Bakery in Al Quoz and pick your favourite while it is still warm.
+  AR: أيّ رغيف يخرج من الفرن أولاً صباح يوم عمل؟ العجين المخمّر، الكرواسون، مناقيش الزعتر أم كعك التمر؟ تابعوا السباق، ثم مرّوا علينا في مخبز الكثيب بالقوز واختاروا ما يعجبكم وهو دافئ.
+  film: {"file":"p1.mp4","contactSheet":"p1-sheet.png","lengthMs":5000,"frames":150,"width":1080,"height":1920,"frameTimesMs":[0,990,1980,2970,3960,4950],"uses":{"component":"data-bar-race"}}
+p2 reel 2026-12-25 standIn=true files=p2.mp4,p2.png
+  EN: One shape, then the next: from our loaf to our croissant. Both are baked at Dune Bakery in Al Quoz. Stop in on a weekday morning and see which one you leave with.
+  AR: شكلٌ يتحوّل إلى شكل: من رغيفنا إلى الكرواسون. كلاهما يُخبز في مخبز الكثيب بالقوز. زورونا صباح يوم عمل وانظروا أيّهما ستحملونه معكم.
+  film: {"file":"p2.mp4","contactSheet":"p2-sheet.png","lengthMs":5000,"frames":150,"width":1080,"height":1920,"frameTimesMs":[0,990,1980,2970,3960,4950],"uses":{"component":"path-morph"}}
+p3 reel 2026-12-28 standIn=true files=p3.mp4,p3.png
+  EN: Out of the oven in Al Quoz. Dune Bakery opens for the weekday morning walk-in: come by on your way to work.
+  AR: طازج من الفرن في القوز. مخبز الكثيب يستقبلكم صباح أيام العمل: مرّوا علينا في طريقكم إلى العمل.
+  film: {"file":"p3.mp4","contactSheet":"p3-sheet.png","lengthMs":5000,"frames":150,"width":1080,"height":1920,"frameTimesMs":[0,990,1980,2970,3960,4950],"uses":{"component":"text-warp"}}
+p4 reel 2026-12-30 standIn=true files=p4.mp4,p4.png
+  EN: Flour in the air, warmth at the counter. That is a Dune Bakery morning in Al Quoz. Walk in on a weekday and take something home still warm.
+  AR: طحين يتطاير في الهواء ودفء عند الطاولة. هذا صباحٌ في مخبز الكثيب بالقوز. ادخلوا في أي يوم عمل وخذوا معكم شيئاً ما زال دافئاً.
+  film: {"file":"p4.mp4","contactSheet":"p4-sheet.png","lengthMs":5000,"frames":150,"width":1080,"height":1920,"frameTimesMs":[0,990,1980,2970,3960,4950],"uses":{"component":"particles"}}
+--- ffprobe of each film
+p1.mp4: h264 1080x1920 150 frames @ 30/1, 5.00 s
+p2.mp4: h264 1080x1920 150 frames @ 30/1, 5.00 s
+p3.mp4: h264 1080x1920 150 frames @ 30/1, 5.00 s
+p4.mp4: h264 1080x1920 150 frames @ 30/1, 5.00 s
+--- the creative director's verdicts (the film it was given)
+reel 2026-12-23 by creative-director: undefined; film: undefined; sheet: -
+reel 2026-12-25 by creative-director: undefined; film: undefined; sheet: -
+reel 2026-12-28 by creative-director: undefined; film: undefined; sheet: -
+reel 2026-12-30 by creative-director: undefined; film: undefined; sheet: -
+repairs sent back to the writer: 1 (motion: the studio refused the render: text refused before render:
+  clip "motion" text "Zaatar manoushe" (box 101,841 282x47) at frame 75: the ground behind th)
+model steps on the session; usage lines 4; metered cost reported USD 0.1966 (session, no API key)
+pictures: stand-in plates (no fal spend)
+delivery zip kept: 5fd4bce08a93fade22c6849206321cf80c292671ae9b239afb766537df6f3feb.zip

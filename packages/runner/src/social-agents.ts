@@ -20,7 +20,9 @@ export type SocialBrief = { business: string; sector: string;
  * studio catalogue (skills/studio-catalogue), named with its family and
  * its props. The picture of the piece is the plate it may use. */
 export type Motion = { family: string; component: string;
-  props: Record<string, unknown> };
+  props: Record<string, unknown> } & Partial<Record<"finish" | "then"
+  | "lottie" | "rive" | "alpha" | "loop" | "batch" | "dialogue",
+  unknown>>;
 /** The generated film of a reel or a story (tools/lib/social-genfilm-
  * plan.mjs refuses what it cannot make, in words, before any call). */
 export type FilmAsk = { speaker?: { look: string;
@@ -78,8 +80,11 @@ const VERDICT: SessionTool = { name: "verdict", description: "Your "
     enum: ["approve", "return"] }, reasons: { type: "array",
     items: str } } } };
 
+const Step = z.unknown().optional();
 const Motion = z.object({ family: z.string().min(1),
-  component: z.string().min(1), props: z.record(z.string(), z.unknown()) });
+  component: z.string().min(1), props: z.record(z.string(), z.unknown()),
+  finish: Step, then: Step, lottie: Step, rive: Step, alpha: Step,
+  loop: Step, batch: Step, dialogue: Step });
 const Film = z.object({ shots: z.array(z.object({
   scene: z.string().min(1), seconds: z.number().optional(),
   line: z.string().min(1).optional() })).min(1).max(3),

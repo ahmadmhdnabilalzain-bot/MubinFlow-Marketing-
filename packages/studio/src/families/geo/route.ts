@@ -10,7 +10,7 @@ import { safeHeight, safeWidth } from '../../textkit';
 import { lengthOf, parsePath, pointAt } from '../graphics/pathkit';
 import { layer, strokeNodes } from '../graphics/strokekit';
 import {
-  bowed, boxFault, CITY_IDS, cityOf, fitMercator, labelNode, type Xy,
+  bowed, boxFault, CITY_IDS, cityOf, fitMercator, labelNodes, type Xy,
 } from './project';
 
 export interface Props {
@@ -45,8 +45,8 @@ function render(pr: Props, ctx: Ctx): StudioNode[] {
     dot('from', a, 9 * k, pr.color), dot('to', b, 9 * k, pr.color),
     dot('head', head, 14 * k, '#ffffff')];
   return [layer('art', ctx.canvas.width, ctx.canvas.height, art, true),
-    labelNode('l-from', cityOf(pr.from), pr.lang, a, 44 * k, ctx),
-    labelNode('l-to', cityOf(pr.to), pr.lang, b, 44 * k, ctx)];
+    ...labelNodes('from', cityOf(pr.from), pr.lang, a, 44 * k, ctx),
+    ...labelNodes('to', cityOf(pr.to), pr.lang, b, 44 * k, ctx)];
 }
 
 export const geoRoute = defineComponent<Props>({

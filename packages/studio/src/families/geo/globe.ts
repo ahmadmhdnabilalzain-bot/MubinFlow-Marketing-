@@ -11,7 +11,7 @@ import { safeHeight, safeWidth } from '../../textkit';
 import { lengthOf, parsePath } from '../graphics/pathkit';
 import { layer, strokeNodes } from '../graphics/strokekit';
 import {
-  arcPoints, boxFault, CITY_IDS, cityOf, labelNode, ortho, polyline,
+  arcPoints, boxFault, CITY_IDS, cityOf, labelNodes, ortho, polyline,
   type City, type Frame, type View, type Xy,
 } from './project';
 
@@ -111,7 +111,7 @@ function render(pr: Props, ctx: Ctx): StudioNode[] {
         fill: 'none', stroke: 'rgba(255,255,255,0.22)',
         'stroke-width': 1.5 * k } },
       ...arcNodes(pr, v, ctx, k), ...dots] };
-  const names = pr.labels ? cities.map((c) => labelNode(`l-${c.id}`, c,
+  const names = pr.labels ? cities.flatMap((c) => labelNodes(c.id, c,
     pr.lang, dotAt(v, c), 40 * k, ctx)) : [];
   return [layer('art', ctx.canvas.width, ctx.canvas.height,
     [{ key: 'defs', tag: 'defs', children: [clip] }, world], true), ...names];

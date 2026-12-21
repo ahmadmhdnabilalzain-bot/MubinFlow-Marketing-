@@ -1,0 +1,125 @@
+{
+ "writes": [
+  [
+   {
+    "kind": "reel",
+    "platform": "instagram",
+    "day": "2026-12-23",
+    "picture": "A wooden bakery counter in the early morning, golden window light from the left, a few loaves and flat trays of bread resting on the flour-dusted surface, empty space above for things to fall into frame, no people, no text",
+    "caption": {
+     "en": "Loaves down, trays stacked, counter full. That's a weekday morning at Dune Bakery in Al Quoz. Come in before the day gets going.",
+     "ar": "أرغفة تُرصّ وصواني تتكدّس حتى يمتلئ الطاولة. هكذا يبدأ صباح أيام الأسبوع عندنا في مخبز ديون بالقوز. مرّوا علينا قبل أن يبدأ اليوم."
+    },
+    "motion": {
+     "family": "physics2d",
+     "component": "physics2d",
+     "props": {
+      "count": 12,
+      "seed": 7,
+      "bounce": 0.15
+     }
+    }
+   },
+   {
+    "kind": "reel",
+    "platform": "instagram",
+    "day": "2026-12-25",
+    "picture": "Close view of a baker's floured hands-free workbench: a ball of dough resting under a cloth, a wooden peel, and a hot oven glowing softly behind, warm low light, no people, no text",
+    "caption": {
+     "en": "Knead. Prove. Bake. Three steps, every loaf. Fresh out of the oven for your weekday morning.",
+     "ar": "عجن، ثم تخمير، ثم خَبز. ثلاث خطوات لكل رغيف، ويخرج طازجًا من الفرن إلى صباحكم في أيام الأسبوع."
+    },
+    "motion": {
+     "family": "diagram",
+     "component": "flow-diagram",
+     "props": {
+      "cols": 1,
+      "stepFrames": 20,
+      "steps": [
+       {
+        "text": "Knead",
+        "lang": "en"
+       },
+       {
+        "text": "Prove",
+        "lang": "en"
+       },
+       {
+        "text": "Bake",
+        "lang": "en"
+       }
+      ]
+     }
+    }
+   },
+   {
+    "kind": "reel",
+    "platform": "instagram",
+    "day": "2026-12-28",
+    "picture": "A rustic bakery shopfront wall in Al Quoz, plain warm plaster with soft side light and a stack of fresh bread on a wooden shelf in the foreground, no sign lettering, no people, no text",
+    "caption": {
+     "en": "Our name, written the way we say it at the door: مخبز ديون. Dune Bakery, Al Quoz. See you on a weekday morning.",
+     "ar": "اسمنا يُكتب كما ننطقه عند الباب: مخبز ديون. في القوز، دبي. نلقاكم صباح أيام الأسبوع."
+    },
+    "motion": {
+     "family": "write-on",
+     "component": "write-on",
+     "props": {
+      "text": {
+       "text": "مخبز ديون",
+       "lang": "ar"
+      }
+     }
+    }
+   },
+   {
+    "kind": "reel",
+    "platform": "instagram",
+    "day": "2026-12-30",
+    "picture": "Early morning light over a quiet road leading out of a city, a paper bag of fresh bread on a car dashboard seen from the passenger side, soft sunrise glow, no people, no text",
+    "caption": {
+     "en": "Dubai to Abu Dhabi is a road we know. The drive to our shop in Al Quoz is shorter. Weekday mornings, bread is waiting.",
+     "ar": "الطريق من دبي إلى أبوظبي نعرفه جيدًا، أما الطريق إلى مخبزنا في القوز فأقصر. في صباح أيام الأسبوع الخبز بانتظاركم."
+    },
+    "motion": {
+     "family": "geo",
+     "component": "geo-route",
+     "props": {
+      "from": "dubai",
+      "to": "abu-dhabi",
+      "lang": "en",
+      "duration": 60
+     }
+    }
+   }
+  ]
+ ],
+ "repairs": [],
+ "verdicts": [
+  {
+   "kind": "reel",
+   "day": "2026-12-23",
+   "seat": "creative-director",
+   "skipped": "not asked: a judged run is not part of this unit"
+  },
+  {
+   "kind": "reel",
+   "day": "2026-12-25",
+   "seat": "creative-director",
+   "skipped": "not asked: a judged run is not part of this unit"
+  },
+  {
+   "kind": "reel",
+   "day": "2026-12-28",
+   "seat": "creative-director",
+   "skipped": "not asked: a judged run is not part of this unit"
+  },
+  {
+   "kind": "reel",
+   "day": "2026-12-30",
+   "seat": "creative-director",
+   "skipped": "not asked: a judged run is not part of this unit"
+  }
+ ],
+ "notes": []
+}
