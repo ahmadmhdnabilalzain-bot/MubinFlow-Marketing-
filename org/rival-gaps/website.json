@@ -6816,14 +6816,18 @@
     ]
    },
    "ours": [
-    "formFromPath exists; the bake shapes words only."
+    "particle-form forms a word or an SVG path of the",
+    "client's own mark (parity-particle-path)."
    ],
    "gap": [
-    "Built, unreached: no svg prop. Parity audit 2026-12-21:",
-    "docs/plan/parity/web-a.md T31b."
+    "Closed 2026-12-21: the block takes a path; built through",
+    "the order's assemble step and run in Chromium; tests:",
+    "tools/web-particle-path.test.mjs.",
+    "Parity audit: docs/plan/parity/web-a.md T31b."
    ],
    "unit": "parity-particle-path",
-   "status": "open"
+   "status": "closed-with-proof",
+   "proof": "docs/verification/parity-particle-path.txt"
   },
   {
    "id": "website.unicorn-studio.parity-t33b",

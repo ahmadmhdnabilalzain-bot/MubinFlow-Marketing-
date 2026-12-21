@@ -2346,7 +2346,8 @@
       "mount": "mountParticleForm",
       "what": [
         "Particles that form a word or an SVG path (shaped at",
-        "build time), scatter from the pointer and flow home."
+        "build time; a set path wins over the word), scatter from",
+        "the pointer and flow home."
       ],
       "props": {
         "type": "object",
@@ -2354,6 +2355,11 @@
           "word": {
             "type": "string",
             "default": "دبي"
+          },
+          "path": {
+            "type": "string",
+            "default": "",
+            "maxLength": 6000
           },
           "colour": {
             "type": "string",

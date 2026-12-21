@@ -25,11 +25,12 @@ V/w-cap-web-bake.txt, V/w-reach-adapters-{markup,stage,media}.txt
 ## Counts
 
 Rows 52 (a split technique has a letter).
-BARRED 4, BUILT 31, BUILT-UNREACHED 13, DEFERRED 2, MISSING 2.
-At the start of the audit T07b stood MISSING (3 MISSING, 30 BUILT);
-U3 was built the same day, so it counts BUILT now.
-Units: 12 specified, 1 built here (U3), 11 left,
-covering 15 rows.
+BARRED 4, BUILT 32, BUILT-UNREACHED 12, DEFERRED 2, MISSING 2.
+At the start of the audit T07b stood MISSING and T31b stood
+BUILT-UNREACHED (3 MISSING, 30 BUILT, 13 BUILT-UNREACHED). U3 and U11
+were built the same day, so they count BUILT now.
+Units: 12 specified, 2 built here (U3, U11), 10 left,
+covering 14 rows.
 
 ## Verdicts
 
@@ -73,7 +74,7 @@ covering 15 rows.
 | T29 | 3D SDF solids (7 x 5 materials) | BUILT | E-T29 | - |
 | T30 | Cloth simulation layer | BUILT | E-T30 | - |
 | T31a | Particles form a word, scatter | BUILT | E-T31a | - |
-| T31b | Particles form any SVG path | BUILT-UNREACHED | E-T31b | U11 |
+| T31b | Particles form any SVG path | BUILT | E-T31b | U11 |
 | T32 | Further generative shaders (5) | BUILT | E-T32 | - |
 | T33a | Variables: number, switch, page input | BUILT | E-T33a | - |
 | T33b | Colour, variants, clock, audio | BUILT-UNREACHED | E-T33b | U12 |
@@ -130,7 +131,8 @@ covering 15 rows.
 - **E-T29** P/sdf-solids; sdf-solid block; V/w-cap-web-orders.
 - **E-T30** P/cloth-layer; cloth-layer block; V/cap-cloth-layer.
 - **E-T31a** P/particle-form; particle-form block; V/cap-particle-form.
-- **E-T31b** formFromPath exists; L/web-bake.mjs:19 shapes words.
+- **E-T31b** was unreached; built here: path prop; V/parity-particle-path;
+  tools/web-particle-path.test.mjs.
 - **E-T32** P/shader-extra; shader-extra block; V/w-cap-web-orders.
 - **E-T33a** scene-variables block; stage/drive.ts.
 - **E-T33b** shader-library variables*.ts; stage/checks.mjs:44 refuses.
@@ -159,7 +161,7 @@ chains share nothing and can run at once.
 | A | U3 (built) | none (packages/video-fx only) |
 | B | U9 | none (layer-stack, markup stack) |
 | C | U12, U1 | shader-library web-blocks.ts, stage/drive.ts |
-| D | U2, U5, U6, U10, U11 | L/web-bake-blocks.mjs, L/web-notes.mjs |
+| D | U2, U5, U6, U10, U11 (built) | L/web-bake-blocks.mjs, L/web-notes.mjs |
 | E | U4, U7, U8 | L/web-runtime/registry.mjs; after D merges |
 
 ### U1 parity-shader-pointer (T02, 2.5 h)
@@ -291,8 +293,9 @@ chains share nothing and can run at once.
 - Free proof: one photo lit three ways in Chromium, the stand-in depth,
   frames differ; the real call waits for the lead's pass.
 
-### U11 parity-particle-path (T31b, 2 h)
+### U11 parity-particle-path (T31b, 2 h) BUILT
 
+- Built 21 December 2026; proof `docs/verification/parity-particle-path.txt`.
 - Files: `packages/particle-form/src/web-blocks.ts` (prop `svg`: a file
   of the order, a path or a whole mark), `tools/lib/web-bake.mjs`
   (shape with `formFromPath` when `svg` is set), its test.

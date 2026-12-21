@@ -303,12 +303,13 @@ first time.
   children, data-face=front and data-face=back; tear: the mount is the card
   with a stub on its start edge. Budget: 3.5 KB gzip. RTL: yes.
 - particle-form: Particles that form a word or an SVG path (shaped at build
-  time), scatter from the pointer and flow home. props: word:string="دبي",
-  colour:string="#ffffff", size:number=1.5, radius:number=60, push:number=1,
-  start:scattered | formed="scattered", seed:number=1, label:string="Dubai".
-  Budget: 2.5 KB gzip. RTL: yes. Rule: Place it only when the concept asks for
-  it, and only to form the brand's own word or mark (the `word` prop) or the
-  content; particles never fill a section as a field (owner ban 4se).
+  time; a set path wins over the word), scatter from the pointer and flow
+  home. props: word:string="دبي", path:string="", colour:string="#ffffff",
+  size:number=1.5, radius:number=60, push:number=1, start:scattered |
+  formed="scattered", seed:number=1, label:string="Dubai". Budget: 2.5 KB
+  gzip. RTL: yes. Rule: Place it only when the concept asks for it, and only
+  to form the brand's own word or mark (the `word` prop) or the content;
+  particles never fill a section as a field (owner ban 4se).
 - path-scrub: A line drawn down the page, through the mount's children taken
   as milestones, as the visitor scrolls, with a marker carried along it.
   props: colour:string="#b8892e", weight:number=2 the mount's children are the
