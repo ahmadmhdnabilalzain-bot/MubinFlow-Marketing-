@@ -28,7 +28,8 @@ export function resumable(members, dir) {
   const stats = { hits: 0, asked: 0 };
   const where = path.join(dir, 'answers');
   fs.mkdirSync(where, { recursive: true });
-  const wrapped = members.map((m) => ({ ...m,
+  const wrap = (m) => ({ ...m,
+    ...(m.renew ? { renew: () => wrap(m.renew()) } : {}),
     async ask(a) {
       const f = path.join(where, `${m.id}-${a.phase}-${
         keyOf(m, a).slice(0, 24)}.json`);
@@ -40,13 +41,13 @@ export function resumable(members, dir) {
       }
       const r = await m.ask(a);
       stats.asked += 1;
-      return { ...r, confirm() {
+      return { ...r, confirm(text) {
         const tmp = `${f}.tmp`;
-        fs.writeFileSync(tmp, JSON.stringify({ text: r.text,
+        fs.writeFileSync(tmp, JSON.stringify({ text: text ?? r.text,
           costUsd: r.costUsd, filesRead: r.filesRead }));
         fs.renameSync(tmp, f);
-        r.confirm?.();
+        r.confirm?.(text);
       } };
-    } }));
-  return { members: wrapped, stats };
+    } });
+  return { members: members.map(wrap), stats };
 }

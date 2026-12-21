@@ -14,6 +14,7 @@ import path from "node:path";
 import { isOpus, isSonnet, reviewHeld } from "./gen-loop-config.mjs";
 import { openPool } from "./gen-loop-pool.mjs";
 import { activeConfig } from "./gen-loop-session.mjs";
+import { liftFor } from "./review-lift.mjs";
 
 const STAGE = { start: "draft", submit: "adjust", "sign-off": "review" };
 
@@ -24,8 +25,10 @@ export function lifecycleOf(spec, deps, services) {
   const block = pool.segments.map((s) => `## segment ${s.id}\n${s.text}`)
     .join("\n\n");
   const sign = spec.kind === "sign-off";
+  // the owner's one-step lift of the hold (4ym), else held
+  const lift = sign && reviewHeld(cfg) ? liftFor(cfg, spec) : null;
   return { cfg, pool,
-    held: sign && reviewHeld(cfg),
+    held: sign && reviewHeld(cfg) && !lift,
     /** The segments of the pool, to go before the first message. */
     block: `[pool segments (4ty, 4tz)]\n${block}`,
     /** A trial's own model wins; else a maker is Sonnet, a signer Opus. */
@@ -39,7 +42,8 @@ export function lifecycleOf(spec, deps, services) {
         id: s.id, sha: s.sha })) }, draftModel: cfg.models.draft,
       reviewModel: cfg.models.review, model: out.model,
       status: out.ok ? (sign ? "signed-off" : "filed-for-review")
-        : "failed" }),
+        : "failed", ...(lift ? { ownerLift: lift,
+        docVersion: spec.version } : {}) }),
     /** The record, filed beside the step's run. */
     write(dir, out) {
       const rec = this.record(out);

@@ -1,148 +1,108 @@
 VERDICT: changes-asked
 
-The five approved concepts are whole pages, header to footer, and each has
-its own idea: the hall (council-1), the hinge (council-2), the rule
-(council-3), the lens (council-4) and the index (council-5). Each keeps its
-council statement and screen. Every product name and status matches the
-suite record:
+The five approved concepts are whole page designs. Each has its own big idea,
+story, structure and visual world:
 
-- Live: MubinFlow for Insurance Brokers.
-- Next: MubinFlow Marketing, Not live yet.
-- Coming soon: the six, named exactly.
+- council-1 is a machined mechanism in full-bleed sections.
+- council-2 is a line of light down a timeline on paper.
+- council-3 is a still-life grid index.
+- council-4 is a pinned product tour on glass panes.
+- council-5 is a split screen with a pinned globe.
 
-The footer lines, licence (no TRN), kept colours and logo files match the
-signed brief. Every fault below can be corrected by the maker in the field
-named. None needs the council re-sat.
+All five name the eight products with their true status, as the suite record
+gives them. All five place the six coming-soon products on the first screen,
+and in each one every card opens its own page. Both actions name their
+product. Start MubinFlow - Marketing opens the client app (Amendment 5). Book
+a MubinFlow - Insurance Brokers demo goes to Contact with the product chosen.
+Each footer holds the lines exactly as given.
 
-## Set-wide
+The council stands. No re-sit is asked. The maker can correct every point
+below in the field named.
 
-1. **corrections[].rule, in council-1, council-2, council-3, council-4,
-   council-5 and council-6.** Several rules cite "S7" for the footer. There
-   is no S7. The footer statement is S6. Change each "S7" to "S6".
-2. **theIdea.bigIdea.** It says "plus two rejected directions". The document
-   holds three: council-6, cd-sector-chapters and cd-two-scripts. Five plus
-   three makes the eight it names. Change "two" to "three".
-3. **sourcesRead, client-brief.** It says "14 files received, all read".
-   favicon-32.png did not read. The SVG favicon covers it, and it is checked
-   at build. Say 13 of 14 read, and name the unreadable file.
-4. **sourcesRead.** It cites no business read and no Amendment 2 of
-   2026-12-20. That amendment changed the tone to "a big, ambitious,
-   international technology company … never the voice of a small-business
-   tool". Add it as a source, since every headline and message is judged
-   against it.
-5. **The Marketing card picture.** The signed deliverables promise "finished
-   pictures made for you (including the Marketing card)". Council-3,
-   council-4 and council-5 show MubinFlow Marketing as a line or mark with
-   no made picture. Add the made Marketing picture, captioned
-   "Illustration", in the fields below for each concept:
-   - layout
-   - productAndWork
-   - pagePicture.prompt
-6. **The control line in council-1 (layout, prompt row 10), council-3
-   (prompt row 5) and council-5 (layout, prompt row 5).** The line is "you
-   approve every piece of work and see what it cost". It is stated in the
-   present tense, as a fact about the whole company, and tied to no product.
-   - It reads as a promise about the Marketing way of working, and
-     Marketing is not live.
-   - The rule is "Say only what is live".
-   - Fix: tie the line to MubinFlow Marketing beside its Not live yet mark,
-     or drop it. Ask the account manager which product the brief's "Why us"
-     describes.
-7. **Arabic and right-to-left motion in council-1, council-3 and council-4
-   (motion field).** None says how its motion reads in Arabic, though S5
-   asks for full RTL that feels native.
-   - council-1: the chapter rail moves to the left edge.
-   - council-3: the first graduation sits on the right, and the rule slides
-     the other way.
-   - council-4: say how the callouts read on the Arabic page when the
-     screen's words are English.
-   - Add one line to each motion field.
+## council-1, The Mechanism
 
-## council-1, the hall (S1)
+1. heroTreatment, motion and pagePicture rows 2 and 8 break 4xt. The
+   interlocking machined rings, with "ring drives ring", read as a gear
+   train. That borrows the factory floor, which is the world of one of the
+   eight products. Make the rings smooth with no teeth, joined on one shaft.
+   Show the drive as light passing along the shaft and rims, not as meshing
+   metal.
+2. The layout puts all eight names above the fold twice: once in the proof
+   rows ("Coming soon, 1" to "3") and again in the ring labels. That gives
+   more than three focal points and breaks editorial restraint (review
+   bar). Keep one of the two, for example the ring labels, and the six stay
+   on the first screen.
+3. The ring labels in the layout and type fields sit as live text on curved
+   rims. On the Arabic page, text set on a curve breaks the letter joins
+   (bilingual RTL rules). Set each label flat beside its ring, in both
+   languages.
 
-8. **type.scale.** The correction says "labels 13", but the field gives no
-   label size. Add "labels 13".
-9. **heroTreatment or motion.** The phone treatment of the 3D hall is not
-   stated. Say what the phone shows: a still or a lighter scene, with
-   broker-home kept legible.
+## council-2, The Line
 
-## council-2, the hinge (S5)
+4. The message breaks 4xr. "The quote, the payment, the payslip" are
+   features of MubinFlow - Insurance Brokers (quote links, payroll), here
+   credited to all eight. Replace them with stages every sector shares under
+   Amendment 9, for example "the first enquiry, every task and approval
+   between, and the report". Then recount the lead in the layout line.
+5. The layout and lookAndFeel set stations "in EN and AR, one size", which
+   puts Arabic on the English page. That breaks locale-paths and mixed-copy,
+   and 4qg in the picture. Set each station in the language of its own page.
+   S5 then rests on the Arabic page drawn right to left, as the motion field
+   already says.
+6. In palette and layout, the primary action is a dark fill on the first
+   screen but yellow in the closing band. One action then has two looks
+   (ui-bans-3 item 188). Give the primary one style everywhere: #10151C on
+   #F7C948 in both places, or dark in both.
+7. Layout, station 3, says "the six open their own product page". All eight
+   open their own page: Marketing has its own page (Amendment 6). Change the
+   line to say every name opens its page.
 
-10. **pagePicture.prompt.** Layout row 6, "Proof: made by QuotesDone
-    Technologies, Dubai; DET licence", is not in the prompt. The rule is
-    that the prompt describes every layout row. Add it between rows 3 and 4.
-11. **layout, "Suite index: eight names, each script in its own column".**
-    The suite record gives only Latin names. An Arabic name column invents
-    names. Keep the names in Latin as recorded, and set status and action
-    labels in both scripts, as cd-two-scripts does.
-12. **headline and message, "Native in both scripts".** These read as one
-    feature, not as the international technology leader Amendment 2 asks
-    for. Keep the hinge and the bilingual idea, and raise the headline and
-    message to the company's scale.
-    - The Arabic twin, "أصيلة في اللغتين", is feminine with no noun.
-    - It also says "languages" where the English says "scripts".
-    - Mark it "for the Arabic editor" in heroTreatment and the prompt, not
-      final copy.
+## council-3, One Standard
 
-## council-3, the rule (S2)
+8. heroTreatment and pagePicture row 7 light all eight objects with one key
+   light, at equal strength. The six coming-soon sectors then read as live
+   (business read, item 7). Bring back the direction's split: the policy
+   folio and the proof print lit warm for the two live systems, and the six
+   others in the slab's shade. The live-text status stays beside each one.
 
-13. **layout.** No row holds the headline. The prompt places it at row 4,
-    under the suite rule, which is below the first screen. That fails "offer
-    clear in seconds" (S1 and field 6). Add a hero headline row to the
-    layout, and move it into the hero in the prompt.
-14. **pagePicture.prompt, row 5, "The team answers every request."** This is
-    a service promise the signed brief does not hold. The rule is "make no
-    promise of results". Remove it.
-15. **productAndWork.** It does not name the label "Example: demo with
-    fictional data". The prompt has it. Add it.
+## council-4, One Record
 
-## council-4, the lens (S4)
+9. heroTreatment, screenIds, productAndWork and pagePicture row 7 describe
+   three panes, but only the front pane carries a screen. The two back panes
+   are blank glass. They read as placeholders, which the brief refuses, and
+   they break the idea that each party sees its own view. Composite
+   client-home on the customer pane and broker-home on the brokerage pane.
+   Add both to screenIds and tag each "Example: demo with fictional data".
+10. lookAndFeel describes graphite and a header band, but not the hero's
+    material. The correction says it matches the hero. Write the sapphire
+    glass panes into it: a specular top edge, at most three elevations, and
+    one cool key light.
 
-16. **layout, "Hero: one line".** The row does not name the headline, "Built,
-    not decorated.". Name it, as heroTreatment does.
-17. **productAndWork.** It does not name the label "Example: demo with
-    fictional data". The prompt has it. Add it.
-18. **The Marketing picture.** See point 5. Today Marketing is a single line
-    in the sector row.
+## council-5, Built in Dubai
 
-## council-5, the index (S3)
+11. heroTreatment, pagePicture row 2 and motion break 4xt and the Gulf
+    clichés list. Eight arcs flying out of Dubai read as an airline route
+    map. An arc that lands on an emirate also implies a presence there that
+    the brief does not state. Draw the arcs rising from Dubai to the label
+    ring, ending in open air above the relief, never on an emirate.
+12. leadBelief and Chapter 1 rest the idea on the licence and the maker.
+    Those are proof and honesty lines, which the ambition standard runs as
+    checks after writing, never as the creative brief. Rewrite leadBelief
+    from the ambition: a Dubai technology company building a complete system
+    for every sector of the country. Keep the licence as the proof line and
+    in the footer.
+13. The headline "Built in Dubai for UAE companies." states origin, not the
+    leader position the brief asks for (4rb, 4qn). Rewrite it to carry
+    scale, for example "Every UAE sector, built from Dubai." Keep it under
+    eight words, and keep the eyebrow from repeating it.
 
-19. **centralIdea, "Pointing at a line lights one panel beside it and
-    presets Contact".** This makes all eight lines actionable, which goes
-    against the corrected message and S2: coming products carry no action.
-    It also leaves open what the panel shows for a coming sector, which risks
-    showing the Insurance Brokers claims screen beside "Legal". Fix:
-    - Only the two open lines preset Contact.
-    - The panel shows client-claims for Insurance Brokers and the made
-      picture for Marketing.
-    - Coming lines light only their name.
-    - The same works on tap and on keyboard focus, not on hover alone.
-20. **headline, "Start with your sector".** This invites owners of the six
-    coming sectors to start. It also reuses "Start", the label of the
-    Marketing action. Keep the index idea, and change the verb so that no
-    coming sector is offered a start. For example: "Find your sector".
-21. **pagePicture.prompt, row 2, "large #F4F6F8 serif type".** type.families
-    is Plus Jakarta Sans, which is a sans. Change "serif" to "sans".
+## Across the five
 
-## Rejected directions (filed, so they must be right)
-
-22. **cd-two-scripts.rejectedWhy, "council-1 already makes Arabic first".**
-    The bilingual concept is council-2, the hinge, S5. council-1 is the
-    hall. Change it to council-2.
-23. **council-6.type.families, "mono only for the licence label".** Its own
-    correction says "no mono". Remove the mono clause.
-
-## Passed
-
-- **Distinctness.** Four of the five sit on #10151C with the same colour
-  roles, but their ideas, layouts and first screens differ clearly. No
-  change asked.
-- **Contrast.** Every named text pair now meets 4.5:1, and borders and focus
-  meet 3:1.
-- **Footer lines.** The footer lines in every prompt match the signed brief.
-
-Next step: the maker corrects points 1 to 23 in the fields named. This
-review then judges only these points.
+14. None of the five carries the Amendment 9 line that each system connects
+    with smart tools. It is a strategic priority in the signed brief (4xs).
+    Add it to the chapter that states what an all-in-one system covers, in
+    each concept's layout, with the word "smart". A product page may say AI
+    where it states AI-tool integration (Amendment 10).
 
 ---
 
@@ -150,5 +110,5 @@ Files sent (2):
 - skills/creative-director/SKILL.md
 - jobs/mubinflow-ae-site/docs/business-read.md
 Model: claude-opus-5-5
-Tokens: 55406 in, 14308 out, 0 thinking
-Cost: USD 0.6675
+Tokens: 228927 in, 13576 out, 0 thinking
+Cost: USD 0.8147

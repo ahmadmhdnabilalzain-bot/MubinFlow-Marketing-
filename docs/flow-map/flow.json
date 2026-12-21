@@ -1265,6 +1265,7 @@
           ],
           "runners": [
             "tools/concept-gates.mjs",
+            "tools/converge-replay.mjs",
             "tools/visual-flow.mjs",
             "tools/w-makers-live.mjs",
             "tools/web-adapters-live.mjs",
@@ -1428,12 +1429,14 @@
           "fn": "conceptProblems",
           "found": true,
           "calledBy": [
+            "tools/lib/gate-rules-concept.mjs",
             "tools/lib/make-concept.mjs",
             "tools/visual-flow.mjs"
           ],
           "runners": [
             "tools/client-memory-dry-run.mjs",
             "tools/concept-gates.mjs",
+            "tools/converge-replay.mjs",
             "tools/create-pass.mjs",
             "tools/retrieval-live.mjs",
             "tools/visual-flow.mjs",
@@ -1453,12 +1456,14 @@
           "calledBy": [
             "tools/lib/concept-loop.mjs",
             "tools/lib/flow-graph-reqs.mjs",
+            "tools/lib/gate-rules-concept.mjs",
             "tools/lib/make-concept.mjs",
             "tools/visual-flow.mjs"
           ],
           "runners": [
             "tools/client-memory-dry-run.mjs",
             "tools/concept-gates.mjs",
+            "tools/converge-replay.mjs",
             "tools/create-pass.mjs",
             "tools/retrieval-live.mjs",
             "tools/visual-flow.mjs",
@@ -1476,12 +1481,14 @@
           "fn": "citeProblems",
           "found": true,
           "calledBy": [
+            "tools/lib/gate-rules-concept.mjs",
             "tools/lib/make-concept.mjs",
             "tools/visual-flow.mjs"
           ],
           "runners": [
             "tools/client-memory-dry-run.mjs",
             "tools/concept-gates.mjs",
+            "tools/converge-replay.mjs",
             "tools/create-pass.mjs",
             "tools/retrieval-live.mjs",
             "tools/visual-flow.mjs",
@@ -1499,12 +1506,14 @@
           "fn": "conceptReviewProblems",
           "found": true,
           "calledBy": [
+            "tools/lib/gate-rules-concept.mjs",
             "tools/lib/make-concept.mjs",
             "tools/visual-flow.mjs"
           ],
           "runners": [
             "tools/client-memory-dry-run.mjs",
             "tools/concept-gates.mjs",
+            "tools/converge-replay.mjs",
             "tools/create-pass.mjs",
             "tools/retrieval-live.mjs",
             "tools/visual-flow.mjs",
@@ -1524,7 +1533,7 @@
           "calledBy": [
             "tools/lib/brand-source.mjs",
             "tools/lib/concept-distinct-paid.mjs",
-            "tools/lib/concept-gates.mjs",
+            "tools/lib/gate-rules-concept.mjs",
             "tools/lib/make-concept-run.mjs",
             "tools/lib/make-preview.mjs",
             "tools/lib/preview-flow.mjs",
@@ -1532,7 +1541,6 @@
           ],
           "runners": [
             "tools/concept-distinct.mjs",
-            "tools/concept-gates.mjs",
             "tools/retrieval-live.mjs",
             "tools/visual-flow.mjs",
             "tools/w-makers-live.mjs"

@@ -3,6 +3,7 @@
 // are set on the council's five by index; `narrow` marks the ones the
 // director's team may rewrite. The independent seat of the director-led
 // path reads the five against the brief and the rules (4vu).
+import { ownerJudges } from './judge-by.mjs';
 import { contextParts } from './order-context.mjs';
 import { leadersContext } from './leaders-context.mjs';
 import { NAMES_NOTE, DESIGN_NOTE } from './make-concept.mjs';
@@ -22,7 +23,7 @@ const CAP = 9000;
 export function wireCtx(order, run, job, directorLed) {
   const p = contextParts(order);
   const url = order.intake?.websiteStudy?.url ?? order.siteUrl ?? '';
-  return { job, directorLed,
+  return { job, directorLed, ownerJudged: ownerJudges(order),
     vision: `${p.ambition}\n\nIn the client's own words:\n${p.talk}`,
     leaders: leadersContext(), study: p.study.slice(0, CAP),
     brief: p.brief.slice(0, CAP), siteUrl: url || 'the client\'s site',

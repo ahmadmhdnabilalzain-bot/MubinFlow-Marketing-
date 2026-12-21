@@ -45,11 +45,12 @@ test('4mq: a gate slip, then review changes, then approval files it',
     assert.equal(ask.seen.filter((t) => !t.startsWith('Ten')).length, 2);
   });
 
-test('4mq: two gate slips are refused, in full, with no review', async () => {
+test('4xx: four gate slips are refused, in full, with no review',
+  async () => {
   const w = await prepare('b-gate2');
-  const input = planted(w, await keptOf(), [slip, slip]);
+  const input = planted(w, await keptOf(), [slip, slip, slip, slip]);
   const ask = scriptedAsk(['approved']);
-  const r = await make(w, {}, sessions(2, input), ask.ask);
+  const r = await make(w, {}, sessions(4, input), ask.ask);
   assert.equal(r.code, 1);
   assert.match(r.out, /make-out-of-step: .*gate revision/);
   assert.equal(ask.seen.filter((t) => !t.startsWith('Ten')).length, 0);
@@ -76,8 +77,8 @@ test('4mq: a refusal writes every reason in full to the run folder',
     const many = (b) => b.landingConcepts.forEach((c, i) => {
       if (i < 5) c.headline = `Something quite else number ${i} here`;
     });
-    const input = planted(w, kept, [many, many]);
-    const r = await make(w, {}, sessions(2, input), scriptedAsk().ask);
+    const input = planted(w, kept, [many, many, many, many]);
+    const r = await make(w, {}, sessions(4, input), scriptedAsk().ask);
     assert.equal(r.code, 1);
     const file = refusalOf(w);
     const hits = file.match(/headline is not the council's/g) ?? [];

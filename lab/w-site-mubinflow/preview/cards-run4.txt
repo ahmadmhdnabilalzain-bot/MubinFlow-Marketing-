@@ -1,0 +1,4 @@
+(node:17870) [UNDICI-EHPA] Warning: EnvHttpProxyAgent is experimental, expect them to change at any time.
+(Use `node --trace-warnings ...` to show where the warning was created)
+READY: 6 cards kept of 12 drafted in 1 round(s); shown card-s-3, card-s-4, card-b-3, card-s-1, card-s-2; spare card-b-1; sheet 5855 bytes; cost USD 0.6177
+exit 0

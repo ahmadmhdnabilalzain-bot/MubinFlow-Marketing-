@@ -1,46 +1,33 @@
 === round 1, attempt 1 ===
-A landscape 16:9 studio shot of a desktop monitor on a calm matt desk. The ground is a quiet deep ink #10151C, with soft studio light from the left, shallow depth and a faint warm glow of accent #F7C948 behind the screen. The monitor shows a browser window with three traffic-light dots and an address bar reading mubinflow.ae. The page in the window is English, left to right. Show only its first screen: the header and the hero, with no later section and no footer.
+Landscape 16:9 desktop shot, photoreal studio render with fine film grain. A slim aluminium desktop monitor stands on a calm desk of dark smoked oak, on a quiet ground of deep ink #10151C. Soft studio light falls from the upper left, with real depth of field and a low, soft warm glow of accent yellow #F7C948 pooling on the desk below the screen. On the screen is a browser window with three small traffic-light dots and an address bar reading mubinflow.ae. The window chrome is slate #232B36 with a hairline edge in #434C59. Inside the window only the first screen of the page shows: the header and the hero, with no later section and no footer.
 
-Palette: page ground matt slate #232B36 with fine grain; deep ink #10151C; hairline #434C59; muted slate #5B6471 for glass tints and edges; soft grey #AEB7C4; paper #F4F6F8; accent yellow #F7C948. Never pure white.
+The page ground is #10151C, deepening gently toward the corners with soft radial light and no banding.
 
-Mood: ultra-luxury, minimal, calm. It is one dark room with one lit object, with generous empty space and restraint as the statement.
+Header, one row across the top, in this order:
+- At the left, the first reference image: the MubinFlow wordmark, placed exactly as supplied and never redrawn.
+- Six short menu items in #AEB7C4 on #10151C: Products, MubinFlow - Marketing, MubinFlow - Insurance Brokers, About, Contact, and a language switch reading EN / AR in Latin letters.
+- At the right, one outlined button 'Start MubinFlow - Marketing', text #F4F6F8 on #10151C, with a fine #F4F6F8 hairline border.
 
-Type: display in a light, high-contrast Garamond-style serif with tall elegant letterforms and an italic accent. Text in a clean, open sans-serif with even strokes.
+Hero, left half, top to bottom with generous space:
+1. A small label pill 'MubinFlow · All-in-one business systems', text #F4F6F8 on #232B36.
+2. The headline 'All-in-one systems where work arrives ready.' on two lines. It is set in #F4F6F8 on #10151C in a large, heavy neo-grotesque display sans: tight negative tracking, a tall x-height, flat-ended terminals and crisp geometric bowls.
+3. One lead sentence in #AEB7C4 on #10151C, in the same family's calmer text cut: 'MubinFlow - Insurance Brokers is all-in-one software for UAE brokerages: IDs, licences, census files and title deeds are read on upload, so every request reaches your team ready.'
+4. Two buttons side by side:
+   - A filled button 'Book a demo: MubinFlow - Insurance Brokers', text #10151C on #F7C948.
+   - An outlined button 'Start MubinFlow - Marketing', text #F4F6F8 on #10151C.
+5. One short proof line in #AEB7C4 on #10151C: 'In MubinFlow - Insurance Brokers an expired ID is a note and never blocks anyone.'
 
-Text colours:
-- Headline and main text: #F4F6F8 on #232B36.
-- Lead, menu links and proof line: #AEB7C4 on #232B36.
-- Pill: #F4F6F8 on #10151C.
-- Filled buttons: #10151C on #F7C948.
-- Outlined button: #F4F6F8 on #232B36 with a 2px #AEB7C4 border.
+Hero, right half: one large rendered 3D centrepiece. A horizontal sheet of liquid glass floats in space, with real caustic refraction and a 0.5 px specular catch on its top edge. Heavy cotton paper document cards with tactile fibres, no writing and no emblem, drift down above the sheet. Below the glass they re-form as one filled pale-silver panel in #AEB7C4 with a soft brushed-metal sheen. A faint #F7C948 glow sits under the glass. The cards' shadows are tinted ink, never dark-grey mud.
 
-Header, in one row:
-- Left: the brand wordmark, light version, placed exactly as the first reference image, never redrawn.
-- Centre: five quiet links: Home, Products, Insurance Brokers, About, Contact.
-- Right: a small language switch reading 'EN · AR' and one small yellow button, 'Start MubinFlow Marketing'.
-- Below the header: a thin #434C59 hairline.
+Beside the centrepiece, slightly behind it and angled toward the viewer, a thin glass screen panel carries the second reference image. This is the app screen company-fleet, placed exactly as supplied, never redrawn, extended or invented. Under it is a small tag 'Live · MubinFlow - Insurance Brokers' with a 4 px glowing dot, and a second tag 'Example: demo with fictional data', both in #AEB7C4 on #232B36.
 
-Hero, left column, top to bottom:
-1. A small pill reading 'Live · MubinFlow for Insurance Brokers'.
-2. The headline, huge and light in the serif across two lines, word for word: 'Quiet by design.'
-3. One lead sentence: 'MubinFlow: business systems for UAE companies, in Arabic and English.'
-4. A filled yellow button, 'Start MubinFlow Marketing', beside an outlined button, 'Book a demo · MubinFlow for Insurance Brokers'.
-5. Under them, one short proof line: 'MubinFlow Marketing: not live yet, opens a request to our team. Six more products coming soon.'
+Three small floating glass data cards sit around the centrepiece. Each is joined to it by a thin #434C59 hairline, and each has text #F4F6F8 on #232B36:
+- 'Emirates ID · read on upload'
+- 'Trade licence · read on upload'
+- 'Note: ID expired. Nothing blocked.'
 
-Hero, right side:
-- The centrepiece is one large rendered 3D plate of matt slate stone in #232B36 and #434C59. It floats at a slight tilt, lit from the left, with a soft yellow rim glow and a long, soft shadow.
-- On its face sits a clean screen panel holding the second reference image, the company-fleet app screen. Place it exactly as supplied, cropped to its vehicles list, unaltered, never redrawn and never invented. Draw no interface of your own.
-- Three floating frosted-glass cards with #5B6471 edges sit around the plate, each joined to it by a thin #AEB7C4 line. Their labels read:
-  - 'Live · MubinFlow for Insurance Brokers'
-  - 'Example data'
-  - 'MubinFlow Marketing · Not live yet'
-- The cards carry no figures.
+Mood: calm, precise, ultra-luxury and minimal, with one focal point and wide open space. It reads as an international technology company.
 
-Reference images, in order:
-1. The brand wordmark, used in the header at left, placed exactly as supplied.
-2. The company-fleet app screen, used on the plate's screen panel, placed as supplied.
+Palette: #10151C ground, #232B36 surfaces, #434C59 hairlines, #5B6471 desk shadows and monitor stand, #AEB7C4 secondary text and silver panel, #F4F6F8 primary text, #F7C948 accent on the main button and glow only.
 
-Exclusions:
-- No people, robots, logos other than the wordmark, or stock imagery.
-- No other words, numbers, badges or seals.
-- Text only as quoted, in English.
+Text in the image is English only and spelled exactly as given. There are no people and no other words.

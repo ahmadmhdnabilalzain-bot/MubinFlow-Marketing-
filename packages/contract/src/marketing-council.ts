@@ -272,6 +272,9 @@ export const MarketingCouncilRun = z.strictObject({
   reviews: z.array(MarketingCouncilReview),
   picks: z.array(MarketingCouncilPick),
   bench: MarketingCouncilBench.optional(),
+  /** The owner judged the order (4xe): no judge of distinctness, no
+   * bench; the record says so. */
+  ownerJudged: z.boolean().optional(),
   distinct: MarketingCouncilDistinct.optional(),
   refills: z.array(MarketingCouncilRefill).max(
     MARKETING_COUNCIL_REFILLS_MAX).optional(),
@@ -314,13 +317,15 @@ function acceptedProblems(r: MarketingCouncilRun): string[] {
       < MARKETING_COUNCIL_MODELS_MIN) {
     out.push("at least three members on two models sat every round");
   }
-  if (r.distinct?.rounds.at(-1)?.pairs.length !== 0) {
+  if (r.ownerJudged !== true
+    && r.distinct?.rounds.at(-1)?.pairs.length !== 0) {
     out.push("the judge of distinctness has not cleared the five");
   }
   if (r.distinct?.rounds.at(-1)?.scope?.some((s) => !s.holds)) {
     out.push("a concept of the five does not hold for the whole family");
   }
-  if (r.bench === undefined || r.bench.result === "lost") {
+  if (r.ownerJudged !== true
+    && (r.bench === undefined || r.bench.result === "lost")) {
     out.push("the set has not beaten or matched the owner's five");
   }
   for (const s of sat) {

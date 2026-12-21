@@ -1,0 +1,318 @@
+{
+ "job": "INT-mubinflow-ae-site",
+ "status": "refused",
+ "refusedWhy": "after round 2 only 1 members are left, at least 3 are needed",
+ "coreHash": "013ec4059d8c9ad1d6fba0ffb72508a5830d9663fd74339bc211ae3f15f628bf",
+ "seats": [
+  {
+   "id": "claude-opus-creative-director",
+   "vendor": "anthropic",
+   "model": "claude-opus-5-5",
+   "ms": 166983,
+   "costUsd": 2.164381,
+   "core": {
+    "hash": "013ec4059d8c9ad1d6fba0ffb72508a5830d9663fd74339bc211ae3f15f628bf",
+    "readsPacks": true,
+    "filesRead": [
+     "web-developer/library/floor/software-2.md",
+     "web-developer/library/floor/software-3.md",
+     "web-developer/library/floor/software-4.md",
+     "web-developer/library/floor/software.md",
+     "website-guide/anti-patterns-2.md",
+     "website-guide/anti-patterns.md",
+     "website-guide/master-guide-2.md",
+     "website-guide/master-guide-3.md",
+     "website-guide/master-guide.md",
+     "website-guide/minimum-bar.md",
+     "website-guide/premium-brand-site.md"
+    ]
+   },
+   "cited": [
+    "I5",
+    "G10",
+    "D1",
+    "G25",
+    "G30",
+    "S7",
+    "M5",
+    "L2",
+    "T5",
+    "G48",
+    "C6",
+    "G18",
+    "G19",
+    "G26",
+    "G43",
+    "G49",
+    "L3",
+    "L4",
+    "S3",
+    "M6",
+    "G1",
+    "C7"
+   ],
+   "failures": []
+  },
+  {
+   "id": "claude-sonnet",
+   "vendor": "anthropic",
+   "model": "claude-sonnet-5-5",
+   "ms": 126573,
+   "costUsd": 0.971131,
+   "core": {
+    "hash": "013ec4059d8c9ad1d6fba0ffb72508a5830d9663fd74339bc211ae3f15f628bf",
+    "readsPacks": true,
+    "filesRead": [
+     "website-guide/anti-patterns-2.md",
+     "website-guide/anti-patterns.md",
+     "website-guide/minimum-bar.md",
+     "website-guide/master-guide-3.md",
+     "website-guide/master-guide.md",
+     "website-guide/premium-brand-site.md"
+    ]
+   },
+   "cited": [],
+   "failures": [
+    {
+     "phase": "draft",
+     "why": "the answer is not the asked shape: concepts.0.centralIdea Too big: expected string to have <=300 characters; concepts.0.layout.0 Too big: expected string to have <=80 characters; concepts.0.layout.3 Too big: expected string to have <=80 characters"
+    }
+   ]
+  },
+  {
+   "id": "claude-sonnet-web",
+   "vendor": "anthropic",
+   "model": "claude-sonnet-5-5",
+   "ms": 122496,
+   "costUsd": 1.050345,
+   "core": {
+    "hash": "013ec4059d8c9ad1d6fba0ffb72508a5830d9663fd74339bc211ae3f15f628bf",
+    "readsPacks": true,
+    "filesRead": [
+     "website-guide/minimum-bar.md",
+     "website-guide/anti-patterns-2.md",
+     "website-guide/anti-patterns.md"
+    ]
+   },
+   "cited": [],
+   "failures": [
+    {
+     "phase": "draft",
+     "why": "the answer is not the asked shape: concepts.0.layout.0 Too big: expected string to have <=80 characters; concepts.0.layout.1 Too big: expected string to have <=80 characters; concepts.0.layout.2 Too big: expected string to have <=80 characters"
+    }
+   ]
+  }
+ ],
+ "notes": [
+  {
+   "member": "claude-opus-creative-director",
+   "sector": "UAE owners and managers of companies of every size want proof in seconds: a plain category line (all-in-one business systems, one per sector), real product screens with believable data, their own sector named, Arabic equal to English, one step to a demo, with proof beside it.",
+   "attractive": "One living suite object: a lit WebGL constellation of eight sector systems. Insurance Brokers glows Live with its real screens, Marketing opens the app, and six sit quiet as Coming soon. Ink #10151C ground, #F7C948 only on actions, editorial type, native RTL (I5, L2, G1, G18).",
+   "extraValue": "Unasked: a sector chooser that preselects the product in Contact; llms.txt and 40 to 60 word answer blocks so assistants cite MubinFlow; a roadmap rail for the six sectors; Arabic composed right to left first; a reduced-motion still that still tells the idea (M5, G49)."
+  },
+  {
+   "member": "claude-sonnet",
+   "sector": "UAE owners and managers of every size want proof within seconds that one technology house can run their whole sector: sales, service, finance, people and reporting. They want the real product on screen, Arabic and English as equals, and one calm step to ask for a demo.",
+   "attractive": "One lit 3D scene as the page, carrying a single platform of eight sector systems, with the real Insurance Brokers screens as proof. Calm scroll choreography, large editorial type in charcoal and slate, one #F7C948 action, native right-to-left Arabic, no pure white.",
+   "extraValue": "A visible sector roadmap that shows the platform's reach; a Contact form that arrives knowing the chosen product; an Arabic twin of every page; llms.txt, FAQ answer blocks and schema so assistants quote MubinFlow correctly; a designed still for every scene under reduced motion."
+  },
+  {
+   "member": "claude-sonnet-web",
+   "sector": "Software for UAE companies. Owners of every size want to see a world-class platform company with a complete system for their own sector, real product proof, and one calm step to the team. Arabic and English must feel equally native.",
+   "attractive": "A lit 3D scene that carries the first screen, a real Insurance Brokers screen beside it, and a short headline. Type is confident, space is generous, motion is calm, and the owner's palette is kept with no pure white. It avoids the card grids and dashboard widgets that the never list bans (L1, D2, D4).",
+   "extraValue": "A roadmap that shows the six coming-soon sectors as one platform with one standard. Contact opens with the product already chosen. Both languages have their own designed right-to-left layout. A closing band repeats the action, and a per-product demo walkthrough follows the real screens."
+  }
+ ],
+ "drafts": [
+  {
+   "headline": "Engineered for every sector.",
+   "message": "MubinFlow builds all-in-one business systems, one for each sector, made with an instrument maker's precision. Insurance Brokers runs live today, and its real screens prove it.",
+   "leadBelief": "A buyer trusts a system that shows its working parts. Precision you can see is the strongest promise a platform can make.",
+   "centralIdea": "The Movement. The page is a precision instrument opened on its bench: one machined graphite housing that separates, as you scroll, into eight seated chambers, one per sector. The real Insurance Brokers screen sits in the first chamber as its lit dial. Engineering you can see carries the ambition.",
+   "layout": [
+    "Header: wordmark, Products, About, Contact, EN/AR switch, Book a demo",
+    "Hero: eyebrow 'All-in-one business systems', 4-word headline, lead",
+    "Hero action: labelled work email + Book a demo; Start Marketing outlined",
+    "Proof line: Live today; made by QuotesDone Technologies, Dubai",
+    "Pinned bench: the housing parts on scroll into eight sector chambers",
+    "Chamber one: real company-medical screen full-bleed, demo data labelled",
+    "Quiet band: two sentences on workflow and reporting in one system",
+    "Engraved plates: client app, company portal, quotes, renewals, payroll",
+    "Chamber two: MubinFlow - Marketing, Live, Start opens the client app",
+    "Six sealed chambers: engraved name and Coming soon, no action",
+    "Closing band: Book a demo and Start Marketing repeated",
+    "Footer: company line, DET licence 1633275, © 2026, Privacy, Terms"
+   ],
+   "palette": [
+    "10151C",
+    "232B36",
+    "434C59",
+    "AEB7C4",
+    "F4F6F8",
+    "F7C948",
+    "5B6471"
+   ],
+   "lookAndFeel": "Machined graphite and brushed aluminium under one raking key light from the top left, like a watch movement on a dark bench. Grain at 0.04 over the 10151C ground; engraved hairlines at 6% paper. Paper F4F6F8 text on 10151C at about 16 to 1; slate AEB7C4 secondary text at about 9 to 1. Yellow F7C948 fills actions and the 4 px Live dot, nothing else.",
+   "type": {
+    "families": "Inter Display (headlines), Inter (text, labels); Arabic: IBM Plex Sans Arabic",
+    "scale": "Display clamp(3.5rem,8vw,8.5rem), -0.04em, lh 1.0; body 18px; labels 12px caps +0.1em; Arabic display no tracking, lh 1.35"
+   },
+   "heroTreatment": "Start side: eyebrow, the headline in paper, a 28-word lead naming owners and managers of UAE companies of every size, a labelled email field with Book a demo in yellow, Start Marketing outlined. End side, overlapping the text: the graphite housing in three.js, its front plate holding the real company-medical screen as a lit dial. Text paints first over a designed poster.",
+   "suite": {
+    "live": [
+     "MubinFlow - Insurance Brokers",
+     "MubinFlow - Marketing"
+    ],
+    "next": [],
+    "coming": [
+     "MubinFlow - Projects Management",
+     "MubinFlow - Legal",
+     "MubinFlow - F&B",
+     "MubinFlow - Event Management",
+     "MubinFlow - Facilities Management",
+     "MubinFlow - Factories"
+    ],
+    "comingCount": 6,
+    "how": "Eight chambers in one housing. MubinFlow - Insurance Brokers and MubinFlow - Marketing are lit, each with a visible Live mark (4 px yellow dot and the word Live) and its own action: Book a demo opens Contact with the product chosen; Start opens the client app. The six coming-soon chambers stay sealed: engraved name and a Coming soon mark, no text, link, button or hover."
+   },
+   "productAndWork": "Real Insurance Brokers screen company-medical: a company's group medical members, full-bleed in its own crop with a 'Demo data, fictional' label, no window frame. Engraved plates name functions from the product: client app, company portal, online quotes, renewals flagged at 45, 30 and 15 days, claims desk, commission and payroll. No figure, logo or customer is invented.",
+   "motion": "One orchestrated move per section, native scroll read by CSS scroll-driven animation and one rAF lerp: the housing parts along a written camera path, chambers slide out, the dial screen glides to full width. Transform and opacity only; springs on controls. Reduced motion shows one designed still per section. No sound, no GSAP.",
+   "statement": "S4",
+   "shows": "product",
+   "screenIds": [
+    "company-medical"
+   ],
+   "sampleLabelled": true,
+   "pagePicturePrompt": "Tall desktop landing page, 1440 px wide, photoreal editorial render of a finished website for MubinFlow, a software company. Ground deep ink #10151C with fine film grain; one key light from the top left. Header: MubinFlow wordmark in paper #F4F6F8 at the left; links Products, About, Contact and a language switch; a solid #F7C948 button 'Book a demo' with ink text. First screen, left column: small label 'All-in-one business systems'; headline 'Engineered for every sector.' in Inter Display, very large, paper on ink; a short lead in slate #AEB7C4; a labelled work email field beside the yellow 'Book a demo' button; an outlined 'Start Marketing' button; a proof line 'Live today. Made by QuotesDone Technologies, Dubai'. Right, overlapping the column: a machined graphite instrument housing in brushed metal with soft shadow and a clear light side; its front plate holds the supplied insurance app screenshot of group medical members, composited in, not drawn, with a small 'Demo data' label. Lower rows: the housing opened into eight chambers on a dark bench; two lit, each with a small yellow dot and 'Live', named MubinFlow - Insurance Brokers and MubinFlow - Marketing; six sealed with engraved names and 'Coming soon'. A row of engraved metal plates naming functions. A closing band repeating both buttons. Ink footer: company line, DET Dubai Trader Licence No. 1633275, © 2026 QuotesDone Technologies, Privacy, Terms. No pure white, no gradients, no browser frame, no Arabic in the picture.",
+   "logo": "mubinflow-wordmark-paper.svg",
+   "cites": [
+    "I5",
+    "G10",
+    "D1",
+    "G25",
+    "G30",
+    "S7",
+    "M5",
+    "L2",
+    "T5",
+    "G48",
+    "C6"
+   ],
+   "id": "claude-opus-creative-director-1",
+   "drafter": "claude-opus-creative-director"
+  },
+  {
+   "headline": "One platform. Every industry.",
+   "message": "MubinFlow holds whole industries to one standard: an all-in-one system for each sector, reaching from the broker's desk to the client who follows a claim on their phone.",
+   "leadBelief": "Scale is felt before it is read. A company that maps whole industries on one line reads as the leader of its field.",
+   "centralIdea": "The Long Line. One hairline of light runs the length of the site at eye level, like a horizon. Every sector is a station on it, named in type the height of the screen. Scrolling travels the line, and its reach, from the live stations to the ones still ahead, is the size of the company.",
+   "layout": [
+    "Header: wordmark, Products, About, Contact, EN/AR switch, Book a demo",
+    "Hero: headline across the full container, the line of light beneath it",
+    "Under the line: lead, labelled 'Your system' select and its action",
+    "Proof line: Live today; QuotesDone Technologies, DET Licence 1633275",
+    "Chapter rail: hairline index 01 / 04 at the end edge",
+    "Station one, pinned: Insurance Brokers in display type, Live mark",
+    "Real client-claims screen rising above the line, demo data labelled",
+    "Quiet band: the client's claim and the broker's desk in one system",
+    "Station two: MubinFlow - Marketing, Live, Start opens the client app",
+    "Sideways track: six stations ahead, large names, Coming soon",
+    "Statement band: one system per sector for a company's whole work",
+    "Closing band: the line closes; both actions repeated",
+    "Footer: company line, licence, © 2026 QuotesDone, Privacy, Terms"
+   ],
+   "palette": [
+    "10151C",
+    "232B36",
+    "5B6471",
+    "AEB7C4",
+    "F4F6F8",
+    "F7C948",
+    "434C59"
+   ],
+   "lookAndFeel": "Type-led and architectural. A deep 10151C ground warming to 1B2230 at the far edge, film grain at 0.04, and one hairline of paper light at 40% as the only drawn element. Headlines in paper F4F6F8 at about 16 to 1; secondary text in AEB7C4 at about 9 to 1. Space carries the luxury: each section holds one statement and one object. Yellow fills actions and Live dots.",
+   "type": {
+    "families": "Inter Display (headlines), Inter (text, labels); Arabic: IBM Plex Sans Arabic",
+    "scale": "Display clamp(3.5rem,10vw,10rem), -0.05em, lh 0.92; H2 4rem; body 18px; labels 12px; Arabic display no tracking, lh 1.35"
+   },
+   "heroTreatment": "The headline spans the container, set huge in paper over the grained ground. Under it the line of light draws once from the start edge and holds. Beneath the line sit the lead, the labelled select and its yellow button. At the end side the real client-claims screen rises above the line in its own crop, no window frame, demo data labelled. Text is in the first paint.",
+   "suite": {
+    "live": [
+     "MubinFlow - Insurance Brokers",
+     "MubinFlow - Marketing"
+    ],
+    "next": [],
+    "coming": [
+     "MubinFlow - Projects Management",
+     "MubinFlow - Legal",
+     "MubinFlow - F&B",
+     "MubinFlow - Event Management",
+     "MubinFlow - Facilities Management",
+     "MubinFlow - Factories"
+    ],
+    "comingCount": 6,
+    "how": "Eight stations on one line. MubinFlow - Insurance Brokers and MubinFlow - Marketing are lit stations with a visible Live mark (4 px yellow dot and the word Live): Book a demo opens Contact with the product chosen; Start opens the client app. The six coming-soon stations sit further along: name in large type and a Coming soon mark, no text, link, button or hover."
+   },
+   "productAndWork": "Real Insurance Brokers screen client-claims: an individual customer following a claim in the client app, labelled 'Demo data, fictional'. It shows the reach of one system, from the broker's claims desk with service timers to the client's phone. Functions are named from the product sources alone; no figure, client or logo is invented.",
+   "motion": "Native scroll carries the visitor along the line: a pinned section with a sideways track (CSS sticky and scroll-driven animation) moves the stations past; display type reveals line by line inside a mask; the line draws once. Transform and opacity only; springs on controls. Reduced motion: the line is drawn, type is shown, each station is a still. No GSAP.",
+   "statement": "S1",
+   "shows": "product",
+   "screenIds": [
+    "client-claims"
+   ],
+   "sampleLabelled": true,
+   "pagePicturePrompt": "Tall desktop landing page, 1440 px wide, photoreal editorial capture of a finished website for MubinFlow, a software company. Ground deep ink #10151C warming to #1B2230 at the right, fine film grain. Header: MubinFlow wordmark in paper #F4F6F8 at the left; links Products, About, Contact and a language switch; a solid #F7C948 button 'Book a demo' with ink text. First screen: the headline 'One platform. Every industry.' in Inter Display spanning the full width, enormous, paper on ink, tight tracking. Directly beneath it, one thin horizontal hairline of soft paper light across the whole page. Under the line: a short lead in slate #AEB7C4, a labelled select 'Your system' and a yellow button, and a proof line 'Live today. QuotesDone Technologies, DET Licence No. 1633275'. At the right, rising above the line, the supplied insurance app screenshot of a client following a claim, composited in, not drawn, in its own crop with a small 'Demo data' label. Lower rows: stations along the same line; 'MubinFlow - Insurance Brokers' and 'MubinFlow - Marketing' in very large type, each with a small yellow dot and 'Live'; six further names in large slate type with 'Coming soon'; a thin chapter rail 01 / 04 at the right edge; a closing band repeating both buttons. Ink footer: company line, licence, © 2026 QuotesDone Technologies, Privacy, Terms. No pure white, no gradients, no cards, no browser frame, no Arabic in the picture.",
+   "logo": "mubinflow-wordmark-paper.svg",
+   "cites": [
+    "G18",
+    "G19",
+    "G26",
+    "G43",
+    "G49",
+    "L3",
+    "L4",
+    "S3",
+    "M6",
+    "G1",
+    "C7"
+   ],
+   "id": "claude-opus-creative-director-2",
+   "drafter": "claude-opus-creative-director"
+  }
+ ],
+ "dropped": [],
+ "reviews": [],
+ "picks": [],
+ "repairs": [
+  {
+   "seat": "claude-sonnet-web",
+   "phase": "brainstorm",
+   "problem": "did not read the core's whole files: website-guide/anti-patterns-2.md, website-guide/anti-patterns.md",
+   "fixed": true
+  },
+  {
+   "seat": "claude-sonnet-web",
+   "phase": "draft",
+   "problem": "the answer is not the asked shape: concepts.0.centralIdea Too big: expected string to have <=300 characters; concepts.1.centralIdea Too big: expected string to have <=300 characters; concepts.1.layout.0 Too big: expected string to have <=80 characters",
+   "fixed": false
+  },
+  {
+   "seat": "claude-sonnet",
+   "phase": "draft",
+   "problem": "the answer is not the asked shape: concepts.0.layout.1 Too big: expected string to have <=80 characters; concepts.0.layout.5 Too big: expected string to have <=80 characters; concepts.0.type Invalid input: expected object, received undefined",
+   "fixed": false
+  }
+ ],
+ "elapsedMs": 167520,
+ "targetMs": 120000,
+ "limitMs": 300000,
+ "withinTarget": false,
+ "phaseMs": {
+  "brainstorm": 47108,
+  "draft": 120407,
+  "review": 0,
+  "distinct": 0,
+  "bench": 0
+ },
+ "costUsd": 4.185857
+}

@@ -1,0 +1,15 @@
+(node:8513) [UNDICI-EHPA] Warning: EnvHttpProxyAgent is experimental, expect them to change at any time.
+(Use `node --trace-warnings ...` to show where the warning was created)
+ESTIMATE concept-preview (USD, from tools/lib/usage-prices.json): a prompt 0.19, an image 0.08, a judgement 0.11; 5 concepts at worst (two rounds each, a prompt written twice a round): 5.67
+  [1/5] council-3: awaiting-owner (USD 0.1928)
+  [2/5] council-1: awaiting-owner (USD 0.199)
+  [3/5] council-4: awaiting-owner (USD 0.1915)
+  [4/5] council-5: awaiting-owner (USD 0.1922)
+  [5/5] council-2: awaiting-owner (USD 0.2005)
+SUMMARY concept-preview: 0 of 5 passed, 5 awaiting the owner; 5 prompt, 5 image, 0 judge calls; USD 0.7612 (estimate 1.8884, hard stop 5.6651)
+  council-1: awaiting-owner (docs/concept-preview/council-1/preview.png)
+  council-2: awaiting-owner (docs/concept-preview/council-2/preview.png)
+  council-3: awaiting-owner (docs/concept-preview/council-3/preview.png)
+  council-4: awaiting-owner (docs/concept-preview/council-4/preview.png)
+  council-5: awaiting-owner (docs/concept-preview/council-5/preview.png)
+RECORDED concept-preview make by generation-specialist: 0 of 5 passed (USD 0.7612); jobs/mubinflow-ae-site/docs/concept-preview.json

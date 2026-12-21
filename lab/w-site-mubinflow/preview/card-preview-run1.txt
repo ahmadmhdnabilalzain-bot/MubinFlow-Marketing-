@@ -1,0 +1,11 @@
+(node:8492) [UNDICI-EHPA] Warning: EnvHttpProxyAgent is experimental, expect them to change at any time.
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:8492) [UNDICI-EHPA] Warning: EnvHttpProxyAgent is experimental, expect them to change at any time.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  card-s-3: held (0 round(s), 5s, USD 0) the call failed: image call failed: a render carries the id of the pool-carrying plan call that produced its prompt; none was given (LEDGER 4tz)
+  card-s-4: held (0 round(s), 5s, USD 0) the call failed: image call failed: a render carries the id of the pool-carrying plan call that produced its prompt; none was given (LEDGER 4tz)
+  card-b-3: held (0 round(s), 5s, USD 0) the call failed: image call failed: a render carries the id of the pool-carrying plan call that produced its prompt; none was given (LEDGER 4tz)
+  card-s-1: held (0 round(s), 5s, USD 0) the call failed: image call failed: a render carries the id of the pool-carrying plan call that produced its prompt; none was given (LEDGER 4tz)
+  card-s-2: held (0 round(s), 5s, USD 0) the call failed: image call failed: a render carries the id of the pool-carrying plan call that produced its prompt; none was given (LEDGER 4tz)
+0/5 passed; USD 0; /home/user/cards/jobs/mubinflow-ae-site/docs/card-preview
+exit 1

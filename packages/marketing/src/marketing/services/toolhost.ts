@@ -12,7 +12,10 @@ import { marketingRefuse } from "../ports";
 import type { MarketingFlagger } from "./flagger";
 import { marketingToolDecide, marketingToolReview } from "./toolhost-docs";
 import { marketingToolRead } from "./toolhost-docs-read";
-import { marketingToolSubmit } from "./toolhost-docs-submit";
+import { MARKETING_DOC_ISSUES, marketingShapeOf } from "./toolhost-shape";
+import {
+  marketingToolDocCheck, marketingToolSubmit,
+} from "./toolhost-docs-submit";
 import {
   marketingToolEscalate, marketingToolPlatform, marketingToolTask,
 } from "./toolhost-misc";
@@ -75,6 +78,7 @@ const Run = z.object({ client: z.string().min(1), agent: MarketingAgentId,
 const TOOLS: Record<MarketingToolName,
   (env: MarketingToolEnv, input: never) => Promise<MarketingToolAnswer>> = {
   artifact_read: marketingToolRead, artifact_submit: marketingToolSubmit,
+  artifact_check: marketingToolDocCheck,
   review_record: marketingToolReview, signoff_decide: marketingToolDecide,
   release_request: marketingToolRelease, task_update: marketingToolTask,
   consult: marketingToolConsult,
@@ -119,32 +123,6 @@ function holdsCard(v: unknown, depth = 0): boolean {
   return false;
 }
 
-const MAX_ISSUES = 8;
-const MAX_ISSUE_CHARS = 160;
-
-/** What one issue says. A list of unknown keys is only counted, never
- * named, so a key cannot carry a value back. Any text that could be a
- * card number is withheld. */
-function issueText(i: z.core.$ZodIssue): string {
-  const path = i.path.map(String).join(".") || "(input)";
-  const said = i.code === "unrecognized_keys"
-    ? `unknown keys: ${i.keys.length}` : i.message;
-  const line = `${path}: ${said}`.replace(/[^\x20-\x7e]/g, "?");
-  return (marketingLooksLikeCardNumber(line) ? "(an issue withheld)"
-    : line).slice(0, MAX_ISSUE_CHARS);
-}
-
-/** What failed, by path and what each field expects: the first eight
- * issues, each cut. Only paths and the schema's own words, never the
- * input's values. */
-function shapeOf(error: z.ZodError): string {
-  const all = error.issues;
-  const lines = all.slice(0, MAX_ISSUES).map(issueText);
-  const more = all.length > MAX_ISSUES
-    ? `; and ${all.length - MAX_ISSUES} more` : "";
-  return `${lines.join("; ")}${more}`;
-}
-
 async function door(env: MarketingToolEnv, name: unknown, raw: unknown):
   Promise<MarketingToolAnswer> {
   if (typeof name !== "string" || !Object.hasOwn(MARKETING_TOOLS, name)) {
@@ -171,7 +149,8 @@ async function door(env: MarketingToolEnv, name: unknown, raw: unknown):
   if (!p.success || holdsCard(p.data)) {
     return marketingToolNo("bad-input", p.success
       ? "a value could be a card number"
-      : `the input is not in its shape: ${shapeOf(p.error)}`,
+      : `the input is not in its shape: ${marketingShapeOf(p.error,
+        tool === "artifact_submit" ? MARKETING_DOC_ISSUES : undefined)}`,
     "invalid-input");
   }
   const a = await TOOLS[tool](env, p.data as never);

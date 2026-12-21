@@ -77,8 +77,18 @@ const WORDS = {
 const SILENT = ' A filed document speaks only of the client\'s business: '
   + 'never of your tools, your session or what you could not call.';
 
+/** am-40: what every maker of a submitted document is told. */
+export const CHECK_FIRST = ' Before `artifact_submit`, run '
+  + '`artifact_check` on the whole document: it runs the same checks '
+  + 'and gates, lists every fault at once and files nothing. Repair '
+  + 'what it lists, check again until `clean` is true, then submit that '
+  + 'same document.';
+const SUBMITS = (artifact) => /\bSubmit it\b/.test(WORDS[artifact] ?? '')
+  || artifact === 'website-concept';
+
 /** The line an artifact adds to its task. */
-export const makeTodo = (artifact) => ` ${WORDS[artifact] ?? ''}${SILENT}`;
+export const makeTodo = (artifact) => ` ${WORDS[artifact] ?? ''}${SILENT}`
+  + (SUBMITS(artifact) ? CHECK_FIRST : '');
 
 const flat = (v) => (typeof v === 'string' ? v : JSON.stringify(v ?? ''));
 const clean = (t) => t.replace(/[\u0000-\u0008\u000b-\u001f\u007f]/g, ' ');

@@ -135,7 +135,9 @@ async function seamOf(d, seen) {
 /** The context of a media-gen call: the gateway is the seam; the key is
  * a dummy, the proxy adds the real one. */
 async function contextOf(d, seen) {
+  const { guidelinesOf } = await import('./plan-guidelines.mjs');
   return { client: d.client ?? 'agency', key: 'x',
+    checklist: guidelinesOf().files,
     http: await seamOf(d, seen), timeoutMs: 600_000, filmDelivery: 'inline',
     sleep: (ms) => new Promise((r) => setTimeout(r, ms)), ceilings: {},
     references: [] };
@@ -173,7 +175,8 @@ export async function makeImage(i, d = {}) {
   const u = await import('./usage.mjs');
   const now = u.usageContext();
   const got = await u.withUsage({ ...now, service: now.service,
-    planId: i.planId }, () => (d.run ?? m.runFalOp)(ctx, op));
+    planId: i.planId, checklist: ctx.checklist },
+  () => (d.run ?? m.runFalOp)(ctx, op));
   if (got.ok === false && seen.refusal) throw new Error(`image call `
     + `failed: ${seen.refusal.message}; nothing was sent`);
   if (got.ok === false) throw new Error(`image call failed: ${

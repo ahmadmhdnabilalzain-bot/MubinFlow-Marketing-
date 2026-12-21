@@ -49,6 +49,7 @@ const finish = [...new Set(Object.values(MARKETING_FINISH_CALLERS).flat())];
 export const RULES: Record<MarketingToolName, Rule> = {
   artifact_read: { kinds: [...DONE, "meeting-r1", "meeting-r2"] },
   artifact_submit: { kinds: MAKE },
+  artifact_check: { kinds: MAKE },
   review_record: { kinds: ["review"] },
   signoff_decide: { kinds: [...SIGN, "release"] },
   release_request: { kinds: ["release", "show"], whenRelease: MAKE },
@@ -101,7 +102,8 @@ export const RULES: Record<MarketingToolName, Rule> = {
  * concepts). A task names its loop by a step `loop-<name>`. */
 export const LOOPS: Record<string, readonly MarketingToolName[]> = {
   "intake-chat": ["intake_read", "site_survey", "site_look", "web_read",
-    "web_capture", "artifact_read", "artifact_submit", "escalate"],
+    "web_capture", "artifact_read", "artifact_submit", "artifact_check",
+    "escalate"],
   // What a council member really calls: the packet (`artifact_read`),
   // and the start and end (`task_update`, in ALWAYS). Its packs it
   // reads with the local reads.

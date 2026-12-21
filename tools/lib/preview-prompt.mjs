@@ -101,7 +101,10 @@ export function writerTask(i) {
   const back = i.fix?.length ? `\n\nYour last prompt went back. Fix every `
     + `one of these and answer with the whole prompt again:\n${
       i.fix.map((x, n) => `${n + 1}. ${x}`).join('\n')}` : '';
-  return `Write the image prompt of one landing concept.\n- ${
+  return `Write the image prompt of one landing concept. The prompt never `
+    + 'uses the banned words, not even to forbid them: no neon, no pure '
+    + 'black or #000, no stock source, no emoji; say the wanted colour '
+    + `and light instead.\n- ${
     rules}\n\nPalette hex values to name: ${palette}\nReference images, `
     + `in order: ${i.refs.join('; ') || 'none'}\n\n${NAMES_NOTE} `
     + `${SIGNED_NOTE} ${DESIGN_NOTE}\n\n${i.shared}\n\n${i.context}\n\n`
@@ -143,6 +146,21 @@ function pseudoConcept(c, prompt) {
     suite: { how: '' }, pagePicture: { prompt: '' } };
 }
 
+/** The picture door's word bans (4sd), asked here so a fault is a
+ * revision and not a lost concept: the image prompt never holds them,
+ * even to forbid them (code refuses the whole prompt). */
+export const banFaults = (p) => [
+  [/\bneon\b|glow(?:ing)? (?:purple|cyan|magenta)/i, 'the word neon or a '
+    + 'purple, cyan or magenta glow (4sd)'],
+  [/#0{3}\b|#0{6}\b|pure black/i, 'pure black or #000 (4sd)'],
+  [/stock (?:photo|image)|shutterstock|getty|unsplash|adobe stock/i,
+    'a stock picture source (4sd)'],
+  [/\p{Extended_Pictographic}/u, 'an emoji (4sd)']]
+  .filter(([re]) => re.test(p)).map(([, w]) => `the prompt holds ${w}; `
+    + 'the picture door refuses it even in a "no ..." sentence: say what '
+    + 'you want instead (the deep ink ground, a cool light, a flat paper '
+    + 'surface)');
+
 /** Every fault of a prompt, in plain words; [] when it stands. `i`:
  * { prompt, concept, order, suite, m, limit }. */
 export function promptFaults(i) {
@@ -155,6 +173,7 @@ export function promptFaults(i) {
     + 'write the English page');
   if (AI_WORD.test(p)) out.push('the prompt says "AI"; our own words '
     + 'never use the word');
+  out.push(...banFaults(p));
   const claim = p.match(CLAIM_WORD);
   if (claim) out.push(`the prompt says "${claim[0]}"; no claim of `
     + 'compliance, certification or regulator acceptance appears '

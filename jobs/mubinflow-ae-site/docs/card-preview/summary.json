@@ -1,0 +1,74 @@
+{
+  "passed": 1,
+  "total": 5,
+  "costUsd": 1.4815,
+  "cards": [
+    {
+      "card": "card-s-3",
+      "headline": "See complete business systems built for the work you do.",
+      "outcome": "held",
+      "reasons": [
+        "Marketing screen, Channel Performance: a garbled label that reads like \"Meriible\" or \"Merlible\".",
+        "Marketing screen, ad card figures: garbled labels that read like \"Stanres\", \"Shoners\" and \"Shames\", each in place of a metric name.",
+        "Marketing screen, small text: several half-formed words and dates, for example in the ad card brand lines and chart axis labels.",
+        "Marketing screen: an \"M\" in a square tile at the top of the side rail appears to be an invented mark, not the MubinFlow wordmark.",
+        "Insurance screen, Group medical tabs: \"Messages\" appears twice.",
+        "Insurance screen, Fleet tabs: a half-formed tab reads \"Ne\".",
+        "Insurance screen, Claims: some small text is half-formed, for example the first claim-type button (reads like \"Moqv accident\") and the insurer name line under the claim number."
+      ],
+      "rounds": 2,
+      "costUsd": 0.3295,
+      "seconds": 91
+    },
+    {
+      "card": "card-s-4",
+      "headline": "Every part of the work, assembled into one complete system.",
+      "outcome": "held",
+      "reasons": [
+        "Group Medical poster: the body text is nonsense filler (\"Clean lifestyle photography comprehensive, team leverage potential in typography.\").",
+        "Campaign Sales tile: the small body text is garbled (reads roughly \"Strand-alone for marketing photos typography.\").",
+        "Campaign Sales tile: the footer mark is half-formed and reads like \"mubinforest\", not MubinFlow.",
+        "Business card: the name, phone, email, web and address lines are invented and partly illegible.",
+        "Group Medical poster and business card: the domain is drawn as \"mubinflow.com\", but the client's domain is mubinflow.ae.",
+        "Fanned brochure covers (bottom right): the titles and MubinFlow marks are half-formed and garbled at this size. The readings given in \"lines\" for them are approximate.",
+        "App screenshots: the header reads \"SahraFlow - Insurance Brokers\", a different product name from the expected \"MubinFlow - Insurance Brokers\".",
+        "Lower app screenshot: the small policy number, date and cost lines are partly half-formed."
+      ],
+      "rounds": 2,
+      "costUsd": 0.3233,
+      "seconds": 81
+    },
+    {
+      "card": "card-b-3",
+      "headline": "See your whole business clearly",
+      "outcome": "held",
+      "reasons": [
+        "Insurance Brokers app screenshot, top menu: 'Expected commission' appears misspelt as 'Expacted commission'",
+        "Insurance Brokers app screenshot, filter chips: 'Overdue 6' appears misspelt as 'Overdua 6'"
+      ],
+      "rounds": 2,
+      "costUsd": 0.3084,
+      "seconds": 99
+    },
+    {
+      "card": "card-s-1",
+      "headline": "Your sector deserves the whole system, not separate modules.",
+      "outcome": "held",
+      "reasons": [
+        "Inside the rear app screenshot (left panel, the Group medical screen), some of the small lettering is half-formed and unreadable, including parts of the tab row and the description lines under the heading."
+      ],
+      "rounds": 2,
+      "costUsd": 0.3704,
+      "seconds": 72
+    },
+    {
+      "card": "card-s-2",
+      "headline": "One name. A complete system for your field.",
+      "outcome": "passed",
+      "reasons": [],
+      "rounds": 1,
+      "costUsd": 0.1499,
+      "seconds": 49
+    }
+  ]
+}

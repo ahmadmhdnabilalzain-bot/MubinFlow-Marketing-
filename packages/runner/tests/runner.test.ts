@@ -39,20 +39,21 @@ describe("the prompt and tools", () => {
       const { runner } = make(s);
       await runner.run(TASK.client, { task: TASK, tools: fakeHost().host });
       const r = s.seen[0]!;
-      // The file lists 41 custom tools; the step gets its subset of
+      // The file lists 42 custom tools; the step gets its subset of
       // them (tool-rules.ts), in the file's order, plus the local reads.
       const file = readFileSync(new URL(
         "../../../agents/client-onboarding/agent.md", import.meta.url),
       "utf8");
       const custom = [...file.matchAll(/^ {4}name: (\w+)$/gm)]
         .map((m) => m[1]);
-      expect(custom).toHaveLength(41);
+      expect(custom).toHaveLength(42);
       const got = r.tools.map((t) => t.name);
       expect(got.slice(0, 4)).toEqual(["read", "glob", "grep",
         "knowledge_search"]);
       expect(got.slice(4)).toEqual(custom.filter((n) => [
-        "artifact_read", "artifact_submit", "release_request", "task_update",
-        "escalate", "consult", "platform_read", "intake_read", "web_read",
+        "artifact_read", "artifact_submit", "artifact_check",
+        "release_request", "task_update", "escalate", "consult",
+        "platform_read", "intake_read", "web_read",
         "site_look", "site_survey", "lesson_propose", "lesson_list",
       ].includes(n!)));
       expect(got).not.toContain("ad_build");

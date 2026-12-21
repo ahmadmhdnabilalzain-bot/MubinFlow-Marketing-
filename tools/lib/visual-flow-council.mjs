@@ -4,6 +4,7 @@
 // becomes the order's `council-record`, through the same gates as any
 // step. A refused council records nothing, so `website-concept` cannot
 // start without a real council run.
+import { ownerJudges } from './judge-by.mjs';
 import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
@@ -98,10 +99,22 @@ function comingNamesOf(lines, named) {
         + 'ask the client for the names (mistake am-13)');
     }
     const list = /coming soon\s*:\s*(.+)$/i.exec(l)?.[1];
+    // only the "(coming soon)" or "- coming soon" tail goes; a hyphen
+    // inside a name ("MubinFlow - Legal") stays
     names.push(...(list ? list.split(/,|;|\band\b/) : [l.replace(
-      /\s*[(\-].*$/, '')]).map((n) => n.trim()).filter(Boolean));
+      /\s*[(\-\u2013]*\s*coming soon.*$/i, '')]).map((n) => n.trim())
+      .filter(Boolean));
   }
   return names;
+}
+
+/** The products one hero-stock row names: "MubinFlow - A, B, C" is
+ * three products, each with the row's prefix; a single name is itself. */
+export function splitProducts(row) {
+  const parts = row.split(/,\s*/).map((p) => p.trim()).filter(Boolean);
+  const pre = /^(.+? - )/.exec(parts[0] ?? '')?.[1];
+  return parts.map((p) => (pre && !p.includes(' - ') ? `${pre}${p}` : p))
+    .map((p) => p.slice(0, 60));
 }
 
 /** The suite as the order's signed client brief records it: the hero
@@ -118,11 +131,12 @@ export function suiteRecordOf(order) {
   const stock = body.offerAndSalesProcess?.heroStock;
   if (!Array.isArray(stock) || stock.length === 0) return undefined;
   const name = (x) => String(x.product).trim().slice(0, 60);
+  const names = (x) => splitProducts(String(x.product));
   const lines = body.snapshot?.serviceLines ?? body.serviceLines ?? [];
   const named = comingNamed(order);
   const { live, next, coming } = amendedSuite({
-    live: stock.filter((x) => x.inStock === true).map(name),
-    next: stock.filter((x) => x.inStock === false).map(name),
+    live: stock.filter((x) => x.inStock === true).flatMap(names),
+    next: stock.filter((x) => x.inStock === false).flatMap(names),
     coming: comingNamesOf(lines, named) }, order);
   return live.length === 0 ? undefined : { live, next, coming,
     ...(coming.length > 0 ? { comingCount: coming.length } : {}) };
@@ -299,7 +313,8 @@ export async function councilCommand(file, opts, deps) {
   if (resume) members = resume.members;
   const run = await (deps.runCouncil ?? council.marketingRunCouncil)(input,
     members, { rng: seededRng(orderHash(input)),
-      repair: opts['no-repair'] === undefined });
+      repair: opts['no-repair'] === undefined,
+      ownerJudged: ownerJudges(order) });
   if (resume) {
     console.log(`resumed ${resume.stats.hits} answers, asked ${
       resume.stats.asked}`);
