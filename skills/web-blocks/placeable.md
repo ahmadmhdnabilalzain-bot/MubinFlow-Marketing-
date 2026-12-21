@@ -231,6 +231,12 @@ first time.
 - fluid-ink: A stable-fluids field the pointer stirs, shown as ink. props:
   sim:integer=192, dye:integer=768, ink:string="#7a5cff",
   base:string="#0b1020", force:number=1. Budget: 8.0 KB gzip. RTL: yes.
+- fx-piece: A live 3D piece behind the mount; tunnel, helix and tilt show
+  the mount's own pictures as cards. props: name:tunnel | helix | tilt | blob
+  | glass | sculpt | star | beams | orb="blob", colours:array=[] behind the
+  mount's words; give it a height; colours: 2 to 6 hex, ground first; tunnel,
+  helix, tilt need 1 to 12 <img src alt> of the order in the mount; orb is
+  refused (bans). Budget: 20.0 KB gzip. RTL: yes.
 - gallery-fx: A gallery from the mount's own children: a masonry that
   reflows, pictures that open large, or accordion panels. props: mode:masonry
   | expand | panels="masonry", gap:integer=12, minColumn:integer=220,

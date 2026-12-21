@@ -13,7 +13,7 @@ description: >-
 Generated from the `WEB_BLOCKS` of each package by `npm run gen`. Do
 not edit by hand. The same list, as data, is `org/web-blocks.json`.
 
-86 blocks in 16 families.
+87 blocks in 16 families.
 
 ## How a block is placed
 
@@ -48,8 +48,8 @@ motion each block shows what its entry says.
   `mockup-still`, `scene-sequence`, `shader-author-loop`, `stylise-picture`,
   `video-fx-clip`
 - [scene](scene.md): `atmos-hero`, `clip-scrub`, `env-scene`,
-  `explode-product`, `fluid-ink`, `globe`, `ktx2-model`, `msdf-text`,
-  `portal-scene`, `post-grade`, `sdf-solid`, `shatter-shards`,
+  `explode-product`, `fluid-ink`, `fx-piece`, `globe`, `ktx2-model`,
+  `msdf-text`, `portal-scene`, `post-grade`, `sdf-solid`, `shatter-shards`,
   `strands-hair`
 - [scroll](scroll.md): `feature-story`, `keys-scroll`, `path-scrub`
 - [shaders](shaders.md): `scene-variables` (not on client pages),

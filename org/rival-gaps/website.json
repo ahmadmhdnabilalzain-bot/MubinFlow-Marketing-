@@ -6663,15 +6663,20 @@
     ]
    },
    "ours": [
-    "site-shaders fx-* pieces; only a capture tool calls",
-    "them."
+    "packages/site-shaders has the fx pieces; the fx-piece block",
+    "places eight of them behind a mount (parity-fx-block)."
    ],
    "gap": [
-    "Built, unreached: no catalogue block. Parity audit",
-    "2026-12-21: docs/plan/parity/web-a.md T16."
+    "Closed 2026-12-21: the block takes a name and brand colours;",
+    "orb is refused with the bans' rule, beige and purple grounds",
+    "too; built through the order's assemble step and run in",
+    "Chromium; tests: tools/web-fx-piece.test.mjs,",
+    "packages/site-shaders/tests/web-blocks.test.ts.",
+    "Parity audit: docs/plan/parity/web-a.md T16."
    ],
    "unit": "parity-fx-block",
-   "status": "open"
+   "status": "closed-with-proof",
+   "proof": "docs/verification/parity-fx-block.txt"
   },
   {
    "id": "website.horizonx.parity-t17b",

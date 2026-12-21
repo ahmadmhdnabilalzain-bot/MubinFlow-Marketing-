@@ -36,6 +36,7 @@ export const ADAPTERS = {
   'bg-retro': ['fx/backgrounds.ts', 'bgRetro'],
   'cursor-image': ['fx/cursor.ts', 'cursorImage'],
   'cursor-piece': ['fx/cursor-piece.ts', 'cursorPiece'],
+  'fx-piece': ['fx/fx-piece.ts', 'fxPiece'],
   'gallery-fx': ['fx/gallery.ts', 'galleryFx'],
   'electric': ['fx/electric.ts', 'electric'],
   'globe': ['fx/globe.ts', 'globe'],
@@ -100,6 +101,9 @@ export const HINTS = {
   'cursor-piece': 'the mount\'s own content stays as it is; tune: '
     + 'colour0 to colour2 (hex, never beige), size, speed and the '
     + 'cursor\'s own sliders (a refusal lists them)',
+  'fx-piece': 'behind the mount\'s words; give it a height; colours: '
+    + '2 to 6 hex, ground first; tunnel, helix, tilt need 1 to 12 <img '
+    + 'src alt> of the order in the mount; orb is refused (bans)',
   'gallery-fx': 'masonry: children each hold <img width height alt>; '
     + 'expand: children each hold <img alt> and a <figcaption>; panels: '
     + 'children are <div class=fx-panel> with a <button> and a '

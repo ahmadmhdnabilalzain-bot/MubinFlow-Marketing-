@@ -24,16 +24,16 @@ token is counted as four characters unless a line says it was measured.
 - Parity audit web-b and web-c; strike marks, page keys and sticker corner
   reach orders
 
-Ingest journal: 251 ingests on 2026-12-20, 2026-12-21.
+Ingest journal: 254 ingests on 2026-12-20, 2026-12-21.
 
 ## What it includes
 
-4884 sources, 27337 KB.
+4884 sources, 27338 KB.
 
 | segment | sources | size |
 | --- | --- | --- |
-| rules | 30 | 273 KB |
-| craft | 1705 | 10824 KB |
+| rules | 30 | 274 KB |
+| craft | 1705 | 10825 KB |
 | taste | 93 | 292 KB |
 | studies | 2758 | 14310 KB |
 | review-bar | 238 | 1243 KB |
@@ -49,7 +49,7 @@ Ingest journal: 251 ingests on 2026-12-20, 2026-12-21.
 ## Common knowledge copied into it
 
 1776 sources (10531 KB) are common to every service and copied into this one;
-2356 (12258 KB) are shared with some services; 752 (4548 KB) are this
+2356 (12258 KB) are shared with some services; 752 (4549 KB) are this
 service's own.
 - docs/standards/judge-standards.md (146 KB)
 - skills/measurement/sources.md (124 KB)
@@ -69,11 +69,11 @@ cached prefix; a seat with a shell may open a segment or read a source.
 
 | step | size | tokens (about) |
 | --- | --- | --- |
-| make | 461 KB | 118079 |
-| review | 285 KB | 72843 |
-| plan | 250 KB | 63890 |
-| study | 602 KB | 154175 |
-| all | 242 KB | 62000 |
+| make | 462 KB | 118186 |
+| review | 285 KB | 72951 |
+| plan | 250 KB | 63998 |
+| study | 603 KB | 154283 |
+| all | 243 KB | 62108 |
 
 - make opens: rules, craft, taste
 - review opens: rules, review-bar, taste
@@ -104,7 +104,7 @@ Left out of the pool on purpose:
 
 | part | characters | tokens (about) |
 | --- | --- | --- |
-| stable door prefix (cached) | 383586 | 95897 |
+| stable door prefix (cached) | 384017 | 96004 |
 | pack list after it | 462 | 116 |
 
 By size, 93.3 per cent of a call is the stable prefix, which a warm call reads
