@@ -29,9 +29,7 @@ Props (JSON):
 
 ## cursor-piece
 
-One of 41 cursors (pointers, trails, physics, fields, lenses, text)
-drawn over the mount; the native cursor stays on touch screens and
-under reduced motion.
+A cursor.
 
 **Package:** `@payroll/marketing-cursor-library`,
 `marketingMountCursor` (mount)

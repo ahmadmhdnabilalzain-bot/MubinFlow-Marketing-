@@ -103,21 +103,6 @@ export const HINTS = {
   'bg-retro': 'draws behind the words; give the mount a min-height',
   'cursor-image': 'the mount\'s own <img> files are the pictures (trail: '
     + 'up to 12; burn: the first one only)',
-  'cursor-piece': 'the mount\'s own content stays as it is; tune: '
-    + 'colour0 to colour2 (hex, never beige), size, speed and the '
-    + 'cursor\'s own sliders (a refusal lists them)',
-  'fx-piece': 'behind the mount\'s words; give it a height; colours: '
-    + '2 to 6 hex, ground first; tunnel, helix, tilt need 1 to 12 <img '
-    + 'src alt> of the order in the mount; orb is refused (bans)',
-  'clip-reveal': 'the mount\'s children are what is uncovered; write '
-    + '2 or more',
-  'marquee': 'the children are short items (words or logos); write '
-    + 'enough for one screen width',
-  'scroll-hscroll': 'the children are cards of a set width (a min-width '
-    + 'or width in px); 3 or more',
-  'scroll-pin': 'the children are what stays on screen; style them with '
-    + 'var(--pin) (0 to 1); with steps they appear in turn and must fit '
-    + 'one screen',
   'gallery-fx': 'masonry: children each hold <img width height alt>; '
     + 'expand: children each hold <img alt> and a <figcaption>; panels: '
     + 'children are <div class=fx-panel> with a <button> and a '
