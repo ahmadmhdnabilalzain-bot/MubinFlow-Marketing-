@@ -14,6 +14,7 @@ import { REAL, factsOf, filesOf, isFilm, makeFilm, motionReasons,
   sameMotion } from './social-film.mjs';
 import { withUsage, writeCap } from './usage.mjs';
 import { gateClientText } from './owner-terms-gate.mjs';
+import { asImages, socialLook } from './seat-eyes.mjs';
 import { contentZip } from '../../apps/web/src/server/content-zip.ts';
 // The job calls deliver only once the order is paid (never before).
 const afterPayment = true;
@@ -137,8 +138,13 @@ export function socialSeams({ agents, briefOf, base, platform, job,
       const ask = async (i) => {
         if (i.kind === 'consult') return { stance: 'approve',
           reasons: [] };
+        // the seat sees the post's picture and, for a film, its contact
+        // sheet and three frames (fix-seat-sees)
+        const facts = factsOf(dir(c, o), film);
+        const pics = asImages(socialLook({ picture: path.join(dir(c, o),
+          `${p.id}.png`), film, facts, dir: dir(c, o) }));
         const a = await door('social-seat', i.seat, c, o,
-          () => agents.seat(b, cur, i.seat, factsOf(dir(c, o), film)));
+          () => agents.seat(b, cur, i.seat, facts, pics));
         if (!a.ok) reasons = a.reasons;
         return a.ok ? { verdict: 'approve', reasons: ['read and passed'] }
           : { verdict: 'return', reasons: a.reasons };

@@ -6,7 +6,9 @@
 // before it is kept: a document, a language and direction, a title,
 // no placeholder text, no claim of compliance.
 import fs from 'node:fs';
+import os from 'node:os';
 import path from 'node:path';
+import { pageShots } from './seat-eyes.mjs';
 import { claudeAsk } from './claude-ask.mjs';
 import { premake } from './pre-make.mjs';
 import { conceptText, promptOf, writerModel, CLAIM_WORD }
@@ -150,9 +152,15 @@ export function buildMaker(deps = {}) {
       spend: ctx.order.spend }, () => (deps.ask ?? claudeAsk)({ ...c,
       system: `${SYSTEM}\n\n${c.system}` }));
     let n = 0;
+    // the Opus review sees the page at 390 and 1440 px (fix-seat-sees)
+    const look = deps.look ?? (async ({ text }) => {
+      const tmp = fs.mkdtempSync(path.join(os.tmpdir(), 'build-look-'));
+      fs.writeFileSync(path.join(tmp, 'index.html'), promptOf(text));
+      return pageShots(path.join(tmp, 'index.html'), tmp);
+    });
     const gen = (t) => generateWith({ id: `${ctx.jobNumber}:website-build:`
-      + `${n += 1}`, kind: 'website', service: 'website', task: t },
-    asked, { config: deps.loop });
+      + `${n += 1}`, kind: 'website', service: 'website', task: t,
+    visual: true }, asked, { config: deps.loop, look });
     const out = path.join(dirOf(ctx.file), 'build');
     fs.mkdirSync(out, { recursive: true });
     const file = path.join(out, 'index.html');

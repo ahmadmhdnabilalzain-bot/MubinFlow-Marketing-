@@ -1,0 +1,117 @@
+FIX-SEAT-SEES: every reviewer and judge of a visual sees its pixels
+(LEDGER 4vc, 4ut, 4kg, 4us, 4tr). Work of 21 December 2026.
+
+SEATS THAT REVIEW OR JUDGE A VISUAL, BEFORE AND AFTER
+
+order / seat                         pixels before          pixels now
+-----------------------------------  ---------------------  -----------------
+website: build maker's Opus review   NO: the draft HTML     YES: the page at 390
+  (tools/lib/gen-loop.mjs reviewStep   text only (a render     and 1440 px, above the
+  via website-build-maker.mjs)         exists only for        fold and full page
+                                       media kinds)           (ports.look, pageShots)
+website: picture makers' Opus        YES: the render's      unchanged
+  review (website-makers.mjs)          files (draft.render)
+website: approval seats of           NO: the filed doc as   YES: seatAsk needs
+  website-build, concept-preview,      text                   `look`; the order's
+  landing-page-build, website-launch   (approval-seats.mjs)   page shot (order-look.mjs)
+website: bar judge                   NO: concept text only  YES when `visual`: each
+  (tools/lib/bar-judge.mjs)                                   concept's pictures, blind
+                                                              names (A1-1.png)
+website/social: cd-judge rubric      YES: files to ask      unchanged
+  (cd-judge.mjs, floor-all/-social)
+logo: kit approval seat              NO: `${q}` text only   YES: the lockup and the
+  (logo-run.mjs approveKit)            (and the object        applications of the kit
+                                       was flattened to a     (logoLook); q kept whole
+                                       string)
+logo: floor / pair judges            YES: files to ask      unchanged
+  (logo-beat.mjs, logo-pair)
+social-content: creative director    NO: the post as JSON   YES: the post's picture;
+  (runner social-agents.ts seat,       and, for a film, the   for a reel or story also
+  seams `senior`)                      PATHS and measures     the contact sheet and
+                                       of the film            three frames
+social-content: approval seat of     NO (doc text)          YES (look required)
+  copy-deliverable (matrix)
+social campaigns (ads): seat of      NO (doc text)          YES (look required);
+  campaign-build (performance-lead)                           adLook gives each
+                                                              creative at its
+                                                              placement size
+
+Not changed: judges that already send files (cd-judge, floor-social,
+floor-all, logo-beat, logo-pair); picture makers' loop review (the
+render's files). A film is still never sent to the claude-ask judges
+(4or); the runner's social seat is given the film's contact sheet and
+three frames because the brief names them (see the open point below).
+
+WHAT WAS CHANGED (route each call path already supports)
+- tools/lib/seat-eyes.mjs: pageShots (390 and 1440 px, fold and full),
+  socialLook (post picture; reel adds contact sheet and three frames
+  by ffmpeg), adLook (each creative at its placement size), logoLook
+  (lockup and applications), assertSees (refuses a visual call with no
+  picture), VISUAL_ARTIFACTS (the matrix artefacts that are visual).
+- Pictures ride in the first message, after the cached system text,
+  never in the system text: claude-ask contentOf (image blocks) and,
+  new, SessionRequest.firstImages (packages/runner types.ts,
+  sdk-session.ts promptOf, intake-agents.ts RunnerExtra).
+- Seats: approval-seats.seatAsk (look required for a visual artefact),
+  approve-command (orderLook), gen-loop reviewStep (ports.look; a
+  `visual` job with no picture is refused), website-build-maker (look =
+  the draft page shot), bar-judge (visual: pictures per concept, blind
+  names), logo-run approveKit (kit pictures), social-agents seat
+  (pictures required) and social-order-seams senior (passes them).
+- The usage line of a call now records units.images, the number of
+  pictures it carried (claude-ask and doorSession).
+
+TESTS (all fail when a seat's call carries no picture)
+- tools/seat-sees.test.mjs (8): every visual approval artefact refused
+  with no or empty look; text artefacts unaffected; loop review of a
+  visual job; bar judge blind names; page at 390/1440; reel = plate +
+  sheet + 3 frames; ad size; kit pictures; the cached prefix equal for
+  copywriter, creative-director and judge, and no picture bytes in the
+  system text.
+- tools/gen-loop-website.test.mjs: the build review's call carries the
+  four page pictures. packages/runner/tests/first-images.test.ts and
+  social-agents.test.ts: firstImages in the first message, a seat with
+  none throws.
+
+LIVE (4kg, 4us, 4tr): model steps on the session, no API key; plates
+are the code's labelled stand-ins; no fal spend. Outputs in
+lab/reach/fix-seat-sees/.
+1. Social seat, one post (lab/reach/fix-seat-sees/seat): usage line
+   units.images=1. Seat reason, quoted: "The picture I was given is a
+   flat grey repeating texture. It does not show fresh loaves on a
+   wooden counter in morning light". One reel: units.images=5 (plate,
+   contact sheet, three frames). Seat reason, quoted: "The contact
+   sheet and the three frames show a colour-bar test pattern with a
+   counter (0, 1, 2). They show no bread, no bakery and no headline."
+2. Social order through the flow (tools/social-video-live.mjs, two
+   posts and one reel; lab/reach/fix-seat-sees/social): every
+   social-seat usage line has units.images=1 (7 of 7 in the run that
+   was filed; verdicts.jsonl). The seats returned each post for the
+   plate ("a flat grey tiled texture ... shows no bakery, counter,
+   loaves or light"), so the order did not finish: a stand-in plate
+   no longer passes a seat that sees it. The run was stopped by hand.
+   An earlier run of the same order (87 calls) was stopped the same
+   way. Finding, not a defect: a live order needs a real plate.
+3. Website, real build maker (lab/reach/fix-seat-sees/website):
+   Sonnet drafts on the session (4 calls, USD 0.46). The Opus review
+   was NOT asked of a model: the owner's judging hold (4ts, 4oj) is
+   on. The review step ran on a recording ask; its record.json shows
+   two review calls each carrying page-390-fold, page-390-full,
+   page-1440-fold, page-1440-full (png, 198 to 698 KB), saved beside.
+   No verdict line exists for the website seat for that reason.
+
+SPEND (session usage as reported, no API key, no fal): seat proofs
+USD 0.15; website drafts 0.46; filed social order run 1.50; the first
+stopped run 10.46. Total about USD 12.6 of session usage.
+
+OPEN POINTS FOR THE LEAD
+- 4or says a film is never read as stills by the claude-ask judges;
+  the brief asks the runner seat for contact sheet and three frames.
+  Done on the runner seat only; claude-ask still refuses stills.
+- Ad creatives hold no picture field yet (AdsCreative is text); the
+  seat of campaign-build is refused until an order files images; adLook
+  is ready for when they exist.
+- The website Opus review and the website bar judge have no live
+  verdict while the hold is on. Run once the hold lifts.
+- tools/gen-loop-scan.test.mjs and order-context.test.mjs fail on the
+  base branch for files outside this brief (not touched here).
