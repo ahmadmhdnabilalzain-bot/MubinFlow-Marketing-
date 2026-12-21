@@ -177,7 +177,7 @@ export function assembledFaults(html, dir, lim = LIMITS) {
   const scripts = [...html.matchAll(/<script\b([^>]*)>([\s\S]*?)<\/script>/gi)]
     .filter((s) => !/\stype\s*=\s*["']?application\/ld\+json["'\s>]/i
       .test(`${s[1]} `));
-  if (!/<div\b[^>]*data-mf-block/i.test(html)) {
+  if (!/<[a-z][a-z0-9]*\b[^>]*\sdata-mf-block/i.test(html)) {
     if (scripts.length) bad.push('a script on a page with no block');
     return bad;
   }

@@ -197,20 +197,32 @@ test('a block offers Arabic only once the gate has attested its words',
     assert.ok(mine.some((f) => ruleOf(f)?.kind === 'queued'));
   });
 
-test('a mount may be any element and may sit inside another mount',
+test('a mount may be any element, but never sits inside another mount',
   async () => {
-    const html = pageOf([], '<nav data-mf-block="nav-fx" data-mf-props='
-      + '\'{"mode":"dock"}\'><a href="#a">The roast</a></nav>'
-      + mountOf('bg-liquid').replace('<h2>Roasted on Thursday</h2>',
-        '<h2 data-mf-block="text-cycle">Roasted on Thursday</h2>'));
-    const a = await run(html);
+    const nav = '<nav data-mf-block="nav-fx" data-mf-props=\'{"mode":'
+      + '"dock"}\'><a href="#a">The roast</a></nav>';
+    const a = await run(pageOf([], nav));
     assert.equal(a.ok, true, JSON.stringify(a.faults));
-    assert.deepEqual([...a.blocks].sort(),
-      ['bg-liquid', 'nav-fx', 'text-cycle']);
-    for (const id of a.blocks) {
-      assert.match(a.html, new RegExp(`<[a-z0-9]+[^>]*data-mf-block="${id}"`
-        + '[^>]*\\sdata-mf-at'), `${id} was not placed`);
-    }
+    assert.match(a.html, /<nav[^>]*data-mf-block="nav-fx"[^>]*\sdata-mf-at/);
     assert.match(a.html, /<\/nav>/);
-    assert.match(a.html, /Roasted on Thursday<\/h2>/);
+    // a mount hidden in another's fallback would run unchecked (review)
+    const nested = await run(pageOf([], mountOf('bg-liquid').replace(
+      '<h2>Roasted on Thursday</h2>',
+      '<h2 data-mf-block="text-cycle">Roasted on Thursday</h2>')));
+    assert.equal(nested.ok, false);
+    assert.match(nested.faults.join(' '), /placed inside its fallback/);
+  });
+
+test('a picture with no alt text is refused in words, not by the gate',
+  async () => {
+    const mount = (alt) => '<div data-mf-block="cursor-image" '
+      + 'data-mf-props=\'{"mode":"trail"}\'><img src="media/shop.png" '
+      + `width="10" height="10"${alt}></div>`;
+    const bad = await run(pageOf([], mount(' alt=""')));
+    assert.equal(bad.ok, false);
+    assert.match(bad.faults.join(' '), /cursor-image: a picture has no alt/);
+    const none = await run(pageOf([], mount('')));
+    assert.match(none.faults.join(' '), /has no alt text/);
+    const good = await run(pageOf([], mount(' alt="A print on the wall"')));
+    assert.equal(good.ok, true, JSON.stringify(good.faults));
   });

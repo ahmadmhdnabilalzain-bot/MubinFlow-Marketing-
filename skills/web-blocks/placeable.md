@@ -204,8 +204,10 @@ first time.
   with blend modes, masks and effect passes. props: width:number=1280,
   height:number=720, layers:array=[{"id":"base", "kind":"solid",
   "colour":"#10151c", "blend":"normal", "opacity":1}] FALLBACK: one <img
-  src="an order file"> per image layer, one <p> per text layer (the client's
-  words), in layer order. Budget: 9.0 KB gzip. RTL: yes.
+  src="an order file" alt="..."> per image layer, one <p> per text layer (the
+  client's words), in layer order; a layer has only id, kind, colour, blend
+  and opacity: no src, its picture is the next <img> of the mount. Budget: 9.0
+  KB gzip. RTL: yes.
 - micro-tactile: A press-and-hold button or a slide-to-confirm track; the
   mount's text is the label, a confirmed press opens a page. props: mode:hold
   | slide="hold", ms:integer=1500, lang:en="en", href:string="" the mount's

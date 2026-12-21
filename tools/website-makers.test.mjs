@@ -12,6 +12,7 @@ import {
 } from './lib/website-makers.mjs';
 import { runBound } from './lib/website-steps.mjs';
 import { banFaults, pageFaults } from './lib/website-build-maker.mjs';
+import { answerBlockFaults } from './lib/answer-block-gate.mjs';
 import { stateOf } from './lib/website-state.mjs';
 import { websiteOrderPort } from './lib/website-order-port.mjs';
 import { config as loopOf, stepAsk } from './lib/gen-loop-testkit.mjs';
@@ -374,3 +375,15 @@ test('the picture and build makers put the guideline text in the task',
       jobNumber: 'j', guidelines }), /stop/);
     assert.match(tasks.at(-1), /\[DATA guideline g\.md\]/);
   });
+
+test('a lead of 22 words under the h1 is refused to the maker: the '
+  + 'built page\'s bluf gate has no first-screen exemption', () => {
+  const lead = 'Sidr Salon colours and cuts hair on Al Maryah Island, '
+    + 'Abu Dhabi, with a quiet team and a small care range.';
+  const html = `<!doctype html><html lang="en" dir="ltr"><head><title>`
+    + `Sidr Salon</title></head><body><h1>Colour that moves with `
+    + `light</h1><p>${lead}</p></body></html>`;
+  assert.ok(answerBlockFaults(html).length === 0, 'exempt by default');
+  assert.ok(answerBlockFaults(html, false).some((f) => /want 40 to 60/
+    .test(f)));
+});
