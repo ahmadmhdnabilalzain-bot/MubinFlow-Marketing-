@@ -14,14 +14,9 @@ import { spawnSync } from 'node:child_process';
 import { characterOf, peoplePrompt } from './social-people.mjs';
 import { ONE_FACE } from './social-genfilm-plan.mjs';
 import { measureLibsProblem } from './genfilm-needs.mjs';
-<<<<<<< HEAD
+import { finishPorts } from './social-genfilm-finish-ports.mjs';
 import { readUsage, readCap, spentUsd, jobDir, withUsage, gatedHttp,
   writeCap } from './usage.mjs';
-=======
-import { finishPorts } from './social-genfilm-finish-ports.mjs';
-import { readUsage, jobDir, withUsage, gatedHttp, writeCap }
-  from './usage.mjs';
->>>>>>> origin/claude/gap-parity-film-b
 
 const here = new URL('../../', import.meta.url);
 const mod = (rel) => import(new URL(rel, here).href);

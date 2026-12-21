@@ -7,14 +7,10 @@
 import path from 'node:path';
 import { filmFacts } from './seat-eyes.mjs';
 import { CANVAS, motionRefusal, renderMotion } from './social-motion.mjs';
-<<<<<<< HEAD
 import { dialogueFilm } from './social-genfilm-plan.mjs';
 import { filmFaults } from './social-genfilm-long.mjs';
-=======
-import { dialogueFilm, filmRefusal } from './social-genfilm-plan.mjs';
 import { takesText } from './social-genfilm-takes.mjs';
 import { finishText } from './social-genfilm-finish.mjs';
->>>>>>> origin/claude/gap-parity-film-b
 
 export const REAL = { refusal: motionRefusal, render: renderMotion };
 

@@ -12,14 +12,11 @@ import fs from 'node:fs';
 import path from 'node:path';
 import { fitSeconds, planShots, shotPrompt }
   from './social-genfilm-plan.mjs';
-<<<<<<< HEAD
 import { expandFilm, longRecord, spendRefusal }
   from './social-genfilm-long.mjs';
-=======
 import { retake } from './social-genfilm-takes.mjs';
 import { laidScore, loudened, matchLook } from './social-genfilm-finish.mjs';
 import { bannedOf, filmRecords } from './social-genfilm-record.mjs';
->>>>>>> origin/claude/gap-parity-film-b
 
 /** `{ error }` when the order cannot be made; the film record else. */
 export async function makeGenFilm({ w, plate, id, dir, d }) {
@@ -144,9 +141,6 @@ async function measures({ made, speaker, d }) {
   return { sync, face };
 }
 
-<<<<<<< HEAD
-async function run({ film, cut, plate, id, dir, d }) {
-=======
 /** The film's score laid and its loudness set (social-genfilm-finish):
  * what each step did, or nothing when no step has a door. */
 async function finishOf({ film, out, made, grade, d }) {
@@ -158,8 +152,7 @@ async function finishOf({ film, out, made, grade, d }) {
       ...(loudness ? { loudness } : {}) } : undefined;
 }
 
-async function run({ film, plate, id, dir, d }) {
->>>>>>> origin/claude/gap-parity-film-b
+async function run({ film, cut, plate, id, dir, d }) {
   const plan = planShots(film);
   // the spend is estimated and counted against the order's cap before
   // anything is made (4wi); a film that would pass it is refused
@@ -198,12 +191,8 @@ async function run({ film, plate, id, dir, d }) {
     ...(voice ? { voice: { id: voice.voice, language: voice.language,
       seconds: voice.seconds, file: `${id}-voice.mp3`,
       ...(voice.check ? { check: voice.check } : {}) } } : {}),
-<<<<<<< HEAD
     ...(dub ? { dub } : {}), ...await longRecord(film, cut, budget), checks,
-    spendUsd: usd(speaker?.costUsd, voice?.costUsd,
-=======
-    ...(dub ? { dub } : {}), checks, ...(fin ? { finish: fin } : {}),
+    ...(fin ? { finish: fin } : {}),
     spendUsd: usd(speaker?.costUsd, voice?.costUsd, fin?.score?.costUsd,
->>>>>>> origin/claude/gap-parity-film-b
       ...made.map((m) => m.costUsd)) };
 }
