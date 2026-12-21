@@ -4144,20 +4144,19 @@
     "technique. No standing verdict (4vy)."
    ],
    "gap": [
-    "Dub audio exists but no flow re-times the mouth to it (T15).",
-    "Soc-film 2026-12-21: the fal dub half ran live inside a real",
-    "order (fal dubbing, USD 0.30); the mouth re-timing call did not",
-    "complete and no film was filed. Not closed.",
-    "gap-video-voice 2026-12-21: a failed re-timing keeps the paid dub",
-    "(free local join, labelled not re-timed); no live re-timing",
-    "has completed."
+    "Closed 2026-12-21 (gs-film-finish) on a recorded stand-in:",
+    "the dub and its mouth re-timing are reached from the order",
+    "(film.dub); a dubbed spoken shot is made at least the 4 s the",
+    "re-timing model takes, and a shorter film is refused before",
+    "the dub is bought. The run replays the recorded Muse",
+    "video-to-video call of 2026-12-20; no live paid dub plus",
+    "re-timing has completed, and nothing here says the mouth",
+    "follows the new sound. Test tools/social-genfilm-assemble",
+    ".test.mjs."
    ],
    "unit": "va-dub-relip",
-   "status": "open",
-   "needs": "build",
-   "needsNote": [
-    "No live mouth re-timing has completed."
-   ]
+   "status": "closed-with-proof",
+   "proof": "docs/verification/gs-film-finish.txt"
   },
   {
    "id": "video-a.promise.animatic",
@@ -5431,25 +5430,25 @@
     ]
    },
    "ours": [
-    "Join with sound only. Loudness and beat snap are built in",
-    "video-tools; captions are W-CAPTIONS (not built here)."
+    "Join with sound only, then the finish: shots matched in",
+    "colour, loudness set to the reel range, an optional music",
+    "bed, cuts fitted to the bed's beats (film.beat) and the",
+    "spoken shot's words burned in (film.captions)."
    ],
    "gap": [
-    "Parity audit 2026-12-21: BUILT-UNREACHED..",
-    "f-finish 2026-12-21: the loudness half is built: the joined film",
-    "is measured and set to the reel range (-22.9 to -14.1 LUFS, true",
-    "peak under -1 dBTP) by the edit package normaliser; test",
-    "tools/social-genfilm-finish.test.mjs, proof",
-    "docs/verification/f-finish.txt. Not closed: cuts on the beat and",
-    "captions are still not made (captions are W-CAPTIONS).",
-    "Read: docs/plan/parity/video-a.md"
+    "Closed 2026-12-21 (gs-film-finish): film.beat makes the bed",
+    "before the join, reads its beats (packages/edit beat grid) and",
+    "fits each shot to end on one: trimmed or last frame held, a",
+    "spoken shot never trimmed; 3 of 3 cuts within 40 ms of a beat",
+    "on the live run. film.captions transcribes the spoken shot",
+    "(faster-whisper), writes SRT and ASS (pysubs2) and burns them",
+    "on the joined film, its sound copied. Paid calls (shots,",
+    "voice, music) stood in; every other tool real. Test",
+    "tools/social-genfilm-assemble.test.mjs."
    ],
    "unit": "parity-f-finish",
-   "status": "open",
-   "needs": "build",
-   "needsNote": [
-    "Cuts on the beat and captions are not made."
-   ]
+   "status": "closed-with-proof",
+   "proof": "docs/verification/gs-film-finish.txt"
   },
   {
    "id": "video-a.promise.parity-t24-score",

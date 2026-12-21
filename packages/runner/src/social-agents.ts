@@ -40,7 +40,8 @@ export type FilmAsk = { speaker?: { look: string;
   script?: (string | Shot)[] | undefined;
   seconds?: number | undefined; dub?: "en" | "ar" | undefined;
   retry?: boolean | undefined;
-  score?: { prompt: string } | undefined };
+  score?: { prompt: string } | undefined;
+  beat?: boolean | undefined; captions?: boolean | undefined };
 export type WrittenPiece = { kind: "post" | "carousel" | "story" | "reel";
   platform: string; day: string; picture: string;
   caption: { en: string; ar: string };
@@ -90,7 +91,8 @@ const FILM = { type: "object", description: "A reel or a story only, "
     properties: { look: str, bible: { type: "object" } } },
 dub: { enum: ["en", "ar"] }, retry: { type: "boolean" },
   score: { type: "object", required: ["prompt"],
-    properties: { prompt: str } } } };
+    properties: { prompt: str } },
+  beat: { type: "boolean" }, captions: { type: "boolean" } } };
 const DESIGN = { type: "object", required: ["copy"], description: "A "
   + "post only: the design laid over its picture, from the social "
   + "design options in your system text.", properties: { family: str,
@@ -146,7 +148,8 @@ place: z.string().min(1).optional(),
 guest: z.object({ look: z.string().min(1), bible: Bible.optional() })
   .optional(),
 dub: z.enum(["en", "ar"]).optional(), retry: z.boolean().optional(),
-score: z.object({ prompt: z.string().min(1) }).optional() })
+score: z.object({ prompt: z.string().min(1) }).optional(),
+beat: z.boolean().optional(), captions: z.boolean().optional() })
   .refine((f) => (f.shots === undefined) !== (f.script === undefined),
     { message: "`shots` or `script`, not both and not neither" });
 // a line given in one language or in both: the English one is drawn

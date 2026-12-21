@@ -10,12 +10,14 @@
 // ports.mjs holds the real ones). Nothing here judges how a film looks.
 import fs from 'node:fs';
 import path from 'node:path';
-import { fitSeconds, LIMITS, planShots, shotPrompt }
+import { DUB_MIN, fitSeconds, LIMITS, planShots, shotPrompt }
   from './social-genfilm-plan.mjs';
 import { expandFilm, longRecord, spendRefusal }
   from './social-genfilm-long.mjs';
 import { retake } from './social-genfilm-takes.mjs';
 import { laidScore, loudened, matchLook } from './social-genfilm-finish.mjs';
+import { bedOf, beatCut, beatRecord, captioned }
+  from './social-genfilm-assemble.mjs';
 import { bannedOf, filmRecords } from './social-genfilm-record.mjs';
 import { looksOf } from './social-genfilm-look.mjs';
 import { callOf, guestOf, personText }
@@ -99,7 +101,8 @@ async function shots({ plan, film, plate, speaker, voice, guest, id, dir,
   let start = plate;
   let prev;
   for (const s of plan.shots) {
-    const secs = s.spoken ? fitSeconds(voice.seconds, s.seconds) : s.seconds;
+    const secs = s.spoken ? fitSeconds(voice.seconds, film.dub
+      ? Math.max(s.seconds, DUB_MIN) : s.seconds) : s.seconds;
     const one = { ...s, seconds: secs };
     let got = await makeShot({ s: one, film, start, speaker, voice,
       guest, plate, prev, d });
@@ -159,13 +162,28 @@ async function measures({ made, speaker, d }) {
 
 /** The film's score laid and its loudness set (social-genfilm-finish):
  * what each step did, or nothing when no step has a door. */
-async function finishOf({ film, out, made, grade, d }) {
+async function finishOf({ film, out, made, grade, bed, beat, cut, dir,
+  id, d }) {
   const secs = made.reduce((a, m) => a + m.seconds, 0);
-  const score = await laidScore({ film, out, seconds: secs, d });
+  const score = await laidScore({ film, out, seconds: secs, d,
+    bed: bed?.file ? bed : undefined });
   const loudness = await loudened({ out, d });
-  return grade.length || score || loudness
-    ? { ...(grade.length ? { grade } : {}), ...(score ? { score } : {}),
-      ...(loudness ? { loudness } : {}) } : undefined;
+  // the captions are burned last: the film's own sound is copied
+  const captions = await captioned({ film, made, cut, out, id, dir, d });
+  const fin = { ...(grade.length ? { grade } : {}),
+    ...(score ? { score } : {}), ...(beat ? { beat } : {}),
+    ...(loudness ? { loudness } : {}), ...(captions ? { captions } : {}) };
+  return Object.keys(fin).length ? fin : undefined;
+}
+
+/** The music bed made before the join when the cuts are fitted to its
+ * beat (`film.beat`), and the shots fitted: files to join and record. */
+async function assembled({ film, made, id, dir, d }) {
+  const secs = made.reduce((a, m) => a + m.seconds, 0);
+  const bed = await bedOf({ film, seconds: Math.ceil(secs) + 1, id, dir,
+    d });
+  const cut = await beatCut({ made, bed, id, dir, d });
+  return { bed, cut };
 }
 
 /** The film record: what was made, its files, its records and spend. */
@@ -221,8 +239,13 @@ async function run({ film, cut, plate, id, dir, d }) {
   const dub = await dubbed({ made, film, id, dir, d });
   const grade = await matchLook({ made, id, dir, d });
   const out = at(dir, `${id}.mp4`);
-  await d.join(made.filter((m) => !m.absorbed).map((m) => m.file), out);
-  const fin = await finishOf({ film, out, made, grade, d });
+  const { bed, cut: fit } = await assembled({ film, made, id, dir, d });
+  await d.join(fit?.files ?? made.filter((m) => !m.absorbed)
+    .map((m) => m.file), out);
+  const beat = fit ? await beatRecord({ cut: fit, bed, out, d })
+    : bed ? { verdict: 'not run', reason: bed.reason ?? bed.note } : undefined;
+  const fin = await finishOf({ film, out, made, grade, bed, beat, cut: fit,
+    dir, id, d });
   const probe = await d.probe(out);
   const checks = await measures({ made, speaker, d });
   return recordOf({ r: { made, speaker, guest, voice, dub, fin, probe,
