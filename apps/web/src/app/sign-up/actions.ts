@@ -1,10 +1,12 @@
 "use server";
+import { randomUUID } from "node:crypto";
 import { cookies, headers } from "next/headers";
 import { redirect } from "next/navigation";
 import { cookiePath } from "../../lib/base-path";
 import { kit } from "../../server/host";
 import { clientIp } from "../../server/rate-limit";
 import { signupWait } from "../../server/signup-limits";
+import { guardForm } from "../../server/spam-guard";
 import { SESSION_COOKIE } from "../../server/seat";
 import { signupWorld } from "../../server/signup";
 import { signUpLanding } from "../../lib/start-route";
@@ -20,6 +22,11 @@ const keep = (form: FormData) => {
 
 /** Step 1: send a code to the address. */
 export async function sendCode(form: FormData) {
+  const g = await guardForm(form, clientIp(await headers()), "sign-up");
+  // a program is shown the next step, and no code is sent
+  if (!g.ok && g.why === "bot") return back({ step: "code",
+    proof: randomUUID(), ...keep(form) });
+  if (!g.ok) return back({ error: "too-many", ...keep(form) });
   const w = await signupWorld();
   const email = text(form, "email");
   if (await signupWait("start", email, clientIp(await headers()))) {
@@ -32,8 +39,11 @@ export async function sendCode(form: FormData) {
 
 /** Step 2: read the code back. */
 export async function checkCode(form: FormData) {
-  const w = await signupWorld();
   const proof = text(form, "proof");
+  const g = await guardForm(form, clientIp(await headers()), "sign-up");
+  if (!g.ok) return back({ step: "code", proof,
+    error: g.why === "bot" ? "code" : "too-many", ...keep(form) });
+  const w = await signupWorld();
   if (await signupWait("check", proof, clientIp(await headers()))) {
     return back({ step: "code", proof, error: "too-many",
       ...keep(form) });
@@ -46,8 +56,12 @@ export async function checkCode(form: FormData) {
 /** Step 3: the business, and the two acceptances. The client is made
  * in the Store; its owner is signed in by the host's own Identity. */
 export async function finish(form: FormData) {
-  const w = await signupWorld();
   const email = text(form, "email");
+  const g = await guardForm(form, clientIp(await headers()), "sign-up");
+  if (!g.ok) return back({ step: "business", email,
+    proof: text(form, "proof"),
+    error: g.why === "bot" ? "other" : "too-many", ...keep(form) });
+  const w = await signupWorld();
   const ok = form.get("accept") === "on";
   const r = await w.flow.complete({ email, proof: text(form, "proof"),
     business: text(form, "business"), mobile: text(form, "mobile"),

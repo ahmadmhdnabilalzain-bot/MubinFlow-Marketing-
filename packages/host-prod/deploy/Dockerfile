@@ -28,6 +28,24 @@ RUN corepack enable
 WORKDIR /app
 COPY . .
 RUN pnpm install --frozen-lockfile
+
+# Chromium and Lighthouse, so the website build's vitals gate and the QA
+# gate run here and not only on a developer's machine. Chromium comes from
+# the Playwright the lockfile pins (1.63.0, Chromium build 1243), into the
+# path the tools look in (tools/lib/build-machine.mjs), with the system
+# libraries it needs. Lighthouse is pinned to one version. The checks at
+# the end fail the build of the image if either is not where it is said.
+ENV PLAYWRIGHT_BROWSERS_PATH=/opt/pw-browsers
+RUN pnpm exec playwright install --with-deps chromium \
+    && rm -rf /var/lib/apt/lists/* \
+    && npm install -g lighthouse@13.9.1 \
+    && npm cache clean --force
+ARG CHROMIUM=/opt/pw-browsers/chromium-1243/chrome-linux64/chrome
+ENV CHROME_PATH=$CHROMIUM LIGHTHOUSE_BIN=/usr/local/bin/lighthouse \
+    MARKETING_SITE_CHROMIUM=$CHROMIUM MARKETING_STUDIO_CHROMIUM=$CHROMIUM
+RUN test -x "$CHROME_PATH" && "$CHROME_PATH" --version \
+    && "$LIGHTHOUSE_BIN" --version \
+    && node tools/build-machine-ready.mjs
 # The meaning index, built once for every section (about 10 minutes on
 # four cores, 19 MB): lab/private/embeddings/ is generated, not committed.
 RUN node tools/build-embeddings.mjs
