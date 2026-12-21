@@ -13,6 +13,15 @@ Integration branch is now `claude/magical-wright-yhgtbn` (it holds all
 of `claude/keen-hawking-l3f8cw`). Older state is in
 `docs/history/handover-archive.md`.
 
+- 08:00: merged logo packaging, naming (stand-in naming agent only;
+  intake questions and a real NamingAgent still to wire), seo-weekly,
+  mockup-still, image-look, card-fix (111 -> 41 clauses; rest blocked
+  by the 15000-byte digest, decision pending). m1.sh now fetches and
+  refuses a missing ref (two silent non-merges caught). Website door
+  102,664 tokens over its 102,385 ceiling after the new blocks: the
+  FIX-SUITE-3 web-blocks shortening should bring it under; no raise.
+  Owner: 4wi 60 s reels (worker parity-film-long), 4wj 500 MB client
+  media (worker fix-large-media). 26 running.
 - 07:42: merged logo-signage, parity-video (video-a.md, video-b.md;
   ProRes alpha built), fix-suite-3 (17 of 19; it continues on: web
   blocks segment shortened at source with a line-length test, sectors
