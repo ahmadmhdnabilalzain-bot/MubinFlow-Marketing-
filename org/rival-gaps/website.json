@@ -3164,9 +3164,14 @@
    },
    "ours": "none",
    "gap": [
-    "Open, condition 2 of 4vy (an order reaches it): no host route",
-    "calls the scene chat yet, so a client cannot reach it. Unit",
-    "rv-scene-chat: docs/verification/rv-scene-chat.txt."
+    "Open, condition 2 of 4vy (an order reaches it), in part: the",
+    "host route is wired (act sceneSay on the job page act door,",
+    "server action, change guard first, store-kept turns, a",
+    "confirmed request is one of the two rounds;",
+    "apps/web/tests/scene-say.test.ts and w-cap-web-bake.txt).",
+    "Left: no form on the job page or entry in the client thread",
+    "calls it, and the agent is the recorded stand-in because no",
+    "model key is held (4us)."
    ],
    "unit": "rv-scene-chat",
    "status": "open"
@@ -4943,9 +4948,12 @@
     "to 2160, 60 fps at most, 15 s at most)"
    ],
    "gap": [
-    "Open, condition 2 of 4vy (an order reaches it): the technique is",
-    "not in org/web-blocks.json, so no order can place it. Unit",
-    "cap-scene-sequence: docs/verification/cap-scene-sequence.txt."
+    "Open, condition 3 of 4vy (the aspect is the technique):",
+    "scene-sequence is now placed by an order (w-cap-web-bake.txt,",
+    "order B) but as a page clip: MP4, 640 wide, 24 fps. The 4K,",
+    "WebM and 120 fps files of the package are not reachable from",
+    "an order, because a client page carries no clip of that",
+    "weight; a hand-off folder for them is not built."
    ],
    "unit": "cap-scene-sequence",
    "status": "open",
@@ -4974,19 +4982,19 @@
     ]
    },
    "ours": [
-    "MISSING: image-effects renders one picture at time t; no",
-    "clip pipeline"
+    "Built as bake block video-fx-clip (unit cap-video-fx); an",
+    "order places it from org/web-blocks.json and the build bakes",
+    "the order's own clip."
    ],
    "gap": [
-    "Open, condition 2 of 4vy (an order reaches it): the catalogue",
-    "lists it but the page runtime has no adapter, so an order cannot",
-    "place it. Unit cap-video-fx: docs/verification/cap-video-fx.txt."
+    "Closed 2026-12-21: cap-video-fx shows tests and a live run; a",
+    "real order (w-cap-web-bake.txt, order A) placed video-fx-clip",
+    "and its page plays the baked MP4 with a poster. The look is",
+    "not judged (4tr)."
    ],
    "unit": "cap-video-fx",
-   "status": "open",
-   "proof": [
-    "docs/plan/cap-map/web-a.md T07"
-   ]
+   "status": "closed-with-proof",
+   "proof": "docs/verification/w-cap-web-bake.txt"
   },
   {
    "id": "website.horizonx.capmap-t11",
@@ -5008,19 +5016,19 @@
     ]
    },
    "ours": [
-    "MISSING: mockup-studio design input is a still picture"
+    "Built as bake block mockup-screen-clip (unit",
+    "cap-mockup-screen); an order places it and the build bakes the",
+    "order's own screen recording on a posed phone."
    ],
    "gap": [
-    "Open, condition 2 of 4vy (an order reaches it): the catalogue",
-    "lists it but the page runtime has no adapter, so an order cannot",
-    "place it. Unit cap-mockup-screen:",
-    "docs/verification/cap-mockup-screen.txt."
+    "Closed 2026-12-21: cap-mockup-screen shows tests and a live",
+    "run; a real order (w-cap-web-bake.txt, order A) placed",
+    "mockup-screen-clip and its page plays the baked MP4. The look",
+    "is not judged (4tr)."
    ],
    "unit": "cap-mockup-screen",
-   "status": "open",
-   "proof": [
-    "docs/plan/cap-map/web-a.md T11"
-   ]
+   "status": "closed-with-proof",
+   "proof": "docs/verification/w-cap-web-bake.txt"
   },
   {
    "id": "website.horizonx.capmap-t12",
@@ -5634,18 +5642,19 @@
     ]
    },
    "ours": [
-    "partial: mockup-studio keyframes (one scene)"
+    "Built as bake block scene-sequence (unit cap-scene-sequence):",
+    "two to four shader looks joined by a transition, speed eased,",
+    "baked to an MP4 the page plays."
    ],
    "gap": [
-    "Open, condition 2 of 4vy (an order reaches it): the technique is",
-    "not in org/web-blocks.json, so no order can place it. Unit",
-    "cap-scene-sequence: docs/verification/cap-scene-sequence.txt."
+    "Closed 2026-12-21: cap-scene-sequence shows tests and a live",
+    "run; a real order (w-cap-web-bake.txt, order B) placed",
+    "scene-sequence and the build baked 125 frames, 5.21 s. The",
+    "look is not judged (4tr)."
    ],
    "unit": "cap-scene-sequence",
-   "status": "open",
-   "proof": [
-    "docs/plan/cap-map/web-a.md T35"
-   ]
+   "status": "closed-with-proof",
+   "proof": "docs/verification/w-cap-web-bake.txt"
   },
   {
    "id": "website.unicorn-studio.capmap-t36",
@@ -5668,18 +5677,22 @@
     ]
    },
    "ours": [
-    "MISSING: shader-library shaders are fixed"
+    "Built as bake block shader-author-loop (unit",
+    "cap-shader-author): the client's brief goes to the build's",
+    "model port, our author path checks the shader, and an accepted",
+    "one is baked as a 12 s loop with its GLSL kept in the build.",
+    "One slider (drift) is kept; the order cannot set more."
    ],
    "gap": [
-    "Open, condition 2 of 4vy (an order reaches it): the technique is",
-    "not in org/web-blocks.json, so no order can place it. Unit",
-    "cap-shader-author: docs/verification/cap-shader-author.txt."
+    "Closed 2026-12-21: cap-shader-author shows tests and a live",
+    "run; a real order (w-cap-web-bake.txt, order B) placed",
+    "shader-author-loop, a real Sonnet call wrote the shader, and",
+    "the build baked 144 frames, 12 s, and kept pass1.frag. The",
+    "look is not judged (4tr)."
    ],
    "unit": "cap-shader-author",
-   "status": "open",
-   "proof": [
-    "docs/plan/cap-map/web-a.md T36"
-   ]
+   "status": "closed-with-proof",
+   "proof": "docs/verification/w-cap-web-bake.txt"
   },
   {
    "id": "website.unicorn-studio.capmap-t39",
@@ -5701,20 +5714,22 @@
     ]
    },
    "ours": [
-    "partial: shader-library export (html, react, svelte);",
-    "site-shaders export-react, export-svelte"
+    "Built as bake block embed-target (unit cap-embed-targets): the",
+    "order's own fragment file becomes the files of one target in",
+    "the build's handoff folder, size-gated, and the page links",
+    "them."
    ],
    "gap": [
-    "Open, condition 2 of 4vy (an order reaches it): the catalogue",
-    "lists it but the page runtime has no adapter, so an order cannot",
-    "place it. Unit cap-embed-targets:",
-    "docs/verification/cap-embed-targets.txt."
+    "Closed 2026-12-21: cap-embed-targets shows tests and a live",
+    "run over eight targets; a real order (w-cap-web-bake.txt,",
+    "order A) placed embed-target for react and wrote",
+    "handoff/embed-react/Scene.tsx. The block was once refused by",
+    "the UI bans; its default and one text were reworded, the bans",
+    "were not touched."
    ],
    "unit": "cap-embed-targets",
-   "status": "open",
-   "proof": [
-    "docs/plan/cap-map/web-a.md T39"
-   ]
+   "status": "closed-with-proof",
+   "proof": "docs/verification/w-cap-web-bake.txt"
   },
   {
    "id": "website.reactbits.tx04",

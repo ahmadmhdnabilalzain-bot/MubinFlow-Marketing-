@@ -8,3 +8,4 @@ export { estimate, checkCost, MAX_UNITS, MAX_TRIP } from "./cost";
 export { judge, LIMITS } from "./judge";
 export { authorShader, type AuthorOptions } from "./author";
 export { recordedModel, type Recordings } from "./recorded";
+export { WEB_BLOCKS } from "./web-blocks";

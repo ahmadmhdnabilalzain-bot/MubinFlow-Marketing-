@@ -6,6 +6,7 @@ import path from "node:path";
 import { createIntakeReader, sdkSee } from "@payroll/marketing-intake-reader";
 import {
   newStats, runnerAdjustAgent, runnerConceptAgent, runnerIntakeAgent,
+  runnerSceneAgent,
   runnerIntakeReviewer,
   chatSession, doorSession, sdkSession,
 } from "@payroll/marketing-runner";
@@ -33,6 +34,14 @@ export function runnerChatPeople(model: string,
 export function runnerAdjustAgentOf(model: string,
   root = path.resolve(process.cwd(), "..", "..")) {
   return runnerAdjustAgent({ root, session: chatSession(
+    doorSession(sdkSession(), { model, estimateUsd: 0.12 })), model,
+    limits: CHAT_LIMITS });
+}
+
+/** The account manager as the scene chat's agent (LEDGER 4rl). */
+export function runnerSceneAgentOf(model: string,
+  root = path.resolve(process.cwd(), "..", "..")) {
+  return runnerSceneAgent({ root, session: chatSession(
     doorSession(sdkSession(), { model, estimateUsd: 0.12 })), model,
     limits: CHAT_LIMITS });
 }
