@@ -76,6 +76,9 @@ export type PictureIo = {
  * cannot take the look is left as it was; the order never stops. */
 export function lookPort(slug: string, io: PictureIo, edge = LOOK_EDGE):
 PicturePipe["look"] {
+  if (!isLook(slug)) {
+    throw new Error(`social-look: no look called "${slug}" in the set`);
+  }
   return async (pieces) => {
     for (const p of pieces) {
       if (p.standIn) continue;

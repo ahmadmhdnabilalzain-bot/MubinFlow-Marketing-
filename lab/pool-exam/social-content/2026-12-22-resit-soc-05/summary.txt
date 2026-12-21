@@ -1,0 +1,3 @@
+mode: live; real seats: maker, reviewer, judge
+PASS soc-05 social-media-manager 90/100 (not applied: platform page)
+SERVICE PASS social-content 1 cases, mean 90, failed none

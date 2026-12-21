@@ -152,15 +152,32 @@ export function measureRung(dir: string, p: Playlist) {
 interface Film { w: number; h: number; fps: number; seconds: number;
   audio: boolean }
 
+type Stream = Record<string, unknown> & { side_data_list?:
+  Record<string, unknown>[]; tags?: Record<string, unknown> };
+
+/** Quarter turns a film is marked with: a phone held upright stores a
+ * sideways picture and a turn; ffmpeg shows it turned, so the ladder
+ * must be sized for the turned picture. */
+function turned(v: Stream): boolean {
+  const marks = [...(v.side_data_list ?? []).map((d) => d["rotation"]),
+    v.tags?.["rotate"]].map(Number).filter(Number.isFinite);
+  return marks.some((deg) => Math.abs(deg) % 180 === 90);
+}
+
 async function probeFilm(file: string): Promise<Film | null> {
-  const r = await ff("ffprobe", ["-v", "error", "-show_format",
-    "-show_streams", "-of", "json", file]);
+  let r;
+  try {
+    r = await ff("ffprobe", ["-v", "error", "-show_format",
+      "-show_streams", "-of", "json", file]);
+  } catch { return null; }
   const j = JSON.parse(r.out) as { format?: { duration?: string };
-    streams?: Record<string, string | number | undefined>[] };
+    streams?: Stream[] };
   const v = j.streams?.find((s) => s["codec_type"] === "video");
   if (!v) return null;
-  const fps = ratio(v["avg_frame_rate"]) || ratio(v["r_frame_rate"]);
-  return { w: Number(v["width"]), h: Number(v["height"]), fps,
+  const fps = ratio(v["avg_frame_rate"] as string | undefined)
+    || ratio(v["r_frame_rate"] as string | undefined);
+  const [w, h] = [Number(v["width"]), Number(v["height"])];
+  return { w: turned(v) ? h : w, h: turned(v) ? w : h, fps,
     seconds: Number(j.format?.duration ?? 0),
     audio: !!j.streams?.some((s) => s["codec_type"] === "audio") };
 }
@@ -173,6 +190,8 @@ async function writePoster(input: string, out: string, seconds: number) {
 async function packRung(input: string, r: Rung, film: Film,
   outDir: string): Promise<{ out: RungOut; list: Playlist }> {
   const dir = path.join(outDir, r.name);
+  // segments of an earlier, longer film in this folder are not ours
+  fs.rmSync(dir, { recursive: true, force: true });
   fs.mkdirSync(dir, { recursive: true });
   await ffmpeg(rungArgs(input, r, film.fps, film.audio, dir));
   const list = parsePlaylist(fs.readFileSync(path.join(dir, "index.m3u8"),
@@ -200,7 +219,10 @@ function writeOut(outDir: string, film: Film, outs: RungOut[]) {
 export async function packHls(input: string, outDir: string):
   Promise<PackResult> {
   const film = await probeFilm(input);
-  if (!film) return { ok: false, reason: "the file has no picture" };
+  if (!film) {
+    return { ok: false, reason: "the file cannot be read as a film, or "
+      + "has no picture" };
+  }
   const ladder = ladderFor(film.w, film.h, film.fps, film.audio);
   if (!ladder) {
     return { ok: false, reason: `the short side is under ${MIN_SHORT_SIDE}` +

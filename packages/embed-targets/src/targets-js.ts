@@ -4,7 +4,7 @@
 // runtime is plain JavaScript.
 import { RUNTIME_SOURCE } from "./runtime";
 import { sceneLiteral } from "./scene";
-import { indent, pascal } from "./names";
+import { forComment, indent, pascal } from "./names";
 import type { EmbedFile, EmbedOptions, EmbedScene } from "./types";
 
 const STYLE = `{ position: "relative", overflow: "hidden", width: "100%",
@@ -64,7 +64,8 @@ export default defineComponent({
 
 export function svelteTarget(s: EmbedScene): EmbedFile[] {
   const n = pascal(s.name);
-  const code = `<!-- ${s.name}: a WebGL2 background. -->
+  const nm = forComment(s.name);
+  const code = `<!-- ${nm}: a WebGL2 background. -->
 <script>
   import { onMount } from "svelte";
 ${indent(RUNTIME_SOURCE, "  ")}

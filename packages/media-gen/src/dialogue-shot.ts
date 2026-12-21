@@ -44,7 +44,12 @@ Fit | Failure {
   const { min, max } = dialogueLimits(o.model);
   const voice = o.voiceSeconds ?? speechSeconds(text, o.pace);
   if (!(voice > 0)) return refuse("the line has no words to say");
-  const need = Math.ceil(voice + (o.padding ?? 1) - 1e-9);
+  if (!Number.isFinite(voice)) return refuse("the voice's length is "
+    + "not a usable number of seconds");
+  const pad = o.padding ?? 1;
+  if (!Number.isFinite(pad) || pad < 0) return refuse("the padding "
+    + "must be a number of seconds, none or more");
+  const need = Math.ceil(voice + pad - 1e-9);
   if (need > max) return refuse(`the line runs ${voice.toFixed(1)} `
     + `seconds and the take needs ${need}; the model takes ${max} at `
     + "most: cut the line into parts and make a shot of each");

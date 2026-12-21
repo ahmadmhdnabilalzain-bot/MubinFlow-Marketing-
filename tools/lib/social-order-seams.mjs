@@ -10,6 +10,8 @@ import { createHash } from 'node:crypto';
 import { approve } from './approval-run.mjs';
 import { loadApprovals } from './approvals.mjs';
 import { pictureOrStandIn, jobDir } from './social-pictures.mjs';
+import { REAL, factsOf, filesOf, isFilm, makeFilm, motionReasons,
+  sameMotion } from './social-film.mjs';
 import { withUsage, writeCap } from './usage.mjs';
 import { gateClientText } from './owner-terms-gate.mjs';
 import { contentZip } from '../../apps/web/src/server/content-zip.ts';
@@ -59,7 +61,8 @@ export function gateCopy(w) {
 }
 
 export function socialSeams({ agents, briefOf, base, platform, job,
-  jobsRoot, capUsd = 3 }) {
+  jobsRoot, capUsd = 3, catalogue, motion = REAL,
+  pictures = pictureOrStandIn }) {
   const jobOf = typeof job === 'function' ? job : () => job;
   const door = async (step, role, c, o, fn) => {
     writeCap(jobDir(jobsRoot, jobOf(o)), capUsd);
@@ -76,8 +79,9 @@ export function socialSeams({ agents, briefOf, base, platform, job,
   const written = (c, o, id) => JSON.parse(fs.readFileSync(
     sidecar(c, o, id), 'utf8'));
   const picture = async (c, o, id, w) => {
-    const r = await pictureOrStandIn({ prompt: w.picture, ratio: '4:5',
-      job: jobOf(o), dir: jobDir(jobsRoot, jobOf(o)) });
+    const r = await pictures({ prompt: w.picture,
+      ratio: isFilm(w) ? '9:16' : '4:5', job: jobOf(o),
+      dir: jobDir(jobsRoot, jobOf(o)) });
     fs.writeFileSync(path.join(dir(c, o), `${id}.png`), r.bytes);
     return r;
   };
@@ -85,20 +89,42 @@ export function socialSeams({ agents, briefOf, base, platform, job,
     fs.mkdirSync(dir(c, o), { recursive: true });
     fs.writeFileSync(sidecar(c, o, id), JSON.stringify(w));
   };
-  const asPiece = (id, w, r) => ({ id, kind: w.kind, platform: w.platform,
-    day: w.day, caption: w.caption, files: [`${id}.png`],
-    standIn: r.standIn });
+  const asPiece = (id, w, r, film) => ({ id, kind: w.kind,
+    platform: w.platform, day: w.day, caption: w.caption,
+    files: filesOf(id, film), standIn: r.standIn,
+    ...(film ? { film } : {}) });
+  // a motion the studio would refuse goes back to the writer with the
+  // reasons (twice at most), before any picture or render is made
+  const vetted = async (c, o, w) => {
+    let cur = w;
+    for (let tries = 0; ; tries++) {
+      const why = await motionReasons(cur, motion);
+      if (!why.length) return cur;
+      if (tries === 2) throw new Error(`the ${cur.kind} for ${cur.day} `
+        + `cannot be made as a video: ${why.join('; ')}`);
+      cur = gateCopy(await door('social-repair', 'copywriter', c, o,
+        async () => agents.repair(await briefOf(c, o), cur,
+          why.map((x) => `motion: ${x}`), catalogue)));
+    }
+  };
+  const platePng = (c, o, id) => fs.readFileSync(path.join(dir(c, o),
+    `${id}.png`));
+  const filmOf = (c, o, id, w, plate) => makeFilm({ w, id, mp: motion,
+    plate: plate ?? platePng(c, o, id), dir: dir(c, o) });
   return {
     async makeSet(c, o, n, at) {
       try {
         const ws = await door('social-write', 'copywriter', c, o,
           async () => agents.write(await briefOf(c, o), postingDays(at,
-            n), platform));
+            n), platform, catalogue));
         const pieces = [];
-        for (const [i, w] of ws.entries()) {
+        for (const [i, w0] of ws.entries()) {
           const id = `p${i + 1}`;
+          const w = await vetted(c, o, gateCopy(w0));
           keep(c, o, id, gateCopy(w));
-          pieces.push(asPiece(id, w, await picture(c, o, id, w)));
+          const r = await picture(c, o, id, w);
+          pieces.push(asPiece(id, w, r, await filmOf(c, o, id, w,
+            r.bytes)));
         }
         return { ok: true, pieces };
       } catch (e) { return { ok: false, message: String(e.message) }; }
@@ -106,12 +132,13 @@ export function socialSeams({ agents, briefOf, base, platform, job,
     async senior(c, o, p) {
       const b = await briefOf(c, o);
       let cur = { ...written(c, o, p.id), caption: p.caption };
+      let film = p.film;
       let reasons = [];
       const ask = async (i) => {
         if (i.kind === 'consult') return { stance: 'approve',
           reasons: [] };
         const a = await door('social-seat', i.seat, c, o,
-          () => agents.seat(b, cur, i.seat));
+          () => agents.seat(b, cur, i.seat, factsOf(dir(c, o), film)));
         if (!a.ok) reasons = a.reasons;
         return a.ok ? { verdict: 'approve', reasons: ['read and passed'] }
           : { verdict: 'return', reasons: a.reasons };
@@ -120,34 +147,48 @@ export function socialSeams({ agents, briefOf, base, platform, job,
       // again: the matrix's own rework step, not the same text twice
       const rework = async (_artifact, why) => {
         const w = await door('social-repair', 'copywriter', c, o,
-          () => agents.repair(b, cur, why));
+          () => agents.repair(b, cur, why, catalogue));
+        const was = cur;
         try { cur = gateCopy(w); } catch (e) {
           reasons = [String(e.message)];
           return;
         }
+        const bad = await motionReasons(cur, motion);
+        if (bad.length) { cur = was; reasons = bad; return; }
         keep(c, o, p.id, cur);
+        if (isFilm(cur) && !sameMotion(cur, was)) {
+          film = await filmOf(c, o, p.id, cur);
+        }
       };
       const r = await approve({ artifact: 'copy-deliverable', matrix,
         agents: names, ask, rework });
-      return r.status === 'signed-off' ? { ok: true,
-        piece: { ...p, caption: cur.caption } } : { ok: false, reasons };
+      return r.status === 'signed-off' ? { ok: true, piece: { ...p,
+        caption: cur.caption, files: filesOf(p.id, film),
+        ...(film ? { film } : {}) } } : { ok: false, reasons };
     },
     async repair(c, o, p, reasons) {
-      const w = await door('social-repair', 'copywriter', c, o,
-        async () => agents.repair(await briefOf(c, o), {
-          ...written(c, o, p.id), caption: p.caption }, reasons));
-      keep(c, o, p.id, gateCopy(w));
-      return { ...p, caption: w.caption };
+      const old = written(c, o, p.id);
+      const w = await vetted(c, o, gateCopy(await door('social-repair',
+        'copywriter', c, o, async () => agents.repair(await briefOf(c, o),
+          { ...old, caption: p.caption }, reasons, catalogue))));
+      keep(c, o, p.id, w);
+      const film = isFilm(w) && !sameMotion(w, old)
+        ? await filmOf(c, o, p.id, w) : p.film;
+      return { ...p, caption: w.caption, files: filesOf(p.id, film),
+        ...(film ? { film } : {}) };
     },
     async revise(c, o, p, request) {
       const old = written(c, o, p.id);
-      const w = await door('social-revise', 'copywriter', c, o,
-        async () => agents.revise(await briefOf(c, o),
-          { ...old, caption: p.caption }, request));
-      keep(c, o, p.id, gateCopy(w));
+      const w = await vetted(c, o, gateCopy(await door('social-revise',
+        'copywriter', c, o, async () => agents.revise(await briefOf(c, o),
+          { ...old, caption: p.caption }, request, catalogue))));
+      keep(c, o, p.id, w);
       const again = w.picture !== old.picture
         ? await picture(c, o, p.id, w) : { standIn: p.standIn };
-      return { ...asPiece(p.id, w, again), day: p.day };
+      const remake = isFilm(w) && (again.bytes || !sameMotion(w, old));
+      const film = remake ? await filmOf(c, o, p.id, w, again.bytes)
+        : isFilm(w) ? p.film : undefined;
+      return { ...asPiece(p.id, w, again, film), day: p.day };
     },
     async deliver(c, o, pieces) {
       const z = contentZip({ paid: afterPayment, pieces: pieces.map((p) => ({

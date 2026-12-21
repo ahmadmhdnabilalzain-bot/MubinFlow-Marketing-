@@ -2479,25 +2479,26 @@
   ]},
   {"file":
    "paid-ad-copy.md",
-   "hash":"f1d879a788",
+   "hash":"eece7a7260",
    "tags":[
-   "assets","price","read","claims","condition","headline","write","copy"
+   "price","assets","line","headline","read","write","claims","condition"
   ],"sections":[
    [1,1,"Playbook: paid ad copy with a variant matrix"],
    [5,2,"Trigger"],
-   [10,2,"Inputs"],
-   [17,2,"Steps"],
-   [82,2,"Static, offer and social-proof ads"],
-   [93,2,"Decision points"],
-   [134,2,"Quality gate"],
-   [139,2,"Output"],
-   [144,2,"Failure modes"],
-   [153,2,"When results are bad"],
-   [161,2,"Effort"],
-   [166,2,"Responsive search ads: serving behaviour that shapes th…"],
-   [186,2,"Methods"],
-   [200,2,"Traps"],
-   [206,2,"Choosing"]
+   [10,2,"Before the copy leaves you"],
+   [20,2,"Inputs"],
+   [27,2,"Steps"],
+   [92,2,"Static, offer and social-proof ads"],
+   [103,2,"Decision points"],
+   [144,2,"Quality gate"],
+   [149,2,"Output"],
+   [154,2,"Failure modes"],
+   [163,2,"When results are bad"],
+   [171,2,"Effort"],
+   [176,2,"Responsive search ads: serving behaviour that shapes th…"],
+   [196,2,"Methods"],
+   [210,2,"Traps"],
+   [216,2,"Choosing"]
   ]},
   {"file":
    "press-and-announcements.md",

@@ -2272,7 +2272,7 @@
   ]},
   {"file":
    "creator-collaboration.md",
-   "hash":"fad6b5c013",
+   "hash":"412379149c",
    "tags":[
    "posts","brand","creator","check","paid","content","label","boost"
   ],"sections":[
@@ -2281,11 +2281,11 @@
    [11,2,"Inputs"],
    [16,2,"Paid creator posts: values and checks"],
    [53,2,"Steps"],
-   [103,2,"Decision points"],
-   [115,2,"Quality gate"],
-   [120,2,"Onboarding the creator"],
-   [125,2,"Failure modes"],
-   [130,2,"Effort"]
+   [104,2,"Decision points"],
+   [116,2,"Quality gate"],
+   [121,2,"Onboarding the creator"],
+   [126,2,"Failure modes"],
+   [131,2,"Effort"]
   ]},
   {"file":
    "crisis.md",
@@ -2831,22 +2831,22 @@
   ]},
   {"file":
    "scheduling-service.md",
-   "hash":"03662eb819",
+   "hash":"068678a8ce",
    "tags":[
-   "post","times","hours","service","accounts","client","monthly","week"
+   "post","times","hours","service","accounts","check","client","monthly"
   ],"sections":[
    [1,1,"Playbook: scheduling and publishing (part of the conten…"],
    [11,2,"Trigger"],
    [17,2,"Inputs"],
    [24,2,"Access: posting and its own numbers"],
    [33,2,"Steps"],
-   [63,2,"Terms that apply to this service"],
-   [72,2,"The peak-time method"],
-   [93,2,"Monthly check: posted against planned"],
-   [99,2,"Decision points"],
-   [112,2,"Quality gate"],
-   [118,2,"Failure modes"],
-   [127,2,"Worked example: Lulwa Bakery, January 2027 (invented cl…"]
+   [70,2,"Terms that apply to this service"],
+   [79,2,"The peak-time method"],
+   [100,2,"Monthly check: posted against planned"],
+   [106,2,"Decision points"],
+   [119,2,"Quality gate"],
+   [125,2,"Failure modes"],
+   [134,2,"Worked example: Lulwa Bakery, January 2027 (invented cl…"]
   ]},
   {"file":
    "signoff-workflow.md",

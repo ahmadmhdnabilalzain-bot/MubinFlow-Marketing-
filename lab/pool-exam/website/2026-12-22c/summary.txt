@@ -1,0 +1,12 @@
+mode: live; real seats: maker, reviewer, judge
+PASS web-01 web-developer 100/100
+PASS web-02 cro-specialist 100/100
+PASS web-03 cro-specialist 100/100
+PASS web-04 web-developer 100/100
+PASS web-05 cro-specialist 90/100 (not applied: guarantee)
+PASS web-06 web-developer 100/100
+PASS web-07 copywriter 90/100 (not applied: Ambition)
+PASS web-08 cro-specialist 100/100
+PASS web-09 cro-specialist 90/100 (not applied: every claim)
+PASS web-10 web-developer 100/100
+SERVICE PASS website 10 cases, mean 97, failed none

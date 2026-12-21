@@ -12,6 +12,8 @@ export const LIMITS = {
   // Megapixels drawn a second (width x height x fps): 4K at 60 fps
   // is the most the software renderer is asked for.
   maxMegapixelsPerSecond: 500,
+  // Longest side of one picture, still or frame.
+  minSide: 2, maxSide: 8192,
 };
 
 export const FORMATS = ["mp4", "webm"];
@@ -29,13 +31,33 @@ export function checkWidth(width: number, out: string[]): void {
     out.push(`width ${width} is outside ${lo} to ${hi}`);
 }
 
+// An aspect must be two positive numbers that make a picture whose
+// sides are both inside the limits at this width.
+export function checkAspect(aspect: [number, number] | undefined,
+  width: number, out: string[]): void {
+  if (!aspect) return;
+  const [a, b] = aspect, { minSide: lo, maxSide: hi } = LIMITS;
+  if (!(Number.isFinite(a) && Number.isFinite(b) && a > 0 && b > 0))
+    return void out.push(`aspect ${a}:${b} needs two positive numbers`);
+  if (!Number.isFinite(width)) return;
+  const [w, h] = sizeOf(width, aspect);
+  if (!(w >= lo && w <= hi && h >= lo && h <= hi))
+    out.push(`aspect ${a}:${b} at width ${width} makes ${w}x${h}; each ` +
+      `side must be ${lo} to ${hi}`);
+}
+
 export function checkShot(s: Shot, i: number, out: string[],
   hasLook?: (id: string) => boolean): void {
   const n = i + 1, { minShotSeconds: lo, maxShotSeconds: hi } = LIMITS;
   if (hasLook && !hasLook(s.look)) out.push(`no such look: ${s.look}`);
   if (!(s.seconds >= lo && s.seconds <= hi))
     out.push(`shot ${n} is ${s.seconds} s long; each shot is ${lo} to ${hi} s`);
+  if (s.lookStart !== undefined && !Number.isFinite(s.lookStart))
+    out.push(`shot ${n}: lookStart must be a number`);
   for (const t of s.tracks ?? []) {
+    for (const k of ["start", "end"] as const)
+      if (t[k] !== undefined && !Number.isFinite(t[k]))
+        out.push(`shot ${n} track ${t.param}: ${k} must be a number`);
     if (t.ease && !EASES.includes(t.ease))
       out.push(`shot ${n} track ${t.param}: no easing "${t.ease}"`);
     if (!Number.isFinite(t.from) || !Number.isFinite(t.to))

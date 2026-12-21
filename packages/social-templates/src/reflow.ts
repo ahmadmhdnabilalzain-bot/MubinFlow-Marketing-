@@ -11,6 +11,7 @@ import { checkBrand, mix, tokensOf, type Tokens } from "./colour";
 import { checkCopy, digitsFor, esc, fitPx } from "./fit";
 import { facesOf, stackOf } from "./fonts";
 import { fill } from "./page";
+import { visibleOf } from "./runs";
 import { REFLOW_AUDIT, REFLOW_CSS, REFLOW_FIT } from "./reflow-css";
 import { launch } from "./render";
 import { assertPictureTag } from "./tag";
@@ -74,7 +75,8 @@ const PICTURE_SHARE: Record<ReflowShape, number> = { "1:1": 0.44,
 const SIDE = new Set<ReflowShape>(["1.91:1", "16:9"]);
 const SIDE_PANEL = 0.56;
 
-const clamp = (v: number) => Math.min(1, Math.max(0, v));
+const clamp = (v: number) => Number.isFinite(v)
+  ? Math.min(1, Math.max(0, v)) : 0.5;
 const pct = (v: number) => Math.round(clamp(v) * 1000) / 10;
 
 function art(t: Tokens): string {
@@ -100,8 +102,8 @@ export function geometryOf(i: ReflowInput) {
   const panelW = side ? Math.round(w * SIDE_PANEL) : w;
   const lines = side ? 4 : i.shape === "4:3" ? 2 : 3;
   const max = side ? 60 : Math.min(84, Math.round(w * 0.072));
-  const hs = fitPx(i.copy.headline, { w: panelW - 2 * pad, lines, max,
-    min: 36 }, i.lang);
+  const hs = fitPx(visibleOf(i.copy.headline), { w: panelW - 2 * pad,
+    lines, max, min: 36 }, i.lang);
   const picH = Math.round(h * PICTURE_SHARE[i.shape]);
   return { w, h, side, pad, hs, pic: side ? 0 : picH,
     gap: Math.round(pad * 0.4),
@@ -123,8 +125,8 @@ function valuesOf(i: ReflowInput, t: Tokens, side: boolean) {
     ? `<span class="logo">${i.brand.logoSvg}</span>`
     : `<span class="wm">${esc(i.brand.name)}</span>`;
   const text = fill(TEXT, { brand: mark, kicker: d(c.kicker ?? ""),
-    headline: d(c.headline), body: d(c.body ?? ""), stat: d(c.stat ?? ""),
-    cta: d(c.cta ?? "") });
+    headline: d(visibleOf(c.headline)), body: d(c.body ?? ""),
+    stat: d(c.stat ?? ""), cta: d(c.cta ?? "") });
   const pic = `<div class="pic" style="${picture(i, t)}"></div>`;
   return { order: side ? text + pic : pic + text };
 }
@@ -139,7 +141,9 @@ function safeLogo(svg: string | undefined): void {
  * browser. Refuses what a family layout refuses: a bad brand, copy over
  * its limits, a picture tagged for another business. */
 export function reflowPage(i: ReflowInput): string {
-  checkBrand(i.brand); checkCopy(i.copy, i.lang); safeLogo(i.brand.logoSvg);
+  checkBrand(i.brand);
+  checkCopy({ ...i.copy, headline: visibleOf(i.copy.headline) }, i.lang);
+  safeLogo(i.brand.logoSvg);
   const t = tokensOf(i.brand), g = geometryOf(i), ar = i.lang === "ar";
   const f = i.focus ?? { x: 0.5, y: 0.5 };
   const fd = ar ? `${stackOf("kufi")},${stackOf("fraunces")}`
@@ -171,15 +175,16 @@ export async function reflowSlide(i: ReflowInput, out: string,
   const b = browser ?? await launch();
   try {
     const page = await b.newPage({ viewport: { width: w, height: h } });
-    await page.setContent(html, { waitUntil: "load" });
-    await page.evaluate(() => document.fonts.ready);
-    await page.evaluate(REFLOW_FIT);
-    const overflow = await page.evaluate(REFLOW_AUDIT) as string[];
-    const jpg = /\.jpe?g$/i.test(out);
-    await page.screenshot({ path: out, type: jpg ? "jpeg" : "png",
-      ...(jpg ? { quality: 93 } : {}) });
-    await page.close();
-    return { file: out, width: w, height: h, overflow, shape: i.shape };
+    try {
+      await page.setContent(html, { waitUntil: "load" });
+      await page.evaluate(() => document.fonts.ready);
+      await page.evaluate(REFLOW_FIT);
+      const overflow = await page.evaluate(REFLOW_AUDIT) as string[];
+      const jpg = /\.jpe?g$/i.test(out);
+      await page.screenshot({ path: out, type: jpg ? "jpeg" : "png",
+        ...(jpg ? { quality: 93 } : {}) });
+      return { file: out, width: w, height: h, overflow, shape: i.shape };
+    } finally { await page.close(); }
   } finally {
     if (!browser) await b.close();
   }

@@ -1,0 +1,87 @@
+review-cap-batch5: independent review of six merged capability units
+Date: 2026-12-20. Branch claude/w-review-cap-batch5. Reviewer did not
+write the code. Units: cm-vb-3d-path, cm-vb-fx-joins, cm-vb-data-batch,
+cm-vb-puppet, cm-vb-physics2d, cm-vb-diagram. Visuals not judged (4tr).
+
+Bugs found, each with a test that failed first, then the fix
+1. 3d-path: a camera key with no look-at (it uses the shot's lookAt), or
+   one that names an object, could sit exactly on that point and was not
+   refused; only a literal look-at array was checked. Now every key's
+   real aim is checked (validate.ts passes a resolver to pathRefusals).
+   tests/camera-path.test.ts: 2 new tests, failed before, pass after.
+2. data-batch: a placeholder named like an object property, such as
+   {{constructor}}, was filled from the row's prototype (a function) and
+   written into the film. Now only the row's own keys count. Also a row
+   value that is not text or a finite number (true, an object, NaN,
+   Infinity) is refused in words. tests/batch/batch.test.ts: 2 new
+   tests, failed before, pass after.
+3. puppet: (a) a joint min, max or rest that was not a number passed the
+   rig check and made every angle NaN; (b) a spring of any stiffness or
+   damping passed, and an unstable one cannot be worked out; limits now
+   stiffness 20000 and damping 100 (stable at 12 fps and up); (c) joint
+   ids such as constructor, toString, __proto__ took the object's own
+   members as matrices and angles; both tables are now plain lookups;
+   (d) a preset motion on a clip too short for it (wave under 22
+   frames) built key frames that do not rise and was accepted; the
+   component check now refuses it in words. tests/families/puppet/
+   review.test.ts: 6 tests, 4 failed before, all pass after (the other
+   two guard the stiffest allowed spring and a long enough clip).
+4. physics2d: bake.ts used a top-level await (RAPIER.init()). See
+   "Top-level await" below. Fixed: engine starts at import without
+   await, exported as engineReady; bake() before it is ready refuses in
+   words. Also the bake cache grew without limit over a batch; now at
+   most 16 configs, oldest dropped. tests/families/physics2d/
+   bundle.test.ts (2) failed before; bake.test.ts gains the cache test.
+No fault found in fx-joins or diagram (read all five joins, the layout,
+links and reveal order; their own tests and mutation checks hold).
+
+Top-level await (physics2d bake.ts) against the render bundler
+- src/page.ts builds the page script with esbuild format "iife", and
+  runtime.ts reaches every listed family through registry.ts. esbuild
+  refuses top-level await in iife: "Top-level await is currently not
+  supported with the iife output format" (same for cjs; esm builds).
+- Result: once the lead adds physics2d to families/index.ts, the old
+  bake.ts would stop bundleRuntime from building and break EVERY
+  render, not only physics2d. It worked in the unit's proof only because
+  that ran through tsx in Node and never built the page bundle.
+- After the fix the bundle builds with all four new families listed.
+  With them listed for my run only (file restored), tests/rendered.test.ts
+  for "ten icons", "six bouncy", the figure and the flow diagram: 35
+  passed, ten-icons case 4 runs of 4 passed.
+- Left for the lead (outside this scope, runtime.ts is shared): the page
+  starts the solver while it loads, and runtime.ts ready() does not yet
+  wait for it. bake.ts pushes engineReady onto globalThis.__studioWait.
+  One line in runtime.ts ready(): await Promise.all(
+  window.__studioWait ?? []). Until then a first frame asked in the
+  first milliseconds could find the solver not started and refuse
+  (clear message); it did not happen in 4 of 4 runs.
+- Performance, not changed: puppet's spring is solved from frame 0 on
+  each frame (cost grows with the frame number); fine at clip lengths
+  used (about 72 frames), slow beyond several hundred.
+
+Live proofs re-run (no model step, no paid call, USD 0)
+- 3d-path: proof.ts, 72 frames, 368.7 s. Mean change first to mid 0.186,
+  mid to last 0.220 (filed: same). Three different frame hashes. Stills,
+  mp4 and path-proof.json byte-identical to the filed ones.
+- data-batch: run.mts, five rows done, frames 90 each, bytes 36515,
+  31866, 43716, 30587, 31943 (filed: same); refusal run: no-city refused
+  with the same words. Only the seconds differ (24.1 s against 26.9 s).
+- puppet: run.mts with the family listed for the run only: 72 frames;
+  the five stills are byte-identical to the filed ones; mp4 87,262 bytes
+  (filed 87,226; encoder run to run), sheet.png 20,600 (filed 20,587).
+- physics2d: prove.ts (now awaits engineReady): one solver run, ten
+  bodies, lowest y 1666, highest 1503, last-five-frame move 0.06 px
+  (filed: same).
+- fx-joins and diagram: no standalone script; the rendered suites ran in
+  real Chromium instead (joins-fx-rendered 24 tests; diagram cases).
+  Filed outputs not regenerated.
+
+Package counts
+- studio: 1122 passed, 1 failed (tests/families.test.ts "are the eight
+  folders": known, the lead's registration), 552 skipped (rendered
+  suites, which need the families listed). With the four families listed
+  for a run: joins-fx, diagram, puppet, physics2d folders 131 passed;
+  rendered cases above passed.
+- three-d: 129 passed, 9 skipped, 0 failed.
+- tsc --noEmit: studio (both configs) and three-d clean.
+- check-lines: ok.

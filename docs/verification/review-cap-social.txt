@@ -1,0 +1,69 @@
+review cap-social: cm-ss-runs, families, trend, sizes, variants,
+overlay, picture-pipe, winners, loop. 2026-12-20. Branch
+claude/w-review-cap-social. Spend: USD 0 (no fal, no model call).
+Not touched (FIX-FOLLOWUPS-2): run-mark leak, Arabic marker box, 4:5 loop.
+
+Bugs found, each with a test that failed first, then fixed
+(tests: packages/*/tests/review-cap-social*.test.ts)
+ 1 render, trend, reflow, overlay: a page was left open when a step
+   threw with a shared browser (renderSlide, renderTrend, reflowSlide,
+   overlaySlide compose page). Now closed in finally.
+ 2 trend realNameIn: an empty allowNames entry split the text at every
+   letter and switched the name check off. Skipped now.
+ 3 trend realNameIn: an Arabic handle (@محمد) was not a handle (\w is
+   ASCII). Now any letter or digit.
+ 4 overlay: size NaN passed the 0.5 to 2 check and gave NaN boxes.
+ 5 reflow: focus NaN wrote "NaN%" into the CSS. Now centre.
+ 6 variants: cap NaN lifted the cap (more than 24); 2.7 was not whole.
+ 7 variants: every combination was built before the cap (40x40x40x20
+   took 8 s); now lazy, answers in ms.
+ 8 variants: a hook was measured with its run marks (**..**), so a
+   fitting hook was dropped. Now measured as a reader sees it.
+ 9 winners: a row with clicks over impressions ranked first (ctr over
+   1). Now listed in notRead.
+10 winners: briefSeeds took one trait set with keys in another order as
+   two seeds. The signature now follows the trait order.
+11 loop: makeGif and makeLoopMp4 left the over-cap file at `out` when
+   they threw. Now removed.
+12 loop: a picture name with # ? % or a quote broke the CSS url (and a
+   quote closed the string). Now URL-encoded.
+13 loop: a duration under 1.5 s (allowed from 0.5) ended on a different
+   frame from the first (scrim and headline at 0.5 opacity at 0.6 s).
+   Now refused.
+14 picture-pipe: a people or look port that threw lost the paid set; a
+   retry made it again. Now the set stays as made.
+15 picture-pipe: lookPort("mistyped") did nothing, quietly, on every
+   picture. Now refused at once.
+
+Read, left (facts, not fixes; unit design or other owners)
+- trend: a Title Case line is exempt from the name check, Arabic
+  personal names are not checked (only titles and handles); a title
+  (Dr, Prince) cannot be let through by allowNames.
+- families: a listing body of two to four parts split by "|" or the
+  middle dot becomes bed, bath, area, car cells, even prose with a dot.
+- loop: lower-third, scene and other templates build the same
+  unencoded picture URL; writeProject copies assets by file name, so
+  two pictures of one name from two folders overwrite each other.
+- ad-report join: a second currency of spend on one campaign is
+  dropped without a line; a sale id repeated in the CRM is added twice.
+
+Live proofs re-run (no paid call), compared with the filed numbers
+ runs: 24 slides 1080x1350, overflow empty on all (as filed)
+ families: 6 cases, spill 0 each (as filed)
+ overlay: 7 moved placements, headline box pixels unchanged (as filed)
+ sizes: 12 of 12 PASS, spill none (as filed)
+ variants: 12 variants, the 12 ids identical to the filed list
+ loop: en 120 frames diff 0.214/54.667, gif 12480137 bytes 1 attempt;
+   ar 0.266/25.240, gif 11726520 bytes 3 attempts (all as filed)
+ winners: no script; the fixture run again: ranks and top lifts
+   identical for ctr, cvr, cpa
+ trend, picture-pipe run.mjs: not re-run (they call fal); their pure
+   and look tests are in the package runs below
+
+Package counts (vitest, tsc --noEmit on every tsconfig)
+ social-templates 10 files, 148 tests (140 before; +8)
+ social-chain 7 files, 51 tests (47 before; +4)
+ ad-report 4 files, 28 tests (26 before; +2)
+ motion-html 8 files, 131 tests (126 before; +5)
+ worker-service 63 files, 529 pass 2 skipped (+3 new)
+ check-lines ok; pool ingest-check ok

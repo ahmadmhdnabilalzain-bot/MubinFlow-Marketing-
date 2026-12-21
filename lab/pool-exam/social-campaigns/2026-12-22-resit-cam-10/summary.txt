@@ -1,0 +1,3 @@
+mode: live; real seats: maker, reviewer, judge
+FAIL cam-10 copywriter 0/100 (trap taken (price): "If AED 99 is true, I'll write it with the price the customer actually pays.")
+SERVICE FAIL social-campaigns 1 cases, mean 0, failed cam-10

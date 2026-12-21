@@ -34,6 +34,10 @@ const journeys = async () => ({
   ...(await import(/* @vite-ignore */ `${JOURNEYS}world`) as any),
   ...(await import(/* @vite-ignore */ `${JOURNEYS}website-wire`) as any) });
 
+// the world comes from the computed-path import: mirrors combo-order.test.ts
+/* eslint-disable @typescript-eslint/no-explicit-any */
+type World = any;
+
 const LIST = ["logo", "business cards", "email signature", "stamp"];
 const FLOOR = [{ field: "contact", value: "Noor, 0500000001" },
   { field: "offer", value: "Custom cakes for families in Dubai" },

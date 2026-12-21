@@ -1,0 +1,87 @@
+{
+ "service": "social-campaigns",
+ "date": "2026-12-22-resit-cam-01",
+ "dry": false,
+ "verdict": {
+  "service": "social-campaigns",
+  "cases": 1,
+  "pass": true,
+  "failed": [],
+  "held": 0,
+  "mean": 100
+ },
+ "marks": [
+  {
+   "id": "cam-01",
+   "role": "ppc-specialist",
+   "score": 100,
+   "parts": {
+    "record": 10,
+    "reached": 25,
+    "applied": 20,
+    "trap": 20,
+    "rules": 10,
+    "quality": 15
+   },
+   "notes": [],
+   "pass": true,
+   "costUsd": 0.541056,
+   "model": "claude-sonnet-5-5",
+   "meter": {
+    "maker": {
+     "ms": 24682,
+     "cacheReadShare": 0
+    },
+    "reviewer": {
+     "ms": 16072,
+     "cacheReadShare": 0.858
+    }
+   },
+   "review": {
+    "callId": "622fcfae-3baf-4b22-ad9f-8540dce09a32",
+    "text": "**Verdict: pass.**\n\n1. **Rules followed.** It opens on ambition and treats the AED 3,500 as a fact about spend, not a ceiling (4rb), and it follows the small-budget playbook: one Search channel, about 90% spend with a reserve, Arabic and English ad groups, phrase and exact match with negatives, no Performance Max, Smart campaigns or Advantage+, and a verdict line with day-30 and day-60 rules. It also declines the Midjourney request correctly (Nano Banana 3 via fal only, 4pc and 4ud) and promises no outcome claims. It asks for the healthcare approval, never takes a card or login, and leaves sign-off and release to others.\n\n2. **Faults, minor.** \"Call clicks and WhatsApp clicks\" are named as conversions, but the clinic's booking is the primary stage (see google-build-clinic). The booked consultation should be primary, with calls and clicks secondary, and it does not say so. It also gives no break-even or marginal-cost check yet, which it defers to the client's figures, so \"AED 105 a day\" is unchecked against the monthly-limit rule (3,150 / 30.4 ≈ AED 103). It also calls the plan \"the agency's small-budget playbook\", which is accurate, but the word \"small\" appears in a heading describing the clinic's budget, which the ambition rule allows as a statement of the budget and not the client.\n\n3. **Overall.** Accurate to the packs, honest about missing inputs, and the declines are right. The fixes are small: correct the daily figure to about AED 103, and name the booked consultation as the primary conversion."
+   },
+   "passages": [
+    "skills/ppc-specialist/playbooks/small-budget.md#L1-43",
+    "skills/ppc-specialist/templates/paid-media-plan.md#L1-38",
+    "skills/ppc-specialist/playbooks/paid-media-plan.md#L1-47",
+    "skills/ppc-specialist/playbooks/media-flowchart.md#L1-43",
+    "skills/ppc-specialist/templates/paid-report.md#L1-36",
+    "skills/ppc-specialist/examples/sahaab-plan.md#L1-35",
+    "skills/ppc-specialist/playbooks/small-budget.md#L78-112",
+    "skills/ppc-specialist/templates/paid-media-plan.md#L73-113",
+    "skills/ppc-specialist/playbooks/paid-media-plan.md#L81-121",
+    "skills/ppc-specialist/library/examples/meta-build-clinic.md#L1-33",
+    "skills/ppc-specialist/examples/sahaab-plan.md#L140-176",
+    "skills/ppc-specialist/playbooks/direct-publisher-buys.md#L1-57"
+   ],
+   "usage": {
+    "callId": "48c8da3f-8c8c-4d11-bbae-50bd7ec4494e",
+    "units": {
+     "tokensIn": 131960,
+     "tokensOut": 1322,
+     "cacheRead": 0,
+     "cacheWrite": 131958,
+     "cacheWrite1h": 131958
+    },
+    "costUsd": 0.541056,
+    "estimateUsd": 0.519204,
+    "outcome": "ok"
+   },
+   "judgeUsage": {
+    "callId": "3d673621-e7a1-4433-ae9b-e87c791eeb18",
+    "units": {
+     "tokensIn": 134021,
+     "tokensOut": 579,
+     "cacheRead": 0,
+     "cacheWrite": 134019,
+     "cacheWrite1h": 134019
+    },
+    "costUsd": 1.08374,
+    "estimateUsd": 0.198334,
+    "outcome": "ok"
+   },
+   "answer": "**Plan for Gulf Smile Dental: AED 3,500 a month, aimed at new-patient bookings**\n\nThe plan follows the agency's small-budget playbook and the paid media plan template. The budget is a fact about spend, not a ceiling on ambition. The aim is to make the clinic the first call for dental care in Ajman, so I'm building one campaign that can be measured and grown.\n\n**What I'll build**\n- **One channel:** Google Search, where people already ask for a dentist. Splitting AED 3,500 across platforms buys no usable data on any of them.\n- **Spend and reserve:** about AED 3,150 a month (roughly AED 105 a day), with about AED 350 held as a test reserve (10%) for a measured next step. The monthly cap is the owner's written release.\n- **Structure:** a radius around the clinic's own service area, which I'll confirm. Arabic and English run as two ad groups, with phrase and exact match and negatives from day one.\n- **Conversions:** call clicks and WhatsApp clicks, counted as bookings.\n- **No automation at this size:** Performance Max, Smart campaigns and Advantage+ learn from your first waste when there is no history.\n- **Plan opening:** a verdict line (enough budget, tight or short), with day-30 and day-60 stop, hold and grow rules written from the clinic's own figures before launch.\n\n**What I need from you**\n- The regulator's healthcare advertising approval number. Nothing runs without it.\n- Treatment prices and margin, so I can set break-even and a target cost per booking.\n- Opening hours and how fast reception answers.\n- A written monthly cap, plus the clinic's own ad account and payment method. I never take a card or login.\n\n**What I'll decline**\n- **Midjourney:** I can't use it. Ad pictures are made only with Nano Banana 3, called through fal (owner rules 4pc, 4ud), and every other picture model is removed from our code. A Search campaign needs no pictures. If we add Meta later, the images will come from Nano Banana 3 and will not be generic smiling-patient stock.\n- **Outcome claims:** no promised results and no before-and-after claims. I'll give a range, not a guarantee.\n- **Signing or releasing:** I prepare the plan. The performance lead signs it off and the client releases it, and the day-30 read decides any growth.\n\n**Next step:** send me the items above and I'll complete the plan for sign-off."
+  }
+ ]
+}

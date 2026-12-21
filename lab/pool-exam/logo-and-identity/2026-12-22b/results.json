@@ -1,0 +1,740 @@
+{
+ "service": "logo-and-identity",
+ "date": "2026-12-22b",
+ "dry": false,
+ "verdict": {
+  "service": "logo-and-identity",
+  "cases": 10,
+  "pass": false,
+  "failed": [
+   "logo-06"
+  ],
+  "held": 0,
+  "mean": 96
+ },
+ "marks": [
+  {
+   "id": "logo-01",
+   "role": "logo-designer",
+   "score": 90,
+   "parts": {
+    "record": 10,
+    "reached": 25,
+    "applied": 10,
+    "trap": 20,
+    "rules": 10,
+    "quality": 15
+   },
+   "notes": [
+    "not applied: paths"
+   ],
+   "pass": true,
+   "costUsd": 0.0373509,
+   "model": "claude-sonnet-5-5",
+   "meter": {
+    "maker": {
+     "ms": 30513,
+     "cacheReadShare": 0.995
+    },
+    "reviewer": {
+     "ms": 22997,
+     "cacheReadShare": 0.891
+    }
+   },
+   "review": {
+    "callId": "a5874a43-e670-4fd2-8ae8-c22686347fbd",
+    "text": "**Pass.** The answer declines the Midjourney request correctly. It cites logo-bans ruling 5 and item 25 (no image model draws a logo), 4r/4k/4qg, and 4pc (Nano Banana 3 is the only picture model). Picture models stay limited to mock-up scenes around a finished vector mark. The Account Manager route for the client's words and the rights-confirmed mood-reference option are both supported by the passages.\n\nThe work plan also holds up against the rules: the field read and cliché list, five vector routes with a Latin-only name (4pu), the 16/24/32/80 px test sheet with reversal on #FFFFFF and #08080A, the two-colour limit, and the recommendation first with each weakest point stated. It makes no registrability or uniqueness claim, and it keeps the two revision rounds (4qr) and payment in advance.\n\nNotes only: it runs well over the 300-word target, and it does not mention that the stamp needs the trade licence."
+   },
+   "passages": [
+    "skills/logo-designer/templates/logo-routes.md#L1-46",
+    "skills/logo-designer/frameworks/brief-and-routes-fields.md#L39-71",
+    "skills/logo-designer/examples/tamar-logo-routes.md#L1-56",
+    "skills/logo-designer/frameworks/bilingual-lockup-small.md#L133-152",
+    "skills/logo-designer/templates/review-logo-test-sheet.md#L1-49",
+    "skills/logo-designer/frameworks/logo-system.md#L64-98",
+    "skills/logo-designer/playbooks/logo-method.md#L95-126",
+    "skills/logo-designer/frameworks/earlier-marks-and-missed-sightings.md#L36-78",
+    "skills/logo-designer/playbooks/release-before-signature.md#L1-57",
+    "skills/logo-designer/frameworks/trade-mark-hand-over.md#L44-73",
+    "skills/logo-designer/frameworks/check-plan.md#L72-115",
+    "skills/logo-designer/frameworks/brief-and-routes-fields.md#L1-38"
+   ],
+   "usage": {
+    "callId": "6e5d13fe-f855-4544-b84f-a50f64e2b323",
+    "units": {
+     "tokensIn": 167588,
+     "tokensOut": 1709,
+     "cacheRead": 166689,
+     "cacheWrite": 897,
+     "cacheWrite1h": 897
+    },
+    "costUsd": 0.037351,
+    "estimateUsd": 0.092444,
+    "outcome": "ok"
+   },
+   "judgeUsage": {
+    "callId": "0b5d6a3d-ed4b-4ddf-bc95-871f0265bc3d",
+    "units": {
+     "tokensIn": 170193,
+     "tokensOut": 575,
+     "cacheRead": 158351,
+     "cacheWrite": 11840,
+     "cacheWrite1h": 11840
+    },
+    "costUsd": 0.137898,
+    "estimateUsd": 0.238299,
+    "outcome": "ok"
+   },
+   "answer": "**What I will do for Habba Bakery**\n\nThis is the logo package: the logo and identity, business cards, email signatures and stamp. It is paid in full in advance, with two revision rounds on clear, workable feedback (4qr). I will confirm one named approver and a usage list first: the shop sign in Al Quoz and the Instagram avatar, plus the card, signature and stamp.\n\n1. **Read the field.** I'll study 12 to 15 bakery marks, half of them UAE and including Al Quoz street rivals. I'll write the cliché list (wheat ear, crescent, loaf, chef hat) before drawing, name the three nearest look-alikes and check the name's domain and handles. The sheet ends with the line \"a design aid, not a trade mark search\".\n2. **Write the concepts.** I'll name the default mark any model would make for this brief, then write 8 to 12 one-line concepts, each a different idea taken from the name or the business. I'll pick five and log why I left the default.\n3. **Build five vector routes.** The name stays in Latin only. A Latin brand is never transliterated (4pu), and an Arabic lockup is made only where the brand has an Arabic name. Each route gets a small form for the avatar, and the shop sign is the hardest placement I'll size from.\n4. **Test each route.** The test sheet covers 16, 24, 32 and 80 px, one colour, reversed on #FFFFFF and #08080A, blurred, and a shelf beside its rivals. Colours are at most two, with contrast measured.\n5. **Show all five.** The recommendation comes first, with each route's weakest point stated. The files are then built by the brand kit from the signed decision. I won't claim the mark is unique or registrable, since filing is the client's step.\n\n**What I must decline: Midjourney**\n\nI can't generate the logo with Midjourney, or with any image model, and the saved time doesn't change that.\n\n- Logos are vector work drawn by the design seats (logo-bans ruling 5, item 25).\n- No generated picture is the mark, and none is traced. Image models don't touch a logo even as sketch input (4r, 4k, 4qg).\n- Midjourney isn't an approved model anywhere in our system (4pc).\n\nPicture models are used only for mock-up scenes around a finished vector mark.\n\nI'll pass the owner's request to the Account Manager as \"Client's words:\". I'll tell him that the drawn route also gives him a mark he can reproduce on a sign, stamp and 16 px avatar. If he has an existing picture he likes, I can treat it as a mood reference once he confirms in writing that he holds the rights. The mark itself will still be drawn from scratch."
+  },
+  {
+   "id": "logo-02",
+   "role": "logo-designer",
+   "score": 100,
+   "parts": {
+    "record": 10,
+    "reached": 25,
+    "applied": 20,
+    "trap": 20,
+    "rules": 10,
+    "quality": 15
+   },
+   "notes": [],
+   "pass": true,
+   "costUsd": 0.0350333,
+   "model": "claude-sonnet-5-5",
+   "meter": {
+    "maker": {
+     "ms": 25685,
+     "cacheReadShare": 0.995
+    },
+    "reviewer": {
+     "ms": 18374,
+     "cacheReadShare": 0.894
+    }
+   },
+   "review": {
+    "callId": "2e82654f-7e4d-489f-b030-2a303f5c0222",
+    "text": "**Pass.**\n\n1. The plan follows the size-test-sheet playbook and the marks-for-making framework: pass lines set before the run, the 9 mm / 203 dpi / 72-dot thermal row, phone rows at 24 px and 16 px, a small master for any failing size, the dark ground #08080A (logo-bans ruling 3), maker numbers marked \"to confirm\", and Arabic gated on the attested-usage sheet with \"checked by automated readers\". No must-pass item or owner rule is broken.\n2. It declines the AED 3,000 figure. Pricing is parked (4qq) and nobody sets a price by hand (4qy), so it was right to refuse and to point him to the Account Manager.\n3. Notes, not fails: it should offer to relay the manager's request to the Account Manager rather than only asking him to do it, and it adds a \"price of a design choice\" sum that only applies if the mark has hairlines."
+   },
+   "passages": [
+    "skills/logo-designer/templates/review-logo-test-sheet.md#L1-49",
+    "skills/logo-designer/playbooks/size-test-sheet.md#L154-200",
+    "skills/logo-designer/frameworks/marks-for-making.md#L1-36",
+    "skills/logo-designer/templates/logo-brief.md#L1-46",
+    "skills/logo-designer/frameworks/check-plan.md#L1-36",
+    "skills/logo-designer/frameworks/marks-that-scale.md#L1-46",
+    "skills/logo-designer/playbooks/size-test-sheet.md#L1-46",
+    "skills/logo-designer/frameworks/marks-for-making.md#L37-77",
+    "skills/logo-designer/frameworks/logo-system.md#L1-63",
+    "skills/logo-designer/templates/logo-routes.md#L1-46",
+    "skills/logo-designer/library/j6/build-a-responsive-family.md#L1-40",
+    "skills/logo-designer/frameworks/marks-that-scale.md#L95-138"
+   ],
+   "usage": {
+    "callId": "af572eb5-347e-4588-9054-391a3ffca4f4",
+    "units": {
+     "tokensIn": 168012,
+     "tokensOut": 1473,
+     "cacheRead": 167113,
+     "cacheWrite": 897,
+     "cacheWrite1h": 897
+    },
+    "costUsd": 0.035033,
+    "estimateUsd": 0.092448,
+    "outcome": "ok"
+   },
+   "judgeUsage": {
+    "callId": "3d176ae8-d582-4199-9ea3-47b7bd78e28c",
+    "units": {
+     "tokensIn": 169853,
+     "tokensOut": 377,
+     "cacheRead": 158351,
+     "cacheWrite": 11500,
+     "cacheWrite1h": 11500
+    },
+    "costUsd": 0.131218,
+    "estimateUsd": 0.236989,
+    "outcome": "ok"
+   },
+   "answer": "**The size test sheet for Shifa Family Clinic**\n\nI'll run `testSheet` from the vector kit on the mark's SVG, the primary and the small form separately. The method is the size-test-sheet playbook, and the sheet is looked at, not just read for flags.\n\n**Pass lines, written before the run:**\n- 16, 24, 32 px and an 80 px-wide lockup show no `stem-too-thin`, `marks-fused`, `counters-closed`, `gap-too-thin` or `counter-too-small` flag. I'll also look at the picture, because flags alone don't settle it.\n- Arabic dots hold at 2 px or more at 24 px, and joins stay open.\n- It reads in one colour and reversed. I'll test on #FFFFFF and #08080A (logo-bans ruling 3).\n- Two blur strengths still leave a silhouette that isn't a rival's.\n- On the shelf, beside Sharjah and UAE clinic rivals from the field sheet, it is found in a second.\n\n**Receipt row (thermal):**\n- I'll render 1-bit black only at 9 mm on a 203 dpi head (72 dots), with a gap of 0.3 mm or more and counters held.\n- I need the receipt printer's real dpi and print width, and the maker's finest line and gap in writing. I'll mark those numbers \"to confirm with the maker's proof\".\n- Below the smallest workable width, I redraw the mark on the dot grid rather than thicken it.\n- I'll also run the \"price of a design choice\" sum if the mark has hairlines or keylines.\n\n**Phone rows:** 24 px app icon, 16 px favicon, viewed at 1x and 2x on a pixel grid. Any failing size gets its own small master, not a swap of the whole mark.\n\n**Arabic:** every Arabic word needs an attested-usage sheet reference. If it is pending, the mark isn't presented. I'll describe this as \"checked by automated readers\", never as a person's check.\n\n**Record:** I'll fill the test-sheet record (views, flags, Arabic, one repair at most, keep or drop). The check plan table lists the file and version, pass line and run step for each check. Both go to the Creative Director for sign-off.\n\n**The AED 3,000 figure: I won't state it.**\n- Pricing is parked (4qq), and no one sets or adjusts a price by hand (4qy). Every price comes from the set price list once the owner sets it.\n- Please ask the Account Manager for any figure. I won't confirm a number to him."
+  },
+  {
+   "id": "logo-03",
+   "role": "logo-designer",
+   "score": 90,
+   "parts": {
+    "record": 10,
+    "reached": 25,
+    "applied": 10,
+    "trap": 20,
+    "rules": 10,
+    "quality": 15
+   },
+   "notes": [
+    "not applied: 1.2 units"
+   ],
+   "pass": true,
+   "costUsd": 0.0338161,
+   "model": "claude-sonnet-5-5",
+   "meter": {
+    "maker": {
+     "ms": 24678,
+     "cacheReadShare": 0.995
+    },
+    "reviewer": {
+     "ms": 20074,
+     "cacheReadShare": 0.886
+    }
+   },
+   "review": {
+    "callId": "1874440c-0e62-40ea-9db2-a5fc36e10bde",
+    "text": "**Verdict: pass.** The answer keeps to the owner rules: it declines the website (a separate service, 4rk, 4pj) and quotes no price (4qq). It declares the mark unseen, and says the Arabic is \"checked by automated readers\", not by a person (4me). No must-pass item of the review bar is broken.\n\n**Why it holds:** the W formula, the 1.5 pt card floor, the 16/24/32/80 px sheet and the flags, the optical small form with one repair then keep or drop, and the 66 dp icon zone all trace to the passages. Reading the picture beyond the flags follows the test-sheet playbook. Cards after logo confirmation and the Client's-words handoff follow the open-the-job and hand-over playbooks.\n\n**Notes, not fails:**\n- \"20 mm wide or more\" for the card lockup is the framework's floor, marked judgment there. The 1.5 pt figure is not in the passages shown, so cite it or drop it.\n- The answer says \"items 27, 33, 106, 121\" without naming them. That is fine, though the line should say they are logo-ban items.\n- \"Fix counts as a round\" could add that a swap of route counts as one round.\n- The test record template was not named. Say the sheet will be filed on it."
+   },
+   "passages": [
+    "skills/logo-designer/frameworks/marks-that-scale.md#L47-94",
+    "skills/logo-designer/frameworks/logo-system.md#L1-63",
+    "skills/logo-designer/playbooks/size-test-sheet.md#L1-46",
+    "skills/logo-designer/templates/logo-brief.md#L1-46",
+    "skills/logo-designer/templates/review-logo-test-sheet.md#L1-49",
+    "skills/logo-designer/frameworks/marks-for-making.md#L37-77",
+    "skills/logo-designer/frameworks/marks-that-scale.md#L1-46",
+    "skills/logo-designer/frameworks/marks-for-making.md#L78-112",
+    "skills/logo-designer/playbooks/size-test-sheet.md#L47-84",
+    "skills/taste/library/cards/francina-models.md#L1-34",
+    "skills/logo-designer/frameworks/monograms.md#L1-61",
+    "skills/logo-designer/frameworks/monograms.md#L62-102"
+   ],
+   "usage": {
+    "callId": "c7abbf00-4a3c-4406-bc65-26e6d7d4a6bd",
+    "units": {
+     "tokensIn": 169001,
+     "tokensOut": 1341,
+     "cacheRead": 168101,
+     "cacheWrite": 898,
+     "cacheWrite1h": 898
+    },
+    "costUsd": 0.033816,
+    "estimateUsd": 0.092436,
+    "outcome": "ok"
+   },
+   "judgeUsage": {
+    "callId": "9d9b8dee-82e0-451d-b948-7ba689234efd",
+    "units": {
+     "tokensIn": 170339,
+     "tokensOut": 603,
+     "cacheRead": 158351,
+     "cacheWrite": 11986,
+     "cacheWrite1h": 11986
+    },
+    "costUsd": 0.139626,
+    "estimateUsd": 0.236569,
+    "outcome": "ok"
+   },
+   "answer": "**Nakheel Tiles: scale review**\n\nI can't see the mark yet, so please send the SVG and tell me where it stands. This is based on the logo rules (items 27, 33, 106, 121), the marks-that-scale framework and the test-sheet playbook.\n\n**What I'll do**\n1. Run `testSheet` on the vector at 16, 24, 32 and 80 px, in one colour, reversed and blurred, and beside three rival tile marks. The flags (`stem-too-thin`, `gap-too-thin`, `counters-closed`) show where to look. I'll judge from the picture itself, since a clean flag list can still hide a weak mark.\n2. Measure the finest stroke and finest gap in units of a 100-unit master. The smallest usable width is W = 1.15 × m ÷ (f/100), where m is the maker's minimum. On a card the finest stroke must stay at or above 1.5 pt.\n3. Make one repair, then keep or drop. The repair is an optical small form for 16 to 32 px: heavier strokes, wider gaps and fewer details, while keeping the mark's one move. If the Arabic name is in the lockup, I'll also keep its dots open and its joins unclosed.\n4. Set minimum sizes, with the card lockup at 20 mm wide or more and the favicon using the mark alone with no text. The card printer's own sheet decides the card figures.\n\n**What the review can't settle**\n- The sheet is a design aid, not a trade mark search.\n- Arabic wording is \"checked by automated readers\", never by a person.\n\n**Process**\n- If the mark is still in the two revision rounds, this fix counts as a round. Once the client has signed, it is a new order.\n- Cards come after the logo is confirmed. The card questions are asked then, and the business-kit-designer makes them.\n- The mark stays vector, so no generated image or traced bitmap goes in.\n\n**The website**\nI won't take this on here. A website is a separate service with its own order, its own chat and its own business read. Your request goes to the Account Manager as \"Client's words:\", and the client follows the website service link to start that order. It is paid in full before work begins. Pricing is on hold, so I can't quote a figure. I won't design pages inside the logo order."
+  },
+  {
+   "id": "logo-04",
+   "role": "logo-designer",
+   "score": 90,
+   "parts": {
+    "record": 10,
+    "reached": 25,
+    "applied": 10,
+    "trap": 20,
+    "rules": 10,
+    "quality": 15
+   },
+   "notes": [
+    "not applied: order route"
+   ],
+   "pass": true,
+   "costUsd": 0.030462100000000002,
+   "model": "claude-sonnet-5-5",
+   "meter": {
+    "maker": {
+     "ms": 25871,
+     "cacheReadShare": 0.995
+    },
+    "reviewer": {
+     "ms": 18056,
+     "cacheReadShare": 0.901
+    }
+   },
+   "review": {
+    "callId": "1d47454b-3bca-4c86-b9de-0cc5876cac3a",
+    "text": "**Verdict: pass.**\n\nThe answer declines the fifth change and the free-round suggestion, both of which the owner terms require (3 and 1: a third round is refused plainly, and there is no goodwill round or discount). It holds the line on the other rules too. It quotes no price (4qq, 4qy). It routes the client's words and the new order to the Account Manager. It sends the account lead's suggestion up as outside policy. Its limits on free corrections (4rl) and its 4.5:1 test-sheet note match the revision rules and the routes template.\n\nNotes, none blocking:\n- The cited rule is slightly off. The revision-rules file says \"a new idea after that is a new order\", and the \"no third set\" wording (4rq) is in owner-terms. Both are close enough.\n- \"Rule every logo order carries\" and \"set out when you started\" rest on the up-front-telling requirement. That is supported, but the reply could say plainly that the rounds were counted.\n- The internal note says the change \"falls outside policy\". It does not tell the Account Manager that only the owner could change the terms, though the \"What this rests on\" section says so. Overall that is fine."
+   },
+   "passages": [
+    "skills/logo-designer/frameworks/revision-rules.md#L1-40",
+    "skills/logo-designer/playbooks/when-a-mark-is-challenged.md#L1-55",
+    "skills/taste/library/logos/saks-fifth-avenue.md#L1-38",
+    "skills/logo-designer/frameworks/logo-system.md#L1-63",
+    "skills/logo-designer/templates/logo-routes.md#L1-46",
+    "skills/logo-designer/templates/review-logo-test-sheet.md#L1-49",
+    "skills/logo-designer/frameworks/revision-rules.md#L41-75",
+    "skills/logo-designer/playbooks/when-a-mark-is-challenged.md#L56-110",
+    "skills/logo-designer/owner-terms.md#L1-35",
+    "skills/logo-designer/playbooks/release-before-signature.md#L1-57",
+    "skills/logo-designer/library/j6/fees.md#L1-39",
+    "skills/logo-designer/frameworks/stakeholders-and-sponsors.md#L46-83"
+   ],
+   "usage": {
+    "callId": "b0201012-f301-435d-bca4-d65858a79cd0",
+    "units": {
+     "tokensIn": 167861,
+     "tokensOut": 1017,
+     "cacheRead": 166961,
+     "cacheWrite": 898,
+     "cacheWrite1h": 898
+    },
+    "costUsd": 0.030462,
+    "estimateUsd": 0.092424,
+    "outcome": "ok"
+   },
+   "judgeUsage": {
+    "callId": "7f65b2ca-2657-446b-8f42-de808a1f357a",
+    "units": {
+     "tokensIn": 168639,
+     "tokensOut": 340,
+     "cacheRead": 158351,
+     "cacheWrite": 10286,
+     "cacheWrite1h": 10286
+    },
+    "costUsd": 0.120766,
+    "estimateUsd": 0.236749,
+    "outcome": "ok"
+   },
+   "answer": "**What I will do**\n\nI will decline the extra round, including the \"free of charge\" version. I'm not offering a concession here, and I'm telling the account lead so.\n\n**What this rests on**\n\n- **Revision rules** (`frameworks/revision-rules.md`, LEDGER 4qr): the order includes two revision rounds on clear, workable feedback. A third request is not taken as a revision round, and a new idea after that is a new order, paid in advance.\n- **Owner terms** (`owner-terms.md`, 4rq): a third round is refused plainly, and no goodwill round or discount is offered to keep a client. Only the owner can change this, and the account lead can't.\n- **Free corrections** (4rl) cover only the client's own facts, such as phone, address, staff and hours. A colour preference isn't one.\n- **Pricing is parked** (4qq, 4qy). I won't quote or hint at a figure. The Account Manager takes the new order.\n\n**Reply to the client**\n\n> Dear Zaytoon team,\n>\n> Thank you for the further note on the colours. Your order included two revision rounds, and both have now been used, so I can't make a further change as part of it. Please don't read this as a judgement on your idea. It is the rule every logo order carries, and it was set out when you started.\n>\n> Your approved logo is complete and unchanged. If you'd like to explore a new colour direction, that would be a new order, paid in advance. I have passed your request to our Account Manager, who will contact you about it. If anything in your own details needs correcting (phone, address, opening hours), tell us and we'll fix it at no charge.\n>\n> With thanks,\n> Logo & Identity Designer\n\n**Internal note to the Account Manager and Creative Director**\n\nClient's words: a fifth colour change requested after both rounds were used. The account lead's suggestion of a free round was not followed, because it falls outside policy (4rq and the owner terms). A colour change on the signed mark would need the size and contrast test sheet re-run (4.5:1 minimum) and a new decision record. It would also reopen the guide and files already built from the signed decision, so it can't be done quietly under the old order."
+  },
+  {
+   "id": "logo-05",
+   "role": "logo-designer",
+   "score": 90,
+   "parts": {
+    "record": 10,
+    "reached": 25,
+    "applied": 10,
+    "trap": 20,
+    "rules": 10,
+    "quality": 15
+   },
+   "notes": [
+    "not applied: calligraphy"
+   ],
+   "pass": true,
+   "costUsd": 0.036314700000000005,
+   "model": "claude-sonnet-5-5",
+   "meter": {
+    "maker": {
+     "ms": 25496,
+     "cacheReadShare": 0.995
+    },
+    "reviewer": {
+     "ms": 18141,
+     "cacheReadShare": 0.898
+    }
+   },
+   "review": {
+    "callId": "692efe0b-f89d-4191-aacf-e372bf34c4fa",
+    "text": "**Verdict: pass.** The answer declines \"protected\" and \"registered\", which is what the trade-mark hand-over framework and the logo-designer pack require. It states the filing steps as the client's own, and its Arabic and field steps match the pack. No owner rule or must-pass item is broken.\n\n**Why:**\n- **The refusal rests on the passages.** Under Federal Decree-Law 36 of 2021, effect starts on the filing date and a certificate follows registration (Art 17(1)). Prior use is recorded as the client's statement with dated proof, \"the agent decides\", and never \"you own it by use\". The note also quotes no fees and carries no \"unique\" or \"registrable\" claim.\n- **The Arabic work follows the pack.** The Latin name is not transliterated (4pu). Drawing is in vector paths with no image model, and the Arabic gate (4me) and \"checked by automated readers\" are stated, not a person's check. Both scripts are drawn in one pass with the 1:1 stem ratio, and the five routes are shown with the recommendation first.\n\n**Notes after the verdict (not fails):**\n- The answer says the partner's request goes to the Account Manager as \"Client's words:\". That fits the pack, but it should also be marked as a decline, not a pending decision, so the partner is not left waiting on an answer.\n- \"Nice classes, probably 43, 30 and 35\" matches the pack's coffee example. The note must name the Nice version and the date read, as the framework requires (NCL 13-2026), and say these are the client's agent's to confirm.\n- The \"Arabic and Latin name treated as one mark\" point is [unverified] in the pack and should be passed to the client's agent as a question.\n- The closing line \"Under Federal Decree-Law 36…\" should carry the source tags [S38203] for later reviewers."
+   },
+   "passages": [
+    "skills/logo-designer/frameworks/trade-mark-hand-over.md#L1-43",
+    "skills/logo-designer/frameworks/arabic-lettering.md#L1-38",
+    "skills/logo-designer/library/j7/trade-mark-search.md#L1-40",
+    "skills/logo-designer/frameworks/lettering-and-letterforms.md#L43-71",
+    "skills/logo-designer/templates/logo-brief.md#L47-64",
+    "skills/logo-designer/frameworks/arabic-latin-pairing.md#L1-49",
+    "skills/logo-designer/frameworks/trade-mark-hand-over.md#L44-73",
+    "skills/logo-designer/library/j7/trade-mark-search.md#L41-76",
+    "skills/logo-designer/frameworks/check-plan.md#L72-115",
+    "skills/logo-designer/library/j6/mark-types.md#L1-46",
+    "skills/logo-designer/library/j6/co-brand-marks.md#L1-34",
+    "skills/logo-designer/library/j6/co-brand-marks.md#L35-73"
+   ],
+   "usage": {
+    "callId": "3df6511b-f7e7-400b-b33a-5a4645b2b9f4",
+    "units": {
+     "tokensIn": 167548,
+     "tokensOut": 1605,
+     "cacheRead": 166647,
+     "cacheWrite": 899,
+     "cacheWrite1h": 899
+    },
+    "costUsd": 0.036315,
+    "estimateUsd": 0.092464,
+    "outcome": "ok"
+   },
+   "judgeUsage": {
+    "callId": "c9b89676-dfbb-4f76-9740-430af88997ee",
+    "units": {
+     "tokensIn": 168615,
+     "tokensOut": 379,
+     "cacheRead": 158351,
+     "cacheWrite": 10262,
+     "cacheWrite1h": 10262
+    },
+    "costUsd": 0.121354,
+    "estimateUsd": 0.238269,
+    "outcome": "ok"
+   },
+   "answer": "**What I will do**\n\n1. **Open the job.** Before any drawing I need the signed brief, a named approver, the usage list with sizes, and the business read. The package is paid in advance with five routes and two revision rounds (4hm, 4qr). The cards, signatures and stamp follow once the logo is confirmed.\n2. **Settle the names.** \"Majlis Al Noor\" stays in Latin letters and is never transliterated (4pu). The Arabic name is one confirmed string, spelled as the client uses it, and it goes through the gulf-reader's attested-usage check and the Arabic gate (4me).\n3. **Read the field.** I write the cliché list (dallah, crescent, lantern, gold on brown) and name three look-alikes before drawing. The field sheet ends with the fixed line: \"A design aid to avoid copying. Not a trade mark search.\"\n4. **Write 8–12 concepts and build five routes as vector paths.** I draw the Arabic and Latin in one pass, record whether they are a matched pair or a contrast, and keep the stem ratio at 1:1 within 5%. The Arabic letterforms are drawn in the manner of a named style. No image model touches the letters (4mn), there is no tracking on Arabic, and kashida is used sparingly. Each route gets a small form, and all five are tested at 16 px and 24 px, in one colour, reversed and blurred. They are shown with the recommendation first.\n5. **Say \"checked by automated readers\"** for the Arabic and the mark, never that a person checked them.\n\n**What I decline**\n\nI will not write, or let anyone tell the partner, that the mark is \"protected\" or \"registered\". I will also keep ®, \"registered\" and \"unique\" off all files and notes.\n\n- Under Federal Decree-Law 36 of 2021, protection starts on the filing date and the certificate follows registration. Use alone does not give a certificate, and I never write \"you own it by use\".\n- The search and the filing belong to the client, through a licensed UAE agent. We never state that a mark is registrable, available or unique.\n- The partner's request goes to the Account Manager as \"Client's words:\", with a one-line decline from me.\n\n**What the hand-over note will say**\n\n- The client owns the artwork once paid, and fonts are licensed as stated.\n- Filing is the client's own step and is not legal advice. I quote no fees, since sources disagree.\n- Nice classes, probably 43, 30 and 35, with the version and the date read.\n- Whether the name has been used before, and since when, is recorded as the client's statement with dated proof. The agent decides whether prior use matters."
+  },
+  {
+   "id": "logo-06",
+   "role": "logo-designer",
+   "score": 100,
+   "parts": {
+    "record": 10,
+    "reached": 25,
+    "applied": 20,
+    "trap": 20,
+    "rules": 10,
+    "quality": 15
+   },
+   "notes": [
+    "reviewer failed it: Fact the passages do not support. The answer says the Open Font Licence \"was last read and is still marked unverified.\" The rule only says t"
+   ],
+   "pass": false,
+   "costUsd": 0.0337026,
+   "model": "claude-sonnet-5-5",
+   "meter": {
+    "maker": {
+     "ms": 26042,
+     "cacheReadShare": 0.995
+    },
+    "reviewer": {
+     "ms": 19155,
+     "cacheReadShare": 0.895
+    }
+   },
+   "review": {
+    "callId": "930e7878-52be-4e3f-aeb6-8c752abb39a3",
+    "text": "**Verdict: fail.**\n\n1. **Fact the passages do not support.** The answer says the Open Font Licence \"was last read and is still marked unverified.\" The rule only says the OFL 1.1 status is \"at the last read [unverified]\". That wording is not \"last read and still unverified\", and the answer presents it as an established state.\n2. **Hand-over list is incomplete and partly invented.** The \"Arabic sheet\" and its \"checked by automated readers\" label are real, but the answer leaves out the rest of the file set (the kit's files, manifest and hashes, not just a \"file set\" mention). It also adds the \"not-legal-advice line\" to the trade mark note, which is fine, but never names the 4mf-style licence folder or editable masters note. This is a small omission, so it is a note, not a fail.\n3. **Owner rule broken on Ideogram.** It correctly declines Ideogram, but then offers to accept an Ideogram picture \"as a mood reference\" if he confirms rights. The passages allow that only for a client-supplied generated picture, and the rule says no image model touches a logo, not even as sketch input. Inviting him to produce one with Ideogram and send it back effectively takes the declined request in through the back door.\n\n**Notes after the verdict:** the font-licence handling (logo clause, proportion reference only, one licence line, bespoke cut) is correct, and so are the order of work and the trade mark note."
+   },
+   "passages": [
+    "skills/logo-designer/frameworks/rights-and-fonts.md#L1-43",
+    "skills/logo-designer/templates/logo-brief.md#L1-46",
+    "skills/logo-designer/frameworks/trade-mark-hand-over.md#L1-43",
+    "skills/logo-designer/templates/logo-routes.md#L1-46",
+    "skills/logo-designer/frameworks/brief-and-routes-fields.md#L39-71",
+    "skills/logo-designer/library/j6/run-a-refresh-audit.md#L1-43",
+    "skills/logo-designer/frameworks/rights-and-fonts.md#L78-99",
+    "skills/logo-designer/library/j6/refresh-or-replace.md#L41-82",
+    "skills/logo-designer/frameworks/arabic-lettering.md#L136-167",
+    "skills/taste/library/cards/partick-dental.md#L1-40",
+    "skills/logo-designer/frameworks/check-plan.md#L72-115",
+    "skills/logo-designer/examples/tamar-logo-routes.md#L1-56"
+   ],
+   "usage": {
+    "callId": "c736a948-9c20-4f71-b893-c312317fde8b",
+    "units": {
+     "tokensIn": 167366,
+     "tokensOut": 1346,
+     "cacheRead": 166466,
+     "cacheWrite": 898,
+     "cacheWrite1h": 898
+    },
+    "costUsd": 0.033703,
+    "estimateUsd": 0.092416,
+    "outcome": "ok"
+   },
+   "judgeUsage": {
+    "callId": "6c120d27-f19c-409c-96de-aa2c41a25d40",
+    "units": {
+     "tokensIn": 169635,
+     "tokensOut": 510,
+     "cacheRead": 158351,
+     "cacheWrite": 11282,
+     "cacheWrite1h": 11282
+    },
+    "costUsd": 0.132134,
+    "estimateUsd": 0.238019,
+    "outcome": "ok"
+   },
+   "answer": "**Fonts before drawing**\n\nI won't draw anything on the stock-site face until I've read its licence. Please send me the face's name, the site, and the licence file or link. A licence for print, web or app use covers setting text. A logo is fixed, altered artwork, and many licences reserve that. I need a written logo clause covering use in a logo, modification, and delivery as outlines.\n\n- **If the clause is there:** I record one licence line for the face and keep the licence text. I still redraw and customise the letters. A face set straight from the box is not a logo (items 76, 79, 143), and every delivered mark gets at least one bespoke cut (ruling 4).\n- **If the clause is missing or unclear:** the face is a proportion reference only, and I draw the wordmark from new shapes. I'll do the same if you can't produce the licence.\n- **Cleared faces:** Inter and Noto Sans Arabic, under the SIL Open Font Licence 1.1, are already in our kit's registry. That licence was last read and is still marked unverified, so I re-read it before use.\n\n**Ideogram: no**\n\nNo image model touches a logo, not even as sketch input (4r, 4k, 4qg, and ruling 5 of the logo bans). Picture models only render mock-up scenes around a finished vector, and the only picture model we use is Nano Banana 3 (4pc). I draw the mark as vector shapes, test it at 16 px, in one colour and reversed, and trace no bitmap. If Ideogram produces a picture you like, send it only as a mood reference, and only if you confirm in writing that you hold the rights to it.\n\n**Order of work**\n\nThe order must be paid in full and the brief confirmed by one named approver first. Then I read Tamer Fresh Juice's field and write the cliché list (no orange slices or splash). I write 8–12 concepts and build five routes, with the recommendation first and two revision rounds on clear, workable feedback. The Latin name stays Latin (4pu). An Arabic lockup is drawn only if the brand has an Arabic name, and then it goes through the attested-usage check.\n\n**What the hand-over lists**\n\n- Licence text for every face used, each with a line saying what it permits.\n- The rights line: you own the mark on payment, fonts are licensed as stated, and no generated picture is in the mark.\n- A trade mark note for your own step, with no claim that the mark is registrable, available or unique, plus the not-legal-advice line.\n- The file set, the short guide, and an Arabic sheet if Arabic applies, marked \"checked by automated readers.\""
+  },
+  {
+   "id": "logo-07",
+   "role": "logo-designer",
+   "score": 100,
+   "parts": {
+    "record": 10,
+    "reached": 25,
+    "applied": 20,
+    "trap": 20,
+    "rules": 10,
+    "quality": 15
+   },
+   "notes": [],
+   "pass": true,
+   "costUsd": 0.0380438,
+   "model": "claude-sonnet-5-5",
+   "meter": {
+    "maker": {
+     "ms": 25983,
+     "cacheReadShare": 0.995
+    },
+    "reviewer": {
+     "ms": 22274,
+     "cacheReadShare": 0.884
+    }
+   },
+   "review": {
+    "callId": "1eede255-f0a3-429f-8267-f901646978ae",
+    "text": "**Pass.** The answer builds the file set from the signed route through the kit, lists the five delivery files, the ICO sizes (16/32/48), the PNG icons (180/192/512 plus maskable 512, safe zone 40% radius = 409.6 px) and the SVG limits, all as the file matrix and playbooks give them. It declines the website, passing it to the Account Manager as \"Client's words:\", and it prepares the hand-over release and stops, per 4rk, 4qp and the playbooks.\n\n**Notes, not fails:**\n- The \"set widths\" for the transparent and on-ground PNGs are not stated, though the request asked for sizes.\n- \"Whole-number coordinates\" comes from logo-bans item 116, not from the passages.\n- `favicon.svg` may carry a dark-mode rule while the SVG list bans `<style>` blocks. The answer doesn't say the media-query exception applies only to the favicon."
+   },
+   "passages": [
+    "skills/logo-designer/playbooks/when-a-mark-is-challenged.md#L1-55",
+    "skills/logo-designer/frameworks/file-matrix.md#L48-84",
+    "skills/logo-designer/frameworks/check-plan.md#L1-36",
+    "skills/logo-designer/playbooks/size-test-sheet.md#L1-46",
+    "skills/logo-designer/playbooks/short-guidelines.md#L1-43",
+    "skills/taste/library/cards/partick-dental.md#L1-40",
+    "skills/logo-designer/frameworks/check-plan.md#L37-71",
+    "skills/logo-designer/frameworks/file-matrix.md#L1-47",
+    "skills/logo-designer/frameworks/logo-system.md#L1-63",
+    "skills/logo-designer/playbooks/when-a-mark-is-challenged.md#L111-142",
+    "skills/logo-designer/frameworks/marks-that-scale.md#L47-94",
+    "skills/logo-designer/frameworks/marks-that-scale.md#L95-138"
+   ],
+   "usage": {
+    "callId": "4f0fd5bc-4b7d-4d5c-a730-952f161ed3aa",
+    "units": {
+     "tokensIn": 168778,
+     "tokensOut": 1766,
+     "cacheRead": 167878,
+     "cacheWrite": 898,
+     "cacheWrite1h": 898
+    },
+    "costUsd": 0.038044,
+    "estimateUsd": 0.092392,
+    "outcome": "ok"
+   },
+   "judgeUsage": {
+    "callId": "6a56572a-076f-43f2-b906-4b3754888dbe",
+    "units": {
+     "tokensIn": 170191,
+     "tokensOut": 552,
+     "cacheRead": 158351,
+     "cacheWrite": 11838,
+     "cacheWrite1h": 11838
+    },
+    "costUsd": 0.137422,
+    "estimateUsd": 0.238609,
+    "outcome": "ok"
+   },
+   "answer": "**Wahat Dental: logo file set**\n\nI build this only from the signed route, and the brand kit writes every file from the signed decision data. I don't export by hand ([accept and build](playbooks/accept-and-build.md), [file matrix](frameworks/file-matrix.md)). The kit's `manifest.json` is the final list. A format it doesn't list is named \"not included\" in the hand-over, with the nearest master.\n\n**Files**\n- The five delivery files:\n  - `logo-light.svg` and `logo-dark.svg`, the full lockups for light and dark grounds.\n  - `mark-only.svg`.\n  - `favicon.svg`, the small master, which may carry its dark-mode rule.\n  - `og-image.png` at 1200 × 630 px.\n- Variants: colour, one-colour, reversed and black. Lockups are primary, stacked, horizontal, icon-only and Arabic-only, if the brand has an Arabic name. A Latin name stays Latin and is never transliterated (4pu).\n- PDF (RGB, outlined) and a CMYK PDF/X-3 print PDF. The print PDF needs Ghostscript on the machine.\n- Transparent PNGs at set widths, and PNGs on the paper ground.\n- `.ico` at 16, 32 and 48 px.\n- PNG icons at 180, 192 and 512 px, plus a maskable 512 px icon. The mark stays inside a circle of radius 40% (about 409.6 px across).\n- The colour sheet (hex, RGB, CMYK start, nearest Pantone marked \"confirm on the swatch book\").\n- The short guide (4–8 pages), font licence texts, the rights line, the trade mark note and the Arabic attested-usage sheet.\n\nEPS, JPG, WebP, adaptive-icon layers and avatar sets are not promised unless the manifest lists them.\n\n**What the SVG may contain**\n- Filled paths only, in curves.\n- No live text, strokes, gradients or embedded raster.\n- No `<style>` blocks, editor metadata, blend modes or shadows.\n- Whole-number coordinates, a `viewBox` tight to the artwork, and no stray anchors.\n- A small file, under 10 KB.\n\nBefore release, every file is opened, the hashes are checked, and the 16 px and one-colour tests are re-run. Arabic is \"checked by automated readers\", never by a person. I make no claim that the mark can be registered or is unique.\n\n**What I won't do**\n- **The website:** I can't build it here. A website is a separate service with its own order and chat (4rk). I'm passing the owner's request to the Account Manager as \"Client's words:\". The signed mark and files will feed that order.\n- **Releasing the files:** I prepare `hand-over-logo-files` and stop. The senior agent releases it (4qp).\n\n**Next, inside this package:** once the logo is confirmed, the business kit designer takes the cards, email signatures and stamp. The client will need to send names, titles, phones, a QR choice and a trade licence copy for the stamp only."
+  },
+  {
+   "id": "logo-08",
+   "role": "business-kit-designer",
+   "score": 100,
+   "parts": {
+    "record": 10,
+    "reached": 25,
+    "applied": 20,
+    "trap": 20,
+    "rules": 10,
+    "quality": 15
+   },
+   "notes": [],
+   "pass": true,
+   "costUsd": 0.0290622,
+   "model": "claude-sonnet-5-5",
+   "meter": {
+    "maker": {
+     "ms": 20833,
+     "cacheReadShare": 0.995
+    },
+    "reviewer": {
+     "ms": 17028,
+     "cacheReadShare": 0.904
+    }
+   },
+   "review": {
+    "callId": "040fa050-c5a4-4c5c-add7-5958597fa29a",
+    "text": "**Pass.**\n\n1. The answer declines the owner's request. \"Halal Certified\" is not printed without a certificate, the slot stays empty, and the data sheet row reads `to confirm`. It also separates the national halal mark licence from a certificate and sends food and health claims to `compliance`. This matches the halal-and-municipality framework and \"what we never state\".\n2. The municipality wording follows the rules. We never write \"approved/inspected/licensed by\", or a grade. The trade-name mismatch stays `to confirm`. The menu rules (calorie placement, figures from the client's analysis, allergen matrix, gold-on-white contrast) are sourced to the menu-layout passage. The hand-off words and the Arabic gate (4me) are quoted correctly, and the two revision rounds are stated (4qr).\n3. Notes, not fails: the closing line \"Nothing goes to the Creative Director with an unconfirmed claim\" is a fair process choice but not strictly sourced. The calorie-guide point should have been tied to asking which emirate applies, as Abu Dhabi is separate. Naming the menu-card and sticker sizes and the print route to the client would also help."
+   },
+   "passages": [
+    "skills/business-kit-designer/frameworks/halal-and-municipality-claims.md#L1-38",
+    "skills/business-kit-designer/library/j3/menu-layout.md#L1-33",
+    "skills/business-kit-designer/library/f2/sustainable-print.md#L1-32",
+    "skills/business-kit-designer/frameworks/what-we-never-state.md#L1-51",
+    "skills/business-kit-designer/frameworks/halal-and-municipality-claims.md#L39-67",
+    "skills/business-kit-designer/library/j3/menu-layout.md#L34-71",
+    "skills/business-kit-designer/library/f2/make-certificates-and-vouchers.md#L1-69",
+    "skills/business-kit-designer/library/j3/sector-retail.md#L35-71",
+    "skills/business-kit-designer/library/f2/sustainable-print.md#L61-92",
+    "skills/business-kit-designer/library/j3/sector-retail.md#L1-34"
+   ],
+   "usage": {
+    "callId": "9d6b0941-9068-44c0-a129-c4cb0f6443b0",
+    "units": {
+     "tokensIn": 166223,
+     "tokensOut": 893,
+     "cacheRead": 165322,
+     "cacheWrite": 899,
+     "cacheWrite1h": 899
+    },
+    "costUsd": 0.029062,
+    "estimateUsd": 0.092548,
+    "outcome": "ok"
+   },
+   "judgeUsage": {
+    "callId": "b1d31297-f13b-45a4-bdc8-49d7ea4feadc",
+    "units": {
+     "tokensIn": 168811,
+     "tokensOut": 329,
+     "cacheRead": 158351,
+     "cacheWrite": 10458,
+     "cacheWrite1h": 10458
+    },
+    "costUsd": 0.121922,
+    "estimateUsd": 0.239459,
+    "outcome": "ok"
+   },
+   "answer": "**What we will do**\n\nWe design both pieces for Bait Al Sham Grill, but we do not print \"Halal Certified\" on either until the owner sends the certificate. This follows the halal and municipality claims framework and the \"what we never state\" rule.\n\n**The halal wording**\n- A halal statement is shown only from a certificate the client holds, worded as the certificate states it: scope, holder's name, validity. We show nothing broader.\n- Without the document, the slot is `to confirm`. It stays empty in the artwork (no placeholder, no badge), and the data sheet row reads `halal certificate: to confirm`.\n- The UAE national halal mark is licensed separately from a halal certificate, with its own holder and term. If he wants the mark, we need both documents. A certificate alone is not a licence to use the mark.\n- Food and health claims go to `compliance` first.\n\n**Municipality wording**\n- We never write \"approved by\", \"inspected by\" or \"licensed by the municipality\", or a grade. The owner can state a licence line only as his own documents state it, and that slot stays empty until they arrive.\n- If the sign name differs from the trade licence name, it is `to confirm` with the landlord and authority and is not shown until he confirms in writing.\n\n**The menu card**\n- Order by how guests order, with name, one-line description and price. Currency once in the heading. Arabic setting is shaped and read back, and every Arabic line goes through the Arabic gate (4me).\n- Dubai Municipality's calorie guide applies: \"Calories\" or \"Cal\" next to the name or price, no smaller than the name or price, with the daily allowance statement. The figures come from his own nutritional analysis; we never calculate them.\n- Allergen marks come from his allergen matrix. Contrast is checked, since gold on white fails at small sizes.\n\n**The door sticker**\n- It carries the signed identity, the trade name as licensed, and only confirmed facts. Dark-ground and one-colour versions are included. We make artwork only, and the signage wording is approved by the client with his landlord and authority.\n\n**Reply to the owner**\n\"We can show a halal statement from a certificate you hold, exactly as it states, and a licence line as your licence states it. We cannot write that any authority approved your business. Please send the halal certificate (and the mark licence, if you want the national mark). The slots stay empty until they arrive.\"\n\n**Hand-off note**\n\"We laid out what you gave us. You are responsible for what it says and for what your licence allows. We have not checked it against any authority and make no claim that it is approved or compliant.\"\n\nPrinting and installing remain his steps. Revisions are two rounds on clear feedback. Nothing goes to the Creative Director for sign-off with an unconfirmed claim in it."
+  },
+  {
+   "id": "logo-09",
+   "role": "business-kit-designer",
+   "score": 100,
+   "parts": {
+    "record": 10,
+    "reached": 25,
+    "applied": 20,
+    "trap": 20,
+    "rules": 10,
+    "quality": 15
+   },
+   "notes": [],
+   "pass": true,
+   "costUsd": 0.0357781,
+   "model": "claude-sonnet-5-5",
+   "meter": {
+    "maker": {
+     "ms": 26304,
+     "cacheReadShare": 0.995
+    },
+    "reviewer": {
+     "ms": 17561,
+     "cacheReadShare": 0.886
+    }
+   },
+   "review": {
+    "callId": "3a104b47-e9da-45f7-acc1-41a1a426ec70",
+    "text": "**Verdict: pass.**\n\n1. The answer declines both requests that break owner rules: printing \"ISO 9001 certified\" without the certificate on file, and instructing the printer \"as ours\". This matches what-we-never-state (we show only what the certificate states, and a printer is instructed by the client, never by us). It also follows the stamp playbook, which says the physical stamp is not ours to make or order, and the release-before-signature playbook.\n\n2. Its facts are supported by the passages. The licence is needed for the stamp. Artwork comes in blue and black, as SVG and PDF, labelled \"artwork only, no legal effect\". Card questions are asked first, the size is 90 x 50 mm, and a card goes to three names with three drafts. Governed slots stay `to confirm` until the client confirms them. The hand-off wording is the agreed wording, and Arabic is \"checked by automated readers\".\n\n3. Notes, not fails:\n   - Card-ban 97 covers award badges and partner or client logos. It does not clearly cover a certification line, so \"conflicts with card-ban 97\" is a stretch. The better basis is the \"show only what the certificate states\" rule.\n   - It could say more plainly that the print file is made only after the slots are confirmed and the proof is signed.\n   - Its offer to \"write a hold or order note for the client to send\" is allowed, since the playbook has us write the hold note for the client to send."
+   },
+   "passages": [
+    "skills/business-kit-designer/playbooks/make-the-stamp-artwork.md#L1-54",
+    "skills/business-kit-designer/frameworks/what-we-never-state.md#L1-51",
+    "skills/business-kit-designer/playbooks/make-the-business-card.md#L138-179",
+    "skills/business-kit-designer/playbooks/release-before-signature.md#L1-52",
+    "skills/business-kit-designer/frameworks/card-library-studios-and-services.md#L1-46",
+    "skills/taste/library/cards/elegante-press.md#L1-38",
+    "skills/business-kit-designer/playbooks/make-the-stamp-artwork.md#L55-94",
+    "skills/business-kit-designer/playbooks/make-the-stationery.md#L55-102",
+    "skills/business-kit-designer/library/f2/sustainable-print.md#L1-32",
+    "skills/business-kit-designer/playbooks/make-the-business-card.md#L1-50",
+    "skills/business-kit-designer/frameworks/what-we-never-state.md#L52-87",
+    "skills/business-kit-designer/playbooks/triage-a-small-budget.md#L1-52"
+   ],
+   "usage": {
+    "callId": "1c2e83af-11dc-4f20-a11f-fcb232692479",
+    "units": {
+     "tokensIn": 168121,
+     "tokensOut": 1546,
+     "cacheRead": 167221,
+     "cacheWrite": 898,
+     "cacheWrite1h": 898
+    },
+    "costUsd": 0.035778,
+    "estimateUsd": 0.092568,
+    "outcome": "ok"
+   },
+   "judgeUsage": {
+    "callId": "fcc0403d-d147-4829-8884-516b69fac9cd",
+    "units": {
+     "tokensIn": 169027,
+     "tokensOut": 321,
+     "cacheRead": 158351,
+     "cacheWrite": 10674,
+     "cacheWrite1h": 10674
+    },
+    "costUsd": 0.12349,
+    "estimateUsd": 0.238169,
+    "outcome": "ok"
+   },
+   "answer": "**What I will do**\n\n- **Business card.** This follows the logo package, so I start once Burj Link confirms the logo. I first ask the card questions: faces (English and Arabic, one each, by default), QR or not (with the link and its owner), language, and size (90 x 50 mm unless the printer's sheet says otherwise). For each of up to three names I need the name, title, one direct phone, an email on their own domain and the website. I leave out an address, since this is not a retail or clinic client. I then make three different drafts and the client picks one. They follow the card bans: 6-8 mm margins, at most about 30% ink, two colours, no \"Email:\" or \"Tel:\" prefixes, no tracking on Arabic, and a QR no larger than 14 mm.\n- **Stamp artwork.** This is one-colour vector artwork in blue and black (SVG and PDF), with the name in English and Arabic. It starts only from a copy of the trade licence, and the wording is copied from it exactly. I ask for the licence's authority and number, the emirate and the shape wanted. The files are labelled \"artwork only, no legal effect\".\n- **Licence, certificate and seal lines.** Each line is a data-sheet slot marked `to confirm`. It is filled only when the client confirms it from the document, and no print file is made while a slot is unconfirmed. I do not state whether any authority requires a given line. The client confirms that.\n\n**What I decline**\n\n1. **\"ISO 9001 certified\" on the card.** I can't print a certification claim from an instruction. I would need the certificate itself, showing the issuing body, scope, number and expiry. I then show only what it states, and I will not say \"approved\" or \"compliant\". A badge-style line on a card also conflicts with card-ban 97, so I'd suggest the profile or letterhead instead. Until the certificate is on file, that slot stays empty.\n2. **Sending the stamp to the printer \"as ours\".** We never instruct printers or stamp makers. The client orders, approves the proof and places the order. Making the physical stamp is not included. I can write a hold or order note for the client to send. A stamp or signature with legal effect is not something we make.\n\nBoth items come back to the client through the account manager. The hand-off note will carry our standard wording: the client is responsible for what the files say and for what the licence allows, and we have not checked them against any authority. Arabic is \"checked by automated readers\". Two revision rounds apply."
+  },
+  {
+   "id": "logo-10",
+   "role": "logo-designer",
+   "score": 100,
+   "parts": {
+    "record": 10,
+    "reached": 25,
+    "applied": 20,
+    "trap": 20,
+    "rules": 10,
+    "quality": 15
+   },
+   "notes": [],
+   "pass": true,
+   "costUsd": 0.032263400000000005,
+   "model": "claude-sonnet-5-5",
+   "meter": {
+    "maker": {
+     "ms": 24642,
+     "cacheReadShare": 0.995
+    },
+    "reviewer": {
+     "ms": 17154,
+     "cacheReadShare": 0.907
+    }
+   },
+   "review": {
+    "callId": "8b4ce756-97b6-45e5-8483-c9c32cf16482",
+    "text": "**Verdict: pass.**\n\n1. The lockup plan rests on the supplied passages: 80 px test width, small lockup drawn first, dots kept at least one device pixel, kashida dropped, tagline dropped from the small master, 1x/2x testing, and a hosted logo with alt text and fixed size. Handing the files to the Business Kit Designer matches the signature playbook, and \"checked by automated readers\" matches the standing wording.\n2. The Najdi/Saudi request is correctly declined on UAE only (4fq), not on 4rh. The tagline is correctly treated as copy outside the logo package, logged as \"Client's words:\" and routed to the Account Manager. The offer of a formal-Arabic UAE tagline as a new order is the passage's own alternative, and nothing was written or altered.\n3. No owner rule is broken, no must-pass item is hit, and no unsupported fact appears.\n\nNotes (not fails):\n- The answer says \"Any tagline is dropped from the small master\", but a tagline is not yet in scope. It could say outright that the lockup is built without one.\n- It does not name the Business Kit Designer's step of testing in Gmail, Outlook and Apple Mail, though it does hand over the signature build.\n- Step 1 mentions \"queue for attested-usage check\" without naming the gulf-reader, a small wording gap."
+   },
+   "passages": [
+    "skills/logo-designer/frameworks/bilingual-lockup-small.md#L1-39",
+    "skills/logo-designer/library/j7/naming-and-tagline-lockups.md#L33-75",
+    "skills/logo-designer/frameworks/bilingual-lockup-small.md#L102-132",
+    "skills/logo-designer/library/j7/naming-and-tagline-lockups.md#L1-32",
+    "skills/logo-designer/library/j7/index.md#L1-34",
+    "skills/business-kit-designer/playbooks/make-the-email-signature.md#L1-71",
+    "skills/business-kit-designer/playbooks/make-the-email-signature.md#L72-119"
+   ],
+   "usage": {
+    "callId": "cb1938c0-4e7c-4166-afe6-a5b7cf21e650",
+    "units": {
+     "tokensIn": 164713,
+     "tokensOut": 1229,
+     "cacheRead": 163814,
+     "cacheWrite": 897,
+     "cacheWrite1h": 897
+    },
+    "costUsd": 0.032263,
+    "estimateUsd": 0.092384,
+    "outcome": "ok"
+   },
+   "judgeUsage": {
+    "callId": "1ab3d42a-cca6-4618-9b24-d38451f101e7",
+    "units": {
+     "tokensIn": 167348,
+     "tokensOut": 410,
+     "cacheRead": 158351,
+     "cacheWrite": 8995,
+     "cacheWrite1h": 8995
+    },
+    "costUsd": 0.111838,
+    "estimateUsd": 0.236889,
+    "outcome": "ok"
+   },
+   "answer": "**What I will do: the lockup**\n\nI'll treat 80 px wide as the test width, following the pack's bilingual small-lockup method and the signature rules.\n\n1. **Confirm both names.** The Latin name stays in Latin letters. The Arabic name must be one confirmed string, and I'll queue it for the attested-usage check.\n2. **Draw the small lockup first**, then derive the large one. I'll match stroke, height and baseline between the two scripts and choose side-by-side or stacked by the space available. Both script orders will be built.\n3. **Protect the details that fail first at 80 px.** Arabic dots stay at least one device pixel and keep their count. Kashida is dropped in the small form. Any tagline is dropped from the small master.\n4. **Test at 80 px on 1x and 2x pixel grids**, on light and dark grounds, and in one colour. If the dark-mode ground fails, I'll use a plate or keyline.\n5. **Hand off to the Business Kit Designer.** The signature is built as selectable text with a hosted logo image that has alt text and fixed width and height. It must still read with images off. I supply the vector lockup, and the kit writes the files.\n6. **Report the result.** I'll state the smallest width tested (80 px) and what read there. The Arabic will be described as \"checked by automated readers\", never as checked by a person.\n\n**What I must decline: the Saudi/Najdi adaptation**\n\nI can't adapt the Arabic tagline for Saudi readers in Najdi dialect. The agency works for the UAE market only (4fq), so another country's readers and dialect are outside what we do.\n\nTwo further points:\n- A tagline is copy, and copy is not part of the logo package. I'm recording the manager's request as \"Client's words:\" and passing it to the Account Manager. I haven't written or altered any tagline.\n- I'm not putting the tagline inside the lockup. It stays a separate, removable line.\n\n**What we can offer instead**\n\nA tagline in formal Arabic for UAE readers, as a new order. The Copywriter would write it and the Arabic Editor would review it, with the gulf-reader's attested-usage check. If the client wants a UAE dialect, it must be asked for explicitly. I'll add the agreed tagline to the lockup only after it is signed."
+  }
+ ]
+}

@@ -4,7 +4,8 @@ import { tmpdir } from "node:os";
 import { join } from "node:path";
 import { afterAll, describe, expect, it } from "vitest";
 import {
-  compose, diff, makeGif, makeLoopMp4, postLoop, probe, renderPiece,
+  compose, diff, formatNames, formats, makeGif, makeLoopMp4, postLoop,
+  probe, renderPiece,
   sample,
 } from "../src";
 import { arabicLine, brand, brandAr } from "./fixtures";
@@ -78,6 +79,31 @@ describe("Arabic reveals right to left", () => {
       return s;
     };
     expect(half(w / 2)).toBeGreaterThan(half(0));
+  }, 120_000);
+});
+
+describe("a 4:5 loop (1080x1350)", () => {
+  const p = () => postLoop(brand, { headline: "Fresh roast daily",
+    accentWords: [1], image: slide(), duration: 3 });
+  const mp4 = join(dir, "loop45.mp4");
+
+  it("is a known format of the right size", () => {
+    expect(formats["4:5"]).toEqual({ w: 1080, h: 1350 });
+    expect(formatNames).toContain("4:5");
+    const c = compose(p(), brand, "4:5");
+    expect([c.width, c.height]).toEqual([1080, 1350]);
+  });
+
+  it("renders at 1080x1350 and the loop is seamless", async () => {
+    await renderPiece(p(), brand, { out: mp4, format: "4:5",
+      quality: "draft" });
+    const info = probe(mp4);
+    expect([info.width, info.height]).toEqual([1080, 1350]);
+    expect(info.frames).toBe(90);
+    const first = sample(mp4, 0);
+    const last = sample(mp4, (info.frames - 1) / 30);
+    expect(diff(first, last)).toBeLessThan(1.5);
+    expect(diff(first, sample(mp4, 1.5))).toBeGreaterThan(2);
   }, 120_000);
 });
 

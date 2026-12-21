@@ -1,0 +1,3 @@
+mode: live; real seats: maker, reviewer, judge
+PASS seo-08 marketing-analyst 90/100 (not applied: one number)
+SERVICE PASS seo-geo 1 cases, mean 90, failed none

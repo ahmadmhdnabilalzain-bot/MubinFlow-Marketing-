@@ -65,7 +65,8 @@ export interface AlphaManifest {
 /** The sources of a made loop, with every name under `base`. */
 export function sourcesFromManifest(m: AlphaManifest,
   base: string): AlphaSources {
-  const at = (n: string) => base.replace(/\/?$/, "/") + n;
+  const at = (n: string) => (base === "" ? n
+    : base.replace(/\/?$/, "/") + n);
   const num = (i: number) => m.sequence.pattern.replace(/%0?(\d*)d/,
     (_x, w: string) => String(i + 1).padStart(Number(w) || 0, "0"));
   return { webm: at(m.webm), mov: m.mov ? at(m.mov) : null,

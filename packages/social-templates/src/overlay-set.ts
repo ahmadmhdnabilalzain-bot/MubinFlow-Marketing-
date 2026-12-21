@@ -76,16 +76,17 @@ export async function overlaySlide(inp: SlideInput, file: string,
     const src = `data:image/${png};base64,${fs.readFileSync(file)
       .toString("base64")}`;
     const page = await b.newPage({ viewport: { width: w, height: h } });
-    await page.setContent("<!doctype html><meta charset=utf-8><style>"
-      + "html,body{margin:0}img,svg{position:absolute;left:0;top:0;"
-      + `display:block}</style><img src="${src}" width="${w}" `
-      + `height="${h}">${svg}`, { waitUntil: "load" });
-    await page.evaluate(() => document.querySelector("img")!.decode());
-    const jpg = /\.jpe?g$/i.test(out);
-    await page.screenshot({ path: out, type: jpg ? "jpeg" : "png",
-      ...(jpg ? { quality: 93 } : {}) });
-    await page.close();
-    return { file: out, width: w, height: h, placed };
+    try {
+      await page.setContent("<!doctype html><meta charset=utf-8><style>"
+        + "html,body{margin:0}img,svg{position:absolute;left:0;top:0;"
+        + `display:block}</style><img src="${src}" width="${w}" `
+        + `height="${h}">${svg}`, { waitUntil: "load" });
+      await page.evaluate(() => document.querySelector("img")!.decode());
+      const jpg = /\.jpe?g$/i.test(out);
+      await page.screenshot({ path: out, type: jpg ? "jpeg" : "png",
+        ...(jpg ? { quality: 93 } : {}) });
+      return { file: out, width: w, height: h, placed };
+    } finally { await page.close(); }
   } finally { if (!browser) await b.close(); }
 }
 

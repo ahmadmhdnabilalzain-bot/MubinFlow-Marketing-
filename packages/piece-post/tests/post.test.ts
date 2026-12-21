@@ -268,3 +268,19 @@ describe("slots over a period of any length (LEDGER 4nr)", () => {
     expect(periodSlots("2026-12", 3)).toEqual([]);
   });
 });
+
+describe("run marks never reach a client (cm-ss-runs)", () => {
+  it("strips marks from caption, title and alt text", async () => {
+    const { wordsOf } = await import("../src/words");
+    const spec = { id: "m1", kind: "picture", topic: "t",
+      hook: "A cot that is **safe** and ==calm==", cover: "Cot ~glow~",
+      beats: [{ t: 0, picture: "a *cot* in a room", voice: "",
+        text: "Sleep ==safe==" }] } as unknown as PieceSpec;
+    for (const network of ["instagram", "youtube"] as Network[]) {
+      const w = wordsOf(pieceOf(spec, network));
+      const all = [w.caption, w.title ?? "", w.altText].join("|");
+      expect(all).not.toMatch(/[*~=]/);
+      expect(w.caption).toContain("A cot that is safe and calm");
+    }
+  });
+});

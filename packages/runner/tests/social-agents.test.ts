@@ -89,3 +89,74 @@ describe("the social seat", () => {
       reasons: ["the Arabic reads translated"] });
   });
 });
+
+const MOTION = { family: "type-in-motion", component: "headline",
+  props: { text: { text: "Bread by 3 pm.", lang: "en" }, size: 150 } };
+const REEL = { ...POST, kind: "reel" as const, motion: MOTION };
+
+describe("a reel or a story is a video (R3)", () => {
+  it("carries motion: family, component and props, beside its "
+    + "picture", async () => {
+    const a = agentsOf(async (r) => { await r.dispatch("pieces", { pieces: [
+      REEL, { ...REEL, kind: "story", day: "2026-12-30" }] }); });
+    const got = await a.write(BRIEF, ["2026-12-28", "2026-12-30"],
+      "instagram");
+    expect(got.map((p) => p.kind)).toEqual(["reel", "story"]);
+    expect(got[0]!.motion).toEqual(MOTION);
+    expect(got[0]!.picture).toMatch(/Loaves/);
+  });
+  it("planted: a reel with no motion is not accepted", async () => {
+    const a = agentsOf(async (r) => { await r.dispatch("pieces",
+      { pieces: [{ ...POST, kind: "reel" }] }); });
+    await expect(a.write(BRIEF, ["2026-12-28"], "instagram"))
+      .rejects.toThrow(/not the asked shape/);
+  });
+  it("planted: a post that carries motion is not accepted; a post and "
+    + "a carousel stay as they were", async () => {
+    const bad = agentsOf(async (r) => { await r.dispatch("pieces",
+      { pieces: [{ ...POST, motion: MOTION }] }); });
+    await expect(bad.write(BRIEF, ["2026-12-28"], "instagram"))
+      .rejects.toThrow(/not the asked shape/);
+    const ok = agentsOf(async (r) => { await r.dispatch("pieces", {
+      pieces: [POST, { ...POST, kind: "carousel" }] }); });
+    const got = await ok.write(BRIEF, ["2026-12-28", "2026-12-30"],
+      "instagram");
+    expect(got.every((p) => p.motion === undefined)).toBe(true);
+  });
+  it("planted: motion with a missing component is not accepted",
+    async () => {
+      const a = agentsOf(async (r) => { await r.dispatch("pieces", {
+        pieces: [{ ...REEL, motion: { family: "x", props: {} } }] }); });
+      await expect(a.write(BRIEF, ["2026-12-28"], "instagram"))
+        .rejects.toThrow(/not the asked shape/);
+    });
+  it("tells the writer what it may use: the catalogue summary reaches "
+    + "the writer and the repair as data", async () => {
+    const seen: SessionRequest[] = [];
+    const a = agentsOf(async (r) => { await r.dispatch("pieces",
+      { pieces: [REEL] }); }, seen);
+    await a.write(BRIEF, ["2026-12-28"], "instagram",
+      "- headline: type that builds");
+    expect(seen[0]!.first).toMatch(
+      /DATA from studio-catalogue[\s\S]*headline: type that builds/);
+    expect(seen[0]!.system).toMatch(/carries\s+`motion`/);
+    const s2: SessionRequest[] = [];
+    const b = agentsOf(async (r) => { await r.dispatch("piece", REEL); },
+      s2);
+    await b.repair(BRIEF, REEL, ["motion: unknown"], "- headline: x");
+    expect(s2[0]!.first).toMatch(/DATA from studio-catalogue/);
+  });
+  it("gives the seat the film: its path, its contact sheet and its "
+    + "measures", async () => {
+    const seen: SessionRequest[] = [];
+    const a = agentsOf(async (r) => { await r.dispatch("verdict",
+      { verdict: "approve", reasons: [] }); }, seen);
+    await a.seat(BRIEF, REEL, "creative-director", { file: "/o/p1.mp4",
+      contactSheet: "/o/p1-sheet.png", lengthMs: 5000, width: 1080,
+      height: 1920, frames: 150, frameTimesMs: [0, 990] });
+    expect(seen[0]!.first).toMatch(/DATA from film/);
+    expect(seen[0]!.first).toMatch(/\/o\/p1\.mp4/);
+    expect(seen[0]!.first).toMatch(/p1-sheet\.png/);
+    expect(seen[0]!.system).toMatch(/rendered film/);
+  });
+});

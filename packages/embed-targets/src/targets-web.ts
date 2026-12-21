@@ -2,14 +2,15 @@
 // embed and a self-hosted scene file with its loader.
 import { RUNTIME_SOURCE } from "./runtime";
 import { sceneLiteral } from "./scene";
-import { slug } from "./names";
+import { forComment, slug } from "./names";
 import type { EmbedFile, EmbedOptions, EmbedScene } from "./types";
 
 const BOX = "position:relative;overflow:hidden;width:100%;";
 
 export function htmlTarget(s: EmbedScene, o: EmbedOptions): EmbedFile[] {
   const id = `mf-${slug(s.name)}`;
-  const code = `<!-- ${s.name}: a WebGL2 background. Paste where it should
+  const nm = forComment(s.name);
+  const code = `<!-- ${nm}: a WebGL2 background. Paste where it should
 show; it loads when it scrolls into view. -->
 <div id="${id}" style="${BOX}height:100%;min-height:320px"></div>
 <script>
@@ -31,7 +32,8 @@ export function webflowTarget(s: EmbedScene, o: EmbedOptions): EmbedFile[] {
   const num = (k: string) => `b.dataset.${k} ? +b.dataset.${k} : undefined`;
   const flag = (k: string) =>
     `b.dataset.${k} ? b.dataset.${k} !== "false" : undefined`;
-  const code = `<!-- ${s.name}: paste into a Webflow Embed element. Change the
+  const nm = forComment(s.name);
+  const code = `<!-- ${nm}: paste into a Webflow Embed element. Change the
 data attributes to change the options; add more boxes with the same
 data-mf-embed to reuse it. -->
 <div data-mf-embed="${id}" ${attrs}

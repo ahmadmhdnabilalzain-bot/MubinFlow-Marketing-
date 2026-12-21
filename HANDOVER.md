@@ -2,7 +2,7 @@
 
 ## START HERE (lead, 20 December 2026: new account)
 
-Updated: 2026-12-20T22:56Z
+Updated: 2026-12-21T00:01Z
 
 Rule 4uw: the lead pushes this file at least every 30 minutes while
 work runs. Live state is in "Running now" below. Rule 4ux: when load
@@ -223,6 +223,36 @@ of `claude/keen-hawking-l3f8cw`). Older state is in
   made until picture work resumes (4tr); W-SPEND-LOG records each one.
 - Not on GitHub from the old account: three pool-exam sessions
   (web, shared, logo) pushed nothing; they re-run at stage 5.
+
+Night state 2026-12-21T00:01Z. Merged since 23:38: FIX-POOL-GENERATED (generated
+catalogues recorded by `npm run gen`; ingest-check green), reviews
+cap-batch4 and cap-batch5 (12 bugs fixed), FIX-FOLLOWUPS-2 (13 items),
+FIX-EXAM-3 (4 of 6 services pass a sit; reviewer told to fail only on
+broken rules, accepted by the lead; revision-rounds audit is check 10
+beside door scope 9), R3 W-REACH-SOCIAL-VIDEO (a live social order
+rendered two reels at 1080x1920), FIX-STUDIO-FAMILIES-N (20 families).
+Pool audit: every service at 0 except check 5 (2 call paths), owned by
+FIX-STUDIO-RENDERED. Arabic seat re-run held all four groups again:
+FIX-ARABIC-HELD-2 runs on claude/w-arabic-seat-2. New units:
+FIX-SEAT-SEES (reviewers and judges see pixels), FIX-STUDIO-RENDERED,
+FIX-COUNCIL-SPEED (a council call spends ~11 s before the model),
+FIX-FOLLOWUPS-3A/3B, review cap-batch6. Running also: R1, FIX-INTEG-2,
+cap-web-c map. Briefs ready: w-rows-reach (R6), w-fable-pool,
+w-fable-audit.
+
+Night state 2026-12-20T23:38Z. Merged since 22:56: review cap-social
+(15 bugs fixed), FIX-ARABIC-HELD (tools tier clean for search, social,
+ads-order, schedule-order; the lead re-runs their seat tier next),
+cm-vb-track (track-pin family; FIX-STUDIO-FAMILIES-N registers it),
+review cap-batch3 (fixes in scene-sequence, embed-targets, loop-check,
+geo-motion). Typecheck across the workspace: no errors. Suites:
+video-tools 56, scene-sequence 47, embed-targets 48, social-templates
+148, social-chain 51, worker-service 532. Known red in tools tests:
+arabic-bypass (FIX-INTEG-2 classifies the files). Running: R1
+web-catalogue, R3 social-video, FIX-STUDIO-FAMILIES-N,
+FIX-POOL-GENERATED, FIX-INTEG-2, FIX-EXAM-3, FIX-FOLLOWUPS-2, reviews
+batch4 and batch5, cap-web-c map. Queue: R2 after R1, R4 after R1-R3,
+R6 rows, follow-ups-3, judging (4vx), Fable pool, Fable code audit.
 
 Night state 2026-12-20T22:56Z. Merged since 22:41: cm-b-strands, ar,
 cap-shader-author, scene-events, scene-sequence, embed-targets,

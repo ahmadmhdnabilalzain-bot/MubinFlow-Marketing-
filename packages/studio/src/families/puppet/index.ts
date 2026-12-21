@@ -6,9 +6,10 @@ import { p } from '../../props';
 import { safeHeight, safeWidth } from '../../textkit';
 import { ellipse, toD } from '../graphics/pathkit';
 import { layer } from '../graphics/strokekit';
-import { CASES } from './cases';
+import { CASES, RIG } from './cases';
 import {
-  anglesAt, missingFor, parseTracks, presetTracks, PRESETS, type Track,
+  anglesAt, missingFor, parseTracks, presetTracks, PRESETS, validateTracks,
+  type Track,
 } from './pose';
 import {
   mul, parseRig, worldMatrices, type Mat, type Rig, type RigLayer,
@@ -79,7 +80,8 @@ export const puppet = defineComponent<Props>({
     notFor: 'Lip sync; a character the brand has not cleared; a figure '
       + 'whose layers were not cut apart cleanly.',
     languages: ['en', 'ar'],
-    example: { from: 0, to: 71, props: { motion: 'wave-nod' } },
+    example: { from: 0, to: 71,
+      props: { rig: RIG, motion: 'wave-nod' } },
   },
   props: [
     p.str('rig', 'Rig JSON: size, joints (id, parent, pivot, min, max, '
@@ -103,7 +105,13 @@ export const puppet = defineComponent<Props>({
     try { rig = parseRig(pr.rig); } catch (e) {
       return [`property "rig": ${(e as Error).message}`];
     }
-    try { tracksOf(pr, rig, env.clipFrames); } catch (e) {
+    try {
+      const why = validateTracks(tracksOf(pr, rig, env.clipFrames), rig);
+      if (why.length) {
+        return [`property "motion": clip too short for "${pr.motion}": `
+          + why.join('; ')];
+      }
+    } catch (e) {
       return [`property "motion": ${(e as Error).message}`];
     }
     const miss = missingFor(pr.motion, rig);

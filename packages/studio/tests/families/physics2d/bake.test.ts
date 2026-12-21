@@ -1,7 +1,8 @@
-import { beforeEach, describe, expect, it } from 'vitest';
+import { beforeAll, beforeEach, describe, expect, it } from 'vitest';
 import { resolveProps } from '../../../src/component';
 import {
-  bake, clearBakes, keyOf, stats, type BakeConfig,
+  bake, cacheSize, clearBakes, engineReady, keyOf, MAX_BAKES, stats,
+  type BakeConfig,
 } from '../../../src/families/physics2d/bake';
 import { hexPoints, rng } from '../../../src/families/physics2d/bodies';
 import {
@@ -25,6 +26,7 @@ const drop = (s: { kind: string; half: number }, a: number): number =>
     ? s.half * (Math.abs(Math.cos(a)) + Math.abs(Math.sin(a)))
     : Math.max(...hexPoints(s.half, a).map((q) => q[1]));
 
+beforeAll(async () => { await engineReady; });
 beforeEach(() => { clearBakes(); stats.runs = 0; });
 
 describe('bake', () => {
@@ -94,5 +96,20 @@ describe('replay', () => {
     const a = JSON.stringify(physics2d.render(pr, ctx(60)));
     physics2d.render(pr, ctx(10));
     expect(JSON.stringify(physics2d.render(pr, ctx(60)))).toBe(a);
+  });
+});
+
+describe('bake: bounded cache', () => {
+  it('keeps at most MAX_BAKES configs, dropping the oldest', () => {
+    const small = { ...CFG, count: 2, frames: 3 };
+    for (let seed = 1; seed <= MAX_BAKES + 4; seed++) {
+      bake({ ...small, seed });
+    }
+    expect(cacheSize()).toBe(MAX_BAKES);
+    const runs = stats.runs;
+    bake({ ...small, seed: MAX_BAKES + 4 });
+    expect(stats.runs).toBe(runs);
+    bake({ ...small, seed: 1 });
+    expect(stats.runs).toBe(runs + 1);
   });
 });

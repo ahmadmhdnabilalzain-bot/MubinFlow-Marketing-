@@ -51,6 +51,9 @@ class Pen {
   private cur: Vec = [0, 0];
   private start: Vec = [0, 0];
   private last: Vec | null = null;
+  /** Which curve `last` is the handle of: smooth commands mirror only
+   * a handle of their own kind (S after C or S, T after Q or T). */
+  private lastKind: "c" | "q" | null = null;
 
   private begin(p: Vec): void {
     this.end(false);
@@ -67,7 +70,9 @@ class Pen {
     this.cur = p;
   }
   end(closed: boolean): void {
-    if (this.vs.length > 1 || closed) this.flush(closed);
+    if (this.vs.length > 1 || (closed && this.vs.length === 1)) {
+      this.flush(closed);
+    }
     this.vs = [];
   }
   private flush(closed: boolean): void {
@@ -86,28 +91,33 @@ class Pen {
     const abs = (k: number): Vec =>
       rel ? [x + a[k]!, y + a[k + 1]!] : [a[k]!, a[k + 1]!];
     switch (op.toUpperCase()) {
-      case "M": this.begin(abs(0)); this.last = null; break;
-      case "L": this.add(abs(0)); this.last = null; break;
-      case "H": this.add([rel ? x + a[0]! : a[0]!, y]); this.last = null; break;
-      case "V": this.add([x, rel ? y + a[0]! : a[0]!]); this.last = null; break;
-      case "C": this.add(abs(4), abs(0), abs(2)); this.last = abs(2); break;
-      case "S": this.add(abs(2), this.reflect(), abs(0)); this.last = abs(0);
+      case "M": this.begin(abs(0)); this.keep(null); break;
+      case "L": this.add(abs(0)); this.keep(null); break;
+      case "H": this.add([rel ? x + a[0]! : a[0]!, y]); this.keep(null); break;
+      case "V": this.add([x, rel ? y + a[0]! : a[0]!]); this.keep(null); break;
+      case "C": this.add(abs(4), abs(0), abs(2)); this.keep("c", abs(2));
         break;
+      case "S": this.add(abs(2), this.reflect("c"), abs(0));
+        this.keep("c", abs(0)); break;
       case "Q": this.quad(abs(0), abs(2)); break;
-      case "T": this.quad(this.reflect(), abs(0)); break;
-      case "Z": this.end(true); this.last = null; break;
+      case "T": this.quad(this.reflect("q"), abs(0)); break;
+      case "Z": this.end(true); this.keep(null); break;
     }
   }
-  private reflect(): Vec {
+  private keep(kind: "c" | "q" | null, handle: Vec | null = null): void {
+    this.lastKind = kind; this.last = handle;
+  }
+  private reflect(kind: "c" | "q"): Vec {
     const [x, y] = this.cur as [number, number];
-    return this.last ? [2 * x - this.last[0]!, 2 * y - this.last[1]!] : [x, y];
+    return this.last && this.lastKind === kind
+      ? [2 * x - this.last[0]!, 2 * y - this.last[1]!] : [x, y];
   }
   private quad(q: Vec, p: Vec): void {
     const [x, y] = this.cur as [number, number];
     const c1: Vec = [x + 2 / 3 * (q[0]! - x), y + 2 / 3 * (q[1]! - y)];
     const c2: Vec = [p[0]! + 2 / 3 * (q[0]! - p[0]!),
       p[1]! + 2 / 3 * (q[1]! - p[1]!)];
-    this.add(p, c1, c2); this.last = q;
+    this.add(p, c1, c2); this.keep("q", q);
   }
 }
 

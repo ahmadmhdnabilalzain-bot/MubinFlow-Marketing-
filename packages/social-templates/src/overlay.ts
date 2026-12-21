@@ -216,7 +216,7 @@ function check(s: OverlaySpec): void {
     if (!OVERLAY_ANCHORS.includes(i.anchor)) {
       throw new Error(`overlay: no anchor ${i.anchor}`);
     }
-    if (i.size !== undefined && (i.size < 0.5 || i.size > 2)) {
+    if (i.size !== undefined && !(i.size >= 0.5 && i.size <= 2)) {
       throw new Error("overlay: size is 0.5 to 2");
     }
   }

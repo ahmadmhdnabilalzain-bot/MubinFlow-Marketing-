@@ -54,6 +54,38 @@ const AUDIT = `(() => {
       out.push(name(leaves[i]) + " overlaps " + name(leaves[j]));
     }
   }
+  // A marker is judged by the box it paints: when its background is a
+  // band (Arabic), that band, not the font's taller content area (an Arabic
+  // marker with no band is judged by its whole box). It must clear every
+  // other marker, text block and picture. A Latin marker fills its line
+  // box and is not judged here.
+  const paint = (e, r) => {
+    const cs = getComputedStyle(e), sz = cs.backgroundSize.split(" ")[1];
+    const h = parseFloat(sz);
+    if (!sz || !(h > 0) || sz.endsWith("%")) {
+      return document.documentElement.dir === "rtl" ? r : null;
+    }
+    const y = (parseFloat(cs.backgroundPositionY) || 0) / 100;
+    const top = r.top + (r.height - h) * y;
+    return { left: r.left, right: r.right, top, bottom: top + h };
+  };
+  const marks = [...document.querySelectorAll(".s .r-m")].flatMap((e) =>
+    [...e.getClientRects()].map((r) => ({ e, r: paint(e, r) })))
+    .filter((m) => m.r);
+  const hit = (a, b) => Math.min(a.right, b.right) - Math.max(a.left,
+    b.left) > 2 && Math.min(a.bottom, b.bottom) - Math.max(a.top, b.top) > 0;
+  const others = [...leaves.filter((l) => !l.querySelector(".r-m")),
+    ...[...document.querySelectorAll(".s .ph,.s .cut,.s img,.s .bgp")]
+      .filter((p) => { const q = p.getBoundingClientRect();   // a picture
+        return q.width * q.height < W * H * 0.5; })];   // behind it all is fine
+  marks.forEach((m, i) => {
+    if (marks.some((n, j) => j > i && hit(m.r, n.r))) {
+      out.push("marker box overlaps another marker box");
+    }
+    for (const o of others) if (hit(m.r, o.getBoundingClientRect())) {
+      out.push("marker box overlaps " + name(o));
+    }
+  });
   const fit = [...document.querySelectorAll("[data-fit]")];
   for (const e of fit) {
     const fs = parseFloat(getComputedStyle(e).fontSize);
@@ -90,15 +122,16 @@ export async function renderSlide(inp: SlideInput, out: string,
   const b = browser ?? await launch();
   try {
     const page = await b.newPage({ viewport: { width: w, height: h } });
-    await page.setContent(fam ? pageOf(inp, fam) : pageOf(inp),
-      { waitUntil: "load" });
-    await page.evaluate(() => document.fonts.ready);
-    const overflow = await page.evaluate(AUDIT) as string[];
-    const jpg = /\.jpe?g$/i.test(out);
-    await page.screenshot({ path: out, type: jpg ? "jpeg" : "png",
-      ...(jpg ? { quality: 93 } : {}) });
-    await page.close();
-    return { file: out, width: w, height: h, overflow };
+    try {
+      await page.setContent(fam ? pageOf(inp, fam) : pageOf(inp),
+        { waitUntil: "load" });
+      await page.evaluate(() => document.fonts.ready);
+      const overflow = await page.evaluate(AUDIT) as string[];
+      const jpg = /\.jpe?g$/i.test(out);
+      await page.screenshot({ path: out, type: jpg ? "jpeg" : "png",
+        ...(jpg ? { quality: 93 } : {}) });
+      return { file: out, width: w, height: h, overflow };
+    } finally { await page.close(); }
   } finally {
     if (!browser) await b.close();
   }

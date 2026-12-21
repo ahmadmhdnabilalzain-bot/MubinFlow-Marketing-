@@ -1,8 +1,13 @@
 // Minutes from payment to the first deliverable, from the jobs table.
 import assert from 'node:assert/strict';
 import { test } from 'node:test';
+import fs from 'node:fs';
+import os from 'node:os';
+import path from 'node:path';
+import { spawnSync } from 'node:child_process';
 import {
-  extractTables, firstDeliverable, line, perService, timeJob, timeTable,
+  extractTables, firstDeliverable, line, perService, readFile, timeJob,
+  timeTable,
 } from './order-timing.mjs';
 
 const ev = (kind, at) => ({ kind, at, what: kind });
@@ -74,3 +79,29 @@ test('tables are found inside a filed run, strings with brackets ok', () => {
   assert.equal(t[0].orders[0].history[0].what, 'a ] b');
   assert.deepEqual(extractTables('nothing here'), []);
 });
+
+test('a top-level JSON array of jobs is a table', () => {
+  const t = [{ job: 'a', kind: 'logo', paidAt: '2026-12-20T09:00:00.000Z',
+    history: [ev('delivered', '2026-12-20T09:05:00.000Z')] }];
+  assert.equal(timeTable(t)[0].minutes, 5);
+  const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'ot-'));
+  const f = path.join(dir, 'jobs.json');
+  fs.writeFileSync(f, JSON.stringify(t));
+  assert.equal(readFile(f).flatMap(timeTable)[0].minutes, 5);
+});
+
+test('an unreadable file is a named fault; the others are still read',
+  () => {
+    const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'ot-'));
+    const good = path.join(dir, 'jobs.json');
+    fs.writeFileSync(good, JSON.stringify([{ job: 'a', kind: 'logo',
+      paidAt: '2026-12-20T09:00:00.000Z',
+      history: [ev('delivered', '2026-12-20T09:05:00.000Z')] }]));
+    const gone = path.join(dir, 'missing.json');
+    assert.match(readFile(gone)[0].fault, /missing\.json: unreadable/);
+    const r = spawnSync('node', ['tools/order-timing.mjs', gone, good]);
+    assert.equal(r.status, 1);
+    assert.match(String(r.stderr), /fault: .*missing\.json: unreadable/);
+    assert.match(String(r.stdout), /logo: 1 job\(s\), median 5 min/);
+    assert.doesNotMatch(String(r.stderr), /at .*\.mjs:\d+/);
+  });

@@ -5,6 +5,7 @@
 // global translation per frame pair (a least-squares optical flow on
 // the grey thumbnails): it sees pans, slides and drifts, not spins or
 // zooms, which read as still and are never failed on direction.
+import { resolve } from "node:path";
 import { distance } from "../../studio/src/scenes/jumps";
 import {
   frameRate, MIN_FRAMES, readThumbs, steps, STILL_MAX, THUMB_H, THUMB_W,
@@ -123,8 +124,11 @@ export function checkDirection(inc: Flow, out: Flow, last: number,
 
 /** Both loop measures on one file. */
 export async function loopCheck(file: string): Promise<LoopReport> {
-  const fps = frameRate(file);
-  const t = await readThumbs(file);
+  // Absolute, so a name that starts with a dash is never read as an
+  // option by the probe.
+  const at = resolve(file);
+  const fps = frameRate(at);
+  const t = await readThumbs(at);
   const n = t.length;
   const base = { file, fps, frames: n };
   const none: Flow = { dx: 0, dy: 0 };

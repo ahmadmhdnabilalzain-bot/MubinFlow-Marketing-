@@ -151,43 +151,49 @@ export async function renderFile(
   checkTransparent(c, o, out);
   const base = path.dirname(path.resolve(compositionFile));
   const stage = fs.mkdtempSync(path.join(os.tmpdir(), 'studio-'));
-  let t = Date.now();
-  const pre = await prepare(c, base, stage);
-  lap('prepare', t);
-  t = Date.now();
-  const r = await openRenderer(pre, stage, workers,
-    { ...(o.draft === undefined ? {} : { draft: o.draft }),
-      ...(o.transparent ? { transparent: true } : {}) });
-  lap('pageStart', t);
-  const draft = o.draft ?? null;
   const silent = `${out}.video${o.transparent
     ? alphaExtension(o.transparent) : '.mp4'}`;
+  // a failed render leaves neither the stage folder nor a half-made
+  // file beside the output
   try {
+    let t = Date.now();
+    const pre = await prepare(c, base, stage);
+    lap('prepare', t);
     t = Date.now();
-    await checked(r, c, o);
-    lap('measure', t);
+    const r = await openRenderer(pre, stage, workers,
+      { ...(o.draft === undefined ? {} : { draft: o.draft }),
+        ...(o.transparent ? { transparent: true } : {}) });
+    lap('pageStart', t);
+    const draft = o.draft ?? null;
+    try {
+      t = Date.now();
+      await checked(r, c, o);
+      lap('measure', t);
+      t = Date.now();
+      await encodeVideo(c, r, silent, draft, o.transparent ?? null);
+      lap('captureAndEncode', t);
+    } finally {
+      await r.close();
+    }
     t = Date.now();
-    await encodeVideo(c, r, silent, draft, o.transparent ?? null);
-    lap('captureAndEncode', t);
+    const wav = path.join(stage, 'mix.wav');
+    const hasAudio = await mixAudio(pre, wav);
+    if (hasAudio && o.transparent) {
+      await muxAlphaSound(o.transparent, silent, wav, out,
+        c.canvas.frames / c.canvas.fps);
+      fs.rmSync(silent);
+    } else if (hasAudio) {
+      await run('ffmpeg', ['-v', 'error', '-y', '-i', silent, '-i', wav,
+        '-c:v', 'copy', '-af', 'apad', '-c:a', 'aac', '-b:a', '192k', '-t',
+        String(c.canvas.frames / c.canvas.fps), out]);
+      fs.rmSync(silent);
+    } else fs.renameSync(silent, out);
+    lap('mux', t);
+    return { out, frames: c.canvas.frames,
+      seconds: (Date.now() - t0) / 1000, bytes: fs.statSync(out).size,
+      loudness: hasAudio ? await measureLoudness(out) : null };
   } finally {
-    await r.close();
+    fs.rmSync(silent, { force: true });
+    fs.rmSync(stage, { recursive: true, force: true });
   }
-  t = Date.now();
-  const wav = path.join(stage, 'mix.wav');
-  const hasAudio = await mixAudio(pre, wav);
-  if (hasAudio && o.transparent) {
-    await muxAlphaSound(o.transparent, silent, wav, out,
-      c.canvas.frames / c.canvas.fps);
-    fs.rmSync(silent);
-  } else if (hasAudio) {
-    await run('ffmpeg', ['-v', 'error', '-y', '-i', silent, '-i', wav,
-      '-c:v', 'copy', '-af', 'apad', '-c:a', 'aac', '-b:a', '192k', '-t',
-      String(c.canvas.frames / c.canvas.fps), out]);
-    fs.rmSync(silent);
-  } else fs.renameSync(silent, out);
-  fs.rmSync(stage, { recursive: true, force: true });
-  lap('mux', t);
-  return { out, frames: c.canvas.frames,
-    seconds: (Date.now() - t0) / 1000, bytes: fs.statSync(out).size,
-    loudness: hasAudio ? await measureLoudness(out) : null };
 }

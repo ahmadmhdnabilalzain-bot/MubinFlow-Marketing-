@@ -8,8 +8,10 @@
 // box.dataset.mfMode says what it is doing: waiting, shader, still or
 // gradient; mfFrames counts the frames drawn.
 export const RUNTIME_SOURCE = `function mfEmbed(box, sc, opt) {
-  var o = { scale: 1, dpi: 1.5, fps: 60, lazyLoad: true, production: true };
-  for (var k in opt) if (opt[k] != null) o[k] = opt[k];
+  var d = { scale: 1, dpi: 1.5, fps: 60, lazyLoad: true, production: true };
+  var r = { scale: [.25, 2], dpi: [1, 3], fps: [1, 120] }, o = {}, k;
+  for (k in d) o[k] = opt && opt[k] != null ? opt[k] : d[k];
+  for (k in r) if (!(o[k] >= r[k][0] && o[k] <= r[k][1])) o[k] = d[k];
   var cv, gl, pr, raf = 0, vis = false, built = false, last = -1e9;
   var n = 0, mx = .5, my = .5, io, stopped = false;
   var rm = matchMedia("(prefers-reduced-motion: reduce)").matches;
@@ -17,10 +19,14 @@ export const RUNTIME_SOURCE = `function mfEmbed(box, sc, opt) {
   var u = function (s) { return gl.getUniformLocation(pr, s); };
   box.style.background = sc.fallback;
   set("waiting");
+  function lose() {
+    var x = gl && gl.getExtension("WEBGL_lose_context");
+    if (x) x.loseContext();
+  }
   function fail(why) {
     if (!o.production) console.warn("mfEmbed: " + why);
     if (cv) cv.remove();
-    cv = null; set("gradient");
+    lose(); cv = null; set("gradient");
   }
   function link() {
     pr = gl.createProgram();
@@ -93,7 +99,6 @@ export const RUNTIME_SOURCE = `function mfEmbed(box, sc, opt) {
     stopped = true; sync(); if (io) io.disconnect();
     box.removeEventListener("pointermove", move);
     document.removeEventListener("visibilitychange", sync);
-    if (cv) { cv.remove(); var x = gl.getExtension("WEBGL_lose_context");
-      if (x) x.loseContext(); }
+    if (cv) { cv.remove(); lose(); }
   };
 }`;

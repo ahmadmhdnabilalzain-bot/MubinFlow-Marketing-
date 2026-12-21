@@ -9,6 +9,8 @@
 //   node tools/pool.mjs audit --full        the 7 checks, door size, door scope
 //   node tools/pool.mjs ingest <file> --service <id|common> --segment <s>
 //     [--dry-run]                           new knowledge, cleanly (4uv)
+//   node tools/pool.mjs ingest-generated    record what the generators
+//     [--dry-run]                           wrote (npm run gen calls it)
 //   node tools/pool.mjs baseline            write the baseline once
 //   node tools/pool.mjs ingest-check        files changed outside ingest
 import { search, read, open, mapAt } from "./lib/knowledge-pool.mjs";
@@ -47,7 +49,8 @@ async function run() {
       console.log(`${h.path}  [${h.services.join(",")}] ${h.segment}`);
       console.log(`  ${h.title} - ${h.summary}`);
     }
-  } else if (["ingest", "baseline", "ingest-check"].includes(cmd)) {
+  } else if (["ingest", "baseline", "ingest-check",
+    "ingest-generated"].includes(cmd)) {
     await (await import("./lib/pool-ingest-cli.mjs")).run(cmd, rest);
   } else if (cmd === "audit" && rest.includes("--full")) {
     const m = await import("./lib/pool-audit-full.mjs");

@@ -51,18 +51,24 @@ export async function served<T>(dir: string,
   } finally { await new Promise((ok) => srv.close(ok)); }
 }
 
+/** Where the check's own modules are loaded from: by path, because the
+ * package is not a dependency of this host's own manifest and the check
+ * loads only where it runs. A test stands in for a module that is gone. */
+export type BarLoad = { check(): Promise<unknown>; bar(): Promise<unknown> };
+const LOAD: BarLoad = {
+  check: () => import("../../site-check/src/index"),
+  bar: () => import("../../site-check/src/bar/index.mjs") };
+
 /** The production ports: site_check for real; the cold review is held
- * until an owner-joined seat replaces it. */
-export function barPorts(): BarPorts {
+ * until an owner-joined seat replaces it. A module that will not load
+ * refuses this one build ("site_check did not run"), never the step. */
+export function barPorts(load: BarLoad = LOAD): BarPorts {
   return {
     async check(i) {
-      // by path: the package is not a dependency of this host's own
-      // manifest, and the check loads only where it runs
-      const sc = await import("../../site-check/src/index") as {
-        runSiteCheck(o: object): Promise<{ checks: Result[] }> };
-      const bar = await import("../../site-check/src/bar/index.mjs") as {
-        WIDTHS: number[] };
       try {
+        const sc = await load.check() as {
+          runSiteCheck(o: object): Promise<{ checks: Result[] }> };
+        const bar = await load.bar() as { WIDTHS: number[] };
         return await served(i.dir, async (url) => {
           const run = await sc.runSiteCheck({ url, lang: "en",
             widths: bar.WIDTHS, allowLocal: true });

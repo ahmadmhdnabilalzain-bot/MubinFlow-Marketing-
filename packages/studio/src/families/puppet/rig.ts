@@ -61,7 +61,7 @@ export function clampAngle(j: Pick<Joint, 'min' | 'max'>, deg: number): number {
 export function worldMatrices(
   rig: Rig, angles: Readonly<Record<string, number>>,
 ): Record<string, Mat> {
-  const out: Record<string, Mat> = {};
+  const out: Record<string, Mat> = Object.create(null);
   const byId = new Map(rig.joints.map((j) => [j.id, j]));
   const build = (j: Joint): Mat => {
     const done = out[j.id];
@@ -73,6 +73,10 @@ export function worldMatrices(
   for (const j of rig.joints) build(j);
   return out;
 }
+
+/** Largest spring values the frame-by-frame solver stays stable at. */
+export const MAX_STIFFNESS = 20000;
+export const MAX_DAMPING = 100;
 
 const KINDS = ['image', 'rect', 'ellipse', 'path'];
 const num = (v: unknown): v is number =>
@@ -89,6 +93,11 @@ function checkJoints(joints: Raw[], out: string[]): void {
     if (ids.has(id)) out.push(`two joints named "${id}": ids are unique`);
     ids.add(id);
     if (!pair(j.pivot, 2)) out.push(`joint "${id}" needs a pivot [x, y]`);
+    for (const k of ['min', 'max', 'rest'] as const) {
+      if (j[k] !== undefined && !num(j[k])) {
+        out.push(`joint "${id}": ${k} must be a number of degrees`);
+      }
+    }
     if ((j.min ?? -180) > (j.max ?? 180)) {
       out.push(`joint "${id}": min ${j.min} is above its max ${j.max}`);
     }
@@ -97,6 +106,11 @@ function checkJoints(joints: Raw[], out: string[]): void {
       && sp.damping >= 0)) {
       out.push(`joint "${id}": spring needs a stiffness above 0 and a `
         + 'damping of 0 or more');
+    } else if (sp && (sp.stiffness > MAX_STIFFNESS
+      || sp.damping > MAX_DAMPING)) {
+      out.push(`joint "${id}": spring stiffness may be at most `
+        + `${MAX_STIFFNESS} and damping at most ${MAX_DAMPING}, or the `
+        + 'swing cannot be worked out frame by frame');
     }
   }
   const byId = new Map(joints.map((j) => [String(j?.id), j]));

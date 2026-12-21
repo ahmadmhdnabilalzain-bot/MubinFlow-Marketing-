@@ -36,6 +36,23 @@ describe("a verified payment", () => {
     expect(o.payments).toEqual([{ order: "o1", paid: true,
       event: { id: "evt_1", amount: 100, currency: "AED", at } }]);
   });
+  it("reaches the order file whole: written beside, renamed over", async () => {
+    const db = await dbOf(), { dir, f } = orderIn();
+    await recordVerifiedPayment(db, { client: "c1", order: "c1",
+      event: { id: "evt_a", amountFils: 100 }, at });
+    const before = fs.readFileSync(f, "utf8");
+    const real = fs.renameSync;
+    fs.renameSync = () => { throw new Error("the disk went away"); };
+    try {
+      await expect(applyPayments(db, filesIn(dir))).rejects
+        .toThrow(/disk went away/);
+    } finally { fs.renameSync = real; }
+    expect(fs.readFileSync(f, "utf8")).toBe(before);
+    expect(fs.readdirSync(path.dirname(f))).toEqual(["order.json"]);
+    // the payment was kept for the next tick, and lands then
+    expect(await applyPayments(db, filesIn(dir))).toEqual(["c1"]);
+    expect(fs.readdirSync(path.dirname(f))).toEqual(["order.json"]);
+  });
   it("another client's order is never touched", async () => {
     const db = await dbOf(), { dir, f } = orderIn();
     await recordVerifiedPayment(db, { client: "c2", order: "c2",

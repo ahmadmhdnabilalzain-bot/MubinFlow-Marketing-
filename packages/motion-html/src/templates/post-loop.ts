@@ -11,6 +11,11 @@ export type PostLoopInput = {
   accentWords?: number[];
 } & Common;
 
+/** The picture's file name as a URL path piece: # ? % and a quote in a
+ * name must not act as URL or CSS syntax. */
+const urlName = (file: string): string => esc(encodeURIComponent(
+  file.split("/").pop()!).replace(/'/g, "%27"));
+
 const sizeOf = (chars: number): number =>
   chars <= 24 ? 9.5 : chars <= 40 ? 8 : 6.5;
 
@@ -45,6 +50,9 @@ border:calc(var(--u)*.7) solid var(--accent)}`;
  * eases back so the last frame is the first and the loop is seamless. */
 export function postLoop(t: BrandTokens, i: PostLoopInput): Piece {
   const duration = clampDuration(i.duration, 4);
+  if (duration < 1.5) {   // the fades need it to end where it began
+    throw new RangeError("a loop needs at least 1.5 seconds to close");
+  }
   const ws = words(i.headline);
   if (ws.length === 0) throw new RangeError("the loop needs a headline");
   const dir = dirFor(i, i.headline);
@@ -58,7 +66,7 @@ export function postLoop(t: BrandTokens, i: PostLoopInput): Piece {
     `<span class="mask"><span class="w${hot.has(n) ? " hot" : ""}" ` +
     `id="w${n}">${esc(w)}</span></span>`).join(" ");
   const bg = i.image
-    ? `style="background-image:url('assets/${esc(i.image.split("/").pop()!)}')"`
+    ? `style="background-image:url('assets/${urlName(i.image)}')"`
     : "";
   const html = `<div class="slide" id="bg" ${bg}></div>` +
     `<div class="scrim" id="scrim"></div><div class="pulse" id="pulse">` +
