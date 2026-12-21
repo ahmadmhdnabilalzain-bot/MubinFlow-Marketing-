@@ -123,8 +123,8 @@
    "kinds": "all",
    "words": [
     "Factual questions an agent must answer from the pack. ⏎ ",
-    "calendar planned for 24, never planned again; the price is ",
-    "fixed, not worked"
+    "one calendar planned for 30, never planned again; the ",
+    "price is fixed, not worked"
    ],
    "check": "review",
    "reasonKey": "guidance",
@@ -29880,6 +29880,57 @@
     "// What a gate, judge or maker must reach before it acts ",
     "(LEDGER 4ny, ⏎ /** Agent or shared pack ids: ",
     "skills/<id>/SKILL.md must exist. */"
+   ],
+   "check": "review",
+   "reasonKey": "guidance",
+   "reason": [
+    "guidance to an agent: the door hands it over (tested), and ",
+    "whether the work obeys it is judged by the reviewers"
+   ]
+  },
+  {
+   "id": [
+    "packages/marketing/src/marketing/services/result-lessons",
+    "-guards.ts"
+   ],
+   "rules": 1,
+   "kinds": "all",
+   "words": [
+    "* (one \"Do\", one \"Do not\", on the same words). */"
+   ],
+   "check": "review",
+   "reasonKey": "guidance",
+   "reason": [
+    "guidance to an agent: the door hands it over (tested), and ",
+    "whether the work obeys it is judged by the reviewers"
+   ]
+  },
+  {
+   "id": [
+    "packages/marketing/src/marketing/services/result-lessons",
+    "-trait.ts"
+   ],
+   "rules": 3,
+   "kinds": "all",
+   "words": [
+    "/** A win lifts at least a quarter over the client's ",
+    "median; a loss ⏎ * sits at least a fifth under it (lift is ",
+    "always \"better than the"
+   ],
+   "check": "review",
+   "reasonKey": "guidance",
+   "reason": [
+    "guidance to an agent: the door hands it over (tested), and ",
+    "whether the work obeys it is judged by the reviewers"
+   ]
+  },
+  {
+   "id": "packages/marketing/src/marketing/services/result-lessons.ts",
+   "rules": 1,
+   "kinds": "all",
+   "words": [
+    "/** The fixed rule of a trait: the kind of trait and the ",
+    "channel, never"
    ],
    "check": "review",
    "reasonKey": "guidance",
@@ -80747,12 +80798,12 @@
   },
   {
    "id": "skills/media-generation/references-consistency.md",
-   "rules": 10,
+   "rules": 11,
    "kinds": "social-content ugc-photo-video",
    "words": [
     "for files it stores; the agent never uploads a client's ",
-    "file itself ⏎ holds; each image is a step with two ",
-    "attempts at most, so a set of"
+    "file itself ⏎ those two, never from the previous frame; at ",
+    "most two hops"
    ],
    "check": "review",
    "reasonKey": "guidance",
@@ -101679,7 +101730,7 @@
   },
   {
    "id": "skills/web-developer/library/craft/art-ordering.md",
-   "rules": 16,
+   "rules": 19,
    "kinds": "website",
    "words": [
     "Placeholder art is banned (owner, 4iy): no CSS or SVG ",

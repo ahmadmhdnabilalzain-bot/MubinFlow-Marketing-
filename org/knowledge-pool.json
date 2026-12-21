@@ -617,7 +617,7 @@
  "segments": {
   "website/studies": {
    "files": 2758,
-   "bytes": 14657669
+   "bytes": 14660454
   },
   "logo-and-identity/studies": {
    "files": 2252,
@@ -625,11 +625,11 @@
   },
   "social-content/studies": {
    "files": 2520,
-   "bytes": 12883528
+   "bytes": 12883801
   },
   "social-campaigns/studies": {
    "files": 2690,
-   "bytes": 13832659
+   "bytes": 13832932
   },
   "website/order-steps": {
    "files": 60,
@@ -657,31 +657,31 @@
   },
   "social-content/craft": {
    "files": 1584,
-   "bytes": 10394988
+   "bytes": 10396350
   },
   "social-campaigns/craft": {
    "files": 1666,
-   "bytes": 10968759
+   "bytes": 10970121
   },
   "website/craft": {
    "files": 1706,
-   "bytes": 11110692
+   "bytes": 11112054
   },
   "logo-and-identity/craft": {
    "files": 904,
-   "bytes": 6153815
+   "bytes": 6154048
   },
   "seo-geo/craft": {
    "files": 950,
-   "bytes": 6594280
+   "bytes": 6594513
   },
   "ugc-photo-video/craft": {
    "files": 1477,
-   "bytes": 10018177
+   "bytes": 10019539
   },
   "ugc-photo-video/studies": {
    "files": 983,
-   "bytes": 5503730
+   "bytes": 5504003
   },
   "seo-geo/studies": {
    "files": 829,
@@ -19796,9 +19796,9 @@
      "two-part-costing.md": [
       "Two-part costing",
       "Use on every sheet (owner, LEDGER 4hg). The cos...",
-      "ed93882cf32f8551",
+      "e69b3bb9eae78ab6",
       "craft",
-      6753
+      6788
      ],
      "uae-benchmarks.md": [
       "UAE market benchmarks (parked)",
@@ -20388,9 +20388,9 @@
      "ai-asset-direction.md": [
       "Directing and signing off smart-made assets",
       "Verified: 2026-12-06",
-      "a7c7f180d8f8e4a8",
+      "349a9bbbe71acb4d",
       "craft",
-      11340
+      11538
      ],
      "brand-architecture-naming.md": [
       "Brand architecture and naming",
@@ -32435,9 +32435,9 @@
     "judging.md": [
      "Judging a result",
      "You cannot watch or hear. Judge from what the p...",
-     "dc2fff05c8be19bd",
+     "90121cd07c579b7e",
      "craft",
-     12874
+     12949
     ],
     "model-parameters.md": [
      "Model parameters, dated",
@@ -32477,9 +32477,9 @@
     "references-consistency.md": [
      "References and consistency",
      "Verified: 2026-12-14",
-     "842de62314466d26",
+     "12c94e35237bbd66",
      "craft",
-     7296
+     8350
     ],
     "request-sheet.md": [
      "The request sheet",
@@ -32540,9 +32540,9 @@
     "sources.md": [
      "Sources",
      "Every source below was opened on the retrieval...",
-     "79ea0a2cc80424a4",
+     "7e1a1fb0daa21260",
      "studies",
-     8015
+     8288
     ],
     "still-requests.md": [
      "Requests for still pictures",
@@ -44806,9 +44806,9 @@
       "art-ordering.md": [
        "Art ordering: how the page gets real art",
        "Verified: 2026-12-15",
-       "777f9b760784690d",
+       "a7dbdd7b7e85a197",
        "studies",
-       8379
+       9828
       ],
       "cap-a11y.md": [
        "Accessible, light foundations under rich visuals",
@@ -46531,9 +46531,9 @@
     "sources.md": [
      "Sources",
      "Pages opened and read on the retrieval date; n....",
-     "910ff412a19a7a42",
+     "09b731d0630624ce",
      "studies",
-     325074
+     326137
     ],
     "templates": {
      "assessment-website.md": [

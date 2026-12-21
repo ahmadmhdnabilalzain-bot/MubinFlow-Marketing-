@@ -749,7 +749,7 @@
   ]},
   {"file":
    "two-part-costing.md",
-   "hash":"59cb6d3331",
+   "hash":"1a6a378d5f",
    "tags":[
    "costing","generation","rate","card","cinematic","sheet","seconds",
    "agents"
@@ -760,9 +760,9 @@
    [63,2,"Standard piece costs"],
    [103,3,"Packages, a month"],
    [113,3,"No price, no margin, no flag (LEDGER 4qq, 4qy)"],
-   [121,3,"Not on the card; read before use"],
-   [126,2,"Arithmetic, by a calculator tool"],
-   [137,2,"Checks before the sheet leaves"]
+   [122,3,"Not on the card; read before use"],
+   [127,2,"Arithmetic, by a calculator tool"],
+   [138,2,"Checks before the sheet leaves"]
   ]},
   {"file":
    "uae-benchmarks.md",

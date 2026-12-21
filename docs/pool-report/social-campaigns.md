@@ -6,7 +6,13 @@ measured.
 
 ## What was upgraded (from git)
 
-149 commits touched the pool's map, scope, cards or door in the last day:
+151 commits touched the pool's map, scope, cards or door in the last day:
+- Ledger 4wv: keep the 80-character limit
+- Regenerate after the logo r2, calendar r3 and NB3 guide merges; ingest
+  merged judging.md
+- Route Nano Banana 3 techniques to every service; add layered web art and
+  carousel set rules
+- Cinematic reel film at the card rate (0.20 a second), with a rate test
 - Wrap long ingest lines
 - Bring Nano Banana 3 prompting knowledge to current best practice
 - W-PACK-30: social packages 16 and 30 a month across the packs
@@ -16,25 +22,19 @@ measured.
   ugc-photo-video; record ingests
 - Marquee: a visible, labelled pause button (held English lines, 4wa)
 - Regenerate after the review-logo, social-calendar and merge-film merges
-- Regenerate after the web chain-e merge
-- Build parity-scroll-block: pin, sideways track, clip reveal and marquee over
-  a mount's children
-- LEDGER 4wt: retrieval judged on paraphrase, held-out, 85 per cent floor
-- Block props and long enums to enums.md, exports question held in English,
-  Arabic scope, README setup
 
-Ingest journal: 47 ingests on 2026-12-20, 2026-12-21.
+Ingest journal: 49 ingests on 2026-12-20, 2026-12-21.
 
 ## What it includes
 
-4751 sources, 26208 KB.
+4751 sources, 26210 KB.
 
 | segment | sources | size |
 | --- | --- | --- |
 | rules | 28 | 210 KB |
-| craft | 1666 | 10712 KB |
+| craft | 1666 | 10713 KB |
 | taste | 76 | 224 KB |
-| studies | 2690 | 13508 KB |
+| studies | 2690 | 13509 KB |
 | review-bar | 247 | 1276 KB |
 | order-steps | 44 | 278 KB |
 
@@ -48,7 +48,7 @@ Ingest journal: 47 ingests on 2026-12-20, 2026-12-21.
 ## Common knowledge copied into it
 
 1776 sources (10534 KB) are common to every service and copied into this one;
-2441 (12733 KB) are shared with some services; 534 (2946 KB) are this
+2441 (12734 KB) are shared with some services; 534 (2946 KB) are this
 service's own.
 - docs/standards/judge-standards.md (146 KB)
 - skills/measurement/sources.md (124 KB)

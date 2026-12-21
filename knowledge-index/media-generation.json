@@ -66,10 +66,10 @@
   ]},
   {"file":
    "judging.md",
-   "hash":"c6ec180962",
+   "hash":"bb6d9643b5",
    "tags":[
-   "sampled","frames","report","show","clipping","failed","viewer",
-   "check"
+   "frames","sampled","report","show","clipping","check","failed",
+   "viewer"
   ],"sections":[
    [1,1,"Judging a result"],
    [9,2,"What the analysis supplies, and what it cannot show"],
@@ -83,9 +83,9 @@
    [155,2,"Evidence format"],
    [159,2,"Worked judgments"],
    [177,2,"Nano Banana 3 pictures: the review checks"],
-   [217,2,"Failure modes"],
-   [225,2,"Measures a script can run on a generated clip (run here…"],
-   [246,2,"Choosing"]
+   [218,2,"Failure modes"],
+   [226,2,"Measures a script can run on a generated clip (run here…"],
+   [247,2,"Choosing"]
   ]},
   {"file":
    "model-parameters.md",
@@ -169,21 +169,22 @@
   ]},
   {"file":
    "references-consistency.md",
-   "hash":"4211ecf441",
+   "hash":"2f0eaddcf2",
    "tags":[
-   "reference","character","shot","product","files","frame","real",
-   "references"
+   "reference","product","character","shot","frame","keeping","same",
+   "word"
   ],"sections":[
    [1,1,"References and consistency"],
    [11,2,"What a reference can do, by model"],
    [21,3,"Nano Banana 3 reference roles"],
-   [36,2,"Counting"],
-   [45,2,"Rules"],
-   [69,2,"Quality of a reference (check before attaching)"],
-   [82,2,"Consistency across pieces"],
-   [100,2,"Continuity between shots: clothing, proportions, places…"],
-   [135,2,"Failure modes"],
-   [142,2,"Choosing"]
+   [36,3,"A set that keeps one product and one person"],
+   [56,2,"Counting"],
+   [65,2,"Rules"],
+   [89,2,"Quality of a reference (check before attaching)"],
+   [102,2,"Consistency across pieces"],
+   [120,2,"Continuity between shots: clothing, proportions, places…"],
+   [155,2,"Failure modes"],
+   [162,2,"Choosing"]
   ]},
   {"file":
    "request-sheet.md",
@@ -313,7 +314,7 @@
   ]},
   {"file":
    "sources.md",
-   "hash":"68f0c4ec01",
+   "hash":"f3135fa657",
    "tags":[
    "elevenlabs","docs","https","published","publisher","retrieved",
    "supports","tier"
@@ -346,7 +347,8 @@
    [234,2,"S17631"],
    [243,2,"S17632"],
    [252,2,"S17633"],
-   [262,2,"S17634"]
+   [262,2,"S17634"],
+   [271,2,"S17635"]
   ]},
   {"file":
    "still-requests.md",

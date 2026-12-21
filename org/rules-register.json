@@ -27213,6 +27213,10 @@
     "Client media files of 500 MB and more: streamed to ",
     "storage, a test with a generated file over 500 MB."
    ],
+   "also": [
+    "packages/marketing/tests/marketing/services/result-lessons.test.ts",
+    "tools/result-lessons.test.mjs"
+   ],
    "kinds": "all"
   },
   {

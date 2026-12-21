@@ -600,27 +600,27 @@
   ]},
   {"file":
    "ai-asset-direction.md",
-   "hash":"64aaeb6f47",
+   "hash":"2cbad9cb86",
    "tags":[
-   "shots","real","smart","attempts","content","tool","arabic","checks"
+   "shot","real","smart","attempts","content","tool","arabic","checks"
   ],"sections":[
    [1,1,"Directing and signing off smart-made assets"],
    [5,2,"When to use it"],
    [12,2,"Position"],
    [19,2,"Which generator for which job"],
-   [44,2,"Decide before generating"],
-   [61,2,"Ownership"],
-   [77,2,"Disclosure and labels"],
-   [105,2,"Quality control"],
-   [115,2,"The generated-footage fault gate"],
-   [151,2,"A rework policy"],
-   [167,3,"Class a shot from the team's own data"],
-   [191,2,"Directing smart video"],
-   [198,2,"When the standard move is wrong"],
-   [205,2,"Failure modes"],
-   [215,2,"Choosing"],
-   [233,2,"What the sources add, read 14 Dec 2026"],
-   [239,2,"More traps"]
+   [47,2,"Decide before generating"],
+   [64,2,"Ownership"],
+   [80,2,"Disclosure and labels"],
+   [108,2,"Quality control"],
+   [118,2,"The generated-footage fault gate"],
+   [154,2,"A rework policy"],
+   [170,3,"Class a shot from the team's own data"],
+   [194,2,"Directing smart video"],
+   [201,2,"When the standard move is wrong"],
+   [208,2,"Failure modes"],
+   [218,2,"Choosing"],
+   [236,2,"What the sources add, read 14 Dec 2026"],
+   [242,2,"More traps"]
   ]},
   {"file":
    "brand-architecture-naming.md",
