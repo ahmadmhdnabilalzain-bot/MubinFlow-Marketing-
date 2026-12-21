@@ -6,6 +6,7 @@ import { esc } from "../tokens";
 import { TRANS, type Plan } from "../walkthrough/plan";
 import type { Physics } from "../walkthrough/spec";
 import type { Part } from "./scene";
+import { urlName } from "./util";
 
 // will-change pins each screen and the camera to a layer of its own at a
 // fixed raster scale; without it the browser resamples a screen
@@ -68,7 +69,7 @@ export function screenFlow(p: Plan): Part {
   const px = (n: number) => `${n.toFixed(2)}px`;
   const screens = p.spec.screens.map((s, i) =>
     `<div class="scr" id="s${i}"><img class="pg" id="p${i}" alt="" ` +
-    `src="assets/${esc(s.file.split("/").pop()!)}"></div>`).join("");
+    `src="assets/${urlName(s.file)}"></div>`).join("");
   const html = `<div class="vp" style="left:${px(st.x)};top:${px(st.y)};` +
     `width:${px(st.w)};height:${px(st.h)};border-radius:${px(st.r)}">` +
     `${screens}</div>`;

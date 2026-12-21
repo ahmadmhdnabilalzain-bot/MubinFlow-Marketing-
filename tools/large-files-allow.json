@@ -1,0 +1,23 @@
+{
+  "note": [
+    "Tracked files over 5 MB that stay for now, each with its reason.",
+    "A new large file is not added here: make the proof smaller."
+  ],
+  "limitBytes": 5000000,
+  "allow": {
+    "jobs/mubinflow-ae-site/docs/concept-preview/council-1/preview.png":
+      "concept preview picture of a job record",
+    "jobs/mubinflow-ae-site/docs/concept-preview/council-3/preview.png":
+      "concept preview picture of a job record",
+    "jobs/mubinflow-ae-site/docs/concept-preview/council-4/preview.png":
+      "concept preview picture of a job record",
+    "lab/cap-map/video-b/cm-vb-dialogue-shot/dialogue.mp4":
+      "filed live proof, owner to decide if it is trimmed",
+    "numpy-2.5.5-cp313-cp313-manylinux_2_27_x86_64.manylinux_2_28_x86_64.whl":
+      "python wheel at the root, to be moved out of git by the lead",
+    "opencv_python_headless-5.1.0.95-cp37-abi3-manylinux_2_28_x86_64.whl":
+      "python wheel at the root, to be moved out of git by the lead",
+    "org/horizonx-catalogue/a.json":
+      "catalogue data, read by the shader editor unit"
+  }
+}

@@ -1,3 +1,4 @@
+import { createHash } from "node:crypto";
 import type { Anim, Ease } from "../runtime";
 import { directionOf, esc, type Direction } from "../tokens";
 
@@ -43,6 +44,22 @@ export function inOut(
     },
   ];
 }
+
+/** The name a picture gets inside the project's assets folder: its own
+ * name plus a short hash of its full path, so two pictures of one name
+ * from two folders never overwrite each other. */
+export function assetFile(file: string): string {
+  const name = file.split("/").pop()!;
+  const h = createHash("sha1").update(file).digest("hex").slice(0, 8);
+  const dot = name.lastIndexOf(".");
+  return dot > 0 ? `${name.slice(0, dot)}-${h}${name.slice(dot)}`
+    : `${name}-${h}`;
+}
+
+/** A picture's file name as a URL path piece: # ? % and a quote in a
+ * name must not act as URL or CSS syntax. */
+export const urlName = (file: string): string => esc(encodeURIComponent(
+  assetFile(file)).replace(/'/g, "%27"));
 
 export const text = (s: string): string =>
   `<span dir="auto" style="unicode-bidi:plaintext">${esc(s)}</span>`;
