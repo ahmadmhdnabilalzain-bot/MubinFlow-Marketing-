@@ -1,32 +1,33 @@
 === round 1, attempt 1 ===
-Landscape 16:9 photoreal studio shot of a premium desktop monitor on a calm dark walnut desk. The quiet ground behind it is deep blue-charcoal #10151C. Soft studio light comes from the upper left with real depth of field, and a faint warm glow of #F7C948 sits low behind the monitor. On screen is a browser window with three small traffic-light dots and an address bar reading mubinflow.ae. The page shows only its first screen, the header and the hero. Nothing below the hero is visible. Fine film grain, natural reflections, crisp edges.
+Landscape 16:9 desktop shot, photoreal studio render with fine film grain. A slim aluminium desktop monitor stands on a calm desk of dark smoked oak, on a quiet ground of deep ink #10151C. Soft studio light falls from the upper left, with real depth of field and a low, soft warm glow of accent yellow #F7C948 pooling on the desk below the screen. On the screen is a browser window with three small traffic-light dots and an address bar reading mubinflow.ae. The window chrome is slate #232B36 with a hairline edge in #434C59. Inside the window only the first screen of the page shows: the header and the hero, with no later section and no footer.
 
-Page ground: #10151C, with one raised surface at #232B36. Text colours: headline #F4F6F8 on #10151C; lead and menu #AEB7C4 on #10151C; quiet metadata #5B6471 on #232B36 used only at large size; hairlines #434C59 at low opacity. Yellow #F7C948 appears only on the main button, under #10151C text, covering under a tenth of the view.
+The page ground is #10151C, deepening gently toward the corners with soft radial light and no banding.
 
-Type: a tight geometric neo-grotesque display sans with even strokes and closed apertures, like Inter Display, bold, tracked slightly tight for the headline. A clean humanist-leaning sans text cut, like Inter, for body and labels, all in sentence case.
+Header, one row across the top, in this order:
+- At the left, the first reference image: the MubinFlow wordmark, placed exactly as supplied and never redrawn.
+- Six short menu items in #AEB7C4 on #10151C: Products, MubinFlow - Marketing, MubinFlow - Insurance Brokers, About, Contact, and a language switch reading EN / AR in Latin letters.
+- At the right, one outlined button 'Start MubinFlow - Marketing', text #F4F6F8 on #10151C, with a fine #F4F6F8 hairline border.
 
-1. Header across the top on #10151C, left to right:
-   - The brand wordmark from the first reference image, placed at the left exactly as supplied.
-   - The menu: Home, Products, MubinFlow - Marketing, About, Contact.
-   - At the right, a small language switch reading EN / AR in Latin letters.
-   - An outlined button 'Start MubinFlow - Marketing', #F4F6F8 text and a hairline #F4F6F8 edge on #10151C.
+Hero, left half, top to bottom with generous space:
+1. A small label pill 'MubinFlow · All-in-one business systems', text #F4F6F8 on #232B36.
+2. The headline 'All-in-one systems where work arrives ready.' on two lines. It is set in #F4F6F8 on #10151C in a large, heavy neo-grotesque display sans: tight negative tracking, a tall x-height, flat-ended terminals and crisp geometric bowls.
+3. One lead sentence in #AEB7C4 on #10151C, in the same family's calmer text cut: 'MubinFlow - Insurance Brokers is all-in-one software for UAE brokerages: IDs, licences, census files and title deeds are read on upload, so every request reaches your team ready.'
+4. Two buttons side by side:
+   - A filled button 'Book a demo: MubinFlow - Insurance Brokers', text #10151C on #F7C948.
+   - An outlined button 'Start MubinFlow - Marketing', text #F4F6F8 on #10151C.
+5. One short proof line in #AEB7C4 on #10151C: 'In MubinFlow - Insurance Brokers an expired ID is a note and never blocks anyone.'
 
-2. Hero, left column, top to bottom:
-   - A small label pill with a 0.5 px hairline edge reading 'MubinFlow · All-in-one business systems'.
-   - The large headline on two lines, word for word: 'All-in-one systems where work arrives ready.'
-   - One lead sentence: 'MubinFlow - Insurance Brokers is all-in-one software for UAE brokerages: IDs, licences, census files and title deeds are read on upload, so every request reaches your team ready.'
-   - A filled #F7C948 button 'Book a demo: MubinFlow - Insurance Brokers' with #10151C text.
-   - Beside it, an outlined button 'Start MubinFlow - Marketing'.
-   - Under them, one proof line: 'In MubinFlow - Insurance Brokers an expired ID is a note and never blocks anyone.'
+Hero, right half: one large rendered 3D centrepiece. A horizontal sheet of liquid glass floats in space, with real caustic refraction and a 0.5 px specular catch on its top edge. Heavy cotton paper document cards with tactile fibres, no writing and no emblem, drift down above the sheet. Below the glass they re-form as one filled pale-silver panel in #AEB7C4 with a soft brushed-metal sheen. A faint #F7C948 glow sits under the glass. The cards' shadows are tinted ink, never dark-grey mud.
 
-3. Hero, right side: one large rendered 3D centrepiece. A horizontal sheet of real liquid glass with caustic refraction and a soft top-edge specular catch. Heavy blank cotton paper cards, with fibre texture and no marks or writing, drift down above the sheet. Below the glass they re-form as one filled pale-silver panel #AEB7C4 with brushed-metal finish. There is no stone. Light falls from one side and casts a real soft shadow on the ground.
+Beside the centrepiece, slightly behind it and angled toward the viewer, a thin glass screen panel carries the second reference image. This is the app screen company-fleet, placed exactly as supplied, never redrawn, extended or invented. Under it is a small tag 'Live · MubinFlow - Insurance Brokers' with a 4 px glowing dot, and a second tag 'Example: demo with fictional data', both in #AEB7C4 on #232B36.
 
-4. Around the centrepiece, four floating frosted-glass data cards. Each has a 0.5 px top-edge highlight and is joined to the centrepiece by a thin #434C59 hairline:
-   - 'Emirates ID · read on upload'
-   - 'Trade licence · read on upload'
-   - 'Census file · read on upload'
-   - The largest card holds the app screen company-fleet from the second reference image, placed exactly as supplied, whole and unaltered, never redrawn. Above it sit a small 4 px soft-yellow status dot and the label 'Live · MubinFlow - Insurance Brokers'. Below it is a quiet tag 'Example: demo with fictional data'.
+Three small floating glass data cards sit around the centrepiece. Each is joined to it by a thin #434C59 hairline, and each has text #F4F6F8 on #232B36:
+- 'Emirates ID · read on upload'
+- 'Trade licence · read on upload'
+- 'Note: ID expired. Nothing blocked.'
 
-Calm, ultra-luxury, minimal. Generous negative space with one clear focal point.
+Mood: calm, precise, ultra-luxury and minimal, with one focal point and wide open space. It reads as an international technology company.
 
-Avoid: people, faces, hands, coloured icon squares, gradient text, bright saturated colours, blurry blobs, heavy drop shadows, extra words, figures or badges.
+Palette: #10151C ground, #232B36 surfaces, #434C59 hairlines, #5B6471 desk shadows and monitor stand, #AEB7C4 secondary text and silver panel, #F4F6F8 primary text, #F7C948 accent on the main button and glow only.
+
+Text in the image is English only and spelled exactly as given. There are no people and no other words.

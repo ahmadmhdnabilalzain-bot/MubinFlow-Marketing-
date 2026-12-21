@@ -1,37 +1,26 @@
 === round 1, attempt 1 ===
-Landscape 16:9 desktop shot of one website's first screen, photoreal, fine film grain. A browser window with three traffic-light dots and an address bar reading mubinflow.ae floats on a quiet studio ground of soft graphite #232B36. Calm studio light comes from the upper left, with real depth and a soft, low glow in #F7C948 spilling from behind the window. Only the header and the hero are shown; no later section and no footer.
+Landscape 16:9 photoreal studio shot of a desktop monitor on a calm desk of dark smoked stone, set against a quiet deep ink ground #10151C. Soft studio light comes from the upper left, with real depth and a faint warm glow of #F7C948 bleeding from behind the screen onto the stone. On screen is a browser window with three traffic-light dots and an address bar reading mubinflow.ae, the address text #AEB7C4 on chrome #232B36. Only the first screen of the page shows: the header and the hero. No later section and no footer.
 
-Page ground: cool paper #F4F6F8 with fine grain.
+Page ground is cool paper #F4F6F8 with fine film grain. Layout runs top to bottom in this order.
 
-Header, one row:
-- At the left, the first reference image: the brand wordmark in ink #10151C on #F4F6F8, placed exactly as supplied and never redrawn.
-- Centre right, five short menu items in #434C59 on #F4F6F8: Home, Products, About, Contact, EN / AR.
-- At the right, one filled button in #F7C948, label "Start MubinFlow - Marketing" in #10151C on #F7C948, with a 0.5 px #10151C edge.
+1. Header. At the left is the first reference image, the MubinFlow wordmark in dark ink, placed exactly as supplied and never redrawn. To its right are menu items in #434C59 on #F4F6F8: Home, Products, About, Contact, and a small language switch reading EN / AR in Latin letters. At the far right is one filled button, 'Start MubinFlow - Marketing', in #10151C on #F7C948, with a 0.5 px #10151C edge and modest corner radius.
 
-Hero, left half, in this order:
-1. A small label pill, hairline #5B6471 at low opacity, text #434C59 on #F4F6F8: "MubinFlow · All-in-one systems by sector".
-2. A large headline on three short lines, #232B36 on #F4F6F8, word for word: "Every part of your company, one system."
-3. One lead sentence, #434C59 on #F4F6F8: "From the first quote to the payslip, MubinFlow runs sales, service, finance and payroll as one live system in two languages, built sector by sector for UAE companies."
-4. A filled #F7C948 button "Start MubinFlow - Marketing" in #10151C with its 0.5 px #10151C edge, and beside it an outlined button "Book a demo: MubinFlow - Insurance Brokers" in #232B36 on #F4F6F8 with a 0.5 px #232B36 outline.
-5. One short proof line, #5B6471 on #F4F6F8: "Renewals flagged at 45, 30 and 15 days in MubinFlow - Insurance Brokers".
+2. Hero, left half, top to bottom:
+   - A small label pill, 'MubinFlow · All-in-one systems by sector', in #434C59 on #F4F6F8 with a hairline #5B6471 edge.
+   - A large three-line headline, word for word: 'Every part of your company, one system.' Set in #232B36 on #F4F6F8 in a tight, confident display grotesque with crisp, even strokes, medium weight and slightly negative tracking.
+   - One lead sentence in a quiet neo-grotesque text cut, #434C59 on #F4F6F8: 'From the first quote to the payslip, MubinFlow runs sales, service, finance and payroll as one live system, in Arabic and English, built sector by sector for UAE companies.'
+   - Two buttons side by side. The filled one is 'Start MubinFlow - Marketing', in #10151C on #F7C948 with its 0.5 px #10151C edge. The outlined one is 'Book a demo: MubinFlow - Insurance Brokers', in #232B36 on #F4F6F8 with a 1 px #232B36 outline.
+   - One short proof line under them, in #5B6471 on #F4F6F8: 'Renewals flagged at 45, 30 and 15 days in MubinFlow - Insurance Brokers.'
 
-Hero, right half: one large rendered 3D centrepiece. It is a tall modern building cut open in section like an architectural model, built of dark honed stone, smoked glass and brushed brass. Every floor is an empty, softly lit room with no figures and no writing. A single vertical shaft of cool light in #F4F6F8 runs through every floor as one live core, catching brass edges with a faint #F7C948 warmth at the top. There is a real contact shadow on the paper ground, with true material roughness and reflections.
+3. Hero, right half. A large photoreal 3D centrepiece: a tall building cut open in section, standing on the paper ground. It is built of dark stone, smoked glass and brushed brass. Each floor is an empty, softly lit room with no figures and no lettering. One shaft of cool paper-coloured light, #F4F6F8, runs vertically through every floor as a single live core. Raking light falls on the stone, the brass edges catch it, and soft ambient shadow sits beneath the building. The material is real and tactile, never glossy or plastic.
 
-Three floating glass data cards sit around the building, each joined to its floor by a thin #5B6471 hairline. Each card is frosted to a #F4F6F8 tint with an #AEB7C4 hairline edge and a 0.5 px top-edge light catch:
-- Card one: "Quotations" in #232B36 on #F4F6F8, with "In MubinFlow - Insurance Brokers" in #434C59 on #F4F6F8.
-- Card two: "Renewals at 45, 30 and 15 days" in #232B36 on #F4F6F8.
-- Card three, the largest, carries the second reference image, the app screen client-cover, placed as supplied: unchanged, never redrawn, never upscaled, at its own ratio. Under it are two tags, each in #434C59 on #F4F6F8: "Live · MubinFlow - Insurance Brokers" and "Example: demo with fictional data".
+4. Data cards. Three floating frosted-glass data cards sit around the building, each joined to its floor by a thin #5B6471 hairline. Each card has a 0.5 px top-edge light catch and a soft, ink-tinted shadow. Card text is #232B36 on #F4F6F8 glass.
+   - Card one is the largest and holds the second reference image, the app screen client-cover. Place it as supplied, unaltered, never redrawn or invented, and never upscaled. Above the screen, a small tag reads 'Live · MubinFlow - Insurance Brokers' with a tiny 4 px #F7C948 dot. Below it is 'Example: demo with fictional data'.
+   - Card two reads 'Quotations from several insurers'.
+   - Card three reads 'Insurer statements, reconciled'.
 
-Type:
-- Display: a crisp modern grotesque sans with a large x-height, open rounded bowls and a medium weight, tracked tight in the manner of Inter Display.
-- Body and labels: the same family's text cut, calm and even, line height 1.5.
+Colours in use: #F4F6F8, #10151C, #232B36, #AEB7C4, #F7C948, #434C59, #5B6471. Yellow appears only on the main buttons, the small dot and the faint glow, at under a tenth of the view.
 
-Mood: calm, ultra-luxury, minimal, engineered rather than decorated, the home of an international technology company. There is generous empty space and one focal point, the cut building. The accent #F7C948 covers under a tenth of the view.
+Mood: calm, ultra-luxury, minimal and architectural, with generous space and one clear focal point. It should read like the home of a large international technology company.
 
-Palette, every colour named: #F4F6F8 page ground; #10151C wordmark ink and button text; #232B36 headline and studio ground; #434C59 body and labels; #5B6471 hairlines and proof line; #AEB7C4 glass card edges; #F7C948 main button and soft glow.
-
-Constraints:
-- All visible text is English only, short, and exactly as written above.
-- No people, no hands, no other logos, no garbled lettering, no drawn interface beyond the supplied screen.
-- No gradient words, no sparkles, no haze and no lens flare.
-- No colour is lighter than #F4F6F8 and none is darker than #10151C.
+Text in the image is English only, sharp and correctly spelled. There are no people, and no other text beyond the words given here.

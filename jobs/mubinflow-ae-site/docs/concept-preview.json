@@ -6,59 +6,69 @@
       {
         "concept": "council-1",
         "headline": "One platform. A system for every sector.",
+        "image": "docs/concept-preview/council-1/preview.png",
         "prompt": "docs/concept-preview/council-1/prompt.txt",
-        "outcome": "held",
-        "reasons": [
-          "the call failed: image call failed: usage refused: fal calls need NODE_USE_ENV_PROXY=1 (Node's fetch does not use the proxy, so the proxy cannot add the fal key); set it and run the tool again; nothing was sent"
+        "hardChecks": [
+          "prompt gate: no Arabic letters, no \"AI\" word, no claim, palette named, signed-brief facts held, length within the limit: no fault"
         ],
+        "outcome": "awaiting-owner",
+        "reasons": [],
         "rounds": 1,
-        "costUsd": 0.1171
+        "costUsd": 0.199
       },
       {
         "concept": "council-2",
         "headline": "Every part of your company, one system.",
+        "image": "docs/concept-preview/council-2/preview.png",
         "prompt": "docs/concept-preview/council-2/prompt.txt",
-        "outcome": "held",
-        "reasons": [
-          "the call failed: image call failed: usage refused: fal calls need NODE_USE_ENV_PROXY=1 (Node's fetch does not use the proxy, so the proxy cannot add the fal key); set it and run the tool again; nothing was sent"
+        "hardChecks": [
+          "prompt gate: no Arabic letters, no \"AI\" word, no claim, palette named, signed-brief facts held, length within the limit: no fault"
         ],
+        "outcome": "awaiting-owner",
+        "reasons": [],
         "rounds": 1,
-        "costUsd": 0.127
+        "costUsd": 0.2005
       },
       {
         "concept": "council-3",
         "headline": "Your clients, your team, one platform.",
+        "image": "docs/concept-preview/council-3/preview.png",
         "prompt": "docs/concept-preview/council-3/prompt.txt",
-        "outcome": "held",
-        "reasons": [
-          "the call failed: image call failed: usage refused: fal calls need NODE_USE_ENV_PROXY=1 (Node's fetch does not use the proxy, so the proxy cannot add the fal key); set it and run the tool again; nothing was sent"
+        "hardChecks": [
+          "prompt gate: no Arabic letters, no \"AI\" word, no claim, palette named, signed-brief facts held, length within the limit: no fault"
         ],
+        "outcome": "awaiting-owner",
+        "reasons": [],
         "rounds": 1,
-        "costUsd": 0.1165
+        "costUsd": 0.1928
       },
       {
         "concept": "council-4",
         "headline": "All-in-one systems where work arrives ready.",
+        "image": "docs/concept-preview/council-4/preview.png",
         "prompt": "docs/concept-preview/council-4/prompt.txt",
-        "outcome": "held",
-        "reasons": [
-          "the call failed: image call failed: usage refused: fal calls need NODE_USE_ENV_PROXY=1 (Node's fetch does not use the proxy, so the proxy cannot add the fal key); set it and run the tool again; nothing was sent"
+        "hardChecks": [
+          "prompt gate: no Arabic letters, no \"AI\" word, no claim, palette named, signed-brief facts held, length within the limit: no fault"
         ],
+        "outcome": "awaiting-owner",
+        "reasons": [],
         "rounds": 1,
-        "costUsd": 0.1064
+        "costUsd": 0.1915
       },
       {
         "concept": "council-5",
         "headline": "Marketing you approve, piece by piece.",
+        "image": "docs/concept-preview/council-5/preview.png",
         "prompt": "docs/concept-preview/council-5/prompt.txt",
-        "outcome": "held",
-        "reasons": [
-          "the call failed: image call failed: usage refused: fal calls need NODE_USE_ENV_PROXY=1 (Node's fetch does not use the proxy, so the proxy cannot add the fal key); set it and run the tool again; nothing was sent"
+        "hardChecks": [
+          "prompt gate: no Arabic letters, no \"AI\" word, no claim, palette named, signed-brief facts held, length within the limit: no fault"
         ],
+        "outcome": "awaiting-owner",
+        "reasons": [],
         "rounds": 1,
-        "costUsd": 0.1212
+        "costUsd": 0.1922
       }
     ],
-    "costUsd": 0.5882
+    "costUsd": 0.7612
   }
 }

@@ -1,35 +1,26 @@
 === round 1, attempt 1 ===
-Landscape 16:9 desktop shot, photoreal studio render with fine film grain. A browser window floats on a quiet, softly lit ground of deep slate #232B36. The window has three small traffic-light dots at top left and an address bar reading mubinflow.ae. One cool key light falls from the upper left, giving real depth and soft ambient occlusion under the window. Only the page's first screen shows: the header and the hero, nothing below.
+Landscape 16:9 photoreal studio render of a desktop browser window floating above a calm matte ground of deep slate #232B36, lit by one soft cool key light from the upper left, with fine film grain and a faint warm glow of #F7C948 spilling from behind the window's right edge. The window has three small traffic-light dots at top left and an address bar reading mubinflow.ae, with #AEB7C4 text on a #5B6471 field. Only the first screen of the page shows: the header and the hero, nothing below. The page ground is ink #10151C with fine grain and a soft radial light horizon. Everything reads in English, left to right.
 
-Page ground is ink #10151C, lightly tinted with grain, with a faint multi-layered radial light horizon behind the right half.
+Header, one slim row: at the left, the MubinFlow wordmark in its paper colour, placed exactly as the first reference image supplies it and never redrawn. In the centre, five menu items in #AEB7C4 on #10151C: Products, Insurance Brokers, Marketing, About, Contact. At the right, a quiet language switch reading "EN | AR" in #AEB7C4 on #10151C, and one small outlined button "Contact", #F4F6F8 on #10151C with a hairline #434C59 edge.
 
-Colours, each with its ground:
-- Headline and card titles: paper #F4F6F8 on #10151C.
-- Lead and proof line: mist #AEB7C4 on #10151C.
-- Hairlines: #434C59 at about 6 per cent.
-- Browser chrome and quiet dividers: #5B6471.
-- Glass cards: #232B36 surfaces with #F4F6F8 text.
-- Accent: yellow #F7C948, only on the main button, which carries #10151C text. A very soft warm #F7C948 glow sits beneath that button and as a faint rim where the light beams meet.
+Hero, left column, top to bottom:
+1. A small label pill with a 4 px glowing dot, "Live · MubinFlow - Insurance Brokers", #F4F6F8 on #232B36.
+2. The headline in two lines, large and tightly tracked: "Your clients, your team, one platform." in #F4F6F8 on #10151C.
+3. One lead sentence in #AEB7C4 on #10151C, about three lines: "MubinFlow - Insurance Brokers gives customers a personal app, companies a portal for HR and fleet, and the brokerage one operating system, all on the same live data."
+4. A filled main button "Book a demo: MubinFlow - Insurance Brokers", #10151C on #F7C948. Beside it, an outlined second button "Start MubinFlow - Marketing", #F4F6F8 on #10151C with a #434C59 hairline.
+5. One short proof line under the buttons, #AEB7C4 on #10151C: "Customer, company and brokerage share one live record."
 
-Type: a tight, upright neo-grotesque display sans with crisp, open apertures and even strokes (Inter Display, weight 600), tracked about -3 per cent. Body and labels use the same sans in its text cut (Inter), calm and highly legible. All text is English only and left to right.
+Type: the display is a crisp neo-grotesque sans drawn for large sizes, with tight apertures, even strokes and tracking pulled in about three per cent (Inter Display, weight 600). The text is the same family's open, highly legible text cut (Inter) at regular weight. There are clear size and weight steps and generous space.
 
-Header, top row:
-- At the left, the brand wordmark from the first reference image, in paper #F4F6F8, placed exactly as supplied and never redrawn.
-- Centre-right, short menu items in #AEB7C4: Products, About, Contact, Privacy, Terms, then a small language switch reading EN / AR.
-- At the far right, one outlined button with a 0.5 px #F4F6F8 hairline edge, reading "Start MubinFlow - Marketing".
+Right side, the one centrepiece: a photoreal crystal prism standing on a mirror-dark glass floor, with real caustic refraction and soft ambient occlusion. Three thin cool silver beams of light enter the prism and leave it as one lit plane. On that plane the second reference image, the app screen broker-insurance, is placed exactly as supplied, unaltered, not redrawn and not upscaled, with a small tag "Example: demo with fictional data" in #AEB7C4 on #232B36.
 
-Hero, left half, top to bottom:
-1. A small label pill with a hairline edge, a 4 px glowing status dot and neutral text: "Live · MubinFlow - Insurance Brokers".
-2. A large headline on two lines, word for word: "Your clients, your team, one platform."
-3. One lead sentence in #AEB7C4, at most three lines: "MubinFlow - Insurance Brokers gives customers a personal app, companies a portal for HR and fleet, and the brokerage one operating system, all on the same live data."
-4. A filled yellow #F7C948 button reading "Book a demo: MubinFlow - Insurance Brokers", followed by an outlined button reading "See the product".
-5. One short proof line beneath them: "Customers, companies and the brokerage share one live record."
+Three floating dark glass cards sit where the beams start. Each card is #232B36 glass with a 0.5 px top-edge light catch and #F4F6F8 text, and each is joined to its beam by a 0.5 px #434C59 hairline:
+- "Customer · Pay premiums, follow claims"
+- "Company · Group medical, fleet, property"
+- "Brokerage · Client 360"
 
-Hero, right half: a photoreal crystal prism stands on a mirror-dark glass floor, with real caustic refraction and a clean, true reflection. Three thin, cool silver light beams enter the prism from three directions and leave it as one lit plane, angled gently toward the viewer. On that plane sits the app screen from the second reference image, placed exactly as supplied: never redrawn, never upscaled and never invented. A small tag beside it reads "Example: demo with fictional data".
-
-Three floating frosted-glass data cards surround the prism. Each card is a #232B36 surface with backdrop blur, a 0.5 px top-edge specular catch and no border-plus-shadow box. A thin hairline joins each card to its own beam:
-- "Customer · Pay premiums, follow claims, download documents"
-- "Company · Group medical, fleet, property cover"
-- "Brokerage · Client 360: every policy, claim and message"
-
-Mood: calm, ultra-luxury, engineered and spacious. It should read as the home of a large international technology company, with generous negative space and one focal point. There are no people, no haze, no flare and no teal-and-orange grade. Every reflection and shadow is consistent with the single key light.
+Colour and mood:
+- Palette: #10151C, #232B36, #434C59, #5B6471, #AEB7C4, #F4F6F8, #F7C948.
+- #F7C948 appears only on the main button and in the faint background glow.
+- The mood is calm, ultra-luxury, minimal and engineered, with generous negative space and one focal point.
+- No people, no icons in tinted squares, no gradient text, no lens flare and no haze.

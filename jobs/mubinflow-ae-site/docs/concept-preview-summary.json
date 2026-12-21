@@ -1,56 +1,15 @@
 {
-  "outcome": "none passed",
+  "outcome": "awaiting owner",
   "passed": 0,
-  "awaitingOwner": 0,
+  "awaitingOwner": 5,
   "total": 5,
   "calls": {
     "writer": 5,
-    "image": 0,
+    "image": 5,
     "judge": 0
   },
-  "costUsd": 0.5882,
+  "costUsd": 0.7612,
   "estimateUsd": 1.8884,
   "hardStopUsd": 5.6651,
-  "held": [
-    {
-      "concept": "council-1",
-      "rounds": 1,
-      "costUsd": 0.1171,
-      "reasons": [
-        "the call failed: image call failed: usage refused: fal calls need NODE_USE_ENV_PROXY=1 (Node's fetch does not use the proxy, so the proxy cannot add the fal key); set it and run the tool again; nothing was sent"
-      ]
-    },
-    {
-      "concept": "council-2",
-      "rounds": 1,
-      "costUsd": 0.127,
-      "reasons": [
-        "the call failed: image call failed: usage refused: fal calls need NODE_USE_ENV_PROXY=1 (Node's fetch does not use the proxy, so the proxy cannot add the fal key); set it and run the tool again; nothing was sent"
-      ]
-    },
-    {
-      "concept": "council-3",
-      "rounds": 1,
-      "costUsd": 0.1165,
-      "reasons": [
-        "the call failed: image call failed: usage refused: fal calls need NODE_USE_ENV_PROXY=1 (Node's fetch does not use the proxy, so the proxy cannot add the fal key); set it and run the tool again; nothing was sent"
-      ]
-    },
-    {
-      "concept": "council-4",
-      "rounds": 1,
-      "costUsd": 0.1064,
-      "reasons": [
-        "the call failed: image call failed: usage refused: fal calls need NODE_USE_ENV_PROXY=1 (Node's fetch does not use the proxy, so the proxy cannot add the fal key); set it and run the tool again; nothing was sent"
-      ]
-    },
-    {
-      "concept": "council-5",
-      "rounds": 1,
-      "costUsd": 0.1212,
-      "reasons": [
-        "the call failed: image call failed: usage refused: fal calls need NODE_USE_ENV_PROXY=1 (Node's fetch does not use the proxy, so the proxy cannot add the fal key); set it and run the tool again; nothing was sent"
-      ]
-    }
-  ]
+  "held": []
 }
