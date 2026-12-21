@@ -35,6 +35,8 @@ export const ADAPTERS = {
   'bg-liquid': ['fx/backgrounds.ts', 'bgLiquid'],
   'bg-retro': ['fx/backgrounds.ts', 'bgRetro'],
   'cursor-image': ['fx/cursor.ts', 'cursorImage'],
+  'cursor-piece': ['fx/cursor-piece.ts', 'cursorPiece'],
+  'fx-piece': ['fx/fx-piece.ts', 'fxPiece'],
   'gallery-fx': ['fx/gallery.ts', 'galleryFx'],
   'electric': ['fx/electric.ts', 'electric'],
   'globe': ['fx/globe.ts', 'globe'],
@@ -64,6 +66,11 @@ export const ADAPTERS = {
   'post-grade': ['media/hero.ts', 'postGrade'],
   'atmos-hero': ['media/hero.ts', 'atmosHero'],
   'strands-hair': ['media/strands.ts', 'strands'],
+  // the scroll group (parity-scroll-block): the mount's own children
+  'clip-reveal': ['scroll.ts', 'clipReveal'],
+  'marquee': ['scroll.ts', 'marquee'],
+  'scroll-hscroll': ['scroll.ts', 'scrollHscroll'],
+  'scroll-pin': ['scroll.ts', 'scrollPin'],
   // the web-b interact and scroll group (W-WEB-ADAPT)
   'loader-intro': ['web-b/loader.ts', 'loaderIntro'],
   'keys-scroll': ['web-b/keys.ts', 'keysScroll'],
@@ -96,6 +103,21 @@ export const HINTS = {
   'bg-retro': 'draws behind the words; give the mount a min-height',
   'cursor-image': 'the mount\'s own <img> files are the pictures (trail: '
     + 'up to 12; burn: the first one only)',
+  'cursor-piece': 'the mount\'s own content stays as it is; tune: '
+    + 'colour0 to colour2 (hex, never beige), size, speed and the '
+    + 'cursor\'s own sliders (a refusal lists them)',
+  'fx-piece': 'behind the mount\'s words; give it a height; colours: '
+    + '2 to 6 hex, ground first; tunnel, helix, tilt need 1 to 12 <img '
+    + 'src alt> of the order in the mount; orb is refused (bans)',
+  'clip-reveal': 'the mount\'s children are what is uncovered; write '
+    + '2 or more',
+  'marquee': 'the children are short items (words or logos); write '
+    + 'enough for one screen width',
+  'scroll-hscroll': 'the children are cards of a set width (a min-width '
+    + 'or width in px); 3 or more',
+  'scroll-pin': 'the children are what stays on screen; style them with '
+    + 'var(--pin) (0 to 1); with steps they appear in turn and must fit '
+    + 'one screen',
   'gallery-fx': 'masonry: children each hold <img width height alt>; '
     + 'expand: children each hold <img alt> and a <figcaption>; panels: '
     + 'children are <div class=fx-panel> with a <button> and a '

@@ -118,6 +118,27 @@ Props (JSON):
 - `force` (number, default `1`): How hard the pointer pushes. values: 0 to
   4
 
+## fx-piece
+
+A live 3D piece behind the mount; tunnel, helix and tilt show the
+mount's own pictures as cards.
+
+**Package:** `@payroll/marketing-site-shaders`, `mount` (mount)
+**Needs:** none
+**Budget:** 20000 bytes gzip, 24 ms a frame
+**Reduced motion:** A flat ground in the first colour; the content
+stays.
+**Right to left:** yes; It is drawn behind the content.
+**No-script fallback:** The mount's own words and pictures on a flat
+ground.
+
+Props (JSON):
+
+- `name` (string, default `blob`): The piece. values: tunnel, helix, tilt,
+  blob, glass, sculpt, star, beams, orb
+- `colours` (array, default `[]`): 2 to 6 brand colours, the ground first;
+  no beige or purple
+
 ## globe
 
 A slow globe of the UAE with the seven emirates pinned and arcs drawn
