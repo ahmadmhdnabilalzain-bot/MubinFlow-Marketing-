@@ -4764,6 +4764,507 @@
     "10": 0
    },
    "prefixChanged": []
+  },
+  {
+   "file": "skills/managing-director/templates/proposal.md",
+   "sha": "017a43f449444bba",
+   "service": "website",
+   "segment": "order-steps",
+   "date": "2026-12-21",
+   "before": {
+    "1": 0,
+    "2": 6,
+    "3": 0,
+    "4": 0,
+    "5": 0,
+    "6": 0,
+    "7": 0,
+    "8": 0,
+    "10": 0
+   },
+   "after": {
+    "1": 0,
+    "2": 6,
+    "3": 0,
+    "4": 0,
+    "5": 0,
+    "6": 0,
+    "7": 0,
+    "8": 0,
+    "10": 0
+   },
+   "prefixChanged": [
+    "website"
+   ]
+  },
+  {
+   "file": "skills/managing-director/examples/draft-tharwa.md",
+   "sha": "c597367ae99ebaa0",
+   "service": "website",
+   "segment": "order-steps",
+   "date": "2026-12-21",
+   "before": {
+    "1": 0,
+    "2": 12,
+    "3": 0,
+    "4": 0,
+    "5": 0,
+    "6": 1,
+    "7": 0,
+    "8": 0,
+    "10": 0
+   },
+   "after": {
+    "1": 0,
+    "2": 7,
+    "3": 0,
+    "4": 0,
+    "5": 0,
+    "6": 0,
+    "7": 0,
+    "8": 0,
+    "10": 0
+   },
+   "prefixChanged": [
+    "website"
+   ]
+  },
+  {
+   "file": "skills/client-onboarding/templates/client-brief.md",
+   "sha": "7ae6dfc7c5123911",
+   "service": "website",
+   "segment": "order-steps",
+   "date": "2026-12-21",
+   "before": {
+    "1": 0,
+    "2": 7,
+    "3": 0,
+    "4": 0,
+    "5": 0,
+    "6": 0,
+    "7": 0,
+    "8": 0,
+    "10": 0
+   },
+   "after": {
+    "1": 0,
+    "2": 7,
+    "3": 0,
+    "4": 0,
+    "5": 0,
+    "6": 0,
+    "7": 0,
+    "8": 0,
+    "10": 0
+   },
+   "prefixChanged": [
+    "website"
+   ]
+  },
+  {
+   "file": "skills/client-onboarding/examples/sahaab-client-brief.md",
+   "sha": "140f1200d7072774",
+   "service": "website",
+   "segment": "order-steps",
+   "date": "2026-12-21",
+   "before": {
+    "1": 0,
+    "2": 7,
+    "3": 0,
+    "4": 0,
+    "5": 0,
+    "6": 0,
+    "7": 0,
+    "8": 0,
+    "10": 0
+   },
+   "after": {
+    "1": 0,
+    "2": 7,
+    "3": 0,
+    "4": 0,
+    "5": 0,
+    "6": 0,
+    "7": 0,
+    "8": 0,
+    "10": 0
+   },
+   "prefixChanged": [
+    "website"
+   ]
+  },
+  {
+   "file": "skills/client-onboarding/playbooks/write-client-brief.md",
+   "sha": "54fb9f7abc3c11bb",
+   "service": "website",
+   "segment": "order-steps",
+   "date": "2026-12-21",
+   "before": {
+    "1": 0,
+    "2": 7,
+    "3": 0,
+    "4": 0,
+    "5": 0,
+    "6": 0,
+    "7": 0,
+    "8": 0,
+    "10": 0
+   },
+   "after": {
+    "1": 0,
+    "2": 7,
+    "3": 0,
+    "4": 0,
+    "5": 0,
+    "6": 0,
+    "7": 0,
+    "8": 0,
+    "10": 0
+   },
+   "prefixChanged": [
+    "website",
+    "seo-geo"
+   ]
+  },
+  {
+   "file": "skills/account-manager/templates/work-request.md",
+   "sha": "f59c2f3abfcf9af5",
+   "service": "website",
+   "segment": "order-steps",
+   "date": "2026-12-21",
+   "before": {
+    "1": 0,
+    "2": 7,
+    "3": 0,
+    "4": 0,
+    "5": 0,
+    "6": 0,
+    "7": 0,
+    "8": 0,
+    "10": 0
+   },
+   "after": {
+    "1": 0,
+    "2": 7,
+    "3": 0,
+    "4": 0,
+    "5": 0,
+    "6": 0,
+    "7": 0,
+    "8": 0,
+    "10": 0
+   },
+   "prefixChanged": [
+    "website"
+   ]
+  },
+  {
+   "file": "skills/account-manager/templates/request-routing.md",
+   "sha": "69c68dcceb2d538f",
+   "service": "website",
+   "segment": "order-steps",
+   "date": "2026-12-21",
+   "before": {
+    "1": 0,
+    "2": 7,
+    "3": 0,
+    "4": 0,
+    "5": 0,
+    "6": 0,
+    "7": 0,
+    "8": 0,
+    "10": 0
+   },
+   "after": {
+    "1": 0,
+    "2": 7,
+    "3": 0,
+    "4": 0,
+    "5": 0,
+    "6": 0,
+    "7": 0,
+    "8": 0,
+    "10": 0
+   },
+   "prefixChanged": [
+    "website"
+   ]
+  },
+  {
+   "file": "skills/account-manager/examples/work-request-rimal.md",
+   "sha": "a41a2a8862976d7f",
+   "service": "website",
+   "segment": "order-steps",
+   "date": "2026-12-21",
+   "before": {
+    "1": 0,
+    "2": 7,
+    "3": 0,
+    "4": 0,
+    "5": 0,
+    "6": 0,
+    "7": 0,
+    "8": 0,
+    "10": 0
+   },
+   "after": {
+    "1": 0,
+    "2": 7,
+    "3": 0,
+    "4": 0,
+    "5": 0,
+    "6": 0,
+    "7": 0,
+    "8": 0,
+    "10": 0
+   },
+   "prefixChanged": [
+    "website"
+   ]
+  },
+  {
+   "file": "skills/account-manager/examples/request-routing-tharwa.md",
+   "sha": "ea1bf7617c67bbc8",
+   "service": "website",
+   "segment": "order-steps",
+   "date": "2026-12-21",
+   "before": {
+    "1": 0,
+    "2": 7,
+    "3": 0,
+    "4": 0,
+    "5": 0,
+    "6": 0,
+    "7": 0,
+    "8": 0,
+    "10": 0
+   },
+   "after": {
+    "1": 0,
+    "2": 7,
+    "3": 0,
+    "4": 0,
+    "5": 0,
+    "6": 0,
+    "7": 0,
+    "8": 0,
+    "10": 0
+   },
+   "prefixChanged": [
+    "website"
+   ]
+  },
+  {
+   "file": "skills/managing-director/templates/proposal-draft.md",
+   "sha": "d4c5ee01b8e14eda",
+   "service": "website",
+   "segment": "order-steps",
+   "date": "2026-12-21",
+   "before": {
+    "1": 0,
+    "2": 0,
+    "3": 0,
+    "4": 0,
+    "5": 0,
+    "6": 0,
+    "7": 0,
+    "8": 0,
+    "10": 0
+   },
+   "after": {
+    "1": 0,
+    "2": 0,
+    "3": 0,
+    "4": 0,
+    "5": 0,
+    "6": 0,
+    "7": 0,
+    "8": 0,
+    "10": 0
+   },
+   "prefixChanged": [
+    "website"
+   ]
+  },
+  {
+   "file": "docs/standards/product-policy-5.md",
+   "sha": "e7c64b0e9ee52dc2",
+   "service": "common",
+   "segment": "rules",
+   "date": "2026-12-21",
+   "before": {
+    "1": 0,
+    "2": 0,
+    "3": 0,
+    "4": 0,
+    "5": 0,
+    "6": 0,
+    "7": 0,
+    "8": 0,
+    "10": 0
+   },
+   "after": {
+    "1": 0,
+    "2": 0,
+    "3": 0,
+    "4": 0,
+    "5": 0,
+    "6": 0,
+    "7": 0,
+    "8": 0,
+    "10": 0
+   },
+   "prefixChanged": [
+    "website",
+    "logo-and-identity",
+    "social-content",
+    "seo-geo",
+    "social-campaigns",
+    "ugc-photo-video"
+   ]
+  },
+  {
+   "file": "docs/standards/product-policy-6.md",
+   "sha": "771fdcc0eaf856c9",
+   "service": "common",
+   "segment": "rules",
+   "date": "2026-12-21",
+   "before": {
+    "1": 0,
+    "2": 0,
+    "3": 0,
+    "4": 0,
+    "5": 0,
+    "6": 0,
+    "7": 0,
+    "8": 0,
+    "10": 0
+   },
+   "after": {
+    "1": 0,
+    "2": 0,
+    "3": 0,
+    "4": 0,
+    "5": 0,
+    "6": 0,
+    "7": 0,
+    "8": 0,
+    "10": 0
+   },
+   "prefixChanged": [
+    "website",
+    "logo-and-identity",
+    "social-content",
+    "seo-geo",
+    "social-campaigns",
+    "ugc-photo-video"
+   ]
+  },
+  {
+   "file": "docs/standards/product-policy-7.md",
+   "sha": "4a211cc63f2c85f6",
+   "service": "common",
+   "segment": "rules",
+   "date": "2026-12-21",
+   "before": {
+    "1": 0,
+    "2": 0,
+    "3": 0,
+    "4": 0,
+    "5": 0,
+    "6": 0,
+    "7": 0,
+    "8": 0,
+    "10": 0
+   },
+   "after": {
+    "1": 0,
+    "2": 0,
+    "3": 0,
+    "4": 0,
+    "5": 0,
+    "6": 0,
+    "7": 0,
+    "8": 0,
+    "10": 0
+   },
+   "prefixChanged": [
+    "website",
+    "logo-and-identity",
+    "social-content",
+    "seo-geo",
+    "social-campaigns",
+    "ugc-photo-video"
+   ]
+  },
+  {
+   "file": "docs/standards/product-policy-9.md",
+   "sha": "a2c35e3abc294674",
+   "service": "common",
+   "segment": "rules",
+   "date": "2026-12-21",
+   "before": {
+    "1": 0,
+    "2": 0,
+    "3": 0,
+    "4": 0,
+    "5": 0,
+    "6": 0,
+    "7": 0,
+    "8": 0,
+    "10": 0
+   },
+   "after": {
+    "1": 0,
+    "2": 0,
+    "3": 0,
+    "4": 0,
+    "5": 0,
+    "6": 0,
+    "7": 0,
+    "8": 0,
+    "10": 0
+   },
+   "prefixChanged": [
+    "website",
+    "logo-and-identity",
+    "social-content",
+    "seo-geo",
+    "social-campaigns",
+    "ugc-photo-video"
+   ]
+  },
+  {
+   "file": "skills/managing-director/SKILL.md",
+   "sha": "3429ce8800b8e290",
+   "service": "website",
+   "segment": "order-steps",
+   "date": "2026-12-21",
+   "before": {
+    "1": 0,
+    "2": 8,
+    "3": 0,
+    "4": 0,
+    "5": 0,
+    "6": 57,
+    "7": 0,
+    "8": 0,
+    "10": 0
+   },
+   "after": {
+    "1": 0,
+    "2": 8,
+    "3": 0,
+    "4": 0,
+    "5": 0,
+    "6": 0,
+    "7": 0,
+    "8": 0,
+    "10": 0
+   },
+   "prefixChanged": [
+    "website"
+   ]
   }
  ]
 }

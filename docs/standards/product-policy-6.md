@@ -23,7 +23,7 @@ When: the piece carries Arabic.
 Holds when in scope: the released plan says so.
 
 #### `came-by-proposal`
-Row: client-brief needs proposal (draft).
+Row: client-brief needs proposal-draft (draft).
 When: the client came by a proposal.
 Holds when in scope: the client's profile says so.
 
