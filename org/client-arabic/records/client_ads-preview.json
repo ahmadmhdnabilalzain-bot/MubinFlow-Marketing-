@@ -1,0 +1,173 @@
+{
+ "version": 1,
+ "subject": "client:ads-preview",
+ "textHash": [
+  "754c615f88f42a4de826ab8ad92dc8aad581019edaba9fddbeda",
+  "bea1f66709a9"
+ ],
+ "lines": [
+  {
+   "id": "client.ads-preview.standIn",
+   "ar": "طازج ومصنوع لكم. قدّموا طلبكم اليوم.",
+   "en": "Fresh and made for you. Order today."
+  },
+  {
+   "id": "client.ads-preview.platformLine",
+   "ar": [
+    "‏{name}: بحد أقصى {daily} درهم في اليوم، وعدد ",
+    "الأيام: {days} (الإجمالي {total} درهم)"
+   ],
+   "en": [
+    "{name} up to AED {daily} a day for {days} days (AED ",
+    "{total})"
+   ]
+  },
+  {
+   "id": "client.ads-preview.plan",
+   "ar": [
+    "خِطَّة إعلاناتكم جاهزة للمعاينة. الميزانية {total} ",
+    "درهم إجمالًا ابتداءً من {start}: {platforms}. ",
+    "إعلاناتكم: {ads}. سجّلوا الدخول وافتحوا الوصلة ",
+    "للموافقة على إعلان أو إخبارنا بما نغيّره. الميزانية ",
+    "ميزانيتكم الخاصة وتُدفع للمنصات، ولن يُصرف شيء قبل ",
+    "موافقتكم."
+   ],
+   "en": [
+    "Your ads plan is ready to see. Budget: AED {total} ",
+    "in all, from {start}: {platforms}. Your ads: {ads}. ",
+    "Sign in and open the link to approve an ad or tell ",
+    "us what to change. It is your own budget, paid to ",
+    "the platforms; nothing is spent until you approve ",
+    "it."
+   ]
+  },
+  {
+   "id": "client.ads-preview.roundOk",
+   "ar": "نعدّل هذا الإعلان كما طلبتم (التعديل {n} من 2).",
+   "en": [
+    "We are changing this ad as you asked (change {n} of ",
+    "2)."
+   ]
+  },
+  {
+   "id": "client.ads-preview.roundOut",
+   "ar": [
+    "استُخدم تعديلا هذا الإعلان. يسعدنا أن نصنع لكم ",
+    "إعلانًا جديدًا بدلًا منه."
+   ],
+   "en": [
+    "This ad has had its two changes. We would be glad ",
+    "to make you a new ad instead."
+   ]
+  }
+ ],
+ "date": "2026-12-21T03:00:47.278Z",
+ "verdict": "approved",
+ "rounds": [
+  {
+   "n": 0,
+   "textHash": [
+    "3fa94b854533f77e935f003c61685f6a5451cded938dff75b2ff",
+    "2437ac8cbf1a"
+   ],
+   "engineFaults": [
+    {
+     "source": "engine",
+     "line": "client.ads-preview.platformLine",
+     "excerpt": "{name}:",
+     "message": [
+      "latin-start: the piece starts with a Latin word, so ",
+      "the line is set left to right and the Arabic ends ",
+      "on the wrong side; put a right-to-left mark first"
+     ],
+     "fix": "‏{name}:",
+     "ref": "F1"
+    }
+   ],
+   "tools": [
+    {
+     "tool": "languagetool",
+     "ran": true,
+     "findings": [
+      {
+       "source": "languagetool",
+       "line": "client.ads-preview.plan",
+       "excerpt": "خطة",
+       "message": [
+        "AR_HOMOPHONES_REPLACE: لأن الخِطة هي الأرض التي ",
+        "يختطها الإنسان لنفسه"
+       ],
+       "fix": "خِطَّة",
+       "ref": "F2"
+      }
+     ]
+    },
+    {
+     "tool": "camel",
+     "ran": true,
+     "findings": [
+      {
+       "source": "camel",
+       "line": "client.ads-preview.standIn",
+       "excerpt": "اطلبوا",
+       "message": "unknown to the lexicon of Modern Standard Arabic",
+       "ref": "F3"
+      },
+      {
+       "source": "camel",
+       "line": "client.ads-preview.plan",
+       "excerpt": "الرابط",
+       "message": "unknown to the lexicon of Modern Standard Arabic",
+       "ref": "F4"
+      }
+     ]
+    }
+   ],
+   "reviews": [],
+   "rewrittenBy": {
+    "seat": "writer",
+    "model": "claude-sonnet-5-5"
+   }
+  },
+  {
+   "n": 1,
+   "textHash": [
+    "754c615f88f42a4de826ab8ad92dc8aad581019edaba9fddbeda",
+    "bea1f66709a9"
+   ],
+   "engineFaults": [],
+   "tools": [
+    {
+     "tool": "languagetool",
+     "ran": true,
+     "findings": []
+    },
+    {
+     "tool": "camel",
+     "ran": true,
+     "findings": []
+    }
+   ],
+   "reviews": [
+    {
+     "role": "editor",
+     "seat": "arabic-editor",
+     "model": "claude-sonnet-5-5",
+     "verdict": "pass",
+     "faults": [],
+     "clears": [],
+     "at": "2026-12-21T03:00:37.094Z"
+    },
+    {
+     "role": "second",
+     "seat": "arabic-second",
+     "model": "claude-opus-5-5",
+     "verdict": "pass",
+     "faults": [],
+     "clears": [],
+     "at": "2026-12-21T03:00:47.278Z"
+    }
+   ]
+  }
+ ]
+}

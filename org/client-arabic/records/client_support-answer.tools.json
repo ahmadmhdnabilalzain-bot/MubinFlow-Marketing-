@@ -1,0 +1,68 @@
+{
+ "version": 1,
+ "tier": "tools",
+ "subject": "client:support-answer",
+ "textHash": [
+  "4ebd3307669fcb6f4c1d4b586e00b5cfbd8036dd11adf401942d",
+  "357f5da4252b"
+ ],
+ "lines": [
+  {
+   "id": "client.support-answer.daysOne",
+   "ar": "يوم عمل واحد",
+   "en": "1 working day"
+  },
+  {
+   "id": "client.support-answer.daysTwo",
+   "ar": "يومَي عمل ({n})",
+   "en": "{n} working days"
+  },
+  {
+   "id": "client.support-answer.daysFew",
+   "ar": "‏{n} أيام عمل",
+   "en": "{n} working days"
+  },
+  {
+   "id": "client.support-answer.daysMany",
+   "ar": "‏{n} يوم عمل",
+   "en": "{n} working days"
+  },
+  {
+   "id": "client.support-answer.management",
+   "ar": [
+    "يحتاج هذا الأمر إلى قرار من إدارة MubinFlow، وسيصلك ",
+    "الرد خلال {days}."
+   ],
+   "en": [
+    "This needs a decision from MubinFlow's management; ",
+    "you will hear back within {days}."
+   ]
+  }
+ ],
+ "date": "2026-12-21",
+ "tools": [
+  {
+   "tool": "hunspell",
+   "version": "Hunspell 1.7.2, ar_AE dictionary 7aeb03467039",
+   "ran": true,
+   "findings": 0
+  },
+  {
+   "tool": "languagetool",
+   "version": "LanguageTool 6.6",
+   "ran": true,
+   "findings": 0
+  },
+  {
+   "tool": "camel",
+   "version": [
+    "camel-tools 1.6.0; morphology-db-msa-r13 0.4.0, ",
+    "disambig-mle-calima-msa-r13 0.2.5, ",
+    "dialectid-model26 1.1.2"
+   ],
+   "ran": true,
+   "findings": 0
+  }
+ ],
+ "findings": []
+}

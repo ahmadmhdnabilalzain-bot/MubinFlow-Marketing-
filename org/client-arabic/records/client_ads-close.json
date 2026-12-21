@@ -1,0 +1,67 @@
+{
+ "version": 1,
+ "subject": "client:ads-close",
+ "textHash": [
+  "8665760af896efecfdfee3c6e1ae2ac668ea65cb18ed0b8615c2",
+  "e9311b16ffd4"
+ ],
+ "lines": [
+  {
+   "id": "client.ads-close.closed",
+   "ar": [
+    "تم إغلاق طلب الإعلانات، فأوقفنا كل إعلان كان يعمل. ",
+    "لن يُصرف أي مبلغ آخر. لن يبدأ شيء من جديد إلا إذا ",
+    "طلبتم منا طلبًا جديدًا."
+   ],
+   "en": [
+    "Your ads order is closed, so we paused every ad ",
+    "that was running. Nothing more is spent. Nothing ",
+    "starts again unless you ask us for a new one."
+   ]
+  }
+ ],
+ "date": "2026-12-21T02:52:22.366Z",
+ "verdict": "approved",
+ "rounds": [
+  {
+   "n": 0,
+   "textHash": [
+    "8665760af896efecfdfee3c6e1ae2ac668ea65cb18ed0b8615c2",
+    "e9311b16ffd4"
+   ],
+   "engineFaults": [],
+   "tools": [
+    {
+     "tool": "languagetool",
+     "ran": true,
+     "findings": []
+    },
+    {
+     "tool": "camel",
+     "ran": true,
+     "findings": []
+    }
+   ],
+   "reviews": [
+    {
+     "role": "editor",
+     "seat": "arabic-editor",
+     "model": "claude-sonnet-5-5",
+     "verdict": "pass",
+     "faults": [],
+     "clears": [],
+     "at": "2026-12-21T02:52:15.597Z"
+    },
+    {
+     "role": "second",
+     "seat": "arabic-second",
+     "model": "claude-opus-5-5",
+     "verdict": "pass",
+     "faults": [],
+     "clears": [],
+     "at": "2026-12-21T02:52:22.366Z"
+    }
+   ]
+  }
+ ]
+}

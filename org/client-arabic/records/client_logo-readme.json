@@ -1,0 +1,159 @@
+{
+ "version": 1,
+ "subject": "client:logo-readme",
+ "textHash": [
+  "c92a8836b1649dce39c9b5becb7456bf9d7dfd5270f50374a215",
+  "b378cb4daced"
+ ],
+ "lines": [
+  {
+   "id": "client.logo-readme.title",
+   "ar": "حقيبة شعارك",
+   "en": "Your logo kit"
+  },
+  {
+   "id": "client.logo-readme.logo",
+   "ar": [
+    "شعارك. استخدمه على لافتتك وعبواتك وموقعك وصفحاتك ",
+    "على مواقع التواصل الاجتماعي."
+   ],
+   "en": [
+    "your logo. Use it on your sign, packaging, ",
+    "website\nand social pages."
+   ]
+  },
+  {
+   "id": "client.logo-readme.cards",
+   "ar": "هذه مسودات بطاقات العمل. سلّمها إلى المطبعة.",
+   "en": "your business card drafts. Give them to a printer."
+  },
+  {
+   "id": "client.logo-readme.signature",
+   "ar": "توقيع بريدك الإلكتروني. أضفه إلى إعدادات بريدك.",
+   "en": [
+    "your email signature. Paste it into your ",
+    "email\nsettings."
+   ]
+  },
+  {
+   "id": "client.logo-readme.stamp",
+   "ar": [
+    "تصميم ختم شركتك، دائري ومستطيل، بالأزرق ",
+    "وبالأسود.\nسلّمه إلى صانع الأختام الذي تختاره؛ وهو ",
+    "ليس ختمًا\nرسميًا."
+   ],
+   "en": [
+    "artwork for your company stamp, round ",
+    "and\nrectangular, in blue and in black. Give it to ",
+    "your\nown stamp maker; it is not an official stamp."
+   ]
+  },
+  {
+   "id": "client.logo-readme.guide",
+   "ar": "كيفية ربط نطاقك وإعداد الاستضافة.",
+   "en": "how to point your domain and set up hosting."
+  }
+ ],
+ "date": "2026-12-21T02:56:29.067Z",
+ "verdict": "approved",
+ "rounds": [
+  {
+   "n": 0,
+   "textHash": [
+    "7828849d7b9b312f499ec5dff4dd9920b98b1b97478049c3a781",
+    "2e72e1769246"
+   ],
+   "engineFaults": [],
+   "tools": [
+    {
+     "tool": "languagetool",
+     "ran": true,
+     "findings": []
+    },
+    {
+     "tool": "camel",
+     "ran": true,
+     "findings": []
+    }
+   ],
+   "reviews": [
+    {
+     "role": "editor",
+     "seat": "arabic-editor",
+     "model": "claude-sonnet-5-5",
+     "verdict": "pass",
+     "faults": [],
+     "clears": [],
+     "at": "2026-12-21T02:55:44.980Z"
+    },
+    {
+     "role": "second",
+     "seat": "arabic-second",
+     "model": "claude-opus-5-5",
+     "verdict": "faults",
+     "faults": [
+      {
+       "line": "client.logo-readme.logo",
+       "fault": [
+        "\"صفحاتك\" leaves out \"social\". Placed right after ",
+        "\"موقعك\", a reader can take it to mean the pages of ",
+        "the website, so the English meaning (social pages) ",
+        "is lost."
+       ],
+       "fix": [
+        "شعارك. استخدمه على لافتتك وعبواتك وموقعك وصفحاتك ",
+        "على مواقع التواصل الاجتماعي."
+       ]
+      }
+     ],
+     "clears": [],
+     "at": "2026-12-21T02:55:58.305Z"
+    }
+   ],
+   "rewrittenBy": {
+    "seat": "writer",
+    "model": "claude-sonnet-5-5"
+   }
+  },
+  {
+   "n": 1,
+   "textHash": [
+    "c92a8836b1649dce39c9b5becb7456bf9d7dfd5270f50374a215",
+    "b378cb4daced"
+   ],
+   "engineFaults": [],
+   "tools": [
+    {
+     "tool": "languagetool",
+     "ran": true,
+     "findings": []
+    },
+    {
+     "tool": "camel",
+     "ran": true,
+     "findings": []
+    }
+   ],
+   "reviews": [
+    {
+     "role": "editor",
+     "seat": "arabic-editor",
+     "model": "claude-sonnet-5-5",
+     "verdict": "pass",
+     "faults": [],
+     "clears": [],
+     "at": "2026-12-21T02:56:16.337Z"
+    },
+    {
+     "role": "second",
+     "seat": "arabic-second",
+     "model": "claude-opus-5-5",
+     "verdict": "pass",
+     "faults": [],
+     "clears": [],
+     "at": "2026-12-21T02:56:29.067Z"
+    }
+   ]
+  }
+ ]
+}

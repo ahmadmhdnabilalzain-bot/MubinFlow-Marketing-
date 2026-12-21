@@ -1,0 +1,42 @@
+{
+  "en": {
+    "title": "Your logo kit",
+    "logo": [
+      "your logo. Use it on your sign, packaging, ",
+      "website\nand social pages."
+    ],
+    "cards": [
+      "your business card drafts. Give them to a ",
+      "printer."
+    ],
+    "signature": [
+      "your email signature. Paste it into your ",
+      "email\nsettings."
+    ],
+    "stamp": [
+      "artwork for your company stamp, round ",
+      "and\nrectangular, in blue and in black. Give ",
+      "it to your\nown stamp maker; it is not an ",
+      "official stamp."
+    ],
+    "guide": "how to point your domain and set up hosting."
+  },
+  "ar": {
+    "title": "حقيبة شعارك",
+    "logo": [
+      "شعارك. استخدمه على لافتتك وعبواتك وموقعك وصفحاتك ",
+      "على مواقع التواصل الاجتماعي."
+    ],
+    "cards": "هذه مسودات بطاقات العمل. سلّمها إلى المطبعة.",
+    "signature": [
+      "توقيع بريدك الإلكتروني. أضفه إلى إعدادات ",
+      "بريدك."
+    ],
+    "stamp": [
+      "تصميم ختم شركتك، دائري ومستطيل، بالأزرق ",
+      "وبالأسود.\nسلّمه إلى صانع الأختام الذي تختاره؛ ",
+      "وهو ليس ختمًا\nرسميًا."
+    ],
+    "guide": "كيفية ربط نطاقك وإعداد الاستضافة."
+  }
+}

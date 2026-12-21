@@ -1,0 +1,283 @@
+{
+ "version": 1,
+ "subject": "client:ads-listen",
+ "textHash": [
+  "74135ab04243fbde20066b6ca6322ecbc6b8510dd23e2d949699",
+  "ef8e944d722f"
+ ],
+ "lines": [
+  {
+   "id": "client.ads-listen.noShareRival",
+   "ar": "لا حصة حضور بعد: سمّوا منافسًا واحدًا على الأقل.",
+   "en": "No share of voice yet: name at least one rival."
+  },
+  {
+   "id": "client.ads-listen.noShareTest",
+   "ar": [
+    "لا حصة حضور هذا الأسبوع: بحث أحد المنافسين لم ",
+    "يُختبر بعد."
+   ],
+   "en": [
+    "No share of voice this week: a rival's search is ",
+    "not tested yet."
+   ]
+  },
+  {
+   "id": "client.ads-listen.noShareNone",
+   "ar": "لا حصة حضور هذا الأسبوع: لم يُحصَ شيء.",
+   "en": "No share of voice this week: nothing was counted."
+  },
+  {
+   "id": "client.ads-listen.share",
+   "ar": [
+    "حصة الحضور، محسوبة على المنشورات العامة وعددها {n}: ",
+    "{rows}."
+   ],
+   "en": "Share of voice over {n} public posts: {rows}."
+  },
+  {
+   "id": "client.ads-listen.moveNoise",
+   "ar": [
+    " بالمقارنة مع الأسبوع الماضي، هذا ضمن التذبذب ",
+    "الأسبوعي المعتاد."
+   ],
+   "en": [
+    " Against last week this is within normal weekly ",
+    "movement."
+   ]
+  },
+  {
+   "id": "client.ads-listen.moveUp",
+   "ar": [
+    " بالمقارنة مع الأسبوع الماضي، ارتفعت حصة {own}، ",
+    "والفرق بالنقاط: {p}."
+   ],
+   "en": " Against last week, {own} is up {p} points."
+  },
+  {
+   "id": "client.ads-listen.moveDown",
+   "ar": [
+    " بالمقارنة مع الأسبوع الماضي، انخفضت حصة {own}، ",
+    "والفرق بالنقاط: {p}."
+   ],
+   "en": " Against last week, {own} is down {p} points."
+  },
+  {
+   "id": "client.ads-listen.feelingNone",
+   "ar": [
+    " لا نعرض تقسيمًا للمشاعر هذا الأسبوع: قراءتنا ليست ",
+    "موثوقة بعد."
+   ],
+   "en": [
+    " We show no sentiment split this week: our reading ",
+    "is not reliable enough yet."
+   ]
+  },
+  {
+   "id": "client.ads-listen.feeling",
+   "ar": [
+    " المشاعر في الإشارات إلى {own}: {pos} إيجابي، {neg} ",
+    "سلبي، {neu} محايد{hand}."
+   ],
+   "en": [
+    " Feeling in {own}'s mentions: {pos} positive, {neg} ",
+    "negative, {neu} neutral{hand}."
+   ]
+  },
+  {
+   "id": "client.ads-listen.hand",
+   "ar": " (تُقرأ يدويًا: هذا مؤشر وليس عدًّا)",
+   "en": " (read by hand: this is a guide, not a count)"
+  },
+  {
+   "id": "client.ads-listen.mix",
+   "ar": "‏{en} بالإنجليزية، {ar} بالعربية",
+   "en": "{en} English, {ar} Arabic"
+  },
+  {
+   "id": "client.ads-listen.empty",
+   "ar": [
+    "ملخص الاستماع الأسبوعي ({from} إلى {to}). لم نجد أي ",
+    "إشارة عامة هذا الأسبوع."
+   ],
+   "en": [
+    "Your weekly listening digest ({from} to {to}). We ",
+    "found no public mentions this week."
+   ]
+  },
+  {
+   "id": "client.ads-listen.digest",
+   "ar": [
+    "ملخص الاستماع الأسبوعي ({from} إلى {to}). عدد ",
+    "الإشارات العامة لعلامتكم ولمنافسيكم المذكورين في ",
+    "طلبكم: {counted} ({mix}). {share}{move}{feeling} ",
+    "هذه إشارات عامة استطعنا إيجادها، وليست كل ما قيل."
+   ],
+   "en": [
+    "Your weekly listening digest ({from} to {to}). We ",
+    "found {counted} public mentions across your brand ",
+    "and the rivals you named ({mix}). ",
+    "{share}{move}{feeling} These are public mentions we ",
+    "could find, not every mention."
+   ]
+  }
+ ],
+ "date": "2026-12-21T03:06:08.177Z",
+ "verdict": "approved",
+ "rounds": [
+  {
+   "n": 0,
+   "textHash": [
+    "4a7ae048be193a4642d43a5d12586c5294b306f3863e318da934",
+    "e59acd844108"
+   ],
+   "engineFaults": [
+    {
+     "source": "engine",
+     "line": "client.ads-listen.mix",
+     "excerpt": "{en}",
+     "message": [
+      "latin-start: the piece starts with a Latin word, so ",
+      "the line is set left to right and the Arabic ends ",
+      "on the wrong side; put a right-to-left mark first"
+     ],
+     "fix": "‏{en}",
+     "ref": "F1"
+    }
+   ],
+   "tools": [
+    {
+     "tool": "languagetool",
+     "ran": true,
+     "findings": [
+      {
+       "source": "languagetool",
+       "line": "client.ads-listen.noShareRival",
+       "excerpt": "على الأقل",
+       "message": "AR_SIMPLE_REPLACE: الأنسب حرف الجر \"في\"",
+       "fix": "في الأقل",
+       "ref": "F2"
+      },
+      {
+       "source": "languagetool",
+       "line": "client.ads-listen.digest",
+       "excerpt": "كل ما",
+       "message": [
+        "AR_SIMPLE_REPLACE: تُوصل \"ما\" المصدرية ب \"كل\" ",
+        "المنصوبة على الظرفية"
+       ],
+       "fix": "كلّما",
+       "ref": "F3"
+      }
+     ]
+    },
+    {
+     "tool": "camel",
+     "ran": true,
+     "findings": []
+    }
+   ],
+   "reviews": [],
+   "rewrittenBy": {
+    "seat": "writer",
+    "model": "claude-sonnet-5-5"
+   }
+  },
+  {
+   "n": 1,
+   "textHash": [
+    "74135ab04243fbde20066b6ca6322ecbc6b8510dd23e2d949699",
+    "ef8e944d722f"
+   ],
+   "engineFaults": [],
+   "tools": [
+    {
+     "tool": "languagetool",
+     "ran": true,
+     "findings": [
+      {
+       "source": "languagetool",
+       "line": "client.ads-listen.noShareRival",
+       "excerpt": "على الأقل",
+       "message": "AR_SIMPLE_REPLACE: الأنسب حرف الجر \"في\"",
+       "fix": "في الأقل",
+       "ref": "F1"
+      },
+      {
+       "source": "languagetool",
+       "line": "client.ads-listen.digest",
+       "excerpt": "كل ما",
+       "message": [
+        "AR_SIMPLE_REPLACE: تُوصل \"ما\" المصدرية ب \"كل\" ",
+        "المنصوبة على الظرفية"
+       ],
+       "fix": "كلّما",
+       "ref": "F2"
+      }
+     ]
+    },
+    {
+     "tool": "camel",
+     "ran": true,
+     "findings": []
+    }
+   ],
+   "reviews": [
+    {
+     "role": "editor",
+     "seat": "arabic-editor",
+     "model": "claude-sonnet-5-5",
+     "verdict": "pass",
+     "faults": [],
+     "clears": [
+      {
+       "ref": "F1",
+       "because": [
+        "\"على الأقل\" is the standard Modern Standard Arabic ",
+        "idiom; \"في الأقل\" is not needed, so the suggestion ",
+        "is a style preference."
+       ]
+      },
+      {
+       "ref": "F2",
+       "because": [
+        "\"كل ما قيل\" means \"everything that was said\", with ",
+        "\"ما\" as a relative pronoun. \"كلّما\" (\"whenever\") ",
+        "would change the meaning, so the suggestion does ",
+        "not apply."
+       ]
+      }
+     ],
+     "at": "2026-12-21T03:05:56.484Z"
+    },
+    {
+     "role": "second",
+     "seat": "arabic-second",
+     "model": "claude-opus-5-5",
+     "verdict": "pass",
+     "faults": [],
+     "clears": [
+      {
+       "ref": "F1",
+       "because": [
+        "«على الأقل» is the standard Modern Standard Arabic ",
+        "form for \"at least\". The suggested «في الأقل» is a ",
+        "purist variant, not a correction."
+       ]
+      },
+      {
+       "ref": "F2",
+       "because": [
+        "in «وليست كل ما قيل», «ما» is a relative pronoun: ",
+        "«كل ما قيل» means \"everything that was said\". It is ",
+        "not the time adverb «كلّما» (\"whenever\"), so ",
+        "joining the two words would change the meaning."
+       ]
+      }
+     ],
+     "at": "2026-12-21T03:06:08.177Z"
+    }
+   ]
+  }
+ ]
+}

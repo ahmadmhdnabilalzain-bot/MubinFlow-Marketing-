@@ -12,6 +12,7 @@ import type {
   AdsPlatform, AdsPorts, AdsTotals,
 } from "./ads-ports";
 import * as say from "./ads-order-texts";
+import { adsLine } from "./ads-lines";
 
 export const ORDERS = "ads-order-config";
 export const COLL = "ads-order";
@@ -98,12 +99,9 @@ export function makePlan(order: string, form: MarketingAdsForm,
 export function adsOrderWatch(records: ServiceRecords,
   orders: (client: string) => Promise<string[]>) {
   const OWES: Record<string, say.Words> = {
-    link: { en: "link your own ad accounts",
-      ar: "ربط حساباتكم الإعلانية الخاصة" },
-    creatives: { en: "approve your ads or tell us what to change",
-      ar: "الموافقة على إعلاناتكم أو إخبارنا بما نغيّره" },
-    money: { en: "approve your ad budget", ar: "الموافقة على ميزانية "
-      + "إعلاناتكم" } };
+    link: adsLine("ads-core.owesLink"),
+    creatives: adsLine("ads-core.owesCreatives"),
+    money: adsLine("ads-core.owesMoney") };
   return {
     async facts(client: string) {
       const out = [];
