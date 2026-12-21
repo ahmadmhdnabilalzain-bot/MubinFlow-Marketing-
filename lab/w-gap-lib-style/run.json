@@ -1,5 +1,5 @@
 {
- "stamp": "2026-12-21T06:23:51.810Z",
+ "stamp": "2026-12-21T06:34:25.030Z",
  "spendUsd": 0,
  "rows": [
   {
@@ -7,119 +7,119 @@
    "blocks": [
     "env-scene"
    ],
-   "gzip": 200353,
+   "gzip": 201109,
    "size": "390x844",
    "states": [
     "mounted"
    ],
    "errors": [],
    "std": 0.183,
-   "bytes": 10298,
+   "bytes": 10296,
    "extra": {},
-   "sha256": "a10d305454b5220d"
+   "sha256": "5e26e822649fedcb"
   },
   {
    "page": "scene-sky",
    "blocks": [
     "env-scene"
    ],
-   "gzip": 200353,
+   "gzip": 201109,
    "size": "1440x900",
    "states": [
     "mounted"
    ],
    "errors": [],
    "std": 0.1629,
-   "bytes": 26916,
+   "bytes": 26768,
    "extra": {},
-   "sha256": "12b3da9e6bb7cd78"
+   "sha256": "6d606da715ee4993"
   },
   {
    "page": "scene-coast",
    "blocks": [
     "env-scene"
    ],
-   "gzip": 200353,
+   "gzip": 201109,
    "size": "390x844",
    "states": [
     "mounted"
    ],
    "errors": [],
-   "std": 0.1901,
-   "bytes": 8634,
+   "std": 0.1902,
+   "bytes": 8588,
    "extra": {},
-   "sha256": "14d625a49e5d0aaa"
+   "sha256": "fe4522ad4530f379"
   },
   {
    "page": "scene-coast",
    "blocks": [
     "env-scene"
    ],
-   "gzip": 200353,
+   "gzip": 201109,
    "size": "1440x900",
    "states": [
     "mounted"
    ],
    "errors": [],
-   "std": 0.2003,
-   "bytes": 15324,
+   "std": 0.2002,
+   "bytes": 15390,
    "extra": {},
-   "sha256": "d7bee7840099e2e2"
+   "sha256": "67d664bb808379b3"
   },
   {
    "page": "scene-terrain",
    "blocks": [
     "env-scene"
    ],
-   "gzip": 200353,
+   "gzip": 201109,
    "size": "390x844",
    "states": [
     "mounted"
    ],
    "errors": [],
    "std": 0.1603,
-   "bytes": 8770,
+   "bytes": 8784,
    "extra": {},
-   "sha256": "7035d82fb61411f6"
+   "sha256": "02e2b28fef0d4ba3"
   },
   {
    "page": "scene-terrain",
    "blocks": [
     "env-scene"
    ],
-   "gzip": 200353,
+   "gzip": 201109,
    "size": "1440x900",
    "states": [
     "mounted"
    ],
    "errors": [],
    "std": 0.1614,
-   "bytes": 17874,
+   "bytes": 17910,
    "extra": {},
-   "sha256": "d1642cd25389bd93"
+   "sha256": "de83f1e0f7239745"
   },
   {
    "page": "scene-interior",
    "blocks": [
     "env-scene"
    ],
-   "gzip": 200353,
+   "gzip": 201109,
    "size": "390x844",
    "states": [
     "mounted"
    ],
    "errors": [],
    "std": 0.2525,
-   "bytes": 8866,
+   "bytes": 8860,
    "extra": {},
-   "sha256": "60b0df20bff0e2cc"
+   "sha256": "6db9213a6f102e9a"
   },
   {
    "page": "scene-interior",
    "blocks": [
     "env-scene"
    ],
-   "gzip": 200353,
+   "gzip": 201109,
    "size": "1440x900",
    "states": [
     "mounted"
@@ -128,174 +128,174 @@
    "std": 0.1994,
    "bytes": 17394,
    "extra": {},
-   "sha256": "57145ee7103713f5"
+   "sha256": "775ec20c7d271eb4"
   },
   {
    "page": "scene-abstract",
    "blocks": [
     "env-scene"
    ],
-   "gzip": 200353,
+   "gzip": 201109,
    "size": "390x844",
    "states": [
     "mounted"
    ],
    "errors": [],
-   "std": 0.1252,
-   "bytes": 9744,
+   "std": 0.1216,
+   "bytes": 9658,
    "extra": {},
-   "sha256": "3edd913387df2012"
+   "sha256": "22eeba8f50d43d1b"
   },
   {
    "page": "scene-abstract",
    "blocks": [
     "env-scene"
    ],
-   "gzip": 200353,
+   "gzip": 201109,
    "size": "1440x900",
    "states": [
     "mounted"
    ],
    "errors": [],
-   "std": 0.1454,
-   "bytes": 26676,
+   "std": 0.1356,
+   "bytes": 26396,
    "extra": {},
-   "sha256": "820ae1a4303c2bdf"
+   "sha256": "e1aff5ca637420f6"
   },
   {
-   "page": "scene-city",
+   "page": "scene-dunes",
    "blocks": [
     "env-scene"
    ],
-   "gzip": 200353,
+   "gzip": 201109,
    "size": "390x844",
    "states": [
     "mounted"
    ],
    "errors": [],
-   "std": 0.1532,
-   "bytes": 10702,
+   "std": 0.152,
+   "bytes": 8942,
    "extra": {},
-   "sha256": "6447139a52fa6b55"
+   "sha256": "a9f621a3d8541320"
   },
   {
-   "page": "scene-city",
+   "page": "scene-dunes",
    "blocks": [
     "env-scene"
    ],
-   "gzip": 200353,
+   "gzip": 201109,
    "size": "1440x900",
    "states": [
     "mounted"
    ],
    "errors": [],
-   "std": 0.1581,
-   "bytes": 19328,
+   "std": 0.1624,
+   "bytes": 18846,
    "extra": {},
-   "sha256": "c731d0a558a389ed"
+   "sha256": "6f0e46769fbfb4b0"
   },
   {
-   "page": "scene-oasis",
+   "page": "scene-skyline",
    "blocks": [
     "env-scene"
    ],
-   "gzip": 200353,
+   "gzip": 201109,
    "size": "390x844",
    "states": [
     "mounted"
    ],
    "errors": [],
-   "std": 0.1571,
-   "bytes": 8896,
+   "std": 0.1345,
+   "bytes": 9224,
    "extra": {},
-   "sha256": "ed045173df2fc5e2"
+   "sha256": "f51cfbdf8e21cc0a"
   },
   {
-   "page": "scene-oasis",
+   "page": "scene-skyline",
    "blocks": [
     "env-scene"
    ],
-   "gzip": 200353,
+   "gzip": 201109,
    "size": "1440x900",
    "states": [
     "mounted"
    ],
    "errors": [],
-   "std": 0.1719,
-   "bytes": 20518,
+   "std": 0.1323,
+   "bytes": 17636,
    "extra": {},
-   "sha256": "e0b6b1bd860795eb"
+   "sha256": "50e68d242b545139"
+  },
+  {
+   "page": "scene-studio",
+   "blocks": [
+    "env-scene"
+   ],
+   "gzip": 201109,
+   "size": "390x844",
+   "states": [
+    "mounted"
+   ],
+   "errors": [],
+   "std": 0.2076,
+   "bytes": 8480,
+   "extra": {},
+   "sha256": "769374d3ab63ee88"
+  },
+  {
+   "page": "scene-studio",
+   "blocks": [
+    "env-scene"
+   ],
+   "gzip": 201109,
+   "size": "1440x900",
+   "states": [
+    "mounted"
+   ],
+   "errors": [],
+   "std": 0.2067,
+   "bytes": 14532,
+   "extra": {},
+   "sha256": "8e90f17495d6ddb4"
   },
   {
    "page": "scene-arcade",
    "blocks": [
     "env-scene"
    ],
-   "gzip": 200353,
+   "gzip": 201109,
    "size": "390x844",
    "states": [
     "mounted"
    ],
    "errors": [],
-   "std": 0.1512,
-   "bytes": 14134,
+   "std": 0.2228,
+   "bytes": 8036,
    "extra": {},
-   "sha256": "42083c7344b75292"
+   "sha256": "f72b6bcd4df3bc9c"
   },
   {
    "page": "scene-arcade",
    "blocks": [
     "env-scene"
    ],
-   "gzip": 200353,
+   "gzip": 201109,
    "size": "1440x900",
    "states": [
     "mounted"
    ],
    "errors": [],
-   "std": 0.1629,
-   "bytes": 25714,
+   "std": 0.2292,
+   "bytes": 19290,
    "extra": {},
-   "sha256": "83bf4a85711461c3"
-  },
-  {
-   "page": "scene-ribbons",
-   "blocks": [
-    "env-scene"
-   ],
-   "gzip": 200353,
-   "size": "390x844",
-   "states": [
-    "mounted"
-   ],
-   "errors": [],
-   "std": 0.1281,
-   "bytes": 8796,
-   "extra": {},
-   "sha256": "e0191b4aaa66bda6"
-  },
-  {
-   "page": "scene-ribbons",
-   "blocks": [
-    "env-scene"
-   ],
-   "gzip": 200353,
-   "size": "1440x900",
-   "states": [
-    "mounted"
-   ],
-   "errors": [],
-   "std": 0.1034,
-   "bytes": 12182,
-   "extra": {},
-   "sha256": "6836583045b48876"
+   "sha256": "99c2837100112eb5"
   },
   {
    "page": "shader-particles-1",
    "blocks": [
     "shader-particles"
    ],
-   "gzip": 37928,
+   "gzip": 38077,
    "size": "390x844",
    "states": [
     "mounted",
@@ -303,17 +303,17 @@
     "mounted"
    ],
    "errors": [],
-   "std": 0.0691,
-   "bytes": 13120,
+   "std": 0.069,
+   "bytes": 12842,
    "extra": {},
-   "sha256": "67b1bd3d0756e86c"
+   "sha256": "f64e7261a69d09cb"
   },
   {
    "page": "shader-particles-1",
    "blocks": [
     "shader-particles"
    ],
-   "gzip": 37928,
+   "gzip": 38077,
    "size": "1440x900",
    "states": [
     "mounted",
@@ -331,7 +331,7 @@
    "blocks": [
     "shader-particles"
    ],
-   "gzip": 37928,
+   "gzip": 38077,
    "size": "390x844",
    "states": [
     "mounted",
@@ -340,16 +340,16 @@
    ],
    "errors": [],
    "std": 0.0975,
-   "bytes": 14946,
+   "bytes": 14944,
    "extra": {},
-   "sha256": "4fe62f091f65c3f7"
+   "sha256": "da0148911a771008"
   },
   {
    "page": "shader-particles-2",
    "blocks": [
     "shader-particles"
    ],
-   "gzip": 37928,
+   "gzip": 38077,
    "size": "1440x900",
    "states": [
     "mounted",
@@ -357,17 +357,17 @@
     "mounted"
    ],
    "errors": [],
-   "std": 0.0893,
-   "bytes": 43590,
+   "std": 0.0898,
+   "bytes": 45638,
    "extra": {},
-   "sha256": "d14401814ef5e636"
+   "sha256": "aec6583208262426"
   },
   {
    "page": "shader-particles-3",
    "blocks": [
     "shader-particles"
    ],
-   "gzip": 37928,
+   "gzip": 38077,
    "size": "390x844",
    "states": [
     "mounted",
@@ -376,16 +376,16 @@
    ],
    "errors": [],
    "std": 0.0671,
-   "bytes": 11118,
+   "bytes": 11422,
    "extra": {},
-   "sha256": "2f3e34486690b175"
+   "sha256": "ee7d25bec1df6fbe"
   },
   {
    "page": "shader-particles-3",
    "blocks": [
     "shader-particles"
    ],
-   "gzip": 37928,
+   "gzip": 38077,
    "size": "1440x900",
    "states": [
     "mounted",
@@ -403,7 +403,7 @@
    "blocks": [
     "shader-lines"
    ],
-   "gzip": 37928,
+   "gzip": 38077,
    "size": "390x844",
    "states": [
     "mounted",
@@ -411,17 +411,17 @@
     "mounted"
    ],
    "errors": [],
-   "std": 0.2368,
-   "bytes": 66260,
+   "std": 0.237,
+   "bytes": 66418,
    "extra": {},
-   "sha256": "03167639721c1655"
+   "sha256": "446500b842e26cb7"
   },
   {
    "page": "shader-lines-1",
    "blocks": [
     "shader-lines"
    ],
-   "gzip": 37928,
+   "gzip": 38077,
    "size": "1440x900",
    "states": [
     "mounted",
@@ -439,7 +439,7 @@
    "blocks": [
     "shader-lines"
    ],
-   "gzip": 37928,
+   "gzip": 38077,
    "size": "390x844",
    "states": [
     "mounted",
@@ -447,17 +447,17 @@
     "mounted"
    ],
    "errors": [],
-   "std": 0.2049,
-   "bytes": 78622,
+   "std": 0.2046,
+   "bytes": 78386,
    "extra": {},
-   "sha256": "b1ef2e4d4f76b24f"
+   "sha256": "a22d2ab4be0cca6a"
   },
   {
    "page": "shader-lines-2",
    "blocks": [
     "shader-lines"
    ],
-   "gzip": 37928,
+   "gzip": 38077,
    "size": "1440x900",
    "states": [
     "mounted",
@@ -475,7 +475,7 @@
    "blocks": [
     "shader-lines"
    ],
-   "gzip": 37928,
+   "gzip": 38077,
    "size": "390x844",
    "states": [
     "mounted",
@@ -483,17 +483,17 @@
     "mounted"
    ],
    "errors": [],
-   "std": 0.2021,
-   "bytes": 43012,
+   "std": 0.2022,
+   "bytes": 43680,
    "extra": {},
-   "sha256": "2bdb8beda4cba0a3"
+   "sha256": "f6ca22e864a0d4cd"
   },
   {
    "page": "shader-lines-3",
    "blocks": [
     "shader-lines"
    ],
-   "gzip": 37928,
+   "gzip": 38077,
    "size": "1440x900",
    "states": [
     "mounted",
@@ -511,7 +511,7 @@
    "blocks": [
     "shader-ripples"
    ],
-   "gzip": 37928,
+   "gzip": 38077,
    "size": "390x844",
    "states": [
     "mounted",
@@ -520,16 +520,16 @@
    ],
    "errors": [],
    "std": 0.1842,
-   "bytes": 11574,
+   "bytes": 11598,
    "extra": {},
-   "sha256": "d5ad053b4fbddd3a"
+   "sha256": "c95ea777d24e85af"
   },
   {
    "page": "shader-ripples-1",
    "blocks": [
     "shader-ripples"
    ],
-   "gzip": 37928,
+   "gzip": 38077,
    "size": "1440x900",
    "states": [
     "mounted",
@@ -547,7 +547,7 @@
    "blocks": [
     "shader-ripples"
    ],
-   "gzip": 37928,
+   "gzip": 38077,
    "size": "390x844",
    "states": [
     "mounted",
@@ -556,16 +556,16 @@
    ],
    "errors": [],
    "std": 0.2026,
-   "bytes": 10132,
+   "bytes": 10032,
    "extra": {},
-   "sha256": "8b43d0d0e690cbc5"
+   "sha256": "3e9b0f2943e9e215"
   },
   {
    "page": "shader-ripples-2",
    "blocks": [
     "shader-ripples"
    ],
-   "gzip": 37928,
+   "gzip": 38077,
    "size": "1440x900",
    "states": [
     "mounted",
@@ -583,7 +583,7 @@
    "blocks": [
     "shader-ripples"
    ],
-   "gzip": 37928,
+   "gzip": 38077,
    "size": "390x844",
    "states": [
     "mounted",
@@ -591,17 +591,17 @@
     "mounted"
    ],
    "errors": [],
-   "std": 0.1621,
-   "bytes": 14238,
+   "std": 0.162,
+   "bytes": 14256,
    "extra": {},
-   "sha256": "f3bed61cf17daa32"
+   "sha256": "475ddfba20b7bafe"
   },
   {
    "page": "shader-ripples-3",
    "blocks": [
     "shader-ripples"
    ],
-   "gzip": 37928,
+   "gzip": 38077,
    "size": "1440x900",
    "states": [
     "mounted",
@@ -619,7 +619,7 @@
    "blocks": [
     "shader-waves"
    ],
-   "gzip": 37928,
+   "gzip": 38077,
    "size": "390x844",
    "states": [
     "mounted",
@@ -628,16 +628,16 @@
    ],
    "errors": [],
    "std": 0.2341,
-   "bytes": 8608,
+   "bytes": 8634,
    "extra": {},
-   "sha256": "481a791176a65af8"
+   "sha256": "859d68e966939d64"
   },
   {
    "page": "shader-waves-1",
    "blocks": [
     "shader-waves"
    ],
-   "gzip": 37928,
+   "gzip": 38077,
    "size": "1440x900",
    "states": [
     "mounted",
@@ -655,7 +655,7 @@
    "blocks": [
     "shader-waves"
    ],
-   "gzip": 37928,
+   "gzip": 38077,
    "size": "390x844",
    "states": [
     "mounted",
@@ -664,16 +664,16 @@
    ],
    "errors": [],
    "std": 0.2359,
-   "bytes": 8898,
+   "bytes": 8956,
    "extra": {},
-   "sha256": "c2cd416d95228031"
+   "sha256": "51715cf8a43d9342"
   },
   {
    "page": "shader-waves-2",
    "blocks": [
     "shader-waves"
    ],
-   "gzip": 37928,
+   "gzip": 38077,
    "size": "1440x900",
    "states": [
     "mounted",
@@ -691,7 +691,7 @@
    "blocks": [
     "shader-waves"
    ],
-   "gzip": 37928,
+   "gzip": 38077,
    "size": "390x844",
    "states": [
     "mounted",
@@ -700,16 +700,16 @@
    ],
    "errors": [],
    "std": 0.2672,
-   "bytes": 7314,
+   "bytes": 7348,
    "extra": {},
-   "sha256": "36029af1561e9d3c"
+   "sha256": "9f1bab103afd57a5"
   },
   {
    "page": "shader-waves-3",
    "blocks": [
     "shader-waves"
    ],
-   "gzip": 37928,
+   "gzip": 38077,
    "size": "1440x900",
    "states": [
     "mounted",
@@ -728,7 +728,7 @@
     "style-system",
     "shader-particles"
    ],
-   "gzip": 40731,
+   "gzip": 40882,
    "size": "390x844",
    "states": [
     "mounted",
@@ -736,7 +736,7 @@
    ],
    "errors": [],
    "std": 0.3454,
-   "bytes": 10878,
+   "bytes": 10858,
    "extra": {
     "ink": "#1b2a22",
     "accent": "#1f5a43",
@@ -744,7 +744,7 @@
     "icon": "1.25",
     "style": "gulf-editorial"
    },
-   "sha256": "2f370571ce966a49"
+   "sha256": "149598945147c6dc"
   },
   {
    "page": "style-gulf-editorial",
@@ -752,7 +752,7 @@
     "style-system",
     "shader-particles"
    ],
-   "gzip": 40731,
+   "gzip": 40882,
    "size": "1440x900",
    "states": [
     "mounted",
@@ -776,7 +776,7 @@
     "style-system",
     "shader-waves"
    ],
-   "gzip": 40731,
+   "gzip": 40882,
    "size": "390x844",
    "states": [
     "mounted",
@@ -784,7 +784,7 @@
    ],
    "errors": [],
    "std": 0.2754,
-   "bytes": 12880,
+   "bytes": 12856,
    "extra": {
     "ink": "#2a1d12",
     "accent": "#8a5a22",
@@ -792,7 +792,7 @@
     "icon": "1",
     "style": "dune-minimal"
    },
-   "sha256": "be99270a14f39b21"
+   "sha256": "68751593b987d879"
   },
   {
    "page": "style-dune-minimal",
@@ -800,7 +800,7 @@
     "style-system",
     "shader-waves"
    ],
-   "gzip": 40731,
+   "gzip": 40882,
    "size": "1440x900",
    "states": [
     "mounted",
@@ -824,7 +824,7 @@
     "style-system",
     "shader-ripples"
    ],
-   "gzip": 40731,
+   "gzip": 40882,
    "size": "390x844",
    "states": [
     "mounted",
@@ -832,7 +832,7 @@
    ],
    "errors": [],
    "std": 0.3569,
-   "bytes": 12708,
+   "bytes": 12690,
    "extra": {
     "ink": "#0b2a33",
     "accent": "#0f6b73",
@@ -840,7 +840,7 @@
     "icon": "1.25",
     "style": "lagoon-clinic"
    },
-   "sha256": "6b086e215f044f36"
+   "sha256": "5ed6e6b4fa2e44d8"
   },
   {
    "page": "style-lagoon-clinic",
@@ -848,15 +848,15 @@
     "style-system",
     "shader-ripples"
    ],
-   "gzip": 40731,
+   "gzip": 40882,
    "size": "1440x900",
    "states": [
     "mounted",
     "mounted"
    ],
    "errors": [],
-   "std": 0.3883,
-   "bytes": 18738,
+   "std": 0.3879,
+   "bytes": 18496,
    "extra": {
     "ink": "#0b2a33",
     "accent": "#0f6b73",
@@ -864,7 +864,7 @@
     "icon": "1.25",
     "style": "lagoon-clinic"
    },
-   "sha256": "3fb2b305eb18e235"
+   "sha256": "0fb174602433c257"
   },
   {
    "page": "style-midnight-atelier",
@@ -872,15 +872,15 @@
     "style-system",
     "shader-particles"
    ],
-   "gzip": 40731,
+   "gzip": 40882,
    "size": "390x844",
    "states": [
     "mounted",
     "mounted"
    ],
    "errors": [],
-   "std": 0.1424,
-   "bytes": 18008,
+   "std": 0.1425,
+   "bytes": 18048,
    "extra": {
     "ink": "#f4f6f8",
     "accent": "#e0b872",
@@ -888,7 +888,7 @@
     "icon": "1",
     "style": "midnight-atelier"
    },
-   "sha256": "2dbf51dbdd8e443b"
+   "sha256": "24064020a2314a67"
   },
   {
    "page": "style-midnight-atelier",
@@ -896,15 +896,15 @@
     "style-system",
     "shader-particles"
    ],
-   "gzip": 40731,
+   "gzip": 40882,
    "size": "1440x900",
    "states": [
     "mounted",
     "mounted"
    ],
    "errors": [],
-   "std": 0.1283,
-   "bytes": 43356,
+   "std": 0.128,
+   "bytes": 42220,
    "extra": {
     "ink": "#f4f6f8",
     "accent": "#e0b872",
@@ -912,7 +912,7 @@
     "icon": "1",
     "style": "midnight-atelier"
    },
-   "sha256": "975a28f549df4532"
+   "sha256": "94e8361175c2f2ca"
   },
   {
    "page": "style-rose-salon",
@@ -920,7 +920,7 @@
     "style-system",
     "shader-waves"
    ],
-   "gzip": 40731,
+   "gzip": 40882,
    "size": "390x844",
    "states": [
     "mounted",
@@ -928,7 +928,7 @@
    ],
    "errors": [],
    "std": 0.3121,
-   "bytes": 10604,
+   "bytes": 10592,
    "extra": {
     "ink": "#2a1426",
     "accent": "#9a3f5e",
@@ -936,7 +936,7 @@
     "icon": "1.25",
     "style": "rose-salon"
    },
-   "sha256": "fec9acbb15680b88"
+   "sha256": "81b9ff7df72d4334"
   },
   {
    "page": "style-rose-salon",
@@ -944,7 +944,7 @@
     "style-system",
     "shader-waves"
    ],
-   "gzip": 40731,
+   "gzip": 40882,
    "size": "1440x900",
    "states": [
     "mounted",
@@ -968,15 +968,15 @@
     "style-system",
     "shader-lines"
    ],
-   "gzip": 40731,
+   "gzip": 40882,
    "size": "390x844",
    "states": [
     "mounted",
     "mounted"
    ],
    "errors": [],
-   "std": 0.2587,
-   "bytes": 44482,
+   "std": 0.2586,
+   "bytes": 44252,
    "extra": {
     "ink": "#1f1a14",
     "accent": "#a64a14",
@@ -984,7 +984,7 @@
     "icon": "1.25",
     "style": "souk-ledger"
    },
-   "sha256": "fb8a737cf03363ce"
+   "sha256": "accbafad5c1fc082"
   },
   {
    "page": "style-souk-ledger",
@@ -992,7 +992,7 @@
     "style-system",
     "shader-lines"
    ],
-   "gzip": 40731,
+   "gzip": 40882,
    "size": "1440x900",
    "states": [
     "mounted",
@@ -1016,15 +1016,15 @@
     "style-system",
     "shader-waves"
    ],
-   "gzip": 40731,
+   "gzip": 40882,
    "size": "390x844",
    "states": [
     "mounted",
     "mounted"
    ],
    "errors": [],
-   "std": 0.3109,
-   "bytes": 23212,
+   "std": 0.311,
+   "bytes": 23342,
    "extra": {
     "ink": "#0d1424",
     "accent": "#1b3bd1",
@@ -1032,7 +1032,7 @@
     "icon": "1.25",
     "style": "atlas-bold"
    },
-   "sha256": "c4edc9b79423821c"
+   "sha256": "85e6177f2490d1fc"
   },
   {
    "page": "style-atlas-bold",
@@ -1040,7 +1040,7 @@
     "style-system",
     "shader-waves"
    ],
-   "gzip": 40731,
+   "gzip": 40882,
    "size": "1440x900",
    "states": [
     "mounted",
@@ -1048,7 +1048,7 @@
    ],
    "errors": [],
    "std": 0.3333,
-   "bytes": 51654,
+   "bytes": 51750,
    "extra": {
     "ink": "#0d1424",
     "accent": "#1b3bd1",
@@ -1056,7 +1056,7 @@
     "icon": "1.25",
     "style": "atlas-bold"
    },
-   "sha256": "36bbfc11074a6096"
+   "sha256": "10c54cd92cb2084c"
   },
   {
    "page": "style-quiet-gallery",
@@ -1064,7 +1064,7 @@
     "style-system",
     "shader-lines"
    ],
-   "gzip": 40731,
+   "gzip": 40882,
    "size": "390x844",
    "states": [
     "mounted",
@@ -1072,7 +1072,7 @@
    ],
    "errors": [],
    "std": 0.3585,
-   "bytes": 21922,
+   "bytes": 21746,
    "extra": {
     "ink": "#22211f",
     "accent": "#4a4741",
@@ -1080,7 +1080,7 @@
     "icon": "1",
     "style": "quiet-gallery"
    },
-   "sha256": "39981d7a5550cde8"
+   "sha256": "a52a7afdcbbe94c2"
   },
   {
    "page": "style-quiet-gallery",
@@ -1088,7 +1088,7 @@
     "style-system",
     "shader-lines"
    ],
-   "gzip": 40731,
+   "gzip": 40882,
    "size": "1440x900",
    "states": [
     "mounted",
@@ -1112,7 +1112,7 @@
     "style-system",
     "shader-lines"
    ],
-   "gzip": 40731,
+   "gzip": 40882,
    "size": "390x844",
    "states": [
     "mounted",
@@ -1120,7 +1120,7 @@
    ],
    "errors": [],
    "std": 0.3065,
-   "bytes": 50002,
+   "bytes": 49994,
    "extra": {
     "ink": "#0e2036",
     "accent": "#7a5a1e",
@@ -1128,7 +1128,7 @@
     "icon": "1.25",
     "style": "harbour-navy"
    },
-   "sha256": "9a9c24db636bb318"
+   "sha256": "03e725eee6426254"
   },
   {
    "page": "style-harbour-navy",
@@ -1136,15 +1136,15 @@
     "style-system",
     "shader-lines"
    ],
-   "gzip": 40731,
+   "gzip": 40882,
    "size": "1440x900",
    "states": [
     "mounted",
     "mounted"
    ],
    "errors": [],
-   "std": 0.3253,
-   "bytes": 144152,
+   "std": 0.3252,
+   "bytes": 144656,
    "extra": {
     "ink": "#0e2036",
     "accent": "#7a5a1e",
@@ -1152,7 +1152,7 @@
     "icon": "1.25",
     "style": "harbour-navy"
    },
-   "sha256": "cc0add7d0c626f5d"
+   "sha256": "76148def2ea73c25"
   },
   {
    "page": "style-orchard-fresh",
@@ -1160,7 +1160,7 @@
     "style-system",
     "shader-particles"
    ],
-   "gzip": 40731,
+   "gzip": 40882,
    "size": "390x844",
    "states": [
     "mounted",
@@ -1168,7 +1168,7 @@
    ],
    "errors": [],
    "std": 0.3901,
-   "bytes": 13966,
+   "bytes": 13890,
    "extra": {
     "ink": "#1d2616",
     "accent": "#4f6b22",
@@ -1176,7 +1176,7 @@
     "icon": "1.25",
     "style": "orchard-fresh"
    },
-   "sha256": "0566545bd757fb97"
+   "sha256": "5ff56cae8a1de895"
   },
   {
    "page": "style-orchard-fresh",
@@ -1184,7 +1184,7 @@
     "style-system",
     "shader-particles"
    ],
-   "gzip": 40731,
+   "gzip": 40882,
    "size": "1440x900",
    "states": [
     "mounted",
@@ -1192,7 +1192,7 @@
    ],
    "errors": [],
    "std": 0.4034,
-   "bytes": 26734,
+   "bytes": 27186,
    "extra": {
     "ink": "#1d2616",
     "accent": "#4f6b22",
@@ -1200,7 +1200,7 @@
     "icon": "1.25",
     "style": "orchard-fresh"
    },
-   "sha256": "d57c16119431d82f"
+   "sha256": "91f55c21032de96d"
   },
   {
    "page": "style-void-signal",
@@ -1208,7 +1208,7 @@
     "style-system",
     "shader-ripples"
    ],
-   "gzip": 40731,
+   "gzip": 40882,
    "size": "390x844",
    "states": [
     "mounted",
@@ -1216,7 +1216,7 @@
    ],
    "errors": [],
    "std": 0.1662,
-   "bytes": 17948,
+   "bytes": 17898,
    "extra": {
     "ink": "#eef1f6",
     "accent": "#a9b4ff",
@@ -1224,7 +1224,7 @@
     "icon": "1",
     "style": "void-signal"
    },
-   "sha256": "1d598e927b1ba54c"
+   "sha256": "62c0dab35a53052f"
   },
   {
    "page": "style-void-signal",
@@ -1232,7 +1232,7 @@
     "style-system",
     "shader-ripples"
    ],
-   "gzip": 40731,
+   "gzip": 40882,
    "size": "1440x900",
    "states": [
     "mounted",
@@ -1261,13 +1261,13 @@
     "mounted"
    ],
    "errors": [],
-   "std": 0.3603,
-   "bytes": 28748,
+   "std": 0.3472,
+   "bytes": 28730,
    "extra": {
     "items": 3,
     "hidden": 0
    },
-   "sha256": "5ea728d77a2a3c25"
+   "sha256": "c9e5af52c46299d7"
   },
   {
    "page": "story",
@@ -1280,13 +1280,13 @@
     "mounted"
    ],
    "errors": [],
-   "std": 0.336,
-   "bytes": 46734,
+   "std": 0.3236,
+   "bytes": 46590,
    "extra": {
     "items": 3,
     "hidden": 0
    },
-   "sha256": "63bfcbed15e5fe29"
+   "sha256": "ab05b4517ef4b28f"
   },
   {
    "page": "story",
@@ -1296,13 +1296,13 @@
     "mounted"
    ],
    "errors": [],
-   "std": 0.313,
-   "bytes": 14542,
+   "std": 0.3083,
+   "bytes": 14514,
    "extra": {
     "items": 3,
     "hidden": 0
    },
-   "sha256": "d5f1f02f8b1b8b3a"
+   "sha256": "e9c0fa9522220be7"
   },
   {
    "page": "scene-city",
@@ -1325,10 +1325,10 @@
     "none"
    ],
    "errors": [],
-   "std": 0.3362,
-   "bytes": 93284,
+   "std": 0.3226,
+   "bytes": 93056,
    "extra": {},
-   "sha256": "977753f8afe32e5d"
+   "sha256": "bb8ac26aef1072cb"
   }
  ],
  "styleTokens": [
