@@ -105,3 +105,19 @@ test('the pure readers name each fault', () => {
   assert.equal(formFaults([{ what: '<form>', action: '', handler: '' }])
     .length, 1);
 });
+
+test('the page\'s own touch icon on its live address is not a fault, '
+  + 'any other blocked load is', async () => {
+  const { ownIcons, isOwnIconBlock } = await import('./lib/site-qa.mjs');
+  const html = '<head><link rel="apple-touch-icon" '
+    + 'href="https://a.example/apple-touch-icon.png"></head>';
+  const icons = ownIcons(html);
+  assert.deepEqual(icons, ['https://a.example/apple-touch-icon.png']);
+  const csp = (u) => `Loading the image '${u}' violates the following `
+    + 'Content Security Policy directive: "img-src \'self\' data: blob:". '
+    + 'The action has been blocked.';
+  assert.equal(isOwnIconBlock(csp(icons[0]), icons), true);
+  assert.equal(isOwnIconBlock(csp('https://evil.example/x.png'), icons),
+    false);
+  assert.equal(isOwnIconBlock('Uncaught TypeError', icons), false);
+});

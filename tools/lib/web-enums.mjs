@@ -7,8 +7,8 @@
 // the maker and the reviewer open before they place the block. A value
 // outside a listed one is refused with the section named, so nothing is
 // guessed.
-export const LONG_ENUM = 12;
-export const MOVE_AT = 150;
+export const LONG_ENUM = 8;
+export const MOVE_AT = 100;
 export const ENUMS_FILE = 'skills/web-blocks/enums.md';
 
 /** Where a block's props are written: path and section. */

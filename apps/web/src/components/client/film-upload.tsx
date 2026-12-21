@@ -12,8 +12,10 @@ export type FilmWords = { choose: string; sending: string; done: string;
   hint: string };
 const fill = (s: string, v: Record<string, string | number>) =>
   Object.entries(v).reduce((t, [k, x]) => t.replace(`{${k}}`, String(x)), s);
-const size = (n: number) => n >= 1024 ** 3 ? `${(n / 1024 ** 3).toFixed(1)} GB`
-  : `${(n / 1024 ** 2).toFixed(1)} MB`;
+const MB = 1024 * 1024;
+const GB = MB * 1024;
+const size = (n: number) => n >= GB ? `${(n / GB).toFixed(1)} GB`
+  : `${(n / MB).toFixed(1)} MB`;
 
 export function FilmUpload({ words, base = "" }: { words: FilmWords;
   base?: string }) {
