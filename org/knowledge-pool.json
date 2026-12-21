@@ -617,7 +617,7 @@
  "segments": {
   "website/studies": {
    "files": 2758,
-   "bytes": 14653090
+   "bytes": 14654876
   },
   "logo-and-identity/studies": {
    "files": 2252,
@@ -625,11 +625,11 @@
   },
   "social-content/studies": {
    "files": 2515,
-   "bytes": 12852649
+   "bytes": 12854435
   },
   "social-campaigns/studies": {
    "files": 2686,
-   "bytes": 13807793
+   "bytes": 13809579
   },
   "website/order-steps": {
    "files": 60,
@@ -656,16 +656,16 @@
    "bytes": 242344
   },
   "social-content/craft": {
-   "files": 1584,
-   "bytes": 10378341
+   "files": 1589,
+   "bytes": 10421059
   },
   "social-campaigns/craft": {
-   "files": 1666,
-   "bytes": 10952188
+   "files": 1672,
+   "bytes": 11001236
   },
   "website/craft": {
-   "files": 1706,
-   "bytes": 11094124
+   "files": 1712,
+   "bytes": 11143172
   },
   "logo-and-identity/craft": {
    "files": 904,
@@ -676,12 +676,12 @@
    "bytes": 6592296
   },
   "ugc-photo-video/craft": {
-   "files": 1473,
-   "bytes": 9980486
+   "files": 1479,
+   "bytes": 10029534
   },
   "ugc-photo-video/studies": {
    "files": 983,
-   "bytes": 5499151
+   "bytes": 5500937
   },
   "seo-geo/studies": {
    "files": 829,
@@ -712,8 +712,8 @@
    "bytes": 1172551
   },
   "social-content/review-bar": {
-   "files": 233,
-   "bytes": 1260116
+   "files": 234,
+   "bytes": 1266446
   },
   "seo-geo/review-bar": {
    "files": 214,
@@ -32407,9 +32407,9 @@
     "SKILL.md": [
      "Media generation",
      "Used by the social media manager, graphic desig...",
-     "ce392e36072d9328",
+     "07b9f1f5ea248a9a",
      "craft",
-     7956
+     8751
     ],
     "attempt-budget.md": [
      "The attempt budget",
@@ -32417,6 +32417,48 @@
      "2fdc37d6548f42d5",
      "craft",
      6256
+    ],
+    "cgi-compositing-and-plates.md": [
+     "Compositing, clean plates, set extension and tr...",
+     "Verified: 2026-12-21",
+     "debb11cee1236492",
+     "craft",
+     10080
+    ],
+    "cgi-product-shots.md": [
+     "Product CGI: hero shots, light, material, camera",
+     "Verified: 2026-12-21",
+     "d910ae76204253e3",
+     "craft",
+     8167
+    ],
+    "cgi-simulation-looks.md": [
+     "Liquids, fabric, smoke and particles: how they...",
+     "Verified: 2026-12-21",
+     "8b7a5385a315fffb",
+     "craft",
+     9397
+    ],
+    "cgi-vfx-method.md": [
+     "CGI and visual effects: the method",
+     "Verified: 2026-12-21",
+     "5beadbc9478ef78a",
+     "craft",
+     7287
+    ],
+    "cgi-vfx-review-bar.md": [
+     "CGI and effects: the review bar, failures and gaps",
+     "Verified: 2026-12-21",
+     "05b0d187e74a14a1",
+     "craft",
+     6330
+    ],
+    "cgi-vfx-uae-briefs.md": [
+     "Effects for UAE businesses: worked decisions",
+     "Verified: 2026-12-21",
+     "67eaa71a75570cb0",
+     "craft",
+     6992
     ],
     "choosing-models.md": [
      "Choosing a model and a mode",
@@ -32540,9 +32582,9 @@
     "sources.md": [
      "Sources",
      "Every source below was opened on the retrieval...",
-     "0b14955807940f8d",
+     "112c2466a331618c",
      "studies",
-     6595
+     8381
     ],
     "still-requests.md": [
      "Requests for still pictures",
