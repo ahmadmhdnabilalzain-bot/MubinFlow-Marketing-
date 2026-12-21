@@ -35,7 +35,7 @@ const refuse = (why: string): never => {
 async function describe(file: string): Promise<Video> {
   const r = await ff("ffprobe", ["-v", "error", "-select_streams", "v:0",
     "-show_entries", "stream=codec_name,profile,width,height,pix_fmt,"
-    + "avg_frame_rate,r_frame_rate", "-of", "json", file]);
+    + "avg_frame_rate,r_frame_rate", "-of", "json", path.resolve(file)]);
   const s = (JSON.parse(r.out) as { streams: Record<string, string>[] })
     .streams[0];
   if (!s) return refuse(`${file} has no picture`);
@@ -54,7 +54,8 @@ async function describe(file: string): Promise<Video> {
 
 async function keyframes(file: string, fps: number) {
   const r = await ff("ffprobe", ["-v", "error", "-select_streams", "v:0",
-    "-show_entries", "packet=pts_time,flags", "-of", "csv=p=0", file]);
+    "-show_entries", "packet=pts_time,flags", "-of", "csv=p=0",
+    path.resolve(file)]);
   const pk = r.out.split("\n").map((l) => l.split(","))
     .filter((p) => Number.isFinite(Number(p[0])) && p[0] !== "")
     .map((p) => ({ pts: Number(p[0]), key: (p[1] ?? "").startsWith("K") }));
@@ -191,7 +192,8 @@ async function addSound(src: string, picture: string, output: string,
 
 async function audioOf(file: string) {
   const r = await ff("ffprobe", ["-v", "error", "-select_streams", "a:0",
-    "-show_entries", "stream=sample_rate,channels", "-of", "json", file]);
+    "-show_entries", "stream=sample_rate,channels", "-of", "json",
+    path.resolve(file)]);
   const s = (JSON.parse(r.out) as { streams: Record<string, string>[] })
     .streams[0];
   return s ? { rate: Number(s.sample_rate), channels: Number(s.channels) }
@@ -200,7 +202,8 @@ async function audioOf(file: string) {
 
 async function timing(file: string) {
   const r = await ff("ffprobe", ["-v", "error", "-show_entries",
-    "stream=codec_type,start_time,duration", "-of", "json", file]);
+    "stream=codec_type,start_time,duration", "-of", "json",
+    path.resolve(file)]);
   const st = (JSON.parse(r.out) as { streams: Record<string, string>[] })
     .streams;
   const pick = (type: string) => {

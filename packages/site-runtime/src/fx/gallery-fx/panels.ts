@@ -54,6 +54,7 @@ export function mountPanels(root: HTMLElement, env: { reducedMotion: boolean },
     p.dataset.open = String(on);
   });
   const toggle = (i: number) => {
+    if (!panels[i]) return;   // not a panel of this row
     if (open.has(i)) { if (!single) open.delete(i); }
     else { if (single) open.clear(); open.add(i); }
     paint();
@@ -77,6 +78,10 @@ export function mountPanels(root: HTMLElement, env: { reducedMotion: boolean },
   return { toggle, openIndexes: () => [...open].sort(),
     dispose() {
       cancelAnimationFrame(arm); unmark(root);
+      panels.forEach((p, i) => {   // the page as it is without script
+        bodies[i]!.hidden = false; bodies[i]!.style.display = "";
+        p.style.flexGrow = ""; delete p.dataset.open;
+      });
       root.removeEventListener("keydown", onKey);
       heads.forEach((h, i) => h.removeEventListener("click", clicks[i]!));
     } };

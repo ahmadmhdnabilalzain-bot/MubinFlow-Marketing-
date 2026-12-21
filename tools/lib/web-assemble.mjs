@@ -154,7 +154,8 @@ async function place(html, mounts, rows, ctx) {
     const open = m.open.replace(PROPS_ATTR, '').replace(AT_ATTR, '')
       .replace(/>$/, `\n data-mf-at="${i}"\n data-mf-props='${
         jsonOf(props)}'>`);
-    out = out.slice(0, m.start) + open + m.inner + '</div>' + out.slice(m.end);
+    out = out.slice(0, m.start) + open
+      + out.slice(m.start + m.open.length);
   }
   return { html: out, entries: [...entries], shapes, faults };
 }

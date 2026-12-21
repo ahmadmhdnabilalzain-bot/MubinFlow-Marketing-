@@ -11,7 +11,8 @@ import { search, read, open, mapAt, mapFaults, segmentsFor, openPool,
   from "./lib/knowledge-pool.mjs";
 import { assemble, missingRules, poolNotice, DoorRefusal, registry,
   recordOf } from "./lib/model-door.mjs";
-import { loadMap, parseCopy } from "./lib/pool-map.mjs";
+import { expandMap, loadMap, parseCopy, MAP_FILE }
+  from "./lib/pool-map.mjs";
 import { retrieve, termsOf, passagesOf, passageBlock }
   from "./lib/pool-retrieve.mjs";
 import { stripScoped, resolveServices, poolRecord }
@@ -234,7 +235,13 @@ test("map levels: services, segments, files", () => {
 });
 
 test("map is built from the sources, not from a copy of them", () => {
-  assert.deepEqual(buildMap(REPO).sources, loadMap(REPO).sources);
+  // loadMap() adds the rules `byName` makes of the craft files, so the
+  // build's own sources are compared once expanded the same way; and
+  // the map the build writes is the map on disk
+  assert.deepEqual(expandMap(REPO, buildMap(REPO)).sources,
+    loadMap(REPO).sources);
+  assert.equal(render(buildMap(REPO)),
+    fs.readFileSync(path.join(REPO, MAP_FILE), "utf8"));
 });
 
 test("copies are a build product: open() rebuilds a missing service", () => {
