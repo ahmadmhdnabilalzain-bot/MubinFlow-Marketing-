@@ -6,7 +6,8 @@ measured.
 
 ## What was upgraded (from git)
 
-146 commits touched the pool's map, scope, cards or door in the last day:
+147 commits touched the pool's map, scope, cards or door in the last day:
+- W-PACK-30: social packages 16 and 30 a month across the packs
 - Regenerate after 4wu
 - Ledger 4wu: add the craft the owner did not send
 - Ingest the performance craft into social-content, social-campaigns,
@@ -21,19 +22,17 @@ measured.
   Arabic scope, README setup
 - parity-fx-block: pool files regenerated after the base merge
 - Regenerate after W-RETRIEVAL merge and LEDGER 4wp-4ws
-- Build parity-fx-block: the live 3D pieces of the shader package placeable by
-  an order
 
-Ingest journal: 34 ingests on 2026-12-20, 2026-12-21.
+Ingest journal: 35 ingests on 2026-12-20, 2026-12-21.
 
 ## What it includes
 
-4751 sources, 26189 KB.
+4751 sources, 26191 KB.
 
 | segment | sources | size |
 | --- | --- | --- |
 | rules | 28 | 210 KB |
-| craft | 1666 | 10696 KB |
+| craft | 1666 | 10697 KB |
 | taste | 76 | 224 KB |
 | studies | 2690 | 13505 KB |
 | review-bar | 247 | 1276 KB |
@@ -48,7 +47,7 @@ Ingest journal: 34 ingests on 2026-12-20, 2026-12-21.
 
 ## Common knowledge copied into it
 
-1776 sources (10531 KB) are common to every service and copied into this one;
+1776 sources (10532 KB) are common to every service and copied into this one;
 2441 (12717 KB) are shared with some services; 534 (2946 KB) are this
 service's own.
 - docs/standards/judge-standards.md (146 KB)

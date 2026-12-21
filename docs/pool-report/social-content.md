@@ -6,7 +6,8 @@ measured.
 
 ## What was upgraded (from git)
 
-146 commits touched the pool's map, scope, cards or door in the last day:
+147 commits touched the pool's map, scope, cards or door in the last day:
+- W-PACK-30: social packages 16 and 30 a month across the packs
 - Regenerate after 4wu
 - Ledger 4wu: add the craft the owner did not send
 - Ingest the performance craft into social-content, social-campaigns,
@@ -21,21 +22,19 @@ measured.
   Arabic scope, README setup
 - parity-fx-block: pool files regenerated after the base merge
 - Regenerate after W-RETRIEVAL merge and LEDGER 4wp-4ws
-- Build parity-fx-block: the live 3D pieces of the shader package placeable by
-  an order
 
-Ingest journal: 49 ingests on 2026-12-20, 2026-12-21.
+Ingest journal: 56 ingests on 2026-12-20, 2026-12-21.
 
 ## What it includes
 
-4490 sources, 24737 KB.
+4491 sources, 24744 KB.
 
 | segment | sources | size |
 | --- | --- | --- |
 | rules | 30 | 236 KB |
-| craft | 1584 | 10136 KB |
+| craft | 1584 | 10137 KB |
 | taste | 76 | 224 KB |
-| studies | 2519 | 12573 KB |
+| studies | 2520 | 12578 KB |
 | review-bar | 233 | 1231 KB |
 | order-steps | 48 | 338 KB |
 
@@ -48,8 +47,8 @@ Ingest journal: 49 ingests on 2026-12-20, 2026-12-21.
 
 ## Common knowledge copied into it
 
-1776 sources (10531 KB) are common to every service and copied into this one;
-2400 (12582 KB) are shared with some services; 314 (1635 KB) are this
+1776 sources (10532 KB) are common to every service and copied into this one;
+2400 (12582 KB) are shared with some services; 315 (1641 KB) are this
 service's own.
 - docs/standards/judge-standards.md (146 KB)
 - skills/measurement/sources.md (124 KB)
@@ -72,7 +71,7 @@ cached prefix; a seat with a shell may open a segment or read a source.
 | make | 406 KB | 104011 |
 | review | 246 KB | 63035 |
 | plan | 211 KB | 54085 |
-| study | 533 KB | 136415 |
+| study | 533 KB | 136443 |
 | all | 205 KB | 52540 |
 
 - make opens: rules, craft, taste
@@ -104,7 +103,7 @@ Left out of the pool on purpose:
 
 | part | characters | tokens (about) |
 | --- | --- | --- |
-| stable door prefix (cached) | 402847 | 100712 |
+| stable door prefix (cached) | 402909 | 100727 |
 | pack list after it | 462 | 116 |
 
 By size, 93.6 per cent of a call is the stable prefix, which a warm call reads

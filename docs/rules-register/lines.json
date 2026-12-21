@@ -43027,9 +43027,9 @@
    ]
   },
   {
-   "id": "skills/account-manager/checklists/recommendation-checks.md:12",
+   "id": "skills/account-manager/checklists/recommendation-checks.md:14",
    "file": "skills/account-manager/checklists/recommendation-checks.md",
-   "line": 12,
+   "line": 14,
    "words": [
     "- [ ] Each of the three things points to at least two ",
     "finding ids, one"
@@ -43043,9 +43043,9 @@
    ]
   },
   {
-   "id": "skills/account-manager/checklists/recommendation-checks.md:43",
+   "id": "skills/account-manager/checklists/recommendation-checks.md:45",
    "file": "skills/account-manager/checklists/recommendation-checks.md",
-   "line": 43,
+   "line": 45,
    "words": [
     "- [ ] `notDoing` has at least one thing the client may ",
     "have wanted."

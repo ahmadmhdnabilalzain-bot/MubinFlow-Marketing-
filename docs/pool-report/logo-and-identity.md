@@ -6,7 +6,8 @@ measured.
 
 ## What was upgraded (from git)
 
-146 commits touched the pool's map, scope, cards or door in the last day:
+147 commits touched the pool's map, scope, cards or door in the last day:
+- W-PACK-30: social packages 16 and 30 a month across the packs
 - Regenerate after 4wu
 - Ledger 4wu: add the craft the owner did not send
 - Ingest the performance craft into social-content, social-campaigns,
@@ -21,10 +22,8 @@ measured.
   Arabic scope, README setup
 - parity-fx-block: pool files regenerated after the base merge
 - Regenerate after W-RETRIEVAL merge and LEDGER 4wp-4ws
-- Build parity-fx-block: the live 3D pieces of the shader package placeable by
-  an order
 
-Ingest journal: 48 ingests on 2026-12-20, 2026-12-21.
+Ingest journal: 49 ingests on 2026-12-20, 2026-12-21.
 
 ## What it includes
 
@@ -104,7 +103,7 @@ Left out of the pool on purpose:
 
 | part | characters | tokens (about) |
 | --- | --- | --- |
-| stable door prefix (cached) | 354962 | 88741 |
+| stable door prefix (cached) | 354959 | 88740 |
 | pack list after it | 462 | 116 |
 
 By size, 92.8 per cent of a call is the stable prefix, which a warm call reads

@@ -617,19 +617,19 @@
  "segments": {
   "website/studies": {
    "files": 2758,
-   "bytes": 14654472
+   "bytes": 14654474
   },
   "logo-and-identity/studies": {
    "files": 2252,
-   "bytes": 11227498
+   "bytes": 11227500
   },
   "social-content/studies": {
-   "files": 2519,
-   "bytes": 12874318
+   "files": 2520,
+   "bytes": 12880333
   },
   "social-campaigns/studies": {
    "files": 2690,
-   "bytes": 13829462
+   "bytes": 13829464
   },
   "website/order-steps": {
    "files": 60,
@@ -641,7 +641,7 @@
   },
   "social-content/order-steps": {
    "files": 48,
-   "bytes": 345695
+   "bytes": 345806
   },
   "seo-geo/order-steps": {
    "files": 21,
@@ -657,35 +657,35 @@
   },
   "social-content/craft": {
    "files": 1584,
-   "bytes": 10378827
+   "bytes": 10380247
   },
   "social-campaigns/craft": {
    "files": 1666,
-   "bytes": 10952674
+   "bytes": 10954018
   },
   "website/craft": {
    "files": 1706,
-   "bytes": 11094610
+   "bytes": 11095951
   },
   "logo-and-identity/craft": {
    "files": 904,
-   "bytes": 6151831
+   "bytes": 6153172
   },
   "seo-geo/craft": {
    "files": 950,
-   "bytes": 6592296
+   "bytes": 6593637
   },
   "ugc-photo-video/craft": {
    "files": 1477,
-   "bytes": 10002095
+   "bytes": 10003436
   },
   "ugc-photo-video/studies": {
    "files": 983,
-   "bytes": 5500533
+   "bytes": 5500535
   },
   "seo-geo/studies": {
    "files": 829,
-   "bytes": 4555573
+   "bytes": 4555575
   },
   "website/rules": {
    "files": 30,
@@ -705,27 +705,27 @@
   },
   "website/review-bar": {
    "files": 238,
-   "bytes": 1272565
+   "bytes": 1272667
   },
   "logo-and-identity/review-bar": {
    "files": 207,
-   "bytes": 1172551
+   "bytes": 1172653
   },
   "social-content/review-bar": {
    "files": 233,
-   "bytes": 1260116
+   "bytes": 1260218
   },
   "seo-geo/review-bar": {
    "files": 214,
-   "bytes": 1218653
+   "bytes": 1218755
   },
   "social-campaigns/review-bar": {
    "files": 247,
-   "bytes": 1306790
+   "bytes": 1306892
   },
   "ugc-photo-video/review-bar": {
    "files": 222,
-   "bytes": 1233456
+   "bytes": 1233558
   },
   "logo-and-identity/rules": {
    "files": 28,
@@ -11980,9 +11980,9 @@
      "recommendation-checks.md": [
       "Checklist: agency-recommendation before it goes...",
       "Run it yourself first. Each item passes or fail...",
-      "72b727b5a61ad817",
+      "177e594bbd6dbeb0",
       "review-bar",
-      2672
+      2772
      ],
      "signoff-assessment-social.md": [
       "Checklist: sign off an assessment-social",
@@ -12608,9 +12608,9 @@
      "recommend-after-assessment.md": [
       "Playbook: the agency recommends, after assessin...",
       "Verified: 2026-12-14",
-      "300d3293b7455727",
+      "c6d0c5794cb4c8cb",
       "craft",
-      15468
+      15491
      ],
      "regulated-launch.md": [
       "Playbook: a regulated launch with a fixed date",
@@ -12680,7 +12680,7 @@
      "agency-recommendation.md": [
       "Template: agency-recommendation",
       "Artifact id `agency-recommendation`. Made by th...",
-      "eb26f78ea9d16747",
+      "45a1d8e455ff42de",
       "craft",
       6882
      ],
@@ -15442,9 +15442,9 @@
      "plain-word-intake.md": [
       "Plain-word intake: clients who are not marketers",
       "Use when the client is a business owner, not a...",
-      "570b8911102d39d2",
+      "cd72353bae3af9fa",
       "craft",
-      4783
+      4859
      ],
      "platform-access-models.md": [
       "Platform access models",
@@ -19554,11 +19554,11 @@
       3194
      ],
      "scheduling-four-times-a-week.md": [
-      "Cost sheet: scheduling inside the 4-a-week pack...",
+      "Cost sheet: scheduling inside the 16-piece pack...",
       "Client: Lulwa Bakery (fictional). Rate card rea...",
-      "7aa7b9bf38f53431",
+      "1876376682bc76ae",
       "studies",
-      1801
+      1803
      ],
      "tamar-cost-model.md": [
       "Cost model (`cost-model`)",
@@ -19600,9 +19600,9 @@
      "average-agent-work.md": [
       "Agent work, stored figures",
       "Read 2026-12-14. Use for part one of a quote",
-      "e28c109a2cf57514",
+      "48149929ed5a284e",
       "craft",
-      3733
+      4548
      ],
      "client-price-and-vat.md": [
       "What the client sees: no price here, no VAT",
@@ -19747,7 +19747,7 @@
      "service-costs-2.md": [
       "Service costs, part 2",
       "Sections 4 to 6b of [service costs](service-cos...",
-      "f80a8e0072bca8f1",
+      "4887c68e8d33eff5",
       "craft",
       8231
      ],
@@ -19761,9 +19761,9 @@
      "service-route-lines.md": [
       "Service route lines",
       "Use when an inquiry for a standalone service is...",
-      "6b9b4c360ed84868",
+      "b9893bd652cce567",
       "craft",
-      4632
+      4630
      ],
      "service-run-counts.md": [
       "Run counts for logo, website and kit work",
@@ -19796,9 +19796,9 @@
      "two-part-costing.md": [
       "Two-part costing",
       "Use on every sheet (owner, LEDGER 4hg). The cos...",
-      "b2cf383c436766e7",
+      "ed93882cf32f8551",
       "craft",
-      6415
+      6753
      ],
      "uae-benchmarks.md": [
       "UAE market benchmarks (parked)",
@@ -29274,9 +29274,9 @@
      "signoff-recommendation.md": [
       "Checklist: sign off an agency-recommendation",
       "You are the signer, after one reviewer",
-      "a77b7cd80594717b",
+      "77621e5295498d93",
       "review-bar",
-      4460
+      4461
      ],
      "strategy-approval-checks.md": [
       "Strategy approval checks",
@@ -29325,7 +29325,7 @@
      "positioning-and-catalogue-case.md": [
       "Worked case: positioning and service catalogue",
       "Verified: 2026-12-10",
-      "6ca8fe0d35d8f6b7",
+      "aaf38819a9408da7",
       "studies",
       3859
      ],
@@ -29362,9 +29362,9 @@
      "ai-agency-pricing.md": [
       "Pricing an agency run by agents",
       "Verified: 2026-12-10",
-      "b780f73b06ff5cc6",
+      "f733914ddd3f3be9",
       "craft",
-      12367
+      12420
      ],
      "ai-operated-agency.md": [
       "Running an agency of AI agents",
@@ -29862,9 +29862,9 @@
      "pricing-and-packaging.md": [
       "Playbook: price and package services",
       "Verified: 2026-12-14 against [S15500] (blameles...",
-      "b87b7329742cca13",
+      "f8de36fa01290b64",
       "craft",
-      11617
+      11655
      ],
      "process-and-tooling.md": [
       "Playbook: improve a process and drive tool adop...",
@@ -33163,9 +33163,9 @@
      "review-recommendation.md": [
       "Checklist: the operations-manager's consult on...",
       "Marks: `[!]` is a line whose failure may block...",
-      "47574fd8f83cd13b",
+      "e969594a70b754a0",
       "review-bar",
-      3088
+      3089
      ],
      "signoff-assessment-website.md": [
       "Checklist: sign off an assessment-website",
@@ -38973,9 +38973,9 @@
      "social-study-mahd.md": [
       "Example: the social study for Mahd Nursery Furn...",
       "Invented client. Beds, cots and changing units...",
-      "5317c75bd814faa7",
+      "cca3b8ebc302d38b",
       "studies",
-      2529
+      2555
      ],
      "video-brief-sahaab.md": [
       "Video brief (`video-brief`)",
@@ -39636,9 +39636,9 @@
      "briefing-conduct.md": [
       "Briefing: how you behave in the meeting",
       "Verified: 2026-12-20",
-      "0c7ca207a4d263d0",
+      "7d3498fab8744eb0",
       "order-steps",
-      14781
+      14843
      ],
      "briefing-first-meeting.md": [
       "Briefing: the first meeting, as a coverage map",
@@ -39678,9 +39678,9 @@
      "content-package-handoff.md": [
       "Playbook: content and scheduling hand-off (file...",
       "A client on the social media **content creation...",
-      "8cd0fefacf7a7499",
+      "4f16e3abfee1d0b8",
       "order-steps",
-      4412
+      4461
      ],
      "content-system-and-batching.md": [
       "Playbook: a content system that runs without bu...",
@@ -39902,9 +39902,9 @@
      "scheduling-service.md": [
       "Playbook: scheduling and publishing (part of th...",
       "The agency schedules and publishes each signed-...",
-      "022a971ca2b1a983",
+      "af83ecacb3f38957",
       "craft",
-      7808
+      7884
      ],
      "signoff-workflow.md": [
       "Playbook: sign-off, client approval and release...",
@@ -39923,9 +39923,9 @@
      "social-study.md": [
       "Playbook: the social study, the client and five...",
       "A social package client is about to have a plan...",
-      "f10e7271b558db37",
+      "daae73919c058e34",
       "craft",
-      7945
+      7948
      ],
      "stories.md": [
       "Playbook: Instagram Stories",
@@ -47293,9 +47293,9 @@
     "playbook-schedule-a-month.md": [
      "Playbook: from brief to hand-in, scheduling a c...",
      "Verified: 2026-12-14",
-     "445da01f0c7ae9d4",
-     "craft",
-     5984
+     "33aff8d322cdb875",
+     "studies",
+     5987
     ],
     "posting-request.md": [
      "The post request, field by field",
