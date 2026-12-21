@@ -4036,3 +4036,38 @@ The owner's words are in
   pass mark and the 4sd bans, like our own site (4wq). Never drawn by
   hand or by a side brief. Runs after the builds freeze, beside the
   own-site order.
+- **4wy** (2026-12-21) Owner, on rival rows for naming, brand strategy,
+  packaging design and digital business-card platforms: "exclude all
+  four from the logo service at launch, because they are separate
+  services and we don't offer them". Rule: the logo service makes no
+  names, strategy, packaging or digital cards (wallet passes included).
+  Rival rows for those are exceptions of kind `logo-scope`: every row
+  of the card platforms, and the work rows of the naming, strategy and
+  packaging studios (their price rows stay under 4ro). Unit
+  W-LOGO-SCOPE.
+- **4wz** (2026-12-21) Owner: "Yea exclude human call." Rule: the ads
+  package has no monthly review call or other human call; the client
+  has the live dashboard and the written monthly report. Rival rows for
+  it are exceptions of kind `human-calls`, once the report shows return
+  on spend (unit W-ADS-ROI).
+- **4xa** (2026-12-21) Owner, on sharing social media scripts for
+  approval before making: "48 hours. And build it ya. Basically 2
+  working days. Weekends or holidays don't count". Rule: in the social
+  media packages, after payment the client first gets the month plan
+  (every piece with date, time, hook, caption and hashtags) and the
+  script of every video. Video is made only from an approved script.
+  The client has 2 UAE working days to approve or edit (Saturday,
+  Sunday and UAE public holidays do not count); a script not answered
+  by then counts as approved. Static posts and carousels are made at
+  once without a script step. The calendar never places a video before
+  its script deadline plus the making and the client's content review,
+  so the first days are filled by statics and carousels. Unit
+  W-SCRIPT-FIRST.
+- **4xb** (2026-12-21) Owner: "So now its of 72 hours we change it to 5
+  working days". Rule: the earliest first publishing day of a social
+  order is 5 UAE working days after payment (Saturday, Sunday and UAE
+  public holidays do not count), in place of the 72 hours of 4wm. The
+  script window of 4xa fits inside it: plan and scripts at once, 2
+  working days to approve, then the videos are made, then the client
+  reviews the finished content before the first day. Unit
+  W-SCRIPT-FIRST.

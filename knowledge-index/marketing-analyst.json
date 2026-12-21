@@ -766,10 +766,9 @@
   ]},
   {"file":
    "creative-test-reading.md",
-   "hash":"921159cf0f",
+   "hash":"ee0e4073b7",
    "tags":[
-   "test","reading","result","platform","action","intervals","metric",
-   "rate"
+   "reading","test","rate","hold","result","hook","platform","action"
   ],"sections":[
    [1,1,"Reading a creative test and the test record"],
    [5,2,"When to use"],
@@ -782,7 +781,8 @@
    [76,2,"Run and sourced 2026-12-14"],
    [92,2,"Decision rules"],
    [104,2,"Traps"],
-   [112,2,"Choosing"]
+   [112,2,"Choosing"],
+   [127,2,"Reading a script test: order, hook and hold, the turn-o…"]
   ]},
   {"file":
    "dashboard-tool.md",

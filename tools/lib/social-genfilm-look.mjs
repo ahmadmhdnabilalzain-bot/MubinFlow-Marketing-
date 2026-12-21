@@ -6,9 +6,13 @@
 // light. A hollow word (a genre word, a quality booster, a request
 // for words on screen) is refused in words before any call. What the
 // writer already named is never overwritten. Free: no call, no file.
-// The word lists are the ones packages/media-gen holds, copied so a
-// plain node test can read them; tools/lib/social-genfilm-cases.mjs
-// (run under tsx) fails if one drifts from its source.
+// A shot that shows an effect also names the craft lines it used
+// (social-genfilm-craft.mjs). The word lists are the ones packages/
+// media-gen holds, copied so a plain node test can read them;
+// tools/lib/social-genfilm-cases.mjs (run under tsx) fails if one
+// drifts from its source.
+
+import { craftOf, craftRefusal } from './social-genfilm-craft.mjs';
 
 /** Words refused in a scene, by kind. */
 export const WORDS = {
@@ -44,8 +48,8 @@ export function bannedIn(scene) {
 }
 
 /** The reasons a scene cannot be sent, in words; [] when it can. */
-export const lookRefusal = (scene) => bannedIn(scene).map((b) => `the `
-  + `scene holds "${b.word}": ${WHY[b.kind]}`);
+export const lookRefusal = (scene) => [...bannedIn(scene).map((b) => `the `
+  + `scene holds "${b.word}": ${WHY[b.kind]}`), ...craftRefusal(scene)];
 
 const MOVE = new RegExp('\\b(push(es|ing)?[- ]in|pull(s|ing)?[- ](out|back)'
   + '|dolly|zoom(s|ing)? (in|out)|pan(s|ning)? (left|right|across|up|down'
@@ -108,6 +112,8 @@ export async function looksOf({ plan, d }) {
       : undefined;
     s.look = { asked: s.scene, added: lk.added,
       ...(check?.faults?.length ? { faults: check.faults } : {}) };
+    const craft = craftOf(s.scene);
+    if (craft) s.look.craft = craft;
     s.scene = lk.text;
   }
   return plan;

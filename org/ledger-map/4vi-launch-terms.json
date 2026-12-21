@@ -385,5 +385,41 @@
    "tools/rules-4up.test.mjs"
   ],
   "why": "app visuals order runs through the coded flow after the freeze"
+ },
+ {
+  "id": "4wy",
+  "class": "rule",
+  "grade": "partial",
+  "evidence": [
+   "tools/rival-gaps.test.mjs"
+  ],
+  "why": "logo-scope exception kind and its rows land in W-LOGO-SCOPE"
+ },
+ {
+  "id": "4wz",
+  "class": "rule",
+  "grade": "partial",
+  "evidence": [
+   "tools/rival-gaps.test.mjs"
+  ],
+  "why": "human-calls exception kind and ROI report land in W-ADS-ROI"
+ },
+ {
+  "id": "4xa",
+  "class": "rule",
+  "grade": "partial",
+  "evidence": [
+   "tools/rules-4up.test.mjs"
+  ],
+  "why": "script-first window built in W-SCRIPT-FIRST"
+ },
+ {
+  "id": "4xb",
+  "class": "rule",
+  "grade": "partial",
+  "evidence": [
+   "tools/rules-4up.test.mjs"
+  ],
+  "why": "5 working days first day built in W-SCRIPT-FIRST"
  }
 ]

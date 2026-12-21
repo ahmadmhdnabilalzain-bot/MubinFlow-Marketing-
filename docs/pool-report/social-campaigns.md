@@ -6,40 +6,37 @@ measured.
 
 ## What was upgraded (from git)
 
-160 commits touched the pool's map, scope, cards or door in the last day:
+168 commits touched the pool's map, scope, cards or door in the last day:
+- Merge craft cgi-vfx; LEDGER 4wz, 4xa, 4xb; briefs W-ADS-ROI, W-SCRIPT-FIRST
+- W-AD-SCRIPTS: explainer and launch shapes, required check when a shape is
+  named
+- LEDGER 4wy logo scope; brief W-LOGO-SCOPE
+- Effects craft: ingests, index, dry run and retrieval file
+- Merge review-film r3, fix-suite-3, concat, motion craft; 4ww, 4wx
+- Review bar: reflow
+- W-AD-SCRIPTS: ad and video script craft, hook bank, script check, analyst
+  reading
 - Regenerate after chain-e web segment, video-acting follow-up and capacity r2
+- Fix review bar line length; retrieval prefix
 - Motion craft: short step text for the craft key; regenerate reel segment and
   pool pages
 - Move more props to enums.md for the new blocks; list the first-day and split
   inputs
-- Concat survey: freeze, join, clean and key edit steps
-- Motion craft: name a clean zone by position; retrieval check; fresh proof
-- Regenerate after pack-30 r2, result lessons, film review r2 and NB3 addendum
-- Record ingests of Muse prompting, short-film concepts and performance
-  prompts
-- Bring the web segment under its cap: shorter lines for the cursor, fx and
-  scroll blocks
-- Motion craft: richer openings for retrieval, counter props; proof script and
-  output
-- Ledger 4wv: keep the 80-character limit
-- Regenerate after the logo r2, calendar r3 and NB3 guide merges; ingest
-  merged judging.md
-- Route Nano Banana 3 techniques to every service; add layered web art and
-  carousel set rules
+- Review bar: wording for floating products and hand-over checks
 
-Ingest journal: 59 ingests on 2026-12-20, 2026-12-21.
+Ingest journal: 94 ingests on 2026-12-20, 2026-12-21.
 
 ## What it includes
 
-4757 sources, 26255 KB.
+4768 sources, 26344 KB.
 
 | segment | sources | size |
 | --- | --- | --- |
-| rules | 28 | 210 KB |
-| craft | 1671 | 10751 KB |
+| rules | 28 | 212 KB |
+| craft | 1679 | 10820 KB |
 | taste | 76 | 224 KB |
-| studies | 2690 | 13511 KB |
-| review-bar | 247 | 1276 KB |
+| studies | 2691 | 13521 KB |
+| review-bar | 249 | 1285 KB |
 | order-steps | 45 | 282 KB |
 
 - rules: Ban lists, standards and owner rules binding every output
@@ -51,8 +48,8 @@ Ingest journal: 59 ingests on 2026-12-20, 2026-12-21.
 
 ## Common knowledge copied into it
 
-1776 sources (10534 KB) are common to every service and copied into this one;
-2447 (12779 KB) are shared with some services; 534 (2946 KB) are this
+1779 sources (10555 KB) are common to every service and copied into this one;
+2453 (12831 KB) are shared with some services; 536 (2963 KB) are this
 service's own.
 - docs/standards/judge-standards.md (146 KB)
 - skills/measurement/sources.md (124 KB)
@@ -72,11 +69,11 @@ cached prefix; a seat with a shell may open a segment or read a source.
 
 | step | size | tokens (about) |
 | --- | --- | --- |
-| make | 391 KB | 100063 |
-| review | 222 KB | 56859 |
-| plan | 185 KB | 47328 |
-| study | 532 KB | 136247 |
-| all | 179 KB | 45878 |
+| make | 393 KB | 100678 |
+| review | 224 KB | 57299 |
+| plan | 186 KB | 47708 |
+| study | 534 KB | 136660 |
+| all | 181 KB | 46257 |
 
 - make opens: rules, craft, taste
 - review opens: rules, review-bar, taste
@@ -107,7 +104,7 @@ Left out of the pool on purpose:
 
 | part | characters | tokens (about) |
 | --- | --- | --- |
-| stable door prefix (cached) | 267493 | 66873 |
+| stable door prefix (cached) | 269010 | 67253 |
 | pack list after it | 462 | 116 |
 
 By size, 90.7 per cent of a call is the stable prefix, which a warm call reads

@@ -164,8 +164,7 @@ Frameworks:
 - [Architecture and naming](frameworks/brand-architecture-naming.md): read
   to structure brands or name.
 - [Colour](frameworks/colour-accessibility.md): read to pick palettes.
-- [Arabic and Latin type](frameworks/typography-arabic-latin.md): read to
-  pair type.
+- [Arabic and Latin type](frameworks/typography-arabic-latin.md): pair type.
 - [Imagery and motion](frameworks/imagery-motion.md): read to set photo style;
   [web hero](frameworks/web-hero-direction.md) (first screen and scene),
   [CG render](frameworks/cg-render-critique.md) (Blender, before the model).
@@ -230,6 +229,7 @@ Templates, examples, checklists:
 - [t](templates/website-concept.md) [e](examples/qahwa-hadi-website-concept.md)
 - [t](templates/council-record.md) [e](examples/najma-council-record.md)
 - [Review bar](checklists/review-bar.md), [hand-off](checklists/pre-handoff.md).
+- [Script review](checklists/script-review.md): the writer's check list.
 - [Sign-off](checklists/signoff-review.md): read before approving work;
   [sign assessments](checklists/sign-assessments.md) before signing.
 - [Recommendation](checklists/review-agency-recommendation.md): the consult.

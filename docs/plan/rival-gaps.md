@@ -8,8 +8,8 @@ A service launches only with no open or building row (LEDGER 4sl).
   - closed 137, excepted 17, after launch 13
   - gate: refuses
 - **logo**: 68 rows
-  - open 21, building 0
-  - closed 26, excepted 21, after launch 0
+  - open 12, building 0
+  - closed 26, excepted 30, after launch 0
   - gate: refuses
 - **social-content**: 175 rows
   - open 51, building 3
