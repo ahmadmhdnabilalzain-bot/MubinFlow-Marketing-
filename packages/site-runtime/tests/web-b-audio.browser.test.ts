@@ -6,6 +6,7 @@ import { afterAll, beforeAll, describe, expect, it } from "vitest";
 import type { Browser, Page } from "playwright-core";
 import { launch } from "./serve";
 import { renderTone } from "../src/web-b/audio";
+import { clientLine } from "../../../org/client-arabic/lines";
 
 // Set PROOF_DIR to also file the numbers and the pictures.
 const PROOF = process.env["PROOF_DIR"];
@@ -228,7 +229,7 @@ describe("reduced motion and Arabic", () => {
       proof["arabic"] = m;
       if (PROOF) await p.screenshot({ path: join(PROOF, "toggle-ar.png") });
       expect(m.dir).toBe("rtl");
-      expect(m.text).toMatch(/[\u0600-\u06FF]/);
+      expect(m.text).toBe(clientLine("site-words.sound-off").ar);
       expect(m.left).toBeLessThan(40);            // mirrored to the left
       expect(m.right).toBeGreaterThan(1000);
       expect(m.pressed).toBe("false");

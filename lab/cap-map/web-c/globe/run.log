@@ -1,0 +1,15 @@
+globe-five-1440-250ms.png 1440x900 {"form":"globe","frames":"16","pins":0,"arcs":0,"canvas":true,"label":"Map of the UAE with pins and arcs between its emirates"} errors=0
+globe-five-1440-1200ms.png 1440x900 {"form":"globe","frames":"82","pins":0,"arcs":0,"canvas":true,"label":"Map of the UAE with pins and arcs between its emirates"} errors=0
+globe-five-1440-3500ms.png 1440x900 {"form":"globe","frames":"226","pins":0,"arcs":0,"canvas":true,"label":"Map of the UAE with pins and arcs between its emirates"} errors=0
+globe-far-1440-1500ms.png 1440x900 {"form":"globe","frames":"91","pins":0,"arcs":0,"canvas":true,"label":"Map of the UAE with pins and arcs between its emirates"} errors=0
+globe-ar-1440-3500ms.png 1440x900 {"form":"globe","frames":"211","pins":0,"arcs":0,"canvas":true,"label":"خريطة الإمارات مع دبابيس وأقواس بين إماراتها"} errors=0
+still-five-1440-300ms.png 1440x900 {"form":"still","frames":"0","pins":5,"arcs":2,"canvas":false,"label":"Map of the UAE with pins and arcs between its emirates"} errors=0
+still-ar-1440-300ms.png 1440x900 {"form":"still","frames":"0","pins":7,"arcs":2,"canvas":false,"label":"خريطة الإمارات مع دبابيس وأقواس بين إماراتها"} errors=0
+globe-five-375-250ms.png 375x667 {"form":"globe","frames":"16","pins":0,"arcs":0,"canvas":true,"label":"Map of the UAE with pins and arcs between its emirates"} errors=0
+globe-five-375-1200ms.png 375x667 {"form":"globe","frames":"79","pins":0,"arcs":0,"canvas":true,"label":"Map of the UAE with pins and arcs between its emirates"} errors=0
+globe-five-375-3500ms.png 375x667 {"form":"globe","frames":"222","pins":0,"arcs":0,"canvas":true,"label":"Map of the UAE with pins and arcs between its emirates"} errors=0
+globe-far-375-1500ms.png 375x667 {"form":"globe","frames":"91","pins":0,"arcs":0,"canvas":true,"label":"Map of the UAE with pins and arcs between its emirates"} errors=0
+globe-ar-375-3500ms.png 375x667 {"form":"globe","frames":"211","pins":0,"arcs":0,"canvas":true,"label":"خريطة الإمارات مع دبابيس وأقواس بين إماراتها"} errors=0
+still-five-375-300ms.png 375x667 {"form":"still","frames":"0","pins":5,"arcs":2,"canvas":false,"label":"Map of the UAE with pins and arcs between its emirates"} errors=0
+still-ar-375-300ms.png 375x667 {"form":"still","frames":"0","pins":7,"arcs":2,"canvas":false,"label":"خريطة الإمارات مع دبابيس وأقواس بين إماراتها"} errors=0
+page errors: 0

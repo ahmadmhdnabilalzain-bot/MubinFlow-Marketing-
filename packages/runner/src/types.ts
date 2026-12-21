@@ -65,6 +65,9 @@ export type SessionEvent =
  * model's tool call reaches anything: it refuses what is not listed. */
 export type SessionRequest = {
   system: string; first: string; model: string;
+  /** Pictures that ride in the first message, after the system text
+   * (the cache boundary): what a seat that judges a visual must see. */
+  firstImages?: ToolReply["images"];
   tools: SessionTool[]; native: ("web_search" | "web_fetch")[];
   limits: RunLimits; signal: AbortSignal;
   /** A step with no live answer to wait for, and a single request:

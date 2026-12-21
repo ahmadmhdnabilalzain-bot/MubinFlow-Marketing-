@@ -23,7 +23,9 @@ const send = async (reports: Rep, o: { assets?: boolean;
   await ready(w, undefined, o.assets ?? true);
   await o.before?.(w);
   await marketingRecordHosting(w.env, { client: C, jobNumber: w.job,
-    host: "none-yet", registrar: "not yet chosen", dnsHolder: "unknown",
+    host: "none-yet",
+    domain: "demo-bakery.ae",
+    registrar: "not yet chosen", dnsHolder: "unknown",
     at: w.now(), by: client });
   const kept = new Map<string, Buffer>();
   const d = await marketingDeliverZip(w.env, agent, { client: C,

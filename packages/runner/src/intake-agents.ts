@@ -113,6 +113,8 @@ type Run<T> = { value?: T; error?: string };
 /** More tools for one run: their definitions, the web tools the model
  * may use itself, and how the host answers a call to them. */
 export type RunnerExtra = { tools: SessionTool[];
+  /** Pictures the first message carries (a seat that judges a visual). */
+  firstImages?: ToolReply["images"];
   native?: ("web_search" | "web_fetch")[];
   call: (name: string, input: unknown) => Promise<string | undefined> };
 
@@ -130,6 +132,8 @@ async function one<T>(cfg: IntakeAgentsConfig, stats: IntakeAgentStats,
     const end = await cfg.session.run({
       system: `${buildSystemPrompt(agent)}\n${rules}`, first,
       model: cfg.model, tools: [...READ, ...(extra?.tools ?? []), tool],
+      ...(extra?.firstImages?.length ? { firstImages: extra.firstImages }
+        : {}),
       native: extra?.native ?? [],
       limits: cfg.limits, signal: ctl.signal, emit: () => {},
       dispatch: async (name, input): Promise<ToolReply> => {

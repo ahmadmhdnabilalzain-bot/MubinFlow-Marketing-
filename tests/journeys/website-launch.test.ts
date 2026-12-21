@@ -210,9 +210,41 @@ const walk = (lang: Lang) => async () => {
     bar.said)}; site bar records filed: ${bar.filed}`);
   expect(bar.filed, JSON.stringify(bar.said)).toBe(1);
   t.did("approval");
-  // 12. the hand-over: the zip with its set-up guides, nothing published
+
+  // 12. the hand-over. The client's domain is "Not yet": the build holds
+  // the page only, so the hand-over waits and says so, in words, once
+  const early = await s.handOver();
+  const need = early.msgs.find((m) => (m as { reason: string }).reason
+    === "origin-needed");
+  say(`no domain: the hand-over waits (delivered ${early.delivered.length}`
+    + `, zip files ${early.entries.length}); the client was told: "${
+      need?.text?.[lang]?.slice(0, 90)}"`);
+  expect(early.delivered).toEqual([]);
+  expect(early.entries).toEqual([]);
+  expect(need, "the client was not told the hand-over waits").toBeDefined();
+  t.line("origin-needed", need!.text!);
+  expect(need!.text!.en).toMatch(/domain name/);
+  const again = await s.handOver();
+  expect(again.msgs.filter((m) => (m as { reason: string }).reason
+    === "origin-needed")).toHaveLength(1);
+  // the client names the domain; the address-bound files are written
+  // through the same technical layer and the hand-over goes
+  expect(await s.nameDomain(job as string, "demo-bakery.ae")).toBe(true);
   const given = await s.handOver();
-  const sent = given.msgs.at(-1);
+  for (const f of ["robots.txt", "sitemap.xml", "llms.txt", "404.html"]) {
+    expect(given.entries, f).toContain(f);
+  }
+  const homePage = given.zip.get("index.html") ?? "";
+  expect(homePage).toMatch(new RegExp('rel="canonical"\\s+href="https://'
+    + 'demo-bakery\\.ae/"'));
+  expect(homePage).toMatch(new RegExp('og:image"\\s+content="https://'
+    + 'demo-bakery\\.ae/[^"]*hero-picture\\.png"'));
+  expect(given.entries.some((f) => /hero-picture\.png$/.test(f))).toBe(true);
+  say("domain named: the layer was written at hand-over; robots, sitemap, "
+    + "llms, the 404 page, the canonical and og:image (the hero picture, "
+    + "beside index.html) are in the zip");
+  const sent = given.msgs.find((m) => (m as { reason: string }).reason
+    === "delivery");
   say(`hand-over: zip delivered for ${given.delivered.join(",")}; zip `
     + `holds ${given.entries.length} files: ${given.entries.join(", ")}`);
   expect(given.delivered).toEqual([job]);
@@ -266,7 +298,9 @@ const walk = (lang: Lang) => async () => {
   say(`client e-mails waiting in the outbox: ${mails.rows[0]!.n}; no mail `
     + "provider is set, so none is sent (SUP-05)");
   // the Arabic of the order's lines is held at its gate (row WEB-AR)
-  if (lang === "ar" && !marketingClientArabicShown("order")) {
+  // the hand-over lines (group `handover`) wait at the gate as well
+  if (lang === "ar" && !(marketingClientArabicShown("order")
+    && marketingClientArabicShown("handover"))) {
     say(`BREAK WEB-AR (held, owner): ${t.notes.length} order lines were `
       + "served in English to the Arabic reader");
     expect(t.notes.length).toBeGreaterThan(0);

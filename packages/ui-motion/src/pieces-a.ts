@@ -1,5 +1,6 @@
 // Loaders, the AI thinking state and the assistant pill. All motion is
 // transform and opacity; the written style is the end state.
+import { clientLine } from "../../../org/client-arabic/lines";
 import { esc } from "./base";
 import type { Lang, PieceId, PieceOptions } from "./types";
 
@@ -7,9 +8,9 @@ export interface Raw { html: (o: Required<Pick<PieceOptions, "lang">> &
   PieceOptions, lang: Lang) => string; css: string; animates: string[]; }
 
 const W: Record<string, Record<Lang, string>> = {
-  loading: { en: "Loading", ar: "جارٍ التحميل" },
-  thinking: { en: "Thinking", ar: "جارٍ التفكير" },
-  ask: { en: "Ask the assistant", ar: "اسأل المساعد" },
+  loading: clientLine("motion.loading"),
+  thinking: clientLine("motion.thinking"),
+  ask: clientLine("motion.askTheAssistant"),
 };
 export const word = (k: string, lang: Lang, own?: string): string =>
   esc(own ?? W[k]?.[lang] ?? k);

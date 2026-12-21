@@ -139,6 +139,7 @@ export * from "./job-launch";
 export * from "./job-delivery";
 export * from "./zip-write";
 export * from "./zip-deliver";
+export * from "./zip-origin";
 export * from "./zip-guide";
 export * from "./zip-reports";
 export * from "./asset-rights";

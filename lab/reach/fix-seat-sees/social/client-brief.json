@@ -1,0 +1,24 @@
+{
+ "envelope": {
+  "status": "signed-off",
+  "version": 1,
+  "date": "2026-12-21",
+  "signOff": {
+   "by": "account-manager",
+   "date": "2026-12-21"
+  },
+  "clientApproval": {
+   "name": "Dune Bakery",
+   "role": "client-owner",
+   "date": "2026-12-21",
+   "proof": "read-back confirmed"
+  }
+ },
+ "body": {
+  "business": "Dune Bakery",
+  "sector": "bakery, Al Quoz, Dubai",
+  "goals": "Two Instagram posts and one Instagram reel (video) over the next week: more walk-in customers on weekday mornings",
+  "tone": "warm, local, plain",
+  "days": []
+ }
+}

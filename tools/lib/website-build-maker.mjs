@@ -6,7 +6,9 @@
 // before it is kept: a document, a language and direction, a title,
 // no placeholder text, no claim of compliance.
 import fs from 'node:fs';
+import os from 'node:os';
 import path from 'node:path';
+import { pageShots } from './seat-eyes.mjs';
 import { claudeAsk } from './claude-ask.mjs';
 import { premake } from './pre-make.mjs';
 import { conceptText, promptOf, writerModel, CLAIM_WORD }
@@ -21,7 +23,8 @@ import { withUsage } from './usage.mjs';
 import { generateWith } from './gen-loop-ports.mjs';
 import { clientTextFaults } from './owner-terms-gate.mjs';
 import { dirOf, uae } from './make-util.mjs';
-import { applyTechnicalLayer } from './site-layer-apply.mjs';
+import { applyPageBasics, applyTechnicalLayer }
+  from './site-layer-apply.mjs';
 import { specFromPage } from './site-layer-spec.mjs';
 import { labOf } from './build-lab.mjs';
 import { poolBlocks } from './web-pool-summary.mjs';
@@ -29,6 +32,23 @@ import { assemble, assembledFaults, blockNotes }
   from './web-assemble.mjs';
 
 const ROLE = 'web-developer';
+const list = (v) => (Array.isArray(v) ? v : []);
+const slug = (s) => String(s).toLowerCase().normalize('NFKD')
+  .replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '') || 'site';
+
+/** The order's hero picture (the concept-picture step's file), copied
+ * into the site folder beside index.html under a descriptive name; its
+ * file name, or null when the order holds none. It is the page's social
+ * image (og:image) once the site has an address. */
+export function copyHero(order, out, name) {
+  const rec = list(order.records).findLast((r) => r.artifact
+    === 'website-concept-pictures' && r.files?.[0]);
+  const from = rec && path.resolve(rec.files[0]);
+  if (!from || !fs.existsSync(from)) return null;
+  const file = `${slug(name)}-hero-picture${path.extname(from)}`;
+  fs.copyFileSync(from, path.join(out, file));
+  return file;
+}
 const root = path.resolve(path.dirname(new URL(import.meta.url).pathname),
   '..', '..');
 
@@ -153,9 +173,15 @@ export function buildMaker(deps = {}) {
       spend: ctx.order.spend }, () => (deps.ask ?? claudeAsk)({ ...c,
       system: `${SYSTEM}\n\n${c.system}` }));
     let n = 0;
+    // the Opus review sees the page at 390 and 1440 px (fix-seat-sees)
+    const look = deps.look ?? (async ({ text }) => {
+      const tmp = fs.mkdtempSync(path.join(os.tmpdir(), 'build-look-'));
+      fs.writeFileSync(path.join(tmp, 'index.html'), promptOf(text));
+      return pageShots(path.join(tmp, 'index.html'), tmp);
+    });
     const gen = (t) => generateWith({ id: `${ctx.jobNumber}:website-build:`
-      + `${n += 1}`, kind: 'website', service: 'website', task: t },
-    asked, { config: deps.loop });
+      + `${n += 1}`, kind: 'website', service: 'website', task: t,
+    visual: true }, asked, { config: deps.loop, look });
     const out = path.join(dirOf(ctx.file), 'build');
     fs.mkdirSync(out, { recursive: true });
     const file = path.join(out, 'index.html');
@@ -197,9 +223,17 @@ export function buildMaker(deps = {}) {
     }
     // 4tc: every build gets the technical layer; the flow's build
     // command then runs the SEO and GEO gates over the folder
+    // a client with no domain yet gets the page and its description
+    // only: the files and tags that need the address are written at
+    // handover, through the same layer (tools/lib/site-handover.mjs)
+    const name = deps.name ?? ctx.order.brand?.name ?? ctx.order.client
+      ?? 'site';
+    const hero = copyHero(ctx.order, out, name);
     const made = specFromPage(ctx.order, fs.readFileSync(file, 'utf8'),
-      deps);
+      { ...deps, ...(hero ? { hero: `/${hero}`,
+        heroAlt: `${name} hero picture` } : {}) });
     const layer = made.spec ? applyTechnicalLayer(out, made.spec) : null;
+    if (!made.spec) applyPageBasics(out);
     const doc = await buildDoc(ctx, out, deps);
     return { ...(doc ? { doc } : {}),
       records: [{ artifact: 'website-build', role: ROLE,
@@ -207,6 +241,7 @@ export function buildMaker(deps = {}) {
       loop: said.record,
       buildDir: path.relative(path.dirname(ctx.file), out),
       ...(made.spec ? { origin: made.spec.origin } : {}),
+      ...(hero ? { hero } : {}),
       layer: layer ? { files: layer.files, pages: layer.pages.length,
         renamed: layer.renamed.length } : { skipped: made.why },
       ...(built?.runtime ? { assembled: { blocks: built.blocks,

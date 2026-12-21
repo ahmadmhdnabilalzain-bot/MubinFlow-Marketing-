@@ -45,7 +45,8 @@ test("the segment's blocks are the assembler's placeable blocks, "
   const ids = [...list.matchAll(/^- ([\w-]+):/gm)].map((m) => m[1]);
   assert.deepEqual(ids, placeable(cat).map((d) => d.id));
   for (const d of placeable(cat)) {
-    const own = list.split(/^- /m).find((e) => e.startsWith(`${d.id}:`));
+    const own = list.split(/^- /m).find((e) => e.startsWith(`${d.id}:`))
+      .replace(/\s+/g, " ");
     assert.match(own, /Budget: [\d.]+ KB gzip\./);
     assert.match(own, /RTL: (yes|no)\./);
   }
@@ -155,9 +156,39 @@ test("cache: the prefix of two orders of a service is byte-identical "
   }
 });
 
-test("the segments are small beside the door: under 3 and 4 thousand "
+test("the segments are small beside the door: under 6 and 4 thousand "
   + "tokens", () => {
   const tokens = (f) => Math.ceil(read(f).length / 3.5);
-  assert.ok(tokens(WEB_FILE) < 3000, `web ${tokens(WEB_FILE)}`);
+  assert.ok(tokens(WEB_FILE) < 6000, `web ${tokens(WEB_FILE)}`);
   assert.ok(tokens(REEL_FILE) < 4000, `reel ${tokens(REEL_FILE)}`);
 });
+
+test("every gate the build runs is in what the maker reads, with the "
+  + "gate's own constants (meta lengths, share tags)", async () => {
+  const { gateIds } = await import("./lib/web-gate-rules.mjs");
+  const { MAX_TITLE, MAX_DESC } = await import("./lib/seo-geo-g-links.mjs");
+  const { SOCIAL } = await import("./lib/seo-geo-g-schema2.mjs");
+  const { gatesAt } = await import("./lib/seo-geo-gates.mjs");
+  const t = read(WEB_FILE);
+  const part = t.slice(0, t.indexOf("## Blocks you may place"));
+  assert.ok(gateIds().length >= 60);
+  for (const id of gateIds()) {
+    assert.ok(part.includes(`- ${id} (item`), `gate ${id} is missing`);
+  }
+  assert.deepEqual(gateIds(), gatesAt("page").map((g) => g.id));
+  const flatPart = part.replace(/\s+/g, " ");
+  assert.ok(flatPart.includes(`title is at most ${MAX_TITLE} characters, `
+    + `the meta description at most ${MAX_DESC}`));
+  for (const k of SOCIAL) assert.ok(flatPart.includes(k), `${k} named`);
+  assert.match(flatPart, /og:image is the address of a picture/);
+});
+
+test("the door carries the gate rules to the maker and the reviewer",
+  () => {
+    for (const role of ["web-developer", "creative-director"]) {
+      const sys = withKnowledge("x", assemble(role, REPO,
+        { service: "website" }));
+      assert.ok(sys.includes("- meta-lengths (item 87)"));
+      assert.ok(sys.includes("- social-tags (item 60)"));
+    }
+  });

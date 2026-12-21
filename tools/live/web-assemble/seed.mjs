@@ -23,7 +23,7 @@ transcript: 'Owner: we roast every Thursday and ship fresh. We want people '
   + 'to take the monthly bag and to book a Saturday cupping seat. The '
   + 'name on the page is Marsa Roasters.' };
 
-const CONCEPT = { id: 'c1', name: 'Thursday roast',
+export const CONCEPT = { id: 'c1', name: 'Thursday roast',
   centralIdea: 'Every bag is roasted on a Thursday and shipped fresh.',
   palette: ['1F1A17', 'F2E8DC', 'C9803A'], layout: ['header with the '
     + 'wordmark Marsa Roasters', 'hero', 'the roast', 'subscription',
@@ -37,7 +37,7 @@ const CONCEPT = { id: 'c1', name: 'Thursday roast',
     + 'quiet motion, large type. Dark text on light, light on dark.' };
 
 /** Writes the order folder; returns the order file's path. */
-export function seedOrder(out) {
+export function seedOrder(out, concept = CONCEPT) {
   const dir = path.join(out, 'order');
   fs.mkdirSync(dir, { recursive: true });
   const w = (n, v) => {
@@ -50,7 +50,7 @@ export function seedOrder(out) {
   const read = w('business-read.md', `# Business read\n\n${b.summary}\n`
     + `\nName: ${b.businessName}\nGoal: ${b.goal}\n`
     + `Audience: ${b.audience}\n`);
-  const doc = w('concept.json', { body: { landingConcepts: [CONCEPT] } });
+  const doc = w('concept.json', { body: { landingConcepts: [concept] } });
   const rec = (artifact, kind = 'make') => ({ artifact, kind, done: true,
     role: 'stand-in', orderFileVersion: 1 });
   const signed = ['website-concept', 'website-concept-pictures',

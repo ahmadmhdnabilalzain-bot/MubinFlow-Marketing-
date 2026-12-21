@@ -5,6 +5,7 @@
 // sounds. A file that will not load or decode leaves that sound
 // silent; it never breaks the page. Every sound is listed in a
 // manifest, and only manifest entries are ever fetched or played.
+import { clientLine } from "../../../../../org/client-arabic/lines";
 import type { Env } from "../../capabilities";
 import { tierFor } from "../../shaders/fallback";
 import {
@@ -21,8 +22,10 @@ export * from "./cues";
 export type Form = "full" | "phone" | "still";
 export type Lang = "en" | "ar";
 const WORDS: Record<Lang, { on: string; off: string }> = {
-  en: { on: "Sound on", off: "Sound off" },
-  ar: { on: "الصوت يعمل", off: "الصوت متوقف" },
+  en: { on: clientLine("site-words.sound-on").en,
+    off: clientLine("site-words.sound-off").en },
+  ar: { on: clientLine("site-words.sound-on").ar,
+    off: clientLine("site-words.sound-off").ar },
 };
 export const words = (lang: Lang) => WORDS[lang];
 

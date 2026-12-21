@@ -3,8 +3,8 @@
  "tier": "tools",
  "subject": "client:search",
  "textHash": [
-  "5291bbdaa58c84b0b6d19a0a4634b9b11499a9e8a61076683621",
-  "5c498566453a"
+  "9c450d89a0dfcdd19b32be7f3d4e3eb75e0f5b6055df51e34fe7",
+  "fd12cbb426d8"
  ],
  "lines": [
   {
@@ -109,7 +109,7 @@
   },
   {
    "id": "client.search.title.soft-404-probe",
-   "ar": "أي عنوان يردّ بالرمز 200",
+   "ar": "كل عنوان يردّ بالرمز 200",
    "en": "Any address answers 200"
   },
   {
@@ -358,7 +358,10 @@
   },
   {
    "id": "client.search.fix.canonical-elsewhere",
-   "ar": "تأكد أن كل صفحة منها مقصود أن تُحيل إلى canonical.",
+   "ar": [
+    "تأكّد أن كل صفحة من هذه الصفحات يُقصد بها أن تُحيل ",
+    "إلى رابط canonical الخاص بها."
+   ],
    "en": [
     "Check that each of these pages is meant to defer to ",
     "its canonical."
@@ -459,7 +462,10 @@
   },
   {
    "id": "client.search.fix.hreflang-no-return",
-   "ar": "اجعل كل نسخة لغوية تربط بالصفحة التي تربط بها.",
+   "ar": [
+    "إذا ربطت صفحةٌ بنسخة لغوية، فاجعل تلك النسخة تربط ",
+    "بها أيضًا."
+   ],
    "en": [
     "Make each language version link back to the page ",
     "that links to it."
@@ -508,7 +514,10 @@
   },
   {
    "id": "client.search.fix.viewport-missing",
-   "ar": "أضف وسم viewport بعرض الجهاز وتكبير أولي 1.",
+   "ar": [
+    "أضف وسم meta باسم viewport وقيمة content فيه ",
+    "width=device-width ثم فاصلة ثم initial-scale=1."
+   ],
    "en": [
     "Add <meta name=\"viewport\" content=\"width=device-widt",
     "h, initial-scale=1\">."
@@ -531,7 +540,7 @@
   },
   {
    "id": "client.search.fix.mixed-content-active",
-   "ar": "حمّل كل سكربت وأنماط وإطار عبر https.",
+   "ar": "حمّل كل سكربت وملف أنماط وإطار عبر https.",
    "en": "Load every script, style and frame over https."
   },
   {
@@ -575,7 +584,7 @@
   },
   {
    "id": "client.search.title.image-heavy",
-   "ar": "صور أكبر من 300 كيلوبايت",
+   "ar": "صور تتجاوز 300 KB",
    "en": "Images over 300 KB"
   },
   {
@@ -668,7 +677,10 @@
   },
   {
    "id": "client.search.fix.fps-low",
-   "ar": "ابحث عن مؤثرات ثقيلة ومساحات رسم كبيرة.",
+   "ar": [
+    "ابحث عن مؤثرات ثقيلة ومساحات رسم كبيرة (القياس هنا ",
+    "بالرسم البرمجي)."
+   ],
    "en": [
     "Look for heavy effects and large paints (software ",
     "rendering here)."
@@ -815,8 +827,8 @@
   {
    "id": "client.search.fix.ai-robots-unreachable",
    "ar": [
-    "اجعل /robots.txt يردّ بالرمز 200 أو 404 ليتمكّن ",
-    "محركا الإجابة من قراءة الموقع."
+    "اجعل /robots.txt يردّ بالرمز 200 أو 404 لتتمكّن ",
+    "محرّكات الإجابة من قراءة الموقع."
    ],
    "en": [
     "Make /robots.txt answer 200 or 404 so answer ",
@@ -857,7 +869,7 @@
   },
   {
    "id": "client.search.title.ai-h1",
-   "ar": "صفحات ليس فيها h1 واحد فقط",
+   "ar": "صفحات بلا h1 أو بأكثر من h1 واحد",
    "en": "Pages without exactly one h1"
   },
   {
@@ -954,7 +966,10 @@
   },
   {
    "id": "client.search.fix.ai-no-date",
-   "ar": "أظهر تاريخ آخر تعديل للصفحة وضعه في وسم مهيكل.",
+   "ar": [
+    "أظهر تاريخ آخر تعديل للصفحة، وأضِفه إلى البيانات ",
+    "المهيكلة."
+   ],
    "en": "Show and mark up the date a page was last changed."
   },
   {
@@ -1014,7 +1029,7 @@
   },
   {
    "id": "client.search.set.title",
-   "ar": "حزمة تغييرات البحث والظهور في الإجابات الذكية",
+   "ar": "مجموعة تغييرات البحث والظهور في الإجابات الذكية",
    "en": "Your search and smart-answer visibility change set"
   },
   {
@@ -1268,7 +1283,7 @@
   },
   {
    "id": "client.search.form.err.bad-area",
-   "ar": "اختر حتى خمس مناطق من المعروضة.",
+   "ar": "اختر حتى خمس مناطق من المناطق المعروضة.",
    "en": "Choose up to five of the areas offered."
   },
   {
@@ -1278,7 +1293,7 @@
   },
   {
    "id": "client.search.form.err.bad-goal",
-   "ar": "اختر حتى ثلاثة أهداف من المعروضة.",
+   "ar": "اختر حتى ثلاثة أهداف من الأهداف المعروضة.",
    "en": "Choose up to three of the goals offered."
   },
   {
@@ -1303,7 +1318,7 @@
   },
   {
    "id": "client.search.form.sector.retail",
-   "ar": "التجزئة والمتاجر",
+   "ar": "التجزئة والمتاجر الإلكترونية",
    "en": "Retail and online shops"
   },
   {
@@ -1448,8 +1463,8 @@
   },
   {
    "id": "client.search.form.goal.ai-answers",
-   "ar": "أن يُذكر نشاطي في إجابات الذكاء الاصطناعي",
-   "en": "Be named in AI answers"
+   "ar": "أن يُذكر نشاطي في إجابات المساعد الذكي",
+   "en": "Be named in smart assistant answers"
   },
   {
    "id": "client.search.pages.title",
@@ -1561,8 +1576,8 @@
   {
    "id": "client.search.pages.goal.footfall.fix",
    "ar": [
-    "اعرض عنوانك وخريطة الموقع وساعات عملك وأماكن الوقوف ",
-    "وأقرب معلم."
+    "اعرض عنوانك وخريطة توضّح مكانك وساعات عملك وأماكن ",
+    "الوقوف وأقرب معلم."
    ],
    "en": [
     "Show your address, a map, your opening hours, where ",
@@ -1578,20 +1593,21 @@
    "id": "client.search.pages.goal.ai-answers.fix",
    "ar": [
     "أجب عن الأسئلة العشرة التي يطرحها العملاء أكثر من ",
-    "غيرها. ابدأ كل جواب بجملة بسيطة يستطيع المساعد ",
+    "غيرها. ابدأ كل جواب بجملة واضحة يستطيع المساعد ",
     "الذكي اقتباسها، واذكر اسم نشاطك فيها."
    ],
    "en": [
     "Answer the ten questions customers ask most. Start ",
-    "each answer with a plain sentence that an AI ",
+    "each answer with a plain sentence that a smart ",
     "assistant can quote, and name your business in it."
    ]
   },
   {
    "id": "client.search.report.gsc.read",
    "ar": [
-    "Google Search Console، من {from} إلى {to}: {clicks} ",
-    "نقرة و{impressions} ظهور، ومتوسط الترتيب {position}."
+    "‏Google Search Console، من {from} إلى {to}: النقرات ",
+    "{clicks}، ومرات الظهور {impressions}، ومتوسط ",
+    "الترتيب {position}."
    ],
    "en": [
     "Google Search Console, {from} to {to}: {clicks} ",
@@ -1644,28 +1660,28 @@
     "وذكر نشاطك في {named} منها."
    ],
    "en": [
-    "We put {asked} of your agreed questions to an AI ",
+    "We put {asked} of your agreed questions to a smart ",
     "assistant; it named your business in {named}."
    ]
   },
   {
    "id": "client.search.report.ai.none",
-   "ar": "لم يُجرَ فحص لإجابات الذكاء الاصطناعي هذا الشهر.",
-   "en": "No AI answer check was made this month."
+   "ar": "لم يُجرَ فحص لإجابات المساعد الذكي هذا الشهر.",
+   "en": "No smart assistant check was made this month."
   },
   {
    "id": "client.search.report.ai.failed",
    "ar": [
-    "تعذّر إجراء فحص إجابات الذكاء الاصطناعي هذا الشهر، ",
+    "تعذّر إجراء فحص إجابات المساعد الذكي هذا الشهر، ",
     "لذلك لا نعرض نتيجة."
    ],
    "en": [
-    "The AI answer check could not be made this month, ",
-    "so no result is shown."
+    "The smart assistant check could not be made this ",
+    "month, so no result is shown."
    ]
   }
  ],
- "date": "2026-12-20",
+ "date": "2026-12-21",
  "tools": [
   {
    "tool": "hunspell",
@@ -1677,7 +1693,7 @@
    "tool": "languagetool",
    "version": "LanguageTool 6.6",
    "ran": true,
-   "findings": 49
+   "findings": 48
   },
   {
    "tool": "camel",
@@ -1687,7 +1703,7 @@
     "dialectid-model26 1.1.2"
    ],
    "ran": true,
-   "findings": 34
+   "findings": 33
   }
  ],
  "findings": [
@@ -1897,14 +1913,6 @@
    ],
    "fix": "في أثناء",
    "clearedBecause": "correct, current Arabic; a style choice"
-  },
-  {
-   "tool": "languagetool",
-   "line": "client.search.title.image-heavy",
-   "excerpt": "كيلوبايت",
-   "message": "HUNSPELL_RULE_AR: وُجد خطأ إملائي محتمل",
-   "fix": "يتكايلوا",
-   "clearedBecause": "correct word, name or loan the dictionary lacks"
   },
   {
    "tool": "languagetool",
@@ -2221,6 +2229,13 @@
   },
   {
    "tool": "camel",
+   "line": "client.search.fix.canonical-elsewhere",
+   "excerpt": "هذه الصفحات",
+   "message": "agreement: number does not agree",
+   "clearedBecause": "correct: a non-human plural takes هذه"
+  },
+  {
+   "tool": "camel",
    "line": "client.search.title.no-structured-data",
    "excerpt": "مهيكلة",
    "message": "unknown to the lexicon of Modern Standard Arabic",
@@ -2266,26 +2281,6 @@
    "excerpt": "سكربت",
    "message": "unknown to the lexicon of Modern Standard Arabic",
    "clearedBecause": "correct word or loan; not in the lexicon"
-  },
-  {
-   "tool": "camel",
-   "line": "client.search.title.image-heavy",
-   "excerpt": "كيلوبايت",
-   "message": "unknown to the lexicon of Modern Standard Arabic",
-   "clearedBecause": "correct word or loan; not in the lexicon"
-  },
-  {
-   "tool": "camel",
-   "line": "client.search.title.image-heavy",
-   "excerpt": "صور أكبر من 300 كيلوبايت",
-   "message": [
-    "dialect: reads as Levant Arabic, not Gulf or Modern ",
-    "Standard Arabic"
-   ],
-   "clearedBecause": [
-    "a short technical phrase with Latin words; no ",
-    "dialect"
-   ]
   },
   {
    "tool": "camel",
@@ -2407,9 +2402,12 @@
   {
    "tool": "camel",
    "line": "client.search.fix.ai-no-date",
-   "excerpt": "مهيكل",
+   "excerpt": "المهيكلة",
    "message": "unknown to the lexicon of Modern Standard Arabic",
-   "clearedBecause": "correct word or loan; not in the lexicon"
+   "clearedBecause": [
+    "correct: structured data (بيانات مهيكلة); not in ",
+    "lexicon"
+   ]
   },
   {
    "tool": "camel",

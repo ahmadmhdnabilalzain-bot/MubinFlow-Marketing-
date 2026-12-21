@@ -7,6 +7,9 @@ import { describe, expect, it, vi } from "vitest";
 import { clock, ROOT } from "./kit";
 import type { SessionRequest } from "../src/types";
 import { assemble } from "../../../tools/lib/model-door.mjs";
+import { CACHE_BOUNDARY, sdkSystem, systemWith } from
+  "../../../tools/lib/prompt-cache.mjs";
+import { seatSystem } from "../src/council-member";
 
 /** The answer of the host, inside its [DATA ...] wrapper. */
 const unwrap = (t: string) => JSON.parse(t.split("\n").slice(1, -1)
@@ -102,5 +105,31 @@ describe("maker, reviewer and judge hold one knowledge (4vc)", () => {
       "web-developer"].map((role) => sha(assemble(role, ROOT,
       { service: "website" }).prefix));
     expect(new Set(pre).size).toBe(1);
+  });
+});
+
+describe("the system the SDK gets, as a metered seat builds it", () => {
+  /** What the SDK is given for a role's ask: door text round the
+   * council's system, then the agent's file (floor-seats, sit). */
+  const sent = (role: string, council: string, file: string) => {
+    const k = assemble(role, ROOT, { service: "website" });
+    return sdkSystem(seatSystem(systemWith(k, council), file)) as string[];
+  };
+  it("keeps the door prefix before the boundary, for all roles/phases",
+    () => {
+      const a = sent("creative-director", "BRAINSTORM role", "FILE A");
+      const b = sent("marketing-strategist", "REVIEW role", "FILE B");
+      const c = sent("web-developer", "JUDGE role", "FILE C");
+      expect(a[1]).toBe(CACHE_BOUNDARY);
+      expect(sha(a[0]!)).toBe(sha(b[0]!));
+      expect(sha(a[0]!)).toBe(sha(c[0]!));
+      expect(a[0]!.length).toBeGreaterThan(1000);
+    });
+  it("puts what varies by ask after the boundary only", () => {
+    const a = sent("web-developer", "ROUND 1 text", "FILE");
+    const b = sent("web-developer", "ROUND 2 text", "FILE");
+    expect(sha(a[0]!)).toBe(sha(b[0]!));
+    expect(a[2]).toContain("ROUND 1 text");
+    expect(a[2]!.endsWith("FILE")).toBe(true);
   });
 });

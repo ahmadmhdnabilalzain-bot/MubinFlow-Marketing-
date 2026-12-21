@@ -81,6 +81,12 @@ export const GROUPS = ["social", ...Object.keys(SOURCES)];
 export const groupFile = (g) => path.join(ROOT, "org/client-arabic/groups",
   `${g}.json`);
 
+/** Writes a group's file from its source (the code is not moved). */
+export async function writeGroup(g) {
+  const { file } = await extract(g);
+  fs.writeFileSync(groupFile(g), `${JSON.stringify(file, null, 2)}\n`);
+}
+
 if (process.argv[1] === fileURLToPath(import.meta.url)) {
   const { register } = await import("tsx/esm/api");
   register();

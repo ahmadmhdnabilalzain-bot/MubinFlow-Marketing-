@@ -1,0 +1,21 @@
+Natural Earth data used by the globe and the flat UAE map
+
+Files built from it: world-dots.json (land at 1:110m, sampled on a grid
+of 2 degrees of arc) and uae-map.json (the UAE outline and the lines of
+the seven emirates at 1:10m, simplified, plus a fine dot grid inside).
+
+Source: https://www.naturalearthdata.com, read on 2026-12-21.
+Terms of use, copied from https://www.naturalearthdata.com/about/
+terms-of-use/ :
+
+  "All versions of Natural Earth raster + vector map data found on this
+  website are in the public domain. You may use the maps in any manner,
+  including modifying the content and design, electronic dissemination,
+  and offset printing."
+
+Licence: public domain. No attribution is required; it is given here
+for the record. The data is rebuilt with
+lab/cap-map/web-c/globe/make-data.mjs.
+
+The lines drawn are Natural Earth's depiction and carry no claim of
+any kind about borders.

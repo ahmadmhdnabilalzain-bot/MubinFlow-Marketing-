@@ -1,0 +1,43 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Cursor image lab</title>
+<style>
+  :root { --paper: #f4efe6; --ink: #141416; --gold: #b8893b; }
+  body { margin: 0; background: var(--paper); color: var(--ink);
+    font: 16px/1.5 system-ui, sans-serif; }
+  header { padding: 24px 5vw 8px; }
+  h1 { margin: 0; font-size: clamp(22px, 3vw, 36px); }
+  p { margin: 4px 0 0; max-width: 56ch; }
+  main { display: grid; gap: 24px; padding: 16px 5vw 32px;
+    grid-template-columns: 1.4fr 1fr; }
+  .stage { position: relative; overflow: hidden; min-height: 420px;
+    border: 1px solid var(--gold); border-radius: 12px;
+    background: #fff; touch-action: manipulation; }
+  .stage > span { position: absolute; left: 14px; bottom: 10px;
+    font-size: 13px; letter-spacing: .08em; text-transform: uppercase;
+    pointer-events: none; }
+  #burn { aspect-ratio: 1 / 1; min-height: 0; }
+  @media (max-width: 700px) {
+    main { grid-template-columns: 1fr; }
+    .stage { min-height: 300px; }
+  }
+</style>
+</head>
+<body>
+<header>
+  <h1>Souq Al Noor: new season</h1>
+  <p>Move across the left panel for the picture trail. Burn the right
+  panel through to colour.</p>
+</header>
+<main>
+  <section id="trail" class="stage" aria-label="Picture trail">
+    <span>Trail</span></section>
+  <section id="burn" class="stage" aria-label="Burn through to colour">
+    <span>Burn</span></section>
+</main>
+<script src="bundle.js"></script>
+</body>
+</html>

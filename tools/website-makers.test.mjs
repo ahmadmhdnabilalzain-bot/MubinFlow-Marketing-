@@ -223,10 +223,12 @@ test('a clipped page gets one repair round, then is dropped', async () => {
   const f = put(base({ spend: { cap: 3 }, ...PAID }));
   const order = JSON.parse(fs.readFileSync(f, 'utf8'));
   const asks = [];
+  // no block list: its words would carry 'refused' into every task
   const ask = async (r) => { asks.push(r.task.includes('refused'));
     return { text: PAGE, costUsd: 0.1 }; };
   const clip = async () => ['360 px ltr: text "Business" is clipped'];
-  const m = makersFor({ live: true, ...loopy(ask), clip })['website-build'];
+  const m = makersFor({ live: true, ...loopy(ask), clip,
+    blocks: '' })['website-build'];
   const r = await m({ order, file: f, jobNumber: 'j' });
   assert.deepEqual(asks, [false, true]);
   assert.equal(r.ok, false);
@@ -235,7 +237,8 @@ test('a clipped page gets one repair round, then is dropped', async () => {
     'index.html')));
   let n = 0;
   const heal = async () => (n++ === 0 ? ['x is clipped'] : []);
-  const ok = await makersFor({ live: true, ...loopy(ask), clip: heal })[
+  const ok = await makersFor({ live: true, ...loopy(ask), clip: heal,
+    blocks: '' })[
     'website-build']({ order, file: f, jobNumber: 'j' });
   assert.ok(ok.records, JSON.stringify(ok));
   assert.equal(ok.records[0].costUsd, 0.2);
@@ -290,6 +293,50 @@ test('4tc: the build maker gives every build the technical layer', async () => {
     'website-build'];
   const r2 = (await none({ order, file: f, jobNumber: 'j' })).records[0];
   assert.match(r2.layer.skipped, /no site address/);
+});
+
+test('no domain yet: the page and its description, the hero beside it,'
+  + ' the origin files left for handover', async () => {
+  const ask = async () => ({ text: PAGE, costUsd: 0.1,
+    model: 'claude-sonnet-5-5' });
+  const hero = path.join(dir, 'hero-source.png');
+  fs.writeFileSync(hero, png);
+  const f = put(base({ spend: { cap: 3 }, ...PAID,
+    brand: { kind: 'existing', name: 'Demo Bakery' },
+    records: [...base().records, { artifact: 'website-concept-pictures',
+      files: [hero] }] }));
+  const order = JSON.parse(fs.readFileSync(f, 'utf8'));
+  const none = makersFor({ live: true, ...loopy(ask),
+    clip: async () => [] })['website-build'];
+  const rec = (await none({ order, file: f, jobNumber: 'j' })).records[0];
+  const built = path.resolve(path.dirname(f), rec.buildDir);
+  assert.equal(rec.origin, undefined);
+  assert.equal(rec.hero, 'demo-bakery-hero-picture.png');
+  assert.ok(fs.existsSync(path.join(built, rec.hero)),
+    'the hero picture sits beside index.html');
+  for (const n of ['robots.txt', 'sitemap.xml', 'llms.txt', '404.html']) {
+    assert.ok(!fs.existsSync(path.join(built, n)), `${n} waits`);
+  }
+  const html = fs.readFileSync(path.join(built, 'index.html'), 'utf8');
+  assert.match(html, /name="description"/);
+  // the flow's gate: the page level only, the rest named as waiting
+  // (this stand-in page has page-level faults of its own; none is a gate
+  // that needs the address)
+  const { seoGeoRefusals } = await import('./lib/build-seo-gate.mjs');
+  const { ORIGIN_GATES } = await import('./lib/seo-geo-gates.mjs');
+  const said = seoGeoRefusals(rec, f);
+  assert.ok(said.length > 0, 'the page level still runs');
+  for (const id of ORIGIN_GATES) {
+    assert.ok(!said.some((l) => l.includes(`gate ${id} `)), id);
+  }
+  // with an address, og:image is the hero picture of the order
+  const yes = makersFor({ live: true, ...loopy(ask), clip: async () => [],
+    origin: 'https://example.test', now: '2026-12-20' })['website-build'];
+  const r2 = (await yes({ order, file: f, jobNumber: 'j' })).records[0];
+  const h2 = fs.readFileSync(path.join(path.resolve(path.dirname(f),
+    r2.buildDir), 'index.html'), 'utf8');
+  assert.match(h2, new RegExp('og:image"\\s+content="https://example\\.test'
+    + '/demo-bakery-hero-picture\\.png"'));
 });
 
 test('4tm: a page that calls the products CRM or ERP is refused', async () => {

@@ -107,3 +107,21 @@ test("a picture maker under the hold: draft and its render only",
     assert.equal(out.ok, false);
     assert.match(out.message, /review held \(4ts\)/);
   });
+
+test("open: the Opus review sees the page at 390 and 1440 px "
+  + "(fix-seat-sees)", async () => {
+  const GOOD = "<html><head><title>t</title></head><body><h1>Bread by "
+    + "three</h1><p>x</p></body></html>";
+  const reviewed = [];
+  const inner = stepAsk(async () => ({ text: GOOD, costUsd: 0.1 }));
+  const ask = async (r) => { if (stepOf(r.system) === "review") {
+    reviewed.push((r.files ?? []).map((f) => f.name)); }
+  return inner(r); };
+  await buildMaker({ live: true, ask, read, premake, jobsRoot: dir,
+    loop: config(false), clip: async () => [] })(ctx);
+  assert.ok(reviewed.length > 0);
+  for (const names of reviewed) {
+    assert.deepEqual(names, ["page-390-fold.png", "page-390-full.png",
+      "page-1440-fold.png", "page-1440-full.png"]);
+  }
+});

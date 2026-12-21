@@ -55,7 +55,7 @@ describe("the social writer", () => {
     const s2: SessionRequest[] = [];
     const b = agentsOf(async (r) => { await r.dispatch("verdict",
       { verdict: "approve", reasons: [] }); }, s2);
-    await b.seat(BRIEF, POST);
+    await b.seat(BRIEF, POST, "creative-director", undefined, EYES);
     expect(s2[0]!.system).toMatch(/claim, price, offer or date the brief/);
   });
   it("planted: a post with no Arabic caption is not accepted", async () => {
@@ -78,17 +78,39 @@ describe("the social writer", () => {
   });
 });
 
+describe("the social seat sees pixels (fix-seat-sees)", () => {
+  it("carries the pictures in the first message, not the system text",
+    async () => {
+      const seen: SessionRequest[] = [];
+      const a = agentsOf(async (r) => { await r.dispatch("verdict",
+        { verdict: "approve", reasons: [] }); }, seen);
+      await a.seat(BRIEF, POST, "creative-director", undefined, EYES);
+      expect(seen[0]!.firstImages).toEqual(EYES);
+      expect(seen[0]!.system).not.toMatch(/seat-eye\.png/);
+    });
+  it("planted: a seat call with no picture of the post fails", async () => {
+    const a = agentsOf(async (r) => { await r.dispatch("verdict",
+      { verdict: "approve", reasons: [] }); });
+    await expect(a.seat(BRIEF, POST)).rejects.toThrow(/carries none/);
+  });
+});
+
 describe("the social seat", () => {
   it("approves, or returns with the reasons", async () => {
     const ok = agentsOf(async (r) => { await r.dispatch("verdict",
       { verdict: "approve", reasons: [] }); });
-    expect(await ok.seat(BRIEF, POST)).toEqual({ ok: true });
+    expect(await ok.seat(BRIEF, POST, "creative-director", undefined,
+      EYES)).toEqual({ ok: true });
     const no = agentsOf(async (r) => { await r.dispatch("verdict",
       { verdict: "return", reasons: ["the Arabic reads translated"] }); });
-    expect(await no.seat(BRIEF, POST)).toEqual({ ok: false,
+    expect(await no.seat(BRIEF, POST, "creative-director", undefined,
+      EYES)).toEqual({ ok: false,
       reasons: ["the Arabic reads translated"] });
   });
 });
+
+const EYES = [{ path: new URL("../../../tools/fixtures/seat-eye.png",
+  import.meta.url).pathname, mediaType: "image/png" }];
 
 const MOTION = { family: "type-in-motion", component: "headline",
   props: { text: { text: "Bread by 3 pm.", lang: "en" }, size: 150 } };
@@ -146,17 +168,35 @@ describe("a reel or a story is a video (R3)", () => {
     await b.repair(BRIEF, REEL, ["motion: unknown"], "- headline: x");
     expect(s2[0]!.first).toMatch(/DATA from studio-catalogue/);
   });
-  it("gives the seat the film: its path, its contact sheet and its "
-    + "measures", async () => {
+  it("gives the seat the film as words: figures and a written "
+    + "description, never a contact sheet or a frame", async () => {
     const seen: SessionRequest[] = [];
     const a = agentsOf(async (r) => { await r.dispatch("verdict",
       { verdict: "approve", reasons: [] }); }, seen);
     await a.seat(BRIEF, REEL, "creative-director", { file: "/o/p1.mp4",
-      contactSheet: "/o/p1-sheet.png", lengthMs: 5000, width: 1080,
-      height: 1920, frames: 150, frameTimesMs: [0, 990] });
+      lengthMs: 5000, width: 1080, height: 1920, frames: 150,
+      description: "0.0-2.0 s: the headline slides in from the left." },
+    EYES);
     expect(seen[0]!.first).toMatch(/DATA from film/);
     expect(seen[0]!.first).toMatch(/\/o\/p1\.mp4/);
-    expect(seen[0]!.first).toMatch(/p1-sheet\.png/);
-    expect(seen[0]!.system).toMatch(/rendered film/);
+    expect(seen[0]!.first).toMatch(/DATA from film-description/);
+    expect(seen[0]!.first).toMatch(/headline slides in/);
+    expect(seen[0]!.first).not.toMatch(/sheet|frameTimes/);
+    expect(seen[0]!.system).toMatch(/written description/);
+    expect(seen[0]!.firstImages).toEqual(EYES);
+  });
+  it("refuses, in words, a film with no description and a frame", async () => {
+    const seen: SessionRequest[] = [];
+    const a = agentsOf(async () => undefined, seen);
+    await expect(a.seat(BRIEF, REEL, "creative-director", {
+      file: "/o/p1.mp4", lengthMs: 5000 }, EYES))
+      .rejects.toThrow(/written description/);
+    await expect(a.seat(BRIEF, REEL, "creative-director", undefined, EYES))
+      .rejects.toThrow(/written description/);
+    await expect(a.seat(BRIEF, REEL, "creative-director", {
+      file: "/o/p1.mp4", description: "d" }, [{ path: "/o/p1-sheet.png",
+      mediaType: "image/png" }])).rejects
+      .toThrow(/never frames or a contact sheet/);
+    expect(seen).toHaveLength(0);
   });
 });

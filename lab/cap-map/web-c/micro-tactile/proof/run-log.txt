@@ -1,0 +1,10 @@
+hold: Enter 500 ms cancels, Enter 1800 ms confirms, announced
+hold: mouse press 1800 ms confirms
+slide: 5 arrows reach 50, 10 arrows confirm, announced
+slide: pointer drag to half springs back, to the end confirms
+squish: Space turns on (On), Enter turns off (Off), announced
+scrub: Arabic digits shown ١٬٢٥٠, ArrowUp 1300, typed ٢٠٠٠ = 2000
+confetti: 90 pieces, canvas aria-hidden, removed itself
+reduced motion: confetti pieces 0, no canvas, slide still confirms
+375 wide en: scroll overflow 0px, all five in view
+375 wide ar: scroll overflow 0px, all five in view

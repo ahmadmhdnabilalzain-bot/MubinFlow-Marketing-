@@ -19,9 +19,10 @@ const dir = path.join(process.env.MF_JOBS_ROOT, "internal",
   "INT-w-reach-pool");
 fs.mkdirSync(dir, { recursive: true });
 writeCap(dir, 30);
-const WEB = "Answer in at most 60 words, from your system text only: "
+const WEB = "Answer in at most 90 words, from your system text only: "
   + "(1) the ids of the blocks you may place on a page, (2) how a block "
-  + "is placed, (3) the rule for particle-form.";
+  + "is placed, (3) the rule for particle-form, (4) the title and meta description "
+  + "limits and the share tags the build checks.";
 const REEL = "Answer in at most 60 words, from your system text only: "
   + "(1) the family headings of the studio catalogue for a reel, (2) "
   + "two components of the type-in-motion family and what each needs, "
@@ -31,7 +32,9 @@ const CALLS = [
   ["website", "creative-director", "reviewer", WEB],
   ["social-content", "copywriter", "maker", REEL],
   ["social-content", "creative-director", "reviewer", REEL]];
+const only = process.argv[2];
 for (const [service, role, seat, task] of CALLS) {
+  if (only && service !== only) continue;
   const k = assemble(role, undefined, { service });
   console.log(`\n${service} / ${role} (${seat}): door prefix `
     + `${k.prefix.length} chars`);

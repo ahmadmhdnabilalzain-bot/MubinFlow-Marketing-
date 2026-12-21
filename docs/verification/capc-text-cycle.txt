@@ -1,0 +1,54 @@
+capc-text-cycle (TX04, TX05): live proof of scramble and typewriter text
+run 2026-12-21, linux, headless Chromium via playwright-core.
+
+Real code: packages/site-runtime/src/fx/text-cycle (scramble, typewriter,
+clock), bundled and run on lab/cap-map/web-c/text-cycle/index.html by
+lab/cap-map/web-c/text-cycle/run.ts. Case: a Dubai dental clinic
+headline and offer line, in English and in Arabic (rtl, lang ar).
+Widths 1440 and 375, then reduced motion at 1440. No model step, no
+fal call: spend USD 0.00 (no spend lines).
+
+Frames: lab/cap-map/web-c/text-cycle/out/ (w1440, w375: 350ms, 800ms,
+final; reduced-final). Run log below is out/run.log.
+
+Unit tests (vitest, src/fx/text-cycle): 20 pass; with the module files
+removed both test files fail to import (before: 2 files fail, no tests;
+after: 20 pass). Whole site-runtime package: 638 pass, 1 fail.
+The one fail, tests/post-chain.test.ts, fails the same on the base
+commit (checked in a clean worktree). tsc --noEmit on src passes;
+tsconfig.node.json reports two errors in
+tests/web-b-alpha-review.test.ts, a file this unit does not touch.
+check-lines and pool ingest-check pass.
+
+--- run log ---
+run 2026-12-21T01:02:28.669Z
+-- w1440 1440x900 reduced=false
+t~350ms ["Book your dMMSA9 LMAjTh#b bl I6XO& Fx3keh 7+TBc","احجز موعد فحص الأسنان في دبي مارينا اليوم","Same-day appointments, open until 10pm, Sheikh Zayed Road.","مواعيد في نفس اليوم، مفتوح حتى العاشرة مساءً، شارع الشيخ زايد."]
+PASS  w1440: English scrambles while running
+PASS  w1440: Arabic words hidden whole (7)
+PASS  w1440: English typed partly (8 glyphs)
+t~800ms ["Book your dental check-up #% h0e+Q RuPiML 7BtDQ","احجز موعد فحص الأسنان في دبي مارينا اليوم","Same-day appointments, open until 10pm, Sheikh Zayed Road.","مواعيد في نفس اليوم، مفتوح حتى العاشرة مساءً، شارع الشيخ زايد."]
+final ["Book your dental check-up in Dubai Marina today","احجز موعد فحص الأسنان في دبي مارينا اليوم","Same-day appointments, open until 10pm, Sheikh Zayed Road.","مواعيد في نفس اليوم، مفتوح حتى العاشرة مساءً، شارع الشيخ زايد."]
+PASS  w1440: final = source
+PASS  w1440: no leftover effect nodes in Arabic lines
+PASS  w1440: aria-label removed after settle
+PASS  w1440: held caret on both typed lines (2)
+-- w375 375x800 reduced=false
+t~350ms ["Book your d5Kzve NgoLNa32 +l A%1Mb #t?IJ< AcybE","احجز موعد فحص الأسنان في دبي مارينا اليوم","Same-day appointments, open until 10pm, Sheikh Zayed Road.","مواعيد في نفس اليوم، مفتوح حتى العاشرة مساءً، شارع الشيخ زايد."]
+PASS  w375: English scrambles while running
+PASS  w375: Arabic words hidden whole (7)
+PASS  w375: English typed partly (7 glyphs)
+t~800ms ["Book your dental check-uU lY %&TF1 4TToBD pbCGu","احجز موعد فحص الأسنان في دبي مارينا اليوم","Same-day appointments, open until 10pm, Sheikh Zayed Road.","مواعيد في نفس اليوم، مفتوح حتى العاشرة مساءً، شارع الشيخ زايد."]
+final ["Book your dental check-up in Dubai Marina today","احجز موعد فحص الأسنان في دبي مارينا اليوم","Same-day appointments, open until 10pm, Sheikh Zayed Road.","مواعيد في نفس اليوم، مفتوح حتى العاشرة مساءً، شارع الشيخ زايد."]
+PASS  w375: final = source
+PASS  w375: no leftover effect nodes in Arabic lines
+PASS  w375: aria-label removed after settle
+PASS  w375: held caret on both typed lines (2)
+-- reduced 1440x900 reduced=true
+final ["Book your dental check-up in Dubai Marina today","احجز موعد فحص الأسنان في دبي مارينا اليوم","Same-day appointments, open until 10pm, Sheikh Zayed Road.","مواعيد في نفس اليوم، مفتوح حتى العاشرة مساءً، شارع الشيخ زايد."]
+PASS  reduced: final = source
+PASS  reduced: no leftover effect nodes in Arabic lines
+PASS  reduced: aria-label removed after settle
+PASS  reduced: held caret on both typed lines (2)
+PASS  reduced: final text shown at once, before any frame
+RESULT all checks passed

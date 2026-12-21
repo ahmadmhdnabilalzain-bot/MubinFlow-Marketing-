@@ -97,3 +97,34 @@ AUDIT `node tools/pool.mjs audit --full` (before the work = after)
   base as well: tools/order-timing.mjs and
   packages/host-prod/src/model-ask.ts default a call's service (4tz).
   Neither file is in this unit; they are named for the lead.
+
+ADDENDUM (lead, after R2B-markup): merged origin/claude/magical-wright-yhgtbn
+(17 more placeable blocks, their hints and fallback notes). Conflicts
+only in tools/lib/web-assemble.mjs (placeable() now takes adapters and
+bakes; blockLine() carries hint and FALLBACK note, the same source as
+summaryOf) and the spend file (both sides kept).
+- skills/web-blocks/placeable.md regenerated: 36 placeable blocks, with
+  their notes; recorded by ingest-generated (website prefix 413,405 ->
+  426,612 chars; other services kept). About 17.9 KB, ~5,100 tokens.
+- New section "What the build checks on your page", before the block
+  list: one line for every page-level SEO and GEO gate the build runs
+  (60), from gatesAt('page') of tools/lib/seo-geo-gates.mjs; the meta
+  lengths and the share tags are written from the gates' own constants
+  (MAX_TITLE 60, MAX_DESC 155, SOCIAL og:title, og:description,
+  og:image, og:url, twitter:card; og:image must answer 200).
+  tools/lib/web-gate-rules.mjs; SOCIAL is now exported from
+  seo-geo-g-schema2.mjs. Test: tools/pool-reach-segments.test.mjs fails
+  if any gate of gatesAt('page') is missing from the segment, if the
+  constants are not in the text, or if the door lacks the lines.
+- Live (website only, session): maker in 173,491 read 0 write 173,489
+  USD 0.6975; reviewer read 162,580 (93.6%) USD 0.0640; second pair
+  read 93.7% and 93.9%, USD 0.0677 and 0.0675. Both seats answered
+  "title at most 60, description at most 155" and the five share tags,
+  og:image answering 200. Spend USD 0.8967, fal 0.
+- Test changes: the default block list now carries the word "refused"
+  (a hint), so website-makers.test.mjs's clipped-page test passes
+  blocks: '' to keep its repair marker clean.
+- Suites: pool*, knowledge*, model-door*, web-assemble*, website-*,
+  door-cache, cache-check, seo-geo*: 562 of 563; the one failure was the
+  test above, fixed (17 of 17). Audit unchanged: check 8 door size 0,
+  check 5 still 2 (base).
