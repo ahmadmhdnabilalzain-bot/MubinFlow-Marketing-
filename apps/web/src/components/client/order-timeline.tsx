@@ -86,14 +86,14 @@ function Heading({ id, locale }: { id: string; locale: Locale }) {
     <Words id={id} locale={locale} /></h3>;
 }
 
-export function OrderTimeline({ entries, website, pay, passed, locale }: {
+export function OrderTimeline({ entries, locale, ...flow }: {
   entries: TimelineEntry[]; website: boolean; pay: boolean;
-  passed?: readonly string[] | undefined; locale: Locale }) {
+  passed?: readonly string[] | undefined;
+  skipped?: readonly string[] | undefined; locale: Locale }) {
   const say = (id: string) => marketingClientLine(`timeline.${id}`)[locale];
   const done = groupTimeline(entries).map((r, i) =>
     doneStep(r, i, locale));
-  const todo = comingSteps(
-    stepsToCome(entries, { website, pay, passed }), locale);
+  const todo = comingSteps(stepsToCome(entries, flow), locale);
   const older = done.slice(SHOWN_DONE);
   const labels = { doneLabel: say("done"), currentLabel: say("now") };
   return <section data-testid="order-timeline">

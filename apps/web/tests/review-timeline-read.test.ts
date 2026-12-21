@@ -1,5 +1,8 @@
 // Review of the timeline's reads (LEDGER 4yn): the client's own records
 // only, the right order for the job, no other job's work.
+import { mkdirSync, mkdtempSync, writeFileSync } from "node:fs";
+import { tmpdir } from "node:os";
+import path from "node:path";
 import { beforeEach, describe, expect, it, vi } from "vitest";
 
 type Row = Record<string, unknown>;
@@ -139,5 +142,26 @@ describe("the hosting answer", () => {
       "job-hosting": [{ client: C, jobNumber: "J1" }],
     };
     expect((await read()).passed).toEqual(["hosting"]);
+  });
+});
+
+describe("the flow steps the records answer", () => {
+  it("counts a filed design", async () => {
+    hoisted.data = { job: [job(1, "website")], document: [{ client: C,
+      jobNumber: "J1", envelope: { artifact: "website-design",
+        version: 1, status: "signed-off" } }] };
+    expect((await read()).passed).toEqual(["website-design"]);
+  });
+  it("reads a static choice from the job's order file", async () => {
+    const dir = mkdtempSync(path.join(tmpdir(), "timeline-order-"));
+    mkdirSync(path.join(dir, C));
+    writeFileSync(path.join(dir, C, "order.json"), JSON.stringify(
+      { jobNumber: "J1", motion: { motion: "static" } }));
+    vi.stubEnv("MARKETING_ORDERS_DIR", dir);
+    hoisted.data = { job: [job(1, "website")] };
+    const v = await read();
+    vi.unstubAllEnvs();
+    expect(v).toMatchObject({ passed: ["website-motion-choice"],
+      skipped: ["website-motion"] });
   });
 });

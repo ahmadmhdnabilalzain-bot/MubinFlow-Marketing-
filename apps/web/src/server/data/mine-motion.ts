@@ -64,6 +64,12 @@ function orderOf(env: Env, client: string, job: string) {
   return o.jobNumber === job ? { f, o } : null;
 }
 
+/** The motion written on the job's own order file, if any. The caller
+ * has already checked that the seat may read this client. */
+export const chosenMotion = (client: string, job: string,
+  env: Env = process.env): Motion | null =>
+  orderOf(env, client, job)?.o.motion?.motion ?? null;
+
 /** The card of the job page: open once the pick is on the order and no
  * choice is made. */
 export async function motionCard(seat: Seat, client: string, job: string,

@@ -9,6 +9,7 @@ import { paymentsOn } from "../flags";
 import type { Seat } from "../seat";
 import { seatFor, yes, type Result } from "./common";
 import { jobsOf, type JobRow } from "./mine-api";
+import { chosenMotion } from "./mine-motion";
 
 type Store = MarketingStoreOps;
 type OfJob = "step-record" | "job-adjustment" | "job-hosting"
@@ -49,6 +50,20 @@ async function startsOf(s: Store, client: string, job: string,
     artifact: x.record.artifact, at: x.record.startedAt }))];
 }
 
+/** The website steps the records answer that make no timeline entry,
+ * and the ones this order never takes. */
+function flowOf(client: string, job: string,
+  documents: readonly { envelope: { artifact: string;
+    status: string } }[], hosted: boolean) {
+  const filed = ["website-concept-pictures", "website-design",
+    "website-motion"].filter((a) => documents.some((d) =>
+    d.envelope.artifact === a && d.envelope.status === "signed-off"));
+  const motion = chosenMotion(client, job);
+  return { passed: [...filed, ...(motion ? ["website-motion-choice"] : []),
+    ...(hosted ? ["hosting"] : [])],
+  skipped: motion === "static" ? ["website-motion"] : [] };
+}
+
 async function jobRecords(s: Store, client: string, job: string,
   openedAt: string, onlySite: boolean) {
   const of = (c: OfJob) => rows(s, client, c, job) as Promise<never[]>;
@@ -64,7 +79,8 @@ async function jobRecords(s: Store, client: string, job: string,
     changes, approvals, liveChecks, deliveries,
     pick: pick.ok ? pick.record : undefined,
     more: more.ok ? more.record : undefined };
-  return { records, passed: hosting.length > 0 ? ["hosting"] : [] };
+  return { records,
+    ...flowOf(client, job, documents, hosting.length > 0) };
 }
 
 /** The job the timeline is of and its order: the latest job, unless a
@@ -101,8 +117,9 @@ export type ClientTimeline = { entries: TimelineEntry[];
   website: boolean;
   /** The order has a payment to make or made. */
   pay: boolean;
-  /** Flow steps the records answer that make no entry. */
-  passed?: string[] };
+  /** Flow steps the records answer that make no entry, and the ones
+   * this order never takes. */
+  passed?: string[]; skipped?: string[] };
 
 /** The timeline of the client's latest job (or order with no job). */
 export async function timelineOfClient(seat: Seat, client: string):
@@ -116,10 +133,10 @@ Promise<Result<ClientTimeline>> {
   const kind = job ? await siteJobs(s, client, job.number)
     : { website: false, onlySite: false };
   const found = job ? await jobRecords(s, client, job.number,
-    job.openedAt, kind.onlySite) : { records: {}, passed: [] };
+    job.openedAt, kind.onlySite) : { records: {}, passed: [], skipped: [] };
   const all = orderTimeline({ ...found.records, order },
     job?.number ?? null);
   return yes({ entries: forPayments(all, paymentsOn()),
     website: kind.website, pay: paymentsOn() && order !== undefined,
-    passed: found.passed });
+    passed: found.passed, skipped: found.skipped });
 }

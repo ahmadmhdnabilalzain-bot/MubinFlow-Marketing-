@@ -1,6 +1,8 @@
 // How the timeline is laid out (LEDGER 4yn): repeats of one step read
 // as one row, and the flow's own steps still to come follow the step
 // in progress, with no dates.
+// @ts-expect-error the flow tools carry no type declarations
+import { SEQUENCE } from "../../../../tools/lib/website-sequence.mjs";
 import type { TimelineEntry, TimelineStep } from "./order-timeline";
 
 export type TimelineRow = TimelineEntry & {
@@ -20,29 +22,38 @@ export function groupTimeline(entries: readonly TimelineEntry[]):
   return rows;
 }
 
-/** A step of the website flow (the flow's own list, SEQUENCE in
- * tools/lib/website-state.mjs), the client line of the `order` group
- * that names it, and the timeline step that shows it is done. */
-export const FLOW: readonly { id: string; line: string;
-  done: TimelineStep }[] = [
-  { id: "brief-confirm", line: "step", done: "brief-signed" },
-  { id: "payment", line: "step", done: "paid" },
-  { id: "website-concept", line: "auto", done: "concepts-written" },
-  { id: "concept-preview", line: "auto", done: "concepts-shown" },
-  { id: "pick", line: "step", done: "concept-picked" },
-  { id: "website-visuals", line: "auto", done: "pictures-made" },
-  { id: "website-design", line: "auto", done: "build-started" },
-  { id: "website-build", line: "auto", done: "build-finished" },
-  { id: "approve", line: "step", done: "approved" },
-  { id: "hosting", line: "step", done: "site-live" },
-  { id: "launch", line: "step", done: "site-live" },
-];
+/** How the client is told of a step: the client line of the `order`
+ * group, and the timeline step that shows it is done, where one does
+ * (else the records name it in `passed`). */
+type Rule = { line: "step" | "auto"; done?: TimelineStep };
 
-/** Flow steps never listed to the client: the first two are internal,
- * and the store does not say whether the others apply or are done. */
-export const NOT_LISTED: readonly string[] = ["floor-guidelines",
-  "council-record", "website-concept-pictures",
-  "website-motion-choice", "website-motion"];
+export const RULES: Readonly<Record<string, Rule>> = {
+  "brief-confirm": { line: "step", done: "brief-signed" },
+  "payment": { line: "step", done: "paid" },
+  "website-concept": { line: "auto", done: "concepts-written" },
+  "concept-preview": { line: "auto", done: "concepts-shown" },
+  "website-concept-pictures": { line: "auto" },
+  "pick": { line: "step", done: "concept-picked" },
+  "website-visuals": { line: "auto", done: "pictures-made" },
+  "website-design": { line: "auto" },
+  "website-motion-choice": { line: "step" },
+  "website-motion": { line: "auto" },
+  "website-build": { line: "auto", done: "build-finished" },
+  "approve": { line: "step", done: "approved" },
+  "hosting": { line: "step" },
+  "launch": { line: "step", done: "site-live" },
+};
+
+/** The flow's own work: never shown to the client. */
+export const INTERNAL: readonly string[] = ["floor-guidelines",
+  "council-record"];
+
+/** The website flow's steps the client is told of, in the flow's own
+ * order. A step in neither list above fails the review test. */
+export const FLOW = (SEQUENCE as readonly string[]).flatMap((id) => {
+  const rule = RULES[id];
+  return rule && !INTERNAL.includes(id) ? [{ id, ...rule }] : [];
+});
 
 /** A new set of concepts was asked for and is not shown yet. */
 function newSetAwaited(entries: readonly TimelineEntry[]) {
@@ -56,18 +67,20 @@ function newSetAwaited(entries: readonly TimelineEntry[]) {
 
 /** The steps still to come: those after the furthest one the records
  * show as done. The first is the one in progress. `passed` names flow
- * steps the records answer that make no timeline entry. */
+ * steps the records answer that make no timeline entry; `skipped`, the
+ * ones this order never takes. */
 export function stepsToCome(entries: readonly TimelineEntry[],
   o: { website: boolean; pay: boolean;
-    passed?: readonly string[] | undefined }) {
+    passed?: readonly string[] | undefined;
+    skipped?: readonly string[] | undefined }) {
   const done = new Set(entries.map((e) => e.step));
   if (!o.website || done.has("delivered") || done.has("site-live")) {
     return [];
   }
   const reached = newSetAwaited(entries)
     ? FLOW.findIndex((s) => s.id === "concept-preview") - 1
-    : FLOW.reduce((m, s, i) => done.has(s.done)
+    : FLOW.reduce((m, s, i) => (s.done && done.has(s.done))
       || o.passed?.includes(s.id) ? i : m, -1);
-  return FLOW.slice(reached + 1).filter((s) => o.pay
-    || s.id !== "payment");
+  return FLOW.slice(reached + 1).filter((s) => (o.pay
+    || s.id !== "payment") && !o.skipped?.includes(s.id));
 }

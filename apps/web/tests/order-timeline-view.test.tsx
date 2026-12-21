@@ -51,8 +51,10 @@ describe("progress", () => {
   it("puts the step in progress on top, then the steps to come", () => {
     const h = html(paid);
     expect(ids(h, "timeline-next")).toEqual(["website-concept",
-      "concept-preview", "pick", "website-visuals", "website-design",
-      "website-build", "approve", "hosting", "launch"]);
+      "concept-preview", "website-concept-pictures", "pick",
+      "website-visuals", "website-design", "website-motion-choice",
+      "website-motion", "website-build", "approve", "hosting",
+      "launch"]);
     expect(h.match(/aria-current="step"/g)).toHaveLength(1);
     expect(h.indexOf('data-step="website-concept"'))
       .toBeLessThan(h.indexOf('data-step="paid"'));
