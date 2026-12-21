@@ -24,11 +24,11 @@ token is counted as four characters unless a line says it was measured.
 - Merge fix-suite-3 (perPeriod); LEDGER 4xq lead's web calls
 - Regenerate after merging review-memory, script-first r2, social-doors
 
-Ingest journal: 438 ingests on 2026-12-20, 2026-12-21.
+Ingest journal: 440 ingests on 2026-12-20, 2026-12-21.
 
 ## What it includes
 
-4916 sources, 27568 KB.
+4916 sources, 27569 KB.
 
 | segment | sources | size |
 | --- | --- | --- |
@@ -49,7 +49,7 @@ Ingest journal: 438 ingests on 2026-12-20, 2026-12-21.
 ## Common knowledge copied into it
 
 1779 sources (10555 KB) are common to every service and copied into this one;
-2383 (12457 KB) are shared with some services; 754 (4556 KB) are this
+2383 (12457 KB) are shared with some services; 754 (4557 KB) are this
 service's own.
 - docs/standards/judge-standards.md (146 KB)
 - skills/measurement/sources.md (124 KB)
