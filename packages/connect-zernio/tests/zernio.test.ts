@@ -98,18 +98,3 @@ describe("client", () => {
     await expect(z.connect(IN)).rejects.toThrow(/connect failed/);
   });
 });
-
-import { fakeZernio as fakeZ } from "../src/fake";
-import { createZernio as zClient } from "../src/client";
-describe("a campaign's day of clicks and impressions", () => {
-  it("is read whole, and a bad answer is not a figure", async () => {
-    const f = fakeZ([]);
-    const z = zClient({ apiKey: "k", http: f.http });
-    f.campaigns.set("c1", { paused: false, spent: 0, body: {} });
-    f.insights.set("c1", { clicks: 4, impressions: 900 });
-    expect(await z.campaignInsights("c1", "2026-12-02")).toEqual({
-      clicks: 4, impressions: 900 });
-    f.insights.set("c1", { clicks: -1, impressions: 1.5 });
-    await expect(z.campaignInsights("c1", "2026-12-02")).rejects.toThrow();
-  });
-});

@@ -42,3 +42,34 @@ Round 2 (lead rulings, same branch)
 - Stale fixture fixed: host-prod order-watch test lacked the "themes" step.
 - Results: worker-service 638 passed / 2 skipped; host-prod all passed after
   the fixture fix; connect-zernio 48 passed; tsc clean in the three.
+
+Round 3 (launch blocker: Zernio verified, run door joined)
+Sources read 2026-12-21: docs.zernio.com/v2/ads/create-ad-account-boost,
+.../create-campaign-status-change, .../metrics/get-campaign-metrics,
+openapi-v2.yaml (paths /ad-accounts/{id}/boosts, /campaigns/status-changes,
+/metrics/campaigns, /metrics/ad-accounts, /jobs/{id}). Base v2 was right.
+Mismatches fixed in connect-zernio (doc URL beside each call):
+- create: was POST /ads/campaigns (sync 201); is POST /ad-accounts/{id}/
+  boosts, Idempotency-Key, budget {amount,type}, 202 job, polled.
+- pause: was POST /ads/campaigns/{id}/pause; is POST /campaigns/status-
+  changes {status, campaigns[{platformCampaignId,platform}]}, job; a pause
+  counts only when the job's row updated or skipped with no error.
+- spend / insights: were /ads/campaigns/{id}/spend and /insights (guessed);
+  are GET /metrics/campaigns?campaignId&metrics&granularity=day (row
+  currency; non-AED refused, never converted).
+- totals: GET /metrics/ad-accounts (AED only).
+Tests on recorded doc examples: connect-zernio/tests/zernio-ads-docs.test.ts.
+Also: schedule-campaign no longer records "stopped" when the pause failed.
+Run door joined in host-prod (ads-run-door.ts, runOver in ads-doors.ts):
+spend, insights, pause, totals through connect-zernio; only the order's
+own campaigns; a pause that did not happen is an error. Tests: host-prod/
+tests/ads-run-zernio.test.ts (approved plan, launch, daily read, pause
+after 3 dear days, pause at the total, non-AED, no start without the plan
+id or the spend gate, no reach into another order).
+Orphans: a re-plan records the old paused campaign in state.retired
+(never deleted) and the client's view lists it as stopped, replaced by the
+new plan.
+Results: worker-service 638 passed / 2 skipped; host-prod 341 passed / 4
+skipped; connect-zernio 60 passed; tsc clean in the three; check-lines ok.
+Unverified (no key): the Zernio ad-account id that /metrics/ad-accounts
+takes, vs the account id the connect step stores (totals).

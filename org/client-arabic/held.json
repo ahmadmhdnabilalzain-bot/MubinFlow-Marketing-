@@ -185,6 +185,9 @@
     "monthly budget so every platform you chose reaches its ",
     "minimum, or drop {name}. We will then make a new plan and ",
     "ask you to approve it."
+   ],
+   "retired": [
+    "Stopped, replaced by the new plan."
    ]
   },
   "ads-run": {
