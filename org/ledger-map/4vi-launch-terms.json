@@ -616,5 +616,14 @@
    "tools/ledger-map.test.mjs"
   ],
   "why": "owner set the Supabase URL; nothing to build"
+ },
+ {
+  "id": "4xw",
+  "class": "fact",
+  "grade": "enforced",
+  "evidence": [
+   "tools/ledger-map.test.mjs"
+  ],
+  "why": "cap and repair pass set for one unit"
  }
 ]

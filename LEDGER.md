@@ -4236,3 +4236,8 @@ The owner's words are in
   https://mubinflow-marketing-staging.onrender.com/marketing is set in
   the Supabase project's URL configuration (site URL or redirect
   list) for sign-in links.
+- **4xw** (2026-12-21) Lead, technical: the mubinflow.ae unit's spend
+  cap rises from USD 55 to USD 70 (hard stop) for the council remake
+  under 4xs-4xu; a council draft that breaks a shape limit or the
+  ambition door gets one coded repair pass before it counts as a
+  failure; no gate is loosened. Client words in jobs/ stay verbatim.
