@@ -60,7 +60,8 @@ finish.
 Props (JSON):
 
 - `family` (string, default `sky`): Which world. values: sky, coast,
-  terrain, interior, abstract, dunes, skyline, studio, arcade
+  terrain, interior, abstract, dunes, skyline, studio, arcade, oasis, creek,
+  fort, gallery
 - `time` (string, default `noon`): Time of day. values: dawn, noon, dusk,
   night
 - `accent` (string, default `#2b3fff`): Brand colour the scene picks up

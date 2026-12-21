@@ -1,0 +1,739 @@
+{
+ "stamp": "2026-12-21T10:55:45.599Z",
+ "spendUsd": 0,
+ "phone": {
+  "w": 390,
+  "h": 844,
+  "dpr": 3
+ },
+ "budget": {
+  "maxPixels": 600000,
+  "canvas": "526x1139"
+ },
+ "rows": [
+  {
+   "family": "sky",
+   "frame": {
+    "file": "sky-dusk.png",
+    "triangles": 9600,
+    "mean": 65.4,
+    "colours": 451,
+    "sha256": "b145a3374666"
+   },
+   "times": [
+    {
+     "file": "sky-dawn.png",
+     "triangles": 9600,
+     "mean": 84.1,
+     "colours": 411,
+     "sha256": "ee0d1a1933ec"
+    },
+    {
+     "file": "sky-noon.png",
+     "triangles": 9600,
+     "mean": 156.2,
+     "colours": 217,
+     "sha256": "2357bf3ffc42"
+    },
+    {
+     "file": "sky-dusk.png",
+     "triangles": 9600,
+     "mean": 65.4,
+     "colours": 451,
+     "sha256": "b145a3374666"
+    },
+    {
+     "file": "sky-night.png",
+     "triangles": 9600,
+     "mean": 5,
+     "colours": 48,
+     "sha256": "a58cf9ef6205"
+    }
+   ],
+   "video": {
+    "file": "sky-phone-6s.mp4",
+    "canvas": "526x1139",
+    "pixels": 599114,
+    "frames": 144,
+    "seconds": 6,
+    "triangles": 5280,
+    "frameMs": 16,
+    "sha256": "87a3b195ae6c"
+   }
+  },
+  {
+   "family": "coast",
+   "frame": {
+    "file": "coast-noon.png",
+    "triangles": 35704,
+    "mean": 88.7,
+    "colours": 220,
+    "sha256": "8efdfc31257b"
+   },
+   "times": [
+    {
+     "file": "coast-dawn.png",
+     "triangles": 35704,
+     "mean": 53.6,
+     "colours": 298,
+     "sha256": "3ddc73c7c756"
+    },
+    {
+     "file": "coast-noon.png",
+     "triangles": 35704,
+     "mean": 88.7,
+     "colours": 220,
+     "sha256": "8efdfc31257b"
+    },
+    {
+     "file": "coast-dusk.png",
+     "triangles": 35704,
+     "mean": 42.9,
+     "colours": 279,
+     "sha256": "958e370a4e6c"
+    },
+    {
+     "file": "coast-night.png",
+     "triangles": 35704,
+     "mean": 5.5,
+     "colours": 59,
+     "sha256": "d7dc54f0af70"
+    }
+   ],
+   "video": {
+    "file": "coast-phone-6s.mp4",
+    "canvas": "526x1139",
+    "pixels": 599114,
+    "frames": 144,
+    "seconds": 6,
+    "triangles": 6584,
+    "frameMs": 16,
+    "sha256": "7ecf36e44936"
+   }
+  },
+  {
+   "family": "terrain",
+   "frame": {
+    "file": "terrain-dusk.png",
+    "triangles": 33728,
+    "mean": 51.5,
+    "colours": 412,
+    "sha256": "f48092bd41b2"
+   },
+   "times": [
+    {
+     "file": "terrain-dawn.png",
+     "triangles": 33728,
+     "mean": 63.2,
+     "colours": 375,
+     "sha256": "9ed84f81f513"
+    },
+    {
+     "file": "terrain-noon.png",
+     "triangles": 33728,
+     "mean": 155.6,
+     "colours": 325,
+     "sha256": "f8c2d09dfade"
+    },
+    {
+     "file": "terrain-dusk.png",
+     "triangles": 33728,
+     "mean": 51.5,
+     "colours": 412,
+     "sha256": "f48092bd41b2"
+    },
+    {
+     "file": "terrain-night.png",
+     "triangles": 33728,
+     "mean": 5.1,
+     "colours": 56,
+     "sha256": "b57fce1b8c24"
+    }
+   ],
+   "video": {
+    "file": "terrain-phone-6s.mp4",
+    "canvas": "526x1139",
+    "pixels": 599114,
+    "frames": 144,
+    "seconds": 6,
+    "triangles": 5568,
+    "frameMs": 15,
+    "sha256": "e265f9079345"
+   }
+  },
+  {
+   "family": "interior",
+   "frame": {
+    "file": "interior-night.png",
+    "triangles": 1505,
+    "mean": 79.5,
+    "colours": 161,
+    "sha256": "492c2b33da96"
+   },
+   "times": [
+    {
+     "file": "interior-dawn.png",
+     "triangles": 1505,
+     "mean": 96.6,
+     "colours": 242,
+     "sha256": "c575c2426cf8"
+    },
+    {
+     "file": "interior-noon.png",
+     "triangles": 1505,
+     "mean": 118.5,
+     "colours": 617,
+     "sha256": "4a71c7acbf74"
+    },
+    {
+     "file": "interior-dusk.png",
+     "triangles": 1505,
+     "mean": 92.2,
+     "colours": 191,
+     "sha256": "a4cd17b69034"
+    },
+    {
+     "file": "interior-night.png",
+     "triangles": 1505,
+     "mean": 79.5,
+     "colours": 161,
+     "sha256": "492c2b33da96"
+    }
+   ],
+   "video": {
+    "file": "interior-phone-6s.mp4",
+    "canvas": "526x1139",
+    "pixels": 599114,
+    "frames": 144,
+    "seconds": 6,
+    "triangles": 1505,
+    "frameMs": 25,
+    "sha256": "c25e622c8bf6"
+   }
+  },
+  {
+   "family": "abstract",
+   "frame": {
+    "file": "abstract-noon.png",
+    "triangles": 1280,
+    "mean": 83.8,
+    "colours": 983,
+    "sha256": "395e1fc6f037"
+   },
+   "times": [
+    {
+     "file": "abstract-dawn.png",
+     "triangles": 1280,
+     "mean": 67.4,
+     "colours": 572,
+     "sha256": "7feaf9a05040"
+    },
+    {
+     "file": "abstract-noon.png",
+     "triangles": 1280,
+     "mean": 83.8,
+     "colours": 983,
+     "sha256": "395e1fc6f037"
+    },
+    {
+     "file": "abstract-dusk.png",
+     "triangles": 1280,
+     "mean": 54.4,
+     "colours": 764,
+     "sha256": "05b1a8ea2605"
+    },
+    {
+     "file": "abstract-night.png",
+     "triangles": 1280,
+     "mean": 14,
+     "colours": 231,
+     "sha256": "dc485797e18b"
+    }
+   ],
+   "video": {
+    "file": "abstract-phone-6s.mp4",
+    "canvas": "526x1139",
+    "pixels": 599114,
+    "frames": 144,
+    "seconds": 6,
+    "triangles": 320,
+    "frameMs": 2,
+    "sha256": "3c9a706cdef3"
+   }
+  },
+  {
+   "family": "dunes",
+   "frame": {
+    "file": "dunes-dusk.png",
+    "triangles": 33728,
+    "mean": 46.8,
+    "colours": 349,
+    "sha256": "438060017deb"
+   },
+   "times": [
+    {
+     "file": "dunes-dawn.png",
+     "triangles": 33728,
+     "mean": 60.5,
+     "colours": 377,
+     "sha256": "cc13e84cf533"
+    },
+    {
+     "file": "dunes-noon.png",
+     "triangles": 33728,
+     "mean": 127.8,
+     "colours": 355,
+     "sha256": "fee2ac90be47"
+    },
+    {
+     "file": "dunes-dusk.png",
+     "triangles": 33728,
+     "mean": 46.8,
+     "colours": 349,
+     "sha256": "438060017deb"
+    },
+    {
+     "file": "dunes-night.png",
+     "triangles": 33728,
+     "mean": 4.6,
+     "colours": 58,
+     "sha256": "51e3ac764eef"
+    }
+   ],
+   "video": {
+    "file": "dunes-phone-6s.mp4",
+    "canvas": "526x1139",
+    "pixels": 599114,
+    "frames": 144,
+    "seconds": 6,
+    "triangles": 5568,
+    "frameMs": 19,
+    "sha256": "0aebb37af9e9"
+   }
+  },
+  {
+   "family": "skyline",
+   "frame": {
+    "file": "skyline-dawn.png",
+    "triangles": 4802,
+    "mean": 62.2,
+    "colours": 296,
+    "sha256": "a3ef494700ad"
+   },
+   "times": [
+    {
+     "file": "skyline-dawn.png",
+     "triangles": 4802,
+     "mean": 62.2,
+     "colours": 296,
+     "sha256": "a3ef494700ad"
+    },
+    {
+     "file": "skyline-noon.png",
+     "triangles": 4802,
+     "mean": 96.2,
+     "colours": 200,
+     "sha256": "fd8df4b399da"
+    },
+    {
+     "file": "skyline-dusk.png",
+     "triangles": 4802,
+     "mean": 44.3,
+     "colours": 304,
+     "sha256": "5efdcae6d2c7"
+    },
+    {
+     "file": "skyline-night.png",
+     "triangles": 4802,
+     "mean": 2.1,
+     "colours": 26,
+     "sha256": "1cae204cd474"
+    }
+   ],
+   "video": {
+    "file": "skyline-phone-6s.mp4",
+    "canvas": "526x1139",
+    "pixels": 599114,
+    "frames": 144,
+    "seconds": 6,
+    "triangles": 1922,
+    "frameMs": 17,
+    "sha256": "1faac112f4d4"
+   }
+  },
+  {
+   "family": "studio",
+   "frame": {
+    "file": "studio-noon.png",
+    "triangles": 1608,
+    "mean": 173.7,
+    "colours": 285,
+    "sha256": "5e3efa0fd23e"
+   },
+   "times": [
+    {
+     "file": "studio-dawn.png",
+     "triangles": 1608,
+     "mean": 72.4,
+     "colours": 306,
+     "sha256": "452023b08167"
+    },
+    {
+     "file": "studio-noon.png",
+     "triangles": 1608,
+     "mean": 173.7,
+     "colours": 285,
+     "sha256": "5e3efa0fd23e"
+    },
+    {
+     "file": "studio-dusk.png",
+     "triangles": 1608,
+     "mean": 53.5,
+     "colours": 322,
+     "sha256": "65a7a7c45cbb"
+    },
+    {
+     "file": "studio-night.png",
+     "triangles": 1608,
+     "mean": 9.6,
+     "colours": 82,
+     "sha256": "f17f256178b4"
+    }
+   ],
+   "video": {
+    "file": "studio-phone-6s.mp4",
+    "canvas": "526x1139",
+    "pixels": 599114,
+    "frames": 144,
+    "seconds": 6,
+    "triangles": 584,
+    "frameMs": 19,
+    "sha256": "3ebff6a3cd61"
+   }
+  },
+  {
+   "family": "arcade",
+   "frame": {
+    "file": "arcade-noon.png",
+    "triangles": 3984,
+    "mean": 185.5,
+    "colours": 135,
+    "sha256": "c724e2e67889"
+   },
+   "times": [
+    {
+     "file": "arcade-dawn.png",
+     "triangles": 3984,
+     "mean": 105.1,
+     "colours": 210,
+     "sha256": "a6cb6d391881"
+    },
+    {
+     "file": "arcade-noon.png",
+     "triangles": 3984,
+     "mean": 185.5,
+     "colours": 135,
+     "sha256": "c724e2e67889"
+    },
+    {
+     "file": "arcade-dusk.png",
+     "triangles": 3984,
+     "mean": 89.8,
+     "colours": 207,
+     "sha256": "52cc2841aa3c"
+    },
+    {
+     "file": "arcade-night.png",
+     "triangles": 3984,
+     "mean": 17.7,
+     "colours": 23,
+     "sha256": "91df388895e8"
+    }
+   ],
+   "video": {
+    "file": "arcade-phone-6s.mp4",
+    "canvas": "526x1139",
+    "pixels": 599114,
+    "frames": 144,
+    "seconds": 6,
+    "triangles": 2112,
+    "frameMs": 7,
+    "sha256": "2f73ea760c4a"
+   }
+  },
+  {
+   "family": "oasis",
+   "frame": {
+    "file": "oasis-dusk.png",
+    "triangles": 9804,
+    "mean": 41.3,
+    "colours": 433,
+    "sha256": "3e43d4c9cc5b"
+   },
+   "times": [
+    {
+     "file": "oasis-dawn.png",
+     "triangles": 9804,
+     "mean": 57.1,
+     "colours": 535,
+     "sha256": "17db3974ac72"
+    },
+    {
+     "file": "oasis-noon.png",
+     "triangles": 9804,
+     "mean": 138.9,
+     "colours": 534,
+     "sha256": "278c3c97fbc6"
+    },
+    {
+     "file": "oasis-dusk.png",
+     "triangles": 9804,
+     "mean": 41.3,
+     "colours": 433,
+     "sha256": "3e43d4c9cc5b"
+    },
+    {
+     "file": "oasis-night.png",
+     "triangles": 9804,
+     "mean": 3.9,
+     "colours": 45,
+     "sha256": "200f97d25874"
+    }
+   ],
+   "video": {
+    "file": "oasis-phone-6s.mp4",
+    "canvas": "526x1139",
+    "pixels": 599114,
+    "frames": 144,
+    "seconds": 6,
+    "triangles": 1852,
+    "frameMs": 17,
+    "sha256": "822de03eaa6d"
+   }
+  },
+  {
+   "family": "creek",
+   "frame": {
+    "file": "creek-dawn.png",
+    "triangles": 2196,
+    "mean": 58.5,
+    "colours": 560,
+    "sha256": "03be27d105be"
+   },
+   "times": [
+    {
+     "file": "creek-dawn.png",
+     "triangles": 2196,
+     "mean": 58.5,
+     "colours": 560,
+     "sha256": "03be27d105be"
+    },
+    {
+     "file": "creek-noon.png",
+     "triangles": 2196,
+     "mean": 101.1,
+     "colours": 578,
+     "sha256": "276b86c163fa"
+    },
+    {
+     "file": "creek-dusk.png",
+     "triangles": 2196,
+     "mean": 45,
+     "colours": 502,
+     "sha256": "c70c43b94dfb"
+    },
+    {
+     "file": "creek-night.png",
+     "triangles": 2196,
+     "mean": 4.4,
+     "colours": 57,
+     "sha256": "88671b64dba5"
+    }
+   ],
+   "video": {
+    "file": "creek-phone-6s.mp4",
+    "canvas": "526x1139",
+    "pixels": 599114,
+    "frames": 144,
+    "seconds": 6,
+    "triangles": 1316,
+    "frameMs": 16,
+    "sha256": "93ef6e625495"
+   }
+  },
+  {
+   "family": "fort",
+   "frame": {
+    "file": "fort-dusk.png",
+    "triangles": 1392,
+    "mean": 54.5,
+    "colours": 427,
+    "sha256": "8e91d7cd1b6f"
+   },
+   "times": [
+    {
+     "file": "fort-dawn.png",
+     "triangles": 1392,
+     "mean": 65.2,
+     "colours": 466,
+     "sha256": "c35a5dc97c48"
+    },
+    {
+     "file": "fort-noon.png",
+     "triangles": 1392,
+     "mean": 125.2,
+     "colours": 199,
+     "sha256": "af2da979aa45"
+    },
+    {
+     "file": "fort-dusk.png",
+     "triangles": 1392,
+     "mean": 54.5,
+     "colours": 427,
+     "sha256": "8e91d7cd1b6f"
+    },
+    {
+     "file": "fort-night.png",
+     "triangles": 1392,
+     "mean": 4,
+     "colours": 51,
+     "sha256": "22307a1735bc"
+    }
+   ],
+   "video": {
+    "file": "fort-phone-6s.mp4",
+    "canvas": "526x1139",
+    "pixels": 599114,
+    "frames": 144,
+    "seconds": 6,
+    "triangles": 1168,
+    "frameMs": 19,
+    "sha256": "05a6c1520bba"
+   }
+  },
+  {
+   "family": "gallery",
+   "frame": {
+    "file": "gallery-noon.png",
+    "triangles": 4488,
+    "mean": 195.7,
+    "colours": 544,
+    "sha256": "382bd32bb109"
+   },
+   "times": [
+    {
+     "file": "gallery-dawn.png",
+     "triangles": 4488,
+     "mean": 121.9,
+     "colours": 502,
+     "sha256": "1b12fe190c62"
+    },
+    {
+     "file": "gallery-noon.png",
+     "triangles": 4488,
+     "mean": 195.7,
+     "colours": 544,
+     "sha256": "382bd32bb109"
+    },
+    {
+     "file": "gallery-dusk.png",
+     "triangles": 4488,
+     "mean": 115.2,
+     "colours": 507,
+     "sha256": "601be3a84032"
+    },
+    {
+     "file": "gallery-night.png",
+     "triangles": 4488,
+     "mean": 80.9,
+     "colours": 74,
+     "sha256": "678ede528702"
+    }
+   ],
+   "video": {
+    "file": "gallery-phone-6s.mp4",
+    "canvas": "526x1139",
+    "pixels": 599114,
+    "frames": 144,
+    "seconds": 6,
+    "triangles": 904,
+    "frameMs": 8,
+    "sha256": "336e46c7075b"
+   }
+  }
+ ],
+ "presets": [
+  {
+   "file": "studio-rig-daylight.png",
+   "mean": 202.6,
+   "colours": 176,
+   "sha256": "cbd8d6210f02"
+  },
+  {
+   "file": "studio-rig-golden.png",
+   "mean": 164.4,
+   "colours": 195,
+   "sha256": "f571ac8e8fc0"
+  },
+  {
+   "file": "studio-rig-overcast.png",
+   "mean": 199.2,
+   "colours": 96,
+   "sha256": "01cb9b421a0a"
+  },
+  {
+   "file": "studio-rig-softbox.png",
+   "mean": 233.3,
+   "colours": 67,
+   "sha256": "6e231392d37f"
+  },
+  {
+   "file": "studio-rig-moonlit.png",
+   "mean": 24,
+   "colours": 205,
+   "sha256": "d54292b8a190"
+  },
+  {
+   "file": "studio-rig-lamplit.png",
+   "mean": 30.4,
+   "colours": 234,
+   "sha256": "fdbdd3f5591b"
+  },
+  {
+   "file": "studio-finish-matte.png",
+   "mean": 216.5,
+   "colours": 119,
+   "sha256": "16fcaae12344"
+  },
+  {
+   "file": "studio-finish-satin.png",
+   "mean": 215.8,
+   "colours": 162,
+   "sha256": "6757e5cc8caa"
+  },
+  {
+   "file": "studio-finish-gloss.png",
+   "mean": 233.3,
+   "colours": 67,
+   "sha256": "6e231392d37f"
+  },
+  {
+   "file": "studio-finish-chrome.png",
+   "mean": 230.2,
+   "colours": 97,
+   "sha256": "e3fa2c327421"
+  },
+  {
+   "file": "studio-finish-frosted.png",
+   "mean": 232.7,
+   "colours": 57,
+   "sha256": "a7b1fc83284e"
+  },
+  {
+   "file": "studio-finish-brushed.png",
+   "mean": 231.2,
+   "colours": 84,
+   "sha256": "0a21a3ae0e15"
+  }
+ ]
+}
