@@ -141,7 +141,7 @@ How you check, with your own tools only:
 - Check: CSS: ratio 1.8 to 2.2; picture shows the action height.
 
 ### G15. Paragraph measure
-- Do: running text 55 to 75 characters a line, set with
+- Do: running text 60 to 75 characters a line, set with
   `max-inline-size: 65ch` (never above 75ch), in both languages.
 - Check: no `site_check` id measures it; read the CSS: every paragraph
   container is capped at 75ch or less; a 90ch line fails.

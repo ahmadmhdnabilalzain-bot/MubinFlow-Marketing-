@@ -394,8 +394,8 @@ owner's text word for word; part 2 is the lead's rulings.
 ## Part 2: the lead's rulings (where the 200 meet earlier rules)
 
 The 200 agree with 4sd to 4sg almost everywhere. Where they touch:
-- 6 line length: 45 to 75 characters (4se) stands; 65 to 75 is the
-  upper band for long reading.
+- 6 line length: 60 to 75 characters (4se, set by the lead) is the
+  body measure; never above 75.
 - 22 Roboto: banned except where a government client must follow the
   UAE government design system (4se A5).
 - 25 and 37, Arabic: body line-height 1.6 to 1.8 and Arabic body text

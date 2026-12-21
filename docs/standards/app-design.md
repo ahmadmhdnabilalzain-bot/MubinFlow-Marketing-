@@ -25,8 +25,9 @@ app-tokens.css` and `apps/web/src/components/app/`. Look at it:
 Canvas, surface, sunken; ink, text-2, text-3; mark (the yellow). State
 colours (ok, warn, bad, info) are tints and shades on the brand hue,
 each with a wash. Dark is the same tokens, set by the device or
-`data-theme="dark"`. Every text pair reaches WCAG AA, and the token
-test fails if one drops below (`tools/app-judge/tokens.mjs`).
+`data-theme="dark"`. Every text pair is built to the WCAG 2.2 AA
+contrast criterion, reported by criterion, and the token test fails if
+one drops below (`tools/app-judge/tokens.mjs`).
 Primary action is ink on canvas; the mark colour appears as the
 current-step dot, selection and "New", never as text on paper.
 
@@ -69,8 +70,8 @@ Avatar, LanguageSwitch (both languages always visible).
   happened and what to do next, in plain words.
 - Forms: label above, hint below, error replaces hint with a mark and
   words, validate on leaving the field, the button names the action.
-- One primary action per screen. Touch targets 44 px (24 px is the
-  hard floor, WCAG 2.5.8).
+- One primary action per screen. Touch targets 44 px with an 8 px gap
+  (24 px is the WCAG 2.5.8 floor, never the design size).
 
 ## Checking a screen
 

@@ -17,7 +17,8 @@ hstspreload.org [S20650][S20651][S20652][S20653][S20654].
 | Header | Starting value |
 |--------|----------------|
 | Strict-Transport-Security | `max-age=31536000; includeSubDomains` |
-| Content-Security-Policy | strict, nonce-based; report-only first |
+| Content-Security-Policy | strict, nonce-based; enforced on our sites |
+| X-Frame-Options | `DENY` (with `frame-ancestors 'none'`) |
 | X-Content-Type-Options | `nosniff` [S151] |
 | Referrer-Policy | `strict-origin-when-cross-origin` [S152] |
 | Permissions-Policy | restrict features you do not use [S153] |
@@ -47,9 +48,18 @@ intent. [S20652] Which features to restrict is [judgment].
   `object-src 'none'` and `base-uri 'none'`, over host allowlists.
   Avoid `'unsafe-inline'` and `'unsafe-eval'`. [S123][S124]
 - Roll out with `Content-Security-Policy-Report-Only`, read the
-  reports for a week, then enforce. [S123]
-- Use `frame-ancestors 'none'` instead of `X-Frame-Options` unless the
-  page must be embedded. [S123]
+  reports for a week, then enforce; a new build of ours is enforced
+  before launch. [S123]
+- Our own built sites send an enforced strict CSP, `X-Frame-Options:
+  DENY` and `frame-ancestors 'none'` together (the old header covers
+  browsers that ignore the new directive), unless the page must be
+  embedded. [S123] A client site with a tag manager keeps the looser
+  path in the last bullet of this list.
+- TLS 1.2 is the minimum protocol; turn off older ones, and use TLS
+  1.3 where the host offers it. [judgment]
+- No directory listing: a folder URL with no index returns 403 or 404,
+  never a file list. No server version header: remove the version from
+  `Server` and drop `X-Powered-By`. [judgment]
 - Test with the free MDN HTTP Observatory scanner; fix what it flags
   that your build can fix, and note what the host forbids. [S128]
 - On marketing sites a tag manager, pixels and chat widgets all inject
@@ -110,6 +120,8 @@ script's data. [S45701]
   message holds private data. In a `message` listener, check
   `event.origin` against an exact list and the shape of the data
   before acting. [S45703]
+- Every external link that opens in a new tab or window carries
+  `rel="noopener noreferrer"`. [judgment]
 - Authorisation and business rules live on the server; client checks
   are display only.
 - Do not keep tokens or personal data in `localStorage` (see

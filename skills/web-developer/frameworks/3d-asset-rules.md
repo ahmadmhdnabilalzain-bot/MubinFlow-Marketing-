@@ -28,6 +28,9 @@ Verified: 2026-12-14
    2048 by 2048 PNG decodes to about 16 MB of raw RGBA (2048 x 2048
    x 4 bytes), a compressed copy a fraction of that. [judgment,
    arithmetic]
+   The `ar-viewer` block takes a plain .glb today (its build refuses
+   Draco, meshopt and KTX2); every other model is compressed as in 3
+   and 4. [judgment]
 5. **Texture sizes**: power of two, 2048 on a side at most, 1024 for
    background items. Colour in sRGB, data maps linear. One packed
    occlusion-roughness-metalness map where the pipeline allows.
