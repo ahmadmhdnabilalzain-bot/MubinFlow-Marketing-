@@ -1,0 +1,166 @@
+Cinetic adoption: live runs of the pace review and export review
+Run: 2026-12-21 on rendered test clips; free, local, no model.
+Clips are made here with ffmpeg lavfi (test charts and tones); a film
+of 20 s: 5 s busy, 6 s calm with one caret, 6 s busy, 3 s end card.
+film.mp4 is tagged Rec.709; flawed.mp4 adds a one-frame white patch at
+frame 200 and tags Rec.601; tighter.mp4 shortens the calm part to 1.5 s.
+
+== Pace review
+
+$ node tools/pace-review.mjs film.mp4 --tail 3
+film.mp4  20s  last 3s left out
+  median changed area 7.8%  under 1% in 35% of samples  at least 8% in 43%
+  quiet   5.0-10.9s mean 0.0%
+  inspect 5.0-6.4s mean 0.0%
+  inspect 6.5-7.9s mean 0.0%
+  compare 14.7-16.1s mean 98.1%
+Watch the flagged passages muted. A cue is not a verdict.
+exit: 0
+
+$ node tools/pace-review.mjs tighter.mp4 --tail 3
+tighter.mp4  15.5s  last 3s left out
+  median changed area 53.8%  under 1% in 11% of samples  at least 8% in 59%
+  quiet   5.0-6.4s mean 0.0%
+  inspect 5.0-6.4s mean 0.0%
+  inspect 0.7-2.1s mean 6.5%
+  compare 10.2-11.6s mean 98.1%
+Watch the flagged passages muted. A cue is not a verdict.
+exit: 0
+
+$ node tools/pace-review.mjs film.mp4 --tail 3 --max-quiet 3
+film.mp4  20s  last 3s left out
+  median changed area 7.8%  under 1% in 35% of samples  at least 8% in 43%
+  quiet   5.0-10.9s mean 0.0%
+  inspect 5.0-6.4s mean 0.0%
+  inspect 6.5-7.9s mean 0.0%
+  compare 14.7-16.1s mean 98.1%
+film.mp4: quiet 5-10.9s is longer than 3s
+Watch the flagged passages muted. A cue is not a verdict.
+exit: 1
+
+$ node tools/pace-review.mjs tighter.mp4 --tail 3 --max-quiet 3
+tighter.mp4  15.5s  last 3s left out
+  median changed area 53.8%  under 1% in 11% of samples  at least 8% in 59%
+  quiet   5.0-6.4s mean 0.0%
+  inspect 5.0-6.4s mean 0.0%
+  inspect 0.7-2.1s mean 6.5%
+  compare 10.2-11.6s mean 98.1%
+Watch the flagged passages muted. A cue is not a verdict.
+exit: 0
+
+== Export review (summary of the JSON: errors, advice, inspect)
+
+$ node tools/export-review.mjs film.mp4 --web --fps 30 --size 1280x720
+--seconds 20
+exit: 0
+frames: 600
+seconds: 20
+signal:
+{"pix_fmt":"yuv420p","color_primaries":"bt709","color_transfer":"bt709","color_s
+pace":"bt709","color_range":"tv","field_order":"progressive","sample_aspect_rati
+o":"1:1"}
+headers:
+{"container":{"colour_primaries":1,"transfer_characteristics":1,"matrix_coeffici
+ents":1,"video_full_range_flag":0},"firstPicture":{"video_full_range_flag":0,"co
+lour_primaries":1,"transfer_characteristics":1,"matrix_coefficients":1}}
+audio:
+{"codec":"aac","channels":2,"rate":"48000","integratedLufs":-14.6,"truePeakDbtp"
+:-13.6}
+errors: []
+advice: []
+inspect.irregularTimes: []
+inspect.localFlashes: []
+inspect.flatRuns:
+[[165,179],[195,209],[225,239],[255,269],[285,299],[315,329],[510,599]]
+inspect.stillRuns: [[151,329],[511,599]]
+
+$ node tools/export-review.mjs flawed.mp4 --web --fps 30 --size 1280x720
+--seconds 20
+exit: 1
+frames: 600
+seconds: 20
+signal:
+{"pix_fmt":"yuv420p","color_primaries":"smpte170m","color_transfer":"smpte170m",
+"color_space":"smpte170m","color_range":"tv","field_order":"progressive","sample
+_aspect_ratio":"1:1"}
+headers:
+{"container":{"colour_primaries":6,"transfer_characteristics":6,"matrix_coeffici
+ents":6,"video_full_range_flag":0},"firstPicture":{"video_full_range_flag":0,"co
+lour_primaries":6,"transfer_characteristics":6,"matrix_coefficients":6}}
+audio:
+{"codec":"aac","channels":2,"rate":"48000","integratedLufs":-14.6,"truePeakDbtp"
+:-13.6}
+errors: ["Video color_primaries is smpte170m, expected bt709.","Video
+color_space is smpte170m, expected bt709.","Video color_transfer is smpte170m,
+expected bt709.","Check the container tags for limited Rec.709. Found
+colour_primaries=6, transfer_characteristics=6, matrix_coefficients=6.","Check
+the first picture tags for limited Rec.709. Found colour_primaries=6,
+transfer_characteristics=6, matrix_coefficients=6."]
+advice: []
+inspect.irregularTimes: []
+inspect.localFlashes: [{"frame":200,"at":[0.229,0.278]}]
+inspect.flatRuns:
+[[165,179],[195,199],[201,209],[225,239],[255,269],[285,299],[315,329],[510,599]
+]
+inspect.stillRuns: [[151,199],[202,329],[511,599]]
+
+== Colour check on a short proof
+
+$ node tools/export-review.mjs --color-only film.mp4
+{
+  "container": {
+    "colour_primaries": 1,
+    "transfer_characteristics": 1,
+    "matrix_coefficients": 1,
+    "video_full_range_flag": 0
+  },
+  "firstPicture": {
+    "video_full_range_flag": 0,
+    "colour_primaries": 1,
+    "transfer_characteristics": 1,
+    "matrix_coefficients": 1
+  },
+  "stream": {
+    "color_primaries": "bt709",
+    "color_transfer": "bt709",
+    "color_space": "bt709",
+    "color_range": "tv"
+  },
+  "errors": []
+}
+exit: 0
+
+$ node tools/export-review.mjs --color-only flawed.mp4
+{
+  "container": {
+    "colour_primaries": 6,
+    "transfer_characteristics": 6,
+    "matrix_coefficients": 6,
+    "video_full_range_flag": 0
+  },
+  "firstPicture": {
+    "video_full_range_flag": 0,
+    "colour_primaries": 6,
+    "transfer_characteristics": 6,
+    "matrix_coefficients": 6
+  },
+  "stream": {
+    "color_primaries": "smpte170m",
+    "color_transfer": "smpte170m",
+    "color_space": "smpte170m",
+    "color_range": "tv"
+  },
+  "errors": [
+    "Check the container tags for limited Rec.709. Found colour_primaries=6,
+transfer_characteristics=6, matrix_coefficients=6.",
+    "Check the first picture tags for limited Rec.709. Found
+colour_primaries=6, transfer_characteristics=6, matrix_coefficients=6.",
+    "The reported stream colour tags do not specify limited Rec.709."
+  ]
+}
+exit: 1
+
+== Tests
+# tests 32
+# pass 32
+# fail 0

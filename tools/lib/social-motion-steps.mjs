@@ -25,6 +25,8 @@ export const SEAM_PROPS = { 'write-on': ['outline', 'outlineWidth',
 /** The Rive files the order may play (name -> file in the repository). */
 export const RIVE_FILES = { birb:
   'lab/cap-map/video-b/cm-vb-rive-play/source/birb.riv' };
+/** What `alpha` may be, and the studio's kind each one writes. */
+export const ALPHA_KINDS = { true: 'webm-vp9', prores: 'prores-4444' };
 export const LOTTIES = ['loader', 'tick', 'word'];
 const FONT_OF = { en: 'noto-sans-bold', ar: 'noto-sans-arabic-bold' };
 /** What the writer reads of the steps (added to the catalogue text). */
@@ -41,8 +43,9 @@ export const STEPS_TEXT = [
   + 'animation written from code and laid over the plate.',
   '- rive: { file: birb, inputs: { dance: true } }: a Rive character '
   + 'file played over the plate; inputs by name.',
-  '- alpha: true: also deliver the motion alone on a clear background '
-  + '(WebM with alpha) to lay over the client\'s own footage.',
+  '- alpha: true or "prores": also deliver the motion alone on a clear '
+  + 'background to lay over the client\'s own footage: true gives WebM '
+  + 'with alpha, "prores" gives a ProRes 4444 MOV for an editor.',
   '- loop: true: check that the film loops without a jump at its seam; '
   + 'the figures are kept with the film.',
   '- batch: { rows: [{ id, key: value }] } up to 5 rows: the motion '
@@ -110,10 +113,12 @@ export async function stepsRefusal(motion) {
   } else if (motion.dialogue) out.push(...dialogueRefusal(motion.dialogue));
   if (motion.captions !== undefined) out.push(...captionsRefusal(
     motion.captions, RATIOS['9:16']));
-  for (const k of ['alpha', 'loop']) {
-    if (motion[k] !== undefined && motion[k] !== true) {
-      bad(`${k} is true or left out`);
-    }
+  if (motion.alpha !== undefined && !Object.hasOwn(ALPHA_KINDS, motion.alpha)) {
+    bad('alpha is true (WebM with alpha), "prores" (ProRes 4444) or '
+      + 'left out');
+  }
+  if (motion.loop !== undefined && motion.loop !== true) {
+    bad('loop is true or left out');
   }
   const rv = motion.rive;
   if (rv && !RIVE_FILES[rv.file]) {

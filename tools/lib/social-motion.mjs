@@ -11,8 +11,8 @@ import fs from 'node:fs';
 import os from 'node:os';
 import path from 'node:path';
 import { createHash } from 'node:crypto';
-import { SEAM_PROPS, STEPS_TEXT, extraParts, makeOverlays, prepareMotion,
-  stepsRefusal, thenClips } from './social-motion-steps.mjs';
+import { ALPHA_KINDS, SEAM_PROPS, STEPS_TEXT, extraParts, makeOverlays,
+  prepareMotion, stepsRefusal, thenClips } from './social-motion-steps.mjs';
 import { alphaOut, batchOf, batchRefusal, dialogueOf, fillProps,
   loopOf } from './social-motion-after.mjs';
 import { makeCaptions } from './captions-run.mjs';
@@ -240,7 +240,8 @@ async function steps({ motion, rel, comp, id, dir, film, overlays }) {
     if (r.error) out.record[key] = { error: r.error };
     else { out.files.push(...r.files); out.record[key] = r.record; }
   };
-  if (motion.alpha) put('alpha', await alphaOut({ comp, id, dir }));
+  if (motion.alpha) put('alpha', await alphaOut({ comp, id, dir,
+    kind: ALPHA_KINDS[motion.alpha] }));
   if (motion.loop) put('loop', await loopOf({ film }));
   if (motion.batch) put('batch', await batchOf({ batch: motion.batch,
     comp: buildComposition(motion, rel, CANVAS.frames, undefined,

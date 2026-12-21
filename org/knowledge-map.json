@@ -12062,33 +12062,27 @@
    }
   },
   {
-   "match": "skills/external/cro/PROVENANCE.md",
+   "match": "skills/video-editing/pace-review.md",
    "services": [
-    "website"
+    "ugc-photo-video",
+    "social-content"
    ],
-   "byName": true
-  },
-  {
-   "match": "skills/external/cro/SKILL.md",
-   "services": [
-    "website"
-   ],
-   "byName": true
-  },
-  {
-   "match": "docs/references/ad-captions/captions-craft.md",
-   "services": [
-    "logo-and-identity",
-    "website",
-    "social-content",
-    "social-campaigns"
-   ],
-   "segment": "studies",
+   "byName": true,
    "in": {
     "social-content": {
      "segment": "craft"
-    },
-    "social-campaigns": {
+    }
+   }
+  },
+  {
+   "match": "skills/video-editing/export-review.md",
+   "services": [
+    "ugc-photo-video",
+    "social-content"
+   ],
+   "byName": true,
+   "in": {
+    "social-content": {
      "segment": "craft"
     }
    }

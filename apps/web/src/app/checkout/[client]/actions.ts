@@ -20,8 +20,10 @@ export async function chooseTier(form: FormData) {
   if (r.ok && r.job && service === "organic-social") {
     redirect(`/start/social?order=${encodeURIComponent(r.order.id)}`);
   }
-  if (r.ok && r.job) redirect(chatRouteOf(service ?? "website")
-    ?? "/client/chat");
+  // no service named: the client chat, which asks which one (4tz: a
+  // call names its own service, none is guessed here)
+  if (r.ok && r.job) redirect((service && chatRouteOf(service))
+    || "/client/chat");
   redirect(`/checkout/${client}${r.ok ? "" : `?error=${r.code}`}`);
 }
 
