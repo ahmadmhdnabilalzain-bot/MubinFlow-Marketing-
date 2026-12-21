@@ -27,6 +27,7 @@ import { applyPageBasics, applyTechnicalLayer }
   from './site-layer-apply.mjs';
 import { specFromPage } from './site-layer-spec.mjs';
 import { labOf } from './build-lab.mjs';
+import { poolBlocks } from './web-pool-summary.mjs';
 import { assemble, assembledFaults, blockNotes }
   from './web-assemble.mjs';
 
@@ -132,15 +133,24 @@ const held = (r, file) => (fs.rmSync(file, { force: true }), {
 function takeAssets(out, list = []) {
   if (!list.length) return [];
   fs.mkdirSync(path.join(out, 'assets'), { recursive: true });
-  return list.map((f) => {
+  return list.flatMap((f) => {
     const to = `assets/${path.basename(f)}`;
-    fs.copyFileSync(f, path.join(out, to));
-    return to;
+    if (!fs.statSync(f).isDirectory()) {
+      fs.copyFileSync(f, path.join(out, to));
+      return [to];
+    }
+    // a folder (a film with its segments) keeps its shape
+    fs.cpSync(f, path.join(out, to), { recursive: true });
+    return fs.readdirSync(path.join(out, to), { recursive: true })
+      .filter((x) => fs.statSync(path.join(out, to, x)).isFile())
+      .map((x) => `${to}/${x}`);
   });
 }
 
 /** The maker; `deps`: { live, ask, jobsRoot, read, loop, blocks (the
- * block list text), assets (file paths of the order) }. The model
+ * block list text; by default the website pool's own block segment,
+ * the list the reviewer and the judge read too, 4vc), assets (file
+ * paths of the order) }. The model
  * is the loop's: Sonnet drafts and adjusts, Opus reviews. */
 export function buildMaker(deps = {}) {
   return async (ctx) => {
@@ -183,7 +193,7 @@ export function buildMaker(deps = {}) {
     fs.mkdirSync(out, { recursive: true });
     const file = path.join(out, 'index.html');
     const files = takeAssets(out, deps.assets);
-    const full = task + blockNotes(deps.blocks, files);
+    const full = task + blockNotes(deps.blocks ?? poolBlocks(), files);
     let said = await gen(full);
     if (said.held) return held(said, file);
     let cost = said.costUsd;

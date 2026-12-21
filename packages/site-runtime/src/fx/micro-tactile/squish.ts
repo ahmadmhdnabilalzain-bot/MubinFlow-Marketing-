@@ -37,7 +37,7 @@ export function mountSquish(host: HTMLElement, o: SquishOpts): Control {
   b.setAttribute("role", "switch"); b.setAttribute("aria-label", o.label);
   const thumb = doc.createElement("span");
   thumb.className = "mt-thumb"; b.append(thumb); host.append(b);
-  let on = o.on ?? false, raf = 0;
+  let on = o.on ?? false, raf = 0, pressed = false;
   const paint = (t: number) => {
     const [sx, sy] = squishScale(t, reduced);
     thumb.style.setProperty("--sx", String(sx));
@@ -57,10 +57,20 @@ export function mountSquish(host: HTMLElement, o: SquishOpts): Control {
     else paint(99);
   };
   b.addEventListener("pointerdown", () => {
-    cancelAnimationFrame(raf); paint(0);
+    pressed = true; cancelAnimationFrame(raf); paint(0);
   });
+  // Let go off the switch (no click follows): spring back, don't stay
+  // squashed.
+  const letGo = () => {
+    if (reduced || !pressed) return;
+    pressed = false;
+    cancelAnimationFrame(raf); spring(performance.now());
+  };
+  for (const t of ["pointercancel", "pointerleave"] as const)
+    b.addEventListener(t, letGo);
   b.addEventListener("click", () => {
-    on = !on; place(); announce(on ? copy.switchOn : copy.switchOff, doc);
+    pressed = false; on = !on; place();
+    announce(on ? copy.switchOn : copy.switchOff, doc);
     o.onChange?.(on); confirmEvent(b, "switch");
     cancelAnimationFrame(raf); const t0 = performance.now();
     if (!reduced) spring(t0);

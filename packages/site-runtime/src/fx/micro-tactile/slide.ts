@@ -81,7 +81,7 @@ export function mountSlide(host: HTMLElement, o: SlideOpts): Control {
     if (next === 100) settle();
   });
   h.addEventListener("pointerdown", (e) => {
-    if (track.dataset["state"] === "done") return;
+    if (track.dataset["state"] === "done" || e.button !== 0) return;
     drag = true; h.setPointerCapture?.(e.pointerId);
   });
   h.addEventListener("pointermove", (e) => {

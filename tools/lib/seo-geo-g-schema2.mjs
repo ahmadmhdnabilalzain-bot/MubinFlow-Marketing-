@@ -109,7 +109,7 @@ export const ratings = (site) => allNodes(site)
 
 const REVIEW = new RegExp(['<blockquote\\b', 'itemprop=["\']review',
   'class=["\'][^"\']*review'].join('|'), 'gi');
-const SOCIAL = ['og:title', 'og:description', 'og:image', 'og:url',
+export const SOCIAL = ['og:title', 'og:description', 'og:image', 'og:url',
   'twitter:card'];
 export const socialTags = (site) => indexable(site).flatMap((pg) => {
   const e = SOCIAL.filter((k) => !pg.p.meta[k]).map((k) => msg(pg.url,

@@ -26,7 +26,10 @@ async function one(host: HTMLElement, adapters: Record<string, Adapter>,
     await run(host, props, env, shapes[host.getAttribute("data-mf-at")
       ?? ""]);
     note(host, "mounted");
-  } catch (e: any) { note(host, "fallback", String(e?.message ?? e)); }
+  } catch (e: any) {
+    console.warn(`[mf] ${id} kept its fallback: ${e?.message ?? e}`);
+    note(host, "fallback", String(e?.message ?? e));
+  }
 }
 
 /** A canvas that sits behind the fallback content of its host. */

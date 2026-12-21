@@ -260,6 +260,29 @@
    [214,2,"recipe-key-word"]
   ]},
   {"file":
+   "reel-summary.md",
+   "hash":"bc1ed11e2d",
+   "tags":[
+   "needs","line","word","text","frames","read","marked","picture"
+  ],"sections":[
+   [1,1,"Studio catalogue for reels and stories"],
+   [13,3,"type-in-motion"],
+   [48,3,"picture"],
+   [74,3,"graphics"],
+   [88,3,"brand"],
+   [95,3,"recipes"],
+   [121,3,"write-on"],
+   [127,3,"path-morph"],
+   [131,3,"data-race"],
+   [136,3,"text-warp"],
+   [140,3,"geo"],
+   [146,3,"particles"],
+   [150,3,"puppet"],
+   [154,3,"physics2d"],
+   [158,3,"diagram"],
+   [163,3,"track-pin"]
+  ]},
+  {"file":
    "stylise.md",
    "hash":"4971bee897",
    "tags":[
@@ -282,9 +305,9 @@
   ]},
   {"file":
    "track-pin.md",
-   "hash":"135026d294",
+   "hash":"0e3ac8ed83",
    "tags":[
-   "track","text","default","frame","point","label","number","clip"
+   "track","text","default","frame","label","point","number","clip"
   ],"sections":[
    [1,1,"Studio catalogue: Track pin"],
    [6,2,"track-pin"]

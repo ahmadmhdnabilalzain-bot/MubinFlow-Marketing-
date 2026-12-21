@@ -87,10 +87,12 @@ export function mountScrub(host: HTMLElement, o: ScrubOpts): Control {
   };
   const commit = () => {
     const n = parseDigits(buf); buf = "";
-    if (n !== null) setValue(clamp(n, r)); else show();
+    if (n !== null) setValue(clamp(n, r));
+    show(); // a same-value commit still replaces the typed digits
     announce(text(value), doc);
   };
   const typed = (e: KeyboardEvent) => {
+    if (e.ctrlKey || e.metaKey || e.altKey) return false; // browser keys
     if (/^[\d٠-٩۰-۹]$/.test(e.key)) { buf += e.key; show(); return true; }
     if (e.key === "Backspace" && buf) {
       buf = buf.slice(0, -1); show(); return true;

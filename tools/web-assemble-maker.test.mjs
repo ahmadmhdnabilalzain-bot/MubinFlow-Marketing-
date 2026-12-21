@@ -9,6 +9,7 @@ import fs from 'node:fs';
 import os from 'node:os';
 import path from 'node:path';
 import { makersFor } from './lib/website-makers.mjs';
+import { poolBlocks } from './lib/web-pool-summary.mjs';
 import { assembledFaults, summaryOf, RUNTIME }
   from './lib/web-assemble.mjs';
 import { config as loopOf, stepAsk } from './lib/gen-loop-testkit.mjs';
@@ -59,9 +60,17 @@ test('the task carries the block list and the system text allows mounts',
     assert.match(asks[0], /- shader-sky: /);
     assert.ok(!/shader-aurora/.test(asks[0]), 'banned: aurora (4se-C09)');
     assert.match(asks[0], /holds no files/);
-    const none = await build([page()], { blocks: undefined });
+    const none = await build([page()], { blocks: '' });
     assert.ok(!/blocks you may place/.test(none.asks[0]));
   });
+
+test('with no list given, the list is the website pool\'s own segment '
+  + '(R4, 4vc)', async () => {
+  const { asks } = await build([page()], { blocks: undefined });
+  assert.ok(asks[0].includes(poolBlocks()), 'the pool\'s block list');
+  assert.match(asks[0], /- shader-sky: .*Budget: [\d.]+ KB gzip\./s);
+  assert.ok(!/shader-aurora/.test(asks[0]), 'banned: aurora (4se-C09)');
+});
 
 test('a page with mounts is filed assembled, before the layer',
   async () => {
