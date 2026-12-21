@@ -2,6 +2,7 @@
 // only; a member reads; only the account owner writes.
 import { beforeAll, describe, expect, it, vi } from "vitest";
 import path from "node:path";
+import { readFileSync, writeFileSync } from "node:fs";
 import { approvalOrder, orderOf, WORD }
   from "../../../tools/fixtures/site-approval-order.mjs";
 
@@ -55,5 +56,20 @@ describe("a member of the client", () => {
     expect((await docs.askChange(member, C, "website-brief", "x", shown)).ok)
       .toBe(false);
     expect(orderOf(file)).toEqual(before);
+  });
+});
+
+describe("a document file that cannot be read", () => {
+  it("leaves the client's pages standing", async () => {
+    const doc = (orderOf(file) as
+      { awaiting: { doc: string }[] }).awaiting[0]!.doc;
+    const was = readFileSync(doc, "utf8");
+    const log = vi.spyOn(console, "error").mockImplementation(() => {});
+    writeFileSync(doc, "{");
+    const got = await docs.siteDocsOf(owner, C);
+    writeFileSync(doc, was);
+    expect(got).toBeNull();
+    expect(log).toHaveBeenCalled();
+    log.mockRestore();
   });
 });

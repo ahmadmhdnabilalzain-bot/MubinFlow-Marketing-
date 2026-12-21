@@ -92,6 +92,13 @@ export function filedVersion(order, artifact) {
     return briefEnvelope(order).version ?? 1;
   }
   const wait = list(order.awaiting).find((a) => a.artifact === artifact);
+  // returned by the client: that version is still its maker's to revise,
+  // with the note; it is not passed over for a new one
+  const back = list(order.docChanges).findLast((c) => c.artifact
+    === artifact);
+  if (!wait && back && !list(order.signed).includes(artifact)) {
+    return back.version - 1;
+  }
   const have = list(order.records).some((r) => r.artifact === artifact);
   return wait ? wait.version ?? 1 : have ? 1 : 0;
 }
