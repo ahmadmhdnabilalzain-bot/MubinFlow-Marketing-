@@ -158,3 +158,23 @@ ADDENDUM 2 (lead, 01:30): the lists reach a maker only through the door.
 - Found on the base after the merge: node tools/pool.mjs ingest-check
   says org/gen-models.json changed outside an ingest (FIX-GREEN-2,
   2adffbe4). Not ingested here: not this unit's file.
+
+ADDENDUM 3 (lead, 01:41): merged the base with R2B-media.
+- tools/pool-reach-segments.test.mjs: the reel-segment test now makes
+  the generator's text in a child process under tsx, so the file runs
+  under plain `node --test` (it failed with ERR_UNSUPPORTED_DIR_IMPORT
+  on packages/studio/src/families). pool*, knowledge*, model-door*,
+  web-assemble*, website-*, social*, door-cache, cache-check run under
+  plain node: 555 of 555.
+- Conflicts in web-assemble.mjs and web-assemble.test.mjs resolved:
+  fileNotes() keeps R2B-media's folder listing (listOf).
+- Point (b) was done in ADDENDUM 2 (task copies dropped, tests added).
+  What it saves per call that carried them: the website block list is
+  15,700 chars (~4,500 tokens) and the reel catalogue 8,911 chars
+  (~2,550 tokens), no longer in the task of the maker (and of each
+  loop step that repeated the task).
+- Live pair re-run on the new segment (website 36+ blocks incl. media;
+  prefix cold once): website maker in 177,694 write 177,692 USD 0.7199;
+  reviewer read 166,440 (93.7%) USD 0.0754; social maker in 185,736
+  write 185,734 USD 0.7440; reviewer read 173,866 (93.6%) USD 0.0664.
+  Spend USD 1.6057 on the session, fal 0. Task tokens saved as above.
