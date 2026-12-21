@@ -15,7 +15,11 @@ const AR_LATER = '\u0642\u0631\u064a\u0628\u0627|\u0642\u0631\u064a'
   + '\u0627\u0644\u0637\u0631\u064a\u0642';
 const LATER = new RegExp('coming[- ]soon|roadmap|\\bnext up\\b|'
   + `\\+\\s*\\d+\\s+(?:more|further)|${AR_LATER}`, 'i');
-const NOT_SAID = /\b(no|not|never|without|nothing|none)\b/i;
+// a negation counts only just before the word, inside its own clause
+const NOT_SAID = new RegExp('\\b(?:no|not|never|without|nothing|none)\\b'
+  + `[^.,:;!?]{0,30}?(?:${LATER.source})`, 'gi');
+/** The sentence still shows a later product once negations are out. */
+const shows = (s) => LATER.test(s.replace(NOT_SAID, ' '));
 
 /** True when the record shows only live products. */
 export const liveOnly = (suite) => !!suite && list(suite.live).length > 0
@@ -28,7 +32,7 @@ export function liveOnlyFaults(c, suite) {
   const body = text({ ...c, corrections: undefined, distinct: undefined,
     rejectedWhy: undefined });
   return [...new Set(body.split(/(?<=[.;\n])\s*/)
-    .filter((s) => LATER.test(s) && !NOT_SAID.test(s))
+    .filter(shows)
     .map((s) => `concept ${c.id}: the site shows only its live products `
       + `and this line shows more ("${s.trim().slice(0, 80)}") (4ya)`))];
 }

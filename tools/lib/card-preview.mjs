@@ -5,9 +5,12 @@
 // records. Pure but for reading those records.
 import fs from 'node:fs';
 import path from 'node:path';
+import { rivalNames } from './concept-rivals.mjs';
 import { slotTable } from './concept-slots.mjs';
+import { liveOnly } from './live-only.mjs';
 import { wordmarkFile } from './preview-image.mjs';
 import { screenFile } from './preview-screens.mjs';
+import { suiteRecordOf } from './visual-flow-council.mjs';
 
 const list = (v) => (Array.isArray(v) ? v : []);
 export const SCREEN_IDS = ['broker-home', 'broker-insurance',
@@ -32,13 +35,13 @@ function footerOf(intake) {
 export function cardFacts(order) {
   const file = order.intake?.file;
   const intake = file ? readJson(file) : {};
-  const rivals = file ? readJson(path.join(path.dirname(file),
-    'rivals.json')).rivals : [];
   const t = slotTable(order);
   return { products: t.products.map((p) => p.name),
     marks: [...new Set(t.products.map((p) => p.mark))],
     actions: [t.actions.primary, t.actions.secondary],
-    footer: footerOf(intake), rivals: list(rivals).map((r) => r.name) };
+    footer: footerOf(intake), rivals: rivalNames(order), brand: t.brand,
+    liveOnly: liveOnly(suiteRecordOf(order)),
+    domains: t.facts.filter((x) => x.includes('.')) };
 }
 
 /** The screen ids a card names in words ("company fleet"). */
