@@ -1,0 +1,43 @@
+Talent sign-up live proof (LEDGER 4wc), 21 Dec 2026.
+
+What ran: apps/web/scripts/shoot-talent-signup.ts, on the local app
+(next dev, MARKETING_SIGNUP=scripted: the test mailer, nothing sent), in
+Chromium at a phone width of 390 px, through the real pages /join/creator
+and /join/shooter. The run reports what happened. It does not judge the
+look of any screen (LEDGER 4tr).
+
+Screens, beside this file in docs/verification/talent-signup/:
+  creator-1-email.png
+  creator-2-code.png
+  creator-3-no-permit.png
+  creator-4-form.png
+  creator-5-thanks.png
+  shooter-1-email.png
+  shooter-2-code.png
+  shooter-3-form.png
+  shooter-4-thanks.png
+
+Output of the run:
+  [creator] e-mail code step reached; test mailer code read
+  [creator] no permit: "We cannot sign you up without your UAE advertiser permit. Upload it."
+  [creator] after the refusal the name field still holds: "Noor Example"; the IBAN field holds: ""
+  [creator] end page: "Thank you, we will be in touch. Nothing more is needed from you now."
+  [shooter] e-mail code step reached; test mailer code read
+  [shooter] end page: "Thank you, we will be in touch. Nothing more is needed from you now."
+  talent records saved: 2
+    kind=creator role=talent ibanLast4=3456 permit=kept samples=0 prices=6
+    kind=shooter role=talent ibanLast4=3456 permit=none samples=2 prices=1
+  uploads kept (private to the agency, client operator-own):
+    host/files/operator-own/licence/73cc342feea29d8389e785d3.pdf
+    host/files/operator-own/media/a3320e11246074365865d2f3.mp4
+    host/files/operator-own/media/c46aa3aea971650b8531f0d2.jpg
+  files holding the IBAN in the clear: 0
+
+Notes
+- The creator was first sent without the permit (the browser's own
+  "required" mark was removed to let the server answer): refused, and
+  what had been typed stayed. The IBAN is never put back on the page.
+- Followers and engagement are what the person states, kept with the
+  mark "stated, not checked" (statedNotChecked).
+- Prices kept are the creator's own; no client price is stored.
+- Run folder was a throwaway under /tmp; nothing was sent to anyone.
