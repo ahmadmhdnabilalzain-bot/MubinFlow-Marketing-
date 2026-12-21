@@ -5,6 +5,7 @@ import path from 'node:path';
 import { esc, isolateLatin } from './html.mjs';
 import { hero, section } from './layouts.mjs';
 import { formSection } from './form.mjs';
+import { reelCss, reelHero } from './reel.mjs';
 import { vars } from './theme.mjs';
 import { keyOf, urlOf } from './inputs.mjs';
 
@@ -84,17 +85,31 @@ function footer(lang, ctx) {
 function body(page, lang, plan, ctx) {
   const doc = page.doc[lang];
   const acts = actionsOf(page, lang, ctx);
-  const screen = (id) => (id ? ctx.screens[id] : null);
+  // a screen is shown once on a page: repeated it reads as filler, and
+  // the image step decides how a file loads once, by its name
+  const used = new Set(page.key === 'home' ? ctx.reel ?? [] : []);
+  const screen = (id) => {
+    if (!id || used.has(id)) return null;
+    used.add(id);
+    return ctx.screens[id];
+  };
   const scene = page.key === 'home' ? ctx.scene : null;
-  const parts = [hero(doc.lead, { layout: plan.hero, scene, acts,
-    screen: screen(plan.heroScreen) })];
+  const reel = page.key === 'home' && ctx.reel;
+  const list = doc.lead.filter((n) => n.k === 'li')
+    .map((n) => `<li>${esc(n.t)}</li>`).join('');
+  const parts = [reel ? reelHero(doc.lead, { ids: ctx.reel,
+    screens: ctx.screens, acts, list: list ? `<ul>${list}</ul>` : '' })
+    : hero(doc.lead, { layout: plan.hero, scene, acts,
+      screen: screen(plan.heroScreen) })];
   let flip = false;
   doc.sections.forEach((nodes, i) => {
     const s = plan.sections[i];
     const own = s.layout === 'band' ? actionsOf(page, lang, ctx) : '';
-    parts.push(section(nodes, { layout: s.layout, screen: screen(s.screen),
+    const shot = screen(s.screen);
+    const layout = s.layout === 'showcase' && !shot ? 'prose' : s.layout;
+    parts.push(section(nodes, { layout, screen: shot,
       acts: own, accent: ctx.theme.accent, n: i + 1, flip }));
-    if (s.layout === 'showcase') flip = !flip;
+    if (layout === 'showcase') flip = !flip;
   });
   if (page.key === ctx.formKey) parts.push(formSection(lang, ctx.words[lang],
     doc.sections.length + 1, '', ''));
@@ -114,6 +129,7 @@ export function renderPage(page, lang, plan, ctx) {
   const title = lang === 'ar' ? seo.titleAr : seo.titleEn;
   const desc = lang === 'ar' ? seo.descriptionAr : seo.descriptionEn;
   const css = [vars(ctx.theme), fs.readFileSync(BASE, 'utf8'),
+    page.key === 'home' && ctx.reel ? reelCss(ctx.reel.length) : '',
     ctx.systemCss, plan.css ? `.p-${page.key}{\n${plan.css}\n}` : '']
     .filter(Boolean).join('\n');
   const doc = `<!doctype html>\n<html lang="${lang}" dir="${lang === 'ar'

@@ -14,6 +14,7 @@ import { SYSTEM } from './design.mjs';
 import { designOf, plansOf } from './design-stage.mjs';
 import { formPageKey, linkFaults } from './render.mjs';
 import { gateRounds } from './gate-rounds.mjs';
+import { reelScreens } from './reel.mjs';
 
 export { SYSTEM };
 const sizeOf = (file) => {
@@ -125,7 +126,10 @@ export async function buildSite(d) {
   const { plans, fallbacks } = plansOf(design, plan.pages, c.screenIds,
     d.cache);
   const state = { cost, design, fallbacks, ctx: { ...base, theme,
-    scene: sceneOf(design.systemJson, theme),
+    reel: reelScreens(d.concept, screens),
+    // one signature scene per page: the reel replaces the WebGL one
+    scene: reelScreens(d.concept, screens) ? null
+      : sceneOf(design.systemJson, theme),
     systemCss: design.systemJson.css ?? '', plans } };
   const result = await gateRounds(state, plan, c, d, deps);
   return { ...result, englishOnArabic: plan.languages.includes('ar')
