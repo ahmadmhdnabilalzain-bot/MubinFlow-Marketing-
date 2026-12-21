@@ -16254,7 +16254,7 @@
   },
   {
    "id": "org/client-arabic/records/client_intake-website.json",
-   "rules": 3,
+   "rules": 2,
    "kinds": "website",
    "words": [
     "\"Which tools must the site connect to: WhatsApp, \", ⏎ ",
