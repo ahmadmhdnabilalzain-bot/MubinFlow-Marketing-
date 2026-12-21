@@ -25,11 +25,12 @@ Lead session `session_01VEtrwk35GCShxK7z6Jiygu` on the integration
 branch. The old account's workers had stopped; none filed a final
 report except W-REPO-SURVEY-2. Fresh Sonnet workers started:
 
-| Unit | Session | Branch | Brief |
-|---|---|---|---|
-| W-OWN-SITE-4 | session_01VEtrwjGJDiu9jEKeNUgsxd | claude/w-own-site-3 | docs/briefs/w-own-site-4.md |
-| FIX-SUITE-4 | session_01VEtrwkhmSLqc6khqX7iTHm | claude/fix-suite-3 | docs/briefs/fix-suite-4.md |
-| W-REVIEW repo-survey-2 | session_01VEtrwoMKhuvznH6HdQAZiK | claude/w-review-repo-survey-2 | docs/briefs/w-review.md |
+- W-OWN-SITE-4: session_01VEtrwjGJDiu9jEKeNUgsxd, branch
+  claude/w-own-site-3, brief docs/briefs/w-own-site-4.md.
+- FIX-SUITE-4: session_01VEtrwkhmSLqc6khqX7iTHm, branch
+  claude/fix-suite-3, brief docs/briefs/fix-suite-4.md.
+- W-REVIEW repo-survey-2: session_01VEtrwoMKhuvznH6HdQAZiK, branch
+  claude/w-review-repo-survey-2, brief docs/briefs/w-review.md.
 
 - Own site: attempt 11 of website-concept was refused by the flow's
   gates; reasons 15-19 show the step never gave the creative director
