@@ -1,0 +1,22 @@
+{
+  "unit": "W-FABLE-POOL",
+  "branch": "claude/w-fable-pool",
+  "sha": "1b3a036e",
+  "date": "2026-12-21",
+  "ledger": [
+    "4vy"
+  ],
+  "checks": [
+    {
+      "cmd": "targeted tests, tsc, pool audit --full",
+      "output": "org/acceptance/runs/batch-0725-tests.txt"
+    }
+  ],
+  "live": "docs/verification/w-fable-pool.txt",
+  "visual": true,
+  "review": "lead 2026-12-21: re-ran checks; merged; not judged (4tr)",
+  "gaps": [
+    "lean-door bound 0.8 to 0.85: door shrank"
+  ],
+  "status": "done"
+}
