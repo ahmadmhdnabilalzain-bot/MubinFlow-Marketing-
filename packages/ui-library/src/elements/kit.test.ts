@@ -20,6 +20,9 @@ import { UNIT as SURFACE, verdicts as surface } from "./bank-surface/unit";
 import { SURFACE_ELEMENTS } from "./bank-surface";
 import { FORM_ELEMENTS } from "./forms";
 import { K } from "./kit-words";
+import { UNIT as CHARTS, verdicts as charts } from "./charts/unit";
+import { CHART_ELEMENTS } from "./charts";
+import { CW } from "./charts/words";
 
 const ROOT = join(new URL(".", import.meta.url).pathname, "../../../..");
 const UNITS = [
@@ -33,6 +36,7 @@ const UNITS = [
   { name: "motion", unit: MOTION, run: motion, specs: MOTION_ELEMENTS },
   { name: "surface", unit: SURFACE, run: surface,
     specs: SURFACE_ELEMENTS },
+  { name: "charts", unit: CHARTS, run: charts, specs: CHART_ELEMENTS },
 ] as const;
 const FORM_FAMILIES = new Set<string>(FORM_ELEMENTS.map((s) => s.family));
 
@@ -112,6 +116,8 @@ describe("the catalogue a maker asks", () => {
 
   it("has Arabic for every English word the samples use", () => {
     expect(Object.keys(K["ar"]!).sort()).toEqual(Object.keys(K["en"]!)
+      .sort());
+    expect(Object.keys(CW["ar"]!).sort()).toEqual(Object.keys(CW["en"]!)
       .sort());
   });
 });

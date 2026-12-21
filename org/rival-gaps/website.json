@@ -4762,18 +4762,19 @@
    },
    "ours": "packages/ui-library: about 15 components; cursor-library.",
    "gap": [
-    "Element families: 4 before, 20 now (16 new, 23 elements),",
-    "each checked in Chromium (bans, Arabic, 390 and 1440, reduced",
-    "motion), with a test and a capture in docs/verification/",
-    "gap-lib-ui; the maker's picker is built (gap-lib-pick).",
-    "Charts beyond meters and 3D orbs are not built (orbs are",
-    "banned code-drawn). Judging waits for green (4vx)."
+    "Element families: 4 before, 32 now (13 chart elements",
+    "in 12 chart families), each checked in Chromium (bans,",
+    "Arabic, 390 and 1440, reduced motion), with a test and a",
+    "capture in docs/verification/gap-lib-charts; the maker's",
+    "picker reaches them (live run: gs-lib-charts.txt). Orbs",
+    "stay banned code-drawn. Judging waits for green (4vx)."
    ],
    "unit": "owner:4tr",
    "status": "open",
-   "needs": "build",
+   "needs": "judged",
    "needsNote": [
-    "Charts beyond meters are not built."
+    "Charts are built and pass every check; quality is held",
+    "for the owner's judging (4tr)."
    ]
   },
   {

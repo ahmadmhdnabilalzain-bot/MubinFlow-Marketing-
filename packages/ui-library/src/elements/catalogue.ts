@@ -10,6 +10,7 @@ import { PRESS_ELEMENTS } from "./bank-press";
 import { CONTROL_ELEMENTS } from "./bank-control";
 import { MOTION_ELEMENTS } from "./bank-motion";
 import { SURFACE_ELEMENTS } from "./bank-surface";
+import { CHART_ELEMENTS } from "./charts";
 
 export type CatalogueEntry = { id: string; unit: string; family: string;
   name: string; summary: string; mood: KitMood[]; tune: string[] };
@@ -28,7 +29,8 @@ export const ELEMENT_CATALOGUE: CatalogueEntry[] = [
   ...kit("bank-press", PRESS_ELEMENTS),
   ...kit("bank-control", CONTROL_ELEMENTS),
   ...kit("bank-motion", MOTION_ELEMENTS),
-  ...kit("bank-surface", SURFACE_ELEMENTS)];
+  ...kit("bank-surface", SURFACE_ELEMENTS),
+  ...kit("charts", CHART_ELEMENTS)];
 
 export const elementFamilies = (): string[] =>
   [...new Set(ELEMENT_CATALOGUE.map((e) => e.family))].sort();
