@@ -1,0 +1,171 @@
+// Rehearsal of the build path after the owner's pick (LEDGER 4xe,
+// 4xl, 4xm), on a fixture order in a temp folder: recorded stand-in
+// makers, no model call, no picture call, no spend. The path map is
+// in docs/verification/w-build-rehearsal.txt.
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import fs from 'node:fs';
+import os from 'node:os';
+import path from 'node:path';
+import { register } from 'tsx/esm/api';
+import { storePicks } from './lib/pick-lock.mjs';
+import { websiteOrderPort } from './lib/website-order-port.mjs';
+import { runBound } from './lib/website-steps.mjs';
+import { stateOf } from './lib/website-state.mjs';
+
+register();
+const { clockOf } = await import('../apps/web/src/lib/job-clock.ts');
+
+const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'rehearsal-'));
+const sign = (a) => ({ artifact: a, kind: 'sign-off' });
+const FIVE = ['i1', 'i2', 'i3', 'i4', 'i5'];
+const fixture = (extra = {}) => ({ client: 'c', brand: { kind: 'existing' },
+  orderVersion: 1, job: 'agency-only', orderId: 'o1', pictures: 5,
+  shortlist: FIVE.concat(), ownSite: true, judgeBy: 'owner',
+  payments: [{ order: 'o1', paid: true }],
+  signed: ['council-record', 'website-concept', 'website-concept-pictures'],
+  records: ['council-record', 'concept-preview', 'website-concept',
+    'website-concept-pictures'].map(sign), ...extra });
+const put = (o) => {
+  const f = path.join(fs.mkdtempSync(path.join(dir, 'o-')), 'order.json');
+  fs.writeFileSync(f, JSON.stringify(o));
+  return f;
+};
+const read = (f) => JSON.parse(fs.readFileSync(f, 'utf8'));
+const REC = { client: 'c', jobNumber: 'C-0001-J001', pick: 'i3',
+  order: ['i3', 'i1', 'i2', 'i4', 'i5'], comments: '', by: { name: 'Owner',
+    role: 'client' }, firstAt: '2026-12-21T08:00:00.000Z',
+  lockedAt: '2026-12-21T08:05:00.000Z', changes: 0,
+  at: '2026-12-21T08:00:00.000Z' };
+const portOf = (file, rec, at) => websiteOrderPort('c', { c: file },
+  { main: async () => {} }, false, {}, storePicks({
+    get: async () => ({ ok: true, record: rec }),
+    list: async () => ({ ok: true, records: [] }) }, () => at));
+
+test('4xm: the owner\'s pick starts the build at once, no lock wait',
+  async () => {
+    const f = put(fixture({ signed: ['council-record', 'website-concept',
+      'concept-preview'] }));
+    const s = await portOf(f, REC, '2026-12-21T08:01:00.000Z')
+      .state('c', 'c');
+    assert.equal(s.until, undefined, 'no clock wait on our own site');
+    assert.equal(read(f).picks[0].pick, 'i3');
+  });
+
+test('4rn still holds a client job: its pick waits for the lock',
+  async () => {
+    const f = put(fixture({ ownSite: false, judgeBy: undefined,
+      job: 'client', signed: ['website-concept'] }));
+    const s = await portOf(f, REC, '2026-12-21T08:01:00.000Z')
+      .state('c', 'c');
+    assert.equal(s.step, 'pick-lock');
+    assert.equal(read(f).picks, undefined);
+  });
+
+const stub = (log, step) => async () => {
+  log.push(step);
+  return { ok: true, records: [{ artifact: step, kind: 'make' }] };
+};
+const flowOn = (file) => ({ main: async (argv) => {
+  const o = read(file);
+  o.records.push(read(argv[2]));
+  fs.writeFileSync(file, JSON.stringify(o));
+} });
+
+async function run(file, steps, log) {
+  const makers = Object.fromEntries(steps.map((s) => [s, stub(log, s)]));
+  const seen = [];
+  for (const s of steps) {
+    assert.equal(stateOf(read(file)).step, s);
+    const r = await runBound(s, { file, flow: flowOn(file), makers,
+      jobNumber: 'j' });
+    assert.equal(r.ok, true, JSON.stringify(r));
+    seen.push(stateOf(read(file)).step);
+  }
+  return seen;
+}
+
+test('4xe: owner-judged, the made steps run straight to the build, '
+  + 'no judge called, and the order then stops at the owner', async () => {
+  const f = put(fixture({ picks: [{ pick: 'i3', order: FIVE,
+    by: { role: 'client' } }], motion: { motion: 'static' } }));
+  const log = [];
+  const seen = await run(f, ['website-visuals', 'website-design'], log);
+  assert.deepEqual(seen, ['website-design', 'website-build']);
+  assert.deepEqual(log, ['website-visuals', 'website-design']);
+  const o = read(f);
+  assert.deepEqual(o.ownerThrough.map((x) => x.step),
+    ['website-visuals', 'website-design']);
+  // the build is signed by the flow's own build command; then only the
+  // owner's approval is left
+  o.signed.push('website-build');
+  assert.equal(stateOf(o).step, 'approve');
+});
+
+test('a client job is not passed on: its made step waits for a judge',
+  async () => {
+    const f = put(fixture({ ownSite: false, judgeBy: undefined,
+      job: 'client', spend: { cap: 3 }, picks: [{ pick: 'i3',
+        order: FIVE, by: { role: 'client' } }] }));
+    const r = await runBound('website-visuals', { file: f,
+      flow: flowOn(f), jobNumber: 'j',
+      makers: { 'website-visuals': stub([], 'website-visuals') } });
+    assert.equal(r.ok, true);
+    assert.equal(stateOf(read(f)).step, 'ready-to-judge');
+    assert.equal(read(f).ownerThrough, undefined);
+  });
+
+test('4xm: the bar reads step, steps done and minutes from the '
+  + 'measured table, in minutes and never days', () => {
+  const facts = { paid: true, documentsIn: false, built: false,
+    checked: false, live: false, buildStarted: true };
+  const p = clockOf(facts, { order: { waiting: false, left: 30,
+    slower: false } });
+  assert.equal(p.current, 'building');
+  assert.equal(p.done, 2);
+  assert.ok(p.left >= 30 && p.left <= 60, `left ${p.left} min`);
+  assert.ok(p.percent > 0 && p.percent < 100);
+});
+
+const { siteQaFaults } = await import('./lib/site-qa.mjs');
+const { banFaults } = await import('./lib/website-build-maker.mjs');
+const { vitalsRefusals } = await import('./lib/build-seo-gate.mjs');
+
+test('4xe: the hard checks name a dead link, a covered control, a '
+  + 'console error and a missing alt on a built page', async () => {
+  const d = fs.mkdtempSync(path.join(dir, 'site-'));
+  fs.writeFileSync(path.join(d, 'index.html'), '<!doctype html><html '
+    + 'lang="en" dir="ltr"><head><meta charset="utf-8"><title>t</title>'
+    + '<script>setTimeout(()=>{ nothere.run(); }, 20)</script></head>'
+    + '<body><main><h1>Systems</h1><button id="go">Book</button>'
+    + '<a href="/gone.html">Gone</a><img src="data:image/gif;base64,'
+    + 'R0lGODlhAQABAAAAACw="></main><div style="position:fixed;inset:0">'
+    + '</div></body></html>');
+  const f = (await siteQaFaults(path.join(d, 'index.html'))).join('\n');
+  assert.match(f, /dead link/);
+  assert.match(f, /control covered/);
+  assert.match(f, /page error/);
+  assert.match(f, /alt/i);
+});
+
+test('4sd bans and the speed run stand in front of the build', async () => {
+  assert.ok(banFaults('<h1 style="background:linear-gradient(#a0f,#0af);'
+    + '-webkit-background-clip:text">Hi</h1>').length > 0);
+  // a build is never passed unmeasured: no lighthouse, no pass
+  const out = await vitalsRefusals({ buildDir: 'build' },
+    path.join(dir, 'order.json'), { PATH: '', CHROME_PATH: '/nope' });
+  assert.ok(out.length > 0 && /website-build/.test(out[0]), out);
+});
+
+// LEDGER 4qg, 4mn: the concept's Arabic headlines are written and
+// checked by Claude (the Arabic editor) before the build starts. No
+// gate for that exists in the flow yet; this test is the open row.
+test('4mn: no build step starts before the Arabic headlines are '
+  + 'approved', { todo: 'missing: ~70 lines, see the report' },
+async () => {
+  const wiring = await import('./lib/order-wiring.mjs');
+  assert.equal(typeof wiring.arabicHeadlineProblems, 'function');
+  const bad = wiring.arabicHeadlineProblems('website-visuals',
+    fixture({ picks: [{ pick: 'i3' }] }));
+  assert.ok(bad.some((x) => /arabic/i.test(x)));
+});

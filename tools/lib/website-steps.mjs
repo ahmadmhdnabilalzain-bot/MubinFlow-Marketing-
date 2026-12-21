@@ -18,6 +18,7 @@ import { limitsOf } from './spend-rule.mjs';
 import { config as premakeConfig, premake } from './pre-make.mjs';
 import { stateOf } from './website-state.mjs';
 import { guidelinesOf } from './plan-guidelines.mjs';
+import { passThrough } from './owner-through.mjs';
 
 export const BOUND = ['floor-guidelines', 'website-concept-pictures',
   'website-visuals', 'website-design', 'website-motion', 'website-build'];
@@ -95,7 +96,9 @@ export async function runBound(step, ctx) {
   if (made?.ok === false) return made;
   if (step === 'floor-guidelines') return made?.ok === false ? made
     : { ok: true };
-  return fileMade(step, made, ctx);
+  const r = await fileMade(step, made, ctx);
+  if (r.ok) passThrough(file, step);
+  return r;
 }
 
 /** Files what a maker returned, record by record, stopping at the
