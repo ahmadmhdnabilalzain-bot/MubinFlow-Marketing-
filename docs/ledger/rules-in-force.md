@@ -1904,3 +1904,5 @@ LEDGER.md (`node tools/pool.mjs read LEDGER.md`).
   a higher standard (3D, motion graphics, advanced design). horizonx.so is a
   rival of our website service, not of MubinFlow's own business; our website
   block library must equal or beat its template library.
+- 4yl: Owner, asked to sign off brief version 9 of mubinflow.ae (Amendments 11
+  and 12 with the rivals of 4yj and 4yk): "appoved".

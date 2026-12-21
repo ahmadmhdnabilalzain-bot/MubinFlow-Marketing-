@@ -751,5 +751,14 @@
    "tools/lib/concept-sheet.mjs"
   ],
   "why": "sheet line; library parity with horizonx open"
+ },
+ {
+  "id": "4yl",
+  "class": "fact",
+  "grade": "enforced",
+  "evidence": [
+   "tools/ledger-map.test.mjs"
+  ],
+  "why": "owner signed brief v9"
  }
 ]

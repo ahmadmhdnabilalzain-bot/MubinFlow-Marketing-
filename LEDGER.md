@@ -4408,3 +4408,8 @@ The owner's words are in
   (3D, motion graphics, advanced design). horizonx.so is a rival of
   our website service, not of MubinFlow's own business; our website
   block library must equal or beat its template library.
+- **4yl** (2026-12-21) Owner, asked to sign off brief version 9 of
+  mubinflow.ae (Amendments 11 and 12 with the rivals of 4yj and 4yk):
+  "appoved". This is the client's typed sign-off of client brief v9
+  for order mubinflow-ae-site, to be recorded through the flow's
+  typed owner sign-off with the owner's word verbatim.
