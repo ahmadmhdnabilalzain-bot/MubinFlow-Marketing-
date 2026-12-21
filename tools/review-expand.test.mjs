@@ -7,7 +7,8 @@ import os from 'node:os';
 import path from 'node:path';
 import './lib/gate-testkit.mjs';
 import { cardPickRecord } from './lib/card-pick.mjs';
-import { cardExpandFaults } from './lib/concept-expand.mjs';
+import { cardExpandFaults, expandShared }
+  from './lib/concept-expand.mjs';
 import { reviewBlock } from './lib/expand-hold.mjs';
 import { brandHeader, reviewTask } from './lib/make-concept.mjs';
 import { ROOT } from './lib/cards-test-kit.mjs';
@@ -60,6 +61,19 @@ test('the card review is not asked to judge five concepts', () => {
   assert.match(card, /VERDICT: changes-asked/);
   assert.match(reviewTask({}, null, null), /five approved concepts/);
 });
+
+test('the maker is told to show only the screens the concept names',
+  () => {
+    const { order } = picked();
+    const concept = cardConcept(order, pickedCard(order));
+    const text = expandShared(order, concept, {}, {});
+    const rule = text.split('\n').find((l) => l.startsWith(`- ${M}:`));
+    const named = order.screenAssets.map((a) => a.id)
+      .filter((id) => rule.includes(id));
+    assert.ok(named.length > 0);
+    assert.deepEqual(named.filter((id) => !concept.screenIds.includes(id)),
+      []);
+  });
 
 test('a lift of another version does not open this one', () => {
   const { dir, order } = picked();
