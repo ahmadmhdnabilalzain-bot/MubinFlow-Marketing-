@@ -55,7 +55,12 @@ export class PyServer {
       while ((at = buf.indexOf('\n')) >= 0) {
         const line = buf.slice(0, at);
         buf = buf.slice(at + 1);
-        this.waiting.shift()?.(JSON.parse(line));
+        let r;
+        try { r = JSON.parse(line); } catch {
+          r = { error: `the python server sent a line that is not JSON: ${
+            line.slice(0, 80)}` };
+        }
+        this.waiting.shift()?.(r);
       }
     });
     const end = (why) => {
@@ -123,11 +128,17 @@ export async function rerankHits(query, hits, { cache = new Map(),
   const src = reranker ? { reranker, why } : sharedReranker();
   if (!src.reranker) return fallback(hits, src.why);
   try {
-    const keys = hits.map((h) => `${query}\0${hashOf(h.doc.text)}`);
+    // the text judged includes its context, so the key does too
+    const keys = hits.map((h) => `${query}\0${hashOf(textOf(h.doc))}`);
     const todo = hits.map((_, i) => i).filter((i) => !cache.has(keys[i]));
     if (todo.length) {
       const sc = await src.reranker.scores(query, todo.map((i) => textOf(
         hits[i].doc)));
+      if (!Array.isArray(sc) || sc.length !== todo.length
+        || !sc.every(Number.isFinite)) {
+        throw new Error(`the reranker gave ${Array.isArray(sc) ? sc.length
+          : 'no'} usable scores for ${todo.length} texts`);
+      }
       todo.forEach((i, j) => cache.set(keys[i], sc[j]));
     }
     const ready = src.reranker.ready;

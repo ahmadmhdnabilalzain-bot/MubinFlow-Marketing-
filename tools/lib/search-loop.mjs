@@ -54,7 +54,7 @@ export async function agenticSearch(ask, o) {
   for (const q of queries) {
     const h = await hybridCandidates(q, { ...o, k: KEEP });
     lists.push(h.hits);
-    if (!h.dense.used) dense = h.dense;
+    if (!h.dense.used || (h.dense.warning && dense.used)) dense = h.dense;
   }
   const pool = fuse(lists).slice(0, KEEP);
   const r = await rerankHits(ask, pool, { cache: o.cache,
