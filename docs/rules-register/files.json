@@ -24,11 +24,11 @@
   },
   {
    "id": "HANDOVER.md",
-   "rules": 8,
+   "rules": 10,
    "kinds": "all",
    "words": [
-    "never has to repeat themselves. ⏎ Rule 4uw: push this file ",
-    "at least every 30 minutes while work runs."
+    "> W-REPO-SURVEY-2) must stop now: run no paid step, no ⏎ ",
+    "never has to repeat themselves."
    ],
    "check": "review",
    "reasonKey": "guidance",
@@ -40534,11 +40534,9 @@
     "* its words and pictures, never a second making. A piece ",
     "the maker"
    ],
-   "check": "review",
-   "reasonKey": "guidance",
-   "reason": [
-    "guidance to an agent: the door hands it over (tested), and ",
-    "whether the work obeys it is judged by the reviewers"
+   "check": "code",
+   "evidence": [
+    "packages/worker-service/tests/social-month-kit.ts"
    ]
   },
   {

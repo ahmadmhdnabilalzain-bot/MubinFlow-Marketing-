@@ -11,7 +11,9 @@ export const ROOTS = ['engines', 'skills', 'evals', 'org', 'tools', 'agents',
 // The owner's words are kept verbatim: never reflowed, never checked.
 // site-v2/en and site-v2/ar are written by `npm run render` and are not in
 // git; their JSON-LD holds long strings that no line break can split.
-export const SKIP_PATHS = ['docs/direction', 'site-v2/en', 'site-v2/ar'];
+// packages/studio/assets is fetched or made on a machine (git-ignored).
+export const SKIP_PATHS = ['docs/direction', 'site-v2/en', 'site-v2/ar',
+  'packages/studio/assets'];
 // Skills copied from public sources keep their own text; a folder that
 // starts with "_" there is ours and is checked.
 export const EXTERNAL = 'skills/external';
