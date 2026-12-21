@@ -169,6 +169,15 @@ hash of each preset's exported HTML (export-frameworks.test.ts); 17
 pins moved, with a comment saying why. Before this, 17 tests of
 site-shaders failed on the changed GLSL; after, none.
 
+Whole tools suite (node --test tools/*.test.mjs): not completed here
+(it is long and the run was cut short). The tests next to this work
+pass (tools/smoothstep-edges.test.mjs, 4). Two other tools tests fail,
+and fail the same way on the base commit d9f1110c in a clean checkout:
+arabic-bypass.test.mjs (Arabic in files the gate does not list, among
+them asset-pipe, layer-stack, marketing) and arabic-dict.test.mjs (the
+vendored dictionary check). This work adds no Arabic of its own; the
+audio and lottie lines it moved kept theirs.
+
 Not done, for the lead:
  - The built editor and old lab outputs that embed copies of the
    reversed form (for example lab/w-gap-shaders/editor.html, lab/
