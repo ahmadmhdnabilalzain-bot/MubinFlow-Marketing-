@@ -296,8 +296,8 @@ Props (JSON):
 
 ## stylise-picture
 
-Turns a picture into a guilloche, recursive grid, Mondrian,
-tracking-marker or pixel-stretch picture and an editable SVG.
+Turns a picture into a stylised picture (the effect prop) and an
+editable SVG.
 
 **Package:** `@payroll/marketing-effects-stylise`, `stylise` (bake)
 **Needs:** picture
@@ -315,8 +315,8 @@ Props (JSON):
 
 ## video-fx-clip
 
-Bakes a clip with a slit-scan, motion-trace, VHS, motion-blur or CRT
-move into an H.264 MP4 the page plays.
+Bakes a clip with a film move (the preset prop) into an H.264 MP4 the
+page plays.
 
 **Package:** `@payroll/marketing-video-fx`, `runVideoFx` (bake)
 **Needs:** video

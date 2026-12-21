@@ -209,11 +209,18 @@ test('the real org/visual-evidence.json is read, notSeen is not seen', () => {
   const got = evidenceOf(raw);
   assert.deepEqual(Object.keys(got), Object.keys(
     c.marketingVisualEvidenceOf(raw)));
+  // a category rival's site is evidence for its category's bar (4hl),
+  // not a floor reference: it must be an account of the rivals file
+  const rivals = new Set(JSON.parse(fs.readFileSync(path.join(root,
+    'org/category-rivals.json'), 'utf8')).categories.flatMap((x) =>
+    x.accounts.map((a) => a.handle)));
   for (const e of raw.entries) {
-    assert.ok(referencesOf('post').concat(referencesOf('card-page'),
+    const inFloor = referencesOf('post').concat(referencesOf('card-page'),
       referencesOf('report'), referencesOf('page'), referencesOf('logo'),
-      referencesOf('ui-component'))
-      .includes(e.id), `${e.id} is in no kind of the floor`);
+      referencesOf('ui-component')).includes(e.id);
+    assert.ok(inFloor || rivals.has(e.id),
+      `${e.id} is in no kind of the floor and no category's rivals`);
+    assert.ok(!(inFloor && rivals.has(e.id)), `${e.id} is both`);
     if (e.notSeen) assert.equal(got[e.id], undefined, e.id);
     else assert.equal(got[e.id].length,
       e.pages.flatMap((p) => p.pictures).length, e.id);

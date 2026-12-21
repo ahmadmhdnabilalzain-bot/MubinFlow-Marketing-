@@ -22,8 +22,7 @@ export const uiMotionBlocks = (ids: readonly string[]):
 WebBlockDescriptor[] => [
   { id: "ui-motion-piece", package: "@payroll/marketing-ui-motion",
     family: "ui", kind: "markup", mount: "uiMotionPiece",
-    what: "Loaders, an AI thinking state, an assistant pill, an orb, a " +
-      "glow card and chart bars as plain HTML and CSS.",
+    what: "Small motion pieces (the id prop) as plain HTML and CSS.",
     props: obj({
       id: pick(ids[0] ?? "", ids, "Which piece"),
       lang: pick("en", ["en", "ar"], "Language and direction"),
