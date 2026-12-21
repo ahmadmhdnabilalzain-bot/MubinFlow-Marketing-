@@ -12,6 +12,7 @@ import { measurementPlan } from './site-plan-doc.mjs';
 import { arabicSheet } from './site-sheet-doc.mjs';
 import { websiteCopy } from './site-copy-doc.mjs';
 import { guardFaults } from './site-guard.mjs';
+import { clientWords } from './site-client-words.mjs';
 import { openBlocking, revised } from './site-revise.mjs';
 import { missingLegal } from './site-legal.mjs';
 import { livePageGate } from './site-arabic-gate.mjs';
@@ -56,10 +57,11 @@ async function ensureBuilt(w, order, artifact, base, deps) {
   if (bad.length > 0) return { bad };
   const ctx = seatContext(order, base, deps);
   let built = await BUILDERS[artifact](order, facts, ctx);
+  if (back) built = await revised(ctx, facts, back, built);
+  built = { ...built, document: clientWords(built.document) };
   const left = guardFaults(order, artifact, built.document,
     facts.pages.filter((p) => missingLegal(facts, p)));
   if (left.length > 0) return { bad: left };
-  if (back) built = await revised(ctx, facts, back, built);
   const { faults } = await submitBuilt(w, artifact, built.document, base,
     back?.version);
   if (faults.length > 0) return { bad: faults.map((f) =>
