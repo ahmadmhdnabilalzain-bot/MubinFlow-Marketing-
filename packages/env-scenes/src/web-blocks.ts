@@ -22,7 +22,8 @@ export const WEB_BLOCKS: WebBlockDescriptor[] = [
   { id: "env-scene", package: "@payroll/marketing-env-scenes",
     family: "scene", kind: "mount", mount: "envRenderer",
     what: "A real-time three.js world behind text: sky, coast, desert " +
-      "terrain, interior or abstract shapes.",
+      "terrain, interior, abstract shapes, a city avenue, an oasis, an " +
+      "arcade of arches or ribbons.",
     props: obj({
       family: pick("sky", FAMILY_IDS, "Which world"),
       time: pick("noon", TIME_IDS, "Time of day"),

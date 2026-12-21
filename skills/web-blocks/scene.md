@@ -47,7 +47,8 @@ Props (JSON):
 ## env-scene
 
 A real-time three.js world behind text: sky, coast, desert terrain,
-interior or abstract shapes.
+interior, abstract shapes, a city avenue, an oasis, an arcade of
+arches or ribbons.
 
 **Package:** `@payroll/marketing-env-scenes`, `envRenderer` (mount)
 **Needs:** none
@@ -60,7 +61,7 @@ interior or abstract shapes.
 Props (JSON):
 
 - `family` (string, default `sky`): Which world. values: sky, coast,
-  terrain, interior, abstract
+  terrain, interior, abstract, city, oasis, arcade, ribbons
 - `time` (string, default `noon`): Time of day. values: dawn, noon, dusk,
   night
 - `accent` (string, default `#2b3fff`): Brand colour the scene picks up

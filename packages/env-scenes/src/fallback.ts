@@ -28,6 +28,19 @@ function motif(family: FamilyId, w: number, h: number, c: string,
   if (family === "interior") return rect(w * 0.12, h * 0.62, w * 0.76,
     h * 0.38, "#8b6a4a") + poly([[w * 0.42, h * 0.62], [w * 0.42, h * 0.35],
     [w * 0.5, h * 0.16], [w * 0.58, h * 0.35], [w * 0.58, h * 0.62]], c);
+  if (family === "city") return [0.12, 0.3, 0.48, 0.66, 0.82].map((x, i) =>
+    rect(w * x, h * (0.45 + (i % 3) * 0.06), w * 0.12, h, c)).join("");
+  if (family === "oasis") return poly([[0, h], [0, y], [w * 0.3, h * 0.55],
+    [w * 0.6, y], [w, h * 0.6], [w, h]], "#e0bd86")
+    + `<ellipse cx="${f(w * 0.5)}" cy="${f(y + h * 0.1)}" rx="${f(w * 0.2)}" `
+    + `ry="${f(h * 0.04)}" fill="#1d7f8c"/>`;
+  if (family === "arcade") return [0.2, 0.5, 0.8].map((x) =>
+    poly([[w * (x - 0.1), h], [w * (x - 0.1), h * 0.45], [w * x, h * 0.3],
+      [w * (x + 0.1), h * 0.45], [w * (x + 0.1), h]], c)).join("");
+  if (family === "ribbons") return [0.35, 0.5, 0.65].map((y2, i) =>
+    `<path d="M0 ${f(h * y2)}C${f(w * 0.3)} ${f(h * (y2 - 0.1))} `
+    + `${f(w * 0.6)} ${f(h * (y2 + 0.1))} ${f(w)} ${f(h * y2)}" `
+    + `fill="none" stroke="${c}" stroke-width="${3 + i}"/>`).join("");
   return [0.25, 0.5, 0.72].map((x, i) => {
     const t = h * (0.3 + i * 0.1), r = h * 0.08;
     return poly([[w * x, t], [w * x + r, t + h * 0.1], [w * x, t + h * 0.2],

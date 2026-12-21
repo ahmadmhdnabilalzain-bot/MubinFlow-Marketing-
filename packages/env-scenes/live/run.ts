@@ -15,11 +15,13 @@ import path from "node:path";
 import { fileURLToPath } from "node:url";
 
 const here = path.dirname(fileURLToPath(import.meta.url));
-const out = path.resolve(here, "../../../lab/cap-map/web-a/cap-env-scenes");
+const out = path.resolve(here,
+  "../../../lab/cap-map/web-a/cap-env-scenes");
 const PHONE = { w: 390, h: 844, dpr: 3 };
 const FPS = 24, SECONDS = 6;
 const DEFAULT_TIME: Record<FamilyId, string> = { sky: "dusk",
-  coast: "noon", terrain: "dusk", interior: "night", abstract: "noon" };
+  coast: "noon", terrain: "dusk", interior: "night", abstract: "noon",
+  city: "dusk", oasis: "dawn", arcade: "noon", ribbons: "dusk" };
 type Live = Record<string, (...x: unknown[]) => unknown>;
 const call = <T,>(page: Page, fn: string, ...args: unknown[]) =>
   page.evaluate(([f, a]) => (globalThis as unknown as { LIVE: Live })

@@ -1,5 +1,9 @@
-// One door for the five families: validates the options and builds.
+// One door for the nine families: validates the options and builds.
 import { buildAbstract } from "./abstract";
+import { buildArcade } from "./arcade";
+import { buildCity } from "./city";
+import { buildOasis } from "./oasis";
+import { buildRibbons } from "./ribbons";
 import { buildCoast } from "./coast";
 import { buildInterior } from "./interior";
 import { buildSky } from "./sky";
@@ -9,7 +13,8 @@ import { FAMILY_IDS, TIME_IDS, type EnvOptions, type EnvScene,
 
 const BUILDERS: Record<FamilyId, (T: Three, o: EnvOptions) => EnvScene> = {
   sky: buildSky, coast: buildCoast, terrain: buildTerrain,
-  interior: buildInterior, abstract: buildAbstract };
+  interior: buildInterior, abstract: buildAbstract, city: buildCity,
+  oasis: buildOasis, arcade: buildArcade, ribbons: buildRibbons };
 
 const HEX = /^#[0-9a-fA-F]{6}$/;
 

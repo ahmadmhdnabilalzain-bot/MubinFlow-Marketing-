@@ -13,7 +13,7 @@ description: >-
 Generated from the `WEB_BLOCKS` of each package by `npm run gen`. Do
 not edit by hand. The same list, as data, is `org/web-blocks.json`.
 
-71 blocks in 15 families.
+77 blocks in 16 families.
 
 ## How a block is placed
 
@@ -49,10 +49,12 @@ motion each block shows what its entry says.
   `explode-product`, `fluid-ink`, `globe`, `ktx2-model`, `msdf-text`,
   `portal-scene`, `post-grade`, `sdf-solid`, `shatter-shards`,
   `strands-hair`
-- [scroll](scroll.md): `keys-scroll`
+- [scroll](scroll.md): `feature-story`, `keys-scroll`
 - [shaders](shaders.md): `scene-variables`, `shader-aurora` (not on client
-  pages), `shader-extra`, `shader-fabric`, `shader-light`, `shader-pattern`,
-  `shader-sky`, `shader-solid`, `shader-vortex`, `shader-water`
+  pages), `shader-extra`, `shader-fabric`, `shader-light`, `shader-lines`,
+  `shader-particles`, `shader-pattern`, `shader-ripples`, `shader-sky`,
+  `shader-solid`, `shader-vortex`, `shader-water`, `shader-waves`
+- [style](style.md): `style-system`
 - [text](text.md): `text-cycle`, `text-gl`, `text-marks`, `text-swap`
 - [type](type.md): `particle-form`, `text-preset`
 - [ui](ui.md): `ui-micro-accordion`, `ui-micro-breadcrumb`,

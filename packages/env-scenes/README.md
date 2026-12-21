@@ -1,9 +1,10 @@
 # env-scenes
 
-Five real-time three.js environments for a hero or a section behind
-text: sky and space, water and coast, desert terrain, an interior room
-and an abstract shape field. Each has a time of day, a camera path and
-a still fallback.
+Nine real-time three.js environments for a hero or a section behind
+text: sky and space, water and coast, desert terrain, an interior room,
+an abstract shape field, a city avenue, an oasis, an arcade of arches
+and ribbons. Each has a time of day, a camera path and a still
+fallback.
 
 ## Use
 
@@ -18,7 +19,8 @@ r.frame(seconds, scrollProgress);                // progress 0..1
 const poster = r.still();                        // first view, no motion
 ```
 
-- Families: `sky`, `coast`, `terrain`, `interior`, `abstract`.
+- Families: `sky`, `coast`, `terrain`, `interior`, `abstract`, `city`,
+  `oasis`, `arcade`, `ribbons`.
 - `time`: `dawn`, `noon`, `dusk`, `night`, or an hour 0..24; colours
   and sun are blended between keyframes.
 - `form`: `phone` builds lighter geometry (under 40 000 triangles, a

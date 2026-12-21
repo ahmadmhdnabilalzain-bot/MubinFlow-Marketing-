@@ -2,7 +2,7 @@
 // export. A block of the catalogue that is not here is refused in
 // words by the assembler (it has no page runtime yet).
 const SHADER = ['sky', 'aurora', 'water', 'fabric', 'vortex', 'light',
-  'pattern', 'solid'];
+  'pattern', 'solid', 'particles', 'lines', 'ripples', 'waves'];
 export const ADAPTERS = {
   ...Object.fromEntries(SHADER.map((f) => [`shader-${f}`,
     ['shader.ts', 'shaderLib']])),
@@ -16,6 +16,8 @@ export const ADAPTERS = {
   'ui-motion-piece': ['markup/motion.ts', 'uiMotion'],
   'text-preset': ['markup/motion.ts', 'textPreset'],
   'layer-stack': ['markup/stack.ts', 'layerStack'],
+  'style-system': ['markup/style.ts', 'styleSystem'],
+  'feature-story': ['markup/story.ts', 'featureStory'],
   'baked-video': ['markup/video.ts', 'bakedVideo'],
   // the stage group (W-REACH-ADAPTERS): scenes and effects on the
   // order's own picture, and the page's parameters
@@ -78,7 +80,8 @@ export const PICTURE_HOST = ['cloth-layer', 'depth-relight', 'sdf-solid',
   'blur-lens-effects', 'distort-effects', 'distort-feedback'];
 /** Blocks that read the order's pictures from the mount's own <img>s
  * (checked by tools/lib/web-runtime/fx/checks.mjs). */
-export const PICTURES_IN_MOUNT = ['cursor-image', 'gallery-fx'];
+export const PICTURES_IN_MOUNT = ['cursor-image', 'gallery-fx',
+  'feature-story'];
 /** What the model must know to use a block; added to its list line. */
 export const HINTS = {
   'scene-events': 'writes the CSS variable --mf-<param> on the mount (a '
@@ -123,6 +126,12 @@ export const HINTS = {
     + 'props.anchors: {name: 0..1} shared by every track',
   'env-scene': 'draws a world behind the mount\'s text; keep the text '
     + 'light and short, on the mount',
+  'style-system': 'the mount wraps the page\'s words and wears the '
+    + 'style: its colours, fonts, spacing and motion reach everything '
+    + 'inside it as --mf-* variables',
+  'feature-story': 'children are <section data-feature=id> with a '
+    + '<div class=fs-words> and a <figure data-slot=id> holding one '
+    + '<img src alt width height> of the order; two to eight features',
 };
 
 // Blocks of the web-b group that no page can place, and why. The

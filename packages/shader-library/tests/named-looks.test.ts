@@ -1,0 +1,45 @@
+import { describe, expect, it } from "vitest";
+import { MARKETING_SHADERS, MARKETING_SHADER_LOOKS, marketingShaderLooks,
+  marketingShaderLookSettings, marketingShaderById, WEB_BLOCKS }
+  from "../src/index";
+
+const sum = (h: string) => parseInt(h.slice(1, 3), 16)
+  + parseInt(h.slice(3, 5), 16) + parseInt(h.slice(5, 7), 16);
+
+const NEW = ["particles", "lines", "ripples", "waves"];
+
+describe("the four new families", () => {
+  it("each has three shaders, in the library and in a web block", () => {
+    for (const f of NEW) {
+      expect(MARKETING_SHADERS.filter((s) => s.family === f)).toHaveLength(3);
+      expect(WEB_BLOCKS.some((b) => b.id === `shader-${f}`)).toBe(true);
+    }
+  });
+  it("keeps every colour set dark to light", () => {
+    for (const s of MARKETING_SHADERS.filter((x) => NEW.includes(x.family)))
+      for (let i = 1; i < 5; i++)
+        expect(sum(s.colours[i]!)).toBeGreaterThanOrEqual(
+          sum(s.colours[i - 1]!));
+  });
+});
+
+describe("named looks", () => {
+  it("gives every new shader three looks with unique ids", () => {
+    const ids = MARKETING_SHADER_LOOKS.map((l) => l.id);
+    expect(new Set(ids).size).toBe(ids.length);
+    expect(ids).toHaveLength(36);
+    for (const s of MARKETING_SHADERS.filter((x) => NEW.includes(x.family)))
+      expect(marketingShaderLooks(s.id)).toHaveLength(3);
+  });
+  it("turns each look into settings the schema accepts", () => {
+    for (const l of MARKETING_SHADER_LOOKS) {
+      const set = marketingShaderLookSettings(l.id);
+      expect(set["colour0"]).toBe(l.colours[0]!.toLowerCase());
+      const key = marketingShaderById(l.shader).extra.key;
+      expect(set[key]).toBe(l.own);
+    }
+  });
+  it("refuses an unknown look", () => {
+    expect(() => marketingShaderLookSettings("nope")).toThrow(/no such/);
+  });
+});

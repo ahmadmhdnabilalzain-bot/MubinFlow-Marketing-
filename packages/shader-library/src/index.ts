@@ -17,4 +17,7 @@ export { createSceneVariables, type SceneVariableDef,
 export { bindSceneToShader, bindClock, bindAudio, audioLevel,
   type SettingsTarget, type Schedule, type LevelReader }
   from "./variables-bind";
+export { MARKETING_SHADER_LOOKS, marketingShaderLooks,
+  marketingShaderLookSettings, type MarketingShaderLook }
+  from "./named-looks";
 export { WEB_BLOCKS } from "./web-blocks";

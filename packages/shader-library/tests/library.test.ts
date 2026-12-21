@@ -8,7 +8,7 @@ import { MARKETING_SHADERS, marketingShaderById,
   from "../src/index";
 
 const FAMILIES = ["sky", "aurora", "water", "fabric", "vortex", "light",
-  "pattern", "solid"];
+  "pattern", "solid", "particles", "lines", "ripples", "waves"];
 
 describe("the library", () => {
   it("holds at least 30 shaders with unique ids", () => {

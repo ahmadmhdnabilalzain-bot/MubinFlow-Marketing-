@@ -1,0 +1,96 @@
+w-gap-lib-style: free proof, 21 December 2026 (LEDGER 4vy, 4kg)
+Branch claude/gap-lib-style, from claude/magical-wright-yhgtbn.
+
+WHAT RAN. Every new scene family, shader look, style system and the
+feature story written as an order's draft would write it (mounts of
+the block catalogue), built by the order's own build step (assemble:
+catalogue checks, bundle, CSP hash), then opened in headless Chromium
+with software WebGL2 at 390 and 1440 px.
+  node --import tsx tools/gap-lib-style-run.mjs
+Spend: USD 0. No model, picture or video call, no client order, no
+judged seat. STOOD IN (said plainly, 4tr): the pages are written by
+the script, not drafted by a model; the story's three pictures are
+drawn plasma stand-ins; the words are neutral. No look is judged.
+
+COUNTS (before -> after)
+  scene families (env-scenes)    5 -> 9    city oasis arcade ribbons
+  shaders (shader-library)      36 -> 48
+  shader families                8 -> 12   particles lines ripples waves
+  shader looks (rows + named)  251 -> 287  (36 named, 3 a new shader)
+  style systems                  5 -> 16   11 new; before: the default
+                                           theme and 4 sample looks
+  feature media slots            0 -> 2 to 8 a story (feature-story)
+
+RESULT: 69 captures, 0 with a console error or a mount
+that kept its fallback. Per page: mounts, state, errors 390/1440,
+pixel spread 390/1440 (not blank), picture hash.
+  scene-sky                      1 mounted  err 0/0  std 0.18/0.16  a10d305454
+  scene-coast                    1 mounted  err 0/0  std 0.19/0.20  14d625a49e
+  scene-terrain                  1 mounted  err 0/0  std 0.16/0.16  7035d82fb6
+  scene-interior                 1 mounted  err 0/0  std 0.25/0.20  60b0df20bf
+  scene-abstract                 1 mounted  err 0/0  std 0.13/0.15  3edd913387
+  scene-city                     1 mounted  err 0/0  std 0.15/0.16  6447139a52
+  scene-oasis                    1 mounted  err 0/0  std 0.16/0.17  ed045173df
+  scene-arcade                   1 mounted  err 0/0  std 0.15/0.16  42083c7344
+  scene-ribbons                  1 mounted  err 0/0  std 0.13/0.10  e0191b4aaa
+  shader-particles-1             3 mounted  err 0/0  std 0.07/0.05  67b1bd3d07
+  shader-particles-2             3 mounted  err 0/0  std 0.10/0.09  4fe62f091f
+  shader-particles-3             3 mounted  err 0/0  std 0.07/0.04  2f3e344866
+  shader-lines-1                 3 mounted  err 0/0  std 0.24/0.20  0316763972
+  shader-lines-2                 3 mounted  err 0/0  std 0.20/0.17  b1ef2e4d4f
+  shader-lines-3                 3 mounted  err 0/0  std 0.20/0.16  2bdb8beda4
+  shader-ripples-1               3 mounted  err 0/0  std 0.18/0.11  d5ad053b4f
+  shader-ripples-2               3 mounted  err 0/0  std 0.20/0.12  8b43d0d0e6
+  shader-ripples-3               3 mounted  err 0/0  std 0.16/0.10  f3bed61cf1
+  shader-waves-1                 3 mounted  err 0/0  std 0.23/0.23  481a791176
+  shader-waves-2                 3 mounted  err 0/0  std 0.24/0.25  c2cd416d95
+  shader-waves-3                 3 mounted  err 0/0  std 0.27/0.28  36029af156
+  style-gulf-editorial           2 mounted  err 0/0  std 0.35/0.37  2f370571ce
+  style-dune-minimal             2 mounted  err 0/0  std 0.28/0.29  be99270a14
+  style-lagoon-clinic            2 mounted  err 0/0  std 0.36/0.39  6b086e215f
+  style-midnight-atelier         2 mounted  err 0/0  std 0.14/0.13  2dbf51dbdd
+  style-rose-salon               2 mounted  err 0/0  std 0.31/0.32  fec9acbb15
+  style-souk-ledger              2 mounted  err 0/0  std 0.26/0.29  fb8a737cf0
+  style-atlas-bold               2 mounted  err 0/0  std 0.31/0.33  c4edc9b794
+  style-quiet-gallery            2 mounted  err 0/0  std 0.36/0.37  39981d7a55
+  style-harbour-navy             2 mounted  err 0/0  std 0.31/0.33  9a9c24db63
+  style-orchard-fresh            2 mounted  err 0/0  std 0.39/0.40  0566545bd7
+  style-void-signal              2 mounted  err 0/0  std 0.17/0.15  1d598e927b
+  story                          1 mounted  err 0/0  std 0.36/0.34  5ea728d77a
+
+  story       reduced-motion states ['mounted'] errors 0 {'items': 3, 'hidden': 0}
+  scene-city  reduced-motion states ['mounted'] errors 0 {}
+  story       no-script     states ['none'] errors 0 {}
+
+Style tokens read back from the mounted page equal the library's own:
+  gulf-editorial    ink #1b2a22 accent #1f5a43 space 8px icon 1.25
+  dune-minimal      ink #2a1d12 accent #8a5a22 space 10px icon 1
+  lagoon-clinic     ink #0b2a33 accent #0f6b73 space 8px icon 1.25
+  midnight-atelier  ink #f4f6f8 accent #e0b872 space 8px icon 1
+  rose-salon        ink #2a1426 accent #9a3f5e space 8px icon 1.25
+  souk-ledger       ink #1f1a14 accent #a64a14 space 6px icon 1.25
+  atlas-bold        ink #0d1424 accent #1b3bd1 space 8px icon 1.25
+  quiet-gallery     ink #22211f accent #4a4741 space 12px icon 1
+  harbour-navy      ink #0e2036 accent #7a5a1e space 8px icon 1.25
+  orchard-fresh     ink #1d2616 accent #4f6b22 space 8px icon 1.25
+  void-signal       ink #eef1f6 accent #a9b4ff space 8px icon 1
+
+FILES. Captures (webp): lab/w-gap-lib-style/captures/. Full run:
+lab/w-gap-lib-style/run.json. The assembled pages stay in the temp
+folder. Shader covers and the loop hash list: lab/w-shader-library/
+(12 new covers; loops listed by sha256, the mp4 files stay out of git).
+
+TESTS (all run today)
+  packages/shader-library  vitest 390 passed (browser: compile, loop
+                           closure, movement for all 48 shaders)
+  packages/env-scenes      vitest 115 passed (9 families, browser)
+  packages/ui-library      vitest 1337 passed (13 new: style systems)
+  packages/scroll-kit      vitest 51 passed (9 new: feature story)
+  tools/gap-lib-style.test.mjs     7 passed (order reach, refusals)
+  tools/web-*.test.mjs, gen-web*   149 passed, 2 skipped, 0 failed
+  tools/rival-gaps.test.mjs        29 passed
+  tsc --noEmit: shader-library, env-scenes, ui-library, scroll-kit
+  check-lines ok; ui-bans: none in the new files (arcade drew a Torus,
+  flagged 4sz, and was rebuilt as an extruded arch outline)
+  pool ingest-check: only 'LEDGER.md 4wg no scope', which fails on
+  the base too (named, not fixed)

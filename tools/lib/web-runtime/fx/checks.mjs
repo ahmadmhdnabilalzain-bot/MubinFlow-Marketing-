@@ -44,6 +44,19 @@ const RULES = {
       && /data-face\s*=\s*["']?back/i.test(i))
     ? [`${d.id}: flip needs two children, data-face="front" and `
       + 'data-face="back"'] : [],
+  'feature-story': (d, p, i) => {
+    const n = count(i, /<section\b[^>]*\sdata-feature\s*=/gi);
+    const slots = count(i, /<figure\b[^>]*\sdata-slot\s*=/gi);
+    const sized = count(i, /<img\b(?=[^>]*\swidth\s*=)(?=[^>]*\sheight\s*=)/gi);
+    const out = [];
+    if (n < 2 || n > 8) out.push(`${d.id}: write 2 to 8 `
+      + '<section data-feature=id> blocks');
+    if (slots !== n) out.push(`${d.id}: each feature needs one `
+      + '<figure data-slot=id> for its picture');
+    if (sized !== slots) out.push(`${d.id}: each slot's <img> needs `
+      + 'width and height, so the page does not jump');
+    return out;
+  },
   'gallery-fx': (d, p, i) => p.mode === 'panels'
     && !/class\s*=\s*["'][^"']*fx-panel/i.test(i)
     ? [`${d.id}: panels needs children with class="fx-panel" holding a `
