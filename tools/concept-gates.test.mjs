@@ -77,8 +77,9 @@ test('a stored submission that breaks a gate is faulted, a good one '
   };
   const again = versioned(good(w, kept, twist));
   const { ask } = scriptedAsk();
+  // the start and the three gate revisions (4xx), each the same fault
   const r = await make(w, {}, inOrder(makerSession(again),
-    makerSession(again)), ask);
+    makerSession(again), makerSession(again), makerSession(again)), ask);
   assert.equal(r.code, 1, r.out);
   const bad = await conceptFaults(w.file);
   assert.match(bad.join(), /headline is not the council's/);
