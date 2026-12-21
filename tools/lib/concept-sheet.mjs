@@ -13,6 +13,7 @@ import { gateLines } from './gate-rules.mjs';
 import { slotLines, slotTable } from './concept-slots.mjs';
 import { intakeOf } from './order-context.mjs';
 import { liveOnlyFaults } from './live-only.mjs';
+import { rivalsOf } from './concept-rivals.mjs';
 import { brandKept } from './brand-source.mjs';
 import { suiteRecordOf } from './visual-flow-council.mjs';
 
@@ -61,6 +62,27 @@ export function briefWords(order) {
     why: first(b['Why us']),
     taste: first(b.Taste, ...list(order?.brand?.tone).map((t) => t.note)),
   };
+}
+
+/** The amendments override the signed brief body, field by field, the
+ * later one winning: a change that defines the brand sets the business
+ * line, "Customers:" the audience, "Actions:" the actions. */
+export function amendedWords(order, w) {
+  const out = { ...w };
+  for (const a of list(order?.amendments)) {
+    for (const c of list(a.changes)) {
+      if (c.kind !== 'service' || c.action !== 'change') continue;
+      if (/brand definition/i.test(c.name) && c.to) {
+        out.business = c.to; out.defined = true;
+      } else if (/^Customers\b/i.test(c.name)) {
+        out.audience = c.name.replace(/^Customers:\s*/i, '')
+          .split(';')[0];
+      } else if (/^Actions\b/i.test(c.name)) {
+        out.actions = c.name.replace(/^Actions:\s*/i, '');
+      }
+    }
+  }
+  return out;
 }
 
 /** The sentences of `s` the live-only rule allows, product names
@@ -116,17 +138,26 @@ const FORMAT = ['Write four cards. Each has exactly seven fields, about '
 '- motion: one signature movement',
 '- sectorPattern: one pattern name from the list, a colon, why it fits'];
 
+/** The rivals section: one line each, dated; empty when none. */
+const rivalSection = (rv) => (rv.rivals.length === 0 ? [] : [
+  `## Rivals the buyer also sees (read on their home pages, ${rv.readOn})`,
+  ...rv.rivals.map((r) => `- ${r.name}: ${r.line}`),
+  'Be different from all of them. Never copy them, never name them on '
+    + 'the page.', '']);
+
 /** The sheet of an order: { text, bytes }. */
 export function conceptSheet(order) {
   const t = slotTable(order);
-  const w = briefWords(order);
+  const w = amendedWords(order, briefWords(order));
+  const rv = rivalsOf(order);
   const kept = brandKept(order);
   const names = list(order?.sectorPatterns?.names);
   const sec = (h, ...lines) => [`## ${h}`, ...lines.filter(Boolean), ''];
   const lines = [`# Concept sheet: ${t.brand || order?.client || 'client'}`,
     '', 'You write short concept cards for the first screen of a '
     + 'website. Nothing else is asked of you.', '',
-  ...sec('The business', cut(head(clean(w.business, order, t)), 360),
+  ...sec('The business', cut(head(clean(w.business, order, t),
+    w.defined ? 4 : 2), w.defined ? 600 : 360),
     order?.sector ? `Sector: ${order.sector}.` : ''),
   ...sec('The offer: every card carries every product, by slot',
     ...slotLines(t), `${briefItemsOf(order, suiteRecordOf(order)).length}`
@@ -134,14 +165,17 @@ export function conceptSheet(order) {
   ...sec('The audience', cut(clean(w.audience, order, t), 280)),
   ...sec('The first screen must', 'Show the product itself as the hero '
     + 'and the whole offer at once, and lead to the actions above.',
-  cut(clean(w.why, order, t), 240)),
+  w.actions ? cut(clean(w.actions, order, t), 300) : cut(clean(w.why,
+    order, t), 240)),
   ...sec('Kept brand', kept ? `Colours: ${kept.colours.map((c) =>
     `#${c}`).join(', ')}. Use only these.` : 'No kept colours.',
   'Fonts are chosen by us.'),
   ...sec('Real assets on file', ...assetLines(order)),
   ...sec('Sector patterns (a visitor expects to see first)',
     ...names.map((n) => `- ${n}: ${PATTERN_EXPECT[n] ?? 'as named'}`)),
-  ...sec('The client\'s taste', cut(clean(w.taste, order, t), 300)),
+  ...rivalSection(rv),
+  ...sec('The client\'s taste', cut(clean(w.taste, order, t), 300),
+    ...rv.craft.map((c) => `Craft benchmark: ${c.name}. ${c.note}`)),
   ...sec('Limits (checked by code on every card)', ...limitLines(order, t)),
   ...sec('Card format', ...FORMAT)];
   const out = lines.join('\n').trimEnd();

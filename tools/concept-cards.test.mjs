@@ -31,7 +31,7 @@ test('a writer reads the sheet and its lens: nothing else', () => {
     assert.ok(task.startsWith(sheet));
     assert.match(task, new RegExp(`## Your lens: ${seat.lens}`));
     assert.doesNotMatch(`${writerSystem(seat)}${task}`,
-      /pack|lesson|rival|earlier version|council|ban list/i);
+      /pack|lesson|rival librar|earlier version|council|ban list/i);
   }
 });
 

@@ -17,6 +17,7 @@ import { fillCard, slotFaults, slotTable } from './concept-slots.mjs';
 import { patternFaults } from './fresh-eyes.mjs';
 import { liveOnly, liveOnlyFaults } from './live-only.mjs';
 import { AA, contrastProblems } from './make-concept-design.mjs';
+import { rivalsOf } from './concept-rivals.mjs';
 import { brandKept } from './brand-source.mjs';
 import { suiteRecordOf } from './visual-flow-council.mjs';
 import fs from 'node:fs';
@@ -51,6 +52,12 @@ const each = (c, fn) => {
 const featuresOf = (order) => {
   try { return JSON.parse(fs.readFileSync(order.productFeatures?.file,
     'utf8')).features ?? {}; } catch { return {}; }
+};
+const namedRivals = (order, text) => {
+  const r = rivalsOf(order);
+  return [...r.rivals, ...r.craft].map((x) => x.name).filter((n) =>
+    new RegExp(`(?<![\\w-])${n.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')}`
+      + '(?![\\w-])', 'i').test(text));
 };
 const textOf = (card) => FIELDS.map((f) => card[f]).join('\n');
 
@@ -154,6 +161,12 @@ export const CARD_GATES = [
     run: (c) => each(c, (card, id, x) => stockOf(textOf(fillCard(card,
       x.t))).map((s) => `card ${id} carries ${s}, a default every `
       + 'site reaches for; choose something of this business (4rf)')) },
+  { id: 'card-rivals', ledger: '4yj', by: 'code',
+    checks: 'No card names a rival or a craft benchmark of the order\'s '
+      + 'sheet: they are read, never named on a page.',
+    run: (c) => each(c, (card, id) => namedRivals(c.order, textOf(card))
+      .map((n) => `card ${id} names "${n}"; a rival is never named on `
+        + 'a page (4yj)')) },
   { id: 'card-distinct', ledger: '4rf', by: 'code',
     checks: 'No two cards of a batch say the same thing: a card is a '
       + 'different first screen.',

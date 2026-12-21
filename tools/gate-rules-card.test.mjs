@@ -119,6 +119,17 @@ test('the lead and headline word counts are the copy gate\'s own', () => {
   assert.equal(H(13).length, 1);
 });
 
+test('a card never names a rival or the craft benchmark', () => {
+  const o = ownOrder();
+  const f = (t) => run(o, [good({ motion: t })]).filter((x) =>
+    x.gate === 'card-rivals').length;
+  assert.equal(f('Slow like Salesforce'), 1);
+  assert.equal(f('Scroll like horizonx.so'), 1);
+  assert.equal(f('A slow settle'), 0);
+  assert.equal(run(otherOrder(), [good({ motion: 'Like Salesforce' })])
+    .filter((x) => x.gate === 'card-rivals').length, 0);
+});
+
 test('two cards that say one thing: the later is the fault', () => {
   const a = good({ id: 'card-a-1' });
   const b = good({ id: 'card-a-2', headline: 'Another line entirely' });

@@ -4,6 +4,9 @@
 // roadmap, prints at most ten limits from the gate list, and is built
 // the same way for any order.
 import test from 'node:test';
+import fs from 'node:fs';
+import os from 'node:os';
+import path from 'node:path';
 import assert from 'node:assert/strict';
 import { briefItemsOf } from './lib/brief-coverage.mjs';
 import {
@@ -12,6 +15,8 @@ import {
 import { slotTable } from './lib/concept-slots.mjs';
 import { stockOf } from './lib/card-effects.mjs';
 import { otherOrder, ownOrder } from './lib/cards-test-kit.mjs';
+import { amendedWords, briefWords } from './lib/concept-sheet.mjs';
+import { rivalsOf, RIVALS_MAX } from './lib/concept-rivals.mjs';
 import { suiteRecordOf } from './lib/visual-flow-council.mjs';
 
 const count = (text, needle) => text.split(needle).length - 1;
@@ -53,7 +58,7 @@ test('no roadmap, no ban named, no amendment note, no web address', () => {
   assert.doesNotMatch(s, /coming soon|roadmap|\+\s*\d+\s+more/i);
   assert.deepEqual(stockOf(s), []);
   assert.doesNotMatch(s, /Amendment/);
-  assert.doesNotMatch(s, /lusion|obys|horizonx|\.ae\b/i);
+  assert.doesNotMatch(s, /lusion|obys|\.ae\b/i);
 });
 
 test('the limits are printed from the gate list: ten at most', () => {
@@ -77,4 +82,66 @@ test('another order gets its own sheet, with its three products', () => {
   assert.match(s.text, /Colours: #0B2B26, #F2EFE6, #C9B27C/);
   assert.match(s.text, /No product screens on file/);
   assert.doesNotMatch(s.text, /MubinFlow/);
+});
+
+test('Amendment 12 sets the business line; the v8 agency line is gone',
+  () => {
+    const s = conceptSheet(ownOrder()).text;
+    assert.match(s, /all-in-one business solution, built sector by sector/);
+    assert.match(s, /complete system for one sector/);
+    assert.match(s, /\{product:2\} covers everything a company's marketing/);
+    assert.doesNotMatch(s, /approves every piece of work/);
+    assert.doesNotMatch(s, /what was done and its cost/);
+    assert.match(s, /goes to a contact form/);
+    assert.match(s, /every company size/);
+  });
+
+test('the sheet carries the kept rivals, read and dated, and the craft '
+  + 'benchmark under taste, none of them as a rival', () => {
+  const o = ownOrder();
+  const s = conceptSheet(o).text;
+  const r = rivalsOf(o);
+  assert.ok(r.rivals.length >= 1 && r.rivals.length <= RIVALS_MAX);
+  assert.ok(s.includes('## Rivals the buyer also sees (read on their '
+    + 'home pages, 2026-12-21)'));
+  for (const x of r.rivals) assert.equal(count(s, `- ${x.name}:`), 1, x.name);
+  for (const out of ['Odoo', 'Zoho', 'Oracle', 'Applied Systems']) {
+    assert.doesNotMatch(s, new RegExp(out), `${out} is out`);
+  }
+  assert.match(s, /never name them on the page/);
+  assert.match(s, /Craft benchmark: horizonx\.so/);
+  assert.ok(s.indexOf('Craft benchmark') > s.indexOf("client's taste"));
+  assert.ok(Buffer.byteLength(s) < SHEET_MAX_BYTES);
+});
+
+test('the rivals are the order\'s data: none recorded, no section; '
+  + 'seven recorded, six kept', () => {
+  const o = otherOrder();
+  assert.deepEqual(rivalsOf(o).rivals, []);
+  assert.doesNotMatch(conceptSheet(o).text, /Rivals the buyer/);
+  const f = path.join(fs.mkdtempSync(path.join(os.tmpdir(), 'rv-')),
+    'r.json');
+  fs.writeFileSync(f, JSON.stringify({ readOn: '2027-01-02', rivals:
+    Array.from({ length: 7 }, (_, i) => ({ name: `Rival${i}`,
+      line: `line ${i}` })) }));
+  const s = conceptSheet({ ...o, rivals: { file: f } }).text;
+  assert.match(s, /read on their home pages, 2027-01-02/);
+  assert.equal(count(s, '- Rival'), 6);
+  assert.doesNotMatch(s, /Rival6/);
+});
+
+test('an amendment overrides the brief body, field by field, the later '
+  + 'one winning', () => {
+  const base = { business: 'old', audience: 'old aud', why: 'old why' };
+  const am = (name, to) => ({ changes: [{ kind: 'service', action:
+    'change', name, to }] });
+  const a = amendedWords({ amendments: [
+    am('X brand definition', 'first'), am('Customers: big firms; x'),
+    am('Actions: go here'), am('Y brand definition', 'second')] }, base);
+  assert.equal(a.business, 'second');
+  assert.equal(a.audience, 'big firms');
+  assert.equal(a.actions, 'go here');
+  assert.equal(a.defined, true);
+  assert.equal(amendedWords({}, base).business, 'old');
+  assert.equal(briefWords(otherOrder()).business.slice(0, 11), 'Acme runs c');
 });

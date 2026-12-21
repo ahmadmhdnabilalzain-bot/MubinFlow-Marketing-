@@ -52,7 +52,7 @@ FULL RUNS
   is the same as the base.
   tsc --noEmit in packages/contract: clean. check-lines: ok.
 
-SHEET (own-site order): 4,454 bytes (limit 8,192). Carries each brief item
+SHEET (own-site order): 5,679 bytes after the amendments and rivals (limit 8,192); text in w-cards-1-sheet.txt. Carries each brief item
 once as a slot (tested), the 6 sector patterns, 7 kept colours, taste, the
 real assets (marks, 8 screens), and 9 limits printed from the card gates.
 
@@ -86,3 +86,18 @@ NOTES FOR THE LEAD
   the one-call writers.
 - The council and WRITTEN_MIN are untouched; the `conceptPath` switch is
   stage 2.
+
+UPDATE (lead's sheet fixes)
+- Amendments now override the brief body (business line = Amendment 12's
+  brand definition; audience and actions from "Customers:" / "Actions:").
+  The v8 agency line and competitive position are gone.
+- Rivals (rule 4yj) are the order's data: lab/w-site-mubinflow/intake/
+  rivals.json, read 2026-12-21 with tools/web.mjs. Kept 6: Salesforce,
+  Microsoft Dynamics 365, SAP, HubSpot, Adobe, Vertafore. Dropped: Oracle
+  (403, then a "technical difficulties" notice) and Applied Systems (bot
+  check): both "not seen". Odoo and Zoho out. horizonx.so is a craft
+  benchmark under taste. Reads are text only: layout and menus come from
+  headings, not sight; no site was judged weak from text alone.
+- New gate card-rivals: a card never names a rival or the benchmark.
+- Rehearsal and preflight re-run: READY, one round USD 0.3413, worst
+  case 0.6825.
