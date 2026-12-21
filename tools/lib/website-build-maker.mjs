@@ -14,6 +14,7 @@ import { premake } from './pre-make.mjs';
 import { conceptText, promptOf, writerModel, CLAIM_WORD }
   from './preview-prompt.mjs';
 import { conceptOf } from './website-makers.mjs';
+import { buildInputs } from './build-assets.mjs';
 import { orderContext } from './order-context.mjs';
 import { answerBlockFaults } from './answer-block-gate.mjs';
 import { clipFaults } from './page-clip.mjs';
@@ -170,6 +171,9 @@ export function buildMaker(deps = {}) {
     const c = conceptOf(ctx.order, deps.read);
     if (!c) return { ok: false, code: 'not-connected',
       message: 'website-build: the order holds no filed concept' };
+    const has = deps.live ? buildInputs(ctx.order, c, deps) : {};
+    if (has.refusal) return { ok: false, code: 'not-connected',
+      message: `website-build: ${has.refusal}` };
     const known = orderContext(ctx.order);
     // the client's own video export (intake `exports`): the maker is
     // told to place the scene clip, the bake makes the files
@@ -218,8 +222,8 @@ export function buildMaker(deps = {}) {
     const out = path.join(dirOf(ctx.file), 'build');
     fs.mkdirSync(out, { recursive: true });
     const file = path.join(out, 'index.html');
-    const files = takeAssets(out, deps.assets);
-    const full = task + fileNotes(files);
+    const files = takeAssets(out, has.files);
+    const full = task + fileNotes(files) + has.note;
     let said = await gen(full);
     if (said.held) return held(said, file);
     let cost = said.costUsd;

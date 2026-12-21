@@ -346,8 +346,8 @@ export async function main(argv) {
     && read(rec).kind === 'make';
   if (!makeRecord && !['init', 'paid', 'next', 'reintake', 'make',
     'signoff', 'amend', 'material', 'spend', 'stand-in', 'approve', 'cards',
-    'cards-preview', 'cards-expand', 'owner-answer', 'owner-pick',
-    ...CLIENT_TALK]
+    'cards-preview', 'cards-expand', 'owner-answer', 'owner-pick', 'pick',
+    'motion', ...CLIENT_TALK]
     .includes(cmd)) {
     // a hold is a refusal with its reason, never a throw: a job that
     // met it waits, it is not killed (WL-8)

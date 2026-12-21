@@ -9,7 +9,6 @@ import fs from 'node:fs';
 import os from 'node:os';
 import path from 'node:path';
 import { filed, main, needsOf, refusals } from '../../tools/visual-flow.mjs';
-import { motion, pick } from '../../tools/lib/visual-flow-moves.mjs';
 import { runBound } from '../../tools/lib/website-steps.mjs';
 import { stateOf } from '../../tools/lib/website-state.mjs';
 import { conceptOf, makersFor } from '../../tools/lib/website-makers.mjs';
@@ -32,10 +31,10 @@ const tmpFile = (v) => {
 const at = (file, what) => say(`${what.padEnd(34)} -> next: ${
   stateOf(fx.read(file)).step}`);
 
-/** A client move, by the flow's own function (the command is held). */
-function move(file, label, fn, choice) {
+/** A client move, through the flow's own command. */
+async function move(file, label, cmd, choice) {
   process.exitCode = 0;
-  fn(file, tmpFile(choice));
+  await main([cmd, file, tmpFile(choice)]);
   if (process.exitCode) throw new Error(`${label} was refused`);
   at(file, label);
 }
@@ -84,10 +83,10 @@ async function later(file, card) {
   if (!card) {
     const order = [pics.body.choice.winner,
       ...ids.filter((i) => i !== pics.body.choice.winner)];
-    move(file, 'owner picks among five', pick, { pick: order[0], order,
+    await move(file, 'owner picks among five', 'pick', { pick: order[0], order,
       turnedDown: [], comments: '', by: { name: 'owner', role: 'owner' } });
   }
-  move(file, 'motion choice: static', motion, { motion: 'static',
+  await move(file, 'motion choice: static', 'motion', { motion: 'static',
     by: { name: 'owner', role: 'owner' } });
   const { picks } = fx.read(file);
   say(`picks on file: ${picks.length} (${picks.at(-1).pick})`);

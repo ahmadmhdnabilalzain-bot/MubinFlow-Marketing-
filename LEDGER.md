@@ -4432,3 +4432,12 @@ The owner's words are in
   own dashboard as a dated timeline in their language, from the
   order's records, never typed by hand; internal costs, seat names and
   review notes stay internal.
+- **4yo** (2026-12-21) Owner, after seeing the five card previews of
+  mubinflow.ae (Nano Banana, run 2): "1 approved". The owner picks
+  card-s-3, "The Working Proof" (headline "See complete business
+  systems built for the work you do."), to be recorded on the order
+  through the flow's pick path and expanded into the full concept for
+  the build. Faults the lead found on its picture carry into the
+  expansion as fixes: the menu follows the brief's pages (no Pricing,
+  no Sign in, no Contact sales), and the Marketing side shows no
+  invented figures.

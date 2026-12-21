@@ -58,6 +58,15 @@ describe("the client's choice of motion", () => {
     expect(c).toMatchObject({ ok: true, value: { open: false,
       chosen: "static" } });
   });
+  it("files it as the owner's on our own site (4xu)", async () => {
+    const o = ordersDir(w.job);
+    const own = { ...read(o.file), job: "agency-only", ownSite: true };
+    fs.writeFileSync(o.file, JSON.stringify(own));
+    const env = { MARKETING_ORDERS_DIR: o.dir };
+    expect(await chooseMotion(w.owner, CLIENT, w.job, "static", env))
+      .toMatchObject({ ok: true });
+    expect(read(o.file).motion.by.role).toBe("owner");
+  });
   it("offers 3D and animated when a motion maker is joined", async () => {
     const o = ordersDir(w.job);
     const env = { MARKETING_ORDERS_DIR: o.dir, ...JOBS,

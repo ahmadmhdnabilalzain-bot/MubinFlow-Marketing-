@@ -28551,6 +28551,25 @@
    "kinds": "social-content social-campaigns ugc-photo-video"
   },
   {
+   "id": "L-4yo",
+   "source": {
+    "ledger": "4yo",
+    "file": "LEDGER.md"
+   },
+   "words": [
+    "\"The Working Proof\""
+   ],
+   "applies": [
+    "process"
+   ],
+   "check": "n/a",
+   "reasonKey": "fact",
+   "reason": [
+    "fact (ledger map): owner picked card-s-3"
+   ],
+   "kinds": "all"
+  },
+  {
    "id": "am-1",
    "source": {
     "ledger": "4pt",

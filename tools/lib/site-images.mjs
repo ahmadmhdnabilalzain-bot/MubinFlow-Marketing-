@@ -1,8 +1,8 @@
 // Pictures of a built site (W-WEB-FIX-SITE, item 6): each PNG or JPEG
 // the page shows becomes a <picture> with AVIF and WebP sources (srcset
 // and sizes) and the original file as the fallback <img>. The picture
-// that paints first (the largest above the fold) carries
-// fetchpriority=high; only pictures below the fold, and outside a block
+// that paints first (the largest above the fold, of any format)
+// carries fetchpriority=high; only pictures below the fold, and outside a block
 // that reads its picture, load lazily. Files are named by their hash.
 import crypto from 'node:crypto';
 import fs from 'node:fs';
@@ -69,8 +69,8 @@ export async function optimisePictures(dir, html, seen = {}) {
     if (!fs.existsSync(path.join(dir, src.replace(/^\//, '')))) continue;
     rows.push({ at: m.index, tag: m[0], src });
   }
-  const rank = rows.filter((r) => seen[r.src]?.top < seen[r.src]?.fold)
-    .sort((a, b) => seen[b.src].area - seen[a.src].area)[0];
+  const first = firstPainted(html, seen);
+  const rank = rows.find((r) => r.src === first);
   let out = '';
   for (const r of rows) {
     const v = await variants(dir, r.src);
@@ -92,5 +92,26 @@ export async function optimisePictures(dir, html, seen = {}) {
     out += html.slice(last, r.at) + pic;
     last = r.at + r.tag.length;
   }
-  return out + html.slice(last);
+  out += html.slice(last);
+  // a WebP, AVIF or SVG is not re-encoded, but it can still be the
+  // picture that paints first: it carries the priority then
+  return first && !rank ? prioritise(out, first) : out;
 }
+
+/** The src of the largest picture above the fold, of any format. */
+function firstPainted(html, seen) {
+  return [...html.matchAll(IMG)].map((m) => get(m[0], 'src'))
+    .filter((src) => src && !seen[src]?.mount
+      && seen[src]?.top < seen[src]?.fold)
+    .sort((a, b) => seen[b].area - seen[a].area)[0];
+}
+
+const prioritise = (html, src) => {
+  let done = false;
+  return html.replace(IMG, (tag) => {
+    if (done || get(tag, 'src') !== src) return tag;
+    done = true;
+    return `${strip(tag, ['loading', 'fetchpriority']).replace(
+      /\s*\/?>$/, '')} fetchpriority="high">`;
+  });
+};

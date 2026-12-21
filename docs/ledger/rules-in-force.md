@@ -1913,3 +1913,6 @@ LEDGER.md (`node tools/pool.mjs read LEDGER.md`).
 - 4yn: "the app should be really programmatic. So in the client or the customer
   dashboard, it would show somewhere in his main, like when he goes to his
   profile, it will show concept approved later on.
+- 4yo: Owner, after seeing the five card previews of mubinflow.ae (Nano Banana,
+  run 2): "1 approved". The owner picks card-s-3, "The Working Proof" (headline
+  "See complete business systems built for the...
