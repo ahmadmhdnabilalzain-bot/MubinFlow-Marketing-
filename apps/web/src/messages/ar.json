@@ -554,6 +554,20 @@
         "shares": "المشاركات",
         "saves": "الحفظ"
       },
+      "compare": {
+        "title": "This period against the one before",
+        "lead": "Each figure beside the same length before it, per 30 days. A fall shows as a fall.",
+        "none": "No figures to compare yet.",
+        "before": "against {before} before",
+        "rose": "Up {change} ({pct}%)",
+        "fell": "Down {change} ({pct}%)",
+        "level": "About level",
+        "not-compared": "Not compared",
+        "tooFew": "Not compared: {now} days read now, {before} before; {min} needed in each."
+      },
+      "pacing": {
+        "title": "Behind the previous period: what we added"
+      },
       "lowLine": "الحد الأدنى للمسار",
       "highLine": "الحد الأعلى للمسار",
       "noBaseline": "لا قراءة أولى بعد، فلا يُرسم مسار.",
