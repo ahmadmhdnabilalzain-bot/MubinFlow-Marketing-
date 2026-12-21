@@ -938,23 +938,23 @@
   ]},
   {"file":
    "plan-a-hero-film.md",
-   "hash":"156ff90572",
+   "hash":"7c9cfc30dd",
    "tags":[
-   "plan","film","shot","done","master","fits","versions","attempts"
+   "plan","shot","film","done","master","fits","versions","attempts"
   ],"sections":[
    [1,1,"Playbook: plan a hero film"],
    [5,2,"Trigger"],
    [11,2,"Inputs"],
    [18,2,"Steps"],
-   [77,2,"Chapter structure for a 90 s film [judgment]"],
-   [85,2,"Decision points"],
-   [97,2,"Quality gate"],
-   [103,2,"Output"],
-   [108,2,"Failure modes"],
-   [116,2,"Worked mini-example"],
-   [127,2,"Effort"],
-   [132,2,"Traps"],
-   [140,2,"Choosing"]
+   [82,2,"Chapter structure for a 90 s film [judgment]"],
+   [90,2,"Decision points"],
+   [102,2,"Quality gate"],
+   [108,2,"Output"],
+   [113,2,"Failure modes"],
+   [121,2,"Worked mini-example"],
+   [132,2,"Effort"],
+   [137,2,"Traps"],
+   [145,2,"Choosing"]
   ]},
   {"file":
    "plan-a-multi-shot-action-film.md",
@@ -1087,22 +1087,22 @@
   ]},
   {"file":
    "write-the-production-plan.md",
-   "hash":"cec1edfa5e",
+   "hash":"a3adf9d3c3",
    "tags":[
-   "plan","steps","every","line","estimate","shot","attempt","piece"
+   "plan","line","steps","every","shot","estimate","attempt","piece"
   ],"sections":[
    [1,1,"Playbook: write the production plan"],
    [5,2,"Trigger"],
    [12,2,"Inputs"],
    [19,2,"Where each craft decision lands"],
    [36,2,"Steps"],
-   [98,2,"Decision points"],
-   [117,2,"Quality gate"],
-   [123,2,"Output"],
-   [128,2,"Failure modes"],
-   [137,2,"Effort"],
-   [142,2,"Traps"],
-   [152,2,"Choosing"]
+   [103,2,"Decision points"],
+   [122,2,"Quality gate"],
+   [128,2,"Output"],
+   [133,2,"Failure modes"],
+   [142,2,"Effort"],
+   [147,2,"Traps"],
+   [157,2,"Choosing"]
   ]}
  ]},
  {"dir":"templates","files":[

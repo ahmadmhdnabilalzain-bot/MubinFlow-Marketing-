@@ -8410,8 +8410,8 @@
       "exists": true,
       "validation": "PASS",
       "rules": {
-        "checklists": 2,
-        "frameworks": 35,
+        "checklists": 3,
+        "frameworks": 42,
         "playbooks": 38,
         "named": {
           "count": 1,

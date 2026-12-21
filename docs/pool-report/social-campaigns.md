@@ -6,7 +6,13 @@ measured.
 
 ## What was upgraded (from git)
 
-142 commits touched the pool's map, scope, cards or door in the last day:
+98 commits touched the pool's map, scope, cards or door in the last day:
+- Camera, light, colour and cut craft: lines cited by order steps, plan craft
+  field, dry run, tests
+- wip: ingest records
+- Camera, light, colour and cut craft files for generated film (draft before
+  ingest)
+- Regenerate after the review-logo, social-calendar and merge-film merges
 - Regenerate after the web chain-e merge
 - Build parity-scroll-block: pin, sideways track, clip reveal and marquee over
   a mount's children
@@ -18,26 +24,21 @@ measured.
 - Build parity-fx-block: the live 3D pieces of the shader package placeable by
   an order
 - LEDGER 4ws: Zernio for the test; HANDOVER 09:02
-- Regenerate and re-ingest after merging the base
-- LEDGER 4wr: social judged run is a package 1 order on the owner's page, one
-  piece at a time
-- LEDGER 4wq: our own site is the website judged run
-- LEDGER 4wp: no verdict before the judging lift counts; judging starts fresh
 
-Ingest journal: 30 ingests on 2026-12-20, 2026-12-21.
+Ingest journal: 32 ingests on 2026-12-20, 2026-12-21.
 
 ## What it includes
 
-4755 sources, 26211 KB.
+4755 sources, 26213 KB.
 
 | segment | sources | size |
 | --- | --- | --- |
 | rules | 28 | 210 KB |
-| craft | 1673 | 10733 KB |
+| craft | 1673 | 10734 KB |
 | taste | 76 | 224 KB |
 | studies | 2686 | 13487 KB |
 | review-bar | 248 | 1280 KB |
-| order-steps | 44 | 278 KB |
+| order-steps | 44 | 279 KB |
 
 - rules: Ban lists, standards and owner rules binding every output
 - craft: How the work is made: playbooks, frameworks, matrices
@@ -49,7 +50,7 @@ Ingest journal: 30 ingests on 2026-12-20, 2026-12-21.
 ## Common knowledge copied into it
 
 1776 sources (10531 KB) are common to every service and copied into this one;
-2445 (12738 KB) are shared with some services; 534 (2946 KB) are this
+2445 (12740 KB) are shared with some services; 534 (2947 KB) are this
 service's own.
 - docs/standards/judge-standards.md (146 KB)
 - skills/measurement/sources.md (124 KB)

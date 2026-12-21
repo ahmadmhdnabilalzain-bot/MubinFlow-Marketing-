@@ -6,7 +6,13 @@ measured.
 
 ## What was upgraded (from git)
 
-142 commits touched the pool's map, scope, cards or door in the last day:
+98 commits touched the pool's map, scope, cards or door in the last day:
+- Camera, light, colour and cut craft: lines cited by order steps, plan craft
+  field, dry run, tests
+- wip: ingest records
+- Camera, light, colour and cut craft files for generated film (draft before
+  ingest)
+- Regenerate after the review-logo, social-calendar and merge-film merges
 - Regenerate after the web chain-e merge
 - Build parity-scroll-block: pin, sideways track, clip reveal and marquee over
   a mount's children
@@ -18,26 +24,21 @@ measured.
 - Build parity-fx-block: the live 3D pieces of the shader package placeable by
   an order
 - LEDGER 4ws: Zernio for the test; HANDOVER 09:02
-- Regenerate and re-ingest after merging the base
-- LEDGER 4wr: social judged run is a package 1 order on the owner's page, one
-  piece at a time
-- LEDGER 4wq: our own site is the website judged run
-- LEDGER 4wp: no verdict before the judging lift counts; judging starts fresh
 
-Ingest journal: 56 ingests on 2026-12-20, 2026-12-21.
+Ingest journal: 64 ingests on 2026-12-20, 2026-12-21.
 
 ## What it includes
 
-4494 sources, 24758 KB.
+4494 sources, 24760 KB.
 
 | segment | sources | size |
 | --- | --- | --- |
 | rules | 30 | 236 KB |
-| craft | 1591 | 10172 KB |
+| craft | 1591 | 10173 KB |
 | taste | 76 | 224 KB |
 | studies | 2515 | 12554 KB |
 | review-bar | 234 | 1234 KB |
-| order-steps | 48 | 338 KB |
+| order-steps | 48 | 339 KB |
 
 - rules: Ban lists, standards and owner rules binding every output
 - craft: How the work is made: playbooks, frameworks, matrices
@@ -49,7 +50,7 @@ Ingest journal: 56 ingests on 2026-12-20, 2026-12-21.
 ## Common knowledge copied into it
 
 1776 sources (10531 KB) are common to every service and copied into this one;
-2404 (12604 KB) are shared with some services; 314 (1635 KB) are this
+2404 (12606 KB) are shared with some services; 314 (1635 KB) are this
 service's own.
 - docs/standards/judge-standards.md (146 KB)
 - skills/measurement/sources.md (124 KB)
@@ -104,7 +105,7 @@ Left out of the pool on purpose:
 
 | part | characters | tokens (about) |
 | --- | --- | --- |
-| stable door prefix (cached) | 402847 | 100712 |
+| stable door prefix (cached) | 403327 | 100832 |
 | pack list after it | 462 | 116 |
 
 By size, 93.6 per cent of a call is the stable prefix, which a warm call reads

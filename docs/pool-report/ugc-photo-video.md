@@ -6,7 +6,13 @@ measured.
 
 ## What was upgraded (from git)
 
-142 commits touched the pool's map, scope, cards or door in the last day:
+98 commits touched the pool's map, scope, cards or door in the last day:
+- Camera, light, colour and cut craft: lines cited by order steps, plan craft
+  field, dry run, tests
+- wip: ingest records
+- Camera, light, colour and cut craft files for generated film (draft before
+  ingest)
+- Regenerate after the review-logo, social-calendar and merge-film merges
 - Regenerate after the web chain-e merge
 - Build parity-scroll-block: pin, sideways track, clip reveal and marquee over
   a mount's children
@@ -18,22 +24,17 @@ measured.
 - Build parity-fx-block: the live 3D pieces of the shader package placeable by
   an order
 - LEDGER 4ws: Zernio for the test; HANDOVER 09:02
-- Regenerate and re-ingest after merging the base
-- LEDGER 4wr: social judged run is a package 1 order on the owner's page, one
-  piece at a time
-- LEDGER 4wq: our own site is the website judged run
-- LEDGER 4wp: no verdict before the judging lift counts; judging starts fresh
 
-Ingest journal: 32 ingests on 2026-12-20, 2026-12-21.
+Ingest journal: 37 ingests on 2026-12-20, 2026-12-21.
 
 ## What it includes
 
-2788 sources, 16913 KB.
+2788 sources, 16915 KB.
 
 | segment | sources | size |
 | --- | --- | --- |
 | rules | 26 | 188 KB |
-| craft | 1480 | 9784 KB |
+| craft | 1480 | 9785 KB |
 | taste | 40 | 125 KB |
 | studies | 983 | 5373 KB |
 | review-bar | 223 | 1208 KB |
@@ -49,7 +50,7 @@ Ingest journal: 32 ingests on 2026-12-20, 2026-12-21.
 ## Common knowledge copied into it
 
 1776 sources (10531 KB) are common to every service and copied into this one;
-818 (5111 KB) are shared with some services; 194 (1286 KB) are this service's
+818 (5112 KB) are shared with some services; 194 (1287 KB) are this service's
 own.
 - docs/standards/judge-standards.md (146 KB)
 - skills/measurement/sources.md (124 KB)
@@ -104,7 +105,7 @@ Left out of the pool on purpose:
 
 | part | characters | tokens (about) |
 | --- | --- | --- |
-| stable door prefix (cached) | 320956 | 80239 |
+| stable door prefix (cached) | 321811 | 80453 |
 | pack list after it | 462 | 116 |
 
 By size, 92.1 per cent of a call is the stable prefix, which a warm call reads

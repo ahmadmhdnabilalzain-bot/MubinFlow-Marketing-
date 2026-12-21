@@ -1837,19 +1837,19 @@
   ]},
   {"file":
    "write-a-film-brief.md",
-   "hash":"71ce114b53",
+   "hash":"52757a2b3f",
    "tags":[
-   "shot","blocks","done","arrival","brief","line","place","voice"
+   "lines","shot","blocks","done","arrival","brief","frame","place"
   ],"sections":[
    [1,1,"Playbook: write or return a film brief"],
    [5,2,"Trigger"],
    [12,2,"Inputs"],
    [19,2,"Steps"],
-   [55,2,"Decision points"],
-   [62,2,"Output"],
-   [67,2,"Failure modes"],
-   [75,2,"Effort"],
-   [79,2,"Choosing"]
+   [59,2,"Decision points"],
+   [66,2,"Output"],
+   [71,2,"Failure modes"],
+   [79,2,"Effort"],
+   [83,2,"Choosing"]
   ]}
  ]},
  {"dir":"templates","files":[

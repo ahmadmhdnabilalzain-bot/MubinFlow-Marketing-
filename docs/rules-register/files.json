@@ -68114,6 +68114,132 @@
   },
   {
    "id": [
+    "skills/generation-specialist/frameworks/craft-camera-col",
+    "our-index.md"
+   ],
+   "rules": 3,
+   "kinds": "social-content ugc-photo-video",
+   "words": [
+    "- CAM-LN-2: say deep focus for places, shallow only when ",
+    "asked for. ⏎ - CAM-LT-6: natural skin, never \"glowing\"."
+   ],
+   "check": "review",
+   "reasonKey": "guidance",
+   "reason": [
+    "guidance to an agent: the door hands it over (tested), and ",
+    "whether the work obeys it is judged by the reviewers"
+   ]
+  },
+  {
+   "id": [
+    "skills/generation-specialist/frameworks/craft-camera-mov",
+    "es-by-model.md"
+   ],
+   "rules": 2,
+   "kinds": "social-content ugc-photo-video",
+   "words": [
+    "Read when a plan or prompt must choose a camera move. The ",
+    "vocabulary ⏎ the model of the tower; never a fast ",
+    "fly-through that hides rooms."
+   ],
+   "check": "review",
+   "reasonKey": "guidance",
+   "reason": [
+    "guidance to an agent: the door hands it over (tested), and ",
+    "whether the work obeys it is judged by the reviewers"
+   ]
+  },
+  {
+   "id": [
+    "skills/generation-specialist/frameworks/craft-colour-and",
+    "-looks.md"
+   ],
+   "rules": 4,
+   "kinds": "social-content ugc-photo-video",
+   "words": [
+    "Read when a plan must ask models for footage that grades ",
+    "well, and ⏎ jewel stay inside tolerance of the swatch; the ",
+    "look never moves"
+   ],
+   "check": "review",
+   "reasonKey": "guidance",
+   "reason": [
+    "guidance to an agent: the door hands it over (tested), and ",
+    "whether the work obeys it is judged by the reviewers"
+   ]
+  },
+  {
+   "id": "skills/generation-specialist/frameworks/craft-continuity.md",
+   "rules": 3,
+   "kinds": "social-content ugc-photo-video",
+   "words": [
+    "Read when a film of several shots must feel like one place ",
+    "and one ⏎ - CAM-CT-9. Do not stack faces: if one hero face ",
+    "appears, use one"
+   ],
+   "check": "review",
+   "reasonKey": "guidance",
+   "reason": [
+    "guidance to an agent: the door hands it over (tested), and ",
+    "whether the work obeys it is judged by the reviewers"
+   ]
+  },
+  {
+   "id": [
+    "skills/generation-specialist/frameworks/craft-cutting-rh",
+    "ythm.md"
+   ],
+   "rules": 3,
+   "kinds": "social-content ugc-photo-video",
+   "words": [
+    "cut, a size change, a title. Do not hold a static frame ",
+    "past 4 ⏎ - CAM-CR-5. Cut on action or at the end of a ",
+    "move, never in the"
+   ],
+   "check": "review",
+   "reasonKey": "guidance",
+   "reason": [
+    "guidance to an agent: the door hands it over (tested), and ",
+    "whether the work obeys it is judged by the reviewers"
+   ]
+  },
+  {
+   "id": "skills/generation-specialist/frameworks/craft-light-setups.md",
+   "rules": 4,
+   "kinds": "social-content ugc-photo-video",
+   "words": [
+    "Read when a plan or prompt must say how a shot is lit. The ",
+    "reasoning ⏎ Models do not place lamps; they match the look ",
+    "of the words"
+   ],
+   "check": "review",
+   "reasonKey": "guidance",
+   "reason": [
+    "guidance to an agent: the door hands it over (tested), and ",
+    "whether the work obeys it is judged by the reviewers"
+   ]
+  },
+  {
+   "id": [
+    "skills/generation-specialist/frameworks/craft-shot-size-",
+    "and-lens.md"
+   ],
+   "rules": 8,
+   "kinds": "social-content ugc-photo-video",
+   "words": [
+    "Read when a plan or a prompt must choose how big the ",
+    "subject is in the ⏎ view of the human eye at a comfortable ",
+    "distance [S40218]. Models do not"
+   ],
+   "check": "review",
+   "reasonKey": "guidance",
+   "reason": [
+    "guidance to an agent: the door hands it over (tested), and ",
+    "whether the work obeys it is judged by the reviewers"
+   ]
+  },
+  {
+   "id": [
     "skills/generation-specialist/frameworks/cut-cues-and-car",
     "ry-over.md"
    ],

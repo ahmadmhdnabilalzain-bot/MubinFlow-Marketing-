@@ -5,7 +5,13 @@ token is counted as four characters unless a line says it was measured.
 
 ## What was upgraded (from git)
 
-142 commits touched the pool's map, scope, cards or door in the last day:
+98 commits touched the pool's map, scope, cards or door in the last day:
+- Camera, light, colour and cut craft: lines cited by order steps, plan craft
+  field, dry run, tests
+- wip: ingest records
+- Camera, light, colour and cut craft files for generated film (draft before
+  ingest)
+- Regenerate after the review-logo, social-calendar and merge-film merges
 - Regenerate after the web chain-e merge
 - Build parity-scroll-block: pin, sideways track, clip reveal and marquee over
   a mount's children
@@ -17,22 +23,17 @@ token is counted as four characters unless a line says it was measured.
 - Build parity-fx-block: the live 3D pieces of the shader package placeable by
   an order
 - LEDGER 4ws: Zernio for the test; HANDOVER 09:02
-- Regenerate and re-ingest after merging the base
-- LEDGER 4wr: social judged run is a package 1 order on the owner's page, one
-  piece at a time
-- LEDGER 4wq: our own site is the website judged run
-- LEDGER 4wp: no verdict before the judging lift counts; judging starts fresh
 
-Ingest journal: 280 ingests on 2026-12-20, 2026-12-21.
+Ingest journal: 282 ingests on 2026-12-20, 2026-12-21.
 
 ## What it includes
 
-4893 sources, 27382 KB.
+4893 sources, 27383 KB.
 
 | segment | sources | size |
 | --- | --- | --- |
 | rules | 30 | 265 KB |
-| craft | 1713 | 10871 KB |
+| craft | 1713 | 10872 KB |
 | taste | 93 | 292 KB |
 | studies | 2758 | 14312 KB |
 | review-bar | 239 | 1246 KB |
@@ -48,7 +49,7 @@ Ingest journal: 280 ingests on 2026-12-20, 2026-12-21.
 ## Common knowledge copied into it
 
 1776 sources (10531 KB) are common to every service and copied into this one;
-2364 (12301 KB) are shared with some services; 753 (4550 KB) are this
+2364 (12303 KB) are shared with some services; 753 (4550 KB) are this
 service's own.
 - docs/standards/judge-standards.md (146 KB)
 - skills/measurement/sources.md (124 KB)
