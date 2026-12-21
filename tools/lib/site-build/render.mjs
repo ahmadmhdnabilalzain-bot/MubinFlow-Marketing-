@@ -1,0 +1,129 @@
+// Code renders every page from the design and the signed words; the
+// same design with the Arabic words is the Arabic page.
+import fs from 'node:fs';
+import path from 'node:path';
+import { esc, isolateLatin } from './html.mjs';
+import { hero, section } from './layouts.mjs';
+import { formSection } from './form.mjs';
+import { vars } from './theme.mjs';
+import { keyOf } from './inputs.mjs';
+
+const BASE = path.join(path.dirname(new URL(import.meta.url).pathname),
+  'base.css');
+const other = (lang) => (lang === 'en' ? 'ar' : 'en');
+const hrefOf = (file) => (file === 'index.html' ? './' : file);
+
+/** The page the contact form sits on: the brief's contact page. */
+export const formPageKey = (pages) => (pages.find((p) => /contact/i
+  .test(p.name)) ?? pages.find((p) => /form|enquir/i.test(
+  `${p.action} ${p.purpose}`)))?.key;
+
+/** A copy destination as a link on this site; null when it points
+ * nowhere. */
+export function linkOf(dest, lang, ctx) {
+  const d = String(dest).trim();
+  if (/^(https?:|mailto:|tel:)/i.test(d)) return d;
+  const form = ctx.pages.find((p) => p.key === ctx.formKey);
+  if (/^#(form|contact)$/i.test(d)) return form
+    ? `${form.files[lang]}#contact` : null;
+  const page = ctx.pages.find((p) => p.key === keyOf(d.split('#')[0]));
+  return page ? hrefOf(page.files[lang]) : null;
+}
+
+/** Every call to action that points nowhere. */
+export function linkFaults(ctx) {
+  return ctx.pages.flatMap((p) => p.copy.callsToAction
+    .filter((c) => linkOf(c.destination, 'en', ctx) === null)
+    .map((c) => `website-copy page "${p.name}": the action "${c.label.en}" `
+      + `goes to "${c.destination}", which is not a page of the brief`));
+}
+
+/** The short name of a page in the menu: the brief's in English, the
+ * first part of the copy's own Arabic title in Arabic. */
+export function navLabel(page, lang) {
+  if (lang === 'en') return page.name;
+  return page.copy.seo.titleAr.split(/\s+[|–—-]\s+|[:،]\s/)[0].trim();
+}
+
+const actionsOf = (page, lang, ctx) => {
+  const links = page.copy.callsToAction.map((c, i) => `<a class="btn${
+    i ? ' alt' : ''}" href="${esc(linkOf(c.destination, lang, ctx))}">${
+    esc(c.label[lang])}</a>`);
+  return links.length ? `<div class="acts">${links.join('')}</div>` : '';
+};
+
+/** The wordmark is above the fold at every width (a hero screen is not,
+ * once a phone stacks it under the words), so it is fetched first. */
+function header(page, lang, ctx) {
+  const u = ctx.words[lang];
+  const nav = ctx.pages.filter((p) => p.key !== 'home').map((p) => `<a href="`
+    + `${p.files[lang]}"${p.key === page.key ? ' aria-current="page"' : ''}>`
+    + `${esc(navLabel(p, lang))}</a>`).join('\n');
+  const home = ctx.pages[0].files[lang];
+  const brand = ctx.mark ? `<img src="${ctx.mark.src}" width="${ctx.mark.w}" `
+    + `height="${ctx.mark.h}" alt="${esc(ctx.brand)}" fetchpriority="high">`
+    : esc(ctx.brand);
+  const o = other(lang);
+  const to = ctx.languages.includes(o) ? `<a class="lang" lang="${o}" `
+    + `hreflang="${o}" href="${hrefOf(page.files[o])}">${esc(u.other)}</a>`
+    : '';
+  return `<header class="top"><div class="wrap">\n<a class="mark" `
+    + `href="${hrefOf(home)}">${brand}</a>\n<nav class="nav" aria-label="${
+      esc(u.pages)}">\n${nav}\n</nav>\n${to}\n</div></header>`;
+}
+
+function footer(lang, ctx) {
+  const lines = ctx.pages[0].doc[lang].footer.map((t) => `<p>${esc(t)}</p>`);
+  // the wordmark is the way home; the menu names the other pages
+  const links = ctx.pages.filter((p) => p.key !== 'home').map((p) => `<a href="`
+    + `${hrefOf(p.files[lang])}">${esc(navLabel(p, lang))}</a>`);
+  return `<footer class="foot"><div class="wrap">\n<nav class="nav">${
+    links.join('\n')}</nav>\n${lines.join('\n')}\n</div></footer>`;
+}
+
+function body(page, lang, plan, ctx) {
+  const doc = page.doc[lang];
+  const acts = actionsOf(page, lang, ctx);
+  const screen = (id) => (id ? ctx.screens[id] : null);
+  const scene = page.key === 'home' ? ctx.scene : null;
+  const parts = [hero(doc.lead, { layout: plan.hero, scene, acts,
+    screen: screen(plan.heroScreen) })];
+  let flip = false;
+  doc.sections.forEach((nodes, i) => {
+    const s = plan.sections[i];
+    const own = s.layout === 'band' ? actionsOf(page, lang, ctx) : '';
+    parts.push(section(nodes, { layout: s.layout, screen: screen(s.screen),
+      acts: own, accent: ctx.theme.accent, n: i + 1, flip }));
+    if (s.layout === 'showcase') flip = !flip;
+  });
+  if (page.key === ctx.formKey) parts.push(formSection(lang, ctx.words[lang],
+    doc.sections.length + 1, '', ''));
+  return parts.join('\n');
+}
+
+const alternates = (page, ctx) => (ctx.origin && ctx.languages.length > 1
+  ? [...ctx.languages, 'x-default'].map((l) => {
+    const file = page.files[l === 'x-default' ? 'en' : l];
+    return `<link rel="alternate" hreflang="${l}" href="${ctx.origin}/${
+      file === 'index.html' ? '' : file}">`;
+  }).join('\n') : '');
+
+/** One page as a whole document. */
+export function renderPage(page, lang, plan, ctx) {
+  const seo = page.copy.seo;
+  const title = lang === 'ar' ? seo.titleAr : seo.titleEn;
+  const desc = lang === 'ar' ? seo.descriptionAr : seo.descriptionEn;
+  const css = [vars(ctx.theme), fs.readFileSync(BASE, 'utf8'),
+    ctx.systemCss, plan.css ? `.p-${page.key}{\n${plan.css}\n}` : '']
+    .filter(Boolean).join('\n');
+  const doc = `<!doctype html>\n<html lang="${lang}" dir="${lang === 'ar'
+    ? 'rtl' : 'ltr'}">\n<head>\n<meta charset="utf-8">\n<meta name=`
+    + '"viewport" content="width=device-width,initial-scale=1">\n'
+    + `<title>${esc(title)}</title>\n<meta name="description" content="${
+      esc(desc)}">\n${alternates(page, ctx)}\n<style>\n${css}\n</style>\n`
+    + `</head>\n<body class="p-${page.key}">\n<a class="skip" href="#main">${
+      esc(ctx.words[lang].skip)}</a>\n${header(page, lang, ctx)}\n`
+    + `<main id="main">\n${body(page, lang, plan, ctx)}\n</main>\n`
+    + `${footer(lang, ctx)}\n</body>\n</html>\n`;
+  return lang === 'ar' ? isolateLatin(doc) : doc;
+}

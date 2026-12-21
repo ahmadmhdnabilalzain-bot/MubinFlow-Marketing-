@@ -1,0 +1,100 @@
+// website-build for a whole site (W-SITE-BUILD, docs/plan/site-build.md):
+// pages and languages from the signed website-brief, words from
+// website-copy, one design system, a plan per page, every page gated.
+import fs from 'node:fs';
+import path from 'node:path';
+import { answerBlockFaults } from '../answer-block-gate.mjs';
+import { imageSize } from '../rules-assets.mjs';
+import { conceptText } from '../preview-prompt.mjs';
+import { originOf } from '../site-layer-spec.mjs';
+import { docOf, sitePlanOf } from './inputs.mjs';
+import { uiWords } from './ui-words.mjs';
+import { themeOf } from './theme.mjs';
+import { SYSTEM } from './design.mjs';
+import { designOf, plansOf } from './design-stage.mjs';
+import { formPageKey, linkFaults } from './render.mjs';
+import { gateRounds } from './gate-rounds.mjs';
+
+export { SYSTEM };
+const sizeOf = (file) => {
+  const buf = fs.readFileSync(file);
+  if (file.endsWith('.svg')) {
+    const box = /viewBox="[\d.]+ [\d.]+ ([\d.]+) ([\d.]+)"/.exec(
+      buf.toString());
+    return box ? { w: Math.round(+box[1]), h: Math.round(+box[2]) } : null;
+  }
+  return imageSize(buf);
+};
+
+/** The screen files by id and the wordmark, as copied into assets/. */
+function media(files, concept) {
+  const screens = {};
+  let mark = null;
+  for (const f of files) {
+    const size = sizeOf(f.file);
+    if (!size) continue;
+    const item = { src: f.to, ...size };
+    const id = path.basename(f.file).replace(/\.[a-z0-9]+$/i, '');
+    if (/wordmark|logo/i.test(id)) mark ??= item;
+    else screens[(concept.screenIds ?? []).find((s) => id === s) ?? id]
+      = item;
+  }
+  return { screens, mark };
+}
+
+/** Faults of the signed words themselves: the builder cannot change a
+ * word, so these stop the build before any seat is paid. */
+export function copyFaults(pages, checks) {
+  return pages.flatMap((p) => ['english', 'arabic'].flatMap((k) => {
+    const text = p.copy[k].split(/\n\s*-{3,}/)[0];
+    return [...answerBlockFaults(text, false), ...checks(text)]
+      .map((f) => `website-copy page "${p.name}" ${k}: ${f}`);
+  }));
+}
+
+const sceneOf = (json, theme) => {
+  const s = json?.scene ?? 'none';
+  if (s === 'shader-light') return { block: s, props: { shader:
+    'searchlight-sweep', speed: 0.5, intensity: 0.7, colour1: theme.glow,
+    colour2: theme.accent } };
+  if (s === 'env-scene') return { block: s, props: { family: 'abstract',
+    time: 'night', accent: theme.accent, rig: 'moonlit', finish: 'matte' } };
+  return null;
+};
+
+/** Builds the site into `out`. `d`: { order, concept, files: [{file, to}],
+ * out, cache, ask, check (a page's gates), textCheck (the words' gates),
+ * origin, brand, hero, board, qa, layout, harden }. */
+export async function buildSite(d) {
+  const brief = docOf(d.order, 'website-brief', d.read);
+  const copy = docOf(d.order, 'website-copy', d.read);
+  if (!brief || !copy) return { ok: false, code: 'not-connected',
+    faults: ['the order holds no filed website-brief and website-copy'] };
+  const plan = sitePlanOf(brief, copy);
+  if (plan.faults.length) return { ok: false, code: 'not-connected',
+    faults: plan.faults };
+  const { screens, mark } = media(d.files, d.concept);
+  const brand = d.brand;
+  const base = { out: d.out, pages: plan.pages, languages: plan.languages,
+    formKey: formPageKey(plan.pages), brand, screens, mark, hero: d.hero,
+    origin: d.origin ?? originOf(d.order), files: d.files.map((f) => f.to),
+    words: await uiWords(d.order.legalName ?? brand) };
+  const bad = [...linkFaults(base), ...copyFaults(plan.pages, d.textCheck)];
+  if (bad.length) return { ok: false, code: 'failed', faults: bad };
+  const c = { concept: d.concept, pages: plan.pages, board: d.board,
+    conceptText: conceptText(d.concept), screenIds: Object.keys(screens) };
+  const deps = { ask: d.ask, cache: d.cache };
+  const design = await designOf(c, plan, deps);
+  const units = [design.system, ...design.pages];
+  const cost = units.reduce((n, u) => n + u.cost, 0);
+  if (units.some((u) => u.held)) return { ok: false, code: 'not-connected',
+    held: true, cost, faults: ['review held (4ts): the drafts of the '
+      + `${units.length} design units are kept and not paid for again`] };
+  const theme = themeOf(d.concept.palette, design.systemJson);
+  const { plans, fallbacks } = plansOf(design, plan.pages, c.screenIds,
+    d.cache);
+  const state = { cost, design, fallbacks, ctx: { ...base, theme,
+    scene: sceneOf(design.systemJson, theme),
+    systemCss: design.systemJson.css ?? '', plans } };
+  return gateRounds(state, plan, c, d, deps);
+}

@@ -36,6 +36,9 @@ import { labOf } from './build-lab.mjs';
 import { assemble, assembledFaults, fileNotes }
   from './web-assemble.mjs';
 import { exportsOf, formatsOf } from './web-exports.mjs';
+import { hasSiteDocs } from './site-build/inputs.mjs';
+import { siteStep } from './site-build/step.mjs';
+import { isolateLatin } from './site-build/html.mjs';
 
 const PICTURE_FAULT = /\bpicture: /;
 const ROLE = 'web-developer';
@@ -156,6 +159,19 @@ function takeAssets(out, list = []) {
   });
 }
 
+/** A page's gates, without the one-page rules of the doctype and length:
+ * those stay in pageFaults, which a whole site's pages also pass. */
+const pageGates = (html) => [...pageFaults(html), ...banFaults(html),
+  ...termFaults(html)];
+// the words are read as a page would hold them, so a ban on a word is
+// found before any seat is paid
+const asPage = (text) => text.split('\n').filter(Boolean)
+  .map((l) => `<p>${l.replace(/^[#\-* ]+/, '')}</p>`).join('\n');
+// (Latin names in Arabic are isolated as the pages do it)
+const textGates = (text) => [...banFaults(isolateLatin(asPage(text))),
+  ...termFaults(text),
+  ...(CLAIM_WORD.test(text) ? ['a claim of compliance'] : [])];
+
 /** The maker; `deps`: { live, ask, jobsRoot, read, loop, assets (file
  * paths of the order) }. The block list is not a dep: it is in the
  * system text, once, for every seat (4vc). The model
@@ -171,9 +187,18 @@ export function buildMaker(deps = {}) {
     const c = conceptOf(ctx.order, deps.read);
     if (!c) return { ok: false, code: 'not-connected',
       message: 'website-build: the order holds no filed concept' };
+    const site = hasSiteDocs(ctx.order);
     const has = deps.live ? buildInputs(ctx.order, c, deps) : {};
     if (has.refusal) return { ok: false, code: 'not-connected',
       message: `website-build: ${has.refusal}` };
+    // a signed website-brief and its copy: the whole site, every page
+    if (site) {
+      if (!deps.live) return { ok: false, code: 'not-connected',
+        message: 'website-build: dry; live is off' };
+      return siteStep(ctx, c, deps, { check: pageGates,
+        textCheck: textGates, doc: buildDoc,
+        hero: (out, name) => copyHero(ctx.order, out, name) });
+    }
     const known = orderContext(ctx.order);
     // the client's own video export (intake `exports`): the maker is
     // told to place the scene clip, the bake makes the files
@@ -336,7 +361,8 @@ export async function buildDoc(ctx, dir, deps = {}) {
     builtFrom: [], reviews: [], openItems: [], handOff: [] },
   body: { round: { round: 1, stagingUrl: 'build/index.html',
     buildReference: { ref: `build of ${ctx.jobNumber}`, date: day },
-    pages: [{ path: '/', lang: 'en', dir: 'ltr', state: 'new' }],
+    pages: deps.pages ?? [{ path: '/', lang: 'en', dir: 'ltr',
+      state: 'new' }],
     changedSinceLastRound: na('the first round') },
   buildAndTests: { checks: [{ check: 'Page kept after the build gates',
     result: 'pass', evidence: 'doctype, language, title, one h1, answer '

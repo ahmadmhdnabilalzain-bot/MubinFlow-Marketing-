@@ -1,0 +1,108 @@
+// The website-build step's side of a whole-site build: the seat calls
+// through the loop and the meter, the order's own files, the record and
+// the build document. The design and the gates are in maker.mjs.
+import fs from 'node:fs';
+import path from 'node:path';
+import { claudeAsk } from '../claude-ask.mjs';
+import { withUsage } from '../usage.mjs';
+import { generateWith } from '../gen-loop-ports.mjs';
+import { screensOf } from '../preview-screens.mjs';
+import { wordmarkFile } from '../preview-image.mjs';
+import { dirOf, uae } from '../make-util.mjs';
+import { buildSite, SYSTEM } from './maker.mjs';
+import { workCache } from './work-cache.mjs';
+import { targets } from './compose.mjs';
+
+const ROLE = 'web-developer';
+const list = (v) => (Array.isArray(v) ? v : []);
+const pictures = (order, artifact) => list(order.records)
+  .findLast((r) => r.artifact === artifact)?.files
+  ?.filter((f) => /\.(png|jpe?g|webp)$/i.test(f) && fs.existsSync(f)) ?? [];
+
+/** The files the site shows: wordmark, the concept's screens, and the
+ * order's supporting visuals. */
+export function siteFiles(order, concept, deps) {
+  if (deps.assets) return deps.assets;
+  const mark = wordmarkFile(order, { 'brand-dir': deps.brandDir }, concept);
+  const screens = screensOf(concept, order, {}).found.map((s) => s.file);
+  return [...(mark ? [mark] : []), ...screens,
+    ...pictures(order, 'website-visuals')];
+}
+
+/** Copies the files into out/assets; [{ file, to }]. */
+function copyAssets(out, files) {
+  fs.mkdirSync(path.join(out, 'assets'), { recursive: true });
+  return files.filter((f) => fs.statSync(f).isFile()).map((f) => {
+    const to = `assets/${path.basename(f)}`;
+    fs.copyFileSync(f, path.join(out, to));
+    return { file: f, to };
+  });
+}
+
+/** One seat call through the five-step loop; a cached draft is replayed
+ * free, so a held review never pays for the draft twice. */
+export function loopAsk(ctx, deps) {
+  return async ({ task, unit, files, draft }) => {
+    const asked = async (c) => {
+      if (c.step === 'draft' && draft) return { text: draft, costUsd: 0,
+        model: c.model };
+      // `segments` are the loop's own, passed through to the ask
+      return withUsage({ job: ctx.jobNumber,
+        step: `website-build-${unit}-${c.step}`, role: ROLE,
+        service: 'website', root: deps.jobsRoot, spend: ctx.order.spend },
+      () => (deps.ask ?? claudeAsk)({ ...c, unit,
+        files: c.step === 'draft' ? [...(c.files ?? []), ...files]
+          : c.files, system: `${SYSTEM}\n\n${c.system}` }));
+    };
+    return generateWith({ id: `${ctx.jobNumber}:website-build:${unit}`,
+      kind: 'website', service: 'website', task, visual: false }, asked,
+    { config: deps.loop });
+  };
+}
+
+const boardOf = (order) => pictures(order, 'website-design').slice(0, 1)
+  .map((f) => ({ name: path.basename(f), bytes: fs.readFileSync(f) }));
+
+/** The whole-site build; the maker's result. `gates`: { check,
+ * textCheck, doc, hero }. */
+export async function siteStep(ctx, concept, deps, gates) {
+  const out = path.join(dirOf(ctx.file), 'build');
+  // an earlier round's pages never pass for this one
+  fs.rmSync(out, { recursive: true, force: true });
+  fs.mkdirSync(out, { recursive: true });
+  const brand = deps.name ?? ctx.order.brand?.name ?? concept.suite?.name
+    ?? ctx.order.client ?? 'site';
+  const started = Date.now();
+  const r = await buildSite({ order: ctx.order, concept, read: deps.read,
+    out, files: copyAssets(out, siteFiles(ctx.order, concept, deps)),
+    cache: workCache(path.join(dirOf(ctx.file), 'site-work')),
+    ask: loopAsk(ctx, deps), check: gates.check, textCheck: gates.textCheck,
+    origin: deps.origin, brand, hero: gates.hero(out, brand),
+    board: boardOf(ctx.order), qa: deps.qa, layout: deps.layout,
+    harden: deps.harden });
+  if (!r.ok) {
+    // `keep` leaves the refused pages on disk, to troubleshoot a fault
+    if (!deps.keep) fs.rmSync(out, { recursive: true, force: true });
+    return { ok: false, code: r.code, message: `website-build: the site `
+      + `is not kept: ${r.faults.slice(0, 8).join('; ')}`,
+    faults: r.faults, ...(r.cost ? { cost: r.cost } : {}) };
+  }
+  return filed(ctx, deps, gates, { r, out, concept, started });
+}
+
+async function filed(ctx, deps, gates, { r, out, concept, started }) {
+  const files = targets(r.plan).map((t) => t.file);
+  const doc = await gates.doc(ctx, out, { ...deps, pages: targets(r.plan)
+    .map((t) => ({ path: t.file === 'index.html' ? '/' : `/${t.file}`,
+      lang: t.lang, dir: t.lang === 'ar' ? 'rtl' : 'ltr', state: 'new' })) });
+  return { ...(doc ? { doc } : {}), records: [{ artifact: 'website-build',
+    role: ROLE, kind: 'make', design: concept.id,
+    model: r.record?.draftModel, round: 1, loop: r.record,
+    buildDir: path.relative(path.dirname(ctx.file), out),
+    ...(r.ctx.origin ? { origin: r.ctx.origin } : {}),
+    pages: files, fallbacks: r.fallbacks,
+    files: files.map((f) => path.relative(process.cwd(), path.join(out, f))),
+    findings: 0, points: [], returns: 0, decidedBy: null, done: true,
+    started: uae(started), finished: uae(Date.now()), costUsd: r.cost,
+    orderFileVersion: ctx.order.orderVersion ?? 1 }], cost: r.cost };
+}

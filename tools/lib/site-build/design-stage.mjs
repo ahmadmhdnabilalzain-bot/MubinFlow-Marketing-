@@ -1,0 +1,44 @@
+// The design stage of the whole-site build: the site system once, then
+// every page's plan in parallel. Only what a seat got wrong is lost: a
+// fault in its CSS alone drops the CSS and keeps the layout plan.
+import { fallbackPlan, pageTask, planFaults, systemFaults, systemTask }
+  from './design.mjs';
+import { seatDesign } from './seat-run.mjs';
+import { pool } from './gates.mjs';
+
+const cssOnly = (faults) => faults.every((f) => f.startsWith('css:'));
+
+/** A unit's usable answer: the JSON, the JSON without its CSS, or null. */
+export function usable(unit) {
+  if (!unit.faults.length) return unit.json;
+  return unit.json && cssOnly(unit.faults) ? { ...unit.json, css: '' } : null;
+}
+
+export async function designOf(c, plan, deps) {
+  const system = await seatDesign({ unit: 'system', task: systemTask(c),
+    check: systemFaults, files: c.board }, deps);
+  const systemJson = usable(system) ?? {};
+  const brief = JSON.stringify(systemJson);
+  const pages = await pool(plan.pages, 4, (page) => seatDesign({
+    unit: `page-${page.key}`,
+    task: pageTask({ ...c, system: brief }, page),
+    check: (j) => planFaults(j, page, c.screenIds) }, deps));
+  return { system, systemJson, pages };
+}
+
+/** Each page's plan: its seat's, else the plain design; why is noted. */
+export function plansOf(design, pages, screenIds, cache) {
+  const plans = {};
+  const why = {};
+  pages.forEach((p, i) => {
+    const u = design.pages[i];
+    const json = usable(u);
+    if (u.faults.length) why[p.key] = u.faults;
+    plans[p.key] = json ?? fallbackPlan(p, screenIds);
+  });
+  if (design.system.faults.length) why.system = design.system.faults;
+  cache.note('design-faults', why);
+  const fallbacks = pages.filter((p, i) => !usable(design.pages[i]))
+    .map((p) => p.key);
+  return { plans, fallbacks };
+}
