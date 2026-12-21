@@ -1,0 +1,45 @@
+Client file door, live proof: one order, five reels, four files
+start 2026-12-21T08:00:00.000Z; real tools, recorded model calls (writer, seat, picture, two fal clip calls)
+
+== the order form: the client attaches files
+Souk Mark.json: kept as "souk-mark" (lottie; {"width":200,"height":200,"fps":30,"frames":45,"seconds":1.5,"layers":2,"bytes":1637}; Supplied by the client, held by the client)
+Souk Bird.riv: kept as "souk-bird" (rive; {"bytes":411989}; Supplied by the client, held by the client)
+Souk Bottle.glb: kept as "souk-bottle" (glb; {"triangles":12,"clips":[]}; Supplied by the client, held by the client)
+Souk Promo.mp4: kept as "souk-promo" (clip; {"width":360,"height":640,"seconds":6,"bytes":582968}; Supplied by the client, held by the client)
+price-list.pdf: REFUSED: price-list.pdf: the file is none of a GLB model, a Lottie, a Rive file or a film (mp4, mov, webm)
+Too Heavy.glb: REFUSED: Too Heavy.glb: the model has 240000 triangles; a reel takes at most 200000: reduce the model and attach it again
+Too Short.mp4: REFUSED: Too Short.mp4: the clip is 2.0 s; the film models take 4 to 30 s: cut it
+
+== payment: a signed Stripe test-mode event, verified; order paid
+make step, try 1: [{"job":"social-order:o-doors","slot":"o-doors:make","state":"done"}]
+(made in 175 s)
+slot state: {"job":"social-order:o-doors","client":"souk-oud","slot":"o-doors:make","failures":0,"lastRunAt":"2026-12-21T10:00:00.000Z","state":"done","doneSlot":"o-doors:make","lastOk":"2026-12-21T10:00:00.000Z"}
+
+pieces: p1:reel:waiting p2:reel:waiting p3:reel:waiting p4:reel:waiting p5:reel:waiting
+
+== the writer was told the ids:
+'s own files (use by id; never invent one)
+- souk-mark: lottie (motion.lottie: { file: <id> })
+- souk-bird: rive (motion.rive: { file: <id>, inputs })
+- souk-bottle: glb (a 3D subject: { subject: "file", file: <id> })
+- souk-promo: clip (film: { from: <id>, mode: "restyle" | "motion", scene })
+
+== what each reel is made of, and ffprobe of the film
+p1: route=studio uses={"component":"geo-route","lottie":"file:souk-mark"} 5000 ms 1080x1920
+   ffprobe: codec_name=h264|width=1080|height=1920|nb_frames=150 | duration=5.000000
+p2: route=studio uses={"component":"geo-route","rive":"souk-bird"} 5000 ms 1080x1920
+   ffprobe: codec_name=h264|width=1080|height=1920|nb_frames=150 | duration=5.000000
+p3: route=studio uses={"component":"scene-3d"} 5000 ms 1080x1920
+   ffprobe: codec_name=h264|width=1080|height=1920|nb_frames=150 | duration=5.000000
+p4: route=clip-restyle uses={"mode":"restyle","model":"muse_video_2_0","fn":"video-to-video","seconds":6,"at":"2026-12-21T11:32:28.589Z"} 6000 ms 360x640
+   clip: {"id":"souk-promo","name":"Souk Promo.mp4","sha256":"18e12c9d7b9afc10c5f5fed79b66fdf99783bdb3eecbcc17b905bb12e9103a20","seconds":6,"rights":{"licence":"Supplied by the client","holder":"the client"}}; checks {"length":{"wantedSeconds":6,"gotSeconds":6,"within":true}}
+   ffprobe: codec_name=h264|width=360|height=640|nb_frames=144 | duration=6.000000
+p5: route=clip-restyle uses={"mode":"motion","model":"happy_wan","fn":"reference-to-video","seconds":6,"at":"2026-12-21T11:32:28.410Z"} 6000 ms 360x640
+   clip: {"id":"souk-promo","name":"Souk Promo.mp4","sha256":"18e12c9d7b9afc10c5f5fed79b66fdf99783bdb3eecbcc17b905bb12e9103a20","seconds":6,"rights":{"licence":"Supplied by the client","holder":"the client"}}; checks {"length":{"wantedSeconds":6,"gotSeconds":6,"within":true}}
+   ffprobe: codec_name=h264|width=360|height=640|nb_frames=144 | duration=6.000000
+
+== the two clip calls, planned and priced by media-gen (nothing sent)
+{"mode":"motion","ok":true,"endpoint":"alibaba/happy-wan/reference-to-video","costUsd":0.6,"uploads":["reference_video_urls (video, 582968 bytes)","reference_image_urls (image, 152 bytes)"]}
+{"mode":"restyle","ok":true,"endpoint":"meta/muse-video-2/video-to-video","costUsd":0.96,"uploads":["video_urls (video, 582968 bytes)"]}
+
+result: all five reels were made

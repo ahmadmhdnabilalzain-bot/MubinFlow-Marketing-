@@ -15,6 +15,7 @@ import { DUB_MIN, fitSeconds, LIMITS, planShots, shotPrompt }
 import { expandFilm, longRecord, spendRefusal }
   from './social-genfilm-long.mjs';
 import { retake } from './social-genfilm-takes.mjs';
+import { isRestyle, restyleFilm } from './social-genfilm-restyle.mjs';
 import { laidScore, loudened, matchLook } from './social-genfilm-finish.mjs';
 import { bedOf, beatCut, beatRecord, captioned }
   from './social-genfilm-assemble.mjs';
@@ -28,7 +29,9 @@ import { anchorsOf, extendCall, extensionRecord, settle }
 import { promptTrace } from './plan-prompt.mjs';
 
 /** `{ error }` when the order cannot be made; the film record else. */
-export async function makeGenFilm({ w, plate, id, dir, d }) {
+export async function makeGenFilm({ w, plate, id, dir, d, files }) {
+  if (isRestyle(w.film)) return restyleFilm({ film: w.film, files, plate,
+    id, dir, d });
   const ex = await expandFilm(w.film);
   if (ex.faults.length) return { error: ex.faults.join('; ') };
   try {

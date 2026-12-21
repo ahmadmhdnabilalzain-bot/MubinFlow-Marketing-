@@ -5,7 +5,8 @@
 // shot names (`assets`) and renders it; nothing here reads a file.
 import type { ShotInput } from "./schema";
 
-export const ORDER_SUBJECTS = ["bottle", "sculpture", "block", "text"];
+export const ORDER_SUBJECTS = ["bottle", "sculpture", "block", "text",
+  "file"];
 export const ORDER_FLIGHTS = ["orbit", "push", "spline", "still"];
 export const MODEL_FILES: Record<string, string> = {
   bottle: "product-bottle.glb", sculpture: "abstract-sculpture.glb",
@@ -18,6 +19,8 @@ export const MAX_ORDER_TEXT = 24;
 export interface OrderShotAsk {
   subject: string;
   text?: string | undefined;
+  /** For subject file: the client's model, as kept in the asset folder. */
+  file?: string | undefined;
   lang?: "en" | "ar" | undefined;
   flight: string;
   light: string;
@@ -34,7 +37,7 @@ export interface OrderShot {
 
 /** The reasons, in words, an ask cannot be shot; [] when it can. */
 export function orderShotRefusal(a: Pick<OrderShotAsk,
-  "subject" | "text" | "flight" | "light">): string[] {
+  "subject" | "text" | "file" | "flight" | "light">): string[] {
   const out: string[] = [];
   if (!ORDER_SUBJECTS.includes(a.subject)) {
     out.push(`subject "${a.subject}" is not one of ${ORDER_SUBJECTS
@@ -44,6 +47,9 @@ export function orderShotRefusal(a: Pick<OrderShotAsk,
     out.push(`flight "${a.flight}" is not one of ${ORDER_FLIGHTS
       .join(", ")}`);
   }
+  if (a.subject === "file") {
+    if (!a.file) out.push("subject file needs the client's model file");
+  } else if (a.file) out.push("only subject file takes a file");
   if (a.subject === "text") {
     const t = (a.text ?? "").trim();
     if (!t) out.push("subject text needs the line to extrude");
@@ -73,6 +79,10 @@ function model(a: OrderShotAsk, em: number): object {
       font: FONT_FILES[a.lang ?? "en"], licence: "OFL-1.1",
       source: "Noto fonts project", size: em, depth: em * 0.35,
       bevel: em * 0.02, direction: a.lang === "ar" ? "rtl" : "auto" };
+  }
+  if (a.subject === "file") {
+    return { kind: "glb", file: a.file, size: 18,
+      licence: "client-supplied", source: "the client's own file" };
   }
   return { kind: "glb", file: MODEL_FILES[a.subject], size: 18,
     licence: "MIT", source: "made in code by the asset pipeline" };
@@ -131,5 +141,6 @@ export function orderShot(a: OrderShotAsk): OrderShot {
       motionBlurSamples: 1, transparent: true, exposure: 0 } };
   return { shot, assets: a.subject === "text"
     ? { font: FONT_FILES[a.lang ?? "en"] }
-    : { glb: MODEL_FILES[a.subject] as string } };
+    : { glb: (a.subject === "file" ? a.file : MODEL_FILES[a.subject]) as
+      string } };
 }

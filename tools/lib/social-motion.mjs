@@ -74,7 +74,7 @@ export function buildComposition(motion, plateFile, frames = CANVAS.frames,
 
 /** The reasons, in words, a motion cannot be rendered; [] when it can.
  * Unknown component, wrong family, props the studio refuses. */
-export async function motionRefusal(motion) {
+export async function motionRefusal(motion, files) {
   if (!motion || typeof motion !== 'object') {
     return ['a reel or a story needs `motion`: { family, component, '
       + 'props }, naming one component of the studio catalogue'];
@@ -95,7 +95,7 @@ export async function motionRefusal(motion) {
     return [`the component "${component}" belongs to the family `
       + `"${def.meta.family}", not "${family}"`];
   }
-  const steps = await stepsRefusal(motion);
+  const steps = await stepsRefusal(motion, files);
   if (motion.batch) steps.push(...batchRefusal(motion.batch, props));
   if (steps.length) return steps;
   const v = await import(pkg('studio/src/validate.ts'));
@@ -191,7 +191,8 @@ export async function renderClip(comp, dir) {
  * message }` when the studio refuses or fails; the caller records it
  * and goes on. A made component (social-layers.mjs) has its frames
  * made first, in a work folder removed after. */
-export async function renderMotion({ motion, plate, id, dir, doors }) {
+export async function renderMotion({ motion, plate, id, dir, doors,
+  files }) {
   const hash = createHash('sha256').update(plate).digest('hex')
     .slice(0, 16);
   const plates = path.join(studioDir, 'assets', 'plates');
@@ -211,11 +212,12 @@ export async function renderMotion({ motion, plate, id, dir, doors }) {
     const row = motion.batch?.rows?.[0];
     const prep = await prepareMotion(row ? { ...motion, props:
       await fillProps(motion.props, row) } : motion);
-    ov = await makeOverlays(prep);
+    ov = await makeOverlays(prep, files);
     const rel = `../assets/plates/${own}.png`;
     let made;
     if (isMade(prep)) {
-      const m = await makeLayers({ motion: prep, work, doors, ctx: {
+      const m = await makeLayers({ motion: prep, work, doors, files,
+        ctx: {
         canvas: { width: CANVAS.width, height: CANVAS.height,
           fps: CANVAS.fps }, plateFile: rel, frames: CANVAS.frames } });
       if (!m.ok) return m;

@@ -126,8 +126,21 @@ export type ClientAct = { id: string; piece: string; at: string } & (
 export type SeniorAnswer = { ok: true; piece?: SocialPiece }
   | { ok: false; reasons: string[] };
 
+/** A file the client attached to the order: what was kept of it. */
+export type SocialAttached = { id: string; kind: "glb" | "lottie" | "rive"
+  | "clip"; name: string; bytes: number; sha256: string;
+  facts: Record<string, unknown>;
+  rights: { licence: string; holder: string } };
+
 export interface SocialOrderPorts {
   orders(client: string): Promise<string[]>;
+  /** The order form's door for a client's own file (a 3D model, a
+   * Lottie, a Rive file, a clip of their film): read by its bytes,
+   * refused in words, else kept with the order and named by an id the
+   * writer's reels use. Absent where the host keeps no files. */
+  attachFile?(client: string, order: string, file: { name: string;
+    bytes: Uint8Array }): Promise<{ ok: true; file: SocialAttached }
+  | { ok: false; reasons: string[] }>;
   facts(client: string, order: string): Promise<SocialFacts>;
   /** Writes the first set: all text in both languages, the pictures. */
   makeSet(client: string, order: string, count: number, at: string,

@@ -6,6 +6,7 @@ import { playLayer, type Play } from './play';
 interface Props extends Play {
   subject: string;
   text?: string;
+  file?: string;
   lang?: string;
   flight: string;
   light: string;
@@ -22,7 +23,8 @@ export const scene3d = defineComponent<Props>({
       + 'the 3D engine and this plays the frames with their alpha.',
     notFor: 'A model the list does not name; type longer than 24 '
       + 'letters; a shot that must show the brand\'s real product (a '
-      + 'supplied picture does that).',
+      + 'supplied picture does that). A client\'s own model is '
+      + 'subject "file" with its id.',
     languages: ['en', 'ar'],
     example: { from: 0, to: 59, props: { subject: 'text', text: 'Dubai',
       lang: 'en', flight: 'spline' } },
@@ -31,6 +33,8 @@ export const scene3d = defineComponent<Props>({
     p.oneOf('subject', 'What stands in the shot.', SUBJECTS_3D),
     p.str('text', 'For subject text: the line to extrude, up to 24 '
       + 'letters, one line.', { optional: true }),
+    p.str('file', 'For subject file: the id of the client\'s own GLB '
+      + 'kept with the order.', { optional: true }),
     p.oneOf('lang', 'For subject text: en or ar (Arabic keeps its '
       + 'joins).', ['en', 'ar'], 'en'),
     p.oneOf('flight', 'The camera: orbit round it, push in, spline '
@@ -46,6 +50,10 @@ export const scene3d = defineComponent<Props>({
   ],
   render: (pr, ctx) => playLayer(pr, ctx),
   check: (pr) => {
+    if (pr.subject === 'file') return pr.file ? [] : ['property "file": '
+      + 'subject "file" needs the id of the client\'s model'];
+    if (pr.file) return ['property "file": only subject "file" takes '
+      + 'a file'];
     if (pr.subject !== 'text') return pr.text ? ['property "text": only '
       + 'subject "text" takes text'] : [];
     const t = pr.text ?? '';

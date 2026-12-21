@@ -20,11 +20,27 @@ describe("an order's 3D shot", () => {
     for (const subject of ORDER_SUBJECTS) {
       for (const flight of ORDER_FLIGHTS) {
         const a = ask({ subject, flight,
-          ...(subject === "text" ? {} : { text: undefined }) });
+          ...(subject === "text" ? {} : { text: undefined }),
+          ...(subject === "file" ? { file: "client.glb" } : {}) });
         expect(orderShotRefusal(a)).toEqual([]);
         expect(() => validateShot(orderShot(a).shot)).not.toThrow();
       }
     }
+  });
+  it("takes the client's own model as subject file, by its name", () => {
+    const a = ask({ subject: "file", text: undefined, file: "mine.glb" });
+    expect(orderShotRefusal(a)).toEqual([]);
+    const s = orderShot(a);
+    expect(s.assets).toEqual({ glb: "mine.glb" });
+    expect(JSON.stringify(s.shot.objects[0]!.model)).toContain(
+      '"licence":"client-supplied"');
+    expect(() => validateShot(s.shot)).not.toThrow();
+  });
+  it("refuses subject file without a file, and a file without it", () => {
+    expect(orderShotRefusal(ask({ subject: "file", text: undefined })))
+      .toEqual(["subject file needs the client's model file"]);
+    expect(orderShotRefusal(ask({ subject: "bottle", text: undefined,
+      file: "x.glb" }))).toEqual(["only subject file takes a file"]);
   });
   it("films on a transparent ground", () => {
     expect(orderShot(ask()).shot.render?.transparent).toBe(true);

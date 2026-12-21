@@ -5279,15 +5279,19 @@
     "holds no client clip, so no order can place them."
    ],
    "gap": [
-    "Parity audit 2026-12-21: BUILT-UNREACHED..",
-    "Read: docs/plan/parity/video-a.md"
+    "Closed 2026-12-21 (gs-social-doors): a client's own clip (4 to 30 s)",
+    "is attached on the order and a reel asks film { from, mode:",
+    "\"restyle\", scene }: Muse Video 2.0 video-to-video only (4pa), price",
+    "checked against the order's cap before the call, length measured,",
+    "client rights line kept (tools/lib/social-genfilm-restyle.mjs). The",
+    "fal call is a recorded stand-in in the proof (nothing spent); the",
+    "operation is planned and priced by media-gen. Test:",
+    "tools/social-motion-files.test.mjs. The web form field that calls",
+    "the attach door is not built here."
    ],
    "unit": "parity-f-restyle",
-   "status": "open",
-   "needs": "build",
-   "needsNote": [
-    "Order holds no client clip: add a client clip door."
-   ]
+   "status": "closed-with-proof",
+   "proof": "docs/verification/gs-social-doors.txt"
   },
   {
    "id": "video-a.higgsfield.parity-t17-motion-transfer",
@@ -5307,15 +5311,17 @@
     "reference_video_urls is built in media-gen; same cause as t16."
    ],
    "gap": [
-    "Parity audit 2026-12-21: BUILT-UNREACHED..",
-    "Read: docs/plan/parity/video-a.md"
+    "Closed 2026-12-21 (gs-social-doors): the same door; film { from,",
+    "mode: \"motion\", scene } takes the clip's movement onto the piece's",
+    "picture with Happy Wan reference-to-video only (4pa), the clip as the",
+    "motion reference. The fal call is a recorded stand-in in the proof",
+    "(nothing spent); the operation is planned and priced by media-gen.",
+    "Test: tools/social-motion-files.test.mjs. The web form field that",
+    "calls the attach door is not built here."
    ],
    "unit": "parity-f-restyle",
-   "status": "open",
-   "needs": "build",
-   "needsNote": [
-    "Same cause as t16: no client clip door."
-   ]
+   "status": "closed-with-proof",
+   "proof": "docs/verification/gs-social-doors.txt"
   },
   {
    "id": "video-a.utopai.parity-t18-script-waves",
@@ -5532,15 +5538,17 @@
     "models only (3D order-shot.ts); no client file door."
    ],
    "gap": [
-    "Parity audit 2026-12-21: BUILT-UNREACHED..",
-    "Read: docs/plan/parity/video-b.md"
+    "Closed 2026-12-21 (gs-social-doors): a client's own GLB is attached",
+    "on the order (tools/lib/social-motion-files.mjs: kind by first bytes,",
+    "size and triangle budget, client rights line) and a reel names it as",
+    "scene-3d subject \"file\"; the 3D engine plays it (order-shot.ts).",
+    "Real render and test: tools/social-motion-files.test.mjs. The order",
+    "wiring's attach door keeps the file; the web form field that calls",
+    "it is not built here."
    ],
    "unit": "parity-pu-file-door",
-   "status": "open",
-   "needs": "build",
-   "needsNote": [
-    "No client file door for a GLB."
-   ]
+   "status": "closed-with-proof",
+   "proof": "docs/verification/gs-social-doors.txt"
   },
   {
    "id": "video-b.lottie.parity-t31-client-lottie",
@@ -5561,15 +5569,16 @@
     "word only (tools/lib/social-motion-steps.mjs LOTTIES)."
    ],
    "gap": [
-    "Parity audit 2026-12-21: BUILT-UNREACHED..",
-    "Read: docs/plan/parity/video-b.md"
+    "Closed 2026-12-21 (gs-social-doors): a client's own Lottie is",
+    "attached on the order (kind by first bytes, weight, frames and what",
+    "the player cannot draw checked) and a reel plays it as lottie.file",
+    "(social-motion-steps.mjs). Real render and test:",
+    "tools/social-motion-files.test.mjs. The order wiring's attach door",
+    "keeps the file; the web form field that calls it is not built here."
    ],
    "unit": "parity-pu-file-door",
-   "status": "open",
-   "needs": "build",
-   "needsNote": [
-    "No client file door for a Lottie."
-   ]
+   "status": "closed-with-proof",
+   "proof": "docs/verification/gs-social-doors.txt"
   },
   {
    "id": "video-b.rive.parity-t33-client-rive",
@@ -5590,15 +5599,15 @@
     "(RIVE_FILES birb); no client file door."
    ],
    "gap": [
-    "Parity audit 2026-12-21: BUILT-UNREACHED..",
-    "Read: docs/plan/parity/video-b.md"
+    "Closed 2026-12-21 (gs-social-doors): a client's own Rive file is",
+    "attached on the order and a reel plays it as rive.file with its",
+    "inputs (social-motion-steps.mjs). Real render and test:",
+    "tools/social-motion-files.test.mjs. The order wiring's attach door",
+    "keeps the file; the web form field that calls it is not built here."
    ],
    "unit": "parity-pu-file-door",
-   "status": "open",
-   "needs": "build",
-   "needsNote": [
-    "No client file door for a Rive file."
-   ]
+   "status": "closed-with-proof",
+   "proof": "docs/verification/gs-social-doors.txt"
   },
   {
    "id": "video-b.remotion.parity-t29b-prores-alpha",
