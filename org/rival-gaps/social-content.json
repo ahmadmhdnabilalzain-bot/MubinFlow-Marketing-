@@ -3837,7 +3837,10 @@
     "Soc-film 2026-12-21: a voice bound to the speaker was made live",
     "through fal speech inside two real orders and read back by",
     "Scribe, but the take-check figures were not filed (runs",
-    "stopped). Not closed: condition 1 needs them filed."
+    "stopped). Not closed: condition 1 needs them filed.",
+    "gap-video-voice 2026-12-21: the order now carries the voice id to",
+    "every speaking shot (stand-in run, docs/verification/",
+    "gap-video-voice.txt); the live figures are still not filed."
    ],
    "unit": "va-char-voice",
    "status": "open"
@@ -3925,7 +3928,10 @@
     "Dub audio exists but no flow re-times the mouth to it (T15).",
     "Soc-film 2026-12-21: the fal dub half ran live inside a real",
     "order (fal dubbing, USD 0.30); the mouth re-timing call did not",
-    "complete and no film was filed. Not closed."
+    "complete and no film was filed. Not closed.",
+    "gap-video-voice 2026-12-21: a failed re-timing keeps the paid dub",
+    "(free local join, labelled not re-timed); no live re-timing",
+    "has completed."
    ],
    "unit": "va-dub-relip",
    "status": "open"
@@ -4833,10 +4839,13 @@
     "before any spend and records it (docs/verification/soc-motion.txt,",
     "order o-c piece p3), but plans no call, because a client order",
     "holds no locked speaker pictures and no voice file. Needs: a place",
-    "on the order for the client's locked speaker and voice."
+    "on the order for the client's locked speaker and voice.",
+    "Closed by gap-video-voice 2026-12-21: a reel's dialogue may name",
+    "the speaker and voice; the order makes the take (stand-in run)."
    ],
    "unit": "cm-vb-dialogue-shot",
-   "status": "open"
+   "status": "closed-with-proof",
+   "proof": "docs/verification/gap-video-voice.txt"
   }
  ]
 }
