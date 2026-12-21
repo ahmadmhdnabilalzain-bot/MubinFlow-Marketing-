@@ -50,4 +50,7 @@ export const NOTES = {
     + 'alt="client words">; props.svg is that same file (filled shapes '
     + 'only: no text, gradients, masks or filters); the page gets the '
     + 'mark as a model turning on a stage. One per page',
+  'depth-relight': 'the order\'s own picture as <img src="an order '
+    + 'file" alt="client words">; "light" is point, window or tri (a '
+    + 'cone); the build writes the depth file, do not write one',
 };

@@ -14,6 +14,7 @@ import { decodeEntities } from './html-entities.mjs';
 import { bakeEmbed, bakeSequence, bakeShaderLoop } from './web-bake-gen.mjs';
 import { bakeMockupStill, MOCKUP_STILLS_MAX } from './web-bake-still.mjs';
 import { bakeMark, markCountFaults } from './web-bake-mark.mjs';
+import { bakeDepth } from './web-bake-depth.mjs';
 
 const ROOT = path.resolve(path.dirname(new URL(import.meta.url).pathname),
   '..', '..');
@@ -166,9 +167,11 @@ const attrsOf = (open) => open.replace(GONE, '');
  * A mount becomes the result (a picture) or a `baked-video` mount that
  * the runtime plays; nothing the model wrote stays as a script. */
 export async function bakeAll(html, ctx, cat) {
+  const depth = await bakeDepth(html, ctx);
+  html = depth.html;
   const mounts = parseMounts(html).filter((x) => cat.get(x.id)?.kind
     === 'bake' && !x.broken);
-  const faults = [], baked = [];
+  const faults = [], baked = [...depth.baked];
   const clips = mounts.filter((x) => x.id === 'mockup-screen-clip').length;
   if (clips > MOCKUP_BAKES_MAX) return { html, baked, faults: [`the page `
     + `places ${clips} mockup-screen-clip blocks; ${MOCKUP_BAKES_MAX} is `
