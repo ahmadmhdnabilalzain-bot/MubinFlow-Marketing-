@@ -1466,5 +1466,19 @@
   ],
   "due": "2026-12-23",
   "added": "2026-12-21"
+ },
+ {
+  "id": "4yk",
+  "grade": "partial",
+  "unit": "lead",
+  "plan": [
+   "sheet: rivals for outlook only, our bar higher (done on w-cards-1)",
+   "audit our web-block library against horizonx templates"
+  ],
+  "files": [
+   "skills/web-blocks"
+  ],
+  "due": "2026-12-23",
+  "added": "2026-12-21"
  }
 ]

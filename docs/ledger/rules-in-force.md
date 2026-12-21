@@ -1899,3 +1899,8 @@ LEDGER.md (`node tools/pool.mjs read LEDGER.md`).
 - 4yj: "a rival is a company that does a similar service ... for us, rivals are
   the top biggest companies, let's say worldwide, that will do a similar
   service. So even if we are ...
+- 4yk: rivals give a visual look at the general outlook only (what is shown
+  first, how offers are found); they are never followed, and our work is held to
+  a higher standard (3D, motion graphics, advanced design). horizonx.so is a
+  rival of our website service, not of MubinFlow's own business; our website
+  block library must equal or beat its template library.

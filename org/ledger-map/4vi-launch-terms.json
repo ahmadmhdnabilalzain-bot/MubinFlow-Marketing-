@@ -742,5 +742,14 @@
    "tools/lib/concept-sheet.mjs"
   ],
   "why": "card sheet rivals from order data (W-CARDS-1)"
+ },
+ {
+  "id": "4yk",
+  "class": "rule",
+  "grade": "partial",
+  "evidence": [
+   "tools/lib/concept-sheet.mjs"
+  ],
+  "why": "sheet line; library parity with horizonx open"
  }
 ]

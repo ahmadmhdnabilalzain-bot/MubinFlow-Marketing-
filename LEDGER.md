@@ -4390,3 +4390,21 @@ The owner's words are in
   client's site. For mubinflow.ae this replaces the rival set of
   Amendment 12 (Odoo, Zoho out): the global business-software,
   marketing-software and broker-software leaders.
+- **4yk** (2026-12-21) Owner, refining 4yj: "it doesn't mean now my
+  website need to follow Zoho or Odoo. No, but the agent will have a
+  look visually just to see ... the general outlook doesn't mean we
+  have to follow, because we have to be much better than those, and
+  that's why all our designs are having 3D animation and motion
+  graphics and advanced design techniques ... Zoho's website is the
+  same since 2 3 years ... if I do something basic ... he will never
+  recommend me to someone else." And: "Horizon ... are a rival for us
+  technically as a marketing app, because we have the service of
+  building websites ... my website will never look like Horizon.
+  However, Horizon templates are really nice. Their library is really
+  nice ... we have to build a very strong library earlier that is
+  equal or better to them." Rule: rivals give a visual look at the
+  general outlook only (what is shown first, how offers are found);
+  they are never followed, and our work is held to a higher standard
+  (3D, motion graphics, advanced design). horizonx.so is a rival of
+  our website service, not of MubinFlow's own business; our website
+  block library must equal or beat its template library.
