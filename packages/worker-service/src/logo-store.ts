@@ -61,7 +61,9 @@ export const logoFileOf = (r: ServiceRecords, client: string,
  * (the read-back); nothing is paid and nothing is made. Once. */
 export async function openLogoOrder(r: ServiceRecords, o: {
   client: string; order: string; at: string; business?: string;
-  regulated: boolean; intake?: LogoIntake }): Promise<LogoFile> {
+  regulated: boolean; intake?: LogoIntake;
+  /** When the client confirmed the brief, where the flow holds it. */
+  confirmedAt?: string }): Promise<LogoFile> {
   const was = await logoFileOf(r, o.client, o.order);
   if (was) return was;
   const file: LogoFile = { client: o.client, order: o.order,
@@ -70,12 +72,13 @@ export async function openLogoOrder(r: ServiceRecords, o: {
     ...(o.intake ? { intake: o.intake } : {}) };
   await r.put(FILE, key(o.client, o.order), file);
   const ev = logoEvents(r);
-  await ev.add(o.client, o.order, { kind: "intake" });
-  await ev.add(o.client, o.order, { kind: "brief-confirmed" });
+  const when = o.confirmedAt ? { at: o.confirmedAt } : {};
+  await ev.add(o.client, o.order, { kind: "intake", ...when });
+  await ev.add(o.client, o.order, { kind: "brief-confirmed", ...when });
   const ask = o.intake?.naming?.trim(), old = o.intake?.oldMark?.trim();
   if (ask || old) {
     await ev.add(o.client, o.order, { kind: "naming-asked",
-      rebrand: Boolean(old) });
+      rebrand: Boolean(old), ...when });
   }
   return file;
 }
@@ -88,6 +91,7 @@ export async function markLogoPaid(r: ServiceRecords, client: string,
   await r.put(FILE, key(client, order), { ...f, payment: {
     event: rec.event.id, amount: rec.event.amount,
     currency: rec.event.currency, at: rec.event.at } });
-  await logoEvents(r).add(client, order, { kind: "paid" });
+  await logoEvents(r).add(client, order,
+    { kind: "paid", at: rec.event.at });
   return true;
 }

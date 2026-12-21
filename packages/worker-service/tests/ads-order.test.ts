@@ -239,3 +239,19 @@ describe("the scheduler's rules read the ads order's own watch", () => {
     expect(ids(w, `${ORDER}/nudge`)).toEqual([]);
   });
 });
+
+describe("the dates of an order already on file", () => {
+  it("are never made up for steps passed before", async () => {
+    const r = rig();
+    linkBoth(r);
+    await r.pay();
+    await r.tick(at(1));
+    const k = `${C}/${ORDER}`;
+    const s = await r.records.get<Record<string, unknown>>("ads-order", k);
+    delete s!["done"];
+    await r.records.put("ads-order", k, s);
+    await r.tick(at(2));
+    const now = await r.records.get<{ done?: object }>("ads-order", k);
+    expect(now?.done).toBeUndefined();
+  });
+});

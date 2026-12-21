@@ -418,6 +418,42 @@
    "social-approved": [
     "You approved a post"
    ],
+   "social-briefed": [
+    "You confirmed your brief"
+   ],
+   "social-silence": [
+    "Posts approved because no answer came in time"
+   ],
+   "social-settled": [
+    "Every post of this order is approved"
+   ],
+   "logo-briefed": [
+    "You confirmed your logo brief"
+   ],
+   "logo-named": [
+    "The naming work is ready"
+   ],
+   "logo-files": [
+    "Your logo files were made"
+   ],
+   "logo-checked": [
+    "Your logo files passed our final review"
+   ],
+   "logo-delivered": [
+    "Your logo files were delivered"
+   ],
+   "ads-linked": [
+    "Your ad accounts were connected"
+   ],
+   "ads-planned": [
+    "Your ad plan was made"
+   ],
+   "ads-built": [
+    "Your campaigns were set up, paused"
+   ],
+   "ads-changed": [
+    "You asked for a change to an ad"
+   ],
    "social-delivered": [
     "Your content package was delivered"
    ],

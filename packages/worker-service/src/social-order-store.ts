@@ -20,6 +20,8 @@ export type FactsRecord = SocialFacts & { client: string; order: string;
   /** The brief the client confirmed (read back to them first). */
   brief?: { business: string; sector: string; goals: string;
     tone: string; days: string[] };
+  /** When they confirmed it; absent on an order filed without one. */
+  briefConfirmedAt?: string;
 };
 type ActRow = ClientAct & { settled?: boolean };
 
@@ -47,10 +49,13 @@ async function facts(r: ServiceRecords, c: string, o: string) {
 
 /** The client confirmed the read-back brief. */
 export async function confirmSocialBrief(r: ServiceRecords, client: string,
-  order: string, brief: NonNullable<FactsRecord["brief"]>) {
+  order: string, brief: NonNullable<FactsRecord["brief"]>,
+  at = new Date().toISOString()) {
   const f = await facts(r, client, order);
-  await r.put("social-facts", key(client, order),
-    { ...f, briefConfirmed: true, brief });
+  // a brief already confirmed keeps its date, or stays without one
+  await r.put("social-facts", key(client, order), { ...f,
+    briefConfirmed: true, brief,
+    ...(f.briefConfirmed ? {} : { briefConfirmedAt: at }) });
 }
 
 /** Whether the order was opened in these records. */

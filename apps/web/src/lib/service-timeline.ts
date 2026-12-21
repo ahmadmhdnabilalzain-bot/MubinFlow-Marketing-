@@ -26,17 +26,28 @@ const fact = (step: TimelineStep, at: string | undefined):
   TimelineFact[] => at ? [{ step, at }] : [];
 const when = (b: unknown, word: string) => b ? [word] : [];
 
+type Approved = { status: string; shownAt?: string;
+  approvedBy?: string; approvedAt?: string;
+  scripting?: { by?: string; approvedAt?: string } };
+
 export type SocialRaw = {
   facts?: { briefConfirmed?: boolean; paid?: boolean;
+    briefConfirmedAt?: string;
     payment?: { at: string } | undefined } | undefined;
-  rec?: { made?: boolean; delivered?: boolean;
-    pieces?: { status: string; shownAt?: string }[] } | undefined;
+  rec?: { made?: boolean; delivered?: boolean; allApprovedAt?: string;
+    pieces?: Approved[] } | undefined;
   acts: { kind: string; at: string }[];
   delivery?: { at: string } | undefined };
 
 const ACT: Record<string, TimelineStep> = { approve: "social-approved",
   "script-approve": "social-approved", comment: "social-changed",
   "script-edit": "social-changed" };
+
+/** Approvals nobody gave: the answer did not come in time. */
+const silent = (pieces: Approved[]) => pieces.flatMap((p) => [
+  p.approvedBy === "silence" ? p.approvedAt : undefined,
+  p.scripting?.by === "silence" ? p.scripting.approvedAt : undefined])
+  .flatMap((at) => fact("social-silence", at));
 
 export function socialView(r: SocialRaw): ServiceView {
   const pieces = r.rec?.pieces ?? [];
@@ -45,8 +56,10 @@ export function socialView(r: SocialRaw): ServiceView {
   const approved = pieces.length > 0
     && pieces.every((p) => p.status === "approved");
   return {
-    facts: [...fact("paid", r.facts?.payment?.at),
-      ...fact("social-shown", shown),
+    facts: [...fact("social-briefed", r.facts?.briefConfirmedAt),
+      ...fact("paid", r.facts?.payment?.at),
+      ...fact("social-shown", shown), ...silent(pieces),
+      ...fact("social-settled", r.rec?.allApprovedAt),
       ...r.acts.flatMap((a) => ACT[a.kind]
         ? fact(ACT[a.kind]!, a.at) : []),
       ...fact("social-delivered", r.delivery?.at)],
@@ -64,7 +77,9 @@ export type LogoRaw = { file?: { opened: string;
   events: LogoEvent[] };
 
 const LOGO_STEP: Partial<Record<LogoEvent["kind"], TimelineStep>> = {
-  "more-asked": "logo-more", picked: "logo-picked",
+  "brief-confirmed": "logo-briefed", "naming-made": "logo-named",
+  kit: "logo-files", approved: "logo-checked",
+  delivered: "logo-delivered", "more-asked": "logo-more", picked: "logo-picked",
   feedback: "logo-changed", "revision-asked": "logo-changed",
   adjusted: "logo-updated", "revision-made": "logo-updated",
   fixed: "logo-updated", accepted: "logo-accepted" };
@@ -87,8 +102,10 @@ export function logoView(r: LogoRaw): ServiceView {
     || count(e, "revision-asked") > count(e, "revision-made", "fixed");
   const kit = last(e, "kit");
   const changed = last(e, "revision-made", "fixed", "adjusted");
+  const paid = r.file?.payment?.at
+    ?? e.flatMap((x) => x.kind === "paid" && x.at ? [x.at] : [])[0];
   return {
-    facts: [...fact("paid", r.file?.payment?.at), ...facts],
+    facts: [...fact("paid", paid), ...facts],
     passed: [...when(count(e, "brief-confirmed"), "logo-brief"),
       ...when(count(e, "paid"), "paid"),
       // a kit made before the last change is rebuilt
@@ -100,7 +117,9 @@ export function logoView(r: LogoRaw): ServiceView {
 
 export type AdsRaw = { config?: { paidAt: string } | undefined;
   state?: { step: AdsStep;
-    creatives: Record<string, { shownAt?: string }>;
+    creatives: Record<string, { shownAt?: string; rounds?: number }>;
+    done?: Partial<Record<AdsStep, string>>; shownAt?: string;
+    changes?: { at: string }[];
     money?: { at: string } | undefined;
     launched: Partial<Record<string, { at: string }>> } | undefined };
 
@@ -116,10 +135,16 @@ export function adsView(r: AdsRaw): ServiceView {
     times.flatMap((t) => t ? [t] : []).sort()[0];
   const at = s?.step === "running" ? ADS_DONE.length
     : ADS_DONE.findIndex(([step]) => step === s?.step);
+  // a changed ad's own time is the change's: not the first showing
+  const shown = s?.shownAt ?? first(Object.values(s?.creatives ?? {})
+    .filter((c) => !c.rounds).map((c) => c.shownAt));
   return {
     facts: [...fact("paid", r.config?.paidAt),
-      ...fact("ads-shown", first(Object.values(s?.creatives ?? {})
-        .map((c) => c.shownAt))),
+      ...fact("ads-linked", s?.done?.link),
+      ...fact("ads-planned", s?.done?.plan),
+      ...fact("ads-shown", shown),
+      ...(s?.changes ?? []).flatMap((c) => fact("ads-changed", c.at)),
+      ...fact("ads-built", s?.done?.build),
       ...fact("ads-money", s?.money?.at),
       ...fact("ads-live", first(Object.values(s?.launched ?? {})
         .map((l) => l?.at)))],

@@ -54,7 +54,13 @@ export type AdsState = { step: AdsStep; since: string;
   retired?: AdsRetired[];
   launched: Partial<Record<AdsPlatform, { at: string }>>;
   seenActs: string[]; failures: Record<string, number>;
-  held: Record<string, string[]> };
+  held: Record<string, string[]>;
+  /** When each step was passed; only steps passed while watched. */
+  done?: Partial<Record<AdsStep, string>>;
+  /** When the ads were first shown, kept through later changes. */
+  shownAt?: string;
+  /** The changes the client asked that were taken in. */
+  changes?: { creative: string; at: string }[] };
 
 export const fresh = (at: string): AdsState => ({ step: "link", since: at,
   linked: [], asked: [], creatives: {}, reminded: [], built: {},
@@ -63,6 +69,22 @@ export const fresh = (at: string): AdsState => ({ step: "link", since: at,
 export type AdsRun = { e: JobEnv; p: AdsPorts; client: string;
   order: string; at: string; cfg: AdsConfig & { form: MarketingAdsForm };
   s: AdsState };
+
+/** Dates a step passed now: not one already behind the step the order
+ * stood at (`began`), whose time was never recorded. */
+export function markDone(s: AdsState, began: AdsStep, step: AdsStep,
+  at: string) {
+  const order: AdsStep[] = ["link", "plan", "creatives", "build",
+    "money", "launch"];
+  if (order.indexOf(step) < order.indexOf(began)) return;
+  (s.done ??= {})[step] ??= at;
+}
+
+/** A new plan is planned now, and its campaigns are not built yet. */
+export function replanned(s: AdsState, at: string) {
+  s.done = { ...s.done, plan: at };
+  delete s.done.build;
+}
 
 export const tell = (r: AdsRun, key: string, w: say.Words) =>
   queueClientMessage(r.e, { client: r.client, key:

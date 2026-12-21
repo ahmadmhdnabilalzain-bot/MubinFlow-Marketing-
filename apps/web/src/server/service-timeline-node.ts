@@ -25,9 +25,13 @@ export async function logoRaw(client: string, order: string):
 Promise<LogoRaw> {
   const r = serviceRecords();
   const k = key(client, order);
+  // an order paid before the logo jobs were wired keeps its events in
+  // the second store; the jobs' own list wins when both hold the order
+  const events = await r?.get<LogoRaw["events"]>("logo-events", k)
+    ?? await r?.get<LogoRaw["events"]>("logo-order-events", k) ?? [];
   return {
     file: await r?.get<LogoRaw["file"]>("logo-order-file", k),
-    events: await r?.get<LogoRaw["events"]>("logo-events", k) ?? [],
+    events,
   };
 }
 
