@@ -52,3 +52,13 @@ NOT BUGS (notes)
   file; no test here because no owner rule sets one.
 - tools/social-motion-files.test.mjs "render for real" fails in this
   container before and after (font IBMPlexSans-Regular.woff2 missing).
+
+RUNS AFTER THE FIXES
+- worker-service vitest (all files): 785 passed, 2 skipped; tsc clean.
+- apps/web: review-script-act + month-plan 4 passed; tsc clean.
+  The rest of the web suite was not re-run (the change is one file
+  and one constant).
+- tools: review-scriptfirst 7 + faults 3 new passed; social-script-
+  seams, social-order-seams and social-motion-files 24 run, 23 passed,
+  1 failed (font missing in this container, same before the fixes).
+- node tools/check-lines.mjs: ok.
