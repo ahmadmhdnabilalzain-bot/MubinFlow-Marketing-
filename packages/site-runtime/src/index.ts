@@ -122,3 +122,6 @@ export * as textGlyph from "./fx/text-glyph";
 
 // capc-text-cycle: scramble and typewriter text
 export * as textCycle from "./fx/text-cycle";
+
+// capc-text-marks
+export * as fxTextMarks from "./fx/text-marks";
