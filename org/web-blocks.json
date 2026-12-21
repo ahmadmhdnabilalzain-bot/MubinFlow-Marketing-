@@ -4,7 +4,7 @@
     "WEB_BLOCKS of each package. Do not edit. Text fields are",
     "lists of lines: join them with a space."
   ],
-  "count": 54,
+  "count": 69,
   "blocks": [
     {
       "id": "alpha-loop",
@@ -233,6 +233,115 @@
       ]
     },
     {
+      "id": "bg-liquid",
+      "package": "@payroll/marketing-site-runtime",
+      "family": "background",
+      "kind": "mount",
+      "mount": "mountBgLiquid",
+      "what": [
+        "A slow liquid background behind the words: metaballs or",
+        "a ferrofluid, in the brand brass."
+      ],
+      "props": {
+        "type": "object",
+        "properties": {
+          "kind": {
+            "type": "string",
+            "default": "metaballs",
+            "enum": [
+              "metaballs",
+              "ferro"
+            ]
+          },
+          "seed": {
+            "type": "integer",
+            "default": 7,
+            "minimum": 1,
+            "maximum": 99
+          }
+        },
+        "additionalProperties": false
+      },
+      "budget": {
+        "gzipBytes": 7000,
+        "frameMs": 16
+      },
+      "reducedMotion": [
+        "One poster frame, drawn once; nothing moves."
+      ],
+      "rtl": {
+        "supported": true,
+        "how": [
+          "No text; the picture is symmetric."
+        ]
+      },
+      "fallback": [
+        "The mount's own words on its own colour. Needs WebGL2;",
+        "none or a data saver keeps the still."
+      ],
+      "needs": [
+        "none"
+      ]
+    },
+    {
+      "id": "bg-retro",
+      "package": "@payroll/marketing-site-runtime",
+      "family": "background",
+      "kind": "mount",
+      "mount": "mountBgRetro",
+      "what": [
+        "A retro screen behind the words: CRT glass, a radar",
+        "scope or a dithered field that loops without a seam."
+      ],
+      "props": {
+        "type": "object",
+        "properties": {
+          "kind": {
+            "type": "string",
+            "default": "crt",
+            "enum": [
+              "crt",
+              "radar",
+              "dither"
+            ]
+          },
+          "intensity": {
+            "type": "number",
+            "default": 0.8,
+            "minimum": 0,
+            "maximum": 1
+          },
+          "cell": {
+            "type": "integer",
+            "default": 3,
+            "minimum": 2,
+            "maximum": 48
+          }
+        },
+        "additionalProperties": false
+      },
+      "budget": {
+        "gzipBytes": 5500,
+        "frameMs": 16
+      },
+      "reducedMotion": [
+        "One frozen frame at the poster angle."
+      ],
+      "rtl": {
+        "supported": true,
+        "how": [
+          "No text; the picture is symmetric."
+        ]
+      },
+      "fallback": [
+        "A CSS gradient and the mount's own words. Needs WebGL2;",
+        "none or a data saver keeps the still."
+      ],
+      "needs": [
+        "none"
+      ]
+    },
+    {
       "id": "blur-lens-effects",
       "package": "@payroll/marketing-fx-blur-lens",
       "family": "layers",
@@ -428,6 +537,89 @@
       },
       "fallback": [
         "The flat <img> in the box."
+      ],
+      "needs": [
+        "picture"
+      ]
+    },
+    {
+      "id": "cursor-image",
+      "package": "@payroll/marketing-site-runtime",
+      "family": "pictures",
+      "kind": "mount",
+      "mount": "mountImageTrail",
+      "what": [
+        "The mount's own pictures follow the pointer as a trail,",
+        "or one picture is burnt through to colour where the",
+        "pointer passes."
+      ],
+      "props": {
+        "type": "object",
+        "properties": {
+          "mode": {
+            "type": "string",
+            "default": "trail",
+            "enum": [
+              "trail",
+              "burn"
+            ]
+          },
+          "size": {
+            "type": "integer",
+            "default": 150,
+            "minimum": 60,
+            "maximum": 300
+          },
+          "life": {
+            "type": "integer",
+            "default": 900,
+            "minimum": 300,
+            "maximum": 3000
+          },
+          "cap": {
+            "type": "integer",
+            "default": 12,
+            "minimum": 1,
+            "maximum": 12
+          },
+          "veil": {
+            "type": "string",
+            "default": "halftone",
+            "enum": [
+              "halftone",
+              "dither"
+            ]
+          },
+          "cell": {
+            "type": "integer",
+            "default": 6,
+            "minimum": 2,
+            "maximum": 24
+          },
+          "radius": {
+            "type": "integer",
+            "default": 70,
+            "minimum": 20,
+            "maximum": 200
+          }
+        },
+        "additionalProperties": false
+      },
+      "budget": {
+        "gzipBytes": 4500,
+        "frameMs": 16
+      },
+      "reducedMotion": [
+        "No trail; the burn-through shows the colour picture."
+      ],
+      "rtl": {
+        "supported": true,
+        "how": [
+          "No text; pointer effects are symmetric."
+        ]
+      },
+      "fallback": [
+        "The mount's <img> files, shown as they are."
       ],
       "needs": [
         "picture"
@@ -908,6 +1100,220 @@
       ]
     },
     {
+      "id": "gallery-fx",
+      "package": "@payroll/marketing-site-runtime",
+      "family": "pictures",
+      "kind": "mount",
+      "mount": "mountGalleryFx",
+      "what": [
+        "A gallery from the mount's own children: a masonry that",
+        "reflows, pictures that open large, or accordion panels."
+      ],
+      "props": {
+        "type": "object",
+        "properties": {
+          "mode": {
+            "type": "string",
+            "default": "masonry",
+            "enum": [
+              "masonry",
+              "expand",
+              "panels"
+            ]
+          },
+          "gap": {
+            "type": "integer",
+            "default": 12,
+            "minimum": 0,
+            "maximum": 64
+          },
+          "minColumn": {
+            "type": "integer",
+            "default": 220,
+            "minimum": 120,
+            "maximum": 600
+          },
+          "maxColumns": {
+            "type": "integer",
+            "default": 4,
+            "minimum": 1,
+            "maximum": 6
+          },
+          "duration": {
+            "type": "integer",
+            "default": 320,
+            "minimum": 100,
+            "maximum": 1200
+          },
+          "single": {
+            "type": "boolean",
+            "default": true
+          }
+        },
+        "additionalProperties": false
+      },
+      "budget": {
+        "gzipBytes": 3500
+      },
+      "reducedMotion": [
+        "Items sit in place; nothing slides or grows."
+      ],
+      "rtl": {
+        "supported": true,
+        "how": [
+          "The first column and arrows follow dir."
+        ]
+      },
+      "fallback": [
+        "The children as a plain list; the pictures show."
+      ],
+      "needs": [
+        "picture"
+      ]
+    },
+    {
+      "id": "globe",
+      "package": "@payroll/marketing-site-runtime",
+      "family": "scene",
+      "kind": "mount",
+      "mount": "mountGlobe",
+      "what": [
+        "A slow globe of the UAE with the seven emirates pinned",
+        "and arcs drawn out of Dubai, behind a caption."
+      ],
+      "props": {
+        "type": "object",
+        "properties": {
+          "lang": {
+            "type": "string",
+            "default": "en",
+            "enum": [
+              "en"
+            ]
+          },
+          "labels": {
+            "type": "boolean",
+            "default": true
+          },
+          "zoom": {
+            "type": "number",
+            "default": 1,
+            "minimum": 0.5,
+            "maximum": 3
+          },
+          "tilt": {
+            "type": "number",
+            "default": 14,
+            "minimum": 0,
+            "maximum": 40
+          },
+          "sway": {
+            "type": "number",
+            "default": 4,
+            "minimum": 0,
+            "maximum": 20
+          },
+          "period": {
+            "type": "integer",
+            "default": 24000,
+            "minimum": 8000,
+            "maximum": 60000
+          }
+        },
+        "additionalProperties": false
+      },
+      "budget": {
+        "gzipBytes": 21000,
+        "frameMs": 16
+      },
+      "reducedMotion": [
+        "A flat map of the UAE, drawn once."
+      ],
+      "rtl": {
+        "supported": true,
+        "how": [
+          "Built-in words are English until gated."
+        ]
+      },
+      "fallback": [
+        "The mount's caption; no canvas keeps a flat map."
+      ],
+      "needs": [
+        "none"
+      ]
+    },
+    {
+      "id": "glow-surfaces",
+      "package": "@payroll/marketing-site-runtime",
+      "family": "interact",
+      "kind": "mount",
+      "mount": "mountSpotlight",
+      "what": [
+        "A soft spotlight or a glare band that follows the",
+        "pointer over a card; its strength is capped so the text",
+        "stays legible."
+      ],
+      "props": {
+        "type": "object",
+        "properties": {
+          "mode": {
+            "type": "string",
+            "default": "spotlight",
+            "enum": [
+              "spotlight",
+              "glare"
+            ]
+          },
+          "radius": {
+            "type": "integer",
+            "default": 220,
+            "minimum": 80,
+            "maximum": 500
+          },
+          "text": {
+            "type": "string",
+            "default": "#eef1f5",
+            "pattern": "^#[0-9a-fA-F]{6}$",
+            "minLength": 7,
+            "maxLength": 7
+          },
+          "base": {
+            "type": "string",
+            "default": "#14181f",
+            "pattern": "^#[0-9a-fA-F]{6}$",
+            "minLength": 7,
+            "maxLength": 7
+          },
+          "glow": {
+            "type": "string",
+            "default": "#c8a24a",
+            "pattern": "^#[0-9a-fA-F]{6}$",
+            "minLength": 7,
+            "maxLength": 7
+          }
+        },
+        "additionalProperties": false
+      },
+      "budget": {
+        "gzipBytes": 2500
+      },
+      "reducedMotion": [
+        "The light rests at one fixed point."
+      ],
+      "rtl": {
+        "supported": true,
+        "how": [
+          "No directional layout; text follows dir."
+        ]
+      },
+      "fallback": [
+        "The card with its words on the base colour."
+      ],
+      "needs": [
+        "none"
+      ]
+    },
+    {
       "id": "hls-film",
       "package": "@payroll/marketing-site-runtime",
       "family": "media",
@@ -1232,6 +1638,69 @@
       ]
     },
     {
+      "id": "micro-tactile",
+      "package": "@payroll/marketing-site-runtime",
+      "family": "interact",
+      "kind": "mount",
+      "mount": "mountHold",
+      "what": [
+        "A press-and-hold button or a slide-to-confirm track; the",
+        "mount's text is the label, a confirmed press opens a",
+        "page."
+      ],
+      "props": {
+        "type": "object",
+        "properties": {
+          "mode": {
+            "type": "string",
+            "default": "hold",
+            "enum": [
+              "hold",
+              "slide"
+            ]
+          },
+          "ms": {
+            "type": "integer",
+            "default": 1500,
+            "minimum": 600,
+            "maximum": 4000
+          },
+          "lang": {
+            "type": "string",
+            "default": "en",
+            "enum": [
+              "en"
+            ]
+          },
+          "href": {
+            "type": "string",
+            "default": "",
+            "pattern": "^[A-Za-z0-9_./#-]{0,200}$",
+            "maxLength": 200
+          }
+        },
+        "additionalProperties": false
+      },
+      "budget": {
+        "gzipBytes": 4000
+      },
+      "reducedMotion": [
+        "Fills at once; no sliding or spring."
+      ],
+      "rtl": {
+        "supported": true,
+        "how": [
+          "The track and fill run from the end."
+        ]
+      },
+      "fallback": [
+        "The mount's text, as a line or link."
+      ],
+      "needs": [
+        "none"
+      ]
+    },
+    {
       "id": "mockup-screen-clip",
       "package": "@payroll/marketing-mockup-screen",
       "family": "pictures",
@@ -1354,6 +1823,142 @@
       ],
       "needs": [
         "font"
+      ]
+    },
+    {
+      "id": "nav-fx",
+      "package": "@payroll/marketing-site-runtime",
+      "family": "navigation",
+      "kind": "mount",
+      "mount": "mountDock",
+      "what": [
+        "A menu effect on the mount's own <nav>: a dock that",
+        "swells under the pointer, rows that flow, or a gooey",
+        "pill."
+      ],
+      "props": {
+        "type": "object",
+        "properties": {
+          "mode": {
+            "type": "string",
+            "default": "dock",
+            "enum": [
+              "dock",
+              "flowing",
+              "gooey"
+            ]
+          },
+          "max": {
+            "type": "number",
+            "default": 1.7,
+            "minimum": 1.1,
+            "maximum": 2.2
+          },
+          "radius": {
+            "type": "number",
+            "default": 140,
+            "minimum": 60,
+            "maximum": 300
+          },
+          "repeat": {
+            "type": "integer",
+            "default": 4,
+            "minimum": 1,
+            "maximum": 8
+          },
+          "blur": {
+            "type": "number",
+            "default": 9,
+            "minimum": 2,
+            "maximum": 20
+          }
+        },
+        "additionalProperties": false
+      },
+      "budget": {
+        "gzipBytes": 3500
+      },
+      "reducedMotion": [
+        "Plain links; no swell, flow or goo."
+      ],
+      "rtl": {
+        "supported": true,
+        "how": [
+          "Arrow keys and the flow follow dir."
+        ]
+      },
+      "fallback": [
+        "The nav's own links."
+      ],
+      "needs": [
+        "none"
+      ]
+    },
+    {
+      "id": "paper-fx",
+      "package": "@payroll/marketing-site-runtime",
+      "family": "interact",
+      "kind": "mount",
+      "mount": "mountFlip",
+      "what": [
+        "A card that flips between two faces, or a card with a",
+        "perforated stub that tears off."
+      ],
+      "props": {
+        "type": "object",
+        "properties": {
+          "mode": {
+            "type": "string",
+            "default": "flip",
+            "enum": [
+              "flip",
+              "tear"
+            ]
+          },
+          "ms": {
+            "type": "integer",
+            "default": 600,
+            "minimum": 200,
+            "maximum": 1500
+          },
+          "perspective": {
+            "type": "integer",
+            "default": 1200,
+            "minimum": 400,
+            "maximum": 2400
+          },
+          "perforation": {
+            "type": "number",
+            "default": 0.25,
+            "minimum": 0.1,
+            "maximum": 0.5
+          },
+          "seed": {
+            "type": "integer",
+            "default": 7,
+            "minimum": 1,
+            "maximum": 99
+          }
+        },
+        "additionalProperties": false
+      },
+      "budget": {
+        "gzipBytes": 3500
+      },
+      "reducedMotion": [
+        "The faces swap at once; the stub is removed at once."
+      ],
+      "rtl": {
+        "supported": true,
+        "how": [
+          "The flip and the tear start from the end."
+        ]
+      },
+      "fallback": [
+        "Both faces one under the other, in plain text."
+      ],
+      "needs": [
+        "none"
       ]
     },
     {
@@ -2760,6 +3365,70 @@
       ]
     },
     {
+      "id": "site-utils",
+      "package": "@payroll/marketing-site-runtime",
+      "family": "utility",
+      "kind": "mount",
+      "mount": "mountProgress",
+      "what": [
+        "A small page utility on the mount: a reading progress",
+        "bar, a header that hides on scroll down, a share button",
+        "or squircle corners."
+      ],
+      "props": {
+        "type": "object",
+        "properties": {
+          "mode": {
+            "type": "string",
+            "default": "progress",
+            "enum": [
+              "progress",
+              "hide",
+              "share",
+              "squircle"
+            ]
+          },
+          "colour": {
+            "type": "string",
+            "default": "currentColor",
+            "pattern": "^(currentColor|#[0-9a-fA-F]{6})$",
+            "maxLength": 12
+          },
+          "height": {
+            "type": "integer",
+            "default": 3,
+            "minimum": 1,
+            "maximum": 8
+          },
+          "radius": {
+            "type": "integer",
+            "default": 28,
+            "minimum": 4,
+            "maximum": 80
+          }
+        },
+        "additionalProperties": false
+      },
+      "budget": {
+        "gzipBytes": 2500
+      },
+      "reducedMotion": [
+        "The header does not slide; the bar still tracks."
+      ],
+      "rtl": {
+        "supported": true,
+        "how": [
+          "The bar grows from the end edge."
+        ]
+      },
+      "fallback": [
+        "The mount's own words, shown as written."
+      ],
+      "needs": [
+        "none"
+      ]
+    },
+    {
       "id": "strands-hair",
       "package": "@payroll/marketing-site-runtime",
       "family": "scene",
@@ -2889,6 +3558,184 @@
       ]
     },
     {
+      "id": "text-cycle",
+      "package": "@payroll/marketing-site-runtime",
+      "family": "text",
+      "kind": "mount",
+      "mount": "mountTextCycle",
+      "what": [
+        "The mount's own words settle from scrambled letters into",
+        "the real text, once."
+      ],
+      "props": {
+        "type": "object",
+        "properties": {
+          "duration": {
+            "type": "integer",
+            "default": 900,
+            "minimum": 300,
+            "maximum": 4000
+          },
+          "order": {
+            "type": "string",
+            "default": "start",
+            "enum": [
+              "start",
+              "random"
+            ]
+          }
+        },
+        "additionalProperties": false
+      },
+      "budget": {
+        "gzipBytes": 2800
+      },
+      "reducedMotion": [
+        "The words show at once, unscrambled."
+      ],
+      "rtl": {
+        "supported": true,
+        "how": [
+          "Letters settle in reading order."
+        ]
+      },
+      "fallback": [
+        "The mount's own words."
+      ],
+      "needs": [
+        "none"
+      ]
+    },
+    {
+      "id": "text-gl",
+      "package": "@payroll/marketing-site-runtime",
+      "family": "text",
+      "kind": "mount",
+      "mount": "mountTextGl",
+      "what": [
+        "The mount's own words drawn through a shader: a warp",
+        "under the pointer, an ASCII rendering or points that",
+        "gather."
+      ],
+      "props": {
+        "type": "object",
+        "properties": {
+          "mode": {
+            "type": "string",
+            "default": "warp",
+            "enum": [
+              "warp",
+              "ascii",
+              "assemble"
+            ]
+          },
+          "cell": {
+            "type": "integer",
+            "default": 8,
+            "minimum": 4,
+            "maximum": 24
+          },
+          "maxPoints": {
+            "type": "integer",
+            "default": 3000,
+            "minimum": 500,
+            "maximum": 6000
+          }
+        },
+        "additionalProperties": false
+      },
+      "budget": {
+        "gzipBytes": 5000,
+        "frameMs": 16
+      },
+      "reducedMotion": [
+        "The plain text shows."
+      ],
+      "rtl": {
+        "supported": true,
+        "how": [
+          "The text keeps the page direction."
+        ]
+      },
+      "fallback": [
+        "The mount's own words, still selectable. Needs WebGL;",
+        "none, a data saver or reduced motion keeps the plain",
+        "text."
+      ],
+      "needs": [
+        "none"
+      ]
+    },
+    {
+      "id": "text-marks",
+      "package": "@payroll/marketing-site-runtime",
+      "family": "text",
+      "kind": "mount",
+      "mount": "markPhrase",
+      "what": [
+        "Marks phrases of the mount's own text as the page",
+        "scrolls in, or moves a focus from word to word."
+      ],
+      "props": {
+        "type": "object",
+        "properties": {
+          "mode": {
+            "type": "string",
+            "default": "mark",
+            "enum": [
+              "mark",
+              "focus"
+            ]
+          },
+          "kind": {
+            "type": "string",
+            "default": "highlight",
+            "enum": [
+              "highlight",
+              "underline"
+            ]
+          },
+          "duration": {
+            "type": "integer",
+            "default": 700,
+            "minimum": 200,
+            "maximum": 2000
+          },
+          "interval": {
+            "type": "integer",
+            "default": 1400,
+            "minimum": 400,
+            "maximum": 4000
+          },
+          "blur": {
+            "type": "number",
+            "default": 3,
+            "minimum": 0,
+            "maximum": 8
+          }
+        },
+        "additionalProperties": false
+      },
+      "budget": {
+        "gzipBytes": 3500
+      },
+      "reducedMotion": [
+        "Marks show at once; the focus rests on the first word."
+      ],
+      "rtl": {
+        "supported": true,
+        "how": [
+          "Marks follow each line from its start."
+        ]
+      },
+      "fallback": [
+        "The text with its <em> phrases."
+      ],
+      "needs": [
+        "none"
+      ]
+    },
+    {
       "id": "text-preset",
       "package": "@payroll/marketing-text-presets",
       "family": "type",
@@ -2954,6 +3801,62 @@
       },
       "fallback": [
         "The headline as plain HTML text, fully visible."
+      ],
+      "needs": [
+        "none"
+      ]
+    },
+    {
+      "id": "text-swap",
+      "package": "@payroll/marketing-site-runtime",
+      "family": "text",
+      "kind": "mount",
+      "mount": "mountRotator",
+      "what": [
+        "Phrases of the mount's own list take turns: each flips",
+        "in place, or a split-flap board changes them letter by",
+        "letter."
+      ],
+      "props": {
+        "type": "object",
+        "properties": {
+          "mode": {
+            "type": "string",
+            "default": "rotate",
+            "enum": [
+              "rotate",
+              "flap"
+            ]
+          },
+          "dwell": {
+            "type": "integer",
+            "default": 2400,
+            "minimum": 1200,
+            "maximum": 8000
+          },
+          "cols": {
+            "type": "integer",
+            "default": 12,
+            "minimum": 2,
+            "maximum": 24
+          }
+        },
+        "additionalProperties": false
+      },
+      "budget": {
+        "gzipBytes": 3500
+      },
+      "reducedMotion": [
+        "The first phrase shows; no swapping."
+      ],
+      "rtl": {
+        "supported": true,
+        "how": [
+          "The flip turns the other way in dir=rtl."
+        ]
+      },
+      "fallback": [
+        "The phrases as a plain list."
       ],
       "needs": [
         "none"
@@ -3597,6 +4500,50 @@
       ],
       "needs": [
         "video"
+      ]
+    },
+    {
+      "id": "webcam-grid",
+      "package": "@payroll/marketing-site-runtime",
+      "family": "camera",
+      "kind": "mount",
+      "mount": "mountWebcamGrid",
+      "what": [
+        "The visitor's camera drawn as a grid of squares, started",
+        "only by their own press of a button; no frame is kept or",
+        "sent."
+      ],
+      "props": {
+        "type": "object",
+        "properties": {
+          "lang": {
+            "type": "string",
+            "default": "en",
+            "enum": [
+              "en"
+            ]
+          }
+        },
+        "additionalProperties": false
+      },
+      "budget": {
+        "gzipBytes": 4500,
+        "frameMs": 16
+      },
+      "reducedMotion": [
+        "One picture is taken, then the camera stops."
+      ],
+      "rtl": {
+        "supported": true,
+        "how": [
+          "Built-in words are English until gated."
+        ]
+      },
+      "fallback": [
+        "The mount's own caption and a still picture."
+      ],
+      "needs": [
+        "none"
       ]
     }
   ]

@@ -269,7 +269,7 @@ then add the group to `org/client-arabic/gated.json`.
   AR: تذكير: هناك مادة بانتظارك. سجّل الدخول لاعتمادها أو إرسال ملاحظاتك. بعد
   {hours} ساعة من الصمت نعتمدها.
 
-### search (255 lines, waiting)
+### search (255 lines, gated)
 
 - `search.title.home-unreachable`
   EN: The home page could not be read
@@ -315,7 +315,7 @@ then add the group to `org/client-arabic/gated.json`.
   AR: أرجع 404 أو 410 حقيقيًا، أو أعد الصفحة أو حوّلها.
 - `search.title.soft-404-probe`
   EN: Any address answers 200
-  AR: أي عنوان يردّ بالرمز 200
+  AR: كل عنوان يردّ بالرمز 200
 - `search.fix.soft-404-probe`
   EN: Make unknown addresses return 404; the server hides every error.
   AR: اجعل العناوين المجهولة تُرجع 404؛ الخادم يُخفي كل الأخطاء.
@@ -432,7 +432,8 @@ then add the group to `org/client-arabic/gated.json`.
   AR: رابط canonical يشير إلى صفحة أخرى
 - `search.fix.canonical-elsewhere`
   EN: Check that each of these pages is meant to defer to its canonical.
-  AR: تأكد أن كل صفحة منها مقصود أن تُحيل إلى canonical.
+  AR: تأكّد أن كل صفحة من هذه الصفحات يُقصد بها أن تُحيل إلى رابط canonical
+  الخاص بها.
 - `search.title.noindex-home`
   EN: The home page tells search engines to skip it
   AR: الصفحة الرئيسية تطلب من محركات البحث تجاهلها
@@ -480,7 +481,7 @@ then add the group to `org/client-arabic/gated.json`.
   AR: ‏hreflang بلا رابط عودة
 - `search.fix.hreflang-no-return`
   EN: Make each language version link back to the page that links to it.
-  AR: اجعل كل نسخة لغوية تربط بالصفحة التي تربط بها.
+  AR: إذا ربطت صفحةٌ بنسخة لغوية، فاجعل تلك النسخة تربط بها أيضًا.
 - `search.title.hreflang-language-code`
   EN: hreflang codes that are wrong
   AR: رموز hreflang خاطئة
@@ -505,7 +506,8 @@ then add the group to `org/client-arabic/gated.json`.
 - `search.fix.viewport-missing`
   EN: Add <meta name="viewport" content="width=device-width,
   initial-scale=1">.
-  AR: أضف وسم viewport بعرض الجهاز وتكبير أولي 1.
+  AR: أضف وسم meta باسم viewport وقيمة content فيه width=device-width ثم فاصلة
+  ثم initial-scale=1.
 - `search.title.lang-missing`
   EN: Pages with no lang on the html element
   AR: صفحات بلا lang في عنصر html
@@ -517,7 +519,7 @@ then add the group to `org/client-arabic/gated.json`.
   AR: سكربتات أو أنماط تُحمَّل عبر http
 - `search.fix.mixed-content-active`
   EN: Load every script, style and frame over https.
-  AR: حمّل كل سكربت وأنماط وإطار عبر https.
+  AR: حمّل كل سكربت وملف أنماط وإطار عبر https.
 - `search.title.mixed-content`
   EN: Images or media loaded over http
   AR: صور أو وسائط تُحمَّل عبر http
@@ -538,7 +540,7 @@ then add the group to `org/client-arabic/gated.json`.
   AR: حدّد العرض والارتفاع حتى لا تقفز الصفحة أثناء التحميل.
 - `search.title.image-heavy`
   EN: Images over 300 KB
-  AR: صور أكبر من 300 كيلوبايت
+  AR: صور تتجاوز 300 KB
 - `search.fix.image-heavy`
   EN: Resize and compress; serve WebP or AVIF.
   AR: صغّر الحجم واضغط، وقدّم WebP أو AVIF.
@@ -583,7 +585,7 @@ then add the group to `org/client-arabic/gated.json`.
   AR: تمرير متقطع
 - `search.fix.fps-low`
   EN: Look for heavy effects and large paints (software rendering here).
-  AR: ابحث عن مؤثرات ثقيلة ومساحات رسم كبيرة.
+  AR: ابحث عن مؤثرات ثقيلة ومساحات رسم كبيرة (القياس هنا بالرسم البرمجي).
 - `search.title.console-errors`
   EN: Script errors in the console
   AR: أخطاء سكربت في وحدة التحكم
@@ -649,7 +651,7 @@ then add the group to `org/client-arabic/gated.json`.
   AR: تعذّرت قراءة robots.txt فتبقى زواحف البحث الذكية خارج الموقع
 - `search.fix.ai-robots-unreachable`
   EN: Make /robots.txt answer 200 or 404 so answer engines may read the site.
-  AR: اجعل /robots.txt يردّ بالرمز 200 أو 404 ليتمكّن محركا الإجابة من قراءة
+  AR: اجعل /robots.txt يردّ بالرمز 200 أو 404 لتتمكّن محرّكات الإجابة من قراءة
   الموقع.
 - `search.title.ai-crawler-blocked`
   EN: A smart-search crawler is blocked
@@ -666,7 +668,7 @@ then add the group to `org/client-arabic/gated.json`.
   AR: افتح الصفحات التي يجب الاقتباس منها أمام الزواحف التي تجلب للإجابات.
 - `search.title.ai-h1`
   EN: Pages without exactly one h1
-  AR: صفحات ليس فيها h1 واحد فقط
+  AR: صفحات بلا h1 أو بأكثر من h1 واحد
 - `search.fix.ai-h1`
   EN: Give each page one h1 that says what the page is about.
   AR: امنح كل صفحة h1 واحدًا يقول ما موضوعها.
@@ -717,7 +719,7 @@ then add the group to `org/client-arabic/gated.json`.
   AR: لا تاريخ في الصفحة
 - `search.fix.ai-no-date`
   EN: Show and mark up the date a page was last changed.
-  AR: أظهر تاريخ آخر تعديل للصفحة وضعه في وسم مهيكل.
+  AR: أظهر تاريخ آخر تعديل للصفحة، وأضِفه إلى البيانات المهيكلة.
 - `search.sec.technical`
   EN: Technical health
   AR: سلامة الموقع التقنية
@@ -753,7 +755,7 @@ then add the group to `org/client-arabic/gated.json`.
   AR: محرّر العربية
 - `search.set.title`
   EN: Your search and smart-answer visibility change set
-  AR: حزمة تغييرات البحث والظهور في الإجابات الذكية
+  AR: مجموعة تغييرات البحث والظهور في الإجابات الذكية
 - `search.set.lead`
   EN: Each change below is written for your site, ranked by impact, with where
   it was seen.
@@ -877,13 +879,13 @@ then add the group to `org/client-arabic/gated.json`.
   AR: اختر منطقة واحدة على الأقل.
 - `search.form.err.bad-area`
   EN: Choose up to five of the areas offered.
-  AR: اختر حتى خمس مناطق من المعروضة.
+  AR: اختر حتى خمس مناطق من المناطق المعروضة.
 - `search.form.err.no-goal`
   EN: Choose at least one goal.
   AR: اختر هدفًا واحدًا على الأقل.
 - `search.form.err.bad-goal`
   EN: Choose up to three of the goals offered.
-  AR: اختر حتى ثلاثة أهداف من المعروضة.
+  AR: اختر حتى ثلاثة أهداف من الأهداف المعروضة.
 - `search.form.err.already-filed`
   EN: This order is already set up.
   AR: تم إعداد هذا الطلب من قبل.
@@ -898,7 +900,7 @@ then add the group to `org/client-arabic/gated.json`.
   AR: الأغذية والمشروبات
 - `search.form.sector.retail`
   EN: Retail and online shops
-  AR: التجزئة والمتاجر
+  AR: التجزئة والمتاجر الإلكترونية
 - `search.form.sector.health`
   EN: Health and clinics
   AR: الصحة والعيادات
@@ -1037,7 +1039,7 @@ then add the group to `org/client-arabic/gated.json`.
 - `search.pages.goal.footfall.fix`
   EN: Show your address, a map, your opening hours, where to park and the
   nearest landmark.
-  AR: اعرض عنوانك وخريطة الموقع وساعات عملك وأماكن الوقوف وأقرب معلم.
+  AR: اعرض عنوانك وخريطة توضّح مكانك وساعات عملك وأماكن الوقوف وأقرب معلم.
 - `search.pages.goal.ai-answers.title`
   EN: A questions and answers page
   AR: صفحة أسئلة وأجوبة
@@ -1046,12 +1048,12 @@ then add the group to `org/client-arabic/gated.json`.
   plain sentence that a smart assistant can quote, and name your business in
   it.
   AR: أجب عن الأسئلة العشرة التي يطرحها العملاء أكثر من غيرها. ابدأ كل جواب
-  بجملة بسيطة يستطيع المساعد الذكي اقتباسها، واذكر اسم نشاطك فيها.
+  بجملة واضحة يستطيع المساعد الذكي اقتباسها، واذكر اسم نشاطك فيها.
 - `search.report.gsc.read`
   EN: Google Search Console, {from} to {to}: {clicks} clicks, {impressions}
   impressions, average position {position}.
-  AR: Google Search Console، من {from} إلى {to}: {clicks} نقرة و{impressions}
-  ظهور، ومتوسط الترتيب {position}.
+  AR: ‏Google Search Console، من {from} إلى {to}: النقرات {clicks}، ومرات
+  الظهور {impressions}، ومتوسط الترتيب {position}.
 - `search.report.gsc.empty`
   EN: Google Search Console, {from} to {to}: your site has not shown in any
   search yet.
@@ -1208,7 +1210,327 @@ then add the group to `org/client-arabic/gated.json`.
   درهمًا إجمالًا. تتوقف الحملات تلقائيًا عند هذا المبلغ ولا يُصرف شيء فوقه.
   الأرقام أعلاه كما تعلنها المنصات.
 
-### ads-order (9 lines, waiting)
+### micro (35 lines, waiting)
+
+- `micro.style`
+  EN: Style
+  AR: النمط
+- `micro.maximumLength`
+  EN: Maximum length
+  AR: الحد الأقصى للطول
+- `micro.showCounter`
+  EN: Show counter
+  AR: إظهار العدّاد
+- `micro.layout`
+  EN: Layout
+  AR: التخطيط
+- `micro.speedMs`
+  EN: Speed (ms)
+  AR: السرعة (مللي ثانية)
+- `micro.placement`
+  EN: Placement
+  AR: الموضع
+- `micro.delayMs`
+  EN: Delay (ms)
+  AR: التأخير (مللي ثانية)
+- `micro.pagesBesideCurrent`
+  EN: Pages beside current
+  AR: الصفحات المجاورة
+- `micro.showFirstAndLast`
+  EN: Show first and last
+  AR: إظهار الأولى والأخيرة
+- `micro.separator`
+  EN: Separator
+  AR: الفاصل
+- `micro.itemsBeforeCollapsing`
+  EN: Items before collapsing
+  AR: العناصر قبل الطيّ
+- `micro.allowSeveralOpen`
+  EN: Allow several open
+  AR: السماح بفتح أكثر من عنصر
+- `micro.firstItemOpen`
+  EN: First item open
+  AR: العنصر الأول مفتوح
+- `micro.width`
+  EN: Width
+  AR: العرض
+- `micro.closeOnBackdropClick`
+  EN: Close on backdrop click
+  AR: الإغلاق بالنقر على الخلفية
+- `micro.size`
+  EN: Size
+  AR: الحجم
+- `micro.showOnOff`
+  EN: Show On / Off
+  AR: إظهار مفعّل / متوقف
+- `micro.cornerRadius`
+  EN: Corner radius
+  AR: استدارة الزوايا
+- `micro.mixedState`
+  EN: Mixed state
+  AR: حالة مختلطة
+- `micro.minimum`
+  EN: Minimum
+  AR: الحد الأدنى
+- `micro.maximum`
+  EN: Maximum
+  AR: الحد الأقصى
+- `micro.step`
+  EN: Step
+  AR: الخطوة
+- `micro.handleSize`
+  EN: Handle size
+  AR: حجم المقبض
+- `micro.showValue`
+  EN: Show value
+  AR: إظهار القيمة
+- `micro.switch`
+  EN: Switch
+  AR: مفتاح تبديل
+- `micro.checkbox`
+  EN: Checkbox
+  AR: خانة اختيار
+- `micro.range`
+  EN: Range
+  AR: شريط مدى
+- `micro.stepper`
+  EN: Stepper
+  AR: عدّاد
+- `micro.tooltip`
+  EN: Tooltip
+  AR: تلميح
+- `micro.input`
+  EN: Input
+  AR: حقل إدخال
+- `micro.selector`
+  EN: Selector
+  AR: محدّد
+- `micro.pagination`
+  EN: Pagination
+  AR: ترقيم الصفحات
+- `micro.breadcrumb`
+  EN: Breadcrumb
+  AR: مسار التنقل
+- `micro.accordion`
+  EN: Accordion
+  AR: أكورديون
+- `micro.modal`
+  EN: Modal
+  AR: نافذة منبثقة
+
+### motion (19 lines, waiting)
+
+- `motion.dotsLoader`
+  EN: Dots loader
+  AR: مؤشر النقاط
+- `motion.barLoader`
+  EN: Bar loader
+  AR: مؤشر الشريط
+- `motion.ringLoader`
+  EN: Ring loader
+  AR: مؤشر الحلقة
+- `motion.thinkingState`
+  EN: Thinking state
+  AR: حالة التفكير
+- `motion.assistantPill`
+  EN: Assistant pill
+  AR: زر المساعد
+- `motion.orb`
+  EN: Orb
+  AR: كرة متوهجة
+- `motion.glowCard`
+  EN: Glow card
+  AR: بطاقة متوهجة
+- `motion.animatedChartBars`
+  EN: Animated chart bars
+  AR: أعمدة بيانية متحركة
+- `motion.loading`
+  EN: Loading
+  AR: جارٍ التحميل
+- `motion.thinking`
+  EN: Thinking
+  AR: جارٍ التفكير
+- `motion.askTheAssistant`
+  EN: Ask the assistant
+  AR: اسأل المساعد
+- `motion.weeklyReport`
+  EN: Weekly report
+  AR: تقرير الأسبوع
+- `motion.campaignsLive`
+  EN: 3 campaigns live
+  AR: ٣ حملات نشطة
+- `motion.enquiries`
+  EN: Enquiries
+  AR: الاستفسارات
+- `motion.day.sat`
+  EN: Sat
+  AR: السبت
+- `motion.day.sun`
+  EN: Sun
+  AR: الأحد
+- `motion.day.mon`
+  EN: Mon
+  AR: الإثنين
+- `motion.day.tue`
+  EN: Tue
+  AR: الثلاثاء
+- `motion.day.wed`
+  EN: Wed
+  AR: الأربعاء
+
+### micro-words (13 lines, waiting)
+
+- `micro-words.on`
+  EN: On
+  AR: مفعّل
+- `micro-words.off`
+  EN: Off
+  AR: متوقف
+- `micro-words.close`
+  EN: Close
+  AR: إغلاق
+- `micro-words.previous`
+  EN: Previous page
+  AR: الصفحة السابقة
+- `micro-words.next`
+  EN: Next page
+  AR: الصفحة التالية
+- `micro-words.page`
+  EN: Page
+  AR: صفحة
+- `micro-words.increase`
+  EN: Increase
+  AR: زيادة
+- `micro-words.decrease`
+  EN: Decrease
+  AR: إنقاص
+- `micro-words.pagination`
+  EN: Pagination
+  AR: التنقل بين الصفحات
+- `micro-words.breadcrumb`
+  EN: Breadcrumb
+  AR: مسار التنقل
+- `micro-words.showPath`
+  EN: Show full path
+  AR: إظهار المسار كاملاً
+- `micro-words.cancel`
+  EN: Cancel
+  AR: إلغاء
+- `micro-words.confirm`
+  EN: Confirm
+  AR: تأكيد
+
+### site-words (11 lines, waiting)
+
+- `site-words.ar-button`
+  EN: View in your space
+  AR: اعرضه في مساحتك
+- `site-words.ar-hint`
+  EN: Drag to turn the model
+  AR: اسحب لتدوير النموذج
+- `site-words.ar-loading`
+  EN: Loading the 3D view
+  AR: جارٍ تحميل العرض ثلاثي الأبعاد
+- `site-words.ar-failed`
+  EN: The 3D view could not load
+  AR: تعذّر تحميل العرض ثلاثي الأبعاد
+- `site-words.sound-on`
+  EN: Sound on
+  AR: الصوت يعمل
+- `site-words.sound-off`
+  EN: Sound off
+  AR: الصوت متوقف
+- `site-words.play-film`
+  EN: Play film
+  AR: تشغيل الفيلم
+- `site-words.loader-busy`
+  EN: Loading
+  AR: جارٍ التحميل
+- `site-words.loader-skip`
+  EN: Skip
+  AR: تخطّي
+- `site-words.loader-done`
+  EN: Loaded
+  AR: اكتمل التحميل
+- `site-words.percent-arabic`
+  EN: %
+  AR: ٪
+
+### combo (4 lines, waiting)
+
+- `combo.concept`
+  EN: Your logo and your website share one idea. Choose the concept you like:
+  it is used for both.
+  AR: شعاركم وموقعكم يشتركان في فكرة واحدة. اختاروا المفهوم الذي يعجبكم:
+  سنعتمده للإثنين.
+- `combo.fixed`
+  EN: Your concept is set: {headline}. Your logo and your website both follow
+  it.
+  AR: تم اعتماد مفهومكم: {headline}. شعاركم وموقعكم يتبعانه معاً.
+- `combo.roundsUsedLogo`
+  EN: The changes for your logo are used. Your website keeps its own changes.
+  AR: انتهت تعديلات الشعار. الموقع يحتفظ بتعديلاته الخاصة.
+- `combo.roundsUsedSite`
+  EN: The changes for your website are used. Your logo keeps its own changes.
+  AR: انتهت تعديلات الموقع. الشعار يحتفظ بتعديلاته الخاصة.
+
+### platforms (9 lines, waiting)
+
+- `platforms.meta`
+  EN: Facebook and Instagram
+  AR: Facebook وInstagram
+- `platforms.tiktok`
+  EN: TikTok
+  AR: TikTok
+- `platforms.google`
+  EN: Google
+  AR: Google
+- `platforms.snapchat`
+  EN: Snapchat
+  AR: Snapchat
+- `platforms.linkedin`
+  EN: LinkedIn
+  AR: LinkedIn
+- `platforms.x`
+  EN: X
+  AR: X
+- `platforms.pinterest`
+  EN: Pinterest
+  AR: Pinterest
+- `platforms.ads`
+  EN: your {name} ads
+  AR: إعلانات {name}
+- `platforms.adsAll`
+  EN: your ads and pages
+  AR: إعلاناتكم وصفحاتكم
+
+### site-empty (2 lines, waiting)
+
+- `site-empty.blogNone`
+  EN: There are no posts yet. New posts will appear here.
+  AR: لا توجد مقالات بعد. ستظهر المقالات الجديدة هنا.
+- `site-empty.cartNone`
+  EN: Your cart is empty.
+  AR: سلتك فارغة.
+
+### handover (2 lines, waiting)
+
+- `handover.originNeeded`
+  EN: Your website is built and ready. Before we hand it over we need the web
+  address (domain name) it will use, for example yourname.ae: it is written
+  into the files that search engines read. Please add it on your order page
+  and we will hand the site over straight after.
+  AR: موقعك الإلكتروني جاهز. قبل أن نسلّمه نحتاج إلى عنوانه على الإنترنت (اسم
+  النطاق)، مثل اسمك.ae، لأنه يُكتب في الملفات التي تقرأها محركات البحث. يُرجى
+  إضافته في صفحة طلبك وسنسلّم الموقع بعد ذلك مباشرة.
+- `handover.originInvalid`
+  EN: The address "{domain}" does not look like a domain name (for example
+  yourname.ae). Please correct it on your order page and we will hand the site
+  over straight after.
+  AR: العنوان "{domain}" لا يبدو اسم نطاق (مثل اسمك.ae). يُرجى تصحيحه في صفحة
+  طلبك وسنسلّم الموقع بعد ذلك مباشرة.
+
+### ads-order (9 lines, gated)
 
 - `ads-order.held`
   EN: We could not finish a step of your ads set-up and are fixing it. Nothing
@@ -1218,8 +1540,8 @@ then add the group to `org/client-arabic/gated.json`.
 - `ads-order.launched`
   EN: Your campaigns have started within the AED {total} you approved. They
   pause by themselves at that amount.
-  AR: بدأت حملاتكم ضمن {total} درهمًا التي وافقتم عليها. تتوقف تلقائيًا عند
-  هذا المبلغ.
+  AR: بدأت حملاتكم ضمن المبلغ الذي وافقتم عليه، وقدره {total} درهم. تتوقف
+  تلقائيًا عند هذا المبلغ.
 - `ads-order.linkAccounts`
   EN: To start, link your own ad accounts with one tap each: {links}. We never
   ask for a password.
@@ -1229,13 +1551,13 @@ then add the group to `org/client-arabic/gated.json`.
   EN: Your campaigns are built and paused. To start them, sign in and approve
   AED {total} in all, up to AED {daily} a day at most per platform. It is your
   own budget, paid to the platforms. Nothing is spent until you approve.
-  AR: حملاتكم جاهزة ومتوقفة. لبدئها ادخلوا ووافقوا على {total} درهمًا إجمالًا،
-  وبحد أقصى {daily} درهمًا يوميًا لكل منصة. هذه ميزانيتكم الخاصة وتُدفع
+  AR: حملاتكم جاهزة ومتوقفة. لبدئها سجّلوا الدخول ووافقوا على {total} درهم
+  إجمالًا، وبحد أقصى {daily} درهم يوميًا لكل منصة. هذه ميزانيتكم الخاصة وتُدفع
   للمنصات. لن يُصرف شيء قبل موافقتكم.
 - `ads-order.needForm`
   EN: Your payment is received, but your ads form is not filled in yet. Please
   fill it in, so we can start your ads service.
-  AR: وصلنا دفعكم، لكن نموذج إعلاناتكم لم يُملأ بعد. يرجى ملؤه حتى نتمكن من
+  AR: استلمنا دفعتكم، لكن نموذج إعلاناتكم لم يُملأ بعد. يرجى ملؤه حتى نتمكن من
   بدء خدمة إعلاناتكم.
 - `ads-order.notYours`
   EN: The {platform} ad account you linked is not one of your own, so we have
@@ -1246,7 +1568,7 @@ then add the group to `org/client-arabic/gated.json`.
 - `ads-order.paidAndStarting`
   EN: Your payment is received. We are setting up your ads service now and
   will ask you to link your own ad accounts.
-  AR: وصلنا دفعكم. نجهّز الآن خدمة إعلاناتكم وسنطلب منكم ربط حساباتكم
+  AR: استلمنا دفعتكم. نجهّز الآن خدمة إعلاناتكم وسنطلب منكم ربط حساباتكم
   الإعلانية الخاصة.
 - `ads-order.payFirst`
   EN: Your ads service starts once the payment is made. Nothing is started or
@@ -2226,7 +2548,7 @@ then add the group to `org/client-arabic/gated.json`.
   added and have spread.
   AR: لا تستطيع Vercel إصدار الشهادة إلا بعد إضافة سجلات DNS وانتشارها.
 
-### schedule-order (12 lines, waiting)
+### schedule-order (12 lines, gated)
 
 - `schedule-order.calendarReady`
   EN: Your posting calendar is ready: {n} posts, the first on {first}. Each
@@ -2245,10 +2567,10 @@ then add the group to `org/client-arabic/gated.json`.
   عند المبلغ كاملًا.
 - `schedule-order.campaignStopped`
   EN: Your campaign reached the AED {total} you approved and was paused.
-  AR: بلغت حملتكم {total} درهمًا التي وافقتم عليها وتم إيقافها.
+  AR: بلغت حملتكم المبلغ الذي وافقتم عليه، وهو {total} درهمًا، وأُوقفت.
 - `schedule-order.held`
   EN: The post "{id}" was not sent: {why}. We are fixing it.
-  AR: لم يُرسل المنشور "{id}": {why}. نعمل على إصلاحه.
+  AR: لم يُرسل المنشور «{id}»: {why}. نعمل على إصلاحه.
 - `schedule-order.linkAccounts`
   EN: To start, link your own accounts with one tap each: {links}. We only ask
   for the right to post.
@@ -2268,7 +2590,7 @@ then add the group to `org/client-arabic/gated.json`.
   AR: تبدأ خدمة الجدولة بعد إتمام الدفع. لن يُنشر شيء قبل ذلك.
 - `schedule-order.posted`
   EN: The post "{id}" is scheduled for {when} (Gulf time) on your own account.
-  AR: المنشور "{id}" مجدول في {when} (بتوقيت الخليج) على حسابكم.
+  AR: المنشور «{id}» مجدول في {when} (بتوقيت الخليج) على حسابكم.
 - `schedule-order.report`
   EN: Your report for {from} to {to}: {posts} posts, reach {reach},
   {engagements} engagements; reach changed by {reachChange} per cent against
@@ -2279,10 +2601,10 @@ then add the group to `org/client-arabic/gated.json`.
 - `schedule-order.silenceReminder`
   EN: The post "{id}" waits for you. If we hear nothing by {by} it goes out as
   approved. Sign in to approve it or ask for a change.
-  AR: المنشور "{id}" بانتظاركم. إن لم نسمع منكم قبل {by} سيُنشر كما هو. ادخلوا
-  للموافقة أو لطلب تعديل.
+  AR: المنشور «{id}» بانتظاركم. إن لم نسمع منكم قبل {by} فسيُنشر كما هو.
+  ادخلوا للموافقة أو لطلب تعديل.
 
-### social (42 lines, waiting)
+### social (42 lines, gated)
 
 - `social.lines.intake`
   EN: Tell us about your business and what you want to post. Your brief is
@@ -2371,7 +2693,7 @@ then add the group to `org/client-arabic/gated.json`.
 - `social.guide.schedule`
   EN: schedule.csv: every post with its day, network, folder and both
   captions, to load into any scheduling tool you use.
-  AR: schedule.csv: كل منشور مع يومه وشبكته ومجلده والنصّين، لتحميله في أي
+  AR: ‏schedule.csv: كل منشور مع يومه وشبكته ومجلده والنصّين، لتحميله في أي
   أداة جدولة تستخدمها.
 - `social.guide.steps_title`
   EN: To use a post
@@ -2396,8 +2718,8 @@ then add the group to `org/client-arabic/gated.json`.
 - `social.guide.standin`
   EN: Files whose name ends in -standin hold a labelled stand-in, not a
   finished picture; ask us to make it again.
-  AR: الملفات التي ينتهي اسمها بالرمز standin- صورة مؤقتة معلَّمة لا صورة
-  نهائية؛ اطلب منا صنعها من جديد.
+  AR: الملفات التي ينتهي اسمها بالرمز ‎-standin‎ تحمل صورة مؤقتة معلَّمة لا
+  صورة نهائية؛ اطلب منا صنعها من جديد.
 - `social.ui.title`
   EN: Your post for {day}
   AR: منشورك ليوم {day}
@@ -2452,10 +2774,10 @@ then add the group to `org/client-arabic/gated.json`.
 
 ## B. In the app messages (apps/web/src/messages/)
 
-160 lines sit in gated parts; 1282 lines sit in parts with no gate record at
+160 lines sit in gated parts; 1283 lines sit in parts with no gate record at
 all and are served as they are. Lines per part:
 
-- app: 61
+- app: 62
 - appBrief: 15
 - appConceptChat: 7
 - appConcepts: 28
@@ -2764,7 +3086,7 @@ Queued by tools/lib/arabic-scope.mjs. The English is the nearest
 English text in the same file (a reading aid, not a guarantee).
 Large site sets are gated per site, not per string.
 
-### ads order messages to clients (113 strings in 11 files)
+### ads order messages to clients (79 strings in 11 files)
 
 - `packages/worker-service/src/ads-close.ts`: 2 strings
     ask us for a new one. | تم إغلاق طلب الإعلانات، فأوقفنا كل إعلان كان يعمل.
@@ -2782,22 +3104,12 @@ Large site sets are gated per site, not per string.
     إخبارنا بما نغيّره
     approve your ad budget | الموافقة على ميزانية 
     approve your ad budget | إعلاناتكم
-- `packages/worker-service/src/ads-crisis.ts`: 29 strings
+- `packages/worker-service/src/ads-crisis.ts`: 19 strings
     never again | أسوأ
     never again | اسوأ
     never again | مقرف
     never again | فاشل
     never again | لن أعود
-    your Facebook and Instagram ads | إعلانات فيسبوك 
-    your Facebook and Instagram ads | وإنستغرام
-    your TikTok ads | إعلانات 
-    your TikTok ads | تيك توك
-    your Google ads | إعلانات جوجل
-    your Snapchat ads | إعلانات سناب شات
-    your LinkedIn ads | إعلانات لينكدإن
-    your X ads | إعلانات إكس
-    your Pinterest ads | إعلانات بنترست
-    your ads and pages | إعلاناتكم وصفحاتكم
     before anything is said in public. | يتضمن ادعاءات جدية. لا يُصرف شيء جديد
     ولا يخرج أي رد تلقائي. 
     before anything is said in public. | خطتنا الآن: صوت هادئ واحد وعبارة
@@ -2841,10 +3153,11 @@ Large site sets are gated per site, not per string.
     ولمنافسيكم الذين سمّيتموهم: 
     mentions we could find, not every mention. | إشارات عامة استطعنا إيجادها،
     وليست كل ما قيل.
-- `packages/worker-service/src/ads-order-texts.ts`: 22 strings
-    and will ask you to link your own ad accounts. | وصلنا دفعكم. نجهّز الآن
-    خدمة إعلاناتكم وسنطلب منكم ربط حساباتكم 
-    and will ask you to link your own ad accounts. | الإعلانية الخاصة.
+- `packages/worker-service/src/ads-order-texts.ts`: 16 strings
+    and will ask you to link your own ad accounts. | استلمنا دفعتكم. نجهّز
+    الآن خدمة إعلاناتكم وسنطلب منكم ربط 
+    and will ask you to link your own ad accounts. | حساباتكم الإعلانية
+    الخاصة.
     To start, link your own ad accounts with one tap each: | للبدء، اربطوا
     حساباتكم الإعلانية الخاصة بنقرة واحدة لكل حساب: 
     started or spent before then. | تبدأ خدمة الإعلانات بعد إتمام الدفع. لن
@@ -2853,26 +3166,21 @@ Large site sets are gated per site, not per string.
     approved this way: you approve it yourself. | كما عُرضت. أما المبلغ فلا
     يُعتمد بهذه الطريقة أبدًا: أنتم من 
     approved this way: you approve it yourself. | توافقون عليه.
-    Nothing is spent until you approve. | حملاتكم جاهزة ومتوقفة. لبدئها ادخلوا
-    ووافقوا على 
+    Nothing is spent until you approve. | حملاتكم جاهزة ومتوقفة. لبدئها سجّلوا
+    الدخول ووافقوا على 
     Nothing is spent until you approve. | منصة. هذه ميزانيتكم الخاصة وتُدفع
     للمنصات. لن يُصرف شيء قبل 
     Nothing is spent until you approve. | موافقتكم.
-    They pause by themselves at that amount. | تلقائيًا عند هذا المبلغ.
+    They pause by themselves at that amount. | درهم. تتوقف تلقائيًا عند هذا
+    المبلغ.
     Nothing is spent beyond what you approved. | لم نتمكن من إتمام خطوة في
     إعداد إعلاناتكم ونعمل على إصلاحها. 
     Nothing is spent beyond what you approved. | لن يُصرف شيء يتجاوز ما وافقتم
     عليه.
-    Please fill it in, so we can start your ads service. | وصلنا دفعكم، لكن
-    نموذج إعلاناتكم لم يُملأ بعد. يرجى ملؤه حتى 
-    Please fill it in, so we can start your ads service. | نتمكن من بدء خدمة
-    إعلاناتكم.
-    Facebook and Instagram | فيسبوك وإنستغرام
-    Facebook and Instagram | تيك توك
-    Facebook and Instagram | غوغل
-    Facebook and Instagram | سناب شات
-    Facebook and Instagram | لينكدإن
-    Facebook and Instagram | بنترست
+    Please fill it in, so we can start your ads service. | استلمنا دفعتكم، لكن
+    نموذج إعلاناتكم لم يُملأ بعد. يرجى ملؤه 
+    Please fill it in, so we can start your ads service. | حتى نتمكن من بدء
+    خدمة إعلاناتكم.
     link an ad account that belongs to you. | لم نستخدمه ولم يبدأ أو يُصرف
     شيء. يرجى ربط حساب إعلانات يخصكم.
 - `packages/worker-service/src/ads-preflight.ts`: 6 strings
@@ -2887,14 +3195,8 @@ Large site sets are gated per site, not per string.
     will show what works. You decide which ads to approve. | هذه نصيحة وليست
     وعداً بنتائج: القارئات آليات، وأرقامكم أنتم 
     (none) | وحدها تبيّن ما ينفع. القرار لكم في أي الإعلانات توافقون عليه.
-- `packages/worker-service/src/ads-preview.ts`: 11 strings
+- `packages/worker-service/src/ads-preview.ts`: 5 strings
     Fresh and made for you. Order | طازج ومصنوع لكم. اطلبوا اليوم.
-    (none) | ميتا
-    (none) | تيك توك
-    (none) | غوغل
-    (none) | سناب شات
-    (none) | لينكدإن
-    (none) | بينترست
     the platforms; nothing is spent until you approve it. | للموافقة على إعلان
     أو إخبارنا بما نغيّره. الميزانية ميزانيتكم 
     the platforms; nothing is spent until you approve it. | الخاصة وتُدفع
@@ -2904,13 +3206,7 @@ Large site sets are gated per site, not per string.
     new ad instead. | بدلاً منه.
 - `packages/worker-service/src/ads-replies.ts`: 1 strings
     Thank you, we are glad you wrote. | شكرا لك، يسعدنا تواصلك.
-- `packages/worker-service/src/ads-report.ts`: 13 strings
-    Facebook and Instagram | فيسبوك وإنستغرام
-    Facebook and Instagram | تيك توك
-    Facebook and Instagram | جوجل
-    Facebook and Instagram | سناب شات
-    Facebook and Instagram | لينكدإن
-    Facebook and Instagram | بنترست
+- `packages/worker-service/src/ads-report.ts`: 7 strings
     people reached | وصلنا إلى
     people reached | نقرات
     people reached | نتائج
@@ -2918,13 +3214,7 @@ Large site sets are gated per site, not per string.
     people reached | ارتفاع
     people reached | انخفاض
     show none. | حيث تغيب أرقام سابقة لا نعرض شيئاً.
-- `packages/worker-service/src/ads-run.ts`: 11 strings
-    Facebook and Instagram | فيسبوك وإنستغرام
-    Facebook and Instagram | تيك توك
-    Facebook and Instagram | جوجل
-    Facebook and Instagram | سناب شات
-    Facebook and Instagram | لينكدإن
-    Facebook and Instagram | بنترست
+- `packages/worker-service/src/ads-run.ts`: 5 strings
     They pause by themselves at that amount; nothing goes beyond it. | تتوقف
     الحملات تلقائياً عند هذا المبلغ ولا يُصرف شيء فوقه.
     you before they start again. | ميزانيتكم. نعمل على إصلاح ذلك وسنخبركم قبل
@@ -3028,7 +3318,7 @@ Large site sets are gated per site, not per string.
 - `tools/lib/watermark.mjs`: 1 strings
     (none) | مبين فلو · معاينة
 
-### notices and reminders to clients (70 strings in 5 files)
+### notices and reminders to clients (65 strings in 5 files)
 
 - `packages/notify/src/words.ts`: 28 strings
     Your team has written to you. | تصاميمك جاهزة
@@ -3073,13 +3363,7 @@ Large site sets are gated per site, not per string.
     تردّ علينا وتخبرنا بها. سيقرأ ردَّك أحد كبار 
     us. A senior member of our team will read your answer. | العاملين في
     فريقنا.
-- `packages/worker-service/src/ads-roi.ts`: 18 strings
-    Facebook and Instagram | فيسبوك وإنستغرام
-    Facebook and Instagram | تيك توك
-    Facebook and Instagram | جوجل
-    Facebook and Instagram | سناب شات
-    Facebook and Instagram | لينكدإن
-    Facebook and Instagram | بنترست
+- `packages/worker-service/src/ads-roi.ts`: 12 strings
     other places | أماكن أخرى
     (none) | عملية شراء واحدة
     (none) | استفسار واحد
@@ -3105,18 +3389,19 @@ Large site sets are gated per site, not per string.
     pick your logo | اختيار شعارك
     approve your logo kit or tell us what to change | اعتماد حقيبة شعارك أو
     إخبارنا بما نغيّره
-- `packages/worker-service/src/schedule-order-texts.ts`: 11 strings
+- `packages/worker-service/src/schedule-order-texts.ts`: 12 strings
     To start, link your own accounts with one tap each: | للبدء، اربطوا
     حساباتكم الخاصة بنقرة واحدة لكل حساب: 
     is posted before then. | تبدأ خدمة الجدولة بعد إتمام الدفع. لن يُنشر شيء
     قبل ذلك.
     Each one goes out only after you approve it. | لا يُنشر أي منها إلا بعد
     موافقتكم.
-    goes out as approved. Sign in to approve it or ask for a change. | كما هو.
-    ادخلوا للموافقة أو لطلب تعديل.
+    goes out as approved. Sign in to approve it or ask for a change. | فسيُنشر
+    كما هو. ادخلوا للموافقة أو لطلب تعديل.
     from your own ad account. Nothing is spent until you approve it. | يوميًا
     من حسابكم الإعلاني. لن يُصرف شيء قبل موافقتكم.
     approved. It stops at the full amount. | ستتوقف عند المبلغ كاملًا.
+    approved. It stops at the full amount. | وأُوقفت.
     before we started | لا توجد فترة سابقة للمقارنة
     before we started | سبقت بدايتنا
     now and will ask you to link your accounts. | وصلنا دفعكم. نجهّز الآن جدول
@@ -3228,6 +3513,40 @@ Large site sets are gated per site, not per string.
     (none) | رأس الخيمة
     (none) | الفجيرة
 
+### site effect words (21 strings in 3 files)
+
+- `packages/site-runtime/src/fx/globe/uae-map.ts`: 1 strings
+    Map of the UAE with pins and arcs between its emirates | خريطة الإمارات مع
+    دبابيس وأقواس بين إماراتها
+- `packages/site-runtime/src/fx/micro-tactile/copy.ts`: 8 strings
+    (none) | ٠١٢٣٤٥٦٧٨٩
+    Drag, use the arrow keys, or type a number | تم التأكيد
+    Drag, use the arrow keys, or type a number | تم الإلغاء، اضغط لفترة أطول
+    Drag, use the arrow keys, or type a number | استخدم مفاتيح الأسهم للوصول
+    إلى النهاية
+    Drag, use the arrow keys, or type a number | تم التأكيد
+    Drag, use the arrow keys, or type a number | مفعّل
+    Drag, use the arrow keys, or type a number | متوقف
+    Drag, use the arrow keys, or type a number | اسحب أو استخدم مفاتيح الأسهم
+    أو اكتب رقماً
+- `packages/site-runtime/src/fx/webcam-grid/texts.ts`: 12 strings
+    No camera is available. Showing a sample picture. | تشغيل الكاميرا
+    No camera is available. Showing a sample picture. | إيقاف الكاميرا
+    No camera is available. Showing a sample picture. | التقاط صورة أخرى
+    No camera is available. Showing a sample picture. | تبقى صورتك على جهازك.
+    لا يتم تسجيل أي شيء أو إرساله.
+    No camera is available. Showing a sample picture. | صورة الكاميرا مرسومة
+    على شكل شبكة من المربعات
+    No camera is available. Showing a sample picture. | صورة نموذجية مرسومة
+    على شكل شبكة من المربعات
+    No camera is available. Showing a sample picture. | تظهر صورة نموذجية.
+    الكاميرا متوقفة.
+    (none) | في انتظار ردّك في المتصفح...
+    (none) | الكاميرا قيد التشغيل.
+    (none) | تم التقاط صورة واحدة. الكاميرا متوقفة.
+    (none) | لم يتم السماح بالكاميرا. تظهر صورة نموذجية.
+    (none) | لا توجد كاميرا متاحة. تظهر صورة نموذجية.
+
 ### site templates and samples (1323 strings in 31 files)
 
 - `packages/page-templates/src/blocks-site.ts`: 11 strings
@@ -3319,7 +3638,7 @@ Large site sets are gated per site, not per string.
     كل مجلد النص بالإنجليزية 
     (caption-ar.txt), and the pictures. | (caption-en.txt) وبالعربية
     (caption-ar.txt) والصور.
-    captions, to load into any scheduling tool you use. | schedule.csv: كل
+    captions, to load into any scheduling tool you use. | ‏schedule.csv: كل
     منشور مع يومه وشبكته ومجلده والنصّين، لتحميله 
     captions, to load into any scheduling tool you use. | في أي أداة جدولة
     تستخدمها.
@@ -3333,9 +3652,9 @@ Large site sets are gated per site, not per string.
     تشاء.
     for you. | تريد منشورًا آخر؟ اطلبه من صفحة الرسائل وسنصنعه لك.
     a finished picture; ask us to make it again. | الملفات التي ينتهي اسمها
-    بالرمز standin- صورة مؤقتة معلَّمة لا صورة 
-    a finished picture; ask us to make it again. | نهائية؛ اطلب منا صنعها من
-    جديد.
+    بالرمز ‎-standin‎ تحمل صورة مؤقتة 
+    a finished picture; ask us to make it again. | معلَّمة لا صورة نهائية؛
+    اطلب منا صنعها من جديد.
     Your post for {day} | منشورك ليوم {day}
     Caption in English | النص بالإنجليزية
     Caption in Arabic | النص بالعربية
