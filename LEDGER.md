@@ -4195,3 +4195,15 @@ The owner's words are in
   never its scope; a feature of one product is never claimed for the
   family. Code refuses a concept that rests on one product. Concepts
   3 to 5 are remade under the rule; 1 and 2 stand.
+- **4xs** (2026-12-21) Owner, widening 4xr: "I understand the priority
+  if it's gonna be about like some products are popping more than the
+  others ... but ignoring them totally, that's not priority anymore.
+  This has become a selection. And the brief, everything in the brief
+  has to be included, whether it's me or any other client. This is
+  logically wrong and it should change." Rule, for every client and
+  every service: each concept carries every item the signed brief
+  lists. A brief priority sets emphasis (size, order, space), never
+  scope; a concept that leaves out a brief item is refused in code
+  before review. Distinctness comes from angle, look and structure,
+  never from dropping brief items. Supersedes the one-statement-per-
+  concept split in the concept council.

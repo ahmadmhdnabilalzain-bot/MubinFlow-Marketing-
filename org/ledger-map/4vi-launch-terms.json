@@ -580,5 +580,14 @@
    "tools/lib/visual-flow-council.mjs"
   ],
   "why": "whole-offer check in the concept door (W-OWN-SITE-3)"
+ },
+ {
+  "id": "4xs",
+  "class": "rule",
+  "grade": "partial",
+  "evidence": [
+   "tools/lib/visual-flow-council.mjs"
+  ],
+  "why": "brief-coverage check for every concept, all services (W-OWN-SITE-3)"
  }
 ]
