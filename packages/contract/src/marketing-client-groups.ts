@@ -148,6 +148,8 @@ import gAppFinish from
   "../../../org/client-arabic/groups/app-finish.json";
 import gAppOrders from
   "../../../org/client-arabic/groups/app-orders.json";
+import gSearchPlacements from
+  "../../../org/client-arabic/groups/search-placements.json";
 
 type Group = Readonly<Record<string, string | readonly string[]>>;
 type File = { readonly en: Group; readonly ar: Group };
@@ -209,6 +211,7 @@ const FILES: Readonly<Record<string, File>> = {
   "services": gServices,
   "setup-choices": gSetupChoices,
   "expectation": gExpectation,
+  "search-placements": gSearchPlacements,
   "sectors": gSectors,
   "cities": gCities,
   "occasions": gOccasions,
