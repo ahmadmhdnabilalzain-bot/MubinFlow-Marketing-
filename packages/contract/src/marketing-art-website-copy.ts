@@ -49,6 +49,8 @@ const Page = z.strictObject({
     destination: text(1, 300),
   }), { min: 1 }),
   seo: Seo,
+  /** A legal page with no Arabic original: linked, never translated. */
+  englishOnly: z.literal(true).optional(),
   evidence: z.array(text(1, 40)),
 });
 
@@ -77,9 +79,13 @@ function checkPages(b: Body, ctx: z.RefinementCtx) {
       ctx.addIssue({ code: "custom", path: ["pages", i, "arabic"],
         message: "the Arabic text is written in Arabic script" });
     }
-    if (ARABIC.test(p.english)) {
+    if (!LEGAL_PATH.test(p.path) && ARABIC.test(p.english)) {
       ctx.addIssue({ code: "custom", path: ["pages", i, "english"],
         message: "the English text holds no Arabic script" });
+    }
+    if (p.englishOnly && !LEGAL_PATH.test(p.path)) {
+      ctx.addIssue({ code: "custom", path: ["pages", i, "englishOnly"],
+        message: "only a legal page is published in English alone" });
     }
     for (const k of ["english", "arabic", "gloss"] as const) {
       if (!LEGAL_PATH.test(p.path) && p[k].length > PAGE_MAX) {
