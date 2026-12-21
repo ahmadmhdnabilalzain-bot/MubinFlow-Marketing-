@@ -211,7 +211,7 @@ async function judge(w, order, base, deps, c) {
 
 /** How many revisions each kind of fault gets (4mq, am-18): a gate fault
  * one, a review's changes two. */
-const REVISIONS = { gate: 1, review: 2 };
+const REVISIONS = { gate: 3, review: 2 };
 
 /** The maker's runs and the reviews, over the product store. A third
  * review that still asks for changes, or a second gate fault, is a
@@ -225,7 +225,7 @@ async function loop(w, order, life, base, deps, c) {
     (life.after ?? 0) + 1, c.distinctRel, c.directions);
   let next = c.doc ? null : start;
   const spent = { gate: 0, review: 0 };
-  for (let n = 0; n < 5; n++) {
+  for (let n = 0; n < 8; n++) {
     if (next) {
       const r = await runOne(w, ART, life, next, c.doc, base, deps);
       runs.push(r);
