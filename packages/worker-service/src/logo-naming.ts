@@ -8,6 +8,7 @@
 // checks what came back through the owner-terms gate, and lays the two
 // pages out for the kit's `strategy/` folder. Nothing here calls a tool.
 import { marketingOwnerTermFaults } from "@payroll/marketing/marketing";
+import barred from "../../../org/client-arabic/barred-words.json";
 import type { LogoFile } from "./logo-store";
 
 export const NAME_COUNT = 10;
@@ -33,13 +34,7 @@ const hasAr = (t: string) => held || ARABIC.test(t);
 // a claim about a domain, a registration or a price: never in a name
 const BARRED = new RegExp([String.raw`\.(com|ae|net|org|co)\b`,
   String.raw`\b(domains?|availab\w*|trademark|registered|AED|USD)\b`,
-  [
-    "\u0646\u0637\u0627\u0642",
-    "\u062f\u0648\u0645\u064a\u0646",
-    "\u0645\u062a\u0627\u062d",
-    "\u0645\u062a\u0648\u0641\u0631",
-    "\u062f\u0631\u0647\u0645",
-  ].join("|")].join("|"), "i");
+  barred.ar.join("|")].join("|"), "i");
 
 /** The brief's naming lines, or null: no line, no step. */
 export function namingBriefOf(f: LogoFile | undefined): NamingBrief | null {
