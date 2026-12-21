@@ -133,3 +133,4 @@ export {
 export * as navFx from "./fx/nav-fx";
 // capc-micro-tactile
 export * as microTactile from "./fx/micro-tactile";
+export * as fxTextSwap from "./fx/text-swap";
