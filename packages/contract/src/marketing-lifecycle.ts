@@ -375,9 +375,17 @@ export const MARKETING_LIFECYCLE = {
     releasedBy: "client",
     feeds: [],
   },
-  proposal: {
+  "proposal-draft": {
     stage: "onboarding",
     needs: [],
+    cadence: "once",
+    clientApproval: "none",
+    release: false,
+    feeds: [],
+  },
+  proposal: {
+    stage: "onboarding",
+    needs: [{ artifact: "cost-model", status: "signed-off" }],
     cadence: "once",
     clientApproval: "always",
     release: true,
@@ -398,7 +406,7 @@ export const MARKETING_LIFECYCLE = {
     needs: [],
     needsWhen: [
       {
-        artifact: "proposal",
+        artifact: "proposal-draft",
         status: "draft",
         when: "the client came by a proposal",
         whenId: "came-by-proposal",
@@ -823,7 +831,7 @@ export const MARKETING_LIFECYCLE = {
     stage: "planning",
     needs: [
       { artifact: "client-brief", status: "signed-off" },
-      { artifact: "proposal", status: "draft" },
+      { artifact: "proposal-draft", status: "draft" },
       { artifact: "marketing-strategy", status: "signed-off" },
     ],
     cadence: "on-event",
@@ -834,7 +842,7 @@ export const MARKETING_LIFECYCLE = {
   "request-routing": {
     stage: "planning",
     needs: [
-      { artifact: "proposal", status: "draft" },
+      { artifact: "proposal-draft", status: "draft" },
       { artifact: "roadmap-90d", status: "signed-off" },
       { artifact: "work-request", status: "draft" },
     ],
@@ -1806,7 +1814,7 @@ export const MARKETING_ORDER = {
   onboarding: [
     "client-brief",
     "security-questionnaire-answers",
-    "proposal",
+    "proposal-draft",
     "access-checklist",
     "onboarding-pack",
     "assessment-social",
@@ -1820,6 +1828,7 @@ export const MARKETING_ORDER = {
     "assessment-website",
     "win-plan",
     "cost-model",
+    "proposal",
     "agency-recommendation",
     "resource-confirmation",
     "logo-brief",

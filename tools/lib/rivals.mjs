@@ -15,7 +15,9 @@ const STUDY = ['whoLeads', 'whyTheyWin', 'engagement',
 export const EMIRATES = ['abu-dhabi', 'dubai', 'sharjah', 'ajman',
   'umm-al-quwain', 'ras-al-khaimah', 'fujairah'];
 
-const text = (v) => typeof v === 'string' && v.trim() !== '';
+// A text is a string, or a list of strings (lines kept under 80).
+const text = (v) => (Array.isArray(v) ? v.length > 0 && v.every(text)
+  : typeof v === 'string' && v.trim() !== '');
 
 function accountProblems(at, accounts) {
   const out = [];
@@ -86,7 +88,9 @@ function entryProblems(e, root, now) {
   }
   const out = [...where, ...accountProblems(at, accounts),
     ...studyProblems(at, e.study)];
-  if (e.signedBy !== root.signedBy) {
+  // Unsigned is allowed: the strategist's review comes later (4vx).
+  // A signature that is given must be the real signer's.
+  if (e.signedBy !== null && e.signedBy !== root.signedBy) {
     out.push(`${at}: signedBy must be ${root.signedBy}`);
   }
   return [...out, ...freshProblems(at, e, root, now)];
@@ -113,4 +117,13 @@ export function checkRivals(file, now = Date.now()) {
     out.push(...entryProblems(e, file, now));
   }
   return out;
+}
+
+/** Entries read but not yet signed: a notice, never a failure. */
+export function awaitingSignOff(file) {
+  return (file.categories ?? [])
+    .filter((e) => e.pending === undefined && e.signedBy === null)
+    .map((e) => `category-rivals ${e.category}${
+      e.emirate ? ` (${e.emirate})` : ''}: awaiting ${file.signedBy} `
+      + 'sign-off');
 }

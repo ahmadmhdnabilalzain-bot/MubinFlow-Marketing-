@@ -281,9 +281,9 @@ test('4gw: the allowed files each say why', () => {
 });
 
 // ---- 4ev: open-source skills are adopted across every group, not one.
-// Groups holding none on 2026-12-20; a group may leave the list by
-// adopting a vetted skill, none may join it, and the list is the debt.
-const UNADOPTED = ['leadership', 'operations', 'performance'];
+// Groups holding none: a group may leave the list by adopting a vetted
+// skill, none may join it. Cleared on 2026-12-21: every group holds one.
+const UNADOPTED = [];
 
 /** Groups of the org none of whose agents holds an external skill. */
 export function groupsWithoutExternal(agents, skills) {

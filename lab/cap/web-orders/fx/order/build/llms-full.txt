@@ -1,6 +1,6 @@
 # Noor Print Studio
 
-> Noor Print Studio is a risograph and letterpress print studio in Sharjah, Industrial Area 4. It prints posters, cards and zines for local makers, and
+> Noor Print Studio is a risograph and letterpress studio in Sharjah, Industrial Area 4. We print posters, cards and zines for makers across Dubai, Sharjah
 
 Last updated: 2026-12-21
 
@@ -10,4 +10,4 @@ Last updated: 2026-12-21
 
 ## Pages
 
-- [Noor Print Studio | Hand-pulled prints in Sharjah](https://noor-print.example/): Noor Print Studio is a risograph and letterpress print studio in Sharjah, Industrial Area 4. It prints posters, cards and zines for local makers, and
+- [Noor Print Studio | Risograph and letterpress in Sharjah](https://noor-print.example/): Noor Print Studio is a risograph and letterpress studio in Sharjah, Industrial Area 4. We print posters, cards and zines for makers across Dubai, Sharjah

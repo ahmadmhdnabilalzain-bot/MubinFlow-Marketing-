@@ -2,266 +2,238 @@
 <html lang="en" dir="ltr">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Zaffran Market | Saffron picked by hand in Deira, Dubai</title>
-<meta name="description" content="Zaffran Market is a spice merchant in Deira
-selling hand-picked saffron, spice blends and gift tins online and in the souq,
-with spice tasting evenings.">
+<meta name="viewport" content="width=device-width, initial-scale=1,
+viewport-fit=cover">
+<title>Zaffran Market | Saffron, spice blends and gift tins</title>
+<meta name="description" content="Zaffran Market is a spice merchant in Deira,
+Dubai. Shop saffron, spice blends and gift tins online, or book a spice tasting
+evening in the Deira souq.">
 <style>
 :root{
   --ink:#2A1A12;
   --paper:#F4E9DA;
   --accent:#C0392B;
+  --ink-soft:rgba(42,26,18,.78);
+  --paper-soft:rgba(244,233,218,.82);
   --hair:rgba(42,26,18,.12);
   --hair-light:rgba(244,233,218,.14);
-  --step-0:1.0625rem;
-  --font:"Inter","Helvetica Neue",system-ui,sans-serif;
+  --serif:"Iowan Old Style","Palatino Linotype",Palatino,Georgia,serif;
+  --sans:"Inter","Helvetica Neue",system-ui,sans-serif;
+  --ease:cubic-bezier(.2,.7,.2,1);
 }
 *,*::before,*::after{box-sizing:border-box}
-html{scroll-behavior:auto}
+html{-webkit-text-size-adjust:100%}
 body{
   margin:0;
   background:var(--paper);
   color:var(--ink);
-  font-family:var(--font);
-  font-size:var(--step-0);
-  line-height:1.6;
-  font-weight:400;
-  font-variant-numeric:tabular-nums;
+  font-family:var(--sans);
+  font-size:1.0625rem;
+  line-height:1.65;
+  padding-inline:env(safe-area-inset-left) env(safe-area-inset-right);
+  padding-inline:max(env(safe-area-inset-left),0px)
+max(env(safe-area-inset-right),0px);
 }
 ::selection{background:var(--accent);color:var(--paper)}
-a{color:inherit;text-underline-offset:4px}
-:focus-visible{outline:2px solid var(--ink);outline-offset:3px}
-.on-dark :focus-visible,header :focus-visible,footer
-:focus-visible{outline-color:var(--paper)}
-header{
-  background:var(--ink);
-  color:var(--paper);
-  border-block-end:.5px solid var(--hair-light);
-}
-.bar{
-  max-inline-size:72rem;
-  margin-inline:auto;
-  padding:16px 24px;
-  display:flex;
-  align-items:center;
-  justify-content:space-between;
-  gap:16px;
-  min-block-size:64px;
-}
-.wordmark{font-weight:600;font-size:1.25rem;letter-spacing:-.01em;text-decoration:none}
-nav ul{list-style:none;margin:0;padding:0;display:flex;gap:8px}
-nav a{
- 
-display:inline-flex;align-items:center;min-block-size:44px;padding-inline:12px;
-  text-decoration:none;opacity:.85;
-  transition:opacity 150ms ease-out;
-}
-nav a:hover{opacity:1;text-decoration:underline}
+a{color:inherit}
+:focus-visible{outline:2px solid
+var(--accent);outline-offset:4px;border-radius:2px}
+.on-dark :focus-visible{outline-color:var(--paper)}
+.skip{position:absolute;inset-inline-start:16px;inset-block-start:-80px;background:var(--ink);color:var(--paper);padding:12px
+16px;z-index:10}
+.skip:focus{inset-block-start:16px}
+
+.wrap{max-inline-size:1120px;margin-inline:auto;padding-inline:24px}
+
+header.top{border-block-end:.5px solid var(--hair)}
+header.top
+.wrap{display:flex;align-items:center;justify-content:space-between;gap:24px;min-block-size:72px;flex-wrap:wrap}
+.wordmark{font-family:var(--serif);font-size:1.5rem;font-weight:600;letter-spacing:-.01em;text-decoration:none}
+nav ul{list-style:none;margin:0;padding:0;display:flex;gap:8px;flex-wrap:wrap}
+nav
+a{display:inline-flex;align-items:center;min-block-size:44px;padding-inline:12px;text-decoration:none;font-size:.9375rem;color:var(--ink-soft);transition:color
+150ms ease-out}
+nav a:hover{color:var(--accent)}
+
 .hero{
-  background:var(--ink);
-  color:var(--paper);
-  min-block-size:min(82dvh,46rem);
-  display:flex;
-  align-items:center;
+  min-block-size:calc(100dvh - 73px);
+  display:flex;align-items:center;
+  padding-block:96px;
+  background:radial-gradient(ellipse 60% 70% at 85%
+20%,rgba(192,57,43,.09),transparent 70%),radial-gradient(ellipse 50% 60% at 10%
+100%,rgba(42,26,18,.06),transparent 70%),var(--paper);
 }
-.hero-inner{
-  max-inline-size:72rem;
-  margin-inline:auto;
-  padding:96px 24px;
-  inline-size:100%;
-}
-h1,h2{text-wrap:balance;font-weight:600;margin:0}
-h1{
-  font-size:clamp(2.75rem,8vw,5.5rem);
-  line-height:1.04;
-  letter-spacing:-.03em;
-  max-inline-size:14ch;
-}
-h2{
-  font-size:clamp(1.75rem,4vw,2.75rem);
-  line-height:1.15;
-  letter-spacing:-.02em;
-  max-inline-size:20ch;
-}
-.answer{max-inline-size:60ch;margin:24px 0 0;text-align:start}
-.hero .answer{opacity:.92}
-.actions{display:flex;flex-wrap:wrap;gap:16px;margin-block-start:40px}
-.btn{
-  display:inline-flex;align-items:center;justify-content:center;
-  min-block-size:48px;padding:12px 28px;
-  border-radius:8px;text-decoration:none;font-weight:600;
-  transition:opacity 150ms ease-out,transform 150ms ease-out;
-}
+.eyebrow{font-size:.8125rem;text-transform:uppercase;letter-spacing:.12em;color:var(--ink-soft);margin:0
+0 24px;font-weight:600}
+h1,h2{font-family:var(--serif);font-weight:400;text-wrap:balance;margin:0}
+h1{font-size:clamp(2.75rem,8vw,6rem);line-height:1.04;letter-spacing:-.03em;max-inline-size:14ch;margin-block-end:32px}
+h2{font-size:clamp(1.75rem,4vw,2.75rem);line-height:1.12;letter-spacing:-.02em;max-inline-size:20ch;margin-block-end:24px}
+.lead{max-inline-size:60ch;margin:0 0 40px;font-size:1.1875rem;color:var(--ink)}
+.actions{display:flex;gap:16px;flex-wrap:wrap;margin-block-end:40px}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-block-size:48px;padding-inline:24px;border-radius:4px;font-weight:600;font-size:1rem;text-decoration:none;transition:transform
+150ms var(--ease),opacity 150ms ease-out}
 .btn:hover{opacity:.9}
 .btn:active{transform:scale(.985)}
-.btn-primary{background:var(--paper);color:var(--ink);border-block-end:3px solid
-var(--accent)}
-.btn-quiet{color:var(--paper);border:.5px solid rgba(244,233,218,.5)}
-.proof{margin:32px 0 0;font-size:.9375rem;opacity:.75;max-inline-size:60ch}
-section.part{
-  padding-block:96px;
-  border-block-end:.5px solid var(--hair);
-}
-.part-inner{max-inline-size:72rem;margin-inline:auto;padding-inline:24px}
-.part-inner.offset{padding-inline-start:max(24px,12vw)}
-.stage{margin-block-start:48px;max-inline-size:56rem}
-.stage [data-mf-block]{min-block-size:16rem}
-.stage p{max-inline-size:60ch;margin:0}
-.stage
+.btn-primary{background:var(--accent);color:var(--paper)}
+.btn-quiet{color:var(--ink);border:.5px solid rgba(42,26,18,.4)}
+.proof{margin:0;font-size:.9375rem;color:var(--ink-soft);max-inline-size:60ch}
+
+section.band{padding-block:96px}
+section.band .answer{max-inline-size:60ch;margin:0 0 48px;color:inherit}
+.on-dark{background:var(--ink);color:var(--paper)}
+.on-dark .answer{color:var(--paper-soft)}
+.on-dark nav a{color:var(--paper-soft)}
+.mount{min-block-size:420px;border-block-start:.5px solid
+var(--hair);padding-block-start:32px;max-inline-size:100%}
+.on-dark .mount{border-block-start-color:var(--hair-light)}
+.mount figure{margin:0}
+.mount
 img{display:block;max-inline-size:100%;block-size:auto;aspect-ratio:16/9;object-fit:contain}
-.rule{inline-size:48px;block-size:3px;background:var(--accent);margin-block-end:24px}
-footer{
-  background:var(--ink);
-  color:var(--paper);
-  padding-block:64px;
-}
-.foot{max-inline-size:72rem;margin-inline:auto;padding-inline:24px;display:grid;gap:16px}
-.foot p{margin:0;max-inline-size:60ch}
-.foot ul{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;gap:8px
-24px}
-.foot a{display:inline-flex;align-items:center;min-block-size:44px}
-@media (max-width:40rem){
-  .bar{padding-inline:16px}
-  nav a{padding-inline:8px}
-  .hero-inner,.part-inner,.foot{padding-inline:16px}
-  .part-inner.offset{padding-inline-start:16px}
-  section.part{padding-block:64px}
-  .hero-inner{padding-block:64px}
+.mount p{margin:0;max-inline-size:60ch}
+.mount
+figcaption{margin-block-start:16px;font-size:.9375rem;color:var(--paper-soft)}
+.more{margin-block-start:32px}
+.more a{font-weight:600;color:var(--accent);text-underline-offset:4px}
+
+footer{border-block-start:.5px solid var(--hair);padding-block:48px}
+footer
+.wrap{display:flex;justify-content:space-between;gap:24px;flex-wrap:wrap;align-items:baseline}
+footer p{margin:0;font-size:.9375rem;color:var(--ink-soft)}
+footer .name{font-family:var(--serif);font-size:1.25rem;color:var(--ink)}
+
+@media (max-width:480px){
+  .wrap{padding-inline:20px}
+  .hero{padding-block:64px}
+  section.band{padding-block:64px}
 }
 @media (prefers-reduced-motion:reduce){
-  *,*::before,*::after{transition:none!important;animation:none!important}
+ 
+*,*::before,*::after{transition:none!important;animation:none!important;scroll-behavior:auto!important}
 }
 </style>
 <meta http-equiv="Content-Security-Policy"
  content="default-src 'none'; script-src
-'sha256-r6gyXItMIXuZATGveKCfK0cxRcMEf7GlvhJDlGG16rA='; style-src
+'sha256-IUiBuwm+1P+LJDkYZ7qi/WGEiBQbk2Q7ARGKkKLa0Rk='; style-src
 'unsafe-inline'; img-src 'self' data: blob:; media-src 'self' blob:; connect-src
 'self' blob: data:; font-src 'self' data:; worker-src blob:; base-uri 'none';
 form-action 'self'">
 <script src="mf-runtime.js" defer
- integrity="sha256-r6gyXItMIXuZATGveKCfK0cxRcMEf7GlvhJDlGG16rA="></script>
+ integrity="sha256-IUiBuwm+1P+LJDkYZ7qi/WGEiBQbk2Q7ARGKkKLa0Rk="></script>
 <link rel="canonical" href="https://zaffran-market.example/">
+<link rel="apple-touch-icon"
+href="https://zaffran-market.example/apple-touch-icon.png">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Zaffran Market">
 <meta property="og:locale" content="en_AE">
 <meta property="og:url" content="https://zaffran-market.example/">
-<meta property="og:title" content="Zaffran Market | Saffron picked by hand in
-Deira, Dubai">
-<meta property="og:description" content="Zaffran Market is a spice merchant in
-Deira, Dubai. We sell saffron, spice blends and gift tins online and in the
-souq, and we host spice tasting">
+<meta property="og:title" content="Zaffran Market | Saffron, spice blends and
+gift tins">
+<meta property="og:description" content="Spice merchant, Deira, Dubai">
 <meta property="og:image"
 content="https://zaffran-market.example/zaffran-market-hero-picture.png">
 <meta property="og:image:alt" content="Zaffran Market hero picture">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="Zaffran Market | Saffron picked by hand in
-Deira, Dubai">
-<meta name="twitter:description" content="Zaffran Market is a spice merchant in
-Deira, Dubai. We sell saffron, spice blends and gift tins online and in the
-souq, and we host spice tasting">
+<meta name="twitter:title" content="Zaffran Market | Saffron, spice blends and
+gift tins">
+<meta name="twitter:description" content="Spice merchant, Deira, Dubai">
 <meta name="twitter:image"
 content="https://zaffran-market.example/zaffran-market-hero-picture.png">
 <script
-type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Organization","@id":"https://zaffran-market.example/#organization","name":"Zaffran\u0020Market","url":"https://zaffran-market.example","brand":{"@id":"https://zaffran-market.example/#brand"}},{"@type":"Brand","@id":"https://zaffran-market.example/#brand","name":"Zaffran\u0020Market"},{"@type":"WebSite","@id":"https://zaffran-market.example/#website","name":"Zaffran\u0020Market","url":"https://zaffran-market.example/","inLanguage":["en"],"publisher":{"@id":"https://zaffran-market.example/#organization"}},{"@type":"WebPage","@id":"https://zaffran-market.example/#webpage","url":"https://zaffran-market.example/","name":"Zaffran\u0020Market\u0020|\u0020Saffron\u0020picked\u0020by\u0020hand\u0020in\u0020Deira,\u0020Dubai","description":"Zaffran\u0020Market\u0020is\u0020a\u0020spice\u0020merchant\u0020in\u0020Deira,\u0020Dubai.\u0020We\u0020sell\u0020saffron,\u0020spice\u0020blends\u0020and\u0020gift\u0020tins\u0020online\u0020and\u0020in\u0020the\u0020souq,\u0020and\u0020we\u0020host\u0020spice\u0020tasting","inLanguage":"en","isPartOf":{"@id":"https://zaffran-market.example/#website"},"publisher":{"@id":"https://zaffran-market.example/#organization"}}]}</script>
+type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Organization","@id":"https://zaffran-market.example/#organization","name":"Zaffran\u0020Market","url":"https://zaffran-market.example","brand":{"@id":"https://zaffran-market.example/#brand"}},{"@type":"Brand","@id":"https://zaffran-market.example/#brand","name":"Zaffran\u0020Market"},{"@type":"WebSite","@id":"https://zaffran-market.example/#website","name":"Zaffran\u0020Market","url":"https://zaffran-market.example/","inLanguage":["en"],"publisher":{"@id":"https://zaffran-market.example/#organization"}},{"@type":"WebPage","@id":"https://zaffran-market.example/#webpage","url":"https://zaffran-market.example/","name":"Zaffran\u0020Market\u0020|\u0020Saffron,\u0020spice\u0020blends\u0020and\u0020gift\u0020tins","description":"Spice\u0020merchant,\u0020Deira,\u0020Dubai","inLanguage":"en","isPartOf":{"@id":"https://zaffran-market.example/#website"},"publisher":{"@id":"https://zaffran-market.example/#organization"}}]}</script>
 </head>
 <body>
-<header>
-  <div class="bar">
-    <a class="wordmark" href="#top">Zaffran Market</a>
+<a class="skip" href="#main">Skip to content</a>
+
+<header class="top">
+  <div class="wrap">
+    <a class="wordmark" href="#main">Zaffran Market</a>
     <nav aria-label="Main">
       <ul>
-        <li><a href="#tin">The tin</a></li>
-        <li><a href="#gift">Gifting</a></li>
-        <li><a href="#story">Tastings</a></li>
+        <li><a href="#tins">The tins</a></li>
+        <li><a href="#gifts">Gifts</a></li>
+        <li><a href="#tastings">Tastings</a></li>
       </ul>
     </nav>
   </div>
 </header>
 
-<main id="top">
+<main id="main">
   <section class="hero" aria-labelledby="hero-title">
-    <div class="hero-inner">
+    <div class="wrap">
+      <p class="eyebrow">Spice merchant, Deira, Dubai</p>
       <h1 id="hero-title">Saffron is picked by hand.</h1>
-      <p class="answer">Zaffran Market is a spice merchant in Deira, Dubai. We
-sell saffron, spice blends and gift tins online and in the souq, and we host
-spice tasting evenings. Every thread of saffron is picked by hand, then packed
-with care for homes and offices.</p>
+      <p class="lead">Zaffran Market is a spice merchant in Deira, Dubai,
+selling saffron, spice blends and gift tins online and in the souq. We serve
+homes and offices across Dubai, Sharjah and Abu Dhabi, and we host spice tasting
+evenings for people who want to taste before they buy.</p>
       <div class="actions">
-        <a class="btn btn-primary" href="#gift">Choose a gift tin</a>
-        <a class="btn btn-quiet" href="#story">Join a tasting evening</a>
+        <a class="btn btn-primary" href="#gifts">Shop gift tins</a>
+        <a class="btn btn-quiet" href="#tastings">Book a tasting evening</a>
       </div>
-      <p class="proof">Sold online and in the Deira souq.</p>
+      <p class="proof">Saffron, spice blends and gift tins, online and in the
+Deira souq.</p>
     </div>
   </section>
 
-  <section class="part" id="tin" aria-labelledby="tin-title">
-    <div class="part-inner">
-      <div class="rule"></div>
-      <h2 id="tin-title">What comes in a Zaffran Market gift tin?</h2>
-      <p class="answer">A Zaffran Market gift tin holds saffron and spice blends
-from our Deira shelves, packed in a tin made to be kept and given. It suits a
-host, a colleague or a family. Scroll to turn the tin and see how it is
-built.</p>
-      <div class="stage">
-        <div data-mf-block="clip-scrub"
+  <section class="band on-dark" id="tins" aria-labelledby="tins-title">
+    <div class="wrap">
+      <h2 id="tins-title">What comes in a Zaffran Market tin?</h2>
+      <p class="answer">Each Zaffran Market tin holds saffron or a spice blend
+chosen at our Deira shop, with its colour and aroma kept inside. Open one at
+home or in the office, and the threads and blends are ready for rice, stews,
+desserts and tea.</p>
+      <div class="mount" data-mf-block="clip-scrub"
  data-mf-at="0"
  data-mf-props='{"glbUrl":"assets/clip-model.glb","clip":"","trigger":"scroll","mode":"pass","maxSeconds":10}'>
-          <p>The Zaffran Market tin turns slowly as you scroll, so you can see
-its lid, its body and the place where the saffron rests.</p>
-        </div>
+        <figure>
+          <img src="assets/zaffran-market-studio-card-1.png" width="1280"
+height="720" alt="A Zaffran Market spice tin" loading="lazy">
+          <figcaption>A Zaffran Market tin, opened.</figcaption>
+        </figure>
       </div>
     </div>
   </section>
 
-  <section class="part" id="gift" aria-labelledby="gift-title">
-    <div class="part-inner offset">
-      <div class="rule"></div>
-      <h2 id="gift-title">Who are the gift tins for?</h2>
-      <p class="answer">Zaffran Market gift tins are for residents and offices
-across Dubai, Sharjah and Abu Dhabi who want to give something with real
-flavour. Choose a tin for a host, a team or a family table, order it online, and
-watch the tin break into shards as you scroll.</p>
-      <div class="stage">
-        <div data-mf-block="shatter-shards"
+  <section class="band" id="gifts" aria-labelledby="gifts-title">
+    <div class="wrap">
+      <h2 id="gifts-title">Which gift tin should I give?</h2>
+      <p class="answer">Choose a Zaffran Market gift tin when you want to give
+saffron or a spice blend as a present for a host, a colleague or family. Order
+online from Dubai, Sharjah or Abu Dhabi, or visit us in the souq in Deira.</p>
+      <div class="mount" data-mf-block="shatter-shards"
  data-mf-at="1"
  data-mf-props='{"glbUrl":"assets/shatter-model.glb","shards":24,"mode":"pass"}'>
-          <p>A gift tin, shown breaking open into pieces, for the host, the team
-or the family table that deserves saffron.</p>
-        </div>
+        <p>Tins of saffron and spice blends, ready to give.</p>
       </div>
+      <p class="more"><a href="#tastings">Or begin with a tasting
+evening</a></p>
     </div>
   </section>
 
-  <section class="part" id="story" aria-labelledby="story-title">
-    <div class="part-inner">
-      <div class="rule"></div>
-      <h2 id="story-title">What happens at a spice tasting evening?</h2>
-      <p class="answer">A Zaffran Market tasting evening is a quiet evening in
-Deira where you smell, taste and compare saffron and spice blends beside the
-people who sell them. Bring questions about cooking, gifting or storage. Watch a
-thread of saffron move below, then ask to join the next evening.</p>
-      <div class="stage">
-        <div data-mf-block="alpha-loop"
+  <section class="band" id="tastings" aria-labelledby="tastings-title"
+style="border-block-start:.5px solid var(--hair)">
+    <div class="wrap">
+      <h2 id="tastings-title">What happens at a spice tasting evening?</h2>
+      <p class="answer">A Zaffran Market spice tasting evening lets guests smell
+and taste saffron and spice blends one at a time, with someone from the shop to
+explain each. Ask for a place using the link below and we will reply with the
+dates.</p>
+      <div class="mount" data-mf-block="alpha-loop"
  data-mf-at="2"
- data-mf-props='{"alt":"A\u0020thread\u0020of\u0020saffron\u0020turning\u0020slowly","poster":"assets/saffron-poster.svg","webm":"assets/saffron-loop.webm","mov":""}'>
-          <img src="assets/saffron-poster.svg" width="1280" height="720" alt="A
-thread of saffron resting on paper">
-        </div>
+ data-mf-props='{"alt":"Saffron\u0020threads\u0020from\u0020Zaffran\u0020Market","poster":"assets/saffron-poster.png","webm":"assets/saffron-loop.webm","mov":"assets/saffron-loop.webm"}'>
+        <img src="assets/saffron-poster.png" width="1280" height="720"
+alt="Saffron threads from Zaffran Market" loading="lazy">
       </div>
+      <p class="more"><a href="#contact">Ask for a tasting place</a></p>
     </div>
   </section>
 </main>
 
-<footer>
-  <div class="foot">
-    <p>Zaffran Market, spice merchant, Deira, Dubai. Saffron, spice blends and
-gift tins, online and in the souq.</p>
-    <ul>
-      <li><a href="#gift">Choose a gift tin</a></li>
-      <li><a href="#story">Join a tasting evening</a></li>
-      <li><a href="#top">Back to the top</a></li>
-    </ul>
+<footer id="contact">
+  <div class="wrap">
+    <p class="name">Zaffran Market</p>
+    <p>Spice merchant in the Deira souq, Dubai. Serving Dubai, Sharjah and Abu
+Dhabi.</p>
   </div>
 </footer>
 </body>

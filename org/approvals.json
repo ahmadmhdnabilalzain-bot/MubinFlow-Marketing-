@@ -144,7 +144,8 @@
     "refund-request": "money-scope"
   },
   "noApproval": [
-        "proposal", "resource-confirmation", "status-report", "task-log",
+        "proposal", "proposal-draft", "resource-confirmation",
+        "status-report", "task-log",
         "work-request", "creative-brief", "review-decision",
         "disclosure-record", "grade-pass", "sound-pass", "composite-pass",
         "publishing-log", "engagement-log", "optimisation-plan",

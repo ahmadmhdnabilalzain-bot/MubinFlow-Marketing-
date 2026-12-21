@@ -7,6 +7,7 @@
 // the poster in the HTML stays. Right-to-left mirrors the frame.
 import type * as T from "three";
 import { isRtl, type Env } from "../../capabilities";
+
 import {
   chooseForm, FrameMeter, nextStep, qualityFor, type Form,
 } from "../../scenes/form";
@@ -114,7 +115,8 @@ export function mountPortal(el: HTMLElement, env: Env,
 async function boot(el: HTMLElement, env: Env, o: PortalOptions,
   plan: PortalPlan, st: Live, n: DrawCounts, meter: FrameMeter,
   slow: () => void): Promise<() => void> {
-  const THREE = await import("three");
+  const { threeOf } = await import("../../three-kit");
+  const THREE = threeOf<typeof T>();
   const canvas = el.ownerDocument.createElement("canvas");
   canvas.dataset["block"] = "canvas";
   canvas.setAttribute("aria-hidden", "true");

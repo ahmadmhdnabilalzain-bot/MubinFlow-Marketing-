@@ -42,6 +42,24 @@ const oneThree = { name: 'one-three', setup(b) {
       pluginData: 'own' }));
 } };
 
+// The AR viewer's three decoders (mesh, Draco, KTX2) each start a
+// WebAssembly module or read their own module address, neither of which
+// a single hashed script may do; AR takes plain models only (the build
+// refuses the rest), so inside the viewer they are the stubs of
+// site-runtime/src/web-b/ar/plain. Other importers keep the real ones.
+const PLAIN = { 'libs/meshopt_decoder.module': 'meshopt',
+  'loaders/DRACOLoader': 'draco', 'loaders/KTX2Loader': 'ktx2' };
+const JSM = 'three/examples/jsm/';
+const plainViewer = { name: 'plain-viewer', setup(b) {
+  b.onResolve({ filter: /^three\/examples\/jsm\/(libs|loaders)\// },
+    (a) => {
+      const key = a.path.startsWith(JSM) ? a.path.slice(JSM.length, -3) : '';
+      if (!PLAIN[key] || !/model-viewer/.test(a.importer)) return null;
+      return { path: path.join(RT, 'src/web-b/ar/plain',
+        `${PLAIN[key]}.ts`) };
+    });
+} };
+
 // The client's lines (org/client-arabic) are one store of every group
 // the product shows; a page reads only the groups its blocks name. A
 // first pass finds the groups named in the sources that are bundled,
@@ -85,7 +103,7 @@ async function build(source, extra, used, keep) {
   const r = await esbuild.build({ stdin: { contents: source,
     resolveDir: ROOT, loader: 'ts' }, bundle: true, minify: keep,
   format: 'iife', write: false, platform: 'browser', target: 'es2022',
-  logLevel: 'error', plugins: [stubs, oneThree, ...extra],
+  logLevel: 'error', plugins: [stubs, plainViewer, oneThree, ...extra],
   legalComments: 'none',
   alias: { '@rt': `${RT}/src`, '@src': `${ROOT}/packages`,
     ...Object.fromEntries(list.map((p) => [`@pk/${p}`,

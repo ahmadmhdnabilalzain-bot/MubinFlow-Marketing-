@@ -684,7 +684,7 @@
     "chat": {
       "title": "Your website: let us talk it through",
       "lead": "A few questions, one at a time.",
-      "begin": "Your website order is ready. Start the chat when you like.",
+      "begin": "Your {name} order is ready. Start the chat when you like.",
       "start": "Start the chat",
       "noOrder": "Pick the website service at checkout; the chat opens here.",
       "say": "Your answer",
@@ -997,7 +997,7 @@
       "emptyTitle": "No messages yet",
       "empty": "Your chat, delivery and reminders appear here.",
       "kind": {
-        "intake": "Website chat",
+        "intake": "Order chat",
         "adjust": "Changes to your website",
         "delivery": "Delivery",
         "reminder": "Reminder",
@@ -1015,7 +1015,7 @@
       "downloadMeta": "{name}, {size}",
       "say": "Your message",
       "send": "Send",
-      "sendIntake": "Reply in the website chat",
+      "sendIntake": "Reply in the chat",
       "sendAdjust": "Ask for a change to {job}",
       "noReply": "Nothing takes a reply now. We write when you are needed.",
       "thread": "Your messages"

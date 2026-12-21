@@ -23,18 +23,18 @@ token is counted as four characters unless a line says it was measured.
 - Place loader-intro and keys-scroll from a real website order
 - W-DEBT 1: pool ingests for the technique files, in progress
 
-Ingest journal: 5 ingests on 2026-12-20, 2026-12-21.
+Ingest journal: 12 ingests on 2026-12-20, 2026-12-21.
 
 ## What it includes
 
-2076 sources, 12518 KB.
+2079 sources, 12525 KB.
 
 | segment | sources | size |
 | --- | --- | --- |
 | rules | 25 | 190 KB |
-| craft | 948 | 6434 KB |
+| craft | 950 | 6438 KB |
 | taste | 40 | 125 KB |
-| studies | 828 | 4446 KB |
+| studies | 829 | 4449 KB |
 | review-bar | 214 | 1190 KB |
 | order-steps | 21 | 134 KB |
 
@@ -47,8 +47,8 @@ Ingest journal: 5 ingests on 2026-12-20, 2026-12-21.
 
 ## Common knowledge copied into it
 
-1781 sources (10567 KB) are common to every service and copied into this one;
-200 (1254 KB) are shared with some services; 95 (704 KB) are this service's
+1776 sources (10530 KB) are common to every service and copied into this one;
+208 (1298 KB) are shared with some services; 95 (704 KB) are this service's
 own.
 - docs/standards/judge-standards.md (146 KB)
 - skills/measurement/sources.md (124 KB)
@@ -68,11 +68,11 @@ cached prefix; a seat with a shell may open a segment or read a source.
 
 | step | size | tokens (about) |
 | --- | --- | --- |
-| make | 288 KB | 73643 |
-| review | 198 KB | 50679 |
-| plan | 166 KB | 42606 |
-| study | 273 KB | 69856 |
-| all | 164 KB | 41921 |
+| make | 288 KB | 73744 |
+| review | 198 KB | 50725 |
+| plan | 167 KB | 42652 |
+| study | 273 KB | 69935 |
+| all | 164 KB | 41967 |
 
 - make opens: rules, craft, taste
 - review opens: rules, review-bar, taste
@@ -84,7 +84,7 @@ cached prefix; a seat with a shell may open a segment or read a source.
 
 Empty segments: none.
 Left out of the pool on purpose:
-- a gate or hold of the checker, not guidance for making (18)
+- a gate or hold of the checker, not guidance for making (16)
 - selling prices: read by the engine, never by a maker (4)
 - service and pack scope: the map is built from it (4on, 4rw) (9)
 - the door's own registry: its documents are in the pool (5)
@@ -103,7 +103,7 @@ Left out of the pool on purpose:
 
 | part | characters | tokens (about) |
 | --- | --- | --- |
-| stable door prefix (cached) | 252384 | 63096 |
+| stable door prefix (cached) | 252567 | 63142 |
 | pack list after it | 462 | 116 |
 
 By size, 90.2 per cent of a call is the stable prefix, which a warm call reads

@@ -199,10 +199,12 @@ Manager; capacity to the Operations Manager.
 - [Holding statement](frameworks/holding-statement.md): a public incident.
 - [Anti-bribery](frameworks/anti-bribery-and-intermediaries.md)
 ### Templates
+- [Proposal draft](templates/proposal-draft.md): scope, no price.
 - [Proposal](templates/proposal.md): read to produce `proposal`.
 - [Agency scorecard](templates/agency-scorecard.md): read to produce
   `agency-scorecard`.
 ### Examples
+- [Proposal draft, Tharwa](examples/draft-tharwa.md): a finished draft.
 - [Proposal, Tharwa](examples/proposal-tharwa-advisory.md): a finished one.
 - [Scorecard](examples/scorecard-example.md): a finished month.
 - [Tender response](examples/tender-response-bahar.md): a tender answered.

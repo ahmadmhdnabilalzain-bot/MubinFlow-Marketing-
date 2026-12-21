@@ -387,3 +387,34 @@ test('a lead of 22 words under the h1 is refused to the maker: the '
   assert.ok(answerBlockFaults(html, false).some((f) => /want 40 to 60/
     .test(f)));
 });
+
+// LIB-11: the picker call. The concept's family and mood reach the
+// maker's input as elements to draw on; a stand-in concept, no model.
+const askedOrder = (c) => {
+  const cf = path.join(fs.mkdtempSync(path.join(dir, 'p-')), 'c.json');
+  fs.writeFileSync(cf, JSON.stringify({ body: { landingConcepts: [c] } }));
+  return base({ spend: { cap: 3 }, ...PAID, records: [
+    { artifact: 'website-concept', files: [cf] }] });
+};
+const planOf = async (c) => {
+  const o = askedOrder(c);
+  const m = makersFor({ ...seams([]), live: false });
+  return m['website-concept-pictures']({ order: o, file: put(o),
+    jobNumber: 'j' });
+};
+
+test('the picker call: family and mood reach the maker input', async () => {
+  const r = await planOf({ ...concept, elementFamily: 'buttons',
+    elementMood: 'calm' });
+  assert.match(r.plan.task, /elements the library offers/);
+  assert.match(r.plan.task, /ui-elements\/\S+ \(buttons\)/);
+  assert.doesNotMatch(r.plan.task, /\(navigation\)/);
+});
+
+test('the picker call: an unknown family is refused in words', async () => {
+  const r = await planOf({ ...concept, elementFamily: 'sofas' });
+  assert.equal(r.ok, false);
+  assert.equal(r.code, 'failed');
+  assert.match(r.message, /family "sofas".*no catalogue holds/);
+  assert.equal(r.plan, undefined);
+});

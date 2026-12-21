@@ -23,20 +23,20 @@ token is counted as four characters unless a line says it was measured.
 - Place loader-intro and keys-scroll from a real website order
 - W-DEBT 1: pool ingests for the technique files, in progress
 
-Ingest journal: 151 ingests on 2026-12-20, 2026-12-21.
+Ingest journal: 190 ingests on 2026-12-20, 2026-12-21.
 
 ## What it includes
 
-4838 sources, 27133 KB.
+4847 sources, 27175 KB.
 
 | segment | sources | size |
 | --- | --- | --- |
-| rules | 30 | 262 KB |
-| craft | 1682 | 10749 KB |
+| rules | 30 | 267 KB |
+| craft | 1682 | 10728 KB |
 | taste | 93 | 292 KB |
-| studies | 2746 | 14254 KB |
+| studies | 2744 | 14250 KB |
 | review-bar | 238 | 1243 KB |
-| order-steps | 49 | 333 KB |
+| order-steps | 60 | 395 KB |
 
 - rules: Ban lists, standards and owner rules binding every output
 - craft: How the work is made: playbooks, frameworks, matrices
@@ -47,8 +47,8 @@ Ingest journal: 151 ingests on 2026-12-20, 2026-12-21.
 
 ## Common knowledge copied into it
 
-1781 sources (10567 KB) are common to every service and copied into this one;
-2318 (12103 KB) are shared with some services; 739 (4463 KB) are this
+1776 sources (10530 KB) are common to every service and copied into this one;
+2319 (12114 KB) are shared with some services; 752 (4531 KB) are this
 service's own.
 - docs/standards/judge-standards.md (146 KB)
 - skills/measurement/sources.md (124 KB)
@@ -68,11 +68,11 @@ cached prefix; a seat with a shell may open a segment or read a source.
 
 | step | size | tokens (about) |
 | --- | --- | --- |
-| make | 448 KB | 114633 |
-| review | 274 KB | 70077 |
-| plan | 237 KB | 60760 |
-| study | 590 KB | 151046 |
-| all | 231 KB | 59234 |
+| make | 453 KB | 115840 |
+| review | 279 KB | 71302 |
+| plan | 244 KB | 62349 |
+| study | 594 KB | 152183 |
+| all | 236 KB | 60459 |
 
 - make opens: rules, craft, taste
 - review opens: rules, review-bar, taste
@@ -84,7 +84,7 @@ cached prefix; a seat with a shell may open a segment or read a source.
 
 Empty segments: none.
 Left out of the pool on purpose:
-- a gate or hold of the checker, not guidance for making (18)
+- a gate or hold of the checker, not guidance for making (16)
 - selling prices: read by the engine, never by a maker (4)
 - service and pack scope: the map is built from it (4on, 4rw) (9)
 - the door's own registry: its documents are in the pool (5)
@@ -103,10 +103,10 @@ Left out of the pool on purpose:
 
 | part | characters | tokens (about) |
 | --- | --- | --- |
-| stable door prefix (cached) | 372003 | 93001 |
+| stable door prefix (cached) | 376905 | 94226 |
 | pack list after it | 462 | 116 |
 
-By size, 93.1 per cent of a call is the stable prefix, which a warm call reads
+By size, 93.2 per cent of a call is the stable prefix, which a warm call reads
 from the cache; the rest is a 2,000 character message and about 25000
 characters of passages found for the task.
 

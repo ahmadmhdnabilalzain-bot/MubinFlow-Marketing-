@@ -24,18 +24,18 @@ measured.
 - Place loader-intro and keys-scroll from a real website order
 - W-DEBT 1: pool ingests for the technique files, in progress
 
-Ingest journal: 15 ingests on 2026-12-20, 2026-12-21.
+Ingest journal: 25 ingests on 2026-12-20, 2026-12-21.
 
 ## What it includes
 
-4443 sources, 24536 KB.
+4445 sources, 24542 KB.
 
 | segment | sources | size |
 | --- | --- | --- |
 | rules | 30 | 235 KB |
 | craft | 1558 | 10041 KB |
 | taste | 76 | 224 KB |
-| studies | 2498 | 12471 KB |
+| studies | 2500 | 12476 KB |
 | review-bar | 233 | 1231 KB |
 | order-steps | 48 | 335 KB |
 
@@ -48,8 +48,8 @@ Ingest journal: 15 ingests on 2026-12-20, 2026-12-21.
 
 ## Common knowledge copied into it
 
-1781 sources (10567 KB) are common to every service and copied into this one;
-2352 (12362 KB) are shared with some services; 310 (1621 KB) are this
+1776 sources (10530 KB) are common to every service and copied into this one;
+2359 (12405 KB) are shared with some services; 310 (1621 KB) are this
 service's own.
 - docs/standards/judge-standards.md (146 KB)
 - skills/measurement/sources.md (124 KB)
@@ -69,11 +69,11 @@ cached prefix; a seat with a shell may open a segment or read a source.
 
 | step | size | tokens (about) |
 | --- | --- | --- |
-| make | 402 KB | 102894 |
-| review | 245 KB | 62716 |
-| plan | 210 KB | 53766 |
-| study | 529 KB | 135448 |
-| all | 204 KB | 52220 |
+| make | 402 KB | 102940 |
+| review | 245 KB | 62762 |
+| plan | 210 KB | 53811 |
+| study | 530 KB | 135559 |
+| all | 204 KB | 52266 |
 
 - make opens: rules, craft, taste
 - review opens: rules, review-bar, taste
@@ -85,7 +85,7 @@ cached prefix; a seat with a shell may open a segment or read a source.
 
 Empty segments: none.
 Left out of the pool on purpose:
-- a gate or hold of the checker, not guidance for making (18)
+- a gate or hold of the checker, not guidance for making (16)
 - selling prices: read by the engine, never by a maker (4)
 - service and pack scope: the map is built from it (4on, 4rw) (9)
 - the door's own registry: its documents are in the pool (5)
@@ -104,7 +104,7 @@ Left out of the pool on purpose:
 
 | part | characters | tokens (about) |
 | --- | --- | --- |
-| stable door prefix (cached) | 398699 | 99675 |
+| stable door prefix (cached) | 398882 | 99721 |
 | pack list after it | 462 | 116 |
 
 By size, 93.6 per cent of a call is the stable prefix, which a warm call reads

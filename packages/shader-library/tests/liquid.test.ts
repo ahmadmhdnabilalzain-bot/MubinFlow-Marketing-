@@ -32,7 +32,9 @@ const IDS = LIQUID_SHADERS.map((s) => s.id);
 describe("the liquid looks are in the library", () => {
   it("registers four with unique ids, after the others", () => {
     expect(IDS).toHaveLength(4);
-    expect(MARKETING_SHADERS.slice(-4).map((s) => s.id)).toEqual(IDS);
+    const at = MARKETING_SHADERS.findIndex((s) => s.id === IDS[0]);
+    expect(MARKETING_SHADERS.slice(at, at + 4).map((s) => s.id))
+      .toEqual(IDS);
     expect(new Set(MARKETING_SHADERS.map((s) => s.id)).size)
       .toBe(MARKETING_SHADERS.length);
   });

@@ -26,6 +26,7 @@ const SAMPLE_FILES = [
 const OWN_TOOLS = new Set(['tools/template-art.mjs',
   'tools/templates-beat.mjs', 'tools/templates-beat.test.mjs',
   'tools/lib/door-scan-pool.mjs', 'tools/lib/element-library.mjs',
+  'tools/lib/pick-catalogues.mjs',
   'tools/arabic-site-samples.test.mjs', 'tools/lib/arabic-scope.mjs']);
 const CODE = /\.(ts|tsx|mjs|js|cjs)$/;
 const SKIP = /(^|\/)(node_modules|dist|\.next|\.cache|lab|docs|tests?)$/;

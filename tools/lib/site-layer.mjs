@@ -8,7 +8,7 @@
 //   spec = { origin, now: 'YYYY-MM-DD', name, summary, facts: [line],
 //     org: { name, url, logo, areaServed, address, sameAs, foundingDate,
 //       founder, contactPoint }, brand, social image, pages: [{ path,
-//       lang, title, description, image, imageAlt, core, faq, crumbs,
+//       lang, title, description, image, imageAlt, icon, core, faq, crumbs,
 //       service }] }
 const esc = (s) => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;')
   .replace(/>/g, '&gt;').replace(/"/g, '&quot;');
@@ -80,6 +80,9 @@ function pageNodes(spec, pg) {
 /** The head tags of one page: OpenGraph, Twitter and JSON-LD. */
 export function headTags(spec, pg) {
   const img = pg.image ? abs(spec, pg.image) : null;
+  const icon = pg.icon
+    ? `<link rel="apple-touch-icon" href="${esc(abs(spec, pg.icon))}">`
+    : null;
   const loc = pg.lang === 'ar' ? 'ar_AE' : 'en_AE';
   const og = [['og:type', 'website'], ['og:site_name',
     spec.brand ?? spec.org.name], ['og:locale', loc],
@@ -91,6 +94,6 @@ export function headTags(spec, pg) {
     ['twitter:title', pg.title], ['twitter:description', pg.description],
     ...(img ? [['twitter:image', img]] : [])]
     .map(([k, v]) => `<meta name="${k}" content="${esc(v)}">`);
-  return [...og, ...tw, ldScript([...orgNodes(spec),
+  return [...(icon ? [icon] : []), ...og, ...tw, ldScript([...orgNodes(spec),
     ...pageNodes(spec, pg)])].join('\n');
 }

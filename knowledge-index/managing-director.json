@@ -2,10 +2,10 @@
  {"dir":"","files":[
   {"file":
    "SKILL.md",
-   "hash":"33f0d78efb",
+   "hash":"215c24b472",
    "tags":[
-   "frameworks","playbook","agency","read","checklist","pricing","client",
-   "proposals"
+   "frameworks","playbook","agency","read","proposals","checklist",
+   "pricing","client"
   ],"sections":[
    [14,1,"Managing Director"],
    [16,2,"Role in brief"],
@@ -18,9 +18,9 @@
    [157,3,"Playbooks"],
    [177,3,"Frameworks"],
    [201,3,"Templates"],
-   [205,3,"Examples"],
-   [213,3,"Checklists"],
-   [225,3,"Reference"]
+   [206,3,"Examples"],
+   [215,3,"Checklists"],
+   [227,3,"Reference"]
   ]},
   {"file":
    "g12-index.md",
@@ -366,6 +366,22 @@
    [1,1,"Example: reshape and decline note (fictional)"],
    [9,2,"Internal pitch note"],
    [20,2,"Reply to Faisal (sent within two working days)"]
+  ]},
+  {"file":
+   "draft-tharwa.md",
+   "hash":"d6e5cbb59e",
+   "tags":[
+   "month","client","leads","linkedin","page","call","cost","emailed"
+  ],"sections":[
+   [1,1,"Proposal draft (proposal-draft)"],
+   [9,2,"Situation"],
+   [21,2,"Approach"],
+   [32,2,"Scope of work"],
+   [48,2,"Assumptions"],
+   [55,2,"Exclusions"],
+   [60,2,"Timeline"],
+   [68,2,"Open items"],
+   [74,2,"Hand-off"]
   ]},
   {"file":
    "field-work-signoff-case.md",
@@ -1638,10 +1654,19 @@
    [1,1,"Template: agency-scorecard"]
   ]},
   {"file":
-   "proposal.md",
-   "hash":"4a4fa6b806",
+   "proposal-draft.md",
+   "hash":"b638988da7",
    "tags":[
-   "client","date","yyyy-mm-dd","never","work","costing","days","named"
+   "client","scope","date","proposal","deliverable","draft","items",
+   "work"
+  ],"sections":[
+   [1,1,"Template: proposal draft"]
+  ]},
+  {"file":
+   "proposal.md",
+   "hash":"f1ebbf0562",
+   "tags":[
+   "client","date","yyyy-mm-dd","costed","never","work","days","proposal"
   ],"sections":[
    [1,1,"Template: proposal"]
   ]}

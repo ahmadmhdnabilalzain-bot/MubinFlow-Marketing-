@@ -85,6 +85,8 @@ export function placeFiles(d, props, files) {
   const out = { ...props };
   const faults = [];
   for (const [k, sch] of Object.entries(d.props.properties ?? {})) {
+    // the audio build checks its own "bed" (empty, "pad" or a sound file)
+    if (d.id === 'audio-bed' && k === 'bed') continue;
     if (!URLISH(k, sch.default) || out[k] === '' || out[k] === undefined
       && sch.default === '') continue;
     const v = out[k] ?? sch.default;

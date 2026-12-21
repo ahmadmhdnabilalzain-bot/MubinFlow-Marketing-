@@ -6,6 +6,7 @@ import type {
   MarketingIntakeAgent, MarketingIntakeReader, MarketingIntakeReviewer,
 } from "@payroll/marketing/marketing";
 import { kit } from "./host";
+import { chatStandIn } from "./chat-standin";
 import { chatSocialPort, SOCIAL_SERVICE }
   from "./data/social-form-write";
 import { loadServer } from "./load";
@@ -28,6 +29,8 @@ export function setChatPeople(p: { agent: MarketingIntakeAgent;
 /** With MARKETING_CHAT_MODEL set and no people set, the runner's. */
 async function people(): Promise<Partial<ChatPeople>> {
   if (slot.__mubinChat) return slot.__mubinChat;
+  const standIn = chatStandIn();
+  if (standIn) return (slot.__mubinChat = standIn);
   const model = process.env.MARKETING_CHAT_MODEL;
   if (!model) return {};
   const m = await loadServer<typeof import("./chat-people")>(

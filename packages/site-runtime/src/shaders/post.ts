@@ -3,6 +3,7 @@
 // pmndrs `postprocessing` package was checked and is not used: its
 // licence is Zlib, outside the MIT, ISC, BSD and Apache-2.0 list.
 import type { Camera, Scene, WebGLRenderer } from "three";
+import { Vector2 } from "three";
 import { pixelRatioCap, type Env } from "../capabilities";
 import { tierFor } from "./fallback";
 import type { ShaderTier } from "./types";
@@ -66,12 +67,11 @@ export async function buildChain<T = undefined>(renderer: WebGLRenderer,
     & { dof?: Dof | null; bloom?: Bloom | null; bloomScale?: number },
   extra?: (composer: Composer) => Promise<T>):
   Promise<{ composer: Composer; focus: Focus | null; extra: T }> {
-  const [{ EffectComposer }, { RenderPass }, { OutputPass }, three] =
+  const [{ EffectComposer }, { RenderPass }, { OutputPass }] =
     await Promise.all([
       import("three/addons/postprocessing/EffectComposer.js"),
       import("three/addons/postprocessing/RenderPass.js"),
       import("three/addons/postprocessing/OutputPass.js"),
-      import("three"),
     ]);
   renderer.setPixelRatio(plan.pixelRatio);
   const composer = new EffectComposer(renderer);
@@ -81,7 +81,7 @@ export async function buildChain<T = undefined>(renderer: WebGLRenderer,
   if (plan.bloom) {
     const { UnrealBloomPass } =
       await import("three/addons/postprocessing/UnrealBloomPass.js");
-    const size = renderer.getSize(new three.Vector2());
+    const size = renderer.getSize(new Vector2());
     composer.addPass(new UnrealBloomPass(
       size.multiplyScalar(plan.bloomScale ?? 1), plan.bloom.strength,
       plan.bloom.radius, plan.bloom.threshold));
