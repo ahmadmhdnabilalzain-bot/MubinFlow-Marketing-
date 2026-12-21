@@ -8,6 +8,7 @@
 import fs from 'node:fs';
 import os from 'node:os';
 import path from 'node:path';
+import { ownerJudges } from './judge-by.mjs';
 import { conceptFingerprint } from './step-loop.mjs';
 import { readText } from './read-text.mjs';
 import { dirOf, json, rel, uae } from './make-util.mjs';
@@ -101,14 +102,15 @@ export function signoffPreviewProblems(order, body, read = readText) {
       + 'concept-preview (LEDGER 4qe: no preview, no sign-off)'];
   }
   const doc = previewOf(order, read).doc;
-  const ok = passedIds(doc);
-  if (list(doc?.body?.previews).some((p) => p.outcome
-    === 'awaiting-owner')) {
-    return ['sign-off: a concept preview still awaits the owner; no model '
-      + 'judges it (4xe), the owner answers with owner-answer'];
+  const rows = list(doc?.body?.previews);
+  // judgeBy owner (4xe, 4xl): the creative director signs off the seen
+  // concepts; the owner's pick comes after, so awaiting-owner stands
+  if (ownerJudges(order)) {
+    return rows.some((p) => p.outcome !== 'held') ? [] : ['sign-off: every '
+      + 'preview was held; the concepts go back before the owner sees them'];
   }
-  return ok.length > 0 ? [] : ['sign-off: no preview passed the floor '
-    + 'gate; the concepts go back before any picture call'];
+  return passedIds(doc).length > 0 ? [] : ['sign-off: no preview passed '
+    + 'the floor gate; the concepts go back before any picture call'];
 }
 
 /** The record of the made previews. */
