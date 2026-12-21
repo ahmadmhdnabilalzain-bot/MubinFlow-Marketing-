@@ -44,6 +44,17 @@ export function setAt(doc: unknown, path: string, v: string): boolean {
   return true;
 }
 
+/** Patches the answer with the repaired strings of the asked fields
+ * only (LEDGER 4xx): a path the council did not ask about is dropped,
+ * so a repair can never edit another field of the draft. Returns the
+ * paths that were set. */
+export function applyFieldAnswers(doc: unknown,
+  got: Record<string, unknown>, issues: FieldIssue[]): string[] {
+  const asked = new Set(issues.map((i) => i.path));
+  return Object.entries(got).filter(([path, v]) => asked.has(path)
+    && typeof v === "string" && setAt(doc, path, v)).map(([path]) => path);
+}
+
 /** The question about the faulty fields only. */
 export function fieldPrompt(doc: unknown, issues: FieldIssue[]): string {
   const rows = issues.map((i) => {

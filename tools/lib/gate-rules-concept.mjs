@@ -26,7 +26,7 @@ import {
 import { productsOf, wholeOfferFaults } from './concept-whole-offer.mjs';
 import { patternFaults } from './fresh-eyes.mjs';
 import { ownerJudges } from './judge-by.mjs';
-import { liveOnlyFaults } from './live-only.mjs';
+import { liveOnly, liveOnlyFaults } from './live-only.mjs';
 import {
   AA, ARABIC_LINE_MIN, designProblems,
 } from './make-concept-design.mjs';
@@ -84,7 +84,9 @@ export function wholeOfferGate(order, body) {
  * brief lists, from the order or the suite record. */
 export function coverageGate(order, body) {
   const items = briefItemsOf(order, suiteRecordOf(order));
-  return approvedOf(body).flatMap((c) => coverageFaults(c, items));
+  const only = liveOnly(suiteRecordOf(order));
+  return approvedOf(body).flatMap((c) => coverageFaults(c, items,
+    { liveOnly: only }));
 }
 
 /** The sector patterns (4xt): each concept names one the CD's study of

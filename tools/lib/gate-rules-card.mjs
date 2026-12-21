@@ -15,7 +15,7 @@ import { wholeOfferFaults } from './concept-whole-offer.mjs';
 import { stockOf } from './card-effects.mjs';
 import { fillCard, slotFaults, slotTable } from './concept-slots.mjs';
 import { patternFaults } from './fresh-eyes.mjs';
-import { liveOnlyFaults } from './live-only.mjs';
+import { liveOnly, liveOnlyFaults } from './live-only.mjs';
 import { AA, contrastProblems } from './make-concept-design.mjs';
 import { brandKept } from './brand-source.mjs';
 import { suiteRecordOf } from './visual-flow-council.mjs';
@@ -127,7 +127,8 @@ export const CARD_GATES = [
     lists: (c) => ({ 'brief products, as slots': briefItemsOf(c.order,
       suiteRecordOf(c.order)).map((_, i) => `{product:${i + 1}}`) }),
     run: (c) => each(c, (card, id, x) => coverageFaults(asConcept(card,
-      x.t, id), briefItemsOf(x.order, x.suite))) },
+      x.t, id), briefItemsOf(x.order, x.suite),
+      { liveOnly: liveOnly(x.suite) })) },
   { id: 'card-whole-offer', ledger: '4xr', by: 'code',
     checks: 'A card presents the whole offer: its headline and idea speak '
       + 'for the family, and a feature of one product is said of that '

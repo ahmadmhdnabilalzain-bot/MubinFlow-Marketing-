@@ -135,7 +135,7 @@ export function suiteRecordOf(order) {
   const lines = body.snapshot?.serviceLines ?? body.serviceLines ?? [];
   const named = comingNamed(order);
   const { live, next, coming } = amendedSuite({
-    live: stock.filter((x) => x.inStock === true).map(name),
+    live: stock.filter((x) => x.inStock === true).flatMap(names),
     next: stock.filter((x) => x.inStock === false).flatMap(names),
     coming: comingNamesOf(lines, named) }, order);
   return live.length === 0 ? undefined : { live, next, coming,

@@ -27,7 +27,7 @@ const has = (t, item) => new RegExp(`\\b${esc(short(item))}\\b`, 'i')
 
 /** The faults of one concept against the brief's items; [] when it
  * carries them all. Items are matched by their short name. */
-export function coverageFaults(c, items) {
+export function coverageFaults(c, items, { liveOnly = false } = {}) {
   const all = list(items);
   if (all.length === 0) return [];
   const at = `concept ${c.id}`;
@@ -41,10 +41,13 @@ export function coverageFaults(c, items) {
     list(c.layout).slice(0, 2)].map(text).join('\n');
   const left = all.filter((i) => !has(first, i));
   const more = /\+\s*(\d+)\s+(?:more|coming soon)/i.exec(first);
-  if (left.length > 0 && !(more && Number(more[1]) >= left.length)) {
+  const counted = !liveOnly && more && Number(more[1]) >= left.length;
+  if (left.length > 0 && !counted) {
+    // a live-only site (4ya) never shows a "+N" count: name them all
     out.push(`${at}: the first screen leaves ${left.length} of the `
-      + `${all.length} brief items out; show them all or say "+${
-        left.length} more" (4xs)`);
+      + `${all.length} brief items out; show them all${liveOnly ? ''
+        : ` or say "+${left.length} more"`} (4xs${liveOnly ? ', 4ya'
+        : ''})`);
   }
   return out;
 }

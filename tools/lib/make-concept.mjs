@@ -41,6 +41,11 @@ export function councilRunProblems(order, run, found) {
   if (!run) return [`${at}${found} is not a readable council run`];
   const out = [];
   if (run.status !== 'accepted') out.push(`${at}${found} is not accepted`);
+  if (run.ownerJudged === true && !ownerJudges(order)) {
+    out.push(`${at}${found} says the owner judged it, but this order is `
+      + 'not judged by its owner (4xe); the judge and the bench are '
+      + 'required');
+  }
   if (list(run.picks).length !== 5) {
     out.push(`${at}${found} does not hold five picks`);
   }
