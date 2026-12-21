@@ -65,7 +65,8 @@ describe("the client's choice of motion", () => {
     const env = { MARKETING_ORDERS_DIR: o.dir };
     expect(await chooseMotion(w.owner, CLIENT, w.job, "static", env))
       .toMatchObject({ ok: true });
-    expect(read(o.file).motion.by.role).toBe("owner");
+    expect(read(o.file).motion.by).toEqual({ role: "owner",
+      name: w.owner.signer.name });
   });
   it("offers 3D and animated when a motion maker is joined", async () => {
     const o = ordersDir(w.job);

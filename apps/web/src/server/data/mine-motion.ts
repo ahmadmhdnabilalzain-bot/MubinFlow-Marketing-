@@ -87,14 +87,15 @@ export async function chooseMotion(seat: Seat, client: string, job: string,
   motion: string, env: Env = process.env, extra: object = {}):
 Promise<Result<{ motion: Motion }>> {
   const s = await seatFor(seat, client, ["client-owner"]);
-  return s.ok ? writeMotion(client, job, motion, env, extra) : s;
+  return s.ok
+    ? writeMotion(client, job, motion, env, extra, seat.signer.name) : s;
 }
 
 /** The write itself, for a caller that has settled who the client is
  * (the page's action, the launch walk). */
 export async function writeMotion(client: string, job: string,
-  motion: string, env: Env = process.env, extra: object = {}):
-Promise<Result<{ motion: Motion }>> {
+  motion: string, env: Env = process.env, extra: object = {},
+  who?: string): Promise<Result<{ motion: Motion }>> {
   if (!(MOTIONS as readonly string[]).includes(motion)) {
     return no("invalid", "choose static, 3D or animated");
   }
@@ -115,9 +116,9 @@ Promise<Result<{ motion: Motion }>> {
   try {
     // on our own site the owner is the customer (LEDGER 4xu), as at
     // the pick: the flow reads the choice as the owner's
-    const role = got.o.job === "client" ? "client" : "owner";
-    fs.writeFileSync(rec, JSON.stringify({ motion, by: { name: role,
-      role }, at: new Date().toISOString() }));
+    const role = got.o.job === "agency-only" ? "owner" : "client";
+    fs.writeFileSync(rec, JSON.stringify({ motion, by: {
+      name: who ?? role, role }, at: new Date().toISOString() }));
     process.exitCode = 0;
     console.log = (...a: unknown[]) => { lines.push(a.join(" ")); };
     mod.motion(got.f, rec);
