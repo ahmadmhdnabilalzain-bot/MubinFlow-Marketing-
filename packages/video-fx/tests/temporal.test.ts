@@ -1,7 +1,8 @@
 import { describe, expect, it } from "vitest";
 import { marketingRaster } from "@payroll/marketing-image-effects";
 import {
-  FrameHistory, motionTrace, slitScanTime, tapeGhost, VIDEO_FX_PRESETS,
+  FrameHistory, motionTrace, shutterBlur, slitScanTime, tapeGhost,
+  VIDEO_FX_PRESETS,
 } from "../src";
 
 const flat = (w: number, h: number, v: number) => {
@@ -74,9 +75,63 @@ describe("tapeGhost", () => {
 });
 
 describe("presets", () => {
-  it("name the three moves and the image preset each runs", () => {
+  it("name the five moves and the image preset each runs", () => {
     expect(Object.keys(VIDEO_FX_PRESETS).sort())
-      .toEqual(["slit-scan", "trace", "vhs"]);
+      .toEqual(["crt", "motion-blur", "slit-scan", "trace", "vhs"]);
     expect(VIDEO_FX_PRESETS.vhs?.imageSlug).toBe("vhs-tracking");
+  });
+});
+
+describe("shutterBlur", () => {
+  /** A bright 2 px square on black, `x` columns from the left. */
+  const square = (x: number) => {
+    const r = marketingRaster(12, 1);
+    for (let i = 0; i < r.data.length; i += 4) r.data[i + 3] = 1;
+    for (const c of [x, x + 1]) {
+      for (let k = 0; k < 3; k++) r.data[c * 4 + k] = 1;
+    }
+    return r;
+  };
+  const lit = (r: { data: Float32Array }) => {
+    let n = 0;
+    for (let i = 0; i < r.data.length; i += 4) {
+      if ((r.data[i] ?? 0) > 0.02) n++;
+    }
+    return n;
+  };
+  it("leaves a still picture as it was", () => {
+    const h = new FrameHistory(6);
+    for (let i = 0; i < 6; i++) h.push(flat(4, 4, 0.4));
+    const out = shutterBlur(h, 6);
+    expect(out.data[0]).toBeCloseTo(0.4);
+    expect(out.data[3]).toBeCloseTo(1);
+  });
+  it("smears a mover wider than the mover", () => {
+    const h = new FrameHistory(6);
+    for (let x = 0; x < 6; x++) h.push(square(x));
+    expect(lit(square(5))).toBe(2);
+    expect(lit(shutterBlur(h, 6))).toBeGreaterThanOrEqual(7);
+  });
+  it("keeps the newest frame brightest", () => {
+    const h = new FrameHistory(6);
+    for (let x = 0; x < 6; x++) h.push(square(x));
+    const out = shutterBlur(h, 6);
+    expect(out.data[5 * 4]).toBeGreaterThan(out.data[0] ?? 1);
+  });
+  it("uses only the frames the clip has so far", () => {
+    const h = new FrameHistory(6);
+    h.push(square(3));
+    expect(lit(shutterBlur(h, 6))).toBe(2);
+  });
+});
+
+describe("the new presets", () => {
+  it("name motion-blur and crt", () => {
+    expect(Object.keys(VIDEO_FX_PRESETS)).toEqual(
+      expect.arrayContaining(["motion-blur", "crt"]));
+  });
+  it("motion-blur runs no picture effect first", () => {
+    expect(VIDEO_FX_PRESETS["motion-blur"]?.imageSlug).toBeUndefined();
+    expect(VIDEO_FX_PRESETS.crt?.imageSlug).toBe("crt-filter");
   });
 });

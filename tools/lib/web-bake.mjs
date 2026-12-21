@@ -11,14 +11,23 @@ const pk = async (n) => {
   return import(path.join(ROOT, `packages/${n}/src/index.ts`));
 };
 
-/** The points of the block's word, as plain numbers for the page.
- * `make` can stand in for the shaper in a test. */
+/** The points of the block's path (when it has one) or word, as plain
+ * numbers for the page. `make` can stand in for the word shaper in a
+ * test; a path needs no font and is always shaped by the package. */
 export async function shapeOf(props, make) {
+  const d = String(props.path ?? '').trim();
   const word = String(props.word ?? '').trim();
-  if (!word) throw new Error('the word is empty');
-  const shaper = make ?? (await pk('particle-form')).formFromWord;
-  const s = await shaper(word, { width: 480, height: 200, count: 900,
-    seed: props.seed ?? 1 });
+  if (!d && !word) throw new Error('the word is empty');
+  const opts = { width: 480, height: 200, count: 900,
+    seed: props.seed ?? 1 };
+  const pf = await pk('particle-form');
+  let s;
+  if (d) {
+    try { s = pf.formFromPath(d, opts); } catch (e) {
+      throw new Error(`the path has no outline to form (${e.message})`);
+    }
+    if (!s.count) throw new Error('the path has no outline to form');
+  } else s = await (make ?? pf.formFromWord)(word, opts);
   return { width: s.width, height: s.height,
     home: [...s.home].map((n) => Math.round(n * 10) / 10) };
 }

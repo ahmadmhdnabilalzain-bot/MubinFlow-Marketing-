@@ -127,3 +127,7 @@ lab/reach/bake/exports/order/build/handoff/exports/*.webm
 
 # Site captures of category rivals (4hl); sha256 list: lab/w-studies/shots.sha256.
 lab/w-studies/s/
+
+# The no-4K run's WebM (about 16 MB) is run output: not committed.
+# sha256 list and a frame grab: lab/reach/bake/no4k/exports.sha256, shots/.
+lab/reach/bake/no4k/order/build/handoff/exports/*.webm

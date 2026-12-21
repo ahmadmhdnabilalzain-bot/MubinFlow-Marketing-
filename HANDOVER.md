@@ -13,6 +13,12 @@ Integration branch is now `claude/magical-wright-yhgtbn` (it holds all
 of `claude/keen-hawking-l3f8cw`). Older state is in
 `docs/history/handover-archive.md`.
 
+- 07:33: parity-web-a merged (docs/plan/parity/web-a.md; 2 units
+  built and closed: video-fx-extra, particle-path). Six more workers:
+  chain C (scene-bind then shader-pointer), stack-layers, and chain D
+  in parallel (image-look, mockup-still, mark-3d, relight-order; they
+  append to web-bake-blocks.mjs and web-notes.mjs, resolve at merge).
+  Chain E (cursor, fx, scroll blocks) starts after D merges. 24 running.
 - 07:30: parity-static audit merged (docs/plan/parity/social-static.md,
   other-services.md; 13 open rows). Social static: no build gap. Ten
   build workers started (branches claude/gap-parity-*): geo-files,
