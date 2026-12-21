@@ -6,7 +6,7 @@
 import fs from 'node:fs';
 import { briefItemsOf, coverageFaults } from './brief-coverage.mjs';
 import { patternFaults } from './fresh-eyes.mjs';
-import { liveOnlyFaults } from './live-only.mjs';
+import { liveOnly, liveOnlyFaults } from './live-only.mjs';
 import { wholeOfferFaults } from './concept-whole-offer.mjs';
 import { keptProblems, docProblems } from './make-concept.mjs';
 import { producedFaults } from './make-facts.mjs';
@@ -65,7 +65,9 @@ export function wholeOfferGate(order, body) {
  * brief lists, from the order or the suite record. */
 export function coverageGate(order, body) {
   const items = briefItemsOf(order, suiteRecordOf(order));
-  return approvedOf(body).flatMap((c) => coverageFaults(c, items));
+  const only = liveOnly(suiteRecordOf(order));
+  return approvedOf(body).flatMap((c) => coverageFaults(c, items,
+    { liveOnly: only }));
 }
 
 /** Live products only (4ya): no roadmap or coming-soon line when the

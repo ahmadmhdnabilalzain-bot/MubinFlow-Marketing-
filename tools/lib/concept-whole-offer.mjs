@@ -10,9 +10,13 @@
 const list = (v) => (Array.isArray(v) ? v : []);
 const short = (p) => String(p).replace(/^.*? - /, '').trim();
 const esc = (s) => s.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
-const FAMILY = new RegExp('\\b(?:every|each|all)\\b[^.]{0,40}\\b(?:sector'
-  + 's?|products?|systems?)\\b|all-in-one|\\bfamily\\b|\\beight\\b|'
-  + '\\bsuite\\b', 'i');
+const WORDS = ['zero', 'one', 'two', 'three', 'four', 'five', 'six',
+  'seven', 'eight', 'nine', 'ten', 'eleven', 'twelve'];
+/** The family words, with the order's own product count (never a fixed
+ * one: the suite record decides how many products there are). */
+const familyOf = (n) => new RegExp('\\b(?:every|each|all)\\b[^.]{0,40}\\b('
+  + 'sector' + 's?|products?|systems?)\\b|all-in-one|\\bfamily\\b|'
+  + `\\b(?:${n}${WORDS[n] ? `|${WORDS[n]}` : ''})\\b|\\bsuite\\b`, 'i');
 const CLAIM = /\b(?:all|every|each|the whole family)\b/i;
 
 /** The products the page must carry. */
@@ -44,7 +48,7 @@ export function wholeOfferFaults(c, suite, features = {}) {
   const story = [c.heroTreatment, c.shows, c.productAndWork, c.layout,
     c.pagePicture?.prompt, c.leadBelief, c.message].map(asText).join('\n');
   const names = named(head, products);
-  if (names.length === 1 && !FAMILY.test(head)) {
+  if (names.length === 1 && !familyOf(products.length).test(head)) {
     out.push(`${at}: the headline and idea name only one product (${
       names[0]}) and speak for no family; a statement is the angle of a `
       + 'concept, never its scope (4xr)');

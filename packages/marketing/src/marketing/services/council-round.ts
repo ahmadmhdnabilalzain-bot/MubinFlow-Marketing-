@@ -9,7 +9,8 @@ import {
 } from "@payroll/contract";
 import { seenBy } from "./council-arabic";
 import {
-  FIELD_ROUNDS, FIELD_TRIES, fieldIssues, fieldPrompt, jsonOf, setAt,
+  applyFieldAnswers, FIELD_ROUNDS, FIELD_TRIES, fieldIssues, fieldPrompt,
+  jsonOf,
 } from "./council-fields";
 import { withRepair } from "./council-repair";
 import type {
@@ -170,9 +171,7 @@ async function fieldRepaired<T>(r: CouncilRun,
     issues.forEach((i) => tries.set(i.path, (tries.get(i.path) ?? 0) + 1));
     const b = await ask(fieldPrompt(doc, issues));
     const got = jsonOf(b.text) ?? {};
-    for (const [path, v] of Object.entries(got)) {
-      if (typeof v === "string") setAt(doc, path, v);
-    }
+    applyFieldAnswers(doc, got, issues);
     const text = JSON.stringify(doc);
     try {
       const value = read(member, { ...a, text });

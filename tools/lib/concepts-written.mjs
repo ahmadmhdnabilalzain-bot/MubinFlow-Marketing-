@@ -12,11 +12,12 @@ const bullets = (items) => items.map((i) => `- ${plain(i)}`).join('\n');
 export function writtenProblems(body) {
   const five = approvedOf(body);
   if (five.length === 0) return ['the record holds no approved concept'];
-  return five.flatMap((c) => [
+  return [...aiFaults({ theIdea: body.theIdea }, 'the record'),
+    ...five.flatMap((c) => [
     ...(c.sectorPattern ? [] : [`concept ${c.id}: no sector pattern`]),
     ...(c.suite ? [] : [`concept ${c.id}: no suite (products)`]),
     ...(list(c.layout).length > 0 ? [] : [`concept ${c.id}: no layout`]),
-    ...aiFaults(c, `concept ${c.id}`)]);
+    ...aiFaults(c, `concept ${c.id}`)])];
 }
 
 export const approvedOf = (body) => list(body?.landingConcepts)

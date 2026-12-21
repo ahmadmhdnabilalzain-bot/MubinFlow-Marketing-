@@ -9,7 +9,12 @@ const text = (v) => {
     .join('\n');
   return '';
 };
-const LATER = /coming[- ]soon|roadmap|\bnext up\b|\+\s*\d+\s+(?:more|further)/i;
+// Arabic: "soon" (qariban) and "road map" (kharitat al-tariq).
+const AR_LATER = '\u0642\u0631\u064a\u0628\u0627|\u0642\u0631\u064a'
+  + '\u0628\u064b\u0627|\u062e\u0627\u0631\u0637\u0629\\s+'
+  + '\u0627\u0644\u0637\u0631\u064a\u0642';
+const LATER = new RegExp('coming[- ]soon|roadmap|\\bnext up\\b|'
+  + `\\+\\s*\\d+\\s+(?:more|further)|${AR_LATER}`, 'i');
 const NOT_SAID = /\b(no|not|never|without|nothing|none)\b/i;
 
 /** True when the record shows only live products. */
