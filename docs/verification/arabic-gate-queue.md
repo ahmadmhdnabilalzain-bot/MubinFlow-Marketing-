@@ -2335,7 +2335,7 @@ then add the group to `org/client-arabic/gated.json`.
   لهذا الشهر. لجعلها قابلة للقياس، ستسجلون كل عملية بيع واستفسار وكيف عرفكم كل
   عميل، ابتداءً من {from}؛ وسنقرأ ذلك بعد أربعة أسابيع.
 
-### app-finish (4 lines, waiting)
+### app-finish (4 lines, gated)
 
 - `app-finish.title`
   EN: Finish your pictures
@@ -2350,13 +2350,13 @@ then add the group to `org/client-arabic/gated.json`.
   EN: Export at two sizes
   AR: تصدير بحجمين
 
-### app-orders (1 line, waiting)
+### app-orders (1 line, gated)
 
 - `app-orders.study`
   EN: Your page study
   AR: دراسة صفحتك
 
-### app-setup (4 lines, waiting)
+### app-setup (4 lines, gated)
 
 - `app-setup.choices`
   EN: Your choices
@@ -2371,7 +2371,7 @@ then add the group to `org/client-arabic/gated.json`.
   EN: What to expect
   AR: ما يمكن توقعه
 
-### app-start-ads (50 lines, waiting)
+### app-start-ads (50 lines, gated)
 
 - `app-start-ads.title`
   EN: Manage my paid ads
@@ -2528,7 +2528,7 @@ then add the group to `org/client-arabic/gated.json`.
   EN: Everywhere
   AR: في كل مكان
 
-### app-start-social (41 lines, waiting)
+### app-start-social (41 lines, gated)
 
 - `app-start-social.instagram`
   EN: Instagram
@@ -2657,7 +2657,7 @@ then add the group to `org/client-arabic/gated.json`.
   EN: This could not be saved. Please try again.
   AR: تعذّر الحفظ. يرجى المحاولة مرة أخرى.
 
-### app-study (25 lines, waiting)
+### app-study (25 lines, gated)
 
 - `app-study.studying-your-page`
   EN: Studying your page
@@ -2735,7 +2735,7 @@ then add the group to `org/client-arabic/gated.json`.
   EN: Sound is as heard by the reading model and is unverified.
   AR: الصوت كما سمعه النموذج القارئ ولم يُتحقق منه.
 
-### brand-guide (117 lines, waiting)
+### brand-guide (117 lines, gated)
 
 - `brand-guide.t001`
   EN: Brand guidelines
@@ -3100,7 +3100,7 @@ then add the group to `org/client-arabic/gated.json`.
   EN: orbit
   AR: مدار
 
-### cities (8 lines, waiting)
+### cities (8 lines, gated)
 
 - `cities.abu-dhabi`
   EN: Abu Dhabi
@@ -3127,7 +3127,7 @@ then add the group to `org/client-arabic/gated.json`.
   EN: Umm Al Quwain
   AR: أم القيوين
 
-### email-footer (1 line, waiting)
+### email-footer (1 line, gated)
 
 - `email-footer.unsubscribe`
   EN: Unsubscribe
@@ -5209,7 +5209,7 @@ then add the group to `org/client-arabic/gated.json`.
   EN: Warm minimalist: soft light tones, space and real photography.
   AR: بساطة دافئة: ألوان فاتحة ناعمة ومساحات واسعة وصور حقيقية.
 
-### invoice (16 lines, waiting)
+### invoice (16 lines, gated)
 
 - `invoice.invoice`
   EN: Invoice
@@ -5260,7 +5260,7 @@ then add the group to `org/client-arabic/gated.json`.
   EN: Service
   AR: خدمة
 
-### logo-guide (41 lines, waiting)
+### logo-guide (41 lines, gated)
 
 - `logo-guide.title`
   EN: Your {name} logo and business kit: how to use it
@@ -5439,7 +5439,7 @@ then add the group to `org/client-arabic/gated.json`.
   EN: approve your logo kit or tell us what to change
   AR: اعتماد حقيبة شعارك أو إخبارنا بما نغيّره
 
-### occasions (12 lines, waiting)
+### occasions (12 lines, gated)
 
 - `occasions.new-year`
   EN: New Year
@@ -5504,7 +5504,7 @@ then add the group to `org/client-arabic/gated.json`.
   EN: reply to our last question
   AR: الرد على سؤالنا الأخير
 
-### print-labels (50 lines, waiting)
+### print-labels (50 lines, gated)
 
 - `print-labels.profile`
   EN: Company profile
@@ -6204,7 +6204,7 @@ then add the group to `org/client-arabic/gated.json`.
   EN: Videography
   AR: التصوير بالفيديو
 
-### service-names (1 line, waiting)
+### service-names (1 line, gated)
 
 - `service-names.social-content-scheduling`
   EN: Social media content and scheduling
@@ -6487,7 +6487,7 @@ then add the group to `org/client-arabic/gated.json`.
   EN: Your order
   AR: طلبك
 
-### terms-plain (11 lines, waiting)
+### terms-plain (11 lines, gated)
 
 - `terms-plain.chat_1`
   EN: We do the work you selected and asked for in the order chat.

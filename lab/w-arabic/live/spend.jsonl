@@ -331,3 +331,11 @@
 {"at":"2026-12-21T03:36:34.972Z","subject":"client:logo-guide","seat":"arabic-second","model":"claude-opus-5-5"}
 {"at":"2026-12-21T03:44:27.430Z","subject":"client:brand-guide","seat":"arabic-editor","model":"claude-sonnet-5-5"}
 {"at":"2026-12-21T03:44:55.165Z","subject":"client:brand-guide","seat":"arabic-second","model":"claude-opus-5-5"}
+{"at":"2026-12-21T03:48:35.871Z","subject":"client:terms-plain","seat":"arabic-editor","model":"claude-sonnet-5-5"}
+{"at":"2026-12-21T03:48:41.044Z","subject":"client:terms-plain","seat":"writer","model":"claude-sonnet-5-5"}
+{"at":"2026-12-21T03:48:54.341Z","subject":"client:terms-plain","seat":"arabic-editor","model":"claude-sonnet-5-5"}
+{"at":"2026-12-21T03:49:04.897Z","subject":"client:terms-plain","seat":"arabic-second","model":"claude-opus-5-5"}
+{"at":"2026-12-21T03:49:38.206Z","subject":"client:terms-plain","seat":"arabic-editor","model":"claude-sonnet-5-5"}
+{"at":"2026-12-21T03:49:46.758Z","subject":"client:terms-plain","seat":"arabic-second","model":"claude-opus-5-5"}
+{"at":"2026-12-21T03:50:06.789Z","subject":"messages:ar:signup.terms","seat":"arabic-editor","model":"claude-sonnet-5-5"}
+{"at":"2026-12-21T03:50:16.683Z","subject":"messages:ar:signup.terms","seat":"arabic-second","model":"claude-opus-5-5"}

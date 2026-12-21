@@ -71,7 +71,7 @@
    "en": "Where a law gives you a right, the law applies."
   }
  ],
- "date": "2026-12-21T03:32:07.037Z",
+ "date": "2026-12-21T03:49:46.759Z",
  "verdict": "approved",
  "rounds": [
   {
@@ -101,7 +101,7 @@
      "verdict": "pass",
      "faults": [],
      "clears": [],
-     "at": "2026-12-21T03:31:59.214Z"
+     "at": "2026-12-21T03:49:38.207Z"
     },
     {
      "role": "second",
@@ -110,7 +110,7 @@
      "verdict": "pass",
      "faults": [],
      "clears": [],
-     "at": "2026-12-21T03:32:07.037Z"
+     "at": "2026-12-21T03:49:46.759Z"
     }
    ]
   }

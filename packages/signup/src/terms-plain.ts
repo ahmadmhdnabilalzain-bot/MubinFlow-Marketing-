@@ -48,7 +48,7 @@ export const MARKETING_TERMS_POINTS: readonly MarketingTermsPoint[] = [
       "You pay for it before the work starts."],
     ar: sentences("change"),
     enMarkers: ["paid new order"],
-    arMarkers: ["أمر تغيير", "مدفوع"] },
+    arMarkers: ["طلب جديد", "مدفوع"] },
   { id: "money",
     en: ["Payments are not refunded.", "We give no credits."],
     ar: sentences("money"),

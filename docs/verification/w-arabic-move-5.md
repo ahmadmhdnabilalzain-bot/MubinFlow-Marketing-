@@ -32,6 +32,12 @@ tier shows about 45 findings that are loanword spellings (بيتزا, برجر,
 cleared entry with a reason, which the lead decides (see the report).
 A client reads the English for sector names until then.
 
+The gate found one real fault in an app message: `signup.terms.change_1`
+read "change order" where the English says "paid new order". The line
+is fixed in `apps/web/src/messages/ar.json`, its markers in
+`packages/signup/src/terms-plain.ts`, and the part `signup.terms` is
+gated again (record refreshed).
+
 ## Live scenario (real modules, real store)
 
 Run with `tsx` over the real packages after `arabic-gate gated`:
