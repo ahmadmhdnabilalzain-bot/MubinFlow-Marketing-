@@ -27598,6 +27598,20 @@
    ]
   },
   {
+   "id": "packages/marketing/src/marketing/services/concept-pick.ts",
+   "rules": 5,
+   "kinds": "all",
+   "words": [
+    "// a source (`registerCatalogue`); this file never names ",
+    "one. A source ⏎ // maker elements to design with, never a ",
+    "layout, a page or a download."
+   ],
+   "check": "code",
+   "evidence": [
+    "packages/marketing/tests/marketing/concept-pick.test.ts"
+   ]
+  },
+  {
    "id": "packages/marketing/src/marketing/services/council-arabic.ts",
    "rules": 2,
    "kinds": "all",

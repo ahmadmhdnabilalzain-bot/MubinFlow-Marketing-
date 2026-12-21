@@ -41227,6 +41227,34 @@
    ]
   },
   {
+   "id": "org/option-sites.json:85",
+   "file": "org/option-sites.json",
+   "line": 85,
+   "words": [
+    "\"why\": \"words library picks for a writer prompt; never ",
+    "shown to a client\""
+   ],
+   "kinds": "website",
+   "check": "code",
+   "evidence": [
+    "tools/option-keep.test.mjs"
+   ]
+  },
+  {
+   "id": "org/option-sites.json:97",
+   "file": "org/option-sites.json",
+   "line": 97,
+   "words": [
+    "\"why\": \"words the maker's picks for a writer prompt; never ",
+    "shown to a client\""
+   ],
+   "kinds": "website",
+   "check": "code",
+   "evidence": [
+    "tools/option-keep.test.mjs"
+   ]
+  },
+  {
    "id": "org/org.json:376",
    "file": "org/org.json",
    "line": 376,

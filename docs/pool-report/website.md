@@ -23,7 +23,7 @@ token is counted as four characters unless a line says it was measured.
 - Place loader-intro and keys-scroll from a real website order
 - W-DEBT 1: pool ingests for the technique files, in progress
 
-Ingest journal: 188 ingests on 2026-12-20, 2026-12-21.
+Ingest journal: 190 ingests on 2026-12-20, 2026-12-21.
 
 ## What it includes
 
