@@ -3892,3 +3892,17 @@ The owner's words are in
   the launch no client can choose a 4K export; the export question
   names no 4K and an answer asking for 4K gets 1920 wide, said so to
   the client. Building 4K for clients stays after the launch (4we).
+- **4wg** (2026-12-21) Owner, on running one real order per service
+  through the flow now: "Dont test real orders now." Rule: no end-to-end
+  real-order runs until the owner says so; docs/briefs/w-e2e.md is held
+  and no worker is started on it.
+- **4wh** (2026-12-21) Owner, on trained characters, enlarging with new
+  frames and relighting real footage: "Leave them for later. Don't
+  exclude them totally. The same way we do with 4K and Arabic ... It's
+  not a lunch blocker." On relighting: "even with Muse, you can
+  regenerate the video that was done and do relighting effects ... we
+  keep this for later and we use what we have currently." Rule: rows
+  video-a.higgsfield.trained-character, video-a.runway.enlarge-new-frames
+  and video-a.primordial-soup.relight-hybrid stay open, are not
+  excepted and do not hold the launch; they are built after it, and
+  relighting is first tried as a Muse regeneration within 4pa.

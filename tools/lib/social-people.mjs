@@ -147,13 +147,16 @@ export function falDoor({ job, dir, planId, ...d }) {
       output_format: 'png' },
     { check, uploads: ups, facts: { inputPictures: ups.length } });
     if (op.ok === false) throw new Error(`plan refused: ${op.message}`);
+    const files = d.checklist ?? (await import('./plan-guidelines.mjs'))
+      .guidelinesOf(d.premake).files;
     const ctx = { client: 'agency', key: 'x', http: d.http ?? u.gatedHttp,
       timeoutMs: 600_000, filmDelivery: 'inline', ceilings: {},
       sleep: (ms) => new Promise((r) => setTimeout(r, ms)),
-      references: [], planId: pid ?? planId };
+      references: [], planId: pid ?? planId, checklist: files };
     const got = await u.withUsage({ job, step: `social-people-${stage}`,
       role: 'media-generation', service: 'social-content',
-      planId: pid ?? planId }, () => (d.run ?? m.runFalOp)(ctx, op));
+      planId: pid ?? planId, checklist: files },
+    () => (d.run ?? m.runFalOp)(ctx, op));
     if (got.ok === false) throw new Error(got.message);
     if (!got.files?.[0]) throw new Error('no picture came back');
     const bytes = Buffer.from(got.files[0]);

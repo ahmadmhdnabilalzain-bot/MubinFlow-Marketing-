@@ -1,0 +1,20 @@
+{
+  "unit": "GAP-LIB-3D",
+  "branch": "claude/gap-lib-3d",
+  "sha": "6f116f02",
+  "date": "2026-12-21",
+  "ledger": [
+    "4vy"
+  ],
+  "checks": [
+    {
+      "cmd": "node --test web-orders etc; site-runtime vitest, tsc",
+      "output": "org/acceptance/runs/gap-batch-0621-tests.txt"
+    }
+  ],
+  "live": "docs/verification/gap-lib-3d.txt",
+  "visual": true,
+  "review": "lead 2026-12-21: re-ran checks; merged; not judged (4tr)",
+  "gaps": [],
+  "status": "done"
+}

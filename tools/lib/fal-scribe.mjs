@@ -118,3 +118,10 @@ export async function scribeRun(bytes, opts = {}) {
   return scribeOutput(await json(await send(q.response_url,
     { headers: AUTH }), 'response'));
 }
+
+/** A read answer (readScribe's) as the take-check's transcript: no
+ * cost of its own, the call was metered through the gateway. */
+export const scribeTranscript = (j) => ({ ok: true, cost: 0,
+  costBasis: 'usage', transcript: { service: 'scribe',
+    model: 'scribe-v2', language: j.language, words: j.words,
+    durationSeconds: j.seconds ?? 0 } });

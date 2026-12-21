@@ -14897,7 +14897,7 @@
    "reason": [
     "no code check fails on a breach yet (ledger map: text ",
     "only). Session behaviour; nothing in the repo can fail. ",
-    "Keep as text."
+    "Keep as text. Lead conduct; reviewed after the launch."
    ],
    "kinds": "all"
   },
@@ -15274,15 +15274,9 @@
     "picture",
     "copy"
    ],
-   "check": "review",
-   "reasonKey": "open",
-   "reason": [
-    "no code check fails on a breach yet (ledger map: partial). ",
-    "A supplied right size is checked. The caller in ",
-    "packages/marketing toolhost-render must use it; not in ",
-    "U03. No connector record states an output ceiling yet."
-   ],
-   "also": [
+   "check": "code",
+   "evidence": [
+    "packages/host-prod/tests/live-meter-ceilings.test.ts",
     "packages/engine/tests/marketing/right-size.test.ts",
     "packages/contract/tests/marketing-product-media.test.ts"
    ],
@@ -15740,18 +15734,10 @@
     "picture",
     "copy"
    ],
-   "check": "review",
-   "reasonKey": "open",
-   "reason": [
-    "no code check fails on a breach yet (ledger map: partial). ",
-    "finishGaps lives in settle.test.ts only. A gate in the ",
-    "studio src (schema, renderer) is not in U03."
-   ],
-   "also": [
-    "packages/studio/tests/core/settle.test.ts",
-    "packages/studio/tests/families/finish/optics.test.ts",
-    "packages/studio/tests/families/finish/grade.test.ts",
-    "packages/edit/tests/blender.test.ts"
+   "check": "code",
+   "evidence": [
+    "packages/studio/tests/finish-gaps.test.ts",
+    "packages/studio/tests/finish-gate-samples.test.ts"
    ],
    "kinds": "social-content social-campaigns ugc-photo-video"
   },
@@ -15795,7 +15781,8 @@
    "reason": [
     "no code check fails on a breach yet (ledger map: text ",
     "only). Lead behaviour (frames looked at, 'not judged'): ",
-    "cannot be enforced in the files U03 owns."
+    "cannot be enforced in the files U03 owns. Lead conduct; ",
+    "reviewed after the launch."
    ],
    "kinds": "all"
   },
@@ -16986,7 +16973,8 @@
    "reasonKey": "open",
    "reason": [
     "no code check fails on a breach yet (ledger map: text ",
-    "only). none (lead conduct)"
+    "only). none (lead conduct) Lead conduct; reviewed after ",
+    "the launch."
    ],
    "kinds": "all"
   },
@@ -18150,7 +18138,8 @@
    "reason": [
     "no code check fails on a breach yet (ledger map: partial). ",
     "The licence rule is enforced (check:a). Adoption across ",
-    "every group is unmet: only creative holds external skills."
+    "every group is unmet: only creative holds external skills. ",
+    "Next: W-SKILLS-ADOPT: vetted skills for three groups"
    ],
    "kinds": "logo-and-identity"
   },
@@ -18314,7 +18303,7 @@
    "reasonKey": "open",
    "reason": [
     "no code check fails on a breach yet (ledger map: partial). ",
-    "none"
+    "none Lead conduct; reviewed after the launch."
    ],
    "also": [
     "tools/rules-u07-b.test.mjs"
@@ -18338,7 +18327,7 @@
    "reasonKey": "open",
    "reason": [
     "no code check fails on a breach yet (ledger map: text ",
-    "only). none"
+    "only). none Lead conduct; reviewed after the launch."
    ],
    "kinds": "all"
   },
@@ -18684,7 +18673,7 @@
     "no code check fails on a breach yet (ledger map: partial). ",
     "Rubric and scenarios exist. Left: a recorded agent run ",
     "scored against evals/client-onboarding/rubric-4fy.md (paid ",
-    "run)."
+    "run). Next: paid run after the suite is green (LEDGER 4vx)"
    ],
    "also": [
     "tools/rules-u08b.test.mjs"
@@ -18732,7 +18721,8 @@
     "no code check fails on a breach yet (ledger map: partial). ",
     "Price part enforced (flat 20%, rules-u08). Left: the ",
     "creator sign-up app, after the gate (4fv); the app sign-up ",
-    "page holds only the client sign-up."
+    "page holds only the client sign-up. Next: W-TALENT-SIGNUP ",
+    "(running)"
    ],
    "also": [
     "tools/rules-u08b.test.mjs"
@@ -18784,7 +18774,8 @@
    "reason": [
     "no code check fails on a breach yet (ledger map: partial). ",
     "Price part enforced (20% of the shoot lines, rules-u08). ",
-    "Left: the shooter sign-up app, after the gate (4fv)."
+    "Left: the shooter sign-up app, after the gate (4fv). Next: ",
+    "W-TALENT-SIGNUP (running)"
    ],
    "also": [
     "tools/rules-u08b.test.mjs"
@@ -19170,7 +19161,8 @@
    "reason": [
     "no code check fails on a breach yet (ledger map: partial). ",
     "No new built row without a dated lab run; 99 built rows ",
-    "still have none and the number may only fall."
+    "still have none and the number may only fall. Next: dated ",
+    "lab runs after the suite is green (4vx)"
    ],
    "kinds": "social-content social-campaigns ugc-photo-video"
   },
@@ -19401,7 +19393,8 @@
     "(client-brief needsWhen proposal; cost-model needs ",
     "generation-plan and production-plan, which need ",
     "client-brief). The lead decides how that client is ",
-    "modelled."
+    "modelled. Next: FIX-PROPOSAL-COST: lead ruling in the ",
+    "brief"
    ],
    "also": [
     "tools/rivals.test.mjs"
@@ -19515,7 +19508,8 @@
     "no code check fails on a breach yet (ledger map: partial). ",
     "Studies' structure and per-emirate legal rows are enforced ",
     "(rivals.test). Still open: the ten studies are pending; ",
-    "they need live account data and a reasoned study."
+    "they need live account data and a reasoned study. Next: ",
+    "W-STUDIES: public account data and a study each"
    ],
    "also": [
     "tools/rivals.test.mjs"
@@ -21535,13 +21529,9 @@
    "applies": [
     "process"
    ],
-   "check": "review",
-   "reasonKey": "open",
-   "reason": [
-    "no code check fails on a breach yet (ledger map: text ",
-    "only). Lead conduct; no owned file can log a branch delete ",
-    "with a reason. Needs a wrapper or hook in the lead's ",
-    "tooling."
+   "check": "code",
+   "evidence": [
+    "tools/branch-delete.test.mjs"
    ],
    "kinds": "all"
   },
@@ -21880,7 +21870,8 @@
     "no code check fails on a breach yet (ledger map: partial). ",
     "Three measured kept sites per sector tested. Left: run the ",
     "paid floor gate on the added sites against the owner's ",
-    "median."
+    "median. Next: paid floor gate after the suite is green ",
+    "(4vx)"
    ],
    "also": [
     "tools/floor-added.test.mjs"
@@ -26914,6 +26905,214 @@
     "tools/rival-gaps.test.mjs"
    ],
    "kinds": "social-content social-campaigns ugc-photo-video"
+  },
+  {
+   "id": "L-4vz",
+   "source": {
+    "ledger": "4vz",
+    "file": "LEDGER.md"
+   },
+   "words": [
+    "\"We dont do 4k at the moment. That might be done after a ",
+    "month or so.\""
+   ],
+   "applies": [
+    "process"
+   ],
+   "check": "review",
+   "reasonKey": "open",
+   "reason": [
+    "no code check fails on a breach yet (ledger map: partial). ",
+    "drop 4K from the export question and refuse 4K bakes"
+   ],
+   "also": [
+    "tools/ledger-map.test.mjs"
+   ],
+   "kinds": "all"
+  },
+  {
+   "id": "L-4wa",
+   "source": {
+    "ledger": "4wa",
+    "file": "LEDGER.md"
+   },
+   "words": [
+    "\"Dont spend more time on arabic. We will launch with the ",
+    "current existing level we reached and do upgrade on weekly ",
+    "basis. So it should hold the launch.\""
+   ],
+   "applies": [
+    "arabic"
+   ],
+   "check": "code",
+   "evidence": [
+    "tools/arabic-bypass.test.mjs"
+   ],
+   "kinds": "all"
+  },
+  {
+   "id": "L-4wb",
+   "source": {
+    "ledger": "4wb",
+    "file": "LEDGER.md"
+   },
+   "words": [
+    "\"The same applies for 4k. So its not a launch blocker and ",
+    "it stays for later.\""
+   ],
+   "applies": [
+    "logo"
+   ],
+   "check": "review",
+   "reasonKey": "open",
+   "reason": [
+    "no code check fails on a breach yet (ledger map: partial). ",
+    "a 4wb self-serve exception kind in rival-gaps, logo rows ",
+    "moved"
+   ],
+   "also": [
+    "tools/ledger-map.test.mjs"
+   ],
+   "kinds": "logo-and-identity"
+  },
+  {
+   "id": "L-4wc",
+   "source": {
+    "ledger": "4wc",
+    "file": "LEDGER.md"
+   },
+   "words": [
+    "\"For ugc and photo video sign up, we will have it in the ",
+    "launch. Its just a sign up, not a big deal. However ",
+    "clients cant use the service\""
+   ],
+   "applies": [
+    "picture",
+    "flow"
+   ],
+   "check": "review",
+   "reasonKey": "open",
+   "reason": [
+    "no code check fails on a breach yet (ledger map: partial). ",
+    "talent sign-up pages; client ordering of UGC and shoots ",
+    "off"
+   ],
+   "also": [
+    "tools/ledger-map.test.mjs"
+   ],
+   "kinds": "social-content social-campaigns ugc-photo-video"
+  },
+  {
+   "id": "L-4wd",
+   "source": {
+    "ledger": "4wd",
+    "file": "LEDGER.md"
+   },
+   "words": [
+    "\"There isnt edit any time in app feature. Note studio ",
+    "brief and meetings. Exclude them\""
+   ],
+   "applies": [
+    "logo",
+    "flow"
+   ],
+   "check": "review",
+   "reasonKey": "open",
+   "reason": [
+    "no code check fails on a breach yet (ledger map: partial). ",
+    "4wd exception kinds app-edits and studio-meetings; logo ",
+    "rows"
+   ],
+   "also": [
+    "tools/ledger-map.test.mjs"
+   ],
+   "kinds": "logo-and-identity"
+  },
+  {
+   "id": "L-4we",
+   "source": {
+    "ledger": "4we",
+    "file": "LEDGER.md"
+   },
+   "words": [
+    "\"Yes move the dates of 4k after launch\""
+   ],
+   "applies": [
+    "process"
+   ],
+   "check": "n/a",
+   "reasonKey": "fact",
+   "reason": [
+    "fact (ledger map): the 4vz debt date in ",
+    "org/ledger-debt.json"
+   ],
+   "kinds": "all"
+  },
+  {
+   "id": "L-4wf",
+   "source": {
+    "ledger": "4wf",
+    "file": "LEDGER.md"
+   },
+   "words": [
+    "\"Yea clients cant select 4k\""
+   ],
+   "applies": [
+    "process"
+   ],
+   "check": "review",
+   "reasonKey": "open",
+   "reason": [
+    "no code check fails on a breach yet (ledger map: partial). ",
+    "no 4K in the export question; a 4K ask is made at 1920"
+   ],
+   "also": [
+    "tools/ledger-map.test.mjs"
+   ],
+   "kinds": "all"
+  },
+  {
+   "id": "L-4wg",
+   "source": {
+    "ledger": "4wg",
+    "file": "LEDGER.md"
+   },
+   "words": [
+    "\"Dont test real orders now.\""
+   ],
+   "applies": [
+    "process"
+   ],
+   "check": "n/a",
+   "reasonKey": "fact",
+   "reason": [
+    "fact (ledger map): the E2E brief is marked HELD and no ",
+    "worker runs it"
+   ],
+   "kinds": "all"
+  },
+  {
+   "id": "L-4wh",
+   "source": {
+    "ledger": "4wh",
+    "file": "LEDGER.md"
+   },
+   "words": [
+    "\"Leave them for later. Don't exclude them totally. The ",
+    "same way we do with 4K and Arabic ... It's not a lunch ",
+    "blocker.\""
+   ],
+   "applies": [
+    "arabic"
+   ],
+   "check": "review",
+   "reasonKey": "open",
+   "reason": [
+    "no code check fails on a breach yet (ledger map: partial). ",
+    "Build the trained character, enlarge and new frames, and ",
+    "relight (first as a Muse regeneration) after the launch."
+   ],
+   "kinds": "all"
   },
   {
    "id": "am-1",

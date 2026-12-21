@@ -10,6 +10,12 @@ import path from 'node:path';
 /** What the page clip is, always (the page carries no heavier clip). */
 export const PAGE_CLIP = { format: 'mp4', width: 640, fps: 24 };
 
+/** The widest export a client can choose. 4K stays built (3840 below)
+ * but is not offered at the launch (4wf); raising this one constant to
+ * 3840 turns it on again. */
+export const CLIENT_MAX_WIDTH = 1920;
+const NO_4K = '4K is not offered yet; made at 1920';
+
 /** Widths the client's words name, in the order they are tried. */
 const SIZES = [[/\b(?:4k|uhd|2160p?|3840)\b/i, 3840],
   [/\b(?:full\s*hd|fhd|1080p?|1920)\b/i, 1920],
@@ -24,10 +30,12 @@ export function parseExports(text) {
   const format = web && mp ? 'both' : web ? 'webm' : 'mp4';
   const size = SIZES.find(([re]) => re.test(t));
   const px = /\b(\d{3,4})\s*(?:px|wide)\b/i.exec(t);
-  const width = size ? size[1] : px ? Number(px[1]) : 1920;
+  const asked = size ? size[1] : px ? Number(px[1]) : 1920;
+  const width = Math.min(asked, CLIENT_MAX_WIDTH);
   const rate = /\b(\d{2,3})\s*(?:fps|f\/s|frames|hz)/i.exec(t);
   const fps = rate ? Number(rate[1]) : 30;
-  return { format, width, fps, words: t.slice(0, 200) };
+  const capped = width < asked ? { reason: NO_4K } : {};
+  return { format, width, fps, words: t.slice(0, 200), ...capped };
 }
 
 const readJson = (f) => {

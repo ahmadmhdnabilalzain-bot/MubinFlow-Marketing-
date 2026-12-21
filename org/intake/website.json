@@ -170,11 +170,10 @@
      "source": "client-onboarding/library/discovery/site-types.md",
      "en": [
       "Would you like a video file of a moving scene to keep in your",
-      "hand-off folder? Name the format (MP4 or WebM), the width (1280,",
-      "1920 or 4K) and the frames a second (24, 30, 60 or 120). Big, fast",
-      "files make the build much longer and heavier (4K at 120 is the",
-      "most we make: 60 MB for each 2 seconds). Say none if you do not",
-      "need one."
+      "hand-off folder? Name the format (MP4 or WebM), the width (1280",
+      "or 1920) and the frames a second (24, 30, 60 or 120). Big, fast",
+      "files make the build much longer and heavier (1920 at 120 is the",
+      "most we make). Say none if you do not need one."
      ]
     },
     {

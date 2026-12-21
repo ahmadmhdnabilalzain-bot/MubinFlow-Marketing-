@@ -2670,6 +2670,22 @@
    "why": "the lead's conduct or the repository (4ut)"
   },
   {
+   "file": "docs/ledger/rules-in-force.md",
+   "item": "- 4we:",
+   "services": [
+    "lead"
+   ],
+   "why": "a fact entry, not a rule: for the lead (4ut)"
+  },
+  {
+   "file": "docs/ledger/rules-in-force.md",
+   "item": "- 4wg:",
+   "services": [
+    "lead"
+   ],
+   "why": "a fact entry, not a rule: for the lead (4ut)"
+  },
+  {
    "file": "docs/standards/product-policy-2.md",
    "item": "#### `pause-own-social-schedule-and-replies`",
    "services": [
@@ -11832,6 +11848,13 @@
   {
    "match": "org/gen-models.json",
    "services": "all",
+   "segment": "rules"
+  },
+  {
+   "match": "skills/social-design/SKILL.md",
+   "services": [
+    "social-content"
+   ],
    "segment": "rules"
   }
  ]

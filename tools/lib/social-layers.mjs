@@ -9,6 +9,7 @@
 import fs from 'node:fs';
 import os from 'node:os';
 import path from 'node:path';
+import { gatedFetch } from './usage.mjs';
 
 const pkg = (f) => new URL(`../../packages/${f}`, import.meta.url).href;
 const FPS = 30;
@@ -60,7 +61,7 @@ async function liquid(motion, work, d) {
 }
 
 /** The folder the 3D shot reads its model or font from. */
-export async function shotAssets(need, dir, fetcher = fetch) {
+export async function shotAssets(need, dir, fetcher = gatedFetch) {
   fs.mkdirSync(dir, { recursive: true });
   const at = path.join(dir, need.glb ?? need.font);
   if (fs.existsSync(at)) return dir;

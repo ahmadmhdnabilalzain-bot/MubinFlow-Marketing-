@@ -1,0 +1,20 @@
+{
+  "unit": "GAP-CURSORS",
+  "branch": "claude/gap-cursors",
+  "sha": "9490269d",
+  "date": "2026-12-21",
+  "ledger": [
+    "4vy"
+  ],
+  "checks": [
+    {
+      "cmd": "node --test web-orders etc; site-runtime vitest, tsc",
+      "output": "org/acceptance/runs/gap-batch-0621-tests.txt"
+    }
+  ],
+  "live": "docs/verification/w-gap-cursors.txt",
+  "visual": true,
+  "review": "lead 2026-12-21: re-ran checks; merged; not judged (4tr)",
+  "gaps": [],
+  "status": "done"
+}

@@ -2,7 +2,7 @@
 // brand's accent with its own ink, so it reads on any ground or picture.
 export const RUNS_CSS = `
 .rn{display:inline}
-.r-i{font-style:italic}
+.r-i{font-style:italic;padding-inline-end:.08em}
 .r-b{font-weight:900}
 .r-m{background:var(--a);color:var(--ai);padding:0 .14em;
   border-radius:.1em;box-decoration-break:clone;

@@ -46,6 +46,53 @@ Props (JSON):
 - `base` (string, default `#14181f`): Card colour under the light
 - `glow` (string, default `#c8a24a`): Colour of the light
 
+## lanyard
+
+A name badge hanging on a rope; the visitor can grab it, throw it and
+watch it swing to rest. The first three lines of the mount are its
+name, role and company.
+
+**Package:** `@payroll/marketing-site-runtime`, `mountLanyard` (mount)
+**Needs:** none
+**Budget:** 9000 bytes gzip, 16 ms a frame
+**Reduced motion:** One posed badge on its rope; nothing moves.
+**Right to left:** yes; The badge hangs centred; its words follow the
+page direction.
+**No-script fallback:** The three lines as plain text.
+
+Props (JSON):
+
+- `links` (integer, default `6`): Joints in the rope. values: 3 to 10
+- `length` (number, default `1.2`): Rope length in metres. values: 0.6 to
+  2
+
+## live-cursors
+
+Visitors on the same page see each other's pointers as small rings
+that glide; no names, no storage, off until the order turns it on and
+the site's own host runs the relay.
+
+**Package:** `@payroll/marketing-site-runtime`, `mountLiveCursors`
+(mount)
+**Needs:** none
+**Budget:** 3000 bytes gzip, 4 ms a frame
+**Reduced motion:** Off: no ring is drawn, nothing is sent or heard.
+**Right to left:** yes; Positions are shares of the box and mirror
+with dir; the button sits at the end edge.
+**No-script fallback:** The mount's own content, with no rings and no
+button.
+
+Props (JSON):
+
+- `on` (boolean, default `false`): Off by default; true turns the cursors
+  on
+- `relay` (string, default `/mf-presence`): Path of the relay on the
+  site's own host
+- `max` (integer, default `8`): Most other cursors drawn at once. values:
+  1 to 12
+- `lang` (string, default `en`): Language of the built-in words. values:
+  en
+
 ## loader-intro
 
 An intro wait with real byte progress, a six second cap, a skip button

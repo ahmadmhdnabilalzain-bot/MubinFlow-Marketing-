@@ -1,0 +1,28 @@
+Live proof of the design step: order b, Marina Nest Properties
+payment: a signed Stripe test-mode event, verified; order paid
+first set: p1:post:waiting p2:post:waiting
+final: p1:post:approved p2:post:approved done=true
+door: the writer's call carried 17 packs; "Social design options" in them: false
+usage lines 14; metered USD 0.7577
+winners given to the writer: []
+--- the pieces
+p1 post 2026-12-23 standIn=false
+  EN: For sale in Dubai Marina: a two-bedroom flat with two bathrooms, 1,150 sq ft and one parking space. AED 1,950,000.
+Call +971 4 000 0000 or visit marinanest.example.
+  files: p1.png, p1-ar.png
+  design: {"family":"listing","shape":"4:5","look":null,"overlay":[],"sizes":[],"variants":[],"loop":null}
+    p1.png 850284 bytes
+    p1-ar.png 798496 bytes
+p2 post 2026-12-25 standIn=false
+  EN: To rent in Dubai Marina: a one-bedroom flat with one bathroom, 780 sq ft and one parking space. AED 98,000 a year.
+Call +971 4 000 0000 or visit marinanest.example.
+  files: p2.png, p2-ar.png
+  design: {"family":"listing","shape":"4:5","look":null,"overlay":[],"sizes":[],"variants":[],"loop":null}
+    p2.png 828451 bytes
+    p2-ar.png 783009 bytes
+repairs sent back to the writer: 2 (The Arabic design stat reads "1.95 مليون" with no currency. The English side shows "AED 1.95M". The house rule is that every financial figur || The post is a property advert for a specific listing, and it carries no advertising permit number or QR code. The brief doesn't hold one eit)
+seat creative-director 2026-12-23: {"ok":false,"reasons":["The Arabic design stat reads \"1.95 مليون\" with no currency. The English side shows \"AED 1.95M\". The house rule is that every financial figure carries its currency (ui-bans-
+seat creative-director 2026-12-23: {"ok":false,"reasons":["The post is a property advert for a specific listing, and it carries no advertising permit number or QR code. The brief doesn't hold one either. Under the never-automatic rule 
+seat managing-director 2026-12-23: {"ok":true}
+seat creative-director 2026-12-25: {"ok":true}
+delivery zip kept: 6996dc09ad375cb9458960243cc3d8c4bd35d02b242531d0266d09025155eb60.zip

@@ -1,0 +1,80 @@
+{
+ "standIns": true,
+ "reelDialogue": {
+  "fit": {
+   "seconds": 5,
+   "voiceSeconds": 3.6
+  },
+  "planned": true,
+  "made": {
+   "file": "p3-dialogue.mp4",
+   "route": "generated",
+   "lengthMs": 7000,
+   "frames": 210,
+   "width": 1080,
+   "height": 1920,
+   "animatic": "p3-dialogue-animatic.mp4",
+   "shots": [
+    {
+     "id": "s1",
+     "spoken": true,
+     "voice": "v-en-1",
+     "start": "speaker",
+     "fn": "reference-to-video",
+     "seconds": 4,
+     "file": "p3-dialogue-s1.mp4",
+     "costUsd": 0.2
+    }
+   ],
+   "voice": {
+    "id": "v-en-1",
+    "language": "en",
+    "seconds": 3.2,
+    "file": "p3-dialogue-voice.mp3"
+   },
+   "checks": {
+    "sync": {
+     "verdict": "pass",
+     "reason": "within the working limits"
+    },
+    "face": {
+     "verdict": "pass",
+     "shots": []
+    }
+   },
+   "spendUsd": 0.2586
+  }
+ },
+ "calls": [
+  "animatic",
+  "portrait",
+  "faces",
+  "speech",
+  "seconds",
+  "shot",
+  "lastFrame",
+  "join",
+  "probe",
+  "sync",
+  "face"
+ ],
+ "filmShotVoices": [
+  {
+   "id": "s1",
+   "spoken": true,
+   "voice": "v-en-1"
+  },
+  {
+   "id": "s2",
+   "spoken": false
+  }
+ ],
+ "dubKept": {
+  "language": "ar",
+  "shot": "s1",
+  "costUsd": 0.3,
+  "retimed": false,
+  "reason": "the re-timing call did not complete",
+  "file": "p6-s1-ar.mp4"
+ }
+}

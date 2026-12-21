@@ -162,6 +162,7 @@ export * from "./marketing-motion-note";
 export * from "./marketing-note-overlap";
 export * from "./marketing-order-id";
 export * from "./marketing-org";
+export * from "./marketing-output-ceilings";
 export * from "./marketing-period";
 export * from "./marketing-picture-words";
 export * from "./marketing-points";

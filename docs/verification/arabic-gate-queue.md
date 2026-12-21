@@ -5461,7 +5461,7 @@ then add the group to `org/client-arabic/gated.json`.
   EN: Service pages first: fix the pages that earn the enquiry.
   AR: صفحات الخدمات أولًا: نحسّن الصفحات التي تجلب الاستفسارات.
 
-### intake-website (31 lines, waiting)
+### intake-website (30 lines, waiting)
 
 - `intake-website.name`
   EN: Website
@@ -5580,15 +5580,6 @@ then add the group to `org/client-arabic/gated.json`.
 - `intake-website.dir.warm-minimalist`
   EN: Warm minimalist: soft light tones, space and real photography.
   AR: بساطة دافئة: ألوان فاتحة ناعمة ومساحات واسعة وصور حقيقية.
-- `intake-website.q.exports`
-  EN: Would you like a video file of a moving scene to keep in your hand-off
-  folder? Name the format (MP4 or WebM), the width (1280, 1920 or 4K) and the
-  frames a second (24, 30, 60 or 120). Big, fast files make the build much
-  longer and heavier (4K at 120 is the most we make: 60 MB for each 2
-  seconds). Say none if you do not need one.
-  AR: تودّ فيديو لمشهد متحرك بمجلد التسليم؟ حدّد الصيغة (MP4 أو WebM) والعرض
-  (1280 أو 1920 أو 4K) والإطارات (24 أو 30 أو 60 أو 120). الأكبر والأسرع يطيل
-  البناء؛ وأقصاه نحو 60 ميغابايت لكل ثانيتين. أو «لا».
 
 ### invoice (16 lines, gated)
 

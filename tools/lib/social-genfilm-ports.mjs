@@ -166,15 +166,11 @@ export async function genFilmPorts(o) {
      * the words read back by Scribe on fal. A measure, not a verdict
      * on how it sounds. */
     async voiceCheck({ bytes, text, language, seconds: secs }) {
-      const { scribeRun } = await import('./fal-scribe.mjs');
+      const { scribeRun, scribeTranscript } = await import(
+        './fal-scribe.mjs');
       const { readScribe } = await import('./motion-voice.mjs');
-      const transcribe = async (a) => {
-        const j = readScribe(await metered('social-film-takecheck',
-          () => scribeRun(a.bytes)));
-        return { ok: true, cost: 0, costBasis: 'usage', transcript: {
-          service: 'scribe', model: 'scribe-v2', language: j.language,
-          words: j.words, durationSeconds: j.seconds ?? 0 } };
-      };
+      const transcribe = async (a) => scribeTranscript(readScribe(
+        await metered('social-film-takecheck', () => scribeRun(a.bytes))));
       const words = text.split(/\s+/).length;
       const rep = await m.checkTake(bytes, { kind: 'voice',
         wantedSeconds: Math.max(1, words / 2.5), script: text,
@@ -217,18 +213,46 @@ export async function genFilmPorts(o) {
     },
     async dubRelip({ film, seconds: secs, language, sourceLanguage }) {
       const c = () => ctx();
-      return loop('film', m.RELIP_PROMPT, async () => {
+      let held;
+      const r = await loop('film', m.RELIP_PROMPT, async () => {
         const dub = await metered('social-film-dub', () => m.dubAudio(c(),
           { film, seconds: secs, language, sourceLanguage, via: 'fal' }));
         if (dub.ok === false) throw new Error(dub.message);
-        const op = planned(m.planRelip({ film, seconds: secs,
-          dub: dub.audio, check }));
-        const got = await send('social-film-relip', op);
-        const cost = (got.cost + dub.estimate) / 1e6;
-        return { content: Buffer.from(got.files[0]), files: [],
-          note: 'the dubbed shot', costUsd: cost,
-          bytes: Buffer.from(got.files[0]) };
+        // the dub is paid for: if the re-timing call fails, keep it and
+        // lay it under the shot (a free local join), said as such
+        try {
+          const op = planned(m.planRelip({ film, seconds: secs,
+            dub: dub.audio, check }));
+          const got = await send('social-film-relip', op);
+          return { content: Buffer.from(got.files[0]), files: [],
+            note: 'the dubbed shot', costUsd: (got.cost + dub.estimate)
+              / 1e6, bytes: Buffer.from(got.files[0]) };
+        } catch (e) {
+          held = String(e?.message ?? e).slice(0, 200);
+          const bytes = layDub(film, dub.audio, o.dir);
+          return { content: bytes, files: [], bytes,
+            note: 'the dubbed shot, mouth not re-timed',
+            costUsd: dub.estimate / 1e6 };
+        }
       });
+      return held ? { ...r, retimed: false, reason: held } : r;
     },
   };
+}
+
+/** The dub laid under the shot's picture by ffmpeg (free, local): the
+ * picture is copied, the sound is the dub's. The mouth is NOT re-timed
+ * by this. Returns the file's bytes. */
+export function layDub(film, dub, dir) {
+  const tmp = fs.mkdtempSync(path.join(dir ?? '.', 'lay-'));
+  try {
+    const a = path.join(tmp, 'film.mp4');
+    const b = path.join(tmp, 'dub.audio');
+    const out = path.join(tmp, 'out.mp4');
+    fs.writeFileSync(a, film);
+    fs.writeFileSync(b, dub);
+    ffmpeg(['-i', a, '-i', b, '-map', '0:v:0', '-map', '1:a:0',
+      '-c:v', 'copy', '-c:a', 'aac', '-shortest', out]);
+    return fs.readFileSync(out);
+  } finally { fs.rmSync(tmp, { recursive: true, force: true }); }
 }

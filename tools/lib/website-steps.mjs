@@ -17,6 +17,7 @@ import { questionHolds } from './client-questions.mjs';
 import { limitsOf } from './spend-rule.mjs';
 import { config as premakeConfig, premake } from './pre-make.mjs';
 import { stateOf } from './website-state.mjs';
+import { guidelinesOf } from './plan-guidelines.mjs';
 
 export const BOUND = ['floor-guidelines', 'website-concept-pictures',
   'website-visuals', 'website-design', 'website-motion', 'website-build'];
@@ -31,14 +32,8 @@ export const VISUAL_KIND = { 'website-concept': 'website-concept',
 const repo = path.resolve(path.dirname(new URL(import.meta.url).pathname),
   '..', '..');
 
-/** The guideline files the pre-make gate names (4tn) and their text:
- * the maker gives the text to its seat, and the plan lists the files. */
-export function guidelinesOf(cfg = premakeConfig()) {
-  const files = cfg.requiredGuidelines ?? [];
-  return { files, text: files.map((f) => `[DATA guideline ${f} (obey it)]`
-    + `\n${fs.readFileSync(path.join(repo, f), 'utf8')}\n[END DATA]`)
-    .join('\n\n') };
-}
+// the guideline files the gate names (4tn) and their text: one copy
+export { guidelinesOf };
 
 const readJson = (f) => JSON.parse(fs.readFileSync(f, 'utf8'));
 const fail = (code, message) => ({ ok: false, code, message });
