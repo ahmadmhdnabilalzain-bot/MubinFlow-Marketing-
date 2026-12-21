@@ -11873,16 +11873,29 @@
   {
    "match": "skills/video-editing/pace-review.md",
    "services": [
-    "ugc-photo-video"
+    "ugc-photo-video",
+    "social-content"
    ],
-   "byName": true
+   "byName": true,
+   "in": {
+    "social-content": {
+     "segment": "studies",
+     "inline": false
+    }
+   }
   },
   {
    "match": "skills/video-editing/export-review.md",
    "services": [
-    "ugc-photo-video"
+    "ugc-photo-video",
+    "social-content"
    ],
-   "byName": true
+   "byName": true,
+   "in": {
+    "social-content": {
+     "segment": "craft"
+    }
+   }
   }
  ]
 }
