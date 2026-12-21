@@ -1365,9 +1365,12 @@
  {
   "id": "4qu",
   "class": "rule",
-  "grade": "missing",
-  "evidence": [],
-  "why": "owner: client app under mubinflow.ae, API for mobile"
+  "grade": "enforced",
+  "evidence": [
+   "apps/web/tests/client-api.test.ts: every endpoint, with a bearer token",
+   "apps/web/tests/client-api.test.ts: one client never reads another's",
+   "tools/check-product-names.test.mjs: planted: Marketing not live, next, or its Start to Contact (4sx)"
+  ]
  },
  {
   "id": "4qv",
@@ -1473,9 +1476,12 @@
  {
   "id": "4rd",
   "class": "rule",
-  "grade": "missing",
-  "evidence": [],
-  "why": "owner: nothing waits on a person; senior approvals"
+  "grade": "enforced",
+  "evidence": [
+   "tools/approval-flow.test.mjs: 4rd: a seat with no say, no reason, or a client step is refused",
+   "tools/website-flow.test.mjs: 4rd: after two returns the seat above decides, never a person",
+   "tools/visual-flow-make.test.mjs: 4rd: after two returns the seat above signs; no person is asked"
+  ]
  },
  {
   "id": "4re",
