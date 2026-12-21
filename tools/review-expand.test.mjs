@@ -114,7 +114,9 @@ async function made(p, cfg, verdicts, fresh) {
     if (!r.text.startsWith('VERDICT')) return r;
     seen.reviews.push(q);
     if (verdicts[seen.reviews.length - 1] === 'breach') {
-      throw new RuleBreach('creative-director', ['a word of the notes']);
+      // as the door does: the refused answer travels with the breach
+      throw new RuleBreach('creative-director', ['a word of the notes'],
+        'VERDICT: approved\nStand-in point.');
     }
     if (verdicts[seen.reviews.length - 1] === 'stop') throw new Error('x');
     return { ...r, text: `VERDICT: ${verdicts[seen.reviews.length - 1]}`
@@ -266,4 +268,5 @@ test('a phrase of the review never kills the run: asked once more',
     assert.equal(seen.reviews.length, 2);
     assert.ok(seen.reviews.every((q) => q.step === 'review'));
     assert.match(JSON.stringify(seen.reviews[1]), /a word of the notes/);
+    assert.match(seen.reviews[1].task, /Stand-in point\./);
   });
