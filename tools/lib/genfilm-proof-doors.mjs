@@ -13,7 +13,9 @@ export const tmpdir = (p = 'gfp-') => fs.mkdtempSync(path.join(os.tmpdir(),
   p));
 export const run = (cmd, args) => {
   const r = spawnSync(cmd, args, { encoding: 'utf8' });
-  if (r.status !== 0) throw new Error(`${cmd}: ${r.stderr.slice(0, 300)}`);
+  if (r.status !== 0) {
+    throw new Error(`${cmd}: ${r.error?.message ?? r.stderr.slice(0, 300)}`);
+  }
   return r.stdout;
 };
 

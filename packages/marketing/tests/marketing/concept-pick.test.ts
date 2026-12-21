@@ -5,33 +5,40 @@ import { afterEach, beforeEach, describe, expect, it } from "vitest";
 import {
   askGuide, askOf, askProblems, clearCatalogues, pickForConcept,
   picksText, registerCatalogue,
-  registeredKinds,
+  registeredKinds, type CatalogueSource, type PickQuery,
 } from "../../src/marketing/services/concept-pick";
-import { families, pick } from "../../../env-scenes/src/catalogue";
+import {
+  families, pick, type Mood as SceneMood,
+} from "../../../env-scenes/src/catalogue";
 import {
   elementFamilies, pickElements,
 } from "../../../ui-library/src/elements/catalogue";
+import type { KitMood } from "../../../ui-library/src/elements/kit";
 
-const ui = { kind: "ui-elements", families: elementFamilies,
-  pick: pickElements };
+const ui: CatalogueSource = { kind: "ui-elements",
+  families: elementFamilies,
+  pick: (q: PickQuery) => pickElements({
+    ...(q.family === undefined ? {} : { family: q.family }),
+    ...(q.mood === undefined ? {} : { mood: q.mood as KitMood }),
+  }) };
 
 describe("the concept picker", () => {
   beforeEach(() => { clearCatalogues(); registerCatalogue(ui); });
   afterEach(() => clearCatalogues());
 
   it("gives a concept with a family and mood its elements", () => {
-    const fam = elementFamilies()[0];
-    const mood = pickElements({ family: fam })[0].mood[0];
+    const fam = elementFamilies()[0]!;
+    const mood = pickElements({ family: fam })[0]!.mood[0]!;
     const r = pickForConcept({ elementFamily: fam, elementMood: mood });
     expect(r.ok).toBe(true);
     if (!r.ok) return;
-    const got = r.picks["ui-elements"];
+    const got = r.picks["ui-elements"]!;
     expect(got.length).toBeGreaterThan(0);
     for (const e of got) {
       expect(e.family).toBe(fam);
       expect(e.mood).toContain(mood);
     }
-    expect(picksText(r)).toContain(`ui-elements/${got[0].id}`);
+    expect(picksText(r)).toContain(`ui-elements/${got[0]!.id}`);
   });
 
   it("refuses an unknown family in words", () => {
@@ -39,7 +46,7 @@ describe("the concept picker", () => {
     expect(r.ok).toBe(false);
     if (r.ok) return;
     expect(r.message).toMatch(/family "sofas".*which no catalogue holds/);
-    expect(r.message).toContain(elementFamilies()[0]);
+    expect(r.message).toContain(elementFamilies()[0]!);
   });
 
   it("refuses an unknown mood in words", () => {
@@ -84,12 +91,16 @@ describe("the concept picker", () => {
   });
 
   it("a scene catalogue registers as a second kind and is picked", () => {
-    registerCatalogue({ kind: "scene", families, pick });
+    registerCatalogue({ kind: "scene", families,
+      pick: (q: PickQuery) => pick({
+        ...(q.family === undefined ? {} : { family: q.family }),
+        ...(q.mood === undefined ? {} : { mood: q.mood as SceneMood }),
+      }) });
     const r = pickForConcept({ elementFamily: "finish",
       elementMood: "bold" });
     if (!r.ok) throw new Error(r.message);
     expect(Object.keys(r.picks)).toEqual(["scene"]);
-    expect(r.picks.scene.every((e) => e.family === "finish")).toBe(true);
+    expect(r.picks.scene!.every((e) => e.family === "finish")).toBe(true);
   });
 
   it("checks a concept's two fields and tells the writer the values",

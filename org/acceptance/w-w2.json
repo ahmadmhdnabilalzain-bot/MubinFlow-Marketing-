@@ -26,5 +26,6 @@
     "Live run is only the index tool over the data; no scenario run",
     "Gap rows are seeded data: no filed check that rows are true"
   ],
-  "status": "not done"
+  "status": "not done",
+  "reason": "not done 2026-12-21: gaps open"
 }

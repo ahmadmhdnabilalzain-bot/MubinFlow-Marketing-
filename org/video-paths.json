@@ -172,6 +172,11 @@
    "why": "ffmpeg render of a scene sequence to a film; no model call"
   },
   {
+   "path": "packages/scroll-kit/live/address-bar.ts",
+   "status": "not-claude",
+   "why": "a test film for a browser run; no model call"
+  },
+  {
    "path": "packages/scroll-kit/src/extract.ts",
    "status": "not-claude",
    "why": "web scroll assets for a page build; no model call"

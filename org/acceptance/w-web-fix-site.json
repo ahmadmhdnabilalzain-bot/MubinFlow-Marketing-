@@ -1,26 +1,27 @@
 {
- "unit": "W-WEB-FIX-SITE",
- "branch": "claude/w-web-fix-site",
- "sha": "a22ddf8fa",
- "date": "2026-12-21",
- "ledger": [
-  "4xn",
-  "4xp",
-  "4xq"
- ],
- "checks": [
-  {
-   "cmd": "node --test web-fix-site-form web-rebuild web-b-* site-qa*",
-   "output": "org/acceptance/runs/batch-1215-tests.txt"
-  }
- ],
- "live": "web-rebuild-lab: six lab builds, 0 faults (lead re-run)",
- "visual": "n/a",
- "review": "lead read",
- "gaps": [
-  "font LCP on WebGL pages: software GL only",
-  "wrapLines splits quoted CSS strings",
-  "ledger-map entries for new gate checks"
- ],
- "status": "done"
+  "unit": "W-WEB-FIX-SITE",
+  "branch": "claude/w-web-fix-site",
+  "sha": "a22ddf8fa",
+  "date": "2026-12-21",
+  "ledger": [
+    "4xn",
+    "4xp",
+    "4xq"
+  ],
+  "checks": [
+    {
+      "cmd": "node --test web-fix-site-form web-rebuild web-b-* site-qa*",
+      "output": "org/acceptance/runs/batch-1215-tests.txt"
+    }
+  ],
+  "live": "docs/verification/w-web-fix-site.txt",
+  "visual": "n/a",
+  "review": "lead read",
+  "gaps": [
+    "font LCP on WebGL pages: software GL only",
+    "wrapLines splits quoted CSS strings",
+    "ledger-map entries for new gate checks"
+  ],
+  "status": "not done",
+  "reason": "not done 2026-12-21: gaps open"
 }

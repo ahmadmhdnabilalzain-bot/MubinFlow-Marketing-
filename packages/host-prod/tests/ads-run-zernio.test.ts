@@ -32,7 +32,7 @@ async function world(maySpend = true) {
   const fz = fakeZernio([]);
   const log: string[] = [];
   const writer = { build: async (_c: string, _o: string, p: { platform:
-    "meta"; dailyAed: number; totalAed: number }) => {
+    string; dailyAed: number; totalAed: number }) => {
     const id = `camp-${fz.campaigns.size + 1}`;
     fz.campaigns.set(id, { paused: true, spent: 0, body: {} });
     log.push(`build:${id}`);

@@ -1,0 +1,43 @@
+filed: 2026-12-21
+cmd: node --test tools/pace-review.test.mjs tools/export-review.test.mjs
+  ...
+# Subtest: the command prints the quiet passage and exits 0 by default
+ok 28 - the command prints the quiet passage and exits 0 by default
+  ---
+  duration_ms: 395.337993
+  type: 'test'
+  ...
+# Subtest: --max-quiet turns a long quiet run into exit 1
+ok 29 - --max-quiet turns a long quiet run into exit 1
+  ---
+  duration_ms: 749.820004
+  type: 'test'
+  ...
+# Subtest: --out writes a new file and refuses an existing one
+ok 30 - --out writes a new file and refuses an existing one
+  ---
+  duration_ms: 379.777427
+  type: 'test'
+  ...
+# Subtest: no file given prints the usage and exits 2
+ok 31 - no file given prints the usage and exits 2
+  ---
+  duration_ms: 34.245919
+  type: 'test'
+  ...
+# Subtest: a film that always moves has no quiet run
+ok 32 - a film that always moves has no quiet run
+  ---
+  duration_ms: 829.872703
+  type: 'test'
+  ...
+1..32
+# tests 32
+# suites 0
+# pass 32
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 6247.026118
+exit: 0
