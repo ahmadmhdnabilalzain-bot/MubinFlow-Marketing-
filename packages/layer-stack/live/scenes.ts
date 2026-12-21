@@ -102,3 +102,19 @@ export async function movie(): Promise<HTMLVideoElement> {
   await v.play();
   return v;
 }
+
+/** A canvas another renderer would draw: a white square that moves
+ * right with time on a dark ground, repainted by `paint(t)`. */
+export function pulse(size = 64): { canvas: HTMLCanvasElement;
+  paint: (t: number) => void; paints: () => number } {
+  const [c, x] = mk(size, size);
+  let n = 0;
+  const paint = (t: number) => {
+    n++;
+    x.fillStyle = "#101820"; x.fillRect(0, 0, size, size);
+    x.fillStyle = "#ffffff";
+    x.fillRect(4 + Math.round(t * 24), size / 4, size / 4, size / 2);
+  };
+  paint(0); n = 0;
+  return { canvas: c, paint, paints: () => n };
+}

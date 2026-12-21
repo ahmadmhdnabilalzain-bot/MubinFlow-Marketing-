@@ -1954,8 +1954,9 @@
       "kind": "mount",
       "mount": "mountStack",
       "what": [
-        "Layers of picture, video, text or colour laid over one",
-        "canvas with blend modes, masks and effect passes."
+        "Layers of picture, video, 3D scene, text or colour laid",
+        "over one canvas with blend modes, masks and effect",
+        "passes."
       ],
       "props": {
         "type": "object",
@@ -1999,13 +2000,38 @@
                     "image",
                     "video",
                     "text",
-                    "solid"
+                    "solid",
+                    "scene"
                   ]
                 },
                 "colour": {
                   "type": "string",
                   "default": "#10151c",
                   "pattern": "^#[0-9a-fA-F]{6}$"
+                },
+                "scene": {
+                  "type": "string",
+                  "default": "sdf-solid",
+                  "enum": [
+                    "sdf-solid",
+                    "env-scene"
+                  ]
+                },
+                "family": {
+                  "type": "string",
+                  "default": "sky"
+                },
+                "shape": {
+                  "type": "string",
+                  "default": "gem"
+                },
+                "material": {
+                  "type": "string",
+                  "default": "glass"
+                },
+                "effect": {
+                  "type": "string",
+                  "default": ""
                 },
                 "blend": {
                   "type": "string",

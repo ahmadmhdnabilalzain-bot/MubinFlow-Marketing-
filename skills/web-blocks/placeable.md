@@ -283,14 +283,18 @@ first time.
   role and company. props: links:integer=6, length:number=1.2 the first three
   children are the badge's name, role and company; give the mount a height
   (min-height 420px or more). Budget: 9.0 KB gzip. RTL: yes.
-- layer-stack: Layers of picture, video, text or colour laid over one canvas
-  with blend modes, masks and effect passes. props: width:number=1280,
-  height:number=720, layers:array=[{"id":"base", "kind":"solid",
-  "colour":"#10151c", "blend":"normal", "opacity":1}] FALLBACK: one <img
-  src="an order file" alt="..."> per image layer, one <p> per text layer (the
-  client's words), in layer order; a layer has only id, kind, colour, blend
-  and opacity: no src, its picture is the next <img> of the mount. Budget: 9.0
-  KB gzip. RTL: yes.
+- layer-stack: Layers of picture, video, 3D scene, text or colour laid over
+  one canvas with blend modes, masks and effect passes. props:
+  width:number=1280, height:number=720, layers:array=[{"id":"base",
+  "kind":"solid", "colour":"#10151c", "blend":"normal", "opacity":1}]
+  FALLBACK: one <img src="an order file" alt="..."> per image layer, one
+  <video src="an order clip"> per video layer, one <p> per text layer (the
+  client's words), in layer order; a scene layer (scene sdf-solid or
+  env-scene, with family, or shape and material) needs no markup but adds the
+  3D weight when env-scene; a layer may name an effect id (gaussian-blur,
+  bloom...); a layer has only id, kind, colour, blend, opacity, scene, family,
+  shape, material and effect: no src, its picture is the next <img> of the
+  mount. Budget: 9.0 KB gzip. RTL: yes.
 - live-cursors: Visitors on the same page see each other's pointers as small
   rings that glide; no names, no storage, off until the order turns it on and
   the site's own host runs the relay. props: on:boolean=false,

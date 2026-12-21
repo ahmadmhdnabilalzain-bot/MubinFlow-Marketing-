@@ -246,6 +246,42 @@ describe.skipIf(!has)("moving pictures and text", () => {
   });
 });
 
+describe.skipIf(!has)("a canvas layer (a 3D scene is one)", () => {
+  const cv = (size = 64) => ({ id: "c", source:
+    { kind: "canvas", name: "pulse", size } });
+  const sumDiff = (a: Out, b: Out) => a.px.reduce((n, v, i) =>
+    n + Math.abs(v - b.px[i]!), 0);
+  it("is repainted at every frame, with the frame's time", async () => {
+    const a = await run(S([cv()]), 0);
+    const later = await live<{ px: number[]; painted: number }>("redraw", 1);
+    expect(later.painted).toBe(1);
+    expect(sumDiff(a, { ...a, px: later.px })).toBeGreaterThan(2000);
+    expect((await live<{ painted: number }>("redraw", 2)).painted).toBe(1);
+  });
+  it("takes an effect: a blur softens the canvas's edge", async () => {
+    const sharp = await run(S([cv()]));
+    const soft = await run(S([{ ...cv(), effects: [{ id: "blur",
+      params: { radius: 6 } }] }]));
+    expect(sharp.mode).toBe("webgl");
+    expect(soft.passes).toBeGreaterThan(sharp.passes);
+    expect(sumDiff(sharp, soft)).toBeGreaterThan(1500);
+    // the square starts at x=4: past the sharp edge the blur has bled
+    expect(at(sharp, 2, 32)[0]).toBeLessThan(40);
+    expect(at(soft, 2, 32)[0]).toBeGreaterThan(at(sharp, 2, 32)[0] + 4);
+  });
+  it("without WebGL, the still draws the canvas as it is", async () => {
+    const o = await run(S([cv()]), 0, { forceStill: true });
+    expect(o.mode).toBe("still");
+    near(at(o, 12, 32), WHITE, 4);
+  });
+  it("a canvas with no size yet is refused in words", async () => {
+    const o = await run(S([{ id: "c", source: { kind: "canvas",
+      canvas: { width: 0, height: 0 } } }]));
+    expect(o.mode).toBe("refused");
+    expect(o.reason).toMatch(/canvas has no size/);
+  });
+});
+
 describe.skipIf(!has)("still fallback and refusals", () => {
   const stack = S([{ id: "q", source: pic("quad") }]);
   it("forceStill draws the layers without WebGL", async () => {
