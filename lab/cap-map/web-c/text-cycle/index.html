@@ -1,0 +1,22 @@
+<!doctype html>
+<html lang="en" dir="ltr">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Text cycle proof</title>
+<style>
+  body{margin:0;padding:32px;font:400 clamp(22px,4vw,48px)/1.25
+    system-ui,sans-serif;background:#10231f;color:#f4efe6}
+  h1,p{margin:0 0 28px;max-width:20em}
+  .ar{direction:rtl;text-align:start}
+  small{display:block;font-size:12px;opacity:.6;margin-bottom:6px}
+</style>
+<body>
+<small>scramble, English</small>
+<h1 id="en-scr">Book your dental check-up in Dubai Marina today</h1>
+<small>scramble, Arabic</small>
+<h1 id="ar-scr" class="ar" lang="ar" dir="rtl">احجز موعد فحص الأسنان في دبي مارينا اليوم</h1>
+<small>typewriter, English</small>
+<p id="en-typ">Same-day appointments, open until 10pm, Sheikh Zayed Road.</p>
+<small>typewriter, Arabic</small>
+<p id="ar-typ" class="ar" lang="ar" dir="rtl">مواعيد في نفس اليوم، مفتوح حتى العاشرة مساءً، شارع الشيخ زايد.</p>
+<script type="module" src="/bundle.js"></script>
