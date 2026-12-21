@@ -109,7 +109,15 @@
     "editor, by design."
    ],
    "unit": "owner:by-design",
-   "status": "open"
+   "status": "exception",
+   "exception": {
+    "ledger": "4wb",
+    "kind": "self-serve",
+    "why": [
+     "We sell a designed service with set change rounds, not a",
+     "self-serve generator or editor (4wb)."
+    ]
+   }
   },
   {
    "id": "logo.looka.com.arabic",
@@ -162,7 +170,15 @@
     "(4rl, owner rule)."
    ],
    "unit": "owner:by-design",
-   "status": "open"
+   "status": "exception",
+   "exception": {
+    "ledger": "4wb",
+    "kind": "self-serve",
+    "why": [
+     "We sell a designed service with set change rounds, not a",
+     "self-serve generator or editor (4wb)."
+    ]
+   }
   },
   {
    "id": "logo.looka.com.delivery",
@@ -320,7 +336,15 @@
     "editor, by design."
    ],
    "unit": "owner:by-design",
-   "status": "open"
+   "status": "exception",
+   "exception": {
+    "ledger": "4wb",
+    "kind": "self-serve",
+    "why": [
+     "We sell a designed service with set change rounds, not a",
+     "self-serve generator or editor (4wb)."
+    ]
+   }
   },
   {
    "id": "logo.brandmark.io.arabic",
@@ -375,7 +399,15 @@
     "(4rl, owner rule)."
    ],
    "unit": "owner:by-design",
-   "status": "open"
+   "status": "exception",
+   "exception": {
+    "ledger": "4wb",
+    "kind": "self-serve",
+    "why": [
+     "We sell a designed service with set change rounds, not a",
+     "self-serve generator or editor (4wb)."
+    ]
+   }
   },
   {
    "id": "logo.brandmark.io.delivery",
@@ -533,7 +565,15 @@
     "editor, by design."
    ],
    "unit": "owner:by-design",
-   "status": "open"
+   "status": "exception",
+   "exception": {
+    "ledger": "4wb",
+    "kind": "self-serve",
+    "why": [
+     "We sell a designed service with set change rounds, not a",
+     "self-serve generator or editor (4wb)."
+    ]
+   }
   },
   {
    "id": "logo.brandcrowd.com.arabic",
@@ -588,7 +628,15 @@
     "(4rl, owner rule)."
    ],
    "unit": "owner:by-design",
-   "status": "open"
+   "status": "exception",
+   "exception": {
+    "ledger": "4wb",
+    "kind": "self-serve",
+    "why": [
+     "We sell a designed service with set change rounds, not a",
+     "self-serve generator or editor (4wb)."
+    ]
+   }
   },
   {
    "id": "logo.brandcrowd.com.delivery",
@@ -773,7 +821,14 @@
    "ours": "Free corrections of the client's facts at any time (4rl).",
    "gap": "They edit live; we remake the file on request.",
    "unit": "owner:by-design",
-   "status": "open"
+   "status": "exception",
+   "exception": {
+    "ledger": "4wd",
+    "kind": "app-edits",
+    "why": [
+     "We offer no edit-any-time-in-an-app feature (4wd)."
+    ]
+   }
   },
   {
    "id": "logo.blinq.me.delivery",
@@ -949,7 +1004,14 @@
    "ours": "Free corrections of the client's facts at any time (4rl).",
    "gap": "They edit live; we remake the file on request.",
    "unit": "owner:by-design",
-   "status": "open"
+   "status": "exception",
+   "exception": {
+    "ledger": "4wd",
+    "kind": "app-edits",
+    "why": [
+     "We offer no edit-any-time-in-an-app feature (4wd)."
+    ]
+   }
   },
   {
    "id": "logo.hihello.com.delivery",
@@ -1073,7 +1135,15 @@
    ],
    "gap": "They offer a person to talk to; ours is an agent chat.",
    "unit": "owner:by-design",
-   "status": "open"
+   "status": "exception",
+   "exception": {
+    "ledger": "4wd",
+    "kind": "studio-meetings",
+    "why": [
+     "We run no studio brief or meetings; the brief is the order",
+     "chat (4wd)."
+    ]
+   }
   },
   {
    "id": "logo.skyne.com.arabic",
@@ -1120,7 +1190,15 @@
    ],
    "gap": "We cannot compare: their terms are not public.",
    "unit": "owner:by-design",
-   "status": "open"
+   "status": "exception",
+   "exception": {
+    "ledger": "4wd",
+    "kind": "studio-meetings",
+    "why": [
+     "We run no studio brief or meetings; the brief is the order",
+     "chat (4wd)."
+    ]
+   }
   },
   {
    "id": "logo.skyne.com.delivery",
@@ -1247,7 +1325,15 @@
    ],
    "gap": "They offer a person to talk to; ours is an agent chat.",
    "unit": "owner:by-design",
-   "status": "open"
+   "status": "exception",
+   "exception": {
+    "ledger": "4wd",
+    "kind": "studio-meetings",
+    "why": [
+     "We run no studio brief or meetings; the brief is the order",
+     "chat (4wd)."
+    ]
+   }
   },
   {
    "id": "logo.marrow.red.arabic",
@@ -1296,7 +1382,15 @@
    ],
    "gap": "We cannot compare: their terms are not public.",
    "unit": "owner:by-design",
-   "status": "open"
+   "status": "exception",
+   "exception": {
+    "ledger": "4wd",
+    "kind": "studio-meetings",
+    "why": [
+     "We run no studio brief or meetings; the brief is the order",
+     "chat (4wd)."
+    ]
+   }
   },
   {
    "id": "logo.marrow.red.delivery",
@@ -1424,7 +1518,15 @@
    ],
    "gap": "They offer a person to talk to; ours is an agent chat.",
    "unit": "owner:by-design",
-   "status": "open"
+   "status": "exception",
+   "exception": {
+    "ledger": "4wd",
+    "kind": "studio-meetings",
+    "why": [
+     "We run no studio brief or meetings; the brief is the order",
+     "chat (4wd)."
+    ]
+   }
   },
   {
    "id": "logo.vowels.ae.arabic",
@@ -1473,7 +1575,15 @@
    ],
    "gap": "We cannot compare: their terms are not public.",
    "unit": "owner:by-design",
-   "status": "open"
+   "status": "exception",
+   "exception": {
+    "ledger": "4wd",
+    "kind": "studio-meetings",
+    "why": [
+     "We run no studio brief or meetings; the brief is the order",
+     "chat (4wd)."
+    ]
+   }
   },
   {
    "id": "logo.vowels.ae.delivery",
@@ -1598,7 +1708,15 @@
    ],
    "gap": "They offer a person to talk to; ours is an agent chat.",
    "unit": "owner:by-design",
-   "status": "open"
+   "status": "exception",
+   "exception": {
+    "ledger": "4wd",
+    "kind": "studio-meetings",
+    "why": [
+     "We run no studio brief or meetings; the brief is the order",
+     "chat (4wd)."
+    ]
+   }
   },
   {
    "id": "logo.aimstyle.com.arabic",
@@ -1647,7 +1765,15 @@
    ],
    "gap": "We cannot compare: their terms are not public.",
    "unit": "owner:by-design",
-   "status": "open"
+   "status": "exception",
+   "exception": {
+    "ledger": "4wd",
+    "kind": "studio-meetings",
+    "why": [
+     "We run no studio brief or meetings; the brief is the order",
+     "chat (4wd)."
+    ]
+   }
   },
   {
    "id": "logo.aimstyle.com.delivery",
