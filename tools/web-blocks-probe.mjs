@@ -46,6 +46,18 @@ for (const f of folders) {
     && typeof m[d.mount] === 'function').map((d) => d.id);
   if (!folderMounts[f].length) problems.push(`web-b/${f}: no descriptor`);
 }
+// fx: a block may also live in a folder of fx/ (no descriptor needed
+// per folder; its mount must be exported by that folder's index).
+const fxFolders = fs.readdirSync(`${RT}/src/fx`, { withFileTypes: true })
+  .filter((e) => e.isDirectory()
+    && fs.existsSync(`${RT}/src/fx/${e.name}/index.ts`))
+  .map((e) => e.name).sort();
+for (const f of fxFolders) {
+  const m = await exported(`${RT}/src/fx/${f}/index.ts`);
+  folderMounts[`fx/${f}`] = blocks.filter((d) =>
+    d.package.endsWith('site-runtime') && typeof m[d.mount] === 'function')
+    .map((d) => d.id);
+}
 for (const d of blocks.filter((b) => b.package.endsWith('site-runtime'))) {
   if (!Object.values(folderMounts).some((l) => l.includes(d.id))) {
     problems.push(`${d.id}: mount ${d.mount} is not exported by a folder`);
