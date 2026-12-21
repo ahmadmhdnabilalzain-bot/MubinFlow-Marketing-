@@ -1,0 +1,21 @@
+va-cat-flags: the catalogue says what the models can do (T07, T17)
+Run 2026-12-21 (soc-film).
+
+State: packages/media-gen/src/catalogue-data.ts lists multi-shot and
+motion-transfer on Happy Wan, each with a source page and a proof file
+(proofs.multi-shot: fal reference-to-video examples page, proof
+docs/plan/cap-map/video-a.md; proofs.motion-transfer: fal edit-video
+page, proof lab/cap-map/video-a/plan-proof.out.json). lip-sync is not
+claimed: the live shot measured fail (docs/verification/soc-film.txt).
+
+Tests
+  cd packages/media-gen && npx vitest run tests/catalogue.test.ts
+    11 passed (every gated flag has a source and a proof file; a flag with
+    no proof is refused; lip-sync is refused until proved).
+  node --test tools/social-genfilm-reach.test.mjs (case 5): the row the
+    order's film is made with can do what the flow asks of it (a spoken
+    shot: references, native-audio, multi-shot; a silent shot: image-to-
+    video, multi-shot; 9:16; 4 s and 3 s), flagProblems is empty, both
+    flags carry a source and a proof, lip-sync is absent. 7 pass.
+Live proof: none beyond the tests (the map's own wording). The shots of
+the live order (docs/verification/soc-film.txt) were made on that row.

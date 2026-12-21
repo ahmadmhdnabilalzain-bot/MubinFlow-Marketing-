@@ -168,6 +168,12 @@
  ],
  "notGeneration": [
   {
+   "why": "cases of the generated film's reach test: fake doors, nothing sent",
+   "files": [
+    "tools/lib/social-genfilm-cases.mjs"
+   ]
+  },
+  {
    "why": "local open-source checkers; no model call, no work made",
    "files": [
     "tools/lib/arabic-tools-tier.mjs"

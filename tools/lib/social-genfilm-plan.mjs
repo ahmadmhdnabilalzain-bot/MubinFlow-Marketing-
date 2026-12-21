@@ -1,0 +1,125 @@
+// The generated film of a reel or a story (LEDGER 4vy, capability reach
+// soc-film): a reel may ask for `film` instead of `motion`: one to three
+// shots made by Happy Wan on fal, one invented speaker whose voice is
+// bound to them, each silent shot starting from the last frame of the
+// shot before. This file is the free part: what the ask must hold, the
+// words it is refused in, and the plan of shots (which model, which
+// start, how long). Nothing here sends a call. No file is read.
+import { sceneFaults } from './social-people.mjs';
+
+export const LIMITS = { shots: 3, totalSeconds: 14, minShot: 2,
+  maxShot: 8, line: 160, scene: 400 };
+const LANGS = ['en', 'ar'];
+
+const str = (x) => typeof x === 'string' && x.trim() !== '';
+
+function speakerFaults(sp, lines) {
+  if (!lines && !sp) return [];
+  if (!sp || typeof sp !== 'object') return ['a spoken line needs '
+    + '`speaker`: { look, voice: { id, language } }'];
+  const out = [];
+  if (!str(sp.look)) out.push('speaker.look is a short description of an '
+    + 'invented adult in modest dress');
+  else out.push(...sceneFaults(sp.look).map((x) => `speaker.look: ${x}`));
+  const v = sp.voice;
+  if (!v || !str(v.id) || !LANGS.includes(v.language)) out.push('speaker.'
+    + 'voice is { id, language } with language "en" or "ar": the voice '
+    + 'is bound to the speaker for every shot');
+  return out;
+}
+
+function shotFaults(s, i, lang) {
+  const at = `shot ${i + 1}`;
+  if (!s || typeof s !== 'object') return [`${at} is { scene, seconds, `
+    + 'line? }'];
+  const out = [];
+  if (!str(s.scene) || s.scene.length > LIMITS.scene) out.push(`${at}: `
+    + `scene is 1 to ${LIMITS.scene} characters`);
+  else out.push(...sceneFaults(s.scene).map((x) => `${at}: ${x}`));
+  if (s.line !== undefined) {
+    if (!str(s.line) || s.line.length > LIMITS.line) out.push(`${at}: `
+      + `line is 1 to ${LIMITS.line} characters`);
+    else if (lang === 'en' && /[\u0600-\u06FF]/.test(s.line)) out.push(
+      `${at}: the line holds Arabic but the speaker's voice is English`);
+    else if (lang === 'ar' && !/[\u0600-\u06FF]/.test(s.line)) out.push(
+      `${at}: the speaker's voice is Arabic but the line holds none`);
+  }
+  if (s.seconds !== undefined && !(s.seconds >= LIMITS.minShot
+    && s.seconds <= LIMITS.maxShot)) out.push(`${at}: seconds are `
+    + `${LIMITS.minShot} to ${LIMITS.maxShot}`);
+  if (s.line === undefined && s.seconds === undefined) out.push(`${at}: `
+    + 'a silent shot names its seconds');
+  return out;
+}
+
+/** The reasons, in words, a film ask cannot be made; [] when it can.
+ * Free: nothing is sent, nothing is read. */
+export function filmRefusal(film) {
+  if (!film || typeof film !== 'object' || !Array.isArray(film.shots)) {
+    return ['`film` is { speaker?, shots: [{ scene, seconds, line? }], '
+      + 'dub? }'];
+  }
+  const n = film.shots.length;
+  if (n < 1 || n > LIMITS.shots) return [`a film has 1 to ${LIMITS.shots}`
+    + ' shots'];
+  const lines = film.shots.filter((s) => s?.line !== undefined).length;
+  const spoken = lines > 0;
+  if (lines > 1) return ['a film carries one spoken line: the voice is '
+    + 'made once and fitted to one shot'];
+  const lang = film.speaker?.voice?.language;
+  const out = [...speakerFaults(film.speaker, spoken),
+    ...film.shots.flatMap((s, i) => shotFaults(s, i, lang))];
+  const set = film.dub !== undefined;
+  if (set && !LANGS.includes(film.dub)) out.push('dub is "en" or "ar"');
+  if (set && LANGS.includes(film.dub) && film.dub === lang) out.push(
+    'dub is another language than the speaker\'s voice');
+  if (set && !spoken) out.push('only a spoken shot can be dubbed');
+  const plan = out.length ? null : planShots(film);
+  if (plan && plan.total > LIMITS.totalSeconds) out.push('the film is '
+    + `${plan.total} s at the longest; ${LIMITS.totalSeconds} s is the `
+    + 'limit');
+  return out;
+}
+
+/** Seconds a spoken shot is asked for, from the measured voice: the
+ * voice, a short pad, and never below the shot's own seconds. */
+export const fitSeconds = (voiceSeconds, asked = 0) => Math.min(
+  LIMITS.maxShot, Math.max(LIMITS.minShot, asked,
+    Math.ceil(voiceSeconds + 0.4)));
+
+/** The shots as planned: which are spoken, how each one starts, the
+ * model and the call. A silent shot after a shot starts from that
+ * shot's last frame (`start: "last-frame"`); the first silent shot
+ * starts from the piece's plate. A spoken shot is made from the
+ * speaker's reference picture and the voice (reference-to-video). The
+ * spoken seconds are the asked ones until the voice is measured. */
+export function planShots(film) {
+  const shots = film.shots.map((s, i) => {
+    const spoken = s.line !== undefined;
+    const start = spoken ? 'speaker' : i === 0 ? 'plate' : 'last-frame';
+    return { id: `s${i + 1}`, scene: s.scene.trim(), spoken,
+      line: s.line, seconds: s.seconds ?? 4, start,
+      fn: spoken ? 'reference-to-video' : 'image-to-video' };
+  });
+  return { shots, total: shots.reduce((a, s) => a + s.seconds, 0) };
+}
+
+/** The film's cheapest honest price in USD millionths, from the table
+ * `rate` (millionths a second at 480p) and the speech and picture
+ * prices; shown to the order's cap check, never charged by this. */
+export function priceOf(plan, { rate = 50_000, speech = 100,
+  picture = 57_000, chars = 0 } = {}) {
+  const speaker = plan.shots.some((s) => s.spoken) ? picture : 0;
+  return plan.total * rate + chars * speech + speaker;
+}
+
+/** The prompt of a shot: the scene, in English words, with the speaker
+ * named when the shot is spoken. The words spoken are in the voice. */
+export function shotPrompt(shot, speakerLook) {
+  const tail = ' Vertical film, natural light, steady camera, no text '
+    + 'on screen.';
+  if (!shot.spoken) return `${shot.scene}${tail}`;
+  return `${shot.scene} Image 1 is the speaker: ${speakerLook.trim()} `
+    + 'Keep the face and clothes exactly. The speaker looks at the camera '
+    + `and speaks, and the mouth follows the words of the voice.${tail}`;
+}

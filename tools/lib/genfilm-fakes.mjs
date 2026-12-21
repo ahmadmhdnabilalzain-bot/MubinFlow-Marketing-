@@ -1,0 +1,49 @@
+// Fake doors for the generated film's tests: every call is logged and
+// writes the small file the real door would, so the order of calls and
+// what each shot started from can be asserted. Nothing is sent.
+import fs from 'node:fs';
+import { standInPng } from './social-pictures.mjs';
+
+/** `log` collects the calls; `fail` names a port that throws. */
+export function fakePorts(log = [], { fail, voiceSeconds = 3.2 } = {}) {
+  const step = (name, f) => async (...a) => {
+    log.push({ name, arg: a[0] });
+    if (fail === name) throw new Error(`${name} failed`);
+    return f(...a);
+  };
+  const png = (n) => Buffer.concat([standInPng(), Buffer.from([n])]);
+  return { log,
+    animatic: step('animatic', async (shots, out) => {
+      fs.writeFileSync(out, 'animatic');
+      return { seconds: shots.reduce((a, s) => a + s.seconds, 0) };
+    }),
+    portrait: step('portrait', async () => ({ bytes: png(7),
+      costUsd: 0.057 })),
+    speech: step('speech', async () => ({ bytes: Buffer.from('mp3'),
+      costUsd: 0.0016 })),
+    seconds: step('seconds', async () => voiceSeconds),
+    shot: step('shot', async (a) => ({ bytes: Buffer.from(`mp4:${a.fn}`),
+      costUsd: a.seconds * 0.05 })),
+    lastFrame: step('lastFrame', async (f, out) => {
+      fs.writeFileSync(out, png(log.filter((l) => l.name === 'lastFrame')
+        .length + 20));
+    }),
+    dubRelip: step('dubRelip', async () => ({ bytes: Buffer.from('dub'),
+      costUsd: 1.4 })),
+    join: step('join', async (files, out) => {
+      fs.writeFileSync(out, 'film');
+      log.at(-1).files = files;
+    }),
+    probe: step('probe', async () => ({ lengthMs: 7000, frames: 210,
+      width: 1080, height: 1920 })),
+    sync: step('sync', async () => ({ verdict: 'pass',
+      reason: 'within the working limits' })),
+    face: step('face', async () => ({ verdict: 'pass', shots: [] })) };
+}
+
+export const SPOKEN = { speaker: { look: 'A woman in her thirties in a '
+  + 'plain abaya at a bakery counter', voice: { id: 'v-en-1',
+  language: 'en' } }, shots: [
+  { scene: 'She greets the camera at the counter', seconds: 4,
+    line: 'Fresh from the oven at seven, come by.' },
+  { scene: 'A tray of loaves slides onto the counter', seconds: 3 }] };
