@@ -174,6 +174,13 @@ describe("a reel may ask for a generated film instead (soc-film)", () => {
       const got = await a.write(BRIEF, ["2026-12-28"], "instagram");
       expect(got[0]!.film?.retry).toBe(true);
     });
+  it("carries score: an instrumental music bed (f-finish)", async () => {
+    const a = agentsOf(async (r) => { await r.dispatch("pieces", {
+      pieces: [{ ...POST, kind: "reel", film: { ...FILM,
+        score: { prompt: "Calm oud, warm morning" } } }] }); });
+    const got = await a.write(BRIEF, ["2026-12-28"], "instagram");
+    expect(got[0]!.film?.score).toEqual({ prompt: "Calm oud, warm morning" });
+  });
   it("planted: film and motion together, film on a post, a film of "
     + "four shots, and a film with an unknown voice language are not "
     + "accepted", async () => {

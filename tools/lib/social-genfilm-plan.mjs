@@ -7,6 +7,7 @@
 // start, how long). Nothing here sends a call. No file is read.
 import { sceneFaults } from './social-people.mjs';
 import { takesFaults } from './social-genfilm-takes.mjs';
+import { scoreFaults } from './social-genfilm-finish.mjs';
 
 export const LIMITS = { shots: 3, totalSeconds: 14, minShot: 2,
   maxShot: 8, line: 160, scene: 400 };
@@ -76,7 +77,7 @@ export function filmRefusal(film) {
   const lang = film.speaker?.voice?.language;
   const out = [...speakerFaults(film.speaker, spoken),
     ...film.shots.flatMap((s, i) => shotFaults(s, i, lang))];
-  out.push(...takesFaults(film));
+  out.push(...takesFaults(film), ...scoreFaults(film));
   const set = film.dub !== undefined;
   if (set && !LANGS.includes(film.dub)) out.push('dub is "en" or "ar"');
   if (set && LANGS.includes(film.dub) && film.dub === lang) out.push(

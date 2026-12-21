@@ -1,0 +1,16 @@
+f-finish proof, 2026-12-21: free run, fake fal doors, real ffmpeg lavfi clips,
+real edit-package doors (matchGrade, distance, normaliseLoudness). No fal call.
+the music door of the score case is a fake (a sine tone); the real door is not called.
+cmd: node --import tsx tools/genfilm-proof-b.mjs finish
+
+film: two silent lavfi shots; s1 warm and quiet (volume 0.02),
+s2 cool, dark and loud (volume 0.9); real edit-package doors.
+grade (colour distance 0-255 scale, mean / spread):
+[{"id":"s2","applied":true,"before":{"mean":45.8,"spread":38.4},"after":{"mean":4.9,"spread":4.3},"within":true}]
+loudness of the join (LUFS / true peak dBTP):
+{"normalised":true,"before":{"lufs":-22.9,"truePeakDb":-21.6},"after":{"lufs":-14.1,"truePeakDb":-12.7},"target":{"targetLufs":-14,"maxTruePeakDb":-1,"toleranceLu":2}}
+ffmpeg ebur128 of the shot s2 as made (raw):  Integrated loudness: I: -22.7 LUFS Threshold: -32.7 LUFS Loudness range: LRA: 20.0 LU Threshold: -42.7 LUFS LRA low: -42.7 LUFS LRA high: -22.7 LUFS True peak: Peak: -18.6 dBFS 
+ffmpeg ebur128 of the joined film:  Integrated loudness: I: -14.1 LUFS Threshold: -26.8 LUFS Loudness range: LRA: 10.4 LU Threshold: -36.9 LUFS LRA low: -24.4 LUFS LRA high: -14.0 LUFS True peak: Peak: -12.7 dBFS 
+files: p1-animatic.mp4 p1-plate.png p1-s1-last.png p1-s1.mp4 p1-s2-graded.mp4 p1-s2-last.png p1-s2-raw.mp4 p1-s2.mp4 p1.mp4
+with film.score: score = {"verdict":"laid","costUsd":0.0025,"prompt":"Calm oud, warm morning"} spend USD 0.3025
+finish text for the seat:  Finish: s2 brought to the first shot (colour distance 45.8 to 4.9). Loudness set from -22.9 to -14.1 LUFS.

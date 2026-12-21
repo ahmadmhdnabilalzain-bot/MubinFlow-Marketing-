@@ -14,6 +14,7 @@ import { spawnSync } from 'node:child_process';
 import { characterOf, peoplePrompt } from './social-people.mjs';
 import { ONE_FACE } from './social-genfilm-plan.mjs';
 import { measureLibsProblem } from './genfilm-needs.mjs';
+import { finishPorts } from './social-genfilm-finish-ports.mjs';
 import { readUsage, jobDir, withUsage, gatedHttp, writeCap }
   from './usage.mjs';
 
@@ -203,6 +204,30 @@ export async function genFilmPorts(o) {
     /** The retry ladder (takes-ladder): the next step for a shot's
      * takes; the ceiling per shot is one dollar of takes. */
     ladder: (takes) => m.nextStep(takes, { total: 1, unit: 'usd' }),
+    madeRecord: (await mod('packages/media-gen/src/provenance.ts'))
+      .madeRecord,
+    readAt: (await mod('packages/media-gen/src/fal-ops.ts')).FAL_READ_ON,
+    secrets: () => [process.env.FAL_KEY, process.env.FAL_API_KEY,
+      process.env.ELEVENLABS_API_KEY, o.brief?.business].filter(Boolean),
+    ...(await finishPorts({ async music({ prompt, seconds: secs }) {
+      const { elevenMusic } = await mod(
+        'packages/media-gen/src/eleven-music.ts');
+      const { MUSIC_MODELS } = await mod(
+        'packages/media-gen/src/eleven-models.ts');
+      const key = process.env.ELEVENLABS_API_KEY;
+      if (!key) throw new Error('no ElevenLabs key on this host');
+      const req = { piece: o.job, step: 'generate', stepId: 'film-score',
+        component: 'film', kind: 'music', provider: 'elevenlabs',
+        model: MUSIC_MODELS[0], requestSheet: '', asked: { format: 'mp3',
+          lengthSeconds: Math.max(3, Math.ceil(secs)) } };
+      const sheet = { sheet: 1, kind: 'music', instrumental: true,
+        prompt: `${prompt} Instrumental only, no voice.` };
+      const got = await metered('social-film-score', () => elevenMusic
+        .generate({ ...ctx(), key }, req, sheet));
+      if (got.ok === false) throw new Error(got.message);
+      return { bytes: Buffer.from(got.made.bytes),
+        costUsd: got.made.cost / 1e6 };
+    } })),
     sync: async (f) => {
       const need = measureLibsProblem();
       if (need) throw new Error(need);

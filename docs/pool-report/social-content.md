@@ -6,7 +6,9 @@ measured.
 
 ## What was upgraded (from git)
 
-100 commits touched the pool's map, scope, cards or door in the last day:
+54 commits touched the pool's map, scope, cards or door in the last day:
+- f-takes: a failing shot is made again once by the ladder; both takes kept;
+  row closed with proof
 - Regenerate pool ingests after the merge
 - Serve the pace and export reviews to social content as well
 - Adopt pace review, export review and transition timings
@@ -19,19 +21,17 @@ measured.
 - Split the proposal step: proposal-draft (scope) then costed proposal after
   cost-model
 - Regenerate after gap-cursors and gap-ban-fit-a
-- Adopt three external skills so leadership, operations and performance hold
-  one (4ev)
 
-Ingest journal: 31 ingests on 2026-12-20, 2026-12-21.
+Ingest journal: 33 ingests on 2026-12-20, 2026-12-21.
 
 ## What it includes
 
-4448 sources, 24559 KB.
+4450 sources, 24560 KB.
 
 | segment | sources | size |
 | --- | --- | --- |
 | rules | 30 | 235 KB |
-| craft | 1559 | 10047 KB |
+| craft | 1561 | 10048 KB |
 | taste | 76 | 224 KB |
 | studies | 2502 | 12487 KB |
 | review-bar | 233 | 1231 KB |
@@ -47,7 +47,7 @@ Ingest journal: 31 ingests on 2026-12-20, 2026-12-21.
 ## Common knowledge copied into it
 
 1776 sources (10530 KB) are common to every service and copied into this one;
-2360 (12411 KB) are shared with some services; 312 (1631 KB) are this
+2360 (12411 KB) are shared with some services; 314 (1632 KB) are this
 service's own.
 - docs/standards/judge-standards.md (146 KB)
 - skills/measurement/sources.md (124 KB)
@@ -67,7 +67,7 @@ cached prefix; a seat with a shell may open a segment or read a source.
 
 | step | size | tokens (about) |
 | --- | --- | --- |
-| make | 402 KB | 102987 |
+| make | 403 KB | 103051 |
 | review | 245 KB | 62780 |
 | plan | 210 KB | 53829 |
 | study | 530 KB | 135634 |

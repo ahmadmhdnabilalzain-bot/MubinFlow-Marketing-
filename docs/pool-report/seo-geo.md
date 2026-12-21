@@ -5,7 +5,9 @@ token is counted as four characters unless a line says it was measured.
 
 ## What was upgraded (from git)
 
-100 commits touched the pool's map, scope, cards or door in the last day:
+54 commits touched the pool's map, scope, cards or door in the last day:
+- f-takes: a failing shot is made again once by the ladder; both takes kept;
+  row closed with proof
 - Regenerate pool ingests after the merge
 - Serve the pace and export reviews to social content as well
 - Adopt pace review, export review and transition timings
@@ -18,8 +20,6 @@ token is counted as four characters unless a line says it was measured.
 - Split the proposal step: proposal-draft (scope) then costed proposal after
   cost-model
 - Regenerate after gap-cursors and gap-ban-fit-a
-- Adopt three external skills so leadership, operations and performance hold
-  one (4ev)
 
 Ingest journal: 12 ingests on 2026-12-20, 2026-12-21.
 

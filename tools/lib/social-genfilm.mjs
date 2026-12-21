@@ -13,6 +13,8 @@ import path from 'node:path';
 import { filmRefusal, fitSeconds, planShots, shotPrompt }
   from './social-genfilm-plan.mjs';
 import { retake } from './social-genfilm-takes.mjs';
+import { laidScore, loudened, matchLook } from './social-genfilm-finish.mjs';
+import { bannedOf, filmRecords } from './social-genfilm-record.mjs';
 
 /** `{ error }` when the order cannot be made; the film record else. */
 export async function makeGenFilm({ w, plate, id, dir, d }) {
@@ -137,6 +139,17 @@ async function measures({ made, speaker, d }) {
   return { sync, face };
 }
 
+/** The film's score laid and its loudness set (social-genfilm-finish):
+ * what each step did, or nothing when no step has a door. */
+async function finishOf({ film, out, made, grade, d }) {
+  const secs = made.reduce((a, m) => a + m.seconds, 0);
+  const score = await laidScore({ film, out, seconds: secs, d });
+  const loudness = await loudened({ out, d });
+  return grade.length || score || loudness
+    ? { ...(grade.length ? { grade } : {}), ...(score ? { score } : {}),
+      ...(loudness ? { loudness } : {}) } : undefined;
+}
+
 async function run({ film, plate, id, dir, d }) {
   const plan = planShots(film);
   const animatic = await previs({ plan, plate, id, dir, d });
@@ -145,10 +158,17 @@ async function run({ film, plate, id, dir, d }) {
   const made = await shots({ plan, film, plate, speaker, voice, id, dir,
     d });
   const dub = await dubbed({ made, film, id, dir, d });
+  const grade = await matchLook({ made, id, dir, d });
   const out = at(dir, `${id}.mp4`);
   await d.join(made.map((m) => m.file), out);
+  const fin = await finishOf({ film, out, made, grade, d });
   const probe = await d.probe(out);
   const checks = await measures({ made, speaker, d });
+  const recs = filmRecords({ made, film, id, dir, out, fin, d,
+    spend: usd(speaker?.costUsd, voice?.costUsd, fin?.score?.costUsd,
+      ...made.map((m) => m.costUsd)), at: (d.now?.() ?? new Date())
+      .toISOString(), banned: bannedOf(film, d.secrets?.()) });
+  const more = [...made.flatMap((m) => m.takeFiles ?? []), ...recs.files];
   return { file: path.basename(out), route: 'generated',
     lengthMs: probe.lengthMs, frames: probe.frames, width: probe.width,
     height: probe.height, animatic: animatic.file,
@@ -157,12 +177,14 @@ async function run({ film, plate, id, dir, d }) {
       start: m.start, fn: m.fn, seconds: m.seconds,
       file: path.basename(m.file), costUsd: m.costUsd,
       ...(m.takes ? { takes: m.takes } : {}) })),
-    ...(made.some((m) => m.takeFiles?.length) ? { more: made.flatMap(
-      (m) => m.takeFiles ?? []) } : {}),
+    ...(more.length ? { more } : {}),
+    ...(recs.files.length || recs.error ? { records: { count:
+      recs.files.length, ...(recs.error ? { error: recs.error } : {}) } }
+      : {}),
     ...(voice ? { voice: { id: voice.voice, language: voice.language,
       seconds: voice.seconds, file: `${id}-voice.mp3`,
       ...(voice.check ? { check: voice.check } : {}) } } : {}),
-    ...(dub ? { dub } : {}), checks,
-    spendUsd: usd(speaker?.costUsd, voice?.costUsd,
+    ...(dub ? { dub } : {}), checks, ...(fin ? { finish: fin } : {}),
+    spendUsd: usd(speaker?.costUsd, voice?.costUsd, fin?.score?.costUsd,
       ...made.map((m) => m.costUsd)) };
 }

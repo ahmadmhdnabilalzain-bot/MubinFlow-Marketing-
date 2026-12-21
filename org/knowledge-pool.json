@@ -616,12 +616,12 @@
  },
  "segments": {
   "website/studies": {
-   "files": 2745,
-   "bytes": 14592584
+   "files": 2746,
+   "bytes": 14593262
   },
   "logo-and-identity/studies": {
-   "files": 2246,
-   "bytes": 11192661
+   "files": 2247,
+   "bytes": 11193339
   },
   "social-content/studies": {
    "files": 2502,
@@ -664,8 +664,8 @@
    "bytes": 6085988
   },
   "social-content/craft": {
-   "files": 1560,
-   "bytes": 10288770
+   "files": 1561,
+   "bytes": 10289448
   },
   "seo-geo/craft": {
    "files": 950,
@@ -10827,6 +10827,13 @@
      ]
     },
     "social-content": {
+     "genfilm-finish.md": [
+      "The finish of a generated film",
+      "Code finishes every generated film for you, so...",
+      "e0fb2dcacb524dcc",
+      "studies",
+      678
+     ],
      "genfilm-retakes.md": [
       "Retakes of a generated film",
       "Add `retry: true` to `film` when the reel is a...",

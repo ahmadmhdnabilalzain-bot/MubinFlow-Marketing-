@@ -73,3 +73,13 @@ test('a reel that asks for retry: a shot that fails its measure is '
     'p1-s1-take2.mp4', 'p1.png']);
   assert.match(x.seat, /Retakes: s1 made twice \(face\), take 2 kept/);
 });
+test('a reel that asks for a score: the order lays it, brings the shots '
+  + 'together in colour and the seat is told', () => {
+  const x = got.finish;
+  assert.equal(x.ok, true, x.message);
+  assert.equal(x.finish.score.verdict, 'laid');
+  assert.equal(x.finish.grade[0].applied, true);
+  assert.equal(x.finish.loudness.normalised, false);
+  assert.match(x.seat, /Finish: s2 brought to the first shot/);
+  assert.match(x.seat, /A music bed is laid/);
+});

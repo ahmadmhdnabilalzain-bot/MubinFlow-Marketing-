@@ -128,4 +128,54 @@ const AT = '2026-12-21T08:00:00Z';
     t.attempt, t.kept]), files: p?.files, seat: r.log.seat[0]
     ?.description };
 }
+{ // 7. a reel that asks for a score: the finish is run by the order
+  const reel7 = reel('2026-12-25', { ...SPOKEN, score: { prompt: 'Calm '
+    + 'oud, warm morning' } });
+  const r = rig('finish', [reel7]);
+  const d = fakePorts(r.log.calls);
+  const doors = { ...d, distance: (a, b) => ({ mean: Math.abs(a.m - b.m),
+    spread: 0 }), look: async (f) => ({ m: f.includes('-s2') ? 60 : 10 }),
+  matchGrade: () => ({}), applyGrade: async (_f, _g, o) => fs
+    .writeFileSync(o, 'graded'), loudness: async () => ({
+    integratedLufs: -14, truePeakDb: -3 }), music: async () => ({
+    bytes: Buffer.from('mp3'), costUsd: 0.0025 }),
+  mix: async () => {} };
+  const seams = socialSeams({ agents: { write: async () => [reel7],
+    repair: async (_b, p) => p, seat: async (_b, _p, _w, film) => {
+      r.log.seat.push(film); return { ok: true }; },
+    revise: async (_b, p) => p }, pictures: async () => ({ bytes:
+    standInPng(), standIn: true }), base, platform: 'instagram',
+  jobsRoot: path.join(base, 'jobs'), job: 'INT-social-finish', briefOf:
+    brief, catalogue: 'CAT', describe: async () => ({ text: 'WRITTEN '
+    + 'DESCRIPTION' }), genPorts: async () => doors });
+  const set = await seams.makeSet('c1', 'o-finish', 1, AT);
+  const p = set.pieces?.[0];
+  await seams.senior('c1', 'o-finish', p);
+  out.finish = { ok: set.ok, message: set.message, finish:
+    p?.film?.finish, seat: r.log.seat[0]?.description };
+}
+{ // 8. a film order with the record door: a record beside each shot
+  // and the film, in the piece's files and so in the zip
+  const { madeRecord } = await import(new URL('../../packages/media-gen/'
+    + 'src/provenance.ts', import.meta.url).href);
+  const r = rig('record', [reel('2026-12-25', SPOKEN)]);
+  const doors = { ...fakePorts(r.log.calls), madeRecord, readAt:
+    '2026-12-18', secrets: () => ['K Bakery Private'] };
+  const seams = socialSeams({ agents: { write: async () => [reel(
+    '2026-12-25', SPOKEN)], repair: async (_b, p) => p, seat: async () => ({
+    ok: true }), revise: async (_b, p) => p }, pictures: async () => ({
+    bytes: standInPng(), standIn: true }), base, platform: 'instagram',
+  jobsRoot: path.join(base, 'jobs'), job: 'INT-social-record', briefOf:
+    brief, catalogue: 'CAT', describe: async () => ({ text: 'D' }),
+  genPorts: async () => doors });
+  const set = await seams.makeSet('c1', 'o-record', 1, AT);
+  const p = set.pieces?.[0];
+  const sen = await seams.senior('c1', 'o-record', p);
+  const z = await seams.deliver('c1', 'o-record', [sen.piece]);
+  out.record = { ok: set.ok, message: set.message, files: p?.files,
+    records: p?.film?.records, delivered: z.ok, inZip: z.ok
+      && Buffer.from((await import(new URL('../../apps/web/src/server/'
+        + 'zip-store.ts', import.meta.url).href)).readZip('c1', z.ref))
+        .includes('p1-s1.record.json') };
+}
 console.log(JSON.stringify(out));
