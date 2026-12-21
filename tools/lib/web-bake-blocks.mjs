@@ -206,10 +206,11 @@ export async function bakeAll(html, ctx, cat) {
         .slice(0, 160)}`] }));
     if (r.faults) { faults.push(...r.faults); continue; }
     // a bake may hand its file to a mount of another block (mark-3d)
-    if (r.modelFile) (ctx.files ??= []).unshift(r.modelFile);
+    if (r.modelFile) (ctx.files ??= []).push(r.modelFile);
     const open = attrsOf(m.open).replace(/>$/, r.video
       ? ` data-mf-block="${BAKED_VIDEO}" data-mf-baked="${m.id}">`
-      : r.block ? ` data-mf-block="${r.block}" data-mf-baked="${m.id}">`
+      : r.block ? ` data-mf-block="${r.block}" data-mf-baked="${m.id}"`
+        + `${r.modelFile ? ` data-mf-model="${r.modelFile}"` : ''}>`
         : ` data-mf-baked="${m.id}">`);
     out = out.slice(0, m.start) + open + r.html + '</div>'
       + out.slice(m.end);

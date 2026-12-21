@@ -6,7 +6,7 @@ import type { Env } from "../../capabilities";
 import { damp } from "../../interact/math";
 import { frameLoop, makeBudget } from "../../interact/budget";
 import {
-  asButton, ensurePositioned, keyHandler, listen, makeLayer,
+  asButton, dragged, ensurePositioned, keyHandler, listen, makeLayer,
 } from "./events";
 import { flapColour, flapCss } from "./flap";
 import {
@@ -115,7 +115,7 @@ type Go = (f: number, now: boolean) => void;
 /** Pointer drag that starts near the start edge and tracks the pointer. */
 function dragHandlers(el: HTMLElement, env: Env, grab: number,
   rtl: boolean, size: () => Size, go: Go, rest: () => number) {
-  let id = -1;
+  let id = -1, x0 = 0, y0 = 0, held = false;
   const dist = (e: PointerEvent) => {
     const b = el.getBoundingClientRect();
     return distFromStart(e.clientX, b.left, b.width, rtl);
@@ -123,7 +123,8 @@ function dragHandlers(el: HTMLElement, env: Env, grab: number,
   const up = (e: PointerEvent) => {
     if (id !== e.pointerId) return;
     id = -1;
-    go(rest(), true);
+    if (held) go(rest(), true);
+    held = false;
     if (el.hasPointerCapture(e.pointerId)) {
       el.releasePointerCapture(e.pointerId);
     }
@@ -131,11 +132,14 @@ function dragHandlers(el: HTMLElement, env: Env, grab: number,
   return {
     pointerdown(e: PointerEvent) {
       if (env.reducedMotion || dist(e) > size().w * grab) return;
-      id = e.pointerId;
-      el.setPointerCapture(id);
+      id = e.pointerId; x0 = e.clientX; y0 = e.clientY;
     },
     pointermove(e: PointerEvent) {
-      if (id === e.pointerId) go(dist(e), true);
+      if (id !== e.pointerId) return;
+      if (!held && dragged(e, x0, y0)) {
+        held = true; el.setPointerCapture(id);
+      }
+      if (held) go(dist(e), true);
     },
     pointerup: up,
     pointercancel: up,
