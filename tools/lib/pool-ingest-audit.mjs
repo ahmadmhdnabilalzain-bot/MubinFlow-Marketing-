@@ -43,7 +43,7 @@ export function rises(before, after) {
 const NAMES = { 1: "coverage", 2: "duplication", 3: "scoping",
   4: "contradictions", 5: "model call paths", 6: "staleness",
   7: "owner rules", 8: "door size", 9: "door scope",
-  10: "revision rounds" };
+  10: "revision rounds", 11: "card fidelity", 12: "superseded rules" };
 
 export function describeRise(r, limit = 10) {
   const [n, who] = r.key.split("|");

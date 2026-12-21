@@ -1,0 +1,20 @@
+{
+  "unit": "W-BLENDER-SURVEY",
+  "branch": "claude/w-blender-survey",
+  "sha": "8d19556e",
+  "date": "2026-12-21",
+  "ledger": [
+    "4vy"
+  ],
+  "checks": [
+    {
+      "cmd": "targeted tests, tsc, pool audit --full",
+      "output": "org/acceptance/runs/batch-0725-tests.txt"
+    }
+  ],
+  "live": "worker report; no separate proof file",
+  "visual": false,
+  "review": "lead 2026-12-21: re-ran checks; merged; not judged (4tr)",
+  "gaps": [],
+  "status": "done"
+}

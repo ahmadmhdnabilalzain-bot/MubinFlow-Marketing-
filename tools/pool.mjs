@@ -6,13 +6,15 @@
 //   node tools/pool.mjs read <file>         one file, whole
 //   node tools/pool.mjs search <words> [--service s] [--limit n]
 //   node tools/pool.mjs audit [--limit n]   candidates for the lead
-//   node tools/pool.mjs audit --full        the 7 checks, door size, door scope
+//   node tools/pool.mjs audit --full        the 12 checks (8 door size in
+//     real tokens, 11 card fidelity, 12 superseded rules)
 //   node tools/pool.mjs ingest <file> --service <id|common> --segment <s>
 //     [--dry-run]                           new knowledge, cleanly (4uv)
 //   node tools/pool.mjs ingest-generated    record what the generators
 //     [--dry-run]                           wrote (npm run gen calls it)
 //   node tools/pool.mjs report [--out file]  every service, one page
 //   node tools/pool.mjs report <service>|--all   docs/pool-report/ (4vo)
+//   node tools/pool.mjs fidelity [--write-known]  clauses a card drops
 //   node tools/pool.mjs baseline            write the baseline once
 //   node tools/pool.mjs ingest-check        files changed outside ingest
 import { search, read, open, mapAt } from "./lib/knowledge-pool.mjs";
@@ -54,6 +56,8 @@ async function run() {
   } else if (["ingest", "baseline", "ingest-check",
     "ingest-generated"].includes(cmd)) {
     await (await import("./lib/pool-ingest-cli.mjs")).run(cmd, rest);
+  } else if (cmd === "fidelity") {
+    (await import("./lib/card-fidelity-cli.mjs")).run(rest);
   } else if (cmd === "audit" && rest.includes("--full")) {
     const m = await import("./lib/pool-audit-full.mjs");
     const results = m.runFull();

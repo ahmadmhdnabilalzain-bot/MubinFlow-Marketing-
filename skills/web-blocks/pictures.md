@@ -203,8 +203,8 @@ Props (JSON):
 
 ## video-fx-clip
 
-Bakes a clip with a slit-scan, motion-trace or VHS move into an H.264
-MP4 the page plays.
+Bakes a clip with a slit-scan, motion-trace, VHS, motion-blur or CRT
+move into an H.264 MP4 the page plays.
 
 **Package:** `@payroll/marketing-video-fx`, `runVideoFx` (bake)
 **Needs:** video
@@ -217,7 +217,7 @@ needed.
 Props (JSON):
 
 - `preset` (string, default `vhs`): Which move. values: slit-scan, trace,
-  vhs
+  vhs, motion-blur, crt
 - `maxWidth` (number, default `480`): Widest frame in pixels. values: 160
   to 1920
 - `input` (string, default `source.mp4`): The clip to read

@@ -114,9 +114,9 @@
               "text": "صُنعت\nببطء.",
               "lang": "ar"
             },
-            "size": 190,
+            "size": 170,
             "build": "word",
-            "y": 0.27,
+            "y": 0.34,
             "exitFrames": 8
           }
         },
@@ -132,7 +132,7 @@
             },
             "word": 2,
             "style": "bar",
-            "size": 100,
+            "size": 80,
             "y": 0.2,
             "delay": 6,
             "markColor": "#e0a526",
@@ -250,7 +250,7 @@
         "id": "drift",
         "kind": "push",
         "from": 0,
-        "to": 239,
+        "to": 145,
         "props": {
           "zoom": 1.05,
           "dx": 0,

@@ -2,7 +2,7 @@
 
 ## START HERE (lead, 20 December 2026: new account)
 
-Updated: 2026-12-21T07:02Z
+Updated: 2026-12-21T07:28Z
 
 Rule 4uw: the lead pushes this file at least every 30 minutes while
 work runs. Live state is in "Running now" below. Rule 4ux: when load
@@ -13,6 +13,29 @@ Integration branch is now `claude/magical-wright-yhgtbn` (it holds all
 of `claude/keen-hawking-l3f8cw`). Older state is in
 `docs/history/handover-archive.md`.
 
+- 07:30: parity-static audit merged (docs/plan/parity/social-static.md,
+  other-services.md; 13 open rows). Social static: no build gap. Ten
+  build workers started (branches claude/gap-parity-*): geo-files,
+  logo-mockups, logo-packaging, logo-signage, logo-naming, seo-themes,
+  seo-weekly, seo-placements, ads-forecast, seo-checks (S19-S21).
+  Logo units each add one line to brand-kit kit-extra.ts: resolve at
+  merge. Not started (owner calls): wallet pass, live shopping, PR,
+  follower growth, live AI-engine asks, interiors scope. 19 running.
+- 07:28: integration at ca2e00eca. Merged and accepted 13 more
+  (records in org/acceptance): fix-studio-rendered (554 rendered tests
+  pass with MARKETING_STUDIO_CHROMIUM set and `pnpm --filter
+  @payroll/marketing-studio assets`), fix-ui-bans-orders (0 breaches,
+  no exemptions; runtimes ship no three.js shape classes),
+  gap-lib-pick (concept names element, style and look families),
+  w-pool-checks (audit checks 11 card fidelity, 12 superseded rules,
+  token-true check 8). Pool audit --full: all PASS but check 5 (2
+  items, FIX-SUITE-3). Lead merge fix: duplicate client-group keys.
+  Running (12): FIX-SUITE-3, W-CARD-FIX (71 cards drop 111 clauses),
+  parity-web-a, parity-web-bc, parity-video, parity-static (brief
+  docs/briefs/w-parity-audit.md: re-verify the cap maps, track and
+  build what is truly missing), W-CAPTIONS, W-REFRAME,
+  W-CINETIC-ADOPT, W-BLENDER-ADOPT. Merge tree: worktree
+  scratchpad/wt-int; scripts m1.sh, mres.py, jmerge.py (3-way JSON).
 - 07:02: integration at 603ea768c. Merged and accepted gap-lib-3d,
   gap-depth-relight, gap-cursors, gap-ban-fit-a (org/acceptance).
   Merged (checks re-run, acceptance records to follow): gap-web-reach,
