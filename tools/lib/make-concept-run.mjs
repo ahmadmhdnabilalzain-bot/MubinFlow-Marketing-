@@ -5,6 +5,7 @@
 // director's sign-off (our own site, LEDGER 4qp). A gate fault gets one
 // revision and a
 // review's changes two (4mq, am-17, am-18), then refused. No picture.
+import { RuleBreach } from './model-door.mjs';
 import {
   FRESH_SYSTEM, freshAnswers, freshFaults, freshTask,
 } from './fresh-eyes.mjs';
@@ -54,12 +55,24 @@ const OWNERS = 'docs/references/owner-concepts/gemini-five.md';
 const root = path.resolve(path.dirname(new URL(import.meta.url).pathname),
   '..', '..');
 
-/** One metered question to the creative director's model. */
+/** One metered question to the creative director's model. Each one
+ * judges work, so its notes are review text, never client copy (step
+ * review: usage.mjs reviewFaults). */
 async function ask(deps, step, job, task, system) {
   const call = deps.ask ?? claudeAsk;
   return withUsage({ job, step, role: 'creative-director',
     service: 'website', root: deps.jobsRoot }, () => call({
-    model: MODEL, system, task }));
+    model: MODEL, system, task, step: 'review' }));
+}
+
+/** The question, asked once more when its answer broke a rule it
+ * carried: a run is never lost over one phrase of a judge's notes. */
+async function askJudge(deps, step, job, task, system) {
+  try { return await ask(deps, step, job, task, system); } catch (e) {
+    if (!(e instanceof RuleBreach)) throw e;
+    return ask(deps, step, job, `${task}\n\nYour last answer broke a `
+      + `rule. Say the same without it: ${e.faults.join('; ')}`, system);
+  }
 }
 
 /** The blind bench of the five against the owner's five, filed; the
@@ -133,7 +146,7 @@ async function freshEyes(order, job, body, deps) {
 async function review(order, job, doc, deps, file, earlier, c = {}) {
   const { text: system, sent } = buildSystem('creative-director', {
     business: order.businessRead?.file });
-  const r = await ask(deps, ART, job, reviewTask(doc.record.body,
+  const r = await askJudge(deps, ART, job, reviewTask(doc.record.body,
     suiteRecordOf(order), brandHeader(order), FORMAT_NOTE,
     reviewContext(order, c.directions), earlier,
     c.before ? changedPaths(c.before, doc.record.body) : []), system);

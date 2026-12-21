@@ -15,6 +15,7 @@ import { reviewBlock } from './lib/expand-hold.mjs';
 import { brandHeader, reviewContext, reviewTask }
   from './lib/make-concept.mjs';
 import { docOf } from './lib/make-host.mjs';
+import { RuleBreach } from './lib/model-door.mjs';
 import { openMakeHost } from './lib/make-util.mjs';
 import { suiteRecordOf } from './lib/visual-flow-council.mjs';
 import { ROOT } from './lib/cards-test-kit.mjs';
@@ -113,6 +114,9 @@ async function made(p, cfg, verdicts, fresh) {
     if (fresh && !r.text.startsWith('VERDICT')) return { ...r, text: fresh };
     if (!r.text.startsWith('VERDICT')) return r;
     seen.reviews.push(q);
+    if (verdicts[seen.reviews.length - 1] === 'breach') {
+      throw new RuleBreach('creative-director', ['a word of the notes']);
+    }
     if (verdicts[seen.reviews.length - 1] === 'stop') throw new Error('x');
     return { ...r, text: `VERDICT: ${verdicts[seen.reviews.length - 1]}`
       + '\nStand-in point.' };
@@ -139,10 +143,23 @@ async function versionIn(p) {
   } finally { await w.close(); }
 }
 
+/** A known start, whatever the live order went through: review 1 asked
+ * for changes on the stored version, which is returned. */
+async function sentBack(p) {
+  const v = await versionIn(p);
+  fs.writeFileSync(path.join(p.dir, 'docs/website-concept-review-1.md'),
+    reviewFile({ text: 'VERDICT: changes-asked\nStand-in point one.',
+      inputTokens: 1, outputTokens: 1, thoughtTokens: 0 }, MODEL,
+    '0.0001', []));
+  fs.writeFileSync(path.join(p.dir, 'runs/website-concept-creative-'
+    + 'director-sign-off.loop.json'), JSON.stringify({ docVersion: v }));
+  return v;
+}
+
 test('one lift: one review, then the run stops and keeps the draft',
   async () => {
     const p = picked();
-    const v = await versionIn(p);
+    const v = await sentBack(p);
     fs.rmSync(path.join(p.dir, 'runs/website-concept-creative-director-'
       + 'sign-off.loop.json'), { force: true });
     const seen = await made(p, liftsOf(v), ['changes-asked', 'approved']);
@@ -155,7 +172,7 @@ test('one lift: one review, then the run stops and keeps the draft',
 test('a stopped run carries on: the maker corrects, no review twice',
   async () => {
     const p = picked();
-    const v = await versionIn(p);
+    const v = await sentBack(p);
     const seen = await made(p, liftsOf(v, v + 1), ['approved']);
     assert.equal(seen.makers.length, 1);
     assert.equal(seen.reviews.length, 1);
@@ -166,7 +183,7 @@ test('a stopped run carries on: the maker corrects, no review twice',
 test('with every review lifted, a run corrects and is reviewed again',
   async () => {
     const p = picked();
-    const v = await versionIn(p);
+    const v = await sentBack(p);
     const seen = await made(p, liftsOf(v, v + 1, v + 2),
       ['changes-asked', 'approved']);
     assert.equal(seen.makers.length, 2);
@@ -194,7 +211,7 @@ const reviewFileOf = (p, n) => path.join(p.dir,
 
 test('stopped after the maker: the next review is a later one', async () => {
   const p = picked();
-  const v = await versionIn(p);
+  const v = await sentBack(p);
   const cfg = liftsOf(v, v + 1, v + 2);
   const paid = fs.readFileSync(reviewFileOf(p, 1), 'utf8');
   await made(p, cfg, ['stop']).catch(() => {});
@@ -208,7 +225,7 @@ test('stopped after the maker: the next review is a later one', async () => {
 
 test('no maker is paid for a gate repair whose review is held', async () => {
   const p = picked();
-  const v = await versionIn(p);
+  const v = await sentBack(p);
   const wrong = JSON.stringify({ 'card-s-3': { sector: 'bakery',
     offer: 'bread' } });
   const seen = await made(p, liftsOf(v, v + 1), ['approved'], wrong);
@@ -218,7 +235,7 @@ test('no maker is paid for a gate repair whose review is held', async () => {
 
 test('stopped after an approval: filed with no second review', async () => {
   const p = picked();
-  const v = await versionIn(p);
+  const v = await sentBack(p);
   fs.writeFileSync(reviewFileOf(p, 1), reviewFile({ text:
     'VERDICT: approved\nStand-in.', inputTokens: 1, outputTokens: 1,
   thoughtTokens: 0 }, MODEL, '0.0001', []));
@@ -233,10 +250,21 @@ test('an approval never carries over to a corrected document', async () => {
   // the stored document now fails a gate; the maker's next one passes
   p.order.ownerPick.card.fixes.banned.push('composited');
   fs.writeFileSync(p.file, JSON.stringify(p.order));
-  const v = await versionIn(p);
+  const v = await sentBack(p);
   fs.writeFileSync(reviewFileOf(p, 1), reviewFile({ text:
     'VERDICT: approved\nStand-in.', inputTokens: 1, outputTokens: 1,
   thoughtTokens: 0 }, MODEL, '0.0001', []));
   const seen = await made(p, liftsOf(v, v + 1), ['approved']);
   assert.deepEqual([seen.makers.length, seen.reviews.length], [1, 1]);
 });
+
+test('a phrase of the review never kills the run: asked once more',
+  async () => {
+    const p = picked();
+    const v = await sentBack(p);
+    const seen = await made(p, liftsOf(v, v + 1), ['breach', 'approved']);
+    assert.equal(seen.makers.length, 1);
+    assert.equal(seen.reviews.length, 2);
+    assert.ok(seen.reviews.every((q) => q.step === 'review'));
+    assert.match(JSON.stringify(seen.reviews[1]), /a word of the notes/);
+  });
