@@ -8,7 +8,7 @@
 
 ## START HERE (lead on the owner's next account, from 21 December)
 
-Updated: 2026-12-21T22:12Z (new lead)
+Updated: 2026-12-21T23:00Z (new lead)
 
 The owner is moving to another account again. Nothing is lost: all
 work is on GitHub, and this file, LEDGER.md and the chat record below
@@ -16,7 +16,7 @@ hold everything the owner said and decided.
 
 Read, in this order:
 1. CLAUDE.md (your role: lead), then this file.
-2. LEDGER.md, newest entries first (today: 4xe to 4yq).
+2. LEDGER.md, newest entries first (today: 4xe to 4ys).
 3. docs/history/chat-2026-12-20-21.md: the owner's messages and the
    lead's replies of 20 and 21 December, word for word (emails, ids
    and keys removed; the repository is public). Read it so the owner
@@ -25,60 +25,55 @@ Read, in this order:
 
 Rule 4uw: push this file at least every 30 minutes while work runs.
 
-## Current state (21 December, 22:12Z)
+## Current state (21 December, 23:00Z)
 
 Lead session `session_01VEtrwk35GCShxK7z6Jiygu` (new account). Owner
-decisions today: LEDGER 4xy to 4ym. Detailed log of the day:
+decisions today: LEDGER 4xy to 4ys. Detailed log of the day:
 docs/history/handover-archive.md (top).
 
 - Own site (order mubinflow-ae-site): the card concept path is live
-  (4yg). Brief v9 signed by the owner (4yl; AM review under the
-  one-step lift 4ym). First card round: 12 drafted, 6 kept, 5 shown,
-  USD 0.62 (jobs/mubinflow-ae-site/docs/concept-cards.json on
-  claude/w-cards-1). Shown to the owner; pick or steer pending.
-  Gap: no MubinFlow - Marketing app screens on file (asked the owner).
-- Owner picked card-s-3 "The Working Proof" (4yo). Card pictures: 5
-  Nano Banana first screens in 100 s, USD 1.48 (claude/w-cards-2,
-  jobs/mubinflow-ae-site/docs/card-preview).
-- Owner since then: new sub-sessions on Sonnet 5.6 (4yp); every held
-  review of order mubinflow-ae-site may run, one lift entry each (4yq,
-  "allow all"); the app's agents move from 5.5 to 5.6 (4yr, to be
-  written in LEDGER with the merge); websites have no five-minute
-  change window (4yc).
-- Known gap: the build step makes one static English page. The whole
-  site (5 pages, English and Arabic, 3D and motion) is W-SITE-BUILD.
-- PAID RUN STARTED 22:09Z on the lead's machine: `cards-expand --paid`
-  of card-s-3 (order mubinflow-ae-site, lift 4yq version 31). One lift
-  covers one review: if the review asks for changes, nothing is filed
-  and a new lift entry is needed. After it: `signoff`, the Arabic
-  headline gate, then pictures, design and build. If this session ended
-  before the result was pushed, run it again from the joined code.
-- Owner, 22:03Z: no limit on cost before launch, and tell them exactly
-  what is going on (4ys, in the joined code's LEDGER).
-- Joined on the lead's machine, NOT yet pushed (branch
-  lead/integrate-2): own-site-3 with review-converge, fix-suite-6,
-  cards 1 to 3 with their reviews, review-build-precheck,
-  review-client-timeline round 2, marketing-screens with the `screens`
-  command, LEDGER 4yp to 4ys. Full tools suite running on it.
-- Running (22:12Z), none may do a paid run or open a PR:
-  W-SITE-BUILD (session_01VEtrwm2YnYEWDq7cRQXT7w),
-  W-SITE-DOCS (session_01VEtrwmQAnx3XvMYC2sBxoC, 3e76002cb) and its
-  review (session_01VEtrwnSE6vSWh7WsFx9nwe),
-  W-MODELS-56 (session_01VEtrwmb39QsbKpVGu4uEri),
-  W-CARDS-4 (session_01VEtrwmJfufpDQ6ZGNan3Rf) and its review
-  (session_01VEtrwjGDkccmKPW8V2eB6k),
-  W-CARDS-APP (session_01VEtrwmCHBJoFaEo3iihADS),
-  W-ACCEPT-REOPEN (session_01VEtrwmKpMjbHX2iESh68qY),
-  W-CLIENT-TIMELINE, now claude/w-client-approve-docs
-  (session_01VEtrwivSP8uQ5JyRZ61SzF); its round 3 is with the
-  reviewer (session_01VEtrwo3DXTegmR16E3xFYb).
-- host-prod "the payment reaches order.json and the build step runs"
-  fails because its made-up concept has no approved Arabic headline;
-  the gate is right, the test needs a filed concept.
-- Merged into integration: W-REPO-SURVEY-2, W-BUILD-REHEARSAL (with
-  review), FIX-SUITE-5. Full tools run here: 6418 pass, 41 fail; most
-  are machine tools absent here (ffmpeg prores/webm, pysubs2, opencv,
-  OTIO, hunspell); real ones are being fixed before PR #66 merges.
+  (4yg). Brief v9 signed (4yl, 4ym). Owner picked card-s-3 "The Working
+  Proof" (4yo).
+- CONCEPT APPROVED 22:47Z: the picked card was written out as a whole
+  page, sent back twice by the creative director's review (11 points,
+  then 2) and approved at version 33. It is filed on the order. The
+  three reviews: jobs/mubinflow-ae-site/docs/website-concept-review-*.
+- NEXT on the order, in this order: the concept's sign-off by code (the
+  approved review is the sign-off, 4qp; the command does not exist yet,
+  the lead writes it), the Arabic headline gate, four `legal` commands
+  (privacy and terms, en and ar, from the client's present site; before
+  website-brief is made), then website-brief, measurement plan, Arabic
+  sheet and copy, design and build.
+- Reviews of this order are lifted one entry at a time (4yq): versions
+  31 to 33 of the concept are spent, 34 is open. The site documents
+  need one each at version 1: website-brief/operations-manager,
+  measurement-plan/account-manager, arabic-brand-sheet and
+  website-copy/creative-director.
+- Joined and pushed with this file: cards 1 to 4 with their reviews,
+  own-site-3, site documents and legal pages up to 7395933f0, one
+  client approval of three documents, client timeline, marketing
+  screens, the app's agents on 5.6 (4yr) with its review so far.
+- Running, none may do a paid run or open a PR: W-SITE-BUILD
+  (session_01VEtrwm2YnYEWDq7cRQXT7w, the whole site: 5 pages, two
+  languages, 3D and motion), W-CARDS-APP
+  (session_01VEtrwmCHBJoFaEo3iihADS, the card path in the live app)
+  with reviewer session_01VEtrwjGDkccmKPW8V2eB6k, W-CARDS-4
+  (session_01VEtrwmJfufpDQ6ZGNan3Rf, last rule gaps), W-REVIEW models
+  5.6 (session_01VEtrwjuapHVsPxZQgph8Dj), W-CLIENT-TIMELINE's approval
+  page with reviewer session_01VEtrwo3DXTegmR16E3xFYb.
+- Known red checks, each with an owner: option-keep (the shown set of
+  cards is not kept with the pick, W-CARDS-4), pre-make 4tr (the
+  rehearsal's test kit sits in the paid command, W-CARDS-4),
+  order-context (card-deps.mjs), arabic-bypass (two test files to list).
+- Waits for the owner: acceptance records of code that makes no model
+  call are asked for a model-call trace; the lead proposed that a
+  checked "no model call" line replaces it. A session cannot decide it.
+- Acceptance: 35 open records, 4 done, 15 not done, 16 reopened
+  (claude/w-accept-reopen; never cherry-pick its removed gate patch).
+- Spend recorded 21 December: about USD 308, the own site about 116.
+- Full tools run at 6e6f50c7e: 6,418 of 6,461 pass; what stays red is
+  mostly machine tools absent here (ffmpeg prores/webm, pysubs2,
+  opencv, OTIO, hunspell). PR #66 merges when suite and check are green.
 - Environment `MubinFlow-Marketing` (env_0192RPNYns8UFp1CKfdrxtCG):
   unrestricted network, keys saved (fal, Gemini and Google relays,
   RunPod x3, ElevenLabs, Higgsfield; not ScrapeCreators); setup script
