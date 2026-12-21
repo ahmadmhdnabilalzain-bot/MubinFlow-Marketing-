@@ -691,11 +691,20 @@
  },
  {
   "id": "4ye",
-  "class": "rule",
-  "grade": "partial",
+  "class": "fact",
+  "grade": "enforced",
   "evidence": [
-   "docs/briefs/w-concept-path-fable.md"
+   "tools/ledger-map.test.mjs"
   ],
-  "why": "benchmark to be built after the owner approves the concept path"
+  "why": "withdrawn by 4yf"
+ },
+ {
+  "id": "4yf",
+  "class": "fact",
+  "grade": "enforced",
+  "evidence": [
+   "tools/ledger-map.test.mjs"
+  ],
+  "why": "own site first; Fable advice pending"
  }
 ]

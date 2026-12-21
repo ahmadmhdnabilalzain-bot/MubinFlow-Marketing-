@@ -4328,3 +4328,13 @@ The owner's words are in
   fresh-chat baseline from the bare brief, judged blind; ours must
   beat it on most clients (4lk), with time and cost per set measured,
   and the benchmark runs again after launch as a regression check.
+- **4yf** (2026-12-21) Owner, on 4ye: "No, we're not going to test
+  random clients. We're not going to change that. We have to finish
+  our website first. We have to pass the first test before randomly
+  doing other stuff. ... I'm waiting for Fable to give me the
+  solution. How can we actually generate good concepts that are really
+  high standard and benchmark and everything quickly without wasting
+  this much of tokens and hours looping in the same errors." Rule:
+  withdraws 4ye's fictional-client benchmark. The proof is our own
+  site (mubinflow.ae) first; the Fable advisor answers the owner's
+  question for this order, designed to serve clients later.

@@ -1878,3 +1878,6 @@ LEDGER.md (`node tools/pool.mjs read LEDGER.md`).
   set with a plain fresh-chat baseline from the bare brief, judged blind; ours
   must beat it on most clients (4lk), with time and cost per set measured, and
   the benchmark runs again after launch as a...
+- 4yf: withdraws 4ye's fictional-client benchmark. The proof is our own site
+  (mubinflow.ae) first; the Fable advisor answers the owner's question for this
+  order, designed to serve clients later.
