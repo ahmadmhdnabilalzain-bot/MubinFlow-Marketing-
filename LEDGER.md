@@ -4177,3 +4177,10 @@ The owner's words are in
   reduced-motion version). Foreign-law points become UAE practice
   (4fq). The no-compliance-claim rule stays: we build the practice but
   never claim compliance; the lead explained why.
+- **4xq** (2026-12-21) Owner: "pick what you see better in such
+  technical details. i am not an expert". Lead's calls under it: small
+  metadata text rises from 30% to at least 55% (dark) and 60% (light)
+  so text meets 4.5:1; fonts self-host Inter and IBM Plex Sans Arabic,
+  SF only through the system stack; touch targets 44 px with an 8 px
+  gap; no preloader. The checklist audits are kept private until their
+  gaps are fixed.

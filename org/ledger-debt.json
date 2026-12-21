@@ -1296,5 +1296,19 @@
   ],
   "due": "2026-12-23",
   "added": "2026-12-21"
+ },
+ {
+  "id": "4xq",
+  "grade": "partial",
+  "unit": "W-WEB-FIX",
+  "plan": [
+   "contrast, 44 px, font and no-loader checks in the site QA gate",
+   "pool text changed to match"
+  ],
+  "files": [
+   "tools/lib/site-qa.mjs"
+  ],
+  "due": "2026-12-23",
+  "added": "2026-12-21"
  }
 ]

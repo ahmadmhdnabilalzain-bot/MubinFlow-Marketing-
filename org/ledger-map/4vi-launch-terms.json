@@ -551,5 +551,14 @@
    "tools/rules-4up.test.mjs"
   ],
   "why": "visuals win over checklist points; W-WEB200 grades it"
+ },
+ {
+  "id": "4xq",
+  "class": "rule",
+  "grade": "partial",
+  "evidence": [
+   "tools/rules-4up.test.mjs"
+  ],
+  "why": "W-WEB-FIX units land the gates"
  }
 ]

@@ -77,7 +77,7 @@ const row = JOBS.find((j) => j.id === 'social-order');
 
 await ws.openSocialOrder(recs, { client: CLIENT, order, business:
   'Kestrel Bakery', count: pkg.piecesPerMonth, regulated: false,
-perMonth: pkg.perMonth });
+perPeriod: pkg.perPeriod });
 await ws.confirmSocialBrief(recs, CLIENT, order, { business:
   'Kestrel Bakery', sector: 'bakery', goals: 'sourdough orders',
 tone: 'warm', days: [] });
