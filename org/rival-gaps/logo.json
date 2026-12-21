@@ -1817,6 +1817,142 @@
    "gap": "Not comparable until prices are set.",
    "unit": "owner:4ro",
    "status": "open"
+  },
+  {
+   "id": "logo.looka.com.cap-mockups",
+   "rival": "looka.com",
+   "aspect": "capability",
+   "theirBest": {
+    "url": "https://looka.com",
+    "what": [
+     "Mock-up scenes of the logo on a card, sign, shirt and bag."
+    ],
+    "evidence": [
+     "Study data read 2026-12-17, re-audited 2026-12-21 in",
+     "docs/plan/parity/other-services.md. org/brand-matrix.json",
+     "row mockups (seven rivals)."
+    ]
+   },
+   "ours": [
+    "packages/mockup-studio holds card, bag, garment and box",
+    "models and an image export, with tests. No logo order step",
+    "calls it."
+   ],
+   "gap": [
+    "BUILT-UNREACHED (docs/plan/parity/other-services.md L18):",
+    "the kit writes no scene. Unit adds scenes to the kit zip."
+   ],
+   "unit": "parity-logo-mockups",
+   "status": "open"
+  },
+  {
+   "id": "logo.skyne.com.cap-packaging",
+   "rival": "skyne.com",
+   "aspect": "capability",
+   "theirBest": {
+    "url": "https://skyne.com",
+    "what": [
+     "Packaging and label design beside the identity."
+    ],
+    "evidence": [
+     "Study data read 2026-12-17, re-audited 2026-12-21 in",
+     "docs/plan/parity/other-services.md. org/brand-rivals.json",
+     "skyne.com delivers: packaging design."
+    ]
+   },
+   "ours": [
+    "No code for labels, cartons or dielines (brand matrix,",
+    "packaging row, code 0)."
+   ],
+   "gap": [
+    "MISSING (L19). Not an exception under 4so. Unit writes a",
+    "label and a carton sleeve as vector flats with bleed and",
+    "fold lines."
+   ],
+   "unit": "parity-logo-packaging",
+   "status": "open"
+  },
+  {
+   "id": "logo.skyne.com.cap-naming",
+   "rival": "skyne.com",
+   "aspect": "capability",
+   "theirBest": {
+    "url": "https://skyne.com",
+    "what": [
+     "Brand strategy, positioning, naming and rebranding."
+    ],
+    "evidence": [
+     "Study data read 2026-12-17, re-audited 2026-12-21 in",
+     "docs/plan/parity/other-services.md. org/brand-rivals.json",
+     "skyne.com delivers: positioning, naming."
+    ]
+   },
+   "ours": [
+    "Method packs only (skills/marketing-strategist,",
+    "logo-designer); the logo order has no naming or",
+    "positioning step."
+   ],
+   "gap": [
+    "MISSING (L20, L31). Unit adds one agent step: a",
+    "positioning page, a ten-name shortlist and an old-to-new",
+    "map, no domain work (4rz)."
+   ],
+   "unit": "parity-logo-naming",
+   "status": "open"
+  },
+  {
+   "id": "logo.marrow.red.cap-signage",
+   "rival": "marrow.red",
+   "aspect": "capability",
+   "theirBest": {
+    "url": "https://marrow.red",
+    "what": [
+     "Spatial design: signage and branded environments."
+    ],
+    "evidence": [
+     "Study data read 2026-12-17, re-audited 2026-12-21 in",
+     "docs/plan/parity/other-services.md. org/brand-rivals.json",
+     "marrow.red delivers: spatial design."
+    ]
+   },
+   "ours": [
+    "packages/brand-kit print-vector can write flats; nothing",
+    "lays a sign or a vehicle."
+   ],
+   "gap": [
+    "MISSING (L21). Unit writes four scaled signage flats.",
+    "Interiors (L32) stay a scope call for the owner."
+   ],
+   "unit": "parity-logo-signage",
+   "status": "open"
+  },
+  {
+   "id": "logo.hihello.com.cap-wallet-pass",
+   "rival": "hihello.com",
+   "aspect": "capability",
+   "theirBest": {
+    "url": "https://hihello.com",
+    "what": [
+     "Apple and Google Wallet pass for the digital card."
+    ],
+    "evidence": [
+     "Study data read 2026-12-17, re-audited 2026-12-21 in",
+     "docs/plan/parity/other-services.md. org/brand-rivals.json",
+     "hihello.com delivers: Apple and Google Wallet."
+    ]
+   },
+   "ours": [
+    "Card page, vCard, NFC record and QR exist",
+    "(packages/business-kit)."
+   ],
+   "gap": [
+    "MISSING (L23). Needs the client's Pass Type ID certificate",
+    "or issuer account: OWNER decision on accounts and spend.",
+    "Unit builds unsigned bundles through an empty signing",
+    "port."
+   ],
+   "unit": "parity-wallet-pass",
+   "status": "open"
   }
  ]
 }

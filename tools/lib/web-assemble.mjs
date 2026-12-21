@@ -169,7 +169,7 @@ async function place(html, mounts, rows, ctx) {
     entries.add(d.id);
     if (d.id === 'particle-form') {
       try { shapes[i] = await shapeOf(props, ctx.shape); } catch (e) {
-        faults.push(`${d.id}: the word cannot be shaped: ${e.message}`);
+        faults.push(`${d.id}: the word or path cannot be shaped: ${e.message}`);
       }
     }
     const open = m.open.replace(PROPS_ATTR, '').replace(AT_ATTR, '')

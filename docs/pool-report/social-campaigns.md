@@ -24,16 +24,16 @@ measured.
 - Place loader-intro and keys-scroll from a real website order
 - W-DEBT 1: pool ingests for the technique files, in progress
 
-Ingest journal: 18 ingests on 2026-12-20, 2026-12-21.
+Ingest journal: 19 ingests on 2026-12-20, 2026-12-21.
 
 ## What it includes
 
-4710 sources, 26008 KB.
+4711 sources, 26014 KB.
 
 | segment | sources | size |
 | --- | --- | --- |
 | rules | 28 | 209 KB |
-| craft | 1642 | 10605 KB |
+| craft | 1643 | 10611 KB |
 | taste | 76 | 224 KB |
 | studies | 2673 | 13420 KB |
 | review-bar | 247 | 1276 KB |
@@ -49,7 +49,7 @@ Ingest journal: 18 ingests on 2026-12-20, 2026-12-21.
 ## Common knowledge copied into it
 
 1776 sources (10530 KB) are common to every service and copied into this one;
-2400 (12539 KB) are shared with some services; 534 (2946 KB) are this
+2401 (12546 KB) are shared with some services; 534 (2946 KB) are this
 service's own.
 - docs/standards/judge-standards.md (146 KB)
 - skills/measurement/sources.md (124 KB)
@@ -69,7 +69,7 @@ cached prefix; a seat with a shell may open a segment or read a source.
 
 | step | size | tokens (about) |
 | --- | --- | --- |
-| make | 386 KB | 98814 |
+| make | 386 KB | 98843 |
 | review | 221 KB | 56500 |
 | plan | 183 KB | 46942 |
 | study | 529 KB | 135363 |

@@ -23,16 +23,16 @@ token is counted as four characters unless a line says it was measured.
 - Place loader-intro and keys-scroll from a real website order
 - W-DEBT 1: pool ingests for the technique files, in progress
 
-Ingest journal: 190 ingests on 2026-12-20, 2026-12-21.
+Ingest journal: 195 ingests on 2026-12-20, 2026-12-21.
 
 ## What it includes
 
-4847 sources, 27175 KB.
+4848 sources, 27182 KB.
 
 | segment | sources | size |
 | --- | --- | --- |
 | rules | 30 | 267 KB |
-| craft | 1682 | 10728 KB |
+| craft | 1683 | 10735 KB |
 | taste | 93 | 292 KB |
 | studies | 2744 | 14250 KB |
 | review-bar | 238 | 1243 KB |
@@ -48,7 +48,7 @@ Ingest journal: 190 ingests on 2026-12-20, 2026-12-21.
 ## Common knowledge copied into it
 
 1776 sources (10530 KB) are common to every service and copied into this one;
-2319 (12114 KB) are shared with some services; 752 (4531 KB) are this
+2320 (12120 KB) are shared with some services; 752 (4531 KB) are this
 service's own.
 - docs/standards/judge-standards.md (146 KB)
 - skills/measurement/sources.md (124 KB)
@@ -68,11 +68,11 @@ cached prefix; a seat with a shell may open a segment or read a source.
 
 | step | size | tokens (about) |
 | --- | --- | --- |
-| make | 453 KB | 115840 |
-| review | 279 KB | 71302 |
-| plan | 244 KB | 62349 |
-| study | 594 KB | 152183 |
-| all | 236 KB | 60459 |
+| make | 453 KB | 115892 |
+| review | 279 KB | 71324 |
+| plan | 244 KB | 62371 |
+| study | 595 KB | 152206 |
+| all | 236 KB | 60482 |
 
 - make opens: rules, craft, taste
 - review opens: rules, review-bar, taste
@@ -103,7 +103,7 @@ Left out of the pool on purpose:
 
 | part | characters | tokens (about) |
 | --- | --- | --- |
-| stable door prefix (cached) | 376905 | 94226 |
+| stable door prefix (cached) | 376994 | 94249 |
 | pack list after it | 462 | 116 |
 
 By size, 93.2 per cent of a call is the stable prefix, which a warm call reads

@@ -148,6 +148,10 @@ LEDGER 4a).
   named application.
 - [Pro Tools and Audition](daw-control-names.md): read when the sound
   step must be written for Audition or Pro Tools.
+- [Pace review](pace-review.md): read when a cut feels slow or two cuts
+  are compared.
+- [Reviewing a delivered file](export-review.md): read before a render
+  goes to sign-off.
 - [Final check](final-check.md): read before any edit goes to sign-off.
 - [Sources](sources.md): read when a fact needs its source.
 - [Open tools depth](library/h9/index.md): Python audio and image
