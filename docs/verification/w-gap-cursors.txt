@@ -12,10 +12,10 @@ PASS  a page that leaves it off is refused in words  [live-cursors: it is off by
 PASS  both visitors are listening  [{"rooms":1,"listeners":2}]
 PASS  B sees one ring for A
 PASS  A sees none of its own
-PASS  the ring is where A pointed (share of the box)  [{"x":0.24483029842376708,"y":0.48605945498444314}]
-PASS  the ring follows A to a new place  [{"x":0.6861098289489747,"y":0.2110453539116438}]
+PASS  the ring is where A pointed (share of the box)  [{"x":0.24481706619262694,"y":0.4860252114229424}]
+PASS  the ring follows A to a new place  [{"x":0.6847857475280762,"y":0.2119276800820994}]
 PASS  what A sent is an id and a position, nothing else  [5 posts]
-PASS  the page spoke only to its own address  [127.0.0.1:34277]
+PASS  the page spoke only to its own address  [127.0.0.1:34185]
 PASS  no cookie, no local or session storage, no database
 PASS  reduced motion: no listener, no ring, no button
 PASS  a touch screen stays off
