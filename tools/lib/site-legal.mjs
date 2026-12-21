@@ -43,23 +43,40 @@ export const arabicItem = (name) => `${name}: no Arabic original is on `
   + 'file, so the Arabic site links the English page, marked as English, '
   + 'until you send your Arabic text.';
 
+const ONLY = 'This page is available in English only.';
 const AR_NAME = { privacy: 'سياسة الخصوصية', terms: 'الشروط' };
 /** A plain notice of ours, never a translation of the legal text. */
 const AR_ONLY = 'هذه الصفحة متاحة باللغة الإنجليزية فقط.';
 
-/** The page row of the client's own text; the titles are plain names. */
-export function legalRow(f, name) {
-  const { en, ar } = textOf(f, name);
+/** Our own Arabic beside a legal text (its title, the button, the
+ * English-only notice), as lines for the Arabic gate. The client's text
+ * is never among them: its words are the client's and stay as filed. */
+export function legalLines(f, name) {
+  const { ar } = textOf(f, name);
   const own = AR_NAME[slugOf(name).slice(1)] ?? 'نص قانوني';
-  const nameAr = ar ? own : `${own} (بالإنجليزية)`;
+  return [{ id: 'title', ar: ar ? own : `${own} (بالإنجليزية)`,
+    en: ar ? name : `${name} (in English)` },
+  { id: 'cta', ar: 'تواصل معنا', en: 'Contact' },
+  ...(ar ? [] : [{ id: 'notice', ar: AR_ONLY, en: ONLY }])];
+}
+
+/** The page row of the client's own text. `lines`: what the Arabic gate
+ * approved of `legalLines`; there is no row without them. */
+export function legalRow(f, name, lines) {
+  const { en, ar } = textOf(f, name);
+  const said = (id) => {
+    const line = lines?.find((l) => l.id === id)?.ar?.trim();
+    if (!line) throw new Error(`site-legal: ${name}: no approved ${id}`);
+    return line;
+  };
   return { heading: name, path: slugOf(name),
     purpose: `The client's own ${name} text, word for word.`,
-    english: en.trim(), arabic: ar ? ar.trim() : AR_ONLY,
-    gloss: ar ? en.trim() : 'This page is available in English only.',
+    english: en.trim(), arabic: ar ? ar.trim() : said('notice'),
+    gloss: ar ? en.trim() : ONLY,
     ...(ar ? {} : { englishOnly: true }),
-    callsToAction: [{ label: { en: 'Contact', ar: 'تواصل معنا' },
+    callsToAction: [{ label: { en: 'Contact', ar: said('cta') },
       destination: '/contact' }],
     seo: { titleEn: name, descriptionEn: `The ${name} page.`,
-      titleAr: nameAr, descriptionAr: nameAr },
+      titleAr: said('title'), descriptionAr: said('title') },
     evidence: [] };
 }

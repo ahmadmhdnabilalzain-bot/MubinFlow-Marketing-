@@ -24,7 +24,7 @@
   },
   {
    "id": "HANDOVER.md",
-   "rules": 6,
+   "rules": 7,
    "kinds": "all",
    "words": [
     "> W-REPO-SURVEY-2) must stop now: run no paid step, no ⏎ ",
@@ -21101,6 +21101,19 @@
    "check": "code",
    "evidence": [
     "packages/contract/tests/marketing-art-website-concept.test.ts"
+   ]
+  },
+  {
+   "id": "packages/contract/src/marketing-art-website-copy.ts",
+   "rules": 1,
+   "kinds": "website",
+   "words": [
+    "/** A legal page with no Arabic original: linked, never ",
+    "translated. */"
+   ],
+   "check": "code",
+   "evidence": [
+    "packages/contract/tests/marketing-art-website-copy.test.ts"
    ]
   },
   {

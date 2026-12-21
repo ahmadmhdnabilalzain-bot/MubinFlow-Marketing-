@@ -50,6 +50,11 @@ export const ORDER_CALL_SITES = [
 
 const LIB = 'builds the library\'s own packs and pictures, not an order';
 export const NOT_ON_AN_ORDER = [
+  { file: 'tools/lib/card-deps.mjs',
+    why: 'it hands the live seam to the card steps and asks nothing; '
+      + 'cards-command, card-preview-command and the flow\'s make ask' },
+  { file: 'tools/lib/past-seats.mjs',
+    why: 'it compares model names (servedAs) and asks nothing' },
   { file: 'tools/lib/card-preview-command.mjs',
     why: 'the reader sees one finished picture and the facts it must '
       + 'show, and reports faults; it writes nothing for the order' },

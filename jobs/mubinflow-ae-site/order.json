@@ -1084,5 +1084,35 @@
       "product": "MubinFlow - Marketing",
       "file": "docs/briefs/site-v3-client/screens/marketing/marketing-results.png"
     }
-  ]
+  ],
+  "legalTexts": {
+    "privacy": {
+      "en": {
+        "file": "jobs/mubinflow-ae-site/docs/legal/privacy.en.txt",
+        "source": "https://mubinflow.ae/privacy/",
+        "date": "2026-12-22",
+        "sha256": "7c02ddc3bf48fc1d0577b4207ad58a14653a0011c1b716479bc409bf03a2b3b2"
+      },
+      "ar": {
+        "file": "jobs/mubinflow-ae-site/docs/legal/privacy.ar.txt",
+        "source": "https://mubinflow.ae/ar/privacy/",
+        "date": "2026-12-22",
+        "sha256": "050f4ef100262acdaa0480f3e40eb86396c4f1136d9edb1891ec360e82590765"
+      }
+    },
+    "terms": {
+      "en": {
+        "file": "jobs/mubinflow-ae-site/docs/legal/terms.en.txt",
+        "source": "https://mubinflow.ae/terms/",
+        "date": "2026-12-22",
+        "sha256": "64972fd39b0d3f2047e301cf5c3170040d8254482a22076c25fed4c881ce6e1d"
+      },
+      "ar": {
+        "file": "jobs/mubinflow-ae-site/docs/legal/terms.ar.txt",
+        "source": "https://mubinflow.ae/ar/terms/",
+        "date": "2026-12-22",
+        "sha256": "133fb3a75b89f3ab7ddedd9803b6b18d5076b3adc30faef776deacb7bd41d286"
+      }
+    }
+  }
 }

@@ -50,6 +50,11 @@ export const RULES = [
     'briefing output check detectors'),
   S('tools/lib/concept-flow-kit.mjs', 'fixture builder'),
   S('tools/lib/readback-testkit.mjs', 'fixture builder'),
+  M('tools/lib/legal-text.mjs',
+    'letters and marks that show a legal text is Arabic and whole'),
+  S('tools/lib/site-testkit.mjs', 'fixture builder'),
+  G('tools/lib/site-legal.mjs', 'the labels beside a legal text go '
+    + 'through the page gate on every order (legalLines, legalRow)'),
   S('tools/lib/cards-expand-standin.mjs', 'rehearsal stand-in, no client'),
   I('org/visual-evidence.json',
     'rival page titles quoted as evidence; no client sees it'),

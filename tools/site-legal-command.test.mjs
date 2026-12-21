@@ -91,3 +91,26 @@ test('invisible direction marks go; the document takes the text', () => {
   assert.equal(plainText('آخر تحديث: \u20683\u2069 ديسمبر\u200f.'),
     'آخر تحديث: 3 ديسمبر\u200f.');
 });
+
+test('our Arabic beside a legal text passes the gate; the text does not go',
+  async () => {
+    const facts = { ...FACTS, pages: ['Home', 'Privacy'],
+      legal: { privacy: { en: BODY, ar: AR } } };
+    const sent = [];
+    const gate = (approved) => async (lines, step) => {
+      if (!step.endsWith('-privacy')) return { approved: true, lines };
+      sent.push(...lines.map((l) => l.ar));
+      return { approved, heldBecause: 'a planted hold',
+        lines: lines.map((l) => ({ ...l, ar: `${l.ar} ${l.ar}` })) };
+    };
+    const { document } = await websiteCopy(ORDER, facts,
+      { ...ctxOf(dir()), pageGate: gate(true) });
+    const page = document.body.pages[1];
+    assert.equal(sent.length, 2);
+    assert.ok(!sent.some((t) => AR.includes(t) || t.includes(AR)));
+    assert.equal(page.seo.titleAr, `${sent[0]} ${sent[0]}`);
+    assert.equal(page.callsToAction[0].label.ar, `${sent[1]} ${sent[1]}`);
+    assert.equal(page.arabic, AR.trim());
+    await assert.rejects(websiteCopy(ORDER, facts,
+      { ...ctxOf(dir()), pageGate: gate(false) }), /held by the Arabic/);
+  });

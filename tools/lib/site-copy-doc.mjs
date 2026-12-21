@@ -4,7 +4,7 @@
 import { envelopeOf, fit, openItem, today } from './site-doc-frame.mjs';
 import { LEGAL, slugOf } from './site-facts.mjs';
 import {
-  arabicItem, englishOnly, legalItem, legalRow, missingLegal,
+  arabicItem, englishOnly, legalItem, legalLines, legalRow, missingLegal,
 } from './site-legal.mjs';
 import { copyFaults, faultLines } from './site-copy-gates.mjs';
 import { gateOnce, splitPage } from './site-gate-lines.mjs';
@@ -124,6 +124,13 @@ async function writePage(ctx, f, name) {
   return { name, en, ar: await gated(ctx, f, step, en, ar) };
 }
 
+/** A legal page: the client's text as filed, our Arabic labels through
+ * the gate. */
+const legalPage = async (ctx, f, name) => ({ name,
+  lines: await gateOnce(ctx, stepOf(name), legalLines(f, name),
+    (back) => faultLines(sizeFaults({ titleAr: back
+      .find((l) => l.id === 'title')?.ar ?? '' }))) });
+
 function pageRow({ name, en, ar }, f) {
   const home = name.toLowerCase() === 'home';
   const t = (v) => String(v).trim();
@@ -149,16 +156,16 @@ export async function websiteCopy(order, given, ctx) {
     { ...given.concept.headline, ar: await headlineAr(ctx, given) } } };
   // every page at once; a failure waits for the others, so none is paid
   // for again on the next run
-  const written = f.pages.filter((p) => !LEGAL.test(p));
-  const done = await Promise.allSettled(written.map((p) =>
-    writePage(ctx, f, p)));
+  const wanted = f.pages.filter((p) => !missingLegal(f, p));
+  const done = await Promise.allSettled(wanted.map((p) =>
+    (LEGAL.test(p) ? legalPage : writePage)(ctx, f, p)));
   const bad = done.filter((d) => d.status === 'rejected');
   if (bad.length > 0) throw new Error(bad.map((b) => b.reason.message)
     .join(' | '));
   const cuts = [];
   const byName = new Map(done.map((d) => [d.value.name, d.value]));
-  const pages = f.pages.filter((p) => !missingLegal(f, p)).map((p) =>
-    (LEGAL.test(p) ? legalRow(f, p) : pageRow(byName.get(p), f)));
+  const pages = wanted.map((p) => (LEGAL.test(p)
+    ? legalRow(f, p, byName.get(p).lines) : pageRow(byName.get(p), f)));
   const body = { brief: { concept: fit(f.concept.centralIdea, 500, cuts,
     'brief.concept'), reader: fit(f.offerWords || f.sector, 500, cuts,
     'brief.reader'), singleAction: fit(f.action, 200, cuts,
