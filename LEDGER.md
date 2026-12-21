@@ -4001,3 +4001,10 @@ The owner's words are in
   Owner, same day: "It will be for mubinflow - marketing itself. So
   the app will create content for itself." The client in this order is
   MubinFlow Marketing, on its own social pages.
+- **4ws** (2026-12-21) Owner, after the Zernio and Postiz comparison:
+  "Fine zernio it is then. But can i get the one client package first
+  then upgrade?" Rule: the 4wr test publishes through Zernio, the same
+  publisher clients use; Postiz is not built into the product. Zernio
+  bills per connected account with the first two free and no plan tiers
+  (zernio.com/pricing, read 2026-12-21), so the test starts on the free
+  two accounts and grows by account.
