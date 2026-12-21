@@ -15013,6 +15013,22 @@
    ]
   },
   {
+   "id": "org/acceptance/runs/w-cinetic-adopt-tests.txt",
+   "rules": 2,
+   "kinds": "all",
+   "words": [
+    "# Subtest: --out writes a new file and refuses an existing ",
+    "one ⏎ ok 30 - --out writes a new file and refuses an ",
+    "existing one"
+   ],
+   "check": "review",
+   "reasonKey": "guidance",
+   "reason": [
+    "guidance to an agent: the door hands it over (tested), and ",
+    "whether the work obeys it is judged by the reviewers"
+   ]
+  },
+  {
    "id": "org/acceptance/runs/w-concept-wire-tests.txt",
    "rules": 32,
    "kinds": "all",

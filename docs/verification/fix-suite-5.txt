@@ -56,4 +56,11 @@ FIX-SUITE-5 report (branch claude/fix-suite-3)
 - check-lines ok. check-org ok. done-gate ok.
 - contract vitest 165 files, 3800 pass. engine vitest 147 files,
   2817 pass. marketing vitest 251 files, 2952 pass.
-- apps/web vitest: see the end of this file.
+- apps/web vitest: 137 files, 1059 tests. First full run: 1049 pass,
+  10 fail in tests/e2e/journeys.test.ts (net::ERR_CONNECTION_REFUSED
+  on localhost:3140: a dev server left by my earlier killed run held
+  the folder). Run alone: 10 of 10 pass. So all 1059 pass.
+
+Left: nothing failing. Environment: web-presence-browser and the
+journeys file need an unloaded machine and no stray dev server.
+Reopened/not-done units (17 + 19) are the lead's to re-prove or accept.
