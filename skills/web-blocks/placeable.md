@@ -235,6 +235,32 @@ first time.
   its poster as the floor. props: base:string="/media/film/",
   master:string="master.m3u8", poster:string="poster.jpg", lang:en | ar="en",
   bufferSeconds:number=6. Budget: 3.0 KB gzip. RTL: yes.
+- image-look: Puts one of 84 texture looks (ASCII, dither, halftone, riso,
+  CRT, stipple and more) on a picture of the order, as a baked picture. props:
+  look:arena-glyph | ascii-art-generator | braille-gradient | code-mist |
+  cross-stitch | grid-signal | halftone-generator | lantern-grid | nectar-scan
+  | tulip-study | winged-reverie | zero-bloom | bit-plate | cyanotype-grain |
+  film-grain-effect | flare-stipple | grain-gradient | graphite-plate |
+  image-dithering | marquee | mezzotint | newsprint-type | numeral-field |
+  press-screen | silt-grain | silver-hound | sky-lattice | stardust-rim |
+  xerox | astral-dust | black-ice | gilded-weave | holo-default-look |
+  liquid-code | luminous-surge | opaline-echo | prism-strands | prismatic-veil
+  | silver-moire | fluted-glass | fluted-dusk | frosted-glass |
+  glass-block-default-look | liquid-glass-strips | glass-drift-default-look |
+  riso-offset | riso-glow-default-look | satin-dots | screen-print | echo-blur
+  | fading-blur | engraving | linocut | wave-lines | anaglyph-3d |
+  chroma-shift | light-leak | pixel-sort | slit-scan | vhs-tracking | thermal
+  | infrared | solarize | emboss | crt-filter | ink-crosshatch | blueprint |
+  letterpress | knit | amber-oil | stained-glass | jumbotron |
+  retro-matrix-default-look | vignette-bloom | pixel-art-converter |
+  contour-map-default-look | contour-type-default-look |
+  drift-lines-default-look | ivory-melt | chrome-scales-default-look |
+  pool-light-default-look | rain-reveal-default-look |
+  spectral-split-default-look |
+  trace-motion-default-look="halftone-generator", strength:number=1 FALLBACK:
+  the order's own picture as <img src="an order file" alt="client words">;
+  "look" is one of the 84 look slugs; the page gets the picture with that
+  look, the original underneath. Budget: 64.5 KB gzip. RTL: yes.
 - keys-scroll: Many elements with three or more stops each on one scroll
   timeline, sharing named anchors. props: range:cover | contain="cover",
   force:native | motion="native", tracks:array=[], anchors:object={}

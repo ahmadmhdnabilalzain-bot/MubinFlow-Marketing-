@@ -44,7 +44,7 @@ motion each block shows what its entry says.
   `screen-device`
 - [navigation](navigation.md): `nav-fx`
 - [pictures](pictures.md): `cloth-layer`, `cursor-image`, `depth-relight`,
-  `gallery-fx`, `mockup-screen-clip`, `mockup-still`, `scene-sequence`,
+  `gallery-fx`, `image-look`, `mockup-screen-clip`, `scene-sequence`,
   `shader-author-loop`, `stylise-picture`, `video-fx-clip`
 - [scene](scene.md): `atmos-hero`, `clip-scrub`, `env-scene`,
   `explode-product`, `fluid-ink`, `globe`, `ktx2-model`, `msdf-text`,

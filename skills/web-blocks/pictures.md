@@ -112,6 +112,45 @@ Props (JSON):
   100 to 1200
 - `single` (boolean, default `true`): Panels: only one open at a time
 
+## image-look
+
+Puts one of 84 texture looks (ASCII, dither, halftone, riso, CRT,
+stipple and more) on a picture of the order, as a baked picture.
+
+**Package:** `@payroll/marketing-image-effects`, `image-look` (bake)
+**Needs:** picture
+**Budget:** 64500 bytes gzip
+**Reduced motion:** The result is a still picture; nothing moves.
+**Right to left:** yes; A picture has no text direction.
+**No-script fallback:** The order's own picture, with the client's alt
+text, under the baked one.
+
+Props (JSON):
+
+- `look` (string, default `halftone-generator`): Which look is put on the
+  picture (a preset slug). values: arena-glyph, ascii-art-generator,
+  braille-gradient, code-mist, cross-stitch, grid-signal,
+  halftone-generator, lantern-grid, nectar-scan, tulip-study,
+  winged-reverie, zero-bloom, bit-plate, cyanotype-grain, film-grain-effect,
+  flare-stipple, grain-gradient, graphite-plate, image-dithering, marquee,
+  mezzotint, newsprint-type, numeral-field, press-screen, silt-grain,
+  silver-hound, sky-lattice, stardust-rim, xerox, astral-dust, black-ice,
+  gilded-weave, holo-default-look, liquid-code, luminous-surge,
+  opaline-echo, prism-strands, prismatic-veil, silver-moire, fluted-glass,
+  fluted-dusk, frosted-glass, glass-block-default-look, liquid-glass-strips,
+  glass-drift-default-look, riso-offset, riso-glow-default-look, satin-dots,
+  screen-print, echo-blur, fading-blur, engraving, linocut, wave-lines,
+  anaglyph-3d, chroma-shift, light-leak, pixel-sort, slit-scan,
+  vhs-tracking, thermal, infrared, solarize, emboss, crt-filter,
+  ink-crosshatch, blueprint, letterpress, knit, amber-oil, stained-glass,
+  jumbotron, retro-matrix-default-look, vignette-bloom, pixel-art-converter,
+  contour-map-default-look, contour-type-default-look,
+  drift-lines-default-look, ivory-melt, chrome-scales-default-look,
+  pool-light-default-look, rain-reveal-default-look,
+  spectral-split-default-look, trace-motion-default-look
+- `strength` (number, default `1`): 0 keeps the picture, 1 is the full
+  look. values: 0 to 1
+
 ## mockup-screen-clip
 
 A screen recording played on the screen of a posed, lit device and
