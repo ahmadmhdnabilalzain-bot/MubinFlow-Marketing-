@@ -6,7 +6,8 @@
 // memory store; no model, no paid call.
 //   node --import tsx tools/pacing-store-dry-run.mjs \
 //     > docs/verification/pacing-store.txt
-import { marketingMemoryHost } from '../packages/marketing/src/marketing/index.ts';
+import { marketingMemoryHost }
+  from '../packages/marketing/src/marketing/index.ts';
 import { pacingFor } from '../packages/worker-service/src/figures-pacing.ts';
 import { PACING, recordPacing, weeklyPacing }
   from '../packages/worker-service/src/pacing-steps.ts';

@@ -1,0 +1,26 @@
+FULL SUITES, branch claude/w-client-memory, 2026-12-21T09:09Z
+
+== packages/engine: tsc ==
+tsc exit 0
+== packages/engine: vitest ==
+ Test Files  147 passed (147)
+      Tests  2817 passed (2817)
+
+== packages/worker-service: tsc ==
+tsc exit 0
+== packages/worker-service: vitest ==
+ Test Files  76 passed | 1 skipped (77)
+      Tests  634 passed | 2 skipped (636)
+
+== packages/host-prod: tsc ==
+tsc exit 0
+== packages/host-prod: vitest ==
+     × lists an open order with no record yet as waiting, and a paid whole one as not 99ms
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+ FAIL  tests/order-watch.test.ts > the search order is watched > lists an open order with no record yet as waiting, and a paid whole one as not
+ Test Files  1 failed | 63 passed | 4 skipped (68)
+      Tests  1 failed | 331 passed | 4 skipped (336)
+
+== apps/web: tsc ==
+tsc exit 0
+== apps/web: vitest ==
