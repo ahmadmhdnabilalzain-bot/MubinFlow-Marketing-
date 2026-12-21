@@ -4734,6 +4734,36 @@
    "prefixChanged": [
     "social-content"
    ]
+  },
+  {
+   "file": "skills/social-design/SKILL.md",
+   "sha": "432b0d64491ebd55",
+   "service": "social-content",
+   "segment": "rules",
+   "date": "2026-12-21",
+   "before": {
+    "1": 0,
+    "2": 0,
+    "3": 0,
+    "4": 0,
+    "5": 1,
+    "6": 0,
+    "7": 0,
+    "8": 0,
+    "10": 0
+   },
+   "after": {
+    "1": 0,
+    "2": 0,
+    "3": 0,
+    "4": 0,
+    "5": 1,
+    "6": 0,
+    "7": 0,
+    "8": 0,
+    "10": 0
+   },
+   "prefixChanged": []
   }
  ]
 }

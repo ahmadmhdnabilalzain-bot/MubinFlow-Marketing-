@@ -7,11 +7,13 @@ import {
 } from "./meter-cost";
 import {
   marketingMayStep, marketingSettlePiece, marketingStartStep,
+  marketingStartStepIn,
   type MarketingAttemptInput,
 } from "./meter-ledger";
 import {
   marketingAdviseFunding, marketingPositionOf, type MarketingBalance,
 } from "./meter-position";
+import type { MarketingStoreOps } from "../ports";
 import { marketingSafely, marketingRefuseInternal } from "./common";
 import type {
   MarketingMeterPorts, MarketingSettingsReader,
@@ -36,6 +38,11 @@ export function marketingMeter(
     /** Checks a step and creates its job in one write. */
     startAttempt: guard((i: unknown) =>
       marketingStartStep(ports, settings, i)),
+    /** The same, inside a transaction the caller holds: the caller's
+     * own checks and the attempt count then commit together. */
+    startAttemptIn: (ops: MarketingStoreOps, i: unknown) =>
+      marketingSafely(() => marketingStartStepIn(ops, settings, i),
+        marketingRefuseInternal),
     /** Settles a piece whose last job is accepted, or that is dropped. */
     settle: guard((i: unknown) => marketingSettlePiece(ports, i)),
     /** The month's budget charged, spent, reserved, owed and left. */

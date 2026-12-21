@@ -10,7 +10,7 @@ import {
   MarketingFileRef, MarketingMediaKind, MarketingMediaStep,
   MarketingStandingReleaseRecordId, MarketingStepId, MarketingUsdMicros,
   marketingLooksLikeCardNumber,
-  MarketingPeriod, MarketingPlatformId,
+  MarketingPeriod, MarketingPlatformId, MarketingJobSizing,
 } from "@payroll/contract";
 import { z } from "zod";
 
@@ -102,5 +102,11 @@ export const MarketingStartIn = z.object({
     requestSheet: MarketingFileRef,
     asked: z.record(z.string(), z.unknown()),
     rightSize: z.record(z.string(), z.unknown()),
-    estimate: MarketingUsdMicros, createdAt: when }),
+    estimate: MarketingUsdMicros, createdAt: when,
+    /** How the size was worked out by kind of output (4i). When given,
+     * the right size on the job must be the one its destinations'
+     * stated ceilings work out from the size asked. */
+    sizing: MarketingJobSizing.optional(),
+    /** The task that made the job, for the bounds on a task. */
+    task: id.optional() }),
 });

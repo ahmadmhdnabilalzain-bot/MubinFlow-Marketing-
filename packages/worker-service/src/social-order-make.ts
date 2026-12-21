@@ -22,7 +22,8 @@ const SEAT = "account-manager";
 const plain = (p: SocialPiece): SocialPiece => ({ id: p.id, kind: p.kind,
   platform: p.platform, day: p.day, caption: { ...p.caption },
   files: [...p.files], standIn: p.standIn,
-  ...(p.film ? { film: { ...p.film } } : {}) });
+  ...(p.film ? { film: { ...p.film } } : {}),
+  ...(p.design ? { design: { ...p.design } } : {}) });
 
 type Verdict = { piece: SocialPiece } | { reasons: string[] };
 

@@ -38,6 +38,9 @@ export type MarketingMediaRequest = {
 export type MarketingRenderRequest = {
   piece: string; route: MarketingRenderRoute; source: string;
   mode: MarketingRenderMode; times?: number[];
+  /** The size to make: the right size of the piece's destinations. */
+  size?: { width?: number | undefined; height?: number | undefined;
+    frameRate?: number | undefined };
 };
 
 type R<T extends object> = Promise<MarketingAnswer<T, MarketingMediaCode>>;

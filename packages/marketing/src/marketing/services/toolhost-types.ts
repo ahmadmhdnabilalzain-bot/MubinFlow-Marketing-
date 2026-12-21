@@ -11,6 +11,7 @@ import {
   type MarketingToolCode,
 } from "../ports";
 import type { MarketingFlagger } from "./flagger";
+import type { MarketingMeter } from "./meter";
 import type { MakeAttempts } from "./make-attempts";
 import type { MakeRoute } from "./make-routes";
 import type { MarketingToolParts } from "./toolhost-parts-types";
@@ -63,6 +64,10 @@ export type MarketingToolOptions = {
   /** The most characters one tool answer holds; the contract's if
    * unset. Longer answers are paged. */
   answerChars?: number;
+  /** The meter that counts each render as an attempt (4k) and checks
+   * its size (4i); one over the ports with the ledger's defaults if
+   * unset. */
+  meter?: Pick<MarketingMeter, "startAttemptIn">;
   /** Renders one task may make, by mode; the contract's if unset. */
   renders?: { stills: number; draft: number; final: number };
   /** Failed renders one task may have; the contract's if unset. */

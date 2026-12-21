@@ -15,6 +15,11 @@ import { REAL, filesOf, isFilm, makeFilm, motionReasons,
 import { withUsage, writeCap } from './usage.mjs';
 import { makeGenFilm } from './social-genfilm.mjs';
 import { gateClientText } from './owner-terms-gate.mjs';
+import { designReasons, finishPost, gateDesign, peopleFrames }
+  from './social-order-design.mjs';
+import { makeDesign } from './social-design.mjs';
+import { defaultBrand, normaliseDesign } from './social-design-spec.mjs';
+import { seedLines, winnersOf } from './social-winners.mjs';
 import { asImages, socialLook } from './seat-eyes.mjs';
 import { describeFilm, MOTION_ROLE } from './motion-gemini.mjs';
 import { contentZip } from '../../apps/web/src/server/content-zip.ts';
@@ -60,12 +65,18 @@ export function writeBrief(jobsRoot, order, brief, date) {
 export function gateCopy(w) {
   gateClientText(w.caption.en, 'post-copy');
   gateClientText(w.caption.ar, 'post-copy');
+  gateDesign(w.design);
   return w;
 }
 
+const sameDesign = (a, b) => JSON.stringify(a.design ?? null)
+  === JSON.stringify(b.design ?? null);
+
 export function socialSeams({ agents, briefOf, base, platform, job,
   jobsRoot, capUsd = 3, catalogue, motion = REAL,
-  pictures = pictureOrStandIn, describe = describeFilm, genPorts }) {
+  pictures = pictureOrStandIn, describe = describeFilm, genPorts,
+  proof = false, brandOf, performanceOf, draw = makeDesign, trial,
+  peopleDoor, metric }) {
   const jobOf = typeof job === 'function' ? job : () => job;
   const door = async (step, role, c, o, fn) => {
     writeCap(jobDir(jobsRoot, jobOf(o)), capUsd);
@@ -81,21 +92,61 @@ export function socialSeams({ agents, briefOf, base, platform, job,
   const sidecar = (c, o, id) => path.join(dir(c, o), `${id}.json`);
   const written = (c, o, id) => JSON.parse(fs.readFileSync(
     sidecar(c, o, id), 'utf8'));
-  const picture = async (c, o, id, w) => {
-    const r = await pictures({ prompt: w.picture,
+  const brandFor = async (c, o) => (await brandOf?.(c, o))
+    ?? defaultBrand((await briefOf(c, o)).business);
+  // the picture, then its layout: `pre` is a picture already in hand
+  const picture = async (c, o, id, w, pre) => {
+    const r = pre ?? await pictures({ prompt: w.picture,
       ratio: isFilm(w) ? '9:16' : '4:5', job: jobOf(o),
       dir: jobDir(jobsRoot, jobOf(o)) });
-    fs.writeFileSync(path.join(dir(c, o), `${id}.png`), r.bytes);
-    return r;
+    const f = await finishPost({ id, w, r, dir: dir(c, o), draw,
+      brand: await brandFor(c, o), proof,
+      business: (await briefOf(c, o)).business });
+    return { ...r, ...f, bytes: r.bytes };
   };
+  const artOf = (c, o, id, p) => {
+    const art = path.join(dir(c, o), `${id}-art.png`);
+    return { bytes: fs.readFileSync(fs.existsSync(art) ? art
+      : path.join(dir(c, o), `${id}.png`)), standIn: p.standIn };
+  };
+  // a changed design is laid again over the picture already made
+  const redesign = async (c, o, id, w, old, p) => {
+    if (sameDesign(w, old)) return p;
+    const r = await picture(c, o, id, w, artOf(c, o, id, p));
+    return { ...p, files: r.files, design: designOf(w, r) };
+  };
+  const designOf = (w, r) => r.design
+    ?? (w.designSkipped ? { skipped: w.designSkipped } : undefined);
   const keep = (c, o, id, w) => {
     fs.mkdirSync(dir(c, o), { recursive: true });
     fs.writeFileSync(sidecar(c, o, id), JSON.stringify(w));
   };
   const asPiece = (id, w, r, film) => ({ id, kind: w.kind,
     platform: w.platform, day: w.day, caption: w.caption,
-    files: filesOf(id, film), standIn: r.standIn,
+    files: film ? filesOf(id, film) : r.files ?? filesOf(id),
+    standIn: r.standIn,
+    ...(designOf(w, r) ? { design: designOf(w, r) } : {}),
     ...(film ? { film } : {}) });
+  // a post's design is vetted before any picture is paid for: faults go
+  // back to the writer twice, then the post stays a plain picture
+  const designed = async (c, o, w0) => {
+    let cur = w0.design ? { ...w0, design: normaliseDesign(w0.design) }
+      : w0;
+    const b = await briefOf(c, o);
+    for (let tries = 0; ; tries++) {
+      const why = cur.kind === 'post' || !cur.design
+        ? await designReasons(cur, { proof, brand: await brandFor(c, o),
+          business: b.business, trial })
+        : ['only a post carries `design`'];
+      if (!why.length) return cur;
+      if (tries === 2) return { ...cur, design: undefined,
+        designSkipped: why };
+      cur = gateCopy(await door('social-repair', 'copywriter', c, o,
+        async () => agents.repair(b, cur, why.map((x) => `design: ${x}`),
+          catalogue)));
+      if (cur.design) cur = { ...cur, design: normaliseDesign(cur.design) };
+    }
+  };
   // a motion the studio would refuse goes back to the writer with the
   // reasons (twice at most), before any picture or render is made
   const vetted = async (c, o, w) => {
@@ -140,24 +191,36 @@ export function socialSeams({ agents, briefOf, base, platform, job,
   return {
     async makeSet(c, o, n, at) {
       try {
+        // the winners step: what the client's earlier posts earned
+        // seeds the writer's brief (traits only)
+        const win = await winnersOf(await performanceOf?.(c, o), { metric });
+        if (win) keep(c, o, 'winners', win);
         const ws = await door('social-write', 'copywriter', c, o,
           async () => agents.write(await briefOf(c, o), postingDays(at,
-            n), platform, catalogue));
+            n), platform, catalogue, seedLines(win)));
+        const made = [];
+        for (const w0 of ws) made.push(await designed(c, o,
+          await vetted(c, o, gateCopy(w0))));
+        const b = await briefOf(c, o);
+        // one invented character across the posts that show a person
+        const people = await peopleFrames({ ws: made, business: b.business,
+          order: o, job: jobOf(o), dir: jobDir(jobsRoot, jobOf(o)),
+          door: peopleDoor });
         const pieces = [];
-        for (const [i, w0] of ws.entries()) {
+        for (const [i, w] of made.entries()) {
           const id = `p${i + 1}`;
-          const w = await vetted(c, o, gateCopy(w0));
           keep(c, o, id, gateCopy(w));
-          const r = await picture(c, o, id, w);
+          const r = await picture(c, o, id, w, people[i]);
           const m = await madeFilm(c, o, id, w, r.bytes);
           pieces.push(asPiece(id, m.w, r, m.film));
         }
-        return { ok: true, pieces };
+        return { ok: true, pieces, ...(win ? { winners: win } : {}) };
       } catch (e) { return { ok: false, message: String(e.message) }; }
     },
     async senior(c, o, p) {
       const b = await briefOf(c, o);
       let cur = { ...written(c, o, p.id), caption: p.caption };
+      let now = p;
       let film = p.film;
       let reasons = [];
       const ask = async (i) => {
@@ -190,36 +253,47 @@ export function socialSeams({ agents, briefOf, base, platform, job,
         }
         const bad = await motionReasons(cur, motion);
         if (bad.length) { cur = was; reasons = bad; return; }
+        cur = await designed(c, o, cur);
         keep(c, o, p.id, cur);
+        now = await redesign(c, o, p.id, cur, was, now);
         if (isFilm(cur) && !sameMotion(cur, was)) {
           film = await filmOf(c, o, p.id, cur);
         }
       };
       const r = await approve({ artifact: 'copy-deliverable', matrix,
         agents: names, ask, rework });
-      return r.status === 'signed-off' ? { ok: true, piece: { ...p,
-        caption: cur.caption, files: filesOf(p.id, film),
-        ...(film ? { film } : {}) } } : { ok: false, reasons };
+      return r.status === 'signed-off' ? { ok: true, piece: { ...now,
+        caption: cur.caption, files: film ? filesOf(p.id, film)
+          : now.files, ...(film ? { film } : {}) } }
+        : { ok: false, reasons };
     },
     async repair(c, o, p, reasons) {
       const old = written(c, o, p.id);
-      const w = await vetted(c, o, gateCopy(await door('social-repair',
-        'copywriter', c, o, async () => agents.repair(await briefOf(c, o),
-          { ...old, caption: p.caption }, reasons, catalogue))));
+      const w = await designed(c, o, await vetted(c, o, gateCopy(
+        await door('social-repair', 'copywriter', c, o, async () =>
+          agents.repair(await briefOf(c, o), { ...old, caption: p.caption },
+            reasons, catalogue)))));
       keep(c, o, p.id, w);
       const film = isFilm(w) && !sameMotion(w, old)
         ? await filmOf(c, o, p.id, w) : p.film;
-      return { ...p, caption: w.caption, files: filesOf(p.id, film),
-        ...(film ? { film } : {}) };
+      const now = await redesign(c, o, p.id, w, old, p);
+      return { ...now, caption: w.caption, files: film
+        ? filesOf(p.id, film) : now.files, ...(film ? { film } : {}) };
     },
     async revise(c, o, p, request) {
       const old = written(c, o, p.id);
-      const w = await vetted(c, o, gateCopy(await door('social-revise',
-        'copywriter', c, o, async () => agents.revise(await briefOf(c, o),
-          { ...old, caption: p.caption }, request, catalogue))));
+      const w = await designed(c, o, await vetted(c, o, gateCopy(
+        await door('social-revise', 'copywriter', c, o, async () =>
+          agents.revise(await briefOf(c, o), { ...old, caption: p.caption },
+            request, catalogue)))));
       keep(c, o, p.id, w);
-      const again = w.picture !== old.picture
-        ? await picture(c, o, p.id, w) : { standIn: p.standIn };
+      const fresh = w.picture !== old.picture;
+      const again = fresh ? await picture(c, o, p.id, w)
+        : { standIn: p.standIn, ...(sameDesign(w, old) ? { files:
+          p.files, design: p.design } : await (async () => {
+          const q = await redesign(c, o, p.id, w, old, p);
+          return { files: q.files, design: q.design };
+        })()) };
       const remake = isFilm(w) && (again.bytes || !sameMotion(w, old));
       const film = remake ? await filmOf(c, o, p.id, w, again.bytes)
         : isFilm(w) ? p.film : undefined;
