@@ -1,0 +1,50 @@
+review-capc-ui: independent review of six merged units (21 Dec 2026)
+Units: capc-nav-fx, capc-micro-tactile, capc-path-scrub,
+capc-glow-surfaces, capc-cursor-image, capc-webcam-grid.
+Tests: packages/site-runtime/src/fx/review-capc-ui/ (helper, entry,
+ui.browser.test, cam-cursor.browser.test, units.test). 15 tests, each
+written to fail first (9 + 4 failed on the old code, then passed).
+
+Bugs found, each with a failing test and a fix:
+1 nav-fx flowing: leave then re-enter within 400 ms left the hide timer
+  running, so the highlight vanished under the pointer. Timer is now
+  one per row, cancelled on show and on dispose.
+2 nav-fx gooey: highlight never re-placed after a resize or late font;
+  a ResizeObserver now does it (disconnected on dispose). Dispose also
+  gives back the inline position and z-index it had set.
+3 micro-tactile scrub: typing the number already shown left the typed
+  digits on screen; Ctrl, Alt or Meta plus a digit was swallowed (browser
+  tab shortcuts). Both fixed.
+4 micro-tactile squish: press, slide off and release left the thumb
+  squashed (no click follows). It springs back now.
+5 micro-tactile hold and slide: a right or middle press started a hold
+  or a drag, so a hold could confirm from a context-menu press. Only the
+  primary button now.
+6 path-scrub: dispose wiped the marker's own inline style. Restored.
+7 cursor-image burn-through: radius was taken from the host width at
+  mount; a host hidden then shown gave an infinite radius and burnt the
+  whole picture on the first move. Read from the canvas at each move.
+8 webcam-grid: resize while live or holding a snapshot drew the old
+  cells on a new grid (scrambled or blank); cells are resampled now
+  (resampleCells, unit tested). A device ending by itself (unplugged,
+  permission withdrawn) left state "live" on a frozen frame; the gate
+  now returns to idle and releases the stream.
+Webcam consent re-checked: no getUserMedia before a trusted click,
+tracks stop on turn-off, pagehide, hidden tab, destroy, track end.
+
+Not fixed, for the lead (no test possible or outside a bug fix):
+- image-trail places pictures with the host's bounding box; the host
+  must be positioned (position: relative) or they land off.
+- burn-through canvas has no accessible name or alt option.
+- announce() clears and sets text in one task; whether a screen reader
+  re-reads a repeated message needs a real reader.
+- Burn "slow" step-down switches the mouse burn off for good.
+
+Live proofs re-run, no paid call (cursor-image pictures were already
+made; no fal step run): nav-fx, path-scrub, glow-surfaces numbers equal
+the filed ones (glow beam angles differ by about 1 degree, timing);
+micro-tactile run log identical; cursor-image run.txt identical except
+375 tap burn coverage 0.0410 against 0.0409.
+Package: site-runtime 105 files, 1066 passed, 1 failed (post-chain,
+known, not mine), 2 skipped. tsc --noEmit clean; tsconfig.node.json the
+same 2 known errors. check-lines ok.

@@ -73,14 +73,16 @@ BurnThrough {
     }
     return false;
   }, makeBudget(8), () => { slow = true; });
-  const radius = (o.radius ?? 56) * width / host.clientWidth;
+  // Read at each move: a host hidden at mount has no width yet.
+  const shown = () => canvas.getBoundingClientRect().width || width;
+  const radius = () => (o.radius ?? 56) * width / shown();
   const at = (e: PointerEvent) => {
     const r = canvas.getBoundingClientRect();
     return { x: (e.clientX - r.left) * width / r.width,
       y: (e.clientY - r.top) * height / r.height };
   };
   const touchBox = (a: { x: number; y: number }, b = a) => {
-    const pad = Math.ceil(radius) + 2;
+    const pad = Math.ceil(radius()) + 2;
     const nb = { x0: Math.floor(Math.min(a.x, b.x) - pad),
       y0: Math.floor(Math.min(a.y, b.y) - pad),
       x1: Math.ceil(Math.max(a.x, b.x) + pad),
@@ -91,7 +93,7 @@ BurnThrough {
   const move = (e: PointerEvent) => {
     if (slow && e.pointerType !== "touch") return;
     const p = at(e), from = last ?? p;
-    mask.burnLine(from.x, from.y, p.x, p.y, radius);
+    mask.burnLine(from.x, from.y, p.x, p.y, radius());
     touchBox(from, p);
     last = p;
     loop.wake();

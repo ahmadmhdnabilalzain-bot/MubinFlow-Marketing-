@@ -50,6 +50,26 @@ export function sampleGrid(rgba: Uint8ClampedArray, w: number, h: number,
   return out;
 }
 
+/** The last picture laid onto a new grid (a resize between two
+ * frames, or while a snapshot is held): each new cell takes the old
+ * cell it covers, so the picture keeps its shape. */
+export function resampleCells(cells: Cells, from: GridSpec,
+  to: GridSpec): Cells {
+  const out = new Uint8ClampedArray(to.cols * to.rows * 3);
+  if (cells.length !== from.cols * from.rows * 3) return out;
+  for (let r = 0; r < to.rows; r++) {
+    const fr = Math.min(from.rows - 1, Math.floor(r * from.rows / to.rows));
+    for (let c = 0; c < to.cols; c++) {
+      const fc = Math.min(from.cols - 1,
+        Math.floor(c * from.cols / to.cols));
+      const a = (fr * from.cols + fc) * 3, b = (r * to.cols + c) * 3;
+      out[b] = cells[a]!; out[b + 1] = cells[a + 1]!;
+      out[b + 2] = cells[a + 2]!;
+    }
+  }
+  return out;
+}
+
 /** Posterise to a few tones per channel: the chunky pixel look. */
 export function quantise(cells: Cells, levels: number): Cells {
   const top = Math.max(2, levels) - 1;

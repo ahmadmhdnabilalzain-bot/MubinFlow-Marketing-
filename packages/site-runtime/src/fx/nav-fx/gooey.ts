@@ -83,15 +83,18 @@ export function mountGooey(nav: HTMLElement, env: Env,
   ensureStyle(doc);
   const items = itemsOf(nav);
   const id = o.id ?? `nf-goo-${Math.floor(Math.random() * 1e6)}`;
+  const navPos = nav.style.position;
   const { layer, holder, blobs } = buildLayer(nav, c, o, id);
+  const kept = items.map((el) => [el.style.position, el.style.zIndex]);
   items.forEach((el) => {
     el.style.position = "relative"; el.style.zIndex = "1";
   });
   let at = Math.max(0, items.findIndex(
     (el) => el.getAttribute("aria-current") === "page"));
+  let shown = at;
   const to = (i: number) => {
     const it = items[i];
-    if (it) blobs.forEach((b) => place(b, it));
+    if (it) { shown = i; blobs.forEach((b) => place(b, it)); }
   };
   const idx = (e: Event) => items.indexOf(e.currentTarget as HTMLElement);
   const home = () => to(at);
@@ -108,8 +111,19 @@ export function mountGooey(nav: HTMLElement, env: Env,
   on(nav, "pointerleave", home);
   on(nav, "focusout", home);
   home();
+  // Widths move with the window and with late fonts: place it again.
+  const ro = typeof ResizeObserver === "undefined" ? null :
+    new ResizeObserver(() => to(shown));
+  ro?.observe(nav);
   return {
     mode: c.mode, animate: c.animate, to,
-    dispose() { off.forEach((f) => f()); layer.remove(); holder.remove(); },
+    dispose() {
+      off.forEach((f) => f()); ro?.disconnect();
+      layer.remove(); holder.remove();
+      items.forEach((el, i) => {
+        el.style.position = kept[i]![0]!; el.style.zIndex = kept[i]![1]!;
+      });
+      nav.style.position = navPos;
+    },
   };
 }
