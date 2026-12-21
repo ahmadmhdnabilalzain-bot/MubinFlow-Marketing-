@@ -14871,6 +14871,21 @@
    ]
   },
   {
+   "id": "org/acceptance/runs/gap-batch-0621-tests.txt",
+   "rules": 12,
+   "kinds": "all",
+   "words": [
+    "# Subtest: 4mx: a range record must list every id ⏎ ok 4 - ",
+    "4mx: a range record must list every id"
+   ],
+   "check": "review",
+   "reasonKey": "guidance",
+   "reason": [
+    "guidance to an agent: the door hands it over (tested), and ",
+    "whether the work obeys it is judged by the reviewers"
+   ]
+  },
+  {
    "id": "org/acceptance/runs/gap-video-voice-tests.txt",
    "rules": 4,
    "kinds": "all",
