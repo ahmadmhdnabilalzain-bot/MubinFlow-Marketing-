@@ -52,6 +52,9 @@ for (const group of SYNONYMS) {
   for (const s of stems) SYN.set(s, [...(SYN.get(s) ?? []), ...stems]);
 }
 
+/** The synonyms (as stems) the map holds for the stem of a word. */
+export const synonymsOf = (word) => SYN.get(stem(word)) ?? [];
+
 /** The query's stems with their weight: its own words 1, the
  * synonyms of them 0.5. */
 export function queryTerms(query) {
@@ -144,6 +147,12 @@ export class Bm25 {
     for (const m of this.tf) {
       for (const t of m.keys()) this.df.set(t, (this.df.get(t) ?? 0) + 1);
     }
+  }
+
+  /** How telling a word is: its inverse document frequency. */
+  idf(word) {
+    const df = this.df.get(stem(word)) ?? 0;
+    return Math.log(1 + (this.docs.length - df + 0.5) / (df + 0.5));
   }
 
   /** The best documents for a query: [{ doc, score }], best first.

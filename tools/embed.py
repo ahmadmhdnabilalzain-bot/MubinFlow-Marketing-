@@ -26,7 +26,7 @@ from tokenizers import Tokenizer
 REPO = "Xenova/multilingual-e5-small"
 REV = "761b726dd34fb83930e26aab4e9ac3899aa1fa78"
 FILE = "onnx/model_quantized.onnx"
-MAXLEN = 128   # tokens a text is cut to
+MAXLEN = 192   # tokens a text is cut to
 BATCH = 32
 
 

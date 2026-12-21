@@ -6,7 +6,7 @@ import { Embedder, denseSearch, fuse, loadStore } from './dense.mjs';
 import { runtimeStatus } from './rerank-client.mjs';
 
 export const POOL = 100;   // each list is cut here before fusion
-export const KEEP = 30;    // the fused list handed to the reranker
+export const KEEP = 50;    // the fused list handed to the reranker
 let sharedEmbedder;
 let storeCache;
 
