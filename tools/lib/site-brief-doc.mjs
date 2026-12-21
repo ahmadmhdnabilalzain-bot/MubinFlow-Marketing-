@@ -1,8 +1,8 @@
 // website-brief, built by code from the signed brief, its amendments and
-// the picked concept (W-SITE-DOCS). No model call. Whatever the schema
-// asks for that the client never signed is an open item on the document;
-// the client approves it on their page. No approval is carried over.
-import { envelopeOf, fit, openItem, today } from './site-doc-frame.mjs';
+// the picked concept (W-SITE-DOCS). No model call. A figure no signed
+// document states reads "not given" with its reason: none is filled in
+// and the client is not asked for it.
+import { envelopeOf, fit, openItem } from './site-doc-frame.mjs';
 import { slugOf } from './site-facts.mjs';
 
 const purposeOf = (name, f) => (name.toLowerCase() === 'home'
@@ -23,31 +23,23 @@ purpose: fit(`${purposeOf(name, f)} Address ${slugOf(name)}. Screens: `
   + `${screensOf(name, f).join('; ')}.`, 300, cuts, `pages.${name}`),
 action: actionOf(name), priority: 'must' }));
 
+const notGiven = (what) => ({ notGiven:
+  `Not given: no signed document states ${what}.` });
+
 const goalsOf = (f) => [{ goal: fit(f.lead ? `Contact requests: ${f.lead}`
   : 'Every confirmed page live in English and Arabic', 300),
 measure: fit(f.metric || 'Confirmed pages live in both languages', 200),
-target: { value: f.pages.length, unit: 'count' }, baseline: {
-  notKnown: 'Not known: no earlier figure is held; ask the client.' },
+target: typeof f.targetValue === 'number'
+  ? { value: f.targetValue, unit: 'count' } : notGiven('a target'),
+baseline: { notKnown: 'Not known: no earlier figure is held.' },
 primary: true }];
 
-const paidAed = (order) => (order.payments ?? [])
-  .find((p) => typeof p.amount === 'string')?.amount;
-
-/** What the schema asks for that no signed document states. */
-function unsigned(order, f) {
-  const out = [`The target ${f.pages.length} is the count of confirmed `
-    + 'pages, not a figure you gave.'];
-  if (!paidAed(order)) out.push('No budget is stated (shown as 0.00).');
-  if (!/\d{4}-\d\d-\d\d/.test(f.launch)) {
-    out.push('No launch date is fixed: launch follows your approval.');
-  }
-  out.push('No delivery time is promised (shown as 1 week, the least).');
-  return out;
-}
+/** A launch date only as the signed intake writes it. */
+const launchOf = (f) => String(f.launch).match(/\d{4}-\d\d-\d\d/)?.[0]
+  ?? notGiven('a launch date');
 
 export function websiteBrief(order, f) {
   const cuts = [];
-  const notSigned = unsigned(order, f);
   const person = { name: 'The client\'s own team',
     role: 'Approves on the order page' };
   const body = { goals: goalsOf(f), pages: pageRows(f, cuts),
@@ -58,13 +50,14 @@ export function websiteBrief(order, f) {
     languages: { languages: ['English', 'Modern Standard Arabic'],
       bothOn: 'Every page is published in English and in Arabic, right '
         + 'to left.', defaultLanguage: 'English' },
-    limits: { budget: paidAed(order) ?? '0.00', deliveryWeeks: 1,
+    limits: { budget: notGiven('a website budget'),
+      deliveryWeeks: notGiven('a delivery time'),
       tech: fit(`Forms: ${f.tools} Screens per page are listed on each `
         + 'page row.', 600, cuts, 'limits.tech'),
       outOfScope: f.forbidden.map((x) => fit(x, 200, cuts, 'outOfScope'))
         .filter((x) => !/headline|verbatim|as written|unaltered/i.test(x)) },
-    launchAndApproval: { launchDate: today(), approver: person,
+    launchAndApproval: { launchDate: launchOf(f), approver: person,
       delegate: person } };
   return { document: { envelope: envelopeOf('website-brief', order,
-    [...notSigned, ...cuts].map((n) => openItem(n))), body } };
+    cuts.map((n) => openItem(n))), body } };
 }

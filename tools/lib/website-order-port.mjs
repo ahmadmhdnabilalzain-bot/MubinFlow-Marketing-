@@ -3,7 +3,7 @@
 // from `nextStep` and the order file; a step is run by calling the
 // flow's `main` in this process (no shell, no copy of its logic). Paid
 // steps ask the order's spend rule. `dry: true` runs nothing at all.
-import { SITE_APPROVAL, SITE_APPROVED } from './make-signoff.mjs';
+import { SITE_APPROVAL, siteApproval } from './site-approval.mjs';
 import fs from 'node:fs';
 import path from 'node:path';
 import { stateOf } from './website-state.mjs';
@@ -37,18 +37,17 @@ const PRE = {
 };
 
 /** What the client's page needs when documents wait for approval: one
- * step for all three, never one each. */
+ * step for all that wait, never one each. */
 function approvalNeed(order) {
-  const left = SITE_APPROVED.filter((a) => !order.signed?.includes(a));
-  const waits = left.filter((a) => order.awaiting
-    ?.some((x) => x.artifact === a));
-  if (waits.length === 0) return [];
-  if (waits.length < left.length) {
-    return [`the one approval opens when all of ${left.join(', ')} are `
-      + 'signed by their agency signers'];
+  const { due, blocked } = siteApproval(order);
+  if (due.length === 0) return [];
+  const names = due.map((d) => `${d.artifact} v${d.version}`).join(', ');
+  if (blocked.length > 0) {
+    return [`the one approval opens when ${blocked.join(', ')} also wait; `
+      + `now waiting: ${names}`];
   }
-  return [`one client approval is due: show ${left.join(', ')} on the `
-    + "client's page with one Approve and typed word, which runs "
+  return [`one client approval is due: show ${names} on the client's page `
+    + 'with one Approve and typed word, which runs '
     + `\`signoff <order> ${SITE_APPROVAL} --typed <word>\``];
 }
 
