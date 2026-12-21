@@ -83,10 +83,13 @@ async function one(dir, f, fonts, state) {
 
 /** Hardens the folder; returns what was done, for the build record. */
 export async function hardenSite(dir, { name, origin }) {
-  const fonts = installFonts(dir);
+  const files = pagesOf(dir);
+  // the Arabic face only where a page is Arabic
+  const arabic = files.some((f) => /<html[^>]*\blang="ar|[\u0600-\u06FF]/
+    .test(fs.readFileSync(path.join(dir, f), 'utf8')));
+  const fonts = installFonts(dir, arabic);
   const state = {};
   const pages = [];
-  const files = pagesOf(dir);
   // the page that paints is read first: it sets the site's colours
   files.sort((a, b) => (/(^|\/)404\.html$/.test(a) ? 1 : 0)
     - (/(^|\/)404\.html$/.test(b) ? 1 : 0));

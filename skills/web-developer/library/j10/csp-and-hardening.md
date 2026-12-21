@@ -10,9 +10,10 @@ third-party script control or a dependency audit. Not for: form abuse
 (see [form spam](../../frameworks/form-spam-controls.md)); the short
 header table is in [security basics](../../frameworks/security-basics.md).
 
-Map: the policy from "Build a strict policy"; roll-out from "Report-only
-first"; scripts from other hosts from "Third-party scripts"; other
-headers from "Other headers"; the choice from "Choosing".
+Map: the policy from "Build a strict policy"; roll-out from "Enforce,
+and report-only to debug"; scripts from other hosts from
+"Third-party scripts"; other headers from "Other headers"; the choice
+from "Choosing".
 
 ## Build a strict policy
 
@@ -46,7 +47,15 @@ headers from "Other headers"; the choice from "Choosing".
 - `frame-ancestors 'none'` unless the page must be embedded; a tag
   list there takes only schemes, hosts and `'self'`. [S20620]
 
-## Report-only first
+## Enforce, and report-only to debug
+
+A site we build ships an enforced policy from the first deploy: our own
+scripts are hash-pinned, no third-party script is placed, and the same
+policy is the page's meta policy and the `Content-Security-Policy` header
+(`_headers` and `.htaccess`, with `frame-ancestors 'none'`). The site QA
+gate fails a build with no enforced header policy. Report-only is a
+debugging step, used only on an existing client site that already loads
+third-party tags, or to find what a change broke:
 
 1. Send `Content-Security-Policy-Report-Only` with the same value and a
    `report-to` endpoint. [S8600]
@@ -59,8 +68,9 @@ headers from "Other headers"; the choice from "Choosing".
   it in `report-to`, and keep the deprecated `report-uri` as well
   "until report-to is supported in all browsers". The two use
   different report formats. [S8600][S20620]
-- Trap: enforcing on launch day with no report-only week; the first
-  sign of a break is a client message that the form is dead.
+- Trap: enforcing on an existing site with tags nobody listed; the first
+  sign of a break is a client message that the form is dead. On a site
+  of ours the policy is tested before launch, so this does not arise.
 
 ## Third-party scripts
 
@@ -128,7 +138,8 @@ headers from "Other headers"; the choice from "Choosing".
 ## Quality gate
 
 - `csp-check.mjs` passes on the enforced policy; warnings are explained.
-- A report-only week is on record; the reports are triaged.
+- On a retrofit with third-party tags, a report-only week is on record
+  and its reports are triaged; a build of ours has none, it is enforced.
 - Every third-party script is in the list with an owner.
 - Audit threshold set in CI; the last run is attached.
 - The handover states what the host would not allow.

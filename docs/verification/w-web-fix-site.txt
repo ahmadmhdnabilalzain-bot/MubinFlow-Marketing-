@@ -44,39 +44,41 @@ Faults the new gate found in the committed builds, by kind:
 Lighthouse, median of three runs (before -> after)
 ------------------------------------------------------------
 site   perf      a11y      best-practices seo            console err  CLS       
-fx     99 -> 88  100 -> 100 93 -> 100      100 -> 100     2 -> 0       0 -> 0    
-hero   70 -> 50  100 -> 100 93 -> 100      100 -> 100     2 -> 0       0 -> 0    
-ktx2   75 -> 56  100 -> 100 93 -> 100      100 -> 100     2 -> 0       0 -> 0    
-media  83 -> 77  99 -> 99  93 -> 100      100 -> 100     2 -> 0       0 -> 0    
-stage  70 -> 49  100 -> 100 93 -> 100      100 -> 100     2 -> 0       0 -> 0    
-ui     86 -> 70  100 -> 100 93 -> 100      100 -> 100     2 -> 0       0 -> 0    
+fx     99 -> 89  100 -> 100 93 -> 100      100 -> 100     2 -> 0       0 -> 0    
+hero   70 -> 51  100 -> 100 93 -> 100      100 -> 100     2 -> 0       0 -> 0    
+ktx2   75 -> 54  100 -> 100 93 -> 100      100 -> 100     2 -> 0       0 -> 0    
+media  83 -> 81  99 -> 99  93 -> 100      100 -> 100     2 -> 0       0 -> 0    
+stage  70 -> 48  100 -> 100 93 -> 100      100 -> 100     2 -> 0       0 -> 0    
+ui     86 -> 68  100 -> 100 93 -> 100      100 -> 100     2 -> 0       0 -> 0    
 
 site   FCP ms           LCP ms (median; runs)      TBT ms              
-fx     800 -> 770       1846 -> 2041  [1846, 1746, 1857] -> [1984, 2309, 2041] 105 -> 405          
-hero   614 -> 902       641 -> 5234  [641, 4530, 609] -> [5234, 5217, 5547] 13871 -> 6425       
-ktx2   620 -> 762       1202 -> 5278  [1202, 5138, 1201] -> [5335, 5278, 5266] 1128 -> 1210        
-media  630 -> 761       4585 -> 4968  [4585, 4621, 4537] -> [4915, 4968, 5934] 114 -> 117          
-stage  612 -> 776       1575 -> 5694  [1615, 1566, 1575] -> [5732, 5694, 1353] 165986 -> 164951    
-ui     793 -> 905       1599 -> 2520  [1624, 1599, 1594] -> [2520, 2719, 2496] 553 -> 1776         
+fx     800 -> 1742      1846 -> 2264  [1846, 1746, 1857] -> [2314, 2160, 2264] 105 -> 361          
+hero   614 -> 1052      641 -> 5164  [641, 4530, 609] -> [5164, 5191, 5147] 13871 -> 8182       
+ktx2   620 -> 902       1202 -> 5317  [1202, 5138, 1201] -> [7055, 1352, 5317] 1128 -> 1332        
+media  630 -> 902       4585 -> 4936  [4585, 4621, 4537] -> [4933, 5027, 4936] 114 -> 112          
+stage  612 -> 903       1575 -> 5689  [1615, 1566, 1575] -> [5808, 5689, 1353] 165986 -> 165654    
+ui     793 -> 1202      1599 -> 2512  [1624, 1599, 1594] -> [2808, 2503, 2512] 553 -> 2543         
 
 The pause control and the 44 px targets are read by the gate, not by
 Lighthouse; its accessibility scores did not move (100, media 99).
+Fonts: only the 400 weight of Inter is preloaded; the other weights load
+on use with font-display swap. This changed no timing figure above.
 Best-practices rose from 93 to 100 on every site: the favicon request
 that answered 404 and the touch icon the page policy blocked are gone.
 
 What each site carries now
 ------------------------------------------------------------
-fx     runtime 27592 gzip bytes (the page may carry 450000); 6 WOFF2 fonts;
-       40 <picture> elements, 24 AVIF and WebP files
+fx     runtime 27748 gzip bytes (the page may carry 450000); 6 WOFF2 fonts;
+       56 <picture> elements, 24 AVIF and WebP files
 hero   runtime 182565 gzip bytes (the page may carry 450000); 6 WOFF2 fonts;
        0 <picture> elements, 0 AVIF and WebP files
 ktx2   runtime 196311 gzip bytes (the page may carry 450000); 6 WOFF2 fonts;
-       4 <picture> elements, 6 AVIF and WebP files
+       6 <picture> elements, 6 AVIF and WebP files
 media  runtime 173139 gzip bytes (the page may carry 450000); 6 WOFF2 fonts;
-       8 <picture> elements, 12 AVIF and WebP files
+       12 <picture> elements, 12 AVIF and WebP files
 stage  runtime 226913 gzip bytes (the page may carry 450000); 6 WOFF2 fonts;
-       20 <picture> elements, 6 AVIF and WebP files
-ui     runtime 61317 gzip bytes (the page may carry 450000); 6 WOFF2 fonts;
+       30 <picture> elements, 6 AVIF and WebP files
+ui     runtime 61476 gzip bytes (the page may carry 450000); 6 WOFF2 fonts;
        0 <picture> elements, 0 AVIF and WebP files
 
 Every site folder also holds: _headers and .htaccess (HSTS, nosniff,
@@ -84,7 +86,7 @@ Referrer-Policy, Permissions-Policy, X-Frame-Options DENY, the enforced
 page policy with frame-ancestors 'none'; hashed fonts and pictures
 cached a year as immutable, HTML five minutes); favicon.ico, icon-192,
 icon-512, a maskable icon, the apple-touch-icon and site.webmanifest;
-Inter and IBM Plex Sans Arabic (SIL OFL licence beside them), three
+Inter, Latin subset (IBM Plex Sans Arabic added on an Arabic page; SIL OFL licence beside them), three
 weights; the one script is still the hashed runtime.
 
 Tests added (each fails on the code before the fix)
