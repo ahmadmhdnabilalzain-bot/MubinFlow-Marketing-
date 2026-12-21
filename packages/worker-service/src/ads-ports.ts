@@ -41,7 +41,11 @@ export interface AdsOrderPort {
 /** An ad account the client linked. `owned` is true only when it is the
  * client's own (never ours, never another client's). */
 export type AdsLinked = { platform: AdsPlatform; accountId: string;
-  username: string; owned: boolean };
+  username: string; owned: boolean;
+  /** The Zernio ad account (`/v2/ad-accounts` id) behind the linked
+   * account, found at the link step; absent when it is not known (none
+   * reached, or several and none chosen on the form). */
+  adAccountId?: string };
 
 /** gu-ads-accounts. One connect button per ticked platform, asking for
  * the rights to ads, comments and messages only (4gm: no password). */

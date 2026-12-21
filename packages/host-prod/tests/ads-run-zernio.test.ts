@@ -45,7 +45,8 @@ async function world(maySpend = true) {
   } };
   const ads = await adsDoorsOf(h, { http: fz.http,
     accounts: { linked: async () => [{ platform: "meta", accountId: "acc-1",
-      username: "bakery", owned: true }], connectUrl: async () => "u" },
+      username: "bakery", owned: true, adAccountId: "z1" }],
+      connectUrl: async () => "u" },
     writers: { meta: writer },
     creatives: async (_c, _o, plan) => plan.platforms.map((p) => ({
       id: `cr-${p.platform}`, platform: p.platform,
@@ -209,3 +210,24 @@ describe("a re-plan retires the old paused campaign, never deletes it",
         expect(JSON.stringify(v)).not.toMatch(/camp-1/);
       });
   });
+
+describe("the account's totals use the Zernio ad account id", () => {
+  const door = (adAccountId?: string) => {
+    const f = fakeZernio([]);
+    f.accountRows.set("z1", [{ date: "2026-11-01", currency: "AED",
+      spend: 12, reach: 90, clicks: 4, conversions: 1 }]);
+    return zernioRunDoor(createZernio({ apiKey: "k", http: f.http }),
+      { state: async () => ({ built: {}, linked: [{ platform: "meta",
+        accountId: "social-acc", owned: true, username: "b",
+        ...(adAccountId ? { adAccountId } : {}) }] } as never) });
+  };
+  it("reads the account by that id, not the linked account's", async () => {
+    expect(await door("z1").totals(C, O, "meta", "2026-11-01",
+      "2026-11-30")).toEqual({ spendAed: 12, reach: 90, clicks: 4,
+      results: 1 });
+  });
+  it("is an error when the ad account is not known", async () => {
+    await expect(door().totals(C, O, "meta", "2026-11-01", "2026-11-30"))
+      .rejects.toThrow(/not known/);
+  });
+});

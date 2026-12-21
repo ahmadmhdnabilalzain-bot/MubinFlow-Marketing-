@@ -169,16 +169,21 @@ async function readAll(c: Ctx): Promise<boolean> {
 async function act(c: Ctx): Promise<boolean> {
   let failed = false;
   const stuck = c.rs.stuck ??= {};
-  for (const pp of live(c)) {
+  // The pauses are made together: a pause waits on the platform's job
+  // (up to 30 seconds), and one slow platform must not hold another
+  // platform's spend open. Each platform keeps its own outcome.
+  const due = live(c).flatMap((pp) => {
     const x = pp.platform;
-    if (!(x in c.rs.days)) continue;
-    const why = reason(c, x, pp);
-    if (!why) continue;
-    try { await stop(c, x, pp, why); delete stuck[x]; } catch {
-      failed = true;
-      stuck[x] = (stuck[x] ?? 0) + 1;
-    }
-  }
+    const why = x in c.rs.days ? reason(c, x, pp) : null;
+    return why ? [{ pp, x, why }] : [];
+  });
+  const done = await Promise.allSettled(due.map(({ pp, x, why }) =>
+    stop(c, x, pp, why)));
+  done.forEach((d, i) => {
+    const x = due[i]!.x;
+    if (d.status === "fulfilled") delete stuck[x];
+    else { failed = true; stuck[x] = (stuck[x] ?? 0) + 1; }
+  });
   const all = spentAll(c.rs);
   if (!c.rs.warned && all < c.cap && all * 100 >= c.cap * 80) {
     try {

@@ -3,7 +3,8 @@
 // scheduling and publishing belong to the content service, and ads
 // management is a service of its own, not yet designed.
 import {
-  change, monitorAction, periodBefore, periodRange, totalOf,
+  change, monitorAction, periodBefore, periodRange, statusPlatformOf,
+  totalOf,
 } from "@payroll/marketing-connect-zernio";
 import {
   HOUR, tell, type Run,
@@ -11,6 +12,12 @@ import {
 import * as say from "./schedule-order-texts";
 import { lessonsNote } from "./result-lessons-job";
 import { readReported, roiReport } from "./social-report-roi";
+
+const platformOf = (linked: readonly { accountId: string;
+  platform: string }[], accountId: string) => {
+  const x = linked.find((l) => l.accountId === accountId);
+  return x ? statusPlatformOf(x.platform) : null;
+};
 
 export const wants = (r: Run) => r.cfg.campaign;
 
@@ -34,8 +41,13 @@ export async function campaign(r: Run): Promise<"next" | "wait"> {
   if (!a) return "wait";
   const m = await r.p.maySpend(r.client, r.order, "campaign");
   if (!m.ok) { await tell(r, "pay", say.payFirst()); return "wait"; }
+  // the platform is kept, so the campaign can always be paused there: a
+  // campaign whose platform is not known is never started
+  const platform = platformOf(r.s.linked, plan.adAccountId);
+  if (!platform) throw new Error("the campaign's platform is not known");
   r.s.campaign.id = await r.p.zernio.startCampaign(plan, a, r.s.linked,
     r.cfg.agencyAccountIds);
+  r.s.campaign.platform = platform;
   return "next";
 }
 
@@ -49,7 +61,10 @@ export async function monitor(r: Run): Promise<"next" | "wait"> {
   const act = monitorAction(spentAed, a);
   if (act === "pause") {
     // a pause that did not happen is never recorded as one
-    if (!await r.p.zernio.pauseCampaign(c.id)) {
+    const platform = c.platform ?? platformOf(r.s.linked,
+      c.plan.adAccountId);
+    if (!platform) throw new Error("the campaign's platform is not known");
+    if (!await r.p.zernio.pauseCampaign(c.id, platform)) {
       throw new Error("the campaign could not be paused");
     }
     c.stopped = true;

@@ -68,7 +68,14 @@ export async function runPostUnit(e: JobEnv, p: SchedulePorts,
     const dry = async (ts: Record<string, unknown>) => {
       const r = await p.zernio.post({ ...base, tiktokSettings: ts,
         dryRun: true, idempotencyKey: `${base.idempotencyKey}:dry` });
-      return (r.body as { canPublish?: boolean } | null)?.canPublish
+      // v2 `POST /v2/posts/validations`: `valid`, and for a TikTok
+      // destination `tiktokDirectPost.canPublish` (docs.zernio.com/v2,
+      // openapi-v2.yaml, read 2026-12-21)
+      const v = r.body as { valid?: boolean; destinations?: { platform:
+        string; tiktokDirectPost: { canPublish?: boolean } | null }[] }
+        | null;
+      return v?.valid === true && v.destinations?.some((d) =>
+        d.platform === "tiktok" && d.tiktokDirectPost?.canPublish === true)
         === true;
     };
     const t = await tiktokReady(p.zernio, body.accountId, dry);
