@@ -26,6 +26,8 @@ export type RunEvent =
     packFilesRead: string[]; knowledgeHits: string[];
     /** The sections the run's searches returned (4vc). */
     knowledgeSections?: { id: string; sha: string }[];
+    /** Whether the searches were reranked; the warning when not. */
+    knowledgeRerank?: { used: boolean; warning?: string };
     seconds: number };
 
 /** Where a run is recorded. The runner writes no file itself. */

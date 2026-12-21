@@ -122,3 +122,18 @@ export function filterOf({ service, kind, channel, asset } = {}) {
     ...(segments ? { segment: segments } : {}),
     ...(channel ? { channel } : {}), ...(asset ? { kind: asset } : {}) };
 }
+
+/** The first channel and the first asset kind a text names (an
+ * artifact id such as "instagram-reel-brief"), or undefined. */
+export const channelOf = (text) => names(CHANNELS, spaced(text))[0];
+export const assetOf = (text) => names(KINDS, spaced(text))[0];
+
+/** The search scope of one task: the pool services of its job (given
+ * as pool services), the segments of its step kind, and the channel
+ * and asset kind its artifact names. A task naming none filters on
+ * what it does name; none at all is no scope. */
+export function scopeFor({ services = [], artifact = '', step = '' }) {
+  const f = filterOf({ service: services.length ? services : undefined,
+    kind: step, channel: channelOf(artifact), asset: assetOf(artifact) });
+  return Object.keys(f).length ? f : undefined;
+}

@@ -4,14 +4,16 @@
   "script": "tools/rerank.py",
   "candidates": 30,
   "pairTokens": 128,
-  "recallAt3Before": 62.9,
-  "recallAt3After": 72.9,
+  "round1": {
+    "recallAt3Before": 62.9,
+    "recallAt3After": 72.9,
+    "msPerQueryMean": "279 to 306",
+    "decision": "left out against a 300 ms bar"
+  },
   "gainPoints": 10.0,
-  "msPerQueryMean": 306,
-  "msPerQueryRange": "279 to 306 in three runs, p95 341 to 350",
-  "limitMs": 300,
   "minGainPoints": 5,
-  "kept": false,
-  "why": "the gain is enough, the time is not: no run keeps",
-  "why2": "a margin under 300 ms on four cores; opt-in tool only"
+  "kept": true,
+  "why": "the lead dropped the 300 ms bar (quality before speed)",
+  "on": "by default wherever the onnx runtime is present",
+  "fallback": "filtered BM25, warning on the step record"
 }

@@ -152,15 +152,13 @@ test('a record with no sections is not held to them (older steps)', () => {
   assert.deepEqual(doneProblems({ orderFileVersion: 1, points: [] }), []);
 });
 
-test('the reranker decision follows its own rule and is not wired in', () => {
+test('the reranker decision: the gain clears the bar and it is kept '
+  + '(the lead dropped the time bar: quality before speed)', () => {
   const d = JSON.parse(fs.readFileSync(
     'docs/verification/retrieval-rerank.json', 'utf8'));
-  const earns = d.gainPoints >= d.minGainPoints
-    && d.msPerQueryMean < d.limitMs;
-  assert.equal(d.kept, earns);
+  assert.ok(d.gainPoints >= d.minGainPoints);
+  assert.equal(d.kept, true);
   assert.ok(fs.existsSync(d.script));
-  for (const f of ['tools/lib/knowledge-search.mjs',
-    'tools/lib/step-sections.mjs', 'packages/runner/src/knowledge.ts']) {
-    assert.doesNotMatch(fs.readFileSync(f, 'utf8'), /rerank/i, f);
-  }
+  assert.match(fs.readFileSync('packages/runner/src/knowledge.ts', 'utf8'),
+    /rerankHits/);
 });

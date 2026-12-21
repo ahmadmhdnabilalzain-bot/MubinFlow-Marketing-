@@ -7,6 +7,7 @@ import { hashOf } from './knowledge-search.mjs';
 import { filterOf, passes } from './knowledge-meta.mjs';
 import { indexOf } from './retrieval-set.mjs';
 import { loadCorpus } from './retrieval-corpus.mjs';
+import { CANDIDATES, rerankHits } from './rerank-client.mjs';
 
 const BLOCK_CAP = 1200;
 
@@ -25,9 +26,24 @@ export function stepSearch(query, step = {}, o = {}) {
     || passes(d.meta, f)).map((h) => ({ ...h, q }));
 }
 
-/** A step record with the sections its maker retrieved. */
-export const withSections = (rec, hits) => ({ ...rec,
-  sections: hits.map((h) => refOf(h.doc)) });
+/** The sections for a step, reranked: the top 30 of the filtered,
+ * labelled search put in the reranker's order, the best `limit` kept.
+ * Done once; the list goes on the step record and the reviewer reads
+ * that list (4vc), so the two never rank apart. `o.cache` is the
+ * order's score cache. Where the runtime is missing the filtered BM25
+ * order stands and `rerank.warning` says why. Returns { hits, rerank }. */
+export async function stepSearchRanked(query, step = {}, o = {}) {
+  const pool = stepSearch(query, step, { ...o, limit: CANDIDATES });
+  const r = await rerankHits(query, pool, { cache: o.cache,
+    reranker: o.reranker, why: o.why });
+  return { hits: r.hits.slice(0, o.limit ?? 5), rerank: r.rerank };
+}
+
+/** A step record with the sections its maker retrieved, and whether
+ * they were reranked (with the warning when they could not be). */
+export const withSections = (rec, hits, rerank) => ({ ...rec,
+  sections: hits.map((h) => refOf(h.doc)),
+  ...(rerank ? { rerank } : {}) });
 
 /** The same sections as text for the reviewer: a data block, in the
  * maker's order, cut from the corpus by id. A section the corpus no

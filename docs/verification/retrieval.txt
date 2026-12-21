@@ -60,3 +60,67 @@ Record: docs/verification/retrieval-rerank.json (a test holds it).
 - The label weighs 1 (2, 3 and 5 were tried: R@3 61.2, 61.2, 60.6).
 - The questions cannot be matched by the service alone, so the gain of
   the label is mostly in rank (MRR +0.023), not in recall at 10.
+
+================ ROUND 2 (2026-12-21) ================
+Set: evals/retrieval/questions.json (the jsonl could not hold a question
+and its ids within 80 characters, so it is a JSON array, one field a line,
+sections as 12-digit refs). 170 questions; 102 hard (paraphrase and none):
+70 train (may be read to write synonyms), 32 held out (scored, never read).
+
+== Synonym list: 56 groups written from the 70 TRAIN questions only ==
+filter + label, before -> after:
+  overall    R@3 62.9 -> 67.1   R@10 68.8 -> 75.9   MRR 0.601 -> 0.629
+  hard train R@3 35.7 -> 47.1   (fitted: read for the list)
+  hard HELD  R@3 50.0 -> 53.1   R@10 59.4 -> 62.5   MRR 0.464 -> 0.497
+  exact      R@3 92.6 -> 94.1 (did not fall)
+Held-out gain is 1 question in 32: the list generalises a little, the
+train gain is mostly fitting. Do not read the train figure as the gain.
+
+== Round 2 steps, all 170 questions ==
+Plain BM25 with the synonyms:
+retrieval score: plain BM25
+overall            n=170  R@3  67.1  R@10  74.7  MRR 0.590
+
+Filter + label with the synonyms:
+retrieval score: plain BM25 + filter + label
+overall            n=170  R@3  67.1  R@10  75.9  MRR 0.629
+logo-and-identity  n= 28  R@3  46.4  R@10  64.3  MRR 0.446
+seo-geo            n= 28  R@3  71.4  R@10  82.1  MRR 0.712
+social-campaigns   n= 30  R@3  70.0  R@10  80.0  MRR 0.659
+social-content     n= 28  R@3  46.4  R@10  53.6  MRR 0.461
+ugc-photo-video    n= 28  R@3  78.6  R@10  85.7  MRR 0.764
+website            n= 28  R@3  89.3  R@10  89.3  MRR 0.726
+type exact         n= 68  R@3  94.1  R@10  97.1  MRR 0.900
+type none          n= 35  R@3  42.9  R@10  57.1  MRR 0.426
+type paraphrase    n= 67  R@3  52.2  R@10  64.2  MRR 0.459
+hard train         n= 70  R@3  47.1  R@10  61.4  MRR 0.426
+hard held          n= 32  R@3  53.1  R@10  62.5  MRR 0.497
+
+Filter + label + RERANK (on by default, runtime present):
+retrieval score: plain BM25 + filter + label + rerank, reranked 170 of 170 questions (468 ms a query, model start included)
+overall            n=170  R@3  74.7  R@10  80.0  MRR 0.682
+logo-and-identity  n= 28  R@3  64.3  R@10  71.4  MRR 0.606
+seo-geo            n= 28  R@3  71.4  R@10  85.7  MRR 0.711
+social-campaigns   n= 30  R@3  76.7  R@10  83.3  MRR 0.665
+social-content     n= 28  R@3  60.7  R@10  60.7  MRR 0.532
+ugc-photo-video    n= 28  R@3  85.7  R@10  89.3  MRR 0.823
+website            n= 28  R@3  89.3  R@10  89.3  MRR 0.756
+type exact         n= 68  R@3  94.1  R@10  97.1  MRR 0.909
+type none          n= 35  R@3  54.3  R@10  60.0  MRR 0.458
+type paraphrase    n= 67  R@3  65.7  R@10  73.1  MRR 0.568
+hard train         n= 70  R@3  61.4  R@10  65.7  MRR 0.500
+hard held          n= 32  R@3  62.5  R@10  75.0  MRR 0.596
+
+== Reranker wiring ==
+- tools/lib/rerank-client.mjs starts tools/rerank.py --serve once, scores
+  the top 30, caches score by (query, section sha) per order.
+- Runner: knowledge_search is reranked (Knowledge.searchRanked); the end
+  event carries knowledgeRerank { used, warning }.
+- No runtime (or RERANK=off, or a failure): filtered BM25 order, a logged
+  warning, and the warning on the step record. Never silent (tested).
+- Deploy: tools/rerank-requirements.txt (pinned) and two lines in
+  engines/gpu-studio/Dockerfile (install and --prefetch). NOT built here.
+- 4vc: rerank once, the list goes on the step record, the reviewer reads
+  that list (tested: the reviewer asks the reranker nothing).
+- Runner scope now carries service, step segments, channel and asset kind
+  read from the task's artifact id.

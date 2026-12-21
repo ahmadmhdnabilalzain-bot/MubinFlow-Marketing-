@@ -14,7 +14,7 @@ import { lifecycleOf } from "../../../tools/lib/gen-loop-lifecycle.mjs";
 import { Budget, costFlag } from "./budget";
 import { readAgentFile, type AgentFile } from "./definition";
 import { Knowledge } from "./knowledge";
-import { filterOf } from "../../../tools/lib/knowledge-meta.mjs";
+import { scopeFor } from "../../../tools/lib/knowledge-meta.mjs";
 import { resolve } from "../../../tools/lib/pool-packs.mjs";
 import { packsInScope } from "./pack-scope";
 import { PackAccess } from "./packs";
@@ -179,10 +179,23 @@ export function createRunner(cfg: RunnerConfig): MarketingRunner {
   return marketingGuard(port, "unavailable");
 }
 
-/** The search filter a job's services give: its pool services. */
-function scopeOf(services: readonly string[]) {
-  const pool = resolve([...services]);
-  return pool.length ? filterOf({ service: pool }) : undefined;
+// One rerank score cache a job: its maker and its reviewers share it.
+const ORDER_CACHES = new Map<string, Map<string, number>>();
+function orderCache(job: string): Map<string, number> {
+  if (!ORDER_CACHES.has(job) && ORDER_CACHES.size >= 50) {
+    ORDER_CACHES.delete(ORDER_CACHES.keys().next().value as string);
+  }
+  const c = ORDER_CACHES.get(job) ?? new Map<string, number>();
+  ORDER_CACHES.set(job, c);
+  return c;
+}
+
+/** The search filter a task gives: its job's pool services, the
+ * segments of its step kind, and the channel and asset kind its
+ * artifact names. */
+function scopeOf(services: readonly string[], t: MarketingTask) {
+  return scopeFor({ services: resolve([...services]),
+    artifact: t.artifact, step: t.step });
 }
 
 async function one(cfg: RunnerConfig, stamp: () => Promise<string>,
@@ -196,8 +209,9 @@ async function one(cfg: RunnerConfig, stamp: () => Promise<string>,
     chain = chain.then(() => cfg.sink.event(scrub(e))).catch(() => {});
   };
   const packs = new PackAccess(agent.packs, agent.body);
-  const know = new Knowledge(cfg.root, agent.packs, agent.body);
-  know.setScope(scopeOf(services));
+  const know = new Knowledge(cfg.root, agent.packs, agent.body,
+    orderCache(t.jobNumber ?? t.id));
+  know.setScope(scopeOf(services, t));
   const system = buildSystemPrompt(agent) + sharedBlock(cfg.shared);
   const first = `${cfg.preamble ? `${cfg.preamble}\n\n` : ""}${
     buildFirstMessage(cfg.root, t, stepPreload(know, t,
@@ -284,6 +298,7 @@ async function one(cfg: RunnerConfig, stamp: () => Promise<string>,
     ...(end.batch ? { batch: true as const } : {}),
     packFilesRead: packs.filesRead(), knowledgeHits: know.filesHit(),
     knowledgeSections: know.sectionsHit(),
+    ...(know.rerank ? { knowledgeRerank: know.rerank } : {}),
     seconds: secs });
   await chain;
   return MarketingAgentRun.parse({ id: cfg.ids(), client: t.client,

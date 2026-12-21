@@ -5,7 +5,14 @@ Reads JSON on stdin: [{"id": ..., "q": "...", "cands": [{"id": ...,
 "text": "..."}]}]; writes {"<id>": [candidate ids, best first]} on
 stdout and the mean milliseconds a query took on stderr. CPU only, no
 API key, no paid call. Off by default: the knowledge search does not
-call it (see docs/verification/retrieval.txt for the decision).
+call it unless the runtime below is present (tools/lib/rerank-client.mjs
+starts it with --serve and falls back to filtered BM25 with a warning
+when it is missing).
+
+  python3 tools/rerank.py            batch: JSON in, order out
+  python3 tools/rerank.py --serve    one JSON line in, {"scores": [...]}
+                                     out, the model loaded once
+  python3 tools/rerank.py --prefetch download the model, then exit
 
 Pinned: onnxruntime==1.29.0 tokenizers==0.21.4 numpy==2.5.3
 Model: cross-encoder/ms-marco-MiniLM-L-6-v2, revision below, the
@@ -41,18 +48,39 @@ def pad(rows, width, fill=0):
                     dtype=np.int64)
 
 
-def rerank(tok, sess, item):
+def scores(tok, sess, item):
     enc = [tok.encode(item["q"], c["text"][:MAXLEN * 5])
            for c in item["cands"]]
     width = min(MAXLEN, max(len(e.ids) for e in enc))
     feed = {"input_ids": pad([e.ids for e in enc], width, 1),
             "attention_mask": pad([e.attention_mask for e in enc], width),
             "token_type_ids": pad([e.type_ids for e in enc], width)}
-    scores = sess.run(None, feed)[0].reshape(-1)
-    return [item["cands"][i]["id"] for i in np.argsort(-scores)]
+    return sess.run(None, feed)[0].reshape(-1)
+
+
+def rerank(tok, sess, item):
+    sc = scores(tok, sess, item)
+    return [item["cands"][i]["id"] for i in np.argsort(-sc)]
+
+
+def serve():
+    tok, sess = load()
+    print(json.dumps({"ready": True}), flush=True)
+    for line in sys.stdin:
+        try:
+            item = json.loads(line)
+            out = {"scores": [float(x) for x in scores(tok, sess, item)]}
+        except Exception as e:  # never silent: the client reads it
+            out = {"error": str(e)[:200]}
+        print(json.dumps(out), flush=True)
 
 
 def main():
+    if "--serve" in sys.argv:
+        return serve()
+    if "--prefetch" in sys.argv:
+        load()
+        return None
     tok, sess = load()
     items = json.load(sys.stdin)
     out, ms = {}, []

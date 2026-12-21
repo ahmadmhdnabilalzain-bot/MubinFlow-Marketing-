@@ -1,0 +1,1604 @@
+[
+  {
+    "id": "lg-01", "type": "exact", "step": "plan",
+    "service": "logo-and-identity",
+    "q": [
+      "What does the logo package hold once the client confirms the",
+      "logo?"
+    ],
+    "expect": ["75e039df01ed"]
+  },
+  {
+    "id": "lg-02", "type": "paraphrase", "step": "plan",
+    "service": "logo-and-identity",
+    "q": [
+      "Besides the mark itself, which items do we owe a client",
+      "after they sign off the symbol?"
+    ],
+    "expect": ["75e039df01ed"]
+  },
+  {
+    "id": "lg-03", "type": "none", "step": "plan",
+    "service": "logo-and-identity",
+    "q": [
+      "The approval came through on the emblem; what else is in the",
+      "bundle we send next?"
+    ],
+    "expect": ["75e039df01ed"]
+  },
+  {
+    "id": "lg-04", "type": "exact", "step": "make",
+    "service": "logo-and-identity",
+    "filters": {"kind":"logo"},
+    "q": [
+      "What traps come with a pun in a logo that works in English",
+      "but is another word in Arabic?"
+    ],
+    "expect": ["d1b4afc8af97"]
+  },
+  {
+    "id": "lg-05", "type": "paraphrase", "step": "make",
+    "service": "logo-and-identity",
+    "q": [
+      "How do we avoid wordplay in a name that turns into something",
+      "else in the other script?"
+    ],
+    "expect": ["d1b4afc8af97"]
+  },
+  {
+    "id": "lg-06", "type": "exact", "step": "make",
+    "service": "logo-and-identity",
+    "filters": {"kind":"logo"},
+    "q": [
+      "Shopfront in Abu Dhabi: which page do I read first before",
+      "drawing the logo?"
+    ],
+    "expect": ["80728556e209"]
+  },
+  {
+    "id": "lg-07", "type": "paraphrase", "step": "make",
+    "service": "logo-and-identity",
+    "q": [
+      "Sign above a shop in the capital has its own wording limits,",
+      "where do they come from?"
+    ],
+    "expect": ["80728556e209"]
+  },
+  {
+    "id": "lg-08", "type": "paraphrase", "step": "make",
+    "service": "logo-and-identity",
+    "filters": {"kind":"logo"},
+    "q": [
+      "How fine can a line be on a gold-stamped mark at about three",
+      "centimetres?"
+    ],
+    "expect": ["35ee37aeac20"]
+  },
+  {
+    "id": "lg-09", "type": "paraphrase", "step": "make",
+    "service": "logo-and-identity",
+    "q": [
+      "A hairline on a gold stamped mark keeps breaking at the",
+      "printer, what is the limit?"
+    ],
+    "expect": ["35ee37aeac20"]
+  },
+  {
+    "id": "lg-10", "type": "none", "step": "make",
+    "service": "logo-and-identity",
+    "q": [
+      "Which limit decides the drawing of a punched metal plaque",
+      "when the maker has a minimum?"
+    ],
+    "expect": ["af6e8af4f688"]
+  },
+  {
+    "id": "lg-11", "type": "exact", "step": "make",
+    "service": "logo-and-identity",
+    "filters": {"kind":"brand-kit"},
+    "q": [
+      "What must be answered before the business cards are drafted",
+      "in a logo package?"
+    ],
+    "expect": ["87b7255413fb"]
+  },
+  {
+    "id": "lg-12", "type": "paraphrase", "step": "make",
+    "service": "logo-and-identity",
+    "q": [
+      "Which colours may I use when I give CMYK and Pantone",
+      "references?"
+    ],
+    "expect": ["66758e27628c"]
+  },
+  {
+    "id": "lg-13", "type": "none", "step": "make",
+    "service": "logo-and-identity",
+    "q": [
+      "Can a print-ready PDF standard keep see-through effects, the",
+      "oldest one?"
+    ],
+    "expect": ["048951850638"]
+  },
+  {
+    "id": "lg-14", "type": "paraphrase", "step": "make",
+    "service": "logo-and-identity",
+    "filters": {"kind":"logo"},
+    "q": [
+      "Compare two directions for a family dental clinic, a tooth",
+      "outline against an Arabic name mark."
+    ],
+    "expect": ["c622d636a995"]
+  },
+  {
+    "id": "lg-15", "type": "exact", "step": "make",
+    "service": "logo-and-identity",
+    "q": [
+      "A name has several Latin spellings in use; how do we choose",
+      "one?"
+    ],
+    "expect": ["bbc37fc57077"]
+  },
+  {
+    "id": "lg-16", "type": "paraphrase", "step": "make",
+    "service": "logo-and-identity",
+    "q": [
+      "The client name is written three ways on their signs and",
+      "papers; which one do we draw?"
+    ],
+    "expect": ["bbc37fc57077"]
+  },
+  {
+    "id": "lg-17", "type": "exact", "step": "make",
+    "service": "logo-and-identity",
+    "filters": {"kind":"brand-kit"},
+    "q": [
+      "What must we never state about the client on the business",
+      "kit?"
+    ],
+    "expect": ["041bbb0fa4a5"]
+  },
+  {
+    "id": "lg-18", "type": "paraphrase", "step": "make",
+    "service": "logo-and-identity",
+    "q": [
+      "Can the profile say the company is approved by an authority?"
+    ],
+    "expect": ["041bbb0fa4a5"]
+  },
+  {
+    "id": "lg-19", "type": "paraphrase", "step": "make",
+    "service": "logo-and-identity",
+    "q": [
+      "The client has no certificate, yet the brochure copy",
+      "mentions permitted food; what do we write?"
+    ],
+    "expect": ["dc2e355a537a"]
+  },
+  {
+    "id": "lg-20", "type": "paraphrase", "step": "make",
+    "service": "logo-and-identity",
+    "filters": {"kind":"logo"},
+    "q": [
+      "What is the deliverable that shows five candidate directions",
+      "each on a test sheet?"
+    ],
+    "expect": ["d19ed4716cc6"]
+  },
+  {
+    "id": "lg-21", "type": "paraphrase", "step": "make",
+    "service": "logo-and-identity",
+    "q": [
+      "Before the approver signs, which single question do we put",
+      "to them through the account manager?"
+    ],
+    "expect": ["4b30059b11df"]
+  },
+  {
+    "id": "lg-22", "type": "exact", "step": "make",
+    "service": "logo-and-identity",
+    "filters": {"kind":"logo"},
+    "q": [
+      "Matching an Arabic Naskh mark with a Latin sans on one",
+      "baseline"
+    ],
+    "expect": ["e03b3328be88"]
+  },
+  {
+    "id": "lg-23", "type": "paraphrase", "step": "plan",
+    "service": "logo-and-identity",
+    "q": [
+      "When should a heritage emblem be kept and simplified instead",
+      "of redrawn?"
+    ],
+    "expect": ["abf00237d8e0"]
+  },
+  {
+    "id": "lg-24", "type": "none", "step": "make",
+    "service": "logo-and-identity",
+    "q": [
+      "Turning a scanned drawing into curves while ignoring dust",
+      "marks: which setting?"
+    ],
+    "expect": ["d97f4cf19b1e"]
+  },
+  {
+    "id": "lg-25", "type": "paraphrase", "step": "make",
+    "service": "logo-and-identity",
+    "filters": {"kind":"brand-kit"},
+    "q": [
+      "Clear polymer card with a window edge for a consultancy"
+    ],
+    "expect": ["1a30c2b917db"]
+  },
+  {
+    "id": "lg-26", "type": "exact", "step": "make",
+    "service": "logo-and-identity",
+    "filters": {"kind":"brand-kit"},
+    "q": [
+      "Lookbook for a fashion retailer: grid and captions"
+    ],
+    "expect": ["bad064097967"]
+  },
+  {
+    "id": "lg-27", "type": "none", "step": "make",
+    "service": "logo-and-identity",
+    "filters": {"kind":"brand-kit"},
+    "q": [
+      "A leaflet folded in three that walks an importer's customer",
+      "from order to doorstep"
+    ],
+    "expect": ["adc586be6d42"]
+  },
+  {
+    "id": "lg-28", "type": "none", "step": "make",
+    "service": "logo-and-identity",
+    "filters": {"kind":"brand-kit"},
+    "q": [
+      "On a card printed in two languages, who decides which one",
+      "goes on the face?"
+    ],
+    "expect": ["4861f0d7fa50"]
+  },
+  {
+    "id": "sc-01", "type": "exact", "step": "make",
+    "service": "social-content",
+    "q": [
+      "What are the failure modes of deep links and deferred deep",
+      "links?"
+    ],
+    "expect": ["206860efff4b"]
+  },
+  {
+    "id": "sc-02", "type": "paraphrase", "step": "plan",
+    "service": "social-content",
+    "q": [
+      "What is the first thing to do with the scheduling connector",
+      "before touching any account?"
+    ],
+    "expect": ["ce31a565bf15"]
+  },
+  {
+    "id": "sc-03", "type": "paraphrase", "step": "plan",
+    "service": "social-content",
+    "q": [
+      "Before the first post goes out through the scheduler, which",
+      "two pages must I have read?"
+    ],
+    "expect": ["ce31a565bf15"]
+  },
+  {
+    "id": "sc-04", "type": "exact", "step": "plan",
+    "service": "social-content",
+    "filters": {"channel":"instagram"},
+    "q": [
+      "When can a business message a user on Instagram, and what is",
+      "the standard window?"
+    ],
+    "expect": ["890ceae1e60f"]
+  },
+  {
+    "id": "sc-05", "type": "paraphrase", "step": "plan",
+    "service": "social-content",
+    "filters": {"channel":"instagram"},
+    "q": [
+      "How long do we have to reply privately to someone who",
+      "commented on our reel?"
+    ],
+    "expect": ["890ceae1e60f"]
+  },
+  {
+    "id": "sc-06", "type": "exact", "step": "make",
+    "service": "social-content",
+    "q": [
+      "Arabic spelling variants for hashtags: how do search engines",
+      "normalise hamza and teh marbuta?"
+    ],
+    "expect": ["0a9dabccdfee"]
+  },
+  {
+    "id": "sc-07", "type": "none", "step": "make",
+    "service": "social-content",
+    "q": [
+      "The same word is typed with different letter forms by our",
+      "audience; will the tag still be found?"
+    ],
+    "expect": ["0a9dabccdfee"]
+  },
+  {
+    "id": "sc-08", "type": "none", "step": "make",
+    "service": "social-content",
+    "filters": {"channel":"tiktok"},
+    "q": [
+      "The clip lands unpublished in the creator's own app for them",
+      "to finish; how is that switched on?"
+    ],
+    "expect": ["c8af0dddcc73"]
+  },
+  {
+    "id": "sc-09", "type": "paraphrase", "step": "make",
+    "service": "social-content",
+    "filters": {"channel":"tiktok"},
+    "q": [
+      "Our uploaded clip shows an error on the phone when it is",
+      "bigger than the portrait frame"
+    ],
+    "expect": ["c8af0dddcc73"]
+  },
+  {
+    "id": "sc-10", "type": "paraphrase", "step": "make",
+    "service": "social-content",
+    "filters": {"channel":"tiktok"},
+    "q": [
+      "Can we choose a still frame or upload our own thumbnail for",
+      "the short video, and in what formats?"
+    ],
+    "expect": ["66a738f96277"]
+  },
+  {
+    "id": "sc-11", "type": "paraphrase", "step": "make",
+    "service": "social-content",
+    "q": [
+      "We have more than a hundred connected profiles; can some be",
+      "set aside without a bill?"
+    ],
+    "expect": ["ac0f2d191a39"]
+  },
+  {
+    "id": "sc-12", "type": "paraphrase", "step": "make",
+    "service": "social-content",
+    "filters": {"kind":"post"},
+    "q": [
+      "Can scarcity wording in a launch post such as only 300",
+      "pieces be challenged?"
+    ],
+    "expect": ["0a4f487f0d63"]
+  },
+  {
+    "id": "sc-13", "type": "exact", "step": "make",
+    "service": "social-content",
+    "filters": {"channel":"instagram"},
+    "q": [
+      "Instagram paid partnership label for organic branded content"
+    ],
+    "expect": ["f13db71e717d"]
+  },
+  {
+    "id": "sc-14", "type": "exact", "step": "make",
+    "service": "social-content",
+    "filters": {"kind":"post"},
+    "q": [
+      "What is an angle in the angle log, and how does it differ",
+      "from a topic or a hook?"
+    ],
+    "expect": ["60b743fc3800"]
+  },
+  {
+    "id": "sc-15", "type": "paraphrase", "step": "make",
+    "service": "social-content",
+    "q": [
+      "What is the reason to care that a post leads with, apart",
+      "from its subject and opening line?"
+    ],
+    "expect": ["60b743fc3800"]
+  },
+  {
+    "id": "sc-16", "type": "none", "step": "make",
+    "service": "social-content",
+    "q": [
+      "After a few weeks of episodes, how do we judge if the format",
+      "earns its place?"
+    ],
+    "expect": ["0e5c69313986"]
+  },
+  {
+    "id": "sc-17", "type": "paraphrase", "step": "make",
+    "service": "social-content",
+    "q": [
+      "How do I decide if a run of recurring episodes is working",
+      "compared with the usual account level?"
+    ],
+    "expect": ["0e5c69313986"]
+  },
+  {
+    "id": "sc-18", "type": "exact", "step": "make",
+    "service": "social-content",
+    "filters": {"kind":"reel"},
+    "q": [
+      "What belongs in the master pack folder when repurposing one",
+      "video for every platform?"
+    ],
+    "expect": ["5a78ae8b9083"]
+  },
+  {
+    "id": "sc-19", "type": "none", "step": "make",
+    "service": "social-content",
+    "q": [
+      "We keep a clean picture, the captions and the sound parts so",
+      "each channel can get its own text burned last"
+    ],
+    "expect": ["5a78ae8b9083"]
+  },
+  {
+    "id": "sc-20", "type": "none", "step": "make",
+    "service": "social-content",
+    "filters": {"channel":"x"},
+    "q": [
+      "May we build an automated responder that finds posts by",
+      "keyword on the microblog platform?"
+    ],
+    "expect": ["16c315a529e8"]
+  },
+  {
+    "id": "sc-21", "type": "paraphrase", "step": "make",
+    "service": "social-content",
+    "q": [
+      "Does the store's promotional blurb help the app rank for",
+      "keywords?"
+    ],
+    "expect": ["764552923368"]
+  },
+  {
+    "id": "sc-22", "type": "paraphrase", "step": "make",
+    "service": "social-content",
+    "q": [
+      "How do I write a boolean monitoring search with brand names",
+      "near the word crisis?"
+    ],
+    "expect": ["45239bd9cdef"]
+  },
+  {
+    "id": "sc-23", "type": "paraphrase", "step": "make",
+    "service": "social-content",
+    "q": [
+      "A sentiment test fails but the client still wants charts;",
+      "who do we escalate to?"
+    ],
+    "expect": ["ab61a84ab3e9"]
+  },
+  {
+    "id": "sc-24", "type": "none", "step": "make",
+    "service": "social-content",
+    "q": [
+      "A column in the export keeps rising and never drops; what is",
+      "it really?"
+    ],
+    "expect": ["9d65cb003864"]
+  },
+  {
+    "id": "sc-25", "type": "paraphrase", "step": "make",
+    "service": "social-content",
+    "q": [
+      "The tool says it supports many languages; does that prove",
+      "Arabic accuracy?"
+    ],
+    "expect": ["1e2d6bfa65d6"]
+  },
+  {
+    "id": "sc-26", "type": "exact", "step": "make",
+    "service": "social-content",
+    "filters": {"kind":"video"},
+    "q": [
+      "Which production level suits talking head daily tips: phone",
+      "and microphone or mirrorless?"
+    ],
+    "expect": ["7cac6a4d1b1a"]
+  },
+  {
+    "id": "sc-27", "type": "exact", "step": "make",
+    "service": "social-content",
+    "q": [
+      "Media kit for a creator the client will use for paid ads:",
+      "paid usage line"
+    ],
+    "expect": ["36b9565b0432"]
+  },
+  {
+    "id": "sc-28", "type": "none", "step": "make",
+    "service": "social-content",
+    "q": [
+      "Which weekly figures does the agency's own tool work out by",
+      "code before I write the report?"
+    ],
+    "expect": ["b41ea8158743"]
+  },
+  {
+    "id": "cm-01", "type": "exact", "step": "make",
+    "service": "social-campaigns",
+    "q": [
+      "What should be written down before a geo test starts?"
+    ],
+    "expect": ["7e5109e53d3c"]
+  },
+  {
+    "id": "cm-02", "type": "paraphrase", "step": "make",
+    "service": "social-campaigns",
+    "q": [
+      "Before running a regional split test, which questions and",
+      "outcome measure do we fix first?"
+    ],
+    "expect": ["7e5109e53d3c"]
+  },
+  {
+    "id": "cm-03", "type": "paraphrase", "step": "make",
+    "service": "social-campaigns",
+    "q": [
+      "At what monthly volume of results does leaving bidding to",
+      "the platform stop making sense?"
+    ],
+    "expect": ["7f7479956c61"]
+  },
+  {
+    "id": "cm-04", "type": "exact", "step": "make",
+    "service": "social-campaigns",
+    "filters": {"channel":"facebook"},
+    "q": [
+      "How do I scale sideways before scaling up a winning ad set?"
+    ],
+    "expect": ["695134b2b6d7"]
+  },
+  {
+    "id": "cm-05", "type": "paraphrase", "step": "make",
+    "service": "social-campaigns",
+    "q": [
+      "The winner is hitting diminishing returns; instead of",
+      "raising the same budget what else can be done?"
+    ],
+    "expect": ["695134b2b6d7"]
+  },
+  {
+    "id": "cm-06", "type": "exact", "step": "make",
+    "service": "social-campaigns",
+    "filters": {"channel":"facebook"},
+    "q": [
+      "Meta Marketing API rate limits at ad account level and the",
+      "development tier score"
+    ],
+    "expect": ["164c6deb23dd"]
+  },
+  {
+    "id": "cm-07", "type": "paraphrase", "step": "make",
+    "service": "social-campaigns",
+    "filters": {"channel":"whatsapp"},
+    "q": [
+      "Why is a promotional message on the chat app charged so much",
+      "more than an order update?"
+    ],
+    "expect": ["cdfb0d1b1b51"]
+  },
+  {
+    "id": "cm-08", "type": "paraphrase", "step": "make",
+    "service": "social-campaigns",
+    "q": [
+      "A template mixes an order update with a promotion; which",
+      "price band will it be billed in?"
+    ],
+    "expect": ["cdfb0d1b1b51"]
+  },
+  {
+    "id": "cm-09", "type": "exact", "step": "make",
+    "service": "social-campaigns",
+    "q": [
+      "Spam leads: what do we do when junk is between 15 and 40 per",
+      "cent?"
+    ],
+    "expect": ["6fd685d1457e"]
+  },
+  {
+    "id": "cm-10", "type": "paraphrase", "step": "make",
+    "service": "social-campaigns",
+    "q": [
+      "Half of the form submissions are fake numbers; when do we",
+      "pause the segment?"
+    ],
+    "expect": ["6fd685d1457e"]
+  },
+  {
+    "id": "cm-11", "type": "exact", "step": "make",
+    "service": "social-campaigns",
+    "filters": {"channel":"facebook"},
+    "q": [
+      "Meta campaign structure: budget level, learning and keeping",
+      "prospecting and retargeting apart"
+    ],
+    "expect": ["e747d9634690"]
+  },
+  {
+    "id": "cm-12", "type": "exact", "step": "make",
+    "service": "social-campaigns",
+    "filters": {"channel":"whatsapp"},
+    "q": [
+      "Raising a WhatsApp messaging tier from 250 to 100,000 unique",
+      "people"
+    ],
+    "expect": ["add6a782a18b"]
+  },
+  {
+    "id": "cm-13", "type": "paraphrase", "step": "make",
+    "service": "social-campaigns",
+    "q": [
+      "Which billboard format is best when we want a reveal of the",
+      "new product?"
+    ],
+    "expect": ["bde089997c81"]
+  },
+  {
+    "id": "cm-14", "type": "paraphrase", "step": "make",
+    "service": "social-campaigns",
+    "q": [
+      "Which roadside screen type suits a single bold idea with",
+      "long reach?"
+    ],
+    "expect": ["bde089997c81"]
+  },
+  {
+    "id": "cm-15", "type": "exact", "step": "make",
+    "service": "social-campaigns",
+    "q": [
+      "Customer lists for audiences: consent that covers",
+      "advertising use and hashing before upload"
+    ],
+    "expect": ["3f828f5cd6b6"]
+  },
+  {
+    "id": "cm-16", "type": "paraphrase", "step": "make",
+    "service": "social-campaigns",
+    "q": [
+      "Can we upload our client's contact sheet to build a",
+      "lookalike without checking permission?"
+    ],
+    "expect": ["3f828f5cd6b6"]
+  },
+  {
+    "id": "cm-17", "type": "none", "step": "make",
+    "service": "social-campaigns",
+    "filters": {"channel":"email"},
+    "q": [
+      "A mailing to a short list that only needs the first name and",
+      "one product: how much personalisation is worth it?"
+    ],
+    "expect": ["ee2e2dda7f08"]
+  },
+  {
+    "id": "cm-18", "type": "none", "step": "make",
+    "service": "social-campaigns",
+    "filters": {"channel":"google"},
+    "q": [
+      "Our automated bidding renamed its targeted modes this year;",
+      "do they behave differently?"
+    ],
+    "expect": ["d77045d10d67"]
+  },
+  {
+    "id": "cm-19", "type": "paraphrase", "step": "make",
+    "service": "social-campaigns",
+    "q": [
+      "A new client has no history at all; how wide should the",
+      "forecast band be?"
+    ],
+    "expect": ["fffec5508189"]
+  },
+  {
+    "id": "cm-20", "type": "exact", "step": "make",
+    "service": "social-campaigns",
+    "q": [
+      "Do not cut a channel only because blended efficiency fell",
+      "while it was ramping"
+    ],
+    "expect": ["4c5eec8df658"]
+  },
+  {
+    "id": "cm-21", "type": "exact", "step": "make",
+    "service": "social-campaigns",
+    "filters": {"channel":"google"},
+    "q": [
+      "Run SEO and paid search as one programme: holdout shows",
+      "under 10 per cent incremental"
+    ],
+    "expect": ["ef6e966b2206"]
+  },
+  {
+    "id": "cm-22", "type": "none", "step": "make",
+    "service": "social-campaigns",
+    "q": [
+      "Our welcome series, cart reminders and texts all hit one",
+      "person in a day and the cap clashes with a flow"
+    ],
+    "expect": ["6593ceb6a9d8"]
+  },
+  {
+    "id": "cm-23", "type": "exact", "step": "make",
+    "service": "social-campaigns",
+    "filters": {"channel":"google"},
+    "q": [
+      "Conversion set-up shared by Performance Max, Demand Gen and",
+      "YouTube: enhanced conversions and GCLID"
+    ],
+    "expect": ["a1612f62a160"]
+  },
+  {
+    "id": "cm-24", "type": "none", "step": "make",
+    "service": "social-campaigns",
+    "q": [
+      "Can the outdoor poster show the national flag or a famous",
+      "tower?"
+    ],
+    "expect": ["2cac7a4942f0"]
+  },
+  {
+    "id": "cm-25", "type": "none", "step": "make",
+    "service": "social-campaigns",
+    "filters": {"channel":"google"},
+    "q": [
+      "The audit score for an ad account is 55; what should we do",
+      "before buying more?"
+    ],
+    "expect": ["481d6590935b"]
+  },
+  {
+    "id": "cm-26", "type": "paraphrase", "step": "make",
+    "service": "social-campaigns",
+    "q": [
+      "Many buyers phone or message on WhatsApp instead of filling",
+      "the form; how do we count enquiries?"
+    ],
+    "expect": ["0765b55a73da"]
+  },
+  {
+    "id": "cm-27", "type": "paraphrase", "step": "make",
+    "service": "social-campaigns",
+    "q": [
+      "How far apart may the ad platform count and our analytics",
+      "count be before we worry?"
+    ],
+    "expect": ["56297e8e6d02"]
+  },
+  {
+    "id": "cm-28", "type": "paraphrase", "step": "make",
+    "service": "social-campaigns",
+    "filters": {"channel":"google"},
+    "q": [
+      "A campaign limited by budget on a target of AED 45 was",
+      "delivering at AED 30; what changes from August 2026?"
+    ],
+    "expect": ["bb22a9b66423"]
+  },
+  {
+    "id": "cm-29", "type": "none", "step": "make",
+    "service": "social-campaigns",
+    "filters": {"channel":"google"},
+    "q": [
+      "Spend on Monday was double the daily budget; is something",
+      "broken?"
+    ],
+    "expect": ["0c048cea87a9"]
+  },
+  {
+    "id": "cm-30", "type": "none", "step": "review",
+    "service": "social-campaigns",
+    "q": [
+      "The engagement log goes to the account manager on Friday;",
+      "what do I tick first?"
+    ],
+    "expect": ["299ebf34ab7f"]
+  },
+  {
+    "id": "sg-01", "type": "exact", "step": "make",
+    "service": "seo-geo",
+    "q": [
+      "Places search results look wrong: too few places or wrong",
+      "district at the top"
+    ],
+    "expect": ["d07bdc79990b"]
+  },
+  {
+    "id": "sg-02", "type": "paraphrase", "step": "make",
+    "service": "seo-geo",
+    "q": [
+      "A site has a few spammy inbound links but no penalty from",
+      "the search engine; do we disavow?"
+    ],
+    "expect": ["93f722c04442"]
+  },
+  {
+    "id": "sg-03", "type": "paraphrase", "step": "make",
+    "service": "seo-geo",
+    "q": [
+      "We received a penalty for unnatural links; what do we remove",
+      "and what do we log before asking for review?"
+    ],
+    "expect": ["93f722c04442"]
+  },
+  {
+    "id": "sg-04", "type": "exact", "step": "make",
+    "service": "seo-geo",
+    "filters": {"kind":"website"},
+    "q": [
+      "Multilingual SEO structure: country-code domain, subdomain",
+      "or subdirectory for Arabic and English"
+    ],
+    "expect": ["f67df3af1be1"]
+  },
+  {
+    "id": "sg-05", "type": "paraphrase", "step": "make",
+    "service": "seo-geo",
+    "q": [
+      "Where should the Arabic copy of the site live so that it is",
+      "easy to run on one host?"
+    ],
+    "expect": ["f67df3af1be1"]
+  },
+  {
+    "id": "sg-06", "type": "exact", "step": "plan",
+    "service": "seo-geo",
+    "filters": {"kind":"article"},
+    "q": [
+      "Helpful-content questions as the quality bar of a content",
+      "brief"
+    ],
+    "expect": ["693dacca8493"]
+  },
+  {
+    "id": "sg-07", "type": "paraphrase", "step": "make",
+    "service": "seo-geo",
+    "filters": {"channel":"youtube"},
+    "q": [
+      "What must the description of a long video contain so the",
+      "platform splits it into sections?"
+    ],
+    "expect": ["35104aa47b2d"]
+  },
+  {
+    "id": "sg-08", "type": "none", "step": "make",
+    "service": "seo-geo",
+    "q": [
+      "Which software would you use to audit a five page site for",
+      "free?"
+    ],
+    "expect": ["3dd12a4a4bd1"]
+  },
+  {
+    "id": "sg-09", "type": "paraphrase", "step": "make",
+    "service": "seo-geo",
+    "q": [
+      "What settings should a rank tracker use for UAE, mobile, and",
+      "keep Arabic and English sets apart?"
+    ],
+    "expect": ["a81976a4d0f6"]
+  },
+  {
+    "id": "sg-10", "type": "exact", "step": "make",
+    "service": "seo-geo",
+    "q": [
+      "Translated results in Google: English result shown with",
+      "translated title to an Arabic user"
+    ],
+    "expect": ["c0de702e7352"]
+  },
+  {
+    "id": "sg-11", "type": "exact", "step": "make",
+    "service": "seo-geo",
+    "q": [
+      "Link building: what is allowed, links bought or sold for",
+      "ranking are spam"
+    ],
+    "expect": ["2a225f821e11"]
+  },
+  {
+    "id": "sg-12", "type": "paraphrase", "step": "make",
+    "service": "seo-geo",
+    "q": [
+      "A blogger offers a paid post with a link; which attribute",
+      "must go on it?"
+    ],
+    "expect": ["48e87580bb93"]
+  },
+  {
+    "id": "sg-13", "type": "exact", "step": "make",
+    "service": "seo-geo",
+    "filters": {"kind":"website"},
+    "q": [
+      "Competitor speed table for PageSpeed: field category first,",
+      "then scores"
+    ],
+    "expect": ["c7aef6d482ba"]
+  },
+  {
+    "id": "sg-14", "type": "exact", "step": "make",
+    "service": "seo-geo",
+    "q": [
+      "Shared AI training signal in robots: the usage-ai-training",
+      "token and ClaudeBot"
+    ],
+    "expect": ["6f08e6f9b11a"]
+  },
+  {
+    "id": "sg-15", "type": "paraphrase", "step": "make",
+    "service": "seo-geo",
+    "q": [
+      "How can a site tell all AI companies at once not to train on",
+      "its pages?"
+    ],
+    "expect": ["6f08e6f9b11a"]
+  },
+  {
+    "id": "sg-16", "type": "paraphrase", "step": "make",
+    "service": "seo-geo",
+    "q": [
+      "Which reasons shown for unindexed pages are ours to fix and",
+      "which are the search engine's?"
+    ],
+    "expect": ["aec7d6286b11"]
+  },
+  {
+    "id": "sg-17", "type": "exact", "step": "make",
+    "service": "seo-geo",
+    "q": [
+      "Should we rewrite pages for AI? Decisions a senior makes",
+      "about GEO"
+    ],
+    "expect": ["ee84d5d4ac3a"]
+  },
+  {
+    "id": "sg-18", "type": "paraphrase", "step": "make",
+    "service": "seo-geo",
+    "q": [
+      "Do we need to change the wording of our pages so that chat",
+      "assistants quote us?"
+    ],
+    "expect": ["ee84d5d4ac3a"]
+  },
+  {
+    "id": "sg-19", "type": "paraphrase", "step": "make",
+    "service": "seo-geo",
+    "filters": {"kind":"website"},
+    "q": [
+      "Our CMS has a plugin and fewer than five thousand pages; how",
+      "do we mark the Arabic and English twins?"
+    ],
+    "expect": ["0175f9877951"]
+  },
+  {
+    "id": "sg-20", "type": "exact", "step": "make",
+    "service": "seo-geo",
+    "filters": {"kind":"website"},
+    "q": [
+      "Comparison and alternative pages for a software site: where",
+      "the product is not the best fit"
+    ],
+    "expect": ["5ce5d77c5c47"]
+  },
+  {
+    "id": "sg-21", "type": "none", "step": "make",
+    "service": "seo-geo",
+    "q": [
+      "The client asks us to promise when they will be first on the",
+      "results page."
+    ],
+    "expect": ["e2210b9981a3"]
+  },
+  {
+    "id": "sg-22", "type": "paraphrase", "step": "make",
+    "service": "seo-geo",
+    "q": [
+      "After a drop, how long will recovery take if 22,000 Arabic",
+      "URLs must be refetched?"
+    ],
+    "expect": ["fb64f1c55201"]
+  },
+  {
+    "id": "sg-23", "type": "exact", "step": "make",
+    "service": "seo-geo",
+    "filters": {"kind":"website"},
+    "q": [
+      "Language redirect on the home page only: replace with a",
+      "banner and a visible switcher"
+    ],
+    "expect": ["62cf2a3c7fe7"]
+  },
+  {
+    "id": "sg-24", "type": "paraphrase", "step": "make",
+    "service": "seo-geo",
+    "filters": {"kind":"report"},
+    "q": [
+      "Position averages in Search Console hide spread; what",
+      "discipline keeps comparisons fair?"
+    ],
+    "expect": ["06a7f85e782f"]
+  },
+  {
+    "id": "sg-25", "type": "none", "step": "make",
+    "service": "seo-geo",
+    "filters": {"kind":"website"},
+    "q": [
+      "The page looks fine to people but the snippet is blank, and",
+      "the site is built with a component framework"
+    ],
+    "expect": ["029153f047b8"]
+  },
+  {
+    "id": "sg-26", "type": "exact", "step": "make",
+    "service": "seo-geo",
+    "q": [
+      "Failure modes of aligning web search with app stores and",
+      "video: three channels, three names"
+    ],
+    "expect": ["ac7f6d39eadf"]
+  },
+  {
+    "id": "sg-27", "type": "none", "step": "make",
+    "service": "seo-geo",
+    "q": [
+      "Which numbers about UAE internet users and search share were",
+      "re-read last in December?"
+    ],
+    "expect": ["e1719458f397"]
+  },
+  {
+    "id": "sg-28", "type": "exact", "step": "make",
+    "service": "seo-geo",
+    "q": [
+      "Places API cost: Nearby and Text Search Pro per 1,000 with",
+      "5,000 free"
+    ],
+    "expect": ["81ce757394e4"]
+  },
+  {
+    "id": "ug-01", "type": "exact", "step": "make",
+    "service": "ugc-photo-video",
+    "filters": {"kind":"video"},
+    "q": [
+      "Animation planning stages: boards, animatic and locking the",
+      "animatic"
+    ],
+    "expect": ["2c11cc61aebc"]
+  },
+  {
+    "id": "ug-02", "type": "paraphrase", "step": "make",
+    "service": "ugc-photo-video",
+    "filters": {"kind":"video"},
+    "q": [
+      "When does a drawn 2D film fit better than cut-out or 3D?"
+    ],
+    "expect": ["7df7c7154203"]
+  },
+  {
+    "id": "ug-03", "type": "exact", "step": "make",
+    "service": "ugc-photo-video",
+    "filters": {"kind":"video"},
+    "q": [
+      "A mascot held across clips: a clip over about 15 seconds",
+      "drifts in colour and proportion"
+    ],
+    "expect": ["e9dc01fde19c"]
+  },
+  {
+    "id": "ug-04", "type": "none", "step": "make",
+    "service": "ugc-photo-video",
+    "filters": {"kind":"video"},
+    "q": [
+      "The presenter needs to say lines but we can avoid",
+      "synchronising lips by cutting away; how?"
+    ],
+    "expect": ["9ea9da64459d"]
+  },
+  {
+    "id": "ug-05", "type": "paraphrase", "step": "make",
+    "service": "ugc-photo-video",
+    "q": [
+      "The person talking must say an Arabic price; which route do",
+      "I take and how is it accepted?"
+    ],
+    "expect": ["9ea9da64459d"]
+  },
+  {
+    "id": "ug-06", "type": "exact", "step": "make",
+    "service": "ugc-photo-video",
+    "filters": {"kind":"video"},
+    "q": [
+      "Track and attach: feature lost at occlusion or blur, split",
+      "the shot and bridge by hand keys"
+    ],
+    "expect": ["0915744d3dbe"]
+  },
+  {
+    "id": "ug-07", "type": "exact", "step": "make",
+    "service": "ugc-photo-video",
+    "filters": {"kind":"video"},
+    "q": [
+      "Cut in the creator style: captions timed to the raw file",
+      "drift after the first jump cut"
+    ],
+    "expect": ["68243aa4726f"]
+  },
+  {
+    "id": "ug-08", "type": "paraphrase", "step": "make",
+    "service": "ugc-photo-video",
+    "q": [
+      "The film looks native but says nothing; how do I test if the",
+      "hook is a sentence?"
+    ],
+    "expect": ["68243aa4726f"]
+  },
+  {
+    "id": "ug-09", "type": "exact", "step": "make",
+    "service": "ugc-photo-video",
+    "q": [
+      "Ramadan: no person eats, drinks or smokes in a daytime scene"
+    ],
+    "expect": ["33d2ad386dc8"]
+  },
+  {
+    "id": "ug-10", "type": "none", "step": "make",
+    "service": "ugc-photo-video",
+    "q": [
+      "A scene shows someone sipping coffee at noon during the",
+      "fasting month; is that allowed?"
+    ],
+    "expect": ["33d2ad386dc8"]
+  },
+  {
+    "id": "ug-11", "type": "exact", "step": "make",
+    "service": "ugc-photo-video",
+    "filters": {"kind":"video"},
+    "q": [
+      "In which order do we work on a shot: stabilise, clean plate,",
+      "then enlarge?"
+    ],
+    "expect": ["5aa244b0c4e0"]
+  },
+  {
+    "id": "ug-12", "type": "none", "step": "make",
+    "service": "ugc-photo-video",
+    "q": [
+      "A swoosh sound on each transition makes the film feel cheap;",
+      "what is the limit?"
+    ],
+    "expect": ["250e6e04783a"]
+  },
+  {
+    "id": "ug-13", "type": "paraphrase", "step": "plan",
+    "service": "ugc-photo-video",
+    "q": [
+      "The client changed the film after sign-off; is that an edit",
+      "in place or a new version of the grade?"
+    ],
+    "expect": ["16cf89a0b7de"]
+  },
+  {
+    "id": "ug-14", "type": "exact", "step": "make",
+    "service": "ugc-photo-video",
+    "filters": {"kind":"photo"},
+    "q": [
+      "Fragrance and glass recipe: liquid, smoke and macro, with",
+      "the real bottle to the pixel"
+    ],
+    "expect": ["e1da9490c950"]
+  },
+  {
+    "id": "ug-15", "type": "exact", "step": "review",
+    "service": "ugc-photo-video",
+    "q": [
+      "Pre-hand-off check of the mix: loudness and true peak",
+      "measured on the export"
+    ],
+    "expect": ["2ae65f4e784e"]
+  },
+  {
+    "id": "ug-16", "type": "none", "step": "make",
+    "service": "ugc-photo-video",
+    "filters": {"kind":"video"},
+    "q": [
+      "We asked the bench to scale the clip up and add in-between",
+      "frames and it refused"
+    ],
+    "expect": ["6dd5a2f5597d"]
+  },
+  {
+    "id": "ug-17", "type": "exact", "step": "make",
+    "service": "ugc-photo-video",
+    "filters": {"kind":"video"},
+    "q": [
+      "The same room across shots: photographs cover one angle",
+      "only, use a slow push"
+    ],
+    "expect": ["420e0cab41e4"]
+  },
+  {
+    "id": "ug-18", "type": "paraphrase", "step": "make",
+    "service": "ugc-photo-video",
+    "q": [
+      "Which free local tools check size, rate, length and audio",
+      "levels of a made clip?"
+    ],
+    "expect": ["858bf7a51c23"]
+  },
+  {
+    "id": "ug-19", "type": "exact", "step": "make",
+    "service": "ugc-photo-video",
+    "filters": {"kind":"video"},
+    "q": [
+      "Film from a still: a face or hands in motion, reduce to a",
+      "blink or a breath"
+    ],
+    "expect": ["0bf1a7d4e7f3"]
+  },
+  {
+    "id": "ug-20", "type": "exact", "step": "make",
+    "service": "ugc-photo-video",
+    "filters": {"kind":"video"},
+    "q": [
+      "Crop arithmetic for phone footage: total scale up to 1.5",
+      "under a third crop"
+    ],
+    "expect": ["5b6bfd24ba8d"]
+  },
+  {
+    "id": "ug-21", "type": "exact", "step": "make",
+    "service": "ugc-photo-video",
+    "filters": {"kind":"video"},
+    "q": [
+      "Lighting looks: high key for skincare and clinic, low key",
+      "with a rim light for perfume"
+    ],
+    "expect": ["021de4bc8779"]
+  },
+  {
+    "id": "ug-22", "type": "paraphrase", "step": "make",
+    "service": "ugc-photo-video",
+    "q": [
+      "A healthcare brand wants a warm honest look; which light",
+      "ratio suits it?"
+    ],
+    "expect": ["021de4bc8779"]
+  },
+  {
+    "id": "ug-23", "type": "exact", "step": "review",
+    "service": "ugc-photo-video",
+    "q": [
+      "Plan review checklist: after is acyclic and the first wave",
+      "has an empty after"
+    ],
+    "expect": ["b0af5c2c4a79"]
+  },
+  {
+    "id": "ug-24", "type": "exact", "step": "make",
+    "service": "ugc-photo-video",
+    "filters": {"kind":"video"},
+    "q": [
+      "A film cut tightly to a licensed track: the track is first",
+      "and the voice sits in the gaps"
+    ],
+    "expect": ["493acbbe3254"]
+  },
+  {
+    "id": "ug-25", "type": "exact", "step": "make",
+    "service": "ugc-photo-video",
+    "filters": {"kind":"video"},
+    "q": [
+      "One source, many angles: count what the plan gives, shots",
+      "against minutes of footage"
+    ],
+    "expect": ["2faa8c260636"]
+  },
+  {
+    "id": "ug-26", "type": "none", "step": "make",
+    "service": "ugc-photo-video",
+    "filters": {"kind":"video"},
+    "q": [
+      "Should a simple tint and contrast move for one film be saved",
+      "as a lookup table?"
+    ],
+    "expect": ["8efdaf588603"]
+  },
+  {
+    "id": "ug-27", "type": "none", "step": "make",
+    "service": "ugc-photo-video",
+    "q": [
+      "A vendor returns a finished shot; what do we check before we",
+      "look at it?"
+    ],
+    "expect": ["0d32d4ac05b7"]
+  },
+  {
+    "id": "ug-28", "type": "exact", "step": "make",
+    "service": "ugc-photo-video",
+    "q": [
+      "A leaked or uploaded voice recording put on a free site to",
+      "test"
+    ],
+    "expect": ["8259dcc88074"]
+  },
+  {
+    "id": "wb-01", "type": "exact", "step": "make",
+    "service": "website",
+    "filters": {"kind":"website"},
+    "q": [
+      "Card sorting and tree testing: when visitors cannot find a",
+      "service or page in the menu"
+    ],
+    "expect": ["596989f89848"]
+  },
+  {
+    "id": "wb-02", "type": "paraphrase", "step": "make",
+    "service": "website",
+    "filters": {"kind":"website"},
+    "q": [
+      "How do I make an element reveal as it scrolls into view",
+      "using only style rules?"
+    ],
+    "expect": ["654e3db6d1cc"]
+  },
+  {
+    "id": "wb-03", "type": "paraphrase", "step": "make",
+    "service": "website",
+    "q": [
+      "How can a reading progress bar follow the page without",
+      "JavaScript?"
+    ],
+    "expect": ["654e3db6d1cc"]
+  },
+  {
+    "id": "wb-04", "type": "exact", "step": "make",
+    "service": "website",
+    "filters": {"kind":"website"},
+    "q": [
+      "What a store platform choice does not fix: LCP, INP and CLS",
+      "thresholds"
+    ],
+    "expect": ["8dc4a339be8d"]
+  },
+  {
+    "id": "wb-05", "type": "none", "step": "make",
+    "service": "website",
+    "filters": {"kind":"website"},
+    "q": [
+      "On a phone what should the first screen carry, and how many",
+      "main buttons per view?"
+    ],
+    "expect": ["801193694149"]
+  },
+  {
+    "id": "wb-06", "type": "paraphrase", "step": "make",
+    "service": "website",
+    "q": [
+      "What must the first screen on a small phone show before the",
+      "visitor scrolls?"
+    ],
+    "expect": ["801193694149"]
+  },
+  {
+    "id": "wb-07", "type": "exact", "step": "make",
+    "service": "website",
+    "filters": {"kind":"website"},
+    "q": [
+      "DESIGN.md: keeping it true, the identity decision is the one",
+      "source"
+    ],
+    "expect": ["d9b2f9cb5afe"]
+  },
+  {
+    "id": "wb-08", "type": "exact", "step": "review",
+    "service": "website",
+    "filters": {"kind":"website"},
+    "q": [
+      "Design review checklist: the idea is written in one sentence",
+      "and a fresh agent said it back"
+    ],
+    "expect": ["cf2a771efb88"]
+  },
+  {
+    "id": "wb-09", "type": "paraphrase", "step": "review",
+    "service": "website",
+    "q": [
+      "How do we prove a homepage concept is clear without",
+      "explaining it to the reviewer?"
+    ],
+    "expect": ["cf2a771efb88"]
+  },
+  {
+    "id": "wb-10", "type": "exact", "step": "make",
+    "service": "website",
+    "filters": {"kind":"website"},
+    "q": [
+      "AI-assisted design workflow: three homepage structures from",
+      "the brief and removing an unsupported claim"
+    ],
+    "expect": ["7cec64a0b835"]
+  },
+  {
+    "id": "wb-11", "type": "none", "step": "make",
+    "service": "website",
+    "filters": {"kind":"website"},
+    "q": [
+      "Which CMS suits a showcase site that needs live preview and",
+      "two languages?"
+    ],
+    "expect": ["22fa020a2e18"]
+  },
+  {
+    "id": "wb-12", "type": "paraphrase", "step": "make",
+    "service": "website",
+    "q": [
+      "Which headless editor should hold English and Arabic fields",
+      "for a fresh showcase site?"
+    ],
+    "expect": ["22fa020a2e18"]
+  },
+  {
+    "id": "wb-13", "type": "exact", "step": "make",
+    "service": "website",
+    "filters": {"kind":"website"},
+    "q": [
+      "Performance budget: record routes covered and the device",
+      "class and network profile"
+    ],
+    "expect": ["cd692bb688c0"]
+  },
+  {
+    "id": "wb-14", "type": "paraphrase", "step": "make",
+    "service": "website",
+    "filters": {"kind":"website"},
+    "q": [
+      "Is a thirty kilobyte budget fair for a shop with a product",
+      "configurator?"
+    ],
+    "expect": ["4727a27bb733"]
+  },
+  {
+    "id": "wb-15", "type": "exact", "step": "make",
+    "service": "website",
+    "filters": {"kind":"website"},
+    "q": [
+      "Heavy 3D hero starter: replace the poster and set MODEL to a",
+      "meshopt KTX2 glb"
+    ],
+    "expect": ["e16ab29ee022"]
+  },
+  {
+    "id": "wb-16", "type": "exact", "step": "plan",
+    "service": "website",
+    "filters": {"kind":"website"},
+    "q": [
+      "From a short brief to a finished site: write the site-spec",
+      "after the hero proved the idea"
+    ],
+    "expect": ["58c2318a6d6e"]
+  },
+  {
+    "id": "wb-17", "type": "none", "step": "make",
+    "service": "website",
+    "filters": {"kind":"website"},
+    "q": [
+      "What should sit above the fold on a product page according",
+      "to real customer queries?"
+    ],
+    "expect": ["4290002a85b7"]
+  },
+  {
+    "id": "wb-18", "type": "paraphrase", "step": "make",
+    "service": "website",
+    "filters": {"kind":"website"},
+    "q": [
+      "Quote page where only a small share of leads become jobs;",
+      "how was the form shortened in the example?"
+    ],
+    "expect": ["d3cf19a7d9fe"]
+  },
+  {
+    "id": "wb-19", "type": "exact", "step": "make",
+    "service": "website",
+    "filters": {"kind":"website"},
+    "q": [
+      "Measure speed with sitespeed in the sandbox: mobile and",
+      "desktop views"
+    ],
+    "expect": ["7f025749f9a7"]
+  },
+  {
+    "id": "wb-20", "type": "exact", "step": "make",
+    "service": "website",
+    "filters": {"kind":"website"},
+    "q": [
+      "Reading a trace: frames over 16.66 ms and forced reflow",
+      "after a layout read"
+    ],
+    "expect": ["f6b539398125"]
+  },
+  {
+    "id": "wb-21", "type": "exact", "step": "make",
+    "service": "website",
+    "filters": {"kind":"website"},
+    "q": [
+      "Client already runs Webflow, Framer, Wix or Squarespace:",
+      "site builders and commerce platforms"
+    ],
+    "expect": ["38ce9688a173"]
+  },
+  {
+    "id": "wb-22", "type": "paraphrase", "step": "make",
+    "service": "website",
+    "filters": {"kind":"website"},
+    "q": [
+      "Which proof does a company need to register a commercial",
+      "second-level UAE domain?"
+    ],
+    "expect": ["db10c99d65dc"]
+  },
+  {
+    "id": "wb-23", "type": "paraphrase", "step": "make",
+    "service": "website",
+    "q": [
+      "Who may register a second-level .ae name without proof?"
+    ],
+    "expect": ["db10c99d65dc"]
+  },
+  {
+    "id": "wb-24", "type": "exact", "step": "make",
+    "service": "website",
+    "filters": {"kind":"website"},
+    "q": [
+      "Guidelines as tokens or as a PDF for a brand build"
+    ],
+    "expect": ["f0fc408399d7"]
+  },
+  {
+    "id": "wb-25", "type": "exact", "step": "make",
+    "service": "website",
+    "filters": {"kind":"website"},
+    "q": [
+      "Hero glass starter rules: exact dependency versions, native",
+      "scroll, reduced motion one composed frame"
+    ],
+    "expect": ["952da8b9f361"]
+  },
+  {
+    "id": "wb-26", "type": "exact", "step": "make",
+    "service": "website",
+    "filters": {"kind":"website"},
+    "q": [
+      "B2B software demo funnel example: request to booked and",
+      "booked to held leaks"
+    ],
+    "expect": ["f58d71ba549c"]
+  },
+  {
+    "id": "wb-27", "type": "none", "step": "make",
+    "service": "website",
+    "filters": {"kind":"website"},
+    "q": [
+      "Where do I paste the commands to start the local dev server",
+      "and take 375 and 1440 screenshots of the starter?"
+    ],
+    "expect": ["9983ba8e8d70"]
+  },
+  {
+    "id": "wb-28", "type": "none", "step": "make",
+    "service": "website",
+    "q": [
+      "Free tier of the edge worker platform: how many daily",
+      "requests?"
+    ],
+    "expect": ["ec2206b292af"]
+  }
+]

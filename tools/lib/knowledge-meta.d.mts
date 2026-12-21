@@ -12,3 +12,7 @@ export function labelOf(meta: Meta, headPath?: string[]): string;
 export function passes(meta: Meta, f?: Filter): boolean;
 export function filterOf(o?: { service?: string | string[]; kind?: string;
   channel?: string; asset?: string }): Filter;
+export function channelOf(text: string): string | undefined;
+export function assetOf(text: string): string | undefined;
+export function scopeFor(o: { services?: string[]; artifact?: string;
+  step?: string }): Filter | undefined;

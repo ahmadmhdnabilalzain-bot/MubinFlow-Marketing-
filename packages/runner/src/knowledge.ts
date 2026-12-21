@@ -11,6 +11,8 @@ import { INDEX_DIR, indexPath } from "../../../tools/lib/knowledge-index.mjs";
 import { passes, type Filter, type Meta }
   from "../../../tools/lib/knowledge-meta.mjs";
 import { corpusLookup } from "../../../tools/lib/retrieval-corpus.mjs";
+import { CANDIDATES, rerankHits, type RerankInfo }
+  from "../../../tools/lib/rerank-client.mjs";
 import type { AgentPack } from "./definition";
 
 /** The pack that holds the agent's own role file. */
@@ -108,8 +110,14 @@ export class Knowledge {
   readonly hits_ = new Set<string>();
   private readonly secs = new Map<string, string>();
   private scope: Filter | undefined;
+  private readonly cache: Map<string, number>;
+  /** Whether the searches were reranked, and why not when they were
+   * not (kept on the step's record, never silent). */
+  rerank: RerankInfo | undefined;
 
-  constructor(root: string, packs: AgentPack[], roleBody: string) {
+  constructor(root: string, packs: AgentPack[], roleBody: string,
+    rerankCache: Map<string, number> = new Map()) {
+    this.cache = rerankCache;
     const docs = packs.flatMap((p) => {
       const k = `${root}\u0000${p.dir}`;
       const got = CACHE.get(k) ?? labelled(root, packSections(root, p));
@@ -166,16 +174,16 @@ export class Knowledge {
     return this.docs.filter((d) => d.path.startsWith(`${ROLE_PACK}/`));
   }
 
-  /** The `limit` best sections for a question, as text for the model:
-   * path, lines, heading, and the best lines of the three best. */
-  search(query: string, pack?: string, limit = 5): string {
+  private pick(query: string, pack: string | undefined, n: number) {
     const where = pack ? this.docs.filter((d) => d.path
       .startsWith(`${pack}/`)) : this.docs;
     if (pack && where.length === 0) {
       throw new KnowledgeRefusal(`no such skill: ${pack}`);
     }
-    const hits = (pack ? new Bm25(where) : this.bm).search(query,
-      Math.min(Math.max(limit, 1), 8), this.keep);
+    return (pack ? new Bm25(where) : this.bm).search(query, n, this.keep);
+  }
+
+  private render(hits: { doc: Section }[], query: string): string {
     if (hits.length === 0) return "(no section matches; try other words)";
     return hits.map((h, i) => {
       this.seen(h.doc);
@@ -183,6 +191,25 @@ export class Knowledge {
         + `${h.doc.heading ? ` | ${h.doc.heading}` : ""}`;
       return i < 3 ? `${head}\n${excerpt(h.doc, query)}` : head;
     }).join("\n\n");
+  }
+
+  /** The `limit` best sections for a question, as text for the model:
+   * path, lines, heading, and the best lines of the three best. */
+  search(query: string, pack?: string, limit = 5): string {
+    return this.render(this.pick(query, pack, Math.min(Math.max(limit, 1),
+      8)), query);
+  }
+
+  /** The same, with the best 30 put in the reranker's order when its
+   * runtime is present; where it is not, or it fails, the filtered BM25
+   * order stands and `rerank` says why. */
+  async searchRanked(query: string, pack?: string, limit = 5):
+    Promise<string> {
+    const n = Math.min(Math.max(limit, 1), 8);
+    const top = this.pick(query, pack, CANDIDATES);
+    const r = await rerankHits(query, top, { cache: this.cache });
+    this.rerank = r.rerank;
+    return this.render(r.hits.slice(0, n), query);
   }
 }
 
