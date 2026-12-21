@@ -455,11 +455,11 @@
  {
   "id": "4xf",
   "class": "rule",
-  "grade": "full",
+  "grade": "enforced",
   "evidence": [
    "tools/gemini-leak.test.mjs",
    "tools/no-gemini-arabic.test.mjs"
   ],
-  "why": "no key in code; every Gemini call goes through the door that refuses Arabic"
+  "why": "no key in code; Gemini calls go through the Arabic door"
  }
 ]
