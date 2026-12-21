@@ -116,20 +116,7 @@ References it is judged beside: granola.ai, baseten.co, voiceflow.com,
   onemedical.com, asktia.com, parsleyhealth.com, mavenclinic.com, nm.org,
   compass.com, agentfrank.ae, c2montreal.com, awwwards.com/sites/bbf,
   awwwards.com/sites/offfforum,
-  awwwards.com/sites/susie-jay-a-journey-of-love, horizonx, @zumadubai,
-  @arabianteahouse, @alfanarrestaurant, @alsafadirestaurants,
-  @pizzaexpressuae, @emaar, @nakheelofficial, @binghatti, @propertyfinder,
-  @allsoppandallsopp, @mediclinicme, @aster_hospital, @medcareae, @cosmesurge,
-  @clevelandclinicabudhabi, @tipsandtoesme, @pastelssalon, @story92.dubai,
-  @sistersbl, @sephoramiddleeast, @binousgym_, @1rebel_uae, @gymnation_me,
-  @reformathletica, @fitrepublikae, @bambah, @bloomingdalesme, @ounass,
-  @thedubaimall, @ikeauae, @jumeirah, @atlantisthepalm, @oothepalm,
-  @addresshotels, @armanihoteldxb, @zigwheels_uae, @lexusuae, @dubicars,
-  @gocarswitch, @alfuttaim, @gems_education, @taaleemuae, @jessdubaischool,
-  @audubai, @ausharjah, @virtuzone, @meydanfreezone, @shuraabusinesssetup,
-  @creativezonedxb, @kpmglowergulf, @altamimicompany, @galadarilaw,
-  @unitedadvocates, @askthelawdubaiuae, @raalc_group, @rakadvocates,
-  @dr.ahmedalmheiri.law, @lawyer.alzaabi, @whitehouseadvocates.
+  awwwards.com/sites/susie-jay-a-journey-of-love, horizonx.
 ```
 
 ## The creative director's rubric
@@ -166,10 +153,8 @@ copy, art direction).
 
 ## Reference sites
 
-107 references are judged beside a page, in 15 sectors (automotive,
-beauty-salons, consultancy, consumer, education, events, fashion-jewellery,
-fitness-wellness, food-drink, hardware, health, hotels-hospitality, law,
-property, software). Read only your job's sector in the [reference
-notes](reference-notes.md), and for video the owner films; every reference
-there is studied, never a favourite few.
+48 references are judged beside a page, in 8 sectors (consumer, events,
+food-drink, hardware, health, law, property, software). Read only your job's
+sector in the [reference notes](reference-notes.md), and for video the owner
+films; every reference there is studied, never a favourite few.
 

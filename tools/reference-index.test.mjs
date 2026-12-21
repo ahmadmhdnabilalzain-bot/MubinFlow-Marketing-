@@ -150,7 +150,7 @@ test('an aspect returns the pictures of that aspect only', () => {
 });
 
 test('a sector with no entry of the kind is empty, not everything', () => {
-  const r = referencesFor({ kind: 'page', sector: 'logistics' }, raw);
+  const r = referencesFor({ kind: 'page', sector: 'automotive' }, raw);
   assert.equal(r.sectorKnown, true);
   assert.deepEqual(r.ids, []);
 });

@@ -6,7 +6,9 @@ measured.
 
 ## What was upgraded (from git)
 
-100 commits touched the pool's map, scope, cards or door in the last day:
+76 commits touched the pool's map, scope, cards or door in the last day:
+- Fix suite 3b: web segment under cap, rival references with sectors, 250-line
+  limit, option-keep, UAE-only evidence text
 - Regenerate pool ingests after the merge
 - Serve the pace and export reviews to social content as well
 - Adopt pace review, export review and transition timings
@@ -19,14 +21,12 @@ measured.
 - Split the proposal step: proposal-draft (scope) then costed proposal after
   cost-model
 - Regenerate after gap-cursors and gap-ban-fit-a
-- Adopt three external skills so leadership, operations and performance hold
-  one (4ev)
 
-Ingest journal: 17 ingests on 2026-12-20, 2026-12-21.
+Ingest journal: 20 ingests on 2026-12-20, 2026-12-21.
 
 ## What it includes
 
-2779 sources, 16894 KB.
+2779 sources, 16863 KB.
 
 | segment | sources | size |
 | --- | --- | --- |
@@ -34,7 +34,7 @@ Ingest journal: 17 ingests on 2026-12-20, 2026-12-21.
 | craft | 1472 | 9743 KB |
 | taste | 40 | 125 KB |
 | studies | 983 | 5370 KB |
-| review-bar | 222 | 1235 KB |
+| review-bar | 222 | 1205 KB |
 | order-steps | 36 | 233 KB |
 
 - rules: Ban lists, standards and owner rules binding every output
@@ -46,10 +46,10 @@ Ingest journal: 17 ingests on 2026-12-20, 2026-12-21.
 
 ## Common knowledge copied into it
 
-1776 sources (10561 KB) are common to every service and copied into this one;
+1776 sources (10530 KB) are common to every service and copied into this one;
 810 (5067 KB) are shared with some services; 193 (1283 KB) are this service's
 own.
-- docs/standards/judge-standards.md (161 KB)
+- docs/standards/judge-standards.md (146 KB)
 - skills/measurement/sources.md (124 KB)
 - skills/compliance/sources.md (101 KB)
 - skills/copywriter/sources.md (73 KB)

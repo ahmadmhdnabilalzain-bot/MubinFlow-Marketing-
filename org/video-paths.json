@@ -287,6 +287,11 @@
    "why": "names a contact sheet file; a model reads the note"
   },
   {
+   "path": "tools/lib/export-probe.mjs",
+   "status": "not-claude",
+   "why": "reads one frame header from a made export to check its encoding; no model call"
+  },
+  {
    "path": "tools/lib/live-ours.mjs",
    "status": "notes",
    "why": "code facts; the judge gets the film note"
@@ -295,6 +300,11 @@
    "path": "tools/lib/motion-crops.mjs",
    "status": "notes",
    "why": "crop of an Arabic caption only (4na)"
+  },
+  {
+   "path": "tools/lib/pace-review.mjs",
+   "status": "not-claude",
+   "why": "measures the changed share between frames of a film in code; no model call"
   },
   {
    "path": "tools/lib/shaders-beat.mjs",
