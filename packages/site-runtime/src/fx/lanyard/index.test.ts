@@ -8,14 +8,14 @@ const DESK: Env = { reducedMotion: false, coarsePointer: false,
 const T = { name: "Omar", role: "Chef", org: "Al Ain Kitchen" };
 
 describe("planLanyard", () => {
-  it("runs live on a desktop with WebAssembly", () => {
-    const p = planLanyard(DESK, { text: T }, true);
+  it("runs live on a desktop", () => {
+    const p = planLanyard(DESK, { text: T });
     expect(p.form).toBe("live");
     expect(p.rig.links).toBe(6);
   });
   it("gives a phone a shorter chain", () => {
     const p = planLanyard({ ...DESK, coarsePointer: true, width: 390 },
-      { text: T }, true);
+      { text: T });
     expect(p.form).toBe("live");
     expect(p.rig.links).toBe(4);
   });
@@ -24,11 +24,11 @@ describe("planLanyard", () => {
     ["data saver", { saveData: true }],
     ["low memory", { lowMemory: true }],
   ])("keeps the still image for %s", (reason, over) => {
-    const p = planLanyard({ ...DESK, ...over }, { text: T }, true);
+    const p = planLanyard({ ...DESK, ...over }, { text: T });
     expect(p).toMatchObject({ form: "still", reason });
   });
-  it("keeps the still image when WebAssembly is missing", () => {
-    expect(planLanyard(DESK, { text: T }, false).form).toBe("still");
+  it("needs no WebAssembly: the solver is plain code", () => {
+    expect(planLanyard(DESK, { text: T }).form).toBe("live");
   });
 });
 

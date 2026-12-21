@@ -60,3 +60,18 @@ the run only)
 
 Spend: USD 0. No fal call; no model step.
 Rows closed (for the lead): t13.
+
+FIX-STUDIO-RENDERED live run, 2026-12-21 (family registered)
+- Through the real renderer (Chromium page, real fonts, the stand-in
+  backdrop assets/standin/scene.webm; real media was blocked, below).
+- Script: packages/studio/scripts/prove-families.ts, run with tsx from
+  packages/studio. Counts and bytes only; no visual judgement (4tr).
+- ripple water: old vs new 80.8, last vs new 0.0, 11/16 window frames are neither picture
+- liquid spill: old vs new 80.8, last vs new 0.0, 12/18 window frames are neither picture
+- slices rows: old vs new 80.8, last vs new 0.0, 5/12 window frames are neither picture
+- slices columns arabic: old vs new 80.8, last vs new 0.0, 5/12 window frames are neither picture
+- iris open: old vs new 80.8, last vs new 0.0, 5/14 window frames are neither picture
+- iris close: old vs new 80.8, last vs new 0.0, 5/14 window frames are neither picture
+- checker wave: old vs new 80.8, last vs new 0.0, 4/14 window frames are neither picture
+- checker board: old vs new 80.8, last vs new 0.0, 9/14 window frames are neither picture
+Spend: USD 0.

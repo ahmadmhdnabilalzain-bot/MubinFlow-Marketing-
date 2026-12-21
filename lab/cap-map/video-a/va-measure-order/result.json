@@ -1,0 +1,70 @@
+{
+  "faces": 1,
+  "sync": [
+    {
+      "version": 1,
+      "fps": 24,
+      "frames": 97,
+      "faceFrames": 97,
+      "faceShare": 1,
+      "audio": {
+        "present": true,
+        "peakDb": -5.320019114017056
+      },
+      "mouthSpread": 0.20202772448543296,
+      "correlationAtZero": -0.17314190728807838,
+      "bestOffsetMs": 506.7223200069706,
+      "bestCorrelation": 0.048601965900486495,
+      "file": "shot1-speaks.mp4",
+      "verdict": "fail",
+      "reason": "mouth does not follow: best offset 507 ms, correlation 0.05"
+    },
+    {
+      "version": 1,
+      "fps": 24,
+      "frames": 97,
+      "faceFrames": 97,
+      "faceShare": 1,
+      "audio": {
+        "present": true,
+        "peakDb": -5.45822642336534
+      },
+      "mouthSpread": 0.2297480285715199,
+      "correlationAtZero": -0.24664475581759499,
+      "bestOffsetMs": 468.7546548568045,
+      "bestCorrelation": 0.3979545507141864,
+      "file": "shot2-same-face.mp4",
+      "verdict": "fail",
+      "reason": "mouth does not follow: best offset 469 ms, correlation 0.40"
+    }
+  ],
+  "face": {
+    "reference": "va-measure-order/speaker-ref.png",
+    "threshold": 0.637,
+    "shots": [
+      {
+        "index": 0,
+        "file": "shot1-speaks.mp4",
+        "start": 0,
+        "end": 4.042,
+        "sampled": 7,
+        "withFace": 7,
+        "median": 0.225,
+        "worst": 0.2411,
+        "verdict": "pass"
+      },
+      {
+        "index": 1,
+        "file": "shot2-same-face.mp4",
+        "start": 0,
+        "end": 4.042,
+        "sampled": 7,
+        "withFace": 7,
+        "median": 0.2313,
+        "worst": 0.4099,
+        "verdict": "pass"
+      }
+    ],
+    "verdict": "pass"
+  }
+}

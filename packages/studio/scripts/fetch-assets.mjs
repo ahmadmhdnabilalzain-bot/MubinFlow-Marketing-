@@ -134,6 +134,11 @@ function media() {
   fs.writeFileSync(path.join(dir, 'SOURCES.txt'),
     `licensed: ${real.join(', ') || 'none'}\n`
     + 'all other files here are neutral stand-ins made by FFmpeg\n');
+  // CI must test the real media, never a quiet stand-in
+  if (process.env.CI && real.length < MEDIA.length) {
+    const lost = MEDIA.map((m) => m[0]).filter((o) => !real.includes(o));
+    throw new Error(`CI: media not fetched: ${lost.join(', ')}`);
+  }
 }
 
 fs.mkdirSync(tmp, { recursive: true });

@@ -29,8 +29,7 @@ export const ADAPTERS = {
   'scene-events': ['stage/drive.ts', 'sceneEvents'],
   'scene-variables': ['stage/drive.ts', 'sceneVariables'],
   // the fx group (W-CAPC-WIRE): one block a folder of site-runtime/fx;
-  // electric, path-scrub, text-glyph (ui-bans) and lanyard (size) are
-  // held out; see FX_HELD_OUT
+  // electric and text-glyph (ui-bans) are held out; see FX_HELD_OUT
   'bg-liquid': ['fx/backgrounds.ts', 'bgLiquid'],
   'bg-retro': ['fx/backgrounds.ts', 'bgRetro'],
   'cursor-image': ['fx/cursor.ts', 'cursorImage'],
@@ -38,7 +37,9 @@ export const ADAPTERS = {
   'globe': ['fx/globe.ts', 'globe'],
   'glow-surfaces': ['fx/glow.ts', 'glowSurfaces'],
   'micro-tactile': ['fx/micro.ts', 'microTactile'],
+  'lanyard': ['fx/lanyard.ts', 'lanyard'],
   'nav-fx': ['fx/nav.ts', 'navFx'],
+  'path-scrub': ['fx/pathscrub.ts', 'pathScrub'],
   'paper-fx': ['fx/paper.ts', 'paperFx'],
   'site-utils': ['fx/utils.ts', 'siteUtils'],
   'text-cycle': ['fx/text.ts', 'textCycle'],
@@ -66,9 +67,6 @@ export const ADAPTERS = {
  * why; a test fails if one reaches a catalogue, skill or pool segment. */
 export const FX_HELD_OUT = {
   'electric': 'glowing neon border and lightning (ui-bans 4sd s2)',
-  'path-scrub': 'needs a hand-coded inline SVG path over 28 px (4sf)',
-  'lanyard': 'its physics engine is 1.6 MB gzip; the page runtime may '
-    + 'carry 450 KB (LIMITS.runtime)',
   'text-glyph': 'gradient sheen text and neon glitch (4se C); the '
     + 'draw-on needs an outline SVG path (4sf)',
 };
@@ -98,6 +96,11 @@ export const HINTS = {
     + '<div class=fx-body>',
   'globe': 'draws the UAE globe behind a caption; give the mount a '
     + 'height (min-height)',
+  'lanyard': 'the first three children are the badge\'s name, role and '
+    + 'company; give the mount a height (min-height 420px or more)',
+  'path-scrub': 'the mount\'s children are the milestones, top to '
+    + 'bottom; a line is drawn through them as the visitor scrolls; '
+    + 'draw no <svg> of your own',
   'micro-tactile': 'the mount\'s text is the button\'s label; href is a '
     + 'page of this order that a confirmed press opens',
   'nav-fx': 'the mount is the <nav>; its <a> links are the items',

@@ -55,7 +55,8 @@ export const RULES = [
   S(['packages/ui-library/src/samples-ar.ts',
     'packages/ui-library/src/samples.ts',
     'packages/ui-library/src/elements/index-views/sample.ts',
-    'packages/ui-library/src/elements/forms/words.ts'],
+    'packages/ui-library/src/elements/forms/words.ts',
+    'packages/ui-library/src/elements/kit-words.ts'],
   'ui-library sample files: invented demo text no client page reads '
     + '(tools/arabic-site-samples.test.mjs)'),
   M('packages/signup/src/terms-plain.ts',

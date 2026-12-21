@@ -87,6 +87,25 @@ export function filmRefusal(film) {
   return out;
 }
 
+/** The film ask a reel's `dialogue` step stands for when the order
+ * names the client's speaker: one spoken shot, one line, the speaker's
+ * own voice. `undefined` when the dialogue names no speaker. */
+export function dialogueFilm(d) {
+  if (!d || typeof d !== 'object' || d.speaker === undefined) {
+    return undefined;
+  }
+  return { speaker: d.speaker, shots: [{ scene: str(d.scene) ? d.scene
+    : 'The speaker talks to the camera', line: d.line }] };
+}
+
+/** The reasons a dialogue's speaker cannot be used; [] when it can or
+ * when none is named. Free. */
+export function dialogueRefusal(d) {
+  const film = dialogueFilm(d);
+  if (!film) return [];
+  return filmRefusal(film).map((x) => `dialogue: ${x}`);
+}
+
 /** Seconds a spoken shot is asked for, from the measured voice: the
  * voice, a short pad, and never below the shot's own seconds. */
 export const fitSeconds = (voiceSeconds, asked = 0) => Math.min(

@@ -7,7 +7,7 @@
 import path from 'node:path';
 import { filmFacts } from './seat-eyes.mjs';
 import { CANVAS, motionRefusal, renderMotion } from './social-motion.mjs';
-import { filmRefusal } from './social-genfilm-plan.mjs';
+import { dialogueFilm, filmRefusal } from './social-genfilm-plan.mjs';
 
 export const REAL = { refusal: motionRefusal, render: renderMotion };
 
@@ -46,13 +46,35 @@ export async function makeFilm({ w, plate, id, dir, mp = REAL, gen }) {
     : { error: 'the generated film has no door on this host' };
   const r = await mp.render({ motion: w.motion, plate, id, dir });
   if (!r.ok) return { error: r.message };
+  const say = await spokenTake({ w, plate, id, dir, gen,
+    record: r.more?.record?.dialogue });
   return { file: path.basename(r.film),
     contactSheet: path.basename(r.sheet), lengthMs: r.measures.lengthMs,
     frames: r.measures.framesWritten, width: CANVAS.width,
     height: CANVAS.height, frameTimesMs: r.frames, uses: usesOf(w.motion),
-    ...(r.more?.files.length ? { more: r.more.files } : {}),
-    ...(Object.keys(r.more?.record ?? {}).length
-      ? { steps: r.more.record } : {}) };
+    ...(r.more?.files.length || say.files.length
+      ? { more: [...(r.more?.files ?? []), ...say.files] } : {}),
+    ...(Object.keys(r.more?.record ?? {}).length || say.record
+      ? { steps: { ...(r.more?.record ?? {}),
+        ...(say.record ? { dialogue: say.record } : {}) } } : {}) };
+}
+
+/** The spoken take a reel's `dialogue` step asks for when it names a
+ * speaker (cm-vb-dialogue-shot): made by the generated film's doors
+ * (speaker picture, the voice, one shot whose mouth follows it, the
+ * mouth and face measures), kept beside the reel as `<id>-dialogue.mp4`.
+ * No speaker, no door: the fitted plan stays as it was. */
+async function spokenTake({ w, plate, id, dir, gen, record }) {
+  const film = dialogueFilm(w.motion.dialogue);
+  if (!film) return { files: [], record: undefined };
+  const base = { ...(record ?? {}), planned: true };
+  if (!gen) return { files: [], record: { ...base, made: {
+    error: 'the generated film has no door on this host' } } };
+  const got = await gen({ w: { film }, plate, id: `${id}-dialogue`,
+    dir });
+  if (got.error) return { files: [], record: { ...base,
+    made: { error: got.error } } };
+  return { files: [got.file], record: { ...base, made: got } };
 }
 
 /** What the seat is given of a film: its path and measured figures,

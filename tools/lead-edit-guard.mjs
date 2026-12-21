@@ -1,9 +1,10 @@
 // LEDGER 4bw: the lead builds nothing; workers do, in sub-sessions.
 // A PreToolUse hook (.claude/settings.json) runs this on every Edit,
 // Write and NotebookEdit. A session on a named branch that is not a
-// worker branch (claude/w-*,
-// claude/gu-*, claude/fix-*) is the lead: it may edit LEDGER.md,
-// HANDOVER.md and briefs only. A worker is told apart by its branch
+// worker branch (claude/w-*, claude/gu-*,
+// claude/fix-*, claude/cap-*, claude/rows-*, claude/gap-*) is the
+// lead: it may edit LEDGER.md, HANDOVER.md and briefs only. A
+// worker is told apart by its branch
 // or by MF_ROLE=worker; a detached head is never the lead. A call made
 // inside a subagent carries `agent_id` in the hook input: the lead's
 // in-session subagents are workers, whatever branch they share. A
@@ -15,7 +16,7 @@ import path from 'node:path';
 export const LEAD_MAY_EDIT = [
   /^LEDGER\.md$/, /^HANDOVER\.md$/, /^docs\/briefs\/[^/]+\.md$/,
 ];
-export const WORKER_BRANCH = /^claude\/(w|gu|fix|cap|rows)-/;
+export const WORKER_BRANCH = /^claude\/(w|gu|fix|cap|rows|gap)-/;
 
 /** The refusal for an edit of `file`, or null when it is allowed. */
 export function leadEditRefusal({ file, root, branch, role, agentId }) {

@@ -4,7 +4,7 @@
     "WEB_BLOCKS of each package. Do not edit. Text fields are",
     "lists of lines: join them with a space."
   ],
-  "count": 71,
+  "count": 73,
   "blocks": [
     {
       "id": "alpha-loop",
@@ -1554,6 +1554,56 @@
       ]
     },
     {
+      "id": "lanyard",
+      "package": "@payroll/marketing-site-runtime",
+      "family": "interact",
+      "kind": "mount",
+      "mount": "mountLanyard",
+      "what": [
+        "A name badge hanging on a rope; the visitor can grab it,",
+        "throw it and watch it swing to rest. The first three",
+        "lines of the mount are its name, role and company."
+      ],
+      "props": {
+        "type": "object",
+        "properties": {
+          "links": {
+            "type": "integer",
+            "default": 6,
+            "minimum": 3,
+            "maximum": 10
+          },
+          "length": {
+            "type": "number",
+            "default": 1.2,
+            "minimum": 0.6,
+            "maximum": 2
+          }
+        },
+        "additionalProperties": false
+      },
+      "budget": {
+        "gzipBytes": 9000,
+        "frameMs": 16
+      },
+      "reducedMotion": [
+        "One posed badge on its rope; nothing moves."
+      ],
+      "rtl": {
+        "supported": true,
+        "how": [
+          "The badge hangs centred; its words follow the page",
+          "direction."
+        ]
+      },
+      "fallback": [
+        "The three lines as plain text."
+      ],
+      "needs": [
+        "none"
+      ]
+    },
+    {
       "id": "layer-stack",
       "package": "@payroll/marketing-layer-stack",
       "family": "layers",
@@ -2123,6 +2173,56 @@
       ],
       "needs": [
         "font"
+      ]
+    },
+    {
+      "id": "path-scrub",
+      "package": "@payroll/marketing-site-runtime",
+      "family": "scroll",
+      "kind": "mount",
+      "mount": "mountPathScrub",
+      "what": [
+        "A line drawn down the page, through the mount's children",
+        "taken as milestones, as the visitor scrolls, with a",
+        "marker carried along it."
+      ],
+      "props": {
+        "type": "object",
+        "properties": {
+          "colour": {
+            "type": "string",
+            "default": "#b8892e",
+            "pattern": "^#[0-9a-fA-F]{6}$",
+            "minLength": 7,
+            "maxLength": 7
+          },
+          "weight": {
+            "type": "number",
+            "default": 2,
+            "minimum": 1,
+            "maximum": 4
+          }
+        },
+        "additionalProperties": false
+      },
+      "budget": {
+        "gzipBytes": 4000,
+        "frameMs": 16
+      },
+      "reducedMotion": [
+        "The whole line is drawn and the marker rests at the end."
+      ],
+      "rtl": {
+        "supported": true,
+        "how": [
+          "The line starts on the right and mirrors."
+        ]
+      },
+      "fallback": [
+        "The children as a plain list."
+      ],
+      "needs": [
+        "none"
       ]
     },
     {

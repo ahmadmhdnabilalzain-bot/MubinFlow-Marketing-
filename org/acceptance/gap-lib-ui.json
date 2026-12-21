@@ -1,0 +1,22 @@
+{
+  "unit": "GAP-LIB-UI",
+  "branch": "claude/gap-lib-ui",
+  "sha": "a97e91e7",
+  "date": "2026-12-21",
+  "ledger": [
+    "4vy"
+  ],
+  "checks": [
+    {
+      "cmd": "vitest kit.test.ts; node --test rival-gaps, element-library",
+      "output": "org/acceptance/runs/gap-lib-ui-tests.txt"
+    }
+  ],
+  "live": "docs/verification/gap-lib-ui/README.md",
+  "visual": true,
+  "review": "lead 2026-12-21: re-ran checks; merged; not judged (4tr)",
+  "gaps": [
+    "16 new families; orders cannot pick them until LIB-11"
+  ],
+  "status": "done"
+}

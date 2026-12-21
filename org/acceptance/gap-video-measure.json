@@ -1,0 +1,22 @@
+{
+  "unit": "GAP-VIDEO-MEASURE",
+  "branch": "claude/gap-video-measure",
+  "sha": "c4a5f669",
+  "date": "2026-12-21",
+  "ledger": [
+    "4vy"
+  ],
+  "checks": [
+    {
+      "cmd": "vitest sync-check; node --test rival-gaps",
+      "output": "org/acceptance/runs/gap-video-measure-tests.txt"
+    }
+  ],
+  "live": "docs/verification/va-measure-order.txt",
+  "visual": false,
+  "review": "lead 2026-12-21: re-ran checks; merged; USD 0 proof",
+  "gaps": [
+    "host needs libegl1 and libgles2 for the sync measure"
+  ],
+  "status": "done"
+}
