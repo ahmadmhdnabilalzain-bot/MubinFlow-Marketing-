@@ -73,7 +73,8 @@ export function earliestFirstDay(floor: string): string {
 export function firstDayFault(day: string, floor: string,
   paid: boolean): string | null {
   if (!/^\d{4}-\d{2}-\d{2}$/.test(day)
-    || Number.isNaN(Date.parse(`${day}T00:00:00Z`))) {
+    || Number.isNaN(Date.parse(`${day}T00:00:00Z`))
+    || addDays(day, 0) !== day) {
     return "Choose the first publishing day from the calendar.";
   }
   const first = earliestFirstDay(floor);
@@ -99,7 +100,9 @@ export function timeFor(platform: string, day: string, i: number,
     : WINDOWS[platform] ?? WINDOWS["instagram"]!;
   let t = i % 5 === 4 ? w[2]! : w[i % 2]!;
   const friday = new Date(`${day}T00:00:00Z`).getUTCDay() === 5;
-  if (friday && minutes(t) >= 600 && minutes(t) < 780) t = w[1]!;
+  const quiet = (x: string) => minutes(x) >= 600 && minutes(x) < 780;
+  if (friday && quiet(t)) t = [w[1]!, w[2]!, w[0]!, LAST_WINDOW]
+    .find((x) => !quiet(x))!;
   return t;
 }
 

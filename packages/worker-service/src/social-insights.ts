@@ -13,7 +13,10 @@ import type { Best } from "./social-calendar";
 import type { SchedulePorts } from "./schedule-core";
 
 export const INSIGHTS = "social-insights";
-type Row = { syncedOn: string; hours: Best; faults: Record<string, string> };
+type Row = { syncedOn: string; hours: Best;
+  faults: Record<string, string>;
+  /** Platforms read on `syncedOn` (a failed read counts: one a day). */
+  read?: string[] };
 
 /** What the sync needs: the orders, where each posts, Zernio's slots. */
 export interface InsightsPorts {
@@ -39,12 +42,17 @@ async function one(r: ServiceRecords, p: InsightsPorts, client: string,
   const key = client;
   const day = at.slice(0, 10);
   const was = await r.get<Row>(INSIGHTS, key);
-  if (was?.syncedOn === day) return null;
   const acct = await p.account(client, order);
   if (!acct) return null;
+  // a platform is read once a day for the client; an order on another
+  // platform than the first order's still gets its own read
+  const today = was?.syncedOn === day;
+  const done = today ? was.read ?? Object.keys(was.hours) : [];
+  const todo = acct.platforms.filter((x) => !done.includes(x));
+  if (today && todo.length === 0) return null;
   const hours: Best = { ...was?.hours };
-  const faults: Record<string, string> = {};
-  for (const platform of acct.platforms) {
+  const faults: Record<string, string> = today ? { ...was.faults } : {};
+  for (const platform of todo) {
     try {
       const h = bestHours(await p.bestTime(acct.profileId, platform));
       if (h.length) hours[platform] = h; else delete hours[platform];
@@ -52,7 +60,8 @@ async function one(r: ServiceRecords, p: InsightsPorts, client: string,
       faults[platform] = String((x as Error).message).slice(0, 120);
     }
   }
-  await r.put(INSIGHTS, key, { syncedOn: day, hours, faults });
+  await r.put(INSIGHTS, key, { syncedOn: day, hours, faults,
+    read: [...done, ...todo] });
   return { job: `social-insights:${order}`, slot: day, state:
     Object.keys(faults).length ? "retrying" : "done" };
 }
