@@ -17,6 +17,25 @@ describe("right to left", () => {
     expect(h).toContain("<h1>أوقات العمل في رمضان</h1>");
     expect(h).toContain(clientLine("site-blog.blog").ar);
   });
+  it("the words around a post follow the gate, the post its own", () => {
+    const shown = clientGroupShown("site-blog.blog");
+    const h = renderPost(SITE, ar);
+    expect(h).toContain('<html lang="ar-AE" dir="rtl">');
+    expect(h).toContain(shown ? '<header lang="ar-AE" dir="rtl">'
+      : '<header lang="en-AE" dir="ltr">');
+  });
+  it("an Arabic index reads English, ltr, until its words are gated", () => {
+    const shown = clientGroupShown("site-blog.blog");
+    const h = renderIndex({ ...SITE, lang: "ar" }, [ar]);
+    expect(h).toContain(shown ? '<html lang="ar-AE" dir="rtl">'
+      : '<html lang="en-AE" dir="ltr">');
+    expect(h).toContain(shown ? '<body dir="rtl">' : '<body dir="ltr">');
+    // each post item keeps its own language and direction
+    expect(h).toContain('<li lang="ar-AE" dir="rtl">');
+    const none = renderIndex({ ...SITE, lang: "ar" }, []);
+    expect(none).toContain(shown ? '<html lang="ar-AE" dir="rtl">'
+      : '<html lang="en-AE" dir="ltr">');
+  });
   it("an English post stays left to right", () => {
     const h = renderPost(SITE, en);
     expect(h).toContain('<html lang="en-AE" dir="ltr">');
@@ -35,7 +54,9 @@ describe("right to left", () => {
   it("an Arabic site's index is itself right to left", () => {
     const site: BlogSite = { ...SITE, lang: "ar", name: "مخبز العينة" };
     const h = renderIndex(site, [ar]);
-    expect(h).toContain('<html lang="ar-AE" dir="rtl">');
+    const shown = clientGroupShown("site-blog.blog");
+    expect(h).toContain(shown ? '<html lang="ar-AE" dir="rtl">'
+      : '<html lang="en-AE" dir="ltr">');
     expect(h).toContain(`<h1>${clientLine("site-blog.blog").ar}</h1>`);
   });
   it("the author and site name are isolated so Latin names do not "

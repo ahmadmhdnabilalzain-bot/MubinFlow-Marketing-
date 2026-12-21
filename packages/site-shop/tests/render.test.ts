@@ -21,14 +21,31 @@ describe("pages", () => {
     }
     expect(filedArabic("site-empty.cartNone")).toMatch(/[\u0600-\u06FF]/);
   });
-  it("runs Arabic right to left and English left to right", () => {
-    expect(renderProduct(p, "ar")).toContain('lang="ar" dir="rtl"');
-    expect(renderProduct(p, "en")).toContain('lang="en" dir="ltr"');
+  it("runs Arabic right to left once gated, English left to right", () => {
+    const shown = clientGroupShown("site-shop.add");
+    const cart = addToCart(emptyCart(), f.catalog, p.id, 1);
+    if (!cart.ok) throw new Error("setup");
+    const page = (l: "en" | "ar") => [renderProduct(p, l),
+      renderCart(cart.value, f.catalog, l),
+      renderCheckout(f.policy, 9000, l)];
+    for (const h of page("ar")) {
+      expect(h).toContain(shown ? '<html lang="ar" dir="rtl">'
+        : '<html lang="en" dir="ltr">');
+    }
+    for (const h of page("en")) {
+      expect(h).toContain('<html lang="en" dir="ltr">');
+    }
     expect(renderProduct(p, "ar")).toContain(p.name.ar);
+  });
+  it("marks the client's own Arabic when the page words are English", () => {
+    if (clientGroupShown("site-shop.add")) return;
+    expect(renderProduct(p, "ar")).toContain(
+      `<span lang="ar" dir="rtl">${p.name.ar}</span>`);
   });
   it("shows the client's own amount", () => {
     expect(money(4500, "en")).toBe("AED 45.00");
-    expect(money(4505, "ar")).toBe(`45.05 ${clientLine("site-shop.aed").ar}`);
+    expect(money(4505, "ar")).toBe(clientGroupShown("site-shop.aed")
+      ? `45.05 ${clientLine("site-shop.aed").ar}` : "AED 45.05");
     expect(renderProduct(p, "en")).toContain("AED 45.00");
   });
   it("totals a cart without adding anything", () => {

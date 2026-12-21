@@ -2,7 +2,7 @@
 // Arabic is right to left. A trap field hidden from people, a form id,
 // a submission id and the times are filled by the small script at the
 // foot of the block. Nothing here is styled or judged: classes only.
-import { clientLine } from "../../../org/client-arabic/lines";
+import { clientLine, shownLang } from "../../../org/client-arabic/lines";
 import { consentLine } from "./consent";
 import type { FormSpec, Lang } from "./spec";
 
@@ -54,9 +54,11 @@ export function renderBlock(spec: FormSpec, lang: Lang): string {
     { name: "phone", type: "tel", auto: "tel", ask: spec.phone },
     { name: "message", type: "text", auto: "off", ask: spec.message }];
   const id = `${spec.id}-${lang}`;
+  // the words read Arabic only once gated (4me); lang and dir follow
+  const said = shownLang(lang, "site-forms.send");
   return `<form class="mf-form" id="${id}" method="post" `
-    + `action="${esc(spec.action)}" data-form="${spec.id}" lang="${lang}"`
-    + ` dir="${lang === "ar" ? "rtl" : "ltr"}">`
+    + `action="${esc(spec.action)}" data-form="${spec.id}" lang="${said}"`
+    + ` dir="${said === "ar" ? "rtl" : "ltr"}">`
     + '<p class="mf-notice" role="status" aria-live="polite" hidden></p>'
     + rows.map((r) => row(spec, lang, r)).join("")
     + '<div class="mf-trap" aria-hidden="true" style="position:absolute;'

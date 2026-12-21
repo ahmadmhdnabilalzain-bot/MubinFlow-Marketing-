@@ -5246,35 +5246,6 @@ Large site sets are gated per site, not per string.
 - `packages/field-library/src/map/retail.ts`: 36 strings
 - `packages/field-library/src/map/services.ts`: 73 strings
 
-### site templates and samples (1234 strings in 26 files)
-
-- `packages/page-templates/src/blocks-site.ts`: 11 strings
-- `packages/page-templates/src/copy-ai.ts`: 90 strings
-- `packages/page-templates/src/copy-clinic.ts`: 97 strings
-- `packages/page-templates/src/copy-heads.ts`: 28 strings
-- `packages/page-templates/src/copy-shop.ts`: 89 strings
-- `packages/page-templates/src/copy-trade.ts`: 80 strings
-- `packages/proof-cafe/src/content.ts`: 120 strings
-- `packages/proof-clinic/src/content-core.ts`: 20 strings
-- `packages/proof-clinic/src/content-data.ts`: 32 strings
-- `packages/proof-clinic/src/content-form.ts`: 30 strings
-- `packages/proof-clinic/src/content-home.ts`: 23 strings
-- `packages/proof-clinic/src/content-pages.ts`: 17 strings
-- `packages/proof-clinic/src/layout.ts`: 0 strings
-- `packages/proof-clinic/src/validate.ts`: 2 strings
-- `packages/proof-gpu/src/content.ts`: 68 strings
-- `packages/proof-gpu/src/page.ts`: 0 strings
-- `packages/proof-law/src/content-article.ts`: 52 strings
-- `packages/proof-law/src/content-common.ts`: 20 strings
-- `packages/proof-law/src/content-expertise.ts`: 8 strings
-- `packages/proof-law/src/content-home.ts`: 69 strings
-- `packages/proof-law/src/content-redline.ts`: 12 strings
-- `packages/proof-scroll/src/copy.ts`: 31 strings
-- `packages/ui-library/src/elements/forms/words.ts`: 26 strings
-- `packages/ui-library/src/elements/index-views/sample.ts`: 12 strings
-- `packages/ui-library/src/samples-ar.ts`: 296 strings
-- `packages/ui-library/src/samples.ts`: 1 strings
-
 ### social order lines and guide (60 strings in 1 files)
 
 - `org/social-client-lines.json`: 60 strings

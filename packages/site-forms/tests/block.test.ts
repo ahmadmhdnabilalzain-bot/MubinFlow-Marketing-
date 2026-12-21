@@ -13,7 +13,8 @@ describe("form block", () => {
     const en = renderBlock(s, "en");
     const ar = renderBlock(s, "ar");
     expect(en).toContain('lang="en" dir="ltr"');
-    expect(ar).toContain('lang="ar" dir="rtl"');
+    expect(ar).toContain(clientGroupShown("site-forms.send")
+      ? 'lang="ar" dir="rtl"' : 'lang="en" dir="ltr"');
     expect(en).toContain("Email address");
     expect(ar).toContain(clientLine("site-forms.email").ar);
   });

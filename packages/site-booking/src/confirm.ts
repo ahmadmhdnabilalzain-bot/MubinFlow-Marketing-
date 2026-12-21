@@ -1,4 +1,4 @@
-import { clientLine } from "../../../org/client-arabic/lines";
+import { clientLine, shownLang } from "../../../org/client-arabic/lines";
 import type { Booking, Kind, Lang, Links, Message } from "./types";
 import { clock, parts } from "./uaetime";
 
@@ -27,8 +27,11 @@ const words = (kind: Kind, lang: Lang): Words => ({
 
 /** The message sent to the person who booked, in their language. */
 export function message(
-  kind: Kind, b: Booking, links: Links | null, lang: Lang = b.lang,
+  kind: Kind, b: Booking, links: Links | null, asked: Lang = b.lang,
 ): Message {
+  // the text reads Arabic only once its group is gated (4me), and the
+  // message's lang and dir say what the text really is
+  const lang = shownLang(asked, "site-booking.hello");
   const w = words(kind, lang);
   const hello = say("hello", lang, { name: b.name });
   const lines = [hello, "", `${w.lead} ${when(b, lang)}`];

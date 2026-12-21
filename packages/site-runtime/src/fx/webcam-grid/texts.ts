@@ -3,7 +3,7 @@
 // law or standard.
 // ARABIC: written for layout and plain meaning; the attested-usage check
 // (LEDGER 4cx) is still pending.
-import { clientLine } from "../../../../../org/client-arabic/lines";
+import { clientLine, shownDir } from "../../../../../org/client-arabic/lines";
 import type { Lang } from "../../consent";
 
 export interface CamTexts {
@@ -17,7 +17,7 @@ export interface CamTexts {
 const KEYS = ["on", "off", "again", "note", "label", "stillLabel", "idle",
   "asking", "live", "snapshot", "denied", "unavailable"] as const;
 const build = (l: Lang): CamTexts => ({
-  dir: l === "ar" ? "rtl" : "ltr",
+  dir: shownDir(l, "fx-webcam.on"),
   ...Object.fromEntries(KEYS.map((k) =>
     [k, clientLine(`fx-webcam.${k}`)[l]])) as Omit<CamTexts, "dir">,
 });

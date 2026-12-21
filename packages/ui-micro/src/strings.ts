@@ -1,6 +1,6 @@
 // Built-in words the controls speak (screen-reader names). Numbers use
 // the UAE locales, which keep Latin digits in Arabic.
-import { clientLine } from "../../../org/client-arabic/lines";
+import { clientLine, shownDir } from "../../../org/client-arabic/lines";
 
 export type MicroLang = "en" | "ar";
 
@@ -19,7 +19,7 @@ export const microWords = (lang: MicroLang): MicroWords =>
   MICRO_STRINGS[lang];
 
 export const microDir = (lang: MicroLang): "ltr" | "rtl" =>
-  lang === "ar" ? "rtl" : "ltr";
+  shownDir(lang, "micro-words.on");
 
 export const microNumber = (lang: MicroLang, n: number): string =>
   new Intl.NumberFormat(lang === "ar" ? "ar-AE" : "en-AE").format(n);
