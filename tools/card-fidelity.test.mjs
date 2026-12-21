@@ -101,8 +101,9 @@ test("a fragment marked as noise is not counted as a drop", () => {
   const card = { ...scopeOf("Send a proof before payment.") };
   const drops = repoDrops(fixtureRoot(card));
   const noise = { "5aa": { [drops[0].fp]: "a fragment of a split quote" } };
-  const left = repoDrops(fixtureRoot({ ...card, noise }));
-  assert.equal(left.length, drops.length - 1);
+  const left = repoDrops(fixtureRoot({ ...card, known: {}, noise }));
+  const same = drops.filter((d) => d.fp === drops[0].fp).length;
+  assert.equal(left.length, drops.length - same);
   assert.ok(!left.some((d) => d.fp === drops[0].fp));
 });
 

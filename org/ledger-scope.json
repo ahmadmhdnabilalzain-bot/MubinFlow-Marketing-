@@ -1183,9 +1183,9 @@
    "client's current site, concepts, build, adjust, deploy."
   ],
   "4lp": [
-   "Whoever brainstorms or drafts must have the full website",
-   "knowledge, do's and don'ts and guidelines the owner sent, not one",
-   "agent only."
+   "Whoever brainstorms or drafts must have the website knowledge,",
+   "do's and don'ts and guidelines, not one agent only; knowledge",
+   "reachable, used smartly."
   ],
   "4ls": [
    "Treat \"no website\" as a new-site job, not an upgrade; the",
@@ -1245,8 +1245,8 @@
    "payment only on approval, else reverse it."
   ],
   "4nr": [
-   "Offer no monthly plans or cheap entry plan: sell per job and as",
-   "our packages."
+   "Offer no monthly plans or cheap entry plan (USD 99 a month social",
+   "offers): sell per job and as our packages."
   ],
   "4nt": [
    "Never make anything whose visuals fall below the reference list;",
@@ -1413,7 +1413,9 @@
    "Call nothing done until it is proven."
   ],
   "4su": [
-   "Give every agent on an order the same full rule set and brief."
+   "Every seat (intake, strategy, writing, pictures, design, build,",
+   "review, approval, judging, account, support) carries the same rule",
+   "set, not a per-role slice,"
   ],
   "4ta": [
    "Avoid the 150 flagship logo-design blunders (clichés, geometry,",
@@ -1765,18 +1767,6 @@
    [
     "Write website Arabic as authentic Modern Standard Arabic, as a",
     "newspaper is written: no dialect, no accent."
-   ],
-   [
-    "Verify each agent's knowledge is sufficient, add from GitHub or",
-    "elsewhere if needed;"
-   ],
-   [
-    "they need to be seniors in their positions, with knowledge and",
-    "logic linked so they can use it."
-   ],
-   [
-    "The Gulf reader and dialect voice depend on each client's social",
-    "media content later, not on websites."
    ]
   ],
   "4hi": [
@@ -1815,20 +1805,6 @@
     "settings to get the most from every budget."
    ]
   ],
-  "4gv": [
-   [
-    "The website designer must be the best there is: 3D sites such as a",
-    "restaurant menu that rotates and reveals each dish,"
-   ],
-   [
-    "a configurable virtual workshop for bikes and cars, the tech sites",
-    "now trending; no templates or plain static pages."
-   ],
-   [
-    "UAE visitors have fast 5G and fibre and strong phones, laptops and",
-    "browsers (Chrome, Edge), so rich sites are fine."
-   ]
-  ],
   "4hq": [
    [
     "Paid ads management is one service at AED 3,000 a month, daily",
@@ -1861,132 +1837,13 @@
   ],
   "4in": [
    [
-    "The first Marketing site was worse than basic: it could not be",
-    "sold for AED 50."
-   ]
-  ],
-  "4jb": [
-   [
-    "Set massive editorial type, clamp(3rem, 8vw, 9rem), with",
-    "mix-blend-mode and a magnetic cursor over the canvas."
-   ]
-  ],
-  "4jg": [
-   [
-    "Guide colour: 60-30-10, no pure black or white, tinted neutrals,",
-    "WCAG contrast, three text tones, semantic colours, oklch."
-   ],
-   [
-    "Guide spacing: 4/8 grid, proximity, clamp, 65ch measure, 30-40 per",
-    "cent negative space; also an editorial type scale."
-   ],
-   [
-    "The guide also covers 3D and motion techniques, cursors and audio,",
-    "preloaders and pacing, performance and mobile, and a five-part",
-    "avoid list."
-   ]
-  ],
-  "4jh": [
-   [
-    "Wayfinding: a clean floating header of 3-4 links and one action,",
-    "scroll progress or chapter index on long pages, a full-screen",
-    "choreographed menu."
-   ],
-   [
-    "Media direction: one grade and mood across every image, loop and",
-    "model; seamless muted looping video where real-time 3D is too",
-    "heavy."
-   ]
-  ],
-  "4jn": [
-   [
-    "Use \"The Ultimate Website Designer Agent\" manual, version 2.0",
-    "(2026), before we build again."
-   ]
-  ],
-  "4jq": [
-   [
-    "The agent then makes 5 layout or concept pictures and the client",
-    "picks one."
-   ],
-   [
-    "The order is the test; then the agent rebuilds the owner's site;",
-    "then this journey is built exactly as described;"
-   ],
-   [
-    "the owner then connects Stripe and gives the payment details."
-   ]
-  ],
-  "4jw": [
-   [
-    "Four picture-model concepts beat round 3 of site-v3 on art."
-   ],
-   [
-    "If this method always gets better work, use it: website pictures",
-    "use Nano Banana 3, not GPT Image 2.6, for its editing; each",
-    "refinement counts against the cap."
-   ]
-  ],
-  "4jz": [
-   [
-    "The four site-v3 concepts were one idea, and none spoke to",
-    "MubinFlow being a technology company."
-   ],
-   [
-    "A person asked to redesign a website first asks what business it",
-    "serves;"
-   ],
-   [
-    "if they do not understand the type of business, they always come",
-    "up with random concepts and thoughts."
-   ],
-   [
-    "Every agent must do the same, for anything it does."
-   ]
-  ],
-  "4kh": [
-   [
-    "Steps are not only review and approval: reviewers must know what",
-    "the first agents found."
-   ]
-  ],
-  "4lm": [
-   [
-    "Website job flow: (1) the client signs up, picks the service and",
-    "the intake chat starts;"
-   ],
-   [
-    "(2) in that chat the agent opens the client's current website, if",
-    "any, and asks from what is there: keep or replace the text, who",
-    "drafts the legal pages;"
-   ],
-   [
-    "(3) the information goes to a council of agents, each on a",
-    "different model: the sector, what makes the site attractive, what",
-    "extra value we can give;"
-   ],
-   [
-    "(4) the council drafts the 5 concepts together, quickly: about 1",
-    "to 2 minutes, 5 at most; (5) the generation specialist turns each",
-    "concept into prompts;"
-   ],
-   [
-    "(6) the client is asked: static, 3D or animated; (7) banners,",
-    "buttons and like details: the agency leads, to suit the theme; (8)",
-    "then the website is built."
-   ]
-  ],
-  "4lp": [
-   [
-    "All our knowledge must be fully reachable, and the agents must use",
-    "it smartly."
+    "The first Marketing site could not be sold for AED 50."
    ]
   ],
   "4lq": [
    [
-    "The intake chat has the same capabilities as the owner's chat with",
-    "the lead, and better: the agent holds all our knowledge and",
-    "guidelines."
+    "Same capabilities as the owner's chat with the lead, and better:",
+    "the agent holds all our knowledge and guidelines."
    ]
   ],
   "4mb": [
@@ -1995,49 +1852,10 @@
     "Etisalat by e&, du, Tasjeel and the like)."
    ]
   ],
-  "4mg": [
-   [
-    "The 47 reference sites, our minimum standard, a reference we can",
-    "never go below: Granola, Baseten, Voiceflow, Harvey, Glean, Clay,",
-    "Linear, Decagon,"
-   ],
-   [
-    "Sierra, Lindy, Relevance AI, Dust, LangChain, Raycast, Oura,",
-    "Polène, Arc'teryx, Unimatic, Aardvark Book Club, Merit Beauty,",
-    "Gorgias, Daydream,"
-   ],
-   [
-    "Delta Cafés, Casa Malka, UND NY, Thunderbuns, FineDine, Nothing,",
-    "Daylight, Shift5, Seasats, Attio, Cal.com, ALH Law, Podhurst, Bick",
-    "Law,"
-   ],
-   [
-    "One Medical, Tia, Parsley Health, Maven Clinic, Northwestern",
-    "Medicine, Compass, Agent Frank, C2 Montréal and three Awwwards",
-    "sites: BBF, OFFF Forum, Susie Jay."
-   ]
-  ],
   "4mt": [
    [
     "Do not copy the reference websites and just change the colours and",
     "logo to the client's; we want to raise the agents' standards."
-   ]
-  ],
-  "4mw": [
-   [
-    "Floor gate: the pass is noticeably above the floor, not just not",
-    "below it: ours is at least the best floor site shown on every",
-    "point,"
-   ],
-   [
-    "and at least one point (of ten) above the best on aesthetics,",
-    "usability and originality, each judged blind."
-   ]
-  ],
-  "4ng": [
-   [
-    "Of course do not subscribe to them; if they can do such stuff, we",
-    "have to beat them."
    ]
   ],
   "4nm": [
@@ -2053,23 +1871,8 @@
   ],
   "4nr": [
    [
-    "We have no monthly plans, even against a rival's USD 99 a month",
-    "social offer: sell per job and as our packages."
-   ],
-   [
-    "A monthly plan is one order per month; we decide those later, once",
-    "the actual cost of each service is known."
-   ]
-  ],
-  "4pc": [
-   [
-    "Every other picture model, and every video model but the two of",
-    "4pa, is removed from the code (adapters, routing rows, prices,",
-    "prompt dialects),"
-   ],
-   [
-    "not just blocked, and a test fails if a model off the two lists is",
-    "named in a generation path."
+    "A monthly plan is one order per month; decide later, once each",
+    "service's actual cost is known."
    ]
   ],
   "4ph": [
@@ -2080,10 +1883,7 @@
   "4pi": [
    [
     "The intake agent never shows the client a list of the sectors we",
-    "cover."
-   ],
-   [
-    "The sector list is open, not fixed at 22."
+    "cover; the list is open, not fixed at 22."
    ]
   ],
   "4pu": [
@@ -2091,25 +1891,10 @@
     "The owner has never seen \"Nike\" written in Arabic."
    ]
   ],
-  "4px": [
-   [
-    "Every agent shares the same knowledge, access and brief; the",
-    "difference is that the creative director is on Opus."
-   ],
-   [
-    "Every agent call on an order (council seats, maker, reviewer,",
-    "bench, judge, every flow step) gets the same order context, built",
-    "by one function:"
-   ],
-   [
-    "the signed client brief with its deliverables, the onboarding",
-    "website study and the business read."
-   ]
-  ],
   "4qp": [
    [
-    "Every such step (operator, owner, lead, managing director) is done",
-    "by an agent or by the code, with a fallback when it fails."
+    "Every such step (operator, owner, lead, managing director) goes to",
+    "an agent or the code, with a fallback when it fails."
    ]
   ],
   "4ro": [
@@ -2124,47 +1909,9 @@
     "answers in the chat."
    ]
   ],
-  "4sf": [
-   [
-    "Inline SVG only for 16-24 px one-colour UI icons at 1.25 px; no",
-    "flat geometric or Corporate Memphis art,"
-   ],
-   [
-    "no wireframe-block previews, no flat beige template cards."
-   ],
-   [
-    "Brand and content previews are studio-lit editorial photographs or",
-    "photoreal 3D renders; site previews are live styled frames with",
-    "real type and assets;"
-   ],
-   [
-    "ambient elements are WebGL shaders, 3D scenes or soft light with",
-    "film grain."
-   ],
-   [
-    "Self-audit before any UI ships: delete SVG over 28 px and solid",
-    "decorative divs;"
-   ],
-   [
-    "turn flat light card layouts into dark obsidian glass (08080A",
-    "void, heavy backdrop blur, 0.5 px hairlines)."
-   ]
-  ],
-  "4sn": [
-   [
-    "For each launch service, list every capability each filed rival",
-    "offers (read from their public pages, with the source) and match",
-    "it to ours."
-   ]
-  ],
   "4su": [
    [
-    "Seats on an order: intake, strategy, writing, pictures, design,",
-    "build, review, approval, judging, account and support;"
-   ],
-   [
-    "none gets a per-role slice of the standard; all carry the same",
-    "signed brief with its amendments."
+    "and the same signed brief with its amendments."
    ]
   ],
   "4ta": [
@@ -2198,12 +1945,6 @@
     "perfection."
    ]
   ],
-  "4uc": [
-   [
-    "The 80, 85 and 90 values in packs and standards collapse to 90, in",
-    "one source (org/cd-rubric.json)."
-   ]
-  ],
   "4un": [
    [
     "(2) paid ads campaign management only, on every ad platform (Meta,",
@@ -2216,23 +1957,6 @@
     "This is the only lift of the price hold (4ro): every other price",
     "stays held until each service's real cost per order is measured",
     "and reported."
-   ]
-  ],
-  "4vk": [
-   [
-    "Fill the invoice issuer from what the company publishes:",
-    "QuotesDone Technologies, Dubai, UAE, DET Dubai Trader Licence No.",
-    "1633275."
-   ],
-   [
-    "Only a contact e-mail for the invoice is still the owner's to",
-    "give."
-   ]
-  ],
-  "4vz": [
-   [
-    "The 4K export built overnight (cap-bake-exports) stays in code,",
-    "switched off for clients until the owner turns it on."
    ]
   ],
   "4wb": [

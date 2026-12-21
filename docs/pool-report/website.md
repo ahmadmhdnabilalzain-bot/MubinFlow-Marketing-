@@ -27,7 +27,7 @@ Ingest journal: 190 ingests on 2026-12-20, 2026-12-21.
 
 ## What it includes
 
-4847 sources, 27183 KB.
+4847 sources, 27176 KB.
 
 | segment | sources | size |
 | --- | --- | --- |
@@ -36,7 +36,7 @@ Ingest journal: 190 ingests on 2026-12-20, 2026-12-21.
 | taste | 93 | 292 KB |
 | studies | 2744 | 14250 KB |
 | review-bar | 238 | 1243 KB |
-| order-steps | 60 | 403 KB |
+| order-steps | 60 | 397 KB |
 
 - rules: Ban lists, standards and owner rules binding every output
 - craft: How the work is made: playbooks, frameworks, matrices
@@ -47,7 +47,7 @@ Ingest journal: 190 ingests on 2026-12-20, 2026-12-21.
 
 ## Common knowledge copied into it
 
-1776 sources (10538 KB) are common to every service and copied into this one;
+1776 sources (10532 KB) are common to every service and copied into this one;
 2319 (12114 KB) are shared with some services; 752 (4531 KB) are this
 service's own.
 - docs/standards/judge-standards.md (146 KB)
@@ -61,7 +61,7 @@ service's own.
 The door: every call of the service carries 38 rule and order-step files
 whole, then the map of the six segments, as one stable prefix before the cache
 boundary. Maker, reviewer, judge and chat seats carry the same prefix.
-Rule cards: 202 cards of 125 owner rules (19525 characters) bind this service;
+Rule cards: 147 cards of 125 owner rules (13539 characters) bind this service;
 the doors carry the cards.
 Retrieval: the passages that match the task ride in the message, after the
 cached prefix; a seat with a shell may open a segment or read a source.
@@ -103,10 +103,10 @@ Left out of the pool on purpose:
 
 | part | characters | tokens (about) |
 | --- | --- | --- |
-| stable door prefix (cached) | 385056 | 96264 |
+| stable door prefix (cached) | 378630 | 94658 |
 | pack list after it | 462 | 116 |
 
-By size, 93.3 per cent of a call is the stable prefix, which a warm call reads
+By size, 93.2 per cent of a call is the stable prefix, which a warm call reads
 from the cache; the rest is a 2,000 character message and about 25000
 characters of passages found for the task.
 

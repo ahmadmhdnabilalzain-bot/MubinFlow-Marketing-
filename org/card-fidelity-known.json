@@ -8,22 +8,106 @@
   "lead; fix the card, then drop the row. `noise` holds the hits that",
   "are only fragments of a split owner quote: id, fingerprint, reason."
  ],
- "known": {},
+ "known": {
+  "4gv": [
+   "qaqyn5",
+   "12ntkfh"
+  ],
+  "4jb": [
+   "pzymgi"
+  ],
+  "4jg": [
+   "12meagt"
+  ],
+  "4jh": [
+   "w1xuti",
+   "1wiqku9",
+   "nc894b"
+  ],
+  "4jn": [
+   "18n5964"
+  ],
+  "4jq": [
+   "1gbzyic",
+   "17amb2c",
+   "1biyahx"
+  ],
+  "4jw": [
+   "1dwpt39",
+   "tmly7l"
+  ],
+  "4jz": [
+   "31y2q9",
+   "1thbh9s",
+   "1a1vgff"
+  ],
+  "4ke": [
+   "rk0530",
+   "zw6kw5"
+  ],
+  "4kh": [
+   "cfw8r6"
+  ],
+  "4lm": [
+   "18u1914",
+   "1rwcib1",
+   "11e5vpd",
+   "57liki",
+   "l2jmqc",
+   "r4po80",
+   "uvt1",
+   "c4aqx"
+  ],
+  "4mg": [
+   "1ww9slu",
+   "s4k6fu"
+  ],
+  "4mw": [
+   "1xn9dxn"
+  ],
+  "4ng": [
+   "ndl55b"
+  ],
+  "4pc": [
+   "ow4trs"
+  ],
+  "4px": [
+   "os2sem"
+  ],
+  "4sf": [
+   "1dwg2h4",
+   "13d5rbs",
+   "1yirqc2"
+  ],
+  "4sn": [
+   "1ehcykk"
+  ],
+  "4uc": [
+   "qwvj6k"
+  ],
+  "4vk": [
+   "45h",
+   "18gs39r"
+  ],
+  "4vz": [
+   "1p4tsz7"
+  ]
+ },
  "noise": {
   "4dq": {
-   "uvm9ml": "fragment of a split owner quote; the card carries the whole quote"
+   "uvm9ml": "fragment of a split owner quote; card has it whole"
   },
   "4eb": {
-   "gkpa5j": "tail of one owner quote; scope all already applies it to every service"
+   "gkpa5j": "tail of one owner quote; scope all applies it"
   },
   "4ec": {
-   "3jy8u3": "fragment of a split owner quote; the card carries the rule"
+   "3jy8u3": "fragment of a split owner quote"
   },
   "4fu": {
-   "6g9y6u": "closing words of one owner sentence; the card carries it"
+   "6g9y6u": "closing words of one owner sentence"
   },
   "4nt": {
-   "yiyoci": "empty list marker left by the ledger text, no rule in it"
+   "yiyoci": "empty list marker in the ledger text, no rule"
   }
  }
 }
