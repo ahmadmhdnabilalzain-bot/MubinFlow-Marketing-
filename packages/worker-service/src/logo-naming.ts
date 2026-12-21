@@ -31,10 +31,26 @@ const ARABIC = /[\u0600-\u06FF]/;
 // written in code); only it is let past the Arabic-letters check
 let held = false;
 const hasAr = (t: string) => held || ARABIC.test(t);
-// a claim about a domain, a registration or a price: never in a name
-const BARRED = new RegExp([String.raw`\.(com|ae|net|org|co)\b`,
-  String.raw`\b(domains?|availab\w*|trademark|registered|AED|USD)\b`,
-  barred.ar.join("|")].join("|"), "i");
+// a claim about a domain, a registration or a price: never in a name.
+// Ordinary words ("registered nurse", "available in", "domain
+// expertise", "trademark law") are not claims and are let through; the
+// bar is on a statement of status: a domain extension, a domain said to
+// be free, taken or held, a name said to be registered, trademarked or
+// available, a currency code. The Arabic words come from the data file.
+const NEAR = String.raw`[^.\n]{0,25}`;
+const CLAIMS = [String.raw`\.(com|ae|net|org|co)\b`,
+  String.raw`\bdot\s+(com|ae|net|org|co)\b`,
+  String.raw`\bdomains?\b${NEAR}\b(availab\w*|free|taken|registered|`
+    + String.raw`secured|reserved|held|bought)\b`,
+  String.raw`\b(availab\w*|free|taken|registered|secured|reserved)\b`
+    + String.raw`${NEAR}\bdomains?\b`,
+  String.raw`\b(registered|reserved|protected)\s+(trade\s?marks?|names?|`
+    + String.raw`brands?|domains?)\b`,
+  String.raw`\b(is|are|was|been|now|already)\s+(trade\s?marked|`
+    + String.raw`registered)\b`,
+  String.raw`\b(availab\w*|free|unregistered)\s+(names?|trade\s?marks?)\b`,
+  String.raw`\b(AED|USD|dirhams?)\b`];
+const BARRED = new RegExp([...CLAIMS, ...barred.ar].join("|"), "i");
 
 /** The brief's naming lines, or null: no line, no step. */
 export function namingBriefOf(f: LogoFile | undefined): NamingBrief | null {

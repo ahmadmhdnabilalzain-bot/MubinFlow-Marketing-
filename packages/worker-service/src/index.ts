@@ -92,7 +92,8 @@ export {
 export { namingBriefOf, namingFiles, namingProblems, runNaming,
   standInNaming, NAME_COUNT, type NamingAgent, type NamingBrief,
   type NamingDraft } from "./logo-naming";
-export { standInMakers, workOf as logoWorkOf, STAND_IN } from "./logo-standin";
+export { standInMakers, workOf as logoWorkOf, STAND_IN, REAL_KIT_FOLDERS,
+  type RealKit } from "./logo-standin";
 export { logoAct, LOGO_PIECES, type ActAnswer, type LogoAct }
   from "./logo-acts";
 export { stampFiles, type Licence } from "./logo-stamp";
