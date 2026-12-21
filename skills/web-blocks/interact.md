@@ -81,8 +81,7 @@ Props (JSON):
 ## lanyard
 
 A name badge hanging on a rope; the visitor can grab it, throw it and
-watch it swing to rest. The first three lines of the mount are its
-name, role and company.
+watch it swing to rest.
 
 **Package:** `@payroll/marketing-site-runtime`, `mountLanyard` (mount)
 **Needs:** none
@@ -101,8 +100,7 @@ Props (JSON):
 ## live-cursors
 
 Visitors on the same page see each other's pointers as small rings
-that glide; no names, no storage, off until the order turns it on and
-the site's own host runs the relay.
+that glide; no storage, off until the order turns it on.
 
 **Package:** `@payroll/marketing-site-runtime`, `mountLiveCursors`
 (mount)

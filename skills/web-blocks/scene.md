@@ -46,9 +46,8 @@ Props (JSON):
 
 ## env-scene
 
-A real-time three.js world behind text: sky, coast, desert terrain,
-interior, abstract shapes, dunes, a skyline, a product studio or an
-arcade of arches, lit by a chosen rig and finish.
+A real-time three.js world behind text, lit by a chosen rig and
+finish.
 
 **Package:** `@payroll/marketing-env-scenes`, `envRenderer` (mount)
 **Needs:** none
@@ -166,10 +165,9 @@ Props (JSON):
 
 ## ktx2-model
 
-Loads a glTF with compressed KTX2 textures and falls back to a plain
-file where the GPU lacks the format. The page keeps the Meshopt path
-only and bans unsafe-eval, so KTX2 textures fall back to the plain
-copy.
+Loads a glTF with compressed KTX2 textures; falls back to a plain file
+where the GPU lacks the format (the page bans unsafe-eval, so KTX2
+falls back to the plain copy).
 
 **Package:** `@payroll/marketing-site-runtime`, `loadModel` (mount)
 **Needs:** model
@@ -264,8 +262,8 @@ Props (JSON):
 
 ## sdf-solid
 
-A raymarched 3D solid in clay, lacquer, metal, glass or matcap, drawn
-in one WebGL2 shader over the page picture.
+A raymarched 3D solid drawn in one WebGL2 shader over the page
+picture.
 
 **Package:** `@payroll/marketing-sdf-solids`, `solidRenderer` (mount)
 **Needs:** picture

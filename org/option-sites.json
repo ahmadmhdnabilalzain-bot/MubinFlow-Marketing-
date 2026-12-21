@@ -440,6 +440,18 @@
    "file": "recipe-check.mjs",
    "export": "optionsOf",
    "why": "reads option names from a recipe call; no client choice"
+  },
+  {
+   "dir": "tools/lib",
+   "file": "card-fidelity.mjs",
+   "export": "droppedClauses",
+   "why": "finds rule clauses a card drops; shows no set to anyone"
+  },
+  {
+   "dir": "tools/lib",
+   "file": "card-fidelity.mjs",
+   "export": "repoDrops",
+   "why": "finds rule clauses a card drops; shows no set to anyone"
   }
  ]
 }

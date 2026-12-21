@@ -43,9 +43,10 @@ links. Open the file the client's words point to, and read it to its end:
   (client and sector concentration), then [agency economics](
   frameworks/agency-economics.md)
 - "match their price", "they want it exclusive", "put the price up to
-  get our margin back", "they sent us a staff-cost table": [pricing
-  under pressure](frameworks/pricing-under-pressure.md) and [AI agency
-  pricing](frameworks/ai-agency-pricing.md), both
+  get our margin back", "they sent us a staff-cost table", "35% cheaper",
+  "tier", "bronze, silver", "6% of our sales", "walk-away chance":
+  [pricing under pressure](frameworks/pricing-under-pressure.md) and [AI
+  agency pricing](frameworks/ai-agency-pricing.md), both
 - "this package is review-heavy", "which of these packages", "five
   languages", "unlimited resizes": [AI package pricing](
   playbooks/ai-package-pricing.md), then
@@ -67,8 +68,6 @@ links. Open the file the client's words point to, and read it to its end:
   cash cost of longer terms, a lost source), [margin and risk
   budgets](frameworks/margin-and-risk-budgets.md) and [pipeline and
   cash](frameworks/pipeline-and-cash-flow.md)
-- "35% cheaper", "tier", "bronze, silver", "6% of our sales", "walk-away
-  chance": [pricing under pressure](frameworks/pricing-under-pressure.md)
 - "the hours do not match", "margin this month", "budget for risks":
   [margin and risk budgets](frameworks/margin-and-risk-budgets.md)
 - "we want 60 a month", "two bosses disagree", "our mistake", "a person

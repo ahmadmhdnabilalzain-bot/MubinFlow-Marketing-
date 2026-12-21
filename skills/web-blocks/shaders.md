@@ -44,8 +44,7 @@ Props (JSON):
 (blob-bg, docs/standards/ui-bans-2.md). The assembler refuses this
 block; do not place it.
 
-A full-frame WebGL2 aurora shader: curtain-aurora, veil-aurora,
-dome-aurora, barcode-curtain.
+A full-frame WebGL2 aurora shader.
 
 **Package:** `@payroll/marketing-shader-library`,
 `marketingMountShader` (mount)
@@ -104,8 +103,7 @@ Props (JSON):
 
 ## shader-fabric
 
-A full-frame WebGL2 fabric shader: satin-silk, folded-silk,
-shell-nacre, brushed-disc.
+A full-frame WebGL2 fabric shader.
 
 **Package:** `@payroll/marketing-shader-library`,
 `marketingMountShader` (mount)
@@ -136,8 +134,7 @@ Props (JSON):
 
 ## shader-light
 
-A full-frame WebGL2 light shader: searchlight-sweep, louver-laser,
-solar-flare, ember-plume.
+A full-frame WebGL2 light shader.
 
 **Package:** `@payroll/marketing-shader-library`,
 `marketingMountShader` (mount)
@@ -168,8 +165,7 @@ Props (JSON):
 
 ## shader-lines
 
-A full-frame WebGL2 lines shader: contour-flow, thread-field,
-hatch-drift.
+A full-frame WebGL2 lines shader.
 
 **Package:** `@payroll/marketing-shader-library`,
 `marketingMountShader` (mount)
@@ -205,8 +201,7 @@ Props (JSON):
 
 ## shader-particles
 
-A full-frame WebGL2 particles shader: ember-rise, star-drift,
-dust-motes.
+A full-frame WebGL2 particles shader.
 
 **Package:** `@payroll/marketing-shader-library`,
 `marketingMountShader` (mount)
@@ -241,8 +236,7 @@ Props (JSON):
 
 ## shader-pattern
 
-A full-frame WebGL2 pattern shader: topo-contours, rosette-halftone,
-chladni-plate, lissajous-scope.
+A full-frame WebGL2 pattern shader.
 
 **Package:** `@payroll/marketing-shader-library`,
 `marketingMountShader` (mount)
@@ -273,8 +267,7 @@ Props (JSON):
 
 ## shader-ripples
 
-A full-frame WebGL2 ripples shader: pond-rings, rain-glass,
-heat-shimmer.
+A full-frame WebGL2 ripples shader.
 
 **Package:** `@payroll/marketing-shader-library`,
 `marketingMountShader` (mount)
@@ -309,8 +302,7 @@ Props (JSON):
 
 ## shader-sky
 
-A full-frame WebGL2 sky shader: dawn-sky, stellar-sky, mist-horizon,
-arc-horizon.
+A full-frame WebGL2 sky shader.
 
 **Package:** `@payroll/marketing-shader-library`,
 `marketingMountShader` (mount)
@@ -341,8 +333,7 @@ Props (JSON):
 
 ## shader-solid
 
-A full-frame WebGL2 solid shader: crystal-hopper, origami-fold,
-fresnel-lens, frost-glaze.
+A full-frame WebGL2 solid shader.
 
 **Package:** `@payroll/marketing-shader-library`,
 `marketingMountShader` (mount)
@@ -373,8 +364,7 @@ Props (JSON):
 
 ## shader-vortex
 
-A full-frame WebGL2 vortex shader: spiral-vortex, bloom-vortex,
-kelvin-shear, hyperdrive-tunnel.
+A full-frame WebGL2 vortex shader.
 
 **Package:** `@payroll/marketing-shader-library`,
 `marketingMountShader` (mount)
@@ -405,8 +395,7 @@ Props (JSON):
 
 ## shader-water
 
-A full-frame WebGL2 water shader: caustic-lagoon, depth-lagoon,
-wave-tank, ribbon-wave, mercury-pool, oil-film, lava-lamp, ink-marble.
+A full-frame WebGL2 water shader.
 
 **Package:** `@payroll/marketing-shader-library`,
 `marketingMountShader` (mount)
@@ -438,8 +427,7 @@ Props (JSON):
 
 ## shader-waves
 
-A full-frame WebGL2 waves shader: swell-layers, dune-bands,
-cymatic-plate.
+A full-frame WebGL2 waves shader.
 
 **Package:** `@payroll/marketing-shader-library`,
 `marketingMountShader` (mount)

@@ -32,7 +32,7 @@ const family = (f: string): WebBlockDescriptor => {
   return {
     id: `shader-${f}`, package: PKG, family: "shaders", kind: "mount",
     mount: "marketingMountShader",
-    what: `A full-frame WebGL2 ${f} shader: ${ids.join(", ")}.`,
+    what: `A full-frame WebGL2 ${f} shader.`,
     props: obj({
       shader: pick(ids[0] ?? "", ids, `Which ${f} shader`),
       speed: num(1, 0, 4, "Animation speed"),

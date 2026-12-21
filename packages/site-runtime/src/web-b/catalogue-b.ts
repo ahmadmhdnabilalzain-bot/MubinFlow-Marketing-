@@ -131,10 +131,9 @@ export const WEB_B_B: WebBlockDescriptor[] = [
     needs: ["none"] },
   { id: "ktx2-model", package: PKG, family: "scene", kind: "mount",
     mount: "loadModel",
-    what: "Loads a glTF with compressed KTX2 textures and falls back to " +
-      "a plain file where the GPU lacks the format. The page keeps the " +
-      "Meshopt path only and bans unsafe-eval, so KTX2 textures fall " +
-      "back to the plain copy.",
+    what: "Loads a glTF with compressed KTX2 textures; falls back to a " +
+      "plain file where the GPU lacks the format (the page bans " +
+      "unsafe-eval, so KTX2 falls back to the plain copy).",
     props: obj({
       url: str("/models/product.glb", "The compressed model"),
       fallbackUrl: str("/models/product-plain.glb",

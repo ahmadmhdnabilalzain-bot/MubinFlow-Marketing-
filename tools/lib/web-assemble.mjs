@@ -12,6 +12,7 @@ import zlib from 'node:zlib';
 import { catalogue, parseMounts, placeFiles, plainOf, schemaTools }
   from './web-mounts.mjs';
 import { webBFaults } from './web-keys-check.mjs';
+import { PROP_SETS, propsText, withEnumRef } from './web-enums.mjs';
 import { ADAPTERS, HINTS, PICTURE_HOST, UNPLACEABLE }
   from './web-runtime/registry.mjs';
 import { mediaChecks } from './web-media-files.mjs';
@@ -76,7 +77,8 @@ async function check(m, cat, files, dir) {
   try { given = m.propsText ? JSON.parse(m.propsText) : {}; } catch {
     return { faults: [`${m.id}: data-mf-props is not valid JSON`] };
   }
-  const faults = t.validateValue(d.props, given, `${m.id}.props`);
+  const faults = withEnumRef(d, t.validateValue(d.props, given,
+    `${m.id}.props`));
   const full = { ...t.defaultsOf(d.props), ...given };
   const placed = d.id === 'hls-film' ? { props: full, faults: [] }
     : placeFiles(d, full, files);
@@ -221,9 +223,6 @@ export function assembledFaults(html, dir, lim = LIMITS) {
 }
 
 
-const propLine = ([k, v]) => `${k}:${v.enum ? v.enum.join('|') : v.type}`
-  + `=${JSON.stringify(v.default)}`;
-
 const hintOf = (d) => PICTURE_HOST.includes(d.id) ? ' the mount holds '
   + '<img src=(a file of the order) alt=...>: that is its picture'
   : HINTS[d.id] ? ` ${HINTS[d.id]}` : '';
@@ -244,8 +243,9 @@ export function placeable(cat = catalogue()) {
 /** One block's line of the list: id, what it does, props, its hint
  * and what its fallback holds. */
 export const blockLine = (d) => `- ${d.id}: ${d.what.join(' ')} props: ${
-  Object.entries(d.props.properties).map(propLine).join(', ')}${
-  hintOf(d)}${NOTES[d.id] ? ` FALLBACK: ${NOTES[d.id]}` : ''}`;
+  propsText(d)}${hintOf(d)}${NOTES[d.id] ? ` FALLBACK: ${NOTES[d.id]}` : ''}`;
+
+export { PROP_SETS };
 
 /** The block list as plain lines (name:type=default props). */
 export function summaryOf(cat = catalogue()) {

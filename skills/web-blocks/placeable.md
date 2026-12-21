@@ -15,6 +15,14 @@ by hand. The maker, the reviewer and the judge read this list.
 - A block that is not on this list cannot be placed and is refused; the
   aurora shaders are left out by the owner's ban on aurora backgrounds as
   filler (4se).
+- A prop named `+shader` or `+micro` stands for a set every block of that
+  name carries whole: +shader is speed:number=1, scale:number=1,
+  intensity:number=1, maxDpr:number=1.5, colour1:string="#3a2f6b",
+  colour2:string="#d9822b"; +micro is lang:en|ar="en", tune:object={}.
+- A prop written `<one of N slugs in skills/web-blocks/enums.md#id>` takes
+  only a slug from that section: open the section before you place the block
+  (the reviewer reads the same). A value outside it is refused, so none is
+  guessed.
 - Budgets are gzip bytes of the one runtime the page loads; place few
   blocks, each for a reason the concept gives. Under reduced motion the
   runtime holds each block still.
@@ -23,33 +31,29 @@ by hand. The maker, the reviewer and the judge read this list.
 
 Every gate below runs on the page you write; a page that fails one is
 refused and written again. Write the head and the text so each passes the
-first time.
+first time. A gate marked [needs address] runs once the site has an
+address.
 
-- robots-bots (item 1): named AI and search bots are not blocked [runs
-  once the site has an address]
-- robots-assets (item 8): CSS and JS are not blocked [runs once the site
-  has an address]
+- robots-bots (item 1): named AI and search bots are not blocked [needs
+  address]
+- robots-assets (item 8): CSS and JS are not blocked [needs address]
 - served-html (item 2, 3): content is in the served HTML
 - core-in-dom (item 3): no empty tabs or lazy panels
 - top-of-dom (item 97): nothing noisy ahead of the h1
-- llms-curated (item 5): llms.txt holds core pages only [runs once the
-  site has an address]
-- llms-dated (item 6): llms files carry a recent date [runs once the site
-  has an address]
-- canonical-self (item 7): one self canonical per page [runs once the site
-  has an address]
-- canonical-lang (item 64): each language is self-canonical [runs once the
-  site has an address]
+- llms-curated (item 5): llms.txt holds core pages only [needs address]
+- llms-dated (item 6): llms files carry a recent date [needs address]
+- canonical-self (item 7): one self canonical per page [needs address]
+- canonical-lang (item 64): each language is self-canonical [needs
+  address]
 - preview-noindex (item 10): previews carry noindex
 - hash-routes (item 11): no hash routes
 - click-depth (item 12): every page within 2 clicks
-- sitemap-clean (item 13): sitemap lists only 200 indexable pages [runs
-  once the site has an address]
+- sitemap-clean (item 13): sitemap lists only 200 indexable pages [needs
+  address]
 - no-login-wall (item 16): public pages need no sign-in
 - slugs (item 17): readable slugs
 - crawl-traps (item 18): no parameter crawl traps
-- real-404 (item 19): a missing page answers 404 [runs once the site has
-  an address]
+- real-404 (item 19): a missing page answers 404 [needs address]
 - bluf (item 21): a 40 to 60 word answer under every H1 and H2
 - chunking (item 23): no walls of text
 - html-tables (item 28): tables are HTML
@@ -57,29 +61,26 @@ first time.
 - article-dates (item 35): dates and authors on articles
 - duplicate-copy (item 38): no copied paragraphs
 - pagination (item 44): no guide split over pages
-- jsonld-valid (item 46, 52): valid JSON-LD on every page [runs once the
-  site has an address]
+- jsonld-valid (item 46, 52): valid JSON-LD on every page [needs address]
 - faq-schema (item 48): FAQPage where Q and A show
-- ld-linked (item 50): schema nodes linked by @id [runs once the site has
-  an address]
-- ld-visible (item 51, 59): markup matches the visible page [runs once the
-  site has an address]
+- ld-linked (item 50): schema nodes linked by @id [needs address]
+- ld-visible (item 51, 59): markup matches the visible page [needs
+  address]
 - article-type (item 53): Article type on articles
 - person-schema (item 54): Person with sameAs
 - nap (item 55): one phone, shown on the page
 - breadcrumbs (item 56): BreadcrumbList on nested pages
-- in-language (item 57): inLanguage on page markup [runs once the site has
-  an address]
+- in-language (item 57): inLanguage on page markup [needs address]
 - ratings-visible (item 58): no invented ratings
 - social-tags (item 60): the head holds meta og:title, og:description,
   og:image, og:url, twitter:card; the og:image is the address of a picture
-  the page can serve (a file of the order), and it must answer 200 [runs
-  once the site has an address]
+  the page can serve (a file of the order), and it must answer 200 [needs
+  address]
 - locale-paths (item 61): /en/ and /ar/ addresses
-- hreflang-pairs (item 62): hreflang both ways with x-default [runs once
-  the site has an address]
-- hreflang-targets (item 63): hreflang to live canonical pages [runs once
-  the site has an address]
+- hreflang-pairs (item 62): hreflang both ways with x-default [needs
+  address]
+- hreflang-targets (item 63): hreflang to live canonical pages [needs
+  address]
 - lang-dir (item 66): lang="ar" dir="rtl"
 - arabic-metadata (item 68): Arabic metadata on /ar/
 - mixed-copy (item 69): one script per paragraph
@@ -106,562 +107,376 @@ first time.
 
 ## Blocks you may place
 
-- alpha-loop: A cut-out product loop that keeps its transparency, with a
-  still, an image sequence and a clean fall back. props: alt:string="Product",
-  poster:string="/media/product.png", webm:string="/media/product.webm",
-  mov:string="/media/product.mov". Budget: 3.0 KB gzip. RTL: yes.
-- ar-viewer: A model viewer with a poster and an AR button only where the
-  device has an AR path. props: src:string="/models/product.glb",
-  poster:string="/media/product.png", alt:string="Product", lang:en | ar="en",
-  scale:auto | fixed="auto", placement:floor | wall="floor" props.src is a
-  plain .glb of the order (no Draco, meshopt or KTX2) and props.poster a
-  picture; the viewer is inside the page script and adds about 200 KB gzip, so
-  place few other 3D blocks on the page. The mount's words must not speak of
-  AR: the block shows its own button only where the device has AR. Budget: 5.0
-  KB gzip. RTL: yes.
-- atmos-hero: Height fog, light shafts and smoke ribbons over a 3D hero.
-  props: fog:boolean=true, rays:boolean=true, ribbons:boolean=true. Budget:
-  9.0 KB gzip. RTL: yes.
-- audio-bed: Sound that waits for a visible toggle: cues on scroll, hover
-  and click over an ambient bed. props: lang:en | ar="en", bed:string="",
-  volume:number=0.6, cues:array=[], chapters:array=[] sound that waits for a
-  visible toggle; the build makes the files. props.cues: [{id, voice: tick |
-  chime | low | rise (or src: a sound file of the order), on: click | hover
-  with selector (#id, .class or tag of an element in the mount), or enter |
-  leave with chapter}], props.chapters: [{id, from, to}] as 0..1 of the
-  scroll, props.bed: "pad" for an ambient bed. Budget: 6.0 KB gzip. RTL: yes.
+- alpha-loop: A cut-out product loop that keeps its transparency, with a still,
+an image sequence and a clean fall back. props: alt:string="Product",
+poster:string="/media/product.png", webm:string="/media/product.webm",
+mov:string="/media/product.mov". Budget: 3.0 KB gzip. RTL: yes.
+- ar-viewer: A model viewer with a poster and an AR button only where the device
+has an AR path. props: <6 props in skills/web-blocks/enums.md#ar-viewer>
+props.src is a plain .glb of the order (no Draco, meshopt or KTX2), props.poster
+a picture; it adds about 200 KB gzip, so place few other 3D blocks. The mount's
+words must not speak of AR: its button shows only where the device has AR.
+Budget: 5.0 KB gzip. RTL: yes.
+- atmos-hero: Height fog, light shafts and smoke ribbons over a 3D hero. props:
+fog:boolean=true, rays:boolean=true, ribbons:boolean=true. Budget: 9.0 KB gzip.
+RTL: yes.
+- audio-bed: Sound that waits for a visible toggle: cues on scroll, hover and
+click over an ambient bed. props: lang:en|ar="en", bed:string="",
+volume:number=0.6, cues:array=[], chapters:array=[] sound behind a visible
+toggle; the build makes the files. props.cues: [{id, voice: tick|chime|low|rise
+(or src: a sound file of the order), on: click|hover with selector, or
+enter|leave with chapter}], props.chapters: [{id, from, to}] as 0..1 of the
+scroll, props.bed: "pad" for an ambient bed. Budget: 6.0 KB gzip. RTL: yes.
 - bg-liquid: A slow liquid background behind the words: metaballs or a
-  ferrofluid, in the brand brass. props: kind:metaballs | ferro="metaballs",
-  seed:integer=7 draws behind the mount's words; give the mount a height
-  (min-height) and keep the words short. Budget: 7.0 KB gzip. RTL: yes.
+ferrofluid, in the brand brass. props: kind:metaballs|ferro="metaballs",
+seed:integer=7 draws behind the words; give the mount a min-height and keep the
+words short. Budget: 7.0 KB gzip. RTL: yes.
 - bg-retro: A retro screen behind the words: CRT glass, a radar scope or a
-  dithered field that loops without a seam. props: kind:crt | radar |
-  dither="crt", intensity:number=0.8, cell:integer=3 draws behind the mount's
-  words; give the mount a height. Budget: 5.5 KB gzip. RTL: yes.
-- blur-lens-effects: Nine blur, glow and lens effects a layer of the stack
-  may carry: gaussian, fast, bokeh, progressive, radial, zoom, bloom, halation
-  and chromatic aberration. props: effect:gaussian-blur | fast-blur |
-  bokeh-blur | progressive-blur | radial-blur | zoom-blur | bloom | halation |
-  chromatic-aberration="gaussian-blur", params:object={} the mount holds <img
-  src=(a file of the order) alt=...>: that is its picture. Budget: 6.0 KB
-  gzip. RTL: yes.
-- clip-reveal: Each child of the mount is uncovered by a clip as it scrolls
-  into view. props: kind:up | down | start | end | circle="up",
-  duration:integer=800, stagger:integer=80 the mount's children are what is
-  uncovered; write 2 or more. Budget: 1.5 KB gzip. RTL: yes.
+dithered field that loops without a seam. props: kind:crt|radar|dither="crt",
+intensity:number=0.8, cell:integer=3 draws behind the words; give the mount a
+min-height. Budget: 5.5 KB gzip. RTL: yes.
+- blur-lens-effects: Nine blur, glow and lens effects a layer of the stack may
+carry. props: effect:gaussian-blur | fast-blur | bokeh-blur | progressive-blur |
+radial-blur | zoom-blur | bloom | halation |
+chromatic-aberration="gaussian-blur", params:object={} the mount holds <img
+src=(a file of the order) alt=...>: that is its picture. Budget: 6.0 KB gzip.
+RTL: yes.
 - clip-scrub: A glTF animation clip scrubbed by scroll or played by click.
-  props: glbUrl:string="/models/product.glb", clip:string="", trigger:scroll |
-  click="scroll", mode:pin | pass="pin", maxSeconds:number=10. Budget: 4.5 KB
-  gzip. RTL: yes.
-- cloth-layer: A banner, photo or video frame hung as cloth that falls,
-  leans in the wind and folds under the pointer. props: cols:number=24,
-  rows:number=16, pins:corners | top | sides | none="top", gravity:number=9,
-  slack:number=0.1, damping:number=0.98 the mount holds <img src=(a file of
-  the order) alt=...>: that is its picture. Budget: 6.0 KB gzip. RTL: yes.
-- cursor-image: The mount's own pictures follow the pointer as a trail, or
-  one picture is burnt through to colour where the pointer passes. props:
-  mode:trail | burn="trail", size:integer=150, life:integer=900,
-  cap:integer=12, veil:halftone | dither="halftone", cell:integer=6,
-  radius:integer=70 the mount's own <img> files are the pictures (trail: up to
-  12; burn: the first one only). Budget: 4.5 KB gzip. RTL: yes.
-- cursor-piece: One of 41 cursors (pointers, trails, physics, fields,
-  lenses, text) drawn over the mount; the native cursor stays on touch screens
-  and under reduced motion. props: cursor:aero-arrow | custom-pointer |
-  y2k-arrow | y2k-heart-arrow | bit-arrow | bit-pencil | bit-heart | y2k-star
-  | y2k-bunny | y2k-cherry | kitty | peepers | ghost | silky | swirl |
-  stardust | pixel-trail | dot-trail | text-flag | click-burst | shockwave |
-  flashlight | particle-web | rope | spring-chain | squish | cloth |
-  fluid-smoke | ink-fluid | ascii-field | magnet-lines | dot-grid-warp |
-  crosshair | dot-ring | figma | magnetic | liquid-glass | liquid-glass-trail
-  | variable-type | butterfly | eyes="silky", tune:object={} the mount's own
-  content stays as it is; tune: colour0 to colour2 (hex, never beige), size,
-  speed and the cursor's own sliders (a refusal lists them). Budget: 42.0 KB
-  gzip. RTL: yes.
-- depth-relight: Gives a flat photo depth: pointer depth shift, point,
-  window or cone (tri) light and shadows cast from a depth map. props:
-  light:point | window | tri="point", angle:number=30,
-  colour:string="#ffeecc", lightX:number=0.3, lightY:number=0.25,
-  heightScale:number=0.08, strength:number=0.03, focus:number=0.5,
-  bump:number=1, reach:number=0.2, soft:number=0.5 the mount holds <img src=(a
-  file of the order) alt=...>: that is its picture FALLBACK: the order's own
-  picture as <img src="an order file" alt="client words">; "light" is point,
-  window or tri (a cone); the build writes the depth file, do not write one.
-  Budget: 5.0 KB gzip. RTL: yes.
-- distort-effects: Six distortions a layer of the stack may carry: liquify,
-  swirl, polar, stretch, flow and shatter. props: effect:distort-liquify |
-  distort-swirl | distort-polar | distort-stretch | distort-flow |
-  distort-shatter="distort-liquify", params:object={} the mount holds <img
-  src=(a file of the order) alt=...>: that is its picture. Budget: 5.0 KB
-  gzip. RTL: yes.
-- distort-feedback: A feedback engine with a pointer brush and a light
-  trail. props: decay:number=0.9, zoom:number=1.01, rotate:number=1.5,
-  inject:number=0.35, colour:string="#ffffff", radius:number=0.05 the mount
-  holds <img src=(a file of the order) alt=...>: that is its picture. Budget:
-  7.5 KB gzip. RTL: yes.
-- electric: A hairline bolt of light that strikes now and then behind the
-  words, or a hairline border that ripples round the mount. One thin stroke in
-  the words' own grey or paper, no glow. props: kind:bolt | border="bolt",
-  seed:integer=7, amp:integer=3, radius:integer=16 a hairline bolt or border
-  drawn behind the mount's words, in the words' own grey or paper colour; give
-  the mount a height (min-height). Budget: 3.5 KB gzip. RTL: yes.
-- embed-target: One shader file of the order written as the files for html,
-  react, next, vue, svelte, framer, webflow or json, each with its own
-  runtime, kept in the build's handoff folder for the client's developer; the
-  page lists them. props: target:html | react | next | vue | svelte | framer |
-  webflow | json="html", scale:number=1, dpi:number=2, fps:number=60,
-  lazyLoad:boolean=true, production:boolean=true,
-  fragment:string="scene.frag", fallback:string="#e9d3a6", loop:number=8.
-  Budget: 3.0 KB gzip. RTL: yes.
-- env-scene: A real-time three.js world behind text: sky, coast, desert
-  terrain, interior, abstract shapes, dunes, a skyline, a product studio or an
-  arcade of arches, lit by a chosen rig and finish. props: family:sky | coast
-  | terrain | interior | abstract | dunes | skyline | studio | arcade="sky",
-  time:dawn | noon | dusk | night="noon", accent:string="#2b3fff",
-  rig:daylight | golden | overcast | softbox | moonlit | lamplit="daylight",
-  finish:matte | satin | gloss | chrome | frosted | brushed="satin",
-  seed:number=1 draws a world behind the mount's text; keep the text light and
-  short, on the mount. Budget: 9.0 KB gzip. RTL: yes.
-- explode-product: A multi-part model whose named parts slide apart on
-  scroll, each with a label and an optional outline. props:
-  glbUrl:string="/models/product.glb", prefix:string="",
-  outline:boolean=false, spread:number=1, stagger:number=0.5, mode:pin |
-  pass="pin". Budget: 10.0 KB gzip. RTL: yes.
-- feature-story: A long scroll of features, each with its own picture beside
-  its words; two to eight features, every picture a file of the order. props:
-  reveal:scroll | none="scroll" children are <section data-feature=id> with a
-  <div class=fs-words> and a <figure data-slot=id> holding one <img src alt
-  width height> of the order; two to eight features. Budget: 0.9 KB gzip. RTL:
-  yes.
+props: glbUrl:string="/models/product.glb", clip:string="",
+trigger:scroll|click="scroll", mode:pin|pass="pin", maxSeconds:number=10.
+Budget: 4.5 KB gzip. RTL: yes.
+- cloth-layer: A banner, photo or video frame hung as cloth that falls, leans in
+the wind and folds under the pointer. props: cols:number=24, rows:number=16,
+pins:corners|top|sides|none="top", gravity:number=9, slack:number=0.1,
+damping:number=0.98 the mount holds <img src=(a file of the order) alt=...>:
+that is its picture. Budget: 6.0 KB gzip. RTL: yes.
+- cursor-image: The mount's own pictures follow the pointer as a trail, or one
+picture is burnt through to colour where the pointer passes. props:
+mode:trail|burn="trail", size:integer=150, life:integer=900, cap:integer=12,
+veil:halftone|dither="halftone", cell:integer=6, radius:integer=70 the mount's
+own <img> files are the pictures (trail: up to 12; burn: the first one only).
+Budget: 4.5 KB gzip. RTL: yes.
+- depth-relight: Gives a flat photo depth: pointer depth shift, point, window or
+cone (tri) light and shadows cast from a depth map. props: <11 props in
+skills/web-blocks/enums.md#depth-relight> the mount holds <img src=(a file of
+the order) alt=...>: that is its picture FALLBACK: the order's own picture as
+<img src="an order file" alt="client words">; "light" is point, window or tri (a
+cone); the build writes the depth file, do not write one. Budget: 5.0 KB gzip.
+RTL: yes.
+- distort-effects: Six distortions a layer of the stack may carry. props:
+effect:distort-liquify | distort-swirl | distort-polar | distort-stretch |
+distort-flow | distort-shatter="distort-liquify", params:object={} the mount
+holds <img src=(a file of the order) alt=...>: that is its picture. Budget: 5.0
+KB gzip. RTL: yes.
+- distort-feedback: A feedback engine with a pointer brush and a light trail.
+props: decay:number=0.9, zoom:number=1.01, rotate:number=1.5,
+inject:number=0.35, colour:string="#ffffff", radius:number=0.05 the mount holds
+<img src=(a file of the order) alt=...>: that is its picture. Budget: 7.5 KB
+gzip. RTL: yes.
+- electric: A hairline bolt of light that strikes now and then behind the words,
+or a hairline border that ripples round the mount. One thin stroke, no glow.
+props: kind:bolt|border="bolt", seed:integer=7, amp:integer=3, radius:integer=16
+drawn behind the words in their own grey or paper colour; give the mount a
+min-height. Budget: 3.5 KB gzip. RTL: yes.
+- embed-target: One shader file of the order written for each target the target
+prop names, kept in the build's handoff folder for the client's developer; the
+page lists them. props: <9 props in skills/web-blocks/enums.md#embed-target>.
+Budget: 3.0 KB gzip. RTL: yes.
+- env-scene: A real-time three.js world behind text, lit by a chosen rig and
+finish. props: <6 props in skills/web-blocks/enums.md#env-scene> behind the
+mount's text; keep the text light and short. Budget: 9.0 KB gzip. RTL: yes.
+- explode-product: A multi-part model whose named parts slide apart on scroll,
+each with a label and an optional outline. props:
+glbUrl:string="/models/product.glb", prefix:string="", outline:boolean=false,
+spread:number=1, stagger:number=0.5, mode:pin|pass="pin". Budget: 10.0 KB gzip.
+RTL: yes.
+- feature-story: A long scroll of features, each with its own picture beside its
+words; two to eight features, every picture a file of the order. props:
+reveal:scroll|none="scroll" children are <section data-feature=id> with <div
+class=fs-words> and <figure data-slot=id> holding one <img src alt width height>
+of the order; two to eight. Budget: 0.9 KB gzip. RTL: yes.
 - fluid-ink: A stable-fluids field the pointer stirs, shown as ink. props:
-  sim:integer=192, dye:integer=768, ink:string="#7a5cff",
-  base:string="#0b1020", force:number=1. Budget: 8.0 KB gzip. RTL: yes.
-- fx-piece: A live 3D piece behind the mount; tunnel, helix and tilt show
-  the mount's own pictures as cards. props: name:tunnel | helix | tilt | blob
-  | glass | sculpt | star | beams | orb="blob", colours:array=[] behind the
-  mount's words; give it a height; colours: 2 to 6 hex, ground first; tunnel,
-  helix, tilt need 1 to 12 <img src alt> of the order in the mount; orb is
-  refused (bans). Budget: 20.0 KB gzip. RTL: yes.
-- gallery-fx: A gallery from the mount's own children: a masonry that
-  reflows, pictures that open large, or accordion panels. props: mode:masonry
-  | expand | panels="masonry", gap:integer=12, minColumn:integer=220,
-  maxColumns:integer=4, duration:integer=320, single:boolean=true masonry:
-  children each hold <img width height alt>; expand: children each hold <img
-  alt> and a <figcaption>; panels: children are <div class=fx-panel> with a
-  <button> and a <div class=fx-body>. Budget: 3.5 KB gzip. RTL: yes.
-- globe: A slow globe of the UAE with the seven emirates pinned and arcs
-  drawn out of Dubai, behind a caption. props: lang:en="en",
-  labels:boolean=true, zoom:number=1, tilt:number=14, sway:number=4,
-  period:integer=24000 draws the UAE globe behind a caption; give the mount a
-  height (min-height). Budget: 21.0 KB gzip. RTL: yes.
-- glow-surfaces: A soft spotlight or a glare band that follows the pointer
-  over a card; its strength is capped so the text stays legible. props:
-  mode:spotlight | glare="spotlight", radius:integer=220,
-  text:string="#eef1f5", base:string="#14181f", glow:string="#c8a24a". Budget:
-  2.5 KB gzip. RTL: yes.
-- hls-film: An adaptive muted looping film that pauses off screen and keeps
-  its poster as the floor. props: base:string="/media/film/",
-  master:string="master.m3u8", poster:string="poster.jpg", lang:en | ar="en",
-  bufferSeconds:number=6. Budget: 3.0 KB gzip. RTL: yes.
-- image-look: Puts one of 84 texture looks (ASCII, dither, halftone, riso,
-  CRT, stipple and more) on a picture of the order, as a baked picture. props:
-  look:arena-glyph | ascii-art-generator | braille-gradient | code-mist |
-  cross-stitch | grid-signal | halftone-generator | lantern-grid | nectar-scan
-  | tulip-study | winged-reverie | zero-bloom | bit-plate | cyanotype-grain |
-  film-grain-effect | flare-stipple | grain-gradient | graphite-plate |
-  image-dithering | marquee | mezzotint | newsprint-type | numeral-field |
-  press-screen | silt-grain | silver-hound | sky-lattice | stardust-rim |
-  xerox | astral-dust | black-ice | gilded-weave | holo-default-look |
-  liquid-code | luminous-surge | opaline-echo | prism-strands | prismatic-veil
-  | silver-moire | fluted-glass | fluted-dusk | frosted-glass |
-  glass-block-default-look | liquid-glass-strips | glass-drift-default-look |
-  riso-offset | riso-glow-default-look | satin-dots | screen-print | echo-blur
-  | fading-blur | engraving | linocut | wave-lines | anaglyph-3d |
-  chroma-shift | light-leak | pixel-sort | slit-scan | vhs-tracking | thermal
-  | infrared | solarize | emboss | crt-filter | ink-crosshatch | blueprint |
-  letterpress | knit | amber-oil | stained-glass | jumbotron |
-  retro-matrix-default-look | vignette-bloom | pixel-art-converter |
-  contour-map-default-look | contour-type-default-look |
-  drift-lines-default-look | ivory-melt | chrome-scales-default-look |
-  pool-light-default-look | rain-reveal-default-look |
-  spectral-split-default-look |
-  trace-motion-default-look="halftone-generator", strength:number=1 FALLBACK:
-  the order's own picture as <img src="an order file" alt="client words">;
-  "look" is one of the 84 look slugs; the page gets the picture with that
-  look, the original underneath. Budget: 64.5 KB gzip. RTL: yes.
+sim:integer=192, dye:integer=768, ink:string="#7a5cff", base:string="#0b1020",
+force:number=1. Budget: 8.0 KB gzip. RTL: yes.
+- gallery-fx: A gallery from the mount's own children: a masonry that reflows,
+pictures that open large, or accordion panels. props:
+mode:masonry|expand|panels="masonry", gap:integer=12, minColumn:integer=220,
+maxColumns:integer=4, duration:integer=320, single:boolean=true masonry:
+children each hold <img width height alt>; expand: children each hold <img alt>
+and a <figcaption>; panels: children are <div class=fx-panel> with a <button>
+and a <div class=fx-body>. Budget: 3.5 KB gzip. RTL: yes.
+- globe: A slow globe of the UAE with the seven emirates pinned and arcs drawn
+out of Dubai, behind a caption. props: lang:en="en", labels:boolean=true,
+zoom:number=1, tilt:number=14, sway:number=4, period:integer=24000 behind a
+caption; give the mount a min-height. Budget: 21.0 KB gzip. RTL: yes.
+- glow-surfaces: A soft spotlight or a glare band that follows the pointer over
+a card; its strength is capped so the text stays legible. props:
+mode:spotlight|glare="spotlight", radius:integer=220, text:string="#eef1f5",
+base:string="#14181f", glow:string="#c8a24a". Budget: 2.5 KB gzip. RTL: yes.
+- hls-film: An adaptive muted looping film that pauses off screen and keeps its
+poster as the floor. props: base:string="/media/film/",
+master:string="master.m3u8", poster:string="poster.jpg", lang:en|ar="en",
+bufferSeconds:number=6. Budget: 3.0 KB gzip. RTL: yes.
+- image-look: Puts one of 84 texture looks (ASCII, dither, halftone, riso, CRT,
+stipple and more) on a picture of the order, as a baked picture. props:
+look:<one of the 84 slugs in
+skills/web-blocks/enums.md#image-look>="halftone-generator", strength:number=1
+FALLBACK: the order's own picture as <img src="an order file" alt="client
+words">; "look" is one of the 84 look slugs; the page gets the picture with that
+look, the original underneath. Budget: 64.5 KB gzip. RTL: yes.
 - keys-scroll: Many elements with three or more stops each on one scroll
-  timeline, sharing named anchors. props: range:cover | contain="cover",
-  force:native | motion="native", tracks:array=[], anchors:object={}
-  props.tracks: [{target: a selector inside the mount, stops: [{at: 0..1 or an
-  anchor name, look: {opacity, translateY, scale...}}]}], at least 2 tracks of
-  3 stops, stops rising; props.anchors: {name: 0..1} shared by every track.
-  Budget: 4.0 KB gzip. RTL: yes.
-- ktx2-model: Loads a glTF with compressed KTX2 textures and falls back to a
-  plain file where the GPU lacks the format. The page keeps the Meshopt path
-  only and bans unsafe-eval, so KTX2 textures fall back to the plain copy.
-  props: url:string="/models/product.glb",
-  fallbackUrl:string="/models/product-plain.glb". Budget: 1.0 KB gzip. RTL:
-  yes.
-- lanyard: A name badge hanging on a rope; the visitor can grab it, throw it
-  and watch it swing to rest. The first three lines of the mount are its name,
-  role and company. props: links:integer=6, length:number=1.2 the first three
-  children are the badge's name, role and company; give the mount a height
-  (min-height 420px or more). Budget: 9.0 KB gzip. RTL: yes.
-- layer-stack: Layers of picture, video, 3D scene, text or colour laid over
-  one canvas with blend modes, masks and effect passes. props:
-  width:number=1280, height:number=720, layers:array=[{"id":"base",
-  "kind":"solid", "colour":"#10151c", "blend":"normal", "opacity":1}]
-  FALLBACK: one <img src="an order file" alt="..."> per image layer, one
-  <video src="an order clip"> per video layer, one <p> per text layer (the
-  client's words), in layer order; a scene layer (scene sdf-solid or
-  env-scene, with family, or shape and material) needs no markup but adds the
-  3D weight when env-scene; a layer may name an effect id (gaussian-blur,
-  bloom...); a layer has only id, kind, colour, blend, opacity, scene, family,
-  shape, material and effect: no src, its picture is the next <img> of the
-  mount. Budget: 9.0 KB gzip. RTL: yes.
+timeline, sharing named anchors. props: range:cover|contain="cover",
+force:native|motion="native", tracks:array=[], anchors:object={} props.tracks:
+[{target: a selector in the mount, stops: [{at: 0..1 or an anchor name, look:
+{opacity, translateY, scale...}}]}], at least 2 tracks of 3 stops, rising;
+props.anchors: {name: 0..1} shared by all tracks. Budget: 4.0 KB gzip. RTL: yes.
+- ktx2-model: Loads a glTF with compressed KTX2 textures; falls back to a plain
+file where the GPU lacks the format (the page bans unsafe-eval, so KTX2 falls
+back to the plain copy). props: url:string="/models/product.glb",
+fallbackUrl:string="/models/product-plain.glb". Budget: 1.0 KB gzip. RTL: yes.
+- lanyard: A name badge hanging on a rope; the visitor can grab it, throw it and
+watch it swing to rest. props: links:integer=6, length:number=1.2 the first
+three children are name, role and company; min-height 420px or more. Budget: 9.0
+KB gzip. RTL: yes.
+- layer-stack: Layers of picture, video, 3D scene, text or colour laid over one
+canvas with blend modes, masks and effect passes. props: width:number=1280,
+height:number=720, layers:array=[{"id":"base", "kind":"solid",
+"colour":"#10151c", "blend":"normal", "opacity":1}] FALLBACK: one <img src="an
+order file" alt="..."> per image layer, one <video src="an order clip"> per
+video layer, one <p> per text layer (the client's words), in layer order; a
+scene layer (scene sdf-solid or env-scene, with family, or shape and material)
+needs no markup but adds the 3D weight when env-scene; a layer may name an
+effect id (gaussian-blur, bloom...); a layer has only id, kind, colour, blend,
+opacity, scene, family, shape, material and effect: no src, its picture is the
+next <img> of the mount. Budget: 9.0 KB gzip. RTL: yes.
 - live-cursors: Visitors on the same page see each other's pointers as small
-  rings that glide; no names, no storage, off until the order turns it on and
-  the site's own host runs the relay. props: on:boolean=false,
-  relay:string="/mf-presence", max:integer=8, lang:en="en" wrap the page's
-  main content; props.on must be true and a relay must answer at props.relay
-  on the site's own host (none is placed for you); visitors see only rings, no
-  names. Budget: 3.0 KB gzip. RTL: yes.
-- loader-intro: An intro wait with real byte progress, a six second cap, a
-  skip button and nothing on a repeat visit. props: lang:en | ar="en",
-  capMs:integer=6000, arabicDigits:boolean=false a thin strip at the foot of
-  the screen that counts the bytes of the order's own files; it never covers
-  the page. The mount holds the page's own lead words (kept), nothing else.
-  Budget: 4.0 KB gzip. RTL: yes.
-- mark-3d: Extrudes the client's own flat SVG mark into a 3D model, holes
-  kept, and shows it turning on a light rig. props: svg:string="mark.svg",
-  depth:number=0.05, pose:upright | flat="upright", stage:post-grade |
-  atmos-hero="post-grade" FALLBACK: the client's mark as <img src="an SVG file
-  of the order" alt="client words">; props.svg is that same file (filled
-  shapes only: no text, gradients, masks or filters); the page gets the mark
-  as a model turning on a stage. One per page. Budget: 40.0 KB gzip. RTL: yes.
-- marquee: The mount's children run as a looping strip; it pauses on hover
-  and focus. props: speed:integer=60, reverse:boolean=false, gap:integer=32
-  the children are short items (words or logos); write enough for one screen
-  width. Budget: 1.5 KB gzip. RTL: yes.
+rings that glide; no storage, off until the order turns it on. props:
+on:boolean=false, relay:string="/mf-presence", max:integer=8, lang:en="en" wrap
+the main content; props.on must be true and a relay must answer at props.relay
+on the site's own host (none is placed for you); only rings, no names. Budget:
+3.0 KB gzip. RTL: yes.
+- loader-intro: An intro wait with real byte progress, a six second cap, a skip
+button and nothing on a repeat visit. props: lang:en|ar="en",
+capMs:integer=6000, arabicDigits:boolean=false a strip at the foot counting the
+bytes of the order's files; the mount holds the page's lead words, nothing else.
+Budget: 4.0 KB gzip. RTL: yes.
+- mark-3d: Extrudes the client's own flat SVG mark into a 3D model, holes kept,
+and shows it turning on a light rig. props: svg:string="mark.svg",
+depth:number=0.05, pose:upright|flat="upright",
+stage:post-grade|atmos-hero="post-grade" FALLBACK: the client's mark as <img
+src="an SVG file of the order" alt="client words">; props.svg is that same file
+(filled shapes only: no text, gradients, masks or filters); the page gets the
+mark as a model turning on a stage. One per page. Budget: 40.0 KB gzip. RTL:
+yes.
 - micro-tactile: A press-and-hold button or a slide-to-confirm track; the
-  mount's text is the label, a confirmed press opens a page. props: mode:hold
-  | slide="hold", ms:integer=1500, lang:en="en", href:string="" the mount's
-  text is the button's label; href is a page of this order that a confirmed
-  press opens. Budget: 4.0 KB gzip. RTL: yes.
-- mockup-screen-clip: A screen recording played on the screen of a posed,
-  lit device and written as an MP4. props: device:string="phone-duo",
-  recording:string="recording.mp4", longEdge:number=1280 FALLBACK: a <p>
-  caption in the client's words; "recording" must be an order video file; the
-  page gets a clip. Budget: 1.0 KB gzip. RTL: yes.
-- mockup-still: The client's own picture printed on a posed, lit mockup (a
-  box, a bag, a phone, a shirt and 42 more) and written as a PNG. props:
-  recipe:device | phone-duo | rock-phone | hand | fold | wide-fold | laptop |
-  night-laptop | slim-laptop | rock-laptop | tablet | rock-tablet |
-  slate-tablet | daylight | desktop | home-display | smart-display | watch |
-  credit-card | card | dune-card | id-badge | lanyard | glass-tile | cube-box
-  | ajar-box | open-box | gable-box | matchbox | shipping-box | carrier |
-  mailer | chips-bag | coffee-bag | coffee-pouch | coffee-bean-bed | tote-bag
-  | t-shirt | cap | billboard | signboard | banner | stage | vial | lighter |
-  chopsticks="device", design:string="design.png", pose:hero | front | angled
-  | side | back | top | overhead | high | low | standing | leaning | tilt |
-  table | tabletop | flat | studio | turned | held | cover | lifted | corner |
-  above | close-up | wide | photo | full | cap | patch="standing", frame:4:5 |
-  1:1 | 9:16 | 16:9="4:5", longEdge:number=1000 FALLBACK: a <p> in the
-  client's own words, used as the alt text; "design" must be an order picture
-  (png, jpg or webp), "recipe" one of the 46 and "pose" one that recipe
-  offers; the page gets a PNG of the mockup. Budget: 1.0 KB gzip. RTL: yes.
+mount's text is the label, a confirmed press opens a page. props:
+mode:hold|slide="hold", ms:integer=1500, lang:en="en", href:string="" the
+mount's text is the button's label; href is a page of this order that a
+confirmed press opens. Budget: 4.0 KB gzip. RTL: yes.
+- mockup-screen-clip: A screen recording played on the screen of a posed, lit
+device and written as an MP4. props: device:string="phone-duo",
+recording:string="recording.mp4", longEdge:number=1280 FALLBACK: a <p> caption
+in the client's words; "recording" must be an order video file; the page gets a
+clip. Budget: 1.0 KB gzip. RTL: yes.
+- mockup-still: The client's own picture printed on a posed, lit mockup (a box,
+a bag, a phone, a shirt and 42 more) and written as a PNG. props: <5 props in
+skills/web-blocks/enums.md#mockup-still> FALLBACK: a <p> in the client's own
+words, used as the alt text; "design" must be an order picture (png, jpg or
+webp), "recipe" one of the 46 and "pose" one that recipe offers; the page gets a
+PNG of the mockup. Budget: 1.0 KB gzip. RTL: yes.
 - msdf-text: Sharp text and numbers drawn inside a 3D scene from a
-  signed-distance atlas. props: text:string="Dubai", size:number=1,
-  maxWidth:number=8, dir:auto | ltr | rtl="auto", align:start | center |
-  end="start", colour:string="#ffffff", font:string="" the mount's own words,
-  as real HTML, are drawn from a font atlas the build makes from the brand
-  font; props.text must equal those words (at most 120 letters); props.font is
-  an optional .ttf or .otf file of the order. Give the mount a height. Budget:
-  5.0 KB gzip. RTL: yes.
-- nav-fx: A menu effect on the mount's own <nav>: a dock that swells under
-  the pointer, rows that flow, or a gooey pill. props: mode:dock | flowing |
-  gooey="dock", max:number=1.7, radius:number=140, repeat:integer=4,
-  blur:number=9 the mount is the <nav>; its <a> links are the items. Budget:
-  3.5 KB gzip. RTL: yes.
-- paper-fx: A card that flips between two faces, a card with a perforated
-  stub that tears off, or a sticker whose corner peels. props: mode:flip |
-  tear | corner="flip", ms:integer=600, perspective:integer=1200,
-  perforation:number=0.25, seed:integer=7, flap:string="#e4e7eb" flip: two
-  children, data-face=front and data-face=back; tear: the mount is the card
-  with a stub on its start edge; corner: the mount is the sticker whose corner
-  peels; props.flap is a grey or brand colour for its back, never beige.
-  Budget: 3.5 KB gzip. RTL: yes.
+signed-distance atlas. props: <7 props in skills/web-blocks/enums.md#msdf-text>
+the mount's words as real HTML are drawn from a font atlas made from the brand
+font; props.text must equal them (at most 120 letters); props.font is an
+optional .ttf or .otf of the order; give the mount a height. Budget: 5.0 KB
+gzip. RTL: yes.
+- nav-fx: A menu effect on the mount's own <nav>: a dock that swells under the
+pointer, rows that flow, or a gooey pill. props: mode:dock|flowing|gooey="dock",
+max:number=1.7, radius:number=140, repeat:integer=4, blur:number=9 the mount is
+the <nav>; its <a> links are the items. Budget: 3.5 KB gzip. RTL: yes.
+- paper-fx: A card that flips between two faces, a card with a perforated stub
+that tears off, or a sticker whose corner peels. props:
+mode:flip|tear|corner="flip", ms:integer=600, perspective:integer=1200,
+perforation:number=0.25, seed:integer=7, flap:string="#e4e7eb" flip: two
+children, data-face=front and data-face=back; tear: the mount is the card with a
+stub on its start edge; corner: the mount is the sticker whose corner peels;
+props.flap is a grey or brand colour for its back, never beige. Budget: 3.5 KB
+gzip. RTL: yes.
 - particle-form: Particles that form a word or an SVG path (shaped at build
-  time; a set path wins over the word), scatter from the pointer and flow
-  home. props: word:string="دبي", path:string="", colour:string="#ffffff",
-  size:number=1.5, radius:number=60, push:number=1, start:scattered |
-  formed="scattered", seed:number=1, label:string="Dubai". Budget: 2.5 KB
-  gzip. RTL: yes. Rule: Place it only when the concept asks for it, and only
-  to form the brand's own word or mark (the `word` prop) or the content;
-  particles never fill a section as a field (owner ban 4se).
-- path-scrub: A line drawn down the page, through the mount's children taken
-  as milestones, as the visitor scrolls, with a marker carried along it.
-  props: colour:string="#b8892e", weight:number=2 the mount's children are the
-  milestones, top to bottom; a line is drawn through them as the visitor
-  scrolls; draw no <svg> of your own. Budget: 4.0 KB gzip. RTL: yes.
-- portal-scene: A stencil frame with one scene inside another, growing to
-  fill the view as the page scrolls. props: innerColour:string="#0b1020",
-  mode:pin | pass="pin", width:number=0.4, height:number=0.5,
-  radius:number=0.05. Budget: 4.5 KB gzip. RTL: yes.
-- post-grade: Colour grade, dither, reflections, bloom and depth of field as
-  one post chain on a scene. props: lut:boolean=true, dither:blue |
-  ordered="blue", reflect:boolean=false, bloom:boolean=true,
-  dof:boolean=false. Budget: 9.0 KB gzip. RTL: yes.
-- scene-events: Binds appear, scroll, hover, mouse move, stages, breakpoints
-  and a pointer-scrubbed sequence to a scene's parameters. props:
-  specs:array=[{"kind":"appear", "param":"amount", "from":0, "to":1,
-  "duration":400}] writes the CSS variable --mf-<param> on the mount (a number
-  from "from" to "to"); style the mount's own children with it, e.g.
-  style="opacity:var(--mf-amount,1)". Budget: 4.0 KB gzip. RTL: yes.
-- scene-sequence: Two to four shader looks joined by a transition, their
-  speed eased, baked into one H.264 MP4 clip the page plays. props:
-  looks:array=["jade-flute-glass-001", "ember-rays-011"],
-  shotSeconds:number=3, join:fade | dissolve | fadeblack | wipeleft |
-  slideleft | zoomin="fade", joinSeconds:number=0.8, ease:linear | in | out |
-  inOut | outCubic | outBack="inOut", width:number=640. Budget: 82.5 KB gzip.
-  RTL: yes.
-- scene-variables: Named number, colour and switch variables with variants
-  that drive a shader block from a page control, a clock or the microphone.
-  props: variant:string="", variants:array=[], drives:string="", map:array=[],
-  source:none | clock | audio="none", sourceVariable:string="",
-  period:number=8, variables:array=[{"name":"glow", "kind":"number", "min":0,
-  "max":1.5, "default":0.8}] writes --mf-v-<name> on the mount; an <input
-  type=range data-mf-set=<name>> inside the mount drives it; style with
-  var(--mf-v-<name>,<value>). Budget: 1.0 KB gzip. RTL: yes.
-- screen-device: A video on the screen of a 3D device, with a poster where
-  video or WebGL is missing. props: glbUrl:string="/models/phone.glb",
-  screen:string="Screen", video:string="/media/screen.mp4",
-  videoPhone:string="/media/screen-s.mp4", poster:string="/media/screen.png",
-  sway:number=0. Budget: 4.5 KB gzip. RTL: yes.
-- scroll-hscroll: The mount's children sit in a track that slides sideways
-  as the page scrolls down. props: gap:integer=24 the children are cards of a
-  set width (a min-width or width in px); 3 or more. Budget: 1.5 KB gzip. RTL:
-  yes.
-- scroll-pin: The mount pins to the screen while the page scrolls; with
-  steps its children appear one after another. props: length:number=3,
-  steps:boolean=false the children are what stays on screen; style them with
-  var(--pin) (0 to 1); with steps they appear in turn and must fit one screen.
-  Budget: 1.5 KB gzip. RTL: yes.
-- sdf-solid: A raymarched 3D solid in clay, lacquer, metal, glass or matcap,
-  drawn in one WebGL2 shader over the page picture. props: shape:sphere |
-  torus | gem | blob | star | link | ribbon="sphere", material:clay | lacquer
-  | metal | glass | matcap="clay", colour0:string="#111111",
-  colour1:string="#2b3fff", colour2:string="#7d8cff",
-  colour3:string="#f7c948", colour4:string="#f4f6f8", size:number=1,
-  spin:number=0.4, tilt:number=0.3, twist:number=0, bend:number=0,
-  taper:number=0, light:number=0.6, ior:number=1.45, dispersion:number=0.03,
-  steps:number=48, maxDpr:number=1.5, transparent:boolean=false the mount
-  holds <img src=(a file of the order) alt=...>: that is its picture. Budget:
-  6.0 KB gzip. RTL: yes.
-- shader-author-loop: A shader written from the client's brief,
-  compile-checked and drawn as a 12 second seamless loop baked into an H.264
-  MP4 the page plays; its GLSL source is kept in the build. props:
-  brief:string="Warm light moving across desert dunes at dusk",
-  colours:array=[]. Budget: 82.5 KB gzip. RTL: yes.
-- shader-extra: Full-frame WebGL2 shaders: metaballs, colour panels, dot
-  orbits, a pulsing border and faceted smoke. props: shader:melt-metaballs |
-  slide-colour-panels | grid-dot-orbit | frame-pulsing-border |
-  facet-gem-smoke="melt-metaballs", speed:number=1, scale:number=1,
-  intensity:number=1, maxDpr:number=1.5, colour1:string="#2b3fff",
-  colour2:string="#7d8cff". Budget: 36.5 KB gzip. RTL: yes.
-- shader-fabric: A full-frame WebGL2 fabric shader: satin-silk, folded-silk,
-  shell-nacre, brushed-disc. props: shader:satin-silk | folded-silk |
-  shell-nacre | brushed-disc="satin-silk", speed:number=1, scale:number=1,
-  intensity:number=1, maxDpr:number=1.5, pointer:off | follow | hold="off",
-  colour1:string="#3a2f6b", colour2:string="#d9822b". Budget: 31.0 KB gzip.
-  RTL: yes.
-- shader-light: A full-frame WebGL2 light shader: searchlight-sweep,
-  louver-laser, solar-flare, ember-plume. props: shader:searchlight-sweep |
-  louver-laser | solar-flare | ember-plume="searchlight-sweep",
-  speed:number=1, scale:number=1, intensity:number=1, maxDpr:number=1.5,
-  pointer:off | follow | hold="off", colour1:string="#3a2f6b",
-  colour2:string="#d9822b". Budget: 31.0 KB gzip. RTL: yes.
-- shader-lines: A full-frame WebGL2 lines shader: contour-flow,
-  thread-field, hatch-drift. props: shader:contour-flow | thread-field |
-  hatch-drift="contour-flow", speed:number=1, scale:number=1,
-  intensity:number=1, maxDpr:number=1.5, pointer:off | follow | hold="off",
-  colour1:string="#3a2f6b", colour2:string="#d9822b", look: |
-  contour-flow-lagoon | contour-flow-dune | contour-flow-night |
-  thread-field-cool | thread-field-rose | thread-field-dune | hatch-drift-dune
-  | hatch-drift-night | hatch-drift-lagoon="". Budget: 31.0 KB gzip. RTL: yes.
-- shader-particles: A full-frame WebGL2 particles shader: ember-rise,
-  star-drift, dust-motes. props: shader:ember-rise | star-drift |
-  dust-motes="ember-rise", speed:number=1, scale:number=1, intensity:number=1,
-  maxDpr:number=1.5, pointer:off | follow | hold="off",
-  colour1:string="#3a2f6b", colour2:string="#d9822b", look: | ember-rise-dune
-  | ember-rise-rose | ember-rise-night | star-drift-night | star-drift-cool |
-  star-drift-lagoon | dust-motes-rose | dust-motes-dune |
-  dust-motes-lagoon="". Budget: 31.0 KB gzip. RTL: yes.
-- shader-pattern: A full-frame WebGL2 pattern shader: topo-contours,
-  rosette-halftone, chladni-plate, lissajous-scope. props:
-  shader:topo-contours | rosette-halftone | chladni-plate |
-  lissajous-scope="topo-contours", speed:number=1, scale:number=1,
-  intensity:number=1, maxDpr:number=1.5, pointer:off | follow | hold="off",
-  colour1:string="#3a2f6b", colour2:string="#d9822b". Budget: 31.0 KB gzip.
-  RTL: yes.
-- shader-ripples: A full-frame WebGL2 ripples shader: pond-rings,
-  rain-glass, heat-shimmer. props: shader:pond-rings | rain-glass |
-  heat-shimmer="pond-rings", speed:number=1, scale:number=1,
-  intensity:number=1, maxDpr:number=1.5, pointer:off | follow | hold="off",
-  colour1:string="#3a2f6b", colour2:string="#d9822b", look: |
-  pond-rings-lagoon | pond-rings-night | pond-rings-rose | rain-glass-night |
-  rain-glass-lagoon | rain-glass-warm | heat-shimmer-dune | heat-shimmer-warm
-  | heat-shimmer-rose="". Budget: 31.0 KB gzip. RTL: yes.
-- shader-sky: A full-frame WebGL2 sky shader: dawn-sky, stellar-sky,
-  mist-horizon, arc-horizon. props: shader:dawn-sky | stellar-sky |
-  mist-horizon | arc-horizon="dawn-sky", speed:number=1, scale:number=1,
-  intensity:number=1, maxDpr:number=1.5, pointer:off | follow | hold="off",
-  colour1:string="#3a2f6b", colour2:string="#d9822b". Budget: 31.0 KB gzip.
-  RTL: yes.
-- shader-solid: A full-frame WebGL2 solid shader: crystal-hopper,
-  origami-fold, fresnel-lens, frost-glaze. props: shader:crystal-hopper |
-  origami-fold | fresnel-lens | frost-glaze="crystal-hopper", speed:number=1,
-  scale:number=1, intensity:number=1, maxDpr:number=1.5, pointer:off | follow
-  | hold="off", colour1:string="#3a2f6b", colour2:string="#d9822b". Budget:
-  31.0 KB gzip. RTL: yes.
-- shader-vortex: A full-frame WebGL2 vortex shader: spiral-vortex,
-  bloom-vortex, kelvin-shear, hyperdrive-tunnel. props: shader:spiral-vortex |
-  bloom-vortex | kelvin-shear | hyperdrive-tunnel="spiral-vortex",
-  speed:number=1, scale:number=1, intensity:number=1, maxDpr:number=1.5,
-  pointer:off | follow | hold="off", colour1:string="#3a2f6b",
-  colour2:string="#d9822b". Budget: 31.0 KB gzip. RTL: yes.
-- shader-water: A full-frame WebGL2 water shader: caustic-lagoon,
-  depth-lagoon, wave-tank, ribbon-wave, mercury-pool, oil-film, lava-lamp,
-  ink-marble. props: shader:caustic-lagoon | depth-lagoon | wave-tank |
-  ribbon-wave | mercury-pool | oil-film | lava-lamp |
-  ink-marble="caustic-lagoon", speed:number=1, scale:number=1,
-  intensity:number=1, maxDpr:number=1.5, pointer:off | follow | hold="off",
-  colour1:string="#3a2f6b", colour2:string="#d9822b". Budget: 31.0 KB gzip.
-  RTL: yes.
-- shader-waves: A full-frame WebGL2 waves shader: swell-layers, dune-bands,
-  cymatic-plate. props: shader:swell-layers | dune-bands |
-  cymatic-plate="swell-layers", speed:number=1, scale:number=1,
-  intensity:number=1, maxDpr:number=1.5, pointer:off | follow | hold="off",
-  colour1:string="#3a2f6b", colour2:string="#d9822b", look: |
-  swell-layers-rose | swell-layers-lagoon | swell-layers-dune |
-  dune-bands-dune | dune-bands-rose | dune-bands-night | cymatic-plate-cool |
-  cymatic-plate-lagoon | cymatic-plate-dune="". Budget: 31.0 KB gzip. RTL:
-  yes.
-- shatter-shards: A model that bursts into shards as the page scrolls.
-  props: glbUrl:string="/models/shards.glb", shards:integer=24, mode:pin |
-  pass="pin". Budget: 9.0 KB gzip. RTL: yes.
+time; a set path wins over the word), scatter from the pointer and flow home.
+props: <9 props in skills/web-blocks/enums.md#particle-form>. Budget: 2.5 KB
+gzip. RTL: yes. Rule: Place it only when the concept asks for it, and only to
+form the brand's own word or mark (the `word` prop) or the content; particles
+never fill a section as a field (owner ban 4se).
+- path-scrub: A line drawn down the page through its milestones as the visitor
+scrolls, with a marker carried along it. props: colour:string="#b8892e",
+weight:number=2 the children are the milestones, top to bottom; draw no <svg> of
+your own. Budget: 4.0 KB gzip. RTL: yes.
+- portal-scene: A stencil frame with one scene inside another, growing to fill
+the view as the page scrolls. props: innerColour:string="#0b1020",
+mode:pin|pass="pin", width:number=0.4, height:number=0.5, radius:number=0.05.
+Budget: 4.5 KB gzip. RTL: yes.
+- post-grade: Colour grade, dither, reflections, bloom and depth of field as one
+post chain on a scene. props: lut:boolean=true, dither:blue|ordered="blue",
+reflect:boolean=false, bloom:boolean=true, dof:boolean=false. Budget: 9.0 KB
+gzip. RTL: yes.
+- scene-events: Binds appear, scroll, hover, mouse move, stages, breakpoints and
+a pointer-scrubbed sequence to a scene's parameters. props:
+specs:array=[{"kind":"appear", "param":"amount", "from":0, "to":1,
+"duration":400}] writes --mf-<param> on the mount (a number from "from" to
+"to"); style the mount's children with it, e.g.
+style="opacity:var(--mf-amount,1)". Budget: 4.0 KB gzip. RTL: yes.
+- scene-sequence: Two to four shader looks joined by a transition, their speed
+eased, baked into one H.264 MP4 clip the page plays. props: <6 props in
+skills/web-blocks/enums.md#scene-sequence>. Budget: 82.5 KB gzip. RTL: yes.
+- scene-variables: Named number, colour and switch variables with variants that
+drive a shader block from a page control, a clock or the microphone. props: <8
+props in skills/web-blocks/enums.md#scene-variables> writes --mf-v-<name> on the
+mount; an <input type=range data-mf-set=<name>> in the mount drives it; use
+var(--mf-v-<name>,<value>). Budget: 1.0 KB gzip. RTL: yes.
+- screen-device: A video on the screen of a 3D device, with a poster where video
+or WebGL is missing. props: <6 props in
+skills/web-blocks/enums.md#screen-device>. Budget: 4.5 KB gzip. RTL: yes.
+- sdf-solid: A raymarched 3D solid drawn in one WebGL2 shader over the page
+picture. props: <19 props in skills/web-blocks/enums.md#sdf-solid> the mount
+holds <img src=(a file of the order) alt=...>: that is its picture. Budget: 6.0
+KB gzip. RTL: yes.
+- shader-author-loop: A shader written from the client's brief, compile-checked
+and drawn as a 12 second seamless loop baked into an H.264 MP4 the page plays;
+its GLSL source is kept in the build. props: brief:string="Warm light moving
+across desert dunes at dusk", colours:array=[]. Budget: 82.5 KB gzip. RTL: yes.
+- shader-extra: Full-frame WebGL2 shaders: metaballs, colour panels, dot orbits,
+a pulsing border and faceted smoke. props: <7 props in
+skills/web-blocks/enums.md#shader-extra>. Budget: 36.5 KB gzip. RTL: yes.
+- shader-fabric: A full-frame WebGL2 fabric shader. props: shader:satin-silk |
+folded-silk | shell-nacre | brushed-disc="satin-silk",
+pointer:off|follow|hold="off", +shader. Budget: 31.0 KB gzip. RTL: yes.
+- shader-light: A full-frame WebGL2 light shader. props:
+shader:searchlight-sweep | louver-laser | solar-flare |
+ember-plume="searchlight-sweep", pointer:off|follow|hold="off", +shader. Budget:
+31.0 KB gzip. RTL: yes.
+- shader-lines: A full-frame WebGL2 lines shader. props: <9 props in
+skills/web-blocks/enums.md#shader-lines>. Budget: 31.0 KB gzip. RTL: yes.
+- shader-particles: A full-frame WebGL2 particles shader. props: <9 props in
+skills/web-blocks/enums.md#shader-particles>. Budget: 31.0 KB gzip. RTL: yes.
+- shader-pattern: A full-frame WebGL2 pattern shader. props:
+shader:topo-contours | rosette-halftone | chladni-plate |
+lissajous-scope="topo-contours", pointer:off|follow|hold="off", +shader. Budget:
+31.0 KB gzip. RTL: yes.
+- shader-ripples: A full-frame WebGL2 ripples shader. props: <9 props in
+skills/web-blocks/enums.md#shader-ripples>. Budget: 31.0 KB gzip. RTL: yes.
+- shader-sky: A full-frame WebGL2 sky shader. props: shader:dawn-sky |
+stellar-sky | mist-horizon | arc-horizon="dawn-sky",
+pointer:off|follow|hold="off", +shader. Budget: 31.0 KB gzip. RTL: yes.
+- shader-solid: A full-frame WebGL2 solid shader. props: shader:crystal-hopper |
+origami-fold | fresnel-lens | frost-glaze="crystal-hopper",
+pointer:off|follow|hold="off", +shader. Budget: 31.0 KB gzip. RTL: yes.
+- shader-vortex: A full-frame WebGL2 vortex shader. props: shader:spiral-vortex
+| bloom-vortex | kelvin-shear | hyperdrive-tunnel="spiral-vortex",
+pointer:off|follow|hold="off", +shader. Budget: 31.0 KB gzip. RTL: yes.
+- shader-water: A full-frame WebGL2 water shader. props: <8 props in
+skills/web-blocks/enums.md#shader-water>. Budget: 31.0 KB gzip. RTL: yes.
+- shader-waves: A full-frame WebGL2 waves shader. props: <9 props in
+skills/web-blocks/enums.md#shader-waves>. Budget: 31.0 KB gzip. RTL: yes.
+- shatter-shards: A model that bursts into shards as the page scrolls. props:
+glbUrl:string="/models/shards.glb", shards:integer=24, mode:pin|pass="pin".
+Budget: 9.0 KB gzip. RTL: yes.
 - site-utils: A small page utility on the mount: a reading progress bar, a
-  header that hides on scroll down, a share button, squircle corners or
-  single-key shortcuts that move down, up and to search. props: mode:progress
-  | hide | share | squircle | keys="progress", colour:string="currentColor",
-  height:integer=3, radius:integer=28 progress, squircle: the mount's text is
-  the label; hide: the mount is the <header>; share: its text is the label;
-  keys: its text names the shortcuts (J down, K up, / search). Budget: 2.5 KB
-  gzip. RTL: yes.
-- strands-hair: Hair or fur strands on a dome or plane that sway with wind
-  and bend away from the pointer. props: count:integer=2000, points:integer=8,
-  length:number=1, width:number=0.01, root:string="#3a2a20",
-  tip:string="#c9a27a", seed:integer=1. Budget: 9.0 KB gzip. RTL: yes.
-- style-system: A whole style for the site: type, colour, spacing, motion
-  and icon stroke, 11 to pick from. props: style:gulf-editorial | dune-minimal
-  | lagoon-clinic | midnight-atelier | rose-salon | souk-ledger | atlas-bold |
-  quiet-gallery | harbour-navy | orchard-fresh | void-signal="gulf-editorial"
-  the mount wraps the page's words and wears the style: its colours, fonts,
-  spacing and motion reach everything inside it as --mf-* variables. Budget:
-  1.2 KB gzip. RTL: yes.
-- stylise-picture: Turns a picture into a guilloche, recursive grid,
-  Mondrian, tracking-marker or pixel-stretch picture and an editable SVG.
-  props: effect:guilloche | recursive-grid | mondrian | tracking |
-  pixel-stretch="guilloche", options:object={} FALLBACK: the order's own
-  picture as <img src="an order file" alt="client words">; the page gets the
-  stylised picture. Budget: 64.5 KB gzip. RTL: yes.
-- text-cycle: The mount's own words settle from scrambled letters into the
-  real text, once. props: duration:integer=900, order:start | random="start"
-  the mount's own words settle from scrambled letters. Budget: 2.8 KB gzip.
-  RTL: yes.
+header that hides on scroll down, a share button, squircle corners or single-key
+shortcuts that move down, up and to search. props:
+mode:progress|hide|share|squircle|keys="progress", colour:string="currentColor",
+height:integer=3, radius:integer=28 progress, squircle: the mount's text is the
+label; hide: the mount is the <header>; share: its text is the label; keys: its
+text names the shortcuts (J down, K up, / search). Budget: 2.5 KB gzip. RTL:
+yes.
+- strands-hair: Hair or fur strands on a dome or plane that sway with wind and
+bend away from the pointer. props: count:integer=2000, points:integer=8,
+length:number=1, width:number=0.01, root:string="#3a2a20", tip:string="#c9a27a",
+seed:integer=1. Budget: 9.0 KB gzip. RTL: yes.
+- style-system: A whole style for the site: type, colour, spacing, motion and
+icon stroke, 11 to pick from. props: <1 props in
+skills/web-blocks/enums.md#style-system> the mount wraps the page's words; its
+colours, fonts, spacing and motion reach everything inside as --mf-* variables.
+Budget: 1.2 KB gzip. RTL: yes.
+- stylise-picture: Turns a picture into a stylised picture (the effect prop) and
+an editable SVG. props: effect:guilloche | recursive-grid | mondrian | tracking
+| pixel-stretch="guilloche", options:object={} FALLBACK: the order's own picture
+as <img src="an order file" alt="client words">; the page gets the stylised
+picture. Budget: 64.5 KB gzip. RTL: yes.
+- text-cycle: The mount's own words settle from scrambled letters into the real
+text, once. props: duration:integer=900, order:start|random="start" the mount's
+own words settle from scrambled letters. Budget: 2.8 KB gzip. RTL: yes.
 - text-gl: The mount's own words drawn through a shader: a warp under the
-  pointer, an ASCII rendering or points that gather. props: mode:warp | ascii
-  | assemble="warp", cell:integer=8, maxPoints:integer=3000 the mount's own
-  words are drawn through a shader; keep them short. Budget: 5.0 KB gzip. RTL:
-  yes.
-- text-glyph: The mount's own words either jitter as two faint ghost copies
-  a few times and settle, or wipe on as a hairline outline and then fill. No
-  colour split, no gradient. props: mode:split | outline="split",
-  seconds:number=1, shift:integer=3 split: the words' ghost copies jitter a
-  few times then settle; outline: the words wipe on as a hairline outline then
-  fill. The mount's own text lines are used as written. Budget: 2.5 KB gzip.
-  RTL: yes.
-- text-marks: Marks phrases of the mount's own text as the page scrolls in,
-  or moves a focus from word to word. props: mode:mark | focus="mark",
-  kind:highlight | underline | strike="highlight", duration:integer=700,
-  interval:integer=1400, blur:number=3 mark: wrap each phrase to mark in <em>;
-  focus: no markup needed. Budget: 3.5 KB gzip. RTL: yes.
+pointer, an ASCII rendering or points that gather. props:
+mode:warp|ascii|assemble="warp", cell:integer=8, maxPoints:integer=3000 the
+mount's own words are drawn through a shader; keep them short. Budget: 5.0 KB
+gzip. RTL: yes.
+- text-glyph: The mount's own words jitter as faint ghost copies and settle, or
+wipe on as a hairline outline and fill. No colour split, no gradient. props:
+mode:split|outline="split", seconds:number=1, shift:integer=3 split: the words'
+ghost copies jitter a few times then settle; outline: the words wipe on as a
+hairline outline then fill. The mount's own text lines are used as written.
+Budget: 2.5 KB gzip. RTL: yes.
+- text-marks: Marks phrases of the mount's own text as the page scrolls in, or
+moves a focus from word to word. props: mode:mark|focus="mark",
+kind:highlight|underline|strike="highlight", duration:integer=700,
+interval:integer=1400, blur:number=3 mark: wrap each phrase to mark in <em>;
+focus: no markup needed. Budget: 3.5 KB gzip. RTL: yes.
 - text-preset: Twenty named per-glyph headline presets, ten in and ten out,
-  returned as page CSS and markup. props: text:string="Dubai", preset:rise-in
-  | rise-out | drop-in | drop-out | fade-in | fade-out | blur-in | blur-out |
-  pop-in | pop-out | spin-in | spin-out | slide-in | slide-out | wave-in |
-  wave-out | zoom-in | zoom-out | wipe-in | wipe-out="rise-in",
-  start:number=0.25 FALLBACK: the same headline as the "text" prop, which you
-  must write yourself. Budget: 1.0 KB gzip. RTL: yes.
-- text-swap: Phrases of the mount's own list take turns: each flips in
-  place, or a split-flap board changes them letter by letter. props:
-  mode:rotate | flap="rotate", dwell:integer=2400, cols:integer=12 the phrases
-  are the mount's <li> or <span> children, in order. Budget: 3.5 KB gzip. RTL:
-  yes.
+returned as page CSS and markup. props: text:string="Dubai", preset:<one of the
+20 slugs in skills/web-blocks/enums.md#text-preset>="rise-in", start:number=0.25
+FALLBACK: the same headline as the "text" prop, which you must write yourself.
+Budget: 1.0 KB gzip. RTL: yes.
+- text-swap: Phrases of the mount's own list take turns: each flips in place, or
+a split-flap board changes them letter by letter. props:
+mode:rotate|flap="rotate", dwell:integer=2400, cols:integer=12 the phrases are
+the mount's <li> or <span> children, in order. Budget: 3.5 KB gzip. RTL: yes.
 - ui-micro-accordion: A small accordion control, English and Arabic. props:
-  lang:en | ar="en", tune:object={} FALLBACK: <details><summary>client
-  question</summary>client answer</details> (one per item; the technical layer
-  adds the FAQPage data, so write no script). Budget: 3.5 KB gzip. RTL: yes.
-- ui-micro-breadcrumb: A small breadcrumb control, English and Arabic.
-  props: lang:en | ar="en", tune:object={} FALLBACK: <nav><ol><li><a
-  href="/">client step</a></li><li>client step</li></ol></nav>. Budget: 3.5 KB
-  gzip. RTL: yes.
-- ui-micro-checkbox: A small checkbox control, English and Arabic. props:
-  lang:en | ar="en", tune:object={} FALLBACK: <label><input type="checkbox">
-  client label</label>. Budget: 3.5 KB gzip. RTL: yes.
-- ui-micro-input: A small input control, English and Arabic. props: lang:en
-  | ar="en", tune:object={} FALLBACK: <label>client label</label><input
-  type="tel"> <small>client hint</small>. Budget: 3.5 KB gzip. RTL: yes.
-- ui-micro-modal: A small modal control, English and Arabic. props: lang:en
-  | ar="en", tune:object={} FALLBACK: <button>client opener</button><h2>client
-  title</h2><p>client text</p><button>client confirm</button>. Budget: 3.5 KB
-  gzip. RTL: yes.
-- ui-micro-pagination: A small pagination control, English and Arabic.
-  props: lang:en | ar="en", tune:object={} FALLBACK: <nav><a>1</a><a
-  aria-current="page">2</a><a>3</a></nav> (the real page numbers). Budget: 3.5
-  KB gzip. RTL: yes.
-- ui-micro-range: A small range control, English and Arabic. props: lang:en
-  | ar="en", tune:object={} FALLBACK: <label>client label <input type="range"
-  min="0" max="100" step="5" value="40"></label>. Budget: 3.5 KB gzip. RTL:
-  yes.
-- ui-micro-selector: A small selector control, English and Arabic. props:
-  lang:en | ar="en", tune:object={} FALLBACK: <label>client
-  label</label><select><option>client choice</option><option>client
-  choice</option></select>. Budget: 3.5 KB gzip. RTL: yes.
-- ui-micro-stepper: A small stepper control, English and Arabic. props:
-  lang:en | ar="en", tune:object={} FALLBACK: <label>client label <input
-  type="number" min="0" max="100" step="5" value="40"></label>. Budget: 3.5 KB
-  gzip. RTL: yes.
-- ui-micro-switch: A small switch control, English and Arabic. props:
-  lang:en | ar="en", tune:object={} FALLBACK: <label><input type="checkbox"
-  checked> client label</label>. Budget: 3.5 KB gzip. RTL: yes.
-- ui-micro-tooltip: A small tooltip control, English and Arabic. props:
-  lang:en | ar="en", tune:object={} FALLBACK: <button>client
-  words</button><span>client tip</span>. Budget: 3.5 KB gzip. RTL: yes.
-- ui-motion-piece: Loaders, an AI thinking state, an assistant pill, an orb,
-  a glow card and chart bars as plain HTML and CSS. props: id:loader-dots |
-  loader-bar | loader-ring | thinking | assistant-pill | orb | glow-card |
-  chart-bars="loader-dots", lang:en | ar="en", label:string="",
-  accent:string="#2b6cb0", still:boolean=false FALLBACK: <p>client words</p>;
-  glow-card: two lines; chart-bars: <ul><li data-value="0-100">client
-  name</li></ul>; orb, thinking, loader-dots and assistant-pill are refused
-  (bans). Budget: 1.0 KB gzip. RTL: yes.
-- video-fx-clip: Bakes a clip with a slit-scan, motion-trace, VHS,
-  motion-blur or CRT move into an H.264 MP4 the page plays. props:
-  preset:slit-scan | trace | vhs | motion-blur | crt="vhs",
-  maxWidth:number=480, input:string="source.mp4" FALLBACK: a <p> caption in
-  the client's words; "input" must be an order video file; the page gets a
-  clip. Budget: 82.5 KB gzip. RTL: yes.
-- webcam-grid: The visitor's camera drawn as a grid of squares, started only
-  by their own press of a button; no frame is kept or sent. props:
-  lang:en="en" a camera button the visitor must press; keep a line that says
-  what the camera is for. Budget: 4.5 KB gzip. RTL: yes.
++micro FALLBACK: <details><summary>client question</summary>client
+answer</details> (one per item; the technical layer adds the FAQPage data, so
+write no script). Budget: 3.5 KB gzip. RTL: yes.
+- ui-micro-breadcrumb: A small breadcrumb control, English and Arabic. props:
++micro FALLBACK: <nav><ol><li><a href="/">client step</a></li><li>client
+step</li></ol></nav>. Budget: 3.5 KB gzip. RTL: yes.
+- ui-micro-checkbox: A small checkbox control, English and Arabic. props: +micro
+FALLBACK: <label><input type="checkbox"> client label</label>. Budget: 3.5 KB
+gzip. RTL: yes.
+- ui-micro-input: A small input control, English and Arabic. props: +micro
+FALLBACK: <label>client label</label><input type="tel"> <small>client
+hint</small>. Budget: 3.5 KB gzip. RTL: yes.
+- ui-micro-modal: A small modal control, English and Arabic. props: +micro
+FALLBACK: <button>client opener</button><h2>client title</h2><p>client
+text</p><button>client confirm</button>. Budget: 3.5 KB gzip. RTL: yes.
+- ui-micro-pagination: A small pagination control, English and Arabic. props:
++micro FALLBACK: <nav><a>1</a><a aria-current="page">2</a><a>3</a></nav> (the
+real page numbers). Budget: 3.5 KB gzip. RTL: yes.
+- ui-micro-range: A small range control, English and Arabic. props: +micro
+FALLBACK: <label>client label <input type="range" min="0" max="100" step="5"
+value="40"></label>. Budget: 3.5 KB gzip. RTL: yes.
+- ui-micro-selector: A small selector control, English and Arabic. props: +micro
+FALLBACK: <label>client label</label><select><option>client
+choice</option><option>client choice</option></select>. Budget: 3.5 KB gzip.
+RTL: yes.
+- ui-micro-stepper: A small stepper control, English and Arabic. props: +micro
+FALLBACK: <label>client label <input type="number" min="0" max="100" step="5"
+value="40"></label>. Budget: 3.5 KB gzip. RTL: yes.
+- ui-micro-switch: A small switch control, English and Arabic. props: +micro
+FALLBACK: <label><input type="checkbox" checked> client label</label>. Budget:
+3.5 KB gzip. RTL: yes.
+- ui-micro-tooltip: A small tooltip control, English and Arabic. props: +micro
+FALLBACK: <button>client words</button><span>client tip</span>. Budget: 3.5 KB
+gzip. RTL: yes.
+- ui-motion-piece: Small motion pieces (the id prop) as plain HTML and CSS.
+props: <5 props in skills/web-blocks/enums.md#ui-motion-piece> FALLBACK:
+<p>client words</p>; glow-card: two lines; chart-bars: <ul><li
+data-value="0-100">client name</li></ul>; orb, thinking, loader-dots and
+assistant-pill are refused (bans). Budget: 1.0 KB gzip. RTL: yes.
+- video-fx-clip: Bakes a clip with a film move (the preset prop) into an H.264
+MP4 the page plays. props: preset:slit-scan|trace|vhs|motion-blur|crt="vhs",
+maxWidth:number=480, input:string="source.mp4" FALLBACK: a <p> caption in the
+client's words; "input" must be an order video file; the page gets a clip.
+Budget: 82.5 KB gzip. RTL: yes.
+- webcam-grid: The visitor's camera drawn as a grid of squares, started only by
+their own press of a button; no frame is kept or sent. props: lang:en="en" a
+camera button the visitor must press; keep a line that says what the camera is
+for. Budget: 4.5 KB gzip. RTL: yes.

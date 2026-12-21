@@ -22,8 +22,7 @@ export const WEB_BLOCKS: WebBlockDescriptor[] = [
   { id: "blur-lens-effects", package: "@payroll/marketing-fx-blur-lens",
     family: "layers", kind: "mount", mount: "registerBlurLens",
     what: "Nine blur, glow and lens effects a layer of the stack may " +
-      "carry: gaussian, fast, bokeh, progressive, radial, zoom, bloom, " +
-      "halation and chromatic aberration.",
+      "carry.",
     props: obj({
       effect: pick("gaussian-blur", EFFECT_IDS, "Which effect"),
       params: { type: "object", default: {}, additionalProperties: true,

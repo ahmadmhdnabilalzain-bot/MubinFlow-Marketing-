@@ -417,8 +417,7 @@
       "mount": "registerBlurLens",
       "what": [
         "Nine blur, glow and lens effects a layer of the stack",
-        "may carry: gaussian, fast, bokeh, progressive, radial,",
-        "zoom, bloom, halation and chromatic aberration."
+        "may carry."
       ],
       "props": {
         "type": "object",
@@ -952,8 +951,7 @@
       "kind": "mount",
       "mount": "registerDistort",
       "what": [
-        "Six distortions a layer of the stack may carry: liquify,",
-        "swirl, polar, stretch, flow and shatter."
+        "Six distortions a layer of the stack may carry."
       ],
       "props": {
         "type": "object",
@@ -1078,8 +1076,7 @@
       "what": [
         "A hairline bolt of light that strikes now and then",
         "behind the words, or a hairline border that ripples",
-        "round the mount. One thin stroke in the words' own grey",
-        "or paper, no glow."
+        "round the mount. One thin stroke, no glow."
       ],
       "props": {
         "type": "object",
@@ -1140,10 +1137,9 @@
       "kind": "bake",
       "mount": "embedTarget",
       "what": [
-        "One shader file of the order written as the files for",
-        "html, react, next, vue, svelte, framer, webflow or json,",
-        "each with its own runtime, kept in the build's handoff",
-        "folder for the client's developer; the page lists them."
+        "One shader file of the order written for each target the",
+        "target prop names, kept in the build's handoff folder",
+        "for the client's developer; the page lists them."
       ],
       "props": {
         "type": "object",
@@ -1232,10 +1228,8 @@
       "kind": "mount",
       "mount": "envRenderer",
       "what": [
-        "A real-time three.js world behind text: sky, coast,",
-        "desert terrain, interior, abstract shapes, dunes, a",
-        "skyline, a product studio or an arcade of arches, lit by",
-        "a chosen rig and finish."
+        "A real-time three.js world behind text, lit by a chosen",
+        "rig and finish."
       ],
       "props": {
         "type": "object",
@@ -2067,10 +2061,9 @@
       "kind": "mount",
       "mount": "loadModel",
       "what": [
-        "Loads a glTF with compressed KTX2 textures and falls",
-        "back to a plain file where the GPU lacks the format. The",
-        "page keeps the Meshopt path only and bans unsafe-eval,",
-        "so KTX2 textures fall back to the plain copy."
+        "Loads a glTF with compressed KTX2 textures; falls back",
+        "to a plain file where the GPU lacks the format (the page",
+        "bans unsafe-eval, so KTX2 falls back to the plain copy)."
       ],
       "props": {
         "type": "object",
@@ -2113,8 +2106,7 @@
       "mount": "mountLanyard",
       "what": [
         "A name badge hanging on a rope; the visitor can grab it,",
-        "throw it and watch it swing to rest. The first three",
-        "lines of the mount are its name, role and company."
+        "throw it and watch it swing to rest."
       ],
       "props": {
         "type": "object",
@@ -2301,9 +2293,8 @@
       "mount": "mountLiveCursors",
       "what": [
         "Visitors on the same page see each other's pointers as",
-        "small rings that glide; no names, no storage, off until",
-        "the order turns it on and the site's own host runs the",
-        "relay."
+        "small rings that glide; no storage, off until the order",
+        "turns it on."
       ],
       "props": {
         "type": "object",
@@ -3099,9 +3090,8 @@
       "kind": "mount",
       "mount": "mountPathScrub",
       "what": [
-        "A line drawn down the page, through the mount's children",
-        "taken as milestones, as the visitor scrolls, with a",
-        "marker carried along it."
+        "A line drawn down the page through its milestones as the",
+        "visitor scrolls, with a marker carried along it."
       ],
       "props": {
         "type": "object",
@@ -3912,9 +3902,8 @@
       "kind": "mount",
       "mount": "solidRenderer",
       "what": [
-        "A raymarched 3D solid in clay, lacquer, metal, glass or",
-        "matcap, drawn in one WebGL2 shader over the page",
-        "picture."
+        "A raymarched 3D solid drawn in one WebGL2 shader over",
+        "the page picture."
       ],
       "props": {
         "type": "object",
@@ -4068,8 +4057,7 @@
       "kind": "mount",
       "mount": "marketingMountShader",
       "what": [
-        "A full-frame WebGL2 aurora shader: curtain-aurora,",
-        "veil-aurora, dome-aurora, barcode-curtain."
+        "A full-frame WebGL2 aurora shader."
       ],
       "props": {
         "type": "object",
@@ -4294,8 +4282,7 @@
       "kind": "mount",
       "mount": "marketingMountShader",
       "what": [
-        "A full-frame WebGL2 fabric shader: satin-silk,",
-        "folded-silk, shell-nacre, brushed-disc."
+        "A full-frame WebGL2 fabric shader."
       ],
       "props": {
         "type": "object",
@@ -4385,8 +4372,7 @@
       "kind": "mount",
       "mount": "marketingMountShader",
       "what": [
-        "A full-frame WebGL2 light shader: searchlight-sweep,",
-        "louver-laser, solar-flare, ember-plume."
+        "A full-frame WebGL2 light shader."
       ],
       "props": {
         "type": "object",
@@ -4476,8 +4462,7 @@
       "kind": "mount",
       "mount": "marketingMountShader",
       "what": [
-        "A full-frame WebGL2 lines shader: contour-flow,",
-        "thread-field, hatch-drift."
+        "A full-frame WebGL2 lines shader."
       ],
       "props": {
         "type": "object",
@@ -4582,8 +4567,7 @@
       "kind": "mount",
       "mount": "marketingMountShader",
       "what": [
-        "A full-frame WebGL2 particles shader: ember-rise,",
-        "star-drift, dust-motes."
+        "A full-frame WebGL2 particles shader."
       ],
       "props": {
         "type": "object",
@@ -4688,8 +4672,7 @@
       "kind": "mount",
       "mount": "marketingMountShader",
       "what": [
-        "A full-frame WebGL2 pattern shader: topo-contours,",
-        "rosette-halftone, chladni-plate, lissajous-scope."
+        "A full-frame WebGL2 pattern shader."
       ],
       "props": {
         "type": "object",
@@ -4779,8 +4762,7 @@
       "kind": "mount",
       "mount": "marketingMountShader",
       "what": [
-        "A full-frame WebGL2 ripples shader: pond-rings,",
-        "rain-glass, heat-shimmer."
+        "A full-frame WebGL2 ripples shader."
       ],
       "props": {
         "type": "object",
@@ -4885,8 +4867,7 @@
       "kind": "mount",
       "mount": "marketingMountShader",
       "what": [
-        "A full-frame WebGL2 sky shader: dawn-sky, stellar-sky,",
-        "mist-horizon, arc-horizon."
+        "A full-frame WebGL2 sky shader."
       ],
       "props": {
         "type": "object",
@@ -4976,8 +4957,7 @@
       "kind": "mount",
       "mount": "marketingMountShader",
       "what": [
-        "A full-frame WebGL2 solid shader: crystal-hopper,",
-        "origami-fold, fresnel-lens, frost-glaze."
+        "A full-frame WebGL2 solid shader."
       ],
       "props": {
         "type": "object",
@@ -5067,8 +5047,7 @@
       "kind": "mount",
       "mount": "marketingMountShader",
       "what": [
-        "A full-frame WebGL2 vortex shader: spiral-vortex,",
-        "bloom-vortex, kelvin-shear, hyperdrive-tunnel."
+        "A full-frame WebGL2 vortex shader."
       ],
       "props": {
         "type": "object",
@@ -5158,9 +5137,7 @@
       "kind": "mount",
       "mount": "marketingMountShader",
       "what": [
-        "A full-frame WebGL2 water shader: caustic-lagoon,",
-        "depth-lagoon, wave-tank, ribbon-wave, mercury-pool,",
-        "oil-film, lava-lamp, ink-marble."
+        "A full-frame WebGL2 water shader."
       ],
       "props": {
         "type": "object",
@@ -5254,8 +5231,7 @@
       "kind": "mount",
       "mount": "marketingMountShader",
       "what": [
-        "A full-frame WebGL2 waves shader: swell-layers,",
-        "dune-bands, cymatic-plate."
+        "A full-frame WebGL2 waves shader."
       ],
       "props": {
         "type": "object",
@@ -5612,9 +5588,8 @@
       "kind": "bake",
       "mount": "stylise",
       "what": [
-        "Turns a picture into a guilloche, recursive grid,",
-        "Mondrian, tracking-marker or pixel-stretch picture and",
-        "an editable SVG."
+        "Turns a picture into a stylised picture (the effect",
+        "prop) and an editable SVG."
       ],
       "props": {
         "type": "object",
@@ -5773,9 +5748,9 @@
       "kind": "mount",
       "mount": "mountTextGlyph",
       "what": [
-        "The mount's own words either jitter as two faint ghost",
-        "copies a few times and settle, or wipe on as a hairline",
-        "outline and then fill. No colour split, no gradient."
+        "The mount's own words jitter as faint ghost copies and",
+        "settle, or wipe on as a hairline outline and fill. No",
+        "colour split, no gradient."
       ],
       "props": {
         "type": "object",
@@ -6544,8 +6519,7 @@
       "kind": "markup",
       "mount": "uiMotionPiece",
       "what": [
-        "Loaders, an AI thinking state, an assistant pill, an",
-        "orb, a glow card and chart bars as plain HTML and CSS."
+        "Small motion pieces (the id prop) as plain HTML and CSS."
       ],
       "props": {
         "type": "object",
@@ -6613,9 +6587,8 @@
       "kind": "bake",
       "mount": "runVideoFx",
       "what": [
-        "Bakes a clip with a slit-scan, motion-trace, VHS,",
-        "motion-blur or CRT move into an H.264 MP4 the page",
-        "plays."
+        "Bakes a clip with a film move (the preset prop) into an",
+        "H.264 MP4 the page plays."
       ],
       "props": {
         "type": "object",
