@@ -42,7 +42,8 @@ Arabic site is the same design filled with the Arabic copy.
 
 ## Repair and restart
 - Every seat answer is cached in `site-work/` beside the order, under
-  the hash of what was asked; each round's faults are written there. A rerun, a crash or a held review pays nothing twice.
+  the hash of what was asked; each round's faults are written there. A rerun,
+  a crash or a held review pays nothing twice.
 - Faults are grouped by page (or system). Only those units are asked
   again, once, with all their faults. Good pages are not re-asked.
 - Copy faults (answer block, banned words, claims, a title,
