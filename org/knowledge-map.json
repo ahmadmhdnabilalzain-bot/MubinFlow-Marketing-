@@ -12411,7 +12411,7 @@
    }
   },
   {
-   "match": "skills/video-editing/performance-prompts.md",
+   "match": "skills/video-editing/performance-failures.md",
    "services": [
     "ugc-photo-video",
     "social-content",
@@ -12430,7 +12430,17 @@
    }
   },
   {
-   "match": "skills/video-editing/performance-failures.md",
+   "match": [
+    "skills/film-producer/frameworks/short-film-concept",
+    "s.md"
+   ],
+   "services": [
+    "ugc-photo-video"
+   ],
+   "byName": true
+  },
+  {
+   "match": "skills/video-editing/performance-prompts.md",
    "services": [
     "ugc-photo-video",
     "social-content",
