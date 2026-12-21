@@ -181,6 +181,15 @@ describe("a reel may ask for a generated film instead (soc-film)", () => {
     const got = await a.write(BRIEF, ["2026-12-28"], "instagram");
     expect(got[0]!.film?.score).toEqual({ prompt: "Calm oud, warm morning" });
   });
+  it("carries beat and captions: cuts on the beat, words burned in "
+    + "(f-assemble)", async () => {
+    const a = agentsOf(async (r) => { await r.dispatch("pieces", {
+      pieces: [{ ...POST, kind: "reel", film: { ...FILM,
+        score: { prompt: "Calm oud" }, beat: true, captions: true } }] }); });
+    const got = await a.write(BRIEF, ["2026-12-28"], "instagram");
+    expect(got[0]!.film?.beat).toBe(true);
+    expect(got[0]!.film?.captions).toBe(true);
+  });
   it("planted: film and motion together, film on a post, a film of "
     + "thirteen shots, and a film with an unknown voice language are not "
     + "accepted", async () => {
