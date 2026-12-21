@@ -52,7 +52,9 @@ function rig(name, { writes, fix, renderFails = false }) {
     seams: (extra = {}) => socialSeams({ agents, pictures, base,
       platform: 'instagram', jobsRoot: path.join(base, 'jobs'),
       job: `INT-social-${name}`, briefOf: brief,
-      catalogue: 'THE CATALOGUE SUMMARY', ...extra }) };
+      catalogue: 'THE CATALOGUE SUMMARY',
+      describe: async (file) => ({ text: `WRITTEN DESCRIPTION of `
+        + `${path.basename(file)}` }), ...extra }) };
 }
 
 const out = {};
@@ -75,8 +77,8 @@ const AT = '2026-12-21T08:00:00Z';
   rendered: r.log.render.map((x) => x.id), catalogue: r.log.catalogue[0],
   seatFilm: r.log.seat.map((f) => f && Object.keys(f).sort()),
   seatPaths: r.log.seat[0] && [fs.existsSync(r.log.seat[0].file),
-    fs.existsSync(r.log.seat[0].contactSheet),
-    path.isAbsolute(r.log.seat[0].file)], approved: a.ok,
+    path.isAbsolute(r.log.seat[0].file)],
+  seatWords: r.log.seat[0]?.description, approved: a.ok,
   deliveredOk: d.ok };
 }
 // 2. refusals in words, before any picture or render; one repair fixes

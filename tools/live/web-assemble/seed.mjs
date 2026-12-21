@@ -23,7 +23,7 @@ transcript: 'Owner: we roast every Thursday and ship fresh. We want people '
   + 'to take the monthly bag and to book a Saturday cupping seat. The '
   + 'name on the page is Marsa Roasters.' };
 
-const CONCEPT = { id: 'c1', name: 'Thursday roast',
+export const CONCEPT = { id: 'c1', name: 'Thursday roast',
   centralIdea: 'Every bag is roasted on a Thursday and shipped fresh.',
   palette: ['1F1A17', 'F2E8DC', 'C9803A'], layout: ['header with the '
     + 'wordmark Marsa Roasters', 'hero', 'the roast', 'subscription',
@@ -37,7 +37,9 @@ const CONCEPT = { id: 'c1', name: 'Thursday roast',
     + 'quiet motion, large type. Dark text on light, light on dark.' };
 
 /** Writes the order folder; returns the order file's path. */
-export function seedOrder(out, c = {}) {
+export function seedOrder(out, given = {}) {
+  // a bare concept (the earlier calls) or { intake, concept, standIn }
+  const c = given.centralIdea ? { concept: given } : given;
   const INTAKE_ = c.intake ?? INTAKE, CONCEPT_ = c.concept ?? CONCEPT;
   const ME = c.standIn ?? STAND_IN;
   const dir = path.join(out, 'order');

@@ -12,7 +12,7 @@ import * as intl from './seo-geo-g-intl.mjs';
 import * as links from './seo-geo-g-links.mjs';
 import * as extra from './seo-geo-g-extra.mjs';
 import { MORE } from './seo-geo-g-more.mjs';
-import { loadDir } from './seo-geo-site.mjs';
+import { loadDir, NO_ADDRESS } from './seo-geo-site.mjs';
 import { loadUrl } from './seo-geo-url.mjs';
 
 const g = (id, items, title, run) => ({ id, items, title, run });
@@ -120,6 +120,18 @@ export const SITE_LEVEL = ['brand-hub', 'glossary', 'bing-verify',
 export const gatesAt = (level = 'site') => level === 'page'
   ? GATES.filter((x) => !SITE_LEVEL.includes(x.id)) : GATES;
 
+/** The gates that need the site's absolute address (its origin): they
+ * read the root files the technical layer writes from the origin
+ * (robots, sitemap, llms, the 404 page) or the absolute links it puts in
+ * the head (canonical, hreflang, OpenGraph, schema). A build whose
+ * client has no domain yet runs the page level without them; they run
+ * at handover, once the client names the domain and the layer has been
+ * written through the same technical layer (tools/lib/site-handover). */
+export const ORIGIN_GATES = ['robots-bots', 'robots-assets', 'canonical-self',
+  'canonical-lang', 'sitemap-clean', 'real-404', 'jsonld-valid',
+  'in-language', 'social-tags', 'hreflang-pairs', 'hreflang-targets',
+  'ld-linked', 'ld-visible', 'llms-curated', 'llms-dated'];
+
 /** Every item number a gate covers. */
 export const COVERED = [...new Set(GATES.flatMap((x) => x.items)
   .concat([9]))].sort((a, b) => a - b);
@@ -135,7 +147,12 @@ export function checkSeoGeoDir(dir, opts = {}) {
   const config = { ...(opts.config ?? {}) };
   const site = loadDir(dir, { ...opts, config });
   if (!site.origin) return NO_ORIGIN(dir);
-  return runGates(site, opts.lighthouse ?? config.lighthouse, opts.level);
+  // a page-level read of a build with no address yet: the gates that
+  // need the origin wait for the handover (they are named in the gaps)
+  const skip = opts.level === 'page' && site.origin === NO_ADDRESS
+    ? ORIGIN_GATES : [];
+  return runGates(site, opts.lighthouse ?? config.lighthouse, opts.level,
+    skip);
 }
 
 /** Runs every gate. `source`: a folder path or an http(s) address.
@@ -158,9 +175,9 @@ export function seoGeoPreLaunch(dir, opts = {}) {
   report: r };
 }
 
-export function runGates(site, lighthouse, level = 'site') {
+export function runGates(site, lighthouse, level = 'site', skip = []) {
   const problems = [];
-  const run = gatesAt(level);
+  const run = gatesAt(level).filter((x) => !skip.includes(x.id));
   for (const gate of run) {
     for (const m of gate.run(site)) problems.push({ gate: gate.id,
       items: gate.items, where: m.where, message: m.message });
@@ -172,6 +189,9 @@ export function runGates(site, lighthouse, level = 'site') {
       + '--lighthouse <json or folder>); field data has no source yet' });
   else for (const m of v) problems.push({ gate: 'vitals-lab', items: [9],
     where: m.where, message: m.message });
+  if (skip.length) gaps.push({ gate: 'origin-later', items: [],
+    note: `no domain yet: ${skip.join(', ')} run at handover, when the `
+      + 'client names the domain' });
   if (site.mode === 'dir') gaps.push({ gate: 'live-only', items: [7, 19],
     note: 'folder mode cannot see http to https, www, the 404 status '
       + 'or bot answers: run the checker on the live address' });

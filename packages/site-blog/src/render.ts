@@ -1,6 +1,7 @@
 // The blog's pages as plain HTML. A page has the direction of its own
 // language: Arabic reads right to left, set on the page, on the body
 // and on every list item, so a mixed index keeps each post's direction.
+import { clientLine } from "../../../org/client-arabic/lines";
 import type { Lang, Post } from "./post";
 import { feedPath, indexPath, type BlogSite, postPath } from "./site";
 
@@ -67,6 +68,7 @@ export function renderIndex(site: BlogSite, posts: readonly Post[]): string {
   return [head(site, site.lang, `${BLOG_WORD[site.lang]} | ${site.name}`,
     `${BLOG_WORD[site.lang]} ${site.name}`, indexPath(site), false),
   `<body dir="${dirOf(site.lang)}">`, nav(site, site.lang),
-  `<main><h1>${BLOG_WORD[site.lang]}</h1><ul>`, ...items,
-  "</ul></main></body></html>", ""].join("\n");
+  `<main><h1>${BLOG_WORD[site.lang]}</h1>`, ...(items.length ? ["<ul>",
+    ...items, "</ul>"] : [`<p>${esc(clientLine("site-empty.blogNone")
+    [site.lang])}</p>`]), "</main></body></html>", ""].join("\n");
 }

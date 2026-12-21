@@ -12,6 +12,7 @@ import { check, ConversionEvent } from "@payroll/marketing-conversions";
 import { addDays, gulfDate } from "./ads-core";
 import type { Words } from "./ads-order-texts";
 import type { AdsPlatform } from "./ads-ports";
+import { PLATFORM_NAMES } from "./platform-names";
 import type { JobEnv } from "./jobs";
 
 /** The client's recorded conversions and customer paths of one order. */
@@ -49,14 +50,7 @@ const METHODS: Method[] = ["first", "last", "linear", "timeDecay",
   "markov", "shapley"];
 const PLATFORMS: AdsPlatform[] = ["meta", "tiktok", "google", "snapchat",
   "linkedin", "x", "pinterest"];
-const NAMES: Record<AdsPlatform, Words> = {
-  meta: { en: "Facebook and Instagram", ar: "فيسبوك وإنستغرام" },
-  tiktok: { en: "TikTok", ar: "تيك توك" },
-  google: { en: "Google", ar: "جوجل" },
-  snapchat: { en: "Snapchat", ar: "سناب شات" },
-  linkedin: { en: "LinkedIn", ar: "لينكدإن" },
-  x: { en: "X", ar: "إكس" },
-  pinterest: { en: "Pinterest", ar: "بنترست" } };
+const NAMES = PLATFORM_NAMES;
 const OTHER: Words = { en: "other places", ar: "أماكن أخرى" };
 
 const n = (v: number) => String(Math.round(v)).replace(

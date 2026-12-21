@@ -24,6 +24,7 @@ import type {
   AdsInbound, AdsMoney, AdsPlatform, AdsPorts, AdsRepliesPort,
 } from "./ads-ports";
 import { queueClientMessage } from "./client-messages";
+import { platformAds } from "./platform-names";
 import type { JobEnv, JobRan } from "./jobs";
 import type { ServiceRecords } from "./records";
 
@@ -71,16 +72,7 @@ export const recordedNegative = (text: string): boolean =>
   COMPLAINT.some((w) => text.toLowerCase().includes(w));
 
 type Words = { en: string; ar: string };
-const NAMES: Record<string, Words> = {
-  meta: { en: "your Facebook and Instagram ads", ar: "إعلانات فيسبوك "
-    + "وإنستغرام" }, tiktok: { en: "your TikTok ads", ar: "إعلانات "
-    + "تيك توك" }, google: { en: "your Google ads", ar: "إعلانات جوجل" },
-  snapchat: { en: "your Snapchat ads", ar: "إعلانات سناب شات" },
-  linkedin: { en: "your LinkedIn ads", ar: "إعلانات لينكدإن" },
-  x: { en: "your X ads", ar: "إعلانات إكس" }, pinterest: {
-    en: "your Pinterest ads", ar: "إعلانات بنترست" } };
-const nameOf = (subject: string): Words => NAMES[subject]
-  ?? { en: "your ads and pages", ar: "إعلاناتكم وصفحاتكم" };
+const nameOf = (subject: string): Words => platformAds(subject);
 const HELD_NOTE = "Held: a comment alarm is open on this order.";
 
 /** What the client reads when an alarm opens: the crisis playbook's

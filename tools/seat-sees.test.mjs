@@ -8,14 +8,21 @@ import fs from 'node:fs';
 import os from 'node:os';
 import path from 'node:path';
 import { execFileSync } from 'node:child_process';
+import { describeFilm } from './lib/motion-gemini.mjs';
+import { hashOf, longestGap, sheetParts, wordFloor, wordsOf }
+  from './lib/motion-notes.mjs';
+import { seatFacts } from './lib/social-film.mjs';
+import { orderLook } from './lib/order-look.mjs';
+import { measureVideo } from './lib/motion-measure.mjs';
 import { seatAsk } from './lib/approval-seats.mjs';
 import { barJudge } from './lib/bar-judge.mjs';
 import { generate } from './lib/gen-loop.mjs';
 import { loopConfig } from './lib/gen-loop-config.mjs';
 import { contentOf } from './lib/claude-ask.mjs';
 import { assemble, withKnowledge } from './lib/model-door.mjs';
-import { VISUAL_ARTIFACTS, adLook, assertSees, filmFrames, logoLook,
-  pageShots, pictureFile, socialLook } from './lib/seat-eyes.mjs';
+import * as eyes from './lib/seat-eyes.mjs';
+import { VISUAL_ARTIFACTS, adLook, asImages, assertSees, filmFacts,
+  logoLook, pageShots, pictureFile, socialLook } from './lib/seat-eyes.mjs';
 
 const root = new URL('../', import.meta.url).pathname;
 const EYE = path.join(root, 'tools/fixtures/seat-eye.png');
@@ -99,28 +106,108 @@ test('the page is seen at 390 and 1440, fold and full', async () => {
   assert.ok(s[1].bytes.length !== s[0].bytes.length);
 });
 
-test('a reel is seen as plate, contact sheet and three frames', () => {
-  const d = tmp();
-  const film = path.join(d, 'p1.mp4');
+const FILM = (d) => {
+  const f = path.join(d, 'p1.mp4');
   execFileSync('ffmpeg', ['-y', '-loglevel', 'error', '-f', 'lavfi', '-i',
-    'testsrc=size=270x480:rate=10:duration=2', '-pix_fmt', 'yuv420p', film]);
-  const sheet = path.join(d, 'sheet.png');
+    'testsrc=size=270x480:rate=10:duration=2', '-pix_fmt', 'yuv420p', f]);
+  return f;
+};
+// a description that meets 4os for the measured film (a fake model)
+const answerFor = (m) => {
+  const words = (n) => Array(n).fill('moves').join(' ');
+  const per = Math.ceil(wordFloor(m.durationS) / 6);
+  const steps = Math.ceil(m.durationS);
+  return { timeline: Array.from({ length: steps }, (_, i) => ({
+    start: i, end: Math.min(m.durationS, i + 1), what: words(per),
+    direction: 'left', speed: 'steady', easing: 'soft', smooth: true })),
+  sections: Object.fromEntries(['hook', 'shots', 'captions', 'transitions',
+    'effects', 'sfx', 'music', 'voiceover', 'colour', 'typography',
+    'pacing', 'branding', 'cta', 'endingLoop'].map((k) => [k,
+    k === 'typography' ? `overlay ${words(40)}`
+      : k === 'music' ? `none measured ${words(40)}` : words(40)])),
+  archetypes: [{ kind: 'motion-graphics', from: 0, to: m.durationS }],
+  sheet: Object.fromEntries(sheetParts([{ kind: 'motion-graphics' }])
+    .filter((p) => p.key).map((p) => [p.key, `#112233 ${words(30)}`])),
+  arabicCaptions: [] };
+};
+
+test('a film is judged from its description: no frame or contact '
+  + 'sheet reaches the seat', async () => {
+  const d = tmp();
+  const sheet = path.join(d, 'p1-sheet.png');
   fs.copyFileSync(EYE, sheet);
-  const files = socialLook({ picture: EYE, film: {}, dir: d,
-    facts: { file: film, contactSheet: sheet, lengthMs: 2000 } });
-  assert.equal(files.length, 5);
-  assert.deepEqual(files.map((f) => f.name).slice(0, 2),
-    ['post-picture.png', 'film-contact-sheet.png']);
-  assert.equal(filmFrames(film, path.join(d, 'f'), 2000).length, 3);
-  assert.equal(socialLook({ picture: EYE, dir: d }).length, 1);
-  assert.throws(() => assertSees([], 'x'), /carries none/);
+  const files = socialLook({ picture: EYE });
+  assert.deepEqual(files.map((f) => f.name), ['post-picture.png']);
+  assert.equal('filmFrames' in eyes, false);
+  assert.throws(() => asImages([...files, pictureFile(sheet)]),
+    /never frames or a contact sheet/);
+  assert.throws(() => asImages([pictureFile(EYE, 'frame-1.png')]),
+    /never frames/);
+  const facts = filmFacts({ file: 'p1.mp4', lengthMs: 2000,
+    contactSheet: sheet, frameTimesMs: [0, 100] }, 'the film shows x');
+  assert.deepEqual(Object.keys(facts).sort(), ['description', 'file',
+    'lengthMs']);
+  assert.throws(() => filmFacts({ file: 'p1.mp4', lengthMs: 2000 }, ''),
+    /carries none/);
+  assert.deepEqual(filmFacts({ error: 'no' }, ''), { error: 'no' });
+  const order = { records: [{ artifact: 'website-build',
+    files: [FILM(d), EYE] }] };
+  const look = await orderLook(order, 'website-build');
+  assert.deepEqual(look.map((f) => f.name), ['seat-eye.png']);
+});
+
+test('the description of a film meets 4os, is made once and filed '
+  + 'beside it, and every seat reuses it', async () => {
+  const d = tmp();
+  const film = FILM(d);
+  const m = measureVideo(film);
+  let asks = 0;
+  const askFn = async () => { asks++; return { answer: answerFor(m),
+    model: 'gemini-test' }; };
+  const first = await describeFilm(film, { askFn, usage: {}, root: d });
+  assert.equal(first.made, true);
+  assert.equal(asks, 1);
+  assert.ok(wordsOf(first.note) >= wordFloor(m.durationS));
+  assert.ok(longestGap(first.note.timeline, m.durationS) <= 2);
+  assert.equal(first.note.sha256, hashOf(new Uint8Array(
+    fs.readFileSync(film))));
+  assert.equal(fs.readFileSync(`${film}.description.txt`, 'utf8'),
+    first.text);
+  assert.match(first.text, /Measured by code \(true\)/);
+  // the creative director, the approval seat and a second look: one ask
+  const seats = await Promise.all([1, 2, 3].map(() => seatFacts(d,
+    { file: 'p1.mp4', lengthMs: 2000 }, (f) => describeFilm(f,
+      { askFn, usage: {}, root: d }))));
+  assert.equal(asks, 1);
+  assert.ok(seats.every((s) => s.description === first.text));
+  assert.ok(seats.every((s) => !('contactSheet' in s)));
+  // a description below the floor is refused, never filed or used
+  const full = answerFor(m);
+  const short = { ...full, timeline: [{ start: 0, end: 2, what: 'x',
+    direction: 'x', speed: 'x', easing: 'x', smooth: true }],
+  sections: { ...Object.fromEntries(Object.keys(full.sections).map((k) =>
+    [k, 'seen'])), typography: 'overlay', music: 'measured tempo' },
+  sheet: Object.fromEntries(Object.keys(full.sheet).map((k) =>
+    [k, '#112233 x'])) };
+  const d2 = tmp();
+  await assert.rejects(describeFilm(FILM(d2), { usage: {}, root: d2,
+    askFn: async () => ({ answer: short, model: 'g' }) }),
+  /fell short/);
+  assert.equal(fs.existsSync(`${path.join(d2, 'p1.mp4')}.description.txt`),
+    false);
 });
 
 test('an ad is seen at its placement size; a kit as its pictures',
   async () => {
-    const [a] = await adLook([{ id: 'c1', platform: 'meta', file: EYE,
-      size: { w: 1080, h: 1350 } }]);
+    const { files: [a], films } = await adLook([{ id: 'c1',
+      platform: 'meta', picture: { kind: 'still', file: EYE },
+      size: { w: 1080, h: 1350 } }, { id: 'c2', platform: 'tiktok',
+      picture: { kind: 'video', description: 'A film about bread.' } }]);
     assert.equal(a.name, 'c1-meta-1080x1350.png');
+    assert.deepEqual(films, [{ name: 'c2-tiktok.txt',
+      text: 'A film about bread.' }]);
+    await assert.rejects(adLook([{ id: 'c3', platform: 'meta' }]),
+      /no picture/);
     const kit = tmp();
     fs.mkdirSync(path.join(kit, 'logo'));
     fs.mkdirSync(path.join(kit, 'cards'));
@@ -141,4 +228,10 @@ test('pictures ride in the message; the cached prefix is the same for '
   assert.ok(c.some((b) => b.type === 'image'));
   const sys = withKnowledge('S', k('judge'));
   assert.ok(!sys.includes(c.find((b) => b.type === 'image').source.data));
+  // a film's description rides in the message, never in the prefix
+  const before = k('creative-director').prefix;
+  const text = 'DESCRIPTION-OF-A-FILM '.repeat(20);
+  assert.ok(!before.includes('DESCRIPTION-OF-A-FILM'));
+  assert.ok(contentOf(text, [eye()]).some((b) => b.text === text));
+  assert.equal(k('creative-director').prefix, before);
 });

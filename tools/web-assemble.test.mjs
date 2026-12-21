@@ -71,7 +71,8 @@ test('refuses in words: unknown id, schema, fallback, bake, no adapter',
       /not valid JSON/);
     assert.match(await say(mount('shader-aurora', '', '  <i></i> ')),
       /no fallback content/);
-    assert.match(await say(mount('video-fx-clip')), /bake block/);
+    assert.match(await say(mount('video-fx-clip')), /must be a file of/);
+    assert.match(await say(mount('embed-target')), /another platform/);
     assert.match(await say(mount('ar-viewer')), /cannot be placed/);
     assert.match(await say(mount('msdf-text')), /cannot be placed/);
     assert.match(await say('<div data-mf-block="fluid-ink"><p>x'),
@@ -84,7 +85,7 @@ test('refuses a page over the total budget and too many blocks', async () => {
   assert.match(r.faults.join(), /declare \d+ gzip bytes/);
   const many = page(...Array(3).fill(mount('fluid-ink')));
   const m = await run(many, { limits: { mounts: 2 } });
-  assert.match(m.faults.join(), /3 blocks; 2 is the most/);
+  assert.match(m.faults.join(), /3 blocks that draw; 2 is the most/);
 });
 
 test('an order file replaces a placeholder path; none is refused', () => {

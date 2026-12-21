@@ -1,0 +1,46 @@
+capc-text-marks live proof (LEDGER 4kg, 4vy)
+Date: 2026-12-21  Unit: capc-text-marks  Closes: TX14
+Spend: none (no model, picture, video or voice step; no fal call).
+
+What ran: lab/cap-map/web-c/text-marks/prove.ts opens index.html in
+Chromium through our own module (packages/site-runtime/src/fx/text-marks):
+four marks (two highlights, one underline, one strike; one in Arabic)
+plus word focus, at 1440 wide, 375 wide and with reduced motion.
+Frames: lab/cap-map/web-c/text-marks/frames/*.png (early = sweep at
+150 ms, final = finished). Run log: lab/cap-map/web-c/text-marks/run.log
+
+--- run.log ---
+run 2026-12-21T01:02:55.460Z
+desktop-1440: 1440px reduced=false marks=4
+  mark 0: 2 line box(es) mf-mark mf-mark-highlight origin=left center animations=2 widths=18,0
+  mark 1: 1 line box(es) mf-mark mf-mark-underline origin=left center animations=1 widths=27
+  mark 2: 1 line box(es) mf-mark mf-mark-highlight origin=right center animations=1 widths=26
+  mark 3: 1 line box(es) mf-mark mf-mark-strike origin=left center animations=1 widths=11
+  page errors: 0
+phone-375: 375px reduced=false marks=4
+  mark 0: 2 line box(es) mf-mark mf-mark-highlight origin=left center animations=2 widths=0,0
+  mark 1: 2 line box(es) mf-mark mf-mark-underline origin=left center animations=2 widths=0,0
+  mark 2: 1 line box(es) mf-mark mf-mark-highlight origin=right center animations=1 widths=0
+  mark 3: 1 line box(es) mf-mark mf-mark-strike origin=left center animations=1 widths=0
+  page errors: 0
+reduced-1440: 1440px reduced=true marks=4
+  mark 0: 2 line box(es) mf-mark mf-mark-highlight origin=left center animations=0 widths=172,112
+  mark 1: 1 line box(es) mf-mark mf-mark-underline origin=left center animations=0 widths=265
+  mark 2: 1 line box(es) mf-mark mf-mark-highlight origin=right center animations=0 widths=254
+  mark 3: 1 line box(es) mf-mark mf-mark-strike origin=left center animations=0 widths=109
+  page errors: 0
+
+--- checks ---
+Tests of the unit, base (module absent): 24 skipped, file fails to load
+Tests of the unit, with the module: 24 passed (24)
+Package tests (all files): 642 passed, 1 failed, 2 skipped. The one
+failure, tests/post-chain.test.ts, fails the same on the base branch
+(web-b/post/index.ts, uniforms tDither): named, not fixed.
+tsc --noEmit: 2 errors, both in tests/web-b-alpha-review.test.ts, on the
+base too; none in this unit.
+node tools/check-lines.mjs: line length ok (max 80)
+node tools/pool.mjs ingest-check: every source is at the baseline or ingested
+
+Bug found by the live run and fixed: the resize observer reports once
+on start, which rebuilt the boxes and cancelled the sweep. A test now
+keeps the sweep running past the first frames.

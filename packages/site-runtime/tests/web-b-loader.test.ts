@@ -4,6 +4,7 @@ import {
   shellCss, words, type ManifestItem, type Timer,
 } from "../src/web-b/loader";
 import type { Env } from "../src/capabilities";
+import { clientLine, filedArabic } from "../../../org/client-arabic/lines";
 
 const DESK: Env = { reducedMotion: false, coarsePointer: false,
   saveData: false, webgl: true, lowMemory: false, width: 1280, dpr: 1 };
@@ -160,11 +161,13 @@ describe("what is shown, and to whom", () => {
   });
   it("English and Arabic words and digits", () => {
     expect(words("en").skip).toBe("Skip");
-    expect(words("ar").skip).toMatch(/[\u0600-\u06FF]/);
-    expect(words("ar").busy).toMatch(/[\u0600-\u06FF]/);
+    expect(words("ar").skip).toBe(clientLine("site-words.loader-skip").ar);
+    expect(words("ar").busy).toBe(clientLine("site-words.loader-busy").ar);
+    expect(filedArabic("site-words.loader-skip")).toMatch(/[\u0600-\u06FF]/);
     expect(percentText(0.426, "en")).toBe("43%");
     expect(percentText(0.426, "ar")).toBe("43%");
-    expect(percentText(0.426, "ar", true)).toBe("٤٣٪");
+    expect(percentText(0.426, "ar", true))
+      .toBe(`٤٣${clientLine("site-words.percent-arabic").ar}`);
     expect(percentText(2, "en")).toBe("100%");
     expect(percentText(-1, "en")).toBe("0%");
   });

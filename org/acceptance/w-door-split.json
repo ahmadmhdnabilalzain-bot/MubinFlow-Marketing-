@@ -1,0 +1,25 @@
+{
+  "unit": "W-DOOR-SPLIT",
+  "branch": "claude/w-door-split",
+  "sha": "b9c1bd4a",
+  "date": "2026-12-21",
+  "ledger": [
+    "4fq",
+    "4rb",
+    "4us",
+    "4uv",
+    "4vh",
+    "4vn"
+  ],
+  "checks": [
+    {
+      "cmd": "node --test (files listed in the output)",
+      "output": "org/acceptance/runs/w-door-split-tests.txt"
+    }
+  ],
+  "live": "docs/verification/w-door-split.txt",
+  "visual": false,
+  "review": "lead 2026-12-20: re-ran checks, read diff; merged",
+  "gaps": [],
+  "status": "done"
+}

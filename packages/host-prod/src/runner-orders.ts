@@ -7,11 +7,13 @@
 import fs from "node:fs";
 import path from "node:path";
 import { pathToFileURL } from "node:url";
-import { readBuildOf } from "@payroll/marketing-site-deploy";
+import { readBuildFilesOf } from "@payroll/marketing-site-deploy";
 import type { WebsiteOrderPorts } from "@payroll/marketing-worker-service";
 import type { SqlRunner } from "@payroll/marketing-host-pg";
 import { paymentRecord } from "@payroll/marketing-signup";
-import { marketingSaveVersion } from "@payroll/marketing/marketing";
+import {
+  marketingRecordAsset, marketingSaveVersion,
+} from "@payroll/marketing/marketing";
 import type { ProdHost } from "./build";
 
 type Files = (client: string) => Record<string, string>;
@@ -174,6 +176,29 @@ export type Deliver = (i: { client: string; job: string; version: number;
   name: string; files: { path: string; bytes: Uint8Array }[] }) =>
   Promise<{ ok: boolean }>;
 
+type Made = { artifact?: string; loop?: { job?: string;
+  render?: { model?: string; route?: string } } };
+
+/** The hero picture the build copied beside index.html is a picture we
+ * made: its asset record (model, route, the loop record's id) is read
+ * from the order's picture step and filed once, so the zip's licence
+ * lines can name it. A record already filed is not filed again. */
+async function fileHeroAsset(h: ProdHost, client: string, job: string,
+  orderFile: string, built: { path: string }[]): Promise<void> {
+  const hero = built.find((f) => /-hero-picture\.[a-z]+$/.test(f.path));
+  if (!hero) return;
+  let records: Made[] = [];
+  try { records = JSON.parse(fs.readFileSync(orderFile, "utf8")).records
+    ?? []; } catch { return; }
+  const made = [...records].reverse().find((r) => r.artifact
+    === "website-concept-pictures" && r.loop?.render?.model);
+  const r = made?.loop?.render;
+  if (!made?.loop?.job || !r?.model || !r.route) return;
+  await marketingRecordAsset(h.ports.store, { client, jobNumber: job,
+    path: hero.path, origin: "made", model: r.model, route: r.route,
+    loop: made.loop.job, at: h.time.iso() } as never);
+}
+
 /** A built site of an approved order with no host yet is delivered as a
  * zip (once for the job): the client gets it with the set-up guides. */
 export async function deliverDue(h: ProdHost, d: OrderDeps & {
@@ -185,17 +210,18 @@ export async function deliverDue(h: ProdHost, d: OrderDeps & {
     for (const id of await port.orders(c)) {
       if ((await port.state(c, id)).step !== "hosting") continue;
       const job = d.tools.jobNumberOf(d.files(c)[id]!, id);
-      let pages: ReturnType<typeof readBuildOf> = [];
-      try { pages = readBuildOf({ root: d.builds,
+      let built: ReturnType<typeof readBuildFilesOf> = [];
+      try { built = readBuildFilesOf({ root: d.builds,
         name: job.toLowerCase() }); } catch { /* no build yet */ }
-      if (pages.length === 0) continue;
+      // the whole folder goes in the zip: pictures and styles too
+      if (!built.some((f) => /\.html?$/i.test(f.path))) continue;
       const key = `deliver:${c}:${job}`;
       const seen = await h.db.query("select 1 from host_kv where area = "
         + "'runner-done' and key = $1", [key]);
       if (seen.rows.length > 0) continue;
+      await fileHeroAsset(h, c, job, d.files(c)[id]!, built);
       const r = await d.deliver({ client: c, job, version: 1,
-        name: `${c}-site`, files: pages.map((p) => ({ path: zipPath(p.path),
-          bytes: p.bytes })) });
+        name: `${c}-site`, files: built });
       if (!r.ok) continue;
       await h.db.query("insert into host_kv values ('runner-done', $1, "
         + "'1', $2) on conflict (area, key) do nothing",

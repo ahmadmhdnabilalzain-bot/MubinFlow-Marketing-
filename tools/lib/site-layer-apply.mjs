@@ -8,6 +8,7 @@ import path from 'node:path';
 import { headTags, wrapLines } from './site-layer.mjs';
 import { rootFiles } from './site-layer-files.mjs';
 import { nameProblem } from './seo-geo-g-links.mjs';
+import { descriptionOf } from './site-layer-spec.mjs';
 
 const slug = (s) => s.toLowerCase().normalize('NFKD')
   .replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
@@ -69,4 +70,25 @@ export function applyTechnicalLayer(dir, spec) {
     fs.writeFileSync(f, wrapLines(html));
   }
   return did;
+}
+
+/** What the layer writes with no address: the description of each page
+ * (no origin in it). The files and tags that need the origin wait for
+ * the handover, when the client names the domain. Idempotent. */
+export function applyPageBasics(dir) {
+  const done = [];
+  const walk = (d) => fs.readdirSync(d, { withFileTypes: true })
+    .flatMap((e) => (e.isDirectory() ? walk(path.join(d, e.name))
+      : [path.join(d, e.name)]));
+  for (const f of walk(dir).filter((x) => /\.html?$/.test(x)
+    && !/(^|\/)404\.html$/.test(x))) {
+    let html = fs.readFileSync(f, 'utf8');
+    const description = descriptionOf(html);
+    if (/name="description"/.test(html) || !description) continue;
+    html = html.replace('</head>', '<meta name="description" content="'
+      + `${description.replace(/"/g, '&quot;')}">\n</head>`);
+    fs.writeFileSync(f, wrapLines(html));
+    done.push(path.relative(dir, f));
+  }
+  return done;
 }

@@ -1,0 +1,209 @@
+FIX-INTEG-2 item 4: the website-launch journey for an order whose
+domain is "not yet", run end to end (English then Arabic walk).
+Command: GU_PROOF_FILE=<this file> npx vitest run
+  -c vitest.journeys.config.ts tests/journeys/website-launch.test.ts
+Result: 2 passed. No paid call, nothing published, nobody contacted.
+The no-domain story is the lines "no domain" and "domain named" in each
+walk: the build holds the page only, the hand-over waits and tells the
+client once, then the domain is named and the layer is written.
+
+[en] sign-up by e-mail code ok; website chosen; order demo-
+    bakery-4171a1-2026-12-20-45d, job C-0001-J001
+[en] form (chat): pages "Home, shop, about, contact"; goal "Order a cake on
+    WhatsApp"; language "English and Arabic"; sections "A home bakery selling
+    custom cakes in Dubai. Hero, signature cakes, ho"
+[en] payment by a signed event; the production door:
+    {"state":"done","result":{"started":"demo-bakery-4171a1-2026-12-20-45d"}}
+[en] WL-1 fixed: the paid unit opened the order file: true; WL-2 fixed: the
+    verified payment is on the file (0 waiting)
+[en] WL-4 fixed: the production door wires the website makers: website-
+    concept-pictures, website-visuals, website-design, website-build, floor-
+    guidelines, website-motion
+[en] order file opened from the signed intake through the flow's own init:
+    demo-bakery-4171a1/order.json
+[en] client sees (en): "We are now working on the design direction. Expect it
+    by 2026-12-26."
+[en] steps to the client's turn: website-concept > website-concept-pictures >
+    pick
+[en] concepts: 5 shown to the client; client sees (en): "Your turn: please
+    choose the website concept you like best. We carry on within a day of your
+    reply, and expect"
+[en] pick: c3 joined the order at its lock:
+    [{"pick":"c3","order":["c3","c1","c2","c4","c5"],"turnedDown":[],"comments
+    ":"Warmer
+    colours,
+please","by":{"name":"Noor","role":"client"},"at":"2026-12-21T03:57:23.120Z"}]
+[en] steps after the pick: website-visuals > website-design > website-motion-
+    choice
+[en] client sees (en): "Your turn: please choose how much movement the site
+    has. We carry on within a day of your reply, and"
+[en] WL-6 fixed: the client's static choice was written to the order file by
+    the app's own function: ok
+[en] steps after the motion choice: approve
+[en] WL-7 fixed: a static choice never waited for a motion maker: it did not
+    wait
+[en] client sees (en): "Your turn: please check the site and give your final
+    approval. We carry on within a day of your repl" link
+    /client/job/C-0001-J001
+[en] WL-9 fixed: the approval message links the job's page:
+    /client/job/C-0001-J001; the pick's links the concepts page:
+    /client/job/C-0001-J001/concepts
+[en] WL-14 fixed: order rules 25 hours on, the client owing the approval:
+    ["C-0001-J001: reminded"]; reminders queued: 1
+[en] WL-11 fixed: the built site was filed as a document: the change chat
+    answers "ok"
+[en] revision round 1: asked, said back, confirmed true; made true; reviewed
+    true; client lines: "I will make the phone number larger. Shall I go
+    ahead?"
+[en] WL-10 fixed: the approval reached the order file:
+    {"by":"Noor","at":"2026-12-22T09:00:23.120Z","version":1}; the order
+    stands at "hosting" (no host yet: handed over as a zip)
+[en] WL-12 fixed: the hosting line (en) is "tell us where the site should go,
+    so we can hand it over"; owner terms say: clean; ticks that threw: 0
+[en] WL-13 fixed: the runner's site-bar step: ["C-0001-J001: site bar filed"];
+    site bar records filed: 1
+[en] no domain: the hand-over waits (delivered 0, zip files 0); the client was
+    told: "Your website is built and ready. Before we hand it over we need the
+    web address (domain na"
+[en] domain named: the layer was written at hand-over; robots, sitemap, llms,
+    the 404 page, the canonical and og:image (the hero picture, beside
+    index.html) are in the zip
+[en] hand-over: zip delivered for C-0001-J001; zip holds 43 files: 404.html,
+    demo-bakery-hero-picture.png, index.html, llms-full.txt, llms.txt,
+    robots.txt, sitemap.xml, guide/index.html, guide/godaddy.html,
+    guide/namecheap.html, guide/cloudflare.html, guide/squarespace.html,
+    guide/hostinger.html, guide/porkbun.html, guide/ae.html,
+    guide/netlify.html, guide/vercel.html, guide/cloudflare-pages.html,
+    guide/github-pages.html, guide/cpanel.html, guide/dns.html,
+    guide/https.html, guide/check.html, guide/ar/index.html,
+    guide/ar/godaddy.html, guide/ar/namecheap.html, guide/ar/cloudflare.html,
+    guide/ar/squarespace.html, guide/ar/hostinger.html, guide/ar/porkbun.html,
+    guide/ar/ae.html, guide/ar/netlify.html, guide/ar/vercel.html,
+    guide/ar/cloudflare-pages.html, guide/ar/github-pages.html,
+    guide/ar/cpanel.html, guide/ar/dns.html, guide/ar/https.html,
+    guide/ar/check.html, reports/LICENCE.txt, reports/scan-report.md,
+    reports/audit-ai-visibility-schema.md, README.txt
+[en] client sees (en): "Your website demo-bakery-4171a1-site is finished.
+    Download it from your order page. This is your web"
+[en] nothing published: the hosting record is the client's own choice (no host
+    yet), no live check; the zip is the whole hand-over
+[en] WL-14 fixed: the order rules read the order as job "C-0001-J001":
+    approved true, rounds used 1
+[en] WL-14 fixed: support window: order rules at day 2 ["C-0001-J001:
+    reminded"], day 8 ["C-0001-J001: reminded"], day 32 ["C-0001-J001:
+    closed"]; the order is open: false
+[en] WL-3 fixed: rivals study job: done ()
+[en] client e-mails waiting in the outbox: 0; no mail provider is set, so none
+    is sent (SUP-05)
+[en] WL-17 fixed: the one-page build passed the page-level SEO and GEO gates
+    with no stand-in (the lab vitals run is off on this machine: no
+    Lighthouse): 0 refusals
+[en] WL-5 fixed: the flow's own filing of the makers' records refused nothing:
+    0 refusals
+[en] WL-0 decision: no website form page; the intake chat and the signed brief
+    are the form
+[en] HOLD 4sm/4oj/4ok judging: the director's approval of the concept and the
+    pictures' judging are recorded stand-ins (judgedBy on the file):
+    ["website-concept","concept-preview","website-concept-pictures","website-
+    visuals","website-design"]
+[ar] sign-up by e-mail code ok; website chosen; order demo-
+    bakery-193999-2026-12-20-45d, job C-0001-J001
+[ar] form (chat): pages "Home, shop, about, contact"; goal "Order a cake on
+    WhatsApp"; language "Arabic first, English second"; sections "A home
+    bakery selling custom cakes in Dubai. Hero, signature cakes, ho"
+[ar] payment by a signed event; the production door:
+    {"state":"done","result":{"started":"demo-bakery-193999-2026-12-20-45d"}}
+[ar] WL-1 fixed: the paid unit opened the order file: true; WL-2 fixed: the
+    verified payment is on the file (0 waiting)
+[ar] WL-4 fixed: the production door wires the website makers: website-
+    concept-pictures, website-visuals, website-design, website-build, floor-
+    guidelines, website-motion
+[ar] order file opened from the signed intake through the flow's own init:
+    demo-bakery-193999/order.json
+[ar] client sees (ar): "نعمل الآن على اتجاه التصميم. موعد التسليم المتوقع:
+    2026-12-26."
+[ar] steps to the client's turn: website-concept > website-concept-pictures >
+    pick
+[ar] concepts: 5 shown to the client; client sees (ar): "دورك الآن: اختر تصميم
+    الموقع الذي يعجبك أكثر. نكمل خلال يوم من ردك، ونتوقع الانتهاء بحلول
+    2026-12-26."
+[ar] pick: c3 joined the order at its lock:
+    [{"pick":"c3","order":["c3","c1","c2","c4","c5"],"turnedDown":[],"comments
+    ":"Warmer
+    colours,
+please","by":{"name":"Noor","role":"client"},"at":"2026-12-21T03:57:38.451Z"}]
+[ar] steps after the pick: website-visuals > website-design > website-motion-
+    choice
+[ar] client sees (ar): "دورك الآن: اختر مقدار الحركة في الموقع. نكمل خلال يوم
+    من ردك، ونتوقع الانتهاء بحلول 2026-12-26."
+[ar] WL-6 fixed: the client's static choice was written to the order file by
+    the app's own function: ok
+[ar] steps after the motion choice: approve
+[ar] WL-7 fixed: a static choice never waited for a motion maker: it did not
+    wait
+[ar] client sees (ar): "دورك الآن: يُرجى مراجعة الموقع واعتماده نهائيًا. نكمل
+    خلال يوم من ردك، ونتوقع الانتهاء بحلول 2026-12" link
+    /client/job/C-0001-J001
+[ar] WL-9 fixed: the approval message links the job's page:
+    /client/job/C-0001-J001; the pick's links the concepts page:
+    /client/job/C-0001-J001/concepts
+[ar] WL-14 fixed: order rules 25 hours on, the client owing the approval:
+    ["C-0001-J001: reminded"]; reminders queued: 1
+[ar] WL-11 fixed: the built site was filed as a document: the change chat
+    answers "ok"
+[ar] revision round 1: asked, said back, confirmed true; made true; reviewed
+    true; client lines: "I will make the phone number larger. Shall I go
+    ahead?"
+[ar] WL-10 fixed: the approval reached the order file:
+    {"by":"Noor","at":"2026-12-22T09:00:38.451Z","version":1}; the order
+    stands at "hosting" (no host yet: handed over as a zip)
+[ar] WL-12 fixed: the hosting line (ar) is "أخبرنا أين يجب أن يوضع الموقع
+    لنسلّمه إليك"; owner terms say: clean; ticks that threw: 0
+[ar] WL-13 fixed: the runner's site-bar step: ["C-0001-J001: site bar filed"];
+    site bar records filed: 1
+[ar] no domain: the hand-over waits (delivered 0, zip files 0); the client was
+    told: "Your website is built and ready. Before we hand it over we need the
+    web address (domain na"
+[ar] domain named: the layer was written at hand-over; robots, sitemap, llms,
+    the 404 page, the canonical and og:image (the hero picture, beside
+    index.html) are in the zip
+[ar] hand-over: zip delivered for C-0001-J001; zip holds 43 files: 404.html,
+    demo-bakery-hero-picture.png, index.html, llms-full.txt, llms.txt,
+    robots.txt, sitemap.xml, guide/index.html, guide/godaddy.html,
+    guide/namecheap.html, guide/cloudflare.html, guide/squarespace.html,
+    guide/hostinger.html, guide/porkbun.html, guide/ae.html,
+    guide/netlify.html, guide/vercel.html, guide/cloudflare-pages.html,
+    guide/github-pages.html, guide/cpanel.html, guide/dns.html,
+    guide/https.html, guide/check.html, guide/ar/index.html,
+    guide/ar/godaddy.html, guide/ar/namecheap.html, guide/ar/cloudflare.html,
+    guide/ar/squarespace.html, guide/ar/hostinger.html, guide/ar/porkbun.html,
+    guide/ar/ae.html, guide/ar/netlify.html, guide/ar/vercel.html,
+    guide/ar/cloudflare-pages.html, guide/ar/github-pages.html,
+    guide/ar/cpanel.html, guide/ar/dns.html, guide/ar/https.html,
+    guide/ar/check.html, reports/LICENCE.txt, reports/scan-report.md,
+    reports/audit-ai-visibility-schema.md, README.txt
+[ar] client sees (ar): "موقعك demo-bakery-193999-site جاهز. حمّله من صفحة
+    طلبك. هذا هو موقعك. يبيّن لك مجلد الدليل خطوة بعد "
+[ar] nothing published: the hosting record is the client's own choice (no host
+    yet), no live check; the zip is the whole hand-over
+[ar] WL-14 fixed: the order rules read the order as job "C-0001-J001":
+    approved true, rounds used 1
+[ar] WL-14 fixed: support window: order rules at day 2 ["C-0001-J001:
+    reminded"], day 8 ["C-0001-J001: reminded"], day 32 ["C-0001-J001:
+    closed"]; the order is open: false
+[ar] WL-3 fixed: rivals study job: done ()
+[ar] client e-mails waiting in the outbox: 0; no mail provider is set, so none
+    is sent (SUP-05)
+[ar] BREAK WEB-AR (held, owner): 1 order lines were served in English to the
+    Arabic reader
+[ar] WL-17 fixed: the one-page build passed the page-level SEO and GEO gates
+    with no stand-in (the lab vitals run is off on this machine: no
+    Lighthouse): 0 refusals
+[ar] WL-5 fixed: the flow's own filing of the makers' records refused nothing:
+    0 refusals
+[ar] WL-0 decision: no website form page; the intake chat and the signed brief
+    are the form
+[ar] HOLD 4sm/4oj/4ok judging: the director's approval of the concept and the
+    pictures' judging are recorded stand-ins (judgedBy on the file):
+    ["website-concept","concept-preview","website-concept-pictures","website-
+    visuals","website-design"]

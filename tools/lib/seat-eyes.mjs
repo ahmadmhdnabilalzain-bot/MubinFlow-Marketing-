@@ -5,7 +5,6 @@
 // carries no picture is refused here, before the model is asked.
 import fs from 'node:fs';
 import path from 'node:path';
-import { execFileSync } from 'node:child_process';
 import { createRequire } from 'node:module';
 
 /** The approval artifacts whose seats judge a picture, and the kind of
@@ -73,48 +72,73 @@ export async function pageShots(html, dir) {
   return out.map((f) => pictureFile(f));
 }
 
-/** Three frames of a film (a tenth, half and nine tenths in). */
-export function filmFrames(film, dir, lengthMs) {
-  fs.mkdirSync(dir, { recursive: true });
-  return [0.1, 0.5, 0.9].map((k, i) => {
-    const out = path.join(dir, `frame-${i + 1}.png`);
-    execFileSync('ffmpeg', ['-y', '-loglevel', 'error', '-ss',
-      String((lengthMs * k) / 1000), '-i', film, '-frames:v', '1', out]);
-    return pictureFile(out);
-  });
-}
+/** What a social seat sees of one post: its picture, a still. A reel
+ * or a story is judged from its written description (filmFacts), never
+ * from frames or a contact sheet (LEDGER 4or, 4ox). */
+export const socialLook = ({ picture }) =>
+  [pictureFile(picture, 'post-picture.png')];
 
-/** What a social seat sees of one post: its picture; a reel or a story
- * adds the contact sheet and three frames. `facts` is `factsOf`. */
-export function socialLook({ picture, film, facts, dir }) {
-  const files = [pictureFile(picture, 'post-picture.png')];
-  if (film && facts && !facts.error) {
-    files.push(pictureFile(facts.contactSheet, 'film-contact-sheet.png'));
-    if (facts.file && facts.lengthMs) {
-      files.push(...filmFrames(facts.file, path.join(dir, 'frames'),
-        facts.lengthMs));
-    }
+const FRAME = /(contact.?sheet|^[a-z]*\d+-sheet\.|(^|[-_.])frames?[-_.]?\d)/i;
+
+/** Refuses a picture that is a frame or a contact sheet of a film. */
+export function assertNoFrames(files, what = 'a film seat') {
+  const bad = (files ?? []).filter((f) => [f?.path, f?.name].some((n) =>
+    n && FRAME.test(path.basename(n))));
+  if (bad.length > 0) {
+    throw new Error(`${what}: a film is judged from its written `
+      + 'description, never frames or a contact sheet ('
+      + `${bad.map((f) => path.basename(f.path ?? f.name)).join(', ')})`);
   }
   return files;
 }
 
-/** The pictures as the runner's seat takes them: path and media type. */
-export const asImages = (files) => files.filter((f) => f.path).map((f) => ({
-  path: f.path, mediaType: f.type }));
+const FIGURES = ['file', 'lengthMs', 'width', 'height', 'frames'];
 
-/** An ad creative at its placement size: the picture file, resized to
- * the placement's own width and height. */
+/** The facts a film seat is given: the figures code measured and the
+ * film's written description; no contact sheet, no frame times. A film
+ * with no description is refused, in words. */
+export function filmFacts(facts, description) {
+  if (!facts || facts.error) return facts;
+  if (!description || String(description).trim().length === 0) {
+    throw new Error(`${path.basename(facts.file ?? 'the film')}: the seat `
+      + 'judges a film from its written description and the call '
+      + 'carries none (made once by tools/lib/motion-gemini.mjs)');
+  }
+  const figures = Object.fromEntries(FIGURES.filter((k) => k in facts)
+    .map((k) => [k, facts[k]]));
+  return { ...figures, description };
+}
+
+/** The pictures as the runner's seat takes them: path and media type. */
+export const asImages = (files) => assertNoFrames(files).filter((f) =>
+  f.path).map((f) => ({ path: f.path, mediaType: f.type }));
+
+/** What the campaign-build seat sees of its creatives: a still (a
+ * `picture: { kind: 'still', file }`) at its placement size, as a
+ * picture; a video (`{ kind: 'video', description }`) as its written
+ * description, never frames. `size` is the placement's { w, h }.
+ * Returns { files, films: [{ name, text }] }. */
 export async function adLook(creatives) {
   const sharp = sharpOf();
-  const out = [];
+  const files = [];
+  const films = [];
   for (const c of creatives) {
-    const { w, h } = c.size;
-    const bytes = await sharp(fs.readFileSync(c.file)).resize(w, h,
-      { fit: 'cover' }).png().toBuffer();
-    out.push({ name: `${c.id}-${c.platform}-${w}x${h}.png`, bytes,
-      type: 'image/png' });
+    const p = c.picture;
+    const name = (ext) => `${c.id}-${c.platform}${c.size
+      ? `-${c.size.w}x${c.size.h}` : ''}.${ext}`;
+    if (p?.kind === 'video' && String(p.description ?? '').trim()) {
+      films.push({ name: name('txt'), text: p.description });
+    } else if (p?.kind === 'still' && p.file) {
+      const img = sharp(fs.readFileSync(p.file));
+      const bytes = await (c.size ? img.resize(c.size.w, c.size.h,
+        { fit: 'cover' }) : img).png().toBuffer();
+      files.push({ name: name('png'), bytes, type: 'image/png' });
+    } else {
+      throw new Error(`creative ${c.id}: no picture (a still's file or `
+        + 'a video\'s description): the seat cannot see it');
+    }
   }
-  return out;
+  return { files, films };
 }
 
 /** The logo sheet and the applications of a kit directory: its pngs,

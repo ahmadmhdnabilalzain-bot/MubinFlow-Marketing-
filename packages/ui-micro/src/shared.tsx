@@ -1,6 +1,7 @@
 import type { CSSProperties, ReactNode } from "react";
 import type { MicroLang } from "./strings";
 import type { Tune } from "./tune";
+import { clientLine } from "../../../org/client-arabic/lines";
 
 /** Props every control takes: language for its built-in words, and a
  * partial tuning that is resolved against the control's schema. */
@@ -22,4 +23,5 @@ export function Chevron(p: { dir?: "down" | "end" | "start" }): ReactNode {
   );
 }
 
-export const BI = (en: string, ar: string) => ({ en, ar });
+/** A label from the gated store, in both languages. */
+export const BI = (id: string) => clientLine(id);

@@ -1,0 +1,33 @@
+{
+  "before_press": {
+    "cameraCalls": 0,
+    "hash": 2991756073,
+    "state": "idle",
+    "frames": 0
+  },
+  "allowed": {
+    "cameraCalls": 1,
+    "frames": 55,
+    "leakCalls": [],
+    "requests": [
+      "/",
+      "/main.js",
+      "/favicon.ico"
+    ]
+  },
+  "phone": {
+    "overflowPx": 0,
+    "buttonHeight": 45.1875
+  },
+  "denied": {
+    "cameraCalls": 1,
+    "samePictureAsBefore": true,
+    "state": "denied"
+  },
+  "reduced_motion": {
+    "frames": 1,
+    "tracks": [
+      "ended"
+    ]
+  }
+}

@@ -1,0 +1,20 @@
+{
+  "unit": "W-LAUNCH-SEO",
+  "branch": "claude/w-launch-seo",
+  "sha": "e53c4bc5",
+  "date": "2026-12-21",
+  "ledger": [
+    "4vi"
+  ],
+  "checks": [
+    {
+      "cmd": "vitest (command in the output file)",
+      "output": "org/acceptance/runs/w-launch-seo-tests.txt"
+    }
+  ],
+  "live": "docs/verification/w-launch-seo.txt",
+  "visual": false,
+  "review": "lead 2026-12-20: re-ran checks, read diff; merged",
+  "gaps": [],
+  "status": "done"
+}

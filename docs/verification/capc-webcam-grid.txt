@@ -1,0 +1,57 @@
+capc-webcam-grid: webcam pixel grid with consent (closes CP12)
+Run: 21 December 2026, headless Chromium with Chromium's fake camera
+(--use-fake-device-for-media-stream), real code through our own
+mountWebcamGrid. No model step, no fal call: spend USD 0.00 (no spend
+lines to file).
+
+Code: packages/site-runtime/src/fx/webcam-grid/{index,consent,grid,still,
+texts,css,page-entry}.ts; lab page lab/cap-map/web-c/webcam-grid/index.html;
+one export line at the end of packages/site-runtime/src/index.ts.
+Tests (beside the code): consent.test.ts (7), grid.test.ts (8),
+still.test.ts (2), source.test.ts (22) in node; index.browser.test.ts
+(10) in Chromium.
+Outputs: lab/cap-map/web-c/capc-webcam-grid/ (numbers.json and seven
+pictures: 1-still-1440, 2-live-a-1440, 2-live-b-1440, 3-live-375,
+4-live-ar-1440, 5-denied-1440, 6-reduced-motion-1440).
+
+Before: all five test files fail on the base (module not found; the
+source test finds no files). After: 5 of 5 files, 49 of 49 tests pass.
+Whole package: 63 files pass, 667 tests pass, 1 fails (see below).
+tsc --noEmit passes; check-lines and pool ingest-check pass.
+
+Named, not fixed (both also fail on the base commit):
+- tests/post-chain.test.ts "builds the same passes in the same order,
+  then the grade" (TypeError, reading 'value' of undefined).
+- tsc --noEmit -p tsconfig.node.json: two errors in
+  tests/web-b-alpha-review.test.ts (lines 51 and 58).
+
+What the run showed
+1. Before any press (1440 wide, waited 1.5 s): camera calls 0, no track,
+   frames 0, state idle, the still dusk picture drawn on the grid.
+2. A real click on "Turn on camera": camera calls 1, state live, 54
+   frames in the run, the picture differs from the still and between two
+   shots 700 ms apart. Every way to send or keep a picture was watched:
+   fetch, XHR, beacon, WebSocket, MediaRecorder, toDataURL, toBlob,
+   local and session storage, IndexedDB, cookie write: 0 calls. Page
+   requests: the page and its script only (plus the browser's own
+   favicon fetch). A script-made click and a key event do not start it
+   (node test, consent.test.ts).
+3. Leaving: the turn-off button, the pagehide event and a hidden tab
+   each end every track (readyState ended) and return to idle.
+4. Not allowed: a real browser refusal (no auto-accept flag) gives state
+   denied, camera calls 1 (the press), frames 0, and the canvas is
+   byte-identical to the still before the press. A device with no
+   camera (NotFoundError) gives state unavailable and the same still.
+5. Reduced motion: one frame, camera stopped (track ended), button reads
+   "Take another"; a second press takes a second picture (calls 2).
+6. 375 wide: no sideways scroll (overflow 0 px), button 45 px high.
+   Arabic: dir rtl, Arabic labels (wording check 4cx still pending).
+
+Consent design: the cookie store has no camera category and this unit
+may not change it, so the camera is gated by the press itself plus the
+browser's own permission prompt, fresh each time, and never written to
+the store. If the visitor withdraws their cookie choice (store reset)
+a running camera stops (consent.test.ts).
+
+Rows closed: CP12 (named for the lead to close; no row file edited).
+Left open: registration in the block catalogue waits for capc-wire.

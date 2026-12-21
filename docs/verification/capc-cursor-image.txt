@@ -1,0 +1,50 @@
+capc-cursor-image: image trail and halftone or dither burn-through
+(closes CU04, CU10)
+Run: 21 December 2026, headless Chromium, real module bundled by esbuild
+into lab/cap-map/web-c/cursor-image (prove.mjs). No model step for text.
+
+Code: packages/site-runtime/src/fx/cursor-image/{pool,client-images,
+image-trail,veil,burn-mask,burn-through,index}.ts. One export line added
+at the end of packages/site-runtime/src/index.ts (cursorImage).
+Reused: web-b/post/dither bayer table; interact/budget frameLoop.
+The image-effects engines were not imported: site-runtime has no
+dependency on that package, and a new one is outside this unit's files.
+
+Tests (src/fx/cursor-image/*.test.ts, 23):
+  Before: no test files found (module absent), 0 tests ran.
+  After: 23 of 23 pass. Whole package: 60 files pass, 1 fails; 641 tests
+  pass, 1 fails: tests/post-chain.test.ts, which also fails on the base
+  (pass.uniforms["tDither"] undefined at web-b/post/index.ts:114).
+  tsc --noEmit: only tests/web-b-alpha-review.test.ts lines 51 and 58
+  (TS2532), already there on the base; tsconfig.node.json clean.
+  check-lines: ok (max 80). pool ingest-check: ok.
+
+Live proof (run.txt), four generated product pictures (oud, dallah,
+dates, abaya) made through planFalOp and runFalOp:
+1440 trail: mode=path, visible=7, elements=7
+1440 trail after 600 moves: elements=8 (pool cap 8), slots made=8
+1440 burn before: coverage=0.0000
+1440 burn during: coverage=0.1605
+1440 burn after leave: coverage=0.0000
+1440 page errors: 0
+375 tap trail: mode=tap, visible=4
+375 tap burn: coverage=0.0409
+375 page errors: 0
+reduced motion: trail=null, trail images=0, burn state=colour, mean abs diff of canvas from the colour picture=0.000
+reduced page errors: 0
+
+A bug the live run found and the fix: a touch pointer fires pointerleave
+right after pointerup, so a tap's burn was cleared at once (coverage
+0.0000). Touch now keeps the burn 900 ms, then clears; a mouse clears
+at once.
+
+Frames: lab/cap-map/web-c/cursor-image/frames/ (desktop-trail,
+desktop-burn-before, desktop-burn, desktop-burn-cleared, phone-tap-trail,
+phone-tap-burn, reduced-motion). Pictures: .../pictures/*.png.
+
+Spend (4 nano_banana_3 pictures, planned price, fal ids in spend.txt):
+oud: nano_banana_3 generate, one 1K picture, USD 0.0573 (planned price), fal id 01a2961f-c895-7371-abb7-aec35cbd5d95
+dallah: nano_banana_3 generate, one 1K picture, USD 0.0573 (planned price), fal id 01a2961f-f1ba-78b3-8351-f35e0e785faa
+dates: nano_banana_3 generate, one 1K picture, USD 0.0573 (planned price), fal id 01a29620-1fe7-7d80-a0e1-bc035e0c5231
+abaya: nano_banana_3 generate, one 1K picture, USD 0.0573 (planned price), fal id 01a29620-4bcf-7ed2-b33c-70811865e5d3
+Total USD 0.2292 (limit 5).

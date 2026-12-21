@@ -23,12 +23,13 @@ const tmp = () => fs.mkdtempSync(path.join(os.tmpdir(), 'live-test-'));
 const pick = (...ids) => ownerRows(root).filter((r) => ids.includes(r.id));
 const spendNow = () => fs.readdirSync(path.join(root, 'spend')).join();
 
-test('plan lists all 21 owner-held rows, each with its proof', () => {
+test('plan lists every owner-held row, each with its proof', () => {
   const gaps = JSON.parse(fs.readFileSync(path.join(root, 'org',
     'workflow-gaps.json'), 'utf8')).rows;
   const held = gaps.filter((r) => r.blocker === 'owner').map((r) => r.id);
   const rows = plan(root);
-  assert.equal(rows.length, 21);
+  assert.ok(held.length > 0, 'the register holds owner rows');
+  assert.equal(rows.length, held.length);
   assert.deepEqual(rows.map((r) => r.id), held);
   assert.deepEqual(Object.keys(TABLE).sort(), [...held].sort());
   for (const r of rows) {
@@ -44,8 +45,11 @@ test('plan lists all 21 owner-held rows, each with its proof', () => {
 test('plan prints through the command and files nothing', async () => {
   const lines = [];
   assert.equal(await main(['plan'], (t) => lines.push(t)), 0);
-  assert.match(lines[0], /21 owner-held rows/);
-  assert.match(lines[0], /WEB-02[\s\S]*SITE-07/);
+  const held = JSON.parse(fs.readFileSync(path.join(root, 'org',
+    'workflow-gaps.json'), 'utf8')).rows.filter((r) =>
+    r.blocker === 'owner').map((r) => r.id);
+  assert.match(lines[0], new RegExp(`${held.length} owner-held rows`));
+  assert.match(lines[0], new RegExp(`${held[0]}[\\s\\S]*${held.at(-1)}`));
   assert.match(lines[0], /creative-director=claude-opus-5-5/);
 });
 
@@ -78,7 +82,7 @@ test('--dry files a proof through the real door, spending nothing',
   async () => {
     const out = tmp();
     const before = spendNow();
-    const ids = ['WEB-02', 'SOC-AR', 'WEB-17'];
+    const ids = ['WEB-02', 'LOGO-AR', 'WEB-17'];
     const r = await run(pick(...ids), { root, out, dry: true });
     assert.deepEqual(r.refused, []);
     assert.deepEqual(fs.readdirSync(out).sort(),
@@ -88,7 +92,7 @@ test('--dry files a proof through the real door, spending nothing',
     assert.match(chat, /usage line: ok cost=0 /);
     assert.match(chat, /door: agent=client-onboarding packs=[1-9]\d* /);
     assert.match(chat, /delivered=true/);
-    const ar = fs.readFileSync(path.join(out, 'live-SOC-AR.txt'), 'utf8');
+    const ar = fs.readFileSync(path.join(out, 'live-LOGO-AR.txt'), 'utf8');
     assert.match(ar, /model=claude-opus-5-5/);
     assert.match(fs.readFileSync(path.join(out, 'live-WEB-17.txt'),
       'utf8'), /WAITS FOR: the owner sets the price table/);

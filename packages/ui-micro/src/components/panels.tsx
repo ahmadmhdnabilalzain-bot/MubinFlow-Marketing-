@@ -5,11 +5,11 @@ import { BI, Chevron, msStyle, type MicroProps } from "../shared";
 
 export const ACCORDION_SCHEMA = [
   { key: "multiple", kind: "boolean", def: false,
-    label: BI("Allow several open", "السماح بفتح أكثر من عنصر") },
+    label: BI("micro.allowSeveralOpen") },
   { key: "openFirst", kind: "boolean", def: true,
-    label: BI("First item open", "العنصر الأول مفتوح") },
+    label: BI("micro.firstItemOpen") },
   { key: "ms", kind: "number", min: 0, max: 600, step: 10, def: 160,
-    label: BI("Speed (ms)", "السرعة (مللي ثانية)") },
+    label: BI("micro.speedMs") },
 ] as const satisfies TuneSchema;
 
 export type AccordionItem = { title: string; body: string };
@@ -44,11 +44,11 @@ export function Accordion(p: AccordionProps): ReactNode {
 
 export const MODAL_SCHEMA = [
   { key: "size", kind: "enum", options: ["sm", "md", "lg"], def: "md",
-    label: BI("Width", "العرض") },
+    label: BI("micro.width") },
   { key: "ms", kind: "number", min: 0, max: 600, step: 10, def: 160,
-    label: BI("Speed (ms)", "السرعة (مللي ثانية)") },
+    label: BI("micro.speedMs") },
   { key: "backdropClose", kind: "boolean", def: true,
-    label: BI("Close on backdrop click", "الإغلاق بالنقر على الخلفية") },
+    label: BI("micro.closeOnBackdropClick") },
 ] as const satisfies TuneSchema;
 
 export type ModalProps = MicroProps & { title: string; open: boolean;
