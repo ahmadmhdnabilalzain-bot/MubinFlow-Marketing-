@@ -24,12 +24,12 @@
   },
   {
    "id": "HANDOVER.md",
-   "rules": 2,
+   "rules": 3,
    "kinds": "all",
    "words": [
     "Rule 4uw: the lead pushes this file at least every 30 ",
-    "minutes while ⏎ (order mubinflow-ae-site); Arabic checked ",
-    "by a tool, never a person;"
+    "minutes while ⏎ capc-wire follow-ups (banned-block marks, ",
+    "font re-layout, dispose"
    ],
    "check": "review",
    "reasonKey": "guidance",

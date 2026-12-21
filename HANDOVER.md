@@ -2,7 +2,7 @@
 
 ## START HERE (lead, 20 December 2026: new account)
 
-Updated: 2026-12-21T02:17Z
+Updated: 2026-12-21T02:30Z
 
 Rule 4uw: the lead pushes this file at least every 30 minutes while
 work runs. Live state is in "Running now" below. Rule 4ux: when load
@@ -13,6 +13,16 @@ Integration branch is now `claude/magical-wright-yhgtbn` (it holds all
 of `claude/keen-hawking-l3f8cw`). Older state is in
 `docs/history/handover-archive.md`.
 
+- 02:30: merged review reach-mm (11 bugs fixed: entity decoding,
+  double escaping, bake file keys, two side doors into the page),
+  capc-wire follow-ups (banned-block marks, font re-layout, dispose
+  restores markup, web segment cap 9000), FIX-GREEN-3 (rules tests
+  4ve 4dd 4eh 4fq 4md). Rules suite 405/405. Started R6: rows-reach
+  for website (+pending web-c), social-content, social-campaigns,
+  logo, seo-geo; and FIX-FOLLOWUPS-6 (scoped wasm for KTX2,
+  cloth-layer pause, --stub made a model call, bake cap, runtime
+  size). Running also: W-DEBT-1..5, FIX-GREEN-2 (8, 10), FIX-GREEN-4A
+  and 4B, FIX-STUDIO-RENDERED.
 - 02:17: merged W-CAPC-WIRE (15 fx blocks placeable, 62 in all;
   electric, path-scrub, text-glyph, lanyard held out with reasons;
   nested mounts fixed), review capc-gl part 2, FIX-FOLLOWUPS-5
