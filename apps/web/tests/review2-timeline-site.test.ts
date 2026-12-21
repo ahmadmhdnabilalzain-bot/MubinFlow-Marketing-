@@ -10,7 +10,7 @@ const at = (d: number) => `2026-12-${String(d).padStart(2, "0")}`
   + "T09:00:00.000Z";
 const doc = (artifact: string, version = 1, body: unknown = {}):
 TimelineDoc => ({ body, envelope: { artifact, version,
-  status: "draft", date: "2026-12-05" } });
+  status: "signed-off", date: "2026-12-05" } });
 const ids = (documents: TimelineDoc[], extra = {}) => {
   const r = { documents, starts: [{ artifact: "website-design",
     at: at(3) }], ...extra };
@@ -23,7 +23,8 @@ describe("a step is done when its result is filed", () => {
   it("keeps design current while work has only started", () => {
     expect(ids([])[0]).not.toBe("website-build");
     expect(ids([])).toContain("website-design");
-    expect(ids([doc("website-design")])[0]).toBe("website-build");
+    expect(ids([doc("website-design")])[0])
+      .toBe("website-motion-choice");
   });
 });
 

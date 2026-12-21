@@ -207,3 +207,22 @@ describe("the motion choice", () => {
     expect(v.passed).toContain("motion-applies");
   });
 });
+
+describe("a combined logo and website order", () => {
+  it("never lists the brief approval as still to come", async () => {
+    const root = mkdtempSync(path.join(tmpdir(), "combo-"));
+    vi.stubEnv("MARKETING_SERVICE_FOLDER", root);
+    await fileRecords(path.join(root, "service")).put("combo-order",
+      `${C}/o-1`, { orders: { logo: "o-1", website: "o-2" } });
+    hoisted.data = {
+      job: [job(1, "logo", "o-1"), job(2, "website", "o-2")],
+      "signup-order": [order("o-1", 1), order("o-2", 1)],
+      document: [{ client: C, envelope: { artifact: "client-brief",
+        version: 1, clientApproval: { date: "2026-12-01" } } }],
+    };
+    const v = await read();
+    vi.unstubAllEnvs();
+    expect(v.half).toBe("website");
+    expect(v.passed).toContain("brief-signed");
+  });
+});
