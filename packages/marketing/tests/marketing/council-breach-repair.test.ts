@@ -39,14 +39,14 @@ describe("a draft the door refuses", () => {
     expect(r.repairs?.[0]).toMatchObject({ phase: "draft", fixed: true });
     expect(r.seats.every((s) => s.failures.length === 0)).toBe(true);
   });
-  it("a second refusal is the member's failure, as before", async () => {
+  it("a member refused four times is the failure", async () => {
     resetJudge();
     const seen: string[] = [];
     const [a, b, c, d] = [...three(), member("delta",
       { vendor: "openai" })];
-    const r = await marketingRunCouncil(input, [refused(a!, 2, seen),
+    const r = await marketingRunCouncil(input, [refused(a!, 4, seen),
       b!, c!, d!], { rng: seeded(), repair: true });
-    expect(seen).toHaveLength(2);
+    expect(seen).toHaveLength(4);
     const seat = r.seats.find((s) => s.id === a!.id)!;
     expect(seat.failures).toHaveLength(1);
     expect(seat.failures[0]!.why).toContain("rule breach");

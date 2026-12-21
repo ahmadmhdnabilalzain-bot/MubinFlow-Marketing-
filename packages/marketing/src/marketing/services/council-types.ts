@@ -29,7 +29,7 @@ export type MarketingCouncilAnswer = {
   filesRead?: string[];
   /** Told by the council when the answer passed its shape and reading
    * checks: a store of answers files it only then (LEDGER 4mq). */
-  confirm?: () => void;
+  confirm?: (text?: string) => void;
 };
 
 /** A member of the council. `ask` throws when the model does not
@@ -42,6 +42,9 @@ export interface MarketingCouncilMember {
    * council then requires it to have read the website guide. */
   readonly readsPacks?: boolean;
   ask(a: MarketingCouncilAsk): Promise<MarketingCouncilAnswer>;
+  /** A fresh member of the same seat, made once when this one is
+   * dropped, before the council is refused for too few (LEDGER 4xx). */
+  renew?(): MarketingCouncilMember;
   /** The most one `ask` of this phase can cost, in USD, for a prompt of
    * this many characters, at the seat's measured ceiling (a retry is a
    * counted slip, not part of it). Without it the council cannot be
