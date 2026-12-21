@@ -2,7 +2,7 @@
 
 ## START HERE (lead, 20 December 2026: new account)
 
-Updated: 2026-12-21T03:20Z
+Updated: 2026-12-21T03:50Z
 
 Rule 4uw: the lead pushes this file at least every 30 minutes while
 work runs. Live state is in "Running now" below. Rule 4ux: when load
@@ -13,6 +13,17 @@ Integration branch is now `claude/magical-wright-yhgtbn` (it holds all
 of `claude/keen-hawking-l3f8cw`). Older state is in
 `docs/history/handover-archive.md`.
 
+- 03:50: accepted cap-web-adapt (loader-intro, keys-scroll closed).
+  W-CONCEPT-WIRE in (record: not done until its live run, after
+  judging lifts). WebGL budget: detector misread fixed, stage pixel
+  ratio capped at 2, lab/reach classed lab-capture (0 new bans).
+  Under review on the integration branch (records follow their test
+  re-run): cap-ads-walk (14 ads rows), w-arabic-move-2 (20 groups
+  gated), w-arabic-move-3, W-DEBT-1 (18 rules enforced; pool report
+  built, 4vo). Reported, to merge: cap-soc-film (4 rows), cap-web-bake
+  (5 rows), cap-soc-3d (6 rows). Open faults: film description step
+  (Gemini, 16k output) leaves film orders held; scene-chat has no
+  form. Full tools suite and typecheck re-running.
 - 03:20: merged rows-reach website (20 rows closed by real orders),
   social-content (6), social-campaigns and seo-geo (0); W-DEBT-2,3,5
   (about 40 more rules enforced by tests); FIX-GREEN-4A/4B;
